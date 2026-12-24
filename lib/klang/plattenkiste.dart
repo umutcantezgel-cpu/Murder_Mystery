@@ -119,6 +119,9 @@ const platten = [
   Platte('glueck_auf', 'Glück auf', Color(0xFFD8B25E), kapitel: 'geschichte_18', rueckseite: 'Geleucht', rueckstueck: 'geleucht', zugabe: 'Dreimal heißt: Ich bin da', zugabestueck: 'dreimal'),
   Platte('freibad', 'Fünfundsiebzig Sommer', Color(0xFF3FA7D6), kapitel: 'geschichte_19', rueckseite: 'Waldmeister und Zitrone', rueckstueck: 'waldmeister', zugabe: 'Von hier', zugabestueck: 'von_hier'),
   Platte('windstille', 'Windstille', Color(0xFF5B7FA6), kapitel: 'geschichte_20', rueckseite: 'Nur eine Decke', rueckstueck: 'nur_eine_decke', zugabe: 'Letzter Halt', zugabestueck: 'letzter_halt'),
+  Platte('sieben_b', 'Klasse sieben b', Color(0xFF5FA08C), kapitel: 'geschichte_21', rueckseite: 'Achtundzwanzig Sätze', rueckstueck: 'achtundzwanzig_saetze', zugabe: 'Da ist er', zugabestueck: 'da_ist_er'),
+  Platte('alle_lachen', 'Alle lachen über', Color(0xFFC98A5B), kapitel: 'geschichte_22', rueckseite: 'Das freie Ende', rueckstueck: 'freies_ende', zugabe: 'Guten Abend, alle zehn', zugabestueck: 'alle_zehn'),
+  Platte('mit_mir', 'Und meine Laterne mit', Color(0xFFE0A24A), kapitel: 'geschichte_23', rueckseite: 'Vierzehn Fuhren', rueckstueck: 'vierzehn_fuhren', zugabe: 'Angekommen', zugabestueck: 'angekommen'),
   // Aus der Altstadt.
   Platte('beschattung', 'Dreißig Schritte Abstand', Color(0xFF8C8FA8), kapitel: 'beschattung:mittwoch'),
   Platte('altstadt', 'Linie drei', Color(0xFFD9A441), kapitel: 'altstadt', rueckseite: 'Zweiundzwanzig Laternen', rueck: 'abend', zugabe: 'Ein Schirm zu viel', zugabestueck: 'altstadt_regen'),

@@ -146,7 +146,7 @@ class LEn extends L {
   }
 
   @override
-  String get party_solo_gehoert => 'Heard it, next conversation';
+  String get party_solo_gehoert => 'On to the next conversation';
 
   @override
   String get party_solo_vorheriges => 'Previous conversation';
@@ -157,7 +157,7 @@ class LEn extends L {
   }
 
   @override
-  String get party_solo_gehoert_mehrere => 'Heard them, next conversations';
+  String get party_solo_gehoert_mehrere => 'On to the next conversations';
 
   @override
   String get party_solo_vorherige => 'Previous conversations';
@@ -1952,7 +1952,7 @@ class LEn extends L {
 
   @override
   String get party_zug_wahl_bindung =>
-      'Your choice is final. A second try or a detour repeats only the search, not the decision.';
+      'If the roll goes wrong, you try again in the same spot.';
 
   @override
   String get logo_stamp => 'Unsolved';
@@ -5998,6 +5998,16 @@ class LEn extends L {
 
   @override
   String get teilen_rechner_oeffnen => 'Open picture';
+
+  @override
+  String get teilen_bild_speichern => 'Save picture';
+
+  @override
+  String get kopieren_selbst_titel => 'To copy';
+
+  @override
+  String get kopieren_selbst =>
+      'Copying didn’t work here. Select the text and copy it yourself.';
 
   @override
   String get fehler_blatt =>
@@ -10478,6 +10488,52 @@ class LEn extends L {
       'This line is showing already. Keep rubbing.';
 
   @override
+  String get handgriff_rohrpost_hilfe =>
+      'Set all the points first. Then pull the lever once for each canister.';
+
+  @override
+  String get handgriff_rohrpost_hebel => 'Pull the lever';
+
+  @override
+  String handgriff_rohrpost_stand(int n, int alle) {
+    return '$n of $alle';
+  }
+
+  @override
+  String get handgriff_rohrpost_klemmt =>
+      'That one has rusted solid. It always sends things the same way.';
+
+  @override
+  String get handgriff_rohrpost_druck =>
+      'You can’t move the points under pressure. All the canisters have to go through or come back first.';
+
+  @override
+  String handgriff_rohrpost_falsch(String ort) {
+    return '$ort: “That isn’t for us!” Everything comes back.';
+  }
+
+  @override
+  String get handgriff_rohrpost_stumm =>
+      'No clack. That canister hasn’t arrived anywhere. Everything comes back.';
+
+  @override
+  String get handgriff_rohrpost_tipp =>
+      'These points need to start the other way round.';
+
+  @override
+  String get handgriff_rohrpost_stimmt =>
+      'All the points are set correctly. Pull the lever.';
+
+  @override
+  String handgriff_rohrpost_ansage(int nr, String seite) {
+    String _temp0 = intl.Intl.selectLogic(seite, {
+      'links': 'left',
+      'other': 'right',
+    });
+    return 'Points $nr are set to the $_temp0.';
+  }
+
+  @override
   String get handgriff_beet_hilfe =>
       'Drag each plant to a spot. Or tap the plant first, then the spot.';
 
@@ -10782,4 +10838,7 @@ class LEn extends L {
   String beschattung_stern_gestutzt(int a, int b) {
     return 'Noticed: $a, started over: $b';
   }
+
+  @override
+  String get befragung_naechste => 'Choose the next person';
 }

@@ -290,7 +290,7 @@ class _EndeFensterState extends State<EndeFenster> with SingleTickerProviderStat
                   right: breit ? w * 0.08 : 0,
                   top: breit ? h * 0.05 : rand.top + 30,
                   height: buehne,
-                  child: Personenreihe(auslaufend: true, leute: [for (final (i, p) in _reihe.indexed) (look: p.look, farbe: sprecherFarbe(p.look), hell: i < _hell)]),
+                  child: Personenreihe(leute: [for (final (i, p) in _reihe.indexed) (look: p.look, farbe: sprecherFarbe(p.look), hell: i < _hell)]),
                 ),
               if (mitLeuten)
                 Positioned(

@@ -334,7 +334,7 @@ abstract class L {
   /// No description provided for @party_solo_gehoert.
   ///
   /// In de, this message translates to:
-  /// **'Gehört – nächstes Gespräch'**
+  /// **'Zum nächsten Gespräch'**
   String get party_solo_gehoert;
 
   /// No description provided for @party_solo_vorheriges.
@@ -352,7 +352,7 @@ abstract class L {
   /// No description provided for @party_solo_gehoert_mehrere.
   ///
   /// In de, this message translates to:
-  /// **'Gehört – nächste Gespräche'**
+  /// **'Zu den nächsten Gesprächen'**
   String get party_solo_gehoert_mehrere;
 
   /// No description provided for @party_solo_vorherige.
@@ -628,7 +628,7 @@ abstract class L {
   /// No description provided for @mode_story_desc.
   ///
   /// In de, this message translates to:
-  /// **'Der Originalfall – ideal für den ersten Durchlauf.'**
+  /// **'Der Originalfall, ideal für den ersten Durchlauf.'**
   String get mode_story_desc;
 
   /// No description provided for @mode_random.
@@ -964,7 +964,7 @@ abstract class L {
   /// No description provided for @lobby_need_case.
   ///
   /// In de, this message translates to:
-  /// **'Wähle zuerst eine Akte – dann kann die Ermittlung beginnen.'**
+  /// **'Wähle zuerst eine Akte, dann kann die Ermittlung beginnen.'**
   String get lobby_need_case;
 
   /// No description provided for @lobby_leave.
@@ -1180,7 +1180,7 @@ abstract class L {
   /// No description provided for @effect_adrenaline_desc.
   ///
   /// In de, this message translates to:
-  /// **'Ein kurzer Sprint – nichts wie weg!'**
+  /// **'Ein kurzer Sprint, nichts wie weg!'**
   String get effect_adrenaline_desc;
 
   /// No description provided for @effect_eagle_eye.
@@ -1228,7 +1228,7 @@ abstract class L {
   /// No description provided for @effect_hidden_desc.
   ///
   /// In de, this message translates to:
-  /// **'Unsichtbar für den Schatten – aber du kannst dich nicht bewegen.'**
+  /// **'Unsichtbar für den Schatten, aber du kannst dich nicht bewegen.'**
   String get effect_hidden_desc;
 
   /// No description provided for @effect_injured.
@@ -1696,7 +1696,7 @@ abstract class L {
   /// No description provided for @hud_disconnected.
   ///
   /// In de, this message translates to:
-  /// **'Verbindung unterbrochen – verbinde neu …'**
+  /// **'Verbindung unterbrochen, verbinde neu …'**
   String get hud_disconnected;
 
   /// No description provided for @hud_inventory_empty.
@@ -1714,7 +1714,7 @@ abstract class L {
   /// No description provided for @toast_hotspot_empty.
   ///
   /// In de, this message translates to:
-  /// **'{player} war schneller – hier ist nichts mehr.'**
+  /// **'{player} war schneller, hier ist nichts mehr.'**
   String toast_hotspot_empty(String player);
 
   /// No description provided for @toast_nothing_found.
@@ -1750,13 +1750,13 @@ abstract class L {
   /// No description provided for @toast_clue_lost_damaged.
   ///
   /// In de, this message translates to:
-  /// **'Der Schatten hat {clue} beschädigt – erneut ins Labor bringen.'**
+  /// **'Der Schatten hat {clue} beschädigt. Bring es noch einmal ins Labor.'**
   String toast_clue_lost_damaged(String clue);
 
   /// No description provided for @toast_clue_lost_stolen.
   ///
   /// In de, this message translates to:
-  /// **'Der Schatten hat {clue} gestohlen – die Spur ist noch an ihrer Quelle.'**
+  /// **'Der Schatten hat {clue} gestohlen. Die Spur ist noch an ihrer Quelle.'**
   String toast_clue_lost_stolen(String clue);
 
   /// No description provided for @toast_clues_faded.
@@ -1840,7 +1840,7 @@ abstract class L {
   /// No description provided for @toast_downed.
   ///
   /// In de, this message translates to:
-  /// **'{player} liegt am Boden – hilf!'**
+  /// **'{player} liegt am Boden, hilf!'**
   String toast_downed(String player);
 
   /// No description provided for @toast_revived.
@@ -2146,7 +2146,7 @@ abstract class L {
   /// No description provided for @clue_sighting.
   ///
   /// In de, this message translates to:
-  /// **'Sichtung: {trait} – {value}'**
+  /// **'Sichtung: {trait}, {value}'**
   String clue_sighting(String trait, String value);
 
   /// No description provided for @clue_found_by.
@@ -2374,7 +2374,7 @@ abstract class L {
   /// No description provided for @council_no_leads.
   ///
   /// In de, this message translates to:
-  /// **'Keine offenen Spuren – die Nacht kommt trotzdem.'**
+  /// **'Keine offenen Spuren. Die Nacht kommt trotzdem.'**
   String get council_no_leads;
 
   /// No description provided for @council_chosen.
@@ -2410,7 +2410,7 @@ abstract class L {
   /// No description provided for @downed_text.
   ///
   /// In de, this message translates to:
-  /// **'Ein Teammitglied muss dich wiederbeleben – bevor die Zeit abläuft.'**
+  /// **'Ein Teammitglied muss dich wiederbeleben, bevor die Zeit abläuft.'**
   String get downed_text;
 
   /// No description provided for @downed_help.
@@ -2434,7 +2434,7 @@ abstract class L {
   /// No description provided for @ghost_text.
   ///
   /// In de, this message translates to:
-  /// **'Finde Echo-Spuren – nur du kannst sie sehen. Du hast einen Spuk-Ping.'**
+  /// **'Finde Echo-Spuren, nur du kannst sie sehen. Du hast einen Spuk-Ping.'**
   String get ghost_text;
 
   /// No description provided for @accuse_title.
@@ -2470,7 +2470,7 @@ abstract class L {
   /// No description provided for @accuse_optional.
   ///
   /// In de, this message translates to:
-  /// **'optional – stärkt das Urteil'**
+  /// **'freiwillig, stärkt das Urteil'**
   String get accuse_optional;
 
   /// No description provided for @accuse_submit.
@@ -3112,7 +3112,7 @@ abstract class L {
   /// No description provided for @error_nothing_to_analyze.
   ///
   /// In de, this message translates to:
-  /// **'Nichts zu analysieren – bring ungeklärte Hinweise mit.'**
+  /// **'Nichts zu analysieren. Bring ungeklärte Hinweise mit.'**
   String get error_nothing_to_analyze;
 
   /// No description provided for @error_nothing_to_scare.
@@ -3196,7 +3196,7 @@ abstract class L {
   /// No description provided for @dialogue_traits_hint.
   ///
   /// In de, this message translates to:
-  /// **'Merkmale – vergleiche sie mit deinen Hinweisen.'**
+  /// **'Merkmale: Vergleiche sie mit deinen Hinweisen.'**
   String get dialogue_traits_hint;
 
   /// No description provided for @error_server_error.
@@ -3340,7 +3340,7 @@ abstract class L {
   /// No description provided for @party_zug_pate.
   ///
   /// In de, this message translates to:
-  /// **'Gib das Gerät an {name} – jetzt wird gewürfelt!'**
+  /// **'Gib das Gerät an {name}, jetzt wird gewürfelt!'**
   String party_zug_pate(String name);
 
   /// No description provided for @party_zug_werfen.
@@ -3478,7 +3478,7 @@ abstract class L {
   /// No description provided for @party_zug_wahl_bindung.
   ///
   /// In de, this message translates to:
-  /// **'Die Auswahl bleibt endgültig. Nochmal und Umweg wiederholen nur die Untersuchung, nicht die Entscheidung.'**
+  /// **'Geht der Wurf schief, versuchst du es an derselben Stelle noch einmal.'**
   String get party_zug_wahl_bindung;
 
   /// No description provided for @logo_stamp.
@@ -5710,7 +5710,7 @@ abstract class L {
   /// No description provided for @online_status_pausiert.
   ///
   /// In de, this message translates to:
-  /// **'Gastgeber getrennt – Abend pausiert'**
+  /// **'Gastgeber getrennt, Abend pausiert'**
   String get online_status_pausiert;
 
   /// No description provided for @online_status_geschlossen.
@@ -5722,7 +5722,7 @@ abstract class L {
   /// No description provided for @online_status_getrennt.
   ///
   /// In de, this message translates to:
-  /// **'Keine Verbindung – prüfe dein Internet. Dein Platz bleibt reserviert.'**
+  /// **'Keine Verbindung. Prüfe dein Internet. Dein Platz bleibt reserviert.'**
   String get online_status_getrennt;
 
   /// No description provided for @online_lobby_getrennt.
@@ -10146,6 +10146,24 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Bild öffnen'**
   String get teilen_rechner_oeffnen;
+
+  /// No description provided for @teilen_bild_speichern.
+  ///
+  /// In de, this message translates to:
+  /// **'Bild speichern'**
+  String get teilen_bild_speichern;
+
+  /// No description provided for @kopieren_selbst_titel.
+  ///
+  /// In de, this message translates to:
+  /// **'Zum Kopieren'**
+  String get kopieren_selbst_titel;
+
+  /// No description provided for @kopieren_selbst.
+  ///
+  /// In de, this message translates to:
+  /// **'Das Kopieren hat hier nicht geklappt. Markiere den Text und kopiere ihn selbst.'**
+  String get kopieren_selbst;
 
   /// No description provided for @fehler_blatt.
   ///
@@ -17165,6 +17183,66 @@ abstract class L {
   /// **'Diese Zeile kommt schon durch. Reib weiter.'**
   String get handgriff_schraffur_tipp;
 
+  /// Handgriff Rohrpost
+  ///
+  /// In de, this message translates to:
+  /// **'Stell erst alle Weichen. Dann zieh für jede Büchse einmal am Hebel.'**
+  String get handgriff_rohrpost_hilfe;
+
+  /// Handgriff Rohrpost
+  ///
+  /// In de, this message translates to:
+  /// **'Hebel ziehen'**
+  String get handgriff_rohrpost_hebel;
+
+  /// Handgriff Rohrpost
+  ///
+  /// In de, this message translates to:
+  /// **'{n} von {alle}'**
+  String handgriff_rohrpost_stand(int n, int alle);
+
+  /// Handgriff Rohrpost
+  ///
+  /// In de, this message translates to:
+  /// **'Die ist festgerostet. Durch sie geht es immer in dieselbe Richtung.'**
+  String get handgriff_rohrpost_klemmt;
+
+  /// Handgriff Rohrpost
+  ///
+  /// In de, this message translates to:
+  /// **'Unter Druck lässt sich keine Weiche stellen. Erst müssen alle Büchsen durch oder zurück.'**
+  String get handgriff_rohrpost_druck;
+
+  /// Handgriff Rohrpost
+  ///
+  /// In de, this message translates to:
+  /// **'{ort}: „Das ist nicht für uns!“ Alles kommt zurück.'**
+  String handgriff_rohrpost_falsch(String ort);
+
+  /// Handgriff Rohrpost
+  ///
+  /// In de, this message translates to:
+  /// **'Kein Klack. Diese Büchse ist nirgends angekommen. Alles kommt zurück.'**
+  String get handgriff_rohrpost_stumm;
+
+  /// Handgriff Rohrpost
+  ///
+  /// In de, this message translates to:
+  /// **'Diese Weiche muss am Anfang anders herum stehen.'**
+  String get handgriff_rohrpost_tipp;
+
+  /// Handgriff Rohrpost
+  ///
+  /// In de, this message translates to:
+  /// **'Alle Weichen stehen richtig. Zieh am Hebel.'**
+  String get handgriff_rohrpost_stimmt;
+
+  /// Handgriff Rohrpost
+  ///
+  /// In de, this message translates to:
+  /// **'Weiche {nr} steht nach {seite, select, links{links} other{rechts}}.'**
+  String handgriff_rohrpost_ansage(int nr, String seite);
+
   /// Beet bepflanzen (Handgriff Tischordnung mit bild beet)
   ///
   /// In de, this message translates to:
@@ -17626,6 +17704,12 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Aufgefallen: {a}, neu angesetzt: {b}'**
   String beschattung_stern_gestutzt(int a, int b);
+
+  /// Knopf nach einer Befragung im Schlosskeller, allein gespielt: zurück zur Auswahl, wen man als Nächstes befragt
+  ///
+  /// In de, this message translates to:
+  /// **'Nächste Person wählen'**
+  String get befragung_naechste;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

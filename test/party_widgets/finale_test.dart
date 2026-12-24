@@ -2,6 +2,7 @@
 // Jeder Test prüft eine Sache. Die Rückblende wird am Ende abgebaut, damit kein Timer offen bleibt.
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mordakte/game/game_view.dart';
 import 'package:mordakte_core/mordakte_core.dart';
 import 'package:mordakte/party/bildschirme/anklage.dart';
 import 'package:mordakte/party/bildschirme/aufloesung.dart';
@@ -112,6 +113,27 @@ void main() {
     await t.pump(const Duration(milliseconds: 200));
     expect(find.text(s.ende.name), findsOneWidget);
     expect(find.text(s.text('finale.${s.pfad}.${s.ende.id}')), findsOneWidget);
+    await t.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('Am PC läuft die Rückblende groß neben dem Text, nicht dahinter', (t) async {
+    await t.runAsync(echteSchriften);
+    t.view.physicalSize = const Size(1280, 720);
+    t.view.devicePixelRatio = 1;
+    addTearDown(t.view.reset);
+    final s = mitNamen();
+    spieleBis(s, PartyPhase.finale);
+    await t.pumpWidget(rahmen(FinaleBildschirm(sitzung: s)));
+    while (find.byType(GameView).evaluate().isEmpty) {
+      await t.tap(find.byKey(const ValueKey('erzaehler-weiter')));
+      await t.pump(const Duration(milliseconds: 50));
+    }
+    final film = t.getRect(find.byType(GameView)), text = t.getRect(find.text(s.text('rueckblende.ahmet')));
+    expect(film.height, 720);
+    expect(film.width, greaterThan(1280 / 2));
+    // Der Text reicht höchstens in den weichen Rand des Films und steht ganz da, ohne zu rollen.
+    expect(text.right, lessThan(film.left + 48));
+    expect(text.bottom, lessThan(t.getRect(find.byType(MKnopf)).top));
     await t.pumpWidget(const SizedBox());
   });
 

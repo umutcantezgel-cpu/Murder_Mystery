@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
@@ -9,6 +8,7 @@ import '../app/router.dart';
 import '../klang/tagesfall_stimme.dart';
 import '../l10n/lookup.dart';
 import '../meta/meta_store.dart';
+import '../party/kopieren.dart';
 import '../party/rechner_datei_web.dart' if (dart.library.io) '../party/rechner_datei.dart';
 import '../party/teilen.dart';
 import '../stil/stil.dart';
@@ -88,8 +88,7 @@ class _FallState extends State<_Fall> {
     final box = _weitergeben.currentContext?.findRenderObject() as RenderBox?;
     final ort = box == null || !box.hasSize ? null : box.localToGlobal(Offset.zero) & box.size;
     if (!amRechner && await nachrichtTeilen(text, betreff: '${l.tagesfall_titel}: ${f.titel}', ursprung: ort)) return;
-    await Clipboard.setData(ClipboardData(text: text));
-    if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.tagesfall_kopiert)));
+    if (mounted) await kopiereMitMeldung(context, text, l.tagesfall_kopiert);
   }
 
   /// Wer gerade spricht, solange vorgelesen wird (0 ist der Erzähler, dann die Befragten).

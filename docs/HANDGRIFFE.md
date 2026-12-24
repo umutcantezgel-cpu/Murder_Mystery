@@ -144,8 +144,26 @@ Knopf, der dazu einlädt, erschreckt ihn: ein Schritt zurück, und die Weile beg
 | `weile` | Sekunden je Moment, sonst 5.5 |
 | `schreck` | Satz, wenn er zurückgeht |
 | `bild` | `bank`: statt des Falken ein Mann auf einer Bank unter dem Ahorn, nachts vor einem erleuchteten Fenster, hinter dem versteigert wird. Er rückt mit jeder Weile näher, am Ende dreht er sich um und redet. Beim dritten Moment kommt ein Igel aus dem Laub, beim fünften steht eine Papprolle zwischen den beiden; die Texte sollten dazu passen |
+| `bild` | `sessel`: Statt des Falken sitzt Hedda am Fenster (`lib/handgriffe/bild/sessel.dart`). Sie dreht sich mit jeder ruhigen Weile weiter herein und hält einem am Ende einen Streifen hin |
 
 Im Drehbuch: `+moment wespe klang=szene_wespe` (der Klang ist freiwillig), `# Wegwedeln`, darunter, was geschieht.
+
+## `rohrpost`: Weichen stellen, bevor es losgeht
+
+Vom Hebel führt ein Messingrohr zur ersten Weiche, jede Weiche lässt nach links oder
+rechts durch. Vor der ersten Büchse stellt man alle, danach keine mehr: Jede Büchse
+stößt die Weichen, durch die sie fährt, hinter sich um. Kommt eine falsch an, kommt
+alles zurück, und die Weichen stehen wieder, wie man sie gestellt hat.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `titel`, `auftrag`, `hilfen` | wie oben |
+| `weichen` | `id`, `x`, `y` (0 bis 100, `y` nach unten), `links` und `rechts` (Weiche oder Station), `steht` (`links` oder `rechts`), `klemmt`; `links_ueber`/`rechts_ueber` sind Ecken `[[x, y], …]`, an denen das Rohr abbiegt |
+| `stationen` | `id`, `x`, `y`, `name`; `still`: ohne Schild, bis dort etwas landet |
+| `buechsen` | der Reihe nach `nach`, `name`, `text`; `offen`: Das Ziel steht als „?“ da |
+
+Rohre sollten sich nicht kreuzen, und es darf nur eine Stellung geben, bei der alles
+ankommt. Das prüfen `bauen.py` und `test/handgriffe/rohrpost_test.dart`.
 
 ## `daneben`: an etwas vorbeisehen
 

@@ -108,6 +108,10 @@ def tatmoment(text):
     return folge
 
 
+# Wer am Drehknopf zu hören ist, steht im Kapitel nur mit Namen.
+FUNKRUFER = {'geschichte_23': {'Herr Kubin, Hausmeister': 'kubin_telefon', 'Frau Rademacher, Kasse eins': 'ilse_telefon', 'Enzo, Seilbahn': 'enzo_telefon', 'Der Burgwart': 'burgwart_telefon', 'Räumdienst, Wagen zwei': 'stolze_funk'}}
+
+
 # Ermittlungskapitel: Wer spricht, steht in jeder Zeile. Der Detektiv (`ich`) bleibt stumm, das ist, wer spielt.
 def kapitelzeilen(k):
     """Alles, was in einem Kapitel gesprochen wird, in Spielfolge: (Stelle, Person oder '', Text)."""
@@ -150,7 +154,7 @@ def kapitelzeilen(k):
         yield from zeilen('band', h.get('schnipsel'))
         yield from zeilen('anruf', [h['anruf']] if h.get('anruf') else ())
         yield from zeilen('probe', [{'wer': x['id'], 'text': x['text']} for x in h.get('personen', ()) if h.get('anruf')])
-        yield from zeilen('funkruf', [x for x in h.get('sender', ()) if x.get('text')])
+        yield from zeilen('funkruf', [x | {'wer': x.get('wer') or FUNKRUFER.get(h.get('kapitel'), {}).get(x.get('name'), '')} for x in h.get('sender', ()) if x.get('text')])
         yield from zeilen('wand', h.get('gespraech'))
         # Karten, die selbst reden, wenn man sie antippt (`stimme` nennt das Kapitel, aus dem sie es haben).
         yield from zeilen('karte', r.get('links') if r.get('stimme') else ())
@@ -161,7 +165,7 @@ def kapitelzeilen(k):
 
 
 # So fängt an, was beim Befragen erzählt und nicht gesagt wird. Steht eine Anführung darin, ist es auch erzählt.
-ERZAEHLT = re.compile(r'„|(Er|Hedda|Marlies|Du) (?!sagst ja)|Sie (nickt|zuckt|zählt|macht|sieht) |Ihre Lippen |Eine Münze |Hinter d|Der Wind |In der ersten |Jemand |Über dir |Im Teich |Weit hinten |Ein Papierboot |Drüben |An dieser Stelle ')
+ERZAEHLT = re.compile(r'„|(Er|Hedda|Marlies|Du) (?!sagst ja)|Sie (nickt|zuckt|zählt|macht|sieht|reibt) |Ihre Lippen |Eine Münze |Hinter d|Der Wind |In der ersten |Jemand |Über dir |Im Teich |Weit hinten |Ein Papierboot |Drüben |An dieser Stelle |Ole tritt |Im Eimer |Tilda prüft |Maike klebt |Über euch |Hinten auf der Bank ')
 
 
 def griffzeilen(k):
@@ -176,6 +180,18 @@ def griffzeilen(k):
         for x in [*h.get('funde', ()), *h.get('dinge', ()), *h.get('stellen', ()), *h.get('ziele', ()), *h.get('abdruecke', ()), *([h['versteck']] if isinstance(h.get('versteck'), dict) else ())]:
             if isinstance(x, dict) and x.get('text'):
                 yield 'fund', '', x['text']
+        for x in [*h.get('blicke', ()), *h.get('buechsen', ()), {'text': h.get('ausgerollt')}]:
+            if isinstance(x, dict) and x.get('text'):
+                yield 'fund', '', x['text']
+        for x in h.get('kinder', ()):
+            if isinstance(x, dict) and x.get('antwort'):
+                yield 'fund', '', x['antwort']
+        # Der Auktionator ruft die Gebote aus, und wer gar nicht geboten hat, wehrt sich selbst.
+        for x in h.get('gebote', ()):
+            if x.get('text'):
+                yield 'rede', h.get('ruft', 'konstantin'), x['text']
+        for x in h.get('proteste', ()):
+            yield 'rede', x['wer'] if x['wer'] != 'bild' else '', x['text']
         for x in [*h.get('dinge', ()), *h.get('schnipsel', ()), *h.get('personen', ()), *h.get('antworten', ())]:
             if isinstance(x, dict) and x.get('warum'):
                 yield 'warum', '', x['warum']
@@ -183,7 +199,8 @@ def griffzeilen(k):
             wer = h['person']
 
             def rede(text, sicher=False):
-                return ('rede', wer if sicher or not ERZAEHLT.match(text) and '„' not in text else '', text)
+                # „Doch. „Apfel.“ So heißen sie jetzt alle.“ ist gesagt, obwohl eine Anführung darin steht.
+                return ('rede', wer if sicher or not ERZAEHLT.match(text) and ('„' not in text or text.startswith('Doch. ')) else '', text)
 
             for x in h['schritte']:
                 if x.get('text'):
@@ -195,7 +212,7 @@ def griffzeilen(k):
                 if x.get('antwort'):
                     yield rede(x['antwort'])
                 if x.get('satz'):
-                    yield rede(x['satz'], True)
+                    yield rede(x['satz'], '“, sagt' not in x['satz'])
             if h.get('satz'):
                 yield rede(h['satz'])
         elif h.get('handgriff') == 'blindekuh':
@@ -315,6 +332,22 @@ def kapitel(repo, arbeit, *nur, lesen=kapitelzeilen):
     for k, wen in fehlt.items():
         print('ohne Stimme in', k, *sorted(wen))
     print({a.split('/')[1]: f"{len(t)} Zeilen, {sum(len(x.split()) for x in t.values())} Wörter" for a, t in alle.items()}, len(liste(arbeit)), 'Abschnitte')
+
+
+def luecken(repo, arbeit, *nur):
+    """Textliste mit allem, was in den Bändern noch fehlt: neue und geänderte Zeilen, Handgriffe mit. Danach wie immer
+    `sprechen`, `pruefen` und `baender`, die gültigen Zeilen bleiben im Band."""
+    alle = {}
+    for lesen in (kapitelzeilen, griffzeilen):
+        kapitel(repo, arbeit, *nur, lesen=lesen)
+        for platz, t in lade(arbeit).items():
+            da = bandinhalt(repo / 'assets/klang/stimme' / ('' if KURZ == 'de' else KURZ) / platz.split('/')[1] / 'zeilen.band')
+            for k, x in t.items():
+                wo, wer, nr, *rest = k.split('|')
+                if str(pruefsumme(f'{wer}: {x}')) not in da:
+                    alle.setdefault(platz, {})['|'.join([wo, wer, f"{'g' if lesen is griffzeilen else ''}{nr}", *rest])] = x
+    (arbeit / 'texte.json').write_text(json.dumps(alle, ensure_ascii=False, indent=1))
+    print('Es fehlen:', {a.split('/')[1]: len(t) for a, t in alle.items()}, len(liste(arbeit)), 'Abschnitte')
 
 
 def wachen(repo, arbeit, *nur):
@@ -471,6 +504,9 @@ ATEM = '¦'
 # Wer schreibt, statt zu reden: Man liest es auf dem Schirm und hört dazu den Bleistift.
 STIFT = 'stift'
 
+# Manches kann man nicht vorlesen: Hier schnarcht wirklich jemand.
+SCHNARCHT = re.compile(r'(\b(?:Chrrr|Zzz+)\.)')
+
 
 def teile(akte, kennung, text):
     """Ein Text als Folge von (Abschnitt, Stimme, Halbtöne)."""
@@ -494,7 +530,11 @@ def teile(akte, kennung, text):
                     continue
                 if 'atem' in wie:
                     satz = re.sub(r'\s*…\s+(?=\w)', ATEM, satz)
-                folge += [(s, wer, wie[0] if len(wie) == 1 else tuple(wie)) for s in abschnitte(satz)]
+                for stueck in SCHNARCHT.split(satz):
+                    if SCHNARCHT.fullmatch(stueck):
+                        folge += [({'klang': 'szene_chrrr', 'laut': 0.9, 'halt': 1700}, None, 0)]
+                    elif re.search(r'\w', stueck):
+                        folge += [(s, wer, wie[0] if len(wie) == 1 else tuple(wie)) for s in abschnitte(stueck)]
             folge += [(klang, None, 0)] if klang else []
         return folge
     if kennung == 'einladung':
@@ -954,6 +994,7 @@ def atemzug(dauer=0.4, samen=3):
 
 def atem(arbeit):
     """Setzt in alle Sätze mit [ATEM] die Pause samt Atemzug, nach `pruefen` und vor dem Packen. Wo das letzte Wort beginnt, hört das Ohr."""
+    import librosa
     import numpy as np
     import soundfile as sf
     from faster_whisper import WhisperModel
@@ -969,7 +1010,7 @@ def atem(arbeit):
             continue
         ohr = ohr or WhisperModel('small', device='cpu', compute_type='int8', cpu_threads=2)
         x, _ = sf.read(roh / f'{k}_{beste[-1]}.wav')
-        worte = [w for a in ohr.transcribe(str(roh / f'{k}_{beste[-1]}.wav'), language=KURZ, word_timestamps=True, condition_on_previous_text=False)[0] for w in a.words]
+        worte = [w for a in ohr.transcribe(librosa.resample(x.astype('f4'), orig_sr=RATE, target_sr=16000), language=KURZ, word_timestamps=True, condition_on_previous_text=False)[0] for w in a.words]
         ab = worte[-len(s.split(ATEM)[-1].split())].start
         # Der leiseste Augenblick in der Nähe: Dort schneidet es, ohne dass es knackt.
         fenster = [(np.mean(x[i - 120:i + 120] ** 2), i) for i in range(max(240, int((ab - 0.11) * RATE)), min(len(x) - 240, int((ab + 0.07) * RATE)), 60)]
@@ -1089,4 +1130,4 @@ if __name__ == '__main__':
     if rest and rest[-1].startswith('--sprache='):
         KURZ = rest.pop().split('=')[1]
         STIMME, SPRACHE = SPRACHEN[KURZ]
-    {f.__name__: f for f in (texte, kapitel, griffe, wachen, post, sprechen, pruefen, atem, packen, baender, hoehen)}[befehl](*[Path(r) if '/' in r and not re.fullmatch(r'\d+/\d+', r) else r for r in rest])
+    {f.__name__: f for f in (texte, kapitel, griffe, luecken, wachen, post, sprechen, pruefen, atem, packen, baender, hoehen)}[befehl](*[Path(r) if '/' in r and not re.fullmatch(r'\d+/\d+', r) else r for r in rest])

@@ -218,7 +218,9 @@ class _KnobelSeiteState extends State<KnobelSeite> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               _kopf(context, true),
-              Expanded(child: RollFlaeche(key: PageStorageKey(_lage), child: Padding(padding: const EdgeInsets.only(right: 40, bottom: 32), child: _unten(context, true)))),
+              Expanded(child: RollFlaeche(key: PageStorageKey(_lage), child: Padding(padding: EdgeInsets.only(right: 40, bottom: _lage == _Lage.knobeln ? 8 : 32), child: _unten(context, true)))),
+              // Der Verdacht bleibt immer im Bild, auch wenn sechs Puppen reden.
+              if (_lage == _Lage.knobeln) Padding(padding: const EdgeInsets.only(top: 10, bottom: 22), child: _tasten(L.of(context))),
             ],
           ),
         ),
@@ -400,18 +402,19 @@ class _KnobelSeiteState extends State<KnobelSeite> {
               child: Satzstreifen(key: ValueKey('satz-${n.saetze.indexOf(x)}'), text: _e.satz(x), passt: _a.passt(x), breit: breit, onTap: () => _a.folge(x)),
             ),
         ],
-        const SizedBox(height: MMass.s16),
-        Wrap(
-          spacing: MMass.s8,
-          runSpacing: MMass.s8,
-          children: [
-            MKnopf(key: const ValueKey('phaus-wer'), text: l.phaus_wer, icon: Icons.person_search_rounded, onPressed: () => setState(() => _lage = _Lage.zeigen)),
-            if (_a.entlastet.length < n.puppen - 1) MKnopf(key: const ValueKey('phaus-tipp'), text: l.phaus_tipp, art: MKnopfArt.leise, onPressed: _tipp),
-          ],
-        ),
+        if (!breit) Padding(padding: const EdgeInsets.only(top: MMass.s16), child: _tasten(l)),
       ],
     );
   }
+
+  Widget _tasten(L l) => Wrap(
+        spacing: MMass.s8,
+        runSpacing: MMass.s8,
+        children: [
+          MKnopf(key: const ValueKey('phaus-wer'), text: l.phaus_wer, icon: Icons.person_search_rounded, onPressed: () => setState(() => _lage = _Lage.zeigen)),
+          if (_a.entlastet.length < n.puppen - 1) MKnopf(key: const ValueKey('phaus-tipp'), text: l.phaus_tipp, art: MKnopfArt.leise, onPressed: _tipp),
+        ],
+      );
 
   Widget _zeigen(BuildContext context, bool breit) {
     final l = L.of(context), s = MSchrift.von(context);

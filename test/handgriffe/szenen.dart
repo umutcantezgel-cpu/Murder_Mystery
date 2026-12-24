@@ -369,3 +369,48 @@ const geboteSzene = <String, Object?>{
     {'wer': 'edda', 'text': 'Mir ist nur warm.'},
   ],
 };
+
+/// Die letzten fünf Fuhren einer Nacht. Die ersten vier zwingen die fünfte dorthin, wo keiner nachsieht.
+const rohrpostSzene = <String, Object?>{
+  'handgriff': 'rohrpost',
+  'id': 'die_letzten_fuenf',
+  'titel': 'Die letzten fünf Fuhren',
+  'auftrag': 'Stell die Weichen wie in jener Nacht.',
+  'weichen': [
+    {'id': 'w1', 'x': 50, 'y': 90, 'links': 'w2', 'rechts': 'w3', 'steht': 'rechts'},
+    {'id': 'w2', 'x': 26, 'y': 75, 'links': 'w4', 'rechts': 'schwester', 'steht': 'rechts'},
+    {'id': 'w3', 'x': 77, 'y': 77, 'links': 'w5', 'rechts': 'w6'},
+    {'id': 'w4', 'x': 18, 'y': 50, 'links': 'kueche', 'rechts': 'klavier', 'steht': 'rechts'},
+    {'id': 'w5', 'x': 64, 'y': 59, 'links': 'schwester', 'rechts': 'klavier', 'rechts_ueber': [[73, 59], [73, 29], [33, 29]]},
+    {'id': 'w6', 'x': 87, 'y': 50, 'links': 'pforte', 'rechts': 'hoehe'},
+  ],
+  'stationen': [
+    {'id': 'kueche', 'x': 8, 'y': 26, 'name': 'Teeküche'},
+    {'id': 'klavier', 'x': 33, 'y': 14, 'name': 'Klavier', 'still': true},
+    {'id': 'schwester', 'x': 50, 'y': 48, 'name': 'Schwestern'},
+    {'id': 'pforte', 'x': 81, 'y': 32, 'name': 'Pforte'},
+    {'id': 'hoehe', 'x': 94, 'y': 14, 'name': 'Tannenhöhe'},
+  ],
+  'buechsen': [
+    {'nach': 'kueche', 'name': 'Leere Kanne', 'text': 'Klack. Jemand sagt danke.'},
+    {'nach': 'hoehe', 'name': 'Ein Wort', 'text': 'Klack, ganz weit oben.'},
+    {'nach': 'schwester', 'name': 'Handtücher', 'text': 'Klack. Warm.'},
+    {'nach': 'schwester', 'name': 'Handtücher', 'text': 'Klack. Noch wärmer.'},
+    {'nach': 'klavier', 'name': 'Ein halbes Blatt', 'text': 'Kein Klack. Aber irgendwo klirrt ein Ton.', 'offen': true},
+  ],
+};
+
+/// Eine Frage ist gestellt. Jetzt hilft nur noch, nichts zu sagen.
+const sesselSzene = <String, Object?>{
+  'handgriff': 'stille',
+  'bild': 'sessel',
+  'titel': 'Und jetzt still sein',
+  'auftrag': 'Du hast gefragt. Mehr kannst du nicht tun.',
+  'schreck': '„Zu früh“, sagt sie zum Fenster.',
+  'momente': [
+    {'text': 'Sie sieht zum Mast.', 'knopf': 'Etwas Nettes sagen'},
+    {'text': 'Sie nimmt die Brille ab und setzt sie wieder auf.', 'knopf': 'Husten'},
+    {'text': 'Im Heizkörper tickt es.', 'knopf': 'Die Frage erklären'},
+    {'text': 'Sie atmet ein.', 'knopf': 'Ihren Satz beenden'},
+  ],
+};

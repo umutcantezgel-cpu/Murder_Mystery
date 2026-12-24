@@ -1,0 +1,26 @@
+{
+ "settingId": "hanghaus_martin",
+ "schauplatz": "Das Haus am Hang am Martinstag",
+ "datum": "heute",
+ "darstellung": {
+  "palette": {
+   "background": "#090b12",
+   "floor": "#645443",
+   "floorAlt": "#58493a",
+   "wall": "#3f4a52",
+   "wallTop": "#5a6871",
+   "trim": "#c79a44",
+   "accent": "#e0803c",
+   "light": "#ffd6a0",
+   "danger": "#b4342f",
+   "text": "#f3ecdf",
+   "fog": "#111620"
+  },
+  "wetter": "snow",
+  "blitze": false,
+  "tagLicht": 0.7,
+  "nachtLicht": 0.13,
+  "ratsraum": "eingang",
+  "vorlage": "content/scenarios/ravensmoor.json"
+ }
+}

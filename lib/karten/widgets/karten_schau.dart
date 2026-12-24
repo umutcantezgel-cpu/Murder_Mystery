@@ -3,6 +3,7 @@ import 'package:mordakte_core/runden.dart';
 
 import '../../l10n/lookup.dart';
 import '../../stil/stil.dart';
+import '../../ui/als_bild.dart';
 import '../katalog_laden.dart';
 import 'karten_ansicht.dart';
 import 'karten_neigung.dart';
@@ -74,14 +75,22 @@ class KartenSchau extends StatelessWidget {
           const SizedBox(height: MMass.s16),
           Align(
             alignment: Alignment.centerLeft,
-            child: DecoratedBox(
-              decoration: BoxDecoration(boxShadow: [BoxShadow(color: kartenGrundfarbe(def, figur).withValues(alpha: 0.45), blurRadius: 60)]),
-              child: KartenNeigung(
-                glanz: def.seltenheit == Seltenheit.gewoehnlich ? Colors.white : f.seltenheit(seltenheitStufe(def.seltenheit).index),
-                child: bekannt
-                    ? KartenKarte(def: def, figur: figur, breite: _breite)
-                    : UnbekannteKarte(breite: _breite, def: def, figur: figur, semantik: l.karten_unbekannt_semantik(figurName ?? def.figur)),
-              ),
+            child: Stack(
+              clipBehavior: Clip.none,
+              children: [
+                Positioned.fill(
+                  child: AlsBild(
+                    rand: 110,
+                    child: DecoratedBox(decoration: BoxDecoration(boxShadow: [BoxShadow(color: kartenGrundfarbe(def, figur).withValues(alpha: 0.45), blurRadius: 60)])),
+                  ),
+                ),
+                KartenNeigung(
+                  glanz: def.seltenheit == Seltenheit.gewoehnlich ? Colors.white : f.seltenheit(seltenheitStufe(def.seltenheit).index),
+                  child: bekannt
+                      ? KartenKarte(def: def, figur: figur, breite: _breite)
+                      : UnbekannteKarte(breite: _breite, def: def, figur: figur, semantik: l.karten_unbekannt_semantik(figurName ?? def.figur)),
+                ),
+              ],
             ),
           ),
           const SizedBox(height: MMass.s20),

@@ -120,7 +120,10 @@ enum HandgriffArt {
   blindekuh,
 
   /// Mit dem Bleistift über ein leeres Blatt reiben, bis die durchgedrückte Schrift zu lesen ist.
-  schraffur;
+  schraffur,
+
+  /// Weichen stellen und Büchsen durch eine alte Rohrpost schicken.
+  rohrpost;
 
   static HandgriffArt? von(Object? wort) {
     for (final a in values) {
