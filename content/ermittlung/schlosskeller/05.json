@@ -285,7 +285,8 @@
      "text": "Die Abdrücke messen",
      "zeilen": [
       "Das große Knie ist so breit wie dein Notizbuch. Das kleine hat Rillen. Wer trägt heute Abend Cord?"
-     ]
+     ],
+     "raetsel": "r_pfuetze5"
     }
    ]
   },
@@ -336,6 +337,33 @@
       "f_gurt"
      ],
      "raetsel": "r_probe"
+    }
+   ]
+  },
+  {
+   "id": "stuhl5",
+   "ort": [
+    15.5,
+    13.5
+   ],
+   "titel": "Der Platz neben Olli",
+   "text": [
+    "Neunzehn Stühle stehen im Halbkreis. Einer fehlt darin. Er steht hier, genau neben Ollis, und niemand hat sich daraufgesetzt."
+   ],
+   "wenn": [
+    "f_handschuh_rechts"
+   ],
+   "handgriffe": [
+    {
+     "id": "danebensetzen",
+     "text": "Dich danebensetzen",
+     "zeilen": [
+      "Jetzt sitzen zwei in der Mitte. Im Halbkreis scharrt jemand mit den Füßen. Sibel rückt ihren Stuhl ein kleines Stück näher."
+     ],
+     "gibt": [
+      "m_daneben5"
+     ],
+     "raetsel": "r_olli5"
     }
    ]
   },
@@ -1368,7 +1396,8 @@
     "f_wachsprobe",
     "f_azra",
     "f_kein_kaminsaal",
-    "f_marek_eis"
+    "f_marek_eis",
+    "m_daneben5"
    ],
    "gibt": [
     "f_olli_wahr"
@@ -1396,6 +1425,135 @@
   }
  ],
  "raetsel": [
+  {
+   "id": "r_pfuetze5",
+   "art": "handgriff",
+   "titel": "Hinter dem Tischtuch",
+   "text": [],
+   "hilfen": [
+    "Leuchte über den nassen Staub zwischen Tischtuch und Wand.",
+    "Der große Abdruck liegt links, der kleine mit den Rillen rechts daneben."
+   ],
+   "geloest": [],
+   "szene": {
+    "titel": "Hinter dem Tischtuch",
+    "auftrag": "Hier haben zwei gekniet. Finde beide Abdrücke.",
+    "handgriff": "nahaufnahme",
+    "grund": "stein",
+    "licht": "dunkel",
+    "funde": [
+     {
+      "was": "knieabdruck",
+      "x": 33,
+      "y": 58,
+      "gross": 1.35,
+      "dreh": -8,
+      "id": "gross",
+      "name": "Ein großes Knie",
+      "text": "So breit wie dein Notizbuch. Der Stoff war glatt, eine Arbeitshose vielleicht. Wer so kniet, macht sich klein."
+     },
+     {
+      "was": "cordabdruck",
+      "x": 66,
+      "y": 50,
+      "gross": 0.95,
+      "dreh": 14,
+      "id": "klein",
+      "name": "Ein kleines Knie",
+      "text": "Feine Rillen, eine neben der anderen. Das ist Cord. Es kniete so dicht daneben, dass kein Blatt dazwischenpasst."
+     }
+    ],
+    "dinge": [
+     {
+      "was": "eis",
+      "x": 48,
+      "y": 36,
+      "gross": 0.7,
+      "id": "eis1",
+      "text": "Der letzte Rest von einem Eiswürfel. Er kam aus einer Hand, nicht aus der Zange."
+     },
+     {
+      "was": "eis",
+      "x": 56,
+      "y": 74,
+      "gross": 0.45,
+      "dreh": 40,
+      "id": "eis2"
+     },
+     {
+      "was": "loeffel",
+      "x": 82,
+      "y": 78,
+      "dreh": -40,
+      "id": "zange",
+      "text": "Azras Zuckerzange, die eigentlich ein Löffel ist. Sie behauptet, das sei Jugendstil."
+     },
+     {
+      "was": "kruemel",
+      "x": 18,
+      "y": 28,
+      "id": "kruemel"
+     }
+    ]
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_olli5",
+   "art": "handgriff",
+   "titel": "Der zweite Stuhl",
+   "text": [],
+   "hilfen": [],
+   "geloest": [],
+   "szene": {
+    "titel": "Der zweite Stuhl",
+    "auftrag": "Alle sehen her. Sag nicht zu viel.",
+    "handgriff": "befragen",
+    "person": "olli",
+    "schritte": [
+     {
+      "art": "ton",
+      "miene": "traurig",
+      "text": "Stell dich ruhig zu den anderen. Ist nicht schön, wenn man neben mir steht.",
+      "antworten": [
+       {
+        "gut": 2,
+        "miene": "freundlich",
+        "text": "„Ich stehe nicht. Ich sitze.“",
+        "antwort": "„Stimmt“, sagt er. Er rückt mit seinem Stuhl ein Stück zur Seite, obwohl Platz genug ist."
+       },
+       {
+        "gut": 1,
+        "miene": "ruhig",
+        "text": "„Das mit der Tür weiß ich längst.“",
+        "antwort": "„Du schon“, sagt er. „Die nicht.“ Er zeigt mit dem Kinn auf achtzehn Leute."
+       },
+       {
+        "gut": 0,
+        "miene": "erschrocken",
+        "text": "„Dann sag doch einfach, wo du warst!“",
+        "antwort": "Er zieht den Kopf ein. Viel hilft das bei ihm nicht."
+       }
+      ]
+     },
+     {
+      "art": "schweigen",
+      "miene": "traurig",
+      "sekunden": 8,
+      "text": "Ich war nicht im Kaminsaal. Also. Ich war …",
+      "zeilen": [
+       "Eigentlich ein schöner Abend. Bis auf alles.",
+       "Deine Girlande hängt schief. Soll ich?",
+       "Ich kann auch einfach nichts sagen. Das kann ich gut."
+      ],
+      "antwort": "„Siehst du“, sagt er. „Jetzt hast du mir geholfen. Das ist nett. Aber dann höre ich immer auf.“ Er holt noch einmal Luft.",
+      "satz": "Ich war bei jemandem, der Angst hatte. Mehr sag ich nicht. Das gehört nicht mir."
+     }
+    ],
+    "satz": "Du kannst jetzt fragen. Vor allen. Ich glaub, ich kann das, wenn du da sitzen bleibst."
+   },
+   "funde": {}
+  },
   {
    "id": "r_wachs",
    "art": "zuordnen",
@@ -1551,6 +1709,7 @@
    "id": "z_frei",
    "text": "Hol Olli aus der Mitte.",
    "hilfen": [
+    "Neben Olli steht ein leerer Stuhl. Setz dich erst einmal zu ihm.",
     "Verhöre Olli vor allen anderen.",
     "Verbinde im Notizbuch die Wachsprobe mit der Hand im Dunkeln.",
     "Verbinde auch den Gurt mit dem, was Can an der Klappe gespürt hat."

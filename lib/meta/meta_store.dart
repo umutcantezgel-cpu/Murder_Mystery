@@ -605,6 +605,28 @@ class MetaStore extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// „Dein Büro“ (`lib/buero/stand.dart`): was wo steht, Farben, Besuche.
+  Map<String, Object?> get buero => switch (_get('buero')) { null || '' => const {}, final v => (jsonDecode(v) as Map).cast() };
+  void sichereBuero(Map<String, Object?> stand) {
+    _put('buero', jsonEncode(stand));
+    notifyListeners();
+  }
+
+  /// Alle Sterne aus Kapiteln, Nachteinsätzen, Beschattungen, dem Puppenhaus und dem Ohrenzeugen. Jeder richtig
+  /// gelöste Fall des Tages, jeder überzeugte Stuhl vor Gericht und jeder Gefallen in der Altstadt zählt einen dazu.
+  int get sterneGesamt {
+    return [
+      for (final e in _ermittlungen.values) e.sterne,
+      for (final e in _einsaetze.values) e.anzahl,
+      for (final b in _beschattungen.values) [1, 2, 4].where((s) => b & s != 0).length,
+      ...naechte.values,
+      for (final s in baender.values) s.clamp(0, 3),
+      for (final t in _tagesfaelle.values) if (t.ergebnis > 0) 1,
+      for (final akte in _kennungen('gericht.')) stuehle(akte) ?? 0,
+      (altstadt?['erledigt'] as List? ?? const []).length,
+    ].fold(0, (n, s) => n + s);
+  }
+
   /// Verhandlungen (`lib/geschichte/verhandlung.dart`): die meisten überzeugten Stühle und, solange eine läuft, ihr Stand.
   Map<String, Object?> _gericht(String akte) => switch (_get('gericht.$akte')) { null || '' => const {}, final v => (jsonDecode(v) as Map).cast() };
   int? stuehle(String akte) => _gericht(akte)['beste'] as int?;
@@ -1036,6 +1058,12 @@ class MetaStore extends ChangeNotifier {
   // --- Persistenz --------------------------------------------------------------
 
   String? _get(String k) => _prefs != null ? _prefs.getString('mordakte.$k') : _memory[k];
+
+  /// Alles, was unter [anfang] gespeichert ist, ohne diesen Anfang.
+  Iterable<String> _kennungen(String anfang) {
+    final ganz = _prefs == null ? anfang : 'mordakte.$anfang';
+    return (_prefs?.getKeys() ?? _memory.keys).where((k) => k.startsWith(ganz)).map((k) => k.substring(ganz.length));
+  }
 
   void _put(String k, String v) {
     if (_prefs != null) {

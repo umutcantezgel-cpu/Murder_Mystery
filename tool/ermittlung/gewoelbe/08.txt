@@ -22,7 +22,7 @@ In deiner Tasche liegen jetzt zwei Zettel übereinander, so wie sie einmal gehan
 Es sind nur elf Wörter mehr. Damit hätte man sich eine ganze Nacht sparen können.
 = It is only a few more words. They could have saved a whole night.
 
-@personen burgwart=2.5/17.5 diyar=4.5/14.5 jonas=9.5/20.5 paulina=11.5/14.5 selin=2.5/18.5 amar=8.5/20.5 elif=an_der_festtafel derya=platz_derya kamil=14.5/18.5 adnan=am_sicherungskasten tomasz=17.5/19.5 annika=11.5/16.5 rojda=an_der_nische emre=12.5/18.5 merle=5.5/2.5 lejla=4.5/18.5 henrik=6.5/13.5 zofia=9.5/8.5 berfin=22.5/1.5 dino=17.5/2.5 azad=an_der_fotowand
+@personen burgwart=2.5/17.5 diyar=4.5/14.5 jonas=9.5/20.5 paulina=11.5/14.5 selin=2.5/18.5 amar=8.5/20.5 elif=an_der_festtafel derya=platz_derya kamil=13.5/18.5 adnan=am_sicherungskasten tomasz=17.5/19.5 annika=12.5/16.5 rojda=an_der_nische emre=12.5/18.5 merle=5.5/2.5 lejla=4.5/18.5 henrik=6.5/13.5 zofia=9.5/8.5 berfin=22.5/1.5 dino=17.5/2.5 azad=an_der_fotowand
 @neu fatma coat=#6B1D2F skin=#e6be9e hair=#2b1d14 hat=kopftuch headColor=#9A8C98 build=slim outfit=dress gender=w
 # Fatma
 = Fatma
@@ -116,6 +116,7 @@ Niemand hat den Satz des Burgwarts zerschnitten. Man hat ihm Papier geschenkt, a
 = Nobody cut up the warden’s sentence. They gave him paper too small for a whole sentence, and then they waited for half a year.
 
 // ------------------------------------------------------------- Möbel
+@ding torhaus_tuer offen
 @ding waeschekorb
 Jemand hat das Laken Nummer sieben hineingelegt, gefaltet, Ecke auf Ecke. An der Wimper klebt ein Zettel: „Entschuldigung an das Laken.“
 = Somebody has put sheet number seven in here, folded, corner to corner. A note is stuck to the eyelash: “Sorry, sheet.”

@@ -12,6 +12,7 @@ if [ "${1:-}" = "--pruefen" ]; then
   dart run tool/bollwerk/kanon_einbetten.dart --pruefe
   bash tool/kanon_neu.sh --pruefen
   python3 tool/inhalt_kennung.py --pruefen
+  python3 tool/stimmen/liste.py --pruefen
   exit 0
 fi
 python3 tool/schema_akte.py
@@ -19,3 +20,4 @@ python3 tool/schema_akte.py
 dart run tool/bollwerk/kanon_einbetten.dart
 bash tool/kanon_neu.sh
 python3 tool/inhalt_kennung.py
+python3 tool/stimmen/liste.py > /dev/null

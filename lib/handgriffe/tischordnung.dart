@@ -394,7 +394,9 @@ class _Tischbild {
     r = math.min(math.min(40, frei.height * (beet ? 0.06 : 0.07)), frei.width / (mehr + 1.4) / 2.35);
     final zeile = r * 2 + _namen;
     ablage = Rect.fromLTRB(frei.left, frei.bottom - zeile * reihen - 4, frei.right, frei.bottom);
-    final feld = Rect.fromLTRB(frei.left, frei.top, frei.right, ablage.top - 6), seite = r * 2.3;
+    // Schilder unter der unteren Reihe brauchen Platz, sonst liegen sie unter den Wartenden.
+    final vorn = spiel.oben + spiel.rechts, schilder = !beet && spiel.marken.any((m) => m.stellen.any((i) => i >= vorn && i < vorn + spiel.unten));
+    final feld = Rect.fromLTRB(frei.left, frei.top, frei.right, ablage.top - (schilder ? 32 : 6)), seite = r * 2.3;
     final hoch = math.min(feld.height - r * 4.7 - 52, 190.0), breite = math.min(feld.width - seite * 2 + r * 0.7, mehr * r * 3.4);
     tisch = Rect.fromCenter(center: Offset(feld.center.dx, feld.center.dy + r * 0.35 - 6), width: breite, height: math.max(60, hoch));
     grund = rastere(pixel * dichte, (c) {

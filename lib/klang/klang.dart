@@ -369,14 +369,14 @@ class Klang {
   /// Spielt genau diese Datei (`donner2`, `szene_hufe`, `fern_bahn1`), jedes Mal
   /// gleich: für Rätsel, in denen man Geräusche vergleicht. Was vorher so klang,
   /// hört auf.
-  void einmal(String datei, {double laut = 1, double tonhoehe = 1}) {
+  void einmal(String datei, {double laut = 1, double tonhoehe = 1, double lage = 0}) {
     einmalStopp();
     if (!_bereit || !an.value) return;
     final nr = _einmalNr, uhr = Stopwatch()..start();
     void los(AudioSource? q) {
       if (q == null || nr != _einmalNr || !an.value || uhr.elapsed > _zuSpaet) return;
       _versuche((s) {
-        final h = _einmalGriff = s.play(q, volume: (laut * effekte * (datei.startsWith('fern_') ? 2.2 : 1)).clamp(0.0, 1.6));
+        final h = _einmalGriff = s.play(q, volume: (laut * effekte * (datei.startsWith('fern_') ? 2.2 : 1)).clamp(0.0, 1.6), pan: lage.clamp(-1.0, 1.0));
         if (tonhoehe != 1) s.setRelativePlaySpeed(h, tonhoehe);
       });
     }

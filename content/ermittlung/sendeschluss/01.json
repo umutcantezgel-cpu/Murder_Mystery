@@ -2113,7 +2113,10 @@
     "hedda": "am_mischpult",
     "vera": "am_papierfarn",
     "thea": "am_sesseltischchen",
-    "marlies": "am_frisierstuhl",
+    "marlies": [
+     25.5,
+     11.5
+    ],
     "bruno": "an_kamera_2",
     "poldi": "am_geraeuschetisch",
     "enzo": "am_lichtpult"

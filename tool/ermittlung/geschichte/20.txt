@@ -1925,7 +1925,7 @@ Sie holt etwas aus der Brusttasche. Es ist in Klebeband eingeschlagen, damit es 
 # Was Maike getan hat
 = What Maike did
 Mit elf hat sie die Post geholt und den Brief gelesen. Ihr Vater war ein Jahr tot. Sie wollte nur nicht, dass jemand auf seinem Stuhl sitzt. Am selben Tag sang sie mit dem Schulchor im Haus am Hang. Dort fragte eine alte Dame: „Möchtest du die untere Hälfte behalten?“
-= When she was eleven she fetched the post and read the letter. Her father had been dead for a year. She just didn’t want anybody to sit on his chair. That same day she sang with the school choir at the House on the Slope. An old lady there asked her: “Would you like me to keep the bottom half?”
+= When she was eleven she fetched the post and read the letter. Her father had been dead for a year. She just didn’t want anybody to sit on his chair. That same day she sang with the school choir at Hillside House. An old lady there asked her: “Would you like me to keep the bottom half?”
 - Heute Nacht: holt sie es nach
 = Tonight: she is making up for it
 @fakt f_streifen20 schrift bleibt

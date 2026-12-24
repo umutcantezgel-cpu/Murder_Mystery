@@ -9,6 +9,8 @@ import '../abend/online/beitreten_seite.dart';
 import '../abend/online/gast_seite.dart';
 import '../abend/online/gastgeber_lobby.dart';
 import '../abend/online/online_halter.dart';
+import '../buero/rueckweg.dart';
+import '../buero/seite.dart';
 import '../detektei/akte_seite.dart';
 import '../detektei/detektei_seite.dart';
 import '../detektei/druckmappe_seite.dart';
@@ -112,6 +114,7 @@ abstract final class Routes {
   /// Beschattungen: Auswahl und ein einzelner Auftrag.
   static const altstadt = '/altstadt';
   static const ohrenzeuge = '/ohrenzeuge';
+  static const buero = '/buero';
   static const puppenhaus = '/puppenhaus';
   static const puppenrunde = '/puppenhaus/runde';
   static const puppenrundeTreffen = '/gemeinsam?ziel=${RundenKapitel.puppenhaus}';
@@ -240,7 +243,8 @@ GoRouter buildRouter(AppState app, {String initialLocation = Routes.start, Abend
     // Lobby und Gastseite gibt es nur mit einer bestehenden Online-Verbindung.
     if (loc == Routes.abendLobby && online != null && online.dienst == null) return Routes.start;
     if (loc == Routes.gast && online != null && online.gast == null) return Routes.start;
-    return null;
+    // Wer aus dem Büro kam, geht auch dorthin zurück.
+    return Rueckweg.umleiten(loc, Routes.buero);
   },
   routes: [
     GoRoute(path: Routes.detektei, pageBuilder: (c, s) => _fade(c, s, const DetekteiSeite())),
@@ -252,6 +256,7 @@ GoRouter buildRouter(AppState app, {String initialLocation = Routes.start, Abend
         return _fade(c, s, AktenMusik(akte: id, child: _zurueckNach(Routes.start, AkteSeite(akteId: id))));
       },
     ),
+    GoRoute(path: Routes.buero, pageBuilder: (c, s) => _fade(c, s, const BueroSeite())),
     GoRoute(path: Routes.altstadt, pageBuilder: (c, s) => _fade(c, s, const AltstadtSeite())),
     GoRoute(path: Routes.puppenrunde, pageBuilder: (c, s) => _fade(c, s, _zurueckNach(Routes.gemeinsam, const PuppenrundeSeite()))),
     GoRoute(

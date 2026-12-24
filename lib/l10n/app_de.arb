@@ -81,8 +81,6 @@
   "party_solo_vorherige": "Vorherige Gespräche",
   "party_solo_fertig": "Alle Aussagen gehört. Jetzt entscheidest du auf der Karte.",
   "party_solo_gruppenwahl": "Die Gäste haben heimlich entschieden, ob sie dir helfen. Nur wer es war, kann dir dabei schaden. Wer was gewählt hat, erfährst du nicht.",
-  "party_solo_gast": "Diese Figur wird vom Spiel übernommen.",
-  "party_solo_npc": "Gast ohne Stimmrolle",
   "party_solo_notizen": "Gehörte Gespräche",
   "hub_section_classic": "Klassische Fälle",
   "hub_section_meta": "Sammlung und Profil",
@@ -1105,11 +1103,11 @@
   "party_zug_erfolg": "Erfolg",
   "party_zug_teilerfolg": "Teilerfolg",
   "party_zug_pech": "Pech",
-  "party_zug_erfolg_folge": "Der Fund wird frei. Du gewinnst 7 Nachtminuten.",
-  "party_zug_teilerfolg_folge": "Der Fund wird frei. Die Auswahl bleibt unverändert.",
-  "party_zug_pech_folge": "Noch kein Fund. Eine Marke dazu; danach Nochmal oder Umweg.",
-  "party_zug_auftakt_folge": "Probewurf ohne Fund oder Zeitkosten. Pech schenkt eine Marke.",
-  "party_zug_rechnung": "2W6: {a} + {b} + {mod} = {summe} · Anlauf {anlauf}",
+  "party_zug_erfolg_folge": "Du bekommst den Fund und gewinnst 7 Nachtminuten.",
+  "party_zug_teilerfolg_folge": "Du bekommst den Fund. Zeit gewinnst du dabei nicht.",
+  "party_zug_pech_folge": "Bei Pech gibt es noch keinen Fund, aber eine Marke. Dann versuchst du es noch einmal oder nimmst einen Umweg.",
+  "party_zug_auftakt_folge": "Das ist nur ein Probewurf: Er bringt keinen Fund und kostet keine Zeit. Bei Pech bekommst du eine Marke.",
+  "party_zug_rechnung": "Gewürfelt: {a} und {b}, Bonus {mod}, zusammen {summe} · Anlauf {anlauf}",
   "@party_zug_rechnung": {
     "placeholders": {
       "a": {
@@ -7684,6 +7682,14 @@
   "@abzeichen_reihum": {"description": "Abzeichen fürs Puppenhaus"},
   "abzeichen_reihum_text": "Spiel „Reihum der Dieb“ mit anderen bis zum Ende.",
   "@abzeichen_reihum_text": {"description": "Abzeichen fürs Puppenhaus"},
+  "abzeichen_gaeste": "Volles Haus",
+  "@abzeichen_gaeste": {"description": "Abzeichen für dein Büro"},
+  "abzeichen_gaeste_text": "Empfang fünfundzwanzig Besuche in deinem Büro.",
+  "@abzeichen_gaeste_text": {"description": "Abzeichen für dein Büro"},
+  "abzeichen_wunschlos": "Wunschlos glücklich",
+  "@abzeichen_wunschlos": {"description": "Abzeichen für dein Büro"},
+  "abzeichen_wunschlos_text": "Erfüll den Leuten in deinem Büro zwölf Wünsche.",
+  "@abzeichen_wunschlos_text": {"description": "Abzeichen für dein Büro"},
   "phaus_tag_titel": "Nacht des Tages",
   "@phaus_tag_titel": {"description": "Puppenhaus: jeden Tag eine Nacht, Überschrift"},
   "phaus_tag_text": "Jeden Tag eine neue, für alle dieselbe. Montags leicht, sonntags gemein.",
@@ -9116,6 +9122,36 @@
   "@handgriff_daneben_tipp": {"description": "Handgriff Danebensehen"},
   "handgriff_daneben_falsch": "„Ich bin das nicht“, sagt jemand sehr höflich.",
   "@handgriff_daneben_falsch": {"description": "Handgriff Danebensehen"},
+  "handgriff_kuh_hilfe": "Geh dorthin, wo du jemanden hörst, und greif zu.",
+  "@handgriff_kuh_hilfe": {"description": "Handgriff Blinde Kuh (mit verbundenen Augen fangen und erraten)"},
+  "handgriff_kuh_wer": "Wen hast du am Ärmel? Horch, fühl nach und sag den Namen.",
+  "@handgriff_kuh_wer": {"description": "Handgriff Blinde Kuh (mit verbundenen Augen fangen und erraten)"},
+  "handgriff_kuh_horchen": "Horchen",
+  "@handgriff_kuh_horchen": {"description": "Handgriff Blinde Kuh (mit verbundenen Augen fangen und erraten)"},
+  "handgriff_kuh_hand": "Hand",
+  "@handgriff_kuh_hand": {"description": "Handgriff Blinde Kuh (mit verbundenen Augen fangen und erraten)"},
+  "handgriff_kuh_aermel": "Ärmel",
+  "@handgriff_kuh_aermel": {"description": "Handgriff Blinde Kuh (mit verbundenen Augen fangen und erraten)"},
+  "handgriff_kuh_stoss": "Kalt, rund und sehr geduldig. Das war eine Säule oder eine Wand.",
+  "@handgriff_kuh_stoss": {"description": "Handgriff Blinde Kuh (mit verbundenen Augen fangen und erraten)"},
+  "handgriff_kuh_huch": "Huch!",
+  "@handgriff_kuh_huch": {"description": "Handgriff Blinde Kuh (mit verbundenen Augen fangen und erraten)"},
+  "handgriff_kuh_falsch": "„Falsch!“, ruft jemand und ist schon wieder weg.",
+  "@handgriff_kuh_falsch": {"description": "Handgriff Blinde Kuh (mit verbundenen Augen fangen und erraten)"},
+  "handgriff_kuh_tipp": "Ganz in deiner Nähe hält jemand die Luft an und rührt sich nicht mehr.",
+  "@handgriff_kuh_tipp": {"description": "Handgriff Blinde Kuh (mit verbundenen Augen fangen und erraten)"},
+  "handgriff_kuh_tipp_tasten": "Du horchst und fühlst noch einmal in aller Ruhe.",
+  "@handgriff_kuh_tipp_tasten": {"description": "Handgriff Blinde Kuh (mit verbundenen Augen fangen und erraten)"},
+  "handgriff_kuh_tipp_name": "{name} kann es nicht sein.",
+  "@handgriff_kuh_tipp_name": {"description": "Handgriff Blinde Kuh (mit verbundenen Augen fangen und erraten)", "placeholders": {"name": {"type": "String"}}},
+  "handgriff_kuh_tipp_nur": "Es bleibt nur ein Name übrig: {name}.",
+  "@handgriff_kuh_tipp_nur": {"description": "Handgriff Blinde Kuh (mit verbundenen Augen fangen und erraten)", "placeholders": {"name": {"type": "String"}}},
+  "handgriff_kuh_ansage": "Du hörst: {ruf}. {wo, select, links{Links von dir.} rechts{Rechts von dir.} vorn{Vor dir.} other{Hinter dir.}}",
+  "@handgriff_kuh_ansage": {"description": "Handgriff Blinde Kuh (mit verbundenen Augen fangen und erraten)", "placeholders": {"ruf": {"type": "String"}, "wo": {"type": "String"}}},
+  "handgriff_schraffur_hilfe": "Reib mit dem Stift über das Blatt. Die Rillen bleiben weiß.",
+  "@handgriff_schraffur_hilfe": {"description": "Handgriff Schraffur (durchgedrückte Schrift mit dem Bleistift freireiben)"},
+  "handgriff_schraffur_tipp": "Diese Zeile kommt schon durch. Reib weiter.",
+  "@handgriff_schraffur_tipp": {"description": "Handgriff Schraffur (durchgedrückte Schrift mit dem Bleistift freireiben)"},
   "handgriff_rohrpost_hilfe": "Stell erst alle Weichen. Dann zieh für jede Büchse einmal am Hebel.",
   "@handgriff_rohrpost_hilfe": {"description": "Handgriff Rohrpost"},
   "handgriff_rohrpost_hebel": "Hebel ziehen",
@@ -9322,6 +9358,247 @@
   "@beschattung_stern_gestutzt": {"description": "Unter dem Stern fürs unauffällige Folgen: zwei Zahlen", "placeholders": {"a": {"type": "int"}, "b": {"type": "int"}}},
   "befragung_naechste": "Nächste Person wählen",
   "@befragung_naechste": {"description": "Knopf nach einer Befragung im Schlosskeller, allein gespielt: zurück zur Auswahl, wen man als Nächstes befragt"},
+  "solo_fluestern": "Was man dir zuflüstert",
+  "@solo_fluestern": {
+    "description": "Titel, wenn die Gäste dem Detektiv allein mit Bots einen Hinweis geben"
+  },
+  "handgriff_ding_lose": "Das lässt sich beiseiteschieben. Zieh daran.",
+  "@handgriff_ding_lose": {
+    "description": "Nahaufnahme: Antwort auf ein Ding, das man wegziehen kann"
+  },
+  "handgriff_ding_nichts": "Daran ist nichts Besonderes.",
+  "@handgriff_ding_nichts": {
+    "description": "Nahaufnahme: Antwort auf ein Ding ohne eigenen Satz"
+  },
+  "party_solo_karte_ja": "Ja, das mache ich",
+  "@party_solo_karte_ja": {
+    "description": "Abend allein: die gewählte Tat auf der Karte bestätigen"
+  },
+  "party_solo_dank": "Danke fürs Ermitteln und Mitgruseln.",
+  "@party_solo_dank": {
+    "description": "Abend allein: letzter Satz unter dem Schlussbild"
+  },
+  "handgriff_blinken_hilfe": "Halte irgendwo gedrückt, dann sind alle Lampen an. Kurz für einen Punkt, länger für einen Strich.",
+  "@handgriff_blinken_hilfe": {"description": "Handgriff Blinken"},
+  "handgriff_blinken_hilfe_sehen": "Drüben blinkt es. Du schreibst jedes Licht auf.",
+  "@handgriff_blinken_hilfe_sehen": {"description": "Handgriff Blinken"},
+  "handgriff_blinken_hilfe_lesen": "Welcher Buchstabe ist das? Tippe ihn an.",
+  "@handgriff_blinken_hilfe_lesen": {"description": "Handgriff Blinken"},
+  "handgriff_blinken_kurz": "Kurz",
+  "@handgriff_blinken_kurz": {"description": "Handgriff Blinken"},
+  "handgriff_blinken_lang": "Lang",
+  "@handgriff_blinken_lang": {"description": "Handgriff Blinken"},
+  "handgriff_blinken_nochmal": "Noch einmal zusehen",
+  "@handgriff_blinken_nochmal": {"description": "Handgriff Blinken"},
+  "handgriff_blinken_zulang": "Das war zu lang. Achtundzwanzig Lampen gehen aus, und das {b} fängt von vorn an.",
+  "@handgriff_blinken_zulang": {"description": "Handgriff Blinken", "placeholders": {"b": {"type": "String"}}},
+  "handgriff_blinken_zukurz": "Das war zu kurz. Halte das Licht länger. Das {b} fängt von vorn an.",
+  "@handgriff_blinken_zukurz": {"description": "Handgriff Blinken", "placeholders": {"b": {"type": "String"}}},
+  "handgriff_blinken_falsch": "Das sieht nur ähnlich aus. Vergleiche Punkt für Punkt.",
+  "@handgriff_blinken_falsch": {"description": "Handgriff Blinken"},
+  "handgriff_blinken_tipp_kurz": "Alle zählen bis eins. Kurz.",
+  "@handgriff_blinken_tipp_kurz": {"description": "Handgriff Blinken"},
+  "handgriff_blinken_tipp_lang": "Alle zählen bis drei. Lang.",
+  "@handgriff_blinken_tipp_lang": {"description": "Handgriff Blinken"},
+  "handgriff_blinken_ansage": "Der Kai bei Nacht. Halten macht alle Lampen an.",
+  "@handgriff_blinken_ansage": {"description": "Handgriff Blinken"},
+  "handgriff_knoten_hilfe": "Zieh das leuchtende Ende die Punkte entlang.",
+  "@handgriff_knoten_hilfe": {"description": "Handgriff Knoten"},
+  "handgriff_knoten_hilfe_kreuzung": "Tippe eine Kreuzung an: Mal liegt das dünne Tau oben, mal unten. Dann zieh fest.",
+  "@handgriff_knoten_hilfe_kreuzung": {"description": "Handgriff Knoten"},
+  "handgriff_knoten_hilfe_ziehen": "Zieh immer dann, wenn das lange Tau durchhängt.",
+  "@handgriff_knoten_hilfe_ziehen": {"description": "Handgriff Knoten"},
+  "handgriff_knoten_ziehen": "Festziehen",
+  "@handgriff_knoten_ziehen": {"description": "Handgriff Knoten"},
+  "handgriff_knoten_warte": "Jetzt zieht das Meer. Warte, bis das Tau durchhängt.",
+  "@handgriff_knoten_warte": {"description": "Handgriff Knoten"},
+  "handgriff_knoten_tipp": "Diese Kreuzung lag falsch herum. Jetzt stimmt sie.",
+  "@handgriff_knoten_tipp": {"description": "Handgriff Knoten"},
+  "handgriff_knoten_stimmt": "Der Knoten stimmt. Zieh fest, wenn das Tau durchhängt.",
+  "@handgriff_knoten_stimmt": {"description": "Handgriff Knoten"},
+  "handgriff_knoten_ansage": "Kreuzung {nr}: Das dünne Tau liegt {lage, select, unten{unten} other{oben}}.",
+  "@handgriff_knoten_ansage": {"description": "Handgriff Knoten", "placeholders": {"nr": {"type": "int"}, "lage": {"type": "String"}}},
+  "buero_titel": "Dein Büro",
+  "buero_unter": "Richte die Detektei ein, wie sie dir gefällt. Jeder gelöste Fall bringt Sterne für Möbel, Andenken und Besuch.",
+  "buero_marke": "Zuhause",
+  "buero_ab": "Offen nach dem ersten Kapitel der langen Geschichte",
+  "buero_eintreten": "Hineingehen",
+  "buero_verlassen": "Büro verlassen",
+  "buero_laedt": "Marlies schließt auf …",
+  "buero_einrichten": "Einrichten",
+  "buero_fertig": "Fertig",
+  "buero_sterne": "{n} Sterne übrig",
+  "@buero_sterne": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "buero_ansehen": "Ansehen",
+  "buero_hinsetzen": "Hinsetzen",
+  "buero_aufstehen": "Aufstehen",
+  "buero_abheben": "Abheben",
+  "buero_oeffnen": "Öffnen",
+  "buero_lauschen": "Einschalten",
+  "buero_blaettern": "Blättern",
+  "buero_auflegen": "Musik auflegen",
+  "buero_hinausgehen": "Hinausgehen",
+  "buero_spielen": "Anspielen",
+  "buero_zeichnen": "Zeichnen",
+  "buero_hindurchsehen": "Hindurchsehen",
+  "buero_zu_tagesfall": "Fall des Tages",
+  "buero_zu_geschichte": "Alle Fälle",
+  "buero_zu_radio": "Nachtradio",
+  "buero_zu_kartei": "Personenkartei",
+  "buero_zu_akte": "Akte aufschlagen",
+  "buero_zu_asservate": "Asservatenkammer",
+  "buero_zu_wege": "Weggabelungen",
+  "buero_zu_profil": "Dein Ausweis",
+  "buero_zu_post": "Zustellungen",
+  "buero_zu_abzeichen": "Abzeichen",
+  "buero_zu_gemeinsam": "Gemeinsam ermitteln",
+  "buero_zu_sammlung": "Sammlung",
+  "buero_zu_ablage": "Ablage sortieren",
+  "buero_zu_puppenhaus": "Puppenhaus",
+  "buero_zu_altstadt": "In die Altstadt",
+  "buero_zu_beschattung": "Jemanden beschatten",
+  "buero_zu_einsatz": "Nachteinsatz",
+  "buero_weiter_mit": "Weiter mit {titel}",
+  "@buero_weiter_mit": {
+    "placeholders": {
+      "titel": {
+        "type": "String"
+      }
+    }
+  },
+  "buero_alles_geloest": "Kein offener Fall. Der Schreibtisch ist leer, und das ist ein seltsames Gefühl.",
+  "buero_telefon_klingelt": "Das Telefon klingelt.",
+  "buero_es_klopft": "Es klopft. {wer} ist da.",
+  "@buero_es_klopft": {
+    "placeholders": {
+      "wer": {
+        "type": "String"
+      }
+    }
+  },
+  "buero_gruppe_andenken": "Andenken",
+  "buero_gruppe_sitzen": "Sitzen",
+  "buero_gruppe_tische": "Tische",
+  "buero_gruppe_schraenke": "Schränke",
+  "buero_gruppe_licht": "Licht",
+  "buero_gruppe_gruen": "Pflanzen",
+  "buero_gruppe_boden": "Teppiche",
+  "buero_gruppe_klang": "Klang",
+  "buero_gruppe_kurios": "Kurioses",
+  "buero_gruppe_hof": "Hof",
+  "buero_gruppe_haus": "Lager",
+  "buero_gruppe_farbe": "Wände und Böden",
+  "buero_einwand_boden": "Hier ist kein Boden.",
+  "buero_einwand_besetzt": "Hier steht schon etwas.",
+  "buero_einwand_draussen": "Das gehört in den Hof.",
+  "buero_einwand_drinnen": "Das gehört ins Haus.",
+  "buero_einwand_tuer": "Vor der Tür muss es frei bleiben.",
+  "buero_einwand_weg": "So käme niemand mehr vorbei.",
+  "buero_fest": "Das ist eingebaut und bleibt hier.",
+  "buero_farbe": "Farbe",
+  "buero_zurueckgeben": "Zurückgeben",
+  "buero_ins_lager": "Ins Lager",
+  "buero_kostet": "{n, plural, =1{1 Stern} other{{n} Sterne}}",
+  "@buero_kostet": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "buero_umsonst": "geschenkt",
+  "buero_steht_schon": "steht schon",
+  "buero_zu_teuer": "{n, plural, =1{Dafür fehlt noch ein Stern.} other{Dafür fehlen noch {n} Sterne.}}",
+  "@buero_zu_teuer": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "buero_nach_kapitel": "Kommt nach {titel}",
+  "@buero_nach_kapitel": {
+    "placeholders": {
+      "titel": {
+        "type": "String"
+      }
+    }
+  },
+  "buero_lager_leer": "Das Lager ist leer. Hierher kommt, was du aus dem Haus wegräumst.",
+  "buero_zuruecksetzen": "Alles wie am ersten Tag",
+  "buero_zuruecksetzen_frage": "Alles wieder so hinstellen wie am ersten Tag? Deine Sterne bekommst du zurück.",
+  "buero_hilfe_tippen": "Möbel antippen, dann ziehen. Neues aus der Schublade ins Zimmer ziehen oder antippen.",
+  "buero_hilfe_tasten": "Klicke auf ein Möbel und ziehe es an seinen neuen Platz. Neues ziehst du aus der Schublade ins Zimmer.",
+  "buero_woher": "Sterne gibt es überall: für Kapitel, Nachteinsätze, Beschattungen, das Puppenhaus, den Fall des Tages, das Gericht und Gefallen in der Altstadt.",
+  "buero_wuensche": "Wünsche",
+  "buero_wunsch_erfuellt": "Wunsch erfüllt",
+  "buero_wunsch_lohn": "{n} Sterne dazu",
+  "@buero_wunsch_lohn": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "buero_gaestebuch": "Gästebuch",
+  "buero_gaestebuch_leer": "Noch war niemand da. Nach jedem gelösten Fall kommt früher oder später Besuch.",
+  "buero_gaestebuch_vorn": "Wer hier war, steht drin. Wer fehlt, kommt noch.",
+  "buero_blatt_zurueck": "Zurückblättern",
+  "buero_blatt_vor": "Weiterblättern",
+  "buero_will_reden": "{wer} möchte dir etwas sagen.",
+  "@buero_will_reden": {
+    "placeholders": {
+      "wer": {
+        "type": "String"
+      }
+    }
+  },
+  "buero_stand": "{besuche, plural, =0{Noch kein Besuch} =1{Ein Besuch} other{{besuche} Besuche}}, {moebel, plural, =0{keine eigenen Möbel} =1{ein eigenes Möbel} other{{moebel} eigene Möbel}}",
+  "@buero_stand": {
+    "placeholders": {
+      "besuche": {
+        "type": "int"
+      },
+      "moebel": {
+        "type": "int"
+      }
+    }
+  },
+  "buero_gesperrt": "Öffnet, wenn der verschlossene Schrank offen ist: erstes Kapitel der Geschichte.",
+  "buero_wand": "Wandfarbe",
+  "buero_boden_in": "Boden: {raum}",
+  "@buero_boden_in": {
+    "placeholders": {
+      "raum": {
+        "type": "String"
+      }
+    }
+  },
+  "buero_wand_gruen": "Tannengrün",
+  "buero_wand_nachtblau": "Nachtblau",
+  "buero_wand_kirschrot": "Kirschrot",
+  "buero_wand_senf": "Senfgelb",
+  "buero_wand_petrol": "Petrol",
+  "buero_wand_altrosa": "Altrosa",
+  "buero_wand_grau": "Grau",
+  "buero_wand_hell": "Sandhell",
+  "buero_boden_parquet": "Parkett",
+  "buero_boden_planks": "Dielen",
+  "buero_boden_carpet": "Teppichboden",
+  "buero_boden_checker": "Schachbrett",
+  "buero_boden_tiles": "Fliesen",
+  "buero_boden_linoleum": "Linoleum",
+  "buero_boden_stone": "Stein",
+  "buero_boden_gravel": "Kies",
+  "buero_boden_grass": "Gras",
+  "buero_boden_gasse": "Kopfstein",
+  "buero_boden_snow": "Schnee",
   "ohr_titel": "Ohrenzeuge",
   "ohr_unter": "Du siehst nichts. Du hörst alles.",
   "ohr_marke": "Acht Kisten Tonband",

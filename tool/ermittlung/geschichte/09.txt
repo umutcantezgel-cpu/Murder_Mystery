@@ -2181,7 +2181,7 @@ hedda: Und die da? Ohne sie findet da oben niemand etwas wieder. Mit ihnen auch 
 = “Those are yours. You take them yourself.”
 Hedda denkt nach. Dann ruft sie auf den Flur: „Herr Wenk! Ist im Wäschewagen noch Platz?“ Das Quietschen kommt so schnell, als hätte es schon hinter der Tür gestanden.
 = Hedda thinks about it. Then she calls out into the corridor: “Mr. Wenk! Is there any room left in the laundry cart?” The squeak comes so quickly that it might have been waiting outside the door.
-+personen hedda=am_gaestebuch marlies=eingang_mitte wachsmuth=vor_der_pforte habicht=19.5/17.5 nothnagel=am_christbaum wenk=an_den_briefkaesten brenner=vor_der_pforte
++personen hedda=am_gaestebuch marlies=eingang_mitte wachsmuth=vor_der_pforte habicht=19.5/17.5 nothnagel=am_christbaum wenk=an_den_briefkaesten brenner=22.5/15.5
 
 // ============================================================= Hinaus
 @ziel z_hinaus9 wenn=wahl:mantel9e=ich9b|wahl:mantel9e=hedda9b fertig=ereignis:hinaus9

@@ -1406,7 +1406,10 @@
    "titel": "Zwölf vor zwölf",
    "personen": {
     "merle": "an_der_toilette",
-    "jonas": "an_der_dritten_zinne",
+    "jonas": [
+     22.5,
+     1.5
+    ],
     "rojda": "am_sicherungskasten",
     "tomasz": [
      13.5,

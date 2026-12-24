@@ -48,7 +48,7 @@ class _ResuemeeBildschirmState extends State<ResuemeeBildschirm> {
         kennungen: s.erzaehler,
         kulisse: 3,
         marke: _runde,
-        titel: s.ui('ui.resuemee.bonus_titel'),
+        titel: s.solo ? oberflaeche.solo_fluestern : s.ui('ui.resuemee.bonus_titel'),
         figuren: (context, nr) => Personenreihe(leute: [for (final r in s.besetzt) (look: s.figurAussehen(r), farbe: s.figurFarbe(r), hell: false)]),
         danach: [PartyKnopf(text: s.ui('ui.allgemein.weiter'), onPressed: s.kannWeiter ? s.weiter : null)],
       );

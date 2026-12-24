@@ -2070,4 +2070,4 @@ walter: Nein.
 = No.
 Aus der letzten Dachrinne fällt ein Tropfen. Dann ist es Frühling.
 = A single drop falls from the last gutter. Then it is spring.
-+personen brenner=am_schachklub walter=22.5/9.5
++personen brenner=am_schachklub walter=21.5/9.5

@@ -66,9 +66,26 @@ class ScenarioDef {
   /// Dieselbe Welt mit anderen Untersuchungsstellen und Personen (Ermittlungskapitel).
   ScenarioDef mit({required List<HotspotDef> hotspots, required List<SuspectDef> suspects}) => _kopie(hotspots: hotspots, suspects: suspects);
 
+  /// Dieselben Räume, anders eingerichtet: Möbel, Böden und Farben der Wände („Dein Büro“). Die eigene
+  /// Kennung [id] sagt dem Renderer, dass er neu zeichnen muss.
+  ScenarioDef eingerichtet({required String id, required List<PropDef> props, required List<RoomDef> rooms, Map<String, String> palette = const {}, String? weather}) => _kopie(
+        id: id,
+        map: MapDef(rows: map.rows, rooms: rooms, props: props, spawn: map.spawn, councilRoom: map.councilRoom, bauten: map.bauten),
+        theme: ThemeDef(
+          palette: {...theme.palette, ...palette},
+          weather: weather ?? theme.weather,
+          lightning: weather == null && theme.lightning,
+          backdrop: theme.backdrop,
+          dayAmbient: theme.dayAmbient,
+          nightAmbient: theme.nightAmbient,
+        ),
+      );
+
   /// Dieselbe Welt, in der einige Räume fehlen, etwa eine Barkasse, die noch unterwegs ist. Sie hat eine
-  /// eigene Kennung, damit der Renderer sie als andere Szene erkennt.
-  ScenarioDef ohneRaeume(Set<String> weg) => weg.isEmpty ? this : _kopie(id: '$id/ohne_${(weg.toList()..sort()).join('_')}', map: map.ohne(weg));
+  /// eigene Kennung, damit der Renderer sie als andere Szene erkennt. In [weg] dürfen auch Möbel stehen,
+  /// [moebel] sind dann ihre Kacheln (`RaumGraph.kacheln`).
+  ScenarioDef ohneRaeume(Set<String> weg, {Set<(int, int)> moebel = const {}}) =>
+      weg.isEmpty ? this : _kopie(id: '$id/ohne_${(weg.toList()..sort()).join('_')}', map: map.ohne(weg, moebel: moebel));
 
   ScenarioDef _kopie({String? id, ThemeDef? theme, MapDef? map, List<HotspotDef>? hotspots, List<SuspectDef>? suspects}) => ScenarioDef(
         id: id ?? this.id,
@@ -247,9 +264,9 @@ class MapDef {
   late final Map<String, RoomDef> roomById = {for (final r in rooms) r.id: r};
 
   /// Dieselbe Karte ohne die Räume [weg]: Wo sie lagen, ist nichts mehr, und ihre Türen sind wieder Wand.
-  MapDef ohne(Set<String> weg) {
+  MapDef ohne(Set<String> weg, {Set<(int, int)> moebel = const {}}) {
     final fort = [for (final r in rooms) if (weg.contains(r.id)) r];
-    if (fort.isEmpty) return this;
+    if (fort.isEmpty && moebel.isEmpty) return this;
     bool drin(RoomDef r, int x, int y) => x >= r.x && y >= r.y && x < r.x + r.w && y < r.y + r.h;
     bool frei(int x, int y) => fort.any((r) => drin(r, x, y));
     bool boden(int x, int y) => charAt(x, y) == TileChar.floor && !frei(x, y);
@@ -265,7 +282,8 @@ class MapDef {
     return MapDef(
       rows: [for (var y = 0; y < height; y++) [for (var x = 0; x < width; x++) zeichen(x, y)].join()],
       rooms: [for (final r in rooms) if (!weg.contains(r.id)) r],
-      props: [for (final p in props) if (!frei(p.x, p.y)) p],
+      // Was flach auf derselben Kachel liegt (ein Teppich, Löcher im Pflaster), bleibt und kommt zum Vorschein.
+      props: [for (final p in props) if (!frei(p.x, p.y) && !(p.spec.blocks && moebel.contains((p.x, p.y)))) p],
       spawn: spawn,
       councilRoom: weg.contains(councilRoom) ? rooms.firstWhere((r) => !weg.contains(r.id)).id : councilRoom,
       bauten: bauten,

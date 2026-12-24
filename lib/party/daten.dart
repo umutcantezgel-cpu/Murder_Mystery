@@ -5,6 +5,7 @@ import 'package:mordakte_core/mordakte_core.dart';
 import 'package:mordakte_core/runden.dart' show EinflussRegeln, EinflussZielQuelle;
 
 import '../detektei/akten.dart';
+import '../game/szenen_erweiterung.dart' show Ruhestatt;
 import '../l10n/sprache.dart';
 import 'handarbeit.dart';
 
@@ -72,8 +73,13 @@ class PartyDaten {
   /// die Akte keine hat.
   final Handarbeit? handarbeit;
 
+  /// Wo das Opfer während der Ermittlung ruht (`opfer` in `welt.json`), dann wo es
+  /// zuerst gefunden wurde, wenn man es umgebettet hat (`zuerst`). Leer: Es hat den
+  /// Schlag überlebt und steht bei den anderen.
+  final List<Ruhestatt> fundorte;
+
   PartyDaten._(this.fall, this.kanon, this.texte, this.karte, this.szenario, this.npcKennung, this.erzaehlung, this.akte, this.geruechte, this.diashow,
-      this.vorspielMorgen, this.einfluss, {this.erzaehlerakte, this._erzaehlerakteKanon, this.steckbriefe, this.handarbeit})
+      this.vorspielMorgen, this.einfluss, {this.erzaehlerakte, this._erzaehlerakteKanon, this.steckbriefe, this.handarbeit, this.fundorte = const []})
       : kanonKennung = {for (final e in npcKennung.entries) e.value: e.key};
 
   /// Einstimmung der Akte (Vorgeschichte und Vorstellung, A-063), nur mit dem
@@ -135,6 +141,12 @@ class PartyDaten {
       erzaehlerakteKanon: akteKanon,
       steckbriefe: steckbriefe == null ? null : Steckbriefe.ausJson(steckbriefe),
       handarbeit: handarbeit == null ? null : Handarbeit.ausJson(handarbeit),
+      fundorte: [
+        if (welt?['opfer'] case final Map<String, Object?> o) ...[
+          Ruhestatt.ausJson(o),
+          if (o['zuerst'] case final Map<String, Object?> z) Ruhestatt.ausJson(z),
+        ],
+      ],
     );
   }
 

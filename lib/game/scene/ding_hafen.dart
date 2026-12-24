@@ -23,6 +23,24 @@ extension _Hafen on DingPainter {
         _maschinenpult(pen);
       case 'schwanenhals':
         _schwanenhals(pen);
+      case 'sackkarre':
+        _sackkarre(pen);
+      case 'ladeluke':
+        _ladeluke(pen);
+      case 'maschinenklappe':
+        _ladeluke(pen, schnee: false);
+      case 'pegeluhr':
+        _pegeluhr(pen);
+      case 'postkartenstaender':
+        _postkartenstaender(pen, rng);
+      case 'schiffsbank':
+        _schiffsbank(pen);
+      case 'schiffsschraube':
+        _schiffsschraube(pen);
+      case 'positionslampe_gruen':
+        _positionslampe(pen, const Color(0xFF37B878));
+      case 'positionslampe_rot':
+        _positionslampe(pen, const Color(0xFFD8483C));
       default:
         return false;
     }
@@ -94,6 +112,179 @@ extension _Hafen on DingPainter {
       ..drawLine(k, k.translate(0, -8), pen.stroke(const Color(0xFFD9DEE2), 2.2))
       ..drawCircle(k.translate(0, -10.5), 3.2, pen.stroke(const Color(0xFFD9DEE2), 1.8))
       ..drawLine(k.translate(2, -9), k.translate(7, 1), pen.stroke(const Color(0xFFC0392B), 2.4));
+  }
+
+  /// Angelehnte Sackkarre: zwei Räder, eine Schaufel, zwei Holme mit roten
+  /// Griffen. Auf der Schaufel liegt noch Schnee.
+  void _sackkarre(IsoPen pen) {
+    const blau = Color(0xFF3F6E8C), eisen = Color(0xFF3A4046);
+    void rad(double u) {
+      final m = pen.p(u, 0.42, 0.15), q = pen.p(u, 0.62, 0.15) - m;
+      final h = (pen.p(u, 0.42, 0.3) - m).dy.abs();
+      final rund = Path()
+        ..addPolygon([
+          for (var i = 0; i < 20; i++) m + q * (0.78 * math.cos(i * math.pi / 10)) + Offset(0, h * math.sin(i * math.pi / 10)),
+        ], true);
+      pen.c
+        ..drawPath(rund, pen.fill(DingPainter._dunkel))
+        ..drawPath(rund, pen.stroke(shade(eisen, 0.3), 1))
+        ..drawCircle(m, 2.6, pen.fill(const Color(0xFFB9C1C6)));
+    }
+
+    rad(pen.east ? 0.88 : 0.12);
+    // Schaufel am Boden, mit einem Rest Schnee.
+    pen.box(0.22, 0.52, 0.78, 0.94, 0.02, 0.05, eisen, top: shade(eisen, 0.3));
+    pen.topRect(0.3, 0.66, 0.68, 0.86, 0.052, pen.fill(const Color(0xCCF2F6FA)));
+    // Holme, nach hinten geneigt.
+    for (final u in const [0.28, 0.72]) {
+      final unten = pen.p(u, 0.52, 0.04), oben = pen.p(u, 0.2, 1.06), griff = pen.p(u, 0.06, 1.14);
+      pen.c
+        ..drawPath(Path()..addPolygon([unten, oben, griff], false), pen.stroke(shade(blau, -0.4), 5)..strokeJoin = StrokeJoin.round)
+        ..drawPath(Path()..addPolygon([unten, oben, griff], false), pen.stroke(blau, 3.4)..strokeJoin = StrokeJoin.round)
+        ..drawLine(oben, griff, pen.stroke(const Color(0xFFC0392B), 4.6)..strokeCap = StrokeCap.round);
+    }
+    for (final t in const [0.3, 0.55, 0.8]) {
+      final v = 0.52 - 0.32 * t, z = 0.04 + 1.02 * t;
+      pen.c
+        ..drawLine(pen.p(0.28, v, z), pen.p(0.72, v, z), pen.stroke(shade(blau, -0.4), 4))
+        ..drawLine(pen.p(0.28, v, z), pen.p(0.72, v, z), pen.stroke(shade(blau, 0.12), 2.6));
+    }
+    rad(pen.east ? 0.12 : 0.88);
+  }
+
+  /// Deckel über dem Laderaum. Er füllt seine Kachel, damit zwei nebeneinander
+  /// eine lange Luke geben.
+  void _ladeluke(IsoPen pen, {bool schnee = true}) {
+    const rost = Color(0xFF8A4632), deckel = Color(0xFF4E6A63);
+    pen.box(0, 0.08, 1, 0.92, 0, 0.24, rost, top: shade(rost, 0.1));
+    pen.box(0, 0.03, 1, 0.97, 0.24, 0.31, deckel, top: shade(deckel, 0.16));
+    for (final u in const [0.25, 0.5, 0.75]) {
+      pen.c.drawLine(pen.p(u, 0.05, 0.312), pen.p(u, 0.95, 0.312), pen.stroke(shade(deckel, -0.25), 1.4));
+    }
+    // Schnee liegt in den Ecken und am Rand.
+    if (schnee) {
+      pen.topRect(0.02, 0.05, 0.98, 0.2, 0.314, pen.fill(const Color(0xD9F2F6FA)));
+      pen.topRect(0.06, 0.2, 0.44, 0.32, 0.314, pen.fill(const Color(0xA6F2F6FA)));
+    }
+    // Knebel, die den Deckel halten.
+    for (final u in const [0.2, 0.7]) {
+      pen.frontRect(u, u + 0.08, 0.14, 0.27, 0.975, pen.fill(const Color(0xFFD9A24A)));
+    }
+  }
+
+  /// Ein Pfahl mit Messlatte, darauf eine große Uhr mit nur einem Zeiger: Sie zeigt, wie hoch das Wasser steht.
+  void _pegeluhr(IsoPen pen) {
+    const blau = Color(0xFF2F6FA3), weiss = Color(0xFFF4F1E6);
+    pen.box(0.24, 0.24, 0.76, 0.68, 0, 0.07, const Color(0xFF6E767C));
+    pen.box(0.4, 0.36, 0.6, 0.54, 0.07, 1.0, weiss);
+    pen.onFront(0.54, () {
+      final c = pen.c;
+      for (var i = 0; i < 9; i++) {
+        final z = 0.12 + i * 0.095;
+        c.drawRect(Rect.fromLTRB(0.41, z, i.isEven ? 0.55 : 0.49, z + 0.045), Paint()..color = i < 3 ? _signal : const Color(0xFF2B3238));
+      }
+    });
+    pen.box(0.14, 0.32, 0.86, 0.58, 0.98, 1.66, blau, top: shade(blau, 0.3));
+    pen.onFront(0.585, () {
+      final c = pen.c;
+      const m = Offset(0.5, 1.32);
+      c.drawCircle(m, 0.29, Paint()..color = shade(DingPainter._brass, -0.3));
+      c.drawCircle(m, 0.27, Paint()..color = DingPainter._brass);
+      c.drawCircle(m, 0.235, Paint()..color = weiss);
+      // Blau, wo Hochwasser ist; darüber die Striche und der eine Zeiger.
+      c.drawArc(Rect.fromCircle(center: m, radius: 0.17), 0.5, 2.1, false, _strich(const Color(0x885FA8D3), 0.1));
+      for (var i = 0; i < 12; i++) {
+        final r = Offset(math.cos(i * math.pi / 6), math.sin(i * math.pi / 6));
+        c.drawLine(m + r * (i % 3 == 0 ? 0.165 : 0.19), m + r * 0.22, _strich(const Color(0xFF2B3238), i % 3 == 0 ? 0.024 : 0.014));
+      }
+      final z = Offset(math.cos(0.9), math.sin(0.9));
+      c.drawLine(m - z * 0.05, m + z * 0.19, _strich(_signal, 0.032));
+      c.drawCircle(m, 0.03, Paint()..color = const Color(0xFF2B3238));
+    });
+    pen.box(0.1, 0.28, 0.9, 0.62, 1.66, 1.71, shade(blau, -0.25), top: shade(blau, 0.12));
+  }
+
+  /// Drehständer aus Draht mit vier Reihen Postkarten.
+  void _postkartenstaender(IsoPen pen, Rng rng) {
+    const farben = [Color(0xFF4F93C0), Color(0xFFE8B04C), Color(0xFFC9584A), Color(0xFF6FA58A), Color(0xFFE7E0CC), Color(0xFF8D7BB0)];
+    pen.cylinder(0.5, 0.5, 0.28, 0, 0.05, const Color(0xFF3A4046));
+    pen.cylinder(0.5, 0.5, 0.035, 0.05, 1.42, const Color(0xFF8C959B));
+    void karten(void Function(void Function()) flaeche) => flaeche(() {
+          final c = pen.c;
+          for (var reihe = 0; reihe < 4; reihe++) {
+            final z = 0.3 + reihe * 0.27;
+            for (final u in const [0.2, 0.52]) {
+              final f = farben[rng.nextInt(farben.length)], r = Rect.fromLTRB(u, z, u + 0.28, z + 0.21);
+              c.drawRect(r.inflate(0.012), Paint()..color = const Color(0xFFF7F3E8));
+              c.drawRect(r, Paint()..color = f);
+              // Unten Wasser oder Wiese, oben eine Sonne.
+              c.drawRect(Rect.fromLTRB(u, z, u + 0.28, z + 0.075), Paint()..color = shade(f, -0.28));
+              c.drawCircle(Offset(u + 0.21, z + 0.155), 0.026, Paint()..color = const Color(0xFFFFF0B8));
+            }
+            c.drawLine(Offset(0.16, z - 0.02), Offset(0.84, z - 0.02), _strich(const Color(0xFFB9C1C6), 0.022));
+          }
+        });
+    pen.box(0.2, 0.2, 0.8, 0.8, 0.24, 1.36, const Color(0xFF39424A), top: const Color(0xFF56616A));
+    karten((d) => pen.onFront(0.805, d));
+    karten((d) => pen.onSide(0.805, d));
+    pen.sphere(0.5, 0.5, 1.45, 0.06, _signal);
+  }
+
+  /// Bank aus hellen Latten auf zwei Eisenfüßen, von Bord zu Bord. Sie hat keine Lehne, man sitzt mit dem Gesicht zum Wasser.
+  void _schiffsbank(IsoPen pen) {
+    const holz = Color(0xFFB98A55), eisen = Color(0xFF3A4046);
+    for (final u in const [0.12, 0.8]) {
+      pen.box(u, 0.26, u + 0.08, 0.74, 0, 0.36, eisen);
+    }
+    for (var i = 0; i < 4; i++) {
+      final v = 0.18 + i * 0.165;
+      pen.box(0, v, 1, v + 0.14, 0.36, 0.42, i.isEven ? holz : shade(holz, 0.08), top: shade(holz, i.isEven ? 0.2 : 0.28));
+    }
+  }
+
+  /// Schiffsschraube aus Bronze, auf einen Holzbock gelegt.
+  void _schiffsschraube(IsoPen pen) {
+    const bronze = Color(0xFFC08A3E);
+    final holz = shade(pal.wood, -0.1);
+    pen.box(0.08, 0.3, 0.92, 0.44, 0, 0.12, holz);
+    pen.box(0.08, 0.6, 0.92, 0.74, 0, 0.12, holz);
+    pen.box(0.38, 0.26, 0.62, 0.78, 0.12, 0.24, shade(holz, -0.2));
+    pen.onFront(0.52, () {
+      final c = pen.c;
+      const m = Offset(0.5, 0.74);
+      for (var i = 0; i < 4; i++) {
+        c
+          ..save()
+          ..translate(m.dx, m.dy)
+          ..rotate(i * math.pi / 2 + 0.5);
+        final blatt = Path()
+          ..moveTo(0.06, -0.05)
+          ..cubicTo(0.16, -0.26, 0.42, -0.24, 0.46, -0.04)
+          ..cubicTo(0.47, 0.08, 0.26, 0.12, 0.06, 0.06)
+          ..close();
+        c
+          ..drawPath(blatt, Paint()..color = shade(bronze, i.isEven ? 0.02 : -0.14))
+          ..drawPath(blatt, _strich(shade(bronze, -0.45), 0.02))
+          ..drawLine(const Offset(0.12, -0.08), const Offset(0.38, -0.13), _strich(shade(bronze, 0.42), 0.022))
+          ..restore();
+      }
+      c
+        ..drawCircle(m, 0.12, Paint()..color = shade(bronze, -0.35))
+        ..drawCircle(m, 0.1, Paint()..color = shade(bronze, 0.12))
+        ..drawCircle(m.translate(-0.02, 0.025), 0.045, Paint()..color = shade(bronze, 0.5));
+    });
+  }
+
+  /// Positionslampe: kurzer Pfosten, schwarzer Schirm, farbiges Glas.
+  void _positionslampe(IsoPen pen, Color glas) {
+    pen.box(0.42, 0.42, 0.58, 0.58, 0, 0.72, const Color(0xFFE9E4D6));
+    pen.box(0.34, 0.34, 0.66, 0.66, 0.72, 0.77, const Color(0xFF2B3238));
+    pen.cylinder(0.5, 0.5, 0.13, 0.77, 1.02, glas, top: shade(glas, 0.4));
+    final m = pen.p(0.5, 0.5, 0.9);
+    pen.c
+      ..drawCircle(m, 13, Paint()..color = withAlpha(glas, 0.28)..maskFilter = const MaskFilter.blur(BlurStyle.normal, 6))
+      ..drawOval(Rect.fromCenter(center: m.translate(-2.5, -1), width: 3.4, height: 9), pen.fill(const Color(0xB3FFFFFF)));
+    pen.cylinder(0.5, 0.5, 0.17, 1.02, 1.09, const Color(0xFF2B3238));
   }
 
   /// Kopf und Hals eines Tretschwans aus Kunststoff, mit einer Krone.

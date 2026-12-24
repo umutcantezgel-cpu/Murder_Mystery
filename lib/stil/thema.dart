@@ -227,6 +227,17 @@ class AkteStil {
     sigel: 'OZ',
   );
 
+  /// Dein Büro: grüne Tapete, Messing und der Kachelofen.
+  static const buero = AkteStil(
+    id: 'buero',
+    akzent: Color(0xFFF0B45A),
+    akzentHell: Color(0xFFFFDC9C),
+    hintergrund: Color(0xFF2C5A4B),
+    nacht: Color(0xFF0C130F),
+    signal: Color(0xFFD24A2C),
+    sigel: 'DB',
+  );
+
   /// Nachteinsätze: Mondblau, und irgendwo brennt noch Licht.
   static const nachteinsatz = AkteStil(
     id: 'nacht',
@@ -351,6 +362,7 @@ class AkteStil {
         'altstadt' => altstadt,
         'puppenhaus' => puppenhaus,
         'ohrenzeuge' => ohrenzeuge,
+        'buero' => buero,
         _ => kerzenmessing,
       };
 

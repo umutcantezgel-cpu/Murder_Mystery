@@ -148,6 +148,9 @@ class _EndeFensterState extends State<EndeFenster> with SingleTickerProviderStat
         for (final o in e.wahl?.optionen ?? const [])
           if (widget.stand.weiss('wahl:${e.id}=${o.id}')) o.text as String,
     ];
+    // Viel zu erzählen: Dann treten Titel und Marken zurück, damit die Leute zu sehen bleiben.
+    final eng = breit && widget.abzeichen.length + wahlen.length > 2 && MediaQuery.sizeOf(context).height < 900;
+    final titelgroesse = breit ? (k.titel.length > 22 ? 84.0 : 112.0) * (eng ? 0.7 : 1) : (k.titel.length > 22 ? 46.0 : 58.0);
     final ausrichtung = breit ? CrossAxisAlignment.start : CrossAxisAlignment.center;
     final textlage = breit ? TextAlign.left : TextAlign.center;
 
@@ -163,7 +166,7 @@ class _EndeFensterState extends State<EndeFenster> with SingleTickerProviderStat
             header: true,
             label: l.ermittlung_geschafft(k.titel),
             excludeSemantics: true,
-            child: MGanzeWorte(k.titel, textAlign: textlage, minimum: 30, stil: s.titel.copyWith(fontSize: breit ? (k.titel.length > 22 ? 84 : 112) : (k.titel.length > 22 ? 46 : 58), height: 0.96, shadows: schatten)),
+            child: MGanzeWorte(k.titel, textAlign: textlage, minimum: 30, stil: s.titel.copyWith(fontSize: titelgroesse, height: 0.96, shadows: schatten)),
           ),
         ],
       ),
@@ -183,7 +186,7 @@ class _EndeFensterState extends State<EndeFenster> with SingleTickerProviderStat
           if (wahlen.isNotEmpty) ...[
             const SizedBox(height: MMass.s12),
             Text(l.ermittlung_so_entschieden, style: s.marke),
-            for (final w in wahlen) Text(w, textAlign: textlage, style: s.erzaehler.copyWith(fontSize: breit ? 21 : 17.5, height: 1.3)),
+            for (final w in wahlen) Text(w, textAlign: textlage, style: s.erzaehler.copyWith(fontSize: eng ? 18 : breit ? 21 : 17.5, height: 1.3)),
           ],
           if (widget.abzeichen.isNotEmpty) ...[
             const SizedBox(height: MMass.s16),
@@ -196,12 +199,12 @@ class _EndeFensterState extends State<EndeFenster> with SingleTickerProviderStat
                   Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      _stempel(math.min(_dauer, _einsatz + _toene.last + 450 + i * 260), Dienstmarke(a, da: true, groesse: breit ? 76 : 58)),
+                      _stempel(math.min(_dauer, _einsatz + _toene.last + 450 + i * 260), Dienstmarke(a, da: true, groesse: eng ? 48 : breit ? 76 : 58)),
                       const SizedBox(width: MMass.s12),
                       Flexible(
                         child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
-                          Text(l.abzeichen_neu, style: s.marke.copyWith(fontSize: breit ? 17 : 14)),
-                          Text(a.titel(l), style: s.ueberschrift.copyWith(fontSize: breit ? 24 : 20, height: 1.1)),
+                          Text(l.abzeichen_neu, style: s.marke.copyWith(fontSize: eng ? 14 : breit ? 17 : 14)),
+                          Text(a.titel(l), style: s.ueberschrift.copyWith(fontSize: eng ? 20 : breit ? 24 : 20, height: 1.1)),
                         ]),
                       ),
                     ],
@@ -252,8 +255,12 @@ class _EndeFensterState extends State<EndeFenster> with SingleTickerProviderStat
         builder: (context, box) {
           final h = box.maxHeight, w = box.maxWidth;
           final mitLeuten = _reihe.isNotEmpty && h >= 520 && MediaQuery.textScalerOf(context).scale(10) <= 15;
-          // Am Handy stehen die Leute über dem Text, so hoch er auch wird.
-          final buehne = breit ? h * 0.68 : (_text == 0 ? h * 0.56 : (h - _text - rand.top - rand.bottom - 26).clamp(h * 0.26, h * 0.56));
+          // Am Handy stehen die Leute über dem Text, so hoch er auch wird. Am PC reichen Titel und
+          // Foto ihnen nur bis an die Brust.
+          final buehne = breit ? (_text == 0 ? h * 0.68 : (h * 1.06 - _text - 48).clamp(h * 0.4, h * 0.68)) : (_text == 0 ? h * 0.56 : (h - _text - rand.top - rand.bottom - 26).clamp(h * 0.26, h * 0.56));
+          // Neben dem Foto des nächsten Kapitels rücken sie zusammen, sonst steht jemand dahinter.
+          final fotobreite = w < 1440 ? 230.0 : 300.0;
+          final daneben = breit && h >= 700 ? foto(fotobreite) : null;
           return Stack(
             fit: StackFit.expand,
             children: [
@@ -287,7 +294,7 @@ class _EndeFensterState extends State<EndeFenster> with SingleTickerProviderStat
               if (mitLeuten)
                 Positioned(
                   left: breit ? w * 0.08 : 0,
-                  right: breit ? w * 0.08 : 0,
+                  right: daneben != null ? 52 + fotobreite : (breit ? w * 0.08 : 0),
                   top: breit ? h * 0.05 : rand.top + 30,
                   height: buehne,
                   child: Personenreihe(leute: [for (final (i, p) in _reihe.indexed) (look: p.look, farbe: sprecherFarbe(p.look), hell: i < _hell)]),
@@ -319,11 +326,12 @@ class _EndeFensterState extends State<EndeFenster> with SingleTickerProviderStat
                     padding: EdgeInsets.fromLTRB(breit ? 72 : MMass.s20, rand.top + MMass.s24, breit ? 72 : MMass.s20, rand.bottom + (breit ? 48 : MMass.s20)),
                     child: breit
                         ? Row(
+                            key: _unten,
                             crossAxisAlignment: CrossAxisAlignment.end,
                             children: [
                               Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [titel, const SizedBox(height: MMass.s16), abspann])),
                               const SizedBox(width: MMass.s32),
-                              Column(crossAxisAlignment: CrossAxisAlignment.end, mainAxisSize: MainAxisSize.min, children: [if (h >= 700) if (foto(300) case final b?) ...[b, const SizedBox(height: MMass.s32)], sterne, const SizedBox(height: MMass.s20), ConstrainedBox(constraints: BoxConstraints(maxWidth: math.min(w * 0.36, 520)), child: knoepfe)]),
+                              Column(crossAxisAlignment: CrossAxisAlignment.end, mainAxisSize: MainAxisSize.min, children: [if (daneben case final b?) ...[b, const SizedBox(height: MMass.s32)], sterne, const SizedBox(height: MMass.s20), ConstrainedBox(constraints: BoxConstraints(maxWidth: math.min(w * 0.36, 520)), child: knoepfe)]),
                             ],
                           )
                         : Column(key: _unten, mainAxisSize: MainAxisSize.min, children: [titel, const SizedBox(height: MMass.s8), sterne, const SizedBox(height: MMass.s8), abspann, const SizedBox(height: MMass.s20),

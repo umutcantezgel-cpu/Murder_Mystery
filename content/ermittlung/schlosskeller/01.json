@@ -5,7 +5,7 @@
  "nr": 1,
  "titel": "Die blinde Kuh",
  "untertitel": "Ein Fest im Keller, und niemand sagt dir, warum du eingeladen bist.",
- "minuten": 40,
+ "minuten": 50,
  "start": "saalmitte",
  "zeit": "abend",
  "ende": [
@@ -285,7 +285,8 @@
      "text": "Auf dem Boden suchen",
      "zeilen": [
       "Ein kleiner Eisenbeschlag liegt hinter der Fußleiste. Du legst ihn aufs Fensterbrett. Irgendwann wird sich jemand freuen."
-     ]
+     ],
+     "raetsel": "r_boden1"
     }
    ]
   },
@@ -458,6 +459,31 @@
    "handgriffe": []
   },
   {
+   "id": "generalprobe",
+   "ort": "geburtstagsplatz",
+   "titel": "Ein Stuhl, halb geschmückt",
+   "text": [
+    "Tugba wickelt eine Girlande um die Lehne. Über ihrem Arm hängt eine schwarze Binde. „Generalprobe“, sagt sie. „Alle rennen, keiner kichert, du fängst.“"
+   ],
+   "wenn": [
+    "ereignis:zehn",
+    "!ereignis:kurz_vor"
+   ],
+   "handgriffe": [
+    {
+     "id": "ueben",
+     "text": "Dir zur Probe die Augen verbinden lassen",
+     "zeilen": [
+      "Tugba nimmt dir die Binde ab und macht einen Haken in die Luft. „Perfekt. Um Mitternacht darfst du aber niemanden erkennen. Das ist der schwierige Teil.“"
+     ],
+     "gibt": [
+      "m_kuh1"
+     ],
+     "raetsel": "r_kuh1"
+    }
+   ]
+  },
+  {
    "id": "handykorb",
    "ort": "am_handykorb",
    "titel": "Der Handykorb",
@@ -476,7 +502,8 @@
      ],
      "gibt": [
       "f_eule"
-     ]
+     ],
+     "raetsel": "r_korb1"
     }
    ]
   },
@@ -1486,6 +1513,251 @@
     "Die Schreiber",
     "Die Schneider"
    ]
+  },
+  {
+   "id": "r_kuh1",
+   "art": "handgriff",
+   "titel": "Generalprobe",
+   "text": [],
+   "hilfen": [
+    "Such dir ein einziges Geräusch aus und geh geradewegs darauf zu.",
+    "Wer zweimal entwischt ist, bleibt beim dritten Mal stehen.",
+    "Horchen, Hand und Ärmel zusammen passen immer nur auf eine Person."
+   ],
+   "geloest": [
+    "Vier von vier. Olli klatscht, es klingt wie zwei Bretter. Fatma ist schon weg. Can auch, mit einer Hand in der Bauchtasche."
+   ],
+   "szene": {
+    "titel": "Generalprobe",
+    "auftrag": "Fang alle vier und errate, wen du am Ärmel hast.",
+    "handgriff": "blindekuh",
+    "auch": [
+     "tim",
+     "selin",
+     "aylin"
+    ],
+    "gaeste": [
+     {
+      "id": "baran",
+      "text": "Bumm, tss",
+      "klang": "regung_summen",
+      "zeilen": [
+       "Bumm, tss, bumm. Es kommt aus zwei großen Kopfhörern.",
+       "Die Finger trommeln auf deiner Handfläche einfach weiter.",
+       "Ein Kabel, zweimal um den Ellenbogen gewickelt."
+      ],
+      "pech": "„Nö, der bin ich nicht. Aber der Takt hat gestimmt!“",
+      "antwort": "Erwischt! Dabei war ich so leise. Also leise für meine Verhältnisse."
+     },
+     {
+      "id": "olli",
+      "text": "Knarz",
+      "klang": "regung_stuhl",
+      "zeilen": [
+       "Jemand atmet, sehr weit über deinem Kopf.",
+       "Eine riesige Hand. Sie hält deine so vorsichtig, als wäre sie aus Zucker.",
+       "Ein hochgekrempelter Ärmel. Daran klebt etwas Staubiges, vielleicht Kalk."
+      ],
+      "pech": "„Nee. Aber danke. Für den hat mich noch nie jemand gehalten.“",
+      "antwort": "Ich hab versucht, klein zu sein. Das klappt nie."
+     },
+     {
+      "id": "can",
+      "text": "Hihi",
+      "klang": "szene_einerlacht",
+      "zeilen": [
+       "Jemand hält die Luft an und kichert trotzdem.",
+       "Nur eine Hand. Die andere bleibt in der Bauchtasche.",
+       "Ein weicher Pulli. In der Bauchtasche wölbt sich etwas Glattes mit zwei Löchern."
+      ],
+      "pech": "„Falsch! Ich bin Luft! Ich bin gar nicht hier!“",
+      "antwort": "Mist. Du hast nichts gefühlt, ja? In der Tasche ist nichts. Und es ist eine Überraschung."
+     },
+     {
+      "id": "fatma",
+      "text": "Kritz, kritz",
+      "klang": "szene_bleistift",
+      "zeilen": [
+       "Ein Bleistift auf Papier. Sogar beim Spielen zeichnet hier jemand weiter.",
+       "Schmale Finger. Am mittleren sitzt eine harte kleine Stelle, wie vom vielen Schreiben.",
+       "Weiche Wolle. Quer über der Schulter liegt ein breiter, gewebter Gurt. Die Tasche daran ist schwer."
+      ],
+      "pech": "„Leider nein. Aber dein Gesicht gerade hätte ich gern gezeichnet.“",
+      "antwort": "Gut geraten. Jetzt muss ich, also, ich hole mir noch etwas Gebäck."
+     }
+    ]
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_boden1",
+   "art": "handgriff",
+   "titel": "Hinter der Fußleiste",
+   "text": [],
+   "hilfen": [
+    "Der Beschlag ist aus Eisen. Er glänzt nur, wenn das Licht genau darauf fällt."
+   ],
+   "geloest": [],
+   "szene": {
+    "titel": "Hinter der Fußleiste",
+    "auftrag": "Da unten glänzt etwas. Leuchte in den Spalt.",
+    "handgriff": "nahaufnahme",
+    "grund": "stein",
+    "licht": "dunkel",
+    "funde": [
+     {
+      "was": "beschlag",
+      "x": 71,
+      "y": 66,
+      "dreh": 24,
+      "id": "beschlag",
+      "name": "Ein eiserner Beschlag",
+      "text": "Eine kleine Ranke mit zwei Nagellöchern. Sie ist von der Bogentür abgeplatzt, und zwar erst vor Kurzem."
+     }
+    ],
+    "dinge": [
+     {
+      "was": "knopf",
+      "x": 28,
+      "y": 34,
+      "id": "knopf",
+      "text": "Ein Hornknopf. Er ist nicht aus diesem Jahrhundert."
+     },
+     {
+      "was": "spinnwebe",
+      "x": 84,
+      "y": 22,
+      "gross": 1.4,
+      "id": "netz"
+     },
+     {
+      "was": "feder",
+      "x": 22,
+      "y": 74,
+      "id": "feder",
+      "text": "Eine Taubenfeder. Hier unten gibt es keine Tauben."
+     },
+     {
+      "was": "splitter",
+      "x": 54,
+      "y": 48,
+      "id": "splitter",
+      "text": "Helles Eichenholz, frisch gesplittert."
+     }
+    ]
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_korb1",
+   "art": "handgriff",
+   "titel": "Neunzehn Handys",
+   "text": [],
+   "hilfen": [
+    "Man kann die Handys mit dem Finger wegschieben."
+   ],
+   "geloest": [],
+   "szene": {
+    "titel": "Neunzehn Handys",
+    "auftrag": "Schieb die Handys beiseite. Ganz unten leuchtet etwas Gelbes.",
+    "handgriff": "nahaufnahme",
+    "grund": "leinen",
+    "rahmen": "kiste",
+    "funde": [
+     {
+      "was": "eulenhandy",
+      "x": 56,
+      "y": 54,
+      "dreh": -14,
+      "gross": 1.15,
+      "id": "eule",
+      "name": "Eine signalgelbe Hülle",
+      "text": "Darauf klebt eine runde Eule mit weit offenem Schnabel. Milo hatte genau so eine auf seinem Heft."
+     }
+    ],
+    "dinge": [
+     {
+      "was": "handy",
+      "x": 50,
+      "y": 48,
+      "dreh": 22,
+      "lose": true,
+      "ueber": "eule",
+      "farbe": "6A3B4E",
+      "id": "a",
+      "text": "Barans. Es brummt im Takt."
+     },
+     {
+      "was": "handy",
+      "x": 63,
+      "y": 60,
+      "dreh": -38,
+      "lose": true,
+      "ueber": "eule",
+      "farbe": "3F6B5C",
+      "id": "b",
+      "text": "Azras. Auf der Hülle klebt ein Preisschild: drei Euro."
+     },
+     {
+      "was": "handy",
+      "x": 56,
+      "y": 42,
+      "dreh": 80,
+      "lose": true,
+      "ueber": "eule",
+      "farbe": "B98A3E",
+      "id": "c",
+      "text": "Joannas. Es hat heute schon vierhundert Bilder gemacht und ist ganz warm."
+     },
+     {
+      "was": "handy",
+      "x": 24,
+      "y": 30,
+      "dreh": 12,
+      "lose": true,
+      "farbe": "2E3440",
+      "id": "d",
+      "text": "Tims. Es ist mit Klebeband repariert, mit weihnachtlichem."
+     },
+     {
+      "was": "handy",
+      "x": 80,
+      "y": 28,
+      "dreh": -60,
+      "lose": true,
+      "farbe": "8C95A3",
+      "id": "e",
+      "text": "Aylins. In der Hülle steckt eine Fahrkarte, sauber gefaltet."
+     },
+     {
+      "was": "handy",
+      "x": 30,
+      "y": 74,
+      "dreh": 48,
+      "lose": true,
+      "farbe": "A9566B",
+      "id": "f"
+     },
+     {
+      "was": "handy",
+      "x": 82,
+      "y": 76,
+      "dreh": 5,
+      "lose": true,
+      "farbe": "4A5B8C",
+      "id": "g"
+     },
+     {
+      "was": "brot",
+      "x": 18,
+      "y": 52,
+      "gross": 0.55,
+      "id": "kruste",
+      "text": "Ein Rest vom Brot. Der Korb hatte bis eben einen anderen Beruf."
+     }
+    ]
+   },
+   "funde": {}
   }
  ],
  "ziele": [
@@ -1528,6 +1800,20 @@
     "m_brille_zurueck",
     "f_quittung",
     "f_kerzen"
+   ]
+  },
+  {
+   "id": "z_probe",
+   "text": "Tugba will die Blinde Kuh einmal proben.",
+   "hilfen": [
+    "Sie wartet im Ostsaal, hinten rechts, bei einem Stuhl mit halber Girlande.",
+    "Lass dir die Augen verbinden und fang alle vier."
+   ],
+   "wenn": [
+    "ereignis:zehn"
+   ],
+   "fertig": [
+    "m_kuh1"
    ]
   },
   {
@@ -1603,7 +1889,8 @@
    "wenn": [
     "m_brille_zurueck",
     "f_quittung",
-    "f_kerzen"
+    "f_kerzen",
+    "m_kuh1"
    ],
    "gibt": [
     "f_streit_olli"
@@ -1632,8 +1919,8 @@
    "titel": "Halb zwölf",
    "personen": {
     "schneider": [
-     3.5,
-     13.5
+     2.5,
+     12.5
     ],
     "meryem": "am_kamin"
    }

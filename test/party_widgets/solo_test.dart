@@ -304,8 +304,8 @@ void main() {
     expect(find.byType(SoloGespraecheBildschirm), findsOneWidget);
     await erzaehlerVorbei(t);
     expect(find.textContaining('Gespräch 1 von ${s.soloPflicht.length}'), findsOneWidget);
-    for (final _ in s.soloPflicht) {
-      await tippen(t, s.ui('ui.solo.gehoert'));
+    for (final g in s.soloPflicht) {
+      await tippen(t, s.ui(g == s.soloPflicht.last ? 'ui.allgemein.weiter' : 'ui.solo.gehoert'));
     }
     expect(find.text(s.ui('ui.runde.weiter')), findsOneWidget);
     expect(t.takeException(), isNull);

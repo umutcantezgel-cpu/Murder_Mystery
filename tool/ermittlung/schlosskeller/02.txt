@@ -1,4 +1,4 @@
-@kapitel minuten=50 start=ost_eingang zeit=nacht ende=ereignis:gesicht_wieder braucht=f_kerzen nimmt=f_steckdose,f_sprung,f_schatulle,f_plan,f_tuer_schaden,f_streit_olli,f_quittung
+@kapitel minuten=55 start=ost_eingang zeit=nacht ende=ereignis:gesicht_wieder braucht=f_kerzen nimmt=f_steckdose,f_sprung,f_schatulle,f_plan,f_tuer_schaden,f_streit_olli,f_quittung
 # Zwei Minuten
 = Two Minutes
 * Neunzehn Gäste, ein Schlag, und alle haben nichts gesehen.
@@ -137,7 +137,7 @@ Um fünf vor zwölf sollten alle im Ostsaal sein. Tugba zählte zehn. Fünf fehl
 = In front of the sideboard
 Hier ist es passiert. Der Kerzenständer liegt auf der Seite, daneben glänzt ein See aus geschmolzenem Eis. Jemand hat ein Stuhlkissen dazugelegt. Es ist sehr rührend und völlig nutzlos.
 = This is where it happened. The candlestick is lying on its side, next to a glistening lake of melted ice. Somebody has added a seat cushion. It is very touching and completely useless.
-+griff wachs gibt=f_wachs
++griff wachs raetsel=r_spur2 gibt=f_wachs
 # Den roten Tropfen folgen
 = Follow the red drops
 Du gehst in die Hocke. Tropfen, Tropfen, Pause, Tropfen. Du folgst ihnen hinter der Theke entlang, bis deine Nase an der Klappe ist. Tugba schreibt sich etwas auf.
@@ -158,7 +158,7 @@ Am liebsten greift man ihn unten am Schaft, mit der ganzen Faust. Dort ist die P
 = The counter flap
 Ein Brett mit zwei Scharnieren am Westende der Theke. Hier endet die Wachsspur. Wer in die Küchenzeile will, muss hier durch oder ganz außen herum.
 = A board on two hinges at the west end of the counter. This is where the wax trail ends. Anyone who wants to get behind the counter has to come through here or go all the way round.
-+griff boden gibt=f_splitter
++griff boden raetsel=r_klappe2 gibt=f_splitter
 # Den Boden mit der flachen Hand abtasten
 = Feel the floor with the flat of your hand
 Etwas pikst. Du hebst den Finger ins Licht. Darauf glitzert ein winziges Stück Glas.
@@ -203,7 +203,7 @@ Es läuft an der Wand entlang, durch die Tür in den Ostsaal und endet unter Bar
 = The fuse box
 Tim hat die Hauptsicherung ersetzt, die Klappe steht offen. Unter dem Zettel „Finger weg“ hat jemand ergänzt: Entschuldigung.
 = Tim has replaced the main fuse, and the door is open. Under the note “Hands off” somebody has added: Sorry.
-+griff zaehlen
++griff zaehlen raetsel=r_sicherung2
 # Die Sicherungen zählen
 = Count the fuses
 Acht Stück. Eine ist neu, sieben sind älter als Herr Schneider. Sie hängen alle an derselben Leitung. Darum war es überall gleichzeitig dunkel.
@@ -278,6 +278,126 @@ Lejla schreit durch den ganzen Saal: „Hände weg! Das ist für das Frühstück
 = Your chair
 Girlande, Konfetti, eine Delle im Kissen. Hier hast du gesessen, während es geschah. Von allen Alibis in diesem Keller ist deines das beste und das peinlichste.
 = Garland, confetti, a dent in the cushion. This is where you were sitting while it happened. Of all the alibis in this cellar, yours is the best and the most embarrassing.
+
+@raetsel r_spur2 art=handgriff
+# Hinter der Theke entlang
+= Along behind the counter
+Hier ist es schummrig. Leuchte den Boden ab, folge dem Wachs.
+= It is dim here. Shine a light on the floor and follow the wax.
+$ handgriff: "nahaufnahme"
+$ grund: "stein"
+$ licht: "dunkel"
++fund t1 was=wachs x=16 y=78 gross=1.25 farbe=9E2B2F
+# Ein dicker Tropfen
+= A fat drop
+Groß wie eine Münze. Er ist senkrecht gefallen. Hier stand jemand still.
+= As big as a coin. It fell straight down. Somebody stood still here.
++fund t2 was=wachs x=38 y=62 gross=0.95 dreh=30 farbe=9E2B2F
+# Ein länglicher Tropfen
+= A longish drop
+Er zeigt nach Westen. Hier ging jemand schon.
+= It points west. Here somebody was already walking.
++fund t3 was=wachs x=58 y=36 gross=0.72 dreh=-20 farbe=9E2B2F
+# Ein kleiner Tropfen
+= A small drop
+Dazwischen fehlt einer. Vielleicht klebt er unter einem Schuh.
+= One is missing in between. Perhaps it is stuck to the sole of a shoe.
++fund t4 was=wachs x=84 y=22 gross=0.52 dreh=50 farbe=9E2B2F
+# Der letzte Tropfen
+= The last drop
+Kaum größer als eine Linse. Er liegt genau vor der Klappe. Danach kommt keiner mehr.
+= Hardly bigger than a lentil. It lies right in front of the flap. There are no more after that.
++ding eis was=eis x=22 y=44 gross=0.9
+Ein Eiswürfel auf der Flucht. Er hat noch etwa eine Minute.
+= An ice cube on the run. It has about a minute left.
++ding loeffel was=loeffel x=74 y=70 dreh=35
+Damirs Teelöffel. Er wird vermisst, sehr laut sogar.
+= Damir’s teaspoon. It is being missed, very loudly in fact.
++ding korken was=knopf x=48 y=84 gross=0.7
+Ein Hemdknopf. Er liegt hier seit dem Sommerfest.
+= A shirt button. It has been here since the summer party.
++ding tuch was=tuch x=70 y=50 gross=0.9 farbe=8FA7A0 dreh=-16
+? Vier Tropfen sind es. Der erste liegt links unten, wo der Ständer stand.
+= There are four drops. The first is at the bottom left, where the candlestick stood.
+? Von Tropfen zu Tropfen geht es nach rechts oben. Sie werden immer kleiner.
+= From drop to drop the trail goes up and to the right. They get smaller and smaller.
+
+@raetsel r_klappe2 art=handgriff
+# Was da pikst
+= What pricks
+Überall Scherben der Teekanne. Such das eine Stück, das nicht dazugehört.
+= Bits of teapot everywhere. Find the one piece that doesn’t belong.
+$ handgriff: "nahaufnahme"
+$ grund: "stein"
++fund glas was=glassplitter x=66 y=57 sicht=lupe gross=0.62
+# Ein flacher Splitter
+= A flat splinter
+Durchsichtig und eben wie ein Fenster. Die Teekanne war weiß und rund. Der hier kommt von woanders.
+= Clear and as flat as a window. The teapot was white and round. This one comes from somewhere else.
++ding s1 was=scherbe x=27 y=30 farbe=F2EFE8 dreh=20 lose=ja
+Weiß, gewölbt, mit einer gemalten Schwanenfeder. Damirs Teekanne.
+= White and curved, with a painted swan’s feather. Damir’s teapot.
++ding s2 was=scherbe x=52 y=22 farbe=F2EFE8 dreh=130 gross=0.8 lose=ja
+Ein Stück vom Henkel. Es sieht beleidigt aus.
+= A piece of the handle. It looks offended.
++ding s3 was=scherbe x=22 y=70 farbe=F2EFE8 dreh=-50 gross=1.15 lose=ja
+Der Schnabel vom Schwan. Damir hat eben sehr leise „Nein“ gesagt.
+= The swan’s beak. Damir has just said “No” very quietly.
++ding s4 was=scherbe x=63 y=55 farbe=F2EFE8 dreh=75 lose=ja ueber=glas
+Noch eine Feder. Darunter funkelt etwas.
+= Another feather. Something sparkles underneath it.
++ding s5 was=scherbe x=84 y=36 farbe=F2EFE8 dreh=10 gross=0.7 lose=ja
++ding krume was=brot x=44 y=78 gross=0.4
+Ein Brotkrümel. Lejla bestreitet das.
+= A breadcrumb. Lejla denies it.
++ding tropfen was=wachs x=86 y=76 gross=0.5 farbe=9E2B2F
+Der letzte rote Tropfen. Den kennst du schon.
+= The last red drop. You know that one already.
+? Schieb die weißen Scherben mit dem Finger beiseite.
+= Push the white shards aside with your finger.
+? Der Splitter ist klein und durchsichtig. Ohne Lupe siehst du nur den Boden.
+= The splinter is small and clear. Without the magnifying glass you only see the floor.
+
+@raetsel r_sicherung2 art=handgriff
+# Acht Sicherungen
+= Eight fuses
+Eine ist neu, eine ist durchgebrannt. Such beide.
+= One is new, one is burnt out. Find both.
+$ handgriff: "nahaufnahme"
+$ grund: "metall"
+$ rahmen: "kiste"
++fund neu was=sicherung x=62 y=28 farbe=F6F3EA
+# Die neue
+= The new one
+Blendend weiß, ohne ein Staubkorn. Tims Daumenabdruck ist noch drauf, mit Marmelade.
+= Dazzling white, without a speck of dust. Tim’s thumbprint is still on it, in jam.
++fund durch was=sicherung_durch x=30 y=79 dreh=80
+# Die alte
+= The old one
+Schwarz bis zum Sockel. Tim hat sie unten in den Kasten gelegt, als könnte sie sich dort erholen.
+= Black right down to the base. Tim has put it in the bottom of the box, as if it might get better there.
++ding a was=sicherung x=17 y=28 farbe=B9AE95
+Beschriftet mit „Kamin“, in sehr alter Schrift.
+= Labelled “Fireplace”, in very old handwriting.
++ding b was=sicherung x=39.5 y=28 farbe=B9AE95
+Beschriftet mit „Turm“.
+= Labelled “Tower”.
++ding c was=sicherung x=84 y=28 farbe=B9AE95
+Beschriftet mit „Kohlen“. Hier wurde seit siebzig Jahren keine Kohle mehr gebracht.
+= Labelled “Coal”. Nobody has delivered coal here for seventy years.
++ding d was=sicherung x=17 y=53 farbe=B9AE95
++ding e was=sicherung x=39.5 y=53 farbe=B9AE95
+Beschriftet mit „Nicht anfassen“. Die anderen darf man offenbar.
+= Labelled “Do not touch”. Apparently the others are fine.
++ding f was=sicherung x=62 y=53 farbe=B9AE95
++ding g was=sicherung x=84 y=53 farbe=B9AE95
++ding netz was=spinnwebe x=84 y=80 gross=1.2
+Die Spinne ist ausgezogen, als es dunkel wurde.
+= The spider moved out when it went dark.
+? Sieben sind gelb vom Alter. Eine nicht.
+= Seven are yellow with age. One is not.
+? Die durchgebrannte liegt unten im Kasten, neben den beiden Reihen.
+= The burnt one is lying at the bottom of the box, below the two rows.
 
 // ------------------------------------------------------------- Gespräche
 @gespraech schneider

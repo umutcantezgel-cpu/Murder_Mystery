@@ -332,9 +332,12 @@ class _Werkzeug extends StatelessWidget {
 
 /// Eine Karte über der Szene: ein Bild im Lichtkegel, Überschrift, Text, Knopf.
 class HandgriffAuflage extends StatefulWidget {
-  const HandgriffAuflage({super.key, required this.titel, required this.knopf, required this.onKnopf, this.text = '', this.bild, this.bildHoehe = 220, this.zettel = const []});
+  const HandgriffAuflage({super.key, required this.titel, required this.knopf, required this.onKnopf, this.text = '', this.wer, this.bild, this.bildHoehe = 220, this.zettel = const []});
 
   final String titel, text, knopf;
+
+  /// Wer [text] sagt; ohne Angabe liest ihn der Erzähler.
+  final String? wer;
   final VoidCallback onKnopf;
   final Widget? bild;
   final double bildHoehe;
@@ -356,7 +359,7 @@ class _HandgriffAuflageState extends State<HandgriffAuflage> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       _fokus.requestFocus();
-      Vorleser.lies(context, widget.text);
+      Vorleser.lies(context, widget.text, wer: widget.wer);
     });
   }
 

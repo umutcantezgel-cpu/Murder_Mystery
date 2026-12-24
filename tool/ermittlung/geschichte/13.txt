@@ -32,7 +32,7 @@ Und das Buch Nummer siebenundachtzig steht einen Fingerbreit vor.
 * Hundert Jahre und sieben Tage, am Telefon
 = A hundred years and seven days old, on the telephone
 
-@personen marlies=an_marlies_tisch walter=vor_der_tafel fatma=11.5/7.5 petersen=1.5/2.5 sommerfeld=3.5/15.5 yilmaz=34.5/3.5 kubin=am_heizkessel
+@personen marlies=an_marlies_tisch walter=vor_der_tafel fatma=11.5/7.5 petersen=2.5/2.5 sommerfeld=3.5/15.5 yilmaz=34.5/3.5 kubin=am_heizkessel
 
 // ------------------------------------------------------------- Türen und Möbel
 @ding tuer_petersen zu=m_offen13
@@ -791,7 +791,7 @@ Der Rand ist fort. Das Siegel klebt noch am Papier und hat ein Auge zu.
 = The margin is gone. The seal is still stuck to the paper, one eye shut.
 marlies: In diesem Haus. In meinem Haus. Unter meiner Kuchenhaube.
 = In this building. In my building. Under my cake dome.
-+personen marlies=am_kopfende fatma=11.5/7.5 petersen=1.5/2.5 sommerfeld=3.5/15.5 kubin=am_heizkessel yilmaz=34.5/3.5 milo=15.5/16.5 brenner=milo_mitte walter=am_telefon
++personen marlies=am_kopfende fatma=11.5/7.5 petersen=1.5/2.5 sommerfeld=3.5/15.5 kubin=am_heizkessel yilmaz=34.5/3.5 milo=15.5/16.5 brenner=milo_mitte walter=19.5/5.5
 
 @ziel z_tatort13 wenn=ereignis:frueh13 fertig=f_gerissen13,f_gefegt13
 # Jemand hat den Rand geholt. Sieh dir den Tatort an.

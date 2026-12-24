@@ -293,7 +293,7 @@ class _Tafel {
     double auf(double x) => (x / 120).ceil() * 120;
     final fenster = MediaQuery.sizeOf(context);
     final ueblich = auf(math.min(fenster.height * 0.95, fenster.width * 1.1)).clamp(360.0, 1080.0);
-    return size <= ueblich && size >= ueblich / 2 ? ueblich : auf(size);
+    return size <= ueblich && size >= ueblich * 0.45 ? ueblich : auf(size);
   }
 }
 

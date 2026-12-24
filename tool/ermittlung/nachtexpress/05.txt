@@ -475,7 +475,7 @@ Dann fällt der Riegel. Du stehst davor und hast mehr Antworten als vorher und w
 = Then the bolt falls into place. You are standing outside with more answers than before, and still you know nothing.
 Huber drückt dir im Vorbeigehen den Schlüssel von Abteil sieben in die Hand. „Dünne Wand“, sagt er. „Sagt man. Ich kann es nicht beurteilen.“
 = As he passes, Huber presses the key to Compartment Seven into your hand. “Thin wall,” he says. “So people say. I can't judge.”
-+personen countess=11.5/11.5 doctor=12.5/12.5 conductor=im_gang
++personen countess=11.5/11.5 doctor=11.5/12.5 conductor=im_gang
 
 // ---------------------------------------------------------------- Die Wand
 

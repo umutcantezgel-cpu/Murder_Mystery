@@ -1,23 +1,27 @@
 // Bildwerkstatt: Aufgaben an der Pinnwand (Reihe, Fäden, Stempel), dazu Zahlenschloss und Scheibe, je am Anfang,
 // mitten im Zug und gelöst. Keine Behauptungen; nur zum Ansehen.
 // Aufruf: flutter test tool/bild/wand_bogen_test.dart   →  build/bild/wand_<id>_<n>.png
-//   GERAET=pc quer, NUR=<id>, DATEI=<kapitel.json> nimmt die Rätsel eines langen
+//   GERAET=pc quer, NUR=<id>[,<id>], DATEI=<kapitel.json> nimmt die Rätsel eines langen
 //   Kapitels, SCHRIFT=2 doppelt so große Schrift.
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/handgriffe/handgriff_szene.dart';
+import 'package:mordakte/handgriffe/nahaufnahme.dart';
 import 'package:mordakte/handgriffe/raetsel_szene.dart';
+import 'package:mordakte/handgriffe/zustand.dart';
 import 'package:mordakte/l10n/gen/app_localizations.dart';
 import 'package:mordakte/stil/thema.dart';
 import 'package:mordakte_core/mordakte_core.dart' show LookDef, renderLook;
 
 import '../../test/handgriffe/szenen.dart';
 import '../../test/party_widgets/hilfe.dart';
+import '../../test/party_widgets/klasse_hilfe.dart';
 
 final _rahmen = GlobalKey(), _umgebung = Platform.environment;
 final _pc = _umgebung['GERAET'] == 'pc';
@@ -39,7 +43,7 @@ Future<void> _ruhe(WidgetTester t, [int n = 14]) async {
 
 List<Map<String, Object?>> _szenen() {
   final datei = _umgebung['DATEI'];
-  if (datei == null) return const [reiheSzene, faedenSzene, stempelSzene, zahlenschlossSzene, scheibeSzene, sterneSzene, magnetSzene, blickeSzene, randSzene, geboteSzene];
+  if (datei == null) return const [reiheSzene, faedenSzene, stempelSzene, zahlenschlossSzene, scheibeSzene, sterneSzene, magnetSzene, blickeSzene, randSzene, geboteSzene, kuhSzene, schraffurSzene];
   final r = (jsonDecode(File(datei).readAsStringSync()) as Map)['raetsel'];
   return [
     for (final e in (r is Map ? r.values : r as List).cast<Map<String, Object?>>())
@@ -51,10 +55,11 @@ List<Map<String, Object?>> _szenen() {
 ({String name, String rolle, LookDef look})? _wer(Object? person) {
   if (person == null) return null;
   final akte = _umgebung['DATEI'] == null ? 'museum_herbst' : (jsonDecode(File(_umgebung['DATEI']!).readAsStringSync()) as Map)['akte'];
-  final j = jsonDecode(File('content/ermittlung/orte/$akte/figuren.json').readAsStringSync()) as Map;
+  final eigen = File('content/ermittlung/orte/$akte/figuren.json');
+  final j = jsonDecode((eigen.existsSync() ? eigen : File('content/party/$akte/figuren.json')).readAsStringSync()) as Map;
   if (person == 'du') return (name: 'Du', rolle: '', look: LookDef.fromJson(renderLook((j['detektiv'] as Map).cast())));
-  final f = (j['figuren'] as List).cast<Map<String, Object?>>().where((f) => f['id'] == person).firstOrNull;
-  return f == null ? null : (name: f['name']! as String, rolle: f['roleTitle']! as String, look: LookDef.fromJson(renderLook(f)));
+  final f = [?j['opfer'], ...j['figuren'] as List].cast<Map<String, Object?>>().where((f) => f['id'] == person).firstOrNull;
+  return f == null ? null : (name: f['name']! as String, rolle: f['roleTitle'] as String? ?? '', look: LookDef.fromJson(renderLook(f)));
 }
 
 void main() {
@@ -64,7 +69,7 @@ void main() {
   });
   for (final s in _szenen()) {
     final id = s['id']! as String;
-    if ((_umgebung['NUR'] ?? id) != id) continue;
+    if (_umgebung['NUR'] case final nur? when !nur.split(',').contains(id)) continue;
     testWidgets(id, (t) async {
       t.view.physicalSize = (_pc ? const Size(1280, 720) : const Size(390, 844)) * 2;
       t.view.devicePixelRatio = 2;
@@ -81,11 +86,73 @@ void main() {
             data: MediaQuery.of(context).copyWith(textScaler: TextScaler.linear(double.parse(_umgebung['SCHRIFT'] ?? '1'))),
             child: kind!,
           ),
-          home: Scaffold(body: HandgriffSzene(szene: s, wer: _wer(s['person']), leute: _wer, onFertig: (_) {}, onZurueck: () {})),
+          home: Scaffold(body: HandgriffSzene(szene: s, daten: s['handgriff'] == 'tathergang' ? klassenDaten((jsonDecode(File(_umgebung['DATEI']!).readAsStringSync()) as Map)['akte'] as String) : null, wer: _wer(s['person']), leute: _wer, onFertig: (_) {}, onZurueck: () {})),
         ),
       ));
       await _ruhe(t);
       await _bild(t, '${id}_1');
+      if (s['handgriff'] == 'tathergang') {
+        // Mit Tipps stellen, jeden Augenblick zeigen, dann das Ende abspielen.
+        await _ruhe(t, 30);
+        await _bild(t, '${id}_1');
+        for (var i = 0; i < 40; i++) {
+          await t.tap(find.byKey(const Key('handgriff-tipp')), warnIfMissed: false);
+          await _ruhe(t, 2);
+        }
+        for (var i = 0; i < (s['momente']! as List).length; i++) {
+          await t.tap(find.byKey(ValueKey('tatzeit-$i')), warnIfMissed: false);
+          await _ruhe(t, 20);
+          await _bild(t, '${id}_${i + 2}');
+        }
+        await t.tap(find.byKey(const Key('tathergang-los')), warnIfMissed: false);
+        await _ruhe(t, 500);
+        await _bild(t, '${id}_9');
+        await t.pumpWidget(const SizedBox());
+        return;
+      }
+      if (s['handgriff'] == 'nahaufnahme') {
+        // Erst alles Lose beiseite, dann jeden Fund mit seinem Werkzeug ansehen; zuletzt die Karte dazu.
+        Offset platz(Map e, [double dx = 0]) => Offset(16 + (t.view.physicalSize.width / 2 - 32) * ((e['x'] as num) + dx) / 100, 104 + (t.view.physicalSize.height / 2 - 216) * (e['y'] as num) / 100);
+        // Was `auf` einem Ding sitzt, zählt in dessen Einheiten (hochkant 57 über die Breite).
+        Offset an(Map e, [double dx = 0]) {
+          if (e['auf'] == null) return platz(e, dx);
+          final t0 = [...?(s['dinge'] as List?)?.cast<Map>()].firstWhere((d) => d['id'] == e['auf']);
+          final u = Offset((e['x'] as num).toDouble(), (e['y'] as num).toDouble()) * ((t0['gross'] as num?) ?? 1).toDouble() * t.state<HandgriffZustand>(find.byType(Nahaufnahme)).einheit;
+          final w = ((t0['dreh'] as num?) ?? 0) * math.pi / 180;
+          return platz(t0) + Offset(u.dx * math.cos(w) - u.dy * math.sin(w), u.dx * math.sin(w) + u.dy * math.cos(w));
+        }
+
+        Future<void> nimm(String name) async => find.text(name).evaluate().isEmpty ? null : await t.tap(find.text(name), warnIfMissed: false);
+        final dinge = [...?(s['dinge'] as List?)?.cast<Map>()];
+        await nimm('Hand');
+        for (final (i, d) in dinge.where((d) => d['ueber'] != null).indexed) {
+          final f = (s['funde']! as List).cast<Map>().firstWhere((f) => f['id'] == d['ueber']);
+          await t.timedDragFrom(an(f), const [Offset(120, -190), Offset(-130, -170), Offset(-120, 190), Offset(110, 200)][i % 4], const Duration(milliseconds: 200));
+          await _ruhe(t, 4);
+        }
+        final maus = await t.createGesture(kind: ui.PointerDeviceKind.mouse);
+        await maus.addPointer(location: Offset.zero);
+        for (final (i, f) in (s['funde']! as List).cast<Map>().indexed) {
+          await nimm(switch (f['sicht']) { 'lupe' => 'Lupe', 'lampe' => 'Lampe', 'uv' => 'UV-Licht', 'pinsel' => 'Pinsel', _ => s['licht'] == 'dunkel' ? 'Lampe' : 'Hand' });
+          if (f['sicht'] == 'pinsel') {
+            final z = await t.startGesture(an(f, -14));
+            for (var k = 0; k < 14; k++) {
+              await z.moveTo(an(f, k.isEven ? 12 : -12) + Offset(0, k * 9 - 60));
+              await t.pump(const Duration(milliseconds: 20));
+            }
+            await z.up();
+          }
+          await maus.moveTo(an(f));
+          await _ruhe(t, 3);
+          await _bild(t, '${id}_${i + 2}');
+          if (i == (s['funde']! as List).length - 1) {
+            await t.tapAt(an(f));
+            await _ruhe(t, 14);
+            await _bild(t, '${id}_${i + 3}');
+          }
+        }
+        return;
+      }
       if (s['handgriff'] == 'stille') {
         // Eine halbe Weile je Bild, bis er ganz nah ist, und zwei vom Ende.
         final n = (s['momente']! as List).length, weile = ((s['weile'] as num?) ?? 5.5) * 25;
@@ -204,6 +271,46 @@ void main() {
           await _ruhe(t, rand ? 66 : 20);
           await _bild(t, '${id}_$bild');
         }
+      }
+      if (s['handgriff'] == 'schraffur') {
+        // In Zacken von oben nach unten.
+        final r = t.getRect(find.byKey(const Key('schraffur-flaeche')));
+        final z = await t.startGesture(Offset(r.left + r.width * 0.12, r.top + r.height * 0.2));
+        for (var i = 0; i < 70 && find.text('Tipp').evaluate().isNotEmpty; i++) {
+          await z.moveTo(Offset(r.left + r.width * (i.isEven ? 0.9 : 0.1), r.top + r.height * (0.16 + 0.009 * i)));
+          await t.pump(const Duration(milliseconds: 30));
+          if (i == 24) await _bild(t, '${id}_2');
+        }
+        await z.up();
+        await _ruhe(t, 30);
+        await _bild(t, '${id}_3');
+        await t.tap(find.byKey(const Key('handgriff-tipp')), warnIfMissed: false);
+        await _ruhe(t, 12);
+        await _bild(t, '${id}_4');
+      }
+      if (s['handgriff'] == 'blindekuh') {
+        // Im Kreis gehen, bis jemand am Ärmel hängt, dann horchen und raten.
+        final feld = find.byKey(const Key('kuh-feld')), r = t.getRect(feld);
+        final z = await t.startGesture(r.center);
+        for (var i = 0; i < 400 && feld.evaluate().isNotEmpty; i++) {
+          await z.moveTo(r.center + Offset(math.cos(i / 26) * r.width * 0.3, math.sin(i / 26) * r.height * 0.24));
+          await t.pump(const Duration(milliseconds: 40));
+          if (i == 30 || i == 70) await _bild(t, '${id}_${i == 30 ? 2 : 3}');
+        }
+        await z.up();
+        await _ruhe(t);
+        await _bild(t, '${id}_4');
+        await t.tap(find.byKey(const Key('handgriff-tipp')), warnIfMissed: false);
+        await _ruhe(t, 20);
+        await _bild(t, '${id}_5');
+        for (var i = 0; i < 9 && find.byKey(const Key('kuh-haende')).evaluate().isNotEmpty; i++) {
+          await t.tap(find.byKey(const Key('handgriff-tipp')), warnIfMissed: false);
+          await _ruhe(t, 6);
+          final frei = find.byWidgetPredicate((w) => w.key is ValueKey<String> && (w.key! as ValueKey<String>).value.startsWith('kuh-') && w.key != const Key('kuh-haende'));
+          if (i > 5) await t.tap(frei.at(i - 6), warnIfMissed: false);
+        }
+        await _ruhe(t, 20);
+        await _bild(t, '${id}_6');
       }
       if (s['handgriff'] == 'tischordnung') {
         for (final (n, bild) in const [(4, 2), (12, 3)]) {

@@ -133,7 +133,7 @@ Auf dem obersten Blatt hat sich eine Zeile durchgedrückt: Vitrine, eine Scheibe
 = The ash bucket
 Ein Blecheimer, randvoll. Oben ist die Asche glatt gestrichen, mit fünf Fingern. Ahmet steht plötzlich neben dir und fragt, ob du noch Suppe möchtest.
 = A tin bucket, full to the brim. On top the ash has been smoothed flat with five fingers. Suddenly Ahmet is standing next to you, asking if you would like more soup.
-+griff wuehlen gibt=f_umschlag,f_geheimzettel
++griff wuehlen raetsel=r_asche4 gibt=f_umschlag,f_geheimzettel
 # Mit der Kohlenzange hineingreifen
 = Reach in with the coal tongs
 Ahmet sagt sehr leise „Ach“. Du ziehst einen braunen Umschlag heraus und klopfst ihn ab. Danach seht ihr beide aus wie Schornsteinfeger.
@@ -160,6 +160,11 @@ Sie steht hinter dem Tischtuch, zwischen zwei Suppentöpfen. Grün, verbeult, mi
 = Set the four wheels
 Der Deckel springt auf. Du hast mit Geldbündeln gerechnet. Du findest Briefumschläge mit Blümchen.
 = The lid springs open. You were expecting bundles of cash. You find envelopes with little flowers on them.
++griff umschlaege wenn=f_namen raetsel=r_umschlaege4
+# Die Umschläge herausnehmen
+= Take the envelopes out
+Du legst sie zurück, in derselben Reihenfolge. Wer weglaufen will, schreibt keine achtzehn Rückseiten.
+= You put them back in the same order. Nobody who means to run away writes on the back of eighteen envelopes.
 
 @stelle klemmbrett ort=18.5/10.5 gibt=f_rechnung
 # Mareks Klemmbrett
@@ -178,12 +183,12 @@ Drei Stockwerke. Jetzt, wo du es weißt, siehst du es: Die unteren zwei sind nur
 Siebzig, vielleicht achtzig Stücke. Für einundzwanzig Leute. Du beschließt, der Sache persönlich nachzugehen, sobald der Fall gelöst ist.
 = Seventy, maybe eighty slices. For twenty-one people. You decide to look into the matter personally as soon as the case is solved.
 
-@stelle quittungsblock ort=12.5/8.5 gibt=f_block
+@stelle quittungsblock ort=12.5/8.5
 # Herrn Schneiders Quittungsblock
 = Mr. Schneider’s receipt pad
 Er liegt neben der Spüle, mit einem Bleistiftstummel an einer Schnur. Das oberste Blatt ist leer, aber nicht ganz.
 = It is lying next to the sink, with a stub of pencil on a string. The top sheet is blank, but not entirely.
-+griff schraffieren
++griff schraffieren raetsel=r_block4 gibt=f_block
 # Mit dem Bleistift vorsichtig darüberreiben
 = Rub gently over it with the pencil
 Weiße Buchstaben tauchen auf. Herr Schneider sieht dir zu und sagt nichts. Seine Ohren werden rot.
@@ -233,6 +238,11 @@ Sie liegt offen neben dem Suppenteller. Aylin hat die Belege nach Datum sortiert
 = Tugba’s new schedule
 Punkt eins: Suppe. Punkt zwei: nicht streiten. Punkt drei ist durchgestrichen. Darunter steht: Doch streiten, aber leise.
 = Point one: soup. Point two: no arguing. Point three is crossed out. Below it says: All right, argue, but quietly.
++griff nachschlag raetsel=r_suppe4
+# Pawels zweiten Sitzplan retten
+= Rescue Pawel’s second seating plan
+Alle rücken um. Es klingt wie ein Möbelhaus im Erdbeben. Danach isst Ahmet drei Löffel Suppe, weil Lejla mitzählt.
+= Everyone changes places. It sounds like a furniture shop in an earthquake. Then Ahmet eats three spoonfuls of soup, because Lejla is counting.
 
 @stelle vitrine4 ort=an_der_vitrine
 # Die Schauvitrine
@@ -241,6 +251,196 @@ Das Samttuch liegt noch immer glatt über der Schatulle. Azra war vorhin hier un
 = The velvet is still lying smoothly over the box. Azra was here earlier and stood in front of it for a long time. “Odd,” she said. “I remembered it being taller.”
 
 // ------------------------------------------------------------- Rätsel
+@raetsel r_asche4 art=handgriff
+# Unter der glatten Asche
+= Under the smooth ash
+Nimm den Pinsel und leg frei, was hier versteckt ist.
+= Take the brush and uncover what is hidden here.
+$ handgriff: "nahaufnahme"
+$ grund: "metall"
+$ rahmen: "kiste"
+$ belag: "asche"
++fund umschlag was=kuvert x=56 y=58 dreh=-17 gross=1.25 farbe=A9804F sicht=pinsel
+# Ein brauner Umschlag
+= A brown envelope
+Er ist nicht einmal angesengt. Wer ihn hier versteckt hat, wollte gar nichts verbrennen.
+= It isn’t even singed. Whoever hid it here didn’t want to burn anything at all.
++fund holz was=streichholz x=27 y=33 dreh=40 farbe=A8402F sicht=pinsel
+# Ein Streichholz
+= A match
+Der Kopf ist noch dran. Jemand hat es in der Hand gehalten und es sich anders überlegt.
+= The head is still on. Somebody held it in their hand and changed their mind.
++ding scheit was=scheit x=76 y=26 dreh=-30 gross=1.1
+Ein halbes Scheit. Es glimmt nicht mehr, es schmollt.
+= Half a log. It isn’t glowing any more, it’s sulking.
++ding kohle was=kohle x=30 y=74 gross=0.9
++ding kohle2 was=kohle x=80 y=80 gross=0.7 dreh=60
++ding loeffel was=loeffel x=20 y=54 dreh=70
+Noch ein Teelöffel. Damir fragt seit gestern Abend danach.
+= Another teaspoon. Damir has been asking about it since last night.
+? Der Pinsel liegt unten in der Leiste. Streich die Asche weg.
+= The brush is in the bar at the bottom. Sweep the ash away.
+? Etwas Braunes liegt rechts unter der Mitte, etwas Kleines links oben.
+= There is something brown to the right, just below the middle, and something small at the top left.
+
+@raetsel r_block4 art=handgriff
+# Das leere Blatt
+= The blank page
+Leg den Bleistift flach an und reib über das Blatt.
+= Hold the pencil flat and rub it over the page.
+$ handgriff: "schraffur"
+$ format: "quer"
++text
+Vitrine,
+= Display case,
+eine Scheibe.
+= one pane.
+Zahle ich selbst.
+= I’ll pay for it.
++gruss
+Schneider
+= Schneider
++stelle scheibe
+# Eine Scheibe
+= One pane
+Oben in der Ecke der Vitrine ist das Glas neuer als der Rest. Jetzt weißt du, warum.
+= In the top corner of the display case the glass is newer than the rest. Now you know why.
+- eine Scheibe
+= one pane
++stelle selbst
+# Der feste Strich
+= The heavy line
+So fest drückt nur jemand auf, der nicht möchte, dass darüber geredet wird.
+= Only somebody who doesn’t want it talked about presses that hard.
+- Zahle ich selbst
+= I’ll pay for it
+? Reib in ruhigen Bahnen, von einem Rand zum anderen.
+= Rub in steady strokes, from one edge to the other.
+? Tipp danach auf die Wörter, die etwas verraten.
+= Then tap the words that give something away.
+
+@raetsel r_umschlaege4 art=handgriff
+# Umschläge mit Blümchen
+= Envelopes with little flowers
+Sieh dir die Umschläge an. Von allen Seiten.
+= Take a look at the envelopes. From every side.
+$ handgriff: "wenden"
+$ grund: "leinen"
++karte farbe=e9dcc4 tinte=3f5f7a hand=-1
+# Olli
+= Olli
+Für Olli
+= For Olli
+> In jedem Umschlag steckt der gleiche Zettel: Tut mir leid. Erklärung folgt. Vielleicht.
+= Every envelope has the same note in it: Sorry. Explanation to follow. Perhaps.
+! Danke fürs Tragen.
+= Thanks for all the carrying.
+! Du hast nie gefragt,
+= You never asked
+! warum es so viel ist.
+= why there was so much.
++karte farbe=d9e4d4 tinte=3f5f7a hand=-1
+# Aylin
+= Aylin
+Für Aylin
+= For Aylin
+! Bitte nachzählen.
+= Please count it again.
+! Ich habe es
+= I have counted it
+! viermal getan.
+= four times.
++karte farbe=e6d3dc tinte=3f5f7a hand=-1
+# Can
+= Can
+Für Can
+= For Can
+! Nicht alles
+= Don’t spend it all
+! für Farbe ausgeben.
+= on paint.
++karte farbe=d6deec tinte=3f5f7a hand=-1
+# Fatma
+= Fatma
+Für Fatma
+= For Fatma
+> Die Klappe wurde zweimal zugeklebt.
+= The flap has been stuck down twice.
+! War ein Versehen.
+= It was a mistake.
+! Bitte trotzdem
+= Please keep it
+! behalten.
+= anyway.
++karte farbe=efe2b8 tinte=3f5f7a hand=-1
+# Tugba
+= Tugba
+Für Tugba
+= For Tugba
+! Ich weiß.
+= I know.
+! Stand nicht im Plan.
+= It wasn’t in the schedule.
+? Nimm einen Umschlag in die Hand und dreh ihn um.
+= Pick up an envelope and turn it over.
+
+@raetsel r_suppe4 art=handgriff
+# Nachschlag
+= Second helpings
+Setz alle so, dass sie in Ruhe zu Ende essen können.
+= Seat everyone so that they can finish eating in peace.
+$ handgriff: "tischordnung"
+$ grund: "dielen"
+$ oben: 3
+$ unten: 3
+$ links: 1
+$ rechts: 1
++gast olli
++gast kaan
++gast ahmet
++gast aylin
++gast leyla
++gast schneider
++gast emine
++gast fatma
++marke topf bei=3
+# Suppentopf
+= Soup pot
++marke lampe bei=5
+# Lampe
+= Lamp
++regel bei=leyla,topf
+Lejla sitzt am Suppentopf. Darüber wird nicht verhandelt.
+= Lejla sits by the soup pot. This is not up for discussion.
++regel gegenueber=olli,leyla
+Olli braucht ein Kopfende, wegen der Knie.
+= Olli needs one end of the table, because of his knees.
++regel neben=kaan,olli
+Wojtek schläft an Ollis Schulter. Die beiden bleiben zusammen.
+= Wojtek is asleep on Olli’s shoulder. The two of them stay together.
++regel zwischen=ahmet,leyla,fatma
+Ahmet will zwischen Lejla und Fatma. Da fragt ihn keiner etwas.
+= Ahmet wants to sit between Lejla and Fatma. Nobody will ask him anything there.
++regel bei=schneider,lampe
+Herr Schneider sitzt unter der Lampe. Er will sehen, was er isst.
+= Mr. Schneider sits under the lamp. He likes to see what he is eating.
++regel nicht=aylin,ahmet
+Aylin und Ahmet nicht nebeneinander. Das hatten wir schon.
+= Aylin and Ahmet not next to each other. We’ve been through that.
++regel nicht=fatma,schneider
+Fatma bittet, nicht neben Herrn Schneider zu sitzen. Wegen der Zugluft, sagt sie.
+= Fatma asks not to sit next to Mr. Schneider. Because of the draught, she says.
++regel neben=emine,fatma
+Emine will neben Fatma. Sie sagt nicht, warum.
+= Emine wants to be next to Fatma. She doesn’t say why.
+? Fang mit den beiden Kopfenden an. Eins gehört Lejla.
+= Start with the two ends of the table. One of them is Lejla’s.
+? Olli sitzt Lejla gegenüber, und Wojtek lehnt neben ihm.
+= Olli sits opposite Lejla, and Wojtek is leaning next to him.
++ende
+Acht Leute, acht Stühle, kein Streit. Erst beim Essen fällt es dir auf: Fatma sitzt jetzt nicht neben Herrn Schneider. Sie sitzt ihm genau gegenüber. Und sie sieht nur auf ihren Teller.
+= Eight people, eight chairs, no arguments. You only notice while they are eating: Fatma is not sitting next to Mr. Schneider now. She is sitting right opposite him. And she never looks up from her plate.
+
 @raetsel r_geheim art=scheibe gibt=f_rad
 # Buchstabensalat mit System
 = A jumble with a system

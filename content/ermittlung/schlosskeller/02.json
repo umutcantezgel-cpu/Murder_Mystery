@@ -5,7 +5,7 @@
  "nr": 2,
  "titel": "Zwei Minuten",
  "untertitel": "Neunzehn Gäste, ein Schlag, und alle haben nichts gesehen.",
- "minuten": 50,
+ "minuten": 55,
  "start": "ost_eingang",
  "zeit": "nacht",
  "braucht": [
@@ -247,7 +247,8 @@
      ],
      "gibt": [
       "f_wachs"
-     ]
+     ],
+     "raetsel": "r_spur2"
     },
     {
      "id": "kerze",
@@ -281,7 +282,8 @@
      ],
      "gibt": [
       "f_splitter"
-     ]
+     ],
+     "raetsel": "r_klappe2"
     },
     {
      "id": "scharnier",
@@ -359,7 +361,8 @@
      "text": "Die Sicherungen zählen",
      "zeilen": [
       "Acht Stück. Eine ist neu, sieben sind älter als Herr Schneider. Sie hängen alle an derselben Leitung. Darum war es überall gleichzeitig dunkel."
-     ]
+     ],
+     "raetsel": "r_sicherung2"
     }
    ]
   },
@@ -1572,6 +1575,309 @@
   }
  ],
  "raetsel": [
+  {
+   "id": "r_spur2",
+   "art": "handgriff",
+   "titel": "Hinter der Theke entlang",
+   "text": [],
+   "hilfen": [
+    "Vier Tropfen sind es. Der erste liegt links unten, wo der Ständer stand.",
+    "Von Tropfen zu Tropfen geht es nach rechts oben. Sie werden immer kleiner."
+   ],
+   "geloest": [],
+   "szene": {
+    "titel": "Hinter der Theke entlang",
+    "auftrag": "Hier ist es schummrig. Leuchte den Boden ab, folge dem Wachs.",
+    "handgriff": "nahaufnahme",
+    "grund": "stein",
+    "licht": "dunkel",
+    "funde": [
+     {
+      "was": "wachs",
+      "x": 16,
+      "y": 78,
+      "gross": 1.25,
+      "farbe": "9E2B2F",
+      "id": "t1",
+      "name": "Ein dicker Tropfen",
+      "text": "Groß wie eine Münze. Er ist senkrecht gefallen. Hier stand jemand still."
+     },
+     {
+      "was": "wachs",
+      "x": 38,
+      "y": 62,
+      "gross": 0.95,
+      "dreh": 30,
+      "farbe": "9E2B2F",
+      "id": "t2",
+      "name": "Ein länglicher Tropfen",
+      "text": "Er zeigt nach Westen. Hier ging jemand schon."
+     },
+     {
+      "was": "wachs",
+      "x": 58,
+      "y": 36,
+      "gross": 0.72,
+      "dreh": -20,
+      "farbe": "9E2B2F",
+      "id": "t3",
+      "name": "Ein kleiner Tropfen",
+      "text": "Dazwischen fehlt einer. Vielleicht klebt er unter einem Schuh."
+     },
+     {
+      "was": "wachs",
+      "x": 84,
+      "y": 22,
+      "gross": 0.52,
+      "dreh": 50,
+      "farbe": "9E2B2F",
+      "id": "t4",
+      "name": "Der letzte Tropfen",
+      "text": "Kaum größer als eine Linse. Er liegt genau vor der Klappe. Danach kommt keiner mehr."
+     }
+    ],
+    "dinge": [
+     {
+      "was": "eis",
+      "x": 22,
+      "y": 44,
+      "gross": 0.9,
+      "id": "eis",
+      "text": "Ein Eiswürfel auf der Flucht. Er hat noch etwa eine Minute."
+     },
+     {
+      "was": "loeffel",
+      "x": 74,
+      "y": 70,
+      "dreh": 35,
+      "id": "loeffel",
+      "text": "Damirs Teelöffel. Er wird vermisst, sehr laut sogar."
+     },
+     {
+      "was": "knopf",
+      "x": 48,
+      "y": 84,
+      "gross": 0.7,
+      "id": "korken",
+      "text": "Ein Hemdknopf. Er liegt hier seit dem Sommerfest."
+     },
+     {
+      "was": "tuch",
+      "x": 70,
+      "y": 50,
+      "gross": 0.9,
+      "farbe": "8FA7A0",
+      "dreh": -16,
+      "id": "tuch"
+     }
+    ]
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_klappe2",
+   "art": "handgriff",
+   "titel": "Was da pikst",
+   "text": [],
+   "hilfen": [
+    "Schieb die weißen Scherben mit dem Finger beiseite.",
+    "Der Splitter ist klein und durchsichtig. Ohne Lupe siehst du nur den Boden."
+   ],
+   "geloest": [],
+   "szene": {
+    "titel": "Was da pikst",
+    "auftrag": "Überall Scherben der Teekanne. Such das eine Stück, das nicht dazugehört.",
+    "handgriff": "nahaufnahme",
+    "grund": "stein",
+    "funde": [
+     {
+      "was": "glassplitter",
+      "x": 66,
+      "y": 57,
+      "sicht": "lupe",
+      "gross": 0.62,
+      "id": "glas",
+      "name": "Ein flacher Splitter",
+      "text": "Durchsichtig und eben wie ein Fenster. Die Teekanne war weiß und rund. Der hier kommt von woanders."
+     }
+    ],
+    "dinge": [
+     {
+      "was": "scherbe",
+      "x": 27,
+      "y": 30,
+      "farbe": "F2EFE8",
+      "dreh": 20,
+      "lose": true,
+      "id": "s1",
+      "text": "Weiß, gewölbt, mit einer gemalten Schwanenfeder. Damirs Teekanne."
+     },
+     {
+      "was": "scherbe",
+      "x": 52,
+      "y": 22,
+      "farbe": "F2EFE8",
+      "dreh": 130,
+      "gross": 0.8,
+      "lose": true,
+      "id": "s2",
+      "text": "Ein Stück vom Henkel. Es sieht beleidigt aus."
+     },
+     {
+      "was": "scherbe",
+      "x": 22,
+      "y": 70,
+      "farbe": "F2EFE8",
+      "dreh": -50,
+      "gross": 1.15,
+      "lose": true,
+      "id": "s3",
+      "text": "Der Schnabel vom Schwan. Damir hat eben sehr leise „Nein“ gesagt."
+     },
+     {
+      "was": "scherbe",
+      "x": 63,
+      "y": 55,
+      "farbe": "F2EFE8",
+      "dreh": 75,
+      "lose": true,
+      "ueber": "glas",
+      "id": "s4",
+      "text": "Noch eine Feder. Darunter funkelt etwas."
+     },
+     {
+      "was": "scherbe",
+      "x": 84,
+      "y": 36,
+      "farbe": "F2EFE8",
+      "dreh": 10,
+      "gross": 0.7,
+      "lose": true,
+      "id": "s5"
+     },
+     {
+      "was": "brot",
+      "x": 44,
+      "y": 78,
+      "gross": 0.4,
+      "id": "krume",
+      "text": "Ein Brotkrümel. Lejla bestreitet das."
+     },
+     {
+      "was": "wachs",
+      "x": 86,
+      "y": 76,
+      "gross": 0.5,
+      "farbe": "9E2B2F",
+      "id": "tropfen",
+      "text": "Der letzte rote Tropfen. Den kennst du schon."
+     }
+    ]
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_sicherung2",
+   "art": "handgriff",
+   "titel": "Acht Sicherungen",
+   "text": [],
+   "hilfen": [
+    "Sieben sind gelb vom Alter. Eine nicht.",
+    "Die durchgebrannte liegt unten im Kasten, neben den beiden Reihen."
+   ],
+   "geloest": [],
+   "szene": {
+    "titel": "Acht Sicherungen",
+    "auftrag": "Eine ist neu, eine ist durchgebrannt. Such beide.",
+    "handgriff": "nahaufnahme",
+    "grund": "metall",
+    "rahmen": "kiste",
+    "funde": [
+     {
+      "was": "sicherung",
+      "x": 62,
+      "y": 28,
+      "farbe": "F6F3EA",
+      "id": "neu",
+      "name": "Die neue",
+      "text": "Blendend weiß, ohne ein Staubkorn. Tims Daumenabdruck ist noch drauf, mit Marmelade."
+     },
+     {
+      "was": "sicherung_durch",
+      "x": 30,
+      "y": 79,
+      "dreh": 80,
+      "id": "durch",
+      "name": "Die alte",
+      "text": "Schwarz bis zum Sockel. Tim hat sie unten in den Kasten gelegt, als könnte sie sich dort erholen."
+     }
+    ],
+    "dinge": [
+     {
+      "was": "sicherung",
+      "x": 17,
+      "y": 28,
+      "farbe": "B9AE95",
+      "id": "a",
+      "text": "Beschriftet mit „Kamin“, in sehr alter Schrift."
+     },
+     {
+      "was": "sicherung",
+      "x": 39.5,
+      "y": 28,
+      "farbe": "B9AE95",
+      "id": "b",
+      "text": "Beschriftet mit „Turm“."
+     },
+     {
+      "was": "sicherung",
+      "x": 84,
+      "y": 28,
+      "farbe": "B9AE95",
+      "id": "c",
+      "text": "Beschriftet mit „Kohlen“. Hier wurde seit siebzig Jahren keine Kohle mehr gebracht."
+     },
+     {
+      "was": "sicherung",
+      "x": 17,
+      "y": 53,
+      "farbe": "B9AE95",
+      "id": "d"
+     },
+     {
+      "was": "sicherung",
+      "x": 39.5,
+      "y": 53,
+      "farbe": "B9AE95",
+      "id": "e",
+      "text": "Beschriftet mit „Nicht anfassen“. Die anderen darf man offenbar."
+     },
+     {
+      "was": "sicherung",
+      "x": 62,
+      "y": 53,
+      "farbe": "B9AE95",
+      "id": "f"
+     },
+     {
+      "was": "sicherung",
+      "x": 84,
+      "y": 53,
+      "farbe": "B9AE95",
+      "id": "g"
+     },
+     {
+      "was": "spinnwebe",
+      "x": 84,
+      "y": 80,
+      "gross": 1.2,
+      "id": "netz",
+      "text": "Die Spinne ist ausgezogen, als es dunkel wurde."
+     }
+    ]
+   },
+   "funde": {}
+  },
   {
    "id": "r_toene",
    "art": "reihe",

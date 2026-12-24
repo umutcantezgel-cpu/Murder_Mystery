@@ -65,8 +65,20 @@ class _WuerfelTafelState extends State<WuerfelTafel> {
     }
 
     final handarbeit = darf && s.handszenen.isNotEmpty;
+    final breit = MRahmen.doppelseite(context);
+    final hand = !darf || z.istAuftakt || !s.hatKarten
+        ? null
+        : KartenHand(
+            vorrat: s.vorrat,
+            aktiv: werkzeugKarten,
+            gewaehlt: {?_karte},
+            hinweis: werkzeugKarten.isEmpty ? null : KartenTexte.handWuerfel,
+            figurVon: s.kartenFigur,
+            onTipp: _tippe,
+          );
     return MFilmszene(
       durchsichtig: true,
+      ueberKnoepfen: breit ? hand : null,
       figurenTippbar: darf,
       marke: s.ui('ui.zug.chancen', {'mod': '${v.mod}'}),
       titel: s.ui('ui.zug.wuerfel'),
@@ -110,17 +122,7 @@ class _WuerfelTafelState extends State<WuerfelTafel> {
               ),
             ),
           if (v.garantie) ...[const SizedBox(height: MMass.s8), Text(s.ui('ui.zug.garantie'), style: t.text)],
-          if (darf && !z.istAuftakt && s.hatKarten) ...[
-            const SizedBox(height: MMass.s12),
-            KartenHand(
-              vorrat: s.vorrat,
-              aktiv: werkzeugKarten,
-              gewaehlt: {?_karte},
-              hinweis: werkzeugKarten.isEmpty ? null : KartenTexte.handWuerfel,
-              figurVon: s.kartenFigur,
-              onTipp: _tippe,
-            ),
-          ],
+          if (hand != null && !breit) ...[const SizedBox(height: MMass.s12), hand],
           if (darf && !z.istAuftakt && !z.istAbstecher && s.marken > 0) ...[
             const SizedBox(height: MMass.s4),
             MHaken(

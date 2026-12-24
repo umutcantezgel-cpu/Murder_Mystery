@@ -1803,7 +1803,10 @@
    "zu": "am_ohrensessel",
    "personen": {
     "brieftraeger": null,
-    "karl": "in_der_kantine"
+    "karl": [
+     15.5,
+     21.5
+    ]
    }
   },
   {

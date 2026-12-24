@@ -633,7 +633,7 @@ singer: Hey, Sie da! F-Dur! Mein Pianist sitzt in Salzburg und wartet auf den fa
 = Hey, you there! F major! My pianist is sitting in Salzburg waiting for the wrong train. I need a left hand!
 Sie klappt den Deckel auf. Alle rücken näher. Sogar Greta ist aus dem Speisewagen gekommen und bleibt beim Sofa stehen.
 = She opens the lid. Everybody moves closer. Even Greta has come over from the dining car and stops by the sofa.
-+personen secretary=20.5/12.5 lindqvist=16.5/11.5 watchmaker=19.5/11.5 waiter=20.5/9.5
++personen secretary=20.5/12.5 lindqvist=16.5/11.5 watchmaker=19.5/11.5 waiter=20.5/11.5
 @gespraech singer wenn=ereignis:e_lied,!ereignis:e_hut
 singer: Setzen Sie sich, Honey. Ich mache das Feuerwerk, Sie machen den Boden, auf dem es steht.
 = Sit down, honey. I'll do the fireworks, you do the ground they stand on.

@@ -278,6 +278,20 @@
      "wenn": [
       "riss_schlosskeller"
      ]
+    },
+    {
+     "id": "hinein8",
+     "text": "Tief in den leeren Helm leuchten",
+     "zeilen": [
+      "Du legst alles zurück, genau so, wie es lag. Fast alles. Ein Stück fehlte schon vorher, das kannst du bezeugen."
+     ],
+     "gibt": [
+      "m_schokolade"
+     ],
+     "wenn": [
+      "riss_schlosskeller"
+     ],
+     "raetsel": "r_helm8"
     }
    ]
   },
@@ -1154,6 +1168,82 @@
    ],
    "schluessel": 12,
    "klartext": "IN DEN KOPF DES AELTESTEN GASTES NICHT OEFFNEN"
+  },
+  {
+   "id": "r_helm8",
+   "art": "handgriff",
+   "titel": "Der Ritter ist nicht hohl",
+   "text": [],
+   "hilfen": [
+    "Silberpapier glänzt, wenn das Licht darauf fällt.",
+    "Der Zettel klebt links oben, die Tafel liegt rechts unten."
+   ],
+   "geloest": [],
+   "szene": {
+    "titel": "Der Ritter ist nicht hohl",
+    "auftrag": "Es riecht nach Politur und nach noch etwas. Leuchte hinein.",
+    "handgriff": "nahaufnahme",
+    "grund": "metall",
+    "grundfarbe": "6E747C",
+    "licht": "dunkel",
+    "funde": [
+     {
+      "was": "schokolade",
+      "x": 62,
+      "y": 66,
+      "dreh": -22,
+      "gross": 1.2,
+      "id": "tafel",
+      "name": "Eine Tafel Schokolade",
+      "text": "Vollmilch, mit Nüssen, halb gegessen und sehr sauber wieder eingewickelt. Darum also riecht der Ritter so gut."
+     },
+     {
+      "was": "zettel",
+      "x": 32,
+      "y": 40,
+      "dreh": 9,
+      "id": "zettel",
+      "name": "Ein Zettel in brummiger Schrift",
+      "text": "„Nur für Notfälle. Schneider.“ Darunter stehen vier Notfälle mit Datum. Der letzte war gestern Abend."
+     }
+    ],
+    "dinge": [
+     {
+      "was": "klebeband",
+      "x": 70,
+      "y": 30,
+      "dreh": -35,
+      "id": "kleber",
+      "text": "Hier klebte der graue Umschlag. Der Streifen ist neu, viel neuer als der Ritter."
+     },
+     {
+      "was": "feder",
+      "x": 24,
+      "y": 72,
+      "dreh": 60,
+      "farbe": "B8483C",
+      "id": "feder",
+      "text": "Eine rote Straußenfeder. Früher saß sie oben. Das waren noch Zeiten."
+     },
+     {
+      "was": "knopf",
+      "x": 48,
+      "y": 84,
+      "gross": 0.7,
+      "id": "knopf"
+     },
+     {
+      "was": "spinnwebe",
+      "x": 84,
+      "y": 52,
+      "gross": 1.1,
+      "id": "netz",
+      "text": "Auch der älteste Gast hat eine Untermieterin."
+     }
+    ],
+    "ende": "Du sagst Herrn Schneider nichts davon. Aber als du an ihm vorbeigehst, fragst du, ob er vielleicht Nüsse mag. Er wird rot bis an die Beule."
+   },
+   "funde": {}
   },
   {
    "id": "r_helm",

@@ -135,7 +135,7 @@ Sie passt zweimal hinein. Danach fühlst du deine Finger eine Weile nicht.
 = Behind the buffet table on the right
 Zwischen Tischtuch und Wand ist gerade genug Platz für zwei Leute, die sich gut verstehen. Der Boden ist nass.
 = Between the tablecloth and the wall there is just enough room for two people who get along well. The floor is wet.
-+griff knie
++griff knie raetsel=r_pfuetze5
 # Die Abdrücke messen
 = Measure the prints
 Das große Knie ist so breit wie dein Notizbuch. Das kleine hat Rillen. Wer trägt heute Abend Cord?
@@ -162,6 +162,17 @@ Du hast sie im ganzen Keller zusammengesucht: eine Kapuzenkordel, einen Ledergü
 = Blindfold Mr. Schneider
 Jetzt ist er die blinde Kuh. Er sitzt sehr aufrecht. „Wenn das jemand fotografiert“, sagt er, „bleibt das Tor bis Montag zu.“
 = Now it is his turn to be blind man. He sits very upright. “If anyone photographs this,” he says, “the gate stays shut until Monday.”
+
+@stelle stuhl5 ort=15.5/13.5 wenn=f_handschuh_rechts
+# Der Platz neben Olli
+= The place next to Olli
+Neunzehn Stühle stehen im Halbkreis. Einer fehlt darin. Er steht hier, genau neben Ollis, und niemand hat sich daraufgesetzt.
+= Nineteen chairs in a half circle. One is missing from it. It is standing here, right next to Olli’s, and nobody has sat down on it.
++griff danebensetzen raetsel=r_olli5 gibt=m_daneben5
+# Dich danebensetzen
+= Sit down next to him
+Jetzt sitzen zwei in der Mitte. Im Halbkreis scharrt jemand mit den Füßen. Sibel rückt ihren Stuhl ein kleines Stück näher.
+= Now there are two people in the middle. Somebody in the half circle shuffles their feet. Sibel moves her chair a little bit closer.
 
 @stelle bank_sued ort=west_bank_sued
 # Die Bank an der Südwand
@@ -215,6 +226,79 @@ Der Wind hat sich gelegt. Durch das Schlüsselloch fällt ein Streifen Mondlicht
 = The wind has dropped. A strip of moonlight falls through the keyhole, right onto Serkan’s list. Next to Olli it says: sit in the back, because of the suspension.
 
 // ------------------------------------------------------------- Rätsel
+@raetsel r_pfuetze5 art=handgriff
+# Hinter dem Tischtuch
+= Behind the tablecloth
+Hier haben zwei gekniet. Finde beide Abdrücke.
+= Two people knelt here. Find both prints.
+$ handgriff: "nahaufnahme"
+$ grund: "stein"
+$ licht: "dunkel"
++fund gross was=knieabdruck x=33 y=58 gross=1.35 dreh=-8
+# Ein großes Knie
+= A large knee
+So breit wie dein Notizbuch. Der Stoff war glatt, eine Arbeitshose vielleicht. Wer so kniet, macht sich klein.
+= As wide as your notebook. The cloth was smooth, work trousers perhaps. Anyone who kneels like that is trying to be small.
++fund klein was=cordabdruck x=66 y=50 gross=0.95 dreh=14
+# Ein kleines Knie
+= A small knee
+Feine Rillen, eine neben der anderen. Das ist Cord. Es kniete so dicht daneben, dass kein Blatt dazwischenpasst.
+= Fine grooves, one next to the other. That is corduroy. It was so close to the other one that you couldn’t slip a sheet of paper between them.
++ding eis1 was=eis x=48 y=36 gross=0.7
+Der letzte Rest von einem Eiswürfel. Er kam aus einer Hand, nicht aus der Zange.
+= The last bit of an ice cube. It came out of a hand, not out of the tongs.
++ding eis2 was=eis x=56 y=74 gross=0.45 dreh=40
++ding zange was=loeffel x=82 y=78 dreh=-40
+Azras Zuckerzange, die eigentlich ein Löffel ist. Sie behauptet, das sei Jugendstil.
+= Azra’s sugar tongs, which are really a spoon. She insists it is Art Nouveau.
++ding kruemel was=kruemel x=18 y=28
+? Leuchte über den nassen Staub zwischen Tischtuch und Wand.
+= Shine your light over the wet dust between the tablecloth and the wall.
+? Der große Abdruck liegt links, der kleine mit den Rillen rechts daneben.
+= The large print is on the left, the small one with the grooves is right next to it.
+
+@raetsel r_olli5 art=handgriff
+# Der zweite Stuhl
+= The second chair
+Alle sehen her. Sag nicht zu viel.
+= Everybody is watching. Don’t say too much.
+$ handgriff: "befragen"
+$ person: "olli"
++ton miene=traurig
+Stell dich ruhig zu den anderen. Ist nicht schön, wenn man neben mir steht.
+= Go and stand with the others. It’s not nice, standing next to me.
+++antwort gut=2 miene=freundlich
+# „Ich stehe nicht. Ich sitze.“
+= “I’m not standing. I’m sitting.”
+„Stimmt“, sagt er. Er rückt mit seinem Stuhl ein Stück zur Seite, obwohl Platz genug ist.
+= “That’s true,” he says. He moves his chair over a little, although there is plenty of room.
+++antwort gut=1 miene=ruhig
+# „Das mit der Tür weiß ich längst.“
+= “I’ve known about the door for ages.”
+„Du schon“, sagt er. „Die nicht.“ Er zeigt mit dem Kinn auf achtzehn Leute.
+= “You have,” he says. “They haven’t.” He points his chin at eighteen people.
+++antwort gut=0 miene=erschrocken
+# „Dann sag doch einfach, wo du warst!“
+= “Then just tell them where you were!”
+Er zieht den Kopf ein. Viel hilft das bei ihm nicht.
+= He ducks his head. With him that doesn’t make much difference.
++schweigen miene=traurig sekunden=8
+Ich war nicht im Kaminsaal. Also. Ich war …
+= I wasn’t in the fireplace hall. So. I was …
+- Eigentlich ein schöner Abend. Bis auf alles.
+= It’s a nice evening, really. Apart from everything.
+- Deine Girlande hängt schief. Soll ich?
+= Your garland’s crooked. Shall I?
+- Ich kann auch einfach nichts sagen. Das kann ich gut.
+= I can just say nothing, too. I’m good at that.
+! „Siehst du“, sagt er. „Jetzt hast du mir geholfen. Das ist nett. Aber dann höre ich immer auf.“ Er holt noch einmal Luft.
+= “You see,” he says. “Now you’ve helped me. That’s kind. But then I always stop.” He takes another breath.
+> Ich war bei jemandem, der Angst hatte. Mehr sag ich nicht. Das gehört nicht mir.
+= I was with somebody who was frightened. I’m not saying any more. It isn’t mine to tell.
++ende
+Du kannst jetzt fragen. Vor allen. Ich glaub, ich kann das, wenn du da sitzen bleibst.
+= You can ask now. In front of everyone. I think I can do it if you stay sitting there.
+
 @raetsel r_wachs art=zuordnen gibt=f_wachsprobe
 # Rot und Braun
 = Red and brown
@@ -625,7 +709,7 @@ Azra erzählt dir den Schluss von drei Kriminalromanen. In keinem kommt eine Zuc
 dilara: Er hat mir einen Witz erzählt, im Dunkeln. Damit ich keine Angst habe. Der Witz war sehr schlecht. Ich sage dir das nur, damit du weißt, was für einer er ist.
 = He told me a joke, in the dark. So that I wouldn’t be scared. It was a very bad joke. I’m only telling you so that you know what sort of person he is.
 
-@verhoer v_olli person=olli wenn=f_wachsprobe,f_azra,f_kein_kaminsaal,f_marek_eis gibt=f_olli_wahr geduld=5
+@verhoer v_olli person=olli wenn=f_wachsprobe,f_azra,f_kein_kaminsaal,f_marek_eis,m_daneben5 gibt=f_olli_wahr geduld=5
 # Olli in der Mitte
 = Olli in the middle
 +runde
@@ -751,6 +835,8 @@ Can stieß an der Klappe gegen jemanden mit etwas Schwerem. Herr Schneider hielt
 @ziel z_frei wenn=f_wachsprobe,f_azra fertig=f_olli_wahr,f_olli_frei,m_tasche
 # Hol Olli aus der Mitte.
 = Get Olli out of the middle.
+? Neben Olli steht ein leerer Stuhl. Setz dich erst einmal zu ihm.
+= There is an empty chair next to Olli. Sit down with him first.
 ? Verhöre Olli vor allen anderen.
 = Question Olli in front of everyone.
 ? Verbinde im Notizbuch die Wachsprobe mit der Hand im Dunkeln.

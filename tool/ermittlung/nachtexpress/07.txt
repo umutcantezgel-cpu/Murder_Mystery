@@ -15,7 +15,7 @@ Um sechs willst du mit Ruby reden. Bis dahin brauchst du ein paar Dinge, die man
 Dann hebst du den Kopf und siehst, dass niemand schläft. Fünf Leute warten darauf, dass du Zeit hast. Jeder von ihnen möchte etwas gestehen.
 = Then you raise your head and see that nobody is asleep. Five people are waiting for you to have a moment. Each of them would like to confess something.
 
-@personen singer=19.5/12.5 doctor=19.5/9.5 countess=26.5/10.5 waiter=bordkueche secretary=neben_der_schreibmaschine conductor=24.5/9.5 student=25.5/11.5 watchmaker=26.5/11.5 nagl=im_postwagen
+@personen singer=19.5/12.5 doctor=20.5/10.5 countess=26.5/10.5 waiter=bordkueche secretary=neben_der_schreibmaschine conductor=24.5/10.5 student=25.5/11.5 watchmaker=26.5/11.5 nagl=im_postwagen
 @neu nagl coat=#3E5A46 skin=#eac0a0 hair=#c9a25a hat=cap build=tall outfit=suit gender=m
 # Nagl
 = Nagl
@@ -427,7 +427,7 @@ ich: Warum gerade jetzt?
 = Why now?
 singer: Weil Sie nachher alle nur noch an das andere denken, wenn Sie mich ansehen. Eine Zugabe lang bin ich noch die mit dem Hut.
 = Because after this you'll all only think of the other thing when you look at me. For the length of one encore I'm still the one with the hat.
-+personen singer=neben_dem_klavier doctor=20.5/12.5 countess=beim_sessel waiter=15.5/10.5 student=18.5/11.5 watchmaker=19.5/9.5 conductor=20.5/10.5 secretary=14.5/11.5
++personen singer=neben_dem_klavier doctor=20.5/12.5 countess=beim_sessel waiter=15.5/10.5 student=18.5/11.5 watchmaker=19.5/11.5 conductor=20.5/10.5 secretary=14.5/10.5
 @gespraech singer wenn=ereignis:e_sechs,!ne_buendel
 Sie steht neben dem Klavier und hält sich mit einer Hand daran fest.
 = She is standing next to the piano, holding on to it with one hand.
@@ -515,7 +515,7 @@ Sie gehen an Ruby vorbei, einer nach dem anderen. Brändli gibt ihr sein Taschen
 = They walk past Ruby, one after another. Brändli gives her his handkerchief. Huber touches two fingers to his cap.
 Nur Greta bleibt stehen. „Soll ich mitschreiben?“, fragt sie. Ruby zuckt mit den Schultern. „Einer muss es ja wissen, Honey.“
 = Only Greta stays. “Shall I take it down?” she asks. Ruby shrugs. “Somebody's got to know, honey.”
-+personen countess=24.5/10.5 waiter=bordkueche student=22.5/10.5 watchmaker=26.5/11.5 conductor=am_speisetisch secretary=14.5/11.5 doctor=20.5/10.5 singer=19.5/12.5
++personen countess=24.5/10.5 waiter=bordkueche student=22.5/10.5 watchmaker=26.5/11.5 conductor=am_speisetisch secretary=14.5/10.5 doctor=20.5/10.5 singer=19.5/12.5
 
 // ---------------------------------------------------------------- Das Geständnis
 
@@ -848,7 +848,7 @@ Er dreht den Löffel richtig herum. Seine Hand zittert ein wenig. „Ich bin Ihn
 = He turns the spoon the right way round. His hand is trembling a little. “I am angry with you,” he says. “I am very angry with you. But otherwise it will get cold.”
 Ruby isst das ganze Ei. Sie weint dabei, und niemand sieht hin, weil alle hinsehen.
 = Ruby eats the whole egg. She cries while she does it, and nobody looks, because everybody is looking.
-+personen singer=24.5/9.5 doctor=25.5/12.5 countess=23.5/9.5 waiter=26.5/9.5 student=22.5/10.5 watchmaker=26.5/11.5 conductor=22.5/9.5 secretary=neben_der_schreibmaschine
++personen singer=24.5/9.5 doctor=25.5/12.5 countess=23.5/10.5 waiter=27.5/9.5 student=22.5/10.5 watchmaker=26.5/11.5 conductor=23.5/11.5 secretary=neben_der_schreibmaschine
 
 @gespraech waiter wenn=ereignis:e_ei
 waiter: Leere Schale. Kein Krümel. Er hat auch nie etwas übrig gelassen.

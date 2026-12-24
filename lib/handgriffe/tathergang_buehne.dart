@@ -13,7 +13,7 @@ import '../party/karten_quelle.dart';
 /// Der echte Raum der Akte als Bühne: Hier stehen nur die Figuren des
 /// Tathergangs, und sie gehen von Platz zu Platz.
 class TathergangBuehne extends WeltSzene implements GefuehrteSzene, SzenenBuehne, SzenenRegie {
-  TathergangBuehne(PartyDaten daten, {required this.plaetze, required this.tuer, this.tag = false, Set<String> ohne = const {}}) : _welt = daten.szenario.ohneRaeume(ohne), super(daten, _Ruhe()) {
+  TathergangBuehne(PartyDaten daten, {required this.plaetze, required this.tuer, this.tag = false, Set<String> ohne = const {}}) : _welt = daten.szenario.ohneRaeume(ohne, moebel: daten.kanon.graph.kacheln(ohne)), super(daten, _Ruhe()) {
     stelleDetektiv(plaetze.values.first.dx, plaetze.values.first.dy);
     zeigeFall();
   }
