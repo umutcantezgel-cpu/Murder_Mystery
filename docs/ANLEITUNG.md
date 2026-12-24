@@ -121,7 +121,8 @@ Beim Start öffnet sich die **Detektei**. Beim allerersten Start fragt sie nach 
 Die Startseite zeigt immer ein **Filmplakat**. Darunter liegt die Reihe aller Plakate, dort blätterst du weiter:
 
 - **Die andere Hälfte**, die lange Geschichte: **Geschichte beginnen** oder **Weiterspielen**, dazu **Alle Kapitel**.
-- **Nachteinsätze** und **Beschattungen**.
+- **Nachteinsätze** und **Beschattungen** (Abschnitt 3.2).
+- **Die freie Altstadt**, **dein Büro**, **Ohrenzeuge**, das **Puppenhaus** und das **Rätselkabinett** (Abschnitt 3.3).
 - **Die acht Akten** für einen Abend: **Spielen** öffnet den Assistenten (Abschnitt 4), **Akte ansehen** die Seite der
   Akte. Beim ersten Mal heißt der Knopf am Schlosskeller **Sofort ermitteln** und führt ohne Einstellungen hinein,
   **Eigenen Abend planen** steht daneben.
@@ -198,6 +199,25 @@ oder eine geworfene Münze lockt sie fort. Erkannt? Lauf um die Ecke und verstec
 **Beschattungen:** Du folgst jemandem am Tag durch die Altstadt, vier bis acht Schritte zurück. An Bänken und
 Litfaßsäulen tauchst du unter. Heb im richtigen Augenblick die Kamera, zwölf Bilder hast du. Am Ende hängst du sie an
 die Fotowand und sagst, was wirklich dahintersteckt.
+
+### 3.3 Für zwischendurch
+
+**Die freie Altstadt:** Geh spazieren, red mit den Leuten und tu ihnen einen Gefallen.
+
+**Dein Büro:** Gelöste Fälle bringen Sterne. Mit **Einrichten** stellst du dafür Möbel auf, vom Ohrensessel bis zum
+Fernrohr. Ab und zu klopft jemand aus einem früheren Fall.
+
+**Ohrenzeuge:** Du hörst ein Tonband und siehst nur einen dunklen Raum. Jeder Schuh klingt anders: In **Poldis
+Schuhregal** hörst du sie dir an, tippst einen an und dann auf die Spur, zu der er gehört. Dazu gibt es ein paar
+Fragen. Mit Kopfhörern hörst du auch, ob jemand links oder rechts geht. Stimmt alles, geht das Licht an. Ist der Ton
+aus, steht unter dem Raum, was gerade zu hören wäre.
+
+**Das Puppenhaus:** Sechs Zimmer, vier Uhrzeiten, und eine Puppe lügt. Finde heraus, wer es war. Du kannst auch selbst
+eine Nacht planen und sie Freunden schicken.
+
+**Das Rätselkabinett:** In jeder Schublade liegt eine Art Aufgabe zum Anfassen. Die **Runde des Tages** hat jeden
+Morgen fünf neue. Beim **Rätselturnier** spielen zwei bis sechs Leute an einem Gerät: Jede Runde öffnet ihr eine Schublade,
+und alle lösen daraus eine eigene Aufgabe.
 
 ---
 
