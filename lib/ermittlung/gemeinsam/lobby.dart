@@ -58,6 +58,9 @@ class _GemeinsamSeiteState extends State<GemeinsamSeite> with WachBleiben {
   late final _code = TextEditingController(text: raumCodeSchoen(widget.raum ?? ''));
   late final _name = TextEditingController(text: _meta.name ?? '');
   final _nameFokus = FocusNode();
+
+  /// Das ausgeloste Gesicht steht gleich im Bild, mit einem davor zum Weiterschieben.
+  late final _gesichter = ScrollController(initialScrollOffset: math.max(0, ((_gesicht ?? 0) - 1) * 74));
   RundenAblage? _ablage;
   Geschichte? _geschichte;
   List<Vorladung> _vorladungen = const [];
@@ -104,6 +107,7 @@ class _GemeinsamSeiteState extends State<GemeinsamSeite> with WachBleiben {
     _code.dispose();
     _name.dispose();
     _nameFokus.dispose();
+    _gesichter.dispose();
     super.dispose();
   }
 
@@ -248,6 +252,7 @@ class _GemeinsamSeiteState extends State<GemeinsamSeite> with WachBleiben {
             SizedBox(
               height: 74,
               child: ListView.separated(
+                controller: _gesichter,
                 scrollDirection: Axis.horizontal,
                 itemCount: ErsterAusweis.gesichter.length,
                 separatorBuilder: (_, _) => const SizedBox(width: MMass.s8),
