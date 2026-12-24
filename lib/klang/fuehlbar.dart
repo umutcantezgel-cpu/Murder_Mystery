@@ -14,6 +14,8 @@ const Map<String, List<(int, Druck)>> fuehlbar = {
   'stempel': [(0, Druck.mittel)],
   'siegel': [(0, Druck.schwer), (110, Druck.leicht)],
   'klopfen': [(0, Druck.mittel), (210, Druck.mittel), (530, Druck.mittel)],
+  'felsklopf': [(0, Druck.schwer)],
+  'felsdrueben': [(0, Druck.mittel)],
   'wuerfel': [(0, Druck.leicht), (170, Druck.leicht), (320, Druck.leicht), (420, Druck.mittel)],
   'karte': [(0, Druck.leicht)],
   'foto': [(0, Druck.mittel)],

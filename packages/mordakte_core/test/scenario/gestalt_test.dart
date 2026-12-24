@@ -69,6 +69,21 @@ void main() {
     expect(p.hoehe, gestaltHoehen['sonnenliege']);
   });
 
+  test('Einrichtung des Freibads', () {
+    String? g(String typ, String name) => gestaltNach(typ: typ, id: 'ding', name: name);
+    expect(g('statue', 'Sprungturm mit dem Zehner'), 'bad_turm');
+    expect(g('statue', 'Leiter zum Sprungturm'), 'bad_turmleiter');
+    expect(g('crate', 'Schild am Turm'), 'bad_kette');
+    expect(g('statue', 'Sprungbrett, drei Meter'), 'bad_dreimeter');
+    expect(g('statue', 'Sprungbrett, ein Meter'), 'bad_einmeter');
+    expect(g('statue', 'Sonnenschirm, gelb'), 'bad_schirm_gelb');
+    expect(g('statue', 'Sonnenschirm mit Fransen'), 'bad_schirm');
+    // Was unter dem Schirm steht, ist keiner.
+    expect(g('sofa', 'Liegestuhl unter dem Sonnenschirm'), 'sonnenliege');
+    expect(g('wardrobe', 'Badekabine eins'), 'bad_kabine');
+    expect(g('clock', 'Große Stoppuhr'), 'bad_stoppuhr');
+  });
+
   test('Einrichtung des Theaters', () {
     String? g(String typ, String name) => gestaltNach(typ: typ, id: 'ding', name: name);
     expect(g('seat', 'Reihe drei, rote Samtsitze'), 'theatersitze');

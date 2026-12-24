@@ -8,6 +8,7 @@ import 'menge.dart';
 import 'pult.dart';
 import 'stuecke/altstadt.dart' show iljasGeige;
 
+part 'burg.dart';
 part 'fruehling.dart';
 part 'gipfel.dart';
 part 'haus.dart';
@@ -93,6 +94,9 @@ final Map<String, Bus Function()> stereoAtmosphaeren = {
   'atmo_hafenebbe': atmoHafenebbe,
   'atmo_hafenabend': atmoHafenabend,
   'atmo_unterdeck': atmoUnterDeck,
+  'atmo_burgjuni': atmoBurgjuni,
+  'atmo_burgnacht': atmoBurgnacht,
+  'atmo_stollen': atmoStollen,
 };
 
 /// Zufallskurve in [0, 1], deren Ende an den Anfang anschließt.

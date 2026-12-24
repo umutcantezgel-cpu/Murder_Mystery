@@ -5,12 +5,13 @@ import '../namen.dart';
 import '../zufall.dart';
 import 'atmosphaeren.dart' show murmeln;
 import 'grund.dart';
-import 'instrumente.dart' show schreibtaste, LinienArt, LinienTon, akkordeon, barklavier, celesta, filzklavier, harmonium, kontrabass, linie, spieluhr, streicher;
+import 'instrumente.dart' show blech, schreibtaste, LinienArt, LinienTon, akkordeon, barklavier, celesta, filzklavier, harmonium, kontrabass, linie, spieluhr, streicher;
 import 'menge.dart';
 import 'pult.dart';
 import 'rubylied.dart';
 
 part 'szenen_bahnhof.dart';
+part 'szenen_burg.dart';
 part 'szenen_fruehling.dart';
 part 'szenen_garten.dart';
 part 'szenen_gipfel.dart';
@@ -462,6 +463,37 @@ final Map<String, (Bus Function(KlangZufall z), double)> _katalog = {
   'szene_schnurrollt': (_schnurrollt, -32),
   'szene_dreiklingeln': (_dreiklingeln, -25),
   'szene_dreivierteluhr': (_dreivierteluhr, -28),
+  'szene_felsdreimal': (_felsdreimal, -26),
+  'szene_felseinmal': (_felseinmal, -26),
+  'szene_felsantwort': (_felsantwort, -26),
+  'szene_armlehne': (_armlehne, -28),
+  'szene_tunnel': (_tunnel, -26),
+  'szene_blechschritte': (_blechschritte, -29),
+  'szene_tuersog': (_tuersog, -29),
+  'szene_ritterhand': (_ritterhand, -29),
+  'szene_regalrollt': (_regalrollt, -30),
+  'szene_schlossfuenf': (_schlossfuenf, -26),
+  'szene_lampenreihe': (_lampenreihe, -28),
+  'szene_truheraeder': (_truheraeder, -27),
+  'szene_besenstiel': (_besenstiel, -27),
+  'szene_dosendeckel': (_dosendeckel, -28),
+  'szene_springerfaellt': (_springerfaellt, -29),
+  'szene_geleuchtan': (_geleuchtan, -30),
+  'szene_dohle': (_dohle, -28),
+  'szene_tubaleiter': (_tubaleiter, -25),
+  'szene_silberhau': (_silberhau, -28),
+  'szene_aufstruempfen': (_aufstruempfen, -32),
+  'szene_schuhean': (_schuhean, -28),
+  'szene_gurkenglas': (_gurkenglas, -29),
+  'szene_berglacht': (_berglacht, -26),
+  'szene_sockenbach': (_sockenbach, -28),
+  'szene_gitterauf': (_gitterauf, -26),
+  'szene_wringt': (_wringt, -29),
+  'szene_vogelpause': (_vogelpause, -31),
+  'szene_durchreihen': (_durchreihen, -28),
+  'szene_hofklatscht': (_hofklatscht, -22),
+  'szene_dreiundzwanzig': (_dreiundzwanzig, -27),
+  'szene_zettelwind': (_zettelwind, -30),
 };
 
 int _n(double s) => (s * musikRate).round();

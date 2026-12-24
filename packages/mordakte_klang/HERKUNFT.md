@@ -310,6 +310,14 @@ Enden), nur auf PC und Web, alle drei für dieses Spiel geschrieben. `szenen_haf
 Geräusche von `szene_lochzange` bis `szene_schnurrollt`, dazu die Orte `atmo_hafenebbe` und
 `atmo_hafenabend`. Schiffshörner, Krähen und elf Nieser sind gerechnet.
 
+`stuecke/burg.dart`: `geleucht` (Geleucht), `dreimal` (Dreimal heißt: Ich bin da) und `glueck_auf` (Glück auf),
+nur auf PC und Web. `geleucht` und `glueck_auf` spielen das Steigerlied „Glück auf, der Steiger kommt“, ein
+Volkslied aus dem Erzgebirge ohne bekannten Urheber (Bergliederbüchlein, um 1700; Erk und Böhme, Deutscher
+Liederhort, Bd. 3, Nr. 1512 und 1513, 1740), gemeinfrei. Die Sätze sind für dieses Spiel geschrieben, `dreimal`
+ist ganz eigen. `szenen_burg.dart`: einunddreißig Geräusche von `szene_felsdreimal` bis `szene_zettelwind`, dazu
+die Orte `atmo_burgjuni`, `atmo_burgnacht`, `atmo_stollen`, die Quelle `quelle_bach` und die einzelnen Schläge
+`felsklopf` und `felsdrueben`. Dohle, Mauersegler, Tuba und Gelächter sind gerechnet.
+
 Marlies holt vor dem letzten Wort Luft. Der Satz ist am Stück gesprochen, die Pause setzt `stimme.py atem`
 hinein, und auch der Atemzug darin ist gerechnet. Der Papagei ist die Stimme der Person, die er nachmacht,
 höher gelegt und rau gemacht (Zusatz `papagei` in `werkstatt/stimme.py`).

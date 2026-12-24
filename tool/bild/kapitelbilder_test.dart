@@ -2,7 +2,7 @@
 // Zeichnet je Kapitel eine Stelle seiner Karte mit dem Renderer des Spiels, so wie sie am Anfang des Kapitels
 // aussieht: Tag oder Nacht, die Leute an ihren Plätzen. Funde sind keine zu sehen.
 // Aufruf: flutter test tool/bild/kapitelbilder_test.dart  →  build/kapitel/<kapitel>.png
-// AKTE=<id>,… nur diese Akten. Danach: tool/bild/kapitelbilder.sh verkleinert und legt ab.
+// AKTE=<id>,… nur diese Akten oder Kapitel (geschichte_19). Danach: tool/bild/kapitelbilder.sh verkleinert und legt ab.
 import 'dart:io';
 import 'dart:ui' as ui;
 
@@ -18,7 +18,7 @@ import 'package:mordakte/game/szenen_erweiterung.dart';
 
 /// Wo das Foto entsteht: eine Person oder ein Ort der Karte. Was hier fehlt, nimmt die Person, um die es im
 /// Kapitel geht, in einem Raum, den die Akte noch nicht gezeigt hat.
-const _motiv = <String, String>{'geschichte_15': 'jette', 'geschichte_16': 'tjark', 'geschichte_17': 'am_flieder', 'geschichte_18': 'thekla', 'geschichte_20': 'hedwig'};
+const _motiv = <String, String>{'geschichte_15': 'jette', 'geschichte_16': 'tjark', 'geschichte_17': 'am_flieder', 'geschichte_18': 'thekla', 'geschichte_19': 'hinter_dem_turm', 'geschichte_20': 'hedwig'};
 
 const _breite = 960.0, _hoehe = 640.0;
 

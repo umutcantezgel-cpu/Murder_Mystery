@@ -846,7 +846,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
     void fenster() => _oeffne(
       klang: Kapitelszene.gespraech,
       tut: 'gespraech:$p',
-      () => GespraechsFenster(stand: _stand, person: p, sprecher: _sprecher(p)!, onZu: _zu, onThema: (t) => _zeige(_stand.frage(t), davor: t.zeilen.firstOrNull?.wer == 'ich' ? null : Zeile(t.frage, wer: 'ich')), onZeigen: () => _vorlegen(p), onVerhoer: (v) => _verhoer(v), onFrueher: !_ohneKarte.contains(p) && Kartei.kennt(_meta, widget.geladen.alle, _k.id, p) ? () => _frueher(p) : null),
+      () => GespraechsFenster(stand: _stand, person: p, sprecher: _sprecher(p)!, onZu: _zu, onThema: (t) => _zeige(_stand.frage(t), davor: t.zeilen.firstOrNull?.wer == 'ich' ? null : Zeile(t.frage, wer: 'ich')), onZeigen: () => _vorlegen(p), onVerhoer: (v) => _verhoer(v), onFrueher: !_ohneKarte.contains(p) && Kartei.kennt(_meta, widget.geladen.alle, _k.id, p) ? () => _frueher(p) : null, ich: _ich.look),
     );
     if (_stand.gegruesst(p)) return fenster();
     _zeige(_stand.gruesse(p), danach: fenster);

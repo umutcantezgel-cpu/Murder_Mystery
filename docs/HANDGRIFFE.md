@@ -117,6 +117,34 @@ darf überall stehen. `einwaende` je Figur: der Satz, der beim Widerspruch ersch
 (sonst „20:40: Tilly war woanders.“), er soll begründen und nicht die Lösung
 nennen. `haltung` je Figur: `liegt` oder `geduckt`.
 
+## `fernrohr`: schwenken, scharf stellen, finden
+
+Man schiebt ein Fernrohr über das Freibad mit dem Sprungturm und stellt scharf
+(Regler, Mausrad, Plus und Minus). Was in der Mitte steht und scharf ist, ist nach
+einem Augenblick gefunden und bekommt eine Karte. Der Tipp nennt die Richtung.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `titel`, `auftrag`, `hilfen` | wie oben |
+| `ziele` | `id`, `ort`, `name`, `text`. `ort` ist ein Platz aus `lib/handgriffe/bild/zehner.dart`: `zehner`, `mast`, `dach`, `wetterhahn`, `pappel`. Auf jedem sitzt dann ein Turmfalke |
+
+Im Drehbuch: `+ziel vier ort=zehner gibt=f_x`, `# Name`, Text.
+
+## `stille`: nichts tun
+
+Oben auf dem Zehner überlegt ein junger Falke. Mit jeder ruhigen Weile geht er einen
+Schritt nach vorn, nach der letzten springt er. Wer irgendetwas drückt, auch den
+Knopf, der dazu einlädt, erschreckt ihn: ein Schritt zurück, und die Weile beginnt neu.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `titel`, `auftrag` | wie oben |
+| `momente` | 3 bis 7 Versuchungen: `text` sagt, was geschieht, `knopf`, was man jetzt gern täte |
+| `weile` | Sekunden je Moment, sonst 5.5 |
+| `schreck` | Satz, wenn er zurückgeht |
+
+Im Drehbuch: `+moment wespe`, `# Wegwedeln`, darunter, was geschieht.
+
 ## `dietrich`: ein Schloss knacken
 
 Man sieht ins aufgeschnittene Schloss. Immer nur ein Stift klemmt; den hebt man

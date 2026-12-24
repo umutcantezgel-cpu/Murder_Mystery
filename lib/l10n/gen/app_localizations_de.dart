@@ -9301,7 +9301,7 @@ class LDe extends L {
   String get altstadt_heim => 'Hineingehen';
 
   @override
-  String get altstadt_helfen => 'Kann ich Ihnen helfen?';
+  String get altstadt_helfen => 'Kann ich helfen?';
 
   @override
   String get altstadt_zeigen => 'Gehört das Ihnen?';
@@ -9800,6 +9800,46 @@ class LDe extends L {
   String get handgriff_klopfen_fels => 'Der Fels. Tippe, um zu klopfen.';
 
   @override
+  String get handgriff_fernrohr_hilfe =>
+      'Schieb das Rohr über das Bild und stell scharf.';
+
+  @override
+  String handgriff_fernrohr_stand(int n, int alle) {
+    return '$n von $alle';
+  }
+
+  @override
+  String get handgriff_fernrohr_schaerfe => 'Schärfe';
+
+  @override
+  String get handgriff_fernrohr_links => 'Weiter links.';
+
+  @override
+  String get handgriff_fernrohr_rechts => 'Weiter rechts.';
+
+  @override
+  String get handgriff_fernrohr_hoch => 'Weiter oben.';
+
+  @override
+  String get handgriff_fernrohr_runter => 'Weiter unten.';
+
+  @override
+  String get handgriff_fernrohr_ferner =>
+      'Hier ist etwas, aber weiter weg. Stell die Ferne scharf.';
+
+  @override
+  String get handgriff_fernrohr_naeher =>
+      'Hier ist etwas, aber näher. Stell die Nähe scharf.';
+
+  @override
+  String get handgriff_stille_hilfe =>
+      'Tu nichts. Drück nichts an. Schau nur hin.';
+
+  @override
+  String get handgriff_stille_schreck =>
+      'Er macht sich klein und geht einen Schritt zurück.';
+
+  @override
   String get handgriff_beet_hilfe =>
       'Zieh jede Pflanze an eine Stelle. Oder tippe erst die Pflanze an, dann die Stelle.';
 
@@ -10093,5 +10133,15 @@ class LDe extends L {
   @override
   String beschattung_beweis_anderes(String was) {
     return 'Darauf sieht man: $was. Für diese Antwort reicht das nicht.';
+  }
+
+  @override
+  String beschattung_stern_fehlt(String was) {
+    return 'Noch nicht im Bild: $was';
+  }
+
+  @override
+  String beschattung_stern_gestutzt(int a, int b) {
+    return 'Aufgefallen: $a, neu angesetzt: $b';
   }
 }

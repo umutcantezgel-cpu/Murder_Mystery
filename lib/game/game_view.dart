@@ -12,7 +12,6 @@ import '../stil/schonung.dart';
 import '../stil/eingabe.dart';
 import '../stil/widgets/m_fokus_fang.dart' show MFokus;
 import '../stil/widgets/m_rahmen.dart' show MRahmen;
-import '../stil/widgets/m_taste.dart';
 import 'input/action_button.dart';
 import 'input/erste_schritte.dart';
 import 'input/joystick.dart';
@@ -324,9 +323,11 @@ class _GameViewState extends State<GameView> {
               Positioned(
                 right: _buttonMargin + pad.right,
                 bottom: _buttonMargin + pad.bottom,
-                width: _buttonSize,
-                height: _buttonSize,
-                child: ActionButton(game: _game, size: _buttonSize),
+                width: amPc ? null : _buttonSize,
+                height: amPc ? null : _buttonSize,
+                child: amPc
+                    ? ConstrainedBox(constraints: const BoxConstraints(maxWidth: 440), child: Aktionsleiste(game: _game))
+                    : ActionButton(game: _game, size: _buttonSize),
               ),
             // Am PC unten in der Mitte, am Handy oben: Unten liegen dort beide Daumen.
             if (widget.steuerung && widget.ersteSchritte)
@@ -339,17 +340,6 @@ class _GameViewState extends State<GameView> {
                 child: Center(
                   heightFactor: 1,
                   child: ErsteSchritte(bereit: _game.bereit, gelaufen: _game.gelaufen, gehandelt: _game.gehandelt, gefolgt: _game.gefolgt, ziel: _game.target, wem: widget.wem),
-                ),
-              ),
-            if (widget.steuerung && amPc)
-              Positioned(
-                right: _buttonMargin + pad.right + _buttonSize + 6,
-                bottom: _buttonMargin + pad.bottom + _buttonSize / 2 - 12,
-                // Im Browser ist der Knopf ohne Ziel nicht zu sehen, dann nennt auch niemand seine Taste.
-                child: ValueListenableBuilder(
-                  valueListenable: _game.target,
-                  child: const IgnorePointer(child: MTaste('E', pad: 'A', hell: true)),
-                  builder: (_, ziel, taste) => Visibility(visible: ziel != null || !Schonung.an, child: taste!),
                 ),
               ),
           ],

@@ -99,7 +99,13 @@ enum HandgriffArt {
   sterne,
 
   /// Mit einem Magneten an der Leine im trüben Wasser angeln.
-  magnet;
+  magnet,
+
+  /// Durch ein Fernrohr schwenken, scharf stellen und finden, wer wo sitzt.
+  fernrohr,
+
+  /// Nichts tun, bis ein junger Falke sich traut.
+  stille;
 
   static HandgriffArt? von(Object? wort) {
     for (final a in values) {
