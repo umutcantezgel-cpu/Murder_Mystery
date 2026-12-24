@@ -28,11 +28,12 @@ import 'krimi_seite.dart';
 import 'kreuzwort.dart';
 import 'kreuzwort_spiel.dart';
 import 'papier.dart';
+import 'sammelband.dart';
 import 'stand.dart';
 
 part 'titelseite.dart';
 
-enum _Offen { titel, kreuzwort, bild, fertigKreuzwort, fertigBild, mappe, krimi }
+enum _Offen { titel, kreuzwort, bild, fertigKreuzwort, fertigBild, mappe, krimi, sammelband, fall }
 
 /// Der Laternenbote (Route `/zeitung`): jeden Tag eine frische Zeitung mit Kreuzworträtsel, „Original und Fälschung“,
 /// Neuigkeiten aus der Altstadt und allem, was es sonst täglich gibt.
@@ -42,7 +43,7 @@ class ZeitungSeite extends StatefulWidget {
   /// Eine ältere Ausgabe (`?tag=2026-12-24`), sonst die von heute.
   final String? tag;
 
-  /// Gleich ins Rätsel: `kreuzwort` oder `bild`.
+  /// Gleich ins Rätsel: `kreuzwort`, `bild`, `krimi` oder `sammelband`.
   final String? spiel;
   final String zurueck;
 
@@ -56,6 +57,10 @@ class _ZeitungSeiteState extends State<ZeitungSeite> {
   Loesungswort? _gestern;
   Krimivorrat? _krimis;
   late Wochenkrimi _krimi;
+
+  /// Die Hefte im Sammelband und das, das gerade aufgeschlagen ist.
+  List<Wochenkrimi> _band = const [];
+  Wochenkrimi? _fall;
   late DateTime _tag;
   var _offen = _Offen.titel;
   int _nr = 0;
@@ -89,6 +94,7 @@ class _ZeitungSeiteState extends State<ZeitungSeite> {
     if (widget.spiel == 'kreuzwort') _oeffneKreuzwort();
     if (widget.spiel == 'bild') _spiele(_Offen.bild);
     if (widget.spiel == 'krimi') _spiele(_Offen.krimi);
+    if (widget.spiel == 'sammelband') _spiele(_Offen.sammelband);
   }
 
   void _schlageAuf(DateTime tag) => setState(() {
@@ -96,6 +102,8 @@ class _ZeitungSeiteState extends State<ZeitungSeite> {
     _da = Ausgabe.vom(tag, _vorrat!, geloest: context.read<MetaStore>().geloesteKapitel);
     _gestern = tag.isAfter(Nachtkalender.erster) ? Ausgabe.gestern(tag, _vorrat!) : null;
     _krimi = _krimis!.woche(tag);
+    final stand = context.read<MetaStore>().zeitung;
+    _band = _krimis!.sammelband(Nachtkalender.heute, dabei: (k) => stand.aufgeschlagen(k.kennung) > 0);
     _offen = _Offen.titel;
     _nr++;
   });
@@ -155,7 +163,21 @@ class _ZeitungSeiteState extends State<ZeitungSeite> {
     setState(() => _offen = _Offen.fertigBild);
   }
 
-  void _zurueck() => _offen == _Offen.titel ? context.go(widget.zurueck) : _zurTitelseite();
+  // --- Sammelband ---
+
+  void _schlageHeftAuf(Wochenkrimi k) {
+    context.read<MetaStore>().zeitung.schlageAuf(k.kennung, 1);
+    _fall = k;
+    _spiele(_Offen.fall);
+  }
+
+  Wochenkrimi? _naechster(Zeitungsstand stand) => _band.where((k) => k.nummer != _fall?.nummer && !Sammelband.standVon(k, stand).gelesen).firstOrNull;
+
+  void _zurueck() => switch (_offen) {
+    _Offen.titel => context.go(widget.zurueck),
+    _Offen.fall => _spiele(_Offen.sammelband),
+    _ => _zurTitelseite(),
+  };
 
   @override
   Widget build(BuildContext context) => PopScope(
@@ -183,6 +205,8 @@ class _ZeitungSeiteState extends State<ZeitungSeite> {
         onTag: _blaettere,
         onMappe: () => _spiele(_Offen.mappe),
         onKrimi: () => _spiele(_Offen.krimi),
+        offeneFaelle: _band.where((k) => !Sammelband.standVon(k, stand).gelesen).length,
+        onSammelband: () => _spiele(_Offen.sammelband),
         onZu: () => context.go(widget.zurueck),
       );
     }
@@ -223,7 +247,17 @@ class _ZeitungSeiteState extends State<ZeitungSeite> {
         onZu: _zurTitelseite,
       ),
       _Offen.mappe => _Mappe(vorrat: _vorrat!, stand: stand, onZu: _zurTitelseite),
-      _Offen.krimi => KrimiSpiel(key: ValueKey(_nr), krimi: _krimi, stand: stand, heute: Nachtkalender.heute, onZu: _zurTitelseite),
+      _Offen.krimi => KrimiSpiel(key: ValueKey(_nr), krimi: _krimi, stand: stand, heute: Nachtkalender.heute, onZu: _zurTitelseite, onSammelband: () => _spiele(_Offen.sammelband)),
+      _Offen.sammelband => Sammelband(faelle: _band, stand: stand, onFall: _schlageHeftAuf, onZu: _zurTitelseite),
+      _Offen.fall => KrimiSpiel(
+        key: ValueKey(_nr),
+        krimi: _fall!,
+        stand: stand,
+        heute: Nachtkalender.heute,
+        onZu: _zurueck,
+        onSammelband: _zurueck,
+        onNaechster: switch (_naechster(stand)) { final k? => () => _schlageHeftAuf(k), null => null },
+      ),
       _Offen.titel => null,
   };
 }

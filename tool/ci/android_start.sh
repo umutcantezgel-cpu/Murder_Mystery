@@ -38,6 +38,20 @@ PAUSE_BEFEHL="adb shell input keyevent 3; sleep 5; adb shell am start -W -n $pak
 timeout 30 adb shell am start -W -a android.intent.action.VIEW -d "mordakte://app/beitreten?raum=ABC-DEF" || true
 sleep 6
 timeout 60 adb exec-out screencap -p >"$ziel/90-einladung.png" || true
+# Die Sprache aus den Einstellungen von Android („App-Sprachen“, lib/app/sprachwahl.dart), während das Spiel offen ist.
+timeout 20 adb shell cmd locale set-app-locales "$paket" --user 0 --locales de-DE || true
+sleep 5
+timeout 60 adb exec-out screencap -p >"$ziel/91-sprache-aus-android.png" || true
+timeout 20 adb shell cmd locale get-app-locales "$paket" --user 0 >"$ziel/sprache.txt" 2>&1 || true
+
+# Die Zeitung über ihre Adresse öffnen und mit der Zurück-Taste von Android wieder hinaus. Das Spiel muss dabei offen bleiben.
+timeout 20 adb shell am start -W -a android.intent.action.VIEW -d mordakte://app/zeitung "$paket" >"$ziel/zurueck.txt" 2>&1 || true
+sleep 8
+timeout 60 adb exec-out screencap -p >"$ziel/92-zeitung.png" || true
+timeout 20 adb shell input keyevent KEYCODE_BACK || true
+sleep 4
+timeout 60 adb exec-out screencap -p >"$ziel/93-nach-zurueck.png" || true
+timeout 20 adb shell dumpsys activity activities | grep -m1 -i 'ResumedActivity' >>"$ziel/zurueck.txt" || true
 timeout 20 adb shell dumpsys shortcut | grep -A40 "Package: $paket" >"$ziel/symbolmenue.txt" || true
 
 timeout 20 adb shell dumpsys meminfo "$paket" | grep -E 'TOTAL|Graphics|Native Heap' >"$ziel/speicher.txt" || true

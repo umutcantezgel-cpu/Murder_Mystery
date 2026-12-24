@@ -3,13 +3,14 @@ part of 'zeitung_seite.dart';
 /// Die Titelseite: Kopf mit zwei Laternen, Aufmacher, Rätsel, Meldungen, Kleinanzeigen zum Ausschneiden und Gutscheine
 /// für alles, was es sonst noch täglich gibt.
 class _Titelseite extends StatelessWidget {
-  const _Titelseite({super.key, required this.ausgabe, required this.gestern, required this.krimi, required this.stand, required this.aelteste, required this.onKreuzwort, required this.onBild, required this.onTag, required this.onMappe, required this.onKrimi, required this.onZu});
+  const _Titelseite({super.key, required this.ausgabe, required this.gestern, required this.krimi, required this.stand, required this.aelteste, required this.onKreuzwort, required this.onBild, required this.onTag, required this.onMappe, required this.onKrimi, required this.offeneFaelle, required this.onSammelband, required this.onZu});
   final Ausgabe ausgabe;
   final Loesungswort? gestern;
   final Wochenkrimi krimi;
   final Zeitungsstand stand;
   final DateTime aelteste;
-  final VoidCallback onKreuzwort, onBild, onMappe, onKrimi, onZu;
+  final VoidCallback onKreuzwort, onBild, onMappe, onKrimi, onSammelband, onZu;
+  final int offeneFaelle;
   final ValueChanged<DateTime> onTag;
 
   @override
@@ -51,7 +52,14 @@ class _Titelseite extends StatelessWidget {
         ],
       ),
     );
-    final krimikasten = _Krimikasten(krimi: krimi, teil: a.tag.weekday, stand: stand.krimi(krimi.kennung), breit: breit, onTap: onKrimi);
+    final krimikasten = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _Krimikasten(krimi: krimi, teil: a.tag.weekday, stand: stand.krimi(krimi.kennung), breit: breit, onTap: onKrimi),
+        const SizedBox(height: 10),
+        _Randknopf(key: const ValueKey('zeitung-sammelband'), text: l.zeitung_sammel_link(offeneFaelle), icon: Icons.auto_stories_rounded, breit: breit, onTap: onSammelband),
+      ],
+    );
     final wetter = AlsBild(rand: 4, child: _Wetter(text: a.wetter, monat: a.tag.month, breit: breit));
     final gutscheine = _Gutscheine(breit: breit);
     final aufloesung = gestern == null ? null : _Aufloesung(wort: gestern!, breit: breit);
@@ -846,24 +854,35 @@ class _Anzeigen extends StatelessWidget {
         const SizedBox(height: 14),
         Align(
           alignment: Alignment.centerLeft,
-          child: OutlinedButton.icon(
-            key: const ValueKey('zeitung-mappe'),
-            onPressed: stand.schnipsel.isEmpty ? null : onMappe,
-            icon: const Icon(Icons.content_cut_rounded, size: 21),
-            label: Text(l.zeitung_mappe_stand(stand.schnipsel.length)),
-            style: OutlinedButton.styleFrom(
-              foregroundColor: MDruck.tinte,
-              disabledForegroundColor: MDruck.tinteLeiseKlar,
-              side: const BorderSide(color: MDruck.tinte, width: 1.4),
-              shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(4))),
-              textStyle: MDruckSchrift.leise.copyWith(fontSize: breit ? 18 : 16.5, fontWeight: FontWeight.w600),
-              minimumSize: const Size(0, 48),
-            ),
-          ),
+          child: _Randknopf(key: const ValueKey('zeitung-mappe'), text: l.zeitung_mappe_stand(stand.schnipsel.length), icon: Icons.content_cut_rounded, breit: breit, onTap: stand.schnipsel.isEmpty ? null : onMappe),
         ),
       ],
     );
   }
+}
+
+/// Ein Knopf unter einem Kasten, der zu einer Sammlung führt.
+class _Randknopf extends StatelessWidget {
+  const _Randknopf({super.key, required this.text, required this.icon, required this.breit, required this.onTap});
+  final String text;
+  final IconData icon;
+  final bool breit;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) => OutlinedButton.icon(
+    onPressed: onTap,
+    icon: Icon(icon, size: 21),
+    label: Text(text),
+    style: OutlinedButton.styleFrom(
+      foregroundColor: MDruck.tinte,
+      disabledForegroundColor: MDruck.tinteLeiseKlar,
+      side: const BorderSide(color: MDruck.tinte, width: 1.4),
+      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(4))),
+      textStyle: MDruckSchrift.leise.copyWith(fontSize: breit ? 18 : 16.5, fontWeight: FontWeight.w600),
+      minimumSize: const Size(0, 48),
+    ),
+  );
 }
 
 /// Verteilt Kinder verschiedener Höhe auf Spalten.

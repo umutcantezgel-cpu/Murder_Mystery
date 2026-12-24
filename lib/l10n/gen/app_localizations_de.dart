@@ -12886,6 +12886,54 @@ class LDe extends L {
       'Noch einmal zurück, dann verlässt du das Kapitel. Dein Stand bleibt.';
 
   @override
+  String get zeitung_sammel => 'Der Sammelband';
+
+  @override
+  String get zeitung_sammel_text =>
+      'Was Frau Kiebitz in den letzten Wochen aufgeklärt hat, zum Selberlösen. Du blätterst weiter, wann du willst. Je früher dein Tipp stimmt, desto mehr Sterne gibt es für dein Büro.';
+
+  @override
+  String zeitung_sammel_stand(int n, int m) {
+    return '$n von $m Fällen gelöst';
+  }
+
+  @override
+  String zeitung_sammel_link(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Der Sammelband: $n Fälle zum Nachlösen',
+      one: 'Der Sammelband: ein Fall zum Nachlösen',
+      zero: 'Der Sammelband: alles gelöst',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String zeitung_sammel_weiter(String tag) {
+    return 'Weiter am $tag';
+  }
+
+  @override
+  String get zeitung_sammel_ende => 'Alle Spuren sind beisammen.';
+
+  @override
+  String get zeitung_sammel_naechster => 'Nächster Fall';
+
+  @override
+  String zeitung_sammel_bis(String tag) {
+    return 'Gelesen bis $tag';
+  }
+
+  @override
+  String zeitung_sammel_teilen(String titel, String tag) {
+    return 'Mordakte, Frau Kiebitz und „$titel“: am $tag richtig getippt.';
+  }
+
+  @override
+  String get zeitung_sammel_neu => 'Aufschlagen';
+
+  @override
   String get abzeichen_donner => 'Donner mit der Hand';
 
   @override

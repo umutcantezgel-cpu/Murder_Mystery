@@ -12838,6 +12838,54 @@ class LEn extends L {
       'Go back once more to leave the chapter. Your progress is saved.';
 
   @override
+  String get zeitung_sammel => 'The Casebook';
+
+  @override
+  String get zeitung_sammel_text =>
+      'Everything Frau Kiebitz has cleared up in recent weeks, for you to solve. You turn the page whenever you like. The earlier your guess is right, the more stars for your office.';
+
+  @override
+  String zeitung_sammel_stand(int n, int m) {
+    return '$n of $m cases solved';
+  }
+
+  @override
+  String zeitung_sammel_link(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'The Casebook: $n more cases to solve',
+      one: 'The Casebook: one more case to solve',
+      zero: 'The Casebook: all solved',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String zeitung_sammel_weiter(String tag) {
+    return 'On to $tag';
+  }
+
+  @override
+  String get zeitung_sammel_ende => 'All the clues are in.';
+
+  @override
+  String get zeitung_sammel_naechster => 'Next case';
+
+  @override
+  String zeitung_sammel_bis(String tag) {
+    return 'Read up to $tag';
+  }
+
+  @override
+  String zeitung_sammel_teilen(String titel, String tag) {
+    return 'Mordakte, Frau Kiebitz and “$titel”: right on $tag.';
+  }
+
+  @override
+  String get zeitung_sammel_neu => 'Open';
+
+  @override
   String get abzeichen_donner => 'Thunder by Hand';
 
   @override

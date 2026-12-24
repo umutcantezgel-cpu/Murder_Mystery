@@ -66,6 +66,11 @@ import UserNotifications
           DispatchQueue.main.async { result(erlaubt) }
         }
         return
+      case "sprache":
+        // Was in den Einstellungen des iPhones nur für dieses Spiel als Sprache gewählt ist (lib/app/sprachwahl.dart).
+        let eigene = Bundle.main.bundleIdentifier.flatMap { UserDefaults.standard.persistentDomain(forName: $0) }
+        let wahl = (eigene?["AppleLanguages"] as? [String])?.first
+        return result(wahl.map { String($0.prefix { $0 != "-" && $0 != "_" }) })
       case "lagerplatz":
         do {
           var ordner = try FileManager.default

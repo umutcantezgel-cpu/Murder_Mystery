@@ -13,9 +13,12 @@ typedef Krimiteil = ({String text, List<int> frei});
 /// Der Krimi einer Woche. Montag geschieht etwas, bis Samstag kommt jeden Tag eine Spur, Sonntag steht die Auflösung drin.
 /// Personen zählen von null an.
 class Wochenkrimi {
-  const Wochenkrimi({required this.montag, required this.titel, required this.frage, required this.verdaechtige, required this.teile, required this.wars});
+  const Wochenkrimi({required this.montag, required this.titel, required this.frage, required this.verdaechtige, required this.teile, required this.wars, this.nummer});
 
   final DateTime montag;
+
+  /// Im Sammelband die Nummer des Falls. Sie bleibt, auch wenn neue Fälle dazukommen.
+  final int? nummer;
   final String titel, frage;
   final List<Verdacht> verdaechtige;
   final List<Krimiteil> teile;
@@ -25,8 +28,9 @@ class Wochenkrimi {
 
   static DateTime montagVon(DateTime tag) => DateTime(tag.year, tag.month, tag.day - tag.weekday + 1);
 
-  /// Unter diesem Namen steht die Woche im Spielstand.
-  String get kennung => Nachtkalender.schreibe(montag);
+  /// Unter diesem Namen steht der Fall im Spielstand: als Woche oder als Nummer im Sammelband.
+  String get kennung => nummer == null ? woche : 'fall-$nummer';
+  String get woche => Nachtkalender.schreibe(montag);
 
   /// Wie viele Teile schon erschienen sind. Ist die Woche vorbei, sind es alle.
   int erschienen(DateTime heute) => montagVon(heute) == montag ? heute.weekday : sonntag;
@@ -74,21 +78,35 @@ class Krimivorrat {
     return null;
   }
 
+  /// Die Fälle, die reihum erscheinen. Die festlichen haben ihre eigene Woche.
+  late final _reihe = [for (final k in _j) if (k['tag'] == null) k];
+
+  /// Alle gewöhnlichen Montage vor [montag]. Festliche Wochen schieben die Reihe weiter, statt einen Fall zu überspringen.
+  List<DateTime> _montageVor(DateTime montag) => [
+    for (var m = Wochenkrimi.montagVon(Nachtkalender.erster); m.isBefore(montag); m = DateTime(m.year, m.month, m.day + 7))
+      if (_festlich(m) == null) m,
+  ];
+
   Wochenkrimi woche(DateTime tag) {
     final montag = Wochenkrimi.montagVon(tag);
-    var k = _festlich(montag);
-    if (k == null) {
-      final reihe = [for (final k in _j) if (k['tag'] == null) k];
-      // Festliche Wochen schieben die Reihe weiter, statt einen Fall zu überspringen.
-      var n = 0;
-      for (var m = Wochenkrimi.montagVon(Nachtkalender.erster); m.isBefore(montag); m = DateTime(m.year, m.month, m.day + 7)) {
-        if (_festlich(m) == null) n++;
-      }
-      k = reihe[n % reihe.length];
-    }
+    return _krimi(_festlich(montag) ?? _reihe[_montageVor(montag).length % _reihe.length], montag);
+  }
+
+  /// Der Sammelband: die halbe Reihe vor dieser Woche, der jüngste Fall zuerst. Die andere Hälfte kommt noch in der
+  /// Zeitung und steht darum nicht drin. Dazu kommt, was [dabei] nennt: Angefangenes verschwindet nicht.
+  List<Wochenkrimi> sammelband(DateTime tag, {bool Function(Wochenkrimi fall)? dabei}) {
+    final davor = _montageVor(Wochenkrimi.montagVon(tag)), n = davor.length;
+    return [
+      for (var i = 1; i <= _reihe.length; i++)
+        if (_krimi(_reihe[(n - i) % _reihe.length], i <= n ? davor[n - i] : DateTime(2026, 11, 30 - 7 * (i - n)), alsFall: true) case final k when i <= _reihe.length ~/ 2 || (dabei?.call(k) ?? false)) k,
+    ];
+  }
+
+  Wochenkrimi _krimi(Map<String, dynamic> k, DateTime montag, {bool alsFall = false}) {
     String text(Object? o) => (o! as Map)[sprache] as String;
     return Wochenkrimi(
       montag: montag,
+      nummer: alsFall ? _reihe.indexOf(k) + 1 : null,
       titel: text(k['titel']),
       frage: text(k['frage']),
       wars: (k['wars'] as int) - 1,
