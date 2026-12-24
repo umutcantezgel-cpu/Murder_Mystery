@@ -69,13 +69,18 @@ class ErmittlungsStand extends ChangeNotifier {
   /// andere in der Runde mitlesen können.
   void Function(String szene)? beiSzene;
 
+  /// Die Szene, die gerade erzählt wird, mit derselben Kennung. Endet das Spiel mittendrin (am Handy
+  /// schließt das System die App ungefragt), beginnt sie beim nächsten Mal noch einmal.
+  String? offeneSzene;
+
   Ertrag _gib(List<String> gibt, List<Zeile> zeilen, {String? dazu, String? szene}) {
     final neu = <Fakt>[];
     if (dazu != null) _merkmale.add(dazu);
     // Was die anderen schon erlebt haben, bringt auch hier noch seine Funde mit.
     final nachgeholt = _verpasst.remove(dazu);
     if (zeilen.isNotEmpty) {
-      if (szene ?? dazu case final s?) beiSzene?.call(s);
+      offeneSzene = szene ?? dazu;
+      if (offeneSzene case final s?) beiSzene?.call(s);
     }
     for (final g in gibt) {
       if (!_merkmale.add(g)) {
@@ -283,13 +288,23 @@ class ErmittlungsStand extends ChangeNotifier {
     final g = gespraechMit(person);
     if (g == null) return (zeilen: const [], neu: const []);
     for (final (i, r) in g.reaktionen.indexed) {
-      if (r.fakten.contains(faktId) && _gilt(r.wenn)) return _gib(r.gibt, r.zeilen, dazu: 'gezeigt:$person:$faktId', szene: 'reaktion:${g.id}:$i:$faktId');
+      if (!r.fakten.contains(faktId) || !_gilt(r.wenn)) continue;
+      final antwort = 'reaktion:${g.id}:$i:$faktId';
+      _merkmale.add(antwort);
+      return _gib(r.gibt, r.zeilen, dazu: 'gezeigt:$person:$faktId', szene: antwort);
     }
     final n = _nichts[person] = (_nichts[person] ?? -1) + 1;
     return _gib(const [], g.nichts.isEmpty ? const [] : [g.nichts[n % g.nichts.length]], dazu: 'gezeigt:$person:$faktId', szene: 'nichts:${g.id}:${g.nichts.isEmpty ? 0 : n % g.nichts.length}:$faktId');
   }
 
-  bool gezeigt(String person, String faktId) => weiss('gezeigt:$person:$faktId');
+  /// Hat die Person zu dieser Karte schon alles gesagt? Antwortet sie im jetzigen Gespräch anders als beim
+  /// letzten Mal, gilt die Karte wieder als neu. Sonst stünde „Schon gezeigt“ auf der, die man gerade braucht.
+  bool gezeigt(String person, String faktId) {
+    if (!weiss('gezeigt:$person:$faktId')) return false;
+    final g = gespraechMit(person);
+    final i = g?.reaktionen.indexWhere((r) => r.fakten.contains(faktId) && _gilt(r.wenn)) ?? -1;
+    return i < 0 || weiss('reaktion:${g!.id}:$i:$faktId');
+  }
 
   // --- Verhör ------------------------------------------------------------------
 
@@ -505,6 +520,7 @@ class ErmittlungsStand extends ChangeNotifier {
         if (_umgelegt.isNotEmpty) 'dinge': _umgelegt.toList(),
         'fehler': fehler,
         'sekunden': sekunden,
+        'szene': ?offeneSzene,
         if (stelle case (final x, final y)) 'stelle': [x, y],
       };
 
@@ -557,6 +573,7 @@ class ErmittlungsStand extends ChangeNotifier {
     });
     teil('fehler', (w) => fehler = (w as num).toInt());
     teil('sekunden', (w) => sekunden = (w as num).toInt());
+    teil('szene', (w) => offeneSzene = w as String);
     if (j['stelle'] case [final num x, final num y]) stelle = (x.toDouble(), y.toDouble());
   }
 }

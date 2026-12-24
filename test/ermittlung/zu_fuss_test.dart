@@ -81,8 +81,7 @@ void main() {
               final name = zug.stelle?.id ?? zug.person ?? ding!;
               if (o == null) {
                 // Was in einem Raum liegt, der noch fehlt, kommt mit ihm.
-                final tuer = graph.tueren[ding], platz = graph.einrichtung[ding];
-                if ({ding, tuer?.von, tuer?.nach, if (platz != null) graph.raumAn(platz.x + 0.5, platz.y + 0.5)?.id}.any(s.verborgen.contains)) return false;
+                if (ding != null && karte.dingFehlt(ding)) return false;
                 melde('„$name“ ist nirgends auf der Karte');
                 return false;
               }

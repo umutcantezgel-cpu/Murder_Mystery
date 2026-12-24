@@ -471,13 +471,13 @@ class _FundMaler extends CustomPainter {
   bool shouldRepaint(_FundMaler alt) => alt.was != was || alt.samen != samen || alt.farbe != farbe;
 }
 
-/// Was zu tun ist: zwei Zeilen, am Handy notfalls drei oder vier kleinere, die kaum höher sind.
+/// Was zu tun ist: zwei Zeilen, am Handy notfalls drei bis fünf kleinere, die kaum höher sind.
 class _Auftrag extends StatelessWidget {
   const _Auftrag(this.text, {required this.stil});
   final String text;
   final TextStyle stil;
 
-  static const _stufen = [(groesse: 1.0, zeilen: 2), (groesse: 0.82, zeilen: 3), (groesse: 0.76, zeilen: 4)];
+  static const _stufen = [(groesse: 1.0, zeilen: 2), (groesse: 0.82, zeilen: 3), (groesse: 0.76, zeilen: 4), (groesse: 0.7, zeilen: 5)];
 
   @override
   Widget build(BuildContext context) => LayoutBuilder(
