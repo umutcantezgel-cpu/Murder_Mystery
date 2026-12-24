@@ -463,7 +463,7 @@ class BueroSeiteState extends State<BueroSeite> {
             Sternschild(b.uebrig),
             if (amPc) ...[
               KopfKnopf(key: const ValueKey('einrichten'), icon: Icons.chair_rounded, text: l.buero_einrichten, taste: 'C', pad: 'X', onTap: () => auf(Bueroblatt.einrichten)),
-              KopfKnopf(key: const ValueKey('buch'), icon: Icons.menu_book_rounded, text: l.buero_gaestebuch, zahl: wuensche == 0 ? null : wuensche, taste: 'M', pad: 'Y', onTap: () => auf(Bueroblatt.buch)),
+              KopfKnopf(key: const ValueKey('buch'), icon: Icons.menu_book_rounded, text: l.buero_gaestebuch, zahl: wuensche == 0 ? null : wuensche, taste: 'N', pad: 'Y', onTap: () => auf(Bueroblatt.buch)),
             ],
           ],
         ),
