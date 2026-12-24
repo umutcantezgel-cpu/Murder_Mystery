@@ -71,9 +71,9 @@
    "ermittlungsOrt": "am_kleinen_bach",
    "look": {
     "haut": "#efc9a6",
-    "haar": "#5b3a22",
+    "haar": "#5e3c23",
     "kopf": "none",
-    "statur": "small",
+    "statur": "child",
     "schnitt": "suit"
    },
    "visualSpecs": {

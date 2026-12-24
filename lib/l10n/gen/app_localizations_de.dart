@@ -9926,6 +9926,143 @@ class LDe extends L {
   }
 
   @override
+  String get handgriff_sterne_hilfe =>
+      'Finde am Himmel, was auf der Karte steht, und zieh es nach.';
+
+  @override
+  String handgriff_sterne_hilfe_bild(String bild) {
+    return 'Gesucht: $bild. Zieh von Stern zu Stern.';
+  }
+
+  @override
+  String get handgriff_sterne_hilfe_pol =>
+      'Zieh den Strich weiter, bis er fünfmal so lang ist. Dort wartet ein Stern.';
+
+  @override
+  String handgriff_sterne_hilfe_richtung(String wo) {
+    String _temp0 = intl.Intl.selectLogic(wo, {
+      'sued': 'Süden',
+      'ost': 'Osten',
+      'west': 'Westen',
+      'other': 'Norden',
+    });
+    return 'Unter dem Polarstern liegt Norden. Wo liegt also $_temp0?';
+  }
+
+  @override
+  String get handgriff_sterne_falsch =>
+      'Diese beiden gehören nicht zusammen. Der Himmel hat sich gedreht, die Karte nicht.';
+
+  @override
+  String get handgriff_sterne_pol_kurz =>
+      'Noch nicht weit genug. Zähl die Kerben mit.';
+
+  @override
+  String get handgriff_sterne_pol_weit =>
+      'Zu weit. Fünf Kerben reichen, und ein kleines Stück.';
+
+  @override
+  String get handgriff_sterne_richtung_falsch =>
+      'Dort nicht. Such erst den Polarstern, dann dreh dich in Gedanken um.';
+
+  @override
+  String get handgriff_sterne_tipp_paar =>
+      'Diese beiden Sterne gehören zusammen.';
+
+  @override
+  String get handgriff_sterne_tipp_linie =>
+      'Diese Linie ist jetzt da. Such von dort aus weiter.';
+
+  @override
+  String get handgriff_sterne_tipp_pol =>
+      'Fünf Kerben. Der Stern liegt ein kleines Stück dahinter.';
+
+  @override
+  String get handgriff_sterne_tipp_richtung =>
+      'Dort ist es nicht. Es bleiben weniger übrig.';
+
+  @override
+  String handgriff_sterne_stand(int n, int alle) {
+    return '$n von $alle';
+  }
+
+  @override
+  String handgriff_sterne_ansage(int n, int alle) {
+    return 'Sternenhimmel. $n von $alle Linien gezogen.';
+  }
+
+  @override
+  String get handgriff_sterne_bug => 'Bug';
+
+  @override
+  String get handgriff_sterne_heck => 'Heck';
+
+  @override
+  String get handgriff_sterne_backbord => 'Backbord';
+
+  @override
+  String get handgriff_sterne_steuerbord => 'Steuerbord';
+
+  @override
+  String get handgriff_sterne_nord => 'N';
+
+  @override
+  String get handgriff_sterne_ost => 'O';
+
+  @override
+  String get handgriff_sterne_sued => 'S';
+
+  @override
+  String get handgriff_sterne_west => 'W';
+
+  @override
+  String get handgriff_magnet_hilfe =>
+      'Lass den Magneten hinunter und zieh langsam wieder hoch.';
+
+  @override
+  String get handgriff_magnet_hilfe_suchen =>
+      'Halt den Finger ins Wasser und führ den Magneten über den Grund.';
+
+  @override
+  String get handgriff_magnet_hilfe_hoch =>
+      'Etwas hängt daran. Zieh es nach oben, aber nicht zu schnell.';
+
+  @override
+  String get handgriff_magnet_ab =>
+      'Zu schnell. Es ist wieder hinuntergefallen.';
+
+  @override
+  String get handgriff_magnet_tipp_wo => 'Dort unten blinkt etwas.';
+
+  @override
+  String get handgriff_magnet_tipp_langsam =>
+      'Der Magnet hängt richtig. Jetzt ganz ruhig nach oben.';
+
+  @override
+  String handgriff_magnet_stand(int n, int alle) {
+    return '$n von $alle geangelt';
+  }
+
+  @override
+  String handgriff_magnet_ansage(String tief, String seite, String haengt) {
+    String _temp0 = intl.Intl.selectLogic(tief, {
+      'oben': 'knapp unter der Oberfläche',
+      'mitte': 'auf halber Tiefe',
+      'other': 'am Grund',
+    });
+    String _temp1 = intl.Intl.selectLogic(seite, {
+      'links': 'links',
+      'rechts': 'rechts',
+      'other': 'in der Mitte',
+    });
+    String _temp2 = intl.Intl.selectLogic(haengt, {
+      'ja': ' Etwas hängt daran.',
+      'other': '',
+    });
+    return 'Magnet $_temp0, $_temp1.$_temp2';
+  }
+
+  @override
   String get handgriff_klopfen_hilfe_hoeren =>
       'Da klopft jemand. Du schreibst jeden Schlag mit.';
 

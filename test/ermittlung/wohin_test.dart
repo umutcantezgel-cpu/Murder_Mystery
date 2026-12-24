@@ -14,7 +14,8 @@ void main() {
     final g = (await t.runAsync(() async => (await Ermittlungen.verzeichnis()).lade('geschichte_01', mitgenommen: const {})))!;
     final s = ErmittlungsStand(g.kapitel, gemeinsam: const {}, mitgebracht: g.mitgebracht);
     final karte = ErmittlungsKarte(g.daten, s, onZiel: ({stelle, person}) {});
-    expect(karte.wahlZiele, {'dein_schreibtisch'});
+    expect(karte.wahlZiele.genannt, isTrue);
+    expect(karte.wahlZiele.gold, {'dein_schreibtisch'});
     expect(karte.wahl.length, greaterThan(4), reason: 'Der Rest bleibt zu sehen, nur kleiner');
 
     final game = MordakteGame(session: karte);
@@ -47,7 +48,9 @@ void main() {
       await t.pump(const Duration(milliseconds: 16));
     }
     expect(s.verhoerMit(verhoer.person), isNotNull);
-    expect(karte.wahlZiele, isEmpty, reason: 'Wen man verdächtigen soll, sagt kein Zeichen von selbst');
+    expect(karte.wahlZiele.genannt, isFalse, reason: 'Wen man verdächtigen soll, sagt kein Zeichen von selbst');
+    // Golden ist, was im selben Raum steht, nicht das ganze Haus.
+    expect(karte.wahlZiele.gold, {'tuerschild', 'wartebank', 'garderobe', 'schluesselbrett'});
     expect(karte.wahl.length, greaterThan(4));
     expect(game.wegweiser.length, lessThanOrEqualTo(3));
 
@@ -55,7 +58,9 @@ void main() {
     while (s.mehrHilfe(ziel)) {
       s.hilf(ziel);
     }
-    expect(karte.wahlZiele, {g.daten.npcKennung[verhoer.person] ?? verhoer.person});
+    // Die Hilfen nennen das Schlüsselbuch am Empfang, dann Milo und zuletzt Frau Sommerfeld.
+    expect(karte.wahlZiele.gold, containsAll({'schluesselbrett', 'milo', 'sommerfeld'}));
+    expect(karte.wahlZiele.gold.length, lessThanOrEqualTo(4), reason: '${karte.wahlZiele}');
     await t.pumpWidget(const SizedBox());
     await karte.dispose();
     s.dispose();

@@ -91,6 +91,7 @@
   "geschichte_17",
   "geschichte_18",
   "geschichte_19",
+  "geschichte_20",
   "geschichte_21"
  ],
  "uebersicht": {
@@ -1095,6 +1096,17 @@
    },
    "minuten": 120
   },
+  "geschichte_20": {
+   "titel": {
+    "de": "Windstille",
+    "en": "Dead Calm"
+   },
+   "untertitel": {
+    "de": "Zwanzig Leute auf einem Schiff, mitten auf dem See. Und der Schlüssel der Maschine ist weg.",
+    "en": "Twenty people on a ship in the middle of a lake. And the key to the engine is gone."
+   },
+   "minuten": 125
+  },
   "geschichte_21": {
    "titel": {
     "de": "Klasse sieben b schweigt",
@@ -2087,6 +2099,7 @@
   "f_streifen19": "geschichte_19",
   "f_halbe19": "geschichte_19",
   "f_vater19": "geschichte_19",
+  "f_streifen20": "geschichte_20",
   "f_streifen21": "geschichte_21"
  },
  "folgen": {
@@ -2294,6 +2307,7 @@
   "museum",
   "paris",
   "schule",
+  "see",
   "silvester",
   "tauwetter",
   "theater"

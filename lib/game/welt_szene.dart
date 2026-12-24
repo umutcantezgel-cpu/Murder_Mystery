@@ -251,7 +251,7 @@ abstract class WeltSzene implements GameSession, SzenenErweiterung, SzenenMitspi
   Map<String, ZielArt> get wahl => _wahl;
 
   @override
-  Set<String>? get wahlZiele => null;
+  WahlZiele? get wahlZiele => null;
 
   @override
   String? get vorgemerkt => kennungVon(vorgemerkteOption);

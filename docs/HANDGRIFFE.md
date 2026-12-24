@@ -48,7 +48,7 @@ Ein Fund: `id`, `was`, `x`, `y`, `gross`, `dreh`, `farbe`, `name`, `text`,
 Streiflicht), `uv` (nur unter UV-Licht), `pinsel` (unter dem Belag). Die Werkzeuge
 in der Leiste ergeben sich daraus.
 
-`was` ist eins von: `blatt`, `ahornblatt`, `laub`, `zweig`, `bluete`, `feder`, `kiesel`, `erdklumpen`, `samen`, `muschel`, `skarabaeus`, `tonscherbe`, `papyrus`, `pinsel`, `spachtel`, `tasse`, `teller`, `loeffel`, `brieföffner`, `schere`, `garnrolle`, `kerze`, `wachs`, `glassplitter`, `scherbe`, `schraube`, `zahnrad`, `draht`, `gluehbirne`, `filmrolle`, `tonband`, `mikrofon`, `lampe`, `seil`, `tuch`, `kissen`, `schachtel`, `knopf`, `haar`, `faden`, `stofffetzen`, `schluessel`, `schluesselbund`, `muenze`, `ring`, `ohrring`, `perle`, `kette`, `uhr`, `armbanduhr`, `brille`, `handschuh`, `taschentuch`, `streichholz`, `streichholzschachtel`, `lippenstift`, `spiegel`, `kamm`, `flaeschchen`, `pille`, `nadel`, `krawattennadel`, `geldschein`, `zettel`, `halbblatt`, `brief`, `umschlag`, `telegramm`, `zeitung`, `papiere`, `foto`, `karte`, `fahrkarte`, `buch`, `notizbuch`, `fuellfeder`, `bleistift`, `tintenfass`, `stempel`, `siegel`, `schattenriss`, `schuhabdruck`, `absatzabdruck`, `pfotenabdruck`, `fingerabdruck`, `handabdruck`, `fleck`, `tassenrand`, `kratzer`, `staubrand`, `schleifspur`, `reifenspur`, `durchdruck`, `pulver`, `maske`, `buendel`, `tonkassette`, `stimmgabel`, `spinnwebe`, `schatulle`, `brot`, `eis`, `kohle`, `brandrest`, `leuchter`, `torte`, `sicherung`, `sicherung_durch`, `heissluftpistole`, `kuvert`, `siegelring`, `schnupftuch`, `zimtstange`, `scheit`, `splitter`, `topfdeckel`, `stecker`, `farbband`, `pelz`, `sack`, `muellsack`, `buegel`, `karton`, `filmdose`, `filmkamera`, `brautstrauss`, `stiftstummel`, `perueckennadel`, `klebeband`, `fliege`, `pailletten`, `theaterdolch`, `peruecke`, `holzkopf`, `anhaenger`, `kruemel`, `plan`, `eisflaeche`, `socken`, `drahtbaum`, `preisschild`, `einmachglas`, `gartenzwerg`, `wurzel`, `spaten`, `fingerhut`, `angelfliege`, `glocke`, `pflanzschild`, `tomate`, `blumentopf`, `rose`, `giesskanne`, `pokal`, `siegellack`, `siegelmasse`, `farbstrich`, `mondsiegel`, `teedose`, `kamelbild`, `ladenschild`, `stulle`, `schachfigur`, `stroh`, `glasstein`, `quaste`, `radiergummi`, `silberhammer`, `blechdose`, `kartenrolle`, `hutschleife`, `tonkrug`, `dattel`, `eisbecher`, `teeblaetter`, `seidenpapier`.
+`was` ist eins von: `blatt`, `ahornblatt`, `laub`, `zweig`, `bluete`, `feder`, `kiesel`, `erdklumpen`, `samen`, `muschel`, `skarabaeus`, `tonscherbe`, `papyrus`, `pinsel`, `spachtel`, `tasse`, `teller`, `loeffel`, `brieföffner`, `schere`, `garnrolle`, `kerze`, `wachs`, `glassplitter`, `scherbe`, `schraube`, `zahnrad`, `draht`, `gluehbirne`, `filmrolle`, `tonband`, `mikrofon`, `lampe`, `seil`, `tuch`, `kissen`, `schachtel`, `knopf`, `haar`, `faden`, `stofffetzen`, `schluessel`, `schluesselbund`, `muenze`, `ring`, `ohrring`, `perle`, `kette`, `uhr`, `armbanduhr`, `brille`, `handschuh`, `taschentuch`, `streichholz`, `streichholzschachtel`, `lippenstift`, `spiegel`, `kamm`, `flaeschchen`, `pille`, `nadel`, `krawattennadel`, `geldschein`, `zettel`, `halbblatt`, `brief`, `umschlag`, `telegramm`, `zeitung`, `papiere`, `foto`, `karte`, `fahrkarte`, `buch`, `notizbuch`, `fuellfeder`, `bleistift`, `tintenfass`, `stempel`, `siegel`, `schattenriss`, `schuhabdruck`, `absatzabdruck`, `pfotenabdruck`, `fingerabdruck`, `handabdruck`, `fleck`, `tassenrand`, `kratzer`, `staubrand`, `schleifspur`, `reifenspur`, `durchdruck`, `pulver`, `maske`, `buendel`, `tonkassette`, `stimmgabel`, `spinnwebe`, `schatulle`, `brot`, `eis`, `kohle`, `brandrest`, `leuchter`, `torte`, `sicherung`, `sicherung_durch`, `heissluftpistole`, `kuvert`, `siegelring`, `schnupftuch`, `zimtstange`, `scheit`, `splitter`, `topfdeckel`, `halbe_pfanne`, `sonnenanhaenger`, `stecker`, `farbband`, `pelz`, `sack`, `muellsack`, `buegel`, `karton`, `filmdose`, `filmkamera`, `brautstrauss`, `stiftstummel`, `perueckennadel`, `klebeband`, `fliege`, `pailletten`, `theaterdolch`, `peruecke`, `holzkopf`, `anhaenger`, `kruemel`, `plan`, `eisflaeche`, `socken`, `drahtbaum`, `preisschild`, `einmachglas`, `gartenzwerg`, `wurzel`, `spaten`, `fingerhut`, `angelfliege`, `glocke`, `pflanzschild`, `tomate`, `blumentopf`, `rose`, `giesskanne`, `pokal`, `siegellack`, `siegelmasse`, `farbstrich`, `mondsiegel`, `teedose`, `kamelbild`, `ladenschild`, `stulle`, `schachfigur`, `stroh`, `glasstein`, `quaste`, `radiergummi`, `silberhammer`, `blechdose`, `kartenrolle`, `hutschleife`, `tonkrug`, `dattel`, `eisbecher`, `teeblaetter`, `seidenpapier`.
 
 ## `abdruck`: Fingerabdruck sichern und zuordnen
 
@@ -143,6 +143,8 @@ Knopf, der dazu einlädt, erschreckt ihn: ein Schritt zurück, und die Weile beg
 | `weile` | Sekunden je Moment, sonst 5.5 |
 | `schreck` | Satz, wenn er zurückgeht |
 
+Im Drehbuch: `+moment wespe klang=szene_wespe` (der Klang ist freiwillig), `# Wegwedeln`, darunter, was geschieht.
+
 ## `daneben`: an etwas vorbeisehen
 
 Die sieben b vom Lehrerpult aus. Wo man hinsieht, liegt ein grauer Fleck, ringsum ist ein
@@ -155,8 +157,6 @@ daneben und tippt es dann an (Maus: zeigen und klicken, Tasten: Pfeile und Einga
 | `kinder` | `id`, `name`, `text`, `antwort`, der Reihe nach. `id` ist ein Platz aus `lib/handgriffe/bild/klasse.dart`: `nuri`, `carla`, `bo`, `jette`, `milo`, `fritzi`, `kasimir`, `mailin`, `oskar`. `text` nennt Farbe und Zeichen, die Farbe allein tragen mehrere |
 
 Im Drehbuch: `+kind carla gibt=f_x`, `# Carla`, woran man sie erkennt, was sie sagt.
-
-Im Drehbuch: `+moment wespe`, `# Wegwedeln`, darunter, was geschieht.
 
 ## `dietrich`: ein Schloss knacken
 
@@ -409,6 +409,34 @@ mit dem Knopf statt mit einer Pause.
 Im Drehbuch: `+klopft` mit `# WER` und dem Gedanken dazu, `+klopfe` und darunter `++wort gut=ja` mit
 `# ICH` und dem, was dann geschieht. Die Wörter haben nur Großbuchstaben, höchstens neun, ohne Umlaute
 und ohne J, auch im Englischen.
+
+## `sterne`: Bilder am Himmel wiederfinden
+
+Man liegt auf dem Rücken und sieht nach oben. Auf dem Blatt steht ein Sternbild, wie es im Buch
+steht, am Himmel ist es gedreht und steckt zwischen anderen Sternen. Man zieht von Stern zu Stern.
+Richtige Linien bleiben, falsche verblassen. Danach kann man vom Großen Wagen aus den Polarstern
+finden (fünfmal verlängern) und daraus eine Richtung lesen: ringsum steht das Schiff mit Bug und
+Heck, und weil man auf dem Rücken liegt, ist Backbord rechts.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `titel`, `auftrag`, `ende`, `id`, `hilfen` | wie oben |
+| `nord` | wo Norden vom Bug aus liegt, in Grad im Uhrzeigersinn, in Schritten von 45 |
+| `schritte` | der Reihe nach `{bild, name, text}`, `{pol: true, name, text}` oder `{richtung, name, text, warum}` |
+
+Bilder: `wagen`, `kassiopeia`, `schwan`, `leier`, `kepheus`, `kleiner_wagen`. Richtungen: `nord`, `ost`,
+`sued`, `west`. Die Orte der Sterne sind echt, der Himmel ist der einer Nacht Mitte August.
+
+## `magnet`: im Wasser angeln
+
+Ein Magnet hängt an der Leine und folgt dem Finger. Seine Lampe zeigt nur, was nah ist, der Rest
+blinkt höchstens. Was er fasst, bleibt hängen, solange man langsam zieht: Je schwerer, desto
+langsamer, und die Leine wird rot, bevor etwas abfällt.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `titel`, `auftrag`, `ende`, `id`, `hilfen` | wie oben |
+| `funde` | `id`, `was` (wie bei der Nahaufnahme), `x` und `tief` in Prozent (96 ist der Grund, weniger hängt im Wasser), `schwer` 1 bis 3, `gross`, `farbe`, `text` und `muss` für alles, was nach oben gehört |
 
 ## `funk`: am Funkgerät suchen und mitschreiben
 

@@ -1799,12 +1799,12 @@ Die Steine sind warm. Neben dir sitzt Herr Pagel und hat die Augen zu, weil er e
 Er geht nur nach vorn, wenn du gar nichts tust.
 = He only moves forward if you do nothing at all.
 $ handgriff: "stille"
-+moment wespe19
++moment wespe19 klang=szene_wespe
 # Wegwedeln
 = Shoo it away
 Eine Wespe setzt sich auf deine Nase. Sie hat Zeit.
 = A wasp settles on your nose. It is in no hurry.
-+moment telefon19
++moment telefon19 klang=szene_hosentelefon
 # Kurz nachsehen
 = Just have a look
 In deiner Tasche brummt das Telefon. Bestimmt ist es wichtig. Bisher war es noch nie wichtig.
@@ -1819,7 +1819,7 @@ Jemand hat dir ein Eis in die Hand gedrückt. Es ist schon am Handgelenk und geh
 = Sneeze
 Die Sonne kitzelt dich. Herr Pagel hält für dich mit die Luft an.
 = The sun is tickling you. Mr. Pagel is holding his breath for both of you.
-+moment rufen19
++moment rufen19 klang=szene_falkenruf
 # „Nun los!“ rufen
 = Shout “Come on!”
 Jetzt steht er ganz vorn. Er schüttelt einen Flügel aus und dann den anderen. Dreihundert Leute denken dieselben zwei Wörter.

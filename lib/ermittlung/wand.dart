@@ -464,7 +464,7 @@ class FallwandState extends State<Fallwand> with TickerProviderStateMixin {
           if (g.karten.isEmpty)
             Padding(
               padding: const EdgeInsets.only(top: 12),
-              child: Text(L.of(context).ermittlung_wand_hilfe, style: s.leise.copyWith(fontSize: 18, height: 1.3)),
+              child: Text(widget.stand.notizbuch.isEmpty ? L.of(context).ermittlung_notizbuch_leer : L.of(context).ermittlung_wand_hilfe, style: s.leise.copyWith(fontSize: 18, height: 1.3)),
             ),
         ],
       ),

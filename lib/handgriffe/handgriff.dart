@@ -95,6 +95,12 @@ enum HandgriffArt {
   /// Durch die Wand klopfen und verstehen, was zurückgeklopft wird.
   klopfen,
 
+  /// Sternbilder am gedrehten Himmel nachziehen und daraus eine Richtung lesen.
+  sterne,
+
+  /// Mit einem Magneten an der Leine im trüben Wasser angeln.
+  magnet,
+
   /// Durch ein Fernrohr schwenken, scharf stellen und finden, wer wo sitzt.
   fernrohr,
 

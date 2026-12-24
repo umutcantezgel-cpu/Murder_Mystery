@@ -199,6 +199,20 @@
    "klang": "szene_pausenzeichen",
    "laut": 0.22,
    "halt": 4600
+  },
+  {
+   "de": "Es quietscht kaum.",
+   "en": "It hardly squeaks.",
+   "klang": "szene_quietschen",
+   "laut": 0.35,
+   "halt": 1500
+  },
+  {
+   "de": "Es klackt, ganz trocken, wie ein müder Witz.",
+   "en": "It clicks, very drily, like a tired joke.",
+   "klang": "szene_klick",
+   "laut": 0.8,
+   "halt": 900
   }
  ],
  "geschichte_04": [
@@ -320,6 +334,13 @@
    "klang": "blatt",
    "laut": 0.7,
    "halt": 900
+  },
+  {
+   "de": "Sie geht auf, ganz leicht, als hätte sie nie geklemmt.",
+   "en": "It opens, quite easily, as if it had never been stuck.",
+   "klang": "schublade",
+   "laut": 0.8,
+   "halt": 1200
   }
  ],
  "ravensmoor_01": [
@@ -482,6 +503,13 @@
    "klang": "szene_tischglocke",
    "laut": 0.6,
    "halt": 1500
+  },
+  {
+   "de": "Ein leises Klicken.",
+   "en": "A soft click.",
+   "klang": "szene_klick",
+   "laut": 0.6,
+   "halt": 900
   }
  ],
  "ravensmoor_05": [
@@ -2241,6 +2269,13 @@
    "klang": "szene_brunnen",
    "laut": 0.4,
    "halt": 1300
+  },
+  {
+   "de": "fällt weit weg etwas Schweres auf etwas Weiches.",
+   "en": "And after the seventh tick, far away, something heavy falls on something soft.",
+   "klang": "szene_schwer",
+   "laut": 0.4,
+   "halt": 1700
   }
  ],
  "abendfrieden_06": [
@@ -2285,6 +2320,13 @@
    "klang": "szene_lerche",
    "laut": 0.7,
    "halt": 3200
+  },
+  {
+   "de": "Swantje hat sie fallen hören.",
+   "en": "Jutta heard them fall, Swantje heard them fall.",
+   "klang": "szene_zweicent",
+   "laut": 0.8,
+   "halt": 1700
   }
  ],
  "abendfrieden_07": [
@@ -2373,6 +2415,13 @@
    "klang": "szene_klick",
    "laut": 0.5,
    "halt": 900
+  },
+  {
+   "de": "Der letzte Ton hängt im Raum wie eine Frage.",
+   "en": "The last note hangs in the room like a question.",
+   "klang": "stille",
+   "laut": 1,
+   "halt": 1500
   }
  ],
  "abendfrieden_09": [
@@ -4168,6 +4217,27 @@
    "klang": "szene_summt",
    "laut": 0.9,
    "halt": 2600
+  },
+  {
+   "de": "Dahinter summt es.",
+   "en": "There is a hum behind it.",
+   "klang": "stille",
+   "laut": 1,
+   "halt": 1200
+  },
+  {
+   "de": "klingelt es ein letztes Mal.",
+   "en": "And somewhere, very high up, there is one last jingle.",
+   "klang": "szene_gloeckchenfort",
+   "laut": 0.6,
+   "halt": 2600
+  },
+  {
+   "de": "Vier Töne, dann noch einmal vier.",
+   "en": "Four notes, then another four.",
+   "klang": "szene_pausenzeichen",
+   "laut": 0.55,
+   "halt": 3200
   }
  ],
  "sendeschluss_01": [
@@ -5071,6 +5141,13 @@
    "klang": "szene_registrierkasse",
    "laut": 0.9,
    "halt": 1700
+  },
+  {
+   "de": "Eine Taste bleibt stumm, und Viv hustet genau an dieser Stelle.",
+   "en": "One key stays silent, and Viv coughs in exactly that place.",
+   "klang": "szene_husten",
+   "laut": 0.7,
+   "halt": 1300
   }
  ],
  "blue_palm_04": [
@@ -5152,6 +5229,13 @@
    "klang": "szene_auge",
    "laut": 1,
    "halt": 7600
+  },
+  {
+   "de": "in Houston an.“ Eine Pause.",
+   "en": "calling Houston.” A pause.",
+   "klang": "szene_wind",
+   "laut": 0.45,
+   "halt": 2400
   }
  ],
  "blue_palm_06": [
@@ -5338,6 +5422,13 @@
    "klang": "szene_schreibmaschine",
    "laut": 0.9,
    "halt": 2300
+  },
+  {
+   "de": "Bei der dritten Zeile singt jemand mit.",
+   "en": "At the third line somebody is singing along.",
+   "klang": "szene_summt",
+   "laut": 0.5,
+   "halt": 2600
   }
  ],
  "blue_palm_08": [
@@ -5389,6 +5480,27 @@
    "klang": "szene_brueckezweimal",
    "laut": 1,
    "halt": 3300
+  },
+  {
+   "de": "Bei eins geschieht nichts.",
+   "en": "Nothing happens at one.",
+   "klang": "rasten",
+   "laut": 0.7,
+   "halt": 900
+  },
+  {
+   "de": "Bei zwei geschieht auch nichts.",
+   "en": "Nothing happens at two either.",
+   "klang": "rasten",
+   "laut": 0.8,
+   "halt": 1100
+  },
+  {
+   "de": "Du hältst einen Augenblick lang die Luft an.",
+   "en": "For a moment you hold your breath.",
+   "klang": "stille",
+   "laut": 1,
+   "halt": 1200
   }
  ],
  "blue_palm_09": [
@@ -5987,6 +6099,13 @@
    "klang": "stille",
    "laut": 0,
    "halt": 1600
+  },
+  {
+   "de": "Die Uhr macht einen Schritt zu kurz",
+   "en": "The clock takes one step too short, just after the lady has asked whether anybody is listening.",
+   "klang": "szene_uhrruck",
+   "laut": 0.8,
+   "halt": 1500
   }
  ],
  "sendeschluss_09": [
@@ -6728,6 +6847,41 @@
    "klang": "szene_viertakt",
    "laut": 0.9,
    "halt": 6600
+  },
+  {
+   "de": "Der letzte Ton hängt im Zimmer.",
+   "en": "The last note hangs in the room.",
+   "klang": "stille",
+   "laut": 1,
+   "halt": 1700
+  },
+  {
+   "de": "Dann klopft es, ganz oben an der Heizung.",
+   "en": "Then there is a knocking, right at the top, on the radiator.",
+   "klang": "stille",
+   "laut": 1,
+   "halt": 300
+  },
+  {
+   "de": "Dreimal kurz, einmal lang, genau im Takt.",
+   "en": "Three short, one long, exactly in time.",
+   "klang": "szene_dreikurz",
+   "laut": 0.9,
+   "halt": 2700
+  },
+  {
+   "de": "Neun Stühle rücken gleichzeitig.",
+   "en": "Nine chairs scrape at the same time.",
+   "klang": "szene_siebenstuehle",
+   "laut": 0.8,
+   "halt": 2600
+  },
+  {
+   "de": "nicht allein.“ Pause.",
+   "en": "alone this year.” A pause.",
+   "klang": "stille",
+   "laut": 1,
+   "halt": 1300
   }
  ],
  "geschichte_09": [
@@ -6975,6 +7129,20 @@
    "klang": "stille",
    "laut": 0,
    "halt": 2800
+  },
+  {
+   "de": "Herr Habicht drückt noch einmal das C.",
+   "en": "Mr. Habicht presses the C again.",
+   "klang": "szene_einton",
+   "laut": 0.7,
+   "halt": 2200
+  },
+  {
+   "de": "Die Uhr tickt durch.",
+   "en": "The clock ticks straight through.",
+   "klang": "szene_viermalticken",
+   "laut": 0.8,
+   "halt": 2600
   }
  ],
  "geschichte_10": [
@@ -7653,6 +7821,13 @@
    "klang": "szene_allemikrofone",
    "laut": 1,
    "halt": 9600
+  },
+  {
+   "de": "Bei jedem langen Ton ziehen hundert Leute.",
+   "en": "On every long note a hundred people pull.",
+   "klang": "szene_hauruck",
+   "laut": 0.7,
+   "halt": 3000
   }
  ],
  "geschichte_12": [
@@ -8226,6 +8401,13 @@
    "klang": "szene_krone",
    "laut": 1,
    "halt": 1500
+  },
+  {
+   "de": "Der Mond niest.",
+   "en": "The moon sneezes.",
+   "klang": "szene_niesen",
+   "laut": 0.7,
+   "halt": 1600
   }
  ],
  "geschichte_15": [
@@ -8748,6 +8930,20 @@
    "klang": "szene_punktloch",
    "laut": 0.8,
    "halt": 2700
+  },
+  {
+   "de": "Milo klopft auf den Deckel.",
+   "en": "Milo knocks on the lid.",
+   "klang": "klopfen",
+   "laut": 0.5,
+   "halt": 1300
+  },
+  {
+   "de": "auf die Erde und wartest. Es geschieht nichts.",
+   "en": "for a while and wait. Nothing happens.",
+   "klang": "stille",
+   "laut": 1,
+   "halt": 2200
   }
  ],
  "geschichte_16": [
@@ -9044,6 +9240,712 @@
    "klang": "szene_kreide",
    "laut": 0.7,
    "halt": 1300
+  },
+  {
+   "de": "Die Spule dreht sich weiter und klopft leise.",
+   "en": "The reel goes on turning, tapping softly.",
+   "klang": "szene_spuleflattert",
+   "laut": 0.8,
+   "halt": 3000
+  }
+ ],
+ "geschichte_18": [
+  {
+   "de": "Irgendwo oben läutet die Glocke von Silberhau.",
+   "en": "Somewhere above, the bell of Silberhau is ringing.",
+   "klang": "szene_silberhau",
+   "laut": 0.6,
+   "halt": 5200
+  },
+  {
+   "de": "Da klopft es.",
+   "en": "Then there is a knock.",
+   "klang": "stille",
+   "laut": 1,
+   "halt": 900
+  },
+  {
+   "de": "Dreimal.",
+   "en": "Three times.",
+   "klang": "szene_felsdreimal",
+   "laut": 1,
+   "halt": 3600
+  },
+  {
+   "de": "Das Licht bewegt sich.",
+   "en": "The light is moving.",
+   "klang": "stille",
+   "laut": 1,
+   "halt": 900
+  },
+  {
+   "de": "Moser schnarcht in ganzen Sätzen.",
+   "en": "Moser is snoring in complete sentences.",
+   "klang": "szene_schnarchen",
+   "laut": 0.6,
+   "halt": 3600
+  },
+  {
+   "de": "Jemand kommt auf Zehenspitzen, mit Schuhen in der Hand.",
+   "en": "Somebody is coming on tiptoe, shoes in hand.",
+   "klang": "szene_aufstruempfen",
+   "laut": 0.9,
+   "halt": 4300
+  },
+  {
+   "de": "Bei sieben hört sie auf.",
+   "en": "At seven she stops.",
+   "klang": "stille",
+   "laut": 1,
+   "halt": 1800
+  },
+  {
+   "de": "Dann zieht sie die Schuhe an",
+   "en": "Then she puts on her shoes",
+   "klang": "szene_schuhean",
+   "laut": 0.9,
+   "halt": 4300
+  },
+  {
+   "de": "Die Dohle weckt dich.",
+   "en": "The jackdaw wakes you.",
+   "klang": "szene_dohle",
+   "laut": 0.8,
+   "halt": 1800
+  },
+  {
+   "de": "jemand spielt eine Tonleiter auf der Tuba",
+   "en": "somebody is playing a scale on the tuba",
+   "klang": "szene_tubaleiter",
+   "laut": 0.75,
+   "halt": 5400
+  },
+  {
+   "de": "Der Bach macht eine Weile die ganze Arbeit.",
+   "en": "For a while the stream does all the work.",
+   "klang": "stille",
+   "laut": 1,
+   "halt": 3200
+  },
+  {
+   "de": "Sie hört selbst, was sie gerade gesagt hat.",
+   "en": "She hears for herself what she has just said.",
+   "klang": "stille",
+   "laut": 1,
+   "halt": 1400
+  },
+  {
+   "de": "Bei sieben wird es still.",
+   "en": "At seven it goes quiet.",
+   "klang": "stille",
+   "laut": 1,
+   "halt": 2200
+  },
+  {
+   "de": "Dann kommen Schritte, erst zwei, dann keiner, dann viele auf einmal.",
+   "en": "Then there are footsteps, first two, then none, then lots at once.",
+   "klang": "stille",
+   "laut": 1,
+   "halt": 1500
+  },
+  {
+   "de": "Dann reden beide auf einmal, und dann keiner.",
+   "en": "Then they both talk at once, and then neither of them does.",
+   "klang": "stille",
+   "laut": 1,
+   "halt": 1600
+  },
+  {
+   "de": "Lange hört man nur das Wasser.",
+   "en": "For a long time you hear nothing but the water.",
+   "klang": "stille",
+   "laut": 1,
+   "halt": 3200
+  },
+  {
+   "de": "Ein Besenstiel schiebt etwas durch den Spalt, um den Knick herum, sehr vorsichtig.",
+   "en": "A broomstick pushes something through the crack and round the bend, very carefully.",
+   "klang": "szene_besenstiel",
+   "laut": 0.9,
+   "halt": 5000
+  },
+  {
+   "de": "Bei der Schulter ist Schluss.",
+   "en": "The shoulder is as far as it goes.",
+   "klang": "stille",
+   "laut": 1,
+   "halt": 900
+  },
+  {
+   "de": "Da fängt er an zu lachen, und sie auch.",
+   "en": "Then he starts to laugh, and so does she.",
+   "klang": "szene_berglacht",
+   "laut": 0.95,
+   "halt": 5200
+  },
+  {
+   "de": "Das Gitter schwingt auf.",
+   "en": "The grating swings open.",
+   "klang": "szene_gitterauf",
+   "laut": 0.9,
+   "halt": 4300
+  },
+  {
+   "de": "Die Glocke von Silberhau schlägt halb.",
+   "en": "The bell of Silberhau strikes the half hour.",
+   "klang": "szene_halbschlag",
+   "laut": 0.7,
+   "halt": 2800
+  },
+  {
+   "de": "Der Wind braucht einen.",
+   "en": "The wind only needs one go.",
+   "klang": "szene_zettelwind",
+   "laut": 0.9,
+   "halt": 2600
+  },
+  {
+   "de": "Rojda hebt die Hand und zählt an den Fingern herunter.",
+   "en": "Rojda raises her hand and counts down on her fingers.",
+   "klang": "stille",
+   "laut": 1,
+   "halt": 2200
+  },
+  {
+   "de": "dass zwischen dem dritten und dem vierten ein Vogel anfängt und wieder aufhört.",
+   "en": "that between the third and the fourth a bird starts singing and stops again.",
+   "klang": "szene_vogelpause",
+   "laut": 0.9,
+   "halt": 3800
+  },
+  {
+   "de": "Im Hof ist es so still wie auf Rojdas Band.",
+   "en": "The courtyard is as quiet as Rojda’s tape.",
+   "klang": "stille",
+   "laut": 1,
+   "halt": 2200
+  },
+  {
+   "de": "quer durch alle Reihen.",
+   "en": "right through all the rows.",
+   "klang": "szene_durchreihen",
+   "laut": 0.8,
+   "halt": 3600
+  },
+  {
+   "de": "Dann klatscht jemand, und dann alle, und irgendwo im Tal klatscht es mit.",
+   "en": "Then somebody claps, and then everybody does, and somewhere down in the valley there is clapping too.",
+   "klang": "szene_hofklatscht",
+   "laut": 0.85,
+   "halt": 6400
+  },
+  {
+   "de": "Dann hat es das Blatt eingesaugt.",
+   "en": "Then it sucked the sheet in.",
+   "klang": "szene_tuersog",
+   "laut": 0.8,
+   "halt": 2400
+  },
+  {
+   "de": "und bei jedem dritten klappert was.",
+   "en": "and at every third one something rattles.",
+   "klang": "szene_blechschritte",
+   "laut": 0.8,
+   "halt": 4200
+  },
+  {
+   "de": "Er wringt eine Socke aus.",
+   "en": "The warden is wringing out a sock.",
+   "klang": "szene_wringt",
+   "laut": 0.9,
+   "halt": 2600
+  },
+  {
+   "de": "Der Handschuh wackelt.",
+   "en": "The gauntlet wobbles.",
+   "klang": "szene_ritterhand",
+   "laut": 0.8,
+   "halt": 1900
+  },
+  {
+   "de": "Es läuft auf kleinen Rollen, frisch geölt.",
+   "en": "It runs on small castors, freshly oiled.",
+   "klang": "szene_regalrollt",
+   "laut": 0.85,
+   "halt": 3000
+  },
+  {
+   "de": "Drüben klopft es einmal.",
+   "en": "On the other side there is one knock.",
+   "klang": "szene_felseinmal",
+   "laut": 1,
+   "halt": 1800
+  },
+  {
+   "de": "Es ist eine Weile still im Fels.",
+   "en": "It is quiet in the rock for a while.",
+   "klang": "stille",
+   "laut": 1,
+   "halt": 2600
+  },
+  {
+   "de": "Ein Besenstiel schiebt die Kaffeedose durch den Spalt.",
+   "en": "A broomstick pushes the coffee tin through the crack.",
+   "klang": "szene_besenstiel",
+   "laut": 0.9,
+   "halt": 5000
+  },
+  {
+   "de": "Die Flamme wackelt, überlegt und bleibt.",
+   "en": "The flame wavers, thinks it over and stays.",
+   "klang": "szene_geleuchtan",
+   "laut": 0.8,
+   "halt": 2600
+  },
+  {
+   "de": "Du lässt den Deckel offen",
+   "en": "You leave the lid open",
+   "klang": "szene_dosendeckel",
+   "laut": 0.8,
+   "halt": 1500
+  },
+  {
+   "de": "Sie liegen schon wieder um.",
+   "en": "They have fallen over again already.",
+   "klang": "szene_springerfaellt",
+   "laut": 0.85,
+   "halt": 1700
+  },
+  {
+   "de": "Ein Licht kommt näher und schaukelt dabei.",
+   "en": "A light is coming closer, swinging as it comes.",
+   "klang": "szene_sockenbach",
+   "laut": 0.9,
+   "halt": 5200
+  },
+  {
+   "de": "Er klingelt kurz gegen den Nachbarn.",
+   "en": "It chinks briefly against its neighbour.",
+   "klang": "szene_dreiundzwanzig",
+   "laut": 0.8,
+   "halt": 2400
+  },
+  {
+   "de": "Der Deckel springt auf.",
+   "en": "The lid springs open.",
+   "klang": "szene_truheraeder",
+   "laut": 0.8,
+   "halt": 3000
+  },
+  {
+   "de": "Er greift ins Leere, dorthin, wo der Achte sein müsste.",
+   "en": "He reaches into empty air, to where number eight would have to be.",
+   "klang": "stille",
+   "laut": 1,
+   "halt": 1300
+  },
+  {
+   "de": "Der Zug fährt in einen Tunnel.",
+   "en": "The train enters a tunnel.",
+   "klang": "szene_tunnel",
+   "laut": 0.85,
+   "halt": 3800
+  },
+  {
+   "de": "Du klopfst dreimal gegen die Armlehne.",
+   "en": "You knock three times on the armrest.",
+   "klang": "szene_armlehne",
+   "laut": 1,
+   "halt": 3400
+  },
+  {
+   "de": "Es klickt fünfmal.",
+   "en": "It clicks five times.",
+   "klang": "stille",
+   "laut": 1,
+   "halt": 250
+  },
+  {
+   "de": "Dann schwingt die Tür von allein auf, und die Burg holt Luft.",
+   "en": "Then the door swings open by itself, and the castle takes a breath.",
+   "klang": "szene_schlossfuenf",
+   "laut": 0.95,
+   "halt": 6800
+  },
+  {
+   "de": "Der Stollen liegt vor dir wie eine Straße am Abend.",
+   "en": "The tunnel lies in front of you like a street in the evening.",
+   "klang": "szene_lampenreihe",
+   "laut": 0.7,
+   "halt": 4600
+  },
+  {
+   "de": "und klopft dreimal.",
+   "en": "Thekla lays her hand flat against the stone and knocks three times.",
+   "klang": "stille",
+   "laut": 1,
+   "halt": 250
+  },
+  {
+   "de": "Dann klopft es dreimal zurück.",
+   "en": "Then three knocks come back.",
+   "klang": "szene_felsantwort",
+   "laut": 1,
+   "halt": 1500
+  },
+  {
+   "de": "Ein Schlag, sehr laut.",
+   "en": "One knock, very loud.",
+   "klang": "szene_felseinmal",
+   "laut": 1,
+   "halt": 1500
+  },
+  {
+   "de": "Drüben fällt etwas um.",
+   "en": "Something falls over on the other side.",
+   "klang": "szene_gurkenglas",
+   "laut": 0.6,
+   "halt": 2200
+  },
+  {
+   "de": "Lange kommt nichts.",
+   "en": "For a long time nothing comes.",
+   "klang": "stille",
+   "laut": 1,
+   "halt": 2200
+  },
+  {
+   "de": "Drüben geht das Licht aus.",
+   "en": "On the other side the light goes out.",
+   "klang": "szene_klick",
+   "laut": 0.4,
+   "halt": 1100
+  }
+ ],
+ "gewoelbe_08": [
+  {
+   "de": "Etwas Schwarzes gleitet heraus und dreht dir seine Nase zu.",
+   "en": "Something black slides out and turns its nose towards you.",
+   "klang": "stille",
+   "laut": 1,
+   "halt": 900
+  }
+ ],
+ "geschichte_19": [
+  {
+   "de": "Das Telefon klingelt.",
+   "en": "The telephone rings.",
+   "klang": "telefon",
+   "laut": 0.7,
+   "halt": 2200
+  },
+  {
+   "de": "Das Drehkreuz quietscht.",
+   "en": "The turnstile squeaks.",
+   "klang": "szene_drehkreuz",
+   "laut": 0.85,
+   "halt": 2700
+  },
+  {
+   "de": "Er ölt das Drehkreuz.",
+   "en": "He oils the turnstile.",
+   "klang": "szene_oelkanne",
+   "laut": 0.8,
+   "halt": 5600
+  },
+  {
+   "de": "In der Hecke raschelt es.",
+   "en": "There is a rustling in the hedge.",
+   "klang": "szene_heckegeht",
+   "laut": 0.9,
+   "halt": 3000
+  },
+  {
+   "de": "Aus dem Umschlag fallen zwei Münzen in seine Hand.",
+   "en": "Two coins drop out of the envelope into his hand.",
+   "klang": "szene_zweizehner",
+   "laut": 0.9,
+   "halt": 2700
+  },
+  {
+   "de": "Und wer hat das weggelassen?",
+   "en": "And who left that out?",
+   "klang": "stille",
+   "laut": 1,
+   "halt": 1200
+  },
+  {
+   "de": "Frau Rademacher dreht das Schild an der Scheibe um.",
+   "en": "Mrs. Rademacher turns the sign on the window round.",
+   "klang": "szene_schildwendet",
+   "laut": 0.85,
+   "halt": 2300
+  },
+  {
+   "de": "geht Nummer vier einen Schritt vor und einen zurück.",
+   "en": "number four takes one step forward and one step back.",
+   "klang": "stille",
+   "laut": 1,
+   "halt": 1700
+  },
+  {
+   "de": "Jetzt sagt sie nichts.",
+   "en": "Now it is she who says nothing.",
+   "klang": "stille",
+   "laut": 1,
+   "halt": 1700
+  },
+  {
+   "de": "Bis zum hundertsten Jubiläum.",
+   "en": "Until the hundredth jubilee.",
+   "klang": "szene_kassenstempel",
+   "laut": 0.85,
+   "halt": 2700
+  },
+  {
+   "de": "Das Drehkreuz dreht sich, ganz ohne Geräusch.",
+   "en": "The turnstile turns, without a sound.",
+   "klang": "stille",
+   "laut": 1,
+   "halt": 1900
+  },
+  {
+   "de": "Der Lautsprecher pfeift.",
+   "en": "The loudspeaker squeals.",
+   "klang": "szene_rueckkopplung",
+   "laut": 0.8,
+   "halt": 3700
+  },
+  {
+   "de": "hört jemand mitten im Zug auf und lässt sich treiben.",
+   "en": "somebody stops in mid-stroke and lets himself drift.",
+   "klang": "szene_treibt",
+   "laut": 0.8,
+   "halt": 5000
+  },
+  {
+   "de": "Dann ist es still.",
+   "en": "Then it is quiet.",
+   "klang": "stille",
+   "laut": 1,
+   "halt": 3600
+  },
+  {
+   "de": "Zuerst ist er nur schnell.",
+   "en": "At first he is only fast.",
+   "klang": "szene_absprung",
+   "laut": 0.9,
+   "halt": 4600
+  },
+  {
+   "de": "über die Wiese und einmal um den Lichtmast.",
+   "en": "over the lawn and once round the lamp mast.",
+   "klang": "szene_rundflug",
+   "laut": 0.9,
+   "halt": 5600
+  },
+  {
+   "de": "Dreihundert Leute heben beide Hände und wackeln mit allen Fingern.",
+   "en": "Three hundred people raise both hands and wiggle all their fingers.",
+   "klang": "szene_fingerbeifall",
+   "laut": 1,
+   "halt": 6000
+  },
+  {
+   "de": "Rui drückt auf seine Stoppuhr.",
+   "en": "Rui presses his stopwatch.",
+   "klang": "szene_stoppuhraus",
+   "laut": 0.9,
+   "halt": 1300
+  },
+  {
+   "de": "und Bibi dreht den Verstärker auf.",
+   "en": "and Bibi turns up the amplifier.",
+   "klang": "szene_trillerpfeife",
+   "laut": 0.9,
+   "halt": 6800
+  },
+  {
+   "de": "Es ist der lauteste des Tages.",
+   "en": "It is the loudest of the day.",
+   "klang": "szene_milospringt",
+   "laut": 0.9,
+   "halt": 5400
+  },
+  {
+   "de": "Es dauert einen Augenblick.",
+   "en": "It takes a moment.",
+   "klang": "stille",
+   "laut": 1,
+   "halt": 1500
+  },
+  {
+   "de": "Dann taucht ein nasser Kopf auf und spuckt Wasser.",
+   "en": "Then a wet head comes up, spitting water.",
+   "klang": "szene_tauchtauf",
+   "laut": 0.9,
+   "halt": 3000
+  },
+  {
+   "de": "Milo steht da und tropft auf das Linoleum.",
+   "en": "Milo is standing there, dripping onto the lino.",
+   "klang": "szene_milotropft",
+   "laut": 1,
+   "halt": 3600
+  },
+  {
+   "de": "Draußen springt jemand ins Wasser, und alle lachen.",
+   "en": "Outside somebody jumps into the water, and everybody laughs.",
+   "klang": "szene_draussenspringt",
+   "laut": 0.85,
+   "halt": 3600
+  },
+  {
+   "de": "genau da, wo geschnitten wurde.",
+   "en": "right where it was cut.",
+   "klang": "stille",
+   "laut": 1,
+   "halt": 1500
+  },
+  {
+   "de": "Man hört es richtig.",
+   "en": "You can actually hear it.",
+   "klang": "stille",
+   "laut": 1,
+   "halt": 2300
+  },
+  {
+   "de": "Es ist nicht weit, aber es ist ihres.",
+   "en": "It isn’t far, but it is theirs.",
+   "klang": "stille",
+   "laut": 1,
+   "halt": 1400
+  },
+  {
+   "de": "Seine Füße im Wasser hören auf zu strampeln.",
+   "en": "His feet stop kicking in the water.",
+   "klang": "szene_fuessestill",
+   "laut": 0.9,
+   "halt": 4600
+  },
+  {
+   "de": "Dann ist sie drin.",
+   "en": "Then she is in.",
+   "klang": "szene_inswasser",
+   "laut": 0.85,
+   "halt": 4300
+  },
+  {
+   "de": "Oben auf dem Zehner landet etwas.",
+   "en": "Something lands up on the ten.",
+   "klang": "szene_falkelandet",
+   "laut": 1,
+   "halt": 5000
+  },
+  {
+   "de": "die Mütze ist trocken. Er sagt lange nichts.",
+   "en": "his cap is dry. For a long time he says nothing.",
+   "klang": "stille",
+   "laut": 1,
+   "halt": 2200
+  },
+  {
+   "de": "Zwei Zweige gehen auf wie ein Vorhang.",
+   "en": "Two branches open like a curtain.",
+   "klang": "szene_heckegeht",
+   "laut": 0.8,
+   "halt": 3000
+  },
+  {
+   "de": "Sie ist voller Münzen, und zwar noch in Pfennig.",
+   "en": "It is full of coins, and they are still pfennigs.",
+   "klang": "szene_pfennigdose",
+   "laut": 0.85,
+   "halt": 3500
+  },
+  {
+   "de": "Das Brummen hört auf.",
+   "en": "The humming stops.",
+   "klang": "szene_pumpenaus",
+   "laut": 0.9,
+   "halt": 7200
+  },
+  {
+   "de": "Der Trockner braucht eine halbe Minute, bis er es selbst glaubt.",
+   "en": "It takes the dryer half a minute to believe it.",
+   "klang": "szene_trockneraus",
+   "laut": 0.85,
+   "halt": 6200
+  },
+  {
+   "de": "Sie hebt die Körbe heraus und dreht den Knopf auf null.",
+   "en": "She lifts out the baskets and turns the knob to zero.",
+   "klang": "szene_fritteuseaus",
+   "laut": 0.85,
+   "halt": 5200
+  },
+  {
+   "de": "Sie beugt sich vor, holt Luft und sagt nichts.",
+   "en": "She leans forward, takes a breath and says nothing.",
+   "klang": "szene_mikroaus",
+   "laut": 0.9,
+   "halt": 5200
+  },
+  {
+   "de": "Die letzte Leiste rastet ein.",
+   "en": "The last strip clicks into place.",
+   "klang": "szene_leisten",
+   "laut": 0.85,
+   "halt": 3700
+  },
+  {
+   "de": "Es klappert darin.",
+   "en": "Something rattles inside.",
+   "klang": "szene_zweizehner",
+   "laut": 0.5,
+   "halt": 1700
+  },
+  {
+   "de": "Rui macht alle fünf hintereinander.",
+   "en": "Rui does all five in a row.",
+   "klang": "szene_fingerbeifall",
+   "laut": 0.6,
+   "halt": 3600
+  },
+  {
+   "de": "Und dann macht er die Flügel auf.",
+   "en": "And then he opens his wings.",
+   "klang": "stille",
+   "laut": 1,
+   "halt": 1700
+  },
+  {
+   "de": "Um Rui stehen elf Kinder und wackeln mit den Fingern.",
+   "en": "Eleven children are standing around Rui, wiggling their fingers.",
+   "klang": "szene_fingerbeifall",
+   "laut": 0.5,
+   "halt": 2800
+  },
+  {
+   "de": "Hören Sie das?",
+   "en": "Can you hear that?",
+   "klang": "stille",
+   "laut": 1,
+   "halt": 1400
+  },
+  {
+   "de": "Sie ruft den ganzen Tag, dass sie es geschafft hat.",
+   "en": "All day long she calls out that she has done it.",
+   "klang": "szene_falkenruf",
+   "laut": 0.7,
+   "halt": 3000
+  },
+  {
+   "de": "Sie zeigt sie ihm nur.",
+   "en": "She is only showing it to him.",
+   "klang": "stille",
+   "laut": 1,
+   "halt": 900
   }
  ]
 }
