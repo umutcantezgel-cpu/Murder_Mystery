@@ -440,8 +440,8 @@ class _NotizbuchFensterState extends State<NotizbuchFenster> {
         if (widget.merk case final m? when verbinden == null) Align(alignment: Alignment.centerLeft, child: _wechsel(l, m)),
         _filter(l),
         if (verbinden != null) _plaetze(l, verbinden),
-        if (_meldung case final m?) Meldung(m),
       ]),
+      meldung: _meldung == null ? null : Meldung(_meldung!),
       kinder: [
         if (stand.notizbuch.isEmpty) Padding(padding: const EdgeInsets.only(top: MMass.s12), child: Text(l.ermittlung_notizbuch_leer, style: MSchrift.von(context).text)),
         for (final x in _sicht)
@@ -575,42 +575,56 @@ class _NotizbuchFensterState extends State<NotizbuchFenster> {
     );
   }
 
-  /// Zwei Plätze, und einer mehr, sobald sie voll sind.
+  /// Zwei Plätze, und einer mehr, sobald sie voll sind. Am Handy stehen höchstens zwei nebeneinander, sonst
+  /// bleiben von jeder Notiz nur zwei Buchstaben.
   Widget _plaetze(L l, Set<String> verbinden) {
     final f = MFarben.von(context);
     final s = MSchrift.von(context);
+    final breit = MRahmen.doppelseite(context);
     final voll = verbinden.toList();
+    final zahl = math.max(2, voll.length), jeReihe = breit ? zahl : 2;
+    Widget platz(int i) => Ablage<String>(
+          nimmt: (d) => !verbinden.contains(d),
+          onAblegen: _legeDazu,
+          child: InkWell(
+            onTap: i < voll.length ? () => setState(() => _verbinden = {...verbinden}..remove(voll[i])) : null,
+            child: Container(
+              constraints: const BoxConstraints(minHeight: 56),
+              alignment: Alignment.centerLeft,
+              padding: EdgeInsets.fromLTRB(12, 6, breit ? 22 : 18, 6),
+              decoration: ShapeDecoration(
+                color: i < voll.length ? Color.alphaBlend(f.akzentSchwach, f.flaecheHoch) : Colors.transparent,
+                shape: MSchraege(side: BorderSide(color: i < voll.length ? f.akzent : f.linieStark)),
+              ),
+              child: Text(
+                i < voll.length ? stand.fakt(voll[i])?.titel ?? '' : l.ermittlung_leerer_platz,
+                maxLines: 3,
+                overflow: TextOverflow.ellipsis,
+                style: i < voll.length ? s.text.copyWith(height: 1.2, fontSize: breit ? null : 15) : s.leise,
+              ),
+            ),
+          ),
+        );
     return Padding(
       padding: const EdgeInsets.only(top: MMass.s12),
-      child: Row(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
         children: [
-          for (var i = 0; i < math.max(2, voll.length); i++) ...[
-            if (i > 0) Padding(padding: const EdgeInsets.symmetric(horizontal: MMass.s4), child: Icon(Icons.add_rounded, color: f.akzent)),
-            Expanded(
-              child: Ablage<String>(
-                nimmt: (d) => !verbinden.contains(d),
-                onAblegen: _legeDazu,
-                child: InkWell(
-                  onTap: i < voll.length ? () => setState(() => _verbinden = {...verbinden}..remove(voll[i])) : null,
-                  child: Container(
-                    constraints: const BoxConstraints(minHeight: 56),
-                    alignment: Alignment.centerLeft,
-                    padding: const EdgeInsets.fromLTRB(12, 6, 22, 6),
-                    decoration: ShapeDecoration(
-                      color: i < voll.length ? Color.alphaBlend(f.akzentSchwach, f.flaecheHoch) : Colors.transparent,
-                      shape: MSchraege(side: BorderSide(color: i < voll.length ? f.akzent : f.linieStark)),
-                    ),
-                    child: Text(
-                      i < voll.length ? stand.fakt(voll[i])?.titel ?? '' : l.ermittlung_leerer_platz,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: i < voll.length ? s.text.copyWith(height: 1.2) : s.leise,
-                    ),
-                  ),
+          for (var r = 0; r < zahl; r += jeReihe)
+            Padding(
+              padding: EdgeInsets.only(top: r == 0 ? 0 : MMass.s8),
+              child: IntrinsicHeight(
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    for (var i = r; i < r + jeReihe; i++) ...[
+                      if (i > r) Padding(padding: const EdgeInsets.symmetric(horizontal: MMass.s4), child: Icon(Icons.add_rounded, color: i < zahl ? f.akzent : Colors.transparent)),
+                      Expanded(child: i < zahl ? platz(i) : const SizedBox.shrink()),
+                    ],
+                  ],
                 ),
               ),
             ),
-          ],
         ],
       ),
     );
@@ -884,9 +898,9 @@ class _BerichtFensterState extends State<BerichtFenster> with SingleTickerProvid
             ],
           ),
         ),
-        if (_meldung case final m?) Meldung(m),
         for (final h in b.hilfen.take(hilfen)) HilfeSatz(h),
       ],
+      meldung: _meldung == null ? null : Meldung(_meldung!),
       unten: _luecke == null ? null : _woerter(b, _luecke!),
       knoepfe: [
         if (hilfen < b.hilfen.length) MKnopf(text: stand.siegelHeil ? l.siegel_hilfe : (hilfen == 0 ? l.ermittlung_hilfe : l.ermittlung_mehr_hilfe), art: MKnopfArt.leise, onPressed: () => stand.hilfGelesen('bericht')),
