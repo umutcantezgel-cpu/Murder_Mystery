@@ -36,6 +36,13 @@ class Notstrom extends Maschinenbild {
   String get rundenklang => 'scheppern';
 
   @override
+  String klang(String teil) => switch (teil) {
+    'hahn' => 'ding_hahn',
+    'klappe' => 'gitter',
+    _ => 'hand_beschlag',
+  };
+
+  @override
   Map<String, ({double laut, double tonhoehe})> dauer(MaschinenSpiel s) => s.wert('kurbel') < 1 ? const {} : {'quelle_notstrom': (laut: s.geschafft ? 0.6 : 0.4, tonhoehe: s.geschafft ? 1.0 : 0.85)};
 
   @override

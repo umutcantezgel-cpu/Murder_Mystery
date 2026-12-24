@@ -51,7 +51,7 @@ class Bechertablett extends Maschinenbild {
   String klang(String teil) => switch (teil) {
     'zettel' => 'karte',
     'links' || 'rechts' => 'stufe',
-    _ => 'ding_tasse',
+    _ => 'hand_becher',
   };
 
   @override

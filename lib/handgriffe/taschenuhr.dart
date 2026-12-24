@@ -200,7 +200,7 @@ class _UhrOeffnenState extends HandgriffZustand<UhrOeffnen> {
       case Uhrereignis.schraube:
         _schraubeUm[i] = zeit.value;
         Haptics.light();
-        Klang.instanz.spiele('stufe', laut: 0.4);
+        Klang.instanz.spiele('hand_schraube', laut: 0.6);
       case Uhrereignis.zufrueh:
         Haptics.medium();
         zeigeEffekt(_maus);
@@ -213,7 +213,13 @@ class _UhrOeffnenState extends HandgriffZustand<UhrOeffnen> {
         Haptics.medium();
         if (was == Uhrschritt.schrauben) _schraubeUm[i] = zeit.value;
         if (was == Uhrschritt.deckel) _deckelUm = zeit.value;
-        Klang.instanz.spiele(was == Uhrschritt.werk ? 'regung_stoff' : 'stufe', laut: 0.6);
+        Klang.instanz.spiele(switch (was) {
+          Uhrschritt.krone => 'hand_krone',
+          Uhrschritt.deckel => 'hand_uhrdeckel',
+          Uhrschritt.feder => 'hand_feder',
+          Uhrschritt.schrauben => 'hand_schraube',
+          Uhrschritt.werk => 'hand_blatt',
+        }, laut: 0.6);
         zeigeEffekt(switch (was) {
           Uhrschritt.krone => _plan.krone,
           Uhrschritt.deckel => _plan.kerbe,
