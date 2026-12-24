@@ -273,6 +273,12 @@ class Anlauf {
   double _losgeschickt = 0;
   bool _lauscht = false;
 
+  /// Ein Schritt ist unterwegs, seine Meldung steht noch aus.
+  bool get offen => _seit != null;
+
+  /// Ruft, sobald der nächste Schritt an der Reihe ist.
+  VoidCallback? weiter;
+
   /// Hört zu, wann der Browser mit einem Bild fertig ist.
   void lausche(bool an) {
     if (an == _lauscht) return;
@@ -304,8 +310,9 @@ class Anlauf {
     for (final z in zeiten) {
       if (z.timestampInMicroseconds(FramePhase.buildStart) < seit) continue;
       final ms = (z.timestampInMicroseconds(FramePhase.rasterFinish) - z.timestampInMicroseconds(FramePhase.buildStart)) / 1000;
-      menge = (ms < 45 ? menge * 2 : ms > 120 ? menge ~/ 2 : menge).clamp(1, 12);
+      menge = (ms < 45 ? menge * 2 : ms > 120 ? menge ~/ 2 : menge).clamp(1, 48);
       _seit = null;
+      weiter?.call();
       return;
     }
   }

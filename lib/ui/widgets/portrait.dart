@@ -10,6 +10,7 @@ import '../../app/theme.dart';
 import '../../game/scene/figur_rig.dart';
 import '../../game/scene/figure_painter.dart' show FigureLook, aussehenAus;
 import '../../game/scene/palette.dart' show luminance, mix, shade;
+import '../../stil/ruhiger_takt.dart';
 import '../../stil/schonung.dart';
 import '../pfade.dart';
 

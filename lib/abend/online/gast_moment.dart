@@ -79,10 +79,10 @@ class GastMomentKarte extends StatefulWidget {
   State<GastMomentKarte> createState() => _GastMomentKarteState();
 }
 
-class _GastMomentKarteState extends State<GastMomentKarte> with SingleTickerProviderStateMixin {
+class _GastMomentKarteState extends State<GastMomentKarte> with RuhigerTakt {
   bool _offen = false;
   bool _laeuft = false;
-  late final AnimationController _puls = AnimationController(vsync: this, duration: const Duration(milliseconds: 900));
+  late final AnimationController _puls = AnimationController(vsync: ruhig, duration: const Duration(milliseconds: 900));
 
   GastKontext get c => widget.kontext;
 
