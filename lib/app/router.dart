@@ -30,6 +30,7 @@ import '../beschattung/uebersicht.dart';
 import '../einsatz/einsatz_seite.dart';
 import '../einsatz/uebersicht.dart';
 import '../party/skript.dart';
+import '../ohrenzeuge/ohrenzeuge_seite.dart';
 import '../puppenhaus/gemeinsam/seite.dart';
 import '../puppenhaus/puppenhaus_seite.dart';
 import '../stil/tokens.dart';
@@ -110,6 +111,7 @@ abstract final class Routes {
 
   /// Beschattungen: Auswahl und ein einzelner Auftrag.
   static const altstadt = '/altstadt';
+  static const ohrenzeuge = '/ohrenzeuge';
   static const puppenhaus = '/puppenhaus';
   static const puppenrunde = '/puppenhaus/runde';
   static const puppenrundeTreffen = '/gemeinsam?ziel=${RundenKapitel.puppenhaus}';
@@ -252,6 +254,10 @@ GoRouter buildRouter(AppState app, {String initialLocation = Routes.start, Abend
     ),
     GoRoute(path: Routes.altstadt, pageBuilder: (c, s) => _fade(c, s, const AltstadtSeite())),
     GoRoute(path: Routes.puppenrunde, pageBuilder: (c, s) => _fade(c, s, _zurueckNach(Routes.gemeinsam, const PuppenrundeSeite()))),
+    GoRoute(
+      path: Routes.ohrenzeuge,
+      pageBuilder: (c, s) => _fade(c, s, _zurueckNach(Routes.detektei, OhrenzeugeSeite(los: s.uri.queryParameters['los'] == '1', zurueck: Routes.detektei))),
+    ),
     GoRoute(
       path: Routes.puppenhaus,
       pageBuilder: (c, s) {

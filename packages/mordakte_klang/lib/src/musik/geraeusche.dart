@@ -11,6 +11,7 @@ import 'pult.dart';
 import 'szenen.dart' show gansRegung, heddaRegung, vossRegung;
 
 part 'griffe.dart';
+part 'ohr.dart';
 
 /// Fassung [v] (ab 1) des Geräuschs [name], auf seinen Pegel gebracht. Alles
 /// sind kleine physikalische Modelle: ein Anstoß (Rauschen, Klick) trifft auf
@@ -60,6 +61,7 @@ final Map<String, (Bus Function(int v), double)> _katalog = {
   'erfolg': (_erfolg, -14.5),
   'pech': (_pech, -14.5),
   ..._griffe,
+  ..._ohr,
 };
 
 typedef _Moden = List<(double f, double a, double t60)>;

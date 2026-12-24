@@ -397,6 +397,59 @@ class Klang {
     _einmalGriff = null;
   }
 
+  // --- Bänder aus einzelnen Klängen ---------------------------------------------------------------
+
+  final Map<String, AudioSource> _band = {};
+  final List<SoundHandle> _bandGriffe = [];
+
+  /// Holt alle [dateien] eines Bandes (`gang_absatz2`, `szene_husten`, `atmo_regen`), damit
+  /// danach jeder Klang auf die Hundertstel kommt. Was fehlt, bleibt stumm.
+  Future<void> bandLaden(Iterable<String> dateien) async {
+    if (!_bereit) return;
+    await Future.wait([
+      for (final d in dateien.toSet())
+        if (!_band.containsKey(d))
+          () async {
+            if (RegExp('^(szene|fern|atmo)_').hasMatch(d)) {
+              if (await _hole(d) case final q?) _band[d] = q;
+              return;
+            }
+            final (name, nr) = geraeuschNamen.containsKey(d) ? (d, 1) : (d.replaceFirst(RegExp(r'\d+$'), ''), int.parse(RegExp(r'\d+$').stringMatch(d) ?? '1'));
+            if (!geraeuschNamen.containsKey(name)) return;
+            final fassungen = await _geraeusch(name);
+            if (nr <= fassungen.length) _band[d] = fassungen[nr - 1];
+          }(),
+    ]);
+  }
+
+  /// Spielt einen geladenen Klang des Bandes: [lage] links bis rechts, [tempo] wie schnell die
+  /// Spulen laufen, [ab] mittendrin. Mit [schleife] läuft er, bis [bandHalt] kommt.
+  void bandKlang(String datei, {double laut = 1, double lage = 0, double tempo = 1, Duration ab = Duration.zero, bool schleife = false}) {
+    final q = _band[datei];
+    if (q == null || !_bereit || !an.value || _verborgen) return;
+    _versuche((s) {
+      final h = s.play(q, volume: (laut * (schleife ? math.max(atmosphaere, 0.2) : effekte)).clamp(0.0, 1.4), pan: lage.clamp(-1.0, 1.0), looping: schleife);
+      if ((tempo - 1).abs() > 0.001) s.setRelativePlaySpeed(h, tempo);
+      if (ab > Duration.zero) s.seek(h, ab);
+      _bandGriffe.add(h);
+      if (_bandGriffe.length > 48) _bandGriffe.removeRange(schleife ? 0 : 1, 16);
+    });
+  }
+
+  /// Hält das Band an: Alles darauf hört auf.
+  void bandHalt() {
+    for (final h in _bandGriffe) {
+      _ausblenden(h, const Duration(milliseconds: 60));
+    }
+    _bandGriffe.clear();
+  }
+
+  /// Vergisst die Klänge des letzten Bandes.
+  void bandWeg() {
+    bandHalt();
+    _band.clear();
+  }
+
   // --- Atmosphäre --------------------------------------------------------------------
 
   SoundHandle? _atmoGriff;

@@ -49,7 +49,7 @@ class DetekteiSeite extends StatefulWidget {
   static Future<void> vorladen() async {
     try {
       final (akten, _, _, _) = await _DetekteiSeiteState._laden();
-      final ids = ['haelfte', 'nacht', 'strasse', 'altstadt', 'puppenhaus', for (final a in akten) a.id];
+      final ids = ['haelfte', 'nacht', 'strasse', 'altstadt', 'ohrenzeuge', 'puppenhaus', for (final a in akten) a.id];
       void hole(String pfad) => AssetImage(pfad)
           .resolve(ImageConfiguration.empty)
           .addListener(ImageStreamListener((bild, _) => bild.dispose(), onError: (_, _) {}));
@@ -231,11 +231,27 @@ class _DetekteiSeiteState extends State<DetekteiSeite> {
     );
   }
 
+  Filmtitel _ohrenzeuge(L l, MetaStore meta) {
+    final beschriftet = meta.baender.length;
+    return Filmtitel(
+      id: 'ohrenzeuge',
+      titel: l.ohr_titel,
+      zeile: l.ohr_unter,
+      marke: l.ohr_marke,
+      spielen: () => context.go('${Routes.ohrenzeuge}?los=1'),
+      spielenText: l.ohr_beginnen,
+      ansehen: () => context.go(Routes.ohrenzeuge),
+      ansehenText: l.ohr_alle,
+      vermerk: beschriftet == 0 ? null : l.ohr_stand(beschriftet),
+    );
+  }
+
   List<Filmtitel> _filme(L l, List<AkteInfo> akten, Geschichte? g, List<String> naechte, List<String> auftraege, MetaStore meta) => [
     if (g != null && g.kapitel.isNotEmpty) _geschichte(l, g, meta),
     if (naechte.isNotEmpty) _einsaetze(l, naechte, meta),
     if (auftraege.isNotEmpty) _beschattungen(l, auftraege, meta),
     if (auftraege.isNotEmpty) _altstadt(l, meta),
+    _ohrenzeuge(l, meta),
     _puppenhaus(l, meta),
     for (final (i, a) in akten.indexed)
       Filmtitel(

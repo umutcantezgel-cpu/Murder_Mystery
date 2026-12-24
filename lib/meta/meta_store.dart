@@ -595,6 +595,16 @@ class MetaStore extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Beschriftete Bänder im Ohrenzeugen (`lib/ohrenzeuge/`): Kennung wie `laden.3` und die Sterne dafür;
+  /// 4 heißt drei Sterne nur nach Gehör (goldenes Ohr).
+  Map<String, int> get baender => switch (_get('ohrenzeuge')) { null || '' => const {}, final v => (jsonDecode(v) as Map).cast() };
+  void merkeBand(String kennung, int sterne, {bool gold = false}) {
+    final da = baender, neu = gold ? 4 : sterne;
+    if ((da[kennung] ?? 0) >= neu) return;
+    _put('ohrenzeuge', jsonEncode({...da, kennung: neu}));
+    notifyListeners();
+  }
+
   /// Verhandlungen (`lib/geschichte/verhandlung.dart`): die meisten überzeugten Stühle und, solange eine läuft, ihr Stand.
   Map<String, Object?> _gericht(String akte) => switch (_get('gericht.$akte')) { null || '' => const {}, final v => (jsonDecode(v) as Map).cast() };
   int? stuehle(String akte) => _gericht(akte)['beste'] as int?;
