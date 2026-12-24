@@ -290,12 +290,10 @@ class _TischordnungState extends AufgabeZustand<Tischordnung> {
               CustomPaint(painter: _TischMaler(b, _kerzen, _gewaehlt != null || _hand != null, _spiel, _tastatur ? _marke - warten.length : -1)),
               for (final m in _spiel.marken)
                 if (b.marke(m) case final o)
-                  Positioned(
-                    left: o.dx - 60,
-                    top: o.dy - 11,
-                    width: 120,
+                  Positioned.fill(
                     child: IgnorePointer(
-                      child: Center(
+                      child: CustomSingleChildLayout(
+                        delegate: _SchildOrt(o),
                         child: DecoratedBox(
                           decoration: BoxDecoration(color: const Color(0xE6F3EAD6), borderRadius: BorderRadius.circular(4), boxShadow: const [BoxShadow(color: Color(0x88000000), blurRadius: 4, offset: Offset(0, 2))]),
                           child: Padding(
@@ -368,6 +366,7 @@ class _Wunschblatt extends StatelessWidget {
                     width: 24,
                     child: AnimatedSwitcher(
                       duration: MBewegung.schnell(context),
+                      layoutBuilder: mBlendstapel,
                       child: switch (spiel.stimmt(r)) {
                         true => const Icon(Icons.check_rounded, key: ValueKey(1), size: 18, color: Color(0xFF3E7A3A)),
                         false => const Icon(Icons.close_rounded, key: ValueKey(2), size: 17, color: Color(0xFFB03A30)),
@@ -617,4 +616,19 @@ class _TischMaler extends CustomPainter {
 
   @override
   bool shouldRepaint(_TischMaler alt) => true;
+}
+
+/// Ein Schild mittig auf einem Punkt, aber nie über den Rand hinaus.
+class _SchildOrt extends SingleChildLayoutDelegate {
+  const _SchildOrt(this.mitte);
+  final Offset mitte;
+
+  @override
+  BoxConstraints getConstraintsForChild(BoxConstraints c) => BoxConstraints(maxWidth: math.min(120, c.maxWidth));
+
+  @override
+  Offset getPositionForChild(Size feld, Size schild) => Offset((mitte.dx - schild.width / 2).clamp(4.0, math.max(4.0, feld.width - schild.width - 4)), mitte.dy - schild.height / 2);
+
+  @override
+  bool shouldRelayout(_SchildOrt alt) => alt.mitte != mitte;
 }

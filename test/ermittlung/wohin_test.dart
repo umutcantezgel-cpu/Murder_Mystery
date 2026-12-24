@@ -7,6 +7,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/ermittlung/karte.dart';
 import 'package:mordakte/ermittlung/laden.dart';
 import 'package:mordakte/ermittlung/stand.dart';
+import 'package:mordakte/ermittlung/weiter.dart';
+import 'package:mordakte/ermittlung/zuege.dart';
 import 'package:mordakte/game/mordakte_game.dart';
 
 void main() {
@@ -35,6 +37,41 @@ void main() {
     await t.pumpWidget(const SizedBox());
     await karte.dispose();
     s.dispose();
+  });
+
+  testWidgets('Lampen, die das Ziel braucht, tragen ein Zeichen, und wer es antippt, geht hin und löscht sie', (t) async {
+    for (final (kapitel, anzahl) in [('ravensmoor_06', 4), ('sendeschluss_09', 1)]) {
+      final g = (await t.runAsync(() async => (await Ermittlungen.verzeichnis()).lade(kapitel, mitgenommen: const {})))!;
+      final stand = ErmittlungsStand(g.kapitel, gemeinsam: const {}, mitgebracht: g.mitgebracht);
+      while (stand.ziele.where((z) => !stand.erreicht(z)).firstOrNull?.id != 'z_dunkel') {
+        (weiter(stand) ?? zuege(stand, {}).first).tu();
+      }
+      final karte = ErmittlungsKarte(g.daten, stand, onZiel: ({stelle, person}) {}, onDing: (_) {});
+      expect(karte.wegzeichen.length, anzahl, reason: kapitel);
+      expect(karte.wahlZiele.genannt, isTrue);
+      final game = MordakteGame(session: karte);
+      await t.pumpWidget(Directionality(textDirection: TextDirection.ltr, child: GameWidget(game: game)));
+      Future<void> warte(int bilder) async {
+        for (var i = 0; i < bilder; i++) {
+          await t.pump(const Duration(milliseconds: 16));
+        }
+      }
+
+      await warte(400);
+      for (var n = anzahl; n > 0; n--) {
+        final z = karte.wegzeichen.first;
+        // Ist es nicht im Bild, weist ein Pfeil am Rand hin; beides lässt sich antippen.
+        final mitte = game.wegweiser.where((w) => w.id == z.id).firstOrNull?.mitte ?? game.wahlZeichen.firstWhere((w) => w.id == z.id).mitte;
+        expect(game.tippen(mitte), isTrue, reason: '$kapitel ${z.id}');
+        for (var i = 0; i < 40 && karte.wegzeichen.length == n; i++) {
+          await warte(50);
+        }
+        expect(karte.wegzeichen.length, n - 1, reason: '$kapitel ${z.id}');
+      }
+      await t.pumpWidget(const SizedBox());
+      await karte.dispose();
+      stand.dispose();
+    }
   });
 
   testWidgets('Nennt das Ziel nichts, weisen höchstens drei Pfeile auf das Nächste, und Namen fallen erst mit der Hilfe', (t) async {

@@ -119,7 +119,9 @@ abstract class PinnwandZustand<T extends StatefulWidget> extends AufgabeZustand<
 
   /// Wie viele Nadeln am Ende golden werden.
   int get goldAnzahl => stuecke.length;
-  List<String> get hinweise => const [];
+
+  /// Sätze unter der Aufgabe, die sich durchstreichen lassen.
+  List<String> get hinweise => szene.worte('hinweise');
   String get grund => 'kork';
 
   /// So viel Abstand kommt zwischen zwei Zetteln noch dazu.

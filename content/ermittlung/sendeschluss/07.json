@@ -158,7 +158,8 @@
        "wer": "vera",
        "text": "Vor drei Jahren, an einem Dienstag. Ich wollte nach einem Taxi rufen. Ich habe den Mund aufgemacht, und es kam nichts. Nur Luft. Der Fahrer hat gewinkt und ist weitergefahren."
       }
-     ]
+     ],
+     "raetsel": "r_birnen1"
     },
     {
      "id": "lampe2",
@@ -172,7 +173,8 @@
      ],
      "wenn": [
       "griff:spiegel.lampe1"
-     ]
+     ],
+     "raetsel": "r_birnen2"
     },
     {
      "id": "lampe3",
@@ -190,7 +192,8 @@
      ],
      "wenn": [
       "griff:spiegel.lampe2"
-     ]
+     ],
+     "raetsel": "r_birnen3"
     },
     {
      "id": "lampe4",
@@ -205,7 +208,8 @@
      ],
      "wenn": [
       "griff:spiegel.lampe3"
-     ]
+     ],
+     "raetsel": "r_birnen4"
     }
    ]
   },
@@ -1376,6 +1380,99 @@
   }
  ],
  "raetsel": [
+  {
+   "id": "r_birnen1",
+   "art": "handgriff",
+   "titel": "Sechs Birnen oben",
+   "text": [],
+   "hilfen": [
+    "Nimm eine Birne und fahr mit dem Finger im Kreis um sie herum, links herum."
+   ],
+   "geloest": [],
+   "szene": {
+    "titel": "Sechs Birnen oben",
+    "auftrag": "Zieh den Ärmel über die Finger. Links herum, so wie Enzo es macht.",
+    "handgriff": "gluehbirnen",
+    "person": "vera",
+    "seite": "oben",
+    "dunkel": [],
+    "miene": "ruhig",
+    "nachher": "ruhig"
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_birnen2",
+   "art": "handgriff",
+   "titel": "Sechs Birnen links",
+   "text": [],
+   "hilfen": [
+    "Links herum. Eine nach der anderen, in Ruhe."
+   ],
+   "geloest": [],
+   "szene": {
+    "titel": "Sechs Birnen links",
+    "auftrag": "Sie sieht deiner Hand zu. Lass dir Zeit.",
+    "handgriff": "gluehbirnen",
+    "person": "vera",
+    "seite": "links",
+    "dunkel": [
+     "oben"
+    ],
+    "miene": "ruhig",
+    "nachher": "traurig"
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_birnen3",
+   "art": "handgriff",
+   "titel": "Sechs Birnen rechts",
+   "text": [],
+   "hilfen": [
+    "Auch rechts dreht man links herum."
+   ],
+   "geloest": [],
+   "szene": {
+    "titel": "Sechs Birnen rechts",
+    "auftrag": "Es wird still, wenn es dunkel wird. Mach weiter.",
+    "handgriff": "gluehbirnen",
+    "person": "vera",
+    "seite": "rechts",
+    "dunkel": [
+     "oben",
+     "links"
+    ],
+    "miene": "traurig",
+    "nachher": "traurig"
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_birnen4",
+   "art": "handgriff",
+   "titel": "Die letzten sechs",
+   "text": [],
+   "hilfen": [
+    "Noch sechs Birnen, links herum. Dann setz dich wieder hin."
+   ],
+   "geloest": [],
+   "szene": {
+    "titel": "Die letzten sechs",
+    "auftrag": "Nur unten brennen noch welche. Dann ist es dunkel.",
+    "handgriff": "gluehbirnen",
+    "person": "vera",
+    "seite": "unten",
+    "dunkel": [
+     "oben",
+     "links",
+     "rechts"
+    ],
+    "miene": "traurig",
+    "nachher": "ruhig"
+   },
+   "funde": {}
+  },
   {
    "id": "r_tresor",
    "art": "handgriff",

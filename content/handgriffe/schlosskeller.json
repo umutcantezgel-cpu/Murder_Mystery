@@ -6,7 +6,7 @@
         "titel": "Der Ascheneimer",
         "auftrag": "Kalte Asche. Pinsle frei, was darunter liegt.",
         "grund": "metall",
-        "rahmen": "kiste",
+        "rahmen": "ofen",
         "belag": "asche",
         "grundfarbe": "4A4C50",
         "streu": ["kiesel", "kohle"],
@@ -96,6 +96,7 @@
         "auftrag": "Überall Ruß. Pinsle die Steine frei.",
         "grund": "stein",
         "belag": "asche",
+        "rahmen": "kamin",
         "grundfarbe": "5A524C",
         "streu": ["kiesel", "kohle"],
         "menge": 6,
@@ -303,6 +304,7 @@
         "person": "olli",
         "titel": "Pack mal mit an",
         "auftrag": "Olli soll dir seine Weste zeigen. Freiwillig.",
+        "fund": "weste", "fundfarbe": "55728C",
         "satz": "Er zieht die Weste aus und legt sie so vorsichtig vor dich hin wie einen Karton mit Gläsern. „Schau selbst. Ich verstehe nichts von Flecken.“",
         "schritte": [
           {"art": "ton", "text": "Olli sieht auf seine Hände, als hätte sie jemand dort vergessen. „Soll ich was tragen?“, fragt er. „Ich rede besser, wenn ich was trage.“", "miene": "traurig", "antworten": [{"text": "Die Weste her, sofort.", "gut": 0, "antwort": "„Sofort“, wiederholt er langsam. Wenn Olli langsam wird, merkt man erst, wie groß er ist.", "miene": "aergerlich"}, {"text": "Hilf mir mit dem Tisch hier, dann reden wir dabei.", "gut": 2, "antwort": "Er hebt den Tisch allein hoch, und du hältst höflich eine Ecke. „Siehst du“, sagt er und lächelt schief. „Geht doch gleich besser.“", "miene": "freundlich"}, {"text": "Bleib einfach sitzen.", "gut": 1, "antwort": "Er setzt sich. Der Stuhl ächzt. Olli auch.", "miene": "ruhig"}]},
@@ -316,6 +318,7 @@
         "person": "fatma",
         "titel": "Ein schönes Licht",
         "auftrag": "Fatma versteckt ihre Hände. Frag nicht warum.",
+        "fund": "ring",
         "satz": "Sie legt beide Hände auf den Tisch, mit den Handflächen nach oben. „Sieh sie dir an“, sagt sie. „Den Ring auch. Ich halte still.“",
         "schritte": [
           {"art": "ton", "text": "Fatma lächelt an dir vorbei. „Das Licht hier ist schön“, sagt sie leise. „Fast wie Honig.“ Ihre Hände stecken tief in den Ärmeln.", "miene": "misstrauisch", "antworten": [{"text": "Ist dir kalt?", "gut": 1, "antwort": "„Ein bisschen“, sagt sie und zieht die Ärmel noch weiter vor.", "miene": "ruhig"}, {"text": "Welche Farbe hätte dieser Abend, wenn du ihn malst?", "gut": 2, "antwort": "Sie denkt lange nach. „Bis Mitternacht Safran“, sagt sie. „Danach habe ich keine Farbe mehr.“ Eine Hand kommt zum Vorschein.", "miene": "traurig"}, {"text": "Was versteckst du da?", "gut": 0, "antwort": "„Nichts“, sagt sie. Es ist das leiseste Nichts, das du je gehört hast.", "miene": "erschrocken"}]},

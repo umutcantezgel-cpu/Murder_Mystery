@@ -26,18 +26,28 @@ final Map<String, Fundstueck> _kleinkram = {
   'stofffetzen': Fundstueck(6, 5, (s) {
     final f = s.wahl(const Color(0xFF3E5443));
     final p = s.klecks(Offset.zero, 2.8, 2.2, ecken: 18, unruhe: 0.22, eckig: true);
-    s.koerper(p, f, h: 0.25, kante: 0);
+    // Am Riss stehen die Fäden heraus, längs und quer, wie sie gewebt sind.
+    for (var i = 0; i < 46; i++) {
+      final w = s.z.zwischen(0, math.pi * 2), d = Offset(math.cos(w) * 2.55, math.sin(w) * 2), quer = math.cos(w).abs() > 0.7;
+      final weit = s.z.zwischen(0.25, 0.75);
+      s.strich(d, d + (quer ? Offset(weit * math.cos(w).sign, s.z.zwischen(-0.12, 0.12)) : Offset(s.z.zwischen(-0.12, 0.12), weit * math.sin(w).sign)), ton(f, s.z.zwischen(-0.1, 0.35)), 0.07);
+    }
+    s.koerper(p, f, h: 0.25, kante: 0.06);
     s.c.save();
     s.c.clipPath(p);
-    for (var i = -8; i <= 8; i++) {
-      s.strich(Offset(i * 0.42, -3), Offset(i * 0.42, 3), i % 3 == 0 ? ton(f, 0.35) : const Color(0x22000000), 0.12);
-      s.strich(Offset(-3.4, i * 0.42), Offset(3.4, i * 0.42), i % 3 == 0 ? ton(f, 0.25).withValues(alpha: 0.7) : const Color(0x22000000), 0.1);
+    final laengs = Path(), quer = Path();
+    for (var i = -18; i <= 18; i++) {
+      laengs..moveTo(i * 0.18, -3)..lineTo(i * 0.18 + 0.1, 3);
+      quer..moveTo(-3.6, i * 0.18)..lineTo(3.6, i * 0.18 - 0.1);
+    }
+    s.linie(laengs, ton(f, -0.4).withValues(alpha: 0.3), 0.06);
+    s.linie(quer, ton(f, 0.4).withValues(alpha: 0.22), 0.06);
+    for (final (a, k, b) in const [(Offset(-2.6, -0.6), Offset(-0.6, -0.9), Offset(0.6, 0.6)), (Offset(0.2, 2.2), Offset(0.7, 0.8), Offset(2.4, -0.9))]) {
+      final q = Path()..moveTo(a.dx, a.dy)..quadraticBezierTo(k.dx, k.dy, b.dx, b.dy);
+      s.c.drawPath(q, Paint()..style = PaintingStyle.stroke..strokeWidth = 0.7..strokeCap = StrokeCap.round..color = ton(f, -0.55).withValues(alpha: 0.4)..maskFilter = const MaskFilter.blur(BlurStyle.normal, 0.3));
+      s.c.drawPath(q.shift(const Offset(-0.26, -0.28)), Paint()..style = PaintingStyle.stroke..strokeWidth = 0.4..strokeCap = StrokeCap.round..color = ton(f, 0.5).withValues(alpha: 0.3)..maskFilter = const MaskFilter.blur(BlurStyle.normal, 0.24));
     }
     s.c.restore();
-    for (var i = 0; i < 9; i++) {
-      final w = s.z.zwischen(0, math.pi * 2), d = Offset(math.cos(w) * 2.6, math.sin(w) * 2.1);
-      s.strich(d, d * 1.25 + Offset(s.z.zwischen(-0.3, 0.3), s.z.zwischen(-0.3, 0.3)), ton(f, 0.1), 0.08);
-    }
   }),
   'schluessel': Fundstueck(9, 3.4, (s) {
     final f = s.wahl(_messing);
@@ -65,6 +75,29 @@ final Map<String, Fundstueck> _kleinkram = {
       s.metall(Path()..addRect(Rect.fromLTRB(1.8, -0.24, l, 0.24)), f);
       s.metall(Path()..addRect(Rect.fromLTRB(l - 1.2, 0.2, l - 0.8, 0.9))..addRect(Rect.fromLTRB(l - 0.5, 0.2, l, 1.1)), f);
       s.c.restore();
+    }
+  }),
+  'zahlenschloss': Fundstueck(8, 10.4, (s) {
+    final f = s.wahl(_messing);
+    final buegel = Path()..moveTo(-2.3, 0)..lineTo(-2.3, -2.4)..arcToPoint(const Offset(2.3, -2.4), radius: const Radius.circular(2.3))..lineTo(2.3, 0);
+    s
+      ..linie(buegel.shift(const Offset(0.25, 0.3)), const Color(0x55000000), 1.1)
+      ..linie(buegel, const Color(0xFF6F767E), 1.05)
+      ..linie(buegel.shift(const Offset(-0.12, -0.14)), const Color(0xFFDDE2E6), 0.34)
+      ..metall(Path()..addRRect(RRect.fromLTRBR(-3.9, -0.4, 3.9, 5.1, const Radius.circular(0.8))), f, h: 0.4)
+      ..linie(Path()..addRRect(RRect.fromLTRBR(-3.5, 0, 3.5, 4.7, const Radius.circular(0.5))), ton(f, -0.4), 0.1);
+    // Vier Rädchen, auf jedem eine Ziffer aus geraden Strichen.
+    const ziffern = [
+      [Offset(-0.4, -0.7), Offset(0.4, -0.7), Offset(-0.1, 0.8)],
+      [Offset(-0.1, -0.5), Offset(0.15, -0.8), Offset(0.15, 0.8)],
+      [Offset(0.25, 0.8), Offset(0.25, -0.8), Offset(-0.45, 0.25), Offset(0.45, 0.25)],
+      [Offset(-0.4, -0.7), Offset(0.4, -0.7), Offset(0, -0.05), Offset(0.4, 0.35), Offset(0.1, 0.8), Offset(-0.4, 0.7)],
+    ];
+    for (final (i, z) in ziffern.indexed) {
+      final m = Offset(-2.4 + 1.6 * i, 2.35);
+      s
+        ..koerper(Path()..addRRect(RRect.fromRectAndRadius(Rect.fromCenter(center: m, width: 1.36, height: 3.3), const Radius.circular(0.25))), const Color(0xFF2B2A2E), h: 0, kante: 0.12, glanz: 0.5)
+        ..linie(Path()..addPolygon([for (final p in z) p + m], false), _weiss, 0.24);
     }
   }),
   'muenze': Fundstueck(3.6, 3.6, (s) {

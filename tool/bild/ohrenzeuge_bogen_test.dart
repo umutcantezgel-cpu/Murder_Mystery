@@ -1,5 +1,6 @@
 // Bildwerkstatt: der Ohrenzeuge auf Handy und PC. Keine Behauptungen; nur zum Ansehen. Aufruf:
 //   GERAET=handy SPRACHE=en NUR=uebersicht,band BAND=laden.6 flutter test --no-pub tool/bild/ohrenzeuge_bogen_test.dart  →  build/bild/ohrenzeuge/
+// ignore_for_file: invalid_use_of_visible_for_testing_member
 import 'dart:io';
 import 'dart:ui' as ui;
 

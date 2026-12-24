@@ -1,13 +1,14 @@
 // Langer Abend M4: Diashow zur Einleitung an einem Gerät. Solo und reihum ohne
 // Begleiter hält der Vorleser das Gerät: oben das Bild, darunter nur der Text
-// dazu; „Nächstes Bild“ schaltet beide weiter. Akten ohne diashow.json zeigen
-// die Einleitung wie bisher. (Mit Erzähler-Begleiter: erzaehler_begleiter_test.)
+// dazu; „Nächstes Bild“ schaltet beide weiter. Akten ohne diashow.json erzählen
+// einen Baustein nach dem anderen, vor den Bildern aus einleitungsbilder.dart. (Mit Erzähler-Begleiter: erzaehler_begleiter_test.)
 import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/party/bildschirme/intro.dart';
 import 'package:mordakte/party/diashow_ansicht.dart';
+import 'package:mordakte/party/einleitungsbilder.dart';
 import 'package:mordakte/party/sitzung.dart';
 import 'package:mordakte/party/stimme.dart';
 import 'package:mordakte_core/mordakte_core.dart';
@@ -148,17 +149,20 @@ void main() {
     await t.pumpWidget(const SizedBox.shrink());
   });
 
-  testWidgets('Akten ohne diashow.json: Die Einleitung bleibt wie bisher, alle Texte, kein Bild', (t) async {
+  testWidgets('Akten ohne diashow.json: alle Texte nacheinander, zu jedem sein Bild, sofern es eines gibt', (t) async {
     for (final d in [partyDaten, akteDaten('gewoelbe')]) {
       expect(d.diashow, isNull);
       final s = PartySitzung(d, wuerfel: const FesterWuerfel.neutral())
         ..einrichten(rollen: 4, detektiv: 'w', solo: true, code: FallCode.fuerPfad(d.kanon.pfade.first, d.kanon.pfade).code);
       spieleBis(s, PartyPhase.intro);
       await _zeige(t, s);
-      expect(find.byType(DiashowAnsicht), findsNothing, reason: d.fall);
       expect(find.byKey(const ValueKey('dia-naechstes')), findsNothing, reason: d.fall);
-      // Ohne Bilder spricht der Erzähler einen Baustein nach dem anderen.
-      await erzaehlerSpricht(t, s.erzaehler.where(s.hatText).map(s.text));
+      final bilder = einleitungsbilder(d.fall);
+      expect(find.byType(DiashowAnsicht), bilder == null ? findsNothing : findsOneWidget, reason: d.fall);
+      final texte = s.erzaehler.where(s.hatText).toList();
+      await erzaehlerSpricht(t, texte.map(s.text));
+      // Nach dem letzten Baustein steht auch sein Bild da.
+      if (bilder != null) expect(t.widget<DiashowAnsicht>(find.byType(DiashowAnsicht)).nr, bilder.nrFuer(texte.last));
       await t.pumpWidget(const SizedBox.shrink());
     }
   });

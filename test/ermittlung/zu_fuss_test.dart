@@ -6,13 +6,14 @@ import 'dart:io';
 import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mordakte/ermittlung/kapitel.dart';
 import 'package:mordakte/ermittlung/karte.dart';
 import 'package:mordakte/ermittlung/laden.dart';
 import 'package:mordakte/ermittlung/stand.dart';
+import 'package:mordakte/ermittlung/zuege.dart';
 import 'package:mordakte/game/szenen_erweiterung.dart' show DingStand;
 import 'package:mordakte_core/mordakte_core.dart' show Pt, TileGrid, Tuning, dist;
 
-import '../../tool/ermittlung/zuege.dart';
 
 /// Alle Kacheln, die man von [von] aus zu Fuß erreicht.
 Set<Pt> _erreicht(TileGrid g, Pt von) {
@@ -43,6 +44,8 @@ void main() {
       final k = g.kapitel;
       mitgenommen.addAll([for (final f in k.fakten) if (f.bleibt) f.id]);
       if (nur != null && !nur.contains(id)) continue;
+      // Was einmal zu tun gewesen wäre, und ob je ein Weg hinführte.
+      final wege = <Object, bool>{};
       void melde(String was) => funde['$id: $was'] = (funde['$id: $was'] ?? 0) + 1;
       for (var i = 0; i < mal; i++) {
         final zufall = Random(i);
@@ -51,7 +54,7 @@ void main() {
         final graph = g.daten.kanon.graph;
         final gezeigt = <String>{}, spur = <String>[];
         for (var n = 0; !s.zuEnde && n < 6000; n++) {
-          final z = zuege(s, gezeigt);
+          final z = zuege(s, gezeigt).toList();
           final raster = TileGrid(karte.scenario!.map)
             ..setGesperrt([for (final t in graph.tueren.values) if (s.verschlossen(t.id)) ...t.kacheln])
             ..setOpenDoors([for (final e in karte.dinge.entries) if (e.value == DingStand.offen) Pt(e.key.$1, e.key.$2)]);
@@ -66,21 +69,27 @@ void main() {
           }
           final weg = <Object, bool>{};
           bool hin(Zug zug) {
-            final ziel = zug.stelle ?? zug.person;
+            final ding = zug.art == ZugArt.ausprobieren ? zug.id.substring('ding:'.length) : null;
+            final ziel = zug.stelle ?? zug.person ?? ding;
             if (ziel == null) return true;
             return weg.putIfAbsent(ziel, () {
               final (double, double)? o = switch (zug.stelle) {
+                _ when ding != null => switch (karte.dingKachel(ding)) { null => null, final d => (d.$1 + 0.5, d.$2 + 0.5) },
                 final st? => karte.scenario!.hotspots.where((h) => h.id == st.id).map((h) => (h.x + 0.5, h.y + 0.5)).firstOrNull,
                 null => karte.figurenAnsicht().npcs.where((x) => (x.id.startsWith('kapitel:') ? x.id.substring(8) : g.daten.kanonKennung[x.id] ?? x.id) == zug.person).map((x) => (x.x, x.y)).firstOrNull,
               };
-              final name = zug.stelle?.id ?? zug.person!;
+              final name = zug.stelle?.id ?? zug.person ?? ding!;
               if (o == null) {
+                // Was in einem Raum liegt, der noch fehlt, kommt mit ihm.
+                final tuer = graph.tueren[ding], platz = graph.einrichtung[ding];
+                if ({ding, tuer?.von, tuer?.nach, if (platz != null) graph.raumAn(platz.x + 0.5, platz.y + 0.5)?.id}.any(s.verborgen.contains)) return false;
                 melde('„$name“ ist nirgends auf der Karte');
                 return false;
               }
               final nah = [
-                for (var dy = -2; dy <= 2; dy++)
-                  for (var dx = -2; dx <= 2; dx++)
+                // Möbel ohne eigenen Ort benutzt nur, wer direkt davorsteht.
+                for (var dy = ding == null ? -2 : -1; dy <= (ding == null ? 2 : 1); dy++)
+                  for (var dx = ding == null ? -2 : -1; dx <= (ding == null ? 2 : 1); dx++)
                     if (Pt(o.$1.floor() + dx, o.$2.floor() + dy) case final p when raster.canStand(p.x + 0.5, p.y + 0.5, Tuning.playerRadius) && dist(p.x + 0.5, p.y + 0.5, o.$1, o.$2) <= Tuning.interactRange * 0.95 && _sieht(raster, p, Pt(o.$1.floor(), o.$2.floor()))) p,
               ];
               if (nah.any(fuss.contains)) return true;
@@ -93,6 +102,7 @@ void main() {
           }
 
           final geht = [for (final x in z) if (hin(x)) x];
+          weg.forEach((ziel, da) => wege[ziel is Stelle ? ziel.id : ziel] = (wege[ziel is Stelle ? ziel.id : ziel] ?? false) || da);
           if (geht.isEmpty) {
             melde('SACKGASSE, letztes Ziel ${s.ziele.lastOrNull?.id}, kein Weg zu ${{for (final x in z) x.stelle?.id ?? x.person}.join(', ')}');
             if (Platform.environment['SPUR'] != null) stdout.writeln(spur.skip(max(0, spur.length - 40)).join(' '));
@@ -108,6 +118,9 @@ void main() {
         }
         await karte.dispose();
         s.dispose();
+      }
+      for (final MapEntry(key: ziel, value: da) in wege.entries) {
+        if (!da) melde('zu „$ziel“ führt nie ein Weg');
       }
     }
     expect(funde.keys, isEmpty, reason: [for (final e in funde.entries) '${e.key}  (${e.value})'].join('\n'));

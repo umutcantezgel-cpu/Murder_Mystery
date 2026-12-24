@@ -1207,6 +1207,11 @@ enzo: Von mir kam das nicht. Der Mond kam heraus, und oben am Seil hat sich jema
 = That wasn’t me. The Moon came out, and up by the ropes somebody got such a fright that he had to hold on to something. Unfortunately it was the wrong rope.
 enzo: Er hat „Nein“ gerufen. Aber nicht so, wie man „Nein“ ruft, wenn etwas schiefgeht. So, wie man es ruft, wenn jemand wieder da ist, den man gerade weggeräumt hat.
 = He shouted “No”. But not the way you shout it when something goes wrong. The way you shout it when somebody is back whom you’ve only just put away.
++thema plan_spaet14 wenn=!f_plan14 gibt=f_plan14
+# Was ist heute Abend geplant?
+= What is planned for this evening?
+enzo: Um neun Musik, um zehn die Rede, um zwölf die Masken. Drei Zeilen. So einen kurzen Ablauf hatten wir noch nie. Da steht nichts von Licht und nichts von Schnee.
+= Music at nine, the speech at ten, the masks at twelve. Three lines. We’ve never had such a short running order. There’s nothing in it about lights and nothing about snow.
 +thema leopold14 wenn=f_quitt14
 # Kanntest du Leopold Quitt?
 = Did you know Leopold Quitt?
@@ -1405,7 +1410,7 @@ Einmachgläser, eines neben dem anderen, jedes mit einer Nummer. Er hat sie so g
 Such das Glas, von dem er nicht spricht.
 = Find the jar he doesn’t talk about.
 $ handgriff: "nahaufnahme"
-$ grund: "dielen"
+$ grund: "regal"
 $ licht: "dunkel"
 +fund vier was=einmachglas farbe=eef4f8 x=22 y=30
 # Nummer vier

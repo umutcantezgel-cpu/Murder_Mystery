@@ -2,7 +2,7 @@
 // Vorher: flutter build web --release --no-web-resources-cdn
 // Aufruf: node tool/steam/screenshots.mjs [name …]   Ergebnis: steam/bilder/screenshots/
 // BAU=<Ordner> nimmt einen anderen Bau als build/web.
-// Englisch: beim Bauen `--dart-define=SPRACHE=en` dazu, hier SPRACHE=en davor. Ergebnis in steam/bilder/screenshots/en/
+// Englisch: SPRACHE=en davor, der Bau ist derselbe. Ergebnis in steam/bilder/screenshots/en/
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { starteBrowser } from '../e2e/browser.mjs';
@@ -40,6 +40,13 @@ const buero = {
   },
 };
 
+// Das Rätselkabinett nach vielen Abenden: gut die Hälfte der Karten gestempelt, darum glänzen manche Knäufe.
+const raetsel = JSON.parse(await fs.readFile(path.join(repo, 'content/ermittlung/raetsel.json'), 'utf8'));
+const kabinett = {
+  ...fertig,
+  kabinett: { stempel: Object.fromEntries(Object.entries(raetsel).flatMap(([k, liste]) => liste.map((r) => `${k}.${r[0]}`)).filter((_, i) => i % 5 < 3).map((k, i) => [k, 1 + (i % 3)])), frisch: { lampen: [14, 11, 4], sterne: [5, 4, 2], tresor: [13, 9, 4], funk: [4, 3, 2] }, tage: {} },
+};
+
 /// [name, Adresse, Wartezeit, Tasten, Pausen und Klicks [x, y], gespeicherter Stand]
 const ansichten = [
   ['01-karte-ravensmoor', abend('ravensmoor', 'entscheidungen'), 22000, karte],
@@ -67,10 +74,12 @@ const ansichten = [
   ['21-nachteinsatz', '#/einsatz/ravensmoor_1', 9000, [[337, 939], 20000]],
   // Die Fallwand mitten im Kapitel: viele Zettel, aber noch kein Schluss, wer es war.
   ['22-fallwand', '#/ermittlung/ravensmoor/01', 26000, ['n', 12000], ravensmoor1([13.6, 11.4], ['f_kopfweh', 'f_tilly_nachmittag', 'rm_loeschblatt', 'f_soldaten', 'f_sockel', 'f_rosenjahr', 'f_wagen', 'f_senftoepfe', 'f_noten', 'rm_schere', 'f_crane_mappe', 'f_buch', 'f_sitzordnung'])],
-  ['23-buero', '#/buero', 26000, ['ArrowUp', 'ArrowLeft', 4000], buero],
-  ['24-altstadt', '#/altstadt', 26000, ['ArrowUp', 'ArrowLeft', 4000], fertig],
-  ['25-puppenhaus', '#/puppenhaus', 12000, [], fertig],
-  ['26-hafen', '#/ermittlung/geschichte/24', 26000, [], fertig],
+  ['23-buero', '#/buero', 26000, [[640, 330], 9000, [1010, 560], 12000, [952, 1000], 6000], buero],
+  ['24-altstadt', '#/altstadt', 24000, [[200, 976], 9000, [560, 700], 14000], fertig],
+  ['25-puppenhaus', '#/puppenhaus', 12000, [[184, sprache === 'de' ? 616 : 566], 9000], fertig],
+  ['26-hafen', '#/ermittlung/geschichte/24', 24000, ['Enter', 9000, 'Enter', 2500, 'Enter', 2500, 'Enter', 2500, 'Enter', 2500, 'Enter', 7000], fertig],
+  ['27-ohrenzeuge', '#/ohrenzeuge?los=1', 16000, ['Space', 5200], fertig],
+  ['28-kabinett', '#/kabinett', 14000, [], kabinett],
 ];
 
 const nur = process.argv.slice(2);

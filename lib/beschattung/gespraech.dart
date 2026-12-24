@@ -61,6 +61,7 @@ class _SzenengespraechState extends State<Szenengespraech> {
                       alignment: breit ? const Alignment(-0.7, 1) : Alignment.bottomCenter,
                       child: AnimatedSwitcher(
                         duration: MBewegung.normal(context),
+                        layoutBuilder: mBlendstapel,
                         // Wer zuhört, steht im Halbdunkel. Durchsichtig wäre falsch: Die Straße dahinter schiene durchs Gesicht.
                         child: TweenAnimationBuilder<double>(
                           key: ValueKey(wer),

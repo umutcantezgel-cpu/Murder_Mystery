@@ -60,11 +60,38 @@ Du siehst trotzdem hinten nach. Dort hat jemand mit himmelblauer Tinte ein Wort 
 = Ring it now
 Es macht „ping“, hell und sehr deutlich. Hundert Leute halten inne. „Zu früh, junger Mensch“, sagt Hedda, ohne den Kopf zu heben. Irgendwo in der Stadt lacht jemand so laut, dass man es durch die Wand hört. Dann zählen alle weiter, jetzt erst recht.
 = It goes “ping”, bright and very clear. A hundred people stop. “Too soon, my dear,” says Hedda without looking up. Somewhere in the city somebody laughs so loudly that you can hear it through the wall. Then they all go on counting, more than ever.
-+griff null_l12
++griff null_l12 raetsel=r_takt12
 # Bis null warten
 = Wait for zero
 Drei. Zwei. Marcy sieht nicht auf die Uhr. Sie sieht den Leuten zu, die auf die Uhr sehen. Eins.
 = Three. Two. Marcy isn’t looking at the clock. She is watching the people who are looking at the clock. One.
+
+@raetsel r_takt12 art=handgriff
+# Alle zusammen
+= All together
+Klopf im Takt der Uhr auf den Tisch, bis alle dasselbe rufen.
+= Knock on the table in time with the clock until all of them agree.
+$ handgriff: "takt"
+$ von: 9
++zaehler tuer zahl=9
+Das Foyer hört auf dich. Es war schon immer ein höfliches Foyer.
+= The foyer is listening to you. It has always been a polite foyer.
+! Das Foyer ist sich nicht mehr sicher.
+= The foyer isn’t sure any more.
++zaehler fenster zahl=8
+Jetzt ruft es auch draußen im Takt. Vierzig Kilometer weit klopft jemand mit.
+= Now they are shouting in time outside as well. For forty kilometres around somebody is knocking along.
+! Die Stadt ist wieder einen Schritt voraus.
+= The city is one step ahead again.
++zaehler lautsprecher zahl=6
+Station drei hat Luft geholt und noch einmal von vorn angefangen. Diesmal mit allen.
+= Ward three has taken a breath and started all over again. This time along with everybody else.
+! Station drei ist schon wieder bei zwei.
+= Ward three is already back at two.
+? Sieh auf den Ring um die Glocke. Klopf, wenn er bei ihr ankommt.
+= Watch the ring around the bell. Knock when it gets there.
+? Lass dich von den anderen nicht durcheinanderbringen. Nur die Uhr hat recht.
+= Don’t let the others confuse you. Only the clock is right.
 
 @ereignis null12 wenn=griff:glocke12.null_l12 gibt=a12_null wetter=aus zu=am_langen_tisch
 # Null
@@ -120,13 +147,15 @@ hedda: Der dritte Tenor war zu spät. Es hat mir gefallen.
 = The third tenor was late. I liked it.
 +personen brenner=2.5/12.5
 
-@ziel z_funken12 wenn=ereignis:hundert12 fertig=raetsel:r_paare12
+@ziel z_funken12 wenn=ereignis:hundert12 fertig=raetsel:r_funken12
 # Merle hat auf der Terrasse etwas Trockenes gefunden. Geh hinaus.
 = Merle has found something dry on the terrace. Go outside.
 ? Durch das Foyer und dann durch die Glastür.
 = Through the foyer and then through the glass door.
 ? Sie steht an der Kiste mit dem Feuerwerk.
 = She is standing by the crate of fireworks.
+? Erst bekommt jeder jemanden. Dann braucht es nur noch ein Streichholz.
+= First everybody gets somebody. After that all you need is a match.
 @ereignis kisten12 wenn=ereignis:hundert12
 # Alle hinaus
 = Everybody out
@@ -138,7 +167,7 @@ marcy: Ich mache das auch zum ersten Mal.
 = It’s my first time, too.
 +personen merle=am_feuerwerk milo=35.5/14.5 marcy=35.5/11.5 wenk=33.5/15.5 enzo=34.5/15.5 nothnagel=36.5/11.5 burgwart=37.5/11.5 habicht=33.5/18.5 sommerfeld=34.5/18.5 gast11=36.5/19.5 petersen=37.5/19.5 yilmaz=34.5/20.5 kubin=35.5/20.5 rosi=37.5/16.5 can=35.5/16.5 fatma=33.5/11.5 schneider=33.5/16.5 frank=38.5/14.5 swantje=38.5/17.5 hedda=30.5/20.5 marlies=29.5/20.5 walter=6.5/22.5
 
-@gespraech merle wenn=ereignis:kisten12,!raetsel:r_paare12
+@gespraech merle wenn=ereignis:kisten12,!raetsel:r_funken12
 Merle kniet im Schnee vor der offenen Kiste. Neben ihr liegen elf aufgeweichte Raketen in einer Reihe, nach Größe sortiert.
 = Merle is kneeling in the snow in front of the open crate. Next to her lie eleven sodden rockets in a row, sorted by size.
 +thema trocken12
@@ -159,7 +188,7 @@ merle: Frag mich was Leichteres. Nein. Frag mich was Schwereres!
 = Ask me something easier. No. Ask me something harder!
 merle: Warte. Ich datiere gerade eine Rakete.
 = Wait. I’m just dating a rocket.
-@stelle kiste12 ort=feuerwerk wenn=thema:merle_trocken12,!raetsel:r_paare12
+@stelle kiste12 ort=feuerwerk wenn=thema:merle_trocken12,!raetsel:r_funken12
 # Fünfzig Wunderkerzen, hundert Leute
 = Fifty sparklers, a hundred people
 Die Schachtel ist klein und knistert. „Erst fragen, dann anzünden“, steht darauf, in Merles Schrift. Um dich herum stehen lauter Leute, die sich jeden Tag sehen und nichts voneinander wissen.
@@ -167,6 +196,44 @@ Die Schachtel ist klein und knistert. „Erst fragen, dann anzünden“, steht d
 +griff verteilen12 raetsel=r_paare12
 # Immer zwei zusammenbringen
 = Bring them together in twos
++griff anzuenden12 raetsel=r_funken12 wenn=raetsel:r_paare12
+# Das Streichholz nehmen
+= Take the match
+
+@raetsel r_funken12 art=handgriff
+# Von Hand zu Hand
+= From hand to hand
+Ein einziges Streichholz. Von da an geht es von Hand zu Hand.
+= One single match. From there it goes from hand to hand.
+$ handgriff: "wunderkerzen"
++paar wenk mit=enzo
+Herr Wenk hält den Draht mit beiden Händen. Enzo sagt zum ersten Mal an diesem Abend nichts.
+= Mr. Wenk is holding the wire with both hands. For the first time this evening Enzo says nothing.
++paar nothnagel mit=burgwart
+„Fünf Zentimeter Abstand“, sagt Frau Nothnagel. Dann misst sie nach. „Vier geht auch.“
+= “Five centimetres apart,” says Mrs. Nothnagel. Then she checks. “Four will do.”
++paar habicht mit=sommerfeld
+Herr Habicht horcht auf das Knistern. „Ungefähr ein Fis“, sagt er. Frau Sommerfeld nickt sehr höflich.
+= Mr. Habicht listens to the crackling. “Roughly an F sharp,” he says. Mrs. Sommerfeld nods very politely.
++paar rosi mit=can
+Can will es filmen. Dann merkt er, dass er keine Hand mehr frei hat.
+= Can wants to film it. Then he notices that he hasn’t got a hand free.
++paar yilmaz mit=kubin
+„Sie rasselt“, sagt Frau Doktor Yilmaz. „Das ist normal“, sagt Herr Kubin. „Die soll das.“
+= “It’s rattling,” says Dr. Yilmaz. “That’s normal,” says Mr. Kubin. “It’s meant to.”
++paar gast11 mit=petersen
+Herr Petersen hält sie so vorsichtig, als könnte sie es sich noch anders überlegen.
+= Mr. Petersen is holding it so carefully, you would think it might still change its mind.
++paar swantje mit=frank
+Swantje macht den Mund auf und vergisst den Kommentar. Frank sieht hinein wie in ein Fenster.
+= Swantje opens her mouth and forgets the commentary. Frank is looking into it as if it were a window.
++paar marlies mit=hedda
+„Die erste heute, die ich nicht auspusten muss“, sagt Hedda.
+= “The first one today that I don’t have to blow out,” says Hedda.
+? Das Streichholz liegt neben der Schachtel. Zieh es schnell über die raue Seite.
+= The match is lying next to the box. Draw it quickly across the rough side.
+? Von da an zieht immer eine brennende Wunderkerze zu einer dunklen daneben hinüber.
+= From then on a burning sparkler always reaches over to a dark one beside it.
 
 @raetsel r_paare12 art=zuordnen
 # Wer hält mit wem?
@@ -209,8 +276,8 @@ Can. Er tippt mit zwei Daumen und ohne nachzudenken
 @ereignis funken12 wenn=raetsel:r_paare12
 # Fünfzig kleine Sterne
 = Fifty small stars
-Merle reißt ein einziges Streichholz an. Von da an geht das Licht von Hand zu Hand, einmal rund um die Terrasse.
-= Merle strikes one single match. From there the light goes from hand to hand, once all the way round the terrace.
+Ein einziges Streichholz hat gereicht. Von da an ist das Licht von Hand zu Hand gegangen, einmal rund um die Terrasse.
+= One single match was enough. From there the light has gone from hand to hand, once all the way round the terrace.
 Erst ist es sehr still. Dann fragt jemand etwas. Dann noch jemand. Es klingt wie Regen, der sich nicht sicher ist, und dann ist er es.
 = At first it is very quiet. Then somebody asks something. Then somebody else does. It sounds like rain that isn’t sure, and then it is.
 wenk: Sagen Sie mal. Ist da oben eigentlich je einer rangegangen?
@@ -756,9 +823,34 @@ hedda: Ich habe Schneiden gemeint. Das da ist Aufmachen. Es ist dieselbe Bewegun
 = “For Walter. Open after the last round.”
 Du setzt die Schere an der schmalen Kante an. Sie ist sehr scharf und sehr leise. Zum ersten Mal in ihrem Leben schneidet sie etwas auf statt ab. „Lies du“, sagt Walter. „Ich hör zu.“
 = You set the scissors to the narrow edge. They are very sharp and very quiet. For the first time in their life they are cutting something open instead of off. “You read it,” says Walter. “I’ll listen.”
-+griff lesen12 raetsel=r_elsbeth12
++griff schneiden12 raetsel=r_auf12 gibt=m_auf12
+# An der Kante entlangschneiden
+= Cut along the edge
+Walter hat die ganze Zeit die Luft angehalten. Jetzt atmet er aus, und auf einmal riecht die Bergstation nach Lavendel.
+= Walter has been holding his breath the whole time. Now he lets it out, and all at once the top station smells of lavender.
++griff lesen12 raetsel=r_elsbeth12 wenn=m_auf12
 # Den Brief lesen
 = Read the letter
+
+@raetsel r_auf12 art=handgriff
+# Aufmachen
+= Opening
+Zum ersten Mal schneidet sie etwas auf. Ganz langsam, an der Kante.
+= For the first time she is cutting something open. Slowly, along the edge.
+$ handgriff: "aufschneiden"
+$ was: "lavendel"
+$ grund: "dielen"
++text
+Für Walter.
+= For Walter.
+Nach Feierabend
+= Open after the
+öffnen.
+= last round.
+? Nimm die Schere und zieh sie an der Linie entlang, von links nach rechts.
+= Take hold of the scissors and draw them along the line, from left to right.
+? Wenn du zu schnell bist, bleibt sie stehen. Sie wartet auf dich.
+= If you go too fast, they stop. They will wait for you.
 
 @raetsel r_elsbeth12 art=handgriff gibt=a12_elsbeth
 # Zwei Seiten, beidseitig
@@ -1014,9 +1106,27 @@ hedda: Ich habe nur eine bekommen.
 = The oldest envelope in the house
 Hundert Jahre lang hat ihn jede Leitung gekannt oder nicht gekannt, und keine hat ihn geöffnet. Du fährst mit der Schere unter das Siegel. Der Kranich bleibt heil.
 = For a hundred years every Keeper either knew about it or didn’t, and none of them opened it. You slide the scissors under the seal. The crane stays whole.
-+griff lesen_s12 raetsel=r_seite12
++griff oeffnen_s12 raetsel=r_kranich12 gibt=m_kranich12
+# Unter dem Siegel entlang
+= Along beneath the seal
+Die Klappe geht auf, und der Kranich fährt mit, heil, auf einem Bein. So steht er seit über hundert Jahren. Ihn hat auch nie jemand gefragt, ob er sich setzen möchte.
+= The flap opens and the crane goes along for the ride, in one piece, on one leg. It has been standing like that for more than a hundred years. Nobody ever asked it whether it would like to sit down either.
++griff lesen_s12 raetsel=r_seite12 wenn=m_kranich12
 # Lesen
 = Read
+@raetsel r_kranich12 art=handgriff
+# Der zweite Schnitt
+= The second cut
+Führ die Schere um das Siegel herum. Der Kranich soll heil bleiben.
+= Guide the scissors around the seal. The crane is to stay in one piece.
+$ handgriff: "aufschneiden"
+$ was: "kranich"
+$ grund: "metall"
+? Erst schräg nach unten, dann im Bogen unter dem Siegel durch, dann wieder hinauf.
+= First down at a slant, then in a curve beneath the seal, then up again.
+? Im Bogen darfst du ruhig noch langsamer sein.
+= You can safely go even more slowly in the curve.
+
 @raetsel r_seite12 art=handgriff gibt=a12_seite_zwei
 # Die andere Hälfte der Urkunde
 = The other half of the charter
@@ -1825,7 +1935,7 @@ milo: Das muss noch fertig werden, bevor es hell wird. Sonst zählt es nicht. Bu
 = Book one hundred
 Es liegt vor Hedda auf dem Tisch, noch immer in Folie. Sie hat die Hände daraufgelegt, wie auf ein Tier, das schläft. „Es ist seit gestern dran“, sagt sie. „Ich bekomme es nicht auf. Hundert Jahre, und dann scheitert man an der Folie.“
 = It is lying in front of Hedda on the table, still in its wrapping. She has laid her hands on it, as you would on a sleeping animal. “It has been due since yesterday,” she says. “I can’t get it open. A hundred years, and then you’re defeated by the wrapping.”
-+griff auf100_12 gibt=a12_hundert
++griff auf100_12 raetsel=r_folie12 gibt=a12_hundert
 # Die Folie mit der Schere aufschneiden
 = Cut open the wrapping with the scissors
 Es ist der dritte Schnitt in dieser Nacht, und wieder geht dabei etwas auf. Hedda schlägt die erste Seite auf und schreibt drei Wörter, in jede Spalte eins. Was: „Nichts.“ Wem: „Niemandem.“ Wo: „Nirgends.“ Sie pustet über die Tinte. „So habe ich mir das immer vorgestellt“, sagt sie. „Leer, aber ausgefüllt.“
@@ -1835,6 +1945,17 @@ Es ist der dritte Schnitt in dieser Nacht, und wieder geht dabei etwas auf. Hedd
 = Leave it to her
 Hedda zupft an der Folie. Die Folie gewinnt. „Sie haben eine Schere in der Tasche, junger Mensch“, sagt sie. „Ich höre sie.“
 = Hedda picks at the wrapping. The wrapping wins. “You have a pair of scissors in your pocket, my dear,” she says. “I can hear them.”
+@raetsel r_folie12 art=handgriff
+# Der dritte Schnitt
+= The third cut
+Hinauf und dann hinüber. Hedda hört zu, ob du sauber schneidest.
+= Up and then across. Hedda is listening to hear whether you cut cleanly.
+$ handgriff: "aufschneiden"
+$ was: "folie"
+$ grund: "dielen"
+? Unten links anfangen und nach oben schneiden. An der Ecke geht es nach rechts weiter.
+= Start at the bottom left and cut upwards. At the corner it carries on to the right.
+
 @fakt a12_hundert ding bleibt
 # Die erste Zeile von Buch hundert
 = The first line of book one hundred
@@ -1847,7 +1968,7 @@ Was: Nichts. Wem: Niemandem. Wo: Nirgends. Hedda hat es am ersten Januar geschri
 = The grindstone
 Er hat ein Pedal wie eine Nähmaschine. Der Burgwart hat ihn schon nass gemacht. „Schärfen kann ich“, sagt er. „Stumpf machen hab ich noch nie. Man muss es einfach falsch herum machen, glaub ich.“
 = It has a pedal like a sewing machine. The warden has already wetted it. “I know how to sharpen things,” he says. “I’ve never made anything blunt. I think you just have to do it the wrong way round.”
-+griff stumpf12 gibt=m_stumpf12
++griff stumpf12 raetsel=r_stumpf12 gibt=m_stumpf12
 # Die Schere quer an den Stein halten
 = Hold the scissors crosswise to the stone
 Funken fliegen, und es kreischt so, dass im Foyer zwei Leute „Herein!“ rufen. Dann fährt der Burgwart mit dem Daumen über die Schneide. „Butter“, sagt er. „Geht. Brot, geht nicht.“ Du probierst es an einem leeren Blatt. Es knickt nur.
@@ -1857,6 +1978,20 @@ Funken fliegen, und es kreischt so, dass im Foyer zwei Leute „Herein!“ rufen
 = Throw them in the stove
 Der Burgwart sieht erst dich an und dann den Ofen. „Der ist kalt“, sagt er. „Und er hat nichts getan.“
 = The warden looks first at you and then at the stove. “It’s cold,” he says. “And it hasn’t done anything wrong.”
+@raetsel r_stumpf12 art=handgriff
+# Falsch herum
+= The wrong way round
+Quer an den Stein, bis nirgends mehr etwas blitzt.
+= Crosswise to the stone until nothing flashes any more.
+$ handgriff: "schleifen"
++wechsel
+„Die eine kann nichts mehr“, sagt der Burgwart zufrieden. „Jetzt die andere. Sonst ist sie allein.“
+= “That one can’t do a thing any more,” says the warden contentedly. “Now the other. Otherwise it’ll be lonely.”
+? Erst treten, dann drücken. Der Stein wird langsamer, wenn die Schere darauf liegt.
+= Pedal first, then press. The stone slows down while the scissors are on it.
+? Zieh sie ganz durch, vom Gelenk bis zur Spitze. Beide Klingen.
+= Draw them all the way across, from the hinge to the tip. Both blades.
+
 @stelle scherenbrett12 ort=scherenbrett wenn=griff:stein12.stumpf12,!griff:scherenbrett12.samt12
 # Der fünfte Platz
 = The fifth place

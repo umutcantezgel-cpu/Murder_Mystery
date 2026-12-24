@@ -4,18 +4,42 @@ import 'package:flutter/widgets.dart';
 
 import 'stift.dart';
 
+part 'untergrund_orte.dart';
+part 'untergrund_winkel.dart';
+
 /// Worauf die Spuren liegen (Feld `grund`). Gemalt wird einmal in ein Bild.
 /// [groesse] ist die Fläche in Einheiten der Szene.
 const untergruende = [
   'schreibtisch', 'dielen', 'parkett', 'teppich', 'laeufer', 'erde', 'gras', 'stein', 'pflaster', 'fliesen', 'sand', 'schnee', //
-  'asphalt', 'samt', 'leinen', 'metall', 'papier', 'kork', 'wasser',
+  'asphalt', 'samt', 'leinen', 'metall', 'papier', 'kork', 'wasser', //
+  'fenster', 'eisfenster', 'fensterplatz', 'klavier', 'schreibmaschine', 'schrank', 'regal', 'wand', 'uhrkasten', 'muenztelefon',
 ];
 
-/// Wände um die Fläche (Feld `rahmen`): eine Schublade, ein Koffer, eine Grube.
-const einfassungen = ['schublade', 'koffer', 'kiste', 'grube'];
+/// Wände um die Fläche (Feld `rahmen`): eine Schublade, ein Koffer, ein Kamin, eine Grube, ein Handschuhfach.
+const einfassungen = ['schublade', 'koffer', 'kiste', 'kamin', 'ofen', 'grube', 'handschuhfach'];
 
 class Untergrund {
   Untergrund(this.c, this.groesse, int samen, {this.farbe}) : s = Stift(c, samen);
+
+  /// Oberkanten der drei Bretter im Regal, als Anteil der Höhe.
+  static const borde = [0.36, 0.61, 0.855];
+  static const schrankboden = 0.87, fensterbank = 0.88, wandfuss = 0.8, fensterteppich = 0.33;
+
+  /// Höhe der Kleiderstange, wenn die Fläche [h] hoch ist. Ein Mantel reicht fast bis zum Boden.
+  static double stange(double h) => math.max(h * 0.13, h * schrankboden - 40);
+
+  /// Worauf Dinge an diesem Ort stehen, als Anteil der Höhe. Leer, wo man von oben schaut.
+  static List<double> standflaechen(String grund) => switch (grund) {
+    'regal' => borde,
+    'schrank' || 'uhrkasten' => const [schrankboden],
+    'wand' => const [0.85],
+    'fenster' || 'eisfenster' => const [fensterbank],
+    'fensterplatz' => const [fensterbank * (1 - fensterteppich)],
+    _ => const [],
+  };
+
+  /// Das Rückgabefach des Münztelefons.
+  static Rect muenzfach(Size g) => Rect.fromLTRB(g.width * 0.24, g.height * 0.52, g.width * 0.76, g.height * 0.92);
 
   final Canvas c;
   final Size groesse;
@@ -50,6 +74,8 @@ class Untergrund {
         _fliesen(farbe ?? const Color(0xFFD9D6CB));
       case 'sand':
         _sand(farbe ?? const Color(0xFFC79E62));
+      case 'asche':
+        _asche(farbe ?? const Color(0xFF6B6866));
       case 'schnee':
         _schnee(farbe ?? const Color(0xFFDCE4EC));
       case 'asphalt':
@@ -66,6 +92,26 @@ class Untergrund {
         _koernig(farbe ?? const Color(0xFF9C6B3E), 5200, 0.34);
       case 'wasser':
         _wasser(farbe ?? const Color(0xFF3FA3BE));
+      case 'fenster':
+        _fenster(farbe ?? const Color(0xFF6B4427), frost: false);
+      case 'eisfenster':
+        _fenster(farbe ?? const Color(0xFF6B4427), frost: true);
+      case 'fensterplatz':
+        _fenster(farbe ?? const Color(0xFF6B4427), frost: false, boden: true);
+      case 'klavier':
+        _klavier(farbe ?? const Color(0xFF4A2A18));
+      case 'schreibmaschine':
+        _schreibmaschine(farbe ?? const Color(0xFF23262C));
+      case 'schrank':
+        _schrank(farbe ?? const Color(0xFF6B4023));
+      case 'regal':
+        _regal(farbe ?? const Color(0xFF6B4023));
+      case 'wand':
+        _wand(farbe ?? const Color(0xFF5B3F62));
+      case 'uhrkasten':
+        _uhrkasten(farbe ?? const Color(0xFF55321C));
+      case 'muenztelefon':
+        _muenztelefon(farbe ?? const Color(0xFF6E767E));
       default:
         _schreibtisch(farbe ?? const Color(0xFF5A351D));
     }
@@ -399,6 +445,27 @@ class Untergrund {
     }
   }
 
+  /// Weiche Haufen, darüber Flocken und kleine verkohlte Reste.
+  void _asche(Color f) {
+    c.drawRect(alles, _verlauf(f, hell: 0.06, dunkel: 0.3));
+    for (var i = 0; i < 70; i++) {
+      final o = Offset(z.zwischen(-4, b + 4), z.zwischen(-4, h + 4)), r = z.zwischen(4, 12);
+      s.hauch(o + Offset(r * 0.25, r * 0.4), r, const Color(0x40100D0C));
+      s.hauch(o - Offset(r * 0.2, r * 0.3), r * 0.8, const Color(0x2EE6E0D8));
+    }
+    s.koernung(Path()..addRect(alles), (b * h * 1.8).round(), const Color(0x3CF2EEE8), const Color(0x3A14100E), r: 0.1);
+    for (var i = 0; i < 90; i++) {
+      final o = Offset(z.zwischen(0, b), z.zwischen(0, h)), r = z.zwischen(0.35, 1.3);
+      final p = s.klecks(o, r, r * z.zwischen(0.5, 0.9), ecken: 7, unruhe: 0.34, eckig: true);
+      c.drawPath(p.shift(const Offset(0.12, 0.2)), Paint()..color = const Color(0x55100C0A));
+      c.drawPath(p, Paint()..color = ton(f, z.zwischen(0.12, 0.42)).withValues(alpha: 0.85));
+    }
+    for (var i = 0; i < 34; i++) {
+      final r = z.zwischen(0.25, 1.1);
+      s.koerper(s.klecks(Offset(z.zwischen(0, b), z.zwischen(0, h)), r, r * 0.75, ecken: 6, eckig: true), const Color(0xFF221E1D), h: r * 0.4, kante: 0);
+    }
+  }
+
   void _schnee(Color f) {
     c.drawRect(alles, _verlauf(f, hell: 0.4, dunkel: 0.1));
     for (var i = 0; i < 46; i++) {
@@ -469,10 +536,13 @@ class Untergrund {
     }
   }
 
-  /// Wände ringsum: tiefer als die Fläche, mit Schatten nach innen.
-  void fasse(String art) {
-    final d = math.min(b, h) * 0.075;
-    final innen = Rect.fromLTRB(d, d, b - d, h - d);
+  double get _wandstaerke => math.min(b, h) * 0.075;
+
+  /// Was innerhalb der Wände liegt.
+  Rect get innen => alles.deflate(_wandstaerke);
+
+  /// Die Wände werfen Schatten nach innen.
+  void wandschatten() {
     final ring = Path()..fillType = PathFillType.evenOdd..addRect(alles)..addRect(innen);
     c.save();
     c.clipRect(innen);
@@ -480,9 +550,16 @@ class Untergrund {
       ring.shift(const Offset(1.4, 2)),
       Paint()
         ..color = const Color(0xB3060403)
-        ..maskFilter = MaskFilter.blur(BlurStyle.normal, d * 0.36),
+        ..maskFilter = MaskFilter.blur(BlurStyle.normal, _wandstaerke * 0.36),
     );
     c.restore();
+  }
+
+  /// Wände ringsum: tiefer als die Fläche, mit Schatten nach innen.
+  void fasse(String art) {
+    final d = _wandstaerke, innen = this.innen;
+    wandschatten();
+    if (art == 'handschuhfach') return _handschuhfach();
     if (art == 'grube') {
       c.save();
       c.clipPath(Path()..fillType = PathFillType.evenOdd..addRect(alles)..addPath(s.klecks(innen.center, innen.width / 2 + d * 0.2, innen.height / 2 + d * 0.2, ecken: 30, unruhe: 0.04), Offset.zero));
@@ -496,6 +573,15 @@ class Untergrund {
       _ => const Color(0xFF6B4023),
     };
     void wand(Path p, double licht) {
+      if (art == 'ofen') return _ofenwand(p, licht);
+      if (art == 'kamin') {
+        c.save();
+        c.clipPath(p);
+        _ziegel(p.getBounds(), ton(const Color(0xFF7A3E2C), licht));
+        c.restore();
+        s.linie(p, const Color(0xCC0A0504), 0.3);
+        return;
+      }
       c.save();
       c.clipPath(p);
       final r = p.getBounds();

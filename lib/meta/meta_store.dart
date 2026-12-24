@@ -6,6 +6,7 @@ import 'package:mordakte_core/mordakte_core.dart';
 import 'package:mordakte_core/runden.dart' show AbendErgebnis, KartenKatalog, TischVorrat, belohnungFuer;
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../kabinett/stand.dart';
 import 'gaesteliste.dart';
 import 'progression.dart';
 
@@ -636,7 +637,13 @@ class MetaStore extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Alle Sterne aus Kapiteln, Nachteinsätzen, Beschattungen, dem Puppenhaus, dem Ohrenzeugen und den Hörspielen. Jeder richtig
+  /// Das Rätselkabinett: Stempel, frische Aufgaben, Runden des Tages.
+  Kabinettstand get kabinett => Kabinettstand(switch (_get('kabinett')) { null || '' => const {}, final v => (jsonDecode(v) as Map).cast() }, (stand) {
+    _put('kabinett', jsonEncode(stand));
+    notifyListeners();
+  });
+
+  /// Alle Sterne aus Kapiteln, Nachteinsätzen, Beschattungen, dem Puppenhaus, dem Ohrenzeugen, den Hörspielen und dem Rätselkabinett. Jeder richtig
   /// gelöste Fall des Tages, jeder überzeugte Stuhl vor Gericht und jeder Gefallen in der Altstadt zählt einen dazu.
   int get sterneGesamt {
     return [
@@ -648,6 +655,7 @@ class MetaStore extends ChangeNotifier {
       for (final t in _tagesfaelle.values) if (t.ergebnis > 0) 1,
       for (final akte in _kennungen('gericht.')) stuehle(akte) ?? 0,
       (altstadt?['erledigt'] as List? ?? const []).length,
+      kabinett.sterne,
     ].fold(0, (n, s) => n + s);
   }
 
