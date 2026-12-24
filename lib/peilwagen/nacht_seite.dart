@@ -245,7 +245,7 @@ class _NachtSeiteState extends State<NachtSeite> {
     switch (_ziel) {
       case EckenZiel(:final id) when id != _f.ecke.id && _f.freund == null:
         if (_f.wegNach(id).isEmpty) return;
-        Klang.instanz.einmal('szene_motor.ogg', laut: 0.5);
+        Klang.instanz.einmal('szene_motor', laut: 0.5);
         _f.fahre(id);
         setState(() => _ziel = null);
         _uhr();

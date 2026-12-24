@@ -130,7 +130,7 @@ class JagdSeiteState extends State<JagdSeite> with TickerProviderStateMixin {
       _ziel = null;
       _kniff = null;
       if (_ruf != null) _rufWeg();
-      Klang.instanz.einmal('szene_motor.ogg', laut: 0.5);
+      Klang.instanz.einmal('szene_motor', laut: 0.5);
       MediaQuery.maybeDisableAnimationsOf(context) ?? false ? _faehrt.value = 1 : _faehrt.forward(from: 0);
     }
     final angekommen = _unterwegs && !_t.unterwegs;

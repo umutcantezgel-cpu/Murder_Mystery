@@ -80,7 +80,7 @@ class _PeilwagenSeiteState extends State<PeilwagenSeite> {
   void _heim() => setState(() => _nacht = _lose = null);
 
   void _oeffne(Nacht n) {
-    Klang.instanz.einmal('szene_motor.ogg', laut: 0.4);
+    Klang.instanz.einmal('szene_motor', laut: 0.4);
     setState(() {
       _nacht = n;
       _lose = null;
