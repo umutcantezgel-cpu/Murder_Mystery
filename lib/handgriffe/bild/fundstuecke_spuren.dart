@@ -120,13 +120,13 @@ final Map<String, Fundstueck> _spuren = {
       final w = s.z.zwischen(0, math.pi * 2), r = s.z.zwischen(3.6, 4.6);
       s.kreis(Offset(math.cos(w) * r, math.sin(w) * r * 0.75), s.z.zwischen(0.1, 0.34), f.withValues(alpha: 0.42));
     }
-  }, spur: true),
+  }, spur: true, eben: true),
   'tassenrand': Fundstueck(7, 7, (s) {
     final f = s.wahl(const Color(0xFF6A3E1C));
     s.linie(Path()..addArc(Rect.fromCircle(center: Offset.zero, radius: 3), 0.4, 5.2), f.withValues(alpha: 0.4), 0.42);
     s.linie(Path()..addArc(Rect.fromCircle(center: Offset.zero, radius: 3.12), 0.7, 3.2), f.withValues(alpha: 0.45), 0.13);
     s.kreis(const Offset(2.9, -1.6), 0.24, f.withValues(alpha: 0.35));
-  }, spur: true),
+  }, spur: true, eben: true),
   'kratzer': Fundstueck(9, 4, (s) {
     for (var i = 0; i < 4; i++) {
       final y = -1.2 + i * 0.75, l = s.z.zwischen(2.6, 4.2);
@@ -168,5 +168,5 @@ final Map<String, Fundstueck> _spuren = {
       final w = s.z.zwischen(0, math.pi * 2), r = math.pow(s.z.naechste(), 0.8) * 2.8;
       s.kreis(Offset(math.cos(w) * r, math.sin(w) * r * 0.8), s.z.zwischen(0.04, 0.13), f.withValues(alpha: 0.8));
     }
-  }, spur: true),
+  }, spur: true, eben: true),
 };

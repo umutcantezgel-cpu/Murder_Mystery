@@ -437,10 +437,13 @@ class _NahMaler extends CustomPainter {
   }
 
   /// Eine Vertiefung im Streiflicht: Licht auf der abgewandten Kante, Schatten auf der nahen.
+  /// Was wirklich daliegt oder eigene Farbe hat, sieht im Licht aus wie es selbst.
   void _relief(Canvas c, SuchDing f) {
+    if (spiel.dunkel && (!f.bild.spur || f.bild.eben)) return _ding(c, f);
     if (!spiel.dunkel && spiel.werkzeug != Suchwerkzeug.lampe) return;
     final s = f.gefunden ? 0.7 : spiel.streiflicht(f);
     if (s <= 0) return;
+    if (f.bild.eben) return _ding(c, f, p: Paint()..filterQuality = FilterQuality.medium..color = Color.fromRGBO(255, 255, 255, s));
     final d = f.ort - spiel.lampe, r = d.distance < 0.1 ? const Offset(0, 1) : d / d.distance;
     void lage(Offset o, Color farbe) {
       c
