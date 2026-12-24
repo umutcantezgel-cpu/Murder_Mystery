@@ -210,6 +210,8 @@ class _OhrenzeugeSeiteState extends State<OhrenzeugeSeite> {
       backgroundColor: f.grund,
       body: MHintergrund(
         child: RollFlaeche(
+          // Nach einer Runde geht es an derselben Stelle weiter.
+          key: const PageStorageKey('ohrenzeuge'),
           child: Center(
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 1480),

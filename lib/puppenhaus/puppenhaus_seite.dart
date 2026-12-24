@@ -172,6 +172,8 @@ class _PuppenhausSeiteState extends State<PuppenhausSeite> {
       backgroundColor: f.grund,
       body: MHintergrund(
         child: RollFlaeche(
+          // Nach einer Runde geht es an derselben Stelle weiter.
+          key: const PageStorageKey('puppenhaus'),
           child: Center(
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 1560),
