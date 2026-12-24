@@ -298,6 +298,14 @@ class Ereignis {
   /// Der Detektiv steht danach hier.
   final Platz? zu;
   final Wahl? wahl;
+
+  /// Wer auf die Antwort der [wahl] wartet: Meldet sich nach jeder Antwort dieselbe Person, dann sie,
+  /// sonst, wer davor zuletzt gesprochen hat.
+  String? get gefragtVon {
+    String? person(Iterable<Zeile> l) => l.map((z) => z.wer).where((w) => w != null && w != 'ich').firstOrNull;
+    final antwort = {for (final o in wahl?.optionen ?? const <WahlOption>[]) person(o.zeilen)};
+    return (antwort.length == 1 ? antwort.first : null) ?? person(zeilen.reversed);
+  }
 }
 
 Map<String, Platz?> plaetze(Object? v) => {for (final e in ((v as Map?) ?? const {}).entries) e.key as String: e.value == null ? null : Platz.aus(e.value)};
