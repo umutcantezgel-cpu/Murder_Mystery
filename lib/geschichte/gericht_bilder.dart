@@ -295,7 +295,11 @@ enum Saalart {
   ventilator(Color(0xFF5A3D22), Color(0xFF38230F), Color(0xFF160D06), Color(0xFFFFD08A)),
 
   /// Ein Glasdach auf eisernen Rippen. Es regnet, und mit jedem überzeugten Stuhl ein wenig weniger.
-  regen(Color(0xFF3F5358), Color(0xFF1D292D), Color(0xFF0A1013), Color(0xFFC9ECEE));
+  regen(Color(0xFF3F5358), Color(0xFF1D292D), Color(0xFF0A1013), Color(0xFFC9ECEE)),
+
+  /// Frisch gestrichen für das Fernsehen: Lamellen an der Wand und zwei Scheinwerfer, die sich treffen,
+  /// sobald alle zuhören.
+  studio(Color(0xFF3A4644), Color(0xFF232B2B), Color(0xFF0D1011), Color(0xFFFFF1D0));
 
   const Saalart(this.oben, this.mitte, this.unten, this.licht);
   final Color oben, mitte, unten, licht;
@@ -322,6 +326,9 @@ class Gerichtssaal extends CustomPainter {
       case Saalart.regen:
         _glasdach(canvas, size);
         _regen(canvas, size);
+      case Saalart.studio:
+        _lamellen(canvas, size);
+        _scheinwerfer(canvas, size);
     }
   }
 
@@ -450,6 +457,41 @@ class Gerichtssaal extends CustomPainter {
             ..strokeCap = StrokeCap.round,
         );
       }
+    }
+  }
+
+  void _lamellen(Canvas canvas, Size size) {
+    final w = size.width, h = size.height, unten = h * 0.78;
+    final hell = Paint()..color = const Color(0x12FFFFFF);
+    final dunkel = Paint()..color = const Color(0x26000000);
+    for (var x = 0.0; x < w; x += 22) {
+      canvas
+        ..drawRect(Rect.fromLTWH(x, 0, 2, unten), hell)
+        ..drawRect(Rect.fromLTWH(x + 14, 0, 8, unten), dunkel);
+    }
+    canvas
+      ..drawRect(Rect.fromLTWH(0, unten, w, h - unten), Paint()..color = const Color(0x59000000))
+      ..drawRect(Rect.fromLTWH(0, unten, w, 2), Paint()..color = art.licht.withValues(alpha: 0.14));
+    // Kabel auf dem Boden.
+    final kabel = Paint()
+      ..color = const Color(0x80060808)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 5
+      ..strokeCap = StrokeCap.round;
+    for (final (i, y) in [h * 0.84, h * 0.93].indexed) {
+      canvas.drawPath(Path()..moveTo(-10, y)..cubicTo(w * 0.3, y - 34 + i * 60, w * 0.55, y + 46 - i * 70, w + 10, y - 8), kabel);
+    }
+  }
+
+  void _scheinwerfer(Canvas canvas, Size size) {
+    final w = size.width, h = size.height, treffen = (stand / 12).clamp(0.0, 1.0), fuss = Offset(w / 2, h * 0.86);
+    for (final seite in const [-1, 1]) {
+      final oben = Offset(w / 2 + seite * w * 0.52, -h * 0.06);
+      final unten = Offset(fuss.dx + seite * w * 0.3 * (1 - treffen), fuss.dy), breit = math.min(w * 0.34, h * 0.4);
+      final kegel = Path()..addPolygon([oben.translate(-w * 0.03, 0), oben.translate(w * 0.03, 0), unten.translate(breit / 2, 0), unten.translate(-breit / 2, 0)], true);
+      canvas
+        ..drawPath(kegel, _schein(Size(w, h * 0.9), 0.17))
+        ..drawOval(Rect.fromCenter(center: unten, width: breit, height: breit * 0.22), Paint()..color = art.licht.withValues(alpha: 0.07 + 0.05 * treffen));
     }
   }
 

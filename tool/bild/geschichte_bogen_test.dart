@@ -526,6 +526,7 @@ void main() {
         await bild('gericht_schluss', (_) => seite, vorher: () => lies(find.byKey(const ValueKey('schluss-0'))));
         saal(6, stuehle, zeugen.take(3).toList(), [0, 1, 2]);
         await bild('gericht_urteil', (_) => seite, vorher: () => lies(find.byKey(const ValueKey('gericht-nochmal'))));
+        if (nur?.every((n) => n.startsWith('gericht')) ?? false) return;
       }
 
       await bild('phantom', (_) => PhantombildSeite(meta: meta, reihe: 'ravensmoor', zufall: math.Random(4), onZu: () {}), vorher: () async {
