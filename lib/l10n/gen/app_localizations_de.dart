@@ -11100,6 +11100,47 @@ class LDe extends L {
       'Lehnt sich da jemand zurück, dann zieh fester. Wird es locker, gib nach.';
 
   @override
+  String get handgriff_blitz_hilfe =>
+      'Im Dunkeln siehst du nur, was der Blitz zeigt. Tippe, sobald die Tür aufgeht.';
+
+  @override
+  String get handgriff_blitz_los => 'Licht aus';
+
+  @override
+  String get handgriff_blitz_laedt => 'Der Blitz lädt noch.';
+
+  @override
+  String handgriff_blitz_frueh(String name) {
+    return 'Zu früh. $name blinzelt. Warte, bis die Tür aufgeht.';
+  }
+
+  @override
+  String get handgriff_blitz_leer => 'Nur Dunkelheit, gut belichtet.';
+
+  @override
+  String handgriff_blitz_nochmal(int zahl) {
+    String _temp0 = intl.Intl.pluralLogic(
+      zahl,
+      locale: localeName,
+      other:
+          'Es fehlen noch $zahl Bilder. Alles auf Anfang, diesmal langsamer.',
+      one: 'Ein Bild fehlt noch. Alles auf Anfang, diesmal langsamer.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get handgriff_blitz_tipp_los => 'Erst muss es dunkel sein.';
+
+  @override
+  String get handgriff_blitz_tipp =>
+      'Achte auf den Lichtspalt. Ab jetzt zeigt dir ein Ring, wann die Tür aufgeht.';
+
+  @override
+  String get handgriff_blitz_tipp_selbst =>
+      'Bei der nächsten Tür drückt jemand für dich ab.';
+
+  @override
   String get handgriff_kette_hilfe =>
       'Tippe alle einmal an, dann sagen sie, wo sie hinwollen. Zum Umstellen ziehen.';
 

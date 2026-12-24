@@ -873,6 +873,23 @@ aus einem Kaugummi unter der Sohle.
 
 In jedem Häufchen passt höchstens eine Rinne nicht. Der zweite Tipp schreibt an jede Rinne, wie viele es sind.
 
+## `blitz`: wer geht da durch die Tür?
+
+Ein Gewölbe, erst hell, dann stockdunkel. Einer nach dem anderen geht durch die Eisentür oder kommt heraus, und zu sehen ist nur, was
+der Blitz zeigt. Antippen löst aus, danach lädt der Blitz zwei Sekunden. Ein Bild gilt, wenn die Tür offen ist und der Blitz bis zu
+dem reicht, der darin steht. Wer zu früh geblendet wird, bleibt stehen und reibt sich die Augen. Fehlt am Ende jemand, gehen nur die
+noch einmal, etwas langsamer. Zum Schluss gibt es ein Bild von allen, und alle haben die Augen zu. Regeln: `blitz_spiel.dart`,
+Bilder: `bild/blitz.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `titel`, `auftrag`, `ende`, `id` | wie oben |
+| `gaenge` | in der Reihenfolge des Abends: `wer`, `name`, `uhr` (Stunde und Minute), `art` (`gerade`, `klemmt`: die Tasche hängt fest, `zoegert`: kehrt noch einmal um, `schleicht`, `sucht`: kommt nur vorbei und gehört auf kein Bild), `zurueck: true`, wenn er herauskommt, `traegt` (`tasche`, `handy`, `licht`, `laterne`), `gang` (Schuhe, wie `gang_…` in `assets/klang`), `ruf`, was vorher gerufen wird, `text`, was auf dem Bild zu sehen ist |
+| `suppe`, `falsch`, `nochmal` | ein Bild vom Suppentopf, eins ohne jemanden, und was vor der nächsten Runde gerufen wird |
+| `anfang` | was zuerst dasteht |
+
+Der erste Tipp zeigt ab da einen Ring, der sich schließt, wenn die Tür aufgeht. Der zweite drückt bei der nächsten Tür selbst ab.
+
 ## `kette`: jeder an seinen Platz
 
 Vier bis acht Leute an einem Kabel, oder hintereinander im Dunkeln. Antippen: Jemand sagt, wo er stehen will. Ziehen: Er geht

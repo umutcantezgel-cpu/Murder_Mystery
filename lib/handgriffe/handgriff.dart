@@ -194,6 +194,9 @@ enum HandgriffArt {
   /// Leute in eine Reihe stellen, jeden nach seinem Wunsch, und dann gemeinsam ein Kabel anpacken oder im Dunkeln einander die Hand geben.
   kette,
 
+  /// Im Dunkeln mit einem Blitz festhalten, wer durch eine Tür geht (`BlitzSpiel`).
+  blitz,
+
   /// Papierstreifen aneinanderlegen, bis die Risskanten passen, auch verkohlte und solche in Spiegelschrift.
   streifen,
 

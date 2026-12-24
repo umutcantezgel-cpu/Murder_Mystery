@@ -48,6 +48,46 @@ List<List<int>> _folgen(int n) {
 }
 
 extension _Denkaufgaben on Werkstatt {
+  /// Drei bis sechs Bilder im Dunkeln. Mit der Stufe wird mehr geschlichen, gezögert und nach dem Lichtschalter gesucht.
+  Json _blitz(Rng r, int s, Json v) {
+    final n = const [3, 4, 4, 5, 6][s], wer = leute.keys.toList()..shuffleMit(r), texte = v['texte']! as Map;
+    final arten = const [
+      ['gerade', 'gerade', 'zurueck', 'klemmt'],
+      ['gerade', 'zurueck', 'klemmt', 'schleicht'],
+      ['gerade', 'zurueck', 'klemmt', 'zoegert', 'schleicht'],
+      ['zurueck', 'klemmt', 'zoegert', 'schleicht'],
+      ['klemmt', 'zoegert', 'schleicht', 'zoegert', 'zurueck'],
+    ][s];
+    final folge = [for (var i = 0; i < n; i++) i == 0 && s < 2 ? 'gerade' : r.pick(arten)];
+    // Dazwischen tastet jemand an der Wand entlang, der gar nicht aufs Bild gehört.
+    for (var i = 0; i < const [0, 0, 1, 1, 2][s]; i++) {
+      folge.insert(1 + r.nextInt(folge.length - 1), 'sucht');
+    }
+    var minute = 5 + r.nextInt(20);
+    final stunde = 20 + r.nextInt(4), schuhe = {for (final w in wer) w: r.pick(const ['leder', 'gummi', 'absatz', 'schlappen', 'stiefel'])};
+    return {
+      'anfang': _t(r.pick(v['anfang']! as List)),
+      'gaenge': [
+        for (final (i, art) in folge.indexed)
+          {
+            'wer': wer[i % wer.length],
+            'name': leute[wer[i % wer.length]]!.name,
+            'art': art == 'zurueck' ? 'gerade' : art,
+            if (art == 'zurueck') 'zurueck': true,
+            'uhr': [stunde, minute += art == 'sucht' ? 0 : 1 + r.nextInt(5)],
+            'gang': art == 'schleicht' || art == 'sucht' ? 'socke' : schuhe[wer[i % wer.length]],
+            if (art == 'klemmt') 'traegt': 'tasche',
+            if (art == 'zoegert') 'traegt': r.pick(const ['handy', '']),
+            if (art == 'schleicht') 'traegt': r.pick(s < 3 ? const ['licht'] : const ['licht', '']),
+            if (art == 'gerade' && r.nextInt(3) == 0) 'traegt': 'laterne',
+            'text': _satz(r.pick(texte[art]! as List), {'A': leute[wer[i % wer.length]]!.name}),
+          },
+      ],
+      'suppe': _t(r.pick(v['suppe']! as List)),
+      'falsch': [for (final f in v['falsch']! as List) _t(f)],
+    };
+  }
+
   /// Vier bis sieben Leute an einem Kabel. Jeder hat einen Wunsch, und zusammen lassen sie genau eine Reihe zu. Mit der Stufe
   /// sagt immer seltener jemand geradeheraus, wo er stehen will.
   Json _kette(Rng r, int s, Json v) {

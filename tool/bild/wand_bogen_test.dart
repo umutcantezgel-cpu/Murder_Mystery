@@ -18,6 +18,7 @@ import 'package:mordakte/handgriffe/nahaufnahme.dart';
 import 'package:mordakte/handgriffe/raetsel_szene.dart';
 import 'package:mordakte/handgriffe/bild/faustbank.dart';
 import 'package:mordakte/handgriffe/bild/kasten.dart';
+import 'package:mordakte/handgriffe/bild/blitz.dart';
 import 'package:mordakte/handgriffe/bild/kette.dart';
 import 'package:mordakte/handgriffe/bild/kochstelle.dart';
 import 'package:mordakte/handgriffe/bild/labor.dart';
@@ -40,6 +41,8 @@ import 'package:mordakte/handgriffe/faust.dart';
 import 'package:mordakte/handgriffe/faust_spiel.dart';
 import 'package:mordakte/handgriffe/kasse.dart';
 import 'package:mordakte/handgriffe/kasse_spiel.dart';
+import 'package:mordakte/handgriffe/blitz.dart';
+import 'package:mordakte/handgriffe/blitz_spiel.dart';
 import 'package:mordakte/handgriffe/kette.dart';
 import 'package:mordakte/handgriffe/kette_spiel.dart';
 import 'package:mordakte/handgriffe/pantomime.dart';
@@ -647,6 +650,51 @@ void main() {
         await gib(spiel.dinge.indexWhere((d) => d.id == spiel.loesung), '${id}_richtig');
         await _bild(t, '${id}_ende');
         await t.pumpWidget(const SizedBox());
+        return;
+      }
+      if (s['handgriff'] == 'blitz') {
+        final zustand = t.state(find.byType(Blitzkamera)) as dynamic, spiel = zustand.spiel as BlitzSpiel, plan = zustand.plan as Blitzplan, u = zustand.einheit as double;
+        await _ruhe(t, 10);
+        await _bild(t, '${id}_0');
+        await t.tap(find.byKey(const Key('blitz-los')));
+        Future<void> bis(bool Function() w) async {
+          for (var k = 0; k < 900 && !w(); k++) {
+            await t.pump(const Duration(milliseconds: 50));
+          }
+        }
+
+        bool offen() => spiel.jetzt != null && !spiel.fotos.containsKey(spiel.jetzt) && spiel.lade >= 1 && spiel.stand(spiel.jetzt!, spiel.zeit).gut;
+        Vorbeistand s_() => spiel.stand(spiel.jetzt!, spiel.zeit);
+        await bis(() => spiel.zeit > 2.2);
+        await _bild(t, '${id}_1');
+        await t.tapAt(plan.suppe * u);
+        await t.pump(const Duration(milliseconds: 260));
+        await _bild(t, '${id}_2');
+        for (var n = 0; n < 9 && !spiel.geschafft; n++) {
+          await bis(() => spiel.geschafft || offen() || n == 3 && spiel.jetzt == 3 && spiel.zeit > 4.2 && spiel.lade >= 1 || spiel.jetzt == 4 && n == 4 && spiel.zeit > 2.6 && spiel.lade >= 1);
+          if (spiel.geschafft) break;
+          await t.pump(const Duration(milliseconds: 50));
+          await t.pump(const Duration(milliseconds: 50));
+          await _bild(t, '${id}_3$n');
+          await t.tapAt(plan.brust(s_()) * u);
+          await t.pump(const Duration(milliseconds: 50));
+          for (var k = 0; k < 6; k++) {
+            await t.pump(const Duration(milliseconds: 50));
+          }
+          await _bild(t, '${id}_4$n');
+          for (var k = 0; k < 14; k++) {
+            await t.pump(const Duration(milliseconds: 50));
+          }
+          if (n == 0) await _bild(t, '${id}_5');
+        }
+        await bis(() => spiel.geschafft);
+        await _ruhe(t, 12);
+        await _bild(t, '${id}_6');
+        await bis(() => spiel.fertig);
+        await _ruhe(t, 6);
+        await _bild(t, '${id}_7');
+        await t.pumpWidget(const SizedBox());
+        await t.pump(const Duration(seconds: 7));
         return;
       }
       if (s['handgriff'] == 'kette') {

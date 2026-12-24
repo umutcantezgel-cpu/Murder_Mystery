@@ -11056,6 +11056,47 @@ class LEn extends L {
       'When the other side leans back, pull harder. When it goes slack, ease off.';
 
   @override
+  String get handgriff_blitz_hilfe =>
+      'In the dark you only see what the flash shows you. Tap as soon as the door opens.';
+
+  @override
+  String get handgriff_blitz_los => 'Lights out';
+
+  @override
+  String get handgriff_blitz_laedt => 'The flash is still charging.';
+
+  @override
+  String handgriff_blitz_frueh(String name) {
+    return 'Too early. $name blinks. Wait until the door opens.';
+  }
+
+  @override
+  String get handgriff_blitz_leer => 'Nothing but darkness, nicely exposed.';
+
+  @override
+  String handgriff_blitz_nochmal(int zahl) {
+    String _temp0 = intl.Intl.pluralLogic(
+      zahl,
+      locale: localeName,
+      other:
+          '$zahl pictures are still missing. Back to the start, slower this time.',
+      one: 'One picture is still missing. Back to the start, slower this time.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get handgriff_blitz_tipp_los => 'It has to be dark first.';
+
+  @override
+  String get handgriff_blitz_tipp =>
+      'Watch for the strip of light. From now on a ring shows you when the door is about to open.';
+
+  @override
+  String get handgriff_blitz_tipp_selbst =>
+      'At the next door, somebody presses the button for you.';
+
+  @override
   String get handgriff_kette_hilfe =>
       'Tap everybody once and they will tell you where they want to be. Drag them to move them.';
 

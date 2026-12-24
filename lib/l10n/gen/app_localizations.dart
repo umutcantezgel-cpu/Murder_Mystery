@@ -18083,6 +18083,60 @@ abstract class L {
   /// **'Lehnt sich da jemand zurück, dann zieh fester. Wird es locker, gib nach.'**
   String get handgriff_faust_tipp_halte;
 
+  /// Handgriff Blitz (im Dunkeln mit einem Fotoblitz festhalten, wer durch eine Tür geht)
+  ///
+  /// In de, this message translates to:
+  /// **'Im Dunkeln siehst du nur, was der Blitz zeigt. Tippe, sobald die Tür aufgeht.'**
+  String get handgriff_blitz_hilfe;
+
+  /// Handgriff Blitz (im Dunkeln mit einem Fotoblitz festhalten, wer durch eine Tür geht)
+  ///
+  /// In de, this message translates to:
+  /// **'Licht aus'**
+  String get handgriff_blitz_los;
+
+  /// Handgriff Blitz (im Dunkeln mit einem Fotoblitz festhalten, wer durch eine Tür geht)
+  ///
+  /// In de, this message translates to:
+  /// **'Der Blitz lädt noch.'**
+  String get handgriff_blitz_laedt;
+
+  /// Handgriff Blitz (im Dunkeln mit einem Fotoblitz festhalten, wer durch eine Tür geht)
+  ///
+  /// In de, this message translates to:
+  /// **'Zu früh. {name} blinzelt. Warte, bis die Tür aufgeht.'**
+  String handgriff_blitz_frueh(String name);
+
+  /// Handgriff Blitz (im Dunkeln mit einem Fotoblitz festhalten, wer durch eine Tür geht)
+  ///
+  /// In de, this message translates to:
+  /// **'Nur Dunkelheit, gut belichtet.'**
+  String get handgriff_blitz_leer;
+
+  /// Handgriff Blitz (im Dunkeln mit einem Fotoblitz festhalten, wer durch eine Tür geht)
+  ///
+  /// In de, this message translates to:
+  /// **'{zahl, plural, =1{Ein Bild fehlt noch. Alles auf Anfang, diesmal langsamer.} other{Es fehlen noch {zahl} Bilder. Alles auf Anfang, diesmal langsamer.}}'**
+  String handgriff_blitz_nochmal(int zahl);
+
+  /// Handgriff Blitz (im Dunkeln mit einem Fotoblitz festhalten, wer durch eine Tür geht)
+  ///
+  /// In de, this message translates to:
+  /// **'Erst muss es dunkel sein.'**
+  String get handgriff_blitz_tipp_los;
+
+  /// Handgriff Blitz (im Dunkeln mit einem Fotoblitz festhalten, wer durch eine Tür geht)
+  ///
+  /// In de, this message translates to:
+  /// **'Achte auf den Lichtspalt. Ab jetzt zeigt dir ein Ring, wann die Tür aufgeht.'**
+  String get handgriff_blitz_tipp;
+
+  /// Handgriff Blitz (im Dunkeln mit einem Fotoblitz festhalten, wer durch eine Tür geht)
+  ///
+  /// In de, this message translates to:
+  /// **'Bei der nächsten Tür drückt jemand für dich ab.'**
+  String get handgriff_blitz_tipp_selbst;
+
   /// Handgriff Kette (Leute in der richtigen Reihenfolge an ein Kabel stellen, dann packen alle an)
   ///
   /// In de, this message translates to:
