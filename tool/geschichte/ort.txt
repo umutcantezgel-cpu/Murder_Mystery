@@ -5092,6 +5092,8 @@ Briefträger, wieder im Dienst
 Zwölf Jahre alt, mit gelber Schaufel
 = Twelve years old, with a yellow shovel
 
+Um zwanzig vor elf ruft deine Dienststelle an. Deine Chefin sagt: „Du wolltest doch Ruhe im Grünen. Dann such mir in aller Ruhe den Täter, bevor der Sonntag anfängt.“
+= At twenty to eleven your station calls. Your chief says, “You wanted peace and quiet among the greenery. So find me the culprit in peace and quiet, before Sunday starts.”
 @ort burg_juni
 Grünes Telefon
 = Green telephone
@@ -5325,6 +5327,136 @@ Macht die Bühne
 = Building the stage
 Burg Schartenfels über Silberhau, im Juni
 = Schartenfels Castle above Silberhau, in June
+Dr. Thekla Harnisch
+= Dr Thekla Harnisch
+Horst Klapproth
+= Horst Klapproth
+Herbert Moser
+= Herbert Moser
+Adnan
+= Adnan
+Adnan Hodžić
+= Adnan Hodžić
+AD-nan HOD-schitsch
+= AD-nan HOD-zhitch
+Kamil
+= Kamil
+Kamil Nowak
+= Kamil Nowak
+KA-mil NO-wak
+= KAH-mil NO-vak
+Torhaus
+= Gatehouse
+Brunnen mit Geleucht
+= Well with miner’s lamp
+Wehrgang
+= Battlements
+dritte Zinne
+= third battlement
+Handyempfang
+= phone signal
+Hofebene
+= Courtyard level
+Schauvitrine
+= Display case
+Toilette
+= Toilet
+Erster Absatz
+= First landing
+Kunibert
+= Kunibert
+Wendeltreppe
+= Spiral staircase
+Turm-Fuß
+= Foot of the tower
+Holztruhe
+= Wooden chest
+Eisentür
+= Iron door
+Speisekammer
+= Pantry
+Regale
+= Shelves
+Kartoffelkisten
+= Crates of potatoes
+Kamin-Gewölbe
+= Fireplace vault
+Festtafel
+= Banquet table
+Kamin
+= Fireplace
+Eichentür
+= Oak door
+Turmtür
+= Tower door
+Kellerhals
+= Cellar steps
+Wendeltreppe unten
+= Spiral staircase, bottom
+Wendeltreppe Mitte
+= Spiral staircase, middle
+Wendeltreppe oben
+= Spiral staircase, top
+Torhaustür
+= Gatehouse door
+Bank am Kamin
+= Bench by the fireplace
+Festtafel Nordseite
+= Banquet table, north side
+Regal rechts neben der Eisentür
+= Shelf to the right of the iron door
+Tonne in der Mitte
+= Barrel in the middle
+Kartoffelkiste
+= Crate of potatoes
+Tiefkühltruhe
+= Chest freezer
+Rüstung Kunibert
+= Kunibert the suit of armour
+am Kamin
+= by the fireplace
+an der Bank am Kamin
+= at the bench by the fireplace
+vor der Eichentür
+= in front of the oak door
+an der Nische mit der Box
+= at the alcove with the speaker
+am Punschkessel
+= at the punch urn
+an der Fotowand
+= at the photo wall
+an der Festtafel
+= at the banquet table
+am Kerzenständer auf dem Boden
+= at the candlestick on the floor
+unter dem Sicherungskasten
+= under the fuse box
+an der Holztruhe
+= at the wooden chest
+bei der Rüstung Kunibert
+= by Kunibert the suit of armour
+an der Schauvitrine
+= at the display case
+vor der Toilette
+= in front of the toilet
+an der dritten Zinne
+= by the third battlement
+am Brunnen mit dem Geleucht
+= at the well with the miner’s lamp
+am Burgtor
+= at the castle gate
+vor dem Torhaus
+= in front of the gatehouse
+oben am Kellerhals
+= at the top of the cellar steps
+an der Hoftür
+= at the courtyard door
+Feldbett
+= Camp bed
+Schlaflager
+= Bedding
+Lampen in der ganzen Burg
+= Lamps throughout the castle
 @ort see
 Frühstücksraum
 = Breakfast room
@@ -5835,6 +5967,56 @@ Ein Ausflugsschiff auf dem See, in einer Nacht im August.
 Fernrohr
 = Telescope
 
+Lorenz
+= Lorenz
+Lorenz Abt
+= Lorenz Abt
+Hedwig Sommer
+= Hedwig Sommer
+Maike
+= Maike
+Maike Sommer
+= Maike Sommer
+Ewald Taube
+= Ewald Taube
+Alma Winter
+= Alma Winter
+Justus Winter
+= Justus Winter
+Jens Kraut
+= Jens Kraut
+Tilda
+= Tilda
+Tilda Kraut
+= Tilda Kraut
+Ole
+= Ole
+Ole Kraut
+= Ole Kraut
+Mimi
+= Mimi
+Mimi Kraut
+= Mimi Kraut
+Friedhelm Böttcher
+= Friedhelm Böttcher
+Decken
+= Blankets
+Lampions
+= Paper lanterns
+Funkgerät
+= Radio set
+Kartentisch
+= Chart table
+Salon
+= Saloon
+Laufplanke
+= Gangplank
+Der Stuhl am Fenster
+= The chair by the window
+Mast mit Lampions
+= Mast with paper lanterns
+am Funkgerät
+= at the radio set
 @ort freibad
 Frau Rademacher
 = Mrs. Rademacher
