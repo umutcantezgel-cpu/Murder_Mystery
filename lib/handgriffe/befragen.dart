@@ -10,6 +10,7 @@ import '../klang/klang.dart';
 import '../l10n/lookup.dart';
 import '../party/daten.dart';
 import '../party/gespraechsbuehne.dart';
+import '../stil/fokus_rahmen.dart';
 import '../stil/stil.dart';
 import '../party/party_stil.dart';
 import '../ui/pfade.dart';
@@ -146,7 +147,17 @@ class BefragenState extends State<Befragen> with SingleTickerProviderStateMixin 
       spiel.weiter();
       _beginne();
     });
-    _fokus.requestFocus();
+    _fuehre();
+  }
+
+  /// Am Controller steht die Wahl nach jeder Antwort auf „Weiter“, nicht auf „Überspringen“ daneben. Neue Antworten
+  /// sind noch nicht gewählt, sonst nähme ein zweiter Druck die erste ungelesen; das Kreuz führt hinein ([hinein]).
+  void _fuehre({bool hinein = false}) {
+    if (!FokusRahmen.sichtbar) return _fokus.requestFocus();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      FokusRahmen.waehle(hinein || _antwort != null || spiel.fertig ? MFokus.hauptknopf(_fokus, szene: false) : _fokus);
+    });
   }
 
   void _sage(Tonwahl w) {
@@ -160,6 +171,7 @@ class BefragenState extends State<Befragen> with SingleTickerProviderStateMixin 
       _spricht = true;
       if (w.gut == 0) _zucken++;
     });
+    _fuehre();
     _laut(w.antwort);
   }
 
@@ -173,7 +185,7 @@ class BefragenState extends State<Befragen> with SingleTickerProviderStateMixin 
         _spricht = false;
         _miene = PortraitStimmung.ruhig;
       });
-      return;
+      return _fuehre();
     }
     _satz = i;
     _miene = s[i].miene;
@@ -192,11 +204,14 @@ class BefragenState extends State<Befragen> with SingleTickerProviderStateMixin 
     _uhr = Timer(Duration(milliseconds: dauer), () => setState(() => _spiele(i + 1)));
   }
 
-  void _nochmal() => setState(() {
-    _wahl = false;
-    _bemerkung = null;
-    _spiele(0);
-  });
+  void _nochmal() {
+    setState(() {
+      _wahl = false;
+      _bemerkung = null;
+      _spiele(0);
+    });
+    _fuehre();
+  }
 
   void _ertappe(int i) {
     final g = spiel.jetzt! as Gesichtlesen;
@@ -209,6 +224,7 @@ class BefragenState extends State<Befragen> with SingleTickerProviderStateMixin 
         _spricht = true;
         _zucken++;
       });
+      _fuehre();
       return _laut(g.antwort);
     }
     Klang.instanz.spiele('pech', laut: 0.4);
@@ -218,6 +234,7 @@ class BefragenState extends State<Befragen> with SingleTickerProviderStateMixin 
       _bemerkung = L.of(context).befragen_daneben;
       _miene = PortraitStimmung.misstrauisch;
     });
+    _fuehre(hinein: true);
   }
 
   // --- Schweigen -----------------------------------------------------------------
@@ -312,6 +329,11 @@ class BefragenState extends State<Befragen> with SingleTickerProviderStateMixin 
     // Steht kein Knopf im Fokus, geht es mit der Eingabetaste einfach weiter.
     if (_fokus.hasPrimaryFocus && (_antwort != null || spiel.fertig) && handgriffDruck.contains(e.logicalKey)) {
       _weiter();
+      return KeyEventResult.handled;
+    }
+    if (_fokus.hasPrimaryFocus && (_wahl || spiel.jetzt is Tontreffen) && handgriffDruck.contains(e.logicalKey)) {
+      FokusRahmen.zeigen();
+      _fuehre(hinein: true);
       return KeyEventResult.handled;
     }
     return KeyEventResult.ignored;

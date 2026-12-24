@@ -162,7 +162,9 @@ class _TastaturState extends State<Tastatur> with WidgetsBindingObserver {
         }
       }
       if (!weiter) {
-        if (ort != null && (r == TraversalDirection.up || r == TraversalDirection.down)) {
+        if (_hinein(jetzt) case final innen?) {
+          innen.requestFocus();
+        } else if (ort != null && (r == TraversalDirection.up || r == TraversalDirection.down)) {
           RollFlaeche.aktive(ort)?.rolle(r == TraversalDirection.down ? 0.55 : -0.55);
         }
       }
@@ -170,6 +172,10 @@ class _TastaturState extends State<Tastatur> with WidgetsBindingObserver {
       _richtung = null;
     }
   }
+
+  /// Hält eine ganze Fläche den Fokus, weil sie selbst auf Tasten hört (ein Gespräch, ein Spiel), liegt von ihr aus in
+  /// keiner Richtung etwas. Dann geht es hinein, zu ihrem ersten Knopf.
+  static FocusNode? _hinein(FocusNode k) => k is FocusScopeNode || MFokus.inSzene(k) ? null : MFokus.hauptknopf(k, szene: false);
 
   /// Eingabe: drückt den gewählten Knopf. Ohne Wahl rückt erst der Hauptknopf in
   /// den Rahmen, damit ein zweiter Druck keine Seite ungelesen überspringt.
