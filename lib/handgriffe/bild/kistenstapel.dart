@@ -72,12 +72,12 @@ class Kistenstapel extends Maschinenbild {
 
   @override
   String klang(String teil) => switch (teil) {
-    'glocken' => 'glocke',
-    'porzellan' => 'ding_tasse',
-    'kaese' => 'stufe',
-    'buecher' => 'karte',
-    'naehmaschine' => 'spule',
-    _ => 'stock',
+    'glocken' => 'hand_schellen',
+    'porzellan' => 'hand_porzellan',
+    'buecher' => 'hand_buecher',
+    'naehmaschine' => 'hand_eisen',
+    'amboss' => 'hand_amboss',
+    _ => 'hand_kiste',
   };
 
   /// Wer an eine Kiste stößt, hört, was darin ist.

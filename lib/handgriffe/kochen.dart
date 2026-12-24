@@ -80,6 +80,7 @@ class _KochenState extends HandgriffZustand<Kochen> {
   final _reihe = <String, int>{};
   Offset _loeffel = const Offset(9, 2);
   String _klang = '';
+  double _gepresst = -1;
 
   /// Wie glatt es im letzten Bild war, bevor etwas dazukam.
   double _vorher = 1;
@@ -247,7 +248,7 @@ class _KochenState extends HandgriffZustand<Kochen> {
   void _knete(double winkel, double wieviel, double dt) {
     _inhalt.stosse(winkel);
     Haptics.light();
-    Klang.instanz.spiele('regung_stoff', laut: 0.5, tonhoehe: 0.8);
+    Klang.instanz.spiele('hand_teig', laut: 0.6, streuung: 0.05);
     final wer = _spiel.ruehrt, neu = _spiel.glatt == 0;
     final e = _spiel.ruehre(wieviel, 1);
     if (neu && wer != null && !wer.liegt && wer.text.isNotEmpty) melde(wer.text);
@@ -317,10 +318,10 @@ class _KochenState extends HandgriffZustand<Kochen> {
       case Kochtat.formen:
         _platte = 0;
         melde(L.of(context).handgriff_kochen_formen);
-        Klang.instanz.spiele('regung_geschirr', laut: 0.7, tonhoehe: 0.6);
+        Klang.instanz.spiele('hand_topfdeckel', laut: 0.7, tonhoehe: 0.7);
       case Kochtat.deckel:
         _zu = zeit.value;
-        Klang.instanz.spiele(_tuch ? 'regung_stoff' : 'regung_geschirr', laut: 0.8, tonhoehe: _tuch ? 1 : 0.6);
+        Klang.instanz.spiele(_tuch ? 'hand_tuch' : 'hand_topfdeckel', laut: 0.8);
         _melde(_spiel.schuette(s, 1), s);
         if (_spiel.wartet == s && s.text.isNotEmpty) melde(s.text);
       default:
@@ -330,7 +331,7 @@ class _KochenState extends HandgriffZustand<Kochen> {
   }
 
   void _platsch(Offset von) {
-    Klang.instanz.spiele('stock', laut: 0.45, tonhoehe: 0.7);
+    Klang.instanz.spiele('hand_platsch', laut: 0.6, streuung: 0.06);
     _inhalt.schwung += 1.2;
     for (var i = 0; i < 14; i++) {
       final w = i / 14 * 2 * math.pi;
@@ -347,9 +348,13 @@ class _KochenState extends HandgriffZustand<Kochen> {
         final x = math.sin(zeit.value * 91 + i * 2.1 + _koerner.length) * 2.2 * _plan.m;
         _koerner.add(_Korn(o + Offset(x * 0.5, 0), Offset((ziel.dx - o.dx) * 0.8 + x * 2, 14 * _plan.m), ziel.dy + x * 0.6, s.id == 'linsen' ? 0.55 : s.id == 'koriander' ? 0.7 : 0.34, Kochbild.faellt[s.id] ?? const Color(0xFFFFFFFF)));
       }
-      if (_koerner.length % 9 < 3) Klang.instanz.spiele('pinsel', laut: 0.35, tonhoehe: 1.3);
+      if (_koerner.length % 9 < 3) Klang.instanz.spiele(const {'linsen', 'koriander'}.contains(s.id) ? 'hand_koerner' : 'hand_pinsel', laut: 0.55, streuung: 0.06);
     } else {
       _strahl = 1;
+      if (s.tat == Kochtat.pressen && zeit.value - _gepresst > 0.45) {
+        _gepresst = zeit.value;
+        Klang.instanz.spiele('hand_zitrone', laut: 0.7, streuung: 0.06);
+      }
     }
     _melde(_spiel.schuette(s, wieviel), s);
   }
@@ -364,7 +369,7 @@ class _KochenState extends HandgriffZustand<Kochen> {
     }
     _messerUm = zeit.value;
     Haptics.light();
-    Klang.instanz.spiele('stock', laut: 0.5, tonhoehe: 1.25);
+    Klang.instanz.spiele('hand_messer', laut: 0.7, streuung: 0.04);
     if (e == Kochereignis.klein) _hoch = 0.001;
     if (e == Kochereignis.weint || _spiel.traenen >= 1) _sage('weint', L.of(context).handgriff_kochen_weint);
     lebe();
@@ -379,7 +384,7 @@ class _KochenState extends HandgriffZustand<Kochen> {
     final i = _dinge.indexWhere((d) => d.schritt == s);
     _fladen.add((von: _plan.platz(math.max(0, i)), platz: frei.first, seit: zeit.value));
     Haptics.light();
-    Klang.instanz.spiele('regung_stoff', laut: 0.5, tonhoehe: 1.1);
+    Klang.instanz.spiele('hand_zisch', laut: 0.6, streuung: 0.05);
     _melde(_spiel.forme(s), s);
   }
 
@@ -431,7 +436,7 @@ class _KochenState extends HandgriffZustand<Kochen> {
         _sage('brennt', l.handgriff_kochen_brennt);
       case Kochereignis.nachgesehen:
         Haptics.medium();
-        Klang.instanz.spiele('regung_geschirr', laut: 0.6, tonhoehe: 0.7);
+        Klang.instanz.spiele('hand_topfdeckel', laut: 0.6, tonhoehe: 1.05);
         _sage('nachsehen', l.handgriff_kochen_nachsehen);
     }
   }
@@ -465,7 +470,7 @@ class _KochenState extends HandgriffZustand<Kochen> {
   }
 
   void _klinge() {
-    final k = _strahl > 0.3
+    final k = _strahl > 0.3 && zeit.value - _gepresst > 0.6
         ? 'quelle_brunnen'
         : _spiel.feuer && _spiel.drin.isNotEmpty && _spiel.wartet == null
         ? (_inhalt.stand < 0.3 || _platte >= 0 ? 'quelle_bratpfanne' : 'quelle_gulasch')

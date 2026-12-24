@@ -4,8 +4,11 @@ import 'package:mordakte/auf_sendung/stueck.dart';
 /// Eine Hand am Tisch: macht auf jeden Einsatz das Richtige oder mit [fehler] etwas anderes.
 /// `schritt` alle sechzig Millisekunden aufrufen.
 class Spieler {
-  Spieler(this.r, {this.fehler});
-  final Regie r;
+  Spieler(this.r, {this.fehler, this.meine});
+  final Vorgang r;
+
+  /// Wer nur einen Teil vom Tisch hat, lässt die Finger vom Rest; bei Einsätzen ohne Ding greift, wer das erste Ding der Folge hat.
+  final List<String>? meine;
 
   /// Liefert, was statt des richtigen Dings genommen wird; `''` heißt: gar nichts tun.
   final String? Function(Einsatzzeile z)? fehler;
@@ -16,8 +19,12 @@ class Spieler {
   bool _falsch = false;
   final Set<String> _laeuft = {};
 
+  String _frei(Einsatzzeile z) => z.antworten.keys.firstOrNull ?? r.folge.tisch.first;
+
   void schritt() {
-    final z = r.einsatz, t = r.tisch;
+    var z = r.einsatz;
+    final t = r.tisch;
+    if (z != null && !(meine?.contains(z.ding.isEmpty ? _frei(z) : z.ding) ?? true)) z = null;
     _um += 60;
     if (_haelt case final h? when z != _bei || _um >= _naechster) {
       t.auf(h);
@@ -57,7 +64,7 @@ class Spieler {
       case Einsatzart.still:
         return;
       case Einsatzart.frei:
-        if (_getan++ == 0) druecke(z.antworten.keys.firstOrNull ?? r.folge.tisch.first, 60);
+        if (_getan++ == 0) druecke(_frei(z), 60);
       case Einsatzart.mal:
         if (_getan++ < z.mal) druecke(z.ding, 240);
       case Einsatzart.an:
@@ -67,6 +74,8 @@ class Spieler {
         _laeuft.remove(z.ding);
         if (_getan++ == 0) druecke(z.ding, 700);
       case Einsatzart.halten:
+        // Beide Hände voll: Was läuft, bekommt vorher noch einmal Schwung.
+        if (_getan == 0) _laeuft.forEach(t.tippe);
         if (_getan++ == 0) druecke(z.ding, z.dauer.inMilliseconds + 60);
     }
   }

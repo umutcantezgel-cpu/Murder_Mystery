@@ -10533,6 +10533,76 @@
   "abzeichen_mikrofon_text": "Sende drei Folgen, in denen jeder Einsatz auf den Punkt kommt.",
   "abzeichen_sendeschluss": "Und der Nebel lichtet sich",
   "abzeichen_sendeschluss_text": "Sende alle zehn Folgen von „Auf Sendung“.",
+  "send_leute": "Wer steht am Tisch?",
+  "send_leute_zahl": "{n, plural, =1{Eine Person} other{{n} Leute}}",
+  "@send_leute_zahl": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "send_leute_allein": "Du hast den ganzen Tisch für dich.",
+  "send_leute_text": "Jeder bekommt eigene Dinge und eine Farbe. Im Manuskript steht, wer dran ist.",
+  "send_geraete": "Jeder am eigenen Gerät",
+  "send_geraete_text": "Jedes Handy wird ein Stück vom Geräuschtisch. Im selben Zimmer oder jeder bei sich zu Hause.",
+  "send_blau": "Blau",
+  "send_gelb": "Gelb",
+  "send_gruen": "Grün",
+  "send_rosa": "Rosa",
+  "send_plan_titel": "Wer macht was?",
+  "send_plan_text": "So liegt der Tisch heute. Geht jemand mitten in der Sendung, springt das Studio ein.",
+  "send_plan_fern": "Wir sitzen nicht im selben Zimmer",
+  "send_plan_fern_text": "Jedes Gerät spielt die ganze Sendung. Am besten telefoniert ihr nebenbei.",
+  "send_plan_nah_text": "Nur dieses Gerät macht Ton. Stell es laut und in die Mitte.",
+  "send_plan_ich": "Ich mache auch Geräusche",
+  "send_plan_ich_text": "Sonst ist dieses Gerät nur das Studio, etwa am Fernseher.",
+  "send_plan_deins": "{name} schaltet gleich das rote Licht ein. Das hier ist dein Teil vom Tisch, probier ihn aus.",
+  "@send_plan_deins": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "send_plan_zu": "Du hast diesmal nichts am Tisch. Hör zu und rate mit, wer es war.",
+  "gemeinsam_warte_studio": "{name} teilt gerade den Tisch auf.",
+  "@gemeinsam_warte_studio": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "send_wahl_runde": "Beratet euch. Wen du antippst, der steht im Schluss.",
+  "send_wahl_gast": "Tipp an, wen du verdächtigst. Die anderen sehen es, und das Studio entscheidet.",
+  "send_punktgenau": "{gut} von {von} auf den Punkt.",
+  "@send_punktgenau": {
+    "placeholders": {
+      "gut": {
+        "type": "int"
+      },
+      "von": {
+        "type": "int"
+      }
+    }
+  },
+  "send_daneben": "{n, plural, =1{Einmal danebengegriffen.} other{{n}-mal danebengegriffen.}}",
+  "@send_daneben": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "send_runde_unter": "Folge {nr}. Alle machen zusammen die Geräusche.",
+  "@send_runde_unter": {
+    "placeholders": {
+      "nr": {
+        "type": "int"
+      }
+    }
+  },
   "send_uebung": "Fingerübung",
   "send_uebung_text": "Ferdl liest alte Zettel vor, und am Tisch muss es sofort klingen. Es wird immer schneller, und es kommt immer mehr auf den Tisch. Drei Tassen Kaffee, dann ist Schluss.",
   "send_uebung_los": "Los",
@@ -10584,6 +10654,59 @@
   "send_uebung_nochmal": "Noch einmal",
   "send_uebung_bestwert": "So schnell war dieser Tisch noch nie.",
   "send_uebung_bereit": "Vier Dinge für den Anfang. Hör zu, greif zu.",
+  "send_schreib": "Dein eigener Fall",
+  "send_schreib_vorwort": "Frau Brandl hat Urlaub, das Blatt in der Maschine ist leer. Such dir aus, was fehlt, wer in der Nähe war und wie jeder klingt. Dann schick den Fall jemandem, der ihn lösen soll. Alle Stimmen und Geräusche sind schon da.",
+  "send_schreib_karte": "Denk dir selbst einen Kurzkrimi aus und schick ihn Freunden. Sie machen die Geräusche und müssen herausfinden, wer es war.",
+  "send_schreib_los": "Selbst schreiben",
+  "send_schreib_was": "Was fehlt am Morgen?",
+  "send_schreib_worauf": "Woran erkennt man den Täter?",
+  "send_schreib_stufe1": "Am Gang und an dem, was er bei sich hat",
+  "send_schreib_stufe2": "Dazu, womit er kommt",
+  "send_schreib_stufe3": "Dazu, wie er sich meldet",
+  "send_schreib_wetter": "Und das Wetter?",
+  "send_schreib_gang": "Geht so",
+  "send_schreib_mit": "Hat bei sich",
+  "send_schreib_fort": "Kommt mit",
+  "send_schreib_rein": "Meldet sich",
+  "send_schreib_anders": "anders als der Täter",
+  "send_schreib_sagt": "„{satz}“",
+  "@send_schreib_sagt": {"placeholders": {"satz": {"type": "String"}}},
+  "send_schreib_vorige": "Zurückblättern",
+  "send_schreib_naechste": "Weiterblättern",
+  "send_schreib_war": "Hat es getan",
+  "send_schreib_war_nicht": "War es nicht",
+  "send_schreib_leicht": "Geht auf. Wer zuhört, hat es bald.",
+  "send_schreib_mittel": "Geht auf. Da muss man gut hinhören.",
+  "send_schreib_schwer": "Geht auf, und es ist gemein: Jeder weicht nur in einer Sache ab.",
+  "send_schreib_gleich": "{wer} klingt genau wie {taeter}. Ändere etwas an einem von beiden.",
+  "@send_schreib_gleich": {"placeholders": {"wer": {"type": "String"}, "taeter": {"type": "String"}}},
+  "send_schreib_stimme": "Alle drei werden von derselben Person gesprochen, und im Studio steht sie nur einmal. Tausch jemanden aus.",
+  "send_schreib_schicken": "Verschicken",
+  "send_schreib_gruss": "Mordakte, ein Kurzkrimi von mir: „{titel}“. Mach die Geräusche und finde heraus, wer es war.",
+  "@send_schreib_gruss": {"placeholders": {"titel": {"type": "String"}}},
+  "send_schreib_probe": "Selbst senden",
+  "send_schreib_runde": "Zusammen spielen",
+  "send_schreib_wuerfeln": "Anderer Fall",
+  "send_schreib_code": "Am PC geht es auch mit dem Code:",
+  "send_schreib_weiter": "Weiterschreiben",
+  "send_fall_oeffnen": "Code eingeben",
+  "send_fall_frage": "Hat dir jemand einen Fall geschrieben? Tippe hier den Code ein oder füge den ganzen Link ein.",
+  "send_fall_feld": "Code oder Link",
+  "send_fall_los": "Auf Sendung",
+  "send_fall_falsch": "Zu diesem Code gibt es keinen Fall. Fehlt ein Zeichen?",
+  "send_fall_von": "Ein Fall von {name}",
+  "@send_fall_von": {"placeholders": {"name": {"type": "String"}}},
+  "send_fall_selbst": "Zurückschreiben",
+  "send_kurz": "Nebel in drei Minuten",
+  "send_kurz_text": "Jeden Tag ein frischer Fall, für alle derselbe. Nachts kommt jemand und nimmt etwas mit, und du machst, wie es klingt. Danach kommen drei Verdächtige herein. Nur bei einem klingt alles genauso.",
+  "send_kurz_zu": "Nach der ersten Folge darf der Kommissar täglich ins Programm.",
+  "send_kurz_heute": "Der Fall von heute",
+  "send_kurz_noch": "Noch ein Fall",
+  "send_kurz_stand": "{n, plural, =1{Ein Kurzkrimi gelöst} other{{n} Kurzkrimis gelöst}}",
+  "@send_kurz_stand": {"placeholders": {"n": {"type": "int"}}},
+  "send_kurz_runde": "Nebel in drei Minuten. Der Fall von heute, alle machen zusammen die Geräusche.",
+  "abzeichen_stammhoerer": "Stammhörer",
+  "abzeichen_stammhoerer_text": "Löse zwanzig Kurzkrimis mit Kommissar Nebel.",
   "abzeichen_finger": "Flinke Finger",
   "abzeichen_finger_text": "Schaffe fünfzig Griffe in einer Fingerübung.",
   "send_titel": "Auf Sendung",

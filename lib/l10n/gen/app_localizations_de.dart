@@ -13492,6 +13492,114 @@ class LDe extends L {
       'Sende alle zehn Folgen von „Auf Sendung“.';
 
   @override
+  String get send_leute => 'Wer steht am Tisch?';
+
+  @override
+  String send_leute_zahl(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Leute',
+      one: 'Eine Person',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get send_leute_allein => 'Du hast den ganzen Tisch für dich.';
+
+  @override
+  String get send_leute_text =>
+      'Jeder bekommt eigene Dinge und eine Farbe. Im Manuskript steht, wer dran ist.';
+
+  @override
+  String get send_geraete => 'Jeder am eigenen Gerät';
+
+  @override
+  String get send_geraete_text =>
+      'Jedes Handy wird ein Stück vom Geräuschtisch. Im selben Zimmer oder jeder bei sich zu Hause.';
+
+  @override
+  String get send_blau => 'Blau';
+
+  @override
+  String get send_gelb => 'Gelb';
+
+  @override
+  String get send_gruen => 'Grün';
+
+  @override
+  String get send_rosa => 'Rosa';
+
+  @override
+  String get send_plan_titel => 'Wer macht was?';
+
+  @override
+  String get send_plan_text =>
+      'So liegt der Tisch heute. Geht jemand mitten in der Sendung, springt das Studio ein.';
+
+  @override
+  String get send_plan_fern => 'Wir sitzen nicht im selben Zimmer';
+
+  @override
+  String get send_plan_fern_text =>
+      'Jedes Gerät spielt die ganze Sendung. Am besten telefoniert ihr nebenbei.';
+
+  @override
+  String get send_plan_nah_text =>
+      'Nur dieses Gerät macht Ton. Stell es laut und in die Mitte.';
+
+  @override
+  String get send_plan_ich => 'Ich mache auch Geräusche';
+
+  @override
+  String get send_plan_ich_text =>
+      'Sonst ist dieses Gerät nur das Studio, etwa am Fernseher.';
+
+  @override
+  String send_plan_deins(String name) {
+    return '$name schaltet gleich das rote Licht ein. Das hier ist dein Teil vom Tisch, probier ihn aus.';
+  }
+
+  @override
+  String get send_plan_zu =>
+      'Du hast diesmal nichts am Tisch. Hör zu und rate mit, wer es war.';
+
+  @override
+  String gemeinsam_warte_studio(String name) {
+    return '$name teilt gerade den Tisch auf.';
+  }
+
+  @override
+  String get send_wahl_runde =>
+      'Beratet euch. Wen du antippst, der steht im Schluss.';
+
+  @override
+  String get send_wahl_gast =>
+      'Tipp an, wen du verdächtigst. Die anderen sehen es, und das Studio entscheidet.';
+
+  @override
+  String send_punktgenau(int gut, int von) {
+    return '$gut von $von auf den Punkt.';
+  }
+
+  @override
+  String send_daneben(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n-mal danebengegriffen.',
+      one: 'Einmal danebengegriffen.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String send_runde_unter(int nr) {
+    return 'Folge $nr. Alle machen zusammen die Geräusche.';
+  }
+
+  @override
   String get send_uebung => 'Fingerübung';
 
   @override
@@ -13555,6 +13663,176 @@ class LDe extends L {
   @override
   String get send_uebung_bereit =>
       'Vier Dinge für den Anfang. Hör zu, greif zu.';
+
+  @override
+  String get send_schreib => 'Dein eigener Fall';
+
+  @override
+  String get send_schreib_vorwort =>
+      'Frau Brandl hat Urlaub, das Blatt in der Maschine ist leer. Such dir aus, was fehlt, wer in der Nähe war und wie jeder klingt. Dann schick den Fall jemandem, der ihn lösen soll. Alle Stimmen und Geräusche sind schon da.';
+
+  @override
+  String get send_schreib_karte =>
+      'Denk dir selbst einen Kurzkrimi aus und schick ihn Freunden. Sie machen die Geräusche und müssen herausfinden, wer es war.';
+
+  @override
+  String get send_schreib_los => 'Selbst schreiben';
+
+  @override
+  String get send_schreib_was => 'Was fehlt am Morgen?';
+
+  @override
+  String get send_schreib_worauf => 'Woran erkennt man den Täter?';
+
+  @override
+  String get send_schreib_stufe1 => 'Am Gang und an dem, was er bei sich hat';
+
+  @override
+  String get send_schreib_stufe2 => 'Dazu, womit er kommt';
+
+  @override
+  String get send_schreib_stufe3 => 'Dazu, wie er sich meldet';
+
+  @override
+  String get send_schreib_wetter => 'Und das Wetter?';
+
+  @override
+  String get send_schreib_gang => 'Geht so';
+
+  @override
+  String get send_schreib_mit => 'Hat bei sich';
+
+  @override
+  String get send_schreib_fort => 'Kommt mit';
+
+  @override
+  String get send_schreib_rein => 'Meldet sich';
+
+  @override
+  String get send_schreib_anders => 'anders als der Täter';
+
+  @override
+  String send_schreib_sagt(String satz) {
+    return '„$satz“';
+  }
+
+  @override
+  String get send_schreib_vorige => 'Zurückblättern';
+
+  @override
+  String get send_schreib_naechste => 'Weiterblättern';
+
+  @override
+  String get send_schreib_war => 'Hat es getan';
+
+  @override
+  String get send_schreib_war_nicht => 'War es nicht';
+
+  @override
+  String get send_schreib_leicht => 'Geht auf. Wer zuhört, hat es bald.';
+
+  @override
+  String get send_schreib_mittel => 'Geht auf. Da muss man gut hinhören.';
+
+  @override
+  String get send_schreib_schwer =>
+      'Geht auf, und es ist gemein: Jeder weicht nur in einer Sache ab.';
+
+  @override
+  String send_schreib_gleich(String wer, String taeter) {
+    return '$wer klingt genau wie $taeter. Ändere etwas an einem von beiden.';
+  }
+
+  @override
+  String get send_schreib_stimme =>
+      'Alle drei werden von derselben Person gesprochen, und im Studio steht sie nur einmal. Tausch jemanden aus.';
+
+  @override
+  String get send_schreib_schicken => 'Verschicken';
+
+  @override
+  String send_schreib_gruss(String titel) {
+    return 'Mordakte, ein Kurzkrimi von mir: „$titel“. Mach die Geräusche und finde heraus, wer es war.';
+  }
+
+  @override
+  String get send_schreib_probe => 'Selbst senden';
+
+  @override
+  String get send_schreib_runde => 'Zusammen spielen';
+
+  @override
+  String get send_schreib_wuerfeln => 'Anderer Fall';
+
+  @override
+  String get send_schreib_code => 'Am PC geht es auch mit dem Code:';
+
+  @override
+  String get send_schreib_weiter => 'Weiterschreiben';
+
+  @override
+  String get send_fall_oeffnen => 'Code eingeben';
+
+  @override
+  String get send_fall_frage =>
+      'Hat dir jemand einen Fall geschrieben? Tippe hier den Code ein oder füge den ganzen Link ein.';
+
+  @override
+  String get send_fall_feld => 'Code oder Link';
+
+  @override
+  String get send_fall_los => 'Auf Sendung';
+
+  @override
+  String get send_fall_falsch =>
+      'Zu diesem Code gibt es keinen Fall. Fehlt ein Zeichen?';
+
+  @override
+  String send_fall_von(String name) {
+    return 'Ein Fall von $name';
+  }
+
+  @override
+  String get send_fall_selbst => 'Zurückschreiben';
+
+  @override
+  String get send_kurz => 'Nebel in drei Minuten';
+
+  @override
+  String get send_kurz_text =>
+      'Jeden Tag ein frischer Fall, für alle derselbe. Nachts kommt jemand und nimmt etwas mit, und du machst, wie es klingt. Danach kommen drei Verdächtige herein. Nur bei einem klingt alles genauso.';
+
+  @override
+  String get send_kurz_zu =>
+      'Nach der ersten Folge darf der Kommissar täglich ins Programm.';
+
+  @override
+  String get send_kurz_heute => 'Der Fall von heute';
+
+  @override
+  String get send_kurz_noch => 'Noch ein Fall';
+
+  @override
+  String send_kurz_stand(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Kurzkrimis gelöst',
+      one: 'Ein Kurzkrimi gelöst',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get send_kurz_runde =>
+      'Nebel in drei Minuten. Der Fall von heute, alle machen zusammen die Geräusche.';
+
+  @override
+  String get abzeichen_stammhoerer => 'Stammhörer';
+
+  @override
+  String get abzeichen_stammhoerer_text =>
+      'Löse zwanzig Kurzkrimis mit Kommissar Nebel.';
 
   @override
   String get abzeichen_finger => 'Flinke Finger';

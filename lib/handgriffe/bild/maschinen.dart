@@ -109,6 +109,9 @@ abstract class Maschinenbild {
   String klang(String teil) => 'stufe';
   double get lappen => 5;
 
+  /// Wie es klingt, wenn man über [teil] fährt.
+  String wischklang(String teil) => 'hand_pinsel';
+
   /// Wie es klingt, wenn [teil] noch nicht dran ist.
   String antwort(String teil) => 'ruettel';
 

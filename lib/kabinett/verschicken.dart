@@ -39,9 +39,9 @@ Future<void> verschickeTurnier(BuildContext knopf, List<(String name, int punkte
 );
 
 /// Über das Teilen des Geräts, am PC in die Zwischenablage.
-Future<void> gibWeiter(BuildContext knopf, String text) async {
+Future<void> gibWeiter(BuildContext knopf, String text, {String? betreff}) async {
   final l = L.of(knopf), box = knopf.findRenderObject() as RenderBox?;
   final ort = box == null || !box.hasSize ? null : box.localToGlobal(Offset.zero) & box.size;
-  if (!amRechner && await nachrichtTeilen(text, betreff: l.kab_titel, ursprung: ort)) return;
+  if (!amRechner && await nachrichtTeilen(text, betreff: betreff ?? l.kab_titel, ursprung: ort)) return;
   if (knopf.mounted) await kopiereMitMeldung(knopf, text, l.kab_kopiert);
 }
