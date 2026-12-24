@@ -1,5 +1,8 @@
 part of 'portrait.dart';
 
+/// Alles, woran man eine Figur im Bild erkennt.
+Object _merkmale(LookDef k) => (k.coat, k.skin, k.hair, k.hat, k.build, k.outfit, k.headColor, k.gender, k.clothing, k.feature);
+
 /// Fertige Bilder ruhender Büsten für den Browser.
 ///
 /// Eine Büste besteht aus Hunderten Strichen und Verläufen. Im Browser malt Flutter sie bei jedem
@@ -16,9 +19,8 @@ abstract final class _Standfotos {
   static ui.Image? von(PortraitPainter maler, Size size, double dichte) {
     final b = (size.width * dichte).ceil(), h = (size.height * dichte).ceil();
     if (b < 1 || h < 1 || b * h > _platz ~/ 3) return null;
-    final k = maler.look;
     final schluessel = (
-      (k.coat, k.skin, k.hair, k.hat, k.build, k.outfit, k.headColor, k.gender, k.clothing, k.feature),
+      _merkmale(maler.look),
       (maler.background, maler.accent, maler.stimmung, maler.miene, maler.lid, maler.mund, maler.kante, maler.fein),
       (b, h),
     );

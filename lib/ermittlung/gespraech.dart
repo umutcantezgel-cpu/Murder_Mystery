@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:mordakte_core/mordakte_core.dart' show LookDef;
 
 import '../klang/klang.dart';
 import '../l10n/lookup.dart';
@@ -15,7 +16,7 @@ import 'stand.dart';
 /// Gespräch mit einer Person: Sie steht groß vor einem, die Fragen liegen einem auf der Zunge. Eine
 /// Frage fliegt zu ihr hinüber, die Beweise stecken griffbereit in der Tasche.
 class GespraechsFenster extends StatefulWidget {
-  const GespraechsFenster({super.key, required this.stand, required this.person, required this.sprecher, required this.onThema, required this.onZeigen, required this.onVerhoer, required this.onZu, this.onFrueher});
+  const GespraechsFenster({super.key, required this.stand, required this.person, required this.sprecher, required this.onThema, required this.onZeigen, required this.onVerhoer, required this.onZu, this.onFrueher, this.ich});
   final ErmittlungsStand stand;
   final String person;
   final Sprecher sprecher;
@@ -26,6 +27,9 @@ class GespraechsFenster extends StatefulWidget {
 
   /// Was die Person in früheren Kapiteln gesagt hat; `null` beim ersten Treffen.
   final VoidCallback? onFrueher;
+
+  /// Das eigene Gesicht. Es steht neben der Antwort und wird hier schon einmal vorgemalt.
+  final LookDef? ich;
 
   @override
   State<GespraechsFenster> createState() => _GespraechsFensterState();
@@ -126,6 +130,7 @@ class _GespraechsFensterState extends State<GespraechsFenster> with TickerProvid
           return Stack(
             fit: StackFit.expand,
             children: [
+              if (widget.ich case final ich?) Positioned(left: 0, top: 0, child: PortraitVorrat([(ich, sprecherFarbe(ich))], size: danach)),
               IgnorePointer(
                 child: DecoratedBox(
                   decoration: BoxDecoration(

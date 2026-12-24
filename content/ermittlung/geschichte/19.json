@@ -1,0 +1,4634 @@
+{
+ "format": "ermittlung/1",
+ "id": "geschichte_19",
+ "akte": "freibad",
+ "nr": 19,
+ "titel": "Der Zehner",
+ "untertitel": "Dreiunddreißig Sommer lang war ein Kind zu viel in der Kasse. Jetzt fehlt es.",
+ "minuten": 100,
+ "start": "vor_dem_eingang_bad",
+ "zeit": "tag",
+ "wetter": false,
+ "braucht": [
+  "f_vierte13",
+  "f_muetze16"
+ ],
+ "nimmt": [
+  "f_frieda14",
+  "f_karte15"
+ ],
+ "ende": [
+  "ereignis:schluss19"
+ ],
+ "verborgen": {
+  "altkasse": [
+   "ereignis:loch19"
+  ]
+ },
+ "vorspann": [
+  "Um acht Uhr früh hat es neunundzwanzig Grad. Marlies sitzt am Schreibtisch und hat die Füße in einer Schüssel. Neben dem Telefon schmilzt ein Gummibärchen.",
+  "Das Telefon klingelt. „Meine Kasse stimmt“, sagt eine Frau. „Wie schön“, sagt Marlies. „Nein“, sagt die Frau. „Sie hat in dreiunddreißig Sommern kein einziges Mal gestimmt. Und seit Mittwoch stimmt sie jeden Abend. Bitte kommen Sie. Da fehlt etwas.“",
+  "Das Freibad Lerchenfeld wird heute fünfundsiebzig. Um drei soll jemand vom Zehner springen, wie bei jedem Jubiläum. Nur ist der Zehner seit zwei Wochen gesperrt, und niemand sagt, warum. Um zwei kommt ein Schlosser und macht ihn auf.",
+  "Walter will auch mit. Er trägt eine Badehose, seine Dienstmütze und die Posttasche. Darin steckt ein halbes Blatt, das er seit Mai nicht loswird.",
+  "Milo ist schon dort. Er hat eine Dauerkarte, und seine Mutter hat Dienst bis acht. Es ist halb zehn. Am Zaun riecht es nach Sonnencreme, nach heißem Teer und ein bisschen nach Ferien."
+ ],
+ "abspann": [
+  "Auf der Preistafel im Freibad Lerchenfeld steht seit Montag eine neue Zeile. „Kinder: was du hast.“ Bezahlt wird aus dreiunddreißig Dosen. Frau Rademacher hat ausgerechnet, dass es bis zum hundertsten Geburtstag reicht.",
+  "Abends um acht, wenn sie abgeschlossen hat, schwimmt sie eine Bahn. Auf dem Rücken. „Damit ich sehe, was ich sonst im Rücken habe“, sagt sie.",
+  "Walter schafft elf Züge. Die Mütze bleibt trocken.",
+  "Im Oktober bekommt Herr Perko Post vom Amt. „Ihr Antrag vom Mai ist eingegangen“, steht darin. „Bitte teilen Sie uns mit, ob das Laub noch oben sitzt.“",
+  "Es sitzt noch oben. Es ist rostbraun, hat schwarze Streifen und sieht aus, als hätte es sich nie vor irgendetwas gefürchtet."
+ ],
+ "personen": {
+  "ilse": "hinter_der_kasse",
+  "goran": "am_hochstuhl",
+  "dorle": "an_der_turmbank",
+  "stolze": "am_rednerpult",
+  "bibi": "hinter_der_kiosktheke",
+  "rui": "an_den_klappstuehlen",
+  "emil": "am_zaun",
+  "jette": "am_sprungbecken",
+  "marlies": "unter_dem_sonnenschirm",
+  "walter": "kassenmitte",
+  "milo": "am_dreimeterbrett"
+ },
+ "fakten": [
+  {
+   "id": "f_stimmt19",
+   "titel": "Die Kasse stimmt",
+   "text": "Dreiunddreißig Sommer lang war abends genau eine Kinderkarte zu viel Geld in der Kasse. Seit Mittwoch stimmt sie. Frau Rademacher findet das beunruhigend.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_buch19",
+   "titel": "Eine Woche im August",
+   "text": "Fünfmal hat in dieser Woche morgens einer gefehlt. Nur an einem der fünf Tage stimmte abends die Kasse.",
+   "art": "schrift",
+   "zeilen": [
+    "Montag: ein Kind zu viel",
+    "Dienstag: ein Kind zu viel",
+    "Mittwoch: stimmt, zweimal gezählt",
+    "Donnerstag: ein Kind zu viel",
+    "Freitag: ein Kind zu viel"
+   ]
+  },
+  {
+   "id": "f_lindemann19",
+   "titel": "Um halb fünf aus dem Haus",
+   "text": "Theodor Lindemann ist achtzig. Bis Dienstag kam er jeden Morgen als Erster, zahlte zu viel und sagte: „Stimmt so.“ Seit Mittwoch geht er noch früher los, pfeift und kommt nicht mehr an der Kasse vorbei.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_schluessel19",
+   "titel": "„Sie schicken keinen weg“",
+   "text": "Herr Lindemann saß neunzehn Sommer lang selbst an der Kasse. Eines Abends gab er Frau Rademacher den Schlüssel. Sie sagt, er war müde. Sie hat es sehr schnell gesagt.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_einer19",
+   "titel": "Einer bringt das Kind mit",
+   "text": "Fehlt Herr Lindemann, dann stimmt die Kasse. Er ist also der, der jeden Tag eine Kinderkarte zu viel bezahlt. Ein Kind hat er nie dabei.",
+   "art": "gedanke"
+  },
+  {
+   "id": "f_zettel19",
+   "titel": "Buch siebenundsechzig, Zeile vier",
+   "text": "Dreiunddreißig Jahre alt. Walter hat hinter der Preistafel nachgesehen. Da ist nur eine Wand.",
+   "art": "schrift",
+   "zeilen": [
+    "Was: ein Brief, und zwar die untere Hälfte",
+    "Wem: Theodor Lindemann",
+    "Wo: Freibad, hinter der Preistafel"
+   ]
+  },
+  {
+   "id": "f_altkasse19",
+   "titel": "Ein Haus in der Hecke",
+   "text": "Das alte Kassenhaus wurde nie abgerissen. Es steht hinter dem Planschbecken, mitten in der Hecke. Auf einem der Fotos sieht man daneben den Wasserpilz. An der Wand hängt eine Preistafel.",
+   "art": "gedanke"
+  },
+  {
+   "id": "f_gesperrt19",
+   "titel": "„Bitte nicht fragen“",
+   "text": "Der Schwimmmeister hat den Zehner selbst gesperrt. Am Turm liegt es nicht. Er flüstert, sieht nach oben und will nicht, dass dreihundert Leute mit dem Finger zeigen.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_feder19",
+   "titel": "Federn, Fell und ein Pommes frites",
+   "text": "Genau unter dem Zehner liegen eine rostbraune Feder, ein Knäuel aus Mäusefell und weiße Kleckse. Da oben ist jemand. Er mag Mäuse und neuerdings auch Pommes frites.",
+   "art": "ding"
+  },
+  {
+   "id": "f_heft19",
+   "titel": "Ein Heft mit der Aufschrift „Beobachtungen“",
+   "text": "Es klemmte unter der Bank am Sprungturm. Die letzten Einträge sind von dieser Woche.",
+   "art": "schrift",
+   "zeilen": [
+    "Mittwoch. Eins ist weg. Fünf Uhr zwölf. Hat sich nicht umgedreht.",
+    "Donnerstag. Zwei ist weg. Hat vorher geschrien.",
+    "Freitag. Drei ist weg. War danach bei den Pommes frites.",
+    "Vier bleibt. Vier hat Angst.",
+    "M. bringt nichts mehr. Sie ruft nur noch."
+   ]
+  },
+  {
+   "id": "f_schwalbe19",
+   "titel": "Die Schwalbe",
+   "text": "Dorle Wieland springt seit sechsundfünfzig Jahren zu jedem Jubiläum vom Zehner. Dass er heute gesperrt ist, nennt sie Pech. Sie sah dabei sehr zufrieden aus.",
+   "art": "aussage",
+   "amRand": true
+  },
+  {
+   "id": "f_opa19",
+   "titel": "Ein Opa, der in die Hecke geht",
+   "text": "Emil wohnt gegenüber im dritten Stock. Jeden Morgen sieht er einen alten Mann beim Wasserpilz in die Hecke gehen. Heraus kommt er nicht, jedenfalls nicht, solange Emil zählen kann.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_vierzig19",
+   "titel": "Vierzig Cent",
+   "text": "Emil fehlen vierzig Cent. Er wartet am Zaun auf die Abendkarte um vier. Von Fremden nimmt er nichts, und damit hat er recht.",
+   "art": "aussage",
+   "amRand": true
+  },
+  {
+   "id": "f_kaffee19",
+   "titel": "„Stimmt so.“",
+   "text": "Seit sieben Wochen macht sich jemand vor der Öffnung am Kiosk einen Kaffee. Er spült die Tasse, zahlt zu viel und schreibt zwei Wörter auf einen Kassenzettel. Herr Lindemann sagt genau dieselben.",
+   "art": "ding"
+  },
+  {
+   "id": "f_vier19",
+   "titel": "Vier Finger, drei klappen ein",
+   "text": "Rui Santos weiß genau, was auf dem Turm los ist. Er weiß es seit sieben Wochen. Er zeigt nach oben, macht mit Daumen und Zeigefinger etwas auf und zu und lässt von vier Fingern einen stehen.",
+   "art": "aussage",
+   "amRand": true
+  },
+  {
+   "id": "f_programm19",
+   "titel": "Das Programm",
+   "text": "Um zwei öffnet ein Schlosser den Turm. Wer um drei springen soll, steht nirgends.",
+   "art": "schrift",
+   "amRand": true,
+   "zeilen": [
+    "Halb drei: Rede",
+    "Drei Uhr: Sprung",
+    "Danach: Freude"
+   ]
+  },
+  {
+   "id": "f_zaun19",
+   "titel": "„Am besten sieht man ihn vom Zaun“",
+   "text": "Milos Mutter sagt, den Zehner sieht man am besten vom Zaun. Woher sie das weiß, hat sie nicht verraten. Sie hat nur gelacht.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_fenster19",
+   "titel": "Sein altes Fenster",
+   "text": "Theodor Lindemann ist nicht verschwunden. Er kommt nur nicht mehr zur neuen Kasse herein. Wahrscheinlich sitzt er im alten Kassenhaus, mitten in der Hecke.",
+   "art": "gedanke"
+  },
+  {
+   "id": "f_falken19",
+   "titel": "Vier junge Turmfalken",
+   "text": "Auf dem Zehner haben Turmfalken gebrütet. Drei Junge sind in dieser Woche losgeflogen, das vierte traut sich noch nicht. Wenn jetzt jemand hinaufklettert, springt es vor Schreck, und dafür ist es zu früh.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_kind19",
+   "titel": "Eine Kleine mit einem gelben Handtuch",
+   "text": "Vor dreiunddreißig Jahren fehlten einem Mädchen zwanzig Pfennig. Herr Lindemann hat es nicht hereingelassen. Seitdem bezahlt er jeden Tag eine Kinderkarte mit, falls es noch einmal kommt.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_oben19",
+   "titel": "Der Brief in der Mütze",
+   "text": "Eine Mutter schreibt an die Kasse. Unten ist das Blatt sehr gerade abgeschnitten.",
+   "art": "schrift",
+   "zeilen": [
+    "An die Kasse im Freibad Lerchenfeld",
+    "Am Samstag haben meiner Tochter zwanzig Pfennig gefehlt.",
+    "Sie haben sie nicht hineingelassen.",
+    "Sie hat vier Stunden an Ihrem Zaun gestanden.",
+    "Ich finde, das sollten Sie wissen."
+   ]
+  },
+  {
+   "id": "f_antrag19",
+   "titel": "Ein Antrag aus dem Mai",
+   "text": "Der Schwimmmeister hat das Nest sofort gemeldet. Geantwortet hat niemand. Das Amt dafür heißt anders, als man denkt.",
+   "art": "schrift",
+   "zeilen": [
+    "An das Amt für Laub, Vögel und Herabfallendes",
+    "Betrifft: vier Eier in zehn Metern Höhe",
+    "Ich bitte um Sperrung, bis alle von selbst unten sind.",
+    "Goran Perko, Schwimmmeister"
+   ]
+  },
+  {
+   "id": "f_dorle19",
+   "titel": "Die Schwalbe springt nicht",
+   "text": "Frau Wieland traut sich seit Mai nicht mehr. Sie hat es niemandem gesagt. Der gesperrte Turm war ihr sehr recht.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_umschlag19",
+   "titel": "Der Umschlag hinter der Tafel",
+   "text": "Hinter der alten Preistafel steckte die untere Hälfte eines Briefs an Theodor Lindemann. In dem Umschlag liegt auch noch etwas Kleines, das klappert.",
+   "art": "ding"
+  },
+  {
+   "id": "f_unten19",
+   "titel": "Die untere Hälfte",
+   "text": "Dreiunddreißig Jahre lang kannte Herr Lindemann nur den Vorwurf. Der Dank stand darunter. Zwei Zehner lagen bei.",
+   "art": "schrift",
+   "zeilen": [
+    "Zu Hause hat sie dann zwei Stunden lang erzählt.",
+    "Um drei ein Eis durch den Zaun, um vier noch eins.",
+    "Den Zehner sieht man von nirgends so gut, sagt sie.",
+    "Es war ihr schönster Tag in den ganzen Ferien.",
+    "Haben Sie vielen Dank. Hanne Brenner"
+   ]
+  },
+  {
+   "id": "f_sonja19",
+   "titel": "Das Kind am Zaun",
+   "text": "Das Mädchen mit dem gelben Handtuch war Sonja Brenner. Sie ist heute einundvierzig, wohnt in deinem Haus, und ihr Sohn steht gerade auf dem Dreimeterbrett. Um acht hat sie Dienstschluss.",
+   "art": "gedanke"
+  },
+  {
+   "id": "f_offen19",
+   "titel": "Der Brief war schon offen",
+   "text": "Fräulein Rademacher sortierte damals die Post und brachte ihm den Brief. Er war schon aufgemacht. „So etwas geht ja leicht auf“, sagte sie. Unten war er sehr gerade.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_abend19",
+   "titel": "Am selben Abend",
+   "text": "Herr Lindemann las den halben Brief dreimal. Dann gab er Fräulein Rademacher den Schlüssel, weil er fand, dass er an keine Kasse gehört. Sie wurde ganz weiß.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_keller19",
+   "titel": "Eine Dose jeden Herbst",
+   "text": "Frau Rademacher hat im Pumpenkeller ein eigenes Regal. Das Schloss an der Tür hat jeden Tag eine neue Zahl: erst das Wasser, dann die Luft.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_grad19",
+   "titel": "Luft und Wasser",
+   "text": "Auf der Tafel unter der großen Stoppuhr stehen die Werte von heute. Luft: dreiunddreißig Grad. Wasser: sechsundzwanzig.",
+   "art": "ding",
+   "amRand": true
+  },
+  {
+   "id": "f_dosen19",
+   "titel": "Dreiunddreißig Dosen",
+   "text": "Frau Rademacher hat jede Kinderkarte aufgehoben, die Herr Lindemann zu viel bezahlt hat, Sommer für Sommer. Auf den Zetteln steht: „Von Herrn L. Für das Kind.“ Sie wusste es also immer.",
+   "art": "ding"
+  },
+  {
+   "id": "f_streifen19",
+   "titel": "Der Streifen unter dem Wechselgeld",
+   "text": "Aus Buch siebenundsechzig, am linken Rand gelocht. Ilse Rademacher wollte, dass Herr Lindemann kein Kind mehr wegschickt. Darum ließ sie den Dank weg. Am selben Abend gab er ihr die Kasse.",
+   "art": "schrift",
+   "bleibt": true,
+   "zeilen": [
+    "Von wem: Ilse Rademacher"
+   ]
+  },
+  {
+   "id": "f_truhe19",
+   "titel": "Ein Buch von „S. Brenner“",
+   "text": "In der Truhe mit den Fundsachen liegt seit zwölf Sommern ein Buch. Es lag unter der großen Kastanie, neben einem Kinderwagen. Vorn steht „S. Brenner“.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_halbe19",
+   "titel": "Eine halbe Karte aus Hamburg",
+   "text": "Sie steckte als Lesezeichen in einem Roman von Sonja Brenner, verloren vor zwölf Sommern neben einem Kinderwagen. Unten ist sie glatt abgeschnitten.",
+   "art": "schrift",
+   "bleibt": true,
+   "zeilen": [
+    "Vorn: ein Hafen, bis zur Wasserlinie",
+    "Hinten: Ich komme wieder nicht.",
+    "Stempel: Barkasse „Frieda“"
+   ]
+  },
+  {
+   "id": "f_vater19",
+   "titel": "Arne Harms",
+   "text": "Arne Harms ist Milos Vater. Vor zwölf Jahren hat er geschrieben, dass er wieder nicht kommt. Darunter stand noch etwas. Diese Hälfte fehlt.",
+   "art": "gedanke",
+   "bleibt": true
+  }
+ ],
+ "stellen": [
+  {
+   "id": "kassenbuch19",
+   "ort": "kassentheke_2",
+   "titel": "Das Kassenbuch und fünf Zettel",
+   "text": [
+    "Fünf Zettel, fünf Handschriften. Einer ist auf der Rückseite einer Brötchentüte geschrieben, das hilft aber nicht. Hier haben alle dieselbe Bäckerei."
+   ],
+   "wenn": [
+    "f_buch19"
+   ],
+   "handgriffe": [
+    {
+     "id": "zettel19",
+     "text": "Die Entschuldigungen verteilen",
+     "zeilen": [],
+     "raetsel": "r_kasse19"
+    }
+   ]
+  },
+  {
+   "id": "preistafel19",
+   "ort": "preistafel_neu",
+   "titel": "Die Preistafel",
+   "text": [
+    "„Erwachsene vier Euro. Kinder zwei. Hunde nur am letzten Tag des Sommers, dann aber alle.“"
+   ],
+   "handgriffe": [
+    {
+     "id": "dahinter19",
+     "text": "Dahintersehen",
+     "zeilen": [
+      "Eine Wand, und zwar eine sehr saubere. Auf der Rückseite der Tafel klebt ein Schild: „Aufgehängt zur Eröffnung der neuen Kasse.“",
+      "Du rechnest nach. Neu heißt hier: ein Jahr jünger als der Brief. Wenn es eine neue Kasse gibt, dann gab es auch eine alte."
+     ],
+     "gibt": [
+      "m_neu19"
+     ],
+     "wenn": [
+      "f_zettel19"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "schaukasten19",
+   "ort": "schaukasten_bad",
+   "titel": "Fünfundsiebzig Sommer hinter Glas",
+   "text": [
+    "Badekappen mit Blumen, Badehosen aus Wolle, ein Bürgermeister mit Schwimmreifen. In der Hitze sind sechs Fotos von ihren Nadeln gerutscht. Sie liegen unten im Kasten."
+   ],
+   "handgriffe": [
+    {
+     "id": "fotos19",
+     "text": "Die sechs Fotos wieder aufhängen",
+     "zeilen": [],
+     "wenn": [
+      "m_neu19"
+     ],
+     "raetsel": "r_fotos19"
+    }
+   ]
+  },
+  {
+   "id": "turmschild19",
+   "ort": "turmkette",
+   "titel": "Das Schild am Turm",
+   "text": [
+    "„Gesperrt. Bitte nicht fragen.“ Darunter steht kleiner: „Auch nicht Herrn Perko.“ Die Kette davor hat ein Schloss, das jeden Abend geölt wird. Man sieht es am Glanz."
+   ],
+   "handgriffe": [
+    {
+     "id": "fuss19",
+     "text": "Am Fuß des Turms in die Hocke gehen",
+     "zeilen": [],
+     "raetsel": "r_fuss19"
+    }
+   ]
+  },
+  {
+   "id": "turmbank19",
+   "ort": "turmbank",
+   "titel": "Die Bank mit Blick nach oben",
+   "text": [
+    "In die Lehne sind Namen geritzt, immer zwei und zwei. Nur einer steht allein: „Schwalbe“. Unter dem Sitz klemmt etwas Blaues."
+   ],
+   "handgriffe": [
+    {
+     "id": "heft_nehmen19",
+     "text": "Das Blaue hervorziehen",
+     "zeilen": [
+      "Es ist ein Schulheft. Vorn steht kein Name, nur: „Beobachtungen“. Die Schrift ist gerade und alt."
+     ],
+     "gibt": [
+      "f_heft19"
+     ]
+    },
+    {
+     "id": "dazusetzen19",
+     "text": "Dich neben Frau Wieland setzen und Zeit haben",
+     "zeilen": [],
+     "wenn": [
+      "f_falken19",
+      "!ereignis:frei19"
+     ],
+     "raetsel": "r_dorle19"
+    }
+   ]
+  },
+  {
+   "id": "hecke19",
+   "ort": "am_heckenloch",
+   "titel": "Die Hecke am Planschbecken",
+   "text": [
+    "Sie ist höher als zwei Leute und so dick wie ein Zimmer. Eine Amsel fliegt hinein. Man hört, wie sie drinnen auf Holz landet."
+   ],
+   "wenn": [
+    "f_opa19",
+    "!ereignis:loch19"
+   ],
+   "handgriffe": [
+    {
+     "id": "zweige19",
+     "text": "Die Zweige auseinanderschieben",
+     "zeilen": [
+      "Du suchst nach einer Stelle, an der ein Mann von achtzig bequem hindurchkommt. Zwei Zweige gehen auf wie ein Vorhang. Die Angeln sind aus Blumendraht, und jemand hat sie geölt."
+     ],
+     "gibt": [
+      "m_loch19"
+     ],
+     "braucht": "f_fenster19",
+     "fehlt": "Blätter, Zweige und eine Wespe. Wo soll hier jemand hineingehen? Vielleicht findest du die Tür leichter, wenn du weißt, was dahinter steht und wer davor."
+    }
+   ]
+  },
+  {
+   "id": "fernrohr19",
+   "ort": "fernrohr_bad",
+   "titel": "Das Fernrohr",
+   "text": [
+    "Es ist aus Messing und älter als das Bad. Am Rand klebt ein Zettel mit fünf Pfeilen und fünf Namen: „Eins, Zwei, Drei, Vier, Mutter.“"
+   ],
+   "wenn": [
+    "thema:theo_vierte_t19"
+   ],
+   "handgriffe": [
+    {
+     "id": "rohr19",
+     "text": "Hindurchsehen",
+     "zeilen": [],
+     "raetsel": "r_rohr19"
+    }
+   ]
+  },
+  {
+   "id": "hochstuhl19",
+   "ort": "hochstuhl",
+   "titel": "Der Hochstuhl",
+   "text": [
+    "Herr Perko sieht dein Gesicht und steigt herunter. Unten ist er genauso groß."
+   ],
+   "wenn": [
+    "f_falken19",
+    "!ereignis:frei19"
+   ],
+   "handgriffe": [
+    {
+     "id": "perko19",
+     "text": "Ihm sagen, dass du am Fernrohr warst",
+     "zeilen": [],
+     "raetsel": "r_goran19"
+    }
+   ]
+  },
+  {
+   "id": "preisalt19",
+   "ort": "preistafel_alt",
+   "titel": "Die alte Preistafel",
+   "text": [
+    "Fünf Holzleisten mit Preisen sind heruntergefallen. Links stehen noch die Namen. Die Tafel sitzt so fest an der Wand, als hielte sie etwas fest."
+   ],
+   "wenn": [
+    "ereignis:loch19"
+   ],
+   "handgriffe": [
+    {
+     "id": "leisten19",
+     "text": "Die Leisten wieder einhängen",
+     "zeilen": [],
+     "raetsel": "r_tafel19"
+    }
+   ]
+  },
+  {
+   "id": "uhr19",
+   "ort": "stoppuhr_bad",
+   "titel": "Die große Stoppuhr",
+   "text": [
+    "Unter der Uhr hängt eine Tafel. „Luft: dreiunddreißig Grad. Wasser: sechsundzwanzig.“ Daneben steht mit Kreide: „Gefühlt: schön.“"
+   ],
+   "gibt": [
+    "f_grad19"
+   ],
+   "handgriffe": []
+  },
+  {
+   "id": "pumpentuer19",
+   "ort": "pumpen_tuer",
+   "titel": "Die Stahltür",
+   "text": [
+    "Dahinter brummt es in einem einzigen, zufriedenen Ton. Das Schloss hat vier Räder."
+   ],
+   "wenn": [
+    "f_keller19"
+   ],
+   "handgriffe": [
+    {
+     "id": "zahl19",
+     "text": "Die Zahl von heute einstellen",
+     "zeilen": [],
+     "raetsel": "r_zahl19"
+    }
+   ]
+  },
+  {
+   "id": "dosen19",
+   "ort": "dosenregal",
+   "titel": "Das Regal mit den Dosen",
+   "text": [
+    "Kekse, Kakao, Tee, Hustenbonbons. Dreiunddreißig Dosen, sauber in drei Reihen. Auf jeder klebt ein Schild mit einem Sommer."
+   ],
+   "wenn": [
+    "raetsel:r_zahl19"
+   ],
+   "handgriffe": [
+    {
+     "id": "dose19",
+     "text": "Eine Dose aufmachen",
+     "zeilen": [
+      "Sie ist voller Münzen, und zwar noch in Pfennig. Die nächste auch. Weiter hinten werden Cent daraus. In jeder liegt derselbe Zettel, in Frau Rademachers Schrift: „Von Herrn L. Für das Kind.“",
+      "Du machst elf Dosen auf. Es fehlt kein Tag."
+     ],
+     "gibt": [
+      "f_dosen19"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pumpen19",
+   "ort": "pumpe_2",
+   "titel": "Die drei Pumpen",
+   "text": [
+    "Drei Schalter, drei Schilder. Auf dem ersten steht „Nicht“. Auf dem zweiten steht „Nie“. Auf dem dritten steht „Na gut, eine Viertelstunde“."
+   ],
+   "wenn": [
+    "ereignis:bereit19"
+   ],
+   "handgriffe": [
+    {
+     "id": "aus_pumpen19",
+     "text": "Alle drei ausschalten",
+     "zeilen": [
+      "Das Brummen hört auf. Erst jetzt merkst du, dass du die ganze Zeit mitgesummt hast. Du summst noch zwei Takte allein weiter."
+     ],
+     "gibt": [
+      "m_pumpen19"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "trockner19",
+   "ort": "haartrockner",
+   "titel": "Der Haartrockner",
+   "text": [
+    "Darunter sitzen die Schwestern Bock, Hand in Hand, und sehen aus wie zwei Pusteblumen im Sturm."
+   ],
+   "wenn": [
+    "ereignis:bereit19"
+   ],
+   "handgriffe": [
+    {
+     "id": "aus_trockner19",
+     "text": "Nach oben zeigen und den Finger an die Lippen legen",
+     "zeilen": [
+      "„Wir waren sowieso“, sagt die eine. „Gerade fertig“, sagt die andere. Der Trockner braucht eine halbe Minute, bis er es selbst glaubt."
+     ],
+     "gibt": [
+      "m_trockner19"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fritteuse19",
+   "ort": "fritteuse",
+   "titel": "Die Fritteuse",
+   "text": [
+    "Sie zischt wie ein kleines Gewitter. Davor steht eine Schlange von neunundzwanzig Leuten."
+   ],
+   "wenn": [
+    "ereignis:bereit19"
+   ],
+   "handgriffe": [
+    {
+     "id": "aus_fritteuse19",
+     "text": "Bibi darum bitten, mit beiden Händen",
+     "zeilen": [
+      "Sie hebt die Körbe heraus und dreht den Knopf auf null. „Dreihundert Leute und keine Pommes“, flüstert sie. „So etwas mache ich nur für Geflügel.“"
+     ],
+     "gibt": [
+      "m_fritteuse19"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mikro19",
+   "ort": "meisterpult",
+   "titel": "Das Mikrofon",
+   "text": [
+    "Es brummt, sobald man es ansieht. Marlies hat ihren Eimer danebengestellt und die Füße darin gelassen."
+   ],
+   "wenn": [
+    "ereignis:bereit19"
+   ],
+   "handgriffe": [
+    {
+     "id": "aus_mikro19",
+     "text": "Marlies das Mikrofon überlassen",
+     "zeilen": [
+      "„Ich habe dreißig Jahre lang gesprochen, damit die Leute still sind“, sagt sie. „Heute mache ich es einmal andersherum.“ Sie beugt sich vor, holt Luft und sagt nichts. Dann dreht sie es ab."
+     ],
+     "gibt": [
+      "m_mikro19"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "block19",
+   "ort": "klappstuhl_1",
+   "titel": "Reden ohne Ton",
+   "text": [
+    "Rui stellt sich vor dich hin und schüttelt die Hände aus wie ein Pianist."
+   ],
+   "wenn": [
+    "ereignis:bereit19",
+    "!ereignis:sprung19"
+   ],
+   "handgriffe": [
+    {
+     "id": "zeichen19",
+     "text": "Dir die Zeichen zeigen lassen",
+     "zeilen": [],
+     "raetsel": "r_zeichen19"
+    }
+   ]
+  },
+  {
+   "id": "rand19",
+   "ort": "am_sprungbecken",
+   "titel": "Der Rand vom Sprungbecken",
+   "text": [
+    "Die Steine sind warm. Neben dir sitzt Herr Pagel und hat die Augen zu, weil er es nicht aushält. Er schielt."
+   ],
+   "wenn": [
+    "ereignis:ansage19",
+    "!ereignis:sprung19"
+   ],
+   "handgriffe": [
+    {
+     "id": "nichts19",
+     "text": "Dich hinsetzen und nichts tun",
+     "zeilen": [],
+     "raetsel": "r_stille19"
+    }
+   ]
+  },
+  {
+   "id": "truhe19",
+   "ort": "fundkiste",
+   "titel": "Die Truhe mit den Fundsachen",
+   "text": [
+    "Auf dem Deckel steht: „Alles kommt wieder. Manches braucht länger.“"
+   ],
+   "wenn": [
+    "f_truhe19"
+   ],
+   "handgriffe": [
+    {
+     "id": "suchen19",
+     "text": "Nach einem Handtuch und einem Buch suchen",
+     "zeilen": [],
+     "raetsel": "r_fund19"
+    }
+   ]
+  }
+ ],
+ "gespraeche": [
+  {
+   "person": "ilse",
+   "gruss": [
+    "Hinter einer Glasscheibe sitzt eine Frau mit einer Lesebrille an einer Kette. Vor ihr liegt ein Buch. Sie sieht es an, als hätte es geschnarcht.",
+    {
+     "wer": "ilse",
+     "text": "Einmal Detektei? Sie brauchen keine Karte. Sie sind dienstlich hier."
+    }
+   ],
+   "themen": [
+    {
+     "id": "ilse_stimmt19",
+     "frage": "Was ist so schlimm daran, dass die Kasse stimmt?",
+     "zeilen": [
+      {
+       "wer": "ilse",
+       "text": "Abends zähle ich die Karten. Dann zähle ich das Geld. Es ist immer zu viel Geld da. Genau eine Kinderkarte. Jeden Tag, jeden Sommer, seit ich hier sitze."
+      },
+      {
+       "wer": "ich",
+       "text": "Und das hat Sie nie gestört?"
+      },
+      {
+       "wer": "ilse",
+       "text": "Doch. Dreiunddreißig Sommer lang. Und seit Mittwoch stört mich, dass es weg ist."
+      },
+      "Sie rückt ihren Stempel gerade. Er war schon gerade."
+     ],
+     "gibt": [
+      "f_stimmt19"
+     ]
+    },
+    {
+     "id": "ilse_buch19",
+     "frage": "Hat die Kasse wirklich nie gestimmt?",
+     "zeilen": [
+      {
+       "wer": "ilse",
+       "text": "Einmal. Voriges Jahr im August, an einem Mittwoch. Hier steht es. Ich trage auch ein, was nicht stimmt. Gerade das."
+      },
+      "Sie schiebt dir das Buch durch den Schlitz, und dann noch fünf Zettel.",
+      {
+       "wer": "ilse",
+       "text": "Das sind die Entschuldigungen aus derselben Woche. Vor acht kommen immer dieselben fünf. Wer einmal nicht kann, schreibt mir. Unterschrieben hat keiner. Die denken, ich kenne die Schrift."
+      },
+      {
+       "wer": "ich",
+       "text": "Und? Kennen Sie sie?"
+      },
+      {
+       "wer": "ilse",
+       "text": "Natürlich. Aber ich hätte gern, dass Sie von allein darauf kommen. Dann habe ich nichts gesagt."
+      }
+     ],
+     "gibt": [
+      "f_buch19"
+     ],
+     "wenn": [
+      "f_stimmt19"
+     ]
+    },
+    {
+     "id": "ilse_lindemann19",
+     "frage": "Herr Lindemann bezahlt jeden Tag eine Kinderkarte zu viel.",
+     "zeilen": [
+      {
+       "wer": "ilse",
+       "text": "Das habe ich nicht gesagt."
+      },
+      {
+       "wer": "ich",
+       "text": "Nein. Das stand auf den Zetteln."
+      },
+      "Sie atmet aus. Die Scheibe beschlägt ein bisschen.",
+      {
+       "wer": "ilse",
+       "text": "Er kommt jeden Morgen um sieben, immer als Erster. Er legt das Geld hin und sagt: „Stimmt so.“ Dann ist er durch das Drehkreuz, bevor ich etwas sagen kann. Er ist achtzig. Aber am Drehkreuz ist er schnell."
+      },
+      {
+       "wer": "ich",
+       "text": "Und seit Mittwoch?"
+      },
+      {
+       "wer": "ilse",
+       "text": "Seit Mittwoch nicht. Ich war bei ihm. Die Nachbarin sagt, es geht ihm glänzend. Er geht um halb fünf aus dem Haus, mit der Thermoskanne, und pfeift. Abends kommt er wieder und riecht nach Sonnencreme. Nur durch meine Tür geht er nicht!"
+      }
+     ],
+     "gibt": [
+      "f_lindemann19"
+     ],
+     "wenn": [
+      "f_einer19"
+     ]
+    },
+    {
+     "id": "ilse_frueher19",
+     "frage": "Kennen Sie ihn schon lange?",
+     "zeilen": [
+      {
+       "wer": "ilse",
+       "text": "Vor mir hat er hier gesessen. Neunzehn Sommer. Dann hat er mir eines Abends den Schlüssel hingelegt. „Machen Sie das, Fräulein Rademacher“, hat er gesagt. „Sie schicken keinen weg.“"
+      },
+      {
+       "wer": "ich",
+       "text": "Warum hat er aufgehört?"
+      },
+      {
+       "wer": "ilse",
+       "text": "Er war müde."
+      },
+      "Sie sagt es sehr schnell. Danach stempelt sie dreimal, und es war gar keiner da."
+     ],
+     "gibt": [
+      "f_schluessel19"
+     ],
+     "wenn": [
+      "f_lindemann19"
+     ]
+    },
+    {
+     "id": "ilse_schwimmen19",
+     "frage": "Gehen Sie nach Feierabend auch einmal ins Wasser?",
+     "zeilen": [
+      {
+       "wer": "ilse",
+       "text": "Ich? Nein. Ich sitze ja mit dem Rücken dazu. Man gewöhnt sich daran. Es soll sehr schön sein."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "ilse",
+     "text": "Das müssten Sie passend haben."
+    },
+    {
+     "wer": "ilse",
+     "text": "Dazu steht nichts im Buch. Und was nicht im Buch steht, das habe ich nicht gehört."
+    }
+   ],
+   "wenn": [
+    "!verhoer:v_ilse19"
+   ]
+  },
+  {
+   "person": "walter",
+   "gruss": [
+    "Walter hält die Posttasche mit beiden Händen vor sich. Ein kleines Mädchen fragt ihn, ob er der Kapitän ist. Er überlegt ein bisschen zu lange.",
+    {
+     "wer": "walter",
+     "text": "Ich bin nicht im Dienst. Nur die Mütze ist im Dienst."
+    }
+   ],
+   "themen": [
+    {
+     "id": "walter_zettel_w19",
+     "frage": "Was hast du in der Tasche?",
+     "zeilen": [
+      {
+       "wer": "walter",
+       "text": "Ein halbes Blatt aus Buch siebenundsechzig. Also, eben nicht. Ich hab nur die Zeile. Die Hälfte selbst soll hier sein, hinter der Preistafel. Ich war im Mai da und im Juni zweimal. Hinter der Preistafel ist eine Wand."
+      },
+      {
+       "wer": "ich",
+       "text": "Und der Empfänger?"
+      },
+      {
+       "wer": "walter",
+       "text": "Theodor Lindemann. Der ist nie zu Hause. Die Nachbarin sagt, er ist im Freibad. Und im Freibad sagt man mir, er ist nicht da. Ich glaube, der Mann ist unterwegs zwischen zwei Sätzen."
+      }
+     ],
+     "gibt": [
+      "f_zettel19"
+     ]
+    },
+    {
+     "id": "walter_schwimmen_w19",
+     "frage": "Gehst du nachher ins Wasser?",
+     "zeilen": [
+      {
+       "wer": "walter",
+       "text": "Ich sehe es mir erst mal an. Ich hab ja die Tasche."
+      },
+      {
+       "wer": "ich",
+       "text": "Die kannst du ablegen."
+      },
+      {
+       "wer": "walter",
+       "text": "Vierzig Jahre hab ich die nicht abgelegt. Das geht nicht so auf einmal."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "walter",
+     "text": "Schreib das auf und steck es ein. Ich bring es dann hin."
+    },
+    {
+     "wer": "walter",
+     "text": "Meine Knie waren seit neunzehnhundertachtzig nicht an der Luft. Sie sagen dazu gar nichts."
+    }
+   ],
+   "wenn": [
+    "!ereignis:loch19"
+   ]
+  },
+  {
+   "person": "goran",
+   "gruss": [
+    "Auf dem Hochstuhl sitzt ein großer Mann mit einer Trillerpfeife. Er beugt sich weit zu dir herunter. Dann flüstert er.",
+    {
+     "wer": "goran",
+     "text": "Nicht vom Rand springen, bitte."
+    },
+    {
+     "wer": "ich",
+     "text": "Ich stehe doch nur hier."
+    },
+    {
+     "wer": "goran",
+     "text": "Das war nicht für Sie. Das war für den Herrn da hinten."
+    },
+    "Der Herr da hinten hat nichts gehört und springt."
+   ],
+   "themen": [
+    {
+     "id": "goran_leise_g19",
+     "frage": "Warum flüstern Sie?",
+     "zeilen": [
+      {
+       "wer": "goran",
+       "text": "Ich bin heiser."
+      },
+      {
+       "wer": "ich",
+       "text": "Sie klingen nicht heiser."
+      },
+      {
+       "wer": "goran",
+       "text": "Das kommt noch."
+      }
+     ]
+    },
+    {
+     "id": "goran_zehner_g19",
+     "frage": "Warum ist der Zehner gesperrt?",
+     "zeilen": [
+      {
+       "wer": "goran",
+       "text": "Bitte nicht fragen."
+      },
+      {
+       "wer": "ich",
+       "text": "Das steht schon auf dem Schild."
+      },
+      {
+       "wer": "goran",
+       "text": "Das Schild ist von mir. Ich sage Ihnen nur so viel: Am Turm liegt es nicht. Der Turm ist in Ordnung, jede Schraube."
+      },
+      "Er sieht ganz kurz nach oben und dann sehr lange aufs Wasser.",
+      {
+       "wer": "goran",
+       "text": "Wenn ich es einem sage, stehen in zehn Minuten dreihundert Leute da und zeigen mit dem Finger. Fragen Sie mich am Montag. Montag wäre wunderbar."
+      }
+     ],
+     "gibt": [
+      "f_gesperrt19"
+     ]
+    },
+    {
+     "id": "goran_zwei_g19",
+     "frage": "Um zwei kommt doch der Schlosser.",
+     "zeilen": [
+      {
+       "wer": "goran",
+       "text": "Weil ich meinen Schlüssel nicht finde. Das ist die Wahrheit. Ich suche ihn ja nicht."
+      }
+     ],
+     "wenn": [
+      "f_programm19"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "goran",
+     "text": "Später. Bitte. Und ziehen Sie die Schuhe leiser aus."
+    },
+    {
+     "wer": "goran",
+     "text": "Ich habe heute schon vierhundert Kinder angeflüstert. Eins hat zugehört."
+    }
+   ],
+   "wenn": [
+    "!f_falken19"
+   ]
+  },
+  {
+   "person": "dorle",
+   "gruss": [
+    "Auf der Bank sitzt eine Frau im Bademantel. Auf den Rücken ist ein Vogel gestickt. Alle anderen sehen hier nach oben. Sie sieht auf ihre Zehen.",
+    {
+     "wer": "dorle",
+     "text": "Setzen Sie sich. Man hat hier einen wunderbaren Blick. Ich kenne ihn schon."
+    }
+   ],
+   "themen": [
+    {
+     "id": "dorle_schwalbe19",
+     "frage": "Sie sind die Schwalbe?",
+     "zeilen": [
+      {
+       "wer": "dorle",
+       "text": "Sagt man. Mit fünfzehn bin ich das erste Mal da oben runter. Seitdem alle fünf Jahre, zu jedem Jubiläum. Und zweimal, weil einer gesagt hat, ich trau mich nicht."
+      },
+      {
+       "wer": "ich",
+       "text": "Und heute um drei?"
+      },
+      {
+       "wer": "dorle",
+       "text": "Heute ist ja gesperrt. So ein Pech."
+      },
+      "Sie sagt es wie andere Leute „Schönes Wetter“."
+     ],
+     "gibt": [
+      "f_schwalbe19"
+     ]
+    },
+    {
+     "id": "dorle_oben_d19",
+     "frage": "Wissen Sie, was da oben los ist?",
+     "zeilen": [
+      {
+       "wer": "dorle",
+       "text": "Woher denn? Ich war seit Mai nicht mehr oben. Da war die Jugendgruppe dabei. Ich hatte etwas vergessen und bin wieder hinunter."
+      },
+      {
+       "wer": "ich",
+       "text": "Was hatten Sie denn vergessen?"
+      },
+      {
+       "wer": "dorle",
+       "text": "Das ist mir nicht mehr eingefallen."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "dorle",
+     "text": "Fragen Sie den Goran. Der weiß alles und sagt nichts. Bei mir ist es umgekehrt."
+    },
+    {
+     "wer": "dorle",
+     "text": "Wissen Sie, was das Schönste am Springen ist? Dass man hinterher nass ist."
+    }
+   ],
+   "wenn": [
+    "!raetsel:r_dorle19"
+   ]
+  },
+  {
+   "person": "emil",
+   "gruss": [
+    "Am Zaun steht ein Junge mit einem Froschhandtuch um den Hals. Seine Nase steckt zwischen zwei Drähten.",
+    {
+     "wer": "emil",
+     "text": "Von hier sieht man den Zehner am besten. Drinnen ist immer einer davor."
+    }
+   ],
+   "themen": [
+    {
+     "id": "emil_rein_e19",
+     "frage": "Warum gehst du nicht hinein?",
+     "zeilen": [
+      {
+       "wer": "emil",
+       "text": "Vierzig Cent. Ich warte auf vier Uhr. Da gibt es die Abendkarte, die kostet weniger."
+      },
+      {
+       "wer": "ich",
+       "text": "Ich könnte dir die vierzig Cent geben."
+      },
+      {
+       "wer": "emil",
+       "text": "Von Fremden nehm ich nichts. Hat Mama gesagt."
+      },
+      {
+       "wer": "ich",
+       "text": "Da hat sie recht."
+      },
+      {
+       "wer": "emil",
+       "text": "Macht nichts. Ich hab eine Banane."
+      }
+     ],
+     "gibt": [
+      "f_vierzig19"
+     ]
+    },
+    {
+     "id": "emil_opa19",
+     "frage": "Was sieht man denn noch von hier?",
+     "zeilen": [
+      {
+       "wer": "emil",
+       "text": "Alles! Und von unserem Balkon noch mehr. Da drüben, dritter Stock. Morgens kommt immer ein Opa, der geht in die Hecke."
+      },
+      {
+       "wer": "ich",
+       "text": "Hinter die Hecke?"
+      },
+      {
+       "wer": "emil",
+       "text": "In die Hecke. Da beim Wasserpilz. Rein, und dann kommt er nicht wieder raus. Ich hab bis hundert gezählt. Weiter kann ich nicht."
+      }
+     ],
+     "gibt": [
+      "f_opa19"
+     ]
+    },
+    {
+     "id": "emil_oben_e19",
+     "frage": "Und was siehst du auf dem Zehner?",
+     "zeilen": [
+      {
+       "wer": "emil",
+       "text": "Da wohnt einer. Der traut sich nicht runter. Kann ich verstehen."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "emil",
+     "text": "Frag mich mal was mit Fröschen."
+    },
+    {
+     "wer": "emil",
+     "text": "Weiß ich nicht. Ich bin erst sieben."
+    }
+   ],
+   "wenn": [
+    "!ereignis:loch19"
+   ]
+  },
+  {
+   "person": "bibi",
+   "gruss": [
+    "Hinter der Theke steht eine Frau mit einem gelben Kopftuch. Neben ihr steht ein Verstärker, so groß wie ein Kühlschrank. Er ist aus, und sie sieht ihn an wie einen kranken Freund.",
+    {
+     "wer": "bibi",
+     "text": "Pommes gibt es in sieben Größen. Musik gibt es in keiner."
+    }
+   ],
+   "themen": [
+    {
+     "id": "bibi_musik19",
+     "frage": "Warum ist es hier so still?",
+     "zeilen": [
+      {
+       "wer": "bibi",
+       "text": "Weil der Goran mich gebeten hat. Mit beiden Händen! Acht Jahre lang hat er mitgepfiffen, und am Mittwoch bittet er mich um Ruhe. Ich hab gefragt, warum. Da hat er sich die Pfeife in den Mund gesteckt und nicht gepfiffen."
+      }
+     ]
+    },
+    {
+     "id": "bibi_kaffee19",
+     "frage": "Ist Ihnen sonst noch etwas aufgefallen?",
+     "zeilen": [
+      {
+       "wer": "bibi",
+       "text": "Hier kocht einer Kaffee, bevor ich komme. Seit sieben Wochen! Die Maschine ist noch warm, die Tasse ist gespült, und das Geld liegt daneben. Immer zu viel. Und das hier liegt obendrauf."
+      },
+      "Sie gibt dir einen Kassenzettel. Auf der Rückseite stehen zwei Wörter in einer geraden, alten Schrift: „Stimmt so.“",
+      {
+       "wer": "bibi",
+       "text": "Ein Einbrecher, der abwäscht! Wenn der mir noch die Fritteuse macht, heirate ich ihn."
+      }
+     ],
+     "gibt": [
+      "f_kaffee19"
+     ]
+    },
+    {
+     "id": "bibi_groessen19",
+     "frage": "Sieben Größen?",
+     "zeilen": [
+      {
+       "wer": "bibi",
+       "text": "Winzig, klein, normal, vernünftig, Samstag, Liebeskummer und unvernünftig."
+      },
+      {
+       "wer": "ich",
+       "text": "Wer nimmt unvernünftig?"
+      },
+      {
+       "wer": "bibi",
+       "text": "Der Schwimmverein. Und einmal eine Frau, die hat dabei gelacht und nichts erklärt."
+      }
+     ]
+    },
+    {
+     "id": "bibi_bruder19",
+     "frage": "Wer ist der Mann mit der Stoppuhr?",
+     "zeilen": [
+      {
+       "wer": "bibi",
+       "text": "Mein Bruder. Rui hört nichts und sieht alles. Fragen Sie ihn ruhig was. Das macht nur nie einer. Die Leute rufen ihm lieber was ins Ohr."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "bibi",
+     "text": "Keine Ahnung. Aber mit Mayo geht es."
+    },
+    {
+     "wer": "bibi",
+     "text": "Hören Sie das? Ich auch nicht. Schrecklich."
+    }
+   ],
+   "wenn": [
+    "!ereignis:bereit19"
+   ]
+  },
+  {
+   "person": "rui",
+   "gruss": [
+    "Auf einem Klappstuhl sitzt ein Mann mit einer Stoppuhr um den Hals. Er zeigt auf sein Ohr und schüttelt den Kopf. Dann hält er dir einen Block hin. „Ich lese Lippen“, steht da. „Aber nur ordentliche.“"
+   ],
+   "themen": [
+    {
+     "id": "rui_wer_r19",
+     "frage": "Sind Sie oft hier?",
+     "zeilen": [
+      "Er schreibt schnell und ohne hinzusehen. „Jeden Tag. Ich stoppe für den Schwimmverein. Die anderen warten auf den Pfiff. Ich sehe, wann die Zehen losgehen. Ich bin immer der Erste.“"
+     ]
+    },
+    {
+     "id": "rui_turm_r19",
+     "frage": "Wissen Sie, was auf dem Turm los ist?",
+     "zeilen": [
+      "Er nickt sofort. Er zeigt nach oben. Dann hält er Daumen und Zeigefinger vor den Mund und macht sie auf und zu, auf und zu. Zum Schluss zeigt er vier Finger. Drei davon klappt er wieder ein.",
+      {
+       "wer": "ich",
+       "text": "Was heißt das?"
+      },
+      "Er schreibt. „Seit sieben Wochen warte ich, dass mich das einer fragt.“ Dann muss er stoppen. Bahn drei ist losgeschwommen."
+     ],
+     "gibt": [
+      "f_vier19"
+     ],
+     "wenn": [
+      "!f_falken19"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    "Er hält dir den Block hin. „Bitte noch einmal. Mit Lippen.“"
+   ],
+   "wenn": [
+    "!ereignis:bereit19"
+   ]
+  },
+  {
+   "person": "stolze",
+   "gruss": [
+    "Am Rednerpult steht eine Frau in einem violetten Kostüm und übt ohne Ton. Ihre Absätze sind schon ein Stück im Rasen versunken. Mit jeder Seite wird sie ein bisschen kleiner.",
+    {
+     "wer": "stolze",
+     "text": "Vierzehn Seiten. Ich habe alles gestrichen, was Freude macht. Man will ja fertig werden."
+    }
+   ],
+   "themen": [
+    {
+     "id": "stolze_programm19",
+     "frage": "Was ist heute geplant?",
+     "zeilen": [
+      {
+       "wer": "stolze",
+       "text": "Halb drei Rede. Drei Uhr Sprung vom Zehner. Danach ist Freude vorgesehen, etwa vier Minuten."
+      },
+      {
+       "wer": "ich",
+       "text": "Der Zehner ist gesperrt."
+      },
+      {
+       "wer": "stolze",
+       "text": "Bis zwei. Um zwei kommt ein Schlosser und macht die Kette auf. Herr Perko findet seinen Schlüssel nicht. Und gesperrt ist in dieser Stadt nur, was ich unterschrieben habe."
+      },
+      {
+       "wer": "ich",
+       "text": "Und wer springt?"
+      },
+      "Sie blättert. Sie blättert noch einmal zurück.",
+      {
+       "wer": "stolze",
+       "text": "Das steht hier nicht."
+      }
+     ],
+     "gibt": [
+      "f_programm19"
+     ]
+    },
+    {
+     "id": "stolze_amt19",
+     "frage": "Wofür sind Sie eigentlich zuständig?",
+     "zeilen": [
+      {
+       "wer": "stolze",
+       "text": "Bäder, Parkplätze und Laub. Im Sommer Bäder, im Herbst Laub. Parkplätze immer."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "stolze",
+     "text": "Das müssten Sie schriftlich einreichen. Dann verliere ich es wenigstens ordentlich."
+    },
+    {
+     "wer": "stolze",
+     "text": "Können Sie mir kurz aus dem Rasen helfen? Danke. Jetzt der andere Schuh."
+    }
+   ],
+   "wenn": [
+    "!ereignis:frei19"
+   ]
+  },
+  {
+   "person": "marlies",
+   "gruss": [
+    "Marlies liegt unter einem gelben Sonnenschirm, mit Hut, Handtasche und Strümpfen. Am Fußende steht ein Eimer. Darin stehen ihre Füße, und zwar ebenfalls in Strümpfen.",
+    {
+     "wer": "marlies",
+     "text": "Ich bin nicht im Dienst. Ich beobachte nur. Der Herr in der roten Hose hat sein Handtuch schon dreimal umgelegt."
+    }
+   ],
+   "themen": [
+    {
+     "id": "marlies_hamburg_m19",
+     "frage": "Wie geht es Enzo?",
+     "zeilen": [
+      {
+       "wer": "marlies",
+       "text": "Er schreibt mir jetzt Karten. Er wohnt zwei Straßen weiter. Walter bringt sie, und Enzo geht nebenher und fragt, ob sie schon da sind."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_heft19"
+     ],
+     "zeilen": [
+      "Sie liest. Sie liest es noch einmal, mit Brille.",
+      {
+       "wer": "marlies",
+       "text": "Das klingt wie ein Internat. Ein sehr strenges."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "f_zettel19"
+     ],
+     "zeilen": [
+      {
+       "wer": "marlies",
+       "text": "Die Zeile ist von Fräulein Seidel. Sie macht das L wie eine Angelrute. Und rechts fehlt natürlich wieder der Rand."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "f_kaffee19"
+     ],
+     "zeilen": [
+      {
+       "wer": "marlies",
+       "text": "„Stimmt so.“ So etwas schreibt man nicht, so etwas sagt man. Wer es trotzdem aufschreibt, sagt es sehr oft."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "marlies",
+     "text": "Darüber denke ich nach, sobald meine Füße wieder normal groß sind."
+    },
+    {
+     "wer": "marlies",
+     "text": "Notiert. Legen Sie es neben den Eimer."
+    }
+   ],
+   "wenn": [
+    "!ereignis:bereit19"
+   ]
+  },
+  {
+   "person": "jette",
+   "gruss": [
+    "Jette steht tropfend am Beckenrand und bewegt die Lippen.",
+    {
+     "wer": "jette",
+     "text": "Dreitausendvierhundertzwölf. Dreitausendvierhundertdreizehn."
+    }
+   ],
+   "themen": [
+    {
+     "id": "jette_zaehlen19",
+     "frage": "Was zählst du?",
+     "zeilen": [
+      {
+       "wer": "jette",
+       "text": "Sekunden. Milo steht seit halb neun auf dem Dreier. Er sagt, er überlegt."
+      },
+      {
+       "wer": "ich",
+       "text": "Und du?"
+      },
+      {
+       "wer": "jette",
+       "text": "Ich bin schon neunmal gesprungen. Ich überleg hinterher."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "jette",
+     "text": "Jetzt hab ich mich verzählt. Macht nichts. Er steht ja noch."
+    }
+   ],
+   "wenn": [
+    "!ereignis:bereit19"
+   ]
+  },
+  {
+   "person": "milo",
+   "gruss": [
+    "Milo steht ganz hinten auf dem Dreimeterbrett. Er hat eine Badehose an und die alte Mütze auf. Mit beiden Händen hält er das Geländer fest, damit es nicht wegläuft.",
+    {
+     "wer": "milo",
+     "text": "Ich spring gleich! Ich guck nur noch!"
+    }
+   ],
+   "themen": [
+    {
+     "id": "milo_aussicht19",
+     "frage": "Was siehst du von da oben?",
+     "zeilen": [
+      {
+       "wer": "milo",
+       "text": "Jedenfalls nicht den Zehner. Da ist man zu nah dran. Mama sagt, den sieht man am besten vom Zaun. Ich hab gefragt, woher sie das weiß. Da hat sie nur gelacht. Und dann hatte sie Dienst."
+      }
+     ],
+     "gibt": [
+      "f_zaun19"
+     ]
+    },
+    {
+     "id": "milo_hoch19",
+     "frage": "Ist es sehr hoch?",
+     "zeilen": [
+      {
+       "wer": "milo",
+       "text": "Von unten sind es drei Meter. Von oben sind es viel mehr. Mit den Metern stimmt was nicht."
+      }
+     ]
+    },
+    {
+     "id": "milo_zwoelf19",
+     "frage": "Du hast am Telefon gesagt: Zwölf ist viel weniger. Weniger als was?",
+     "zeilen": [
+      {
+       "wer": "milo",
+       "text": "Als dreißig! Auf der Burg ist doch einer nach dreißig Jahren noch gekommen. Dann geht das mit zwölf ja auch."
+      },
+      {
+       "wer": "ich",
+       "text": "Wer soll denn kommen?"
+      },
+      "Milo sieht aufs Wasser.",
+      {
+       "wer": "milo",
+       "text": "Weiß ich nicht. Ich hab noch nie gefragt. Ich überleg noch, wie man das macht."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "milo",
+     "text": "Kann ich das später sagen? Ich muss mich hier konzentrieren."
+    },
+    {
+     "wer": "milo",
+     "text": "Gehen Sie ruhig weg. Dann guckt einer weniger."
+    }
+   ],
+   "wenn": [
+    "!ereignis:bereit19"
+   ]
+  },
+  {
+   "person": "theo",
+   "gruss": [
+    "Er dreht sich nicht um. Er hebt nur einen Finger.",
+    {
+     "wer": "theo",
+     "text": "Nicht reden. Gucken."
+    }
+   ],
+   "themen": [
+    {
+     "id": "theo_vierte_t19",
+     "frage": "Wer ist der Vierte?",
+     "zeilen": [
+      {
+       "wer": "theo",
+       "text": "Das Fernrohr steht hier. Aber bitte nicht wackeln. Ich habe zwei Tage gebraucht, bis er still hielt."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "theo",
+     "text": "Pst."
+    },
+    {
+     "wer": "theo",
+     "text": "Gleich. Er hat gerade mit dem linken Fuß angefangen."
+    }
+   ],
+   "wenn": [
+    "ereignis:loch19",
+    "!raetsel:r_rohr19"
+   ]
+  },
+  {
+   "person": "theo",
+   "gruss": [
+    "Er rückt ein Stück zur Seite. Auf dem Hocker ist jetzt Platz für anderthalb Leute.",
+    {
+     "wer": "theo",
+     "text": "So. Jetzt wissen Sie es. Reden dürfen Sie. Nur nicht so hoch."
+    }
+   ],
+   "themen": [
+    {
+     "id": "theo_warum_t19",
+     "frage": "Warum sitzen Sie gerade hier?",
+     "zeilen": [
+      {
+       "wer": "theo",
+       "text": "Neunzehn Sommer war das mein Fenster. Man sieht von nirgends so gut auf den Turm. Im Mai habe ich die Eier entdeckt, von der Wiese aus. Da habe ich mir den Weg freigeschnitten und die Tür wieder eingehängt."
+      },
+      {
+       "wer": "theo",
+       "text": "Bis Dienstag bin ich trotzdem jeden Morgen einmal außen herum und durch die Kasse gegangen. Das gehört sich so. Aber seit Mittwoch springen sie. Da kann ich nicht weg."
+      }
+     ]
+    },
+    {
+     "id": "theo_schlosser_t19",
+     "frage": "Um zwei kommt ein Schlosser und öffnet den Turm.",
+     "zeilen": [
+      "Zum ersten Mal sieht er dich richtig an.",
+      {
+       "wer": "theo",
+       "text": "Dann springt er vor Schreck. Aber doch nicht, weil er so weit ist! Einen Tag braucht er noch. Oder eine Stunde. Das weiß man bei keinem."
+      }
+     ]
+    },
+    {
+     "id": "theo_kind_t19",
+     "frage": "Seit Mittwoch stimmt die Kasse, Herr Lindemann.",
+     "zeilen": [
+      {
+       "wer": "theo",
+       "text": "Ach. Das hat sie gemerkt?"
+      },
+      "Er zieht einen Umschlag aus der Brusttasche. „Für vier Tage“, sagt er. „Viermal Kind. Das wollte ich heute Abend nachzahlen.“",
+      {
+       "wer": "ich",
+       "text": "Für welches Kind bezahlen Sie?"
+      },
+      {
+       "wer": "theo",
+       "text": "Für eine Kleine mit einem gelben Handtuch. Acht Jahre alt. Ihr haben zwanzig Pfennig gefehlt. Ich war sehr genau, wissen Sie. Ich habe gesagt: „Ohne Karte geht es nicht.“ Da hat sie sich an den Zaun gestellt und zugesehen."
+      },
+      {
+       "wer": "ich",
+       "text": "Wann war das?"
+      },
+      {
+       "wer": "theo",
+       "text": "Vor dreiunddreißig Jahren. Seitdem zahle ich für sie mit. Falls sie noch einmal kommt, soll es nicht wieder am Geld liegen."
+      },
+      "Er sieht wieder durch das Fernrohr. „Bei mir ist sie immer noch acht“, sagt er."
+     ],
+     "gibt": [
+      "f_kind19"
+     ]
+    },
+    {
+     "id": "theo_brief_t19",
+     "frage": "Woher wissen Sie, wie lange sie dort stand?",
+     "zeilen": [
+      "Er nimmt die Mütze ab. Im Futter steckt ein Blatt Papier, viermal gefaltet.",
+      {
+       "wer": "theo",
+       "text": "Die Mutter hat mir geschrieben. Ich trage ihn hier oben, damit ich nicht wieder so genau werde."
+      }
+     ],
+     "gibt": [
+      "f_oben19"
+     ],
+     "wenn": [
+      "f_kind19"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "theo",
+     "text": "Das weiß ich nicht. Ich gucke hier nur."
+    },
+    {
+     "wer": "theo",
+     "text": "Einen Augenblick. Er hebt den Flügel. Nein. Es juckt ihn nur."
+    }
+   ],
+   "wenn": [
+    "raetsel:r_rohr19",
+    "!ereignis:brief19"
+   ],
+   "id": "theo#2"
+  },
+  {
+   "person": "stolze",
+   "gruss": [
+    "Frau Doktor Stolze hat sich zwei Pappteller unter die Absätze gelegt. Sie sinkt jetzt langsamer.",
+    {
+     "wer": "stolze",
+     "text": "Noch einmal der erste Satz. „Wasser verbindet.“ Finden Sie das zu gefühlvoll?"
+    }
+   ],
+   "themen": [],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_antrag19"
+     ],
+     "zeilen": [
+      {
+       "wer": "stolze",
+       "text": "Laub, Vögel und Herabfallendes. Aber das bin ja ich."
+      },
+      "Sie klemmt sich die Rede unter den Arm und macht die Aktentasche auf. Drei Mappen stecken darin. „Bäder.“ „Parkplätze.“ Und: „Laub, ab Oktober.“ In der dritten liegt genau ein Umschlag. Er ist noch zu.",
+      {
+       "wer": "stolze",
+       "text": "Ich habe ihn abgelegt. Es stand ja Laub darauf."
+      },
+      {
+       "wer": "ich",
+       "text": "Da oben sitzt aber kein Laub."
+      },
+      {
+       "wer": "stolze",
+       "text": "Ist es klein?"
+      },
+      {
+       "wer": "ich",
+       "text": "Es hat noch Flaum auf dem Kopf."
+      },
+      "Sie sieht zum Turm hinauf. Es ist das erste Mal heute, dass sie irgendwohin sieht und dabei nicht auf die Uhr.",
+      {
+       "wer": "stolze",
+       "text": "Dann brauche ich ein Formular. Ohne Formular darf ich nicht einmal nett sein. Hier ist eins. Füllen Sie es aus, bitte schnell. Und klären Sie, wer da eigentlich springt!"
+      }
+     ],
+     "gibt": [
+      "m_mappe19"
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "stolze",
+     "text": "Bitte zeigen Sie mir das. Schwarz auf weiß glaube ich es eher."
+    }
+   ],
+   "wenn": [
+    "f_antrag19",
+    "!ereignis:frei19"
+   ],
+   "id": "stolze#2"
+  },
+  {
+   "person": "dorle",
+   "gruss": [
+    "Frau Wieland hat den Bademantel aufgemacht. Es sieht aus, als wäre es darunter wärmer geworden.",
+    {
+     "wer": "dorle",
+     "text": "Jetzt ist es gesagt. Komisch. Es ist gar nichts passiert."
+    }
+   ],
+   "themen": [
+    {
+     "id": "dorle_programm_d19",
+     "frage": "Im Programm steht nur „Sprung“. Nicht, wer springt.",
+     "zeilen": [
+      {
+       "wer": "dorle",
+       "text": "Das habe ich gleich gelesen. Und gehofft, dass es keiner merkt."
+      },
+      {
+       "wer": "ich",
+       "text": "Da oben steht einer an der Kante, der noch nie gesprungen ist."
+      },
+      "Sie hebt den Kopf. Sie sieht zum ersten Mal wieder hinauf, und sie sieht lange hin.",
+      {
+       "wer": "dorle",
+       "text": "Der Kleine? Na, dem glaube ich, dass es hoch ist."
+      }
+     ]
+    },
+    {
+     "id": "dorle_rat_d19",
+     "frage": "Was hilft, wenn man sich nicht traut?",
+     "zeilen": [
+      {
+       "wer": "dorle",
+       "text": "Gar nichts sagen. „Nun los!“, das rufen alle, und davon wurde noch keiner mutiger. Man guckt nur, als hätte man den ganzen Tag Zeit."
+      }
+     ],
+     "gibt": [
+      "m_rat19"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "dorle",
+     "text": "Dazu weiß ich nichts. Aber heute sage ich das wenigstens gleich."
+    }
+   ],
+   "wenn": [
+    "raetsel:r_dorle19",
+    "!ereignis:bereit19"
+   ],
+   "id": "dorle#2"
+  },
+  {
+   "person": "stolze",
+   "gruss": [
+    "Frau Doktor Stolze steht barfuß im Gras. Die Schuhe stehen neben ihr, tief im Rasen. Sie stehen dort ganz von allein.",
+    {
+     "wer": "stolze",
+     "text": "Das ist übrigens angenehm. Warum steht das nirgends?"
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "stolze",
+     "text": "Um halb drei halte ich eine Rede. Sie hat vierzehn Seiten. Ich bin nicht mehr ganz sicher, warum."
+    }
+   ],
+   "wenn": [
+    "ereignis:frei19",
+    "!ereignis:bereit19"
+   ],
+   "id": "stolze#3"
+  },
+  {
+   "person": "theo",
+   "gruss": [
+    "Er hält die beiden Zehner in der geschlossenen Hand, als könnten sie davonfliegen.",
+    {
+     "wer": "theo",
+     "text": "Waldmeister. Das zweite war Zitrone. Dass ich das noch weiß!"
+    }
+   ],
+   "themen": [
+    {
+     "id": "theo_offen19",
+     "frage": "Wie haben Sie den Brief damals bekommen?",
+     "zeilen": [
+      {
+       "wer": "theo",
+       "text": "Das Fräulein Rademacher hat ihn mir gebracht. Sie hat damals die Spinde aufgeschlossen und die Post sortiert. Er war schon offen. „So etwas geht ja leicht auf“, hat sie gesagt."
+      },
+      {
+       "wer": "ich",
+       "text": "Ist Ihnen unten nichts aufgefallen?"
+      },
+      {
+       "wer": "theo",
+       "text": "Dass es sehr gerade war. Das hat mir gefallen."
+      }
+     ],
+     "gibt": [
+      "f_offen19"
+     ]
+    },
+    {
+     "id": "theo_abend_t19",
+     "frage": "Und dann haben Sie die Kasse abgegeben.",
+     "zeilen": [
+      {
+       "wer": "theo",
+       "text": "Am selben Abend. Dreimal habe ich ihn gelesen, hier auf dem Hocker. Dann habe ich ihr den Schlüssel gegeben. Wer ein Kind wegen zwei Zehnern wegschickt, gehört an keine Kasse."
+      },
+      {
+       "wer": "ich",
+       "text": "Hat sie sich gefreut?"
+      },
+      {
+       "wer": "theo",
+       "text": "Sie ist ganz weiß geworden. Ich dachte, wegen der Verantwortung."
+      }
+     ],
+     "gibt": [
+      "f_abend19"
+     ]
+    },
+    {
+     "id": "theo_sonja_t19",
+     "frage": "Ich weiß, wer das Mädchen war.",
+     "zeilen": [
+      {
+       "wer": "theo",
+       "text": "Das geht nicht. Die ist acht."
+      },
+      {
+       "wer": "ich",
+       "text": "Sie ist einundvierzig. Sie hat einen Sohn, und der steht seit halb neun auf dem Dreier."
+      },
+      "Er setzt sich. Der Hocker steht woanders, du schiebst ihn gerade noch darunter.",
+      {
+       "wer": "theo",
+       "text": "Auf dem Dreier. Traut er sich?"
+      },
+      {
+       "wer": "ich",
+       "text": "Er überlegt noch."
+      },
+      {
+       "wer": "theo",
+       "text": "Das liegt in der Luft heute. Und sie? Kommt sie her?"
+      },
+      {
+       "wer": "ich",
+       "text": "Nach acht."
+      },
+      {
+       "wer": "theo",
+       "text": "Dann muss ich mich kämmen. Und heute länger aufbleiben."
+      }
+     ],
+     "gibt": [
+      "m_kaemmen19"
+     ],
+     "wenn": [
+      "f_sonja19"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "theo",
+     "text": "Fragen Sie mich das morgen. Heute muss ich erst fertig rechnen."
+    },
+    {
+     "wer": "theo",
+     "text": "Zwei Zehner. Und der dritte steht da drüben, und keiner darf hinauf."
+    }
+   ],
+   "wenn": [
+    "ereignis:brief19",
+    "!ereignis:kasse19"
+   ],
+   "id": "theo#3"
+  },
+  {
+   "person": "walter",
+   "gruss": [
+    "Walter steht im grünen Licht und sieht in seine Posttasche. Sie ist leer.",
+    {
+     "wer": "walter",
+     "text": "Zugestellt. Dreiunddreißig Jahre zu spät, aber persönlich."
+    }
+   ],
+   "themen": [
+    {
+     "id": "walter_leer_w19",
+     "frage": "Dann kannst du die Tasche ja jetzt ablegen.",
+     "zeilen": [
+      {
+       "wer": "walter",
+       "text": "Könnte ich. Ja. Wo legt man denn so etwas hin?"
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "walter",
+     "text": "Er will wissen, von wem. Das wollen sie alle. Frag die, die ihn vor ihm in der Hand hatte."
+    }
+   ],
+   "wenn": [
+    "ereignis:brief19",
+    "!ereignis:bereit19"
+   ],
+   "id": "walter#2"
+  },
+  {
+   "person": "goran",
+   "gruss": [
+    "Herr Perko hat jetzt beide Augen gleichzeitig offen, eins für das Wasser und eins für den Turm.",
+    {
+     "wer": "goran",
+     "text": "Wir sind schon zu dritt. Das ist beinahe ein Verein."
+    }
+   ],
+   "themen": [
+    {
+     "id": "goran_keller_g19",
+     "frage": "Was ist eigentlich im Pumpenkeller?",
+     "zeilen": [
+      {
+       "wer": "goran",
+       "text": "Drei Pumpen. Und das Regal von Frau Rademacher. Da darf keiner dran, auch ich nicht. Jeden Herbst trägt sie eine Dose hinunter, mit beiden Händen. Dann sagt sie: „Lebensmittel.“"
+      },
+      {
+       "wer": "ich",
+       "text": "Und die Zahl am Schloss?"
+      },
+      {
+       "wer": "goran",
+       "text": "Jeden Tag eine neue. Damit ich das Messen nicht vergesse. Erst das Wasser, dann die Luft. Das Wasser war zuerst da."
+      }
+     ],
+     "gibt": [
+      "f_keller19"
+     ]
+    },
+    {
+     "id": "goran_mutter_g19",
+     "frage": "Haben Sie keine Angst um den Kleinen?",
+     "zeilen": [
+      {
+       "wer": "goran",
+       "text": "Ich habe um alle Angst. Das ist mein Beruf. Um den da habe ich sie sogar nachts."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "goran",
+     "text": "Fragen Sie das ruhig noch einmal. Aber leiser."
+    },
+    {
+     "wer": "goran",
+     "text": "Nicht zeigen! Nur hinsehen, so nebenbei."
+    }
+   ],
+   "wenn": [
+    "f_falken19",
+    "!ereignis:bereit19"
+   ],
+   "id": "goran#2"
+  },
+  {
+   "person": "rui",
+   "gruss": [
+    "Er nimmt die Hand herunter und hält den Block hoch. „Ich kann das“, steht da. „Ich mache das jeden Tag.“"
+   ],
+   "themen": [
+    {
+     "id": "rui_warum_r19",
+     "frage": "Sie wussten das mit den Falken die ganze Zeit.",
+     "zeilen": [
+      "Er schreibt lange. „Am ersten Tag habe ich es meiner Schwester gesagt. Sie hatte die Hände voll Teig und hat nicht hingesehen. Danach habe ich gewartet, wer fragt. Es ist ein sehr interessantes Spiel. Man gewinnt fast nie.“"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    "Er tippt auf den Klappstuhl neben sich. Dort liegt der Block mit den Zeichen."
+   ],
+   "wenn": [
+    "ereignis:bereit19",
+    "!ereignis:sprung19"
+   ],
+   "id": "rui#2"
+  },
+  {
+   "person": "milo",
+   "gruss": [
+    "Milo steht immer noch hinten auf dem Dreier. Er flüstert, ohne die Lippen zu bewegen.",
+    {
+     "wer": "milo",
+     "text": "Ich bin ganz still. Ich steh hier nur."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "milo",
+     "text": "Pst! Er guckt!"
+    }
+   ],
+   "wenn": [
+    "ereignis:bereit19",
+    "!ereignis:sprung19"
+   ],
+   "id": "milo#2"
+  },
+  {
+   "person": "goran",
+   "gruss": [
+    "Herr Perko sitzt auf dem Hochstuhl und hält die Pfeife fest, damit sie nicht von allein pfeift.",
+    {
+     "wer": "goran",
+     "text": "Eine Viertelstunde ohne Pumpen, das geht. Länger nicht. Dann wird das Wasser beleidigt."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "goran",
+     "text": "Gleich. Bitte. Gleich."
+    }
+   ],
+   "wenn": [
+    "ereignis:bereit19",
+    "!ereignis:sprung19"
+   ],
+   "id": "goran#3"
+  },
+  {
+   "person": "marlies",
+   "gruss": [
+    {
+     "wer": "marlies",
+     "text": "Ein gutes Publikum erkennt man daran, wann es nicht hustet."
+    }
+   ],
+   "themen": [
+    {
+     "id": "marlies_publikum19",
+     "frage": "Und? Wie war es?",
+     "zeilen": [
+      {
+       "wer": "marlies",
+       "text": "Kein Text, kein Ton, keine Verspätung. Ich habe in dreißig Jahren keine bessere Sendung gehört."
+      }
+     ],
+     "wenn": [
+      "ereignis:sprung19"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "marlies",
+     "text": "Notieren kann ich das gerade nicht. Der Block ist in den Eimer gefallen."
+    }
+   ],
+   "wenn": [
+    "ereignis:bereit19",
+    "!ereignis:abend19"
+   ],
+   "id": "marlies#2"
+  },
+  {
+   "person": "bibi",
+   "gruss": [
+    "Bibi hat ihr Kopftuch abgenommen und fächelt damit der Fritteuse Luft zu.",
+    {
+     "wer": "bibi",
+     "text": "Hat er gut gemacht, mein Bruder, was? Ich hab ihm heute sieben Fragen gestellt. Alle hintereinander."
+    }
+   ],
+   "themen": [
+    {
+     "id": "bibi_teig19",
+     "frage": "Er sagt, er hat es Ihnen am ersten Tag gesagt.",
+     "zeilen": [
+      {
+       "wer": "bibi",
+       "text": "Hat er. Und ich hatte Teig an den Händen und hab genickt. Das mache ich nie wieder. Ab jetzt wird beim Nicken hingeguckt!"
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "bibi",
+     "text": "Weiß ich nicht. Aber wissen Sie, wer da jeden Morgen meinen Kaffee kocht? Ich lass ihm ab jetzt einen Keks daneben."
+    }
+   ],
+   "wenn": [
+    "ereignis:bereit19"
+   ],
+   "id": "bibi#2"
+  },
+  {
+   "person": "rui",
+   "gruss": [
+    "Um Rui stehen elf Kinder und wackeln mit den Fingern. Er verbessert den dritten von links."
+   ],
+   "themen": [
+    {
+     "id": "rui_spiel_r19",
+     "frage": "Wie steht es jetzt in dem Spiel?",
+     "zeilen": [
+      "Er schreibt: „Heute haben mich zweiundvierzig Leute etwas gefragt. Einer wollte wissen, wie man ‚Pommes‘ sagt. Ich habe gewonnen.“"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    "Er macht ein Zeichen, das du noch nicht kennst. Dann schreibt er: „Das heißt: Bis morgen.“"
+   ],
+   "wenn": [
+    "ereignis:sprung19"
+   ],
+   "id": "rui#3"
+  },
+  {
+   "person": "stolze",
+   "gruss": [
+    "Frau Doktor Stolze steht bis zu den Knien im Planschbecken. Das violette Kostüm ist bis zur Hüfte dunkler geworden.",
+    {
+     "wer": "stolze",
+     "text": "Vierzehn Seiten, und ich habe keine einzige gebraucht. Das hat mir nie jemand gesagt!"
+    }
+   ],
+   "themen": [
+    {
+     "id": "stolze_schuhe19",
+     "frage": "In Ihrem Schuh liegt eine Maus.",
+     "zeilen": [
+      {
+       "wer": "stolze",
+       "text": "Fällt das unter Herabfallendes?"
+      },
+      {
+       "wer": "ich",
+       "text": "Ich fürchte, ja."
+      },
+      {
+       "wer": "stolze",
+       "text": "Dann bin ich ja zuständig. Wie schön."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "stolze",
+     "text": "Reichen Sie es ein. Ich mache die Mappe jetzt das ganze Jahr auf."
+    }
+   ],
+   "wenn": [
+    "ereignis:sprung19"
+   ],
+   "id": "stolze#4"
+  },
+  {
+   "person": "jette",
+   "gruss": [
+    {
+     "wer": "jette",
+     "text": "Dreiundzwanzigtausend und ein paar. Er steht noch."
+    }
+   ],
+   "themen": [
+    {
+     "id": "jette_helfen19",
+     "frage": "Soll ich etwas zu ihm sagen?",
+     "zeilen": [
+      {
+       "wer": "jette",
+       "text": "Ich hab schon alles gesagt. „Spring“, „Feigling“ und „Es gibt Eis“. Hat alles nicht geholfen. Dann hab ich gar nichts mehr gesagt. Da hat er mir gewunken."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "jette",
+     "text": "Ich zähl noch. Reden Sie mal mit ihm."
+    }
+   ],
+   "wenn": [
+    "ereignis:bereit19"
+   ],
+   "id": "jette#2"
+  },
+  {
+   "person": "theo",
+   "gruss": [
+    "Herr Lindemann hat die Hände im Schoß. Darin liegen die beiden Zehner.",
+    {
+     "wer": "theo",
+     "text": "Nummer vier. Fünfzehn Uhr elf."
+    }
+   ],
+   "themen": [
+    {
+     "id": "theo_heft_t19",
+     "frage": "Steht das schon in Ihrem Heft?",
+     "zeilen": [
+      {
+       "wer": "theo",
+       "text": "„Vier ist weg. Hat sich umgedreht.“ Das hat keiner von den anderen gemacht. Ich finde, das darf man eintragen."
+      }
+     ],
+     "wenn": [
+      "ereignis:sprung19"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "theo",
+     "text": "Pst. Ach so. Muss man ja nicht mehr."
+    }
+   ],
+   "wenn": [
+    "ereignis:bereit19"
+   ],
+   "id": "theo#4"
+  },
+  {
+   "person": "ilse",
+   "gruss": [
+    "Frau Rademacher hat ihren Drehstuhl umgedreht. Zum ersten Mal sitzt sie mit dem Gesicht zum Wasser.",
+    {
+     "wer": "ilse",
+     "text": "Dreiunddreißig Sommer. Und keiner sagt mir, dass es glitzert."
+    }
+   ],
+   "themen": [
+    {
+     "id": "ilse_geld19",
+     "frage": "Was machen Sie mit den dreiunddreißig Dosen?",
+     "zeilen": [
+      {
+       "wer": "ilse",
+       "text": "Das habe ich ihn auch gefragt. Er sagt, das Geld ist für das Kind. Welches Kind, das steht nicht auf dem Zettel. Also für jedes."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "ilse",
+     "text": "Das schlage ich nach. Nein. Ich glaube, das steht nicht drin."
+    }
+   ],
+   "wenn": [
+    "ereignis:kasse19",
+    "!ereignis:abend19"
+   ],
+   "id": "ilse#2"
+  },
+  {
+   "person": "emil",
+   "gruss": [
+    "Emil steht unter dem Wasserpilz und ist überall gleichzeitig nass.",
+    {
+     "wer": "emil",
+     "text": "Von hier sieht man den Zehner viel schlechter. Aber es ist viel nasser!"
+    }
+   ],
+   "themen": [
+    {
+     "id": "emil_opa_e19",
+     "frage": "Und der Opa aus der Hecke?",
+     "zeilen": [
+      {
+       "wer": "emil",
+       "text": "Der heißt Theo. Er hat gesagt, ab morgen darf ich mitzählen. Bis vier kann ich."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "emil",
+     "text": "Quak."
+    }
+   ],
+   "wenn": [
+    "ereignis:emil19"
+   ],
+   "id": "emil#2"
+  },
+  {
+   "person": "dorle",
+   "gruss": [
+    "Frau Wieland steht am flachen Ende, die Hände in den Hüften. Vor ihr steht Walter bis zum Bauch im Wasser. Er sieht sehr feierlich aus.",
+    {
+     "wer": "dorle",
+     "text": "Er kann nicht schwimmen, und ich kann nicht mehr springen. Das ergänzt sich!"
+    }
+   ],
+   "themen": [
+    {
+     "id": "dorle_lehren19",
+     "frage": "Haben Sie schon einmal jemandem das Schwimmen beigebracht?",
+     "zeilen": [
+      {
+       "wer": "dorle",
+       "text": "Nie. Mich hat immer nur einer gefragt, wie man springt. Dabei ist das hier viel schöner. Man kann dabei reden."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "dorle",
+     "text": "Kinn hoch, Herr Walter! Nein, das andere Kinn!"
+    }
+   ],
+   "wenn": [
+    "ereignis:sprung19",
+    "!ereignis:abend19"
+   ],
+   "id": "dorle#3"
+  },
+  {
+   "person": "walter",
+   "gruss": [
+    "Walter hält sich mit einer Hand am Beckenrand fest. Mit der anderen hält er die Mütze fest.",
+    {
+     "wer": "walter",
+     "text": "Vierzig Jahre lang hab ich gesagt: Ich kann nicht, ich hab die Tasche. Heute war sie leer. Da ist mir nichts mehr eingefallen."
+    }
+   ],
+   "themen": [
+    {
+     "id": "walter_tasche_w19",
+     "frage": "Wo ist sie denn jetzt?",
+     "zeilen": [
+      {
+       "wer": "walter",
+       "text": "Da drüben am Haken, neben dem Rettungsring. Sie passt auf."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "walter",
+     "text": "Kann ich dir gleich antworten? Ich muss an meine Beine denken. An beide."
+    }
+   ],
+   "wenn": [
+    "ereignis:sprung19",
+    "!ereignis:abend19"
+   ],
+   "id": "walter#3"
+  },
+  {
+   "person": "milo",
+   "gruss": [
+    "Milo hat das Geländer losgelassen. Er hat es noch gar nicht gemerkt.",
+    {
+     "wer": "milo",
+     "text": "Haben Sie das gesehen? Der ist einfach! Und dann ist er! Haben Sie das gesehen?"
+    }
+   ],
+   "themen": [
+    {
+     "id": "milo_muss_m19",
+     "frage": "Du musst nicht springen, Milo.",
+     "zeilen": [
+      {
+       "wer": "milo",
+       "text": "Nicht?"
+      },
+      {
+       "wer": "ich",
+       "text": "Nein. Du kannst auch die Leiter nehmen. Frau Wieland sagt, das ist sogar schwerer."
+      },
+      "Milo sieht die Leiter an. Dann sieht er zum Zehner hinauf. Der ist jetzt wieder frei.",
+      {
+       "wer": "milo",
+       "text": "Und wenn ich trotzdem will?"
+      }
+     ],
+     "gibt": [
+      "m_musst19"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "milo",
+     "text": "Er hat sich noch mal umgedreht! Haben Sie das gesehen?"
+    }
+   ],
+   "wenn": [
+    "ereignis:sprung19",
+    "!ereignis:milo19"
+   ],
+   "id": "milo#3"
+  },
+  {
+   "person": "milo",
+   "gruss": [
+    {
+     "wer": "milo",
+     "text": "Ich brauch ein Handtuch! Nein, erst noch mal!"
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "milo",
+     "text": "Haben Sie die Meter gezählt? Es waren doch nur drei!"
+    }
+   ],
+   "wenn": [
+    "ereignis:milo19",
+    "!ereignis:frage19"
+   ],
+   "id": "milo#4"
+  },
+  {
+   "person": "goran",
+   "gruss": [
+    "Herr Perko redet wieder in seiner eigenen Lautstärke. Zwei Reihen weiter legen sich die Handtücher glatt.",
+    {
+     "wer": "goran",
+     "text": "Nicht vom Rand springen! Ach, ist das schön."
+    }
+   ],
+   "themen": [
+    {
+     "id": "goran_handtuch19",
+     "frage": "Haben Sie ein Handtuch für Milo Brenner?",
+     "zeilen": [
+      {
+       "wer": "goran",
+       "text": "In der Truhe, bei den Fundsachen. Brenner? Moment! Brenner. Da liegt noch ein Buch drin, seit zwölf Sommern. Vorn steht „S. Brenner“. Es lag drüben unter der großen Kastanie, und daneben hatte ein Kinderwagen gestanden."
+      },
+      {
+       "wer": "ich",
+       "text": "Haben Sie es nicht ausgerufen?"
+      },
+      {
+       "wer": "goran",
+       "text": "Dreimal! Aber in dem Kinderwagen hat einer so geschrien, dass man mich nicht gehört hat. Mich!"
+      }
+     ],
+     "gibt": [
+      "f_truhe19"
+     ],
+     "wenn": [
+      "ereignis:milo19"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "goran",
+     "text": "Fragen Sie mich ruhig alles! Heute antworte ich bis zum Parkplatz!"
+    }
+   ],
+   "wenn": [
+    "ereignis:sprung19"
+   ],
+   "id": "goran#4"
+  },
+  {
+   "person": "brenner",
+   "gruss": [
+    "Frau Brenner hat die Dienstschuhe ausgezogen. Das Eis ist weg. Den Stiel hat sie noch.",
+    {
+     "wer": "brenner",
+     "text": "Haben Sie sich heute eingecremt? Entschuldigung. Das war der Dienst."
+    }
+   ],
+   "themen": [
+    {
+     "id": "brenner_halb_b19",
+     "frage": "Er kannte dreiunddreißig Jahre lang nur die obere Hälfte.",
+     "zeilen": [
+      {
+       "wer": "brenner",
+       "text": "Es war der schönste Tag von den ganzen Ferien. Zwei Eis, der beste Platz, und keiner hat gesagt, ich soll aus dem Wasser kommen. Und er sitzt da und bezahlt."
+      },
+      "Sie dreht den Stiel zwischen den Fingern.",
+      {
+       "wer": "brenner",
+       "text": "Nur weil ihm keiner gesagt hat, dass unten noch etwas steht. … So lange kann so etwas dauern?"
+      },
+      {
+       "wer": "ich",
+       "text": "Es kann auch kürzer dauern."
+      }
+     ],
+     "gibt": [
+      "m_halb_b19"
+     ]
+    },
+    {
+     "id": "brenner_buch_a19",
+     "frage": "Milo wollte Ihnen etwas geben.",
+     "zeilen": [
+      {
+       "wer": "brenner",
+       "text": "Das hat er gesagt. Dann hat er gesagt: „Gleich“, und ist noch einmal gesprungen. Und noch einmal. Ich kenne das. Bei mir ist es das Abwaschen."
+      }
+     ],
+     "gibt": [
+      "m_karte_b19"
+     ],
+     "wenn": [
+      "m_halb_b19",
+      "wahl:frage19=zeigen"
+     ]
+    },
+    {
+     "id": "brenner_buch_b19",
+     "frage": "In der Truhe lag ein Buch von Ihnen.",
+     "zeilen": [
+      {
+       "wer": "brenner",
+       "text": "„Morgen fährt kein Schiff.“ Das hab ich nie zu Ende gelesen."
+      },
+      "Sie schlägt es auf. Dann sieht sie, was auf Seite hundertelf steckt, und macht es wieder zu.",
+      {
+       "wer": "ich",
+       "text": "Milo war dabei, als ich sie gefunden habe. Er hat gefragt, von wem. Ich habe ihm gesagt, dass sie Ihnen gehört."
+      },
+      {
+       "wer": "brenner",
+       "text": "Und was hat er gesagt?"
+      },
+      {
+       "wer": "ich",
+       "text": "Dass er nicht böse ist, egal, was es ist. Und dass Sie nicht so leise werden sollen."
+      },
+      "Sie lacht. Dann muss sie sich mit dem Ärmel über das Gesicht fahren."
+     ],
+     "gibt": [
+      "m_karte_b19"
+     ],
+     "wenn": [
+      "m_halb_b19",
+      "wahl:frage19=mutter"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "brenner",
+     "text": "Später. Ich bin gerade acht."
+    },
+    {
+     "wer": "brenner",
+     "text": "Hören Sie das? Keiner klingelt. Den ganzen Abend klingelt keiner."
+    }
+   ],
+   "wenn": [
+    "ereignis:abend19",
+    "!ereignis:unten19"
+   ]
+  },
+  {
+   "person": "brenner",
+   "gruss": [
+    "Frau Brenner sieht zum Dreimeterbrett hinauf. Sie hat die Ärmel hochgekrempelt.",
+    {
+     "wer": "brenner",
+     "text": "Er sagt, von oben ist es viel höher. Und dass man da nicht lange stehen soll."
+    }
+   ],
+   "themen": [
+    {
+     "id": "brenner_danke_b19",
+     "frage": "Geht es Ihnen gut?",
+     "zeilen": [
+      {
+       "wer": "brenner",
+       "text": "Das fragt mich sonst keiner. Ja. Ich glaube, ja. Fragen Sie morgen noch mal?"
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "brenner",
+     "text": "Heute nicht mehr. Heute guck ich nur."
+    }
+   ],
+   "wenn": [
+    "ereignis:unten19",
+    "!ereignis:schluss19"
+   ],
+   "id": "brenner#2"
+  },
+  {
+   "person": "milo",
+   "gruss": [
+    {
+     "wer": "milo",
+     "text": "Mama springt vielleicht. Sie überlegt noch."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "milo",
+     "text": "Ich sag gar nichts zu ihr. Das hilft am meisten."
+    }
+   ],
+   "wenn": [
+    "ereignis:unten19",
+    "!ereignis:schluss19"
+   ],
+   "id": "milo#5"
+  },
+  {
+   "person": "ilse",
+   "gruss": [
+    "Frau Rademacher trägt einen Badeanzug, an dem noch das Preisschild hängt. Der Preis steht in Mark darauf. Sie sieht das Wasser an, als müsste es sich erst ausweisen.",
+    {
+     "wer": "ilse",
+     "text": "Man hat mir gesagt, es ist nass."
+    }
+   ],
+   "themen": [
+    {
+     "id": "ilse_wasser_i19",
+     "frage": "Wie ist es, auf dieser Seite der Scheibe?",
+     "zeilen": [
+      {
+       "wer": "ilse",
+       "text": "Das kann ich noch nicht sagen. Ich zähle noch bis drei."
+      }
+     ],
+     "gibt": [
+      "m_ende19"
+     ],
+     "wenn": [
+      "ereignis:unten19"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "ilse",
+     "text": "Einen Augenblick. Ich bin noch bei null."
+    }
+   ],
+   "wenn": [
+    "ereignis:abend19",
+    "!ereignis:schluss19"
+   ],
+   "id": "ilse#3"
+  }
+ ],
+ "verhoere": [
+  {
+   "id": "v_ilse19",
+   "person": "ilse",
+   "titel": "Hinter der Scheibe",
+   "geduld": 5,
+   "runden": [
+    {
+     "auftakt": [
+      {
+       "wer": "ilse",
+       "text": "Sie haben ganz grüne Schultern. Waren Sie in einer Hecke?"
+      }
+     ],
+     "hilfe": "Im Pumpenkeller steht etwas, das ihr widerspricht.",
+     "behauptungen": [
+      {
+       "text": "Ich habe keine Ahnung, wofür er das Geld bezahlt.",
+       "mehr": [
+        {
+         "wer": "ilse",
+         "text": "Er sagt „Stimmt so“, und dann ist er weg."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "ilse",
+         "text": "Sie waren an meinen Dosen. … Ja. Ich weiß es seit dem zweiten Tag. Es gehörte mir ja nicht. Und ihm konnte ich es nicht zurückgeben. Er hätte gefragt, warum."
+        }
+       ],
+       "bricht": [
+        "f_dosen19"
+       ]
+      },
+      {
+       "text": "Im Kassenbuch steht jeden Abend die Wahrheit.",
+       "mehr": [
+        {
+         "wer": "ilse",
+         "text": "„Ein Kind zu viel.“ Lesen Sie es ruhig nach."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Ich sitze gern hier.",
+       "mehr": [
+        {
+         "wer": "ilse",
+         "text": "Man hat ein Dach. Und eine Scheibe."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    },
+    {
+     "auftakt": [
+      {
+       "wer": "ilse",
+       "text": "Er hat damals einen Brief bekommen. Das kommt vor. Ich habe ja nur die Post sortiert."
+      }
+     ],
+     "hilfe": "In welchem Zustand kam der Brief bei Herrn Lindemann an?",
+     "behauptungen": [
+      {
+       "text": "Damals habe ich nur die Spinde aufgeschlossen.",
+       "mehr": [
+        {
+         "wer": "ilse",
+         "text": "Hundertzwanzig Spinde. Man lernt die Leute an ihren Socken kennen."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "An der Kasse hatte ich nichts zu sagen.",
+       "mehr": [
+        {
+         "wer": "ilse",
+         "text": "Gar nichts. Ich habe es ein paarmal versucht."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Den Brief hat er so bekommen, wie er ankam.",
+       "mehr": [
+        {
+         "wer": "ilse",
+         "text": "Ich habe ihn hingelegt. Neben den Stempel."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "ilse",
+         "text": "Er war offen. … Auf dem Umschlag stand „An die Kasse“. Ich dachte, das geht uns alle an. Dann habe ich ihn gelesen. Und dann noch einmal, nur die obere Hälfte."
+        }
+       ],
+       "bricht": [
+        "f_offen19"
+       ]
+      }
+     ]
+    },
+    {
+     "auftakt": [
+      {
+       "wer": "ilse",
+       "text": "Und dann hat er eben aufgehört. Das hatte mit dem Brief nichts zu tun."
+      }
+     ],
+     "hilfe": "Was hat Herr Lindemann an dem Abend getan, und wie sah er dabei aus?",
+     "behauptungen": [
+      {
+       "text": "Er hat mich nie danach gefragt.",
+       "mehr": [
+        {
+         "wer": "ilse",
+         "text": "Dreiunddreißig Sommer nicht. Ich habe jeden Morgen darauf gewartet."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Er war müde.",
+       "mehr": [
+        {
+         "wer": "ilse",
+         "text": "Neunzehn Sommer. Da wird man müde."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "ilse",
+         "text": "Nein. … Müde war er nicht. Ich wusste, was er hatte. Und ich stand da mit seinem Schlüssel in der Hand."
+        }
+       ],
+       "bricht": [
+        "f_abend19"
+       ]
+      },
+      {
+       "text": "Ich habe mich über die Stelle gefreut.",
+       "mehr": [
+        {
+         "wer": "ilse",
+         "text": "Das sagt man doch so."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    }
+   ],
+   "wenn": [
+    "ereignis:brief19",
+    "f_dosen19",
+    "f_offen19",
+    "f_abend19",
+    "m_kaemmen19"
+   ],
+   "gibt": [
+    "f_streifen19"
+   ],
+   "falsch": [
+    {
+     "wer": "ilse",
+     "text": "Das bekomme ich nicht zusammen. Zählen Sie bitte noch einmal."
+    },
+    {
+     "wer": "ilse",
+     "text": "Dafür kann ich nichts herausgeben."
+    }
+   ],
+   "abbruch": [
+    "Sie stellt das Schild „Gleich zurück“ in den Schlitz, bleibt aber sitzen. Nach einer Weile nimmt sie es wieder weg."
+   ],
+   "ende": [
+    {
+     "wer": "ilse",
+     "text": "Jeden Tag hat er eins weggeschickt. Manchmal zwei. Er war nicht böse, er war genau. Und dann kommt dieser Brief. Oben steht alles, was ich ihm nie sagen konnte. Und unten steht: Haben Sie vielen Dank."
+    },
+    {
+     "wer": "ich",
+     "text": "Und da dachten Sie, dann ändert er sich nie."
+    },
+    {
+     "wer": "ilse",
+     "text": "Meine Mutter lag damals im Haus am Hang, auf Station drei. Ich saß nachts auf dem Flur, mit dem Brief in der Hand. Da saß noch jemand, eine Dame. Die hat mich gefragt: „Welche Zeile macht Ihnen Angst?“ Und ich habe auf das Eis gezeigt."
+    },
+    "Sie legt die Hand auf die Scheibe, von innen.",
+    {
+     "wer": "ilse",
+     "text": "Ich wollte nur, dass er kein Kind mehr wegschickt. Das hat er auch nie wieder getan. Er hat sich selbst weggeschickt. Und ich sitze auf seinem Stuhl."
+    },
+    "Dann hebt sie die Schale mit dem Wechselgeld hoch. Darunter klebt ein schmaler Streifen Papier, mit winzigen Löchern an der Seite. „Der kam vor Jahren mit der Post“, sagt sie. „Seitdem gebe ich jeden Tag Geld darüber heraus.“"
+   ]
+  }
+ ],
+ "raetsel": [
+  {
+   "id": "r_kasse19",
+   "art": "gitter",
+   "titel": "Fünf Entschuldigungen",
+   "text": [
+    "Fünf kommen jeden Morgen vor acht. In einer Woche fehlte jeden Tag ein anderer. Wer hat welchen Zettel geschrieben?"
+   ],
+   "hilfen": [
+    "Wer würde etwas vergraben? Sicher kein Professor.",
+    "Zwei Leute schwimmen nur zu zweit. Einer schwimmt nur mit Buch."
+   ],
+   "geloest": [
+    "Am Mittwoch fehlte Herr Lindemann. Und nur an diesem Mittwoch war kein Kind zu viel in der Kasse."
+   ],
+   "gibt": [
+    "f_einer19"
+   ],
+   "links": [
+    "Herr Lindemann",
+    "Frau Wieland",
+    "Professor Zitz",
+    "die Schwestern Bock",
+    "Herr Pagel"
+   ],
+   "rechts": [
+    "Mittwoch: „Lasse nach den Augen sehen.“",
+    "Montag: „Er hat den Badeanzug vergraben.“",
+    "Dienstag: „Kapitel sieben ist nass geworden.“",
+    "Donnerstag: „Schnupfen. Allein ist es so still.“",
+    "Freitag: „War schon wach. Bin eingeschlafen.“"
+   ],
+   "hinweise": [
+    "Herr Pagel steht um drei Uhr früh auf, damit alle anderen um sieben Brötchen haben.",
+    "Frau Wieland hat einen Dackel, den sie für vernünftig hält.",
+    "Professor Zitz liest beim Rückenschwimmen.",
+    "Die Schwestern Bock haben in sechzig Jahren noch keinen Satz einzeln zu Ende gesagt.",
+    "Herr Lindemann lebt allein, hat kein Tier und liest nur Preistafeln."
+   ]
+  },
+  {
+   "id": "r_fotos19",
+   "art": "reihe",
+   "titel": "Die Hecke wächst",
+   "text": [
+    "Kein Foto hat ein Datum. Aber auf fast jedem steht dieselbe Hecke. Bring sie in die richtige Reihenfolge, das älteste zuerst."
+   ],
+   "hilfen": [
+    "Hecken werden in diesem Bad nicht kürzer.",
+    "Erst wird gebaggert, dann wird ein Band durchgeschnitten."
+   ],
+   "geloest": [
+    "Zwischen dem fünften und dem sechsten Foto ist ein ganzes Haus verschwunden. Niemand hat es abgerissen. Man hat nur nicht mehr geschnitten."
+   ],
+   "gibt": [
+    "f_altkasse19"
+   ],
+   "teile": [
+    "Ein Loch, ein Zaun und zwölf Leute mit Spaten",
+    "Der Turm im Gerüst, davor fünf kleine Büsche mit Schleifen",
+    "Ein Mann im Kassenhaus, die Büsche reichen bis zum Fensterbrett",
+    "Ein Bagger neben dem Kassenhaus, die Hecke sieht zum Fenster hinein",
+    "Ein Band vor der neuen Kasse, hinten schaut ein Dach aus der Hecke",
+    "Fünfzig Jahre Lerchenfeld: Luftballons, dahinter nur noch Hecke"
+   ]
+  },
+  {
+   "id": "r_fuss19",
+   "art": "handgriff",
+   "titel": "Genau unter der Kante",
+   "text": [],
+   "hilfen": [
+    "Unter dem Blatt liegt auch etwas.",
+    "Die Lupe findet noch eine Kleinigkeit vom Kiosk."
+   ],
+   "geloest": [
+    "Du siehst hinauf. Zehn Meter über dir ist nur eine weiße Kante, und dahinter ist Himmel. Dann bewegt sich an der Kante etwas und ist wieder weg."
+   ],
+   "gibt": [
+    "f_feder19"
+   ],
+   "szene": {
+    "titel": "Genau unter der Kante",
+    "auftrag": "Such den Boden unter dem Zehner ab.",
+    "handgriff": "nahaufnahme",
+    "grund": "stein",
+    "funde": [
+     {
+      "was": "feder",
+      "x": 28,
+      "y": 38,
+      "gross": 1.3,
+      "dreh": -24,
+      "farbe": "b5673a",
+      "sicht": "offen",
+      "id": "feder19",
+      "name": "Eine Feder",
+      "text": "Rostbraun mit schwarzen Streifen und so lang wie dein Finger. Tauben tragen so etwas nicht."
+     },
+     {
+      "was": "fleck",
+      "x": 66,
+      "y": 28,
+      "gross": 1.5,
+      "farbe": "f4f1ea",
+      "sicht": "offen",
+      "id": "kleckse19",
+      "name": "Weiße Kleckse",
+      "text": "Sie liegen alle in einer Reihe, genau unter der obersten Kante. Ein Maler war das nicht."
+     },
+     {
+      "was": "pelz",
+      "x": 62,
+      "y": 70,
+      "gross": 0.42,
+      "farbe": "8f8a84",
+      "sicht": "offen",
+      "id": "knaeuel19",
+      "name": "Ein graues Knäuel",
+      "text": "Fell, fest zusammengerollt, so groß wie ein Daumen. Jemand hat hier oben zu Mittag gegessen und den Rest höflich zurückgegeben."
+     },
+     {
+      "was": "stiftstummel",
+      "x": 34,
+      "y": 76,
+      "gross": 0.7,
+      "farbe": "e8b94a",
+      "sicht": "lupe",
+      "id": "pommes19",
+      "name": "Ein halbes Pommes frites",
+      "text": "Größe vier, würde Bibi sagen. Es hat Druckstellen, aber keine von Zähnen."
+     }
+    ],
+    "dinge": [
+     {
+      "was": "ahornblatt",
+      "x": 62,
+      "y": 70,
+      "gross": 2.2,
+      "farbe": "5f8f4a",
+      "lose": true,
+      "ueber": "knaeuel19"
+     },
+     {
+      "was": "kiesel",
+      "x": 16,
+      "y": 62,
+      "gross": 0.6,
+      "text": "Ein Kiesel. Er liegt seit fünfundsiebzig Jahren da und hat noch nie jemanden springen sehen, der nicht vorher gezögert hat."
+     }
+    ]
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_rohr19",
+   "art": "handgriff",
+   "titel": "Eins, Zwei, Drei, Vier",
+   "text": [],
+   "hilfen": [
+    "Such dort, wo es am höchsten ist."
+   ],
+   "geloest": [
+    "„Turmfalken“, sagt Herr Lindemann. „Vier Junge, mitten auf dem Zehner. Jeden Morgen um fünf geht einer. Heute wäre er dran gewesen.“"
+   ],
+   "gibt": [
+    "f_falken19"
+   ],
+   "szene": {
+    "titel": "Eins, Zwei, Drei, Vier",
+    "auftrag": "Finde alle fünf und stell sie scharf.",
+    "handgriff": "fernrohr",
+    "ziele": [
+     {
+      "id": "vier19",
+      "ort": "zehner",
+      "name": "Nummer vier",
+      "text": "Er hat noch einen Rest Flaum auf dem Kopf, der nach allen Seiten absteht. Er geht bis an die Kante, sieht hinunter und geht wieder zurück. Dann tut er, als hätte er etwas vergessen."
+     },
+     {
+      "id": "eins19",
+      "ort": "wetterhahn",
+      "name": "Nummer eins",
+      "text": "Seit Mittwoch auf dem Wetterhahn der Kirche. Der Hahn zeigt seitdem nach Osten, bei jedem Wind."
+     },
+     {
+      "id": "zwei19",
+      "ort": "pappel",
+      "name": "Nummer zwei",
+      "text": "In der höchsten Pappel. Sie ruft den ganzen Tag, dass sie es geschafft hat."
+     },
+     {
+      "id": "drei19",
+      "ort": "dach",
+      "name": "Nummer drei",
+      "text": "Auf dem Dach vom Kiosk. Er sieht zu, wie Bibi Pommes frites macht, und nickt an den richtigen Stellen."
+     },
+     {
+      "id": "mutter19",
+      "ort": "mast",
+      "name": "Die Mutter",
+      "text": "Auf dem Lichtmast, mit einer Maus. Sie bringt sie ihm nicht. Sie zeigt sie ihm nur."
+     }
+    ]
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_goran19",
+   "art": "handgriff",
+   "titel": "Ein Mann, der laut sein kann",
+   "text": [],
+   "hilfen": [],
+   "geloest": [],
+   "gibt": [
+    "f_antrag19"
+   ],
+   "szene": {
+    "titel": "Ein Mann, der laut sein kann",
+    "auftrag": "Seit zwei Wochen flüstert er. Hör ihm zu.",
+    "handgriff": "befragen",
+    "person": "goran",
+    "schritte": [
+     {
+      "art": "ton",
+      "miene": "misstrauisch",
+      "text": "Sie haben ihn gesehen. Wem haben Sie es gesagt?",
+      "antworten": [
+       {
+        "gut": 2,
+        "miene": "erschrocken",
+        "text": "„Keinem. Aber um zwei steht der Schlosser vor ihm.“",
+        "antwort": "„Der Schlosser“, sagt er. Jetzt flüstert er, ohne dass er sich Mühe geben muss."
+       },
+       {
+        "gut": 1,
+        "miene": "ruhig",
+        "text": "„Nur der Dame mit dem Eimer.“",
+        "antwort": "Er denkt nach. „Die hält dicht“, sagt er. „Die hat mich heute früh gefragt, ob ich angemeldet bin.“"
+       },
+       {
+        "gut": 0,
+        "miene": "aergerlich",
+        "text": "„Sie hätten es allen sagen müssen.“",
+        "antwort": "„Allen!“, flüstert er. „Am ersten Tag habe ich es einem gesagt. Einem! Nach zehn Minuten stand eine Schulklasse da und hat gepfiffen.“"
+       }
+      ]
+     },
+     {
+      "art": "gesicht",
+      "saetze": [
+       {
+        "miene": "ruhig",
+        "text": "Der Turm gehört der Stadt. Ich darf ihn gar nicht sperren."
+       },
+       {
+        "miene": "freundlich",
+        "text": "Ich habe das natürlich sofort gemeldet. Schriftlich, im Mai."
+       },
+       {
+        "miene": "ruhig",
+        "verrat": "traurig",
+        "text": "Und die haben sich auch gleich gekümmert."
+       }
+      ],
+      "antwort": "„Nein“, sagt er. „Keiner. Ich gehe jeden Tag zum Briefkasten. Der Briefkasten kennt mich schon.“"
+     },
+     {
+      "art": "schweigen",
+      "miene": "traurig",
+      "sekunden": 7,
+      "text": "Da habe ich mir gedacht …",
+      "zeilen": [
+       "Bahn vier schwimmt wieder schief.",
+       "Haben Sie sich eigentlich eingecremt?",
+       "Das Wasser ist heute sehr gut. Sehr nass."
+      ],
+      "antwort": "„Genau, das Wasser“, sagt er erleichtert und erklärt dir das Wasser. Danach holt er noch einmal Luft.",
+      "satz": "„Da habe ich mir gedacht: Solange keiner nein sagt, ist es vielleicht ein Ja. Und dann habe ich das Schild gemalt.“"
+     }
+    ],
+    "satz": "Ich habe den Durchschlag noch. Lachen Sie bitte leise."
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_dorle19",
+   "art": "handgriff",
+   "titel": "Die Schwalbe sieht auf ihre Zehen",
+   "text": [],
+   "hilfen": [],
+   "geloest": [],
+   "gibt": [
+    "f_dorle19"
+   ],
+   "szene": {
+    "titel": "Die Schwalbe sieht auf ihre Zehen",
+    "auftrag": "Alle glauben, dass sie um drei springt. Hör ihr zu.",
+    "handgriff": "befragen",
+    "person": "dorle",
+    "schritte": [
+     {
+      "art": "ton",
+      "miene": "freundlich",
+      "text": "Um zwei geht der Turm wieder auf, habe ich gehört. Wie schön.",
+      "antworten": [
+       {
+        "gut": 2,
+        "miene": "traurig",
+        "text": "„Sie haben noch kein einziges Mal hinaufgesehen.“",
+        "antwort": "„Nein“, sagt sie. „Das haben Sie gemerkt? Sonst merkt das keiner. Die gucken ja alle selbst nach oben.“"
+       },
+       {
+        "gut": 1,
+        "miene": "ruhig",
+        "text": "„Freuen Sie sich darauf?“",
+        "antwort": "„Sehr“, sagt sie. Sie sagt es zu ihrem linken großen Zeh."
+       },
+       {
+        "gut": 0,
+        "miene": "aergerlich",
+        "text": "„Sie haben Angst.“",
+        "antwort": "„Ich bin die Schwalbe!“, sagt sie. Vielleicht hast du recht. Aber so sagt man das keiner Schwalbe."
+       }
+      ]
+     },
+     {
+      "art": "gesicht",
+      "saetze": [
+       {
+        "miene": "ruhig",
+        "text": "So etwas verlernt der Körper nicht."
+       },
+       {
+        "miene": "freundlich",
+        "text": "Elfmal, zu jedem Jubiläum. Das macht mir keiner nach."
+       },
+       {
+        "miene": "freundlich",
+        "verrat": "erschrocken",
+        "text": "Im Mai bin ich nur umgekehrt, weil ich etwas vergessen hatte."
+       }
+      ],
+      "antwort": "„Ich hatte nichts vergessen“, sagt sie. „Ich stand oben, und es war auf einmal höher.“"
+     },
+     {
+      "art": "schweigen",
+      "miene": "traurig",
+      "sekunden": 8,
+      "text": "Zwölf Jugendliche haben zugesehen. Und ich bin …",
+      "zeilen": [
+       "Das Waldmeistereis soll hier sehr gut sein.",
+       "Schöne Schuhe haben Sie. Praktisch.",
+       "Sie sagen ja gar nichts."
+      ],
+      "antwort": "„Doch, das Eis ist gut“, sagt sie und erzählt dir von allen Sorten seit neunzehnhundertsiebzig. Dann fängt sie noch einmal an.",
+      "satz": "„… rückwärts wieder hinuntergeklettert. Stufe für Stufe. Wissen Sie, dass das viel schwerer ist als springen?“"
+     }
+    ],
+    "satz": "Ich trau mich nicht mehr. Ich wusste nur nicht, wem man so etwas sagt, wenn man Schwalbe heißt."
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_tafel19",
+   "art": "gitter",
+   "titel": "Was es früher kostete",
+   "text": [
+    "Hinter jeder Leiste ist ein Haken. Hängen alle fünf richtig, geben sie zusammen etwas frei. Herr Lindemann hilft dir, ohne vom Fernrohr aufzusehen."
+   ],
+   "hilfen": [
+    "Such zwei Preise, von denen einer genau die Hälfte des anderen ist."
+   ],
+   "geloest": [
+    "Die letzte Leiste rastet ein. Die ganze Tafel klappt nach vorn wie eine Schranktür. Dahinter steckt ein grauer Umschlag. Es klappert darin."
+   ],
+   "gibt": [
+    "f_umschlag19"
+   ],
+   "links": [
+    "Erwachsene",
+    "Kinder",
+    "Rentner",
+    "Liegestuhl",
+    "Nur gucken"
+   ],
+   "rechts": [
+    "eine Mark zwanzig",
+    "sechzig Pfennig",
+    "achtzig Pfennig",
+    "zwei Mark",
+    "gar nichts"
+   ],
+   "hinweise": [
+    "„Ein Kind war ein halber Erwachsener. Jedenfalls an der Kasse.“",
+    "„Rentner zahlten mehr als Kinder. Sie blieben ja auch länger.“",
+    "„Der Liegestuhl war teurer als jeder, der darin lag.“",
+    "„Vom Zaun aus war es umsonst. Ich habe das extra auf die Tafel geschrieben. Es sollte nett sein.“"
+   ]
+  },
+  {
+   "id": "r_zahl19",
+   "art": "schloss",
+   "titel": "Die Zahl von heute",
+   "text": [
+    "Vier Ziffern, jeden Tag andere. „Erst das Wasser, dann die Luft“, hat Herr Perko gesagt."
+   ],
+   "hilfen": [
+    "Es gibt eine Tafel im Bad, auf der Wasser und Luft nebeneinanderstehen.",
+    "Sie hängt unter der großen Stoppuhr. Wasser sechsundzwanzig, Luft dreiunddreißig."
+   ],
+   "geloest": [
+    "Die Tür geht auf. Drinnen ist es kühl, und nach drei Schritten summst du mit."
+   ],
+   "loesung": "2633"
+  },
+  {
+   "id": "r_zeichen19",
+   "art": "zuordnen",
+   "titel": "Fünf Wörter ohne Ton",
+   "text": [
+    "Rui zeigt dir fünf Wörter, jedes zweimal, das zweite Mal langsam. Was heißt was?"
+   ],
+   "hilfen": [
+    "Das erste hat er dir heute schon einmal gezeigt. Damals hat er dazu nach oben gesehen.",
+    "Beifall muss man auch von ganz hinten noch sehen."
+   ],
+   "geloest": [
+    "Rui macht alle fünf hintereinander. Es dauert vier Sekunden. Frau Doktor Stolze sieht zu und legt ihre vierzehn Seiten ganz langsam zurück in die Tasche."
+   ],
+   "links": [
+    "Daumen und Zeigefinger gehen vor dem Mund auf und zu",
+    "Zwei Finger stehen auf der flachen Hand und hüpfen davon",
+    "Ein Finger liegt auf den Lippen",
+    "Beide Hände sind oben, und alle Finger wackeln",
+    "Die flache Hand geht vom Kinn nach vorn"
+   ],
+   "rechts": [
+    "Vogel",
+    "er springt",
+    "ganz still",
+    "Beifall",
+    "danke schön"
+   ]
+  },
+  {
+   "id": "r_stille19",
+   "art": "handgriff",
+   "titel": "Nichts tun",
+   "text": [],
+   "hilfen": [
+    "Leg die Hände in den Schoß. Es geht von allein."
+   ],
+   "geloest": [
+    "Er sieht nicht zu dir. Er sieht auch nicht zu den anderen. Er sieht nach vorn. Und dann macht er die Flügel auf."
+   ],
+   "szene": {
+    "titel": "Nichts tun",
+    "auftrag": "Er geht nur nach vorn, wenn du gar nichts tust.",
+    "handgriff": "stille",
+    "momente": [
+     {
+      "text": "Eine Wespe setzt sich auf deine Nase. Sie hat Zeit.",
+      "knopf": "Wegwedeln"
+     },
+     {
+      "text": "In deiner Tasche brummt das Telefon. Bestimmt ist es wichtig. Bisher war es noch nie wichtig.",
+      "knopf": "Kurz nachsehen"
+     },
+     {
+      "text": "Jemand hat dir ein Eis in die Hand gedrückt. Es ist schon am Handgelenk und geht jetzt Richtung Ellbogen.",
+      "knopf": "Ablecken"
+     },
+     {
+      "text": "Die Sonne kitzelt dich. Herr Pagel hält für dich mit die Luft an.",
+      "knopf": "Niesen"
+     },
+     {
+      "text": "Jetzt steht er ganz vorn. Er schüttelt einen Flügel aus und dann den anderen. Dreihundert Leute denken dieselben zwei Wörter.",
+      "knopf": "„Nun los!“ rufen"
+     }
+    ]
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_fund19",
+   "art": "handgriff",
+   "titel": "Zwölf Sommer unter dem Deckel",
+   "text": [],
+   "hilfen": [
+    "Unter den Socken ist etwas aus dem Buch gerutscht."
+   ],
+   "geloest": [
+    "Du hältst die Karte ins Licht. Vorn sieht man einen Hafen, aber nur bis zur Wasserlinie. Hinten stehen vier Wörter und ein blauer Stempel."
+   ],
+   "gibt": [
+    "f_halbe19"
+   ],
+   "szene": {
+    "titel": "Zwölf Sommer unter dem Deckel",
+    "auftrag": "Such ein trockenes Handtuch und das Buch von „S. Brenner“.",
+    "handgriff": "nahaufnahme",
+    "grund": "leinen",
+    "rahmen": "kiste",
+    "funde": [
+     {
+      "was": "tuch",
+      "x": 66,
+      "y": 72,
+      "gross": 1.7,
+      "dreh": 14,
+      "farbe": "7fb8c9",
+      "sicht": "offen",
+      "id": "handtuch19b",
+      "name": "Ein Handtuch mit einem Wal",
+      "text": "Trocken, sauber und groß genug für einen mit zwölf."
+     },
+     {
+      "was": "buch",
+      "x": 36,
+      "y": 42,
+      "gross": 1.6,
+      "dreh": -8,
+      "farbe": "2f5d8c",
+      "sicht": "offen",
+      "id": "buch19b",
+      "name": "Ein blauer Roman",
+      "text": "„Morgen fährt kein Schiff.“ Vorn steht mit Kugelschreiber: „S. Brenner“. Auf Seite hundertelf hat jemand aufgehört zu lesen."
+     },
+     {
+      "was": "halbblatt",
+      "x": 72,
+      "y": 30,
+      "gross": 1.1,
+      "dreh": 9,
+      "farbe": "dfe8ea",
+      "sicht": "lupe",
+      "id": "karte19b",
+      "name": "Das Lesezeichen",
+      "text": "Es ist aus dem Buch gerutscht: die obere Hälfte einer Ansichtskarte. Unten ist sie so gerade abgeschnitten, dass du weißt, von wem."
+     }
+    ],
+    "dinge": [
+     {
+      "was": "brille",
+      "x": 20,
+      "y": 72,
+      "gross": 1.0,
+      "text": "Eine Taucherbrille. Von innen beschlagen, seit Jahren."
+     },
+     {
+      "was": "armbanduhr",
+      "x": 50,
+      "y": 84,
+      "gross": 0.8,
+      "text": "Eine Uhr, wasserdicht. Sie geht noch und hat bisher keinem etwas davon gesagt."
+     },
+     {
+      "was": "socken",
+      "x": 70,
+      "y": 32,
+      "gross": 1.3,
+      "lose": true,
+      "ueber": "karte19b"
+     },
+     {
+      "was": "kamm",
+      "x": 86,
+      "y": 52,
+      "gross": 0.8,
+      "farbe": "d98a5b",
+      "text": "Ein Kamm. Darin hängt noch ein Sommer mit langen Haaren."
+     }
+    ]
+   },
+   "funde": {}
+  }
+ ],
+ "schluesse": [
+  {
+   "aus": [
+    "f_altkasse19",
+    "f_schluessel19"
+   ],
+   "zeilen": [
+    "Wo sitzt jemand, der neunzehn Sommer lang an der Kasse gesessen hat? An der Kasse. Nur eben an der alten."
+   ],
+   "gibt": [
+    "f_fenster19"
+   ]
+  },
+  {
+   "aus": [
+    "f_unten19",
+    "f_zaun19"
+   ],
+   "zeilen": [
+    "Brenner. Und Milos Mutter sagt, den Zehner sieht man am besten vom Zaun."
+   ],
+   "gibt": [
+    "f_sonja19"
+   ]
+  },
+  {
+   "aus": [
+    "f_halbe19",
+    "f_muetze16"
+   ],
+   "zeilen": [
+    "Eine Mütze, geliehen, als es windig war. Ein Mann, der die Hand hebt und nicht mehr fahren kann. Und eine Karte, auf der er nicht kommt."
+   ],
+   "gibt": [
+    "f_vater19"
+   ]
+  }
+ ],
+ "ziele": [
+  {
+   "id": "z_ilse19",
+   "text": "Frau Rademacher sitzt hinter der Kasse. Frag sie, was an einer stimmenden Kasse so schlimm ist.",
+   "hilfen": [
+    "Die Kasse ist gleich hinter der gläsernen Schwingtür."
+   ],
+   "fertig": [
+    "f_stimmt19"
+   ]
+  },
+  {
+   "id": "z_kasse19",
+   "text": "An der Kasse liegen das Buch und fünf Zettel. Wer hat am Mittwoch gefehlt?",
+   "hilfen": [
+    "Das Kassenbuch liegt jetzt vor der Scheibe."
+   ],
+   "wenn": [
+    "f_buch19"
+   ],
+   "fertig": [
+    "raetsel:r_kasse19"
+   ]
+  },
+  {
+   "id": "z_walter19",
+   "text": "Walter steht mitten in der Kassenhalle, und alle gehen um ihn herum. Sieh dir an, was er dabeihat.",
+   "hilfen": [
+    "Er trägt Badehose und Dienstmütze. Man verwechselt ihn mit niemandem."
+   ],
+   "fertig": [
+    "f_zettel19"
+   ]
+  },
+  {
+   "id": "z_tafel_neu19",
+   "text": "Hinter der Preistafel soll etwas liegen. Sieh selbst noch einmal nach.",
+   "hilfen": [
+    "Die Tafel hängt in der Kassenhalle, rechts hinten."
+   ],
+   "wenn": [
+    "f_zettel19"
+   ],
+   "fertig": [
+    "m_neu19"
+   ]
+  },
+  {
+   "id": "z_fotos19",
+   "text": "Wo war die alte Kasse? Im Schaukasten vor dem Eingang hängen fünfundsiebzig Sommer.",
+   "hilfen": [
+    "Der Schaukasten steht draußen, rechts neben der Kastanie."
+   ],
+   "wenn": [
+    "m_neu19"
+   ],
+   "fertig": [
+    "raetsel:r_fotos19"
+   ]
+  },
+  {
+   "id": "z_turm19",
+   "text": "Der Zehner ist gesperrt, und keiner sagt, warum. Frag herum, und sieh dir den Turm von unten an.",
+   "hilfen": [
+    "Der Schwimmmeister sitzt auf dem Hochstuhl am großen Becken. Der Turm steht dahinter, am Sprungbecken.",
+    "Draußen am Zaun steht ein Junge, der den ganzen Tag hinsieht."
+   ],
+   "fertig": [
+    "f_gesperrt19",
+    "raetsel:r_fuss19",
+    "f_opa19"
+   ]
+  },
+  {
+   "id": "z_milo19",
+   "text": "Milo steht auf dem Dreimeterbrett und kommt nicht herunter. Ruf einmal zu ihm hinauf.",
+   "hilfen": [
+    "Das Brett ist am Sprungbecken, gegenüber vom Turm."
+   ],
+   "fertig": [
+    "f_zaun19"
+   ]
+  },
+  {
+   "id": "z_hecke19",
+   "text": "Beim Wasserpilz geht jeden Morgen jemand in die Hecke. Finde heraus, wer und wohin.",
+   "hilfen": [
+    "Du musst wissen, was in der Hecke steckt und wer da hineingeht. Der Schaukasten und das Kassenbuch helfen.",
+    "Frag Frau Rademacher, woher sie Herrn Lindemann kennt. Dann sieh dir die Hecke am Planschbecken an."
+   ],
+   "wenn": [
+    "f_opa19"
+   ],
+   "fertig": [
+    "ereignis:loch19"
+   ]
+  },
+  {
+   "id": "z_rohr19",
+   "text": "Hinter der Hecke zählt jemand bis vier. Sieh durch das Fernrohr.",
+   "hilfen": [
+    "Sprich zuerst mit dem alten Mann auf dem Hocker. Leise.",
+    "Das Fernrohr steht auf drei Beinen neben ihm."
+   ],
+   "wenn": [
+    "ereignis:loch19"
+   ],
+   "fertig": [
+    "raetsel:r_rohr19"
+   ]
+  },
+  {
+   "id": "z_sperre19",
+   "text": "Um zwei kommt der Schlosser. Sorge dafür, dass der Turm zu bleibt.",
+   "hilfen": [
+    "Herr Perko hat bestimmt schon etwas versucht. Setz dich zu ihm an den Hochstuhl.",
+    "Sperren darf nur Frau Doktor Stolze. Zeig ihr, was Herr Perko im Mai geschrieben hat.",
+    "Auch Frau Wieland auf der Bank am Turm hat etwas auf dem Herzen. Danach fehlt nur noch ein Formular."
+   ],
+   "wenn": [
+    "f_falken19"
+   ],
+   "fertig": [
+    "ereignis:frei19"
+   ]
+  },
+  {
+   "id": "z_alt19",
+   "text": "Hier hängt die alte Preistafel. Sieh nach, was dahintersteckt.",
+   "hilfen": [
+    "Sie hängt links hinten im alten Kassenhaus.",
+    "Ein Kind kostete die Hälfte. Und Gucken war umsonst."
+   ],
+   "wenn": [
+    "ereignis:loch19",
+    "f_zettel19"
+   ],
+   "fertig": [
+    "f_umschlag19"
+   ]
+  },
+  {
+   "id": "z_lindemann19",
+   "text": "Der Umschlag gehört Herrn Lindemann. Lass dir erst erzählen, was er schon hat.",
+   "hilfen": [
+    "Sprich mit ihm über die Kasse und das Kind. Dann frag nach dem Brief."
+   ],
+   "wenn": [
+    "f_umschlag19"
+   ],
+   "fertig": [
+    "ereignis:brief19"
+   ]
+  },
+  {
+   "id": "z_vonwem19",
+   "text": "Jemand hat Herrn Lindemann damals den Dank weggelassen. Finde heraus, wer.",
+   "hilfen": [
+    "Frag Herrn Lindemann, wie der Brief zu ihm kam und was er am selben Abend getan hat.",
+    "Herr Perko weiß, wer jeden Herbst etwas in den Pumpenkeller trägt.",
+    "Erzähl Herrn Lindemann, wer das Mädchen war. Milo hat dir heute früh etwas über den Zaun gesagt.",
+    "Mit den Dosen, dem offenen Brief und dem Abend kannst du mit Frau Rademacher reden."
+   ],
+   "wenn": [
+    "ereignis:brief19"
+   ],
+   "fertig": [
+    "verhoer:v_ilse19"
+   ]
+  },
+  {
+   "id": "z_leise19",
+   "text": "Vier Dinge im Bad sind zu laut: die Pumpen, der Haartrockner, die Fritteuse und das Mikrofon. Stell sie ab.",
+   "hilfen": [
+    "Die Pumpen sind im Keller am Turm, der Trockner steht in den Umkleiden.",
+    "Die Fritteuse gehört Bibi. Das Mikrofon steht in der Schwimmmeisterei, und Marlies sitzt schon davor."
+   ],
+   "wenn": [
+    "ereignis:bereit19"
+   ],
+   "fertig": [
+    "m_pumpen19",
+    "m_trockner19",
+    "m_fritteuse19",
+    "m_mikro19"
+   ]
+  },
+  {
+   "id": "z_zeichen19",
+   "text": "Jemand am Kiosk weiß, wie man ohne Ton zu dreihundert Leuten spricht. Geh zu ihm.",
+   "hilfen": [
+    "Rui Santos sitzt auf einem Klappstuhl. Lass dir seine Zeichen zeigen."
+   ],
+   "wenn": [
+    "ereignis:bereit19"
+   ],
+   "fertig": [
+    "raetsel:r_zeichen19"
+   ]
+  },
+  {
+   "id": "z_sprung19",
+   "text": "Alles ist still. Setz dich an den Rand vom Sprungbecken und tu nichts.",
+   "hilfen": [
+    "Frau Wieland weiß, wie das geht: Man guckt nur, als hätte man den ganzen Tag Zeit.",
+    "Drück wirklich auf gar nichts. Auch nicht auf den Knopf, der dich dazu einlädt."
+   ],
+   "wenn": [
+    "ereignis:ansage19"
+   ],
+   "fertig": [
+    "ereignis:sprung19"
+   ]
+  },
+  {
+   "id": "z_dreier19",
+   "text": "Einer steht immer noch oben. Sprich mit Milo.",
+   "hilfen": [
+    "Er steht auf dem Dreimeterbrett."
+   ],
+   "wenn": [
+    "ereignis:sprung19"
+   ],
+   "fertig": [
+    "ereignis:milo19"
+   ]
+  },
+  {
+   "id": "z_truhe19",
+   "text": "Milo tropft und hat kein Handtuch. Frag Herrn Perko, ob er eines hat.",
+   "hilfen": [
+    "Er sitzt auf dem Hochstuhl und darf wieder laut sein.",
+    "Danach sieh in die Truhe mit den Fundsachen in der Schwimmmeisterei."
+   ],
+   "wenn": [
+    "ereignis:milo19"
+   ],
+   "fertig": [
+    "raetsel:r_fund19"
+   ]
+  },
+  {
+   "id": "z_brenner19",
+   "text": "Frau Brenner sitzt auf der Bank am Turm. Setz dich zu ihr.",
+   "hilfen": [
+    "Sprich mit ihr zuerst über den Brief. Dann über das, was in der Truhe lag."
+   ],
+   "wenn": [
+    "ereignis:abend19"
+   ],
+   "fertig": [
+    "ereignis:unten19"
+   ]
+  },
+  {
+   "id": "z_ende19",
+   "text": "Am großen Becken steht jemand, der noch nie im Wasser war. Sag Frau Rademacher gute Nacht.",
+   "hilfen": [
+    "Sie steht am Beckenrand, dort, wo es flach ist."
+   ],
+   "wenn": [
+    "ereignis:unten19"
+   ],
+   "fertig": [
+    "ereignis:schluss19"
+   ]
+  }
+ ],
+ "dinge": [
+  {
+   "id": "pumpen_tuer",
+   "fehlt": [
+    "Eine Stahltür mit einem Zahlenschloss. Daran klebt ein Zettel: „Die Zahl ist jeden Tag eine andere. Herr Perko weiß, warum.“"
+   ],
+   "zu": [
+    "raetsel:r_zahl19"
+   ]
+  },
+  {
+   "id": "pumpen_stiege",
+   "fehlt": [
+    "Die Stiege endet vor einem Gitter. Aufmachen kann man es nur von innen."
+   ],
+   "zu": [
+    "raetsel:r_zahl19"
+   ]
+  },
+  {
+   "id": "kabine_4",
+   "zeilen": [
+    "„Besetzt“, sagt eine Stimme. „Seit wann?“, fragst du. „Seit Pfingsten. Ich finde das zweite Hosenbein nicht.“"
+   ]
+  },
+  {
+   "id": "fundregal",
+   "zeilen": [
+    "Neunundvierzig Badeschuhe, alle links. Irgendwo hüpft ein ganzes Dorf im Kreis."
+   ]
+  },
+  {
+   "id": "eistruhe",
+   "zeilen": [
+    "Erdbeere, Zitrone, Waldmeister. Auf dem Fach mit Waldmeister klebt ein Schild: „Eins bleibt immer drin. Fragt Herrn L.“"
+   ]
+  },
+  {
+   "id": "kassentresor",
+   "zeilen": [
+    "Im Geldschrank liegt ein Butterbrot. Das Geld liegt in der Schublade. „So kommt keiner drauf“, sagt Frau Rademacher durch die Scheibe."
+   ]
+  },
+  {
+   "id": "verbandskasten",
+   "zeilen": [
+    "Vierhundert Pflaster und ein Fach für sich. Darauf steht: „Für alles andere.“ Darin liegt ein Lutscher."
+   ]
+  },
+  {
+   "id": "spiegel_bad",
+   "zeilen": [
+    "Der Spiegel hat einen Sprung. Jemand hat mit Lippenstift eine Note danebengeschrieben: „Haltung gut. Eintauchen mangelhaft.“"
+   ]
+  },
+  {
+   "id": "schluesselbrett_bad",
+   "zeilen": [
+    "Acht Haken. Unter dem letzten steht „Zehner“. Dort hängt kein Schlüssel, sondern ein Zettel: „Ist sicher. Bitte nicht fragen, wo.“"
+   ]
+  },
+  {
+   "id": "faecher_3",
+   "zeilen": [
+    "Das Fach klemmt, dann springt es auf. Darin liegt ein Zettel: „Wer das liest, hat gewonnen. Bitte wieder zumachen, für den Nächsten.“"
+   ]
+  },
+  {
+   "id": "altkisten",
+   "zeilen": [
+    "Eintrittskarten, noch auf der Rolle, mit Preisen in Pfennig. Auf der obersten hat jemand gerechnet, immer dieselbe Zahl, immer wieder."
+   ]
+  }
+ ],
+ "ereignisse": [
+  {
+   "id": "loch19",
+   "zeilen": [
+    "Dahinter steht ein Haus. Es ist nicht größer als eine Laube und hat ein Fenster mit einem Loch zum Sprechen. Das Licht ist grün, weil es durch die Blätter muss.",
+    "Auf einem Hocker sitzt ein alter Mann. Er trägt eine Schirmmütze, auf der „Kasse“ steht. Vor ihm steht ein Fernrohr auf drei Beinen und zeigt durch eine Lücke in der Hecke zum Turm.",
+    {
+     "wer": "theo",
+     "text": "Pst. Der Vierte überlegt."
+    }
+   ],
+   "wenn": [
+    "m_loch19"
+   ],
+   "titel": "„Pst.“",
+   "zu": "am_heckenloch_innen",
+   "personen": {
+    "theo": "am_fernrohr_bad"
+   }
+  },
+  {
+   "id": "frei19",
+   "zeilen": [
+    "Um zwei kommt ein Mann mit einem Bolzenschneider, der so lang ist wie ein mittleres Kind. Frau Doktor Stolze hält ihm das Formular entgegen. Es trägt drei Stempel. Zwei davon sind von Parkplätzen.",
+    "„Und was mache ich jetzt?“, fragt der Mann. „Ich bin bis drei bezahlt.“",
+    {
+     "wer": "goran",
+     "text": "Das Drehkreuz quietscht."
+    },
+    "Er ölt das Drehkreuz. Dann ölt er sechs Kabinentüren, eine Kinderrutsche und auf eigenen Wunsch die Schwestern Bock, also ihre Liegestühle. Um halb drei ist es im ganzen Bad schon viel leiser.",
+    {
+     "wer": "stolze",
+     "text": "Der Sprung bleibt im Programm. Er heißt jetzt: „Sprung, sofern gewünscht.“"
+    }
+   ],
+   "wenn": [
+    "a19_formular"
+   ],
+   "titel": "Der Schlosser"
+  },
+  {
+   "id": "brief19",
+   "zeilen": [
+    "In der Hecke raschelt es. Erst kommt eine Posttasche durch die Zweige, dann eine Dienstmütze, dann Walter. Er sieht den alten Mann, und er sieht die Aufschrift auf dessen Mütze.",
+    {
+     "wer": "walter",
+     "text": "Herr Lindemann? Theodor Lindemann?"
+    },
+    {
+     "wer": "theo",
+     "text": "Pst. Ja."
+    },
+    "Du gibst Walter den Umschlag. Er streicht ihn glatt, richtet sich auf und flüstert, so feierlich man flüstern kann.",
+    {
+     "wer": "walter",
+     "text": "Ich bringe Ihnen den Rest."
+    },
+    "Herr Lindemann hält die beiden Hälften aneinander. Sie passen. Er liest vor, langsam und deutlich, wie von einer Preistafel.",
+    {
+     "wer": "theo",
+     "text": "„Zu Hause hat sie dann zwei Stunden lang erzählt. Von dem Eis, das der Mann von der Kasse ihr um drei durch den Zaun gereicht hat. Und um vier noch eins.“"
+    },
+    "Er hört auf. Dann liest er weiter, noch langsamer.",
+    {
+     "wer": "theo",
+     "text": "„Den Zehner sieht man von nirgends so gut, sagt sie. Es war ihr schönster Tag in den ganzen Ferien. Die zwanzig Pfennig liegen bei. Haben Sie vielen Dank.“"
+    },
+    "Aus dem Umschlag fallen zwei Münzen in seine Hand. Es sind zwei Zehner.",
+    {
+     "wer": "theo",
+     "text": "Das Eis. Das habe ich nie mitgerechnet. Ich konnte nur nicht mit ansehen, wie sie da steht."
+    },
+    "Er sieht durch das Fernrohr. Nicht zum Turm. Zum Zaun.",
+    {
+     "wer": "theo",
+     "text": "Dreiunddreißig Jahre lang hat sie bei mir da gestanden und geweint. Sie hat ja gar nicht geweint!"
+    },
+    "Es dauert eine Weile, bis er sich umdreht.",
+    {
+     "wer": "theo",
+     "text": "Und wer hat das weggelassen?"
+    }
+   ],
+   "wenn": [
+    "f_umschlag19",
+    "f_oben19"
+   ],
+   "gibt": [
+    "f_unten19"
+   ],
+   "titel": "Zwei Zehner",
+   "zu": "am_fernrohr_bad",
+   "personen": {
+    "walter": "an_der_alten_kasse"
+   }
+  },
+  {
+   "id": "kasse19",
+   "zeilen": [
+    "Frau Rademacher dreht das Schild an der Scheibe um. „Geschlossen“ steht darauf. Diese Seite hat noch nie jemand gesehen. Sie ist viel weißer als die andere.",
+    "Sie geht durch das Drehkreuz, über die Wiese und am Wasser vorbei. Sie sieht es sich im Gehen an, wie man ein Schaufenster ansieht. Vor der Hecke zieht sie den Kopf ein.",
+    {
+     "wer": "theo",
+     "text": "Fräulein Rademacher! Wer sitzt denn an der Kasse?"
+    },
+    {
+     "wer": "ilse",
+     "text": "Keiner. Herr Lindemann, Sie sagen jeden Morgen zu mir: „Stimmt so.“ Das stimmt so nicht. Es hat noch nie gestimmt. Ich habe die untere Hälfte weggelassen. Ich war das."
+    },
+    "Er sagt lange nichts. Oben auf dem Turm geht Nummer vier einen Schritt vor und einen zurück.",
+    {
+     "wer": "theo",
+     "text": "Dann haben Sie die ganze Zeit gewusst, dass ich ihr ein Eis gebracht habe."
+    },
+    {
+     "wer": "ilse",
+     "text": "Zwei."
+    },
+    {
+     "wer": "theo",
+     "text": "Und ich dachte, das weiß keiner."
+    },
+    "Er nimmt die Mütze ab und setzt sie wieder auf.",
+    {
+     "wer": "theo",
+     "text": "Richtig war das nicht, Fräulein Rademacher."
+    },
+    {
+     "wer": "ilse",
+     "text": "Nein."
+    },
+    {
+     "wer": "theo",
+     "text": "Das davor aber auch nicht. Das war ich."
+    },
+    "Jetzt sagt sie nichts. Er rückt zur Seite und klopft auf den Hocker. Es ist Platz für anderthalb Leute. Zu zweit geht es auch.",
+    {
+     "wer": "theo",
+     "text": "Am Zaun steht übrigens einer. Seit acht Uhr früh."
+    }
+   ],
+   "wenn": [
+    "verhoer:v_ilse19"
+   ],
+   "titel": "„Das stimmt so nicht“",
+   "zu": "an_der_alten_kasse",
+   "personen": {
+    "ilse": "hinter_der_alten_kasse",
+    "walter": "am_wasserpilz"
+   }
+  },
+  {
+   "id": "emil19",
+   "zeilen": [
+    "Fünf Minuten später sitzt Frau Rademacher wieder hinter der Scheibe. Vor der Scheibe steht Herr Lindemann, mit gekämmten Haaren.",
+    {
+     "wer": "theo",
+     "text": "Einmal Rentner, einmal Kind."
+    },
+    {
+     "wer": "ilse",
+     "text": "Das Kind ist schon bezahlt. Bis zum hundertsten Jubiläum."
+    },
+    "Emil steht in der Tür. Er hält sein Handtuch mit beiden Händen fest.",
+    {
+     "wer": "emil",
+     "text": "Von Fremden nehm ich nichts."
+    },
+    {
+     "wer": "theo",
+     "text": "Das ist kein Geschenk, junger Mann. Die Karte liegt hier seit dreiunddreißig Jahren. Es hat sie nur nie einer abgeholt. Frag ruhig deine Mutter."
+    },
+    "Emil dreht sich um und ruft es über die ganze Straße. Aus dem dritten Stock kommt die Antwort. „Ja! Aber eincremen!“",
+    "Das Drehkreuz dreht sich, ganz ohne Geräusch. Frau Rademacher schreibt etwas in ihr Buch. Dann streicht sie es wieder durch und schreibt: „Stimmt.“"
+   ],
+   "wenn": [
+    "ereignis:kasse19"
+   ],
+   "titel": "Einmal Rentner, einmal Kind",
+   "zu": "an_der_kasse_bad",
+   "personen": {
+    "ilse": "hinter_der_kasse",
+    "theo": "hinter_dem_drehkreuz",
+    "emil": "am_wasserpilz"
+   }
+  },
+  {
+   "id": "bereit19",
+   "zeilen": [
+    "Dreihundert Leute sitzen auf dreihundert Handtüchern. Alle sehen zum Turm, denn im Programm steht: „Sprung, sofern gewünscht.“",
+    "Frau Doktor Stolze steigt barfuß ans Pult und legt vierzehn Seiten vor sich hin.",
+    {
+     "wer": "stolze",
+     "text": "Liebe Badegäste! Wasser verbindet!"
+    },
+    "Der Lautsprecher pfeift. Oben auf dem Zehner macht jemand sehr Kleines drei Schritte rückwärts.",
+    {
+     "wer": "goran",
+     "text": "So geht das nicht. Er hört alles. Die Pumpen, den Haartrockner, die Fritteuse. Und vor allem das Mikrofon!"
+    },
+    {
+     "wer": "stolze",
+     "text": "Und wie sage ich dreihundert Leuten, dass sie still sein sollen, ohne dass es einer hört?"
+    },
+    "Hinten beim Kiosk hebt ein Mann die Hand. Er hebt sie schon eine ganze Weile."
+   ],
+   "wenn": [
+    "ereignis:frei19",
+    "ereignis:emil19"
+   ],
+   "titel": "Halb drei",
+   "zu": "hinter_dem_drehkreuz",
+   "personen": {
+    "marlies": "am_mikrofon_bad",
+    "dorle": "an_der_turmbank",
+    "walter": "am_sprungbecken",
+    "goran": "am_hochstuhl",
+    "stolze": "am_rednerpult",
+    "theo": "am_fernrohr_bad"
+   }
+  },
+  {
+   "id": "ansage19",
+   "zeilen": [
+    "Rui Santos steigt auf das Rednerpult. Nicht dahinter. Darauf.",
+    "Zuerst sehen ihn nur die Kinder. Er macht den Schnabel, auf und zu. Er lässt zwei Finger springen. Er legt einen Finger auf die Lippen.",
+    "Von Handtuch zu Handtuch geht es weiter. Professor Zitz klappt sein Buch zu. Auf Bahn drei hört jemand mitten im Zug auf und lässt sich treiben. Frau Doktor Stolze macht jedes Zeichen mit, mit großem Ernst und einmal spiegelverkehrt.",
+    "Dann ist es still. So still war das Freibad Lerchenfeld zuletzt in einer Nacht im Februar."
+   ],
+   "wenn": [
+    "m_pumpen19",
+    "m_trockner19",
+    "m_fritteuse19",
+    "m_mikro19",
+    "raetsel:r_zeichen19"
+   ],
+   "titel": "Die kürzeste Rede",
+   "zu": "am_sprungbecken",
+   "personen": {
+    "rui": "am_rednerpult",
+    "stolze": "auf_der_wiese",
+    "marlies": "unter_dem_sonnenschirm",
+    "bibi": "unter_der_grossen_kastanie",
+    "walter": "an_der_turmbank",
+    "dorle": "am_turmschild"
+   }
+  },
+  {
+   "id": "sprung19",
+   "zeilen": [
+    "Zuerst ist er nur schnell. Einen Meter, zwei. Dann fällt ihm ein, wofür die Flügel da sind.",
+    "Er fliegt über das Sprungbecken, über die Wiese und einmal um den Lichtmast. Seine Mutter lässt vor Schreck die Maus fallen. Sie landet in einem der Schuhe von Frau Doktor Stolze.",
+    "Keiner klatscht. Dreihundert Leute heben beide Hände und wackeln mit allen Fingern. Es sieht aus, als wollte die ganze Wiese gleich hinterher.",
+    "Rui drückt auf seine Stoppuhr. Er schreibt etwas auf den Block und hält ihn hoch: „Dreieinhalb Tage und zwei Sekunden.“",
+    "Dann nimmt Herr Perko seine Pfeife. Er hat sie seit zwei Wochen nicht benutzt. Er pfeift so laut, dass auf dem Parkplatz ein Auto anspringt, und Bibi dreht den Verstärker auf."
+   ],
+   "wenn": [
+    "raetsel:r_stille19"
+   ],
+   "titel": "Sofern gewünscht",
+   "zu": "am_sprungbecken",
+   "personen": {
+    "rui": "an_den_klappstuehlen",
+    "bibi": "hinter_der_kiosktheke",
+    "walter": "im_flachen",
+    "dorle": "am_beckenrand",
+    "stolze": "am_wasserpilz",
+    "emil": "an_der_rutsche",
+    "theo": "an_der_turmbank"
+   }
+  },
+  {
+   "id": "milo19",
+   "zeilen": [
+    "Milo nimmt die Mütze ab. Er hängt sie ans Geländer, sehr sorgfältig, mit der Schrift nach innen.",
+    {
+     "wer": "milo",
+     "text": "Wenn man lange genug oben steht, wird es nicht niedriger!"
+    },
+    "Das ruft er beim Laufen. Das letzte Wort hört man schon in der Luft. Es ist kein schöner Sprung. Es ist der lauteste des Tages.",
+    {
+     "wer": "jette",
+     "text": "Vierundzwanzigtausendundelf!"
+    },
+    "Es dauert einen Augenblick. Dann taucht ein nasser Kopf auf und spuckt Wasser.",
+    {
+     "wer": "milo",
+     "text": "Noch mal!"
+    }
+   ],
+   "wenn": [
+    "m_musst19"
+   ],
+   "titel": "Vierundzwanzigtausend Sekunden",
+   "zu": "am_dreimeterbrett",
+   "personen": {
+    "milo": "im_sprungbecken",
+    "jette": "am_sprungbecken"
+   }
+  },
+  {
+   "id": "frage19",
+   "zeilen": [
+    "Die Glastür geht auf. Milo steht da und tropft auf das Linoleum. Die Mütze hat er schon wieder auf.",
+    {
+     "wer": "milo",
+     "text": "Haben Sie eins gefunden?"
+    },
+    "Du hast ein Handtuch gefunden. In der anderen Hand hältst du das Buch und die Karte.",
+    {
+     "wer": "milo",
+     "text": "Das ist Mamas Schrift!"
+    },
+    "Er liest den Namen. Dann sieht er die Karte an, und zwar da, wo sie aufhört. Er arbeitet lange genug mit dir.",
+    {
+     "wer": "milo",
+     "text": "Das ist eine halbe."
+    },
+    {
+     "wer": "ich",
+     "text": "Ja."
+    },
+    {
+     "wer": "milo",
+     "text": "Von wem?"
+    },
+    "Draußen springt jemand ins Wasser, und alle lachen. So leise hat das noch nie jemand gefragt."
+   ],
+   "wenn": [
+    "f_vater19"
+   ],
+   "titel": "„Von wem?“",
+   "zu": "an_den_fundsachen",
+   "wahl": {
+    "frage": "Was tust du?",
+    "optionen": [
+     {
+      "id": "zeigen",
+      "text": "Ich gebe sie ihm. Er hat gefragt.",
+      "zeilen": [
+       "Er trocknet sich erst die Finger ab. Es sind vier Wörter, aber er liest so lange wie an einer ganzen Seite.",
+       {
+        "wer": "milo",
+        "text": "„Wieder“. Dann wollte er vorher schon mal. … „Frieda“. Das ist der mit den Knoten."
+       },
+       {
+        "wer": "ich",
+        "text": "Ja. Arne Harms. Ich glaube, er ist dein Vater."
+       },
+       "Milo sagt eine Weile nichts. Unter ihm wird die Pfütze größer.",
+       {
+        "wer": "milo",
+        "text": "Er hat gefragt, ob die Mütze warm genug ist."
+       },
+       "Er wickelt die Karte in die trockene Ecke vom Handtuch.",
+       {
+        "wer": "milo",
+        "text": "Ich geb sie Mama selber. Nicht Sie. Geht das?"
+       },
+       {
+        "wer": "ich",
+        "text": "Das geht."
+       }
+      ],
+      "gibt": [
+       "g_zb_milo_gesagt"
+      ]
+     },
+     {
+      "id": "mutter",
+      "text": "Ich sage ihm, dass sie zuerst seiner Mutter gehört.",
+      "zeilen": [
+       {
+        "wer": "ich",
+        "text": "Ich glaube, ich weiß es. Aber sie lag in einem Buch von deiner Mutter, und sie gehört ihr. Ich möchte sie erst ihr geben."
+       },
+       "Milo denkt nach. Man hört, wie er tropft.",
+       {
+        "wer": "milo",
+        "text": "Ist es was Schlimmes?"
+       },
+       {
+        "wer": "ich",
+        "text": "Nein. Nur etwas, das sehr lange gelegen hat."
+       },
+       {
+        "wer": "milo",
+        "text": "Dann sagen Sie ihr, dass ich nicht böse bin. Egal, was es ist. Und sie soll nicht so leise werden."
+       },
+       {
+        "wer": "ich",
+        "text": "Das sage ich ihr."
+       },
+       "An der Tür dreht er sich noch einmal um.",
+       {
+        "wer": "milo",
+        "text": "Kann sie es mir heute noch sagen?"
+       }
+      ],
+      "gibt": [
+       "g_zb_sonja_zuerst"
+      ]
+     }
+    ]
+   },
+   "personen": {
+    "milo": "an_den_startbloecken",
+    "jette": "an_den_startbloecken"
+   }
+  },
+  {
+   "id": "abend19",
+   "zeilen": [
+    "Das Jubiläum hat beschlossen, noch nicht aufzuhören. In den Kastanien gehen die Laternen an. Um halb neun kommt Frau Brenner in die Kassenhalle, noch in den Dienstschuhen.",
+    {
+     "wer": "ilse",
+     "text": "Sie brauchen keine Karte. Aber für Sie ist etwas da."
+    },
+    {
+     "wer": "brenner",
+     "text": "Von wem?"
+    },
+    "Frau Rademacher zeigt mit dem Stempel zum Drehkreuz. Dort steht ein alter Mann mit drei Haaren, alle gekämmt. In jeder Hand hält er ein Eis, und beide laufen ihm schon über die Finger.",
+    {
+     "wer": "theo",
+     "text": "Waldmeister. Und Zitrone. Die kam damals erst um vier, aber vier ist schon vorbei."
+    },
+    "Frau Brenner sieht das Eis an. Dann den Zaun, draußen vor der Tür. Dann ihn.",
+    {
+     "wer": "brenner",
+     "text": "Sie sind der mit dem Eis!"
+    },
+    {
+     "wer": "theo",
+     "text": "Ich bin der mit den zwanzig Pfennig."
+    },
+    {
+     "wer": "brenner",
+     "text": "Welche zwanzig Pfennig?"
+    },
+    "Er macht den Mund auf und wieder zu. Dann fängt er an zu lachen. Es dauert lange, denn er hat dreiunddreißig Sommer nachzuholen. Frau Rademacher lacht mit, hinter der Scheibe, bis man sie nicht mehr sieht.",
+    "Später zeigt er ihr die beiden Hälften. Sie liest erst oben, dann unten. Ihr Daumen bleibt auf der Kante liegen, genau da, wo geschnitten wurde."
+   ],
+   "wenn": [
+    "ereignis:frage19"
+   ],
+   "titel": "Halb neun",
+   "zeit": "abend",
+   "zu": "kassenmitte",
+   "personen": {
+    "brenner": "an_der_turmbank",
+    "theo": "am_sprungbecken",
+    "emil": "am_turmschild",
+    "ilse": "am_beckenrand",
+    "walter": "im_flachen",
+    "dorle": "an_den_startbloecken",
+    "milo": "an_den_beckenliegen",
+    "jette": "am_dreimeterbrett",
+    "marlies": "auf_der_wiese"
+   }
+  },
+  {
+   "id": "milogibt19",
+   "zeilen": [
+    "Milo kommt in einem Handtuch mit einem Wal. Er setzt sich neben seine Mutter und wickelt den trockenen Zipfel auf. Dann legt er ihr die Karte auf das Knie.",
+    {
+     "wer": "milo",
+     "text": "Die war in deinem Buch. Ich hab gefragt, von wem."
+    },
+    "Frau Brenner sieht die Karte an. Sie wird leise. Man hört es richtig.",
+    {
+     "wer": "milo",
+     "text": "Nicht leise werden, Mama."
+    },
+    {
+     "wer": "brenner",
+     "text": "Nein. … Gut. Also laut. Er heißt Arne. Er hat dreimal gesagt, dass er kommt, und dreimal fuhr ein Schiff."
+    },
+    {
+     "wer": "milo",
+     "text": "Das ist der mit dem Knoten."
+    },
+    {
+     "wer": "brenner",
+     "text": "Ich weiß. Ich hab den Knoten auf deinem Schreibtisch gesehen und sofort gewusst, wer den gemacht hat. Und dann hab ich gesagt: Schöner Knoten."
+    },
+    {
+     "wer": "milo",
+     "text": "Das war aber nur die Hälfte."
+    },
+    {
+     "wer": "brenner",
+     "text": "Ja. Das war nur die Hälfte."
+    }
+   ],
+   "wenn": [
+    "m_karte_b19",
+    "wahl:frage19=zeigen"
+   ],
+   "titel": "Der trockene Zipfel",
+   "personen": {
+    "milo": [
+     29.5,
+     24.5
+    ]
+   }
+  },
+  {
+   "id": "sonjasagt19",
+   "zeilen": [
+    "Sie steht auf und geht barfuß um das Becken. Milo sitzt am Rand und lässt die Füße ins Wasser hängen. Du bleibst auf der Bank. Es ist nicht weit, aber es ist ihres.",
+    {
+     "wer": "brenner",
+     "text": "Milo. Ich muss dir etwas sagen, und ich versuche, dabei nicht leise zu werden."
+    },
+    {
+     "wer": "milo",
+     "text": "Ist es wegen der Mütze?"
+    },
+    {
+     "wer": "brenner",
+     "text": "Ja. Die hat mir jemand geliehen, als es windig war. Er heißt Arne. Er ist dein Papa. Er hat dreimal gesagt, dass er kommt, und dreimal fuhr ein Schiff."
+    },
+    "Seine Füße im Wasser hören auf zu strampeln.",
+    {
+     "wer": "milo",
+     "text": "Das ist der mit dem Knoten. Der hat mich gefragt, ob sie warm genug ist."
+    },
+    {
+     "wer": "brenner",
+     "text": "Das hat er gefragt?"
+    },
+    "Jetzt ist sie doch leise. Aber anders."
+   ],
+   "wenn": [
+    "m_karte_b19",
+    "wahl:frage19=mutter"
+   ],
+   "titel": "Nicht leise",
+   "personen": {
+    "milo": [
+     26.5,
+     25.5
+    ],
+    "brenner": [
+     27.5,
+     25.5
+    ]
+   }
+  },
+  {
+   "id": "unten19",
+   "zeilen": [
+    "Milo hält die Karte gegen die Laterne. Unten ist sie sehr gerade.",
+    {
+     "wer": "milo",
+     "text": "Da fehlt noch was. Mama! Da stand noch was drunter!"
+    },
+    {
+     "wer": "brenner",
+     "text": "Ja."
+    },
+    {
+     "wer": "milo",
+     "text": "Weißt du, was?"
+    },
+    {
+     "wer": "brenner",
+     "text": "Nein. Nachts auf Station drei hat mich eine alte Dame gefragt, ob ich die untere Hälfte behalten will. Ich hab nein gesagt. Ich wusste ja, was draufsteht. Dachte ich."
+    },
+    "Sie sieht hinüber zu Herrn Lindemann. Er zeigt Emil gerade, wie man durch ein Fernrohr sieht, ohne zu wackeln.",
+    {
+     "wer": "milo",
+     "text": "Fragst du sie?"
+    },
+    {
+     "wer": "brenner",
+     "text": "Ja. Dieses Jahr noch. Nicht heute."
+    },
+    {
+     "wer": "milo",
+     "text": "Und dann schreiben wir ihm?"
+    },
+    {
+     "wer": "brenner",
+     "text": "Willst du das?"
+    },
+    "Milo denkt nach, so gründlich, wie man nur mit nassen Haaren nachdenken kann.",
+    {
+     "wer": "milo",
+     "text": "Ich will erst wissen, was unten steht. Sonst antworte ich auf das Falsche."
+    }
+   ],
+   "wenn": [
+    "ereignis:milogibt19|ereignis:sonjasagt19"
+   ],
+   "titel": "Was unten steht"
+  },
+  {
+   "id": "schluss19",
+   "zeilen": [
+    {
+     "wer": "ilse",
+     "text": "Eins."
+    },
+    "Dann ist sie drin. Zwei und drei braucht sie nicht. Sie steht bis zum Bauch im Wasser und sieht aus wie jemand, der einen Fehler im Buch gefunden hat, und zwar einen sehr schönen.",
+    {
+     "wer": "walter",
+     "text": "Nicht an die Tasche denken. Das hat mir geholfen."
+    },
+    "Oben auf dem Zehner landet etwas. Es ist klein und hat noch Flaum auf dem Kopf. Es geht bis an die Kante, sieht hinunter und geht nicht zurück.",
+    "Auf dem Heimweg geht Milo zwischen seiner Mutter und dir. Seine Haare sind nass, die Mütze ist trocken. Er sagt lange nichts.",
+    {
+     "wer": "milo",
+     "text": "Der Dreier ist gar nicht so hoch."
+    },
+    {
+     "wer": "ich",
+     "text": "Von oben oder von unten?"
+    },
+    {
+     "wer": "milo",
+     "text": "Von hier."
+    }
+   ],
+   "wenn": [
+    "m_ende19"
+   ],
+   "titel": "Bis drei"
+  }
+ ],
+ "bericht": {
+  "titel": "Formular elf: Sperrung wegen Laub",
+  "saetze": [
+   "Der Turm bleibt zu, weil ganz oben {was} {tut}.",
+   "Das Wort „Laub“ ist gestrichen. Darüber steht jetzt: „Vogel, klein.“",
+   "Um drei Uhr springt {wer}, und zwar {wann}.",
+   "Bis dahin ist es allen verboten, {verbot}."
+  ],
+  "hilfen": [
+   "Wer steht oben an der Kante, und was tut er seit Mittwoch?",
+   "Frau Wieland springt heute nicht. Der Schlosser auch nicht, wenn es gut geht."
+  ],
+  "luecken": {
+   "was": {
+    "liste": "was_oben",
+    "wort": 2
+   },
+   "tut": {
+    "liste": "was_tut",
+    "wort": 0
+   },
+   "wer": {
+    "liste": "wer_springt",
+    "wort": 1
+   },
+   "wann": {
+    "liste": "wann_springt",
+    "wort": 2
+   },
+   "verbot": {
+    "liste": "verboten_ist",
+    "wort": 1
+   }
+  },
+  "listen": {
+   "was_oben": [
+    {
+     "text": "ein Berg Laub"
+    },
+    {
+     "text": "eine Schulklasse"
+    },
+    {
+     "text": "ein junger Turmfalke"
+    }
+   ],
+   "was_tut": [
+    {
+     "text": "überlegt"
+    },
+    {
+     "text": "verwelkt langsam"
+    },
+    {
+     "text": "schreibt eine Klassenarbeit"
+    }
+   ],
+   "wer_springt": [
+    {
+     "text": "Frau Wieland"
+    },
+    {
+     "text": "er selbst"
+    },
+    {
+     "text": "der Schlosser"
+    }
+   ],
+   "wann_springt": [
+    {
+     "text": "auf Kommando"
+    },
+    {
+     "text": "nach der Rede"
+    },
+    {
+     "text": "wenn er so weit ist"
+    }
+   ],
+   "verboten_ist": [
+    {
+     "text": "sich zu freuen"
+    },
+    {
+     "text": "auf den Turm zu steigen"
+    },
+    {
+     "text": "nach oben zu sehen"
+    }
+   ]
+  },
+  "wenn": [
+   "m_mappe19",
+   "f_dorle19"
+  ],
+  "gibt": [
+   "a19_formular"
+  ]
+ }
+}

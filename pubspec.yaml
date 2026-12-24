@@ -343,6 +343,7 @@ flutter:
     - content/ermittlung/orte/bahnhof/
     - content/ermittlung/orte/hanghaus/
     - content/ermittlung/orte/silvester/
+    - content/ermittlung/orte/freibad/
     - content/ermittlung/orte/hafen/
     - content/ermittlung/orte/haus/
     - content/ermittlung/orte/theater/

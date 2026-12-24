@@ -89,7 +89,8 @@
   "geschichte_15",
   "geschichte_16",
   "geschichte_17",
-  "geschichte_18"
+  "geschichte_18",
+  "geschichte_19"
  ],
  "uebersicht": {
   "geschichte_01": {
@@ -1081,6 +1082,17 @@
     "en": "Tomorrow the warden is to be honoured. Today he is gone, and the gate was bolted from the inside."
    },
    "minuten": 115
+  },
+  "geschichte_19": {
+   "titel": {
+    "de": "Der Zehner",
+    "en": "The ten"
+   },
+   "untertitel": {
+    "de": "Dreiunddreißig Sommer lang war ein Kind zu viel in der Kasse. Jetzt fehlt es.",
+    "en": "For thirty-three summers there was one child too many in the till. Now it is missing."
+   },
+   "minuten": 120
   }
  },
  "bleibende": {
@@ -2059,7 +2071,10 @@
   "f_brief16": "geschichte_16",
   "f_muetze16": "geschichte_16",
   "f_streifen17": "geschichte_17",
-  "f_streifen18": "geschichte_18"
+  "f_streifen18": "geschichte_18",
+  "f_streifen19": "geschichte_19",
+  "f_halbe19": "geschichte_19",
+  "f_vater19": "geschichte_19"
  },
  "folgen": {
   "g_af_jutta_hilft": [
@@ -2254,6 +2269,7 @@
   "brueckenstrasse",
   "burg_juni",
   "detektei",
+  "freibad",
   "garten_winter",
   "gefaengnis",
   "gefaengnis_heute",
