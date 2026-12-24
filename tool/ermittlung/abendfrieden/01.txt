@@ -416,11 +416,90 @@ So gerade, dass man eine Tasse darauf abstellen könnte. Du beugst dich vor und 
 = Twelve garden gnomes
 Halm hat sie eingezogen. Jeder trägt ein Schild um den Hals. „Dritter Zwerg in einem Garten.“ „Unerlaubtes Winken.“ „Hat dem Vorsitzenden die Zunge gezeigt.“
 = Halm confiscated them. Each wears a sign around its neck. “Third gnome in one garden.” “Unauthorised waving.” “Stuck its tongue out at the chairman.”
-+griff staub1
++griff staub1 raetsel=r_zwerge1
 # Einen Zwerg anfassen
 = Touch one of the gnomes
 Kein Staubkorn. Neben dem Regal hängt ein weiches Tuch. Jemand putzt sie, und zwar jede Woche.
 = Not a speck of dust. A soft cloth hangs by the shelf. Somebody cleans them, and does so every week.
+@raetsel r_zwerge1 art=handgriff
+# Zwölf Schilder
+= Twelve signs
+Häng jedem Zwerg sein Schild um, bevor Halm kommt.
+= Hang the right sign on every gnome before Halm turns up.
+$ handgriff: "zwerge"
++zwerg angelt nr=8
+Fischt ohne Gewässer.
+= Fishing without water.
+! Der Fisch ist aus Gips. Die Angel leider auch.
+= The fish is made of plaster. So, unfortunately, is the rod.
++zwerg winkt nr=22
+Unerlaubtes Winken.
+= Unauthorised waving.
+! Du winkst zurück. Es sieht ja keiner.
+= You wave back. Nobody is looking.
++zwerg pilz nr=5
+Dauersitz ohne Baugenehmigung.
+= Permanent seating without planning permission.
+! Der Pilz ist kleiner als dein Klappstuhl, aber er sitzt bequemer.
+= The mushroom is smaller than your folding chair, but he looks more comfortable.
++zwerg trompetet nr=17
+Hält die Mittagsruhe nicht ein.
+= Fails to observe the midday quiet.
+! Du hörst ganz genau hin. Er hält sich im Augenblick daran.
+= You listen very carefully. At the moment he is behaving.
++zwerg zunge nr=22
+Hat dem Vorsitzenden die Zunge gezeigt.
+= Stuck its tongue out at the chairman.
+! Auf der Zunge ist kein einziger Kratzer. Jemand hat sie nachgemalt.
+= There isn’t a single scratch on that tongue. Somebody has touched up the paint.
++zwerg bart nr=11
+Überschreitet die erlaubte Wuchshöhe.
+= Exceeds the permitted height of growth.
+! In der Gartenordnung gilt das für Hecken. Aber das Gegenteil gilt sinngemäß.
+= In the club rules that applies to hedges. But then, the opposite applies accordingly.
++zwerg ruecken nr=3
+Kehrt dem Vorsitzenden den Rücken zu.
+= Turns its back on the chairman.
+! Du drehst ihn um. Hinten hat er auch einen Rücken. Du drehst ihn zurück.
+= You turn him round. He has a back on the other side as well. You turn him back again.
++zwerg giesst nr=29
+Gießt vor acht Uhr abends.
+= Watering before eight in the evening.
+! Die Kanne ist voll. Jemand füllt sie nach.
+= The can is full. Somebody keeps topping it up.
++zwerg dritter nr=22
+Dritter Zwerg in einem Garten.
+= Third gnome in one garden.
+! Drei Zwerge mit der Nummer zweiundzwanzig, und nur er hat nichts getan. Außer der Dritte zu sein.
+= Three gnomes with the number twenty-two, and he is the only one who hasn’t done anything. Apart from being the third.
++zwerg schlaeft nr=14
+Hält die Mittagsruhe den ganzen Tag ein.
+= Observes the midday quiet all day long.
+! Du hängst es ihm sehr leise um. Man weiß ja nie.
+= You hang it on him very quietly. You never know.
++zwerg farbe nr=6
+Farbe nicht genehmigt.
+= Colour not approved.
+! Alle anderen Mützen haben genau dasselbe Rot. Es muss einen Topf dafür geben.
+= All the other caps are exactly the same red. There must be a tin of it somewhere.
++zwerg liest nr=26
+Liest die „Blattlaus“.
+= Reads the “Greenfly”.
+! Er ist noch auf der ersten Seite. Eine zweite gibt es ja nicht.
+= He is still on page one. There is no page two, after all.
++daneben
+Du hältst es ihm hin. Er sagt nichts, aber er war es nicht.
+= You hold it up to him. He says nothing, but it wasn’t him.
++daneben
+Falscher Zwerg. Du entschuldigst dich, obwohl er aus Gips ist.
+= Wrong gnome. You apologise, although he is made of plaster.
++daneben
+Das Schild rutscht wieder herunter. Vielleicht der daneben?
+= The sign slides off again. Perhaps the one next to him?
+? Sieh auf Hände und Mützen. Und auf die Nummern an den Füßen.
+= Look at their hands and their caps. And at the numbers on their feet.
+? Drei Zwerge kommen aus demselben Garten. Zwei davon haben ein eigenes Schild.
+= Three gnomes come from the same garden. Two of them have signs of their own.
 
 @stelle belegkiste1 ort=an_der_belegkiste wenn=m_u_jutta
 # Die Kiste mit der Aufschrift „Belege“

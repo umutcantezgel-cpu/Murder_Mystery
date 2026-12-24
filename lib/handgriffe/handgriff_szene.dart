@@ -51,6 +51,7 @@ import 'wand.dart';
 import 'wenden.dart';
 import 'wunderkerzen.dart';
 import 'zahlenschloss.dart';
+import 'zwerge.dart';
 import 'zwinkern.dart';
 
 export 'handgriff.dart';
@@ -140,6 +141,7 @@ class HandgriffSzene extends StatelessWidget {
         HandgriffArt.einschenken => Einschenken(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.zwinkern => Zwinkern(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.bilderschrift => Bilderwand(szene: szene, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.zwerge => Zwergenregal(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.waehlscheibe => Waehlscheibe(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.takt => TaktGeben(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.wunderkerzen => Wunderkerzen(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),

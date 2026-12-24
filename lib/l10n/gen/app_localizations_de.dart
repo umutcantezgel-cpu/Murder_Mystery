@@ -10676,6 +10676,14 @@ class LDe extends L {
   }
 
   @override
+  String get handgriff_zwerge_hilfe =>
+      'Tipp den Zwerg an, zu dem das Schild passt. Tipp auf das Schild für das nächste.';
+
+  @override
+  String get handgriff_zwerge_falsch =>
+      'Das ist nicht seins. Er lächelt trotzdem.';
+
+  @override
   String get handgriff_schere_hilfe =>
       'Nimm die Schere, setz sie an und führ sie langsam an der Linie entlang.';
 

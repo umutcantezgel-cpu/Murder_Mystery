@@ -2560,7 +2560,7 @@
     "auftrag": "Such das runde Zeichen mit dem Büschel. Es ist dreimal da.",
     "handgriff": "bilderschrift",
     "gesucht": "zwiebel",
-    "wand": "vogel schilf welle tuer auge mund eule korb arm schilf sonne brot welle knospe schlange bein topf feder zwiebel kaefer mund welle* schleife vogel topf arm sonne schilf tuer auge eule welle korb knospe brot zwiebel* schlange mund topf* feder bein schilf sonne vogel zwiebel tuer welle kaefer",
+    "wand": "vogel,schilf,welle,tuer,auge,mund,eule,korb,arm,schilf,sonne,brot,welle,knospe,schlange,bein,topf,feder,zwiebel,kaefer,mund,welle*,schleife,vogel,topf,arm,sonne,schilf,tuer,auge,eule,welle,korb,knospe,brot,zwiebel*,schlange,mund,topf*,feder,bein,schilf,sonne,vogel,zwiebel,tuer,welle,kaefer",
     "funde": [
      "Rund, mit einem Büschel oben. Es kommt dir bekannt vor, aber nicht aus dem Museum.",
      "Noch einmal dasselbe. Wer das gemeißelt hat, hatte Übung.",

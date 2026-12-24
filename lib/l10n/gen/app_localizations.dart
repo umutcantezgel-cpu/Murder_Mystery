@@ -17405,6 +17405,18 @@ abstract class L {
   /// **'{n} von {alle}'**
   String handgriff_wandschrift_stand(int n, int alle);
 
+  /// Handgriff Zwerge (Gartenzwergen ihre Schilder umhängen)
+  ///
+  /// In de, this message translates to:
+  /// **'Tipp den Zwerg an, zu dem das Schild passt. Tipp auf das Schild für das nächste.'**
+  String get handgriff_zwerge_hilfe;
+
+  /// Handgriff Zwerge (Gartenzwergen ihre Schilder umhängen)
+  ///
+  /// In de, this message translates to:
+  /// **'Das ist nicht seins. Er lächelt trotzdem.'**
+  String get handgriff_zwerge_falsch;
+
   /// Handgriff Aufschneiden (mit der Schere an einer Kante entlang)
   ///
   /// In de, this message translates to:

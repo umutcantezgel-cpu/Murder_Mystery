@@ -646,12 +646,26 @@ Staub, den wischt man weg. Ein Fund bekommt einen Kringel aus Kreide.
 | Feld | Bedeutung |
 | --- | --- |
 | `titel`, `auftrag`, `ende`, `id`, `hilfen` | wie oben |
-| `wand` | die Zeichen der Reihe nach, durch Leerzeichen getrennt, `*` dahinter: unter Staub; 48 passen auf Handy und PC |
+| `wand` | die Zeichen der Reihe nach, mit Komma und ohne Leerzeichen, `*` dahinter: unter Staub; 48 passen auf Handy und PC |
 | `gesucht` | welches Zeichen man sucht |
 | `zeichen` | `id` und `text`: was einem einfällt, wenn man ein falsches antippt |
 | `funde` | was man beim ersten, zweiten, dritten Fund denkt |
 
 Welche Zeichen es gibt, steht in `Bilderschrift.arten` (`lib/handgriffe/bild/bilderschrift.dart`).
+
+## `zwerge`: zwölf Gartenzwerge und ihre Schilder
+
+Ein Regal im Geräteschuppen, darin eingezogene Gartenzwerge. Unten liegen ihre Schilder, eines ist zu lesen. Man tippt
+den Zwerg an, zu dem es passt, oder zieht es hin. Antippen des Schilds legt es nach hinten. Was sie angestellt haben,
+sieht man ihnen an, manchmal nur an der Nummer auf ihrem Fuß.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `titel`, `auftrag`, `ende`, `id`, `hilfen` | wie oben |
+| `zwerge` | `id` (was er tut), `nr` (auf dem Fuß), `text` (sein Schild), `gut` (wenn es wieder hängt) |
+| `falsch` | was man denkt, wenn es nicht passt, der Reihe nach |
+
+Welche Zwerge es gibt, steht in `Zwergenbild.arten` (`lib/handgriffe/bild/zwerge.dart`).
 
 ## `regler`: ein schwerer Regler am Mischpult
 

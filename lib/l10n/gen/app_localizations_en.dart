@@ -10634,6 +10634,14 @@ class LEn extends L {
   }
 
   @override
+  String get handgriff_zwerge_hilfe =>
+      'Tap the gnome the sign belongs to. Tap the sign for the next one.';
+
+  @override
+  String get handgriff_zwerge_falsch =>
+      'That isn’t his. He smiles all the same.';
+
+  @override
   String get handgriff_schere_hilfe =>
       'Pick up the scissors, set them down at the start and guide them slowly along the line.';
 

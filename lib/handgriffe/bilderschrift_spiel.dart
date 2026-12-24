@@ -22,7 +22,7 @@ class Wandzeichen {
 class BilderschriftSpiel extends ChangeNotifier {
   BilderschriftSpiel(this.szene) {
     final wer = szene.text('gesucht');
-    for (final w in szene.text('wand').split(' ').where((w) => w.isNotEmpty)) {
+    for (final w in szene.text('wand').split(',').where((w) => w.isNotEmpty)) {
       final staubig = w.endsWith('*'), art = staubig ? w.substring(0, w.length - 1) : w;
       zeichen.add(Wandzeichen(art, staub: staubig ? 1 : 0, gesucht: art == wer));
     }

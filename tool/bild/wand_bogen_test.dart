@@ -16,6 +16,8 @@ import 'package:mordakte/handgriffe/bilderschrift_spiel.dart';
 import 'package:mordakte/handgriffe/handgriff_szene.dart';
 import 'package:mordakte/handgriffe/nahaufnahme.dart';
 import 'package:mordakte/handgriffe/raetsel_szene.dart';
+import 'package:mordakte/handgriffe/zwerge.dart';
+import 'package:mordakte/handgriffe/zwerge_spiel.dart';
 import 'package:mordakte/handgriffe/zustand.dart';
 import 'package:mordakte/l10n/gen/app_localizations.dart';
 import 'package:mordakte/stil/thema.dart';
@@ -353,6 +355,33 @@ void main() {
         }
         await _ruhe(t, 30);
         await _bild(t, '${id}_3');
+        await t.pumpWidget(const SizedBox());
+        return;
+      }
+      if (s['handgriff'] == 'zwerge') {
+        final zustand = t.state(find.byType(Zwergenregal)) as dynamic, spiel = zustand.spiel as ZwergeSpiel, u = zustand.einheit as double;
+        await t.tapAt(spiel.zwerge[(spiel.stapel.first + 1) % spiel.gesamt].ort.center * u);
+        await _ruhe(t, 3);
+        await _bild(t, '${id}_2');
+        final g = await t.startGesture(spiel.brett.center * u);
+        for (var i = 0; i < 8; i++) {
+          await g.moveBy((spiel.zwerge[spiel.stapel.first].ort.center - spiel.brett.center) * u / 8.0);
+          await _ruhe(t, 2);
+        }
+        await _bild(t, '${id}_3');
+        await g.up();
+        await _ruhe(t, 10);
+        for (var i = 0; !spiel.geschafft && i < 20; i++) {
+          if (i == 5) {
+            await t.tap(find.byKey(const Key('handgriff-tipp')));
+            await _ruhe(t, 12);
+            await _bild(t, '${id}_4');
+          }
+          await t.tapAt(spiel.zwerge[spiel.stapel.first].ort.center * u);
+          await _ruhe(t, 8);
+        }
+        await _ruhe(t, 50);
+        await _bild(t, '${id}_5');
         await t.pumpWidget(const SizedBox());
         return;
       }

@@ -152,6 +152,9 @@ enum HandgriffArt {
   /// Mit der Laterne eine Wand voller Bilderschrift absuchen.
   bilderschrift,
 
+  /// Eingezogenen Gartenzwergen die Schilder umhängen, die zu ihnen passen.
+  zwerge,
+
   /// Eine Nummer vom Zettel erraten und auf einer Wählscheibe wählen.
   waehlscheibe,
 

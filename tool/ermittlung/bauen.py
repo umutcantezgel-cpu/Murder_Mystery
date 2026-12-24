@@ -131,7 +131,7 @@ class Drehbuch:
         if zeichen == '!' and teil.typ == 'karte' and any(w == 'handgriff' and 'wenden' in t for _, w, t in b.texte):
             return teil  # die Rückseite einer Karte, auch mehrere Zeilen
         if zeichen == '!' and not teil.worte_text('!') and (
-                teil.typ in ('schnipsel', 'person', 'antwort', 'schweigen', 'gast', 'zaehler', 'leitung', 'einstellung') or teil.typ == 'moment' and wer
+                teil.typ in ('schnipsel', 'person', 'antwort', 'schweigen', 'gast', 'zaehler', 'leitung', 'einstellung', 'zwerg') or teil.typ == 'moment' and wer
                 or teil.typ == 'ding' and any(w == 'handgriff' and 'geraeusche' in t for _, w, t in b.texte)):
             return teil
         return teil if teil.typ == 'moment' and wer else b
@@ -404,6 +404,15 @@ def handgriff(d, b, felder, kapitel):
         if t.typ in ('hoert', 'pfeift', 'nochmal') and szene['handgriff'] == 'regler':
             # `regler`: was man hört, sobald er offen ist, was bei zu viel geschieht und was jemand sagt, wenn der Zeiger oben ist und die Nadel nicht im Grünen
             szene[t.typ] = zusammen(d, zeilen)
+            continue
+        if t.typ == 'zwerg' and szene['handgriff'] == 'zwerge':
+            # `+zwerg winkt nr=22`, darunter, was auf seinem Schild steht, und mit `! `, was man denkt, wenn es wieder hängt
+            szene.setdefault('zwerge', []).append(
+                {'id': t.id} | {k: wert(v) for k, v in t.werte.items()} | {'text': zusammen(d, zeilen)} | ({'gut': zusammen(d, t.worte_text('!'))} if t.worte_text('!') else {}))
+            continue
+        if t.typ == 'daneben' and szene['handgriff'] == 'zwerge':
+            # was man denkt, wenn das Schild nicht passt, der Reihe nach
+            szene.setdefault('falsch', []).append(zusammen(d, zeilen))
             continue
         if t.typ == 'zeichen' and szene['handgriff'] == 'bilderschrift':
             # `+zeichen vogel`, darunter, was einem dazu einfällt, wenn man das falsche antippt

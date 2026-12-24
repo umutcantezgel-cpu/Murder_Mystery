@@ -485,6 +485,29 @@ const waehlSzene = <String, Object?>{
   'falsch': ['Der Zahnarzt.', 'Die Zeitansage.'],
 };
 
+/// Zwölf Zwerge ohne Schild. Drei davon haben dieselbe Nummer auf dem Fuß.
+const zwergeSzene = <String, Object?>{
+  'handgriff': 'zwerge',
+  'id': 'zwerge',
+  'titel': 'Zwölf Schilder',
+  'auftrag': 'Häng jedem Zwerg sein Schild um.',
+  'falsch': ['Das passt nicht.', 'Das auch nicht.'],
+  'zwerge': [
+    {'id': 'angelt', 'nr': 8, 'text': 'Fischt ohne Gewässer.', 'gut': 'Der Fisch ist aus Gips.'},
+    {'id': 'winkt', 'nr': 22, 'text': 'Unerlaubtes Winken.'},
+    {'id': 'pilz', 'nr': 5, 'text': 'Dauersitz ohne Baugenehmigung.'},
+    {'id': 'trompetet', 'nr': 17, 'text': 'Hält die Mittagsruhe nicht ein.'},
+    {'id': 'zunge', 'nr': 22, 'text': 'Hat dem Vorsitzenden die Zunge gezeigt.'},
+    {'id': 'bart', 'nr': 11, 'text': 'Überschreitet die erlaubte Wuchshöhe.'},
+    {'id': 'ruecken', 'nr': 3, 'text': 'Kehrt dem Vorsitzenden den Rücken zu.'},
+    {'id': 'giesst', 'nr': 29, 'text': 'Gießt vor acht Uhr abends.'},
+    {'id': 'dritter', 'nr': 22, 'text': 'Dritter Zwerg in einem Garten.'},
+    {'id': 'schlaeft', 'nr': 14, 'text': 'Hält die Mittagsruhe den ganzen Tag ein.'},
+    {'id': 'farbe', 'nr': 6, 'text': 'Farbe nicht genehmigt.'},
+    {'id': 'liest', 'nr': 26, 'text': 'Liest die Blattlaus.'},
+  ],
+};
+
 /// Dreimal dasselbe Zeichen, einmal davon unter Staub.
 const bilderschriftSzene = <String, Object?>{
   'handgriff': 'bilderschrift',
@@ -493,8 +516,8 @@ const bilderschriftSzene = <String, Object?>{
   'auftrag': 'Such das runde Zeichen mit dem Büschel.',
   'gesucht': 'zwiebel',
   'wand':
-      'vogel schilf welle tuer auge mund eule zwiebel korb arm schilf sonne brot welle knospe schlange bein topf feder kaefer mund welle* schleife vogel '
-      'topf arm sonne schilf zwiebel* tuer auge eule welle korb knospe brot schlange mund topf* feder bein schilf sonne vogel zwiebel tuer welle kaefer',
+      'vogel,schilf,welle,tuer,auge,mund,eule,zwiebel,korb,arm,schilf,sonne,brot,welle,knospe,schlange,bein,topf,feder,kaefer,mund,welle*,schleife,vogel,'
+      'topf,arm,sonne,schilf,zwiebel*,tuer,auge,eule,welle,korb,knospe,brot,schlange,mund,topf*,feder,bein,schilf,sonne,vogel,zwiebel,tuer,welle,kaefer',
   'zeichen': [
     {'id': 'vogel', 'text': 'Ein Vogel.'},
     {'id': 'topf', 'text': 'Ein Topf.'},
