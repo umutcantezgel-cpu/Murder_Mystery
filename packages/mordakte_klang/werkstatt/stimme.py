@@ -330,6 +330,22 @@ def kapitel(repo, arbeit, *nur, lesen=kapitelzeilen):
     print({a.split('/')[1]: f"{len(t)} Zeilen, {sum(len(x.split()) for x in t.values())} Wörter" for a, t in alle.items()}, len(liste(arbeit)), 'Abschnitte')
 
 
+def luecken(repo, arbeit, *nur):
+    """Textliste mit allem, was in den Bändern noch fehlt: neue und geänderte Zeilen, Handgriffe mit. Danach wie immer
+    `sprechen`, `pruefen` und `baender`, die gültigen Zeilen bleiben im Band."""
+    alle = {}
+    for lesen in (kapitelzeilen, griffzeilen):
+        kapitel(repo, arbeit, *nur, lesen=lesen)
+        for platz, t in lade(arbeit).items():
+            da = bandinhalt(repo / 'assets/klang/stimme' / ('' if KURZ == 'de' else KURZ) / platz.split('/')[1] / 'zeilen.band')
+            for k, x in t.items():
+                wo, wer, nr, *rest = k.split('|')
+                if str(pruefsumme(f'{wer}: {x}')) not in da:
+                    alle.setdefault(platz, {})['|'.join([wo, wer, f"{'g' if lesen is griffzeilen else ''}{nr}", *rest])] = x
+    (arbeit / 'texte.json').write_text(json.dumps(alle, ensure_ascii=False, indent=1))
+    print('Es fehlen:', {a.split('/')[1]: len(t) for a, t in alle.items()}, len(liste(arbeit)), 'Abschnitte')
+
+
 def wachen(repo, arbeit, *nur):
     """Die Wachen der Nachteinsätze (assets/klang/wachrufe.json), je Haus ein Band `wachen_<haus>` wie bei den Kapiteln.
     Vor sich hin brummt man leiser als man ruft. `wie` heißt: dieselbe Person wie jene, nur in einer anderen Nacht."""
@@ -1110,4 +1126,4 @@ if __name__ == '__main__':
     if rest and rest[-1].startswith('--sprache='):
         KURZ = rest.pop().split('=')[1]
         STIMME, SPRACHE = SPRACHEN[KURZ]
-    {f.__name__: f for f in (texte, kapitel, griffe, wachen, post, sprechen, pruefen, atem, packen, baender, hoehen)}[befehl](*[Path(r) if '/' in r and not re.fullmatch(r'\d+/\d+', r) else r for r in rest])
+    {f.__name__: f for f in (texte, kapitel, griffe, luecken, wachen, post, sprechen, pruefen, atem, packen, baender, hoehen)}[befehl](*[Path(r) if '/' in r and not re.fullmatch(r'\d+/\d+', r) else r for r in rest])
