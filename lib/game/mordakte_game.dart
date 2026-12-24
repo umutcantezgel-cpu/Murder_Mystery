@@ -933,6 +933,8 @@ class MordakteGame extends Game with KeyboardEvents {
 
   @override
   KeyEventResult onKeyEvent(KeyEvent event, Set<LogicalKeyboardKey> keysPressed) {
+    // Steuert gerade jemand anderes (die Kamera im Anschlag, ein Film), gehören ihm auch die Tasten.
+    if (begleitet) return KeyEventResult.ignored;
     final k = event.logicalKey;
     if (k == LogicalKeyboardKey.keyE || k == LogicalKeyboardKey.space || k == LogicalKeyboardKey.enter) {
       if (event is KeyDownEvent) triggerAction();

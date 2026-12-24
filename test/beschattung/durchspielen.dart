@@ -111,12 +111,18 @@ Future<MetaStore> spieleDurch(WidgetTester t, Beschattungsauftrag a, {GlobalKey?
       if (wer != null) spiel.zieleAuf(k.imBild(wer));
       await t.pump(const Duration(milliseconds: 33));
       if (k.aufnahmen.isEmpty) await bild?.call('5_sucher');
-      final fertig = spiel.ausloesen();
+      // Am PC mit der Taste, die danebensteht.
+      Future<void>? fertig;
+      if (t.view.physicalSize.width > 1000) {
+        await t.sendKeyEvent(LogicalKeyboardKey.enter);
+      } else {
+        fertig = spiel.ausloesen();
+      }
       for (var i = 0; i < 6; i++) {
         await t.pump(const Duration(milliseconds: 16));
         await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 30)));
       }
-      await t.runAsync(() => fertig);
+      if (fertig case final f?) await t.runAsync(() => f);
       await t.pump(const Duration(milliseconds: 33));
       final da = k.aufnahmen.last.augenblicke.keys.toSet();
       expect(da.intersection(nochOffen), isNotEmpty, reason: 'Das Bild zeigt nichts von $nochOffen');
