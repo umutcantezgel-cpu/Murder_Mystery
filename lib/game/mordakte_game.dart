@@ -1193,9 +1193,9 @@ class MordakteGame extends Game with KeyboardEvents {
   bool _bestellt = false;
   double _verdecktSeit = 0;
 
-  /// Das stehende Bild der verdeckten Welt.
+  /// Das stehende Bild der verdeckten Welt. Wer zu Beginn eines Kapitels hereinkommt, geht erst zu Ende.
   Image? _stehbild;
-  bool get _steht => Schonung.an && _verdeckt && bereit.value && _verdecktSeit > 0.7 && (_stillstand || _verdecktSeit > 2.5) && (ueberholteStuecke == 0 || _verdecktSeit > 8);
+  bool get _steht => Schonung.an && _verdeckt && bereit.value && _me?.moving != true && _verdecktSeit > 0.7 && (_stillstand || _verdecktSeit > 2.5) && (ueberholteStuecke == 0 || _verdecktSeit > 8);
 
   /// So viele Stücke der Welt sind noch nicht auf dem neuen Stand. Vorher bleibt sie nicht stehen:
   /// Alte und neue Stücke stießen sonst mit geraden Kanten aneinander.

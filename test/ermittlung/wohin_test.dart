@@ -77,7 +77,7 @@ void main() {
   testWidgets('Nennt das Ziel nichts, weisen höchstens drei Pfeile auf das Nächste, und Namen fallen erst mit der Hilfe', (t) async {
     final g = (await t.runAsync(() async => (await Ermittlungen.verzeichnis()).lade('geschichte_01', mitgenommen: const {})))!;
     final verhoer = g.kapitel.verhoere.first;
-    final s = ErmittlungsStand(g.kapitel, gemeinsam: {'f_ausweis', 'ereignis:streit', ...verhoer.wenn}, mitgebracht: g.mitgebracht);
+    final s = ErmittlungsStand(g.kapitel, gemeinsam: {'m_vorspann', 'f_ausweis', 'ereignis:streit', ...verhoer.wenn}, mitgebracht: g.mitgebracht);
     final karte = ErmittlungsKarte(g.daten, s, onZiel: ({stelle, person}) {});
     final game = MordakteGame(session: karte);
     await t.pumpWidget(Directionality(textDirection: TextDirection.ltr, child: GameWidget(game: game)));
