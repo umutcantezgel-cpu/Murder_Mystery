@@ -10586,6 +10586,22 @@ class LEn extends L {
       'Wrong number. Read the note once more.';
 
   @override
+  String get handgriff_einschenken_hilfe =>
+      'Hold the pot and pull down to tilt it. Fill each cup up to the line.';
+
+  @override
+  String get handgriff_einschenken_daneben =>
+      'That missed. Good thing there’s a cloth lying there.';
+
+  @override
+  String get handgriff_einschenken_voll =>
+      'Too full! Tap the cup and sip a little off.';
+
+  @override
+  String get handgriff_einschenken_tipp =>
+      'Up to the bright line, and then let go in time.';
+
+  @override
   String get handgriff_schere_hilfe =>
       'Pick up the scissors, set them down at the start and guide them slowly along the line.';
 

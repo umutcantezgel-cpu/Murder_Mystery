@@ -937,11 +937,36 @@ marlies: Dazu habe ich leider keinen Zettel.
 = The coffee pot
 Eine blaue Kanne mit einem Sprung, zwei Tassen und eine leere Dose. Auf der Dose steht: „Notfall.“ Darin liegt ein Zettel: „Der Notfall ist eingetreten. B.“
 = A blue pot with a crack in it, two cups and an empty tin. The tin says: “Emergency.” Inside is a note: “The emergency has occurred. B.”
-+griff kochen wenn=ereignis:e_runde
++griff kochen wenn=ereignis:e_runde raetsel=r_kaffee9
 # Kaffee kochen
 = Make some coffee
 Du hast ein halbes Pfund aus der Konditorei mitgebracht. Du kochst viel zu viel. Man weiß ja nicht, wie lange es dauert.
 = You have brought half a pound from the cake shop. You make far too much. You never know how long it will take.
+@raetsel r_kaffee9 art=handgriff
+# Zwei Tassen, eine Kanne
+= Two cups, one pot
+Schenk beide ein, ganz ohne zu tropfen.
+= Pour both of them, without a single drip.
+$ handgriff: "einschenken"
+$ ort: "stube"
+$ farbe: "blau"
++tasse du ziel=0.6
+# Du
+= You
+Deine ist nicht ganz voll. Du willst ja nur sitzen und warten.
+= Yours isn't quite full. All you want to do is sit and wait.
++tasse marlies ziel=0.85
+# Marlies
+= Marlies
+Ihre ist fast voll. Wer viel zu sagen hat, braucht lange zum Austrinken.
+= Hers is almost full. People with a lot to say take a long time to finish.
++verschuettet
+Ein Tropfen läuft außen am Sprung entlang. Die Kanne ist auch nicht mehr die Jüngste.
+= A drop runs down the outside, along the crack. The pot isn't getting any younger either.
+? Zieh die Kanne nach unten, dann neigt sie sich. Je leerer sie ist, desto weiter.
+= Pull the pot down and it tilts. The emptier it is, the further you need to go.
+? Lass los, kurz bevor der helle Strich erreicht ist.
+= Let go just before you reach the bright line.
 @ereignis e_warten wenn=m_herein zu=am_schreibtisch_tau
 # Die Methode
 = The Method

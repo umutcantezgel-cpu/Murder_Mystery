@@ -485,6 +485,21 @@ const waehlSzene = <String, Object?>{
   'falsch': ['Der Zahnarzt.', 'Die Zeitansage.'],
 };
 
+/// Eine für dich und eine für den, der reden soll. Die zweite ist sehr voll.
+const einschenkSzene = <String, Object?>{
+  'handgriff': 'einschenken',
+  'id': 'einschenken',
+  'titel': 'Zwei Tassen',
+  'auftrag': 'Schenk beide ein.',
+  'ort': 'diner',
+  'kanne': 'glas',
+  'verschuettet': 'Marcy reicht dir einen Lappen.',
+  'tassen': [
+    {'id': 'du', 'name': 'Du', 'ziel': 0.7, 'text': 'Eine für dich.'},
+    {'id': 'gast', 'name': 'Wer reden will', 'ziel': 0.9, 'text': 'Und eine für den Hocker daneben.'},
+  ],
+};
+
 /// Kurz vor elf. Der letzte Regler ist ein Mikrofon.
 const reglerSzene = <String, Object?>{
   'handgriff': 'regler',

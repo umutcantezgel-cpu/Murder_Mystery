@@ -180,7 +180,7 @@ def griffzeilen(k):
         for x in [*h.get('funde', ()), *h.get('dinge', ()), *h.get('stellen', ()), *h.get('ziele', ()), *h.get('abdruecke', ()), *([h['versteck']] if isinstance(h.get('versteck'), dict) else ())]:
             if isinstance(x, dict) and x.get('text'):
                 yield 'fund', '', x['text']
-        for x in [*h.get('blicke', ()), *h.get('paare', ()), *h.get('zaehler', ()), *({'text': x.get('raus')} for x in h.get('zaehler', ())), *h.get('buechsen', ()), {'text': h.get('ausgerollt')}, {'text': h.get('wechsel')}, {'text': h.get('kurbel')}, *({'text': h.get(w)} for w in ('hoert', 'pfeift', 'nochmal')), *({'text': z} for z in (h.get('falsch') if isinstance(h.get('falsch'), list) else ())),
+        for x in [*h.get('blicke', ()), *h.get('paare', ()), *h.get('zaehler', ()), *({'text': x.get('raus')} for x in h.get('zaehler', ())), *h.get('buechsen', ()), {'text': h.get('ausgerollt')}, {'text': h.get('wechsel')}, {'text': h.get('kurbel')}, *({'text': h.get(w)} for w in ('hoert', 'pfeift', 'nochmal', 'verschuettet')), *h.get('tassen', ()), *({'text': z} for z in (h.get('falsch') if isinstance(h.get('falsch'), list) else ())),
                   *({'text': x.get(w)} for x in h.get('leitungen', ()) for w in ('ruf', 'gut')), *({'text': x.get('falsch')} for x in h.get('anschluesse', ()))]:
             if isinstance(x, dict) and x.get('text'):
                 yield 'fund', '', x['text']

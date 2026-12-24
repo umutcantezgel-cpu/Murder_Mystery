@@ -143,6 +143,9 @@ enum HandgriffArt {
   /// Einen schweren Regler am Mischpult hochschieben und die Nadel im Grünen halten.
   regler,
 
+  /// Kaffee oder Tee einschenken, jede Tasse bis zum Strich.
+  einschenken,
+
   /// Eine Nummer vom Zettel erraten und auf einer Wählscheibe wählen.
   waehlscheibe,
 

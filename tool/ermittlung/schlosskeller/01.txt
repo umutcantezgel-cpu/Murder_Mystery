@@ -226,11 +226,38 @@ Warmer Staub und ein Hauch von Abenteuer.
 = The big tea urn
 Er blubbert wie ein zufriedenes Tier. Damir hat ihm eine Serviette um den Hals gebunden.
 = It bubbles like a contented animal. Damir has tied a napkin around its neck.
-+griff trinken
++griff trinken raetsel=r_tee1
 # Ein Glas Tee nehmen
 = Take a glass of tea
 Schwarz, heiß und süßer als nötig. Damir nickt dir zu, als hättest du einen Test bestanden.
 = Black, hot and sweeter than necessary. Damir nods at you as if you had passed a test.
+@raetsel r_tee1 art=handgriff
+# Damirs Tee
+= Damir’s tea
+Schenk zwei Gläser ein. Damir sieht dir dabei zu.
+= Pour two glasses. Damir is watching you do it.
+$ handgriff: "einschenken"
+$ ort: "stube"
+$ was: "tee"
+$ gefaess: "glas"
+$ farbe: "messing"
++tasse damir ziel=0.8
+# Damir
+= Damir
+Damir hält sein Glas gegen die Lampe. Die Farbe scheint zu stimmen.
+= Damir holds his glass up to the lamp. The colour seems to be right.
++tasse du ziel=0.8
+# Du
+= You
+Oben bleibt ein Rand frei. Daran hält man das Glas, ohne sich die Finger zu verbrennen.
+= A rim stays empty at the top. That is where you hold the glass without burning your fingers.
++verschuettet
+Damir schließt kurz die Augen. „Macht nichts“, sagt er sehr tapfer.
+= Damir closes his eyes for a moment. “It doesn’t matter,” he says very bravely.
+? Zieh die Kanne nach unten, dann neigt sie sich. Lass los, kurz bevor der Strich erreicht ist.
+= Pull the pot down and it tilts. Let go just before you reach the line.
+? Zu voll? Tipp das Glas an und trink einen Schluck ab.
+= Too full? Tap the glass and sip a little off.
 
 @stelle buffet_links ort=am_linken_buffet
 # Der linke Buffettisch

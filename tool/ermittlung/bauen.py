@@ -405,6 +405,14 @@ def handgriff(d, b, felder, kapitel):
             # `regler`: was man hört, sobald er offen ist, was bei zu viel geschieht und was jemand sagt, wenn der Zeiger oben ist und die Nadel nicht im Grünen
             szene[t.typ] = zusammen(d, zeilen)
             continue
+        if t.typ == 'tasse' and szene['handgriff'] == 'einschenken':
+            # `+tasse frank ziel=0.95` mit `# Frank` (auch ohne) und darunter, was geschieht, wenn sie richtig voll ist
+            szene.setdefault('tassen', []).append({'id': t.id, 'name': titel(t) if t.worte_text('#') else '', 'ziel': wert(t.werte.get('ziel', '0.8')), 'text': zusammen(d, zeilen) if zeilen else ''})
+            continue
+        if t.typ == 'verschuettet' and szene['handgriff'] == 'einschenken':
+            # was jemand sagt oder tut, wenn etwas danebengeht
+            szene['verschuettet'] = zusammen(d, zeilen)
+            continue
         if t.typ == 'zettel' and szene['handgriff'] == 'waehlscheibe':
             # `waehlscheibe`: was auf dem Zettel mit der Nummer steht, Zeile für Zeile
             szene['zettel'] = zeilen

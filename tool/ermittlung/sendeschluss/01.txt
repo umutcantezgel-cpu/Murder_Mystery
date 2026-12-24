@@ -1079,11 +1079,37 @@ quast: Ich bin schon tot. Ich darf nichts mehr sagen.
 = The canteen counter
 Hier riecht es nach Erbsensuppe und nach Kaffee. Unter einem Tuch stehen Schnittchen für die Feier, bewacht von einem Zettel: „Ich habe sie gezählt.“
 = It smells of pea soup and coffee. Under a cloth are the sandwiches for the party, guarded by a note: “I have counted them.”
-+griff kaffee wenn=ereignis:e_acht
++griff kaffee wenn=ereignis:e_acht raetsel=r_kaffee1
 # Einen Kaffee mitnehmen
 = Take a coffee with you
 Du nimmst zwei. Einen für dich und einen für den, der sich als Nächstes neben dich setzt. Das ist deine ganze Methode, und sie hat dir noch nie jemand geglaubt.
 = You take two. One for you, and one for whoever sits down next to you. That is your entire method, and nobody has ever believed you.
+@raetsel r_kaffee1 art=handgriff
+# Kaffee für zwei
+= Coffee for two
+Schenk zwei Becher ein, bevor die Türen zugehen.
+= Fill two mugs before the doors close.
+$ handgriff: "einschenken"
+$ uhr: "20:10"
+$ farbe: "silber"
+$ tassen_farbe: "gruen"
++tasse du ziel=0.75
+# Für dich
+= For you
+Der Kaffee ist so dünn, dass man den Boden sieht. Die Nacht wird lang genug.
+= The coffee is so thin that you can see the bottom. The night will be long enough.
++tasse jemand ziel=0.75
+# Für irgendwen
+= For someone
+Irgendjemand setzt sich immer.
+= Someone always sits down.
++verschuettet
+Neben den Schnittchen liegt noch ein Zettel. „Der Lappen hängt links“, steht darauf.
+= There is another note next to the sandwiches. “The cloth is on the left,” it says.
+? Zieh die Kanne nach unten, dann neigt sie sich. Lass los, kurz bevor der Strich erreicht ist.
+= Pull the pot down and it tilts. Let go just before you reach the line.
+? Zu voll? Tipp den Becher an und trink einen Schluck ab.
+= Too full? Tap the mug and sip a little off.
 @ereignis e_rotlicht wenn=griff:theke.kaffee zeit=nacht zu=am_beraterstuhl
 # Rotlicht
 = Red Light

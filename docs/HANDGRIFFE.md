@@ -604,6 +604,25 @@ jemand anderen am Apparat.
 | `farbe` | `grau`, `schwarz`, `gruen`, `rot`, `elfenbein` |
 | `herz` | in das wievielte Kästchen jemand ein Herz gemalt hat (0: keines) |
 
+## `einschenken`: Kaffee und Tee
+
+Eine Kanne und eine bis sieben Tassen, im Schnitt gezeichnet, damit man sieht, wie es steigt. Kanne festhalten und
+nach unten ziehen: Sie neigt sich, und es läuft. Je leerer sie wird, desto weiter muss man sie neigen. Jede Tasse hat
+einen hellen Strich, bis dorthin soll sie voll sein. Ist sie zu voll, tippt man sie an und trinkt einen Schluck ab.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `titel`, `auftrag`, `ende`, `id`, `hilfen` | wie oben |
+| `tassen` | `id`, `name` (Schild davor, darf fehlen), `ziel` (0.2 bis 0.95, eins ist der Rand), `text`, wenn sie stimmt |
+| `was` | `kaffee` (sonst) oder `tee` |
+| `kalt` | `true`: dunkler Tee, und es dampft nicht |
+| `gefaess` | `glas` für geschwungene Teegläser, `glaeschen` für eine Probe, sonst Becher |
+| `kanne`, `farbe` | `glas` oder Blech in `creme`, `blau`, `gruen`, `messing`, `silber` |
+| `tassen_farbe` | dieselben Farben für die Becher |
+| `ort` | `diner` (Kacheln), `stube` (Holzwand), sonst eine Kantine |
+| `uhr` | eine Küchenuhr an der Wand, `"20:10"` |
+| `verschuettet` | was jemand sagt, wenn etwas danebengeht |
+
 ## `regler`: ein schwerer Regler am Mischpult
 
 Schwarzes Blech, weiße Griffe, ein beleuchtetes Zeigerinstrument und eine Uhr. Man schiebt den Regler ganz rechts

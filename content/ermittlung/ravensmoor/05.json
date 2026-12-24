@@ -337,7 +337,8 @@
      ],
      "gibt": [
       "f_teeprobe"
-     ]
+     ],
+     "raetsel": "r_teeprobe"
     }
    ]
   },
@@ -1607,6 +1608,37 @@
   }
  ],
  "raetsel": [
+  {
+   "id": "r_teeprobe",
+   "art": "handgriff",
+   "titel": "Ein Fingerbreit Tee",
+   "text": [],
+   "hilfen": [
+    "Zieh die Kanne nach unten, dann neigt sie sich. Ein wenig genügt.",
+    "Bis zum hellen Strich, und dann rechtzeitig loslassen."
+   ],
+   "geloest": [],
+   "szene": {
+    "titel": "Ein Fingerbreit Tee",
+    "auftrag": "Gieß ein wenig in das Gläschen. Der Rest bleibt in der Kanne.",
+    "handgriff": "einschenken",
+    "ort": "stube",
+    "was": "tee",
+    "kalt": true,
+    "gefaess": "glaeschen",
+    "farbe": "silber",
+    "tassen": [
+     {
+      "id": "probe",
+      "name": "",
+      "ziel": 0.45,
+      "text": "Ein Fingerbreit. Er läuft langsam, viel langsamer als Tee sonst läuft."
+     }
+    ],
+    "verschuettet": "Ein Tropfen landet auf dem Schreibtisch. Er klebt sofort fest."
+   },
+   "funde": {}
+  },
   {
    "id": "r_probe",
    "art": "reihe",

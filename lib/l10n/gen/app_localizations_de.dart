@@ -10628,6 +10628,22 @@ class LDe extends L {
       'Falsch verbunden. Lies den Zettel noch einmal.';
 
   @override
+  String get handgriff_einschenken_hilfe =>
+      'Halt die Kanne fest und zieh nach unten, dann neigt sie sich. Schenk jede Tasse bis zum Strich ein.';
+
+  @override
+  String get handgriff_einschenken_daneben =>
+      'Das ging daneben. Gut, dass ein Lappen daliegt.';
+
+  @override
+  String get handgriff_einschenken_voll =>
+      'Zu voll! Tipp die Tasse an und trink einen Schluck ab.';
+
+  @override
+  String get handgriff_einschenken_tipp =>
+      'Bis zum hellen Strich, und dann rechtzeitig loslassen.';
+
+  @override
   String get handgriff_schere_hilfe =>
       'Nimm die Schere, setz sie an und führ sie langsam an der Linie entlang.';
 

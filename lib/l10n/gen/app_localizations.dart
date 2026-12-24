@@ -17333,6 +17333,30 @@ abstract class L {
   /// **'Falsch verbunden. Lies den Zettel noch einmal.'**
   String get handgriff_waehlen_falsch;
 
+  /// Handgriff Einschenken (Kanne über Tassen neigen)
+  ///
+  /// In de, this message translates to:
+  /// **'Halt die Kanne fest und zieh nach unten, dann neigt sie sich. Schenk jede Tasse bis zum Strich ein.'**
+  String get handgriff_einschenken_hilfe;
+
+  /// Handgriff Einschenken (Kanne über Tassen neigen)
+  ///
+  /// In de, this message translates to:
+  /// **'Das ging daneben. Gut, dass ein Lappen daliegt.'**
+  String get handgriff_einschenken_daneben;
+
+  /// Handgriff Einschenken (Kanne über Tassen neigen)
+  ///
+  /// In de, this message translates to:
+  /// **'Zu voll! Tipp die Tasse an und trink einen Schluck ab.'**
+  String get handgriff_einschenken_voll;
+
+  /// Handgriff Einschenken (Kanne über Tassen neigen)
+  ///
+  /// In de, this message translates to:
+  /// **'Bis zum hellen Strich, und dann rechtzeitig loslassen.'**
+  String get handgriff_einschenken_tipp;
+
   /// Handgriff Aufschneiden (mit der Schere an einer Kante entlang)
   ///
   /// In de, this message translates to:
