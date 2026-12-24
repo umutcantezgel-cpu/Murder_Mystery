@@ -122,7 +122,7 @@ class LDe extends L {
 
   @override
   String get party_solo_rollen_start =>
-      'Du ermittelst, die Gäste spielt das Spiel. Ihre Dossiers bleiben zu. Was du wissen musst, hörst du in den Runden.';
+      'Du ermittelst, und das Spiel übernimmt die Gäste. Ihre Dossiers bleiben zu. Was du wissen musst, hörst du in den Runden.';
 
   @override
   String get party_solo_rollen_marke => 'Heute Abend dabei';
