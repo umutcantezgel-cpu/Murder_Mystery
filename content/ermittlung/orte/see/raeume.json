@@ -1,0 +1,2042 @@
+{
+ "settingId": "see",
+ "massstab": "1 Kachel = 1 Meter; x nach Osten, y nach Süden.",
+ "raster": {
+  "breite": 43,
+  "hoehe": 38
+ },
+ "rooms": [
+  {
+   "id": "fruehstueck",
+   "name": "Frühstücksraum",
+   "anzeigename": "Frühstücksraum",
+   "widthMeters": 10,
+   "rechteck": {
+    "x": 1,
+    "y": 1,
+    "b": 10,
+    "l": 5
+   },
+   "boden": "planks",
+   "features": [
+    "drei Tische",
+    "Stuhl am Fenster",
+    "Klavier"
+   ],
+   "beschreibung": "Drei Tische mit gebügelten Decken. Am Fenster steht ein Stuhl, auf den sich keiner setzt. Er wird trotzdem jeden Tag abgestaubt."
+  },
+  {
+   "id": "pensionskueche",
+   "name": "Pensionsküche",
+   "anzeigename": "Pensionsküche",
+   "widthMeters": 6,
+   "rechteck": {
+    "x": 12,
+    "y": 1,
+    "b": 6,
+    "l": 5
+   },
+   "boden": "tiles",
+   "features": [
+    "Eierkocher",
+    "Herd",
+    "Bord mit Tassen"
+   ],
+   "beschreibung": "Ein Herd, ein Eierkocher und eine Uhr, die nur bis sechs Minuten zählt. Länger dauert hier nichts."
+  },
+  {
+   "id": "diele",
+   "name": "Diele",
+   "anzeigename": "Diele",
+   "widthMeters": 7,
+   "rechteck": {
+    "x": 19,
+    "y": 1,
+    "b": 7,
+    "l": 5
+   },
+   "boden": "carpet",
+   "features": [
+    "Schlüsselbrett",
+    "Gästebuch",
+    "Standuhr"
+   ],
+   "beschreibung": "Ein Schlüsselbrett mit vier Haken, ein Gästebuch und ein Teppich, der Gäste schon an der Tür langsamer macht."
+  },
+  {
+   "id": "zimmer_vier",
+   "name": "Zimmer vier",
+   "anzeigename": "Zimmer vier",
+   "widthMeters": 8,
+   "rechteck": {
+    "x": 27,
+    "y": 1,
+    "b": 8,
+    "l": 5
+   },
+   "boden": "planks",
+   "features": [
+    "Bett am Fenster",
+    "Notenblatt",
+    "Wollsocken"
+   ],
+   "beschreibung": "Das Zimmer mit der Amsel. Unter dem Fenster stehen zwei Paar Hausschuhe und warten auf nichts Besonderes."
+  },
+  {
+   "id": "garten_see",
+   "name": "Garten am Ufer",
+   "anzeigename": "Garten am Ufer",
+   "widthMeters": 34,
+   "rechteck": {
+    "x": 1,
+    "y": 7,
+    "b": 34,
+    "l": 5
+   },
+   "boden": "grass",
+   "features": [
+    "Apfelbaum",
+    "Wäscheleine",
+    "Gartentisch"
+   ],
+   "beschreibung": "Gras bis ans Wasser und ein Apfelbaum, in dem jemand wohnt, der um fünf aufsteht."
+  },
+  {
+   "id": "steg",
+   "name": "Steg",
+   "anzeigename": "Steg",
+   "widthMeters": 5,
+   "rechteck": {
+    "x": 13,
+    "y": 13,
+    "b": 5,
+    "l": 3
+   },
+   "boden": "planks",
+   "features": [
+    "Poller",
+    "Laterne"
+   ],
+   "beschreibung": "Bohlen, zwei Poller und ein Schild. Auf dem Schild steht, wer hier nicht anlegen darf."
+  },
+  {
+   "id": "schiff_achterdeck",
+   "name": "Achterdeck",
+   "anzeigename": "Achterdeck",
+   "widthMeters": 7,
+   "rechteck": {
+    "x": 1,
+    "y": 17,
+    "b": 7,
+    "l": 11
+   },
+   "boden": "planks",
+   "features": [
+    "Decken",
+    "Lautsprecher",
+    "Angelplatz"
+   ],
+   "beschreibung": "Hinten ist es am ruhigsten. Hier sitzen die Leute, die lieber sehen, wo sie herkommen."
+  },
+  {
+   "id": "schiff_sonnendeck",
+   "name": "Sonnendeck",
+   "anzeigename": "Sonnendeck",
+   "widthMeters": 17,
+   "rechteck": {
+    "x": 9,
+    "y": 17,
+    "b": 17,
+    "l": 5
+   },
+   "boden": "planks",
+   "features": [
+    "Liegestühle",
+    "Lampions",
+    "Fernrohr"
+   ],
+   "beschreibung": "Zwei Reihen Liegestühle unter Lampions. Tagsüber Sonne, abends Sterne, und beides kostet nichts extra."
+  },
+  {
+   "id": "schiff_ruderhaus",
+   "name": "Ruderhaus",
+   "anzeigename": "Ruderhaus",
+   "widthMeters": 8,
+   "rechteck": {
+    "x": 27,
+    "y": 17,
+    "b": 8,
+    "l": 5
+   },
+   "boden": "planks",
+   "features": [
+    "Steuerrad",
+    "Funkgerät",
+    "Kartentisch"
+   ],
+   "beschreibung": "Ein Steuerrad, ein Funkgerät und ein Schild: „Nicht mit dem Kapitän sprechen.“ Darunter steht: „Er antwortet sowieso nicht.“"
+  },
+  {
+   "id": "schiff_maschine",
+   "name": "Maschinenraum",
+   "anzeigename": "Maschinenraum",
+   "widthMeters": 5,
+   "rechteck": {
+    "x": 9,
+    "y": 23,
+    "b": 5,
+    "l": 5
+   },
+   "boden": "concrete",
+   "features": [
+    "Schiffsdiesel",
+    "Werkbank",
+    "Ölkannen"
+   ],
+   "beschreibung": "Ein grüner Diesel, so groß wie ein Klavier, und genauso oft gestimmt."
+  },
+  {
+   "id": "schiff_kajuete",
+   "name": "Kajüte",
+   "anzeigename": "Kajüte",
+   "widthMeters": 4,
+   "rechteck": {
+    "x": 15,
+    "y": 23,
+    "b": 4,
+    "l": 5
+   },
+   "boden": "carpet",
+   "features": [
+    "Koje",
+    "Bordbücher",
+    "Bullauge"
+   ],
+   "beschreibung": "Eine Koje, ein Bord mit Büchern und zwei Haken an der Wand. An einem hängt eine Jacke. Der andere ist blank geputzt."
+  },
+  {
+   "id": "schiff_kombuese",
+   "name": "Kombüse",
+   "anzeigename": "Kombüse",
+   "widthMeters": 5,
+   "rechteck": {
+    "x": 20,
+    "y": 23,
+    "b": 5,
+    "l": 5
+   },
+   "boden": "tiles",
+   "features": [
+    "Kaffeemaschine",
+    "Kuchen",
+    "Durchreiche"
+   ],
+   "beschreibung": "So schmal, dass man sich zum Umrühren absprechen muss. Es riecht nach Kaffee und Pflaumenkuchen."
+  },
+  {
+   "id": "schiff_salon",
+   "name": "Salon",
+   "anzeigename": "Salon",
+   "widthMeters": 9,
+   "rechteck": {
+    "x": 26,
+    "y": 23,
+    "b": 9,
+    "l": 5
+   },
+   "boden": "parquet",
+   "features": [
+    "Tische",
+    "Klavier",
+    "Fahrplan von früher"
+   ],
+   "beschreibung": "Tische mit kleinen Lampen und ein gerahmter Fahrplan. Eine Haltestelle darauf ist mit dem Lineal durchgestrichen."
+  },
+  {
+   "id": "schiff_vordeck",
+   "name": "Vordeck",
+   "anzeigename": "Vordeck",
+   "widthMeters": 6,
+   "rechteck": {
+    "x": 36,
+    "y": 17,
+    "b": 6,
+    "l": 11
+   },
+   "boden": "planks",
+   "features": [
+    "Schiffsglocke",
+    "Ankerwinde",
+    "Bugbank"
+   ],
+   "beschreibung": "Hier ist das Schiff zu Ende und der See fängt an. Wer hier steht, redet leiser."
+  },
+  {
+   "id": "ruderboot",
+   "name": "Ruderboot",
+   "anzeigename": "Ruderboot",
+   "widthMeters": 3,
+   "rechteck": {
+    "x": 3,
+    "y": 29,
+    "b": 3,
+    "l": 6
+   },
+   "boden": "planks",
+   "features": [
+    "zwei Riemen",
+    "frische Farbe"
+   ],
+   "beschreibung": "Grün gestrichen, und zwar vor Kurzem. Man klebt ein wenig fest, wenn man zu lange nachdenkt."
+  },
+  {
+   "id": "badeinsel",
+   "name": "Badeinsel",
+   "anzeigename": "Badeinsel",
+   "widthMeters": 9,
+   "rechteck": {
+    "x": 7,
+    "y": 32,
+    "b": 9,
+    "l": 5
+   },
+   "boden": "planks",
+   "features": [
+    "Leiter",
+    "Tisch für zwei"
+   ],
+   "beschreibung": "Bohlen auf vier Tonnen, mitten im See. Tagsüber springen Kinder hinunter. Nachts springt niemand."
+  },
+  {
+   "id": "tretschwan",
+   "name": "Tretschwan",
+   "anzeigename": "Tretschwan",
+   "widthMeters": 3,
+   "rechteck": {
+    "x": 17,
+    "y": 33,
+    "b": 3,
+    "l": 3
+   },
+   "boden": "planks",
+   "features": [
+    "zwei Pedale",
+    "Postsack"
+   ],
+   "beschreibung": "Zwei Pedale, ein Lenkrad und ein sehr langer Hals. Schneller als Gehen ist es nicht."
+  }
+ ],
+ "tueren": [
+  {
+   "id": "kuechentuer_pension",
+   "name": "Schwingtür zur Küche",
+   "von": "fruehstueck",
+   "nach": "pensionskueche",
+   "kacheln": [
+    [
+     11,
+     3
+    ]
+   ],
+   "art": "Schwingtür",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "dielentuer",
+   "name": "Tür zur Diele",
+   "von": "pensionskueche",
+   "nach": "diele",
+   "kacheln": [
+    [
+     18,
+     3
+    ]
+   ],
+   "art": "weiße Holztür",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "tuer_vier",
+   "name": "Tür von Zimmer vier",
+   "von": "diele",
+   "nach": "zimmer_vier",
+   "kacheln": [
+    [
+     26,
+     3
+    ]
+   ],
+   "art": "Tür mit einer Messingvier",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "terrassentuer",
+   "name": "Terrassentür",
+   "von": "fruehstueck",
+   "nach": "garten_see",
+   "kacheln": [
+    [
+     5,
+     6
+    ]
+   ],
+   "art": "Glastür",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "haustuer_pension",
+   "name": "Haustür der Pension",
+   "von": "diele",
+   "nach": "garten_see",
+   "kacheln": [
+    [
+     22,
+     6
+    ]
+   ],
+   "art": "blaue Haustür",
+   "zustand": "offen",
+   "quietscht": true
+  },
+  {
+   "id": "stegpforte",
+   "name": "Pforte zum Steg",
+   "von": "garten_see",
+   "nach": "steg",
+   "kacheln": [
+    [
+     15,
+     12
+    ]
+   ],
+   "art": "kleine Pforte",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "gangway",
+   "name": "Laufplanke",
+   "von": "steg",
+   "nach": "schiff_sonnendeck",
+   "kacheln": [
+    [
+     15,
+     16
+    ]
+   ],
+   "art": "Laufplanke mit Geländer",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "heckpforte",
+   "name": "Pforte zum Achterdeck",
+   "von": "schiff_achterdeck",
+   "nach": "schiff_sonnendeck",
+   "kacheln": [
+    [
+     8,
+     19
+    ]
+   ],
+   "art": "Pforte in der Reling",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "ruderhaustuer",
+   "name": "Schiebetür zum Ruderhaus",
+   "von": "schiff_sonnendeck",
+   "nach": "schiff_ruderhaus",
+   "kacheln": [
+    [
+     26,
+     19
+    ]
+   ],
+   "art": "Schiebetür mit Messinggriff",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "brueckentuer",
+   "name": "Vordere Tür vom Ruderhaus",
+   "von": "schiff_ruderhaus",
+   "nach": "schiff_vordeck",
+   "kacheln": [
+    [
+     35,
+     19
+    ]
+   ],
+   "art": "schmale Tür",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "maschinentuer",
+   "name": "Schott zum Maschinenraum",
+   "von": "schiff_achterdeck",
+   "nach": "schiff_maschine",
+   "kacheln": [
+    [
+     8,
+     25
+    ]
+   ],
+   "art": "schwere Eisentür",
+   "zustand": "offen",
+   "quietscht": true
+  },
+  {
+   "id": "kajuetentuer",
+   "name": "Tür zur Kajüte",
+   "von": "schiff_maschine",
+   "nach": "schiff_kajuete",
+   "kacheln": [
+    [
+     14,
+     25
+    ]
+   ],
+   "art": "schmale Tür mit einem Haken",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "kombuesentuer",
+   "name": "Tür zur Kombüse",
+   "von": "schiff_kajuete",
+   "nach": "schiff_kombuese",
+   "kacheln": [
+    [
+     19,
+     25
+    ]
+   ],
+   "art": "halbe Tür",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "salontuer",
+   "name": "Durchgang zum Salon",
+   "von": "schiff_kombuese",
+   "nach": "schiff_salon",
+   "kacheln": [
+    [
+     25,
+     25
+    ]
+   ],
+   "art": "offener Durchgang",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "niedergang",
+   "name": "Niedergang",
+   "von": "schiff_sonnendeck",
+   "nach": "schiff_kombuese",
+   "kacheln": [
+    [
+     22,
+     22
+    ]
+   ],
+   "art": "steile Treppe",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "salontuer_vorn",
+   "name": "Schwingtür zum Vordeck",
+   "von": "schiff_salon",
+   "nach": "schiff_vordeck",
+   "kacheln": [
+    [
+     35,
+     25
+    ]
+   ],
+   "art": "Schwingtür mit Bullauge",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "bootspforte",
+   "name": "Pforte über dem Ruderboot",
+   "von": "schiff_achterdeck",
+   "nach": "ruderboot",
+   "kacheln": [
+    [
+     4,
+     28
+    ]
+   ],
+   "art": "Pforte mit einer Strickleiter",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "inselleiter",
+   "name": "Leiter zur Badeinsel",
+   "von": "ruderboot",
+   "nach": "badeinsel",
+   "kacheln": [
+    [
+     6,
+     33
+    ]
+   ],
+   "art": "nasse Leiter",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "schwanenbrett",
+   "name": "Brett zum Tretschwan",
+   "von": "badeinsel",
+   "nach": "tretschwan",
+   "kacheln": [
+    [
+     16,
+     34
+    ]
+   ],
+   "art": "schmales Brett",
+   "zustand": "offen",
+   "quietscht": false
+  }
+ ],
+ "einrichtung": [
+  {
+   "id": "buffet",
+   "name": "Anrichte mit dem Frühstück",
+   "typ": "cabinet",
+   "x": 2,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "buffet_2",
+   "name": "Anrichte mit Marmeladen",
+   "typ": "cabinet",
+   "x": 3,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "stuhl_am_fenster",
+   "name": "Der Stuhl am Fenster",
+   "typ": "armchair",
+   "x": 1,
+   "y": 5,
+   "blockiert": true
+  },
+  {
+   "id": "ftisch_1",
+   "name": "Frühstückstisch",
+   "typ": "table",
+   "x": 3,
+   "y": 3,
+   "blockiert": true
+  },
+  {
+   "id": "fstuhl_1",
+   "name": "Stuhl",
+   "typ": "chair",
+   "x": 2,
+   "y": 3,
+   "blockiert": true
+  },
+  {
+   "id": "fstuhl_2",
+   "name": "Stuhl",
+   "typ": "chair",
+   "x": 4,
+   "y": 3,
+   "blockiert": true
+  },
+  {
+   "id": "ftisch_2",
+   "name": "Frühstückstisch",
+   "typ": "table",
+   "x": 7,
+   "y": 3,
+   "blockiert": true
+  },
+  {
+   "id": "fstuhl_3",
+   "name": "Stuhl",
+   "typ": "chair",
+   "x": 6,
+   "y": 3,
+   "blockiert": true
+  },
+  {
+   "id": "fstuhl_4",
+   "name": "Stuhl",
+   "typ": "chair",
+   "x": 8,
+   "y": 3,
+   "blockiert": true
+  },
+  {
+   "id": "pensionsklavier",
+   "name": "Klavier mit einer Vase",
+   "typ": "piano",
+   "x": 9,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "fruehstueckslampe",
+   "name": "Lampe mit Fransen",
+   "typ": "lamp",
+   "x": 10,
+   "y": 5,
+   "blockiert": true
+  },
+  {
+   "id": "fruehstuecksfarn",
+   "name": "Farn",
+   "typ": "plant",
+   "x": 1,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "eierkocher",
+   "name": "Tisch mit dem Eierkocher",
+   "typ": "table",
+   "x": 15,
+   "y": 3,
+   "blockiert": true
+  },
+  {
+   "id": "pensionsherd",
+   "name": "Herd",
+   "typ": "stove",
+   "x": 13,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "pensionsspuele",
+   "name": "Spüle",
+   "typ": "sink",
+   "x": 14,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "pensionstassen",
+   "name": "Bord mit zwanzig Tassen",
+   "typ": "cabinet",
+   "x": 16,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "pensionseis",
+   "name": "Kühlschrank mit einem Zettel",
+   "typ": "fridge",
+   "x": 17,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "kuechenlampe_pension",
+   "name": "Küchenlampe",
+   "typ": "lamp",
+   "x": 12,
+   "y": 5,
+   "blockiert": true
+  },
+  {
+   "id": "schluesselbrett_pension",
+   "name": "Schlüsselbrett mit vier Haken",
+   "typ": "cabinet",
+   "x": 20,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "gaestebuch",
+   "name": "Empfang mit dem Gästebuch",
+   "typ": "counter",
+   "x": 22,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "dielenuhr",
+   "name": "Standuhr",
+   "typ": "clock",
+   "x": 24,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "dielenbank",
+   "name": "Bank für Stiefel",
+   "typ": "seat",
+   "x": 19,
+   "y": 5,
+   "blockiert": true
+  },
+  {
+   "id": "dielenlampe",
+   "name": "Dielenlampe",
+   "typ": "lamp",
+   "x": 25,
+   "y": 5,
+   "blockiert": true
+  },
+  {
+   "id": "bett_vier",
+   "name": "Bett am Fenster",
+   "typ": "bed",
+   "x": 29,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "bett_vier_2",
+   "name": "Das andere Bett",
+   "typ": "bed",
+   "x": 31,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "schrank_vier",
+   "name": "Kleiderschrank",
+   "typ": "wardrobe",
+   "x": 34,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "tisch_vier",
+   "name": "Schreibtisch mit Notenpapier",
+   "typ": "desk",
+   "x": 33,
+   "y": 4,
+   "blockiert": true
+  },
+  {
+   "id": "sessel_vier",
+   "name": "Sessel am Fenster zum Garten",
+   "typ": "armchair",
+   "x": 28,
+   "y": 5,
+   "blockiert": true
+  },
+  {
+   "id": "lampe_vier",
+   "name": "Nachttischlampe",
+   "typ": "lamp",
+   "x": 27,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "apfelbaum",
+   "name": "Apfelbaum mit der Amsel",
+   "typ": "tree",
+   "x": 29,
+   "y": 9,
+   "blockiert": true
+  },
+  {
+   "id": "gartentisch",
+   "name": "Gartentisch",
+   "typ": "table",
+   "x": 8,
+   "y": 9,
+   "blockiert": true
+  },
+  {
+   "id": "gartenstuhl_1",
+   "name": "Gartenstuhl",
+   "typ": "chair",
+   "x": 7,
+   "y": 9,
+   "blockiert": true
+  },
+  {
+   "id": "gartenstuhl_2",
+   "name": "Gartenstuhl",
+   "typ": "chair",
+   "x": 9,
+   "y": 9,
+   "blockiert": true
+  },
+  {
+   "id": "waescheleine",
+   "name": "Wäscheleine mit vier Laken",
+   "typ": "party_laterne",
+   "x": 25,
+   "y": 8,
+   "blockiert": true
+  },
+  {
+   "id": "gartenrosen",
+   "name": "Rosen am Haus",
+   "typ": "bush",
+   "x": 19,
+   "y": 7,
+   "blockiert": true
+  },
+  {
+   "id": "gartenrosen_2",
+   "name": "Rosen am Haus",
+   "typ": "bush",
+   "x": 26,
+   "y": 7,
+   "blockiert": true
+  },
+  {
+   "id": "gartenlaterne",
+   "name": "Gartenlaterne",
+   "typ": "party_laterne",
+   "x": 12,
+   "y": 8,
+   "blockiert": true
+  },
+  {
+   "id": "gartenlaterne_2",
+   "name": "Gartenlaterne",
+   "typ": "party_laterne",
+   "x": 33,
+   "y": 10,
+   "blockiert": true
+  },
+  {
+   "id": "pensionsrad",
+   "name": "Fahrrad mit Korb",
+   "typ": "crate",
+   "x": 2,
+   "y": 8,
+   "blockiert": true
+  },
+  {
+   "id": "pensionsbank",
+   "name": "Bank mit Blick auf den See",
+   "typ": "party_bank",
+   "x": 20,
+   "y": 10,
+   "blockiert": true
+  },
+  {
+   "id": "stegpoller_1",
+   "name": "Hafenpoller, ganz blank",
+   "typ": "crate",
+   "x": 13,
+   "y": 15,
+   "blockiert": true
+  },
+  {
+   "id": "stegpoller_2",
+   "name": "Hafenpoller mit einem Nest",
+   "typ": "crate",
+   "x": 17,
+   "y": 15,
+   "blockiert": true
+  },
+  {
+   "id": "stegschild",
+   "name": "Laterne mit dem Schild",
+   "typ": "party_laterne",
+   "x": 17,
+   "y": 13,
+   "blockiert": true
+  },
+  {
+   "id": "deckenkisten",
+   "name": "Truhe mit den Decken",
+   "typ": "crate",
+   "x": 1,
+   "y": 18,
+   "blockiert": true
+  },
+  {
+   "id": "deckenkisten_2",
+   "name": "Truhe mit noch mehr Decken",
+   "typ": "crate",
+   "x": 1,
+   "y": 20,
+   "blockiert": true
+  },
+  {
+   "id": "lautsprecherpult",
+   "name": "Lichtpult mit dem Tonbandgerät",
+   "typ": "desk",
+   "x": 6,
+   "y": 22,
+   "blockiert": true
+  },
+  {
+   "id": "heckring",
+   "name": "Rettungsring mit dem Namen Geduld",
+   "typ": "cabinet",
+   "x": 7,
+   "y": 17,
+   "blockiert": true
+  },
+  {
+   "id": "heckbank_1",
+   "name": "Bank am Heck",
+   "typ": "party_bank",
+   "x": 3,
+   "y": 22,
+   "blockiert": true
+  },
+  {
+   "id": "heckbank_2",
+   "name": "Bank am Heck",
+   "typ": "party_bank",
+   "x": 3,
+   "y": 25,
+   "blockiert": true
+  },
+  {
+   "id": "angelkiste",
+   "name": "Seekiste der Familie Kraut",
+   "typ": "crate",
+   "x": 1,
+   "y": 27,
+   "blockiert": true
+  },
+  {
+   "id": "hecklaterne",
+   "name": "Hecklaterne",
+   "typ": "party_laterne",
+   "x": 7,
+   "y": 27,
+   "blockiert": true
+  },
+  {
+   "id": "heckpoller",
+   "name": "Hafenpoller mit einer langen Leine",
+   "typ": "crate",
+   "x": 6,
+   "y": 27,
+   "blockiert": true
+  },
+  {
+   "id": "liege_1",
+   "name": "Liegestuhl",
+   "typ": "sofa",
+   "x": 10,
+   "y": 18,
+   "blockiert": true
+  },
+  {
+   "id": "liege_2",
+   "name": "Liegestuhl",
+   "typ": "sofa",
+   "x": 12,
+   "y": 18,
+   "blockiert": true
+  },
+  {
+   "id": "liege_3",
+   "name": "Liegestuhl von Frau Doktor Pohl",
+   "typ": "sofa",
+   "x": 18,
+   "y": 18,
+   "blockiert": true
+  },
+  {
+   "id": "liege_4",
+   "name": "Liegestuhl",
+   "typ": "sofa",
+   "x": 20,
+   "y": 18,
+   "blockiert": true
+  },
+  {
+   "id": "liege_5",
+   "name": "Liegestuhl",
+   "typ": "sofa",
+   "x": 22,
+   "y": 18,
+   "blockiert": true
+  },
+  {
+   "id": "lampion_1",
+   "name": "Mast mit Lampions",
+   "typ": "party_laterne",
+   "x": 11,
+   "y": 21,
+   "blockiert": true
+  },
+  {
+   "id": "lampion_2",
+   "name": "Mast mit Lampions",
+   "typ": "party_laterne",
+   "x": 17,
+   "y": 21,
+   "blockiert": true
+  },
+  {
+   "id": "lampion_3",
+   "name": "Mast mit Lampions",
+   "typ": "party_laterne",
+   "x": 24,
+   "y": 21,
+   "blockiert": true
+  },
+  {
+   "id": "deckfernrohr",
+   "name": "Fernrohr an der Reling",
+   "typ": "cabinet",
+   "x": 24,
+   "y": 17,
+   "blockiert": true
+  },
+  {
+   "id": "kissenkiste",
+   "name": "Truhe mit Kissen",
+   "typ": "crate",
+   "x": 9,
+   "y": 21,
+   "blockiert": true
+  },
+  {
+   "id": "sonnenring",
+   "name": "Rettungsring an der Reling",
+   "typ": "cabinet",
+   "x": 13,
+   "y": 21,
+   "blockiert": true
+  },
+  {
+   "id": "steuerrad",
+   "name": "Steuerrad der Geduld",
+   "typ": "desk",
+   "x": 33,
+   "y": 19,
+   "blockiert": true
+  },
+  {
+   "id": "zuendung",
+   "name": "Pult mit dem Schlüssel der Maschine",
+   "typ": "desk",
+   "x": 33,
+   "y": 18,
+   "blockiert": true
+  },
+  {
+   "id": "bordfunk",
+   "name": "Tisch mit dem Funkgerät",
+   "typ": "desk",
+   "x": 30,
+   "y": 17,
+   "blockiert": true
+  },
+  {
+   "id": "seekarte",
+   "name": "Kartentisch mit dem See",
+   "typ": "table",
+   "x": 29,
+   "y": 20,
+   "blockiert": true
+  },
+  {
+   "id": "kapitaensstuhl",
+   "name": "Hocker des Kapitäns",
+   "typ": "seat",
+   "x": 32,
+   "y": 20,
+   "blockiert": true
+  },
+  {
+   "id": "bordlampe",
+   "name": "Lampe über dem Kartentisch",
+   "typ": "lamp",
+   "x": 27,
+   "y": 17,
+   "blockiert": true
+  },
+  {
+   "id": "flaggenschrank",
+   "name": "Schrank mit Flaggen",
+   "typ": "cabinet",
+   "x": 28,
+   "y": 17,
+   "blockiert": true
+  },
+  {
+   "id": "schiffsdiesel",
+   "name": "Schiffsdiesel, grün",
+   "typ": "crate",
+   "x": 11,
+   "y": 25,
+   "blockiert": true
+  },
+  {
+   "id": "schiffsdiesel_2",
+   "name": "Schiffsdiesel, die andere Hälfte",
+   "typ": "crate",
+   "x": 12,
+   "y": 25,
+   "blockiert": true
+  },
+  {
+   "id": "maschinenwerkbank",
+   "name": "Werkbank mit Öllappen",
+   "typ": "table",
+   "x": 10,
+   "y": 23,
+   "blockiert": true
+  },
+  {
+   "id": "werkzeug_maschine",
+   "name": "Werkzeugschrank",
+   "typ": "cabinet",
+   "x": 12,
+   "y": 23,
+   "blockiert": true
+  },
+  {
+   "id": "kohlensack",
+   "name": "Eimer mit Putzwolle",
+   "typ": "crate",
+   "x": 9,
+   "y": 27,
+   "blockiert": true
+  },
+  {
+   "id": "maschinenlampe",
+   "name": "Handlampe am Haken",
+   "typ": "lamp",
+   "x": 13,
+   "y": 27,
+   "blockiert": true
+  },
+  {
+   "id": "kapitaenskoje",
+   "name": "Koje des Kapitäns",
+   "typ": "bed",
+   "x": 17,
+   "y": 23,
+   "blockiert": true
+  },
+  {
+   "id": "bordbuecher",
+   "name": "Regal mit den Bordbüchern",
+   "typ": "bookshelf",
+   "x": 15,
+   "y": 23,
+   "blockiert": true
+  },
+  {
+   "id": "kajuetentisch",
+   "name": "Klapptisch mit einer Kerze",
+   "typ": "table",
+   "x": 18,
+   "y": 26,
+   "blockiert": true
+  },
+  {
+   "id": "kajuetenlampe",
+   "name": "Kajütenlampe",
+   "typ": "lamp",
+   "x": 15,
+   "y": 27,
+   "blockiert": true
+  },
+  {
+   "id": "kombuesenherd",
+   "name": "Kleiner Herd mit Kanne",
+   "typ": "stove",
+   "x": 20,
+   "y": 23,
+   "blockiert": true
+  },
+  {
+   "id": "kombuesenspuele",
+   "name": "Spüle",
+   "typ": "sink",
+   "x": 21,
+   "y": 23,
+   "blockiert": true
+  },
+  {
+   "id": "kuchentheke",
+   "name": "Theke mit Pflaumenkuchen",
+   "typ": "counter",
+   "x": 23,
+   "y": 26,
+   "blockiert": true
+  },
+  {
+   "id": "tassenbord_schiff",
+   "name": "Bord mit sechzig Tassen",
+   "typ": "cabinet",
+   "x": 24,
+   "y": 23,
+   "blockiert": true
+  },
+  {
+   "id": "kombuesenlampe",
+   "name": "Kombüsenlampe",
+   "typ": "lamp",
+   "x": 20,
+   "y": 27,
+   "blockiert": true
+  },
+  {
+   "id": "salontisch_1",
+   "name": "Tisch mit der kleinen Lampe",
+   "typ": "table",
+   "x": 28,
+   "y": 26,
+   "blockiert": true
+  },
+  {
+   "id": "salonstuhl_1",
+   "name": "Stuhl",
+   "typ": "chair",
+   "x": 27,
+   "y": 26,
+   "blockiert": true
+  },
+  {
+   "id": "salonstuhl_2",
+   "name": "Stuhl",
+   "typ": "chair",
+   "x": 29,
+   "y": 26,
+   "blockiert": true
+  },
+  {
+   "id": "salontisch_2",
+   "name": "Tisch mit Spielkarten",
+   "typ": "table",
+   "x": 32,
+   "y": 26,
+   "blockiert": true
+  },
+  {
+   "id": "salonstuhl_3",
+   "name": "Stuhl",
+   "typ": "chair",
+   "x": 31,
+   "y": 26,
+   "blockiert": true
+  },
+  {
+   "id": "salonstuhl_4",
+   "name": "Stuhl",
+   "typ": "chair",
+   "x": 33,
+   "y": 26,
+   "blockiert": true
+  },
+  {
+   "id": "salonklavier",
+   "name": "Bordklavier",
+   "typ": "piano",
+   "x": 28,
+   "y": 23,
+   "blockiert": true
+  },
+  {
+   "id": "alter_fahrplan",
+   "name": "Schaukasten mit dem alten Fahrplan",
+   "typ": "cabinet",
+   "x": 31,
+   "y": 23,
+   "blockiert": true
+  },
+  {
+   "id": "musterkoffer",
+   "name": "Musterkoffer mit Anhängern",
+   "typ": "luggage",
+   "x": 34,
+   "y": 23,
+   "blockiert": true
+  },
+  {
+   "id": "salonlampe",
+   "name": "Salonlampe",
+   "typ": "lamp",
+   "x": 34,
+   "y": 27,
+   "blockiert": true
+  },
+  {
+   "id": "salonlampe_2",
+   "name": "Salonlampe",
+   "typ": "lamp",
+   "x": 26,
+   "y": 27,
+   "blockiert": true
+  },
+  {
+   "id": "schiffsglocke",
+   "name": "Schiffsglocke der Geduld",
+   "typ": "cabinet",
+   "x": 40,
+   "y": 18,
+   "blockiert": true
+  },
+  {
+   "id": "ankerwinde",
+   "name": "Ankerwinde mit Kabeltrommel",
+   "typ": "crate",
+   "x": 41,
+   "y": 22,
+   "blockiert": true
+  },
+  {
+   "id": "bugbank_1",
+   "name": "Bank am Bug",
+   "typ": "party_bank",
+   "x": 39,
+   "y": 24,
+   "blockiert": true
+  },
+  {
+   "id": "bugbank_2",
+   "name": "Bank am Bug",
+   "typ": "party_bank",
+   "x": 39,
+   "y": 20,
+   "blockiert": true
+  },
+  {
+   "id": "buglaterne",
+   "name": "Buglaterne",
+   "typ": "party_laterne",
+   "x": 41,
+   "y": 27,
+   "blockiert": true
+  },
+  {
+   "id": "bugkiste",
+   "name": "Truhe mit Schwimmwesten",
+   "typ": "crate",
+   "x": 36,
+   "y": 27,
+   "blockiert": true
+  },
+  {
+   "id": "bootskorb",
+   "name": "Korb mit Obst",
+   "typ": "crate",
+   "x": 3,
+   "y": 34,
+   "blockiert": true
+  },
+  {
+   "id": "inseltisch",
+   "name": "Klapptisch für zwei",
+   "typ": "table",
+   "x": 11,
+   "y": 34,
+   "blockiert": true
+  },
+  {
+   "id": "inselstuhl_1",
+   "name": "Klappstuhl",
+   "typ": "chair",
+   "x": 10,
+   "y": 34,
+   "blockiert": true
+  },
+  {
+   "id": "inselstuhl_2",
+   "name": "Klappstuhl",
+   "typ": "chair",
+   "x": 12,
+   "y": 34,
+   "blockiert": true
+  },
+  {
+   "id": "insellaterne",
+   "name": "Laterne auf der Badeinsel",
+   "typ": "party_laterne",
+   "x": 15,
+   "y": 32,
+   "blockiert": true
+  },
+  {
+   "id": "inselkiste",
+   "name": "Truhe mit einer großen Decke",
+   "typ": "crate",
+   "x": 14,
+   "y": 36,
+   "blockiert": true
+  },
+  {
+   "id": "inselring",
+   "name": "Rettungsring",
+   "typ": "cabinet",
+   "x": 7,
+   "y": 36,
+   "blockiert": true
+  },
+  {
+   "id": "schwanenhals",
+   "name": "Kopf vom Tretschwan",
+   "typ": "statue",
+   "x": 19,
+   "y": 34,
+   "blockiert": true
+  }
+ ],
+ "orte": [
+  {
+   "id": "am_buffet_see",
+   "raum": "fruehstueck",
+   "x": 3.5,
+   "y": 2.5,
+   "name": "am Frühstück"
+  },
+  {
+   "id": "am_fensterstuhl",
+   "raum": "fruehstueck",
+   "x": 2.5,
+   "y": 5.5,
+   "name": "am Stuhl am Fenster"
+  },
+  {
+   "id": "am_pensionsklavier",
+   "raum": "fruehstueck",
+   "x": 9.5,
+   "y": 2.5,
+   "name": "am Klavier mit der Vase"
+  },
+  {
+   "id": "mitten_im_fruehstueck",
+   "raum": "fruehstueck",
+   "x": 5.5,
+   "y": 4.5,
+   "name": "mitten im Frühstücksraum"
+  },
+  {
+   "id": "am_eierkocher",
+   "raum": "pensionskueche",
+   "x": 14.5,
+   "y": 4.5,
+   "name": "am Eierkocher"
+  },
+  {
+   "id": "am_pensionsherd",
+   "raum": "pensionskueche",
+   "x": 13.5,
+   "y": 2.5,
+   "name": "am Herd"
+  },
+  {
+   "id": "am_schluesselbrett_see",
+   "raum": "diele",
+   "x": 20.5,
+   "y": 2.5,
+   "name": "am Schlüsselbrett"
+  },
+  {
+   "id": "am_gaestebuch",
+   "raum": "diele",
+   "x": 22.5,
+   "y": 2.5,
+   "name": "am Gästebuch"
+  },
+  {
+   "id": "am_bett_vier",
+   "raum": "zimmer_vier",
+   "x": 30.5,
+   "y": 3.5,
+   "name": "am Bett"
+  },
+  {
+   "id": "am_fenster_vier",
+   "raum": "zimmer_vier",
+   "x": 29.5,
+   "y": 5.5,
+   "name": "am Fenster zum Garten"
+  },
+  {
+   "id": "unter_dem_apfelbaum",
+   "raum": "garten_see",
+   "x": 28.5,
+   "y": 10.5,
+   "name": "unter dem Apfelbaum"
+  },
+  {
+   "id": "am_gartentisch",
+   "raum": "garten_see",
+   "x": 8.5,
+   "y": 10.5,
+   "name": "am Gartentisch"
+  },
+  {
+   "id": "gartenweg_see",
+   "raum": "garten_see",
+   "x": 15.5,
+   "y": 9.5,
+   "name": "auf dem Weg zum Steg"
+  },
+  {
+   "id": "an_der_uferbank",
+   "raum": "garten_see",
+   "x": 21.5,
+   "y": 11.5,
+   "name": "an der Bank am Ufer"
+  },
+  {
+   "id": "an_der_waescheleine",
+   "raum": "garten_see",
+   "x": 24.5,
+   "y": 9.5,
+   "name": "an der Wäscheleine"
+  },
+  {
+   "id": "auf_dem_steg",
+   "raum": "steg",
+   "x": 15.5,
+   "y": 14.5,
+   "name": "auf dem Steg"
+  },
+  {
+   "id": "am_stegschild",
+   "raum": "steg",
+   "x": 16.5,
+   "y": 13.5,
+   "name": "am Schild"
+  },
+  {
+   "id": "an_den_deckentruhen",
+   "raum": "schiff_achterdeck",
+   "x": 2.5,
+   "y": 19.5,
+   "name": "an den Truhen mit den Decken"
+  },
+  {
+   "id": "am_lichtpult_see",
+   "raum": "schiff_achterdeck",
+   "x": 5.5,
+   "y": 23.5,
+   "name": "am Lichtpult"
+  },
+  {
+   "id": "hinter_dem_lichtpult",
+   "raum": "schiff_achterdeck",
+   "x": 6.5,
+   "y": 21.5,
+   "name": "hinter dem Lichtpult"
+  },
+  {
+   "id": "auf_der_heckbank",
+   "raum": "schiff_achterdeck",
+   "x": 3.5,
+   "y": 23.5,
+   "name": "an der Bank am Heck"
+  },
+  {
+   "id": "am_angelplatz",
+   "raum": "schiff_achterdeck",
+   "x": 2.5,
+   "y": 26.5,
+   "name": "am Angelplatz"
+  },
+  {
+   "id": "an_der_heckreling",
+   "raum": "schiff_achterdeck",
+   "x": 1.5,
+   "y": 23.5,
+   "name": "an der Reling am Heck"
+  },
+  {
+   "id": "an_der_heckleine",
+   "raum": "schiff_achterdeck",
+   "x": 5.5,
+   "y": 26.5,
+   "name": "am Poller mit der langen Leine"
+  },
+  {
+   "id": "an_der_bootspforte",
+   "raum": "schiff_achterdeck",
+   "x": 4.5,
+   "y": 27.5,
+   "name": "an der Strickleiter"
+  },
+  {
+   "id": "heckmitte",
+   "raum": "schiff_achterdeck",
+   "x": 4.5,
+   "y": 20.5,
+   "name": "mitten auf dem Achterdeck"
+  },
+  {
+   "id": "am_ersten_liegestuhl",
+   "raum": "schiff_sonnendeck",
+   "x": 11.5,
+   "y": 19.5,
+   "name": "an den Liegestühlen"
+  },
+  {
+   "id": "am_liegestuhl_pohl",
+   "raum": "schiff_sonnendeck",
+   "x": 17.5,
+   "y": 19.5,
+   "name": "am Liegestuhl von Frau Doktor Pohl"
+  },
+  {
+   "id": "sonnendeckmitte",
+   "raum": "schiff_sonnendeck",
+   "x": 14.5,
+   "y": 19.5,
+   "name": "mitten auf dem Sonnendeck"
+  },
+  {
+   "id": "am_deckfernrohr",
+   "raum": "schiff_sonnendeck",
+   "x": 23.5,
+   "y": 18.5,
+   "name": "am Fernrohr"
+  },
+  {
+   "id": "am_niedergang",
+   "raum": "schiff_sonnendeck",
+   "x": 21.5,
+   "y": 20.5,
+   "name": "am Niedergang"
+  },
+  {
+   "id": "an_der_ruderhaustuer",
+   "raum": "schiff_sonnendeck",
+   "x": 25.5,
+   "y": 20.5,
+   "name": "vor dem Ruderhaus"
+  },
+  {
+   "id": "an_der_laufplanke_see",
+   "raum": "schiff_sonnendeck",
+   "x": 15.5,
+   "y": 17.5,
+   "name": "an der Laufplanke"
+  },
+  {
+   "id": "am_steuerrad_see",
+   "raum": "schiff_ruderhaus",
+   "x": 32.5,
+   "y": 19.5,
+   "name": "am Steuerrad"
+  },
+  {
+   "id": "an_der_zuendung",
+   "raum": "schiff_ruderhaus",
+   "x": 32.5,
+   "y": 18.5,
+   "name": "am Pult mit dem Schlüssel"
+  },
+  {
+   "id": "am_bordfunk",
+   "raum": "schiff_ruderhaus",
+   "x": 30.5,
+   "y": 18.5,
+   "name": "am Funkgerät"
+  },
+  {
+   "id": "am_seekartentisch",
+   "raum": "schiff_ruderhaus",
+   "x": 28.5,
+   "y": 20.5,
+   "name": "am Kartentisch"
+  },
+  {
+   "id": "hinter_dem_steuer",
+   "raum": "schiff_ruderhaus",
+   "x": 34.5,
+   "y": 20.5,
+   "name": "hinter dem Steuerrad"
+  },
+  {
+   "id": "am_schiffsdiesel",
+   "raum": "schiff_maschine",
+   "x": 11.5,
+   "y": 26.5,
+   "name": "am Schiffsdiesel"
+  },
+  {
+   "id": "an_der_maschinenwerkbank",
+   "raum": "schiff_maschine",
+   "x": 10.5,
+   "y": 24.5,
+   "name": "an der Werkbank"
+  },
+  {
+   "id": "an_den_bordbuechern",
+   "raum": "schiff_kajuete",
+   "x": 15.5,
+   "y": 24.5,
+   "name": "an den Bordbüchern"
+  },
+  {
+   "id": "an_der_koje_see",
+   "raum": "schiff_kajuete",
+   "x": 16.5,
+   "y": 26.5,
+   "name": "an der Koje"
+  },
+  {
+   "id": "am_kombuesenherd",
+   "raum": "schiff_kombuese",
+   "x": 21.5,
+   "y": 24.5,
+   "name": "am Herd der Kombüse"
+  },
+  {
+   "id": "an_der_kuchentheke",
+   "raum": "schiff_kombuese",
+   "x": 23.5,
+   "y": 27.5,
+   "name": "am Pflaumenkuchen"
+  },
+  {
+   "id": "hinter_der_kuchentheke",
+   "raum": "schiff_kombuese",
+   "x": 23.5,
+   "y": 24.5,
+   "name": "hinter der Theke"
+  },
+  {
+   "id": "am_ersten_salontisch",
+   "raum": "schiff_salon",
+   "x": 28.5,
+   "y": 27.5,
+   "name": "am Tisch mit der kleinen Lampe"
+  },
+  {
+   "id": "am_zweiten_salontisch",
+   "raum": "schiff_salon",
+   "x": 32.5,
+   "y": 27.5,
+   "name": "am Tisch mit den Spielkarten"
+  },
+  {
+   "id": "am_bordklavier",
+   "raum": "schiff_salon",
+   "x": 28.5,
+   "y": 24.5,
+   "name": "am Bordklavier"
+  },
+  {
+   "id": "am_alten_fahrplan",
+   "raum": "schiff_salon",
+   "x": 31.5,
+   "y": 24.5,
+   "name": "am alten Fahrplan"
+  },
+  {
+   "id": "am_musterkoffer",
+   "raum": "schiff_salon",
+   "x": 33.5,
+   "y": 24.5,
+   "name": "am Musterkoffer"
+  },
+  {
+   "id": "an_der_schiffsglocke",
+   "raum": "schiff_vordeck",
+   "x": 39.5,
+   "y": 18.5,
+   "name": "an der Schiffsglocke"
+  },
+  {
+   "id": "ganz_vorn",
+   "raum": "schiff_vordeck",
+   "x": 41.5,
+   "y": 24.5,
+   "name": "ganz vorn am Bug"
+  },
+  {
+   "id": "an_der_bugbank",
+   "raum": "schiff_vordeck",
+   "x": 38.5,
+   "y": 25.5,
+   "name": "an der Bank am Bug"
+  },
+  {
+   "id": "vordeckmitte",
+   "raum": "schiff_vordeck",
+   "x": 37.5,
+   "y": 22.5,
+   "name": "mitten auf dem Vordeck"
+  },
+  {
+   "id": "an_der_bugbank_oben",
+   "raum": "schiff_vordeck",
+   "x": 38.5,
+   "y": 21.5,
+   "name": "an der oberen Bugbank"
+  },
+  {
+   "id": "im_ruderboot",
+   "raum": "ruderboot",
+   "x": 4.5,
+   "y": 31.5,
+   "name": "im Ruderboot"
+  },
+  {
+   "id": "am_bootsheck",
+   "raum": "ruderboot",
+   "x": 4.5,
+   "y": 33.5,
+   "name": "an der Leiter zur Badeinsel"
+  },
+  {
+   "id": "auf_der_badeinsel",
+   "raum": "badeinsel",
+   "x": 9.5,
+   "y": 35.5,
+   "name": "auf der Badeinsel"
+  },
+  {
+   "id": "am_inseltisch",
+   "raum": "badeinsel",
+   "x": 11.5,
+   "y": 35.5,
+   "name": "am Tisch für zwei"
+  },
+  {
+   "id": "im_tretschwan",
+   "raum": "tretschwan",
+   "x": 17.5,
+   "y": 34.5,
+   "name": "im Tretschwan"
+  },
+  {
+   "id": "an_der_inselkiste",
+   "raum": "badeinsel",
+   "x": 13.5,
+   "y": 35.5,
+   "name": "an der Truhe mit der großen Decke"
+  }
+ ],
+ "lichtquellen": [
+  {
+   "id": "licht_see",
+   "art": "elektrisch",
+   "name": "Lampions und Laternen an Bord",
+   "raeume": [
+    "fruehstueck",
+    "pensionskueche",
+    "diele",
+    "zimmer_vier",
+    "garten_see",
+    "steg",
+    "schiff_achterdeck",
+    "schiff_sonnendeck",
+    "schiff_ruderhaus",
+    "schiff_maschine",
+    "schiff_kajuete",
+    "schiff_kombuese",
+    "schiff_salon",
+    "schiff_vordeck",
+    "ruderboot",
+    "badeinsel",
+    "tretschwan"
+   ],
+   "an": [
+    [
+     "00:00",
+     "23:59:59"
+    ]
+   ]
+  }
+ ],
+ "luftzug": [],
+ "geraeusch": {
+  "regel": "Durch offene Türen hört man sich.",
+  "nachbarn": [
+   [
+    "fruehstueck",
+    "pensionskueche"
+   ],
+   [
+    "pensionskueche",
+    "diele"
+   ],
+   [
+    "diele",
+    "zimmer_vier"
+   ],
+   [
+    "fruehstueck",
+    "garten_see"
+   ],
+   [
+    "diele",
+    "garten_see"
+   ],
+   [
+    "garten_see",
+    "steg"
+   ],
+   [
+    "steg",
+    "schiff_sonnendeck"
+   ],
+   [
+    "schiff_achterdeck",
+    "schiff_sonnendeck"
+   ],
+   [
+    "schiff_sonnendeck",
+    "schiff_ruderhaus"
+   ],
+   [
+    "schiff_ruderhaus",
+    "schiff_vordeck"
+   ],
+   [
+    "schiff_achterdeck",
+    "schiff_maschine"
+   ],
+   [
+    "schiff_maschine",
+    "schiff_kajuete"
+   ],
+   [
+    "schiff_kajuete",
+    "schiff_kombuese"
+   ],
+   [
+    "schiff_kombuese",
+    "schiff_salon"
+   ],
+   [
+    "schiff_sonnendeck",
+    "schiff_kombuese"
+   ],
+   [
+    "schiff_salon",
+    "schiff_vordeck"
+   ],
+   [
+    "schiff_achterdeck",
+    "ruderboot"
+   ],
+   [
+    "ruderboot",
+    "badeinsel"
+   ],
+   [
+    "badeinsel",
+    "tretschwan"
+   ]
+  ],
+  "geschlossen": []
+ }
+}

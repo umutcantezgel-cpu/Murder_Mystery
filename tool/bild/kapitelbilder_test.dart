@@ -19,7 +19,7 @@ import 'package:mordakte/game/szenen_erweiterung.dart';
 
 /// Wo das Foto entsteht: eine Person oder ein Ort der Karte. Was hier fehlt, nimmt die Person, um die es im
 /// Kapitel geht, in einem Raum, den die Akte noch nicht gezeigt hat.
-const _motiv = <String, String>{'geschichte_15': 'jette', 'geschichte_16': 'tjark', 'geschichte_17': 'am_flieder', 'geschichte_18': 'thekla', 'geschichte_19': 'hinter_dem_turm'};
+const _motiv = <String, String>{'geschichte_15': 'jette', 'geschichte_16': 'tjark', 'geschichte_17': 'am_flieder', 'geschichte_18': 'thekla', 'geschichte_19': 'hinter_dem_turm', 'geschichte_20': 'hedwig'};
 
 final _breit = Platform.environment['BREIT'] == '1';
 final _breite = _breit ? 1600.0 : 960.0, _hoehe = _breit ? 1000.0 : 640.0;

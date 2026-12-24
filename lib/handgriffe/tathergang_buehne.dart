@@ -13,7 +13,7 @@ import '../party/karten_quelle.dart';
 /// Der echte Raum der Akte als Bühne: Hier stehen nur die Figuren des
 /// Tathergangs, und sie gehen von Platz zu Platz.
 class TathergangBuehne extends WeltSzene implements GefuehrteSzene, SzenenBuehne, SzenenRegie {
-  TathergangBuehne(PartyDaten daten, {required this.plaetze, required this.tuer, this.tag = false}) : super(daten, _Ruhe()) {
+  TathergangBuehne(PartyDaten daten, {required this.plaetze, required this.tuer, this.tag = false, Set<String> ohne = const {}}) : _welt = daten.szenario.ohneRaeume(ohne), super(daten, _Ruhe()) {
     stelleDetektiv(plaetze.values.first.dx, plaetze.values.first.dy);
     zeigeFall();
   }
@@ -23,6 +23,18 @@ class TathergangBuehne extends WeltSzene implements GefuehrteSzene, SzenenBuehne
 
   /// Wo Figuren den Raum betreten und verlassen.
   final Offset tuer;
+
+  /// Räume, die es gerade nicht gibt (`ohne`), etwa ein Steg, solange das Schiff mitten auf dem See liegt.
+  final ScenarioDef _welt;
+
+  @override
+  Map<String, ScenarioDef> get scenarios => {_welt.id: _welt};
+
+  @override
+  ScenarioDef? get scenario => _welt;
+
+  @override
+  String get fallSzenarioId => _welt.id;
 
   /// Es geschah bei Tageslicht und trockenem Wetter.
   final bool tag;
