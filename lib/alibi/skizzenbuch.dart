@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -6,6 +7,7 @@ import '../ermittlung/bausteine.dart' show ZuKnopf;
 import '../l10n/lookup.dart';
 import '../stil/stil.dart';
 import '../ui/als_bild.dart';
+import 'skizzenkarte.dart';
 import 'stand.dart';
 import 'vorrat.dart';
 import 'zeichen.dart';
@@ -57,7 +59,16 @@ class _Blatt extends StatelessWidget {
     final schrift = MSchrift.von(context);
     return Column(
       children: [
-        AlsBild(rand: 8, child: CustomPaint(size: Size(breite, Zeichenblatt.hoeheVon(breite)), painter: Blattmaler(s.striche, stiftfarben))),
+        Semantics(
+          button: true,
+          label: '${s.motiv}. ${L.of(context).alibi_karte_teilen}',
+          excludeSemantics: true,
+          onTap: () => unawaited(zeigeSkizze(context, s)),
+          child: MTipp(
+            onTap: () => unawaited(zeigeSkizze(context, s)),
+            child: AlsBild(rand: 8, child: CustomPaint(size: Size(breite, Zeichenblatt.hoeheVon(breite)), painter: Blattmaler(s.striche, stiftfarben))),
+          ),
+        ),
         const SizedBox(height: 10),
         Text(s.motiv, textAlign: TextAlign.center, style: schrift.ueberschrift.copyWith(fontSize: 22, height: 1.1)),
         const SizedBox(height: 3),

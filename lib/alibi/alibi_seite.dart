@@ -19,6 +19,7 @@ import '../stil/stil.dart';
 import 'auftritt.dart';
 import 'karte.dart';
 import 'skizzenbuch.dart';
+import 'skizzenkarte.dart';
 import 'spiel.dart';
 import 'stand.dart';
 import 'vorrat.dart';
@@ -171,10 +172,12 @@ class AlibiSeiteState extends State<AlibiSeite> with WachBleiben {
   /// Die Runde ist gewertet: merken, was dran war, und die Skizze ins Buch kleben.
   void _rundeVorbei(Alibispiel s) {
     context.read<MetaStore>().alibi.merkeGehabt(s.gehabt);
-    if (s.r.motiv case (final t, final m)) {
-      final blatt = Skizzenblattstand(motiv: s.vorrat.motive[t].motive[m], leute: [for (final p in s.leute) (p.gast, p.name)], falsch: s.r.falsch, striche: [...s.r.striche]);
-      unawaited(Skizzenbuch.klebeEin(blatt).then((_) => _liesBuch()));
-    }
+    if (s.r.motiv != null) unawaited(Skizzenbuch.klebeEin(_blatt(s)).then((_) => _liesBuch()));
+  }
+
+  Skizzenblattstand _blatt(Alibispiel s) {
+    final (t, m) = s.r.motiv!;
+    return Skizzenblattstand(motiv: s.vorrat.motive[t].motive[m], leute: [for (final p in s.leute) (p.gast, p.name)], falsch: s.r.falsch, striche: [...s.r.striche]);
   }
 
   void _weiterNachStand(Alibispiel s) {
@@ -841,7 +844,17 @@ class AlibiSeiteState extends State<AlibiSeite> with WachBleiben {
           ),
           const SizedBox(height: MMass.s12),
           Text(l.alibi_regel(Alibispiel.fuerTreffer, Alibispiel.fuersEntkommen), style: text.copyWith(fontSize: breit ? 18 : 15.5)),
-          if (r.motiv != null) Padding(padding: const EdgeInsets.only(top: MMass.s20), child: Center(child: LayoutBuilder(builder: (context, box) => Zeichenblatt(breite: math.min(box.maxWidth, 380), striche: r.striche, farben: stiftfarben)))),
+          if (r.motiv != null)
+            Padding(
+              padding: const EdgeInsets.only(top: MMass.s20),
+              child: Column(
+                children: [
+                  LayoutBuilder(builder: (context, box) => Zeichenblatt(breite: math.min(box.maxWidth, 380), striche: r.striche, farben: stiftfarben)),
+                  const SizedBox(height: MMass.s16),
+                  MKnopf(key: const ValueKey('alibi-verschicken'), text: l.alibi_karte_teilen, art: MKnopfArt.zweit, icon: Icons.ios_share_rounded, onPressed: () => unawaited(zeigeSkizze(context, _blatt(s)))),
+                ],
+              ),
+            ),
         ],
       ),
     );

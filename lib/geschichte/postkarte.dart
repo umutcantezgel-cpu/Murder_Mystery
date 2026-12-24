@@ -1,14 +1,11 @@
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart';
 
 import '../detektei/schreibtisch.dart' show MordakteWortmarke;
-import '../ermittlung/bausteine.dart' show ZuKnopf;
-import '../klang/klang.dart';
 import '../l10n/lookup.dart';
-import '../party/datei_knopf.dart';
 import '../stil/stil.dart';
+import 'bildkarte.dart';
 import 'kapitelwand.dart';
 import 'kartei.dart';
 
@@ -107,76 +104,14 @@ class _Schnur extends CustomPainter {
 
 /// Zeigt die Karte, wie sie verschickt wird, darunter der Knopf dafür.
 Future<void> zeigePostkarte(BuildContext context, {required String id, required int nr, required String titel, required int sterne, required bool siegel}) {
-  Klang.instanz.spiele('foto', laut: 0.5);
-  final farben = Theme.of(context);
-  final bild = GlobalKey();
-  return showGeneralDialog<void>(
-    context: context,
-    barrierDismissible: true,
-    barrierLabel: MaterialLocalizations.of(context).modalBarrierDismissLabel,
-    barrierColor: Colors.black.withValues(alpha: 0.86),
-    transitionDuration: MBewegung.normal(context),
-    transitionBuilder: (_, an, _, kind) => FadeTransition(opacity: an, child: kind),
-    pageBuilder: (seite, _, _) {
-      final l = L.of(seite);
-      void zu() => Navigator.of(seite).pop();
-      return Theme(
-        data: farben,
-        child: Material(
-          type: MaterialType.transparency,
-          child: MFokusFang(
-            onZurueck: zu,
-            child: SafeArea(
-              child: Stack(
-                children: [
-                  Center(
-                    child: SingleChildScrollView(
-                      padding: const EdgeInsets.fromLTRB(MMass.s20, 60, MMass.s20, MMass.s20),
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          ConstrainedBox(
-                            constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(seite).height * 0.66, maxWidth: 460),
-                            child: Semantics(
-                              image: true,
-                              label: '${l.postkarte_geloest(nr)}. $titel. ${l.ermittlung_sterne(sterne)}',
-                              excludeSemantics: true,
-                              child: DecoratedBox(
-                                decoration: const BoxDecoration(boxShadow: [BoxShadow(color: Color(0xAA000000), blurRadius: 30, offset: Offset(0, 12))]),
-                                child: AspectRatio(
-                                  aspectRatio: Kapitelkarte.groesse.aspectRatio,
-                                  child: FittedBox(child: RepaintBoundary(key: bild, child: Kapitelkarte(id: id, nr: nr, titel: titel, sterne: sterne, siegel: siegel))),
-                                ),
-                              ),
-                            ),
-                          ),
-                          const SizedBox(height: MMass.s20),
-                          ConstrainedBox(
-                            constraints: const BoxConstraints(maxWidth: 460),
-                            child: DateiKnopf(
-                              text: l.postkarte_teilen,
-                              haupt: true,
-                              kurz: true,
-                              typ: 'image/png',
-                              bauen: () async {
-                                final i = await (bild.currentContext!.findRenderObject()! as RenderRepaintBoundary).toImage(pixelRatio: Kapitelkarte.schaerfe);
-                                final daten = await i.toByteData(format: ui.ImageByteFormat.png);
-                                i.dispose();
-                                return (name: 'mordakte-${id.replaceAll('_', '-')}.png', bytes: daten!.buffer.asUint8List());
-                              },
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                  Positioned(top: MMass.s8, right: MMass.s8, child: ZuKnopf(onZu: zu)),
-                ],
-              ),
-            ),
-          ),
-        ),
-      );
-    },
+  final l = L.of(context);
+  return zeigeBildkarte(
+    context,
+    karte: Kapitelkarte(id: id, nr: nr, titel: titel, sterne: sterne, siegel: siegel),
+    groesse: Kapitelkarte.groesse,
+    schaerfe: Kapitelkarte.schaerfe,
+    beschreibung: '${l.postkarte_geloest(nr)}. $titel. ${l.ermittlung_sterne(sterne)}',
+    knopf: l.postkarte_teilen,
+    datei: 'mordakte-${id.replaceAll('_', '-')}.png',
   );
 }

@@ -13319,7 +13319,7 @@ class LDe extends L {
 
   @override
   String alibi_regel(int a, int b) {
-    return 'Richtig verdächtigt: $a Punkte. Unentdeckt geblieben: $b. Enttarnt und trotzdem richtig geraten: $a.';
+    return 'Richtig verdächtigt: $a Punkte. Unentdeckt geblieben: $b. Enttarnt und trotzdem richtig geraten: $a.';
   }
 
   @override
@@ -13663,4 +13663,11 @@ class LDe extends L {
   @override
   String get send_kein_ton =>
       'Der Ton ist aus. Du kannst trotzdem senden: Alles, was gesagt wird, steht hier.';
+
+  @override
+  String get alibi_karte_frage =>
+      'Eine Person hatte keine Ahnung, was es wird. Wer?';
+
+  @override
+  String get alibi_karte_teilen => 'Skizze verschicken';
 }

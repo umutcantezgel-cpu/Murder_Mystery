@@ -3990,7 +3990,7 @@
   "alibi_raet": "{name} gets one guess",
   "alibi_raet_ort": "Where was everyone else?",
   "alibi_raet_motiv": "What was the picture meant to be?",
-  "alibi_regel": "Suspected the right person: {a} points. Not caught: {b}. Caught but guessed right: {a}.",
+  "alibi_regel": "Suspected the right person: {a} points. Not caught: {b}. Caught but guessed right: {a}.",
   "alibi_ihr_wart": "You were {wo}.",
   "alibi_ihr_und": "You were {wo}. {name} was {anders}.",
   "alibi_motiv_war": "The picture: {motiv}",
@@ -4133,5 +4133,7 @@
   "send_gold": "Every cue right on time: a golden microphone.",
   "send_richtig": "You knew it.",
   "send_falsch": "It was somebody else. Next time, listen more closely.",
-  "send_kein_ton": "The sound is off. You can still broadcast: everything that is said appears here."
+  "send_kein_ton": "The sound is off. You can still broadcast: everything that is said appears here.",
+  "alibi_karte_frage": "One of them had no idea what it would be. Who?",
+  "alibi_karte_teilen": "Send the sketch"
 }

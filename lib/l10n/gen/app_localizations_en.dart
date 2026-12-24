@@ -13272,7 +13272,7 @@ class LEn extends L {
 
   @override
   String alibi_regel(int a, int b) {
-    return 'Suspected the right person: $a points. Not caught: $b. Caught but guessed right: $a.';
+    return 'Suspected the right person: $a points. Not caught: $b. Caught but guessed right: $a.';
   }
 
   @override
@@ -13612,4 +13612,11 @@ class LEn extends L {
   @override
   String get send_kein_ton =>
       'The sound is off. You can still broadcast: everything that is said appears here.';
+
+  @override
+  String get alibi_karte_frage =>
+      'One of them had no idea what it would be. Who?';
+
+  @override
+  String get alibi_karte_teilen => 'Send the sketch';
 }

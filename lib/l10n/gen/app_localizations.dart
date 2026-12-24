@@ -21440,7 +21440,7 @@ abstract class L {
   /// No description provided for @alibi_regel.
   ///
   /// In de, this message translates to:
-  /// **'Richtig verdächtigt: {a} Punkte. Unentdeckt geblieben: {b}. Enttarnt und trotzdem richtig geraten: {a}.'**
+  /// **'Richtig verdächtigt: {a} Punkte. Unentdeckt geblieben: {b}. Enttarnt und trotzdem richtig geraten: {a}.'**
   String alibi_regel(int a, int b);
 
   /// No description provided for @alibi_ihr_wart.
@@ -21964,6 +21964,18 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Der Ton ist aus. Du kannst trotzdem senden: Alles, was gesagt wird, steht hier.'**
   String get send_kein_ton;
+
+  /// No description provided for @alibi_karte_frage.
+  ///
+  /// In de, this message translates to:
+  /// **'Eine Person hatte keine Ahnung, was es wird. Wer?'**
+  String get alibi_karte_frage;
+
+  /// No description provided for @alibi_karte_teilen.
+  ///
+  /// In de, this message translates to:
+  /// **'Skizze verschicken'**
+  String get alibi_karte_teilen;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

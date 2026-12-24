@@ -10496,7 +10496,7 @@
   "@alibi_raet": {"placeholders": {"name": {"type": "String"}}},
   "alibi_raet_ort": "Wo waren die anderen?",
   "alibi_raet_motiv": "Was sollte das Bild werden?",
-  "alibi_regel": "Richtig verdächtigt: {a} Punkte. Unentdeckt geblieben: {b}. Enttarnt und trotzdem richtig geraten: {a}.",
+  "alibi_regel": "Richtig verdächtigt: {a} Punkte. Unentdeckt geblieben: {b}. Enttarnt und trotzdem richtig geraten: {a}.",
   "@alibi_regel": {"placeholders": {"a": {"type": "int"}, "b": {"type": "int"}}},
   "alibi_ihr_wart": "Ihr wart {wo}.",
   "@alibi_ihr_wart": {"placeholders": {"wo": {"type": "String"}}},
@@ -10683,5 +10683,7 @@
   "send_gold": "Jeder Einsatz auf den Punkt: ein goldenes Mikrofon.",
   "send_richtig": "Du hast es gewusst.",
   "send_falsch": "Es war jemand anderer. Beim nächsten Mal hörst du genauer hin.",
-  "send_kein_ton": "Der Ton ist aus. Du kannst trotzdem senden: Alles, was gesagt wird, steht hier."
+  "send_kein_ton": "Der Ton ist aus. Du kannst trotzdem senden: Alles, was gesagt wird, steht hier.",
+  "alibi_karte_frage": "Eine Person hatte keine Ahnung, was es wird. Wer?",
+  "alibi_karte_teilen": "Skizze verschicken"
 }
