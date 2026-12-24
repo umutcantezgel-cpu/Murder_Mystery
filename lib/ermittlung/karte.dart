@@ -253,7 +253,8 @@ class ErmittlungsKarte extends WeltSzene implements GefuehrteSzene, SzenenEbenen
   /// hier gar keine Tür führt (ein anderes Haus), zählen nur die eigenen Türen des Raums.
   bool betretbar(String raum) {
     if (_fort.contains(raum)) return false;
-    final hier = raumHier;
+    // Wer gerade in einer Tür steht, zählt zu einem der beiden Räume daneben.
+    final hier = raumHier ?? daten.kanon.graph.tueren.values.where((t) => t.kacheln.contains(Pt(detektivX.floor(), detektivY.floor())) && !_fort.contains(t.von)).firstOrNull?.von;
     if (raum == hier) return true;
     if (hier != null) {
       if (_verbunden(hier, (t) => !_zu(t)).contains(raum)) return true;

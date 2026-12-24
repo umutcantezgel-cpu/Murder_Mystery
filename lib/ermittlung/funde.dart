@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 
 import '../klang/klang.dart';
 import '../l10n/lookup.dart';
+import '../geschichte/schattenriss.dart' show rissZu;
 import '../stil/stil.dart';
 import '../ui/haptics.dart';
 import '../ui/widgets/portrait.dart';
@@ -355,7 +356,7 @@ class _FundState extends State<_Fund> with TickerProviderStateMixin {
                 children: [
                   Beweiskarte(x, unter: wo, wer: widget.quelle.wer, nummer: 1),
                   // Das Sofortbild kommt aus dem Dunkel.
-                  if (entwickelt < 1 && !x.id.startsWith('riss_')) Positioned(left: 8, right: 8, top: 8, height: 96, child: ColoredBox(color: Color.lerp(const Color(0xFF3B4238), const Color(0xFF12100E), entwickelt)!.withValues(alpha: 1 - entwickelt))),
+                  if (entwickelt < 1 && rissZu(x.id) == null) Positioned(left: 8, right: 8, top: 8, height: 96, child: ColoredBox(color: Color.lerp(const Color(0xFF3B4238), const Color(0xFF12100E), entwickelt)!.withValues(alpha: 1 - entwickelt))),
                 ],
               ),
             ),

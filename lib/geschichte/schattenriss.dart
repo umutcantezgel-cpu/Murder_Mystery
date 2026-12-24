@@ -48,7 +48,26 @@ class Papierstueck {
   final bool offen;
 }
 
-/// Die Schattenrisse der Geschichte. Kennung wie der Merker, ohne `riss_`.
+/// Wen ein Fund aus schwarzem Papier zeigt. Die meisten heißen nach ihrer Akte (`riss_ravensmoor`), geschnitten ist
+/// immer eine Person aus [schattenrisse].
+const _risse = {
+  'riss_schlosskeller': 'schneider',
+  'riss_gewoelbe': 'burgwart',
+  'riss_ravensmoor': 'edmund',
+  'riss_siegel': 'morgenroth',
+  'riss_nachtexpress': 'lindqvist',
+  'riss_sendeschluss': 'quast',
+  'riss_blue_palm': 'lucky',
+  'riss_abendfrieden': 'halm',
+  'a3_brandt_riss': 'brandt',
+  'si_brandt_riss': 'brandt',
+  'a5_bild': 'morgenroth',
+};
+
+/// Die Person auf dem Schattenriss [fakt] oder `null`, wenn der Fund keiner ist.
+String? rissZu(String fakt) => _risse[fakt];
+
+/// Die Schattenrisse der Geschichte, nach Personen.
 const Map<String, Profil> schattenrisse = {
   // Herr Schneider: Schirmmütze, Schnurrbart, kräftiges Kinn.
   'schneider': Profil(nase: 9, kinn: 2, fuelle: 3, zusatz: [

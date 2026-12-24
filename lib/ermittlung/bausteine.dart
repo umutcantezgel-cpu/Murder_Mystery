@@ -413,7 +413,7 @@ class _LesungState extends State<Lesung> {
     widget.stimme?.stopp();
     if (widget.neu.isEmpty) return;
     if (widget.neu.any((f) => f.id.startsWith('blatt_') && f.id.endsWith('_ganz'))) return Kapitelton.haelfte();
-    widget.neu.any((f) => f.id.startsWith('riss_')) ? Kapitelton.riss() : Kapitelton.fund();
+    widget.neu.any((f) => rissZu(f.id) != null) ? Kapitelton.riss() : Kapitelton.fund();
   }
 
   void _weiter() {
@@ -692,14 +692,14 @@ class FaktKarte extends StatelessWidget {
     final f = MFarben.von(context);
     final s = MSchrift.von(context);
     final breit = MRahmen.doppelseite(context);
-    final riss = fakt.id.startsWith('riss_') ? fakt.id.substring(5) : null;
+    final riss = rissZu(fakt.id);
     final karte = Padding(
       padding: const EdgeInsets.only(top: MMass.s12),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          if (schattenrisse.containsKey(riss))
-            Schattenriss(wer: riss!, breite: breit ? 132 : 96)
+          if (riss != null)
+            Schattenriss(wer: riss, breite: breit ? 132 : 96)
           else if (fakt.zeilen.isNotEmpty)
             SizedBox(
               width: breit ? 132 : 96,

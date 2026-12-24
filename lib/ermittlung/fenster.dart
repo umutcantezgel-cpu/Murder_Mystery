@@ -638,10 +638,10 @@ class _NotizbuchFensterState extends State<NotizbuchFenster> {
     final breit = MRahmen.doppelseite(context);
     final p = x.pruefung;
     final pruefbar = stand.pruefbar(x.id);
-    final riss = x.id.startsWith('riss_') ? x.id.substring(5) : null;
+    final riss = rissZu(x.id);
     return [
       if (x.text.isNotEmpty) Text(x.text, style: s.text.copyWith(fontSize: breit ? 21 : 18)),
-      if (schattenrisse.containsKey(riss)) Padding(padding: const EdgeInsets.only(top: MMass.s16), child: Align(alignment: Alignment.centerLeft, child: Schattenriss(wer: riss!, breite: 220))),
+      if (riss != null) Padding(padding: const EdgeInsets.only(top: MMass.s16), child: Align(alignment: Alignment.centerLeft, child: Schattenriss(wer: riss, breite: 220))),
       if (x.zeilen.isNotEmpty)
         Padding(
           padding: const EdgeInsets.only(top: MMass.s16),
