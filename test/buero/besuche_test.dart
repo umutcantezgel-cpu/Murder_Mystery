@@ -84,8 +84,14 @@ void main() {
     }
   });
 
-  test('Marcy kommt nicht herein, und niemand aus den alten Akten', () {
-    expect(p.buch.leute.keys.toSet().intersection({'marcy', 'vale', 'brandt', 'lenz', 'clara', 'ruby', 'ruth', 'arne'}), isEmpty);
+  test('Marcy kommt nicht herein, niemand aus den alten Akten und Arne erst nach dem Dezember', () {
+    expect(p.buch.leute.keys.toSet().intersection({'marcy', 'vale', 'brandt', 'lenz', 'clara', 'ruby', 'ruth'}), isEmpty);
+    for (final v in p.buch.besuche.where((v) => v.wer.contains('arne'))) {
+      expect(v.wenn, contains('nach:geschichte_24'), reason: v.id);
+    }
+    for (final w in p.buch.wuensche.where((w) => w.wer == 'arne')) {
+      expect(w.wenn, contains('nach:geschichte_24'), reason: w.id);
+    }
   });
 
   test('Kurze Sätze ohne Ziffern und Gedankenstriche, in beiden Sprachen', () {

@@ -238,6 +238,17 @@ class AkteStil {
     sigel: 'DB',
   );
 
+  /// Das Rätselkabinett: Nussbaum, Messing und ein grün bespannter Tisch.
+  static const kabinett = AkteStil(
+    id: 'kabinett',
+    akzent: Color(0xFFE9B04E),
+    akzentHell: Color(0xFFFFDE9E),
+    hintergrund: Color(0xFF5A3420),
+    nacht: Color(0xFF150C08),
+    signal: Color(0xFFD9552F),
+    sigel: 'RK',
+  );
+
   /// Nachteinsätze: Mondblau, und irgendwo brennt noch Licht.
   static const nachteinsatz = AkteStil(
     id: 'nacht',
@@ -363,6 +374,7 @@ class AkteStil {
         'puppenhaus' => puppenhaus,
         'ohrenzeuge' => ohrenzeuge,
         'buero' => buero,
+        'kabinett' => kabinett,
         _ => kerzenmessing,
       };
 

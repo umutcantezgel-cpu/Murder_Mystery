@@ -1,0 +1,206 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:mordakte/handgriffe/bild/fundstuecke.dart';
+import 'package:mordakte/handgriffe/blinken_spiel.dart';
+import 'package:mordakte/handgriffe/gebote_spiel.dart';
+import 'package:mordakte/handgriffe/handgriff.dart';
+import 'package:mordakte/handgriffe/klavier_spiel.dart';
+import 'package:mordakte/handgriffe/klopfen_spiel.dart';
+import 'package:mordakte/handgriffe/lampen_spiel.dart';
+import 'package:mordakte/handgriffe/locken_spiel.dart';
+import 'package:mordakte/handgriffe/magnet_spiel.dart';
+import 'package:mordakte/handgriffe/rohrpost_spiel.dart';
+import 'package:mordakte/handgriffe/schritte_spiel.dart';
+import 'package:mordakte/handgriffe/sterne_spiel.dart';
+import 'package:mordakte/handgriffe/tischordnung_spiel.dart';
+import 'package:mordakte/kabinett/werkstatt.dart';
+
+Werkstatt werkstatt([String sprache = 'de']) => Werkstatt(jsonDecode(File('content/kabinett/vorrat.json').readAsStringSync()) as Json, sprache);
+
+Iterable<String> _texte(Object? x) sync* {
+  if (x is String) yield x;
+  if (x is List) yield* x.expand(_texte);
+  if (x is Map) yield* x.values.expand(_texte);
+}
+
+void main() {
+  final w = werkstatt(), en = werkstatt('en');
+
+  Iterable<(int, int, Json)> alle(String art, [int saaten = 12]) sync* {
+    for (var stufe = 1; stufe <= Werkstatt.stufen; stufe++) {
+      for (var saat = 0; saat < saaten; saat++) {
+        yield (stufe, saat, w.baue(art, saat, stufe));
+      }
+    }
+  }
+
+  test('Jede Art baut in jeder Stufe, zweimal dasselbe und nie mit einer Lücke im Text', () {
+    for (final art in w.frische) {
+      final uhr = Stopwatch()..start();
+      for (final (stufe, saat, szene) in alle(art)) {
+        final name = '$art $stufe $saat';
+        expect(HandgriffArt.von(szene['handgriff'])?.name, szene['handgriff'], reason: name);
+        expect(jsonEncode(w.baue(art, saat, stufe)), jsonEncode(szene), reason: name);
+        final englisch = en.baue(art, saat, stufe);
+        for (final t in [..._texte(szene), ..._texte(englisch)]) {
+          expect(t, isNot(contains('{')), reason: name);
+        }
+        expect(englisch['titel'], isNot(szene['titel']), reason: name);
+      }
+      expect(uhr.elapsedMilliseconds ~/ 180, lessThan(120), reason: '$art baut zu lange, das ruckelt im Browser');
+    }
+  });
+
+  test('Alles, was in den Laden liegt, ist auch gezeichnet', () {
+    for (final f in w.faecher) {
+      expect(fundstuecke.keys, contains(f.was), reason: f.art);
+    }
+    for (final (stufe, saat, szene) in [...alle('nahaufnahme'), ...alle('tresor'), ...alle('magnet')]) {
+      for (final d in [...szene.liste('funde'), ...szene.liste('dinge'), ...szene.liste('inhalt')]) {
+        expect(fundstuecke.keys, contains(d['was']), reason: '$stufe $saat');
+      }
+      final orte = [for (final d in [...szene.liste('funde'), ...szene.liste('dinge')]) (d['x'], d['y'])];
+      expect(orte.toSet(), hasLength(orte.length));
+    }
+  });
+
+  test('Stollen, Rohrpost und Schritte haben genau eine Lösung', () {
+    for (final (stufe, saat, szene) in alle('lampen')) {
+      final s = LampenSpiel(szene);
+      expect(s.loesungen(), hasLength(1), reason: 'lampen $stufe $saat');
+      expect(s.weg, isNotEmpty);
+    }
+    for (final (stufe, saat, szene) in alle('rohrpost')) {
+      final s = RohrpostSpiel(szene);
+      expect(s.loesungen, hasLength(1), reason: 'rohrpost $stufe $saat');
+      expect(s.stimmt, isFalse, reason: 'rohrpost $stufe $saat ist schon gelöst');
+    }
+    for (final (stufe, saat, szene) in alle('schritte')) {
+      expect(SchritteSpiel(szene).gleiche(), hasLength(1), reason: 'schritte $stufe $saat');
+    }
+  });
+
+  test('Jede Wiese geht auf, und die Wege werden von Stufe zu Stufe länger', () {
+    final laengen = <int, List<int>>{};
+    for (final (stufe, saat, szene) in alle('locken')) {
+      final s = LockenSpiel(szene), weg = s.weg();
+      expect(weg, isNotNull, reason: '$stufe $saat');
+      expect(s.genug, greaterThanOrEqualTo(weg!.length + 2), reason: '$stufe $saat');
+      expect({for (final z in s.zeilen) z.length}, hasLength(1));
+      (laengen[stufe] ??= []).add(weg.length);
+    }
+    double schnitt(int stufe) => laengen[stufe]!.reduce((a, b) => a + b) / laengen[stufe]!.length;
+    for (var stufe = 2; stufe <= Werkstatt.stufen; stufe++) {
+      expect(schnitt(stufe - 1), lessThan(schnitt(stufe)), reason: '$laengen');
+    }
+  });
+
+  test('Blinken, Angeln, Bieten und Stillhalten lassen sich zu Ende spielen', () {
+    for (final (stufe, saat, szene) in [...alle('blinken'), for (var i = 0; i < 20; i++) (5, i, en.baue('blinken', i, 5))]) {
+      final s = BlinkenSpiel(szene);
+      expect(s.schritte, hasLength(const [2, 2, 4, 4, 6][stufe - 1]), reason: '$saat');
+      for (final x in s.schritte) {
+        expect(x.wort, matches(RegExp(r'^[A-Z]{2,6}$')));
+        expect(x.text, isNotEmpty);
+      }
+    }
+    for (final (stufe, saat, szene) in alle('magnet')) {
+      final s = MagnetSpiel(szene);
+      expect(s.noetig, const [1, 2, 2, 3, 3][stufe - 1], reason: '$saat');
+      expect((szene['auftrag']! as String).length, lessThan(60));
+    }
+    for (final (stufe, saat, szene) in alle('gebote')) {
+      final s = GeboteSpiel(szene);
+      expect(s.leute, hasLength(8));
+      for (final g in s.gebote) {
+        expect(s.ziele, contains(g.wer), reason: '$stufe $saat');
+        expect({...g.nebenbei.keys, ...g.schauen}, isNot(contains(g.wer)));
+        expect(g.nebenbei.keys.toSet().intersection(g.schauen), isEmpty);
+        expect(s.tippe(g.wer), isTrue);
+      }
+      expect(s.fertig, isTrue);
+    }
+    for (final (stufe, _, szene) in alle('stille')) {
+      expect(szene.liste('momente'), hasLength(2 + stufe));
+    }
+  });
+
+  test('Am Tisch stimmt mit der Lösung jeder Wunsch, und es gibt keine zweite', () {
+    for (final (stufe, saat, szene) in alle('tischordnung', 6)) {
+      final s = TischordnungSpiel(szene), loesung = szene['loesung']! as Map<String, int>;
+      for (final (i, g) in s.gaeste.indexed) {
+        s.sitz[i] = loesung[g];
+      }
+      expect(s.geloest, isTrue, reason: '$stufe $saat');
+      var n = 0;
+      void setze(int i) {
+        if (i == s.gaeste.length) {
+          n++;
+          return;
+        }
+        for (var stuhl = 0; stuhl < s.stuehle; stuhl++) {
+          if (s.gastAuf(stuhl) != null) continue;
+          s.sitz[i] = stuhl;
+          if (s.regeln.every((r) => s.stimmt(r) ?? true)) setze(i + 1);
+          s.sitz[i] = null;
+        }
+      }
+
+      s.sitz.fillRange(0, s.sitz.length, null);
+      setze(0);
+      expect(n, 1, reason: '$stufe $saat');
+    }
+  });
+
+  test('Wer die Wahrheit sagt, lässt sich ausrechnen', () {
+    // Liest die Sätze noch einmal, ohne die Werkstatt zu fragen.
+    for (final (stufe, saat, szene) in alle('auswahl')) {
+      final optionen = szene.worte('optionen'), namen = [for (final o in optionen) o.split(':').first], n = namen.length;
+      const zahlen = ['null', 'eins', 'zwei', 'drei', 'vier', 'fünf', 'sechs'];
+      bool wahr(String satz, List<bool> f) {
+        final wer = [for (final m in RegExp(namen.join('|')).allMatches(satz)) f[namen.indexOf(m[0]!)]], luegner = f.where((x) => !x).length;
+        if (satz.startsWith('Genau eine Person')) return luegner == 1;
+        if (satz.startsWith('Genau')) return luegner == zahlen.indexOf(satz.split(' ')[1]);
+        if (satz.startsWith('Von')) return wer[0] != wer[1];
+        if (satz.startsWith('Weder')) return !wer[0] && !wer[1];
+        if (satz.contains('beide')) return wer[0] && wer[1];
+        return satz.contains('lügt') ? !wer[0] : wer[0];
+      }
+
+      final passt = [
+        for (var z = 0; z < 1 << n; z++)
+          if ([for (var i = 0; i < n; i++) z >> i & 1 == 1] case final f)
+            if ([for (var i = 0; i < n; i++) wahr(optionen[i].substring(namen[i].length + 2).replaceAll(RegExp('[„“]'), ''), f) == f[i]].every((x) => x)) f,
+      ];
+      expect(passt, hasLength(1), reason: '$stufe $saat\n${optionen.join('\n')}');
+      expect([for (var i = 0; i < n; i++) if (passt.single[i]) i], szene['loesung'], reason: '$stufe $saat');
+    }
+  });
+
+  test('Klopfen, Sterne, Melodien und Zettel sind spielbar', () {
+    for (final (_, _, szene) in alle('klopfen')) {
+      for (final s in KlopfenSpiel(szene).schritte) {
+        expect(s.worte.isEmpty || s.worte.where((x) => x.gut).length == 1, isTrue);
+        for (final b in [...s.hoer.split(''), for (final x in s.worte) ...x.wort.split('')]) {
+          expect(KlopfenSpiel.zeichen(b), isNotNull);
+        }
+      }
+    }
+    for (final (_, _, szene) in alle('sterne')) {
+      for (final s in SterneSpiel(szene).schritte) {
+        expect(s.pol || s.richtung.isNotEmpty || SterneSpiel.bilder.containsKey(s.bild), isTrue);
+      }
+    }
+    for (final (stufe, _, szene) in alle('klavier')) {
+      final s = KlavierSpiel(szene);
+      expect(s.melodie, hasLength(const [5, 7, 8, 10, 12][stufe - 1]));
+      expect(s.melodie.every((t) => t.midi >= 57 && t.midi <= 96), isTrue, reason: '${szene['melodie']}');
+    }
+    for (final art in const ['reihe', 'gitter', 'schloss']) {
+      final laengen = [for (final (_, _, szene) in alle(art)) szene.worte('hinweise').length];
+      expect(laengen.every((n) => n >= 2 && n <= 9), isTrue, reason: '$art $laengen');
+    }
+  });
+}

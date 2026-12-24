@@ -301,6 +301,7 @@ Pinsle die Asche beiseite. Nicht niesen.
 = Brush the ash aside. No sneezing.
 $ handgriff: "nahaufnahme"
 $ grund: "metall"
+$ rahmen: "ofen"
 $ belag: "asche"
 $ grundfarbe: "3a3a3e"
 +fund siegel was=siegel x=34 y=34 gross=1.2 sicht=pinsel

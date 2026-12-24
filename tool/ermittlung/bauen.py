@@ -3,7 +3,8 @@
 
 Drehbuch: tool/ermittlung/<akte>/<nr>.txt (Deutsch und Englisch nebeneinander, Format in
 tool/ermittlung/FORMAT.md). Ergebnis: content/ermittlung/<akte>/<nr>.json, die englische
-Tafel content/sprachen/en/ermittlung_<akte>.json und content/ermittlung/index.json.
+Tafel content/sprachen/en/ermittlung_<akte>.json, content/ermittlung/index.json und
+content/ermittlung/raetsel.json (alle Rätsel für das Rätselkabinett).
 
     python3 tool/ermittlung/bauen.py            alles bauen und prüfen
     python3 tool/ermittlung/bauen.py siegel_02  nur dieses Kapitel ausführlich prüfen (gebaut wird alles)
@@ -1031,6 +1032,13 @@ def main():
         gebaut[id_] = k
     for a, t in tafeln.items():
         (TAFELN / f'ermittlung_{a}.json').write_text(json.dumps({'format': 'sprachtafel/1', 'sprache': 'en', 'akte': f'ermittlung_{a}', 'texte': dict(sorted(t.items()))}, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+    # Das Rätselkabinett zählt und nennt die Rätsel, ohne ein Kapitel zu lesen: Kennung, Art, Titel. Gänge laufen in der
+    # Spielwelt und gehören nicht hinein.
+    raetsel = {
+        k: [[r['id'], r['szene']['handgriff'] if r['art'] == 'handgriff' else r['art'], r['titel'], tafeln[k.rsplit('_', 1)[0]].get(r['titel'], r['titel'])] for r in gebaut[k].get('raetsel', []) if r['art'] != 'schleichen']
+        for k in kapitel
+    }
+    (ZIEL / 'raetsel.json').write_text('{\n' + ',\n'.join(f' {json.dumps(k)}: {json.dumps(v, ensure_ascii=False)}' for k, v in raetsel.items()) + '\n}\n', encoding='utf-8')
     (ZIEL / 'index.json').write_text(json.dumps({'kapitel': kapitel, 'uebersicht': uebersicht, 'bleibende': bleibende, 'folgen': folgen(gebaut), 'orte': sorted(o.name for o in (ZIEL / 'orte').glob('*') if o.is_dir())}, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
     print(f'{len(kapitel)} Kapitel, etwa {summe / 60:.1f} Stunden')
     sys.exit(1 if schlecht else 0)

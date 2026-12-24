@@ -33,6 +33,7 @@ import '../einsatz/einsatz_seite.dart';
 import '../einsatz/uebersicht.dart';
 import '../party/skript.dart';
 import '../ohrenzeuge/ohrenzeuge_seite.dart';
+import '../kabinett/kabinett_seite.dart';
 import '../puppenhaus/gemeinsam/seite.dart';
 import '../puppenhaus/puppenhaus_seite.dart';
 import '../stil/tokens.dart';
@@ -116,6 +117,7 @@ abstract final class Routes {
   static const ohrenzeuge = '/ohrenzeuge';
   static const buero = '/buero';
   static const puppenhaus = '/puppenhaus';
+  static const kabinett = '/kabinett';
   static const puppenrunde = '/puppenhaus/runde';
   static const puppenrundeTreffen = '/gemeinsam?ziel=${RundenKapitel.puppenhaus}';
   static const beschattungen = '/beschattungen';
@@ -269,6 +271,13 @@ GoRouter buildRouter(AppState app, {String initialLocation = Routes.start, Abend
         final code = s.uri.queryParameters['nacht'], tag = s.uri.queryParameters['tag'];
         final zurueck = s.uri.queryParameters['aus'] == 'geschichte' ? Routes.geschichte : Routes.detektei;
         return _fade(c, s, _zurueckNach(zurueck, PuppenhausSeite(key: ValueKey((code, tag)), code: code, tag: tag, los: s.uri.queryParameters['los'] == '1', zurueck: zurueck)));
+      },
+    ),
+    GoRoute(
+      path: Routes.kabinett,
+      pageBuilder: (c, s) {
+        final q = s.uri.queryParameters;
+        return _fade(c, s, KabinettSeite(key: ValueKey((q['fach'], q['aufgabe'], q['tag'], q['turnier'])), fach: q['fach'], aufgabe: q['aufgabe'], tag: q['tag'], turnier: q['turnier'] == '1', zurueck: q['aus'] == 'geschichte' ? Routes.geschichte : Routes.detektei));
       },
     ),
     GoRoute(

@@ -11659,4 +11659,401 @@ class LEn extends L {
   @override
   String get party_karte_endgueltig =>
       'This is final. The other options are then gone for this decision.';
+
+  @override
+  String get kab_titel => 'Puzzle Cabinet';
+
+  @override
+  String get kab_unter =>
+      'An old cabinet with many drawers. Each holds something to be solved with your hands.';
+
+  @override
+  String get kab_marke => 'Puzzles';
+
+  @override
+  String kab_stand(int n, int m) {
+    return '$n of $m story puzzles stamped';
+  }
+
+  @override
+  String get kab_tag_titel => 'Round of the day';
+
+  @override
+  String get kab_tag_text =>
+      'Five tasks, the same for everyone. Easy on Mondays, tricky on Sundays.';
+
+  @override
+  String get kab_tag_fertig =>
+      'Done for today. At midnight there will be five new ones on the tray.';
+
+  @override
+  String get kab_tag_los => 'Start the round';
+
+  @override
+  String kab_tag_weiter(int n) {
+    return 'Continue with task $n';
+  }
+
+  @override
+  String kab_tag_serie(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n days',
+      one: '1 day',
+    );
+    return '$_temp0 in a row';
+  }
+
+  @override
+  String kab_tag_nr(int n, int m) {
+    return 'Task $n of $m';
+  }
+
+  @override
+  String get kab_tag_ende => 'Round complete';
+
+  @override
+  String get kab_tag_sauber =>
+      'All five without a single hint. They will talk about this on the stairs.';
+
+  @override
+  String get kab_tag_gut =>
+      'Five tasks, five stamps. New ones will be waiting tomorrow.';
+
+  @override
+  String get kab_tag_teilen => 'Share the result';
+
+  @override
+  String kab_tag_teilen_text(String datum, String stempel, String zeit) {
+    return 'Mordakte, the puzzle round of $datum: $stempel in $zeit. Can you do it, too?';
+  }
+
+  @override
+  String kab_zeit(String zeit) {
+    return 'Time $zeit';
+  }
+
+  @override
+  String get kab_frisch => 'Fresh task';
+
+  @override
+  String get kab_frisch_text =>
+      'A new one every time. Solve a level and the next one opens.';
+
+  @override
+  String kab_stufe(int n) {
+    return 'Level $n';
+  }
+
+  @override
+  String kab_stufe_zu(int n) {
+    return 'Level $n, still locked';
+  }
+
+  @override
+  String get kab_geschichte => 'From the story';
+
+  @override
+  String kab_verschlossen(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n cards are still locked. They come with later chapters.',
+      one: 'One card is still locked. It comes with a later chapter.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get kab_alle_da => 'Every card in this drawer is open.';
+
+  @override
+  String kab_fach_stand(int n, int m) {
+    return '$n of $m';
+  }
+
+  @override
+  String get kab_fach_neu => 'always new';
+
+  @override
+  String kab_geloest_mal(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n fresh tasks solved',
+      one: '1 fresh task solved',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get kab_rang_0 => 'Newcomer';
+
+  @override
+  String get kab_rang_1 => 'Apprentice';
+
+  @override
+  String get kab_rang_2 => 'Journeyman';
+
+  @override
+  String get kab_rang_3 => 'Master';
+
+  @override
+  String kab_rang_neu(String rang) {
+    return 'New rank in this drawer: $rang';
+  }
+
+  @override
+  String get kab_sauber => 'No help';
+
+  @override
+  String get kab_gut => 'Solved';
+
+  @override
+  String get kab_hilfe => 'With help';
+
+  @override
+  String get kab_ungestempelt => 'not stamped yet';
+
+  @override
+  String get kab_noch_einmal => 'Once more';
+
+  @override
+  String get kab_naechste => 'Next task';
+
+  @override
+  String get kab_stempel_besser =>
+      'Solve it without a hint or a mistake and the stamp turns gold.';
+
+  @override
+  String get kab_verschicken => 'Share this task';
+
+  @override
+  String kab_verschicken_text(String titel) {
+    return 'Mordakte, a task from the Puzzle Cabinet: “$titel”. Can you manage without a hint?';
+  }
+
+  @override
+  String get kab_kopiert => 'Copied. You can paste it now.';
+
+  @override
+  String get kab_zur_lade => 'Back to the drawer';
+
+  @override
+  String get kab_zum_schrank => 'Back to the cabinet';
+
+  @override
+  String get kab_ueberraschung => 'Surprise me';
+
+  @override
+  String get kab_ueberraschung_text => 'Something you have not had for a while';
+
+  @override
+  String get kab_kaputt =>
+      'This task does not exist. Perhaps something is missing at the end of the address.';
+
+  @override
+  String get kab_stimmt => 'Correct.';
+
+  @override
+  String get kab_alle => 'Open the cabinet';
+
+  @override
+  String kab_plakat_stand(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n rounds complete',
+      one: '1 round complete',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get buero_zu_kabinett => 'Open the Puzzle Cabinet';
+
+  @override
+  String get abzeichen_stempler => 'Well Stamped';
+
+  @override
+  String get abzeichen_stempler_text =>
+      'Solve fifty story puzzles without help, in the cabinet or in their chapter.';
+
+  @override
+  String get abzeichen_tablett => 'Empty Tray';
+
+  @override
+  String get abzeichen_tablett_text =>
+      'Complete ten rounds of the day in the Puzzle Cabinet.';
+
+  @override
+  String get kab_turnier => 'Puzzle tournament';
+
+  @override
+  String get kab_turnier_text =>
+      'Two to six people, one device. Each round you open a drawer, and everyone solves a puzzle of their own from it.';
+
+  @override
+  String get kab_turnier_los => 'Start the tournament';
+
+  @override
+  String get kab_turnier_auf => 'Set up a tournament';
+
+  @override
+  String get kab_turnier_wer => 'Who is playing?';
+
+  @override
+  String get kab_turnier_name => 'Name';
+
+  @override
+  String kab_turnier_gesicht(String name) {
+    return 'A different face for $name';
+  }
+
+  @override
+  String get kab_turnier_dazu => 'One more';
+
+  @override
+  String kab_turnier_weg(String name) {
+    return '$name is not playing';
+  }
+
+  @override
+  String get kab_turnier_runden => 'Rounds';
+
+  @override
+  String get kab_turnier_schwer => 'How tricky?';
+
+  @override
+  String get kab_turnier_leicht => 'Easy-going';
+
+  @override
+  String get kab_turnier_mittel => 'Solid';
+
+  @override
+  String get kab_turnier_hart => 'Tricky';
+
+  @override
+  String kab_turnier_dauer(int n) {
+    return 'Takes about $n minutes.';
+  }
+
+  @override
+  String kab_turnier_runde(int n, int m) {
+    return 'Round $n of $m';
+  }
+
+  @override
+  String kab_turnier_sucht(String name) {
+    return '$name chooses';
+  }
+
+  @override
+  String get kab_turnier_warum =>
+      'Whoever is behind picks the drawer. And whoever picks goes first.';
+
+  @override
+  String kab_turnier_warum_erst(String name) {
+    return 'Nobody is behind yet, so $name simply goes first.';
+  }
+
+  @override
+  String kab_turnier_dran(String name) {
+    return '$name is up';
+  }
+
+  @override
+  String kab_turnier_gib(String name) {
+    return 'Hand the device to $name. The clock only starts once the puzzle is on the table.';
+  }
+
+  @override
+  String get kab_turnier_zusehen =>
+      'Watching is allowed. Everyone gets a different puzzle.';
+
+  @override
+  String get kab_turnier_bereit => 'I’m ready';
+
+  @override
+  String kab_turnier_davor(String name, String stempel, String zeit) {
+    return '$name: $stempel, $zeit';
+  }
+
+  @override
+  String get kab_turnier_auf_wort => 'Gave up';
+
+  @override
+  String get kab_turnier_aufgeben => 'Give up?';
+
+  @override
+  String kab_turnier_aufgeben_text(String name) {
+    return 'Then $name gets no points this round.';
+  }
+
+  @override
+  String get kab_turnier_doch => 'Keep playing';
+
+  @override
+  String get kab_turnier_ja => 'Give up';
+
+  @override
+  String get kab_turnier_stand => 'The score';
+
+  @override
+  String kab_turnier_punkte(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n points',
+      one: '1 point',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get kab_turnier_regel =>
+      'Three points without help, two for solving it, one with a hint. The fastest gets two more.';
+
+  @override
+  String get kab_turnier_naechste => 'Next round';
+
+  @override
+  String get kab_turnier_zum_ende => 'To the prize-giving';
+
+  @override
+  String kab_turnier_sieg(String name) {
+    return '$name wins';
+  }
+
+  @override
+  String kab_turnier_gleich(String name) {
+    return 'The same number of points. $name was just quicker.';
+  }
+
+  @override
+  String get kab_turnier_sieg_text =>
+      'The cabinet takes a bow. It sticks for a moment, then it’s fine again.';
+
+  @override
+  String get kab_turnier_revanche => 'Rematch';
+
+  @override
+  String kab_turnier_teilen_text(String liste) {
+    return 'Mordakte, puzzle tournament: $liste. Who dares next time?';
+  }
+
+  @override
+  String get kab_turnier_abbruch => 'End the tournament?';
+
+  @override
+  String get kab_turnier_abbruch_text => 'The score will be lost.';
+
+  @override
+  String get kab_turnier_abbruch_ja => 'End it';
+
+  @override
+  String kab_mehr(int n) {
+    return 'More cards ($n)';
+  }
 }

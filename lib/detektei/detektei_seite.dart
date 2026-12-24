@@ -21,6 +21,7 @@ import '../karten/katalog_laden.dart';
 import '../l10n/lookup.dart';
 import '../l10n/sprache.dart';
 import '../meta/meta_store.dart';
+import '../puppenhaus/tage.dart';
 import '../stil/stil.dart';
 import '../tagesfall/tagesfall_zettel.dart';
 import 'akte_bausteine.dart';
@@ -50,7 +51,7 @@ class DetekteiSeite extends StatefulWidget {
   static Future<void> vorladen() async {
     try {
       final (akten, _, _, _) = await _DetekteiSeiteState._laden();
-      final ids = ['haelfte', 'nacht', 'strasse', 'altstadt', 'buero', 'ohrenzeuge', 'puppenhaus', for (final a in akten) a.id];
+      final ids = ['haelfte', 'nacht', 'strasse', 'altstadt', 'buero', 'ohrenzeuge', 'puppenhaus', 'kabinett', for (final a in akten) a.id];
       void hole(String pfad) => AssetImage(pfad)
           .resolve(ImageConfiguration.empty)
           .addListener(ImageStreamListener((bild, _) => bild.dispose(), onError: (_, _) {}));
@@ -258,6 +259,22 @@ class _DetekteiSeiteState extends State<DetekteiSeite> {
     );
   }
 
+  /// Das Rätselkabinett: die Runde von heute, daneben der ganze Schrank.
+  Filmtitel _kabinett(L l, MetaStore meta) {
+    final stand = meta.kabinett, runden = stand.tageFertig;
+    return Filmtitel(
+      id: 'kabinett',
+      titel: l.kab_titel,
+      zeile: l.kab_unter,
+      marke: l.kab_marke,
+      spielen: () => context.go(stand.tagFertig(Nachtkalender.schreibe(Nachtkalender.heute)) ? Routes.kabinett : '${Routes.kabinett}?tag=heute'),
+      spielenText: l.kab_tag_titel,
+      ansehen: () => context.go(Routes.kabinett),
+      ansehenText: l.kab_alle,
+      vermerk: runden == 0 ? null : l.kab_plakat_stand(runden),
+    );
+  }
+
   List<Filmtitel> _filme(L l, List<AkteInfo> akten, Geschichte? g, List<String> naechte, List<String> auftraege, MetaStore meta) => [
     if (g != null && g.kapitel.isNotEmpty) _geschichte(l, g, meta),
     if (naechte.isNotEmpty) _einsaetze(l, naechte, meta),
@@ -266,6 +283,7 @@ class _DetekteiSeiteState extends State<DetekteiSeite> {
     if (g != null && g.kapitel.isNotEmpty) _buero(l, meta),
     _ohrenzeuge(l, meta),
     _puppenhaus(l, meta),
+    _kabinett(l, meta),
     for (final (i, a) in akten.indexed)
       Filmtitel(
         id: a.id,

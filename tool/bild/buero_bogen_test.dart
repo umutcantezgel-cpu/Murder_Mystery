@@ -2,7 +2,7 @@
 //   GERAET=hoch,quer,pc SPRACHE=en NUR=karte,abend,besuch,sitzen,ansehen,platten,himmel,buch,einrichten,wahl flutter test --no-pub tool/bild/buero_bogen_test.dart
 //   →  build/bild/buero/. KAPITEL=30 bestimmt, wie viele Kapitel gelöst sind, STAND='{…}' den eingerichteten Stand,
 //   STUNDE=9 die Uhrzeit, BESUCH=<id> wer klopft, BESUCHE=7 wie viele schon da waren,
-//   MOEBEL=<id> worauf man sitzt.
+//   MOEBEL=<id> worauf man sitzt, DAZU=raetselschrank,tuba was außerdem im Vorzimmer steht (mit NUR=einrichten).
 // ignore_for_file: invalid_use_of_visible_for_testing_member
 import 'dart:convert';
 import 'dart:io';
@@ -87,6 +87,12 @@ void main() {
           await warte(1);
         }
         await warte(20);
+        for (final id in env['DAZU']?.split(',') ?? const <String>[]) {
+          final b = seite.leben!.buero, m = b.katalog[id]!;
+          final (x, y) = b.plan.platzFuer(m, b.steht, x: 14, y: 4)!;
+          b.stelle(m, x, y);
+          await warte(4);
+        }
         switch (was) {
           case 'besuch':
             if (env['BESUCH'] case final id?) seite.leben!.buch.besuche.retainWhere((b) => b.id == id);

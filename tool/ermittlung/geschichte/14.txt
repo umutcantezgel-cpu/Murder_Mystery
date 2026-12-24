@@ -1410,7 +1410,7 @@ Einmachgläser, eines neben dem anderen, jedes mit einer Nummer. Er hat sie so g
 Such das Glas, von dem er nicht spricht.
 = Find the jar he doesn’t talk about.
 $ handgriff: "nahaufnahme"
-$ grund: "dielen"
+$ grund: "regal"
 $ licht: "dunkel"
 +fund vier was=einmachglas farbe=eef4f8 x=22 y=30
 # Nummer vier

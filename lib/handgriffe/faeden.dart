@@ -93,8 +93,6 @@ class _FadenSpannenState extends PinnwandZustand<FadenSpannen> {
   @override
   String anleitung(L l) => l.handgriff_faeden_hilfe;
   @override
-  List<String> get hinweise => szene.worte('hinweise');
-  @override
   bool get bereit => _zug == null && !_wert.contains(-1);
   @override
   bool get richtig => [for (var i = 0; i < _n; i++) _rechts[_wert[i]] == _rechts[i]].every((x) => x);

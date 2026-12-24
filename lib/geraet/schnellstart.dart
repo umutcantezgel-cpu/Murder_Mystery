@@ -68,7 +68,7 @@ abstract final class AppAdresse {
 
   /// Nur diese Seiten darf eine Adresse von außen öffnen. Alles andere (Entwicklerseiten, unbekannte Pfade) führt an
   /// den Start.
-  static const _offen = {'/weiter', '/beitreten', '/abend/neu', '/sammlung', '/profile', '/gemeinsam', '/geschichte', '/tagesfall', '/puppenhaus', '/ohrenzeuge'};
+  static const _offen = {'/weiter', '/beitreten', '/abend/neu', '/sammlung', '/profile', '/gemeinsam', '/geschichte', '/tagesfall', '/puppenhaus', '/ohrenzeuge', '/kabinett'};
 
   /// Wohin eine Adresse von außen führt, oder `null`, wenn sie von innen kommt.
   static String? ziel(Uri adresse) {
