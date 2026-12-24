@@ -255,9 +255,9 @@ GoRouter buildRouter(AppState app, {String initialLocation = Routes.start, Abend
     GoRoute(
       path: Routes.puppenhaus,
       pageBuilder: (c, s) {
-        final code = s.uri.queryParameters['nacht'];
+        final code = s.uri.queryParameters['nacht'], tag = s.uri.queryParameters['tag'];
         final zurueck = s.uri.queryParameters['aus'] == 'geschichte' ? Routes.geschichte : Routes.detektei;
-        return _fade(c, s, _zurueckNach(zurueck, PuppenhausSeite(key: ValueKey(code), code: code, los: s.uri.queryParameters['los'] == '1', zurueck: zurueck)));
+        return _fade(c, s, _zurueckNach(zurueck, PuppenhausSeite(key: ValueKey((code, tag)), code: code, tag: tag, los: s.uri.queryParameters['los'] == '1', zurueck: zurueck)));
       },
     ),
     GoRoute(

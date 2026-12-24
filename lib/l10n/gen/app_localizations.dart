@@ -13885,6 +13885,72 @@ abstract class L {
   /// **'nicht gelöst'**
   String get phaus_runde_zeit_um;
 
+  /// Puppenhaus: jeden Tag eine Nacht, Überschrift
+  ///
+  /// In de, this message translates to:
+  /// **'Nacht des Tages'**
+  String get phaus_tag_titel;
+
+  /// Unter der Überschrift
+  ///
+  /// In de, this message translates to:
+  /// **'Jeden Tag eine neue, für alle dieselbe. Montags leicht, sonntags gemein.'**
+  String get phaus_tag_text;
+
+  /// Knopf
+  ///
+  /// In de, this message translates to:
+  /// **'Heute lösen'**
+  String get phaus_tag_los;
+
+  /// Statt des Knopfs, wenn die Nacht gelöst ist
+  ///
+  /// In de, this message translates to:
+  /// **'Für heute gelöst. Um Mitternacht geht das nächste Fenster auf.'**
+  String get phaus_tag_fertig;
+
+  /// Wie viele Tage hintereinander gelöst sind
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =1{1 Nacht} other{{n} Nächte}} in Folge'**
+  String phaus_tag_serie(int n);
+
+  /// Vorgelesen bei Fenstern, die noch kommen
+  ///
+  /// In de, this message translates to:
+  /// **'noch zu'**
+  String get phaus_tag_zu;
+
+  /// Knopf nach der Lösung
+  ///
+  /// In de, this message translates to:
+  /// **'Ergebnis verschicken'**
+  String get phaus_tag_teilen;
+
+  /// Wird mit einem Link verschickt; sterne sind drei Sternzeichen
+  ///
+  /// In de, this message translates to:
+  /// **'Mordakte, das Puppenhaus vom {datum}: {sterne} Findest du heraus, wer lügt?'**
+  String phaus_tag_teilen_text(String datum, String sterne);
+
+  /// Knopf nach der Lösung
+  ///
+  /// In de, this message translates to:
+  /// **'Zum Kalender'**
+  String get phaus_tag_kalender;
+
+  /// Pfeil im Kalender
+  ///
+  /// In de, this message translates to:
+  /// **'Voriger Monat'**
+  String get phaus_monat_davor;
+
+  /// Pfeil im Kalender
+  ///
+  /// In de, this message translates to:
+  /// **'Nächster Monat'**
+  String get phaus_monat_danach;
+
   /// Untertitel der Übersicht
   ///
   /// In de, this message translates to:

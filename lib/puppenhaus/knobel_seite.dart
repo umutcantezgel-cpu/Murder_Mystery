@@ -35,7 +35,7 @@ class KnobelSeite extends StatefulWidget {
   final VoidCallback? onWeiter;
   final VoidCallback onZu;
 
-  /// Zu mehreren: eine Zeile unter dem Titel, und was unter der Auflösung statt der Knöpfe steht.
+  /// Eine Zeile unter dem Titel, und was unter der Auflösung statt der Knöpfe steht.
   final Widget? leiste, fuss;
 
   /// Wen man schon zu Unrecht in Verdacht hatte, wenn man zurückkommt.
@@ -478,7 +478,7 @@ class _KnobelSeiteState extends State<KnobelSeite> {
   }
 
   Widget _aufloesung(BuildContext context, bool breit) {
-    final l = L.of(context), s = MSchrift.von(context), f = MFarben.von(context);
+    final l = L.of(context), s = MSchrift.von(context);
     final luegen = [for (final x in n.saetze) if (x.wer == n.dieb && x.betrifft(n.zeit)) x];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -487,7 +487,7 @@ class _KnobelSeiteState extends State<KnobelSeite> {
           children: [
             Expanded(child: Semantics(liveRegion: true, header: true, child: Text(l.phaus_war_es(_e.name(n.dieb)), style: s.titel.copyWith(fontSize: breit ? 46 : 32, height: 1.05)))),
             if (widget.kennung != null)
-              ExcludeSemantics(child: Row(children: [for (var i = 0; i < 3; i++) Icon(i < _sterne ? Icons.star_rounded : Icons.star_outline_rounded, size: breit ? 38 : 30, color: i < _sterne ? f.akzentHell : f.linieStark)])),
+              Sterne(_sterne, groesse: breit ? 38 : 30),
           ],
         ),
         const SizedBox(height: 4),
@@ -506,6 +506,24 @@ class _KnobelSeiteState extends State<KnobelSeite> {
           ],
         ),
       ],
+    );
+  }
+}
+
+/// Einer bis drei von drei Sternen.
+class Sterne extends StatelessWidget {
+  const Sterne(this.zahl, {super.key, required this.groesse});
+  final int zahl;
+  final double groesse;
+
+  @override
+  Widget build(BuildContext context) {
+    final f = MFarben.von(context);
+    return ExcludeSemantics(
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [for (var i = 0; i < 3; i++) Icon(i < zahl ? Icons.star_rounded : Icons.star_outline_rounded, size: groesse, color: i < zahl ? f.akzentHell : f.linieStark)],
+      ),
     );
   }
 }

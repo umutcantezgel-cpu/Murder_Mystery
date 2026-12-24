@@ -8298,6 +8298,51 @@ class LEn extends L {
   String get phaus_runde_zeit_um => 'not solved';
 
   @override
+  String get phaus_tag_titel => 'Night of the day';
+
+  @override
+  String get phaus_tag_text =>
+      'A new one every day, the same for everyone. Easy on Mondays, mean on Sundays.';
+
+  @override
+  String get phaus_tag_los => 'Solve today’s';
+
+  @override
+  String get phaus_tag_fertig =>
+      'Solved for today. The next window opens at midnight.';
+
+  @override
+  String phaus_tag_serie(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n nights',
+      one: '1 night',
+    );
+    return '$_temp0 in a row';
+  }
+
+  @override
+  String get phaus_tag_zu => 'still closed';
+
+  @override
+  String get phaus_tag_teilen => 'Send your result';
+
+  @override
+  String phaus_tag_teilen_text(String datum, String sterne) {
+    return 'Mordakte, the dollhouse of $datum: $sterne Can you find out who is lying?';
+  }
+
+  @override
+  String get phaus_tag_kalender => 'To the calendar';
+
+  @override
+  String get phaus_monat_davor => 'Previous month';
+
+  @override
+  String get phaus_monat_danach => 'Next month';
+
+  @override
   String get phaus_unter =>
       'One of the dolls has taken something. They all talk about their evening, and one of them is lying.';
 

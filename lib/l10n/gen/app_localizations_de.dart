@@ -8326,6 +8326,51 @@ class LDe extends L {
   String get phaus_runde_zeit_um => 'nicht gelöst';
 
   @override
+  String get phaus_tag_titel => 'Nacht des Tages';
+
+  @override
+  String get phaus_tag_text =>
+      'Jeden Tag eine neue, für alle dieselbe. Montags leicht, sonntags gemein.';
+
+  @override
+  String get phaus_tag_los => 'Heute lösen';
+
+  @override
+  String get phaus_tag_fertig =>
+      'Für heute gelöst. Um Mitternacht geht das nächste Fenster auf.';
+
+  @override
+  String phaus_tag_serie(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Nächte',
+      one: '1 Nacht',
+    );
+    return '$_temp0 in Folge';
+  }
+
+  @override
+  String get phaus_tag_zu => 'noch zu';
+
+  @override
+  String get phaus_tag_teilen => 'Ergebnis verschicken';
+
+  @override
+  String phaus_tag_teilen_text(String datum, String sterne) {
+    return 'Mordakte, das Puppenhaus vom $datum: $sterne Findest du heraus, wer lügt?';
+  }
+
+  @override
+  String get phaus_tag_kalender => 'Zum Kalender';
+
+  @override
+  String get phaus_monat_davor => 'Voriger Monat';
+
+  @override
+  String get phaus_monat_danach => 'Nächster Monat';
+
+  @override
   String get phaus_unter =>
       'Eine Puppe hat etwas mitgenommen. Alle erzählen von ihrem Abend, und eine lügt.';
 

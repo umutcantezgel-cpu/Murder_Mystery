@@ -146,6 +146,7 @@ void main() {
     // Dreimal falsch verdächtigt je Nacht; wer knobelt, bekommt zwei Punkte und fürs Tempo einen mehr.
     expect(alle.first.rangliste.map(alle.first.gesamt).fold(0, (a, b) => a + b), 4 * (3 + 3 * 2 + 1));
     puls.cancel();
+    await t.pump(const Duration(seconds: 5));
     for (final f in folgen) {
       f.dispose();
     }
