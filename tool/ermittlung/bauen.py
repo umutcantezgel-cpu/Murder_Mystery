@@ -133,7 +133,7 @@ class Drehbuch:
         if zeichen == '!' and teil.typ == 'karte' and any(w == 'handgriff' and 'wenden' in t for _, w, t in b.texte):
             return teil  # die Rückseite einer Karte, auch mehrere Zeilen
         if zeichen == '!' and not teil.worte_text('!') and (
-                teil.typ in ('schnipsel', 'person', 'antwort', 'schweigen', 'gast', 'zaehler', 'leitung') or teil.typ == 'moment' and wer
+                teil.typ in ('schnipsel', 'person', 'antwort', 'schweigen', 'gast', 'zaehler', 'leitung', 'einstellung', 'zwerg', 'merkmal', 'schritt', 'zutat') or teil.typ == 'moment' and wer
                 or teil.typ == 'ding' and any(w == 'handgriff' and 'geraeusche' in t for _, w, t in b.texte)):
             return teil
         return teil if teil.typ == 'moment' and wer else b
@@ -402,6 +402,112 @@ def handgriff(d, b, felder, kapitel):
         if t.typ == 'kurbel':
             # `vermittlung`: Danach ruft man selbst an. Darunter, was jemand dazu sagt.
             szene['kurbel'] = zusammen(d, zeilen)
+            continue
+        if t.typ in ('hoert', 'pfeift', 'nochmal') and szene['handgriff'] == 'regler':
+            # `regler`: was man hört, sobald er offen ist, was bei zu viel geschieht und was jemand sagt, wenn der Zeiger oben ist und die Nadel nicht im Grünen
+            szene[t.typ] = zusammen(d, zeilen)
+            continue
+        if t.typ == 'zutat' and szene['handgriff'] == 'kochen':
+            # `+zutat kurkuma tat=streuen runden=3`, `# Kurkuma` (steht auf dem Zettel), darunter die Zeile des Rezepts, mit `! `,
+            # was man danach denkt, und mit `> `, was jemand sagt, wenn sie zu früh kommt. `mit=ja` heißt: zusammen mit der vorigen
+            szene.setdefault('schritte', []).append(
+                {'id': t.id} | {k: wert(v) for k, v in t.werte.items()} | ({'name': titel(t)} if t.worte_text('#') else {}) | ({'text': zusammen(d, zeilen)} if zeilen else {})
+                | ({'gut': zusammen(d, t.worte_text('!'))} if t.worte_text('!') else {}) | ({'frueh': zusammen(d, t.worte_text('>'))} if t.worte_text('>') else {}))
+            continue
+        if t.typ == 'ruf' and szene['handgriff'] == 'kochen':
+            # `+ruf eile` (eile, erst, brennt, weint, nachsehen, spaeter), mehrere derselben Art der Reihe nach
+            szene.setdefault('rufe', []).append({'id': t.id, 'text': zusammen(d, zeilen)})
+            continue
+        if t.typ == 'rat' and szene['handgriff'] == 'kochen':
+            szene.setdefault('tipps', []).append({'text': zusammen(d, zeilen)})
+            continue
+        if t.typ == 'anfang' and szene['handgriff'] == 'kochen':
+            szene['anfang'] = zusammen(d, zeilen)
+            continue
+        if t.typ == 'schritt' and szene['handgriff'] == 'taschenuhr':
+            # `+schritt krone` (krone, deckel, feder, schrauben, werk), darunter der Zettel dazu (kommt als Tipp)
+            # und mit `! `, was man denkt, wenn es gelungen ist
+            szene.setdefault('schritte', []).append({'id': t.id, 'text': zusammen(d, zeilen)} | ({'gut': zusammen(d, t.worte_text('!'))} if t.worte_text('!') else {}))
+            continue
+        if t.typ == 'zufrueh' and szene['handgriff'] == 'taschenuhr':
+            # `+zufrueh deckel` (deckel, schrauben, werk) oder `+zufrueh eile`, wenn die Feder zu schnell läuft
+            szene.setdefault('zufrueh', {})[t.id] = zusammen(d, zeilen)
+            continue
+        if t.typ == 'anfang' and szene['handgriff'] == 'taschenuhr':
+            szene['anfang'] = zusammen(d, zeilen)
+            continue
+        if t.typ == 'verbraucher' and szene['handgriff'] == 'sicherungen':
+            # `+verbraucher kessel braucht=7` mit `# Punschkessel`, darunter, was geschieht, wenn er zum ersten Mal läuft
+            szene.setdefault('verbraucher', []).append({'id': t.id, 'name': titel(t)} | {k: wert(v) for k, v in t.werte.items()} | {'text': zusammen(d, zeilen) if zeilen else ''})
+            continue
+        if t.typ == 'knall' and szene['handgriff'] == 'sicherungen':
+            # was geschieht, wenn es geknallt hat, der Reihe nach
+            szene.setdefault('knall', []).append(zusammen(d, zeilen))
+            continue
+        if t.typ == 'merkmal' and szene['handgriff'] == 'kurve':
+            # `+merkmal tuer art=tal um=19 lang=0.75 tief=0.2` mit `# Haustür` für das Fähnchen, darunter der Zettel,
+            # und mit `! `, was man denkt, wenn man es gefunden hat. Ohne Zettel sucht es niemand.
+            szene.setdefault('merkmale', []).append(
+                {'id': t.id} | {k: wert(v) for k, v in t.werte.items()} | ({'name': titel(t)} if t.worte_text('#') else {})
+                | ({'text': zusammen(d, zeilen)} if zeilen else {}) | ({'gut': zusammen(d, t.worte_text('!'))} if t.worte_text('!') else {}))
+            continue
+        if t.typ == 'daneben' and szene['handgriff'] == 'kurve':
+            # was man denkt, wenn an der Stelle nichts ist, der Reihe nach
+            szene.setdefault('falsch', []).append(zusammen(d, zeilen))
+            continue
+        if t.typ == 'etappe' and szene['handgriff'] == 'tragen':
+            # `+etappe links sek=4.5` (gerade, links, rechts, stufe, tuer, beine), darunter, was der andere dabei sagt
+            szene.setdefault('weg', []).append({'art': t.id} | {k: wert(v) for k, v in t.werte.items()} | {'text': zusammen(d, zeilen) if zeilen else ''})
+            continue
+        if t.typ == 'rutscht' and szene['handgriff'] == 'tragen':
+            # was jemand sagt, wenn die Torte an den Rand gerutscht ist, der Reihe nach
+            szene.setdefault('rutscht', []).append(zusammen(d, zeilen))
+            continue
+        if t.typ in ('brenzlig', 'kleiner') and szene['handgriff'] == 'trocknen':
+            # was jemand sagt, wenn es brenzlig riecht, und wem der Hut noch passt, je dreimal der Reihe nach
+            szene.setdefault(t.typ, []).append(zusammen(d, zeilen))
+            continue
+        if t.typ == 'zwerg' and szene['handgriff'] == 'zwerge':
+            # `+zwerg winkt nr=22`, darunter, was auf seinem Schild steht, und mit `! `, was man denkt, wenn es wieder hängt
+            szene.setdefault('zwerge', []).append(
+                {'id': t.id} | {k: wert(v) for k, v in t.werte.items()} | {'text': zusammen(d, zeilen)} | ({'gut': zusammen(d, t.worte_text('!'))} if t.worte_text('!') else {}))
+            continue
+        if t.typ == 'daneben' and szene['handgriff'] == 'zwerge':
+            # was man denkt, wenn das Schild nicht passt, der Reihe nach
+            szene.setdefault('falsch', []).append(zusammen(d, zeilen))
+            continue
+        if t.typ == 'zeichen' and szene['handgriff'] == 'bilderschrift':
+            # `+zeichen vogel`, darunter, was einem dazu einfällt, wenn man das falsche antippt
+            szene.setdefault('zeichen', []).append({'id': t.id, 'text': zusammen(d, zeilen)})
+            continue
+        if t.typ == 'fund' and szene['handgriff'] == 'bilderschrift':
+            # was man beim ersten, zweiten, dritten Fund denkt, der Reihe nach
+            szene.setdefault('funde', []).append(zusammen(d, zeilen))
+            continue
+        if t.typ == 'einstellung' and szene['handgriff'] == 'zwinkern':
+            # `+einstellung sek=4.5 stoert=staub` (auch `fliege` oder nichts), darunter, was gerade geschieht, und mit `! `, was danach jemand sagt
+            szene.setdefault('einstellungen', []).append(
+                {k: wert(v) for k, v in t.werte.items()} | {'text': zusammen(d, zeilen) if zeilen else ''} | ({'gut': zusammen(d, t.worte_text('!'))} if t.worte_text('!') else {}))
+            continue
+        if t.typ == 'schnitt' and szene['handgriff'] == 'zwinkern':
+            # was geschieht, wenn man bei rotem Licht geblinzelt hat; mehrere der Reihe nach
+            szene.setdefault('schnitt', []).append(zusammen(d, zeilen))
+            continue
+        if t.typ == 'tasse' and szene['handgriff'] == 'einschenken':
+            # `+tasse frank ziel=0.95` mit `# Frank` (auch ohne) und darunter, was geschieht, wenn sie richtig voll ist
+            szene.setdefault('tassen', []).append({'id': t.id, 'name': titel(t) if t.worte_text('#') else '', 'ziel': wert(t.werte.get('ziel', '0.8')), 'text': zusammen(d, zeilen) if zeilen else ''})
+            continue
+        if t.typ == 'verschuettet' and szene['handgriff'] == 'einschenken':
+            # was jemand sagt oder tut, wenn etwas danebengeht
+            szene['verschuettet'] = zusammen(d, zeilen)
+            continue
+        if t.typ == 'zettel' and szene['handgriff'] == 'waehlscheibe':
+            # `waehlscheibe`: was auf dem Zettel mit der Nummer steht, Zeile für Zeile
+            szene['zettel'] = zeilen
+            continue
+        if t.typ == 'falsch' and szene['handgriff'] == 'waehlscheibe':
+            # `+falsch`, darunter, wer abhebt, wenn man sich verwählt hat; mehrere der Reihe nach
+            szene.setdefault('falsch', []).append(zusammen(d, zeilen))
             continue
         if t.typ == 'wechsel':
             # `schleifen`: was jemand sagt, wenn die erste Klinge stumpf ist

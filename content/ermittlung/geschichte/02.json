@@ -407,7 +407,8 @@
      ],
      "gibt": [
       "f_ohne_stimme"
-     ]
+     ],
+     "raetsel": "r_schloss2"
     }
    ]
   },
@@ -1589,6 +1590,34 @@
   }
  ],
  "raetsel": [
+  {
+   "id": "r_schloss2",
+   "art": "handgriff",
+   "titel": "Die Nummer vom Schloss",
+   "text": [],
+   "hilfen": [
+    "In jedem Stück vom Zettel steckt genau eine Ziffer.",
+    "Null Geduld heißt null. Die Null ist ganz unten auf der Scheibe."
+   ],
+   "geloest": [],
+   "szene": {
+    "titel": "Die Nummer vom Schloss",
+    "auftrag": "Marlies schreibt Nummern nie als Ziffern auf. Lies und wähl.",
+    "handgriff": "waehlscheibe",
+    "nummer": "2410",
+    "farbe": "grau",
+    "zettel": [
+     "Schloss, Herr Schneider:",
+     "Zwei Türme, vier Ecken,",
+     "ein Herr, null Geduld."
+    ],
+    "falsch": [
+     "„Zahnarzt“, sagt eine Stimme. Du legst sehr schnell wieder auf.",
+     "„Beim nächsten Ton“, sagt eine Dame, „legen Sie bitte auf.“"
+    ]
+   },
+   "funde": {}
+  },
   {
    "id": "r_schrift",
    "art": "auswahl",

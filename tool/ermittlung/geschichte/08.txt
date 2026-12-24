@@ -1136,11 +1136,37 @@ Ein Farbband merkt sich alles. Zehnmal „Wir feiern Heiligabend dieses Jahr nic
 = The telephone
 Die Sendung beginnt erst um elf. Jetzt ist es sieben. Vielleicht geht gar niemand hin.
 = The programme doesn’t start until eleven. It is seven now. Perhaps nobody will answer.
-+griff waehlen8
++griff waehlen8 raetsel=r_waehlen8
 # Die Nummer vom Nachtradio wählen
 = Dial the number of Night Radio
 Es klingelt einmal. Es klingelt zweimal.
 = It rings once. It rings twice.
+
+@raetsel r_waehlen8 art=handgriff
+# Die Nummer, die jeder kennt
+= The number everybody knows
+Sie sagt sie jede Nacht an. Mitgeschrieben hat Milo.
+= She reads it out every night. Milo took it down.
+$ handgriff: "waehlscheibe"
+$ nummer: "1112"
+$ farbe: "grau"
++zettel
+Um elf fangen wir an.
+= We begin at eleven.
+Zwölf Monate im Jahr.
+= Twelve months a year.
+Mehr müsst ihr nicht wissen.
+= That’s all you need to know.
++falsch
+„Backstube“, sagt eine sehr wache Stimme. „Um diese Zeit ruft hier nur meine Mutter an. Mama?“
+= “Bakery,” says a very wide-awake voice. “Only my mother rings at this hour. Mum?”
++falsch
+„Falsch“, sagt jemand. „Aber Sie klingen nett. Viel Glück noch.“
+= “Wrong number,” somebody says. “But you sound nice. Good luck.”
+? Elf und zwölf, einfach hintereinander.
+= Eleven and twelve, one after the other.
+? Das sind vier Ziffern. Dreimal die eins, dann die zwei.
+= That makes four digits. Three ones, then a two.
 
 @ereignis anruf8 wenn=griff:telefon8.waehlen8 gibt=f_vorn8
 # Außerhalb der Sendezeit

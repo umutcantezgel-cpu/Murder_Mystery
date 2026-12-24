@@ -6,12 +6,14 @@ import '../party/daten.dart';
 import 'abdruck.dart';
 import 'aufschneiden.dart';
 import 'befragen.dart';
+import 'bilderschrift.dart';
 import 'blicke.dart';
 import 'blindekuh.dart';
 import 'blinken.dart';
 import 'brief.dart';
 import 'daneben.dart';
 import 'dietrich.dart';
+import 'einschenken.dart';
 import 'faeden.dart';
 import 'fernrohr.dart';
 import 'funk.dart';
@@ -22,31 +24,41 @@ import 'handgriff.dart';
 import 'klavier.dart';
 import 'klopfen.dart';
 import 'knoten.dart';
+import 'kochen.dart';
+import 'kurve.dart';
 import 'lampen.dart';
 import 'locken.dart';
 import 'magnet.dart';
 import 'nahaufnahme.dart';
+import 'regler.dart';
 import 'reihe.dart';
 import 'rohrpost.dart';
 import 'scheibe.dart';
 import 'schleifen.dart';
 import 'schraffur.dart';
 import 'schritte.dart';
+import 'sicherungen.dart';
 import 'stempel.dart';
 import 'sterne.dart';
 import 'stille.dart';
 import 'stimmprobe.dart';
 import 'takt.dart';
+import 'taschenuhr.dart';
 import 'tathergang.dart';
 import 'tischordnung.dart';
 import 'tonband.dart';
+import 'tragen.dart';
 import 'tresor.dart';
+import 'trocknen.dart';
 import 'vermittlung.dart';
 import 'vorleser.dart';
+import 'waehlscheibe.dart';
 import 'wand.dart';
 import 'wenden.dart';
 import 'wunderkerzen.dart';
 import 'zahlenschloss.dart';
+import 'zwerge.dart';
+import 'zwinkern.dart';
 
 export 'handgriff.dart';
 
@@ -131,6 +143,18 @@ class HandgriffSzene extends StatelessWidget {
         HandgriffArt.gluehbirnen => Gluehbirnen(szene: szene, wer: wer, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.schleifen => Schleifstein(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.vermittlung => Vermittlung(szene: szene, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.regler => Reglerfahrt(szene: szene, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.einschenken => Einschenken(szene: szene, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.zwinkern => Zwinkern(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.bilderschrift => Bilderwand(szene: szene, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.zwerge => Zwergenregal(szene: szene, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.trocknen => HutTrocknen(szene: szene, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.tragen => TorteTragen(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.kurve => KurveLesen(szene: szene, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.sicherungen => Sicherungskasten(szene: szene, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.taschenuhr => UhrOeffnen(szene: szene, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.kochen => Kochen(szene: szene, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.waehlscheibe => Waehlscheibe(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.takt => TaktGeben(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.wunderkerzen => Wunderkerzen(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.blindekuh => BlindeKuh(szene: szene, onFertig: onFertig, onZurueck: zurueck, leute: leute, vorher: stand, onStand: onStand),

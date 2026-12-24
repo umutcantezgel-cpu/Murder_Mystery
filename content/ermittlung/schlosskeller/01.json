@@ -387,7 +387,8 @@
      "text": "Ein Glas Tee nehmen",
      "zeilen": [
       "Schwarz, heiß und süßer als nötig. Damir nickt dir zu, als hättest du einen Test bestanden."
-     ]
+     ],
+     "raetsel": "r_tee1"
     }
    ]
   },
@@ -1461,6 +1462,42 @@
   }
  ],
  "raetsel": [
+  {
+   "id": "r_tee1",
+   "art": "handgriff",
+   "titel": "Damirs Tee",
+   "text": [],
+   "hilfen": [
+    "Zieh die Kanne nach unten, dann neigt sie sich. Lass los, kurz bevor der Strich erreicht ist.",
+    "Zu voll? Tipp das Glas an und trink einen Schluck ab."
+   ],
+   "geloest": [],
+   "szene": {
+    "titel": "Damirs Tee",
+    "auftrag": "Schenk zwei Gläser ein. Damir sieht dir dabei zu.",
+    "handgriff": "einschenken",
+    "ort": "stube",
+    "was": "tee",
+    "gefaess": "glas",
+    "farbe": "messing",
+    "tassen": [
+     {
+      "id": "damir",
+      "name": "Damir",
+      "ziel": 0.8,
+      "text": "Damir hält sein Glas gegen die Lampe. Die Farbe scheint zu stimmen."
+     },
+     {
+      "id": "du",
+      "name": "Du",
+      "ziel": 0.8,
+      "text": "Oben bleibt ein Rand frei. Daran hält man das Glas, ohne sich die Finger zu verbrennen."
+     }
+    ],
+    "verschuettet": "Damir schließt kurz die Augen. „Macht nichts“, sagt er sehr tapfer."
+   },
+   "funde": {}
+  },
   {
    "id": "r_plan",
    "art": "reihe",

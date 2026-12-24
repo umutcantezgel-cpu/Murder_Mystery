@@ -267,11 +267,32 @@ Acht Geschichten in der Reihenfolge, in der sie geschehen sind. Nur Blue Palm li
 = Fader twelve
 Hedda hat ihren Stuhl eine Handbreit zurückgeschoben. Der Sekundenzeiger hat noch ein kleines Stück zu gehen.
 = Hedda has pushed her chair back by the width of a hand. The second hand still has a little way to go.
-+griff schieben11
++griff schieben11 raetsel=r_schieben11
 # Den Regler hochschieben
 = Push the fader up
 Er geht schwer, wie eine Tür, die lange niemand aufgemacht hat.
 = It moves stiffly, like a door that nobody has opened for a long time.
+
+@raetsel r_schieben11 art=handgriff
+# Bis die Nadel im Grünen steht
+= Until the needle is in the green
+Schieb Regler zwölf hoch und halt ihn, bis der Zeiger oben ist.
+= Push fader twelve up and hold it until the hand reaches the top.
+$ handgriff: "regler"
+$ schilder: ["3", "5", "8", "9", "12"]
++hoert
+Da ist sie. Man hört sie atmen, viel zu hoch. Mal lauter, mal leiser, und die Nadel atmet mit.
+= There she is. You can hear her breathing, much too high. Now louder, now softer, and the needle breathes with her.
++pfeift
+Es pfeift im ganzen Haus. „Hören“, sagt Hedda. „Und dann schieben.“
+= The whole building whistles. “Listen,” says Hedda. “And then push.”
++nochmal
+„Die Uhr geht vor“, sagt Hedda, ohne hinzusehen. „Mit Absicht. Also noch einmal, in aller Ruhe.“
+= “The clock is fast,” says Hedda without looking. “On purpose. So once more, nice and calmly.”
+? Er geht schwer. Drück einfach weiter, er kommt schon nach.
+= It moves stiffly. Just keep pushing, and it will follow.
+? Atmet sie lauter, zieh ein wenig zurück. Wird sie leiser, schieb ein wenig nach.
+= If she breathes louder, pull back a little. If she gets softer, push up a little.
 
 @ereignis rot11 wenn=griff:zwoelf11.schieben11 gibt=a11_live zu=am_glas
 # Elf Uhr

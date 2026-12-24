@@ -17369,6 +17369,294 @@ abstract class L {
   /// **'Dreh die Kurbel, immer rechtsherum.'**
   String get handgriff_vermittlung_kurbel;
 
+  /// Handgriff Regler (Mischpult, Zeigerinstrument und Uhr)
+  ///
+  /// In de, this message translates to:
+  /// **'Schieb den Regler ganz rechts langsam nach oben.'**
+  String get handgriff_regler_hilfe;
+
+  /// Handgriff Regler (Mischpult, Zeigerinstrument und Uhr)
+  ///
+  /// In de, this message translates to:
+  /// **'Zu weit! Es pfeift. Zieh ein Stück zurück.'**
+  String get handgriff_regler_pfeift;
+
+  /// Handgriff Regler (Mischpult, Zeigerinstrument und Uhr)
+  ///
+  /// In de, this message translates to:
+  /// **'Die Nadel stand nicht im Grünen. Noch einmal, in aller Ruhe.'**
+  String get handgriff_regler_nochmal;
+
+  /// Handgriff Regler (Mischpult, Zeigerinstrument und Uhr)
+  ///
+  /// In de, this message translates to:
+  /// **'Bis zur Mitte, und dann ruhig halten. Die Nadel soll im Grünen bleiben.'**
+  String get handgriff_regler_tipp;
+
+  /// Handgriff Wählscheibe (Telefon, dessen Nummer auf einem Zettel umschrieben ist)
+  ///
+  /// In de, this message translates to:
+  /// **'Finger ins Loch, drehen bis zum Anschlag, loslassen.'**
+  String get handgriff_waehlen_hilfe;
+
+  /// Handgriff Wählscheibe (Telefon, dessen Nummer auf einem Zettel umschrieben ist)
+  ///
+  /// In de, this message translates to:
+  /// **'Ganz bis zum Anschlag drehen, sonst zählt es nicht.'**
+  String get handgriff_waehlen_anschlag;
+
+  /// Handgriff Wählscheibe (Telefon, dessen Nummer auf einem Zettel umschrieben ist)
+  ///
+  /// In de, this message translates to:
+  /// **'Falsch verbunden. Lies den Zettel noch einmal.'**
+  String get handgriff_waehlen_falsch;
+
+  /// Handgriff Einschenken (Kanne über Tassen neigen)
+  ///
+  /// In de, this message translates to:
+  /// **'Halt die Kanne fest und zieh nach unten, dann neigt sie sich. Schenk jede Tasse bis zum Strich ein.'**
+  String get handgriff_einschenken_hilfe;
+
+  /// Handgriff Einschenken (Kanne über Tassen neigen)
+  ///
+  /// In de, this message translates to:
+  /// **'Das ging daneben. Gut, dass ein Lappen daliegt.'**
+  String get handgriff_einschenken_daneben;
+
+  /// Handgriff Einschenken (Kanne über Tassen neigen)
+  ///
+  /// In de, this message translates to:
+  /// **'Zu voll! Tipp die Tasse an und trink einen Schluck ab.'**
+  String get handgriff_einschenken_voll;
+
+  /// Handgriff Einschenken (Kanne über Tassen neigen)
+  ///
+  /// In de, this message translates to:
+  /// **'Bis zum hellen Strich, und dann rechtzeitig loslassen.'**
+  String get handgriff_einschenken_tipp;
+
+  /// Handgriff Zwinkern (im Fernsehstudio eine Leiche mit offenen Augen spielen)
+  ///
+  /// In de, this message translates to:
+  /// **'Tipp, um zu blinzeln. Nur nicht, solange das rote Licht brennt.'**
+  String get handgriff_zwinkern_hilfe;
+
+  /// Handgriff Zwinkern (im Fernsehstudio eine Leiche mit offenen Augen spielen)
+  ///
+  /// In de, this message translates to:
+  /// **'Schnitt! Die Leiche hat geblinzelt. Alles noch einmal.'**
+  String get handgriff_zwinkern_schnitt;
+
+  /// Handgriff Zwinkern (im Fernsehstudio eine Leiche mit offenen Augen spielen)
+  ///
+  /// In de, this message translates to:
+  /// **'Blinzle ganz zum Schluss, beim dritten Lämpchen.'**
+  String get handgriff_zwinkern_tipp;
+
+  /// Handgriff Bilderschrift (mit einer Laterne eine Grabwand absuchen)
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh die Laterne über die Wand. Tipp an, was du suchst.'**
+  String get handgriff_wandschrift_hilfe;
+
+  /// Handgriff Bilderschrift (mit einer Laterne eine Grabwand absuchen)
+  ///
+  /// In de, this message translates to:
+  /// **'Da liegt Staub darüber. Wisch ihn mit dem Finger weg.'**
+  String get handgriff_wandschrift_staub;
+
+  /// Handgriff Bilderschrift (mit einer Laterne eine Grabwand absuchen)
+  ///
+  /// In de, this message translates to:
+  /// **'Das ist es nicht. Sieh genau hin.'**
+  String get handgriff_wandschrift_falsch;
+
+  /// Handgriff Bilderschrift (mit einer Laterne eine Grabwand absuchen)
+  ///
+  /// In de, this message translates to:
+  /// **'Hier ungefähr. Sieh genau hin.'**
+  String get handgriff_wandschrift_tipp;
+
+  /// Handgriff Bilderschrift (mit einer Laterne eine Grabwand absuchen)
+  ///
+  /// In de, this message translates to:
+  /// **'{n} von {alle}'**
+  String handgriff_wandschrift_stand(int n, int alle);
+
+  /// Handgriff Zwerge (Gartenzwergen ihre Schilder umhängen)
+  ///
+  /// In de, this message translates to:
+  /// **'Tipp den Zwerg an, zu dem das Schild passt. Tipp auf das Schild für das nächste.'**
+  String get handgriff_zwerge_hilfe;
+
+  /// Handgriff Zwerge (Gartenzwergen ihre Schilder umhängen)
+  ///
+  /// In de, this message translates to:
+  /// **'Das ist nicht seins. Er lächelt trotzdem.'**
+  String get handgriff_zwerge_falsch;
+
+  /// Handgriff Trocknen (einen nassen Hut vor dem Ofen drehen)
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh am Hut, um ihn zu drehen. Dunkle Seiten sind noch nass.'**
+  String get handgriff_trocknen_hilfe;
+
+  /// Handgriff Trocknen (einen nassen Hut vor dem Ofen drehen)
+  ///
+  /// In de, this message translates to:
+  /// **'Es riecht angebrannt. Schnell weiterdrehen!'**
+  String get handgriff_trocknen_brenzlig;
+
+  /// Handgriff Trocknen (einen nassen Hut vor dem Ofen drehen)
+  ///
+  /// In de, this message translates to:
+  /// **'Die nasseste Seite zum Feuer. Nicht zu lange warten, und nicht kreiseln.'**
+  String get handgriff_trocknen_tipp;
+
+  /// Handgriff Tragen (zu zweit eine Torte tragen)
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh nach links oder rechts, um das Brett zu kippen. Die Torte rutscht dorthin.'**
+  String get handgriff_tragen_hilfe;
+
+  /// Handgriff Tragen (zu zweit eine Torte tragen)
+  ///
+  /// In de, this message translates to:
+  /// **'Halt! Sie rutscht. Alle bleiben stehen.'**
+  String get handgriff_tragen_rutscht;
+
+  /// Handgriff Tragen (zu zweit eine Torte tragen)
+  ///
+  /// In de, this message translates to:
+  /// **'Einen Augenblick hält der andere mit. Kleine Bewegungen, und früh.'**
+  String get handgriff_tragen_tipp;
+
+  /// Handgriff Kurve (Temperaturschreiber lesen)
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh das Papier nach oben, dann läuft die Nacht zurück. Tippe auf die Stelle, die auf dem Zettel steht.'**
+  String get handgriff_kurve_hilfe;
+
+  /// Handgriff Kurve (Temperaturschreiber lesen)
+  ///
+  /// In de, this message translates to:
+  /// **'Hier ist auch etwas passiert. Aber nicht das.'**
+  String get handgriff_kurve_anders;
+
+  /// Handgriff Sicherungen (am Sicherungskasten schalten)
+  ///
+  /// In de, this message translates to:
+  /// **'Tippe auf einen Schalter und sieh auf die Nadel. Im orangen Feld wird die Sicherung heiß.'**
+  String get handgriff_sicherungen_hilfe;
+
+  /// Handgriff Sicherungen (am Sicherungskasten schalten)
+  ///
+  /// In de, this message translates to:
+  /// **'Es knallt. Dreh eine neue Sicherung hinein.'**
+  String get handgriff_sicherungen_knall;
+
+  /// Handgriff Sicherungen (am Sicherungskasten schalten)
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh im Kreis um die Sicherung. Erst die alte hinaus, dann die neue hinein.'**
+  String get handgriff_sicherungen_drehen;
+
+  /// Handgriff Taschenuhr (eine Uhr öffnen)
+  ///
+  /// In de, this message translates to:
+  /// **'Fass an, was zuerst drankommt. Dann ziehen, hebeln oder im Kreis drehen, immer gegen den Uhrzeiger.'**
+  String get handgriff_taschenuhr_hilfe;
+
+  /// Handgriff Taschenuhr (eine Uhr öffnen)
+  ///
+  /// In de, this message translates to:
+  /// **'Noch nicht. Etwas anderes kommt vorher.'**
+  String get handgriff_taschenuhr_zufrueh;
+
+  /// Handgriff Taschenuhr (eine Uhr öffnen)
+  ///
+  /// In de, this message translates to:
+  /// **'Langsamer. Klick für Klick.'**
+  String get handgriff_taschenuhr_eile;
+
+  /// Handgriff Kochen
+  ///
+  /// In de, this message translates to:
+  /// **'Nimm, was als Erstes hineingehört, und bring es zum Topf. Antippen geht auch.'**
+  String get handgriff_kochen_hilfe;
+
+  /// Handgriff Kochen
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh das Messer nach unten, Schnitt für Schnitt.'**
+  String get handgriff_kochen_schneiden;
+
+  /// Handgriff Kochen
+  ///
+  /// In de, this message translates to:
+  /// **'Rühr im Kreis. Nicht zu schnell.'**
+  String get handgriff_kochen_ruehren;
+
+  /// Handgriff Kochen
+  ///
+  /// In de, this message translates to:
+  /// **'Drück den Teig mit langen Strichen weg, immer in eine andere Richtung.'**
+  String get handgriff_kochen_kneten;
+
+  /// Handgriff Kochen
+  ///
+  /// In de, this message translates to:
+  /// **'Leg die Fladen nebeneinander auf die heiße Platte.'**
+  String get handgriff_kochen_formen;
+
+  /// Handgriff Kochen
+  ///
+  /// In de, this message translates to:
+  /// **'Das kommt später.'**
+  String get handgriff_kochen_spaeter;
+
+  /// Handgriff Kochen
+  ///
+  /// In de, this message translates to:
+  /// **'Erst umrühren.'**
+  String get handgriff_kochen_erst;
+
+  /// Handgriff Kochen
+  ///
+  /// In de, this message translates to:
+  /// **'Erst kneten.'**
+  String get handgriff_kochen_erst_kneten;
+
+  /// Handgriff Kochen
+  ///
+  /// In de, this message translates to:
+  /// **'Langsamer. Es spritzt.'**
+  String get handgriff_kochen_eile;
+
+  /// Handgriff Kochen
+  ///
+  /// In de, this message translates to:
+  /// **'Rühren! Es setzt an.'**
+  String get handgriff_kochen_brennt;
+
+  /// Handgriff Kochen
+  ///
+  /// In de, this message translates to:
+  /// **'Du siehst nichts mehr. Warte, bis die Tränen getrocknet sind.'**
+  String get handgriff_kochen_weint;
+
+  /// Handgriff Kochen
+  ///
+  /// In de, this message translates to:
+  /// **'Nicht nachsehen.'**
+  String get handgriff_kochen_nachsehen;
+
+  /// Handgriff Kochen, Tipp
+  ///
+  /// In de, this message translates to:
+  /// **'Als Nächstes: {was}.'**
+  String handgriff_kochen_naechstes(String was);
+
   /// Handgriff Aufschneiden (mit der Schere an einer Kante entlang)
   ///
   /// In de, this message translates to:
