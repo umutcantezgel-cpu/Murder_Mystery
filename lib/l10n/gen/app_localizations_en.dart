@@ -10779,4 +10779,11 @@ class LEn extends L {
 
   @override
   String get handgriff_ding_nichts => 'Nothing special about it.';
+
+  @override
+  String get party_solo_karte_ja => 'Yes, I’ll do that';
+
+  @override
+  String get party_solo_dank =>
+      'Thank you for investigating and shuddering along.';
 }

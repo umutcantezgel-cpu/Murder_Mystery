@@ -17626,6 +17626,18 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Daran ist nichts Besonderes.'**
   String get handgriff_ding_nichts;
+
+  /// Abend allein: die gewählte Tat auf der Karte bestätigen
+  ///
+  /// In de, this message translates to:
+  /// **'Ja, das mache ich'**
+  String get party_solo_karte_ja;
+
+  /// Abend allein: letzter Satz unter dem Schlussbild
+  ///
+  /// In de, this message translates to:
+  /// **'Danke fürs Ermitteln und Mitgruseln.'**
+  String get party_solo_dank;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

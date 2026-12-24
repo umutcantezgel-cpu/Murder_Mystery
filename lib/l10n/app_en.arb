@@ -3230,5 +3230,7 @@
   "befragung_naechste": "Choose the next person",
   "solo_fluestern": "What they whisper to you",
   "handgriff_ding_lose": "This can be moved. Drag it aside.",
-  "handgriff_ding_nichts": "Nothing special about it."
+  "handgriff_ding_nichts": "Nothing special about it.",
+  "party_solo_karte_ja": "Yes, I’ll do that",
+  "party_solo_dank": "Thank you for investigating and shuddering along."
 }

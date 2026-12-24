@@ -88,7 +88,7 @@ class _SoloGespraecheBildschirmState extends State<SoloGespraecheBildschirm> {
       onTippen: gehoert,
       aktionen: [
         if (_nummer > 0) PartyKnopf(text: s.ui('ui.solo.vorheriges'), haupt: false, onPressed: () => setState(() => _nummer--)),
-        PartyKnopf(text: s.ui('ui.solo.gehoert'), onPressed: gehoert),
+        PartyKnopf(text: s.ui(_nummer + 1 < liste.length ? 'ui.solo.gehoert' : 'ui.allgemein.weiter'), onPressed: gehoert),
       ],
     );
   }

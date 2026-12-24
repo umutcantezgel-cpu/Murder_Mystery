@@ -9331,5 +9331,13 @@
   "handgriff_ding_nichts": "Daran ist nichts Besonderes.",
   "@handgriff_ding_nichts": {
     "description": "Nahaufnahme: Antwort auf ein Ding ohne eigenen Satz"
+  },
+  "party_solo_karte_ja": "Ja, das mache ich",
+  "@party_solo_karte_ja": {
+    "description": "Abend allein: die gewählte Tat auf der Karte bestätigen"
+  },
+  "party_solo_dank": "Danke fürs Ermitteln und Mitgruseln.",
+  "@party_solo_dank": {
+    "description": "Abend allein: letzter Satz unter dem Schlussbild"
   }
 }

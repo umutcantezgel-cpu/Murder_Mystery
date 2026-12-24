@@ -285,7 +285,7 @@ class MFilmszene extends StatelessWidget {
         : Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [oben!, const SizedBox(height: MMass.s12), zeilen]);
   }
 
-  /// PC: links der Text, rechts unten die Knöpfe, die Hauptaktion zuoberst.
+  /// PC: links der Text, rechts unten die Knöpfe, die Hauptaktion zuunterst.
   Widget _neben(double rand) => Row(
       crossAxisAlignment: CrossAxisAlignment.end,
       children: [
@@ -307,12 +307,14 @@ class MFilmszene extends StatelessWidget {
       ],
     );
 
-  /// Die Knöpfe untereinander, die Hauptaktion zuoberst, davor der erklärende Satz.
+  /// Die Knöpfe untereinander, davor der erklärende Satz. Die Hauptaktion steht zuunterst und so
+  /// auf jeder Seite an derselben Stelle. Ohne sie bleibt ihr Platz frei: Wer rasch weiterklickt,
+  /// trifft sonst „Überspringen“ oder „Zurück“.
   Widget _knopfspalte() {
     bool haupt(Widget a) => a is RahmenKnopf && (a as RahmenKnopf).hauptaktion;
     final saetze = [for (final a in aktionen) if (a.key != null && a.key == MRahmen.hinweisSchluessel) a];
     final uebrige = [for (final a in aktionen) if (!saetze.contains(a)) a];
-    final knoepfe = [...uebrige.where(haupt), ...uebrige.where((a) => !haupt(a))];
+    final knoepfe = [...uebrige.where((a) => !haupt(a)), ...uebrige.where(haupt)];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
@@ -320,6 +322,7 @@ class MFilmszene extends StatelessWidget {
         if (ueberKnoepfen case final u?) ...[u, const SizedBox(height: MMass.s16)],
         ...saetze,
         for (final (i, k) in knoepfe.indexed) ...[if (i > 0) const SizedBox(height: MMass.s12), k],
+        if (knoepfe.isNotEmpty && !knoepfe.any(haupt)) const SizedBox(height: MMass.s12 + MMass.tippflaeche),
       ],
     );
   }

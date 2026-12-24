@@ -10821,4 +10821,10 @@ class LDe extends L {
 
   @override
   String get handgriff_ding_nichts => 'Daran ist nichts Besonderes.';
+
+  @override
+  String get party_solo_karte_ja => 'Ja, das mache ich';
+
+  @override
+  String get party_solo_dank => 'Danke fürs Ermitteln und Mitgruseln.';
 }
