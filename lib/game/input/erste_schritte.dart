@@ -10,7 +10,7 @@ import '../../stil/stil.dart';
 /// sobald es einmal geklappt hat, und kommt nie wieder ([MetaStore.hinweisGelesen]). Er fängt
 /// keine Klicks ab und hält nichts auf.
 class ErsteSchritte extends StatefulWidget {
-  const ErsteSchritte({super.key, required this.bereit, required this.gelaufen, required this.gehandelt});
+  const ErsteSchritte({super.key, required this.bereit, required this.gelaufen, required this.gehandelt, required this.gefolgt, required this.ziel, this.wem});
 
   /// Der Ort steht; vorher gibt es nichts, worauf man klicken könnte.
   final ValueListenable<bool> bereit;
@@ -18,7 +18,13 @@ class ErsteSchritte extends StatefulWidget {
   /// Die Figur ist ein Stück selbst gelaufen, und sie hat zum ersten Mal etwas getan.
   final ValueListenable<bool> gelaufen, gehandelt;
 
-  static const laufen = 'welt_laufen', tun = 'welt_tun';
+  /// Wem man hier hinterhergeht, und ob es schon einmal von selbst ging. Dann gibt es
+  /// sonst wenig zu tun: Der Hinweis dazu wartet, bis ein Ziel ([ziel]) in Reichweite ist.
+  final String? wem;
+  final ValueListenable<bool> gefolgt;
+  final ValueListenable<Object?> ziel;
+
+  static const laufen = 'welt_laufen', tun = 'welt_tun', folgen = 'welt_folgen';
 
   @override
   State<ErsteSchritte> createState() => _ErsteSchritteState();
@@ -39,24 +45,32 @@ class _ErsteSchritteState extends State<ErsteSchritte> {
   @override
   void initState() {
     super.initState();
-    widget.gelaufen.addListener(_gelernt);
-    widget.gehandelt.addListener(_gelernt);
+    _hoere(widget);
+  }
+
+  void _hoere(ErsteSchritte w) {
+    for (final x in [w.gelaufen, w.gehandelt, w.gefolgt]) {
+      x.addListener(_gelernt);
+    }
+  }
+
+  void _hoereWeg(ErsteSchritte w) {
+    for (final x in [w.gelaufen, w.gehandelt, w.gefolgt]) {
+      x.removeListener(_gelernt);
+    }
   }
 
   @override
   void didUpdateWidget(ErsteSchritte alt) {
     super.didUpdateWidget(alt);
     if (alt.gelaufen == widget.gelaufen) return;
-    alt.gelaufen.removeListener(_gelernt);
-    alt.gehandelt.removeListener(_gelernt);
-    widget.gelaufen.addListener(_gelernt);
-    widget.gehandelt.addListener(_gelernt);
+    _hoereWeg(alt);
+    _hoere(widget);
   }
 
   @override
   void dispose() {
-    widget.gelaufen.removeListener(_gelernt);
-    widget.gehandelt.removeListener(_gelernt);
+    _hoereWeg(widget);
     super.dispose();
   }
 
@@ -68,6 +82,7 @@ class _ErsteSchritteState extends State<ErsteSchritte> {
         ?..hinweisGelesen(ErsteSchritte.laufen)
         ..hinweisGelesen(ErsteSchritte.tun);
     }
+    if (widget.gefolgt.value) _stand?.hinweisGelesen(ErsteSchritte.folgen);
     if (mounted) setState(() {});
   }
 
@@ -76,18 +91,20 @@ class _ErsteSchritteState extends State<ErsteSchritte> {
     final stand = _stand;
     if (stand == null) return const SizedBox.shrink();
     return ListenableBuilder(
-      listenable: Listenable.merge([widget.bereit, Eingabe.pad]),
+      listenable: Listenable.merge([widget.bereit, Eingabe.pad, widget.ziel]),
       builder: (context, _) {
         final l = L.of(context), tasten = Eingabe.tastatur, pad = Eingabe.pad.value;
         final (text, zeichen) = !widget.bereit.value
             ? (null, const <Widget>[])
+            : widget.wem != null && !pad && stand.hinweisOffen(ErsteSchritte.folgen)
+            ? (tasten ? l.welt_hilfe_folgen_pc(widget.wem!) : l.welt_hilfe_folgen_handy(widget.wem!), const <Widget>[])
             : stand.hinweisOffen(ErsteSchritte.laufen)
             ? pad
                   ? (l.welt_hilfe_laufen_pad, const <Widget>[])
                   : tasten
                   ? (l.welt_hilfe_laufen_pc, const [MTaste('W', hell: true), MTaste('A', hell: true), MTaste('S', hell: true), MTaste('D', hell: true)])
                   : (l.welt_hilfe_laufen_handy, const <Widget>[])
-            : stand.hinweisOffen(ErsteSchritte.tun)
+            : stand.hinweisOffen(ErsteSchritte.tun) && (widget.wem == null || widget.ziel.value != null)
             ? (tasten || pad ? l.welt_hilfe_tun_pc : l.welt_hilfe_tun_handy, tasten || pad ? const [MTaste('E', pad: 'A', hell: true)] : const <Widget>[])
             : (null, const <Widget>[]);
         return IgnorePointer(

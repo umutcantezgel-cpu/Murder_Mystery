@@ -87,6 +87,8 @@ class _GespraechsFensterState extends State<GespraechsFenster> with TickerProvid
         builder: (context, box) {
           final h = box.maxHeight, w = box.maxWidth;
           final mitFigur = h >= 520 && MediaQuery.textScalerOf(context).scale(10) <= 15;
+          // Auf niedrigen Bildschirmen (Laptop, Browser mit Leisten) rückt alles etwas zusammen.
+          final flach = breit && h < 820;
           final seite = breit ? 56.0 : MMass.s20;
           final figur = breit ? math.min(h * 0.94, w * 0.54) : math.min(w * 1.24, h * 0.6);
           // Mit wenigen Fragen rückt die Person auf dem Handy tiefer, damit unter ihr kein Loch bleibt.
@@ -95,6 +97,32 @@ class _GespraechsFensterState extends State<GespraechsFenster> with TickerProvid
           // Dort steht sie gleich, wenn sie antwortet; mit der Frage tritt sie schon dahin.
           final danach = breit ? math.min(h * 0.73, 660.0) : math.min(h * 0.5, (w - 40) * 0.92);
           final antwort = Rect.fromLTWH(breit ? w - danach - w * 0.063 : w - danach * 0.93, h * (breit ? 0.835 : 0.73) - danach, danach, danach);
+          final kopf = Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              MSignalstrich(farbe: farbe),
+              const SizedBox(height: 10),
+              Semantics(header: true, child: MGanzeWorte(wer.name, minimum: 24, stil: s.titel.copyWith(fontSize: flach ? 56 : (breit ? 72 : 42), height: 1, shadows: const [Shadow(color: Color(0xB3000000), blurRadius: 14)]))),
+              if (wer.rolle.isNotEmpty) Padding(padding: const EdgeInsets.only(top: 4), child: Text(wer.rolle, style: s.leise.copyWith(fontSize: breit ? 20 : 16, color: f.papier, shadows: const [Shadow(color: Color(0xB3000000), blurRadius: 10)]))),
+            ],
+          );
+          final liste = Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            mainAxisAlignment: MainAxisAlignment.end,
+            children: [
+              Flexible(
+                child: RollFlaeche(
+                  padding: EdgeInsets.fromLTRB(breit ? 56 : MMass.s16, MMass.s16, breit ? 24 : MMass.s16, breit ? MMass.s24 : MMass.s12),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [for (final (i, t) in fragen.indexed) _streifen(i, t, fragen.length, breit)],
+                  ),
+                ),
+              ),
+              Padding(padding: EdgeInsets.fromLTRB(seite, 0, seite, rand.bottom + (breit ? 44 : MMass.s20)), child: _griffe(l, verhoer, breit)),
+            ],
+          );
           return Stack(
             fit: StackFit.expand,
             children: [
@@ -136,43 +164,24 @@ class _GespraechsFensterState extends State<GespraechsFenster> with TickerProvid
                   child: DecoratedBox(decoration: BoxDecoration(gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment(0, breit ? 1 : 0), colors: [f.grund.withValues(alpha: 0), f.grund.withValues(alpha: 0.94)]))),
                 ),
               ),
-              Positioned(
-                left: seite,
-                top: rand.top + (breit ? MMass.s32 : MMass.s16),
-                width: breit ? w * 0.4 : w - seite - 72,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    MSignalstrich(farbe: farbe),
-                    const SizedBox(height: 10),
-                    Semantics(header: true, child: MGanzeWorte(wer.name, minimum: 24, stil: s.titel.copyWith(fontSize: breit ? 72 : 42, height: 1, shadows: const [Shadow(color: Color(0xB3000000), blurRadius: 14)]))),
-                    if (wer.rolle.isNotEmpty) Padding(padding: const EdgeInsets.only(top: 4), child: Text(wer.rolle, style: s.leise.copyWith(fontSize: breit ? 20 : 16, color: f.papier, shadows: const [Shadow(color: Color(0xB3000000), blurRadius: 10)]))),
-                  ],
-                ),
-              ),
-              Positioned(
-                left: 0,
-                right: breit ? w * 0.42 : 0,
-                top: breit ? 200 : (mitFigur ? h * 0.44 : rand.top + 140),
-                bottom: 0,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  mainAxisAlignment: MainAxisAlignment.end,
-                  children: [
-                    Flexible(
-                      child: RollFlaeche(
-                        padding: EdgeInsets.fromLTRB(breit ? 56 : MMass.s16, MMass.s16, breit ? 24 : MMass.s16, breit ? MMass.s24 : MMass.s12),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          mainAxisSize: MainAxisSize.min,
-                          children: [for (final (i, t) in fragen.indexed) _streifen(i, t, fragen.length, breit)],
-                        ),
-                      ),
-                    ),
-                    Padding(padding: EdgeInsets.fromLTRB(seite, 0, seite, rand.bottom + (breit ? 44 : MMass.s20)), child: _griffe(l, verhoer, breit)),
-                  ],
-                ),
-              ),
+              if (!breit) Positioned(left: seite, top: rand.top + MMass.s16, width: w - seite - 72, child: kopf),
+              if (breit)
+                // Die Fragen beginnen unter dem Namen, wie viele Zeilen er auch braucht.
+                Positioned(
+                  left: 0,
+                  right: w * 0.42,
+                  top: rand.top + MMass.s32,
+                  bottom: 0,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Padding(padding: EdgeInsets.only(left: seite, right: w * 0.18 - seite), child: kopf),
+                      Expanded(child: liste),
+                    ],
+                  ),
+                )
+              else
+                Positioned(left: 0, right: 0, top: mitFigur ? h * 0.44 : rand.top + 140, bottom: 0, child: liste),
               Positioned(
                 top: rand.top + (breit ? MMass.s20 : MMass.s8),
                 right: breit ? MMass.s20 : MMass.s8,

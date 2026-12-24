@@ -219,12 +219,102 @@ class _VerhoerFensterState extends State<VerhoerFenster> with SingleTickerProvid
       child: LayoutBuilder(
         builder: (context, box) {
           final w = box.maxWidth, h = box.maxHeight;
+          // Auf niedrigen Bildschirmen (Laptop, Browser mit Leisten) rückt alles etwas zusammen.
+          final flach = breit && h < 820;
           final mass = breit ? 1.02 : 0.84;
           final hand = (breit ? 172.0 : (h * 0.155).clamp(92.0, 132.0)) + rand.bottom;
           final figur = breit ? math.min(h * 0.78, w * 0.46) : math.min(w * 1.12, h * 0.47);
           final x = breit ? w * 0.73 : w * 0.5;
           final platz = Rect.fromLTWH(x - figur / 2, breit ? h - hand * 0.72 - figur : rand.top + h * 0.085, figur, figur);
           _gesicht = Offset(x, platz.top + figur * 0.42);
+          final kopf = Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              MSignalstrich(farbe: farbe),
+              const SizedBox(height: 10),
+              Semantics(header: true, child: MGanzeWorte(v.titel, minimum: 20, stil: s.titel.copyWith(fontSize: flach ? 46 : (breit ? 60 : 32), height: 1.02, shadows: const [Shadow(color: Color(0xCC000000), blurRadius: 14)]))),
+              const SizedBox(height: MMass.s8),
+              Wrap(
+                spacing: MMass.s16,
+                runSpacing: MMass.s4,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: [Text(l.ermittlung_runde(st.runde + 1, v.runden.length), style: s.marke), Restleiste(rest: st.geduld, gesamt: v.geduld, semantik: l.ermittlung_geduld(st.geduld, v.geduld))],
+              ),
+            ],
+          );
+          final liste = Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            mainAxisAlignment: MainAxisAlignment.end,
+            children: [
+              Flexible(
+                child: RollFlaeche(
+                  padding: EdgeInsets.fromLTRB(breit ? 56 : MMass.s16, MMass.s12, breit ? 24 : MMass.s16, MMass.s8),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      for (final (i, b) in r.behauptungen.indexed)
+                        Padding(
+                          key: _saetze[i],
+                          padding: EdgeInsets.only(bottom: breit && !flach ? 14 : 8, left: breit ? (r.behauptungen.length - 1 - i) * 22 : 0),
+                          child: Satzstreifen(
+                            key: ValueKey('satz-$i'),
+                            text: zitat(l, b.text),
+                            unter: [
+                              if (sagen && _bemerkt.contains(i)) l.ermittlung_blick,
+                              if (st.gehoert.contains(i)) ...b.mehr.map((z) => z.text),
+                            ].join(' ').nichtLeer,
+                            farbe: farbe,
+                            klingt: _klingt == i,
+                            gewaehlt: satz == i,
+                            getroffen: _ueber == i,
+                            wartet: _gezogen != null,
+                            andere: [for (final m in widget.mit) if (m.karte?.satz == i) m],
+                            breit: breit && !flach,
+                            onTap: () => _hoere(i, b),
+                          ),
+                        ),
+                      if (hilfe) HilfeSatz(r.hilfe),
+                    ],
+                  ),
+                ),
+              ),
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: breit ? 56 : MMass.s16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    // Erst steht da, was zu tun ist, dann, was auf der angetippten Karte steht.
+                    if (karte != null || satz == null)
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: MMass.s8),
+                        child: AnimatedSwitcher(
+                          duration: MBewegung.schnell(context),
+                          layoutBuilder: mBlendstapel,
+                          child: Text(
+                            karte == null ? l.ermittlung_verhoer_hand : (karte.text.isEmpty ? karte.titel : karte.text),
+                            key: ValueKey(_karte),
+                            maxLines: breit ? 4 : 3,
+                            overflow: TextOverflow.ellipsis,
+                            style: s.text.copyWith(fontSize: flach ? 17 : (breit ? 19 : 16), height: 1.28, color: karte == null ? f.papierLeise : f.papier),
+                          ),
+                        ),
+                      ),
+                    Wrap(
+                      spacing: MMass.s8,
+                      runSpacing: MMass.s8,
+                      children: [
+                        if (satz != null) MKnopf(text: l.ermittlung_widersprechen, onPressed: () => karte == null ? _dann(widget.onWidersprechen, satz) : _spiele(karte.id, satz)),
+                        if (satz != null && r.behauptungen[satz].mehr.isNotEmpty) MKnopf(text: l.ermittlung_nachhaken, art: MKnopfArt.zweit, onPressed: () => _dann(widget.onNachhaken, satz)),
+                        if (!hilfe) MKnopf(text: widget.stand.siegelHeil ? l.siegel_hilfe : l.ermittlung_hilfe, art: MKnopfArt.leise, onPressed: () => widget.stand.hilfGelesen(hilfeId)),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          );
           return Stack(
             fit: StackFit.expand,
             children: [
@@ -237,26 +327,7 @@ class _VerhoerFensterState extends State<VerhoerFenster> with SingleTickerProvid
                 ),
               ),
               Verhoerlampe(x: x, gesicht: _gesicht.dy, weite: figur, unruhig: st.geduld * 3 <= v.geduld, teil: Lampenteil.licht),
-              Positioned(
-                left: breit ? 56 : MMass.s20,
-                top: rand.top + (breit ? MMass.s32 : MMass.s16),
-                width: breit ? w * 0.42 : w - MMass.s20 - 64,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    MSignalstrich(farbe: farbe),
-                    const SizedBox(height: 10),
-                    Semantics(header: true, child: MGanzeWorte(v.titel, minimum: 20, stil: s.titel.copyWith(fontSize: breit ? 60 : 32, height: 1.02, shadows: const [Shadow(color: Color(0xCC000000), blurRadius: 14)]))),
-                    const SizedBox(height: MMass.s8),
-                    Wrap(
-                      spacing: MMass.s16,
-                      runSpacing: MMass.s4,
-                      crossAxisAlignment: WrapCrossAlignment.center,
-                      children: [Text(l.ermittlung_runde(st.runde + 1, v.runden.length), style: s.marke), Restleiste(rest: st.geduld, gesamt: v.geduld, semantik: l.ermittlung_geduld(st.geduld, v.geduld))],
-                    ),
-                  ],
-                ),
-              ),
+              if (!breit) Positioned(left: MMass.s20, top: rand.top + MMass.s16, width: w - MMass.s20 - 64, child: kopf),
               Positioned(
                 left: 0,
                 right: 0,
@@ -264,85 +335,24 @@ class _VerhoerFensterState extends State<VerhoerFenster> with SingleTickerProvid
                 height: breit ? hand + 70 : h * 0.56,
                 child: IgnorePointer(child: DecoratedBox(decoration: BoxDecoration(gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment(0, breit ? 0.4 : -0.1), colors: [f.grund.withValues(alpha: 0), f.grund.withValues(alpha: 0.93)])))),
               ),
-              Positioned(
-                left: 0,
-                right: breit ? w * 0.48 : 0,
-                top: breit ? 190 : h * 0.4,
-                bottom: hand + (breit ? 30 : 10),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  mainAxisAlignment: MainAxisAlignment.end,
-                  children: [
-                    Flexible(
-                      child: RollFlaeche(
-                        padding: EdgeInsets.fromLTRB(breit ? 56 : MMass.s16, MMass.s12, breit ? 24 : MMass.s16, MMass.s8),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            for (final (i, b) in r.behauptungen.indexed)
-                              Padding(
-                                key: _saetze[i],
-                                padding: EdgeInsets.only(bottom: breit ? 14 : 8, left: breit ? (r.behauptungen.length - 1 - i) * 22 : 0),
-                                child: Satzstreifen(
-                                  key: ValueKey('satz-$i'),
-                                  text: zitat(l, b.text),
-                                  unter: [
-                                    if (sagen && _bemerkt.contains(i)) l.ermittlung_blick,
-                                    if (st.gehoert.contains(i)) ...b.mehr.map((z) => z.text),
-                                  ].join(' ').nichtLeer,
-                                  farbe: farbe,
-                                  klingt: _klingt == i,
-                                  gewaehlt: satz == i,
-                                  getroffen: _ueber == i,
-                                  wartet: _gezogen != null,
-                                  andere: [for (final m in widget.mit) if (m.karte?.satz == i) m],
-                                  breit: breit,
-                                  onTap: () => _hoere(i, b),
-                                ),
-                              ),
-                            if (hilfe) HilfeSatz(r.hilfe),
-                          ],
-                        ),
-                      ),
-                    ),
-                    Padding(
-                      padding: EdgeInsets.symmetric(horizontal: breit ? 56 : MMass.s16),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          // Erst steht da, was zu tun ist, dann, was auf der angetippten Karte steht.
-                          if (karte != null || satz == null)
-                            Padding(
-                              padding: const EdgeInsets.only(bottom: MMass.s8),
-                              child: AnimatedSwitcher(
-                                duration: MBewegung.schnell(context),
-                                layoutBuilder: mBlendstapel,
-                                child: Text(
-                                  karte == null ? l.ermittlung_verhoer_hand : (karte.text.isEmpty ? karte.titel : karte.text),
-                                  key: ValueKey(_karte),
-                                  maxLines: breit ? 4 : 3,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: s.text.copyWith(fontSize: breit ? 19 : 16, height: 1.28, color: karte == null ? f.papierLeise : f.papier),
-                                ),
-                              ),
-                            ),
-                          Wrap(
-                            spacing: MMass.s8,
-                            runSpacing: MMass.s8,
-                            children: [
-                              if (satz != null) MKnopf(text: l.ermittlung_widersprechen, onPressed: () => karte == null ? _dann(widget.onWidersprechen, satz) : _spiele(karte.id, satz)),
-                              if (satz != null && r.behauptungen[satz].mehr.isNotEmpty) MKnopf(text: l.ermittlung_nachhaken, art: MKnopfArt.zweit, onPressed: () => _dann(widget.onNachhaken, satz)),
-                              if (!hilfe) MKnopf(text: widget.stand.siegelHeil ? l.siegel_hilfe : l.ermittlung_hilfe, art: MKnopfArt.leise, onPressed: () => widget.stand.hilfGelesen(hilfeId)),
-                            ],
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-              ),
+              if (breit)
+                // Die Sätze beginnen unter der Überschrift, wie viele Zeilen sie auch braucht.
+                Positioned(
+                  left: 0,
+                  right: w * 0.48,
+                  top: rand.top + MMass.s32,
+                  bottom: hand + (flach ? 18 : 30),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Padding(padding: const EdgeInsets.only(left: 56, right: MMass.s20), child: kopf),
+                      const SizedBox(height: MMass.s8),
+                      Expanded(child: liste),
+                    ],
+                  ),
+                )
+              else
+                Positioned(left: 0, right: 0, top: h * 0.4, bottom: hand + 10, child: liste),
               Positioned(
                 left: 0,
                 right: 0,
@@ -721,32 +731,40 @@ class _WiderlegtMomentState extends State<WiderlegtMoment> with SingleTickerProv
         );
         return MFokusFang(
           onZurueck: _weiter,
-          child: Transform.translate(
-            offset: Offset(nach, nach * 0.4),
-            child: MFilmszene(
-              bild: const Verhoerlampe.dahinter(),
-              onTippen: _weiter,
-              figuren: ExcludeSemantics(
-                child: LayoutBuilder(
-                  builder: (context, box) {
-                    // Wer verhört wird, bleibt sitzen, wo die Lampe hängt.
-                    final gross = breit ? (box.maxHeight * 0.95).clamp(80.0, 620.0) : (box.maxHeight * 0.98).clamp(60.0, box.maxWidth * 1.02);
-                    return Stack(
-                      clipBehavior: Clip.none,
-                      children: [
-                        Positioned(
-                          left: box.maxWidth * (breit ? Verhoerlampe.mitteBreit : 0.5) - gross / 2,
-                          bottom: 0,
-                          child: LebendesPortrait(look: widget.sprecher.look, size: gross, stimmung: strich > 0.4 ? PortraitStimmung.erschrocken : PortraitStimmung.misstrauisch, kante: f.signal, accent: f.signal),
-                        ),
-                      ],
-                    );
-                  },
+          // Der Raum bleibt stehen, in dem verhört wird: dieselbe Dunkelheit und dieselbe Lampe wie im Verhör.
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              IgnorePointer(child: ColoredBox(color: Color.lerp(f.grund, Colors.black, 0.3)!.withValues(alpha: 0.72))),
+              const Verhoerlampe.dahinter(),
+              Transform.translate(
+                offset: Offset(nach, nach * 0.4),
+                child: MFilmszene(
+                  durchsichtig: true,
+                  onTippen: _weiter,
+                  figuren: ExcludeSemantics(
+                    child: LayoutBuilder(
+                      builder: (context, box) {
+                        // Wer verhört wird, bleibt sitzen, wo die Lampe hängt.
+                        final gross = breit ? (box.maxHeight * 0.95).clamp(80.0, 620.0) : (box.maxHeight * 0.98).clamp(60.0, box.maxWidth * 1.02);
+                        return Stack(
+                          clipBehavior: Clip.none,
+                          children: [
+                            Positioned(
+                              left: box.maxWidth * (breit ? Verhoerlampe.mitteBreit : 0.5) - gross / 2,
+                              bottom: 0,
+                              child: LebendesPortrait(look: widget.sprecher.look, size: gross, stimmung: strich > 0.4 ? PortraitStimmung.erschrocken : PortraitStimmung.misstrauisch, kante: f.signal, accent: f.signal),
+                            ),
+                          ],
+                        );
+                      },
+                    ),
+                  ),
+                  text: texte,
+                  aktionen: [MKnopf(text: l.ermittlung_weiter, icon: Icons.chevron_right_rounded, onPressed: _weiter)],
                 ),
               ),
-              text: texte,
-              aktionen: [MKnopf(text: l.ermittlung_weiter, icon: Icons.chevron_right_rounded, onPressed: _weiter)],
-            ),
+            ],
           ),
         );
       },

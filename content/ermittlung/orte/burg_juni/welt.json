@@ -1,0 +1,11 @@
+{
+ "format": "welt/1",
+ "akte": "burg_juni",
+ "hinweis": "Burg Schartenfels im Juni, mit Zwinger und Wetterstollen.",
+ "aussen": [
+  "hof",
+  "wehrgang",
+  "zwinger"
+ ],
+ "kulisse": "burgsommer"
+}

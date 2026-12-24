@@ -3,14 +3,18 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:provider/provider.dart';
 
+import '../detektei/dienstausweis.dart' show detektivAussehen;
 import '../einsatz/bausteine.dart';
 import '../einsatz/kopf.dart';
 import '../game/game_view.dart';
+import '../game/input/erste_schritte.dart';
 import '../game/schleichen.dart';
 import '../game/szenen_erweiterung.dart' show SzenenRand, SzenenUmgebung;
 import '../klang/geschichte.dart';
 import '../l10n/lookup.dart';
+import '../meta/meta_store.dart';
 import '../party/daten.dart';
 import '../stil/stil.dart';
 import 'auftrag.dart';
@@ -74,7 +78,9 @@ class StrassenSpielState extends State<StrassenSpiel> with WidgetsBindingObserve
     aufnahmen: _aufnahmen,
     onEnde: _ende,
     onHinweis: sage,
-  )..halte(true);
+  )
+    ..eigenesAussehen = detektivAussehen(context.read<MetaStore>())
+    ..halte(true);
 
   void _auf(VoidCallback was) {
     if (!mounted) return;
@@ -138,6 +144,7 @@ class StrassenSpielState extends State<StrassenSpiel> with WidgetsBindingObserve
   void beginne() {
     _auf(() => _einblendung = false);
     _fokus.requestFocus();
+    if (karte.abschnitt.art == AbschnittArt.folgen && (context.read<MetaStore?>()?.hinweisOffen(ErsteSchritte.folgen) ?? false)) karte.warteAufSpieler();
     if (karte.abschnitt.tipp case final tipp?) sage(tipp, sekunden: 9);
   }
 
@@ -200,6 +207,7 @@ class StrassenSpielState extends State<StrassenSpiel> with WidgetsBindingObserve
                             : SzenenRand(oben: rand.top + 72, unten: rand.bottom + 200),
                         umgebung: SzenenUmgebung(mitte: Color.lerp(f.nachtOben, f.schein, 0.1)!, rand: f.grund),
                         ersteSchritte: true,
+                        wem: karte.abschnitt.art == AbschnittArt.folgen ? karte.abschnitt.ziel.name : null,
                         vorhang: MLadevorhang(akte: 'strasse', text: _frei ? L.of(context).beschattung_laedt : null),
                       ),
                     ),
@@ -252,7 +260,7 @@ class StrassenSpielState extends State<StrassenSpiel> with WidgetsBindingObserve
           rechts: [
             _Lage(karte),
             if (amPc) ...[
-              KopfKnopf(key: const ValueKey('kamera'), icon: Icons.photo_camera_rounded, text: kameraText, kurz: l.beschattung_kamera, zahl: karte.film, taste: 'C', pad: 'X', onTap: kamera),
+              KopfKnopf(key: const ValueKey('kamera'), icon: Icons.photo_camera_rounded, text: kameraText, kurz: l.beschattung_kamera, zahl: karte.film, an: karte.lohntBild, taste: 'C', pad: 'X', onTap: kamera),
               if (!karte.umgezogen)
                 KopfKnopf(key: const ValueKey('mantel'), icon: Icons.checkroom_rounded, text: l.beschattung_mantel, kurz: l.beschattung_umziehen, taste: 'M', pad: 'Y', onTap: mantel),
             ],
@@ -262,7 +270,7 @@ class StrassenSpielState extends State<StrassenSpiel> with WidgetsBindingObserve
           Positioned(
             right: 24 + 10,
             bottom: 24 + 88 + MMass.s16,
-            child: SafeArea(child: RundKnopf(key: const ValueKey('kamera'), icon: Icons.photo_camera_rounded, text: kameraText, gross: true, zahl: karte.film, onTap: kamera)),
+            child: SafeArea(child: RundKnopf(key: const ValueKey('kamera'), icon: Icons.photo_camera_rounded, text: kameraText, gross: true, zahl: karte.film, an: karte.lohntBild, onTap: kamera)),
           ),
           if (!karte.umgezogen)
             Positioned(

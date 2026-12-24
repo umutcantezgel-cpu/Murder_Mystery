@@ -1,0 +1,4599 @@
+{
+ "format": "ermittlung/1",
+ "id": "geschichte_18",
+ "akte": "burg_juni",
+ "nr": 18,
+ "titel": "Der Ritter, der nicht passt",
+ "untertitel": "Morgen wird der Burgwart geehrt. Heute ist er weg, und das Tor war von innen verriegelt.",
+ "minuten": 115,
+ "start": "am_burgtor",
+ "zeit": "tag",
+ "ende": [
+  "ereignis:schluss18"
+ ],
+ "vorspann": [
+  "Es ist Juni, und die Karte kommt von Merle. Vorn ist eine Burg. Hinten steht: „Freitag! Zieh was Ordentliches an. Er weiß von nichts.“",
+  "Darunter hat sie noch etwas geschrieben, quer am Rand, weil kein Platz mehr war. „Fun Fact: Jetzt weiß er es. Komm bitte früher.“",
+  "Der Zug braucht drei Stunden bis Silberhau. Im Tal riecht es nach Heu. An jeder Laterne hängt ein Plakat mit einer Grubenlampe darauf.",
+  "„Dreißig Jahre Burgwart“, steht darunter. „Samstag um zwölf. Das Radio überträgt.“ Den Rest gehst du zu Fuß, und es ist ein steiler Rest."
+ ],
+ "abspann": [
+  "Auf der Rückfahrt nimmst du die Karte noch einmal heraus. „Er weiß von nichts“, steht da. Es war dreißig Jahre lang genau andersherum.",
+  "Er hat alles gewusst. Er hat es in eine Kaffeedose gelegt, einen Deckel daraufgemacht und jeden Abend eine Lampe angezündet.",
+  "Der Zug fährt in einen Tunnel. Im Abteil geht das Licht aus. Ein Kind sagt: „Hallo?“",
+  "Du klopfst dreimal gegen die Armlehne. Nach einer Weile klopft es zurück."
+ ],
+ "personen": {
+  "merle": "vor_torhaus",
+  "moser": "am_brunnen",
+  "thekla": "am_festpult",
+  "kamil": "an_der_vitrine",
+  "adnan": "an_der_kabeltrommel",
+  "fatma": "am_punschkessel",
+  "rojda": [
+   14.5,
+   8.5
+  ],
+  "stiefel": "an_der_tuba",
+  "burgwart": null
+ },
+ "fakten": [
+  {
+   "id": "f_weg18",
+   "titel": "Niemand ging hinaus",
+   "text": "Am Freitag um sechs waren beide Riegel am Burgtor von innen vorgeschoben. Der Burgwart war nicht im Bett. Er muss noch in der Burg sein.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_nagel18",
+   "titel": "„wen fragen.“",
+   "text": "Auf dem Nagel des dreiundzwanzigsten Schlüssels hängt ein Zettel vom Burgwart. Er schreibt immer auf zwei. Der erste fehlt, und der Schlüssel fehlt auch.",
+   "art": "schrift",
+   "zeilen": [
+    "Schrift: dicker Bleistift, seine",
+    "Fehlt: der Anfang"
+   ]
+  },
+  {
+   "id": "f_dose18",
+   "titel": "Die Kaffeedose fehlt",
+   "text": "Der Burgwart hat seine leere Kaffeedose mitgenommen. In sie legt man Sachen zurück. „Bis zwölf. Dann frag ich nicht, wer.“",
+   "art": "ding"
+  },
+  {
+   "id": "f_durch18",
+   "titel": "„Das stimmt so nicht.“",
+   "text": "Der erste Zettel vom Burgwart fing an mit: „Das stimmt so nicht.“ Wer den Zettel hat, weiß, wie es weitergeht.",
+   "art": "schrift"
+  },
+  {
+   "id": "f_lampe18",
+   "titel": "Das goldene Geleucht",
+   "text": "Der Preis für den Burgwart ist eine alte, sehr kleine Grubenlampe, frisch vergoldet. Unten ist ein F eingekratzt. Seit gestern Nacht ist sie weg.",
+   "art": "ding",
+   "zeilen": [
+    "Gebracht von: der Bürgermeisterin",
+    "„Das F bleibt.“"
+   ]
+  },
+  {
+   "id": "f_brote18",
+   "titel": "Zwölf Wurstbrote",
+   "text": "Aus der Küche fehlen zwölf Wurstbrote, ein Glas Gurken und eine Decke. Hinten in der Speisekammer zieht es, obwohl alle Fenster zu sind.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_schritte18",
+   "titel": "Schritte bis zur Speisekammer",
+   "text": "Kurz nach zwei ging der Burgwart mit einer klappernden Dose vom Torhaus durch den Turm in die Speisekammer. Danach hört man nur noch Wind.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_zeitung18",
+   "titel": "„Ganz allein“",
+   "text": "Die Zeitung von damals hört mitten in der Antwort auf. „Ganz allein“, sagt der Bergmann E. Lüddecke, und dann kommt eine Anzeige für Wintermäntel.",
+   "art": "schrift",
+   "zeilen": [
+    "Es fehlt: das Anführungszeichen am Ende",
+    "Und vielleicht noch etwas"
+   ]
+  },
+  {
+   "id": "f_zeichen18",
+   "titel": "Klopfzeichen",
+   "text": "Unter Tage klopft man: erst die Reihe, dann die Spalte. Und dreimal heißt: Ich bin da.",
+   "art": "schrift"
+  },
+  {
+   "id": "f_sieben18",
+   "titel": "Eine Hand im Dunkeln",
+   "text": "Stiefel stand ganz vorn. Jemand nahm seine Hand, sagte kein Wort und zog die sieben Männer am Wasser entlang bis in den Zwinger. Danach war niemand mehr da.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_helm18",
+   "titel": "Der Helm, der nicht passt",
+   "text": "Der kleine Ritter trägt einen Grubenhelm. Er ist mit einer Zeitung vom Barbaratag ausgestopft, damit er auf einen Kinderkopf passt.",
+   "art": "ding"
+  },
+  {
+   "id": "f_acht18",
+   "titel": "Der achte Haken",
+   "text": "Unter der Burg hängt ein Brett mit acht Lampen. Sieben gehören den sieben Männern. Die achte ist das goldene Geleucht, und darunter steht „Funke“.",
+   "art": "ding",
+   "zeilen": [
+    "F wie: Funke"
+   ]
+  },
+  {
+   "id": "f_buch18",
+   "titel": "„Ausgefahren acht. Nicht gefragt.“",
+   "text": "Der Steiger hat gezählt: Sieben Männer fuhren ein, acht kamen heraus. Kurz darauf kaufte er rote Kinderstiefel, weil ein Kind den linken verloren hatte. Er hieß Wenzel Harnisch.",
+   "art": "schrift"
+  },
+  {
+   "id": "f_stiefel18",
+   "titel": "„Nur noch den Stiefel“",
+   "text": "Damals lief jemand vor dem Burgwart durch den Stollen und schlüpfte durch den Spalt, durch den er nicht passte. Er bekam nur noch einen Stiefel zu fassen.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_wartet18",
+   "titel": "Er wartet auf den Achten",
+   "text": "Der Burgwart hat versprochen, nichts zu verraten. Er bleibt sitzen, bis der Achte kommt und ihm erlaubt, davon zu reden.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_dosezu18",
+   "titel": "Die Kaffeedose",
+   "text": "Der Burgwart hat dir seine Dose durch den Fels geschoben. Innen liegt etwas, das nicht klappert, sondern raschelt.",
+   "art": "ding"
+  },
+  {
+   "id": "f_unten18",
+   "titel": "Der untere Rest der Zeitung",
+   "text": "„… hätt ich das nie geschafft. Da war noch wer. Kleiner als ich. Den Namen sag ich nicht. Ich hab mein Wort gegeben.“ Der Burgwart hat selbst darum gebeten, dass es niemand liest.",
+   "art": "schrift"
+  },
+  {
+   "id": "f_streifen18",
+   "titel": "Der Streifen aus Buch achtundsechzig",
+   "text": "Er lag in der Kaffeedose, unter der halben Zeitung.",
+   "art": "schrift",
+   "bleibt": true,
+   "zeilen": [
+    "Von wem: E. Lüddecke, Burgwart",
+    "Welche Zeile macht ihm Angst: alle nach „ganz allein“",
+    "Er sagt: „Ich hab’s doch versprochen.“"
+   ]
+  },
+  {
+   "id": "f_ganz18",
+   "titel": "Es waren zwei",
+   "text": "Er hat nie behauptet, dass er allein war. Er hat das Gegenteil gesagt. Es wurde nur nicht gedruckt.",
+   "art": "gedanke"
+  },
+  {
+   "id": "f_kind18",
+   "titel": "Der Achte war ein Kind",
+   "text": "Es passte durch den Spalt, durch den der Burgwart nicht passte. Es fand sieben Männer im Dunkeln und brachte sie hinaus. Mit nur einem Stiefel.",
+   "art": "gedanke"
+  },
+  {
+   "id": "f_funke18",
+   "titel": "Funke",
+   "text": "Doktor Thekla Harnisch, Bürgermeisterin von Silberhau, hat vor gut dreißig Jahren sieben Männer aus dem Berg geholt. Sie muss ungefähr neun gewesen sein.",
+   "art": "gedanke"
+  },
+  {
+   "id": "f_reihe18",
+   "titel": "„Ich muss mich bücken“",
+   "text": "Wer Stiefel im Dunkeln an der Hand nahm, ging ihm nur bis zum Gürtel. Die Hand war klein und warm. An den Bergmönch glaubt er jetzt nicht mehr ganz so fest.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_keller18",
+   "titel": "Sie zählt bis sieben",
+   "text": "In der Nacht stand Thekla Harnisch vor der Tür zum Keller und konnte nicht hinein. Es liegt nicht an der Frisur.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_zettel18",
+   "titel": "Zettel eins",
+   "text": "„Das stimmt so nicht. Ich muss erst“. Thekla Harnisch hatte ihn eingesteckt. In der Nacht hat sie ihn in die Kaffeedose zurückgelegt.",
+   "art": "schrift"
+  },
+  {
+   "id": "f_satz18",
+   "titel": "Der ganze Satz",
+   "text": "„Das stimmt so nicht. Ich muss erst wen fragen.“ Sie hat nur die erste Hälfte gelesen. Sie denkt, er will nicht. Dabei will er nur wissen, ob er darf.",
+   "art": "gedanke"
+  },
+  {
+   "id": "f_thekla18",
+   "titel": "Kellerverbot",
+   "text": "Mit neun kroch Thekla durch den Spalt und holte die sieben heraus. Der Burgwart hat ihr durch den Fels den Weg gesagt. Verraten durfte er es nicht, weil sie eigentlich nicht in den Keller durfte.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_ehrenwort18",
+   "titel": "Das Ehrenwort gilt nicht mehr",
+   "text": "Thekla hat den Burgwart von seinem Versprechen befreit. Dreißig Jahre lang hat er sie vor etwas Schlimmem beschützt. Es war ein Kellerverbot.",
+   "art": "aussage"
+  }
+ ],
+ "stellen": [
+  {
+   "id": "nagel18",
+   "ort": "am_schluesselbrett",
+   "titel": "Das Schlüsselbrett",
+   "text": [
+    "Dreiundzwanzig Nägel, zweiundzwanzig Schlüssel. Unter jedem Nagel klebt ein Schild. „Turm.“ „Keller.“ „Keller, aber der andere.“"
+   ],
+   "wenn": [
+    "f_weg18"
+   ],
+   "handgriffe": [
+    {
+     "id": "leer18",
+     "text": "Der leere Nagel",
+     "zeilen": [
+      "Unter dem leeren Nagel steht: „Gehört zu nichts.“ Hier hing der dreiundzwanzigste. Jetzt hängt dort ein winziger Zettel. Darauf passen genau zwei Wörter.",
+      "„wen fragen.“",
+      "Kleiner Anfangsbuchstabe, großer Punkt. Das ist nicht der Anfang. Das ist Zettel zwei."
+     ],
+     "gibt": [
+      "f_nagel18"
+     ]
+    },
+    {
+     "id": "schilder18",
+     "text": "Die anderen Schilder",
+     "zeilen": [
+      "„Tor.“ „Pforte.“ „Fuchs.“ Am Schlüssel für den Fuchs hängt gar kein Schlüssel, sondern ein Stück Wurst an einer Schnur."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bett18",
+   "ort": "am_torbett",
+   "titel": "Das Bett des Burgwarts",
+   "text": [
+    "Die Decke liegt so glatt, dass man darauf Schach spielen könnte. Heute Nacht hat hier niemand geschlafen."
+   ],
+   "wenn": [
+    "f_weg18",
+    "!raetsel:r_torhaus18"
+   ],
+   "handgriffe": [
+    {
+     "id": "absuchen18",
+     "text": "Alles genau ansehen",
+     "zeilen": [],
+     "raetsel": "r_torhaus18"
+    }
+   ]
+  },
+  {
+   "id": "band18",
+   "ort": "am_mischpult",
+   "titel": "Rojdas Band",
+   "text": [
+    "Auf der Spule klebt ein Streifen: „Nacht. Kunibert. Bitte nicht reden.“"
+   ],
+   "wenn": [
+    "thema:rojda_band18"
+   ],
+   "handgriffe": [
+    {
+     "id": "hoeren18",
+     "text": "Kopfhörer auf",
+     "zeilen": [],
+     "raetsel": "r_schritte18"
+    }
+   ]
+  },
+  {
+   "id": "zeitung18",
+   "ort": "an_der_zeitungstafel",
+   "titel": "Alte Zeitungen",
+   "text": [
+    "Vergilbte Seiten unter Glas. In der Mitte hängt die vom Tag nach der letzten Schicht. Merle hat einen goldenen Rahmen darum gebastelt."
+   ],
+   "wenn": [
+    "f_weg18"
+   ],
+   "handgriffe": [
+    {
+     "id": "lesen18",
+     "text": "Die Seite im goldenen Rahmen",
+     "zeilen": [
+      "„Sieben Bergleute gerettet“, steht oben. „Ein Mann gräbt sich zu seinen Kameraden durch. Wie hat er das geschafft, fragen wir den Hauer E. Lüddecke. Er wischt sich das Gesicht ab und sagt: ‚Ganz allein“",
+      "Dort hört die Spalte auf. Darunter steht eine Anzeige für Wintermäntel. Sie ist sehr groß."
+     ],
+     "gibt": [
+      "f_zeitung18"
+     ]
+    },
+    {
+     "id": "rand18",
+     "text": "Die Ränder",
+     "zeilen": [
+      "Der Rahmen ist aus Goldpapier. Aber der Schnitt darunter ist gerade und glatt. Du hast in diesem Jahr viele glatte Schnitte gesehen. Man bekommt einen Blick dafür."
+     ],
+     "wenn": [
+      "griff:zeitung18.lesen18"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "zeichen18",
+   "ort": "an_der_zeichentafel",
+   "titel": "Die Tafel mit den Klopfzeichen",
+   "text": [
+    "Fünf Reihen, fünf Spalten, fünfundzwanzig Buchstaben. Darüber steht: „Unter Tage ruft man nicht. Unter Tage klopft man.“"
+   ],
+   "wenn": [
+    "f_weg18"
+   ],
+   "handgriffe": [
+    {
+     "id": "lernen18",
+     "text": "Wie man durch Stein redet",
+     "zeilen": [
+      "Erst klopft man die Reihe, dann die Spalte. Das J fehlt. „Wer unter Tage ‚Ja‘ sagen will, soll nicken“, steht darunter.",
+      "Ganz unten stehen noch drei kurze Zeichen. Einmal heißt: Halt. Zweimal heißt: Weiter. Dreimal heißt: Ich bin da."
+     ],
+     "gibt": [
+      "f_zeichen18"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "modell18",
+   "ort": "am_grubenmodell",
+   "titel": "Das Modell der Grube",
+   "text": [
+    "Gänge aus Draht, Schächte aus Strohhalmen, ein Berg aus Pappe. Eine Schulklasse hat es gebaut. Im tiefsten Schacht sitzt ein Gummibärchen."
+   ],
+   "wenn": [
+    "f_weg18",
+    "!ereignis:abend18"
+   ],
+   "handgriffe": [
+    {
+     "id": "luft18",
+     "text": "Der dünnste Draht",
+     "zeilen": [
+      "Ein Draht geht nicht zur Grube hinunter, sondern hinauf, bis unter die Burg. Daran hängt ein Schildchen: „Wetterstollen. Für die Luft. Zu, seit immer.“"
+     ],
+     "gibt": [
+      "m_modell18"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "vitrine18b",
+   "ort": "an_der_grubenvitrine",
+   "titel": "Was von der Grube übrig ist",
+   "text": [
+    "Ein Helm, eine Trillerpfeife, ein Teller mit Rand, sieben Blechmarken mit Namen. „Jeder nimmt seine mit hinunter“, steht da, „und jeder hängt sie oben wieder auf.“"
+   ],
+   "wenn": [
+    "f_weg18"
+   ],
+   "handgriffe": [
+    {
+     "id": "marken18",
+     "text": "Die sieben Marken",
+     "zeilen": [
+      "„Wenzel.“ „Stiefel.“ „Der Lange.“ „Kurzer.“ „Bruno.“ „Bruno zwei.“ „Meister.“ Es sind nur Grubennamen. Eckehard Lüddecke ist nicht dabei."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ritter18",
+   "ort": "am_kleinen_ritter",
+   "titel": "Der kleine Ritter",
+   "text": [
+    "Neben Kunibert steht eine Rüstung für ein Kind. Auf dem Schild steht: „Siebzehntes Jahrhundert.“ Darunter hat Merle geschrieben: „Der Helm passt nicht!“"
+   ],
+   "wenn": [
+    "f_weg18"
+   ],
+   "handgriffe": [
+    {
+     "id": "helm18",
+     "text": "Den Helm genau ansehen",
+     "zeilen": [],
+     "raetsel": "r_ritter18"
+    },
+    {
+     "id": "winken18",
+     "text": "Dem kleinen Ritter die Hand geben",
+     "zeilen": [
+      "Der Handschuh wackelt. Jemand hat ihn von innen mit Watte ausgestopft, damit man sich nicht klemmt."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "regal18",
+   "ort": "am_einmachregal",
+   "titel": "Das Einmachregal",
+   "text": [
+    "Birnen, Bohnen, Birnen. Es riecht nach Dill und ein wenig nach Stein. Unten an der Leiste zittert eine Staubflocke."
+   ],
+   "wenn": [
+    "f_brote18",
+    "f_schritte18",
+    "f_lampe18",
+    "!ereignis:abend18"
+   ],
+   "handgriffe": [
+    {
+     "id": "boden18",
+     "text": "Den Boden ansehen",
+     "zeilen": [
+      "Ein heller Bogen auf den Steinen. Dieses Regal ist schon oft zur Seite gegangen. Es ist nur nie dabei gesehen worden."
+     ]
+    },
+    {
+     "id": "schieben18",
+     "text": "Schieben",
+     "zeilen": [
+      "Es läuft auf kleinen Rollen, frisch geölt. Kein einziges Glas klirrt. Dahinter ist eine Tür aus Eisen, so niedrig, als wäre sie für jemanden gemacht, der noch wächst."
+     ],
+     "gibt": [
+      "m_regal18"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tuer18",
+   "ort": "vor_der_kleinen_tuer",
+   "titel": "Die kleine eiserne Tür",
+   "text": [
+    "Auf dem Eisen steht mit Kreide: „Bitte bücken.“ Und darunter, kleiner und viel älter: „Muss ich nicht.“"
+   ],
+   "wenn": [
+    "m_regal18",
+    "!raetsel:r_tuer18"
+   ],
+   "handgriffe": [
+    {
+     "id": "schloss18",
+     "text": "Das Schloss öffnen",
+     "zeilen": [],
+     "raetsel": "r_tuer18"
+    }
+   ]
+  },
+  {
+   "id": "dunkel18",
+   "ort": "hinter_der_kleinen_tuer",
+   "titel": "Die Lampenkiste",
+   "text": [
+    "Lauter kleine Lampen, alle gefüllt, alle geputzt. Auf dem Deckel steht: „Geleucht. Für die, die noch unterwegs sind.“"
+   ],
+   "wenn": [
+    "ereignis:abend18"
+   ],
+   "handgriffe": [
+    {
+     "id": "haengen18",
+     "text": "Lampen aufhängen",
+     "zeilen": [],
+     "raetsel": "r_lampen18"
+    }
+   ]
+  },
+  {
+   "id": "brett18",
+   "ort": "am_lampenbrett",
+   "titel": "Das Lampenbrett",
+   "text": [
+    "Acht Haken in zwei Reihen. An sieben hängen Lampen, stumpf und staubig. Am achten hängt eine, die leuchtet wie ein Fenster von außen."
+   ],
+   "wenn": [
+    "raetsel:r_lampen18"
+   ],
+   "handgriffe": [
+    {
+     "id": "gold18",
+     "text": "Die achte Lampe",
+     "zeilen": [
+      "Das goldene Geleucht. Es ist nicht gestohlen. Es hängt nur da, wo es hingehört. Unter dem Haken steht ein Name, mit Kreide, in dicker Schrift: „Funke.“"
+     ],
+     "gibt": [
+      "f_acht18"
+     ]
+    },
+    {
+     "id": "sieben18",
+     "text": "Die anderen sieben",
+     "zeilen": [
+      "„Wenzel.“ „Stiefel.“ „Der Lange.“ „Kurzer.“ „Bruno.“ „Bruno zwei.“ „Meister.“ Überall liegt Staub, dick wie Filz. Nur am Haken von „Funke“ nicht. Den hat jemand jedes Jahr abgewischt."
+     ],
+     "gibt": [
+      "m_namen18"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "truhe18",
+   "ort": "an_der_stubentruhe",
+   "titel": "Die Truhe der Bergleute",
+   "text": [
+    "Schwarzes Holz, zwei Rädchen aus Messing. Über dem linken steht „Eingefahren“, über dem rechten „Ausgefahren“. So hat ein Steiger jeden Abend geprüft, ob alle wieder oben sind."
+   ],
+   "wenn": [
+    "raetsel:r_lampen18"
+   ],
+   "handgriffe": [
+    {
+     "id": "raeder18",
+     "text": "An den Rädchen drehen",
+     "zeilen": [],
+     "raetsel": "r_truhe18"
+    }
+   ]
+  },
+  {
+   "id": "spalt18",
+   "ort": "am_spalt",
+   "titel": "Der Spalt",
+   "text": [
+    "Er geht tief hinein und macht in der Mitte einen Knick. Man sieht das Licht, aber nicht, wer es hält. Eine Hand passt durch. Eine Schulter nicht."
+   ],
+   "wenn": [
+    "raetsel:r_lampen18",
+    "!ereignis:tuer_e18"
+   ],
+   "handgriffe": [
+    {
+     "id": "klopfen18g",
+     "text": "Zuhören und zurückklopfen",
+     "zeilen": [],
+     "wenn": [
+      "ereignis:klopft18",
+      "!raetsel:r_klopfen18"
+     ],
+     "raetsel": "r_klopfen18"
+    },
+    {
+     "id": "rufen18",
+     "text": "Einfach rufen",
+     "zeilen": [
+      "Du rufst. Das Echo kommt von fünf Seiten zurück und bringt niemanden mit. Drüben klopft es einmal. Einmal heißt: Halt."
+     ],
+     "wenn": [
+      "ereignis:klopft18",
+      "!raetsel:r_klopfen18"
+     ]
+    },
+    {
+     "id": "warum18g",
+     "text": "„Warum kommst du nicht heraus?“",
+     "zeilen": [
+      {
+       "wer": "burgwart",
+       "text": "Ich pass nicht durch. Hab ich schon mal probiert, vor dreißig Jahren. Da war ich schmaler und hab auch nicht durchgepasst."
+      },
+      {
+       "wer": "ich",
+       "text": "Und wie bist du dann da hineingekommen?"
+      },
+      {
+       "wer": "burgwart",
+       "text": "Von der anderen Seite. Ich wollt mal sehen, wie das von hier aussieht."
+      },
+      {
+       "wer": "ich",
+       "text": "Und?"
+      },
+      {
+       "wer": "burgwart",
+       "text": "Dunkel."
+      }
+     ],
+     "wenn": [
+      "ereignis:rede18"
+     ]
+    },
+    {
+     "id": "stimmt18g",
+     "text": "„Was stimmt so nicht?“",
+     "zeilen": [
+      {
+       "wer": "burgwart",
+       "text": "Alles bis „ganz allein“ stimmt. Danach fehlt was."
+      },
+      {
+       "wer": "burgwart",
+       "text": "Da ist damals einer los, bevor ich „halt“ sagen konnt. Durch die Tür, durch den Stollen, hierher. Ich hinterher. Und wie ich ankomm, ist er schon halb durch den Spalt. Ich hab nur noch den Stiefel erwischt."
+      },
+      {
+       "wer": "ich",
+       "text": "Horst?"
+      },
+      "Es ist eine Weile still im Fels.",
+      {
+       "wer": "burgwart",
+       "text": "Nein. Den anderen."
+      }
+     ],
+     "gibt": [
+      "f_stiefel18"
+     ],
+     "wenn": [
+      "ereignis:rede18"
+     ]
+    },
+    {
+     "id": "wer18g",
+     "text": "„Wer war das?“",
+     "zeilen": [
+      {
+       "wer": "burgwart",
+       "text": "Sag ich nicht. Ich hab mein Wort gegeben. „Sag’s keinem“, hat’s geheißen. „Ehrenwort“, hab ich gesagt. Da steht kein Datum drauf."
+      },
+      {
+       "wer": "burgwart",
+       "text": "Man kann einen nicht loben für was, das ein anderer gemacht hat. Dann sitzt man da vorn, und alle klatschen, und einer im Publikum weiß es."
+      }
+     ],
+     "wenn": [
+      "griff:spalt18.stimmt18g"
+     ]
+    },
+    {
+     "id": "warten18g",
+     "text": "„Auf wen wartest du?“",
+     "zeilen": [
+      {
+       "wer": "burgwart",
+       "text": "Auf den Achten. Ich muss erst fragen, ob ich darf."
+      },
+      {
+       "wer": "burgwart",
+       "text": "Gestern steht da ein Geleucht in der Vitrine. Vergoldet, mit einem F unten drauf. Das kenn ich doch. Das hab ich selbst gegeben. Also ist er hier. Also will er mir was sagen."
+      },
+      {
+       "wer": "ich",
+       "text": "Und dann?"
+      },
+      {
+       "wer": "burgwart",
+       "text": "Dann hab ich’s an den Haken gehängt. Damit er weiß, dass ich’s weiß. Und jetzt wart ich, dass er kommt."
+      },
+      "Zwei Leute geben sich seit gestern Zeichen. Keiner von beiden ist auf die Idee gekommen, etwas zu sagen."
+     ],
+     "gibt": [
+      "f_wartet18"
+     ],
+     "wenn": [
+      "griff:spalt18.stimmt18g"
+     ]
+    },
+    {
+     "id": "dose18g",
+     "text": "„Was ist in der Dose?“",
+     "zeilen": [
+      "Es scharrt. Ein Besenstiel schiebt die Kaffeedose durch den Spalt. Um den Knick herum braucht er drei Versuche und ein Wort, das du nicht verstehst.",
+      {
+       "wer": "burgwart",
+       "text": "Ich hab zwei Zettel geschrieben. Den ersten hat wer eingesteckt. Nimm die Dose mit und stell sie oben hin. Bis zwölf liegt er drin. Dann frag ich nicht, wer."
+      },
+      {
+       "wer": "burgwart",
+       "text": "Aber mach sie vorher leer. Da liegt noch was von mir drin."
+      }
+     ],
+     "gibt": [
+      "f_dosezu18"
+     ],
+     "wenn": [
+      "ereignis:rede18"
+     ]
+    },
+    {
+     "id": "licht18g",
+     "text": "„Brauchst du irgendetwas?“",
+     "zeilen": [
+      {
+       "wer": "burgwart",
+       "text": "Brote hab ich. Gurken hab ich. Aber gestern war das Geleucht am Brunnen aus. Ich hab hier gesessen und bin nicht drangekommen."
+      },
+      {
+       "wer": "burgwart",
+       "text": "Das geht nicht zweimal, Geburtstag. Mach du es an. Vielleicht ist noch wer unterwegs."
+      }
+     ],
+     "gibt": [
+      "m_bitte18"
+     ],
+     "wenn": [
+      "ereignis:rede18"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dose18b",
+   "ort": "am_stubentisch",
+   "titel": "Der Tisch der Bergleute",
+   "text": [
+    "Sieben Kerben in der Kante, eine für jeden Ellenbogen. Hier kann man etwas auskippen."
+   ],
+   "wenn": [
+    "f_dosezu18",
+    "!raetsel:r_dose18"
+   ],
+   "handgriffe": [
+    {
+     "id": "kippen18",
+     "text": "Die Dose auskippen",
+     "zeilen": [],
+     "raetsel": "r_dose18"
+    }
+   ]
+  },
+  {
+   "id": "brunnen18",
+   "ort": "am_brunnen",
+   "titel": "Das Geleucht am Brunnen",
+   "text": [
+    "Es hängt an einem Haken, gerade so hoch, dass der Burgwart nicht hinaufsehen muss. Du musst dich strecken."
+   ],
+   "wenn": [
+    "m_bitte18",
+    "!ereignis:morgen18"
+   ],
+   "handgriffe": [
+    {
+     "id": "anzuenden18",
+     "text": "Anzünden",
+     "zeilen": [
+      "Die Flamme wackelt, überlegt und bleibt. Der Hof wird klein und warm. Oben auf dem Wehrgang hat jemand die ganze Zeit an der dritten Zinne gestanden. Jetzt sieht dieser Jemand herunter."
+     ],
+     "gibt": [
+      "m_licht18"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "leere_v18",
+   "ort": "an_der_vitrine",
+   "titel": "Die leere Vitrine",
+   "text": [
+    "Samt, Glas und ein kleines Schild: „Das goldene Geleucht. Für den Mann, der ganz allein …“"
+   ],
+   "wenn": [
+    "raetsel:r_dose18",
+    "!raetsel:r_folgen18"
+   ],
+   "handgriffe": [
+    {
+     "id": "stellen18",
+     "text": "Die Dose hineinstellen",
+     "zeilen": [
+      "Eine Kaffeedose auf rotem Samt. Du lässt den Deckel offen und das Glas auch. Mehr kann man für jemanden nicht tun, der etwas zurückgeben möchte."
+     ],
+     "gibt": [
+      "m_dosesteht18"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "figuren18",
+   "ort": "am_grubenmodell",
+   "titel": "Sieben Schachfiguren",
+   "text": [
+    "Stiefel hat sie aus der Tasche geholt und in die Gänge gestellt. Sie liegen schon wieder um. Seine Finger sind für Tuben gemacht."
+   ],
+   "wenn": [
+    "ereignis:abend18",
+    "!raetsel:r_reihe18"
+   ],
+   "handgriffe": [
+    {
+     "id": "aufstellen18",
+     "text": "Ihm beim Aufstellen helfen",
+     "zeilen": [],
+     "raetsel": "r_reihe18"
+    }
+   ]
+  },
+  {
+   "id": "pfeiler18",
+   "ort": "an_der_toilette",
+   "titel": "Hinter dem Pfeiler",
+   "text": [
+    "Von hier aus siehst du die Vitrine. Von dort aus sieht man nur Pfingstrosen."
+   ],
+   "wenn": [
+    "ereignis:nacht18",
+    "!raetsel:r_folgen18"
+   ],
+   "handgriffe": [
+    {
+     "id": "hinterher18",
+     "text": "Warten und leise folgen",
+     "zeilen": [],
+     "raetsel": "r_folgen18"
+    }
+   ]
+  },
+  {
+   "id": "indose18",
+   "ort": "an_der_vitrine",
+   "titel": "Die Dose auf dem Samt",
+   "text": [
+    "Der Deckel ist jetzt zu. Er war vorher offen."
+   ],
+   "wenn": [
+    "raetsel:r_folgen18",
+    "!ereignis:morgen18"
+   ],
+   "handgriffe": [
+    {
+     "id": "oeffnen18",
+     "text": "Den Deckel abnehmen",
+     "zeilen": [
+      "Ein kleiner Zettel, einmal gefaltet und viele Male wieder auf. Dicker Bleistift: „Das stimmt so nicht. Ich muss erst“",
+      "Es ist nicht zwölf Uhr mittags. Es ist halb eins in der Nacht. Aber sie war pünktlich."
+     ],
+     "gibt": [
+      "f_zettel18"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bett_n18",
+   "ort": "am_torbett",
+   "titel": "Das glatte Bett",
+   "text": [
+    "Am Fußende liegt eine zweite Decke, gefaltet. Darauf steckt ein Zettel: „Besuch.“"
+   ],
+   "wenn": [
+    "f_zettel18",
+    "f_funke18",
+    "f_satz18",
+    "!ereignis:morgen18"
+   ],
+   "handgriffe": [
+    {
+     "id": "schlafen18",
+     "text": "Zwei Stunden schlafen",
+     "zeilen": [
+      "Du legst dich hin. Moser sagt im Schlaf: „Bitte buchstabieren.“"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wasser18",
+   "ort": "am_bach",
+   "titel": "Ein Platz am Wasser",
+   "text": [
+    "Ihre Schuhe stehen ordentlich nebeneinander im Gras. Daneben ist Platz für ein zweites Paar."
+   ],
+   "wenn": [
+    "ereignis:morgen18",
+    "!raetsel:r_thekla18"
+   ],
+   "handgriffe": [
+    {
+     "id": "setzen18",
+     "text": "Dich dazusetzen",
+     "zeilen": [],
+     "raetsel": "r_thekla18"
+    }
+   ]
+  },
+  {
+   "id": "hell18",
+   "ort": "hinter_der_kleinen_tuer",
+   "titel": "Die Lampenkiste",
+   "text": [
+    "Die Lampen von gestern sind ausgebrannt. In der Kiste sind noch genug. Diesmal soll man nicht nur etwas sehen. Diesmal darf nirgends ein Schatten bleiben."
+   ],
+   "wenn": [
+    "ereignis:schuh18",
+    "!raetsel:r_hell18"
+   ],
+   "handgriffe": [
+    {
+     "id": "alle18",
+     "text": "Alle Lampen aufhängen",
+     "zeilen": [],
+     "raetsel": "r_hell18"
+    }
+   ]
+  },
+  {
+   "id": "spalt_t18",
+   "ort": "am_spalt",
+   "titel": "Der Spalt, von dieser Seite",
+   "text": [
+    "Thekla kniet sich davor, mitsamt dem guten Kleid. „Den Weg hier durch hab ich mir viel größer gemerkt“, sagt sie."
+   ],
+   "wenn": [
+    "ereignis:tuer_e18",
+    "!raetsel:r_funke18"
+   ],
+   "handgriffe": [
+    {
+     "id": "klopfen_t18",
+     "text": "Mit ihr zusammen klopfen",
+     "zeilen": [],
+     "raetsel": "r_funke18"
+    }
+   ]
+  },
+  {
+   "id": "gitter18",
+   "ort": "am_mundloch",
+   "titel": "Das Gitter in der Mauer",
+   "text": [
+    "Dahinter ist es dunkel. Ein Licht kommt näher und schaukelt dabei. Man hört Socken im Wasser und ein leises „Hm“."
+   ],
+   "wenn": [
+    "ereignis:treffen18",
+    "!ereignis:heraus18"
+   ],
+   "handgriffe": [
+    {
+     "id": "warten_g18",
+     "text": "Auf ihn warten",
+     "zeilen": [
+      "Thekla stellt sich neben dich. Den Stiefel hat sie unter dem Arm."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rede18s",
+   "ort": "am_festpult",
+   "titel": "Das Rednerpult",
+   "text": [
+    "Sieben Zettel, dicker Bleistift. Fatma hat sie im ganzen Hof eingesammelt. Einer war im Punsch."
+   ],
+   "wenn": [
+    "ereignis:noch_eine18",
+    "!raetsel:r_rede18"
+   ],
+   "handgriffe": [
+    {
+     "id": "ordnen18",
+     "text": "Die Zettel ordnen",
+     "zeilen": [],
+     "raetsel": "r_rede18"
+    }
+   ]
+  },
+  {
+   "id": "nagel_e18",
+   "ort": "am_schluesselbrett",
+   "titel": "Nagel dreiundzwanzig",
+   "text": [
+    "Jemand hat das Schild darunter schon ausgetauscht. „Gehört zu Funke“, steht jetzt da. Auf einem einzigen Zettel, und es hat gepasst."
+   ],
+   "wenn": [
+    "ereignis:schild18"
+   ],
+   "handgriffe": [
+    {
+     "id": "haengen_e18",
+     "text": "Den Schlüssel aufhängen",
+     "zeilen": [
+      "Er klingelt kurz gegen den Nachbarn. Dreiundzwanzig Nägel, dreiundzwanzig Schlüssel. Im selben Moment klingelt noch etwas. Das grüne Telefon."
+     ]
+    }
+   ]
+  }
+ ],
+ "gespraeche": [
+  {
+   "person": "merle",
+   "gruss": [
+    "Merle hat sich extra eine Bluse gebügelt. Dann ist ihr offenbar etwas dazwischengekommen. Der linke Ärmel ist noch zerknittert.",
+    {
+     "wer": "merle",
+     "text": "Fun Fact: Der Burgwart wiegt hundertzehn Kilo mit Laterne. Und wir haben ihn verloren."
+    }
+   ],
+   "themen": [
+    {
+     "id": "merle_weg18",
+     "frage": "Seit wann ist er weg?",
+     "zeilen": [
+      {
+       "wer": "merle",
+       "text": "Seit heute Nacht. Gestern Abend hab ich ihm alles gesagt. Die Ehrung, das Radio, das goldene Geleucht. Er hat „Hm“ gesagt. Ich dachte, es ist sein frohes Hm."
+      },
+      {
+       "wer": "merle",
+       "text": "Heute früh um sechs wollte Fatma Milch holen. Das Tor war zu, von innen, beide Riegel. Und sein Bett war leer."
+      },
+      {
+       "wer": "ich",
+       "text": "Dann ist er noch in der Burg."
+      },
+      {
+       "wer": "merle",
+       "text": "Ja! Das sag ich ja! Wir haben überall gesucht. Sogar in der Tiefkühltruhe. Fatma hat darauf bestanden."
+      }
+     ],
+     "gibt": [
+      "f_weg18"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "merle",
+     "text": "Das ist hübsch, aber ist er da drin? Nein? Dann später."
+    }
+   ],
+   "wenn": [
+    "!f_weg18"
+   ]
+  },
+  {
+   "person": "merle",
+   "gruss": [
+    {
+     "wer": "merle",
+     "text": "Ich hab ihn vorgeschlagen. Drei Seiten, mit Fußnoten. Und dann läuft er weg. Das ist doch keine Antwort."
+    }
+   ],
+   "themen": [
+    {
+     "id": "merle_ehrung18",
+     "frage": "Wofür wird er eigentlich geehrt?",
+     "zeilen": [
+      {
+       "wer": "merle",
+       "text": "Dreißig Jahre Burgwart! Und vor allem: die letzte Schicht. Barbaratag, vor gut dreißig Jahren. Sieben Männer unter Tage, die Decke kommt herunter, alle Lampen aus."
+      },
+      {
+       "wer": "merle",
+       "text": "Und er hat sie herausgeholt. Ganz allein. Steht in der Zeitung. Hängt unten im Gewölbe."
+      }
+     ]
+    },
+    {
+     "id": "merle_freunde18",
+     "frage": "Hat er das je selbst erzählt?",
+     "zeilen": [
+      "Merle denkt nach. Man sieht, wie sie im Kopf Kästchen aufzieht. In einem ist nichts drin.",
+      {
+       "wer": "merle",
+       "text": "Nein. Wenn man ihn fragt, sagt er „Hm“ und putzt was. Ich hab gedacht, er ist bescheiden."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_nagel18"
+     ],
+     "zeilen": [
+      {
+       "wer": "merle",
+       "text": "„Wen fragen.“ Wen denn? Er hat mich! Ich bin eine Frage auf zwei Beinen!"
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "f_durch18"
+     ],
+     "zeilen": [
+      {
+       "wer": "merle",
+       "text": "„Das stimmt so nicht.“ Oh nein. Oh nein. Ich hab drei Seiten geschrieben. Welche davon stimmt nicht?"
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "f_zeitung18"
+     ],
+     "zeilen": [
+      {
+       "wer": "merle",
+       "text": "Da fehlt hinten ein Anführungszeichen. Ist mir aufgefallen. Ich hab es in Fußnote neun als Druckfehler vermerkt."
+      },
+      "Sie wird langsam blass. Bei Merle sieht man das zuerst an den Ohren."
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "merle",
+     "text": "Fun Fact: Ich kann gerade nicht denken. Zeig es mir später noch einmal."
+    }
+   ],
+   "wenn": [
+    "f_weg18",
+    "!raetsel:r_tuer18"
+   ],
+   "id": "merle#2"
+  },
+  {
+   "person": "kamil",
+   "gruss": [
+    "Kamil steht vor der offenen Vitrine und hat ein weiches Tuch in der Hand. Er putzt die Luft, wo etwas stehen sollte.",
+    {
+     "wer": "kamil",
+     "text": "Na ja. Zwei Tage hab ich poliert."
+    }
+   ],
+   "themen": [
+    {
+     "id": "kamil_lampe18",
+     "frage": "Was hat hier gestanden?",
+     "zeilen": [
+      {
+       "wer": "kamil",
+       "text": "Das Geleucht. Eine alte Grubenlampe, ganz klein. Ich hab sie vergoldet. Blattgold. Das ist der Preis für morgen. Gestern Abend stand sie noch da."
+      },
+      {
+       "wer": "kamil",
+       "text": "Die Bürgermeisterin hat sie mir gebracht. Selbst, in einem Handtuch. Unten war ein F eingekratzt, ganz krumm. Ich hab gefragt, ob das weg soll."
+      },
+      {
+       "wer": "kamil",
+       "text": "Da hat sie die Lampe festgehalten. Mit beiden Händen. „Das F bleibt.“ Und dann war sie sehr schnell weg."
+      },
+      "Für Kamil war das eine lange Rede. Er muss sich danach kurz an die Wand lehnen."
+     ],
+     "gibt": [
+      "f_lampe18"
+     ]
+    },
+    {
+     "id": "kamil_dieb18",
+     "frage": "Glaubst du, er hat sie gestohlen?",
+     "zeilen": [
+      {
+       "wer": "kamil",
+       "text": "Er? Nein."
+      },
+      "Er poliert eine Weile weiter. Es kommt noch etwas, man muss nur warten.",
+      {
+       "wer": "kamil",
+       "text": "Wenn der was mitnimmt, dann gehört es da nicht hin."
+      }
+     ],
+     "wenn": [
+      "f_lampe18"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_dose18"
+     ],
+     "zeilen": [
+      {
+       "wer": "kamil",
+       "text": "Die Dose auch? Dann will er was zurückgeben. Oder zurückkriegen."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "kamil",
+     "text": "Gut verarbeitet. Mehr kann ich dazu nicht sagen."
+    }
+   ],
+   "wenn": [
+    "f_weg18",
+    "!raetsel:r_tuer18"
+   ]
+  },
+  {
+   "person": "fatma",
+   "gruss": [
+    "Fatma rührt im Kessel. Es riecht nach Erdbeeren und Zitronenmelisse. Sie rührt, als hätte der Punsch etwas angestellt.",
+    {
+     "wer": "fatma",
+     "text": "Da bist du ja, Schatz. Iss was. Er ist weg, und ich habe Suppe für vierzig."
+    }
+   ],
+   "themen": [
+    {
+     "id": "fatma_brote18",
+     "frage": "Fehlt etwas aus der Küche?",
+     "zeilen": [
+      {
+       "wer": "fatma",
+       "text": "Zwölf Wurstbrote. Ein Glas Gurken. Eine Decke. Und mein gutes Messer liegt gewaschen da, mit der Schneide nach hinten."
+      },
+      {
+       "wer": "fatma",
+       "text": "Wer zwölf Brote mitnimmt, geht nicht weit. Der bleibt lange. Und wer das Messer abwäscht, der kommt wieder."
+      }
+     ],
+     "gibt": [
+      "f_brote18"
+     ]
+    },
+    {
+     "id": "fatma_zug18",
+     "frage": "Ist dir in der Nacht etwas aufgefallen?",
+     "zeilen": [
+      {
+       "wer": "fatma",
+       "text": "Es zieht. Hinten in der Speisekammer, beim Einmachregal. Alle Fenster zu, und mir geht die Kerze aus. Dreimal! Adnan sagt, das ist Physik. Ich sage, das ist unhöflich."
+      }
+     ],
+     "wenn": [
+      "f_brote18"
+     ]
+    },
+    {
+     "id": "fatma_buergermeisterin18",
+     "frage": "Wie ist die Bürgermeisterin so?",
+     "zeilen": [
+      {
+       "wer": "fatma",
+       "text": "Tüchtig. Sie hat für alles einen Plan. Nur gegessen hat sie nichts. Ich sage: Komm runter ins Gewölbe, hier steht die Suppe. Sie sagt: „Stellen Sie sie bitte nach oben.“"
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_nagel18"
+     ],
+     "zeilen": [
+      {
+       "wer": "fatma",
+       "text": "Der hat in dreißig Jahren keinen gefragt. Nicht nach dem Weg, nicht nach dem Salz. Wenn der jemanden fragen will, dann ist es ernst."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "fatma",
+     "text": "Leg das weg, Schatz, du kleckerst."
+    }
+   ],
+   "wenn": [
+    "f_weg18",
+    "!raetsel:r_tuer18"
+   ]
+  },
+  {
+   "person": "adnan",
+   "gruss": [
+    "Adnan rollt Kabel auf. Er hat jedes beschriftet. Auf einem steht: „Nicht das hier.“",
+    {
+     "wer": "adnan",
+     "text": "Morgen um zwölf braucht das Radio Strom, die Bühne braucht Strom, und der Punsch braucht auch Strom. Und die Burg hat genau eine Sicherung, die mich mag."
+    }
+   ],
+   "themen": [
+    {
+     "id": "adnan_licht18",
+     "frage": "Ist heute Nacht irgendwo ein Licht ausgegangen?",
+     "zeilen": [
+      {
+       "wer": "adnan",
+       "text": "Ja. Eins. Aber das ist gar nicht meins. Das Geleucht am Brunnen. Das macht er von Hand an, jeden Abend, seit dreißig Jahren."
+      },
+      {
+       "wer": "adnan",
+       "text": "Gestern nicht. Ich hab um zwei aus dem Fenster geguckt, und da war es dunkel. Ich dachte erst, mir ist schlecht."
+      }
+     ]
+    },
+    {
+     "id": "adnan_zug_a18",
+     "frage": "Fatma sagt, in der Speisekammer zieht es.",
+     "zeilen": [
+      {
+       "wer": "adnan",
+       "text": "Es zieht nicht nur, es atmet. Rein, raus, ganz langsam. Ich hab ein Blatt Papier an die Wand gehalten, unten am Regal. Es ist hängen geblieben."
+      },
+      {
+       "wer": "adnan",
+       "text": "Dann hat es das Blatt eingesaugt. Da stand meine Einkaufsliste drauf. Irgendwo in dieser Wand weiß jetzt jemand, dass ich keine Butter mehr hab."
+      }
+     ],
+     "wenn": [
+      "f_brote18"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "adnan",
+     "text": "Hat keinen Stecker. Kann ich nichts zu sagen."
+    }
+   ],
+   "wenn": [
+    "f_weg18",
+    "!raetsel:r_tuer18"
+   ]
+  },
+  {
+   "person": "rojda",
+   "gruss": [
+    "Rojda sitzt am Mischpult und hat Kopfhörer auf, obwohl nichts läuft. Sie hört dem Kopfhörer beim Schweigen zu.",
+    {
+     "wer": "rojda",
+     "text": "Psst. Ich hab die Burg aufgenommen. Die ganze Nacht. Für den Anfang der Sendung. „So klingt eine Burg, die schläft.“ Nur hat sie nicht geschlafen."
+    }
+   ],
+   "themen": [
+    {
+     "id": "rojda_band18",
+     "frage": "Was ist auf dem Band?",
+     "zeilen": [
+      {
+       "wer": "rojda",
+       "text": "Schritte. Kurz nach zwei. Schwer, langsam, und bei jedem dritten klappert was. Wie eine Blechdose mit nichts drin."
+      },
+      {
+       "wer": "rojda",
+       "text": "Das Mikrofon stand bei Kunibert. Der steht so schön still. Hör selbst. Du musst nur sagen, wo er langgeht."
+      }
+     ]
+    },
+    {
+     "id": "rojda_marcy18",
+     "frage": "Weiß Marcy, was hier los ist?",
+     "zeilen": [
+      {
+       "wer": "rojda",
+       "text": "Die sagt, ich soll um zwölf auf Sendung gehen, egal wie. „Wenn keiner da ist, Rojda, dann beschreib den leeren Stuhl.“"
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_lampe18"
+     ],
+     "zeilen": [
+      {
+       "wer": "rojda",
+       "text": "Gold klingt nicht. Aber das, was da klappert, ist kein Gold. Das ist Blech. Mit Deckel."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "rojda",
+     "text": "Das hört man nicht."
+    }
+   ],
+   "wenn": [
+    "f_weg18",
+    "!raetsel:r_tuer18"
+   ]
+  },
+  {
+   "person": "moser",
+   "gruss": [
+    "Herbert Moser steht am Brunnen und hat den größten Schreibblock dabei, den es im Tal zu kaufen gibt. Er braucht dafür beide Arme.",
+    {
+     "wer": "moser",
+     "text": "Seit dem Winter schreibe ich alles auf große Blätter. Dann passt auch das hin, was am Ende kommt."
+    }
+   ],
+   "themen": [
+    {
+     "id": "moser_blatt_m18",
+     "frage": "Was haben Sie bis jetzt aufgeschrieben?",
+     "zeilen": [
+      {
+       "wer": "moser",
+       "text": "„Lampe weg.“ Und darunter: „Mann weg.“ Das sind zwei Sätze. Ich habe extra einen Strich dazwischengemacht. Sonst liest jemand einen daraus."
+      },
+      {
+       "wer": "moser",
+       "text": "Ich muss trotzdem bis morgen um zwölf wissen, ob das ein Diebstahl ist. Um zwölf ist das Radio da. Dann hört es der ganze Harz."
+      }
+     ]
+    },
+    {
+     "id": "moser_wo_m18",
+     "frage": "Wo haben Sie schon gesucht?",
+     "zeilen": [
+      {
+       "wer": "moser",
+       "text": "Turm, Gewölbe, Wehrgang, Zwinger. Am Zwinger ist unten ein Gitter in der Mauer, da kommt ein Bach heraus. Abgeschlossen, verrostet, und der Fuchs hat mich angesehen."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_nagel18"
+     ],
+     "zeilen": [
+      {
+       "wer": "moser",
+       "text": "Ein halber Satz. Davon habe ich genug für ein ganzes Leben. Ich schreibe ihn auf, aber ich lasse links Platz."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "moser",
+     "text": "Das passt nicht auf mein Blatt. Und mein Blatt ist groß."
+    }
+   ],
+   "wenn": [
+    "f_weg18",
+    "!ereignis:abend18"
+   ]
+  },
+  {
+   "person": "thekla",
+   "gruss": [
+    "Doktor Thekla Harnisch hat ein Klemmbrett, einen Ersatzstift und einen Ersatz für den Ersatzstift. Auf dem Klemmbrett liegt ein Plan. Darunter liegt noch einer.",
+    {
+     "wer": "thekla",
+     "text": "Sie sind die Detektei. Gut. Ich habe Sie von zwei bis vier eingeplant. Es ist zehn nach zwei."
+    },
+    {
+     "wer": "ich",
+     "text": "Hier oben sagen wir du."
+    },
+    {
+     "wer": "thekla",
+     "text": "Sie vielleicht. Ich bin im Dienst."
+    }
+   ],
+   "themen": [
+    {
+     "id": "thekla_plan18",
+     "frage": "Was ist, wenn er bis morgen nicht auftaucht?",
+     "zeilen": [
+      {
+       "wer": "thekla",
+       "text": "Dann gilt Plan zwei. Plan zwei ist ein leerer Stuhl und eine kurze Rede. Ich halte viel von Stühlen. Die laufen nicht weg."
+      }
+     ]
+    },
+    {
+     "id": "thekla_lampe_t18",
+     "frage": "Woher haben Sie die kleine Lampe?",
+     "zeilen": [
+      {
+       "wer": "thekla",
+       "text": "Familienbesitz. Mein Großvater war Bergmann. Das waren hier alle Großväter."
+      },
+      {
+       "wer": "ich",
+       "text": "Und das F?"
+      },
+      "Sie sieht auf das Klemmbrett. Der Stift in ihrer Hand macht einen kleinen Punkt, wo keiner hingehört.",
+      {
+       "wer": "thekla",
+       "text": "Für „Festakt“."
+      }
+     ],
+     "wenn": [
+      "f_lampe18"
+     ]
+    },
+    {
+     "id": "thekla_keller_t18",
+     "frage": "Waren Sie bei der Suche auch unten im Gewölbe?",
+     "zeilen": [
+      {
+       "wer": "thekla",
+       "text": "Ich habe jemanden hinuntergeschickt. Kellerluft. Sie verstehen. Meine Frisur."
+      },
+      "Ihre Haare liegen glatt wie ein Protokoll. Der Wind hat sich den ganzen Tag darum bemüht und nichts erreicht."
+     ],
+     "wenn": [
+      "f_brote18"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_nagel18"
+     ],
+     "zeilen": [
+      "Sie liest den Zettel. Sie liest ihn länger, als zwei Wörter dauern.",
+      {
+       "wer": "thekla",
+       "text": "Und wo ist der erste?"
+      },
+      {
+       "wer": "ich",
+       "text": "Woher wissen Sie, dass es einen ersten gibt?"
+      },
+      {
+       "wer": "thekla",
+       "text": "Es fängt klein an. Ich war gut in Deutsch."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "f_zeitung18"
+     ],
+     "zeilen": [
+      {
+       "wer": "thekla",
+       "text": "Kenne ich. Das kennt hier jedes Kind."
+      },
+      "Ihre Stimme ist ganz ruhig. Nur das Klemmbrett hält sie jetzt vor sich wie eine Tür."
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "thekla",
+     "text": "Das steht nicht im Plan. In keinem von beiden."
+    }
+   ],
+   "wenn": [
+    "f_weg18",
+    "!ereignis:abend18"
+   ]
+  },
+  {
+   "person": "stiefel",
+   "gruss": [
+    "Er trägt den schwarzen Kittel mit den goldenen Knöpfen. Seine Hände sind so groß wie Teller. Er nimmt deine und verliert sie kurz darin.",
+    {
+     "wer": "stiefel",
+     "text": "Horst Klapproth. Aber wenn du Horst rufst, dreht sich keiner um. Stiefel. Weil ich immer alle anhabe, sagt meine Frau."
+    }
+   ],
+   "themen": [
+    {
+     "id": "stiefel_schicht18",
+     "frage": "Du warst einer von den sieben?",
+     "zeilen": [
+      {
+       "wer": "stiefel",
+       "text": "War ich. Es hat gerumst, dann war es still, dann war es dunkel. Und zwar so dunkel, dass du nicht weißt, ob du die Augen auf hast."
+      },
+      {
+       "wer": "stiefel",
+       "text": "Der Wenzel, unser Steiger, sagt: „Jeder fasst einen an.“ Also fassen wir uns an. Ich steh ganz vorn und strecke die Hand ins Nichts."
+      },
+      {
+       "wer": "stiefel",
+       "text": "Und da nimmt sie einer."
+      },
+      "Er zeigt dir die Hand, als könnte man es noch sehen.",
+      {
+       "wer": "stiefel",
+       "text": "Der sagt kein Wort. Der zieht nur. Und wir hinterher, am Wasser entlang, bis wir im Zwinger im Schnee stehen. Und wie ich mich umdreh, ist da keiner."
+      }
+     ],
+     "gibt": [
+      "f_sieben18"
+     ]
+    },
+    {
+     "id": "stiefel_moench18",
+     "frage": "Und wer war es?",
+     "zeilen": [
+      {
+       "wer": "stiefel",
+       "text": "Der Bergmönch. Das ist der Geist vom Berg. Der kommt, wenn es ernst ist. Steht aber nicht in der Zeitung. Die haben gesagt, das können sie nicht drucken."
+      },
+      {
+       "wer": "stiefel",
+       "text": "Und er hinkt. Das weiß auch keiner. Tapp, tock. Tapp, tock. Ein Fuß weich, ein Fuß hart. Den ganzen Weg."
+      }
+     ],
+     "wenn": [
+      "f_sieben18"
+     ]
+    },
+    {
+     "id": "stiefel_tausch18",
+     "frage": "War der Burgwart denn bei euch da unten?",
+     "zeilen": [
+      {
+       "wer": "stiefel",
+       "text": "Der? Der war oben! Eigentlich war er dran. Aber meine Frau hatte ihren Geburtstag am Tag drauf, da haben wir getauscht. Er hat gesagt: „Geh du, Stiefel. Dann bist du morgen frei.“"
+      },
+      {
+       "wer": "stiefel",
+       "text": "Das trägt der mir heute noch nach. Also sich. Er trägt es sich nach. Obwohl wir alle rausgekommen sind. Alle sieben."
+      }
+     ],
+     "wenn": [
+      "f_sieben18"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_zeitung18"
+     ],
+     "zeilen": [
+      {
+       "wer": "stiefel",
+       "text": "Ja. „Ganz allein.“ Hab ich nie verstanden. Allein war da keiner. Wir waren so viele, dass wir uns auf die Füße getreten sind."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "f_lampe18"
+     ],
+     "zeilen": [
+      {
+       "wer": "stiefel",
+       "text": "So eine kleine? Die hat uns die Grube mal für die Kinder gemacht. Zu Weihnachten. Jeder hat eine gekriegt, für seine Lütten."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "stiefel",
+     "text": "Kann man da reinblasen? Nein? Dann kenn ich mich nicht aus."
+    }
+   ],
+   "wenn": [
+    "f_weg18",
+    "!raetsel:r_klopfen18"
+   ]
+  },
+  {
+   "person": "merle",
+   "gruss": [
+    "Merle hält die Tür auf. Sie nimmt die Aufgabe ernst und hat sich dafür ein Kissen geholt."
+   ],
+   "themen": [
+    {
+     "id": "merle_geht18",
+     "frage": "Ich habe ihn gefunden. Es geht ihm gut.",
+     "zeilen": [
+      "Merle sagt eine ganze Weile gar nichts. Das ist bisher zweimal vorgekommen.",
+      {
+       "wer": "merle",
+       "text": "Und warum kommt er dann nicht raus?"
+      },
+      {
+       "wer": "ich",
+       "text": "Er wartet auf jemanden. Er hat etwas versprochen."
+      },
+      {
+       "wer": "merle",
+       "text": "Dann halte ich die Tür eben länger auf."
+      }
+     ],
+     "wenn": [
+      "ereignis:rede18"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_unten18"
+     ],
+     "zeilen": [
+      "Sie liest es einmal schnell und einmal langsam.",
+      {
+       "wer": "merle",
+       "text": "Fußnote neun. Es war kein Druckfehler. Es war das Wichtigste auf der ganzen Seite, und ich hab „sic“ danebengeschrieben."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "f_funke18"
+     ],
+     "zeilen": [
+      {
+       "wer": "merle",
+       "text": "Die Bürgermeisterin? Aber die … oh. Oh! Kellerluft! Das war gar nicht die Frisur!"
+      },
+      {
+       "wer": "ich",
+       "text": "Kein Wort, Merle."
+      },
+      "Sie macht den Mund zu. Man sieht, wie viel Kraft das kostet."
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "merle",
+     "text": "Fun Fact: Ich halte hier eine Tür. Ich hab leider keine Hand frei."
+    }
+   ],
+   "wenn": [
+    "ereignis:abend18",
+    "!ereignis:nacht18"
+   ],
+   "id": "merle#3"
+  },
+  {
+   "person": "fatma",
+   "gruss": [
+    {
+     "wer": "fatma",
+     "text": "Setz dich, Schatz. Du hast Spinnweben im Haar und Hunger im Gesicht. Beides kenne ich."
+    }
+   ],
+   "themen": [
+    {
+     "id": "fatma_satt18",
+     "frage": "Er hat genug zu essen. Mehr darf ich nicht sagen.",
+     "zeilen": [
+      "Fatma legt den Löffel hin. Dann nimmt sie ihn wieder und rührt sehr schnell.",
+      {
+       "wer": "fatma",
+       "text": "Sag ihm, die Gurken sind vom letzten Jahr. Die guten stehen weiter links. Und sag ihm, er soll heimkommen."
+      }
+     ],
+     "wenn": [
+      "ereignis:rede18"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_stiefel18"
+     ],
+     "zeilen": [
+      {
+       "wer": "fatma",
+       "text": "Einen Stiefel? Hebt der Mann seit dreißig Jahren auf? Und ich darf hier keinen alten Topf behalten."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "fatma",
+     "text": "Nach dem Essen, Schatz. Mit leerem Bauch versteht man das falsch."
+    }
+   ],
+   "wenn": [
+    "ereignis:abend18",
+    "!ereignis:nacht18"
+   ],
+   "id": "fatma#2"
+  },
+  {
+   "person": "stiefel",
+   "gruss": [
+    "Stiefel sitzt vor dem Modell und hat die Brille auf der Stirn. Er sucht sie gerade.",
+    {
+     "wer": "stiefel",
+     "text": "Ich wollte dir das mal zeigen, wie wir gegangen sind. Aber die fallen immer um. Damals sind wir auch immer umgefallen."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "stiefel",
+     "text": "Halt mal lieber den Springer fest."
+    }
+   ],
+   "wenn": [
+    "ereignis:abend18",
+    "!raetsel:r_reihe18"
+   ],
+   "id": "stiefel#2"
+  },
+  {
+   "person": "stiefel",
+   "gruss": [
+    "Stiefel sieht seine Hand an, von vorn und von hinten.",
+    {
+     "wer": "stiefel",
+     "text": "Dreißig Jahre hab ich erzählt, ein Geist hat uns geholt. Und die ganze Zeit war’s wer, der noch gewachsen ist."
+    }
+   ],
+   "themen": [
+    {
+     "id": "stiefel_erkennen18",
+     "frage": "Würdest du die Hand wiedererkennen?",
+     "zeilen": [
+      {
+       "wer": "stiefel",
+       "text": "Mit den Augen nicht. Aber wenn ich sie zumache … Ja. Eine Hand vergisst eine Hand nicht."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_buch18"
+     ],
+     "zeilen": [
+      {
+       "wer": "stiefel",
+       "text": "„Ausgefahren acht.“ Der alte Fuchs! Der hat gezählt! Und sagt mir ins Gesicht: „Stiefel, du träumst.“"
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "f_acht18"
+     ],
+     "zeilen": [
+      {
+       "wer": "stiefel",
+       "text": "Funke. Den Namen hör ich zum ersten Mal. Wir hatten keinen Funke."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "stiefel",
+     "text": "Nicht jetzt. Ich rechne gerade nach, wie alt der heute ist."
+    }
+   ],
+   "wenn": [
+    "raetsel:r_reihe18",
+    "!ereignis:nacht18"
+   ],
+   "id": "stiefel#3"
+  },
+  {
+   "person": "kamil",
+   "gruss": [
+    "Kamil isst Kuchen. Er hat ihn vorher poliert. Nein, das ist Zuckerguss."
+   ],
+   "themen": [],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_acht18"
+     ],
+     "zeilen": [
+      {
+       "wer": "kamil",
+       "text": "Hängt sie gut?"
+      },
+      {
+       "wer": "ich",
+       "text": "Als hätte der Haken auf sie gewartet."
+      },
+      {
+       "wer": "kamil",
+       "text": "Na also."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "kamil",
+     "text": "Hm. Morgen."
+    }
+   ],
+   "wenn": [
+    "ereignis:abend18",
+    "!ereignis:nacht18"
+   ],
+   "id": "kamil#2"
+  },
+  {
+   "person": "adnan",
+   "gruss": [
+    "Adnan liegt halb unter der Bühne. Man spricht mit seinen Schuhen."
+   ],
+   "themen": [
+    {
+     "id": "adnan_licht_a18",
+     "frage": "Das Geleucht am Brunnen ist wieder an.",
+     "zeilen": [
+      {
+       "wer": "adnan",
+       "text": "Hab ich gesehen. Ich lieg hier unten und seh plötzlich meinen Schatten. Und weißt du was? Mir ist gleich besser."
+      }
+     ],
+     "wenn": [
+      "m_licht18"
+     ]
+    },
+    {
+     "id": "adnan_liste_a18",
+     "frage": "Ich habe deine Einkaufsliste gefunden.",
+     "zeilen": [
+      {
+       "wer": "adnan",
+       "text": "Wo?"
+      },
+      {
+       "wer": "ich",
+       "text": "In einem zweihundert Jahre alten Stollen."
+      },
+      {
+       "wer": "adnan",
+       "text": "Dann stimmt das mit den Sicherungen noch."
+      }
+     ],
+     "wenn": [
+      "raetsel:r_lampen18"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "adnan",
+     "text": "Reich mir lieber den Schraubenzieher. Nein. Den anderen. Nein. Doch, den."
+    }
+   ],
+   "wenn": [
+    "ereignis:abend18",
+    "!ereignis:nacht18"
+   ],
+   "id": "adnan#2"
+  },
+  {
+   "person": "rojda",
+   "gruss": [
+    {
+     "wer": "rojda",
+     "text": "Psst. Der Hof hat einen neuen Ton. Ein ganz kleines Knistern, drüben am Brunnen."
+    }
+   ],
+   "themen": [
+    {
+     "id": "rojda_klopf_r18",
+     "frage": "Hast du es klopfen hören?",
+     "zeilen": [
+      {
+       "wer": "rojda",
+       "text": "Den ganzen Abend. Ich dachte, Adnan repariert was. Aber Adnan klopft nie dreimal gleich."
+      }
+     ],
+     "wenn": [
+      "raetsel:r_klopfen18"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "rojda",
+     "text": "Leg es hin. Ganz leise."
+    }
+   ],
+   "wenn": [
+    "ereignis:abend18",
+    "!ereignis:nacht18"
+   ],
+   "id": "rojda#2"
+  },
+  {
+   "person": "moser",
+   "gruss": [
+    "Moser hat die Schuhe ausgezogen und das Sofa bezogen. Sein Schreibblock hat eine eigene Decke bekommen."
+   ],
+   "themen": [
+    {
+     "id": "moser_dieb_m18",
+     "frage": "Es war kein Diebstahl.",
+     "zeilen": [
+      {
+       "wer": "moser",
+       "text": "Gut. Dann streiche ich „weg“ und schreibe „woanders“. Woanders ist nicht verboten."
+      }
+     ],
+     "wenn": [
+      "f_acht18"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_unten18"
+     ],
+     "zeilen": [
+      {
+       "wer": "moser",
+       "text": "Sehen Sie. Unten. Immer steht es unten. Ich hätte gern einmal einen Fall, bei dem das Wichtige oben steht."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "moser",
+     "text": "Das hat bis morgen früh Zeit. Ich auch."
+    }
+   ],
+   "wenn": [
+    "ereignis:abend18",
+    "!ereignis:nacht18"
+   ],
+   "id": "moser#2"
+  },
+  {
+   "person": "thekla",
+   "gruss": [
+    "Die Bürgermeisterin steht an der dritten Zinne und sieht ins Tal. Den Plan hat sie unter den Arm geklemmt, zusammengerollt.",
+    {
+     "wer": "thekla",
+     "text": "Man sieht von hier jedes Dach. Ich weiß bei allen, wo es hineinregnet."
+    }
+   ],
+   "themen": [
+    {
+     "id": "thekla_licht_t18",
+     "frage": "Sie haben auf das Licht gewartet.",
+     "zeilen": [
+      {
+       "wer": "thekla",
+       "text": "Ich wohne da unten, das gelbe Haus. Von meinem Schreibtisch aus sieht man es brennen. Seit ich gewählt bin, sehe ich jeden Abend nach. Das ist kein Tagesordnungspunkt. Das ist nur so."
+      }
+     ],
+     "wenn": [
+      "m_licht18"
+     ]
+    },
+    {
+     "id": "thekla_mut_t18",
+     "frage": "Er wartet auf jemanden.",
+     "zeilen": [
+      "Sie rollt den Plan auf und wieder zu.",
+      {
+       "wer": "thekla",
+       "text": "Auf wen?"
+      },
+      {
+       "wer": "ich",
+       "text": "Auf jemanden, der ihm etwas erlauben kann."
+      },
+      "Sie sieht dich nicht an. Aber sie fragt auch nicht, was."
+     ],
+     "wenn": [
+      "f_wartet18"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "thekla",
+     "text": "Morgen. Zwischen neun und zehn hätte ich etwas frei."
+    }
+   ],
+   "wenn": [
+    "ereignis:abend18",
+    "!ereignis:nacht18"
+   ],
+   "id": "thekla#2"
+  },
+  {
+   "person": "thekla",
+   "gruss": [
+    "Sie sitzt auf der Bank und sieht auf das Gitter in der Mauer. Das Wasser kommt darunter hervor, als hätte es nie jemanden getroffen.",
+    {
+     "wer": "thekla",
+     "text": "Hier fehlt ein Geländer. Ich schreibe es auf."
+    },
+    "Sie schreibt nichts auf."
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "thekla",
+     "text": "Setzen Sie sich lieber. Das ist im Stehen nicht vorgesehen."
+    }
+   ],
+   "wenn": [
+    "ereignis:morgen18",
+    "!raetsel:r_thekla18"
+   ],
+   "id": "thekla#3"
+  },
+  {
+   "person": "thekla",
+   "gruss": [
+    "Sie steht in der Speisekammer und hält sich an einem Glas Birnen fest. Sie ist acht Stufen weiter als heute Nacht.",
+    {
+     "wer": "thekla",
+     "text": "Bis hierher ging es. Ich habe nicht gezählt. Ich habe gesungen, das ist besser."
+    }
+   ],
+   "themen": [
+    {
+     "id": "thekla_lampe_e18",
+     "frage": "Wie bist du zu der Lampe gekommen?",
+     "zeilen": [
+      {
+       "wer": "thekla",
+       "text": "Die lag an Weihnachten vor der Tür. Mit dem F. Ohne Zettel. Von ihm! Ohne Zettel! Ich hab gedacht, das heißt: Jetzt ist es gut."
+      }
+     ],
+     "wenn": [
+      "f_lampe18"
+     ]
+    },
+    {
+     "id": "thekla_preis_e18",
+     "frage": "Und warum sollte er sie jetzt zurückbekommen?",
+     "zeilen": [
+      {
+       "wer": "thekla",
+       "text": "Damit er weiß, dass ich hier bin. Und dann hängt am Pult ein Zettel: „Das stimmt so nicht.“ Ich dachte, er meint mich."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_satz18"
+     ],
+     "zeilen": [
+      "Sie liest den ganzen Satz. Dann schlägt sie sich mit dem Klemmbrett leicht gegen die Stirn.",
+      {
+       "wer": "thekla",
+       "text": "Der wollte fragen. Mich wollte der fragen. Und ich stecke die Frage ein."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "f_buch18"
+     ],
+     "zeilen": [
+      {
+       "wer": "thekla",
+       "text": "„Nicht gefragt.“ Er wusste es! Ich hab zu Weihnachten noch gedacht: Woher kennt der meine Größe?"
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "thekla",
+     "text": "Später. Ich muss mich hier auf Birnen konzentrieren."
+    }
+   ],
+   "wenn": [
+    "ereignis:schuh18",
+    "!ereignis:tuer_e18"
+   ],
+   "id": "thekla#4"
+  },
+  {
+   "person": "thekla",
+   "gruss": [
+    "Sie steht vor dem achten Haken. Sie rührt nichts an.",
+    {
+     "wer": "thekla",
+     "text": "Ich habe nicht gewusst, dass ich einen Haken habe."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "thekla",
+     "text": "Komm. Ich will jetzt klopfen. Bevor ich es mir in Ruhe überlege."
+    }
+   ],
+   "wenn": [
+    "ereignis:tuer_e18",
+    "!ereignis:treffen18"
+   ],
+   "id": "thekla#5"
+  },
+  {
+   "person": "burgwart",
+   "gruss": [
+    "Er wringt eine Socke aus. Die linke. Er tut es gründlich, wie alles."
+   ],
+   "themen": [
+    {
+     "id": "burgwart_dunkel_b18",
+     "frage": "Und wie war es auf ihrer Seite?",
+     "zeilen": [
+      {
+       "wer": "burgwart",
+       "text": "Kalt. Nass. Es tropft einem genau in den Kragen. Ich hab gedacht: Ich geh wieder. Und dann hab ich gedacht: Sie ist auch nicht gegangen."
+      }
+     ]
+    },
+    {
+     "id": "burgwart_dame_b18",
+     "frage": "Wer hat die Zeitung für dich abgeschnitten?",
+     "zeilen": [
+      {
+       "wer": "burgwart",
+       "text": "Der Wenzel war zur Kur im Haus am Hang. Ich hab ihn besucht. Nachts sitzt da eine alte Dame auf dem Flur und liest meine Zeitung, und sie steht noch gar nicht drin, da steht nur „Entwurf“."
+      },
+      {
+       "wer": "burgwart",
+       "text": "„Möchten Sie, dass das so gedruckt wird?“, fragt sie. Und ich denk: In Silberhau gibt’s nicht viele, die kleiner sind als ich und so was machen. Da kommen die drauf. Also hab ich Nein gesagt."
+      },
+      {
+       "wer": "ich",
+       "text": "Und dann stand da nur noch „ganz allein“."
+      },
+      {
+       "wer": "burgwart",
+       "text": "Ja. Das hab ich erst gemerkt, als es im Rahmen hing. So ein Schnitt macht aus einem Danke eine Angeberei."
+      }
+     ],
+     "wenn": [
+      "f_streifen18"
+     ]
+    },
+    {
+     "id": "burgwart_name_b18",
+     "frage": "Darf ich deinen Namen jetzt wissen?",
+     "zeilen": [
+      "Er zieht die Socke wieder an, nass, wie sie ist. Er steht auf. Er gibt dir die Hand, als hättet ihr euch gerade erst getroffen.",
+      {
+       "wer": "burgwart",
+       "text": "Lüddecke. Eckehard."
+      },
+      {
+       "wer": "ich",
+       "text": "Das wusste ich schon."
+      },
+      {
+       "wer": "burgwart",
+       "text": "Weiß ich. Aber jetzt hast du ihn von mir. Das ist was anderes."
+      },
+      "Es ist etwas anderes."
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_buch18"
+     ],
+     "zeilen": [
+      "Er liest „Nicht gefragt“ und wischt sich mit dem Ärmel übers Gesicht. Der Ärmel ist auch nass.",
+      {
+       "wer": "burgwart",
+       "text": "Der Wenzel. Er hat’s gewusst. Und mir jedes Jahr am Barbaratag zwei Stück Kuchen gebracht. „Eins für dich, eins für wen auch immer.“"
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "f_reihe18"
+     ],
+     "zeilen": [
+      {
+       "wer": "burgwart",
+       "text": "Der Stiefel hat’s an der Hand gemerkt? Dann ist er schlauer, als er bläst."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "burgwart",
+     "text": "Hm. Leg’s in die Dose."
+    }
+   ],
+   "wenn": [
+    "ereignis:heraus18",
+    "!raetsel:r_rede18"
+   ]
+  },
+  {
+   "person": "thekla",
+   "gruss": [
+    "Thekla hat den Plan in den Schoß gelegt und umgedreht. Auf der Rückseite ist Platz."
+   ],
+   "themen": [
+    {
+     "id": "thekla_buergermeister18",
+     "frage": "Weiß er, dass du Bürgermeisterin bist?",
+     "zeilen": [
+      {
+       "wer": "thekla",
+       "text": "Jetzt ja. Er hat „Hm“ gesagt. Und dann: „Passt. Du hast schon damals keinen gefragt.“"
+      }
+     ]
+    },
+    {
+     "id": "thekla_verbot18",
+     "frage": "Und das Kellerverbot?",
+     "zeilen": [
+      {
+       "wer": "thekla",
+       "text": "Habe ich soeben aufgehoben. Kraft meines Amtes. Es gibt dazu kein Formular, das ist mir egal."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "thekla",
+     "text": "Zeig es mir nach zwölf. Nein. Zeig es mir morgen, bei einem Tee."
+    }
+   ],
+   "wenn": [
+    "ereignis:heraus18",
+    "!ereignis:fest18"
+   ],
+   "id": "thekla#6"
+  },
+  {
+   "person": "merle",
+   "gruss": [
+    "Merle sitzt unter dem Apfelbaum und weint ein bisschen, sehr zufrieden.",
+    {
+     "wer": "merle",
+     "text": "Fun Fact: Ich hab keine Fun Facts mehr. Das war der letzte."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "merle",
+     "text": "Doch, einer noch. Den sag ich um zwölf."
+    }
+   ],
+   "wenn": [
+    "ereignis:treffen18",
+    "!ereignis:fest18"
+   ],
+   "id": "merle#4"
+  },
+  {
+   "person": "rojda",
+   "gruss": [
+    {
+     "wer": "rojda",
+     "text": "Psst. Leitung steht. Marcy ist dran. Sie sagt, sie hat Zeit, sie sitzt."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "rojda",
+     "text": "Halt das nicht vor das Mikrofon. Nicht heute."
+    }
+   ],
+   "wenn": [
+    "ereignis:morgen18",
+    "!ereignis:fest18"
+   ],
+   "id": "rojda#3"
+  },
+  {
+   "person": "stiefel",
+   "gruss": [
+    "Stiefel poliert die Tuba mit dem Ärmel. Er hat sich die Haare gekämmt, alle neun.",
+    {
+     "wer": "stiefel",
+     "text": "Fünf von uns hören unten im Dorf zu. Der Lange ruft vom Schiff an. Nur der Wenzel nicht mehr. Der hört woanders zu."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "stiefel",
+     "text": "Lass mal. Ich muss noch Luft holen für nachher."
+    }
+   ],
+   "wenn": [
+    "ereignis:morgen18",
+    "!ereignis:fest18"
+   ],
+   "id": "stiefel#4"
+  },
+  {
+   "person": "moser",
+   "gruss": [
+    {
+     "wer": "moser",
+     "text": "Ich habe das Blatt gewendet. Auf der Rückseite steht noch gar nichts. Das ist ein schönes Gefühl."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "moser",
+     "text": "Heute bin ich als Gast da. Ich habe extra keinen Stift dabei. Also, nur einen."
+    }
+   ],
+   "wenn": [
+    "ereignis:morgen18",
+    "!ereignis:fest18"
+   ],
+   "id": "moser#3"
+  },
+  {
+   "person": "fatma",
+   "gruss": [
+    {
+     "wer": "fatma",
+     "text": "Suppe für zweihundert. Gestern hab ich gesagt, für vierzig ist zu viel. Man soll so was nie sagen."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "fatma",
+     "text": "Nicht jetzt, Schatz. Ich zähle Löffel."
+    }
+   ],
+   "wenn": [
+    "ereignis:morgen18",
+    "!ereignis:fest18"
+   ],
+   "id": "fatma#3"
+  },
+  {
+   "person": "kamil",
+   "gruss": [
+    {
+     "wer": "kamil",
+     "text": "Ich hab ein Schild gemacht. Messing. Für das Tor. „Hier wacht seit dreißig Jahren“, und dann ist noch eine Zeile frei."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "kamil",
+     "text": "Hm. Hübsch."
+    }
+   ],
+   "wenn": [
+    "ereignis:morgen18",
+    "!ereignis:fest18"
+   ],
+   "id": "kamil#3"
+  },
+  {
+   "person": "adnan",
+   "gruss": [
+    {
+     "wer": "adnan",
+     "text": "Bühne: geht. Radio: geht. Punsch: geht. Alles gleichzeitig: geht. Bitte nichts berühren. Atme am besten woanders."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "adnan",
+     "text": "Leg das ganz langsam wieder hin."
+    }
+   ],
+   "wenn": [
+    "ereignis:morgen18",
+    "!ereignis:fest18"
+   ],
+   "id": "adnan#3"
+  },
+  {
+   "person": "kamil",
+   "gruss": [
+    {
+     "wer": "kamil",
+     "text": "Das Schild. Da muss noch was drauf. Er sagt, du sollst das sagen."
+    }
+   ],
+   "themen": [
+    {
+     "id": "kamil_schild_k18",
+     "frage": "Was fehlt denn?",
+     "zeilen": [
+      {
+       "wer": "kamil",
+       "text": "Wer."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "kamil",
+     "text": "Erst das Schild."
+    }
+   ],
+   "wenn": [
+    "ereignis:fest18",
+    "!ereignis:schild18"
+   ],
+   "id": "kamil#4"
+  },
+  {
+   "person": "burgwart",
+   "gruss": [
+    "Er steht neben dem leeren Stuhl. Er hat sich nicht gesetzt. Der Fuchs auch nicht mehr."
+   ],
+   "themen": [
+    {
+     "id": "burgwart_lampe_b18",
+     "frage": "Und das goldene Geleucht?",
+     "zeilen": [
+      {
+       "wer": "burgwart",
+       "text": "Bleibt am Haken. Ein Preis gehört in keine Vitrine. Da macht er kein Licht."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "burgwart",
+     "text": "Hm. Morgen. Heute ist Fest."
+    }
+   ],
+   "wenn": [
+    "ereignis:fest18",
+    "!ereignis:schluss18"
+   ],
+   "id": "burgwart#2"
+  },
+  {
+   "person": "thekla",
+   "gruss": [
+    {
+     "wer": "thekla",
+     "text": "Das Kinderfest nächstes Jahr machen wir unten. Mit Lampen. Steht schon im Plan. In dem ohne Ersatz."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "thekla",
+     "text": "Nachher. Stiefel hat noch meine Hand."
+    }
+   ],
+   "wenn": [
+    "ereignis:fest18",
+    "!ereignis:schluss18"
+   ],
+   "id": "thekla#7"
+  },
+  {
+   "person": "stiefel",
+   "gruss": [
+    {
+     "wer": "stiefel",
+     "text": "Ein Funke. Das ganze Leben sag ich Bergmönch, dabei wählt man die alle fünf Jahre."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "stiefel",
+     "text": "Halt mal kurz die Tuba. Nein, mit dem Rücken."
+    }
+   ],
+   "wenn": [
+    "ereignis:fest18",
+    "!ereignis:schluss18"
+   ],
+   "id": "stiefel#5"
+  },
+  {
+   "person": "merle",
+   "gruss": [
+    {
+     "wer": "merle",
+     "text": "Ich schreib die drei Seiten neu. Diesmal frag ich vorher alle, die drin vorkommen. Dauert länger. Stimmt dafür."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "merle",
+     "text": "Fun Fact: Das kommt auch rein!"
+    }
+   ],
+   "wenn": [
+    "ereignis:fest18",
+    "!ereignis:schluss18"
+   ],
+   "id": "merle#5"
+  },
+  {
+   "person": "moser",
+   "gruss": [
+    "Auf der Rückseite seines Blattes stehen zwei Zeilen, dicht untereinander, ohne Strich dazwischen.",
+    {
+     "wer": "moser",
+     "text": "„Lampe da. Mann da.“ Das darf man ruhig als einen Satz lesen."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "moser",
+     "text": "Schön. Und oben steht es auch noch."
+    }
+   ],
+   "wenn": [
+    "ereignis:fest18",
+    "!ereignis:schluss18"
+   ],
+   "id": "moser#4"
+  },
+  {
+   "person": "fatma",
+   "gruss": [
+    {
+     "wer": "fatma",
+     "text": "Sie war unten! In meiner Speisekammer! Sie hat ein ganzes Glas Birnen gegessen, im Stehen, mit den Fingern. So eine Frau wähle ich."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "fatma",
+     "text": "Iss, Schatz. Dann erzähl."
+    }
+   ],
+   "wenn": [
+    "ereignis:fest18",
+    "!ereignis:schluss18"
+   ],
+   "id": "fatma#4"
+  },
+  {
+   "person": "rojda",
+   "gruss": [
+    {
+     "wer": "rojda",
+     "text": "Der Anfang vom Band ist jetzt der Schluss. „So klingt eine Burg, die wartet.“ Und dann drei Schläge."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "rojda",
+     "text": "Psst. Hörst du? Das ist Freude, die sich den Fuß stößt. Adnan tanzt."
+    }
+   ],
+   "wenn": [
+    "ereignis:fest18",
+    "!ereignis:schluss18"
+   ],
+   "id": "rojda#4"
+  },
+  {
+   "person": "adnan",
+   "gruss": [
+    {
+     "wer": "adnan",
+     "text": "Die Sicherung hält! Ich hab ihr einen Namen gegeben. Sie heißt jetzt auch Funke. Nein, stopp. Das ist kein guter Name für eine Sicherung."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "adnan",
+     "text": "Das kostet nichts, das ist geschenkt. Heute."
+    }
+   ],
+   "wenn": [
+    "ereignis:fest18",
+    "!ereignis:schluss18"
+   ],
+   "id": "adnan#4"
+  },
+  {
+   "person": "kamil",
+   "gruss": [
+    {
+     "wer": "kamil",
+     "text": "Hängt gerade."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "kamil",
+     "text": "Na ja. Schön war’s."
+    }
+   ],
+   "wenn": [
+    "ereignis:schild18",
+    "!ereignis:schluss18"
+   ],
+   "id": "kamil#5"
+  }
+ ],
+ "raetsel": [
+  {
+   "id": "r_torhaus18",
+   "art": "handgriff",
+   "titel": "Was er mitgenommen hat",
+   "text": [],
+   "hilfen": [],
+   "geloest": [],
+   "szene": {
+    "titel": "Was er mitgenommen hat",
+    "auftrag": "Such nach dem, was fehlt. Es lässt meistens etwas zurück.",
+    "handgriff": "nahaufnahme",
+    "grund": "dielen",
+    "menge": 4,
+    "streu": [
+     "kruemel"
+    ],
+    "funde": [
+     {
+      "was": "staubrand",
+      "x": 24,
+      "y": 30,
+      "gross": 1.6,
+      "sicht": "lampe",
+      "id": "dose18",
+      "name": "Ein Ring im Staub",
+      "text": "Hier hat eine runde Dose gestanden, viele Jahre lang. Der Rand riecht nach Kaffee. Sonst steht sie in der Speisekammer."
+     },
+     {
+      "was": "stiftstummel",
+      "x": 66,
+      "y": 24,
+      "gross": 1.0,
+      "sicht": "lupe",
+      "id": "stift18",
+      "name": "Ein Bleistiftstummel",
+      "text": "Dick, rot, frisch gespitzt. Die Späne liegen daneben, sehr viele Späne. Er hat ihn heute Nacht mindestens siebenmal gespitzt."
+     },
+     {
+      "was": "faden",
+      "x": 80,
+      "y": 66,
+      "gross": 1.0,
+      "farbe": "8c3b32",
+      "sicht": "lupe",
+      "id": "socke18",
+      "name": "Ein Faden aus roter Wolle",
+      "text": "Von einer Socke. Er hat also beide angezogen, auch die linke, die seit Jahren unter dem Sofa wohnt. Dort, wo er hinwollte, ist es kalt."
+     },
+     {
+      "was": "durchdruck",
+      "x": 40,
+      "y": 74,
+      "gross": 1.4,
+      "sicht": "lampe",
+      "id": "durch18",
+      "name": "Durchgedrückte Schrift",
+      "text": "Er drückt fest auf. Auf dem Brett unter den Zetteln steht noch, was auf dem ersten stand. Zu lesen ist nur der Anfang: „Das stimmt so nicht.“"
+     }
+    ],
+    "ende": "Zwei Socken, eine Dose, ein Schlüssel für nichts. So packt keiner, der flieht. So packt einer, der irgendwo sitzen und warten will."
+   },
+   "funde": {
+    "dose18": [
+     "f_dose18"
+    ],
+    "durch18": [
+     "f_durch18"
+    ]
+   }
+  },
+  {
+   "id": "r_schritte18",
+   "art": "handgriff",
+   "titel": "So klingt eine Burg, die schläft",
+   "text": [],
+   "hilfen": [
+    "Er kommt an Kunibert vorbei. Das Mikrofon hört ihn also erst lauter und dann leiser werden.",
+    "Vom Hof durch die Tür, dann zwei Treppen hinunter, dann Eisen."
+   ],
+   "geloest": [],
+   "gibt": [
+    "f_schritte18"
+   ],
+   "szene": {
+    "titel": "So klingt eine Burg, die schläft",
+    "auftrag": "Tippe an, wo er entlanggeht.",
+    "handgriff": "schritte",
+    "hoerer": "absatz",
+    "weg": [
+     "torhaus",
+     "hof",
+     "ebene",
+     "absatz",
+     "fuss",
+     "speise"
+    ],
+    "gang": {
+     "takt": 0.66,
+     "schrittweite": 0.7
+    },
+    "raeume": [
+     {
+      "id": "torhaus",
+      "name": "Torhaus",
+      "boden": "holz",
+      "x": 0,
+      "y": 0,
+      "b": 6,
+      "h": 4
+     },
+     {
+      "id": "hof",
+      "name": "Burghof",
+      "boden": "kies",
+      "x": 0,
+      "y": 4,
+      "b": 14,
+      "h": 6
+     },
+     {
+      "id": "ebene",
+      "name": "Vitrine",
+      "boden": "stein",
+      "x": 14,
+      "y": 4,
+      "b": 6,
+      "h": 4
+     },
+     {
+      "id": "absatz",
+      "name": "Kunibert",
+      "boden": "holz",
+      "x": 14,
+      "y": 8,
+      "b": 6,
+      "h": 4
+     },
+     {
+      "id": "fuss",
+      "name": "Turmfuß",
+      "boden": "stein",
+      "x": 14,
+      "y": 12,
+      "b": 6,
+      "h": 4
+     },
+     {
+      "id": "speise",
+      "name": "Speisekammer",
+      "boden": "stein",
+      "x": 14,
+      "y": 16,
+      "b": 6,
+      "h": 6
+     },
+     {
+      "id": "gewoelbe",
+      "name": "Gewölbe",
+      "boden": "teppich",
+      "x": 0,
+      "y": 10,
+      "b": 14,
+      "h": 12
+     }
+    ],
+    "tueren": [
+     {
+      "von": "torhaus",
+      "nach": "hof",
+      "art": "tuer"
+     },
+     {
+      "von": "hof",
+      "nach": "ebene",
+      "art": "tuer"
+     },
+     {
+      "von": "hof",
+      "nach": "gewoelbe",
+      "art": "treppe",
+      "stufen": 9
+     },
+     {
+      "von": "ebene",
+      "nach": "absatz",
+      "art": "treppe",
+      "stufen": 6
+     },
+     {
+      "von": "absatz",
+      "nach": "fuss",
+      "art": "treppe",
+      "stufen": 6
+     },
+     {
+      "von": "fuss",
+      "nach": "speise",
+      "art": "gitter"
+     },
+     {
+      "von": "fuss",
+      "nach": "gewoelbe",
+      "art": "tuer"
+     },
+     {
+      "von": "gewoelbe",
+      "nach": "speise",
+      "art": "tuer"
+     }
+    ],
+    "unterwegs": [
+     {
+      "klang": "scheppern",
+      "text": "Er grüßt Kunibert",
+      "bei": 3
+     }
+    ],
+    "notizen": [
+     "Kurz nach zwei geht im Torhaus eine Tür. Das Mikrofon steht bei Kunibert.",
+     "Im Hof liegt Kies, im Gewölbe der große Läufer.",
+     "Die Eisentür zur Speisekammer klingt nach Eisen."
+    ],
+    "frage": "Und was hört man nach dem letzten Schritt?",
+    "antworten": [
+     {
+      "text": "Eine Tür nach draußen",
+      "warum": "In der Speisekammer gibt es keine Tür nach draußen. Fatma hätte sie längst entdeckt und jemanden hindurchgeschickt."
+     },
+     {
+      "text": "Die Tiefkühltruhe",
+      "warum": "Die brummt. Und Fatma hat zweimal nachgesehen."
+     },
+     {
+      "richtig": true,
+      "text": "Wind, wo keiner sein kann",
+      "warum": "Rojda nimmt den Kopfhörer ab. „Danach kommen vier Stunden Wind“, sagt sie. „In einem Raum ohne Fenster. Ich hab gedacht, das Band ist kaputt.“"
+     }
+    ],
+    "id": "r_schritte18"
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_ritter18",
+   "art": "handgriff",
+   "titel": "Ein Helm aus einem anderen Jahrhundert",
+   "text": [],
+   "hilfen": [],
+   "geloest": [],
+   "gibt": [
+    "f_helm18"
+   ],
+   "szene": {
+    "titel": "Ein Helm aus einem anderen Jahrhundert",
+    "auftrag": "Innen liegt Staub. Nimm zuerst den Pinsel.",
+    "handgriff": "nahaufnahme",
+    "grund": "leinen",
+    "rahmen": "kiste",
+    "menge": 3,
+    "streu": [],
+    "funde": [
+     {
+      "was": "seil",
+      "x": 26,
+      "y": 30,
+      "gross": 1.3,
+      "sicht": "lupe",
+      "id": "riemen18",
+      "name": "Der Kinnriemen",
+      "text": "Er ist dreimal geknotet, damit er kurz genug wird. Ein Bergmann hat kein Kinn, für das man drei Knoten braucht."
+     },
+     {
+      "was": "zeitung",
+      "x": 64,
+      "y": 34,
+      "gross": 1.5,
+      "sicht": "lupe",
+      "id": "zeitung18a",
+      "name": "Zerknülltes Papier",
+      "text": "Jemand hat den Helm innen ausgestopft, damit er einem kleinen Kopf nicht über die Augen rutscht. Das Papier ist vom Barbaratag."
+     },
+     {
+      "was": "kohle",
+      "x": 40,
+      "y": 70,
+      "gross": 0.9,
+      "sicht": "pinsel",
+      "id": "russ18",
+      "name": "Ein Abdruck aus Kohlenstaub",
+      "text": "Ein Daumen, ganz vorn am Rand. Deiner ist doppelt so groß."
+     },
+     {
+      "was": "zettel",
+      "x": 76,
+      "y": 72,
+      "gross": 1.0,
+      "sicht": "lampe",
+      "id": "name18",
+      "name": "Ein Zettel, innen am Leder",
+      "text": "Dicker Bleistift: „Nicht putzen.“ Der Burgwart putzt sonst alles, sogar die Regentonne."
+     }
+    ],
+    "ende": "Das ist ein echter Grubenhelm. Jemand hat ihn für ein Kind passend gemacht, in großer Eile. Und der Burgwart hat ihn dem kleinsten Ritter aufgesetzt, den er hatte."
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_tuer18",
+   "art": "handgriff",
+   "titel": "Gehört zu nichts",
+   "text": [],
+   "hilfen": [],
+   "geloest": [],
+   "szene": {
+    "titel": "Gehört zu nichts",
+    "auftrag": "Der Schlüssel dazu fehlt. Mach es selbst.",
+    "handgriff": "dietrich",
+    "stifte": 5,
+    "schwer": "mittel",
+    "schloss": "eisen",
+    "ende": "Es klickt fünfmal. Dann schwingt die Tür von allein auf, und die Burg holt Luft.",
+    "id": "r_tuer18"
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_lampen18",
+   "art": "handgriff",
+   "titel": "Licht im Wetterstollen",
+   "text": [],
+   "hilfen": [
+    "Fang dort an, wo der Kreis am Fels ist. Daneben hängt nichts.",
+    "Unten steht ein Fels mit zwei Strichen und rechts daneben noch einer. Also bleiben nur links und oben."
+   ],
+   "geloest": [],
+   "szene": {
+    "titel": "Licht im Wetterstollen",
+    "auftrag": "Mach es hell bis in den letzten Winkel.",
+    "handgriff": "lampen",
+    "feld": [
+     ".Z....",
+     "...0.1",
+     "#.....",
+     "......",
+     "..2.1#",
+     "1.....",
+     "A.21.."
+    ],
+    "ende": "Der Stollen liegt vor dir wie eine Straße am Abend. Am anderen Ende ist eine Tür aus Bohlen, und dahinter schimmert es golden."
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_truhe18",
+   "art": "schloss",
+   "titel": "Eingefahren, ausgefahren",
+   "text": [
+    "Auf dem Deckel steht mit Kreide: „Barbaratag.“ Zwei Zahlen, mehr nicht. Das sollte einfach sein."
+   ],
+   "hilfen": [
+    "Wie viele Männer gingen an diesem Tag hinunter? Das weiß in Silberhau jeder.",
+    "Sieben und sieben geht nicht auf. Wie viele Haken hat das Brett?",
+    "Hinunter fuhren sieben. Heraus kamen acht."
+   ],
+   "geloest": [
+    "Der Deckel springt auf. Obenauf liegt ein Schichtbuch, sauber geführt. Letzter Eintrag: „Eingefahren sieben. Ausgefahren acht. Nicht gefragt. W. Harnisch, Steiger.“",
+    "Zwischen den Seiten steckt eine Rechnung vom Schuhhaus am Markt. „Ein Paar Kinderstiefel, rot, Größe zweiunddreißig.“ Darunter dieselbe Schrift: „Das Kind sagt, der linke ist weg. Nicht gefragt.“"
+   ],
+   "gibt": [
+    "f_buch18"
+   ],
+   "loesung": "78"
+  },
+  {
+   "id": "r_klopfen18",
+   "art": "handgriff",
+   "titel": "Jemand klopft",
+   "text": [],
+   "hilfen": [
+    "Zähl zuerst, in welcher Reihe der Buchstabe steht, dann, an welcher Stelle."
+   ],
+   "geloest": [],
+   "szene": {
+    "titel": "Jemand klopft",
+    "auftrag": "Finde heraus, was von drüben kommt, und antworte.",
+    "handgriff": "klopfen",
+    "schritte": [
+     {
+      "hoer": "WER",
+      "text": "Da will jemand wissen, wer hier ist."
+     },
+     {
+      "worte": [
+       {
+        "wort": "GEIST",
+        "text": "Drüben klopft es einmal. Halt. Den Witz kennt man dort schon."
+       },
+       {
+        "wort": "ICH",
+        "text": "Drüben denkt jemand nach. „Ich“ kann ja jeder sein.",
+        "gut": true
+       },
+       {
+        "wort": "MOSER",
+        "text": "Drüben geht das Licht aus. Dann wieder an, ganz klein. Versuch es lieber mit der Wahrheit."
+       }
+      ]
+     },
+     {
+      "hoer": "HM",
+      "text": "Das kann nur einer sein."
+     },
+     {
+      "worte": [
+       {
+        "wort": "KOMM",
+        "text": "Drüben kratzt sich jemand am Bart. Man hört es durch zwei Meter Fels.",
+        "gut": true
+       },
+       {
+        "wort": "DIEB",
+        "text": "Ein Schlag, sehr laut. Halt. Das war nicht nett."
+       }
+      ]
+     },
+     {
+      "hoer": "NEIN",
+      "text": "Das ist deutlich."
+     },
+     {
+      "worte": [
+       {
+        "wort": "WARUM",
+        "text": "Lange kommt nichts. Dann klopft es wieder, langsamer als vorher.",
+        "gut": true
+       }
+      ]
+     },
+     {
+      "hoer": "WORT",
+      "text": "Der Burgwart hat jemandem sein Wort gegeben."
+     }
+    ],
+    "ende": "Er hat jemandem sein Wort gegeben, und er hält es. Er hält es offenbar seit dreißig Jahren."
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_dose18",
+   "art": "handgriff",
+   "titel": "Acht Schnipsel Zeitung",
+   "text": [],
+   "hilfen": [],
+   "geloest": [],
+   "gibt": [
+    "f_unten18",
+    "f_streifen18"
+   ],
+   "szene": {
+    "titel": "Acht Schnipsel Zeitung",
+    "auftrag": "Leg die Schnipsel zusammen.",
+    "handgriff": "brief",
+    "teile": 8,
+    "rand": "gerissen",
+    "schrift": "druck",
+    "format": "quer",
+    "papier": "e9dfc4",
+    "text": "hätt ich das nie geschafft.\nDa war noch wer. Kleiner als ich.\nDen Namen sag ich nicht.\nIch hab mein Wort gegeben.",
+    "stellen": [
+     {
+      "id": "kleiner18",
+      "name": "Noch jemand",
+      "text": "Neben einem Burgwart ist fast jeder klein. Aber er sagt es so, als wäre es das Wichtigste daran.",
+      "worte": "Kleiner als ich."
+     }
+    ],
+    "ende": "Der obere Rand ist nicht gerissen. Er ist geschnitten, gerade und glatt. Auf der Rückseite sind Wintermäntel, von innen.\nGanz unten in der Dose klebt noch etwas: ein schmaler Streifen mit Zähnen an einer Seite. Die Schrift darauf kennst du. Sie ist sehr gerade."
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_reihe18",
+   "art": "reihe",
+   "titel": "Wer ging hinter wem?",
+   "text": [
+    "„Ganz vorn ich“, sagt Stiefel. „Der Steiger geht als Letzter, immer. Der Kurze hat mich am Kittel gehalten. Bruno zwei lief hinter Bruno, aber der Lange war dazwischen, sonst zanken die. Und der Meister hat dem Wenzel auf die Füße getreten. Rückwärts.“"
+   ],
+   "hilfen": [
+    "Fang mit den beiden Enden an. Vorn steht Stiefel, hinten der Steiger.",
+    "Der Meister steht direkt vor Wenzel. Dann bleibt für die zwei Brunos und den Langen nur noch die Mitte."
+   ],
+   "geloest": [
+    "Stiefel macht die Augen zu und streckt die Hand aus. Er greift ins Leere, dorthin, wo der Achte sein müsste. Dann stutzt er. „Komisch“, sagt er. „Ich muss mich bücken.“",
+    "Er nimmt das Gummibärchen aus dem tiefsten Schacht und stellt es ganz nach vorn. „So groß“, sagt er leise. „Mir bis zum Gürtel. Warm war die Hand. Und kein bisschen Geist.“"
+   ],
+   "gibt": [
+    "f_reihe18"
+   ],
+   "teile": [
+    "Stiefel",
+    "Kurzer",
+    "Bruno",
+    "Der Lange",
+    "Bruno zwei",
+    "Meister",
+    "Wenzel, der Steiger"
+   ]
+  },
+  {
+   "id": "r_folgen18",
+   "titel": "Jemand auf Strümpfen",
+   "text": [
+    "Sie geht schnell, wie bei einem Termin. Nur ihre Schuhe trägt sie in der Hand. Sieh, wohin sie will."
+   ],
+   "hilfen": [
+    "An den Treppen sieht sie sich um. Bleib vorher stehen."
+   ],
+   "geloest": [],
+   "gang": {
+    "art": "folgen",
+    "wer": "thekla",
+    "start": "an_der_dritten_zinne",
+    "schwer": "mittel",
+    "ich": "an_der_toilette",
+    "weg": [
+     {
+      "ort": "an_der_vitrine",
+      "pause": 4,
+      "umdrehen": true
+     },
+     {
+      "ort": "treppe_oben",
+      "pause": 1,
+      "umdrehen": true
+     },
+     {
+      "ort": "am_kleinen_ritter",
+      "pause": 4
+     },
+     {
+      "ort": "treppe_mitte",
+      "pause": 1,
+      "umdrehen": true
+     },
+     {
+      "ort": "unter_dem_sicherungskasten",
+      "pause": 4
+     }
+    ]
+   },
+   "art": "schleichen",
+   "entdeckt": [
+    {
+     "wer": "thekla",
+     "text": "Ich überprüfe die Notausgänge. Gehen Sie schlafen. Das ist eine Empfehlung der Gemeinde."
+    },
+    "Sie wartet, bis du weg bist. Zehn Minuten später geht die Tür am Wehrgang wieder auf."
+   ],
+   "verloren": [
+    "Der Gang ist leer. Nur eine Pfingstrose nickt noch. Du gehst zurück hinter den Pfeiler. Es dauert nicht lange, da kommt sie wieder. Sie hat Übung im Wiederkommen, nur nicht im Hingehen."
+   ]
+  },
+  {
+   "id": "r_thekla18",
+   "art": "handgriff",
+   "titel": "Außerhalb der Tagesordnung",
+   "text": [],
+   "hilfen": [],
+   "geloest": [],
+   "szene": {
+    "titel": "Außerhalb der Tagesordnung",
+    "auftrag": "Lass ihr Zeit. Sie hat genau eine Stunde eingeplant.",
+    "handgriff": "befragen",
+    "person": "thekla",
+    "schritte": [
+     {
+      "art": "ton",
+      "miene": "ruhig",
+      "text": "Es ist neun Uhr vier. Sie haben sechsundfünfzig Minuten.",
+      "antworten": [
+       {
+        "gut": 2,
+        "miene": "erschrocken",
+        "text": "In der Dose lag ein Zettel. Ich frage nicht, wer.",
+        "antwort": "Das hat mein Großvater immer gesagt. Genau so."
+       },
+       {
+        "gut": 1,
+        "miene": "misstrauisch",
+        "text": "Sie waren heute Nacht vor der Kellertür.",
+        "antwort": "Notausgänge. Jemand muss sie ja prüfen."
+       },
+       {
+        "gut": 0,
+        "miene": "aergerlich",
+        "text": "Sie haben einen Zettel gestohlen.",
+        "antwort": "Eingesteckt. Das ist etwas anderes. Darüber habe ich promoviert."
+       }
+      ]
+     },
+     {
+      "art": "gesicht",
+      "saetze": [
+       {
+        "miene": "ruhig",
+        "text": "Mein Großvater war dreißig Jahre lang Steiger."
+       },
+       {
+        "miene": "ruhig",
+        "text": "Ich mag es, wenn abends alles gezählt ist."
+       },
+       {
+        "miene": "ruhig",
+        "verrat": "erschrocken",
+        "text": "In diesem Stollen bin ich nie gewesen."
+       },
+       {
+        "miene": "ruhig",
+        "text": "Im Rathauskeller liegt seit sechs Jahren ein Schirm von mir."
+       }
+      ],
+      "antwort": "Einmal. Ein einziges Mal war ich in dem Stollen. Und danach nie wieder in irgendeinem Keller. Den Schirm habe ich aufgegeben."
+     },
+     {
+      "art": "schweigen",
+      "miene": "traurig",
+      "sekunden": 9,
+      "text": "Er hat mir sein Ehrenwort gegeben. Und dann stand es in der Zeitung. Ganz …",
+      "zeilen": [
+       "Ein Papierboot kommt unter dem Gitter hervor und fährt an euren Füßen vorbei.",
+       "Sie zählt die Gitterstäbe. Man sieht es an ihren Lippen. Es sind sieben.",
+       "Drüben hebt der Fuchs den Kopf und legt ihn wieder hin."
+      ],
+      "antwort": "Du sagst schnell, dass du es schon weißt. Sie nickt. Aber sagen muss sie es wohl trotzdem. Sie fängt noch einmal an.",
+      "satz": "… allein."
+     }
+    ],
+    "satz": "Ich war neun. Ich hab gedacht, er hat mich vergessen."
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_hell18",
+   "art": "handgriff",
+   "titel": "Kein einziger Schatten",
+   "text": [],
+   "hilfen": [
+    "Neben dem Fels mit den drei Strichen gibt es kaum eine Wahl.",
+    "Eine Lampe leuchtet die ganze Reihe entlang, bis zum nächsten Fels. Wo es hell ist, hängt keine zweite."
+   ],
+   "geloest": [],
+   "szene": {
+    "titel": "Kein einziger Schatten",
+    "auftrag": "Mach den ganzen Weg hell.",
+    "handgriff": "lampen",
+    "feld": [
+     "Z1..#...",
+     "........",
+     "..#2.1..",
+     ".......1",
+     "..1.....",
+     "......3.",
+     ".#.....#",
+     ".2..##..",
+     "..#..3..",
+     "A.1....."
+    ],
+    "ende": "Man könnte hier drin Zeitung lesen. Merle ruft von draußen, das sei der hellste Stollen im ganzen Harz. Diesmal ohne Fußnote."
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_funke18",
+   "art": "handgriff",
+   "titel": "Dreimal heißt: Ich bin da",
+   "text": [],
+   "hilfen": [
+    "Im Schichtbuch steckt eine Rechnung vom Schuhhaus. Darauf steht, welcher Stiefel verloren ging."
+   ],
+   "geloest": [],
+   "szene": {
+    "titel": "Dreimal heißt: Ich bin da",
+    "auftrag": "„Du zählst“, flüstert sie. „Ich klopfe. Ich verzähle mich sonst vor Aufregung.“",
+    "handgriff": "klopfen",
+    "schritte": [
+     {
+      "hoer": "WER",
+      "text": "Dieselbe Frage wie gestern. Nur bist diesmal nicht du gemeint."
+     },
+     {
+      "worte": [
+       {
+        "wort": "HARNISCH",
+        "text": "„So heißt bei uns das halbe Tal“, flüstert Thekla. „Er denkt noch, ich bin Opa.“"
+       },
+       {
+        "wort": "FUNKE",
+        "text": "Drüben wird es still. So still, dass man hört, wie jemand sehr vorsichtig eine Gurke hinlegt.",
+        "gut": true
+       },
+       {
+        "wort": "RATHAUS",
+        "text": "Thekla hält deine Hand fest. „Bloß nicht. Dann macht er sofort das Licht aus.“"
+       }
+      ]
+     },
+     {
+      "hoer": "STIEFEL",
+      "text": "Er will es genau wissen. Es gab zwei davon, und nur einer kam durch den Berg."
+     },
+     {
+      "worte": [
+       {
+        "wort": "RECHTS",
+        "text": "Thekla sieht an sich herunter. „Nein. Der rechte war noch dran. Der war so laut.“"
+       },
+       {
+        "wort": "LINKS",
+        "text": "Drüben fällt etwas um. Es klingt nach einem Gurkenglas.",
+        "gut": true
+       }
+      ]
+     },
+     {
+      "hoer": "DU",
+      "text": "Zwei Buchstaben. Er hat sich selten so kurz gefasst, und noch nie so lange dafür gebraucht."
+     }
+    ],
+    "ende": "Thekla legt die Hand flach an den Stein und klopft dreimal. Es dauert keinen Atemzug. Dann klopft es dreimal zurück."
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_rede18",
+   "art": "reihe",
+   "titel": "Die Rede des Burgwarts",
+   "text": [
+    "Er schreibt immer weiter, wo der letzte Zettel voll war."
+   ],
+   "hilfen": [
+    "Nur ein Zettel fängt mit einem großen Buchstaben an.",
+    "Nach „ganz allein“ kommt, was dreißig Jahre lang gefehlt hat."
+   ],
+   "geloest": [
+    "Er liest alle sieben noch einmal. Seine Lippen bewegen sich. „Das stimmt so“, sagt er dann."
+   ],
+   "gibt": [
+    "m_rede18"
+   ],
+   "teile": [
+    "Ich bin der Burgwart. Ich soll hier",
+    "was sagen. Also: Das stimmt so nicht,",
+    "was in der Zeitung steht. Ganz allein",
+    "hätt ich das nie geschafft. Da war noch",
+    "ein Kind. Das war neun und hatte",
+    "nur einen Stiefel und Kellerverbot. Es sitzt",
+    "da drüben. Steh mal auf, Funke."
+   ]
+  }
+ ],
+ "schluesse": [
+  {
+   "aus": [
+    "f_zeitung18",
+    "f_unten18"
+   ],
+   "zeilen": [
+    "„Ganz allein hätt ich das nie geschafft.“ Drei Wörter mehr, und aus einem Helden werden zwei."
+   ],
+   "gibt": [
+    "f_ganz18"
+   ]
+  },
+  {
+   "aus": [
+    "f_helm18",
+    "f_buch18"
+   ],
+   "zeilen": [
+    "Ein Helm, für einen kleinen Kopf ausgestopft. Rote Stiefel, Größe zweiunddreißig. Der Achte war kein Bergmönch. Der Achte war ein Kind."
+   ],
+   "gibt": [
+    "f_kind18"
+   ]
+  },
+  {
+   "aus": [
+    "f_kind18",
+    "f_lampe18"
+   ],
+   "zeilen": [
+    "Der Steiger hieß Harnisch und kaufte Kinderstiefel. Die Lampe mit dem F kam in einem Handtuch, und gebracht hat sie eine Frau, die auch Harnisch heißt. Sie wollte nicht, dass man das F wegputzt."
+   ],
+   "gibt": [
+    "f_funke18"
+   ]
+  },
+  {
+   "aus": [
+    "f_zettel18",
+    "f_nagel18"
+   ],
+   "zeilen": [
+    "„Das stimmt so nicht. Ich muss erst wen fragen.“ Er ist nicht weggelaufen. Er ist losgegangen, um zu fragen."
+   ],
+   "gibt": [
+    "f_satz18"
+   ]
+  }
+ ],
+ "ziele": [
+  {
+   "id": "z_merle18",
+   "text": "Merle wartet vor dem Torhaus. Sie hält einen Blumenstrauß verkehrt herum.",
+   "hilfen": [
+    "Das Torhaus ist links vom Burgtor."
+   ],
+   "fertig": [
+    "f_weg18"
+   ]
+  },
+  {
+   "id": "z_torhaus18",
+   "text": "Sieh dich in seiner Wohnung um: am Schlüsselbrett und am Bett.",
+   "hilfen": [
+    "Beides ist im Torhaus."
+   ],
+   "wenn": [
+    "f_weg18"
+   ],
+   "fertig": [
+    "f_nagel18",
+    "raetsel:r_torhaus18"
+   ]
+  },
+  {
+   "id": "z_alle18",
+   "text": "Was stimmt so nicht? Frag alle, die in der Burg geschlafen haben, und lies die alten Zeitungen.",
+   "hilfen": [
+    "Kamil steht oben an der Vitrine, Fatma im Gewölbe am Kessel, Rojda im Hof am Mischpult. Die Zeitungen hängen im Gewölbe."
+   ],
+   "wenn": [
+    "f_nagel18",
+    "raetsel:r_torhaus18"
+   ],
+   "fertig": [
+    "f_lampe18",
+    "f_brote18",
+    "f_schritte18",
+    "f_zeitung18"
+   ]
+  },
+  {
+   "id": "z_buerger18",
+   "text": "Die Bürgermeisterin steht am Rednerpult und plant.",
+   "hilfen": [
+    "Sie ist im Hof, beim Mikrofon."
+   ],
+   "wenn": [
+    "f_weg18"
+   ],
+   "fertig": [
+    "gruss:thekla"
+   ]
+  },
+  {
+   "id": "z_stiefel18",
+   "text": "Einer der sieben Männer sitzt im Hof und hat eine Tuba dabei.",
+   "hilfen": [
+    "Er sitzt vorn links, neben der Tuba. Die Tuba hat den besseren Stuhl."
+   ],
+   "wenn": [
+    "f_zeitung18"
+   ],
+   "fertig": [
+    "f_sieben18"
+   ]
+  },
+  {
+   "id": "z_tuer18",
+   "text": "Der Burgwart ging in die Speisekammer und kam nicht wieder heraus. Woher kommt der Wind?",
+   "hilfen": [
+    "Such hinten in der Speisekammer, beim Einmachregal."
+   ],
+   "wenn": [
+    "f_brote18",
+    "f_schritte18",
+    "f_lampe18"
+   ],
+   "fertig": [
+    "raetsel:r_tuer18"
+   ]
+  },
+  {
+   "id": "z_lampen18",
+   "text": "Der Stollen ist stockdunkel. Neben der Tür steht eine Kiste mit alten Grubenlampen.",
+   "hilfen": [
+    "Geh durch die kleine Tür in der Speisekammer."
+   ],
+   "wenn": [
+    "ereignis:abend18"
+   ],
+   "fertig": [
+    "raetsel:r_lampen18"
+   ]
+  },
+  {
+   "id": "z_stube18",
+   "text": "Hinter der Bohlentür schimmert etwas.",
+   "hilfen": [
+    "Die Tür ist ganz am Ende vom Stollen. Sieh dir das Lampenbrett an."
+   ],
+   "wenn": [
+    "raetsel:r_lampen18"
+   ],
+   "fertig": [
+    "f_acht18"
+   ]
+  },
+  {
+   "id": "z_truhe18",
+   "text": "In der Zechenstube steht eine Truhe mit zwei Rädchen. Was hat ein Steiger wohl eingeschlossen?",
+   "hilfen": [
+    "Sieben fuhren ein. Zähl noch einmal die Haken am Lampenbrett."
+   ],
+   "wenn": [
+    "f_acht18"
+   ],
+   "fertig": [
+    "f_buch18"
+   ]
+  },
+  {
+   "id": "z_klopfen18",
+   "text": "Jemand klopft auf der anderen Seite vom Spalt.",
+   "hilfen": [
+    "Geh an den Spalt, ganz links in der Zechenstube."
+   ],
+   "wenn": [
+    "ereignis:klopft18"
+   ],
+   "fertig": [
+    "raetsel:r_klopfen18"
+   ]
+  },
+  {
+   "id": "z_dose18",
+   "text": "Mach die Dose leer. Hinter dir steht ein Tisch.",
+   "hilfen": [
+    "Der Tisch steht mitten in der Zechenstube."
+   ],
+   "wenn": [
+    "f_dosezu18"
+   ],
+   "fertig": [
+    "raetsel:r_dose18"
+   ]
+  },
+  {
+   "id": "z_ritter18",
+   "text": "Rote Kinderstiefel. Im Turm steht eine Rüstung für ein Kind, und Merle sagt, der Helm passt nicht.",
+   "hilfen": [
+    "Der kleine Ritter steht neben Kunibert."
+   ],
+   "wenn": [
+    "f_buch18"
+   ],
+   "fertig": [
+    "f_helm18"
+   ]
+  },
+  {
+   "id": "z_kind18",
+   "text": "Sieben fuhren ein, acht kamen heraus. Leg im Notizbuch das Schichtbuch und den Helm nebeneinander.",
+   "hilfen": [
+    "Beides passt zu jemandem, der noch wächst."
+   ],
+   "wenn": [
+    "f_buch18",
+    "f_helm18"
+   ],
+   "fertig": [
+    "f_kind18"
+   ]
+  },
+  {
+   "id": "z_funke18",
+   "text": "Wer war das Kind? Der Steiger hat ihm Stiefel gekauft, und jemand hat seine Lampe aufgehoben.",
+   "hilfen": [
+    "Lies noch einmal, wer das Schichtbuch geführt hat. Und wer die kleine Lampe gebracht hat."
+   ],
+   "wenn": [
+    "f_kind18"
+   ],
+   "fertig": [
+    "f_funke18"
+   ]
+  },
+  {
+   "id": "z_brunnen18",
+   "text": "Zünde das Geleucht am Brunnen an. Vielleicht ist noch jemand unterwegs.",
+   "hilfen": [
+    "Der Brunnen steht mitten im Hof."
+   ],
+   "wenn": [
+    "m_bitte18"
+   ],
+   "fertig": [
+    "griff:brunnen18.anzuenden18"
+   ]
+  },
+  {
+   "id": "z_hinstellen18",
+   "text": "Stell die Dose dorthin, wo jeder vorbeikommt.",
+   "hilfen": [
+    "Oben steht eine Vitrine, in der seit gestern Platz ist."
+   ],
+   "wenn": [
+    "raetsel:r_dose18"
+   ],
+   "fertig": [
+    "m_dosesteht18"
+   ]
+  },
+  {
+   "id": "z_reihe18",
+   "text": "Stiefel sitzt im Gewölbe vor dem Modell der Grube. Er hat etwas mitgebracht.",
+   "hilfen": [
+    "Das Modell steht auf einem Tisch im Gewölbe."
+   ],
+   "wenn": [
+    "f_acht18"
+   ],
+   "fertig": [
+    "raetsel:r_reihe18"
+   ]
+  },
+  {
+   "id": "z_folgen18",
+   "text": "Jemand ist wach und trägt die Schuhe in der Hand. Geh leise hinterher.",
+   "hilfen": [
+    "Warte hinter dem Pfeiler, oben bei der Vitrine."
+   ],
+   "wenn": [
+    "ereignis:nacht18"
+   ],
+   "fertig": [
+    "raetsel:r_folgen18"
+   ]
+  },
+  {
+   "id": "z_indose18",
+   "text": "An der Vitrine ist sie lange stehen geblieben. Sieh in die Dose.",
+   "hilfen": [
+    "Die Dose steht oben, dort, wo die Lampe war."
+   ],
+   "wenn": [
+    "ereignis:keller18"
+   ],
+   "fertig": [
+    "f_zettel18"
+   ]
+  },
+  {
+   "id": "z_satz18",
+   "text": "Zwei Zettel, ein Satz. Leg sie im Notizbuch zusammen.",
+   "hilfen": [
+    "Der eine lag in der Dose, der andere hing am Nagel."
+   ],
+   "wenn": [
+    "f_zettel18",
+    "f_nagel18"
+   ],
+   "fertig": [
+    "f_satz18"
+   ]
+  },
+  {
+   "id": "z_schlafen18",
+   "text": "Es ist spät. Im Torhaus ist ein Bett frei, und du weißt, dass er nichts dagegen hat.",
+   "hilfen": [
+    "Leg dich im Torhaus schlafen."
+   ],
+   "wenn": [
+    "f_zettel18",
+    "f_funke18",
+    "f_satz18"
+   ],
+   "fertig": [
+    "ereignis:morgen18"
+   ]
+  },
+  {
+   "id": "z_thekla18",
+   "text": "Zwischen neun und zehn hat die Bürgermeisterin etwas frei. Sie sitzt im Zwinger am Bach.",
+   "hilfen": [
+    "Vom Hof führt links eine kleine Pforte in den Zwinger. Setz dich zu ihr ans Wasser."
+   ],
+   "wenn": [
+    "ereignis:morgen18"
+   ],
+   "fertig": [
+    "raetsel:r_thekla18"
+   ]
+  },
+  {
+   "id": "z_hell18",
+   "text": "Sie ist bis in die Speisekammer gekommen. Weiter geht es nur mit Licht.",
+   "hilfen": [
+    "Die Lampenkiste steht gleich hinter der kleinen Tür."
+   ],
+   "wenn": [
+    "ereignis:schuh18"
+   ],
+   "fertig": [
+    "raetsel:r_hell18"
+   ]
+  },
+  {
+   "id": "z_spalt_t18",
+   "text": "Thekla ist in der Zechenstube. Drüben im Fels ist noch Licht.",
+   "hilfen": [
+    "Klopf mit ihr zusammen am Spalt."
+   ],
+   "wenn": [
+    "ereignis:tuer_e18"
+   ],
+   "fertig": [
+    "raetsel:r_funke18"
+   ]
+  },
+  {
+   "id": "z_gitter18",
+   "text": "Er kommt am Wasser entlang heraus. Geh in den Zwinger, zum Gitter.",
+   "hilfen": [
+    "Durch die Pforte links im Hof, dann zum Gitter in der Mauer."
+   ],
+   "wenn": [
+    "ereignis:treffen18"
+   ],
+   "fertig": [
+    "ereignis:heraus18"
+   ]
+  },
+  {
+   "id": "z_rede18",
+   "text": "Seine Rede liegt in sieben Zetteln auf dem Pult, und sie liegt falsch.",
+   "hilfen": [
+    "Das Pult mit dem Mikrofon steht auf der Bühne im Hof."
+   ],
+   "wenn": [
+    "ereignis:noch_eine18"
+   ],
+   "fertig": [
+    "raetsel:r_rede18"
+   ]
+  },
+  {
+   "id": "z_schild18",
+   "text": "Kamil steht an der Tür zum Turm und hält ein Schild, auf dem eine Zeile fehlt.",
+   "hilfen": [
+    "Sprich mit Kamil."
+   ],
+   "wenn": [
+    "ereignis:fest18"
+   ],
+   "fertig": [
+    "ereignis:schild18"
+   ]
+  },
+  {
+   "id": "z_nagel18",
+   "text": "Du hast noch den Schlüssel, der zu nichts gehört.",
+   "hilfen": [
+    "Häng ihn im Torhaus an Nagel dreiundzwanzig."
+   ],
+   "wenn": [
+    "ereignis:schild18"
+   ],
+   "fertig": [
+    "griff:nagel_e18.haengen_e18"
+   ]
+  }
+ ],
+ "dinge": [
+  {
+   "id": "torsofa",
+   "zeilen": [
+    "Unter dem Sofa ist nichts. Das ist das Merkwürdige daran. Dort liegt sonst immer eine Wollsocke, links."
+   ]
+  },
+  {
+   "id": "torofen",
+   "zeilen": [
+    "Kalt. Obenauf steht der Kessel, blank geputzt. In der Tülle steckt eine Feder. Die Dohle war schon da und hat nachgesehen, ob es Tee gibt."
+   ]
+  },
+  {
+   "id": "holztruhe",
+   "zeilen": [
+    "Scheite, nach Länge sortiert. Auf dem kürzesten steht mit dickem Stift: „Du auch.“"
+   ]
+  },
+  {
+   "id": "ruestung",
+   "zeilen": [
+    "Kunibert ist frisch poliert. Der grüne Schal ist gewaschen und gebügelt. Wer weggehen will, putzt vorher nicht die Rüstung."
+   ]
+  },
+  {
+   "id": "waeschekorb",
+   "zeilen": [
+    "Lauter Hemden, alle gleich, alle blau. In einem steckt noch der Bügel. Es sieht aus, als hätte es die Schultern hochgezogen."
+   ]
+  },
+  {
+   "id": "tiefkuehltruhe",
+   "zeilen": [
+    "Erbsen, Erdbeereis, noch mehr Erbsen. Auf dem Deckel klebt ein Zettel in Fatmas Schrift: „Hier haben wir schon gesucht. Zweimal. Deckel ZU.“"
+   ]
+  },
+  {
+   "id": "toilette",
+   "zeilen": [
+    "Besetzt. Von einem Strauß Pfingstrosen, der auf morgen wartet. Er steht im Waschbecken und nimmt es sehr ernst."
+   ]
+  },
+  {
+   "id": "zwingertonne",
+   "zeilen": [
+    "Regenwasser und ein Papierboot. In das Boot hat jemand eine Ameise gesetzt. Sie sieht zufrieden aus. Sie hat ja auch Seeblick."
+   ]
+  },
+  {
+   "id": "hofstuhl_3",
+   "zeilen": [
+    "Auf der Lehne klebt ein Schild: „Reserviert für den Burgwart.“ Daneben klebt noch eins, kleiner: „Der setzt sich eh nicht.“"
+   ]
+  },
+  {
+   "id": "rosenstock",
+   "zeilen": [
+    "Am untersten Zweig hängt ein Büschel rotes Fuchsfell. Ottokar geht also mitten durch die Rosen. Er hält sich für gut gepolstert."
+   ]
+  },
+  {
+   "id": "kleine_tuer",
+   "fehlt": [
+    "Abgeschlossen. Es zieht durch das Schlüsselloch, ein und aus."
+   ],
+   "zu": [
+    "raetsel:r_tuer18"
+   ]
+  },
+  {
+   "id": "stubentuer",
+   "fehlt": [
+    "Zu dunkel. Du findest nicht einmal die Klinke."
+   ],
+   "zu": [
+    "raetsel:r_lampen18"
+   ]
+  },
+  {
+   "id": "alte_lore",
+   "zeilen": [
+    "Zwischen den Steinen liegt ein Zettel, eingesaugt und plattgedrückt: „Butter, Milch, Sicherungen, Sicherungen.“ Adnan wird sich freuen."
+   ]
+  },
+  {
+   "id": "mundloch",
+   "fehlt": [
+    "Das Gitter ist zu, sieben Stäbe, dick wie Handgelenke. Das Schloss ist von innen geölt."
+   ],
+   "zu": [
+    "ereignis:heraus18"
+   ]
+  }
+ ],
+ "ereignisse": [
+  {
+   "id": "abend18",
+   "zeilen": [
+    "Hinter der Tür ist es schwarz. Kalte Luft streicht dir über die Schuhe, als wollte sie sehen, wer da ist.",
+    {
+     "wer": "merle",
+     "text": "Ein Wetterstollen! Fun Fact: Der ist seit zweihundert Jahren zu. Steht in jedem Buch. Offenbar hat ihn keiner gelesen, der hier wohnt."
+    },
+    "Sie beugt sich vor. Dann beugt sie sich sehr schnell wieder zurück.",
+    {
+     "wer": "merle",
+     "text": "Ich halte die Tür auf. Das ist auch eine Aufgabe. Einer muss die Tür aufhalten, sonst ist es ja nur ein Loch."
+    },
+    "Irgendwo oben läutet die Glocke von Silberhau. Es ist Abend geworden. In dieser Burg merkt man das zuletzt."
+   ],
+   "wenn": [
+    "raetsel:r_tuer18",
+    "f_sieben18",
+    "gruss:thekla"
+   ],
+   "titel": "Hinter den Birnen",
+   "zeit": "abend",
+   "zu": "vor_der_kleinen_tuer",
+   "personen": {
+    "merle": "am_einmachregal",
+    "fatma": "am_punschkessel",
+    "kamil": "am_kuchentisch",
+    "adnan": "vor_der_buehne",
+    "rojda": [
+     14.5,
+     8.5
+    ],
+    "moser": "am_torsofa",
+    "thekla": "an_der_dritten_zinne",
+    "stiefel": [
+     18.5,
+     19.5
+    ]
+   }
+  },
+  {
+   "id": "klopft18",
+   "zeilen": [
+    "Du willst gerade die Hand nach der Lampe ausstrecken. Da klopft es.",
+    "Dreimal. Nicht an der Tür. Im Fels.",
+    "Hinten in der Zechenstube ist ein Spalt in der Wand, eine Handbreit und hoch wie ein Kind. Dahinter brennt Licht. Das Licht bewegt sich."
+   ],
+   "wenn": [
+    "f_acht18"
+   ],
+   "titel": "Drei Schläge",
+   "zu": "am_lampenbrett"
+  },
+  {
+   "id": "rede18",
+   "zeilen": [
+    {
+     "wer": "burgwart",
+     "text": "So. Jetzt tun mir die Finger weh. Glück auf, Geburtstag."
+    },
+    "Die Stimme kommt tief aus dem Berg und klingt sehr gemütlich. Man hört, dass sie sitzt.",
+    {
+     "wer": "ich",
+     "text": "Oben suchen dich acht Leute und ein Polizist."
+    },
+    {
+     "wer": "burgwart",
+     "text": "Hm. Sag ihnen, mir geht’s gut. Sag nicht, wo. Willst du ein Brot? Ich kann’s dir durchschieben, aber dann ist es flach."
+    }
+   ],
+   "wenn": [
+    "raetsel:r_klopfen18"
+   ],
+   "titel": "Eine Stimme im Stein",
+   "zu": "am_spalt"
+  },
+  {
+   "id": "nacht18",
+   "zeilen": [
+    "Um Mitternacht ist die Burg still. Moser schnarcht in ganzen Sätzen. Du sitzt oben hinter dem Pfeiler, bei den Pfingstrosen, und siehst auf eine Kaffeedose.",
+    "Auf dem Wehrgang geht eine Tür. Jemand kommt auf Zehenspitzen, mit Schuhen in der Hand. An der Tür bleibt der Schatten stehen und wartet, bis die Wolke vor dem Mond vorbei ist."
+   ],
+   "wenn": [
+    "m_licht18",
+    "m_dosesteht18",
+    "raetsel:r_reihe18"
+   ],
+   "titel": "Alle schlafen. Fast.",
+   "zeit": "nacht",
+   "zu": "an_der_toilette",
+   "personen": {
+    "merle": "am_einmachregal",
+    "moser": "am_torsofa",
+    "thekla": "an_der_dritten_zinne",
+    "stiefel": "am_kamin",
+    "fatma": "am_feldbett",
+    "kamil": "an_der_bank",
+    "adnan": "vor_der_buehne",
+    "rojda": [
+     14.5,
+     8.5
+    ]
+   }
+  },
+  {
+   "id": "keller18",
+   "zeilen": [
+    "Sie steht vor der eisernen Tür zur Speisekammer. Die Hand liegt schon auf der Klinke. Dahinter sind acht Stufen, das weiß in dieser Burg jeder.",
+    "Sie zählt. Ganz leise, wie ein Kind, das nicht einschlafen kann. „Eins. Zwei. Drei.“ Bei sieben hört sie auf.",
+    "Dann zieht sie die Schuhe an und wird wieder Bürgermeisterin. Man kann dabei zusehen. Es fängt am Kinn an. Sie geht an dir vorbei die Treppe hinauf und sieht dich nicht."
+   ],
+   "wenn": [
+    "raetsel:r_folgen18"
+   ],
+   "gibt": [
+    "f_keller18"
+   ],
+   "titel": "Sieben Stufen",
+   "personen": {
+    "thekla": null
+   }
+  },
+  {
+   "id": "morgen18",
+   "zeilen": [
+    "Die Dohle weckt dich. Sie steht auf dem Kessel und erwartet offenbar Tee. Draußen klappern Stühle, jemand spielt eine Tonleiter auf der Tuba, und es riecht nach Heu.",
+    "Es ist neun Uhr. In drei Stunden ist das Radio da, und auf dem Hof sitzen dann zweihundert Leute vor einem leeren Stuhl.",
+    {
+     "wer": "merle",
+     "text": "Sie ist im Zwinger! Seit sechs! Sie sagt, sie prüft den Rasen. Fun Fact: Da ist kein Rasen."
+    }
+   ],
+   "wenn": [
+    "griff:bett_n18.schlafen18"
+   ],
+   "titel": "Samstag",
+   "zeit": "tag",
+   "zu": "vor_torhaus",
+   "personen": {
+    "merle": "vor_torhaus",
+    "moser": "am_brunnen",
+    "thekla": "auf_der_zwingerbank",
+    "fatma": "am_kuchentisch",
+    "kamil": "am_kamin",
+    "adnan": "an_der_kabeltrommel",
+    "rojda": [
+     14.5,
+     8.5
+    ],
+    "stiefel": "an_der_tuba"
+   }
+  },
+  {
+   "id": "erzaehlt18",
+   "zeilen": [
+    "Du legst die untere Hälfte der Zeitung ins Gras, dorthin, wo die Wintermäntel aufhören. Sie beugt sich darüber und liest. Dann liest sie es laut.",
+    {
+     "wer": "thekla",
+     "text": "„Da war noch wer. Kleiner als ich.“"
+    },
+    "Der Bach macht eine Weile die ganze Arbeit.",
+    {
+     "wer": "thekla",
+     "text": "Alle haben oben am Schacht gestanden und geschrien. Opa war da unten. Und ich wusste, wo es zieht. Das hat mir ja keiner geglaubt. Also bin ich los."
+    },
+    {
+     "wer": "thekla",
+     "text": "Und der da kommt hinter mir her und ruft: „Da kommst du nicht durch!“ Da war ich schon durch."
+    },
+    {
+     "wer": "ich",
+     "text": "Er hatte deinen Stiefel."
+    },
+    "Ihr habt beide gemerkt, dass du „dein“ gesagt hast. Niemand schreibt es auf.",
+    {
+     "wer": "thekla",
+     "text": "Er hat mir durch den Fels alles erzählt. „Links ist Wasser, rechts ist Wand. Wenn du nicht mehr weiterweißt, klopf dreimal. Dann klopf ich zurück.“ Ich hab ungefähr hundertmal geklopft. Er hat jedes Mal geantwortet."
+    },
+    {
+     "wer": "thekla",
+     "text": "Allein hätte ich das nie geschafft."
+    },
+    "Sie hört selbst, was sie gerade gesagt hat.",
+    {
+     "wer": "ich",
+     "text": "Und warum sollte er es keinem sagen?"
+    },
+    "Die Bürgermeisterin von Silberhau wird rot bis über die Ohren.",
+    {
+     "wer": "thekla",
+     "text": "Ich hatte Kellerverbot."
+    }
+   ],
+   "wenn": [
+    "raetsel:r_thekla18"
+   ],
+   "gibt": [
+    "f_thekla18"
+   ],
+   "titel": "Zwei Hälften im Gras"
+  },
+  {
+   "id": "schuh18",
+   "zeilen": [
+    {
+     "wer": "thekla",
+     "text": "Und wo ist er jetzt?"
+    },
+    {
+     "wer": "ich",
+     "text": "Hinter dem Spalt. Auf deiner Seite. Er sagt, er wollte mal sehen, wie das von dort aussieht."
+    },
+    {
+     "wer": "thekla",
+     "text": "Im Dunkeln? Seit gestern Nacht? Der sitzt da und wartet auf mich?"
+    },
+    "Sie steht auf. Sie ist schon an der Pforte, als sie merkt, dass sie nur einen Schuh anhat. Sie sieht auf ihren Fuß. Dann lacht sie, und es klingt nicht nach Rathaus.",
+    {
+     "wer": "thekla",
+     "text": "Das ist mir schon einmal passiert."
+    }
+   ],
+   "wenn": [
+    "ereignis:erzaehlt18"
+   ],
+   "titel": "Ein Schuh",
+   "zu": "am_bach",
+   "personen": {
+    "thekla": "am_kerzenstaender",
+    "merle": "am_kellerhals"
+   }
+  },
+  {
+   "id": "tuer_e18",
+   "zeilen": [
+    "Thekla steht vor der kleinen Tür und liest, was mit Kreide daraufsteht. „Bitte bücken.“ Und darunter: „Muss ich nicht.“",
+    {
+     "wer": "thekla",
+     "text": "Das ist meine Schrift. Die ist ja noch da."
+    },
+    "Sie sucht in der Tasche nach dem Ersatzstift. Dann nimmt sie doch die Kreide und schreibt darunter: „Muss ich jetzt doch.“",
+    "Vor ihr liegt der Stollen, hell bis zum Ende. Sie holt Luft wie vor einem Sprung vom Beckenrand."
+   ],
+   "wenn": [
+    "raetsel:r_hell18"
+   ],
+   "titel": "Bitte bücken",
+   "zu": "hinter_der_kleinen_tuer",
+   "wahl": {
+    "frage": "Wie geht sie hinein?",
+    "optionen": [
+     {
+      "id": "allein18",
+      "text": "„Geh du vor. Ich halte die Tür.“",
+      "zeilen": [
+       "Sie geht. Du siehst ihren Schatten nicht, denn es gibt keinen. Du hörst sie zählen, laut, an jeder Lampe eine Zahl.",
+       "Bei sieben wird es still. Merle greift nach deinem Ärmel. Dann kommt es von ganz hinten, mit Echo: „Acht!“"
+      ],
+      "gibt": [
+       "g_zb_thekla_allein"
+      ]
+     },
+     {
+      "id": "wartet18",
+      "text": "„Ich gehe vor und warte an der Stube auf dich.“",
+      "zeilen": [
+       "Du gehst vor und stellst dich ans Ende, unter die letzte Lampe. Lange kommt niemand. Dann kommen Schritte, erst zwei, dann keiner, dann viele auf einmal.",
+       "Eine Hand greift nach deiner. Sie ist kalt und sehr entschlossen. „Nicht umdrehen“, sagt die Bürgermeisterin. „Ich habe die Augen zu.“"
+      ],
+      "gibt": [
+       "g_zb_thekla_wartet"
+      ]
+     }
+    ]
+   },
+   "personen": {
+    "thekla": "am_stubentisch",
+    "merle": "am_einmachregal"
+   }
+  },
+  {
+   "id": "treffen18",
+   "zeilen": [
+    {
+     "wer": "burgwart",
+     "text": "Funke?"
+    },
+    {
+     "wer": "thekla",
+     "text": "Ja."
+    },
+    {
+     "wer": "burgwart",
+     "text": "Du klingst groß."
+    },
+    {
+     "wer": "thekla",
+     "text": "Ich bin vierzig."
+    },
+    {
+     "wer": "burgwart",
+     "text": "Hm. Das geht schnell."
+    },
+    "Dann reden beide auf einmal, und dann keiner. Der Fels ist geduldig. Er hat das schon einmal gehört.",
+    {
+     "wer": "thekla",
+     "text": "Du darfst es sagen. Allen. Das Ehrenwort gilt nicht mehr."
+    },
+    {
+     "wer": "burgwart",
+     "text": "Sicher? Du hast gesagt, es ist was ganz Schlimmes, wenn’s rauskommt."
+    },
+    {
+     "wer": "thekla",
+     "text": "Ich war neun! Ich hatte Kellerverbot!"
+    },
+    "Lange hört man nur das Wasser.",
+    {
+     "wer": "burgwart",
+     "text": "Kellerverbot."
+    },
+    {
+     "wer": "thekla",
+     "text": "Opa hat es nie aufgehoben."
+    },
+    {
+     "wer": "burgwart",
+     "text": "Dreißig Jahre. Ich dachte, dich holt wer ab. Vom Amt."
+    },
+    "Es scharrt. Ein Besenstiel schiebt etwas durch den Spalt, um den Knick herum, sehr vorsichtig. Es ist rot, es ist klein, und es glänzt. Ein linker Kinderstiefel.",
+    {
+     "wer": "burgwart",
+     "text": "Den hab ich noch. Hab ihn jedes Jahr geputzt. Man weiß ja nie, ob wer kommt."
+    },
+    "Thekla hält ihn mit beiden Händen fest, genau wie die Lampe im Handtuch.",
+    {
+     "wer": "thekla",
+     "text": "Komm raus da."
+    },
+    {
+     "wer": "burgwart",
+     "text": "Geht nicht. Ich pass nicht durch."
+    },
+    "Sie versucht es von ihrer Seite. Erst der Kopf, dann die Schulter. Bei der Schulter ist Schluss.",
+    {
+     "wer": "thekla",
+     "text": "Ich auch nicht mehr."
+    },
+    "Da fängt er an zu lachen, und sie auch. Im Berg klingt es, als wären es viel mehr als zwei. Ungefähr acht.",
+    {
+     "wer": "burgwart",
+     "text": "Ich geh außen rum. Am Wasser lang. Den Weg kennst du ja."
+    }
+   ],
+   "wenn": [
+    "raetsel:r_funke18"
+   ],
+   "gibt": [
+    "f_ehrenwort18"
+   ],
+   "titel": "Drüben",
+   "zu": "am_spalt",
+   "personen": {
+    "thekla": "am_bach",
+    "burgwart": "hinter_dem_gitter",
+    "merle": "am_apfelbaum"
+   }
+  },
+  {
+   "id": "heraus18",
+   "zeilen": [
+    "Ein Schlüssel dreht sich, von innen. Das Gitter schwingt auf. Im Dunkeln steht ein großer Mann mit nassen Socken und traut der Sonne nicht.",
+    {
+     "wer": "burgwart",
+     "text": "Ich seh nichts. Ist das hell hier draußen."
+    },
+    "Thekla sagt kein Wort. Sie streckt die Hand ins Dunkle. Eine sehr große Hand nimmt sie. Und dann zieht sie.",
+    "Er stolpert ins Gras, zwinkert und sieht sie an. Dann sieht er auf ihre Füße.",
+    {
+     "wer": "burgwart",
+     "text": "Beide an. Gut."
+    },
+    "Der Fuchs kommt, riecht an den Socken und an der Bürgermeisterin und legt sich quer über beide Schuhpaare.",
+    {
+     "wer": "burgwart",
+     "text": "Hier, Geburtstag. Der Schlüssel gehört doch zu was. Häng ihn nachher zurück."
+    }
+   ],
+   "wenn": [
+    "griff:gitter18.warten_g18"
+   ],
+   "titel": "Schlüssel dreiundzwanzig",
+   "zu": "am_mundloch",
+   "personen": {
+    "burgwart": "am_bach",
+    "thekla": "auf_der_zwingerbank",
+    "merle": "am_apfelbaum"
+   }
+  },
+  {
+   "id": "noch_eine18",
+   "zeilen": [
+    "Die Glocke von Silberhau schlägt halb. Aus dem Hof hört man zweihundert Leute, die leise sein wollen.",
+    {
+     "wer": "burgwart",
+     "text": "Ich red nicht im Radio. Ich kann Türen. Ich kann Feuer. Reden kann ich nicht."
+    },
+    {
+     "wer": "ich",
+     "text": "Schreib es auf. Das kannst du."
+    },
+    "Er denkt nach. Dann holt er den roten Stummel aus der Tasche und sehr kleine Zettel. Er braucht sieben. Der Wind braucht einen."
+   ],
+   "wenn": [
+    "thema:burgwart_name_b18"
+   ],
+   "titel": "Noch eine halbe Stunde",
+   "personen": {
+    "burgwart": "vor_der_buehne",
+    "thekla": "hinter_den_stuehlen",
+    "merle": "im_raureif"
+   }
+  },
+  {
+   "id": "fest18",
+   "zeilen": [
+    "Alle zweihundert Stühle sind besetzt, bis auf den für den Burgwart. Auf dem sitzt ein Fuchs. Rojda hebt die Hand und zählt an den Fingern herunter.",
+    {
+     "wer": "burgwart",
+     "text": "Ich bin der Burgwart. Ich soll hier was sagen."
+    },
+    "Er liest alle sieben Zettel. Er liest sie so langsam, dass zwischen dem dritten und dem vierten ein Vogel anfängt und wieder aufhört.",
+    {
+     "wer": "burgwart",
+     "text": "„Steh mal auf, Funke.“"
+    },
+    "Ganz hinten steht die Bürgermeisterin auf. In der Hand hält sie einen roten Kinderstiefel. Im Hof ist es so still wie auf Rojdas Band.",
+    "In der ersten Reihe legt Stiefel die Tuba weg. Er macht die Augen zu, streckt die Hand aus und geht los, quer durch alle Reihen. Die Leute ziehen die Füße ein.",
+    "Thekla nimmt die Hand. Sie sagt kein Wort.",
+    {
+     "wer": "stiefel",
+     "text": "Die war’s."
+    },
+    "Er lässt sie nicht los. Er macht nur die Augen auf und muss nach oben sehen.",
+    "Dann klatscht jemand, und dann alle, und irgendwo im Tal klatscht es mit. Fünf Männer sitzen dort vor fünf Radios. Der sechste ruft an und kann nicht sprechen.",
+    "Aus Rojdas Kopfhörer sagt eine Stimme: „Jetzt bitte nichts sagen, Rojda. Das ist gutes Radio.“",
+    {
+     "wer": "merle",
+     "text": "Fun Fact: In Silberhau gab es acht Helden. Steht ab heute in Fußnote eins."
+    }
+   ],
+   "wenn": [
+    "raetsel:r_rede18"
+   ],
+   "titel": "Zwölf Uhr",
+   "zu": "hinter_den_stuehlen",
+   "personen": {
+    "burgwart": "am_festpult",
+    "thekla": "vor_der_buehne",
+    "stiefel": "an_der_tuba",
+    "merle": "im_raureif",
+    "kamil": "an_der_hoftuer",
+    "fatma": "hinter_den_stuehlen",
+    "moser": "am_brunnen",
+    "adnan": "an_der_kabeltrommel"
+   }
+  },
+  {
+   "id": "schild18",
+   "zeilen": [
+    "„Hier wacht seit dreißig Jahren“, steht auf dem Messing. Der Burgwart ist dazugekommen. Er sieht sehr genau an dem Schild vorbei.",
+    {
+     "wer": "burgwart",
+     "text": "Mir ist es gleich. Wer den Namen weiß, der ruft einen. Dann muss man kommen."
+    }
+   ],
+   "wenn": [
+    "thema:kamil_schild_k18"
+   ],
+   "titel": "Eine freie Zeile",
+   "wahl": {
+    "frage": "Was soll Kamil in die freie Zeile schreiben?",
+    "optionen": [
+     {
+      "id": "drauf18",
+      "text": "„Eckehard Lüddecke. Man darf ihn rufen.“",
+      "zeilen": [
+       "Kamil braucht zwölf Minuten. Das Schild hängt noch nicht ganz gerade, da ruft schon jemand über den Hof: „Eckehard! Wo ist hier der Punsch?“",
+       {
+        "wer": "burgwart",
+        "text": "Siehst du. Geht schon los."
+       },
+       "Er geht hin. Er geht ziemlich schnell."
+      ],
+      "gibt": [
+       "g_zb_name_drauf"
+      ]
+     },
+     {
+      "id": "weg18n",
+      "text": "„Der Burgwart. Wer mehr wissen will, soll fragen.“",
+      "zeilen": [
+       "Kamil braucht zwölf Minuten. Das erste Kind steht schon davor, bevor das Schild gerade hängt. Es liest, runzelt die Stirn und zieht den Burgwart am Ärmel. „Wie heißt du denn?“",
+       {
+        "wer": "burgwart",
+        "text": "Hm. Na, einer fragt ja doch."
+       },
+       "Er bückt sich hinunter und sagt es dem Kind ins Ohr."
+      ],
+      "gibt": [
+       "g_zb_name_weg"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "schluss18",
+   "zeilen": [
+    {
+     "wer": "milo",
+     "text": "Bist du noch auf der Burg? Habt ihr ihn? Ja? War er in einer Truhe?"
+    },
+    {
+     "wer": "ich",
+     "text": "Hinter einem Spalt. Er hat auf jemanden gewartet."
+    },
+    {
+     "wer": "milo",
+     "text": "Und ist wer gekommen?"
+    },
+    {
+     "wer": "ich",
+     "text": "Ja. Es hat nur ein bisschen gedauert."
+    },
+    {
+     "wer": "milo",
+     "text": "Wie lange?"
+    },
+    {
+     "wer": "ich",
+     "text": "Dreißig Jahre."
+    },
+    "Am anderen Ende ist es still. Man hört ihn rechnen.",
+    {
+     "wer": "milo",
+     "text": "Dann geht das ja. Zwölf ist viel weniger."
+    },
+    "Bevor dir etwas einfällt, redet er schon weiter. Im Freibad ist der Zehner gesperrt, und keiner sagt, warum. Es hat dreiunddreißig Grad. Ob du deine Badesachen findest?",
+    "Draußen wird es dunkel. Der Burgwart geht über den Hof, mit einem Streichholz, wie jeden Abend. Dann bleibt er stehen und hält es jemandem hin.",
+    "Die Bürgermeisterin von Silberhau muss sich ein wenig strecken. Dann brennt das Geleucht am Brunnen, für die, die noch unterwegs sind."
+   ],
+   "wenn": [
+    "griff:nagel_e18.haengen_e18"
+   ],
+   "titel": "Das grüne Telefon",
+   "zu": "am_tortelefon"
+  }
+ ]
+}

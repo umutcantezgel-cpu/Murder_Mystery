@@ -76,8 +76,7 @@ class Geschichte {
   static Future<Geschichte> laden([AssetBundle? bundle]) async {
     final b = inhalte(bundle ?? rootBundle);
     Future<Map<String, Object?>> lies(String p) async => jsonDecode(await b.loadString(p)) as Map<String, Object?>;
-    final j = await lies(datei);
-    final index = await lies(_index);
+    final (j, index) = await (lies(datei), lies(_index)).wait;
     final alle = (index['kapitel'] as List).cast<String>();
     final uebersicht = (index['uebersicht'] as Map).cast<String, Object?>();
     GeschichteKapitel kapitelVon(String id) {

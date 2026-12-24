@@ -44,6 +44,7 @@ flutter:
     - assets/kulissen/
     - assets/kapitel/
     - assets/plakate/
+    - assets/plakate/klein/
     - assets/klang/
     - assets/klang/musik/
     # Vierte Stücke der langen Kapitel, für Handys zu viel.
@@ -349,6 +350,7 @@ flutter:
     - content/ermittlung/orte/brueckenstrasse/
     - content/ermittlung/orte/tauwetter/
     - content/ermittlung/orte/kleingarten/
+    - content/ermittlung/orte/burg_juni/
     - content/ermittlung/ravensmoor/
     - content/ermittlung/abendfrieden/
     - content/ermittlung/blue_palm/

@@ -1,0 +1,2196 @@
+// Zweites Buch, sechster Monat. Ein Freitag im Juni, eine Burg, in der jemand fehlt, und ein Satz, der mitten im Wort „allein“ aufhört.
+@kapitel minuten=115 start=am_burgtor zeit=tag akte=burg_juni ende=ereignis:schluss18
+# Der Ritter, der nicht passt
+= The knight who doesn’t fit
+* Morgen wird der Burgwart geehrt. Heute ist er weg, und das Tor war von innen verriegelt.
+= Tomorrow the warden is to be honoured. Today he is gone, and the gate was bolted from the inside.
+
+@vorspann
+Es ist Juni, und die Karte kommt von Merle. Vorn ist eine Burg. Hinten steht: „Freitag! Zieh was Ordentliches an. Er weiß von nichts.“
+= It is June, and the card is from Merle. There is a castle on the front. On the back it says: “Friday! Wear something decent. He doesn’t know a thing.”
+Darunter hat sie noch etwas geschrieben, quer am Rand, weil kein Platz mehr war. „Fun Fact: Jetzt weiß er es. Komm bitte früher.“
+= Underneath she has added something, sideways along the edge, because there was no room left. “Fun fact: he knows now. Please come sooner.”
+Der Zug braucht drei Stunden bis Silberhau. Im Tal riecht es nach Heu. An jeder Laterne hängt ein Plakat mit einer Grubenlampe darauf.
+= The train takes three hours to Silberhau. The valley smells of hay. On every lamp post hangs a poster with a miner’s lamp on it.
+„Dreißig Jahre Burgwart“, steht darunter. „Samstag um zwölf. Das Radio überträgt.“ Den Rest gehst du zu Fuß, und es ist ein steiler Rest.
+= “Thirty Years a Warden”, it says underneath. “Saturday at twelve. Live on the radio.” You do the rest on foot, and it is a steep rest.
+
+@abspann
+Auf der Rückfahrt nimmst du die Karte noch einmal heraus. „Er weiß von nichts“, steht da. Es war dreißig Jahre lang genau andersherum.
+= On the way back you take the card out again. “He doesn’t know a thing,” it says. For thirty years it had been exactly the other way round.
+Er hat alles gewusst. Er hat es in eine Kaffeedose gelegt, einen Deckel daraufgemacht und jeden Abend eine Lampe angezündet.
+= The warden knew everything. He put it in a coffee tin, closed the lid and lit a lamp every evening.
+Der Zug fährt in einen Tunnel. Im Abteil geht das Licht aus. Ein Kind sagt: „Hallo?“
+= The train enters a tunnel. The light in the compartment goes out. A child says: “Hello?”
+Du klopfst dreimal gegen die Armlehne. Nach einer Weile klopft es zurück.
+= You knock three times on the armrest. After a while somebody knocks back.
+
+// ------------------------------------------------------------- Personen
+@personen merle=vor_torhaus moser=am_brunnen thekla=am_festpult kamil=an_der_vitrine adnan=an_der_kabeltrommel fatma=am_punschkessel rojda=14.5/8.5 stiefel=an_der_tuba burgwart=-
+
+// ------------------------------------------------------------- Kleinkram
+@ding torsofa
+Unter dem Sofa ist nichts. Das ist das Merkwürdige daran. Dort liegt sonst immer eine Wollsocke, links.
+= There is nothing under the sofa. That is the odd thing about it. There is usually a woolly sock there, on the left.
+@ding torofen
+Kalt. Obenauf steht der Kessel, blank geputzt. In der Tülle steckt eine Feder. Die Dohle war schon da und hat nachgesehen, ob es Tee gibt.
+= Cold. On top stands the kettle, polished bright. There is a feather in the spout. The jackdaw has already been here to see whether there was any tea.
+@ding holztruhe
+Scheite, nach Länge sortiert. Auf dem kürzesten steht mit dickem Stift: „Du auch.“
+= Logs, sorted by length. On the shortest it says in thick pencil: “You too.”
+@ding ruestung
+Kunibert ist frisch poliert. Der grüne Schal ist gewaschen und gebügelt. Wer weggehen will, putzt vorher nicht die Rüstung.
+= Kunibert has just been polished. The green scarf has been washed and ironed. Nobody who means to leave polishes the armour first.
+@ding waeschekorb
+Lauter Hemden, alle gleich, alle blau. In einem steckt noch der Bügel. Es sieht aus, als hätte es die Schultern hochgezogen.
+= Nothing but shirts, all alike, all blue. One still has the hanger in it. It looks as if it were shrugging.
+@ding tiefkuehltruhe
+Erbsen, Erdbeereis, noch mehr Erbsen. Auf dem Deckel klebt ein Zettel in Fatmas Schrift: „Hier haben wir schon gesucht. Zweimal. Deckel ZU.“
+= Peas, strawberry ice cream, more peas. On the lid there is a note in Fatma’s handwriting: “We have already looked here. Twice. Keep the lid SHUT.”
+@ding toilette
+Besetzt. Von einem Strauß Pfingstrosen, der auf morgen wartet. Er steht im Waschbecken und nimmt es sehr ernst.
+= Occupied. By a bunch of peonies that is waiting for tomorrow. It is standing in the basin and taking it very seriously.
+@ding zwingertonne
+Regenwasser und ein Papierboot. In das Boot hat jemand eine Ameise gesetzt. Sie sieht zufrieden aus. Sie hat ja auch Seeblick.
+= Rainwater and a paper boat. Somebody has put an ant in the boat. It looks content. After all, it has a sea view.
+@ding hofstuhl_3
+Auf der Lehne klebt ein Schild: „Reserviert für den Burgwart.“ Daneben klebt noch eins, kleiner: „Der setzt sich eh nicht.“
+= A label is stuck to the back: “Reserved for the warden.” Beside it is another one, smaller: “Won’t sit down anyway.”
+@ding rosenstock
+Am untersten Zweig hängt ein Büschel rotes Fuchsfell. Ottokar geht also mitten durch die Rosen. Er hält sich für gut gepolstert.
+= A tuft of red fox fur is hanging on the lowest branch. So Ottokar goes straight through the roses. He believes himself to be well padded.
+
+// ============================================================= Erster Akt: Freitag
+@ziel z_merle18 fertig=f_weg18
+# Merle wartet vor dem Torhaus. Sie hält einen Blumenstrauß verkehrt herum.
+= Merle is waiting outside the gatehouse. She is holding a bunch of flowers upside down.
+? Das Torhaus ist links vom Burgtor.
+= The gatehouse is to the left of the castle gate.
+@gespraech merle wenn=!f_weg18
+Merle hat sich extra eine Bluse gebügelt. Dann ist ihr offenbar etwas dazwischengekommen. Der linke Ärmel ist noch zerknittert.
+= Merle has ironed a blouse specially. Then something must have come up. The left sleeve is still creased.
+merle: Fun Fact: Der Burgwart wiegt hundertzehn Kilo mit Laterne. Und wir haben ihn verloren.
+= Fun fact: with his lantern the warden weighs a hundred and ten kilos. And we’ve lost him.
++thema weg18 gibt=f_weg18
+# Seit wann ist er weg?
+= How long has he been gone?
+merle: Seit heute Nacht. Gestern Abend hab ich ihm alles gesagt. Die Ehrung, das Radio, das goldene Geleucht. Er hat „Hm“ gesagt. Ich dachte, es ist sein frohes Hm.
+= Since last night. Yesterday evening I told him everything. The honour, the radio, the golden miner’s lamp. He said “Hm”. I thought it was his happy hm.
+merle: Heute früh um sechs wollte Fatma Milch holen. Das Tor war zu, von innen, beide Riegel. Und sein Bett war leer.
+= At six this morning Fatma wanted to go for milk. The gate was shut, from the inside, both bolts. And his bed was empty.
+ich: Dann ist er noch in der Burg.
+= Then he’s still in the castle.
+merle: Ja! Das sag ich ja! Wir haben überall gesucht. Sogar in der Tiefkühltruhe. Fatma hat darauf bestanden.
+= Yes! That’s what I keep saying! We’ve looked everywhere. Even in the freezer. Fatma insisted.
++nichts
+merle: Das ist hübsch, aber ist er da drin? Nein? Dann später.
+= That’s nice, but is he in there? No? Then later.
+@fakt f_weg18 aussage
+# Niemand ging hinaus
+= Nobody left
+Am Freitag um sechs waren beide Riegel am Burgtor von innen vorgeschoben. Der Burgwart war nicht im Bett. Er muss noch in der Burg sein.
+= At six on Friday both bolts on the castle gate were pushed home from the inside. The warden was not in bed. He must still be in the castle.
+
+@ziel z_torhaus18 wenn=f_weg18 fertig=f_nagel18,raetsel:r_torhaus18
+# Sieh dich in seiner Wohnung um: am Schlüsselbrett und am Bett.
+= Have a look round his home: at the key board and at the bed.
+? Beides ist im Torhaus.
+= Both are in the gatehouse.
+@stelle nagel18 ort=am_schluesselbrett wenn=f_weg18
+# Das Schlüsselbrett
+= The key board
+Dreiundzwanzig Nägel, zweiundzwanzig Schlüssel. Unter jedem Nagel klebt ein Schild. „Turm.“ „Keller.“ „Keller, aber der andere.“
+= Twenty-three nails, twenty-two keys. There is a label under every nail. “Tower.” “Cellar.” “Cellar, but the other one.”
++griff leer18 gibt=f_nagel18
+# Der leere Nagel
+= The empty nail
+Unter dem leeren Nagel steht: „Gehört zu nichts.“ Hier hing der dreiundzwanzigste. Jetzt hängt dort ein winziger Zettel. Darauf passen genau zwei Wörter.
+= Under the empty nail it says: “Belongs to nothing.” This is where the twenty-third used to hang. Now a tiny slip of paper is hanging there. It has room for exactly two words.
+„wen fragen.“
+= “ask somebody.”
+Kleiner Anfangsbuchstabe, großer Punkt. Das ist nicht der Anfang. Das ist Zettel zwei.
+= A small first letter, a big full stop. That is not the beginning. That is slip number two.
++griff schilder18
+# Die anderen Schilder
+= The other labels
+„Tor.“ „Pforte.“ „Fuchs.“ Am Schlüssel für den Fuchs hängt gar kein Schlüssel, sondern ein Stück Wurst an einer Schnur.
+= “Gate.” “Side gate.” “Fox.” The key for the fox isn’t a key at all but a piece of sausage on a string.
+@fakt f_nagel18 schrift
+# „wen fragen.“
+= “ask somebody.”
+Auf dem Nagel des dreiundzwanzigsten Schlüssels hängt ein Zettel vom Burgwart. Er schreibt immer auf zwei. Der erste fehlt, und der Schlüssel fehlt auch.
+= On the nail of the twenty-third key hangs a slip from the warden. He always uses two. The first one is missing, and so is the key.
+- Schrift: dicker Bleistift, seine
+= Hand: thick pencil, his
+- Fehlt: der Anfang
+= Missing: the beginning
+
+@stelle bett18 ort=am_torbett wenn=f_weg18,!raetsel:r_torhaus18
+# Das Bett des Burgwarts
+= The warden’s bed
+Die Decke liegt so glatt, dass man darauf Schach spielen könnte. Heute Nacht hat hier niemand geschlafen.
+= The blanket is so smooth that you could play chess on it. Nobody slept here last night.
++griff absuchen18 raetsel=r_torhaus18
+# Alles genau ansehen
+= Look at everything closely
+@raetsel r_torhaus18 art=handgriff
+# Was er mitgenommen hat
+= What he took with him
+Such nach dem, was fehlt. Es lässt meistens etwas zurück.
+= Look for what is missing. It usually leaves something behind.
+$ handgriff: "nahaufnahme"
+$ grund: "dielen"
+$ menge: 4
+$ streu: ["kruemel"]
++fund dose18 was=staubrand x=24 y=30 gross=1.6 sicht=lampe gibt=f_dose18
+# Ein Ring im Staub
+= A ring in the dust
+Hier hat eine runde Dose gestanden, viele Jahre lang. Der Rand riecht nach Kaffee. Sonst steht sie in der Speisekammer.
+= A round tin has stood here, for a very long time. The edge smells of coffee. Usually it lives in the pantry.
++fund stift18 was=stiftstummel x=66 y=24 gross=1.0 sicht=lupe
+# Ein Bleistiftstummel
+= A pencil stub
+Dick, rot, frisch gespitzt. Die Späne liegen daneben, sehr viele Späne. Er hat ihn heute Nacht mindestens siebenmal gespitzt.
+= Thick, red, freshly sharpened. The shavings are lying beside it, a great many shavings. He must have sharpened it at least seven times last night.
++fund socke18 was=faden x=80 y=66 gross=1.0 farbe=8c3b32 sicht=lupe
+# Ein Faden aus roter Wolle
+= A thread of red wool
+Von einer Socke. Er hat also beide angezogen, auch die linke, die seit Jahren unter dem Sofa wohnt. Dort, wo er hinwollte, ist es kalt.
+= From a sock. So he put both of them on, even the left one, which has lived under the sofa for years. It must be cold where he was going.
++fund durch18 was=durchdruck x=40 y=74 gross=1.4 sicht=lampe gibt=f_durch18
+# Durchgedrückte Schrift
+= Writing pressed through
+Er drückt fest auf. Auf dem Brett unter den Zetteln steht noch, was auf dem ersten stand. Zu lesen ist nur der Anfang: „Das stimmt so nicht.“
+= He presses hard. On the board under the slips you can still see what was on the first one. Only the beginning is legible: “That’s not how it was.”
++ende
+Zwei Socken, eine Dose, ein Schlüssel für nichts. So packt keiner, der flieht. So packt einer, der irgendwo sitzen und warten will.
+= Two socks, a tin, a key to nothing. That’s not how you pack if you are running away. It’s how you pack if you mean to sit somewhere and wait.
+@fakt f_dose18 ding
+# Die Kaffeedose fehlt
+= The coffee tin is missing
+Der Burgwart hat seine leere Kaffeedose mitgenommen. In sie legt man Sachen zurück. „Bis zwölf. Dann frag ich nicht, wer.“
+= The warden has taken his empty coffee tin with him. It is for putting things back. “By twelve. Then I won’t ask who.”
+@fakt f_durch18 schrift
+# „Das stimmt so nicht.“
+= “That’s not how it was.”
+Der erste Zettel vom Burgwart fing an mit: „Das stimmt so nicht.“ Wer den Zettel hat, weiß, wie es weitergeht.
+= The warden’s first slip began: “That’s not how it was.” Whoever has the slip knows how it goes on.
+
+@ziel z_alle18 wenn=f_nagel18,raetsel:r_torhaus18 fertig=f_lampe18,f_brote18,f_schritte18,f_zeitung18
+# Was stimmt so nicht? Frag alle, die in der Burg geschlafen haben, und lies die alten Zeitungen.
+= What wasn’t like that? Ask everybody who slept in the castle, and read the old newspapers.
+? Kamil steht oben an der Vitrine, Fatma im Gewölbe am Kessel, Rojda im Hof am Mischpult. Die Zeitungen hängen im Gewölbe.
+= Kamil is upstairs by the display case, Fatma is in the vault by the cauldron, Rojda is in the courtyard by the mixing desk. The newspapers are in the vault.
+
+@gespraech merle wenn=f_weg18,!raetsel:r_tuer18
+merle: Ich hab ihn vorgeschlagen. Drei Seiten, mit Fußnoten. Und dann läuft er weg. Das ist doch keine Antwort.
+= I put his name forward. Three pages, with footnotes. And then he runs away. That’s no kind of answer.
++thema ehrung18
+# Wofür wird er eigentlich geehrt?
+= What is he being honoured for, exactly?
+merle: Dreißig Jahre Burgwart! Und vor allem: die letzte Schicht. Barbaratag, vor gut dreißig Jahren. Sieben Männer unter Tage, die Decke kommt herunter, alle Lampen aus.
+= Thirty years as warden! And above all: the last shift. Saint Barbara’s Day, a good thirty years ago. Seven men underground, the roof comes down, all the lamps go out.
+merle: Und er hat sie herausgeholt. Ganz allein. Steht in der Zeitung. Hängt unten im Gewölbe.
+= And he got them out. All on his own. It says so in the paper. It’s on the wall down in the vault.
++thema freunde18
+# Hat er das je selbst erzählt?
+= Did he ever tell anybody that himself?
+Merle denkt nach. Man sieht, wie sie im Kopf Kästchen aufzieht. In einem ist nichts drin.
+= Merle thinks. You can see her opening drawers in her head. There is nothing in one of them.
+merle: Nein. Wenn man ihn fragt, sagt er „Hm“ und putzt was. Ich hab gedacht, er ist bescheiden.
+= No. When you ask him, he says “Hm” and polishes something. I thought it was modesty.
++zeige f_nagel18
+merle: „Wen fragen.“ Wen denn? Er hat mich! Ich bin eine Frage auf zwei Beinen!
+= “Ask somebody.” Ask who? He’s got me! I’m a question on two legs!
++zeige f_durch18
+merle: „Das stimmt so nicht.“ Oh nein. Oh nein. Ich hab drei Seiten geschrieben. Welche davon stimmt nicht?
+= “That’s not how it was.” Oh no. Oh no. I wrote three pages. Which one of them isn’t right?
++zeige f_zeitung18
+merle: Da fehlt hinten ein Anführungszeichen. Ist mir aufgefallen. Ich hab es in Fußnote neun als Druckfehler vermerkt.
+= There’s a closing quotation mark missing. I noticed that. I put it down as a misprint in footnote nine.
+Sie wird langsam blass. Bei Merle sieht man das zuerst an den Ohren.
+= She slowly turns pale. With Merle you see it in the ears first.
++nichts
+merle: Fun Fact: Ich kann gerade nicht denken. Zeig es mir später noch einmal.
+= Fun fact: I can’t think just now. Show me again later.
+
+@gespraech kamil wenn=f_weg18,!raetsel:r_tuer18
+Kamil steht vor der offenen Vitrine und hat ein weiches Tuch in der Hand. Er putzt die Luft, wo etwas stehen sollte.
+= Kamil is standing in front of the open display case with a soft cloth in his hand. He is polishing the air where something ought to be.
+kamil: Na ja. Zwei Tage hab ich poliert.
+= Oh well. Two days I spent polishing.
++thema lampe18 gibt=f_lampe18
+# Was hat hier gestanden?
+= What was standing here?
+kamil: Das Geleucht. Eine alte Grubenlampe, ganz klein. Ich hab sie vergoldet. Blattgold. Das ist der Preis für morgen. Gestern Abend stand sie noch da.
+= The miner’s lamp. An old one, very small. I gilded it. Gold leaf. It’s the prize for tomorrow. It was still here last night.
+kamil: Die Bürgermeisterin hat sie mir gebracht. Selbst, in einem Handtuch. Unten war ein F eingekratzt, ganz krumm. Ich hab gefragt, ob das weg soll.
+= The mayor brought it to me. Herself, in a towel. There was an F scratched into the bottom, all crooked. I asked if she wanted it gone.
+kamil: Da hat sie die Lampe festgehalten. Mit beiden Händen. „Das F bleibt.“ Und dann war sie sehr schnell weg.
+= And she held on to that lamp. With both hands. “The F stays.” And then she was gone, very quickly.
+Für Kamil war das eine lange Rede. Er muss sich danach kurz an die Wand lehnen.
+= For Kamil that was a long speech. He has to lean against the wall for a moment afterwards.
++thema dieb18 wenn=f_lampe18
+# Glaubst du, er hat sie gestohlen?
+= Do you think he stole it?
+kamil: Er? Nein.
+= Him? No.
+Er poliert eine Weile weiter. Es kommt noch etwas, man muss nur warten.
+= He goes on polishing for a while. There is more to come, you only have to wait.
+kamil: Wenn der was mitnimmt, dann gehört es da nicht hin.
+= If he takes a thing, it’s because it doesn’t belong there.
++zeige f_dose18
+kamil: Die Dose auch? Dann will er was zurückgeben. Oder zurückkriegen.
+= The tin as well? Then he wants to give something back. Or get something back.
++nichts
+kamil: Gut verarbeitet. Mehr kann ich dazu nicht sagen.
+= Nicely made. That’s all I can say about it.
+@fakt f_lampe18 ding
+# Das goldene Geleucht
+= The golden lamp
+Der Preis für den Burgwart ist eine alte, sehr kleine Grubenlampe, frisch vergoldet. Unten ist ein F eingekratzt. Seit gestern Nacht ist sie weg.
+= The prize for the warden is an old, very small miner’s lamp, newly gilded. An F is scratched into the bottom. It has been missing since last night.
+- Gebracht von: der Bürgermeisterin
+= Brought by: the mayor
+- „Das F bleibt.“
+= “The F stays.”
+
+@gespraech fatma wenn=f_weg18,!raetsel:r_tuer18
+Fatma rührt im Kessel. Es riecht nach Erdbeeren und Zitronenmelisse. Sie rührt, als hätte der Punsch etwas angestellt.
+= Fatma is stirring the cauldron. It smells of strawberries and lemon balm. She is stirring as if the punch had done something wrong.
+fatma: Da bist du ja, Schatz. Iss was. Er ist weg, und ich habe Suppe für vierzig.
+= There you are, love. Eat something. He’s gone, and I’ve got soup for forty.
++thema brote18 gibt=f_brote18
+# Fehlt etwas aus der Küche?
+= Is anything missing from the kitchen?
+fatma: Zwölf Wurstbrote. Ein Glas Gurken. Eine Decke. Und mein gutes Messer liegt gewaschen da, mit der Schneide nach hinten.
+= Twelve sausage sandwiches. A jar of gherkins. A blanket. And my good knife is lying there washed, with the blade facing backwards.
+fatma: Wer zwölf Brote mitnimmt, geht nicht weit. Der bleibt lange. Und wer das Messer abwäscht, der kommt wieder.
+= Somebody who takes twelve sandwiches isn’t going far. They’re staying long. And somebody who washes the knife is coming back.
++thema zug18 wenn=f_brote18
+# Ist dir in der Nacht etwas aufgefallen?
+= Did you notice anything in the night?
+fatma: Es zieht. Hinten in der Speisekammer, beim Einmachregal. Alle Fenster zu, und mir geht die Kerze aus. Dreimal! Adnan sagt, das ist Physik. Ich sage, das ist unhöflich.
+= There’s a draught. At the back of the pantry, by the shelf of preserves. Every window shut, and my candle goes out. Three times! Adnan says it’s physics. I say it’s rude.
++thema buergermeisterin18
+# Wie ist die Bürgermeisterin so?
+= What’s the mayor like?
+fatma: Tüchtig. Sie hat für alles einen Plan. Nur gegessen hat sie nichts. Ich sage: Komm runter ins Gewölbe, hier steht die Suppe. Sie sagt: „Stellen Sie sie bitte nach oben.“
+= Capable. She has a plan for everything. She just hasn’t eaten anything. I say: come down to the vault, the soup’s down here. She says: “Please have it brought up.”
++zeige f_nagel18
+fatma: Der hat in dreißig Jahren keinen gefragt. Nicht nach dem Weg, nicht nach dem Salz. Wenn der jemanden fragen will, dann ist es ernst.
+= He hasn’t asked anybody anything in thirty years. Not the way, not for the salt. If he wants to ask somebody, it’s serious.
++nichts
+fatma: Leg das weg, Schatz, du kleckerst.
+= Put that down, love, you’re dripping.
+@fakt f_brote18 aussage
+# Zwölf Wurstbrote
+= Twelve sausage sandwiches
+Aus der Küche fehlen zwölf Wurstbrote, ein Glas Gurken und eine Decke. Hinten in der Speisekammer zieht es, obwohl alle Fenster zu sind.
+= Twelve sausage sandwiches, a jar of gherkins and a blanket are missing from the kitchen. There is a draught at the back of the pantry, although all the windows are shut.
+
+@gespraech adnan wenn=f_weg18,!raetsel:r_tuer18
+Adnan rollt Kabel auf. Er hat jedes beschriftet. Auf einem steht: „Nicht das hier.“
+= Adnan is winding up cables. He has labelled every one of them. On one it says: “Not this one.”
+adnan: Morgen um zwölf braucht das Radio Strom, die Bühne braucht Strom, und der Punsch braucht auch Strom. Und die Burg hat genau eine Sicherung, die mich mag.
+= Tomorrow at twelve the radio needs power, the stage needs power, and the punch needs power too. And this castle has exactly one fuse that likes me.
++thema licht18
+# Ist heute Nacht irgendwo ein Licht ausgegangen?
+= Did a light go out anywhere last night?
+adnan: Ja. Eins. Aber das ist gar nicht meins. Das Geleucht am Brunnen. Das macht er von Hand an, jeden Abend, seit dreißig Jahren.
+= Yes. One. But it isn’t even mine. The lamp over the well. He lights it by hand, every evening, and has done for thirty years.
+adnan: Gestern nicht. Ich hab um zwei aus dem Fenster geguckt, und da war es dunkel. Ich dachte erst, mir ist schlecht.
+= Not yesterday. I looked out of the window at two, and it was dark. At first I thought I was ill.
++thema zug_a18 wenn=f_brote18
+# Fatma sagt, in der Speisekammer zieht es.
+= Fatma says there’s a draught in the pantry.
+adnan: Es zieht nicht nur, es atmet. Rein, raus, ganz langsam. Ich hab ein Blatt Papier an die Wand gehalten, unten am Regal. Es ist hängen geblieben.
+= It’s not just a draught, it’s breathing. In, out, very slowly. I held a sheet of paper against the wall, down by the shelf. It stayed there.
+adnan: Dann hat es das Blatt eingesaugt. Da stand meine Einkaufsliste drauf. Irgendwo in dieser Wand weiß jetzt jemand, dass ich keine Butter mehr hab.
+= Then it sucked the sheet in. It had my shopping list on it. Somewhere in this wall somebody now knows that I’m out of butter.
++nichts
+adnan: Hat keinen Stecker. Kann ich nichts zu sagen.
+= Hasn’t got a plug. I can’t comment.
+
+@gespraech rojda wenn=f_weg18,!raetsel:r_tuer18
+Rojda sitzt am Mischpult und hat Kopfhörer auf, obwohl nichts läuft. Sie hört dem Kopfhörer beim Schweigen zu.
+= Rojda is sitting at the mixing desk with her headphones on, although nothing is playing. She is listening to the headphones being silent.
+rojda: Psst. Ich hab die Burg aufgenommen. Die ganze Nacht. Für den Anfang der Sendung. „So klingt eine Burg, die schläft.“ Nur hat sie nicht geschlafen.
+= Shh. I recorded the castle. All night. For the opening of the broadcast. “This is what a sleeping castle sounds like.” Only it wasn’t asleep.
++thema band18
+# Was ist auf dem Band?
+= What’s on the tape?
+rojda: Schritte. Kurz nach zwei. Schwer, langsam, und bei jedem dritten klappert was. Wie eine Blechdose mit nichts drin.
+= Footsteps. Just after two. Heavy, slow, and at every third one something rattles. Like a tin with nothing in it.
+rojda: Das Mikrofon stand bei Kunibert. Der steht so schön still. Hör selbst. Du musst nur sagen, wo er langgeht.
+= The microphone was standing next to Kunibert. He keeps so nice and still. Listen for yourself. You only have to say where he goes.
++thema marcy18
+# Weiß Marcy, was hier los ist?
+= Does Marcy know what’s going on here?
+rojda: Die sagt, ich soll um zwölf auf Sendung gehen, egal wie. „Wenn keiner da ist, Rojda, dann beschreib den leeren Stuhl.“
+= She says I should go on air at twelve whatever happens. “If nobody turns up, Rojda, describe the empty chair.”
++zeige f_lampe18
+rojda: Gold klingt nicht. Aber das, was da klappert, ist kein Gold. Das ist Blech. Mit Deckel.
+= Gold doesn’t make a sound. But that thing rattling isn’t gold. It’s tin. With a lid.
++nichts
+rojda: Das hört man nicht.
+= You can’t hear that.
+@stelle band18 ort=am_mischpult wenn=thema:rojda_band18
+# Rojdas Band
+= Rojda’s tape
+Auf der Spule klebt ein Streifen: „Nacht. Kunibert. Bitte nicht reden.“
+= There is a strip on the reel: “Night. Kunibert. Please don’t talk.”
++griff hoeren18 raetsel=r_schritte18
+# Kopfhörer auf
+= Headphones on
+@raetsel r_schritte18 art=handgriff gibt=f_schritte18
+# So klingt eine Burg, die schläft
+= This is what a sleeping castle sounds like
+Tippe an, wo er entlanggeht.
+= Tap where he goes.
+$ handgriff: "schritte"
+$ hoerer: "absatz"
+$ weg: ["torhaus", "hof", "ebene", "absatz", "fuss", "speise"]
+$ gang: {"takt": 0.66, "schrittweite": 0.7}
++raum torhaus boden=holz x=0 y=0 b=6 h=4
+# Torhaus
+= Gatehouse
++raum hof boden=kies x=0 y=4 b=14 h=6
+# Burghof
+= Courtyard
++raum ebene boden=stein x=14 y=4 b=6 h=4
+# Vitrine
+= Display case
++raum absatz boden=holz x=14 y=8 b=6 h=4
+# Kunibert
+= Kunibert
++raum fuss boden=stein x=14 y=12 b=6 h=4
+# Turmfuß
+= Tower foot
++raum speise boden=stein x=14 y=16 b=6 h=6
+# Speisekammer
+= Pantry
++raum gewoelbe boden=teppich x=0 y=10 b=14 h=12
+# Gewölbe
+= Vault
++tuer torhaus nach=hof art=tuer
++tuer hof nach=ebene art=tuer
++tuer hof nach=gewoelbe art=treppe stufen=9
++tuer ebene nach=absatz art=treppe stufen=6
++tuer absatz nach=fuss art=treppe stufen=6
++tuer fuss nach=speise art=gitter
++tuer fuss nach=gewoelbe art=tuer
++tuer gewoelbe nach=speise art=tuer
++unterwegs scheppern bei=3
+Er grüßt Kunibert
+= He greets Kunibert
++notizen
+- Kurz nach zwei geht im Torhaus eine Tür. Das Mikrofon steht bei Kunibert.
+= Just after two a door opens in the gatehouse. The microphone is next to Kunibert.
+- Im Hof liegt Kies, im Gewölbe der große Läufer.
+= There is gravel in the courtyard and the big runner in the vault.
+- Die Eisentür zur Speisekammer klingt nach Eisen.
+= The iron door to the pantry sounds like iron.
++frage
+Und was hört man nach dem letzten Schritt?
+= And what do you hear after the last step?
++antwort
+Eine Tür nach draußen
+= A door to the outside
+! In der Speisekammer gibt es keine Tür nach draußen. Fatma hätte sie längst entdeckt und jemanden hindurchgeschickt.
+= There is no door to the outside in the pantry. Fatma would have found it long ago and sent somebody through it.
++antwort
+Die Tiefkühltruhe
+= The freezer
+! Die brummt. Und Fatma hat zweimal nachgesehen.
+= That hums. And Fatma has looked twice.
++antwort richtig=ja
+Wind, wo keiner sein kann
+= Wind, where there can’t be any
+? Er kommt an Kunibert vorbei. Das Mikrofon hört ihn also erst lauter und dann leiser werden.
+= He passes Kunibert. So the microphone hears him getting louder first and then quieter.
+? Vom Hof durch die Tür, dann zwei Treppen hinunter, dann Eisen.
+= From the courtyard through the door, then down two staircases, then iron.
+! Rojda nimmt den Kopfhörer ab. „Danach kommen vier Stunden Wind“, sagt sie. „In einem Raum ohne Fenster. Ich hab gedacht, das Band ist kaputt.“
+= Rojda takes off her headphones. “After that there’s four hours of wind,” she says. “In a room without windows. I thought the tape was broken.”
+@fakt f_schritte18 aussage
+# Schritte bis zur Speisekammer
+= Footsteps to the pantry
+Kurz nach zwei ging der Burgwart mit einer klappernden Dose vom Torhaus durch den Turm in die Speisekammer. Danach hört man nur noch Wind.
+= Just after two the warden walked from the gatehouse through the tower to the pantry with a rattling tin. After that there is nothing but wind.
+
+@stelle zeitung18 ort=an_der_zeitungstafel wenn=f_weg18
+# Alte Zeitungen
+= Old newspapers
+Vergilbte Seiten unter Glas. In der Mitte hängt die vom Tag nach der letzten Schicht. Merle hat einen goldenen Rahmen darum gebastelt.
+= Yellowed pages under glass. In the middle hangs the one from the day after the last shift. Merle has made a golden frame for it.
++griff lesen18 gibt=f_zeitung18
+# Die Seite im goldenen Rahmen
+= The page in the golden frame
+„Sieben Bergleute gerettet“, steht oben. „Ein Mann gräbt sich zu seinen Kameraden durch. Wie hat er das geschafft, fragen wir den Hauer E. Lüddecke. Er wischt sich das Gesicht ab und sagt: ‚Ganz allein“
+= “Seven miners saved,” it says at the top. “One man digs his way through to his mates. How did he do it, we ask the miner E. Lüddecke. He wipes his face and says: ‘All on my own”
+Dort hört die Spalte auf. Darunter steht eine Anzeige für Wintermäntel. Sie ist sehr groß.
+= There the column stops. Underneath it is an advertisement for winter coats. It is a very large one.
++griff rand18 wenn=griff:zeitung18.lesen18
+# Die Ränder
+= The edges
+Der Rahmen ist aus Goldpapier. Aber der Schnitt darunter ist gerade und glatt. Du hast in diesem Jahr viele glatte Schnitte gesehen. Man bekommt einen Blick dafür.
+= The frame is gold paper. But the cut underneath is straight and smooth. You have seen a lot of smooth cuts this year. You get an eye for them.
+@fakt f_zeitung18 schrift
+# „Ganz allein“
+= “All on my own”
+Die Zeitung von damals hört mitten in der Antwort auf. „Ganz allein“, sagt der Bergmann E. Lüddecke, und dann kommt eine Anzeige für Wintermäntel.
+= The newspaper of the day stops in the middle of the answer. “All on my own,” says the miner E. Lüddecke, and then there is an advertisement for winter coats.
+- Es fehlt: das Anführungszeichen am Ende
+= Missing: the closing quotation mark
+- Und vielleicht noch etwas
+= And maybe something else
+
+@stelle zeichen18 ort=an_der_zeichentafel wenn=f_weg18
+# Die Tafel mit den Klopfzeichen
+= The board with the knock signals
+Fünf Reihen, fünf Spalten, fünfundzwanzig Buchstaben. Darüber steht: „Unter Tage ruft man nicht. Unter Tage klopft man.“
+= Five rows, five columns, twenty-five letters. Above it says: “Below ground you don’t shout. Below ground you knock.”
++griff lernen18 gibt=f_zeichen18
+# Wie man durch Stein redet
+= How to talk through stone
+Erst klopft man die Reihe, dann die Spalte. Das J fehlt. „Wer unter Tage ‚Ja‘ sagen will, soll nicken“, steht darunter.
+= First you knock the row, then the column. There is no J. “If you want to say ‘just a moment’ below ground, just take a moment,” it says underneath.
+Ganz unten stehen noch drei kurze Zeichen. Einmal heißt: Halt. Zweimal heißt: Weiter. Dreimal heißt: Ich bin da.
+= Right at the bottom are three short signals. One means: stop. Two means: carry on. Three means: I am here.
+@fakt f_zeichen18 schrift
+# Klopfzeichen
+= Knock signals
+Unter Tage klopft man: erst die Reihe, dann die Spalte. Und dreimal heißt: Ich bin da.
+= Below ground you knock: first the row, then the column. And three times means: I am here.
+
+@stelle modell18 ort=am_grubenmodell wenn=f_weg18,!ereignis:abend18
+# Das Modell der Grube
+= The model of the mine
+Gänge aus Draht, Schächte aus Strohhalmen, ein Berg aus Pappe. Eine Schulklasse hat es gebaut. Im tiefsten Schacht sitzt ein Gummibärchen.
+= Tunnels made of wire, shafts made of straws, a mountain made of cardboard. A school class built it. In the deepest shaft sits a jelly bear.
++griff luft18 gibt=m_modell18
+# Der dünnste Draht
+= The thinnest wire
+Ein Draht geht nicht zur Grube hinunter, sondern hinauf, bis unter die Burg. Daran hängt ein Schildchen: „Wetterstollen. Für die Luft. Zu, seit immer.“
+= One wire doesn’t lead down into the mine but up, to just below the castle. A little label hangs on it: “Air tunnel. For the air. Closed, always has been.”
+
+@stelle vitrine18b ort=an_der_grubenvitrine wenn=f_weg18
+# Was von der Grube übrig ist
+= What is left of the mine
+Ein Helm, eine Trillerpfeife, ein Teller mit Rand, sieben Blechmarken mit Namen. „Jeder nimmt seine mit hinunter“, steht da, „und jeder hängt sie oben wieder auf.“
+= A helmet, a whistle, a plate with a rim, seven tin tags with names on them. “Everybody takes their own down,” it says, “and everybody hangs it up again at the top.”
++griff marken18
+# Die sieben Marken
+= The seven tags
+„Wenzel.“ „Stiefel.“ „Der Lange.“ „Kurzer.“ „Bruno.“ „Bruno zwei.“ „Meister.“ Es sind nur Grubennamen. Eckehard Lüddecke ist nicht dabei.
+= “Wenzel.” “Boots.” “The Long One.” “Shorty.” “Bruno.” “Bruno Two.” “Master.” They are all mine names. Eckehard Lüddecke is not among them.
+
+// ------------------------------------------------------------- Moser und die Bürgermeisterin
+@gespraech moser wenn=f_weg18,!ereignis:abend18
+Herbert Moser steht am Brunnen und hat den größten Schreibblock dabei, den es im Tal zu kaufen gibt. Er braucht dafür beide Arme.
+= Herbert Moser is standing by the well with the largest writing pad you can buy in the valley. It takes both his arms.
+moser: Seit dem Winter schreibe ich alles auf große Blätter. Dann passt auch das hin, was am Ende kommt.
+= Since the winter I have written everything on large sheets. That way there’s room for what comes at the end.
++thema blatt_m18
+# Was haben Sie bis jetzt aufgeschrieben?
+= What have you written down so far?
+moser: „Lampe weg.“ Und darunter: „Mann weg.“ Das sind zwei Sätze. Ich habe extra einen Strich dazwischengemacht. Sonst liest jemand einen daraus.
+= “Lamp gone.” And underneath: “Man gone.” Those are two sentences. I drew a line between them on purpose. Otherwise somebody will read them as one.
+moser: Ich muss trotzdem bis morgen um zwölf wissen, ob das ein Diebstahl ist. Um zwölf ist das Radio da. Dann hört es der ganze Harz.
+= All the same, I have to know by twelve tomorrow whether this is a theft. At twelve the radio’s here. Then the whole of the Harz will hear.
++thema wo_m18
+# Wo haben Sie schon gesucht?
+= Where have you looked?
+moser: Turm, Gewölbe, Wehrgang, Zwinger. Am Zwinger ist unten ein Gitter in der Mauer, da kommt ein Bach heraus. Abgeschlossen, verrostet, und der Fuchs hat mich angesehen.
+= Tower, vault, wall walk, outer ward. In the outer ward there’s a grating at the bottom of the wall, where a stream comes out. Locked, rusty, and the fox gave me a look.
++zeige f_nagel18
+moser: Ein halber Satz. Davon habe ich genug für ein ganzes Leben. Ich schreibe ihn auf, aber ich lasse links Platz.
+= Half a sentence. I’ve had enough of those to last me a lifetime. I’ll write it down, but I’ll leave room on the left.
++nichts
+moser: Das passt nicht auf mein Blatt. Und mein Blatt ist groß.
+= That doesn’t fit on my sheet. And my sheet is large.
+
+@ziel z_buerger18 wenn=f_weg18 fertig=gruss:thekla
+# Die Bürgermeisterin steht am Rednerpult und plant.
+= The mayor is standing at the lectern, planning.
+? Sie ist im Hof, beim Mikrofon.
+= She is in the courtyard, by the microphone.
+@gespraech thekla wenn=f_weg18,!ereignis:abend18
+Doktor Thekla Harnisch hat ein Klemmbrett, einen Ersatzstift und einen Ersatz für den Ersatzstift. Auf dem Klemmbrett liegt ein Plan. Darunter liegt noch einer.
+= Dr. Thekla Harnisch has a clipboard, a spare pen and a spare for the spare pen. There is a plan on the clipboard. Under it there is another one.
+thekla: Sie sind die Detektei. Gut. Ich habe Sie von zwei bis vier eingeplant. Es ist zehn nach zwei.
+= You are the detective agency. Good. I’ve scheduled you from two until four. It is ten past two.
+ich: Hier oben sagen wir du.
+= Up here we use first names.
+thekla: Sie vielleicht. Ich bin im Dienst.
+= Perhaps you do. I am on duty.
++thema plan18
+# Was ist, wenn er bis morgen nicht auftaucht?
+= What if he hasn’t turned up by tomorrow?
+thekla: Dann gilt Plan zwei. Plan zwei ist ein leerer Stuhl und eine kurze Rede. Ich halte viel von Stühlen. Die laufen nicht weg.
+= Then we use plan two. Plan two is an empty chair and a short speech. I think highly of chairs. They don’t run away.
++thema lampe_t18 wenn=f_lampe18
+# Woher haben Sie die kleine Lampe?
+= Where did you get the little lamp?
+thekla: Familienbesitz. Mein Großvater war Bergmann. Das waren hier alle Großväter.
+= It’s been in the family. My grandfather was a miner. So were all the grandfathers here.
+ich: Und das F?
+= And the F?
+Sie sieht auf das Klemmbrett. Der Stift in ihrer Hand macht einen kleinen Punkt, wo keiner hingehört.
+= She looks at her clipboard. The pen in her hand makes a little dot where there shouldn’t be one.
+thekla: Für „Festakt“.
+= For “festivities”.
++thema keller_t18 wenn=f_brote18
+# Waren Sie bei der Suche auch unten im Gewölbe?
+= When you were searching, did you go down to the vault as well?
+thekla: Ich habe jemanden hinuntergeschickt. Kellerluft. Sie verstehen. Meine Frisur.
+= I sent somebody down. Cellar air. You understand. My hair.
+Ihre Haare liegen glatt wie ein Protokoll. Der Wind hat sich den ganzen Tag darum bemüht und nichts erreicht.
+= Her hair lies as smooth as a set of minutes. The wind has been working on it all day and got nowhere.
++zeige f_nagel18
+Sie liest den Zettel. Sie liest ihn länger, als zwei Wörter dauern.
+= She reads the slip. She takes longer over it than two words need.
+thekla: Und wo ist der erste?
+= And where is the first one?
+ich: Woher wissen Sie, dass es einen ersten gibt?
+= How do you know there is a first one?
+thekla: Es fängt klein an. Ich war gut in Deutsch.
+= It starts with a small letter. I was good at school.
++zeige f_zeitung18
+thekla: Kenne ich. Das kennt hier jedes Kind.
+= I know it. Every child here knows it.
+Ihre Stimme ist ganz ruhig. Nur das Klemmbrett hält sie jetzt vor sich wie eine Tür.
+= Her voice is quite calm. Only now she is holding the clipboard in front of her like a door.
++nichts
+thekla: Das steht nicht im Plan. In keinem von beiden.
+= That is not in the plan. Not in either of them.
+
+// ------------------------------------------------------------- Stiefel
+@ziel z_stiefel18 wenn=f_zeitung18 fertig=f_sieben18
+# Einer der sieben Männer sitzt im Hof und hat eine Tuba dabei.
+= One of the seven men is sitting in the courtyard, and he has a tuba with him.
+? Er sitzt vorn links, neben der Tuba. Die Tuba hat den besseren Stuhl.
+= He is on the left at the front, next to the tuba. The tuba has the better chair.
+@gespraech stiefel wenn=f_weg18,!raetsel:r_klopfen18
+Er trägt den schwarzen Kittel mit den goldenen Knöpfen. Seine Hände sind so groß wie Teller. Er nimmt deine und verliert sie kurz darin.
+= He is wearing the black tunic with the gold buttons. His hands are the size of plates. He takes yours and loses it in there for a moment.
+stiefel: Horst Klapproth. Aber wenn du Horst rufst, dreht sich keiner um. Stiefel. Weil ich immer alle anhabe, sagt meine Frau.
+= Horst Klapproth. But if you shout Horst, nobody turns round. Boots. On account of I’ve always got them on, my wife says.
++thema schicht18 gibt=f_sieben18
+# Du warst einer von den sieben?
+= You were one of the seven?
+stiefel: War ich. Es hat gerumst, dann war es still, dann war es dunkel. Und zwar so dunkel, dass du nicht weißt, ob du die Augen auf hast.
+= I was. There was a bang, then it was quiet, then it was dark. And I mean so dark that you don’t know whether your eyes are open.
+stiefel: Der Wenzel, unser Steiger, sagt: „Jeder fasst einen an.“ Also fassen wir uns an. Ich steh ganz vorn und strecke die Hand ins Nichts.
+= Wenzel, our foreman, says: “Everybody hold on to somebody.” So we hold on. I’m right at the front, and I stretch out my hand into nothing.
+stiefel: Und da nimmt sie einer.
+= And somebody takes it.
+Er zeigt dir die Hand, als könnte man es noch sehen.
+= He shows you the hand, as if you could still see it.
+stiefel: Der sagt kein Wort. Der zieht nur. Und wir hinterher, am Wasser entlang, bis wir im Zwinger im Schnee stehen. Und wie ich mich umdreh, ist da keiner.
+= Doesn’t say a word. Just pulls. And we go after it, along the water, until we’re standing in the outer ward in the snow. And when I turn round, there’s nobody there.
++thema moench18 wenn=f_sieben18
+# Und wer war es?
+= And who was it?
+stiefel: Der Bergmönch. Das ist der Geist vom Berg. Der kommt, wenn es ernst ist. Steht aber nicht in der Zeitung. Die haben gesagt, das können sie nicht drucken.
+= The Mountain Monk. That’s the spirit of the mountain. Comes when things are serious. It isn’t in the paper, though. They said they couldn’t print that.
+stiefel: Und er hinkt. Das weiß auch keiner. Tapp, tock. Tapp, tock. Ein Fuß weich, ein Fuß hart. Den ganzen Weg.
+= And he limps. Nobody knows that either. Pat, tock. Pat, tock. One foot soft, one foot hard. All the way.
++thema tausch18 wenn=f_sieben18
+# War der Burgwart denn bei euch da unten?
+= So was the warden down there with you?
+stiefel: Der? Der war oben! Eigentlich war er dran. Aber meine Frau hatte ihren Geburtstag am Tag drauf, da haben wir getauscht. Er hat gesagt: „Geh du, Stiefel. Dann bist du morgen frei.“
+= Him? He was up top! It should have been his turn. But it was my wife’s birthday the day after, so we swapped. He said: “You go, Boots. Then you’ll have tomorrow off.”
+stiefel: Das trägt der mir heute noch nach. Also sich. Er trägt es sich nach. Obwohl wir alle rausgekommen sind. Alle sieben.
+= He still holds it against me. Against himself, I mean. He holds it against himself. Although we all got out. All seven of us.
++zeige f_zeitung18
+stiefel: Ja. „Ganz allein.“ Hab ich nie verstanden. Allein war da keiner. Wir waren so viele, dass wir uns auf die Füße getreten sind.
+= Yes. “All on my own.” I never understood that. Nobody was on their own down there. There were so many of us that we were treading on each other’s feet.
++zeige f_lampe18
+stiefel: So eine kleine? Die hat uns die Grube mal für die Kinder gemacht. Zu Weihnachten. Jeder hat eine gekriegt, für seine Lütten.
+= A little one like that? The mine had those made for the children once. For Christmas. We each got one, for our little ones.
++nichts
+stiefel: Kann man da reinblasen? Nein? Dann kenn ich mich nicht aus.
+= Can you blow into it? No? Then it’s not my field.
+@fakt f_sieben18 aussage
+# Eine Hand im Dunkeln
+= A hand in the dark
+Stiefel stand ganz vorn. Jemand nahm seine Hand, sagte kein Wort und zog die sieben Männer am Wasser entlang bis in den Zwinger. Danach war niemand mehr da.
+= Boots was right at the front. Somebody took his hand, didn’t say a word and pulled the seven men along the water to the outer ward. Afterwards there was nobody there.
+
+// ------------------------------------------------------------- Der kleine Ritter
+@stelle ritter18 ort=am_kleinen_ritter wenn=f_weg18
+# Der kleine Ritter
+= The little knight
+Neben Kunibert steht eine Rüstung für ein Kind. Auf dem Schild steht: „Siebzehntes Jahrhundert.“ Darunter hat Merle geschrieben: „Der Helm passt nicht!“
+= Next to Kunibert stands a suit of armour for a child. The label says: “Seventeenth century.” Underneath Merle has written: “The helmet doesn’t fit!”
++griff helm18 raetsel=r_ritter18
+# Den Helm genau ansehen
+= Take a close look at the helmet
++griff winken18
+# Dem kleinen Ritter die Hand geben
+= Shake the little knight’s hand
+Der Handschuh wackelt. Jemand hat ihn von innen mit Watte ausgestopft, damit man sich nicht klemmt.
+= The gauntlet wobbles. Somebody has padded it with cotton wool on the inside, so that nobody pinches their fingers.
+@raetsel r_ritter18 art=handgriff gibt=f_helm18
+# Ein Helm aus einem anderen Jahrhundert
+= A helmet from another century
+Innen liegt Staub. Nimm zuerst den Pinsel.
+= It is dusty inside. Use the brush first.
+$ handgriff: "nahaufnahme"
+$ grund: "leinen"
+$ rahmen: "kiste"
+$ menge: 3
+$ streu: []
++fund riemen18 was=seil x=26 y=30 gross=1.3 sicht=lupe
+# Der Kinnriemen
+= The chin strap
+Er ist dreimal geknotet, damit er kurz genug wird. Ein Bergmann hat kein Kinn, für das man drei Knoten braucht.
+= It has been knotted three times to make it short enough. No miner has a chin that needs three knots.
++fund zeitung18a was=zeitung x=64 y=34 gross=1.5 sicht=lupe
+# Zerknülltes Papier
+= Crumpled paper
+Jemand hat den Helm innen ausgestopft, damit er einem kleinen Kopf nicht über die Augen rutscht. Das Papier ist vom Barbaratag.
+= Somebody has padded the inside, so that the helmet won’t slip over the eyes of a small head. The paper is from Saint Barbara’s Day.
++fund russ18 was=kohle x=40 y=70 gross=0.9 sicht=pinsel
+# Ein Abdruck aus Kohlenstaub
+= A print in coal dust
+Ein Daumen, ganz vorn am Rand. Deiner ist doppelt so groß.
+= A thumb, right at the front edge. Yours is twice the size.
++fund name18 was=zettel x=76 y=72 gross=1.0 sicht=lampe
+# Ein Zettel, innen am Leder
+= A slip of paper, inside on the leather
+Dicker Bleistift: „Nicht putzen.“ Der Burgwart putzt sonst alles, sogar die Regentonne.
+= Thick pencil: “Do not polish.” The warden polishes everything else, even the rain barrel.
++ende
+Das ist ein echter Grubenhelm. Jemand hat ihn für ein Kind passend gemacht, in großer Eile. Und der Burgwart hat ihn dem kleinsten Ritter aufgesetzt, den er hatte.
+= This is a real miner’s helmet. Somebody made it fit a child, in a great hurry. And the warden put it on the smallest knight he had.
+@fakt f_helm18 ding
+# Der Helm, der nicht passt
+= The helmet that doesn’t fit
+Der kleine Ritter trägt einen Grubenhelm. Er ist mit einer Zeitung vom Barbaratag ausgestopft, damit er auf einen Kinderkopf passt.
+= The little knight is wearing a miner’s helmet. It is padded with a newspaper from Saint Barbara’s Day to make it fit a child’s head.
+
+// ------------------------------------------------------------- Die verborgene Tür
+@ziel z_tuer18 wenn=f_brote18,f_schritte18,f_lampe18 fertig=raetsel:r_tuer18
+# Der Burgwart ging in die Speisekammer und kam nicht wieder heraus. Woher kommt der Wind?
+= The warden went into the pantry and never came out. Where does the wind come from?
+? Such hinten in der Speisekammer, beim Einmachregal.
+= Search at the back of the pantry, by the shelf of preserves.
+@stelle regal18 ort=am_einmachregal wenn=f_brote18,f_schritte18,f_lampe18,!ereignis:abend18
+# Das Einmachregal
+= The shelf of preserves
+Birnen, Bohnen, Birnen. Es riecht nach Dill und ein wenig nach Stein. Unten an der Leiste zittert eine Staubflocke.
+= Pears, beans, pears. It smells of dill and a little of stone. Down by the skirting a bit of fluff is trembling.
++griff boden18
+# Den Boden ansehen
+= Look at the floor
+Ein heller Bogen auf den Steinen. Dieses Regal ist schon oft zur Seite gegangen. Es ist nur nie dabei gesehen worden.
+= A pale curve on the flagstones. This shelf has often stepped aside. It has just never been seen doing it.
++griff schieben18 gibt=m_regal18
+# Schieben
+= Push
+Es läuft auf kleinen Rollen, frisch geölt. Kein einziges Glas klirrt. Dahinter ist eine Tür aus Eisen, so niedrig, als wäre sie für jemanden gemacht, der noch wächst.
+= It runs on small castors, freshly oiled. Not a single jar clinks. Behind it is an iron door, so low that it might have been made for somebody who is still growing.
+@ding kleine_tuer zu=raetsel:r_tuer18
+! Abgeschlossen. Es zieht durch das Schlüsselloch, ein und aus.
+= Locked. There is a draught through the keyhole, in and out.
+@stelle tuer18 ort=vor_der_kleinen_tuer wenn=m_regal18,!raetsel:r_tuer18
+# Die kleine eiserne Tür
+= The small iron door
+Auf dem Eisen steht mit Kreide: „Bitte bücken.“ Und darunter, kleiner und viel älter: „Muss ich nicht.“
+= In chalk on the iron it says: “Please mind your head.” And underneath, smaller and much older: “Don’t need to.”
++griff schloss18 raetsel=r_tuer18
+# Das Schloss öffnen
+= Open the lock
+@raetsel r_tuer18 art=handgriff
+# Gehört zu nichts
+= Belongs to nothing
+Der Schlüssel dazu fehlt. Mach es selbst.
+= The key for it is missing. Do it yourself.
+$ handgriff: "dietrich"
+$ stifte: 5
+$ schwer: "mittel"
+$ schloss: "eisen"
++ende
+Es klickt fünfmal. Dann schwingt die Tür von allein auf, und die Burg holt Luft.
+= It clicks five times. Then the door swings open by itself, and the castle takes a breath.
+
+@ereignis abend18 wenn=raetsel:r_tuer18,f_sieben18,gruss:thekla zeit=abend zu=vor_der_kleinen_tuer
+# Hinter den Birnen
+= Behind the pears
+Hinter der Tür ist es schwarz. Kalte Luft streicht dir über die Schuhe, als wollte sie sehen, wer da ist.
+= Behind the door it is black. Cold air brushes over your shoes, as if it wanted to see who was there.
+merle: Ein Wetterstollen! Fun Fact: Der ist seit zweihundert Jahren zu. Steht in jedem Buch. Offenbar hat ihn keiner gelesen, der hier wohnt.
+= An air tunnel! Fun fact: it’s been closed for two hundred years. It says so in every book. Evidently nobody who lives here has read them.
+Sie beugt sich vor. Dann beugt sie sich sehr schnell wieder zurück.
+= She leans forward. Then she very quickly leans back again.
+merle: Ich halte die Tür auf. Das ist auch eine Aufgabe. Einer muss die Tür aufhalten, sonst ist es ja nur ein Loch.
+= I’ll hold the door. That’s a job too. Somebody has to hold the door, or else it’s just a hole.
+Irgendwo oben läutet die Glocke von Silberhau. Es ist Abend geworden. In dieser Burg merkt man das zuletzt.
+= Somewhere above, the bell of Silberhau is ringing. Evening has come. In this castle you are always the last to notice.
++personen merle=am_einmachregal fatma=am_punschkessel kamil=am_kuchentisch adnan=vor_der_buehne rojda=14.5/8.5 moser=am_torsofa thekla=an_der_dritten_zinne stiefel=18.5/19.5
+
+// ============================================================= Zweiter Akt: Die Nacht
+@ziel z_lampen18 wenn=ereignis:abend18 fertig=raetsel:r_lampen18
+# Der Stollen ist stockdunkel. Neben der Tür steht eine Kiste mit alten Grubenlampen.
+= The tunnel is pitch dark. Beside the door stands a box of old miners’ lamps.
+? Geh durch die kleine Tür in der Speisekammer.
+= Go through the small door in the pantry.
+@stelle dunkel18 ort=hinter_der_kleinen_tuer wenn=ereignis:abend18
+# Die Lampenkiste
+= The box of lamps
+Lauter kleine Lampen, alle gefüllt, alle geputzt. Auf dem Deckel steht: „Geleucht. Für die, die noch unterwegs sind.“
+= Lots of little lamps, all filled, all polished. On the lid it says: “Lamps. For those who are still on their way.”
++griff haengen18 raetsel=r_lampen18
+# Lampen aufhängen
+= Hang up the lamps
+@raetsel r_lampen18 art=handgriff
+# Licht im Wetterstollen
+= Light in the air tunnel
+Mach es hell bis in den letzten Winkel.
+= Make it bright, down to the last corner.
+$ handgriff: "lampen"
+$ feld: [".Z....", "...0.1", "#.....", "......", "..2.1#", "1.....", "A.21.."]
+? Fang dort an, wo der Kreis am Fels ist. Daneben hängt nichts.
+= Start where there is a circle on the rock. Nothing hangs beside it.
+? Unten steht ein Fels mit zwei Strichen und rechts daneben noch einer. Also bleiben nur links und oben.
+= At the bottom is a rock with two strokes, and there is another rock to its right. So that leaves only left and above.
++ende
+Der Stollen liegt vor dir wie eine Straße am Abend. Am anderen Ende ist eine Tür aus Bohlen, und dahinter schimmert es golden.
+= The tunnel lies in front of you like a street in the evening. At the far end is a door made of planks, and behind it something glimmers gold.
+@ding stubentuer zu=raetsel:r_lampen18
+! Zu dunkel. Du findest nicht einmal die Klinke.
+= Too dark. You can’t even find the handle.
+@ding alte_lore
+Zwischen den Steinen liegt ein Zettel, eingesaugt und plattgedrückt: „Butter, Milch, Sicherungen, Sicherungen.“ Adnan wird sich freuen.
+= Among the stones lies a sheet of paper, sucked in and pressed flat: “Butter, milk, fuses, fuses.” Adnan will be pleased.
+
+@ziel z_stube18 wenn=raetsel:r_lampen18 fertig=f_acht18
+# Hinter der Bohlentür schimmert etwas.
+= Something is glimmering behind the plank door.
+? Die Tür ist ganz am Ende vom Stollen. Sieh dir das Lampenbrett an.
+= The door is right at the end of the tunnel. Look at the lamp board.
+@stelle brett18 ort=am_lampenbrett wenn=raetsel:r_lampen18
+# Das Lampenbrett
+= The lamp board
+Acht Haken in zwei Reihen. An sieben hängen Lampen, stumpf und staubig. Am achten hängt eine, die leuchtet wie ein Fenster von außen.
+= Eight hooks in two rows. On seven of them hang lamps, dull and dusty. On the eighth hangs one that shines like a window seen from outside.
++griff gold18 gibt=f_acht18
+# Die achte Lampe
+= The eighth lamp
+Das goldene Geleucht. Es ist nicht gestohlen. Es hängt nur da, wo es hingehört. Unter dem Haken steht ein Name, mit Kreide, in dicker Schrift: „Funke.“
+= The golden lamp. It hasn’t been stolen. It is simply hanging where it belongs. Under the hook there is a name, in chalk, in thick letters: “Firefly.”
++griff sieben18 gibt=m_namen18
+# Die anderen sieben
+= The other seven
+„Wenzel.“ „Stiefel.“ „Der Lange.“ „Kurzer.“ „Bruno.“ „Bruno zwei.“ „Meister.“ Überall liegt Staub, dick wie Filz. Nur am Haken von „Funke“ nicht. Den hat jemand jedes Jahr abgewischt.
+= “Wenzel.” “Boots.” “The Long One.” “Shorty.” “Bruno.” “Bruno Two.” “Master.” There is dust everywhere, as thick as felt. Except on the hook that says “Firefly”. Somebody has wiped it every year.
+@fakt f_acht18 ding
+# Der achte Haken
+= The eighth hook
+Unter der Burg hängt ein Brett mit acht Lampen. Sieben gehören den sieben Männern. Die achte ist das goldene Geleucht, und darunter steht „Funke“.
+= Under the castle hangs a board with eight lamps. Seven belong to the seven men. The eighth is the golden lamp, and below it stands the name “Firefly”.
+- F wie: Funke
+= F for: Firefly
+
+@ziel z_truhe18 wenn=f_acht18 fertig=f_buch18
+# In der Zechenstube steht eine Truhe mit zwei Rädchen. Was hat ein Steiger wohl eingeschlossen?
+= There is a chest with two little wheels in the miners’ parlour. What would a foreman lock away?
+? Sieben fuhren ein. Zähl noch einmal die Haken am Lampenbrett.
+= Seven went down. Count the hooks on the lamp board again.
+@stelle truhe18 ort=an_der_stubentruhe wenn=raetsel:r_lampen18
+# Die Truhe der Bergleute
+= The miners’ chest
+Schwarzes Holz, zwei Rädchen aus Messing. Über dem linken steht „Eingefahren“, über dem rechten „Ausgefahren“. So hat ein Steiger jeden Abend geprüft, ob alle wieder oben sind.
+= Black wood, two little brass wheels. Above the left one it says “Went down”, above the right one “Came up”. That is how a foreman checked every evening whether everybody was back up.
++griff raeder18 raetsel=r_truhe18
+# An den Rädchen drehen
+= Turn the wheels
+@raetsel r_truhe18 art=schloss gibt=f_buch18
+# Eingefahren, ausgefahren
+= Went down, came up
+Auf dem Deckel steht mit Kreide: „Barbaratag.“ Zwei Zahlen, mehr nicht. Das sollte einfach sein.
+= On the lid it says in chalk: “Saint Barbara’s Day.” Two numbers, nothing more. That should be easy.
+$ loesung: "78"
+? Wie viele Männer gingen an diesem Tag hinunter? Das weiß in Silberhau jeder.
+= How many men went down that day? Everybody in Silberhau knows that.
+? Sieben und sieben geht nicht auf. Wie viele Haken hat das Brett?
+= Seven and seven doesn’t open it. How many hooks are there on the board?
+? Hinunter fuhren sieben. Heraus kamen acht.
+= Seven went down. Eight came up.
+! Der Deckel springt auf. Obenauf liegt ein Schichtbuch, sauber geführt. Letzter Eintrag: „Eingefahren sieben. Ausgefahren acht. Nicht gefragt. W. Harnisch, Steiger.“
+= The lid springs open. On top lies a shift book, neatly kept. Last entry: “Went down, seven. Came up, eight. Didn’t ask. W. Harnisch, foreman.”
+! Zwischen den Seiten steckt eine Rechnung vom Schuhhaus am Markt. „Ein Paar Kinderstiefel, rot, Größe zweiunddreißig.“ Darunter dieselbe Schrift: „Das Kind sagt, der linke ist weg. Nicht gefragt.“
+= Between the pages is a bill from the shoe shop on the market square. “One pair of children’s boots, red, size thirteen.” Underneath, in the same hand: “The child says the left one is lost. Didn’t ask.”
+@fakt f_buch18 schrift
+# „Ausgefahren acht. Nicht gefragt.“
+= “Came up, eight. Didn’t ask.”
+Der Steiger hat gezählt: Sieben Männer fuhren ein, acht kamen heraus. Kurz darauf kaufte er rote Kinderstiefel, weil ein Kind den linken verloren hatte. Er hieß Wenzel Harnisch.
+= The foreman counted: seven men went down, eight came up. Soon afterwards he bought red children’s boots, because a child had lost the left one. His name was Wenzel Harnisch.
+
+// ------------------------------------------------------------- Es klopft
+@ereignis klopft18 wenn=f_acht18 zu=am_lampenbrett
+# Drei Schläge
+= Three knocks
+Du willst gerade die Hand nach der Lampe ausstrecken. Da klopft es.
+= You are just about to reach for the lamp. Then there is a knock.
+Dreimal. Nicht an der Tür. Im Fels.
+= Three times. Not at the door. In the rock.
+Hinten in der Zechenstube ist ein Spalt in der Wand, eine Handbreit und hoch wie ein Kind. Dahinter brennt Licht. Das Licht bewegt sich.
+= At the back of the miners’ parlour there is a crack in the wall, a hand’s breadth across and as high as a child. There is a light burning behind it. The light is moving.
+@ziel z_klopfen18 wenn=ereignis:klopft18 fertig=raetsel:r_klopfen18
+# Jemand klopft auf der anderen Seite vom Spalt.
+= Somebody is knocking on the other side of the crack.
+? Geh an den Spalt, ganz links in der Zechenstube.
+= Go to the crack, on the far left of the miners’ parlour.
+@stelle spalt18 ort=am_spalt wenn=raetsel:r_lampen18,!ereignis:tuer_e18
+# Der Spalt
+= The crack
+Er geht tief hinein und macht in der Mitte einen Knick. Man sieht das Licht, aber nicht, wer es hält. Eine Hand passt durch. Eine Schulter nicht.
+= It goes in deep and has a bend in the middle. You can see the light, but not who is holding it. A hand would fit through. A shoulder wouldn’t.
++griff klopfen18g wenn=ereignis:klopft18,!raetsel:r_klopfen18 raetsel=r_klopfen18
+# Zuhören und zurückklopfen
+= Listen and knock back
++griff rufen18 wenn=ereignis:klopft18,!raetsel:r_klopfen18
+# Einfach rufen
+= Simply shout
+Du rufst. Das Echo kommt von fünf Seiten zurück und bringt niemanden mit. Drüben klopft es einmal. Einmal heißt: Halt.
+= You shout. The echo comes back from five sides and brings nobody with it. On the other side there is one knock. One means: stop.
++griff warum18g wenn=ereignis:rede18
+# „Warum kommst du nicht heraus?“
+= “Why don’t you come out?”
+burgwart: Ich pass nicht durch. Hab ich schon mal probiert, vor dreißig Jahren. Da war ich schmaler und hab auch nicht durchgepasst.
+= I don’t fit through. I tried it once, thirty years ago. I was narrower then, and I didn’t fit through either.
+ich: Und wie bist du dann da hineingekommen?
+= Then how did you get in there?
+burgwart: Von der anderen Seite. Ich wollt mal sehen, wie das von hier aussieht.
+= From the other side. I wanted to see what it looks like from here.
+ich: Und?
+= And?
+burgwart: Dunkel.
+= Dark.
++griff stimmt18g wenn=ereignis:rede18 gibt=f_stiefel18
+# „Was stimmt so nicht?“
+= “What wasn’t like that?”
+burgwart: Alles bis „ganz allein“ stimmt. Danach fehlt was.
+= Everything up to “all on my own” is right. After that something’s missing.
+burgwart: Da ist damals einer los, bevor ich „halt“ sagen konnt. Durch die Tür, durch den Stollen, hierher. Ich hinterher. Und wie ich ankomm, ist er schon halb durch den Spalt. Ich hab nur noch den Stiefel erwischt.
+= Somebody shot off that day before I could say “stop”. Through the door, through the tunnel, to this place. Me after them. And when I get here, they’re halfway through the crack already. All I caught was the boot.
+ich: Horst?
+= Boots? Horst, you mean?
+Es ist eine Weile still im Fels.
+= It is quiet in the rock for a while.
+burgwart: Nein. Den anderen.
+= No. The other kind.
++griff wer18g wenn=griff:spalt18.stimmt18g
+# „Wer war das?“
+= “Who was it?”
+burgwart: Sag ich nicht. Ich hab mein Wort gegeben. „Sag’s keinem“, hat’s geheißen. „Ehrenwort“, hab ich gesagt. Da steht kein Datum drauf.
+= I’m not saying. I gave my word. “Don’t tell anybody,” they said. “Word of honour,” I said. There’s no date on that.
+burgwart: Man kann einen nicht loben für was, das ein anderer gemacht hat. Dann sitzt man da vorn, und alle klatschen, und einer im Publikum weiß es.
+= You can’t praise a man for something somebody else did. There you sit at the front, and everybody claps, and one person in the audience knows.
++griff warten18g wenn=griff:spalt18.stimmt18g gibt=f_wartet18
+# „Auf wen wartest du?“
+= “Who are you waiting for?”
+burgwart: Auf den Achten. Ich muss erst fragen, ob ich darf.
+= For number eight. I have to ask first whether I’m allowed.
+burgwart: Gestern steht da ein Geleucht in der Vitrine. Vergoldet, mit einem F unten drauf. Das kenn ich doch. Das hab ich selbst gegeben. Also ist er hier. Also will er mir was sagen.
+= Yesterday there’s a lamp in the display case. Gilded, with an F on the bottom. I know that lamp. I gave it away myself. So number eight is here. So number eight wants to tell me something.
+ich: Und dann?
+= And then?
+burgwart: Dann hab ich’s an den Haken gehängt. Damit er weiß, dass ich’s weiß. Und jetzt wart ich, dass er kommt.
+= Then I hung it on the hook. So that number eight knows that I know. And now I’m waiting for them to come.
+Zwei Leute geben sich seit gestern Zeichen. Keiner von beiden ist auf die Idee gekommen, etwas zu sagen.
+= Two people have been giving each other signs since yesterday. It hasn’t occurred to either of them to say anything.
++griff dose18g wenn=ereignis:rede18 gibt=f_dosezu18
+# „Was ist in der Dose?“
+= “What’s in the tin?”
+Es scharrt. Ein Besenstiel schiebt die Kaffeedose durch den Spalt. Um den Knick herum braucht er drei Versuche und ein Wort, das du nicht verstehst.
+= There is a scraping noise. A broomstick pushes the coffee tin through the crack. It takes three tries to get it round the bend, and one word that you don’t catch.
+burgwart: Ich hab zwei Zettel geschrieben. Den ersten hat wer eingesteckt. Nimm die Dose mit und stell sie oben hin. Bis zwölf liegt er drin. Dann frag ich nicht, wer.
+= I wrote two slips. Somebody has pocketed the first one. Take the tin and put it somewhere upstairs. By twelve it’ll be in there. Then I won’t ask who.
+burgwart: Aber mach sie vorher leer. Da liegt noch was von mir drin.
+= But empty it first. There’s still something of mine in it.
++griff licht18g wenn=ereignis:rede18 gibt=m_bitte18
+# „Brauchst du irgendetwas?“
+= “Is there anything you need?”
+burgwart: Brote hab ich. Gurken hab ich. Aber gestern war das Geleucht am Brunnen aus. Ich hab hier gesessen und bin nicht drangekommen.
+= I’ve got sandwiches. I’ve got gherkins. But yesterday the lamp over the well was out. I was sitting here and couldn’t get to it.
+burgwart: Das geht nicht zweimal, Geburtstag. Mach du es an. Vielleicht ist noch wer unterwegs.
+= That can’t happen twice, Birthday. You light it. Maybe there’s still somebody on their way.
+@raetsel r_klopfen18 art=handgriff
+# Jemand klopft
+= Somebody is knocking
+Finde heraus, was von drüben kommt, und antworte.
+= Work out what is coming from the other side, and answer.
+$ handgriff: "klopfen"
++klopft
+# WER
+= WHO
+Da will jemand wissen, wer hier ist.
+= Somebody wants to know who is here.
++klopfe
+++wort
+# GEIST
+= GHOST
+Drüben klopft es einmal. Halt. Den Witz kennt man dort schon.
+= One knock on the other side. Stop. They know that joke already.
+++wort gut=ja
+# ICH
+= ME
+Drüben denkt jemand nach. „Ich“ kann ja jeder sein.
+= Somebody on the other side is thinking. “Me” could be anybody.
+++wort
+# MOSER
+= MOSER
+Drüben geht das Licht aus. Dann wieder an, ganz klein. Versuch es lieber mit der Wahrheit.
+= On the other side the light goes out. Then on again, very small. Better try the truth.
++klopft
+# HM
+= HM
+Das kann nur einer sein.
+= That can only be one person.
++klopfe
+++wort gut=ja
+# KOMM
+= COME
+Drüben kratzt sich jemand am Bart. Man hört es durch zwei Meter Fels.
+= Somebody on the other side is scratching a beard. You can hear it through two metres of rock.
+++wort
+# DIEB
+= THIEF
+Ein Schlag, sehr laut. Halt. Das war nicht nett.
+= One knock, very loud. Stop. That wasn’t kind.
++klopft
+# NEIN
+= NO
+Das ist deutlich.
+= That is clear.
++klopfe
+++wort gut=ja
+# WARUM
+= WHY
+Lange kommt nichts. Dann klopft es wieder, langsamer als vorher.
+= For a long time nothing comes. Then the knocking starts again, slower than before.
++klopft
+# WORT
+= WORD
+Der Burgwart hat jemandem sein Wort gegeben.
+= The warden has given somebody his word.
+? Zähl zuerst, in welcher Reihe der Buchstabe steht, dann, an welcher Stelle.
+= First count which row the letter is in, then its place in the row.
++ende
+Er hat jemandem sein Wort gegeben, und er hält es. Er hält es offenbar seit dreißig Jahren.
+= He has given somebody his word, and he is keeping it. It seems he has been keeping it for thirty years.
+
+@ereignis rede18 wenn=raetsel:r_klopfen18 zu=am_spalt
+# Eine Stimme im Stein
+= A voice in the stone
+burgwart: So. Jetzt tun mir die Finger weh. Glück auf, Geburtstag.
+= Right. Now my fingers hurt. Glück auf, Birthday.
+Die Stimme kommt tief aus dem Berg und klingt sehr gemütlich. Man hört, dass sie sitzt.
+= The voice comes from deep inside the mountain and sounds very comfortable. You can hear that it is sitting down.
+ich: Oben suchen dich acht Leute und ein Polizist.
+= There are eight people and a police officer looking for you up there.
+burgwart: Hm. Sag ihnen, mir geht’s gut. Sag nicht, wo. Willst du ein Brot? Ich kann’s dir durchschieben, aber dann ist es flach.
+= Hm. Tell them I’m fine. Don’t tell them where. Do you want a sandwich? I can push it through to you, but then it’ll be flat.
+@fakt f_stiefel18 aussage
+# „Nur noch den Stiefel“
+= “All I caught was the boot”
+Damals lief jemand vor dem Burgwart durch den Stollen und schlüpfte durch den Spalt, durch den er nicht passte. Er bekam nur noch einen Stiefel zu fassen.
+= That day somebody ran through the tunnel ahead of the warden and slipped through the crack that he couldn’t fit through. All he caught hold of was a boot.
+@fakt f_wartet18 aussage
+# Er wartet auf den Achten
+= He is waiting for number eight
+Der Burgwart hat versprochen, nichts zu verraten. Er bleibt sitzen, bis der Achte kommt und ihm erlaubt, davon zu reden.
+= The warden promised not to tell. He is staying put until number eight comes and gives him leave to talk about it.
+@fakt f_dosezu18 ding
+# Die Kaffeedose
+= The coffee tin
+Der Burgwart hat dir seine Dose durch den Fels geschoben. Innen liegt etwas, das nicht klappert, sondern raschelt.
+= The warden pushed his tin through the rock to you. There is something inside that doesn’t rattle but rustles.
+
+// ------------------------------------------------------------- Was in der Dose liegt
+@ziel z_dose18 wenn=f_dosezu18 fertig=raetsel:r_dose18
+# Mach die Dose leer. Hinter dir steht ein Tisch.
+= Empty the tin. There is a table behind you.
+? Der Tisch steht mitten in der Zechenstube.
+= The table is in the middle of the miners’ parlour.
+@stelle dose18b ort=am_stubentisch wenn=f_dosezu18,!raetsel:r_dose18
+# Der Tisch der Bergleute
+= The miners’ table
+Sieben Kerben in der Kante, eine für jeden Ellenbogen. Hier kann man etwas auskippen.
+= Seven dents along the edge, one for each elbow. A good place to tip something out.
++griff kippen18 raetsel=r_dose18
+# Die Dose auskippen
+= Tip out the tin
+@raetsel r_dose18 art=handgriff gibt=f_unten18,f_streifen18
+# Acht Schnipsel Zeitung
+= Eight scraps of newspaper
+Leg die Schnipsel zusammen.
+= Put the scraps together.
+$ handgriff: "brief"
+$ teile: 8
+$ rand: "gerissen"
+$ schrift: "druck"
+$ format: "quer"
+$ papier: "e9dfc4"
++text
+hätt ich das nie geschafft.
+= I’d never have managed it.
+Da war noch wer. Kleiner als ich.
+= There was somebody else. Smaller than me.
+Den Namen sag ich nicht.
+= I’m not telling you the name.
+Ich hab mein Wort gegeben.
+= I gave my word.
++stelle kleiner18
+# Noch jemand
+= Somebody else
+Neben einem Burgwart ist fast jeder klein. Aber er sagt es so, als wäre es das Wichtigste daran.
+= Almost anybody is small next to the warden. But he says it as if that were the most important part.
+- Kleiner als ich.
+= Smaller than me.
++ende
+Der obere Rand ist nicht gerissen. Er ist geschnitten, gerade und glatt. Auf der Rückseite sind Wintermäntel, von innen.
+= The top edge isn’t torn. It has been cut, straight and smooth. On the back there are winter coats, from the inside.
+Ganz unten in der Dose klebt noch etwas: ein schmaler Streifen mit Zähnen an einer Seite. Die Schrift darauf kennst du. Sie ist sehr gerade.
+= Something else is stuck to the very bottom of the tin: a narrow strip with teeth along one edge. You know the handwriting. It is very straight.
+@fakt f_unten18 schrift
+# Der untere Rest der Zeitung
+= The bottom part of the newspaper
+„… hätt ich das nie geschafft. Da war noch wer. Kleiner als ich. Den Namen sag ich nicht. Ich hab mein Wort gegeben.“ Der Burgwart hat selbst darum gebeten, dass es niemand liest.
+= “… I’d never have managed it. There was somebody else. Smaller than me. I’m not telling you the name. I gave my word.” It was the warden himself who asked for nobody to read it.
+@fakt f_streifen18 schrift bleibt
+# Der Streifen aus Buch achtundsechzig
+= The strip from book sixty-eight
+Er lag in der Kaffeedose, unter der halben Zeitung.
+= It was in the coffee tin, underneath half a newspaper.
+- Von wem: E. Lüddecke, Burgwart
+= Who from: E. Lüddecke, warden
+- Welche Zeile macht ihm Angst: alle nach „ganz allein“
+= Which line frightens him: every one after “all on my own”
+- Er sagt: „Ich hab’s doch versprochen.“
+= He says: “But I promised.”
+@schluss f_zeitung18,f_unten18 gibt=f_ganz18
+„Ganz allein hätt ich das nie geschafft.“ Drei Wörter mehr, und aus einem Helden werden zwei.
+= “All on my own I’d never have managed it.” A few words more, and one hero turns into two.
+@fakt f_ganz18 gedanke
+# Es waren zwei
+= There were two of them
+Er hat nie behauptet, dass er allein war. Er hat das Gegenteil gesagt. Es wurde nur nicht gedruckt.
+= The warden never claimed to have been alone. He said the opposite. It just wasn’t printed.
+
+@ziel z_ritter18 wenn=f_buch18 fertig=f_helm18
+# Rote Kinderstiefel. Im Turm steht eine Rüstung für ein Kind, und Merle sagt, der Helm passt nicht.
+= Red children’s boots. In the tower there is a suit of armour for a child, and Merle says the helmet doesn’t fit.
+? Der kleine Ritter steht neben Kunibert.
+= The little knight stands next to Kunibert.
+@ziel z_kind18 wenn=f_buch18,f_helm18 fertig=f_kind18
+# Sieben fuhren ein, acht kamen heraus. Leg im Notizbuch das Schichtbuch und den Helm nebeneinander.
+= Seven went down, eight came up. Put the shift book and the helmet side by side in your notebook.
+? Beides passt zu jemandem, der noch wächst.
+= Both of them fit somebody who is still growing.
+@schluss f_helm18,f_buch18 gibt=f_kind18
+Ein Helm, für einen kleinen Kopf ausgestopft. Rote Stiefel, Größe zweiunddreißig. Der Achte war kein Bergmönch. Der Achte war ein Kind.
+= A helmet, padded for a small head. Red boots, size thirteen. Number eight was no Mountain Monk. Number eight was a child.
+@fakt f_kind18 gedanke
+# Der Achte war ein Kind
+= Number eight was a child
+Es passte durch den Spalt, durch den der Burgwart nicht passte. Es fand sieben Männer im Dunkeln und brachte sie hinaus. Mit nur einem Stiefel.
+= It fitted through the crack that the warden couldn’t fit through. It found seven men in the dark and brought them out. With only one boot.
+@ziel z_funke18 wenn=f_kind18 fertig=f_funke18
+# Wer war das Kind? Der Steiger hat ihm Stiefel gekauft, und jemand hat seine Lampe aufgehoben.
+= Who was the child? The foreman bought it boots, and somebody kept its lamp.
+? Lies noch einmal, wer das Schichtbuch geführt hat. Und wer die kleine Lampe gebracht hat.
+= Look again at who kept the shift book. And who brought the little lamp.
+@schluss f_kind18,f_lampe18 gibt=f_funke18
+Der Steiger hieß Harnisch und kaufte Kinderstiefel. Die Lampe mit dem F kam in einem Handtuch, und gebracht hat sie eine Frau, die auch Harnisch heißt. Sie wollte nicht, dass man das F wegputzt.
+= The foreman’s name was Harnisch, and he bought children’s boots. The lamp with the F came in a towel, brought by a woman whose name is Harnisch too. She didn’t want the F polished away.
+@fakt f_funke18 gedanke
+# Funke
+= Firefly
+Doktor Thekla Harnisch, Bürgermeisterin von Silberhau, hat vor gut dreißig Jahren sieben Männer aus dem Berg geholt. Sie muss ungefähr neun gewesen sein.
+= Dr. Thekla Harnisch, mayor of Silberhau, got seven men out of the mountain a good thirty years ago. She must have been about nine.
+
+// ------------------------------------------------------------- Der Abend in der Burg
+@ziel z_brunnen18 wenn=m_bitte18 fertig=griff:brunnen18.anzuenden18
+# Zünde das Geleucht am Brunnen an. Vielleicht ist noch jemand unterwegs.
+= Light the lamp over the well. Maybe somebody is still on their way.
+? Der Brunnen steht mitten im Hof.
+= The well is in the middle of the courtyard.
+@stelle brunnen18 ort=am_brunnen wenn=m_bitte18,!ereignis:morgen18
+# Das Geleucht am Brunnen
+= The lamp over the well
+Es hängt an einem Haken, gerade so hoch, dass der Burgwart nicht hinaufsehen muss. Du musst dich strecken.
+= It hangs on a hook, just high enough for the warden not to have to look up. You have to stretch.
++griff anzuenden18 gibt=m_licht18
+# Anzünden
+= Light it
+Die Flamme wackelt, überlegt und bleibt. Der Hof wird klein und warm. Oben auf dem Wehrgang hat jemand die ganze Zeit an der dritten Zinne gestanden. Jetzt sieht dieser Jemand herunter.
+= The flame wavers, thinks it over and stays. The courtyard becomes small and warm. Up on the wall walk somebody has been standing by the third battlement all this time. Now that somebody is looking down.
+@ziel z_hinstellen18 wenn=raetsel:r_dose18 fertig=m_dosesteht18
+# Stell die Dose dorthin, wo jeder vorbeikommt.
+= Put the tin where everybody comes past.
+? Oben steht eine Vitrine, in der seit gestern Platz ist.
+= Upstairs there is a display case with some room in it since yesterday.
+@stelle leere_v18 ort=an_der_vitrine wenn=raetsel:r_dose18,!raetsel:r_folgen18
+# Die leere Vitrine
+= The empty display case
+Samt, Glas und ein kleines Schild: „Das goldene Geleucht. Für den Mann, der ganz allein …“
+= Velvet, glass and a little sign: “The golden lamp. For the man who, all on his own …”
++griff stellen18 gibt=m_dosesteht18
+# Die Dose hineinstellen
+= Put the tin in it
+Eine Kaffeedose auf rotem Samt. Du lässt den Deckel offen und das Glas auch. Mehr kann man für jemanden nicht tun, der etwas zurückgeben möchte.
+= A coffee tin on red velvet. You leave the lid open and the glass too. That is as much as you can do for somebody who wants to give something back.
+
+@ziel z_reihe18 wenn=f_acht18 fertig=raetsel:r_reihe18
+# Stiefel sitzt im Gewölbe vor dem Modell der Grube. Er hat etwas mitgebracht.
+= Boots is sitting in the vault in front of the model of the mine. He has brought something with him.
+? Das Modell steht auf einem Tisch im Gewölbe.
+= The model stands on a table in the vault.
+@stelle figuren18 ort=am_grubenmodell wenn=ereignis:abend18,!raetsel:r_reihe18
+# Sieben Schachfiguren
+= Seven chessmen
+Stiefel hat sie aus der Tasche geholt und in die Gänge gestellt. Sie liegen schon wieder um. Seine Finger sind für Tuben gemacht.
+= Boots has taken them out of his pocket and stood them in the tunnels. They have fallen over again already. His fingers were made for tubas.
++griff aufstellen18 raetsel=r_reihe18
+# Ihm beim Aufstellen helfen
+= Help him line them up
+@raetsel r_reihe18 art=reihe gibt=f_reihe18
+# Wer ging hinter wem?
+= Who walked behind whom?
+„Ganz vorn ich“, sagt Stiefel. „Der Steiger geht als Letzter, immer. Der Kurze hat mich am Kittel gehalten. Bruno zwei lief hinter Bruno, aber der Lange war dazwischen, sonst zanken die. Und der Meister hat dem Wenzel auf die Füße getreten. Rückwärts.“
+= “Me at the front,” says Boots. “The foreman always goes last. Shorty was holding on to my tunic. Bruno Two was behind Bruno, but with the Long One in between, or else they squabble. And the Master trod on Wenzel’s feet. Backwards.”
++teile
+Stiefel
+= Boots
+Kurzer
+= Shorty
+Bruno
+= Bruno
+Der Lange
+= The Long One
+Bruno zwei
+= Bruno Two
+Meister
+= Master
+Wenzel, der Steiger
+= Wenzel, the foreman
+? Fang mit den beiden Enden an. Vorn steht Stiefel, hinten der Steiger.
+= Start with the two ends. Boots is at the front, the foreman at the back.
+? Der Meister steht direkt vor Wenzel. Dann bleibt für die zwei Brunos und den Langen nur noch die Mitte.
+= The Master stands directly in front of Wenzel. That only leaves the middle for the two Brunos and the Long One.
+! Stiefel macht die Augen zu und streckt die Hand aus. Er greift ins Leere, dorthin, wo der Achte sein müsste. Dann stutzt er. „Komisch“, sagt er. „Ich muss mich bücken.“
+= Boots closes his eyes and stretches out his hand. He reaches into empty air, to where number eight would have to be. Then he stops short. “Funny,” he says. “I have to bend down.”
+! Er nimmt das Gummibärchen aus dem tiefsten Schacht und stellt es ganz nach vorn. „So groß“, sagt er leise. „Mir bis zum Gürtel. Warm war die Hand. Und kein bisschen Geist.“
+= He takes the jelly bear out of the deepest shaft and puts it right at the front. “That tall,” he says quietly. “Up to my belt. It was a warm hand. And not a bit of a ghost.”
+@fakt f_reihe18 aussage
+# „Ich muss mich bücken“
+= “I have to bend down”
+Wer Stiefel im Dunkeln an der Hand nahm, ging ihm nur bis zum Gürtel. Die Hand war klein und warm. An den Bergmönch glaubt er jetzt nicht mehr ganz so fest.
+= Whoever took Boots by the hand in the dark only came up to his belt. The hand was small and warm. He is no longer quite so sure about the Mountain Monk.
+
+@gespraech merle wenn=ereignis:abend18,!ereignis:nacht18
+Merle hält die Tür auf. Sie nimmt die Aufgabe ernst und hat sich dafür ein Kissen geholt.
+= Merle is holding the door open. She takes the job seriously and has fetched a cushion for it.
++thema geht18 wenn=ereignis:rede18
+# Ich habe ihn gefunden. Es geht ihm gut.
+= I’ve found him. He’s fine.
+Merle sagt eine ganze Weile gar nichts. Das ist bisher zweimal vorgekommen.
+= Merle says nothing at all for quite a while. That has happened twice so far.
+merle: Und warum kommt er dann nicht raus?
+= Then why doesn’t he come out?
+ich: Er wartet auf jemanden. Er hat etwas versprochen.
+= He’s waiting for somebody. He made a promise.
+merle: Dann halte ich die Tür eben länger auf.
+= Then I’ll just hold the door for longer.
++zeige f_unten18
+Sie liest es einmal schnell und einmal langsam.
+= She reads it once quickly and once slowly.
+merle: Fußnote neun. Es war kein Druckfehler. Es war das Wichtigste auf der ganzen Seite, und ich hab „sic“ danebengeschrieben.
+= Footnote nine. It wasn’t a misprint. It was the most important thing on the whole page, and I wrote “sic” next to it.
++zeige f_funke18
+merle: Die Bürgermeisterin? Aber die … oh. Oh! Kellerluft! Das war gar nicht die Frisur!
+= The mayor? But she … oh. Oh! Cellar air! It wasn’t her hair at all!
+ich: Kein Wort, Merle.
+= Not a word, Merle.
+Sie macht den Mund zu. Man sieht, wie viel Kraft das kostet.
+= She closes her mouth. You can see how much strength it takes.
++nichts
+merle: Fun Fact: Ich halte hier eine Tür. Ich hab leider keine Hand frei.
+= Fun fact: I’m holding a door. I’m afraid I haven’t got a hand free.
+
+@gespraech fatma wenn=ereignis:abend18,!ereignis:nacht18
+fatma: Setz dich, Schatz. Du hast Spinnweben im Haar und Hunger im Gesicht. Beides kenne ich.
+= Sit down, love. You’ve got cobwebs in your hair and hunger in your face. I know both of them.
++thema satt18 wenn=ereignis:rede18
+# Er hat genug zu essen. Mehr darf ich nicht sagen.
+= He’s got enough to eat. I’m not allowed to say more.
+Fatma legt den Löffel hin. Dann nimmt sie ihn wieder und rührt sehr schnell.
+= Fatma puts down her spoon. Then she picks it up again and stirs very fast.
+fatma: Sag ihm, die Gurken sind vom letzten Jahr. Die guten stehen weiter links. Und sag ihm, er soll heimkommen.
+= Tell him those gherkins are last year’s. The good ones are further to the left. And tell him to come home.
++zeige f_stiefel18
+fatma: Einen Stiefel? Hebt der Mann seit dreißig Jahren auf? Und ich darf hier keinen alten Topf behalten.
+= A boot? The man’s been keeping that for thirty years? And I’m not allowed to hang on to one old saucepan.
++nichts
+fatma: Nach dem Essen, Schatz. Mit leerem Bauch versteht man das falsch.
+= After supper, love. You get that sort of thing wrong on an empty stomach.
+
+@gespraech stiefel wenn=ereignis:abend18,!raetsel:r_reihe18
+Stiefel sitzt vor dem Modell und hat die Brille auf der Stirn. Er sucht sie gerade.
+= Boots is sitting in front of the model with his glasses on his forehead. He is looking for them.
+stiefel: Ich wollte dir das mal zeigen, wie wir gegangen sind. Aber die fallen immer um. Damals sind wir auch immer umgefallen.
+= I wanted to show you how we walked. But they keep falling over. We kept falling over back then, too.
++nichts
+stiefel: Halt mal lieber den Springer fest.
+= Better hold on to that knight for me.
+@gespraech stiefel wenn=raetsel:r_reihe18,!ereignis:nacht18
+Stiefel sieht seine Hand an, von vorn und von hinten.
+= Boots is looking at his hand, front and back.
+stiefel: Dreißig Jahre hab ich erzählt, ein Geist hat uns geholt. Und die ganze Zeit war’s wer, der noch gewachsen ist.
+= Thirty years I’ve been telling people a ghost came for us. And all that time it was somebody who was still growing.
++thema erkennen18
+# Würdest du die Hand wiedererkennen?
+= Would you know that hand again?
+stiefel: Mit den Augen nicht. Aber wenn ich sie zumache … Ja. Eine Hand vergisst eine Hand nicht.
+= Not with my eyes. But if I close them … Yes. A hand doesn’t forget a hand.
++zeige f_buch18
+stiefel: „Ausgefahren acht.“ Der alte Fuchs! Der hat gezählt! Und sagt mir ins Gesicht: „Stiefel, du träumst.“
+= “Came up, eight.” The old fox! He counted! And he tells me to my face: “Boots, you’re dreaming.”
++zeige f_acht18
+stiefel: Funke. Den Namen hör ich zum ersten Mal. Wir hatten keinen Funke.
+= Firefly. I’ve never heard that name before. We didn’t have a Firefly.
++nichts
+stiefel: Nicht jetzt. Ich rechne gerade nach, wie alt der heute ist.
+= Not now. I’m just working out how old they’d be today.
+
+@gespraech kamil wenn=ereignis:abend18,!ereignis:nacht18
+Kamil isst Kuchen. Er hat ihn vorher poliert. Nein, das ist Zuckerguss.
+= Kamil is eating cake. He has polished it first. No, that is icing.
++zeige f_acht18
+kamil: Hängt sie gut?
+= Is it hanging well?
+ich: Als hätte der Haken auf sie gewartet.
+= As if the hook had been waiting for it.
+kamil: Na also.
+= There we are, then.
++nichts
+kamil: Hm. Morgen.
+= Hm. Tomorrow.
+@gespraech adnan wenn=ereignis:abend18,!ereignis:nacht18
+Adnan liegt halb unter der Bühne. Man spricht mit seinen Schuhen.
+= Adnan is lying halfway under the stage. You talk to his shoes.
++thema licht_a18 wenn=m_licht18
+# Das Geleucht am Brunnen ist wieder an.
+= The lamp over the well is lit again.
+adnan: Hab ich gesehen. Ich lieg hier unten und seh plötzlich meinen Schatten. Und weißt du was? Mir ist gleich besser.
+= I saw. I’m lying down here and suddenly I can see my own shadow. And do you know what? I feel better already.
++thema liste_a18 wenn=raetsel:r_lampen18
+# Ich habe deine Einkaufsliste gefunden.
+= I found your shopping list.
+adnan: Wo?
+= Where?
+ich: In einem zweihundert Jahre alten Stollen.
+= In a two-hundred-year-old tunnel.
+adnan: Dann stimmt das mit den Sicherungen noch.
+= Then the bit about the fuses is still true.
++nichts
+adnan: Reich mir lieber den Schraubenzieher. Nein. Den anderen. Nein. Doch, den.
+= Pass me the screwdriver instead. No. The other one. No. Yes, that one.
+@gespraech rojda wenn=ereignis:abend18,!ereignis:nacht18
+rojda: Psst. Der Hof hat einen neuen Ton. Ein ganz kleines Knistern, drüben am Brunnen.
+= Shh. The courtyard has a new sound. A very small crackle, over by the well.
++thema klopf_r18 wenn=raetsel:r_klopfen18
+# Hast du es klopfen hören?
+= Did you hear any knocking?
+rojda: Den ganzen Abend. Ich dachte, Adnan repariert was. Aber Adnan klopft nie dreimal gleich.
+= All evening. I thought Adnan was repairing something. But Adnan never knocks three times the same way.
++nichts
+rojda: Leg es hin. Ganz leise.
+= Put it down. Very quietly.
+@gespraech moser wenn=ereignis:abend18,!ereignis:nacht18
+Moser hat die Schuhe ausgezogen und das Sofa bezogen. Sein Schreibblock hat eine eigene Decke bekommen.
+= Moser has taken off his shoes and made up the sofa. His writing pad has been given a blanket of its own.
++thema dieb_m18 wenn=f_acht18
+# Es war kein Diebstahl.
+= It wasn’t a theft.
+moser: Gut. Dann streiche ich „weg“ und schreibe „woanders“. Woanders ist nicht verboten.
+= Good. Then I’ll cross out “gone” and write “elsewhere”. Being elsewhere isn’t against the law.
++zeige f_unten18
+moser: Sehen Sie. Unten. Immer steht es unten. Ich hätte gern einmal einen Fall, bei dem das Wichtige oben steht.
+= You see. At the bottom. It’s always at the bottom. Just once I’d like a case with the important part at the top.
++nichts
+moser: Das hat bis morgen früh Zeit. Ich auch.
+= That can wait until tomorrow morning. So can I.
+@gespraech thekla wenn=ereignis:abend18,!ereignis:nacht18
+Die Bürgermeisterin steht an der dritten Zinne und sieht ins Tal. Den Plan hat sie unter den Arm geklemmt, zusammengerollt.
+= The mayor is standing by the third battlement, looking down into the valley. The plan is rolled up and tucked under her arm.
+thekla: Man sieht von hier jedes Dach. Ich weiß bei allen, wo es hineinregnet.
+= You can see every roof from here. I know where the rain gets in on every single one.
++thema licht_t18 wenn=m_licht18
+# Sie haben auf das Licht gewartet.
+= You were waiting for that light.
+thekla: Ich wohne da unten, das gelbe Haus. Von meinem Schreibtisch aus sieht man es brennen. Seit ich gewählt bin, sehe ich jeden Abend nach. Das ist kein Tagesordnungspunkt. Das ist nur so.
+= I live down there, in the yellow house. You can see it burning from my desk. Since I was elected I’ve looked every evening. It isn’t an item on the agenda. It’s just something I do.
++thema mut_t18 wenn=f_wartet18
+# Er wartet auf jemanden.
+= He’s waiting for somebody.
+Sie rollt den Plan auf und wieder zu.
+= She unrolls the plan and rolls it up again.
+thekla: Auf wen?
+= For whom?
+ich: Auf jemanden, der ihm etwas erlauben kann.
+= For somebody who can give him permission.
+Sie sieht dich nicht an. Aber sie fragt auch nicht, was.
+= She doesn’t look at you. But she doesn’t ask for what, either.
++nichts
+thekla: Morgen. Zwischen neun und zehn hätte ich etwas frei.
+= Tomorrow. I have a gap between nine and ten.
+
+// ------------------------------------------------------------- Die Nacht
+@ereignis nacht18 wenn=m_licht18,m_dosesteht18,raetsel:r_reihe18 zeit=nacht zu=an_der_toilette
+# Alle schlafen. Fast.
+= Everybody is asleep. Almost.
+Um Mitternacht ist die Burg still. Moser schnarcht in ganzen Sätzen. Du sitzt oben hinter dem Pfeiler, bei den Pfingstrosen, und siehst auf eine Kaffeedose.
+= At midnight the castle is quiet. Moser is snoring in complete sentences. You are sitting upstairs behind the pillar, by the peonies, watching a coffee tin.
+Auf dem Wehrgang geht eine Tür. Jemand kommt auf Zehenspitzen, mit Schuhen in der Hand. An der Tür bleibt der Schatten stehen und wartet, bis die Wolke vor dem Mond vorbei ist.
+= A door opens on the wall walk. Somebody is coming on tiptoe, shoes in hand. By the door the shadow stops and waits for the cloud to pass the moon.
++personen merle=am_einmachregal moser=am_torsofa thekla=an_der_dritten_zinne stiefel=am_kamin fatma=am_feldbett kamil=an_der_bank adnan=vor_der_buehne rojda=14.5/8.5
+@ziel z_folgen18 wenn=ereignis:nacht18 fertig=raetsel:r_folgen18
+# Jemand ist wach und trägt die Schuhe in der Hand. Geh leise hinterher.
+= Somebody is awake and carrying their shoes in their hand. Follow quietly.
+? Warte hinter dem Pfeiler, oben bei der Vitrine.
+= Wait behind the pillar, upstairs near the display case.
+@stelle pfeiler18 ort=an_der_toilette wenn=ereignis:nacht18,!raetsel:r_folgen18
+# Hinter dem Pfeiler
+= Behind the pillar
+Von hier aus siehst du die Vitrine. Von dort aus sieht man nur Pfingstrosen.
+= From here you can see the display case. From there you can only see peonies.
++griff hinterher18 raetsel=r_folgen18
+# Warten und leise folgen
+= Wait, then follow quietly
+@raetsel r_folgen18 art=schleichen
+# Jemand auf Strümpfen
+= Somebody in stockinged feet
+Sie geht schnell, wie bei einem Termin. Nur ihre Schuhe trägt sie in der Hand. Sieh, wohin sie will.
+= She walks quickly, as if to an appointment. Only she is carrying her shoes in her hand. See where she wants to go.
+$ art: "folgen"
+$ wer: "thekla"
+$ start: "an_der_dritten_zinne"
+$ schwer: "mittel"
+$ ich: "an_der_toilette"
+$ weg: [{"ort": "an_der_vitrine", "pause": 4, "umdrehen": true}, {"ort": "treppe_oben", "pause": 1, "umdrehen": true}, {"ort": "am_kleinen_ritter", "pause": 4}, {"ort": "treppe_mitte", "pause": 1, "umdrehen": true}, {"ort": "unter_dem_sicherungskasten", "pause": 4}]
++entdeckt
+thekla: Ich überprüfe die Notausgänge. Gehen Sie schlafen. Das ist eine Empfehlung der Gemeinde.
+= I am checking the emergency exits. Go to bed. That is a recommendation by the council.
+Sie wartet, bis du weg bist. Zehn Minuten später geht die Tür am Wehrgang wieder auf.
+= She waits until you have gone. Ten minutes later the door to the wall walk opens again.
++verloren
+Der Gang ist leer. Nur eine Pfingstrose nickt noch. Du gehst zurück hinter den Pfeiler. Es dauert nicht lange, da kommt sie wieder. Sie hat Übung im Wiederkommen, nur nicht im Hingehen.
+= The passage is empty. Only a peony is still nodding. You go back behind the pillar. It isn’t long before she comes again. She is well practised in coming back, just not in getting there.
+? An den Treppen sieht sie sich um. Bleib vorher stehen.
+= She looks round at the stairs. Stop before she does.
+
+@ereignis keller18 wenn=raetsel:r_folgen18 gibt=f_keller18
+# Sieben Stufen
+= Seven steps
+Sie steht vor der eisernen Tür zur Speisekammer. Die Hand liegt schon auf der Klinke. Dahinter sind acht Stufen, das weiß in dieser Burg jeder.
+= She is standing in front of the iron door to the pantry. Her hand is already on the handle. Behind it are eight steps, as everybody in this castle knows.
+Sie zählt. Ganz leise, wie ein Kind, das nicht einschlafen kann. „Eins. Zwei. Drei.“ Bei sieben hört sie auf.
+= She is counting. Very softly, like a child who can’t get to sleep. “One. Two. Three.” At seven she stops.
+Dann zieht sie die Schuhe an und wird wieder Bürgermeisterin. Man kann dabei zusehen. Es fängt am Kinn an. Sie geht an dir vorbei die Treppe hinauf und sieht dich nicht.
+= Then she puts on her shoes and becomes the mayor again. You can watch it happen. It starts with the chin. She goes past you up the stairs and doesn’t see you.
++personen thekla=-
+@fakt f_keller18 aussage
+# Sie zählt bis sieben
+= She counts to seven
+In der Nacht stand Thekla Harnisch vor der Tür zum Keller und konnte nicht hinein. Es liegt nicht an der Frisur.
+= In the night Thekla Harnisch stood at the cellar door and couldn’t go in. It isn’t about her hair.
+
+@ziel z_indose18 wenn=ereignis:keller18 fertig=f_zettel18
+# An der Vitrine ist sie lange stehen geblieben. Sieh in die Dose.
+= She stood by the display case for a long time. Look in the tin.
+? Die Dose steht oben, dort, wo die Lampe war.
+= The tin is upstairs, where the lamp used to be.
+@stelle indose18 ort=an_der_vitrine wenn=raetsel:r_folgen18,!ereignis:morgen18
+# Die Dose auf dem Samt
+= The tin on the velvet
+Der Deckel ist jetzt zu. Er war vorher offen.
+= The lid is shut now. It was open before.
++griff oeffnen18 gibt=f_zettel18
+# Den Deckel abnehmen
+= Take off the lid
+Ein kleiner Zettel, einmal gefaltet und viele Male wieder auf. Dicker Bleistift: „Das stimmt so nicht. Ich muss erst“
+= A small slip of paper, folded once and unfolded many times. Thick pencil: “That’s not how it was. First I must”
+Es ist nicht zwölf Uhr mittags. Es ist halb eins in der Nacht. Aber sie war pünktlich.
+= It isn’t twelve noon. It is half past twelve at night. But she was on time.
+@fakt f_zettel18 schrift
+# Zettel eins
+= Slip number one
+„Das stimmt so nicht. Ich muss erst“. Thekla Harnisch hatte ihn eingesteckt. In der Nacht hat sie ihn in die Kaffeedose zurückgelegt.
+= “That’s not how it was. First I must”. Thekla Harnisch had pocketed it. In the night she put it back in the coffee tin.
+@ziel z_satz18 wenn=f_zettel18,f_nagel18 fertig=f_satz18
+# Zwei Zettel, ein Satz. Leg sie im Notizbuch zusammen.
+= Two slips, one sentence. Put them together in your notebook.
+? Der eine lag in der Dose, der andere hing am Nagel.
+= One was in the tin, the other was hanging on the nail.
+@schluss f_zettel18,f_nagel18 gibt=f_satz18
+„Das stimmt so nicht. Ich muss erst wen fragen.“ Er ist nicht weggelaufen. Er ist losgegangen, um zu fragen.
+= “That’s not how it was. First I must ask somebody.” The warden didn’t run away. He went off to ask.
+@fakt f_satz18 gedanke
+# Der ganze Satz
+= The whole sentence
+„Das stimmt so nicht. Ich muss erst wen fragen.“ Sie hat nur die erste Hälfte gelesen. Sie denkt, er will nicht. Dabei will er nur wissen, ob er darf.
+= “That’s not how it was. First I must ask somebody.” She only read the first half. She thinks he doesn’t want to. But he only wants to know whether he may.
+
+@ziel z_schlafen18 wenn=f_zettel18,f_funke18,f_satz18 fertig=ereignis:morgen18
+# Es ist spät. Im Torhaus ist ein Bett frei, und du weißt, dass er nichts dagegen hat.
+= It is late. There is a spare bed in the gatehouse, and you know that he won’t mind.
+? Leg dich im Torhaus schlafen.
+= Go to sleep in the gatehouse.
+@stelle bett_n18 ort=am_torbett wenn=f_zettel18,f_funke18,f_satz18,!ereignis:morgen18
+# Das glatte Bett
+= The smooth bed
+Am Fußende liegt eine zweite Decke, gefaltet. Darauf steckt ein Zettel: „Besuch.“
+= At the foot lies a second blanket, folded. A slip is pinned to it: “Visitors.”
++griff schlafen18
+# Zwei Stunden schlafen
+= Sleep for two hours
+Du legst dich hin. Moser sagt im Schlaf: „Bitte buchstabieren.“
+= You lie down. Moser says in his sleep: “Spell that, please.”
+
+// ============================================================= Dritter Akt: Samstag
+@ereignis morgen18 wenn=griff:bett_n18.schlafen18 zeit=tag zu=vor_torhaus
+# Samstag
+= Saturday
+Die Dohle weckt dich. Sie steht auf dem Kessel und erwartet offenbar Tee. Draußen klappern Stühle, jemand spielt eine Tonleiter auf der Tuba, und es riecht nach Heu.
+= The jackdaw wakes you. It is standing on the kettle and evidently expects tea. Outside, chairs are clattering, somebody is playing a scale on the tuba, and the air smells of hay.
+Es ist neun Uhr. In drei Stunden ist das Radio da, und auf dem Hof sitzen dann zweihundert Leute vor einem leeren Stuhl.
+= It is nine o’clock. In three hours the radio goes on air, and two hundred people will be sitting in the courtyard in front of an empty chair.
+merle: Sie ist im Zwinger! Seit sechs! Sie sagt, sie prüft den Rasen. Fun Fact: Da ist kein Rasen.
+= She’s in the outer ward! Since six! She says she’s inspecting the lawn. Fun fact: there isn’t a lawn.
++personen merle=vor_torhaus moser=am_brunnen thekla=auf_der_zwingerbank fatma=am_kuchentisch kamil=am_kamin adnan=an_der_kabeltrommel rojda=14.5/8.5 stiefel=an_der_tuba
+
+@ziel z_thekla18 wenn=ereignis:morgen18 fertig=raetsel:r_thekla18
+# Zwischen neun und zehn hat die Bürgermeisterin etwas frei. Sie sitzt im Zwinger am Bach.
+= Between nine and ten the mayor has a gap. She is sitting by the stream in the outer ward.
+? Vom Hof führt links eine kleine Pforte in den Zwinger. Setz dich zu ihr ans Wasser.
+= A small side gate on the left leads from the courtyard to the outer ward. Sit down with her by the water.
+@gespraech thekla wenn=ereignis:morgen18,!raetsel:r_thekla18
+Sie sitzt auf der Bank und sieht auf das Gitter in der Mauer. Das Wasser kommt darunter hervor, als hätte es nie jemanden getroffen.
+= She is sitting on the bench, looking at the grating in the wall. The water comes out underneath it as if it had never met anybody.
+thekla: Hier fehlt ein Geländer. Ich schreibe es auf.
+= There ought to be a railing here. I’ll make a note of it.
+Sie schreibt nichts auf.
+= She doesn’t make a note of anything.
++nichts
+thekla: Setzen Sie sich lieber. Das ist im Stehen nicht vorgesehen.
+= You had better sit down. It isn’t designed to be done standing up.
+@stelle wasser18 ort=am_bach wenn=ereignis:morgen18,!raetsel:r_thekla18
+# Ein Platz am Wasser
+= A place by the water
+Ihre Schuhe stehen ordentlich nebeneinander im Gras. Daneben ist Platz für ein zweites Paar.
+= Her shoes are standing neatly side by side in the grass. There is room for a second pair beside them.
++griff setzen18 raetsel=r_thekla18
+# Dich dazusetzen
+= Sit down with her
+@raetsel r_thekla18 art=handgriff
+# Außerhalb der Tagesordnung
+= Not on the agenda
+Lass ihr Zeit. Sie hat genau eine Stunde eingeplant.
+= Give her time. She has set aside exactly one hour.
+$ handgriff: "befragen"
+$ person: "thekla"
++ton miene=ruhig
+Es ist neun Uhr vier. Sie haben sechsundfünfzig Minuten.
+= It is four minutes past nine. You have fifty-six minutes.
+++antwort gut=2 miene=erschrocken
+# In der Dose lag ein Zettel. Ich frage nicht, wer.
+= There was a slip in the tin. I won’t ask who.
+Das hat mein Großvater immer gesagt. Genau so.
+= My grandfather always used to say that. Exactly that.
+++antwort gut=1 miene=misstrauisch
+# Sie waren heute Nacht vor der Kellertür.
+= You were at the cellar door last night.
+Notausgänge. Jemand muss sie ja prüfen.
+= Emergency exits. Somebody has to check them.
+++antwort gut=0 miene=aergerlich
+# Sie haben einen Zettel gestohlen.
+= You stole a slip of paper.
+Eingesteckt. Das ist etwas anderes. Darüber habe ich promoviert.
+= Pocketed. That is not the same thing. I wrote my doctorate on it.
++gesicht
+++satz miene=ruhig
+Mein Großvater war dreißig Jahre lang Steiger.
+= My grandfather was a foreman for thirty years.
+++satz miene=ruhig
+Ich mag es, wenn abends alles gezählt ist.
+= I like everything to have been counted by the evening.
+++satz miene=ruhig verrat=erschrocken
+In diesem Stollen bin ich nie gewesen.
+= I have never been in that tunnel.
+++satz miene=ruhig
+Im Rathauskeller liegt seit sechs Jahren ein Schirm von mir.
+= An umbrella of mine has been lying in the town hall cellar for six years.
+! Einmal. Ein einziges Mal war ich in dem Stollen. Und danach nie wieder in irgendeinem Keller. Den Schirm habe ich aufgegeben.
+= Once. I was in that tunnel once. And after that never again in any cellar. I have given up on the umbrella.
++schweigen miene=traurig sekunden=9
+Er hat mir sein Ehrenwort gegeben. Und dann stand es in der Zeitung. Ganz …
+= He gave me his word of honour. And then it was in the paper. All on …
+- Ein Papierboot kommt unter dem Gitter hervor und fährt an euren Füßen vorbei.
+= A paper boat comes out from under the grating and sails past your feet.
+- Sie zählt die Gitterstäbe. Man sieht es an ihren Lippen. Es sind sieben.
+= She is counting the bars of the grating. You can see it by her lips. There are seven.
+- Drüben hebt der Fuchs den Kopf und legt ihn wieder hin.
+= On the other side the fox raises his head and lays it down again.
+! Du sagst schnell, dass du es schon weißt. Sie nickt. Aber sagen muss sie es wohl trotzdem. Sie fängt noch einmal an.
+= You quickly say that you already know. She nods. But it seems she has to say it all the same. She starts again.
+> … allein.
+= … his own.
++ende
+Ich war neun. Ich hab gedacht, er hat mich vergessen.
+= I was nine. I thought he’d forgotten me.
+
+@ereignis erzaehlt18 wenn=raetsel:r_thekla18 gibt=f_thekla18
+# Zwei Hälften im Gras
+= Two halves in the grass
+Du legst die untere Hälfte der Zeitung ins Gras, dorthin, wo die Wintermäntel aufhören. Sie beugt sich darüber und liest. Dann liest sie es laut.
+= You lay the bottom half of the newspaper in the grass, where the winter coats leave off. She bends over it and reads. Then she reads it out loud.
+thekla: „Da war noch wer. Kleiner als ich.“
+= “There was somebody else. Smaller than me.”
+Der Bach macht eine Weile die ganze Arbeit.
+= For a while the stream does all the work.
+thekla: Alle haben oben am Schacht gestanden und geschrien. Opa war da unten. Und ich wusste, wo es zieht. Das hat mir ja keiner geglaubt. Also bin ich los.
+= They were all standing at the top of the shaft, shouting. Grandpa was down there. And I knew where the draught came from. Nobody ever believed me about that. So off I went.
+thekla: Und der da kommt hinter mir her und ruft: „Da kommst du nicht durch!“ Da war ich schon durch.
+= And that man comes after me and shouts: “You’ll never get through there!” I already was through.
+ich: Er hatte deinen Stiefel.
+= He had your boot.
+Ihr habt beide gemerkt, dass du „dein“ gesagt hast. Niemand schreibt es auf.
+= You have both noticed that you have dropped the formalities. Nobody makes a note of it.
+thekla: Er hat mir durch den Fels alles erzählt. „Links ist Wasser, rechts ist Wand. Wenn du nicht mehr weiterweißt, klopf dreimal. Dann klopf ich zurück.“ Ich hab ungefähr hundertmal geklopft. Er hat jedes Mal geantwortet.
+= He told me everything through the rock. “Water on the left, wall on the right. If you don’t know where to go, knock three times. Then I’ll knock back.” I must have knocked a hundred times. He answered every time.
+thekla: Allein hätte ich das nie geschafft.
+= All on my own I’d never have managed it.
+Sie hört selbst, was sie gerade gesagt hat.
+= She hears for herself what she has just said.
+ich: Und warum sollte er es keinem sagen?
+= And why wasn’t he to tell anybody?
+Die Bürgermeisterin von Silberhau wird rot bis über die Ohren.
+= The mayor of Silberhau blushes to the tips of her ears.
+thekla: Ich hatte Kellerverbot.
+= I’d been banned from the cellar.
+@fakt f_thekla18 aussage
+# Kellerverbot
+= Banned from the cellar
+Mit neun kroch Thekla durch den Spalt und holte die sieben heraus. Der Burgwart hat ihr durch den Fels den Weg gesagt. Verraten durfte er es nicht, weil sie eigentlich nicht in den Keller durfte.
+= At nine Thekla crawled through the crack and got the seven men out. The warden talked her through it from behind the rock. He wasn’t to tell anybody, because she wasn’t actually allowed in the cellar.
+@ereignis schuh18 wenn=ereignis:erzaehlt18 zu=am_bach
+# Ein Schuh
+= One shoe
+thekla: Und wo ist er jetzt?
+= And where is he now?
+ich: Hinter dem Spalt. Auf deiner Seite. Er sagt, er wollte mal sehen, wie das von dort aussieht.
+= Behind the crack. On your side. He says he wanted to see what it looks like from there.
+thekla: Im Dunkeln? Seit gestern Nacht? Der sitzt da und wartet auf mich?
+= In the dark? Since the night before last? He’s sitting there waiting for me?
+Sie steht auf. Sie ist schon an der Pforte, als sie merkt, dass sie nur einen Schuh anhat. Sie sieht auf ihren Fuß. Dann lacht sie, und es klingt nicht nach Rathaus.
+= She stands up. She has already reached the side gate when she notices that she is only wearing one shoe. She looks down at her foot. Then she laughs, and it doesn’t sound like the town hall at all.
+thekla: Das ist mir schon einmal passiert.
+= That’s happened to me once before.
++personen thekla=am_kerzenstaender merle=am_kellerhals
+
+@ziel z_hell18 wenn=ereignis:schuh18 fertig=raetsel:r_hell18
+# Sie ist bis in die Speisekammer gekommen. Weiter geht es nur mit Licht.
+= She has got as far as the pantry. She can only go further if there is light.
+? Die Lampenkiste steht gleich hinter der kleinen Tür.
+= The box of lamps is just behind the small door.
+@gespraech thekla wenn=ereignis:schuh18,!ereignis:tuer_e18
+Sie steht in der Speisekammer und hält sich an einem Glas Birnen fest. Sie ist acht Stufen weiter als heute Nacht.
+= She is standing in the pantry, holding on to a jar of pears. She is eight steps further than last night.
+thekla: Bis hierher ging es. Ich habe nicht gezählt. Ich habe gesungen, das ist besser.
+= I managed this far. I didn’t count. I sang, that works better.
++thema lampe_e18 wenn=f_lampe18
+# Wie bist du zu der Lampe gekommen?
+= How did you come by the lamp?
+thekla: Die lag an Weihnachten vor der Tür. Mit dem F. Ohne Zettel. Von ihm! Ohne Zettel! Ich hab gedacht, das heißt: Jetzt ist es gut.
+= It was on the doorstep at Christmas. With the F on it. No note. From him! No note! I thought it meant: that’s that, then.
++thema preis_e18
+# Und warum sollte er sie jetzt zurückbekommen?
+= And why did you want him to have it back now?
+thekla: Damit er weiß, dass ich hier bin. Und dann hängt am Pult ein Zettel: „Das stimmt so nicht.“ Ich dachte, er meint mich.
+= So that he’d know I’m here. And then there’s a slip on the lectern: “That’s not how it was.” I thought he meant me.
++zeige f_satz18
+Sie liest den ganzen Satz. Dann schlägt sie sich mit dem Klemmbrett leicht gegen die Stirn.
+= She reads the whole sentence. Then she taps herself lightly on the forehead with the clipboard.
+thekla: Der wollte fragen. Mich wollte der fragen. Und ich stecke die Frage ein.
+= He wanted to ask. He wanted to ask me. And I pocket the question.
++zeige f_buch18
+thekla: „Nicht gefragt.“ Er wusste es! Ich hab zu Weihnachten noch gedacht: Woher kennt der meine Größe?
+= “Didn’t ask.” He knew! I remember thinking at Christmas: how does he know my size?
++nichts
+thekla: Später. Ich muss mich hier auf Birnen konzentrieren.
+= Later. I have to concentrate on pears here.
+@stelle hell18 ort=hinter_der_kleinen_tuer wenn=ereignis:schuh18,!raetsel:r_hell18
+# Die Lampenkiste
+= The box of lamps
+Die Lampen von gestern sind ausgebrannt. In der Kiste sind noch genug. Diesmal soll man nicht nur etwas sehen. Diesmal darf nirgends ein Schatten bleiben.
+= Yesterday’s lamps have burnt out. There are plenty left in the box. This time it isn’t enough to be able to see. This time there mustn’t be a single shadow left.
++griff alle18 raetsel=r_hell18
+# Alle Lampen aufhängen
+= Hang up all the lamps
+@raetsel r_hell18 art=handgriff
+# Kein einziger Schatten
+= Not a single shadow
+Mach den ganzen Weg hell.
+= Light the whole way.
+$ handgriff: "lampen"
+$ feld: ["Z1..#...", "........", "..#2.1..", ".......1", "..1.....", "......3.", ".#.....#", ".2..##..", "..#..3..", "A.1....."]
+? Neben dem Fels mit den drei Strichen gibt es kaum eine Wahl.
+= Beside the rock with three strokes there is hardly any choice.
+? Eine Lampe leuchtet die ganze Reihe entlang, bis zum nächsten Fels. Wo es hell ist, hängt keine zweite.
+= A lamp lights the whole row, up to the next rock. Where it is light, there is no second lamp.
++ende
+Man könnte hier drin Zeitung lesen. Merle ruft von draußen, das sei der hellste Stollen im ganzen Harz. Diesmal ohne Fußnote.
+= You could read a newspaper in here. Merle calls from outside that this is the brightest tunnel in the whole of the Harz. No footnote this time.
+
+@ereignis tuer_e18 wenn=raetsel:r_hell18 zu=hinter_der_kleinen_tuer
+# Bitte bücken
+= Please mind your head
+Thekla steht vor der kleinen Tür und liest, was mit Kreide daraufsteht. „Bitte bücken.“ Und darunter: „Muss ich nicht.“
+= Thekla is standing in front of the small door, reading what it says in chalk. “Please mind your head.” And underneath: “Don’t need to.”
+thekla: Das ist meine Schrift. Die ist ja noch da.
+= That’s my handwriting. It’s still here.
+Sie sucht in der Tasche nach dem Ersatzstift. Dann nimmt sie doch die Kreide und schreibt darunter: „Muss ich jetzt doch.“
+= She feels in her pocket for the spare pen. Then she takes the chalk after all and writes underneath: “I do now.”
+Vor ihr liegt der Stollen, hell bis zum Ende. Sie holt Luft wie vor einem Sprung vom Beckenrand.
+= The tunnel lies before her, bright to the very end. She takes a breath as if she were about to jump in at the deep end.
++wahl
+# Wie geht sie hinein?
+= How does she go in?
+++option allein18 gibt=g_zb_thekla_allein
+# „Geh du vor. Ich halte die Tür.“
+= “You go first. I’ll hold the door.”
+Sie geht. Du siehst ihren Schatten nicht, denn es gibt keinen. Du hörst sie zählen, laut, an jeder Lampe eine Zahl.
+= She goes. You can’t see her shadow, because there isn’t one. You can hear her counting out loud, one number for each lamp.
+Bei sieben wird es still. Merle greift nach deinem Ärmel. Dann kommt es von ganz hinten, mit Echo: „Acht!“
+= At seven it goes quiet. Merle clutches your sleeve. Then it comes from the far end, with an echo: “Eight!”
+++option wartet18 gibt=g_zb_thekla_wartet
+# „Ich gehe vor und warte an der Stube auf dich.“
+= “I’ll go ahead and wait for you at the parlour.”
+Du gehst vor und stellst dich ans Ende, unter die letzte Lampe. Lange kommt niemand. Dann kommen Schritte, erst zwei, dann keiner, dann viele auf einmal.
+= You go ahead and stand at the far end, under the last lamp. For a long time nobody comes. Then there are footsteps, first two, then none, then lots at once.
+Eine Hand greift nach deiner. Sie ist kalt und sehr entschlossen. „Nicht umdrehen“, sagt die Bürgermeisterin. „Ich habe die Augen zu.“
+= A hand takes hold of yours. It is cold and very determined. “Don’t turn round,” says the mayor. “I’ve got my eyes shut.”
++personen thekla=am_stubentisch merle=am_einmachregal
+
+@ziel z_spalt_t18 wenn=ereignis:tuer_e18 fertig=raetsel:r_funke18
+# Thekla ist in der Zechenstube. Drüben im Fels ist noch Licht.
+= Thekla is in the miners’ parlour. There is still a light on the other side of the rock.
+? Klopf mit ihr zusammen am Spalt.
+= Knock on the crack together with her.
+@gespraech thekla wenn=ereignis:tuer_e18,!ereignis:treffen18
+Sie steht vor dem achten Haken. Sie rührt nichts an.
+= She is standing in front of the eighth hook. She doesn’t touch anything.
+thekla: Ich habe nicht gewusst, dass ich einen Haken habe.
+= I never knew I had a hook.
++nichts
+thekla: Komm. Ich will jetzt klopfen. Bevor ich es mir in Ruhe überlege.
+= Come on. I want to knock now. Before I have time to think it over.
+@stelle spalt_t18 ort=am_spalt wenn=ereignis:tuer_e18,!raetsel:r_funke18
+# Der Spalt, von dieser Seite
+= The crack, from this side
+Thekla kniet sich davor, mitsamt dem guten Kleid. „Den Weg hier durch hab ich mir viel größer gemerkt“, sagt sie.
+= Thekla kneels down in front of it, good dress and all. “I remember the way through being much bigger,” she says.
++griff klopfen_t18 raetsel=r_funke18
+# Mit ihr zusammen klopfen
+= Knock together with her
+@raetsel r_funke18 art=handgriff
+# Dreimal heißt: Ich bin da
+= Three times means: I am here
+„Du zählst“, flüstert sie. „Ich klopfe. Ich verzähle mich sonst vor Aufregung.“
+= “You count,” she whispers. “I’ll knock. Otherwise I’ll be so nervous I’ll lose count.”
+$ handgriff: "klopfen"
++klopft
+# WER
+= WHO
+Dieselbe Frage wie gestern. Nur bist diesmal nicht du gemeint.
+= The same question as yesterday. Only this time it isn’t meant for you.
++klopfe
+++wort
+# HARNISCH
+= HARNISCH
+„So heißt bei uns das halbe Tal“, flüstert Thekla. „Er denkt noch, ich bin Opa.“
+= “That’s half the valley round here,” whispers Thekla. “He’ll think I’m Grandpa.”
+++wort gut=ja
+# FUNKE
+= FIREFLY
+Drüben wird es still. So still, dass man hört, wie jemand sehr vorsichtig eine Gurke hinlegt.
+= It goes quiet on the other side. So quiet that you can hear somebody put down a gherkin very carefully.
+++wort
+# RATHAUS
+= COUNCIL
+Thekla hält deine Hand fest. „Bloß nicht. Dann macht er sofort das Licht aus.“
+= Thekla grabs your hand. “Don’t you dare. He’ll put the light out at once.”
++klopft
+# STIEFEL
+= BOOT
+Er will es genau wissen. Es gab zwei davon, und nur einer kam durch den Berg.
+= He wants to be certain. There were two of them, and only one came through the mountain.
++klopfe
+++wort
+# RECHTS
+= RIGHT
+Thekla sieht an sich herunter. „Nein. Der rechte war noch dran. Der war so laut.“
+= Thekla looks down at herself. “No. The right one was still on. It was so loud.”
+++wort gut=ja
+# LINKS
+= LEFT
+Drüben fällt etwas um. Es klingt nach einem Gurkenglas.
+= Something falls over on the other side. It sounds like a jar of gherkins.
++klopft
+# DU
+= YOU
+Zwei Buchstaben. Er hat sich selten so kurz gefasst, und noch nie so lange dafür gebraucht.
+= That is all. He has seldom put anything so briefly, and never taken so long over it.
+? Im Schichtbuch steckt eine Rechnung vom Schuhhaus. Darauf steht, welcher Stiefel verloren ging.
+= There is a bill from the shoe shop in the shift book. It says which boot was lost.
++ende
+Thekla legt die Hand flach an den Stein und klopft dreimal. Es dauert keinen Atemzug. Dann klopft es dreimal zurück.
+= Thekla lays her hand flat against the stone and knocks three times. It doesn’t take as long as a breath. Then three knocks come back.
+
+@ereignis treffen18 wenn=raetsel:r_funke18 gibt=f_ehrenwort18 zu=am_spalt
+# Drüben
+= On the other side
+burgwart: Funke?
+= Firefly?
+thekla: Ja.
+= Yes.
+burgwart: Du klingst groß.
+= You sound tall.
+thekla: Ich bin vierzig.
+= I’m forty.
+burgwart: Hm. Das geht schnell.
+= Hm. That was quick.
+Dann reden beide auf einmal, und dann keiner. Der Fels ist geduldig. Er hat das schon einmal gehört.
+= Then they both talk at once, and then neither of them does. The rock is patient. It has heard this before.
+thekla: Du darfst es sagen. Allen. Das Ehrenwort gilt nicht mehr.
+= You can tell. You can tell everybody. The word of honour is over.
+burgwart: Sicher? Du hast gesagt, es ist was ganz Schlimmes, wenn’s rauskommt.
+= Sure? You said it’d be something terrible if it came out.
+thekla: Ich war neun! Ich hatte Kellerverbot!
+= I was nine! I’d been banned from the cellar!
+Lange hört man nur das Wasser.
+= For a long time you hear nothing but the water.
+burgwart: Kellerverbot.
+= Banned from the cellar.
+thekla: Opa hat es nie aufgehoben.
+= Grandpa never lifted it.
+burgwart: Dreißig Jahre. Ich dachte, dich holt wer ab. Vom Amt.
+= Thirty years. I thought somebody would come and take you away. From some office.
+Es scharrt. Ein Besenstiel schiebt etwas durch den Spalt, um den Knick herum, sehr vorsichtig. Es ist rot, es ist klein, und es glänzt. Ein linker Kinderstiefel.
+= There is a scraping noise. A broomstick pushes something through the crack and round the bend, very carefully. It is red, it is small, and it shines. A child’s left boot.
+burgwart: Den hab ich noch. Hab ihn jedes Jahr geputzt. Man weiß ja nie, ob wer kommt.
+= I’ve still got this. I’ve polished it every year. You never know who might turn up.
+Thekla hält ihn mit beiden Händen fest, genau wie die Lampe im Handtuch.
+= Thekla holds on to it with both hands, exactly like the lamp in the towel.
+thekla: Komm raus da.
+= Come out of there.
+burgwart: Geht nicht. Ich pass nicht durch.
+= Can’t. I don’t fit.
+Sie versucht es von ihrer Seite. Erst der Kopf, dann die Schulter. Bei der Schulter ist Schluss.
+= She tries it from her side. First her head, then her shoulder. The shoulder is as far as it goes.
+thekla: Ich auch nicht mehr.
+= Neither do I, any more.
+Da fängt er an zu lachen, und sie auch. Im Berg klingt es, als wären es viel mehr als zwei. Ungefähr acht.
+= Then he starts to laugh, and so does she. In the mountain it sounds like many more than two people. About eight.
+burgwart: Ich geh außen rum. Am Wasser lang. Den Weg kennst du ja.
+= I’ll go round the outside. Along the water. You know the way.
++personen thekla=am_bach burgwart=hinter_dem_gitter merle=am_apfelbaum
+@fakt f_ehrenwort18 aussage
+# Das Ehrenwort gilt nicht mehr
+= The word of honour is over
+Thekla hat den Burgwart von seinem Versprechen befreit. Dreißig Jahre lang hat er sie vor etwas Schlimmem beschützt. Es war ein Kellerverbot.
+= Thekla has released the warden from his promise. For thirty years he was protecting her from something terrible. It was a ban from the cellar.
+
+@ziel z_gitter18 wenn=ereignis:treffen18 fertig=ereignis:heraus18
+# Er kommt am Wasser entlang heraus. Geh in den Zwinger, zum Gitter.
+= He is coming out along the water. Go to the grating in the outer ward.
+? Durch die Pforte links im Hof, dann zum Gitter in der Mauer.
+= Through the side gate on the left of the courtyard, then to the grating in the wall.
+@ding mundloch zu=ereignis:heraus18
+! Das Gitter ist zu, sieben Stäbe, dick wie Handgelenke. Das Schloss ist von innen geölt.
+= The grating is shut, seven bars, as thick as wrists. The lock has been oiled from the inside.
+@stelle gitter18 ort=am_mundloch wenn=ereignis:treffen18,!ereignis:heraus18
+# Das Gitter in der Mauer
+= The grating in the wall
+Dahinter ist es dunkel. Ein Licht kommt näher und schaukelt dabei. Man hört Socken im Wasser und ein leises „Hm“.
+= It is dark behind it. A light is coming closer, swinging as it comes. You can hear socks in the water and a quiet “Hm”.
++griff warten_g18
+# Auf ihn warten
+= Wait for him
+Thekla stellt sich neben dich. Den Stiefel hat sie unter dem Arm.
+= Thekla comes and stands beside you. She has the boot under her arm.
+@ereignis heraus18 wenn=griff:gitter18.warten_g18 zu=am_mundloch
+# Schlüssel dreiundzwanzig
+= Key twenty-three
+Ein Schlüssel dreht sich, von innen. Das Gitter schwingt auf. Im Dunkeln steht ein großer Mann mit nassen Socken und traut der Sonne nicht.
+= A key turns, from the inside. The grating swings open. In the dark stands a big man in wet socks who doesn’t trust the sun.
+burgwart: Ich seh nichts. Ist das hell hier draußen.
+= Can’t see a thing. It’s bright out here.
+Thekla sagt kein Wort. Sie streckt die Hand ins Dunkle. Eine sehr große Hand nimmt sie. Und dann zieht sie.
+= Thekla doesn’t say a word. She stretches out her hand into the dark. A very big hand takes it. And then she pulls.
+Er stolpert ins Gras, zwinkert und sieht sie an. Dann sieht er auf ihre Füße.
+= The warden stumbles out into the grass, blinks and looks at her. Then he looks at her feet.
+burgwart: Beide an. Gut.
+= Both on. Good.
+Der Fuchs kommt, riecht an den Socken und an der Bürgermeisterin und legt sich quer über beide Schuhpaare.
+= The fox comes along, sniffs at the socks and at the mayor, and lies down across both pairs of feet.
+burgwart: Hier, Geburtstag. Der Schlüssel gehört doch zu was. Häng ihn nachher zurück.
+= Here, Birthday. That key belongs to something after all. Hang it back up later.
++personen burgwart=am_bach thekla=auf_der_zwingerbank merle=am_apfelbaum
+
+@gespraech burgwart wenn=ereignis:heraus18,!raetsel:r_rede18
+Er wringt eine Socke aus. Die linke. Er tut es gründlich, wie alles.
+= The warden is wringing out a sock. The left one. He does it thoroughly, like everything.
++thema dunkel_b18
+# Und wie war es auf ihrer Seite?
+= And what was it like on her side?
+burgwart: Kalt. Nass. Es tropft einem genau in den Kragen. Ich hab gedacht: Ich geh wieder. Und dann hab ich gedacht: Sie ist auch nicht gegangen.
+= Cold. Wet. It drips right down the back of your collar. I thought: I’ll go back. And then I thought: she didn’t go back.
++thema dame_b18 wenn=f_streifen18
+# Wer hat die Zeitung für dich abgeschnitten?
+= Who cut the newspaper for you?
+burgwart: Der Wenzel war zur Kur im Haus am Hang. Ich hab ihn besucht. Nachts sitzt da eine alte Dame auf dem Flur und liest meine Zeitung, und sie steht noch gar nicht drin, da steht nur „Entwurf“.
+= Wenzel was convalescing at Hillside House. I went to see him. At night there’s an old lady sitting in the corridor, reading my newspaper, only it isn’t out yet, it says “Draft” on it.
+burgwart: „Möchten Sie, dass das so gedruckt wird?“, fragt sie. Und ich denk: In Silberhau gibt’s nicht viele, die kleiner sind als ich und so was machen. Da kommen die drauf. Also hab ich Nein gesagt.
+= “Would you like it printed like that?” she asks. And I think: there aren’t many in Silberhau who are smaller than me and would do a thing like that. They’ll work it out. So I said no.
+ich: Und dann stand da nur noch „ganz allein“.
+= And then all it said was “all on my own”.
+burgwart: Ja. Das hab ich erst gemerkt, als es im Rahmen hing. So ein Schnitt macht aus einem Danke eine Angeberei.
+= Yes. I only noticed when it was hanging in a frame. A cut like that turns a thank-you into a boast.
++thema name_b18
+# Darf ich deinen Namen jetzt wissen?
+= May I know your name now?
+Er zieht die Socke wieder an, nass, wie sie ist. Er steht auf. Er gibt dir die Hand, als hättet ihr euch gerade erst getroffen.
+= The warden puts the sock back on, wet as it is, and gets up to shake your hand, as if you had only just met.
+burgwart: Lüddecke. Eckehard.
+= Lüddecke. Eckehard.
+ich: Das wusste ich schon.
+= I knew that already.
+burgwart: Weiß ich. Aber jetzt hast du ihn von mir. Das ist was anderes.
+= I know. But now you’ve got it from me. That’s different.
+Es ist etwas anderes.
+= It is different.
++zeige f_buch18
+Er liest „Nicht gefragt“ und wischt sich mit dem Ärmel übers Gesicht. Der Ärmel ist auch nass.
+= The warden reads “Didn’t ask” and wipes his face with his sleeve. The sleeve is wet too.
+burgwart: Der Wenzel. Er hat’s gewusst. Und mir jedes Jahr am Barbaratag zwei Stück Kuchen gebracht. „Eins für dich, eins für wen auch immer.“
+= Old Wenzel. He knew. And every year on Saint Barbara’s Day he brought me two pieces of cake. “One for you, one for whoever.”
++zeige f_reihe18
+burgwart: Der Stiefel hat’s an der Hand gemerkt? Dann ist er schlauer, als er bläst.
+= Boots could tell by the hand? Then he’s cleverer than he plays.
++nichts
+burgwart: Hm. Leg’s in die Dose.
+= Hm. Put it in the tin.
+@gespraech thekla wenn=ereignis:heraus18,!ereignis:fest18
+Thekla hat den Plan in den Schoß gelegt und umgedreht. Auf der Rückseite ist Platz.
+= Thekla has laid the plan in her lap, upside down. There is room on the back.
++thema buergermeister18
+# Weiß er, dass du Bürgermeisterin bist?
+= Does he know that you’re the mayor?
+thekla: Jetzt ja. Er hat „Hm“ gesagt. Und dann: „Passt. Du hast schon damals keinen gefragt.“
+= He does now. He said “Hm”. And then: “Fits. You didn’t ask anybody back then, either.”
++thema verbot18
+# Und das Kellerverbot?
+= And the ban from the cellar?
+thekla: Habe ich soeben aufgehoben. Kraft meines Amtes. Es gibt dazu kein Formular, das ist mir egal.
+= I have just lifted it. By virtue of my office. There is no form for that, and I don’t care.
++nichts
+thekla: Zeig es mir nach zwölf. Nein. Zeig es mir morgen, bei einem Tee.
+= Show me after twelve. No. Show me tomorrow, over a cup of tea.
+@gespraech merle wenn=ereignis:treffen18,!ereignis:fest18
+Merle sitzt unter dem Apfelbaum und weint ein bisschen, sehr zufrieden.
+= Merle is sitting under the apple tree, crying a little, very contentedly.
+merle: Fun Fact: Ich hab keine Fun Facts mehr. Das war der letzte.
+= Fun fact: I’ve run out of fun facts. That was the last one.
++nichts
+merle: Doch, einer noch. Den sag ich um zwölf.
+= No, there’s one left. I’ll save it for twelve.
+
+// ------------------------------------------------------------- Sieben Zettel
+@ereignis noch_eine18 wenn=thema:burgwart_name_b18
+# Noch eine halbe Stunde
+= Half an hour to go
+Die Glocke von Silberhau schlägt halb. Aus dem Hof hört man zweihundert Leute, die leise sein wollen.
+= The bell of Silberhau strikes the half hour. From the courtyard you can hear two hundred people trying to be quiet.
+burgwart: Ich red nicht im Radio. Ich kann Türen. Ich kann Feuer. Reden kann ich nicht.
+= I’m not talking on the radio. I can do doors. I can do fires. I can’t do talking.
+ich: Schreib es auf. Das kannst du.
+= Write it down. You can do that.
+Er denkt nach. Dann holt er den roten Stummel aus der Tasche und sehr kleine Zettel. Er braucht sieben. Der Wind braucht einen.
+= The warden thinks about it. Then he takes the red stub out of his pocket, and some very small slips of paper. He needs seven. The wind only needs one go.
++personen burgwart=vor_der_buehne thekla=hinter_den_stuehlen merle=im_raureif
+@ziel z_rede18 wenn=ereignis:noch_eine18 fertig=raetsel:r_rede18
+# Seine Rede liegt in sieben Zetteln auf dem Pult, und sie liegt falsch.
+= His speech is lying on the lectern in seven slips, and in the wrong order.
+? Das Pult mit dem Mikrofon steht auf der Bühne im Hof.
+= The lectern with the microphone is on the stage in the courtyard.
+@stelle rede18s ort=am_festpult wenn=ereignis:noch_eine18,!raetsel:r_rede18
+# Das Rednerpult
+= The lectern
+Sieben Zettel, dicker Bleistift. Fatma hat sie im ganzen Hof eingesammelt. Einer war im Punsch.
+= Seven slips, thick pencil. Fatma has gathered them up from all over the courtyard. One was in the punch.
++griff ordnen18 raetsel=r_rede18
+# Die Zettel ordnen
+= Put the slips in order
+@raetsel r_rede18 art=reihe gibt=m_rede18
+# Die Rede des Burgwarts
+= The warden’s speech
+Er schreibt immer weiter, wo der letzte Zettel voll war.
+= He always carries on where the last slip was full.
++teile
+Ich bin der Burgwart. Ich soll hier
+= I’m the warden. I’m supposed to
+was sagen. Also: Das stimmt so nicht,
+= say something. So: That’s not how it was,
+was in der Zeitung steht. Ganz allein
+= what it says in the paper. All on my own
+hätt ich das nie geschafft. Da war noch
+= I’d never have managed it. There was
+ein Kind. Das war neun und hatte
+= a child, too. Nine years old, with
+nur einen Stiefel und Kellerverbot. Es sitzt
+= one boot and a cellar ban. That child is
+da drüben. Steh mal auf, Funke.
+= over there. Stand up, Firefly.
+? Nur ein Zettel fängt mit einem großen Buchstaben an.
+= Only one slip introduces somebody.
+? Nach „ganz allein“ kommt, was dreißig Jahre lang gefehlt hat.
+= After “all on my own” comes the part that was missing for thirty years.
+! Er liest alle sieben noch einmal. Seine Lippen bewegen sich. „Das stimmt so“, sagt er dann.
+= The warden reads all seven once more. His lips move. “That’s how it was,” he says then.
+
+@gespraech rojda wenn=ereignis:morgen18,!ereignis:fest18
+rojda: Psst. Leitung steht. Marcy ist dran. Sie sagt, sie hat Zeit, sie sitzt.
+= Shh. The line’s up. Marcy’s on. She says she’s got time, she’s sitting down.
++nichts
+rojda: Halt das nicht vor das Mikrofon. Nicht heute.
+= Don’t hold that in front of the microphone. Not today.
+@gespraech stiefel wenn=ereignis:morgen18,!ereignis:fest18
+Stiefel poliert die Tuba mit dem Ärmel. Er hat sich die Haare gekämmt, alle neun.
+= Boots is polishing the tuba with his sleeve. He has combed his hair, all nine of them.
+stiefel: Fünf von uns hören unten im Dorf zu. Der Lange ruft vom Schiff an. Nur der Wenzel nicht mehr. Der hört woanders zu.
+= Five of us are listening down in the village. The Long One is ringing up from a ship. Only Wenzel isn’t any more. He’s listening from somewhere else.
++nichts
+stiefel: Lass mal. Ich muss noch Luft holen für nachher.
+= Leave it. I’ve got to breathe in for later.
+@gespraech moser wenn=ereignis:morgen18,!ereignis:fest18
+moser: Ich habe das Blatt gewendet. Auf der Rückseite steht noch gar nichts. Das ist ein schönes Gefühl.
+= I have turned the sheet over. There’s nothing on the back at all yet. That’s a lovely feeling.
++nichts
+moser: Heute bin ich als Gast da. Ich habe extra keinen Stift dabei. Also, nur einen.
+= I’m here as a guest today. I’ve deliberately not brought a pen. That is, only the one.
+@gespraech fatma wenn=ereignis:morgen18,!ereignis:fest18
+fatma: Suppe für zweihundert. Gestern hab ich gesagt, für vierzig ist zu viel. Man soll so was nie sagen.
+= Soup for two hundred. Yesterday I said soup for forty was too much. You should never say things like that.
++nichts
+fatma: Nicht jetzt, Schatz. Ich zähle Löffel.
+= Not now, love. I’m counting spoons.
+@gespraech kamil wenn=ereignis:morgen18,!ereignis:fest18
+kamil: Ich hab ein Schild gemacht. Messing. Für das Tor. „Hier wacht seit dreißig Jahren“, und dann ist noch eine Zeile frei.
+= I’ve made a plate. Brass. For the gate. “Watched over for thirty years by”, and then there’s a line left blank.
++nichts
+kamil: Hm. Hübsch.
+= Hm. Pretty.
+@gespraech adnan wenn=ereignis:morgen18,!ereignis:fest18
+adnan: Bühne: geht. Radio: geht. Punsch: geht. Alles gleichzeitig: geht. Bitte nichts berühren. Atme am besten woanders.
+= Stage: works. Radio: works. Punch: works. All at once: works. Please don’t touch anything. Ideally, breathe somewhere else.
++nichts
+adnan: Leg das ganz langsam wieder hin.
+= Put that back down very slowly.
+
+// ------------------------------------------------------------- Zwölf Uhr
+@ereignis fest18 wenn=raetsel:r_rede18 zu=hinter_den_stuehlen
+# Zwölf Uhr
+= Twelve o’clock
+Alle zweihundert Stühle sind besetzt, bis auf den für den Burgwart. Auf dem sitzt ein Fuchs. Rojda hebt die Hand und zählt an den Fingern herunter.
+= All two hundred chairs are taken except for the warden’s. There is a fox sitting on that one. Rojda raises her hand and counts down on her fingers.
+burgwart: Ich bin der Burgwart. Ich soll hier was sagen.
+= I’m the warden. I’m supposed to say something.
+Er liest alle sieben Zettel. Er liest sie so langsam, dass zwischen dem dritten und dem vierten ein Vogel anfängt und wieder aufhört.
+= He reads all seven slips. He reads them so slowly that between the third and the fourth a bird starts singing and stops again.
+burgwart: „Steh mal auf, Funke.“
+= “Stand up, Firefly.”
+Ganz hinten steht die Bürgermeisterin auf. In der Hand hält sie einen roten Kinderstiefel. Im Hof ist es so still wie auf Rojdas Band.
+= Right at the back the mayor stands up. In her hand she is holding a child’s red boot. The courtyard is as quiet as Rojda’s tape.
+In der ersten Reihe legt Stiefel die Tuba weg. Er macht die Augen zu, streckt die Hand aus und geht los, quer durch alle Reihen. Die Leute ziehen die Füße ein.
+= In the front row Boots puts down his tuba. He closes his eyes, stretches out his hand and sets off, right through all the rows. People pull in their feet.
+Thekla nimmt die Hand. Sie sagt kein Wort.
+= Thekla takes the hand. She doesn’t say a word.
+stiefel: Die war’s.
+= That’s the one.
+Er lässt sie nicht los. Er macht nur die Augen auf und muss nach oben sehen.
+= He doesn’t let go. He only opens his eyes, and finds he has to look up.
+Dann klatscht jemand, und dann alle, und irgendwo im Tal klatscht es mit. Fünf Männer sitzen dort vor fünf Radios. Der sechste ruft an und kann nicht sprechen.
+= Then somebody claps, and then everybody does, and somewhere down in the valley there is clapping too. Five men are sitting there by five radios. The sixth rings up and can’t speak.
+Aus Rojdas Kopfhörer sagt eine Stimme: „Jetzt bitte nichts sagen, Rojda. Das ist gutes Radio.“
+= Out of Rojda’s headphones a voice says: “Don’t say anything now, please, Rojda. This is good radio.”
+merle: Fun Fact: In Silberhau gab es acht Helden. Steht ab heute in Fußnote eins.
+= Fun fact: there were eight heroes in Silberhau. As of today it says so in footnote one.
++personen burgwart=am_festpult thekla=vor_der_buehne stiefel=an_der_tuba merle=im_raureif kamil=an_der_hoftuer fatma=hinter_den_stuehlen moser=am_brunnen adnan=an_der_kabeltrommel
+
+@ziel z_schild18 wenn=ereignis:fest18 fertig=ereignis:schild18
+# Kamil steht an der Tür zum Turm und hält ein Schild, auf dem eine Zeile fehlt.
+= Kamil is standing by the door to the tower, holding a plate with a line missing.
+? Sprich mit Kamil.
+= Talk to Kamil.
+@gespraech kamil wenn=ereignis:fest18,!ereignis:schild18
+kamil: Das Schild. Da muss noch was drauf. Er sagt, du sollst das sagen.
+= The plate. It still needs something on it. He says you’re to decide.
++thema schild_k18
+# Was fehlt denn?
+= What’s missing?
+kamil: Wer.
+= Who.
++nichts
+kamil: Erst das Schild.
+= The plate first.
+@ereignis schild18 wenn=thema:kamil_schild_k18
+# Eine freie Zeile
+= A blank line
+„Hier wacht seit dreißig Jahren“, steht auf dem Messing. Der Burgwart ist dazugekommen. Er sieht sehr genau an dem Schild vorbei.
+= “Watched over for thirty years by”, it says on the brass. The warden has joined you. He is looking very carefully past the plate.
+burgwart: Mir ist es gleich. Wer den Namen weiß, der ruft einen. Dann muss man kommen.
+= I don’t mind. If they know your name, they call you. Then you have to come.
++wahl
+# Was soll Kamil in die freie Zeile schreiben?
+= What should Kamil put on the blank line?
+++option drauf18 gibt=g_zb_name_drauf
+# „Eckehard Lüddecke. Man darf ihn rufen.“
+= “Eckehard Lüddecke. You may call him.”
+Kamil braucht zwölf Minuten. Das Schild hängt noch nicht ganz gerade, da ruft schon jemand über den Hof: „Eckehard! Wo ist hier der Punsch?“
+= Kamil needs twelve minutes. The plate isn’t even hanging straight yet when somebody shouts across the courtyard: “Eckehard! Where’s the punch?”
+burgwart: Siehst du. Geht schon los.
+= You see. It’s starting already.
+Er geht hin. Er geht ziemlich schnell.
+= He goes over. He goes quite fast.
+++option weg18n gibt=g_zb_name_weg
+# „Der Burgwart. Wer mehr wissen will, soll fragen.“
+= “The warden. If you want to know more, ask.”
+Kamil braucht zwölf Minuten. Das erste Kind steht schon davor, bevor das Schild gerade hängt. Es liest, runzelt die Stirn und zieht den Burgwart am Ärmel. „Wie heißt du denn?“
+= Kamil needs twelve minutes. The first child is standing in front of the plate before it is even straight. The child reads, frowns and tugs at the warden’s sleeve. “What’s your name, then?”
+burgwart: Hm. Na, einer fragt ja doch.
+= Hm. Well, somebody does ask after all.
+Er bückt sich hinunter und sagt es dem Kind ins Ohr.
+= He bends down and whispers it in the child’s ear.
+
+@ziel z_nagel18 wenn=ereignis:schild18 fertig=griff:nagel_e18.haengen_e18
+# Du hast noch den Schlüssel, der zu nichts gehört.
+= You still have the key that belongs to nothing.
+? Häng ihn im Torhaus an Nagel dreiundzwanzig.
+= Hang it on nail twenty-three in the gatehouse.
+@stelle nagel_e18 ort=am_schluesselbrett wenn=ereignis:schild18
+# Nagel dreiundzwanzig
+= Nail twenty-three
+Jemand hat das Schild darunter schon ausgetauscht. „Gehört zu Funke“, steht jetzt da. Auf einem einzigen Zettel, und es hat gepasst.
+= Somebody has already changed the label underneath. “Belongs to Firefly”, it says now. On a single slip, and it fitted.
++griff haengen_e18
+# Den Schlüssel aufhängen
+= Hang up the key
+Er klingelt kurz gegen den Nachbarn. Dreiundzwanzig Nägel, dreiundzwanzig Schlüssel. Im selben Moment klingelt noch etwas. Das grüne Telefon.
+= It chinks briefly against its neighbour. Twenty-three nails, twenty-three keys. At the same moment something else rings. The green telephone.
+
+// ------------------------------------------------------------- Das Fest geht weiter
+@gespraech burgwart wenn=ereignis:fest18,!ereignis:schluss18
+Er steht neben dem leeren Stuhl. Er hat sich nicht gesetzt. Der Fuchs auch nicht mehr.
+= The warden is standing next to the empty chair. He hasn’t sat down. Neither has the fox, any longer.
++thema lampe_b18
+# Und das goldene Geleucht?
+= And the golden lamp?
+burgwart: Bleibt am Haken. Ein Preis gehört in keine Vitrine. Da macht er kein Licht.
+= Stays on the hook. A prize doesn’t belong in a glass case. It gives no light in there.
++nichts
+burgwart: Hm. Morgen. Heute ist Fest.
+= Hm. Tomorrow. Today’s a party.
+@gespraech thekla wenn=ereignis:fest18,!ereignis:schluss18
+thekla: Das Kinderfest nächstes Jahr machen wir unten. Mit Lampen. Steht schon im Plan. In dem ohne Ersatz.
+= Next year we’re holding the children’s party down there. With lamps. It’s already in the plan. The one without a spare.
++nichts
+thekla: Nachher. Stiefel hat noch meine Hand.
+= Later. Boots still has my hand.
+@gespraech stiefel wenn=ereignis:fest18,!ereignis:schluss18
+stiefel: Ein Funke. Das ganze Leben sag ich Bergmönch, dabei wählt man die alle fünf Jahre.
+= A firefly. All my life I’ve been saying Mountain Monk, and it turns out you vote for them every five years.
++nichts
+stiefel: Halt mal kurz die Tuba. Nein, mit dem Rücken.
+= Hold the tuba for a moment. No, with your back.
+@gespraech merle wenn=ereignis:fest18,!ereignis:schluss18
+merle: Ich schreib die drei Seiten neu. Diesmal frag ich vorher alle, die drin vorkommen. Dauert länger. Stimmt dafür.
+= I’m rewriting the three pages. This time I’ll ask everybody who’s in them first. It takes longer. But it’ll be right.
++nichts
+merle: Fun Fact: Das kommt auch rein!
+= Fun fact: that’s going in too!
+@gespraech moser wenn=ereignis:fest18,!ereignis:schluss18
+Auf der Rückseite seines Blattes stehen zwei Zeilen, dicht untereinander, ohne Strich dazwischen.
+= On the back of his sheet there are two lines, close together, with no line drawn between them.
+moser: „Lampe da. Mann da.“ Das darf man ruhig als einen Satz lesen.
+= “Lamp here. Man here.” Anybody who likes may read that as one sentence.
++nichts
+moser: Schön. Und oben steht es auch noch.
+= Lovely. And it’s even at the top.
+@gespraech fatma wenn=ereignis:fest18,!ereignis:schluss18
+fatma: Sie war unten! In meiner Speisekammer! Sie hat ein ganzes Glas Birnen gegessen, im Stehen, mit den Fingern. So eine Frau wähle ich.
+= She was down there! In my pantry! She ate a whole jar of pears, standing up, with her fingers. That’s the kind of woman I vote for.
++nichts
+fatma: Iss, Schatz. Dann erzähl.
+= Eat, love. Then tell me.
+@gespraech rojda wenn=ereignis:fest18,!ereignis:schluss18
+rojda: Der Anfang vom Band ist jetzt der Schluss. „So klingt eine Burg, die wartet.“ Und dann drei Schläge.
+= The start of the tape is the ending now. “This is what a waiting castle sounds like.” And then three knocks.
++nichts
+rojda: Psst. Hörst du? Das ist Freude, die sich den Fuß stößt. Adnan tanzt.
+= Shh. Can you hear that? That’s joy stubbing its toe. Adnan’s dancing.
+@gespraech adnan wenn=ereignis:fest18,!ereignis:schluss18
+adnan: Die Sicherung hält! Ich hab ihr einen Namen gegeben. Sie heißt jetzt auch Funke. Nein, stopp. Das ist kein guter Name für eine Sicherung.
+= The fuse is holding! I’ve given it a name. It’s called Firefly now as well. No, wait. That’s not a good name for a fuse.
++nichts
+adnan: Das kostet nichts, das ist geschenkt. Heute.
+= No charge, it’s on the house. Today.
+@gespraech kamil wenn=ereignis:schild18,!ereignis:schluss18
+kamil: Hängt gerade.
+= It’s straight.
++nichts
+kamil: Na ja. Schön war’s.
+= Oh well. It was nice.
+
+@ereignis schluss18 wenn=griff:nagel_e18.haengen_e18 zu=am_tortelefon
+# Das grüne Telefon
+= The green telephone
+milo: Bist du noch auf der Burg? Habt ihr ihn? Ja? War er in einer Truhe?
+= Are you still at the castle? Have you got him? Yes? Was he in a chest?
+ich: Hinter einem Spalt. Er hat auf jemanden gewartet.
+= Behind a crack. He was waiting for somebody.
+milo: Und ist wer gekommen?
+= And did somebody come?
+ich: Ja. Es hat nur ein bisschen gedauert.
+= Yes. It just took a little while.
+milo: Wie lange?
+= How long?
+ich: Dreißig Jahre.
+= Thirty years.
+Am anderen Ende ist es still. Man hört ihn rechnen.
+= It is quiet at the other end. You can hear him doing sums.
+milo: Dann geht das ja. Zwölf ist viel weniger.
+= Then that’s all right. Twelve is a lot less.
+Bevor dir etwas einfällt, redet er schon weiter. Im Freibad ist der Zehner gesperrt, und keiner sagt, warum. Es hat dreiunddreißig Grad. Ob du deine Badesachen findest?
+= Before you can think of an answer he has moved on. At the open-air pool the high board is closed, and nobody will say why. It is thirty-three degrees. Can you find your swimming things?
+Draußen wird es dunkel. Der Burgwart geht über den Hof, mit einem Streichholz, wie jeden Abend. Dann bleibt er stehen und hält es jemandem hin.
+= Outside it is getting dark. The warden is walking across the courtyard with a match, as he does every evening. Then he stops and holds it out to somebody.
+Die Bürgermeisterin von Silberhau muss sich ein wenig strecken. Dann brennt das Geleucht am Brunnen, für die, die noch unterwegs sind.
+= The mayor of Silberhau has to stretch a little. Then the lamp over the well is burning, for those who are still on their way.

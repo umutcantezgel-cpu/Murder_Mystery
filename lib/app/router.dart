@@ -40,6 +40,7 @@ import '../geschichte/kartei.dart';
 import '../geschichte/nachtradio.dart';
 import '../geschichte/zustellung.dart';
 import '../ermittlung/gemeinsam/lobby.dart';
+import '../ermittlung/gemeinsam/runde.dart' show RundenKapitel;
 import '../ermittlung/seite.dart';
 import '../tagesfall/tagesfall_seite.dart';
 import '../ui/screens/cases_screen.dart';
@@ -124,6 +125,9 @@ abstract final class Routes {
   /// „Gemeinsam ermitteln“: Runde eröffnen, beitreten, Kapitel aufschlagen.
   static const gemeinsam = '/gemeinsam';
   static String gemeinsamMit(String code) => '/gemeinsam?raum=$code';
+
+  /// Wohin es geht, wenn die Runde [id] aufschlägt: in ein Kapitel oder in eine Verhandlung.
+  static String rundeIn(String id) => switch (RundenKapitel.gerichtAus(id)) { final akte? => gerichtVon(akte), _ => ermittlungVon(id) };
   static String geschichteTeil(String id) => '/geschichte?teil=$id';
   static String geschichteRadio(int nr) => '/geschichte/radio/$nr';
   static String geschichtePost(String id) => '/geschichte/post/$id';

@@ -7,7 +7,7 @@ import 'package:mordakte_core/mordakte_core.dart' hide Fakt;
 import 'package:provider/provider.dart';
 
 import '../app/router.dart';
-import '../game/detektiv_look.dart';
+import '../detektei/dienstausweis.dart' show detektivAussehen;
 import '../game/game_view.dart';
 import '../game/schleich_plan.dart';
 import '../game/schleichen.dart';
@@ -61,46 +61,12 @@ class ErmittlungSeite extends StatefulWidget {
   State<ErmittlungSeite> createState() => _ErmittlungSeiteState();
 }
 
-class _ErmittlungSeiteState extends State<ErmittlungSeite> {
-  /// Die Runde, mit der diese Seite spielt, und ihr Anfang; `null`, wenn man allein ist.
-  Ermittlungsrunde? _runde;
-  String? _lauf;
+class _ErmittlungSeiteState extends State<ErmittlungSeite> with FolgtRunde {
+  @override
+  String get rundenId => widget.kapitel;
 
   @override
-  void initState() {
-    super.initState();
-    Ermittlungsrunde.laufend.addListener(_wechsel);
-    _wechsel();
-  }
-
-  @override
-  void dispose() {
-    Ermittlungsrunde.laufend.removeListener(_wechsel);
-    _hoertAuf?.removeListener(_pruefe);
-    super.dispose();
-  }
-
-  Ermittlungsrunde? _hoertAuf;
-  void _wechsel() {
-    _hoertAuf?.removeListener(_pruefe);
-    _hoertAuf = Ermittlungsrunde.laufend.value?..addListener(_pruefe);
-    _pruefe();
-  }
-
-  /// Fängt die Runde dieses Kapitel neu an, lädt die Seite neu. Schlägt sie ein anderes
-  /// auf, bleibt hier alles stehen, bis die Seite gewechselt hat.
-  void _pruefe() {
-    final r = Ermittlungsrunde.laufend.value;
-    if (r != null && r.kapitel?.id != widget.kapitel && _runde == r) return;
-    final mit = r?.kapitel?.id == widget.kapitel ? r : null;
-    if (mit == _runde && mit?.kapitel?.lauf == _lauf) return;
-    _runde = mit;
-    _lauf = mit?.kapitel?.lauf;
-    if (mounted) setState(() {});
-  }
-
-  @override
-  Widget build(BuildContext context) => _Laden(key: ValueKey(_lauf), kapitel: widget.kapitel, runde: _runde);
+  Widget build(BuildContext context) => _Laden(key: ValueKey(lauf), kapitel: widget.kapitel, runde: runde);
 }
 
 class _Laden extends StatefulWidget {
@@ -190,7 +156,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
   late final ErmittlungsStand _stand = ErmittlungsStand(_k, gemeinsam: _lauf?.merker ?? _merker, mitgebracht: widget.geladen.mitgebracht, stand: _gespeichert);
   late final ErmittlungsKarte _karte = ErmittlungsKarte(_daten, _stand, runde: _runde, onZiel: _ziel, onDing: (e) {
     if (_fenster == null && _szene == null) _zeige(e);
-  });
+  })..eigenesAussehen = detektivAussehen(_meta);
   final _fokus = FocusNode(debugLabel: 'Ermittlung');
   late final Timer _uhr;
   Timer? _speichern;
@@ -257,7 +223,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
     final neu = _titelbild;
     if (neu) Kapitelton.kapitel();
     WidgetsBinding.instance.addPostFrameCallback((_) async {
-      await _ersteStimme;
+      await _kurzAufStimme;
       if (!neu && mounted && !_rueckblick(danach: _zu)) _weiter();
     });
   }
@@ -268,10 +234,17 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
   /// Will man das Kapitel unter Siegel lösen? Das gibt es nur allein.
   late bool _siegel = _stand.mitSiegel;
 
-  /// Der Vorspann wartet auf seine Stimme, falls sie noch lädt.
+  /// Der Vorspann wartet kurz auf seine Stimme, falls sie noch lädt. Über ein langsames Netz sind das
+  /// mehrere Sekunden: Dann beginnt er ohne sie, und sie setzt mit der nächsten Zeile ein.
   late final Future<void> _ersteStimme = _holeStimme();
+  Future<void> get _kurzAufStimme => _ersteStimme.timeout(const Duration(seconds: 1), onTimeout: () {});
+
+  /// Der Vorspann ist bestellt; der Knopf zeigt es sofort.
+  bool _beginnt = false;
   Future<void> _beginne() async {
-    await _ersteStimme;
+    if (_beginnt) return;
+    setState(() => _beginnt = true);
+    await _kurzAufStimme;
     if (!mounted || !_titelbild) return;
     if (_siegel) _stand.merke(ErmittlungsStand.siegelMerkmal);
     setState(() => _titelbild = false);
@@ -489,7 +462,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
     final (da, alle) = _stand.amRand;
     _fertig = true;
     // Wer als Gast mitspielt und das Kapitel schon allein gelöst hat, behält die eigenen Entscheidungen.
-    final gast = _runde != null && !_runde!.gastgeber && schonGeloest;
+    final gast = _runde != null && !_runde.gastgeber && schonGeloest;
     final genommen = {for (final m in _stand.merkmale) if (m.startsWith('wahl:')) m.substring(5)};
     final frueher = Wege.gegangen(_k, _meta);
     _meta.schliesseErmittlung(
@@ -555,7 +528,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
         id: kapitel,
         lauf: Ermittlungsrunde.neuerLauf(),
         mitgenommen: {..._lauf!.mitgenommen, for (final f in _stand.bleibende) f.id},
-        merker: {..._lauf!.merker, ..._stand.neueMerker},
+        merker: {..._lauf.merker, ..._stand.neueMerker},
       ));
 
   void _oeffne(Widget Function() f, {Kapitelszene klang = Kapitelszene.erkunden, double druck = 0, String? tut}) {
@@ -1054,10 +1027,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
   // --- Personen ----------------------------------------------------------------
 
   late final Map<String, Sprecher> _neue = {for (final n in _k.neue) n.id: sprecherAus(n)};
-  late final Sprecher _ich = () {
-    final d = _daten.kanon.figur((_daten.kanon.figurenJson['detektiv'] as Map)['id'] as String)!;
-    return (name: L.of(context).ermittlung_du, rolle: '', look: _runde?.ichLook ?? detektivLook(d, null));
-  }();
+  late final Sprecher _ich = (name: L.of(context).ermittlung_du, rolle: '', look: _runde?.ichLook ?? detektivAussehen(_meta));
 
   /// Woher jeder Fund dieses Kapitels kommt.
   late final Map<String, Herkunft> _herkunft = herkunftVon(_k);
@@ -1154,7 +1124,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    if (gast != null) KlopfZettel(runde: _runde!, gast: gast),
+                    if (gast != null) KlopfZettel(runde: _runde, gast: gast),
                     if (zettel case final z?)
                       Padding(
                         padding: EdgeInsets.only(top: gast == null ? 0 : MMass.s8),
@@ -1187,7 +1157,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
               ),
         aktionen: [
           MKnopf(text: l.common_back, art: MKnopfArt.leise, onPressed: _raus),
-          MKnopf(text: l.ermittlung_weiter, icon: Icons.chevron_right_rounded, onPressed: _beginne),
+          MKnopf(text: l.ermittlung_weiter, icon: _beginnt ? Icons.hourglass_top_rounded : Icons.chevron_right_rounded, onPressed: _beginnt ? null : _beginne),
         ],
       ),
     );

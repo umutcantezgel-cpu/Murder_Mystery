@@ -13597,6 +13597,120 @@ abstract class L {
   /// **'Überzeuge vor Gericht alle zwölf.'**
   String get abzeichen_gericht_text;
 
+  /// Zusatz nach den Regeln, wenn mehrere gemeinsam verhandeln.
+  ///
+  /// In de, this message translates to:
+  /// **'Heute sitzt ihr zusammen auf der Bank, und jeder hat andere Beweise in der Hand. Redet miteinander. Vielleicht hält jemand anderes genau die Hälfte, die dir fehlt.'**
+  String get gericht_verteilt;
+
+  /// Warnung an Gäste, bevor sie den Saal betreten.
+  ///
+  /// In de, this message translates to:
+  /// **'Hier kommt heraus, wer es war. Diese Akte hast du selbst noch nicht gelöst.'**
+  String get gericht_verraet;
+
+  /// Knopf unter der Warnung.
+  ///
+  /// In de, this message translates to:
+  /// **'Trotzdem hinein'**
+  String get gericht_trotzdem;
+
+  /// Knopf unter der Warnung, führt zurück zur Runde.
+  ///
+  /// In de, this message translates to:
+  /// **'Draußen warten'**
+  String get gericht_draussen;
+
+  /// Die anderen lesen noch, solange kann niemand weiterspielen.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =1{{namen} hört noch zu.} other{{namen} hören noch zu.}}'**
+  String gericht_hoert_zu(int n, String namen);
+
+  /// Bei Zeugen und Schlusswort, wenn mehrere verhandeln.
+  ///
+  /// In de, this message translates to:
+  /// **'Du bist dran.'**
+  String get gericht_du_dran;
+
+  /// Wer nicht dran ist, zeigt auf eine Antwort.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} ist dran. Tipp an, was du nehmen würdest.'**
+  String gericht_dran(String name);
+
+  /// Überschrift über dem Beweis, den jemand hochhält.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} zeigt dir etwas'**
+  String gericht_zeigt(String name);
+
+  /// Antwort auf einen hochgehaltenen Beweis.
+  ///
+  /// In de, this message translates to:
+  /// **'Passt'**
+  String get gericht_passt;
+
+  /// Antwort auf einen hochgehaltenen Beweis.
+  ///
+  /// In de, this message translates to:
+  /// **'Passt nicht'**
+  String get gericht_passt_nicht;
+
+  /// Aufgabe unter dem halben Satz, wenn mehrere verhandeln.
+  ///
+  /// In de, this message translates to:
+  /// **'Wer von euch hat den Beweis, der die andere Hälfte zurückbringt? Tipp eine Karte an, dann sehen sie alle.'**
+  String get gericht_aufgabe_runde;
+
+  /// Kurze Nachricht, wenn jemand anderes einen Beweis vorlegt.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} legt vor: {text}'**
+  String gericht_legt(String name, String text);
+
+  /// Kurze Nachricht, wenn jemand anderes einen Zeugen aufruft.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} ruft auf: {text}'**
+  String gericht_ruft(String name, String text);
+
+  /// Knopf nach dem Urteil, wenn mehrere verhandelt haben.
+  ///
+  /// In de, this message translates to:
+  /// **'Zurück zur Runde'**
+  String get gericht_zur_runde;
+
+  /// Für Vorleser: was jemand gerade zeigt.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} hält hoch: {text}'**
+  String gericht_haelt(String name, String text);
+
+  /// Überschrift über den Verhandlungen in der Auswahl des Gastgebers.
+  ///
+  /// In de, this message translates to:
+  /// **'Oder zusammen vor Gericht'**
+  String get gemeinsam_gericht;
+
+  /// Steht über den Verhandlungen in der Auswahl des Gastgebers.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Akte ist gelöst, jetzt müssen zwölf Geschworene überzeugt werden. Jeder von euch hält einen Teil der Beweise in der Hand.'**
+  String get gemeinsam_gericht_text;
+
+  /// Wie gericht_zeugen, wenn mehrere gemeinsam verhandeln.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =1{Einen Zeugen dürft ihr noch aufrufen.} other{Ihr dürft noch {n} Zeugen aufrufen.}}'**
+  String gericht_zeugen_runde(int n);
+
+  /// Wie gericht_frage, wenn mehrere gemeinsam verhandeln.
+  ///
+  /// In de, this message translates to:
+  /// **'Ihr habt eine Frage.'**
+  String get gericht_frage_runde;
+
   /// Wie viele Abzeichen es schon sind
   ///
   /// In de, this message translates to:
@@ -15731,6 +15845,150 @@ abstract class L {
   /// **'Reihe {reihe}, Feld {feld}: Hier sieht er ein Blatt.'**
   String handgriff_locken_feld(int reihe, int feld);
 
+  /// Handgriff Lampen (Grubenlampen im Stollen)
+  ///
+  /// In de, this message translates to:
+  /// **'Tippe auf den Gang und häng eine Lampe auf. Sie scheint geradeaus bis zum Fels.'**
+  String get handgriff_lampen_hilfe;
+
+  /// Handgriff Lampen (Grubenlampen im Stollen)
+  ///
+  /// In de, this message translates to:
+  /// **'Jeder Strich am Fels heißt: Direkt daneben hängt eine Lampe. Ein Kreis heißt: keine.'**
+  String get handgriff_lampen_kreide;
+
+  /// Handgriff Lampen (Grubenlampen im Stollen)
+  ///
+  /// In de, this message translates to:
+  /// **'Hier muss jemand durch. Hell soll es sein, aber hängen darf hier nichts.'**
+  String get handgriff_lampen_eingang;
+
+  /// Handgriff Lampen (Grubenlampen im Stollen)
+  ///
+  /// In de, this message translates to:
+  /// **'Zwei Lampen scheinen sich an. Dann sieht dazwischen niemand mehr etwas.'**
+  String get handgriff_lampen_blendet;
+
+  /// Handgriff Lampen (Grubenlampen im Stollen)
+  ///
+  /// In de, this message translates to:
+  /// **'Diese Lampe stört. An der Stelle ist jetzt ein Kreuz.'**
+  String get handgriff_lampen_weg;
+
+  /// Handgriff Lampen (Grubenlampen im Stollen)
+  ///
+  /// In de, this message translates to:
+  /// **'Diese Lampe hängt richtig. Sieh nach, was sie noch dunkel lässt.'**
+  String get handgriff_lampen_tipp;
+
+  /// Handgriff Lampen (Grubenlampen im Stollen)
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =0{Alles hell} =1{Eine dunkle Stelle} other{{n} dunkle Stellen}}'**
+  String handgriff_lampen_dunkel(int n);
+
+  /// Handgriff Lampen (Grubenlampen im Stollen)
+  ///
+  /// In de, this message translates to:
+  /// **'Reihe {reihe}, Feld {feld}: {was, select, lampe{eine Lampe} kreuz{hier hängt keine} hell{hell} other{dunkel}}.'**
+  String handgriff_lampen_ansage(int reihe, int feld, String was);
+
+  /// Handgriff Lampen (Grubenlampen im Stollen)
+  ///
+  /// In de, this message translates to:
+  /// **'Reihe {reihe}, Feld {feld}: Fels mit Kreide, {n, plural, =0{daneben hängt keine Lampe} =1{daneben hängt eine Lampe} other{daneben hängen {n} Lampen}}.'**
+  String handgriff_lampen_ansage_fels(int reihe, int feld, int n);
+
+  /// Handgriff Klopfen (durch den Fels reden)
+  ///
+  /// In de, this message translates to:
+  /// **'Da klopft jemand. Du schreibst jeden Schlag mit.'**
+  String get handgriff_klopfen_hilfe_hoeren;
+
+  /// Handgriff Klopfen (durch den Fels reden)
+  ///
+  /// In de, this message translates to:
+  /// **'Erst die Reihe, dann die Spalte. Tippe den Buchstaben an.'**
+  String get handgriff_klopfen_hilfe_lesen;
+
+  /// Handgriff Klopfen (durch den Fels reden)
+  ///
+  /// In de, this message translates to:
+  /// **'Was klopfst du zurück?'**
+  String get handgriff_klopfen_hilfe_waehlen;
+
+  /// Handgriff Klopfen (durch den Fels reden)
+  ///
+  /// In de, this message translates to:
+  /// **'Tippe an den Fels: In welcher Reihe steht {b}?'**
+  String handgriff_klopfen_hilfe_reihe(String b);
+
+  /// Handgriff Klopfen (durch den Fels reden)
+  ///
+  /// In de, this message translates to:
+  /// **'Und jetzt die Spalte: Wo in der Reihe steht {b}?'**
+  String handgriff_klopfen_hilfe_spalte(String b);
+
+  /// Handgriff Klopfen (durch den Fels reden)
+  ///
+  /// In de, this message translates to:
+  /// **'Der ist es nicht. Zähl noch einmal: erst nach unten, dann nach rechts.'**
+  String get handgriff_klopfen_andersherum;
+
+  /// Handgriff Klopfen (durch den Fels reden)
+  ///
+  /// In de, this message translates to:
+  /// **'Das war kein {b}. Drüben klopft jemand ungeduldig. Noch einmal.'**
+  String handgriff_klopfen_verzaehlt(String b);
+
+  /// Handgriff Klopfen (durch den Fels reden)
+  ///
+  /// In de, this message translates to:
+  /// **'Dieser hier.'**
+  String get handgriff_klopfen_tipp_lesen;
+
+  /// Handgriff Klopfen (durch den Fels reden)
+  ///
+  /// In de, this message translates to:
+  /// **'Hier steht er. Zähl von oben, dann von links.'**
+  String get handgriff_klopfen_tipp_klopfen;
+
+  /// Handgriff Klopfen (durch den Fels reden)
+  ///
+  /// In de, this message translates to:
+  /// **'Noch einmal hören'**
+  String get handgriff_klopfen_nochmal;
+
+  /// Handgriff Klopfen (durch den Fels reden)
+  ///
+  /// In de, this message translates to:
+  /// **'Reihe fertig'**
+  String get handgriff_klopfen_reihe_fertig;
+
+  /// Handgriff Klopfen (durch den Fels reden)
+  ///
+  /// In de, this message translates to:
+  /// **'Spalte fertig'**
+  String get handgriff_klopfen_spalte_fertig;
+
+  /// Handgriff Klopfen (durch den Fels reden)
+  ///
+  /// In de, this message translates to:
+  /// **'{n} von {alle}'**
+  String handgriff_klopfen_stand(int n, int alle);
+
+  /// Handgriff Klopfen (durch den Fels reden)
+  ///
+  /// In de, this message translates to:
+  /// **'Von drüben: Reihe {reihe}, Spalte {spalte}.'**
+  String handgriff_klopfen_ansage(int reihe, int spalte);
+
+  /// Handgriff Klopfen (durch den Fels reden)
+  ///
+  /// In de, this message translates to:
+  /// **'Der Fels. Tippe, um zu klopfen.'**
+  String get handgriff_klopfen_fels;
+
   /// Beet bepflanzen (Handgriff Tischordnung mit bild beet)
   ///
   /// In de, this message translates to:
@@ -16132,6 +16390,54 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Tipp auf eine Person oder ein rundes Zeichen, und du kümmerst dich darum.'**
   String get welt_hilfe_tun_handy;
+
+  /// Hinweis in einer Beschattung am PC, wie man jemandem folgt
+  ///
+  /// In de, this message translates to:
+  /// **'Klick auf {name}, und du gehst mit etwas Abstand hinterher.'**
+  String welt_hilfe_folgen_pc(String name);
+
+  /// Hinweis in einer Beschattung am Handy, wie man jemandem folgt
+  ///
+  /// In de, this message translates to:
+  /// **'Tipp auf {name}, und du gehst mit etwas Abstand hinterher.'**
+  String welt_hilfe_folgen_handy(String name);
+
+  /// Zettel, wenn in einer Beschattung etwas geschieht, das ein Foto wert ist
+  ///
+  /// In de, this message translates to:
+  /// **'Da geschieht etwas. Heb die Kamera!'**
+  String get beschattung_jetzt_bild;
+
+  /// Im Sucher: Die Person ist zu weit entfernt
+  ///
+  /// In de, this message translates to:
+  /// **'Zu weit weg, geh näher'**
+  String get beschattung_mangel_weit;
+
+  /// Im Sucher: Etwas steht zwischen Kamera und Person
+  ///
+  /// In de, this message translates to:
+  /// **'Etwas ist im Weg'**
+  String get beschattung_mangel_verdeckt;
+
+  /// Im Sucher: Die Person versteckt sich hinter einer Zeitung
+  ///
+  /// In de, this message translates to:
+  /// **'Die Zeitung verdeckt das Gesicht'**
+  String get beschattung_mangel_zeitung;
+
+  /// Im Sucher: Gleich geschieht etwas
+  ///
+  /// In de, this message translates to:
+  /// **'Warte auf den Augenblick'**
+  String get beschattung_mangel_warten;
+
+  /// Fotowand: Das gewählte Bild zeigt etwas anderes
+  ///
+  /// In de, this message translates to:
+  /// **'Darauf sieht man: {was}. Für diese Antwort reicht das nicht.'**
+  String beschattung_beweis_anderes(String was);
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

@@ -277,7 +277,7 @@ class _Plan {
     switch (art) {
       case 'keller':
         _keller(Rng(0x6b656c));
-      case 'burg':
+      case 'burg' || 'burgsommer':
         _burg(Rng(0x627572));
       case 'garten' || 'moor':
         _garten(Rng(0x676172));
@@ -460,8 +460,10 @@ class _Plan {
       final d = abstand[t]!;
       if (boden[t] == 'kies') continue;
       if (d >= 2 && rng.chance(d <= 3 ? 0.16 : 0.36)) {
-        if (setze('tanne', t.x, t.y, rng, groesse: 0.8 + rng.nextDouble() * 0.6 + (d >= 5 ? 0.2 : 0), rand: 1)) continue;
+        final baum = schnee || rng.chance(0.4) ? 'tanne' : 'baum';
+        if (setze(baum, t.x, t.y, rng, groesse: 0.8 + rng.nextDouble() * 0.6 + (d >= 5 ? 0.2 : 0), rand: 1)) continue;
       }
+      if (!schnee && d >= 2 && rng.chance(0.1)) setze('busch', t.x, t.y, rng, groesse: 0.8 + rng.nextDouble() * 0.4);
       if (d >= 2 && rng.chance(0.06)) setze('fels', t.x, t.y, rng, groesse: 0.7 + rng.nextDouble() * 0.7, rand: 1);
     }
   }
@@ -469,7 +471,8 @@ class _Plan {
   /// Äußere Ecken der Burg, hinter denen ein Turm nichts verdeckt.
   List<(int, int, double)> _burgecken() {
     int? oben(int x) => [for (var y = 0; y < h; y++) y].where((y) => map.charAt(x, y) != TileChar.void_).firstOrNull;
-    final liste = <(int, int, double)>[(-1, -1, 1.0), (w, -2, 0.92), (-2, h - 1, 0.92)];
+    // Im Sommer liegt links der Zwinger im Grünen, ohne Mauer und ohne Turm.
+    final liste = <(int, int, double)>[if (schnee) (-1, -1, 1.0), (w, -2, 0.92), if (schnee) (-2, h - 1, 0.92)];
     // Wo die Nordmauer zurückspringt und wieder vorkommt, steht der Treppenturm.
     for (var x = 1; x < w; x++) {
       final a = oben(x - 1), b = oben(x);
