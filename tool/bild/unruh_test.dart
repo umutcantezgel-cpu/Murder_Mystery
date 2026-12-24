@@ -1,6 +1,6 @@
 // Bildwerkstatt: „Das Haus Unruh“ ohne Verbindung. Keine Behauptungen; nur zum Ansehen.
 // Aufruf: flutter test --no-pub tool/bild/unruh_test.dart   →  build/bild/unruh_<was>[_pc][_klein][_en].png
-//   GERAET=pc quer, KLEIN=1 kleines Handy, SPRACHE=en, NUR=werke|buch|seiten nur ein Teil, SAAT=7 andere Schränke.
+//   GERAET=pc quer, KLEIN=1 kleines Handy (oder 1280 mal 720), PAD=1 mit den Hinweisen für den Controller, SPRACHE=en, NUR=werke|buch|seiten nur ein Teil, SAAT=7 andere Schränke.
 // ignore_for_file: invalid_use_of_visible_for_testing_member
 import 'dart:io';
 import 'dart:ui' as ui;
@@ -13,7 +13,6 @@ import 'package:mordakte/l10n/gen/app_localizations.dart';
 import 'package:mordakte/l10n/sprache.dart';
 import 'package:mordakte/meta/meta_store.dart' show MetaStore;
 import 'package:mordakte/stil/stil.dart';
-import 'package:mordakte/stil/thema.dart';
 import 'package:mordakte/unruh/handbuchseite.dart';
 import 'package:mordakte/unruh/haus.dart';
 import 'package:mordakte/unruh/hausspiel.dart';
@@ -46,8 +45,10 @@ void main() {
     rootBundle.clear();
     SharedPreferences.setMockInitialValues({});
     sprache.value = _spr;
+    Eingabe.pad.value = _umgebung['PAD'] == '1';
+    addTearDown(() => Eingabe.pad.value = false);
     meta = MetaStore.memory()..name = 'Ben';
-    t.view.physicalSize = (_pc ? const Size(1440, 900) : (_klein ? const Size(360, 640) : const Size(390, 844))) * 2;
+    t.view.physicalSize = (_pc ? (_klein ? const Size(1280, 720) : const Size(1440, 900)) : (_klein ? const Size(360, 640) : const Size(390, 844))) * 2;
     t.view.devicePixelRatio = 2;
     addTearDown(t.view.reset);
   }

@@ -98,8 +98,15 @@ class _HandbuchblattState extends State<Handbuchblatt> {
                             children: [
                               Row(
                                 children: [
-                                  Expanded(child: Text(L.of(context).unruh_handbuch, style: MRohSchrift.titel.copyWith(fontSize: 36, height: 1.05, color: _tinte))),
-                                  if (widget.uhr case final u?) _uhr(u, 58),
+                                  // Neben der Uhr steht der Titel in zwei Zeilen und wird kleiner, statt mitten im Wort umzubrechen.
+                                  Expanded(
+                                    child: FittedBox(
+                                      fit: BoxFit.scaleDown,
+                                      alignment: Alignment.centerLeft,
+                                      child: Text(widget.uhr == null ? L.of(context).unruh_handbuch : L.of(context).unruh_handbuch.replaceFirst(' ', '\n'), style: MRohSchrift.titel.copyWith(fontSize: 36, height: 1.05, color: _tinte)),
+                                    ),
+                                  ),
+                                  if (widget.uhr case final u?) ...[const SizedBox(width: 12), _uhr(u, 58)],
                                 ],
                               ),
                               const SizedBox(height: 12),
