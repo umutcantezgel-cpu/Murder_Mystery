@@ -195,7 +195,7 @@ class Werkstatt {
         if (Reihentoene.motive.contains(e.key)) e.key,
     ]..shuffleMit(r);
     return {
-      'bild': r.pick(const ['dunkel', 'spur', 'tischtuch']),
+      'bild': r.pick(const ['dunkel', 'spur', 'tischtuch', 'notiz']),
       'vorspiel': true,
       'anfang': _t(r.pick(v['anfang']! as List)),
       'bilder': [
