@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../ui/als_bild.dart';
 import '../kino.dart';
 import '../tokens.dart';
 
@@ -22,13 +23,11 @@ class MHintergrund extends StatelessWidget {
     final offen = (k?.offen ?? 0.35).clamp(0.0, 1.0);
     final breit = MediaQuery.sizeOf(context).width >= 1100;
     Color nacht(double dicht) => f.grund.withValues(alpha: (dicht + (1 - dicht) * (1 - offen) * 0.72).clamp(0, 1));
-    return Stack(
+    final raum = Stack(
       fit: StackFit.expand,
       children: [
         ColoredBox(color: f.grund),
-        RepaintBoundary(
-          child: Kulissenbild(akte: k?.akte ?? f.akte, bild: k?.bild ?? 1),
-        ),
+        Kulissenbild(akte: k?.akte ?? f.akte, bild: k?.bild ?? 1),
         // Die Farbe des Films liegt über dem ganzen Bild.
         ColoredBox(color: f.nachtOben.withValues(alpha: 0.34 - 0.2 * offen)),
         if (szene)
@@ -66,8 +65,9 @@ class MHintergrund extends StatelessWidget {
               ),
             ),
           ),
-        child,
       ],
     );
+    // Fünf Schichten in Größe der Seite: Im Browser liegen sie zusammen als ein Bild bereit.
+    return Stack(fit: StackFit.expand, children: [AlsBild(child: raum), child]);
   }
 }
