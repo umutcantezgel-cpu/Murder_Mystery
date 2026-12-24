@@ -10,6 +10,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart' show FocusNode, KeyEventResult;
 import 'package:mordakte_core/mordakte_core.dart';
 
+import '../app/bildwaage.dart';
 import '../klang/klang.dart';
 import '../klang/quellen.dart';
 import '../l10n/lookup.dart';
@@ -1125,6 +1126,7 @@ class MordakteGame extends Game with KeyboardEvents {
     }
     if (_verdeckt) _verdecktSeit += math.min(dt, 0.25);
     stepEngine(stepTime: dt);
+    _anlauf.bewegt(bereit.value && !_steht && !_stillstand);
     if (!bereit.value) {
       if (!_anlauf.offen) return _wecke();
       // Bis der Schritt gemeldet ist, wäre jedes weitere Bild vergeudet. Nur ab und zu eines:
@@ -1137,7 +1139,8 @@ class MordakteGame extends Game with KeyboardEvents {
       return;
     }
     if (!_stillstand) return _wecke();
-    _naechstes = Timer(begleitet ? Ruhetakt.bis : const Duration(milliseconds: 40), _wecke);
+    // Braucht der Rechner lange für ein Bild, bekommt er dazwischen Luft für alles andere.
+    _naechstes = Timer(begleitet ? Ruhetakt.bis : Duration(milliseconds: (_anlauf.zeichnet * 1.6).round().clamp(40, 140)), _wecke);
   }
 
   /// Zeichnet die verdeckte Welt als ein einziges Bild; `false`, wenn sie lebt.
