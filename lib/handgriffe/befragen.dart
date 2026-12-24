@@ -285,17 +285,7 @@ class BefragenState extends State<Befragen> with SingleTickerProviderStateMixin 
       _weiter();
       return KeyEventResult.handled;
     }
-    final n = e.logicalKey.keyId - LogicalKeyboardKey.digit1.keyId;
-    if (n < 0 || n > 8 || _antwort != null) return KeyEventResult.ignored;
-    switch (spiel.jetzt) {
-      case Tontreffen(:final antworten) when n < antworten.length:
-        _sage(antworten[n]);
-      case Gesichtlesen(:final saetze) when n < saetze.length:
-        _ertappe(n);
-      default:
-        return KeyEventResult.ignored;
-    }
-    return KeyEventResult.handled;
+    return KeyEventResult.ignored;
   }
 
   // --- Bild ----------------------------------------------------------------------
