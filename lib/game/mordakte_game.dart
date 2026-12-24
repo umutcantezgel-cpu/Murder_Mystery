@@ -21,6 +21,7 @@ import '../stil/ruhiger_takt.dart';
 import '../stil/schonung.dart';
 import '../ui/pfade.dart';
 import 'iso_math.dart';
+import 'ortslager.dart';
 import 'scene/belebung.dart';
 import 'scene/becken.dart';
 import 'scene/figure_painter.dart';
@@ -269,6 +270,9 @@ class MordakteGame extends Game with KeyboardEvents {
   /// Treppe hinauf und zurück backt nicht neu. Höchstens [_szenenHalten]
   /// neben der gezeigten, die am längsten nicht gezeigte geht zuerst.
   final Map<String, StaticScene> _szenen = {};
+
+  /// So lange wartet diese Welt schon auf den Ort der vorigen Seite ([Ortslager.gleichFrei]).
+  double? _ortSeit;
   static const _szenenHalten = 2;
 
   /// Dauer der Überblendung nach einem Ebenenwechsel (Sekunden).
@@ -583,7 +587,9 @@ class MordakteGame extends Game with KeyboardEvents {
       }
     }
     if (best != null) return best;
-    return _dingUnter(local);
+    if (_dingUnter(local) case final d?) return d;
+    // Knapp neben einem Zeichen der Wahl ist das Zeichen gemeint, nicht der Boden dahinter.
+    return _wahlUnter(local);
   }
 
   /// Freie Möbel und Türen: nur, wer den Körper trifft, meint das Ding und
@@ -713,10 +719,12 @@ class MordakteGame extends Game with KeyboardEvents {
 
   /// Kennung des Ziels der laufenden Wahl unter dem Finger (Anstecker, Figur
   /// oder Ort), für Ansichten ohne Steuerung.
-  String? wahlBei(Offset local) {
+  String? wahlBei(Offset local) => _wahlUnter(local)?.$1;
+
+  (String, Offset)? _wahlUnter(Offset local) {
     final scene = _scene;
     if (scene == null) return null;
-    String? best;
+    (String, Offset)? best;
     var bestD = 34.0;
     for (final w in _wahlOrte(scene)) {
       final fuss = worldToScreen(w.ort.dx, w.ort.dy);
@@ -726,7 +734,7 @@ class MordakteGame extends Game with KeyboardEvents {
       final d = (local - Offset.lerp(oben, fuss, t)!).distance;
       if (d < bestD) {
         bestD = d;
-        best = w.id;
+        best = (w.id, w.ort);
       }
     }
     return best;
@@ -949,6 +957,13 @@ class MordakteGame extends Game with KeyboardEvents {
   @visibleForTesting
   List<Offset>? get tippWeg => _tippWeg == null ? null : List.unmodifiable(_tippWeg!);
 
+  /// Alles, was zur Wahl steht, mit der Mitte seines Zeichens auf dem Bildschirm (Tests).
+  @visibleForTesting
+  List<({String id, Offset mitte})> get wahlZeichen => [
+        if (_scene case final scene?)
+          for (final w in _wahlOrte(scene)) (id: w.id, mitte: _ansteckerMitte(w.spitze)),
+      ];
+
   /// Kennung der Person, Stelle oder des Möbels unter einem Klick (Tests).
   @visibleForTesting
   String? zielUnter(Offset local) => _tippZiel(local)?.$1;
@@ -980,12 +995,10 @@ class MordakteGame extends Game with KeyboardEvents {
   void dispose() {
     session.world.removeListener(_merkeSprung);
     _belebung?.dispose();
-    _scene?.dispose();
-    _scene = null;
-    for (final sz in _szenen.values) {
-      sz.dispose();
-    }
+    _szenen.values.forEach(Ortslager.gib);
     _szenen.clear();
+    if (_scene case final ort?) Ortslager.gib(ort);
+    _scene = null;
     _standbild?.dispose();
     _standbild = null;
     _nebelBild?.dispose();
@@ -1332,11 +1345,16 @@ class MordakteGame extends Game with KeyboardEvents {
   /// In Schritten, bei denen Kacheln und Stücke auf ganzen Bildpunkten beginnen.
   double get _stueckAufloesung => Schonung.an ? ((_bogenAufloesung / 1.25).clamp(1.2, 2.6) * Iso.halfH).round() / Iso.halfH : _bogenAufloesung;
 
+  /// So scharf wie Wände und Möbel, auch wenn der Ort von einer anderen Seite kommt ([Ortslager]).
+  Standbild _neuesStandbild(StaticScene ort) => Standbild(ort, Schonung.an ? ort.bogenAufloesung : _stueckAufloesung, fertig: Schonung.an);
+
   void _syncScenario() {
     final s = session.scenario;
     if (s == null) return;
     if (s.id == _scenarioId && (_scene != null || _buildFailed)) return;
     if (wartet && _scene == null) return;
+    // Die vorige Seite blendet noch aus und zeigt denselben Ort. Gleich gibt sie ihn her.
+    if (Schonung.an && _scene == null && Ortslager.gleichFrei(s) && _time - (_ortSeit ??= _time) < 1.5) return;
     final ebenen = session is SzenenEbenen ? (session as SzenenEbenen).ebenenSzenarien : const <String>{};
     final alt = _scene, altId = _scenarioId;
     // Ebenenwechsel: die alte Szene bleibt gebacken, die neue kommt aus dem Speicher.
@@ -1344,18 +1362,23 @@ class MordakteGame extends Game with KeyboardEvents {
     if (wechsel) {
       _szenen[altId] = alt;
       while (_szenen.length > _szenenHalten) {
-        _szenen.remove(_szenen.keys.firstWhere((k) => k != s.id))!.dispose();
+        Ortslager.gib(_szenen.remove(_szenen.keys.firstWhere((k) => k != s.id))!);
       }
-    } else {
-      alt?.dispose();
+    } else if (alt != null) {
+      Ortslager.gib(alt);
     }
     _scene = null;
     _buildFailed = false;
     try {
       final gespeichert = _szenen.remove(s.id);
-      if (gespeichert == null) szenenGebacken++;
+      final ort =
+          gespeichert ??
+          Ortslager.nimm(s, _stueckAufloesung, () {
+            szenenGebacken++;
+            return StaticScene.build(s, bogenAufloesung: _stueckAufloesung);
+          });
       // Türen wie frisch gebacken: Den Stand der Ebene setzt gleich _syncCase.
-      _scene = (gespeichert?..setOpenDoors(const {})) ?? StaticScene.build(s, bogenAufloesung: _stueckAufloesung);
+      _scene = ort..setOpenDoors(const {});
     } catch (e, st) {
       debugPrint('Mordakte: Szene konnte nicht gebaut werden: $e\n$st');
       _scene = null;
@@ -1364,6 +1387,7 @@ class MordakteGame extends Game with KeyboardEvents {
       return;
     }
     _scenarioId = s.id;
+    _ortSeit = null;
     _pal = _scene!.pal;
     _grid = TileGrid(s.map);
     _openDoors = {};
@@ -1375,7 +1399,7 @@ class MordakteGame extends Game with KeyboardEvents {
     _markers = MarkerPainter(_pal, _text);
     _klassenEbene = KlassenEbene(_pal, _text);
     _standbild?.dispose();
-    _standbild = Standbild(_scene!, _stueckAufloesung, fertig: Schonung.an);
+    _standbild = _neuesStandbild(_scene!);
     _lighting?.dispose();
     _lighting = LightingRenderer(_pal);
     _belebung?.dispose();
@@ -1430,17 +1454,21 @@ class MordakteGame extends Game with KeyboardEvents {
     final puls = 0.6 + 0.4 * math.sin(_time * 3);
     final fuss = Iso.toScreen(z.dx, z.dy);
     final hoehe = 150.0;
-    final strahl = Rect.fromLTRB(fuss.dx - 9, fuss.dy - hoehe, fuss.dx + 9, fuss.dy);
-    c.drawRect(
-      strahl,
-      Paint()
-        ..blendMode = BlendMode.plus
-        ..shader = Gradient.linear(
-          strahl.bottomCenter,
-          strahl.topCenter,
-          [withAlpha(_pal.light, 0.42 * ein * puls), withAlpha(_pal.light, 0)],
-        ),
-    );
+    // Sechs schmaler werdende Streifen übereinander: Der Strahl hat keine Kante, auch nicht über der Person.
+    for (var i = 1; i <= 6; i++) {
+      final strahl = Rect.fromLTRB(fuss.dx - 2.2 * i, fuss.dy - hoehe, fuss.dx + 2.2 * i, fuss.dy + 2);
+      c.drawRect(
+        strahl,
+        Paint()
+          ..blendMode = BlendMode.plus
+          ..shader = Gradient.linear(
+            strahl.bottomCenter,
+            strahl.topCenter,
+            [withAlpha(_pal.light, 0), withAlpha(_pal.light, 0.07 * ein * puls), withAlpha(_pal.light, 0)],
+            const [0, 0.12, 1],
+          ),
+      );
+    }
     c.save();
     c.translate(fuss.dx, fuss.dy);
     Iso.applyGround(c);
@@ -2026,7 +2054,9 @@ class MordakteGame extends Game with KeyboardEvents {
     mitte = Offset.lerp(mitte, ich.center, folgen)!;
     // Der Detektiv bleibt immer im freien Bildteil.
     final zf = zoom * user;
-    final halbB = frei.width / (2 * zf), halbH = frei.height / (2 * zf);
+    // Im Nachteinsatz mit Abstand zum Rand: Wer von der Wache wegläuft, muss sehen, wohin.
+    final innen = beobachtet != null && beobachtet.every((f) => f is Waechter) ? 0.7 : 1.0;
+    final halbB = innen * frei.width / (2 * zf), halbH = innen * frei.height / (2 * zf);
     final minX = ich.right - halbB, maxX = ich.left + halbB;
     final minY = ich.bottom - halbH, maxY = ich.top + halbH;
     mitte = Offset(
@@ -2487,7 +2517,7 @@ class MordakteGame extends Game with KeyboardEvents {
       final sonne = _sonne = sonnig ? Morgensonne(scene) : null;
       _fig.farbe = sonne == null ? null : (o) => sonne.scheintAuf(o) ? sonne.figurenfarbe : null;
       _standbild?.dispose();
-      _standbild = Standbild(scene, _stueckAufloesung, fertig: Schonung.an);
+      _standbild = _neuesStandbild(scene);
     }
     final tag = szLicht == null ? phase != Phase.night && phase != Phase.council && phase != Phase.accusation : szLicht.tag;
     final rand = sonnig ? const SzenenUmgebung(mitte: Morgensonne.dunstMitte, rand: Morgensonne.dunstRand) : umg;
@@ -3932,10 +3962,16 @@ class MordakteGame extends Game with KeyboardEvents {
       for (final h in {for (final d in scene.drawables) ?d.haus})
         if (wichtig.any((p) => h.verdeckt(p.dx, p.dy))) h,
     };
+    // Ein Haus besteht aus Scheiben und senkt sich im Ganzen. Zählte jede Scheibe für sich, stünde
+    // am Bildrand die eine Hälfte noch da, während die andere schon weg ist.
+    final haeuser = {
+      for (final d in scene.drawables)
+        if (d.haus case final h? when d.bounds.overlaps(cull)) h,
+    };
     for (final d in scene.drawables) {
       // Außerhalb des Bildes gleich fertig: Bliebe eine Wand auf halbem Weg stehen, würde das
       // Bildstück, in das sie ragt, nie wieder neu gemalt ([_standVon]).
-      final zuSehen = d.bounds.overlaps(cull);
+      final zuSehen = d.haus != null ? haeuser.contains(d.haus) : d.bounds.overlaps(cull);
       if (d.lowPicture != null) {
         final want = (d.haus != null ? frei.contains(d.haus) : room != null && d.backRooms.contains(room)) ? 1.0 : 0.0;
         d.cut += (want - d.cut) * cutK;
@@ -3952,6 +3988,16 @@ class MordakteGame extends Game with KeyboardEvents {
       d.alpha += (targetAlpha - d.alpha) * fade;
       if ((d.alpha - targetAlpha).abs() < 0.01) d.alpha = targetAlpha;
     }
+  }
+
+  /// Wie weit jede Scheibe der Häuser gesenkt ist, je Haus alle Werte.
+  @visibleForTesting
+  Iterable<Set<double>> get haeuserGesenkt {
+    final je = <Object, Set<double>>{};
+    for (final d in _scene?.drawables ?? const <StaticDrawable>[]) {
+      if (d.haus case final h?) (je[h] ??= {}).add(d.cut);
+    }
+    return je.values;
   }
 
   /// Alles, was sich zwischen den stehenden Objekten bewegt, mit Tiefe und Feld.

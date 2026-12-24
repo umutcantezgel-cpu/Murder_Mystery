@@ -15,6 +15,8 @@ export const farben = {
   blue_palm: { nacht: '#150624', grund: '#3F1157', akzent: '#4FE3DB', signal: '#E3247F', auf: '#FFFFFF' },
   sendeschluss: { nacht: '#0A1117', grund: '#21333F', akzent: '#A5D3E9', signal: '#F3BE1A', auf: '#1B1204' },
   abendfrieden: { nacht: '#07150C', grund: '#123A22', akzent: '#BCDD79', signal: '#F59B23', auf: '#1B1204' },
+  altstadt: { nacht: '#0B1A22', grund: '#1C4356', akzent: '#F2C14E', signal: '#C64A2B', auf: '#FFFFFF' },
+  puppenhaus: { nacht: '#140A12', grund: '#43213A', akzent: '#F5B95C', signal: '#D8472F', auf: '#FFFFFF' },
   siegel: { nacht: '#1A0F06', grund: '#4A2B12', akzent: '#F2C47E', signal: '#127E77', auf: '#FFFFFF' },
 };
 export const papier = '#F5EFE3';

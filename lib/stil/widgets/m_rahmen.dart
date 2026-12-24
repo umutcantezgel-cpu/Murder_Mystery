@@ -262,7 +262,7 @@ class MRahmen extends StatelessWidget {
             children: [SizedBox(width: rand), spalte, const SizedBox(width: MMass.s32), Expanded(child: inhalt)],
           );
         }
-        final polster = EdgeInsets.fromLTRB(rand, MMass.s32, MMass.s24, MMass.s32);
+        final polster = EdgeInsets.fromLTRB(rand, MMass.s32, rand, MMass.s32);
         return Row(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -272,7 +272,7 @@ class MRahmen extends StatelessWidget {
               child: Align(
                 alignment: Alignment.topLeft,
                 child: ConstrainedBox(
-                  constraints: BoxConstraints(maxWidth: (weit ? _inhaltWeit : _inhaltBreit) + rand),
+                  constraints: BoxConstraints(maxWidth: (weit ? _inhaltWeit : _inhaltBreit) + 2 * rand - MMass.s24),
                   child: scroll ? RollFlaeche(padding: polster, child: inhalt) : Padding(padding: polster, child: inhalt),
                 ),
               ),

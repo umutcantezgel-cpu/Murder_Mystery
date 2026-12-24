@@ -415,7 +415,7 @@ class _StadtbildState extends State<_Stadtbild> {
             aspectRatio: 4 / 3,
             child: _bytes == null
                 ? const ColoredBox(color: Color(0xFF3A4046), child: Icon(Icons.photo_rounded, color: Color(0xFF8A9096)))
-                : Image.memory(_bytes, fit: BoxFit.cover, gaplessPlayback: true, filterQuality: FilterQuality.medium, errorBuilder: (_, _, _) => const ColoredBox(color: Color(0xFF3A4046))),
+                : Image.memory(_bytes, fit: BoxFit.cover, gaplessPlayback: true, isAntiAlias: true, filterQuality: FilterQuality.medium, errorBuilder: (_, _, _) => const ColoredBox(color: Color(0xFF3A4046))),
           ),
         ),
         if (widget.unten case final u?)

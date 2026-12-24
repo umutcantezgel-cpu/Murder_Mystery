@@ -16,9 +16,10 @@ import 'package:mordakte/l10n/lookup.dart';
 import 'package:mordakte/l10n/sprache.dart' as app;
 import 'package:mordakte/meta/meta_store.dart';
 import 'package:mordakte/puppenhaus/haeuser.dart';
-import 'package:mordakte/puppenhaus/nacht_seite.dart';
+import 'package:mordakte/puppenhaus/knobel_seite.dart';
 import 'package:mordakte/puppenhaus/planer_seite.dart';
 import 'package:mordakte/puppenhaus/puppenhaus_seite.dart';
+import 'package:mordakte/puppenhaus/tage.dart';
 import 'package:mordakte/stil/stil.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -49,9 +50,14 @@ void main() {
         t.view.devicePixelRatio = 1;
         final rahmen = GlobalKey(), meta = MetaStore.memory();
         Object? lies(String datei) => jsonDecode(File('content/puppenhaus/$datei.json').readAsStringSync());
-        final welt = Puppenwelt.lies(lies('haeuser')! as Map<String, Object?>, lies('naechte')! as Map<String, Object?>);
+        final welt = Puppenwelt.lies(lies('haeuser')! as Map<String, Object?>, lies('naechte')! as Map<String, Object?>, tage: lies('tage')! as List);
         for (var i = 0; i < 8; i++) {
           meta.merkeNacht('villa.$i', 1 + i % 3);
+        }
+
+        final heute = Nachtkalender.heute;
+        for (var t = 1; t <= heute.day; t++) {
+          if (t % 6 != 0 && t < heute.day) meta.merkeNacht(Nachtkalender.kennung(DateTime(heute.year, heute.month, t)), 1 + t % 3);
         }
 
         Future<void> zeige(Widget seite) => t.pumpWidget(
@@ -101,9 +107,11 @@ void main() {
           case 'uebersicht':
             await zeige(const PuppenhausSeite(zurueck: '/'));
             await bild();
+            await tippe('tag-los');
+            await bild();
           case 'nacht' || 'schwer':
             final h = welt.haeuser[was == 'nacht' ? 0 : 5], i = was == 'nacht' ? 0 : 15, n = welt.nacht(h.naechte[i])!;
-            await zeige(NachtSeite(welt: welt, nacht: n, titel: '${h.name} ${i + 1}', kennung: h.kennung(i), lernen: was == 'nacht', onWeiter: () {}, onZu: () {}));
+            await zeige(KnobelSeite(welt: welt, nacht: n, titel: '${h.name} ${i + 1}', kennung: h.kennung(i), lernen: was == 'nacht', onWeiter: () {}, onZu: () {}));
             await bild();
             await tippe('phaus-tipp');
             await bild();

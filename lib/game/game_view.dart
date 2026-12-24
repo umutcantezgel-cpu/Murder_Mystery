@@ -10,6 +10,8 @@ import 'package:flutter/services.dart';
 import '../session/game_session.dart';
 import '../stil/schonung.dart';
 import '../stil/eingabe.dart';
+import '../stil/kino.dart' show MKulisse, MLadevorhang;
+import '../stil/tokens.dart' show MFarben;
 import '../stil/widgets/m_fokus_fang.dart' show MFokus;
 import '../stil/widgets/m_rahmen.dart' show MRahmen;
 import 'input/action_button.dart';
@@ -71,7 +73,7 @@ class GameView extends StatefulWidget {
   final Object? regung;
 
   /// Was im Browser zu sehen ist, solange der Ort noch entsteht ([MordakteGame.bereit]).
-  /// Ohne Angabe die Farbe der Umgebung.
+  /// Ohne Angabe die Kulisse der Akte, zu der die Seite gehört.
   final Widget? vorhang;
 
   /// Beim allerersten Mal zeigen, wie man läuft und etwas tut ([ErsteSchritte]).
@@ -295,7 +297,7 @@ class _GameViewState extends State<GameView> {
                 ),
               ),
             ),
-            if (Schonung.an) _Vorhang(bereit: _game.bereit, child: ColoredBox(color: widget.umgebung?.rand ?? _game.backgroundColor(), child: widget.vorhang)),
+            if (Schonung.an) _Vorhang(bereit: _game.bereit, child: ColoredBox(color: widget.umgebung?.rand ?? _game.backgroundColor(), child: widget.vorhang ?? _kulisse(context))),
             if (!widget.steuerung && widget.onWahl != null)
               GestureDetector(
                 behavior: HitTestBehavior.opaque,
@@ -347,6 +349,12 @@ class _GameViewState extends State<GameView> {
       },
     );
   }
+}
+
+/// Der Vorhang einer Seite, die selbst keinen mitbringt. Ohne Akte bleibt es bei der Farbe.
+Widget? _kulisse(BuildContext context) {
+  final k = MKulisse.von(context), akte = k?.akte ?? MFarben.von(context).akte;
+  return akte.isEmpty ? null : MLadevorhang(akte: akte, bild: k?.bild ?? 1);
 }
 
 /// Liegt vor der Welt, bis sie steht, und blendet dann auf.

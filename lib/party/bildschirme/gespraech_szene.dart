@@ -82,10 +82,11 @@ class _GespraechsSzeneState extends State<GespraechsSzene> {
           ),
           if (!lauf.fertig) ...[
             const SizedBox(height: MMass.s16),
-            for (final w in lauf.wahlen)
+            for (final (i, w) in lauf.wahlen.indexed)
               Padding(
                 padding: const EdgeInsets.only(bottom: MMass.s8),
                 child: Antwortbalken(
+                  nummer: i + 1,
                   haltung: _name(l, w.haltung),
                   icon: _icon(w.haltung),
                   text: w.text,
