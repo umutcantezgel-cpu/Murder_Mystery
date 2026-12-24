@@ -87,7 +87,8 @@
   "geschichte_13",
   "geschichte_14",
   "geschichte_15",
-  "geschichte_17"
+  "geschichte_17",
+  "geschichte_18"
  ],
  "uebersicht": {
   "geschichte_01": {
@@ -1057,6 +1058,17 @@
     "en": "Albert is lying under your lilac. Everybody knows. It’s just that nobody has told you."
    },
    "minuten": 100
+  },
+  "geschichte_18": {
+   "titel": {
+    "de": "Der Ritter, der nicht passt",
+    "en": "The knight who doesn’t fit"
+   },
+   "untertitel": {
+    "de": "Morgen wird der Burgwart geehrt. Heute ist er weg, und das Tor war von innen verriegelt.",
+    "en": "Tomorrow the warden is to be honoured. Today he is gone, and the gate was bolted from the inside."
+   },
+   "minuten": 115
   }
  },
  "bleibende": {
@@ -2030,7 +2042,8 @@
   "f_frieda14": "geschichte_14",
   "f_streifen15": "geschichte_15",
   "f_karte15": "geschichte_15",
-  "f_streifen17": "geschichte_17"
+  "f_streifen17": "geschichte_17",
+  "f_streifen18": "geschichte_18"
  },
  "folgen": {
   "g_af_jutta_hilft": [
@@ -2223,6 +2236,7 @@
  "orte": [
   "bahnhof",
   "brueckenstrasse",
+  "burg_juni",
   "detektei",
   "garten_winter",
   "gefaengnis",

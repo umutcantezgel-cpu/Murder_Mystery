@@ -103,7 +103,7 @@ Er sieht auf seine Schuhe. Dann sieht er auf deinen Briefkasten. Er ist noch zu.
 # Post von der Tannenhöhe
 = Post from Fir Hill
 Walter hat am Freitag um sechs die untere Hälfte von einem Brief in Kasten dreizehn geworfen. Eine obere Hälfte hast du nie bekommen.
-= On Friday at six Walter put the lower half of a letter into box thirteen. You have never been given an top half.
+= On Friday at six Walter put the lower half of a letter into box thirteen. You have never been given a top half.
 - Was: ein Brief, untere Hälfte
 = What: a letter, lower half
 - Wem: der Nachfolge auf Parzelle dreizehn

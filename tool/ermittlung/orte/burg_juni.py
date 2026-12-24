@@ -92,7 +92,7 @@ NEUE = [
     | kleidung('Beerenrotes Kleid, feste Schuhe', 'Klemmbrett'),
     person('stiefel', 'Stiefel', 'Horst Klapproth', 79, 'm', 'Tuba in der Bergkapelle', 'an_der_tuba',
            {'haut': '#e2b18c', 'haar': '#efece4', 'kopf': 'cap', 'statur': 'small', 'schnitt': 'suit'}, '#20252B', 'Kohlschwarz', 'War fünfunddreißig Jahre unter Tage. Dort hieß er Stiefel, und so heißt er immer noch.')
-    | kleidung('Schwarzer Bergmannskittel mit goldenen Knöpfen', 'Tuba'),
+    | kleidung('Schwarze Bergmannsuniform mit goldenen Knöpfen', 'Tuba'),
     person('moser', 'Herbert Moser', 'Herbert Moser', 59, 'm', 'Der einzige Polizist im Tal', 'an_der_vitrine',
            {'haut': '#e9bd98', 'haar': '#b9b4aa', 'kopf': 'cap', 'statur': 'broad', 'schnitt': 'suit'}, '#3D5245', 'Forstgrün', 'Schreibt seit dem Winter nur noch auf große Blätter.')
     | kleidung('Grüne Uniformjacke, Schirmmütze', 'Großer Schreibblock'),
