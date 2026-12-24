@@ -389,7 +389,8 @@ class AltstadtSeiteState extends State<AltstadtSeite> with WidgetsBindingObserve
                           ? SzenenRand(oben: rand.top + Weltkopf.hoehe(context), unten: rand.bottom + 16, links: rand.left + 24, rechts: rand.right + (Weltkopf.amPc(context) ? 24 : 120))
                           : SzenenRand(oben: rand.top + 72, unten: rand.bottom + 200),
                       umgebung: SzenenUmgebung(mitte: Color.lerp(f.nachtOben, f.schein, 0.1)!, rand: f.grund),
-                      vorhang: MLadevorhang(akte: 'strasse', text: _frei ? L.of(context).beschattung_laedt : null),
+                      ersteSchritte: true,
+                      vorhang: MLadevorhang(akte: _stadtbild.$1, bild: _stadtbild.$2, text: _frei ? L.of(context).beschattung_laedt : null),
                     ),
                   ),
                 ),
@@ -541,48 +542,83 @@ class AltstadtSeiteState extends State<AltstadtSeite> with WidgetsBindingObserve
     ),
   );
 
-  /// Morgens und wenn sich das Licht ändert: der Tag, das Wetter, ein Satz.
+  /// Akte und Nummer des Szenenbilds zur Tageszeit, für das Titelbild und bis die Straße steht.
+  (String, int) get _stadtbild => switch (leben?.stand.zeit ?? 0) {
+    0 => ('altstadt', 1),
+    2 => ('strasse', 4),
+    _ => ('strasse', 1),
+  };
+
+  /// Morgens und wenn sich das Licht ändert: der Tag groß wie ein Filmtitel vor der Stadt, das Wetter, ein Satz.
   Widget _blende(BuildContext context) {
     final l = L.of(context), f = MFarben.von(context), t = MSchrift.von(context), b = leben;
-    return ColoredBox(
-      color: f.grund,
-      child: Center(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(MMass.s24),
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 560),
-            child: _fehler != null
-                ? Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(l.beschattung_fehler, style: t.text, textAlign: TextAlign.center),
+    final groesse = MediaQuery.sizeOf(context), breit = groesse.width >= 700 && groesse.height >= 420;
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        ColoredBox(color: f.grund, child: Kulissenbild(akte: _stadtbild.$1, bild: _stadtbild.$2)),
+        // Links und unten liegt die Schrift, dort ist es dunkel. Rechts oben bleibt die Stadt zu sehen.
+        DecoratedBox(
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: breit ? Alignment.centerLeft : Alignment.bottomCenter,
+              end: breit ? Alignment.centerRight : Alignment.topCenter,
+              colors: [f.grund.withValues(alpha: 0.96), f.grund.withValues(alpha: 0.82), f.grund.withValues(alpha: 0.22)],
+              stops: const [0, 0.42, 1],
+            ),
+          ),
+        ),
+        SafeArea(
+          child: Align(
+            alignment: Alignment.bottomLeft,
+            child: SingleChildScrollView(
+              padding: EdgeInsets.fromLTRB(breit ? 54 : MMass.s24, MMass.s24, MMass.s24, breit ? 54 : MMass.s32),
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 560),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    if (_fehler != null) ...[
+                      Text(l.beschattung_fehler, style: t.text),
                       const SizedBox(height: MMass.s16),
                       MKnopf(text: l.common_back, onPressed: _verlasse),
-                    ],
-                  )
-                : b == null
-                ? Text(l.beschattung_laedt, style: t.leise, textAlign: TextAlign.center)
-                : Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(wetterbild(b.wetter, b.zeit), size: 54, color: f.akzentHell),
+                    ] else if (b == null)
+                      Text(l.beschattung_laedt, style: t.leise)
+                    else ...[
+                      const MSignalstrich(),
                       const SizedBox(height: MMass.s12),
-                      Text(b.heute.name, style: t.titel, textAlign: TextAlign.center),
-                      Text(zeitname(l, b.stand.zeit), style: t.zwischentitel.copyWith(color: f.akzentHell), textAlign: TextAlign.center),
-                      const SizedBox(height: MMass.s16),
-                      if (b.stand.zeit == 0)
-                        Text(b.stand.tag == 0 && b.stand.erledigt.isEmpty && b.stand.gehoert.isEmpty ? l.altstadt_willkommen : b.heute.satz, style: t.text.copyWith(fontSize: 19, height: 1.45), textAlign: TextAlign.center)
-                      else
-                        Text(b.stand.zeit == 1 ? l.altstadt_es_daemmert : l.altstadt_es_wird_nacht, style: t.text.copyWith(fontSize: 19, height: 1.45), textAlign: TextAlign.center),
+                      Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(wetterbild(b.wetter, b.zeit), size: 30, color: f.akzentHell),
+                          const SizedBox(width: MMass.s8),
+                          Flexible(child: Text(zeitname(l, b.stand.zeit), style: t.zwischentitel.copyWith(color: f.akzentHell))),
+                        ],
+                      ),
+                      Semantics(header: true, child: MGanzeWorte(b.heute.name, minimum: 34, stil: t.titel.copyWith(fontSize: breit ? 104 : 60, height: 1.02))),
+                      const SizedBox(height: MMass.s12),
+                      Text(
+                        switch (b.stand.zeit) {
+                          0 when b.stand.tag == 0 && b.stand.erledigt.isEmpty && b.stand.gehoert.isEmpty => l.altstadt_willkommen,
+                          0 => b.heute.satz,
+                          1 => l.altstadt_es_daemmert,
+                          _ => l.altstadt_es_wird_nacht,
+                        },
+                        style: t.text.copyWith(fontSize: breit ? 21 : 19, height: 1.45),
+                      ),
                       const SizedBox(height: MMass.s24),
                       _geladen
                           ? MFokusFang(child: MKnopf(key: const ValueKey('los'), text: l.altstadt_hinaus, icon: Icons.directions_walk_rounded, onPressed: () => auf(Auflagenart.keine)))
                           : Text(l.beschattung_laedt, style: t.leise),
                     ],
-                  ),
+                  ],
+                ),
+              ),
+            ),
           ),
         ),
-      ),
+      ],
     );
   }
 

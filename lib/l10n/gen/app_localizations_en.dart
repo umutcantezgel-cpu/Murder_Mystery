@@ -7310,22 +7310,8 @@ class LEn extends L {
       'They put you out on the doorstep. Luckily nobody looked in your pockets.';
 
   @override
-  String einsatz_versuche(int anzahl) {
-    String _temp0 = intl.Intl.pluralLogic(
-      anzahl,
-      locale: localeName,
-      other: '$anzahl more tries.',
-      one: 'One more try.',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get einsatz_gescheitert => 'That is it for tonight';
-
-  @override
-  String get einsatz_gescheitert_text =>
-      'Now every lamp in the house is lit and someone stands at every door. Come back another night.';
+  String get einsatz_erwischt_muede =>
+      'After all the excitement the guards are tired. They do not see as far now and are slower to notice you.';
 
   @override
   String get einsatz_geschafft => 'Done';
@@ -9680,4 +9666,23 @@ class LEn extends L {
 
   @override
   String get beschattung_umziehen => 'Change coat';
+
+  @override
+  String get welt_hilfe_laufen_pc =>
+      'Click on the ground and you walk there. Or use the keys:';
+
+  @override
+  String get welt_hilfe_laufen_handy =>
+      'Tap the ground and you walk there. Or drag with your thumb at the bottom left.';
+
+  @override
+  String get welt_hilfe_laufen_pad => 'Walk with the left stick.';
+
+  @override
+  String get welt_hilfe_tun_pc =>
+      'Click on a person or a round marker to deal with it. When you stand next to it, you can also press:';
+
+  @override
+  String get welt_hilfe_tun_handy =>
+      'Tap a person or a round marker to deal with it.';
 }

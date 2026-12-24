@@ -1,0 +1,43 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:mordakte/ermittlung/kapitel.dart';
+import 'package:mordakte/ermittlung/karte.dart';
+import 'package:mordakte/ermittlung/laden.dart';
+import 'package:mordakte/ermittlung/stand.dart';
+
+/// Ein Raum kann auf der Karte fehlen, bis etwas geschehen ist: Im Hafen liegt die Barkasse erst am Abend am Ponton.
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  test('Ein verborgener Raum fehlt auf der Karte und im Plan und ist nach dem Merkmal da', () async {
+    final daten = await Ermittlungen.ort('hafen');
+    final kapitel = Kapitel({
+      'format': 'ermittlung/1', 'id': 'k', 'akte': 'hafen', 'nr': 1, 'titel': 'T', 'untertitel': '', 'minuten': 1,
+      'start': 'hallenmitte',
+      'verborgen': {'barkasse': ['m_da']},
+      'stellen': [
+        {'id': 's', 'ort': 'am_steuerrad', 'titel': 'Das Steuerrad', 'text': ['Ein Wollknoten.']},
+      ],
+    });
+    final stand = ErmittlungsStand(kapitel, gemeinsam: const {}, mitgebracht: const {});
+    final karte = ErmittlungsKarte(daten, stand, onZiel: ({stelle, person}) {});
+    addTearDown(karte.dispose);
+    final graph = daten.kanon.graph, ganz = graph.karte;
+    final ohne = graph.ohne({'barkasse'});
+
+    expect(karte.scenario!.map.rows, ohne.karte.rows, reason: 'Wo die Barkasse lag, ist nichts, und der Ponton hat dort wieder ein Geländer');
+    expect(karte.scenario!.map.roomById, isNot(contains('barkasse')));
+    expect(karte.scenario!.map.props.where((p) => graph.raumAn(p.x + 0.5, p.y + 0.5)?.id == 'barkasse'), isEmpty);
+    expect(karte.scenario!.hotspotById, isEmpty);
+    expect(karte.betretbar('barkasse'), isFalse);
+    expect(karte.plan.raeume, isNot(contains('barkasse')));
+    final vorher = karte.scenario!.id;
+
+    stand.merke('m_da');
+    expect(karte.scenario!.map.rows, ganz.rows);
+    expect(karte.scenario!.hotspotById, contains('s'));
+    expect(karte.betretbar('barkasse'), isTrue);
+    expect(karte.plan.raeume, contains('barkasse'));
+    expect(karte.scenario!.id, isNot(vorher), reason: 'Der Renderer baut nur bei einer neuen Kennung neu');
+    expect(karte.ebenenSzenarien, containsAll([vorher, karte.scenario!.id]), reason: 'Er blendet um, statt neu anzufliegen');
+  });
+}

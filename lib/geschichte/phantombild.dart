@@ -7,6 +7,7 @@ import 'package:mordakte_core/mordakte_core.dart' show LookDef;
 
 import '../ermittlung/bausteine.dart' show ZuKnopf;
 import '../ermittlung/laden.dart';
+import '../ermittlung/zitat.dart';
 import '../game/scene/figur_rig.dart' show FigurAussehen;
 import '../game/scene/figure_painter.dart' show FigureLook, aussehenAus;
 import '../klang/klang.dart';
@@ -362,7 +363,7 @@ class _PhantombildSeiteState extends State<PhantombildSeite> {
           Text(wer.wer.rolle, style: MDruckSchrift.leise.copyWith(fontSize: breit ? 17 : 15)),
           if (spruch != null && (breit || MediaQuery.sizeOf(context).height > 700)) ...[
             const SizedBox(height: 8),
-            Text(spruch.wer == null ? spruch.text : l.common_zitat(spruch.text), maxLines: breit ? 5 : 2, overflow: TextOverflow.ellipsis, style: MDruckSchrift.text.copyWith(fontSize: breit ? 17 : 15, height: 1.35)),
+            Text(spruch.wer == null ? spruch.text : zitat(l, spruch.text), maxLines: breit ? 5 : 2, overflow: TextOverflow.ellipsis, style: MDruckSchrift.text.copyWith(fontSize: breit ? 17 : 15, height: 1.35)),
           ],
         ],
       ),

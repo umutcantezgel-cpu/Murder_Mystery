@@ -12307,23 +12307,11 @@ abstract class L {
   /// **'Man setzt dich vor die Tür. Was du in den Taschen hast, hat zum Glück niemand gesehen.'**
   String get einsatz_erwischt_text;
 
-  /// Wie oft man noch hineindarf.
+  /// Nach dem Erwischtwerden: Beim nächsten Versuch ist es leichter.
   ///
   /// In de, this message translates to:
-  /// **'{anzahl, plural, =1{Noch ein Versuch.} other{Noch {anzahl} Versuche.}}'**
-  String einsatz_versuche(int anzahl);
-
-  /// Große Überschrift, wenn man dreimal gefasst wurde.
-  ///
-  /// In de, this message translates to:
-  /// **'Für heute ist Schluss'**
-  String get einsatz_gescheitert;
-
-  /// Text nach dem dritten Erwischtwerden.
-  ///
-  /// In de, this message translates to:
-  /// **'Jetzt brennt im ganzen Haus Licht, und an jeder Tür steht jemand. Komm in einer anderen Nacht wieder.'**
-  String get einsatz_gescheitert_text;
+  /// **'Nach der Aufregung sind die Wachen müde. Sie sehen jetzt nicht mehr so weit und merken langsamer etwas.'**
+  String get einsatz_erwischt_muede;
 
   /// Große Überschrift nach einem gelungenen Einsatz.
   ///
@@ -16114,6 +16102,36 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Umziehen'**
   String get beschattung_umziehen;
+
+  /// Erster Hinweis in der Spielwelt am PC; danach stehen die Tasten W A S D
+  ///
+  /// In de, this message translates to:
+  /// **'Klick auf den Boden, und du läufst hin. Oder nimm die Tasten:'**
+  String get welt_hilfe_laufen_pc;
+
+  /// Erster Hinweis in der Spielwelt am Handy
+  ///
+  /// In de, this message translates to:
+  /// **'Tipp auf den Boden, und du läufst hin. Oder zieh unten links mit dem Daumen.'**
+  String get welt_hilfe_laufen_handy;
+
+  /// Erster Hinweis in der Spielwelt mit Controller
+  ///
+  /// In de, this message translates to:
+  /// **'Lauf mit dem linken Stick.'**
+  String get welt_hilfe_laufen_pad;
+
+  /// Zweiter Hinweis in der Spielwelt am PC; danach steht die Taste E
+  ///
+  /// In de, this message translates to:
+  /// **'Klick auf eine Person oder ein rundes Zeichen, und du kümmerst dich darum. Stehst du daneben, geht auch:'**
+  String get welt_hilfe_tun_pc;
+
+  /// Zweiter Hinweis in der Spielwelt am Handy
+  ///
+  /// In de, this message translates to:
+  /// **'Tipp auf eine Person oder ein rundes Zeichen, und du kümmerst dich darum.'**
+  String get welt_hilfe_tun_handy;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

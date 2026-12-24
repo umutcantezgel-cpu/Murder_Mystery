@@ -1,0 +1,644 @@
+// Vor Gericht: Mord im Abendfrieden. Februar, die Heizung ist ausgefallen, an den Fenstern wachsen Eisblumen.
+// Der Staatsanwalt rundet ab: Was hinter dem Komma steht, zählt für ihn nicht. Jutta Pfennig hält das kaum aus.
+// Unter der Bank liegen zwei Cent.
+@verhandlung akte=abendfrieden nach=abendfrieden_09 zeugen=3 angeklagt=jutta saal=eisblumen
+# Die Stadt gegen Jutta Pfennig
+= The City against Jutta Pfennig
+* Zwölf Stühle, ein Komma und ein Staatsanwalt, der abrundet.
+= Twelve chairs, one comma and a prosecutor who rounds down.
+~ Im Februar danach
+= The following February
+
+@aus abendfrieden_08 swantje walter hilde ruediger hannes gisela tarek
+@aus abendfrieden_09 jutta
+
+@person richter coat=#26262b skin=#e9bf9f hair=#b8b0a4 hat=none build=normal outfit=suit gender=m
+# Richter Blum
+= Judge Blum
+* Steht seit neun Jahren auf der Warteliste für einen Garten
+= Has been on a waiting list for a garden for nine years
+@person anklage coat=#39485c skin=#f0c9ad hair=#3a2a20 hat=none build=broad outfit=suit gender=m
+# Staatsanwalt Rund
+= Prosecutor Rund
+* Rundet ab
+= Rounds down
+
+// ---------------------------------------------------------------- Die zwölf Stühle
+
+@stuhl klempnerin traut=ding coat=#4f7a8c skin=#c98f68 hair=#241a15 hat=none build=normal gender=w
+# Frau Demir
+= Mrs Demir
+* Klempnerin. Weiß, dass es immer dort tropft, wo keiner hinsieht.
+= Plumber. Knows that it always drips where nobody is looking.
+@stuhl troedel traut=ding coat=#8c4f5c skin=#eec6a8 hair=#a09a90 hat=bun build=slim gender=w
+# Frau Sievers
+= Mrs Sievers
+* Hat einen Trödelladen. Dreht jedes Stück erst einmal um.
+= Runs a junk shop. Turns every piece over before anything else.
+@stuhl fahrrad traut=ding coat=#c98a3a skin=#f2d2ba hair=#b5652f hat=cap build=small gender=m
+# Herr Pohl
+= Mr Pohl
+* Repariert Fahrräder. Hört am Klappern, welche Schraube fehlt.
+= Repairs bicycles. Can tell from the rattle which screw is missing.
+@stuhl nachtportier traut=aussage coat=#2f3e6b skin=#5f3f2c hair=#17120f hat=none build=tall gender=m
+# Herr Adebayo
+= Mr Adebayo
+* Nachtportier. Merkt sich, wer nur so getan hat, als ginge es ihm gut.
+= Night porter. Remembers who was only pretending to be fine.
+@stuhl sprache traut=aussage coat=#d9a0a8 skin=#f3d6c0 hair=#d8b06a hat=none build=slim gender=w
+# Frau Lindner
+= Mrs Lindner
+* Bringt Kindern das S bei. Hört jedes Wort, das jemand verschluckt.
+= Teaches children to say their S. Hears every word that somebody swallows.
+@stuhl markt traut=aussage coat=#5f8a4a skin=#eab891 hair=#6a4a33 hat=beret build=broad gender=m
+# Herr Bauer
+= Mr Bauer
+* Steht auf dem Wochenmarkt. Weiß noch am Montag, was am Samstag gesagt wurde.
+= Has a stall at the market. On Monday he still knows what was said on Saturday.
+@stuhl steuer traut=schrift coat=#6a5f86 skin=#edc7ab hair=#4a372a hat=bun build=normal gender=w
+# Frau Thoms
+= Mrs Thoms
+* Steuerberaterin. Zwei Cent sind für sie auch Geld.
+= Tax adviser. To her, two cents is money too.
+@stuhl deutsch traut=schrift coat=#7a6a4c skin=#f0ceb2 hair=#8a8580 hat=none build=slim gender=m
+# Herr Nowak
+= Mr Nowak
+* Lehrer. Streicht Kommas an, vor allem die fehlenden.
+= Teacher. Marks commas, above all the missing ones.
+@stuhl anleitung traut=schrift coat=#3f6f6a skin=#d8a47e hair=#201814 hat=none build=small gender=m
+# Herr Tran
+= Mr Tran
+* Liest Gebrauchsanweisungen bis zur letzten Seite. Auch die auf Finnisch.
+= Reads instruction manuals to the last page. Even the Finnish ones.
+@stuhl hebamme traut=gedanke coat=#b5533f skin=#6b4632 hair=#1c1512 hat=kopftuch build=normal gender=w
+# Frau Okafor
+= Mrs Okafor
+* Hebamme. Weiß, dass das Wichtigste oft zuletzt kommt.
+= Midwife. Knows that the most important thing often comes last.
+@stuhl kaestchen traut=gedanke coat=#8fa3b5 skin=#f1cfb6 hair=#e2dcd0 hat=none build=small gender=w
+# Frau Weiss
+= Mrs Weiss
+* Löst Zahlenrätsel. Lässt niemals ein Kästchen frei.
+= Does number puzzles. Never leaves a box empty.
+@stuhl stadtplan traut=gedanke coat=#4a5a3f skin=#e4b592 hair=#7c5a3c hat=none build=tall gender=m
+# Herr Lüders
+= Mr Lüders
+* Zeichnet Stadtpläne. Fragt sich immer, was auf der Rückseite wäre.
+= Draws city maps. Always wonders what would be on the back.
+
+// ---------------------------------------------------------------- Was in der Mappe liegt
+
+@mappe blatt_abendfrieden_ganz af_vorsitz_jutta af_komma af_letzte_seite af_vorsitz af_heft af_quittungen af_heinz_lebt af_saege_ab af_dreizehn
+@mappe af_halm_brav af_zwei_cent af_liegen_lassen af_liegt_noch af_zwei_rollen af_hut af_taub af_sieben af_versuch
+@mappe af_kasimir_da af_gestanden af_fingerhut af_auf_nachfrage af_inventar af_weg_blatt af_schnitt af_hoererin af_neunundsiebzig
+@mappe af_kopie riss_abendfrieden af_umschlag
+@mappe af_preisschild af_glaeser af_rechnung af_schluessel
+
+// ---------------------------------------------------------------- Auftakt
+
+@szene auftakt
+Donnerstag, neun Uhr, Ende Februar. Die Heizung im Gericht ist ausgefallen. An den hohen Fenstern wachsen Eisblumen, ganz ohne Genehmigung.
+= Thursday, nine o'clock, the end of February. The heating in the courthouse has failed. Frost flowers are growing on the tall windows, entirely without a permit.
+Der ganze Verein sitzt in Wintermänteln in der ersten Reihe. Gisela strickt. Hannes hat einen Suppentopf auf dem Schoß. Rüdiger ist mit einer Rohrzange im Keller verschwunden.
+= The whole club is sitting in the front row in winter coats. Gisela is knitting. Hannes has a soup pot on his lap. Rüdiger has disappeared into the cellar with a pipe wrench.
+Vor der Bank steht eine Glasscheibe mit zwölf schwarzen Umrissen, wie gegen Vögel. Geliefert wurde sie kurz vor Neujahr. Auf der Rechnung fehlten zwei Cent. Jemand hat eine Briefmarke danebengeklebt.
+= In front of the jury box stands a pane of glass with twelve black outlines on it, like the ones that keep birds away. It was delivered just before New Year. The bill was two cents short. Somebody stuck a postage stamp next to it.
+Jutta kommt herein. Sie trägt ein frisch gebügeltes Kleid. Swantje kennt es. Es war zwölf Jahre lang für den nächsten Sommer.
+= Jutta comes in. She is wearing a freshly ironed dress. Swantje knows it. For twelve years it was meant for next summer.
+richter: Bitte behalten Sie die Mäntel an. Ich habe gehört, es geht um einen Kleingarten. Ich stehe seit neun Jahren auf einer Warteliste. Das nur der Ordnung halber.
+= Please keep your coats on. I hear this is about an allotment. I have been on a waiting list for nine years. I only mention it for the sake of good order.
+Er gießt den Gummibaum neben seinem Stuhl, bevor er sich setzt. Dann sieht er in den Saal.
+= He waters the rubber plant beside his chair before he sits down. Then he looks round the courtroom.
+richter: Spricht jemand für Frau Pfennig?
+= Does anybody speak for Mrs Pfennig?
+ich: Ja. Parzelle dreizehn. Ich war damals noch bei der Polizei. Es war mein erster Tag im eigenen Garten.
+= Yes. Plot thirteen. I was still with the police at the time. It was my first day in a garden of my own.
+
+@szene regeln
+Der Staatsanwalt schlägt eine sehr dünne Mappe auf. Alle Zahlen darin enden auf null.
+= The prosecutor opens a very thin folder. All the numbers in it end in zero.
+anklage: Ich fasse mich kurz. Was hinter dem Komma steht, sind Kleckerbeträge. Die lasse ich weg. Das spart allen Zeit.
+= I'll be brief. Whatever comes after the comma is small change. I leave it out. That saves everybody time.
+Jutta hebt die Hand. Nur ein kleines Stück, so wie man es in der Schule macht, wenn man es kaum aushält.
+= Jutta raises her hand. Only a little way, the way you do at school when you can hardly bear it.
+jutta: Verzeihung. Hinter dem Komma steht der Rest.
+= I'm sorry. What comes after the comma is the rest.
+Der Staatsanwalt lächelt und rundet sie ab. Dabei fällt ihm eine kleine Münze aus der Tasche. Sie rollt unter die Bank. Er hört es und winkt ab.
+= The prosecutor smiles and rounds her down. As he does so, a small coin drops out of his pocket. It rolls under the bench. He hears it and waves it away.
+Zwei Reihen weiter hört Jutta es auch. Man sieht, wie schwer es ihr fällt, sitzen zu bleiben.
+= Two rows away Jutta hears it, too. You can see how hard it is for her to stay in her seat.
+
+// ---------------------------------------------------------------- Sechs halbe Sätze
+
+@halb nein
+anklage: Der Zettel. Er kam vom Toten persönlich. Zwei Zeilen, und die zweite hat ein Menschenleben gekostet.
+= The note. It came from the dead man himself. Two lines, and the second one cost a life.
+# Auf Halms Zettel steht: „Jutta: nein,“
+= On Halm's note it says: “Jutta: no,”
+? Nach einem Komma geht ein Satz weiter. Wo hast du ihn ganz gelesen?
+= After a comma a sentence goes on. Where did you read the whole of it?
+! Nein, Komma. Das Komma runde ich ab. Bleibt: Nein.
+= No, comma. I'll round the comma down. That leaves: no.
++antwort blatt_abendfrieden_ganz stark
+~ „nicht wieder Kasse. Jutta: Vorsitz. Sie kann es besser.“
+= “not treasurer again. Jutta: chair. She can do it better.”
+ich: Und darunter: „Nach der Wahl frage ich sie, ob neben ihr noch ein Stuhl frei ist.“
+= And below that: “After the election I shall ask her whether there is a chair free next to her.”
+Herr Nowak hat einen roten Stift in der Hand. Er macht ein Häkchen in die Luft, genau dort, wo das Komma steht.
+= Mr Nowak has a red pen in his hand. He makes a tick in the air, exactly where the comma is.
++antwort af_vorsitz_jutta stark
+~ und auf dem neuen Wahlzettel stand trotzdem nur ein Name. Es war ihrer.
+= and yet there was only one name on the new ballot paper. It was hers.
+swantje: Dreißig Stück. Ich habe unten ein Sternchen daruntergesetzt. Ich habe mich so auf ihr Gesicht gefreut.
+= Thirty of them. I put a little star at the bottom. I was so looking forward to her face.
++antwort af_komma
+~ mit einem Komma. Und nach einem Komma ist man noch nicht fertig.
+= with a comma. And after a comma you aren't finished yet.
+jutta: Ich prüfe jedes Komma. Dieses habe ich gesehen. Ich dachte, er hatte keine Zeit mehr für mich.
+= I check every comma. I saw this one. I thought he had no more time for me.
++antwort af_letzte_seite
+~ und im grünen Heft steht der ganze Satz, mit einem zweiten dahinter: „Morgen sage ich es allen.“
+= and in the green notebook there is the whole sentence, with a second one after it: “Tomorrow I shall tell everyone.”
+Die Seite klebt noch ein bisschen von der roten Farbe. Frau Sievers möchte sie einmal umdrehen dürfen.
+= The page is still a little sticky with red paint. Mrs Sievers would like to be allowed to turn it over.
++antwort af_vorsitz
+~ und auf „Nächstes Mal, Jutta“ hat sie jedes Mal gesagt: Ach, ich wollte doch gar nicht.
+= and to “Next time, Jutta” she said every time: oh, I never wanted it anyway.
+jutta: Ich habe es sehr schnell gesagt. Damit niemand nachfragt. Es hat auch niemand nachgefragt.
+= I said it very fast. So that nobody would ask. And nobody did ask.
+
+@halb heft
+anklage: Zum Opfer. Ein unbeliebter Mann. Ich habe siebenundvierzig Seiten Gartenordnung gelesen. Also, die erste.
+= As for the victim. Not a popular man. I have read forty-seven pages of garden rules. Well, the first one.
+# Siegfried Halm hat zweiundzwanzig Jahre lang jeden Verstoß aufgeschrieben,
+= For twenty-two years Siegfried Halm wrote down every offence,
+? Im grünen Heft steht hinter jeder Zeile dasselbe. Sieh auch in seine Schublade.
+= In the green notebook it says the same thing after every line. Have a look in his drawer as well.
+! Zweiundzwanzig Jahre. Sagen wir zwanzig.
+= Twenty-two years. Let's call it twenty.
++antwort af_heft stark
+~ und hinter jedem steht: „Erledigt. Selbst bezahlt.“
+= and after every one it says: “Settled. Paid it myself.”
+ich: Hinter jedem, bis auf einen. „Halm: sagt nie etwas. Offen.“
+= After every one but one. “Halm: never says anything. Unsettled.”
+Gisela lässt eine Masche fallen. Sie hebt sie nicht auf.
+= Gisela drops a stitch. She doesn't pick it up.
++antwort af_quittungen stark
+~ und für jeden Garten hatte er eine Quittung, mit einer Wäscheklammer zusammengehalten.
+= and for every garden he had a receipt, held together with a clothes peg.
+hannes: Linsen. Da steht Linsen. Ich hab immer gedacht, die Säcke sind vom Himmel gefallen.
+= Lentils. It says lentils. I always thought those sacks had dropped out of the sky.
++antwort af_heinz_lebt
+~ und auf der Rückseite stand, was er dagegen getan hat. Der Karpfen lebt.
+= and on the back it said what he had done about it. The carp is alive.
+Frau Sievers nickt. Sie sagt seit dreißig Jahren, dass man alles umdrehen muss.
+= Mrs Sievers nods. For thirty years she has been saying that you have to turn things over.
++antwort af_saege_ab
+~ und am letzten Abend seines Lebens hat er noch schnell einen Birnbaum gerettet.
+= and on the last evening of his life he quickly saved a pear tree.
+gisela: Er blüht dieses Jahr früher. Ich habe extra nachgesehen, ob ich mir das einbilde.
+= It's going to blossom early this year. I went to look specially, in case I was imagining it.
++antwort af_dreizehn
+~ und ganz unten steht: „Parzelle dreizehn. Willkommen. Gießen nicht vergessen.“
+= and right at the bottom it says: “Plot thirteen. Welcome. Don't forget to water.”
+Du hast es vergessen. Du sagst es dem Gericht. Der Richter sieht seinen Gummibaum an und schweigt mit dir.
+= You forgot. You tell the court so. The judge looks at his rubber plant and is silent along with you.
++antwort af_halm_brav
+~ und montags stand trotzdem ein Sack Linsen am Zaun, ohne Absender.
+= and yet every Monday there was a sack of lentils by the fence, with no sender's name.
+walter: Ich darf nicht sagen, von wem. Aber ich darf sagen, wie er gegangen ist. Sehr gerade.
+= I'm not allowed to say who it was from. But I am allowed to say how he walked. Very straight.
+
+@halb muenze
+anklage: Kommen wir zur Kaltblütigkeit. Um vier nach zehn ist sie aufgestanden.
+= Let us turn to cold blood. At four minutes past ten she got up.
+# Neben ihr fielen zwei Cent herunter, und sie ließ sie liegen,
+= Two cents fell down beside her, and she left them there,
+? Was hat Jutta dir über fehlende Münzen erzählt?
+= What did Jutta tell you about missing coins?
+! Zwei Cent. Ich bitte Sie. Mir ist vorhin auch etwas heruntergefallen.
+= Two cents. Come now. I dropped something myself just a moment ago.
++antwort af_zwei_cent stark
+~ und nach genau so einer Münze hatte sie einmal drei Nächte lang gesucht.
+= and for a coin just like that one she had once searched for three nights.
+Frau Thoms macht die Augen zu. Sie weiß, was das bedeutet. So jemand steht nicht einfach auf. In so jemandem ist etwas gerissen.
+= Mrs Thoms closes her eyes. She knows what that means. A person like that doesn't simply get up. In a person like that something has torn.
++antwort af_liegen_lassen stark
+~ denn da hatte sie schon etwas anderes in der Hand, und das war schwerer.
+= because by then she had something else in her hand, and it was heavier.
+jutta: Ich habe sie gehört. Ich habe gedacht: Das hebe ich nachher auf. Es gab dann kein Nachher.
+= I heard them. I thought: I'll pick that up afterwards. And then there was no afterwards.
++antwort af_liegt_noch
+~ und da lagen sie noch am nächsten Morgen, sauber und ohne Staub, und erzählten alles.
+= and there they still were the next morning, clean and free of dust, telling the whole story.
+hilde: Ich hätte sie gesehen. Wenn mich jemand gefragt hätte, ob ich gut sehe.
+= I would have seen them. If anybody had asked me whether my eyesight was good.
++antwort af_zwei_rollen
+~ und statt zwölf Rollen hat sie an diesem Abend zwei geschafft. Das fiel keinem auf.
+= and instead of twelve rolls she managed two that evening. Nobody noticed.
+swantje: Mir. Ich dachte, sie ist müde. Man denkt ja immer, die anderen sind müde.
+= I did. I thought she was tired. One always thinks that other people are just tired.
+
+@halb streifen
+anklage: Und dafür haben wir eine unbestechliche Zeugin. Eine Maschine. Sie hat zehn Minuten lang jedes Geräusch aufgezeichnet.
+= And for that we have an incorruptible witness. A machine. For ten minutes it recorded every sound.
+# Ab fünf nach zehn ist der Messstreifen glatt wie mit dem Lineal gezogen,
+= From five past ten on the strip is as smooth as if drawn with a ruler,
+? Was lag um fünf nach zehn auf der Feder? Und wer hat trotzdem noch zugehört?
+= What was lying on the pen at five past ten? And who was still listening all the same?
+! Glatt heißt: Es war still. Runder geht es nicht.
+= Smooth means: it was quiet. You can't get any rounder than that.
++antwort af_hut stark
+~ weil mein Strohhut auf der Feder lag.
+= because my straw hat was lying on the pen.
+ich: Zehn Minuten sollten alle schweigen, damit man etwas hört. Und ich lege meinen Hut darauf. Außer mir war niemand im Dienst.
+= For ten minutes everybody was supposed to be silent so that something could be heard. And I put my hat on it. Nobody but me was on duty.
+Jutta dreht sich um. „Das ist nicht dein Posten“, sagt sie leise.
+= Jutta turns round. “That isn't your entry,” she says quietly.
++antwort af_taub stark
+~ und trotzdem hat jemand geschnieft, und ein Bleistift fiel hin. Der Streifen war nicht still. Er war taub.
+= and yet somebody sniffed, and a pencil dropped. The strip wasn't quiet. It was deaf.
+Frau Lindner nickt langsam. Das gibt es bei Kindern auch. Man hält sie für ruhig, und dabei hört ihnen nur keiner zu.
+= Mrs Lindner nods slowly. You get that with children, too. People think they're quiet, when it's just that nobody is listening.
++antwort af_sieben
+~ aber Tareks Bienen haben weiter zugehört. Um sieben nach zehn kam ein dumpfer Ton.
+= but Tarek's bees went on listening. At seven minutes past ten there was a dull thud.
+tarek: Sie haben kurz aufgehört zu summen. Das machen sie sonst nur bei Gewitter.
+= They stopped humming for a moment. They normally only do that in a thunderstorm.
++antwort af_versuch
+~ und der spitze Zacken davor war gar kein Schlag. Es war eine Münze.
+= and the sharp spike before that wasn't a blow at all. It was a coin.
+ich: Ich habe allen die falsche Minute abgefragt. Eine ganze Nacht lang.
+= I asked everybody about the wrong minute. For a whole night.
+
+@halb danach
+anklage: Und danach? Danach saß sie mit allen beim Frühstück und schwieg!
+= And afterwards? Afterwards she sat at breakfast with everybody and kept silent!
+# Sie hat Kasimir, den einzigen Zeugen aus Ton, versteckt,
+= She hid Kasimir, the only witness made of clay,
+? Wie lag der Zwerg in der Kiste? Und wie war das, als du sie gefragt hast?
+= How was the gnome lying in the crate? And what was it like when you asked her?
+! Versteckt ist versteckt. Der Zwerg ist achtunddreißig Zentimeter groß. Sagen wir dreißig.
+= Hidden is hidden. The gnome is thirty-eight centimetres tall. Let's call it thirty.
++antwort af_kasimir_da stark
+~ und selbst da hat sie ihn noch gepolstert, damit nichts abplatzt.
+= and even then she padded him so that nothing would chip off.
+jutta: Er kann ja nichts dafür.
+= It isn't his fault, after all.
+Rüdiger ist kurz aus dem Keller heraufgekommen. Er hat schwarze Hände und wischt sich damit über die Augen. Danach sieht er aus wie ein Waschbär.
+= Rüdiger has come up from the cellar for a moment. His hands are black and he wipes his eyes with them. After that he looks like a raccoon.
++antwort af_gestanden stark
+~ und als man sie fragte, hat sie jede Minute vorgerechnet und keine zu ihren Gunsten.
+= and when she was asked, she accounted for every minute, and not one in her own favour.
+ich: Einmal habe ich mich verrechnet. Sie hat mich verbessert. Es wurde schlimmer für sie, und sie hat gesagt: Rechne noch einmal nach.
+= Once I got the sums wrong. She corrected me. It made things worse for her, and she said: add it up again.
++antwort af_fingerhut
+~ aber ihr Fingerhut lag schon neben der Wurzel meiner Tomate.
+= but her thimble was already lying beside the root of my tomato.
+Die Tomate steht heute auf dem Tisch, neben den Akten. Sie hat drei neue Blätter. Der Richter fragt, was du ihr gibst.
+= The tomato plant is on the table today, next to the files. It has three new leaves. The judge asks what you feed it.
++antwort af_auf_nachfrage
+~ und in ihrem Ordner war eine Lücke. Darin stand: „Auskunft nur auf Nachfrage.“
+= and there was a gap in her file. In it, it said: “Information on request only.”
+jutta: Fünf Monate. Ich habe jeden Tag einen Bleistift gespitzt.
+= Five months. I sharpened a pencil every day.
++antwort af_inventar
+~ und hineingesehen hat sie nicht. „Inhalt: geht mich nichts an.“ So stand es in der Liste.
+= and she didn't look inside. “Contents: none of my business.” That's what it said on the list.
+ich: Die ganze Antwort lag in ihrer eigenen Kiste, in einer roten Mütze. Sie war zu anständig, um nachzusehen.
+= The whole answer was lying in her own crate, inside a red cap. She was too decent to look.
+
+@halb post
+anklage: Letzter Posten. Irgendwelche Unbekannten gibt es hier nicht. Alles ging seinen ordentlichen Weg.
+= Last entry. There are no mysterious strangers here. Everything went through the proper channels.
+# Den Umschlag brachte Walter, ein ehrlicher Briefträger im Ruhestand,
+= The envelope was delivered by Walter, an honest retired postman,
+? Fünf Hände waren daran, und alle waren freundlich. Was war dazwischen?
+= Five hands were involved, and all of them were kind. What came in between?
+! Zugestellt ist angekommen. Fertig.
+= Delivered means arrived. Done.
++antwort af_weg_blatt stark
+~ und vor ihm hatten ihn noch andere freundliche Hände und eine Schere.
+= and before him it had been in other kind hands, and under a pair of scissors.
+richter: Wessen Schere?
+= Whose scissors?
+ich: Das steht nicht in meinem Bericht von damals. Ich hatte die gerade Kante gesehen. Ich habe nichts gesagt.
+= It isn't in the report I wrote at the time. I had seen the straight edge. I said nothing.
+Hinter der Glasscheibe rücken Stühle. Zwölf Leute sehen nach, wie sauber ihre eigenen Umrisse geschnitten sind.
+= Behind the pane of glass there is a shuffling of chairs. Twelve people are checking how neatly their own outlines have been cut.
++antwort af_schnitt stark
+~ und das Blatt darin war unten geschnitten. Halm hat in seinem Leben nichts geschnitten außer Hecken.
+= and the sheet inside had been cut off at the bottom. Halm never cut anything in his life except hedges.
+swantje: Er hat Tesafilm auf Eselsohren geklebt! So einer schneidet doch keinen Brief ab!
+= He put sticky tape on dog-ears! A man like that doesn't go cutting up a letter!
++antwort af_hoererin
+~ und eine Hörerin hatte versprochen, dass es ankommt.
+= and a listener had promised that it would arrive.
+walter: Das ist unser Satz. Den darf nur die Post sagen.
+= That's our sentence. Only the post office is allowed to say that.
++antwort af_neunundsiebzig
+~ und eingeworfen hat ihn eine Dame, die ein Rätsel aus dem Nachtradio lösen wollte.
+= and it was put in the box by a lady who was doing a challenge from Night Radio.
+hilde: Das war ich. Es stand dabei, es sei eine Freude.
+= That was me. It said it would be a treat for somebody.
++antwort af_kopie
+~ und eine Kopie davon lag im Pokalschrank. Die untere Zeile war zugeklebt, aus Anstand.
+= and a copy of it was in the trophy cabinet. The bottom line had been stuck down, out of decency.
+Swantje sieht auf ihre Schuhe. „Aus Anstand“, sagt sie. „Das war das Unanständigste, was ich je gemacht habe.“
+= Swantje looks at her shoes. “Out of decency,” she says. “It was the most indecent thing I ever did.”
++antwort riss_abendfrieden
+~ und mit darin lag Halm, aus schwarzem Papier. Da hat er noch gelebt.
+= and inside it, too, was Halm in black paper. He was still alive at the time.
+Jutta hat ihn gelocht und abgeheftet. Frau Weiss hält ihn neben die Scheibe. Es ist dieselbe Schere.
+= Jutta punched holes in it and filed it. Mrs Weiss holds it up next to the pane. It is the same pair of scissors.
++antwort af_umschlag
+~ nur war auf dem Umschlag gar keine Marke. Ein Briefträger liefert trotzdem.
+= except that there was no stamp on the envelope at all. A postman delivers it anyway.
+walter: Einundvierzig Jahre lang habe ich gewusst, was Nachporto ist. An dem Tag hatte ich frei.
+= For forty-one years I knew what postage due meant. That day I was off duty.
+
+// ---------------------------------------------------------------- Zeugen
+
+@szene zeugen
+richter: Drei Zeugen, jeder eine Frage. Und wenn Sie fertig sind, sagen Sie bitte nicht nur „fertig“. Sagen Sie, ob noch etwas kommt.
+= Three witnesses, one question each. And when you've finished, please don't just say “finished”. Say whether there's more to come.
+anklage: Drei. Abgerundet wären das null.
+= Three. Rounded down, that would be zero.
+
+@zeuge swantje
+* Schreibt die „Blattlaus“
+= Writes the “Greenfly”
+anklage: Sie haben den Zettel an das Radio geschickt? Für ein Rätsel?
+= You sent the note to the radio? For a puzzle?
+swantje: Ja! Es sollte eine Überraschung werden. Ich gehe seitdem sehr sparsam mit Ausrufezeichen um.
+= Yes! It was supposed to be a surprise. I've been very sparing with exclamation marks since then.
++frage verschwiegen gewinnt=deutsch
+# Was hast du im August nicht gesagt?
+= What didn't you say in August?
+swantje: Du hast gefragt, was auf dem Zettel stand. Ich habe dir gesagt, was ich getippt habe. Und dann habe ich den Mund zugemacht. Ich!
+= You asked me what the note said. I told you what I had typed. And then I shut my mouth. Me!
+swantje: Darunter stand, dass er nicht weiß, wohin er dann gehen soll. Ich dachte, das geht niemanden etwas an. Es ging genau eine etwas an.
+= Below that it said that he didn't know where he would go then. I thought it was nobody's business. It was exactly one person's business.
+Herr Nowak nimmt den roten Stift und schreibt etwas an den Rand. Es ist kein Fehler. Es ist nur ein Name.
+= Mr Nowak takes his red pen and writes something in the margin. It isn't a mistake. It's just a name.
++frage zeitung
+# Kommt das morgen in die „Blattlaus“?
+= Will this be in the “Greenfly” tomorrow?
+swantje: Auf Seite eins. Und ganz unten steht: Bitte umblättern! Seit Neujahr lesen alle auch die Rückseite.
+= On page one. And right at the bottom it says: please turn over! Since New Year everybody reads the back as well.
++frage umgedreht verliert
+# Warum hast du dich nicht umgedreht, als die Münze fiel?
+= Why didn't you turn round when the coin fell?
+swantje: Weil ich gerade aufgeschrieben habe, wie still es ist.
+= Because I was just writing down how quiet it was.
+Sie hat Tränen in den Augen. Jutta auch. Die Bank sieht zwei Freundinnen, die du auseinandergesetzt hast.
+= There are tears in her eyes. In Jutta's, too. What the jury sees is two friends you have placed apart.
+
+@zeuge walter
+* Briefträger im Ruhestand
+= Retired postman
+anklage: Sie haben den Umschlag zugestellt. Ja?
+= You delivered the envelope. Yes?
+walter: Zugestellt, ja. Angekommen ist er nicht. Das sind zwei Sachen.
+= Delivered, yes. It didn't arrive. Those are two different things.
++frage gewicht gewinnt=troedel
+# Wie schwer war der Brief?
+= How heavy was the letter?
+walter: Zu leicht. Ein ganzer Brief drückt ein bisschen nach. Der hat nicht gedrückt.
+= Too light. A whole letter pushes back a bit. That one didn't push.
+walter: Ich hab ihn auf der Hand gehabt und gedacht: Komisch. Und dann hab ich gedacht: Geht mich nichts an. Das war der teuerste Gedanke meines Lebens. Der hat kein Gramm gewogen.
+= I had it on my palm and thought: funny. And then I thought: none of my business. It was the most expensive thought of my life. It didn't weigh a gram.
+Frau Sievers hält die leere Hand auf und wiegt sie. So machen es auf einmal vier Leute in ihrer Reihe.
+= Mrs Sievers holds out her empty hand and weighs it. All of a sudden four people in her row are doing it.
++frage muetze
+# Warum trägst du heute deine Dienstmütze?
+= Why are you wearing your uniform cap today?
+walter: Damit ich sie abnehmen kann.
+= So that I can take it off.
+Er nimmt sie ab, dreht sich zu Jutta und setzt sie wieder auf. Mehr gehört nicht dazu.
+= He takes it off, turns to Jutta and puts it back on. That's all there is to it.
++frage hineingesehen verliert
+# Hast du hineingesehen?
+= Did you look inside?
+walter: Ein Briefträger sieht nicht hinein!
+= A postman does not look inside!
+anklage: Aha! Es gab also etwas zu sehen!
+= Aha! So there was something to see!
+Walter setzt sich mit dem Rücken zu dir. Auf der Bank wird es dunkler.
+= Walter sits down with his back to you. It gets darker in the jury box.
+
+@zeuge hilde
+* Sieht schlecht, wenn sie will
+= Has bad eyesight when she wants to
+anklage: Sie sehen nicht gut, habe ich gelesen?
+= Your eyesight isn't good, I have read?
+hilde: Das kommt darauf an, junger Mann, was ich sehen soll.
+= That depends, young man, on what I'm meant to see.
++frage lampe gewinnt=hebamme
+# Was hast du gesehen, als du den Umschlag gegen die Lampe gehalten hast?
+= What did you see when you held the envelope up to the lamp?
+hilde: Ein Gesicht. Halm, von der Seite, wie auf einer Münze. Ich habe gedacht: Ach, wie schön. Endlich sagt er ihr einmal etwas.
+= A face. Halm, from the side, like on a coin. I thought: oh, how lovely. At last he's telling her something.
+hilde: Und so war es ja auch. Es hat nur jemand den Rest behalten.
+= And that's what it was. It's just that somebody kept the rest.
+Frau Okafor legt sich die Hand auf den Bauch. Sie kennt das. Man wartet auf den ersten Schrei, und es kommt keiner.
+= Mrs Okafor lays a hand on her stomach. She knows that feeling. You wait for the first cry, and it doesn't come.
++frage finger
+# Wie viele Finger halte ich hoch?
+= How many fingers am I holding up?
+hilde: Vier. Und unter dem Daumennagel ist Erde. Du hast heute früh umgetopft, Kindchen.
+= Four. And there's soil under your thumbnail. You were repotting this morning, sweetheart.
++frage radio verliert
+# Machst du immer, was das Radio sagt?
+= Do you always do what the radio says?
+Jemand kichert. Hilde nimmt die Brille ab und steckt sie in die Tasche.
+= Somebody giggles. Hilde takes off her glasses and puts them in her pocket.
+hilde: Ich lebe allein, Kindchen. Es war der einzige Brief in dem Jahr, der an mich war.
+= I live alone, sweetheart. It was the only letter that year that was addressed to me.
+Jetzt kichert keiner mehr. Es ist zu spät. Du hättest es anders fragen müssen.
+= Nobody is giggling now. It's too late. You should have asked it differently.
+
+@zeuge ruediger
+* Platzwart mit Klingel
+= Groundsman with a doorbell
+anklage: Sie haben diese Tat im August selbst gestanden?
+= You confessed to this crime yourself in August?
+ruediger: Ja. War aber falsch.
+= Yes. It was wrong, though.
++frage adresse gewinnt=nachtportier
+# Wo wohnst du jetzt?
+= Where do you live now?
+ruediger: Im Abendfrieden. Mit Klingel. Steht mein Name dran. Halm hat's aufgeschrieben, und Jutta hat den Vertrag geprüft. Von drinnen.
+= In the Abendfrieden. With a doorbell. It's got my name on it. Halm wrote it down, and Jutta checked the contract. From inside.
+ruediger: Zwei Fehler hat sie gefunden. Beide zu meinen Gunsten. Einer von uns, hat sie geschrieben, soll wenigstens eine Tür haben, die er selbst aufmacht.
+= She found two mistakes. Both in my favour. At least one of us, she wrote, should have a door he can open himself.
+Herr Adebayo steht auf und setzt sich wieder. So grüßt er nachts die Leute, die spät nach Hause kommen.
+= Mr Adebayo stands up and sits down again. That is how he greets people at night when they come home late.
++frage heinz
+# Wie geht es Heinz?
+= How is Heinz?
+ruediger: Dick.
+= Fat.
+Das ist die längste gute Nachricht, die Rüdiger je verkündet hat. Der ganze Verein klatscht mit Handschuhen.
+= It's the longest piece of good news Rüdiger has ever announced. The whole club applauds in gloves.
++frage teich verliert
+# Hast du Halm den Teich verziehen?
+= Have you forgiven Halm for the pond?
+ruediger: Da hätt ich ihn vorher fragen müssen.
+= I'd have had to ask him first.
+anklage: Noch einer, der ihn gehasst hat! Ich runde auf!
+= Another one who hated him! I'm rounding up!
+Rüdiger geht zurück in den Keller. Man hört ihn dort lange auf ein Rohr klopfen, das nichts dafür kann.
+= Rüdiger goes back down to the cellar. For a long time you can hear him banging on a pipe that has done nothing wrong.
+
+@zeuge hannes
+* Imbiss Löffler, wieder geöffnet
+= Löffler's snack bar, open again
+anklage: Sie haben Suppe ins Gericht mitgebracht?
+= You have brought soup to court?
+hannes: Vierzig Portionen. Die Heizung ist kaputt. Ich kann doch nicht vierzig Leute frieren lassen.
+= Forty portions. The heating's broken. I can't let forty people freeze, can I?
++frage bon gewinnt=markt
+# Was schreibst du auf deine Kassenzettel?
+= What do you write on your receipts?
+hannes: Danke, und noch was. Damit die Leute wissen, dass da noch was kommt.
+= Thanks, and one more thing. So that people know there's something else to come.
+hannes: Neulich dreht sich einer um und fragt: Was denn? Und ich sag: Dass ich froh bin, dass du da warst. Der kommt jetzt jeden Tag. Das hätt ich Halm auch sagen können. Der stand ein Jahr lang vor meiner Tür.
+= The other day a man turns round and asks: what, then? And I say: that I'm glad you came. He comes every day now. I could have said that to Halm. He stood outside my door for a year.
+Herr Bauer sucht in seiner Manteltasche nach alten Zetteln. Er möchte nachsehen, was er überlesen hat.
+= Mr Bauer is searching his coat pocket for old receipts. He would like to check what he has missed.
++frage salz
+# Fehlt da nicht Salz?
+= Isn't it short of salt?
+hannes: Nie!
+= Never!
+Er kostet. Er kostet noch einmal. „Doch“, sagt er. Der Gerichtsdiener bekommt trotzdem einen Teller und nickt.
+= He tastes it. He tastes it again. “It is,” he says. The usher is given a bowl all the same, and nods.
++frage grund verliert
+# Hattest du nicht auch einen Grund, wütend auf ihn zu sein?
+= Didn't you have a reason to be angry with him, too?
+hannes: Ich hab ihm Zitrone in den Tee gekippt. Und er hat meine Miete bezahlt.
+= I tipped lemon into his tea. And he was paying my rent.
+Er hält sich am Suppentopf fest. Auf der Bank rechnet jemand nach, wie viele Leute an diesem Tisch einen Grund hatten. Es hilft Jutta nicht.
+= He holds on to his soup pot. In the jury box somebody is adding up how many people at that table had a reason. It doesn't help Jutta.
+
+@zeuge kopfende gewinnt=kaestchen
+# Ein leerer Stuhl
+= An empty chair
+* Aus dem Vereinsheim, Kopfende
+= From the clubhouse, head of the table
+anklage: Das ist ein Möbelstück!
+= That is a piece of furniture!
+ich: Richtig. Ich möchte ihn nichts fragen. Ich möchte ihn nur hinstellen lassen.
+= Correct. I don't want to ask it anything. I would just like to have it put down.
+Rüdiger trägt den Stuhl herein, vor sich her, als säße jemand darauf. Er ist aus Holz, sehr gerade, mit einem Kissen, das nie benutzt wurde.
+= Rüdiger carries in the chair, out in front of him, as if somebody were sitting on it. It is made of wood, very straight, with a cushion that has never been used.
+richter: Und wo soll er hin?
+= And where is it to go?
+ich: Neben Frau Pfennig. Halm wollte sie nach der Wahl etwas fragen. Er wollte wissen, ob neben ihr noch einer frei ist.
+= Next to Mrs Pfennig. After the election Halm was going to ask her something. He wanted to know whether there was one free next to her.
+Rüdiger stellt ihn hin, zu weit weg, aus Höflichkeit. Alle sehen Jutta an. Jutta sieht den Stuhl an.
+= Rüdiger puts it down, too far away, out of politeness. Everybody looks at Jutta. Jutta looks at the chair.
+Dann zieht sie ihn zu sich heran, zwei Handbreit, bis die Lehnen sich berühren. Mehr passiert nicht.
+= Then she pulls it towards her, two hands' breadths, until the backs touch. That is all that happens.
+Frau Weiss hat noch nie ein Kästchen frei gelassen. Bei diesem hier legt sie den Stift weg.
+= Mrs Weiss has never left a box empty. With this one she puts down her pencil.
+
+// ---------------------------------------------------------------- Schlusswort
+
+@szene schluss
+richter: Ihr Schlusswort. Drei Sätze. Und machen Sie bitte ordentliche Kommas.
+= Your closing words. Three sentences. And please put your commas in properly.
+An den Fenstern läuft das erste Wasser herunter. Unten im Keller macht ein Rohr ein sehr zufriedenes Geräusch.
+= The first water is running down the windows. Down in the cellar a pipe makes a very contented noise.
+
+@satz ding
+# Sehen Sie sich an, wie sie einen Gartenzwerg einpackt. So jemand wollte niemandem weh tun.
+= Look at how she wraps up a garden gnome. A person like that never wanted to hurt anybody.
+@satz aussage
+# „Nächstes Mal, Jutta“, hat er zwölfmal gesagt. Und sie hat zwölfmal gesagt, es mache ihr nichts aus.
+= “Next time, Jutta,” he said, twelve times. And twelve times she said she didn't mind.
+@satz schrift
+# Hinter dem Nein steht ein Komma, und hinter dem Komma steht: Sie kann es besser.
+= After the no there is a comma, and after the comma it says: she can do it better.
+@satz gedanke
+# Sieben Leute haben etwas bemerkt, jeder für sich. Zusammen hätte es gereicht. Ich gehöre dazu.
+= Seven people noticed something, each on their own. Together it would have been enough. I am one of them.
+@satz falsch
+# Es ging doch am Ende nur um einen Posten in einem Gartenverein.
+= When all's said and done, it was only about a post in a garden club.
+jutta: Nur.
+= Only.
+Sie sagt es ganz leise. Frau Thoms sieht dich an, als hättest du etwas abgerundet. Hast du auch.
+= She says it very quietly. Mrs Thoms looks at you as if you had rounded something down. You have.
+@satz falsch
+# Halm hätte ja auch einmal den Mund aufmachen können.
+= Halm could have opened his mouth for once, too.
+jutta: Das steht schon in seinem Heft. Er hat es selbst aufgeschrieben. Das brauchst du ihm nicht noch einmal zu berechnen.
+= That's already in his notebook. He wrote it down himself. There's no need for you to charge him for it again.
+Auf der Bank sieht jemand weg.
+= Somebody in the jury box looks away.
+
+@szene letztes
+richter: Frau Pfennig, möchten Sie noch etwas sagen? Und kommt danach noch etwas?
+= Mrs Pfennig, would you like to say anything else? And is there anything after that?
+Jutta steht auf. Sie sieht nicht zu den Zwölf. Sie sieht unter die Bank des Staatsanwalts.
+= Jutta gets up. She isn't looking at the twelve. She is looking under the prosecutor's bench.
+jutta: Da liegen seit neun Uhr zwei Cent. Ich kann nicht richtig zuhören, solange sie da liegen. Es tut mir leid.
+= There have been two cents lying there since nine o'clock. I can't listen properly as long as they're there. I'm sorry.
+jutta: Und das andere tut mir auch leid. Das kann ich nicht aufheben. Ich habe es drei Nächte lang versucht. Dann noch hundertachtzig.
+= And I'm sorry about the other thing, too. That I can't pick up. I tried for three nights. And then another hundred and eighty.
+Die zwölf gehen hinaus. Der Staatsanwalt bückt sich. Es dauert eine Weile, bis er wieder hochkommt.
+= The twelve file out. The prosecutor bends down. It is a while before he comes back up.
+
+// ---------------------------------------------------------------- Urteil
+
+@urteil ab=12
+# Mit Beleg
+= With a receipt
+Die Heizung läuft. Die Eisblumen sind weg, und hinter den Fenstern steht ein Baum, den bis heute niemand bemerkt hat.
+= The heating is running. The frost flowers are gone, and outside the windows stands a tree that nobody had noticed until today.
+richter: Haben Sie alles gelesen?
+= Have you read everything?
+Herr Nowak steht auf. „Bis zum Punkt“, sagt er. „Es war kein einziges Komma zu viel.“
+= Mr Nowak gets up. “Right up to the full stop,” he says. “There wasn't a single comma too many.”
+richter: Schuldig. Und nicht allein. Sieben Jahre. Der Stuhl darf mit, wenn die Anstalt ihn hineinlässt.
+= Guilty. And not alone. Seven years. The chair may go with her if the prison will let it in.
+Der Staatsanwalt legt zwei Cent vor sie auf den Ordner. „Das gehört wohl zum Rest“, sagt er.
+= The prosecutor puts two cents on the file in front of her. “I suppose that belongs to the rest,” he says.
+jutta: Danke. Dann brauche ich aber einen Beleg.
+= Thank you. But then I shall need a receipt.
+Er schreibt ihr einen, auf den Cent genau. Der Richter hat vergessen zu gießen. Hannes schöpft Suppe aus, und diesmal stimmt das Salz.
+= He writes her one, exact to the cent. The judge has forgotten to water. Hannes ladles out the soup, and this time the salt is right.
+
+@urteil ab=8
+# Lauwarm
+= Lukewarm
+Es dauert bis in den Nachmittag. Die Heizung ist an, aber nur in der linken Hälfte des Saals. Alle sitzen links.
+= It takes until the afternoon. The heating is on, but only in the left half of the courtroom. Everybody sits on the left.
+richter: Haben Sie alles gelesen?
+= Have you read everything?
+Frau Thoms steht auf. „Fast alle haben alles gelesen“, sagt sie. „Ein paar haben bei den ganzen Zahlen aufgehört.“
+= Mrs Thoms gets up. “Nearly all of us read everything,” she says. “A few stopped at the whole numbers.”
+richter: Schuldig, aber nicht allein. Neun Jahre.
+= Guilty, but not alone. Nine years.
+Jutta schreibt die Zahl in ihren Ordner, mit Datum und Uhrzeit. Swantje fragt vom Flur her: „Und? Kommt noch was?“ Zum ersten Mal lacht Jutta.
+= Jutta writes the figure in her file, with date and time. From the corridor Swantje asks: “Well? Is there anything else to come?” For the first time Jutta laughs.
+
+@urteil ab=0
+# Abgerundet
+= Rounded down
+Sie sind schnell wieder da. Es ist zu kalt zum Nachdenken.
+= They are soon back. It is too cold for thinking.
+richter: Haben Sie alles gelesen?
+= Have you read everything?
+„Das Wichtigste“, sagt jemand. „Den Rest haben wir abgerundet.“
+= “The most important parts,” somebody says. “We rounded down the rest.”
+richter: Schuldig. Zwölf Jahre.
+= Guilty. Twelve years.
+Jutta rückt ihren Ordner gerade. Beim Hinausgehen bleibt sie kurz neben der Bank stehen. Dann geht sie weiter.
+= Jutta straightens her file. On the way out she stops for a moment beside the bench. Then she walks on.
+Unter der Bank liegen zwei Cent. Die Putzkolonne kommt um sechs.
+= There are two cents under the bench. The cleaners come at six.
+Du kannst wiederkommen. In der Mappe steckt noch mehr, als du heute vorgelesen hast.
+= You can come back. There is more in the folder than you read out today.

@@ -2043,9 +2043,7 @@
   "einsatz_im_raum": "{ziel}  ·  {raum}",
   "einsatz_erwischt": "Caught",
   "einsatz_erwischt_text": "They put you out on the doorstep. Luckily nobody looked in your pockets.",
-  "einsatz_versuche": "{anzahl, plural, =1{One more try.} other{{anzahl} more tries.}}",
-  "einsatz_gescheitert": "That is it for tonight",
-  "einsatz_gescheitert_text": "Now every lamp in the house is lit and someone stands at every door. Come back another night.",
+  "einsatz_erwischt_muede": "After all the excitement the guards are tired. They do not see as far now and are slower to notice you.",
   "einsatz_geschafft": "Done",
   "einsatz_stern_ungesehen": "Nobody recognised you",
   "einsatz_stern_zeit": "Under {zeit}",
@@ -2877,5 +2875,10 @@
   "altstadt_plakat_marke": "No clock, always a new little case",
   "altstadt_plakat_stand": "{n, plural, =1{1 favour done} other{{n} favours done}}",
   "einsatz_muenze_kurz": "Coin",
-  "beschattung_umziehen": "Change coat"
+  "beschattung_umziehen": "Change coat",
+  "welt_hilfe_laufen_pc": "Click on the ground and you walk there. Or use the keys:",
+  "welt_hilfe_laufen_handy": "Tap the ground and you walk there. Or drag with your thumb at the bottom left.",
+  "welt_hilfe_laufen_pad": "Walk with the left stick.",
+  "welt_hilfe_tun_pc": "Click on a person or a round marker to deal with it. When you stand next to it, you can also press:",
+  "welt_hilfe_tun_handy": "Tap a person or a round marker to deal with it."
 }

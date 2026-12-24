@@ -14,8 +14,10 @@ import '../klang/geschichte.dart';
 import '../l10n/lookup.dart';
 import '../meta/meta_store.dart';
 import '../party/daten.dart';
+import '../stil/schonung.dart';
 import '../stil/stil.dart';
 import 'bausteine.dart';
+import 'dahinter.dart';
 import 'einsatz.dart';
 import 'karte.dart';
 import 'kopf.dart';
@@ -48,17 +50,15 @@ class _EinsatzSeiteState extends State<EinsatzSeite> {
 
   void _raus() => context.canPop() ? context.pop() : context.go(Routes.einsaetze);
 
-  void _fertig(Einsatz e, EinsatzErgebnis? r) {
-    if (r != null) {
-      final meta = context.read<MetaStore>(), alt = meta.einsatz(e.id)?.bestzeit;
-      _neueBestzeit = alt != null && r.sekunden < alt;
-      meta.bucheEinsatz(
-        e.id,
-        sterne: (r.ungesehen ? EinsatzStand.ungesehen : 0) | (r.schnell ? EinsatzStand.schnell : 0) | (r.gruendlich ? EinsatzStand.gruendlich : 0),
-        sekunden: r.sekunden,
-        gesehen: !r.ungesehen,
-      );
-    }
+  void _fertig(Einsatz e, EinsatzErgebnis r) {
+    final meta = context.read<MetaStore>(), alt = meta.einsatz(e.id)?.bestzeit;
+    _neueBestzeit = alt != null && r.sekunden < alt;
+    meta.bucheEinsatz(
+      e.id,
+      sterne: (r.ungesehen ? EinsatzStand.ungesehen : 0) | (r.schnell ? EinsatzStand.schnell : 0) | (r.gruendlich ? EinsatzStand.gruendlich : 0),
+      sekunden: r.sekunden,
+      gesehen: !r.ungesehen,
+    );
     setState(() {
       _ergebnis = r;
       _teil = 2;
@@ -89,23 +89,27 @@ class _EinsatzSeiteState extends State<EinsatzSeite> {
                 ),
               );
             }
-            if (_teil == 1) {
-              return EinsatzSpiel(
-                key: ValueKey(_versuch),
-                einsatz: e,
-                daten: snap.data!.$2,
-                merker: _merker(context.read<MetaStore>(), e),
-                onFertig: (r) => _fertig(e, r),
-                onRaus: () => setState(() => _teil = 0),
-              );
-            }
+            Widget spiel({required bool wartet}) => EinsatzSpiel(
+              key: ValueKey(_versuch),
+              einsatz: e,
+              daten: snap.data!.$2,
+              merker: _merker(context.read<MetaStore>(), e),
+              wartet: wartet,
+              onFertig: (r) => _fertig(e, r),
+              onRaus: () => setState(() {
+                _versuch++;
+                _teil = 0;
+              }),
+            );
+            if (_teil == 1) return Dahinter(welt: spiel(wartet: false));
             final naechster = snap.data!.$1.where((x) => x.akte == e.akte && x.nr == e.nr + 1).firstOrNull;
-            return MKulisse(
+            final seite = MKulisse(
               akte: _akte,
               bild: (e.nr - 1) % 4 + 1,
               offen: 0.5,
               child: Scaffold(backgroundColor: MFarben.von(context).grund, body: _teil == 0 ? _auftrag(context, e) : _danach(context, e, naechster)),
             );
+            return Schonung.an && _teil == 0 ? Dahinter(welt: spiel(wartet: true), davor: seite) : seite;
           },
         ),
       ),
@@ -118,7 +122,8 @@ class _EinsatzSeiteState extends State<EinsatzSeite> {
   };
 
   void _los() => setState(() {
-    _versuch++;
+    // Das Haus hinter dem Auftrag ist schon der neue Versuch.
+    if (_teil != 0) _versuch++;
     _teil = 1;
   });
 
@@ -170,13 +175,13 @@ class _EinsatzSeiteState extends State<EinsatzSeite> {
 
   Widget _danach(BuildContext context, Einsatz e, Einsatz? naechster) {
     final l = L.of(context), t = MSchrift.von(context), f = MFarben.von(context);
-    final r = _ergebnis;
+    final r = _ergebnis!;
     return MRahmen(
       marke: '${e.titel}  ·  ${l.einsatz_nacht(e.nr)}',
-      titel: r == null ? l.einsatz_gescheitert : l.einsatz_geschafft,
+      titel: l.einsatz_geschafft,
       aktionen: [
         MKnopf(text: l.einsatz_alle, art: MKnopfArt.zweit, icon: Icons.arrow_back_rounded, onPressed: _raus),
-        if (r == null || naechster == null)
+        if (naechster == null)
           MKnopf(text: l.einsatz_nochmal, icon: Icons.replay_rounded, onPressed: _los)
         else ...[
           MKnopf(text: l.einsatz_nochmal, art: MKnopfArt.leise, icon: Icons.replay_rounded, onPressed: _los),
@@ -186,15 +191,13 @@ class _EinsatzSeiteState extends State<EinsatzSeite> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          for (final z in r == null ? [l.einsatz_gescheitert_text] : (r.ungesehen ? e.gut : e.gesehen))
+          for (final z in r.ungesehen ? e.gut : e.gesehen)
             Padding(padding: const EdgeInsets.only(bottom: MMass.s12), child: Text(z, style: t.text.copyWith(fontSize: 20, height: 1.5))),
-          if (r != null) ...[
-            const SizedBox(height: MMass.s12),
-            _Sterne(einsatz: e, da: [r.ungesehen, r.schnell, r.gruendlich]),
-            const SizedBox(height: MMass.s12),
-            Text(l.einsatz_deine_zeit(alsZeit(r.sekunden)), style: t.zwischentitel),
-            if (_neueBestzeit) Text(l.einsatz_neue_bestzeit, style: t.text.copyWith(color: f.akzentHell)),
-          ],
+          const SizedBox(height: MMass.s12),
+          _Sterne(einsatz: e, da: [r.ungesehen, r.schnell, r.gruendlich]),
+          const SizedBox(height: MMass.s12),
+          Text(l.einsatz_deine_zeit(alsZeit(r.sekunden)), style: t.zwischentitel),
+          if (_neueBestzeit) Text(l.einsatz_neue_bestzeit, style: t.text.copyWith(color: f.akzentHell)),
           const SizedBox(height: MMass.s16),
         ],
       ),
@@ -232,11 +235,14 @@ class _Sterne extends StatelessWidget {
 
 /// Das Spiel im Haus.
 class EinsatzSpiel extends StatefulWidget {
-  const EinsatzSpiel({super.key, required this.einsatz, required this.daten, required this.merker, required this.onFertig, required this.onRaus});
+  const EinsatzSpiel({super.key, required this.einsatz, required this.daten, required this.merker, required this.onFertig, required this.onRaus, this.wartet = false});
   final Einsatz einsatz;
   final PartyDaten daten;
   final Set<String> merker;
-  final void Function(EinsatzErgebnis? ergebnis) onFertig;
+
+  /// Davor liegt noch der Auftrag: Das Haus entsteht schon, aber nichts darin rührt sich.
+  final bool wartet;
+  final void Function(EinsatzErgebnis ergebnis) onFertig;
   final VoidCallback onRaus;
 
   @override
@@ -254,7 +260,7 @@ class EinsatzSpielState extends State<EinsatzSpiel> with WidgetsBindingObserver 
       _szene = 0;
     }),
     onMeldung: (m) => _auf(() => _meldung = m),
-    onErwischt: (n) => _auf(() => _versuche = n),
+    onErwischt: () => _auf(() => _erwischt = true),
     onEnde: (r) {
       if (mounted) widget.onFertig(r);
     },
@@ -267,10 +273,9 @@ class EinsatzSpielState extends State<EinsatzSpiel> with WidgetsBindingObserver 
   int _szene = 0;
   EinsatzMeldung? _meldung;
   String? _folge;
-  int? _versuche;
-  bool _abbruch = false, _erstemuenze = true;
+  bool _abbruch = false, _erwischt = false, _erstemuenze = true;
 
-  bool get _frei => _aufgabe == null && _schloss == null && _meldung == null && _wahl == null && _folge == null && _versuche == null && !_abbruch;
+  bool get _frei => !widget.wartet && _aufgabe == null && _schloss == null && _meldung == null && _wahl == null && _folge == null && !_erwischt && !_abbruch;
 
   void _auf(VoidCallback was) {
     if (!mounted) return;
@@ -282,6 +287,15 @@ class EinsatzSpielState extends State<EinsatzSpiel> with WidgetsBindingObserver 
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    if (widget.wartet) karte.halte(true);
+  }
+
+  @override
+  void didUpdateWidget(EinsatzSpiel oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.wartet == widget.wartet) return;
+    karte.halte(!_frei);
+    if (_frei) _fokus.requestFocus();
   }
 
   @override
@@ -366,13 +380,14 @@ class EinsatzSpielState extends State<EinsatzSpiel> with WidgetsBindingObserver 
                       ? SzenenRand(oben: rand.top + Weltkopf.hoehe(context), unten: rand.bottom + 16, links: rand.left + 24, rechts: rand.right + (Weltkopf.amPc(context) ? 24 : 120))
                       : SzenenRand(oben: rand.top + 64, unten: rand.bottom + 200),
                   umgebung: SzenenUmgebung(mitte: Color.lerp(f.nachtOben, f.schein, 0.1)!, rand: f.grund),
+                  ersteSchritte: true,
                   vorhang: MLadevorhang(akte: widget.einsatz.akte, bild: 3, text: _frei ? L.of(context).abend_laedt : null),
                 ),
               ),
               Positioned.fill(
                 child: ValueListenableBuilder(valueListenable: karte.anzeige, builder: (context, _, _) => _frei ? _leiste(context) : const SizedBox.shrink()),
               ),
-              if (!_frei) Positioned.fill(child: _auflage(context)),
+              if (!_frei && !widget.wartet) Positioned.fill(child: _auflage(context)),
             ],
           ),
         ),
@@ -521,13 +536,14 @@ class EinsatzSpielState extends State<EinsatzSpiel> with WidgetsBindingObserver 
         MKnopf(text: l.einsatz_weiter, breit: true, onPressed: () => _auf(() => _folge = null)),
       ]);
     }
-    if (_versuche case final n?) {
-      return tafel(key: const ValueKey('erwischt'), [
+    if (_erwischt) {
+      // Unten, damit man noch sieht, wer einen erwischt hat und was er sagt.
+      return tafel(key: const ValueKey('erwischt'), unten: true, [
         Text(l.einsatz_erwischt, style: t.titel.copyWith(color: f.signal)),
         const SizedBox(height: MMass.s8),
         Text(l.einsatz_erwischt_text, style: t.text.copyWith(fontSize: 18, height: 1.45)),
         const SizedBox(height: MMass.s4),
-        Text(l.einsatz_versuche(n), style: t.text.copyWith(color: f.akzentHell)),
+        Text(l.einsatz_erwischt_muede, style: t.text.copyWith(color: f.akzentHell)),
         const SizedBox(height: MMass.s16),
         MKnopf(
           text: l.einsatz_nochmal,
@@ -535,9 +551,11 @@ class EinsatzSpielState extends State<EinsatzSpiel> with WidgetsBindingObserver 
           breit: true,
           onPressed: () {
             karte.nochmal();
-            _auf(() => _versuche = null);
+            _auf(() => _erwischt = false);
           },
         ),
+        const SizedBox(height: MMass.s12),
+        MKnopf(text: l.einsatz_abbrechen, art: MKnopfArt.leise, breit: true, onPressed: widget.onRaus),
       ]);
     }
     return tafel(key: const ValueKey('abbruch'), [

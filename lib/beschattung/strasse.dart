@@ -25,11 +25,14 @@ typedef Strassenbilanz = ({List<Aufnahme> aufnahmen, int stutzer, int fehler});
 
 /// Der Auftrag auf der Straße: alle Abschnitte nacheinander, mit Kamera.
 class StrassenSpiel extends StatefulWidget {
-  const StrassenSpiel({super.key, required this.auftrag, required this.daten, required this.onFertig, required this.onRaus, this.ab = 0});
+  const StrassenSpiel({super.key, required this.auftrag, required this.daten, required this.onFertig, required this.onRaus, this.ab = 0, this.wartet = false});
   final Beschattungsauftrag auftrag;
 
   /// Erster Abschnitt (Bildwerkstatt).
   final int ab;
+
+  /// Davor liegt noch die Seite mit dem Auftrag: Die Stadt entsteht schon, zu sehen ist nichts.
+  final bool wartet;
 
   /// Die Altstadt je Abschnitt (Wetter und Tageszeit können wechseln).
   final PartyDaten Function(int abschnitt) daten;
@@ -196,6 +199,7 @@ class StrassenSpielState extends State<StrassenSpiel> with WidgetsBindingObserve
                             ? SzenenRand(oben: rand.top + Weltkopf.hoehe(context), unten: rand.bottom + 16, links: rand.left + 24, rechts: rand.right + (Weltkopf.amPc(context) ? 24 : 120))
                             : SzenenRand(oben: rand.top + 72, unten: rand.bottom + 200),
                         umgebung: SzenenUmgebung(mitte: Color.lerp(f.nachtOben, f.schein, 0.1)!, rand: f.grund),
+                        ersteSchritte: true,
                         vorhang: MLadevorhang(akte: 'strasse', text: _frei ? L.of(context).beschattung_laedt : null),
                       ),
                     ),
@@ -210,7 +214,7 @@ class StrassenSpielState extends State<StrassenSpiel> with WidgetsBindingObserve
                 if (_frei) untertitel(context),
                 abzug(context),
                 blitz,
-                if (!_frei) Positioned.fill(child: _auflage(context)),
+                if (!_frei && !widget.wartet) Positioned.fill(child: _auflage(context)),
               ],
             ),
           ),
@@ -224,10 +228,11 @@ class StrassenSpielState extends State<StrassenSpiel> with WidgetsBindingObserve
     builder: (_, _, kind) {
       final g = karte.gang;
       final druck = !_frei ? 0.0 : math.max(g.argwohn > 0.5 ? 0.8 : (g.argwohn > g.gemerkt + 0.1 ? 0.45 : 0.0), g.kalt > 0.4 ? 0.7 : 0.0);
+      // Solange der Auftrag noch darüberliegt, spielt die ruhige Musik weiter.
       return KapitelMusik(
-        akte: 'beschattung',
-        szene: Kapitelszene.schleichen,
-        kapitel: karte.lage,
+        akte: widget.wartet ? 'haelfte' : 'beschattung',
+        szene: widget.wartet ? Kapitelszene.gespraech : Kapitelszene.schleichen,
+        kapitel: widget.wartet ? null : karte.lage,
         druck: druck,
         child: kind!,
       );

@@ -242,6 +242,12 @@ class _Spieler {
   /// Kacheln mit Personen, deren Schlüssel mit [praefix] beginnt.
   Finder _kachel(String praefix, bool Function(PersonenKachel k) wenn) => find.byWidgetPredicate((w) => w is PersonenKachel && w.key.toString().contains("'$praefix") && wenn(w));
 
+  /// Das Plakat ganz rechts, das die Reihe auf der Startseite schon aufgebaut hat.
+  Finder _letztesPlakat() {
+    final alle = find.byWidgetPredicate((w) => w.key is ValueKey<String> && (w.key! as ValueKey<String>).value.startsWith('plakat-'));
+    return alle.evaluate().isEmpty ? _nichts : alle.last;
+  }
+
   /// Schaut immer wieder, was gerade zu tun ist, und nimmt den ersten passenden Schritt, bis der Abend vorbei ist.
   Future<void> _abend() async {
     const nurEinmal = {'name', 'pause', 'pause-oeffnen', 'detektei', 'rollen', 'einleitung', 'zur-ermittlung', 'folgen', 'zur-gruppenwahl', 'wurf', 'karte-frage', 'naechste-runde', 'zur-anklage', 'anklage-sicher', 'weiter'};
@@ -257,6 +263,8 @@ class _Spieler {
       ('belohnung', () => _knopf(_l.abend_belohnung_ansehen), null),
       ('detektei', () => _knopf(_l.erster_fall_los), null),
       // Groß im Bild steht anfangs die lange Geschichte. „Sofort ermitteln“ gehört zum Plakat des Schlosskellers.
+      // Auf dem Handy liegt der Schlosskeller weiter rechts in der Reihe: das letzte Plakat im Bild antippen, dann rückt sie nach.
+      ('plakate-weiter', () => gewaehlt || find.byKey(const ValueKey('plakat-schlosskeller')).evaluate().isNotEmpty ? _nichts : _letztesPlakat(), null),
       ('plakate', () => gewaehlt ? _nichts : find.byKey(const ValueKey('plakat-schlosskeller')), () async => gewaehlt = true),
       ('rollen', () => _knopf(_l.party_solo_rollen_weiter), null),
       ('vorgeschichte', () => _knopf(_l.einstimmung_ueberspringen_vorgeschichte), null),
