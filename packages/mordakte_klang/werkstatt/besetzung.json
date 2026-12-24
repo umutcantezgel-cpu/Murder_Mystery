@@ -186,7 +186,7 @@
    "theo@theo#2": ["michael", -2, "alt", "leise"], "theo@brief19": ["michael", -2, "alt", "leise"], "theo@kasse19": ["michael", -2, "alt", "leise"], "theo@theo#3": ["michael", -2, "alt", "leise"], "theo@emil19": ["michael", -2, "alt"], "theo@theo#4": ["michael", -2, "alt"], "theo@abend19": ["michael", -2, "alt"],
    "dorle": ["eve", -2.5], "stolze": ["vera", 0], "stolze@bereit19": ["vera", 0, "sender"], "bibi": ["eponine", 0.5], "bibi_leise": ["eponine", 0.5, "fluestert"], "rui": ["stift", 0], "emil": ["azelma", 3.5], "jette": ["eve", 2.5], "brenner": ["jane", 0],
    "milo@milo#2": ["azelma", 1.5, "fluestert"], "milo@schluss19": ["azelma", 1.5], "milo@milo19": ["azelma", 1.5, "ruft"], "walter@brief19": ["paul", -2.5, "fluestert"], "ilse@v_ilse19": ["mary", -1.5, "nah"], "ilse@kasse19": ["mary", -1.5, "leise"], "brenner@milogibt19": ["jane", 0, "nah"], "brenner@sonjasagt19": ["jane", 0, "nah"], "brenner@unten19": ["jane", 0, "nah"],
-   "mutter19": ["jane", -1.5, "ruft"], "schlosser19": ["charles", 0], "bock_a": ["eve", -3, "alt"], "bock_b": ["mary", 0.5, "alt"]
+   "mutter19": ["jane", -1.5, "ruft"], "schlosser19": ["charles", 0], "kabine19": ["charles", 1.5], "bock_a": ["eve", -3, "alt"], "bock_b": ["mary", 0.5, "alt"]
   },
   "geschichte_18": {
    "thekla": ["jane", 0], "stiefel": ["george", -3], "burgwart": ["michael", -2.5], "moser": ["charles", -2.5, "langsam"],
