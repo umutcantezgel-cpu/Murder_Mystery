@@ -90,6 +90,13 @@ class FerneLaute {
     // Dreihundert Leute halten still. Dann hält auch die Kirche still.
     'atmo_freibadstill': [],
     'atmo_freibadabend': ['turm', 'bahn', 'kauz'],
+    // Auf dem Wasser kommt alles von weit her: eine Kirche, ein Hund, ein Käuzchen.
+    'atmo_see': ['turm', 'hund'],
+    'atmo_seestill': ['turm', 'kauz', 'seil'],
+    'atmo_seefrueh': ['turm', 'hund'],
+    'atmo_pensionsgarten': ['turm', 'hund', 'laden'],
+    'atmo_schiffsbauch': ['kette', 'seil'],
+    'atmo_pension': ['schritte', 'knarz'],
     'atmo_hundert': ['tuer', 'seil'],
     'atmo_rotlicht': ['heizung'],
     'atmo_mast': ['seil', 'eis', 'turm'],

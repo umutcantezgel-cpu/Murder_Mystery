@@ -58,7 +58,7 @@ class Klangquellen {
 
   /// Schleifen, die selbst Musik sind. Wer davorsteht, hört sie statt der
   /// Filmmusik, siehe [Klang.ortsklaenge].
-  static const musik = {'quelle_jukebox', 'quelle_grammophon', 'quelle_klavier', 'quelle_klaviertief', 'quelle_klavierdunkel', 'quelle_geige', 'quelle_viertakt', 'quelle_hauskonzert', 'quelle_verstaerker'};
+  static const musik = {'quelle_jukebox', 'quelle_grammophon', 'quelle_klavier', 'quelle_klaviertief', 'quelle_klavierdunkel', 'quelle_geige', 'quelle_viertakt', 'quelle_hauskonzert', 'quelle_verstaerker', 'quelle_herren'};
 
   /// Räume, in denen selbst etwas läuft, auch wenn kein Gegenstand dafür auf
   /// der Karte steht. Es klingt aus ihrer Mitte.
@@ -84,6 +84,11 @@ class Klangquellen {
     'umkleiden': 'quelle_haartrockner',
     'kiosk': 'quelle_fritteuse',
     'planschbecken': 'quelle_wasserpilz',
+    // Auf dem See: Herr Müller unter Deck, fünf Herren am Bug, ein Schwan zum Treten und ein Kocher für zwanzig Eier.
+    'schiff_maschine': 'quelle_mueller',
+    'schiff_vordeck': 'quelle_herren',
+    'tretschwan': 'quelle_schwan',
+    'pensionskueche': 'quelle_eierkocher',
   };
 
   /// Was gerade anders läuft als sonst: Gestalt oder Raum → Schleife, `null`
@@ -172,6 +177,15 @@ class Klangquellen {
     'wasserstollen': 'atmo_stollen',
     'speicherboden': 'atmo_depot',
     'pumpenkeller': 'atmo_keller',
+    // Die „Geduld“: Unter Deck redet das Wasser mit dem Blech. In der Pension ticken die Uhr und zwanzig Tassen.
+    'schiff_maschine': 'atmo_schiffsbauch',
+    'schiff_kajuete': 'atmo_schiffsbauch',
+    'schiff_kombuese': 'atmo_schiffsbauch',
+    'schiff_salon': 'atmo_schiffsbauch',
+    'fruehstueck': 'atmo_pension',
+    'pensionskueche': 'atmo_pension',
+    'diele': 'atmo_pension',
+    'zimmer_vier': 'atmo_pension',
   };
 
   /// Ab dieser Entfernung (Kacheln) ist nichts mehr zu hören.
@@ -185,8 +199,8 @@ class Klangquellen {
   /// klopft es unter der Bühne, und im Foyer tutet ein Hörer, der noch schwingt.
   /// Herrn Habichts einzelne Töne hört man auf der ganzen Station, und wer im
   /// Studio steht, hört nebenan zwei Maschinen. Am Hafen wartet Frieda mit
-  /// laufendem Motor.
-  static const weit = {'quelle_klavierdunkel': 40.0, 'quelle_tippen': 14.0, 'quelle_seilrad': 18.0, 'quelle_gans': 15.0, 'quelle_geige': 19.0, 'quelle_kasper': 15.0, 'quelle_fegen': 10.0, 'quelle_marktbrunnen': 9.0, 'quelle_hauskonzert': 30.0, 'quelle_viertakt': 11.0, 'quelle_foyer': 15.0, 'quelle_rohrklopfen': 14.0, 'quelle_hoererpendelt': 20.0, 'quelle_einzeltoene': 26.0, 'quelle_rositippt': 16.0, 'quelle_barkasse': 13.0, 'quelle_klapptafel': 12.0};
+  /// laufendem Motor, und auf dem See hört man fünf Herren, die nicht singen.
+  static const weit = {'quelle_klavierdunkel': 40.0, 'quelle_tippen': 14.0, 'quelle_seilrad': 18.0, 'quelle_gans': 15.0, 'quelle_geige': 19.0, 'quelle_kasper': 15.0, 'quelle_fegen': 10.0, 'quelle_marktbrunnen': 9.0, 'quelle_hauskonzert': 30.0, 'quelle_viertakt': 11.0, 'quelle_foyer': 15.0, 'quelle_rohrklopfen': 14.0, 'quelle_hoererpendelt': 20.0, 'quelle_einzeltoene': 26.0, 'quelle_rositippt': 16.0, 'quelle_barkasse': 13.0, 'quelle_klapptafel': 12.0, 'quelle_herren': 14.0, 'quelle_mueller': 11.0};
 
   /// Was im Fahrstuhlschacht zusammenkommt, wenn es irgendwo im Haus klingt, und
   /// auf welcher Seite man es hört. Alle Stockwerke auf einmal, siehe [_imSchacht].
