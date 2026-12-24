@@ -14,16 +14,19 @@ import 'app/rechner.dart';
 import 'app/router.dart';
 import 'app/sprachwahl.dart';
 import 'klang/klangtext.dart';
+import 'app/spaetschriften.dart';
 import 'app/spielstand_sicherung.dart' if (dart.library.js_interop) 'app/spielstand_sicherung_web.dart';
 import 'klang/aufnahmen.dart';
 import 'klang/klang.dart';
 import 'klang/regie.dart';
+import 'detektei/detektei_seite.dart';
 import 'karten/katalog_laden.dart';
 import 'geraet/stimmlager.dart';
 import 'meta/meta_store.dart';
 import 'session/scenario_repository.dart';
 import 'stil/kino.dart' show Kulissenbild;
 import 'stil/schonung.dart';
+import 'stil/schriften.dart';
 import 'ui/haptics.dart';
 import 'ui/widgets/fehlerblatt.dart';
 
@@ -39,7 +42,7 @@ Future<void> main() async {
   unawaited(Klang.instanz.starten());
   Musikregie.instanz.beginnen();
   SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle.light);
-  unawaited(Rechner.instanz.starten());
+  final anzeige = Rechner.instanz.starten();
   // Telefone hochkant (alle Bildschirme sind dafür gestaltet), Tablets frei.
   if (!kIsWeb && !Rechner.aktiv) {
     final ansicht = WidgetsBinding.instance.platformDispatcher.views.first;
@@ -48,14 +51,9 @@ Future<void> main() async {
   }
 
   await Sprachwahl.starten();
-  // Welche Stimmen auf dem Handy liegen, muss vor dem ersten Vorlesen feststehen.
-  await Stimmlager.instanz.laden();
-  Aufnahmen.instanz
-    ..da = Stimmlager.instanz.da
-    ..ort = Stimmlager.instanz.ort
-    ..kommt = Stimmlager.instanz.kommt
-    ..bald = Stimmlager.instanz.einzeln;
-
+  // Was nicht aufeinander wartet, kommt zugleich: Im Browser kostet jede Datei einen Weg übers Netz.
+  final stimmen = Stimmlager.instanz.laden();
+  final programm = DetekteiSeite.vorladen();
   final meta = await MetaStore.load();
   try {
     // Das Kartenkonto (Startset) entsteht beim ersten Start, bevor die Oberfläche es braucht.
@@ -63,16 +61,18 @@ Future<void> main() async {
   } catch (e) {
     debugPrint('Karten konnten nicht geladen werden: $e');
   }
-  Map<String, ScenarioDef> scenarios;
-  try {
-    scenarios = (await ScenarioRepository.load()).scenarios;
-  } catch (e) {
-    debugPrint('Szenarien konnten nicht geladen werden: $e');
-    final sample = ScenarioDef.fromJson(jsonDecode(sampleScenarioJson) as Map<String, dynamic>);
-    scenarios = {sample.id: sample};
-  }
+  // Welche Stimmen auf dem Handy liegen, muss vor dem ersten Vorlesen feststehen.
+  await stimmen;
+  Aufnahmen.instanz
+    ..da = Stimmlager.instanz.da
+    ..ort = Stimmlager.instanz.ort
+    ..kommt = Stimmlager.instanz.kommt
+    ..bald = Stimmlager.instanz.einzeln;
 
-  final app = AppState(meta: meta, scenarios: scenarios);
+  // Fälle und Schriften, die nur die klassischen Bildschirme und die Papiere brauchen, kommen nach dem ersten Bild,
+  // außer der Einstieg führt gleich zu ihnen.
+  final gleichStart = _query.isEmpty && const {'', '/'}.contains(_unterseite);
+  final app = AppState(meta: meta, scenarios: gleichStart ? {} : await _szenarien());
   var initial = _devEntry(app);
   final autoplay = _query['autoplay'];
   final speed = double.tryParse(_query['speed'] ?? '') ?? 1;
@@ -81,7 +81,30 @@ Future<void> main() async {
   if (initial == Routes.start && Rechner.aktiv) initial = Routes.titel;
   // Im Browser steht das Bild: Die Fahrt zeichnete dort ohne Pause die ganze Seite neu.
   Kulissenbild.fahrt = !Schonung.an;
+  if (kIsWeb) await anzeige;
+  if (gleichStart) {
+    await programm;
+    if (MKlareSchrift.an) await Spaetschriften.laden();
+  } else {
+    await Spaetschriften.laden();
+  }
   runApp(KlangUntertitel(child: MordakteApp(app: app, initialLocation: initial)));
+  if (gleichStart) {
+    await WidgetsBinding.instance.waitUntilFirstFrameRasterized;
+    unawaited(Spaetschriften.laden());
+    app.szenarienDa(await _szenarien());
+  }
+}
+
+/// Die Fälle der klassischen Bildschirme.
+Future<Map<String, ScenarioDef>> _szenarien() async {
+  try {
+    return (await ScenarioRepository.load()).scenarios;
+  } catch (e) {
+    debugPrint('Szenarien konnten nicht geladen werden: $e');
+    final sample = ScenarioDef.fromJson(jsonDecode(sampleScenarioJson) as Map<String, dynamic>);
+    return {sample.id: sample};
+  }
 }
 
 /// Die Lizenzen der Schriften und die Quelle der Erzählerstimme
@@ -127,6 +150,15 @@ void _schriftLizenzen() {
       'Die Stimmen wurden in Tonhöhe und Klang verändert.',
     );
   });
+}
+
+/// Seite hinter dem `#` der Adresse, zum Beispiel aus einer Einladung; sonst leer.
+String get _unterseite {
+  try {
+    return Uri.base.fragment;
+  } catch (_) {
+    return '';
+  }
 }
 
 Map<String, String> get _query {

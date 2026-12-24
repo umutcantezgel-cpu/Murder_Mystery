@@ -59,6 +59,12 @@ class AppState extends ChangeNotifier {
   bool _recorded = false;
   StreamSubscription<GameEvent>? _eventSub;
 
+  /// Trägt die Fälle der klassischen Bildschirme nach, sobald sie gelesen sind (`main`).
+  void szenarienDa(Map<String, ScenarioDef> neu) {
+    scenarios.addAll(neu);
+    notifyListeners();
+  }
+
   List<ScenarioDef> get sortedScenarios => scenarios.values.toList()..sort((a, b) => a.id.compareTo(b.id));
 
   DailyCase get daily => DailyCase.forDate(DateTime.now(), scenarios.keys);

@@ -18,12 +18,11 @@ class ScenarioRepository {
         .where((p) => p.startsWith('content/scenarios/') && p.endsWith('.json'))
         .toList()
       ..sort();
-    final result = <String, ScenarioDef>{};
-    for (final path in paths) {
+    final defs = await Future.wait(paths.map((path) async {
       final raw = await rootBundle.loadString(path);
-      final def = ScenarioDef.fromJson(await mitUebersetzungen(jsonDecode(raw) as Map<String, Object?>, rootBundle));
-      result[def.id] = def;
-    }
+      return ScenarioDef.fromJson(await mitUebersetzungen(jsonDecode(raw) as Map<String, Object?>, rootBundle));
+    }));
+    final result = {for (final def in defs) def.id: def};
     if (includeSample || result.isEmpty) {
       final sample = ScenarioDef.fromJson(jsonDecode(sampleScenarioJson) as Map<String, dynamic>);
       result[sample.id] = sample;

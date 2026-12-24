@@ -15,6 +15,7 @@ import '../einsatz/einsatz.dart';
 import '../geschichte/geschichte.dart';
 import '../karten/katalog_laden.dart';
 import '../l10n/lookup.dart';
+import '../l10n/sprache.dart';
 import '../meta/meta_store.dart';
 import '../stil/stil.dart';
 import '../tagesfall/tagesfall_zettel.dart';
@@ -37,16 +38,39 @@ class DetekteiSeite extends StatefulWidget {
   /// Zuletzt gewählter Film; wer aus einer Akte zurückkommt, steht wieder bei ihr.
   static String? zuletzt;
 
+  /// Das gelesene Programm je Sprache: Wer zurückkommt, sieht sofort alle Plakate.
+  static final Map<String, _Programm> _gelesen = {};
+
+  /// Liest das Programm und holt die Bilder der Plakate, bevor die Seite steht. Schlägt es fehl, liest die Seite selbst
+  /// und zeigt den Fehler.
+  static Future<void> vorladen() async {
+    try {
+      final (akten, _, _, _) = await _DetekteiSeiteState._laden();
+      for (final id in ['haelfte', 'nacht', 'strasse', 'altstadt', for (final a in akten) a.id]) {
+        // Geschichte und Nachteinsätze zeichnen ihre Figuren selbst.
+        for (final bild in plakatBilder(id).take(const {'haelfte', 'nacht'}.contains(id) ? 1 : 2)) {
+          bild.resolve(ImageConfiguration.empty).addListener(ImageStreamListener((bild, _) => bild.dispose(), onError: (_, _) {}));
+        }
+      }
+    } catch (e) {
+      debugPrint('DETEKTEI vorladen fehler $e');
+    }
+  }
+
   @override
   State<DetekteiSeite> createState() => _DetekteiSeiteState();
 }
 
+/// Akten, lange Geschichte, Nachteinsätze, Beschattungen.
+typedef _Programm = (List<AkteInfo>, Geschichte?, List<String>, List<String>);
+
 class _DetekteiSeiteState extends State<DetekteiSeite> {
-  late Future<(List<AkteInfo>, Geschichte?, List<String>, List<String>)> _programm = _laden();
+  late Future<_Programm> _programm = _laden();
 
   /// Alle Akten, die lange Geschichte, die Nachteinsätze und die Beschattungen. Was davon nicht zu lesen ist, fehlt im
   /// Programm; nur ohne die Akten geht es nicht.
-  static Future<(List<AkteInfo>, Geschichte?, List<String>, List<String>)> _laden() async {
+  static Future<_Programm> _laden() async {
+    final kuerzel = sprache.value;
     final geschichte = Geschichte.laden().then<Geschichte?>((g) => g).catchError((Object e) {
       debugPrint('DETEKTEI geschichte fehler $e');
       return null;
@@ -59,7 +83,7 @@ class _DetekteiSeiteState extends State<DetekteiSeite> {
       debugPrint('DETEKTEI beschattungen fehler $e');
       return const <String>[];
     });
-    return (await AktenKatalog.laden(), await geschichte, await naechte, await auftraege);
+    return DetekteiSeite._gelesen[kuerzel] = (await AktenKatalog.laden(), await geschichte, await naechte, await auftraege);
   }
 
   /// Katalog der Sammelkarten für den Fortschritt der Sammlung.
@@ -178,7 +202,8 @@ class _DetekteiSeiteState extends State<DetekteiSeite> {
   ];
 
   @override
-  Widget build(BuildContext context) => FutureBuilder<(List<AkteInfo>, Geschichte?, List<String>, List<String>)>(
+  Widget build(BuildContext context) => FutureBuilder<_Programm>(
+    initialData: DetekteiSeite._gelesen[sprache.value],
     future: _programm,
     builder: (context, snap) {
       final l = L.of(context);

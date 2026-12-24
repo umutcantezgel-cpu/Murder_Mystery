@@ -42,6 +42,31 @@
   <link rel="icon" type="image/png" href="favicon.png"/>
 
   <title>Mordakte</title>
+  <script>
+    // Alles, was der Start braucht, gleich zusammen holen. Die Liste schreibt tool/webstart.py nach dem Bau hinein.
+    (function () {
+      var liste = /*vorladen*/ {};
+      function hole(adresse, art) {
+        var l = document.createElement('link');
+        l.rel = art || 'preload';
+        if (!art) l.as = 'fetch';
+        l.crossOrigin = 'anonymous';
+        l.href = adresse;
+        document.head.appendChild(l);
+      }
+      function alle(namen, art) { (namen || []).forEach(function (n) { hole(n, art); }); }
+      // Dieselbe Frage stellt Flutter (flutter.js): Nur diese Browser nehmen die Wasm-Fassung.
+      var chrom = navigator.vendor === 'Google Inc.' || /Edg\//.test(navigator.userAgent);
+      var neu = false;
+      try { neu = chrom && WebAssembly.validate(new Uint8Array([0, 97, 115, 109, 1, 0, 0, 0, 1, 5, 1, 95, 1, 120, 0])); } catch (e) {}
+      if (neu) { alle(liste.module, 'modulepreload'); alle(liste.wasm); }
+      alle(liste.alle);
+      var sprache = '';
+      try { sprache = JSON.parse(localStorage.getItem('flutter.mordakte.sprache') || '""'); } catch (e) {}
+      if (!sprache) sprache = (navigator.languages || [navigator.language || 'de']).map(function (s) { return s.slice(0, 2).toLowerCase(); }).filter(function (s) { return s === 'de' || liste[s]; })[0] || 'en';
+      if (sprache !== 'de') alle(liste[sprache]);
+    })();
+  </script>
   <link rel="manifest" href="manifest.json">
 </head>
 <body>
