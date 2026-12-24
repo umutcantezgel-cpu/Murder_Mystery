@@ -230,7 +230,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
     if (neu) Kapitelton.kapitel();
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       await _kurzAufStimme;
-      if (!neu && mounted && !_rueckblick(danach: _zu)) _weiter();
+      if (!neu && mounted && !_rueckblick(danach: () => _erzaehleZuEnde(zu: true))) _erzaehleZuEnde();
     });
   }
 
@@ -370,8 +370,23 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
     _halte();
   }
 
+  /// Wer das Spiel mitten in einer Szene verlassen hat, hört sie noch einmal. Sonst fehlte ihm ein Stück
+  /// Geschichte, und wohin sie ihn bringt, käme er nicht.
+  void _erzaehleZuEnde({bool zu = false}) {
+    if (zu) _schliesse();
+    final x = _runde == null ? abgebrochen(_stand) : null;
+    if (x == null) return _weiter();
+    _zeige((zeilen: x.szene.zeilen, neu: x.neu), titel: x.szene.titel, danach: () {
+      if (x.zu case final platz?) _karte.versetze(platz);
+    });
+  }
+
   void _szeneFertig() {
     final danach = _szene?.danach;
+    if (_stand.offeneSzene != null) {
+      _stand.offeneSzene = null;
+      _geaendert();
+    }
     setState(() => _szene = null);
     danach?.call();
     if (_szene == null) _weiter();

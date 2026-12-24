@@ -369,6 +369,12 @@ class ErmittlungsKarte extends WeltSzene implements GefuehrteSzene, SzenenEbenen
   /// Kachel eines Möbels oder einer Tür, an der man es benutzt.
   (int, int)? dingKachel(String id) => _dinge.entries.where((e) => e.value.id == id).firstOrNull?.key;
 
+  /// Fehlt es noch, weil sein Raum oder es selbst erst im Lauf des Kapitels dazukommt?
+  bool dingFehlt(String id) {
+    final g = daten.kanon.graph, tuer = g.tueren[id], platz = g.einrichtung[id];
+    return {id, tuer?.von, tuer?.nach, if (platz != null) g.raumAn(platz.x + 0.5, platz.y + 0.5)?.id}.any(_fort.contains);
+  }
+
   /// Wie es heißt und wo es steht: Vier Gaslampen unterscheidet nur ihr Zimmer.
   String dingName(String id) {
     final k = dingKachel(id);

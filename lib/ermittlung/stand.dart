@@ -69,13 +69,18 @@ class ErmittlungsStand extends ChangeNotifier {
   /// andere in der Runde mitlesen können.
   void Function(String szene)? beiSzene;
 
+  /// Die Szene, die gerade erzählt wird, mit derselben Kennung. Endet das Spiel mittendrin (am Handy
+  /// schließt das System die App ungefragt), beginnt sie beim nächsten Mal noch einmal.
+  String? offeneSzene;
+
   Ertrag _gib(List<String> gibt, List<Zeile> zeilen, {String? dazu, String? szene}) {
     final neu = <Fakt>[];
     if (dazu != null) _merkmale.add(dazu);
     // Was die anderen schon erlebt haben, bringt auch hier noch seine Funde mit.
     final nachgeholt = _verpasst.remove(dazu);
     if (zeilen.isNotEmpty) {
-      if (szene ?? dazu case final s?) beiSzene?.call(s);
+      offeneSzene = szene ?? dazu;
+      if (offeneSzene case final s?) beiSzene?.call(s);
     }
     for (final g in gibt) {
       if (!_merkmale.add(g)) {
@@ -505,6 +510,7 @@ class ErmittlungsStand extends ChangeNotifier {
         if (_umgelegt.isNotEmpty) 'dinge': _umgelegt.toList(),
         'fehler': fehler,
         'sekunden': sekunden,
+        'szene': ?offeneSzene,
         if (stelle case (final x, final y)) 'stelle': [x, y],
       };
 
@@ -557,6 +563,7 @@ class ErmittlungsStand extends ChangeNotifier {
     });
     teil('fehler', (w) => fehler = (w as num).toInt());
     teil('sekunden', (w) => sekunden = (w as num).toInt());
+    teil('szene', (w) => offeneSzene = w as String);
     if (j['stelle'] case [final num x, final num y]) stelle = (x.toDouble(), y.toDouble());
   }
 }

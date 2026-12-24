@@ -71,6 +71,9 @@ class _Spieler {
   final Random zufall;
   final bool bilder;
 
+  /// Beendet das Spiel immer wieder mitten in einer Szene (`NEUSTART=1`).
+  final bool neustart = Platform.environment['NEUSTART'] != null;
+
   final _rahmen = GlobalKey();
   final funde = <String, int>{};
   final _gezeigt = <String>{};
@@ -149,6 +152,8 @@ class _Spieler {
   Future<void> lies() async {
     await warte(2);
     var n = 0;
+    // Mitten in der Szene schließt das System die App; beim nächsten Mal geht sie von vorn los.
+    if (neustart && _tippen.evaluate().isNotEmpty && stand.offeneSzene != null && zufall.nextInt(4) == 0) await _neuStarten();
     while (_tippen.evaluate().isNotEmpty || find.byType(WiderlegtMoment).evaluate().isNotEmpty) {
       if (++n > 400) {
         await melde('die Szene hört nicht auf');
@@ -207,7 +212,7 @@ class _Spieler {
       for (final st in s.stellen)
         if (s.offen(st)) () => _stelle(st),
       for (final d in k.dinge.keys)
-        if (!s.weiss('ding:$d') && !s.verschlossen(d)) () => _ding(d),
+        if (!s.weiss('ding:$d') && !s.verschlossen(d) && !karte.dingFehlt(d)) () => _ding(d),
       for (final p in s.personen.keys)
         if (s.gespraechMit(p) != null || s.verhoerMit(p) != null) ...[
           if (!s.gegruesst(p) || s.themen(p).any((x) => !s.gefragt(x))) () => _person(p),
@@ -366,6 +371,8 @@ class _Spieler {
         await tippe(_knopf(l.ermittlung_nachhaken), l.ermittlung_nachhaken);
         await lies();
         await warte(3);
+        // Nach einem Neustart steht man wieder auf der Karte.
+        if (find.byType(VerhoerFenster).evaluate().isEmpty) return;
       }
       await tippe(find.byKey(ValueKey('satz-$i')), saetze[i].text);
       await warte(3);
@@ -459,6 +466,8 @@ class _Spieler {
         wo = 'Ziele';
         final zettel = find.byType(ZielZettel);
         if (zettel.evaluate().isEmpty || stand.berichtOffen) return;
+        // Ein erledigtes Ziel fällt erst vom Block; so lange liegt es über dem neuen.
+        await warte(12, 200);
         await tippe(zettel, 'Ziele');
         await warte(8);
         await pruefe();
@@ -477,18 +486,11 @@ class _Spieler {
     await hinaus();
   }
 
-  Future<void> spiele() async {
-    SharedPreferences.setMockInitialValues({});
-    // Was das Kapitel davor geladen hat, gehört noch zu dessen Uhr.
-    rootBundle.clear();
-    t.view.physicalSize = geraeteMasse[geraet]!;
-    t.view.devicePixelRatio = 1;
-    addTearDown(t.view.reset);
-    // Was frühere Kapitel mitgeben, liegt schon im Notizbuch.
-    final [akte, nr] = kapitel.split(RegExp(r'_(?=\d+$)'));
-    final nimmt = ((jsonDecode(File('content/ermittlung/$akte/$nr.json').readAsStringSync()) as Map)['nimmt'] as List? ?? const []).cast<String>();
-    final meta = MetaStore.memory()..schliesseErmittlung('${akte}_00', sterne: 3, minuten: 60, mitgenommen: nimmt);
-    await t.pumpWidget(RepaintBoundary(
+  late MetaStore _meta;
+
+  Widget _app(MetaStore meta) {
+    _meta = meta;
+    return RepaintBoundary(
       key: _rahmen,
       child: ChangeNotifierProvider<MetaStore>.value(
         value: meta,
@@ -502,7 +504,39 @@ class _Spieler {
           home: ErmittlungSeite(kapitel: kapitel),
         ),
       ),
-    ));
+    );
+  }
+
+  /// Die Spielwelt steht still: Sie neu zu malen, kostet mehr als alles andere, und hier zählt, was davor liegt.
+  void _halteWelt() => (t.widget<GameWidget>(find.byWidgetPredicate((w) => w is GameWidget)).game! as MordakteGame).pauseEngine();
+
+  /// Schließt das Spiel und öffnet es wieder: Der Stand kommt aus dem Speicher.
+  Future<void> _neuStarten() async {
+    final szene = stand.offeneSzene, merkmale = stand.merkmale.length;
+    await t.pumpWidget(const SizedBox());
+    await t.pump(const Duration(seconds: 6));
+    await t.pumpWidget(_app(_meta));
+    for (var i = 0; i < 200 && _tippen.evaluate().isEmpty && !(find.byType(GameView).evaluate().isNotEmpty && i > 40); i++) {
+      await lade();
+    }
+    if (find.byType(GameView).evaluate().isEmpty) return melde('nach dem Neustart öffnet sich das Kapitel nicht');
+    _halteWelt();
+    if (_tippen.evaluate().isEmpty) await melde('nach dem Neustart fehlt die Szene $szene');
+    if (stand.merkmale.length != merkmale) await melde('nach dem Neustart fehlt etwas im Stand');
+  }
+
+  Future<void> spiele() async {
+    SharedPreferences.setMockInitialValues({});
+    // Was das Kapitel davor geladen hat, gehört noch zu dessen Uhr.
+    rootBundle.clear();
+    t.view.physicalSize = geraeteMasse[geraet]!;
+    t.view.devicePixelRatio = 1;
+    addTearDown(t.view.reset);
+    // Was frühere Kapitel mitgeben, liegt schon im Notizbuch.
+    final [akte, nr] = kapitel.split(RegExp(r'_(?=\d+$)'));
+    final nimmt = ((jsonDecode(File('content/ermittlung/$akte/$nr.json').readAsStringSync()) as Map)['nimmt'] as List? ?? const []).cast<String>();
+    final meta = MetaStore.memory()..schliesseErmittlung('${akte}_00', sterne: 3, minuten: 60, mitgenommen: nimmt);
+    await t.pumpWidget(_app(meta));
     final weiter = find.widgetWithText(MKnopf, sprache == 'de' ? 'Weiter' : 'Continue');
     for (var i = 0; i < 200 && weiter.evaluate().isEmpty; i++) {
       await lade();
@@ -511,8 +545,7 @@ class _Spieler {
     await pruefe();
     await tippe(weiter, 'Weiter');
     await warte(12);
-    // Die Spielwelt steht still: Sie neu zu malen, kostet mehr als alles andere, und hier zählt, was davor liegt.
-    (t.widget<GameWidget>(find.byWidgetPredicate((w) => w is GameWidget)).game! as MordakteGame).pauseEngine();
+    _halteWelt();
     wo = 'Vorspann';
     await lies();
     var leer = 0;
