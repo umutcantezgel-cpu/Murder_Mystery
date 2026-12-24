@@ -223,6 +223,29 @@ class PortraitPainter extends CustomPainter {
     return (y + (m.augenY - 50) * mass) / 100;
   }
 
+  /// Nur der Rumpf oder nur der Kopf, damit sich beides gegeneinander bewegen lässt. Ist [size] höher als breit, reicht das
+  /// Bild bis zur Brust.
+  void maleTeil(Canvas canvas, Size size, {required bool kopf}) {
+    final (a, m) = _bereit(size);
+    canvas
+      ..save()
+      ..scale(size.width / 100);
+    _imLicht(canvas, size, (c) => _bueste(c, a, m, size, kopf ? const {_Teil.kopf, _Teil.vorn} : const {_Teil.hinten}), mitKante: false);
+    canvas.restore();
+  }
+
+  /// Wo die Teile der Büste liegen, in Hundertsteln der Büste (Kopfmitte bei 50, 41), und wie sie im Bild von [breite] sitzt:
+  /// Ein Punkt `p` der Büste kommt nach `(50 + (p.dx - 50) * mass, hoch + (p.dy - 50) * mass)` Hundertstel der Bildbreite.
+  /// `dreh` ist die Blickrichtung (1 nach rechts), das andere Ohr ist zu sehen.
+  ({double hoch, double mass, double dreh, double kopf, double schulter, double schulterY, double auge, double mund, double kinn, double oben}) masse(double breite) {
+    final (a, m) = _bereit(Size.square(breite));
+    final (y, mass) = _lage(a, Size.square(breite));
+    return (hoch: y, mass: mass, dreh: m.dreh, kopf: m.b, schulter: m.schulter, schulterY: m.schulterY, auge: m.augenY, mund: m.mundY, kinn: m.kinn, oben: m.oben);
+  }
+
+  /// Farbe der Ärmel: Unter Weste und Schürze ist es das Hemd.
+  Color get aermel => _a.gewand.aermelUnten ? _a.gewand.unter : _a.gewand.farbe;
+
   /// Die Figur ohne Hintergrund, in Hundertsteln der Bildbreite.
   void _bueste(Canvas canvas, FigurAussehen a, _Masse m, Size size, [Set<_Teil> teile = const {..._Teil.values}]) {
     final (y, mass) = _lage(a, size);

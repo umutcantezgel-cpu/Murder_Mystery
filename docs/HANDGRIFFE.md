@@ -814,6 +814,28 @@ Motive: `knall`, `stecker`, `tuer`, `klimpern`, `ruf`, `halt`, `dosen`, `ketten`
 `kratzen`, `blatt`, `nagel`, `kichern`, `ritsch`, `glocke`, `hund`, `kuckuck`, `kauz`, `niesen`, `streichholz`. Neue zeichnet man
 als Striche in `lib/handgriffe/bild/reihe_toene.dart`, wie sie klingen, steht in `Reihenbild`.
 
+## `pantomime`: jemand zeigt es, statt es zu sagen
+
+Jemand darf nicht reden und macht vor, was fehlt, eine Geste nach der anderen. Man hält Karten hoch, antippen oder ziehen. Bei
+einer falschen wackelt eine flache Hand (ein Teil stimmt) oder ein Finger (gar nichts), und danach kommt die Geste noch einmal,
+zu der die Karte nicht passt. Die Schilder am Tisch zeigen jede Geste einzeln.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `titel`, `auftrag`, `ende`, `id` | wie oben |
+| `wer` | wer es vormacht |
+| `runden` | was der Reihe nach zu raten ist: `id` ist die richtige Karte, `gesten` zwei bis drei, `text`, worum es geht, `gut`, was danach geschieht, `klang` dazu mit Lautstärke (`szene_ruehren:0.8`) |
+| `karten` | vier bis zehn: `id`, `was` (ein Gegenstand der Nahaufnahme), `name`, `falsch`, wie er schaut, wenn man sie hochhält, `passt`, welche Gesten dazu passen (sonst gilt `pantomimenKartei`) |
+| `anfang`, `falsch` | was zuerst dasteht, und Sätze für falsche Karten ohne eigenen |
+
+Zu allen Gesten einer Runde darf nur eine Karte passen, das prüft `test/handgriffe/pantomime_test.dart`. Gesten: `ohr`,
+`schuetteln`, `karpfen`, `trinken`, `ruehren`, `heiss`, `gross`, `laut`, `reiten`, `kurbeln`, `schneiden`, `schreiben`,
+`schlafen`, `klopfen`, `drehen`, `schnuppern`, `piksen`, `pusten`, `frieren`, `blick`, `kaemmen`, `lesen`, `telefon`, `giessen`,
+`schminken`, `wickeln`, `angeln`, `graben`, `schwitzen`, `essen`, `loeffeln`, `zaehlen`, `uhr`, `singen`, `dunkel`, `verliebt`,
+`anstecken`, `naehen`, `denken`, `ziehen`, `malen`, `saegen`, `knipsen`, `tippen`, `anreissen`. Eine neue kommt in `Geste`
+(`pantomime_spiel.dart`) und als Bewegung in `lib/handgriffe/bild/mime.dart`: wo die Hände sind, wie die Finger stehen und wie
+das Gesicht schaut, zu jedem Zeitpunkt. `Mime` bewegt jede Person des Spiels so.
+
 ## `streifen`: Papier zusammenfügen
 
 Ein Text in Streifen. Zwei, die aufeinanderfolgen, haben dieselbe Risskante: Schiebt man sie aneinander, rasten sie ein und

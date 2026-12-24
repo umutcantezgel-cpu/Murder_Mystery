@@ -125,6 +125,20 @@ final Map<String, Fundstueck> _geraeusche = {
     }
     s.kreis(const Offset(6.2, 0.5), 0.2, const Color(0xFF3A2814));
   }),
+  'salzstreuer': Fundstueck(6, 9, (s) {
+    s.glas(vieleck(const [Offset(-1.7, -1.6), Offset(1.7, -1.6), Offset(2.6, 4), Offset(-2.6, 4)]), const Color(0xFFBFD3DA), h: 0.7, dichte: 0.4);
+    s.koerper(vieleck(const [Offset(-2, 0.7), Offset(2, 0.4), Offset(2.4, 3.7), Offset(-2.4, 3.7)]), s.wahl(const Color(0xFFF6F3EC)), h: 0, tief: 0.1);
+    for (var i = 0; i < 30; i++) {
+      s.kreis(Offset(s.z.zwischen(-1.9, 1.9), s.z.zwischen(0.9, 3.5)), 0.12, i.isEven ? const Color(0xCCFFFFFF) : const Color(0x55808890));
+    }
+    for (final x in const [-0.8, 0.8]) {
+      s.strich(Offset(x, -1.5), Offset(x * 1.6, 3.9), const Color(0x66FFFFFF), 0.12);
+    }
+    s.metall(Path()..moveTo(-1.9, -1.4)..lineTo(-1.8, -2.8)..quadraticBezierTo(-1.4, -4.4, 0, -4.4)..quadraticBezierTo(1.4, -4.4, 1.8, -2.8)..lineTo(1.9, -1.4)..close(), _silber, h: 0.3);
+    for (final (x, y) in const [(-0.7, -3.3), (0.0, -3.7), (0.7, -3.3), (-0.35, -2.8), (0.35, -2.8)]) {
+      s.kreis(Offset(x, y), 0.16, const Color(0xFF2A2C30));
+    }
+  }),
   'wasserschuessel': Fundstueck(10, 10, (s) {
     s.koerper(kreisPfad(Offset.zero, 4.8), s.wahl(const Color(0xFFE4E6E4)), h: 1, glanz: 0.3);
     s.linie(kreisPfad(Offset.zero, 4.55), ton(_blau, 0.1), 0.24);

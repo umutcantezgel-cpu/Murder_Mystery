@@ -695,6 +695,28 @@ const hoerfolgeSzene = <String, Object?>{
   ],
 };
 
+/// Zweimal raten, fünf Karten.
+const pantomimeSzene = <String, Object?>{
+  'handgriff': 'pantomime',
+  'id': 'pantomime',
+  'titel': 'Poldi ohne Ton',
+  'auftrag': 'Errate, was Poldi zeigt.',
+  'wer': 'poldi',
+  'ende': 'Er verbeugt sich.',
+  'falsch': ['Nein.'],
+  'runden': [
+    {'id': 'tasse', 'gesten': 'trinken,ruehren,heiss', 'text': 'Er hat Durst.', 'gut': 'Eine Tasse.'},
+    {'id': 'uhr', 'gesten': 'uhr,ohr,drehen', 'text': 'Er hat es eilig.', 'gut': 'Eine Uhr.'},
+  ],
+  'karten': [
+    {'id': 'kerze', 'name': 'Kerze', 'falsch': 'Er pustet. Aber nur aus Höflichkeit.'},
+    {'id': 'tasse', 'was': 'teetasse', 'name': 'Teetasse'},
+    {'id': 'glocke', 'name': 'Glocke'},
+    {'id': 'uhr', 'was': 'armbanduhr', 'name': 'Armbanduhr'},
+    {'id': 'pinsel', 'name': 'Pinsel'},
+  ],
+};
+
 /// Vier Streifen, die an drei Kanten zusammenpassen.
 const streifenSzene = <String, Object?>{
   'handgriff': 'streifen',

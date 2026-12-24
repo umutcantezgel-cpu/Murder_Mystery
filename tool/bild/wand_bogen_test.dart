@@ -32,6 +32,9 @@ import 'package:mordakte/handgriffe/taschenuhr.dart';
 import 'package:mordakte/handgriffe/tasten.dart';
 import 'package:mordakte/handgriffe/bild/bilderreihe.dart';
 import 'package:mordakte/handgriffe/bild/streifen.dart';
+import 'package:mordakte/handgriffe/bild/geraeuschecke.dart';
+import 'package:mordakte/handgriffe/pantomime.dart';
+import 'package:mordakte/handgriffe/pantomime_spiel.dart';
 import 'package:mordakte/handgriffe/streifen.dart';
 import 'package:mordakte/handgriffe/streifen_spiel.dart';
 import 'package:mordakte/handgriffe/bilderreihe.dart';
@@ -589,6 +592,35 @@ void main() {
         }
         await _ruhe(t, 40);
         await _bild(t, '${id}_4');
+        await t.pumpWidget(const SizedBox());
+        return;
+      }
+      if (s['handgriff'] == 'pantomime') {
+        final zustand = t.state(find.byType(Pantomime)) as dynamic, spiel = zustand.spiel as PantomimenSpiel, plan = zustand.plan as Eckenplan, u = zustand.einheit as double;
+        Future<void> halte(String id) async {
+          await t.tapAt(plan.platz(spiel.karten.indexWhere((k) => k.id == id)) * u);
+          await _ruhe(t, 5);
+        }
+
+        await _ruhe(t, 16);
+        await _bild(t, '${id}_0');
+        await halte(spiel.karten.firstWhere((k) => k.id != spiel.runde.id).id);
+        await _bild(t, '${id}_1');
+        await _ruhe(t, 8);
+        await _bild(t, '${id}_2');
+        for (var n = 0; n < spiel.runden.length; n++) {
+          while (zustand.lage == Mimenlage.schaut || zustand.lage == Mimenlage.urteilt) {
+            await _ruhe(t, 1);
+          }
+          await _ruhe(t, 40);
+          await _bild(t, '${id}_${3 + n * 2}');
+          await halte(spiel.runde.id);
+          await _ruhe(t, 8);
+          await _bild(t, '${id}_${4 + n * 2}');
+          while (zustand.lage == Mimenlage.schaut || zustand.lage == Mimenlage.jubelt) {
+            await _ruhe(t, 1);
+          }
+        }
         await t.pumpWidget(const SizedBox());
         return;
       }

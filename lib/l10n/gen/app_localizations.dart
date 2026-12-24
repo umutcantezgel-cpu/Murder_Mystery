@@ -17981,6 +17981,60 @@ abstract class L {
   /// **'Schau sie noch einmal in Ruhe durch. Es stimmt alles.'**
   String get handgriff_bilder_tipp_fertig;
 
+  /// Handgriff Pantomime (erraten, was jemand stumm zeigt)
+  ///
+  /// In de, this message translates to:
+  /// **'Errate, was hier jemand ohne Worte zeigt.'**
+  String get handgriff_pantomime_auftrag;
+
+  /// Handgriff Pantomime (erraten, was jemand stumm zeigt)
+  ///
+  /// In de, this message translates to:
+  /// **'Schau genau hin und halte dann die passende Karte hoch. Die Schilder am Tisch zeigen eine Geste noch einmal.'**
+  String get handgriff_pantomime_hilfe;
+
+  /// Handgriff Pantomime (erraten, was jemand stumm zeigt)
+  ///
+  /// In de, this message translates to:
+  /// **'Bitte Ruhe'**
+  String get handgriff_pantomime_ruhe;
+
+  /// Handgriff Pantomime (erraten, was jemand stumm zeigt)
+  ///
+  /// In de, this message translates to:
+  /// **'{nummer} von {von}'**
+  String handgriff_pantomime_stand(int nummer, int von);
+
+  /// Handgriff Pantomime (erraten, was jemand stumm zeigt)
+  ///
+  /// In de, this message translates to:
+  /// **'Energisches Kopfschütteln. Das ist es überhaupt nicht.'**
+  String get handgriff_pantomime_falsch;
+
+  /// Handgriff Pantomime (erraten, was jemand stumm zeigt)
+  ///
+  /// In de, this message translates to:
+  /// **'Eine flache Hand wackelt. Ein Teil stimmt, aber eben nicht alles.'**
+  String get handgriff_pantomime_knapp;
+
+  /// Handgriff Pantomime (erraten, was jemand stumm zeigt)
+  ///
+  /// In de, this message translates to:
+  /// **'Achte vor allem auf diese Geste.'**
+  String get handgriff_pantomime_tipp_geste;
+
+  /// Handgriff Pantomime (erraten, was jemand stumm zeigt)
+  ///
+  /// In de, this message translates to:
+  /// **'Diese Karten passen am wenigsten. Leg sie weg.'**
+  String get handgriff_pantomime_tipp_weniger;
+
+  /// Handgriff Pantomime (erraten, was jemand stumm zeigt)
+  ///
+  /// In de, this message translates to:
+  /// **'Halte diese Karte hoch.'**
+  String get handgriff_pantomime_tipp_karte;
+
   /// Handgriff Hörfolge (Geräusche ordnen)
   ///
   /// In de, this message translates to:

@@ -11037,6 +11037,41 @@ class LDe extends L {
       'Schau sie noch einmal in Ruhe durch. Es stimmt alles.';
 
   @override
+  String get handgriff_pantomime_auftrag =>
+      'Errate, was hier jemand ohne Worte zeigt.';
+
+  @override
+  String get handgriff_pantomime_hilfe =>
+      'Schau genau hin und halte dann die passende Karte hoch. Die Schilder am Tisch zeigen eine Geste noch einmal.';
+
+  @override
+  String get handgriff_pantomime_ruhe => 'Bitte Ruhe';
+
+  @override
+  String handgriff_pantomime_stand(int nummer, int von) {
+    return '$nummer von $von';
+  }
+
+  @override
+  String get handgriff_pantomime_falsch =>
+      'Energisches Kopfschütteln. Das ist es überhaupt nicht.';
+
+  @override
+  String get handgriff_pantomime_knapp =>
+      'Eine flache Hand wackelt. Ein Teil stimmt, aber eben nicht alles.';
+
+  @override
+  String get handgriff_pantomime_tipp_geste =>
+      'Achte vor allem auf diese Geste.';
+
+  @override
+  String get handgriff_pantomime_tipp_weniger =>
+      'Diese Karten passen am wenigsten. Leg sie weg.';
+
+  @override
+  String get handgriff_pantomime_tipp_karte => 'Halte diese Karte hoch.';
+
+  @override
   String get handgriff_toene_hilfe =>
       'Tippe ein Geräusch an, um es zu hören. Dann zieh es an seinen Platz.';
 
