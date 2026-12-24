@@ -215,11 +215,15 @@ def griffzeilen(k):
                     yield rede(x['satz'], '“, sagt' not in x['satz'])
             if h.get('satz'):
                 yield rede(h['satz'])
-        elif h.get('handgriff') in ('klopfen', 'sterne'):
+        elif h.get('handgriff') in ('klopfen', 'sterne', 'blinken'):
             for x in h['schritte']:
                 yield from (('klopft', '', y['text']) for y in [x, *x.get('worte', ())] if y.get('text'))
                 if x.get('warum'):
                     yield 'warum', '', x['warum']
+        elif h.get('handgriff') == 'knoten':
+            # Wer den Merkspruch aufsagt, steht in der Aufgabe; was daneben war, sagt er auch.
+            yield from (('rede', h.get('sagt', 'milo'), x) for x in h.get('spruch', ()))
+            yield from (('fehler', '', x['text']) for x in h.get('fehler', ()))
         if h.get('ende'):
             yield 'geschafft', '', h['ende']
 

@@ -527,14 +527,14 @@ Bus _flockefort(KlangZufall z) {
 /// [fern] blinkt es dort, wo der Strom breit wird, und man hört nur noch die Tonne.
 Bus _gibtDa(KlangZufall z, {bool fern = false}) {
   final p = Float64List(_n(fern ? 7.4 : 6.6));
-  var t = 1.5;
   if (!fern) {
     _moden(p, z, 0.05, 0.16, const [(1430, 1, 0.3), (2890, 0.6, 0.2), (4700, 0.3, 0.12)]);
     _quietscht(p, z, 0.3, 0.3, 0.03, 900, 1040);
     _quietscht(p, z, 0.75, 0.26, 0.022, 1020, 930);
   }
-  for (final (k, lang) in const [true, false, false, false, true].indexed) {
-    final d = lang ? 0.72 : 0.24, m = k < 3 ? 74 : 81;
+  // Dieselben Zeiten wie im Bild an der Reling: Dort fällt das Licht im selben Augenblick aufs Wasser.
+  for (final (k, (t, d)) in const [(1.536, 0.77), (2.624, 0.256), (3.2, 0.256), (4.288, 0.256), (4.864, 0.77)].indexed) {
+    final m = k < 3 ? 74 : 81;
     if (!fern) {
       _lampenschieber(p, z, t, 0.75);
       _lampenschieber(p, z, t + d, 0.5, f: 0.88);
@@ -545,7 +545,6 @@ Bus _gibtDa(KlangZufall z, {bool fern = false}) {
       final s = i / musikRate, h = weich(s / 0.03) * (s < d ? 1 : math.exp(-(s - d) / 0.05));
       p[i0 + i] += (fern ? 0.075 : 0.06) * h * (math.sin(zweiPi * f * s) + 0.3 * math.sin(zweiPi * 2.003 * f * s) + 0.12 * math.sin(zweiPi * 3.01 * f * s));
     }
-    t += d + (k == 2 ? 0.75 : 0.26);
   }
   if (fern) {
     for (final (ab, a) in const [(0.1, 0.5), (2.6, 0.32), (5.0, 0.4)]) {

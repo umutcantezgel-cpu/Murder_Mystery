@@ -60,6 +60,10 @@ const Map<String, int> geraeuschNamen = {
   // Das Funkgerät
   'morse_kurz': 1,
   'morse_lang': 1,
+  // Achtundzwanzig Handlampen auf einmal, und nasses Tau
+  'lampen_an': 3,
+  'lampen_aus': 3,
+  'tau': 3,
   // Klaviertasten und Spieluhr, je alle sechs Halbtöne (MIDI-Nummer)
   'taste_klavier_57': 1,
   'taste_klavier_63': 1,
