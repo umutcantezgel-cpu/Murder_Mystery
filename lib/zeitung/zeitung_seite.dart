@@ -20,6 +20,7 @@ import '../stil/stil.dart';
 import '../tagesfall/tagesfall.dart';
 import '../ui/als_bild.dart';
 import 'ausgabe.dart';
+import 'bote.dart';
 import 'faelschung.dart';
 import 'faelschung_spiel.dart';
 import 'kreuzwort.dart';
@@ -58,6 +59,8 @@ class _ZeitungSeiteState extends State<ZeitungSeite> {
   int _guete = 0, _sekunden = 0;
 
   String get _kennung => Nachtkalender.schreibe(_tag);
+
+  Widget? _titelseite;
 
   /// Die älteste Ausgabe, die noch herumliegt.
   static DateTime get _aelteste {
@@ -159,8 +162,33 @@ class _ZeitungSeiteState extends State<ZeitungSeite> {
   Widget _inhalt(BuildContext context) {
     final l = L.of(context), da = _da;
     if (da == null) return Scaffold(backgroundColor: MFarben.von(context).grund, body: const SizedBox.expand());
-    final stand = context.watch<MetaStore>().zeitung;
-    return switch (_offen) {
+    final stand = context.watch<MetaStore>().zeitung, vorn = _offen == _Offen.titel;
+    if (vorn) {
+      _titelseite = _Titelseite(
+        key: ValueKey(_kennung),
+        ausgabe: da,
+        gestern: _gestern,
+        stand: stand,
+        aelteste: _aelteste,
+        onKreuzwort: _oeffneKreuzwort,
+        onBild: () => _spiele(_Offen.bild),
+        onTag: _blaettere,
+        onMappe: () => _spiele(_Offen.mappe),
+        onZu: () => context.go(widget.zurueck),
+      );
+    }
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        // Die Titelseite bleibt hinter einem Rätsel liegen, wie sie war: Wer zurückkommt, ist sofort wieder an derselben Stelle.
+        if (_titelseite != null) Offstage(offstage: !vorn, child: TickerMode(enabled: vorn, child: ExcludeFocus(excluding: !vorn, child: _titelseite!))),
+        ?_davorliegend(l, da, stand),
+      ],
+    );
+  }
+
+  /// Rätsel, Ergebnis oder Schnipselmappe. `null`, solange die Titelseite vorn liegt.
+  Widget? _davorliegend(L l, Ausgabe da, Zeitungsstand stand) => switch (_offen) {
       _Offen.kreuzwort => KreuzwortSpiel(
         key: ValueKey(_nr),
         raetsel: da.kreuzwort,
@@ -186,20 +214,8 @@ class _ZeitungSeiteState extends State<ZeitungSeite> {
         onZu: _zurTitelseite,
       ),
       _Offen.mappe => _Mappe(vorrat: _vorrat!, stand: stand, onZu: _zurTitelseite),
-      _Offen.titel => _Titelseite(
-        key: ValueKey(_nr),
-        ausgabe: da,
-        gestern: _gestern,
-        stand: stand,
-        aelteste: _aelteste,
-        onKreuzwort: _oeffneKreuzwort,
-        onBild: () => _spiele(_Offen.bild),
-        onTag: _blaettere,
-        onMappe: () => _spiele(_Offen.mappe),
-        onZu: () => context.go(widget.zurueck),
-      ),
-    };
-  }
+      _Offen.titel => null,
+  };
 }
 
 /// Nach einem Rätsel: der Stempel, die Zeit und beim Kreuzwort das Lösungswort mit seinem Satz.
@@ -231,7 +247,8 @@ class _Abschluss extends StatelessWidget {
                       AlsBild(
                         rand: 14,
                         child: CustomPaint(
-                          painter: const _Blattrand(),
+                          painter: const _Blatt(),
+                          foregroundPainter: const _Zacken(),
                           child: Padding(
                             padding: EdgeInsets.symmetric(horizontal: breit ? 48 : 20, vertical: breit ? 36 : 26),
                             child: Column(

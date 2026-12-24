@@ -10,6 +10,7 @@ Die Zeitung der Altstadt (`/zeitung`, Plakat auf der Startseite, Zeitungsstapel 
 - **Original und Fälschung** (`faelschung.dart`, `faelschung_spiel.dart`): zwei Bilder aus den Fundstücken der Nahaufnahmen, sieben Motive, montags fünf, sonntags neun Unterschiede, sonst sieben.
 - **Kleinanzeigen** lassen sich ausschneiden. In der Zeitung bleibt ein Loch, der Schnipsel klebt in der Mappe.
 - **Gutscheine** führen zu Fall, Nacht und Runde des Tages und zurück zur Zeitung (`?aus=zeitung`).
+- **Zeitungsbote** (`bote.dart`): Die App legt die Schlagzeilen der nächsten vierzehn Tage auf dem Gerät ab. Android zeigt sie als Widget auf dem Startbildschirm (`Zeitung.kt`), und wer auf der Zeitungsseite eine Uhrzeit wählt, bekommt sie dort und auf dem iPhone (`AppDelegate.swift`) einmal am Tag als Meldung. Ohne Wunsch bleibt es still, ist die Ausgabe schon gelöst, auch. Nach vierzehn Tagen ohne Besuch hört es von selbst auf.
 - **Alte Ausgaben** liegen sechs Tage lang herum. Die Auflösung von gestern steht auf dem Kopf; antippen dreht sie um.
 - **Spielstand** (`stand.dart`): eine Zeile `zeitung` im `MetaStore`. Jedes gelöste Rätsel bringt einen Stern fürs Büro, beide ohne Hilfe an einem Tag noch einen. Abzeichen `abonnent` und `schnipsel`.
 - **Adressen**: `/zeitung?tag=2026-12-24`, `?raetsel=kreuzwort`, `?raetsel=bild`.

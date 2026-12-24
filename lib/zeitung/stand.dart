@@ -2,7 +2,7 @@ import 'dart:math' as math;
 
 /// Was jemand in der Zeitung gelöst hat. Liegt als eine Angabe im Spielstand (`MetaStore.zeitung`).
 class Zeitungsstand {
-  Zeitungsstand(this._j, [this._sichern]);
+  Zeitungsstand(Map<String, Object?> j, [this._sichern]) : _j = {...j};
 
   final Map<String, Object?> _j;
   final void Function(Map<String, Object?>)? _sichern;
@@ -30,7 +30,15 @@ class Zeitungsstand {
     _merke();
   }
 
+  /// Zu dieser Stunde klopft die Zeitung an; `null`, wenn sie still sein soll.
+  int? get klopftUm => switch (_j['klopft']) { final num s when s >= 0 && s < 24 => s.toInt(), _ => null };
+  set klopftUm(int? stunde) {
+    _j['klopft'] = stunde;
+    _merke();
+  }
+
   void _merke() => _sichern?.call({
+    'klopft': ?klopftUm,
     'tage': _tage,
     'schnipsel': schnipsel,
     'entwurf': {for (final e in _entwurf.entries) e.key: [e.value.$1, e.value.$2, e.value.$3]},

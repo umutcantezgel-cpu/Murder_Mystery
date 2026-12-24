@@ -18,6 +18,8 @@ E-Mail: {{email}}
 
 Diese Daten liegen im Speicher der App, im Browser im lokalen Speicher der Seite. Die App überträgt sie nicht an uns. Du löschst sie, indem du die App deinstallierst oder die Websitedaten im Browser löschst. Hast du auf deinem Gerät die Sicherung von Google (Android) oder Apple (iCloud) eingeschaltet, sind sie Teil deiner eigenen Sicherung. Unter Android gilt das nur, wenn dein Gerät die Sicherung selbst verschlüsselt, zum Beispiel mit deiner Displaysperre. Wir haben auf diese Sicherungen keinen Zugriff.
 
+Schaltest du ein, dass die tägliche Zeitung im Spiel anklopft, erscheint einmal am Tag eine Meldung. Sie entsteht auf deinem Gerät, dafür wird nichts übertragen.
+
 ## Online-Abend
 Spielt ihr einen Abend jeder am eigenen Gerät oder ermittelt ihr gemeinsam in einem Kapitel, tauschen die Geräte ihre Nachrichten über einen Weiterleitungsdienst aus.
 

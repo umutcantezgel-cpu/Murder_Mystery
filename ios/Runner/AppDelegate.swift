@@ -3,6 +3,7 @@ import CoreMotion
 import Flutter
 import StoreKit
 import UIKit
+import UserNotifications
 
 @main
 @objc class AppDelegate: FlutterAppDelegate, FlutterImplicitEngineDelegate {
@@ -10,7 +11,20 @@ import UIKit
     _ application: UIApplication,
     didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?
   ) -> Bool {
+    UNUserNotificationCenter.current().delegate = self
     return super.application(application, didFinishLaunchingWithOptions: launchOptions)
+  }
+
+  /// Wer auf die Meldung der Zeitung tippt, landet in der Zeitung. War die App zu, übernimmt das SceneDelegate.swift.
+  override func userNotificationCenter(
+    _ center: UNUserNotificationCenter,
+    didReceive response: UNNotificationResponse,
+    withCompletionHandler completionHandler: @escaping () -> Void
+  ) {
+    if let adresse = response.adresse, UIApplication.shared.applicationState != .background {
+      UIApplication.shared.open(adresse)
+    }
+    completionHandler()
   }
 
   func didInitializeImplicitFlutterEngine(_ engineBridge: FlutterImplicitEngineBridge) {
@@ -44,6 +58,14 @@ import UIKit
             SKStoreReviewController.requestReview(in: szene)
           }
         }
+      case "zeitung":
+        // Die Schlagzeilen der nächsten Tage (lib/zeitung/bote.dart).
+        Zeitungsbote.bringe(call.arguments as? String ?? "")
+      case "zeitung_erlaubnis":
+        UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound]) { erlaubt, _ in
+          DispatchQueue.main.async { result(erlaubt) }
+        }
+        return
       case "lagerplatz":
         do {
           var ordner = try FileManager.default
@@ -64,6 +86,54 @@ import UIKit
     }
     FlutterEventChannel(name: "mordakte/neigung", binaryMessenger: engineBridge.applicationRegistrar.messenger())
       .setStreamHandler(Neigungssensor())
+  }
+}
+
+/// Klopft zur gewünschten Stunde mit der Schlagzeile an. Die Meldungen liegen für zwei Wochen beim System bereit; jede
+/// neue Lieferung ersetzt die alte. Ohne Erlaubnis zeigt iOS nichts an.
+private enum Zeitungsbote {
+  private struct Stapel: Decodable {
+    struct Ausgabe: Decodable {
+      let tag: String
+      let titel: String
+      let dazu: String
+      let zeit: Double?
+    }
+
+    let klopft: Bool
+    let kopf: String
+    let adresse: String
+    let ausgaben: [Ausgabe]
+  }
+
+  static func bringe(_ text: String) {
+    let zentrale = UNUserNotificationCenter.current()
+    // Die App plant keine anderen Meldungen.
+    zentrale.removeAllPendingNotificationRequests()
+    guard let stapel = try? JSONDecoder().decode(Stapel.self, from: Data(text.utf8)), stapel.klopft else { return }
+    for ausgabe in stapel.ausgaben {
+      guard let zeit = ausgabe.zeit.map({ Date(timeIntervalSince1970: $0 / 1000) }), zeit > Date() else { continue }
+      let meldung = UNMutableNotificationContent()
+      meldung.title = stapel.kopf
+      meldung.body = ausgabe.titel + "\n" + ausgabe.dazu
+      meldung.sound = .default
+      meldung.userInfo = ["adresse": stapel.adresse]
+      let wann = Calendar.current.dateComponents([.year, .month, .day, .hour, .minute], from: zeit)
+      zentrale.add(
+        UNNotificationRequest(
+          identifier: "zeitung." + ausgabe.tag,
+          content: meldung,
+          trigger: UNCalendarNotificationTrigger(dateMatching: wann, repeats: false)
+        )
+      )
+    }
+  }
+}
+
+extension UNNotificationResponse {
+  /// Wohin eine Meldung führt.
+  var adresse: URL? {
+    (notification.request.content.userInfo["adresse"] as? String).flatMap { URL(string: $0) }
   }
 }
 

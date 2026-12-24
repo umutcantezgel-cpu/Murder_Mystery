@@ -3569,5 +3569,14 @@
   "abzeichen_abonnent": "Subscriber",
   "abzeichen_abonnent_text": "Solve both puzzles in The Lantern on ten days.",
   "abzeichen_schnipsel": "Sharp Scissors",
-  "abzeichen_schnipsel_text": "Cut twenty five small ads out of The Lantern."
+  "abzeichen_schnipsel_text": "Cut twenty five small ads out of The Lantern.",
+  "zeitung_bote_kanal": "Morning paper",
+  "zeitung_bote_leer": "A fresh edition is waiting at the door.",
+  "zeitung_bote_dazu": "Crossword and picture puzzle are waiting.",
+  "zeitung_bote_titel": "Shall the paper knock?",
+  "zeitung_bote_text": "One notification a day with the headline, never more.",
+  "zeitung_bote_um": "{n}:00",
+  "zeitung_bote_nie": "Not at all",
+  "zeitung_bote_verboten": "Notifications are switched off for Mordakte. You can allow them in the settings of your device.",
+  "zeitung_bote_widget": "Put it on the home screen"
 }

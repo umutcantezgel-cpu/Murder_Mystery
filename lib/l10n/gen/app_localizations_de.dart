@@ -11996,4 +11996,35 @@ class LDe extends L {
   @override
   String get abzeichen_schnipsel_text =>
       'Schneide fünfundzwanzig Kleinanzeigen aus dem Laternenboten aus.';
+
+  @override
+  String get zeitung_bote_kanal => 'Zeitung am Morgen';
+
+  @override
+  String get zeitung_bote_leer => 'Eine frische Ausgabe liegt vor der Tür.';
+
+  @override
+  String get zeitung_bote_dazu => 'Kreuzworträtsel und Suchbild liegen bereit.';
+
+  @override
+  String get zeitung_bote_titel => 'Soll die Zeitung anklopfen?';
+
+  @override
+  String get zeitung_bote_text =>
+      'Einmal am Tag eine Meldung mit der Schlagzeile, sonst nie.';
+
+  @override
+  String zeitung_bote_um(int n) {
+    return '$n Uhr';
+  }
+
+  @override
+  String get zeitung_bote_nie => 'Gar nicht';
+
+  @override
+  String get zeitung_bote_verboten =>
+      'Meldungen sind für Mordakte abgeschaltet. In den Einstellungen des Geräts lassen sie sich erlauben.';
+
+  @override
+  String get zeitung_bote_widget => 'Auf den Startbildschirm legen';
 }

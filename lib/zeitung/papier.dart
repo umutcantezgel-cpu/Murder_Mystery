@@ -1,9 +1,11 @@
+import 'dart:async';
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 
 import '../ermittlung/bausteine.dart' show ZuKnopf;
+import '../stil/schonung.dart';
 import '../stil/stil.dart';
 
 /// Ein Strich mit gelbem Textmarker.
@@ -105,6 +107,62 @@ class Zeitungsrahmen extends StatelessWidget {
     );
   }
 }
+
+/// Malt sein Kind im Browser erst einige Bilder später. So steht die Seite sofort da, und das Aufwendige kommt eins nach dem
+/// anderen dazu, statt alles in einem Bild zu verlangen. Überall sonst ist es gleich da.
+class Nachgereicht extends StatefulWidget {
+  const Nachgereicht({super.key, required this.nach, required this.child});
+  final int nach;
+  final Widget child;
+
+  @override
+  State<Nachgereicht> createState() => _NachgereichtState();
+}
+
+class _NachgereichtState extends State<Nachgereicht> {
+  late bool _da = !Schonung.an;
+
+  @override
+  void initState() {
+    super.initState();
+    if (!_da) unawaited(_warte());
+  }
+
+  Future<void> _warte() async {
+    for (var i = 0; i < widget.nach && mounted; i++) {
+      WidgetsBinding.instance.scheduleFrame();
+      await WidgetsBinding.instance.endOfFrame;
+    }
+    if (mounted) setState(() => _da = true);
+  }
+
+  @override
+  Widget build(BuildContext context) => _da ? widget.child : const ColoredBox(color: Color(0x18000000), child: SizedBox.expand());
+}
+
+/// Das Druckraster: feine Punkte in versetzten Reihen. Eine Kachel wird wiederholt, statt Tausende Punkte zu malen.
+void maleRaster(Canvas canvas, Rect r, {required Color farbe, required double dicke}) {
+  const breite = 3.0, hoehe = 6.0, fein = 4.0;
+  final kachel = _kacheln.putIfAbsent((farbe, dicke), () {
+    final rekorder = ui.PictureRecorder();
+    final c = Canvas(rekorder)..scale(fein);
+    final p = Paint()..color = farbe;
+    c.drawCircle(const Offset(1.5, 1.5), dicke / 2, p);
+    for (final x in [0.0, breite]) {
+      c.drawCircle(Offset(x, 4.5), dicke / 2, p);
+    }
+    final bild = rekorder.endRecording();
+    final fertig = bild.toImageSync((breite * fein).round(), (hoehe * fein).round());
+    bild.dispose();
+    return fertig;
+  });
+  canvas.drawRect(
+    r,
+    Paint()..shader = ui.ImageShader(kachel, TileMode.repeated, TileMode.repeated, Matrix4.diagonal3Values(1 / fein, 1 / fein, 1).storage, filterQuality: FilterQuality.medium),
+  );
+}
+
+final _kacheln = <(Color, double), ui.Image>{};
 
 /// Das leere Zeitungsblatt mit Knick in der Mitte und etwas Druckerschwärze, die durchscheint.
 class Blattmaler extends CustomPainter {

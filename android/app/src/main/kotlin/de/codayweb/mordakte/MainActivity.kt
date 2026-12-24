@@ -1,9 +1,14 @@
 package de.codayweb.mordakte
 
+import android.Manifest
 import android.app.Activity
+import android.app.NotificationManager
+import android.appwidget.AppWidgetManager
 import android.content.ActivityNotFoundException
+import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.content.pm.ShortcutInfo
 import android.content.pm.ShortcutManager
 import android.database.Cursor
@@ -44,6 +49,9 @@ class MainActivity : FlutterActivity() {
     private var vorschlag: String? = null
     private var gespeichert: String? = null
 
+    // Die offene Frage, ob Meldungen erlaubt sind.
+    private var frage: MethodChannel.Result? = null
+
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, KANAL).setMethodCallHandler { call, result ->
@@ -67,6 +75,13 @@ class MainActivity : FlutterActivity() {
                     spruenge(call.arguments<List<Map<String, String>>>().orEmpty())
                     result.success(null)
                 }
+                // Die Schlagzeilen der nächsten Tage (`lib/zeitung/bote.dart`, `Zeitung.kt`).
+                "zeitung" -> {
+                    Zeitungsstapel.lege(this, call.arguments as String)
+                    result.success(null)
+                }
+                "zeitung_erlaubnis" -> meldungenErlauben(result)
+                "zeitung_anheften" -> result.success(widgetAnheften())
                 // Die Seite der App im Play Store (`lib/geraet/bewertung.dart`); ohne Play Store geschieht nichts.
                 "store" -> {
                     try {
@@ -80,6 +95,29 @@ class MainActivity : FlutterActivity() {
             }
         }
         EventChannel(flutterEngine.dartExecutor.binaryMessenger, KANAL_NEIGUNG).setStreamHandler(Neigungssensor())
+    }
+
+    // Ab Android 13 fragt das System, davor sind Meldungen erlaubt, solange sie niemand abgeschaltet hat.
+    private fun meldungenErlauben(result: MethodChannel.Result) {
+        val erlaubt = getSystemService(NotificationManager::class.java)?.areNotificationsEnabled() ?: false
+        if (erlaubt || Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return result.success(erlaubt)
+        frage?.success(false)
+        frage = result
+        requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), ANFRAGE_MELDUNGEN)
+    }
+
+    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<String>, grantResults: IntArray) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        if (requestCode != ANFRAGE_MELDUNGEN) return
+        frage?.success(grantResults.firstOrNull() == PackageManager.PERMISSION_GRANTED)
+        frage = null
+    }
+
+    // Der Startbildschirm fragt selbst nach, wohin das Widget soll. Nicht jeder kann das.
+    private fun widgetAnheften(): Boolean {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return false
+        val verwalter = getSystemService(AppWidgetManager::class.java) ?: return false
+        return verwalter.isRequestPinAppWidgetSupported && verwalter.requestPinAppWidget(ComponentName(this, Zeitungswidget::class.java), null, null)
     }
 
     // Jeder Eintrag öffnet seine Adresse in dieser Activity; Flutter reicht sie als Route weiter.
@@ -269,5 +307,6 @@ class MainActivity : FlutterActivity() {
 
         // Eigene Nummer für den Speichern-Dialog, neben denen der Plugins.
         const val ANFRAGE = 0x4d44
+        const val ANFRAGE_MELDUNGEN = 0x4d45
     }
 }

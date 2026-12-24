@@ -11949,4 +11949,35 @@ class LEn extends L {
   @override
   String get abzeichen_schnipsel_text =>
       'Cut twenty five small ads out of The Lantern.';
+
+  @override
+  String get zeitung_bote_kanal => 'Morning paper';
+
+  @override
+  String get zeitung_bote_leer => 'A fresh edition is waiting at the door.';
+
+  @override
+  String get zeitung_bote_dazu => 'Crossword and picture puzzle are waiting.';
+
+  @override
+  String get zeitung_bote_titel => 'Shall the paper knock?';
+
+  @override
+  String get zeitung_bote_text =>
+      'One notification a day with the headline, never more.';
+
+  @override
+  String zeitung_bote_um(int n) {
+    return '$n:00';
+  }
+
+  @override
+  String get zeitung_bote_nie => 'Not at all';
+
+  @override
+  String get zeitung_bote_verboten =>
+      'Notifications are switched off for Mordakte. You can allow them in the settings of your device.';
+
+  @override
+  String get zeitung_bote_widget => 'Put it on the home screen';
 }

@@ -11,6 +11,7 @@ import 'package:mordakte/l10n/gen/app_localizations.dart';
 import 'package:mordakte/l10n/sprache.dart';
 import 'package:mordakte/meta/meta_store.dart';
 import 'package:mordakte/puppenhaus/tage.dart';
+import 'package:mordakte/stil/schonung.dart';
 import 'package:mordakte/stil/thema.dart';
 import 'package:mordakte/tagesfall/tagesfall.dart';
 import 'package:mordakte/zeitung/faelschung.dart';
@@ -28,6 +29,7 @@ final _rahmen = GlobalKey();
 
 void main() {
   setUpAll(() async {
+    Schonung.an = _umgebung['BROWSER'] == '1'; // Zeichnet so sparsam wie im Browser.
     await echteSchriften();
     await echteSymbole();
   });

@@ -15,7 +15,7 @@ class _Titelseite extends StatelessWidget {
   Widget build(BuildContext context) {
     final breit = MRahmen.doppelseite(context), rand = MediaQuery.paddingOf(context);
     final l = L.of(context), a = ausgabe, t = Nachtkalender.schreibe(a.tag);
-    final aufmacher = _Meldung(artikel: a.aufmacher, breit: breit, gross: true), zweite = _Meldung(artikel: a.zweite, breit: breit);
+    final aufmacher = AlsBild(rand: 4, child: _Meldung(artikel: a.aufmacher, breit: breit, gross: true)), zweite = AlsBild(rand: 4, child: _Meldung(artikel: a.zweite, breit: breit));
     final raetsel = _Raetselecke(ausgabe: a, stand: stand, breit: breit, onKreuzwort: onKreuzwort, onBild: onBild);
     final kurz = _Kasten(
       titel: l.zeitung_kurz,
@@ -50,10 +50,10 @@ class _Titelseite extends StatelessWidget {
         ],
       ),
     );
-    final wetter = _Wetter(text: a.wetter, monat: a.tag.month, breit: breit);
+    final wetter = AlsBild(rand: 4, child: _Wetter(text: a.wetter, monat: a.tag.month, breit: breit));
     final gutscheine = _Gutscheine(breit: breit);
     final aufloesung = gestern == null ? null : _Aufloesung(wort: gestern!, breit: breit);
-    final kopf = _Kopf(ausgabe: a, breit: breit, heute: t == Nachtkalender.schreibe(Nachtkalender.heute));
+    final kopf = AlsBild(rand: 6, child: _Kopf(ausgabe: a, breit: breit, heute: t == Nachtkalender.schreibe(Nachtkalender.heute)));
     final anzeigen = _Anzeigen(ausgabe: a, stand: stand, breit: breit, onMappe: onMappe);
 
     const luecke = SizedBox(height: 22);
@@ -126,14 +126,20 @@ class _Titelseite extends StatelessWidget {
                   constraints: const BoxConstraints(maxWidth: 1320),
                   child: Column(
                     children: [
-                      RepaintBoundary(
-                        child: CustomPaint(
-                          painter: const _Blattrand(),
-                          child: Padding(padding: breit ? const EdgeInsets.fromLTRB(44, 30, 44, 44) : const EdgeInsets.fromLTRB(16, 18, 16, 28), child: inhalt),
-                        ),
+                      Stack(
+                        clipBehavior: Clip.none,
+                        children: [
+                          // Schatten und Papier sind weich, da genügt im Browser ein halb so feines Bild.
+                          const Positioned.fill(child: AlsBild(rand: 34, feinheit: 0.5, child: CustomPaint(painter: _Blatt()))),
+                          CustomPaint(
+                            painter: const _Zacken(),
+                            child: Padding(padding: breit ? const EdgeInsets.fromLTRB(44, 30, 44, 44) : const EdgeInsets.fromLTRB(16, 18, 16, 28), child: inhalt),
+                          ),
+                        ],
                       ),
                       const SizedBox(height: 26),
                       _Stapel(tag: a.tag, aelteste: aelteste, stand: stand, breit: breit, onTag: onTag),
+                      if (Zeitungsbote.gibtEs) _Klopfen(stand: stand),
                     ],
                   ),
                 ),
@@ -152,36 +158,51 @@ TextStyle _lesetext(bool breit) => MDruckSchrift.text.copyWith(fontSize: breit ?
 /// Schlagzeilen: enger gesetzt als alles andere im Spiel.
 TextStyle _schlagzeile(double groesse) => MDruckSchrift.text.copyWith(fontSize: groesse, height: 1.12, fontWeight: FontWeight.w700, letterSpacing: -0.2);
 
-/// Das Blatt mit weichem Schatten und einem leicht gezackten Rand oben und unten, wie frisch aus der Druckerei.
-class _Blattrand extends CustomPainter {
-  const _Blattrand();
+/// Das Blatt mit weichem Schatten.
+class _Blatt extends CustomPainter {
+  const _Blatt();
 
   @override
   void paint(Canvas canvas, Size size) {
-    final p = Path()..moveTo(0, 0);
-    const zahn = 6.0;
-    for (var x = 0.0; x < size.width; x += zahn) {
-      p
-        ..lineTo(math.min(x + zahn / 2, size.width), 2.4)
-        ..lineTo(math.min(x + zahn, size.width), 0);
-    }
-    p.lineTo(size.width, size.height);
-    for (var x = size.width; x > 0; x -= zahn) {
-      p
-        ..lineTo(math.max(x - zahn / 2, 0), size.height - 2.4)
-        ..lineTo(math.max(x - zahn, 0), size.height);
-    }
-    p.close();
+    final r = Rect.fromLTRB(0, _Zacken.tief, size.width, size.height - _Zacken.tief);
     canvas
-      ..drawPath(p.shift(const Offset(3, 6)), Paint()..color = const Color(0x90000000)..maskFilter = const MaskFilter.blur(BlurStyle.normal, 9))
+      ..drawRect(r.shift(const Offset(3, 6)), Paint()..color = const Color(0x90000000)..maskFilter = const MaskFilter.blur(BlurStyle.normal, 9))
       ..save()
-      ..clipPath(p);
+      ..clipRect(r);
     const Blattmaler(knick: false).paint(canvas, size);
     canvas.restore();
   }
 
   @override
-  bool shouldRepaint(_Blattrand alt) => false;
+  bool shouldRepaint(_Blatt alt) => false;
+}
+
+/// Der gezackte Rand oben und unten, wie frisch aus der Druckerei.
+class _Zacken extends CustomPainter {
+  const _Zacken();
+  static const tief = 2.4;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final p = Path();
+    void kante(double y, double spitze) {
+      p.moveTo(0, y);
+      for (var x = 0.0; x < size.width; x += 6) {
+        p
+          ..lineTo(math.min(x + 3, size.width), spitze)
+          ..lineTo(math.min(x + 6, size.width), y);
+      }
+      p.close();
+    }
+
+    kante(tief + 0.5, 0);
+    kante(size.height - tief - 0.5, size.height);
+    // Der Ton des Papiers am Rand (`Blattmaler`).
+    canvas.drawPath(p, Paint()..color = Color.alphaBlend(const Color(0x225A3A10), zeitungspapier));
+  }
+
+  @override
+  bool shouldRepaint(_Zacken alt) => false;
 }
 
 /// Die feinen Linien zwischen den Spalten, so lang wie die längste.
@@ -319,11 +340,9 @@ class _Zeitungsfoto extends StatelessWidget {
   @override
   Widget build(BuildContext context) => AspectRatio(
     aspectRatio: verhaeltnis,
-    child: AlsBild(
-      child: DecoratedBox(
-        decoration: BoxDecoration(border: Border.all(color: MDruck.tinte, width: 1.4)),
-        child: Padding(padding: const EdgeInsets.all(3), child: ClipRect(child: CustomPaint(size: Size.infinite, painter: Fotomaler(ding, samen)))),
-      ),
+    child: DecoratedBox(
+      decoration: BoxDecoration(border: Border.all(color: MDruck.tinte, width: 1.4)),
+      child: Padding(padding: const EdgeInsets.all(3), child: ClipRect(child: CustomPaint(size: Size.infinite, painter: Fotomaler(ding, samen)))),
     ),
   );
 }
@@ -358,8 +377,7 @@ class Fotomaler extends CustomPainter {
     canvas
       ..restore()
       ..restore();
-    final punkte = <Offset>[for (var y = 1.5; y < size.height; y += 3) for (var x = (y ~/ 3).isEven ? 1.5 : 3.0; x < size.width; x += 3) Offset(x, y)];
-    canvas.drawPoints(ui.PointMode.points, punkte, Paint()..color = const Color(0x3A1A1208)..strokeWidth = 1.5..strokeCap = StrokeCap.round);
+    maleRaster(canvas, r, farbe: const Color(0x3A1A1208), dicke: 1.5);
   }
 
   @override
@@ -455,10 +473,13 @@ class _Initiale extends StatelessWidget {
 
 /// Ein Teil der Seite mit Überschrift, auf Wunsch im Rahmen.
 class _Kasten extends StatelessWidget {
-  const _Kasten({required this.titel, required this.child, required this.breit, this.gerahmt = false});
+  const _Kasten({required this.titel, required this.child, required this.breit, this.gerahmt = false, this.ruht = true});
   final String titel;
   final Widget child;
   final bool breit, gerahmt;
+
+  /// Nichts darin lässt sich antippen: Im Browser wird daraus ein Bild.
+  final bool ruht;
 
   @override
   Widget build(BuildContext context) {
@@ -471,10 +492,12 @@ class _Kasten extends StatelessWidget {
         child,
       ],
     );
-    if (!gerahmt) return inhalt;
-    return DecoratedBox(
-      decoration: BoxDecoration(color: const Color(0x0F000000), border: Border.all(color: MDruck.tinte, width: 1.6)),
-      child: Padding(padding: const EdgeInsets.all(3), child: DecoratedBox(decoration: BoxDecoration(border: Border.all(color: MDruck.tinte, width: 0.7)), child: Padding(padding: const EdgeInsets.fromLTRB(13, 10, 13, 13), child: inhalt))),
+    if (!gerahmt) return ruht ? AlsBild(rand: 4, child: inhalt) : inhalt;
+    return AlsBild(
+      child: DecoratedBox(
+        decoration: BoxDecoration(color: const Color(0x0F000000), border: Border.all(color: MDruck.tinte, width: 1.6)),
+        child: Padding(padding: const EdgeInsets.all(3), child: DecoratedBox(decoration: BoxDecoration(border: Border.all(color: MDruck.tinte, width: 0.7)), child: Padding(padding: const EdgeInsets.fromLTRB(13, 10, 13, 13), child: inhalt))),
+      ),
     );
   }
 }
@@ -531,7 +554,7 @@ class _Raetselecke extends StatelessWidget {
             Stack(
               alignment: Alignment.center,
               children: [
-                AlsBild(child: vorschau),
+                vorschau,
                 if (guete > 0)
                   Transform.rotate(
                     angle: -0.1,
@@ -549,7 +572,7 @@ class _Raetselecke extends StatelessWidget {
     final gitter = feld(
       l.zeitung_kw_titel,
       kw > 0 ? l.kab_zeit(uhrzeit(stand.sekundenKreuzwort(t))) : (angefangen ? l.zeitung_kw_weiter : l.zeitung_kw_text(k.eintraege.length)),
-      AspectRatio(aspectRatio: breit ? 1.35 : 1.7, child: CustomPaint(painter: _Gittervorschau(k, entwurf, geloest: kw > 0))),
+      AspectRatio(aspectRatio: breit ? 1.35 : 1.7, child: AlsBild(child: CustomPaint(painter: _Gittervorschau(k, entwurf, geloest: kw > 0)))),
       kw,
       onKreuzwort,
       'zeitung-kreuzwort',
@@ -567,7 +590,7 @@ class _Raetselecke extends StatelessWidget {
                 child: DecoratedBox(
                   position: DecorationPosition.foreground,
                   decoration: BoxDecoration(border: Border.all(color: MDruck.tinte, width: 1.4)),
-                  child: CustomPaint(painter: BildMaler(ausgabe.bild, echt: echt)),
+                  child: Nachgereicht(nach: echt ? 3 : 5, child: AlsBild(child: CustomPaint(size: Size.infinite, painter: BildMaler(ausgabe.bild, echt: echt)))),
                 ),
               ),
             ),
@@ -636,6 +659,7 @@ class _Gutscheine extends StatelessWidget {
     return _Kasten(
       titel: l.zeitung_scheine,
       breit: breit,
+      ruht: false,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -649,26 +673,28 @@ class _Gutscheine extends StatelessWidget {
                 child: MTipp(
                   key: ValueKey('schein-$ziel'),
                   onTap: () => context.go(ziel),
-                  child: CustomPaint(
-                    painter: _Schnittlinie(),
-                    child: Padding(
-                      padding: const EdgeInsets.fromLTRB(14, 11, 12, 11),
-                      child: Row(
-                        children: [
-                          Icon(icon, size: 30, color: MDruck.tinte),
-                          const SizedBox(width: 13),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(titel, style: _schlagzeile(breit ? 20 : 18.5)),
-                                Text(da ? l.zeitung_schein_da : text, style: MDruckSchrift.leise.copyWith(fontSize: breit ? 16.5 : 15.5, height: 1.25, color: MDruck.tinteLeiseKlar)),
-                              ],
+                  child: AlsBild(
+                    child: CustomPaint(
+                      painter: const _Schnittlinie(),
+                      child: Padding(
+                        padding: const EdgeInsets.fromLTRB(14, 11, 12, 11),
+                        child: Row(
+                          children: [
+                            Icon(icon, size: 30, color: MDruck.tinte),
+                            const SizedBox(width: 13),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(titel, style: _schlagzeile(breit ? 20 : 18.5)),
+                                  Text(da ? l.zeitung_schein_da : text, style: MDruckSchrift.leise.copyWith(fontSize: breit ? 16.5 : 15.5, height: 1.25, color: MDruck.tinteLeiseKlar)),
+                                ],
+                              ),
                             ),
-                          ),
-                          const SizedBox(width: 8),
-                          Icon(da ? Icons.check_circle_rounded : Icons.arrow_forward_rounded, size: 27, color: da ? const Color(0xFF2F6B3C) : MDruck.tinte),
-                        ],
+                            const SizedBox(width: 8),
+                            Icon(da ? Icons.check_circle_rounded : Icons.arrow_forward_rounded, size: 27, color: da ? const Color(0xFF2F6B3C) : MDruck.tinte),
+                          ],
+                        ),
                       ),
                     ),
                   ),
@@ -840,7 +866,7 @@ class _SchnipselplatzState extends State<_Schnipselplatz> with SingleTickerProvi
                 final t = Curves.easeInCubic.transform(_c.value);
                 return Transform.translate(offset: Offset(26 * t, 210 * t), child: Transform.rotate(angle: widget.schief + t * 0.7, child: Transform.scale(scale: 1 - t * 0.75, child: kind)));
               },
-              child: CustomPaint(painter: _Schnipselpapier(widget.weg), child: text),
+              child: AlsBild(child: CustomPaint(painter: _Schnipselpapier(widget.weg), child: text)),
             ),
           ],
         ),
@@ -965,6 +991,73 @@ class _Stapel extends StatelessWidget {
           ],
         ),
       ],
+    );
+  }
+}
+
+/// Auf Handy und Tablet: ob und wann die Zeitung mit ihrer Schlagzeile anklopft, dazu das Widget für Android.
+class _Klopfen extends StatefulWidget {
+  const _Klopfen({required this.stand});
+  final Zeitungsstand stand;
+
+  @override
+  State<_Klopfen> createState() => _KlopfenState();
+}
+
+class _KlopfenState extends State<_Klopfen> {
+  static const _stunden = [8, 12, 19];
+  bool _verboten = false;
+
+  Future<void> _waehle(int? stunde) async {
+    final erlaubt = stunde == null || await Zeitungsbote.erlaubnis();
+    if (!mounted) return;
+    setState(() => _verboten = !erlaubt);
+    if (!erlaubt) return;
+    Klang.instanz.spiele('tippen');
+    widget.stand.klopftUm = stunde;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = L.of(context), s = MSchrift.von(context), f = MFarben.von(context), um = widget.stand.klopftUm;
+    return Padding(
+      padding: const EdgeInsets.only(top: 34),
+      child: Column(
+        children: [
+          Text(l.zeitung_bote_titel, textAlign: TextAlign.center, style: s.ueberschrift.copyWith(fontSize: 21)),
+          const SizedBox(height: 4),
+          Text(l.zeitung_bote_text, textAlign: TextAlign.center, style: s.text.copyWith(fontSize: 16, height: 1.3)),
+          const SizedBox(height: 12),
+          Wrap(
+            alignment: WrapAlignment.center,
+            spacing: 9,
+            runSpacing: 9,
+            children: [
+              for (final h in [null, ..._stunden])
+                Semantics(
+                  button: true,
+                  selected: um == h,
+                  child: MTipp(
+                    key: ValueKey('klopfen-${h ?? 'nie'}'),
+                    onTap: um == h ? null : () => unawaited(_waehle(h)),
+                    child: Container(
+                      constraints: const BoxConstraints(minHeight: MMass.tippflaeche, minWidth: 76),
+                      padding: const EdgeInsets.symmetric(horizontal: 14),
+                      decoration: BoxDecoration(color: um == h ? f.akzent : const Color(0x22FFFFFF), borderRadius: BorderRadius.circular(3)),
+                      child: Center(widthFactor: 1, child: Text(h == null ? l.zeitung_bote_nie : l.zeitung_bote_um(h), style: s.text.copyWith(fontSize: 17, fontWeight: FontWeight.w600, height: 1.2, color: um == h ? f.akzentAuf : f.papier))),
+                    ),
+                  ),
+                ),
+            ],
+          ),
+          if (_verboten) Padding(padding: const EdgeInsets.only(top: 12), child: Text(l.zeitung_bote_verboten, textAlign: TextAlign.center, style: s.text.copyWith(fontSize: 16, height: 1.3, color: f.akzentHell))),
+          if (Zeitungsbote.hatWidget)
+            Padding(
+              padding: const EdgeInsets.only(top: 16),
+              child: MKnopf(key: const ValueKey('zeitung-anheften'), text: l.zeitung_bote_widget, icon: Icons.widgets_rounded, art: MKnopfArt.zweit, onPressed: () => unawaited(Zeitungsbote.anheften())),
+            ),
+        ],
+      ),
     );
   }
 }

@@ -88,22 +88,32 @@ class Ausgabe {
     return [for (var i = 0; i < l.length; i++) l[(tag + i * 17) % l.length]];
   }
 
-  static Ausgabe vom(DateTime tag, Blattvorrat v, {Set<String> geloest = const {}}) {
-    final z = _zahl(tag), sonntag = tag.weekday == DateTime.sunday, montag = tag.weekday == DateTime.monday;
-    List<_Json> passend(String teil) => [
-      for (final e in v._teil(teil))
-        if ((e['monate'] as List?)?.contains(tag.month) ?? true) if ((e['woche'] as List?)?.contains(tag.weekday) ?? true) e,
-    ];
+  /// Aufmacher und zweite Meldung, ohne gleich die Rätsel zu bauen.
+  static (Artikel, Artikel) titelseite(DateTime tag, Blattvorrat v) {
+    final z = _zahl(tag);
     Artikel artikel(_Json e) => (titel: v._paar(e)[0], text: v._paar(e)[1], ding: e['ding'] as String?);
 
     // Festtage haben ihren eigenen Aufmacher. Sonst kommen Meldungen, die nur jetzt passen, auf die Titelseite, sooft es geht.
-    final alle = passend('aufmacher'), jetzt = [for (final e in alle) if (e['monate'] != null) e], immer = [for (final e in alle) if (e['monate'] == null) e];
+    final alle = v._teil('aufmacher'), immer = [for (final e in alle) if (e['monate'] == null) e];
+    final jetzt = [for (final e in alle) if ((e['monate'] as List?)?.contains(tag.month) ?? false) e];
     final fest = v._teil('festtag').where((e) => switch (e['tag']) { [final int t, final int m] => t == tag.day && m == tag.month, _ => false }).firstOrNull;
     final erst = switch (fest) {
       final e? => e,
       _ when jetzt.isNotEmpty && z % 4 == 1 => _reihum(jetzt, z ~/ 4, 1, 11).first,
       _ => _reihum(immer, z, 2, 13).first,
     };
+    return (artikel(erst), artikel(_reihum(immer, z, 2, 13).last));
+  }
+
+  static int nummerVon(DateTime tag) => _zahl(tag) + 1;
+
+  static Ausgabe vom(DateTime tag, Blattvorrat v, {Set<String> geloest = const {}}) {
+    final z = _zahl(tag), sonntag = tag.weekday == DateTime.sunday, montag = tag.weekday == DateTime.monday;
+    List<_Json> passend(String teil) => [
+      for (final e in v._teil(teil))
+        if ((e['monate'] as List?)?.contains(tag.month) ?? true) if ((e['woche'] as List?)?.contains(tag.weekday) ?? true) e,
+    ];
+    final (aufmacher, zweite) = titelseite(tag, v);
 
     final berichte = [
       for (final e in v._teil('detektei'))
@@ -128,8 +138,8 @@ class Ausgabe {
     return Ausgabe._(
       tag,
       z + 1,
-      artikel(erst),
-      artikel(_reihum(immer, z, 2, 13).last),
+      aufmacher,
+      zweite,
       [for (final e in _reihum(passend('kurz'), z, 4, 23)) v._text(e)],
       _reihum([for (final (i, e) in v._teil('anzeige').indexed) if ((e['monate'] as List?)?.contains(tag.month) ?? true) v.anzeigen[i]], z, 5, 29),
       v._text(_reihum(passend('wetter'), z, 1, 31).first),

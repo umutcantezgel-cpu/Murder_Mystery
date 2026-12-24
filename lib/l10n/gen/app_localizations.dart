@@ -19462,6 +19462,60 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Schneide fünfundzwanzig Kleinanzeigen aus dem Laternenboten aus.'**
   String get abzeichen_schnipsel_text;
+
+  /// No description provided for @zeitung_bote_kanal.
+  ///
+  /// In de, this message translates to:
+  /// **'Zeitung am Morgen'**
+  String get zeitung_bote_kanal;
+
+  /// No description provided for @zeitung_bote_leer.
+  ///
+  /// In de, this message translates to:
+  /// **'Eine frische Ausgabe liegt vor der Tür.'**
+  String get zeitung_bote_leer;
+
+  /// No description provided for @zeitung_bote_dazu.
+  ///
+  /// In de, this message translates to:
+  /// **'Kreuzworträtsel und Suchbild liegen bereit.'**
+  String get zeitung_bote_dazu;
+
+  /// No description provided for @zeitung_bote_titel.
+  ///
+  /// In de, this message translates to:
+  /// **'Soll die Zeitung anklopfen?'**
+  String get zeitung_bote_titel;
+
+  /// No description provided for @zeitung_bote_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Einmal am Tag eine Meldung mit der Schlagzeile, sonst nie.'**
+  String get zeitung_bote_text;
+
+  /// No description provided for @zeitung_bote_um.
+  ///
+  /// In de, this message translates to:
+  /// **'{n} Uhr'**
+  String zeitung_bote_um(int n);
+
+  /// No description provided for @zeitung_bote_nie.
+  ///
+  /// In de, this message translates to:
+  /// **'Gar nicht'**
+  String get zeitung_bote_nie;
+
+  /// No description provided for @zeitung_bote_verboten.
+  ///
+  /// In de, this message translates to:
+  /// **'Meldungen sind für Mordakte abgeschaltet. In den Einstellungen des Geräts lassen sie sich erlauben.'**
+  String get zeitung_bote_verboten;
+
+  /// No description provided for @zeitung_bote_widget.
+  ///
+  /// In de, this message translates to:
+  /// **'Auf den Startbildschirm legen'**
+  String get zeitung_bote_widget;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

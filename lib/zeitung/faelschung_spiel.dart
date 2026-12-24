@@ -1,5 +1,4 @@
 import 'dart:math' as math;
-import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -220,9 +219,8 @@ class BildMaler extends CustomPainter {
     }
     canvas.restore();
     // Druckpunkte, so fein, dass man sie erst aus der Nähe sieht.
-    final punkte = <Offset>[for (var y = 1.5; y < size.height; y += 3) for (var x = (y ~/ 3).isEven ? 1.5 : 3.0; x < size.width; x += 3) Offset(x, y)];
+    maleRaster(canvas, Offset.zero & size, farbe: const Color(0x12201408), dicke: 1.3);
     canvas
-      ..drawPoints(ui.PointMode.points, punkte, Paint()..color = const Color(0x12201408)..strokeWidth = 1.3..strokeCap = StrokeCap.round)
       ..drawRect(Offset.zero & size, Paint()..color = const Color(0x14F0E2B8))
       ..drawRect((Offset.zero & size).deflate(2.5), Paint()..style = PaintingStyle.stroke..strokeWidth = 5..color = const Color(0xFFFBF6EA))
       ..drawRect((Offset.zero & size).deflate(0.6), Paint()..style = PaintingStyle.stroke..strokeWidth = 1.2..color = MDruck.tinte);

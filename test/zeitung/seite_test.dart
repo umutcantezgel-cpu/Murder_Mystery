@@ -5,6 +5,7 @@ import 'package:mordakte/l10n/lookup.dart';
 import 'package:mordakte/l10n/sprache.dart';
 import 'package:mordakte/meta/meta_store.dart';
 import 'package:mordakte/puppenhaus/tage.dart';
+import 'package:mordakte/stil/schonung.dart';
 import 'package:mordakte/stil/stil.dart';
 import 'package:mordakte/zeitung/faelschung_spiel.dart';
 import 'package:mordakte/zeitung/kreuzwort_spiel.dart';
@@ -136,6 +137,25 @@ void main() {
     await tippe(t, 'ausgabe-1');
     expect(find.text('Mittwoch, 23. Dezember'), findsOneWidget);
     expect(knopf('ausgabe-6'), findsOneWidget);
+    await t.pumpWidget(const SizedBox());
+    await t.pump(const Duration(seconds: 2));
+  });
+
+  testWidgets('Nach einem Rätsel liegt die Titelseite noch so da, wie man sie verlassen hat, auch im Browser', (t) async {
+    Schonung.an = true;
+    addTearDown(() => Schonung.an = false);
+    await oeffne(t, const Size(390, 844));
+    await t.ensureVisible(knopf('zeitung-bild'));
+    await warte(t, 4);
+    final vorher = t.getTopLeft(knopf('zeitung-bild'));
+    expect(vorher.dy, lessThan(800));
+    await t.tap(knopf('zeitung-bild'));
+    await warte(t);
+    expect(find.byType(FaelschungSpiel), findsOneWidget);
+    expect(knopf('zeitung-bild'), findsNothing, reason: 'Dahinter liegt sie unsichtbar');
+    await t.tap(knopf('zeitung-zurueck'));
+    await warte(t);
+    expect(t.getTopLeft(knopf('zeitung-bild')), vorher);
     await t.pumpWidget(const SizedBox());
     await t.pump(const Duration(seconds: 2));
   });

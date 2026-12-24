@@ -39,4 +39,7 @@ sich der Code, ändern sich diese Antworten mit.
 ## Berechtigungen
 - Android: Internet (Online-Abend, Spielstand übertragen, Stimmen zum Nachladen) und Vibration (Rückmeldung beim Tippen). Keine Kamera, kein
   Mikrofon, kein Standort, keine Kontakte.
-- iOS: nur beim Sichern einer geteilten Karte in „Fotos“ fragt iOS nach (`NSPhotoLibraryAddUsageDescription`, nur Hinzufügen, kein Lesen der Mediathek); sonst keine Berechtigungsabfragen.
+- Android, nur für die tägliche Zeitung: Meldungen zeigen (`POST_NOTIFICATIONS`; gefragt wird erst, wenn jemand auf der
+  Zeitungsseite eine Uhrzeit antippt) und nach einem Neustart des Geräts den Wecker wieder stellen (`RECEIVE_BOOT_COMPLETED`). Die
+  Meldungen entstehen auf dem Gerät. Es gibt keinen Dienst dahinter, darum ändern sich die Datenangaben nicht.
+- iOS: nur beim Sichern einer geteilten Karte in „Fotos“ fragt iOS nach (`NSPhotoLibraryAddUsageDescription`, nur Hinzufügen, kein Lesen der Mediathek); dazu die Frage nach Mitteilungen, wenn jemand die Zeitung anklopfen lässt; sonst keine Berechtigungsabfragen.

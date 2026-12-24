@@ -9798,5 +9798,15 @@
   "abzeichen_abonnent": "Stammabo",
   "abzeichen_abonnent_text": "Löse an zehn Tagen beide Rätsel im Laternenboten.",
   "abzeichen_schnipsel": "Spitze Schere",
-  "abzeichen_schnipsel_text": "Schneide fünfundzwanzig Kleinanzeigen aus dem Laternenboten aus."
+  "abzeichen_schnipsel_text": "Schneide fünfundzwanzig Kleinanzeigen aus dem Laternenboten aus.",
+  "zeitung_bote_kanal": "Zeitung am Morgen",
+  "zeitung_bote_leer": "Eine frische Ausgabe liegt vor der Tür.",
+  "zeitung_bote_dazu": "Kreuzworträtsel und Suchbild liegen bereit.",
+  "zeitung_bote_titel": "Soll die Zeitung anklopfen?",
+  "zeitung_bote_text": "Einmal am Tag eine Meldung mit der Schlagzeile, sonst nie.",
+  "zeitung_bote_um": "{n} Uhr",
+  "@zeitung_bote_um": {"placeholders": {"n": {"type": "int"}}},
+  "zeitung_bote_nie": "Gar nicht",
+  "zeitung_bote_verboten": "Meldungen sind für Mordakte abgeschaltet. In den Einstellungen des Geräts lassen sie sich erlauben.",
+  "zeitung_bote_widget": "Auf den Startbildschirm legen"
 }
