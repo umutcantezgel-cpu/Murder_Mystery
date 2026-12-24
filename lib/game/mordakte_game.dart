@@ -3317,7 +3317,7 @@ class MordakteGame extends Game with KeyboardEvents {
     if (a.gelungen) {
       final prop = a.person ? null : scene.propAt[Pt(a.ort.dx.floor(), a.ort.dy.floor())]?.prop;
       final o = Iso.toScreen(a.ort.dx, a.ort.dy, prop == null ? 0.3 : PropPainter.topZ(prop));
-      WahlZeichen.fund(c, a.person ? o.translate(0, -50) : o, _ausgangT, person: a.person, ruhig: _ruhigeZeichen);
+      WahlZeichen.fund(c, a.person ? o.translate(0, -50) : o, _ausgangT, person: a.person, fotos: a.fotos, nach: (Offset(size.x - (size.x > 1100 ? 290 : 90), 44) - Offset(size.x / 2, size.y * _camY)) / _zoom + _cam, massstab: _ansteckerMass * 0.9, ruhig: _ruhigeZeichen);
     } else {
       WahlZeichen.spuk(c, Iso.toScreen(a.ort.dx, a.ort.dy, 0.5), _ausgangT, ruhig: _ruhigeZeichen);
     }
@@ -4271,7 +4271,8 @@ class MordakteGame extends Game with KeyboardEvents {
         continue;
       }
       if (!cull.contains(o)) continue;
-      if (k.art != 'stelle') items.add((tiefe: k.x + k.y, rang: 2, feld: Kleintiere.feld(o, k), malen: () => Kleintiere.male(c, o, k, _ruhigeZeichen ? 0 : _time)));
+      final tiefe = switch (k.stuetze) { null => k.x + k.y, (final x, final y) => math.max(k.x + k.y, x + y + 1.02) };
+      if (k.art != 'stelle') items.add((tiefe: tiefe, rang: 2, feld: Kleintiere.feld(o, k), malen: () => Kleintiere.male(c, o, k, _ruhigeZeichen ? 0 : _time)));
       if (k.funkelt && !(_strasse?.nurBild ?? false)) {
         final p = Iso.toScreen(k.x, k.y, k.z + 0.5);
         items.add((tiefe: k.x + k.y + 0.02, rang: 1, feld: zeichen(p), malen: () => _markers!.hotspot(c, p, 'fresh', 'lab', _time, k.id.hashCode % 13)));

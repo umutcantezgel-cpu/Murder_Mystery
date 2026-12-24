@@ -24,18 +24,29 @@ class Fundfoto extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (bild.startsWith('moebel:')) return CustomPaint(painter: _MoebelMaler(bild.substring(7)));
-    final dinge = [
-      for (final w in bild.split(' '))
-        switch (w.split('#')) {
-          [final was, final farbe] => (was, farbeAus(farbe)),
-          _ => (w, null),
-        },
-    ];
-    return switch (dinge) {
+    return switch (_dinge(bild)) {
       [(final was, final farbe)] => FundBild(was, samen, farbe: farbe),
-      _ => CustomPaint(painter: _Stillleben(dinge, bild, samen)),
+      final dinge => CustomPaint(painter: _Stillleben(dinge, bild, samen)),
     };
   }
+
+  /// Dasselbe Foto, klein in der Spielwelt.
+  static void male(Canvas c, Rect feld, String bild, int samen) {
+    c
+      ..save()
+      ..clipRect(feld)
+      ..translate(feld.left, feld.top);
+    (bild.startsWith('moebel:') ? _MoebelMaler(bild.substring(7)) : _Stillleben(_dinge(bild), bild, samen)).paint(c, feld.size);
+    c.restore();
+  }
+
+  static List<(String, Color?)> _dinge(String bild) => [
+        for (final w in bild.split(' '))
+          switch (w.split('#')) {
+            [final was, final farbe] => (was, farbeAus(farbe)),
+            _ => (w, null),
+          },
+      ];
 }
 
 /// Das Licht der Tischlampe, in dem alles liegt.
@@ -52,6 +63,7 @@ class _Stillleben extends CustomPainter {
 
   /// Wo die Dinge liegen und wie schief, als Anteil von Breite und Höhe.
   static const _lagen = {
+    1: [(0.0, 0.0, -0.06)],
     2: [(-0.19, -0.06, -0.16), (0.2, 0.09, 0.14)],
     3: [(-0.27, -0.07, -0.18), (0.27, -0.03, 0.16), (0.0, 0.13, -0.04)],
     4: [(-0.3, -0.1, -0.2), (-0.1, 0.13, 0.12), (0.1, -0.11, -0.08), (0.3, 0.1, 0.22)],
@@ -60,7 +72,9 @@ class _Stillleben extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     _tisch(canvas, size);
-    final lagen = _lagen[dinge.length]!, feld = Size(size.width * (dinge.length == 2 ? 0.5 : 0.4), size.height * (dinge.length == 2 ? 0.7 : 0.58));
+    final lagen = _lagen[dinge.length]!;
+    final (breit, hoch) = const {1: (0.84, 0.84), 2: (0.5, 0.7)}[dinge.length] ?? (0.4, 0.58);
+    final feld = Size(size.width * breit, size.height * hoch);
     for (final (i, (was, farbe)) in dinge.indexed) {
       final (x, y, w) = lagen[i];
       final s = fundstuecke[was]!;

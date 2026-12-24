@@ -143,8 +143,9 @@ abstract interface class SzenenWahl {
 typedef WahlZiele = ({Set<String> gold, bool genannt});
 
 /// Ausgang einer Handlung am [ort] (Kachelkoordinaten): ein Fund oder, bei
-/// Pech, nur Spuk. [nummer] steigt mit jedem Ausgang.
-typedef SzenenAusgang = ({int nummer, Offset ort, bool person, bool gelungen});
+/// Pech, nur Spuk. [nummer] steigt mit jedem Ausgang. [fotos] malen, was gefunden wurde;
+/// ohne sie steigt eine schlichte Karte auf.
+typedef SzenenAusgang = ({int nummer, Offset ort, bool person, bool gelungen, List<void Function(Canvas c, Rect feld)> fotos});
 
 /// Haltung einer Figur in einer Vorführung.
 enum Koerperhaltung { steht, geduckt, liegt }
@@ -343,7 +344,7 @@ abstract interface class SzenenStrasse {
 /// oder nehmen; die Szene erfährt es als `Interact` mit der [id]. `stelle` malt
 /// nichts: eine Stelle, an der man etwas tun kann.
 class Kleines {
-  const Kleines(this.id, this.art, this.x, this.y, {this.z = 0, this.blick = 0, this.schritt = 0, this.grad = 1, this.tut = 'sitzt', this.farbe, this.name = '', this.aktion, this.funkelt = false, this.bis});
+  const Kleines(this.id, this.art, this.x, this.y, {this.z = 0, this.blick = 0, this.schritt = 0, this.grad = 1, this.tut = 'sitzt', this.farbe, this.name = '', this.aktion, this.funkelt = false, this.bis, this.gross, this.stuetze});
   final String id, art, tut, name;
   final double x, y, z, blick;
 
@@ -357,6 +358,13 @@ class Kleines {
 
   /// Das andere Ende, für alles, was zwischen zwei Haken hängt.
   final (double x, double y, double z)? bis;
+
+  /// Aufgestellte Dinge: Länge der längeren Seite in Bildpunkten. Sie stehen aufrecht oder
+  /// ([tut] `liegt`) flach auf dem Boden, um [blick] gedreht.
+  final double? gross;
+
+  /// Kachel des Möbels, auf dem es steht: Es wird gleich nach ihm gemalt.
+  final (int x, int y)? stuetze;
 }
 
 /// Optional: Tiere und kleine Dinge auf der Karte.

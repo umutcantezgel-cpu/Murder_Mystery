@@ -3,18 +3,24 @@ import 'dart:math' as math;
 import 'dart:ui';
 
 import 'package:flutter/foundation.dart' show setEquals;
-import 'package:mordakte_core/mordakte_core.dart';
+import 'package:mordakte_core/mordakte_core.dart' hide Fakt;
 import 'package:mordakte_core/runden.dart' hide KartenQuelle;
 
 import '../game/iso_math.dart';
 import '../game/scene/ding_oeffnung.dart';
+import '../game/scene/kleintiere.dart';
+import '../game/scene/prop_painter.dart';
 import '../game/scene/sitze.dart';
 import '../game/szenen_erweiterung.dart';
 import '../game/welt_szene.dart';
+import '../handgriffe/bild/stift.dart' show farbeAus;
 import '../klang/geschichte.dart' show dingKlingt;
 import '../l10n/sprache.dart';
 import '../party/daten.dart';
 import '../party/karten_quelle.dart';
+import 'bleibt.dart';
+import 'fundbilder.dart';
+import 'fundfoto.dart';
 import 'gemeinsam/runde.dart';
 import 'kapitel.dart';
 import 'stand.dart';
@@ -23,7 +29,7 @@ import 'wohin.dart';
 /// Die Spielwelt eines Ermittlungskapitels: frei begehbar, mit den Stellen und
 /// Personen des Kapitels. Laufen, Antippen, Tasten und Controller erledigt der
 /// Renderer; wer angesprochen oder untersucht wird, meldet [onZiel].
-class ErmittlungsKarte extends WeltSzene implements GefuehrteSzene, SzenenEbenen, SzenenMoebelorte, SzenenSpiel {
+class ErmittlungsKarte extends WeltSzene implements GefuehrteSzene, SzenenEbenen, SzenenMoebelorte, SzenenSpiel, SzenenKleines {
   ErmittlungsKarte(PartyDaten daten, this.stand, {required this.onZiel, this.onDing, this.runde}) : super(daten, const _KeinAbend()) {
     _welt = _baue();
     // Der Stand kann von einer älteren Karte stammen: Wer jetzt in einer Wand stünde, beginnt am Anfang.
@@ -719,8 +725,84 @@ class ErmittlungsKarte extends WeltSzene implements GefuehrteSzene, SzenenEbenen
   @override
   bool get eingabeGesperrt => _still;
 
+  /// Untersucht man etwas, beugt man sich mit der Lupe darüber. Redet gerade jemand, lässt man sie sinken.
   @override
-  SzenenPose? get figurenPose => null;
+  SzenenPose? get figurenPose {
+    if (!_still || _spricht != null || _redner != null || detektivGeht) return null;
+    final ziel = switch (_nah) { null => null, final s => _mitteVon(s) };
+    return ziel != null && (ziel - wo).distance < 2.6 ? SzenenPose.suchen : null;
+  }
+
+  // --- Was man gefunden hat ------------------------------------------------------
+
+  SzenenAusgang? _fund;
+
+  @override
+  SzenenAusgang? get ausgang => _fund;
+
+  /// Zurück auf der Karte steigt auf, was man gerade gefunden hat, und fliegt ins Notizbuch. Der Detektiv freut sich.
+  void feiere(List<Fakt> neu, Offset ort) {
+    final bilder = [
+      for (final f in neu)
+        if (f.art == FaktArt.ding || f.art == FaktArt.schrift) (fundbild(f.id, akte: f.akte) ?? (f.art == FaktArt.schrift ? 'zettel' : null), f.id.length),
+    ];
+    final fotos = [
+      for (final (bild, samen) in bilder)
+        if (bild != null) _foto(bild, samen),
+    ];
+    if (entsorgt || neu.isEmpty || fotos.isEmpty && neu.every((f) => f.art != FaktArt.aussage)) return;
+    _fund = (nummer: (_fund?.nummer ?? 0) + 1, ort: ort, person: fotos.isEmpty, gelungen: true, fotos: fotos);
+    zeigeWelt();
+  }
+
+  // --- Was von den Handgriffen bleibt ----------------------------------------------
+
+  @override
+  List<Kleines> get kleines => [
+        for (final b in bleibendes[stand.kapitel.id] ?? const <Bleibt>[])
+          if (stand.weiss(b.nach))
+            if (_ortZu(b) case final o?)
+              for (var i = 0; i < b.zahl; i++) _aufstellen(b, o, i),
+      ];
+
+  Offset? _ortZu(Bleibt b) {
+    if (b.wo case (final x, final y)) return Offset(x, y);
+    final s = stand.kapitel.stellen.where((s) => s.id == b.stelle).firstOrNull;
+    return s == null ? null : _mitteVon(s);
+  }
+
+  Kleines _aufstellen(Bleibt b, Offset o, int i) {
+    final (dx, dy) = b.versatz(i);
+    // Eine lange Reihe reicht über mehrere Möbel.
+    final hier = ((o.dx + dx).floor(), (o.dy + dy).floor()), kachel = _moebelAuf.containsKey(hier) ? hier : (o.dx.floor(), o.dy.floor());
+    final moebel = _moebelAuf[kachel];
+    return Kleines(
+      '${b.nach}/${b.was}/$i', Kleintiere.arten.contains(b.was) ? b.was : 'ding:${b.was}', o.dx + dx, o.dy + dy,
+      z: b.z ?? (moebel == null ? 0 : PropPainter.topZ(moebel)),
+      blick: b.dreh + (b.liegt ? (i * 37 % 5 - 2) * 0.09 : 0),
+      tut: b.liegt ? 'liegt' : 'steht',
+      farbe: switch (b.farbe) { null => null, final f => farbeAus(f) },
+      gross: b.gross,
+      stuetze: moebel == null ? null : kachel,
+    );
+  }
+
+  late final Map<(int, int), PropDef> _moebelAuf = {
+    for (final m in daten.szenario.map.props) (m.x, m.y): m,
+  };
+
+  /// Einmal aufgezeichnet, dann nur noch abgespielt.
+  static void Function(Canvas, Rect) _foto(String bild, int samen) {
+    Picture? fertig;
+    return (c, feld) {
+      if (fertig == null) {
+        final auf = PictureRecorder();
+        Fundfoto.male(Canvas(auf), feld, bild, samen);
+        fertig = auf.endRecording();
+      }
+      c.drawPicture(fertig!);
+    };
+  }
 
   @override
   double get posenFortschritt => 0;
