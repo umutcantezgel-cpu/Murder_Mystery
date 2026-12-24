@@ -99,11 +99,16 @@ class _DetekteiSeiteState extends State<DetekteiSeite> {
         .catchError((Object e) {
           debugPrint('DETEKTEI karten fehler $e');
         });
-    // Beim ersten Start fragt das Spiel nach dem Namen.
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted) return;
-      if (!context.read<MetaStore>().hasName) showNameDialog(context, first: true);
-    });
+    // Beim ersten Start fragt das Spiel nach dem Namen. Ist es zugleich das erste Bild überhaupt, zeigt es gleich die
+    // Frage, statt die Startseite zu zeichnen und sofort zu verdecken.
+    if (!context.read<MetaStore>().hasName) {
+      final bindung = WidgetsBinding.instance..deferFirstFrame();
+      bindung.addPostFrameCallback((_) {
+        if (mounted) showNameDialog(context, first: true);
+        bindung.addPostFrameCallback((_) => bindung.allowFirstFrame());
+        bindung.scheduleFrame();
+      });
+    }
   }
 
   /// Am Rechner: das Programm schließen, nach einer Rückfrage.

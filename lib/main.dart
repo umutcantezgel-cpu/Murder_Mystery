@@ -20,6 +20,7 @@ import 'klang/aufnahmen.dart';
 import 'klang/klang.dart';
 import 'klang/regie.dart';
 import 'detektei/detektei_seite.dart';
+import 'detektei/name_dialog.dart';
 import 'karten/katalog_laden.dart';
 import 'geraet/stimmlager.dart';
 import 'meta/meta_store.dart';
@@ -72,6 +73,7 @@ Future<void> main() async {
   // Fälle und Schriften, die nur die klassischen Bildschirme und die Papiere brauchen, kommen nach dem ersten Bild,
   // außer der Einstieg führt gleich zu ihnen.
   final gleichStart = _query.isEmpty && const {'', '/'}.contains(_unterseite);
+  if (gleichStart && !meta.hasName) ErsterAusweis.vorladen();
   final app = AppState(meta: meta, scenarios: gleichStart ? {} : await _szenarien());
   var initial = _devEntry(app);
   final autoplay = _query['autoplay'];

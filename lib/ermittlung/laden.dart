@@ -59,13 +59,15 @@ class Ermittlungen {
   Future<GeladenesKapitel> lade(String id, {required Set<String> mitgenommen, AssetBundle? bundle}) async {
     final b = bundle ?? rootBundle;
     final k = await _lies(b, id);
-    final mit = <String, Fakt>{};
-    final quellen = <String, Kapitel>{};
-    for (final f in [...k.braucht, ...k.nimmt.where(mitgenommen.contains)]) {
-      final quelle = bleibende[f]!;
-      mit[f] = (quellen[quelle] ??= await _lies(b, quelle)).faktVon[f]!;
-    }
-    return (kapitel: k, daten: await _ort(b, k.akte), mitgebracht: mit, danach: switch (danach(id)) { null => null, final n => (id: n, titel: titel(n)) }, alle: kapitel, folgen: folgen);
+    // Der Ort und die früheren Kapitel kommen zugleich.
+    final fakten = [...k.braucht, ...k.nimmt.where(mitgenommen.contains)];
+    final (daten, frueher) = await (
+      _ort(b, k.akte),
+      Future.wait([for (final q in {for (final f in fakten) bleibende[f]!}) _lies(b, q).then((k) => MapEntry(q, k))]),
+    ).wait;
+    final quellen = Map.fromEntries(frueher);
+    final mit = {for (final f in fakten) f: quellen[bleibende[f]!]!.faktVon[f]!};
+    return (kapitel: k, daten: daten, mitgebracht: mit, danach: switch (danach(id)) { null => null, final n => (id: n, titel: titel(n)) }, alle: kapitel, folgen: folgen);
   }
 
   /// Schauplatz und Personen: eine Akte oder ein eigener Ort der Geschichte
@@ -76,7 +78,11 @@ class Ermittlungen {
     final orte = (jsonDecode(await roh.loadString('content/ermittlung/index.json')) as Map)['orte'] as List? ?? const [];
     if (!orte.contains(akte)) return PartyDaten.laden(roh, fall: akte);
     final basis = 'content/ermittlung/orte/$akte';
-    final da = {for (final d in const ['raeume.json', 'figuren.json', 'setting.json']) d: await json('$basis/$d')};
+    final [raeume, leute, setting, welt, wahrnehmung] = await Future.wait([
+      for (final d in const ['raeume', 'figuren', 'setting', 'welt']) json('$basis/$d.json'),
+      json('content/party/ravensmoor/wahrnehmung.json'),
+    ]);
+    final da = {'raeume.json': raeume, 'figuren.json': leute, 'setting.json': setting};
     // Der Kanon einer Akte kennt immer ein Opfer; hier ist es einfach die erste Person.
     final figuren = da['figuren.json']!;
     if (figuren['opfer'] == null) {
@@ -86,11 +92,11 @@ class Ermittlungen {
     // Ein Ort ohne Fall: keine Pfade, keine Zeitleiste, keine Beobachtungen.
     final leer = {
       ..._leer,
-      'wahrnehmung.json': await json('content/party/ravensmoor/wahrnehmung.json'),
+      'wahrnehmung.json': wahrnehmung,
       'fall.json': {..._leer['fall.json']!, 'settingId': akte},
     };
-    return PartyDaten.aus((d) => da[d] ?? leer[d] ?? (throw StateError('Datei fehlt: $basis/$d')), await json((da['setting.json']!['darstellung'] as Map)['vorlage'] as String),
-        fall: akte, welt: await json('$basis/welt.json'));
+    return PartyDaten.aus((d) => da[d] ?? leer[d] ?? (throw StateError('Datei fehlt: $basis/$d')), await json((setting['darstellung'] as Map)['vorlage'] as String),
+        fall: akte, welt: welt);
   }
 
   static final Map<String, Map<String, Object?>> _leer = {

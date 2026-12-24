@@ -147,9 +147,22 @@
         text.innerHTML = 'Das dauert länger als sonst. Prüfe deine Verbindung oder <a href="">lade die Seite neu</a>.';
         text.querySelector('a').onclick = function () { location.reload(); return false; };
       }, 25000);
+      // Flutter meldet sein erstes Bild, wenn es in Auftrag ist. In der Wasm-Fassung malt es ein eigener Faden, auf
+      // manchem Rechner eine Sekunde lang. So lange bleibt diese Seite stehen, sonst wäre der Bildschirm schwarz.
+      var gemalt = false, bereit = false;
+      function weg() { if (gemalt && bereit) laden.remove(); }
+      var flaeche = window.ImageBitmapRenderingContext && ImageBitmapRenderingContext.prototype, malt = flaeche && flaeche.transferFromImageBitmap;
+      if (malt) flaeche.transferFromImageBitmap = function () {
+        flaeche.transferFromImageBitmap = malt;
+        gemalt = true;
+        setTimeout(weg, 0);
+        return malt.apply(this, arguments);
+      };
       window.addEventListener('flutter-first-frame', function () {
         clearTimeout(langsam);
-        laden.remove();
+        bereit = true;
+        weg();
+        setTimeout(function () { gemalt = true; weg(); }, window._flutter_skwasmInstance ? 8000 : 60);
       });
     })();
   </script>
