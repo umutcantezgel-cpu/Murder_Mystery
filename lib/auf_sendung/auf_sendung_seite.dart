@@ -11,9 +11,11 @@ import '../klang/klang.dart';
 import '../l10n/lookup.dart';
 import '../meta/meta_store.dart';
 import '../puppenhaus/knobel_seite.dart' show Sterne;
+import '../puppenhaus/tage.dart';
 import '../stil/stil.dart';
 import 'bausteine.dart';
 import 'ding_bild.dart';
+import 'kurzkrimi.dart';
 import 'runde.dart';
 import 'sendung_seite.dart';
 import 'stueck.dart';
@@ -35,6 +37,10 @@ class AufSendungSeite extends StatefulWidget {
 class _AufSendungSeiteState extends State<AufSendungSeite> {
   Programm? _programm;
   Zettel? _zettel;
+  Kurzbuch? _kurzbuch;
+
+  /// Die kurze Folge, die gerade läuft.
+  Folge? _kurz;
   int? _offen;
   bool _uebt = false;
 
@@ -48,11 +54,12 @@ class _AufSendungSeiteState extends State<AufSendungSeite> {
   }
 
   Future<void> _lade() async {
-    final p = await Programm.laden(), z = await Zettel.laden();
+    final (p, z, k) = await (Programm.laden(), Zettel.laden(), Kurzbuch.laden()).wait;
     if (!mounted) return;
     setState(() {
       _programm = p;
       _zettel = z;
+      _kurzbuch = k;
       if (widget.los) _offen = _naechste(p, context.read<MetaStore>().sendungen);
     });
   }
@@ -65,6 +72,11 @@ class _AufSendungSeiteState extends State<AufSendungSeite> {
   void _oeffne(int i) {
     Klang.instanz.spiele('bandtaste');
     setState(() => _offen = i);
+  }
+
+  void _oeffneKurz([int? nr]) {
+    Klang.instanz.spiele('bandtaste');
+    setState(() => _kurz = _kurzbuch!.folge(nr ?? Kurzbuch.lose(math.Random().nextInt(900000))));
   }
 
   @override
@@ -82,6 +94,17 @@ class _AufSendungSeiteState extends State<AufSendungSeite> {
         plan: _leute == 1 ? null : _plan(context, p.folgen[i]),
         onWeiter: i + 1 < p.folgen.length ? () => _oeffne(i + 1) : null,
         onZu: () => setState(() => _offen = null),
+      );
+    }
+    if (_kurz case final f?) {
+      return SendungSeite(
+        key: ValueKey(f.id),
+        programm: p,
+        folge: f,
+        geduld: context.read<MetaStore>().sendungGeduldig,
+        plan: _leute == 1 ? null : _plan(context, f),
+        onWeiter: _oeffneKurz,
+        onZu: () => setState(() => _kurz = null),
       );
     }
     if (_uebt) return UebungSeite(programm: p, zettel: _zettel!, onZu: () => setState(() => _uebt = false));
@@ -111,6 +134,23 @@ class _AufSendungSeiteState extends State<AufSendungSeite> {
         SendeSchalter(key: const ValueKey('send-geduld'), titel: l.send_geduld, text: l.send_geduld_text, breit: breit, wert: meta.sendungGeduldig, onChanged: (v) => meta.sendungGeduldig = v),
       ],
     );
+    final leute = _Leute(
+      breit: breit,
+      leute: _leute,
+      onLeute: (n) {
+        Klang.instanz.spiele('bandtaste');
+        setState(() => _leute = n);
+      },
+      onGeraete: () => context.go(Routes.sendungsrundeTreffen(naechste == null ? 1 : naechste + 1)),
+    );
+    final kurz = _Kurzkarte(
+      breit: breit,
+      heute: meta.kurzkrimis[Nachtkalender.kennung(Nachtkalender.heute)],
+      serie: Nachtkalender.serie(meta.kurzkrimis),
+      geloest: meta.kurzkrimisGeloest,
+      onHeute: da.isEmpty ? null : () => _oeffneKurz(Kurzbuch.desTages(Nachtkalender.heute)),
+      onNoch: _oeffneKurz,
+    );
     return Scaffold(
       backgroundColor: f.grund,
       body: MHintergrund(
@@ -132,15 +172,9 @@ class _AufSendungSeiteState extends State<AufSendungSeite> {
                       ],
                     ),
                     SizedBox(height: breit ? 26 : 16),
-                    _Leute(
-                      breit: breit,
-                      leute: _leute,
-                      onLeute: (n) {
-                        Klang.instanz.spiele('bandtaste');
-                        setState(() => _leute = n);
-                      },
-                      onGeraete: () => context.go(Routes.sendungsrundeTreffen(naechste == null ? 1 : naechste + 1)),
-                    ),
+                    if (breit)
+                      IntrinsicHeight(child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, spacing: 24, children: [Expanded(child: kurz), Expanded(child: leute)]))
+                    else ...[leute, const SizedBox(height: 12), kurz],
                     SizedBox(height: breit ? 20 : 12),
                     _Uebungskarte(
                       breit: breit,
@@ -230,6 +264,55 @@ class _Leute extends StatelessWidget {
             MKnopf(key: const ValueKey('send-geraete'), text: l.send_geraete, art: MKnopfArt.zweit, icon: Icons.phonelink_ring_rounded, onPressed: onGeraete),
             const SizedBox(height: 6),
             Text(l.send_geraete_text, style: s.leise.copyWith(fontSize: breit ? 17 : 15, height: 1.28)),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// „Nebel in drei Minuten“: der Fall von heute, und danach so viele, wie man will.
+class _Kurzkarte extends StatelessWidget {
+  const _Kurzkarte({required this.breit, required this.heute, required this.serie, required this.geloest, required this.onHeute, required this.onNoch});
+  final bool breit;
+
+  /// Die Sterne von heute.
+  final int? heute;
+  final int serie, geloest;
+  final VoidCallback? onHeute;
+  final VoidCallback onNoch;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = L.of(context), s = MSchrift.von(context), f = MFarben.von(context), zu = onHeute == null;
+    final stand = [if (geloest > 0) l.send_kurz_stand(geloest), if (serie > 1) l.ohr_serie(serie)].join(', ');
+    return MTafelGrund(
+      child: Padding(
+        padding: EdgeInsets.all(breit ? 20 : 13),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            if (stand.isNotEmpty) Text(stand, style: s.marke.copyWith(fontSize: breit ? 17.5 : 15)),
+            Row(
+              children: [
+                Expanded(child: Semantics(header: true, child: Text(l.send_kurz, style: s.ueberschrift.copyWith(fontSize: breit ? 31 : 24, height: 1.1, color: zu ? f.papierLeise : null)))),
+                if (heute == 4) Icon(Icons.mic_rounded, color: const Color(0xFFF0C24B), size: breit ? 26 : 22),
+                if (heute case final n?) Sterne(math.min(3, n), groesse: breit ? 26 : 22),
+              ],
+            ),
+            const SizedBox(height: 3),
+            Text(zu ? l.send_kurz_zu : l.send_kurz_text, style: s.text.copyWith(fontSize: breit ? 18.5 : 16, height: 1.28, color: zu ? f.papierLeise : null)),
+            if (!zu) ...[
+              const SizedBox(height: 12),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  MKnopf(key: const ValueKey('send-kurz-heute'), text: l.send_kurz_heute, art: heute == null ? MKnopfArt.haupt : MKnopfArt.zweit, icon: Icons.today_rounded, onPressed: onHeute),
+                  MKnopf(key: const ValueKey('send-kurz-noch'), text: l.send_kurz_noch, art: heute == null ? MKnopfArt.zweit : MKnopfArt.haupt, icon: Icons.shuffle_rounded, onPressed: onNoch),
+                ],
+              ),
+            ],
           ],
         ),
       ),

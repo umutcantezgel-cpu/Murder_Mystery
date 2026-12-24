@@ -11,6 +11,7 @@ import '../../abend/online/nacht_seite.dart';
 import '../../abend/online/online_teile.dart' show CodeFeld, raumCodeSchoen;
 import '../../abend/online/qr_bild.dart';
 import '../../app/router.dart';
+import '../../auf_sendung/kurzkrimi.dart';
 import '../../auf_sendung/stueck.dart' show Folge, Programm;
 import '../../detektei/dienstausweis.dart' show detektivAussehen;
 import '../../geraet/wach_bleiben.dart';
@@ -20,6 +21,7 @@ import '../../l10n/lookup.dart';
 import '../../meta/meta_store.dart';
 import '../../netz/relay_einstellung.dart';
 import '../../party/kopieren.dart';
+import '../../puppenhaus/tage.dart';
 import '../../stil/stil.dart';
 import '../bausteine.dart' show WahlZeile;
 import 'ablage.dart';
@@ -54,6 +56,9 @@ class _GemeinsamSeiteState extends State<GemeinsamSeite> with WachBleiben {
   Geschichte? _geschichte;
   List<Vorladung> _vorladungen = const [];
   List<Folge> _folgen = const [];
+
+  /// Der Kurzkrimi von heute.
+  Folge? _kurz;
   bool _verbindet = false;
   String? _fehler;
 
@@ -68,13 +73,14 @@ class _GemeinsamSeiteState extends State<GemeinsamSeite> with WachBleiben {
   void initState() {
     super.initState();
     unawaited(() async {
-      final (a, g, v, p) = await (RundenAblage.laden(), Geschichte.laden(), Verhandlung.vorladungen(), Programm.laden()).wait;
+      final (a, g, v, p, b) = await (RundenAblage.laden(), Geschichte.laden(), Verhandlung.vorladungen(), Programm.laden(), Kurzbuch.laden()).wait;
       if (!mounted) return;
       setState(() {
         _ablage = a;
         _geschichte = g;
         _vorladungen = v;
         _folgen = p.folgen;
+        _kurz = b.folge(Kurzbuch.desTages(Nachtkalender.heute));
         if (_code.text.isEmpty) _code.text = raumCodeSchoen(a.code ?? '');
       });
       // Wer über eine Einladung kommt und schon einen Namen hat, klopft gleich an.
@@ -277,7 +283,7 @@ class _GemeinsamSeiteState extends State<GemeinsamSeite> with WachBleiben {
     final id = _wahl ?? vor ?? g?.naechstes(_meta)?.id ?? offen.lastOrNull?.id;
     final puppen = (id: RundenKapitel.puppenhaus, titel: l.phaus_runde_titel, unter: l.phaus_runde_text, icon: Icons.other_houses_rounded);
     final gesendet = _meta.sendungen;
-    final funk = [for (final (i, f) in _folgen.indexed) if (i == 0 || gesendet.containsKey(f.id) || gesendet.containsKey(_folgen[i - 1].id)) _folge(f)];
+    final funk = [for (final (i, f) in _folgen.indexed) if (i == 0 || gesendet.containsKey(f.id) || gesendet.containsKey(_folgen[i - 1].id)) _folge(f), if (_kurz case final f? when gesendet.isNotEmpty) _folge(f)];
     final k = [...offen, ...saele, puppen, ...funk].where((k) => k.id == id).firstOrNull ?? g?.kapitel.where((k) => k.id == id).map(_kapitel).firstOrNull;
     return NachtSeite(
       figurAmPc: false,
@@ -360,7 +366,12 @@ class _GemeinsamSeiteState extends State<GemeinsamSeite> with WachBleiben {
         unter: '${k.untertitel} ${L.of(context).geschichte_minuten(k.minuten)}',
         icon: _meta.ermittlungFertig(k.id) != null ? Icons.check_rounded : Icons.auto_stories_rounded,
       );
-  _Ziel _folge(Folge f) => (id: RundenKapitel.sendungId(f.nr), titel: f.titel.text, unter: L.of(context).send_runde_unter(f.nr), icon: _meta.sendungen.containsKey(f.id) ? Icons.check_rounded : Icons.mic_rounded);
+  _Ziel _folge(Folge f) => (
+        id: RundenKapitel.sendungId(f.nr),
+        titel: f.titel.text,
+        unter: f.kurz ? L.of(context).send_kurz_runde : L.of(context).send_runde_unter(f.nr),
+        icon: (f.kurz ? _meta.kurzkrimis.containsKey(Kurzbuch.tag(f.nr)) : _meta.sendungen.containsKey(f.id)) ? Icons.check_rounded : Icons.mic_rounded,
+      );
   _Ziel _saal(Vorladung v) => (id: RundenKapitel.gerichtId(v.akte), titel: v.titel, unter: v.untertitel, icon: Icons.balance_rounded);
 
   void _nimm(_Ziel z) => setState(() {
@@ -386,7 +397,7 @@ class _GemeinsamSeiteState extends State<GemeinsamSeite> with WachBleiben {
       GruppenPlatz.voll => (l.gemeinsam_titel, l.gemeinsam_voll),
       GruppenPlatz.drin => (l.gemeinsam_runde, k != null ? l.gemeinsam_wieder : l.gemeinsam_warte_kapitel(r.gastgeberName.isEmpty ? r.mitspieler.firstOrNull?.name ?? '' : r.gastgeberName)),
     };
-    final wohin = _geschichte?.kapitel.where((x) => x.id == k?.id).firstOrNull?.titel ?? _vorladungen.where((v) => v.akte == k?.gericht).firstOrNull?.titel ?? (k?.id == RundenKapitel.puppenhaus ? l.phaus_runde_titel : _folgen.elementAtOrNull((RundenKapitel.sendungAus(k?.id) ?? 0) - 1)?.titel.text ?? '');
+    final wohin = _geschichte?.kapitel.where((x) => x.id == k?.id).firstOrNull?.titel ?? _vorladungen.where((v) => v.akte == k?.gericht).firstOrNull?.titel ?? (k?.id == RundenKapitel.puppenhaus ? l.phaus_runde_titel : [..._folgen, ?_kurz].where((f) => RundenKapitel.sendungId(f.nr) == k?.id).firstOrNull?.titel.text ?? '');
     return NachtSeite(
       figur: Buesten([if (drin) for (final m in r.anwesend.take(1)) m.look, r.ichLook, if (drin) for (final m in r.anwesend.skip(1).take(1)) m.look], tiefe: true),
       marke: r.codeSchoen,

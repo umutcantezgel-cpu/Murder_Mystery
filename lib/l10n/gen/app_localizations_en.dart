@@ -13079,6 +13079,45 @@ class LEn extends L {
       'Four things to begin with. Listen, then grab.';
 
   @override
+  String get send_kurz => 'Nebel in Three Minutes';
+
+  @override
+  String get send_kurz_text =>
+      'A fresh case every day, the same one for everybody. At night somebody comes and takes something, and you make it sound that way. Then three suspects walk in. Only one of them sounds exactly the same.';
+
+  @override
+  String get send_kurz_zu =>
+      'After the first episode the Inspector may go on air every day.';
+
+  @override
+  String get send_kurz_heute => 'Today\'s case';
+
+  @override
+  String get send_kurz_noch => 'Another case';
+
+  @override
+  String send_kurz_stand(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n short cases solved',
+      one: 'One short case solved',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get send_kurz_runde =>
+      'Nebel in Three Minutes. Today\'s case, everybody makes the sounds together.';
+
+  @override
+  String get abzeichen_stammhoerer => 'Regular Listener';
+
+  @override
+  String get abzeichen_stammhoerer_text =>
+      'Solve twenty short cases with Inspector Nebel.';
+
+  @override
   String get abzeichen_finger => 'Nimble Fingers';
 
   @override

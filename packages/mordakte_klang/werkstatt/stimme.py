@@ -421,6 +421,14 @@ def sendezeilen(repo):
     for z in zeilen('uebung.txt'):
         wer, text = ('ferdl', z.split(' | ', 1)[1].split(' | ')[KURZ != 'de'].strip()) if z.startswith('ruf ') else satz(re.sub(r'^(?:lob \d+|daneben|aus) ', '', z))
         aus['sendung_uebung'].append((wer, text, leute[wer]))
+    aus['sendung_kurz'], rollen = [], {**studio, 'nebel': leute['nebel'], 'fips': leute['fips'], 'ansage': [*studio['lamprecht'][:2], 'sender']}
+    for z in zeilen('kurz.txt'):
+        w = z.split(' ')
+        if w[0] == 'wer':
+            rollen[w[1]] = [studio[w[2]][0], studio[w[2]][1] + float(w[3]), 'sender']
+        elif w[0] not in ('tat', 'wetter', 'rot'):
+            wer, text = satz(re.sub(r'^[^:]* (?=\S+:)', '', z))
+            aus['sendung_kurz'].append((wer, text, rollen[wer]))
     for f in sorted(ordner.glob('[0-9][0-9].txt')):
         rollen, liste_ = dict(studio), []
         for z in zeilen(f.name):

@@ -13128,6 +13128,45 @@ class LDe extends L {
       'Vier Dinge für den Anfang. Hör zu, greif zu.';
 
   @override
+  String get send_kurz => 'Nebel in drei Minuten';
+
+  @override
+  String get send_kurz_text =>
+      'Jeden Tag ein frischer Fall, für alle derselbe. Nachts kommt jemand und nimmt etwas mit, und du machst, wie es klingt. Danach kommen drei Verdächtige herein. Nur bei einem klingt alles genauso.';
+
+  @override
+  String get send_kurz_zu =>
+      'Nach der ersten Folge darf der Kommissar täglich ins Programm.';
+
+  @override
+  String get send_kurz_heute => 'Der Fall von heute';
+
+  @override
+  String get send_kurz_noch => 'Noch ein Fall';
+
+  @override
+  String send_kurz_stand(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Kurzkrimis gelöst',
+      one: 'Ein Kurzkrimi gelöst',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get send_kurz_runde =>
+      'Nebel in drei Minuten. Der Fall von heute, alle machen zusammen die Geräusche.';
+
+  @override
+  String get abzeichen_stammhoerer => 'Stammhörer';
+
+  @override
+  String get abzeichen_stammhoerer_text =>
+      'Löse zwanzig Kurzkrimis mit Kommissar Nebel.';
+
+  @override
   String get abzeichen_finger => 'Flinke Finger';
 
   @override

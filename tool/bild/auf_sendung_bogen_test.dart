@@ -1,5 +1,5 @@
 // Bildwerkstatt: „Auf Sendung“ auf Handy und PC. Keine Behauptungen; nur zum Ansehen. Aufruf:
-//   GERAET=handy SPRACHE=en NUR=uebersicht,folge,sitze,geraete FOLGE=5 flutter test --no-pub tool/bild/auf_sendung_bogen_test.dart  →  build/bild/auf_sendung/
+//   GERAET=handy SPRACHE=en NUR=uebersicht,folge,sitze,geraete FOLGE=5 (heute: der Kurzkrimi des Tages) flutter test --no-pub tool/bild/auf_sendung_bogen_test.dart  →  build/bild/auf_sendung/
 // ignore_for_file: invalid_use_of_visible_for_testing_member
 import 'dart:async';
 import 'dart:io';
@@ -11,6 +11,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/auf_sendung/auf_sendung_seite.dart';
+import 'package:mordakte/auf_sendung/kurzkrimi.dart';
 import 'package:mordakte/auf_sendung/regie.dart';
 import 'package:mordakte/auf_sendung/runde.dart';
 import 'package:mordakte/auf_sendung/runde_seite.dart';
@@ -23,6 +24,7 @@ import 'package:mordakte/ermittlung/gemeinsam/runde.dart';
 import 'package:mordakte/l10n/lookup.dart';
 import 'package:mordakte/l10n/sprache.dart' as app;
 import 'package:mordakte/meta/meta_store.dart';
+import 'package:mordakte/puppenhaus/tage.dart';
 import 'package:mordakte/stil/stil.dart';
 import 'package:mordakte_core/mordakte_core.dart' show LookDef;
 import 'package:provider/provider.dart';
@@ -37,10 +39,11 @@ const _geraete = {'handy': Size(390, 844), 'klein': Size(360, 640), 'quer': Size
 void main() {
   final geraet = Platform.environment['GERAET']?.split(',') ?? const ['handy', 'pc'];
   final nur = Platform.environment['NUR']?.split(',');
-  final nr = int.parse(Platform.environment['FOLGE'] ?? '1');
+  final nr = switch (Platform.environment['FOLGE']) { 'heute' => Kurzbuch.desTages(Nachtkalender.heute), final n => int.parse(n ?? '1') };
   final sprache = Platform.environment['SPRACHE'] ?? 'de';
   late Programm p;
   late Zettel z;
+  late Folge folge;
 
   setUpAll(() async {
     app.sprache.value = sprache;
@@ -50,6 +53,7 @@ void main() {
     HttpOverrides.global = null;
     p = await Programm.laden();
     z = await Zettel.laden();
+    folge = Kurzbuch.istKurz(nr) ? (await Kurzbuch.laden()).folge(nr) : p.folgen[nr - 1];
   });
 
   for (final MapEntry(key: name, value: groesse) in _geraete.entries) {
@@ -131,7 +135,7 @@ void main() {
           await bild('1studio');
           // Dasselbe von Miras Platz aus; das Studio führt jetzt eine Regie ohne Seite.
           await t.pumpWidget(const SizedBox());
-          final plan = Sitzplan.fuer(p.folgen[nr - 1], [(id: b.ben.ich, name: 'Ben'), for (final m in b.ben.anwesend) (id: m.id, name: m.name)], ab: nr - 1);
+          final plan = Sitzplan.fuer(folge, [(id: b.ben.ich, name: 'Ben'), for (final m in b.ben.anwesend) (id: m.id, name: m.name)], ab: nr - 1);
           Ermittlungsrunde.laufend.value = mira;
           await zeige(SendungsrundeSeite(key: const ValueKey('mira'), onZu: () {}, uhr: uhr));
           await warte();
@@ -139,7 +143,7 @@ void main() {
           b.ben.funke({'plan': plan.alsJson(), 'fern': 0, 'los': 0});
           await warte(8);
           await bild('3teil');
-          final r = Regie(p.folgen[nr - 1], p.ensemble, Sprecher.stumm(), dinge: plan.tisch, uhr: uhr, zufall: math.Random(3));
+          final r = Regie(folge, p.ensemble, Sprecher.stumm(), dinge: plan.tisch, uhr: uhr, zufall: math.Random(3));
           final leitung = Studioleitung(r, sende: b.ben.funke, fern: false);
           b.ben.beiFunk = leitung.hoere;
           b.ben.funke({'plan': plan.alsJson(), 'fern': 0, 'los': 1});
@@ -200,7 +204,7 @@ void main() {
           await t.pumpWidget(const SizedBox());
           return t.pump(const Duration(seconds: 2));
         }
-        final f = p.folgen[nr - 1];
+        final f = folge;
         final plan = was == 'folge' ? null : Sitzplan.fuer(f, const [(id: '0', name: 'Blau'), (id: '1', name: 'Gelb'), (id: '2', name: 'Grün')], ab: nr - 1);
         final r = Regie(f, p.ensemble, Sprecher.stumm(), dinge: plan?.tisch, uhr: () => t.binding.clock.now().millisecondsSinceEpoch, zufall: math.Random(3));
         var n = 0;

@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
@@ -13,6 +14,7 @@ import '../meta/meta_store.dart';
 import '../stil/stil.dart';
 import 'bausteine.dart';
 import 'ding_bild.dart';
+import 'kurzkrimi.dart';
 import 'regie.dart';
 import 'runde.dart';
 import 'sendung_seite.dart';
@@ -38,6 +40,7 @@ class _SendungsrundeSeiteState extends State<SendungsrundeSeite> {
   late final String? _lauf = _r?.kapitel?.lauf;
   late final int? _nr = RundenKapitel.sendungAus(_r?.kapitel?.id);
   Programm? _programm;
+  Kurzbuch? _kurzbuch;
   Sitzplan? _plan;
   bool _fern = false, _spieltMit = true, _los = false;
   Studioleitung? _leitung;
@@ -46,7 +49,7 @@ class _SendungsrundeSeiteState extends State<SendungsrundeSeite> {
   Timer? _anklopfen;
 
   bool get _gastgeber => _r!.gastgeber;
-  Folge get _folge => _programm!.folgen[_nr! - 1];
+  late final Folge _folge = Kurzbuch.istKurz(_nr!) ? _kurzbuch!.folge(_nr) : _programm!.folgen[_nr - 1];
 
   @override
   void initState() {
@@ -62,9 +65,12 @@ class _SendungsrundeSeiteState extends State<SendungsrundeSeite> {
   }
 
   Future<void> _lade() async {
-    final p = await Programm.laden();
+    final p = await Programm.laden(), kurz = Kurzbuch.istKurz(_nr!) ? await Kurzbuch.laden() : null;
     if (!mounted) return;
-    setState(() => _programm = p);
+    setState(() {
+      _programm = p;
+      _kurzbuch = kurz;
+    });
     if (_gastgeber) {
       _teile();
     } else {
@@ -197,7 +203,7 @@ class _SendungsrundeSeiteState extends State<SendungsrundeSeite> {
         plan: _plan,
         neu: _neuerVorgang,
         stimmen: _gastgeber ? () => _leitung?.stimmen ?? const {} : null,
-        onWeiter: _gastgeber && _nr! < p.folgen.length ? () => _r.beginne(RundenKapitel.sendung(_folge.nr + 1)) : null,
+        onWeiter: _gastgeber && (_folge.kurz || _folge.nr < p.folgen.length) ? () => _r.beginne(RundenKapitel.sendung(_folge.kurz ? Kurzbuch.lose(math.Random().nextInt(900000)) : _folge.nr + 1)) : null,
         onZu: _weg,
       );
     }
@@ -227,7 +233,7 @@ class _SendungsrundeSeiteState extends State<SendungsrundeSeite> {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text('${l.send_folge(_nr!)}, ${_folge.titel.text}', style: s.marke.copyWith(fontSize: breit ? 19 : 16)),
+                              Text('${_folge.kurz ? _folge.datum.text : l.send_folge(_folge.nr)}, ${_folge.titel.text}', style: s.marke.copyWith(fontSize: breit ? 19 : 16)),
                               Semantics(header: true, child: Text(l.send_plan_titel, style: s.titel.copyWith(fontSize: breit ? 52 : 34, height: 1.05))),
                             ],
                           ),

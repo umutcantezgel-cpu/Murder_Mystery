@@ -34,6 +34,16 @@ In `> frage`: `frage …`, `wer Kennung | … | …`, `richtig Kennung`.
 - Wer es war, muss allein aus dem folgen, was am Tisch zu hören war (oder nicht).
 - Nach jeder Textänderung neu aufnehmen: `werkstatt/stimme.py sendung <repo> <arbeit>`, dann sprechen, prüfen, `baender`.
 
+## Nebel in drei Minuten
+
+Aus `kurz.txt` setzt `lib/auf_sendung/kurzkrimi.dart` jeden Tag einen neuen Fall zusammen, für alle denselben (montags leicht, am Wochenende schwer), und danach beliebig viele weitere. Nachts kommt jemand, nimmt etwas mit und geht; du machst die Geräusche. Dann kommen drei Verdächtige herein, jeder geht auf seine Art und erzählt etwas über sich. Genau einer passt auf alles.
+
+- Merkmale: `gang` (`herr`, `dame`, `stock`), `mit` (was er bei sich hat), `fort` (womit er kommt), `rein` (wie er klopft: `zwei`, `vier`, `telefon`). In leichten Fällen zählen nur Gang und Mitgebrachtes, in mittleren dazu das Fahrzeug, in schweren alles, und die anderen weichen nur in einem ab. Nie reicht ein einziges Merkmal.
+- `wer Kennung Schauspieler Halbtöne Gänge | Name | name`, darunter alles, was nur dieser Mensch sagt: `ist` (stellt sich vor), `mit Ding`, `fort Ding`, `rein Art` (die Aussagen), `nein` (zu Unrecht verhaftet), `ja` (gesteht). In der Aussage muss das Geräusch erkennbar sein, ohne dass jemand sein Wort dafür sagt.
+- `tat Kennung Ding wie | Titel | title | was am Tisch zu tun ist | …`, darunter `titel`, `ort`, `fund`. `wetter Ding | an | on | aus | off`.
+- `rot …`: was beim Merkmal im Manuskript steht. Alles Übrige sind Sätze, die in jeden Fall passen; der Kommissar fragt mit `fragmit`, `fragfort`, `fragrein` und erklärt am Ende mit `grund`, was es heißt.
+- Eigenes Band `sendung_kurz`. Rote Zeilen werden nicht gesprochen. `ZEIGE=1 flutter test test/auf_sendung/kurzkrimi_test.dart` druckt Fälle, und der Test rechnet 1.400 durch: Jeder hat genau eine Lösung.
+
 ## Zu mehreren
 
 `lib/auf_sendung/runde.dart` teilt den Tisch auf (`Sitzplan`), jede Folge ein wenig anders. An einem Gerät tragen die Dinge Farbe und Zeichen. An eigenen Geräten führt eines Regie (`Studioleitung`) und schickt nach jeder Änderung den ganzen Stand; die anderen (`Nebenstelle`) zeigen ihn und melden ihre Griffe. Geht eine Nachricht verloren, holt die nächste alles nach. Im selben Zimmer klingt nur das Studio, sonst jedes Gerät. Der Weg dahin ist die Runde aus `lib/ermittlung/gemeinsam`. Neue Folgen brauchen nichts weiter, aber genug Einsätze: Zu viert muss jeder mindestens zwei haben, `runde_test.dart` zählt nach.

@@ -14,6 +14,7 @@ import '../puppenhaus/knobel_seite.dart' show Sterne;
 import '../stil/stil.dart';
 import '../ui/widgets/portrait.dart';
 import 'ding_bild.dart';
+import 'kurzkrimi.dart';
 import 'post.dart';
 import 'regie.dart';
 import 'runde.dart';
@@ -96,7 +97,7 @@ class _SendungSeiteState extends State<SendungSeite> {
       _gemerkt = true;
       _briefe = hoererpost(widget.programm.post, _r);
       final meta = context.read<MetaStore>();
-      _abzeichen = neueAbzeichen(meta, () => meta.merkeSendung(_f.id, _r.sterne, gold: _r.gold));
+      _abzeichen = neueAbzeichen(meta, () => _f.kurz ? meta.merkeKurzkrimi(_f.nr, Kurzbuch.tag(_f.nr), _r.sterne, gold: _r.gold, geloest: _r.richtig) : meta.merkeSendung(_f.id, _r.sterne, gold: _r.gold));
     }
     setState(() {});
   }
@@ -220,7 +221,7 @@ class _SendungSeiteState extends State<SendungSeite> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('${l.send_folge(_f.nr)}, ${_f.datum.text}', maxLines: 1, overflow: TextOverflow.ellipsis, style: s.marke.copyWith(fontSize: breit ? 17 : 14)),
+              Text(_f.kurz ? _f.datum.text : '${l.send_folge(_f.nr)}, ${_f.datum.text}', maxLines: 1, overflow: TextOverflow.ellipsis, style: s.marke.copyWith(fontSize: breit ? 17 : 14)),
               Semantics(header: true, child: Text(_f.titel.text, maxLines: 1, overflow: TextOverflow.ellipsis, style: s.ueberschrift.copyWith(fontSize: breit ? 34 : 22, height: 1.1))),
             ],
           ),
@@ -386,7 +387,7 @@ class _SendungSeiteState extends State<SendungSeite> {
           spacing: 8,
           runSpacing: 8,
           children: [
-            if (widget.onWeiter != null) MKnopf(key: const ValueKey('send-naechste'), text: l.send_naechste, icon: Icons.arrow_forward_rounded, onPressed: widget.onWeiter),
+            if (widget.onWeiter != null) MKnopf(key: const ValueKey('send-naechste'), text: _f.kurz ? l.send_kurz_noch : l.send_naechste, icon: Icons.arrow_forward_rounded, onPressed: widget.onWeiter),
             if (_r.leitet) MKnopf(key: const ValueKey('send-nochmal'), text: l.send_nochmal, art: MKnopfArt.zweit, icon: Icons.replay_rounded, onPressed: _nochmal),
             MKnopf(text: l.send_alle, art: MKnopfArt.leise, onPressed: widget.onZu),
           ],

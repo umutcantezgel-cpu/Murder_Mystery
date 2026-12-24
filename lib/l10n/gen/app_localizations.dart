@@ -21119,6 +21119,60 @@ abstract class L {
   /// **'Vier Dinge für den Anfang. Hör zu, greif zu.'**
   String get send_uebung_bereit;
 
+  /// No description provided for @send_kurz.
+  ///
+  /// In de, this message translates to:
+  /// **'Nebel in drei Minuten'**
+  String get send_kurz;
+
+  /// No description provided for @send_kurz_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Jeden Tag ein frischer Fall, für alle derselbe. Nachts kommt jemand und nimmt etwas mit, und du machst, wie es klingt. Danach kommen drei Verdächtige herein. Nur bei einem klingt alles genauso.'**
+  String get send_kurz_text;
+
+  /// No description provided for @send_kurz_zu.
+  ///
+  /// In de, this message translates to:
+  /// **'Nach der ersten Folge darf der Kommissar täglich ins Programm.'**
+  String get send_kurz_zu;
+
+  /// No description provided for @send_kurz_heute.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Fall von heute'**
+  String get send_kurz_heute;
+
+  /// No description provided for @send_kurz_noch.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch ein Fall'**
+  String get send_kurz_noch;
+
+  /// No description provided for @send_kurz_stand.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =1{Ein Kurzkrimi gelöst} other{{n} Kurzkrimis gelöst}}'**
+  String send_kurz_stand(int n);
+
+  /// No description provided for @send_kurz_runde.
+  ///
+  /// In de, this message translates to:
+  /// **'Nebel in drei Minuten. Der Fall von heute, alle machen zusammen die Geräusche.'**
+  String get send_kurz_runde;
+
+  /// No description provided for @abzeichen_stammhoerer.
+  ///
+  /// In de, this message translates to:
+  /// **'Stammhörer'**
+  String get abzeichen_stammhoerer;
+
+  /// No description provided for @abzeichen_stammhoerer_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Löse zwanzig Kurzkrimis mit Kommissar Nebel.'**
+  String get abzeichen_stammhoerer_text;
+
   /// No description provided for @abzeichen_finger.
   ///
   /// In de, this message translates to:
