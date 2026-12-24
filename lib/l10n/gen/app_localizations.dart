@@ -3478,7 +3478,7 @@ abstract class L {
   /// No description provided for @party_zug_wahl_bindung.
   ///
   /// In de, this message translates to:
-  /// **'Die Auswahl bleibt endgültig. Nochmal und Umweg wiederholen nur die Untersuchung, nicht die Entscheidung.'**
+  /// **'Geht der Wurf schief, versuchst du es an derselben Stelle noch einmal.'**
   String get party_zug_wahl_bindung;
 
   /// No description provided for @logo_stamp.

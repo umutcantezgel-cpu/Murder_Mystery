@@ -1952,7 +1952,7 @@ class LEn extends L {
 
   @override
   String get party_zug_wahl_bindung =>
-      'Your choice is final. A second try or a detour repeats only the search, not the decision.';
+      'If the roll goes wrong, you try again in the same spot.';
 
   @override
   String get logo_stamp => 'Unsolved';

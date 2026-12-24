@@ -284,7 +284,7 @@ class _GastErmittlungState extends State<GastErmittlung> {
         if (_option != null) ...[
           const SizedBox(height: MMass.s12),
           Text(s.ui('ui.karte.endgueltig'), style: MPapierSchrift.text),
-          Text(s.ui('ui.zug.wahl_bindung'), style: MPapierSchrift.leise),
+          if (suche) Text(s.ui('ui.zug.wahl_bindung'), style: MPapierSchrift.leise),
           if (suche)
             MHaken(
               key: const ValueKey('gruendlich'),
