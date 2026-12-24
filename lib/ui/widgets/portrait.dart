@@ -56,8 +56,9 @@ class Portrait extends StatelessWidget {
       );
     }
     if (circle) p = ClipOval(child: p);
-    // Große Bilder bestehen aus Tausenden Haaren: nur zeichnen, wenn nötig.
-    if (size >= 240) p = RepaintBoundary(child: p);
+    // Große Bilder bestehen aus Tausenden Haaren: nur zeichnen, wenn nötig. Im Browser liegt ohnehin ein fertiges Foto
+    // bereit, und in einem `AlsBild` bliebe mit eigener Malebene das alte Gesicht stehen.
+    if (size >= 240 && !Schonung.an) p = RepaintBoundary(child: p);
     return SizedBox.square(dimension: size, child: p);
   }
 }
