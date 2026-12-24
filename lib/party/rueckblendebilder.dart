@@ -238,6 +238,60 @@ final Map<String, Map<String, List<Dia>>> _akten = {
   },
 };
 
+/// Je Akte und Täter der Satz, mit dem jedes Bild beginnt (ab 0 gezählt). Deutsch und Englisch
+/// haben gleich viele Sätze.
+const Map<String, Map<String, List<int>>> _saetze = {
+  'gewoelbe': {
+    'merle': [0, 3, 5, 9, 12, 14],
+  },
+  'ravensmoor': {
+    'aerztin': [0, 5, 9, 10],
+    'butler': [0, 4, 6, 9],
+    'neffe': [0, 1, 2, 5, 8],
+    'witwe': [0, 3, 5, 7],
+  },
+  'nachtexpress': {
+    'countess': [0, 3, 4, 6, 9],
+    'secretary': [0, 2, 4, 6, 8],
+    'singer': [0, 1, 2, 5, 7],
+    'watchmaker': [0, 1, 3, 6, 7],
+  },
+  'blue_palm': {
+    'dale': [0, 2, 5, 7],
+    'frank': [0, 2, 5, 6, 7],
+    'sol': [0, 2, 3, 4, 5],
+    'viv': [0, 2, 3, 7, 8, 9],
+  },
+  'sendeschluss': {
+    'bruno': [0, 1, 5, 7, 9],
+    'thea': [0, 1, 6, 8, 9],
+    'vera': [0, 2, 7, 9],
+    'voss': [0, 1, 4, 6, 8, 9],
+  },
+  'abendfrieden': {
+    'gisela': [0, 2, 4, 7, 11],
+    'hannes': [0, 3, 6, 9, 11],
+    'jutta': [0, 2, 6, 10, 11],
+    'ruediger': [0, 3, 6, 9, 10],
+  },
+  'siegel': {
+    'adelheid': [0, 3, 5, 8, 9, 11],
+    'clara': [0, 3, 5, 8, 9, 10],
+    'idris': [0, 4, 6, 9, 10, 12],
+    'konrad': [0, 4, 6, 9, 10, 12],
+  },
+};
+
+/// Der Text der Rückblende, geteilt nach den Bildern: Absatz n erzählt, was Bild n zeigt.
+/// `null` ohne Regie.
+List<String>? rueckblendeAbsaetze(PartyDaten daten, String pfad, String text) {
+  final ab = _saetze[daten.fall]?[pfad];
+  if (ab == null) return null;
+  final beginn = [0, for (final m in RegExp('[.!?][“”"’]?\\s+(?=[A-ZÄÖÜ„“"])').allMatches(text)) m.end];
+  if (ab.last >= beginn.length) return null;
+  return [for (var i = 0; i < ab.length; i++) text.substring(beginn[ab[i]], i + 1 < ab.length ? beginn[ab[i + 1]] : null).trim()];
+}
+
 /// Die Bilder der Rückblende, wenn [pfad] es war; `null` bei Akten mit
 /// Simulation und ohne Regie.
 Diashow? rueckblendebilder(PartyDaten daten, String pfad) {
@@ -253,16 +307,25 @@ Diashow? rueckblendebilder(PartyDaten daten, String pfad) {
 typedef RueckblendeRahmen = Widget Function(BuildContext context, Widget bild, Widget bedienung);
 
 class RueckblendeBilder extends StatefulWidget {
-  const RueckblendeBilder({super.key, required this.daten, required this.show, this.rahmen});
+  const RueckblendeBilder({super.key, required this.daten, required this.show, this.absaetze, this.onBild, this.rahmen});
 
   final PartyDaten daten;
   final Diashow show;
 
+  /// Der Text zu jedem Bild ([rueckblendeAbsaetze]): Ein Bild steht so lange, wie man zum Lesen oder Vorlesen braucht.
+  final List<String>? absaetze;
+
+  /// Dieses Bild ist jetzt zu sehen.
+  final ValueChanged<int>? onBild;
+
   /// Ohne Angabe steht die Bedienung über dem Bild.
   final RueckblendeRahmen? rahmen;
 
-  /// So lange steht ein Bild.
+  /// So lange steht ein Bild, zu dem kein Text gehört.
   static const dauer = Duration(seconds: 9);
+
+  /// So lange liest die Stimme an einem Absatz: gut sechzehn Zeichen je Sekunde.
+  static Duration lesezeit(String absatz) => Duration(milliseconds: (absatz.length * 61).clamp(4500, 26000));
 
   @override
   State<RueckblendeBilder> createState() => _RueckblendeBilderState();
@@ -289,7 +352,7 @@ class _RueckblendeBilderState extends State<RueckblendeBilder> {
 
   void _stellen() {
     _uhr?.cancel();
-    _uhr = _ruhig || _letztes || !_da ? null : Timer(RueckblendeBilder.dauer, _weiter);
+    _uhr = _ruhig || _letztes || !_da ? null : Timer(widget.absaetze == null ? RueckblendeBilder.dauer : RueckblendeBilder.lesezeit(widget.absaetze![_nr]), _weiter);
   }
 
   void _bereit(bool da) {
@@ -300,6 +363,7 @@ class _RueckblendeBilderState extends State<RueckblendeBilder> {
   void _weiter() {
     if (!mounted) return;
     setState(() => _nr = _letztes ? 0 : _nr + 1);
+    widget.onBild?.call(_nr);
     _stellen();
   }
 
