@@ -1,0 +1,42 @@
+nacht chef | Grau steht | Grey Is Standing Still
+datum Dienstag, 12. Jänner 1960 | Tuesday, 12 January 1960
+unter Die Zahlen sind wieder da. Diesmal haben sie Räder. | The numbers are back. This time they are on wheels.
+uhr 22:00
+minuten 60
+start ungar
+ohnewahl
+nurende
+sender chef remise@0 erdberg@12 notten@24 baum@36 musik=peil_traeger
+  chef: Achtung. Neunzehn. Drei. Hektor. | Attention. Nineteen. Three. Hector.
+  ~ motor | Ein Lastwagenmotor. | A lorry engine.
+  chef: Grau steht. Grau steht. | Grey is standing still. Grey is standing still.
+  chef: Einundzwanzig. Fünf. Leopoldine. | Twenty-one. Five. Leopoldine.
+  ~ motor | Ein Lastwagenmotor. | A lorry engine.
+  chef: Nach dem letzten Haus alle in die Garage. Ende. | After the last house everyone to the garage. Over.
+
+> vor
+bertl: Hier Radio Dachboden. Achtung, Funkwagen! Ich hab was mitgeschrieben! | This is Radio Attic. Attention, detector van! I've written something down!
+sperl: Woher kennt der Bub unsere Welle? | How does the boy know our wavelength?
+vrba: Er hat ein Lexikon. | He has an encyclopaedia.
+bertl: Die Zahlenleute sind wieder da. Jetzt ist es ein Mann, und er fährt. Zuerst war er in der Remise, dann ist er lauter geworden. Alle zwölf Minuten ist er woanders. | The number people are back. It's a man now, and he's moving. First he was at the tram depot, then he got louder. Every twelve minutes he is somewhere else.
+sperl: Und wo hört er auf? | And where does he stop?
+bertl: In einer Garage. Das hat er selbst gesagt. | In a garage. He said so himself.
+vrba: Aus dem wird etwas. | That one will go far.
+
+> tuer
+vrba: Eine Spedition mit eigener Garage. Und in der Garage ein Lieferwagen, und im Lieferwagen das halbe Belvedere. | A haulage firm with its own garage. And in the garage a lorry, and in the lorry half the Belvedere.
+chef: Wer sind Sie? | Who are you?
+sperl: Grau. | Grey.
+chef: Grau steht in der Ungargasse. | Grey is standing in Ungargasse.
+vrba: Grau ist umgespritzt worden. | Grey has been repainted.
+sperl: Unbefugter Betrieb einer Sendeanlage in neunundzwanzig Fällen. Das mit den Teppichen erklären Sie bitte den Herren hinter mir. | Unauthorised operation of a transmitter in twenty-nine cases. As for the carpets, please explain them to the gentlemen behind me.
+vrba: Und wo ist die Dame mit dem Tee? | And where is the lady with the tea?
+chef: Im Führerhaus. Sie kann nicht einmal bis zwanzig zählen, ohne dass es jemand mitschreibt. | In the cab. She can't even count to twenty without somebody writing it down.
+
+> nach
+sperl: Ich brauche für das Protokoll noch die Mitschrift des Zeugen. | For the record I still need the notes taken by the witness.
+bertl: Die steht am Rand vom Lexikon. Bei Bär. | They're in the margin of the encyclopaedia. Next to Bear.
+sperl: Dann bringe ich dir das Buch persönlich zurück. Und den zweiten Band. | Then I shall bring the book back in person. And volume two.
+
+> tipp
+vrba: Er fährt Remise, Erdbergstraße, Nottendorfer Gasse. Sie müssen ihm nicht nachfahren. Sie müssen nur wissen, wo er schlafen geht. | He goes depot, Erdbergstrasse, Nottendorfer Gasse. You needn't chase him. You only need to know where he goes to bed.

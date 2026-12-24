@@ -1,0 +1,127 @@
+folge 19 | Donnerstag, 17. März 1960 | Thursday, 17 March 1960
+titel Schleichfahrt | Silent Running
+unter Zweihundert Meter unter dem Meer darf niemand einen Laut geben. Wer zuhört, weiß mehr. | Six hundred feet under the sea nobody may make a sound. Those who listen know more.
+tisch ballon wanne muehle kurbel kuebel telefon kette lineal besteck
+heute ballon | das Boot ächzt | the boat groaning
+heute wanne | man taucht | diving
+heute muehle | der Motor | the engine
+heute kurbel | eine Schiffsschraube | a propeller
+heute kuebel | die Kombüse | the galley
+heute telefon | das Bordtelefon | the boat's telephone
+heute kette | ein Anker | an anchor
+heute lineal | ein Rohr | a pipe
+heute besteck | der Tisch wird gedeckt | the table being laid
+rolle nebel wessely | Herr Nebel, in Pension | Mr Nebel, retired
+rolle fips horn | Fräulein Fips | Miss Fips
+rolle ansage lamprecht | Ansage | Announcer
+rolle stahl pichler -2.5 | Kommandant Stahl | Commander Stahl
+rolle olga kovacs -1.5 | Olga, Kombüse | Olga, galley
+rolle lausch pichler 3 | Horcher Lausch | Lausch, on the hydrophones
+
+> vor
+brandl: Der Herr Navratil kommt heute nicht. | Mr Navratil isn't coming tonight.
+ferdl: Es ist ein Jahr her. Diese Woche. | It's a year ago. This week.
+horn: Und das Blatt? Das neunte? | And the sheet? The ninth one?
+brandl: Ich hab ihn nicht gefragt. Ich hab etwas geschrieben, wo die meiste Zeit niemand einen Laut gibt. | I didn't ask him. I have written something where most of the time nobody makes a sound.
+wessely: Dreißig Minuten Stille. Und ich bekomme dafür die volle Gage. | Thirty minutes of silence. And I get my full fee for it.
+kovacs: Es wird deine beste Rolle. | It will be your finest part.
+lamprecht: Der Sessel neben der Tür bleibt, wo er ist. Zehn Sekunden. | The chair by the door stays where it is. Ten seconds.
+
+> sendung
+musik fipsauf
+ansage: Hier ist das Funkhaus. Sie hören: Fräulein Fips verreist. Heute: Schleichfahrt. | This is Broadcasting House. You are listening to Miss Fips Goes Away. Tonight: Silent Running.
+ansage: Ein Unterseeboot, die „Hecht“. Sie sucht einen versunkenen Schatz, und jemand sucht die „Hecht“. | A submarine, the Pike. She is searching for a sunken treasure, and somebody is searching for the Pike.
+! wanne | Man taucht. | They dive.
+! ballon 3 | Das Boot ächzt. Dreimal, mit jedem Faden tiefer. | The boat groans. Three times, deeper with each fathom.
+nebel: Fips, die Wände reden. | Fips, the walls are talking.
+fips: Sie beschweren sich nur, Herr Kommissar. | They are only complaining, Inspector.
+! muehle an | Der Motor. Er mahlt, bis der Kommandant Ruhe befiehlt. | The engine. It grinds along until the Commander orders silence.
+stahl: Stahl, Kommandant! Über uns fährt die „Hai“! Dreimal haben wir den Schatz beinahe gehabt, dreimal war die „Hai“ zuerst dort! Jemand an Bord verrät uns! | Stahl, Commander! Above us sails the Shark! Three times we nearly had the treasure, three times the Shark got there first! Somebody on board is giving us away!
+olga: Olga. Ich koche. Es gibt Fisch. Es gibt immer Fisch. | Olga. I cook. It is fish. It is always fish.
+lausch: Lausch. Ich sitze an den Kopfhörern. Ich höre einen Hering husten. | Lausch. I sit at the headphones. I can hear a herring cough.
+! kuebel | In der Kombüse ist etwas gefallen. | Something has dropped in the galley.
+olga: Das war der Fisch. | That was the fish.
+stahl: Ruhe im Boot! Schleichfahrt! Wer jetzt einen Laut gibt, wäscht bis Triest ab! | Silence in the boat! Silent running! Whoever makes a sound now does the dishes as far as Trieste!
+! muehle aus | Der Motor steht. | The engine stops.
+! still 4s | Vier Sekunden unter dem Meer. | Four seconds under the sea.
+stahl: Lausch! Was ist oben? | Lausch! What is up there?
+lausch: Nichts, Herr Kommandant. Gar nichts. Das Meer schläft. | Nothing, Commander. Nothing at all. The sea is asleep.
+nebel: Fips, ich habe nicht geatmet. Zählt das als Schwimmen? | Fips, I did not breathe. Does that count as swimming?
+! telefon 1s | Das Bordtelefon. Einmal, kurz. | The boat's telephone. Once, briefly.
+olga: Kombüse. Nein. Fisch. Ja, wieder. | Galley. No. Fish. Yes, again.
+! lineal 2 | Ein Rohr knackt. Zweimal. | A pipe clicks. Twice.
+stahl: Noch einmal! Diesmal ganz still! Auch die Rohre! | Once more! Dead silent this time! The pipes as well!
+ansage: Man hört im ganzen Boot keinen Laut. Und wer jetzt Ohren hat, der hört, was darüber ist. | There is not a sound in the entire boat. And anyone who has ears can now hear what is above it.
+! kurbel an | Weit oben dreht sich eine Schraube. Es ist nicht unsere. | Far above, a propeller is turning. It is not ours.
+stahl: Lausch? | Lausch?
+lausch: Nichts, Herr Kommandant. Alles ruhig. Kein Schiff weit und breit. | Nothing, Commander. All quiet. No ship for miles.
+stahl: Dann ist ja alles gut. | Then all is well.
+! kurbel aus | Die Schraube bleibt stehen. Genau über dem Boot. | The propeller stops. Exactly above the boat.
+! kette 2 | Etwas wird heruntergelassen. Es rasselt am Turm vorbei. | Something is being lowered. It rattles past the conning tower.
+nebel: Fips, da draußen geht ein Anker spazieren. | Fips, there is an anchor out for a walk.
+stahl: Die „Hai“! Wieder die „Hai“! Woher weiß die, wo wir sind? | The Shark! The Shark again! How does she know where we are?
+olga: Ich hab nur den Topf fallen lassen. Das war vorher! | All I did was drop the pot. And that was before!
+stahl: Und ich habe geschrien! Aber das tu ich immer! | And I shouted! But I always do!
+fips: Herr Kommandant, lassen Sie uns noch einmal still sein. Ich möchte etwas hören. | Commander, let us be silent once more. I should like to listen to something.
+! still 5s | Fünf Sekunden. Heute lassen wir die Stelle ein wenig länger. | Five seconds. Tonight we leave the spot a little longer.
+~ knoechel 3 | Es klopft. Das steht in keinem Manuskript. | There is a knock. It is not in anybody's script.
+nebel: Fips. Da klopft jemand. | Fips. Somebody is knocking.
+fips: Wir sind zweihundert Meter unter dem Meer, Herr Kommissar. | We are six hundred feet under the sea, Inspector.
+nebel: Es klopft trotzdem. | They are knocking all the same.
+fips: Dann machen wir auf. | Then we shall open the door.
+ansage: Meine Damen und Herren, es kommt Besuch an Bord. Er kennt den Weg. Es ist ein Platz für ihn frei. | Ladies and gentlemen, there is a visitor coming aboard. He knows the way. There is a seat free for him.
+olga: Haben Sie Hunger? Es gibt Fisch. | Are you hungry? It is fish.
+! frei | Das Boot sagt auch etwas dazu. | The boat has something to say as well.
+  ballon nebel: Es freut sich. Glaube ich. | It is pleased. I think.
+  wanne stahl: Schuhe abtreten! Wir sind doch nicht an Land! | Wipe your feet! We are not on dry land!
+  telefon olga: Kombüse. Ja. Einer mehr. | Galley. Yes. One more.
+  besteck olga: Ich leg schon ein Gedeck dazu. | I am laying another place.
+fips: Gut. Jetzt sind wir vollzählig. Und ich weiß, wer die „Hai“ gerufen hat. Mit einem einzigen Wort. | Good. Now we are all here. And I know who called the Shark. With a single word.
+ansage: Sie haben alles gehört, was es zu hören gab. Hat es jemand an Bord nicht gehört? | You have heard everything there was to hear. Was there somebody on board who did not?
+
+> frage
+ferdl: Er ist da. Schauen Sie nicht hin. Er steht neben ihrem Sessel, mit dem Hut in der Hand. | He is here. Don't look. He is standing next to her chair, with his hat in his hand.
+frage Wer hat das Boot verraten? | Who gave the boat away?
+wer stahl | Kommandant Stahl | Commander Stahl
+wer olga | Olga | Olga
+wer lausch | Horcher Lausch | Lausch
+richtig lausch
+
+> schluss lausch
+fips: Herr Lausch. Sie hören einen Hering husten. | Mr Lausch. You can hear a herring cough.
+lausch: Auf drei Meilen, Fräulein. | At three miles, miss.
+fips: Über uns fuhr ein Schiff. Jeder im Boot hat die Schraube gehört. Jeder am Radio auch. Und Sie haben „nichts“ gesagt. | There was a ship above us. Everyone in this boat heard the propeller. So did everyone at the wireless. And you said "nothing".
+stahl: Verräter! Warum? Für Geld? | Traitor! Why? For money?
+lausch: Auf der „Hai“ fährt meine Schwester. Wir haben seit elf Jahren nicht geredet. Ich hör sie seit elf Jahren über mir hin und her fahren. Ich wollte, dass sie einmal stehen bleibt. | My sister sails on the Shark. We have not spoken for eleven years. For eleven years I have heard her going back and forth above me. I wanted her to stop, just once.
+nebel: Sie ist stehen geblieben. | She has stopped.
+fips: Herr Kommandant, wir tauchen auf. | Commander, let us surface.
+! ballon 2 | Das Boot steigt. Zweimal ächzen, diesmal erleichtert. | The boat rises. Two groans, relieved ones this time.
+! wanne | Oben. | Up.
+
+> schluss stahl
+fips: Herr Kommandant. | Commander.
+stahl: Ich? Ich verrate niemanden! Ich bin ja viel zu laut dafür! | Me? I give nobody away! I am much too loud for it!
+
+> schluss olga
+fips: Frau Olga. | Olga.
+olga: Wegen eines Topfes? Da hat der Motor noch gemahlen! Bei dem Krach hört mich kein Hai! | Over a pot? The engine was still grinding then! With that racket no shark could hear me!
+
+> falsch
+nebel: Hören wir noch einmal hinauf. | Let us listen upwards once more.
+! kurbel an | Die Schraube. Weit oben. | The propeller. Far above.
+lausch: Nichts. Alles ruhig. | Nothing. All quiet.
+! kurbel aus | Sie bleibt stehen. | It stops.
+fips: Das beste Ohr der Marine hört kein Schiff, das wir alle hören. Herr Lausch! | The finest ear in the navy fails to hear a ship that all of us can hear. Mr Lausch!
+
+> abspann
+ansage: Das war: Schleichfahrt. Wir danken Ihnen für Ihr Schweigen. Es war sehr deutlich zu hören. | That was Silent Running. We thank you for your silence. It came through very clearly.
+musik fipsschluss
+
+> nach
+wessely: Wir sind aus. Niemand sagt etwas. | We are off the air. Nobody say anything.
+poldi: Ich hab es im Radio gehört, daheim. Die Stelle, wo nichts ist. Da hab ich den Hut genommen. | I heard it on the wireless, at home. The spot where there is nothing. So I took my hat.
+poldi: Das neunte Blatt. Ich lese es Ihnen vor. „Heute hab ich nichts aufgeschrieben. Heute hab ich nur zugehört.“ | The ninth sheet. I'll read it to you. "Tonight I wrote nothing down. Tonight I only listened."
+horn: Mehr nicht? | Nothing else?
+poldi: Mehr nicht. | Nothing else.
+kovacs: Dann ist das die letzte Folge. Es gibt keine Blätter mehr. | Then this is the last episode. There are no more sheets.
+poldi: Eine noch. Die schreib ich selber. | One more. I'll write that one myself.

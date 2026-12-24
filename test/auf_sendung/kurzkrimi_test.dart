@@ -105,7 +105,7 @@ void main() {
   for (final nr in [1000350, 1000353, 1000356, 2000002, 0]) {
     testWidgets(nr == 0 ? 'Ein selbst geschriebener läuft durch' : '$nr läuft durch, Stufe ${Kurzbuch.stufe(nr)}', (t) async {
       final f = b.folge(nr == 0 ? Kurzplan.wuerfle(b, 7).nummer : nr);
-      final r = Regie(f, p.ensemble, Sprecher.stumm(), uhr: () => t.binding.clock.now().millisecondsSinceEpoch, zufall: math.Random(3)), hand = Spieler(r);
+      final r = Regie(f, p.fuer(f), Sprecher.stumm(), uhr: () => t.binding.clock.now().millisecondsSinceEpoch, zufall: math.Random(3)), hand = Spieler(r);
       if (Platform.environment['ZEIGE'] != null) {
         for (final e in [...f.teile.entries, ...f.schluesse.entries]) {
           printOnFailure('');

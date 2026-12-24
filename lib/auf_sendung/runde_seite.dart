@@ -183,9 +183,9 @@ class _SendungsrundeSeiteState extends State<SendungsrundeSeite> {
 
   Vorgang _neuerVorgang() {
     final p = _programm!, stimmen = [_folge.band, 'sendung_stegreif'];
-    if (!_gastgeber) return _neben = Nebenstelle(_folge, p.ensemble, _fern ? Sprecher(stimmen) : Sprecher.stumm(), plan: _plan!, fern: _fern, sende: _r!.funke, uhr: widget.uhr);
+    if (!_gastgeber) return _neben = Nebenstelle(_folge, p.fuer(_folge), _fern ? Sprecher(stimmen) : Sprecher.stumm(), plan: _plan!, fern: _fern, sende: _r!.funke, uhr: widget.uhr);
     _leitung?.dispose();
-    final r = Regie(_folge, p.ensemble, Sprecher(stimmen), geduld: context.read<MetaStore>().sendungGeduldig, dinge: _plan!.tisch, uhr: widget.uhr);
+    final r = Regie(_folge, p.fuer(_folge), Sprecher(stimmen), geduld: context.read<MetaStore>().sendungGeduldig, dinge: _plan!.tisch, uhr: widget.uhr);
     _leitung = Studioleitung(r, sende: _r!.funke, fern: _fern);
     return r;
   }

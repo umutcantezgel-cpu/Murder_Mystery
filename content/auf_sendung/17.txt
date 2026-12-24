@@ -1,0 +1,116 @@
+folge 17 | Donnerstag, 11. Februar 1960 | Thursday, 11 February 1960
+titel Ballast | Ballast
+unter Fünf Leute in einem Korb, viertausend Meter über Kärnten. Und einer wirft das Falsche ab. | Five people in one basket, thirteen thousand feet above Carinthia. And one of them throws out the wrong thing.
+tisch zello handschuh staerke korken kurbel kuebel hupe glocke wecker
+heute zello | der Brenner | the burner
+heute handschuh | ein Ballon aus Seide | a silk balloon
+heute staerke | ein Sandsack | a sandbag
+heute korken | ein Ohr geht auf | an ear popping
+heute kurbel | eine Bö | a gust
+heute kuebel | eine Thermosflasche | a thermos flask
+heute hupe | ein anderer Ballon | another balloon
+heute glocke | ein Dorf, tief unten | a village, far below
+heute wecker | ein Wecker. Wieso? | an alarm clock. Why?
+rolle nebel wessely | Herr Nebel, in Pension | Mr Nebel, retired
+rolle fips horn | Fräulein Fips | Miss Fips
+rolle ansage lamprecht | Ansage | Announcer
+rolle baron pichler -2 | Baron Wolkenstein | Baron Wolkenstein
+rolle ikaria kovacs 1 | Fräulein Ikaria | Miss Ikaria
+rolle blei pichler 2.5 | Herr Blei | Mr Blei
+
+> vor
+wessely: Ich habe Höhenangst. | I am afraid of heights.
+horn: Wir stehen im zweiten Stock, Raoul. | We are on the second floor, Raoul.
+wessely: Eben. | Precisely.
+poldi: Rücken Sie ein Stück. Ich steh heut neben Ihnen. Nicht, weil Sie es brauchen. Vom Sessel aus seh ich nichts. | Move over a little. I'll stand next to you tonight. Not because you need it. I can't see a thing from over by the chair.
+ferdl: Er ist am Tisch! Seit April das erste Mal! | He's at the table! The first time since April!
+poldi: Ich mach nur das Ohr. Wenn man steigt, macht es Plopp. Das ist bei jedem Menschen gleich, das müssen Sie einmal gemacht haben. | I just want to show you the ear. When you go up, it goes pop. It's the same for everyone, you have to have done it once.
+~ korken | Poldi zeigt, wie ein Ohr aufgeht. | Poldi shows you what an ear sounds like when it opens.
+lamprecht: Zehn Sekunden. | Ten seconds.
+
+> sendung
+musik fipsauf
+ansage: Hier ist das Funkhaus. Sie hören: Fräulein Fips verreist. Heute: Ballast. | This is Broadcasting House. You are listening to Miss Fips Goes Away. Tonight: Ballast.
+ansage: Die große Alpenfahrt der Ballone. Im Korb der „Isabella“ stehen fünf Leute, zwei Koffer und ein silberner Pokal. | The great balloon race across the Alps. In the basket of the Isabella there are five people, two suitcases and a silver cup.
+! zello an | Der Brenner. Er faucht, bis man hoch genug ist. | The burner. It hisses until they are high enough.
+baron: Wolkenstein, Ihr Pilot! Der Pokal wiegt zwanzig Kilo! Er gehört dem, der zuerst in Triest ist! Im Moment also dem Wind! | Wolkenstein, your pilot! The cup weighs three stone! It belongs to whoever reaches Trieste first! For the moment, then, to the wind!
+! handschuh 3 | Der Ballon schlägt mit dem Stoff. Dreimal, wie sehr große Flügel. | The balloon flaps its silk. Three times, like very large wings.
+nebel: Fips, wir verlassen den Boden. Ohne mich zu fragen. | Fips, we are leaving the ground. Nobody asked me.
+! korken | Die Ohren gehen auf. Einmal, denn man steigt. | Everyone's ears open. Once, because they are rising.
+fips: Haben Sie das gespürt, Herr Kommissar? Es macht Plopp, sobald wir steigen. | Did you feel that, Inspector? It goes pop as soon as we rise.
+! zello aus | Der Brenner geht aus. Oben ist es still. | The burner goes out. Up here it is quiet.
+! still 4s | Vier Sekunden Himmel. Und eine Stelle, die frei bleibt. | Four seconds of sky. And a spot that stays free.
+! glocke 2 | Tief unten läutet ein Dorf. Zweimal. | Far below, a village rings its bell. Twice.
+ikaria: Ikaria. Fliegerin. Mein Flugzeug hat man mir weggenommen, jetzt mache ich es so. | Ikaria. Aviator. They took my aeroplane away, so now I do it like this.
+blei: Blei. Versicherungen. Ich bin beruflich hier. Ich warte, dass etwas passiert. | Blei. Insurance. I am here on business. I am waiting for something to happen.
+baron: Wir sinken! Ballast abwerfen! Jeder einen Sandsack, und immer nacheinander! | We are sinking! Drop ballast! One sandbag each, and one after the other!
+! staerke | Der Baron wirft einen Sandsack ab. | The Baron drops a sandbag.
+! korken | Man steigt. Die Ohren merken es. | They rise. Their ears can tell.
+! staerke | Fräulein Ikaria wirft einen Sandsack ab. | Miss Ikaria drops a sandbag.
+! korken | Man steigt. | They rise.
+! staerke | Herr Blei wirft einen Sandsack ab. | Mr Blei drops a sandbag.
+! still 3s | Hier steht nichts. Die Ohren haben Pause. | There is nothing here. The ears are taking a break.
+nebel: Fips, mein Koffer. Er ist schwerer geworden. | Fips, my suitcase. It has got heavier.
+fips: Das ist die dünne Luft, Herr Kommissar. | That is the thin air, Inspector.
+! kurbel an | Eine Bö. Sie bleibt, bis man über den Berg ist. | A gust. It stays until they are across the mountain.
+baron: Alles festhalten! Köpfe einziehen! Augen zu, wenn es hilft! | Hold on to something! Heads down! Close your eyes, if it helps!
+! kuebel | Die Thermosflasche überlebt es nicht. | The thermos flask does not survive.
+! kurbel aus | Die Bö ist vorbei. | The gust has passed.
+ikaria: Der Pokal! Wo ist der Pokal? | The cup! Where is the cup?
+baron: Er stand hier! Eben noch! Zwanzig Kilo Silber! | It was standing here! A moment ago! Three stone of silver!
+blei: Über Bord gegangen. Wie traurig. In der Bö. Ich nehme den Schaden sofort auf. | Gone overboard. How sad. In that gust. I shall take down the particulars at once.
+nebel: Wenn zwanzig Kilo hinausfallen, Fips, was tun wir dann? | If three stone fall out, Fips, what do we do then?
+fips: Wir steigen. Und? | We rise. And did we?
+! still 3s | Alle horchen in sich hinein. Es macht nicht Plopp. | Everyone listens to their own ears. Nothing goes pop.
+fips: Der Pokal ist noch im Korb. | The cup is still in the basket.
+! hupe | Ein anderer Ballon grüßt im Vorbeifahren. | Another balloon says hello in passing.
+! frei | Etwas im Korb gibt ein Geräusch von sich. | Something in the basket makes a noise.
+  korken nebel: Mein Ohr. Mit Verspätung. | My ear. Running late.
+  staerke blei: Nichts! Da ist nichts! Das ist nur Sand! Wieso ist da Sand? | Nothing! There is nothing there! That is only sand! Why should there be sand?
+  handschuh baron: Isabella, ruhig, Mädchen. Sie mag Triest nicht. | Isabella, easy, girl. She does not care for Trieste.
+  wecker ikaria: Wer nimmt einen Wecker mit in den Himmel? | Who takes an alarm clock into the sky?
+fips: Drei Säcke sind geflogen. Aber nicht jeder hat gewogen, was er wiegen sollte. | Three bags went over the side. But not every one of them weighed what it should.
+ansage: Zweimal hat es Plopp gemacht. Beim dritten Sack nicht. Was sagt Ihnen das? | It went pop twice. It did not for the third bag. What does that tell you?
+
+> frage
+poldi: Man wirft etwas hinaus, und man steigt. Wenn man nicht steigt, dann hat man nichts hinausgeworfen. | You throw something out and you rise. If you don't rise, you haven't thrown out anything.
+frage Wer hat den Pokal versteckt? | Who hid the cup?
+wer baron | Baron Wolkenstein | Baron Wolkenstein
+wer ikaria | Fräulein Ikaria | Miss Ikaria
+wer blei | Herr Blei | Mr Blei
+richtig blei
+
+> schluss blei
+fips: Herr Blei. Sie haben einen Sack abgeworfen, und wir sind nicht gestiegen. | Mr Blei. You dropped a bag, and we did not rise.
+blei: Vielleicht war er etwas leichter. | It may have been on the light side.
+fips: Er war leer. Der Pokal steckt in dem Sandsack, der da außen hängt. | It was empty. The cup is inside the sandbag hanging over there.
+nebel: Und wo ist dann der Sand? | Then where is the sand?
+! staerke 3 | Herr Nebel hebt seinen Koffer. Es rieselt, dreimal. | Mr Nebel lifts his suitcase. It trickles, three times.
+fips: Es war doch nicht die dünne Luft, Herr Kommissar. | It was not the thin air after all, Inspector.
+blei: Er ist mit fünfzigtausend Schilling versichert! Ich habe die Polizze selbst geschrieben! Es ist nie etwas passiert, in dreißig Jahren nicht! | It is insured for fifty thousand schillings! I wrote the policy myself! Nothing ever happened, not in thirty years!
+baron: Sie steigen in Triest aus, Herr Blei. Oder jetzt. | You get out in Trieste, Mr Blei. Or now.
+
+> schluss baron
+fips: Herr Baron. | Baron.
+baron: Bei meinem Sack hat es Plopp gemacht! In fünf Köpfen! | When I dropped mine, it went pop! In five heads!
+
+> schluss ikaria
+fips: Fräulein Ikaria. | Miss Ikaria.
+ikaria: Ich will Flugzeuge, keine Pokale. Und mein Sack war voll. Sie haben es gehört. | I want aeroplanes, not cups. And my bag was full. You heard it.
+
+> falsch
+nebel: Werfen wir den dritten noch einmal ab. | Let us drop the third one again.
+! staerke | Der Sack von Herrn Blei. | Mr Blei's bag.
+! still 2s | Und kein Plopp. | And no pop.
+fips: Ein leerer Sack. Der Pokal war im vollen. Herr Blei! | An empty bag. The cup was in the full one. Mr Blei!
+
+> abspann
+ansage: Das war: Ballast. Die „Isabella“ landete als Dritte. Herr Nebel stieg als Erster aus. | That was Ballast. The Isabella came in third. Mr Nebel was the first to get out.
+musik fipsschluss
+
+> nach
+poldi: Das siebente Blatt. „Fünf Tauben. Wenn man die Augen zumacht, fliegt man mit.“ | The seventh sheet. "Five pigeons. If you close your eyes, you fly along."
+wessely: Ich hatte die Augen zu. Es stimmt. | I had mine closed. It is true.
+poldi: Sie hat immer die Augen zugehabt, wenn das Licht rot war. Ich hab geglaubt, sie schläft. | She always had her eyes closed when the light was red. I thought she was asleep.
+ferdl: Herr Navratil, Ihre Hände. | Mr Navratil, your hands.
+poldi: Was ist mit ihnen? Ach so. Sie falten einen Handschuh. Das machen sie von selber. | What about them? Oh. They are folding a glove. They do it by themselves.

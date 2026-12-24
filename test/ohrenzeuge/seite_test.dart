@@ -8,10 +8,12 @@ import 'package:mordakte/meta/meta_store.dart';
 import 'package:mordakte/ohrenzeuge/band.dart';
 import 'package:mordakte/ohrenzeuge/band_seite.dart';
 import 'package:mordakte/ohrenzeuge/kisten.dart';
+import 'package:mordakte/ohrenzeuge/ohrenzeuge_seite.dart';
 import 'package:mordakte/ohrenzeuge/wuerfel.dart';
 import 'package:provider/provider.dart';
 
 void main() {
+  setUpAll(Kisten.laden);
   final kisten = [for (final (i, n) in Kisten.namen.indexed) Kisten.lies(File('content/ohrenzeuge/$n.txt').readAsStringSync(), i)];
 
   testWidgets('das erste Band: Schuhe in die Spuren legen, antworten, Licht an', (t) async {
@@ -52,6 +54,37 @@ void main() {
     expect(fertig, isTrue);
     expect(meta.baender['laden.1'], 2);
     expect(find.text('Licht an!'), findsOneWidget);
+  });
+
+  test('ein loses Band findet man an seinem Fund wieder', () {
+    expect(LoseBaender.ausFund(LoseBaender.fund(4711, 4)), (4711, 4));
+    for (final falsch in [null, '', '0.4', '4711', '4711.8', '4711.4.1', 'x.1', '100000.1']) {
+      expect(LoseBaender.ausFund(falsch), isNull, reason: '$falsch');
+    }
+  });
+
+  testWidgets('ein geschicktes Band liegt gleich im Gerät', (t) async {
+    t.view
+      ..physicalSize = const Size(1440, 2200)
+      ..devicePixelRatio = 1;
+    addTearDown(t.view.reset);
+    await t.pumpWidget(ChangeNotifierProvider.value(
+      value: MetaStore.memory(),
+      child: MaterialApp(
+        locale: const Locale('de'),
+        localizationsDelegates: L.localizationsDelegates,
+        supportedLocales: L.supportedLocales,
+        home: const OhrenzeugeSeite(fund: '4711.2', von: ' Anna ', zurueck: '/'),
+      ),
+    ));
+    for (var i = 0; i < 20 && find.byType(BandSeite).evaluate().isEmpty; i++) {
+      await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 10)));
+      await t.pump(const Duration(milliseconds: 100));
+    }
+    final (kiste, band) = LoseBaender.lose(kisten, 4711, 2);
+    final seite = t.widget<BandSeite>(find.byType(BandSeite));
+    expect(seite.band.zeilen, band.zeilen);
+    expect(seite.titel, '${kiste.name.text}, Fund von Anna');
   });
 
   for (final sprache in ['de', 'en']) {

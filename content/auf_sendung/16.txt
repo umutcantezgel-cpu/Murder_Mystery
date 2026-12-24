@@ -1,0 +1,113 @@
+folge 16 | Donnerstag, 21. Jänner 1960 | Thursday, 21 January 1960
+titel Der Trommler hört nicht auf | The Drummer Won't Stop
+unter Ein Zirkus im Winterquartier. Jeder hier hat seinen eigenen Takt. | A circus in its winter quarters. Everyone here has a beat of their own.
+tisch bretter hupe lineal knoechel kette korken staerke tuer besteck
+heute bretter | ein Trommler | a drummer
+heute hupe | ein Clown | a clown
+heute lineal | eine Peitsche | a whip
+heute knoechel | es klopft. Wer? | a knock. Whose?
+heute kette | eine Uhrkette | a watch chain
+heute korken | eine kleine Kanone | a small cannon
+heute staerke | Schritte im Schnee | steps in the snow
+heute tuer | ein Zirkuswagen | a circus wagon
+heute besteck | etwas aus Gold | something golden
+rolle nebel wessely | Herr Nebel, in Pension | Mr Nebel, retired
+rolle fips horn | Fräulein Fips | Miss Fips
+rolle ansage lamprecht | Ansage | Announcer
+rolle direktor pichler -1 | Direktor Bellini | Director Bellini
+rolle august pichler 3.5 | Clown August | August the clown
+rolle ramona kovacs 0 | Ramona, Löwen | Ramona, lions
+
+> vor
+~ knoechel 3 | An der Studiotür klopft es, dreimal. | Three knocks at the studio door.
+ferdl: Dreimal. Das ist der Herr Navratil. Schnell, bevor er hereinkommt: Er darf diese Woche nicht ins Archiv. | Three knocks. That's Mr Navratil. Quick, before he comes in: he mustn't go down to the archive this week.
+horn: Warum nicht? | Why not?
+ferdl: Weil ich seine Bänder heroben hab. Alle sechs Kisten. Ich klebe. Fragen Sie nicht. | Because I have got his tapes up here. All six boxes. I'm splicing. Don't ask.
+poldi: Was ist denn hier so still? | What's everybody so quiet about?
+wessely: Kunst, Herr Navratil. | Art, Mr Navratil.
+poldi: Heute wird nachgemacht. Zuerst hören Sie einen Takt, dann klopfen Sie ihn genauso. Nicht schneller, nicht schöner. Genauso. | Tonight you copy. First you hear a beat, then you tap it the same way. Not faster, not prettier. The same.
+lamprecht: Zehn Sekunden. | Ten seconds.
+
+> sendung
+musik fipsauf
+ansage: Hier ist das Funkhaus. Sie hören: Fräulein Fips verreist. Heute: Der Trommler hört nicht auf. | This is Broadcasting House. You are listening to Miss Fips Goes Away. Tonight: The Drummer Won't Stop.
+ansage: Zirkus Bellini, im Winterquartier bei Pressbaum. Es schneit durch das Zelt, und geprobt wird trotzdem. | Bellini's Circus, in its winter quarters near Pressbaum. It is snowing through the tent, and they are rehearsing all the same.
+! bretter an | Der Trommler. Er trommelt, bis ihn jemand bittet, aufzuhören. | The drummer. He drums until somebody asks him to stop.
+nebel: Fips! Kann der auch leiser? | Fips! Can he do that more softly?
+fips: Er kann nur weiter, Herr Kommissar! | He can only do more of it, Inspector!
+direktor: Bellini! Direktor! Treten Sie näher! Hier hat jeder seinen eigenen Takt! Der Trommler hat ihn von seinem Vater, und der hat auch nie aufgehört! | Bellini! Director! Step right up! Everyone here has a beat of their own! The drummer got his from his father, and he never stopped either!
+! bretter aus | Der Trommler hört auf. | The drummer stops.
+nebel: Danke. | Thank you.
+! still 3s | Drei Sekunden. Sie wissen schon, für wen. | Three seconds. You know who for.
+august: August! Clown! Ich rede nicht viel, ich hupe! | August! Clown! I don't talk much, I honk!
+! hupe 3 takt 3-8 | Der Clown grüßt. | The clown says hello.
+ramona: Ramona. Ich habe sechs Löwen und keine Geduld. | Ramona. I have six lions and no patience.
+! lineal 3 takt 8-3 | Die Peitsche. | The whip.
+direktor: Und ich! Bellini! Ich lasse immer die Uhrkette klimpern, damit alle wissen, dass ich komme! | And I! Bellini! I always jingle my watch chain, so that everyone knows I am coming!
+! kette 3 takt 5-5 | Seine Uhrkette. | His watch chain.
+fips: Und was fehlt Ihnen, Herr Direktor? | And what are you missing, Director?
+direktor: Das Bärtchen vom starken Mann! Es ist aus echtem Gold! Er trägt es nur bei der Vorstellung! | The strong man's moustache! It is solid gold! He wears it only for the show!
+! korken | Die kleine Kanone. Sie wird heute nur mit einem Korken geladen. | The small cannon. Tonight it is loaded with nothing but a cork.
+august: Das war der Hans. Er übt das Fliegen. | That was Hans. He is practising how to fly.
+ansage: Es wird Nacht im Zirkus. Im Wagen Nummer vier liegt Herr Nebel wach, zwischen zwei Koffern. | Night falls on the circus. In wagon number four Mr Nebel lies awake, between two suitcases.
+! staerke 4 | Schritte im Schnee, vier. Nicht zu erkennen, wer. | Steps in the snow, four. No telling whose.
+! knoechel 3 takt 8-3 | Jemand klopft an den Nachbarwagen. | Somebody knocks at the next wagon.
+! tuer | Die Wagentür geht auf. | The wagon door opens.
+nebel: Fips! Nebenan ist gerade jemand zum starken Mann hinein! | Fips! Somebody has just gone in to the strong man, next door!
+fips: Haben Sie jemanden gesehen? | Did you see anybody?
+nebel: Ich habe es gehört. Er hat geklopft, und ihm wurde aufgemacht. Der starke Mann kannte das Klopfen. | I heard it. There was a knock, and he was let in. The strong man knew the knock.
+! besteck 2 | Etwas Kleines aus Metall fällt auf den Wagenboden. | Something small made of metal drops on the wagon floor.
+! staerke 4 | Dieselben Schritte zurück. Vier. | The same steps, going back. Four.
+ansage: Am Morgen steht der starke Mann ohne Bart vor dem Spiegel und erkennt sich nicht. | In the morning the strong man stands before the mirror without his moustache and does not recognise himself.
+direktor: Er sagt nichts! Er schweigt wie ein Schrank! Er schützt jemanden! | He won't talk! He is as silent as a wardrobe! He is shielding somebody!
+august: Ich hab geschlafen. Mit Nase. | I was asleep. With my nose on.
+ramona: Ich war bei den Löwen. Fragen Sie sie. Einzeln. | I was with the lions. Ask them. One at a time.
+direktor: Ich habe Rechnungen gezählt. Es werden immer mehr, wenn man nicht hinschaut! | I was counting bills. They multiply when you look away!
+! frei | Hinter dem Vorhang wartet die nächste Nummer. | Behind the curtain the next act is waiting.
+  hupe august: Die war nicht von mir. Die war von der Ente. | That one wasn't mine. That one was the duck's.
+  lineal ramona: Wer hat meine Peitsche? Hinlegen! Sofort! Nicht Sie, der Löwe! | Who has my whip? Down! At once! Not you, the lion!
+  korken direktor: Hans ist gelandet. Es geht ihm gut. Dem Klavier nicht. | Hans has landed. He is well. The piano is not.
+  kette nebel: Das ist die Kette vom Direktor. Oder vom Elefanten. | That is the Director's chain. Or the elephant's.
+fips: Hier hat jeder seinen eigenen Takt. Auch beim Klopfen. Auch in der Nacht. | Everyone here has a beat of their own. When they knock as well. At night as well.
+ansage: Drei Takte am Abend, einer in der Nacht. Welcher war es? | Three beats in the evening, one in the night. Which was it?
+
+> frage
+poldi: Sie haben ihn selbst geklopft. Zweimal. Die Hand merkt sich so etwas länger als der Kopf. | You tapped it yourself. Twice. The hand remembers that sort of thing longer than the head does.
+frage Wer hat nachts beim starken Mann geklopft? | Who knocked at the strong man's door at night?
+wer direktor | Direktor Bellini | Director Bellini
+wer august | Clown August | August the clown
+wer ramona | Ramona | Ramona
+richtig ramona
+
+> schluss ramona
+fips: Ramona. Lassen Sie bitte noch einmal die Peitsche hören. | Ramona. Let us hear the whip once more, please.
+! lineal 3 takt 8-3 | Die Peitsche. | The whip.
+nebel: Das ist es! So hat es geklopft! | That is it! That was the knock!
+ramona: Na gut. Er hat mir den Bart gegeben. Freiwillig. | Very well. He gave me the moustache. Of his own free will.
+direktor: Gegeben? Er liebt diesen Bart! | Gave it to you? He loves that moustache!
+ramona: Mich auch. Er kratzt nur. Und bis zur Hochzeit sind es noch acht Tage. | He loves me, too. It scratches, that's all. And the wedding is only eight days off.
+fips: Der starke Mann schweigt, weil er rot wird. | The strong man is silent because he is blushing.
+! hupe 3 takt 3-8 | Der Clown gratuliert. | The clown offers his congratulations.
+
+> schluss direktor
+fips: Herr Direktor. | Director.
+direktor: Ich stehle nicht in meinem eigenen Zirkus! Ich zahle hier nur nicht! | I do not steal in my own circus! I merely do not pay!
+
+> schluss august
+fips: August. | August.
+august: Wenn ich klopfe, dann lacht einer. Hat jemand gelacht? | When I knock, somebody laughs. Did anybody laugh?
+
+> falsch
+nebel: So hat es geklopft, heute Nacht. | This was the knock I heard last night.
+! knoechel 3 takt 8-3 | Das Klopfen. | The knock.
+fips: Den Takt kennen die Löwen auch. Es ist der von der Peitsche. Ramona! | The lions know that beat, too. It is the beat of the whip. Ramona!
+
+> abspann
+ansage: Das war: Der Trommler hört nicht auf. Er hat inzwischen wieder angefangen. | That was The Drummer Won't Stop. He has meanwhile started again.
+musik fipsschluss
+
+> nach
+poldi: Das sechste Blatt. „Der Zug war heute ein Trommler, der nicht mehr aufhören kann. Ich kenn so einen.“ | The sixth sheet. "Tonight the train was a drummer who can't stop any more. I know one like that."
+kovacs: Damit sind Sie gemeint, Herr Navratil. | She meant you, Mr Navratil.
+poldi: Ich trommle beim Suppenessen. Dreißig Jahre lang hat sie mir den Löffel weggenommen. | I drum when I eat my soup. For thirty years she took the spoon out of my hand.
+poldi: Jetzt trommle ich, und keiner nimmt ihn mir weg. Es macht gar keinen Spaß. | Now I drum, and nobody takes it away. It's no fun at all.

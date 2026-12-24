@@ -73,3 +73,52 @@ abbruch zello fips: Herr Kommissar, das Feuer geht aus. Soll ich blasen? | Inspe
 abbruch bretter nebel: Der Zug steht. Auf offener Strecke. Zu dieser Stunde. | The train has stopped. Between stations. At this hour.
 abbruch muehle fips: Der Motor ist abgestorben, Herr Kommissar. Wir rollen nur noch. | The engine has died, Inspector. We are merely rolling.
 abbruch wecker nebel: Es tickt nicht mehr. Das ist entweder sehr gut oder sehr schlecht. | It has stopped ticking. That is either very good or very bad.
+
+// Dasselbe für „Fräulein Fips verreist“ (Folge 11 bis 20). Dort klingt nichts mehr wie gelernt, darum sagen sie nie, was es ist.
+falsch2 kokos nebel: Da klopft etwas Hohles. Der Koffer oder ich. | Something hollow is knocking. The suitcase, or me.
+falsch2 kokos fips: Haben Sie wieder Kokosnüsse eingepackt, Herr Kommissar? | Have you been packing coconuts again, Inspector?
+falsch2 blech nebel: Fips, das war groß. Was immer es war, wir haben es nicht im Gepäck. | Fips, that was large. Whatever it was, it is not in our luggage.
+falsch2 blech fips: Das steht nicht im Reiseführer, Herr Kommissar. | That is not in the guidebook, Inspector.
+falsch2 erbsen nebel: Es rieselt. In einem der Koffer, oder in mir. | Something is trickling. In one of the suitcases, or in me.
+falsch2 kurbel nebel: Es zieht, Fips. Überall, wo wir hinfahren, zieht es. | There is a draught, Fips. There is a draught wherever we go.
+falsch2 zello nebel: Wer packt da mitten im Fall ein Butterbrot aus? | Who is unwrapping a sandwich in the middle of a case?
+falsch2 sellerie nebel: Das war mein Rücken. Ich habe gesagt, der Koffer ist zu schwer. | That was my back. I told you the suitcase was too heavy.
+falsch2 handschuh nebel: Etwas flattert. Es sind hoffentlich die Fahrkarten. | Something is flapping. I do hope it is the tickets.
+falsch2 staerke nebel: Es knirscht, Fips. Ich bin auf etwas getreten, das nicht hierher gehört. | It crunched, Fips. I have stepped on something that does not belong here.
+falsch2 herr nebel: Da geht jemand. In meinen Schuhen, wenn ich mich nicht irre. | Someone is walking about. In my shoes, unless I am mistaken.
+falsch2 herr fips: Da reist uns einer nach, Herr Kommissar. Oder voraus. | Someone is travelling after us, Inspector. Or ahead of us.
+falsch2 dame nebel: Das waren Sie, Fips. Nein? Dann haben wir Gesellschaft. | That was you, Fips. No? Then we have company.
+falsch2 stock nebel: Jemand klopft auf den Boden. Der Boden ist unschuldig. | Someone is rapping on the floor. The floor is innocent.
+falsch2 knoechel nebel: Es klopft. Fips, ich bin in Pension. Machen Sie auf. | There is a knock. Fips, I am retired. You answer it.
+falsch2 tuer nebel: Eine Tür. Fips, hier gibt es gar keine Tür. | A door. Fips, there is no door here at all.
+falsch2 tuer fips: Es ist jemand hinausgegangen, Herr Kommissar. Nur von wo? | Somebody has gone out, Inspector. But out of where?
+falsch2 telefon nebel: Meine Mutter. Sie findet mich überall. | My mother. She finds me everywhere.
+falsch2 kuebel nebel: Das war das Reiseandenken. Es war ohnehin hässlich. | That was the souvenir. It was ugly in any case.
+falsch2 lineal nebel: Das war der Kofferriemen. Wir haben noch einen. | That was the suitcase strap. We have one left.
+falsch2 kette nebel: Es rasselt. Ich habe nichts angefasst, Fips. | Something rattled. I touched nothing, Fips.
+falsch2 saege nebel: Fips, summen Sie? Jemand summt. | Fips, are you humming? Somebody is humming.
+falsch2 ballon nebel: Es quietscht. Das sind meine neuen Schuhe. | It squeaks. Those are my new shoes.
+falsch2 besteck nebel: Das Silberbesteck. Fips, ich kann das erklären. | The silver cutlery. Fips, I can explain.
+falsch2 wanne nebel: Etwas ist ins Wasser gefallen. Beten Sie, dass es nicht der Koffer war. | Something has fallen into the water. Pray it was not the suitcase.
+falsch2 bretter nebel: Fips, laufen Sie nicht so. Ach, Sie stehen ja. | Fips, do not run like that. Oh, you are standing still.
+falsch2 hupe nebel: Wer war das? Ich nicht. Ich sage immer Entschuldigung. | Who was that? Not me. I always say excuse me.
+falsch2 korken nebel: Da wird schon gefeiert, Fips. Wir haben doch noch niemanden. | They are celebrating already, Fips. And we have not caught anyone yet.
+falsch2 muehle nebel: Etwas mahlt. Wenn das der Kaffee ist, bin ich dabei. | Something is grinding. If that is coffee, count me in.
+falsch2 wecker nebel: Mein Koffer tickt. Er will aufstehen. | My suitcase is ticking. It wants to get up.
+falsch2 schluessel nebel: Das sind die Kofferschlüssel. Ich habe sie überall gesucht. | Those are the suitcase keys. I have been looking everywhere.
+falsch2 glocke nebel: Es läutet. Gibt es endlich Essen? | A bell. Is it time to eat at last?
+fehlt2 * nebel: Fips, ich habe nichts gehört. Und ich habe sehr gut aufgepasst. | Fips, I heard nothing. And I was paying close attention.
+fehlt2 * fips: Merken Sie sich das, Herr Kommissar: An dieser Stelle war nichts. | Make a note of that, Inspector: there was nothing at this point.
+fehlt2 * nebel: In diesem Land geschehen die Dinge lautlos. Das ist die Höflichkeit. | In this country things happen without a sound. It is a matter of manners.
+fehlt2 * fips: Das kommt sicher noch. Mit dem nächsten Schiff. | I am sure it will come. On the next boat.
+fehlt2 * nebel: Hören Sie, wie leise das war? Das macht die Entfernung von zu Hause. | Did you hear how quiet that was? It comes of being so far from home.
+zuviel2 * nebel: Einmal weniger hätte für mich auch gereicht. | One fewer would have done for me.
+zuviel2 * fips: Im Ausland ist man großzügig, Herr Kommissar. | They are generous abroad, Inspector.
+zuviel2 * nebel: Ich habe mitgezählt, Fips. Ich habe jetzt keine Finger mehr. | I have been counting, Fips. I have run out of fingers.
+abbruch2 * nebel: Jetzt hat es aufgehört. Wir waren doch noch gar nicht fertig. | Now it has stopped. But we had not finished.
+abbruch2 * fips: Es macht eine Pause, Herr Kommissar. Wir machen keine. | It is taking a break, Inspector. We are not.
+abbruch2 * nebel: Da ist jemandem die Puste ausgegangen. Mir auch. | Somebody has run out of breath. So have I.
+takt2 * nebel: Das war ein anderer Takt, Fips. Noch einmal, bitte. | That was a different beat, Fips. Once more, please.
+takt2 * fips: Ich habe es anders im Ohr. Hören wir noch einmal hin. | I have it differently in my ear. Let us listen once more.
+takt2 * nebel: Beinahe. So klopft mein Zahnarzt. Noch einmal. | Nearly. That is how my dentist knocks. Once more.
+takt2 * fips: Noch einmal, ganz ruhig. Es läuft uns nicht davon. | Once more, nice and calm. It will not run away.

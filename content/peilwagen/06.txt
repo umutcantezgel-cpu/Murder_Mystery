@@ -1,0 +1,51 @@
+nacht novotny | Der Abendbericht | The Evening Report
+datum Dienstag, 24. November 1959 | Tuesday, 24 November 1959
+unter Einer erzählt der Stadt, wie sie heute geklungen hat. | A man tells the city how it sounded today.
+uhr 18:40
+minuten 28
+start markthalle
+sender novotny schlacht musik=
+  novotny: Guten Abend. Hier ist der Bericht für alle, die heute nicht hinausgekommen sind. | Good evening. Here is the report for all those who could not get out today.
+  novotny: Der Wind kommt von St. Marx. Man hört die Rinder, aber man riecht sie nicht. Ein schöner Tag. | The wind is from St. Marx. You can hear the cattle, but you cannot smell them. A beautiful day.
+  ~ rinder | Rinder, nicht weit weg. | Cattle, not far off.
+  novotny: Frau Swoboda hat neue Absätze. Der linke sitzt besser. | Mrs Swoboda has new heels. The left one fits better.
+  novotny: Gegenüber übt jemand Geige. Seit September. Es wird. | Somebody across the way is practising the violin. Since September. It is coming along.
+  novotny: Ein grauer Wagen mit einem kaputten Keilriemen fährt im Kreis. Er gehört der Post. | A grey van with a worn fan belt is driving in circles. It belongs to the Post Office.
+  novotny: Der Schnee kommt am Donnerstag. Die Dachrinnen sagen es schon. | The snow will come on Thursday. The gutters are already saying so.
+
+> vor
+sperl: Er sendet nur achtundzwanzig Minuten. Wir haben keine Zeit für schöne Umwege. | He is only on the air for twenty-eight minutes. We have no time for scenic routes.
+vrba: Ich fahre nie schöne Umwege. Ich bin Straßenbahn gefahren. | I never take scenic routes. I drove a tram.
+sperl: Woher weiß er eigentlich, welche Farbe unser Wagen hat? | How does he know what colour our van is, anyway?
+vrba: Wer weiß, was er noch alles weiß. | Who knows what else he knows.
+
+> tuer
+novotny: Kommen Sie herein, bevor Sie läuten. Die Glocke ist ein Fis, das hält niemand aus. | Come in before you ring. The bell is an F sharp, nobody can bear it.
+novotny: Sie sind zu dritt. Der Herr hat drei Bleistifte in der Tasche, die Dame hat feste Schuhe, und jemand hält die Luft an. | There are three of you. The gentleman has three pencils in his pocket, the lady has sturdy shoes, and somebody is holding their breath.
+novotny: Ich mache Licht. Für Sie. | I'll put the light on. For you.
+sperl: Sie sind blind. | You are blind.
+novotny: Ich bin Klavierstimmer. Das andere ist eine Nebenbeschäftigung. | I am a piano tuner. The other thing is a sideline.
+novotny: Den ganzen Tag höre ich, was nicht stimmt. Am Abend erzähle ich, was stimmt. Sonst wird man seltsam. | All day long I hear what is out of tune. In the evening I tell people what is in tune. Otherwise one turns peculiar.
+vrba: Und wer hört zu? | And who listens?
+novotny: Leute, die im Bett liegen und nicht hinauskönnen. Denen muss man sagen, ob der Wind gut war. | People who lie in bed and can't get out. Somebody has to tell them whether the wind was good.
+
+> anzeige
+sperl: Name? | Name?
+novotny: Novotny. Ihr mittlerer Bleistift ist kürzer als die anderen. | Novotny. Your middle pencil is shorter than the others.
+sperl: Das ist er seit gestern. | It has been since yesterday.
+
+> warnung
+sperl: Höchstens zehn Minuten. Und ohne dienstliche Fahrzeuge. | Ten minutes at most. And no official vehicles.
+novotny: Dann lassen Sie den Keilriemen richten, und ich verliere kein Wort mehr. | Then have that fan belt seen to, and I shan't say another word.
+
+> genehmigt
+vrba: Eine Genehmigung. Soll ich sie Ihnen vorlesen? | A licence. Shall I read it to you?
+novotny: Nicht nötig. Das Papier ist von vor dem Krieg, das hört man beim Falten. | No need. The paper is from before the war. You can hear it when it is folded.
+
+> nach
+novotny: Sie suchen ja noch jemanden. Den mit der Küche. | There is somebody else you are looking for. The one with the kitchen.
+sperl: Was hören Sie da? | What do you hear?
+novotny: Zwei Häferl. Eins trinkt er aus. Das andere klingt noch voll, wenn er es wegträgt. | Two cups. One he drinks. The other still sounds full when he carries it away.
+
+> tipp
+vrba: Zwei Striche, dann läuten. Für einen dritten ist heute keine Zeit. Und denken Sie an die Rinder. | Two lines, then ring. There is no time for a third tonight. And think of the cattle.

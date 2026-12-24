@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 import '../ermittlung/bausteine.dart' show ZuKnopf;
+import '../kabinett/verschicken.dart' show gibWeiter, spielAdresse;
 import '../klang/klang.dart';
 import '../l10n/lookup.dart';
 import '../meta/meta_store.dart';
@@ -21,13 +22,16 @@ import 'wuerfel.dart';
 
 /// Der Ohrenzeuge (Route `/ohrenzeuge`): acht Kisten mit je sechs Bändern.
 class OhrenzeugeSeite extends StatefulWidget {
-  const OhrenzeugeSeite({super.key, this.los = false, this.heute = false, required this.zurueck});
+  const OhrenzeugeSeite({super.key, this.los = false, this.heute = false, this.fund, this.von, required this.zurueck});
 
   /// Gleich ins nächste Band ohne Zettel.
   final bool los;
 
   /// Gleich ins Band des Tages.
   final bool heute;
+
+  /// Ein loses Band, das jemand geschickt hat (`4711.4`), und wer es war.
+  final String? fund, von;
   final String zurueck;
 
   /// So viele Bänder einer Kiste öffnen die nächste.
@@ -43,7 +47,7 @@ class _OhrenzeugeSeiteState extends State<OhrenzeugeSeite> {
   (int kiste, int band)? _offen;
 
   /// Ein gewürfeltes Band: das des Tages oder ein loses mit seiner Schwere.
-  ({Kiste kiste, Band band, int? schwer, int saat})? _los;
+  ({Kiste kiste, Band band, int? schwer, int saat, String? von})? _los;
 
   @override
   void initState() {
@@ -65,6 +69,7 @@ class _OhrenzeugeSeiteState extends State<OhrenzeugeSeite> {
       if (widget.los) _offen = _naechstes(k, context.read<MetaStore>().baender);
     });
     if (widget.heute) _oeffneTag();
+    if (LoseBaender.ausFund(widget.fund) case (final saat, final schwer)) _oeffneFund(saat, schwer, von: _name(widget.von));
   }
 
   static (int, int)? _naechstes(List<Kiste> k, Map<String, int> da) {
@@ -99,14 +104,28 @@ class _OhrenzeugeSeiteState extends State<OhrenzeugeSeite> {
   void _oeffneTag() {
     _legeEin();
     final (k, b) = LoseBaender.desTages(_kisten!, Nachtkalender.heute);
-    setState(() => _los = (kiste: k, band: b, schwer: null, saat: 0));
+    setState(() => _los = (kiste: k, band: b, schwer: null, saat: 0, von: null));
   }
 
-  void _oeffneLos(int schwer) {
+  void _oeffneLos(int schwer) => _oeffneFund(1 + math.Random().nextInt(LoseBaender.funde), schwer);
+
+  void _oeffneFund(int saat, int schwer, {String? von}) {
     _legeEin();
-    final saat = 1 + math.Random().nextInt(99999);
     final (k, b) = LoseBaender.lose(_kisten!, saat, schwer);
-    setState(() => _los = (kiste: k, band: b, schwer: schwer, saat: saat));
+    setState(() => _los = (kiste: k, band: b, schwer: schwer, saat: saat, von: von));
+  }
+
+  static String? _name(String? roh) {
+    final n = roh?.trim() ?? '';
+    return n.isEmpty ? null : n.characters.take(24).toString();
+  }
+
+  /// Was der andere bekommt: dasselbe Band und wie gut man selbst gehört hat.
+  void _schicke(BuildContext knopf, int sterne) {
+    final x = _los!, l = L.of(knopf), name = (context.read<MetaStore>().name ?? '').trim(), punkte = '★' * sterne + '☆' * (3 - sterne);
+    final text = x.schwer == null ? l.ohr_schicken_tag(punkte) : l.ohr_schicken_text(x.kiste.name.text, punkte);
+    final ort = x.schwer == null ? '/ohrenzeuge?tag=heute' : '/ohrenzeuge?fund=${LoseBaender.fund(x.saat, x.schwer!)}${name.isEmpty ? '' : '&von=${Uri.encodeQueryComponent(name)}'}';
+    unawaited(gibWeiter(knopf, '$text\n${spielAdresse(ort)}'));
   }
 
   VoidCallback? _danach(int kiste, int band) {
@@ -144,10 +163,11 @@ class _OhrenzeugeSeiteState extends State<OhrenzeugeSeite> {
         key: ValueKey(x.band.id),
         kiste: x.kiste,
         band: x.band,
-        titel: x.schwer == null ? l.ohr_tag : '${x.kiste.name.text}, ${l.ohr_fund(x.saat)}',
+        titel: x.schwer == null ? l.ohr_tag : '${x.kiste.name.text}, ${x.von == null ? l.ohr_fund(x.saat) : l.ohr_fund_von(x.von!)}',
         kennung: x.schwer == null ? x.band.id : null,
         onGeloest: x.schwer == null ? null : context.read<MetaStore>().zaehleLosesBand,
         poldi: _poldi,
+        onSchicken: _schicke,
         onWeiter: x.schwer == null ? null : () => _oeffneLos(x.schwer!),
         onZu: _zurKiste,
       );
