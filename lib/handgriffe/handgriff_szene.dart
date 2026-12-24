@@ -12,6 +12,7 @@ import 'bilderschrift.dart';
 import 'blicke.dart';
 import 'blindekuh.dart';
 import 'blinken.dart';
+import 'blitz.dart';
 import 'brief.dart';
 import 'chemie.dart';
 import 'daneben.dart';
@@ -29,6 +30,7 @@ import 'kette.dart';
 import 'klavier.dart';
 import 'klopfen.dart';
 import 'knoten.dart';
+import 'knuell.dart';
 import 'kochen.dart';
 import 'kurve.dart';
 import 'lampen.dart';
@@ -176,6 +178,8 @@ class HandgriffSzene extends StatelessWidget {
         HandgriffArt.kurve => KurveLesen(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.bilderreihe || HandgriffArt.hoerfolge => BilderOrdnen(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.faust => FaustSzene(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.blitz => Blitzkamera(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.knuell => Knuellpapiere(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.kette => Menschenkette(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.kasse => Kasse(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.pantomime => Pantomime(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),

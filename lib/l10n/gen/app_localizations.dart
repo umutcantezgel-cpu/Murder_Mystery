@@ -18107,6 +18107,126 @@ abstract class L {
   /// **'Lehnt sich da jemand zurück, dann zieh fester. Wird es locker, gib nach.'**
   String get handgriff_faust_tipp_halte;
 
+  /// Handgriff Knüll (zerknüllte Briefanfänge aufziehen, glatt streichen, den richtigen Satz finden und ordnen)
+  ///
+  /// In de, this message translates to:
+  /// **'Nimm eins der Knäuel und zieh es langsam auseinander.'**
+  String get handgriff_knuell_hilfe;
+
+  /// Handgriff Knüll (zerknüllte Briefanfänge aufziehen, glatt streichen, den richtigen Satz finden und ordnen)
+  ///
+  /// In de, this message translates to:
+  /// **'Ratsch. Zum Glück gibt es Klebeband. Zieh langsamer.'**
+  String get handgriff_knuell_riss;
+
+  /// Handgriff Knüll (zerknüllte Briefanfänge aufziehen, glatt streichen, den richtigen Satz finden und ordnen)
+  ///
+  /// In de, this message translates to:
+  /// **'So schiebst du die Falten nur zusammen. Streich von der Mitte zum Rand.'**
+  String get handgriff_knuell_gegen;
+
+  /// Handgriff Knüll (zerknüllte Briefanfänge aufziehen, glatt streichen, den richtigen Satz finden und ordnen)
+  ///
+  /// In de, this message translates to:
+  /// **'Welcher Satz stimmt? Tipp ihn an.'**
+  String get handgriff_knuell_lies;
+
+  /// Handgriff Knüll (zerknüllte Briefanfänge aufziehen, glatt streichen, den richtigen Satz finden und ordnen)
+  ///
+  /// In de, this message translates to:
+  /// **'Alle Sätze sind da. Zieh sie in die Reihenfolge, in der man sie sagen kann.'**
+  String get handgriff_knuell_ordne;
+
+  /// Handgriff Knüll (zerknüllte Briefanfänge aufziehen, glatt streichen, den richtigen Satz finden und ordnen)
+  ///
+  /// In de, this message translates to:
+  /// **'Vorlesen'**
+  String get handgriff_knuell_vorlesen;
+
+  /// Handgriff Knüll (zerknüllte Briefanfänge aufziehen, glatt streichen, den richtigen Satz finden und ordnen)
+  ///
+  /// In de, this message translates to:
+  /// **'Hier stockt es. Dieser Satz kommt zu früh.'**
+  String get handgriff_knuell_stockt;
+
+  /// Handgriff Knüll (zerknüllte Briefanfänge aufziehen, glatt streichen, den richtigen Satz finden und ordnen)
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh das Papier von der Mitte nach außen, und zwar langsam.'**
+  String get handgriff_knuell_tipp_ziehen;
+
+  /// Handgriff Knüll (zerknüllte Briefanfänge aufziehen, glatt streichen, den richtigen Satz finden und ordnen)
+  ///
+  /// In de, this message translates to:
+  /// **'Streich mit der Hand von der Mitte zum Rand, bis man alles lesen kann.'**
+  String get handgriff_knuell_tipp_glaetten;
+
+  /// Handgriff Knüll (zerknüllte Briefanfänge aufziehen, glatt streichen, den richtigen Satz finden und ordnen)
+  ///
+  /// In de, this message translates to:
+  /// **'Der richtige Satz lässt nichts weg und schiebt es auf niemanden.'**
+  String get handgriff_knuell_tipp_lesen;
+
+  /// Handgriff Knüll (zerknüllte Briefanfänge aufziehen, glatt streichen, den richtigen Satz finden und ordnen)
+  ///
+  /// In de, this message translates to:
+  /// **'Ein Satz liegt jetzt richtig. Lies es dir einmal laut vor.'**
+  String get handgriff_knuell_tipp_ordnen;
+
+  /// Handgriff Blitz (im Dunkeln mit einem Fotoblitz festhalten, wer durch eine Tür geht)
+  ///
+  /// In de, this message translates to:
+  /// **'Im Dunkeln siehst du nur, was der Blitz zeigt. Tippe, sobald die Tür aufgeht.'**
+  String get handgriff_blitz_hilfe;
+
+  /// Handgriff Blitz (im Dunkeln mit einem Fotoblitz festhalten, wer durch eine Tür geht)
+  ///
+  /// In de, this message translates to:
+  /// **'Licht aus'**
+  String get handgriff_blitz_los;
+
+  /// Handgriff Blitz (im Dunkeln mit einem Fotoblitz festhalten, wer durch eine Tür geht)
+  ///
+  /// In de, this message translates to:
+  /// **'Der Blitz lädt noch.'**
+  String get handgriff_blitz_laedt;
+
+  /// Handgriff Blitz (im Dunkeln mit einem Fotoblitz festhalten, wer durch eine Tür geht)
+  ///
+  /// In de, this message translates to:
+  /// **'Zu früh. {name} blinzelt. Warte, bis die Tür aufgeht.'**
+  String handgriff_blitz_frueh(String name);
+
+  /// Handgriff Blitz (im Dunkeln mit einem Fotoblitz festhalten, wer durch eine Tür geht)
+  ///
+  /// In de, this message translates to:
+  /// **'Nur Dunkelheit, gut belichtet.'**
+  String get handgriff_blitz_leer;
+
+  /// Handgriff Blitz (im Dunkeln mit einem Fotoblitz festhalten, wer durch eine Tür geht)
+  ///
+  /// In de, this message translates to:
+  /// **'{zahl, plural, =1{Ein Bild fehlt noch. Alles auf Anfang, diesmal langsamer.} other{Es fehlen noch {zahl} Bilder. Alles auf Anfang, diesmal langsamer.}}'**
+  String handgriff_blitz_nochmal(int zahl);
+
+  /// Handgriff Blitz (im Dunkeln mit einem Fotoblitz festhalten, wer durch eine Tür geht)
+  ///
+  /// In de, this message translates to:
+  /// **'Erst muss es dunkel sein.'**
+  String get handgriff_blitz_tipp_los;
+
+  /// Handgriff Blitz (im Dunkeln mit einem Fotoblitz festhalten, wer durch eine Tür geht)
+  ///
+  /// In de, this message translates to:
+  /// **'Achte auf den Lichtspalt. Ab jetzt zeigt dir ein Ring, wann die Tür aufgeht.'**
+  String get handgriff_blitz_tipp;
+
+  /// Handgriff Blitz (im Dunkeln mit einem Fotoblitz festhalten, wer durch eine Tür geht)
+  ///
+  /// In de, this message translates to:
+  /// **'Bei der nächsten Tür drückt jemand für dich ab.'**
+  String get handgriff_blitz_tipp_selbst;
+
   /// Handgriff Kette (Leute in der richtigen Reihenfolge an ein Kabel stellen, dann packen alle an)
   ///
   /// In de, this message translates to:

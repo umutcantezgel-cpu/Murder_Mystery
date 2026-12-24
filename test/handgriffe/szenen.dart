@@ -734,6 +734,38 @@ const faustSzene = <String, Object?>{
   ],
 };
 
+const knuellSzene = <String, Object?>{
+  'handgriff': 'knuell',
+  'id': 'knuell',
+  'titel': 'Dürfte ich',
+  'auftrag': 'Streich die Blätter glatt.',
+  'blaetter': [
+    {'id': 'gruss', 'papier': 'karo', 'text': 'Guten Morgen, Herr Schneider.', 'gut': 'Damit fängt es an.', 'falsch': [{'text': 'Hallo, Sie da!', 'sagt': 'Lieber nicht.'}, {'text': 'Sehr geehrte Schatulle,', 'sagt': 'Sie antwortet nicht.'}]},
+    {'id': 'leid', 'papier': 'serviette', 'text': 'Es tut mir leid.', 'gut': 'Der ist es.', 'frueh': 'Erst der Gruß.', 'falsch': [{'text': 'Es war der Kerzenständer.', 'sagt': 'Der war es nicht.'}]},
+    {'id': 'frage', 'papier': 'skizze', 'text': 'Dürfte ich vielleicht einmal Ihre Schatulle zeichnen?', 'gut': 'Ein Fragezeichen.', 'frueh': 'Die Frage kommt zum Schluss.', 'falsch': [{'text': 'Dürfte ich vielleicht', 'sagt': 'Da hört es auf.'}, {'text': 'Ich zeichne jetzt.', 'sagt': 'Das ist keine Frage.'}]},
+  ],
+  'fremde': [{'id': 'drache', 'papier': 'tuete', 'text': 'Ein Drache.'}],
+  'reisst': 'Ratsch.',
+  'unterschrift': 'Fatma',
+};
+
+const blitzSzene = <String, Object?>{
+  'handgriff': 'blitz',
+  'id': 'blitz',
+  'titel': 'Wer geht da?',
+  'auftrag': 'Blitze, sobald die Tür aufgeht.',
+  'gaenge': [
+    {'wer': 'annika', 'name': 'Annika', 'uhr': [23, 50], 'ruf': 'Los!', 'text': 'Annika geht.'},
+    {'wer': 'annika', 'name': 'Annika', 'uhr': [23, 51], 'zurueck': true, 'text': 'Annika kommt.'},
+    {'wer': 'azad', 'name': 'Azad', 'uhr': [23, 52], 'art': 'klemmt', 'traegt': 'tasche', 'gang': 'gummi', 'text': 'Azad hängt fest.'},
+    {'wer': 'emre', 'name': 'Emre', 'uhr': [23, 52], 'art': 'sucht', 'text': 'Emre sucht.'},
+    {'wer': 'azad', 'name': 'Azad', 'uhr': [23, 53], 'art': 'zoegert', 'traegt': 'handy', 'text': 'Azad zögert.'},
+    {'wer': 'kamil', 'name': 'Kamil', 'uhr': [23, 56], 'art': 'schleicht', 'traegt': 'licht', 'gang': 'socke', 'text': 'Kamil schleicht.'},
+  ],
+  'suppe': 'Suppe.',
+  'falsch': ['Mauer.'],
+};
+
 const kettenSzene = <String, Object?>{
   'handgriff': 'kette',
   'id': 'kette',

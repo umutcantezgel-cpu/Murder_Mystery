@@ -239,20 +239,11 @@ Sie ist beim Knall heruntergerutscht. Innen funkelt etwas, so klein und so entsc
 „Du hast nichts gesehen“, flüstert Annika. „Eine Schachtel“, sagst du. „Vermutlich Reißzwecken.“
 = “You didn’t see anything,” whispers Annika. “A box,” you say. “Drawing pins, probably.”
 
-@raetsel r_tuer art=reihe
+@raetsel r_tuer art=handgriff
 # Vier gehen, einer kommt zurück
 = Four go, one comes back
-Annika, Azad und Kamil haben jeder ein Stück gesehen. In welcher Reihenfolge gingen sie durch die Tür?
-= Annika, Azad and Kamil each saw a bit of it. In what order did they go through the door?
-+teile
-Tomasz holt die Torte und kommt ohne Torte zurück
-= Tomasz goes to fetch the cake and comes back without it
-Merle geht mit der großen Tasche aufs Klo
-= Merle goes to the loo with her big bag
-Jonas geht mit erhobenem Handy hinaus
-= Jonas goes out holding up his phone
-Rojda geht mit Handylicht und einem Grinsen
-= Rojda goes, with her phone light and a grin
+Fünf Bilder. Blitze, sobald die Eisentür aufgeht.
+= Five pictures. Flash as soon as the iron door opens.
 ? Azads Kamera blitzte acht vor zwölf und sieben vor zwölf. Kamil sah vier vor zwölf jemanden.
 = Azad’s camera flashed at eight minutes and seven minutes to twelve. Kamil saw somebody at four minutes to twelve.
 ? Tomasz war schon um zehn vor zwölf an der Eisentür.
@@ -261,6 +252,65 @@ Rojda geht mit Handylicht und einem Grinsen
 = Tomasz, Merle, Jonas, Rojda.
 ! „Drei fehlen“, sagt Azad leise. „Als es dunkel wurde, haben drei gefehlt, und ich habe die Torte fotografiert.“
 = “Three missing,” says Azad quietly. “When it went dark there were three people missing, and I was taking a picture of the cake.”
+$ handgriff: "blitz"
++anfang
+„Jeder spielt den, den er gesehen hat“, sagt Azad und gibt dir die Kamera. „Und diesmal fotografieren wir die Tür und nicht die Torte.“
+= “Everybody plays the one they saw,” says Azad and hands you the camera. “And this time we take pictures of the door and not of the cake.”
++gang annika uhr=23/50 gang=leder
+# Annika
+= Annika
+Annika geht wie Tomasz, mit langen Schritten und Vorfreude auf Torte. Dafür musste niemand üben.
+= Annika walks like Tomasz, with long strides and looking forward to cake. Nobody had to rehearse that.
+! „Zehn vor zwölf!“, ruft Kamil. „Annika ist Tomasz.“
+= “Ten to twelve!” shouts Kamil. “Annika is Tomasz.”
++gang annika uhr=23/51 zurueck=ja gang=leder
+# Annika
+= Annika
+Annika kommt zurück, die Hände leer, einen Finger auf den Lippen. „Psst“, sagt Annika. „Das hat Tomasz auch gesagt.“
+= Annika comes back empty-handed, a finger to her lips. “Shh,” says Annika. “That’s what Tomasz said, too.”
+! „Und wieder zurück!“, ruft Kamil. „Ohne Torte.“
+= “And back again!” shouts Kamil. “Without the cake.”
++gang azad uhr=23/52 art=klemmt traegt=tasche gang=gummi
+# Azad
+= Azad
+Azad als Merle, von hinten, mit der großen Tasche. Die Tasche steckt in der Tür fest. Azad auch.
+= Azad as Merle, from behind, with the big bag. The bag is stuck in the door. So is Azad.
+! „Acht vor zwölf!“ Azad hebt die große Tasche hoch. „Ich bin Merle.“
+= “Eight minutes to twelve!” Azad picks up the big bag. “I’m Merle.”
++gang emre uhr=23/52 art=sucht gang=socke
+# Emre
+= Emre
+Das ist Emre. Emre sucht den Lichtschalter. Gestern hat das niemand getan.
+= That is Emre. Emre is looking for the light switch. Nobody did that last night.
++gang azad uhr=23/53 art=zoegert traegt=handy gang=gummi
+# Azad
+= Azad
+Azad als Jonas, das Handy in der Höhe, die Schultern an den Ohren. So geht niemand frische Luft holen.
+= Azad as Jonas, phone in the air, shoulders up to the ears. Nobody goes out for fresh air like that.
+! „Sieben vor zwölf!“ Azad schnauft. „Moment. Jetzt bin ich Jonas.“
+= “Seven minutes to twelve!” Azad is out of breath. “Hang on. Now I’m Jonas.”
++gang kamil uhr=23/56 art=schleicht traegt=licht gang=socke
+# Kamil
+= Kamil
+Kamil als Rojda, mit Handylicht und einem Grinsen. Das Grinsen sieht man sogar von hinten.
+= Kamil as Rojda, with a phone light and a grin. You can see the grin even from behind.
+! „Vier vor zwölf“, flüstert Kamil. „Ich bin Rojda. Tut so, als wäre ich nicht da.“
+= “Four minutes to twelve,” whispers Kamil. “I’m Rojda. Pretend I’m not here.”
++suppe
+Der Suppentopf, gestochen scharf. „Die Kamera macht das immer“, sagt Azad. „Sie mag Essen.“
+= The soup pot, perfectly in focus. “The camera always does that,” says Azad. “It likes food.”
++daneben
+Ein Stück Mauer. Eine sehr schöne Mauer. Nur geht keiner davor vorbei.
+= A piece of wall. A very fine wall. It’s just that nobody is walking past it.
++daneben
+Viel Dunkelheit und ein Ellbogen. Niemand gibt zu, dass es seiner ist.
+= A lot of darkness and an elbow. Nobody admits it’s theirs.
++daneben
+„Da war noch niemand!“, ruft jemand, der angeblich nicht da ist.
+= “There wasn’t anybody there yet!” shouts somebody who supposedly isn’t there either.
++nochmal
+„Noch einmal ab zehn vor zwölf!“, ruft Annika. Im Dunkeln stöhnt jemand. „Und diesmal langsamer, für die Kamera.“
+= “Once more from ten to twelve!” shouts Annika. Somebody groans in the dark. “And slower this time, for the camera.”
 
 // ------------------------------------------------------------- Gespräche
 @gespraech paulina

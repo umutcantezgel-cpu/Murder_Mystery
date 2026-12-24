@@ -873,6 +873,45 @@ aus einem Kaugummi unter der Sohle.
 
 In jedem Häufchen passt höchstens eine Rinne nicht. Der zweite Tipp schreibt an jede Rinne, wie viele es sind.
 
+## `blitz`: wer geht da durch die Tür?
+
+Ein Gewölbe, erst hell, dann stockdunkel. Einer nach dem anderen geht durch die Eisentür oder kommt heraus, und zu sehen ist nur, was
+der Blitz zeigt. Antippen löst aus, danach lädt der Blitz zwei Sekunden. Ein Bild gilt, wenn die Tür offen ist und der Blitz bis zu
+dem reicht, der darin steht. Wer zu früh geblendet wird, bleibt stehen und reibt sich die Augen. Fehlt am Ende jemand, gehen nur die
+noch einmal, etwas langsamer. Zum Schluss gibt es ein Bild von allen, und alle haben die Augen zu. Regeln: `blitz_spiel.dart`,
+Bilder: `bild/blitz.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `titel`, `auftrag`, `ende`, `id` | wie oben |
+| `gaenge` | in der Reihenfolge des Abends: `wer`, `name`, `uhr` (Stunde und Minute), `art` (`gerade`, `klemmt`: die Tasche hängt fest, `zoegert`: kehrt noch einmal um, `schleicht`, `sucht`: kommt nur vorbei und gehört auf kein Bild), `zurueck: true`, wenn er herauskommt, `traegt` (`tasche`, `handy`, `licht`, `laterne`), `gang` (Schuhe, wie `gang_…` in `assets/klang`), `ruf`, was vorher gerufen wird, `text`, was auf dem Bild zu sehen ist |
+| `suppe`, `falsch`, `nochmal` | ein Bild vom Suppentopf, eins ohne jemanden, und was vor der nächsten Runde gerufen wird |
+| `anfang` | was zuerst dasteht |
+
+Der erste Tipp zeigt ab da einen Ring, der sich schließt, wenn die Tür aufgeht. Der zweite drückt bei der nächsten Tür selbst ab.
+
+## `knuell`: zerknüllte Briefe
+
+Drei bis sechs Papierknäuel, darin die Anläufe zu einem Brief. Antippen holt eins in die Mitte. Dann zieht man es von der Mitte nach
+außen auseinander (zu schnell, und es reißt), und streicht die Falten zum Rand hin glatt. Zur Mitte hin schiebt man sie nur
+zusammen. Auf jedem Blatt steht ein Satz, der stimmt, und einer oder zwei, die etwas weglassen oder es auf andere schieben. Der
+richtige löst sich und kommt in den Brief. Zum Schluss bringt man die Sätze in die richtige Reihenfolge und lässt vorlesen: Es
+stockt am ersten, der zu früh kommt, und was davor liegt, bleibt. Regeln: `knuell_spiel.dart`, Bilder: `bild/knuell.dart`.
+
+Das Papier ist ein Netz aus Dreiecken mit dem fertigen Blatt als Bild darauf. Schrift und Falten verziehen sich deshalb von selbst
+mit. Ein neues Papier braucht nur eine Zeile in `Knuellpapier` und einen Fall in `Knuellmaler._grund`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `titel`, `auftrag`, `ende`, `id` | wie oben |
+| `blaetter` | in der Reihenfolge des Briefs: `id`, `papier` (`karo`, `linie`, `serviette`, `skizze`, `tuete`, `quittung`), `text`: der Satz, der stimmt, `gut`: was jemand dazu sagt, `frueh`: was jemand sagt, wenn er im Brief zu früh kommt (beim ersten nicht nötig), `falsch`: Liste mit `text` und `sagt` |
+| `fremde` | Blätter ohne Satz, mit einem Drachen darauf: `id`, `papier`, `text`: was jemand dazu sagt |
+| `unterschrift` | wer am Ende unterschreibt |
+| `anfang`, `reisst`, `gegen` | was zuerst dasteht, was beim ersten Riss gesagt wird, und was, wenn man die Falten zusammenschiebt |
+
+Jeder Tipp tut den nächsten Schritt gleich mit: aufziehen, glatt streichen, einen falschen Satz durchstreichen, einen Satz an
+seinen Platz legen.
+
 ## `kette`: jeder an seinen Platz
 
 Vier bis acht Leute an einem Kabel, oder hintereinander im Dunkeln. Antippen: Jemand sagt, wo er stehen will. Ziehen: Er geht
