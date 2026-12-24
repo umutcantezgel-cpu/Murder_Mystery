@@ -5664,7 +5664,7 @@ class LDe extends L {
 
   @override
   String get tipp_zuhoeren =>
-      'Hier erzählt jeder seine Fassung der Nacht. Nicht alles davon stimmt. Später liest du jede Aussage im Notizbuch nach.';
+      'Hier erzählt jeder seine Fassung der Nacht. Nicht alles davon stimmt. Klingt etwas faul, sag: Das glaube ich nicht. Am Ende zeigt sich, ob du recht hattest.';
 
   @override
   String get tipp_fragen_titel => 'Du stellst die Fragen';
@@ -6386,6 +6386,42 @@ class LDe extends L {
 
   @override
   String get solo_notiert => 'Fürs Notizbuch';
+
+  @override
+  String get solo_zweifeln => 'Das glaube ich nicht';
+
+  @override
+  String get solo_glauben => 'Doch, das glaube ich';
+
+  @override
+  String get solo_zweifel_stempel => 'Geflunkert?';
+
+  @override
+  String get flunkern_titel => 'Wer hat geflunkert?';
+
+  @override
+  String flunkern_zahl(int n, int alle) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Du hast $n von $alle Flunkereien durchschaut.',
+      zero: 'Du hast keine der $alle Flunkereien angezweifelt.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get flunkern_geheimnis =>
+      'Wer damit durchkam, behält sein Geheimnis. Beim nächsten Mal sagst du: Das glaube ich nicht.';
+
+  @override
+  String get flunkern_durchschaut => 'durchschaut';
+
+  @override
+  String get flunkern_davongekommen => 'kam damit durch';
+
+  @override
+  String get flunkern_gestimmt => 'Das hat gestimmt';
 
   @override
   String get start_spielen => 'Spielen';
@@ -12798,6 +12834,48 @@ class LDe extends L {
   @override
   String ohr_fund(int nr) {
     return 'Fund $nr';
+  }
+
+  @override
+  String spurenweg_titel(String solo) {
+    String _temp0 = intl.Intl.selectLogic(solo, {
+      'ja': 'Deine Spuren',
+      'other': 'Eure Spuren',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String spurenweg_zahl(String heiss, String alle) {
+    return '$heiss von $alle waren heiß.';
+  }
+
+  @override
+  String spurenweg_meister(String solo, String n) {
+    String _temp0 = intl.Intl.selectLogic(solo, {
+      'ja': 'Ab $n heißen Spuren kannst du alles beweisen.',
+      'other': 'Ab $n heißen Spuren könnt ihr alles beweisen.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String spurenweg_heiss(String option) {
+    return 'Heiße Spur: $option';
+  }
+
+  @override
+  String spurenweg_besser(String option) {
+    return 'Heißer war: $option.';
+  }
+
+  @override
+  String aufloesung_punkte_hinweis(String solo) {
+    String _temp0 = intl.Intl.selectLogic(solo, {
+      'ja': 'So oft bist du der heißen Spur gefolgt.',
+      'other': 'So oft seid ihr der heißen Spur gefolgt.',
+    });
+    return '$_temp0';
   }
 
   @override

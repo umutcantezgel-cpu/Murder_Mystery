@@ -54,6 +54,20 @@ void main() {
     expect(g.target.value?.label, 'Öffnen');
   });
 
+  test('Unterwegs zum angetippten Möbel fasst die Taste keine Tür an, an der der Weg vorbeiführt', () {
+    final (s, g) = spiel('ravensmoor', (13.5, 6.3));
+    s.benutzbar[(10, 2)] = 'Öffnen';
+    // Die Tür liegt direkt neben dem Detektiv und wäre sonst gemeint.
+    s.benutzbar[(13, 7)] = 'Schließen';
+    lauf(g, 6);
+    expect(g.target.value?.label, 'Schließen');
+    expect(g.tippen(g.worldToScreen(10.5, 2.5, 0.5)), isTrue);
+    g.triggerAction();
+    expect(s.benutzt, isEmpty);
+    lauf(g, 6);
+    expect(s.benutzt, [(10, 2)]);
+  });
+
   test('Eine abgeschlossene Tür sperrt den Weg, eine aufgeschlossene nicht', () {
     // Küche und Keller hängen nur an dieser einen Tür.
     final (s, g) = spiel('ravensmoor', (23.5, 3.5));

@@ -903,6 +903,25 @@ class PartySitzung extends ChangeNotifier {
     }
   }
 
+  final Set<String> _soloZweifel = {};
+
+  /// Glaubt der Detektiv die Aussage [id] nicht?
+  bool zweifelt(String id) => _soloZweifel.contains(id);
+
+  /// Kann der Detektiv [g] anzweifeln? Nur, was jemand über die Nacht behauptet, und nur, bis die
+  /// Wahrheit ans Licht kommt. Ob es stimmt, spielt hier keine Rolle: Sonst verriete es der Knopf.
+  bool zweifelhaft(BotGespraech g) => solo && g.preisgaben.isNotEmpty && phase.index >= PartyPhase.gespraeche.index && phase.index < PartyPhase.finale.index;
+
+  /// Hält im Notizbuch fest, dass die Aussage [id] nicht zu glauben ist, oder nimmt es zurück. Für
+  /// den Fall zählt das nicht; die Auflösung zeigt, ob das Gespür stimmte.
+  void zweifeln(String id, {required bool an}) {
+    if (![...soloGespraeche, ...soloNotizen].any((g) => g.id == id && zweifelhaft(g))) throw StateError('nichts anzuzweifeln: $id');
+    if (an ? _soloZweifel.add(id) : _soloZweifel.remove(id)) {
+      _merke('zweifel', {'id': id, 'an': an});
+      notifyListeners();
+    }
+  }
+
   // ---------------------------------------------------------------------------
   // Befragungen (A-051, Modell befragung): Der Detektiv befragt je Runde drei bis
   // fünf Rollen, feste und frei gewählte. Er sieht Thema und Fragen; antwortet
@@ -1690,6 +1709,8 @@ class PartySitzung extends ChangeNotifier {
         verdecken();
       case 'gelesen':
         soloGespraechGelesen(text('id')!);
+      case 'zweifel':
+        zweifeln(text('id')!, an: b['an'] == true);
       case 'befragt':
         befragen(text('id')!, b['frage'] as int);
       case 'befragtFertig':

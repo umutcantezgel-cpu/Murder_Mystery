@@ -7,6 +7,7 @@ import 'stift.dart';
 part 'untergrund_orte.dart';
 part 'untergrund_winkel.dart';
 part 'untergrund_buehne.dart';
+part 'untergrund_kleidung.dart';
 
 /// Worauf die Spuren liegen (Feld `grund`). Gemalt wird einmal in ein Bild.
 /// [groesse] ist die Fläche in Einheiten der Szene.
@@ -14,11 +15,12 @@ const untergruende = [
   'schreibtisch', 'dielen', 'parkett', 'teppich', 'laeufer', 'erde', 'gras', 'stein', 'pflaster', 'fliesen', 'sand', 'schnee', //
   'asphalt', 'samt', 'leinen', 'metall', 'papier', 'kork', 'wasser', //
   'fenster', 'eisfenster', 'fensterplatz', 'klavier', 'schreibmaschine', 'schrank', 'regal', 'wand', 'uhrkasten', 'muenztelefon', //
-  'sessel', 'steintuer', 'tor', 'kessel', 'hutschachtel', 'nische', 'liegestuhl', 'untermregal',
+  'sessel', 'steintuer', 'tor', 'kessel', 'hutschachtel', 'nische', 'liegestuhl', 'untermregal', //
+  'jacke', 'kittel', 'helm', 'tischchen',
 ];
 
-/// Wände um die Fläche (Feld `rahmen`): eine Schublade, ein Koffer, ein Kamin, eine Grube, ein Handschuhfach.
-const einfassungen = ['schublade', 'koffer', 'kiste', 'kamin', 'ofen', 'grube', 'handschuhfach', 'eimer', 'dose'];
+/// Wände um die Fläche (Feld `rahmen`): eine Schublade, ein Koffer, ein Kamin, eine Grube, ein Handschuhfach, eine Tasche.
+const einfassungen = ['schublade', 'koffer', 'kiste', 'kamin', 'ofen', 'grube', 'handschuhfach', 'eimer', 'dose', 'tasche'];
 
 class Untergrund {
   Untergrund(this.c, this.groesse, int samen, {this.farbe}) : s = Stift(c, samen);
@@ -131,6 +133,14 @@ class Untergrund {
         _liegestuhl(farbe ?? const Color(0xFFD9A63A));
       case 'untermregal':
         _untermregal(farbe ?? const Color(0xFF7C7870));
+      case 'jacke':
+        _jacke(farbe ?? const Color(0xFF34404C));
+      case 'kittel':
+        _kittel(farbe ?? const Color(0xFFC9C2B0));
+      case 'helm':
+        _helm(farbe ?? const Color(0xFF7C838A));
+      case 'tischchen':
+        _tischchen(farbe ?? const Color(0xFF7A4A28));
       default:
         _schreibtisch(farbe ?? const Color(0xFF5A351D));
     }
@@ -560,8 +570,8 @@ class Untergrund {
   /// Was innerhalb der Wände liegt.
   Rect get innen => alles.deflate(_wandstaerke);
 
-  /// Die Öffnung der Einfassung [art]: Eimer und Dose sind oval, alles andere eckig.
-  Path oeffnung(String art) => _eck(innen, art == 'eimer' || art == 'dose' ? innen.shortestSide * 0.46 : 0);
+  /// Die Öffnung der Einfassung [art]: Eimer und Dose sind oval, die Tasche hat runde Ecken, alles andere ist eckig.
+  Path oeffnung(String art) => _eck(innen, innen.shortestSide * switch (art) { 'eimer' || 'dose' => 0.46, 'tasche' => 0.24, _ => 0 });
 
   /// Die Wände werfen Schatten nach innen.
   void wandschatten([String art = '']) {
@@ -583,6 +593,7 @@ class Untergrund {
     wandschatten(art);
     if (art == 'handschuhfach') return _handschuhfach();
     if (art == 'eimer' || art == 'dose') return _eimer(henkel: art == 'eimer');
+    if (art == 'tasche') return _tasche();
     if (art == 'grube') {
       c.save();
       c.clipPath(Path()..fillType = PathFillType.evenOdd..addRect(alles)..addPath(s.klecks(innen.center, innen.width / 2 + d * 0.2, innen.height / 2 + d * 0.2, ecken: 30, unruhe: 0.04), Offset.zero));

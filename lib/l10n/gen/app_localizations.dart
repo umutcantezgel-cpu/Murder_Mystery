@@ -9586,7 +9586,7 @@ abstract class L {
   /// No description provided for @tipp_zuhoeren.
   ///
   /// In de, this message translates to:
-  /// **'Hier erzählt jeder seine Fassung der Nacht. Nicht alles davon stimmt. Später liest du jede Aussage im Notizbuch nach.'**
+  /// **'Hier erzählt jeder seine Fassung der Nacht. Nicht alles davon stimmt. Klingt etwas faul, sag: Das glaube ich nicht. Am Ende zeigt sich, ob du recht hattest.'**
   String get tipp_zuhoeren;
 
   /// No description provided for @tipp_fragen_titel.
@@ -10716,6 +10716,60 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Fürs Notizbuch'**
   String get solo_notiert;
+
+  /// Allein: Knopf unter einer Aussage und Schalter im Notizbuch, zweifelt sie an
+  ///
+  /// In de, this message translates to:
+  /// **'Das glaube ich nicht'**
+  String get solo_zweifeln;
+
+  /// Allein: nimmt den Zweifel an einer Aussage zurück
+  ///
+  /// In de, this message translates to:
+  /// **'Doch, das glaube ich'**
+  String get solo_glauben;
+
+  /// Allein: Stempel über der Person, der man nicht glaubt
+  ///
+  /// In de, this message translates to:
+  /// **'Geflunkert?'**
+  String get solo_zweifel_stempel;
+
+  /// Auflösung: Überschrift über den Flunkereien des Abends
+  ///
+  /// In de, this message translates to:
+  /// **'Wer hat geflunkert?'**
+  String get flunkern_titel;
+
+  /// Auflösung: wie viele Flunkereien der Detektiv angezweifelt hat
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =0{Du hast keine der {alle} Flunkereien angezweifelt.} other{Du hast {n} von {alle} Flunkereien durchschaut.}}'**
+  String flunkern_zahl(int n, int alle);
+
+  /// Auflösung: Warum bei manchen nicht steht, was wirklich war
+  ///
+  /// In de, this message translates to:
+  /// **'Wer damit durchkam, behält sein Geheimnis. Beim nächsten Mal sagst du: Das glaube ich nicht.'**
+  String get flunkern_geheimnis;
+
+  /// Auflösung, nach dem Namen („Clara: durchschaut“)
+  ///
+  /// In de, this message translates to:
+  /// **'durchschaut'**
+  String get flunkern_durchschaut;
+
+  /// Auflösung, nach dem Namen („Clara: kam damit durch“)
+  ///
+  /// In de, this message translates to:
+  /// **'kam damit durch'**
+  String get flunkern_davongekommen;
+
+  /// Auflösung, nach dem Namen: Die Aussage wurde zu Unrecht angezweifelt
+  ///
+  /// In de, this message translates to:
+  /// **'Das hat gestimmt'**
+  String get flunkern_gestimmt;
 
   /// No description provided for @start_spielen.
   ///
@@ -20692,6 +20746,42 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Fund {nr}'**
   String ohr_fund(int nr);
+
+  /// Auflösung: Überschrift über den neun Entscheidungen des Abends
+  ///
+  /// In de, this message translates to:
+  /// **'{solo, select, ja{Deine Spuren} other{Eure Spuren}}'**
+  String spurenweg_titel(String solo);
+
+  /// Auflösung: wie viele Entscheidungen zur besten Spur führten
+  ///
+  /// In de, this message translates to:
+  /// **'{heiss} von {alle} waren heiß.'**
+  String spurenweg_zahl(String heiss, String alle);
+
+  /// Auflösung: ab wann das beste Ende wartet
+  ///
+  /// In de, this message translates to:
+  /// **'{solo, select, ja{Ab {n} heißen Spuren kannst du alles beweisen.} other{Ab {n} heißen Spuren könnt ihr alles beweisen.}}'**
+  String spurenweg_meister(String solo, String n);
+
+  /// Auflösung: Die gewählte Möglichkeit war die beste
+  ///
+  /// In de, this message translates to:
+  /// **'Heiße Spur: {option}'**
+  String spurenweg_heiss(String option);
+
+  /// Auflösung: Die Möglichkeit, die besser gewesen wäre; option ist etwa „Enzo befragen“
+  ///
+  /// In de, this message translates to:
+  /// **'Heißer war: {option}.'**
+  String spurenweg_besser(String option);
+
+  /// Unter den Punkten am Ende eines Abends
+  ///
+  /// In de, this message translates to:
+  /// **'{solo, select, ja{So oft bist du der heißen Spur gefolgt.} other{So oft seid ihr der heißen Spur gefolgt.}}'**
+  String aufloesung_punkte_hinweis(String solo);
 
   /// No description provided for @zeitung_schein_band.
   ///
