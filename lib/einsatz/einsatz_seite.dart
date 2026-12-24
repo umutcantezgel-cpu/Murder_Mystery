@@ -366,6 +366,7 @@ class EinsatzSpielState extends State<EinsatzSpiel> with WidgetsBindingObserver 
                       ? SzenenRand(oben: rand.top + Weltkopf.hoehe(context), unten: rand.bottom + 16, links: rand.left + 24, rechts: rand.right + (Weltkopf.amPc(context) ? 24 : 120))
                       : SzenenRand(oben: rand.top + 64, unten: rand.bottom + 200),
                   umgebung: SzenenUmgebung(mitte: Color.lerp(f.nachtOben, f.schein, 0.1)!, rand: f.grund),
+                  vorhang: MLadevorhang(akte: widget.einsatz.akte, bild: 3, text: _frei ? L.of(context).abend_laedt : null),
                 ),
               ),
               Positioned.fill(

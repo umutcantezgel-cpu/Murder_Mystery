@@ -38,6 +38,7 @@ class KulissenStueck {
 
   /// Backt das Bild erst, wenn das Stück zum ersten Mal zu sehen ist (im Browser, siehe [Schonung]).
   Image? Function()? _spaeter;
+  bool get wartet => _spaeter != null;
 
   Image? get bild {
     if (_spaeter case final backe?) {

@@ -117,6 +117,7 @@ class FloorTile {
 
   /// Rastert den Boden erst, wenn er zum ersten Mal zu sehen ist (im Browser, siehe [Schonung]).
   Image? Function()? _spaeter;
+  bool get wartet => _spaeter != null;
 
   Image? get image {
     if (_spaeter case final backe?) {
@@ -806,8 +807,8 @@ class StaticScene {
   }
 
   // Im Browser entsteht kein Bogen der ganzen Karte: Das hielt den Rechner beim Betreten eines
-  // Ortes viele Sekunden an und füllte die Grafikkarte. Fertige Stücke ([Standbild.fertig])
-  // malen die Pictures direkt; nur was neben etwas Bewegtem steht, wünscht sich ein Bild.
+  // Ortes viele Sekunden an und füllte die Grafikkarte. Stattdessen wünscht sich, was ins Bild
+  // kommt, ein Bild auf einem kleinen Bogen. Gleiche Wände teilen sich eines.
   double _bogenRes = 2;
   final Set<(StaticDrawable, bool)> _wuensche = {};
   final Map<String, BogenBild> _jeSchluessel = {};
@@ -817,25 +818,50 @@ class StaticScene {
     final w => tief ? 'tief:${w.niedrig().bildSchluessel}' : w.bildSchluessel,
   };
 
-  /// [d] wird gerade in jedem Bild neu gemalt und wäre als Bild schneller.
-  void wuensche(StaticDrawable d, {required bool tief}) {
-    if ((d.door?.locked ?? false) || boegen.length >= 12 || d.bounds.longestSide * _bogenRes > 1000) return;
+  /// [d] wird gerade gemalt und wäre als Bild schneller. `false`, wenn es keins braucht oder
+  /// gleich eins bekommt.
+  bool wuensche(StaticDrawable d, {required bool tief}) {
+    if ((tief ? d.lowPicture : d.picture) == null) return false;
+    if ((d.door?.locked ?? false) || boegen.length >= 48 || d.bounds.longestSide * _bogenRes > 1000) return false;
     if (_jeSchluessel[_bildSchluessel(d, tief)] case final b?) {
       tief ? d.lowBild = b : d.bild = b;
-      return;
+      return false;
     }
     _wuensche.add((d, tief));
+    return true;
   }
 
-  /// Erfüllt so viele Wünsche, wie auf einen kleinen Bogen passen.
-  void erfuelleWuensche() {
-    if (_wuensche.isNotEmpty) _backeBoegen(_bogenRes, [..._wuensche]);
+  /// Rastert das nächste Stück Umgebung oder Boden, das in [feld] noch fehlt.
+  Image? naechsterGrund(Rect feld) {
+    for (final s in kulisse?.stuecke ?? const <KulissenStueck>[]) {
+      if (s.wartet && s.dst.overlaps(feld)) return s.bild;
+    }
+    for (final f in floors) {
+      if (f.wartet && f.dst.overlaps(feld)) return f.image;
+    }
+    return null;
+  }
+
+  /// Hat [d] sein Bild schon? Sonst wünscht es sich eines.
+  bool bebildert(StaticDrawable d) {
+    final tief = d.lowPicture != null && d.cut > 0.01;
+    return (tief ? d.lowBild : d.bild) != null || !wuensche(d, tief: tief);
+  }
+
+  /// Erfüllt so viele Wünsche, wie auf einen kleinen Bogen passen, und gibt ihn zurück.
+  Image? erfuelleWuensche() {
+    if (_wuensche.isEmpty) return null;
+    final vorher = boegen.length;
+    _backeBoegen(_bogenRes, [..._wuensche]);
+    return boegen.length > vorher ? boegen.last : null;
   }
 
   /// Rastert alle Pictures auf gemeinsame Bildbögen (Regalpackung), mit [nur] allein diese auf einen.
   void _backeBoegen(double res, [List<(StaticDrawable, bool)>? nur]) {
-    final seite = nur == null ? 2048 : 1024;
     const luft = 2;
+    // Einzelne Bögen bleiben klein: Jeder entsteht mitten im Spiel in einem einzigen Bild.
+    final gross = nur?.any((w) => w.$1.bounds.longestSide * res > 512 - 2 * luft - 1) ?? true;
+    final seite = nur == null ? 2048 : gross ? 1024 : 512;
     final auftraege = <({Picture bild, Rect rahmen, int w, int h, List<void Function(BogenBild)> ziele})>[];
     final jeSchluessel = <String, List<void Function(BogenBild)>>{};
     void vormerken(Picture? p, Rect rahmen, void Function(BogenBild) ziel, [String? schluessel]) {
@@ -847,7 +873,7 @@ class StaticScene {
       }
       final ziele = [ziel];
       if (schluessel != null) jeSchluessel[schluessel] = ziele;
-      auftraege.add((bild: p, rahmen: rahmen, w: (rahmen.width * res).ceil(), h: (rahmen.height * res).ceil(), ziele: ziele));
+      auftraege.add((bild: p, rahmen: rahmen, w: (rahmen.width * res).ceil() + 1, h: (rahmen.height * res).ceil() + 1, ziele: ziele));
     }
 
     for (final (d, tief) in nur ?? const <(StaticDrawable, bool)>[]) {
@@ -881,7 +907,9 @@ class StaticScene {
           zeile = 0;
         }
         if (y + a.h + luft > seite && fertig.isNotEmpty) break;
-        final ziel = Rect.fromLTWH(x.toDouble(), y.toDouble(), a.rahmen.width * res, a.rahmen.height * res);
+        // Im selben Raster wie die Stücke des Standbilds: So kommt das Bild dort unverwischt an.
+        final rx = nur == null ? 0.0 : a.rahmen.left * res % 1, ry = nur == null ? 0.0 : a.rahmen.top * res % 1;
+        final ziel = Rect.fromLTWH(x + rx, y + ry, a.rahmen.width * res, a.rahmen.height * res);
         c.save();
         c.clipRect(ziel);
         c.translate(ziel.left, ziel.top);

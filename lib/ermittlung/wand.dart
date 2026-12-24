@@ -12,6 +12,7 @@ import '../ui/widgets/portrait.dart' show PortraitPainter;
 import 'bausteine.dart';
 import 'beweiskarte.dart';
 import 'kapitel.dart';
+import 'rueckblick.dart' show kulisseZu;
 import 'stand.dart';
 
 /// Woher ein Fakt stammt: von einer Person oder von einer Stelle auf der Karte.
@@ -399,7 +400,7 @@ class FallwandState extends State<Fallwand> with TickerProviderStateMixin {
         return Stack(
           fit: StackFit.expand,
           children: [
-            _Wandflaeche(akte: stand.kapitel.akte, blick: _blick),
+            _Wandflaeche(akte: kulisseZu(stand.kapitel), blick: _blick),
             InteractiveViewer(
               transformationController: _blick,
               constrained: false,

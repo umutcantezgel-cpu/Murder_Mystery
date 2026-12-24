@@ -147,6 +147,26 @@ class _KulissenbildState extends State<Kulissenbild> with SingleTickerProviderSt
   }
 }
 
+/// Steht vor einem Ort, bis er gezeichnet ist (`GameView.vorhang`): gedämpfte Kulisse, dazu
+/// [text], wenn gerade nichts anderes auf der Seite steht.
+class MLadevorhang extends StatelessWidget {
+  const MLadevorhang({super.key, required this.akte, this.bild = 1, this.text});
+
+  final String akte;
+  final int bild;
+  final String? text;
+
+  @override
+  Widget build(BuildContext context) => Stack(
+    fit: StackFit.expand,
+    children: [
+      Kulissenbild(akte: akte, bild: bild),
+      ColoredBox(color: MFarben.von(context).grund.withValues(alpha: 0.6)),
+      if (text case final text?) Center(child: Text(text, style: MSchrift.von(context).leise)),
+    ],
+  );
+}
+
 /// Fläche einer Tafel: dunkles Glas in der Farbe der Akte.
 class MTafelGrund extends StatelessWidget {
   const MTafelGrund({super.key, required this.child, this.ton, this.staerke = 0.92, this.gewaehlt = false, this.rand});

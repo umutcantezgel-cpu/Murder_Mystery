@@ -144,6 +144,12 @@ class Morgensonne {
   late final _freiBild = _flaeche(_dodge), _deckelBild = _flaeche(_schneeHell);
   (Image, Rect, double)? _flaeche(Color farbe) => _alsBild(_hausFeld, 1, (c) => c.drawPath(_frei, Paint()..color = farbe));
 
+  /// Beide Bilder nacheinander, für den Aufbau in Schritten.
+  Iterable<Image?> get bilder sync* {
+    yield _bodenBild?.$1;
+    yield _freiBild?.$1;
+  }
+
   void dispose() {
     for (final b in _bilder) {
       b.dispose();

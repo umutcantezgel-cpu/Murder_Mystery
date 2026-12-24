@@ -1,6 +1,9 @@
 // Schonung im Browser: Dort malt jedes Bild die ganze Seite neu. Darum bestellt
 // das lebende Porträt keine Bilder auf Vorrat, die Spielwelt zeichnet im Stand
-// seltener, beim Laufen voll, und hinter einem Fenster gar nicht mehr.
+// seltener, beim Laufen voll, und hinter einem Fenster gar nicht mehr. Einen
+// neuen Ort malt sie in Schritten statt in einem einzigen langen Bild.
+import 'dart:ui' show FrameTiming;
+
 import 'package:flame/game.dart' show GameWidget;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -50,6 +53,19 @@ void main() {
       }
       return game.gezeichnet - vorher;
     }
+
+    // Der Ort entsteht in Schritten: der nächste erst, wenn der Browser ein fertiges Bild meldet.
+    await bilder(30);
+    expect(game.bereit.value, isFalse, reason: 'ohne Meldung kein nächster Schritt');
+    var schritte = 0;
+    for (; !game.bereit.value && schritte < 200; schritte++) {
+      final jetzt = t.binding.currentSystemFrameTimeStamp.inMicroseconds;
+      t.binding.platformDispatcher.onReportTimings!([
+        FrameTiming(vsyncStart: jetzt, buildStart: jetzt, buildFinish: jetzt, rasterStart: jetzt, rasterFinish: jetzt + 50000, rasterFinishWallTime: jetzt + 50000),
+      ]);
+      await bilder(1);
+    }
+    expect(schritte, inInclusiveRange(4, 199));
 
     await bilder(300);
     expect(await bilder(60), inInclusiveRange(12, 32));
