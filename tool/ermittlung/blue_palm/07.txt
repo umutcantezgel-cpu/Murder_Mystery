@@ -171,28 +171,67 @@ Drinnen setzt Frank sie auf einen Stuhl. Er zieht ihr einen Zweig aus dem Haar. 
 = Inside, Frank puts her in a chair. He pulls a twig out of her hair. Then he looks at the door. Then at you. Then he goes back out to the car and sits down.
 dottie: Der ist zurückgegangen. Kindchen, warum geht er zurück?
 = He’s gone back. Kindchen, why is he going back?
-@raetsel r_leine art=reihe
+@raetsel r_leine art=handgriff
 # Ein Segel mit Dottie daran
 = A sail with Dottie attached
-Man hat nur einen Versuch. In welcher Reihenfolge?
-= You only get one try. In what order?
-+teile
-An der Hauswand entlang zu ihr
-= Along the wall of the house to her
-Dottie am Arm festhalten
-= Get hold of Dottie’s arm
-Das Laken loslassen
-= Let go of the sheet
-Mit dem Rücken zum Wind zur Tür
-= To the door with your back to the wind
-Von innen verriegeln
-= Bolt it from inside
+Hol Dottie herein. Du hast nur einen Versuch.
+= Bring Dottie in. You only get one try.
 ? Wer mitten über das Deck läuft, fliegt mit. Fang an der Wand an.
 = Anybody who runs across the middle of the deck will be flying too. Start by the wall.
 ? Solange das Laken zieht, hält es sie auch. Erst zupacken, dann loslassen.
 = As long as the sheet is pulling, it is holding her too. Grab first, then let go.
 ! Das Laken fliegt über das Dach davon, sehr elegant. „Das war ein gutes“, sagt Dottie. Ihre Füße stehen wieder auf dem Boden, und an jedem Arm hängt die Polizei.
 = The sheet sails away over the roof, very elegantly. “That was a good one,” says Dottie. Her feet are back on the ground, and the police are hanging on to each arm.
+$ handgriff: "handwerk"
+$ bild: "sturmlaken"
+$ gaeste: ["du","dottie","frank"]
++anfang
+Der Wind zieht am Laken, das Laken zieht an Dottie. Du stehst an der Tür.
+= The wind is pulling at the sheet, the sheet is pulling at Dottie. You are standing by the door.
++rat
+Wer mitten über das Deck läuft, fliegt mit. Fang an der Wand an.
+= Anybody who runs across the middle of the deck will be flying too. Start by the wall.
++rat
+Solange das Laken zieht, hält es sie auch. Erst zupacken, dann loslassen.
+= As long as the sheet is pulling, it is holding her too. Grab first, then let go.
++schritt du art=ziehen langsam=ja
+An der Hauswand entlang zu ihr
+= Along the wall of the house to her
+! „Ach, Kindchen!“, ruft Dottie. „Helfen Sie beim Zusammenlegen?“
+= “Oh, honey!” calls Dottie. “Are you here to help me fold?”
++schritt arm art=druecken sek=2.5
+Dottie am Arm festhalten
+= Get hold of Dottie’s arm
+! Du hast sie. Frank hat den anderen Arm. Ihre Schuhe suchen den Boden.
+= You have her. Frank has the other arm. Her shoes are feeling for the ground.
+> So lang ist dein Arm nicht. Erst musst du bei ihr sein.
+= Your arm isn’t that long. You have to get to her first.
++schritt laken art=ziehen
+Das Laken loslassen
+= Let go of the sheet
+! „Loslassen“, sagst du. Dottie denkt nach. Dann öffnet sie einen Finger nach dem anderen.
+= “Let go,” you say. Dottie thinks it over. Then she opens one finger after another.
+> Wenn sie jetzt loslässt, hält sie keiner. Erst zupacken!
+= If she lets go now, nobody has hold of her. Grab her first!
++schritt alle art=ziehen
+Mit dem Rücken zum Wind zur Tür
+= To the door with your back to the wind
+! Drei Leute, sechs Schuhe, ein Türrahmen. Es passt gerade so.
+= Three people, six shoes, one door frame. It is only just wide enough.
++schritt riegel art=ziehen kraeftig=ja
+Von innen verriegeln
+= Bolt it from inside
+! Klack. Der Sturm klopft noch einmal an. Niemand macht auf.
+= Clunk. The storm knocks once more. Nobody answers.
++ruf eile
+Eine Böe schiebt dich zurück. Langsamer, dicht an der Wand!
+= A gust pushes you back. Slower, close to the wall!
++ruf lahm
+Der Riegel klemmt. Der Sturm hält von draußen dagegen.
+= The bolt is stuck. The storm is holding it from outside.
++ruf deck
+Mitten über das Deck? Eine Sonnenliege hat es gerade versucht.
+= Straight across the deck? A sun lounger has just tried that.
 @fakt f_dottie_drin aussage
 # Er ist zurückgekommen
 = He came back

@@ -950,11 +950,9 @@
  "raetsel": [
   {
    "id": "r_leine",
-   "art": "reihe",
+   "art": "handgriff",
    "titel": "Ein Segel mit Dottie daran",
-   "text": [
-    "Man hat nur einen Versuch. In welcher Reihenfolge?"
-   ],
+   "text": [],
    "hilfen": [
     "Wer mitten über das Deck läuft, fliegt mit. Fang an der Wand an.",
     "Solange das Laken zieht, hält es sie auch. Erst zupacken, dann loslassen."
@@ -962,13 +960,78 @@
    "geloest": [
     "Das Laken fliegt über das Dach davon, sehr elegant. „Das war ein gutes“, sagt Dottie. Ihre Füße stehen wieder auf dem Boden, und an jedem Arm hängt die Polizei."
    ],
-   "teile": [
-    "An der Hauswand entlang zu ihr",
-    "Dottie am Arm festhalten",
-    "Das Laken loslassen",
-    "Mit dem Rücken zum Wind zur Tür",
-    "Von innen verriegeln"
-   ]
+   "szene": {
+    "titel": "Ein Segel mit Dottie daran",
+    "auftrag": "Hol Dottie herein. Du hast nur einen Versuch.",
+    "handgriff": "handwerk",
+    "bild": "sturmlaken",
+    "gaeste": [
+     "du",
+     "dottie",
+     "frank"
+    ],
+    "anfang": "Der Wind zieht am Laken, das Laken zieht an Dottie. Du stehst an der Tür.",
+    "tipps": [
+     {
+      "text": "Wer mitten über das Deck läuft, fliegt mit. Fang an der Wand an."
+     },
+     {
+      "text": "Solange das Laken zieht, hält es sie auch. Erst zupacken, dann loslassen."
+     }
+    ],
+    "schritte": [
+     {
+      "id": "du",
+      "art": "ziehen",
+      "langsam": true,
+      "text": "An der Hauswand entlang zu ihr",
+      "gut": "„Ach, Kindchen!“, ruft Dottie. „Helfen Sie beim Zusammenlegen?“"
+     },
+     {
+      "id": "arm",
+      "art": "druecken",
+      "sek": 2.5,
+      "text": "Dottie am Arm festhalten",
+      "gut": "Du hast sie. Frank hat den anderen Arm. Ihre Schuhe suchen den Boden.",
+      "frueh": "So lang ist dein Arm nicht. Erst musst du bei ihr sein."
+     },
+     {
+      "id": "laken",
+      "art": "ziehen",
+      "text": "Das Laken loslassen",
+      "gut": "„Loslassen“, sagst du. Dottie denkt nach. Dann öffnet sie einen Finger nach dem anderen.",
+      "frueh": "Wenn sie jetzt loslässt, hält sie keiner. Erst zupacken!"
+     },
+     {
+      "id": "alle",
+      "art": "ziehen",
+      "text": "Mit dem Rücken zum Wind zur Tür",
+      "gut": "Drei Leute, sechs Schuhe, ein Türrahmen. Es passt gerade so."
+     },
+     {
+      "id": "riegel",
+      "art": "ziehen",
+      "kraeftig": true,
+      "text": "Von innen verriegeln",
+      "gut": "Klack. Der Sturm klopft noch einmal an. Niemand macht auf."
+     }
+    ],
+    "rufe": [
+     {
+      "id": "eile",
+      "text": "Eine Böe schiebt dich zurück. Langsamer, dicht an der Wand!"
+     },
+     {
+      "id": "lahm",
+      "text": "Der Riegel klemmt. Der Sturm hält von draußen dagegen."
+     },
+     {
+      "id": "deck",
+      "text": "Mitten über das Deck? Eine Sonnenliege hat es gerade versucht."
+     }
+    ]
+   },
+   "funde": {}
   },
   {
    "id": "r_viermal",
