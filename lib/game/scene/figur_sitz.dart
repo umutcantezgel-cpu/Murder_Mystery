@@ -46,7 +46,7 @@ extension _SitzMaler on FigurRig {
       _arm(c, p, p.nahSeite, hinten: false);
       if (p.a.gewand.zier.contains(Zier.stola)) _stola(c, p);
       _kopf(c, kopf);
-      if (p.schluck > 0.35 && p.grad > 0.4) _arm(c, p, p.nahSeite, hinten: false);
+      if (p.armVorKopf) _arm(c, p, p.nahSeite, hinten: false);
     });
   }
 

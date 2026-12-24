@@ -217,6 +217,10 @@ abstract interface class SzenenSpiel {
 
   /// Bückt sie sich gerade?
   bool buecktSich(String npcId);
+
+  /// Worauf sie sitzt, wenn an ihrem Platz kein Stuhl steht (Name aus `Sitzgelegenheit`), und wohin die Knie zeigen:
+  /// ein Vielfaches des rechten Winkels.
+  ({String auf, double blick})? sitzt(String npcId);
 }
 
 /// Bildzeichen einer Handlung in der Szene: ansprechen, untersuchen, sich

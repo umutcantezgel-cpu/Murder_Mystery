@@ -24,6 +24,7 @@ import 'fundfoto.dart';
 import 'gemeinsam/runde.dart';
 import 'kapitel.dart';
 import 'stand.dart';
+import 'taten.dart';
 import 'wohin.dart';
 
 /// Die Spielwelt eines Ermittlungskapitels: frei begehbar, mit den Stellen und
@@ -74,18 +75,20 @@ class ErmittlungsKarte extends WeltSzene implements GefuehrteSzene, SzenenEbenen
 
   // --- Wer redet ---------------------------------------------------------------
 
-  /// Wer in der laufenden Szene spricht, wer zuletzt sprach und wer überhaupt etwas sagt.
+  /// Wer in der laufenden Szene spricht, wen die Kamera zeigt und wer überhaupt etwas sagt.
   String? _redner, _zuletzt;
   Set<String> _runde = const {};
 
   /// Reden andere miteinander, fährt die Kamera zu ihnen, und wer spricht, redet mit den Händen.
   /// [unter] sind alle, die in der Szene etwas sagen; leer ist sie vorbei. Erzählt nur jemand
-  /// ([wer] ist `null`), bleibt das Bild bei denen, die zuletzt sprachen.
-  void rede(String? wer, {required Set<String> unter}) {
-    if (_redner == wer && setEquals(_runde, unter)) return;
+  /// ([wer] ist `null`), bleibt das Bild bei denen, die zuletzt sprachen, oder geht zu dem, von dem
+  /// die Zeile handelt ([von]).
+  void rede(String? wer, {required Set<String> unter, String? von}) {
+    final zeigt = unter.isEmpty || wer == 'ich' ? null : wer ?? von ?? _zuletzt;
+    if (_redner == wer && _zuletzt == zeigt && setEquals(_runde, unter)) return;
     _redner = wer;
     _runde = unter;
-    _zuletzt = unter.isEmpty || wer == 'ich' ? null : wer ?? _zuletzt;
+    _zuletzt = zeigt;
     zeigeWelt();
   }
 
@@ -135,18 +138,35 @@ class ErmittlungsKarte extends WeltSzene implements GefuehrteSzene, SzenenEbenen
     return hin == null || (hin - o).distance > _redeweite || (hin - o).distance < 0.1 ? null : (hin - o).direction;
   }
 
+  /// Was der Text von der Person erzählt, bis man mit ihr redet.
+  Tat? _tat(String person) => _spricht == person ? null : taten[stand.kapitel.id]?[stand.gespraechMit(person)?.id];
+
   @override
   String? spieltGerade(String npcId) {
     final p = _person(npcId);
-    if (!_runde.contains(p)) return null;
-    return p == _redner ? 'reden' : 'zuhoeren';
+    if (_runde.contains(p)) return p == _redner ? 'reden' : 'zuhoeren';
+    // Wer nur etwas trägt oder kniet, hat die Hände voll und schaut nicht auch noch auf die Uhr.
+    return switch (_tat(p)) { null => null, final t => t.tut ?? '' };
   }
 
   @override
-  String? haelt(String npcId) => null;
+  String? haelt(String npcId) => taten[stand.kapitel.id]?[stand.gespraechMit(_person(npcId))?.id]?.traegt;
 
   @override
-  bool buecktSich(String npcId) => false;
+  bool buecktSich(String npcId) => _tat(_person(npcId))?.kniet ?? false;
+
+  /// Wer an einem Tisch sitzt, sitzt ihm zugewandt. Sonst zeigen die Knie nach vorn, wo Platz ist.
+  @override
+  ({String auf, double blick})? sitzt(String npcId) {
+    final p = _person(npcId), auf = taten[stand.kapitel.id]?[stand.gespraechMit(p)?.id]?.sitzt, o = auf == null ? null : _ortVon(p);
+    if (auf == null || o == null) return null;
+    final x = o.dx.floor(), y = o.dy.floor();
+    PropDef? daneben(int viertel) => _moebelAuf[switch (viertel) { 0 => (x + 1, y), 1 => (x, y + 1), 2 => (x - 1, y), _ => (x, y - 1) }];
+    final tisch = auf == 'boden' ? null : [0, 1, 2, 3].where((i) => _tische.contains(daneben(i)?.type)).firstOrNull;
+    return (auf: auf, blick: (tisch ?? (daneben(1) == null ? 1 : 0)) * math.pi / 2);
+  }
+
+  static const _tische = {'table', 'desk', 'piano', 'party_tisch', 'party_tafel', 'counter', 'bar'};
 
   // --- Plätze ------------------------------------------------------------------
 
