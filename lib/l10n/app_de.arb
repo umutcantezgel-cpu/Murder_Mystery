@@ -4841,7 +4841,7 @@
   },
   "tipp_verstanden": "Verstanden",
   "tipp_zuhoeren_titel": "Erst einmal zuhören",
-  "tipp_zuhoeren": "Hier erzählt jeder seine Fassung der Nacht. Nicht alles davon stimmt. Später liest du jede Aussage im Notizbuch nach.",
+  "tipp_zuhoeren": "Hier erzählt jeder seine Fassung der Nacht. Nicht alles davon stimmt. Klingt etwas faul, sag: Das glaube ich nicht. Am Ende zeigt sich, ob du recht hattest.",
   "tipp_fragen_titel": "Du stellst die Fragen",
   "tipp_fragen": "Tippe eine Frage an, dann steht die Antwort darunter. Nicht alles davon stimmt. Später liest du jede Antwort im Notizbuch nach.",
   "tipp_gespraech_titel": "Jetzt redet ihr",
@@ -5644,6 +5644,50 @@
   "karte_hinweis_auf": "Anleitung einblenden",
   "karte_hinweis_zu": "Anleitung ausblenden",
   "solo_notiert": "Fürs Notizbuch",
+  "solo_zweifeln": "Das glaube ich nicht",
+  "@solo_zweifeln": {
+    "description": "Allein: Knopf unter einer Aussage und Schalter im Notizbuch, zweifelt sie an"
+  },
+  "solo_glauben": "Doch, das glaube ich",
+  "@solo_glauben": {
+    "description": "Allein: nimmt den Zweifel an einer Aussage zurück"
+  },
+  "solo_zweifel_stempel": "Geflunkert?",
+  "@solo_zweifel_stempel": {
+    "description": "Allein: Stempel über der Person, der man nicht glaubt"
+  },
+  "flunkern_titel": "Wer hat geflunkert?",
+  "@flunkern_titel": {
+    "description": "Auflösung: Überschrift über den Flunkereien des Abends"
+  },
+  "flunkern_zahl": "{n, plural, =0{Du hast keine der {alle} Flunkereien angezweifelt.} other{Du hast {n} von {alle} Flunkereien durchschaut.}}",
+  "@flunkern_zahl": {
+    "description": "Auflösung: wie viele Flunkereien der Detektiv angezweifelt hat",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "alle": {
+        "type": "int"
+      }
+    }
+  },
+  "flunkern_geheimnis": "Wer damit durchkam, behält sein Geheimnis. Beim nächsten Mal sagst du: Das glaube ich nicht.",
+  "@flunkern_geheimnis": {
+    "description": "Auflösung: Warum bei manchen nicht steht, was wirklich war"
+  },
+  "flunkern_durchschaut": "durchschaut",
+  "@flunkern_durchschaut": {
+    "description": "Auflösung, nach dem Namen („Clara: durchschaut“)"
+  },
+  "flunkern_davongekommen": "kam damit durch",
+  "@flunkern_davongekommen": {
+    "description": "Auflösung, nach dem Namen („Clara: kam damit durch“)"
+  },
+  "flunkern_gestimmt": "Das hat gestimmt",
+  "@flunkern_gestimmt": {
+    "description": "Auflösung, nach dem Namen: Die Aussage wurde zu Unrecht angezweifelt"
+  },
   "start_spielen": "Spielen",
   "start_ansehen": "Akte ansehen",
   "start_akte_nummer": "Akte {n}",
@@ -9357,6 +9401,28 @@
   "@handgriff_maschine_zukurz": {"description": "Handgriff Maschine"},
   "handgriff_maschine_zuweit": "Zu spät. Es stößt an und federt zurück.",
   "@handgriff_maschine_zuweit": {"description": "Handgriff Maschine"},
+  "handgriff_chemie_hilfe": "Nimm etwas vom Tisch und halte es dorthin, wo es gebraucht wird. Antippen geht auch.",
+  "@handgriff_chemie_hilfe": {"description": "Handgriff Chemie"},
+  "handgriff_chemie_spaeter": "Noch nicht. Etwas anderes kommt vorher.",
+  "@handgriff_chemie_spaeter": {"description": "Handgriff Chemie"},
+  "handgriff_chemie_warm": "Warm genug. Stell das Glas zurück.",
+  "@handgriff_chemie_warm": {"description": "Handgriff Chemie"},
+  "handgriff_chemie_einer": "Einer. Weg mit der Flasche, bevor der zweite fällt.",
+  "@handgriff_chemie_einer": {"description": "Handgriff Chemie"},
+  "handgriff_chemie_nass": "Nass genug. Zieh das Papier heraus.",
+  "@handgriff_chemie_nass": {"description": "Handgriff Chemie"},
+  "handgriff_chemie_brodelt": "Es kocht fast über. Halte es höher.",
+  "@handgriff_chemie_brodelt": {"description": "Handgriff Chemie"},
+  "handgriff_chemie_zuviel": "Das war einer zu viel. Noch einmal von vorn.",
+  "@handgriff_chemie_zuviel": {"description": "Handgriff Chemie"},
+  "handgriff_chemie_eile": "Zu schnell. Zähl langsamer.",
+  "@handgriff_chemie_eile": {"description": "Handgriff Chemie"},
+  "handgriff_handwerk_hilfe": "Nimm ein Stück und bring es dorthin, wo es hingehört. Antippen geht auch.",
+  "@handgriff_handwerk_hilfe": {"description": "Handgriff Maschine"},
+  "handgriff_maschine_los": "Dranbleiben. Nicht loslassen, bis es reicht.",
+  "@handgriff_maschine_los": {"description": "Handgriff Maschine"},
+  "handgriff_maschine_fremd": "Das gehört nicht dazu.",
+  "@handgriff_maschine_fremd": {"description": "Handgriff Maschine"},
   "handgriff_schere_hilfe": "Nimm die Schere, setz sie an und führ sie langsam an der Linie entlang.",
   "@handgriff_schere_hilfe": {"description": "Handgriff Aufschneiden (mit der Schere an einer Kante entlang)"},
   "handgriff_schere_schnell": "Langsam. Es soll nichts zerreißen.",
@@ -10233,6 +10299,66 @@
       }
     }
   },
+  "spurenweg_titel": "{solo, select, ja{Deine Spuren} other{Eure Spuren}}",
+  "@spurenweg_titel": {
+    "description": "Auflösung: Überschrift über den neun Entscheidungen des Abends",
+    "placeholders": {
+      "solo": {
+        "type": "String"
+      }
+    }
+  },
+  "spurenweg_zahl": "{heiss} von {alle} waren heiß.",
+  "@spurenweg_zahl": {
+    "description": "Auflösung: wie viele Entscheidungen zur besten Spur führten",
+    "placeholders": {
+      "heiss": {
+        "type": "String"
+      },
+      "alle": {
+        "type": "String"
+      }
+    }
+  },
+  "spurenweg_meister": "{solo, select, ja{Ab {n} heißen Spuren kannst du alles beweisen.} other{Ab {n} heißen Spuren könnt ihr alles beweisen.}}",
+  "@spurenweg_meister": {
+    "description": "Auflösung: ab wann das beste Ende wartet",
+    "placeholders": {
+      "solo": {
+        "type": "String"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "spurenweg_heiss": "Heiße Spur: {option}",
+  "@spurenweg_heiss": {
+    "description": "Auflösung: Die gewählte Möglichkeit war die beste",
+    "placeholders": {
+      "option": {
+        "type": "String"
+      }
+    }
+  },
+  "spurenweg_besser": "Heißer war: {option}.",
+  "@spurenweg_besser": {
+    "description": "Auflösung: Die Möglichkeit, die besser gewesen wäre; option ist etwa „Enzo befragen“",
+    "placeholders": {
+      "option": {
+        "type": "String"
+      }
+    }
+  },
+  "aufloesung_punkte_hinweis": "{solo, select, ja{So oft bist du der heißen Spur gefolgt.} other{So oft seid ihr der heißen Spur gefolgt.}}",
+  "@aufloesung_punkte_hinweis": {
+    "description": "Unter den Punkten am Ende eines Abends",
+    "placeholders": {
+      "solo": {
+        "type": "String"
+      }
+    }
+  },
   "zeitung_schein_band": "Im Dunkeln lauschen: Wer geht da?",
   "ermittlung_zurueck_nochmal": "Noch einmal zurück, dann verlässt du das Kapitel. Dein Stand bleibt.",
   "zeitung_sammel": "Der Sammelband",
@@ -10394,5 +10520,168 @@
   "alibi_teilen_text": "Mordakte, Das falsche Alibi: {liste}. Wem glaubt man beim nächsten Mal?",
   "@alibi_teilen_text": {"placeholders": {"liste": {"type": "String"}}},
   "alibi_unbekannt": "Unbekannt",
-  "alibi_laut_mach": "Laut vorlesen, dann vormachen. Ohne ein Wort dazu."
+  "alibi_laut_mach": "Laut vorlesen, dann vormachen. Ohne ein Wort dazu.",
+  "abzeichen_donner": "Donner mit der Hand",
+  "abzeichen_donner_text": "Bring in „Auf Sendung“ eine Folge zu Ende.",
+  "abzeichen_mikrofon": "Goldenes Mikrofon",
+  "abzeichen_mikrofon_text": "Sende drei Folgen, in denen jeder Einsatz auf den Punkt kommt.",
+  "abzeichen_sendeschluss": "Und der Nebel lichtet sich",
+  "abzeichen_sendeschluss_text": "Sende alle zehn Folgen von „Auf Sendung“.",
+  "send_uebung": "Fingerübung",
+  "send_uebung_text": "Ferdl liest alte Zettel vor, und am Tisch muss es sofort klingen. Es wird immer schneller, und es kommt immer mehr auf den Tisch. Drei Tassen Kaffee, dann ist Schluss.",
+  "send_uebung_los": "Los",
+  "send_uebung_zu": "Nach der ersten Folge räumt Poldi dafür den Tisch frei.",
+  "send_uebung_rekord": "Bestes Ergebnis: {n}",
+  "@send_uebung_rekord": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "send_uebung_punkte": "{n, plural, =1{Ein Griff} other{{n} Griffe}}",
+  "@send_uebung_punkte": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "send_uebung_tassen": "{n, plural, =0{Keine Tasse mehr} =1{Noch eine Tasse} other{Noch {n} Tassen}}",
+  "@send_uebung_tassen": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "send_uebung_neu": "Poldi räumt um.",
+  "send_uebung_nichts": "Nichts zu hören. Es wäre das hier gewesen: {was}.",
+  "@send_uebung_nichts": {
+    "placeholders": {
+      "was": {
+        "type": "String"
+      }
+    }
+  },
+  "send_uebung_statt": "Das war: {was}. Es wäre das hier gewesen: {recht}.",
+  "@send_uebung_statt": {
+    "placeholders": {
+      "recht": {
+        "type": "String"
+      },
+      "was": {
+        "type": "String"
+      }
+    }
+  },
+  "send_uebung_nochmal": "Noch einmal",
+  "send_uebung_bestwert": "So schnell war dieser Tisch noch nie.",
+  "send_uebung_bereit": "Vier Dinge für den Anfang. Hör zu, greif zu.",
+  "abzeichen_finger": "Flinke Finger",
+  "abzeichen_finger_text": "Schaffe fünfzig Griffe in einer Fingerübung.",
+  "send_titel": "Auf Sendung",
+  "send_unter": "Funkhaus Wien, 1958. Du machst die Geräusche.",
+  "send_marke": "Zehn Live-Hörspiele",
+  "send_vorwort": "Kokosnüsse sind ein Pferd, ein Blech ist Donner. Was im Manuskript rot steht, machst du. Klingt es anders, spielen die Schauspieler weiter, als hätte es so sein sollen. Und jede Woche fehlt dieselbe Seite: die, auf der steht, wer es war. Du kommst trotzdem darauf, denn jedes Geräusch war von dir.",
+  "send_beginnen": "Ins Studio",
+  "send_folge": "Folge {nr}",
+  "@send_folge": {
+    "placeholders": {
+      "nr": {
+        "type": "int"
+      }
+    }
+  },
+  "send_geduld": "Geduldige Regie",
+  "send_geduld_text": "Das Stück wartet auf jeden Einsatz, so lange du brauchst.",
+  "send_zu": "Erst muss Folge {nr} gelaufen sein.",
+  "@send_zu": {
+    "placeholders": {
+      "nr": {
+        "type": "int"
+      }
+    }
+  },
+  "send_stand": "{n, plural, =0{Noch nichts gesendet} =1{Eine Folge gesendet} other{{n} Folgen gesendet}}",
+  "@send_stand": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "send_probe": "Probier alles aus. Noch hört niemand zu.",
+  "send_licht": "Rotes Licht an",
+  "send_gerede": "Gleich auf Sendung",
+  "send_weiter": "Weiter",
+  "send_auf_sendung": "Auf Sendung",
+  "send_aus_sendung": "Aus",
+  "send_manuskript": "Manuskript",
+  "send_jetzt": "Jetzt!",
+  "send_gleich": "Gleich",
+  "send_still": "Nichts anfassen",
+  "send_halten": "Drücken und halten",
+  "send_lauf": "Antippen hält es in Gang, Festhalten macht es still.",
+  "send_festhalten": "Festhalten, bis es still ist",
+  "send_frei": "Irgendetwas. Du entscheidest.",
+  "send_selbst": "Das macht Poldi.",
+  "send_tasten": "Die Tasten 1 bis 9 spielen den Tisch von links nach rechts.",
+  "send_klingt": "klingt wie: {was}",
+  "@send_klingt": {
+    "placeholders": {
+      "was": {
+        "type": "String"
+      }
+    }
+  },
+  "send_gehoert": "Was zu hören war",
+  "send_gehoert_text": "Tippe auf eine Zeile, um sie noch einmal zu hören.",
+  "send_mal": "{n}-mal",
+  "@send_mal": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "send_nichts": "nichts",
+  "send_statt": "Zuerst war etwas anderes zu hören: {was}.",
+  "@send_statt": {
+    "placeholders": {
+      "was": {
+        "type": "String"
+      }
+    }
+  },
+  "send_mitschnitt": "Mitschnitt anhören",
+  "send_mitschnitt_text": "Ferdl hat heimlich mitgeschnitten. Alles, auch das.",
+  "send_mitschnitt_halt": "Anhalten",
+  "send_naechste": "Nächste Folge",
+  "send_nochmal": "Noch einmal senden",
+  "send_alle": "Alle Folgen",
+  "send_post": "Hörerpost",
+  "send_quote": "{p} % der Einsätze saßen",
+  "@send_quote": {
+    "placeholders": {
+      "p": {
+        "type": "int"
+      }
+    }
+  },
+  "send_lacher": "{n, plural, =0{Niemand hat dazwischengelacht} =1{Leni hat einmal dazwischengelacht} other{Leni hat {n}-mal dazwischengelacht}}",
+  "@send_lacher": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "send_pause": "Pause",
+  "send_pause_text": "Die Schauspieler halten den Atem an.",
+  "send_fortsetzen": "Weiter senden",
+  "send_gold": "Jeder Einsatz auf den Punkt: ein goldenes Mikrofon.",
+  "send_richtig": "Du hast es gewusst.",
+  "send_falsch": "Es war jemand anderer. Beim nächsten Mal hörst du genauer hin.",
+  "send_kein_ton": "Der Ton ist aus. Du kannst trotzdem senden: Alles, was gesagt wird, steht hier."
 }

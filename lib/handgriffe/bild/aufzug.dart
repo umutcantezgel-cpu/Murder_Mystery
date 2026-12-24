@@ -34,6 +34,10 @@ class Aufzug extends Maschinenbild {
   Offset get _bullauge => hoch ? const Offset(15.5, 17.5) : const Offset(18, 22);
   double get _r => hoch ? 6.6 : 7.6;
 
+  /// Die Welle hat ohne Kurbel keinen Griff, und die Kurbel hängt danach nicht mehr am Haken.
+  @override
+  bool da(String teil, MaschinenSpiel s) => teil == 'welle' ? s.wert('kurbel') >= 1 : teil != 'kurbel' || s.wert('kurbel') < 1;
+
   @override
   String get rundenklang => 'szene_quietschen';
 

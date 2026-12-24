@@ -10,6 +10,8 @@ import 'rubylied.dart';
 import 'stuecke/freibad.dart' show kioskband;
 import 'szenen.dart' show bahnhofsuhr, einzeltoene, gansImKasten, grammophonSeite, hauskonzert, herrenSummen, marcysZimmer, marliesSummt, rohrwand, seilradSummt, viertakt;
 
+part 'tischquellen.dart';
+
 /// Klänge mit einem Ort auf der Karte: Kamin, Standuhr, Fernseher … Nahtlose
 /// Schleifen in Mono, ohne Raum und ohne Hintergrund, denn Nähe und Richtung
 /// gibt die App dazu (Dateiname ohne Endung → Erzeuger).
@@ -118,6 +120,15 @@ final Map<String, Bus Function()> klangQuellen = {
   'quelle_neununddreissig': () => quelleUhren(eineSteht: true),
   'quelle_schnarchen': () => quelleSchnarchen(58, 1),
   'quelle_schlafatem': () => quelleSchnarchen(142, 0.25),
+  // Der Tisch des Geräuschemachers
+  'quelle_tisch_erbsen': tischErbsen,
+  'quelle_tisch_kurbel': tischWind,
+  'quelle_tisch_zello': tischFeuer,
+  'quelle_tisch_bretter': tischZug,
+  'quelle_tisch_muehle': tischMotor,
+  'quelle_tisch_wecker': tischWecker,
+  'quelle_tisch_telefon': tischTelefon,
+  'quelle_tisch_saege': tischSaege,
 };
 
 int _n(double s) => (s * musikRate).round();

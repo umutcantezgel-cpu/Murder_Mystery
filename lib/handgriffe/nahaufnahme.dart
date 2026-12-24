@@ -551,11 +551,9 @@ class _NahMaler extends CustomPainter {
 
   void _marken(Canvas c) {
     final t = zeit.value;
-    var n = 0;
     for (final f in spiel.funde) {
       if (!f.gefunden) continue;
-      n++;
-      _tafel(c, f.ort + (f.bild.spur ? Offset(f.halbeBreite * 0.7 + 1.5, 0) : Offset.zero), n);
+      _tafel(c, f.ort + (f.bild.spur ? Offset(f.halbeBreite * 0.7 + 1.5, 0) : Offset.zero), f.nummer);
     }
     final z = spiel.tippZiel;
     if (z != null) maleTippRing(c, z.ort, t);

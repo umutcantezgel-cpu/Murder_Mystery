@@ -9,6 +9,7 @@ import '../abend/online/beitreten_seite.dart';
 import '../abend/online/gast_seite.dart';
 import '../abend/online/gastgeber_lobby.dart';
 import '../abend/online/online_halter.dart';
+import '../auf_sendung/auf_sendung_seite.dart';
 import '../buero/rueckweg.dart';
 import '../buero/seite.dart';
 import '../detektei/akte_seite.dart';
@@ -117,6 +118,7 @@ abstract final class Routes {
   /// Beschattungen: Auswahl und ein einzelner Auftrag.
   static const altstadt = '/altstadt';
   static const ohrenzeuge = '/ohrenzeuge';
+  static const aufSendung = '/auf-sendung';
   static const buero = '/buero';
   static const puppenhaus = '/puppenhaus';
   static const kabinett = '/kabinett';
@@ -268,6 +270,10 @@ GoRouter buildRouter(AppState app, {String initialLocation = Routes.start, Abend
     GoRoute(path: Routes.buero, pageBuilder: (c, s) => _fade(c, s, const BueroSeite())),
     GoRoute(path: Routes.altstadt, pageBuilder: (c, s) => _fade(c, s, const AltstadtSeite())),
     GoRoute(path: Routes.puppenrunde, pageBuilder: (c, s) => _fade(c, s, _zurueckNach(Routes.gemeinsam, const PuppenrundeSeite()))),
+    GoRoute(
+      path: Routes.aufSendung,
+      pageBuilder: (c, s) => _fade(c, s, _zurueckNach(Routes.detektei, AufSendungSeite(los: s.uri.queryParameters['los'] == '1', zurueck: Routes.detektei))),
+    ),
     GoRoute(
       path: Routes.ohrenzeuge,
       pageBuilder: (c, s) {

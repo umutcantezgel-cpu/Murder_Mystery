@@ -1,0 +1,149 @@
+// Bildwerkstatt: „Auf Sendung“ auf Handy und PC. Keine Behauptungen; nur zum Ansehen. Aufruf:
+//   GERAET=handy SPRACHE=en NUR=uebersicht,folge FOLGE=5 flutter test --no-pub tool/bild/auf_sendung_bogen_test.dart  →  build/bild/auf_sendung/
+import 'dart:async';
+import 'dart:io';
+import 'dart:math' as math;
+import 'dart:ui' as ui;
+
+import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:mordakte/auf_sendung/auf_sendung_seite.dart';
+import 'package:mordakte/auf_sendung/regie.dart';
+import 'package:mordakte/auf_sendung/sendung_seite.dart';
+import 'package:mordakte/auf_sendung/stueck.dart';
+import 'package:mordakte/auf_sendung/uebung.dart';
+import 'package:mordakte/auf_sendung/uebung_seite.dart';
+import 'package:mordakte/l10n/lookup.dart';
+import 'package:mordakte/l10n/sprache.dart' as app;
+import 'package:mordakte/meta/meta_store.dart';
+import 'package:mordakte/stil/stil.dart';
+import 'package:provider/provider.dart';
+
+import '../../test/auf_sendung/spieler.dart';
+import '../../test/schriften.dart';
+
+const _geraete = {'handy': Size(390, 844), 'klein': Size(360, 640), 'quer': Size(844, 390), 'pc': Size(1600, 900), 'laptop': Size(1280, 720)};
+
+void main() {
+  final geraet = Platform.environment['GERAET']?.split(',') ?? const ['handy', 'pc'];
+  final nur = Platform.environment['NUR']?.split(',');
+  final nr = int.parse(Platform.environment['FOLGE'] ?? '1');
+  final sprache = Platform.environment['SPRACHE'] ?? 'de';
+  late Programm p;
+  late Zettel z;
+
+  setUpAll(() async {
+    app.sprache.value = sprache;
+    await ladeSchriften();
+    final symbole = File('${Platform.environment['FLUTTER_ROOT']}/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf');
+    await (FontLoader('MaterialIcons')..addFont(Future.value(ByteData.sublistView(symbole.readAsBytesSync())))).load();
+    p = await Programm.laden();
+    z = await Zettel.laden();
+  });
+
+  for (final MapEntry(key: name, value: groesse) in _geraete.entries) {
+    if (!geraet.contains(name)) continue;
+    for (final was in const ['uebersicht', 'folge', 'uebung']) {
+      if (nur != null && !nur.contains(was)) continue;
+      testWidgets('$name $was', (t) async {
+        t.view.physicalSize = groesse;
+        t.view.devicePixelRatio = 1;
+        final rahmen = GlobalKey(), meta = MetaStore.memory();
+        for (final (i, s) in const [3, 4, 2].indexed) {
+          meta.merkeSendung(p.folgen[i].id, s, gold: s == 4);
+        }
+        Future<void> zeige(Widget seite) => t.pumpWidget(
+              ChangeNotifierProvider.value(
+                value: meta,
+                child: RepaintBoundary(
+                  key: rahmen,
+                  child: MaterialApp(debugShowCheckedModeBanner: false, theme: buildMordakteTheme(), locale: Locale(sprache), localizationsDelegates: L.localizationsDelegates, supportedLocales: L.supportedLocales, home: AkteThema(akte: 'auf_sendung', child: seite)),
+                ),
+              ),
+            );
+        Future<void> bild(String wort) async {
+          await t.runAsync(() async {
+            final b = await (rahmen.currentContext!.findRenderObject()! as RenderRepaintBoundary).toImage(pixelRatio: groesse.width > 1000 ? 1 : 2);
+            File('build/bild/auf_sendung/${name}_${was == 'folge' ? nr : was}_$wort${sprache == 'de' ? '' : '_$sprache'}.png')
+              ..createSync(recursive: true)
+              ..writeAsBytesSync((await b.toByteData(format: ui.ImageByteFormat.png))!.buffer.asUint8List());
+          });
+        }
+
+        addTearDown(() {
+          for (Object? f = t.takeException(); f != null; f = t.takeException()) {
+            debugPrint('$name $was: $f');
+          }
+        });
+        if (was == 'uebersicht') {
+          await zeige(const AufSendungSeite(zurueck: '/'));
+          for (var i = 0; i < 6; i++) {
+            await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 60)));
+            await t.pump(const Duration(milliseconds: 250));
+          }
+          return bild('0');
+        }
+        if (was == 'uebung') {
+          final u = Uebung(z, Sprecher.stumm(), uhr: () => t.binding.clock.now().millisecondsSinceEpoch, zufall: math.Random(nr));
+          await zeige(UebungSeite(programm: p, zettel: z, uebung: u, onZu: () {}));
+          await t.pump(const Duration(milliseconds: 400));
+          await bild('0');
+          unawaited(u.los());
+          final gezeigt = <String>{};
+          Future<void> einmal(String wort, bool jetzt) async {
+            if (jetzt && gezeigt.add(wort)) await bild(wort);
+          }
+
+          for (var i = 0; i < 20000 && u.lage != Lage.vorbei; i++) {
+            await t.pump(const Duration(milliseconds: 60));
+            await einmal('1ruf', u.lage == Lage.ruf && u.punkte == 2 && u.frist < 0.6);
+            await einmal('2mal', u.lage == Lage.ruf && u.zahl > 0);
+            await einmal('3um', u.lage == Lage.umraeumen && u.punkte > 9);
+            await einmal('4lob', u.lage == Lage.richtig && u.sagt != null);
+            await einmal('5falsch', u.lage == Lage.falsch && u.sagt != null);
+            if (u.lage != Lage.ruf || i % 9 > 0 || u.punkte == 2 && !gezeigt.contains('1ruf')) continue;
+            if (u.punkte < 27) {
+              u.tisch.tippe(u.ruf!.ding);
+            } else if (u.tassen == 3) {
+              u.tisch.tippe(u.tisch.dinge.firstWhere((d) => d != u.ruf!.ding));
+            }
+          }
+          await t.pump(const Duration(milliseconds: 400));
+          await bild('6ende');
+          await t.pumpWidget(const SizedBox());
+          return t.pump(const Duration(seconds: 2));
+        }
+        final f = p.folgen[nr - 1];
+        final r = Regie(f, p.ensemble, Sprecher.stumm(), uhr: () => t.binding.clock.now().millisecondsSinceEpoch, zufall: math.Random(3));
+        var n = 0;
+        final hand = Spieler(r, fehler: (z) => switch (n++) { 1 => f.tisch.last, 4 => '', _ => null });
+        await zeige(SendungSeite(programm: p, folge: f, regie: r, onWeiter: () {}, onZu: () {}));
+        unawaited(r.beginne());
+        final gezeigt = <String>{};
+        Future<void> einmal(String wort, bool jetzt) async {
+          if (!jetzt || !gezeigt.add(wort)) return;
+          await t.pump(const Duration(milliseconds: 20));
+          await bild(wort);
+        }
+
+        for (var i = 0; i < 20000 && r.akt != Akt.fertig; i++) {
+          await t.pump(const Duration(milliseconds: 60));
+          await einmal('1vor', r.akt == Akt.vor && r.stelle == 2);
+          if (r.bereit && r.akt == Akt.vor) unawaited(r.aufSendung());
+          await einmal('2einsatz', r.einsatz != null && r.zahl > 0 && r.wertungen.length > 2);
+          await einmal('3stegreif', r.stegreif != null);
+          await einmal('4rede', r.akt == Akt.sendung && r.spricht != null && r.wertungen.length > 5);
+          await einmal('5frage', r.akt == Akt.frage && r.spricht == null && r.stelle >= 0);
+          if (gezeigt.contains('5frage')) r.waehle(f.richtig);
+          await einmal('6nach', r.akt == Akt.nach && r.stelle == 1);
+          hand.schritt();
+        }
+        await t.pump(const Duration(milliseconds: 400));
+        await bild('7ende');
+        await t.pumpWidget(const SizedBox());
+      });
+    }
+  }
+}

@@ -563,22 +563,11 @@ Dottie macht es vor, sehr langsam. Dann nimmt sie alles wieder auseinander und s
 +griff falten raetsel=r_schwan9 gibt=f_zehntausend
 # Falten
 = Fold
-@raetsel r_schwan9 art=reihe
+@raetsel r_schwan9 art=handgriff
 # Wie man einen Schwan faltet
 = How to fold a swan
-So hat Dottie es gemacht. In welcher Reihenfolge?
-= That is how Dottie did it. In what order?
-+teile
-Das Handtuch flach hinlegen und glatt streichen
-= Lay the towel flat and smooth it out
-Beide Seiten zur Mitte rollen, bis sie sich treffen
-= Roll both sides to the middle until they meet
-Das schmale Ende umknicken, das wird der Hals
-= Bend the narrow end over, that will be the neck
-Den Kopf nach vorn biegen, bis er freundlich aussieht
-= Bend the head forward until it looks friendly
-Ihn hinstellen und einen Augenblick lang nichts sagen
-= Set it down and say nothing for a moment
+Falte einen Schwan, so wie Dottie es gezeigt hat.
+= Fold a swan, the way Dottie showed you.
 ? Zum Schluss wird nicht mehr gefaltet. Zum Schluss wird geguckt.
 = There is no more folding at the end. At the end you look.
 ? Ohne Hals kein Kopf. Ohne Rollen kein Hals.
@@ -587,6 +576,47 @@ Ihn hinstellen und einen Augenblick lang nichts sagen
 = The first one is yours. It is overweight. The second is Dale’s and a duck. Dottie lets it pass. Frank folds the third. It is the most beautiful of them all, its neck perfectly straight.
 ! Den vierten faltet Dottie mit geschlossenen Augen. „Zehntausend“, sagt sie. Sol stellt die weiße Schachtel vor sie hin und hebt den Deckel ab.
 = Dottie folds the fourth with her eyes closed. “Ten thousand,” she says. Sol puts the white box in front of her and takes off the lid.
+$ handgriff: "handwerk"
+$ bild: "handtuchschwan"
++anfang
+Dottie schiebt dir ein Handtuch hin, noch warm vom Trockner. „Denk an einen Schwan“, sagt sie. „Nicht an ein Handtuch.“
+= Dottie pushes a towel across to you, still warm from the dryer. “Think of a swan,” she says. “Not of a towel.”
++schritt glatt teil=tuch art=wischen
+Das Handtuch flach hinlegen und glatt streichen
+= Lay the towel flat and smooth it out
+! „Glatt wie das Meer um sechs“, sagt Dottie. Das ist das höchste Lob für ein Handtuch.
+= “Smooth as the sea at six,” says Dottie. That is the highest praise a towel can get.
++schritt rollen teil=oben,unten art=ziehen
+Beide Seiten zur Mitte rollen, bis sie sich treffen
+= Roll both sides to the middle until they meet
+! Hinten dick, vorne schmal. Dale fragt, ob das ein Croissant wird.
+= Thick at the back, narrow at the front. Dale asks whether it is going to be a croissant.
++schritt hals art=ziehen
+Das schmale Ende umknicken, das wird der Hals
+= Bend the narrow end over, that will be the neck
+! Er steht. Er wackelt ein wenig, aber er steht. Dottie nickt kaum merklich.
+= It is standing. It wobbles a little, but it is standing. Dottie gives the slightest of nods.
++schritt kopf art=ziehen langsam=ja
+Den Kopf nach vorn biegen, bis er freundlich aussieht
+= Bend the head forward until it looks friendly
+! Er lächelt. Du könntest schwören, dass er dich mag.
+= It is smiling. You could swear it likes you.
++schritt hin teil=schwan art=tragen
+Auf das Spitzendeckchen damit, ganz nach vorn in die Reihe.
+= Onto the lace doily with it, right at the head of the line.
+! Da steht er. Jetzt sagt einen Augenblick lang niemand etwas.
+= There it is. Now nobody says anything for a moment.
++schritt staunen teil=schwan art=warten sek=5
+Ihn hinstellen und einen Augenblick lang nichts sagen
+= Set it down and say nothing for a moment
+! Vier Schwäne. Genauer gesagt drei Schwäne und Dale.
+= Four swans. To be exact, three swans and Dale.
++ruf eile
+„Mit Gefühl!“, ruft Dottie. „Das ist ein Hals und kein Gartenschlauch.“
+= “Gently!” calls Dottie. “That’s a neck, not a garden hose.”
++ruf ungeduld
+Dottie legt den Finger an die Lippen. Erst gucken.
+= Dottie puts a finger to her lips. Look first.
 @fakt f_zehntausend ding
 # Zehntausend
 = Ten thousand

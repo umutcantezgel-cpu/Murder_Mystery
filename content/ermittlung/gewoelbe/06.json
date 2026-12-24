@@ -1365,11 +1365,9 @@
   },
   {
    "id": "r_becher",
-   "art": "reihe",
+   "art": "handgriff",
    "titel": "Elf Becher und kein Pling",
-   "text": [
-    "Alle schlafen, und das soll so bleiben. In welcher Reihenfolge räumst du die Truhe leer?"
-   ],
+   "text": [],
    "hilfen": [
     "Bevor du etwas anhebst, muss das Wackeln aufhören.",
     "Zum Schluss brauchst du etwas Weiches.",
@@ -1378,12 +1376,67 @@
    "geloest": [
     "„Heute nicht arbeiten“ steckt jetzt unter einem Punschbecher. Du findest, damit ist die Anweisung erfüllt."
    ],
-   "teile": [
-    "Marlies’ Zettel unter den wackligen Becher falten",
-    "Das Tablett mit beiden Händen fassen",
-    "Es gerade anheben, ohne zu atmen",
-    "Es auf den Decken abstellen, nicht auf dem Stein"
-   ]
+   "szene": {
+    "titel": "Elf Becher und kein Pling",
+    "auftrag": "Räum die Truhe frei. Alle schlafen, und das soll so bleiben.",
+    "handgriff": "handwerk",
+    "bild": "bechertablett",
+    "anfang": "Elf Becher auf einem Tablett. Zehn stehen still. Der elfte überlegt noch.",
+    "tipps": [
+     {
+      "text": "Bevor du etwas anhebst, muss das Wackeln aufhören."
+     },
+     {
+      "text": "Zum Schluss brauchst du etwas Weiches."
+     }
+    ],
+    "schritte": [
+     {
+      "id": "zettel",
+      "art": "tragen",
+      "text": "Marlies’ Zettel unter den wackligen Becher falten",
+      "gut": "Der Becher seufzt nicht mehr. Der Zettel hat endlich eine Aufgabe."
+     },
+     {
+      "id": "haende",
+      "teil": "links,rechts",
+      "art": "klopfen",
+      "mal": 1,
+      "text": "Das Tablett mit beiden Händen fassen",
+      "frueh": "Du fasst zu, und der eine Becher klappert sofort. Erst muss er stehen."
+     },
+     {
+      "id": "heben",
+      "art": "ziehen",
+      "langsam": true,
+      "text": "Es gerade anheben, ohne zu atmen",
+      "frueh": "Mit welchen Händen? Du hast das Tablett noch gar nicht gefasst."
+     },
+     {
+      "id": "absetzen",
+      "teil": "tablett",
+      "art": "tragen",
+      "langsam": true,
+      "text": "Es auf den Decken abstellen, nicht auf dem Stein",
+      "gut": "Es sinkt ein wie in Schnee. Kein Klirren. Nur dein Herz."
+     }
+    ],
+    "rufe": [
+     {
+      "id": "eile",
+      "text": "Alle elf Becher holen gleichzeitig Luft. Langsamer!"
+     },
+     {
+      "id": "wackler",
+      "text": "Er wackelt nach links. Er wackelt nach rechts. Darunter fehlt etwas Flaches."
+     },
+     {
+      "id": "stein",
+      "text": "Auf Stein klingt jeder Becher wie eine Kirchenglocke. Lieber nicht."
+     }
+    ]
+   },
+   "funde": {}
   },
   {
    "id": "r_nacht",

@@ -247,30 +247,82 @@ Der Kasten steht offen. Du hast ein Gläschen Tee, eine Kerze, ein braunes Fläs
 = Carry out the test
 Lord Edmund wurde nicht vergiftet. Nur sein Tee hätte jeden Zahnarzt zum Weinen gebracht.
 = Lord Edmund wasn't poisoned. But his tea would have made any dentist weep.
-@raetsel r_probe art=reihe
+@raetsel r_probe art=handgriff
 # Die Probe
 = The test
-Halte dich an die Reihenfolge. Die Chemie verzeiht nichts.
-= Stick to the order. Chemistry forgives nothing.
-+teile
-Tee in das saubere Glas gießen
-= Pour tea into the clean glass
-Das Glas über die Kerze halten, bis es warm ist
-= Hold the glass over the candle until it is warm
-Einen Tropfen aus dem braunen Fläschchen hineingeben
-= Add one drop from the small brown bottle
-Bis zwanzig zählen
-= Count to twenty
-Das blaue Papier eintauchen
-= Dip in the blue paper
+Mach die Probe aus deinem Notizbuch. Ein Tropfen ist einer.
+= Carry out the test from your notebook. One drop means one.
 ? Lies das Rezept im Notizbuch. Jede Zeile verrät eine Nachbarschaft.
 = Read the recipe in your notebook. Every line tells you what comes next to what.
 ? Tee, Flamme, Tropfen, Zählen, Papier.
 = Tea, flame, drop, counting, paper.
-! Du zählst bis zwanzig. Du zählst langsamer als je zuvor in deinem Leben.
-= You count to twenty. You count more slowly than ever before in your life.
 ! Du ziehst das Papier heraus. Es ist blau. Du siehst noch einmal hin. Es bleibt blau.
 = You pull out the paper. It is blue. You look again. It stays blue.
+$ handgriff: "chemie"
+$ bis: 20
++anfang
+Halte dich an die Reihenfolge. Die Chemie verzeiht nichts.
+= Stick to the order. Chemistry forgives nothing.
++rat
+Lies das Rezept im Notizbuch. Jede Zeile verrät eine Nachbarschaft.
+= Read the recipe in your notebook. Every line tells you what comes next to what.
++rat
+Tee, Flamme, Tropfen, Zählen, Papier.
+= Tea, flame, drop, counting, paper.
++schritt tee
+Tee in das saubere Glas gießen
+= Pour tea into the clean glass
+! Der Tee kriecht ins Glas. Eilig hatte er es noch nie.
+= The tea creeps into the glass. It has never been in a hurry.
++schritt flamme
+Das Glas über die Kerze halten, bis es warm ist
+= Hold the glass over the candle until it is warm
+! Die ganze Bibliothek riecht nach warmem Zucker.
+= The whole library smells of warm sugar.
+> Ein leeres Glas wird über der Flamme nur schwarz.
+= An empty glass only turns black over a flame.
++schritt tropfen
+Einen Tropfen aus dem braunen Fläschchen hineingeben
+= Add one drop from the small brown bottle
+! Ein heller Faden sinkt durch den Tee und dreht sich. Jetzt zählen. Tipp dazu auf das Glas.
+= A pale thread sinks through the tea, turning as it goes. Now count. Tap the glass as you do.
+> „Warm muss er sein“, steht in deinem Notizbuch. Das braune Fläschchen kann warten.
+= “It must be warm,” says your notebook. The small brown bottle can wait.
++schritt zaehlen
+Bis zwanzig zählen
+= Count to twenty
+! Du zählst bis zwanzig. Du zählst langsamer als je zuvor in deinem Leben.
+= You count to twenty. You count more slowly than ever before in your life.
+> Noch gibt es nichts zu zählen. Im Glas ist nur Tee.
+= There is nothing to count yet. All you have in the glass is tea.
++schritt papier
+Das blaue Papier eintauchen
+= Dip in the blue paper
+! Das Papier hängt im Kerzenlicht. Du hältst den Atem an.
+= The paper hangs in the candlelight. You hold your breath.
+> Das Papier kommt ganz zuletzt. Es hat nur diesen einen Versuch.
+= The paper comes last of all. It only gets this one try.
++ruf warm
+Jetzt ist er warm genug. Zurück in den Ständer.
+= Now it is warm enough. Back into the stand.
++ruf einer
+Einer. Weg mit der Flasche, bevor der zweite kommt.
+= One. Away with the bottle before the second one comes.
++ruf nass
+Nass bis zur Hälfte. Jetzt zieh es heraus.
+= Wet halfway up. Now pull it out.
++ruf brodelt
+Es steigt bis zum Rand. Ein Stück höher, sonst trinkt die Kerze mit.
+= It rises to the rim. A little higher, or the candle will be drinking too.
++ruf zuviel
+Zwei Tropfen. Einer zu viel. Du spülst das Glas aus und fängst von vorn an.
+= Two drops. One too many. You rinse out the glass and start again.
++ruf zuviel
+Schon wieder zwei. Das Fläschchen hat es eilig. Du nicht.
+= Two again. The little bottle is in a hurry. You are not.
++ruf eile
+So zählt Julian. Langsamer.
+= That is how Julian counts. More slowly.
 @fakt rm_kein_gift gedanke bleibt
 # Kein Gift im Tee
 = No poison in the tea

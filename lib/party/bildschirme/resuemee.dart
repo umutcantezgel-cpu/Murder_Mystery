@@ -103,15 +103,18 @@ class _ResuemeeBildschirmState extends State<ResuemeeBildschirm> {
     );
   }
 
-  Widget _fallwand(PinnwandInhalt inhalt) => PartyRahmen(
-        weit: true,
-        marke: _runde,
-        titel: oberflaeche.fallwand_titel,
-        aktionen: [
-          PartyKnopf(text: _weiterText, onPressed: s.kannWeiter ? s.weiter : null),
-          PartyKnopf(key: const ValueKey('wand-zurueck'), text: oberflaeche.wand_zurueck, icon: Icons.arrow_back_rounded, haupt: false, onPressed: () => setState(() => _wand = false)),
-        ],
-        child: Pinnwand(inhalt: inhalt),
+  Widget _fallwand(PinnwandInhalt inhalt) => MFokusFang(
+        onZurueck: () => setState(() => _wand = false),
+        child: PartyRahmen(
+          weit: true,
+          marke: _runde,
+          titel: oberflaeche.fallwand_titel,
+          aktionen: [
+            PartyKnopf(text: _weiterText, onPressed: s.kannWeiter ? s.weiter : null),
+            PartyKnopf(key: const ValueKey('wand-zurueck'), text: oberflaeche.wand_zurueck, icon: Icons.arrow_back_rounded, haupt: false, onPressed: () => setState(() => _wand = false)),
+          ],
+          child: Pinnwand(inhalt: inhalt),
+        ),
       );
 
   /// Am PC stehen die Fächer nebeneinander wie drei Untertitel.

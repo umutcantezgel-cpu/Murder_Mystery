@@ -56,7 +56,13 @@ abstract final class Phantombild {
   /// Mischt eine Runde aus den Leuten der Akte [reihe]; reichen sie nicht, kommen andere Akten dazu.
   /// `null`, solange man zu wenige kennt.
   static Future<List<Phantomgesicht>?> mische(MetaStore m, String reihe, {math.Random? zufall}) async {
-    final w = zufall ?? math.Random();
+    final leute = await bekannte(m, reihe);
+    return leute == null ? null : rundeAus(leute, zufall ?? math.Random());
+  }
+
+  /// Wen man aus [reihe] kennt, notfalls aus anderen Akten aufgefüllt; `null`, wenn es zu wenige sind.
+  /// Liest alle gespielten Kapitel der Akte, einmal reicht für beliebig viele Runden.
+  static Future<List<Karteikarte>?> bekannte(MetaStore m, String reihe) async {
     final alle = await Ermittlungen.verzeichnis();
     final reihen = {reihe, ...{for (final k in Kartei.gespielt(m, alle.kapitel)) Kartei.reiheVon(k)}.toList().reversed};
     final leute = <String, Karteikarte>{};
@@ -66,10 +72,11 @@ abstract final class Phantombild {
       }
       if (leute.length >= mindestens) break;
     }
-    if (leute.length < mindestens) return null;
-    final pool = leute.values.toList();
-    return [for (final k in (pool.toList()..shuffle(w)).take(gesichter)) _gesicht(k, pool, w)];
+    return leute.length < mindestens ? null : leute.values.toList();
   }
+
+  static List<Phantomgesicht> rundeAus(List<Karteikarte> leute, math.Random w) =>
+      [for (final k in (leute.toList()..shuffle(w)).take(gesichter)) _gesicht(k, leute, w)];
 
   static Phantomgesicht _gesicht(Karteikarte wer, List<Karteikarte> pool, math.Random w) {
     final streifen = <List<LookDef>>[], richtig = <int>[];
@@ -169,6 +176,9 @@ typedef _Ausgang = ({Phantomgesicht gesicht, List<LookDef> gelegt, int punkte});
 
 class _PhantombildSeiteState extends State<PhantombildSeite> {
   List<Phantomgesicht>? _runde;
+
+  /// Bleibt für die nächste Runde liegen, das Lesen aller Kapitel dauert sonst jedes Mal.
+  List<Karteikarte>? _leute;
   bool _geht = true;
   int _nr = 0;
   final List<_Ausgang> _fertig = [];
@@ -201,8 +211,9 @@ class _PhantombildSeiteState extends State<PhantombildSeite> {
   }
 
   Future<void> _mische() async {
-    final r = await Phantombild.mische(widget.meta, widget.reihe, zufall: widget.zufall);
+    final leute = _leute ??= await Phantombild.bekannte(widget.meta, widget.reihe);
     if (!mounted) return;
+    final r = leute == null ? null : Phantombild.rundeAus(leute, widget.zufall ?? math.Random());
     setState(() {
       _runde = r;
       _geht = r != null;

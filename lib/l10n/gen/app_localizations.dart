@@ -9586,7 +9586,7 @@ abstract class L {
   /// No description provided for @tipp_zuhoeren.
   ///
   /// In de, this message translates to:
-  /// **'Hier erzählt jeder seine Fassung der Nacht. Nicht alles davon stimmt. Später liest du jede Aussage im Notizbuch nach.'**
+  /// **'Hier erzählt jeder seine Fassung der Nacht. Nicht alles davon stimmt. Klingt etwas faul, sag: Das glaube ich nicht. Am Ende zeigt sich, ob du recht hattest.'**
   String get tipp_zuhoeren;
 
   /// No description provided for @tipp_fragen_titel.
@@ -10716,6 +10716,60 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Fürs Notizbuch'**
   String get solo_notiert;
+
+  /// Allein: Knopf unter einer Aussage und Schalter im Notizbuch, zweifelt sie an
+  ///
+  /// In de, this message translates to:
+  /// **'Das glaube ich nicht'**
+  String get solo_zweifeln;
+
+  /// Allein: nimmt den Zweifel an einer Aussage zurück
+  ///
+  /// In de, this message translates to:
+  /// **'Doch, das glaube ich'**
+  String get solo_glauben;
+
+  /// Allein: Stempel über der Person, der man nicht glaubt
+  ///
+  /// In de, this message translates to:
+  /// **'Geflunkert?'**
+  String get solo_zweifel_stempel;
+
+  /// Auflösung: Überschrift über den Flunkereien des Abends
+  ///
+  /// In de, this message translates to:
+  /// **'Wer hat geflunkert?'**
+  String get flunkern_titel;
+
+  /// Auflösung: wie viele Flunkereien der Detektiv angezweifelt hat
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =0{Du hast keine der {alle} Flunkereien angezweifelt.} other{Du hast {n} von {alle} Flunkereien durchschaut.}}'**
+  String flunkern_zahl(int n, int alle);
+
+  /// Auflösung: Warum bei manchen nicht steht, was wirklich war
+  ///
+  /// In de, this message translates to:
+  /// **'Wer damit durchkam, behält sein Geheimnis. Beim nächsten Mal sagst du: Das glaube ich nicht.'**
+  String get flunkern_geheimnis;
+
+  /// Auflösung, nach dem Namen („Clara: durchschaut“)
+  ///
+  /// In de, this message translates to:
+  /// **'durchschaut'**
+  String get flunkern_durchschaut;
+
+  /// Auflösung, nach dem Namen („Clara: kam damit durch“)
+  ///
+  /// In de, this message translates to:
+  /// **'kam damit durch'**
+  String get flunkern_davongekommen;
+
+  /// Auflösung, nach dem Namen: Die Aussage wurde zu Unrecht angezweifelt
+  ///
+  /// In de, this message translates to:
+  /// **'Das hat gestimmt'**
+  String get flunkern_gestimmt;
 
   /// No description provided for @start_spielen.
   ///
@@ -17705,6 +17759,72 @@ abstract class L {
   /// **'Zu spät. Es stößt an und federt zurück.'**
   String get handgriff_maschine_zuweit;
 
+  /// Handgriff Chemie
+  ///
+  /// In de, this message translates to:
+  /// **'Nimm etwas vom Tisch und halte es dorthin, wo es gebraucht wird. Antippen geht auch.'**
+  String get handgriff_chemie_hilfe;
+
+  /// Handgriff Chemie
+  ///
+  /// In de, this message translates to:
+  /// **'Noch nicht. Etwas anderes kommt vorher.'**
+  String get handgriff_chemie_spaeter;
+
+  /// Handgriff Chemie
+  ///
+  /// In de, this message translates to:
+  /// **'Warm genug. Stell das Glas zurück.'**
+  String get handgriff_chemie_warm;
+
+  /// Handgriff Chemie
+  ///
+  /// In de, this message translates to:
+  /// **'Einer. Weg mit der Flasche, bevor der zweite fällt.'**
+  String get handgriff_chemie_einer;
+
+  /// Handgriff Chemie
+  ///
+  /// In de, this message translates to:
+  /// **'Nass genug. Zieh das Papier heraus.'**
+  String get handgriff_chemie_nass;
+
+  /// Handgriff Chemie
+  ///
+  /// In de, this message translates to:
+  /// **'Es kocht fast über. Halte es höher.'**
+  String get handgriff_chemie_brodelt;
+
+  /// Handgriff Chemie
+  ///
+  /// In de, this message translates to:
+  /// **'Das war einer zu viel. Noch einmal von vorn.'**
+  String get handgriff_chemie_zuviel;
+
+  /// Handgriff Chemie
+  ///
+  /// In de, this message translates to:
+  /// **'Zu schnell. Zähl langsamer.'**
+  String get handgriff_chemie_eile;
+
+  /// Handgriff Maschine
+  ///
+  /// In de, this message translates to:
+  /// **'Nimm ein Stück und bring es dorthin, wo es hingehört. Antippen geht auch.'**
+  String get handgriff_handwerk_hilfe;
+
+  /// Handgriff Maschine
+  ///
+  /// In de, this message translates to:
+  /// **'Dranbleiben. Nicht loslassen, bis es reicht.'**
+  String get handgriff_maschine_los;
+
+  /// Handgriff Maschine
+  ///
+  /// In de, this message translates to:
+  /// **'Das gehört nicht dazu.'**
+  String get handgriff_maschine_fremd;
+
   /// Handgriff Aufschneiden (mit der Schere an einer Kante entlang)
   ///
   /// In de, this message translates to:
@@ -20627,6 +20747,42 @@ abstract class L {
   /// **'Fund {nr}'**
   String ohr_fund(int nr);
 
+  /// Auflösung: Überschrift über den neun Entscheidungen des Abends
+  ///
+  /// In de, this message translates to:
+  /// **'{solo, select, ja{Deine Spuren} other{Eure Spuren}}'**
+  String spurenweg_titel(String solo);
+
+  /// Auflösung: wie viele Entscheidungen zur besten Spur führten
+  ///
+  /// In de, this message translates to:
+  /// **'{heiss} von {alle} waren heiß.'**
+  String spurenweg_zahl(String heiss, String alle);
+
+  /// Auflösung: ab wann das beste Ende wartet
+  ///
+  /// In de, this message translates to:
+  /// **'{solo, select, ja{Ab {n} heißen Spuren kannst du alles beweisen.} other{Ab {n} heißen Spuren könnt ihr alles beweisen.}}'**
+  String spurenweg_meister(String solo, String n);
+
+  /// Auflösung: Die gewählte Möglichkeit war die beste
+  ///
+  /// In de, this message translates to:
+  /// **'Heiße Spur: {option}'**
+  String spurenweg_heiss(String option);
+
+  /// Auflösung: Die Möglichkeit, die besser gewesen wäre; option ist etwa „Enzo befragen“
+  ///
+  /// In de, this message translates to:
+  /// **'Heißer war: {option}.'**
+  String spurenweg_besser(String option);
+
+  /// Unter den Punkten am Ende eines Abends
+  ///
+  /// In de, this message translates to:
+  /// **'{solo, select, ja{So oft bist du der heißen Spur gefolgt.} other{So oft seid ihr der heißen Spur gefolgt.}}'**
+  String aufloesung_punkte_hinweis(String solo);
+
   /// No description provided for @zeitung_schein_band.
   ///
   /// In de, this message translates to:
@@ -21394,6 +21550,420 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Laut vorlesen, dann vormachen. Ohne ein Wort dazu.'**
   String get alibi_laut_mach;
+
+  /// No description provided for @abzeichen_donner.
+  ///
+  /// In de, this message translates to:
+  /// **'Donner mit der Hand'**
+  String get abzeichen_donner;
+
+  /// No description provided for @abzeichen_donner_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Bring in „Auf Sendung“ eine Folge zu Ende.'**
+  String get abzeichen_donner_text;
+
+  /// No description provided for @abzeichen_mikrofon.
+  ///
+  /// In de, this message translates to:
+  /// **'Goldenes Mikrofon'**
+  String get abzeichen_mikrofon;
+
+  /// No description provided for @abzeichen_mikrofon_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Sende drei Folgen, in denen jeder Einsatz auf den Punkt kommt.'**
+  String get abzeichen_mikrofon_text;
+
+  /// No description provided for @abzeichen_sendeschluss.
+  ///
+  /// In de, this message translates to:
+  /// **'Und der Nebel lichtet sich'**
+  String get abzeichen_sendeschluss;
+
+  /// No description provided for @abzeichen_sendeschluss_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Sende alle zehn Folgen von „Auf Sendung“.'**
+  String get abzeichen_sendeschluss_text;
+
+  /// No description provided for @send_uebung.
+  ///
+  /// In de, this message translates to:
+  /// **'Fingerübung'**
+  String get send_uebung;
+
+  /// No description provided for @send_uebung_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Ferdl liest alte Zettel vor, und am Tisch muss es sofort klingen. Es wird immer schneller, und es kommt immer mehr auf den Tisch. Drei Tassen Kaffee, dann ist Schluss.'**
+  String get send_uebung_text;
+
+  /// No description provided for @send_uebung_los.
+  ///
+  /// In de, this message translates to:
+  /// **'Los'**
+  String get send_uebung_los;
+
+  /// No description provided for @send_uebung_zu.
+  ///
+  /// In de, this message translates to:
+  /// **'Nach der ersten Folge räumt Poldi dafür den Tisch frei.'**
+  String get send_uebung_zu;
+
+  /// No description provided for @send_uebung_rekord.
+  ///
+  /// In de, this message translates to:
+  /// **'Bestes Ergebnis: {n}'**
+  String send_uebung_rekord(int n);
+
+  /// No description provided for @send_uebung_punkte.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =1{Ein Griff} other{{n} Griffe}}'**
+  String send_uebung_punkte(int n);
+
+  /// No description provided for @send_uebung_tassen.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =0{Keine Tasse mehr} =1{Noch eine Tasse} other{Noch {n} Tassen}}'**
+  String send_uebung_tassen(int n);
+
+  /// No description provided for @send_uebung_neu.
+  ///
+  /// In de, this message translates to:
+  /// **'Poldi räumt um.'**
+  String get send_uebung_neu;
+
+  /// No description provided for @send_uebung_nichts.
+  ///
+  /// In de, this message translates to:
+  /// **'Nichts zu hören. Es wäre das hier gewesen: {was}.'**
+  String send_uebung_nichts(String was);
+
+  /// No description provided for @send_uebung_statt.
+  ///
+  /// In de, this message translates to:
+  /// **'Das war: {was}. Es wäre das hier gewesen: {recht}.'**
+  String send_uebung_statt(String recht, String was);
+
+  /// No description provided for @send_uebung_nochmal.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch einmal'**
+  String get send_uebung_nochmal;
+
+  /// No description provided for @send_uebung_bestwert.
+  ///
+  /// In de, this message translates to:
+  /// **'So schnell war dieser Tisch noch nie.'**
+  String get send_uebung_bestwert;
+
+  /// No description provided for @send_uebung_bereit.
+  ///
+  /// In de, this message translates to:
+  /// **'Vier Dinge für den Anfang. Hör zu, greif zu.'**
+  String get send_uebung_bereit;
+
+  /// No description provided for @abzeichen_finger.
+  ///
+  /// In de, this message translates to:
+  /// **'Flinke Finger'**
+  String get abzeichen_finger;
+
+  /// No description provided for @abzeichen_finger_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Schaffe fünfzig Griffe in einer Fingerübung.'**
+  String get abzeichen_finger_text;
+
+  /// No description provided for @send_titel.
+  ///
+  /// In de, this message translates to:
+  /// **'Auf Sendung'**
+  String get send_titel;
+
+  /// No description provided for @send_unter.
+  ///
+  /// In de, this message translates to:
+  /// **'Funkhaus Wien, 1958. Du machst die Geräusche.'**
+  String get send_unter;
+
+  /// No description provided for @send_marke.
+  ///
+  /// In de, this message translates to:
+  /// **'Zehn Live-Hörspiele'**
+  String get send_marke;
+
+  /// No description provided for @send_vorwort.
+  ///
+  /// In de, this message translates to:
+  /// **'Kokosnüsse sind ein Pferd, ein Blech ist Donner. Was im Manuskript rot steht, machst du. Klingt es anders, spielen die Schauspieler weiter, als hätte es so sein sollen. Und jede Woche fehlt dieselbe Seite: die, auf der steht, wer es war. Du kommst trotzdem darauf, denn jedes Geräusch war von dir.'**
+  String get send_vorwort;
+
+  /// No description provided for @send_beginnen.
+  ///
+  /// In de, this message translates to:
+  /// **'Ins Studio'**
+  String get send_beginnen;
+
+  /// No description provided for @send_folge.
+  ///
+  /// In de, this message translates to:
+  /// **'Folge {nr}'**
+  String send_folge(int nr);
+
+  /// No description provided for @send_geduld.
+  ///
+  /// In de, this message translates to:
+  /// **'Geduldige Regie'**
+  String get send_geduld;
+
+  /// No description provided for @send_geduld_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Das Stück wartet auf jeden Einsatz, so lange du brauchst.'**
+  String get send_geduld_text;
+
+  /// No description provided for @send_zu.
+  ///
+  /// In de, this message translates to:
+  /// **'Erst muss Folge {nr} gelaufen sein.'**
+  String send_zu(int nr);
+
+  /// No description provided for @send_stand.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =0{Noch nichts gesendet} =1{Eine Folge gesendet} other{{n} Folgen gesendet}}'**
+  String send_stand(int n);
+
+  /// No description provided for @send_probe.
+  ///
+  /// In de, this message translates to:
+  /// **'Probier alles aus. Noch hört niemand zu.'**
+  String get send_probe;
+
+  /// No description provided for @send_licht.
+  ///
+  /// In de, this message translates to:
+  /// **'Rotes Licht an'**
+  String get send_licht;
+
+  /// No description provided for @send_gerede.
+  ///
+  /// In de, this message translates to:
+  /// **'Gleich auf Sendung'**
+  String get send_gerede;
+
+  /// No description provided for @send_weiter.
+  ///
+  /// In de, this message translates to:
+  /// **'Weiter'**
+  String get send_weiter;
+
+  /// No description provided for @send_auf_sendung.
+  ///
+  /// In de, this message translates to:
+  /// **'Auf Sendung'**
+  String get send_auf_sendung;
+
+  /// No description provided for @send_aus_sendung.
+  ///
+  /// In de, this message translates to:
+  /// **'Aus'**
+  String get send_aus_sendung;
+
+  /// No description provided for @send_manuskript.
+  ///
+  /// In de, this message translates to:
+  /// **'Manuskript'**
+  String get send_manuskript;
+
+  /// No description provided for @send_jetzt.
+  ///
+  /// In de, this message translates to:
+  /// **'Jetzt!'**
+  String get send_jetzt;
+
+  /// No description provided for @send_gleich.
+  ///
+  /// In de, this message translates to:
+  /// **'Gleich'**
+  String get send_gleich;
+
+  /// No description provided for @send_still.
+  ///
+  /// In de, this message translates to:
+  /// **'Nichts anfassen'**
+  String get send_still;
+
+  /// No description provided for @send_halten.
+  ///
+  /// In de, this message translates to:
+  /// **'Drücken und halten'**
+  String get send_halten;
+
+  /// No description provided for @send_lauf.
+  ///
+  /// In de, this message translates to:
+  /// **'Antippen hält es in Gang, Festhalten macht es still.'**
+  String get send_lauf;
+
+  /// No description provided for @send_festhalten.
+  ///
+  /// In de, this message translates to:
+  /// **'Festhalten, bis es still ist'**
+  String get send_festhalten;
+
+  /// No description provided for @send_frei.
+  ///
+  /// In de, this message translates to:
+  /// **'Irgendetwas. Du entscheidest.'**
+  String get send_frei;
+
+  /// No description provided for @send_selbst.
+  ///
+  /// In de, this message translates to:
+  /// **'Das macht Poldi.'**
+  String get send_selbst;
+
+  /// No description provided for @send_tasten.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Tasten 1 bis 9 spielen den Tisch von links nach rechts.'**
+  String get send_tasten;
+
+  /// No description provided for @send_klingt.
+  ///
+  /// In de, this message translates to:
+  /// **'klingt wie: {was}'**
+  String send_klingt(String was);
+
+  /// No description provided for @send_gehoert.
+  ///
+  /// In de, this message translates to:
+  /// **'Was zu hören war'**
+  String get send_gehoert;
+
+  /// No description provided for @send_gehoert_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Tippe auf eine Zeile, um sie noch einmal zu hören.'**
+  String get send_gehoert_text;
+
+  /// No description provided for @send_mal.
+  ///
+  /// In de, this message translates to:
+  /// **'{n}-mal'**
+  String send_mal(int n);
+
+  /// No description provided for @send_nichts.
+  ///
+  /// In de, this message translates to:
+  /// **'nichts'**
+  String get send_nichts;
+
+  /// No description provided for @send_statt.
+  ///
+  /// In de, this message translates to:
+  /// **'Zuerst war etwas anderes zu hören: {was}.'**
+  String send_statt(String was);
+
+  /// No description provided for @send_mitschnitt.
+  ///
+  /// In de, this message translates to:
+  /// **'Mitschnitt anhören'**
+  String get send_mitschnitt;
+
+  /// No description provided for @send_mitschnitt_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Ferdl hat heimlich mitgeschnitten. Alles, auch das.'**
+  String get send_mitschnitt_text;
+
+  /// No description provided for @send_mitschnitt_halt.
+  ///
+  /// In de, this message translates to:
+  /// **'Anhalten'**
+  String get send_mitschnitt_halt;
+
+  /// No description provided for @send_naechste.
+  ///
+  /// In de, this message translates to:
+  /// **'Nächste Folge'**
+  String get send_naechste;
+
+  /// No description provided for @send_nochmal.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch einmal senden'**
+  String get send_nochmal;
+
+  /// No description provided for @send_alle.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle Folgen'**
+  String get send_alle;
+
+  /// No description provided for @send_post.
+  ///
+  /// In de, this message translates to:
+  /// **'Hörerpost'**
+  String get send_post;
+
+  /// No description provided for @send_quote.
+  ///
+  /// In de, this message translates to:
+  /// **'{p} % der Einsätze saßen'**
+  String send_quote(int p);
+
+  /// No description provided for @send_lacher.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =0{Niemand hat dazwischengelacht} =1{Leni hat einmal dazwischengelacht} other{Leni hat {n}-mal dazwischengelacht}}'**
+  String send_lacher(int n);
+
+  /// No description provided for @send_pause.
+  ///
+  /// In de, this message translates to:
+  /// **'Pause'**
+  String get send_pause;
+
+  /// No description provided for @send_pause_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Schauspieler halten den Atem an.'**
+  String get send_pause_text;
+
+  /// No description provided for @send_fortsetzen.
+  ///
+  /// In de, this message translates to:
+  /// **'Weiter senden'**
+  String get send_fortsetzen;
+
+  /// No description provided for @send_gold.
+  ///
+  /// In de, this message translates to:
+  /// **'Jeder Einsatz auf den Punkt: ein goldenes Mikrofon.'**
+  String get send_gold;
+
+  /// No description provided for @send_richtig.
+  ///
+  /// In de, this message translates to:
+  /// **'Du hast es gewusst.'**
+  String get send_richtig;
+
+  /// No description provided for @send_falsch.
+  ///
+  /// In de, this message translates to:
+  /// **'Es war jemand anderer. Beim nächsten Mal hörst du genauer hin.'**
+  String get send_falsch;
+
+  /// No description provided for @send_kein_ton.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Ton ist aus. Du kannst trotzdem senden: Alles, was gesagt wird, steht hier.'**
+  String get send_kein_ton;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

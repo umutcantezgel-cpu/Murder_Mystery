@@ -655,30 +655,81 @@ Brändli hat alles auf das weiße Tuch gelegt. „Sie haben ruhige Hände“, sa
 = Put Huber's watch together
 Brändli hält sie ans Ohr und nickt. Dann hält er sie an den Tisch. „Damit er sie spürt“, sagt er. „Ich habe die Unruh ein wenig lauter gestellt.“
 = Brändli holds it to his ear and nods. Then he holds it against the table. “So that he can feel it,” he says. “I've set the balance wheel a little louder.”
-@raetsel r_uhrwerk art=reihe
+@raetsel r_uhrwerk art=handgriff
 # Von innen nach außen
 = From the inside out
-In welcher Reihenfolge kommt alles wieder hinein?
-= In what order does everything go back in?
-+teile
-Die leere Platte ausbürsten, bis kein Mohn mehr darin ist.
-= Brush out the empty plate until there is no poppy seed left in it.
-Das Federhaus einsetzen. Ohne Kraft läuft gar nichts.
-= Put in the mainspring barrel. Without power nothing runs at all.
-Die Räder daraufsetzen, vom großen zum kleinen.
-= Add the wheels, from the largest to the smallest.
-Die Unruh einhängen. Jetzt schlägt das Herz.
-= Hang in the balance wheel. Now the heart is beating.
-Das Zifferblatt darüberlegen und festschrauben.
-= Lay the dial on top and screw it down.
-Die Zeiger aufstecken, erst den kurzen, dann den langen.
-= Put on the hands, first the short one, then the long one.
+Setz Hubers Uhr wieder zusammen. Jedes Teil hat seinen Platz.
+= Put Huber's watch back together. Every part has its place.
 ? Was man am Ende sieht, kommt am Ende. Was die Kraft gibt, kommt am Anfang.
 = What you see at the end goes in at the end. What supplies the power goes in at the beginning.
 ? Zeiger brauchen ein Zifferblatt, und das Herz braucht Räder.
 = Hands need a dial, and the heart needs wheels.
 ! Es tickt. Du hast eine Uhr gebaut. Du hast außerdem ein Teil übrig, aber Brändli nimmt es dir sehr freundlich aus der Hand und sagt nichts.
 = It is ticking. You have built a watch. You also have one part left over, but Brändli takes it out of your hand very kindly and says nothing.
+$ handgriff: "handwerk"
+$ bild: "uhrwerk"
++anfang
+Brändli gibt dir den Pinsel und legt beide Hände in den Schoß. „Von innen nach außen“, sagt er. „Und bitte nicht niesen.“
+= Brändli gives you the brush and puts both hands in his lap. “From the inside out,” he says. “And please don't sneeze.”
++rat
+Was man am Ende sieht, kommt am Ende. Was die Kraft gibt, kommt am Anfang.
+= What you see at the end goes in at the end. What supplies the power goes in at the beginning.
++rat
+Zeiger brauchen ein Zifferblatt, und das Herz braucht Räder.
+= Hands need a dial, and the heart needs wheels.
++schritt mohn teil=platte art=wischen
+Die leere Platte ausbürsten, bis kein Mohn mehr darin ist.
+= Brush out the empty plate until there is no poppy seed left in it.
+! Die Platte glänzt. Der Mohn liegt auf dem Tuch und sieht aus, als wäre nichts gewesen.
+= The plate is gleaming. The poppy seeds are lying on the cloth, looking as if nothing had happened.
++schritt federhaus art=tragen
+Das Federhaus einsetzen. Ohne Kraft läuft gar nichts.
+= Put in the mainspring barrel. Without power nothing runs at all.
+> „Erst der Mohn“, sagt Brändli. „Er kommt sonst überallhin.“
+= “The poppy seeds first,” says Brändli. “Otherwise they get everywhere.”
++schritt rad1 art=tragen
+Die Räder daraufsetzen, vom großen zum kleinen.
+= Add the wheels, from the largest to the smallest.
+> Das Rad dreht sich, aber es treibt niemand an. Darunter fehlt die Kraft.
+= The wheel turns, but nobody is driving it. The power underneath is missing.
++schritt rad2 art=tragen
+! Zahn greift in Zahn. Es fühlt sich an wie ein sehr kleiner Händedruck.
+= Tooth meets tooth. It feels like a very small handshake.
+> „Vom großen zum kleinen“, sagt Brändli. „Wie bei Familienfotos.“
+= “From the largest to the smallest,” says Brändli. “As in family photographs.”
++schritt rad3 art=tragen
+! Das kleinste Rad ist das schnellste. Brändli sagt, das sei bei Lehrlingen auch so.
+= The smallest wheel is the fastest. Brändli says it's the same with apprentices.
+> „Vom großen zum kleinen“, sagt Brändli. „Wie bei Familienfotos.“
+= “From the largest to the smallest,” says Brändli. “As in family photographs.”
++schritt unruh art=tragen
+Die Unruh einhängen. Jetzt schlägt das Herz.
+= Hang in the balance wheel. Now the heart is beating.
+> „Ein Herz allein genügt nicht“, sagt Brändli. „Es braucht jemanden, der ihm zuhört. In diesem Fall drei Räder.“
+= “A heart on its own is not enough,” says Brändli. “It needs somebody to listen to it. In this case, three wheels.”
++schritt blatt art=tragen
+Das Zifferblatt darüberlegen und festschrauben.
+= Lay the dial on top and screw it down.
+! Du hältst den Atem an und legst es darüber. Zwei blaue Schrauben warten schon.
+= You hold your breath and lay it on top. Two blue screws are already waiting.
+> Das Zifferblatt ist noch das Tablett. Und innen fehlt etwas.
+= The dial is still serving as the tray. And there is something missing inside.
++schritt schrauben teil=schraube1,schraube2 art=drehen mal=1
+! Beide sitzen. Brändli prüft sie mit dem Fingernagel und nickt.
+= Both are tight. Brändli tests them with his fingernail and nods.
++schritt kurz art=tragen
+Die Zeiger aufstecken, erst den kurzen, dann den langen.
+= Put on the hands, first the short one, then the long one.
+> Worauf soll er denn zeigen? Es gibt noch keine Stunden.
+= What is it supposed to point at? There aren't any hours yet.
++schritt lang art=tragen
+! Du lässt los. Für einen Augenblick geschieht nichts. Dann schon.
+= You let go. For a moment nothing happens. Then it does.
+> Der lange kommt ganz obenauf. Sonst bleibt er am kurzen hängen.
+= The long one goes on top of everything. Otherwise it catches on the short one.
++ruf uebrig
+Ein kleines Rädchen. Du findest keinen Platz dafür. Brändli sieht aus dem Fenster.
+= A small cog. You can't find a place for it. Brändli is looking out of the window.
 @fakt f_huberuhr ding
 # Hubers Uhr geht wieder
 = Huber's watch is going again

@@ -94,6 +94,9 @@ class SuchDing {
   Offset ort = Offset.zero;
   bool gefunden = false;
 
+  /// Der wievielte Fund es war; steht auf seinem Spurenschild.
+  int nummer = 0;
+
   /// War die Vertiefung schon einmal im Streiflicht zu erkennen?
   bool gesehen = false;
 
@@ -452,6 +455,7 @@ class NahaufnahmeSpiel extends ChangeNotifier {
   }
 
   void sichere(SuchDing f) {
+    if (!f.gefunden) f.nummer = funde.where((g) => g.gefunden).length + 1;
     f.gefunden = true;
     if (tippZiel == f) tippZiel = null;
     notifyListeners();

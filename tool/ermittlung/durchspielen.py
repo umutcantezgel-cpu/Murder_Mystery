@@ -6,6 +6,7 @@
   python3 tool/ermittlung/durchspielen.py 0 siegel       nur eine Akte (oder ein Kapitel, mehrere mit Komma)
 
 Nennt am Ende jeden Fund einmal. Bilder dazu liegen in build/bild/durchspiel/. ZUGLEICH=2 schont kleine Rechner.
+TASTEN=1 spielt nur mit den Tasten, die auch der Controller hat, am großen Bild. NEUSTART=1 beendet die App mitten in Szenen.
 """
 import json
 import os
@@ -16,6 +17,7 @@ from pathlib import Path
 
 WURZEL = Path(__file__).resolve().parents[2]
 REIHUM = [("handy", "de"), ("quer", "en"), ("klein", "de"), ("laptop", "en"), ("klein", "en"), ("quer", "de"), ("handy", "en"), ("pc", "de")]
+AM_PC = [("laptop", "de"), ("pc", "en"), ("laptop", "en"), ("pc", "de")]
 
 
 def main() -> int:
@@ -30,7 +32,8 @@ def main() -> int:
     for i, k in enumerate(kapitel):
         if not any(k == n or k.startswith(n.rstrip("_") + "_") or not n for n in nur):
             continue
-        geraet, sprache = REIHUM[(i + runde) % len(REIHUM)]
+        reihe = AM_PC if "TASTEN" in os.environ else REIHUM
+        geraet, sprache = reihe[(i + runde) % len(reihe)]
         (ordner / f"{k}_test.dart").write_text(
             "import '../../tool/ermittlung/durchspiel_test.dart';\n\n" f"void main() => durchspiele('{k}', '{geraet}', '{sprache}');\n"
         )

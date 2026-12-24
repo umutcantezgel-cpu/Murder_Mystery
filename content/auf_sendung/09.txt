@@ -1,0 +1,109 @@
+folge 9 | Donnerstag, 5. Februar 1959 | Thursday, 5 February 1959
+titel Der Dieb ist auf Sendung | The Thief Is on the Air
+unter Kommissar Nebel ermittelt im Funkhaus. Während der Sendung. | Inspector Nebel investigates at Broadcasting House. During the broadcast.
+tisch herr dame tuer blech schluessel telefon wecker kuebel saege
+rolle nebel wessely | Kommissar Nebel | Inspector Nebel
+rolle fips horn | Fräulein Fips | Miss Fips
+rolle ansage lamprecht | Ansage | Announcer
+rolle direktor pichler -1 | Direktor Welle | Director Welle
+rolle valerie kovacs 1 | Valerie Valentin | Valerie Valentin
+rolle tonio pichler 4 | Tonio, der Geräuschemacher | Tonio, the sound effects man
+
+> vor
+brandl: Heute spielt das Stück bei uns. Im Studio. Ich will sehen, wer rot wird. | Tonight the play is set right here. In the studio. I want to see who blushes.
+wessely: Bei diesem Licht jeder. | In this light, everybody.
+poldi: Setz dich her zu mir, Leni. | Sit here next to me, Leni.
+leni: Ich sitz ja schon. Seit Oktober sitzt du auch. Hast du das gemerkt? | I am sitting. And since October you have been sitting too. Did you notice?
+poldi: Die Hand. | It is the hand.
+leni: Ja, ja. Die Hand. | Yes, yes. The hand.
+lamprecht: Zehn Sekunden. | Ten seconds.
+
+> sendung
+musik nebelauf
+ansage: Sie hören: Kommissar Nebel. Heute: Der Dieb ist auf Sendung. | You are listening to Inspector Nebel. Tonight: The Thief Is on the Air.
+ansage: Ein Funkhaus. Nicht dieses. Ein anderes, in dem auch gerade ein Hörspiel läuft. | A broadcasting house. Not this one. Another one, where a radio play happens to be on.
+! wecker an | Die Studiouhr tickt. Bis zum Ende der Szene. | The studio clock is ticking. Until the end of the scene.
+valerie: „O Eduard! Hörst du den Sturm?“ | "Oh Edward! Do you hear the storm?"
+! blech | Donner. Im Hörspiel im Hörspiel. | Thunder. In the play within the play.
+direktor: Großartig, Fräulein Valentin! Und da, unter der Glasglocke, das goldene Mikrofon. Mein Preis. Mein Leben. | Magnificent, Miss Valentin! And there, under the glass dome, the golden microphone. My prize. My life.
+valerie: Mein Preis, Herr Direktor. Sie haben ihn nur entgegengenommen. | My prize, Director. You merely collected it.
+tonio: Ich hab da auch mitgemacht. | I had a hand in it as well.
+direktor: Wer spricht da? | Who said that?
+tonio: Tonio. Vom Tisch. Die Geräusche. | Tonio. At the table. The sounds.
+direktor: Ach so. | Oh, that.
+klang lachen
+! blech | Donner. Und jetzt geht wirklich das Licht aus. | Thunder. And now the lights really do go out.
+! kuebel | Glas zerbricht. Die Glasglocke. | Glass breaks. The dome.
+! herr 6 | Schritte. Sechs. Jemand rennt zur Tür. | Steps. Six. Somebody runs for the door.
+! tuer | Die Studiotür. | The studio door.
+valerie: Er ist hinaus! Durch die linke Tür! Alle hinterher! | He got out! Through the left door! After him, everybody!
+! dame 6 | Alle hinterher. Sechs Schritte, Absätze. | Everybody after him. Six steps, high heels.
+! tuer | Die Tür, noch einmal. | The door, once more.
+! wecker aus | Die Uhr bleibt stehen. | The clock stops.
+musik nebelbruecke
+! telefon 1s | Das Telefon klingelt, einmal. | The telephone rings, once.
+fips: Büro Nebel. Ja. Ja. Nein! Herr Kommissar, im Funkhaus ist das goldene Mikrofon weg! Zwei Millionen Hörer haben zugehört! | Nebel's office. Yes. Yes. No! Inspector, the golden microphone has gone from Broadcasting House! Two million listeners heard it happen!
+nebel: Zwei Millionen Zeugen. Und keiner hat etwas gesehen. | Two million witnesses. And not one of them saw a thing.
+! herr 4 | Schritte im Funkhaus, vier. | Steps in Broadcasting House, four.
+! tuer | Die Studiotür. | The studio door.
+direktor: Endlich! Der Dieb ist links hinaus, in den Hof! Wir haben alle seine Schritte gehört! | At last! The thief went out on the left, into the yard! We all heard his footsteps!
+fips: Im Hof liegt Schnee, Herr Kommissar. Frisch. Ohne eine einzige Spur. | There is snow in the yard, Inspector. Fresh. Without a single footprint.
+nebel: Kein Fußabdruck. Fräulein Valentin, wo waren Sie? | Not one footprint. Miss Valentin, where were you?
+valerie: Ich bin gelaufen! Als Erste! In diesen Schuhen! | I ran! Ahead of everybody! In these shoes!
+nebel: Herr Direktor? | Director?
+direktor: Hinter Fräulein Valentin. Weit hinter Fräulein Valentin. | Behind Miss Valentin. Well behind Miss Valentin.
+klang lachen
+nebel: Und der Herr am Tisch? | And the gentleman at the table?
+tonio: Ich darf nicht weg vom Tisch. Vorschrift. Mich fragt sonst auch nie jemand. | I am not allowed to leave the table. Regulations. Nobody ever asks me anything as a rule.
+! schluessel | Tonio räumt auf. Einmal klimpern. | Tonio tidies up. One jingle.
+! frei | Irgendein Geräusch. Tonio kann alle. | Any sound at all. Tonio can do them all.
+  herr nebel: Da geht einer. Wo? Ich sehe niemanden gehen. Interessant. | Somebody is walking. Where? I see nobody walking. Interesting.
+  dame valerie: Das war ich nicht! Ich stehe! | That was not me! I am standing still!
+  tuer direktor: Zu! Es zieht! Ach. Sie war ja gar nicht offen. | Shut it! There is a draught! Oh. It was not even open.
+nebel: Ein Dieb, den alle gehört haben. Und der nirgends angekommen ist. | A thief whom everybody heard. And who arrived nowhere.
+ansage: Wo ist der Dieb? Wir unterbrechen das Hörspiel im Hörspiel für eine kurze Überlegung. | Where is the thief? We interrupt the play within the play for a moment's reflection.
+
+> frage
+brandl: Weg! Und keiner ist rot geworden! Alle sind rot! Es ist das Licht! | Gone! And nobody blushed! Everybody is red! It is that light!
+poldi: Schritte haben zwei Millionen gehört. Aber wer in dem Haus kann Schritte machen, ohne zu gehen? | Two million people heard footsteps. But who in that building can make footsteps without walking?
+frage Wer hat das goldene Mikrofon? | Who has the golden microphone?
+wer valerie | Valerie Valentin | Valerie Valentin
+wer direktor | Direktor Welle | Director Welle
+wer tonio | Der Geräuschemacher | The sound effects man
+richtig tonio
+
+> schluss tonio
+nebel: Tonio. Machen Sie mir bitte einen Mann, der zur Tür läuft. | Tonio. Make me a man running for the door, please.
+! herr 6 | Sechs Schritte. | Six steps.
+! tuer | Eine Tür. | A door.
+fips: Er hat sich gar nicht bewegt, Herr Kommissar. | He did not move at all, Inspector.
+nebel: Alle sind einem Geräusch nachgelaufen. Und der Dieb saß die ganze Zeit am Tisch. | They all ran after a sound. And the thief was sitting at the table the whole time.
+tonio: Zwanzig Jahre lang hab ich jedes Pferd gemacht, jeden Regen und jeden Mörder. Mein Name ist nie angesagt worden. Nicht einmal. | For twenty years I have made every horse, every rain and every murderer. My name was never announced. Not once.
+direktor: Hätten Sie doch etwas gesagt! | If only you had said something!
+tonio: Ich habe die ganze Zeit etwas gesagt. | I was saying something the whole time.
+nebel: Lassen Sie ihm das Mikrofon, Herr Direktor. Und sagen Sie ihn an. | Let him keep the microphone, Director. And announce him.
+
+> schluss valerie
+nebel: Fräulein Valentin. Es war Ihr Preis. | Miss Valentin. It was your prize.
+valerie: Es ist noch immer mein Preis! Man stiehlt nicht, was einem zusteht. Man lässt es sich bringen. | It is still my prize! One does not steal what one is owed. One has it brought.
+
+> schluss direktor
+nebel: Herr Direktor. Weit hinter Fräulein Valentin. Wie weit? | Director. Well behind Miss Valentin. How far?
+direktor: Ich war noch im Sessel. | I was still in my armchair.
+
+> falsch
+! herr 6 | Schritte, sechs. Und niemand geht. | Steps, six. And nobody is walking.
+fips: Herr Kommissar? Der Herr am Tisch lächelt. | Inspector? The gentleman at the table is smiling.
+
+> abspann
+ansage: Das war: Der Dieb ist auf Sendung. Am Geräuschetisch saß heute, und die ganze Zeit schon, jemand, den wir viel zu selten nennen. Danke. | That was The Thief Is on the Air. At the sound table tonight, and all this time, sat somebody we mention far too rarely. Thank you.
+musik nebelschluss
+
+> nach
+poldi: Er hat uns angesagt. In dreißig Jahren hat uns keiner angesagt. | He announced us. In thirty years nobody has announced us.
+leni: Dich hat er gemeint. | He meant you.
+poldi: Ich hab heute nichts gemacht. Ich bin neben dir gesessen. | I did nothing tonight. I sat next to you.
+leni: Heute hab ich zweimal gelacht. | I laughed twice tonight.
+poldi: Zweimal? Einmal ist es immer. | Twice? It is always once.
+leni: Das zweite ist auf Vorrat. | The second one is for keeping.
+klang handtasche

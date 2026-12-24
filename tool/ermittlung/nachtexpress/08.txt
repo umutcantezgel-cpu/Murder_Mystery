@@ -461,30 +461,77 @@ Sie stehen da wie eine Familie auf einem Foto. Jede hält eine andere fest.
 = Clear away the crates
 Die letzte Kiste rutscht zur Seite. Dahinter steht der Koffer, groß wie ein Schrank, und sieht euch an.
 = The last crate slides aside. Behind it stands the trunk, as big as a wardrobe, looking at you.
-@raetsel r_kisten art=reihe
+@raetsel r_kisten art=handgriff
 # Welche zuerst?
 = Which one first?
-Huber sagt: „Die Glocken stehen ganz oben. Das Porzellan steht unter den Glocken und über dem Käse.“ Lukas sagt: „Die Bücher gehen erst, wenn der Käse weg ist.“ Morel sagt: „Der Amboss ist immer der Letzte. Und auf ihm steht die Nähmaschine.“
-= Huber says: “The bells are right at the top. The china is under the bells and on top of the cheese.” Lukas says: “The books won't move until the cheese has gone.” Morel says: “The anvil is always last. And the sewing machine is standing on it.”
-+teile
-Die Kiste mit den Glocken
-= The crate with the bells
-Die Kiste mit dem Porzellan
-= The crate with the china
-Die Kiste mit dem Käse
-= The crate with the cheese
-Die Kiste mit den Büchern
-= The crate with the books
-Die Kiste mit der Nähmaschine
-= The crate with the sewing machine
-Die Kiste mit dem Amboss
-= The crate with the anvil
+Räum die Kisten nach hinten, bis der Koffer frei ist.
+= Move the crates to the back until the trunk is clear.
 ? Fang oben an. Was klingelt, kommt zuerst.
 = Start at the top. Whatever rings comes first.
 ? Käse vor Büchern, Bücher vor Nähmaschine.
 = Cheese before books, books before sewing machine.
 ! Brändli hat die Glocken ganz allein getragen, eine nach der anderen. Er ist sehr rot und sehr glücklich.
 = Brändli carried the bells all by himself, one after another. He is very red in the face and very happy.
+$ handgriff: "handwerk"
+$ bild: "kistenstapel"
++anfang
+Huber sagt: „Die Glocken stehen ganz oben.“ Morel sagt: „Der Amboss ist immer der Letzte.“
+= Huber says: “The bells are right at the top.” Morel says: “The anvil is always last.”
++rat
+Fang oben an. Was klingelt, kommt zuerst.
+= Start at the top. Whatever rings comes first.
++rat
+Käse vor Büchern, Bücher vor Nähmaschine.
+= Cheese before books, books before sewing machine.
++schritt glocken art=tragen langsam=ja
+Die Kiste mit den Glocken
+= The crate with the bells
+! Ein einziges leises Klingeln. Im Schlafwagen dreht sich jemand auf die andere Seite.
+= A single soft tinkle. In the sleeping car somebody turns over.
++schritt porzellan art=tragen langsam=ja
+Die Kiste mit dem Porzellan
+= The crate with the china
+! Morel trägt mit den Augen mit. Kein Klirren, nicht einmal in der Kurve.
+= Morel is helping to carry it with his eyes. Not a clink, not even on the bend.
+> Es klirrt leise und sehr teuer. Und obendrauf stehen noch die Glocken.
+= It clinks softly and very expensively. And the bells are still standing on top.
++schritt kaese art=tragen
+Die Kiste mit dem Käse
+= The crate with the cheese
+! Der Hund geht den ganzen Weg nebenher. Er ist noch nie so hilfsbereit gewesen.
+= The dog walks alongside all the way. He has never been so helpful.
+> Der Käse riecht, als hätte er es eilig. Aber auf ihm steht noch etwas.
+= The cheese smells as if it were in a hurry. But there is still something on top of it.
++schritt buecher art=tragen
+Die Kiste mit den Büchern
+= The crate with the books
+! Schwer wie ein Winterabend. Lukas würde am liebsten gleich hineinsehen.
+= Heavy as a winter evening. Lukas would love to look inside straight away.
+> „Die Bücher gehen erst, wenn der Käse weg ist“, sagt Lukas.
+= “The books won't move until the cheese has gone,” says Lukas.
++schritt naehmaschine art=tragen
+Die Kiste mit der Nähmaschine
+= The crate with the sewing machine
+! Darin schnurrt etwas nach, als hätte sie gerade noch einen Saum genäht.
+= Something inside goes on purring, as if it had only just finished a hem.
+> Sie klemmt. Von der Seite drückt die Kiste mit den Büchern dagegen.
+= It is stuck. The crate with the books is pressing against it from the side.
++schritt amboss art=druecken sek=3
+Die Kiste mit dem Amboss
+= The crate with the anvil
+! Alle sechs schieben, der Hund bellt den Takt. Dann rutscht sie.
+= All six of you push, the dog barks in time. Then it slides.
+> „Der Amboss ist immer der Letzte“, sagt Morel. „Und auf ihm steht die Nähmaschine.“
+= “The anvil is always last,” says Morel. “And the sewing machine is standing on it.”
++ruf eile
+Der Wagen ruckt, und die Kiste ruckt mit. Langsamer, sagt Hubers Blick.
+= The car jolts, and the crate jolts with it. Slower, says the look on Huber's face.
++ruf los
+„Nicht nachlassen!“, ruft Huber. „Der Amboss merkt so etwas.“
+= “Don't let up!” shouts Huber. “An anvil notices that sort of thing.”
++ruf koffer
+Der Koffer rührt sich nicht. Davor steht noch zu viel im Weg.
+= The trunk won't move. There is still too much standing in front of it.
 
 // ---------------------------------------------------------------- Der Koffer
 

@@ -1,0 +1,113 @@
+folge 7 | Donnerstag, 8. Jänner 1959 | Thursday, 8 January 1959
+titel Fünf Tauben | Five Pigeons
+unter Ein Diamant hat Flügel bekommen. Man muss nur zählen können. | A diamond has grown wings. All you have to do is count.
+tisch handschuh hupe knoechel tuer herr korken muehle dame kuebel
+rolle nebel wessely | Kommissar Nebel | Inspector Nebel
+rolle fips horn | Fräulein Fips | Miss Fips
+rolle ansage lamprecht | Ansage | Announcer
+rolle perl pichler 0 | Juwelier Perl | Perl the jeweller
+rolle gruber pichler -4 | Taubenzüchter Gruber | Gruber the pigeon fancier
+rolle mira kovacs -1 | Madame Mirabella, Zauberkünstlerin | Madame Mirabella, conjuror
+
+> vor
+horn: Wo ist Ihre Frau? | Where is your wife?
+poldi: Beim Doktor. Sie kommt nach. Fünf Minuten haben wir noch. | At the doctor's. She will be along. We still have five minutes.
+brandl: Heute steht auf der letzten Seite gar nichts! Ein leeres Blatt! Soll er sie doch nehmen! | Tonight there is nothing on the last page! A blank sheet! Let them take that!
+wessely: Und was sage ich dann? | And what do I say, then?
+brandl: Das ist die Schwachstelle. | That is the weak point.
+leni: Da bin ich. Der Doktor sagt, ich soll weniger lachen. | Here I am. The doctor says I should laugh less.
+poldi: Und? | And?
+leni: Da hab ich lachen müssen. | That made me laugh.
+lamprecht: Zehn Sekunden. | Ten seconds.
+
+> sendung
+musik nebelauf
+ansage: Sie hören: Kommissar Nebel. Heute: Fünf Tauben. | You are listening to Inspector Nebel. Tonight: Five Pigeons.
+ansage: Der Dom, zwölf Uhr mittags. Auf dem Platz ein Juwelier, ein Dieb und fünf Tauben. | The cathedral, twelve noon. On the square, a jeweller, a thief and five pigeons.
+! muehle an | Ein Automobil kommt. Es tuckert. | A motor car approaches, chugging.
+! hupe 2 | Es hupt, zweimal. | It honks, twice.
+! muehle aus | Der Motor wird abgestellt. | The engine is switched off.
+perl: Vorsicht mit dem Kästchen! Da ist der Stern von Bombay drin! Einundvierzig Karat! | Careful with that box! It contains the Star of Bombay! Forty-one carats!
+! kuebel | Eine Schaufensterscheibe. Alle schauen hin. | A shop window. Everybody looks round.
+! handschuh 5 | Fünf Tauben fliegen auf. Fünfmal. | Five pigeons take off. Five times.
+perl: Das Kästchen! Es ist leer! | The box! It is empty!
+fips: Herr Kommissar, der Dieb hat ihn einer Taube ans Bein gebunden! | Inspector, the thief has tied it to a pigeon's leg!
+nebel: Und Tauben, Fips, fliegen immer nach Hause. Wir fahren hinterher. | And pigeons, Fips, always fly home. After them.
+! muehle an | Der Motor springt an. | The engine starts.
+fips: Zu wem gehören die fünf? | Who do the five belong to?
+nebel: Zu Gruber. Dem gehören alle Tauben am Dom. Sagt Gruber. | To Gruber. All the pigeons at the cathedral are his. Says Gruber.
+! muehle aus | Der Wagen hält. | The car stops.
+! knoechel 3 | Bei Gruber. Es klopft, dreimal. | At Gruber's. Three knocks.
+! tuer | Der Taubenschlag geht auf. | The dovecote opens.
+gruber: Leise! Sie kommen gerade heim. | Quiet! They are just coming home.
+! handschuh 4 | Tauben landen. Viermal. | Pigeons land. Four times.
+gruber: Rosa, Berta, Fritz und der Neue. Brav. | Rosa, Berta, Fritz and the new one. Good birds.
+nebel: Hat einer davon etwas am Bein? | Does any of them have something on its leg?
+gruber: Ringe. Alle Ringe. Aber solche aus Blech. | Rings. They all have rings. But only tin ones.
+fips: Hier ist er nicht, Herr Kommissar. | It is not here, Inspector.
+nebel: Haben Sie mitgezählt, Fips? | Did you count, Fips?
+fips: Ich habe mitgeschrieben. | I took notes.
+nebel: Das ist nicht dasselbe. Wer war noch auf dem Platz? | That is not the same thing. Who else was on the square?
+! muehle an | Weiter. Der Motor. | Onwards. The engine.
+perl: Die Zauberkünstlerin! Madame Mirabella! Sie hat mir vorher ein Ei aus dem Ohr gezogen! | The conjuror! Madame Mirabella! She had just pulled an egg out of my ear!
+! muehle aus | Varieté Apollo. Der Wagen hält. | The Apollo Variety Theatre. The car stops.
+! knoechel 2 | Eine Garderobe. Es klopft, zweimal. | A dressing room. Two knocks.
+! tuer | Die Garderobentür. | The dressing room door.
+mira: Ein Kommissar! Wie reizend. Bitte, setzen Sie sich nicht auf den Hut, da wohnt jemand drin. | An inspector! How charming. Please do not sit on the hat, somebody lives in it.
+klang lachen
+! handschuh 2 | Es flattert im Hut. Zweimal. | Something flutters in the hat. Twice.
+nebel: Wer? | Who?
+mira: Olga. Meine Taube. Ich habe nur die eine. Wir treten zusammen auf. | Olga. My dove. I have only the one. We work together.
+! korken | Sie öffnet eine Flasche. | She opens a bottle.
+mira: Ein Gläschen? Der Herr Kommissar sieht aus, als hätte er heute viel gezählt. | A little glass? You look as if you have been counting all day, Inspector.
+! frei | Sie zaubert etwas aus dem Ärmel. | She conjures something out of her sleeve.
+  hupe mira: Das war gestern noch ein Kaninchen. | Yesterday that was still a rabbit.
+  kuebel mira: Der Trick gelingt an besseren Tagen. | On better days the trick works.
+  handschuh fips: Noch eine! Wie viele Ärmel haben Sie? | Another one! How many sleeves do you have?
+nebel: Danke, gnädige Frau. Fips, wir gehen. Ich habe genug gehört. | Thank you, madam. Fips, we are leaving. I have heard enough.
+! herr 3 | Er geht drei Schritte. Und bleibt stehen. | He walks three steps. And stops.
+ansage: Warum bleibt er stehen? Greifen Sie zum Bleistift, meine Damen und Herren. Es ist eine Rechenaufgabe. | Why does he stop? Reach for your pencils, ladies and gentlemen. It is a sum.
+
+> frage
+brandl: Ich gestehe es: Ich wüsste es selbst gern. | I confess: I should like to know myself.
+poldi: Fünf sind aufgeflogen. Den Rest haben Sie in den Händen gehabt. | Five took off. The rest was in your hands.
+frage Wo ist der Stern von Bombay? | Where is the Star of Bombay?
+wer gruber | Bei Taubenzüchter Gruber | With Gruber the pigeon fancier
+wer perl | Bei Juwelier Perl selbst | With Perl the jeweller himself
+wer mira | Bei Madame Mirabella | With Madame Mirabella
+richtig mira
+
+> schluss mira
+nebel: Eine Taube, sagen Sie. Nur Olga. | One dove, you say. Only Olga.
+mira: Nur Olga. | Only Olga.
+nebel: Dann bitten Sie Olga, noch einmal zu flattern. | Then kindly ask Olga to flutter again.
+! handschuh | Olga. Einmal. | Olga. Once.
+nebel: Und jetzt die andere. | And now the other one.
+! handschuh | Einmal. Das ist nicht Olga. | Once. That is not Olga.
+fips: Fünf sind fort, vier waren bei Gruber. Die fünfte ist nach Hause geflogen. Hierher! | Five took off, four were at Gruber's. The fifth flew home. To this very hat!
+mira: Sie heißt Gustav. Er sollte nie auftreten. Er ist so ungeschickt. | His name is Gustav. He was never meant to go on stage. He is so clumsy.
+nebel: Er hat einundvierzig Karat am Bein, gnädige Frau. Da ginge ich auch schief. | He has forty-one carats on his leg, madam. I should walk crooked too.
+
+> schluss gruber
+nebel: Herr Gruber! Alle Tauben am Dom gehören Ihnen, und der Diamant auch! | Mr Gruber! All the pigeons at the cathedral are yours, and so is the diamond!
+gruber: Dann sagen Sie mir, wo die fünfte ist. Sie fehlt mir nämlich gar nicht. | Then tell me where the fifth one is. For I am not missing any.
+
+> schluss perl
+nebel: Herr Perl! Das Kästchen war schon vorher leer! | Mr Perl! The box was empty all along!
+perl: Leer? Es hat vierhundert Gramm gewogen! So schwer ist nichts, wenn nichts drin ist! | Empty? It weighed a pound! Nothing is that heavy with nothing in it!
+
+> falsch
+! handschuh 2 | Auf dem Fensterbrett. Zweimal. | On the window sill. Twice.
+fips: Zwei Tauben, Herr Kommissar. Die eine hat etwas Glitzerndes am Bein. Sie winkt. | Two pigeons, Inspector. One has something glittering on its leg. It is waving.
+
+> abspann
+ansage: Das war: Fünf Tauben. Das Ergebnis der Rechenaufgabe wird nicht bekannt gegeben. | That was Five Pigeons. The answer to the sum will not be announced.
+musik nebelschluss
+
+> nach
+brandl: Sogar das leere Blatt ist weg. Dafür liegt auf dem Pult ein Zettel: Schade. | Even the blank sheet is gone. And on the desk there is a note: What a pity.
+ferdl: Welche Schrift? | Whose handwriting?
+brandl: Eine sehr freundliche. | A very friendly one.
+poldi: Leni. Setz dich ordentlich hin, du bist ganz blass. | Leni. Sit properly, you are quite pale.
+leni: Das ist das rote Licht. Wenn es aus ist, sind alle blass. | That is the red light. When it goes off, everybody is pale.
+klang handtasche

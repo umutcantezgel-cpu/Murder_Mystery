@@ -84,8 +84,7 @@
         "handgriff": "nahaufnahme",
         "titel": "Der Brieföffner",
         "auftrag": "Er liegt unter einem Tuch. Sieh ihn genau an.",
-        "grund": "leinen",
-        "grundfarbe": "D8D2C4",
+        "grund": "tischchen",
         "werkzeuge": ["lupe"],
         "funde": [
           {"id": "oeffner", "was": "brieföffner", "x": 50, "y": 52, "gross": 1.8, "dreh": -22, "name": "Der Brieföffner", "text": "Der Griff ist sauber abgewischt."}

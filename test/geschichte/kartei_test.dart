@@ -52,6 +52,33 @@ void main() {
     expect({for (final k in await Kartei.laden(m, 'siegel', vor: 'siegel_02')) for (final p in k.protokolle) p.nr}, {1});
   });
 
+  test('Auf der Karte steht keine Antwort, die noch niemand gegeben hat', () async {
+    var mehrfach = 0;
+    for (final id in alle.kapitel) {
+      final k = await alle.lies(id);
+      for (final g in k.gespraeche) {
+        for (final (i, r) in g.reaktionen.indexed) {
+          for (final f in r.fakten) {
+            final andere = {
+              for (final h in k.gespraeche.where((h) => h.person == g.person))
+                for (final (n, q) in h.reaktionen.indexed)
+                  if (q.fakten.contains(f)) '+${h.id}:$n:$f',
+            };
+            if (andere.length < 2) continue;
+            mehrfach++;
+            // Nur diese eine Antwort ist gefallen.
+            final da = {'gruss:${g.id}', 'gezeigt:${g.person}:$f', 'reaktion:${g.id}:$i:$f'};
+            expect(Kartei.mitschrift(k, da.contains).intersection(andere), {'+${g.id}:$i:$f'}, reason: '$id ${g.id}');
+            // Ein älterer Stand kennt nur das Gespräch. Aus den anderen darf nichts herüberrutschen.
+            final alt = Kartei.mitschrift(k, {'gruss:${g.id}', 'gezeigt:${g.person}:$f', ...g.wenn, ...r.wenn, ...r.gibt}.contains);
+            expect(alt.intersection(andere).every((x) => x.startsWith('+${g.id}:')), isTrue, reason: '$id ${g.id}');
+          }
+        }
+      }
+    }
+    expect(mehrfach, greaterThan(20));
+  });
+
   test('Zu jedem Kapitel lassen sich die Karten schreiben', () async {
     final m = MetaStore.memory()..name = 'Test';
     // Ältere Spielstände haben keine Mitschrift.
