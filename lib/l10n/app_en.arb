@@ -3282,7 +3282,7 @@
   "@handgriff_chemie_hilfe": {"description": "Handgriff Chemie"},
   "handgriff_chemie_spaeter": "Not yet. Something else comes first.",
   "@handgriff_chemie_spaeter": {"description": "Handgriff Chemie"},
-  "handgriff_chemie_warm": "It is steaming. Warm enough. Put the glass back.",
+  "handgriff_chemie_warm": "Warm enough. Put the glass back.",
   "@handgriff_chemie_warm": {"description": "Handgriff Chemie"},
   "handgriff_chemie_einer": "One. Away with the bottle before the second one falls.",
   "@handgriff_chemie_einer": {"description": "Handgriff Chemie"},

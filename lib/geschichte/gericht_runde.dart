@@ -60,9 +60,8 @@ class Mitbank extends StatelessWidget {
                 label: [f == null ? m.name : l.gericht_haelt(m.name, f.titel), if (meint != null) meint ? l.gericht_passt : l.gericht_passt_nicht].join('. '),
                 excludeSemantics: true,
                 onTap: f == null ? null : () => onSchau(m, f),
-                child: GestureDetector(
+                child: MTipp(
                   key: ValueKey('mit-${m.id}'),
-                  behavior: HitTestBehavior.opaque,
                   onTap: f == null ? null : () => onSchau(m, f),
                   child: Column(
                     mainAxisSize: MainAxisSize.min,

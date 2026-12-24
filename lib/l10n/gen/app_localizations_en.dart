@@ -10832,8 +10832,7 @@ class LEn extends L {
   String get handgriff_chemie_spaeter => 'Not yet. Something else comes first.';
 
   @override
-  String get handgriff_chemie_warm =>
-      'It is steaming. Warm enough. Put the glass back.';
+  String get handgriff_chemie_warm => 'Warm enough. Put the glass back.';
 
   @override
   String get handgriff_chemie_einer =>

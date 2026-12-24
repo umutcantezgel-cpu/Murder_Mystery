@@ -10782,7 +10782,7 @@ class LDe extends L {
 
   @override
   String get handgriff_taschenuhr_hilfe =>
-      'Fass an, was zuerst drankommt. Dann ziehen, hebeln oder im Kreis drehen, immer gegen den Uhrzeiger.';
+      'Greif nach dem, was zuerst drankommt. Dann ziehen, hebeln oder im Kreis drehen, immer gegen den Uhrzeiger.';
 
   @override
   String get handgriff_taschenuhr_zufrueh =>
@@ -10839,7 +10839,7 @@ class LDe extends L {
 
   @override
   String get handgriff_maschine_hilfe =>
-      'Fass ein Teil an und bewege es, wie es sich bewegen lässt. Antippen geht auch.';
+      'Greif ein Teil und bewege es, wie es sich bewegen lässt. Antippen geht auch.';
 
   @override
   String get handgriff_maschine_spaeter =>
@@ -10874,8 +10874,7 @@ class LDe extends L {
       'Noch nicht. Etwas anderes kommt vorher.';
 
   @override
-  String get handgriff_chemie_warm =>
-      'Es dampft. Warm genug. Stell das Glas zurück.';
+  String get handgriff_chemie_warm => 'Warm genug. Stell das Glas zurück.';
 
   @override
   String get handgriff_chemie_einer =>

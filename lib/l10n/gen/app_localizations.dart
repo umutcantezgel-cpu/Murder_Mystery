@@ -17564,7 +17564,7 @@ abstract class L {
   /// Handgriff Taschenuhr (eine Uhr öffnen)
   ///
   /// In de, this message translates to:
-  /// **'Fass an, was zuerst drankommt. Dann ziehen, hebeln oder im Kreis drehen, immer gegen den Uhrzeiger.'**
+  /// **'Greif nach dem, was zuerst drankommt. Dann ziehen, hebeln oder im Kreis drehen, immer gegen den Uhrzeiger.'**
   String get handgriff_taschenuhr_hilfe;
 
   /// Handgriff Taschenuhr (eine Uhr öffnen)
@@ -17660,7 +17660,7 @@ abstract class L {
   /// Handgriff Maschine
   ///
   /// In de, this message translates to:
-  /// **'Fass ein Teil an und bewege es, wie es sich bewegen lässt. Antippen geht auch.'**
+  /// **'Greif ein Teil und bewege es, wie es sich bewegen lässt. Antippen geht auch.'**
   String get handgriff_maschine_hilfe;
 
   /// Handgriff Maschine
@@ -17720,7 +17720,7 @@ abstract class L {
   /// Handgriff Chemie
   ///
   /// In de, this message translates to:
-  /// **'Es dampft. Warm genug. Stell das Glas zurück.'**
+  /// **'Warm genug. Stell das Glas zurück.'**
   String get handgriff_chemie_warm;
 
   /// Handgriff Chemie
