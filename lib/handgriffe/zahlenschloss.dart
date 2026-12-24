@@ -241,9 +241,9 @@ class _ZahlenschlossState extends AufgabeZustand<Zahlenschloss> {
       szene: LayoutBuilder(
         builder: (context, box) {
           final s = box.biggest, polster = MediaQuery.paddingOf(context), scaler = MediaQuery.textScalerOf(context), gross = s.width >= 900;
-          final texte = szene.worte('text'), blattBreite = math.min(s.width - 32, 640.0);
+          final texte = szene.worte('text'), hinweise = szene.worte('hinweise'), blattBreite = math.min(s.width - 32, 640.0);
           final oben = polster.top + HandgriffRahmen.oben + math.max(0.0, scaler.scale(14) - 14) * 2.6;
-          final blatt = texte.isEmpty ? 0.0 : AufgabenBlatt.hoehe(texte, const [], blattBreite, scaler, gross: gross);
+          final blatt = texte.isEmpty ? 0.0 : AufgabenBlatt.hoehe(texte, hinweise, blattBreite, scaler, gross: gross);
           final frei = Rect.fromLTRB(12, oben + blatt + 14, s.width - 12, math.max(oben + blatt + 200, s.height - polster.bottom - HandgriffRahmen.unten - 8));
           if (_bild?.pixel != s || _bild?.frei != frei) {
             _bild?.dispose();
@@ -274,7 +274,7 @@ class _ZahlenschlossState extends AufgabeZustand<Zahlenschloss> {
                   top: oben - hebt * b.hub,
                   width: blattBreite,
                   height: blatt,
-                  child: IgnorePointer(child: AufgabenBlatt(texte, const [], gross: gross)),
+                  child: IgnorePointer(ignoring: hinweise.isEmpty, child: AufgabenBlatt(texte, hinweise, gross: gross)),
                 ),
               for (var i = 0; i < _n; i++)
                 Positioned.fromRect(

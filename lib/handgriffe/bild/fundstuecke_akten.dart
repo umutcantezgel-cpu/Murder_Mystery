@@ -125,23 +125,65 @@ final Map<String, Fundstueck> _akten = {
   }),
   'kohle': Fundstueck(7, 6, (s) {
     final f = s.wahl(const Color(0xFF26242A));
-    s.koerper(s.klecks(Offset.zero, 3.4, 2.8, ecken: 9, unruhe: 0.2, eckig: true), f, h: 0.8, glanz: 0.3);
-    s.linie(Path()..moveTo(-2.2, -0.6)..lineTo(-0.3, -1.6)..lineTo(1.7, -0.5), ton(f, 0.4), 0.14);
-    s.linie(Path()..moveTo(-0.3, -1.6)..lineTo(0.1, 1.5), ton(f, 0.25), 0.12);
-  }),
-  // Verkohlter Rest eines beschriebenen Bogens.
-  'brandrest': Fundstueck(12, 9, (s) {
-    final p = s.klecks(Offset.zero, 5.8, 4.3, ecken: 22, unruhe: 0.2, eckig: true);
-    s.schatten(p, h: 0.3);
-    s.c.drawPath(p, Paint()..shader = const RadialGradient(center: Alignment(-0.35, -0.2), radius: 0.95, colors: [Color(0xFFDCC59A), Color(0xFFA57A46), Color(0xFF2B1B12), Color(0xFF0F0B0A)], stops: [0, 0.42, 0.72, 1]).createShader(p.getBounds()));
+    // Bruchflächen um eine höchste Stelle: Jede fängt das Licht anders.
+    final ecken = [for (var i = 0; i < 9; i++) Offset(math.cos(i * math.pi * 2 / 9) * 3.4, math.sin(i * math.pi * 2 / 9) * 2.8) * s.z.zwischen(0.8, 1.08)];
+    final p = vieleck(ecken), oben = Offset(s.z.zwischen(-0.8, 0), s.z.zwischen(-0.8, -0.1));
+    final innen = [for (final e in ecken) Offset.lerp(oben, e, s.z.zwischen(0.42, 0.66))!];
+    s.koerper(p, f, h: 0.8, glanz: 0.2, kante: 0);
+    for (var i = 0; i < 9; i++) {
+      final a = ecken[i], b = ecken[(i + 1) % 9], m = (a + b) / 2, licht = (-m.dx - m.dy) / 6;
+      s.c.drawPath(vieleck([a, b, innen[(i + 1) % 9], innen[i]]), Paint()..color = ton(f, licht * 0.34 + s.z.zwischen(-0.12, 0.12)));
+      s.c.drawPath(vieleck([innen[i], innen[(i + 1) % 9], oben]), Paint()..color = ton(f, 0.12 + licht * 0.22 + s.z.zwischen(-0.05, 0.12)));
+    }
     s.c.save();
     s.c.clipPath(p);
-    for (var i = 0; i < 5; i++) {
-      final y = -2.6 + i * 1.15;
-      s.linie(Path()..moveTo(-4.4, y)..quadraticBezierTo(-2.6, y - 0.35, -1.4, y)..quadraticBezierTo(0, y + 0.35, 1.6 - i * 0.3, y), const Color(0xAA2A2030), 0.16);
-    }
+    s.koernung(p, 60, const Color(0x40FFFFFF), const Color(0x66000000), r: 0.07);
+    s.linie(Path()..moveTo(innen[5].dx, innen[5].dy)..lineTo(innen[6].dx, innen[6].dy)..lineTo(innen[7].dx, innen[7].dy), ton(f, 0.6).withValues(alpha: 0.6), 0.1);
     s.c.restore();
-    s.linie(p, const Color(0xFF0A0706), 0.3);
+  }),
+  // Verkohlter Rest eines beschriebenen Bogens: oben links noch Papier, zum Rand hin verbrannt.
+  'brandrest': Fundstueck(12, 9, (s) {
+    final rand = <Offset>[const Offset(-5.4, -3.9), const Offset(1.6, -4.2)];
+    // Die Glut frisst kleine Bögen aus dem Blatt.
+    const ecke = [Offset(1.6, -4.2), Offset(4.9, -2.6), Offset(4.2, 0.4), Offset(5.4, 2.6), Offset(1.8, 3.4), Offset(-1.4, 4.3), Offset(-3.6, 3), Offset(-5.5, 1.6)];
+    for (var i = 0; i + 1 < ecke.length; i++) {
+      final a = ecke[i], b = ecke[i + 1], n = Offset(-(b - a).dy, (b - a).dx) / (b - a).distance;
+      for (var k = 1; k <= 9; k++) {
+        final u = k / 9;
+        rand.add(Offset.lerp(a, b, u)! + n * (k == 9 ? 0 : math.sin(u * math.pi) * 0.55 + s.z.zwischen(-0.16, 0.16)));
+      }
+    }
+    final p = vieleck(rand);
+    s.schatten(p, h: 0.35);
+    s.c.drawPath(p, Paint()..color = const Color(0xFFE2CFA4));
+    s.c.save();
+    s.c.clipPath(p);
+    for (final (breite, farbe, weich) in const [(5.2, Color(0x88A8713A), 1.1), (3.2, Color(0xCC5E371C), 0.7), (1.5, Color(0xFF1C100A), 0.32), (0.7, Color(0xFF0B0706), 0.12)]) {
+      s.c.drawPath(
+        Path()..addPolygon(rand.sublist(1), false),
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = breite
+          ..strokeJoin = StrokeJoin.round
+          ..color = farbe
+          ..maskFilter = MaskFilter.blur(BlurStyle.normal, weich),
+      );
+    }
+    for (var i = 0; i < 6; i++) {
+      final y = -2.9 + i * 1.05, zeile = Path()..moveTo(-4.6, y);
+      for (var x = -4.6; x < 2.6 - i * 0.5; x += 0.42) {
+        zeile.quadraticBezierTo(x + 0.12, y - s.z.zwischen(0.1, 0.42), x + 0.3, y + s.z.zwischen(-0.05, 0.12));
+        // Zwischen zwei Wörtern bleibt eine Lücke.
+        if (s.z.zwischen(0, 1) < 0.24) zeile.relativeMoveTo(0.3, 0);
+      }
+      s.linie(zeile, const Color(0xB02A2030), 0.11);
+    }
+    s.linie(Path()..moveTo(-5.4, -0.4)..lineTo(5, -0.9), const Color(0x33402A14), 0.12);
+    s.linie(Path()..moveTo(-5.4, -0.52)..lineTo(5, -1.02), const Color(0x44FFFFFF), 0.1);
+    s.c.restore();
+    for (var i = 0; i < 7; i++) {
+      s.c.drawPath(s.klecks(Offset(s.z.zwischen(3.6, 6.2), s.z.zwischen(-2, 4)), 0.26, 0.18, ecken: 5, unruhe: 0.4, eckig: true), Paint()..color = const Color(0xCC15100E));
+    }
   }),
   // Kerzenständer für drei Kerzen, liegend, der Schaft leicht verbogen.
   'leuchter': Fundstueck(32, 17, (s) {
@@ -372,19 +414,41 @@ final Map<String, Fundstueck> _akten = {
     s.strang(Path()..moveTo(-11.2, 4.4)..quadraticBezierTo(-6, 0.2, 0, -1.6)..quadraticBezierTo(6, 0.2, 11.2, 4.4), f, 1.3, h: 0.7);
     s.strang(Path()..moveTo(-10.6, 4.6)..lineTo(10.6, 4.6), f, 0.7, h: 0.6);
   }),
+  // Aufgerissener Pappdeckel: links noch die gerade Kante, am Riss schaut die Welle heraus.
   'karton': Fundstueck(20, 15, (s) {
-    final f = s.wahl(const Color(0xFF9A7448));
-    final p = s.klecks(Offset.zero, 9.4, 6.9, ecken: 13, unruhe: 0.13, eckig: true);
-    s.koerper(p, f, h: 0.7);
+    final f = s.wahl(const Color(0xFFA9804F));
+    Path deckel(double vor, double unruhe) {
+      final o = <Offset>[const Offset(-9, -6.6), const Offset(4.6, -6.8)];
+      const riss = [Offset(4.6, -6.8), Offset(7.6, -3.4), Offset(6.8, 0.4), Offset(8.6, 3.2), Offset(6, 6.6)];
+      for (var i = 0; i + 1 < riss.length; i++) {
+        for (var k = 1; k <= 7; k++) {
+          o.add(Offset.lerp(riss[i], riss[i + 1], k / 7)! + Offset(vor + s.z.zwischen(-unruhe, unruhe), s.z.zwischen(-unruhe, unruhe) * 0.5));
+        }
+      }
+      return vieleck(o..add(const Offset(-9.1, 6.7)));
+    }
+
+    final unten = deckel(0.7, 0.26), p = deckel(0, 0.34);
+    s.koerper(unten, ton(f, 0.22), h: 0.8, kante: 0);
+    s.c.save();
+    s.c.clipPath(unten);
+    for (var y = -7.0; y < 7.2; y += 0.44) {
+      s.strich(Offset(3, y), Offset(10, y), ton(f, -0.45).withValues(alpha: 0.75), 0.17);
+    }
+    s.c.restore();
+    s.koerper(p, f, h: 0.1, kante: 0.1);
     s.c.save();
     s.c.clipPath(p);
-    for (var i = -12; i <= 12; i++) {
-      s.strich(Offset(i * 0.8, -8), Offset(i * 0.8, 8), const Color(0x33402408), 0.2);
+    for (var y = -7.0; y < 7.2; y += 0.44) {
+      s.strich(Offset(-10, y), Offset(9, y), const Color(0x14301A06), 0.16);
     }
-    s.hauch(const Offset(3, 2), 6.4, const Color(0x99402A14));
-    s.hauch(const Offset(-5, -3), 3.6, const Color(0x66402A14));
+    s.linie(Path()..moveTo(-9.2, -1.5)..lineTo(9, -1.9), const Color(0x66301A06), 0.3);
+    s.linie(Path()..moveTo(-9.2, -1.25)..lineTo(9, -1.65), const Color(0x40FFFFFF), 0.16);
+    // Ein Streifen Paketband.
+    s.c.drawRect(const Rect.fromLTRB(-9.4, 1.6, 9.4, 3.9), Paint()..color = const Color(0x59D9A860));
+    s.strich(const Offset(-9.4, 1.66), const Offset(9.4, 1.66), const Color(0x66FFFFFF), 0.1);
+    s.koernung(p, 160, const Color(0x1CFFFFFF), const Color(0x2A2A1404), r: 0.09);
     s.c.restore();
-    s.strich(const Offset(-8.6, -0.6), const Offset(8.8, 0.2), const Color(0x99402408), 0.3);
   }, deckt: true),
 };
 
@@ -413,16 +477,6 @@ void _sicherung(Stift s, {required bool heil}) {
 
 /// Zusammengeknülltes Taschentuch, mit oder ohne gesticktes Zeichen.
 void _taschentuch(Stift s, {required bool zeichen}) {
-  final f = s.wahl(const Color(0xFFE8E4DA));
-  final p = s.klecks(Offset.zero, 5.8, 5.2, ecken: 9, unruhe: 0.2);
-  s.koerper(p, f, h: 0.4, tief: 0.2, kante: 0.1);
-  s.c.save();
-  s.c.clipPath(p);
-  for (var i = 0; i < 7; i++) {
-    final a = Offset(s.z.zwischen(-5, 5), s.z.zwischen(-5, 5)), b = a + Offset(s.z.zwischen(-4, 4), s.z.zwischen(-4, 4));
-    s.linie(Path()..moveTo(a.dx, a.dy)..quadraticBezierTo(a.dx * 0.4, b.dy * 0.6, b.dx, b.dy), const Color(0x2A5A5040), 0.5);
-    s.linie(Path()..moveTo(a.dx - 0.3, a.dy - 0.3)..quadraticBezierTo(a.dx * 0.4 - 0.3, b.dy * 0.6 - 0.3, b.dx - 0.3, b.dy - 0.3), const Color(0x66FFFFFF), 0.3);
-  }
-  s.c.restore();
-  if (zeichen) s.linie(Path()..moveTo(2.2, 2.4)..quadraticBezierTo(2.8, 1, 3.4, 2.4)..quadraticBezierTo(3.9, 3.4, 2.7, 3.2), const Color(0xFF7A3040), 0.18);
+  _hingeworfen(s, s.wahl(const Color(0xFFE8E4DA)), 5.9, 5.3);
+  if (zeichen) s.linie(Path()..moveTo(1.6, 2)..quadraticBezierTo(2.2, 0.6, 2.8, 2)..quadraticBezierTo(3.3, 3, 2.1, 2.8), const Color(0xFF7A3040), 0.18);
 }

@@ -387,3 +387,11 @@ November eine Zeile aus „Ich geh mit meiner Laterne“ (Volksweise, gemeinfrei
 `szene_kinderlieder` singt die Klasse durch eine Tür hindurch „O Tannenbaum“ (Volksweise), „Alle Jahre wieder“ (Friedrich Silcher,
 1842) und „Kling, Glöckchen“ (Volksweise, 19. Jahrhundert), nur auf Selbstlauten; alle drei sind gemeinfrei. Kinder, Gelächter,
 Schnarchen und der Hund sind gerechnet, niemand wurde dafür aufgenommen.
+
+## Der Ohrenzeuge
+
+`musik/ohr.dart`: vierzehn Gangarten (`gang_absatz` bis `gang_socke`), fünf Türen (`tuer_…`), zwölf Eigenheiten (`eigen_…`) und
+elf Dinge (`ding_…`), alle gerechnet wie die übrigen Geräusche, je Klang in mehreren Fassungen. Niemand wurde dafür aufgenommen,
+auch Räuspern, Kichern und Seufzen nicht. Die wenigen Tonfolgen am Klavier (`melodie` in `content/ohrenzeuge/`) sind für das Spiel
+geschrieben. Poldi spricht mit derselben Stimme wie in „Sendeschluss 1961“ (`michael`, siehe „Die Erzählerstimme“), sein Band liegt
+in `assets/klang/stimme/ohrenzeuge/`.

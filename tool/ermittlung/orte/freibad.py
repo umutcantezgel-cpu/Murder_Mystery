@@ -310,7 +310,7 @@ def main():
         'freibad', raster=(44, 28), raeume=RAEUME, tueren=TUEREN, einrichtung=EINRICHTUNG, orte=ORTE, figuren=NEUE + bekannte(BEKANNTE), start='vor_dem_eingang_bad',
         licht='Laternen im ganzen Bad',
         welt={'hinweis': 'Freibad Lerchenfeld, an einem heißen Samstag im Juli.',
-              'aussen': ['vorplatz', 'kiosk', 'liegewiese', 'becken', 'planschbecken', 'sprungbecken'], 'kulisse': 'kleingarten'},
+              'aussen': ['vorplatz', 'kiosk', 'liegewiese', 'becken', 'planschbecken', 'sprungbecken'], 'kulisse': 'freibad'},
         setting={'schauplatz': 'Das Freibad Lerchenfeld', 'datum': 'heute', 'darstellung': {
             'palette': {'background': '#08171b', 'floor': '#c9b48c', 'floorAlt': '#bda77f', 'wall': '#3d7683', 'wallTop': '#6fa9b1', 'trim': '#f0dcae',
                         'accent': '#f2a33c', 'light': '#fff0c4', 'danger': '#d2482f', 'text': '#f8f3e4', 'fog': '#143038'},

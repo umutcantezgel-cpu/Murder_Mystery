@@ -469,6 +469,10 @@ abstract interface class SzenenEbenen {
 abstract interface class SzenenKamera {
   /// Ziele in Kachelkoordinaten; leer, wenn nichts Besonderes im Bild sein muss.
   List<Offset> get kameraZiele;
+
+  /// Eine Stelle, die statt des Detektivs im Bild steht (etwa der Ort, den man eben
+  /// aus der Liste gewählt hat); `null`: Der Detektiv bleibt im Bild.
+  Offset? get kameraBlick;
 }
 
 /// Teil des Bildes, den ein Bedienfeld über der Szene verdeckt (Pixel). Die

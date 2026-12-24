@@ -1180,10 +1180,16 @@ class PartySitzung extends ChangeNotifier {
 
   /// Bild des wichtigsten Fundes der Stelle, an der man gerade war (Wort der
   /// Handgriffe), für das Ergebnisblatt: das gesuchte Beweisstück selbst,
-  /// sonst der erste Fund der letzten Szene.
+  /// sonst der erste Fund der letzten Szene. Fragt man eine Person, ist es das,
+  /// was sie herzeigt, sonst das Notizbuch.
   ({String was, Color? farbe}) get handfund {
-    if (selbstFragen) return (was: 'notizbuch', farbe: null);
     final z = zug, stelle = z?.option ?? z?.abstecher;
+    if (selbstFragen) {
+      // Zeigt die Person etwas her, steht es in ihrer Szene (`fund`).
+      final szene = stelle == null ? null : daten.handarbeit?.roh(stelle).firstOrNull;
+      final was = szene?.text('fund') ?? '';
+      return (was: was.isEmpty ? 'notizbuch' : was, farbe: was.isEmpty ? null : farbeAus(szene!.text('fundfarbe')));
+    }
     final szenen = stelle == null ? null : daten.handarbeit?.szenen(stelle, (f) => spiel.ermittlung.gibtEs(f, spiel.pfad));
     ({String was, Color? farbe}) bild(Map<String, Object?> f) => (was: f.text('was'), farbe: farbeAus(f.text('farbe')));
     ({String was, Color? farbe})? erster;

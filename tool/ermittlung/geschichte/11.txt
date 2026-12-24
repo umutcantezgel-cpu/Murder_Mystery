@@ -680,11 +680,57 @@ milo: Leitung Seidel leuchtet! Die Dame will zuerst einen Beleg für das Gesprä
 = Line Seidel
 Die Buchse ist mit Watte gepolstert. Der Stecker gleitet hinein, ohne das kleinste Klicken.
 = The socket is padded with cotton wool. The plug slides in without the slightest click.
-+griff jutta11
++griff jutta11 raetsel=r_jutta11
 # Jutta durchstellen
 = Put Jutta through
 Milo schreibt sorgfältig: „Ein Gespräch, neun Cent.“ Er unterschreibt und macht einen Durchschlag.
 = Milo writes carefully: “One call, nine cents.” He signs it and makes a carbon copy.
+@raetsel r_jutta11 art=handgriff
+# Drei auf einmal
+= Three at once
+Hör hinein und steck jeden dorthin, wo er hinwill.
+= Listen in and plug everyone through to where they belong.
+$ handgriff: "vermittlung"
++leitung crane nach=foyer
+# Crane
+= Crane
+„Hallo? Bin ich zu spät? Meine Frau sitzt bei Ihnen auf Stuhl siebzehn. Sagen Sie ihr, der Ofen ist aus. Ich habe zweimal nachgesehen.“
+= “Hello? Am I too late? My wife is at your place, on chair seventeen. Tell her the oven is off. I’ve checked twice.”
+! Im Foyer atmet auf Stuhl siebzehn jemand sehr laut aus.
+= In the foyer somebody on chair seventeen breathes out very loudly.
++leitung seidel nach=studio
+# Seidel
+= Seidel
+„Guten Abend, hier ist Jutta. Ich müsste zu Frau Ellison. Es geht um eine Buchung. Haben Sie schon an meinen Beleg gedacht?“
+= “Good evening, this is Jutta. I need to speak to Ms. Ellison. It’s about an entry. Have you thought of my receipt yet?”
+! Der Stecker sinkt in die Watte. Man hört nichts. Genau so soll es sein.
+= The plug sinks into the cotton wool. You can’t hear a thing. That is just how it should be.
++leitung falk nach=berg
+# Falk
+= Falk
+„Ich wohne unten am Hang und sehe Ihr Seil. Da sitzt seit einer Stunde eine Eule drauf. Hat das seine Ordnung?“
+= “I live at the foot of the slope and I can see your rope. There’s been an owl sitting on it for an hour. Is that in order?”
+! „Eulen wiegen wir nicht“, sagt Enzo in der Bergstation. „Die dürfen so.“
+= “We don’t weigh owls,” says Enzo in the top station. “They’re free to go as they are.”
++anschluss studio
+# Studio
+= Studio
+„Halt!“, flüstert Milo. „Da drin ist alles auf Sendung!“
+= “Stop!” whispers Milo. “Everything in there is on the air!”
++anschluss berg
+# Bergstation
+= Top station
+„Hier ist nur die Waage“, sagt Enzo. „Wen suchen Sie denn?“
+= “There’s only the scales here,” says Enzo. “Who are you looking for?”
++anschluss foyer
+# Foyer
+= Foyer
+Im Foyer sehen sich hundert Leute an. Gemeint ist keiner von ihnen.
+= In the foyer a hundred people look at each other. None of them is the one.
+? Tippe auf ein Lämpchen, das blinkt. Dann hörst du, wer dran ist.
+= Tap a lamp that is blinking. Then you can hear who it is.
+? Jutta gehört auf Sendung, also ins Studio. Das Seil läuft oben in der Bergstation.
+= Jutta belongs on the air, so she goes to the studio. The rope runs through the top station.
 @ereignis voll5 wenn=griff:leitung12.jutta11 gibt=a11_ja
 # Vierhundertzwölf
 = Four hundred and twelve
@@ -1746,11 +1792,73 @@ milo: Pst. Da weint einer. Aber glaub ich nett.
 = The socket without a label
 Fünf Lämpchen blinken. Das sechste ist dunkel. Dahinter hängt ein Kabel, das durch drei Türen und einen Schneesturm führt.
 = Five small lamps are blinking. The sixth is dark. Behind it hangs a cable that runs through three doors and a snowstorm.
-+griff anrufen11
++griff anrufen11 raetsel=r_sechs11
 # Die Kurbel drehen
 = Turn the crank
 Milo bittet fünfmal um ein wenig Geduld. Dann steckt er um, und du drehst.
 = Milo asks for a little patience, five times over. Then he switches the plug, and you turn the crank.
+
+@raetsel r_sechs11 art=handgriff
+# Fünfmal dieselbe Frage
+= The same question five times
+Hör allen zu. Dann ruf auf der Buchse ohne Schild an.
+= Listen to them all. Then ring the socket without a label.
+$ handgriff: "vermittlung"
++leitung crane
+# Crane
+= Crane
+„Bei uns ist es auf einmal so still. Ist ihr etwas passiert? Gut, ich warte. Zu spät bin ich sowieso.“
+= “It’s suddenly so quiet at our place. Has something happened to her? Good, I’ll wait. I’m late anyway.”
++leitung falk
+# Falk
+= Falk
+„Ich muss um drei in die Backstube. Aber ich schlafe erst, wenn ich weiß, wie es ihr geht. Ich warte.“
+= “I have to be in the bakery at three. But I won’t sleep until I know how she is. I’ll wait.”
++leitung seidel
+# Seidel
+= Seidel
+„Hier ist Jutta. Das ist jetzt mein zweites Gespräch. Das bezahle ich auch. Geht es ihr gut?“
+= “This is Jutta. This is my second call now. I’m paying for this one too. Is she all right?”
++leitung wren
+# Wren
+= Wren
+„Guten Abend, Telefon. Ich bin es noch einmal, diesmal ohne Vorhang. Geht es ihr gut?“
+= “Good evening, telephone. It’s me again, without the curtain this time. Is she all right?”
++leitung ellison
+# Ellison
+= Ellison
+„Hier ist Rojda. Bitte sag mir, dass das an der Leitung liegt. Geht es ihr gut?“
+= “This is Rojda. Please tell me it’s just the line. Is she all right?”
++leitung regie nach=gondel
+# Regie
+= Control
+Hier ist niemand dran. Das ist deine eigene Schnur.
+= There is nobody on this one. It is your own cord.
+! Der Stecker passt. Als hätte jemand diese Buchse all die Jahre sauber gehalten.
+= The plug fits. As if somebody had kept this socket clean all these years.
++anschluss studio
+# Studio
+= Studio
+Im Studio klingelt es vor einem leeren Stuhl.
+= In the studio it rings in front of an empty chair.
++anschluss gondel
++anschluss foyer
+# Foyer
+= Foyer
+Im Foyer sehen hundert Leute auf. Sie ist nicht dabei.
+= In the foyer a hundred people look up. She isn’t among them.
++anschluss berg
+# Bergstation
+= Top station
+„Bei mir ist sie nicht“, sagt Enzo. „Sie ist dazwischen.“
+= “She isn’t with me,” says Enzo. “She’s in between.”
++kurbel
+Jetzt dreh die Kurbel. Dreimal herum, und nicht aufhören.
+= Now turn the crank. Three times round, and don’t stop.
+? Tippe die Lämpchen an, die blinken. Es reicht, dass jemand zuhört.
+= Tap the lamps that are blinking. It is enough that somebody listens.
+? Deine Schnur ist die ganz rechte. Sie gehört in die Buchse ohne Schild.
+= Your cord is the last one. It belongs in the socket without a label.
 
 @ereignis dran11 wenn=griff:sechs11.anrufen11
 # Leitung sechs

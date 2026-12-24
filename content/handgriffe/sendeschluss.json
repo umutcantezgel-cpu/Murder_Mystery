@@ -27,19 +27,16 @@
         "handgriff": "nahaufnahme",
         "titel": "Die Kleiderstange",
         "auftrag": "Leere Bügel, schwere Mäntel. Greif in die Taschen.",
-        "grund": "dielen",
+        "grund": "schrank",
         "funde": [
-          {"id": "zettel", "was": "anhaenger", "x": 30, "y": 32, "gross": 1.5, "dreh": 12, "name": "Ein Zettel am leeren Bügel", "text": "Mit dem Stempel eines Faschingsvereins."},
-          {"id": "brief", "was": "brief", "x": 66, "y": 68, "fakt": "f_z_thea", "gross": 0.8, "dreh": -6, "name": "Ein Brief an Quast", "text": "Er steckte in einer Manteltasche. Eine Zeile ist angestrichen."},
-          {"id": "rechnung", "was": "zettel", "x": 66, "y": 68, "ohne": "f_z_thea", "gross": 1.1, "dreh": -6, "name": "Eine Rechnung", "text": "Von der Reinigung. Sie steckte in einer Manteltasche."}
+          {"id": "zettel", "was": "anhaenger", "haengt": true, "x": 50, "y": 22, "gross": 1.2, "dreh": 12, "name": "Ein Zettel am leeren Bügel", "text": "Mit dem Stempel eines Faschingsvereins."},
+          {"id": "brief", "was": "brief", "haengt": true, "x": 74, "y": 52, "fakt": "f_z_thea", "gross": 0.8, "dreh": -6, "name": "Ein Brief an Quast", "text": "Er steckte in einer Manteltasche. Eine Zeile ist angestrichen."},
+          {"id": "rechnung", "was": "zettel", "haengt": true, "x": 74, "y": 52, "ohne": "f_z_thea", "gross": 1.1, "dreh": -6, "name": "Eine Rechnung", "text": "Von der Reinigung. Sie steckte in einer Manteltasche."}
         ],
         "dinge": [
-          {"was": "buegel", "x": 34, "y": 22},
-          {"was": "buegel", "x": 62, "y": 16, "dreh": -10},
-          {"was": "buegel", "x": 26, "y": 50, "dreh": 14},
-          {"was": "pelz", "lose": true, "x": 66, "y": 68, "gross": 1.25, "farbe": "6A4A3A"},
-          {"was": "tuch", "lose": true, "x": 32, "y": 78, "gross": 1.5, "farbe": "34507E"},
-          {"was": "knopf", "x": 84, "y": 40, "farbe": "C79A3F"}
+          {"was": "mantel", "lose": true, "x": 74, "y": 30, "gross": 1.08, "farbe": "6A4A3A"},
+          {"was": "mantel", "lose": true, "x": 24, "y": 30, "gross": 1.02, "farbe": "34507E"},
+          {"was": "knopf", "x": 50, "y": 92, "farbe": "C79A3F"}
         ]
       }
     ],
@@ -198,18 +195,20 @@
         "handgriff": "nahaufnahme",
         "titel": "Die Filmdosen",
         "auftrag": "Eine ist mit „Testbild“ beschriftet. Heb sie an.",
-        "grund": "metall",
-        "rahmen": "kiste",
+        "grund": "regal",
         "grundfarbe": "4E5458",
         "funde": [
           {"id": "umschlag", "was": "kuvert", "x": 44, "y": 56, "fakt": "f_fundort_bruno", "gross": 1, "dreh": -9, "name": "Der versiegelte Umschlag", "text": "Er lag in der Dose „Testbild“."},
           {"id": "testbild", "was": "filmrolle", "x": 44, "y": 56, "ohne": "f_fundort_bruno", "gross": 1.1, "name": "Das Testbild", "text": "Zwei Stunden lang."}
         ],
         "dinge": [
-          {"was": "filmdose", "lose": true, "x": 44, "y": 55, "gross": 1.6},
-          {"was": "filmdose", "x": 78, "y": 26, "gross": 1.2},
-          {"was": "filmdose", "x": 82, "y": 72, "gross": 1.2},
-          {"was": "filmdose", "x": 18, "y": 22, "gross": 1.1}
+          {"was": "filmdose", "lose": true, "x": 44, "y": 56, "gross": 1.3},
+          {"was": "filmdose", "x": 78, "y": 26, "gross": 1.15},
+          {"was": "filmdose", "x": 82, "y": 80, "gross": 1.1},
+          {"was": "filmdose", "x": 62, "y": 80, "gross": 1.05},
+          {"was": "filmrolle", "x": 74, "y": 50},
+          {"was": "filmdose", "x": 38, "y": 24, "gross": 1.05},
+          {"was": "filmdose", "x": 18, "y": 24, "gross": 1.1}
         ]
       }
     ],

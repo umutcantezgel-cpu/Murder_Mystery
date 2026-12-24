@@ -11,11 +11,14 @@ import '../sitzung.dart';
 Future<void> selbstSuchen(BuildContext context, PartySitzung s) async {
   final szenen = s.handszenen, stelle = s.zug?.aktion;
   if (szenen.isEmpty) return;
-  final guete = await Navigator.of(context).push<int>(
+  final navigator = Navigator.of(context);
+  // Die Seite liegt über dem Abend, behält aber die Farben der Akte.
+  final farben = InheritedTheme.capture(from: context, to: navigator.context);
+  final guete = await navigator.push<int>(
     PageRouteBuilder(
       transitionDuration: MBewegung.langsam(context),
       reverseTransitionDuration: MBewegung.normal(context),
-      pageBuilder: (_, _, _) => SelbstSuchen(szenen: szenen, sitzung: s),
+      pageBuilder: (_, _, _) => farben.wrap(SelbstSuchen(szenen: szenen, sitzung: s)),
       transitionsBuilder: (_, a, _, kind) => FadeTransition(
         opacity: CurvedAnimation(parent: a, curve: Curves.easeInOut),
         child: kind,
@@ -24,8 +27,11 @@ Future<void> selbstSuchen(BuildContext context, PartySitzung s) async {
   );
   // Nur, wenn noch derselbe Wurf ansteht.
   if (guete == null || s.zug?.aktion != stelle || s.zug?.phase != RundenZugPhase.wurf) return;
-  s.vonHand(guete >= (s.gruendlich ? 2 : 3) ? Stufe.erfolg : Stufe.teilerfolg);
+  selbstGeschafft(s, guete);
 }
+
+/// Wertet, wie gut etwas von Hand gelang. Wer gründlich sucht, hat einen Tipp frei.
+void selbstGeschafft(PartySitzung s, int guete) => s.vonHand(guete >= (s.gruendlich ? 2 : 3) ? Stufe.erfolg : Stufe.teilerfolg);
 
 /// Die Szenen einer Stelle nacheinander. Gibt die schwächste Güte zurück.
 class SelbstSuchen extends StatefulWidget {

@@ -62,6 +62,12 @@ du: Und was steht da? // And what do they say?
 marlies: Meistens nichts. Aber jetzt weiß ich es. // Nothing, mostly. But now I know.
 @alltag marlies | nach:geschichte_23
 marlies: Das Klavier am Hang klirrt nicht mehr. Herr Habicht hat sich beschwert. // The piano up at Hillside House has stopped rattling. Mr. Habicht has complained.
+@alltag marlies | nach:geschichte_24
+marlies: Hier steht: „Es ist nichts mehr zu tun.“ Das ist gelogen. Ich habe es selbst geschrieben, um mich auszuruhen. // It says here: “There is nothing left to do.” That is a lie. I wrote it myself, so that I could have a rest.
+@alltag marlies | nach:geschichte_24
+marlies: Ich habe am Hafen auch eine Karte eingeworfen. // I posted a card at the harbour too.
+du: An wen? // Who to?
+marlies: An mich. Sie ist gestern gekommen. Ich habe mich sehr gefreut. // To me. It came yesterday. I was delighted.
 
 @wer walter | detektei | Walter // Walter | briefkaesten kastanie hofbank kuechentisch modellbahn tomaten rosen gartenpumpe | nach:geschichte_02
 @alltag walter
@@ -97,6 +103,12 @@ walter: Mir ist heute die halbe Zeitung in eine Pfütze gefallen. Es war die Hä
 @alltag walter | nach:geschichte_23
 walter: Zum Haus am Hang geh ich jetzt zu Fuß, Dreizehn. Der Busfahrer sagt, nach ihm kommt nur noch Wetter. // I walk up to Hillside House these days, Thirteen. The bus driver says after him there’s nothing but weather.
 walter: Und? Das Wetter ist ganz nett, wenn man es grüßt. // So what? The weather is quite nice if you say hello to it.
+@alltag walter | nach:geschichte_24
+walter: Achtundzwanzig Karten in einer Nacht, Dreizehn. In meinem Alter! Und bei keiner einzigen hab ich gewusst, was draufsteht. // Twenty-eight cards in one night, Thirteen. At my age! And I didn’t know what was on a single one of them.
+du: Bei gar keiner? // Not one?
+walter: Bei einer hat’s geraschelt. // One of them rustled.
+@alltag walter | nach:geschichte_24
+walter: Der gelbe Kasten am Kai wird jetzt zweimal am Tag geleert. Vorher hat einmal in der Woche gereicht, und da war’s meistens eine Möwe. // The yellow box on the quay gets emptied twice a day now. Once a week used to be enough, and then it was mostly a seagull.
 
 @wer fatma | detektei | Fatma // Fatma | zeichentisch lesetisch buecherregal kuechentisch sofa_buero fernrohr vogel gemaelde | nach:schlosskeller_09
 @alltag fatma
@@ -198,6 +210,9 @@ kubin: Herr Petersen kommt jetzt um acht zu mir in den Keller. Wir klopfen nicht
 @alltag kubin | nach:geschichte_22
 kubin: Das Museum hat noch meinen Eimer. Mit einem Schild daran: „Leihgabe.“ // The museum still has my bucket. With a label on it: “On loan.”
 kubin: So gut hatte der es bei mir nie. // He never had it that good with me.
+@alltag kubin | nach:geschichte_24
+kubin: Unten hat einer dreimal an die Haustür geklopft und Moin gesagt. Zur Tür. Sie ging auf. // Somebody knocked on the front door three times and said “Moin”. To the door. It opened.
+kubin: Ich habe sie danach geölt. Aus Eifersucht. // I oiled it afterwards. Out of jealousy.
 
 @wer milo | haus | Milo // Milo | heizkessel kuechentisch kuechenstuhl_1 lesetisch puppenhaus modellbahn schneekugel fahrrad kastanie | nach:geschichte_04
 @alltag milo
@@ -230,6 +245,16 @@ milo: Jette sagt, in der sieben b darf man jetzt alles fragen. Herr Kessler hat 
 milo: Ich bin jetzt dreizehn. Seit zwei Uhr elf. Ich war extra wach. // I’m thirteen now. Since eleven minutes past two. I stayed awake specially.
 du: Und? Merkt man was? // And? Can you tell?
 milo: Nein. Nur alle anderen haben so geguckt, als ob. // No. It’s just that everyone else looked as if they could.
+@alltag milo | nach:geschichte_24
+milo: Er kommt am Donnerstag. Das hat er gesagt. // He’s coming on Thursday. He said so.
+du: Und? // And?
+milo: Heute ist nicht Donnerstag. Er sitzt trotzdem unten auf der Treppe. Er sagt, er übt. // Today isn’t Thursday. He’s sitting downstairs on the steps anyway. He says he’s practising.
+@alltag milo | nach:geschichte_24
+milo: Ich hab es jetzt schon elfmal gesagt. Das Wort. Einmal war es aus Versehen zu Herrn Kubin. // I’ve said it eleven times now. The word. Once it was to Mr. Kubin by accident.
+du: Und was hat er gesagt? // And what did he say?
+milo: Er hat gesagt, die Heizung läuft. Und dann musste er in den Keller. // He said the heating was on. And then he had to go down to the cellar.
+@alltag milo | nach:geschichte_24 zeit:abend
+milo: Von hier oben sieht man den Hafen nicht. Aber man hört ihn, wenn der Wind stimmt. Einmal lang, zweimal kurz. // You can’t see the harbour from up here. But you can hear it when the wind is right. One long, two short.
 
 @wer petersen | haus | Herr Petersen // Mr. Petersen
 @wer sommerfeld | haus | Frau Sommerfeld // Mrs. Sommerfeld
@@ -1256,6 +1281,115 @@ kubin: Das macht mein Kessel auch. // My boiler does that too.
 = Unser Heizungsrohr verschickt Wärme, ganz ohne Büchse. Herr Wenk hat den Hut gezogen. // Our heating pipe sends heat, with no canister at all. Mr. Wenk took off his hat to it.
 = Eine Rohrpost und ein Heizkessel lassen sich gegenseitig grüßen. Zwei Herren richten es aus. // A pneumatic post and a boiler send each other their regards. Two gentlemen are passing them on.
 
+# --- Nach dem Dezember ------------------------------------------------------------------------
+
+@wer arne | hafen | Arne // Arne
+@wer tjark | hafen | Tjark // Tjark
+@wer zoellner | hafen | Herr Pfennigsdorf // Mr. Pfennigsdorf
+
+@besuch arne | arne milo | nach:geschichte_24 | garderobe | Der fünfte Haken // The fifth hook
+-: An der Garderobe steht ein Mann mit einem Schal um den Hals und sucht etwas, an dem kein Name steht. // By the coat rack stands a man with a scarf round his neck, looking for something without a name on it.
+arne: Ich will nichts wegnehmen. Gibt es einen Haken für Leute, die nur kurz da sind? // I don’t want to take anybody’s place. Is there a hook for people who are only here for a moment?
+milo: Der fünfte. Da steht „Besuch“. // The fifth one. It says “Visitor”.
+? Hängen Sie ihn ruhig auf. // Go on, hang it up.
+-: Er hängt den Schal so vorsichtig hin, als könnte der Haken es sich anders überlegen. // He hangs the scarf up as carefully as if the hook might change its mind.
+arne: Wie lange ist kurz? // How long is a moment?
+milo: Bei uns? Herr Petersen wollte auch nur kurz. Das war im März. // Here? Mr. Petersen only came for a moment too. That was in March.
+? Sehen Sie mal hinter das Schild. // Have a look behind the label.
+-: Er dreht das Schild um. Auf der Rückseite steht auch etwas, mit Bleistift, vier Buchstaben, ein bisschen schief. // He turns the label over. There is something on the back as well, in pencil, one short word, a little crooked.
+milo: Das war nur ein Entwurf. // That was only a draft.
+arne: Darf der hängen bleiben? // May it stay up?
+milo: Er ist mit Reißzwecke. Mit vier. // It’s on with a drawing pin. With four.
+= Am fünften Haken hängt ein Schal. Er war nur kurz da. Er hängt noch. // There is a scarf on the fifth hook. It was only here for a moment. It is still hanging there.
+= Wir haben am fünften Haken das Schild umgedreht. Es hält mit vier Reißzwecken. // We turned the label on the fifth hook round. It is held by four drawing pins.
+
+@besuch tjark | tjark kubin | nach:geschichte_24 | heizkessel | Dreimal und Moin // Three knocks and a “Moin”
+kubin: Er springt nicht an. Seit heute früh. Ich habe alles versucht, was im Handbuch steht. // It won’t start. Not since this morning. I have tried everything in the manual.
+tjark: Haben Sie ihm Guten Morgen gesagt? // Have you said good morning to it?
+kubin: Es ist ein Heizkessel. // It is a boiler.
+-: Tjark sagt nichts dazu. Er sieht nur den Kessel an, so wie man jemanden ansieht, dem gerade Unrecht geschieht. // Tjark says nothing to that. He just looks at the boiler, the way you look at someone who is being wronged.
+? Klopf mal, Tjark. // Give it a knock, Tjark.
+tjark: Dreimal. Nicht fest. Moin. // Three times. Not hard. Moin.
+-: Es rumpelt. Dann brummt es, tief und zufrieden, bis unters Dach. // There is a rumble. Then a hum, deep and contented, all the way up to the roof.
+kubin: Das war das Ventil. // That was the valve.
+tjark: Bestimmt. // Must have been.
+? Herr Kubin, versuchen Sie es. // You try it, Mr. Kubin.
+-: Herr Kubin sieht sich um, ob jemand zusieht. Alle sehen zu. Er klopft dreimal. // Mr. Kubin looks round to see if anybody is watching. Everybody is watching. He knocks three times.
+kubin: … Guten Morgen. // … Good morning.
+-: Es rumpelt. Dann wird das Rohr warm. // There is a rumble. Then the pipe gets warm.
+tjark: Sie hat gewartet, dass Sie es sagen. // She was waiting for you to say it.
+kubin: Er. Es ist ein Er. // He. It is a he.
+= Der Kessel läuft wieder. Es war das Ventil, sagt Herr Kubin. Das Ventil hört auf Moin. // The boiler is running again. It was the valve, says Mr. Kubin. The valve answers to “Moin”.
+= Herr Kubin sagt seinem Heizkessel jetzt jeden Tag Guten Morgen. Der Kessel ist ein Er. // Mr. Kubin now says good morning to his boiler every day. The boiler is a he.
+
+@besuch frieda_plan | hein tjark arne | nach:geschichte_24 war:tjark | kuechentisch | Wem der Sonntag gehört // Who gets Sunday
+hein: Wir brauchen einen Unparteiischen, Dreizehn. Es geht um die „Frieda“. // We need a referee, Thirteen. It’s about the “Frieda”.
+tjark: Montag bis Mittwoch ich. Donnerstag und Freitag Arne. Samstags Hein. // Monday to Wednesday is me. Thursday and Friday is Arne. Saturdays, Hein.
+arne: Und sonntags hat sie frei. Das haben wir so abgemacht. // And on Sundays she has the day off. That’s what we agreed.
+hein: Und trotzdem ist am Montag früh der Motor warm! // And even so, the engine is warm on Monday mornings!
+? Wer war es? // Who was it?
+-: Alle drei sehen in ihre Tassen. Dann heben alle drei langsam eine Hand. // All three of them look into their cups. Then all three slowly raise a hand.
+arne: Ich hab nur kurz nachgesehen, ob sie einsam ist. // I only looked in to see whether she was lonely.
+tjark: Um neun? Da war ich gerade weg. // At nine? I’d only just left.
+hein: Um halb zehn hat sie jedenfalls keinen einsamen Eindruck gemacht. // Well, she didn’t seem lonely at half past nine.
+? Dann fahrt sonntags zusammen. // Then go out together on Sundays.
+-: Es wird still. Auf diese Lösung ist in vier Wochen keiner gekommen. // It goes quiet. In four weeks nobody has thought of that.
+hein: Zu dritt? Und wer steht am Ruder? // All three of us? And who takes the wheel?
+tjark: Milo. // Milo.
+arne: Der ist dreizehn. // He’s thirteen.
+hein: Ich war elf. // I was eleven.
+= Aufgeklärt: Die „Frieda“ hatte sonntags frei und dreimal Besuch. // Solved: the “Frieda” had Sundays off, and three visitors.
+= Sonntags fahren sie jetzt zu viert. Am Ruder steht jemand, der bis drei zählen kann. // On Sundays all four of them go out now. At the wheel is somebody who can count to three.
+
+@besuch sonja_arne | brenner arne | nach:geschichte_24 war:arne | sofa_buero | Dreizehn Jahre // Thirteen years
+brenner: Wir wollten nur kurz irgendwo sitzen, wo keiner von uns wohnt. // We just wanted to sit somewhere for a bit where neither of us lives.
+-: Zwischen ihnen auf dem Sofa ist genau ein Platz frei. Keiner von beiden sieht hin. // There is exactly one empty place between them on the sofa. Neither of them looks at it.
+arne: Ich weiß nicht, wo ich anfangen soll. Es sind dreizehn Jahre. // I don’t know where to start. It’s thirteen years.
+? Fangen Sie mit heute an. // Start with today.
+arne: Heute hab ich Brot gekauft. Ich wusste nicht, welches ihr esst. Da hab ich drei genommen. // I bought bread today. I didn’t know which kind you eat. So I got three.
+brenner: Das mittlere. // The middle one.
+arne: Gut. Das mittlere. // Right. The middle one.
+-: Mehr ist an diesem Nachmittag nicht. Beide sehen aus, als hätten sie einen Berg versetzt. // That is all there is that afternoon. They both look as if they had moved a mountain.
+? Erzählen Sie ihm etwas Kleines, Frau Brenner. // Tell him something small, Mrs. Brenner.
+brenner: Etwas Kleines. Mit vier hat er einen Winter lang nur im Regenmantel geschlafen. // Something small. When he was four he spent a whole winter sleeping in his raincoat.
+arne: Warum? // Why?
+brenner: Falls es ein Boot ist, hat er gesagt. Das Bett. // In case it’s a boat, he said. The bed.
+-: Arne Harms steht auf und sieht sich lange die Landkarte neben der Tür an. Da hängt gar keine. // Arne Harms gets up and spends a long time looking at the map by the door. There is no map there.
+= Dreizehn Jahre sind viel. Heute haben sie mit dem Brot angefangen. Es ist das mittlere. // Thirteen years is a lot. Today they started with the bread. It’s the middle one.
+= Mit vier schlief jemand einen Winter lang im Regenmantel. Falls das Bett ein Boot ist. // When he was four, somebody slept in his raincoat for a whole winter. In case the bed was a boat.
+
+@besuch antwort | walter | nach:geschichte_24 | briefkaesten | Post für dich // Post for you
+walter: Dreizehn! Bleib mal stehen. Du hast Post. // Thirteen! Stand still a minute. You’ve got post.
+du: Die Detektei? // The agency?
+walter: Nein. Du. // No. You.
+-: Es ist eine Postkarte. Vorn ist gar nicht viel drauf: ein Fenster, und dahinter brennt Licht. // It is a postcard. There isn’t much on the front: a window with a light on behind it.
+walter: Kein Absender. Ich hab nicht gelesen, was da steht. Ich hab bloß gesehen, dass es kurz ist. // No sender. I didn’t read what it says. I only saw that it’s short.
+? Gleich umdrehen. // Turn it over at once.
+-: Hinten steht ein Wort. Du hast am Hafen auch nur eins geschrieben. Zusammen sind es zwei. // There is one word on the back. You only wrote one at the harbour yourself. Together that makes two.
+walter: Und? Ist es das richtige? // Well? Is it the right one?
+du: Ja. // Yes.
+walter: Dann hab ich heute nichts mehr zu tun. // Then that’s my work done for today.
+? Erst einmal einstecken. // Put it in your pocket first.
+walter: Gut so. Die besten Karten muss man ein Weilchen herumtragen, bevor man sie liest. // Quite right. The best cards need carrying about for a while before you read them.
+-: Du trägst sie zwei Treppen hinauf. Es sind die kürzesten zwei Treppen im ganzen Haus. // You carry it up two flights of stairs. They are the shortest two flights in the whole house.
+= Post für mich. Ein Wort, kein Absender. Ich weiß, von wem. // Post for me. One word, no sender. I know who it’s from.
+= Post für mich. Ich habe sie den ganzen Tag herumgetragen. Sie wiegt fast nichts. // Post for me. I carried it about all day. It weighs next to nothing.
+
+@besuch zoellner | zoellner hein | nach:geschichte_24 | empfang | Etwas zu verzollen // Something to declare
+zoellner: Amtliche Nachfrage. Es geht um eine Durchsage vom Dezember. Sie war so nicht genehmigt. // Official enquiry. It concerns an announcement made in December. It had not been authorised as such.
+hein: Du hast durchs Megafon gerufen, dass der Arne nicht ausgeführt werden darf. // You shouted through the megaphone that Arne wasn’t to be exported.
+zoellner: Dafür gibt es kein Formular. Ich habe gesucht. Es gibt eins für Papageien. // There is no form for that. I have looked. There is one for parrots.
+? Dann nehmen Sie das für Papageien. // Then use the one for parrots.
+-: Er füllt es aus, sehr sorgfältig. Bei „Gefieder“ schreibt er: blauer Schal. // He fills it in with great care. Under “plumage” he writes: blue scarf.
+hein: Und bei „Spricht“? // And under “talks”?
+zoellner: Wenig. // Not much.
+? Was hätten Sie denn sonst gerufen? // What else would you have shouted?
+zoellner: „Bitte bleiben Sie.“ Aber das ist nicht amtlich. // “Please stay.” But that is not official.
+hein: Doch. Seit Dezember schon. // It is now. Has been since December.
+-: Der Zöllner schreibt es auf und stempelt es. Dann stempelt er es noch einmal, weil es so schön aussieht. // The customs officer writes it down and stamps it. Then he stamps it again because it looks so nice.
+= Arne Harms ist jetzt ordnungsgemäß eingeführt. Als Papagei. // Arne Harms has now been properly imported. As a parrot.
+= „Bitte bleiben Sie“ ist seit Dezember amtlich. Zweimal gestempelt. // “Please stay” has been official since December. Stamped twice.
+
 # --- Wünsche ------------------------------------------------------------------------------------
 
 @wunsch w_licht | marlies | - | @licht | bei=marlies_schreibtisch weit=2
@@ -1360,3 +1494,11 @@ dank Er hängt nicht, es ist nämlich eine Kastanie. Aber es ist die erste Kasta
 @wunsch w_gong | wachsmuth | nach:geschichte_23 | @klang | raum=treppenhaus
 bitte In Ihrem Treppenhaus hört man nicht, wenn jemand geht. Etwas, das klingt, und man weiß Bescheid. // In your stairwell you can’t hear anyone leave. Something that makes a sound, and one would know.
 dank Es hat geklungen, als ich ging. Da bin ich noch einmal umgekehrt und habe mich verabschiedet. // It rang as I was leaving. So I turned round and said goodbye again.
+
+@wunsch w_tuer | arne | nach:geschichte_24 war:arne | @sitzen | raum=vorzimmer zahl=2
+bitte Ich sitze gern neben der Tür. Nicht, weil ich gleich wieder gehe. Man sieht da nur zuerst, wer kommt. Haben Sie zwei Plätze? // I like sitting by the door. Not because I’m about to leave. It’s just that you see first who’s coming. Do you have two seats?
+dank Der zweite war für ihn. Er hat sich hingesetzt, ohne zu fragen, ob da frei ist. // The second one was for him. He sat down without asking if it was taken.
+
+@wunsch w_barkasse | tjark | nach:geschichte_24 | steuerrad funkgeraet @kurios | raum=vorzimmer
+bitte Bei Ihnen fehlt etwas, das nach Wasser aussieht. Es muss nicht schwimmen. Es muss nur so gucken, als könnte es. // You could do with something that looks like water. It doesn’t have to float. It only has to look as if it could.
+dank Ich hab ihm dreimal geklopft und Moin gesagt. Es hat nicht geantwortet. Aber es hat zugehört. // I knocked on it three times and said “Moin”. It didn’t answer. But it was listening.

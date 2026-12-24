@@ -209,6 +209,20 @@ void main() {
     state.dispose();
   });
 
+  testWidgets('Drei Schilder ordnen die Plakate, und ein Bildschirmleser liest sie getrennt vom Knopf', (tester) async {
+    DetekteiSeite.zuletzt = null;
+    handy(tester, 1600, 1, hoehe: 1000);
+    final semantik = tester.ensureSemantics();
+    final state = await starte(tester);
+    for (final (schild, plakat) in const [('Die Geschichte', 'Die andere Hälfte'), ('Für zwischendurch', 'Nachteinsätze'), ('Krimiabende, allein oder zusammen', 'Spuk im Schlosskeller')]) {
+      expect(tester.getSemantics(find.text(schild)), isSemantics(label: schild, isHeader: true, isButton: false));
+      expect(find.semantics.byPredicate((n) => n.label == plakat && n.flagsCollection.isButton), findsOne, reason: plakat);
+    }
+    semantik.dispose();
+    await tester.pumpWidget(const SizedBox.shrink());
+    state.dispose();
+  });
+
   testWidgets('Jedes Plakat stellt seine Akte groß ins Bild, ein zweiter Tipp öffnet sie', (tester) async {
     handy(tester, 1600, 1, hoehe: 1000);
     final state = await starte(tester);

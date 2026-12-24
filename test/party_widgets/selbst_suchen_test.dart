@@ -45,6 +45,21 @@ PartySitzung _vorDemWurf(PartyDaten d, {bool gruendlich = false}) {
   return s;
 }
 
+/// Runde 2 im Schlosskeller: Olli soll seine Weste zeigen, der Wurf steht an.
+PartySitzung _vorOllisWeste() {
+  final s = neueSitzung(rollen: 7, daten: _mitHand('schlosskeller'));
+  spieleBis(s, PartyPhase.entscheidungen, runde: 2);
+  while (s.laufendeEntscheidung!.id != 'e2_3') {
+    s.schlageVor(s.laufendeEntscheidung!.richtig[s.spiel.pfad]!);
+    s.bestaetigen();
+    spieleZug(s);
+  }
+  s.schlageVor('e2_3_olli');
+  s.bestaetigen();
+  s.aktionFertig(s.zug!.aktion);
+  return s;
+}
+
 /// Zwei kleine Szenen: ein offener Knopf, dann einer unter einem Tuch.
 const _knoepfe = <String, Object?>{
   'stellen': {
@@ -119,6 +134,7 @@ void main() {
       for (final stelle in gespraeche) {
         final s = h.roh(stelle).single;
         expect(s['person'], personen[stelle], reason: stelle);
+        if (s['fund'] case final String was) expect(fundstuecke.keys, contains(was), reason: stelle);
         expect(LookDef.fromJson(renderLook(d.kanon.figur(personen[stelle]!)!)), isNotNull, reason: '$stelle: Die Person ist zu sehen');
         expect(s.text('titel'), isNotEmpty);
         expect(s.text('auftrag').length, inInclusiveRange(8, 62), reason: '$stelle: zwei Zeilen auf dem Handy');
@@ -286,24 +302,31 @@ void main() {
   });
 
   testWidgets('Eine Person bei einer Suche: fragen statt würfeln', (t) async {
-    final s = neueSitzung(rollen: 7, daten: _mitHand('schlosskeller'));
-    spieleBis(s, PartyPhase.entscheidungen, runde: 2);
-    while (s.laufendeEntscheidung!.id != 'e2_3') {
-      s.schlageVor(s.laufendeEntscheidung!.richtig[s.spiel.pfad]!);
-      s.bestaetigen();
-      spieleZug(s);
-    }
-    s.schlageVor('e2_3_olli');
-    s.bestaetigen();
-    s.aktionFertig(s.zug!.aktion);
+    final s = _vorOllisWeste();
     expect(s.selbstFragen, isTrue);
     await _zeige(t, s);
     expect(find.textContaining('Triffst du den Ton'), findsOneWidget);
+    expect(s.handfund.was, 'weste');
     s.vonHand(Stufe.erfolg);
     await warte(t);
     expect(s.gespraechsszene, isNull);
     expect(s.selbstGefragt(s.wuerfe.last), isTrue);
     expect(find.text('Selbst gefragt, jeden Ton getroffen'), findsOneWidget);
+    await t.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('Gefragt wird vor Ort, über der Karte, und zurück geht es zum Würfel', (t) async {
+    final s = _vorOllisWeste();
+    await _zeige(t, s, karte: true);
+    await _oeffne(t);
+    expect(find.byType(Befragen), findsOneWidget);
+    expect(find.byType(WuerfelTafel), findsNothing);
+    expect(find.byType(KartenBildschirm), findsOneWidget);
+    await t.tap(find.text('Zurück'));
+    await warte(t);
+    expect(find.byType(Befragen), findsNothing);
+    expect(find.byType(WuerfelTafel), findsOneWidget);
+    expect(s.zug!.phase, RundenZugPhase.wurf);
     await t.pumpWidget(const SizedBox());
   });
 

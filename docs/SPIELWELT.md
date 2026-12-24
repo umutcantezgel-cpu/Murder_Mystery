@@ -53,6 +53,10 @@ zum Betrachter, liegt sie im Bild vor der Figur.
 - Bilder: `flutter test --no-pub tool/bild/sitzen_bogen_test.dart`, und wie die Leute in einem Kapitel sitzen:
   `ORT=museum_herbst KAPITEL=geschichte/22 EREIGNIS=<id> UM=38/5 flutter test --no-pub tool/bild/ort_bogen_test.dart`.
 
+- Eine Akte des Krimiabends stellt mit `moebel` in `content/welt/<akte>/welt.json` etwas dazu, das nur zu sehen
+  ist. Steht dort jemand (`ermittlungsOrt`), sitzt die Person: Frank hat so seinen Stuhl neben dem Wagen. Nur auf
+  Kacheln, die sonst niemand betreten muss.
+
 ## Das Opfer (`lib/game/scene/ruhestatt.dart`)
 
 Wer den Schlag nicht überlebt hat, steht nicht bei den anderen herum. `opfer` in

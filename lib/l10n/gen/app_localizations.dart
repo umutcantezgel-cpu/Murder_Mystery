@@ -3430,7 +3430,7 @@ abstract class L {
   /// No description provided for @party_zug_pech_szene.
   ///
   /// In de, this message translates to:
-  /// **'Die Spur verläuft sich kurz. Die Quelle bleibt dieselbe. Glück im Unglück: eine Marke!'**
+  /// **'Dieser Versuch geht schief. Die Spur bleibt aber da, und zum Trost gibt es eine Marke.'**
   String get party_zug_pech_szene;
 
   /// No description provided for @party_zug_nochmal.
@@ -3466,7 +3466,7 @@ abstract class L {
   /// No description provided for @party_zug_wahl_bindung.
   ///
   /// In de, this message translates to:
-  /// **'Geht der Wurf schief, versuchst du es an derselben Stelle noch einmal.'**
+  /// **'Geht der Wurf schief, versuchst du es hier noch einmal.'**
   String get party_zug_wahl_bindung;
 
   /// No description provided for @logo_stamp.
@@ -3876,6 +3876,24 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Abenteuer'**
   String get detektei_ton_abenteuer;
+
+  /// No description provided for @detektei_reihe_geschichte.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Geschichte'**
+  String get detektei_reihe_geschichte;
+
+  /// No description provided for @detektei_reihe_zwischendurch.
+  ///
+  /// In de, this message translates to:
+  /// **'Für zwischendurch'**
+  String get detektei_reihe_zwischendurch;
+
+  /// No description provided for @detektei_reihe_abende.
+  ///
+  /// In de, this message translates to:
+  /// **'Krimiabende, allein oder zusammen'**
+  String get detektei_reihe_abende;
 
   /// No description provided for @detektei_sammlung.
   ///
@@ -11509,6 +11527,12 @@ abstract class L {
   /// **'Der ist noch locker. Ein anderer Stift klemmt.'**
   String get handgriff_dietrich_locker;
 
+  /// Schlossknacken: dieser Stift ist dran
+  ///
+  /// In de, this message translates to:
+  /// **'Dieser klemmt. Schieb ihn weiter, bis es klickt.'**
+  String get handgriff_dietrich_klemmt;
+
   /// Schlossknacken: der Stift ist hoch genug
   ///
   /// In de, this message translates to:
@@ -17237,6 +17261,156 @@ abstract class L {
   /// **'Du hörst: {ruf}. {wo, select, links{Links von dir.} rechts{Rechts von dir.} vorn{Vor dir.} other{Hinter dir.}}'**
   String handgriff_kuh_ansage(String ruf, String wo);
 
+  /// Handgriff Wunderkerzen (Licht von Paar zu Paar weitergeben)
+  ///
+  /// In de, this message translates to:
+  /// **'Nimm das Streichholz und zieh es schnell über die Schachtel.'**
+  String get handgriff_kerze_hilfe;
+
+  /// Handgriff Wunderkerzen (Licht von Paar zu Paar weitergeben)
+  ///
+  /// In de, this message translates to:
+  /// **'Jetzt hinüber zu einer Wunderkerze. Halt die Flamme daran, bis sie sprüht.'**
+  String get handgriff_kerze_holz;
+
+  /// Handgriff Wunderkerzen (Licht von Paar zu Paar weitergeben)
+  ///
+  /// In de, this message translates to:
+  /// **'Nimm eine brennende Wunderkerze und halt sie an die daneben.'**
+  String get handgriff_kerze_weiter;
+
+  /// Handgriff Wunderkerzen (Licht von Paar zu Paar weitergeben)
+  ///
+  /// In de, this message translates to:
+  /// **'Da steht noch niemand mit Licht daneben. Fang bei den Nachbarn an.'**
+  String get handgriff_kerze_weit;
+
+  /// Handgriff Wunderkerzen (Licht von Paar zu Paar weitergeben)
+  ///
+  /// In de, this message translates to:
+  /// **'Eine Böe. Warte, bis sie vorbei ist.'**
+  String get handgriff_kerze_wind;
+
+  /// Handgriff Wunderkerzen (Licht von Paar zu Paar weitergeben)
+  ///
+  /// In de, this message translates to:
+  /// **'{n} von {alle}'**
+  String handgriff_kerze_stand(int n, int alle);
+
+  /// Handgriff Takt (klopfen, bis alle zusammen zählen)
+  ///
+  /// In de, this message translates to:
+  /// **'Klopf auf den Tisch, wenn der Ring die Glocke erreicht. Einmal je Sekunde.'**
+  String get handgriff_takt_hilfe;
+
+  /// Handgriff Takt (klopfen, bis alle zusammen zählen)
+  ///
+  /// In de, this message translates to:
+  /// **'Ein bisschen zu früh. Hör auf die Uhr.'**
+  String get handgriff_takt_frueh;
+
+  /// Handgriff Takt (klopfen, bis alle zusammen zählen)
+  ///
+  /// In de, this message translates to:
+  /// **'Ein bisschen zu spät. Hör auf die Uhr.'**
+  String get handgriff_takt_spaet;
+
+  /// Handgriff Takt (klopfen, bis alle zusammen zählen)
+  ///
+  /// In de, this message translates to:
+  /// **'Beim nächsten Tick geht es von allein. Danach wieder du.'**
+  String get handgriff_takt_tipp;
+
+  /// Handgriff Takt (klopfen, bis alle zusammen zählen)
+  ///
+  /// In de, this message translates to:
+  /// **'{n} von {alle}'**
+  String handgriff_takt_stand(int n, int alle);
+
+  /// Handgriff Schleifen (eine Schere am Schleifstein stumpf machen)
+  ///
+  /// In de, this message translates to:
+  /// **'Tritt ein paarmal auf das Pedal, bis der Stein läuft.'**
+  String get handgriff_schleifen_hilfe;
+
+  /// Handgriff Schleifen (eine Schere am Schleifstein stumpf machen)
+  ///
+  /// In de, this message translates to:
+  /// **'Jetzt drück die Schere auf den Stein und zieh sie der Länge nach darüber.'**
+  String get handgriff_schleifen_schere;
+
+  /// Handgriff Schleifen (eine Schere am Schleifstein stumpf machen)
+  ///
+  /// In de, this message translates to:
+  /// **'Der Stein ist müde. Tritt noch einmal auf das Pedal.'**
+  String get handgriff_schleifen_langsam;
+
+  /// Handgriff Schleifen (eine Schere am Schleifstein stumpf machen)
+  ///
+  /// In de, this message translates to:
+  /// **'Dort, wo es blitzt, ist sie noch scharf.'**
+  String get handgriff_schleifen_tipp;
+
+  /// Handgriff Vermittlung (alte Telefonvermittlung mit Schnüren und Kurbel)
+  ///
+  /// In de, this message translates to:
+  /// **'Tippe auf ein Lämpchen, das blinkt, und hör hinein.'**
+  String get handgriff_vermittlung_hilfe;
+
+  /// Handgriff Vermittlung (alte Telefonvermittlung mit Schnüren und Kurbel)
+  ///
+  /// In de, this message translates to:
+  /// **'Jetzt nimm die Schnur und steck sie unten in den richtigen Anschluss.'**
+  String get handgriff_vermittlung_stecken;
+
+  /// Handgriff Vermittlung (alte Telefonvermittlung mit Schnüren und Kurbel)
+  ///
+  /// In de, this message translates to:
+  /// **'Dreh die Kurbel, immer rechtsherum.'**
+  String get handgriff_vermittlung_kurbel;
+
+  /// Handgriff Aufschneiden (mit der Schere an einer Kante entlang)
+  ///
+  /// In de, this message translates to:
+  /// **'Nimm die Schere, setz sie an und führ sie langsam an der Linie entlang.'**
+  String get handgriff_schere_hilfe;
+
+  /// Handgriff Aufschneiden (mit der Schere an einer Kante entlang)
+  ///
+  /// In de, this message translates to:
+  /// **'Langsam. Es soll nichts zerreißen.'**
+  String get handgriff_schere_schnell;
+
+  /// Handgriff Aufschneiden (mit der Schere an einer Kante entlang)
+  ///
+  /// In de, this message translates to:
+  /// **'Bleib an der Kante. Hier wird nur aufgemacht.'**
+  String get handgriff_schere_daneben;
+
+  /// Handgriff Aufschneiden (mit der Schere an einer Kante entlang)
+  ///
+  /// In de, this message translates to:
+  /// **'Immer nur ein kleines Stück, dann das nächste.'**
+  String get handgriff_schere_tipp;
+
+  /// Handgriff Glühbirnen (am Schminkspiegel herausdrehen)
+  ///
+  /// In de, this message translates to:
+  /// **'Nimm eine Birne und dreh sie links herum.'**
+  String get handgriff_birne_hilfe;
+
+  /// Handgriff Glühbirnen (am Schminkspiegel herausdrehen)
+  ///
+  /// In de, this message translates to:
+  /// **'Links herum. Antippen geht auch, ein paarmal hintereinander.'**
+  String get handgriff_birne_tipp;
+
+  /// Handgriff Glühbirnen (am Schminkspiegel herausdrehen)
+  ///
+  /// In de, this message translates to:
+  /// **'Andersherum. So sitzt sie nur noch fester.'**
+  String get handgriff_birne_falsch;
+
   /// Handgriff Schraffur (durchgedrückte Schrift mit dem Bleistift freireiben)
   ///
   /// In de, this message translates to:
@@ -17800,6 +17974,12 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Ja, das mache ich'**
   String get party_solo_karte_ja;
+
+  /// Abend allein: Überschrift nach einem Wurf mit Pech (am Tisch „Tischruf“)
+  ///
+  /// In de, this message translates to:
+  /// **'Wie geht es weiter?'**
+  String get party_solo_nach_pech;
 
   /// Abend allein: letzter Satz unter dem Schlussbild
   ///
@@ -18574,6 +18754,978 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Schnee'**
   String get buero_boden_snow;
+
+  /// Abzeichen für den Ohrenzeugen
+  ///
+  /// In de, this message translates to:
+  /// **'Feines Gehör'**
+  String get abzeichen_ohren;
+
+  /// Abzeichen für den Ohrenzeugen
+  ///
+  /// In de, this message translates to:
+  /// **'Beschrifte im Ohrenzeugen zehn Bänder.'**
+  String get abzeichen_ohren_text;
+
+  /// Abzeichen für den Ohrenzeugen
+  ///
+  /// In de, this message translates to:
+  /// **'Goldenes Ohr'**
+  String get abzeichen_goldohr;
+
+  /// Abzeichen für den Ohrenzeugen
+  ///
+  /// In de, this message translates to:
+  /// **'Beschrifte zehn Bänder ohne Ringe und ohne Fehler.'**
+  String get abzeichen_goldohr_text;
+
+  /// Abzeichen für den Ohrenzeugen
+  ///
+  /// In de, this message translates to:
+  /// **'Nichts mehr ohne Zettel'**
+  String get abzeichen_zettel;
+
+  /// Abzeichen für den Ohrenzeugen
+  ///
+  /// In de, this message translates to:
+  /// **'Beschrifte alle Bänder in Poldis acht Kisten.'**
+  String get abzeichen_zettel_text;
+
+  /// No description provided for @ohr_titel.
+  ///
+  /// In de, this message translates to:
+  /// **'Ohrenzeuge'**
+  String get ohr_titel;
+
+  /// No description provided for @ohr_unter.
+  ///
+  /// In de, this message translates to:
+  /// **'Du siehst nichts. Du hörst alles.'**
+  String get ohr_unter;
+
+  /// No description provided for @ohr_marke.
+  ///
+  /// In de, this message translates to:
+  /// **'Acht Kisten Tonband'**
+  String get ohr_marke;
+
+  /// No description provided for @ohr_beginnen.
+  ///
+  /// In de, this message translates to:
+  /// **'Band einlegen'**
+  String get ohr_beginnen;
+
+  /// No description provided for @ohr_alle.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle Kisten'**
+  String get ohr_alle;
+
+  /// No description provided for @ohr_vorwort.
+  ///
+  /// In de, this message translates to:
+  /// **'Poldi Navratil, Geräuschemacher aus Wien, hat acht Kisten voller Tonbänder hinterlassen. Auf keinem steht, wer darauf zu hören ist. Setz den Kopfhörer auf, erkenne die Leute am Gang und schreib die Zettel, die er nie geschrieben hat.'**
+  String get ohr_vorwort;
+
+  /// No description provided for @ohr_los.
+  ///
+  /// In de, this message translates to:
+  /// **'Abspielen'**
+  String get ohr_los;
+
+  /// No description provided for @ohr_halt.
+  ///
+  /// In de, this message translates to:
+  /// **'Anhalten'**
+  String get ohr_halt;
+
+  /// No description provided for @ohr_zurueck.
+  ///
+  /// In de, this message translates to:
+  /// **'Fünf Sekunden zurück'**
+  String get ohr_zurueck;
+
+  /// No description provided for @ohr_anfang.
+  ///
+  /// In de, this message translates to:
+  /// **'Zum Anfang'**
+  String get ohr_anfang;
+
+  /// No description provided for @ohr_tempo.
+  ///
+  /// In de, this message translates to:
+  /// **'Tempo'**
+  String get ohr_tempo;
+
+  /// No description provided for @ohr_links.
+  ///
+  /// In de, this message translates to:
+  /// **'Nur linkes Ohr'**
+  String get ohr_links;
+
+  /// No description provided for @ohr_rechts.
+  ///
+  /// In de, this message translates to:
+  /// **'Nur rechtes Ohr'**
+  String get ohr_rechts;
+
+  /// No description provided for @ohr_beide.
+  ///
+  /// In de, this message translates to:
+  /// **'Beide Ohren'**
+  String get ohr_beide;
+
+  /// No description provided for @ohr_regal.
+  ///
+  /// In de, this message translates to:
+  /// **'Poldis Schuhregal'**
+  String get ohr_regal;
+
+  /// No description provided for @ohr_regal_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Tippe auf Schuhe: Sie gehen ein paar Schritte. Dann tippe auf die Spur, zu der sie gehören.'**
+  String get ohr_regal_text;
+
+  /// No description provided for @ohr_hand.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} in der Hand. Zu welcher Spur?'**
+  String ohr_hand(String name);
+
+  /// No description provided for @ohr_wer.
+  ///
+  /// In de, this message translates to:
+  /// **'Wer geht hier?'**
+  String get ohr_wer;
+
+  /// No description provided for @ohr_spur.
+  ///
+  /// In de, this message translates to:
+  /// **'Spur {nr}'**
+  String ohr_spur(int nr);
+
+  /// No description provided for @ohr_spur_leer.
+  ///
+  /// In de, this message translates to:
+  /// **'noch leer'**
+  String get ohr_spur_leer;
+
+  /// No description provided for @ohr_pruefen.
+  ///
+  /// In de, this message translates to:
+  /// **'Zettel prüfen'**
+  String get ohr_pruefen;
+
+  /// No description provided for @ohr_fehlt.
+  ///
+  /// In de, this message translates to:
+  /// **'Auf dem Zettel ist noch etwas frei.'**
+  String get ohr_fehlt;
+
+  /// No description provided for @ohr_falsch.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =1{Eine Angabe stimmt nicht.} other{{n} Angaben stimmen nicht.}}'**
+  String ohr_falsch(int n);
+
+  /// No description provided for @ohr_welche.
+  ///
+  /// In de, this message translates to:
+  /// **'Welche? (ein Stern)'**
+  String get ohr_welche;
+
+  /// No description provided for @ohr_nochmal.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch einmal hören'**
+  String get ohr_nochmal;
+
+  /// No description provided for @ohr_rat.
+  ///
+  /// In de, this message translates to:
+  /// **'Poldis Rat'**
+  String get ohr_rat;
+
+  /// No description provided for @ohr_licht.
+  ///
+  /// In de, this message translates to:
+  /// **'Licht an!'**
+  String get ohr_licht;
+
+  /// No description provided for @ohr_weiter.
+  ///
+  /// In de, this message translates to:
+  /// **'Nächstes Band'**
+  String get ohr_weiter;
+
+  /// No description provided for @ohr_bei_licht.
+  ///
+  /// In de, this message translates to:
+  /// **'Bei Licht anhören'**
+  String get ohr_bei_licht;
+
+  /// No description provided for @ohr_kisten.
+  ///
+  /// In de, this message translates to:
+  /// **'Zu den Kisten'**
+  String get ohr_kisten;
+
+  /// No description provided for @ohr_hier.
+  ///
+  /// In de, this message translates to:
+  /// **'Hier ist es'**
+  String get ohr_hier;
+
+  /// No description provided for @ohr_hier_leer.
+  ///
+  /// In de, this message translates to:
+  /// **'Halte das Band an der Stelle an und tippe auf „Hier ist es“.'**
+  String get ohr_hier_leer;
+
+  /// No description provided for @ohr_hier_bei.
+  ///
+  /// In de, this message translates to:
+  /// **'Markiert bei {zeit}'**
+  String ohr_hier_bei(String zeit);
+
+  /// No description provided for @ohr_ringe.
+  ///
+  /// In de, this message translates to:
+  /// **'Ringe zeigen'**
+  String get ohr_ringe;
+
+  /// No description provided for @ohr_ringe_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Ohne Ringe zählt nur dein Gehör. Dafür gibt es ein goldenes Ohr.'**
+  String get ohr_ringe_text;
+
+  /// No description provided for @ohr_gold.
+  ///
+  /// In de, this message translates to:
+  /// **'Nur gehört, nichts gesehen: ein goldenes Ohr.'**
+  String get ohr_gold;
+
+  /// No description provided for @ohr_zu.
+  ///
+  /// In de, this message translates to:
+  /// **'Öffnet nach {n} Bändern in „{kiste}“'**
+  String ohr_zu(int n, String kiste);
+
+  /// No description provided for @ohr_band.
+  ///
+  /// In de, this message translates to:
+  /// **'Band {nr}'**
+  String ohr_band(int nr);
+
+  /// No description provided for @ohr_stand.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =1{Ein Band beschriftet} other{{n} Bänder beschriftet}}'**
+  String ohr_stand(int n);
+
+  /// No description provided for @ohr_kein_ton.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Ton ist aus. Darum steht unter dem Raum, was gerade zu hören wäre.'**
+  String get ohr_kein_ton;
+
+  /// No description provided for @ohr_kopfhoerer.
+  ///
+  /// In de, this message translates to:
+  /// **'Am besten mit Kopfhörern: Dann hörst du, ob jemand links oder rechts geht. Zu zweit geht es auch: Eine Person hat die Kopfhörer, die andere den Zettel, und ihr müsst reden.'**
+  String get ohr_kopfhoerer;
+
+  /// No description provided for @ohr_reihe.
+  ///
+  /// In de, this message translates to:
+  /// **'Tippe sie der Reihe nach an.'**
+  String get ohr_reihe;
+
+  /// No description provided for @ohr_weniger.
+  ///
+  /// In de, this message translates to:
+  /// **'Eins weniger'**
+  String get ohr_weniger;
+
+  /// No description provided for @ohr_mehr.
+  ///
+  /// In de, this message translates to:
+  /// **'Eins mehr'**
+  String get ohr_mehr;
+
+  /// No description provided for @ohr_laedt.
+  ///
+  /// In de, this message translates to:
+  /// **'Das Band wird eingelegt …'**
+  String get ohr_laedt;
+
+  /// No description provided for @ohr_klang.
+  ///
+  /// In de, this message translates to:
+  /// **'{name, select, absatz{Spitze Absätze} stiefel{Schwere Stiefel} schlappen{Pantoffeln} gummi{Quietschende Gummisohlen} holz{Hohles Holz} schlurf{Schleifende Sohlen} nagel{Genagelte Schuhe} barfuss{Nackte Füße} pfote{Pfoten mit Krallen} sandale{Leichte Sandalen} leder{Knarzendes Leder} sporn{Stiefel mit Schnallen} rad{Ein quietschendes Rad} socke{Socken} stock{Ein Stock} tuer{Eine Tür} other{Ein Geräusch}}'**
+  String ohr_klang(String name);
+
+  /// Bestätigen einer Entscheidung: was danach nicht mehr geht
+  ///
+  /// In de, this message translates to:
+  /// **'Das ist endgültig. Die anderen Möglichkeiten fallen in dieser Entscheidung dann weg.'**
+  String get party_karte_endgueltig;
+
+  /// No description provided for @kab_titel.
+  ///
+  /// In de, this message translates to:
+  /// **'Rätselkabinett'**
+  String get kab_titel;
+
+  /// No description provided for @kab_unter.
+  ///
+  /// In de, this message translates to:
+  /// **'Ein alter Schrank mit vielen Schubladen. In jeder liegt etwas, das man mit den Händen löst.'**
+  String get kab_unter;
+
+  /// No description provided for @kab_marke.
+  ///
+  /// In de, this message translates to:
+  /// **'Knobeln'**
+  String get kab_marke;
+
+  /// No description provided for @kab_stand.
+  ///
+  /// In de, this message translates to:
+  /// **'{n} von {m} Rätseln der Geschichte gestempelt'**
+  String kab_stand(int n, int m);
+
+  /// No description provided for @kab_tag_titel.
+  ///
+  /// In de, this message translates to:
+  /// **'Runde des Tages'**
+  String get kab_tag_titel;
+
+  /// No description provided for @kab_tag_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Fünf Aufgaben, für alle dieselben. Montags leicht, sonntags knifflig.'**
+  String get kab_tag_text;
+
+  /// No description provided for @kab_tag_fertig.
+  ///
+  /// In de, this message translates to:
+  /// **'Für heute geschafft. Um Mitternacht liegen fünf neue auf dem Tablett.'**
+  String get kab_tag_fertig;
+
+  /// No description provided for @kab_tag_los.
+  ///
+  /// In de, this message translates to:
+  /// **'Runde beginnen'**
+  String get kab_tag_los;
+
+  /// No description provided for @kab_tag_weiter.
+  ///
+  /// In de, this message translates to:
+  /// **'Weiter mit Aufgabe {n}'**
+  String kab_tag_weiter(int n);
+
+  /// No description provided for @kab_tag_serie.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =1{1 Tag} other{{n} Tage}} in Folge'**
+  String kab_tag_serie(int n);
+
+  /// No description provided for @kab_tag_nr.
+  ///
+  /// In de, this message translates to:
+  /// **'Aufgabe {n} von {m}'**
+  String kab_tag_nr(int n, int m);
+
+  /// No description provided for @kab_tag_ende.
+  ///
+  /// In de, this message translates to:
+  /// **'Runde geschafft'**
+  String get kab_tag_ende;
+
+  /// No description provided for @kab_tag_sauber.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle fünf ohne einen einzigen Tipp. Davon erzählt man sich im Treppenhaus.'**
+  String get kab_tag_sauber;
+
+  /// No description provided for @kab_tag_gut.
+  ///
+  /// In de, this message translates to:
+  /// **'Fünf Aufgaben, fünf Stempel. Morgen liegen neue bereit.'**
+  String get kab_tag_gut;
+
+  /// No description provided for @kab_tag_teilen.
+  ///
+  /// In de, this message translates to:
+  /// **'Ergebnis verschicken'**
+  String get kab_tag_teilen;
+
+  /// No description provided for @kab_tag_teilen_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Mordakte, die Knobelrunde vom {datum}: {stempel} in {zeit}. Schaffst du sie auch?'**
+  String kab_tag_teilen_text(String datum, String stempel, String zeit);
+
+  /// No description provided for @kab_zeit.
+  ///
+  /// In de, this message translates to:
+  /// **'Zeit {zeit}'**
+  String kab_zeit(String zeit);
+
+  /// No description provided for @kab_frisch.
+  ///
+  /// In de, this message translates to:
+  /// **'Frische Aufgabe'**
+  String get kab_frisch;
+
+  /// No description provided for @kab_frisch_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Jedes Mal eine neue. Wer eine Stufe löst, darf an die nächste.'**
+  String get kab_frisch_text;
+
+  /// No description provided for @kab_stufe.
+  ///
+  /// In de, this message translates to:
+  /// **'Stufe {n}'**
+  String kab_stufe(int n);
+
+  /// No description provided for @kab_stufe_zu.
+  ///
+  /// In de, this message translates to:
+  /// **'Stufe {n}, noch verschlossen'**
+  String kab_stufe_zu(int n);
+
+  /// No description provided for @kab_geschichte.
+  ///
+  /// In de, this message translates to:
+  /// **'Aus der Geschichte'**
+  String get kab_geschichte;
+
+  /// No description provided for @kab_verschlossen.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =1{Eine Karte ist noch verschlossen. Sie kommt mit einem späteren Kapitel.} other{{n} Karten sind noch verschlossen. Sie kommen mit späteren Kapiteln.}}'**
+  String kab_verschlossen(int n);
+
+  /// No description provided for @kab_alle_da.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle Karten dieser Schublade liegen offen.'**
+  String get kab_alle_da;
+
+  /// No description provided for @kab_fach_stand.
+  ///
+  /// In de, this message translates to:
+  /// **'{n} von {m}'**
+  String kab_fach_stand(int n, int m);
+
+  /// No description provided for @kab_fach_neu.
+  ///
+  /// In de, this message translates to:
+  /// **'immer neu'**
+  String get kab_fach_neu;
+
+  /// No description provided for @kab_geloest_mal.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =1{1 frische Aufgabe gelöst} other{{n} frische Aufgaben gelöst}}'**
+  String kab_geloest_mal(int n);
+
+  /// No description provided for @kab_rang_0.
+  ///
+  /// In de, this message translates to:
+  /// **'Neuling'**
+  String get kab_rang_0;
+
+  /// No description provided for @kab_rang_1.
+  ///
+  /// In de, this message translates to:
+  /// **'Lehrling'**
+  String get kab_rang_1;
+
+  /// No description provided for @kab_rang_2.
+  ///
+  /// In de, this message translates to:
+  /// **'Geselle'**
+  String get kab_rang_2;
+
+  /// No description provided for @kab_rang_3.
+  ///
+  /// In de, this message translates to:
+  /// **'Meister'**
+  String get kab_rang_3;
+
+  /// No description provided for @kab_rang_neu.
+  ///
+  /// In de, this message translates to:
+  /// **'Neuer Rang in dieser Schublade: {rang}'**
+  String kab_rang_neu(String rang);
+
+  /// No description provided for @kab_sauber.
+  ///
+  /// In de, this message translates to:
+  /// **'Ohne Hilfe'**
+  String get kab_sauber;
+
+  /// No description provided for @kab_gut.
+  ///
+  /// In de, this message translates to:
+  /// **'Gelöst'**
+  String get kab_gut;
+
+  /// No description provided for @kab_hilfe.
+  ///
+  /// In de, this message translates to:
+  /// **'Mit Hilfe'**
+  String get kab_hilfe;
+
+  /// No description provided for @kab_ungestempelt.
+  ///
+  /// In de, this message translates to:
+  /// **'noch ohne Stempel'**
+  String get kab_ungestempelt;
+
+  /// No description provided for @kab_noch_einmal.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch einmal'**
+  String get kab_noch_einmal;
+
+  /// No description provided for @kab_naechste.
+  ///
+  /// In de, this message translates to:
+  /// **'Nächste Aufgabe'**
+  String get kab_naechste;
+
+  /// No description provided for @kab_stempel_besser.
+  ///
+  /// In de, this message translates to:
+  /// **'Löse sie ohne Tipp und ohne Fehler, dann wird der Stempel golden.'**
+  String get kab_stempel_besser;
+
+  /// No description provided for @kab_verschicken.
+  ///
+  /// In de, this message translates to:
+  /// **'Diese Aufgabe verschicken'**
+  String get kab_verschicken;
+
+  /// No description provided for @kab_verschicken_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Mordakte, eine Aufgabe aus dem Rätselkabinett: „{titel}“. Kommst du ohne Tipp aus?'**
+  String kab_verschicken_text(String titel);
+
+  /// No description provided for @kab_kopiert.
+  ///
+  /// In de, this message translates to:
+  /// **'Kopiert. Du kannst es jetzt einfügen.'**
+  String get kab_kopiert;
+
+  /// No description provided for @kab_zur_lade.
+  ///
+  /// In de, this message translates to:
+  /// **'Zur Schublade'**
+  String get kab_zur_lade;
+
+  /// No description provided for @kab_zum_schrank.
+  ///
+  /// In de, this message translates to:
+  /// **'Zum Schrank'**
+  String get kab_zum_schrank;
+
+  /// No description provided for @kab_ueberraschung.
+  ///
+  /// In de, this message translates to:
+  /// **'Überrasch mich'**
+  String get kab_ueberraschung;
+
+  /// No description provided for @kab_ueberraschung_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Irgendetwas, das du lange nicht hattest'**
+  String get kab_ueberraschung_text;
+
+  /// No description provided for @kab_kaputt.
+  ///
+  /// In de, this message translates to:
+  /// **'Diese Aufgabe gibt es nicht. Vielleicht fehlt am Ende der Adresse etwas.'**
+  String get kab_kaputt;
+
+  /// No description provided for @kab_stimmt.
+  ///
+  /// In de, this message translates to:
+  /// **'Stimmt.'**
+  String get kab_stimmt;
+
+  /// No description provided for @kab_alle.
+  ///
+  /// In de, this message translates to:
+  /// **'Schrank öffnen'**
+  String get kab_alle;
+
+  /// No description provided for @kab_plakat_stand.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =1{1 Runde geschafft} other{{n} Runden geschafft}}'**
+  String kab_plakat_stand(int n);
+
+  /// No description provided for @buero_zu_kabinett.
+  ///
+  /// In de, this message translates to:
+  /// **'Rätselkabinett öffnen'**
+  String get buero_zu_kabinett;
+
+  /// No description provided for @abzeichen_stempler.
+  ///
+  /// In de, this message translates to:
+  /// **'Gut gestempelt'**
+  String get abzeichen_stempler;
+
+  /// No description provided for @abzeichen_stempler_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Löse fünfzig Rätsel der Geschichte im Kabinett oder im Kapitel ohne Hilfe.'**
+  String get abzeichen_stempler_text;
+
+  /// No description provided for @abzeichen_tablett.
+  ///
+  /// In de, this message translates to:
+  /// **'Leeres Tablett'**
+  String get abzeichen_tablett;
+
+  /// No description provided for @abzeichen_tablett_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Schaffe zehn Runden des Tages im Rätselkabinett.'**
+  String get abzeichen_tablett_text;
+
+  /// No description provided for @kab_turnier.
+  ///
+  /// In de, this message translates to:
+  /// **'Rätselturnier'**
+  String get kab_turnier;
+
+  /// No description provided for @kab_turnier_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Zwei bis sechs Leute, ein Gerät. Jede Runde öffnet ihr eine Schublade, und alle lösen daraus eine eigene Aufgabe.'**
+  String get kab_turnier_text;
+
+  /// No description provided for @kab_turnier_los.
+  ///
+  /// In de, this message translates to:
+  /// **'Turnier beginnen'**
+  String get kab_turnier_los;
+
+  /// No description provided for @kab_turnier_auf.
+  ///
+  /// In de, this message translates to:
+  /// **'Turnier aufstellen'**
+  String get kab_turnier_auf;
+
+  /// No description provided for @kab_turnier_wer.
+  ///
+  /// In de, this message translates to:
+  /// **'Wer spielt mit?'**
+  String get kab_turnier_wer;
+
+  /// No description provided for @kab_turnier_name.
+  ///
+  /// In de, this message translates to:
+  /// **'Name'**
+  String get kab_turnier_name;
+
+  /// No description provided for @kab_turnier_gesicht.
+  ///
+  /// In de, this message translates to:
+  /// **'Anderes Gesicht für {name}'**
+  String kab_turnier_gesicht(String name);
+
+  /// No description provided for @kab_turnier_dazu.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch jemand'**
+  String get kab_turnier_dazu;
+
+  /// No description provided for @kab_turnier_weg.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} spielt nicht mit'**
+  String kab_turnier_weg(String name);
+
+  /// No description provided for @kab_turnier_runden.
+  ///
+  /// In de, this message translates to:
+  /// **'Runden'**
+  String get kab_turnier_runden;
+
+  /// No description provided for @kab_turnier_schwer.
+  ///
+  /// In de, this message translates to:
+  /// **'Wie knifflig?'**
+  String get kab_turnier_schwer;
+
+  /// No description provided for @kab_turnier_leicht.
+  ///
+  /// In de, this message translates to:
+  /// **'Gemütlich'**
+  String get kab_turnier_leicht;
+
+  /// No description provided for @kab_turnier_mittel.
+  ///
+  /// In de, this message translates to:
+  /// **'Ordentlich'**
+  String get kab_turnier_mittel;
+
+  /// No description provided for @kab_turnier_hart.
+  ///
+  /// In de, this message translates to:
+  /// **'Knifflig'**
+  String get kab_turnier_hart;
+
+  /// No description provided for @kab_turnier_dauer.
+  ///
+  /// In de, this message translates to:
+  /// **'Dauert etwa {n} Minuten.'**
+  String kab_turnier_dauer(int n);
+
+  /// No description provided for @kab_turnier_runde.
+  ///
+  /// In de, this message translates to:
+  /// **'Runde {n} von {m}'**
+  String kab_turnier_runde(int n, int m);
+
+  /// No description provided for @kab_turnier_sucht.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} sucht aus'**
+  String kab_turnier_sucht(String name);
+
+  /// No description provided for @kab_turnier_warum.
+  ///
+  /// In de, this message translates to:
+  /// **'Wer hinten liegt, darf die Schublade wählen. Und wer wählt, fängt an.'**
+  String get kab_turnier_warum;
+
+  /// No description provided for @kab_turnier_warum_erst.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch liegt niemand hinten. Darum fängt {name} einfach an.'**
+  String kab_turnier_warum_erst(String name);
+
+  /// No description provided for @kab_turnier_dran.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} ist dran'**
+  String kab_turnier_dran(String name);
+
+  /// No description provided for @kab_turnier_gib.
+  ///
+  /// In de, this message translates to:
+  /// **'Gib das Gerät an {name}. Die Uhr läuft erst, wenn die Aufgabe daliegt.'**
+  String kab_turnier_gib(String name);
+
+  /// No description provided for @kab_turnier_zusehen.
+  ///
+  /// In de, this message translates to:
+  /// **'Zusehen ist erlaubt. Jeder bekommt eine andere Aufgabe.'**
+  String get kab_turnier_zusehen;
+
+  /// No description provided for @kab_turnier_bereit.
+  ///
+  /// In de, this message translates to:
+  /// **'Ich bin so weit'**
+  String get kab_turnier_bereit;
+
+  /// No description provided for @kab_turnier_davor.
+  ///
+  /// In de, this message translates to:
+  /// **'{name}: {stempel}, {zeit}'**
+  String kab_turnier_davor(String name, String stempel, String zeit);
+
+  /// No description provided for @kab_turnier_auf_wort.
+  ///
+  /// In de, this message translates to:
+  /// **'Aufgegeben'**
+  String get kab_turnier_auf_wort;
+
+  /// No description provided for @kab_turnier_aufgeben.
+  ///
+  /// In de, this message translates to:
+  /// **'Aufgeben?'**
+  String get kab_turnier_aufgeben;
+
+  /// No description provided for @kab_turnier_aufgeben_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Dann gibt es in dieser Runde keine Punkte für {name}.'**
+  String kab_turnier_aufgeben_text(String name);
+
+  /// No description provided for @kab_turnier_doch.
+  ///
+  /// In de, this message translates to:
+  /// **'Weiterspielen'**
+  String get kab_turnier_doch;
+
+  /// No description provided for @kab_turnier_ja.
+  ///
+  /// In de, this message translates to:
+  /// **'Aufgeben'**
+  String get kab_turnier_ja;
+
+  /// No description provided for @kab_turnier_stand.
+  ///
+  /// In de, this message translates to:
+  /// **'So steht es'**
+  String get kab_turnier_stand;
+
+  /// No description provided for @kab_turnier_punkte.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =1{1 Punkt} other{{n} Punkte}}'**
+  String kab_turnier_punkte(int n);
+
+  /// No description provided for @kab_turnier_regel.
+  ///
+  /// In de, this message translates to:
+  /// **'Ohne Hilfe gibt es drei Punkte, gelöst zwei, mit Hilfe einen. Wer am schnellsten war, bekommt zwei dazu.'**
+  String get kab_turnier_regel;
+
+  /// No description provided for @kab_turnier_naechste.
+  ///
+  /// In de, this message translates to:
+  /// **'Nächste Runde'**
+  String get kab_turnier_naechste;
+
+  /// No description provided for @kab_turnier_zum_ende.
+  ///
+  /// In de, this message translates to:
+  /// **'Zur Siegerehrung'**
+  String get kab_turnier_zum_ende;
+
+  /// No description provided for @kab_turnier_sieg.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} gewinnt'**
+  String kab_turnier_sieg(String name);
+
+  /// No description provided for @kab_turnier_gleich.
+  ///
+  /// In de, this message translates to:
+  /// **'Gleich viele Punkte. {name} war nur schneller.'**
+  String kab_turnier_gleich(String name);
+
+  /// No description provided for @kab_turnier_sieg_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Schrank verbeugt sich. Es klemmt kurz, dann geht es wieder.'**
+  String get kab_turnier_sieg_text;
+
+  /// No description provided for @kab_turnier_revanche.
+  ///
+  /// In de, this message translates to:
+  /// **'Revanche'**
+  String get kab_turnier_revanche;
+
+  /// No description provided for @kab_turnier_teilen_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Mordakte, Rätselturnier: {liste}. Wer traut sich beim nächsten Mal?'**
+  String kab_turnier_teilen_text(String liste);
+
+  /// No description provided for @kab_turnier_abbruch.
+  ///
+  /// In de, this message translates to:
+  /// **'Turnier beenden?'**
+  String get kab_turnier_abbruch;
+
+  /// No description provided for @kab_turnier_abbruch_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Punktestand geht dabei verloren.'**
+  String get kab_turnier_abbruch_text;
+
+  /// No description provided for @kab_turnier_abbruch_ja.
+  ///
+  /// In de, this message translates to:
+  /// **'Beenden'**
+  String get kab_turnier_abbruch_ja;
+
+  /// No description provided for @kab_mehr.
+  ///
+  /// In de, this message translates to:
+  /// **'Weitere Karten ({n})'**
+  String kab_mehr(int n);
+
+  /// No description provided for @ohr_tag.
+  ///
+  /// In de, this message translates to:
+  /// **'Band des Tages'**
+  String get ohr_tag;
+
+  /// No description provided for @ohr_tag_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Für alle dasselbe, montags leicht, sonntags schwer.'**
+  String get ohr_tag_text;
+
+  /// No description provided for @ohr_tag_fertig.
+  ///
+  /// In de, this message translates to:
+  /// **'Für heute beschriftet. Morgen liegt ein neues da.'**
+  String get ohr_tag_fertig;
+
+  /// No description provided for @ohr_serie.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =1{Ein Tag am Stück} other{{n} Tage am Stück}}'**
+  String ohr_serie(int n);
+
+  /// No description provided for @ohr_lose.
+  ///
+  /// In de, this message translates to:
+  /// **'Lose Bänder'**
+  String get ohr_lose;
+
+  /// No description provided for @ohr_lose_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Ein ganzer Karton ohne Reihenfolge. Er wird nie leer.'**
+  String get ohr_lose_text;
+
+  /// No description provided for @ohr_leicht.
+  ///
+  /// In de, this message translates to:
+  /// **'Leicht'**
+  String get ohr_leicht;
+
+  /// No description provided for @ohr_mittel.
+  ///
+  /// In de, this message translates to:
+  /// **'Mittel'**
+  String get ohr_mittel;
+
+  /// No description provided for @ohr_schwer.
+  ///
+  /// In de, this message translates to:
+  /// **'Schwer'**
+  String get ohr_schwer;
+
+  /// No description provided for @ohr_lose_stand.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =1{Ein loses Band beschriftet} other{{n} lose Bänder beschriftet}}'**
+  String ohr_lose_stand(int n);
+
+  /// No description provided for @ohr_fund.
+  ///
+  /// In de, this message translates to:
+  /// **'Fund {nr}'**
+  String ohr_fund(int nr);
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

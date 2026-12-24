@@ -107,7 +107,7 @@ Das Spiel selbst ist kostenlos und ohne Käufe, dazu passt ein kostenloses Album
 | System | Windows 10, 64 Bit | Ubuntu 22.04 oder SteamOS 3 | macOS 12 |
 | Arbeitsspeicher | 4 GB | 4 GB | 4 GB |
 | Grafik | DirectX 11 | OpenGL 3.3 | Metal |
-| Speicherplatz | 1 GB | 1 GB | 1 GB |
+| Speicherplatz | 2 GB | 2 GB | 2 GB |
 
 ## Wenn sich das Spiel ändert
 

@@ -7,6 +7,9 @@
     "parking"
   ],
   "kulisse": "motel",
+  "moebel": [
+    {"type": "chair", "gestalt": "klappstuhl", "x": 18, "y": 18}
+  ],
   "geruechte": "geruechte.json",
   "opfer": {
     "lage": "liegt",

@@ -14,8 +14,9 @@ import 'karte.dart';
 /// [welt] ist die optionale Darstellungsschicht `content/welt/<akte>/welt.json`
 /// (nur Bild, keine Spiellogik): `aussen` nennt Räume unter freiem Himmel
 /// (Fassaden, Wetter), `wetter` ersetzt das Wetter der Akte, `kulisse` wählt
-/// die Umgebung jenseits der Karte (`ThemeDef.backdrops`). Böden kommen aus
-/// `raeume.json` (`boden`).
+/// die Umgebung jenseits der Karte (`ThemeDef.backdrops`), `moebel` stellt
+/// etwas dazu, das nur zu sehen ist, etwa den Stuhl, auf dem jemand sitzt. Böden
+/// kommen aus `raeume.json` (`boden`).
 Map<String, dynamic> partySzenarioJson(Kanon kanon, Map<String, dynamic> vorlage, {String id = 'party_schlosskeller', Map<String, Object?>? welt}) {
   final aussen = {...((welt?['aussen'] as List?) ?? const []).cast<String>()};
   final j = jsonDecode(jsonEncode(vorlage)) as Map<String, dynamic>;
@@ -66,7 +67,7 @@ Map<String, dynamic> partySzenarioJson(Kanon kanon, Map<String, dynamic> vorlage
           if (aussen.contains(r.id)) 'outdoor': true,
         },
     ],
-    'props': partyProps(kanon),
+    'props': [...partyProps(kanon), ...?(welt?['moebel'] as List?)],
     if (g.bauten.isNotEmpty) 'bauten': [for (final b in g.bauten) b.toJson()],
     'spawn': [
       [spawnOrt.x.floor(), spawnOrt.y.floor()],

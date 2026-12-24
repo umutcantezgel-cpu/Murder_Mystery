@@ -254,14 +254,15 @@ Niemand kam herein, und niemand ging hinaus. Wer das getan hat, sitzt noch im Zu
 Sieh dir den Sprung an, den Riegel und den Schnee davor.
 = Look at the crack, the latch and the snow outside.
 $ handgriff: "nahaufnahme"
-$ grund: "schnee"
-$ grundfarbe: "c9d6e2"
-+fund luecke was=glassplitter x=44 y=40 gross=1.3 dreh=20 sicht=lupe
+$ grund: "eisfenster"
+$ grundfarbe: "7A5234"
+$ dinge: [{"was": "sprung", "x": 71, "y": 26}]
++fund luecke was=glassplitter x=74 y=32 gross=0.8 dreh=20 sicht=lupe
 # Ein fehlendes Stück
 = A missing piece
 Am Rand des Sprungs fehlt ein Splitter, klein wie ein Reiskorn. Am Boden liegt er nicht.
 = A splinter is missing from the edge of the crack, as small as a grain of rice. It isn't on the floor.
-+fund riegel was=kratzer x=70 y=62 gross=0.9 sicht=lupe
++fund riegel was=eisriegel x=50 y=39 gross=1.25 dreh=0 sicht=lupe
 # Der Riegel
 = The latch
 Jemand hat ihn von innen aufgedrückt, durch das Eis. Ohne Fingerspuren. Mit Handschuhen oder einem Tuch.

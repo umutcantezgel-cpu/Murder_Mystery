@@ -113,6 +113,11 @@ class _DietrichState extends HandgriffZustand<Dietrich> {
         Klang.instanz.spiele('stift', laut: 0.5);
         setState(() => _begonnen = true);
         melde(L.of(context).handgriff_dietrich_locker);
+      case Stiftereignis.klemmt:
+        Haptics.selection();
+        Klang.instanz.spiele('stift', laut: 0.3);
+        setState(() => _begonnen = true);
+        melde(L.of(context).handgriff_dietrich_klemmt);
       case Stiftereignis.nichts:
     }
   }

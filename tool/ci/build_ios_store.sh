@@ -26,7 +26,18 @@ while IFS= read -r zeile; do
   if [ -n "$zeile" ]; then args+=("$zeile"); fi
 done < <(bash tool/ci/dart_defines.sh)
 # Die Klangbibliothek lädt ihre fertigen Teile beim Bauen aus dem Netz: Reißt das ab, hilft ein zweiter Versuch.
-flutter build ipa "${args[@]}" || { sleep 20; flutter build ipa "${args[@]}"; }
+# Der zweite schreibt alles mit: Ohne Signatur nennt Flutter sonst bei jedem Fehler nur das fehlende Entwicklerteam.
+if ! flutter build ipa "${args[@]}"; then
+  sleep 20
+  protokoll="${RUNNER_TEMP:-/tmp}/ios_bau.log"
+  if ! flutter build ipa -v "${args[@]}" >"$protokoll" 2>&1; then
+    echo "Archiv zweimal nicht gebaut. Was Xcode dazu sagt:" >&2
+    grep -nE '(error|fatal error|Error):|No space left|Killed|Command .* failed|BUILD FAILED|ARCHIVE FAILED' "$protokoll" | cut -c1-400 | tail -60 >&2 || true
+    tail -40 "$protokoll" | cut -c1-400 >&2
+    df -h . >&2
+    exit 1
+  fi
+fi
 
 archiv=build/ios/archive/Runner.xcarchive
 test -d "$archiv"

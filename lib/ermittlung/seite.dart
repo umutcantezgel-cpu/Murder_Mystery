@@ -837,6 +837,8 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
           onZurueck: zu,
           onFertig: (e) {
             if (e.guete < 2) _stand.fehler++;
+            // Der Stempel zählt auch im Rätselkabinett.
+            _meta.kabinett.merkeStempel('${_k.id}.$r', e.guete.clamp(1, 3));
             geloest(e.gefunden);
           },
         ),

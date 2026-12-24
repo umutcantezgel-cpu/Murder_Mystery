@@ -2019,7 +2019,8 @@ class MordakteGame extends Game with KeyboardEvents {
   /// den freien Bildteil füllen, ohne unter den Grundzoom [base] · 0,85 zu
   /// fallen. Ziele, die dafür zu weit weg liegen, bleiben außen vor. Beim
   /// Belauschen und Verfolgen zählen die beobachteten Personen, dafür darf der
-  /// Ausschnitt weiter werden: Man steht oft im Nebenraum. `null` ohne
+  /// Ausschnitt weiter werden: Man steht oft im Nebenraum. Mit
+  /// [SzenenKamera.kameraBlick] steht jene Stelle statt des Detektivs im Bild. `null` ohne
   /// [kameraPassend], ohne [SzenenKamera] oder ohne Position.
   ({double zoom, Offset mitte})? _passendeKamera(double base, double user) {
     final sitzung = session;
@@ -2046,9 +2047,10 @@ class MordakteGame extends Game with KeyboardEvents {
 
     final zMin = base * (beobachtet == null ? 0.85 : 0.6);
     final zMax = math.min(base * 1.8, 2.6);
-    final ich = punkt(_px, _py);
+    final blick = beobachtet == null ? (sitzung as SzenenKamera).kameraBlick : null;
+    final ich = blick == null ? punkt(_px, _py) : punkt(blick.dx, blick.dy);
     final nah = Iso.toScreen(_px, _py);
-    final ziele = [if (beobachtet == null) ...(sitzung as SzenenKamera).kameraZiele else for (final f in beobachtet) if (f is! Waechter || _nebelSicht(f.x, f.y) > 0.5) Offset(f.x, f.y)]
+    final ziele = [if (blick != null) ...const <Offset>[] else if (beobachtet == null) ...(sitzung as SzenenKamera).kameraZiele else for (final f in beobachtet) if (f is! Waechter || _nebelSicht(f.x, f.y) > 0.5) Offset(f.x, f.y)]
       ..sort((a, b) => (Iso.toScreen(a.dx, a.dy) - nah).distanceSquared.compareTo((Iso.toScreen(b.dx, b.dy) - nah).distanceSquared));
     var box = ich;
     for (final z in ziele) {

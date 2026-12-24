@@ -58,6 +58,11 @@ List<Map<String, Object?>> _szenen() {
   final eigen = File('content/ermittlung/orte/$akte/figuren.json');
   final j = jsonDecode((eigen.existsSync() ? eigen : File('content/party/$akte/figuren.json')).readAsStringSync()) as Map;
   if (person == 'du') return (name: 'Du', rolle: '', look: LookDef.fromJson(renderLook((j['detektiv'] as Map).cast())));
+  // Wer nur in diesem Kapitel vorkommt, steht bei ihm unter `neue`.
+  final neue = _umgebung['DATEI'] == null ? const [] : (jsonDecode(File(_umgebung['DATEI']!).readAsStringSync()) as Map)['neue'] as List? ?? const [];
+  for (final n in neue.cast<Map<String, Object?>>()) {
+    if (n['id'] == person) return (name: n['name']! as String, rolle: n['titel'] as String? ?? '', look: LookDef.fromJson((n['look']! as Map).cast()));
+  }
   final f = [?j['opfer'], ...j['figuren'] as List].cast<Map<String, Object?>>().where((f) => f['id'] == person).firstOrNull;
   return f == null ? null : (name: f['name']! as String, rolle: f['roleTitle'] as String? ?? '', look: LookDef.fromJson(renderLook(f)));
 }
@@ -287,6 +292,82 @@ void main() {
         await t.tap(find.byKey(const Key('handgriff-tipp')), warnIfMissed: false);
         await _ruhe(t, 12);
         await _bild(t, '${id}_4');
+      }
+      if (s['handgriff'] == 'wunderkerzen') {
+        final tipp = find.byKey(const Key('handgriff-tipp')), n = (s['paare']! as List).length;
+        await t.tap(tipp);
+        await _ruhe(t, 34);
+        await _bild(t, '${id}_2');
+        await _ruhe(t, 50);
+        for (var i = 1; i < n; i++) {
+          await t.tap(tipp, warnIfMissed: false);
+          await _ruhe(t, i == n ~/ 2 ? 16 : 75);
+          if (i == n ~/ 2) {
+            await _bild(t, '${id}_3');
+            await _ruhe(t, 60);
+          }
+        }
+        await _ruhe(t, 70);
+        await _bild(t, '${id}_4');
+        await t.pumpWidget(const SizedBox());
+        return;
+      }
+      if (s['handgriff'] == 'takt') {
+        await _ruhe(t, 36);
+        await _bild(t, '${id}_1');
+        for (var i = 0; i < 6; i++) {
+          await t.tap(find.byKey(const Key('handgriff-tipp')), warnIfMissed: false);
+          await _ruhe(t, 25);
+          if (i == 3 || i == 5) await _bild(t, '${id}_${i == 3 ? 2 : 3}');
+        }
+        await _ruhe(t, 60);
+        await _bild(t, '${id}_4');
+        await t.pumpWidget(const SizedBox());
+        return;
+      }
+      if (s['handgriff'] == 'vermittlung') {
+        for (var i = 0; i < 24 && find.byKey(const Key('handgriff-tipp')).evaluate().isNotEmpty; i++) {
+          await t.tap(find.byKey(const Key('handgriff-tipp')), warnIfMissed: false);
+          await _ruhe(t, 30);
+          if (i == 0 || i == 3 || i == 8) await _bild(t, '${id}_${i + 2}');
+          await _ruhe(t, 40);
+        }
+        await _bild(t, '${id}_30');
+        await t.pumpWidget(const SizedBox());
+        return;
+      }
+      if (s['handgriff'] == 'schleifen') {
+        for (var i = 0; i < 12 && find.byKey(const Key('handgriff-tipp')).evaluate().isNotEmpty; i++) {
+          await t.tap(find.byKey(const Key('handgriff-tipp')), warnIfMissed: false);
+          await _ruhe(t, 55);
+          if (i < 2) await _bild(t, '${id}_${i + 2}');
+          await _ruhe(t, 45);
+        }
+        await _ruhe(t, 30);
+        await _bild(t, '${id}_4');
+        await t.pumpWidget(const SizedBox());
+        return;
+      }
+      if (s['handgriff'] == 'aufschneiden') {
+        for (var k = 1; k <= 3; k++) {
+          await t.tap(find.byKey(const Key('handgriff-tipp')), warnIfMissed: false);
+          await _ruhe(t, k == 2 ? 20 : 90);
+          if (k == 2) await _bild(t, '${id}_2');
+        }
+        await _ruhe(t, 12);
+        await _bild(t, '${id}_3');
+        await _ruhe(t, 60);
+        await _bild(t, '${id}_4');
+      }
+      if (s['handgriff'] == 'gluehbirnen') {
+        for (final (n, bild) in const [(3, 2), (3, 3)]) {
+          for (var k = 0; k < n; k++) {
+            await t.tap(find.byKey(const Key('handgriff-tipp')), warnIfMissed: false);
+            await _ruhe(t, 34);
+          }
+          await _ruhe(t, 40);
+          await _bild(t, '${id}_$bild');
+        }
       }
       if (s['handgriff'] == 'blindekuh') {
         // Im Kreis gehen, bis jemand am Ärmel hängt, dann horchen und raten.

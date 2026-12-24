@@ -28,7 +28,7 @@ class ErmittlungsKarte extends WeltSzene implements GefuehrteSzene, SzenenEbenen
     _welt = _baue();
     // Der Stand kann von einer älteren Karte stammen: Wer jetzt in einer Wand stünde, beginnt am Anfang.
     final alt = switch (stand.stelle) { (final x, final y) when raster.canStand(x, y, Tuning.playerRadius) => (x, y), _ => null };
-    final (x, y) = _heraus(alt ?? platz(stand.kapitel.start) ?? (detektivX, detektivY));
+    final (x, y) = alt != null ? _heraus(alt) : _daneben(_heraus(platz(stand.kapitel.start) ?? (detektivX, detektivY)));
     stelleDetektiv(x, y);
     stand.addListener(_neu);
     zeigeFall();
@@ -258,17 +258,32 @@ class ErmittlungsKarte extends WeltSzene implements GefuehrteSzene, SzenenEbenen
     return best;
   }
 
-  /// Steht dort schon jemand, stellt man sich davor statt darauf.
+  static const _ringsum = [(0.0, 1.1), (1.1, 0.0), (0.8, 0.8), (-0.8, 0.8), (0.8, -0.8), (-1.1, 0.0), (0.0, -1.1), (-0.8, -0.8), (0.0, 1.8), (1.8, 0.0)];
+
+  /// Bis drei Kacheln weit, das Nächste zuerst: wo es voll ist.
+  static final _weiter = [
+    for (var dy = -3; dy <= 3; dy++)
+      for (var dx = -3; dx <= 3; dx++)
+        if (dx != 0 || dy != 0) (dx.toDouble(), dy.toDouble()),
+  ]..sort((a, b) => (a.$1 * a.$1 + a.$2 * a.$2).compareTo(b.$1 * b.$1 + b.$2 * b.$2));
+
+  /// Steht dort schon jemand, stellt man sich davor statt darauf. Auch genau vor jemandem steht man nicht:
+  /// Dann sähe es aus, als säße dem Hut ein zweiter Kopf auf.
   (double, double) _daneben((double, double) z) {
     final leute = [
       for (final o in stand.personen.values) ?_personPlatz(o),
     ];
     bool besetzt(double x, double y) => leute.any((p) => dist(x, y, p.$1, p.$2) < 0.8);
-    if (!besetzt(z.$1, z.$2)) return z;
+    bool verdeckt(double x, double y) => leute.any((p) => x - p.$1 > 0.4 && x - p.$1 < 1.9 && y - p.$2 > 0.4 && y - p.$2 < 1.9 && (x - p.$1 - y + p.$2).abs() < 0.5);
+    if (!besetzt(z.$1, z.$2) && !verdeckt(z.$1, z.$2)) return z;
     final raum = daten.kanon.graph.raumAn(z.$1, z.$2)?.id;
-    for (final (dx, dy) in const [(0.0, 1.1), (1.1, 0.0), (0.8, 0.8), (-0.8, 0.8), (0.8, -0.8), (-1.1, 0.0), (0.0, -1.1), (-0.8, -0.8), (0.0, 1.8), (1.8, 0.0)]) {
-      final x = z.$1 + dx, y = z.$2 + dy;
-      if (raster.canStand(x, y, Tuning.playerRadius) && !besetzt(x, y) && !_eingeschlossen.contains(Pt(x.floor(), y.floor())) && daten.kanon.graph.raumAn(x, y)?.id == raum) return (x, y);
+    for (final frei in const [true, false]) {
+      for (final (dx, dy) in [..._ringsum, if (frei) ..._weiter]) {
+        final x = z.$1 + dx, y = z.$2 + dy;
+        if (besetzt(x, y) || frei && verdeckt(x, y) || !raster.canStand(x, y, Tuning.playerRadius) || _eingeschlossen.contains(Pt(x.floor(), y.floor()))) continue;
+        if (daten.kanon.graph.raumAn(x, y)?.id == raum) return (x, y);
+      }
+      if (!besetzt(z.$1, z.$2)) return z;
     }
     return z;
   }
