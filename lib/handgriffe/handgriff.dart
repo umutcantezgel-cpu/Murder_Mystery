@@ -116,6 +116,12 @@ enum HandgriffArt {
   /// An etwas vorbeisehen, um es zu erkennen.
   daneben,
 
+  /// Mit verbundenen Augen nach Gehör jemanden fangen und erraten, wer es ist.
+  blindekuh,
+
+  /// Mit dem Bleistift über ein leeres Blatt reiben, bis die durchgedrückte Schrift zu lesen ist.
+  schraffur,
+
   /// Weichen stellen und Büchsen durch eine alte Rohrpost schicken.
   rohrpost;
 

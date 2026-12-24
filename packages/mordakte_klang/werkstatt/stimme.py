@@ -215,6 +215,10 @@ def griffzeilen(k):
                     yield rede(x['satz'], '“, sagt' not in x['satz'])
             if h.get('satz'):
                 yield rede(h['satz'])
+        elif h.get('handgriff') == 'blindekuh':
+            for x in h['gaeste']:
+                yield from (('tasten', '', z) for z in x['zeilen'])
+                yield from (('rede', x['id'], x[f]) for f in ('pech', 'antwort') if x.get(f))
         elif h.get('handgriff') in ('klopfen', 'sterne'):
             for x in h['schritte']:
                 yield from (('klopft', '', y['text']) for y in [x, *x.get('worte', ())] if y.get('text'))

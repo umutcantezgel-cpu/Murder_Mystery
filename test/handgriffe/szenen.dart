@@ -293,6 +293,33 @@ const randSzene = <String, Object?>{
   'ausgerollt': 'Eine Girlande, ein Gesicht, eine Karte. Und ganz unten ein Hund.',
 };
 
+/// Ein Quittungsblock, das oberste Blatt ist leer.
+const schraffurSzene = <String, Object?>{
+  'handgriff': 'schraffur',
+  'id': 'block',
+  'titel': 'Der Quittungsblock',
+  'auftrag': 'Reib mit dem Bleistift über das leere Blatt.',
+  'text': 'Miete Gewölbekeller\nein Abend\nBetrag: 0 Euro\nBitte abheften und\nnicht darüber reden.',
+  'gruss': 'Schneider',
+  'stellen': [
+    {'id': 'null', 'worte': '0 Euro', 'name': 'Null Euro', 'text': 'Eine Null, so rund und groß, als hätte er dabei gelächelt.'},
+    {'id': 'reden', 'worte': 'nicht darüber reden', 'name': 'Nicht darüber reden', 'text': 'Das hat er zweimal unterstrichen.', 'noetig': false},
+  ],
+};
+
+/// Drei Gäste im Kreis, einer steht nur auf der Liste.
+const kuhSzene = <String, Object?>{
+  'handgriff': 'blindekuh',
+  'id': 'kuh',
+  'titel': 'Generalprobe',
+  'gaeste': [
+    {'id': 'baran', 'text': 'Bumm, tss', 'klang': 'regung_summen', 'zeilen': ['Bumm, tss, bumm. Es kommt aus zwei großen Kopfhörern.', 'Die Finger trommeln auf deiner Handfläche einfach weiter.', 'Ein Kabel, zweimal um den Ellenbogen gewickelt.'], 'pech': '„Ich? Nein! Aber der Rhythmus stimmt!“', 'antwort': 'Nicht an die Kopfhörer! Die waren teurer als mein Bett.'},
+    {'id': 'olli', 'text': 'Knarz', 'klang': 'regung_stuhl', 'zeilen': ['Jemand atmet, sehr weit über deinem Kopf.', 'Zwei riesige Hände. Sie halten so still, als könnten sie etwas kaputt machen.', 'Eine Weste mit vielen Taschen.'], 'pech': '', 'antwort': 'Tut mir leid. Ich habe versucht, klein zu sein.'},
+    {'id': 'enes', 'text': 'Klirr', 'klang': 'regung_glas', 'zeilen': ['Ein Löffel klingelt leise in einem Glas.', 'In der einen Hand ein Teeglas. Es ist noch voll.', 'Eine Schürze.'], 'pech': '', 'antwort': 'Kein Tropfen daneben! Trink erst mal einen Schluck.'},
+  ],
+  'auch': ['tim'],
+};
+
 const geboteSzene = <String, Object?>{
   'handgriff': 'gebote',
   'id': 'wer_bietet',

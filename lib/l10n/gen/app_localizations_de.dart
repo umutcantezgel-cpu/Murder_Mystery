@@ -10458,6 +10458,71 @@ class LDe extends L {
       '„Ich bin das nicht“, sagt jemand sehr höflich.';
 
   @override
+  String get handgriff_kuh_hilfe =>
+      'Geh dorthin, wo du jemanden hörst, und greif zu.';
+
+  @override
+  String get handgriff_kuh_wer =>
+      'Wen hast du am Ärmel? Horch, fühl nach und sag den Namen.';
+
+  @override
+  String get handgriff_kuh_horchen => 'Horchen';
+
+  @override
+  String get handgriff_kuh_hand => 'Hand';
+
+  @override
+  String get handgriff_kuh_aermel => 'Ärmel';
+
+  @override
+  String get handgriff_kuh_stoss =>
+      'Kalt, rund und sehr geduldig. Das war eine Säule oder eine Wand.';
+
+  @override
+  String get handgriff_kuh_huch => 'Huch!';
+
+  @override
+  String get handgriff_kuh_falsch =>
+      '„Falsch!“, ruft jemand und ist schon wieder weg.';
+
+  @override
+  String get handgriff_kuh_tipp =>
+      'Ganz in deiner Nähe hält jemand die Luft an und rührt sich nicht mehr.';
+
+  @override
+  String get handgriff_kuh_tipp_tasten =>
+      'Du horchst und fühlst noch einmal in aller Ruhe.';
+
+  @override
+  String handgriff_kuh_tipp_name(String name) {
+    return '$name kann es nicht sein.';
+  }
+
+  @override
+  String handgriff_kuh_tipp_nur(String name) {
+    return 'Es bleibt nur ein Name übrig: $name.';
+  }
+
+  @override
+  String handgriff_kuh_ansage(String ruf, String wo) {
+    String _temp0 = intl.Intl.selectLogic(wo, {
+      'links': 'Links von dir.',
+      'rechts': 'Rechts von dir.',
+      'vorn': 'Vor dir.',
+      'other': 'Hinter dir.',
+    });
+    return 'Du hörst: $ruf. $_temp0';
+  }
+
+  @override
+  String get handgriff_schraffur_hilfe =>
+      'Reib mit dem Stift über das Blatt. Die Rillen bleiben weiß.';
+
+  @override
+  String get handgriff_schraffur_tipp =>
+      'Diese Zeile kommt schon durch. Reib weiter.';
+
+  @override
   String get handgriff_rohrpost_hilfe =>
       'Stell erst alle Weichen. Dann zieh für jede Büchse einmal am Hebel.';
 

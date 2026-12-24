@@ -219,7 +219,8 @@
      ],
      "gibt": [
       "f_kante"
-     ]
+     ],
+     "raetsel": "r_kante6"
     },
     {
      "id": "kruemel",
@@ -258,6 +259,7 @@
       "f_bund"
      ],
      "braucht": "m_brote_erlaubt",
+     "raetsel": "r_brot6",
      "fehlt": "Lejla hebt den Kochlöffel. Ohne ihre Erlaubnis kommst du hier nicht weiter. Frag sie nach den Broten."
     }
    ]
@@ -1267,6 +1269,227 @@
   }
  ],
  "raetsel": [
+  {
+   "id": "r_kante6",
+   "art": "handgriff",
+   "titel": "Die gesprungene Kante",
+   "text": [],
+   "hilfen": [
+    "Drei Fäden sind es, fein wie Spinnenbeine. Ohne Lupe siehst du nur Samt.",
+    "Links oben, in der Mitte und rechts unten."
+   ],
+   "geloest": [],
+   "szene": {
+    "titel": "Die gesprungene Kante",
+    "auftrag": "Etwas ist am Glas hängen geblieben. Such mit der Lupe.",
+    "handgriff": "nahaufnahme",
+    "grund": "samt",
+    "grundfarbe": "2C3F66",
+    "funde": [
+     {
+      "was": "faden",
+      "x": 30,
+      "y": 36,
+      "dreh": 18,
+      "gross": 0.7,
+      "farbe": "8E3355",
+      "sicht": "lupe",
+      "id": "f1",
+      "name": "Ein Wollfaden",
+      "text": "Beerenrot und weich. Er hängt genau an der schärfsten Stelle."
+     },
+     {
+      "was": "faden",
+      "x": 56,
+      "y": 50,
+      "dreh": -35,
+      "gross": 0.6,
+      "farbe": "8E3355",
+      "sicht": "lupe",
+      "id": "f2",
+      "name": "Noch einer",
+      "text": "Dieselbe Farbe. Hier wurde ein Ärmel sehr langsam und sehr vorsichtig herausgezogen."
+     },
+     {
+      "was": "faden",
+      "x": 74,
+      "y": 72,
+      "dreh": 70,
+      "gross": 0.55,
+      "farbe": "8E3355",
+      "sicht": "lupe",
+      "id": "f3",
+      "name": "Der dritte",
+      "text": "Er ist lang. Irgendwo in diesem Keller ribbelt sich gerade ein Mantel auf."
+     }
+    ],
+    "dinge": [
+     {
+      "was": "glassplitter",
+      "x": 42,
+      "y": 30,
+      "dreh": 25,
+      "id": "g1",
+      "text": "Vom Rand der Scheibe. Hier hat sie Sibel erwischt, und Sibel sie."
+     },
+     {
+      "was": "glassplitter",
+      "x": 66,
+      "y": 60,
+      "dreh": -60,
+      "gross": 0.8,
+      "id": "g2"
+     },
+     {
+      "was": "glassplitter",
+      "x": 24,
+      "y": 66,
+      "dreh": 110,
+      "gross": 0.7,
+      "id": "g3",
+      "text": "Ein leerer Fleck daneben. Das fehlende Stück liegt seit eins in deinem Notizbuch."
+     },
+     {
+      "was": "zettel",
+      "x": 80,
+      "y": 26,
+      "dreh": 8,
+      "id": "schild",
+      "text": "„Bitte nicht berühren.“ Es ist umgefallen. Aus Scham, vermutlich."
+     },
+     {
+      "was": "kruemel",
+      "x": 48,
+      "y": 82,
+      "id": "kruemel",
+      "text": "Roggen mit Kümmel."
+     }
+    ]
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_brot6",
+   "art": "handgriff",
+   "titel": "Elf Brote",
+   "text": [],
+   "hilfen": [
+    "Jedes Brot lässt sich mit dem Finger wegschieben.",
+    "Unter den dreien in der Mitte klimpert es."
+   ],
+   "geloest": [],
+   "szene": {
+    "titel": "Elf Brote",
+    "auftrag": "Schieb die Brote vorsichtig beiseite. Lejla sieht zu.",
+    "handgriff": "nahaufnahme",
+    "grund": "leinen",
+    "rahmen": "kiste",
+    "funde": [
+     {
+      "was": "schluesselbund",
+      "x": 54,
+      "y": 62,
+      "dreh": -20,
+      "gross": 1.2,
+      "id": "bund",
+      "name": "Neun Schlüssel",
+      "text": "Ganz unten, unter Roggen und Kümmel. Der Messingring ist noch warm vom Brot. Lejla lässt den Kochlöffel sinken."
+     }
+    ],
+    "dinge": [
+     {
+      "was": "brot",
+      "x": 52,
+      "y": 60,
+      "dreh": 12,
+      "gross": 1.5,
+      "lose": true,
+      "ueber": "bund",
+      "id": "b1",
+      "text": "„Das ist für Tisch eins“, sagt Lejla."
+     },
+     {
+      "was": "brot",
+      "x": 60,
+      "y": 66,
+      "dreh": -40,
+      "gross": 1.45,
+      "lose": true,
+      "ueber": "bund",
+      "id": "b2",
+      "text": "„Vorsicht. Das hat einen Namen“, sagt Lejla."
+     },
+     {
+      "was": "brot",
+      "x": 48,
+      "y": 55,
+      "dreh": 70,
+      "gross": 1.4,
+      "lose": true,
+      "ueber": "bund",
+      "id": "b3",
+      "text": "Noch lauwarm. Du beherrschst dich."
+     },
+     {
+      "was": "brot",
+      "x": 26,
+      "y": 26,
+      "dreh": -15,
+      "gross": 1.45,
+      "lose": true,
+      "id": "b4"
+     },
+     {
+      "was": "brot",
+      "x": 70,
+      "y": 26,
+      "dreh": 22,
+      "gross": 1.4,
+      "lose": true,
+      "id": "b5",
+      "text": "„Nicht drücken!“, sagt Lejla."
+     },
+     {
+      "was": "brot",
+      "x": 24,
+      "y": 52,
+      "dreh": 80,
+      "gross": 1.35,
+      "lose": true,
+      "id": "b6"
+     },
+     {
+      "was": "brot",
+      "x": 82,
+      "y": 48,
+      "dreh": -75,
+      "gross": 1.4,
+      "lose": true,
+      "id": "b7"
+     },
+     {
+      "was": "brot",
+      "x": 28,
+      "y": 80,
+      "dreh": 8,
+      "gross": 1.45,
+      "lose": true,
+      "id": "b8",
+      "text": "Hier fehlt eine Ecke. Damir pfeift und sieht an die Decke."
+     },
+     {
+      "was": "brot",
+      "x": 78,
+      "y": 82,
+      "dreh": -18,
+      "gross": 1.4,
+      "lose": true,
+      "id": "b9"
+     }
+    ]
+   },
+   "funde": {}
+  },
   {
    "id": "r_taschen",
    "art": "auswahl",

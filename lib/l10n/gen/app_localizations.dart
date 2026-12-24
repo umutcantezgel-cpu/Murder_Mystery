@@ -17081,6 +17081,96 @@ abstract class L {
   /// **'„Ich bin das nicht“, sagt jemand sehr höflich.'**
   String get handgriff_daneben_falsch;
 
+  /// Handgriff Blinde Kuh (mit verbundenen Augen fangen und erraten)
+  ///
+  /// In de, this message translates to:
+  /// **'Geh dorthin, wo du jemanden hörst, und greif zu.'**
+  String get handgriff_kuh_hilfe;
+
+  /// Handgriff Blinde Kuh (mit verbundenen Augen fangen und erraten)
+  ///
+  /// In de, this message translates to:
+  /// **'Wen hast du am Ärmel? Horch, fühl nach und sag den Namen.'**
+  String get handgriff_kuh_wer;
+
+  /// Handgriff Blinde Kuh (mit verbundenen Augen fangen und erraten)
+  ///
+  /// In de, this message translates to:
+  /// **'Horchen'**
+  String get handgriff_kuh_horchen;
+
+  /// Handgriff Blinde Kuh (mit verbundenen Augen fangen und erraten)
+  ///
+  /// In de, this message translates to:
+  /// **'Hand'**
+  String get handgriff_kuh_hand;
+
+  /// Handgriff Blinde Kuh (mit verbundenen Augen fangen und erraten)
+  ///
+  /// In de, this message translates to:
+  /// **'Ärmel'**
+  String get handgriff_kuh_aermel;
+
+  /// Handgriff Blinde Kuh (mit verbundenen Augen fangen und erraten)
+  ///
+  /// In de, this message translates to:
+  /// **'Kalt, rund und sehr geduldig. Das war eine Säule oder eine Wand.'**
+  String get handgriff_kuh_stoss;
+
+  /// Handgriff Blinde Kuh (mit verbundenen Augen fangen und erraten)
+  ///
+  /// In de, this message translates to:
+  /// **'Huch!'**
+  String get handgriff_kuh_huch;
+
+  /// Handgriff Blinde Kuh (mit verbundenen Augen fangen und erraten)
+  ///
+  /// In de, this message translates to:
+  /// **'„Falsch!“, ruft jemand und ist schon wieder weg.'**
+  String get handgriff_kuh_falsch;
+
+  /// Handgriff Blinde Kuh (mit verbundenen Augen fangen und erraten)
+  ///
+  /// In de, this message translates to:
+  /// **'Ganz in deiner Nähe hält jemand die Luft an und rührt sich nicht mehr.'**
+  String get handgriff_kuh_tipp;
+
+  /// Handgriff Blinde Kuh (mit verbundenen Augen fangen und erraten)
+  ///
+  /// In de, this message translates to:
+  /// **'Du horchst und fühlst noch einmal in aller Ruhe.'**
+  String get handgriff_kuh_tipp_tasten;
+
+  /// Handgriff Blinde Kuh (mit verbundenen Augen fangen und erraten)
+  ///
+  /// In de, this message translates to:
+  /// **'{name} kann es nicht sein.'**
+  String handgriff_kuh_tipp_name(String name);
+
+  /// Handgriff Blinde Kuh (mit verbundenen Augen fangen und erraten)
+  ///
+  /// In de, this message translates to:
+  /// **'Es bleibt nur ein Name übrig: {name}.'**
+  String handgriff_kuh_tipp_nur(String name);
+
+  /// Handgriff Blinde Kuh (mit verbundenen Augen fangen und erraten)
+  ///
+  /// In de, this message translates to:
+  /// **'Du hörst: {ruf}. {wo, select, links{Links von dir.} rechts{Rechts von dir.} vorn{Vor dir.} other{Hinter dir.}}'**
+  String handgriff_kuh_ansage(String ruf, String wo);
+
+  /// Handgriff Schraffur (durchgedrückte Schrift mit dem Bleistift freireiben)
+  ///
+  /// In de, this message translates to:
+  /// **'Reib mit dem Stift über das Blatt. Die Rillen bleiben weiß.'**
+  String get handgriff_schraffur_hilfe;
+
+  /// Handgriff Schraffur (durchgedrückte Schrift mit dem Bleistift freireiben)
+  ///
+  /// In de, this message translates to:
+  /// **'Diese Zeile kommt schon durch. Reib weiter.'**
+  String get handgriff_schraffur_tipp;
+
   /// Handgriff Rohrpost
   ///
   /// In de, this message translates to:

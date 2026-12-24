@@ -241,7 +241,8 @@
      "gibt": [
       "f_umschlag",
       "f_geheimzettel"
-     ]
+     ],
+     "raetsel": "r_asche4"
     }
    ]
   },
@@ -284,6 +285,17 @@
       "f_namen"
      ],
      "raetsel": "r_kassette"
+    },
+    {
+     "id": "umschlaege",
+     "text": "Die Umschläge herausnehmen",
+     "zeilen": [
+      "Du legst sie zurück, in derselben Reihenfolge. Wer weglaufen will, schreibt keine achtzehn Rückseiten."
+     ],
+     "wenn": [
+      "f_namen"
+     ],
+     "raetsel": "r_umschlaege4"
     }
    ]
   },
@@ -329,16 +341,17 @@
    "text": [
     "Er liegt neben der Spüle, mit einem Bleistiftstummel an einer Schnur. Das oberste Blatt ist leer, aber nicht ganz."
    ],
-   "gibt": [
-    "f_block"
-   ],
    "handgriffe": [
     {
      "id": "schraffieren",
      "text": "Mit dem Bleistift vorsichtig darüberreiben",
      "zeilen": [
       "Weiße Buchstaben tauchen auf. Herr Schneider sieht dir zu und sagt nichts. Seine Ohren werden rot."
-     ]
+     ],
+     "gibt": [
+      "f_block"
+     ],
+     "raetsel": "r_block4"
     }
    ]
   },
@@ -421,7 +434,16 @@
    "text": [
     "Punkt eins: Suppe. Punkt zwei: nicht streiten. Punkt drei ist durchgestrichen. Darunter steht: Doch streiten, aber leise."
    ],
-   "handgriffe": []
+   "handgriffe": [
+    {
+     "id": "nachschlag",
+     "text": "Pawels zweiten Sitzplan retten",
+     "zeilen": [
+      "Alle rücken um. Es klingt wie ein Möbelhaus im Erdbeben. Danach isst Ahmet drei Löffel Suppe, weil Lejla mitzählt."
+     ],
+     "raetsel": "r_suppe4"
+    }
+   ]
   },
   {
    "id": "vitrine4",
@@ -1390,6 +1412,322 @@
   }
  ],
  "raetsel": [
+  {
+   "id": "r_asche4",
+   "art": "handgriff",
+   "titel": "Unter der glatten Asche",
+   "text": [],
+   "hilfen": [
+    "Der Pinsel liegt unten in der Leiste. Streich die Asche weg.",
+    "Etwas Braunes liegt rechts unter der Mitte, etwas Kleines links oben."
+   ],
+   "geloest": [],
+   "szene": {
+    "titel": "Unter der glatten Asche",
+    "auftrag": "Nimm den Pinsel und leg frei, was hier versteckt ist.",
+    "handgriff": "nahaufnahme",
+    "grund": "metall",
+    "rahmen": "kiste",
+    "belag": "asche",
+    "funde": [
+     {
+      "was": "kuvert",
+      "x": 56,
+      "y": 58,
+      "dreh": -17,
+      "gross": 1.25,
+      "farbe": "A9804F",
+      "sicht": "pinsel",
+      "id": "umschlag",
+      "name": "Ein brauner Umschlag",
+      "text": "Er ist nicht einmal angesengt. Wer ihn hier versteckt hat, wollte gar nichts verbrennen."
+     },
+     {
+      "was": "streichholz",
+      "x": 27,
+      "y": 33,
+      "dreh": 40,
+      "farbe": "A8402F",
+      "sicht": "pinsel",
+      "id": "holz",
+      "name": "Ein Streichholz",
+      "text": "Der Kopf ist noch dran. Jemand hat es in der Hand gehalten und es sich anders überlegt."
+     }
+    ],
+    "dinge": [
+     {
+      "was": "scheit",
+      "x": 76,
+      "y": 26,
+      "dreh": -30,
+      "gross": 1.1,
+      "id": "scheit",
+      "text": "Ein halbes Scheit. Es glimmt nicht mehr, es schmollt."
+     },
+     {
+      "was": "kohle",
+      "x": 30,
+      "y": 74,
+      "gross": 0.9,
+      "id": "kohle"
+     },
+     {
+      "was": "kohle",
+      "x": 80,
+      "y": 80,
+      "gross": 0.7,
+      "dreh": 60,
+      "id": "kohle2"
+     },
+     {
+      "was": "loeffel",
+      "x": 20,
+      "y": 54,
+      "dreh": 70,
+      "id": "loeffel",
+      "text": "Noch ein Teelöffel. Damir fragt seit gestern Abend danach."
+     }
+    ]
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_block4",
+   "art": "handgriff",
+   "titel": "Das leere Blatt",
+   "text": [],
+   "hilfen": [
+    "Reib in ruhigen Bahnen, von einem Rand zum anderen.",
+    "Tipp danach auf die Wörter, die etwas verraten."
+   ],
+   "geloest": [],
+   "szene": {
+    "titel": "Das leere Blatt",
+    "auftrag": "Leg den Bleistift flach an und reib über das Blatt.",
+    "handgriff": "schraffur",
+    "format": "quer",
+    "text": "Vitrine,\neine Scheibe.\nZahle ich selbst.",
+    "gruss": "Schneider",
+    "stellen": [
+     {
+      "id": "scheibe",
+      "name": "Eine Scheibe",
+      "text": "Oben in der Ecke der Vitrine ist das Glas neuer als der Rest. Jetzt weißt du, warum.",
+      "worte": "eine Scheibe"
+     },
+     {
+      "id": "selbst",
+      "name": "Der feste Strich",
+      "text": "So fest drückt nur jemand auf, der nicht möchte, dass darüber geredet wird.",
+      "worte": "Zahle ich selbst"
+     }
+    ]
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_umschlaege4",
+   "art": "handgriff",
+   "titel": "Umschläge mit Blümchen",
+   "text": [],
+   "hilfen": [
+    "Nimm einen Umschlag in die Hand und dreh ihn um."
+   ],
+   "geloest": [],
+   "szene": {
+    "titel": "Umschläge mit Blümchen",
+    "auftrag": "Sieh dir die Umschläge an. Von allen Seiten.",
+    "handgriff": "wenden",
+    "grund": "leinen",
+    "karten": [
+     {
+      "farbe": "e9dcc4",
+      "tinte": "3f5f7a",
+      "hand": -1,
+      "name": "Olli",
+      "vorn": "Für Olli",
+      "hinten": "Danke fürs Tragen.\nDu hast nie gefragt,\nwarum es so viel ist.",
+      "dazu": "In jedem Umschlag steckt der gleiche Zettel: Tut mir leid. Erklärung folgt. Vielleicht."
+     },
+     {
+      "farbe": "d9e4d4",
+      "tinte": "3f5f7a",
+      "hand": -1,
+      "name": "Aylin",
+      "vorn": "Für Aylin",
+      "hinten": "Bitte nachzählen.\nIch habe es\nviermal getan."
+     },
+     {
+      "farbe": "e6d3dc",
+      "tinte": "3f5f7a",
+      "hand": -1,
+      "name": "Can",
+      "vorn": "Für Can",
+      "hinten": "Nicht alles\nfür Farbe ausgeben."
+     },
+     {
+      "farbe": "d6deec",
+      "tinte": "3f5f7a",
+      "hand": -1,
+      "name": "Fatma",
+      "vorn": "Für Fatma",
+      "hinten": "War ein Versehen.\nBitte trotzdem\nbehalten.",
+      "dazu": "Die Klappe wurde zweimal zugeklebt."
+     },
+     {
+      "farbe": "efe2b8",
+      "tinte": "3f5f7a",
+      "hand": -1,
+      "name": "Tugba",
+      "vorn": "Für Tugba",
+      "hinten": "Ich weiß.\nStand nicht im Plan."
+     }
+    ]
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_suppe4",
+   "art": "handgriff",
+   "titel": "Nachschlag",
+   "text": [],
+   "hilfen": [
+    "Fang mit den beiden Kopfenden an. Eins gehört Lejla.",
+    "Olli sitzt Lejla gegenüber, und Wojtek lehnt neben ihm."
+   ],
+   "geloest": [],
+   "szene": {
+    "titel": "Nachschlag",
+    "auftrag": "Setz alle so, dass sie in Ruhe zu Ende essen können.",
+    "handgriff": "tischordnung",
+    "grund": "dielen",
+    "oben": 3,
+    "unten": 3,
+    "links": 1,
+    "rechts": 1,
+    "gaeste": [
+     {
+      "id": "olli"
+     },
+     {
+      "id": "kaan"
+     },
+     {
+      "id": "ahmet"
+     },
+     {
+      "id": "aylin"
+     },
+     {
+      "id": "leyla"
+     },
+     {
+      "id": "schneider"
+     },
+     {
+      "id": "emine"
+     },
+     {
+      "id": "fatma"
+     }
+    ],
+    "marken": [
+     {
+      "id": "topf",
+      "name": "Suppentopf",
+      "bei": [
+       3
+      ]
+     },
+     {
+      "id": "lampe",
+      "name": "Lampe",
+      "bei": [
+       5
+      ]
+     }
+    ],
+    "regeln": [
+     {
+      "art": "bei",
+      "wer": [
+       "leyla",
+       "topf"
+      ],
+      "text": "Lejla sitzt am Suppentopf. Darüber wird nicht verhandelt."
+     },
+     {
+      "art": "gegenueber",
+      "wer": [
+       "olli",
+       "leyla"
+      ],
+      "text": "Olli braucht ein Kopfende, wegen der Knie."
+     },
+     {
+      "art": "neben",
+      "wer": [
+       "kaan",
+       "olli"
+      ],
+      "text": "Wojtek schläft an Ollis Schulter. Die beiden bleiben zusammen."
+     },
+     {
+      "art": "zwischen",
+      "wer": [
+       "ahmet",
+       "leyla",
+       "fatma"
+      ],
+      "text": "Ahmet will zwischen Lejla und Fatma. Da fragt ihn keiner etwas."
+     },
+     {
+      "art": "bei",
+      "wer": [
+       "schneider",
+       "lampe"
+      ],
+      "text": "Herr Schneider sitzt unter der Lampe. Er will sehen, was er isst."
+     },
+     {
+      "art": "nicht",
+      "wer": [
+       "aylin",
+       "ahmet"
+      ],
+      "text": "Aylin und Ahmet nicht nebeneinander. Das hatten wir schon."
+     },
+     {
+      "art": "nicht",
+      "wer": [
+       "fatma",
+       "schneider"
+      ],
+      "text": "Fatma bittet, nicht neben Herrn Schneider zu sitzen. Wegen der Zugluft, sagt sie."
+     },
+     {
+      "art": "neben",
+      "wer": [
+       "emine",
+       "fatma"
+      ],
+      "text": "Emine will neben Fatma. Sie sagt nicht, warum."
+     }
+    ],
+    "ende": "Acht Leute, acht Stühle, kein Streit. Erst beim Essen fällt es dir auf: Fatma sitzt jetzt nicht neben Herrn Schneider. Sie sitzt ihm genau gegenüber. Und sie sieht nur auf ihren Teller.",
+    "loesung": {
+     "olli": 7,
+     "kaan": 6,
+     "ahmet": 2,
+     "aylin": 4,
+     "leyla": 3,
+     "schneider": 5,
+     "emine": 0,
+     "fatma": 1
+    }
+   },
+   "funde": {}
+  },
   {
    "id": "r_geheim",
    "art": "scheibe",

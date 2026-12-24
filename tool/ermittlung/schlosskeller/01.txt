@@ -1,4 +1,4 @@
-@kapitel minuten=40 start=saalmitte zeit=abend ende=ereignis:dunkel
+@kapitel minuten=50 start=saalmitte zeit=abend ende=ereignis:dunkel
 # Die blinde Kuh
 = Blind Man’s Buff
 * Ein Fest im Keller, und niemand sagt dir, warum du eingeladen bist.
@@ -171,7 +171,7 @@ Ein grauer Kasten neben der Hoftür. Obenauf liegt eine Lesebrille, mit Staub au
 = The arched door to the tower
 Trauben, Ranken und ein geschnitzter Vogel. Quer über den Vogel läuft eine Schramme. Jemand hat sie mit braunem Wachs gefüllt, und zwar mit viel Liebe und wenig Ahnung.
 = Grapes, vines and a carved bird. A scratch runs right across the bird. Somebody has filled it with brown wax, with much love and little skill.
-+griff beschlag
++griff beschlag raetsel=r_boden1
 # Auf dem Boden suchen
 = Search the floor
 Ein kleiner Eisenbeschlag liegt hinter der Fußleiste. Du legst ihn aufs Fensterbrett. Irgendwann wird sich jemand freuen.
@@ -272,12 +272,23 @@ Zwanzig Jacken an acht Haken. Physikalisch ist das nicht zu erklären.
 Eiche, Eisen und ein Schloss, das älter ist als die Straße davor. Abgeschlossen. Den einzigen Schlüssel trägt Herr Schneider am Gürtel.
 = Oak, iron and a lock older than the road outside. Locked. The only key hangs from Mr. Schneider’s belt.
 
+@stelle generalprobe ort=geburtstagsplatz wenn=ereignis:zehn,!ereignis:kurz_vor
+# Ein Stuhl, halb geschmückt
+= A chair, half decorated
+Tugba wickelt eine Girlande um die Lehne. Über ihrem Arm hängt eine schwarze Binde. „Generalprobe“, sagt sie. „Alle rennen, keiner kichert, du fängst.“
+= Tugba is winding a garland around the back of the chair. A black blindfold hangs over her arm. “Dress rehearsal,” she says. “Everybody runs, nobody giggles, you catch.”
++griff ueben raetsel=r_kuh1 gibt=m_kuh1
+# Dir zur Probe die Augen verbinden lassen
+= Let her blindfold you for practice
+Tugba nimmt dir die Binde ab und macht einen Haken in die Luft. „Perfekt. Um Mitternacht darfst du aber niemanden erkennen. Das ist der schwierige Teil.“
+= Tugba takes off your blindfold and ticks a box in the air. “Perfect. But at midnight you mustn’t recognise anyone. That’s the hard part.”
+
 @stelle handykorb ort=am_handykorb wenn=ereignis:kurz_vor
 # Der Handykorb
 = The phone basket
 Neunzehn Handys in einem Brotkorb. Sie leuchten abwechselnd auf wie nervöse Fische. Empfang hat hier unten keines.
 = Nineteen phones in a bread basket. They light up in turn like nervous fish. None of them has a signal down here.
-+griff eule gibt=f_eule
++griff eule raetsel=r_korb1 gibt=f_eule
 # Die Hüllen ansehen
 = Look at the cases
 Eine Hülle ist signalgelb. Darauf klebt eine runde Eule. Du hast sie diese Woche schon einmal gesehen.
@@ -349,6 +360,136 @@ Die Schneider
 = Locksmiths and key, scribes and quill. The rest follows.
 ! „Und die Schere ganz unten rechts“, sagt Herr Schneider. „Weil die Schneider am wenigsten gezahlt haben. So war das schon immer.“
 = “And the scissors right at the bottom,” says Mr. Schneider. “Because the tailors paid the least. It was ever thus.”
+
+@raetsel r_kuh1 art=handgriff
+# Generalprobe
+= Dress rehearsal
+Fang alle vier und errate, wen du am Ärmel hast.
+= Catch all four and guess whose sleeve you are holding.
+$ handgriff: "blindekuh"
+$ auch: ["tim","selin","aylin"]
++gast baran klang=regung_summen
+# Bumm, tss
+= Boom, tss
+- Bumm, tss, bumm. Es kommt aus zwei großen Kopfhörern.
+= Boom, tss, boom. It is coming from two big headphones.
+- Die Finger trommeln auf deiner Handfläche einfach weiter.
+= The fingers simply go on drumming on your palm.
+- Ein Kabel, zweimal um den Ellenbogen gewickelt.
+= A cable, wound twice around the elbow.
+! „Nö, der bin ich nicht. Aber der Takt hat gestimmt!“
+= “Nope, that’s not me. But you got the beat right!”
+> Erwischt! Dabei war ich so leise. Also leise für meine Verhältnisse.
+= Got me! And I was being so quiet. Well, quiet for me.
++gast olli klang=regung_stuhl
+# Knarz
+= Creak
+- Jemand atmet, sehr weit über deinem Kopf.
+= Somebody is breathing, a long way above your head.
+- Eine riesige Hand. Sie hält deine so vorsichtig, als wäre sie aus Zucker.
+= A huge hand. It holds yours as carefully as if it were made of sugar.
+- Ein hochgekrempelter Ärmel. Daran klebt etwas Staubiges, vielleicht Kalk.
+= A rolled-up sleeve. Something dusty is sticking to it, perhaps plaster.
+! „Nee. Aber danke. Für den hat mich noch nie jemand gehalten.“
+= “Nope. But thanks. Nobody has ever taken me for that one before.”
+> Ich hab versucht, klein zu sein. Das klappt nie.
+= I tried to be small. It never works.
++gast can klang=szene_einerlacht
+# Hihi
+= Hee hee
+- Jemand hält die Luft an und kichert trotzdem.
+= Somebody is holding their breath and giggling anyway.
+- Nur eine Hand. Die andere bleibt in der Bauchtasche.
+= Only one hand. The other one stays in the front pocket.
+- Ein weicher Pulli. In der Bauchtasche wölbt sich etwas Glattes mit zwei Löchern.
+= A soft hoodie. Something smooth with two holes in it is bulging in the front pocket.
+! „Falsch! Ich bin Luft! Ich bin gar nicht hier!“
+= “Wrong! I’m thin air! I’m not here at all!”
+> Mist. Du hast nichts gefühlt, ja? In der Tasche ist nichts. Und es ist eine Überraschung.
+= Drat. You didn’t feel anything, right? There’s nothing in that pocket. And it’s a surprise.
++gast fatma klang=szene_bleistift
+# Kritz, kritz
+= Scritch, scratch
+- Ein Bleistift auf Papier. Sogar beim Spielen zeichnet hier jemand weiter.
+= A pencil on paper. Somebody goes on drawing even during a game.
+- Schmale Finger. Am mittleren sitzt eine harte kleine Stelle, wie vom vielen Schreiben.
+= Slim fingers. There is a hard little spot on the middle one, as if from a lot of writing.
+- Weiche Wolle. Quer über der Schulter liegt ein breiter, gewebter Gurt. Die Tasche daran ist schwer.
+= Soft wool. A broad woven strap runs across the shoulder. The bag on it is heavy.
+! „Leider nein. Aber dein Gesicht gerade hätte ich gern gezeichnet.“
+= “Afraid not. But I’d have loved to draw your face just now.”
+> Gut geraten. Jetzt muss ich, also, ich hole mir noch etwas Gebäck.
+= Well guessed. Now I have to, well, I’m going to get another pastry.
+? Such dir ein einziges Geräusch aus und geh geradewegs darauf zu.
+= Pick a single sound and walk straight towards it.
+? Wer zweimal entwischt ist, bleibt beim dritten Mal stehen.
+= Anyone who has slipped away twice stands still the third time.
+? Horchen, Hand und Ärmel zusammen passen immer nur auf eine Person.
+= Listening, hand and sleeve together only ever fit one person.
+! Vier von vier. Olli klatscht, es klingt wie zwei Bretter. Fatma ist schon weg. Can auch, mit einer Hand in der Bauchtasche.
+= Four out of four. Olli claps, and it sounds like two planks. Fatma has already gone. So has Can, with one hand in his front pocket.
+
+@raetsel r_boden1 art=handgriff
+# Hinter der Fußleiste
+= Behind the skirting board
+Da unten glänzt etwas. Leuchte in den Spalt.
+= Something is glinting down there. Shine a light into the gap.
+$ handgriff: "nahaufnahme"
+$ grund: "stein"
+$ licht: "dunkel"
++fund beschlag was=beschlag x=71 y=66 dreh=24
+# Ein eiserner Beschlag
+= An iron fitting
+Eine kleine Ranke mit zwei Nagellöchern. Sie ist von der Bogentür abgeplatzt, und zwar erst vor Kurzem.
+= A small vine with two nail holes. It has come off the arched door, and only recently.
++ding knopf was=knopf x=28 y=34
+Ein Hornknopf. Er ist nicht aus diesem Jahrhundert.
+= A horn button. It is not from this century.
++ding netz was=spinnwebe x=84 y=22 gross=1.4
++ding feder was=feder x=22 y=74
+Eine Taubenfeder. Hier unten gibt es keine Tauben.
+= A pigeon feather. There are no pigeons down here.
++ding splitter was=splitter x=54 y=48
+Helles Eichenholz, frisch gesplittert.
+= Pale oak, freshly splintered.
+? Der Beschlag ist aus Eisen. Er glänzt nur, wenn das Licht genau darauf fällt.
+= The fitting is made of iron. It only shines when the light falls right on it.
+
+@raetsel r_korb1 art=handgriff
+# Neunzehn Handys
+= Nineteen phones
+Schieb die Handys beiseite. Ganz unten leuchtet etwas Gelbes.
+= Push the phones aside. Something yellow is shining at the bottom.
+$ handgriff: "nahaufnahme"
+$ grund: "leinen"
+$ rahmen: "kiste"
++fund eule was=eulenhandy x=56 y=54 dreh=-14 gross=1.15
+# Eine signalgelbe Hülle
+= A bright yellow case
+Darauf klebt eine runde Eule mit weit offenem Schnabel. Milo hatte genau so eine auf seinem Heft.
+= A round owl with its beak wide open is stuck on it. Milo had one just like it on his exercise book.
++ding a was=handy x=50 y=48 dreh=22 lose=ja ueber=eule farbe=6A3B4E
+Barans. Es brummt im Takt.
+= Baran’s. It hums in time.
++ding b was=handy x=63 y=60 dreh=-38 lose=ja ueber=eule farbe=3F6B5C
+Azras. Auf der Hülle klebt ein Preisschild: drei Euro.
+= Azra’s. There is a price tag on the case: three euros.
++ding c was=handy x=56 y=42 dreh=80 lose=ja ueber=eule farbe=B98A3E
+Joannas. Es hat heute schon vierhundert Bilder gemacht und ist ganz warm.
+= Joanna’s. It has taken four hundred pictures today and is quite warm.
++ding d was=handy x=24 y=30 dreh=12 lose=ja farbe=2E3440
+Tims. Es ist mit Klebeband repariert, mit weihnachtlichem.
+= Tim’s. It has been mended with sticky tape, Christmas tape.
++ding e was=handy x=80 y=28 dreh=-60 lose=ja farbe=8C95A3
+Aylins. In der Hülle steckt eine Fahrkarte, sauber gefaltet.
+= Aylin’s. A train ticket is tucked into the case, neatly folded.
++ding f was=handy x=30 y=74 dreh=48 lose=ja farbe=A9566B
++ding g was=handy x=82 y=76 dreh=5 lose=ja farbe=4A5B8C
++ding kruste was=brot x=18 y=52 gross=0.55
+Ein Rest vom Brot. Der Korb hatte bis eben einen anderen Beruf.
+= A bit of leftover bread. Until just now the basket had a different job.
+? Man kann die Handys mit dem Finger wegschieben.
+= You can push the phones away with a finger.
 
 // ------------------------------------------------------------- Gespräche
 @gespraech selin
@@ -756,6 +897,13 @@ murat: Kann man das warmhalten?
 = The glasses are in the tower passage on top of the key cabinet. Ask him about them first.
 ? Bring ihm die Brille, sprich mit Aylin im Ostsaal und sieh dir den Kerzenständer an der Anrichte an.
 = Bring him the glasses, talk to Aylin in the east hall and look at the candlestick on the sideboard.
+@ziel z_probe wenn=ereignis:zehn fertig=m_kuh1
+# Tugba will die Blinde Kuh einmal proben.
+= Tugba wants to rehearse blind man’s buff.
+? Sie wartet im Ostsaal, hinten rechts, bei einem Stuhl mit halber Girlande.
+= She is waiting in the east hall, at the back on the right, by a chair with half a garland.
+? Lass dir die Augen verbinden und fang alle vier.
+= Let her blindfold you and catch all four.
 @ziel z_kamin wenn=ereignis:kamin fertig=m_klappe
 # Der Kaminsaal ist voller Ruß. Tu etwas!
 = The fireplace hall is full of soot. Do something!
@@ -782,7 +930,7 @@ Dann macht jemand das Licht wieder an, und er tut sofort so, als habe er nur etw
 schneider: So. Das sind die einzigen echten. Wer pustet, fliegt.
 = Right. Those are the only real ones. Anyone who blows gets thrown out.
 
-@ereignis elf wenn=m_brille_zurueck,f_quittung,f_kerzen gibt=f_streit_olli
+@ereignis elf wenn=m_brille_zurueck,f_quittung,f_kerzen,m_kuh1 gibt=f_streit_olli
 # Elf Uhr
 = Eleven o’clock
 An der Theke wird es laut. Alle Gespräche hören gleichzeitig auf, wie bei einer Schallplatte, von der jemand die Nadel nimmt.

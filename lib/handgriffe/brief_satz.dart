@@ -87,6 +87,13 @@ class BriefSatz {
     ];
   }
 
+  /// Wo geschrieben steht, ein Kasten je Zeile von oben nach unten (Maße des Blatts).
+  List<Rect> get zeilen => [
+    for (final (p, oben) in [if (_kopf case final k?) (k, _oben), (_text, _textOben), if (_gruss case final g?) (g, _textOben + _text.height + _abstand)])
+      for (final m in p.computeLineMetrics())
+        if (m.width > 0) Rect.fromLTWH(_links + m.left, oben + m.baseline - m.ascent, m.width, m.height).scale(1 / _k),
+  ];
+
   /// Ob an dieser Stelle überhaupt Text steht.
   bool aufText(Offset q) => Rect.fromLTWH(_links, _textOben, _text.width, _text.height).contains(q * _k);
 
@@ -95,4 +102,8 @@ class BriefSatz {
     _gruss?.dispose();
     _text.dispose();
   }
+}
+
+extension on Rect {
+  Rect scale(double k) => Rect.fromLTRB(left * k, top * k, right * k, bottom * k);
 }

@@ -237,7 +237,8 @@
      ],
      "gibt": [
       "f_farbtopf"
-     ]
+     ],
+     "raetsel": "r_jacke3"
     },
     {
      "id": "schwarz",
@@ -265,6 +266,20 @@
      "gibt": [
       "f_taktik"
      ]
+    },
+    {
+     "id": "zeynep_holen",
+     "text": "Zeynep herwinken und dich neben sie setzen",
+     "zeilen": [
+      "Sie nimmt etwas vom Hals und legt es dir in die Hand. Eine Trillerpfeife, noch warm. „Für den Rest der Nacht pfeifst du“, sagt sie. „Du vergisst es nicht.“"
+     ],
+     "gibt": [
+      "m_pfeife"
+     ],
+     "wenn": [
+      "f_taktik"
+     ],
+     "raetsel": "r_zeynep3"
     }
    ]
   },
@@ -1543,6 +1558,162 @@
   }
  ],
  "raetsel": [
+  {
+   "id": "r_jacke3",
+   "art": "handgriff",
+   "titel": "Cans Jackentasche",
+   "text": [],
+   "hilfen": [
+    "Unter etwas Orangefarbenem schimmert es grün.",
+    "Schieb die Socke mit dem Finger weg. Mit nur einem Finger."
+   ],
+   "geloest": [],
+   "szene": {
+    "titel": "Cans Jackentasche",
+    "auftrag": "Hier drin leuchtet etwas. Such es zwischen den Sachen.",
+    "handgriff": "nahaufnahme",
+    "grund": "samt",
+    "grundfarbe": "4A3A66",
+    "funde": [
+     {
+      "was": "flaeschchen",
+      "x": 60,
+      "y": 60,
+      "dreh": -24,
+      "farbe": "B9E8A4",
+      "gross": 1.1,
+      "id": "topf",
+      "name": "Ein offenes Töpfchen",
+      "text": "Die Farbe ist noch nass. Der Deckel fehlt. Can hat an fast alles gedacht."
+     }
+    ],
+    "dinge": [
+     {
+      "was": "socken",
+      "x": 58,
+      "y": 57,
+      "dreh": 18,
+      "gross": 1.35,
+      "lose": true,
+      "ueber": "topf",
+      "farbe": "D9743A",
+      "id": "socke",
+      "text": "Eine einzelne Fußballsocke. Die andere hat er vermutlich an."
+     },
+     {
+      "was": "fahrkarte",
+      "x": 28,
+      "y": 34,
+      "dreh": -14,
+      "lose": true,
+      "id": "karte",
+      "text": "Eine Fahrkarte vom Oktober. Er hebt alles auf."
+     },
+     {
+      "was": "stulle",
+      "x": 78,
+      "y": 30,
+      "dreh": 30,
+      "gross": 0.8,
+      "lose": true,
+      "id": "stulle",
+      "text": "Eine Reservestulle. Sie leuchtet an einer Ecke. Besser nicht."
+     },
+     {
+      "was": "radiergummi",
+      "x": 30,
+      "y": 66,
+      "dreh": 52,
+      "lose": true,
+      "id": "gummi",
+      "text": "Ein Radiergummi in Form eines Fußballs. Fast."
+     },
+     {
+      "was": "muenze",
+      "x": 44,
+      "y": 80,
+      "lose": true,
+      "id": "geld"
+     },
+     {
+      "was": "zettel",
+      "x": 78,
+      "y": 82,
+      "dreh": -8,
+      "lose": true,
+      "id": "zettel",
+      "text": "„Pappe, Farbe, Gummiband, keine Panik“, steht darauf. Alles ist abgehakt, nur das Letzte nicht."
+     }
+    ]
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_zeynep3",
+   "art": "handgriff",
+   "titel": "Auf der Ersatzbank",
+   "text": [],
+   "hilfen": [],
+   "geloest": [],
+   "szene": {
+    "titel": "Auf der Ersatzbank",
+    "auftrag": "Zeynep hat die Arme verschränkt. Rede mit ihr.",
+    "handgriff": "befragen",
+    "person": "zeynep",
+    "schritte": [
+     {
+      "art": "ton",
+      "miene": "misstrauisch",
+      "text": "Mein Mandant sagt nichts mehr. Und ich auch nicht. Kommt das jetzt in deinen Bericht?",
+      "antworten": [
+       {
+        "gut": 2,
+        "miene": "traurig",
+        "text": "„Ich frage nicht nach ihm. Ich frage nach dir.“",
+        "antwort": "Sie macht den Mund auf und wieder zu. Damit hat ihre Verteidigung nicht gerechnet."
+       },
+       {
+        "gut": 1,
+        "miene": "ruhig",
+        "text": "„Der Plan war gut. Schöne Pfeile.“",
+        "antwort": "„Danke“, sagt sie. „Die Pfeile sind immer gut. Es liegt nie an den Pfeilen.“"
+       },
+       {
+        "gut": 0,
+        "miene": "aergerlich",
+        "text": "„Also hast du ihn angestiftet.“",
+        "antwort": "Sie greift in die Jackentasche und zeigt dir eine Gelbe Karte. Eine echte. Sie hat immer eine dabei."
+       }
+      ]
+     },
+     {
+      "art": "gesicht",
+      "saetze": [
+       {
+        "miene": "ruhig",
+        "text": "Ich stand am Bogen. Da vorne. Von da sieht man die ganze Theke."
+       },
+       {
+        "miene": "freundlich",
+        "text": "Er war so aufgeregt, er hat vorher dreimal seine Maske falsch herum aufgesetzt."
+       },
+       {
+        "miene": "ruhig",
+        "verrat": "traurig",
+        "text": "Dass ich nicht gepfiffen habe, ist mir ehrlich gesagt egal."
+       },
+       {
+        "miene": "freundlich",
+        "text": "In einer Woche lachen wir alle darüber."
+       }
+      ],
+      "antwort": "„Ist mir nicht egal“, sagt sie. „Ich trage das Ding seit neun Jahren um den Hals. Und beim einzigen Mal, wo es wichtig war, hatte ich keine Luft.“"
+     }
+    ],
+    "satz": "Wenn ich gepfiffen hätte, wäre er stehen geblieben. Can bleibt immer stehen, wenn ich pfeife."
+   },
+   "funde": {}
+  },
   {
    "id": "r_tasche",
    "art": "schloss",
