@@ -486,6 +486,8 @@ class MordakteGame extends Game with KeyboardEvents {
       }
       if (best != null) return best;
     }
+    // Um Personen herum ist Platz zum Danebentippen, aber nicht auf dem Möbel, vor dem sie stehen und an dem es etwas gibt.
+    final moebelort = _dingUnter(local, nurOrte: true);
     final ext = _ext;
     for (final n in _world?.npcs ?? const <NpcView>[]) {
       if (!n.alive || (ext != null && ext.npcAktion(n.id) == null) || _heimlich(n.id) != null) continue;
@@ -498,7 +500,7 @@ class MordakteGame extends Game with KeyboardEvents {
       final t = ((local.dy - kopf.dy) / (fuss.dy - kopf.dy)).clamp(0.0, 1.0);
       final p = Offset.lerp(kopf, fuss, t)!;
       final d = (local - p).distance;
-      if (d < 26 * _zoom + 10 && d < bestD) {
+      if (d < (moebelort == null ? 26 * _zoom + 10 : 12 * _zoom) && d < bestD) {
         bestD = d;
         best = (n.id, Offset(nx, ny));
       }
@@ -522,19 +524,29 @@ class MordakteGame extends Game with KeyboardEvents {
       }
     }
     if (best != null) return best;
-    // Freie Möbel und Türen: nur, wer den Körper trifft, meint das Ding und
-    // nicht den Boden davor. Was weiter vorn steht, gewinnt.
-    final dinge = _dingSzene;
-    final welt = _scene;
+    return _dingUnter(local);
+  }
+
+  /// Freie Möbel und Türen: nur, wer den Körper trifft, meint das Ding und
+  /// nicht den Boden davor. Was weiter vorn steht, gewinnt. Gehört zum Möbel
+  /// ein Ort, an dem es noch etwas gibt, ist der gemeint.
+  (String, Offset)? _dingUnter(Offset local, {bool nurOrte = false}) {
+    final dinge = _dingSzene, welt = _scene, s = session.scenario, sitzung = session;
+    if (dinge == null || welt == null || s == null) return null;
+    final orte = sitzung is SzenenMoebelorte ? sitzung as SzenenMoebelorte : null;
+    if (nurOrte && orte == null) return null;
+    (String, Offset)? best;
     var vorn = -1.0;
-    for (final d in dinge == null || welt == null ? const <StaticDrawable>[] : [...welt.propAt.values, ...welt.doors]) {
+    for (final d in [...welt.propAt.values, ...welt.doors]) {
       final p = Pt(d.x, d.y);
-      if (d.depth <= vorn || dinge!.dingAktion(p.x, p.y) == null || _nebelSicht(p.x + 0.5, p.y + 0.5) < 0.5) continue;
-      final m = bild(p.x + 0.5, p.y + 0.5), oben = _dingHoehe(d) * Iso.unitZ * _zoom;
+      if (d.depth <= vorn || _nebelSicht(p.x + 0.5, p.y + 0.5) < 0.5) continue;
+      final m = worldToScreen(p.x + 0.5, p.y + 0.5), oben = _dingHoehe(d) * Iso.unitZ * _zoom;
       final seite = (local.dx - m.dx).abs();
       if (seite > Iso.halfW * 0.8 * _zoom || local.dy > m.dy + (Iso.halfH * _zoom - seite * 0.5) || local.dy < m.dy - oben - (Iso.halfH * _zoom - seite * 0.5)) continue;
+      final ort = s.hotspotById[orte?.ortAmMoebel(p.x, p.y)];
+      if (ort == null && (nurOrte || dinge.dingAktion(p.x, p.y) == null)) continue;
       vorn = d.depth;
-      best = (_dingKennung(p.x, p.y), Offset(p.x + 0.5, p.y + 0.5));
+      best = ort == null ? (_dingKennung(p.x, p.y), Offset(p.x + 0.5, p.y + 0.5)) : (ort.id, Offset(ort.x + 0.5, ort.y + 0.5));
     }
     return best;
   }
@@ -876,6 +888,10 @@ class MordakteGame extends Game with KeyboardEvents {
   /// Restliche Wegpunkte des Tippwegs; `null` ohne Tippweg (Tests).
   @visibleForTesting
   List<Offset>? get tippWeg => _tippWeg == null ? null : List.unmodifiable(_tippWeg!);
+
+  /// Kennung der Person, Stelle oder des Möbels unter einem Klick (Tests).
+  @visibleForTesting
+  String? zielUnter(Offset local) => _tippZiel(local)?.$1;
 
   /// Musste der laufende oder letzte Tippweg nach einem Hängen neu geplant werden? (Tests)
   @visibleForTesting
@@ -2050,7 +2066,8 @@ class MordakteGame extends Game with KeyboardEvents {
             name: sus?.name.resolve() ?? n.id,
           ),
           dist(_px, _py, nx, ny),
-          -0.05,
+          // Steht jemand, der nichts Neues weiß, genau vor einem Fund, geht der Fund vor.
+          session is SzenenMoebelorte && ext is SzenenWahl && !(ext as SzenenWahl).wahl.containsKey(n.id) ? 0.6 : -0.05,
         );
       }
       for (final it in cv.items) {

@@ -20,7 +20,7 @@ import 'stand.dart';
 /// Die Spielwelt eines Ermittlungskapitels: frei begehbar, mit den Stellen und
 /// Personen des Kapitels. Laufen, Antippen, Tasten und Controller erledigt der
 /// Renderer; wer angesprochen oder untersucht wird, meldet [onZiel].
-class ErmittlungsKarte extends WeltSzene implements GefuehrteSzene, SzenenEbenen {
+class ErmittlungsKarte extends WeltSzene implements GefuehrteSzene, SzenenEbenen, SzenenMoebelorte {
   ErmittlungsKarte(PartyDaten daten, this.stand, {required this.onZiel, this.onDing, this.runde}) : super(daten, const _KeinAbend()) {
     _welt = _baue();
     // Der Stand kann von einer älteren Karte stammen: Wer jetzt in einer Wand stünde, beginnt am Anfang.
@@ -125,10 +125,22 @@ class ErmittlungsKarte extends WeltSzene implements GefuehrteSzene, SzenenEbenen
       // Das längste gemeinsame Wort zählt am meisten: „Dein Schreibtisch“ meint nicht „Dein Stuhl“.
       final wort = e.name.toLowerCase().split(RegExp('[^a-zäöüß]+')).where((w) => w.length > 3 && titel.contains(w)).fold(0, (l, w) => math.max(l, w.length));
       if (d >= (wort > 0 ? 3.3 : 1.7) || g.raumAn(x, y)?.id != raum) continue;
-      final w = wort > 0 ? d - 1.6 - wort * 0.1 : d;
+      // Eine Liste liegt eher auf dem Tisch als auf dem Stuhl davor.
+      final w = wort > 0 ? d - 1.6 - wort * 0.1 : (e.name.toLowerCase().contains('stuhl') ? d + 1 : d);
       if (w < wert) (best, wert) = (Offset(x, y), w);
     }
     return best ?? Offset(p.$1, p.$2);
+  }
+
+  /// Wer die Briefkästen anklickt, meint den Zettel daran, auch wenn dessen Platz davor liegt und dort jemand steht.
+  @override
+  String? ortAmMoebel(int x, int y) {
+    if (_still || entsorgt) return null;
+    final hier = Offset(x + 0.5, y + 0.5);
+    for (final s in stand.stellen) {
+      if (stand.offen(s) && _mitteVon(s) == hier) return s.id;
+    }
+    return null;
   }
 
   /// Wo eine Stelle in einem Fenster dieser Größe liegt, wenn die Kamera auf sie und den Detektiv

@@ -70,4 +70,33 @@ void main() {
     expect(belegt.last, (0, fakt));
     expect(t.takeException(), isNull);
   });
+
+  for (final (groesse, was) in [(const Size(1280, 720), 'Laptop'), (const Size(1920, 1080), 'Full HD')]) {
+    testWidgets('$was: Die Sätze beginnen unter der Überschrift, auch wenn sie zwei Zeilen braucht', (t) async {
+      final kapitel = Kapitel({
+        'format': 'ermittlung/1', 'id': 'k', 'akte': 'siegel', 'nr': 1, 'titel': 'T', 'untertitel': '', 'minuten': 1,
+        'start': 'a',
+        'verhoere': [
+          {
+            'id': 'v', 'person': 'p', 'titel': 'Frau Sommerfeld, das blaue Band und der Montag',
+            'runden': [
+              {'hilfe': 'H', 'behauptungen': [for (var i = 0; i < 4; i++) {'text': 'Ich habe an diesem Abend niemanden gesehen, und mich hat auch niemand gesehen, das sage ich zum $i. Mal.'}]},
+            ],
+          },
+        ],
+      });
+      final s = ErmittlungsStand(kapitel, gemeinsam: const {}, mitgebracht: const {});
+      await zeigeImThema(
+        t,
+        (_) => Scaffold(
+          body: VerhoerFenster(stand: s, verhoer: kapitel.verhoere.first, sprecher: (name: 'Frau Sommerfeld', rolle: '', look: LookDef.fromJson(const {})), onNachhaken: (_) {}, onWidersprechen: (_) {}, onBeleg: (_, _) {}, onZu: () {}),
+        ),
+        groesse: groesse,
+      );
+      await warte(t);
+      final runde = t.getRect(find.textContaining('Runde'));
+      expect(t.getRect(find.byKey(const ValueKey('satz-0'))).top, greaterThanOrEqualTo(runde.bottom));
+      expect(t.takeException(), isNull);
+    });
+  }
 }
