@@ -453,6 +453,15 @@ def handgriff(d, b, felder, kapitel):
         if t.typ == 'daneben' and szene['handgriff'] == 'waage':
             szene.setdefault('falsch', []).append(zusammen(d, zeilen))
             continue
+        if t.typ in ('zeilen', 'anfang', 'bricht', 'daneben') and szene['handgriff'] == 'streifen':
+            # `+zeilen`: je Zeile ein Streifen, in der richtigen Reihenfolge; `+bricht`, was jemand sagt, wenn man Verkohltes reißt
+            if t.typ == 'zeilen':
+                szene['zeilen'] = t.worte_text('')
+            elif t.typ == 'daneben':
+                szene.setdefault('falsch', []).append(zusammen(d, zeilen))
+            else:
+                szene[t.typ] = zusammen(d, zeilen)
+            continue
         if t.typ == 'bild' and szene['handgriff'] == 'bilderreihe':
             # `+bild telefon wer=zobel wasser=0.5 hand=ja`, in der richtigen Reihenfolge, darunter, was man darauf sieht
             szene.setdefault('bilder', []).append({'id': t.id} | {k: wert(v) for k, v in t.werte.items()} | {'text': zusammen(d, zeilen)})

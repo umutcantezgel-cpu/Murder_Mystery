@@ -179,6 +179,9 @@ enum HandgriffArt {
   /// Bilder ohne Datum nach dem ordnen, was auf ihnen wächst: eine Hecke, das Wasser im Eimer, ein Kind.
   bilderreihe,
 
+  /// Papierstreifen aneinanderlegen, bis die Risskanten passen, auch verkohlte und solche in Spiegelschrift.
+  streifen,
+
   /// Kochen von Hand, nach einem Rezept, das jemand nur ungefähr verrät.
   kochen,
 

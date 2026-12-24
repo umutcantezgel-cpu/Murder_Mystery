@@ -87,6 +87,7 @@ class Werkstatt {
         'tasten' => _tasten(r, s, v),
         'waage' => _waage(r, s, v),
         'bilderreihe' => _bilderreihe(r, s, v),
+        'streifen' => _streifen(r, s, v),
         'klavier' => _klavier(r, s),
         'schloss' => _schloss(r, s, v),
         'scheibe' => _scheibe(r, s, v),
@@ -168,7 +169,7 @@ class Werkstatt {
     final motive = ['zollstock', 'faecher', 'telefon', 'fliege', 'buch', 'wischer']..shuffleMit(r), wer = leute.keys.toList()..shuffleMit(r);
     return {
       'bild': 'blaetter',
-      'anfang': r.pick(v['anfang']! as List),
+      'anfang': _t(r.pick(v['anfang']! as List)),
       'bilder': [
         for (var i = 0; i < n; i++)
           {
@@ -178,6 +179,18 @@ class Werkstatt {
             'text': _satz(r.pick(v[motive[i % motive.length]]! as List), {'A': leute[wer[i % wer.length]]!.name}),
           },
       ],
+    };
+  }
+
+  /// Drei bis acht Streifen, auf den oberen Stufen verkohlt oder in Spiegelschrift.
+  Json _streifen(Rng r, int s, Json v) {
+    final texte = [for (final t in (v['texte']! as List).cast<List>()) if (t.length == s + 3 || t.length == s + 4) t], zeilen = r.pick(texte);
+    final wie = s < 2 ? 0 : r.nextInt(s == 4 ? 2 : 3) + (s == 4 ? 1 : 0);
+    return {
+      'zeilen': [for (final z in zeilen) _t(z)],
+      'bild': switch (wie) { 1 => r.pick(['kopie', 'loesch']), 2 => 'asche', _ => r.pick(['hand', 'maschine', 'zettel']) },
+      if (wie == 1) ...{'spiegel': true, 'auftrag': _t(v['umdrehen'])},
+      if (wie == 2) ...{'heikel': true, 'auftrag': _t(v['langsam'])},
     };
   }
 

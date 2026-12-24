@@ -788,6 +788,20 @@ Motive für `fotos`: `loch`, `turm`, `kasse`, `bagger`, `band`, `jubel`. Für `l
 (eine Person), `wasser` (0 ist leer, 1 steht am Rand, darüber läuft es) und auf Wunsch `hand`, `rand`, `fleck`. Neue Motive malt
 man in `lib/handgriffe/bild/reihe_*.dart`.
 
+## `streifen`: Papier zusammenfügen
+
+Ein Text in Streifen. Zwei, die aufeinanderfolgen, haben dieselbe Risskante: Schiebt man sie aneinander, rasten sie ein und
+bleiben zusammen, und man bewegt sie ab da gemeinsam. Antippen liest einen Streifen vor. Zum Schluss wird alles am Stück gelesen.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `titel`, `auftrag`, `ende`, `id` | wie oben |
+| `zeilen` | drei bis neun, in der richtigen Reihenfolge |
+| `bild` | `hand`, `maschine` (das kleine e hängt), `zettel`, `asche`, `kopie`, `loesch` (durchgepaust, gegen eine helle Scheibe), `urkunde` |
+| `spiegel` | `true`: Alles liegt in Spiegelschrift da, antippen dreht um |
+| `heikel` | `true`: Wer zu schnell zieht, bricht etwas ab. Dazu `bricht`, was jemand dann sagt |
+| `anfang`, `falsch` | was zuerst dasteht, und was jemand sagt, wenn dreimal nichts gepasst hat |
+
 ## `taschenuhr`: eine Uhr aufmachen
 
 Eine silberne Taschenuhr von hinten und ein Taschentuch daneben. Krone herausziehen, Deckel an der Kerbe aufhebeln, die

@@ -2633,11 +2633,9 @@
   },
   {
    "id": "r_asche",
-   "art": "reihe",
+   "art": "handgriff",
    "titel": "Verkohlte Zeilen",
-   "text": [
-    "Auf jeder Flocke glänzt noch ein Stück Schrift. Ordne die Versuche vom ersten bis zum letzten. Lord Edmund wurde von Mal zu Mal ehrlicher."
-   ],
+   "text": [],
    "hilfen": [
     "Der erste Versuch klingt wie ein Brief an die Bank.",
     "Erst fremd, dann höflich, dann ein Name, dann die Wahrheit."
@@ -2645,12 +2643,22 @@
    "geloest": [
     "Vier Anfänge. Wer A. auch ist, er oder sie hat Lord Edmund mehr Mut gekostet als alles andere in diesem Haus."
    ],
-   "teile": [
-    "Sehr geehrter Herr, hiermit teile ich Ihnen mit",
-    "Mein lieber Mann, es gibt da eine Angelegenheit",
-    "Lieber A., ich habe etwas versäumt",
-    "Lieber A., ich habe dreißig Jahre lang gelogen"
-   ]
+   "szene": {
+    "titel": "Verkohlte Zeilen",
+    "auftrag": "Leg die Flocken aneinander, ganz langsam.",
+    "handgriff": "streifen",
+    "bild": "asche",
+    "heikel": true,
+    "anfang": "Auf jeder Flocke glänzt noch ein Stück Schrift. Ordne die Versuche vom ersten bis zum letzten. Lord Edmund wurde von Mal zu Mal ehrlicher.",
+    "zeilen": [
+     "Sehr geehrter Herr, hiermit teile ich Ihnen mit",
+     "Mein lieber Mann, es gibt da eine Angelegenheit",
+     "Lieber A., ich habe etwas versäumt",
+     "Lieber A., ich habe dreißig Jahre lang gelogen"
+    ],
+    "bricht": "Zu hastig. Eine Ecke rieselt auf das Blech. Zum Glück stand dort nichts."
+   },
+   "funde": {}
   },
   {
    "id": "r_fehlt",

@@ -10941,6 +10941,29 @@ class LEn extends L {
       'Look through them once more. Everything is right.';
 
   @override
+  String get handgriff_streifen_hilfe =>
+      'Slide the strips under one another. When two edges fit, you’ll hear it.';
+
+  @override
+  String get handgriff_streifen_hilfe_spiegel =>
+      'Tap a strip to turn it over. Then put together what belongs together.';
+
+  @override
+  String get handgriff_streifen_falsch =>
+      'Read the end of one out loud, and then the beginning of the other.';
+
+  @override
+  String get handgriff_streifen_bricht =>
+      'Slower. This paper can’t stand being hurried.';
+
+  @override
+  String get handgriff_streifen_tipp => 'These two belong together.';
+
+  @override
+  String get handgriff_streifen_tipp_drehen =>
+      'Now everything is the right way round.';
+
+  @override
   String get handgriff_handwerk_hilfe =>
       'Take a piece and put it where it belongs. Tapping works too.';
 

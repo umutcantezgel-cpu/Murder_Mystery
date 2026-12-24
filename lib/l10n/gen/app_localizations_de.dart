@@ -10984,6 +10984,29 @@ class LDe extends L {
       'Schau sie noch einmal in Ruhe durch. Es stimmt alles.';
 
   @override
+  String get handgriff_streifen_hilfe =>
+      'Schieb die Streifen untereinander. Wenn zwei Kanten passen, hörst du es.';
+
+  @override
+  String get handgriff_streifen_hilfe_spiegel =>
+      'Tippe einen Streifen an, dann dreht er sich um. Danach leg aneinander, was zusammengehört.';
+
+  @override
+  String get handgriff_streifen_falsch =>
+      'Lies das Ende des einen laut und dann den Anfang des anderen.';
+
+  @override
+  String get handgriff_streifen_bricht =>
+      'Langsamer. Das Papier hält keine Eile aus.';
+
+  @override
+  String get handgriff_streifen_tipp => 'Diese beiden gehören zusammen.';
+
+  @override
+  String get handgriff_streifen_tipp_drehen =>
+      'Jetzt liegt alles richtig herum.';
+
+  @override
   String get handgriff_handwerk_hilfe =>
       'Nimm ein Stück und bring es dorthin, wo es hingehört. Antippen geht auch.';
 

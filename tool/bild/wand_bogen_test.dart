@@ -31,6 +31,9 @@ import 'package:mordakte/handgriffe/bild/taschenuhr.dart';
 import 'package:mordakte/handgriffe/taschenuhr.dart';
 import 'package:mordakte/handgriffe/tasten.dart';
 import 'package:mordakte/handgriffe/bild/bilderreihe.dart';
+import 'package:mordakte/handgriffe/bild/streifen.dart';
+import 'package:mordakte/handgriffe/streifen.dart';
+import 'package:mordakte/handgriffe/streifen_spiel.dart';
 import 'package:mordakte/handgriffe/bilderreihe.dart';
 import 'package:mordakte/handgriffe/bilderreihe_spiel.dart';
 import 'package:mordakte/handgriffe/waage.dart';
@@ -557,6 +560,35 @@ void main() {
         await _ruhe(t, 40);
         expect(spiel.fertig, isTrue);
         await _bild(t, '${id}_7');
+        await t.pumpWidget(const SizedBox());
+        return;
+      }
+      if (s['handgriff'] == 'streifen') {
+        final zustand = t.state(find.byType(StreifenFuegen)) as dynamic, spiel = zustand.spiel as StreifenSpiel, plan = zustand.plan as Streifenplan, u = zustand.einheit as double;
+        await _ruhe(t, 8);
+        await _bild(t, '${id}_1');
+        for (final i in [...spiel.verkehrt]) {
+          await t.tapAt(plan.orte(spiel.gruppen)[i]! * u);
+          await _ruhe(t, 10);
+        }
+        final n = spiel.zeilen.length;
+        for (var i = 1; i < n; i++) {
+          // Der nächste kommt unter das, was schon hängt.
+          final von = plan.orte(spiel.gruppen)[i]!, ziel = plan.orte(spiel.gruppen)[i - 1]! + Offset(0, plan.hoehen[i - 1] / 2 + 1.4);
+          if (spiel.gruppen.any((g) => g.contains(i) && g.contains(i - 1))) continue;
+          final g = await t.startGesture(von * u);
+          final weit = von.dy < ziel.dy ? 0.0 : plan.hoehen[i] / 2;
+          for (var k = 1; k <= 24; k++) {
+            await g.moveTo((Offset.lerp(von, ziel + Offset(0, weit), k / 24)! + const Offset(2, 0)) * u);
+            await _ruhe(t, 1);
+            if (i == 2 && k == 15) await _bild(t, '${id}_2');
+          }
+          await g.up();
+          await _ruhe(t, 12);
+          if (i == 1) await _bild(t, '${id}_3');
+        }
+        await _ruhe(t, 40);
+        await _bild(t, '${id}_4');
         await t.pumpWidget(const SizedBox());
         return;
       }

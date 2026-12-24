@@ -678,6 +678,16 @@ const bilderreiheSzene = <String, Object?>{
   ],
 };
 
+/// Vier Streifen, die an drei Kanten zusammenpassen.
+const streifenSzene = <String, Object?>{
+  'handgriff': 'streifen',
+  'id': 'streifen',
+  'titel': 'Vier schmale Streifen',
+  'auftrag': 'Füge die vier Streifen zusammen.',
+  'bild': 'maschine',
+  'zeilen': ['In dieser Zeit hat nie ein Blatt gefehlt.', 'Auch das letzte hat nicht sie hinausgetragen.', 'Das weiß ich, denn ich habe es gehört.', 'Ich bitte das Haus, sie zu behalten.'],
+};
+
 /// Sechs Dinge wollen Strom, vier dürfen.
 const sicherungsSzene = <String, Object?>{
   'handgriff': 'sicherungen',

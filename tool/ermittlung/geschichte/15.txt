@@ -903,12 +903,24 @@ Sechs Flecken aus Tinte. Du hältst es gegen die Scheibe vom Trockner. Auf einma
 +griff lesen15 raetsel=r_loesch15
 # Die Zeilen in die richtige Reihenfolge bringen
 = Put the lines in the right order
-@raetsel r_loesch15 art=reihe gibt=f_frage15
+@raetsel r_loesch15 art=handgriff gibt=f_frage15
 # Was die Tinte erzählt
 = What the ink has to say
-Das Gedruckte steht oben. Was kommt danach?
-= The printed line is at the top. What comes next?
-+teile
+Dreh die Streifen um und füge sie zusammen.
+= Turn the strips over and put them together.
+? Das erste Wort kennst du aus jedem Fenster.
+= You know the first line from every window.
+? Mit Klopfen hört in dieser Straße alles auf. Es steht ja auch auf dem Schild.
+= In this street everything ends with knocking. It says so on the sign, after all.
+! „Kündigung kommt nicht in Frage. Nur das Papier war noch gut.“ Du liest es zweimal, und beim zweiten Mal musst du dich setzen. Den ganzen Winter lang lagen hier elf gute Nachrichten unter dem Schnee.
+= “Notice to quit is out of the question. It was only the paper that was too good to waste.” You read it twice, and the second time you have to sit down. All winter long eleven pieces of good news were lying here under the snow.
+$ handgriff: "streifen"
+$ bild: "loesch"
+$ spiegel: true
++anfang
+Du hast die Flecken auf Seidenpapier durchgepaust, jeden auf einen Streifen. Dreh sie um, dann kannst du sie lesen. Das Gedruckte steht oben.
+= You have traced the blots onto tissue paper, one to a strip. Turn them over and you can read them. The printed line goes at the top.
++zeilen
 Kündigung
 = Notice to quit
 kommt nicht in Frage.
@@ -921,12 +933,6 @@ Bitte klopfen Sie.
 = Please knock.
 Bitte laut.
 = Please knock loudly.
-? Das erste Wort kennst du aus jedem Fenster.
-= You know the first line from every window.
-? Mit Klopfen hört in dieser Straße alles auf. Es steht ja auch auf dem Schild.
-= In this street everything ends with knocking. It says so on the sign, after all.
-! „Kündigung kommt nicht in Frage. Nur das Papier war noch gut.“ Du liest es zweimal, und beim zweiten Mal musst du dich setzen. Den ganzen Winter lang lagen hier elf gute Nachrichten unter dem Schnee.
-= “Notice to quit is out of the question. It was only the paper that was too good to waste.” You read it twice, and the second time you have to sit down. All winter long eleven pieces of good news were lying here under the snow.
 @fakt f_frage15 schrift
 # Was unter dem Fenster steht
 = What it says below the window

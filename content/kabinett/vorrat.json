@@ -918,6 +918,18 @@
    "was": "foto",
    "farbe": "3F7A6C"
   },
+  "streifen": {
+   "name": [
+    "Papierstreifen",
+    "Paper strips"
+   ],
+   "text": [
+    "Wenn die Kanten passen, hört man es.",
+    "When the edges fit, you can hear it."
+   ],
+   "was": "papiere",
+   "farbe": "B79A68"
+  },
   "kochen": {
    "name": [
     "Am Herd",
@@ -1508,6 +1520,505 @@
     [
      "{A} wischt schon einmal vorsorglich.",
      "{A} is mopping, just in case."
+    ]
+   ]
+  },
+  "streifen": {
+   "titel": [
+    [
+     "Ein Zettel in Stücken",
+     "A note in pieces"
+    ],
+    [
+     "Quer durchgerissen",
+     "Torn right across"
+    ],
+    [
+     "Was da stand",
+     "What it said"
+    ]
+   ],
+   "auftrag": [
+    "Füge die Streifen zusammen.",
+    "Put the strips together."
+   ],
+   "ende": [
+    [
+     "Jemand hat es zerrissen und dann die Streifen aufgehoben. Ganz sicher war er sich also nicht.",
+     "Somebody tore it up and then kept the strips. So they can’t have been all that sure."
+    ],
+    [
+     "Ein Stück Klebefilm, und es hält länger als vorher.",
+     "A piece of sticky tape, and it will last longer than before."
+    ],
+    [
+     "Du liest es noch einmal ganz. Der Papierkorb hat Geschmack.",
+     "You read the whole thing again. The waste paper basket has taste."
+    ]
+   ],
+   "hilfen": [],
+   "umdrehen": [
+    "Dreh die Streifen um und füge sie zusammen.",
+    "Turn the strips over and put them together."
+   ],
+   "langsam": [
+    "Füge die Flocken zusammen, ganz langsam.",
+    "Put the flakes together, very slowly."
+   ],
+   "texte": [
+    [
+     [
+      "Hier ruht mein Fahrrad.",
+      "Here rests my bicycle."
+     ],
+     [
+      "Es ist nicht kaputt.",
+      "It isn’t broken."
+     ],
+     [
+      "Es ist nur beleidigt, weil es regnet.",
+      "It is just offended because of the rain."
+     ]
+    ],
+    [
+     [
+      "Bin gleich zurück.",
+      "Back in a minute."
+     ],
+     [
+      "Nachtrag: Bin zurück.",
+      "Later: I’m back."
+     ],
+     [
+      "Zweiter Nachtrag: Ich hatte nur diesen Zettel vergessen.",
+      "Later still: I had only forgotten this note."
+     ]
+    ],
+    [
+     [
+      "Achtung, frisch gestrichen.",
+      "Careful, wet paint."
+     ],
+     [
+      "Wirklich.",
+      "Really."
+     ],
+     [
+      "Jetzt glauben Sie es.",
+      "Now you believe it."
+     ]
+    ],
+    [
+     [
+      "Der Kuchen ist für heute Abend.",
+      "The cake is for tonight."
+     ],
+     [
+      "Das vorletzte Stück ist für Oma.",
+      "The last slice but one is for Grandma."
+     ],
+     [
+      "Das letzte Stück war für Oma.",
+      "The last slice was for Grandma."
+     ],
+     [
+      "Es ist kein Kuchen mehr da. Gruß, Opa.",
+      "There is no more cake. Yours, Grandpa."
+     ]
+    ],
+    [
+     [
+      "Liebe Nachbarn, Ihr Hahn kräht um vier.",
+      "Dear neighbours, your cockerel crows at four."
+     ],
+     [
+      "Wir haben Ihnen darum einen Wecker geschenkt.",
+      "So we gave you an alarm clock."
+     ],
+     [
+      "Jetzt kräht er um drei, weil der Wecker tickt.",
+      "Now he crows at three, because the clock ticks."
+     ],
+     [
+      "Bitte geben Sie uns den Wecker zurück.",
+      "Please give us the alarm clock back."
+     ]
+    ],
+    [
+     [
+      "Zu verschenken: ein Klavier.",
+      "Free to a good home: one piano."
+     ],
+     [
+      "Abholung im fünften Stock.",
+      "To be collected from the fifth floor."
+     ],
+     [
+      "Einen Aufzug gibt es nicht.",
+      "There is no lift."
+     ],
+     [
+      "Weiterhin zu verschenken: ein Klavier.",
+      "Still free to a good home: one piano."
+     ]
+    ],
+    [
+     [
+      "Montag: Flöte gekauft.",
+      "Monday: bought a flute."
+     ],
+     [
+      "Dienstag: Flöte geübt.",
+      "Tuesday: practised the flute."
+     ],
+     [
+      "Mittwoch: die Nachbarn kennengelernt.",
+      "Wednesday: met the neighbours."
+     ],
+     [
+      "Donnerstag: Flöte verschenkt, an die Nachbarn.",
+      "Thursday: gave the flute away, to the neighbours."
+     ],
+     [
+      "Freitag: Die Nachbarn üben.",
+      "Friday: the neighbours are practising."
+     ]
+    ],
+    [
+     [
+      "Eine Kartoffel schälen.",
+      "Peel one potato."
+     ],
+     [
+      "Die geschälte Kartoffel reiben.",
+      "Grate the peeled potato."
+     ],
+     [
+      "Die geriebene Kartoffel braten.",
+      "Fry the grated potato."
+     ],
+     [
+      "Den Puffer essen.",
+      "Eat the potato cake."
+     ],
+     [
+      "Merken, dass eine Kartoffel zu wenig ist.",
+      "Realise that one potato is not enough."
+     ]
+    ],
+    [
+     [
+      "Liebes Fundbüro,",
+      "Dear lost property office,"
+     ],
+     [
+      "ich habe einen Schirm verloren.",
+      "I have lost an umbrella."
+     ],
+     [
+      "Er ist schwarz, wie alle.",
+      "It is black, like all of them."
+     ],
+     [
+      "Falls Sie mehrere haben, nehme ich den trockensten.",
+      "If you have several, I will take the driest."
+     ],
+     [
+      "Mit nassen Grüßen, ein Pechvogel.",
+      "Damply yours, somebody unlucky."
+     ]
+    ],
+    [
+     [
+      "Wie man einen Igel weckt:",
+      "How to wake a hedgehog:"
+     ],
+     [
+      "Zuerst wartet man bis März.",
+      "First, wait until March."
+     ],
+     [
+      "Dann stellt man eine Schale Wasser hin.",
+      "Then put out a bowl of water."
+     ],
+     [
+      "Danach geht man ganz leise weg.",
+      "After that, walk away very quietly."
+     ],
+     [
+      "Den Rest macht der Igel.",
+      "The hedgehog does the rest."
+     ]
+    ],
+    [
+     [
+      "Gesucht: eine graue Katze.",
+      "Lost: a grey cat."
+     ],
+     [
+      "Sie heißt Minka.",
+      "Her name is Minka."
+     ],
+     [
+      "Sie hört ihren Namen und geht trotzdem weiter.",
+      "She hears her name and walks on all the same."
+     ],
+     [
+      "Wer sie findet, ruft bitte an.",
+      "If you find her, please call."
+     ],
+     [
+      "Nachtrag: Sie ist wieder da.",
+      "Later: she is back."
+     ],
+     [
+      "Zweiter Nachtrag: Sie hat eine zweite mitgebracht.",
+      "Later still: she has brought a second one."
+     ]
+    ],
+    [
+     [
+      "Liebe Tante Olga,",
+      "Dear Aunt Olga,"
+     ],
+     [
+      "danke für den Pullover.",
+      "thank you for the jumper."
+     ],
+     [
+      "Er passt mir sehr gut, an einem Arm.",
+      "It fits me very well, on one arm."
+     ],
+     [
+      "Den anderen Arm hast du bestimmt noch.",
+      "I am sure you still have the other arm."
+     ],
+     [
+      "Schick ihn ruhig nach.",
+      "Do send it on."
+     ],
+     [
+      "Dein Neffe Theo",
+      "Your nephew Theo"
+     ]
+    ],
+    [
+     [
+      "Ein Frosch saß am Teich.",
+      "A frog sat by a pond."
+     ],
+     [
+      "Er wartete auf eine Prinzessin.",
+      "He was waiting for a princess."
+     ],
+     [
+      "Da kam ein Storch.",
+      "Along came a stork."
+     ],
+     [
+      "Der Frosch tauchte unter.",
+      "The frog dived under."
+     ],
+     [
+      "„Schade“, rief der Storch, „ich bin die Prinzessin.“",
+      "“What a pity,” called the stork, “I am the princess.”"
+     ],
+     [
+      "Seitdem wartet der Frosch auf niemanden mehr.",
+      "Since then the frog has not waited for anybody."
+     ]
+    ],
+    [
+     [
+      "Neun Uhr: Der Zug fährt ab.",
+      "Nine o’clock: the train leaves."
+     ],
+     [
+      "Zehn nach neun: Der Koffer steht noch am Bahnsteig.",
+      "Ten past nine: the suitcase is still on the platform."
+     ],
+     [
+      "Halb zehn: Der nächste Halt ist um elf.",
+      "Half past nine: the next stop is at eleven."
+     ],
+     [
+      "Elf Uhr: Halt. Ein Telefon gesucht.",
+      "Eleven o’clock: we stop. Looking for a telephone."
+     ],
+     [
+      "Fünf nach elf: Telefon gefunden. Die Nummer ist im Koffer.",
+      "Five past eleven: found one. The number is in the suitcase."
+     ],
+     [
+      "Zwölf Uhr: Jemand hat den Koffer gefunden und ruft an.",
+      "Twelve o’clock: somebody has found the suitcase and calls."
+     ],
+     [
+      "Ein Uhr: Er kommt nach. Er hat einen Fensterplatz.",
+      "One o’clock: it is on its way. It has a window seat."
+     ]
+    ],
+    [
+     [
+      "Regeln für das Treppenhaus",
+      "Rules for the staircase"
+     ],
+     [
+      "Erstens: Kein Lärm nach acht.",
+      "First: no noise after eight."
+     ],
+     [
+      "Zweitens: Kein Lärm vor acht.",
+      "Second: no noise before eight."
+     ],
+     [
+      "Drittens: Um Punkt acht darf geflüstert werden.",
+      "Third: at eight sharp you may whisper."
+     ],
+     [
+      "Viertens: Wer das laut vorliest, verstößt gegen erstens.",
+      "Fourth: reading this out loud breaks the first rule."
+     ],
+     [
+      "Fünftens: Der Hund aus Nummer vier ist ausgenommen.",
+      "Fifth: the dog from number four is exempt."
+     ],
+     [
+      "Sechstens: Er kann nicht lesen.",
+      "Sixth: he can’t read."
+     ]
+    ],
+    [
+     [
+      "Um eins fiel ein Löffel.",
+      "At one, a spoon fell."
+     ],
+     [
+      "Um zwei fiel eine Gabel.",
+      "At two, a fork fell."
+     ],
+     [
+      "Um drei stand ich auf.",
+      "At three I got up."
+     ],
+     [
+      "Um vier hatte ich die Küche durchsucht.",
+      "By four I had searched the kitchen."
+     ],
+     [
+      "Um fünf fand ich die Maus.",
+      "At five I found the mouse."
+     ],
+     [
+      "Um sechs haben wir zusammen gefrühstückt.",
+      "At six we had breakfast together."
+     ],
+     [
+      "Um sieben hat sie abgewaschen.",
+      "At seven she did the washing up."
+     ]
+    ],
+    [
+     [
+      "Im Herbst fing sie einen Schal an.",
+      "In autumn she started a scarf."
+     ],
+     [
+      "Im Winter war er so lang wie ein Arm.",
+      "In winter it was as long as an arm."
+     ],
+     [
+      "Im Frühling reichte er bis zur Tür.",
+      "In spring it reached the door."
+     ],
+     [
+      "Im Sommer ging er die Treppe hinunter.",
+      "In summer it went down the stairs."
+     ],
+     [
+      "Im nächsten Herbst lag er auf der Straße.",
+      "By the next autumn it lay across the street."
+     ],
+     [
+      "Ein Fahrrad musste seinetwegen halten.",
+      "A bicycle had to stop because of it."
+     ],
+     [
+      "Der Mann auf dem Fahrrad hatte kalte Ohren.",
+      "The man on the bicycle had cold ears."
+     ],
+     [
+      "Da hörte sie endlich auf zu stricken.",
+      "That was when she finally stopped knitting."
+     ]
+    ],
+    [
+     [
+      "Erster Akt: Ein Mann tritt auf.",
+      "Act one: enter a man."
+     ],
+     [
+      "Er sucht seinen Hut.",
+      "He is looking for his hat."
+     ],
+     [
+      "Zweiter Akt: Eine Frau tritt auf.",
+      "Act two: enter a woman."
+     ],
+     [
+      "Sie trägt einen Hut.",
+      "She is wearing a hat."
+     ],
+     [
+      "Dritter Akt: Beide schweigen.",
+      "Act three: neither of them speaks."
+     ],
+     [
+      "Er sieht auf ihren Hut.",
+      "He looks at her hat."
+     ],
+     [
+      "Letzter Akt: Sie gibt ihm den Hut.",
+      "Last act: she gives him the hat."
+     ],
+     [
+      "Er ist ihm zu klein. Vorhang.",
+      "It is too small for him. Curtain."
+     ]
+    ],
+    [
+     [
+      "Der Brief kam am Ersten.",
+      "The letter came on the first."
+     ],
+     [
+      "Am Zweiten habe ich ihn auf den Tisch gelegt.",
+      "On the second I put it on the table."
+     ],
+     [
+      "Am Dritten lag eine Zeitung darauf.",
+      "On the third there was a newspaper on top."
+     ],
+     [
+      "Am Vierten stand eine Vase auf der Zeitung.",
+      "On the fourth there was a vase on the newspaper."
+     ],
+     [
+      "Am Fünften ist die Vase umgefallen.",
+      "On the fifth the vase fell over."
+     ],
+     [
+      "Am Sechsten habe ich alles getrocknet.",
+      "On the sixth I dried everything."
+     ],
+     [
+      "Am Siebten habe ich den Brief gelesen.",
+      "On the seventh I read the letter."
+     ],
+     [
+      "Darin stand: Bitte bis zum Fünften antworten.",
+      "It said: please reply by the fifth."
+     ]
     ]
    ]
   },

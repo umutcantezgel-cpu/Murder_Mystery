@@ -1243,11 +1243,9 @@
   },
   {
    "id": "r_haelften",
-   "art": "reihe",
+   "art": "handgriff",
    "titel": "Zwei Hälften",
-   "text": [
-    "Oben liegt Fatmas Satz vom Freitag. Bring alle vier Zeilen in die Reihenfolge, in der Herr Schneider sie geschrieben hat."
-   ],
+   "text": [],
    "hilfen": [
     "Der Satz, den Fatma kennt, kommt zuerst. Er geht weiter.",
     "„Gebt ihr welche.“ Welche was? Das muss davor stehen.",
@@ -1259,12 +1257,20 @@
    "gibt": [
     "blatt_schlosskeller_ganz"
    ],
-   "teile": [
-    "Die Studentin fasst mir die Schatulle nicht an.",
-    "Nicht ohne Handschuhe.",
-    "Gebt ihr welche und lasst sie zeichnen, so lange sie will.",
-    "Endlich mal eine, die hinsieht."
-   ]
+   "szene": {
+    "titel": "Zwei Hälften",
+    "auftrag": "Füge alle vier Zeilen zusammen.",
+    "handgriff": "streifen",
+    "bild": "hand",
+    "anfang": "Oben liegt Fatmas Satz vom Freitag. Bring alle vier Zeilen in die Reihenfolge, in der Herr Schneider sie geschrieben hat.",
+    "zeilen": [
+     "Die Studentin fasst mir die Schatulle nicht an.",
+     "Nicht ohne Handschuhe.",
+     "Gebt ihr welche und lasst sie zeichnen, so lange sie will.",
+     "Endlich mal eine, die hinsieht."
+    ]
+   },
+   "funde": {}
   },
   {
    "id": "r_schluessel",

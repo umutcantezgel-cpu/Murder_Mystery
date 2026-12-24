@@ -17897,6 +17897,42 @@ abstract class L {
   /// **'Schau sie noch einmal in Ruhe durch. Es stimmt alles.'**
   String get handgriff_bilder_tipp_fertig;
 
+  /// Handgriff Streifen (Papier zusammenfügen)
+  ///
+  /// In de, this message translates to:
+  /// **'Schieb die Streifen untereinander. Wenn zwei Kanten passen, hörst du es.'**
+  String get handgriff_streifen_hilfe;
+
+  /// Handgriff Streifen (Papier zusammenfügen)
+  ///
+  /// In de, this message translates to:
+  /// **'Tippe einen Streifen an, dann dreht er sich um. Danach leg aneinander, was zusammengehört.'**
+  String get handgriff_streifen_hilfe_spiegel;
+
+  /// Handgriff Streifen (Papier zusammenfügen)
+  ///
+  /// In de, this message translates to:
+  /// **'Lies das Ende des einen laut und dann den Anfang des anderen.'**
+  String get handgriff_streifen_falsch;
+
+  /// Handgriff Streifen (Papier zusammenfügen)
+  ///
+  /// In de, this message translates to:
+  /// **'Langsamer. Das Papier hält keine Eile aus.'**
+  String get handgriff_streifen_bricht;
+
+  /// Handgriff Streifen (Papier zusammenfügen)
+  ///
+  /// In de, this message translates to:
+  /// **'Diese beiden gehören zusammen.'**
+  String get handgriff_streifen_tipp;
+
+  /// Handgriff Streifen (Papier zusammenfügen)
+  ///
+  /// In de, this message translates to:
+  /// **'Jetzt liegt alles richtig herum.'**
+  String get handgriff_streifen_tipp_drehen;
+
   /// Handgriff Maschine
   ///
   /// In de, this message translates to:

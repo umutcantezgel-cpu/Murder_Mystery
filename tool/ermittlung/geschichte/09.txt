@@ -1890,12 +1890,23 @@ hedda: Fragen Sie morgen noch einmal. Nein. Morgen bin ich vielleicht nicht da.
 hedda: Darüber muss ich erst schweigen. Dann weiß ich es.
 = I have to be silent about that first. Then I’ll know.
 
-@raetsel r_streifen9 art=reihe gibt=f_streifen9
+@raetsel r_streifen9 art=handgriff gibt=f_streifen9
 # Vier schmale Streifen
 = Four narrow strips
+Füge die vier Streifen zusammen.
+= Put the four strips together.
+? Vorher steht: „… hat vier Jahre lang mit dem Papier des Hauses gearbeitet.“ Der nächste Satz handelt von diesen vier Jahren.
+= Before this it says: “For four years Miss Sacht worked with the papers of this house.” The next sentence is about those four years.
+? Die Bitte steht ganz am Schluss.
+= The request comes right at the end.
+! Auf jedem Streifen hängt das kleine e. Marlies liest es laut, vom ersten Wort bis zum Punkt. Hedda bewegt die Lippen mit.
+= The small e sits low on every strip. Marlies reads it out loud, from the first word to the full stop. Hedda’s lips move along with it.
+$ handgriff: "streifen"
+$ bild: "maschine"
++anfang
 Zwischen den Seiten kleben vier Streifen Papier, quer durcheinander. Damit nicht einmal sie selbst es lesen konnte.
 = Four strips of paper are stuck between the pages, all in a jumble. So that not even she could read it.
-+teile
++zeilen
 „In dieser Zeit hat nie ein Blatt gefehlt.“
 = “In all that time, not one sheet was ever missing.”
 „Auch das letzte hat nicht sie hinausgetragen.“
@@ -1904,12 +1915,6 @@ Zwischen den Seiten kleben vier Streifen Papier, quer durcheinander. Damit nicht
 = “I know this because I heard who it was.”
 „Ich bitte das Haus, sie zu behalten.“
 = “I ask the management to keep her.”
-? Vorher steht: „… hat vier Jahre lang mit dem Papier des Hauses gearbeitet.“ Der nächste Satz handelt von diesen vier Jahren.
-= Before this it says: “For four years Miss Sacht worked with the papers of this house.” The next sentence is about those four years.
-? Die Bitte steht ganz am Schluss.
-= The request comes right at the end.
-! Auf jedem Streifen hängt das kleine e. Marlies liest es laut, vom ersten Wort bis zum Punkt. Hedda bewegt die Lippen mit.
-= The small e sits low on every strip. Marlies reads it out loud, from the first word to the full stop. Hedda’s lips move along with it.
 @fakt f_streifen9 schrift
 # Was unter der Schere lag
 = What lay under the scissors

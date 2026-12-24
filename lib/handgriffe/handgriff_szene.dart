@@ -45,6 +45,7 @@ import 'stempel.dart';
 import 'sterne.dart';
 import 'stille.dart';
 import 'stimmprobe.dart';
+import 'streifen.dart';
 import 'takt.dart';
 import 'taschenuhr.dart';
 import 'tasten.dart';
@@ -157,6 +158,7 @@ class HandgriffSzene extends StatelessWidget {
         HandgriffArt.tragen => TorteTragen(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.kurve => KurveLesen(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.bilderreihe => BilderOrdnen(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.streifen => StreifenFuegen(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.waage => Teppichwaage(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.tasten => UhrErtasten(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.sicherungen => Sicherungskasten(szene: szene, onFertig: onFertig, onZurueck: zurueck),

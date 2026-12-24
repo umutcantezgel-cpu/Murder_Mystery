@@ -579,12 +579,24 @@ Wenn es donnert, zähle ich die Stufen. Heute hat es dafür nicht gereicht.
 Wenn morgen einer anders trinkt als sonst, dann merke ich das. Das kann ich nämlich.
 = If one of them drinks it differently tomorrow, I'll notice. That's something I can do.
 
-@raetsel r_asche art=reihe
+@raetsel r_asche art=handgriff
 # Verkohlte Zeilen
 = Charred lines
+Leg die Flocken aneinander, ganz langsam.
+= Put the flakes together, very slowly.
+? Der erste Versuch klingt wie ein Brief an die Bank.
+= The first attempt sounds like a letter to the bank.
+? Erst fremd, dann höflich, dann ein Name, dann die Wahrheit.
+= First distant, then polite, then a name, then the truth.
+! Vier Anfänge. Wer A. auch ist, er oder sie hat Lord Edmund mehr Mut gekostet als alles andere in diesem Haus.
+= Four beginnings. Whoever A. is, he or she cost Lord Edmund more courage than anything else in this house.
+$ handgriff: "streifen"
+$ bild: "asche"
+$ heikel: true
++anfang
 Auf jeder Flocke glänzt noch ein Stück Schrift. Ordne die Versuche vom ersten bis zum letzten. Lord Edmund wurde von Mal zu Mal ehrlicher.
 = A piece of handwriting still gleams on every flake. Put the attempts in order from first to last. Lord Edmund grew more honest each time.
-+teile
++zeilen
 Sehr geehrter Herr, hiermit teile ich Ihnen mit
 = Dear Sir, I hereby inform you
 Mein lieber Mann, es gibt da eine Angelegenheit
@@ -593,12 +605,9 @@ Lieber A., ich habe etwas versäumt
 = Dear A., I have neglected something
 Lieber A., ich habe dreißig Jahre lang gelogen
 = Dear A., I have lied for thirty years
-? Der erste Versuch klingt wie ein Brief an die Bank.
-= The first attempt sounds like a letter to the bank.
-? Erst fremd, dann höflich, dann ein Name, dann die Wahrheit.
-= First distant, then polite, then a name, then the truth.
-! Vier Anfänge. Wer A. auch ist, er oder sie hat Lord Edmund mehr Mut gekostet als alles andere in diesem Haus.
-= Four beginnings. Whoever A. is, he or she cost Lord Edmund more courage than anything else in this house.
++bricht
+Zu hastig. Eine Ecke rieselt auf das Blech. Zum Glück stand dort nichts.
+= Too hasty. A corner crumbles onto the tray. Luckily there was nothing written on it.
 
 @raetsel r_fehlt art=auswahl
 # Was war am Abend noch da?
