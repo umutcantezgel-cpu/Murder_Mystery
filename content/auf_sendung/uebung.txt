@@ -1,0 +1,109 @@
+// Die Fingerübung: Ferdl liest alte Zettel vor, und am Tisch muss es sofort klingen.
+// ruf <Ding>[ <Zahl>] | Text | text          (Ferdl sagt es)
+// lob <ab wie vielen> wer: Text | text       (jemand im Studio, bei dieser Zahl richtiger Griffe)
+// daneben wer: Text | text                   (nach einem falschen oder keinem Griff)
+// aus wer: Text | text                       (wenn die dritte Tasse umgefallen ist)
+
+ruf kokos | Es galoppiert. | Something is galloping.
+ruf kokos | Der Postreiter. Er ist spät dran. | The post rider. He is running late.
+ruf kokos | Sattel, Zügel, und weg ist er. | Saddle, reins, and off he goes.
+ruf blech | Der Himmel räuspert sich. | The sky clears its throat.
+ruf blech | Kurz davor hat es geblitzt. | There was a flash just before.
+ruf blech | Das Picknick ist vorbei. | The picnic is over.
+ruf erbsen | Jemand hätte einen Schirm gebraucht. | Someone could have done with an umbrella.
+ruf erbsen | Es trommelt aufs Dach. Ganz fein. | A drumming on the roof. Very fine.
+ruf erbsen | Die Wäsche hängt noch draußen. | The washing is still outside.
+ruf kurbel | Da fliegt ein Hut. | There goes a hat.
+ruf kurbel | Es pfeift ums Haus. | It is whistling round the house.
+ruf kurbel | Der Drachen steigt. | The kite is climbing.
+ruf zello | Es knistert im Kamin. | A crackling in the fireplace.
+ruf zello | Jemand verbrennt einen Brief. | Someone is burning a letter.
+ruf zello | Endlich wird es warm. | Warm at last.
+ruf sellerie | Autsch. Das war der Arm. | Ouch. That was the arm.
+ruf sellerie | Da ist etwas gebrochen. Kein Glas. | Something has snapped. Not glass.
+ruf sellerie | Beim Schifahren. Leider links. | While skiing. The left one, sadly.
+ruf handschuh | Die Taube fliegt auf. | The pigeon takes off.
+ruf handschuh | Federn. Und weg. | Feathers. And gone.
+ruf handschuh | Jemand hat die Krähen erschreckt. | Someone has startled the crows.
+ruf staerke 2 | Zwei Schritte. Es hat geschneit. | Two steps. It has been snowing.
+ruf staerke 3 | Drei Schritte, und die Füße sind nass. | Three steps, and wet feet.
+ruf staerke 2 | Zwei Schritte im Weißen. | Two steps in the white.
+ruf herr 2 | Zwei Schritte. Es ist der Direktor. | Two steps. It is the director.
+ruf herr 3 | Drei Schritte, der Herr im Haus. | Three steps, the gentleman of the house.
+ruf herr 4 | Vier Schritte. Er hat neue Sohlen. | Four steps. His soles are new.
+ruf dame 2 | Zwei Schritte, sehr spitz. | Two steps, very pointed.
+ruf dame 3 | Drei Schritte. Die Diva kommt. | Three steps. Here comes the diva.
+ruf dame 4 | Vier Schritte, auf hohen Absätzen. | Four steps, in high heels.
+ruf stock | Der alte Oberst stützt sich auf. | The old colonel leans on something.
+ruf stock | Auf drei Beinen geht es besser. | Three legs are better than two.
+ruf stock | Holz auf Stein. Ein Spaziergänger. | Wood on stone. Someone out for a stroll.
+ruf knoechel 2 | Zweimal. Ist jemand da? | Twice. Is anybody in?
+ruf knoechel 3 | Dreimal. Die Polizei. | Three times. The police.
+ruf knoechel 2 | Zweimal, höflich. | Twice, politely.
+ruf tuer | Sie gehört dringend geölt. | It badly needs oiling.
+ruf tuer | Jemand kommt herein. Langsam. | Someone is coming in. Slowly.
+ruf tuer | Dahinter ist der Keller. | The cellar is behind it.
+ruf telefon | Nicht abheben! | Don't pick it up!
+ruf telefon | Falsch verbunden, wetten? | Wrong number, I bet.
+ruf telefon | Es ist sicher für Sie. | It's bound to be for you.
+ruf kuebel | Das war die Vase. | That was the vase.
+ruf kuebel | Von der Tante. Aus Venedig. | From an aunt. From Venice.
+ruf kuebel | Jetzt hat jemand sieben Jahre Pech. | Now somebody has seven years of bad luck.
+ruf lineal | Peng. | Bang.
+ruf lineal | Auf die Plätze, fertig. | On your marks, get set.
+ruf lineal | Das Duell. Einer hat gezogen. | The duel. One of them has drawn.
+ruf kette | Im Verlies regt sich etwas. | Something is stirring in the dungeon.
+ruf kette | Der Hund hat sich losgerissen. | The dog has broken loose.
+ruf kette | Der Anker geht hinunter. | Down goes the anchor.
+ruf saege | Huuu. | Whooo.
+ruf saege | Die weiße Frau vom Dachboden. | The white lady in the attic.
+ruf saege | Es schwebt. Und es singt. | It is floating. And it is singing.
+ruf ballon | Es hat vier Pfoten und mag Käse. | It has four paws and likes cheese.
+ruf ballon | Da piepst etwas in der Speis. | Something is squeaking in the pantry.
+ruf ballon | Die Katze hört es auch. | The cat can hear it too.
+ruf besteck | Der Ritter dreht sich um. | The knight turns round.
+ruf besteck | Ein Herr aus Eisen. | A gentleman made of iron.
+ruf besteck | Das Visier klemmt. | The visor is stuck.
+ruf wanne | Er kann nicht schwimmen! | He can't swim!
+ruf wanne | Der Steg war zu kurz. | The jetty was too short.
+ruf wanne | Platsch, sagt das Manuskript. | Splash, says the script.
+ruf bretter | Bitte zurücktreten, er fährt ab. | Stand back, please, it is leaving.
+ruf bretter | Nächster Halt: Semmering. | Next stop: Semmering.
+ruf bretter | Es rattert über die Schwellen. | A clatter along the sleepers.
+ruf hupe | Aus dem Weg! | Out of the way!
+ruf hupe | Der Milchwagen hat es eilig. | The milk van is in a hurry.
+ruf hupe | Es ist genau, was es ist. | It is exactly what it is.
+ruf korken | Prost. | Cheers.
+ruf korken | Darauf ein Gläschen. | I'll have a little glass to that.
+ruf korken | Der Butler schenkt nach. | The butler tops it up.
+ruf muehle | Der Chauffeur wartet schon. | The chauffeur is waiting.
+ruf muehle | Es tuckert die Straße herauf. | Something is chugging up the street.
+ruf muehle | Ohne Benzin geht nichts. | Nothing goes without petrol.
+ruf wecker | Noch zwei Minuten bis zwölf. | Two minutes to twelve.
+ruf wecker | Man wartet. Und wartet. | One waits. And waits.
+ruf wecker | Die Bombe! Wo ist die Bombe? | The bomb! Where is the bomb?
+ruf schluessel | Welcher war es nur? Der kleine? | Which one was it? The small one?
+ruf schluessel | Der Hausmeister kommt. | Here comes the caretaker.
+ruf schluessel | Der Vertreter klappt den Koffer auf. | The salesman opens his case.
+ruf glocke | Im Dorf ist es eins. | One o'clock in the village.
+ruf glocke | Von oben. Bronze. | From above. Bronze.
+ruf glocke | Die Braut ist spät. | The bride is late.
+
+lob 10 leni: Zehn. Der hat früher zwei Wochen gebraucht, mein Poldi. | Ten. That took my Poldi a fortnight, back then.
+lob 20 poldi: Zwanzig! Bei zwanzig hab ich immer meinen Hut gesucht. | Twenty! At twenty I was usually looking for my hat.
+lob 30 brandl: Dreißig. Ich schreibe langsamer, als Sie klopfen. | Thirty. I can't write as fast as you two can knock.
+lob 40 leni: Vierzig. Ich hab die Masche verloren. Vor Spannung. | Forty. I've dropped a stitch. From the suspense.
+lob 50 poldi: Fünfzig. Jetzt gehört der Tisch Ihnen. Den Hocker behalt ich. | Fifty. The table is yours now. I'm keeping the stool.
+lob 75 lamprecht: Fünfundsiebzig. Das Haus nimmt es zu den Akten. | Seventy-five. The broadcasting house has put it on file.
+lob 100 leni: Hundert. Jetzt lach ich nicht mehr. Jetzt klatsch ich. | A hundred. I'm not laughing any more. I'm clapping.
+
+daneben ferdl: Hoppla. Das war meine Tasse. | Whoops. That was my cup.
+daneben ferdl: Nicht ganz. Steht aber lustig da. | Not quite. It looks funny in the script, though.
+daneben poldi: Das war was anderes. Aber schön war es. | That was something else. A lovely one, mind you.
+daneben poldi: Nicht denken. Greifen. | Don't think. Grab.
+daneben leni: Ich hab nicht gelacht. Das war der Sessel. | I didn't laugh. That was the chair.
+daneben brandl: So kann man es natürlich auch schreiben. | Well, I could always write it that way.
+
+aus ferdl: Dritte Tasse. Mehr Kaffee haben wir nicht. | Third cup. That's all the coffee we've got.
+aus ferdl: Schluss für heute. Ich wische auf. | That's it for today. I'll mop up.
+aus poldi: Feierabend. Morgen sind die Finger wieder frisch. | Home time. Your fingers will be fresh again tomorrow.

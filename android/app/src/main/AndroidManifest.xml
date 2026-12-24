@@ -11,7 +11,8 @@
         android:appCategory="game"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/daten_uebertragen"
-        android:fullBackupContent="@xml/sicherung">
+        android:fullBackupContent="@xml/sicherung"
+        android:localeConfig="@xml/sprachen">
         <!-- singleTask: Liegt ein Dialog des Systems über der App (Speichern, Teilen), landet eine
              Einladung sonst in einer zweiten MainActivity und startet das Spiel ein zweites Mal. -->
         <activity

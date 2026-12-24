@@ -242,22 +242,11 @@ Durch das Fenster siehst du ein grünes Telefon mit Wählscheibe. Es steht auf e
 = Through the window you can see a green telephone with a dial. It is standing on a crocheted doily, three metres away from you and completely out of reach.
 
 // ------------------------------------------------------------- Rätsel
-@raetsel r_feuer art=reihe
+@raetsel r_feuer art=handgriff
 # Feuer machen für Anfänger
 = Lighting a fire, for beginners
-Adnan hat fünf gute Ideen gleichzeitig. Bring sie in eine Reihenfolge, die der Kamin mitmacht.
-= Adnan has five good ideas all at once. Put them in an order the fireplace will go along with.
-+teile
-Die Klappe im Schornstein öffnen
-= Open the flap in the chimney
-Die trockensten Scheite nach unten legen
-= Put the driest logs at the bottom
-Kleine Späne in die Mitte stecken
-= Tuck small shavings into the middle
-Die Späne mit einem Streichholz anzünden
-= Light the shavings with a match
-Mit der Heißluft vorsichtig nachhelfen
-= Give it a gentle helping hand with the hot air
+Adnan hat fünf gute Ideen gleichzeitig. Mach daraus ein Feuer.
+= Adnan has five good ideas all at once. Make a fire out of them.
 ? Nichts anzünden, bevor die Luft irgendwohin kann.
 = Don’t light anything until the air has somewhere to go.
 ? Erst die Klappe, dann bauen, dann anzünden. Die Heißluft kommt ganz zum Schluss.
@@ -266,6 +255,65 @@ Mit der Heißluft vorsichtig nachhelfen
 = Flap, logs, shavings, match, hot air.
 ! „Locker“, sagt Adnan. Er hält die Heißluftpistole wie ein Cowboy. Du trittst einen Schritt zurück.
 = “No problem,” says Adnan. He is holding the hot-air gun like a cowboy. You take a step back.
+$ handgriff: "handwerk"
+$ bild: "kaminfeuer"
++anfang
+„Pistole drauf, fertig“, sagt Adnan. Der Kamin sagt nichts. Er hat schon viele Adnans gesehen.
+= “Point the gun at it, done,” says Adnan. The fireplace says nothing. It has seen many Adnans.
++rat
+Nichts anzünden, bevor die Luft irgendwohin kann.
+= Don’t light anything until the air has somewhere to go.
++rat
+Erst die Klappe, dann bauen, dann anzünden. Die Heißluft kommt ganz zum Schluss.
+= The flap first, then build, then light it. The hot air comes right at the end.
++schritt klappe art=ziehen
+Die Klappe im Schornstein öffnen
+= Open the flap in the chimney
+! Oben geht etwas auf. Ein bisschen Ruß fällt herunter, und ein sehr überraschtes Schneckenhaus.
+= Something opens up above. A little soot comes down, and a very surprised snail shell.
++schritt scheite teil=scheit1,scheit2,scheit3 art=tragen
+Die trockensten Scheite nach unten legen
+= Put the driest logs at the bottom
+! Drei trockene Scheite. Mehr gibt es im ganzen Harz heute Nacht nicht.
+= Three dry logs. There are no more than that in the whole of the Harz tonight.
+> Erst muss die Luft irgendwohin. Sonst husten gleich alle.
+= The air needs somewhere to go first. Otherwise everybody will be coughing in a moment.
++schritt spaene art=tragen
+Kleine Späne in die Mitte stecken
+= Tuck small shavings into the middle
+! Es sieht aus wie ein Nest. Adnan fragt, wer darin wohnen soll.
+= It looks like a nest. Adnan asks who is supposed to live in it.
+> Die Späne wollen auf etwas liegen. Noch ist da nur Asche.
+= The shavings want something to lie on. So far there is only ash.
++schritt schachtel art=ziehen
+Die Späne mit einem Streichholz anzünden
+= Light the shavings with a match
+! Es zischt. Jetzt hast du ungefähr zehn Sekunden Mut in der Hand.
+= It hisses. Now you are holding about ten seconds of courage.
+> Du hast noch nichts, was brennen will. Nur Adnan.
+= You don’t have anything yet that wants to burn. Only Adnan.
++schritt streichholz art=tragen
+! Ein kleines Knistern. Alle halten den Atem an, damit es genug Luft hat.
+= A small crackle. Everybody holds their breath so that it has enough air.
++schritt foen art=tragen
+Mit der Heißluft vorsichtig nachhelfen
+= Give it a gentle helping hand with the hot air
+! „Jetzt!“, ruft Adnan. „Abzug drücken und halten!“
+= “Now!” calls Adnan. “Press the trigger and hold it!”
+> „Darf ich schon?“, fragt Adnan. Nein. Die Heißluft kommt ganz zum Schluss.
+= “Can I do it now?” asks Adnan. No. The hot air comes right at the end.
++schritt pusten teil=abzug art=druecken sek=3
+Den Abzug drücken und halten, bis es brennt
+= Press the trigger and hold it until it burns
++ruf nass1
+Aus dem Scheit läuft Wasser. Damit könnte man höchstens die Blumen gießen.
+= Water is running out of the log. At best you could use it to water the flowers.
++ruf nass2
+Nass wie ein Badeschwamm. Jemand hat den Stapel mit der falschen Seite nach oben gelegt.
+= Wet as a sponge. Somebody has stacked the pile with the wrong side up.
++ruf los
+Das Flämmchen duckt sich. Dranbleiben!
+= The little flame ducks down. Stay on it!
 
 @raetsel r_toene2 art=reihe
 # Zwei Minuten im Dunkeln

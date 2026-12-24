@@ -51,7 +51,7 @@ class DetekteiSeite extends StatefulWidget {
   static Future<void> vorladen() async {
     try {
       final (akten, _, _, _) = await _DetekteiSeiteState._laden();
-      final ids = ['haelfte', 'nacht', 'strasse', 'altstadt', 'buero', 'zeitung', 'ohrenzeuge', 'puppenhaus', 'kabinett', for (final a in akten) a.id];
+      final ids = ['haelfte', 'nacht', 'strasse', 'altstadt', 'buero', 'zeitung', 'auf_sendung', 'ohrenzeuge', 'puppenhaus', 'kabinett', for (final a in akten) a.id];
       void hole(String pfad) => AssetImage(pfad)
           .resolve(ImageConfiguration.empty)
           .addListener(ImageStreamListener((bild, _) => bild.dispose(), onError: (_, _) {}));
@@ -260,6 +260,21 @@ class _DetekteiSeiteState extends State<DetekteiSeite> {
     );
   }
 
+  Filmtitel _aufSendung(L l, MetaStore meta) {
+    final gesendet = meta.sendungen.length;
+    return Filmtitel(
+      id: 'auf_sendung',
+      titel: l.send_titel,
+      zeile: l.send_unter,
+      marke: l.send_marke,
+      spielen: () => context.go('${Routes.aufSendung}?los=1'),
+      spielenText: l.send_beginnen,
+      ansehen: () => context.go(Routes.aufSendung),
+      ansehenText: l.send_alle,
+      vermerk: gesendet == 0 ? null : l.send_stand(gesendet),
+    );
+  }
+
   Filmtitel _ohrenzeuge(L l, MetaStore meta) {
     final beschriftet = meta.baender.length;
     return Filmtitel(
@@ -298,6 +313,7 @@ class _DetekteiSeiteState extends State<DetekteiSeite> {
     if (auftraege.isNotEmpty) _altstadt(l, meta),
     if (g != null && g.kapitel.isNotEmpty) _buero(l, meta),
     _zeitung(l, meta),
+    _aufSendung(l, meta),
     _ohrenzeuge(l, meta),
     _puppenhaus(l, meta),
     _kabinett(l, meta),

@@ -1,0 +1,107 @@
+folge 2 | Donnerstag, 16. Oktober 1958 | Thursday, 16 October 1958
+titel Das Telefon im dritten Stock | The Telephone on the Third Floor
+unter Drei Mieter, ein Anruf, und jeder hat etwas anderes gehört. | Three tenants, one telephone call, and everyone heard something different.
+tisch telefon herr dame kuebel knoechel tuer wecker
+rolle nebel wessely | Kommissar Nebel | Inspector Nebel
+rolle fips horn | Fräulein Fips | Miss Fips
+rolle ansage lamprecht | Ansage | Announcer
+rolle krone kovacs 1 | Frau Krone | Mrs Krone
+rolle dattel pichler 3 | Herr Dattel | Mr Dattel
+rolle professor pichler -3 | Professor Mohn | Professor Mohn
+
+> vor
+poldi: Pünktlich. Und die Hand ist noch immer verbrannt, bevor Sie fragen. | Punctual. And before you ask, the hand is still burnt.
+leni: Welche? | Which one?
+poldi: Die, die gerade gebraucht wird. Heute haben wir ein Telefon. Eine Klingel auf einem Brett, zwei Drähte, ein Knopf. So lange Sie drücken, so lange klingelt es. | Whichever is needed. Tonight we have a telephone. A bell on a board, two wires, one button. As long as you press, it rings.
+wessely: Und bitte klingeln Sie nicht in meine Pause hinein. Die Pause ist das Beste an mir. | And please do not ring into my pause. The pause is the best thing about me.
+horn: Das stimmt. | That is true.
+brandl: Niemand fasst dieses Manuskript an! Zwölf Seiten! Ich habe sie gezählt! Zweimal! | Nobody touches this script! Twelve pages! I counted them! Twice!
+lamprecht: Zwanzig Sekunden. | Twenty seconds.
+
+> sendung
+musik nebelauf
+ansage: Hier ist das Funkhaus. Sie hören: Kommissar Nebel. Heute: Das Telefon im dritten Stock. | This is Broadcasting House. You are listening to Inspector Nebel. Tonight: The Telephone on the Third Floor.
+ansage: Ein Mietshaus am Kanal, neun Uhr abends. In der Wohnung des Uhrmachers Selig tickt es. | A tenement by the canal, nine o'clock in the evening. In the rooms of Selig the watchmaker, something is ticking.
+! wecker an | Es tickt. Bis zum Schrei. | Ticking. Until the scream.
+ansage: Der Uhrmacher ist nicht zu Hause. Jemand anderes schon. | The watchmaker is not at home. Someone else is.
+! tuer | Die Wohnungstür. | The door of the flat.
+! herr 3 | Drei Schritte. Vorsichtig. | Three steps. Careful ones.
+! telefon 1s | Das Telefon. Ein einziges Mal, kurz. | The telephone. Just once, briefly.
+ansage: Jemand hebt ab. Jemand sagt kein Wort. Und jemand erschrickt. | Somebody answers. Somebody does not say a word. And somebody gets a fright.
+! kuebel | Eine Glasglocke fällt. Tausend Scherben. | A glass dome falls. A thousand pieces.
+! wecker aus | Das Ticken hört auf. | The ticking stops.
+krone: Einbrecher! Polizei! Und wer kehrt das zusammen? | Burglars! Police! And who is going to sweep that up?
+musik nebelbruecke
+! knoechel 2 | Es klopft, zweimal. Eine Stunde später. | Two knocks. One hour later.
+! tuer | Die Tür. | The door.
+nebel: Kommissar Nebel. Das ist Fräulein Fips. Fehlt etwas? | Inspector Nebel. This is Miss Fips. Is anything missing?
+krone: Die goldene Uhr vom Bürgermeister. Der Herr Selig hatte sie zur Reparatur. Sie ging zwölf Minuten vor. | The Mayor's gold watch. Mr Selig had it in for repair. It was twelve minutes fast.
+fips: Dann ist sie jetzt schon über alle Berge. | Then it is well ahead of us by now.
+nebel: Wer wohnt auf diesem Stock? | Who lives on this floor?
+krone: Ich, Hausmeisterin. Dann der Herr Dattel, der verkauft Bürsten. Und der Herr Professor, der verkauft gar nichts. | I do, I am the caretaker. Then there is Mr Dattel, he sells brushes. And the Professor, he does not sell anything.
+! herr 4 | Herr Dattel kommt. Vier Schritte, eilig. | Mr Dattel arrives. Four steps, in a hurry.
+dattel: Habe ich etwas versäumt? Dattel, Bürsten aller Art. Ich war in der Badewanne. | Have I missed something? Dattel, brushes of every kind. I was in the bathtub.
+nebel: Haben Sie etwas gehört? | Did you hear anything?
+dattel: Nur das Telefon, bei Selig drüben. Lang und breit. Fünfmal hat es geläutet! Ich habe mitgezählt, ich hatte Seife in den Augen. | Only the telephone, over at Selig's. On and on. Five times it rang! I counted, I had soap in my eyes.
+fips: Fünfmal. Ich schreibe es auf. | Five times. I am writing it down.
+! frei | Etwas im Treppenhaus. Irgendetwas. | Something on the stairs. Anything at all.
+  telefon krone: Das ist jetzt meines. Das ist immer meines. | That one is mine. It is always mine.
+  dame krone: Das ist die Frau vom vierten Stock. Die kommt immer zu spät zum Tratschen. | That is the lady from the fourth floor. She is always late for the gossip.
+  kuebel krone: Und das war das Fenster im Stiegenhaus! Danke schön! | And that was the staircase window! Thank you very much!
+! herr 3 | Der Professor kommt. Drei Schritte, langsam. | The Professor arrives. Three steps, slowly.
+professor: Mohn mein Name. Ich höre schlecht, mein Herr. Ich habe von allem nichts bemerkt. | My name is Mohn. I am hard of hearing, sir. I did not notice a thing.
+nebel: Auch nicht das Telefon? | Not even the telephone?
+professor: Welches Telefon? | What telephone?
+klang lachen
+krone: Er hört nur, wenn man leise über ihn redet. | He only hears when you talk about him quietly.
+professor: Das habe ich gehört. | I heard that.
+nebel: Und Sie, Frau Krone? | And you, Mrs Krone?
+krone: Ich höre alles. Einmal hat es geklingelt, einmal, und kurz. Dann hat es gescheppert. Dann habe ich geschrien. | I hear everything. It rang once, just once, and briefly. Then there was a crash. Then I screamed.
+fips: Einmal, fünfmal, gar nicht. Herr Kommissar, das geht nicht auf. | Once, five times, not at all. Inspector, it does not add up.
+nebel: Doch, Fips. Es geht sogar sehr schön auf. | Oh, but it does, Fips. It adds up beautifully.
+ansage: Der Kommissar kann rechnen. Bleiben Sie am Apparat, meine Damen und Herren. | The Inspector can do sums. Hold the line, ladies and gentlemen.
+
+> frage
+brandl: Elf! Es sind wieder elf! | Eleven! There are eleven again!
+poldi: Sie haben geklingelt. Sie wissen, wie oft. Also: Wer hat gelogen, und warum? | You rang it. You know how often. So: who lied, and why?
+frage Wer hat die goldene Uhr? | Who has the gold watch?
+wer krone | Frau Krone | Mrs Krone
+wer dattel | Herr Dattel | Mr Dattel
+wer professor | Professor Mohn | Professor Mohn
+richtig dattel
+
+> schluss dattel
+nebel: Herr Dattel. Wie oft hat es geläutet? | Mr Dattel. How often did it ring?
+dattel: Fünfmal! Ich schwöre es bei meinen Bürsten! | Five times! I swear it on my brushes!
+nebel: Es hat einmal geläutet. Dann hat jemand abgehoben. Wer sich fünfmal ausdenkt, der wollte in der Badewanne gewesen sein. | It rang once. Then somebody answered it. A man who makes up five wanted to have been in the bathtub.
+fips: Herr Kommissar, er ist ja auch ganz trocken. | And he is perfectly dry, Inspector.
+! herr 5 | Herr Dattel läuft. Fünf Schritte. | Mr Dattel runs. Five steps.
+! telefon 2s | Und da klingelt das Telefon. | And there goes the telephone.
+dattel: Ja bitte? Nein, hier ist nicht das Rathaus. | Hello? No, this is not the town hall.
+nebel: Ein höflicher Mensch hebt immer ab. Das hat Sie heute zweimal verraten. | A polite man always answers. It has given you away twice tonight.
+fips: Und die Uhr steckt in der größten Bürste, Herr Kommissar. Sie geht noch immer vor. | And the watch is inside the biggest brush, Inspector. It is still fast.
+
+> schluss krone
+nebel: Frau Krone. Sie haben alles gehört. Das ist verdächtig. | Mrs Krone. You heard everything. That is suspicious.
+krone: Ich bin Hausmeisterin! Das ist mein Beruf! | I am a caretaker! That is my profession!
+
+> schluss professor
+nebel: Professor! Sie hören nichts! Nicht einmal Ihr Gewissen! | Professor! You hear nothing! Not even your conscience!
+professor: Wie bitte? | I beg your pardon?
+
+> falsch
+! tuer | Eine Tür fällt ins Schloss. | A door closes.
+fips: Das war Herr Dattel. Er geht noch schnell Bürsten verkaufen. Um elf Uhr nachts. | That was Mr Dattel. He is just popping out to sell some brushes. At eleven at night.
+
+> abspann
+ansage: Das war: Das Telefon im dritten Stock. Falls es jetzt bei Ihnen klingelt: Heben Sie ruhig ab. | That was The Telephone on the Third Floor. Should yours be ringing now, do feel free to answer it.
+musik nebelschluss
+
+> nach
+wessely: Haben Sie meine Pause gehört? Vor „sehr schön“? Zwei Sekunden. Damit habe ich in Graz einen Preis gewonnen. | Did you hear my pause? Before "beautifully"? Two seconds. That pause won me a prize in Graz.
+leni: Ich hab hineingelacht. | I laughed into it.
+wessely: Das war meine Pause, gnädige Frau! | That was my pause, madam!
+leni: Und mein Lachen. | And my laugh.
+ferdl: Ich hab mitgezählt. Zwölf Seiten haben sie hereingetragen. Elf sind auf dem Pult gelegen. | I kept count. Twelve pages were carried in. Eleven were lying on the desk.
+klang handtasche
+poldi: Einmal ist ein Versehen. Zweimal ist eine Serie. | Once is an accident. Twice is a series.

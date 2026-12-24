@@ -1,0 +1,121 @@
+folge 10 | Donnerstag, 16. April 1959 | Thursday, 16 April 1959
+titel Die letzte Seite | The Last Page
+unter Neun Fälle hatten kein Ende. Heute kommen alle neun. | Nine cases had no ending. Tonight all nine arrive.
+tisch kokos telefon dame kuebel saege schluessel handschuh herr knoechel
+rolle nebel wessely | Kommissar Nebel | Inspector Nebel
+rolle fips horn | Fräulein Fips | Miss Fips
+rolle ansage lamprecht | Ansage | Announcer
+rolle zitz pichler 2 | Rittmeister von Zitz | Captain von Zitz
+rolle dattel pichler 3 | Herr Dattel | Mr Dattel
+rolle knauser pichler 4 | Direktor Knauser | Director Knauser
+rolle oberst pichler -2 | Oberst Donnerbeck | Colonel Donnerbeck
+rolle dorn kovacs -2 | Frau Dorn | Mrs Dorn
+rolle lenz pichler 3 | Herr Lenz | Mr Lenz
+rolle mira kovacs -1 | Madame Mirabella | Madame Mirabella
+rolle strack pichler 3 | Leutnant von Strack | Lieutenant von Strack
+rolle tonio pichler 4 | Tonio | Tonio
+
+> vor
+ferdl: Der Sessel neben der Tür bleibt frei. Das hat keiner gesagt. Es ist einfach so. | The chair by the door stays empty. Nobody said so. It's just the way it is.
+lamprecht: Herr Navratil. Wir können ein Konzert senden. Niemand würde etwas sagen. | Mr Navratil. We can broadcast a concert. Nobody would say a word.
+poldi: Nein. Heute wird gesendet. Und der junge Mensch macht den Tisch, so wie immer. | No. We are on the air tonight. And the youngster does the table, same as always.
+brandl: Die Seiten sind wieder da. Alle neun. Sie sind heute früh auf meiner Schreibmaschine gelegen. | The pages are back. All nine. This morning they were lying on my typewriter.
+horn: Wer hat sie hingelegt? | Who put them there?
+poldi: Ich. Aber genommen hab ich sie nicht. | I did. But I am not the one who took them.
+lamprecht: Zehn Sekunden. | Ten seconds.
+
+> sendung
+musik nebelauf
+ansage: Hier ist das Funkhaus. Sie hören zum letzten Mal: Kommissar Nebel. Heute: Die letzte Seite. | This is Broadcasting House. You are listening for the last time to Inspector Nebel. Tonight: The Last Page.
+ansage: Das Büro des Kommissars. Er räumt seinen Schreibtisch aus. Neun Akten liegen darauf. Keine hat einen Schluss. | The Inspector's office. He is clearing out his desk. There are nine files on it. Not one has an ending.
+nebel: Neun Fälle, Fips. Neunmal habe ich gesagt, wer es war. Und neunmal hat mir auf der Seite davor das Papier gefehlt. | Nine cases, Fips. Nine times I said who did it. And nine times the paper ran out one page before.
+fips: Ich habe sie alle eingeladen, Herr Kommissar. Zum Abschied. | I have invited them all, Inspector. To say goodbye.
+nebel: Die Diebe? | The thieves?
+fips: Die Zeugen kommen ja nie. | Witnesses never turn up.
+! kokos 6 | Ein Pferd. Diesmal ein echtes. | A horse. A real one this time.
+zitz: Von Zitz! Drei Stunden im Sattel! Und wenn Sie aus dem Fenster schauen, steht er da und dampft! | Von Zitz! Three hours in the saddle! And if you look out of the window, there he stands, steaming!
+nebel: Hektor. Es gibt ihn also. | Hector. So he does exist.
+zitz: Seit Weihnachten. Man wird ja sonst eingesperrt. | Since Christmas. Otherwise one gets locked up.
+! telefon 1s | Das Telefon. Ein einziges Mal. | The telephone. Just once.
+dattel: Dattel hier. Ich komme später, ich bin in der Badewanne. Diesmal wirklich. | Dattel speaking. I shall be late, I am in the bathtub. Really, this time.
+! dame 5 | Fünf Schritte. Absätze. | Five steps. High heels.
+fips: Fräulein Zierl? | Miss Zierl?
+knauser: Knauser. Ein Meter siebenundfünfzig. | Knauser. Five foot two.
+! kuebel | Etwas aus Glas ist zu Boden gegangen. | Something made of glass has hit the floor.
+oberst: Donnerbeck! Zuerst das Glas, dann ich! Ich lerne dazu! | Donnerbeck! First the glass, then me! I am learning!
+! saege 2s | Und es heult. | And it howls.
+dorn: Es wollte mit. Ich habe es in eine Flasche getan. | It wanted to come along. I put it in a bottle.
+! schluessel 2 | Ein Musterkoffer. | A sample case.
+lenz: Ich höre, hier wird gefeiert? | I hear there is a party?
+! handschuh 2 | Zweimal Flattern. | Two flutters.
+mira: Olga und Gustav. Sie sind jetzt verheiratet. | Olga and Gustav. They are married now.
+! herr 8 | Acht Schritte. | Eight steps.
+strack: Zehn! | Ten!
+fips: Acht, Herr Leutnant. | Eight, Lieutenant.
+tonio: Und ich sitze schon die ganze Zeit hier. | And I have been sitting here the whole time.
+nebel: Da sind sie. Alle neun. Fips, die Seiten. Lesen Sie vor, was wirklich im Buch steht. | There they are. All nine. Fips, the pages. Read out what the script really says.
+! frei | Fips blättert. Es darf ruhig etwas umfallen. | Fips turns the pages. Something may well fall over.
+  kokos zitz: Hektor! Nicht auf den Teppich! | Hector! Not on the carpet!
+  handschuh mira: Gustav! Wir haben das besprochen. | Gustav! We talked about this.
+  knoechel nebel: Herein! Nein. Es sind ja schon alle da. | Come in! No. Everyone is already here.
+fips: Seite zwölf, Schloss Regenstein: Es war der Gärtner. | Page twelve, Regenstein Castle: The gardener did it.
+nebel: Dort gab es keinen Gärtner. | There was no gardener.
+fips: Seite zwölf, der dritte Stock: Es war der Gärtner. Die Bank: der Gärtner. Der Zug: der Gärtner. | Page twelve, the third floor: The gardener did it. The bank: the gardener. The train: the gardener.
+nebel: Im Zug? | On the train?
+fips: Achtmal, Herr Kommissar. Beim Gespenst mit Fragezeichen. Und die Seite mit den Tauben ist leer. | Eight times, Inspector. For the ghost, with a question mark. And the page with the pigeons is blank.
+nebel: Dann hat an diesem Tisch jemand neunmal besser gewusst, wie es ausgeht, als das Buch. | Then somebody at this table knew nine times over how it ends, and knew better than the script.
+ansage: Das Funkhaus schließt sich dieser Meinung an. | Broadcasting House concurs.
+nebel: Bleibt ein Fall. Der zehnte. Wer nimmt neunmal eine letzte Seite mit nach Hause? | One case remains. The tenth. Who takes home a last page, nine times over?
+
+> frage
+poldi: Das steht in keinem Buch. Aber gehört haben Sie es. Jedes Mal, wenn das rote Licht aus war. | It is not in any script. But you have heard it. Every time the red light had gone out.
+frage Wer hat die letzten Seiten genommen? | Who took the last pages?
+wer brandl | Ilse Brandl | Ilse Brandl
+wer ferdl | Ferdl | Ferdl
+wer leni | Leni | Leni
+richtig leni
+
+> schluss leni
+fips: Sie waren in einer Handtasche, Herr Kommissar. Gefaltet, alle neun. Keine ist gelesen worden. | They were in a handbag, Inspector. Folded, all nine. Not one of them had been read.
+nebel: Nicht gelesen? | Not read?
+fips: Es liegt ein Zettel dabei. | There is a note with them.
+nebel: Lesen Sie. | Read it.
+fips: „Ich will nicht wissen, wie es ausgeht. Solange ich es nicht weiß, geht es weiter.“ | "I do not want to know how it ends. As long as I do not know, it goes on."
+
+> schluss brandl
+nebel: Die Dichterin selbst? | The author herself?
+fips: Sie hätte bessere Seiten gestohlen, Herr Kommissar. | She would have stolen better pages, Inspector.
+nebel: Dann hören Sie noch einmal hin. | Then listen once more.
+klang handtasche
+fips: Eine Handtasche. Sie war neben der Tür. Jedes Mal. | A handbag. It was by the door. Every time.
+nebel: Und darin? | And inside?
+fips: Neun Seiten, gefaltet und nicht gelesen. Und ein Zettel: „Ich will nicht wissen, wie es ausgeht. Solange ich es nicht weiß, geht es weiter.“ | Nine pages, folded and unread. And a note: "I do not want to know how it ends. As long as I do not know, it goes on."
+
+> schluss ferdl
+nebel: Der junge Mann hinter der Scheibe? | The young man behind the glass?
+fips: Er hat sie nur beschützt, Herr Kommissar. Er hat es gewusst und nichts gesagt. | He was only protecting her, Inspector. He knew, and he said nothing.
+nebel: Dann hören Sie noch einmal hin. | Then listen once more.
+klang handtasche
+fips: Eine Handtasche. Sie war neben der Tür. Jedes Mal. | A handbag. It was by the door. Every time.
+nebel: Und darin? | And inside?
+fips: Neun Seiten, gefaltet und nicht gelesen. Und ein Zettel: „Ich will nicht wissen, wie es ausgeht. Solange ich es nicht weiß, geht es weiter.“ | Nine pages, folded and unread. And a note: "I do not want to know how it ends. As long as I do not know, it goes on."
+
+> abspann
+nebel: Keine Verhaftung, Fips. | No arrest, Fips.
+fips: Nein, Herr Kommissar. | No, Inspector.
+nebel: Einmal noch Schritte. Dann ist es gut. | Footsteps, one last time. Then it is done.
+poldi: Das mach ich. | I will do that.
+~ dame 4 | Der Damenschuh. Vier Schritte, bis zur Tür. Das macht Poldi selbst. | The lady's shoe. Four steps, as far as the door. Poldi does this one himself.
+~ tuer | Die Tür. | The door.
+! still 8s | Nichts. Acht Sekunden lang. | Nothing. For eight seconds.
+nebel: Gute Nacht, gnädige Frau. | Good night, madam.
+ansage: Das war: Kommissar Nebel. Am Tisch der Geräusche: der junge Mensch, der im Oktober gekommen ist. Und Leopold Navratil. | That was Inspector Nebel. At the sound table: the youngster who came to us in October. And Leopold Navratil.
+musik nebelschluss
+
+> nach
+poldi: Die Hand war nie verbrannt. Das werden Sie sich schon gedacht haben. | The hand was never burnt. I expect you worked that out.
+poldi: Dreißig Jahre bin ich am Tisch gestanden, wenn das Licht rot war, und sie ist neben der Tür gesessen. Im Sommer hat der Doktor mit uns geredet. Da hat sie gesagt: Such dir wen, der das kann. Damit du auch einmal sitzt. | For thirty years I stood at the table whenever the light was red, and she sat by the door. Last summer the doctor had a talk with us. And she said: Find somebody who can do it. So that you get to sit down for once.
+poldi: Neun Sendungen bin ich neben ihr gesessen. Wegen Ihnen. Und Ihre Hände waren gar nicht links. | Nine broadcasts I sat next to her. Because of you. And your hands were never left at all.
+ferdl: Herr Navratil. Ich hab vom Februar noch etwas auf Band. Das zweite. Das auf Vorrat. | Mr Navratil. I still have something on tape from February. The second one. The one for keeping.
+poldi: Heb es auf, Ferdl. Heute nicht. | Hold on to it, Ferdl. Not today.
+poldi: So. Der Tisch gehört jetzt Ihnen. Ich geh hinunter ins Archiv, da steht noch ein Karton mit Bändern. | There. The table is yours now. I am going down to the archive, there is still a box of tapes.

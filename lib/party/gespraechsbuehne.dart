@@ -44,7 +44,7 @@ PortraitStimmung stimmungZu(String text) {
 /// Zwei Leute im Gespräch, groß im Bild: links, wer spricht, rechts im Halbdunkel, wer zuhört.
 /// Gehört hinter den Text einer [PartySzene].
 class Gespraechsbuehne extends StatelessWidget {
-  const Gespraechsbuehne({super.key, required this.sprecher, this.farbe, this.partner, this.partnerFarbe, this.stimmung = PortraitStimmung.ruhig, this.spricht = false});
+  const Gespraechsbuehne({super.key, required this.sprecher, this.farbe, this.partner, this.partnerFarbe, this.stimmung = PortraitStimmung.ruhig, this.spricht = false, this.stempel});
 
   final LookDef sprecher;
   final Color? farbe;
@@ -52,6 +52,9 @@ class Gespraechsbuehne extends StatelessWidget {
   final Color? partnerFarbe;
   final PortraitStimmung stimmung;
   final bool spricht;
+
+  /// Schlägt quer über der Person auf, die gerade spricht.
+  final String? stempel;
 
   @override
   Widget build(BuildContext context) => ExcludeSemantics(
@@ -93,6 +96,13 @@ class Gespraechsbuehne extends StatelessWidget {
                 ),
               ),
             ),
+            if (stempel case final wort?)
+              Positioned(
+                // Neben dem Kopf; schmal quer über der Brust, dort ist sonst kein Platz.
+                left: breit ? box.maxWidth * 0.03 + gross * 0.62 : gross * 0.14,
+                bottom: breit ? gross * 0.5 : gross * 0.1,
+                child: MStempel(key: ValueKey('stempel-${sprecher.hashCode}'), text: wort.toUpperCase(), etikett: true, groesse: (gross * 0.075).clamp(14.0, 34.0), aufschlagen: true),
+              ),
           ],
         );
       },

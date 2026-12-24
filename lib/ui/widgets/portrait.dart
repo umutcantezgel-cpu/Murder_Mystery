@@ -207,11 +207,12 @@ class PortraitPainter extends CustomPainter {
     // Statur im Bild: Kleine stehen tiefer, Große höher; Hüte brauchen Luft.
     final (faktor, tiefer) = switch (a.statur) { 'small' => (0.95, 4.0), 'child' => (0.94, 8.0), 'tall' => (1.05, -0.5), 'broad' => (1.06, 0.0), _ => (1.06, 0.0) };
     final (hf, ht) = switch (a.hut) { 'top' => (0.9, 6.5), 'fedora' || 'bowler' || 'strohhut' || 'tropenhut' => (0.95, 3.0), 'bun' => (0.98, 1.5), _ => (1.0, 0.0) };
-    // Als kleine Marke rückt die Kamera näher ans Gesicht.
+    // Je kleiner das Bild, desto näher rückt die Kamera ans Gesicht: Sonst ist es kaum zu erkennen.
+    final klein = _fein ? 0.0 : ((128 - size.width) / 64).clamp(0.0, 1.0) * (hf < 1 ? 0.6 : 1);
     // Große Bilder rücken so nah, dass die Schultern den Rand erreichen.
     final gross = _fein ? ((size.width - 240) / 240).clamp(0.0, 1.0) : 0.0;
-    final nah = size.width < 64 ? 1.16 : 1 + (a.hut == 'top' ? 0.0 : (hf < 1 ? 0.07 : 0.13)) * gross;
-    return (48 + tiefer + ht + (size.width < 64 ? 2.5 : (a.hut == 'top' ? 0 : 1.5) * gross), faktor * hf * nah);
+    final nah = 1 + 0.3 * klein + (a.hut == 'top' ? 0.0 : (hf < 1 ? 0.07 : 0.13)) * gross;
+    return (48 + tiefer + ht + 8 * klein + (a.hut == 'top' ? 0 : 1.5) * gross, faktor * hf * nah);
   }
 
   /// Wie hoch im Bild von [breite] Pixeln die Augen sitzen, als Anteil der Breite: Daran lassen sich

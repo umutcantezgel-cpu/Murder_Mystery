@@ -1,0 +1,29 @@
+// Was auf dem Tisch liegen kann: Kennung | was es ist | what it is | was man hört | what one hears
+kokos | Kokosnüsse | Coconuts | ein Pferd | a horse
+blech | Donnerblech | Thunder sheet | Donner | thunder
+erbsen | Erbsensieb | Pea sieve | Regen | rain
+kurbel | Windkurbel | Wind crank | Wind | wind
+zello | Zellophan | Cellophane | Feuer | fire
+sellerie | Sellerie | Celery | Knochen | bones
+handschuh | Handschuhe | Gloves | Vogelflügel | wings
+staerke | Stärkesack | Starch bag | Schritte im Schnee | steps in the snow
+herr | Herrenschuh | Men’s shoe | ein Herr geht | a man walking
+dame | Damenschuh | Ladies’ shoe | eine Dame geht | a lady walking
+stock | Spazierstock | Walking stick | jemand geht am Stock | someone walking with a stick
+knoechel | Türblatt | Door panel | es klopft | a knock
+tuer | Kleine Tür | Small door | eine große Tür | a large door
+telefon | Klingeltaster | Bell button | das Telefon | the telephone
+kuebel | Scherben | Shards | etwas zerbricht | something breaking
+lineal | Lineal | Ruler | ein Schuss | a shot
+kette | Kette | Chain | Ketten | chains
+saege | Säge | Musical saw | ein Gespenst | a ghost
+ballon | Luftballon | Balloon | eine Maus | a mouse
+besteck | Besteck | Cutlery | eine Ritterrüstung | a suit of armour
+wanne | Zinkwanne | Zinc tub | jemand fällt ins Wasser | someone falling into water
+bretter | Bretter | Boards | ein Zug | a train
+hupe | Hupe | Bulb horn | eine Hupe. Ausnahmsweise. | a horn. For once.
+korken | Flasche | Bottle | jemand trinkt | someone having a drink
+muehle | Kaffeemühle | Coffee mill | ein Automobil | a motor car
+wecker | Wecker | Alarm clock | die Zeit | time
+schluessel | Schlüssel | Keys | Schlüssel oder ein Musterkoffer | keys, or a sample case
+glocke | Kuhglocke | Cowbell | ein Kirchturm | a church tower

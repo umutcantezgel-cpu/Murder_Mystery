@@ -9,12 +9,13 @@ Die Zeitung der Altstadt (`/zeitung`, Plakat auf der Startseite, Zeitungsstapel 
 - **Kreuzworträtsel** (`kreuzwort.dart` baut, `kreuzwort_spiel.dart` spielt): Aus dreißig Versuchen gewinnt das dichteste Gitter. Die Wörter des Tages kommen aus einem Stück des Wörterkreises, das sich mit den Tagen davor nicht überschneidet. Was stimmt, wird von Bleistift zu Tinte. Aus den eingekreisten Buchstaben ergibt sich das Lösungswort. Montag bis Samstag 9 × 11 Kästchen, sonntags 11 × 12.
 - **Original und Fälschung** (`faelschung.dart`, `faelschung_spiel.dart`): zwei Bilder aus den Fundstücken der Nahaufnahmen, sieben Motive, montags fünf, sonntags neun Unterschiede, sonst sieben.
 - **Wochenkrimi** (`krimi.dart` liest, `krimi_seite.dart` spielt): Montag geschieht etwas, bis Samstag kommt jeden Tag eine Spur, Sonntag steht die Auflösung drin. Fünf Verdächtige mit Zeitungsfoto, zum Durchstreichen und Tippen. Der Tipp zählt ab dem Tag, an dem er fiel: bis Mittwoch drei Sterne, bis Freitag zwei, danach einen. In den Wochen um Heiligabend und Silvester läuft ein eigener Fall.
+- **Sammelband** (`sammelband.dart`): die Hälfte aller Wochenkrimis, die zuletzt in der Zeitung standen, sofort und an einem Stück. Weitergeblättert wird von Hand, der Tipp zählt ab der Seite, bis zu der man gelesen hat. Was in den nächsten Monaten noch kommt, liegt nie darin. Ein angefangenes Heft bleibt liegen, auch wenn sein Fall wieder an die Reihe kommt. Wer einen Fall schon in seiner Woche gelöst hat, findet ihn gelöst vor. Die Festtagsfälle fehlen.
 - **Kleinanzeigen** lassen sich ausschneiden. In der Zeitung bleibt ein Loch, der Schnipsel klebt in der Mappe.
 - **Gutscheine** führen zu Fall, Nacht und Runde des Tages und zurück zur Zeitung (`?aus=zeitung`).
 - **Zeitungsbote** (`bote.dart`): Die App legt die Schlagzeilen der nächsten vierzehn Tage auf dem Gerät ab. Android zeigt sie als Widget auf dem Startbildschirm (`Zeitung.kt`), und wer auf der Zeitungsseite eine Uhrzeit wählt, bekommt sie dort und auf dem iPhone (`AppDelegate.swift`) einmal am Tag als Meldung. Ohne Wunsch bleibt es still, ist die Ausgabe schon gelöst, auch. Nach vierzehn Tagen ohne Besuch hört es von selbst auf.
 - **Alte Ausgaben** liegen sechs Tage lang herum. Die Auflösung von gestern steht auf dem Kopf; antippen dreht sie um.
 - **Spielstand** (`stand.dart`): eine Zeile `zeitung` im `MetaStore`. Jedes gelöste Rätsel bringt einen Stern fürs Büro, beide ohne Hilfe an einem Tag noch einen. Abzeichen `abonnent`, `schnipsel` und `kiebitz`.
-- **Adressen**: `/zeitung?tag=2026-12-24`, `?raetsel=kreuzwort`, `?raetsel=bild`, `?raetsel=krimi`.
+- **Adressen**: `/zeitung?tag=2026-12-24`, `?raetsel=kreuzwort`, `?raetsel=bild`, `?raetsel=krimi`, `?raetsel=sammelband`.
 
 ## Weiterschreiben
 

@@ -12,10 +12,11 @@ import 'package:shared_preferences/shared_preferences.dart';
 /// sie die App. Android fragt vorher nach (`setFrameworkHandlesBack`), ob die App die Geste selbst braucht.
 void main() {
   const wege = [
-    Routes.zeitung, '${Routes.zeitung}?raetsel=kreuzwort', '${Routes.zeitung}?raetsel=bild', '${Routes.zeitung}?raetsel=krimi', '${Routes.zeitung}?aus=buero', //
+    Routes.zeitung, '${Routes.zeitung}?raetsel=kreuzwort', '${Routes.zeitung}?raetsel=bild', '${Routes.zeitung}?raetsel=krimi', '${Routes.zeitung}?raetsel=sammelband', '${Routes.zeitung}?aus=buero', //
     Routes.kabinett, '${Routes.kabinett}?tag=heute', '${Routes.kabinett}?turnier=1', '${Routes.kabinett}?fach=lampen', '${Routes.kabinett}?tag=heute&aus=zeitung', //
     Routes.puppenhaus, '${Routes.puppenhaus}?tag=heute&aus=zeitung', '${Routes.puppenhaus}?los=1', Routes.puppenrunde, //
     Routes.ohrenzeuge, '${Routes.ohrenzeuge}?los=1', '${Routes.ohrenzeuge}?tag=heute&aus=zeitung', //
+    Routes.aufSendung, '${Routes.aufSendung}?los=1', //
     Routes.buero, Routes.tagesfall, '${Routes.tagesfall}?aus=zeitung', Routes.einsaetze, Routes.beschattungen, //
     Routes.geschichte, Routes.geschichteAbzeichen, Routes.geschichteAbzeichenAusProfil, Routes.geschichteKartei, Routes.geschichteAsservate, Routes.geschichteWege, //
     Routes.gemeinsam, Routes.abendNeu, Routes.beitreten, Routes.sammlung, Routes.sammlungDeck, Routes.profile, //

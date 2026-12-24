@@ -1472,11 +1472,9 @@
   },
   {
    "id": "r_uhrwerk",
-   "art": "reihe",
+   "art": "handgriff",
    "titel": "Von innen nach außen",
-   "text": [
-    "In welcher Reihenfolge kommt alles wieder hinein?"
-   ],
+   "text": [],
    "hilfen": [
     "Was man am Ende sieht, kommt am Ende. Was die Kraft gibt, kommt am Anfang.",
     "Zeiger brauchen ein Zifferblatt, und das Herz braucht Räder."
@@ -1484,14 +1482,93 @@
    "geloest": [
     "Es tickt. Du hast eine Uhr gebaut. Du hast außerdem ein Teil übrig, aber Brändli nimmt es dir sehr freundlich aus der Hand und sagt nichts."
    ],
-   "teile": [
-    "Die leere Platte ausbürsten, bis kein Mohn mehr darin ist.",
-    "Das Federhaus einsetzen. Ohne Kraft läuft gar nichts.",
-    "Die Räder daraufsetzen, vom großen zum kleinen.",
-    "Die Unruh einhängen. Jetzt schlägt das Herz.",
-    "Das Zifferblatt darüberlegen und festschrauben.",
-    "Die Zeiger aufstecken, erst den kurzen, dann den langen."
-   ]
+   "szene": {
+    "titel": "Von innen nach außen",
+    "auftrag": "Setz Hubers Uhr wieder zusammen. Jedes Teil hat seinen Platz.",
+    "handgriff": "handwerk",
+    "bild": "uhrwerk",
+    "anfang": "Brändli gibt dir den Pinsel und legt beide Hände in den Schoß. „Von innen nach außen“, sagt er. „Und bitte nicht niesen.“",
+    "tipps": [
+     {
+      "text": "Was man am Ende sieht, kommt am Ende. Was die Kraft gibt, kommt am Anfang."
+     },
+     {
+      "text": "Zeiger brauchen ein Zifferblatt, und das Herz braucht Räder."
+     }
+    ],
+    "schritte": [
+     {
+      "id": "mohn",
+      "teil": "platte",
+      "art": "wischen",
+      "text": "Die leere Platte ausbürsten, bis kein Mohn mehr darin ist.",
+      "gut": "Die Platte glänzt. Der Mohn liegt auf dem Tuch und sieht aus, als wäre nichts gewesen."
+     },
+     {
+      "id": "federhaus",
+      "art": "tragen",
+      "text": "Das Federhaus einsetzen. Ohne Kraft läuft gar nichts.",
+      "frueh": "„Erst der Mohn“, sagt Brändli. „Er kommt sonst überallhin.“"
+     },
+     {
+      "id": "rad1",
+      "art": "tragen",
+      "text": "Die Räder daraufsetzen, vom großen zum kleinen.",
+      "frueh": "Das Rad dreht sich, aber es treibt niemand an. Darunter fehlt die Kraft."
+     },
+     {
+      "id": "rad2",
+      "art": "tragen",
+      "gut": "Zahn greift in Zahn. Es fühlt sich an wie ein sehr kleiner Händedruck.",
+      "frueh": "„Vom großen zum kleinen“, sagt Brändli. „Wie bei Familienfotos.“"
+     },
+     {
+      "id": "rad3",
+      "art": "tragen",
+      "gut": "Das kleinste Rad ist das schnellste. Brändli sagt, das sei bei Lehrlingen auch so.",
+      "frueh": "„Vom großen zum kleinen“, sagt Brändli. „Wie bei Familienfotos.“"
+     },
+     {
+      "id": "unruh",
+      "art": "tragen",
+      "text": "Die Unruh einhängen. Jetzt schlägt das Herz.",
+      "frueh": "„Ein Herz allein genügt nicht“, sagt Brändli. „Es braucht jemanden, der ihm zuhört. In diesem Fall drei Räder.“"
+     },
+     {
+      "id": "blatt",
+      "art": "tragen",
+      "text": "Das Zifferblatt darüberlegen und festschrauben.",
+      "gut": "Du hältst den Atem an und legst es darüber. Zwei blaue Schrauben warten schon.",
+      "frueh": "Das Zifferblatt ist noch das Tablett. Und innen fehlt etwas."
+     },
+     {
+      "id": "schrauben",
+      "teil": "schraube1,schraube2",
+      "art": "drehen",
+      "mal": 1,
+      "gut": "Beide sitzen. Brändli prüft sie mit dem Fingernagel und nickt."
+     },
+     {
+      "id": "kurz",
+      "art": "tragen",
+      "text": "Die Zeiger aufstecken, erst den kurzen, dann den langen.",
+      "frueh": "Worauf soll er denn zeigen? Es gibt noch keine Stunden."
+     },
+     {
+      "id": "lang",
+      "art": "tragen",
+      "gut": "Du lässt los. Für einen Augenblick geschieht nichts. Dann schon.",
+      "frueh": "Der lange kommt ganz obenauf. Sonst bleibt er am kurzen hängen."
+     }
+    ],
+    "rufe": [
+     {
+      "id": "uebrig",
+      "text": "Ein kleines Rädchen. Du findest keinen Platz dafür. Brändli sieht aus dem Fenster."
+     }
+    ]
+   },
+   "funde": {}
   }
  ],
  "schluesse": [

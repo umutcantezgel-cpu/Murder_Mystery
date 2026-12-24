@@ -42,6 +42,24 @@ void main() {
     }
   });
 
+  test('Der Sammelband hat zwölf Fälle und verrät keinen, der noch in der Zeitung kommt', () async {
+    final v = await Krimivorrat.laden('de');
+    for (final tag in [DateTime(2026, 12, 24), DateTime(2027, 1, 6), DateTime(2027, 5, 2), DateTime(2028, 9, 9)]) {
+      final band = [for (final k in v.sammelband(tag)) k.titel];
+      expect(band.toSet(), hasLength((v.anzahl - 2) ~/ 2), reason: '$tag');
+      for (var w = 0; w < 10; w++) {
+        expect(band, isNot(contains(v.woche(DateTime(tag.year, tag.month, tag.day + w * 7)).titel)), reason: '$tag, Woche $w');
+      }
+    }
+    // Der Fall der letzten Woche liegt obenauf und gilt als gelöst, wenn er es in seiner Woche war.
+    final obenauf = v.sammelband(DateTime(2027, 1, 13)).first, woche = v.woche(DateTime(2027, 1, 6));
+    expect((obenauf.titel, obenauf.woche, obenauf.kennung == woche.kennung), (woche.titel, woche.kennung, false));
+    final s = Zeitungsstand({})..loeseKrimi(woche.kennung, richtig: true);
+    expect(s.krimiKennung(fall: obenauf.kennung, woche: obenauf.woche), woche.kennung);
+    // Angefangenes bleibt auch dann liegen, wenn seine Woche lange her ist.
+    expect(v.sammelband(DateTime(2027, 6), dabei: (k) => k.nummer == obenauf.nummer).where((k) => k.nummer == obenauf.nummer), hasLength(1));
+  });
+
   test('Ein früher richtiger Tipp zählt mehr, nach der Auflösung ändert sich nichts mehr', () {
     Map<String, Object?> j = {};
     final s = Zeitungsstand({}, (neu) => j = neu)
@@ -116,6 +134,63 @@ void main() {
       expect(find.text(l.zeitung_krimi_lohn(2, spr == 'de' ? 'Donnerstag' : 'Thursday')), findsOneWidget);
       expect(find.text(l.zeitung_krimi_wars), findsOneWidget);
       expect(find.byKey(const ValueKey('krimi-tipp-0')), findsNothing);
+      expect(t.takeException(), isNull);
+      await t.pumpWidget(const SizedBox());
+      await t.pump(const Duration(seconds: 2));
+    });
+  }
+
+  for (final (name, g, spr, schrift) in const [('Handy', Size(360, 740), 'de', 1.0), ('Handy mit großer Schrift', Size(360, 740), 'en', 1.6), ('PC', Size(1366, 768), 'de', 1.0)]) {
+    testWidgets('$name: ein Heft aus dem Sammelband an einem Stück', (t) async {
+      rootBundle.clear();
+      sprache.value = spr;
+      Nachtkalender.uhr = () => DateTime(2026, 12, 24, 9);
+      t.view.physicalSize = g;
+      t.view.devicePixelRatio = 1;
+      addTearDown(t.view.reset);
+      final meta = MetaStore.memory(), l = lookupL(Locale(spr));
+      final fall = (await t.runAsync(() => Krimivorrat.laden(spr)))!.sammelband(Nachtkalender.heute).first;
+      rootBundle.clear();
+      await t.pumpWidget(
+        ChangeNotifierProvider.value(
+          value: meta,
+          child: MaterialApp(
+            theme: buildMordakteTheme(),
+            locale: Locale(spr),
+            localizationsDelegates: L.localizationsDelegates,
+            supportedLocales: L.supportedLocales,
+            builder: (context, kind) => MediaQuery(data: MediaQuery.of(context).copyWith(textScaler: TextScaler.linear(schrift)), child: kind!),
+            home: const ZeitungSeite(zurueck: '/'),
+          ),
+        ),
+      );
+      await warte(t);
+      Future<void> tippe(String key) async {
+        await t.ensureVisible(find.byKey(ValueKey(key)));
+        await warte(t, 4);
+        await t.tap(find.byKey(ValueKey(key)));
+        await warte(t, 10);
+      }
+
+      await tippe('zeitung-sammelband');
+      expect(find.text(l.zeitung_sammel_stand(0, 12)), findsOneWidget);
+      await tippe('heft-${fall.nummer}');
+      expect(find.text(fall.teile[1].text), findsNothing);
+      await tippe('krimi-blaettern');
+      expect(find.text(fall.teile[1].text), findsOneWidget);
+      await tippe('krimi-tipp-${fall.wars}');
+      expect(meta.zeitung.krimi(fall.kennung).tag, 2);
+      for (var i = 2; i < 6; i++) {
+        await tippe('krimi-blaettern');
+      }
+      expect(find.byKey(const ValueKey('krimi-blaettern')), findsNothing);
+      await tippe('krimi-aufloesen');
+      expect((meta.zeitung.krimi(fall.kennung).richtig, meta.zeitung.sterne), (true, 3));
+      await tippe('krimi-naechster');
+      expect(find.text(fall.titel), findsNothing);
+      await t.binding.handlePopRoute();
+      await warte(t);
+      expect(find.text(l.zeitung_sammel_stand(1, 12)), findsOneWidget);
       expect(t.takeException(), isNull);
       await t.pumpWidget(const SizedBox());
       await t.pump(const Duration(seconds: 2));

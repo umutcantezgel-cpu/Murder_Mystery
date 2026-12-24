@@ -20,12 +20,17 @@ const _rotstift = Color(0xFFB3261E);
 
 /// Der Wochenkrimi zum Lesen und Mitraten: links die Teile, die schon erschienen sind, rechts die fünf Verdächtigen mit
 /// Zeitungsfoto. Durchstreichen, tippen und am Sonntag nachsehen.
+///
+/// Ein Fall aus dem Sammelband (`krimi.nummer`) wartet auf niemanden: Dort blättert man selbst zum nächsten Tag.
 class KrimiSpiel extends StatefulWidget {
-  const KrimiSpiel({super.key, required this.krimi, required this.stand, required this.heute, required this.onZu});
+  const KrimiSpiel({super.key, required this.krimi, required this.stand, required this.heute, required this.onZu, required this.onSammelband, this.onNaechster});
   final Wochenkrimi krimi;
   final Zeitungsstand stand;
   final DateTime heute;
-  final VoidCallback onZu;
+  final VoidCallback onZu, onSammelband;
+
+  /// Der nächste offene Fall im Sammelband.
+  final VoidCallback? onNaechster;
 
   @override
   State<KrimiSpiel> createState() => _KrimiSpielState();
@@ -35,31 +40,39 @@ class _KrimiSpielState extends State<KrimiSpiel> {
   final _neuester = GlobalKey();
 
   Wochenkrimi get _k => widget.krimi;
-  int get _da => _k.erschienen(widget.heute);
+  bool get _band => _k.nummer != null;
+  String get _kennung => widget.stand.krimiKennung(fall: _k.kennung, woche: _k.woche);
+  int get _da => !_band ? _k.erschienen(widget.heute) : (widget.stand.krimi(_kennung).gelesen ? Wochenkrimi.sonntag : math.max(1, widget.stand.aufgeschlagen(_kennung)));
 
   @override
   void initState() {
     super.initState();
     // Wer schon miträt, kennt den Anfang: gleich zum neuesten Teil.
-    final s = widget.stand.krimi(_k.kennung);
-    if (_da > 1 && !s.gelesen && (s.tipp >= 0 || s.gestrichen.isNotEmpty)) {
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (_neuester.currentContext case final c?) unawaited(Scrollable.ensureVisible(c));
-      });
-    }
+    final s = widget.stand.krimi(_kennung);
+    if (_da > 1 && !s.gelesen && (_band || s.tipp >= 0 || s.gestrichen.isNotEmpty)) _zumNeuesten(Duration.zero);
+  }
+
+  void _zumNeuesten(Duration dauer) => WidgetsBinding.instance.addPostFrameCallback((_) {
+    if (_neuester.currentContext case final c?) unawaited(Scrollable.ensureVisible(c, duration: dauer, curve: Curves.easeInOut));
+  });
+
+  void _blaettere() {
+    Klang.instanz.spiele('blatt', laut: 0.8);
+    widget.stand.schlageAuf(_kennung, _da + 1);
+    _zumNeuesten(MBewegung.ruhig(context) ? Duration.zero : const Duration(milliseconds: 380));
   }
 
   String _tag(int nr) => DateFormat.EEEE(sprache.value).format(DateTime(_k.montag.year, _k.montag.month, _k.montag.day + nr - 1));
 
   void _loese() {
-    final richtig = widget.stand.krimi(_k.kennung).tipp == _k.wars;
+    final richtig = widget.stand.krimi(_kennung).tipp == _k.wars;
     Klang.instanz.spiele(richtig ? 'stempel' : 'blatt', laut: 0.9);
-    widget.stand.loeseKrimi(_k.kennung, richtig: richtig);
+    widget.stand.loeseKrimi(_kennung, richtig: richtig);
   }
 
   @override
   Widget build(BuildContext context) {
-    final l = L.of(context), breit = MRahmen.doppelseite(context), s = widget.stand.krimi(_k.kennung);
+    final l = L.of(context), breit = MRahmen.doppelseite(context), s = widget.stand.krimi(_kennung);
     final lesen = MDruckSchrift.text.copyWith(fontSize: breit ? 20 : 18, height: 1.45);
     final leise = MDruckSchrift.leise.copyWith(fontSize: breit ? 17 : 15.5, height: 1.3, color: MDruck.tinteLeiseKlar);
 
@@ -90,29 +103,38 @@ class _KrimiSpielState extends State<KrimiSpiel> {
           Center(child: MStempel(text: s.richtig ? l.zeitung_krimi_richtig : l.zeitung_krimi_falsch, farbe: s.richtig ? const Color(0xFF2F6B3C) : _rotstift, groesse: breit ? 32 : 26, aufschlagen: true)),
           const SizedBox(height: 14),
           if (s.richtig) Text(l.zeitung_krimi_lohn(Zeitungsstand.krimisterne(s.tag), _tag(s.tag)), textAlign: TextAlign.center, style: lesen),
-          Text(l.zeitung_krimi_neu, textAlign: TextAlign.center, style: leise),
-          if (s.richtig)
-            Padding(
-              padding: const EdgeInsets.only(top: 14),
-              child: Center(
-                child: Builder(
-                  builder: (knopf) => _Papierknopf(
-                    key: const ValueKey('krimi-teilen'),
-                    text: l.kab_tag_teilen,
-                    icon: Icons.ios_share_rounded,
-                    onTap: () => unawaited(gibWeiter(knopf, '${l.zeitung_krimi_teilen(_k.titel, _tag(s.tag))}\n${spielAdresse('/zeitung?raetsel=krimi')}')),
+          if (!_band) Text(l.zeitung_krimi_neu, textAlign: TextAlign.center, style: leise),
+          Padding(
+            padding: const EdgeInsets.only(top: 14),
+            child: Wrap(
+              alignment: WrapAlignment.center,
+              spacing: 10,
+              runSpacing: 10,
+              children: [
+                if (widget.onNaechster case final weiter?) _Papierknopf(key: const ValueKey('krimi-naechster'), text: l.zeitung_sammel_naechster, icon: Icons.arrow_forward_rounded, gewaehlt: true, onTap: weiter),
+                _Papierknopf(key: const ValueKey('krimi-sammelband'), text: l.zeitung_sammel, icon: Icons.auto_stories_rounded, onTap: widget.onSammelband),
+                if (s.richtig)
+                  Builder(
+                    builder: (knopf) => _Papierknopf(
+                      key: const ValueKey('krimi-teilen'),
+                      text: l.kab_tag_teilen,
+                      icon: Icons.ios_share_rounded,
+                      onTap: () => unawaited(
+                        gibWeiter(knopf, '${(_band ? l.zeitung_sammel_teilen : l.zeitung_krimi_teilen)(_k.titel, _tag(s.tag))}\n${spielAdresse('/zeitung?raetsel=${_band ? 'sammelband' : 'krimi'}')}'),
+                      ),
+                    ),
                   ),
-                ),
-              ),
+              ],
             ),
-        ] else if (_da == Wochenkrimi.sonntag) ...[
+          ),
+        ] else if (_da == Wochenkrimi.sonntag || (_band && _da == Wochenkrimi.sonntag - 1)) ...[
           DecoratedBox(
             decoration: BoxDecoration(border: Border.all(color: MDruck.tinte, width: 1.6)),
             child: Padding(
               padding: const EdgeInsets.all(16),
               child: Column(
                 children: [
-                  Text(l.zeitung_krimi_ende_heute, textAlign: TextAlign.center, style: lesen),
+                  Text(_band ? l.zeitung_sammel_ende : l.zeitung_krimi_ende_heute, textAlign: TextAlign.center, style: lesen),
                   const SizedBox(height: 10),
                   _Papierknopf(key: const ValueKey('krimi-aufloesen'), text: l.zeitung_krimi_aufloesen, icon: Icons.auto_stories_rounded, onTap: s.tipp < 0 ? null : _loese),
                   if (s.tipp < 0) Padding(padding: const EdgeInsets.only(top: 8), child: Text(l.zeitung_krimi_erst, textAlign: TextAlign.center, style: leise)),
@@ -121,7 +143,9 @@ class _KrimiSpielState extends State<KrimiSpiel> {
             ),
           ),
           const SizedBox(height: 10),
-        ] else
+        ] else if (_band)
+          Center(child: _Papierknopf(key: const ValueKey('krimi-blaettern'), text: l.zeitung_sammel_weiter(_tag(_da + 1)), icon: Icons.arrow_forward_rounded, onTap: _blaettere))
+        else
           Text(l.zeitung_krimi_weiter(_tag(_da + 1)), textAlign: TextAlign.center, style: lesen.copyWith(fontStyle: FontStyle.italic)),
       ],
     );
@@ -144,21 +168,21 @@ class _KrimiSpielState extends State<KrimiSpiel> {
             breit: breit,
             onStrich: () {
               Klang.instanz.spiele('tippen');
-              widget.stand.streicheVerdacht(_k.kennung, i);
+              widget.stand.streicheVerdacht(_kennung, i);
             },
             onTipp: () {
               Klang.instanz.spiele('tippen');
-              widget.stand.tippe(_k.kennung, i, _da);
+              widget.stand.tippe(_kennung, i, _da);
             },
           ),
       ],
     );
 
     return Zeitungsrahmen(
-      titel: l.zeitung_krimi,
-      unter: l.zeitung_krimi_teil(_da),
+      titel: _band ? l.zeitung_sammel : l.zeitung_krimi,
+      unter: _band ? '${l.zeitung_krimi_teil(_da)}  ·  ${_k.titel}' : l.zeitung_krimi_teil(_da),
       onZu: widget.onZu,
-      knoepfe: const [],
+      knoepfe: [if (!_band) (Icons.auto_stories_rounded, l.zeitung_sammel, widget.onSammelband, 'krimi-zum-sammelband')],
       child: breit
           ? Row(
               crossAxisAlignment: CrossAxisAlignment.stretch,

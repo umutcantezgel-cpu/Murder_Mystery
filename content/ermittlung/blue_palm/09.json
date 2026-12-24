@@ -1280,11 +1280,9 @@
   },
   {
    "id": "r_schwan9",
-   "art": "reihe",
+   "art": "handgriff",
    "titel": "Wie man einen Schwan faltet",
-   "text": [
-    "So hat Dottie es gemacht. In welcher Reihenfolge?"
-   ],
+   "text": [],
    "hilfen": [
     "Zum Schluss wird nicht mehr gefaltet. Zum Schluss wird geguckt.",
     "Ohne Hals kein Kopf. Ohne Rollen kein Hals."
@@ -1293,13 +1291,68 @@
     "Der erste ist von dir. Er hat Übergewicht. Der zweite ist von Dale und eine Ente. Dottie lässt ihn gelten. Den dritten faltet Frank. Es ist der schönste von allen, der Hals ganz gerade.",
     "Den vierten faltet Dottie mit geschlossenen Augen. „Zehntausend“, sagt sie. Sol stellt die weiße Schachtel vor sie hin und hebt den Deckel ab."
    ],
-   "teile": [
-    "Das Handtuch flach hinlegen und glatt streichen",
-    "Beide Seiten zur Mitte rollen, bis sie sich treffen",
-    "Das schmale Ende umknicken, das wird der Hals",
-    "Den Kopf nach vorn biegen, bis er freundlich aussieht",
-    "Ihn hinstellen und einen Augenblick lang nichts sagen"
-   ]
+   "szene": {
+    "titel": "Wie man einen Schwan faltet",
+    "auftrag": "Falte einen Schwan, so wie Dottie es gezeigt hat.",
+    "handgriff": "handwerk",
+    "bild": "handtuchschwan",
+    "anfang": "Dottie schiebt dir ein Handtuch hin, noch warm vom Trockner. „Denk an einen Schwan“, sagt sie. „Nicht an ein Handtuch.“",
+    "schritte": [
+     {
+      "id": "glatt",
+      "teil": "tuch",
+      "art": "wischen",
+      "text": "Das Handtuch flach hinlegen und glatt streichen",
+      "gut": "„Glatt wie das Meer um sechs“, sagt Dottie. Das ist das höchste Lob für ein Handtuch."
+     },
+     {
+      "id": "rollen",
+      "teil": "oben,unten",
+      "art": "ziehen",
+      "text": "Beide Seiten zur Mitte rollen, bis sie sich treffen",
+      "gut": "Hinten dick, vorne schmal. Dale fragt, ob das ein Croissant wird."
+     },
+     {
+      "id": "hals",
+      "art": "ziehen",
+      "text": "Das schmale Ende umknicken, das wird der Hals",
+      "gut": "Er steht. Er wackelt ein wenig, aber er steht. Dottie nickt kaum merklich."
+     },
+     {
+      "id": "kopf",
+      "art": "ziehen",
+      "langsam": true,
+      "text": "Den Kopf nach vorn biegen, bis er freundlich aussieht",
+      "gut": "Er lächelt. Du könntest schwören, dass er dich mag."
+     },
+     {
+      "id": "hin",
+      "teil": "schwan",
+      "art": "tragen",
+      "text": "Auf das Spitzendeckchen damit, ganz nach vorn in die Reihe.",
+      "gut": "Da steht er. Jetzt sagt einen Augenblick lang niemand etwas."
+     },
+     {
+      "id": "staunen",
+      "teil": "schwan",
+      "art": "warten",
+      "sek": 5,
+      "text": "Ihn hinstellen und einen Augenblick lang nichts sagen",
+      "gut": "Vier Schwäne. Genauer gesagt drei Schwäne und Dale."
+     }
+    ],
+    "rufe": [
+     {
+      "id": "eile",
+      "text": "„Mit Gefühl!“, ruft Dottie. „Das ist ein Hals und kein Gartenschlauch.“"
+     },
+     {
+      "id": "ungeduld",
+      "text": "Dottie legt den Finger an die Lippen. Erst gucken."
+     }
+    ]
+   },
+   "funde": {}
   },
   {
    "id": "r_spuren9",
