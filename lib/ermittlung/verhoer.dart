@@ -20,6 +20,7 @@ import 'kapitel.dart';
 import 'lampe.dart';
 import 'stand.dart';
 import 'wand.dart' show Herkunft, herkunftVon;
+import 'zitat.dart';
 
 /// Eine Runde des Verhörs. Wer einen Satz antippt, hört ihn noch einmal und sieht der Person dabei
 /// ins Gesicht: Beim Satz, der nicht stimmt, weicht der Blick kurz aus. Belegen muss man es trotzdem:
@@ -285,7 +286,7 @@ class _VerhoerFensterState extends State<VerhoerFenster> with SingleTickerProvid
                                 padding: EdgeInsets.only(bottom: breit ? 14 : 8, left: breit ? (r.behauptungen.length - 1 - i) * 22 : 0),
                                 child: Satzstreifen(
                                   key: ValueKey('satz-$i'),
-                                  text: l.tagesfall_zitat(b.text),
+                                  text: zitat(l, b.text),
                                   unter: [
                                     if (sagen && _bemerkt.contains(i)) l.ermittlung_blick,
                                     if (st.gehoert.contains(i)) ...b.mehr.map((z) => z.text),
@@ -459,7 +460,7 @@ class _VerhoerFensterState extends State<VerhoerFenster> with SingleTickerProvid
       kinder: [
         for (final (i, b) in r.behauptungen.indexed)
           WahlZeile(
-            l.tagesfall_zitat(b.text),
+            zitat(l, b.text),
             icon: _klingt == i ? Icons.graphic_eq_rounded : Icons.play_arrow_rounded,
             gewaehlt: satz == i,
             stil: s.erzaehler,
@@ -669,7 +670,7 @@ class _WiderlegtMomentState extends State<WiderlegtMoment> with SingleTickerProv
             Builder(
               builder: (context) {
                 final stil = s.erzaehler.copyWith(fontSize: breit ? 32 : 23, height: 1.35);
-                final satz = TextSpan(text: l.tagesfall_zitat(widget.satz), style: DefaultTextStyle.of(context).style.merge(stil).copyWith(color: Color.lerp(f.papier, f.papierLeise, strich)));
+                final satz = TextSpan(text: zitat(l, widget.satz), style: DefaultTextStyle.of(context).style.merge(stil).copyWith(color: Color.lerp(f.papier, f.papierLeise, strich)));
                 return CustomPaint(foregroundPainter: _Streicher(strich, f.signal, satz, MediaQuery.textScalerOf(context)), child: Text.rich(satz));
               },
             ),

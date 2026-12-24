@@ -299,7 +299,11 @@ enum Saalart {
 
   /// Frisch gestrichen für das Fernsehen: Lamellen an der Wand und zwei Scheinwerfer, die sich treffen,
   /// sobald alle zuhören.
-  studio(Color(0xFF3A4644), Color(0xFF232B2B), Color(0xFF0D1011), Color(0xFFFFF1D0));
+  studio(Color(0xFF3A4644), Color(0xFF232B2B), Color(0xFF0D1011), Color(0xFFFFF1D0)),
+
+  /// Türkis und Lachs wie ein altes Motel: Sonne durch ein breites Fenster, davor eine Palme. Ihr Schatten
+  /// wandert über die Wand, je länger zugehört wird.
+  palme(Color(0xFF2F6460), Color(0xFF1C3A3B), Color(0xFF0D1717), Color(0xFFFFB58A));
 
   const Saalart(this.oben, this.mitte, this.unten, this.licht);
   final Color oben, mitte, unten, licht;
@@ -329,6 +333,9 @@ class Gerichtssaal extends CustomPainter {
       case Saalart.studio:
         _lamellen(canvas, size);
         _scheinwerfer(canvas, size);
+      case Saalart.palme:
+        _abendfenster(canvas, size);
+        _sockel(canvas, size);
     }
   }
 
@@ -493,6 +500,68 @@ class Gerichtssaal extends CustomPainter {
         ..drawPath(kegel, _schein(Size(w, h * 0.9), 0.17))
         ..drawOval(Rect.fromCenter(center: unten, width: breit, height: breit * 0.22), Paint()..color = art.licht.withValues(alpha: 0.07 + 0.05 * treffen));
     }
+  }
+
+  /// Das Fenster selbst sieht man nicht, nur sein Licht: ein schräges Feld mit Sprossen und dem Schatten
+  /// der Palme. Es rückt mit jedem überzeugten Stuhl weiter in den Saal.
+  void _abendfenster(Canvas canvas, Size size) {
+    final w = size.width, h = size.height, breit = math.min(w * 0.86, h * 0.95), hoch = math.min(h * 0.6, breit * 0.92);
+    final feld = Rect.fromLTWH(0, 0, breit, hoch);
+    canvas
+      ..save()
+      ..translate(w * 0.5 - breit * 0.62 + w * 0.014 * stand, h * 0.05)
+      ..skew(0.14, 0.1);
+    final licht = Paint()..shader = LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [art.licht.withValues(alpha: 0.52), art.licht.withValues(alpha: 0.2)]).createShader(feld);
+    canvas.drawRect(feld, licht);
+    final schatten = Paint()..color = const Color(0x660B1616);
+    for (var i = 1; i < 3; i++) {
+      canvas.drawRect(Rect.fromLTWH(breit * i / 3 - 4, 0, 8, hoch), schatten);
+    }
+    canvas
+      ..drawRect(Rect.fromLTWH(0, hoch * 0.3 - 3, breit, 6), schatten)
+      ..clipRect(feld);
+    final fuss = Offset(breit * 0.7, hoch * 1.05), krone = Offset(breit * (0.52 + 0.008 * stand), hoch * 0.34), dick = breit * 0.022;
+    canvas.drawPath(
+      Path()
+        ..moveTo(fuss.dx - dick * 1.4, fuss.dy)
+        ..quadraticBezierTo(breit * 0.68, hoch * 0.66, krone.dx - dick * 0.7, krone.dy)
+        ..lineTo(krone.dx + dick * 0.7, krone.dy)
+        ..quadraticBezierTo(breit * 0.72, hoch * 0.66, fuss.dx + dick * 1.4, fuss.dy)
+        ..close(),
+      schatten,
+    );
+    for (final (winkel, lang) in const [(-2.95, 0.36), (-2.35, 0.34), (-1.75, 0.28), (-1.15, 0.31), (-0.5, 0.37), (0.12, 0.34), (2.75, 0.31)]) {
+      _wedel(canvas, krone, winkel + 0.012 * stand, lang * breit, schatten);
+    }
+    canvas.restore();
+  }
+
+  /// Ein Palmwedel: eine hängende Rippe, von der auf beiden Seiten schmale Blätter fallen.
+  void _wedel(Canvas canvas, Offset von, double winkel, double lang, Paint farbe) {
+    final ende = von + Offset(math.cos(winkel), math.sin(winkel)) * lang + Offset(0, lang * 0.42);
+    final bug = von + Offset(math.cos(winkel), math.sin(winkel)) * lang * 0.72 - Offset(0, lang * 0.1);
+    Offset auf(double t) => von * ((1 - t) * (1 - t)) + bug * (2 * t * (1 - t)) + ende * (t * t);
+    final blatt = Path();
+    const teile = 11;
+    for (var i = 1; i <= teile; i++) {
+      final t = i / teile, p = auf(t), q = auf(math.max(0, t - 0.1)), weg = (p - q) / math.max(1, (p - q).distance);
+      final weit = lang * 0.3 * math.sin(math.pi * (0.16 + 0.8 * t)), quer = Offset(-weg.dy, weg.dx);
+      for (final seite in const [-1.0, 1.0]) {
+        final spitze = p + weg * weit * 0.7 + quer * seite * weit * 0.62 + Offset(0, weit * 0.28);
+        blatt.addPolygon([p - weg * lang * 0.035, spitze, p + weg * lang * 0.035], true);
+      }
+    }
+    canvas
+      ..drawPath(blatt, farbe)
+      ..drawPath(
+        Path()
+          ..moveTo(von.dx, von.dy)
+          ..quadraticBezierTo(bug.dx, bug.dy, ende.dx, ende.dy),
+        Paint()
+          ..color = farbe.color
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = math.max(2, lang * 0.016),
+      );
   }
 
   @override
