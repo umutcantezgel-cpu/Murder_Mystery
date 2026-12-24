@@ -13,6 +13,7 @@ import '../beschattung/auftrag.dart' show Beschattungen, Zeile;
 import '../beschattung/kamera.dart';
 import '../beschattung/strassenszene.dart';
 import '../einsatz/bausteine.dart';
+import '../einsatz/kopf.dart';
 import '../game/game_view.dart';
 import '../game/szenen_erweiterung.dart' show SzenenRand, SzenenUmgebung;
 import '../handgriffe/handgriff_szene.dart';
@@ -385,9 +386,10 @@ class AltstadtSeiteState extends State<AltstadtSeite> with WidgetsBindingObserve
                       steuerung: _frei && !k.sucher,
                       verdeckt: !_frei,
                       sichtRand: quer
-                          ? SzenenRand(oben: rand.top + 64, unten: rand.bottom + 16, links: rand.left + 24, rechts: rand.right + 120)
+                          ? SzenenRand(oben: rand.top + Weltkopf.hoehe(context), unten: rand.bottom + 16, links: rand.left + 24, rechts: rand.right + (Weltkopf.amPc(context) ? 24 : 120))
                           : SzenenRand(oben: rand.top + 72, unten: rand.bottom + 200),
                       umgebung: SzenenUmgebung(mitte: Color.lerp(f.nachtOben, f.schein, 0.1)!, rand: f.grund),
+                      vorhang: MLadevorhang(akte: 'strasse', text: _frei ? L.of(context).beschattung_laedt : null),
                     ),
                   ),
                 ),
@@ -411,54 +413,41 @@ class AltstadtSeiteState extends State<AltstadtSeite> with WidgetsBindingObserve
   }
 
   Widget _leiste(BuildContext context) {
-    final l = L.of(context), amPc = Eingabe.tastatur && MRahmen.doppelseite(context), b = leben!;
-    return SafeArea(
-      child: Stack(
-        children: [
-          Positioned(
-            top: MMass.s8,
-            left: MMass.s8,
-            right: MMass.s8,
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                RundKnopf(icon: Icons.arrow_back_rounded, text: l.altstadt_verlassen, onTap: _zurueck),
-                const SizedBox(width: MMass.s8),
-                Expanded(
-                  child: Align(
-                    alignment: Alignment.topLeft,
-                    child: _zettel != null
-                        ? Zettel(_zettel!, key: ValueKey(_zettel))
-                        : b.faelle.verfolgt
-                        ? _Fallzeile(b, onTap: notizbuch)
-                        : b.verfolgt == null
-                        ? const SizedBox.shrink()
-                        : _Auftragszeile(b, onTap: notizbuch),
-                  ),
-                ),
-                const SizedBox(width: MMass.s8),
-                TagSchild(b),
-              ],
-            ),
-          ),
+    final l = L.of(context), amPc = Weltkopf.amPc(context), b = leben!;
+    final offen = b.offene.length + (b.faelle.fall == null ? 0 : 1), zahl = offen == 0 ? null : offen;
+    return Stack(
+      children: [
+        Weltkopf(
+          hinaus: l.altstadt_verlassen,
+          onHinaus: _zurueck,
+          zettel: _zettel != null
+              ? KopfZettel([_zettel!], key: ValueKey(_zettel))
+              : b.faelle.verfolgt
+              ? _Fallzeile(b, onTap: notizbuch)
+              : b.verfolgt == null
+              ? null
+              : _Auftragszeile(b, onTap: notizbuch),
+          rechts: [
+            TagSchild(b),
+            if (amPc) ...[
+              KopfKnopf(key: const ValueKey('kamera'), icon: Icons.photo_camera_rounded, text: l.beschattung_kamera, taste: 'C', pad: 'X', onTap: kamera),
+              KopfKnopf(key: const ValueKey('notizbuch'), icon: Icons.menu_book_rounded, text: l.altstadt_notizbuch, zahl: zahl, taste: 'M', pad: 'Y', onTap: notizbuch),
+            ],
+          ],
+        ),
+        if (!amPc) ...[
           Positioned(
             right: 24 + 10,
             bottom: 24 + 88 + MMass.s16,
-            child: MitTaste(
-              taste: amPc ? const MTaste('C', pad: 'X', hell: true) : null,
-              child: RundKnopf(key: const ValueKey('kamera'), icon: Icons.photo_camera_rounded, text: l.beschattung_kamera, gross: true, onTap: kamera),
-            ),
+            child: SafeArea(child: RundKnopf(key: const ValueKey('kamera'), icon: Icons.photo_camera_rounded, text: l.beschattung_kamera, gross: true, onTap: kamera)),
           ),
           Positioned(
-            right: 24 + 88 + (amPc ? 44 : MMass.s16),
+            right: 24 + 88 + MMass.s16,
             bottom: 24 + 10,
-            child: MitTaste(
-              taste: amPc ? const MTaste('M', pad: 'Y', hell: true) : null,
-              child: RundKnopf(key: const ValueKey('notizbuch'), icon: Icons.menu_book_rounded, text: l.altstadt_notizbuch, gross: true, zahl: switch (b.offene.length + (b.faelle.fall == null ? 0 : 1)) { 0 => null, final n => n }, onTap: notizbuch),
-            ),
+            child: SafeArea(child: RundKnopf(key: const ValueKey('notizbuch'), icon: Icons.menu_book_rounded, text: l.altstadt_notizbuch, gross: true, zahl: zahl, onTap: notizbuch)),
           ),
         ],
-      ),
+      ],
     );
   }
 
@@ -475,7 +464,7 @@ class AltstadtSeiteState extends State<AltstadtSeite> with WidgetsBindingObserve
       NeuigkeitArt.ruf => (Icons.military_tech_rounded, l.altstadt_fall_ruf),
     };
     return Positioned(
-      top: MediaQuery.paddingOf(context).top + 72,
+      top: MediaQuery.paddingOf(context).top + Weltkopf.hoehe(context) + 8,
       left: MMass.s16,
       right: MMass.s16,
       child: IgnorePointer(
@@ -821,30 +810,12 @@ class _Kopfzeile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final l = L.of(context), f = MFarben.von(context), t = MSchrift.von(context), w = wann;
-    return ExcludeFocus(
-      child: Material(
-        color: f.flaeche.withValues(alpha: 0.88),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(MMass.r10), side: BorderSide(color: f.linieStark)),
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          key: const ValueKey('auftragszeile'),
-          onTap: onTap,
-          child: Container(
-            constraints: const BoxConstraints(maxWidth: 440, minHeight: MMass.tippflaeche),
-            padding: const EdgeInsets.symmetric(horizontal: MMass.s12, vertical: MMass.s8),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Text(text, maxLines: 3, overflow: TextOverflow.ellipsis, style: t.text.copyWith(fontSize: 15, height: 1.25)),
-                if (w != null && (w.tage > 0 || w.zeit != leben.stand.zeit)) Text(l.altstadt_wieder(wannText(l, leben, w)), style: t.leise.copyWith(color: f.akzentHell, fontSize: 14)),
-              ],
-            ),
-          ),
-        ),
-      ),
+    final w = wann;
+    return KopfZettel(
+      [text],
+      key: const ValueKey('auftragszeile'),
+      dazu: w != null && (w.tage > 0 || w.zeit != leben.stand.zeit) ? L.of(context).altstadt_wieder(wannText(L.of(context), leben, w)) : null,
+      onTap: onTap,
     );
   }
 }

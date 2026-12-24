@@ -6,14 +6,17 @@ part of 'mordakte_game.dart';
 /// den ganzen Schirm. Im Browser liegt alles, was steht, in fertigen Stücken bereit
 /// ([Standbild.fertig]), am Tag schon beleuchtet und samt Rand der Karte. Je Bild werden nur die
 /// Rechtecke neu gemalt, in denen sich etwas bewegt, mit denselben Schichten in derselben Folge.
+///
+/// Beim Betreten eines Ortes entstehen die Stücke nach und nach ([Anlauf]). Alle auf einmal wären
+/// über vierzigtausend Zeichenbefehle in einem Bild: Der ganze Rechner stünde sekundenlang still.
 extension _ImBrowser on MordakteGame {
   /// Der Verlauf außerhalb der Karte. Er liegt hier fest in der Welt statt am Bildschirm, sonst
   /// müsste er mit jedem Schwenk neu entstehen.
   Paint _randFarbe(SzenenUmgebung u, StaticScene scene) => Paint()
     ..shader = Gradient.radial(scene.worldBounds.center, scene.worldBounds.longestSide * 0.8, [u.mitte, u.rand], const [0.0, 1.0]);
 
-  /// Räume, Möbel und alles, was sich bewegt.
-  void _zeichneFertig(
+  /// Räume, Möbel und alles, was sich bewegt. `false`, solange der Ort noch entsteht.
+  bool _zeichneFertig(
     Canvas canvas,
     Standbild sb,
     StaticScene scene,
@@ -28,11 +31,14 @@ extension _ImBrowser on MordakteGame {
   }) {
     // Am Tag gehören auch die Lichtbahnen der Fenster dazu, aber nur in Räumen, die man kennt.
     final offen = tag && _sichtbar != null ? Object.hashAll([for (final r in scene.map.rooms) (_nebel[r.id]?.sicht ?? 1) > 0.5]) : 0;
-    final licht = (umg?.mitte, umg?.rand, randUnten, tag, schleier, _sonne != null, offen);
+    final licht = (umg?.mitte, umg?.rand, randUnten, tag, schleier, _sonne != null);
     if (licht != _fertigFuer) {
       _fertigFuer = licht;
       sb.verwerfen();
+    } else if (offen != _offenFuer) {
+      sb.veralten();
     }
+    _offenFuer = offen;
     final rand = umg == null ? null : _randFarbe(umg, scene);
     void grund(Canvas c, Rect feld) {
       c.drawRect(feld.inflate(3), randUnten && rand != null ? rand : (Paint()..color = backgroundColor()));
@@ -64,29 +70,89 @@ extension _ImBrowser on MordakteGame {
       if (!randUnten && rand != null && !_ganzInnen(scene, feld)) _ausserhalb(c, scene, weit, weit, rand);
     }
 
+    // Ein Bild ist mit --wasm erst fertig, wenn es zum ersten Mal gezeichnet wurde.
+    void vorzeichnen(Image? bild) {
+      if (bild == null) return;
+      canvas.drawImageRect(bild, Rect.fromLTWH(0, 0, bild.width.toDouble(), bild.height.toDouble()), view.topLeft & const Size(0.5, 0.5), Paint()..filterQuality = FilterQuality.low);
+    }
+
+    sb.beginne(view.inflate(2));
+    void gleicheAb({int? hoechstens}) {
+      for (final d in dinge) {
+        sb.bewegt(d.feld);
+      }
+      _bodenFelder(scene, cv).forEach(sb.bewegt);
+      for (final d in scene.drawables) {
+        if (!d.bounds.overlaps(cull)) continue;
+        if (PropPainter.bewegtesFeld(d.prop) case final feld?) sb.bewegt(feld);
+      }
+      sb.abgleichen(
+        stand: _standVon,
+        malen: (c, feld, teile) => male(c, feld, teile, leben: false),
+        jetzt: _time,
+        anlauf: hoechstens != null,
+        hoechstens: hoechstens ?? 0,
+      );
+    }
+
+    if (!identical(sb, _bereitFuer)) {
+      final darf = _anlauf.darf(sb, _time) && !wartet;
+      if (darf) {
+        _anlauf.unterwegs(_time);
+        final vorarbeit = _anlauf.vorarbeit ??= _vorarbeit(scene, view, (c) => male(c, view, scene.drawables, leben: false)).iterator;
+        for (var i = 0; i < _anlauf.menge; i++) {
+          if (!vorarbeit.moveNext()) {
+            _anlauf.vorbereitet = true;
+            break;
+          }
+          if (vorarbeit.current case final bild?) _anlauf.unfertig.add(bild);
+        }
+      }
+      _anlauf.unfertig.forEach(vorzeichnen);
+      final gemalt = sb.gemalt;
+      gleicheAb(hoechstens: darf && _anlauf.vorbereitet ? _anlauf.menge * 2 : 0);
+      sb.zeichne(canvas);
+      // Erst wenn auch die letzten Stücke wirklich gezeichnet sind, geht der Vorhang auf.
+      if (darf && sb.fehlen == 0 && sb.gemalt == gemalt) _bereitFuer = sb;
+      return false;
+    }
+
     if (_time - _wuenscheErfuellt > 0.25 || _time < _wuenscheErfuellt) {
       _wuenscheErfuellt = _time;
-      scene.erfuelleWuensche();
+      _neuerBogen = scene.erfuelleWuensche() == null ? 0 : 4;
     }
-    sb.beginne(view.inflate(2));
-    for (final d in dinge) {
-      sb.bewegt(d.feld);
-    }
-    _bodenFelder(scene, cv).forEach(sb.bewegt);
-    for (final d in scene.drawables) {
-      if (!d.bounds.overlaps(cull)) continue;
-      if (PropPainter.bewegtesFeld(d.prop) case final feld?) sb.bewegt(feld);
-    }
-    sb.abgleichen(stand: _standVon, malen: (c, feld, teile) => male(c, feld, teile, leben: false), jetzt: _time);
+    if (_neuerBogen-- > 0) vorzeichnen(scene.boegen.last);
+    gleicheAb();
+    vorzeichnen(sb.vorrat);
     sb.zeichne(canvas);
-    _lebendig = true;
     for (final feld in sb.felder()) {
       canvas.save();
       canvas.clipRect(feld, doAntiAlias: false);
       male(canvas, feld, scene.drawables);
       canvas.restore();
     }
-    _lebendig = false;
+    return true;
+  }
+
+  /// Alles, woraus die Stücke im Bild bestehen, einzeln und nacheinander: Umgebung, Böden,
+  /// Sonne, dann Wände und Möbel auf kleinen Bögen.
+  Iterable<Image?> _vorarbeit(StaticScene scene, Rect view, void Function(Canvas c) male) sync* {
+    for (final s in scene.kulisse?.stuecke ?? const <KulissenStueck>[]) {
+      if (s.dst.overlaps(view)) yield s.bild;
+    }
+    for (final f in scene.floors) {
+      if (f.dst.overlaps(view)) yield f.image;
+    }
+    yield* _sonne?.bilder ?? const [];
+    // Einmal ins Leere gemalt, sagt die Szene, welche Bilder sie braucht.
+    final probe = PictureRecorder();
+    male(Canvas(probe));
+    probe.endRecording().dispose();
+    while (true) {
+      final bogen = scene.erfuelleWuensche();
+      if (bogen == null) return;
+      yield bogen;
+    }
   }
 
   /// Ein Bild über der ganzen Karte, aber nur dort, wo eines der [felder] liegt.
@@ -185,5 +251,93 @@ extension _ImBrowser on MordakteGame {
         return festes(alles);
       },
     );
+  }
+}
+
+/// Der Takt, in dem ein Ort entsteht: Der nächste Schritt kommt erst, wenn das Bild mit dem
+/// letzten wirklich gezeichnet ist. Ein schneller Rechner bekommt bald mehr auf einmal.
+class Anlauf {
+  /// So viele Schritte passen gerade in ein Bild.
+  int menge = 1;
+
+  /// Bilder, aus denen die Stücke bestehen, und ob alle da sind.
+  Iterator<Image?>? vorarbeit;
+  bool vorbereitet = false;
+
+  /// Bilder des laufenden Schritts. Sie werden gezeichnet, bis der Schritt bestätigt ist: Unter
+  /// Last lässt der Browser einzelne Bilder aus.
+  final List<Image> unfertig = [];
+
+  Standbild? _fuer;
+  int? _seit;
+  double _losgeschickt = 0;
+  bool _lauscht = false;
+
+  /// Ein Schritt ist unterwegs, seine Meldung steht noch aus.
+  bool get offen => _seit != null;
+
+  /// Ruft, sobald der nächste Schritt an der Reihe ist.
+  VoidCallback? weiter;
+
+  /// Hört zu, wann der Browser mit einem Bild fertig ist.
+  void lausche(bool an) {
+    if (an == _lauscht) return;
+    _lauscht = an;
+    an ? SchedulerBinding.instance.addTimingsCallback(_fertig) : SchedulerBinding.instance.removeTimingsCallback(_fertig);
+  }
+
+  /// Ist das letzte Bild da? Bleibt die Meldung aus, geht es nach drei Sekunden trotzdem weiter.
+  bool darf(Standbild sb, double zeit) {
+    if (!identical(sb, _fuer)) {
+      _fuer = sb;
+      _seit = vorarbeit = null;
+      vorbereitet = false;
+      unfertig.clear();
+    }
+    if (_seit != null && (zeit - _losgeschickt).abs() < 3) return false;
+    unfertig.clear();
+    return true;
+  }
+
+  void unterwegs(double zeit) {
+    _losgeschickt = zeit;
+    _seit = _lauscht ? SchedulerBinding.instance.currentSystemFrameTimeStamp.inMicroseconds : null;
+  }
+
+  /// So viele Millisekunden zeichnet der Browser zurzeit an einem Bild.
+  double zeichnet = 0;
+
+  int? _laeuftSeit, _vorher;
+
+  /// Bewegt sich die Welt gerade ohne Pause? Dann zeigt der Abstand der fertigen Bilder, ob der
+  /// Rechner mitkommt. Am Takt des Spiels sieht man das nicht: Der läuft weiter, auch wenn der
+  /// Browser die Hälfte der Bilder auslässt.
+  void bewegt(bool an) {
+    if (!an) {
+      _laeuftSeit = _vorher = null;
+    } else {
+      _laeuftSeit ??= SchedulerBinding.instance.currentSystemFrameTimeStamp.inMicroseconds;
+    }
+  }
+
+  void _fertig(List<FrameTiming> zeiten) {
+    for (final z in zeiten) {
+      zeichnet += (z.rasterDuration.inMicroseconds / 1000 - zeichnet) * 0.2;
+      if (_laeuftSeit case final seit? when z.timestampInMicroseconds(FramePhase.buildStart) >= seit) {
+        final fertig = z.timestampInMicroseconds(FramePhase.rasterFinish);
+        if (_vorher case final vorher?) Bildwaage.da.bild((fertig - vorher) / 1e6);
+        _vorher = fertig;
+      }
+    }
+    final seit = _seit;
+    if (seit == null) return;
+    for (final z in zeiten) {
+      if (z.timestampInMicroseconds(FramePhase.buildStart) < seit) continue;
+      final ms = (z.timestampInMicroseconds(FramePhase.rasterFinish) - z.timestampInMicroseconds(FramePhase.buildStart)) / 1000;
+      menge = (ms < 45 ? menge * 2 : ms > 120 ? menge ~/ 2 : menge).clamp(1, 48);
+      _seit = null;
+      weiter?.call();
+      return;
+    }
   }
 }

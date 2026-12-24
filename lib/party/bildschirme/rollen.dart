@@ -100,10 +100,10 @@ class _RollenBildschirmState extends State<RollenBildschirm> {
       bild: 2,
       offen: 0.55,
       child: PartyRahmen(
-        marke: s.ui('ui.rollen.marke'),
-        titel: s.ui('ui.rollen.titel'),
+        marke: s.ui(s.solo ? 'ui.solo.rollen_marke' : 'ui.rollen.marke'),
+        titel: s.ui(s.solo ? 'ui.solo.rollen_titel' : 'ui.rollen.titel'),
         weit: true,
-        aktionen: [PartyKnopf(text: s.ui('ui.rollen.weiter'), onPressed: s.weiter)],
+        aktionen: [PartyKnopf(text: s.ui(s.solo ? 'ui.solo.rollen_weiter' : 'ui.rollen.weiter'), onPressed: s.weiter)],
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [

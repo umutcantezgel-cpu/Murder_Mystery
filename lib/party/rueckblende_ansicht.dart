@@ -96,13 +96,18 @@ class _RueckblendeAnsichtState extends State<RueckblendeAnsicht> {
                 ? const SizedBox.shrink()
                 : MediaQuery.withClampedTextScaling(
                     maxScaleFactor: 1.4,
-                    child: Text(
-                      widget.sitzung.ui('ui.allgemein.uhrzeit', {'uhrzeit': t.mitSekunden}),
-                      style: MRohSchrift.knopf.copyWith(
-                        fontSize: 22,
-                        color: MRoh.papier,
-                        fontFeatures: const [FontFeature.tabularFigures()],
-                        shadows: const [Shadow(color: Color(0xCC000000), blurRadius: 10)],
+                    // Schmal wird die Uhrzeit kleiner, statt auf mehrere Zeilen zu brechen und den Film zu verdrängen.
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: Alignment.centerLeft,
+                      child: Text(
+                        widget.sitzung.ui('ui.allgemein.uhrzeit', {'uhrzeit': t.mitSekunden}),
+                        style: MRohSchrift.knopf.copyWith(
+                          fontSize: 22,
+                          color: MRoh.papier,
+                          fontFeatures: const [FontFeature.tabularFigures()],
+                          shadows: const [Shadow(color: Color(0xCC000000), blurRadius: 10)],
+                        ),
                       ),
                     ),
                   ),

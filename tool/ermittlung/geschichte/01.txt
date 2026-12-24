@@ -892,8 +892,8 @@ Jetzt weißt du, wer um acht vor den Briefkästen stand. Und dass er dir vorhin 
 
 // ---------------------------------------------------------------- Ziele
 @ziel z_ausweis fertig=f_ausweis
-# Hol deinen Dienstausweis aus dem Schreibtisch.
-= Get your badge out of the desk.
+# Hol deinen Dienstausweis aus deinem Schreibtisch im Büro.
+= Get your badge out of your desk in the office.
 ? Der linke Schreibtisch im Büro ist deiner. Die oberste Schublade hat ein Zahlenschloss.
 = The desk on the left in the office is yours. The top drawer has a combination lock.
 ? Gesucht ist das Jahr, in dem die Detektei gegründet wurde. Sieh dir das Schild an der Eingangstür an.

@@ -39,6 +39,19 @@ class Standbild {
   Rect _sicht = Rect.zero;
   final List<Rect> _felder = [];
 
+  /// So viele sichtbare Stücke fehlen noch ([abgleichen]).
+  int fehlen = 0;
+
+  /// Ein Stück knapp außerhalb des Bildes, eben auf Vorrat gemalt. Es bleibt ein paar Bilder
+  /// lang gemeldet: Unter Last lässt der Browser einzelne Bilder aus.
+  Image? get vorrat => _bild - _vorratSeit < 4 ? _vorrat?.bild ?? _vorratGrund : null;
+  _Stueck? _vorrat;
+  Image? _vorratGrund;
+  int _vorratSeit = -9;
+
+  /// So weit voraus entstehen Stücke, bevor der Ausschnitt sie erreicht.
+  static const _voraus = 96.0;
+
   /// Neu gemalte Stücke seit dem Bau (Tests, Messung).
   int gemalt = 0;
 
@@ -99,6 +112,15 @@ class Standbild {
     return f.fold(0.0, (s, r) => s + flaeche(r)) > flaeche(_sicht) * _grenze ? [_sicht] : f;
   }
 
+  /// Alle Stücke sind ein wenig überholt. Sie bleiben stehen, bis eines nach dem anderen neu ist.
+  void veralten() {
+    for (final s in _stuecke.values) {
+      s.veraltet = s.bild != null;
+      s.grund?.dispose();
+      s.grund = null;
+    }
+  }
+
   /// Wirft alle Stücke weg, etwa weil das Licht wechselt.
   void verwerfen() {
     for (final s in _stuecke.values) {
@@ -150,59 +172,106 @@ class Standbild {
   /// solange er sich ändert. Was vom Stück abweicht, gilt als bewegt.
   ///
   /// Im Browser ([fertig]) wartet ein Stück, bis eine Änderung eine Weile steht ([jetzt] in
-  /// Sekunden): Jedes Malen holt dort das Bild einmal von der Grafikkarte zurück. Fehlt noch
-  /// alles, entstehen die Stücke auf einmal, das ist schneller als ein paar lange Bilder.
+  /// Sekunden). Was im Bild fehlt, entsteht sofort, denn es müsste ohnehin gemalt werden. Nur im
+  /// [anlauf], solange noch niemand etwas sieht, sind es höchstens [hoechstens], von der Mitte aus.
   void abgleichen({
     required int? Function(StaticDrawable d) stand,
     required void Function(Canvas c, Rect feld, List<StaticDrawable> dinge) malen,
     int hoechstens = 2,
     double jetzt = 0,
+    bool anlauf = false,
   }) {
     var frei = hoechstens;
     final uhr = Stopwatch()..start();
-    final anfang = fertig && !_stuecke.values.any((s) => s.bild != null);
-    bool darf() => fertig ? uhr.elapsedMilliseconds < (anfang ? 250 : 8) : frei > 0;
+    fehlen = 0;
+    var gemaltes = 0;
+    bool darf(_Stueck s) {
+      if (!fertig) return frei > 0;
+      if (s.bild == null) return !anlauf || (frei > 0 && uhr.elapsedMilliseconds < 40);
+      return gemaltes == 0;
+    }
+
     final sx0 = (_x0 * zelle / kante).floor(), sx1 = ((_x0 + _w) * zelle / kante).ceil();
     final sy0 = (_y0 * zelle / kante).floor(), sy1 = ((_y0 + _h) * zelle / kante).ceil();
-    for (var y = sy0; y < sy1; y++) {
-      for (var x = sx0; x < sx1; x++) {
-        final s = _stuecke.putIfAbsent((x, y), () {
-          final feld = Rect.fromLTWH(x * kante, y * kante, kante, kante);
-          final dinge = [
-            for (final d in scene.drawables)
-              if (d.feld.overlaps(feld)) d,
-          ]..sort((a, b) => a.depth.compareTo(b.depth));
-          return _Stueck(feld, dinge);
-        });
-        s.zuletzt = _bild;
-        var neu = s.bild == null, ruhig = true;
-        for (var i = 0; i < s.dinge.length; i++) {
-          final ist = stand(s.dinge[i]);
-          if (ist == null) {
-            ruhig = false;
-          } else if (ist != s.gemalt[i]) {
-            neu = true;
-          }
-        }
-        if (!neu || !ruhig) {
-          s.anders = null;
-        } else if (darf() && (!fertig || s.bild == null || jetzt - (s.anders ??= jetzt) > 0.35)) {
-          frei--;
-          s.anders = null;
-          _malen(s, stand, malen);
-        }
-        if (s.bild == null) {
-          bewegt(s.feld);
-          continue;
-        }
-        _sichtbar.add(s);
-        for (var i = 0; i < s.dinge.length; i++) {
-          final d = s.dinge[i];
-          if ((!fertig && d.alpha < 0.99) || stand(d) != s.gemalt[i]) bewegt(d.feld.intersect(s.feld));
+    final orte = [for (var y = sy0; y < sy1; y++) for (var x = sx0; x < sx1; x++) (x, y)];
+    if (anlauf) {
+      double weg((int, int) o) => (Offset((o.$1 + 0.5) * kante, (o.$2 + 0.5) * kante) - _sicht.center).distanceSquared;
+      orte.sort((a, b) => weg(a).compareTo(weg(b)));
+    }
+    for (final ort in orte) {
+      final s = _stueckBei(ort);
+      s.zuletzt = _bild;
+      var neu = s.bild == null || s.veraltet, ruhig = true;
+      for (var i = 0; i < s.dinge.length; i++) {
+        final ist = stand(s.dinge[i]);
+        if (ist == null) {
+          ruhig = false;
+        } else if (ist != s.gemalt[i]) {
+          neu = true;
         }
       }
+      // Fehlt ein Stück ganz, muss im Browser auch eins mit schwingender Tür entstehen.
+      if (!neu || (!ruhig && !(fertig && s.bild == null))) {
+        s.anders = null;
+      } else if (darf(s) && (!fertig || s.bild == null || s.veraltet || jetzt - (s.anders ??= jetzt) > 0.35)) {
+        frei--;
+        gemaltes++;
+        s.anders = null;
+        _malen(s, stand, malen);
+      }
+      if (s.bild == null) {
+        fehlen++;
+        bewegt(s.feld);
+        continue;
+      }
+      _sichtbar.add(s);
+      for (var i = 0; i < s.dinge.length; i++) {
+        final d = s.dinge[i];
+        if ((!fertig && d.alpha < 0.99) || stand(d) != s.gemalt[i]) bewegt(d.feld.intersect(s.feld));
+      }
     }
+    if (fertig && !anlauf && gemaltes == 0) _malVoraus(stand, malen);
     _aufraeumen();
+  }
+
+  _Stueck _stueckBei((int, int) ort) => _stuecke.putIfAbsent(ort, () {
+    final feld = Rect.fromLTWH(ort.$1 * kante, ort.$2 * kante, kante, kante);
+    final dinge = [
+      for (final d in scene.drawables)
+        if (d.feld.overlaps(feld)) d,
+    ]..sort((a, b) => a.depth.compareTo(b.depth));
+    return _Stueck(feld, dinge);
+  });
+
+  /// Malt ein Stück knapp außerhalb des Bildes. Beim Gehen fehlten sonst mehrere auf einmal.
+  void _malVoraus(int? Function(StaticDrawable) stand, void Function(Canvas, Rect, List<StaticDrawable>) malen) {
+    final weit = _sicht.inflate(_voraus);
+    var frei = vorrat == null;
+    for (var y = (weit.top / kante).floor(); y * kante < weit.bottom; y++) {
+      for (var x = (weit.left / kante).floor(); x * kante < weit.right; x++) {
+        final s = _stueckBei((x, y));
+        if (s.zuletzt == _bild) continue;
+        s.zuletzt = _bild;
+        if (!frei || s.bild != null) continue;
+        // Erst alle Bilder, dann das Stück: Aus Bildern gelegt, kostet es fast nichts.
+        if (scene.naechsterGrund(s.feld) case final bild?) {
+          frei = false;
+          _vorrat = null;
+          _vorratGrund = bild;
+          _vorratSeit = _bild;
+          continue;
+        }
+        var da = true;
+        for (final d in s.dinge) {
+          if (!scene.bebildert(d) || stand(d) == null) da = false;
+        }
+        if (!da) continue;
+        _malen(s, stand, malen);
+        frei = false;
+        _vorrat = s;
+        _vorratSeit = _bild;
+      }
+    }
   }
 
   void _malen(_Stueck s, int? Function(StaticDrawable) stand, void Function(Canvas, Rect, List<StaticDrawable>) malen) {
@@ -211,6 +280,7 @@ class Standbild {
     if (neu == null) return;
     s.bild?.dispose();
     s.bild = neu;
+    s.veraltet = false;
     for (var i = 0; i < s.dinge.length; i++) {
       s.gemalt[i] = stand(s.dinge[i]) ?? -1;
     }
@@ -316,9 +386,13 @@ class _Stueck {
   /// Seit wann das Stück nicht mehr stimmt (nur im Browser).
   double? anders;
 
+  /// Siehe [Standbild.veralten].
+  bool veraltet = false;
+
   void loesche() {
     bild?.dispose();
     grund?.dispose();
     bild = grund = null;
+    veraltet = false;
   }
 }

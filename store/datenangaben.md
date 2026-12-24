@@ -18,12 +18,16 @@ sich der Code, ändern sich diese Antworten mit.
   selbst verschlüsselt (`res/xml/daten_uebertragen.xml`). Der Entwickler hat darauf keinen Zugriff.
 - **Spielstand übertragen:** Der Spielstand läuft Ende-zu-Ende verschlüsselt über denselben Weiterleitungsdienst und
   wird dort nicht gespeichert.
+- **Bewertung:** Die Zeile im Profil öffnet nur die Seite der App im Play Store. Die App selbst bindet dafür nichts von
+  Google ein.
 
 ## Apple App Store · App-Datenschutz
 - **Datenerfassung:** „Keine Daten erfasst“ (Data Not Collected).
 - **Tracking:** nein; kein App Tracking Transparency nötig.
 - **Privacy Manifest:** `ios/Runner/PrivacyInfo.xcprivacy` (kein Tracking, keine erfassten Daten, drei
   begründete Systemzugriffe).
+- **Bewertung:** Das Fenster von Apple (`requestReview`) erscheint selten nach einem gelösten Kapitel. Was dort steht, geht
+  an Apple, nicht an uns.
 - **Exportangabe Verschlüsselung (`ITSAppUsesNonExemptEncryption`):** offen, Entscheidung des
   Besitzers. App Store Connect fragt danach bei jedem Build, solange der Schlüssel in `Info.plist` fehlt.
   Fakten dafür: Der Online-Abend verschlüsselt Spielnachrichten Ende-zu-Ende mit Standardverfahren

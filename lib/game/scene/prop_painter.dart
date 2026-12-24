@@ -102,7 +102,7 @@ class PropPainter {
   PropLight? light(PropDef p) {
     final custom = parseHex(p.color);
     switch (p.gestalt) {
-      case 'kamera' || 'party_kamin':
+      case 'kamera' || 'fernrohr' || 'muenzfernrohr' || 'party_kamin':
         return null;
       case 'ofen':
         return const PropLight(0.5, Color(0xFFFF8A3A), 2.6, flicker: 0.4);
@@ -272,7 +272,7 @@ class PropPainter {
     'frisierstuhl', 'rasenmaeher', 'bueste', 'bueste_schal', 'bueste_nasenlos', 'kachelofen', 'heizkessel', 'fahrstuhl', 'umzugskisten', 'zettelkuehlschrank', //
     'hebelbank', 'rollenbahn', 'frachtwaage', 'basskasten', 'seilrad', 'gondel', //
     'theatersitze', 'theatervorhang', 'himmelwand', 'pausengong', 'hollebett', 'christbaum', 'skelett', 'werkzeugschrank', 'schliessfaecher', //
-    'rettungsring', 'hafenpoller', 'fischkiste', 'teppichstapel',
+    'rettungsring', 'hafenpoller', 'fischkiste', 'teppichstapel', 'schneehaufen', 'fahrrad_montage', 'muenzfernrohr',
   };
 
   // --- Möbel ---------------------------------------------------------------

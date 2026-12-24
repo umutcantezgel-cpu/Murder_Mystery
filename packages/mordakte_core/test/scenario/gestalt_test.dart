@@ -95,6 +95,22 @@ void main() {
     expect(g('crate', 'Gerollter Teppich'), 'teppichrolle');
   });
 
+  test('Auf der Straße', () {
+    String? g(String typ, String name, [String id = 'ding']) => gestaltNach(typ: typ, id: id, name: name);
+    for (final n in ['Schneehaufen vor der Werkstatt', 'Schneehaufen im Schatten']) {
+      expect(g('crate', n), 'schneehaufen', reason: n);
+    }
+    expect(g('crate', 'Fahrrad auf dem Montageständer'), 'fahrrad_montage');
+    expect(g('crate', 'Fahrrad, frisch geputzt'), 'fahrrad');
+    expect(g('crate', 'Fahrrad mit Korb, eingeschneit'), 'fahrrad_schnee');
+    expect(g('crate', 'Fahrrad mit Korb'), 'fahrrad_korb');
+    expect(g('crate', 'Fahrrad ohne Sattel'), 'fahrrad_sattellos');
+    expect(g('crate', 'Fahrradschloss'), isNull);
+    // Beide heißen in den Karten noch `kamera_1_…`, gemeint ist das Fernrohr.
+    expect(g('tv', 'Fernrohr', 'kamera_1_fernrohr'), 'fernrohr');
+    expect(g('tv', 'Münzfernrohr', 'kamera_1_muenzfernrohr'), 'muenzfernrohr');
+  });
+
   test('Schränke zeigen, was sie hüten', () {
     String? g(String typ, String name) => gestaltNach(typ: typ, id: 'ding', name: name);
     for (final n in ['Schlüsselschrank', 'Schlüsselbrett', 'Schrank mit Schlüsseln', 'Pinnwand mit den Schlüsseln']) {

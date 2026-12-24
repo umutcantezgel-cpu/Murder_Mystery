@@ -164,6 +164,7 @@ class _AbendNeuSeiteState extends State<AbendNeuSeite> {
           // Der Fußbereich hängt vom Fall-Code ab: bei jeder Eingabe neu zeichnen.
           werte.addListener(_werteGeaendert);
           setState(() => _geladen = _Geladen(id, s, werte, r[1] as List<AbstecherOrt>));
+          _alsDuSelbst(werte);
         })
         .catchError((Object e, StackTrace st) {
           debugPrint('ABEND laden fehler $e\n$st');
@@ -204,10 +205,23 @@ class _AbendNeuSeiteState extends State<AbendNeuSeite> {
     });
   }
 
+  /// Allein ermittelst du selbst: Name und Anrede kommen aus deinem Profil. Am Tisch ermittelt vielleicht jemand anders,
+  /// dort bleibt das Feld leer.
+  void _alsDuSelbst(EinrichtungsWerte werte) {
+    final meta = context.read<MetaStore>(), name = (meta.name ?? '').trim(), feld = werte.detektivName;
+    if (_weise == Spielweise.solo) {
+      if (feld.text.trim().isEmpty) feld.text = name;
+      if (meta.hasLoadout) werte.setzeDetektiv(meta.loadout.gesicht.weich ? 'w' : 'm');
+    } else if (feld.text == name) {
+      feld.clear();
+    }
+  }
+
   void _waehleWeise(Spielweise w) {
     _weise = w;
     final werte = _geladen?.werte;
     werte?.solo = w == Spielweise.solo;
+    if (werte != null) _alsDuSelbst(werte);
     // Zum Drucken gibt es nur reihum (Solo setzt es selbst zurück): online nie.
     if (w == Spielweise.eigene && werte?.spielart == Spielart.druck) werte!.setzeSpielart(Spielart.bildschirm);
     setState(() {});

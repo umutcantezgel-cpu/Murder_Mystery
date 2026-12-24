@@ -11,6 +11,7 @@ import 'funk.dart';
 import 'geraeusche.dart';
 import 'handgriff.dart';
 import 'klavier.dart';
+import 'locken.dart';
 import 'nahaufnahme.dart';
 import 'reihe.dart';
 import 'scheibe.dart';
@@ -49,7 +50,7 @@ class HandgriffSzene extends StatelessWidget {
 
   /// Ein früher gemeldeter Zwischenstand, mit dem es weitergeht, und wohin ein
   /// neuer kommt. Das kennen die Aufgaben an der Pinnwand,
-  /// das Zahlenschloss, die Scheibe, die Tischordnung und die Karten.
+  /// das Zahlenschloss, die Scheibe, die Tischordnung, die Karten und das Locken.
   final Object? stand;
   final ValueChanged<Object>? onStand;
 
@@ -79,6 +80,7 @@ class HandgriffSzene extends StatelessWidget {
         HandgriffArt.schritte => Schritte(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.tischordnung => Tischordnung(szene: szene, onFertig: onFertig, onZurueck: zurueck, leute: leute, vorher: stand, onStand: onStand),
         HandgriffArt.wenden => KartenWenden(szene: szene, onFertig: onFertig, onZurueck: zurueck, vorher: stand, onStand: onStand),
+        HandgriffArt.locken => Locken(szene: szene, onFertig: onFertig, onZurueck: zurueck, vorher: stand, onStand: onStand),
         _ => Nahaufnahme(szene: szene, onFertig: onFertig, onZurueck: zurueck),
       },
     );

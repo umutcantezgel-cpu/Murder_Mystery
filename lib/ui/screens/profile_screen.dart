@@ -21,6 +21,7 @@ import '../../l10n/lookup.dart';
 import '../../l10n/sprache.dart';
 import '../../meta/meta_store.dart';
 import '../../recht/recht_seite.dart';
+import '../../geraet/bewertung.dart';
 import '../../geraet/stimmen_anzeige.dart';
 import '../../geraet/umzug_seite.dart';
 import '../../meta/progression.dart';
@@ -201,6 +202,10 @@ class _Einstellungen extends StatelessWidget {
         const SizedBox(height: MMass.s24),
         StimmenKarte(),
         _Weg(symbol: Icons.phonelink_rounded, text: l.umzug_titel, onTap: () => UmzugSeite.oeffnen(context)),
+        if (Bewertung.wegInDenStore) ...[
+          const SizedBox(height: MMass.s12),
+          _Weg(symbol: Icons.star_rounded, text: l.bewertung_weg, onTap: Bewertung.oeffneStore),
+        ],
         const SizedBox(height: MMass.s12),
         _Weg(symbol: Icons.gavel_rounded, text: l.recht_titel, onTap: () => RechtSeite.oeffnen(context)),
       ],

@@ -1,5 +1,6 @@
 // Der Weg durch einen Nachteinsatz mit der echten Oberfläche: Auftrag, Haus,
 // Meldungen, Entscheidung, Ergebnis. Mit Fingern und mit Tasten.
+import 'package:flame/game.dart' show GameWidget;
 import 'package:flutter/foundation.dart' show debugDefaultTargetPlatformOverride;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -7,6 +8,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mordakte/einsatz/einsatz_seite.dart';
 import 'package:mordakte/einsatz/einsatz.dart';
+import 'package:mordakte/game/mordakte_game.dart';
 import 'package:mordakte/handgriffe/handgriff_szene.dart';
 import 'package:mordakte/l10n/gen/app_localizations.dart';
 import 'package:mordakte/meta/meta_store.dart';
@@ -39,6 +41,25 @@ void main() {
     t.view.physicalSize = s;
     t.view.devicePixelRatio = 1;
     addTearDown(t.view.reset);
+  }
+
+  // Die Kopfleiste lag einmal unsichtbar über der ganzen Karte und fing jeden Klick ab.
+  for (final (name, groesse, pc) in const [('PC', Size(1280, 720), true), ('Handy', Size(390, 844), false)]) {
+    testWidgets('Ein Tipp auf den Boden: Die Figur läuft hin ($name)', (t) async {
+      geraet(t, groesse);
+      if (pc) debugDefaultTargetPlatformOverride = TargetPlatform.windows;
+      final m = await meta(t);
+      final e = einsaetzeVon('ravensmoor').firstWhere((e) => e.nr == 1);
+      await t.pumpWidget(app(m, EinsatzSpiel(einsatz: e, daten: klassenDaten('ravensmoor'), merker: const {}, onFertig: (_) {}, onRaus: () {})));
+      await laufe(t, 6);
+      final spiel = t.widget<GameWidget<MordakteGame>>(find.byType(GameWidget<MordakteGame>)).game!;
+      final vorher = spiel.eigenePosition, ziel = vorher.translate(-1.5, 0.5);
+      await t.tapAt(spiel.worldToScreen(ziel.dx, ziel.dy));
+      await laufe(t, 2);
+      expect((spiel.eigenePosition - ziel).distance, lessThan(0.3), reason: 'von $vorher');
+      await t.pumpWidget(const SizedBox());
+      debugDefaultTargetPlatformOverride = null;
+    });
   }
 
   testWidgets('Auftrag lesen, hineinschleichen, abbrechen', (t) async {

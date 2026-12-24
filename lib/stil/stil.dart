@@ -16,6 +16,7 @@ export 'mappe/regler.dart';
 export 'mappe/schalter.dart';
 export 'mappe/schreibmaschine.dart';
 export 'mappe/zeichen.dart';
+export 'ruhiger_takt.dart';
 export 'thema.dart';
 export 'tokens.dart';
 export 'widgets/m_abschnitt.dart';

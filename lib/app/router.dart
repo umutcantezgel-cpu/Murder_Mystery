@@ -33,6 +33,7 @@ import '../party/skript.dart';
 import '../stil/tokens.dart';
 import '../geschichte/abzeichen.dart';
 import '../geschichte/asservate.dart';
+import '../geschichte/gericht_seite.dart';
 import '../geschichte/wege.dart';
 import '../geschichte/geschichte_seite.dart';
 import '../geschichte/kartei.dart';
@@ -117,6 +118,8 @@ abstract final class Routes {
   static const geschichteKartei = '/geschichte/kartei';
   static const geschichteAsservate = '/geschichte/asservate';
   static const geschichteWege = '/geschichte/wege';
+  static const geschichteGericht = '/geschichte/gericht';
+  static String gerichtVon(String akte) => '$geschichteGericht?akte=$akte';
 
   /// „Gemeinsam ermitteln“: Runde eröffnen, beitreten, Kapitel aufschlagen.
   static const gemeinsam = '/gemeinsam';
@@ -297,6 +300,10 @@ GoRouter buildRouter(AppState app, {String initialLocation = Routes.start, Abend
         final ziel = s.uri.queryParameters['aus'] == 'profil' ? Routes.profilErfolge : Routes.geschichte;
         return _fade(c, s, _zurueckNach(ziel, AbzeichenSeite(zurueck: ziel)));
       },
+    ),
+    GoRoute(
+      path: Routes.geschichteGericht,
+      pageBuilder: (c, s) => _fade(c, s, _zurueckNach(Routes.geschichte, GerichtSeite(akte: s.uri.queryParameters['akte'] ?? ''))),
     ),
     GoRoute(
       path: Routes.geschichteWege,

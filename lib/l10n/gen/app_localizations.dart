@@ -292,8 +292,26 @@ abstract class L {
   /// No description provided for @party_solo_rollen_start.
   ///
   /// In de, this message translates to:
-  /// **'Du bist der Detektiv. Die folgenden Rollen werden vom Spiel übernommen. Ihre Dossiers kannst du nicht öffnen; alle nötigen Aussagen hörst du in den Runden.'**
+  /// **'Du ermittelst, die Gäste spielt das Spiel. Ihre Dossiers bleiben zu. Was du wissen musst, hörst du in den Runden.'**
   String get party_solo_rollen_start;
+
+  /// No description provided for @party_solo_rollen_marke.
+  ///
+  /// In de, this message translates to:
+  /// **'Heute Abend dabei'**
+  String get party_solo_rollen_marke;
+
+  /// No description provided for @party_solo_rollen_titel.
+  ///
+  /// In de, this message translates to:
+  /// **'Deine Gäste'**
+  String get party_solo_rollen_titel;
+
+  /// No description provided for @party_solo_rollen_weiter.
+  ///
+  /// In de, this message translates to:
+  /// **'Zum Auftakt'**
+  String get party_solo_rollen_weiter;
 
   /// No description provided for @party_solo_gespraeche.
   ///
@@ -13279,6 +13297,318 @@ abstract class L {
   /// **'Geh an zehn Weggabelungen mehr als einen Weg.'**
   String get abzeichen_kreuzung_text;
 
+  /// Spiel: ein Gesicht aus vier Papierstreifen zusammensetzen
+  ///
+  /// In de, this message translates to:
+  /// **'Phantombild'**
+  String get phantom_titel;
+
+  /// No description provided for @phantom_frage.
+  ///
+  /// In de, this message translates to:
+  /// **'Wie sah {name} aus?'**
+  String phantom_frage(String name);
+
+  /// No description provided for @phantom_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Schieb die Streifen, bis das Gesicht stimmt.'**
+  String get phantom_text;
+
+  /// Knopf: das zusammengesetzte Gesicht prüfen
+  ///
+  /// In de, this message translates to:
+  /// **'So war das Gesicht'**
+  String get phantom_pruefen;
+
+  /// Knopf: zeigt das Gesicht einen Augenblick, kostet einen Punkt
+  ///
+  /// In de, this message translates to:
+  /// **'Spicken kostet einen Streifen'**
+  String get phantom_blick;
+
+  /// No description provided for @phantom_geblickt.
+  ///
+  /// In de, this message translates to:
+  /// **'Schon gespickt'**
+  String get phantom_geblickt;
+
+  /// No description provided for @phantom_treffer.
+  ///
+  /// In de, this message translates to:
+  /// **'{n} von 4 Streifen richtig'**
+  String phantom_treffer(int n);
+
+  /// No description provided for @phantom_weiter.
+  ///
+  /// In de, this message translates to:
+  /// **'Nächstes Gesicht'**
+  String get phantom_weiter;
+
+  /// No description provided for @phantom_auswerten.
+  ///
+  /// In de, this message translates to:
+  /// **'Zur Auswertung'**
+  String get phantom_auswerten;
+
+  /// No description provided for @phantom_ergebnis.
+  ///
+  /// In de, this message translates to:
+  /// **'{n} von {von} Streifen'**
+  String phantom_ergebnis(int n, int von);
+
+  /// No description provided for @phantom_gut.
+  ///
+  /// In de, this message translates to:
+  /// **'Kein Streifen lag daneben. Dieses Auge entgeht man nicht.'**
+  String get phantom_gut;
+
+  /// No description provided for @phantom_mittel.
+  ///
+  /// In de, this message translates to:
+  /// **'Die meisten hättest du auf der Straße wiedererkannt.'**
+  String get phantom_mittel;
+
+  /// No description provided for @phantom_schlecht.
+  ///
+  /// In de, this message translates to:
+  /// **'Mit diesen Bildern sucht die halbe Stadt nach Leuten, die es nicht gibt.'**
+  String get phantom_schlecht;
+
+  /// No description provided for @phantom_beste.
+  ///
+  /// In de, this message translates to:
+  /// **'Deine beste Runde: {n}.'**
+  String phantom_beste(int n);
+
+  /// No description provided for @phantom_dein.
+  ///
+  /// In de, this message translates to:
+  /// **'Dein Bild'**
+  String get phantom_dein;
+
+  /// No description provided for @phantom_echt.
+  ///
+  /// In de, this message translates to:
+  /// **'Das Gesicht'**
+  String get phantom_echt;
+
+  /// No description provided for @phantom_nochmal.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch fünf Gesichter'**
+  String get phantom_nochmal;
+
+  /// No description provided for @phantom_kartei.
+  ///
+  /// In de, this message translates to:
+  /// **'Zurück zur Kartei'**
+  String get phantom_kartei;
+
+  /// No description provided for @phantom_wenig.
+  ///
+  /// In de, this message translates to:
+  /// **'Dafür musst du erst mehr Leute kennenlernen.'**
+  String get phantom_wenig;
+
+  /// Für Bildschirmleser
+  ///
+  /// In de, this message translates to:
+  /// **'Streifen {i} von 4, Bild {n} von {von}'**
+  String phantom_streifen(int i, int n, int von);
+
+  /// Für Bildschirmleser: Streifen weiterschieben
+  ///
+  /// In de, this message translates to:
+  /// **'Nächstes Bild'**
+  String get phantom_vor;
+
+  /// Für Bildschirmleser: Streifen zurückschieben
+  ///
+  /// In de, this message translates to:
+  /// **'Voriges Bild'**
+  String get phantom_rueck;
+
+  /// No description provided for @abzeichen_phantom.
+  ///
+  /// In de, this message translates to:
+  /// **'Gutes Auge'**
+  String get abzeichen_phantom;
+
+  /// No description provided for @abzeichen_phantom_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Setze in einer Runde alle fünf Gesichter richtig zusammen.'**
+  String get abzeichen_phantom_text;
+
+  /// Zeile im Profil, nur auf Android
+  ///
+  /// In de, this message translates to:
+  /// **'Mordakte im Play Store bewerten'**
+  String get bewertung_weg;
+
+  /// Verhandlung nach einer gelösten Akte
+  ///
+  /// In de, this message translates to:
+  /// **'Vor Gericht'**
+  String get gericht_titel;
+
+  /// Verhandlung nach einer gelösten Akte
+  ///
+  /// In de, this message translates to:
+  /// **'{n}. Satz von {von}'**
+  String gericht_punkt(int n, int von);
+
+  /// Verhandlung nach einer gelösten Akte
+  ///
+  /// In de, this message translates to:
+  /// **'Hier wurde abgeschnitten.'**
+  String get gericht_schnitt;
+
+  /// Verhandlung nach einer gelösten Akte
+  ///
+  /// In de, this message translates to:
+  /// **'Welcher Beweis bringt die andere Hälfte zurück?'**
+  String get gericht_aufgabe;
+
+  /// Verhandlung nach einer gelösten Akte
+  ///
+  /// In de, this message translates to:
+  /// **'Vorlegen'**
+  String get gericht_vorlegen;
+
+  /// Verhandlung nach einer gelösten Akte
+  ///
+  /// In de, this message translates to:
+  /// **'Das Gericht geht zum nächsten Punkt über.'**
+  String get gericht_weitergeht;
+
+  /// Verhandlung nach einer gelösten Akte
+  ///
+  /// In de, this message translates to:
+  /// **'Glaubt, was man anfassen kann.'**
+  String get gericht_traut_ding;
+
+  /// Verhandlung nach einer gelösten Akte
+  ///
+  /// In de, this message translates to:
+  /// **'Glaubt, was Menschen sagen.'**
+  String get gericht_traut_aussage;
+
+  /// Verhandlung nach einer gelösten Akte
+  ///
+  /// In de, this message translates to:
+  /// **'Glaubt, was geschrieben steht.'**
+  String get gericht_traut_schrift;
+
+  /// Verhandlung nach einer gelösten Akte
+  ///
+  /// In de, this message translates to:
+  /// **'Glaubt, was zusammenpasst.'**
+  String get gericht_traut_gedanke;
+
+  /// Verhandlung nach einer gelösten Akte
+  ///
+  /// In de, this message translates to:
+  /// **'{name} sieht dich an.'**
+  String gericht_gewonnen(String name);
+
+  /// Verhandlung nach einer gelösten Akte
+  ///
+  /// In de, this message translates to:
+  /// **'{name} sieht wieder weg.'**
+  String gericht_verloren(String name);
+
+  /// Verhandlung nach einer gelösten Akte
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =1{Einen Zeugen darfst du noch aufrufen.} other{Du darfst noch {n} Zeugen aufrufen.}}'**
+  String gericht_zeugen(int n);
+
+  /// Verhandlung nach einer gelösten Akte
+  ///
+  /// In de, this message translates to:
+  /// **'Du hast eine Frage.'**
+  String get gericht_frage;
+
+  /// Verhandlung nach einer gelösten Akte
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =1{Noch ein Satz.} other{Noch {n} Sätze.}}'**
+  String gericht_saetze(int n);
+
+  /// Verhandlung nach einer gelösten Akte
+  ///
+  /// In de, this message translates to:
+  /// **'{n} von 12 Stühlen'**
+  String gericht_stuehle(int n);
+
+  /// Verhandlung nach einer gelösten Akte
+  ///
+  /// In de, this message translates to:
+  /// **'Bisher am weitesten: {n} von 12.'**
+  String gericht_beste(int n);
+
+  /// Verhandlung nach einer gelösten Akte
+  ///
+  /// In de, this message translates to:
+  /// **'{name}, {stand, select, ja{überzeugt} other{noch nicht überzeugt}}'**
+  String gericht_stuhl(String name, String stand);
+
+  /// Verhandlung nach einer gelösten Akte
+  ///
+  /// In de, this message translates to:
+  /// **'Noch einmal verhandeln'**
+  String get gericht_nochmal;
+
+  /// Verhandlung nach einer gelösten Akte
+  ///
+  /// In de, this message translates to:
+  /// **'Zurück zur Geschichte'**
+  String get gericht_zurueck;
+
+  /// Verhandlung nach einer gelösten Akte
+  ///
+  /// In de, this message translates to:
+  /// **'Vorladung'**
+  String get gericht_vorladung;
+
+  /// Verhandlung nach einer gelösten Akte
+  ///
+  /// In de, this message translates to:
+  /// **'Der Fall ist gelöst. Jetzt müssen zwölf Leute den ganzen Satz hören.'**
+  String get gericht_vorladung_text;
+
+  /// Verhandlung nach einer gelösten Akte
+  ///
+  /// In de, this message translates to:
+  /// **'Den Saal betreten'**
+  String get gericht_betreten;
+
+  /// Verhandlung nach einer gelösten Akte
+  ///
+  /// In de, this message translates to:
+  /// **'Weiter verhandeln'**
+  String get gericht_weiter;
+
+  /// Verhandlung nach einer gelösten Akte
+  ///
+  /// In de, this message translates to:
+  /// **'Hier ist noch nichts zu verhandeln.'**
+  String get gericht_zu;
+
+  /// Verhandlung nach einer gelösten Akte
+  ///
+  /// In de, this message translates to:
+  /// **'Zwölf Stühle'**
+  String get abzeichen_gericht;
+
+  /// Verhandlung nach einer gelösten Akte
+  ///
+  /// In de, this message translates to:
+  /// **'Überzeuge vor Gericht alle zwölf.'**
+  String get abzeichen_gericht_text;
+
   /// Wie viele Abzeichen es schon sind
   ///
   /// In de, this message translates to:
@@ -15359,6 +15689,84 @@ abstract class L {
     int alleBilder,
   );
 
+  /// Handgriff Locken (Schildkröte)
+  ///
+  /// In de, this message translates to:
+  /// **'Tippe auf eine Stelle und leg ein Blatt hin. {name} schaut nur geradeaus.'**
+  String handgriff_locken_hilfe(String name);
+
+  /// Handgriff Locken (Schildkröte)
+  ///
+  /// In de, this message translates to:
+  /// **'Das sieht {name} von dort nicht. Tippe das Blatt an, dann nimmst du es wieder.'**
+  String handgriff_locken_blind(String name);
+
+  /// Handgriff Locken (Schildkröte)
+  ///
+  /// In de, this message translates to:
+  /// **'Eine Erdbeere! {name} hat alles andere vergessen. Du trägst ihn zurück.'**
+  String handgriff_locken_beere(String name);
+
+  /// Handgriff Locken (Schildkröte)
+  ///
+  /// In de, this message translates to:
+  /// **'{name} sitzt wieder am Anfang und tut, als wäre nichts gewesen.'**
+  String handgriff_locken_neu(String name);
+
+  /// Handgriff Locken (Schildkröte)
+  ///
+  /// In de, this message translates to:
+  /// **'{name} beeilt sich schon.'**
+  String handgriff_locken_eilt(String name);
+
+  /// Handgriff Locken (Schildkröte)
+  ///
+  /// In de, this message translates to:
+  /// **'Das sieht er. Und Erdbeeren sieht {name} von dort keine.'**
+  String handgriff_locken_tipp(String name);
+
+  /// Handgriff Locken (Schildkröte)
+  ///
+  /// In de, this message translates to:
+  /// **'Von vorn'**
+  String get handgriff_locken_vorn;
+
+  /// Handgriff Locken (Schildkröte)
+  ///
+  /// In de, this message translates to:
+  /// **'{n} Blätter'**
+  String handgriff_locken_rest(int n);
+
+  /// Handgriff Locken (Schildkröte)
+  ///
+  /// In de, this message translates to:
+  /// **'Reihe {reihe}, Feld {feld}: Hier sieht er ein Blatt.'**
+  String handgriff_locken_feld(int reihe, int feld);
+
+  /// Beet bepflanzen (Handgriff Tischordnung mit bild beet)
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh jede Pflanze an eine Stelle. Oder tippe erst die Pflanze an, dann die Stelle.'**
+  String get handgriff_beet_hilfe;
+
+  /// Beet bepflanzen (Handgriff Tischordnung mit bild beet)
+  ///
+  /// In de, this message translates to:
+  /// **'{name}, Stelle {nummer}'**
+  String handgriff_beet_platz(String name, int nummer);
+
+  /// Beet bepflanzen (Handgriff Tischordnung mit bild beet)
+  ///
+  /// In de, this message translates to:
+  /// **'Stelle {nummer} im Beet'**
+  String handgriff_beet_stelle(int nummer);
+
+  /// Beet bepflanzen (Handgriff Tischordnung mit bild beet)
+  ///
+  /// In de, this message translates to:
+  /// **'{name}: Das ist die richtige Stelle.'**
+  String handgriff_beet_tipp(String name);
+
   /// Sitzordnung: wie man Leute setzt
   ///
   /// In de, this message translates to:
@@ -15670,6 +16078,42 @@ abstract class L {
   /// In de, this message translates to:
   /// **'jetzt unterwegs'**
   String get altstadt_jetzt;
+
+  /// Titel auf dem Filmplakat der freien Altstadt, höchstens 16 Zeichen.
+  ///
+  /// In de, this message translates to:
+  /// **'Freie Altstadt'**
+  String get altstadt_plakat_titel;
+
+  /// Der eine Satz unter dem Titel auf der Startseite.
+  ///
+  /// In de, this message translates to:
+  /// **'Kein Auftrag. Nur die Stadt und alle, die darin wohnen.'**
+  String get altstadt_plakat;
+
+  /// Kleine Angabe über dem Titel auf der Startseite.
+  ///
+  /// In de, this message translates to:
+  /// **'Ohne Zeitdruck, immer neue kleine Fälle'**
+  String get altstadt_plakat_marke;
+
+  /// Bisheriges auf der Startseite.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =1{1 Gefallen getan} other{{n} Gefallen getan}}'**
+  String altstadt_plakat_stand(int n);
+
+  /// Kurzes Wort auf dem Knopf im Kopf der Spielwelt (PC).
+  ///
+  /// In de, this message translates to:
+  /// **'Münze'**
+  String get einsatz_muenze_kurz;
+
+  /// Kurzes Wort auf dem Knopf im Kopf der Spielwelt (PC).
+  ///
+  /// In de, this message translates to:
+  /// **'Umziehen'**
+  String get beschattung_umziehen;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

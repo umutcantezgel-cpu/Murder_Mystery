@@ -1151,6 +1151,7 @@ Das rote Licht über der Studiotür brennt noch. Man hört im ganzen Land, wie h
 = The red light above the studio door is still on. All over the country people can hear a hundred others breathing. Surprisingly few have switched off.
 Durch die offene Tür siehst du in die Regie. Marcy sitzt allein am Pult. Sie hat Kopfhörer auf, und sie spult immer wieder dieselbe Stelle zurück.
 = Through the open door you can see into the control room. Marcy is sitting at the desk alone. She has headphones on, and she keeps winding back to the same place.
++personen habicht=am_klavier_studio sommerfeld=3.5/8.5 yilmaz=18.5/22.5 gast11=11.5/21.5 kubin=an_der_foyeruhr nothnagel=am_foyerpult petersen=an_den_schwarzen_bildern wenk=8.5/21.5 swantje=hinter_stuhl_sieben schneider=hinter_stuhl_zwei burgwart=hinter_stuhl_vier merle=hinter_stuhl_fuenf enzo=an_der_gondel
 
 @ziel z_bitte12 wenn=ereignis:muede12 fertig=ereignis:bitte12
 # Marcy sitzt allein in der Regie und hört etwas ab.
@@ -1333,7 +1334,7 @@ Sie sieht dich an.
 = She looks at you.
 marcy: Würden Sie mir helfen? Ich möchte nichts weglassen. Ich traue mir damit noch nicht allein.
 = Would you help me? I don’t want to leave anything out. I don’t trust myself with that on my own yet.
-+personen marcy=hinter_dem_mikrofon rojda=an_den_baendern can=am_foyerpult swantje=am_glas_innen
++personen marcy=hinter_dem_mikrofon rojda=an_den_baendern can=21.5/18.5 swantje=am_glas_innen
 
 @ziel z_namen12 wenn=ereignis:ganz12 fertig=ereignis:namen12
 # Hilf Marcy, die Namen aufzuschreiben. Mit dem, was gefehlt hat.
@@ -1806,7 +1807,7 @@ Am Pult mit dem Mikrofon steht Milo in einer Wolldecke. Er hat eine Liste geschr
 milo: Das muss noch fertig werden, bevor es hell wird. Sonst zählt es nicht. Buch hundert. Die Schere. Und die Zeile, die leer ist.
 = That has to be finished before it gets light. Otherwise it doesn’t count. Book one hundred. The scissors. And the line that’s empty.
 +personen milo=27.5/5.5 hedda=am_tischende marlies=2.5/12.5 burgwart=am_ofen marcy=an_den_scheren walter=ganz_hinten brenner=am_kuchen_foyer merle=19.5/22.5 fatma=in_reihe_eins schneider=in_reihe_zwei_foyer frank=vor_dem_gummibaum
-+personen swantje=im_gang nothnagel=an_den_stapeln wachsmuth=am_empfang_foyer petersen=an_den_schwarzen_bildern rojda=an_den_baendern can=an_der_tonbandmaschine gast12=foyermitte_oben
++personen swantje=im_gang nothnagel=an_den_stapeln wachsmuth=am_empfang_foyer petersen=an_den_schwarzen_bildern wenk=an_der_stationsbank rojda=an_den_baendern can=an_der_tonbandmaschine gast12=foyermitte_oben
 
 @ziel z_drei12 wenn=ereignis:danach12 fertig=griff:buch100_12.auf100_12,griff:scherenbrett12.samt12,ereignis:zeile12
 # Milos Liste: Buch hundert, die Schere und die leere Zeile.
@@ -2400,8 +2401,8 @@ Sie sehen alle dich an.
 @stelle sechs12 ort=vermittlung_sechs wenn=ereignis:licht12,!ereignis:klingel12
 # „Frei. Für jemanden, der fragt.“
 = “Free. For somebody who asks.”
-Das sechste Lämpchen leuchtet. Es ist heller als die anderen. Es wurde ja nie benutzt.
-= The sixth lamp is alight. It is brighter than the others. After all, it has never been used.
+Das sechste Lämpchen leuchtet. Es ist heller als die anderen. Angerufen hat da ja noch nie jemand.
+= The sixth lamp is alight. It is brighter than the others. After all, nobody has ever rung in on it.
 +griff abheben12
 # Abheben
 = Pick up

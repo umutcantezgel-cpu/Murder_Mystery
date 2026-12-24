@@ -30,8 +30,8 @@ class Verhoerlampe extends StatefulWidget {
   State<Verhoerlampe> createState() => _VerhoerlampeState();
 }
 
-class _VerhoerlampeState extends State<Verhoerlampe> with SingleTickerProviderStateMixin {
-  late final _t = AnimationController(vsync: this, duration: const Duration(milliseconds: 5600));
+class _VerhoerlampeState extends State<Verhoerlampe> with RuhigerTakt {
+  late final _t = AnimationController(vsync: ruhig, duration: const Duration(milliseconds: 5600));
 
   @override
   void didChangeDependencies() {

@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flame/game.dart';
+import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -32,11 +33,13 @@ class GameView extends StatefulWidget {
     required this.session,
     this.steuerung = true,
     this.verdeckt = false,
+    this.regung,
     this.kameraPassend = false,
     this.sichtRand = SzenenRand.keiner,
     this.umgebung,
     this.fokus,
     this.onWahl,
+    this.vorhang,
   });
 
   final GameSession session;
@@ -61,6 +64,13 @@ class GameView extends StatefulWidget {
 
   /// Liegt ein Fenster darüber, bleibt die Welt im Browser stehen ([MordakteGame.verdeckt]).
   final bool verdeckt;
+
+  /// Ändert sich dieser Wert, regt sich auch die verdeckte Welt noch einmal ([MordakteGame.ruehre]).
+  final Object? regung;
+
+  /// Was im Browser zu sehen ist, solange der Ort noch entsteht ([MordakteGame.bereit]).
+  /// Ohne Angabe die Farbe der Umgebung.
+  final Widget? vorhang;
 
   /// Eigener Fokus der Szene, damit die Seite ihn nach einem Fenster zurückgeben kann.
   final FocusNode? fokus;
@@ -97,8 +107,25 @@ class _GameViewState extends State<GameView> {
     MFokus.alsSzene(_focus);
   }
 
+  /// Die Einblendung der Seite ([MordakteGame.wartet]).
+  Animation<double>? _einblendung;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final a = Schonung.an ? ModalRoute.of(context)?.animation : null;
+    if (!identical(a, _einblendung)) {
+      _einblendung?.removeStatusListener(_eingeblendet);
+      _einblendung = a?..addStatusListener(_eingeblendet);
+    }
+    _game.wartet = a?.status == AnimationStatus.forward;
+  }
+
+  void _eingeblendet(AnimationStatus stand) => _game.wartet = stand == AnimationStatus.forward;
+
   MordakteGame _createGame(GameSession s) => MordakteGame(session: s)
     ..focusNode = _focus
+    ..wartet = _einblendung?.status == AnimationStatus.forward
     ..verdeckt = widget.verdeckt
     ..begleitet = !widget.steuerung
     ..kameraPassend = widget.kameraPassend
@@ -114,6 +141,7 @@ class _GameViewState extends State<GameView> {
       ..kameraPassend = widget.kameraPassend
       ..sichtRand = widget.sichtRand
       ..umgebung = widget.umgebung;
+    if (old.regung != widget.regung) _game.ruehre();
     if (!identical(old.session, widget.session)) {
       final prev = _game;
       _game = _createGame(widget.session);
@@ -132,6 +160,7 @@ class _GameViewState extends State<GameView> {
   @override
   void dispose() {
     _longPress?.cancel();
+    _einblendung?.removeStatusListener(_eingeblendet);
     _joy.removeListener(_onJoy);
     _joy.dispose();
     _game.dispose();
@@ -256,6 +285,7 @@ class _GameViewState extends State<GameView> {
                 ),
               ),
             ),
+            if (Schonung.an) _Vorhang(bereit: _game.bereit, child: ColoredBox(color: widget.umgebung?.rand ?? _game.backgroundColor(), child: widget.vorhang)),
             if (!widget.steuerung && widget.onWahl != null)
               GestureDetector(
                 behavior: HitTestBehavior.opaque,
@@ -303,4 +333,21 @@ class _GameViewState extends State<GameView> {
       },
     );
   }
+}
+
+/// Liegt vor der Welt, bis sie steht, und blendet dann auf.
+class _Vorhang extends StatelessWidget {
+  const _Vorhang({required this.bereit, required this.child});
+
+  final ValueListenable<bool> bereit;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => ValueListenableBuilder(
+    valueListenable: bereit,
+    child: child,
+    builder: (_, da, vorhang) => IgnorePointer(
+      child: AnimatedOpacity(opacity: da ? 0 : 1, duration: Duration(milliseconds: da ? 450 : 0), child: vorhang),
+    ),
+  );
 }

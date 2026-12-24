@@ -300,6 +300,10 @@ sofort einen Haken. Stimmt alles, gehen die Kerzen an.
 Im Drehbuch: `+gast petersen`, `+gast teller` mit `# Der freie Teller`, `+marke tuer bei=5,6`
 mit `# Tür`, `+regel neben=petersen,marlies` und darunter der Wunsch in einem Satz.
 
+Mit `$ bild: "beet"` ist es ein Beet statt einer Tafel. Die Gäste sind dann Pflanzen und heißen
+wie ihr Bild (`tomate`, `basilikum`, `zwiebel`, `bohne`, `moehre`, `salat`, `erdbeere`,
+`loewenzahn`), der Name steht darunter mit `# `.
+
 ## `wenden`: Karten in die Hand nehmen und umdrehen
 
 Karten liegen auf dem Tisch, zu lesen ist nur die Vorderseite. Antippen nimmt eine in die
@@ -315,6 +319,22 @@ nach einer Weile die Kante zucken. Fertig ist man, wenn jede Rückseite gelesen 
 
 Im Drehbuch: `+karte farbe=b9d6ea hand=1` mit `# Name`, den Zeilen der Vorderseite,
 `! ` für jede Zeile der Rückseite und `> ` für die Bemerkung.
+
+## `locken`: ein Tier mit etwas Leckerem ans Ziel bringen
+
+Eine Schildkröte im Gras, von oben. Man legt Löwenzahn aus, sie geht zum nächsten Blatt, das
+sie sieht. Sie sieht nur geradeaus, bis etwas im Weg steht. Eine Erdbeere geht vor, dann trägt
+man sie zurück. Ein Blatt außer Sicht nimmt man mit einem Antippen wieder auf.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `titel`, `auftrag`, `ende`, `id` | wie oben |
+| `name` | wie das Tier heißt |
+| `blaetter` | so viele Blätter hat man, mindestens zwei mehr als der kürzeste Weg |
+| `feld` | Zeilen, höchstens 9 breit und 12 hoch: `A` Start, `Z` Ziel, `.` Gras, `n` Brennnesseln, `s` Stein, `b` Beet, `w` Wasser, `e` Erdbeeren |
+
+`test/handgriffe/locken_test.dart` rechnet nach, ob jedes Feld aufgeht. Schwer wird es, wenn der
+kurze Weg an Erdbeeren vorbeiführt.
 
 ## `funk`: am Funkgerät suchen und mitschreiben
 

@@ -7,22 +7,28 @@ import 'package:provider/provider.dart';
 import '../app/router.dart';
 import '../detektei/filmplakat.dart' show MAktentitel;
 import '../ermittlung/bausteine.dart' show WahlZeile;
+import '../geraet/bewertung.dart';
 import '../klang/geschichte.dart';
 import '../l10n/lookup.dart';
 import '../meta/meta_store.dart';
 import '../stil/stil.dart';
 import 'abzeichen.dart' show siegelTat;
+import 'gericht_bilder.dart';
 import 'geschichte.dart';
 import 'kapitelwand.dart';
 import 'nachtradio.dart';
 import 'postwand.dart';
 import 'schattenriss.dart';
+import 'verhandlung.dart';
 import 'zustellung.dart';
 
-typedef _Alles = ({Geschichte g, List<Radiofolge> radio, List<Zustellung> post});
+typedef _Alles = ({Geschichte g, List<Radiofolge> radio, List<Zustellung> post, List<Vorladung> gericht});
 
 /// Alles, was die Übersicht braucht, aus denselben Dateien wie die einzelnen Seiten.
-Future<_Alles> _laden() async => (g: await Geschichte.laden(), radio: await Radiofolge.laden(), post: await Zustellung.laden());
+Future<_Alles> _laden() async {
+  final (g, radio, post, gericht) = await (Geschichte.laden(), Radiofolge.laden(), Zustellung.laden(), Verhandlung.vorladungen()).wait;
+  return (g: g, radio: radio, post: post, gericht: gericht);
+}
 
 /// Die große Geschichte (Route `/geschichte`), aufgebaut wie der Start des Spiels: Der gewählte
 /// Teil füllt die Seite mit seinem Raum und Schriftzug, daneben seine Kapitel mit Nachtradio und
@@ -40,6 +46,12 @@ class GeschichteSeite extends StatefulWidget {
 class _GeschichteSeiteState extends State<GeschichteSeite> {
   late final Future<_Alles> _alles = _laden();
   late String? _teil = widget.teil;
+
+  @override
+  void initState() {
+    super.initState();
+    Bewertung.vielleicht(context.read<MetaStore>());
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -542,6 +554,12 @@ class _Kapitelliste extends StatelessWidget {
                 onTap: () => context.go(Routes.geschichteRadio(folge.nr)),
               ),
           ],
+        for (final g in s.alles.gericht)
+          if (g.akte == t.id && meta.ermittlungFertig(g.nach) != null)
+            Padding(
+              padding: const EdgeInsets.only(top: MMass.s32),
+              child: Vorladungsblatt(g, beste: meta.stuehle(g.akte), laeuft: meta.prozess(g.akte) != null, onTap: () => context.go(Routes.gerichtVon(g.akte))),
+            ),
         if (post.isNotEmpty) ...[
           const SizedBox(height: MMass.s24),
           Text(l.geschichte_zustellungen, style: MPapierSchrift.ueberschrift),

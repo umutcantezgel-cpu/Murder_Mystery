@@ -1,0 +1,26 @@
+{
+ "settingId": "kleingarten",
+ "schauplatz": "Kleingartenanlage Abendfrieden im Mai",
+ "datum": "heute",
+ "darstellung": {
+  "palette": {
+   "background": "#0a1110",
+   "floor": "#4f5a3c",
+   "floorAlt": "#424c33",
+   "wall": "#2c4a2b",
+   "wallTop": "#3f6b38",
+   "trim": "#a9b87a",
+   "accent": "#f0a63a",
+   "light": "#ffdf9c",
+   "danger": "#c9432f",
+   "text": "#f3f1e4",
+   "fog": "#16211b"
+  },
+  "wetter": "none",
+  "blitze": false,
+  "tagLicht": 0.96,
+  "nachtLicht": 0.12,
+  "ratsraum": "festwiese",
+  "vorlage": "content/scenarios/ravensmoor.json"
+ }
+}

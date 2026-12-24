@@ -1,0 +1,10 @@
+{
+ "format": "welt/1",
+ "akte": "brueckenstrasse",
+ "hinweis": "Eine schmale Straße am ersten Frühlingstag. Es taut.",
+ "aussen": [
+  "bruecken_strasse",
+  "hof_mandel"
+ ],
+ "kulisse": "altstadt"
+}

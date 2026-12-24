@@ -193,9 +193,9 @@ class _Huelle extends StatefulWidget {
   State<_Huelle> createState() => _HuelleState();
 }
 
-class _HuelleState extends State<_Huelle> with SingleTickerProviderStateMixin {
+class _HuelleState extends State<_Huelle> with RuhigerTakt {
   /// 33⅓ Umdrehungen in der Minute.
-  late final AnimationController _dreht = AnimationController(vsync: this, duration: const Duration(milliseconds: 1800));
+  late final AnimationController _dreht = AnimationController(vsync: ruhig, duration: const Duration(milliseconds: 1800));
 
   @override
   void didChangeDependencies() {
