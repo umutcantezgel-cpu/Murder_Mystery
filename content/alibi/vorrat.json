@@ -1,0 +1,3813 @@
+{
+ "leute": [
+  {
+   "id": "alwine",
+   "name": {
+    "de": "Alwine",
+    "en": "Alwine"
+   },
+   "look": {
+    "coat": "#C98A3C",
+    "skin": "#efc9ab",
+    "hair": "#d9d3c8",
+    "hat": "bun",
+    "build": "small",
+    "outfit": "dress",
+    "gender": "w",
+    "clothing": "Gelbe Schürze über hellem Kleid"
+   }
+  },
+  {
+   "id": "balduin",
+   "name": {
+    "de": "Balduin",
+    "en": "Balduin"
+   },
+   "look": {
+    "coat": "#4B5D52",
+    "skin": "#e6bd9c",
+    "hair": "#6b5442",
+    "hat": "none",
+    "build": "tall",
+    "outfit": "suit",
+    "gender": "m",
+    "clothing": "Grüne Weste, weißes Hemd",
+    "feature": "Brille"
+   }
+  },
+  {
+   "id": "carlotta",
+   "name": {
+    "de": "Carlotta",
+    "en": "Carlotta"
+   },
+   "look": {
+    "coat": "#A23B4A",
+    "skin": "#c98f6b",
+    "hair": "#2a1a14",
+    "hat": "none",
+    "build": "broad",
+    "outfit": "dress",
+    "gender": "w",
+    "clothing": "Rotes Kleid, heller Schal"
+   }
+  },
+  {
+   "id": "didi",
+   "name": {
+    "de": "Didi",
+    "en": "Didi"
+   },
+   "look": {
+    "coat": "#D9763A",
+    "skin": "#8a5a3c",
+    "hair": "#1d1512",
+    "hat": "cap",
+    "build": "slim",
+    "outfit": "suit",
+    "gender": "m",
+    "clothing": "Orange Regenjacke, kurze Hose"
+   }
+  },
+  {
+   "id": "elfi",
+   "name": {
+    "de": "Elfi",
+    "en": "Elfi"
+   },
+   "look": {
+    "coat": "#7A6BB0",
+    "skin": "#f0cdb4",
+    "hair": "#a9552f",
+    "hat": "beret",
+    "build": "normal",
+    "outfit": "dress",
+    "gender": "w",
+    "clothing": "Violette Strickjacke über hellem Kleid"
+   }
+  },
+  {
+   "id": "fridolin",
+   "name": {
+    "de": "Fridolin",
+    "en": "Fridolin"
+   },
+   "look": {
+    "coat": "#2F4A6B",
+    "skin": "#e3b493",
+    "hair": "#c9a65a",
+    "hat": "fedora",
+    "build": "broad",
+    "outfit": "suit",
+    "gender": "m",
+    "clothing": "Dunkelblaue Jacke, helles Hemd"
+   }
+  },
+  {
+   "id": "gundula",
+   "name": {
+    "de": "Gundula",
+    "en": "Gundula"
+   },
+   "look": {
+    "coat": "#5E7F45",
+    "skin": "#d9a47e",
+    "hair": "#4a3526",
+    "hat": "kopftuch",
+    "build": "tall",
+    "outfit": "suit",
+    "gender": "w",
+    "clothing": "Grüner Pullover, Latzhose"
+   }
+  },
+  {
+   "id": "hugo",
+   "name": {
+    "de": "Hugo",
+    "en": "Hugo"
+   },
+   "look": {
+    "coat": "#8C8478",
+    "skin": "#f0c7a8",
+    "hair": "#8b8b8b",
+    "hat": "bowler",
+    "build": "small",
+    "outfit": "suit",
+    "gender": "m",
+    "clothing": "Grauer Anzug, gestreifte Krawatte"
+   }
+  }
+ ],
+ "orte": [
+  {
+   "id": "zirkus",
+   "zeichen": "zelt",
+   "farbe": "#b5382c",
+   "wo": {
+    "de": "im Zirkus",
+    "en": "at the circus"
+   },
+   "name": {
+    "de": "Der Zirkus",
+    "en": "The circus"
+   },
+   "rollen": [
+    {
+     "de": "Du hast am Eingang die Karten abgerissen.",
+     "en": "You tore the tickets at the entrance."
+    },
+    {
+     "de": "Du hast die ganze Vorstellung lang die Trommel geschlagen.",
+     "en": "You beat the drum for the whole show."
+    },
+    {
+     "de": "Du hast in der Pause die Sägespäne geharkt.",
+     "en": "You raked the sawdust during the interval."
+    },
+    {
+     "de": "Du saßt in der ersten Reihe und hast eine Torte abbekommen.",
+     "en": "You sat in the front row and got a cream pie in the face."
+    },
+    {
+     "de": "Du hast das Seil gehalten und nicht nach oben geschaut.",
+     "en": "You held the rope and did not look up."
+    },
+    {
+     "de": "Du hast Zuckerwatte verkauft und klebst noch immer.",
+     "en": "You sold candyfloss and are still sticky."
+    },
+    {
+     "de": "Du bist für den Clown eingesprungen. Gelacht hat kaum jemand.",
+     "en": "You stood in for the clown. Hardly anyone laughed."
+    },
+    {
+     "de": "Du hast den Scheinwerfer bedient und einmal daneben geleuchtet.",
+     "en": "You worked the spotlight and missed once."
+    }
+   ]
+  },
+  {
+   "id": "jahrmarkt",
+   "zeichen": "riesenrad",
+   "farbe": "#c2612a",
+   "wo": {
+    "de": "auf dem Jahrmarkt",
+    "en": "at the funfair"
+   },
+   "name": {
+    "de": "Der Jahrmarkt",
+    "en": "The funfair"
+   },
+   "rollen": [
+    {
+     "de": "Du hast am Riesenrad die Bügel geschlossen.",
+     "en": "You closed the safety bars on the big wheel."
+    },
+    {
+     "de": "Du hast Lose verkauft. Gewonnen hat immer dieselbe Dame.",
+     "en": "You sold raffle tickets. The same lady kept winning."
+    },
+    {
+     "de": "Du hast gebrannte Mandeln gerührt und den Arm nicht mehr gespürt.",
+     "en": "You stirred roasted almonds until your arm went numb."
+    },
+    {
+     "de": "Du hast beim Dosenwerfen die Dosen wieder aufgestellt.",
+     "en": "You put the tins back up at the tin can alley."
+    },
+    {
+     "de": "Du bist dreimal hintereinander Karussell gefahren und hast es bereut.",
+     "en": "You rode the carousel three times running and regretted it."
+    },
+    {
+     "de": "Du hast einen Teddy gewonnen, der größer war als du.",
+     "en": "You won a teddy bear bigger than you are."
+    },
+    {
+     "de": "Du hast den verlorenen Kindern die Durchsagen gemacht.",
+     "en": "You made the announcements for lost children."
+    },
+    {
+     "de": "Du hast beim Autoscooter die Chips eingesammelt.",
+     "en": "You collected the tokens at the dodgems."
+    }
+   ]
+  },
+  {
+   "id": "schwimmbad",
+   "zeichen": "welle",
+   "farbe": "#2b7a9b",
+   "wo": {
+    "de": "im Schwimmbad",
+    "en": "at the swimming pool"
+   },
+   "name": {
+    "de": "Das Schwimmbad",
+    "en": "The swimming pool"
+   },
+   "rollen": [
+    {
+     "de": "Du hattest Aufsicht am Beckenrand und eine Pfeife um den Hals.",
+     "en": "You were on duty at the poolside with a whistle round your neck."
+    },
+    {
+     "de": "Du standest auf dem Sprungbrett und bist wieder heruntergeklettert.",
+     "en": "You stood on the diving board and climbed back down."
+    },
+    {
+     "de": "Du hast an der Kasse die Schlüssel für die Schränke ausgegeben.",
+     "en": "You handed out the locker keys at the till."
+    },
+    {
+     "de": "Du hast Pommes verkauft, immer mit nassen Münzen bezahlt.",
+     "en": "You sold chips and were always paid in wet coins."
+    },
+    {
+     "de": "Du hast den Kindern gezeigt, wie man nach Ringen taucht.",
+     "en": "You showed the children how to dive for rings."
+    },
+    {
+     "de": "Du hast deine Badekappe gesucht. Sie saß auf deinem Kopf.",
+     "en": "You looked for your swimming cap. It was on your head."
+    },
+    {
+     "de": "Du hast das Wasser geprüft und wichtig auf ein Klemmbrett geschrieben.",
+     "en": "You tested the water and wrote on a clipboard, looking important."
+    },
+    {
+     "de": "Du bist ausgerutscht und hast so getan, als wäre es Absicht.",
+     "en": "You slipped and pretended you meant to."
+    }
+   ]
+  },
+  {
+   "id": "strand",
+   "zeichen": "sonne",
+   "farbe": "#c9912d",
+   "wo": {
+    "de": "am Strand",
+    "en": "at the beach"
+   },
+   "name": {
+    "de": "Der Strand",
+    "en": "The beach"
+   },
+   "rollen": [
+    {
+     "de": "Du hast Liegestühle vermietet und beim Aufklappen geholfen.",
+     "en": "You rented out deckchairs and helped unfold them."
+    },
+    {
+     "de": "Du hast eine Burg gebaut. Die Flut war schneller.",
+     "en": "You built a castle. The tide was faster."
+    },
+    {
+     "de": "Du hast Eis verkauft und bist dafür kilometerweit gelaufen.",
+     "en": "You sold ice cream and walked for miles to do it."
+    },
+    {
+     "de": "Du hast im Turm gesessen und durchs Fernglas geschaut.",
+     "en": "You sat in the lookout tower with the binoculars."
+    },
+    {
+     "de": "Du hast Muscheln gesammelt, die jetzt in deiner Tasche riechen.",
+     "en": "You collected shells that now smell in your bag."
+    },
+    {
+     "de": "Du bist eingeschlafen und hast einen Abdruck vom Buch im Gesicht.",
+     "en": "You fell asleep and have the print of a book on your face."
+    },
+    {
+     "de": "Du hast einen Drachen steigen lassen, bis die Schnur riss.",
+     "en": "You flew a kite until the string snapped."
+    },
+    {
+     "de": "Du hast eine Möwe verfolgt, die dein Brötchen hatte.",
+     "en": "You chased a gull that had your sandwich."
+    }
+   ]
+  },
+  {
+   "id": "nachtzug",
+   "zeichen": "zug",
+   "farbe": "#3b4f8a",
+   "wo": {
+    "de": "im Nachtzug",
+    "en": "on the night train"
+   },
+   "name": {
+    "de": "Der Nachtzug",
+    "en": "The night train"
+   },
+   "rollen": [
+    {
+     "de": "Du hast die Fahrkarten geknipst und leise an die Türen geklopft.",
+     "en": "You punched the tickets and tapped gently on the doors."
+    },
+    {
+     "de": "Du lagst im obersten Bett und hast dir zweimal den Kopf gestoßen.",
+     "en": "You were in the top bunk and hit your head twice."
+    },
+    {
+     "de": "Du hast im Speisewagen den Tee serviert, bei jeder Kurve ein Abenteuer.",
+     "en": "You served tea in the dining car, an adventure on every bend."
+    },
+    {
+     "de": "Du hast die Betten bezogen und kennst jedes Kissen.",
+     "en": "You made the beds and know every pillow."
+    },
+    {
+     "de": "Du hast geschnarcht. Alle wissen es, nur du nicht.",
+     "en": "You snored. Everyone knows it but you."
+    },
+    {
+     "de": "Du hast am Fenster gestanden und Lichter gezählt.",
+     "en": "You stood at the window counting lights."
+    },
+    {
+     "de": "Du hast deinen Koffer mit einem fremden verwechselt.",
+     "en": "You mixed up your suitcase with someone else's."
+    },
+    {
+     "de": "Du saßt vorn beim Lokführer und durftest einmal pfeifen.",
+     "en": "You sat up front with the driver and got to blow the whistle once."
+    }
+   ]
+  },
+  {
+   "id": "reisebus",
+   "zeichen": "bus",
+   "farbe": "#5a7a3a",
+   "wo": {
+    "de": "im Reisebus",
+    "en": "on the coach"
+   },
+   "name": {
+    "de": "Der Reisebus",
+    "en": "The coach"
+   },
+   "rollen": [
+    {
+     "de": "Du bist gefahren und hast dich nur einmal verfahren.",
+     "en": "You drove and only got lost once."
+    },
+    {
+     "de": "Du hast vorn ins Mikrofon gesprochen und Berge erklärt.",
+     "en": "You talked into the microphone up front and explained mountains."
+    },
+    {
+     "de": "Du saßt ganz hinten und hast Lieder angestimmt.",
+     "en": "You sat at the very back and started the songs."
+    },
+    {
+     "de": "Du hast an der Raststätte alle durchgezählt. Es fehlte immer jemand.",
+     "en": "You counted heads at the services. Someone was always missing."
+    },
+    {
+     "de": "Du hast belegte Brote verteilt, die nach Käse rochen.",
+     "en": "You handed out sandwiches that smelled of cheese."
+    },
+    {
+     "de": "Dir wurde schlecht, und du durftest nach vorn.",
+     "en": "You felt sick and were allowed to sit up front."
+    },
+    {
+     "de": "Du hast an der Schulter eines Fremden geschlafen.",
+     "en": "You slept on a stranger's shoulder."
+    },
+    {
+     "de": "Du hast die Koffer eingeladen, und der letzte passte nicht.",
+     "en": "You loaded the suitcases and the last one did not fit."
+    }
+   ]
+  },
+  {
+   "id": "zahnarzt",
+   "zeichen": "zahn",
+   "farbe": "#4e8f8a",
+   "wo": {
+    "de": "beim Zahnarzt",
+    "en": "at the dentist's"
+   },
+   "name": {
+    "de": "Die Zahnarztpraxis",
+    "en": "The dentist's surgery"
+   },
+   "rollen": [
+    {
+     "de": "Du hast am Empfang gesagt, es dauere nur einen Moment.",
+     "en": "You sat at reception and said it would only be a moment."
+    },
+    {
+     "de": "Du hast den Absauger gehalten und dabei vom Urlaub erzählt.",
+     "en": "You held the suction tube and talked about your holiday."
+    },
+    {
+     "de": "Du saßt im Wartezimmer und hast dieselbe Zeitschrift dreimal gelesen.",
+     "en": "You sat in the waiting room and read the same magazine three times."
+    },
+    {
+     "de": "Du hast gebohrt und Fragen gestellt, auf die niemand antworten konnte.",
+     "en": "You did the drilling and asked questions no one could answer."
+    },
+    {
+     "de": "Du hast ein Kind begleitet und hattest selbst mehr Angst.",
+     "en": "You brought a child along and were the more frightened one."
+    },
+    {
+     "de": "Du hast den Stuhl repariert, der immer von allein nach hinten fuhr.",
+     "en": "You repaired the chair that kept tipping back by itself."
+    },
+    {
+     "de": "Du hast behauptet, du benutzt jeden Tag Zahnseide.",
+     "en": "You claimed that you floss every day."
+    },
+    {
+     "de": "Du hast die kleinen Spielsachen aus der Schublade verteilt.",
+     "en": "You handed out the little toys from the drawer."
+    }
+   ]
+  },
+  {
+   "id": "tierarzt",
+   "zeichen": "pfote",
+   "farbe": "#7a5c9a",
+   "wo": {
+    "de": "beim Tierarzt",
+    "en": "at the vet's"
+   },
+   "name": {
+    "de": "Die Tierarztpraxis",
+    "en": "The vet's surgery"
+   },
+   "rollen": [
+    {
+     "de": "Du hast am Empfang nach dem Namen gefragt und den vom Hund gemeint.",
+     "en": "You sat at reception, asked for the name, and meant the dog's."
+    },
+    {
+     "de": "Du hast einen Kater festgehalten. Man sieht es an deinen Händen.",
+     "en": "You held a tomcat still. Your hands show it."
+    },
+    {
+     "de": "Du saßt im Wartezimmer zwischen einem Papagei und einer Dogge.",
+     "en": "You sat in the waiting room between a parrot and a Great Dane."
+    },
+    {
+     "de": "Du hast ein Meerschweinchen gewogen, das nicht stillhielt.",
+     "en": "You weighed a guinea pig that would not keep still."
+    },
+    {
+     "de": "Du hast deinen Hund getragen, weil er nicht durch die Tür wollte.",
+     "en": "You carried your dog because he refused to go through the door."
+    },
+    {
+     "de": "Du hast eine Schildkröte untersucht und Geduld gelernt.",
+     "en": "You examined a tortoise and learned patience."
+    },
+    {
+     "de": "Du hast Leckerlis verteilt und eines versehentlich selbst gegessen.",
+     "en": "You handed out treats and ate one yourself by mistake."
+    },
+    {
+     "de": "Du hast den Boden gewischt, und zwar ziemlich oft.",
+     "en": "You mopped the floor, and rather often."
+    }
+   ]
+  },
+  {
+   "id": "theater",
+   "zeichen": "masken",
+   "farbe": "#8c2f45",
+   "wo": {
+    "de": "im Theater",
+    "en": "at the theatre"
+   },
+   "name": {
+    "de": "Das Theater",
+    "en": "The theatre"
+   },
+   "rollen": [
+    {
+     "de": "Du hast souffliert, und zwar lauter als die Hauptrolle.",
+     "en": "You were the prompter, and louder than the lead."
+    },
+    {
+     "de": "Du hast den Vorhang gezogen, einmal zu früh.",
+     "en": "You pulled the curtain, once too early."
+    },
+    {
+     "de": "Du hattest einen einzigen Satz und hast ihn vergessen.",
+     "en": "You had one single line and forgot it."
+    },
+    {
+     "de": "Du hast an der Garderobe Mäntel gegen Nummern getauscht.",
+     "en": "You swapped coats for numbers in the cloakroom."
+    },
+    {
+     "de": "Du hast den Donner gemacht, mit einem großen Blech.",
+     "en": "You made the thunder with a large sheet of metal."
+    },
+    {
+     "de": "Du saßt hinter einer Säule und hast nur gehört, wer stirbt.",
+     "en": "You sat behind a pillar and only heard who died."
+    },
+    {
+     "de": "Du hast die Perücken gekämmt und eine davon angezogen.",
+     "en": "You combed the wigs and tried one on."
+    },
+    {
+     "de": "Du hast in der stillsten Stelle gehustet.",
+     "en": "You coughed in the quietest moment."
+    }
+   ]
+  },
+  {
+   "id": "kino",
+   "zeichen": "filmklappe",
+   "farbe": "#4a3a7a",
+   "wo": {
+    "de": "im Kino",
+    "en": "at the cinema"
+   },
+   "name": {
+    "de": "Das Kino",
+    "en": "The cinema"
+   },
+   "rollen": [
+    {
+     "de": "Du hast den Film eingelegt, zuerst verkehrt herum.",
+     "en": "You put the film in, upside down at first."
+    },
+    {
+     "de": "Du hast Popcorn verkauft und die Hälfte verschüttet.",
+     "en": "You sold popcorn and spilled half of it."
+    },
+    {
+     "de": "Du hast mit der Taschenlampe die Plätze gezeigt.",
+     "en": "You showed people to their seats with a torch."
+    },
+    {
+     "de": "Du saßt hinter dem größten Hut der Stadt.",
+     "en": "You sat behind the biggest hat in town."
+    },
+    {
+     "de": "Du hast den ganzen Film lang geflüstert, wer es war.",
+     "en": "You whispered who did it all the way through."
+    },
+    {
+     "de": "Du hast geweint und gesagt, es sei der Schnupfen.",
+     "en": "You cried and said it was a cold."
+    },
+    {
+     "de": "Du hast nach der Vorstellung unter den Sitzen gefegt und viel gefunden.",
+     "en": "You swept under the seats afterwards and found a lot."
+    },
+    {
+     "de": "Du bist in der falschen Vorstellung gelandet und geblieben.",
+     "en": "You ended up in the wrong film and stayed."
+    }
+   ]
+  },
+  {
+   "id": "hochzeit",
+   "zeichen": "ringe",
+   "farbe": "#b8678c",
+   "wo": {
+    "de": "auf einer Hochzeit",
+    "en": "at a wedding"
+   },
+   "name": {
+    "de": "Die Hochzeit",
+    "en": "The wedding"
+   },
+   "rollen": [
+    {
+     "de": "Du hast die Ringe getragen und kurz verloren.",
+     "en": "You carried the rings and briefly lost them."
+    },
+    {
+     "de": "Du hast eine Rede gehalten, die niemand bestellt hatte.",
+     "en": "You gave a speech nobody had asked for."
+    },
+    {
+     "de": "Du hast die Torte gebracht, sie hatte unterwegs eine Etage weniger.",
+     "en": "You brought the cake. It lost a tier on the way."
+    },
+    {
+     "de": "Du hast fotografiert und alle dreimal neu aufgestellt.",
+     "en": "You took the photographs and rearranged everyone three times."
+    },
+    {
+     "de": "Du hast den Strauß gefangen, obwohl du ausweichen wolltest.",
+     "en": "You caught the bouquet although you tried to dodge it."
+    },
+    {
+     "de": "Du hast Musik gemacht und immer dasselbe Lied gespielt.",
+     "en": "You played the music and it was always the same song."
+    },
+    {
+     "de": "Du saßt am Tisch mit den Verwandten, die sonst niemand wollte.",
+     "en": "You sat at the table with the relatives nobody else wanted."
+    },
+    {
+     "de": "Du hast vor Rührung ein ganzes Tischtuch gebraucht.",
+     "en": "You were so moved that you needed a whole tablecloth."
+    }
+   ]
+  },
+  {
+   "id": "geburtstag",
+   "zeichen": "torte",
+   "farbe": "#d07a3c",
+   "wo": {
+    "de": "auf einem Kindergeburtstag",
+    "en": "at a children's birthday party"
+   },
+   "name": {
+    "de": "Der Kindergeburtstag",
+    "en": "The children's birthday party"
+   },
+   "rollen": [
+    {
+     "de": "Du hast Luftballons aufgeblasen, bis dir schwindlig war.",
+     "en": "You blew up balloons until you were dizzy."
+    },
+    {
+     "de": "Du hast den Topf versteckt und dann vergessen, wo.",
+     "en": "You hid the prize and then forgot where."
+    },
+    {
+     "de": "Du hast gezaubert. Das Kaninchen ist noch immer unterwegs.",
+     "en": "You did the magic show. The rabbit is still at large."
+    },
+    {
+     "de": "Du hast die Kerzen angezündet und das Lied zu hoch angestimmt.",
+     "en": "You lit the candles and started the song far too high."
+    },
+    {
+     "de": "Du hast den Kuchen gebacken und Salz mit Zucker verwechselt.",
+     "en": "You baked the cake and mistook the salt for sugar."
+    },
+    {
+     "de": "Du hast das Zelt aus Decken gebaut und darin geschlafen.",
+     "en": "You built the blanket fort and fell asleep in it."
+    },
+    {
+     "de": "Du hast beim Sackhüpfen gewonnen, gegen lauter Kleine.",
+     "en": "You won the sack race, against very small opponents."
+    },
+    {
+     "de": "Du hast alle Jacken den falschen Eltern gegeben.",
+     "en": "You gave all the coats to the wrong parents."
+    }
+   ]
+  },
+  {
+   "id": "kueche",
+   "zeichen": "kochmuetze",
+   "farbe": "#a5472f",
+   "wo": {
+    "de": "in einer Restaurantküche",
+    "en": "in a restaurant kitchen"
+   },
+   "name": {
+    "de": "Die Restaurantküche",
+    "en": "The restaurant kitchen"
+   },
+   "rollen": [
+    {
+     "de": "Du hast Zwiebeln geschnitten und über nichts Trauriges geweint.",
+     "en": "You chopped onions and cried about nothing sad."
+    },
+    {
+     "de": "Du hast die Teller abgewaschen, und es wurden nie weniger.",
+     "en": "You washed plates and there were never fewer of them."
+    },
+    {
+     "de": "Du hast die Bestellungen gerufen, und niemand hat geantwortet.",
+     "en": "You called out the orders and nobody answered."
+    },
+    {
+     "de": "Du hast die Soße gerührt und durftest nicht aufhören.",
+     "en": "You stirred the sauce and were not allowed to stop."
+    },
+    {
+     "de": "Du hast einen Fisch entgegengenommen, der dich ansah.",
+     "en": "You took delivery of a fish that looked at you."
+    },
+    {
+     "de": "Du hast alles probiert und dann keinen Hunger mehr gehabt.",
+     "en": "You tasted everything and then had no appetite left."
+    },
+    {
+     "de": "Du hast den Nachtisch verziert und dabei die Zunge herausgestreckt.",
+     "en": "You decorated the desserts with your tongue sticking out."
+    },
+    {
+     "de": "Du hast das Rezept laut vorgelesen, leider das falsche.",
+     "en": "You read out the recipe, unfortunately the wrong one."
+    }
+   ]
+  },
+  {
+   "id": "baeckerei",
+   "zeichen": "brezel",
+   "farbe": "#b9813f",
+   "wo": {
+    "de": "in einer Backstube",
+    "en": "in a bakery"
+   },
+   "name": {
+    "de": "Die Backstube",
+    "en": "The bakery"
+   },
+   "rollen": [
+    {
+     "de": "Du bist mitten in der Nacht aufgestanden und hast es allen erzählt.",
+     "en": "You got up in the middle of the night and told everyone."
+    },
+    {
+     "de": "Du hast Brezeln geschlungen, eine sieht aus wie ein Knoten.",
+     "en": "You twisted pretzels, and one looks like a knot."
+    },
+    {
+     "de": "Du hast den Ofen bewacht und eine Uhr danebengestellt.",
+     "en": "You guarded the oven with a clock beside it."
+    },
+    {
+     "de": "Du hast Mehl geschleppt und siehst aus wie ein Gespenst.",
+     "en": "You carried flour and look like a ghost."
+    },
+    {
+     "de": "Du hast vorn verkauft und immer das letzte Hörnchen zurückgelegt.",
+     "en": "You sold at the front and always kept back the last croissant."
+    },
+    {
+     "de": "Du hast den Teig geknetet und dabei jemanden im Sinn gehabt.",
+     "en": "You kneaded the dough with somebody in mind."
+    },
+    {
+     "de": "Du hast eine Torte beschriftet und einen Buchstaben vergessen.",
+     "en": "You iced the lettering on a cake and left one letter out."
+    },
+    {
+     "de": "Du hast die Lieferung ausgefahren, und der Wagen roch himmlisch.",
+     "en": "You drove the deliveries, and the van smelled heavenly."
+    }
+   ]
+  },
+  {
+   "id": "museum",
+   "zeichen": "saeule",
+   "farbe": "#6a6f52",
+   "wo": {
+    "de": "im Museum",
+    "en": "at the museum"
+   },
+   "name": {
+    "de": "Das Museum",
+    "en": "The museum"
+   },
+   "rollen": [
+    {
+     "de": "Du hast auf einem Stuhl gesessen und auf ein Bild aufgepasst.",
+     "en": "You sat on a chair and guarded a painting."
+    },
+    {
+     "de": "Du hast eine Führung gemacht und unterwegs Leute verloren.",
+     "en": "You gave a tour and lost people on the way."
+    },
+    {
+     "de": "Du hast den Staub von einem Saurier gewischt.",
+     "en": "You dusted a dinosaur."
+    },
+    {
+     "de": "Du hast lange vor einem Feuerlöscher gestanden und genickt.",
+     "en": "You stood in front of a fire extinguisher for ages, nodding."
+    },
+    {
+     "de": "Du hast die Schilder geschrieben, eines mit Fehler.",
+     "en": "You wrote the labels, one of them with a mistake."
+    },
+    {
+     "de": "Du hast im Laden Postkarten verkauft, immer dieselbe.",
+     "en": "You sold postcards in the shop, always the same one."
+    },
+    {
+     "de": "Du hast etwas berührt, und dann ging der Alarm.",
+     "en": "You touched something, and then the alarm went off."
+    },
+    {
+     "de": "Du hast ein Bild aufgehängt und gefragt, ob es gerade ist.",
+     "en": "You hung a picture and asked whether it was straight."
+    }
+   ]
+  },
+  {
+   "id": "schloss",
+   "zeichen": "schloss",
+   "farbe": "#7c6a9c",
+   "wo": {
+    "de": "bei einer Schlossführung",
+    "en": "on a castle tour"
+   },
+   "name": {
+    "de": "Die Schlossführung",
+    "en": "The castle tour"
+   },
+   "rollen": [
+    {
+     "de": "Du hast allen Filzpantoffeln gegeben, zwei linke waren dabei.",
+     "en": "You handed out the felt slippers, including two left ones."
+    },
+    {
+     "de": "Du hast die Führung gemacht und einen Geist erfunden.",
+     "en": "You led the tour and invented a ghost."
+    },
+    {
+     "de": "Du hast dich auf einen Stuhl gesetzt, auf den man sich nicht setzt.",
+     "en": "You sat on a chair that is not for sitting on."
+    },
+    {
+     "de": "Du bist im Turm hängen geblieben, da oben ist es eng.",
+     "en": "You got stuck in the tower. It is narrow up there."
+    },
+    {
+     "de": "Du hast die Kerzen im großen Saal gelöscht.",
+     "en": "You snuffed the candles in the great hall."
+    },
+    {
+     "de": "Du hast gefragt, ob man hier auch wohnen kann.",
+     "en": "You asked whether one could live there."
+    },
+    {
+     "de": "Du hast die Ritterrüstung geölt, damit sie nicht quietscht.",
+     "en": "You oiled the suit of armour so that it would not squeak."
+    },
+    {
+     "de": "Du hast den Garten gemacht und eine Hecke schief geschnitten.",
+     "en": "You did the garden and cut one hedge crooked."
+    }
+   ]
+  },
+  {
+   "id": "bibliothek",
+   "zeichen": "buch",
+   "farbe": "#4f6b48",
+   "wo": {
+    "de": "in der Bücherei",
+    "en": "at the library"
+   },
+   "name": {
+    "de": "Die Bücherei",
+    "en": "The library"
+   },
+   "rollen": [
+    {
+     "de": "Du hast Bücher zurückgestellt, manche mit Absicht falsch.",
+     "en": "You put books back, some of them wrong on purpose."
+    },
+    {
+     "de": "Du hast an der Ausleihe gestempelt und streng geschaut.",
+     "en": "You stamped the loans and looked stern."
+    },
+    {
+     "de": "Du hast Kindern vorgelesen und alle Stimmen gemacht.",
+     "en": "You read to the children and did all the voices."
+    },
+    {
+     "de": "Du bist zwischen zwei Regalen eingeschlafen.",
+     "en": "You fell asleep between two shelves."
+    },
+    {
+     "de": "Du hast ein Buch zurückgebracht, das sehr lange überfällig war.",
+     "en": "You returned a book that was very overdue."
+    },
+    {
+     "de": "Du hast ganz leise Chips gegessen. Es war nicht leise.",
+     "en": "You ate crisps very quietly. It was not quiet."
+    },
+    {
+     "de": "Du hast die Leiter gehalten und nach oben gewarnt.",
+     "en": "You held the ladder and shouted warnings upwards."
+    },
+    {
+     "de": "Du hast in allen Büchern die letzte Seite gelesen.",
+     "en": "You read the last page of every book."
+    }
+   ]
+  },
+  {
+   "id": "schule",
+   "zeichen": "tafel",
+   "farbe": "#3f7a5a",
+   "wo": {
+    "de": "im Klassenzimmer",
+    "en": "in a classroom"
+   },
+   "name": {
+    "de": "Das Klassenzimmer",
+    "en": "The classroom"
+   },
+   "rollen": [
+    {
+     "de": "Du hast an der Tafel gestanden, und die Kreide hat gequietscht.",
+     "en": "You stood at the blackboard and the chalk squeaked."
+    },
+    {
+     "de": "Du hast einen Zettel weitergegeben und bist erwischt worden.",
+     "en": "You passed a note and were caught."
+    },
+    {
+     "de": "Du hast die Hausaufgaben vergessen und einen Hund erfunden.",
+     "en": "You forgot your homework and invented a dog."
+    },
+    {
+     "de": "Du hast aus dem Fenster geschaut, es war sehr interessant.",
+     "en": "You looked out of the window. It was very interesting."
+    },
+    {
+     "de": "Du hast vorgesagt, leider das Falsche.",
+     "en": "You whispered an answer, sadly the wrong one."
+    },
+    {
+     "de": "Du warst der Hausmeister und hast die Heizung geschlagen, bis sie lief.",
+     "en": "You were the caretaker and hit the radiator until it worked."
+    },
+    {
+     "de": "Du hast die Klassenarbeit ausgeteilt und dabei gesummt.",
+     "en": "You handed out the test and hummed while you did."
+    },
+    {
+     "de": "Du hast in der letzten Reihe Schiffe versenkt.",
+     "en": "You played battleships in the back row."
+    }
+   ]
+  },
+  {
+   "id": "zoo",
+   "zeichen": "elefant",
+   "farbe": "#7a8a3c",
+   "wo": {
+    "de": "im Zoo",
+    "en": "at the zoo"
+   },
+   "name": {
+    "de": "Der Zoo",
+    "en": "The zoo"
+   },
+   "rollen": [
+    {
+     "de": "Du hast die Pinguine gefüttert und einen Fisch in der Tasche behalten.",
+     "en": "You fed the penguins and kept a fish in your pocket."
+    },
+    {
+     "de": "Du hast dem Affen eine Mütze geliehen, unfreiwillig.",
+     "en": "You lent the monkey a hat, against your will."
+    },
+    {
+     "de": "Du hast Eintrittskarten verkauft und den Tieren zugewinkt.",
+     "en": "You sold the tickets and waved to the animals."
+    },
+    {
+     "de": "Du hast das Gehege gefegt, das größte natürlich.",
+     "en": "You swept the enclosure, the biggest one of course."
+    },
+    {
+     "de": "Du hast eine Stunde auf ein Tier gewartet, das schlief.",
+     "en": "You waited an hour for an animal that was asleep."
+    },
+    {
+     "de": "Du hast erklärt, warum die Giraffe so guckt.",
+     "en": "You explained why the giraffe looks like that."
+    },
+    {
+     "de": "Du hast das Nilpferd geduscht und bist auch nass geworden.",
+     "en": "You showered the hippo and got wet as well."
+    },
+    {
+     "de": "Du hast den Tierpfleger gesucht und dich dabei verlaufen.",
+     "en": "You looked for the keeper and got lost doing it."
+    }
+   ]
+  },
+  {
+   "id": "bauernhof",
+   "zeichen": "traktor",
+   "farbe": "#8a6a2e",
+   "wo": {
+    "de": "auf dem Bauernhof",
+    "en": "on a farm"
+   },
+   "name": {
+    "de": "Der Bauernhof",
+    "en": "The farm"
+   },
+   "rollen": [
+    {
+     "de": "Du hast gemolken, und die Kuh war nicht zufrieden.",
+     "en": "You did the milking, and the cow was not satisfied."
+    },
+    {
+     "de": "Du bist Traktor gefahren, sehr langsam und sehr stolz.",
+     "en": "You drove the tractor, very slowly and very proudly."
+    },
+    {
+     "de": "Du hast Eier gesucht und eine wütende Henne gefunden.",
+     "en": "You looked for eggs and found an angry hen."
+    },
+    {
+     "de": "Du hast im Heu gelegen und etwas pikste.",
+     "en": "You lay in the hay and something prickled."
+    },
+    {
+     "de": "Du hast das Tor offen gelassen. Danach war viel los.",
+     "en": "You left the gate open. After that there was a lot going on."
+    },
+    {
+     "de": "Du hast ein Schaf geschoren, es erkennt dich jetzt.",
+     "en": "You sheared a sheep, and now it recognises you."
+    },
+    {
+     "de": "Du hast Gummistiefel getragen, zwei verschiedene.",
+     "en": "You wore wellingtons, two different ones."
+    },
+    {
+     "de": "Du hast Marmelade gekocht und das halbe Dorf eingeladen.",
+     "en": "You made jam and invited half the village."
+    }
+   ]
+  },
+  {
+   "id": "zeltplatz",
+   "zeichen": "camping",
+   "farbe": "#3f8a6a",
+   "wo": {
+    "de": "auf dem Zeltplatz",
+    "en": "at the campsite"
+   },
+   "name": {
+    "de": "Der Zeltplatz",
+    "en": "The campsite"
+   },
+   "rollen": [
+    {
+     "de": "Du hast das Zelt aufgebaut, und eine Stange blieb übrig.",
+     "en": "You put up the tent and had one pole left over."
+    },
+    {
+     "de": "Du hast am Feuer gesessen und Gruselgeschichten erzählt.",
+     "en": "You sat by the fire and told spooky stories."
+    },
+    {
+     "de": "Du hast Stockbrot gemacht, außen schwarz, innen roh.",
+     "en": "You baked bread on a stick, black outside, raw inside."
+    },
+    {
+     "de": "Du hast nachts die Taschenlampe gesucht, im Dunkeln.",
+     "en": "You looked for the torch at night, in the dark."
+    },
+    {
+     "de": "Du hast Gitarre gespielt, zum Glück nur drei Griffe.",
+     "en": "You played the guitar, luckily only a few chords."
+    },
+    {
+     "de": "Du hast bei der Anmeldung die Plätze verteilt, alle neben der Dusche.",
+     "en": "You gave out the pitches at reception, all next to the showers."
+    },
+    {
+     "de": "Du bist mit dem Schlafsack umgefallen.",
+     "en": "You fell over in your sleeping bag."
+    },
+    {
+     "de": "Du hast die Nudeln gekocht, auf einer winzigen Flamme.",
+     "en": "You cooked the pasta on a tiny flame."
+    }
+   ]
+  },
+  {
+   "id": "nachtwanderung",
+   "zeichen": "baum",
+   "farbe": "#2f5a3f",
+   "wo": {
+    "de": "auf einer Nachtwanderung",
+    "en": "on a night hike"
+   },
+   "name": {
+    "de": "Die Nachtwanderung",
+    "en": "The night hike"
+   },
+   "rollen": [
+    {
+     "de": "Du bist vorn gegangen und hast so getan, als kennst du den Weg.",
+     "en": "You walked at the front and pretended to know the way."
+    },
+    {
+     "de": "Du bist hinten gegangen und hast dich oft umgedreht.",
+     "en": "You walked at the back and turned round a lot."
+    },
+    {
+     "de": "Du hast die Karte gehalten, verkehrt herum.",
+     "en": "You held the map, upside down."
+    },
+    {
+     "de": "Du hast hinter einem Baum gewartet und Buh gerufen.",
+     "en": "You waited behind a tree and shouted boo."
+    },
+    {
+     "de": "Du hast eine Eule nachgemacht, und eine hat geantwortet.",
+     "en": "You imitated an owl, and one answered."
+    },
+    {
+     "de": "Du bist in den einzigen Bach getreten, den es gab.",
+     "en": "You stepped into the only stream there was."
+    },
+    {
+     "de": "Du hast den Proviant getragen und unterwegs leichter gemacht.",
+     "en": "You carried the provisions and made them lighter on the way."
+    },
+    {
+     "de": "Du hast die Laterne getragen und allen in die Augen geleuchtet.",
+     "en": "You carried the lantern and shone it in everyone's eyes."
+    }
+   ]
+  },
+  {
+   "id": "skihuette",
+   "zeichen": "berg",
+   "farbe": "#5a8aa8",
+   "wo": {
+    "de": "auf der Skihütte",
+    "en": "at the ski lodge"
+   },
+   "name": {
+    "de": "Die Skihütte",
+    "en": "The ski lodge"
+   },
+   "rollen": [
+    {
+     "de": "Du hast Kakao verteilt und jeden Stiefel im Weg verflucht.",
+     "en": "You handed out cocoa and cursed every boot in the way."
+    },
+    {
+     "de": "Du bist den Hang hinunter, auf dem Hosenboden.",
+     "en": "You went down the slope on the seat of your trousers."
+    },
+    {
+     "de": "Du hast den Lift bedient und allen einen Schubs gegeben.",
+     "en": "You ran the lift and gave everyone a little push."
+    },
+    {
+     "de": "Du hast den Kamin angemacht, erst kam nur Rauch.",
+     "en": "You lit the fireplace. At first there was only smoke."
+    },
+    {
+     "de": "Du hast deine Handschuhe getrocknet und einen davon angesengt.",
+     "en": "You dried your gloves and singed one of them."
+    },
+    {
+     "de": "Du hast einen Schneemann gebaut, der dir ähnlich sieht.",
+     "en": "You built a snowman that looks like you."
+    },
+    {
+     "de": "Du hast Kindern das Bremsen beigebracht, zu spät.",
+     "en": "You taught children how to brake, too late."
+    },
+    {
+     "de": "Du hast den ganzen Tag nur aus dem Fenster geschaut und warst müde.",
+     "en": "You only looked out of the window all day and were tired."
+    }
+   ]
+  },
+  {
+   "id": "eisbahn",
+   "zeichen": "schneeflocke",
+   "farbe": "#3f8fb0",
+   "wo": {
+    "de": "auf der Eisbahn",
+    "en": "at the ice rink"
+   },
+   "name": {
+    "de": "Die Eisbahn",
+    "en": "The ice rink"
+   },
+   "rollen": [
+    {
+     "de": "Du hast Schlittschuhe verliehen, immer eine Nummer zu klein.",
+     "en": "You rented out skates, always one size too small."
+    },
+    {
+     "de": "Du bist die ganze Zeit an der Bande geblieben.",
+     "en": "You stayed at the barrier the whole time."
+    },
+    {
+     "de": "Du hast eine Drehung gemacht und jemanden mitgenommen.",
+     "en": "You did a spin and took someone with you."
+    },
+    {
+     "de": "Du bist mit der großen Maschine das Eis abgefahren.",
+     "en": "You drove the big machine over the ice."
+    },
+    {
+     "de": "Du hast die Musik ausgesucht, lauter Walzer.",
+     "en": "You chose the music, nothing but waltzes."
+    },
+    {
+     "de": "Du hast dich an einen Fremden geklammert und dich vorgestellt.",
+     "en": "You clung to a stranger and introduced yourself."
+    },
+    {
+     "de": "Du hast heißen Tee verkauft und dich an der Kanne gewärmt.",
+     "en": "You sold hot tea and warmed yourself on the pot."
+    },
+    {
+     "de": "Du hast Kinder an der Hand gehabt, sie haben dich gezogen.",
+     "en": "You held children by the hand, and they pulled you along."
+    }
+   ]
+  },
+  {
+   "id": "faehre",
+   "zeichen": "faehre",
+   "farbe": "#2f6a8f",
+   "wo": {
+    "de": "auf der Fähre",
+    "en": "on the ferry"
+   },
+   "name": {
+    "de": "Die Fähre",
+    "en": "The ferry"
+   },
+   "rollen": [
+    {
+     "de": "Du hast die Autos eingewiesen, sehr dicht nebeneinander.",
+     "en": "You directed the cars in, very close together."
+    },
+    {
+     "de": "Du hast an der Reling gestanden und tief geatmet.",
+     "en": "You stood at the railing and breathed deeply."
+    },
+    {
+     "de": "Du hast oben das Steuer gehalten und das Horn geliebt.",
+     "en": "You held the wheel up top and loved the horn."
+    },
+    {
+     "de": "Du hast im Bordladen Schokolade gekauft, für später.",
+     "en": "You bought chocolate in the ship's shop, for later."
+    },
+    {
+     "de": "Du hast das Tau geworfen und beim dritten Mal getroffen.",
+     "en": "You threw the rope and hit the mark on the third try."
+    },
+    {
+     "de": "Du hast Karten gespielt, und der Wind hat gewonnen.",
+     "en": "You played cards, and the wind won."
+    },
+    {
+     "de": "Du hast dein Auto nicht wiedergefunden.",
+     "en": "You could not find your car again."
+    },
+    {
+     "de": "Du hast Kaffee ausgeschenkt, bei Seegang.",
+     "en": "You served coffee in a swell."
+    }
+   ]
+  },
+  {
+   "id": "kutter",
+   "zeichen": "anker",
+   "farbe": "#3a5a72",
+   "wo": {
+    "de": "auf dem Fischkutter",
+    "en": "on a fishing boat"
+   },
+   "name": {
+    "de": "Der Fischkutter",
+    "en": "The fishing boat"
+   },
+   "rollen": [
+    {
+     "de": "Du hast das Netz eingeholt, und ein Stiefel war drin.",
+     "en": "You hauled in the net and there was a boot in it."
+    },
+    {
+     "de": "Du hast den Fang gezählt und dich ständig verzählt.",
+     "en": "You counted the catch and kept losing count."
+    },
+    {
+     "de": "Du hast in der Kajüte Suppe gekocht, die nie waagerecht war.",
+     "en": "You cooked soup in the cabin that was never level."
+    },
+    {
+     "de": "Du hast den Kurs gehalten, ungefähr.",
+     "en": "You held the course, roughly."
+    },
+    {
+     "de": "Du hast die Möwen verscheucht, und sie haben sich gerächt.",
+     "en": "You shooed the gulls away, and they took revenge."
+    },
+    {
+     "de": "Du hast Seemannslieder gesungen, ohne den Text zu kennen.",
+     "en": "You sang sea shanties without knowing the words."
+    },
+    {
+     "de": "Du hast gelbes Ölzeug getragen und bist trotzdem nass geworden.",
+     "en": "You wore yellow oilskins and got wet all the same."
+    },
+    {
+     "de": "Du hast ein Tau geknotet, das niemand mehr aufbekommt.",
+     "en": "You tied a knot nobody will ever undo."
+    }
+   ]
+  },
+  {
+   "id": "baustelle",
+   "zeichen": "helm",
+   "farbe": "#c98a2a",
+   "wo": {
+    "de": "auf der Baustelle",
+    "en": "on a building site"
+   },
+   "name": {
+    "de": "Die Baustelle",
+    "en": "The building site"
+   },
+   "rollen": [
+    {
+     "de": "Du hast den Kran bedient und von oben gewinkt.",
+     "en": "You worked the crane and waved from up there."
+    },
+    {
+     "de": "Du hast den Beton gemischt und einen Schuh darin verloren.",
+     "en": "You mixed the concrete and lost a shoe in it."
+    },
+    {
+     "de": "Du hast den Plan gehalten und festgestellt, dass es der falsche war.",
+     "en": "You held the plan and noticed it was the wrong one."
+    },
+    {
+     "de": "Du hast eine Mauer gebaut, sie lehnt ein wenig.",
+     "en": "You built a wall. It leans a little."
+    },
+    {
+     "de": "Du hast Pause gemacht, genau als der Chef kam.",
+     "en": "You took a break exactly when the boss arrived."
+    },
+    {
+     "de": "Du hast ein Loch gegraben und auf eine Leitung gestoßen.",
+     "en": "You dug a hole and hit a pipe."
+    },
+    {
+     "de": "Du hast die Helme ausgegeben, einer war viel zu klein.",
+     "en": "You handed out the helmets, and one was far too small."
+    },
+    {
+     "de": "Du hast durch den Zaun geschaut und alles besser gewusst.",
+     "en": "You looked through the fence and knew better."
+    }
+   ]
+  },
+  {
+   "id": "autowerkstatt",
+   "zeichen": "schluessel",
+   "farbe": "#56616b",
+   "wo": {
+    "de": "in der Autowerkstatt",
+    "en": "at the garage"
+   },
+   "name": {
+    "de": "Die Autowerkstatt",
+    "en": "The garage"
+   },
+   "rollen": [
+    {
+     "de": "Du hast unter dem Wagen gelegen und Werkzeug verlangt.",
+     "en": "You lay under the car and demanded tools."
+    },
+    {
+     "de": "Du hast einen Reifen gewechselt und eine Mutter übrig behalten.",
+     "en": "You changed a tyre and had one nut left over."
+    },
+    {
+     "de": "Du hast den Kunden gesagt, das werde teuer.",
+     "en": "You told the customers it would be expensive."
+    },
+    {
+     "de": "Du hast die Hupe geprüft, sehr gründlich.",
+     "en": "You tested the horn, very thoroughly."
+    },
+    {
+     "de": "Du hast ein Geräusch vorgemacht, das dein Auto angeblich macht.",
+     "en": "You imitated a noise your car supposedly makes."
+    },
+    {
+     "de": "Du hast Öl gewechselt und trägst es noch an der Nase.",
+     "en": "You changed the oil and still have some on your nose."
+    },
+    {
+     "de": "Du hast im Büro gewartet, neben einem alten Kalender.",
+     "en": "You waited in the office beside an old calendar."
+    },
+    {
+     "de": "Du hast das Auto gewaschen, danach hat es geregnet.",
+     "en": "You washed the car, and then it rained."
+    }
+   ]
+  },
+  {
+   "id": "supermarkt",
+   "zeichen": "wagen",
+   "farbe": "#3f8a4a",
+   "wo": {
+    "de": "im Supermarkt",
+    "en": "at the supermarket"
+   },
+   "name": {
+    "de": "Der Supermarkt",
+    "en": "The supermarket"
+   },
+   "rollen": [
+    {
+     "de": "Du saßt an der Kasse und hast den Preis für Rosenkohl gesucht.",
+     "en": "You sat at the till and looked for the price of sprouts."
+    },
+    {
+     "de": "Du hast Regale eingeräumt und eine Pyramide aus Dosen gebaut.",
+     "en": "You stacked shelves and built a pyramid of tins."
+    },
+    {
+     "de": "Du hast den Wagen genommen, dessen Rad klemmt.",
+     "en": "You took the trolley with the stuck wheel."
+    },
+    {
+     "de": "Du hast eine Dose aus der Pyramide gezogen, ganz unten.",
+     "en": "You pulled a tin out of the pyramid, from the very bottom."
+    },
+    {
+     "de": "Du hast Käse probieren lassen und selbst am meisten gegessen.",
+     "en": "You offered cheese to taste and ate most of it yourself."
+    },
+    {
+     "de": "Du hast die Durchsage gemacht und dich dabei verschluckt.",
+     "en": "You made the announcement and choked on it."
+    },
+    {
+     "de": "Du hast in der längsten Schlange gestanden, wie immer.",
+     "en": "You stood in the longest queue, as always."
+    },
+    {
+     "de": "Du hast den Einkaufszettel vergessen und alles aus dem Kopf gekauft.",
+     "en": "You forgot the shopping list and bought everything from memory."
+    }
+   ]
+  },
+  {
+   "id": "wochenmarkt",
+   "zeichen": "korb",
+   "farbe": "#6f8f2f",
+   "wo": {
+    "de": "auf dem Wochenmarkt",
+    "en": "at the farmers' market"
+   },
+   "name": {
+    "de": "Der Wochenmarkt",
+    "en": "The farmers' market"
+   },
+   "rollen": [
+    {
+     "de": "Du hast Äpfel verkauft und jeden einzeln poliert.",
+     "en": "You sold apples and polished every single one."
+    },
+    {
+     "de": "Du hast am lautesten gerufen und bist jetzt heiser.",
+     "en": "You shouted the loudest and are hoarse now."
+    },
+    {
+     "de": "Du hast an jeder Melone geklopft und weise genickt.",
+     "en": "You knocked on every melon and nodded wisely."
+    },
+    {
+     "de": "Du hast um einen Kohlkopf gefeilscht und verloren.",
+     "en": "You haggled over a cabbage and lost."
+    },
+    {
+     "de": "Du hast den Stand abgebaut, als der Regen kam.",
+     "en": "You took down the stall when the rain came."
+    },
+    {
+     "de": "Du hast Blumen gebunden, eine Biene war auch dabei.",
+     "en": "You tied bouquets, and there was a bee in one."
+    },
+    {
+     "de": "Du hast Oliven probiert, bis man dich kannte.",
+     "en": "You sampled olives until they knew you."
+    },
+    {
+     "de": "Du hast mit deinem Fahrrad mitten im Gedränge gestanden.",
+     "en": "You stood in the middle of the crowd with your bicycle."
+    }
+   ]
+  },
+  {
+   "id": "bahnhof",
+   "zeichen": "gleise",
+   "farbe": "#7a4a3a",
+   "wo": {
+    "de": "am Bahnhof",
+    "en": "at the station"
+   },
+   "name": {
+    "de": "Der Bahnhof",
+    "en": "The station"
+   },
+   "rollen": [
+    {
+     "de": "Du hast die Durchsagen gemacht, die niemand versteht.",
+     "en": "You made the announcements that nobody understands."
+    },
+    {
+     "de": "Du bist gerannt und hast nur noch die Rücklichter gesehen.",
+     "en": "You ran and saw only the tail lights."
+    },
+    {
+     "de": "Du hast jemanden abgeholt, der im falschen Zug saß.",
+     "en": "You came to collect someone who was on the wrong train."
+    },
+    {
+     "de": "Du hast Zeitungen verkauft und jede Schlagzeile ausgerufen.",
+     "en": "You sold newspapers and shouted every headline."
+    },
+    {
+     "de": "Du hast auf einem Koffer gesessen, es war nicht deiner.",
+     "en": "You sat on a suitcase. It was not yours."
+    },
+    {
+     "de": "Du hast mit einem weißen Taschentuch gewinkt.",
+     "en": "You waved a white handkerchief."
+    },
+    {
+     "de": "Du hast die große Uhr gestellt und alle nervös gemacht.",
+     "en": "You set the big clock and made everyone nervous."
+    },
+    {
+     "de": "Du hast ein Brötchen gegessen, und die Tauben wussten es.",
+     "en": "You ate a roll, and the pigeons knew it."
+    }
+   ]
+  },
+  {
+   "id": "flughafen",
+   "zeichen": "flugzeug",
+   "farbe": "#4a78a8",
+   "wo": {
+    "de": "am Flughafen",
+    "en": "at the airport"
+   },
+   "name": {
+    "de": "Der Flughafen",
+    "en": "The airport"
+   },
+   "rollen": [
+    {
+     "de": "Du hast Koffer gewogen und bei jedem die Stirn gerunzelt.",
+     "en": "You weighed suitcases and frowned at every one."
+    },
+    {
+     "de": "Du hast deine Taschen ausgeleert und dich gewundert.",
+     "en": "You emptied your pockets and were surprised."
+    },
+    {
+     "de": "Du hast am Band gewartet, bis nur noch ein Koffer kreiste.",
+     "en": "You waited at the carousel until only one case was circling."
+    },
+    {
+     "de": "Du hast ein Schild mit einem Namen hochgehalten, falsch geschrieben.",
+     "en": "You held up a sign with a name on it, misspelled."
+    },
+    {
+     "de": "Du hast in einem Sessel geschlafen, quer über drei Plätze.",
+     "en": "You slept across three seats."
+    },
+    {
+     "de": "Du hast mit zwei leuchtenden Stäben gewinkt.",
+     "en": "You waved two glowing sticks."
+    },
+    {
+     "de": "Du bist zum falschen Schalter gerannt und zurück.",
+     "en": "You ran to the wrong gate and back."
+    },
+    {
+     "de": "Du hast den Kaffee bezahlt und kurz nicht mehr sprechen können.",
+     "en": "You paid for the coffee and briefly could not speak."
+    }
+   ]
+  },
+  {
+   "id": "friseur",
+   "zeichen": "schere",
+   "farbe": "#a8557a",
+   "wo": {
+    "de": "beim Friseur",
+    "en": "at the hairdresser's"
+   },
+   "name": {
+    "de": "Der Friseursalon",
+    "en": "The hair salon"
+   },
+   "rollen": [
+    {
+     "de": "Du hast geschnitten und gesagt, das wachse ja nach.",
+     "en": "You did the cutting and said it would grow back."
+    },
+    {
+     "de": "Du hast Haare gewaschen und zu heiß angefangen.",
+     "en": "You washed hair and started off too hot."
+    },
+    {
+     "de": "Du hast unter der Haube gesessen und nichts verstanden.",
+     "en": "You sat under the dryer and could not hear a thing."
+    },
+    {
+     "de": "Du hast ein Foto mitgebracht. So sieht es jetzt nicht aus.",
+     "en": "You brought a photo. It does not look like that now."
+    },
+    {
+     "de": "Du hast die Haare zusammengefegt, es war genug für ein Kissen.",
+     "en": "You swept up the hair. There was enough for a pillow."
+    },
+    {
+     "de": "Du hast allen den Spiegel hinter den Kopf gehalten.",
+     "en": "You held the mirror behind everyone's head."
+    },
+    {
+     "de": "Du hast den neuesten Klatsch gehört und weitererzählt.",
+     "en": "You heard the latest gossip and passed it on."
+    },
+    {
+     "de": "Du hast gesagt, es gefällt dir, und draußen einen Hut aufgesetzt.",
+     "en": "You said you liked it and put on a hat outside."
+    }
+   ]
+  },
+  {
+   "id": "schneiderei",
+   "zeichen": "nadel",
+   "farbe": "#7f5a8f",
+   "wo": {
+    "de": "in der Schneiderei",
+    "en": "at the tailor's"
+   },
+   "name": {
+    "de": "Die Schneiderei",
+    "en": "The tailor's shop"
+   },
+   "rollen": [
+    {
+     "de": "Du hast Maß genommen und die Zahlen diskret gemurmelt.",
+     "en": "You took the measurements and mumbled them discreetly."
+    },
+    {
+     "de": "Du hast stillgestanden, während jemand Nadeln in dich steckte.",
+     "en": "You stood still while someone put pins in you."
+    },
+    {
+     "de": "Du hast einen Knopf gesucht, der unter die Truhe gerollt war.",
+     "en": "You looked for a button that had rolled under the chest."
+    },
+    {
+     "de": "Du hast an der Maschine genäht und deinen Ärmel erwischt.",
+     "en": "You sat at the machine and caught your own sleeve."
+    },
+    {
+     "de": "Du hast ein Kleid enger gemacht, ein wenig zu eng.",
+     "en": "You took a dress in, a little too much."
+    },
+    {
+     "de": "Du hast den Mantel abgeholt, der jemand anderem gehört.",
+     "en": "You collected a coat that belongs to someone else."
+    },
+    {
+     "de": "Du hast gebügelt und kurz nicht aufgepasst.",
+     "en": "You did the ironing and stopped paying attention for a moment."
+    },
+    {
+     "de": "Du hast die Schaufensterpuppe für einen Kunden gehalten.",
+     "en": "You mistook the mannequin for a customer."
+    }
+   ]
+  },
+  {
+   "id": "sternwarte",
+   "zeichen": "teleskop",
+   "farbe": "#2f3a72",
+   "wo": {
+    "de": "in der Sternwarte",
+    "en": "at the observatory"
+   },
+   "name": {
+    "de": "Die Sternwarte",
+    "en": "The observatory"
+   },
+   "rollen": [
+    {
+     "de": "Du hast durchs Fernrohr geschaut und eine Fliege entdeckt.",
+     "en": "You looked through the telescope and discovered a fly."
+    },
+    {
+     "de": "Du hast die Kuppel gedreht, sie hat geknarrt.",
+     "en": "You turned the dome. It creaked."
+    },
+    {
+     "de": "Du hast erklärt, was man alles nicht sieht.",
+     "en": "You explained all the things one cannot see."
+    },
+    {
+     "de": "Du hast im Dunkeln jemandem auf den Fuß getreten.",
+     "en": "You stepped on someone's foot in the dark."
+    },
+    {
+     "de": "Du hast eine Sternschnuppe gesehen und deinen Wunsch verraten.",
+     "en": "You saw a shooting star and gave your wish away."
+    },
+    {
+     "de": "Du hast eine Karte vom Himmel verkauft, sie war vom letzten Winter.",
+     "en": "You sold a map of the sky. It was for last winter."
+    },
+    {
+     "de": "Du hast den Mond gezeichnet, und er sah aus wie ein Käse.",
+     "en": "You drew the moon and it looked like a cheese."
+    },
+    {
+     "de": "Du hast gewartet, bis die Wolken weg waren. Sie blieben.",
+     "en": "You waited for the clouds to clear. They stayed."
+    }
+   ]
+  },
+  {
+   "id": "leuchtturm",
+   "zeichen": "laterne",
+   "farbe": "#b03a3a",
+   "wo": {
+    "de": "im Leuchtturm",
+    "en": "in the lighthouse"
+   },
+   "name": {
+    "de": "Der Leuchtturm",
+    "en": "The lighthouse"
+   },
+   "rollen": [
+    {
+     "de": "Du hast die Stufen gezählt und oben alles vergessen.",
+     "en": "You counted the steps and forgot the number at the top."
+    },
+    {
+     "de": "Du hast die große Lampe geputzt, jede einzelne Linse.",
+     "en": "You polished the great lamp, every single lens."
+    },
+    {
+     "de": "Du hast ins Buch geschrieben: Heute wieder nichts.",
+     "en": "You wrote in the log: nothing again today."
+    },
+    {
+     "de": "Du hast durchs Fernglas geschaut und einem Schiff gewinkt.",
+     "en": "You looked through the binoculars and waved at a ship."
+    },
+    {
+     "de": "Du hast das Nebelhorn ausprobiert, ohne jemanden zu warnen.",
+     "en": "You tried the foghorn without warning anyone."
+    },
+    {
+     "de": "Du hast den Proviant hochgetragen, alles auf einmal.",
+     "en": "You carried the supplies up, all in one go."
+    },
+    {
+     "de": "Du hast oben im Wind deinen Hut verloren.",
+     "en": "You lost your hat to the wind at the top."
+    },
+    {
+     "de": "Du hast in einem runden Zimmer geschlafen und die Ecke gesucht.",
+     "en": "You slept in a round room and looked for the corner."
+    }
+   ]
+  },
+  {
+   "id": "fernsehstudio",
+   "zeichen": "fernseher",
+   "farbe": "#8a3a6a",
+   "wo": {
+    "de": "im Fernsehstudio",
+    "en": "in a television studio"
+   },
+   "name": {
+    "de": "Das Fernsehstudio",
+    "en": "The television studio"
+   },
+   "rollen": [
+    {
+     "de": "Du hast das Schild mit dem Wort Applaus hochgehalten.",
+     "en": "You held up the sign that says applause."
+    },
+    {
+     "de": "Du hast moderiert und deine Karten fallen lassen.",
+     "en": "You presented the show and dropped your cards."
+    },
+    {
+     "de": "Du hast im Publikum gesessen und an der falschen Stelle geklatscht.",
+     "en": "You sat in the audience and clapped in the wrong place."
+    },
+    {
+     "de": "Du hast das Wetter angesagt und auf das falsche Land gezeigt.",
+     "en": "You did the weather and pointed at the wrong country."
+    },
+    {
+     "de": "Du hast allen die Nase gepudert, auch dem Hund.",
+     "en": "You powdered every nose, including the dog's."
+    },
+    {
+     "de": "Du hast das Mikrofon gehalten, und es war aus.",
+     "en": "You held the microphone, and it was off."
+    },
+    {
+     "de": "Du hast die Kamera geschoben, über ein Kabel.",
+     "en": "You pushed the camera, over a cable."
+    },
+    {
+     "de": "Du hast eine Frage gewonnen und dann nicht gewusst, wie man lächelt.",
+     "en": "You won a round and then forgot how to smile."
+    }
+   ]
+  },
+  {
+   "id": "filmdreh",
+   "zeichen": "kamera",
+   "farbe": "#5f5a3a",
+   "wo": {
+    "de": "bei einem Filmdreh",
+    "en": "on a film set"
+   },
+   "name": {
+    "de": "Der Filmdreh",
+    "en": "The film set"
+   },
+   "rollen": [
+    {
+     "de": "Du hast die Klappe geschlagen und einen Finger erwischt.",
+     "en": "You clapped the slate and caught a finger."
+    },
+    {
+     "de": "Du bist durchs Bild gelaufen, siebenmal.",
+     "en": "You walked through the shot, seven times."
+    },
+    {
+     "de": "Du hast den Regen gemacht, mit einem Gartenschlauch.",
+     "en": "You made the rain with a garden hose."
+    },
+    {
+     "de": "Du hast gefallen gespielt und bist wirklich gefallen.",
+     "en": "You acted a fall and really did fall."
+    },
+    {
+     "de": "Du hast Regie geführt, vor allem mit den Händen.",
+     "en": "You directed, mostly with your hands."
+    },
+    {
+     "de": "Du hast das Essen für alle gebracht, es war das Beste am Tag.",
+     "en": "You brought the food for everyone. It was the best part of the day."
+    },
+    {
+     "de": "Du hast den Ton geangelt und warst dauernd im Bild.",
+     "en": "You held the boom and kept getting into the shot."
+    },
+    {
+     "de": "Du hast die Hauptrolle gedoubelt, von hinten.",
+     "en": "You doubled for the lead, from behind."
+    }
+   ]
+  },
+  {
+   "id": "hotel",
+   "zeichen": "glocke",
+   "farbe": "#9a6a3a",
+   "wo": {
+    "de": "im Hotel",
+    "en": "at the hotel"
+   },
+   "name": {
+    "de": "Das Hotel",
+    "en": "The hotel"
+   },
+   "rollen": [
+    {
+     "de": "Du hast am Empfang die Glocke gehört und noch einmal gehört.",
+     "en": "You sat at reception and heard the bell, and heard it again."
+    },
+    {
+     "de": "Du hast Koffer getragen und bei jedem gestöhnt.",
+     "en": "You carried suitcases and groaned at every one."
+    },
+    {
+     "de": "Du hast die Betten gemacht und Schokolade aufs Kissen gelegt.",
+     "en": "You made the beds and put chocolates on the pillows."
+    },
+    {
+     "de": "Du hast im falschen Zimmer gestanden und dich entschuldigt.",
+     "en": "You stood in the wrong room and apologised."
+    },
+    {
+     "de": "Du hast am Frühstück für den ganzen Tag gegessen.",
+     "en": "You ate enough at breakfast for the whole day."
+    },
+    {
+     "de": "Du hast den Fahrstuhl bedient und in jedem Stock etwas gesagt.",
+     "en": "You ran the lift and had something to say on every floor."
+    },
+    {
+     "de": "Du hast den Schlüssel im Zimmer gelassen, zweimal.",
+     "en": "You left the key in the room, twice."
+    },
+    {
+     "de": "Du hast dich über die Nachbarn beschwert. Es war dein Radio.",
+     "en": "You complained about the neighbours. It was your radio."
+    }
+   ]
+  },
+  {
+   "id": "jugendherberge",
+   "zeichen": "bett",
+   "farbe": "#4a7a8f",
+   "wo": {
+    "de": "in der Jugendherberge",
+    "en": "at the youth hostel"
+   },
+   "name": {
+    "de": "Die Jugendherberge",
+    "en": "The youth hostel"
+   },
+   "rollen": [
+    {
+     "de": "Du hattest das Bett unten, und oben hat jemand gewippt.",
+     "en": "You had the bottom bunk, and someone above kept bouncing."
+    },
+    {
+     "de": "Du hast den Hagebuttentee gekocht, einen ganzen Eimer.",
+     "en": "You made the rosehip tea, a whole bucket of it."
+    },
+    {
+     "de": "Du hast um zehn das Licht ausgemacht, für eine Minute.",
+     "en": "You switched off the lights at ten, for one minute."
+    },
+    {
+     "de": "Du hast die Hausregeln vorgelesen, alle.",
+     "en": "You read out the house rules, all of them."
+    },
+    {
+     "de": "Du hast Zahnpasta auf eine Türklinke geschmiert.",
+     "en": "You put toothpaste on a door handle."
+    },
+    {
+     "de": "Du hast beim Spülen gesungen und Teller fallen lassen.",
+     "en": "You sang while washing up and dropped plates."
+    },
+    {
+     "de": "Du hast dein Laken falsch herum bezogen und darin festgesteckt.",
+     "en": "You put your sheet on the wrong way and got stuck in it."
+    },
+    {
+     "de": "Du hast auf dem Flur Wache gehalten und alles gehört.",
+     "en": "You kept watch in the corridor and heard everything."
+    }
+   ]
+  },
+  {
+   "id": "stadion",
+   "zeichen": "ball",
+   "farbe": "#2f7a3f",
+   "wo": {
+    "de": "im Fußballstadion",
+    "en": "at the football stadium"
+   },
+   "name": {
+    "de": "Das Fußballstadion",
+    "en": "The football stadium"
+   },
+   "rollen": [
+    {
+     "de": "Du hast gepfiffen, und die Hälfte der Leute war dagegen.",
+     "en": "You blew the whistle, and half the people disagreed."
+    },
+    {
+     "de": "Du hast Würstchen verkauft und das Tor verpasst.",
+     "en": "You sold sausages and missed the goal."
+    },
+    {
+     "de": "Du hast die Welle angefangen, erst ganz allein.",
+     "en": "You started the wave, all on your own at first."
+    },
+    {
+     "de": "Du hast im falschen Block gejubelt.",
+     "en": "You cheered in the wrong stand."
+    },
+    {
+     "de": "Du hast den Rasen gemäht, mit Muster.",
+     "en": "You mowed the grass, with a pattern."
+    },
+    {
+     "de": "Du hast auf der Bank gesessen und nur gewartet.",
+     "en": "You sat on the bench and only waited."
+    },
+    {
+     "de": "Du hast die Tore angesagt und den Namen falsch gesprochen.",
+     "en": "You announced the goals and got the name wrong."
+    },
+    {
+     "de": "Du hast den Ball geholt, jedes Mal.",
+     "en": "You fetched the ball, every time."
+    }
+   ]
+  },
+  {
+   "id": "turnhalle",
+   "zeichen": "hantel",
+   "farbe": "#a8622f",
+   "wo": {
+    "de": "in der Turnhalle",
+    "en": "in the gym hall"
+   },
+   "name": {
+    "de": "Die Turnhalle",
+    "en": "The gym hall"
+   },
+   "rollen": [
+    {
+     "de": "Du hast die Matten geschleppt, alle nach links, dann nach rechts.",
+     "en": "You carried the mats, all to the left, then to the right."
+    },
+    {
+     "de": "Du bist am Seil hinauf und nicht mehr herunter.",
+     "en": "You went up the rope and not back down."
+    },
+    {
+     "de": "Du wurdest zuletzt in die Mannschaft gewählt.",
+     "en": "You were the last to be picked for the team."
+    },
+    {
+     "de": "Du hast über den Bock springen wollen und bist sitzen geblieben.",
+     "en": "You meant to vault the horse and ended up sitting on it."
+    },
+    {
+     "de": "Du hast die Punkte gezählt und dich sehr geirrt.",
+     "en": "You kept the score and were very wrong."
+    },
+    {
+     "de": "Du hast deine Sportschuhe vergessen und Socken getragen.",
+     "en": "You forgot your trainers and wore socks."
+    },
+    {
+     "de": "Du hast in eine Trillerpfeife gepustet und dich selbst erschreckt.",
+     "en": "You blew a whistle and frightened yourself."
+    },
+    {
+     "de": "Du hast einen Ball ins Gesicht bekommen und gelacht.",
+     "en": "You got a ball in the face and laughed."
+    }
+   ]
+  },
+  {
+   "id": "schrebergarten",
+   "zeichen": "blume",
+   "farbe": "#5f8f3a",
+   "wo": {
+    "de": "im Schrebergarten",
+    "en": "at the allotment"
+   },
+   "name": {
+    "de": "Der Schrebergarten",
+    "en": "The allotment"
+   },
+   "rollen": [
+    {
+     "de": "Du hast die Hecke geschnitten, auf den Millimeter genau.",
+     "en": "You trimmed the hedge to the millimetre."
+    },
+    {
+     "de": "Du hast mit dem Nachbarn über einen Zwerg gestritten.",
+     "en": "You argued with the neighbour about a gnome."
+    },
+    {
+     "de": "Du hast Schnecken gezählt und über den Zaun getragen.",
+     "en": "You counted slugs and carried them over the fence."
+    },
+    {
+     "de": "Du hast den Grill bewacht wie einen Schatz.",
+     "en": "You guarded the barbecue like a treasure."
+    },
+    {
+     "de": "Du hast in der Hängematte gelegen, bis sie riss.",
+     "en": "You lay in the hammock until it tore."
+    },
+    {
+     "de": "Du hast eine Gurke geerntet und ihr einen Namen gegeben.",
+     "en": "You picked a cucumber and gave it a name."
+    },
+    {
+     "de": "Du hast das Radio leiser gestellt, weil Ruhezeit war.",
+     "en": "You turned the radio down because it was quiet time."
+    },
+    {
+     "de": "Du hast den Schlauch gehalten und bist selbst nass geworden.",
+     "en": "You held the hose and got wet yourself."
+    }
+   ]
+  },
+  {
+   "id": "gaertnerei",
+   "zeichen": "topfpflanze",
+   "farbe": "#3f7f52",
+   "wo": {
+    "de": "in der Gärtnerei",
+    "en": "at the garden centre"
+   },
+   "name": {
+    "de": "Die Gärtnerei",
+    "en": "The garden centre"
+   },
+   "rollen": [
+    {
+     "de": "Du hast Setzlinge umgetopft und hast noch Erde im Ohr.",
+     "en": "You potted seedlings and still have earth in your ear."
+    },
+    {
+     "de": "Du hast mit einer Palme gesprochen, zur Aufmunterung.",
+     "en": "You talked to a palm tree to cheer it up."
+    },
+    {
+     "de": "Du hast Kakteen verkauft und bereust es an jedem Finger.",
+     "en": "You sold cactuses and regret it in every finger."
+    },
+    {
+     "de": "Du hast im Gewächshaus gegossen und geschwitzt.",
+     "en": "You did the watering in the greenhouse and sweated."
+    },
+    {
+     "de": "Du hast gefragt, welche Pflanze auch ohne Wasser lebt.",
+     "en": "You asked which plant can live without water."
+    },
+    {
+     "de": "Du hast einen Baum gekauft, der nicht in dein Auto passt.",
+     "en": "You bought a tree that does not fit into your car."
+    },
+    {
+     "de": "Du hast die Schilder vertauscht, aus Versehen.",
+     "en": "You mixed up the labels by accident."
+    },
+    {
+     "de": "Du hast den Kranz gebunden und dich mit eingebunden.",
+     "en": "You tied the wreath and tied yourself into it."
+    }
+   ]
+  },
+  {
+   "id": "flohmarkt",
+   "zeichen": "lampe",
+   "farbe": "#b0702f",
+   "wo": {
+    "de": "auf dem Flohmarkt",
+    "en": "at the flea market"
+   },
+   "name": {
+    "de": "Der Flohmarkt",
+    "en": "The flea market"
+   },
+   "rollen": [
+    {
+     "de": "Du hast eine Lampe verkauft, die du selbst geschenkt bekamst.",
+     "en": "You sold a lamp someone had given you."
+    },
+    {
+     "de": "Du hast um eine Tasse gehandelt und zwei bekommen.",
+     "en": "You haggled over a cup and got two."
+    },
+    {
+     "de": "Du warst als Erste oder Erster da, mit einer Taschenlampe.",
+     "en": "You were the first one there, with a torch."
+    },
+    {
+     "de": "Du hast einen Stuhl gekauft und dann den ganzen Tag getragen.",
+     "en": "You bought a chair and then carried it all day."
+    },
+    {
+     "de": "Du hast in einer Kiste dein eigenes Buch gefunden.",
+     "en": "You found your own book in a box."
+    },
+    {
+     "de": "Du hast behauptet, das sei bestimmt sehr alt.",
+     "en": "You claimed it was certainly very old."
+    },
+    {
+     "de": "Du hast den Stand gehütet und alles zu billig hergegeben.",
+     "en": "You minded the stall and sold everything too cheaply."
+    },
+    {
+     "de": "Du hast alte Schallplatten durchgesehen, alle.",
+     "en": "You looked through old records, all of them."
+    }
+   ]
+  },
+  {
+   "id": "versteigerung",
+   "zeichen": "hammer",
+   "farbe": "#7a3a3a",
+   "wo": {
+    "de": "bei einer Versteigerung",
+    "en": "at an auction"
+   },
+   "name": {
+    "de": "Die Versteigerung",
+    "en": "The auction"
+   },
+   "rollen": [
+    {
+     "de": "Du hast den Hammer geschwungen und zum Dritten gerufen.",
+     "en": "You swung the hammer and called going, gone."
+    },
+    {
+     "de": "Du hast dich am Ohr gekratzt und einen Schrank gekauft.",
+     "en": "You scratched your ear and bought a wardrobe."
+    },
+    {
+     "de": "Du hast die Vase hereingetragen, sehr langsam.",
+     "en": "You carried the vase in, very slowly."
+    },
+    {
+     "de": "Du hast am Telefon geboten, für jemanden mit Husten.",
+     "en": "You bid by telephone for someone with a cough."
+    },
+    {
+     "de": "Du hast gegen dich selbst geboten, eine ganze Weile.",
+     "en": "You bid against yourself for quite a while."
+    },
+    {
+     "de": "Du hast das Bild geprüft und bedeutungsvoll geschwiegen.",
+     "en": "You examined the picture and stayed meaningfully silent."
+    },
+    {
+     "de": "Du hast die Schilder mit den Nummern verteilt.",
+     "en": "You handed out the paddles with the numbers."
+    },
+    {
+     "de": "Du wolltest nur gucken und hast jetzt eine Harfe.",
+     "en": "You only wanted to look, and now you own a harp."
+    }
+   ]
+  },
+  {
+   "id": "geisterbahn",
+   "zeichen": "geist",
+   "farbe": "#4f2f6a",
+   "wo": {
+    "de": "in der Geisterbahn",
+    "en": "on the ghost train"
+   },
+   "name": {
+    "de": "Die Geisterbahn",
+    "en": "The ghost train"
+   },
+   "rollen": [
+    {
+     "de": "Du warst das Skelett und hattest Rückenschmerzen.",
+     "en": "You were the skeleton and had backache."
+    },
+    {
+     "de": "Du hast geschrien, noch bevor es losging.",
+     "en": "You screamed before it even started."
+    },
+    {
+     "de": "Du hast die Spinnweben aufgehängt und dich darin verfangen.",
+     "en": "You hung the cobwebs and got caught in them."
+    },
+    {
+     "de": "Du hast am Schaltpult das Licht flackern lassen.",
+     "en": "You worked the controls and made the lights flicker."
+    },
+    {
+     "de": "Du hast die ganze Fahrt die Augen zugehabt.",
+     "en": "You kept your eyes shut for the whole ride."
+    },
+    {
+     "de": "Du hast hinter dem Vorhang gestöhnt, für Geld.",
+     "en": "You moaned behind the curtain, for money."
+    },
+    {
+     "de": "Du hast den Wagen angeschoben, als er stehen blieb.",
+     "en": "You pushed the car when it got stuck."
+    },
+    {
+     "de": "Du hast das Gespenst gegrüßt, es war ein Bekannter.",
+     "en": "You said hello to the ghost. You knew him."
+    }
+   ]
+  },
+  {
+   "id": "spiegelkabinett",
+   "zeichen": "spiegel",
+   "farbe": "#6a7a9a",
+   "wo": {
+    "de": "im Spiegelkabinett",
+    "en": "in the hall of mirrors"
+   },
+   "name": {
+    "de": "Das Spiegelkabinett",
+    "en": "The hall of mirrors"
+   },
+   "rollen": [
+    {
+     "de": "Du hast den Ausgang gesucht und dich selbst gefunden.",
+     "en": "You looked for the exit and found yourself."
+    },
+    {
+     "de": "Du hast die Scheiben geputzt, innen und außen und innen.",
+     "en": "You cleaned the glass, inside and outside and inside."
+    },
+    {
+     "de": "Du bist gegen eine Scheibe gelaufen und hast dich entschuldigt.",
+     "en": "You walked into a pane and apologised to it."
+    },
+    {
+     "de": "Du hast dich endlich einmal groß gesehen.",
+     "en": "You finally saw yourself tall."
+    },
+    {
+     "de": "Du hast Verlaufene herausgeholt und dich dabei verlaufen.",
+     "en": "You rescued people who were lost and got lost too."
+    },
+    {
+     "de": "Du hast am Eingang gesagt, man solle die Hände vorstrecken.",
+     "en": "You stood at the entrance and told people to hold out their hands."
+    },
+    {
+     "de": "Du hast vor dem Zerrspiegel Grimassen geschnitten, lange.",
+     "en": "You pulled faces in the distorting mirror, for a long time."
+    },
+    {
+     "de": "Du hast jemandem zugewinkt, es warst wieder du.",
+     "en": "You waved at someone. It was you again."
+    }
+   ]
+  },
+  {
+   "id": "rathaus",
+   "zeichen": "stempel",
+   "farbe": "#6a5a4a",
+   "wo": {
+    "de": "im Rathaus",
+    "en": "at the town hall"
+   },
+   "name": {
+    "de": "Das Rathaus",
+    "en": "The town hall"
+   },
+   "rollen": [
+    {
+     "de": "Du hast eine Nummer gezogen und gewartet, bis sie kam.",
+     "en": "You took a number and waited until it came up."
+    },
+    {
+     "de": "Du hast gestempelt, dreimal dasselbe Blatt.",
+     "en": "You stamped the same sheet three times."
+    },
+    {
+     "de": "Du hast gefragt, wo Zimmer zwölf ist, bei allen.",
+     "en": "You asked everyone where room twelve was."
+    },
+    {
+     "de": "Du hast ein Formular ausgefüllt, in der falschen Farbe.",
+     "en": "You filled in a form in the wrong colour."
+    },
+    {
+     "de": "Du hast den Bürgermeister vertreten und niemand hat es gemerkt.",
+     "en": "You stood in for the mayor and nobody noticed."
+    },
+    {
+     "de": "Du hast auf dem Flur gesessen und die Decke studiert.",
+     "en": "You sat in the corridor and studied the ceiling."
+    },
+    {
+     "de": "Du hast die Akten geholt, und es waren die von gestern.",
+     "en": "You fetched the files, and they were yesterday's."
+    },
+    {
+     "de": "Du hast um zwölf das Fenster geschlossen, genau um zwölf.",
+     "en": "You closed the counter at twelve, exactly at twelve."
+    }
+   ]
+  },
+  {
+   "id": "gericht",
+   "zeichen": "waage",
+   "farbe": "#5a3a3a",
+   "wo": {
+    "de": "im Gerichtssaal",
+    "en": "in the courtroom"
+   },
+   "name": {
+    "de": "Der Gerichtssaal",
+    "en": "The courtroom"
+   },
+   "rollen": [
+    {
+     "de": "Du hast den Vorsitz gehabt und um Ruhe gebeten.",
+     "en": "You presided and asked for silence."
+    },
+    {
+     "de": "Du hast mitgeschrieben, und am Ende fehlte eine Seite.",
+     "en": "You took the minutes, and in the end a page was missing."
+    },
+    {
+     "de": "Du hast als Zeugin oder Zeuge ausgesagt und viel zu viel erzählt.",
+     "en": "You gave evidence as a witness and said far too much."
+    },
+    {
+     "de": "Du hast im Publikum gesessen und Bonbons ausgepackt.",
+     "en": "You sat in the gallery and unwrapped sweets."
+    },
+    {
+     "de": "Du hast Einspruch gerufen, es passte gerade.",
+     "en": "You shouted objection. It seemed the right moment."
+    },
+    {
+     "de": "Du hast die Tür bewacht und bist im Stehen eingenickt.",
+     "en": "You guarded the door and dozed off standing up."
+    },
+    {
+     "de": "Du hast alle gezeichnet und dir eine Nase gespart.",
+     "en": "You drew everyone and left out one nose."
+    },
+    {
+     "de": "Du hast die Robe verwechselt, sie war viel zu lang.",
+     "en": "You put on the wrong robe. It was far too long."
+    }
+   ]
+  }
+ ],
+ "fragen": {
+  "frage": [
+   {
+    "de": "Was hast du dort als Erstes gerochen?",
+    "en": "What was the first thing you smelled there?"
+   },
+   {
+    "de": "Was hattest du an, und hat es gepasst?",
+    "en": "What were you wearing, and was it suitable?"
+   },
+   {
+    "de": "Wie bist du dort hingekommen?",
+    "en": "How did you get there?"
+   },
+   {
+    "de": "Wer hat dich dort genervt?",
+    "en": "Who got on your nerves there?"
+   },
+   {
+    "de": "Was war das Lauteste, das du gehört hast?",
+    "en": "What was the loudest thing you heard?"
+   },
+   {
+    "de": "Was hast du dort gegessen?",
+    "en": "What did you eat there?"
+   },
+   {
+    "de": "Worüber haben sich die Leute beschwert?",
+    "en": "What were people complaining about?"
+   },
+   {
+    "de": "Was hättest du besser zu Hause gelassen?",
+    "en": "What should you have left at home?"
+   },
+   {
+    "de": "Was hat dort am meisten gekostet?",
+    "en": "What was the most expensive thing there?"
+   },
+   {
+    "de": "Wie war das Licht?",
+    "en": "What was the light like?"
+   },
+   {
+    "de": "Mit wem hast du dich unterhalten?",
+    "en": "Who did you talk to?"
+   },
+   {
+    "de": "Was hattest du die ganze Zeit in der Hand?",
+    "en": "What did you have in your hand the whole time?"
+   },
+   {
+    "de": "Was hing dort an der Wand?",
+    "en": "What was hanging on the wall?"
+   },
+   {
+    "de": "Würdest du dort eine Nacht verbringen?",
+    "en": "Would you spend a night there?"
+   },
+   {
+    "de": "Würdest du ein Kind dorthin mitnehmen?",
+    "en": "Would you take a child there?"
+   },
+   {
+    "de": "Was steht dort auf einem Schild?",
+    "en": "What does it say on a sign there?"
+   },
+   {
+    "de": "Was ist dort streng verboten?",
+    "en": "What is strictly forbidden there?"
+   },
+   {
+    "de": "Was macht man dort, wenn es regnet?",
+    "en": "What do people do there when it rains?"
+   },
+   {
+    "de": "Wie lange hast du es ausgehalten?",
+    "en": "How long did you last?"
+   },
+   {
+    "de": "Woran hast du gemerkt, dass Schluss ist?",
+    "en": "How did you know it was over?"
+   },
+   {
+    "de": "Was ist dir heruntergefallen?",
+    "en": "What did you drop?"
+   },
+   {
+    "de": "Wovor hattest du dort ein bisschen Angst?",
+    "en": "What were you a little afraid of there?"
+   },
+   {
+    "de": "Was würdest du dort sofort ändern?",
+    "en": "What would you change there straight away?"
+   },
+   {
+    "de": "Wer hatte dort das Sagen?",
+    "en": "Who was in charge there?"
+   },
+   {
+    "de": "Was war unter deinen Füßen?",
+    "en": "What was under your feet?"
+   },
+   {
+    "de": "Was hast du von dort mitgenommen?",
+    "en": "What did you take home with you?"
+   },
+   {
+    "de": "Womit hast du dort bezahlt?",
+    "en": "What did you pay with there?"
+   },
+   {
+    "de": "Wie haben sich die Leute dort begrüßt?",
+    "en": "How did people greet each other there?"
+   },
+   {
+    "de": "Was hat dir dort am Abend wehgetan?",
+    "en": "What was aching by the evening?"
+   },
+   {
+    "de": "Welche Tageszeit passt am besten dazu?",
+    "en": "Which time of day suits it best?"
+   },
+   {
+    "de": "Was war kleiner, als du dachtest?",
+    "en": "What was smaller than you expected?"
+   },
+   {
+    "de": "Welches Tier könnte dort auftauchen?",
+    "en": "Which animal might turn up there?"
+   },
+   {
+    "de": "Was hast du dort zum ersten Mal gemacht?",
+    "en": "What did you do there for the first time?"
+   },
+   {
+    "de": "Wen möchtest du dort auf keinen Fall treffen?",
+    "en": "Who would you hate to run into there?"
+   },
+   {
+    "de": "Welche Musik passt dorthin?",
+    "en": "Which music suits the place?"
+   },
+   {
+    "de": "Was hat dort jemand zu dir gesagt?",
+    "en": "What did somebody say to you there?"
+   },
+   {
+    "de": "Worauf hast du dort gesessen?",
+    "en": "What did you sit on there?"
+   },
+   {
+    "de": "Warum bist du nicht früher gegangen?",
+    "en": "Why did you not leave earlier?"
+   },
+   {
+    "de": "Was war dort kaputt?",
+    "en": "What was broken there?"
+   },
+   {
+    "de": "Was hast du dort gesucht?",
+    "en": "What were you looking for there?"
+   },
+   {
+    "de": "Wie viele Leute waren wohl da?",
+    "en": "Roughly how many people were there?"
+   },
+   {
+    "de": "Wo war dort die Toilette?",
+    "en": "Where was the toilet?"
+   },
+   {
+    "de": "Was hast du deiner Familie davon erzählt?",
+    "en": "What did you tell your family about it?"
+   },
+   {
+    "de": "Was macht man dort, wenn man sich langweilt?",
+    "en": "What do people do there when they are bored?"
+   },
+   {
+    "de": "Was würde dort ein Einbrecher stehlen?",
+    "en": "What would a burglar steal there?"
+   },
+   {
+    "de": "Wie sahen deine Schuhe danach aus?",
+    "en": "What did your shoes look like afterwards?"
+   },
+   {
+    "de": "Was hat dort niemand außer dir bemerkt?",
+    "en": "What did nobody notice but you?"
+   },
+   {
+    "de": "Was muss man können, um dort zu arbeiten?",
+    "en": "What do you need to be good at to work there?"
+   },
+   {
+    "de": "Welches Wort hast du dort am häufigsten gehört?",
+    "en": "Which word did you hear most often there?"
+   },
+   {
+    "de": "War es dort eher warm oder eher kalt?",
+    "en": "Was it warm there or rather cold?"
+   },
+   {
+    "de": "Was hättest du dort gern dabeigehabt?",
+    "en": "What would you have liked to have with you?"
+   },
+   {
+    "de": "Worüber hast du dort gelacht?",
+    "en": "What made you laugh there?"
+   },
+   {
+    "de": "Was hat dort geglänzt?",
+    "en": "What was shiny there?"
+   },
+   {
+    "de": "Wo hättest du dort etwas versteckt?",
+    "en": "Where would you have hidden something there?"
+   },
+   {
+    "de": "Was war in deinen Taschen?",
+    "en": "What was in your pockets?"
+   },
+   {
+    "de": "Wie würdest du den Ort in einem Wort beschreiben?",
+    "en": "How would you describe the place in one word?"
+   },
+   {
+    "de": "Wem würdest du diesen Ort empfehlen?",
+    "en": "Who would you recommend the place to?"
+   },
+   {
+    "de": "Was stand dort auf dem Tisch?",
+    "en": "What was on the table there?"
+   },
+   {
+    "de": "Was hast du dort falsch gemacht?",
+    "en": "What did you do wrong there?"
+   },
+   {
+    "de": "Wer hat dort am härtesten gearbeitet?",
+    "en": "Who worked the hardest there?"
+   },
+   {
+    "de": "Was hast du dort angefasst und bereut?",
+    "en": "What did you touch there and regret?"
+   },
+   {
+    "de": "Was passiert dort um Mitternacht?",
+    "en": "What happens there at midnight?"
+   },
+   {
+    "de": "Welche Farbe hatte dort fast alles?",
+    "en": "Which colour was nearly everything there?"
+   },
+   {
+    "de": "Was sieht man dort, wenn man nach oben schaut?",
+    "en": "What do you see there when you look up?"
+   },
+   {
+    "de": "Was hat dich an dem Ort überrascht?",
+    "en": "What surprised you about the place?"
+   },
+   {
+    "de": "Wann warst du davor zuletzt dort?",
+    "en": "When were you last there before that?"
+   },
+   {
+    "de": "Was fehlt dort dringend?",
+    "en": "What does the place badly need?"
+   },
+   {
+    "de": "Mit welcher Ausrede kommst du dort früher weg?",
+    "en": "Which excuse gets you out of there early?"
+   },
+   {
+    "de": "Was hat dort jemand verloren?",
+    "en": "What did somebody lose there?"
+   },
+   {
+    "de": "Wie würdest du dort im Dunkeln den Ausgang finden?",
+    "en": "How would you find the way out in the dark?"
+   }
+  ],
+  "mach": [
+   {
+    "de": "Mach das Geräusch nach, das du dort am häufigsten gehört hast.",
+    "en": "Make the sound you heard most often there."
+   },
+   {
+    "de": "Zeig, wie du dort die meiste Zeit gestanden oder gesessen hast.",
+    "en": "Show how you stood or sat there most of the time."
+   },
+   {
+    "de": "Mach vor, wie du dort zur Tür hereingekommen bist.",
+    "en": "Show how you came in through the door."
+   },
+   {
+    "de": "Zeig das Gesicht, das dort alle machen.",
+    "en": "Pull the face everybody pulls there."
+   },
+   {
+    "de": "Mach vor, was deine Hände dort getan haben.",
+    "en": "Show what your hands were doing there."
+   },
+   {
+    "de": "Zeig, wie schwer das war, was du getragen hast.",
+    "en": "Show how heavy the thing you carried was."
+   },
+   {
+    "de": "Mach vor, wie dort jemand schläft.",
+    "en": "Show how someone falls asleep there."
+   },
+   {
+    "de": "Zeig, wie man dort jemanden zu sich ruft.",
+    "en": "Show how you call someone over there."
+   },
+   {
+    "de": "Mach die Person nach, die dort das Sagen hatte.",
+    "en": "Imitate the person in charge there."
+   },
+   {
+    "de": "Zeig, wie du dort etwas gegessen hast.",
+    "en": "Show how you ate something there."
+   },
+   {
+    "de": "Mach vor, wie man sich dort besser nicht benimmt.",
+    "en": "Show how one had better not behave there."
+   },
+   {
+    "de": "Zeig mit den Armen, wie groß der Ort war.",
+    "en": "Show how big the place was with your arms."
+   },
+   {
+    "de": "Mach vor, wie du von dort weggegangen bist.",
+    "en": "Show how you left the place."
+   },
+   {
+    "de": "Zeig, wohin dort alle geschaut haben.",
+    "en": "Show where everybody was looking."
+   },
+   {
+    "de": "Mach vor, wie du dich dort erschreckt hast.",
+    "en": "Show how something startled you there."
+   },
+   {
+    "de": "Zeig, wie du dort für ein Foto posiert hast.",
+    "en": "Show how you posed for a photo there."
+   },
+   {
+    "de": "Mach ein Tier nach, das dort hinpasst.",
+    "en": "Imitate an animal that would fit in there."
+   },
+   {
+    "de": "Zeig, was dort am Boden zu spüren war.",
+    "en": "Show what the floor felt like there."
+   },
+   {
+    "de": "Summ die Melodie, die dort lief oder laufen könnte.",
+    "en": "Hum the tune that played there, or might have."
+   },
+   {
+    "de": "Zeig, wie du dort gewartet hast.",
+    "en": "Show how you waited there."
+   }
+  ],
+  "drei": [
+   {
+    "de": "Zeigt mit den Fingern, wie laut es dort war. Eins ist still, fünf ist ohrenbetäubend.",
+    "en": "Show with your fingers how loud it was. One is silent, five is deafening."
+   },
+   {
+    "de": "Daumen hoch, wenn man drinnen war. Daumen runter, wenn draußen.",
+    "en": "Thumbs up if you were indoors. Thumbs down if you were outdoors."
+   },
+   {
+    "de": "Zeigt mit den Händen, wie viel Platz man dort hatte.",
+    "en": "Show with your hands how much room there was."
+   },
+   {
+    "de": "Zeigt mit den Fingern, wie sauber es dort war. Fünf ist blitzblank.",
+    "en": "Show with your fingers how clean it was. Five is spotless."
+   },
+   {
+    "de": "Macht alle das Gesicht, das ihr dort beim Hereinkommen gemacht habt.",
+    "en": "Everyone pull the face you made when you walked in."
+   },
+   {
+    "de": "Hand auf den Kopf, wenn man dort eine Kopfbedeckung braucht.",
+    "en": "Hand on your head if you need something on your head there."
+   },
+   {
+    "de": "Zeigt mit den Fingern, wie gern ihr wieder hingeht.",
+    "en": "Show with your fingers how much you would like to go back."
+   },
+   {
+    "de": "Steht auf, wenn man dort meistens steht. Sonst bleibt sitzen.",
+    "en": "Stand up if you mostly stand there. Otherwise stay seated."
+   },
+   {
+    "de": "Reibt euch die Arme, wenn es kalt war. Fächelt, wenn es warm war.",
+    "en": "Rub your arms if it was cold. Fan yourselves if it was warm."
+   },
+   {
+    "de": "Zeigt in die Richtung, in die man dort am meisten schaut.",
+    "en": "Point in the direction people look most of the time."
+   },
+   {
+    "de": "Haltet euch die Nase zu, wenn es roch. Atmet tief ein, wenn es duftete.",
+    "en": "Hold your nose if it smelled. Breathe in deeply if it smelled good."
+   },
+   {
+    "de": "Zeigt mit den Fingern, wie viele Stunden man dort bleibt.",
+    "en": "Show with your fingers how many hours people stay there."
+   },
+   {
+    "de": "Finger auf die Lippen, wenn man dort leise sein muss.",
+    "en": "Finger on your lips if you have to be quiet there."
+   },
+   {
+    "de": "Zeigt auf die Person, die am besten dorthin passt.",
+    "en": "Point at the person who would fit in best there."
+   },
+   {
+    "de": "Hand aufs Portemonnaie, wenn es dort teuer war.",
+    "en": "Hand on your wallet if it was expensive."
+   },
+   {
+    "de": "Zeigt mit den Fingern, wie gefährlich es dort ist.",
+    "en": "Show with your fingers how dangerous it is there."
+   },
+   {
+    "de": "Macht alle zugleich eine Bewegung, die man dort oft sieht.",
+    "en": "Everyone at once: make a movement you often see there."
+   },
+   {
+    "de": "Sagt alle zugleich ein Wort, das man dort ruft.",
+    "en": "Everyone at once: say a word people call out there."
+   }
+  ]
+ },
+ "motive": [
+  {
+   "thema": {
+    "de": "Ein Tier",
+    "en": "An animal"
+   },
+   "motive": [
+    {
+     "de": "Die Schnecke",
+     "en": "The snail"
+    },
+    {
+     "de": "Der Igel",
+     "en": "The hedgehog"
+    },
+    {
+     "de": "Die Giraffe",
+     "en": "The giraffe"
+    },
+    {
+     "de": "Der Pinguin",
+     "en": "The penguin"
+    },
+    {
+     "de": "Der Tintenfisch",
+     "en": "The octopus"
+    },
+    {
+     "de": "Das Kamel",
+     "en": "The camel"
+    },
+    {
+     "de": "Die Eule",
+     "en": "The owl"
+    },
+    {
+     "de": "Das Krokodil",
+     "en": "The crocodile"
+    },
+    {
+     "de": "Der Schmetterling",
+     "en": "The butterfly"
+    },
+    {
+     "de": "Die Schildkröte",
+     "en": "The tortoise"
+    },
+    {
+     "de": "Der Hase",
+     "en": "The rabbit"
+    },
+    {
+     "de": "Der Elefant",
+     "en": "The elephant"
+    }
+   ]
+  },
+  {
+   "thema": {
+    "de": "Etwas zu essen",
+    "en": "Something to eat"
+   },
+   "motive": [
+    {
+     "de": "Die Brezel",
+     "en": "The pretzel"
+    },
+    {
+     "de": "Das Spiegelei",
+     "en": "The fried egg"
+    },
+    {
+     "de": "Die Eistüte",
+     "en": "The ice cream cone"
+    },
+    {
+     "de": "Der Käse",
+     "en": "The cheese"
+    },
+    {
+     "de": "Die Torte",
+     "en": "The cake"
+    },
+    {
+     "de": "Die Ananas",
+     "en": "The pineapple"
+    },
+    {
+     "de": "Die Nudeln",
+     "en": "The pasta"
+    },
+    {
+     "de": "Der Pilz",
+     "en": "The mushroom"
+    },
+    {
+     "de": "Der Hamburger",
+     "en": "The hamburger"
+    },
+    {
+     "de": "Die Kirschen",
+     "en": "The cherries"
+    },
+    {
+     "de": "Der Lutscher",
+     "en": "The lollipop"
+    },
+    {
+     "de": "Der Fisch auf dem Teller",
+     "en": "The fish on a plate"
+    }
+   ]
+  },
+  {
+   "thema": {
+    "de": "Etwas, das fährt, schwimmt oder fliegt",
+    "en": "Something that drives, floats or flies"
+   },
+   "motive": [
+    {
+     "de": "Das Fahrrad",
+     "en": "The bicycle"
+    },
+    {
+     "de": "Der Heißluftballon",
+     "en": "The hot air balloon"
+    },
+    {
+     "de": "Das Segelboot",
+     "en": "The sailing boat"
+    },
+    {
+     "de": "Die Dampflok",
+     "en": "The steam engine"
+    },
+    {
+     "de": "Der Bagger",
+     "en": "The digger"
+    },
+    {
+     "de": "Das U-Boot",
+     "en": "The submarine"
+    },
+    {
+     "de": "Der Hubschrauber",
+     "en": "The helicopter"
+    },
+    {
+     "de": "Die Rakete",
+     "en": "The rocket"
+    },
+    {
+     "de": "Der Schlitten",
+     "en": "The sledge"
+    },
+    {
+     "de": "Der Traktor",
+     "en": "The tractor"
+    },
+    {
+     "de": "Das Feuerwehrauto",
+     "en": "The fire engine"
+    },
+    {
+     "de": "Der Kinderwagen",
+     "en": "The pram"
+    }
+   ]
+  },
+  {
+   "thema": {
+    "de": "Ein Gebäude",
+    "en": "A building"
+   },
+   "motive": [
+    {
+     "de": "Die Windmühle",
+     "en": "The windmill"
+    },
+    {
+     "de": "Der Leuchtturm",
+     "en": "The lighthouse"
+    },
+    {
+     "de": "Die Burg",
+     "en": "The castle"
+    },
+    {
+     "de": "Das Iglu",
+     "en": "The igloo"
+    },
+    {
+     "de": "Die Pyramide",
+     "en": "The pyramid"
+    },
+    {
+     "de": "Das Zirkuszelt",
+     "en": "The circus tent"
+    },
+    {
+     "de": "Das Baumhaus",
+     "en": "The tree house"
+    },
+    {
+     "de": "Die Kirche",
+     "en": "The church"
+    },
+    {
+     "de": "Das Gewächshaus",
+     "en": "The greenhouse"
+    },
+    {
+     "de": "Das Gefängnis",
+     "en": "The prison"
+    },
+    {
+     "de": "Der Wolkenkratzer",
+     "en": "The skyscraper"
+    },
+    {
+     "de": "Die Garage",
+     "en": "The garage"
+    }
+   ]
+  },
+  {
+   "thema": {
+    "de": "Etwas aus der Küche",
+    "en": "Something from the kitchen"
+   },
+   "motive": [
+    {
+     "de": "Die Teekanne",
+     "en": "The teapot"
+    },
+    {
+     "de": "Der Schneebesen",
+     "en": "The whisk"
+    },
+    {
+     "de": "Der Toaster",
+     "en": "The toaster"
+    },
+    {
+     "de": "Das Nudelholz",
+     "en": "The rolling pin"
+    },
+    {
+     "de": "Die Bratpfanne",
+     "en": "The frying pan"
+    },
+    {
+     "de": "Die Suppenkelle",
+     "en": "The ladle"
+    },
+    {
+     "de": "Die Käsereibe",
+     "en": "The cheese grater"
+    },
+    {
+     "de": "Der Eierbecher",
+     "en": "The egg cup"
+    },
+    {
+     "de": "Die Waage",
+     "en": "The scales"
+    },
+    {
+     "de": "Der Kochtopf",
+     "en": "The saucepan"
+    },
+    {
+     "de": "Das Sieb",
+     "en": "The sieve"
+    },
+    {
+     "de": "Die Kaffeemühle",
+     "en": "The coffee grinder"
+    }
+   ]
+  },
+  {
+   "thema": {
+    "de": "Etwas zum Anziehen",
+    "en": "Something to wear"
+   },
+   "motive": [
+    {
+     "de": "Der Gummistiefel",
+     "en": "The wellington boot"
+    },
+    {
+     "de": "Der Zylinder",
+     "en": "The top hat"
+    },
+    {
+     "de": "Die Krawatte",
+     "en": "The tie"
+    },
+    {
+     "de": "Der Handschuh",
+     "en": "The glove"
+    },
+    {
+     "de": "Die Brille",
+     "en": "The glasses"
+    },
+    {
+     "de": "Der Ringelpullover",
+     "en": "The striped jumper"
+    },
+    {
+     "de": "Die Latzhose",
+     "en": "The dungarees"
+    },
+    {
+     "de": "Der Schal",
+     "en": "The scarf"
+    },
+    {
+     "de": "Der Pantoffel",
+     "en": "The slipper"
+    },
+    {
+     "de": "Der Regenmantel",
+     "en": "The raincoat"
+    },
+    {
+     "de": "Der Badeanzug",
+     "en": "The swimsuit"
+    },
+    {
+     "de": "Die Pudelmütze",
+     "en": "The bobble hat"
+    }
+   ]
+  },
+  {
+   "thema": {
+    "de": "Etwas, das Töne macht",
+    "en": "Something that makes music"
+   },
+   "motive": [
+    {
+     "de": "Die Geige",
+     "en": "The violin"
+    },
+    {
+     "de": "Die Trommel",
+     "en": "The drum"
+    },
+    {
+     "de": "Das Klavier",
+     "en": "The piano"
+    },
+    {
+     "de": "Die Trompete",
+     "en": "The trumpet"
+    },
+    {
+     "de": "Die Harfe",
+     "en": "The harp"
+    },
+    {
+     "de": "Das Akkordeon",
+     "en": "The accordion"
+    },
+    {
+     "de": "Die Triangel",
+     "en": "The triangle"
+    },
+    {
+     "de": "Die Kirchenglocke",
+     "en": "The church bell"
+    },
+    {
+     "de": "Die Gitarre",
+     "en": "The guitar"
+    },
+    {
+     "de": "Der Plattenspieler",
+     "en": "The record player"
+    },
+    {
+     "de": "Die Trillerpfeife",
+     "en": "The whistle"
+    },
+    {
+     "de": "Der Dudelsack",
+     "en": "The bagpipes"
+    }
+   ]
+  },
+  {
+   "thema": {
+    "de": "Etwas in der Natur",
+    "en": "Something in nature"
+   },
+   "motive": [
+    {
+     "de": "Der Regenbogen",
+     "en": "The rainbow"
+    },
+    {
+     "de": "Der Vulkan",
+     "en": "The volcano"
+    },
+    {
+     "de": "Der Kaktus",
+     "en": "The cactus"
+    },
+    {
+     "de": "Die Sonnenblume",
+     "en": "The sunflower"
+    },
+    {
+     "de": "Die Palme",
+     "en": "The palm tree"
+    },
+    {
+     "de": "Der Wasserfall",
+     "en": "The waterfall"
+    },
+    {
+     "de": "Die Schneeflocke",
+     "en": "The snowflake"
+    },
+    {
+     "de": "Das Spinnennetz",
+     "en": "The spider's web"
+    },
+    {
+     "de": "Der Blitz",
+     "en": "The flash of lightning"
+    },
+    {
+     "de": "Die Insel",
+     "en": "The island"
+    },
+    {
+     "de": "Der Mond",
+     "en": "The moon"
+    },
+    {
+     "de": "Der Tannenbaum",
+     "en": "The fir tree"
+    }
+   ]
+  },
+  {
+   "thema": {
+    "de": "Etwas vom Tatort",
+    "en": "Something from the scene of the crime"
+   },
+   "motive": [
+    {
+     "de": "Die Lupe",
+     "en": "The magnifying glass"
+    },
+    {
+     "de": "Der Fingerabdruck",
+     "en": "The fingerprint"
+    },
+    {
+     "de": "Die Fußspur",
+     "en": "The footprint"
+    },
+    {
+     "de": "Das Schlüsselloch",
+     "en": "The keyhole"
+    },
+    {
+     "de": "Die Taschenlampe",
+     "en": "The torch"
+    },
+    {
+     "de": "Der Geldsack",
+     "en": "The sack of money"
+    },
+    {
+     "de": "Die Handschellen",
+     "en": "The handcuffs"
+    },
+    {
+     "de": "Die Maske",
+     "en": "The mask"
+    },
+    {
+     "de": "Der Tresor",
+     "en": "The safe"
+    },
+    {
+     "de": "Die offene Schublade",
+     "en": "The open drawer"
+    },
+    {
+     "de": "Das zerbrochene Fenster",
+     "en": "The broken window"
+    },
+    {
+     "de": "Die Strickleiter",
+     "en": "The rope ladder"
+    }
+   ]
+  },
+  {
+   "thema": {
+    "de": "Etwas aus dem Wohnzimmer",
+    "en": "Something from the living room"
+   },
+   "motive": [
+    {
+     "de": "Der Schaukelstuhl",
+     "en": "The rocking chair"
+    },
+    {
+     "de": "Die Stehlampe",
+     "en": "The floor lamp"
+    },
+    {
+     "de": "Die Standuhr",
+     "en": "The grandfather clock"
+    },
+    {
+     "de": "Der Fernseher",
+     "en": "The television"
+    },
+    {
+     "de": "Der Kamin",
+     "en": "The fireplace"
+    },
+    {
+     "de": "Das Bücherregal",
+     "en": "The bookcase"
+    },
+    {
+     "de": "Das Sofa",
+     "en": "The sofa"
+    },
+    {
+     "de": "Das Aquarium",
+     "en": "The aquarium"
+    },
+    {
+     "de": "Der Teppich",
+     "en": "The rug"
+    },
+    {
+     "de": "Das Telefon",
+     "en": "The telephone"
+    },
+    {
+     "de": "Der Blumentopf",
+     "en": "The flowerpot"
+    },
+    {
+     "de": "Der Vogelkäfig",
+     "en": "The birdcage"
+    }
+   ]
+  },
+  {
+   "thema": {
+    "de": "Eine Person",
+    "en": "A person"
+   },
+   "motive": [
+    {
+     "de": "Der Clown",
+     "en": "The clown"
+    },
+    {
+     "de": "Die Königin",
+     "en": "The queen"
+    },
+    {
+     "de": "Der Pirat",
+     "en": "The pirate"
+    },
+    {
+     "de": "Der Koch",
+     "en": "The chef"
+    },
+    {
+     "de": "Die Hexe",
+     "en": "The witch"
+    },
+    {
+     "de": "Der Ritter",
+     "en": "The knight"
+    },
+    {
+     "de": "Der Taucher",
+     "en": "The diver"
+    },
+    {
+     "de": "Die Tänzerin",
+     "en": "The dancer"
+    },
+    {
+     "de": "Der Cowboy",
+     "en": "The cowboy"
+    },
+    {
+     "de": "Das Gespenst",
+     "en": "The ghost"
+    },
+    {
+     "de": "Der Astronaut",
+     "en": "The astronaut"
+    },
+    {
+     "de": "Der Schornsteinfeger",
+     "en": "The chimney sweep"
+    }
+   ]
+  },
+  {
+   "thema": {
+    "de": "Sport und Spiel",
+    "en": "Sport and games"
+   },
+   "motive": [
+    {
+     "de": "Der Würfel",
+     "en": "The dice"
+    },
+    {
+     "de": "Der Drachen an der Schnur",
+     "en": "The kite on a string"
+    },
+    {
+     "de": "Die Schaukel",
+     "en": "The swing"
+    },
+    {
+     "de": "Das Fußballtor",
+     "en": "The football goal"
+    },
+    {
+     "de": "Der Basketballkorb",
+     "en": "The basketball hoop"
+    },
+    {
+     "de": "Die Hantel",
+     "en": "The dumbbell"
+    },
+    {
+     "de": "Das Trampolin",
+     "en": "The trampoline"
+    },
+    {
+     "de": "Der Kegel",
+     "en": "The skittle"
+    },
+    {
+     "de": "Der Teddybär",
+     "en": "The teddy bear"
+    },
+    {
+     "de": "Die Rutsche",
+     "en": "The slide"
+    },
+    {
+     "de": "Der Pokal",
+     "en": "The trophy"
+    },
+    {
+     "de": "Der Schneemann",
+     "en": "The snowman"
+    }
+   ]
+  }
+ ],
+ "protokoll": {
+  "entkommen": [
+   {
+    "de": "{wer} ist entkommen und grüßt aus sicherer Entfernung.",
+    "en": "{wer} got away and sends regards from a safe distance."
+   },
+   {
+    "de": "{wer} hat gelogen, und alle haben genickt.",
+    "en": "{wer} lied, and everyone nodded."
+   },
+   {
+    "de": "Das Protokoll verneigt sich vor {wer}. Nur kurz, es ist ja verboten.",
+    "en": "The minutes bow to {wer}. Only briefly, since it is not allowed."
+   },
+   {
+    "de": "{wer} saß die ganze Zeit mit am Tisch und hat Tee nachgeschenkt.",
+    "en": "{wer} was at the table the whole time, pouring more tea."
+   },
+   {
+    "de": "Niemand hat {wer} etwas nachgewiesen. Das wird sich herumsprechen.",
+    "en": "Nobody proved a thing against {wer}. Word will get around."
+   },
+   {
+    "de": "{wer} hat ein Gesicht wie eine verschlossene Schublade.",
+    "en": "{wer} has a face like a locked drawer."
+   },
+   {
+    "de": "Ein perfektes Alibi. Schade nur, dass es falsch war.",
+    "en": "A perfect alibi. What a pity that it was false."
+   },
+   {
+    "de": "{wer} verlässt den Saal durch die Vordertür.",
+    "en": "{wer} leaves the room by the front door."
+   }
+  ],
+  "unschuldig": [
+   {
+    "de": "{opfer} war wirklich dort und möchte bitte eine Entschuldigung.",
+    "en": "{opfer} really was there and would like an apology."
+   },
+   {
+    "de": "{opfer} hat die Wahrheit gesagt. Es hat leider nicht geholfen.",
+    "en": "{opfer} told the truth. Sadly it did not help."
+   },
+   {
+    "de": "Das Protokoll streicht {opfer} von der Liste und schämt sich ein wenig.",
+    "en": "The minutes cross {opfer} off the list and feel a little ashamed."
+   },
+   {
+    "de": "{opfer} sieht eben immer so aus.",
+    "en": "That is simply what {opfer} looks like."
+   },
+   {
+    "de": "{opfer} hat nur gezögert, weil die Frage so dumm war.",
+    "en": "{opfer} only hesitated because it was such a silly question."
+   },
+   {
+    "de": "Für {opfer} war es ein langer Abend.",
+    "en": "It has been a long evening for {opfer}."
+   }
+  ],
+  "gleichstand": [
+   {
+    "de": "Die Stimmen gehen auseinander, und im Zweifel geht niemand mit.",
+    "en": "The votes are split, and when in doubt nobody gets taken away."
+   },
+   {
+    "de": "Keine Mehrheit, keine Verhaftung. {wer} bedankt sich.",
+    "en": "No majority, no arrest. {wer} says thank you."
+   },
+   {
+    "de": "Alle haben jemand anderen angeschaut. {wer} hat mitgemacht.",
+    "en": "Everyone was looking at someone else. {wer} joined in."
+   }
+  ],
+  "enttarnt": [
+   {
+    "de": "{wer} war es. Der Tee wird trotzdem ausgetrunken.",
+    "en": "It was {wer}. The tea gets finished all the same."
+   },
+   {
+    "de": "{wer} hat zu lange überlegt. Das machen nur Ehrliche oder Schuldige.",
+    "en": "{wer} thought for too long. Only the honest and the guilty do that."
+   },
+   {
+    "de": "Erwischt. {wer} war vermutlich einfach zu Hause.",
+    "en": "Caught. {wer} was probably just at home."
+   },
+   {
+    "de": "{wer} hat zu viel gelächelt.",
+    "en": "{wer} smiled too much."
+   },
+   {
+    "de": "Das Protokoll schließt mit einem kräftigen Punkt hinter {wer}.",
+    "en": "The minutes close with a firm full stop after {wer}."
+   },
+   {
+    "de": "{wer} gibt alles zu, auch Dinge, nach denen niemand gefragt hat.",
+    "en": "{wer} confesses to everything, including things nobody asked about."
+   },
+   {
+    "de": "Der Tisch war sich einig, und der Tisch hatte recht.",
+    "en": "The table agreed, and the table was right."
+   },
+   {
+    "de": "{wer} wusste nur, dass da irgendetwas war.",
+    "en": "{wer} only knew that something had been going on."
+   }
+  ],
+  "geraten": [
+   {
+    "de": "{wer} hat zugehört und weiß jetzt mehr als vorher.",
+    "en": "{wer} listened and now knows more than before."
+   },
+   {
+    "de": "Enttarnt, aber nicht dumm.",
+    "en": "Caught, but no fool."
+   },
+   {
+    "de": "{wer} hat es am Ende doch gewusst. Leider zu spät für das Alibi.",
+    "en": "{wer} knew it in the end. Too late for the alibi, sadly."
+   }
+  ],
+  "verraten": [
+   {
+    "de": "Nicht einmal das hat {wer} gewusst.",
+    "en": "{wer} did not even know that much."
+   },
+   {
+    "de": "Knapp daneben. {wer} behauptet, es sei Absicht gewesen.",
+    "en": "A near miss. {wer} claims it was on purpose."
+   },
+   {
+    "de": "Das Protokoll schreibt es auf, damit alle noch lange lachen.",
+    "en": "The minutes write it down so that everyone can laugh for a long time."
+   }
+  ]
+ },
+ "titel": [
+  {
+   "id": "pokergesicht",
+   "name": {
+    "de": "Das Pokergesicht",
+    "en": "The poker face"
+   },
+   "fuer": {
+    "de": "am öftesten unentdeckt geblieben",
+    "en": "stayed undetected most often"
+   }
+  },
+  {
+   "id": "spuernase",
+   "name": {
+    "de": "Die Spürnase",
+    "en": "The bloodhound"
+   },
+   "fuer": {
+    "de": "am öftesten richtig verdächtigt",
+    "en": "suspected the right person most often"
+   }
+  },
+  {
+   "id": "suendenbock",
+   "name": {
+    "de": "Der Sündenbock",
+    "en": "The scapegoat"
+   },
+   "fuer": {
+    "de": "am öftesten zu Unrecht beschuldigt",
+    "en": "wrongly accused most often"
+   }
+  },
+  {
+   "id": "ohr",
+   "name": {
+    "de": "Das große Ohr",
+    "en": "The big ear"
+   },
+   "fuer": {
+    "de": "enttarnt und trotzdem alles gewusst",
+    "en": "caught and still knew everything"
+   }
+  },
+  {
+   "id": "irrlicht",
+   "name": {
+    "de": "Das Irrlicht",
+    "en": "The will o' the wisp"
+   },
+   "fuer": {
+    "de": "hat zuverlässig die Falschen verdächtigt",
+    "en": "reliably suspected the wrong people"
+   }
+  },
+  {
+   "id": "unschuld",
+   "name": {
+    "de": "Die reine Unschuld",
+    "en": "The picture of innocence"
+   },
+   "fuer": {
+    "de": "nie ein einziges Mal verdächtigt worden",
+    "en": "never suspected a single time"
+   }
+  }
+ ]
+}

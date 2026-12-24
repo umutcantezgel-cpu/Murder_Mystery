@@ -12849,4 +12849,379 @@ class LEn extends L {
   String zeitung_roman_teilen(String titel, String schluss) {
     return '“$titel”, the novel in The Lantern, ended like this for me: $schluss. How does yours end?';
   }
+
+  @override
+  String get alibi_titel => 'The False Alibi';
+
+  @override
+  String get alibi_unter =>
+      'Everyone was there, except for one of you. Three to eight people, one device, ten minutes.';
+
+  @override
+  String get alibi_marke => 'Quick party game';
+
+  @override
+  String get alibi_spielen => 'Take a seat';
+
+  @override
+  String alibi_plakat_stand(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Played $n times',
+      one: 'Played once',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get alibi_wer => 'Who is at the table?';
+
+  @override
+  String get alibi_was => 'What do you want to play?';
+
+  @override
+  String get alibi_verhoer => 'The interrogation';
+
+  @override
+  String get alibi_verhoer_text =>
+      'Ask, answer, bluff. One person has no idea where you were.';
+
+  @override
+  String get alibi_geschichten => 'Two stories';
+
+  @override
+  String get alibi_geschichten_text =>
+      'One person was somewhere else and does not even know it.';
+
+  @override
+  String get alibi_skizze => 'The sketch';
+
+  @override
+  String get alibi_skizze_text =>
+      'Everyone draws one picture. One person is guessing what it will be.';
+
+  @override
+  String get alibi_los => 'Let\'s go';
+
+  @override
+  String get alibi_austeilen => 'Deal the cards';
+
+  @override
+  String get alibi_verhoer_1 =>
+      'Everyone secretly gets a ticket. It says where you were and what you did there. One ticket is blank.';
+
+  @override
+  String get alibi_verhoer_2 =>
+      'Then the game asks the questions. Answer so that people believe you, but not too precisely. The blank ticket is listening.';
+
+  @override
+  String get alibi_verhoer_3 =>
+      'In the end you vote. If you are caught, you still get to guess where everyone was.';
+
+  @override
+  String get alibi_geschichten_1 =>
+      'Everyone gets a place. One person gets a different one, and the two are very much alike.';
+
+  @override
+  String get alibi_geschichten_2 =>
+      'Nobody knows who it is. Watch whose answers do not fit yours.';
+
+  @override
+  String get alibi_geschichten_3 =>
+      'It might be you. In that case only bluffing will help.';
+
+  @override
+  String get alibi_skizze_1 =>
+      'Everyone secretly sees what to draw. One person only knows the theme.';
+
+  @override
+  String get alibi_skizze_2 =>
+      'You take turns on one sheet of paper, only one line at a time.';
+
+  @override
+  String get alibi_skizze_3 =>
+      'Clear enough to be believed. Vague enough not to give it away.';
+
+  @override
+  String alibi_nur_fuer(String name) {
+    return 'For $name only';
+  }
+
+  @override
+  String alibi_weg(String name) {
+    return 'Hand the device to $name. Everyone else looks away.';
+  }
+
+  @override
+  String get alibi_finger =>
+      'Put your finger on the card. It only stays open while your finger is there.';
+
+  @override
+  String get alibi_druecken =>
+      'Hold the card down. It only stays open while you press.';
+
+  @override
+  String get alibi_karte_zeigen => 'Turn the card over';
+
+  @override
+  String get alibi_karte_zu => 'Cover the card';
+
+  @override
+  String alibi_gemerkt(String name) {
+    return 'Got it, on to $name';
+  }
+
+  @override
+  String get alibi_gemerkt_letzte => 'Got it, let\'s start';
+
+  @override
+  String get alibi_erst_ansehen => 'Look at your card first';
+
+  @override
+  String alibi_du_warst(String wo) {
+    return 'You were $wo.';
+  }
+
+  @override
+  String get alibi_leer_titel => 'Not there';
+
+  @override
+  String get alibi_leer =>
+      'Everyone else was at the same place. Find out where, and do not let it show.';
+
+  @override
+  String get alibi_zwei_fuss =>
+      'One person was somewhere else. It might be you.';
+
+  @override
+  String get alibi_motiv_text =>
+      'You are all drawing this, one line at a time.';
+
+  @override
+  String get alibi_skizze_leer =>
+      'Everyone else knows what it is. Draw along and look convinced.';
+
+  @override
+  String alibi_frage_an(String name) {
+    return 'A question for $name';
+  }
+
+  @override
+  String alibi_mach_an(String name) {
+    return '$name acts it out';
+  }
+
+  @override
+  String get alibi_alle => 'All at once';
+
+  @override
+  String get alibi_laut => 'Read it out, then answer.';
+
+  @override
+  String get alibi_alle_text =>
+      'Read the card out. On three, everyone does it at the same time.';
+
+  @override
+  String get alibi_weiter => 'Next';
+
+  @override
+  String get alibi_andere => 'Another card';
+
+  @override
+  String get alibi_genug => 'Heard enough';
+
+  @override
+  String get alibi_auf_drei => 'One, two, three';
+
+  @override
+  String get alibi_jetzt => 'Now!';
+
+  @override
+  String alibi_zeichnet(String name) {
+    return '$name draws';
+  }
+
+  @override
+  String get alibi_ein_strich =>
+      'One single line. When you lift your finger, it is done.';
+
+  @override
+  String alibi_strich_nr(int n, int m) {
+    return 'Line $n of $m';
+  }
+
+  @override
+  String get alibi_radieren => 'Try again';
+
+  @override
+  String alibi_strich_weiter(String name) {
+    return 'On to $name';
+  }
+
+  @override
+  String get alibi_bild_fertig => 'The picture is done';
+
+  @override
+  String alibi_blatt(int n) {
+    return 'The shared sheet with $n lines';
+  }
+
+  @override
+  String get alibi_beraten => 'Who is bluffing?';
+
+  @override
+  String get alibi_beraten_text =>
+      'Talk, accuse, deny everything. Just do not say out loud where you were.';
+
+  @override
+  String get alibi_beraten_skizze =>
+      'Whose line does not belong? Just do not say out loud what it was meant to be.';
+
+  @override
+  String get alibi_zeit_um => 'Time is up';
+
+  @override
+  String get alibi_abstimmen => 'Vote in secret';
+
+  @override
+  String get alibi_zeigen => 'Everyone points on three';
+
+  @override
+  String get alibi_zeigen_text =>
+      'Fingers ready? On three, everyone points at someone.';
+
+  @override
+  String alibi_stimmt_ab(String name) {
+    return '$name votes';
+  }
+
+  @override
+  String get alibi_stimme_text => 'Who has the false alibi?';
+
+  @override
+  String alibi_bin_ich(String name) {
+    return 'I am $name';
+  }
+
+  @override
+  String get alibi_einwerfen => 'Drop it in the box';
+
+  @override
+  String alibi_zeigt_auf(String name) {
+    return 'Who is $name pointing at?';
+  }
+
+  @override
+  String get alibi_zaehlen => 'The votes are being counted';
+
+  @override
+  String get alibi_echt => 'True';
+
+  @override
+  String get alibi_falsch => 'False';
+
+  @override
+  String alibi_erwischt(String name) {
+    return '$name has been caught';
+  }
+
+  @override
+  String alibi_entkommen(String name) {
+    return '$name got away';
+  }
+
+  @override
+  String alibi_stimmen(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n votes',
+      one: '1 vote',
+      zero: 'no votes',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String alibi_raet(String name) {
+    return '$name gets one guess';
+  }
+
+  @override
+  String get alibi_raet_ort => 'Where was everyone else?';
+
+  @override
+  String get alibi_raet_motiv => 'What was the picture meant to be?';
+
+  @override
+  String alibi_regel(int a, int b) {
+    return 'Suspected the right person: $a points. Not caught: $b. Caught but guessed right: $a.';
+  }
+
+  @override
+  String alibi_ihr_wart(String wo) {
+    return 'You were $wo.';
+  }
+
+  @override
+  String alibi_ihr_und(String wo, String name, String anders) {
+    return 'You were $wo. $name was $anders.';
+  }
+
+  @override
+  String alibi_motiv_war(String motiv) {
+    return 'The picture: $motiv';
+  }
+
+  @override
+  String get alibi_schild => 'False alibi';
+
+  @override
+  String get alibi_ende_text =>
+      'The minutes are closed. The tea has gone cold.';
+
+  @override
+  String get alibi_neuer_tisch => 'Change the table';
+
+  @override
+  String get alibi_buch => 'Sketchbook';
+
+  @override
+  String get alibi_buch_text =>
+      'Your latest pictures. They stay on this device.';
+
+  @override
+  String alibi_buch_falsch(String name) {
+    return '$name had no idea what it would be.';
+  }
+
+  @override
+  String get alibi_buch_zu => 'Back to the table';
+
+  @override
+  String get alibi_abbruch => 'End the game?';
+
+  @override
+  String get alibi_abbruch_text => 'The score will be lost.';
+
+  @override
+  String get alibi_abbruch_ja => 'End it';
+
+  @override
+  String get alibi_abbruch_nein => 'Keep playing';
+
+  @override
+  String get alibi_teilen => 'Share the result';
+
+  @override
+  String alibi_teilen_text(String liste) {
+    return 'Mordakte, The False Alibi: $liste. Who will you believe next time?';
+  }
+
+  @override
+  String get alibi_unbekannt => 'Unknown';
+
+  @override
+  String get alibi_laut_mach => 'Read it out, then act it out. Without a word.';
 }

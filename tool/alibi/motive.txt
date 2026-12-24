@@ -1,0 +1,172 @@
+# Was in der Runde „Die Skizze“ gezeichnet wird. Alle sehen das Thema, nur eine Person kennt das Motiv nicht.
+#   == Thema deutsch | Thema englisch
+#   Motiv deutsch | Motiv englisch
+# Zwölf Motive je Thema: Wer enttarnt ist, rät aus acht davon. Mit wenigen Strichen muss man sie erkennen können.
+
+== Ein Tier | An animal
+Die Schnecke | The snail
+Der Igel | The hedgehog
+Die Giraffe | The giraffe
+Der Pinguin | The penguin
+Der Tintenfisch | The octopus
+Das Kamel | The camel
+Die Eule | The owl
+Das Krokodil | The crocodile
+Der Schmetterling | The butterfly
+Die Schildkröte | The tortoise
+Der Hase | The rabbit
+Der Elefant | The elephant
+
+== Etwas zu essen | Something to eat
+Die Brezel | The pretzel
+Das Spiegelei | The fried egg
+Die Eistüte | The ice cream cone
+Der Käse | The cheese
+Die Torte | The cake
+Die Ananas | The pineapple
+Die Nudeln | The pasta
+Der Pilz | The mushroom
+Der Hamburger | The hamburger
+Die Kirschen | The cherries
+Der Lutscher | The lollipop
+Der Fisch auf dem Teller | The fish on a plate
+
+== Etwas, das fährt, schwimmt oder fliegt | Something that drives, floats or flies
+Das Fahrrad | The bicycle
+Der Heißluftballon | The hot air balloon
+Das Segelboot | The sailing boat
+Die Dampflok | The steam engine
+Der Bagger | The digger
+Das U-Boot | The submarine
+Der Hubschrauber | The helicopter
+Die Rakete | The rocket
+Der Schlitten | The sledge
+Der Traktor | The tractor
+Das Feuerwehrauto | The fire engine
+Der Kinderwagen | The pram
+
+== Ein Gebäude | A building
+Die Windmühle | The windmill
+Der Leuchtturm | The lighthouse
+Die Burg | The castle
+Das Iglu | The igloo
+Die Pyramide | The pyramid
+Das Zirkuszelt | The circus tent
+Das Baumhaus | The tree house
+Die Kirche | The church
+Das Gewächshaus | The greenhouse
+Das Gefängnis | The prison
+Der Wolkenkratzer | The skyscraper
+Die Garage | The garage
+
+== Etwas aus der Küche | Something from the kitchen
+Die Teekanne | The teapot
+Der Schneebesen | The whisk
+Der Toaster | The toaster
+Das Nudelholz | The rolling pin
+Die Bratpfanne | The frying pan
+Die Suppenkelle | The ladle
+Die Käsereibe | The cheese grater
+Der Eierbecher | The egg cup
+Die Waage | The scales
+Der Kochtopf | The saucepan
+Das Sieb | The sieve
+Die Kaffeemühle | The coffee grinder
+
+== Etwas zum Anziehen | Something to wear
+Der Gummistiefel | The wellington boot
+Der Zylinder | The top hat
+Die Krawatte | The tie
+Der Handschuh | The glove
+Die Brille | The glasses
+Der Ringelpullover | The striped jumper
+Die Latzhose | The dungarees
+Der Schal | The scarf
+Der Pantoffel | The slipper
+Der Regenmantel | The raincoat
+Der Badeanzug | The swimsuit
+Die Pudelmütze | The bobble hat
+
+== Etwas, das Töne macht | Something that makes music
+Die Geige | The violin
+Die Trommel | The drum
+Das Klavier | The piano
+Die Trompete | The trumpet
+Die Harfe | The harp
+Das Akkordeon | The accordion
+Die Triangel | The triangle
+Die Kirchenglocke | The church bell
+Die Gitarre | The guitar
+Der Plattenspieler | The record player
+Die Trillerpfeife | The whistle
+Der Dudelsack | The bagpipes
+
+== Etwas in der Natur | Something in nature
+Der Regenbogen | The rainbow
+Der Vulkan | The volcano
+Der Kaktus | The cactus
+Die Sonnenblume | The sunflower
+Die Palme | The palm tree
+Der Wasserfall | The waterfall
+Die Schneeflocke | The snowflake
+Das Spinnennetz | The spider's web
+Der Blitz | The flash of lightning
+Die Insel | The island
+Der Mond | The moon
+Der Tannenbaum | The fir tree
+
+== Etwas vom Tatort | Something from the scene of the crime
+Die Lupe | The magnifying glass
+Der Fingerabdruck | The fingerprint
+Die Fußspur | The footprint
+Das Schlüsselloch | The keyhole
+Die Taschenlampe | The torch
+Der Geldsack | The sack of money
+Die Handschellen | The handcuffs
+Die Maske | The mask
+Der Tresor | The safe
+Die offene Schublade | The open drawer
+Das zerbrochene Fenster | The broken window
+Die Strickleiter | The rope ladder
+
+== Etwas aus dem Wohnzimmer | Something from the living room
+Der Schaukelstuhl | The rocking chair
+Die Stehlampe | The floor lamp
+Die Standuhr | The grandfather clock
+Der Fernseher | The television
+Der Kamin | The fireplace
+Das Bücherregal | The bookcase
+Das Sofa | The sofa
+Das Aquarium | The aquarium
+Der Teppich | The rug
+Das Telefon | The telephone
+Der Blumentopf | The flowerpot
+Der Vogelkäfig | The birdcage
+
+== Eine Person | A person
+Der Clown | The clown
+Die Königin | The queen
+Der Pirat | The pirate
+Der Koch | The chef
+Die Hexe | The witch
+Der Ritter | The knight
+Der Taucher | The diver
+Die Tänzerin | The dancer
+Der Cowboy | The cowboy
+Das Gespenst | The ghost
+Der Astronaut | The astronaut
+Der Schornsteinfeger | The chimney sweep
+
+== Sport und Spiel | Sport and games
+Der Würfel | The dice
+Der Drachen an der Schnur | The kite on a string
+Die Schaukel | The swing
+Das Fußballtor | The football goal
+Der Basketballkorb | The basketball hoop
+Die Hantel | The dumbbell
+Das Trampolin | The trampoline
+Der Kegel | The skittle
+Der Teddybär | The teddy bear
+Die Rutsche | The slide
+Der Pokal | The trophy
+Der Schneemann | The snowman

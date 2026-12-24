@@ -26,6 +26,7 @@ import '../karten/deck_seite.dart';
 import '../klang/regie.dart';
 import '../party/ebenen_vorschau.dart';
 import '../party/party_seite.dart';
+import '../alibi/alibi_seite.dart';
 import '../altstadt/seite.dart';
 import '../beschattung/beschattung_seite.dart';
 import '../beschattung/uebersicht.dart';
@@ -119,6 +120,7 @@ abstract final class Routes {
   static const buero = '/buero';
   static const puppenhaus = '/puppenhaus';
   static const kabinett = '/kabinett';
+  static const alibi = '/alibi';
   static const zeitung = '/zeitung';
   static const puppenrunde = '/puppenhaus/runde';
   static const puppenrundeTreffen = '/gemeinsam?ziel=${RundenKapitel.puppenhaus}';
@@ -288,6 +290,7 @@ GoRouter buildRouter(AppState app, {String initialLocation = Routes.start, Abend
         return _fade(c, s, KabinettSeite(key: ValueKey((q['fach'], q['aufgabe'], q['tag'], q['turnier'])), fach: q['fach'], aufgabe: q['aufgabe'], tag: q['tag'], turnier: q['turnier'] == '1', zurueck: _woher(s)));
       },
     ),
+    GoRoute(path: Routes.alibi, pageBuilder: (c, s) => _fade(c, s, AlibiSeite(zurueck: _woher(s)))),
     GoRoute(
       path: Routes.zeitung,
       pageBuilder: (c, s) {
