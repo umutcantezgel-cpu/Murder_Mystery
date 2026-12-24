@@ -334,6 +334,19 @@ const kerzenSzene = <String, Object?>{
   ],
 };
 
+const taktSzene = <String, Object?>{
+  'handgriff': 'takt',
+  'id': 'takt',
+  'titel': 'Alle zusammen',
+  'auftrag': 'Klopf im Takt der Uhr.',
+  'von': 9,
+  'zaehler': [
+    {'bild': 'tuer', 'zahl': 9, 'text': 'Das Foyer hört auf dich.', 'raus': 'Das Foyer ist sich nicht mehr sicher.'},
+    {'bild': 'fenster', 'zahl': 8, 'text': 'Die Stadt auch.'},
+    {'bild': 'lautsprecher', 'zahl': 6, 'text': 'Station drei auch.'},
+  ],
+};
+
 const schnittSzene = <String, Object?>{
   'handgriff': 'aufschneiden',
   'id': 'schnitt',

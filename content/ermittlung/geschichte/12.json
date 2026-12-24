@@ -303,7 +303,8 @@
      "text": "Bis null warten",
      "zeilen": [
       "Drei. Zwei. Marcy sieht nicht auf die Uhr. Sie sieht den Leuten zu, die auf die Uhr sehen. Eins."
-     ]
+     ],
+     "raetsel": "r_takt12"
     }
    ]
   },
@@ -2580,6 +2581,44 @@
   }
  ],
  "raetsel": [
+  {
+   "id": "r_takt12",
+   "art": "handgriff",
+   "titel": "Alle zusammen",
+   "text": [],
+   "hilfen": [
+    "Sieh auf den Ring um die Glocke. Klopf, wenn er bei ihr ankommt.",
+    "Lass dich von den anderen nicht durcheinanderbringen. Nur die Uhr hat recht."
+   ],
+   "geloest": [],
+   "szene": {
+    "titel": "Alle zusammen",
+    "auftrag": "Klopf im Takt der Uhr auf den Tisch, bis alle dasselbe rufen.",
+    "handgriff": "takt",
+    "von": 9,
+    "zaehler": [
+     {
+      "bild": "tuer",
+      "zahl": 9,
+      "text": "Das Foyer hört auf dich. Es war schon immer ein höfliches Foyer.",
+      "raus": "Das Foyer ist sich nicht mehr sicher."
+     },
+     {
+      "bild": "fenster",
+      "zahl": 8,
+      "text": "Jetzt ruft es auch draußen im Takt. Vierzig Kilometer weit klopft jemand mit.",
+      "raus": "Die Stadt ist wieder einen Schritt voraus."
+     },
+     {
+      "bild": "lautsprecher",
+      "zahl": 6,
+      "text": "Station drei hat Luft geholt und noch einmal von vorn angefangen. Diesmal mit allen.",
+      "raus": "Station drei ist schon wieder bei zwei."
+     }
+    ]
+   },
+   "funde": {}
+  },
   {
    "id": "r_funken12",
    "art": "handgriff",

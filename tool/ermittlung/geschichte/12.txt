@@ -60,11 +60,38 @@ Du siehst trotzdem hinten nach. Dort hat jemand mit himmelblauer Tinte ein Wort 
 = Ring it now
 Es macht „ping“, hell und sehr deutlich. Hundert Leute halten inne. „Zu früh, junger Mensch“, sagt Hedda, ohne den Kopf zu heben. Irgendwo in der Stadt lacht jemand so laut, dass man es durch die Wand hört. Dann zählen alle weiter, jetzt erst recht.
 = It goes “ping”, bright and very clear. A hundred people stop. “Too soon, my dear,” says Hedda without looking up. Somewhere in the city somebody laughs so loudly that you can hear it through the wall. Then they all go on counting, more than ever.
-+griff null_l12
++griff null_l12 raetsel=r_takt12
 # Bis null warten
 = Wait for zero
 Drei. Zwei. Marcy sieht nicht auf die Uhr. Sie sieht den Leuten zu, die auf die Uhr sehen. Eins.
 = Three. Two. Marcy isn’t looking at the clock. She is watching the people who are looking at the clock. One.
+
+@raetsel r_takt12 art=handgriff
+# Alle zusammen
+= All together
+Klopf im Takt der Uhr auf den Tisch, bis alle dasselbe rufen.
+= Knock on the table in time with the clock until all of them agree.
+$ handgriff: "takt"
+$ von: 9
++zaehler tuer zahl=9
+Das Foyer hört auf dich. Es war schon immer ein höfliches Foyer.
+= The foyer is listening to you. It has always been a polite foyer.
+! Das Foyer ist sich nicht mehr sicher.
+= The foyer isn’t sure any more.
++zaehler fenster zahl=8
+Jetzt ruft es auch draußen im Takt. Vierzig Kilometer weit klopft jemand mit.
+= Now they are shouting in time outside as well. For forty kilometres around somebody is knocking along.
+! Die Stadt ist wieder einen Schritt voraus.
+= The city is one step ahead again.
++zaehler lautsprecher zahl=6
+Station drei hat Luft geholt und noch einmal von vorn angefangen. Diesmal mit allen.
+= Ward three has taken a breath and started all over again. This time along with everybody else.
+! Station drei ist schon wieder bei zwei.
+= Ward three is already back at two.
+? Sieh auf den Ring um die Glocke. Klopf, wenn er bei ihr ankommt.
+= Watch the ring around the bell. Knock when it gets there.
+? Lass dich von den anderen nicht durcheinanderbringen. Nur die Uhr hat recht.
+= Don’t let the others confuse you. Only the clock is right.
 
 @ereignis null12 wenn=griff:glocke12.null_l12 gibt=a12_null wetter=aus zu=am_langen_tisch
 # Null

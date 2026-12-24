@@ -544,6 +544,18 @@ In einer Böe fängt nichts Feuer, man wartet sie ab. Antippen geht auch: Dann r
 | `titel`, `auftrag`, `ende`, `id`, `hilfen` | wie oben |
 | `paare` | je Paar `a` und `b` (Personen) und `text`, was geschieht, wenn ihre angeht; sechs bis zehn sehen gut aus |
 
+## `takt`: klopfen, bis alle zusammen zählen
+
+Kurz vor Mitternacht ruft jeder eine andere Zahl. Eine große Uhr schlägt jede Sekunde, ein Ring läuft auf
+die Glocke zu. Wer genau dann auf den Tisch klopft, den hören die anderen: Nach je zwei richtigen Schlägen
+zählt die nächste Gruppe mit, und der Zeiger rückt vor. Danebengeklopft fällt einer wieder heraus.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `titel`, `auftrag`, `ende`, `id`, `hilfen` | wie oben |
+| `von` | bei welcher Zahl es losgeht; sie sinkt mit jedem richtigen Schlag um eins |
+| `zaehler` | je Gruppe `bild` (`tuer`, `fenster` oder `lautsprecher`), `zahl` (was sie am Anfang ruft), `text` (wenn sie mitzählt) und `raus` (wenn sie herausfällt) |
+
 ## `gebote`: wer bietet wirklich
 
 Man steht neben dem Hammer und sieht in den Saal. Alle tun etwas: fächeln, winken, niesen, Karten

@@ -10504,6 +10504,25 @@ class LEn extends L {
   }
 
   @override
+  String get handgriff_takt_hilfe =>
+      'Knock on the table when the ring reaches the bell. Once every second.';
+
+  @override
+  String get handgriff_takt_frueh => 'A little too early. Listen to the clock.';
+
+  @override
+  String get handgriff_takt_spaet => 'A little too late. Listen to the clock.';
+
+  @override
+  String get handgriff_takt_tipp =>
+      'The next tick will take care of itself. After that it is your turn again.';
+
+  @override
+  String handgriff_takt_stand(int n, int alle) {
+    return '$n of $alle';
+  }
+
+  @override
   String get handgriff_schere_hilfe =>
       'Pick up the scissors, set them down at the start and guide them slowly along the line.';
 

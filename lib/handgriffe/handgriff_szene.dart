@@ -33,6 +33,7 @@ import 'stempel.dart';
 import 'sterne.dart';
 import 'stille.dart';
 import 'stimmprobe.dart';
+import 'takt.dart';
 import 'tathergang.dart';
 import 'tischordnung.dart';
 import 'tonband.dart';
@@ -123,6 +124,7 @@ class HandgriffSzene extends StatelessWidget {
         HandgriffArt.schraffur => Schraffur(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.aufschneiden => Aufschneiden(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.gluehbirnen => Gluehbirnen(szene: szene, wer: wer, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.takt => TaktGeben(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.wunderkerzen => Wunderkerzen(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.blindekuh => BlindeKuh(szene: szene, onFertig: onFertig, onZurueck: zurueck, leute: leute, vorher: stand, onStand: onStand),
         HandgriffArt.rohrpost => Rohrpost(szene: szene, onFertig: onFertig, onZurueck: zurueck, vorher: stand, onStand: onStand),

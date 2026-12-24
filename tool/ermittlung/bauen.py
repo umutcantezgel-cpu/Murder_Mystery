@@ -131,7 +131,7 @@ class Drehbuch:
         if zeichen == '!' and teil.typ == 'karte' and any(w == 'handgriff' and 'wenden' in t for _, w, t in b.texte):
             return teil  # die Rückseite einer Karte, auch mehrere Zeilen
         if zeichen == '!' and not teil.worte_text('!') and (
-                teil.typ in ('schnipsel', 'person', 'antwort', 'schweigen', 'gast') or teil.typ == 'moment' and wer
+                teil.typ in ('schnipsel', 'person', 'antwort', 'schweigen', 'gast', 'zaehler') or teil.typ == 'moment' and wer
                 or teil.typ == 'ding' and any(w == 'handgriff' and 'geraeusche' in t for _, w, t in b.texte)):
             return teil
         return teil if teil.typ == 'moment' and wer else b
@@ -303,6 +303,10 @@ def handgriff(d, b, felder, kapitel):
         if t.typ == 'paar' and szene['handgriff'] == 'wunderkerzen':
             # `+paar wenk mit=enzo`, darunter, was geschieht, wenn ihre Wunderkerze angeht
             szene.setdefault('paare', []).append({'a': t.id, 'b': t.werte['mit'], 'text': zusammen(d, zeilen) if zeilen else ''})
+            continue
+        if t.typ == 'zaehler' and szene['handgriff'] == 'takt':
+            # `+zaehler tuer zahl=9`, darunter, was geschieht, wenn sie mitzählen, und mit `! `, wenn sie wieder herausfallen
+            szene.setdefault('zaehler', []).append({'bild': t.id, 'zahl': int(t.werte.get('zahl', 9)), 'text': zusammen(d, zeilen) if zeilen else ''} | ({'raus': zusammen(d, t.worte_text('!'))} if t.worte_text('!') else {}))
             continue
         if t.typ in ('gast', 'marke'):
             # `tischordnung`: `+gast petersen` (unbekannte mit `# Name`), `+marke tuer bei=0,1` mit `# Tür`

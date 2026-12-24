@@ -131,6 +131,9 @@ enum HandgriffArt {
   /// Ein Streichholz anreißen und das Licht mit Wunderkerzen von Paar zu Paar weitergeben.
   wunderkerzen,
 
+  /// Im Takt einer Uhr klopfen, bis alle, die mitzählen, dasselbe rufen.
+  takt,
+
   /// Weichen stellen und Büchsen durch eine alte Rohrpost schicken.
   rohrpost;
 

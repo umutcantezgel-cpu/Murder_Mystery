@@ -17207,6 +17207,36 @@ abstract class L {
   /// **'{n} von {alle}'**
   String handgriff_kerze_stand(int n, int alle);
 
+  /// Handgriff Takt (klopfen, bis alle zusammen zählen)
+  ///
+  /// In de, this message translates to:
+  /// **'Klopf auf den Tisch, wenn der Ring die Glocke erreicht. Einmal je Sekunde.'**
+  String get handgriff_takt_hilfe;
+
+  /// Handgriff Takt (klopfen, bis alle zusammen zählen)
+  ///
+  /// In de, this message translates to:
+  /// **'Ein bisschen zu früh. Hör auf die Uhr.'**
+  String get handgriff_takt_frueh;
+
+  /// Handgriff Takt (klopfen, bis alle zusammen zählen)
+  ///
+  /// In de, this message translates to:
+  /// **'Ein bisschen zu spät. Hör auf die Uhr.'**
+  String get handgriff_takt_spaet;
+
+  /// Handgriff Takt (klopfen, bis alle zusammen zählen)
+  ///
+  /// In de, this message translates to:
+  /// **'Beim nächsten Tick geht es von allein. Danach wieder du.'**
+  String get handgriff_takt_tipp;
+
+  /// Handgriff Takt (klopfen, bis alle zusammen zählen)
+  ///
+  /// In de, this message translates to:
+  /// **'{n} von {alle}'**
+  String handgriff_takt_stand(int n, int alle);
+
   /// Handgriff Aufschneiden (mit der Schere an einer Kante entlang)
   ///
   /// In de, this message translates to:

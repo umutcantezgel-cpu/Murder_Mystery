@@ -10545,6 +10545,25 @@ class LDe extends L {
   }
 
   @override
+  String get handgriff_takt_hilfe =>
+      'Klopf auf den Tisch, wenn der Ring die Glocke erreicht. Einmal je Sekunde.';
+
+  @override
+  String get handgriff_takt_frueh => 'Ein bisschen zu früh. Hör auf die Uhr.';
+
+  @override
+  String get handgriff_takt_spaet => 'Ein bisschen zu spät. Hör auf die Uhr.';
+
+  @override
+  String get handgriff_takt_tipp =>
+      'Beim nächsten Tick geht es von allein. Danach wieder du.';
+
+  @override
+  String handgriff_takt_stand(int n, int alle) {
+    return '$n von $alle';
+  }
+
+  @override
   String get handgriff_schere_hilfe =>
       'Nimm die Schere, setz sie an und führ sie langsam an der Linie entlang.';
 
