@@ -14,6 +14,7 @@ import 'erstehilfe.dart';
 import 'handtuchschwan.dart';
 import 'kaminfeuer.dart';
 import 'kistenstapel.dart';
+import 'neonschild.dart';
 import 'notstrom.dart';
 import 'ritterhelm.dart';
 import 'seilbahn.dart';
@@ -79,6 +80,7 @@ abstract class Maschinenbild {
     'kistenstapel' => Kistenstapel(frei, g),
     'sturmlaken' => Sturmlaken(frei, g),
     'erstehilfe' => ErsteHilfe(frei, g),
+    'neonschild' => Neonschild(frei, g),
     _ => Notstrom(frei, g),
   };
 

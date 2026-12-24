@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/services.dart' show AssetBundle, rootBundle;
 import 'package:mordakte_core/mordakte_core.dart' show LookDef, Rng;
 
+import '../handgriffe/bild/reihe_toene.dart' show Reihentoene;
 import '../handgriffe/lampen_spiel.dart';
 import '../handgriffe/locken_spiel.dart';
 import '../handgriffe/rohrpost_spiel.dart';
@@ -87,6 +88,7 @@ class Werkstatt {
         'tasten' => _tasten(r, s, v),
         'waage' => _waage(r, s, v),
         'bilderreihe' => _bilderreihe(r, s, v),
+        'hoerfolge' => _hoerfolge(r, s, v),
         'streifen' => _streifen(r, s, v),
         'klavier' => _klavier(r, s),
         'schloss' => _schloss(r, s, v),
@@ -178,6 +180,22 @@ class Werkstatt {
             'wasser': ((von + i * schritt + (i == 0 || i == n - 1 ? 0 : (r.nextDouble() - 0.5) * schritt * 0.4)) * 100).round() / 100,
             'text': _satz(r.pick(v[motive[i % motive.length]]! as List), {'A': leute[wer[i % wer.length]]!.name}),
           },
+      ],
+    };
+  }
+
+  /// Vier bis acht Geräusche in einer Reihenfolge, die man sich merken muss.
+  Json _hoerfolge(Rng r, int s, Json v) {
+    final motive = [
+      for (final e in v.entries)
+        if (Reihentoene.motive.contains(e.key)) e.key,
+    ]..shuffleMit(r);
+    return {
+      'bild': r.pick(const ['dunkel', 'spur', 'tischtuch']),
+      'vorspiel': true,
+      'anfang': _t(r.pick(v['anfang']! as List)),
+      'bilder': [
+        for (final m in motive.take(s + 4)) {'id': m, 'text': _t(r.pick(v[m]! as List))},
       ],
     };
   }

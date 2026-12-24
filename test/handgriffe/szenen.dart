@@ -678,6 +678,23 @@ const bilderreiheSzene = <String, Object?>{
   ],
 };
 
+/// Fünf Geräusche in der Nacht, und eines davon ruft.
+const hoerfolgeSzene = <String, Object?>{
+  'handgriff': 'hoerfolge',
+  'id': 'hoerfolge',
+  'titel': 'Eine Minute im Dunkeln',
+  'auftrag': 'Leg die Geräusche in die richtige Reihenfolge.',
+  'bild': 'dunkel',
+  'falsch': ['So herum erschrickt keiner.'],
+  'bilder': [
+    {'id': 'knall', 'text': 'Ein Knall.'},
+    {'id': 'tuer', 'text': 'Eine Tür.'},
+    {'id': 'ruf', 'ruf': 'Hab ich dich!', 'wer': 'burgwart', 'text': 'Eine Stimme.'},
+    {'id': 'dosen', 'text': 'Dosen.'},
+    {'id': 'ketten', 'text': 'Ketten.'},
+  ],
+};
+
 /// Vier Streifen, die an drei Kanten zusammenpassen.
 const streifenSzene = <String, Object?>{
   'handgriff': 'streifen',

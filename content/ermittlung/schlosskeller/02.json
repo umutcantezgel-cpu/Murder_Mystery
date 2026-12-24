@@ -1880,11 +1880,9 @@
   },
   {
    "id": "r_toene",
-   "art": "reihe",
+   "art": "handgriff",
    "titel": "Was man im Dunkeln hört",
-   "text": [
-    "Alle haben etwas gehört, und jeder etwas anderes. Leg die Geräusche in die richtige Reihenfolge."
-   ],
+   "text": [],
    "hilfen": [
     "Damir kennt den Anfang, Emine das Ende. Joanna hat die Mitte gezählt.",
     "Der Knall kommt zuerst, die Schlüssel kommen zuletzt. Das Getrappel gehört zwischen die beiden Rufe.",
@@ -1896,15 +1894,51 @@
    "gibt": [
     "f_ablauf"
    ],
-   "teile": [
-    "Der Knall an der Steckdose",
-    "Die Vorratstür quietscht in drei Tönen",
-    "Herr Schneider ruft: „Hab ich dich!“",
-    "Getrappel von zwei Paar Füßen",
-    "Herr Schneider ruft: „Stehen bleiben!“",
-    "Der Kerzenständer scheppert über den Stein",
-    "Ein Schlüsselbund klimpert davon"
-   ]
+   "szene": {
+    "titel": "Was man im Dunkeln hört",
+    "auftrag": "Alle haben etwas gehört, und jeder etwas anderes. Leg die Geräusche in die richtige Reihenfolge.",
+    "handgriff": "hoerfolge",
+    "bild": "tischtuch",
+    "anfang": "Links geht das Licht aus, rechts geht es wieder an. Dazwischen liegen sieben Geräusche.",
+    "bilder": [
+     {
+      "id": "stecker",
+      "text": "Der Knall an der Steckdose"
+     },
+     {
+      "id": "tuer",
+      "text": "Die Vorratstür quietscht in drei Tönen"
+     },
+     {
+      "id": "ruf",
+      "wer": "schneider",
+      "text": "Herr Schneider ruft: „Hab ich dich!“",
+      "ruf": "Hab ich dich!"
+     },
+     {
+      "id": "fuesse",
+      "text": "Getrappel von zwei Paar Füßen"
+     },
+     {
+      "id": "halt",
+      "wer": "schneider",
+      "text": "Herr Schneider ruft: „Stehen bleiben!“",
+      "ruf": "Stehen bleiben!"
+     },
+     {
+      "id": "leuchter",
+      "text": "Der Kerzenständer scheppert über den Stein"
+     },
+     {
+      "id": "schluessel",
+      "text": "Ein Schlüsselbund klimpert davon"
+     }
+    ],
+    "falsch": [
+     "Damir schüttelt den Kopf, Emine auch. Nur Joanna zählt noch."
+    ]
+   },
+   "funde": {}
   },
   {
    "id": "r_strom",

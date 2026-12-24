@@ -17969,6 +17969,42 @@ abstract class L {
   /// **'Schau sie noch einmal in Ruhe durch. Es stimmt alles.'**
   String get handgriff_bilder_tipp_fertig;
 
+  /// Handgriff Hörfolge (Geräusche ordnen)
+  ///
+  /// In de, this message translates to:
+  /// **'Tippe ein Geräusch an, um es zu hören. Dann zieh es an seinen Platz.'**
+  String get handgriff_toene_hilfe;
+
+  /// Handgriff Hörfolge (Geräusche ordnen)
+  ///
+  /// In de, this message translates to:
+  /// **'Hör genau zu. Gleich liegt alles durcheinander.'**
+  String get handgriff_toene_vorspiel;
+
+  /// Handgriff Hörfolge (Geräusche ordnen)
+  ///
+  /// In de, this message translates to:
+  /// **'Abspielen'**
+  String get handgriff_toene_abspielen;
+
+  /// Handgriff Hörfolge (Geräusche ordnen)
+  ///
+  /// In de, this message translates to:
+  /// **'{zahl, plural, =0{Schon das erste Geräusch stimmt nicht.} =1{Das erste Geräusch stimmt. Danach stolpert es.} other{Die ersten {zahl} stimmen. Danach stolpert es.}}'**
+  String handgriff_toene_falsch(int zahl);
+
+  /// Handgriff Hörfolge (Geräusche ordnen)
+  ///
+  /// In de, this message translates to:
+  /// **'Dieses Geräusch kommt an Stelle {platz}.'**
+  String handgriff_toene_tipp(int platz);
+
+  /// Handgriff Hörfolge (Geräusche ordnen)
+  ///
+  /// In de, this message translates to:
+  /// **'Es stimmt alles. Spiel es ab.'**
+  String get handgriff_toene_tipp_fertig;
+
   /// Handgriff Streifen (Papier zusammenfügen)
   ///
   /// In de, this message translates to:

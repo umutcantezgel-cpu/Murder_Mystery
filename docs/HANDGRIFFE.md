@@ -788,6 +788,26 @@ Motive für `fotos`: `loch`, `turm`, `kasse`, `bagger`, `band`, `jubel`. Für `l
 (eine Person), `wasser` (0 ist leer, 1 steht am Rand, darüber läuft es) und auf Wunsch `hand`, `rand`, `fleck`. Neue Motive malt
 man in `lib/handgriffe/bild/reihe_*.dart`.
 
+## `hoerfolge`: was war zuerst zu hören?
+
+Dasselbe mit Geräuschen. Auf den Karten ist nur ein Ohr. Antippen spielt das Geräusch, und danach sieht man, was es war. Ziehen
+ordnet, „Abspielen“ lässt alles am Stück laufen, und beim ersten falschen Geräusch stolpert das Band. Mit `vorspiel` läuft zuerst
+alles einmal richtig durch, zum Merken. Ohne Ton geht es auch: Zeichnung, Umriss und Satz sagen dasselbe.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `titel`, `auftrag`, `ende`, `id` | wie oben |
+| `bild` | `dunkel` (Linien aus Licht im Keller), `spur` (Schnipsel auf einem Rekorder) oder `tischtuch` (Filzstift auf Papierservietten) |
+| `bilder` | vier bis acht, in der richtigen Reihenfolge: `id` ist das Motiv, `text` steht darunter, wenn man es gehört hat |
+| `bilder.klang` | auf Wunsch andere Geräusche als die zum Motiv, mit Sekunden bis zum Einsatz: `szene_quietschen,klopfen1:0.8` |
+| `bilder.ruf`, `bilder.wer` | was dabei jemand ruft, und wer. Das spricht die Person selbst |
+| `vorspiel` | `true`: erst zuhören, dann liegt alles durcheinander |
+| `anfang`, `falsch` | was zuerst dasteht, und was jemand sagt, wenn das Band stolpert, der Reihe nach |
+
+Motive: `knall`, `stecker`, `tuer`, `klimpern`, `ruf`, `halt`, `dosen`, `ketten`, `fuesse`, `leuchter`, `schluessel`, `schlurf`,
+`kratzen`, `blatt`, `nagel`, `kichern`, `ritsch`, `glocke`, `hund`, `kuckuck`, `kauz`, `niesen`, `streichholz`. Neue zeichnet man
+als Striche in `lib/handgriffe/bild/reihe_toene.dart`, wie sie klingen, steht in `Reihenbild`.
+
 ## `streifen`: Papier zusammenfügen
 
 Ein Text in Streifen. Zwei, die aufeinanderfolgen, haben dieselbe Risskante: Schiebt man sie aneinander, rasten sie ein und
@@ -895,6 +915,9 @@ sonst „Das gehört nicht dazu“.
 | `handtuchschwan` | `tuch` (wischen), `oben`, `unten`, `hals`, `kopf` (alle ziehen), `schwan` (tragen; beim `warten` danach kommen drei andere dazu) |
 | `bechertablett` | `zettel` (tragen), `links`, `rechts` (klopfen), `heben` (ziehen), `tablett` (tragen); `wackler`, `stein` |
 | `kistenstapel` | `glocken`, `porzellan`, `kaese`, `buecher`, `naehmaschine`, `amboss`; `koffer` |
+| `sturmlaken` | `du`, `laken`, `alle`, `riegel` (alle ziehen), `arm` (druecken); `deck` |
+| `erstehilfe` | `schulter`, `helfer` (klopfen), `brust` (druecken), `seite` (ziehen), `decke`, `erbsen`, `wickel` (tragen), Gesichter aus `wer` und `gaeste`; `lampe`, `pfleger`, `muetze` |
+| `neonschild` | `aus`, `an` (ziehen), `wasser` (wischen), `draht`, `theodora` (tragen), `schraube` (drehen), `deckel` (ziehen); `klemme1`, `eidechse` |
 
 Neues Bild: wie bei `maschine`. In `Maschinenteil` stehen `weg` (wohin), `naehe` (wie genau man trifft) und `flecken` (was
 wegmuss). Dazu gibt es `da` (gibt es das Teil schon oder noch), `statt` (Wer den Pinsel nimmt, meint die Platte), `klang`,

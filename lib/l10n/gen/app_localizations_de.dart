@@ -11031,6 +11031,37 @@ class LDe extends L {
       'Schau sie noch einmal in Ruhe durch. Es stimmt alles.';
 
   @override
+  String get handgriff_toene_hilfe =>
+      'Tippe ein Geräusch an, um es zu hören. Dann zieh es an seinen Platz.';
+
+  @override
+  String get handgriff_toene_vorspiel =>
+      'Hör genau zu. Gleich liegt alles durcheinander.';
+
+  @override
+  String get handgriff_toene_abspielen => 'Abspielen';
+
+  @override
+  String handgriff_toene_falsch(int zahl) {
+    String _temp0 = intl.Intl.pluralLogic(
+      zahl,
+      locale: localeName,
+      other: 'Die ersten $zahl stimmen. Danach stolpert es.',
+      one: 'Das erste Geräusch stimmt. Danach stolpert es.',
+      zero: 'Schon das erste Geräusch stimmt nicht.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String handgriff_toene_tipp(int platz) {
+    return 'Dieses Geräusch kommt an Stelle $platz.';
+  }
+
+  @override
+  String get handgriff_toene_tipp_fertig => 'Es stimmt alles. Spiel es ab.';
+
+  @override
   String get handgriff_streifen_hilfe =>
       'Schieb die Streifen untereinander. Wenn zwei Kanten passen, hörst du es.';
 
