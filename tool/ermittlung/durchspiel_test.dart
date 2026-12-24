@@ -4,7 +4,8 @@
 //   KAP=geschichte_24 GERAET=handy SPRACHE=en flutter test --no-pub tool/ermittlung/durchspiel_test.dart
 // GERAET: handy, klein, quer, laptop, pc. SAAT ändert die Reihenfolge, SCHRIFT vergrößert die Schrift, BILD=1 legt zu
 // jedem Fund ein Bild nach build/bild/durchspiel/, NEUSTART=1 beendet die App mitten in Szenen, TASTEN=1 nimmt nur die
-// Tasten, die auch der Controller hat. Viele Kapitel auf einmal: tool/ermittlung/durchspielen.py
+// Tasten, die auch der Controller hat, ABGEBEN=1 löst keine Aufgabe, sondern drückt auf „Tipp“, bis jemand anders
+// übernimmt. Viele Kapitel auf einmal: tool/ermittlung/durchspielen.py
 // ignore_for_file: invalid_use_of_visible_for_testing_member
 import 'dart:convert';
 import 'dart:io';
@@ -299,6 +300,32 @@ class _Spieler {
       await warte(4);
       await pruefe();
       if (find.byType(LauschTafel).evaluate().isEmpty) return melde('der Gang beginnt nicht');
+      if (Platform.environment['ABGEBEN'] != null) {
+        // Dreimal misslungen, dann geht jemand anders.
+        for (var i = 0; i < 3; i++) {
+          t.widget<LauschTafel>(find.byType(LauschTafel)).gang.onEnde!(i.isEven ? SchleichEnde.verloren : SchleichEnde.entdeckt);
+          await warte(16);
+          await lies();
+          await warte(4);
+          final st = stand.kapitel.stellen.firstWhere((s) => stand.handgriffe(s).any((h) => h.raetsel == r.id)), h = stand.handgriffe(st).firstWhere((h) => h.raetsel == r.id);
+          if (find.byType(StellenFenster).evaluate().isEmpty) {
+            karte.onZiel(stelle: st);
+            await lies();
+            await warte(6);
+          }
+          if (!await tippe(find.byKey(ValueKey('griff-${h.id}')), h.text)) return;
+          await warte(6);
+          if (i < 2) {
+            await lies();
+            await warte(4);
+            if (find.byType(LauschTafel).evaluate().isEmpty) return melde('der Gang beginnt nicht noch einmal');
+          }
+        }
+        await pruefe();
+        if (!await tippe(find.byKey(const Key('handgriff-knopf')), 'Abgeben')) return;
+        await warte(4);
+        return lies();
+      }
       t.widget<LauschTafel>(find.byType(LauschTafel)).gang.onEnde!(SchleichEnde.gelungen);
       return warte(16);
     }
@@ -307,6 +334,27 @@ class _Spieler {
     await lade(2);
     await warte(4, 300);
     await pruefe();
+    // Mit ABGEBEN=1 so, wie es jemand macht, der nicht weiterkommt: Tipps, bis jemand anders übernimmt.
+    if (Platform.environment['ABGEBEN'] != null && r.daten['handgriff'] != 'befragen') {
+      final ja = find.byKey(const Key('handgriff-knopf')), nein = find.byKey(const Key('handgriff-lieber'));
+      for (var i = 0; i < 40 && nein.evaluate().isEmpty && szene.evaluate().isNotEmpty; i++) {
+        final tipp = find.byKey(const Key('handgriff-tipp')).hitTestable();
+        if (tipp.evaluate().isNotEmpty) {
+          await t.tap(tipp, warnIfMissed: false);
+        } else if (ja.evaluate().isNotEmpty && nein.evaluate().isEmpty) {
+          await t.tap(ja.last, warnIfMissed: false);
+        }
+        await warte(2, 300);
+      }
+      if (nein.evaluate().isNotEmpty) {
+        await pruefe();
+        await tippe(ja, 'Abgeben');
+        await warte(4);
+        if (!stand.raetselGeloest(r.id)) await melde('abgegeben und trotzdem nicht gelöst');
+        return;
+      }
+      if (szene.evaluate().isEmpty) return;
+    }
     // Lösen können die Aufgaben ihre eigenen Tests; hier zählt, dass sie aufgehen und es danach weitergeht.
     t.widget<HandgriffSzene>(szene).onFertig(HandgriffErgebnis(geschafft: true, guete: 3, gefunden: r.funde.keys.toSet()));
     await warte(3);

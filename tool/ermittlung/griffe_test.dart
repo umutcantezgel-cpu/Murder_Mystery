@@ -3,7 +3,7 @@
 //   GERAET=quer,klein SPRACHE=en flutter test --no-pub tool/ermittlung/griffe_test.dart
 // KAP nennt Kapitel, NUR eine Art (`tonband`), BILD=1 legt zu jedem Fund ein Bild nach build/bild/griffe/, BILD=alle zu
 // jeder Aufgabe, SCHRIFT vergrößert die Schrift. TIPP=1 drückt nur auf „Tipp“ und „Fertig“ und nennt Aufgaben, die sich so
-// nicht lösen lassen: Wer gar nicht weiterweiß, bliebe dort stecken.
+// nicht lösen lassen: Wer gar nicht weiterweiß, bliebe dort stecken. TIPP=allein bietet dabei nicht an, sie abzugeben.
 import 'dart:convert';
 import 'dart:io';
 import 'dart:ui' as ui;
@@ -37,7 +37,7 @@ class _Platte extends AssetBundle {
 
 void main() {
   final umgebung = Platform.environment;
-  final geraete = (umgebung['GERAET'] ?? 'handy').split(','), sprache = umgebung['SPRACHE'] ?? 'de', nur = umgebung['NUR'], bild = umgebung['BILD'], tipp = umgebung['TIPP'] != null;
+  final geraete = (umgebung['GERAET'] ?? 'handy').split(','), sprache = umgebung['SPRACHE'] ?? 'de', nur = umgebung['NUR'], bild = umgebung['BILD'], tipp = umgebung['TIPP'] != null, abgeben = umgebung['TIPP'] != 'allein';
   final schrift = double.parse(umgebung['SCHRIFT'] ?? '1');
   final kapitel = umgebung['KAP']?.split(',') ?? ((jsonDecode(File('content/ermittlung/index.json').readAsStringSync()) as Map)['kapitel'] as List).cast<String>();
   final platte = _Platte();
@@ -85,6 +85,7 @@ void main() {
                   wer: switch (szene['person']) { final String p => wer(p), _ => null },
                   leute: wer,
                   onFertig: (_) => fertig = true,
+                  onAbgeben: abgeben ? () => fertig = true : null,
                   onZurueck: () {},
                 ),
               ),

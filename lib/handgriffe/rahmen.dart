@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import '../klang/klang.dart';
 import '../l10n/gen/app_localizations.dart';
 import '../stil/stil.dart';
+import 'beistand.dart';
 import 'bild/fundstuecke.dart';
 import 'vorleser.dart';
 
@@ -93,6 +94,21 @@ class HandgriffRahmen extends StatefulWidget {
 class _HandgriffRahmenState extends State<HandgriffRahmen> {
   final _fokus = FocusNode(debugLabel: 'handgriff');
 
+  /// Nach vielen Tipps fragt jemand, ob er das übernehmen soll ([Beistand]).
+  bool _bietet = false;
+
+  void _tippe() {
+    if (widget.onTipp == null || _bietet) return;
+    if (Beistand.von(context)?.zaehle() ?? false) return setState(() => _bietet = true);
+    widget.onTipp!();
+  }
+
+  void _abgeben(bool ja) {
+    setState(() => _bietet = false);
+    _fokus.requestFocus();
+    if (ja) Beistand.von(context)?.uebernimmt?.call();
+  }
+
   @override
   void initState() {
     super.initState();
@@ -105,7 +121,7 @@ class _HandgriffRahmenState extends State<HandgriffRahmen> {
   @override
   void didUpdateWidget(HandgriffRahmen alt) {
     super.didUpdateWidget(alt);
-    if (alt.auflage != null && widget.auflage == null) _fokus.requestFocus();
+    if (alt.auflage != null && widget.auflage == null && !_bietet) _fokus.requestFocus();
   }
 
   @override
@@ -115,7 +131,7 @@ class _HandgriffRahmenState extends State<HandgriffRahmen> {
   }
 
   KeyEventResult _taste(FocusNode _, KeyEvent e) {
-    if (widget.auflage != null) return KeyEventResult.ignored;
+    if (widget.auflage != null || _bietet) return KeyEventResult.ignored;
     if (widget.onTaste?.call(e) ?? false) return KeyEventResult.handled;
     if (e is! KeyDownEvent) return KeyEventResult.ignored;
     if (e.logicalKey == LogicalKeyboardKey.escape) {
@@ -123,7 +139,7 @@ class _HandgriffRahmenState extends State<HandgriffRahmen> {
       return KeyEventResult.handled;
     }
     if (e.logicalKey == LogicalKeyboardKey.keyT || e.logicalKey == LogicalKeyboardKey.keyN) {
-      widget.onTipp?.call();
+      _tippe();
       return KeyEventResult.handled;
     }
     if (e.logicalKey == LogicalKeyboardKey.keyF || e.logicalKey == LogicalKeyboardKey.keyL) {
@@ -168,7 +184,7 @@ class _HandgriffRahmenState extends State<HandgriffRahmen> {
       ),
     );
     return Actions(
-      actions: {MZurueckIntent: CallbackAction<MZurueckIntent>(onInvoke: (_) => widget.auflage == null ? widget.onZurueck() : null)},
+      actions: {MZurueckIntent: CallbackAction<MZurueckIntent>(onInvoke: (_) => widget.auflage == null && !_bietet ? widget.onZurueck() : null)},
       child: Focus(
         focusNode: _fokus,
         autofocus: true,
@@ -261,7 +277,7 @@ class _HandgriffRahmenState extends State<HandgriffRahmen> {
                             ),
                           ),
                           if (widget.onTipp != null)
-                            _Werkzeug(HandgriffWerkzeug(l.handgriff_tipp, Icons.lightbulb_outline_rounded, gewaehlt: false, onTap: widget.onTipp!), key: const Key('handgriff-tipp')),
+                            _Werkzeug(HandgriffWerkzeug(l.handgriff_tipp, Icons.lightbulb_outline_rounded, gewaehlt: false, onTap: _tippe), key: const Key('handgriff-tipp')),
                           if (widget.fertig case final f?)
                             Padding(
                               padding: const EdgeInsets.only(left: MMass.s8, right: MMass.s4),
@@ -273,7 +289,19 @@ class _HandgriffRahmenState extends State<HandgriffRahmen> {
                   ],
                 ),
               ),
-              if (widget.auflage != null) Positioned.fill(child: widget.auflage!),
+              if (widget.auflage != null)
+                Positioned.fill(child: widget.auflage!)
+              else if (_bietet)
+                Positioned.fill(
+                  child: HandgriffAuflage(
+                    titel: l.handgriff_abgeben_titel,
+                    text: l.handgriff_abgeben_text,
+                    knopf: l.handgriff_abgeben_ja,
+                    onKnopf: () => _abgeben(true),
+                    lieber: l.handgriff_abgeben_nein,
+                    onLieber: () => _abgeben(false),
+                  ),
+                ),
             ],
           ),
         ),
@@ -330,13 +358,17 @@ class _Werkzeug extends StatelessWidget {
 
 /// Eine Karte über der Szene: ein Bild im Lichtkegel, Überschrift, Text, Knopf.
 class HandgriffAuflage extends StatefulWidget {
-  const HandgriffAuflage({super.key, required this.titel, required this.knopf, required this.onKnopf, this.text = '', this.wer, this.bild, this.bildHoehe = 220, this.zettel = const []});
+  const HandgriffAuflage({super.key, required this.titel, required this.knopf, required this.onKnopf, this.text = '', this.wer, this.bild, this.bildHoehe = 220, this.zettel = const [], this.lieber, this.onLieber});
 
   final String titel, text, knopf;
 
   /// Wer [text] sagt; ohne Angabe liest ihn der Erzähler.
   final String? wer;
   final VoidCallback onKnopf;
+
+  /// Ein zweiter Knopf, der alles lässt, wie es ist. Auch „Zurück“ führt dann dorthin.
+  final String? lieber;
+  final VoidCallback? onLieber;
   final Widget? bild;
   final double bildHoehe;
 
@@ -357,6 +389,7 @@ class _HandgriffAuflageState extends State<HandgriffAuflage> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       _fokus.requestFocus();
+      if (widget.onLieber != null) _fokus.nextFocus();
       Vorleser.lies(context, widget.text, wer: widget.wer);
     });
   }
@@ -398,14 +431,22 @@ class _HandgriffAuflageState extends State<HandgriffAuflage> {
           ),
         const SizedBox(height: MMass.s24),
         MKnopf(key: const Key('handgriff-knopf'), text: widget.knopf, onPressed: _zu, gross: true),
+        if (widget.onLieber case final l?) ...[
+          const SizedBox(height: MMass.s12),
+          MKnopf(key: const Key('handgriff-lieber'), text: widget.lieber!, art: MKnopfArt.zweit, onPressed: l),
+        ],
       ],
     );
     return CallbackShortcuts(
       bindings: {
-        for (final t in handgriffDruck) SingleActivator(t): _zu,
+        // Bei zwei Knöpfen gilt der gewählte.
+        if (widget.onLieber case final l?)
+          const SingleActivator(LogicalKeyboardKey.escape): l
+        else
+          for (final t in handgriffDruck) SingleActivator(t): _zu,
       },
       child: Actions(
-        actions: {MZurueckIntent: CallbackAction<MZurueckIntent>(onInvoke: (_) => _zu())},
+        actions: {MZurueckIntent: CallbackAction<MZurueckIntent>(onInvoke: (_) => (widget.onLieber ?? _zu)())},
         child: TweenAnimationBuilder<double>(
           tween: Tween(begin: 0, end: 1),
           duration: MBewegung.normal(context),

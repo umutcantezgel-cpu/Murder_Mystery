@@ -5717,6 +5717,16 @@
   "@handgriff_tipp": {
     "description": "Handgriff: Knopf für eine kleine Hilfe"
   },
+  "handgriff_abgeben_titel": "Soll jemand anders ran?",
+  "@handgriff_abgeben_titel": {"description": "Handgriff: nach vielen Tipps die Aufgabe abgeben"},
+  "handgriff_abgeben_text": "Niemand muss alles selbst können. Jemand mit ruhiger Hand erledigt das, und die Geschichte geht weiter.",
+  "@handgriff_abgeben_text": {"description": "Handgriff: nach vielen Tipps die Aufgabe abgeben"},
+  "handgriff_abgeben_leise": "Niemand muss alles selbst können. Jemand mit leiseren Schuhen geht für dich, und du erfährst jedes Wort.",
+  "@handgriff_abgeben_leise": {"description": "Handgriff: nach drei misslungenen Versuchen beim Schleichen"},
+  "handgriff_abgeben_ja": "Ja, bitte",
+  "@handgriff_abgeben_ja": {"description": "Handgriff: nach vielen Tipps die Aufgabe abgeben"},
+  "handgriff_abgeben_nein": "Ich mache weiter",
+  "@handgriff_abgeben_nein": {"description": "Handgriff: nach vielen Tipps die Aufgabe abgeben"},
   "handgriff_zurueck": "Zurück",
   "@handgriff_zurueck": {
     "description": "Handgriff: Szene verlassen, ohne sie zu lösen"
