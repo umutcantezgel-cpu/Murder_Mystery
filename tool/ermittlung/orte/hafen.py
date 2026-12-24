@@ -267,9 +267,9 @@ def kleidung(outfit, *zubehoer):
 
 NEUE = [
     person('arne', 'Arne', 'Arne Harms', 44, 'm', 'Fährt die Frieda', 'an_der_laufplanke',
-           {'haut': '#e8b98f', 'haar': '#5b3a22', 'kopf': 'cap', 'statur': 'tall', 'schnitt': 'suit'}, '#2F5D7C', 'Hafenblau',
+           {'haut': '#e8b98f', 'haar': '#5b3a22', 'kopf': 'none', 'statur': 'tall', 'schnitt': 'suit'}, '#2F5D7C', 'Hafenblau',
            'Kommt nie zu spät zu einem Schiff. Zu allem anderen schon.')
-    | kleidung('Dunkelblauer Pullover, Ölzeugjacke, Schiffermütze'),
+    | kleidung('Dunkelblauer Pullover, Ölzeugjacke'),
     person('wiebke', 'Wiebke', 'Wiebke Tams', 58, 'w', 'Macht um vier auf', 'hinter_der_theke',
            {'haut': '#f1c9a5', 'haar': '#c98b3a', 'kopf': 'bun', 'statur': 'broad', 'schnitt': 'dress'}, '#C2572B', 'Bratfischorange',
            'Weiß von jedem, was er isst. Den Rest denkt sie sich, und meistens stimmt es.')
@@ -282,7 +282,7 @@ NEUE = [
            {'haut': '#eec3a0', 'haar': '#8d8a84', 'kopf': 'cap', 'statur': 'normal', 'schnitt': 'suit'}, '#3E4C59', 'Schiefergrau',
            'Schreibt alles auf, was schwimmt. Und seit Neuestem auch, was nicht mehr da ist.')
     | kleidung('Graue Uniformjacke, Schirmmütze', 'Klemmbrett'),
-    person('hein', 'Hein', 'Heinrich Kröger', 87, 'm', 'War vierzig Jahre Lotse', 'am_lotsenofen',
+    person('hein', 'Hein', 'Heinrich Kröger', 88, 'm', 'War vierzig Jahre Lotse', 'am_lotsenofen',
            {'haut': '#d9a27c', 'haar': '#f2efe8', 'kopf': 'beret', 'statur': 'small', 'schnitt': 'suit'}, '#6B4F3A', 'Teerbraun',
            'Schläft seit zwanzig Jahren in der mittleren Koje. Niemand hat ihm gesagt, dass er in Rente ist.')
     | kleidung('Alter Rollkragenpullover, Hosenträger'),
@@ -296,7 +296,7 @@ NEUE = [
     | kleidung('Flaggengrüner Blazer, helles Tuch', 'Kopfhörer'),
     person('zoellner', 'Herr Pfennigsdorf', 'Bernd Pfennigsdorf', 55, 'm', 'Zoll', 'hinter_dem_zoll',
            {'haut': '#efc4a2', 'haar': '#6f6a63', 'kopf': 'none', 'statur': 'slim', 'schnitt': 'suit', 'glatze': True}, '#4B6B3C', 'Zollgrün',
-           'Stempelt gern. Hat einen Papagei beschlagnahmt, der seitdem niemandem mehr geantwortet hat.')
+           'Stempelt gern. Hat einen Papagei beschlagnahmt, der seitdem so tut, als wäre er ausgestopft.')
     | kleidung('Grüne Uniformjacke, schmale Krawatte', 'Brille'),
 ]
 
@@ -307,9 +307,17 @@ BEKANNTE = [
 ]
 
 
+def mit_muetze(figuren):
+    """Milo trägt am Hafen die alte Mütze, in der „Frieda“ steht."""
+    for f in figuren:
+        if f['id'] == 'milo':
+            f['look'] = f['look'] | {'kopf' if 'kopf' in f['look'] else 'hat': 'cap'}
+    return figuren
+
+
 def main():
     schreibe_ort(
-        'hafen', raster=(40, 27), raeume=RAEUME, tueren=TUEREN, einrichtung=EINRICHTUNG, orte=ORTE, figuren=NEUE + bekannte(BEKANNTE), start='hallenmitte',
+        'hafen', raster=(40, 27), raeume=RAEUME, tueren=TUEREN, einrichtung=EINRICHTUNG, orte=ORTE, figuren=NEUE + mit_muetze(bekannte(BEKANNTE)), start='hallenmitte',
         licht='Lampen am ganzen Hafen',
         welt={'hinweis': 'Landungsbrücken in Hamburg, an einem Morgen im April.', 'aussen': ['kai', 'ponton', 'barkasse'], 'kulisse': 'hafen'},
         setting={'schauplatz': 'Die Landungsbrücken in Hamburg', 'datum': 'heute', 'darstellung': {

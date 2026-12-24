@@ -563,6 +563,7 @@ Stell alle dorthin, wo sie waren. Einer von ihnen muss ja gefahren sein.
 $ handgriff: "tathergang"
 $ figuren: ["arne", "tjark", "ohlsen", "zoellner", "rahimi"]
 $ tuer: "auf_der_bruecke_hafen"
+$ licht: "tag"
 +platz planke ort=an_der_laufplanke
 # Laufplanke
 = Gangplank
@@ -1869,7 +1870,7 @@ hein: Nein, Gesche. Ich bin gefahren.
 = No, Gesche. I took her out.
 Frau Ohlsen macht die Augen zu. Dann schlägt sie das Buch auf.
 = Mrs. Ohlsen closes her eyes. Then she opens the book.
-+personen hein=am_steuerrad ohlsen=17.5/23.5 arne=16.5/22.5 tjark=am_losen_tau zoellner=15.5/24.5 rahimi=an_der_fruehbank wiebke=13.5/24.5
++personen hein=am_steuerrad ohlsen=17.5/23.5 arne=15.5/22.5 tjark=am_losen_tau zoellner=16.5/24.5 rahimi=an_der_fruehbank wiebke=13.5/24.5
 
 // ------------------------------------------------------------- Vorkommnisse
 @ziel z_bericht16 wenn=ereignis:zurueck16 fertig=bericht

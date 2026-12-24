@@ -2660,6 +2660,7 @@
      "rahimi"
     ],
     "tuer": "auf_der_bruecke_hafen",
+    "licht": "tag",
     "plaetze": [
      {
       "ort": "an_der_laufplanke",
@@ -4026,12 +4027,12 @@
      23.5
     ],
     "arne": [
-     16.5,
+     15.5,
      22.5
     ],
     "tjark": "am_losen_tau",
     "zoellner": [
-     15.5,
+     16.5,
      24.5
     ],
     "rahimi": "an_der_fruehbank",
