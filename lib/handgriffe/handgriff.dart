@@ -93,7 +93,13 @@ enum HandgriffArt {
   lampen,
 
   /// Durch die Wand klopfen und verstehen, was zurückgeklopft wird.
-  klopfen;
+  klopfen,
+
+  /// Sternbilder am gedrehten Himmel nachziehen und daraus eine Richtung lesen.
+  sterne,
+
+  /// Mit einem Magneten an der Leine im trüben Wasser angeln.
+  magnet;
 
   static HandgriffArt? von(Object? wort) {
     for (final a in values) {

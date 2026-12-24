@@ -5325,3 +5325,512 @@ Macht die Bühne
 = Building the stage
 Burg Schartenfels über Silberhau, im Juni
 = Schartenfels Castle above Silberhau, in June
+@ort see
+Frühstücksraum
+= Breakfast room
+drei Tische
+= three tables
+Stuhl am Fenster
+= Chair by the window
+Drei Tische mit gebügelten Decken. Am Fenster steht ein Stuhl, auf den sich keiner setzt. Er wird trotzdem jeden Tag abgestaubt.
+= Three tables with ironed cloths. By the window stands a chair that nobody sits on. It gets dusted every day all the same.
+Pensionsküche
+= Guest house kitchen
+Eierkocher
+= Egg boiler
+Ein Herd, ein Eierkocher und eine Uhr, die nur bis sechs Minuten zählt. Länger dauert hier nichts.
+= A cooker, an egg boiler and a clock that only counts up to six minutes. Nothing here takes any longer.
+Diele
+= Hallway
+Ein Schlüsselbrett mit vier Haken, ein Gästebuch und ein Teppich, der Gäste schon an der Tür langsamer macht.
+= A key rack with four hooks, a guest book and a carpet that slows guests down as soon as they come in.
+Zimmer vier
+= Room four
+Bett am Fenster
+= Bed by the window
+Notenblatt
+= Sheet music
+Wollsocken
+= Woolly socks
+Das Zimmer mit der Amsel. Unter dem Fenster stehen zwei Paar Hausschuhe und warten auf nichts Besonderes.
+= The room with the blackbird. Two pairs of slippers stand under the window, waiting for nothing in particular.
+Garten am Ufer
+= Lakeside garden
+Wäscheleine
+= Washing line
+Gras bis ans Wasser und ein Apfelbaum, in dem jemand wohnt, der um fünf aufsteht.
+= Grass right down to the water, and an apple tree with a tenant who gets up at five.
+Steg
+= Jetty
+Bohlen, zwei Poller und ein Schild. Auf dem Schild steht, wer hier nicht anlegen darf.
+= Planks, two bollards and a sign. The sign says who is not allowed to moor here.
+Achterdeck
+= Aft deck
+Angelplatz
+= Fishing spot
+Hinten ist es am ruhigsten. Hier sitzen die Leute, die lieber sehen, wo sie herkommen.
+= It is quietest at the back. This is where people sit who would rather see where they have come from.
+Sonnendeck
+= Sun deck
+Liegestühle
+= Deckchairs
+Zwei Reihen Liegestühle unter Lampions. Tagsüber Sonne, abends Sterne, und beides kostet nichts extra.
+= Two rows of deckchairs under paper lanterns. Sun by day, stars by night, and no extra charge for either.
+Ruderhaus
+= Wheelhouse
+Steuerrad
+= Ship’s wheel
+Ein Steuerrad, ein Funkgerät und ein Schild: „Nicht mit dem Kapitän sprechen.“ Darunter steht: „Er antwortet sowieso nicht.“
+= A wheel, a radio and a sign: “Do not talk to the captain.” Underneath it says: “He won’t answer anyway.”
+Maschinenraum
+= Engine room
+Schiffsdiesel
+= Ship’s diesel
+Ölkannen
+= Oil cans
+Ein grüner Diesel, so groß wie ein Klavier, und genauso oft gestimmt.
+= A green diesel the size of a piano, and tuned just as often.
+Kajüte
+= Cabin
+Koje
+= Bunk
+Bordbücher
+= Logbooks
+Bullauge
+= Porthole
+Eine Koje, ein Bord mit Büchern und zwei Haken an der Wand. An einem hängt eine Jacke. Der andere ist blank geputzt.
+= A bunk, a shelf of books and two hooks on the wall. A jacket hangs on one. The other has been polished bright.
+Kombüse
+= Galley
+So schmal, dass man sich zum Umrühren absprechen muss. Es riecht nach Kaffee und Pflaumenkuchen.
+= So narrow that you have to make arrangements before you stir anything. It smells of coffee and plum cake.
+Tische
+= Tables
+Fahrplan von früher
+= Old timetable
+Tische mit kleinen Lampen und ein gerahmter Fahrplan. Eine Haltestelle darauf ist mit dem Lineal durchgestrichen.
+= Tables with small lamps, and a framed timetable. One of the stops on it has been crossed out with a ruler.
+Vordeck
+= Foredeck
+Ankerwinde
+= Anchor winch
+Bugbank
+= Bow bench
+Hier ist das Schiff zu Ende und der See fängt an. Wer hier steht, redet leiser.
+= This is where the ship ends and the lake begins. People who stand here talk more quietly.
+Ruderboot
+= Rowing boat
+zwei Riemen
+= two oars
+frische Farbe
+= fresh paint
+Grün gestrichen, und zwar vor Kurzem. Man klebt ein wenig fest, wenn man zu lange nachdenkt.
+= Painted green, and not long ago. You stick to it a little if you think for too long.
+Badeinsel
+= Bathing raft
+Leiter
+= Ladder
+Tisch für zwei
+= Table for two
+Bohlen auf vier Tonnen, mitten im See. Tagsüber springen Kinder hinunter. Nachts springt niemand.
+= Planks on four drums in the middle of the lake. Children jump off it by day. Nobody jumps at night.
+Tretschwan
+= Swan pedalo
+zwei Pedale
+= two pedals
+Postsack
+= Mailbag
+Zwei Pedale, ein Lenkrad und ein sehr langer Hals. Schneller als Gehen ist es nicht.
+= Two pedals, a steering wheel and a very long neck. It is no faster than walking.
+Tür zur Diele
+= Door to the hallway
+Tür von Zimmer vier
+= Door of room four
+Terrassentür
+= Terrace door
+Haustür der Pension
+= Front door of the guest house
+Pforte zum Steg
+= Gate to the jetty
+Pforte zum Achterdeck
+= Gate to the aft deck
+Schiebetür zum Ruderhaus
+= Sliding door to the wheelhouse
+Vordere Tür vom Ruderhaus
+= Forward door of the wheelhouse
+Schott zum Maschinenraum
+= Hatch to the engine room
+Tür zur Kajüte
+= Cabin door
+Tür zur Kombüse
+= Galley door
+Durchgang zum Salon
+= Passage to the saloon
+Niedergang
+= Companionway
+Schwingtür zum Vordeck
+= Swing door to the foredeck
+Pforte über dem Ruderboot
+= Gate above the rowing boat
+Leiter zur Badeinsel
+= Ladder to the bathing raft
+Brett zum Tretschwan
+= Plank to the swan pedalo
+Anrichte mit dem Frühstück
+= Sideboard with the breakfast
+Anrichte mit Marmeladen
+= Sideboard with jams
+Frühstückstisch
+= Breakfast table
+Klavier mit einer Vase
+= Piano with a vase
+Tisch mit dem Eierkocher
+= Table with the egg boiler
+Kühlschrank mit einem Zettel
+= Fridge with a note
+Schlüsselbrett mit vier Haken
+= Key rack with four hooks
+Empfang mit dem Gästebuch
+= Reception with the guest book
+Bank für Stiefel
+= Boot bench
+Dielenlampe
+= Hallway lamp
+Das andere Bett
+= The other bed
+Schreibtisch mit Notenpapier
+= Desk with music paper
+Sessel am Fenster zum Garten
+= Armchair by the garden window
+Nachttischlampe
+= Bedside lamp
+Apfelbaum mit der Amsel
+= Apple tree with the blackbird
+Gartenstuhl
+= Garden chair
+Wäscheleine mit vier Laken
+= Washing line with four sheets
+Rosen am Haus
+= Roses by the house
+Gartenlaterne
+= Garden lantern
+Fahrrad mit Korb
+= Bicycle with a basket
+Bank mit Blick auf den See
+= Bench with a view of the lake
+Hafenpoller, ganz blank
+= Bollard, worn quite smooth
+Hafenpoller mit einem Nest
+= Bollard with a nest
+Laterne mit dem Schild
+= Lantern with the sign
+Truhe mit den Decken
+= Chest with the blankets
+Truhe mit noch mehr Decken
+= Chest with even more blankets
+Lichtpult mit dem Tonbandgerät
+= Lighting desk with the tape recorder
+Rettungsring mit dem Namen Geduld
+= Lifebuoy with the name Patience
+Bank am Heck
+= Bench at the stern
+Seekiste der Familie Kraut
+= The Kraut family’s sea chest
+Hecklaterne
+= Stern lantern
+Hafenpoller mit einer langen Leine
+= Bollard with a long line
+Liegestuhl von Frau Doktor Pohl
+= Doctor Pohl’s deckchair
+Fernrohr an der Reling
+= Telescope at the rail
+Truhe mit Kissen
+= Chest with cushions
+Rettungsring an der Reling
+= Lifebuoy on the rail
+Steuerrad der Geduld
+= Wheel of the Patience
+Pult mit dem Schlüssel der Maschine
+= Panel with the engine key
+Kartentisch mit dem See
+= Chart table with the lake
+Hocker des Kapitäns
+= The captain’s stool
+Lampe über dem Kartentisch
+= Lamp over the chart table
+Schrank mit Flaggen
+= Cupboard full of flags
+Schiffsdiesel, grün
+= Ship’s diesel, green
+Schiffsdiesel, die andere Hälfte
+= Ship’s diesel, the other half
+Werkbank mit Öllappen
+= Workbench with oily rags
+Eimer mit Putzwolle
+= Bucket of cotton waste
+Handlampe am Haken
+= Hand lamp on a hook
+Koje des Kapitäns
+= The captain’s bunk
+Regal mit den Bordbüchern
+= Shelf with the logbooks
+Klapptisch mit einer Kerze
+= Folding table with a candle
+Kajütenlampe
+= Cabin lamp
+Theke mit Pflaumenkuchen
+= Counter with plum cake
+Bord mit sechzig Tassen
+= Shelf with sixty cups
+Kombüsenlampe
+= Galley lamp
+Tisch mit der kleinen Lampe
+= Table with the small lamp
+Tisch mit Spielkarten
+= Table with playing cards
+Bordklavier
+= Ship’s piano
+Schaukasten mit dem alten Fahrplan
+= Showcase with the old timetable
+Musterkoffer mit Anhängern
+= Sample case full of key rings
+Schiffsglocke der Geduld
+= Ship’s bell of the Patience
+Ankerwinde mit Kabeltrommel
+= Anchor winch with a cable drum
+Bank am Bug
+= Bench at the bow
+Buglaterne
+= Bow lantern
+Truhe mit Schwimmwesten
+= Chest with life jackets
+Korb mit Obst
+= Basket of fruit
+Klapptisch für zwei
+= Folding table for two
+Laterne auf der Badeinsel
+= Lantern on the bathing raft
+Truhe mit einer großen Decke
+= Chest with one big blanket
+Rettungsring
+= Lifebuoy
+Kopf vom Tretschwan
+= Head of the swan pedalo
+am Frühstück
+= at breakfast
+am Stuhl am Fenster
+= by the chair at the window
+am Klavier mit der Vase
+= at the piano with the vase
+mitten im Frühstücksraum
+= in the middle of the breakfast room
+am Eierkocher
+= at the egg boiler
+am Fenster zum Garten
+= at the garden window
+am Gartentisch
+= at the garden table
+auf dem Weg zum Steg
+= on the way to the jetty
+an der Bank am Ufer
+= at the bench on the shore
+an der Wäscheleine
+= at the washing line
+auf dem Steg
+= on the jetty
+am Schild
+= at the sign
+an den Truhen mit den Decken
+= at the blanket chests
+hinter dem Lichtpult
+= behind the lighting desk
+an der Bank am Heck
+= at the stern bench
+am Angelplatz
+= at the fishing spot
+an der Reling am Heck
+= at the stern rail
+am Poller mit der langen Leine
+= at the bollard with the long line
+an der Strickleiter
+= at the rope ladder
+mitten auf dem Achterdeck
+= in the middle of the aft deck
+am Liegestuhl von Frau Doktor Pohl
+= at Doctor Pohl’s deckchair
+mitten auf dem Sonnendeck
+= in the middle of the sun deck
+am Niedergang
+= at the companionway
+vor dem Ruderhaus
+= outside the wheelhouse
+an der Laufplanke
+= at the gangway
+am Pult mit dem Schlüssel
+= at the panel with the key
+hinter dem Steuerrad
+= behind the wheel
+am Schiffsdiesel
+= at the ship’s diesel
+an den Bordbüchern
+= at the logbooks
+an der Koje
+= at the bunk
+am Herd der Kombüse
+= at the galley stove
+am Pflaumenkuchen
+= at the plum cake
+am Tisch mit der kleinen Lampe
+= at the table with the small lamp
+am Tisch mit den Spielkarten
+= at the table with the playing cards
+am Bordklavier
+= at the ship’s piano
+am alten Fahrplan
+= at the old timetable
+am Musterkoffer
+= at the sample case
+ganz vorn am Bug
+= right at the front of the bow
+an der Bank am Bug
+= at the bow bench
+mitten auf dem Vordeck
+= in the middle of the foredeck
+an der oberen Bugbank
+= at the upper bow bench
+im Ruderboot
+= in the rowing boat
+an der Leiter zur Badeinsel
+= at the ladder to the bathing raft
+auf der Badeinsel
+= on the bathing raft
+am Tisch für zwei
+= at the table for two
+im Tretschwan
+= in the swan pedalo
+an der Truhe mit der großen Decke
+= at the chest with the big blanket
+Lampions und Laternen an Bord
+= Paper lanterns and lamps on board
+Kapitän der „Geduld“
+= Captain of the “Patience”
+Seeblau
+= Lake blue
+Fährt seit vierundvierzig Jahren im Kreis und ist damit zufrieden. Redet nur, wenn es kürzer nicht geht.
+= Has been sailing in circles for forty-four years and is content with that. Only speaks when there is no shorter way.
+Dunkelblaue Jacke mit alten Messingknöpfen, helles Hemd
+= Dark blue jacket with old brass buttons, light shirt
+Frau Sommer
+= Mrs. Sommer
+Wirtin der Pension Sommer
+= Landlady of the Sommer guest house
+Ziegelrot
+= Brick red
+Kocht die besten weichen Eier am ganzen See. War seit achtundzwanzig Jahren nicht mehr auf diesem Schiff.
+= Boils the best soft eggs on the whole lake. Has not set foot on this ship for twenty-eight years.
+Ziegelrotes Sommerkleid, graue Strickjacke
+= Brick-red summer dress, grey cardigan
+Handtasche
+= Handbag
+Macht das Licht an Bord
+= Does the lights on board
+Laternengelb
+= Lantern yellow
+Beleuchterin. Sorgt dafür, dass man alles sieht, und steht dabei immer im Dunkeln.
+= Lighting technician. Makes sure everything can be seen and always stands in the dark while doing it.
+Schwarze Arbeitshose, gelbes Hemd, Werkzeuggürtel
+= Black work trousers, yellow shirt, tool belt
+Herr Taube
+= Mr. Taube
+Handelsreisender für Schlüsselanhänger
+= Travelling salesman in key rings
+Taubengrau
+= Dove grey
+Seit einunddreißig Jahren unterwegs. Sieht gern, wo sein Auto steht.
+= On the road for thirty-one years. Likes to see where the car is parked.
+Grauer Reiseanzug, gestreifte Krawatte
+= Grey travelling suit, striped tie
+Dr. Irmgard Pohl
+= Dr. Irmgard Pohl
+Vergibt sonst Sterne
+= Usually hands out stars
+Nachtviolett
+= Night violet
+Prüft Gasthäuser für ein Reisebuch. Heute zählt sie Sterne, die sie nicht vergeben muss.
+= Inspects inns for a travel guide. Tonight she is counting stars she doesn’t have to award.
+Violetter Hosenanzug, heller Schal
+= Violet trouser suit, pale scarf
+Stoppuhr
+= Stopwatch
+Frau Winter
+= Mrs. Winter
+Zimmer vier, seit neun Jahren
+= Room four, for nine years now
+Lindgrün
+= Lime green
+Pfeift die zweite Stimme. Die erste überlässt sie der Amsel.
+= Whistles the second part. Leaves the first to the blackbird.
+Lindgrünes Kleid mit weißem Kragen
+= Lime-green dress with a white collar
+Herr Winter
+= Mr. Winter
+Nussbraun
+= Nut brown
+Pfeift auch die zweite Stimme. Behauptet seine Frau.
+= Whistles the second part too. So his wife claims.
+Nussbraune Weste, weißes Hemd
+= Nut-brown waistcoat, white shirt
+Herr Kraut
+= Mr. Kraut
+Hat für alles eine Liste
+= Has a list for everything
+Möhrenorange
+= Carrot orange
+Drei Kinder, eine Liste und kein Haken dahinter.
+= Three children, one list and not a single tick on it.
+Orange Regenjacke, kurze Hose
+= Orange rain jacket, shorts
+Angelt mit einem Magneten
+= Goes fishing with a magnet
+Flaschengrün
+= Bottle green
+Antwortet genau auf das, was man fragt. Auf mehr nicht.
+= Answers exactly what you ask. Nothing more.
+Grüner Kapuzenpulli, Gummistiefel
+= Green hoodie, wellingtons
+Magnet an einer Schnur
+= Magnet on a string
+Hält die Schnur
+= Holds the string
+Schwimmbadblau
+= Swimming-pool blue
+Hält die Schnur. Das ist die wichtigste Aufgabe, sagt seine Schwester.
+= Holds the string. That is the most important job, says his sister.
+Blaues Ringelhemd, Schwimmweste
+= Blue striped shirt, life jacket
+Ist noch gar nicht müde
+= Not tired at all yet
+Himbeerrosa
+= Raspberry pink
+Ist noch gar nicht müde. Schon seit halb acht nicht.
+= Not tired at all yet. Hasn’t been since half past seven.
+Rosa Nachthemd, Schwimmweste
+= Pink nightdress, life jacket
+Herr Böttcher
+= Mr. Böttcher
+Erster Vorsitzender vom Liederkranz
+= Chairman of the choral society
+Weinrot
+= Claret
+Singt, wenn er nervös ist. Er ist nicht allein damit, sie sind zu fünft.
+= Sings when he is nervous. He is not alone in that, there are five of them.
+Dunkelrote Vereinsjacke, weiße Handschuhe
+= Dark red club jacket, white gloves
+Trägt auch nachts aus
+= Delivers at night as well
+Auf dem See, vor der Pension Sommer
+= On the lake, off the Sommer guest house
+Ein Ausflugsschiff auf dem See, in einer Nacht im August.
+= An excursion boat on the lake, on a night in August.
+Fernrohr
+= Telescope

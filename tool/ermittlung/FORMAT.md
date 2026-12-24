@@ -24,7 +24,7 @@ Alles, was man weiß oder getan hat, ist ein Merkmal. `wenn=` nennt, was gelten 
 * Ein Satz, worum es geht.
 = One sentence on what it is about.
 ```
-`start` ist ein Ort oder Möbelstück aus `content/party/<akte>/raeume.json` oder eine Kachel `12.5/4.5`. `zeit`: `tag`, `abend`, `nacht`. `trocken` schaltet Regen und Schnee ab. `ende=` nennt Merkmale, nach denen das Kapitel endet (Vorgabe: `bericht`). `akte=ravensmoor`, wenn ein Kapitel `geschichte_01` auf der Karte einer anderen Akte spielt. `verborgen=barkasse:ereignis:zurueck` lässt einen Raum samt Möbeln und Türen auf der Karte fehlen, bis das Merkmal gilt; danach ist er da, und man kann hinein.
+`start` ist ein Ort oder Möbelstück aus `content/party/<akte>/raeume.json` oder eine Kachel `12.5/4.5`. `zeit`: `tag`, `abend`, `nacht`. `trocken` schaltet Regen und Schnee ab. `ende=` nennt Merkmale, nach denen das Kapitel endet (Vorgabe: `bericht`). `akte=ravensmoor`, wenn ein Kapitel `geschichte_01` auf der Karte einer anderen Akte spielt. `verborgen=barkasse:ereignis:zurueck` lässt einen Raum samt Möbeln und Türen auf der Karte fehlen, bis das Merkmal gilt; danach ist er da, und man kann hinein. Mehrere Räume: `verborgen=garten,steg:ereignis:da;boot:ereignis:los`.
 
 ```
 @vorspann
@@ -286,6 +286,8 @@ Was man daran versteht.
 - Schritte: `$ handgriff: "schritte"`, `$ hoerer: "halle"`, `$ weg: ["kulisse","studio","flur"]`, `$ gang: {"takt": 0.5}`, je Raum `+raum flur boden=teppich x=0 y=13 b=23 h=2` mit `# Name`, je Tür `+tuer flur nach=studio art=tuer`, dazu `+unterwegs papier2 bei=1` mit höchstens drei Wörtern. Nur ein Weg darf so klingen, das prüft `test/ermittlung/kapitel_test.dart`.
 - Lampen: `$ handgriff: "lampen"`, `$ feld: ["..#Z","#1..","..#.","A..0"]`. Genau eine Lösung, das prüft `test/handgriffe/lampen_test.dart`.
 - Klopfen: `$ handgriff: "klopfen"`, `+klopft` mit `# WER` und einem Gedanken, `+klopfe` mit `++wort gut=ja`, `# ICH` und dem, was dann geschieht.
+- Sterne: `$ handgriff: "sterne"`, `$ nord: 135` (wo Norden vom Bug aus liegt), der Reihe nach `+bild wagen`, `+pol`, `+richtung sued`, je mit `# Name` und dem Gedanken danach, bei der Richtung `! ` (warum eine andere nicht stimmt).
+- Magnet: `$ handgriff: "magnet"`, je Ding `+fang glas was=einmachglas x=62 tief=92 schwer=2 muss=ja gibt=f_x` und darunter der Gedanke dazu. Fertig, wenn alles mit `muss=ja` oben ist.
 - Schlussfrage von Funk, Wand, Geräuschen und Schritten: `+frage` mit einer Zeile, dann 2 bis 4 Mal `+antwort` (die eine mit `richtig=ja`), bei den falschen `! `, warum nicht.
 
 ## Was wohin gehört

@@ -369,6 +369,34 @@ Im Drehbuch: `+klopft` mit `# WER` und dem Gedanken dazu, `+klopfe` und darunter
 `# ICH` und dem, was dann geschieht. Die Wörter haben nur Großbuchstaben, höchstens neun, ohne Umlaute
 und ohne J, auch im Englischen.
 
+## `sterne`: Bilder am Himmel wiederfinden
+
+Man liegt auf dem Rücken und sieht nach oben. Auf dem Blatt steht ein Sternbild, wie es im Buch
+steht, am Himmel ist es gedreht und steckt zwischen anderen Sternen. Man zieht von Stern zu Stern.
+Richtige Linien bleiben, falsche verblassen. Danach kann man vom Großen Wagen aus den Polarstern
+finden (fünfmal verlängern) und daraus eine Richtung lesen: ringsum steht das Schiff mit Bug und
+Heck, und weil man auf dem Rücken liegt, ist Backbord rechts.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `titel`, `auftrag`, `ende`, `id`, `hilfen` | wie oben |
+| `nord` | wo Norden vom Bug aus liegt, in Grad im Uhrzeigersinn, in Schritten von 45 |
+| `schritte` | der Reihe nach `{bild, name, text}`, `{pol: true, name, text}` oder `{richtung, name, text, warum}` |
+
+Bilder: `wagen`, `kassiopeia`, `schwan`, `leier`, `kepheus`, `kleiner_wagen`. Richtungen: `nord`, `ost`,
+`sued`, `west`. Die Orte der Sterne sind echt, der Himmel ist der einer Nacht Mitte August.
+
+## `magnet`: im Wasser angeln
+
+Ein Magnet hängt an der Leine und folgt dem Finger. Seine Lampe zeigt nur, was nah ist, der Rest
+blinkt höchstens. Was er fasst, bleibt hängen, solange man langsam zieht: Je schwerer, desto
+langsamer, und die Leine wird rot, bevor etwas abfällt.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `titel`, `auftrag`, `ende`, `id`, `hilfen` | wie oben |
+| `funde` | `id`, `was` (wie bei der Nahaufnahme), `x` und `tief` in Prozent (96 ist der Grund, weniger hängt im Wasser), `schwer` 1 bis 3, `gross`, `farbe`, `text` und `muss` für alles, was nach oben gehört |
+
 ## `funk`: am Funkgerät suchen und mitschreiben
 
 Im Rauschen liegen Stimmen und Morsezeichen. Je näher man einem Sender kommt, desto

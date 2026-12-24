@@ -14,11 +14,13 @@ import 'klavier.dart';
 import 'klopfen.dart';
 import 'lampen.dart';
 import 'locken.dart';
+import 'magnet.dart';
 import 'nahaufnahme.dart';
 import 'reihe.dart';
 import 'scheibe.dart';
 import 'schritte.dart';
 import 'stempel.dart';
+import 'sterne.dart';
 import 'stimmprobe.dart';
 import 'tathergang.dart';
 import 'tischordnung.dart';
@@ -52,7 +54,7 @@ class HandgriffSzene extends StatelessWidget {
 
   /// Ein früher gemeldeter Zwischenstand, mit dem es weitergeht, und wohin ein
   /// neuer kommt. Das kennen die Aufgaben an der Pinnwand,
-  /// das Zahlenschloss, die Scheibe, die Tischordnung, die Karten, das Locken, die Lampen und das Klopfen.
+  /// das Zahlenschloss, die Scheibe, die Tischordnung, die Karten, das Locken, die Lampen, das Klopfen, die Sterne und der Magnet.
   final Object? stand;
   final ValueChanged<Object>? onStand;
 
@@ -85,6 +87,8 @@ class HandgriffSzene extends StatelessWidget {
         HandgriffArt.locken => Locken(szene: szene, onFertig: onFertig, onZurueck: zurueck, vorher: stand, onStand: onStand),
         HandgriffArt.lampen => Lampen(szene: szene, onFertig: onFertig, onZurueck: zurueck, vorher: stand, onStand: onStand),
         HandgriffArt.klopfen => Klopfen(szene: szene, onFertig: onFertig, onZurueck: zurueck, vorher: stand, onStand: onStand),
+        HandgriffArt.sterne => Sterne(szene: szene, onFertig: onFertig, onZurueck: zurueck, vorher: stand, onStand: onStand),
+        HandgriffArt.magnet => Magnet(szene: szene, onFertig: onFertig, onZurueck: zurueck, vorher: stand, onStand: onStand),
         _ => Nahaufnahme(szene: szene, onFertig: onFertig, onZurueck: zurueck),
       },
     );
