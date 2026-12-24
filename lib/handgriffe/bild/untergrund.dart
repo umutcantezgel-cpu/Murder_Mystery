@@ -5,24 +5,25 @@ import 'package:flutter/widgets.dart';
 import 'stift.dart';
 
 part 'untergrund_orte.dart';
+part 'untergrund_winkel.dart';
 
 /// Worauf die Spuren liegen (Feld `grund`). Gemalt wird einmal in ein Bild.
 /// [groesse] ist die Fläche in Einheiten der Szene.
 const untergruende = [
   'schreibtisch', 'dielen', 'parkett', 'teppich', 'laeufer', 'erde', 'gras', 'stein', 'pflaster', 'fliesen', 'sand', 'schnee', //
   'asphalt', 'samt', 'leinen', 'metall', 'papier', 'kork', 'wasser', //
-  'fenster', 'eisfenster', 'klavier', 'schreibmaschine', 'schrank', 'regal',
+  'fenster', 'eisfenster', 'fensterplatz', 'klavier', 'schreibmaschine', 'schrank', 'regal', 'wand', 'uhrkasten', 'muenztelefon',
 ];
 
-/// Wände um die Fläche (Feld `rahmen`): eine Schublade, ein Koffer, ein Kamin, eine Grube.
-const einfassungen = ['schublade', 'koffer', 'kiste', 'kamin', 'ofen', 'grube'];
+/// Wände um die Fläche (Feld `rahmen`): eine Schublade, ein Koffer, ein Kamin, eine Grube, ein Handschuhfach.
+const einfassungen = ['schublade', 'koffer', 'kiste', 'kamin', 'ofen', 'grube', 'handschuhfach'];
 
 class Untergrund {
   Untergrund(this.c, this.groesse, int samen, {this.farbe}) : s = Stift(c, samen);
 
   /// Oberkanten der drei Bretter im Regal, als Anteil der Höhe.
   static const borde = [0.36, 0.61, 0.855];
-  static const schrankboden = 0.87, fensterbank = 0.88;
+  static const schrankboden = 0.87, fensterbank = 0.88, wandfuss = 0.8, fensterteppich = 0.33;
 
   /// Höhe der Kleiderstange, wenn die Fläche [h] hoch ist. Ein Mantel reicht fast bis zum Boden.
   static double stange(double h) => math.max(h * 0.13, h * schrankboden - 40);
@@ -30,10 +31,15 @@ class Untergrund {
   /// Worauf Dinge an diesem Ort stehen, als Anteil der Höhe. Leer, wo man von oben schaut.
   static List<double> standflaechen(String grund) => switch (grund) {
     'regal' => borde,
-    'schrank' => const [schrankboden],
+    'schrank' || 'uhrkasten' => const [schrankboden],
+    'wand' => const [0.85],
     'fenster' || 'eisfenster' => const [fensterbank],
+    'fensterplatz' => const [fensterbank * (1 - fensterteppich)],
     _ => const [],
   };
+
+  /// Das Rückgabefach des Münztelefons.
+  static Rect muenzfach(Size g) => Rect.fromLTRB(g.width * 0.24, g.height * 0.52, g.width * 0.76, g.height * 0.92);
 
   final Canvas c;
   final Size groesse;
@@ -90,6 +96,8 @@ class Untergrund {
         _fenster(farbe ?? const Color(0xFF6B4427), frost: false);
       case 'eisfenster':
         _fenster(farbe ?? const Color(0xFF6B4427), frost: true);
+      case 'fensterplatz':
+        _fenster(farbe ?? const Color(0xFF6B4427), frost: false, boden: true);
       case 'klavier':
         _klavier(farbe ?? const Color(0xFF4A2A18));
       case 'schreibmaschine':
@@ -98,6 +106,12 @@ class Untergrund {
         _schrank(farbe ?? const Color(0xFF6B4023));
       case 'regal':
         _regal(farbe ?? const Color(0xFF6B4023));
+      case 'wand':
+        _wand(farbe ?? const Color(0xFF5B3F62));
+      case 'uhrkasten':
+        _uhrkasten(farbe ?? const Color(0xFF55321C));
+      case 'muenztelefon':
+        _muenztelefon(farbe ?? const Color(0xFF6E767E));
       default:
         _schreibtisch(farbe ?? const Color(0xFF5A351D));
     }
@@ -545,6 +559,7 @@ class Untergrund {
   void fasse(String art) {
     final d = _wandstaerke, innen = this.innen;
     wandschatten();
+    if (art == 'handschuhfach') return _handschuhfach();
     if (art == 'grube') {
       c.save();
       c.clipPath(Path()..fillType = PathFillType.evenOdd..addRect(alles)..addPath(s.klecks(innen.center, innen.width / 2 + d * 0.2, innen.height / 2 + d * 0.2, ecken: 30, unruhe: 0.04), Offset.zero));

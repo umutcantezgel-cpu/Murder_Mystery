@@ -425,6 +425,7 @@
         "person": "jonas",
         "titel": "Schuhe aus",
         "auftrag": "Jonas soll dir seine Stiefel zeigen. Bitte ihn nett.",
+        "fund": "stiefel",
         "satz": "Er hält dir die Stiefel hin, mit den Sohlen nach oben und dem Gesicht zur Seite. „Bitte“, sagt er. „Aber sag nichts zum Geruch.“",
         "schritte": [
           {"art": "ton", "text": "Jonas stellt einen Fuß hinter den anderen. „Punkt eins: Die Stiefel sind bequem. Punkt zwei: Sie bleiben an.“", "miene": "erschrocken", "antworten": [{"text": "Nur ganz kurz.", "gut": 1, "antwort": "„Kurz ist dehnbar“, sagt er. „Glaub mir, ich mache Zeitpläne.“", "miene": "ruhig"}, {"text": "Was hast du denn zu verbergen?", "gut": 0, "antwort": "„Löchrige Socken“, sagt er eisig. „Ich habe löchrige Socken zu verbergen.“", "miene": "aergerlich"}, {"text": "Ich halte dir solange die Uhr.", "gut": 2, "antwort": "Er sieht deine ausgestreckte Hand an, dann seine Uhr, dann die Stiefel. „Aber nicht verstellen“, sagt er und bindet den ersten auf.", "miene": "freundlich"}]},

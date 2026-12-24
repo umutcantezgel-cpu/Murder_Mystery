@@ -28,9 +28,11 @@ extension _Orte on Untergrund {
     c.restore();
   }
 
-  /// Fenster von innen: Nacht, Riegel, Fensterbank, Vorhänge. Bei [frost] wächst Eis aus den Ecken.
-  void _fenster(Color f, {required bool frost}) {
+  /// Fenster von innen: Nacht, Riegel, Fensterbank, Vorhänge. Bei [frost] wächst Eis aus den Ecken,
+  /// mit [boden] sieht man unten noch den Teppich davor.
+  void _fenster(Color f, {required bool frost, bool boden = false}) {
     c.drawRect(alles, _verlauf(ton(f, -0.35)));
+    final ganz = this.h, h = ganz * (boden ? 1 - Untergrund.fensterteppich : 1);
     final d = math.min(b, h) * 0.055, bank = h * 0.8;
     final aussen = Rect.fromLTRB(b * 0.09, h * 0.03, b * 0.91, bank);
     // Nacht vor der Scheibe.
@@ -41,9 +43,10 @@ extension _Orte on Untergrund {
       glas,
       Paint()..shader = const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xFF16233F), Color(0xFF2B4266), Color(0xFF6D86A6)], stops: [0, 0.6, 1]).createShader(glas),
     );
-    for (final (hoehe, farbe) in const [(0.34, Color(0xFF24395A)), (0.22, Color(0xFF182840))]) {
+    // Im Gebirge stehen Berge am Himmel, sonst nur eine niedrige Baumreihe.
+    for (final (hoehe, schritt, farbe) in [(frost ? 0.34 : 0.17, frost ? 6.0 : 2.2, const Color(0xFF24395A)), (frost ? 0.22 : 0.11, frost ? 6.0 : 1.6, const Color(0xFF182840))]) {
       final p = Path()..moveTo(glas.left, glas.bottom);
-      for (var x = glas.left; x <= glas.right + 6; x += 6) {
+      for (var x = glas.left; x <= glas.right + schritt; x += schritt) {
         p.lineTo(x, glas.bottom - glas.height * hoehe * z.zwischen(0.55, 1.1));
       }
       p
@@ -97,6 +100,14 @@ extension _Orte on Untergrund {
     c.drawRect(br.translate(0, -0.6), Paint()..color = const Color(0x88080504)..maskFilter = const MaskFilter.blur(BlurStyle.normal, 1));
     _brett(br, ton(f, 0.08));
     c.drawRect(Rect.fromLTWH(0, bank, b, 0.4), Paint()..color = const Color(0x55FFE8C4));
+    if (boden) {
+      // Unter der Bank ein Streifen Wand mit Leiste, davor der Teppich.
+      final fuss = h + ganz * 0.035, teppich = Rect.fromLTRB(0, fuss, b, ganz);
+      c.drawRect(Rect.fromLTRB(0, h, b, fuss), Paint()..shader = const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xFF120D16), Color(0xFF3A2E40)]).createShader(Rect.fromLTRB(0, h, b, fuss)));
+      const flor = Color(0xFF6A4678);
+      c.drawRect(teppich, Paint()..shader = LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [ton(flor, -0.45), flor, ton(flor, 0.06)], stops: const [0, 0.35, 1]).createShader(teppich));
+      s.koernung(Path()..addRect(teppich), (b * teppich.height * 5).round(), const Color(0x26FFFFFF), const Color(0x33000000), r: 0.16);
+    }
     // Vorhänge links und rechts.
     for (final links in const [true, false]) {
       final w = b * 0.115, r = Rect.fromLTWH(links ? 0 : b - w, 0, w, bank + h * 0.03);
