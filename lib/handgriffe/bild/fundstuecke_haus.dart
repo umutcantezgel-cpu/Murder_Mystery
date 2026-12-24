@@ -204,21 +204,7 @@ final Map<String, Fundstueck> _haus = {
       }
     }
   }),
-  'tuch': Fundstueck(22, 20, (s) {
-    final f = s.wahl(const Color(0xFF6E2434));
-    final p = s.klecks(Offset.zero, 10.6, 9.6, ecken: 11, unruhe: 0.13);
-    s.koerper(p, f, h: 0.8, tief: 0.32, kante: 0.2);
-    s.c.save();
-    s.c.clipPath(p);
-    for (var i = 0; i < 12; i++) {
-      final a = Offset(s.z.zwischen(-10, 10), s.z.zwischen(-9, 9)), b = a + Offset(s.z.zwischen(-8, 8), s.z.zwischen(-8, 8)), k = (a + b) / 2 + Offset(s.z.zwischen(-3, 3), s.z.zwischen(-3, 3));
-      final q = Path()..moveTo(a.dx, a.dy)..quadraticBezierTo(k.dx, k.dy, b.dx, b.dy);
-      s.c.drawPath(q, Paint()..style = PaintingStyle.stroke..strokeWidth = 1.5..strokeCap = StrokeCap.round..color = ton(f, -0.5).withValues(alpha: 0.35)..maskFilter = const MaskFilter.blur(BlurStyle.normal, 0.5));
-      s.c.drawPath(q.shift(const Offset(-0.7, -0.7)), Paint()..style = PaintingStyle.stroke..strokeWidth = 0.9..strokeCap = StrokeCap.round..color = ton(f, 0.4).withValues(alpha: 0.4)..maskFilter = const MaskFilter.blur(BlurStyle.normal, 0.35));
-    }
-    s.koernung(p, 400, const Color(0x12FFFFFF), const Color(0x1E000000), r: 0.08);
-    s.c.restore();
-  }, deckt: true),
+  'tuch': Fundstueck(22, 20, (s) => _hingeworfen(s, s.wahl(const Color(0xFF6E2434)), 10.6, 9.6), deckt: true),
   'kissen': Fundstueck(17, 14, (s) {
     final f = s.wahl(const Color(0xFF7B5A2E));
     final p = Path()..moveTo(-8, -6.4)..quadraticBezierTo(0, -5.2, 8, -6.4)..quadraticBezierTo(6.8, 0, 8, 6.4)..quadraticBezierTo(0, 5.4, -8, 6.4)..quadraticBezierTo(-6.8, 0, -8, -6.4)..close();
@@ -241,3 +227,71 @@ final Map<String, Fundstueck> _haus = {
     s.koerper(s.klecks(const Offset(0.8, 0), 1.2, 0.6), _gold, h: 0.2);
   }, deckt: true),
 };
+
+/// Ein hingeworfenes Tuch von [rx] mal [ry]: Von einem Knick laufen Falten zum Rand, wo es sich
+/// wellt, darin ein Saum mit Stichen.
+void _hingeworfen(Stift s, Color f, double rx, double ry) {
+  final z = s.z, dreh = z.zwischen(-0.3, 0.3), beginn = z.zwischen(0, 6);
+  const zahl = 9;
+  final falten = [for (var i = 0; i < zahl; i++) beginn + (i + z.zwischen(-0.3, 0.3)) * 2 * math.pi / zahl];
+  final knick = Offset(z.zwischen(-0.16, 0.16) * rx, z.zwischen(-0.16, 0.16) * ry);
+  // Ein Viereck mit runden Ecken, an jeder Falte steht der Rand etwas vor.
+  Offset rand(double w, [double weit = 1]) {
+    final a = w - dreh, x = math.cos(a).abs(), y = math.sin(a).abs();
+    var r = 0.88 / math.pow(math.pow(x, 3.4) + math.pow(y, 3.4), 1 / 3.4);
+    for (final q in falten) {
+      final u = (w - q + math.pi) % (2 * math.pi) - math.pi;
+      r += 0.055 * math.exp(-u * u / 0.016) - 0.018;
+    }
+    return Offset(math.cos(w) * rx, math.sin(w) * ry) * r * weit;
+  }
+
+  Path umriss(double weit) => Path()..addPolygon([for (var i = 0; i < 150; i++) rand(i * math.pi / 75, weit)], true);
+  final p = umriss(1);
+  s.koerper(p, f, h: 0.8, tief: 0.34, kante: 0.16);
+  s.c.save();
+  s.c.clipPath(p);
+  for (final (i, w) in falten.indexed) {
+    final spitze = Offset.lerp(knick, rand(w), i.isEven ? z.zwischen(0.08, 0.26) : z.zwischen(0.42, 0.6))!;
+    final ende = rand(w, 1.02), bogen = (spitze + ende) / 2 + Offset(-math.sin(w), math.cos(w)) * z.zwischen(-0.9, 0.9);
+    // Die Seite zum Licht (links oben) ist hell, die andere liegt im Schatten.
+    final hell = -math.sin(w) * -1 + math.cos(w) * -1 > 0 ? 1.0 : -1.0;
+    for (final (seite, breite, farbe, dichte) in [(-hell, 0.24, ton(f, -0.62), 0.62), (hell, 0.17, ton(f, 0.42), 0.42)]) {
+      final q = Path()
+        ..moveTo(spitze.dx, spitze.dy)
+        ..quadraticBezierTo(bogen.dx, bogen.dy, ende.dx, ende.dy);
+      final aussen = rand(w + seite * breite, 1.02);
+      q
+        ..lineTo(aussen.dx, aussen.dy)
+        ..quadraticBezierTo(bogen.dx, bogen.dy, spitze.dx, spitze.dy)
+        ..close();
+      s.c.drawPath(
+        q,
+        Paint()
+          ..color = farbe.withValues(alpha: dichte)
+          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 0.32),
+      );
+    }
+    s.c.drawPath(
+      Path()
+        ..moveTo(spitze.dx, spitze.dy)
+        ..quadraticBezierTo(bogen.dx, bogen.dy, ende.dx, ende.dy),
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 0.5
+        ..strokeCap = StrokeCap.round
+        ..color = ton(f, 0.5).withValues(alpha: 0.3)
+        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 0.26),
+    );
+  }
+  s.hauch(knick + const Offset(0.5, 0.6), 1.5, ton(f, -0.6).withValues(alpha: 0.3));
+  s.koernung(p, (rx * ry * 7).round(), const Color(0x0CFFFFFF), const Color(0x14000000), r: 0.006 * rx);
+  final saum = umriss(0.925);
+  s.linie(saum, ton(f, -0.5).withValues(alpha: 0.5), 0.12);
+  for (final m in umriss(0.955).computeMetrics()) {
+    for (var d = 0.0; d < m.length; d += 1.0) {
+      s.c.drawPath(m.extractPath(d, d + 0.5), Paint()..style = PaintingStyle.stroke..strokeWidth = 0.11..color = ton(f, 0.45).withValues(alpha: 0.55));
+    }
+  }
+  s.c.restore();
+}

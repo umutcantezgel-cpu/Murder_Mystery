@@ -1,0 +1,424 @@
+import 'dart:convert';
+
+import 'package:flutter/services.dart' show AssetBundle, rootBundle;
+import 'package:mordakte_core/mordakte_core.dart' show LookDef, Rng;
+
+import '../handgriffe/lampen_spiel.dart';
+import '../handgriffe/locken_spiel.dart';
+import '../handgriffe/rohrpost_spiel.dart';
+import '../handgriffe/schritte_spiel.dart';
+
+part 'draussen.dart';
+part 'logik.dart';
+
+typedef Json = Map<String, Object?>;
+
+/// Eine Schublade des Rätselkabinetts: Schild, ein Satz dazu und was obenauf liegt.
+class Fach {
+  const Fach(this.art, this.name, this.text, this.was, this.farbe);
+
+  /// Das Wort im Feld `handgriff` oder die Art des Kapitelrätsels.
+  final String art, name, text, was;
+  final String? farbe;
+}
+
+/// Baut frische Aufgaben: aus einer Art, einer Saat und einer Stufe immer dieselbe, auf jedem Gerät.
+///
+/// Die Texte kommen aus `content/kabinett/vorrat.json` (geschrieben in `tool/kabinett/vorrat.py`). Jede
+/// Denkaufgabe wird nachgerechnet, bis genau eine Lösung bleibt.
+class Werkstatt {
+  Werkstatt(this._j, this.sprache);
+
+  static Future<Werkstatt> laden(String sprache, [AssetBundle? bundle]) async =>
+      Werkstatt(jsonDecode(await (bundle ?? rootBundle).loadString('content/kabinett/vorrat.json')) as Json, sprache);
+
+  final Json _j;
+  final String sprache;
+
+  /// Die leichteste Stufe ist eins, die schwerste fünf.
+  static const stufen = 5;
+
+  /// Diese Arten gehen immer wieder neu.
+  late final List<String> frische = (_j['aufgaben']! as Map).keys.cast<String>().toList();
+
+  late final List<Fach> faecher = [
+    for (final e in (_j['faecher']! as Map).cast<String, Json>().entries) Fach(e.key, _t(e.value['name']), _t(e.value['text']), e.value['was']! as String, e.value['farbe'] as String?),
+  ];
+
+  Fach fach(String art) => faecher.firstWhere((f) => f.art == art);
+
+  /// Die Stammgäste des Kabinetts. Sie kommen in keiner Akte vor.
+  late final Map<String, ({String name, String text, LookDef look})> leute = {
+    for (final p in (_j['leute']! as List).cast<Json>()) p['id']! as String: (name: _t(p['name']), text: _t(p['text']), look: LookDef.fromJson(p['look']! as Map<String, dynamic>)),
+  };
+
+  // --- Texte ---
+
+  String _t(Object? paar) => (paar! as List)[sprache == 'de' ? 0 : 1] as String;
+  String _zahl(int n) => _t((_j['zahlen']! as List)[n]);
+  String _stelle(int i) => _t((_j['stellen']! as List)[i]);
+  String _an(int i) => _t((_j['an']! as List)[i]);
+
+  String _satz(Object? paar, Map<String, String> luecken) {
+    final t = _t(paar).replaceAllMapped(RegExp(r'\{(\w+)\}'), (m) => luecken[m[1]]!);
+    return t[0].toUpperCase() + t.substring(1);
+  }
+
+  Json _texte(String art) => (_j['aufgaben']! as Map)[art] as Json;
+
+  /// Die Szene für [HandgriffSzene].
+  Json baue(String art, int saat, int stufe) {
+    final r = Rng(Rng.hashString('$art.$stufe.$saat')), v = _texte(art), s = stufe.clamp(1, stufen) - 1;
+    final kopf = <String, Object?>{
+      'handgriff': const {'zuordnen': 'faeden', 'gitter': 'faeden', 'auswahl': 'stempel', 'schloss': 'zahlenschloss'}[art] ?? art,
+      'id': 'kabinett.$art.$stufe.$saat',
+      'titel': _t(r.pick(v['titel']! as List)),
+      if (v['auftrag'] != null) 'auftrag': _t(v['auftrag']),
+      'ende': _t(r.pick(v['ende']! as List)),
+      'hilfen': [for (final h in v['hilfen']! as List) _t(h)],
+    };
+    return {
+      ...kopf,
+      ...switch (art) {
+        'lampen' => _lampen(r, s),
+        'rohrpost' => _rohrpost(r, s, v),
+        'tresor' => _tresor(r, s, v),
+        'dietrich' => _dietrich(r, s),
+        'klavier' => _klavier(r, s),
+        'schloss' => _schloss(r, s, v),
+        'scheibe' => _scheibe(r, s, v),
+        'reihe' => _reihe(r, s, v),
+        'gitter' => _gitter(r, s, v),
+        'zuordnen' => _zuordnen(r, s, v),
+        'auswahl' => _auswahl(r, s, v),
+        'tischordnung' => _tischordnung(r, s, v),
+        'klopfen' => _klopfen(r, s, v),
+        'sterne' => _sterne(r, s, v),
+        'schritte' => _schritte(r, s, v),
+        'abdruck' => _abdruck(r, s, v),
+        'brief' => _brief(r, s, v),
+        'schraffur' => _schraffur(r, s, v),
+        'blindekuh' => _blindekuh(r, s, v),
+        'locken' => _locken(r, s, v),
+        'blinken' => _blinken(r, s, v),
+        'magnet' => _magnet(r, s, v),
+        'gebote' => _gebote(r, s, v),
+        'stille' => _stille(r, s, v),
+        _ => _nahaufnahme(r, s, v),
+      },
+    };
+  }
+
+  // --- Mit den Händen ---
+
+  Json _tresor(Rng r, int s, Json v) {
+    final marken = const [40, 50, 60, 80, 100][s], folge = <int>[];
+    while (folge.length < const [2, 3, 3, 4, 5][s]) {
+      final z = r.nextInt(marken);
+      if (folge.every((f) => (f - z).abs() > marken ~/ 9)) folge.add(z);
+    }
+    final dinge = [...v['inhalt']! as List]..shuffleMit(r);
+    return {
+      'folge': folge,
+      'marken': marken,
+      'farbe': r.pick(const ['5a6b78', '4c5a4a', '6b4a3e', '3f4558', '70685a']),
+      'innenfarbe': r.pick(const ['6b2430', '2f4a5c', '3d5a3c', '5a3d66']),
+      'inhalt': [
+        for (final (i, d) in dinge.take(2 + r.nextInt(2)).indexed) {'was': d, 'x': 28 + i * 23 + r.nextInt(6), 'y': 46 + r.nextInt(22), 'gross': 1.15, 'dreh': r.nextInt(50) - 25},
+      ],
+    };
+  }
+
+  Json _dietrich(Rng r, int s) => {
+    'stifte': 3 + s,
+    'schwer': const ['leicht', 'leicht', 'mittel', 'mittel', 'schwer'][s],
+    'schloss': r.pick(const ['messing', 'eisen', 'silber']),
+    'grund': r.pick(const ['dielen', 'metall', 'parkett', 'leinen']),
+  };
+
+  /// Ein Motiv, seine Antwort, das Motiv noch einmal und ein Schluss auf dem Grundton.
+  Json _klavier(Rng r, int s) {
+    const dur = [0, 2, 4, 5, 7, 9, 11], moll = [0, 2, 3, 5, 7, 8, 10];
+    final grund = 60 + r.pick<int>(const [0, 2, 5, 7, 9]), leiter = r.nextInt(3) == 0 ? moll : dur, laenge = const [5, 7, 8, 10, 12][s];
+    String ton(int stufe) {
+      final o = (stufe / 7).floor(), m = grund + leiter[stufe - o * 7] + 12 * o;
+      return '${const ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'][m % 12]}${m ~/ 12 - 1}';
+    }
+
+    final motiv = [r.pick(const [0, 2, 4])];
+    while (motiv.length < 3) {
+      final n = motiv.last + r.pick<int>(const [-2, -1, 1, 1, 2, 3]);
+      if (n >= -2 && n <= 8 && n != motiv.last) motiv.add(n);
+    }
+    final hoch = r.pick(const [-1, 1, 2]);
+    final folge = [...motiv, for (final m in motiv) m + hoch, ...motiv.reversed, for (final m in motiv) (m - hoch)].take(laenge - 1).toList();
+    // Der vorletzte Ton führt zum letzten.
+    folge[folge.length - 1] = folge[folge.length - 2] == 1 ? -1 : 1;
+    return {
+      'melodie': [for (final (i, t) in folge.indexed) '${ton(t)}${(i + 1) % 4 == 0 ? ':2' : ''}', '${ton(0)}:2'],
+      'tempo': 92 + s * 6 + r.nextInt(10),
+      'schwer': const ['leicht', 'leicht', 'mittel', 'mittel', 'schwer'][s],
+      if (r.nextInt(4) == 0) 'instrument': 'spieluhr',
+    };
+  }
+
+  Json _scheibe(Rng r, int s, Json v) {
+    // Lange Sätze verraten mehr Buchstaben, sind aber mehr zu lesen; die kurzen sind die kniffligen.
+    final alle = v['klartext']! as List, n = alle.length ~/ 5, satz = alle[(4 - s) * n + r.nextInt(n)];
+    return {
+      'text': [_t(r.pick(v['text']! as List))],
+      'klartext': _t(satz),
+      'schluessel': 3 + r.nextInt(20),
+      'grund': r.pick(const ['schreibtisch', 'leinen', 'dielen', 'kork']),
+    };
+  }
+
+  Json _brief(Rng r, int s, Json v) => {
+    'text': _t(r.pick(v['text']! as List)),
+    'teile': const [6, 8, 9, 12, 15][s],
+    'rand': r.nextInt(4) == 0 ? 'geschnitten' : 'gerissen',
+    if (s == 0) 'drehen': false,
+    if (s > 1) 'fremd': s * 2 - 3,
+    'format': r.pick(const ['hoch', 'quadrat', 'quer']),
+    'schrift': r.pick(const ['hand', 'hand', 'hand', 'maschine']),
+    'tinte': r.pick(const ['2a3350', '2a3b2e', '4a2430', '2b2622']),
+  };
+
+  /// Die Stufe ändert hier nichts: Reiben ist immer gleich leicht.
+  Json _schraffur(Rng r, int s, Json v) {
+    final z = r.pick(v['zettel']! as List) as Json, fund = z['fund']! as List;
+    return {
+      'text': _t(z['text']),
+      'gruss': z['gruss'],
+      'format': r.pick(const ['hoch', 'quadrat', 'quer']),
+      'stellen': [
+        {'id': 'fund', 'worte': _t(z['wort']), 'name': _t(fund[0]), 'text': _t(fund[1])},
+      ],
+    };
+  }
+
+  Json _blindekuh(Rng r, int s, Json v) {
+    final alle = (v['gaeste']! as Json).cast<String, Json>(), wer = [...alle.keys]..shuffleMit(r), n = const [3, 3, 4, 5, 6][s];
+    return {
+      'gaeste': [
+        for (final id in wer.take(n))
+          {
+            'id': id,
+            'text': _t(alle[id]!['text']),
+            'klang': alle[id]!['klang'],
+            'zeilen': [for (final sinn in const ['horchen', 'hand', 'aermel']) _t(r.pick(alle[id]![sinn]! as List))],
+            'pech': _t(alle[id]!['pech']),
+            'antwort': _t(alle[id]!['antwort']),
+          },
+      ],
+      'auch': wer.skip(n).take(const [0, 2, 2, 3, 2][s]).toList(),
+    };
+  }
+
+  Json _klopfen(Rng r, int s, Json v) {
+    final alle = [...v['gespraeche']! as List]..shuffleMit(r);
+    return {
+      'schritte': [
+        for (final g in alle.take(const [1, 1, 2, 2, 3][s]).cast<List<Object?>>()) ...[
+          {'hoer': _t((g[0]! as List)[0]), 'text': _t((g[0]! as List)[1])},
+          {
+            'worte': [for (final (i, w) in (g[1]! as List).cast<List<Object?>>().indexed) {'wort': _t(w[0]), 'text': _t(w[1]), if (i == 0) 'gut': true}]..shuffleMit(r),
+          },
+        ],
+      ],
+    };
+  }
+
+  Json _sterne(Rng r, int s, Json v) {
+    final bilder = (v['bilder']! as Map).cast<String, List<Object?>>(), pol = v['pol']! as List;
+    final namen = [...bilder.keys]..shuffleMit(r);
+    // Der Kleine Wagen ist blass, den findet man erst mit etwas Übung.
+    if (s < 3) namen.remove('kleiner_wagen');
+    final richtung = r.pick(const ['nord', 'ost', 'sued', 'west']);
+    return {
+      'nord': r.nextInt(8) * 45,
+      'schritte': [
+        for (final b in namen.take(const [1, 2, 2, 3, 4][s])) {'bild': b, 'name': _t(bilder[b]![0]), 'text': _t(bilder[b]![1])},
+        if (s > 1) {'pol': true, 'name': _t(pol[0]), 'text': _t(pol[1])},
+        if (s > 2) {'richtung': richtung, 'name': _t((v['richtungen']! as Map)[richtung]), 'text': _t(v['richtung']), 'warum': _t(v['warum'])},
+      ],
+    };
+  }
+
+  Json _abdruck(Rng r, int s, Json v) {
+    final namen = [...leute.keys]..shuffleMit(r);
+    final karten = namen.take(const [3, 3, 4, 5, 6][s]).toList(), n = const [1, 2, 2, 3, 3][s];
+    final taeter = [...karten]..shuffleMit(r);
+    // Ab der dritten Stufe war manchmal jemand da, den die Kartei nicht kennt.
+    final fremd = s > 1 && r.nextInt(5) < 2 ? r.nextInt(n) : -1;
+    final finger = [...v['finger']! as List]..shuffleMit(r);
+    const orte = [(34, 60), (66, 38), (50, 78)];
+    return {
+      'frage': _t(v['frage']),
+      'ding': r.pick(v['dinge']! as List),
+      'grund': r.pick(const ['schreibtisch', 'dielen', 'metall', 'leinen']),
+      'abdruecke': [
+        for (var i = 0; i < n; i++)
+          {
+            'id': 'a$i',
+            'x': orte[i].$1 + r.nextInt(7) - 3,
+            'y': orte[i].$2 + r.nextInt(7) - 3,
+            'dreh': r.nextInt(60) - 30,
+            'person': i == fremd ? 'kabinett.fremd.${r.nextInt(900)}' : 'kabinett.${taeter[i]}',
+            'name': _t(finger[i]),
+            'text': i == fremd ? _t(v['fremd']) : _satz(v['passt'], {'A': leute[taeter[i]]!.name}),
+            'anteil': const [0.95, 0.85, 0.75, 0.65, 0.55][s],
+          },
+      ],
+      'kartei': [for (final p in karten) {'id': 'kabinett.$p', 'name': leute[p]!.name, 'text': leute[p]!.text}],
+    };
+  }
+
+  Json _nahaufnahme(Rng r, int s, Json v) {
+    final laden = [...v['laden']! as List]..shuffleMit(r);
+    final gesucht = laden.first as List, funde = [...gesucht[2]! as List]..shuffleMit(r);
+    final uebrig = [for (final l in laden.skip(1)) ...(l as List)[2]! as List]..shuffleMit(r);
+    final bemerkungen = v['daneben']! as List;
+    const spalten = 4;
+    final zeilen = const [3, 4, 4, 5, 5][s], n = const [3, 4, 5, 6, 6][s];
+    // Jedes Ding bekommt ein Feld und rückt darin ein wenig umher. Zwei Felder bleiben leer.
+    final felder = [for (var i = 0; i < spalten * zeilen; i++) i]..shuffleMit(r);
+    Json lege(int feld, Object? was, double gross) => {
+      'was': was,
+      'x': (4 + 92 * (feld % spalten + 0.5 + (r.nextDouble() - 0.5) * 0.36) / spalten).round(),
+      'y': (4 + 92 * (feld ~/ spalten + 0.5 + (r.nextDouble() - 0.5) * 0.36) / zeilen).round(),
+      'gross': gross,
+      'dreh': r.nextInt(360) - 180,
+    };
+    final gross = const [1.05, 0.95, 0.9, 0.8, 0.75][s];
+    final staub = s > 2 && r.nextInt(2) == 0, dunkel = !staub && s > 1 && r.nextInt(2) == 0;
+    return {
+      'auftrag': _t(gesucht[1]),
+      'grund': r.pick(const ['dielen', 'schreibtisch', 'leinen', 'samt', 'kork', 'parkett']),
+      'rahmen': r.pick(const ['schublade', 'schublade', 'kiste', 'koffer']),
+      if (dunkel) 'licht': 'dunkel',
+      if (staub) 'belag': 'staub',
+      'funde': [
+        for (final (i, f) in funde.take(n).cast<List<Object?>>().indexed) {...lege(felder[i], f[0], gross), 'id': f[0], 'name': _t(f[1]), 'text': _t(f[2]), if (staub && i < 2) 'sicht': 'pinsel'},
+      ],
+      'dinge': [
+        for (final (i, f) in uebrig.take(spalten * zeilen - n - 2).cast<List<Object?>>().indexed) {...lege(felder[n + i], f[0], gross), 'text': _t(bemerkungen[r.nextInt(bemerkungen.length)]), 'lose': true},
+      ],
+    };
+  }
+
+  // --- Wege ---
+
+  Json _schritte(Rng r, int s, Json v) {
+    for (var versuch = 0;; versuch++) {
+      final haus = r.pick(v['haeuser']! as List) as Json, raeume = (haus['raeume']! as List).cast<List<Object?>>(), tueren = (haus['tueren']! as List).cast<List<Object?>>();
+      final breite = [for (final z in raeume) (z[3]! as num) + (z[5]! as num)].reduce((a, b) => a > b ? a : b), spiegel = r.nextInt(2) == 0;
+      final laenge = const [4, 5, 5, 6, 7][s];
+      final weg = [r.pick(raeume)[0]! as String];
+      while (weg.length < laenge) {
+        final hin = [
+          for (final t in tueren)
+            if (t[0] == weg.last) t[1]! as String else if (t[1] == weg.last) t[0]! as String,
+        ];
+        // Umkehren darf nur, wer nicht anders kann.
+        final weiter = weg.length > 1 && hin.length > 1 ? [for (final h in hin) if (h != weg[weg.length - 2]) h] : hin;
+        weg.add(r.pick(weiter));
+      }
+      final szene = {
+        'hoerer': haus['hoerer'],
+        'weg': weg,
+        'gang': {'takt': (52 + r.nextInt(22)) / 100, 'schrittweite': (60 + r.nextInt(30)) / 100, if (r.nextInt(5) == 0) 'hinkt': true},
+        'raeume': [
+          for (final z in raeume) {'id': z[0], 'name': _t(z[1]), 'boden': z[2], 'x': spiegel ? breite - (z[3]! as num) - (z[5]! as num) : z[3], 'y': z[4], 'b': z[5], 'h': z[6]},
+        ],
+        'tueren': [for (final t in tueren) {'von': t[0], 'nach': t[1], 'art': t[2]}],
+      };
+      // Es darf nur ein Weg so klingen.
+      if (versuch > 200 || SchritteSpiel(szene).gleiche().length == 1) return szene;
+    }
+  }
+
+  Json _rohrpost(Rng r, int s, Json v) {
+    final reihen = const [2, 3, 3, 3, 4][s], post = const [2, 3, 4, 5, 5][s];
+    final orte = [...v['orte']! as List]..shuffleMit(r), sachen = [...v['post']! as List]..shuffleMit(r);
+    String weiche(int reihe, int i) => reihe == reihen ? 's$i' : 'w$reihe$i';
+    final schritt = 84 / (reihen + 1);
+    double x(int reihe, int i) => 50 + (i - reihe / 2) * schritt;
+    double y(int reihe) => 90 - reihe * (70 / reihen);
+    for (;;) {
+      final weichen = [
+        for (var k = 0; k < reihen; k++)
+          for (var i = 0; i <= k; i++) {'id': weiche(k, i), 'x': x(k, i), 'y': y(k), 'links': weiche(k + 1, i), 'rechts': weiche(k + 1, i + 1), 'steht': r.nextInt(2) == 0 ? 'links' : 'rechts'},
+      ];
+      Json szene(List<Json> buechsen) => {
+        'weichen': weichen,
+        'stationen': [for (var i = 0; i <= reihen; i++) {'id': 's$i', 'name': _t(orte[i]), 'x': x(reihen, i), 'y': y(reihen)}],
+        'buechsen': buechsen,
+      };
+      Json buechse(int k, String nach) => {'nach': nach, 'name': _t((sachen[k] as List)[0]), 'text': _t((sachen[k] as List)[1])};
+      // Jemand stellt die Weichen irgendwie, und wo die Büchsen dann landen, dort sollen sie hin.
+      final soll = [for (final _ in weichen) r.nextInt(2)];
+      final probe = RohrpostSpiel(szene([for (var k = 0; k < post; k++) buechse(k, 's0')])).probe(soll);
+      final fertig = szene([for (var k = 0; k < post; k++) buechse(k, probe[k])]);
+      // Eine Weiche, an der nie etwas vorbeikommt, ist festgerostet, sonst gäbe es zwei Lösungen.
+      final spiel = RohrpostSpiel(fertig)..gestellt = [...soll];
+      spiel.zurueck();
+      final benutzt = <int>{};
+      while (!spiel.fertig) {
+        benutzt.addAll([for (final (i, _) in spiel.fahrt().weg) i]);
+        spiel.kommtAn();
+      }
+      for (final (i, w) in weichen.indexed) {
+        if (!benutzt.contains(i)) w['klemmt'] = true;
+      }
+      final p = RohrpostSpiel(fertig);
+      if (p.loesungen.length == 1 && !p.stimmt && benutzt.length >= reihen + 1 && probe.toSet().length > 1) return fertig;
+    }
+  }
+
+  Json _lampen(Rng r, int s) {
+    final (breite, hoehe) = const [(5, 5), (6, 6), (6, 7), (7, 8), (8, 9)][s];
+    for (;;) {
+      final feld = List.generate(hoehe, (_) => List.filled(breite, '.'));
+      final felsen = (breite * hoehe * (0.2 + r.nextDouble() * 0.06)).round();
+      for (var i = 0; i < felsen; i++) {
+        feld[r.nextInt(hoehe)][r.nextInt(breite)] = '#';
+      }
+      feld[0][r.nextInt(breite)] = 'Z';
+      feld[hoehe - 1][r.nextInt(breite)] = 'A';
+      LampenSpiel spiel() => LampenSpiel({'feld': [for (final z in feld) z.join()]});
+      final leer = spiel();
+      if (leer.weg.isEmpty) continue;
+      // Irgendwie aufhängen, bis alles hell ist.
+      final wo = [for (var f = 0; f < leer.felder; f++) if (leer.haken(f)) f]..shuffleMit(r);
+      for (final f in wo) {
+        if (!leer.hell(f)) leer.marken[f] = LampenSpiel.lampe;
+      }
+      if (leer.dunkel > 0) continue;
+      final fels = [for (var f = 0; f < leer.felder; f++) if (!leer.gang(f)) f]..shuffleMit(r);
+      void striche(int f, String z) => feld[f ~/ breite][f % breite] = z;
+      for (final f in fels) {
+        striche(f, '${leer.daneben(f)}');
+      }
+      bool eindeutig() => spiel().loesungen().length == 1;
+      if (!eindeutig()) continue;
+      // Je schwerer, desto weniger Striche bleiben stehen.
+      var weg = (fels.length * const [0.2, 0.35, 0.5, 0.6, 0.65][s]).round();
+      for (final f in fels) {
+        if (weg == 0) break;
+        final z = feld[f ~/ breite][f % breite];
+        striche(f, '#');
+        if (eindeutig()) {
+          weg--;
+        } else {
+          striche(f, z);
+        }
+      }
+      return {'feld': [for (final z in feld) z.join()]};
+    }
+  }
+}
+
+extension ZufallsListe<T> on List<T> {
+  void shuffleMit(Rng r) => r.shuffle(this);
+}

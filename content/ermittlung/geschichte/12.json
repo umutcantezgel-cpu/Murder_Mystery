@@ -303,7 +303,8 @@
      "text": "Bis null warten",
      "zeilen": [
       "Drei. Zwei. Marcy sieht nicht auf die Uhr. Sie sieht den Leuten zu, die auf die Uhr sehen. Eins."
-     ]
+     ],
+     "raetsel": "r_takt12"
     }
    ]
   },
@@ -316,7 +317,7 @@
    ],
    "wenn": [
     "thema:merle_trocken12",
-    "!raetsel:r_paare12"
+    "!raetsel:r_funken12"
    ],
    "handgriffe": [
     {
@@ -324,6 +325,15 @@
      "text": "Immer zwei zusammenbringen",
      "zeilen": [],
      "raetsel": "r_paare12"
+    },
+    {
+     "id": "anzuenden12",
+     "text": "Das Streichholz nehmen",
+     "zeilen": [],
+     "wenn": [
+      "raetsel:r_paare12"
+     ],
+     "raetsel": "r_funken12"
     }
    ]
   },
@@ -340,9 +350,23 @@
    ],
    "handgriffe": [
     {
+     "id": "schneiden12",
+     "text": "An der Kante entlangschneiden",
+     "zeilen": [
+      "Walter hat die ganze Zeit die Luft angehalten. Jetzt atmet er aus, und auf einmal riecht die Bergstation nach Lavendel."
+     ],
+     "gibt": [
+      "m_auf12"
+     ],
+     "raetsel": "r_auf12"
+    },
+    {
      "id": "lesen12",
      "text": "Den Brief lesen",
      "zeilen": [],
+     "wenn": [
+      "m_auf12"
+     ],
      "raetsel": "r_elsbeth12"
     }
    ]
@@ -380,9 +404,23 @@
    ],
    "handgriffe": [
     {
+     "id": "oeffnen_s12",
+     "text": "Unter dem Siegel entlang",
+     "zeilen": [
+      "Die Klappe geht auf, und der Kranich fährt mit, heil, auf einem Bein. So steht er seit über hundert Jahren. Ihn hat auch nie jemand gefragt, ob er sich setzen möchte."
+     ],
+     "gibt": [
+      "m_kranich12"
+     ],
+     "raetsel": "r_kranich12"
+    },
+    {
      "id": "lesen_s12",
      "text": "Lesen",
      "zeilen": [],
+     "wenn": [
+      "m_kranich12"
+     ],
      "raetsel": "r_seite12"
     }
    ]
@@ -583,7 +621,8 @@
      ],
      "gibt": [
       "a12_hundert"
-     ]
+     ],
+     "raetsel": "r_folie12"
     },
     {
      "id": "zu100_12",
@@ -614,7 +653,8 @@
      ],
      "gibt": [
       "m_stumpf12"
-     ]
+     ],
+     "raetsel": "r_stumpf12"
     },
     {
      "id": "ofen_12",
@@ -770,7 +810,7 @@
    ],
    "wenn": [
     "ereignis:kisten12",
-    "!raetsel:r_paare12"
+    "!raetsel:r_funken12"
    ]
   },
   {
@@ -2543,6 +2583,103 @@
  ],
  "raetsel": [
   {
+   "id": "r_takt12",
+   "art": "handgriff",
+   "titel": "Alle zusammen",
+   "text": [],
+   "hilfen": [
+    "Sieh auf den Ring um die Glocke. Klopf, wenn er bei ihr ankommt.",
+    "Lass dich von den anderen nicht durcheinanderbringen. Nur die Uhr hat recht."
+   ],
+   "geloest": [],
+   "szene": {
+    "titel": "Alle zusammen",
+    "auftrag": "Klopf im Takt der Uhr auf den Tisch, bis alle dasselbe rufen.",
+    "handgriff": "takt",
+    "von": 9,
+    "zaehler": [
+     {
+      "bild": "tuer",
+      "zahl": 9,
+      "text": "Das Foyer hört auf dich. Es war schon immer ein höfliches Foyer.",
+      "raus": "Das Foyer ist sich nicht mehr sicher."
+     },
+     {
+      "bild": "fenster",
+      "zahl": 8,
+      "text": "Jetzt ruft es auch draußen im Takt. Vierzig Kilometer weit klopft jemand mit.",
+      "raus": "Die Stadt ist wieder einen Schritt voraus."
+     },
+     {
+      "bild": "lautsprecher",
+      "zahl": 6,
+      "text": "Station drei hat Luft geholt und noch einmal von vorn angefangen. Diesmal mit allen.",
+      "raus": "Station drei ist schon wieder bei zwei."
+     }
+    ]
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_funken12",
+   "art": "handgriff",
+   "titel": "Von Hand zu Hand",
+   "text": [],
+   "hilfen": [
+    "Das Streichholz liegt neben der Schachtel. Zieh es schnell über die raue Seite.",
+    "Von da an zieht immer eine brennende Wunderkerze zu einer dunklen daneben hinüber."
+   ],
+   "geloest": [],
+   "szene": {
+    "titel": "Von Hand zu Hand",
+    "auftrag": "Ein einziges Streichholz. Von da an geht es von Hand zu Hand.",
+    "handgriff": "wunderkerzen",
+    "paare": [
+     {
+      "a": "wenk",
+      "b": "enzo",
+      "text": "Herr Wenk hält den Draht mit beiden Händen. Enzo sagt zum ersten Mal an diesem Abend nichts."
+     },
+     {
+      "a": "nothnagel",
+      "b": "burgwart",
+      "text": "„Fünf Zentimeter Abstand“, sagt Frau Nothnagel. Dann misst sie nach. „Vier geht auch.“"
+     },
+     {
+      "a": "habicht",
+      "b": "sommerfeld",
+      "text": "Herr Habicht horcht auf das Knistern. „Ungefähr ein Fis“, sagt er. Frau Sommerfeld nickt sehr höflich."
+     },
+     {
+      "a": "rosi",
+      "b": "can",
+      "text": "Can will es filmen. Dann merkt er, dass er keine Hand mehr frei hat."
+     },
+     {
+      "a": "yilmaz",
+      "b": "kubin",
+      "text": "„Sie rasselt“, sagt Frau Doktor Yilmaz. „Das ist normal“, sagt Herr Kubin. „Die soll das.“"
+     },
+     {
+      "a": "gast11",
+      "b": "petersen",
+      "text": "Herr Petersen hält sie so vorsichtig, als könnte sie es sich noch anders überlegen."
+     },
+     {
+      "a": "swantje",
+      "b": "frank",
+      "text": "Swantje macht den Mund auf und vergisst den Kommentar. Frank sieht hinein wie in ein Fenster."
+     },
+     {
+      "a": "marlies",
+      "b": "hedda",
+      "text": "„Die erste heute, die ich nicht auspusten muss“, sagt Hedda."
+     }
+    ]
+   },
+   "funde": {}
+  },
+  {
    "id": "r_paare12",
    "art": "zuordnen",
    "titel": "Wer hält mit wem?",
@@ -2572,6 +2709,26 @@
     "Herr Kubin. Er macht dasselbe mit Heizkesseln",
     "Can. Er tippt mit zwei Daumen und ohne nachzudenken"
    ]
+  },
+  {
+   "id": "r_auf12",
+   "art": "handgriff",
+   "titel": "Aufmachen",
+   "text": [],
+   "hilfen": [
+    "Nimm die Schere und zieh sie an der Linie entlang, von links nach rechts.",
+    "Wenn du zu schnell bist, bleibt sie stehen. Sie wartet auf dich."
+   ],
+   "geloest": [],
+   "szene": {
+    "titel": "Aufmachen",
+    "auftrag": "Zum ersten Mal schneidet sie etwas auf. Ganz langsam, an der Kante.",
+    "handgriff": "aufschneiden",
+    "was": "lavendel",
+    "grund": "dielen",
+    "text": "Für Walter.\nNach Feierabend\nöffnen."
+   },
+   "funde": {}
   },
   {
    "id": "r_elsbeth12",
@@ -2699,6 +2856,25 @@
    "funde": {}
   },
   {
+   "id": "r_kranich12",
+   "art": "handgriff",
+   "titel": "Der zweite Schnitt",
+   "text": [],
+   "hilfen": [
+    "Erst schräg nach unten, dann im Bogen unter dem Siegel durch, dann wieder hinauf.",
+    "Im Bogen darfst du ruhig noch langsamer sein."
+   ],
+   "geloest": [],
+   "szene": {
+    "titel": "Der zweite Schnitt",
+    "auftrag": "Führ die Schere um das Siegel herum. Der Kranich soll heil bleiben.",
+    "handgriff": "aufschneiden",
+    "was": "kranich",
+    "grund": "metall"
+   },
+   "funde": {}
+  },
+  {
    "id": "r_seite12",
    "art": "handgriff",
    "titel": "Die andere Hälfte der Urkunde",
@@ -2793,6 +2969,42 @@
    "loesung": "200"
   },
   {
+   "id": "r_folie12",
+   "art": "handgriff",
+   "titel": "Der dritte Schnitt",
+   "text": [],
+   "hilfen": [
+    "Unten links anfangen und nach oben schneiden. An der Ecke geht es nach rechts weiter."
+   ],
+   "geloest": [],
+   "szene": {
+    "titel": "Der dritte Schnitt",
+    "auftrag": "Hinauf und dann hinüber. Hedda hört zu, ob du sauber schneidest.",
+    "handgriff": "aufschneiden",
+    "was": "folie",
+    "grund": "dielen"
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_stumpf12",
+   "art": "handgriff",
+   "titel": "Falsch herum",
+   "text": [],
+   "hilfen": [
+    "Erst treten, dann drücken. Der Stein wird langsamer, wenn die Schere darauf liegt.",
+    "Zieh sie ganz durch, vom Gelenk bis zur Spitze. Beide Klingen."
+   ],
+   "geloest": [],
+   "szene": {
+    "titel": "Falsch herum",
+    "auftrag": "Quer an den Stein, bis nirgends mehr etwas blitzt.",
+    "handgriff": "schleifen",
+    "wechsel": "„Die eine kann nichts mehr“, sagt der Burgwart zufrieden. „Jetzt die andere. Sonst ist sie allein.“"
+   },
+   "funde": {}
+  },
+  {
    "id": "l_bank12",
    "titel": "Der Rest von „Danach“",
    "text": [
@@ -2877,13 +3089,14 @@
    "text": "Merle hat auf der Terrasse etwas Trockenes gefunden. Geh hinaus.",
    "hilfen": [
     "Durch das Foyer und dann durch die Glastür.",
-    "Sie steht an der Kiste mit dem Feuerwerk."
+    "Sie steht an der Kiste mit dem Feuerwerk.",
+    "Erst bekommt jeder jemanden. Dann braucht es nur noch ein Streichholz."
    ],
    "wenn": [
     "ereignis:hundert12"
    ],
    "fertig": [
-    "raetsel:r_paare12"
+    "raetsel:r_funken12"
    ]
   },
   {
@@ -3550,7 +3763,7 @@
   {
    "id": "funken12",
    "zeilen": [
-    "Merle reißt ein einziges Streichholz an. Von da an geht das Licht von Hand zu Hand, einmal rund um die Terrasse.",
+    "Ein einziges Streichholz hat gereicht. Von da an ist das Licht von Hand zu Hand gegangen, einmal rund um die Terrasse.",
     "Erst ist es sehr still. Dann fragt jemand etwas. Dann noch jemand. Es klingt wie Regen, der sich nicht sicher ist, und dann ist er es.",
     {
      "wer": "wenk",

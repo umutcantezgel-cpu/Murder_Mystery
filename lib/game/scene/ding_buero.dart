@@ -21,6 +21,8 @@ extension Bueromoebel on DingPainter {
         _teewagen(pen);
       case 'buero_vogel':
         _vogelkaefig(pen);
+      case 'buero_kabinett':
+        _raetselschrank(pen, farbe ?? pal.darkWood);
       case 'buero_kakteen':
         _kakteen(pen);
       case 'buero_schneemann':
@@ -29,6 +31,40 @@ extension Bueromoebel on DingPainter {
         return false;
     }
     return true;
+  }
+
+  /// Hoher Schrank mit zwanzig kleinen Schubladen; eine steht offen, oben liegt ein Tablett.
+  void _raetselschrank(IsoPen pen, Color holz) {
+    const u0 = 0.08, u1 = 0.92, v0 = 0.26, v1 = 0.78, oben = 1.5;
+    pen
+      ..box(u0 - 0.02, v0 - 0.02, u1 + 0.02, v1 + 0.02, 0, 0.09, shade(holz, -0.2))
+      ..box(u0, v0, u1, v1, 0.09, oben, holz, edge: withAlpha(shade(holz, 0.35), 0.5))
+      ..box(u0 - 0.04, v0 - 0.03, u1 + 0.04, v1 + 0.04, oben, oben + 0.06, shade(holz, 0.1), edge: withAlpha(shade(holz, 0.45), 0.7));
+    const messing = Color(0xFFD9AE4E), papier = Color(0xFFF3E9D2);
+    const spalten = 4, reihen = 5, b = (u1 - u0 - 0.06) / spalten, h = (oben - 0.09 - 0.06) / reihen;
+    for (var r = 0; r < reihen; r++) {
+      for (var s = 0; s < spalten; s++) {
+        final l = u0 + 0.03 + s * b + 0.012, z = 0.12 + r * h + 0.012, breit = b - 0.024, hoch = h - 0.024, m = l + breit / 2;
+        pen
+          ..frontRect(l, l + breit, z, z + hoch, v1, pen.fill(shade(holz, 0.14)))
+          ..frontRect(l, l + breit, z, z + 0.014, v1, pen.fill(shade(holz, -0.4)))
+          ..frontRect(l + 0.022, l + breit - 0.022, z + hoch * 0.46, z + hoch * 0.84, v1, pen.fill(messing))
+          ..frontRect(l + 0.032, l + breit - 0.032, z + hoch * 0.52, z + hoch * 0.78, v1, pen.fill(papier))
+          ..onFront(v1, () => pen.c.drawCircle(Offset(m, z + hoch * 0.24), 0.018, pen.fill((r + s) % 3 == 0 ? const Color(0xFFCBD0D6) : messing)));
+      }
+    }
+    // Die offene Schublade mit einem Brief darin.
+    final ol = u0 + 0.03 + b + 0.012, oz = 0.12 + 3 * h + 0.012, ob = b - 0.024, oh = h - 0.024;
+    pen
+      ..box(ol, v1, ol + ob, v1 + 0.17, oz, oz + oh, shade(holz, 0.2), edge: withAlpha(shade(holz, 0.5), 0.6))
+      ..topRect(ol + 0.02, v1 + 0.01, ol + ob - 0.02, v1 + 0.15, oz + oh, pen.fill(const Color(0xFF2F5A49)))
+      ..topRect(ol + 0.045, v1 + 0.03, ol + ob - 0.045, v1 + 0.12, oz + oh, pen.fill(papier))
+      ..frontRect(ol + 0.022, ol + ob - 0.022, oz + oh * 0.46, oz + oh * 0.84, v1 + 0.17, pen.fill(messing))
+      ..frontRect(ol + 0.032, ol + ob - 0.032, oz + oh * 0.52, oz + oh * 0.78, v1 + 0.17, pen.fill(papier))
+      // Das Tablett der Tagesrunde.
+      ..box(0.26, 0.38, 0.74, 0.66, oben + 0.06, oben + 0.085, messing, edge: withAlpha(const Color(0xFFFFE9B0), 0.8))
+      ..box(0.33, 0.46, 0.43, 0.56, oben + 0.085, oben + 0.17, const Color(0xFFB3404A))
+      ..box(0.52, 0.47, 0.64, 0.57, oben + 0.085, oben + 0.13, const Color(0xFF2E5C8A));
   }
 
   /// Tisch mit aufgeschnittenem Haus: vier Zimmer, in jedem brennt ein anderes Licht.

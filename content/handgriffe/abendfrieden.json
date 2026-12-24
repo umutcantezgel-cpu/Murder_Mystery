@@ -5,20 +5,20 @@
         "handgriff": "nahaufnahme",
         "titel": "Rüdigers Kleiderschrank",
         "auftrag": "Für eine Laube ist das viel. Räum die Socken weg.",
-        "grund": "dielen",
-        "rahmen": "schublade",
+        "grund": "schrank",
         "funde": [
-          {"id": "baum", "was": "drahtbaum", "x": 32, "y": 38, "gross": 1.4, "dreh": -14, "name": "Ein Weihnachtsbaum aus Draht", "text": "Er lag unter einem Wintermantel."},
-          {"id": "rechnung", "was": "zettel", "x": 68, "y": 66, "fakt": "f_z_ruediger", "gross": 1.2, "dreh": 6, "name": "Eine Rechnung", "text": "Über vier Fuhren Erde. Halm hat etwas daruntergeschrieben."},
-          {"id": "foto", "was": "foto", "x": 68, "y": 66, "ohne": "f_z_ruediger", "gross": 0.8, "dreh": 6, "name": "Ein Foto", "text": "Ein sehr großer Karpfen."}
+          {"id": "baum", "was": "drahtbaum", "x": 32, "y": 90, "gross": 1.2, "dreh": -4, "name": "Ein Weihnachtsbaum aus Draht", "text": "Er lag unter einem Wintermantel."},
+          {"id": "rechnung", "was": "zettel", "x": 70, "y": 90, "fakt": "f_z_ruediger", "gross": 1.2, "dreh": 6, "name": "Eine Rechnung", "text": "Über vier Fuhren Erde. Halm hat etwas daruntergeschrieben."},
+          {"id": "foto", "was": "foto", "x": 70, "y": 90, "ohne": "f_z_ruediger", "gross": 0.8, "dreh": 6, "name": "Ein Foto", "text": "Ein sehr großer Karpfen."}
         ],
         "dinge": [
-          {"was": "pelz", "lose": true, "ueber": "baum", "gross": 1.25, "farbe": "4B5548"},
-          {"was": "socken", "lose": true, "x": 65, "y": 63, "gross": 1.15},
-          {"was": "socken", "lose": true, "x": 73, "y": 70, "gross": 1.1, "farbe": "8A4A3A", "dreh": 30},
-          {"was": "socken", "lose": true, "x": 30, "y": 80, "farbe": "6E7A4A", "dreh": -20},
-          {"was": "socken", "lose": true, "x": 80, "y": 26, "farbe": "B08A3A", "dreh": 70},
-          {"was": "socken", "lose": true, "x": 54, "y": 18, "farbe": "7A5A80", "dreh": 10}
+          {"was": "mantel", "lose": true, "ueber": "baum", "gross": 1.08, "farbe": "4B5548"},
+          {"was": "mantel", "lose": true, "x": 74, "y": 30, "farbe": "7A5A3A"},
+          {"was": "socken", "lose": true, "x": 67, "y": 90, "gross": 1.15},
+          {"was": "socken", "lose": true, "x": 75, "y": 90, "gross": 1.1, "farbe": "8A4A3A", "dreh": 6},
+          {"was": "socken", "lose": true, "x": 48, "y": 90, "farbe": "6E7A4A", "dreh": -20},
+          {"was": "socken", "lose": true, "x": 90, "y": 90, "farbe": "B08A3A", "dreh": 4},
+          {"was": "socken", "lose": true, "x": 14, "y": 90, "farbe": "7A5A80", "dreh": 10}
         ]
       }
     ],
@@ -27,17 +27,16 @@
         "handgriff": "nahaufnahme",
         "titel": "Hannes’ Einmachgläser",
         "auftrag": "Kürbis, Birne, Bohne. Schieb die Gläser beiseite.",
-        "grund": "dielen",
-        "rahmen": "kiste",
+        "grund": "regal",
         "funde": [
-          {"id": "preis", "was": "anhaenger", "x": 32, "y": 40, "gross": 1.2, "dreh": -12, "name": "Ein loses Etikett", "text": "Auf der Rückseite steht ein Preis."},
-          {"id": "brief", "was": "halbblatt", "x": 68, "y": 62, "fakt": "f_z_hannes", "gross": 1, "dreh": 7, "name": "Die Abschrift eines Briefes", "text": "An das Ordnungsamt. Der Rest ist nass geworden."},
-          {"id": "einkauf", "was": "zettel", "x": 68, "y": 62, "ohne": "f_z_hannes", "gross": 1.1, "dreh": 7, "name": "Eine Einkaufsliste", "text": "Alles darauf wurde vergessen."}
+          {"id": "preis", "was": "zettel", "x": 32, "y": 40, "gross": 1.2, "dreh": -12, "name": "Ein loses Etikett", "text": "Auf der Rückseite steht ein Preis."},
+          {"id": "brief", "was": "halbblatt", "x": 70, "y": 62, "fakt": "f_z_hannes", "gross": 1, "dreh": 7, "name": "Die Abschrift eines Briefes", "text": "An das Ordnungsamt. Der Rest ist nass geworden."},
+          {"id": "einkauf", "was": "zettel", "x": 70, "y": 62, "ohne": "f_z_hannes", "gross": 1.1, "dreh": 7, "name": "Eine Einkaufsliste", "text": "Alles darauf wurde vergessen."}
         ],
         "dinge": [
-          {"was": "einmachglas", "lose": true, "x": 32, "y": 38, "gross": 1.5},
-          {"was": "einmachglas", "lose": true, "x": 66, "y": 60, "gross": 1.5, "farbe": "9AA04A"},
-          {"was": "einmachglas", "lose": true, "x": 76, "y": 66, "gross": 1.4, "farbe": "B8872E"},
+          {"was": "einmachglas", "lose": true, "x": 32, "y": 40, "gross": 1.5},
+          {"was": "einmachglas", "lose": true, "x": 66, "y": 62, "gross": 1.5, "farbe": "9AA04A"},
+          {"was": "einmachglas", "lose": true, "x": 78, "y": 62, "gross": 1.4, "farbe": "B8872E"},
           {"was": "einmachglas", "x": 50, "y": 18, "gross": 1.3, "farbe": "7A2F4A"},
           {"was": "einmachglas", "x": 84, "y": 22, "gross": 1.3, "farbe": "C79A3F"},
           {"was": "einmachglas", "x": 22, "y": 84, "gross": 1.3, "farbe": "5F7A3A"}
@@ -106,16 +105,19 @@
         "handgriff": "nahaufnahme",
         "titel": "Der Pokalschrank",
         "auftrag": "Er ist nie abgeschlossen. Leuchte über den Staub.",
-        "grund": "samt",
+        "grund": "regal",
         "licht": "dunkel",
-        "grundfarbe": "2F4A3A",
+        "grundfarbe": "4A2D1B",
         "funde": [
-          {"id": "luecke", "was": "staubrand", "x": 54, "y": 60, "sicht": "lampe", "gross": 1.7, "dreh": -6, "name": "Eine Lücke im Staub", "text": "Hier lag der Spaten."}
+          {"id": "luecke", "was": "staubstreifen", "x": 54, "y": 50, "sicht": "lampe", "gross": 1.7, "dreh": 0, "name": "Eine Lücke im Staub", "text": "Hier lag der Spaten."}
         ],
         "dinge": [
-          {"was": "pokal", "x": 22, "y": 26, "gross": 1.3},
-          {"was": "pokal", "x": 52, "y": 20, "gross": 1.1, "farbe": "C4C8CC"},
-          {"was": "pokal", "x": 82, "y": 28, "gross": 1.2}
+          {"was": "pokal", "x": 20, "y": 20, "gross": 0.95},
+          {"was": "pokal", "x": 50, "y": 20, "gross": 0.85, "farbe": "C4C8CC"},
+          {"was": "pokal", "x": 82, "y": 20, "gross": 0.95},
+          {"was": "pokal", "x": 24, "y": 90, "gross": 0.85, "farbe": "B06A3C"},
+          {"was": "pokal", "x": 60, "y": 90, "gross": 0.95},
+          {"was": "pokal", "x": 86, "y": 90, "gross": 0.8, "farbe": "C4C8CC"}
         ]
       }
     ],
@@ -197,7 +199,7 @@
         "handgriff": "nahaufnahme",
         "titel": "Das Zwergenregal",
         "auftrag": "Jeder hat ein Schild. Oder doch nicht?",
-        "grund": "dielen",
+        "grund": "regal",
         "funde": [
           {"id": "kasimir", "was": "gartenzwerg", "x": 31, "y": 48, "fakt": "f_fundort_ruediger", "gross": 0.72, "name": "Ein Zwerg ohne Schild", "text": "Die Mütze ist frisch gestrichen. Es ist Kasimir."},
           {"id": "schild", "was": "anhaenger", "x": 50, "y": 87, "ohne": "f_fundort_ruediger", "sicht": "lupe", "gross": 0.52, "name": "Ein Schild", "text": "„Angelt ohne Erlaubnis“."}

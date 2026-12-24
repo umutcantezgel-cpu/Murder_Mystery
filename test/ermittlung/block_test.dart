@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/ermittlung/block.dart';
 import 'package:mordakte/ermittlung/kapitel.dart';
+import 'package:mordakte/ermittlung/laden.dart';
 import 'package:mordakte/ermittlung/stand.dart';
+import 'package:mordakte/ermittlung/weiter.dart';
 
 import '../abend/online_hilfe.dart' show zeigeImThema;
 
@@ -37,6 +39,33 @@ void main() {
     }
     expect(find.byType(Umschlag), findsNothing);
     expect(s.hilfenGesamt, 2);
+    expect(t.takeException(), isNull);
+  });
+
+  testWidgets('Sind alle Hilfen gelesen, zeigt der letzte Umschlag den nächsten Schritt und bleibt bei ihm', (t) async {
+    final g = (await t.runAsync(() async => (await Ermittlungen.verzeichnis()).lade('geschichte_01', mitgenommen: const {})))!;
+    final s = ErmittlungsStand(g.kapitel, mitgebracht: g.mitgebracht);
+    while (s.anstehend != null) {
+      s.geschieht(s.anstehend!);
+    }
+    final ziel = s.ziele.firstWhere((z) => !s.erreicht(z));
+    while (s.mehrHilfe(ziel)) {
+      s.hilf(ziel);
+    }
+    await zeigeImThema(t, (_) => Scaffold(body: ZieleFenster(stand: s, name: (p) => 'Name von $p', onZu: () {})), groesse: const Size(360, 640));
+    await warte(t);
+    await t.ensureVisible(find.byKey(ValueKey('schritt-${ziel.id}')));
+    await warte(t, 4);
+    await t.tap(find.byKey(ValueKey('schritt-${ziel.id}')));
+    await warte(t);
+    expect(s.gefuehrt(ziel), isTrue);
+    for (var n = 0; n < 40 && !s.erreicht(ziel); n++) {
+      final z = weiter(s)!;
+      expect(find.byKey(ValueKey('schritt-${z.id}')), findsOneWidget, reason: 'Der Streifen nennt immer, was jetzt kommt');
+      z.tu();
+      await warte(t, 2);
+    }
+    expect(s.erreicht(ziel), isTrue);
     expect(t.takeException(), isNull);
   });
 

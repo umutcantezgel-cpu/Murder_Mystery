@@ -750,5 +750,36 @@
   "outfit": "suit",
   "gender": "m",
   "clothing": "Beige Windjacke über Hemd, Cowboystiefel"
+ },
+ "arne": {
+  "coat": "#2F5D7C",
+  "skin": "#e8b98f",
+  "hair": "#5b3a22",
+  "hat": "none",
+  "build": "tall",
+  "outfit": "suit",
+  "gender": "m",
+  "clothing": "Dunkelblauer Pullover, Ölzeugjacke"
+ },
+ "tjark": {
+  "coat": "#E0B341",
+  "skin": "#f0c8a8",
+  "hair": "#d9b36a",
+  "hat": "none",
+  "build": "slim",
+  "outfit": "suit",
+  "gender": "m",
+  "clothing": "Gelbe Regenjacke über Kapuzenpulli"
+ },
+ "zoellner": {
+  "coat": "#4B6B3C",
+  "skin": "#efc4a2",
+  "hair": "#6f6a63",
+  "hat": "none",
+  "build": "slim",
+  "outfit": "suit",
+  "gender": "m",
+  "clothing": "Grüne Uniformjacke, schmale Krawatte",
+  "feature": "Brille"
  }
 }

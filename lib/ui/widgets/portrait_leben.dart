@@ -205,6 +205,18 @@ class _Tafel {
     LebendesPortrait.gemalt++;
     final size = Size.square(groesse), kasten = (groesse * dichte).ceil();
     final (a, m) = maler._bereit(size);
+    // Eine große Büste ohne Rahmen läuft unten aus, sonst steht dort im Bild eine waagerechte Linie.
+    final laeuftAus = maler.kante != null && groesse >= 240;
+    void auslaufen(Canvas c) {
+      if (!laeuftAus) return;
+      c.drawRect(
+        Rect.fromLTWH(0, groesse * 0.88, groesse, groesse * 0.13),
+        Paint()
+          ..blendMode = BlendMode.dstIn
+          ..shader = ui.Gradient.linear(Offset(0, groesse * 0.88), Offset(0, groesse * 0.995), const [Color(0xFF000000), Color(0x00000000)]),
+      );
+    }
+
     ui.Image bild(void Function(Canvas) male) {
       final r = ui.PictureRecorder(), c = Canvas(r)..scale(dichte);
       male(c);
@@ -219,8 +231,11 @@ class _Tafel {
     final hintenRoh = roh(_Teil.hinten), vornRoh = roh(_Teil.vorn);
     ui.Image belichtet(ui.Image i, {bool grund = false}) => bild((c) {
       if (grund) maler._hintergrund(c, size);
+      c.save();
       c.scale(groesse / 100);
       maler._imLicht(c, size, (c) => lege(c..scale(100 / (groesse * dichte)), i), mitKante: false);
+      c.restore();
+      auslaufen(c);
     });
     hinten = belichtet(hintenRoh, grund: maler.background);
     vorn = belichtet(vornRoh);
@@ -240,8 +255,11 @@ class _Tafel {
         final r = ui.PictureRecorder();
         lege(Canvas(r)..scale(100 / (groesse * dichte)), ganz);
         final p = r.endRecording();
+        c.save();
         maler._kantenlicht(c..scale(groesse / 100), const Rect.fromLTWH(0, 0, 100, 100), p);
+        c.restore();
         p.dispose();
+        auslaufen(c);
       });
       ganz.dispose();
     }

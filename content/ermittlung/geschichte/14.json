@@ -2049,6 +2049,22 @@
      ]
     },
     {
+     "id": "enzo_plan_spaet14",
+     "frage": "Was ist heute Abend geplant?",
+     "zeilen": [
+      {
+       "wer": "enzo",
+       "text": "Um neun Musik, um zehn die Rede, um zwölf die Masken. Drei Zeilen. So einen kurzen Ablauf hatten wir noch nie. Da steht nichts von Licht und nichts von Schnee."
+      }
+     ],
+     "gibt": [
+      "f_plan14"
+     ],
+     "wenn": [
+      "!f_plan14"
+     ]
+    },
+    {
      "id": "enzo_leopold14",
      "frage": "Kanntest du Leopold Quitt?",
      "zeilen": [
@@ -3088,7 +3104,7 @@
     "titel": "Elf Sorten und eine",
     "auftrag": "Such das Glas, von dem er nicht spricht.",
     "handgriff": "nahaufnahme",
-    "grund": "dielen",
+    "grund": "regal",
     "licht": "dunkel",
     "funde": [
      {

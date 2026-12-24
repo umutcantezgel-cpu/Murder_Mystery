@@ -2,6 +2,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/handgriffe/bild/fundstuecke.dart';
+import 'package:mordakte/handgriffe/bild/untergrund.dart';
 import 'package:mordakte/handgriffe/handgriff.dart';
 import 'package:mordakte/handgriffe/nahaufnahme_spiel.dart';
 
@@ -47,6 +48,17 @@ void main() {
       expect(s.sichtbar(f), isTrue);
       s.waehle(Suchwerkzeug.hand);
       expect(s.tippe(f.ort).ding, f, reason: 'die Lampe liegt noch da');
+    });
+
+    test('Ein Abdruck im Licht lässt sich ohne Umweg antippen, im Dunkeln erst beim zweiten Mal', () {
+      for (final (weit, gleich) in const [(9.0, true), (60.0, false)]) {
+        final s = spiel(gartenSzene), f = fund(s, 'schuh');
+        // Die Lampe liegt schon da, bewegt wurde noch nichts.
+        s.lampe = f.ort + Offset(0, weit);
+        expect(s.tippe(f.ort).folge == Tippfolge.fund, gleich);
+        // Spätestens jetzt steht sie genau darüber.
+        expect(s.tippe(f.ort).ding, f);
+      }
     });
 
     test('Unter Sand wird frei, was man wirklich gepinselt hat', () {
@@ -162,5 +174,59 @@ void main() {
     await t.sendKeyEvent(LogicalKeyboardKey.escape);
     expect(zurueck, isTrue);
     await t.pumpWidget(const SizedBox());
+  });
+
+  test('Im Regal steht alles auf einem Brett, auch nach dem Verschieben', () {
+    final s = NahaufnahmeSpiel({
+      'handgriff': 'nahaufnahme',
+      'titel': 'Regal',
+      'grund': 'regal',
+      'funde': [
+        {'id': 'zettel', 'was': 'zettel', 'x': 40, 'y': 40, 'name': 'Zettel', 'text': 'Unter dem Glas.'},
+      ],
+      'dinge': [
+        {'was': 'einmachglas', 'lose': true, 'ueber': 'zettel', 'gross': 1.4},
+      ],
+    });
+    const f = Size(105, 59);
+    s.vermesse(f, const Rect.fromLTWH(2, 8, 101, 42));
+    final bretter = [for (final a in Untergrund.borde) a * f.height];
+    double unten(SuchDing d) => d.ort.dy + d.halbeHoehe;
+    expect(unten(s.funde.single), closeTo(bretter[1], 0.5));
+    final glas = s.decken.single;
+    expect(unten(glas), closeTo(bretter[1], 0.5));
+    expect(s.verdeckt(s.funde.single), isTrue);
+    // Zur Seite und etwas hoch: Es fällt auf dasselbe Brett zurück, der Zettel liegt frei.
+    expect(s.druecke(glas.ort), isTrue);
+    s.bewege(glas.ort + const Offset(40, -4));
+    s.lasse();
+    expect(unten(glas), closeTo(bretter[1], 0.5));
+    expect(s.verdeckt(s.funde.single), isFalse);
+  });
+
+  test('Im Schrank hängen Mäntel an der Stange, der Fund liegt darunter auf dem Boden', () {
+    for (final f in const [Size(105, 59), Size(60, 130)]) {
+      final s = NahaufnahmeSpiel({
+        'handgriff': 'nahaufnahme',
+        'titel': 'Schrank',
+        'grund': 'schrank',
+        'funde': [
+          {'id': 'buendel', 'was': 'buendel', 'x': 40, 'y': 60, 'name': 'Bündel', 'text': 'Papier.'},
+        ],
+        'dinge': [
+          {'was': 'pelzmantel', 'lose': true, 'ueber': 'buendel'},
+        ],
+      });
+      s.vermesse(f, Rect.fromLTWH(2, f.height * 0.14, f.width - 4, f.height * 0.7));
+      final fund = s.funde.single, mantel = s.decken.single;
+      expect(fund.ort.dy + fund.halbeHoehe, closeTo(f.height * Untergrund.schrankboden, 0.5));
+      expect(s.verdeckt(fund), isTrue, reason: '$f');
+      final hoehe = mantel.ort.dy;
+      expect(s.druecke(mantel.ort), isTrue);
+      s.bewege(mantel.ort + const Offset(30, 12));
+      s.lasse();
+      expect(mantel.ort.dy, hoehe, reason: 'Er gleitet auf der Stange.');
+      expect(s.verdeckt(fund), isFalse, reason: '$f');
+    }
   });
 }

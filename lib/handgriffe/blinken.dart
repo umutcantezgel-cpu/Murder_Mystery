@@ -138,7 +138,11 @@ class _BlinkenState extends AufgabeZustand<Blinken> {
     if (_an) {
       final vor = _seit;
       _seit = math.max(_seit + dt, _stoppuhr.elapsedMicroseconds / 1e6);
-      if (vor < BlinkenSpiel.lang && _seit >= BlinkenSpiel.lang) Haptics.light();
+      if (vor < BlinkenSpiel.lang && _seit >= BlinkenSpiel.lang) {
+        // Ab hier ist es ein langes Licht. Am PC gibt es dafür nur dieses Ticken.
+        Klang.instanz.spiele('regung_taste', laut: 0.6);
+        Haptics.light();
+      }
     }
     _hell += ((_an || ende ? 1.0 : 0.0) - _hell) * math.min(1, dt * 22);
     _fahrt += (_soll - _fahrt) * math.min(1, dt * 0.7);
@@ -169,7 +173,7 @@ class _BlinkenState extends AufgabeZustand<Blinken> {
     _stoppuhr
       ..reset()
       ..start();
-    Klang.instanz.spiele('licht', laut: 0.7);
+    Klang.instanz.spiele('lampen_an', laut: 0.7);
     Haptics.light();
     melde(null);
     lebe();
@@ -194,7 +198,7 @@ class _BlinkenState extends AufgabeZustand<Blinken> {
       Klang.instanz.spiele('pech', laut: 0.35);
       melde(lang ? l.handgriff_blinken_zulang(b) : l.handgriff_blinken_zukurz(b), sekunden: 7);
     } else {
-      Klang.instanz.spiele('schalter', laut: 0.4);
+      Klang.instanz.spiele('lampen_aus', laut: 0.6);
       if (gut == true) {
         Haptics.medium();
         Klang.instanz.spiele('stift', laut: 0.5);

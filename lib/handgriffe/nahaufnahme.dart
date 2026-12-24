@@ -285,7 +285,12 @@ class _Bilder {
             z.hauch(Offset(z.z.zwischen(0, spiel.flaeche.width), z.z.zwischen(0, spiel.flaeche.height)), z.z.zwischen(4, 14), i.isEven ? const Color(0x33E8DECC) : const Color(0x22504030));
           }
         } else {
-          Untergrund(c, spiel.flaeche, samen + 5, farbe: belag == 'asche' ? const Color(0xFF56524F) : null).male(belag == 'asche' ? 'sand' : belag);
+          final g = Untergrund(c, spiel.flaeche, samen + 5);
+          // Was in einer Kiste liegt, bedeckt ihre Wände nicht.
+          final rahmen = spiel.szene.text('rahmen'), inKiste = rahmen.isNotEmpty && rahmen != 'grube';
+          if (inKiste) c.clipRect(g.innen);
+          g.male(belag);
+          if (inKiste) g.wandschatten();
         }
       }, u);
     }

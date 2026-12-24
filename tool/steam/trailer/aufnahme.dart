@@ -12,6 +12,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../../bild/store_werkbank.dart';
 import 'einblendung.dart';
+import 'spielszenen.dart';
 import 'szenen.dart';
 
 const _bild = Size(1920, 1080), _rate = 30;
@@ -34,20 +35,20 @@ void main() {
   setUpAll(() => werkbankEinrichten(sprache));
 
   for (final name in namen) {
-    final szene = szenen[name];
+    final szene = szenen[name] ?? spielszenen[name];
     testWidgets('Aufnahme $name', timeout: const Timeout(Duration(minutes: 20)), (t) async {
-      if (szene == null) fail('SZENE fehlt oder ist unbekannt: ${szenen.keys.join(', ')}');
+      if (szene == null) fail('SZENE fehlt oder ist unbekannt: ${[...szenen.keys, ...spielszenen.keys].join(', ')}');
       // Wie das Windows-Programm: vergrößerte Oberfläche, Tasten statt Joystick.
       debugDefaultTargetPlatformOverride = TargetPlatform.windows;
       // Vor der Aufnahme negativ: Dann steht noch keine Zeile im Bild.
       final zeit = ValueNotifier<double>(-1);
       final w = Werkbank(t, sprache, groesse: _bild / szene.faktor, faktor: szene.faktor,
-          huelle: (kind) => Einblendung(zeit: zeit, zeilen: ohneText ? const [] : szene.zeilen, sprache: sprache, akte: szene.akte, fahrt: szene.fahrt, child: kind));
+          huelle: (kind) => Einblendung(zeit: zeit, zeilen: ohneText || szene.tun == null ? const [] : szene.zeilen, sprache: sprache, akte: szene.akte, fahrt: szene.fahrt, child: kind));
       Ablauf? jeBild;
       if (szene.tun case final tun?) {
         jeBild = await tun(w);
       } else {
-        await w.zeige(Schlussbild(zeit: zeit, held: _held, sprache: sprache));
+        await w.zeige(Schlussbild(zeit: zeit, held: _held, sprache: sprache, unter: szene.zeilen.firstOrNull));
         await t.runAsync(() => precacheImage(_held, w.rahmen.currentContext!));
       }
 

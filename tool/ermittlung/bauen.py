@@ -3,9 +3,11 @@
 
 Drehbuch: tool/ermittlung/<akte>/<nr>.txt (Deutsch und Englisch nebeneinander, Format in
 tool/ermittlung/FORMAT.md). Ergebnis: content/ermittlung/<akte>/<nr>.json, die englische
-Tafel content/sprachen/en/ermittlung_<akte>.json und content/ermittlung/index.json.
+Tafel content/sprachen/en/ermittlung_<akte>.json, content/ermittlung/index.json und
+content/ermittlung/raetsel.json (alle Rätsel für das Rätselkabinett).
 
     python3 tool/ermittlung/bauen.py            alles bauen und prüfen
+    python3 tool/ermittlung/bauen.py --pruefen  nichts schreiben, nur melden, welche Datei nicht zu ihrem Drehbuch passt
     python3 tool/ermittlung/bauen.py siegel_02  nur dieses Kapitel ausführlich prüfen (gebaut wird alles)
 """
 import itertools
@@ -131,7 +133,7 @@ class Drehbuch:
         if zeichen == '!' and teil.typ == 'karte' and any(w == 'handgriff' and 'wenden' in t for _, w, t in b.texte):
             return teil  # die Rückseite einer Karte, auch mehrere Zeilen
         if zeichen == '!' and not teil.worte_text('!') and (
-                teil.typ in ('schnipsel', 'person', 'antwort', 'schweigen', 'gast') or teil.typ == 'moment' and wer
+                teil.typ in ('schnipsel', 'person', 'antwort', 'schweigen', 'gast', 'zaehler', 'leitung') or teil.typ == 'moment' and wer
                 or teil.typ == 'ding' and any(w == 'handgriff' and 'geraeusche' in t for _, w, t in b.texte)):
             return teil
         return teil if teil.typ == 'moment' and wer else b
@@ -300,6 +302,14 @@ def handgriff(d, b, felder, kapitel):
                 raise Fehler(f'Zeile {t.nr}: `+gast {t.id}` braucht drei `- `-Zeilen: Horchen, Hand, Ärmel')
             szene.setdefault('gaeste', []).append({'id': t.id, 'text': titel(t), 'klang': t.werte['klang'], 'zeilen': t.worte_text('-'), 'pech': zusammen(d, t.worte_text('!')), 'antwort': zusammen(d, t.worte_text('>'))})
             continue
+        if t.typ == 'paar' and szene['handgriff'] == 'wunderkerzen':
+            # `+paar wenk mit=enzo`, darunter, was geschieht, wenn ihre Wunderkerze angeht
+            szene.setdefault('paare', []).append({'a': t.id, 'b': t.werte['mit'], 'text': zusammen(d, zeilen) if zeilen else ''})
+            continue
+        if t.typ == 'zaehler' and szene['handgriff'] == 'takt':
+            # `+zaehler tuer zahl=9`, darunter, was geschieht, wenn sie mitzählen, und mit `! `, wenn sie wieder herausfallen
+            szene.setdefault('zaehler', []).append({'bild': t.id, 'zahl': int(t.werte.get('zahl', 9)), 'text': zusammen(d, zeilen) if zeilen else ''} | ({'raus': zusammen(d, t.worte_text('!'))} if t.worte_text('!') else {}))
+            continue
         if t.typ in ('gast', 'marke'):
             # `tischordnung`: `+gast petersen` (unbekannte mit `# Name`), `+marke tuer bei=0,1` mit `# Tür`
             e = {'id': t.id} | ({'name': titel(t)} if t.worte_text('#') else {})
@@ -378,6 +388,24 @@ def handgriff(d, b, felder, kapitel):
                 szene |= dict(zip(('tafel', 'tafel_rest'), zeilen))
             else:
                 szene['ausgerollt'] = zusammen(d, zeilen)
+            continue
+        if t.typ in ('leitung', 'anschluss') and szene['handgriff'] == 'vermittlung':
+            # `+leitung crane nach=foyer` mit `# Schild`, darunter, was man hört, und mit `! `, was geschieht, wenn es stimmt. Ohne `nach`
+            # wartet der Anrufer. `+anschluss foyer`, darunter, was dort ein falscher Anrufer auslöst; ohne `# ` hat er kein Schild.
+            e = {'id': t.id, 'name': titel(t) if t.worte_text('#') else ''}
+            if t.typ == 'leitung':
+                e |= {'ruf': zusammen(d, zeilen)} | ({'nach': t.werte['nach']} if 'nach' in t.werte else {}) | ({'gut': zusammen(d, t.worte_text('!'))} if t.worte_text('!') else {})
+            else:
+                e['falsch'] = zusammen(d, zeilen) if zeilen else ''
+            szene.setdefault('leitungen' if t.typ == 'leitung' else 'anschluesse', []).append(e)
+            continue
+        if t.typ == 'kurbel':
+            # `vermittlung`: Danach ruft man selbst an. Darunter, was jemand dazu sagt.
+            szene['kurbel'] = zusammen(d, zeilen)
+            continue
+        if t.typ == 'wechsel':
+            # `schleifen`: was jemand sagt, wenn die erste Klinge stumpf ist
+            szene['wechsel'] = zusammen(d, zeilen)
             continue
         if t.typ in ('ton', 'gesicht', 'schweigen'):
             szene.setdefault('schritte', []).append(gespraechsschritt(d, t))
@@ -658,6 +686,10 @@ def lies(d, id_):
     aus['raetsel'] = []
     for b in d.alle('raetsel'):
         aus['raetsel'].append(raetsel(d, b, id_))
+    for b in d.alle('schluss'):
+        # Im Notizbuch lässt sich erst ab zwei Karten etwas verbinden.
+        if len(set(liste(b.id))) < 2:
+            raise Fehler(f'Zeile {b.nr}: @schluss braucht mindestens zwei Fakten')
     aus['schluesse'] = [b.nimm({'aus': liste(b.id), 'zeilen': b.zeilen()}, 'gibt') for b in d.alle('schluss')]
     aus['ziele'] = [b.nimm({'id': b.id, 'text': titel(b), 'hilfen': b.worte_text('?')}, 'wenn', 'fertig') for b in d.alle('ziel')]
     aus['dinge'] = []
@@ -863,7 +895,9 @@ def pruefe(k, orte, raeume, dinge, figuren, bleibende, ausfuehrlich):
     f += [f'Thema „{x}“ gibt es zweimal' for x in sorted(set(doppelt)) if doppelt.count(x) > 1]
     for g in k.get('gespraeche', []):
         for t in g['themen']:
-            if f'thema:{t["id"]}' not in getan:
+            # Wer es vorher versäumt hat, kann es hier nachholen: `wenn=!f_x gibt=f_x`.
+            nachgeholt = any(f'!{x}' in t.get('wenn', []) for x in t.get('gibt', []))
+            if not nachgeholt and f'thema:{t["id"]}' not in getan:
                 f.append(f'Thema „{t["id"]}“ kommt nie dran')
     for z in k.get('ziele', []):
         if not gilt(z.get('fertig'), da):
@@ -938,8 +972,19 @@ def stellungen(k, r):
     return f
 
 
+def schreibe(ziel, text):
+    """Mit `--pruefen` bleibt die Datei, wie sie ist, und wird nur gemeldet, wenn sie nicht zum Drehbuch passt."""
+    if not PRUEFEN:
+        ziel.write_text(text, encoding='utf-8')
+    elif not ziel.exists() or ziel.read_text(encoding='utf-8') != text:
+        ABWEICHEND.append(ziel.relative_to(WURZEL))
+
+
+PRUEFEN, ABWEICHEND = '--pruefen' in sys.argv, []
+
+
 def main():
-    nur = sys.argv[1] if len(sys.argv) > 1 else None
+    nur = '' if PRUEFEN else sys.argv[1] if len(sys.argv) > 1 else None
     folge = json.loads((QUELLEN / 'reihenfolge.json').read_text(encoding='utf-8'))
     da = {f'{p.parent.name}_{p.stem}': p for p in QUELLEN.glob('*/[0-9][0-9].txt')}
 
@@ -995,13 +1040,22 @@ def main():
         schlecht += len(f)
         ziel = ZIEL / id_.rsplit('_', 1)[0] / f'{id_.rsplit("_", 1)[1]}.json'
         ziel.parent.mkdir(parents=True, exist_ok=True)
-        ziel.write_text(json.dumps(k, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+        schreibe(ziel, json.dumps(k, ensure_ascii=False, indent=1) + '\n')
         gebaut[id_] = k
     for a, t in tafeln.items():
-        (TAFELN / f'ermittlung_{a}.json').write_text(json.dumps({'format': 'sprachtafel/1', 'sprache': 'en', 'akte': f'ermittlung_{a}', 'texte': dict(sorted(t.items()))}, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
-    (ZIEL / 'index.json').write_text(json.dumps({'kapitel': kapitel, 'uebersicht': uebersicht, 'bleibende': bleibende, 'folgen': folgen(gebaut), 'orte': sorted(o.name for o in (ZIEL / 'orte').glob('*') if o.is_dir())}, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+        schreibe(TAFELN / f'ermittlung_{a}.json', json.dumps({'format': 'sprachtafel/1', 'sprache': 'en', 'akte': f'ermittlung_{a}', 'texte': dict(sorted(t.items()))}, ensure_ascii=False, indent=1) + '\n')
+    # Das Rätselkabinett zählt und nennt die Rätsel, ohne ein Kapitel zu lesen: Kennung, Art, Titel. Gänge laufen in der
+    # Spielwelt und gehören nicht hinein.
+    raetsel = {
+        k: [[r['id'], r['szene']['handgriff'] if r['art'] == 'handgriff' else r['art'], r['titel'], tafeln[k.rsplit('_', 1)[0]].get(r['titel'], r['titel'])] for r in gebaut[k].get('raetsel', []) if r['art'] != 'schleichen']
+        for k in kapitel
+    }
+    schreibe(ZIEL / 'raetsel.json', '{\n' + ',\n'.join(f' {json.dumps(k)}: {json.dumps(v, ensure_ascii=False)}' for k, v in raetsel.items()) + '\n}\n')
+    schreibe(ZIEL / 'index.json', json.dumps({'kapitel': kapitel, 'uebersicht': uebersicht, 'bleibende': bleibende, 'folgen': folgen(gebaut), 'orte': sorted(o.name for o in (ZIEL / 'orte').glob('*') if o.is_dir())}, ensure_ascii=False, indent=1) + '\n')
     print(f'{len(kapitel)} Kapitel, etwa {summe / 60:.1f} Stunden')
-    sys.exit(1 if schlecht else 0)
+    for z in ABWEICHEND:
+        print(f'{z} passt nicht zum Drehbuch: dort ändern, dann python3 tool/ermittlung/bauen.py')
+    sys.exit(1 if ABWEICHEND or schlecht and not PRUEFEN else 0)
 
 
 def folgen(kapitel):

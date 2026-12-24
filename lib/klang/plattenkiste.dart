@@ -122,6 +122,8 @@ const platten = [
   Platte('sieben_b', 'Klasse sieben b', Color(0xFF5FA08C), kapitel: 'geschichte_21', rueckseite: 'Achtundzwanzig Sätze', rueckstueck: 'achtundzwanzig_saetze', zugabe: 'Da ist er', zugabestueck: 'da_ist_er'),
   Platte('alle_lachen', 'Alle lachen über', Color(0xFFC98A5B), kapitel: 'geschichte_22', rueckseite: 'Das freie Ende', rueckstueck: 'freies_ende', zugabe: 'Guten Abend, alle zehn', zugabestueck: 'alle_zehn'),
   Platte('mit_mir', 'Und meine Laterne mit', Color(0xFFE0A24A), kapitel: 'geschichte_23', rueckseite: 'Vierzehn Fuhren', rueckstueck: 'vierzehn_fuhren', zugabe: 'Angekommen', zugabestueck: 'angekommen'),
+  Platte('ohne_absender', 'Ohne Absender', Color(0xFFE3B21C), kapitel: 'geschichte_24', rueckseite: 'Achtundzwanzig Lampen', rueckstueck: 'achtundzwanzig', zugabe: 'Ein Wort', zugabestueck: 'ein_wort'),
+  Platte('zwoelf_karten', 'Zwölf Karten', Color(0xFFF4EAD5), kapitel: 'geschichte_24', rueckseite: 'Die längste Nacht', rueckstueck: 'laengste_nacht', zugabe: 'Längsseits', zugabestueck: 'laengsseits'),
   // Aus der Altstadt.
   Platte('beschattung', 'Dreißig Schritte Abstand', Color(0xFF8C8FA8), kapitel: 'beschattung:mittwoch'),
   Platte('altstadt', 'Linie drei', Color(0xFFD9A441), kapitel: 'altstadt', rueckseite: 'Zweiundzwanzig Laternen', rueck: 'abend', zugabe: 'Ein Schirm zu viel', zugabestueck: 'altstadt_regen'),
