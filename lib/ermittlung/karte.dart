@@ -10,6 +10,7 @@ import '../game/iso_math.dart';
 import '../game/scene/ding_oeffnung.dart';
 import '../game/szenen_erweiterung.dart';
 import '../game/welt_szene.dart';
+import '../klang/geschichte.dart' show dingKlingt;
 import '../l10n/sprache.dart';
 import '../party/daten.dart';
 import '../party/karten_quelle.dart';
@@ -352,7 +353,9 @@ class ErmittlungsKarte extends WeltSzene implements GefuehrteSzene, SzenenEbenen
     final d = _still || entsorgt ? null : _dinge[(x, y)];
     if (d == null) return;
     final e = stand.benutze(d.id);
-    if (e.zeilen.isNotEmpty || e.neu.isNotEmpty) onDing?.call(e);
+    if (e.zeilen.isEmpty && e.neu.isEmpty) return;
+    if (!stand.verschlossen(d.id)) dingKlingt(stand.kapitel.id, d.id);
+    onDing?.call(e);
   }
 
   // --- Eingabe -----------------------------------------------------------------

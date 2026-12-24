@@ -8749,5 +8749,301 @@
    "laut": 0.8,
    "halt": 2700
   }
+ ],
+ "geschichte_16": [
+  {
+   "de": "Der Schaffner locht eine Fahrkarte",
+   "en": "The guard punches a ticket",
+   "klang": "szene_lochzange",
+   "laut": 0.9,
+   "halt": 2400
+  },
+  {
+   "de": "Dann knackt es, und man hört nichts mehr.",
+   "en": "Then there is a crackle, and nothing more is heard.",
+   "klang": "szene_lautsprecherknackt",
+   "laut": 1,
+   "halt": 1900
+  },
+  {
+   "de": "Oben knackt der Lautsprecher.",
+   "en": "Up above the loudspeaker crackles.",
+   "klang": "szene_lautsprecheran",
+   "laut": 0.9,
+   "halt": 1300
+  },
+  {
+   "de": "wieder an. Zweimal.",
+   "en": "on again. Twice.",
+   "klang": "szene_lichtzweimal",
+   "laut": 0.9,
+   "halt": 3000
+  },
+  {
+   "de": "fliegen Krähen auf.",
+   "en": "crows fly up.",
+   "klang": "szene_kraehenhoch",
+   "laut": 0.8,
+   "halt": 3200
+  },
+  {
+   "de": "bis auf den Hering.",
+   "en": "except for the herring.",
+   "klang": "szene_neunfische",
+   "laut": 0.5,
+   "halt": 1900
+  },
+  {
+   "de": "Und aus.",
+   "en": "And goes off.",
+   "klang": "stille",
+   "laut": 1,
+   "halt": 800
+  },
+  {
+   "de": "Man hört die Lampe summen.",
+   "en": "You can hear the lamp humming.",
+   "klang": "stille",
+   "laut": 1,
+   "halt": 1100
+  },
+  {
+   "de": "Er quietscht kein bisschen.",
+   "en": "It doesn’t squeak at all.",
+   "klang": "stille",
+   "laut": 1,
+   "halt": 700
+  },
+  {
+   "de": "Sie pustet, bis die Tinte trocken ist.",
+   "en": "She blows on it until the ink is dry.",
+   "klang": "szene_tintetrocken",
+   "laut": 0.9,
+   "halt": 4200
+  },
+  {
+   "de": "Um zehn vor sechs tutet es zwischen den Speichern.",
+   "en": "At ten to six there is a hoot between the warehouses.",
+   "klang": "szene_friedakommt",
+   "laut": 1,
+   "halt": 4300
+  },
+  {
+   "de": "Tjark fängt die Leine",
+   "en": "Tjark catches the line",
+   "klang": "szene_leinefest",
+   "laut": 0.8,
+   "halt": 2700
+  },
+  {
+   "de": "dass man die Kanne von Herrn Rahimi hört.",
+   "en": "that you can hear Mr. Rahimi’s teapot.",
+   "klang": "szene_einschenken",
+   "laut": 0.35,
+   "halt": 1700
+  },
+  {
+   "de": "Dann schlägt sie das Buch auf.",
+   "en": "Then she opens the book.",
+   "klang": "stille",
+   "laut": 1,
+   "halt": 700
+  },
+  {
+   "de": "Enzo zieht den Stecker der Lampe über dem Tisch.",
+   "en": "Enzo unplugs the lamp above the table.",
+   "klang": "szene_minutedunkel",
+   "laut": 1,
+   "halt": 8800
+  },
+  {
+   "de": "Sie schneidet es genau in der Mitte durch, von oben bis unten, sehr gerade.",
+   "en": "She cuts it exactly down the middle, from top to bottom, very straight.",
+   "klang": "szene_eihaelften",
+   "laut": 1,
+   "halt": 2300
+  },
+  {
+   "de": "Der Lautsprecher knackt.",
+   "en": "The loudspeaker crackles.",
+   "klang": "szene_lautsprecheran",
+   "laut": 0.9,
+   "halt": 1200
+  },
+  {
+   "de": "läutet jemand die Glocke.",
+   "en": "somebody rings the bell.",
+   "klang": "szene_schiffsglocke",
+   "laut": 0.8,
+   "halt": 2600
+  },
+  {
+   "de": "Milo zieht fest.",
+   "en": "Milo pulls it tight.",
+   "klang": "szene_knotenhaelt",
+   "laut": 1,
+   "halt": 1900
+  },
+  {
+   "de": "Eine Weile sagt keiner etwas.",
+   "en": "For a while nobody says anything.",
+   "klang": "stille",
+   "laut": 1,
+   "halt": 1600
+  },
+  {
+   "de": "Als der Zug anfährt",
+   "en": "As the train pulls out",
+   "klang": "szene_triebwagenan",
+   "laut": 0.5,
+   "halt": 2300
+  },
+  {
+   "de": "Dann holt sie Luft.",
+   "en": "Then it takes a breath.",
+   "klang": "szene_lautsprecheratem",
+   "laut": 1,
+   "halt": 1500
+  },
+  {
+   "de": "Marlies hebt den linken Teller hoch",
+   "en": "Marlies lifts the left plate",
+   "klang": "szene_tellerhoch",
+   "laut": 0.9,
+   "halt": 3000
+  },
+  {
+   "de": "Sie liest auch den Streifen.",
+   "en": "She reads the strip as well.",
+   "klang": "stille",
+   "laut": 1,
+   "halt": 1300
+  },
+  {
+   "de": "Der Frachter tutet.",
+   "en": "The freighter sounds its horn.",
+   "klang": "szene_frachterantwortet",
+   "laut": 1,
+   "halt": 4400
+  },
+  {
+   "de": "Immer wenn sie umblättert, klappert sie, und er duckt sich.",
+   "en": "Whenever it flips over it rattles, and he ducks.",
+   "klang": "szene_tafelblaettert",
+   "laut": 0.8,
+   "halt": 2600
+  },
+  {
+   "de": "rollt eine Schnur auf, die schon aufgerollt ist.",
+   "en": "winding up a piece of string that is already wound up.",
+   "klang": "szene_schnurrollt",
+   "laut": 1,
+   "halt": 2200
+  },
+  {
+   "de": "Er rollt die Schnur wieder ab.",
+   "en": "He unwinds the string again.",
+   "klang": "szene_schnurrollt",
+   "laut": 0.9,
+   "halt": 2200
+  },
+  {
+   "de": "Er macht einen Knoten in seinen Ärmel.",
+   "en": "He ties a knot in his sleeve.",
+   "klang": "szene_knotenhaelt",
+   "laut": 0.5,
+   "halt": 1500
+  },
+  {
+   "de": "Dahinter wendet eine große Frau neun Fische auf einmal.",
+   "en": "Behind it a tall woman is turning nine fish at once.",
+   "klang": "szene_neunfische",
+   "laut": 0.8,
+   "halt": 2700
+  },
+  {
+   "de": "Der Mann dahinter schenkt dir ein",
+   "en": "The man behind it pours you a glass",
+   "klang": "szene_einschenken",
+   "laut": 0.6,
+   "halt": 2300
+  },
+  {
+   "de": "macht der ausgestopfte Papagei ein Auge auf.",
+   "en": "the stuffed parrot opens one eye.",
+   "klang": "stille",
+   "laut": 1,
+   "halt": 700
+  },
+  {
+   "de": "stempelt vorsichtshalber ein leeres Blatt.",
+   "en": "stamps a blank sheet of paper",
+   "klang": "stempel",
+   "laut": 0.8,
+   "halt": 900
+  },
+  {
+   "de": "Er antwortet nicht.",
+   "en": "It doesn’t answer.",
+   "klang": "stille",
+   "laut": 1,
+   "halt": 1500
+  },
+  {
+   "de": "Er quietscht beim Drehen.",
+   "en": "It squeaks when you turn it.",
+   "klang": "szene_kartenstaender",
+   "laut": 0.9,
+   "halt": 2300
+  },
+  {
+   "de": "schiebt den Riegel zurück und reicht dir ein Fernrohr.",
+   "en": "pushes back the bolt and hands you a telescope.",
+   "klang": "szene_giebelklappe",
+   "laut": 0.8,
+   "halt": 3400
+  },
+  {
+   "de": "dass die Spinne umzieht.",
+   "en": "that the spider moves out.",
+   "klang": "szene_spinnezieht",
+   "laut": 1,
+   "halt": 3400
+  },
+  {
+   "de": "Der Ponton hebt sich, einen Finger breit, dann noch einen.",
+   "en": "The pontoon rises by a finger’s width, then by another.",
+   "klang": "szene_pontonhebt",
+   "laut": 0.9,
+   "halt": 5400
+  },
+  {
+   "de": "Der Deckel springt auf.",
+   "en": "The lid springs open.",
+   "klang": "szene_kofferspringt",
+   "laut": 0.9,
+   "halt": 2000
+  },
+  {
+   "de": "der jetzt doch ein bisschen quietscht.",
+   "en": "which does squeak a little now after all.",
+   "klang": "szene_drehstuhl",
+   "laut": 1,
+   "halt": 1700
+  },
+  {
+   "de": "Draußen kreischt etwas, das vielleicht eine Möwe ist.",
+   "en": "Outside something screeches that might be a seagull.",
+   "klang": "szene_moewe",
+   "laut": 0.6,
+   "halt": 1900
+  },
+  {
+   "de": "Milo hat auf dem Kai mit Kreide einen Strich gezogen.",
+   "en": "Milo has drawn a line on the quay in chalk.",
+   "klang": "szene_kreide",
+   "laut": 0.7,
+   "halt": 1300
+  }
  ]
 }

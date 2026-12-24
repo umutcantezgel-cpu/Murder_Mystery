@@ -39,16 +39,85 @@ void _moewe(Bus b, double ab, double g, double lage, {int lacher = 0, double hoc
   }
 }
 
-/// Ein Schiff sagt, dass es da ist. Tief, zweistimmig, und die ganze Stadt sagt
-/// danach kurz nichts.
-Probe _schiffshorn(double dauer, double f, {double rau = 0.3}) {
-  final p = Float64List(_n(dauer + 0.8)), a = Schwinger(), c = Schwinger(0.4), dumpf = Filter.tief(620), brust = Filter.band(230, q: 1.2);
-  for (var i = 0; i < p.length; i++) {
-    final s = i / musikRate, u = f * (0.94 + 0.06 * weich(s / 0.5)) * (1 - 0.05 * weich((s - dauer) / 0.5));
-    final x = a.saege(u) + 0.8 * c.saege(u * 1.498) + rau * a.saege(u * 0.5);
-    p[i] = (dumpf.schritt(x) + 0.7 * brust.schritt(x)) * weich(s / 0.22) * weich((dauer + 0.35 - s) / 0.35);
+/// Niedrigwasser. Der Strom ist sehr weit weg, der Schlick knistert vor sich
+/// hin, und zwischen den Speichern warten ein paar Krähen höflich.
+Bus atmoHafenebbe() {
+  final n = _n(52), z = KlangZufall(4111), wind = RingKurve(z, n, 9), weg = RingKurve(z, n, 6);
+  final b = _bett(n, z, [() => Filter.tief(420), () => Filter.hoch(55)], gleich: 0.4, huelle: (i) => 0.075 * (0.5 + 0.6 * weg.bei(i)));
+  b.addiere(_bett(n, z, [() => Filter.band(1300, q: 0.5)], gleich: 0.2, huelle: (i) => 0.045 * math.pow(wind.bei(i), 1.6)));
+  // Tausend winzige Türen im Schlick: Sie gehen auf, sobald das Wasser fort ist.
+  final schlick = Bus(n), dichte = RingKurve(z, n, 12);
+  _tropfen(schlick, z, jeSekunde: 34, fMin: 1900, fMax: 6200, staerke: 0.13, t60: 0.006, haerte: 5);
+  for (var i = 0; i < n; i++) {
+    final g = 0.25 + 0.75 * dichte.bei(i);
+    schlick.l[i] *= g;
+    schlick.r[i] *= g;
   }
-  return Probe.mono(p);
+  b.addiere(schlick, 0.9);
+  final nah = Bus(n), weit = Bus(n);
+  for (var t = 1.2; t < 50; t += 2.6 + 3.6 * z.naechste()) {
+    nah.mische(_pfuetze(z), _n(t), g: 0.035 + 0.035 * z.naechste(), lage: 0.8 * z.rauschen());
+  }
+  // Der Ponton liegt schief, und die Brücke ist steil wie eine Leiter.
+  for (final (ab, f, lage) in const [(6.8, 150.0, -0.4), (24.5, 135.0, 0.5), (41.2, 160.0, -0.5)]) {
+    nah.mische(_knarren(z, 1.7, f), _n(ab), g: 0.075, lage: lage);
+  }
+  for (final (ab, g, lage, mal) in const [(10.4, 0.05, 0.5, 3), (19.6, 0.03, -0.7, 2), (33.0, 0.055, 0.35, 4), (46.3, 0.028, 0.7, 1)]) {
+    _kraehe(weit, z, ab, g, lage, mal: mal);
+  }
+  _moewe(weit, 29.2, 0.02, -0.6);
+  b.addiere(nah, 0.95);
+  b.addiere(weit, 0.9);
+  b.addiere(Raum.neu(2.0, vor: 0.06, dumpf: 0.6, samen: 4112).hall(weit..addiere(nah, 0.2)), 0.6);
+  return _fertig(b, -33);
+}
+
+/// Eine Krähe, die nichts Eiliges zu sagen hat.
+void _kraehe(Bus b, KlangZufall z, double ab, double g, double lage, {int mal = 3}) {
+  for (var k = 0; k < mal; k++) {
+    final p = Float64List(_n(0.38)), rachen = Filter.band(1150, q: 1.2), schnabel = Filter.band(2100, q: 1.8), s = Schwinger(z.naechste()), rau = Wanderer(z, 60);
+    for (var i = 0; i < p.length; i++) {
+      final u = i / p.length, x = s.saege(520 * (1.06 - 0.02 * k - 0.24 * u + 0.12 * rau.schritt())) * (0.55 + 0.45 * math.sin(zweiPi * 58 * i / musikRate)) + 0.4 * z.rauschen();
+      p[i] = weich(u / 0.12) * weich((1 - u) / 0.35) * (rachen.schritt(x) + 0.6 * schnabel.schritt(x));
+    }
+    b.mische(Probe.mono(p), _n(ab + 0.62 * k + 0.05 * z.naechste()), g: g, lage: lage);
+  }
+}
+
+/// Der Hafen am Abend: Die Flut ist da und redet leise unter den Brettern. Die
+/// Taue haben wieder etwas zu halten, und drüben fährt eine Bahn nach Hause.
+Bus atmoHafenabend() {
+  final n = _n(58), z = KlangZufall(4117), welle = RingKurve(z, n, 17), wind = RingKurve(z, n, 5);
+  final b = _bett(n, z, [() => Filter.tief(480), () => Filter.hoch(55)], gleich: 0.35, huelle: (i) => 0.095 * (0.45 + 0.7 * math.pow(welle.bei(i), 1.3)));
+  b.addiere(_bett(n, z, [() => Filter.band(1200, q: 0.5)], gleich: 0.2, huelle: (i) => 0.03 * math.pow(wind.bei(i), 1.6)));
+  final nah = Bus(n), weit = Bus(n);
+  for (var t = 0.6; t < 56.5; t += 1.9 + 2.3 * z.naechste()) {
+    final g = 0.035 + 0.055 * z.naechste(), lage = 0.8 * z.rauschen();
+    nah.mische(_wisch(z, 0.7, Filter.band(430 + 320 * z.naechste(), q: 0.9), ein: 0.09, tau: 0.17), _n(t), g: g, lage: lage);
+    for (var k = 0; k < 4; k++) {
+      nah.mische(_pfuetze(z), _n(t + 0.1 + 0.4 * z.naechste()), g: 0.55 * g, lage: lage);
+    }
+    if (z.naechste() < 0.35) nah.mische(_schlag(0.8, const [(70, 0.9, 0.28), (124, 0.5, 0.2), (205, 0.2, 0.1)]), _n(t + 0.15), g: 0.7 * g, lage: lage * 0.6);
+  }
+  for (final (ab, f, lage) in const [(5.5, 185.0, 0.5), (14.2, 230.0, -0.4), (27.0, 170.0, 0.45), (38.8, 215.0, -0.5), (50.4, 180.0, 0.5)]) {
+    nah.mische(_knarren(z, 1.5, f), _n(ab), g: 0.085, lage: lage);
+  }
+  // Die Bahn auf dem Viadukt: ein Summen, das kommt und geht, und zwei Weichen.
+  final bahn = Float64List(_n(13)), schiene = Filter.band(310, q: 0.9), rad = Filter.band(1250, q: 1.2);
+  for (var i = 0; i < bahn.length; i++) {
+    final u = i / bahn.length, w = z.rauschen();
+    bahn[i] = math.pow(math.sin(math.pi * u), 1.6) * (schiene.schritt(w) + 0.25 * rad.schritt(w) * (0.6 + 0.4 * math.sin(zweiPi * 9.5 * i / musikRate)));
+  }
+  weit.mische(Probe.mono(bahn), _n(18.5), g: 0.085, lage: 0.55);
+  for (final t in const [24.1, 24.35, 25.0, 25.25]) {
+    weit.mische(_schlag(0.3, const [(210, 0.8, 0.09), (560, 0.5, 0.06)]), _n(t), g: 0.03, lage: 0.5);
+  }
+  _moewe(weit, 9.0, 0.035, -0.5, lacher: 2);
+  _moewe(weit, 44.0, 0.026, 0.7);
+  b.addiere(nah, 0.95);
+  b.addiere(weit, 0.85);
+  b.addiere(Raum.neu(2.2, vor: 0.06, dumpf: 0.68, samen: 4118).hall(weit..addiere(nah, 0.25)), 0.5);
+  return _fertig(b, -31);
 }
 
 /// Es taut. Jede Dachrinne hat ihren eigenen Ton und ihr eigenes Tempo, in der
@@ -135,8 +204,8 @@ Bus atmoTaustube() {
 }
 
 /// Landungsbrücken, ein Morgen im April: Das Wasser klatscht unter den Ponton,
-/// Taue knarren, Möwen sind anderer Meinung, und weit unten sagt ein Schiff
-/// etwas, worauf niemand antwortet.
+/// Taue knarren, und Möwen sind anderer Meinung. Schiffe fahren vorbei, aber
+/// keines sagt etwas: Wer sie grüßt, wartet hier seit 23 Jahren auf Antwort.
 Bus atmoHafen() {
   final n = _n(64), z = KlangZufall(4104), welle = RingKurve(z, n, 21), wind = RingKurve(z, n, 7);
   final b = _bett(n, z, [() => Filter.tief(560), () => Filter.hoch(60)], gleich: 0.3, huelle: (i) => 0.12 * (0.4 + 0.8 * math.pow(welle.bei(i), 1.4)));
@@ -177,7 +246,7 @@ Bus atmoHafen() {
     fahrt.l[i] *= nah * math.cos(0.5 * math.pi * u);
     fahrt.r[i] *= nah * math.sin(0.5 * math.pi * u);
   }
-  weit.addiere(fahrt, 0.7);
+  weit.addiere(fahrt, 0.26);
   for (var k = 0; k < 9; k++) {
     nah.mische(_wisch(z, 0.9, Filter.band(700, q: 0.7), ein: 0.12, tau: 0.2), _n(44.0 + 0.9 * k), g: 0.13 * math.pow(0.82, k).toDouble(), lage: -0.6 + 0.15 * k);
   }
@@ -189,11 +258,6 @@ Bus atmoHafen() {
     for (var k = 0; k < 4; k++) {
       weit.mische(_schlag(1.2, const [(410, 0.6, 0.6), (1093, 0.5, 0.5), (1830, 0.3, 0.32), (2710, 0.15, 0.2)]), _n(ab + 0.74 * k), g: 0.022, lage: 0.65);
     }
-  }
-  // Das große Schiff. Einmal, und der Fluss trägt es dreimal weiter.
-  final horn = _schiffshorn(2.6, 87.3);
-  for (final (t, g, lage) in const [(18.6, 0.085, 0.3), (20.5, 0.024, -0.6), (21.9, 0.012, 0.8)]) {
-    weit.mische(horn, _n(t), g: g, lage: lage);
   }
   b.addiere(nah, 0.95);
   b.addiere(weit, 0.8);

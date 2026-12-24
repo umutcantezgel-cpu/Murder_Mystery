@@ -140,7 +140,7 @@ $ loesung: "1861"
 Arten und Angaben:
 - `schloss`: `$ loesung: "1861"`, dazu wahlweise `$ zeichen: "ABCDEF"` (Vorgabe Ziffern).
 - `reihe`: `+teile` mit `- `-losen Zeilen in der richtigen Reihenfolge (das Spiel mischt).
-- `zuordnen`: `+links` und `+rechts` mit gleich vielen Zeilen, Zeile zu Zeile richtig.
+- `zuordnen`: `+links` und `+rechts` mit gleich vielen Zeilen, Zeile zu Zeile richtig. Mit `$ stimme: "geschichte_16"` reden die linken Karten, wenn man sie anfasst (nur wo die Stimme die Lösung nicht verrät oder selbst die Aufgabe ist).
 - `gitter`: wie `zuordnen`, dazu `+hinweise` mit den Aussagen, aus denen man es schließt.
 - `scheibe`: Geheimschrift mit Drehscheibe: `$ schluessel: 7` und `+klartext` mit einer Zeile.
 - `auswahl`: `+optionen` und `$ loesung: [2]` (Nummern ab eins, mehrere möglich).

@@ -180,7 +180,7 @@ const Set<String> szenenNamen = {'szene_flackern', 'szene_quietschen', 'szene_ru
   // Mai auf Parzelle dreizehn.
   'szene_gartentor', 'szene_nesselzug', 'szene_loeffelhalt', 'szene_lampedreimal', 'szene_spatenerde', 'szene_elfminuten', 'szene_torlachen', 'szene_albertgeht', 'szene_knabbert', 'szene_panzer', 'szene_karpfenkuss', 'szene_vereinsjubel', 'szene_stoppuhraus', 'szene_konradpfeift', 'szene_gartenglocke', 'szene_bienenhoch', 'szene_bienentief', 'szene_wendeschleife', 'szene_samendose', 'szene_strohkiste', 'szene_punktloch', 'szene_tassefern',
   // Der Frühzug: ein Tag am Hafen.
-  'szene_lochzange', 'szene_tafelblaettert', 'szene_neunfische', 'szene_pfeffer', 'szene_kartenstaender', 'szene_lautsprecherknackt', 'szene_lautsprecheran', 'szene_giebelklappe', 'szene_kofferspringt', 'szene_spinnezieht', 'szene_lichtzweimal', 'szene_kraehenhoch', 'szene_drehstuhl', 'szene_tintetrocken', 'szene_pontonhebt', 'szene_friedakommt', 'szene_leinefest', 'szene_tellerhoch', 'szene_minutedunkel', 'szene_eihaelften', 'szene_schiffsglocke', 'szene_knotenhaelt', 'szene_frachterantwortet', 'szene_schnurrollt',
+  'szene_lochzange', 'szene_tafelblaettert', 'szene_neunfische', 'szene_pfeffer', 'szene_kartenstaender', 'szene_lautsprecherknackt', 'szene_lautsprecheran', 'szene_giebelklappe', 'szene_kofferspringt', 'szene_spinnezieht', 'szene_lichtzweimal', 'szene_kraehenhoch', 'szene_drehstuhl', 'szene_tintetrocken', 'szene_pontonhebt', 'szene_friedakommt', 'szene_leinefest', 'szene_tellerhoch', 'szene_minutedunkel', 'szene_eihaelften', 'szene_schiffsglocke', 'szene_knotenhaelt', 'szene_frachterantwortet', 'szene_schnurrollt', 'szene_dreiklingeln', 'szene_dreivierteluhr',
 };
 
 /// Akten mit eigener Musik: `musik_<akte>.ogg`, dazu die Spannungsspur

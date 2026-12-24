@@ -114,6 +114,7 @@ const platten = [
   Platte('zwei_stuehle', 'Zwei Stühle', Color(0xFFB5533C), kapitel: 'geschichte_13'),
   Platte('maskenball', 'Bis Mitternacht', Color(0xFFE2C35A), kapitel: 'geschichte_14'),
   Platte('tauwetter', 'Guten Morgen, Frau Zumbusch', Color(0xFF8FC3C9), kapitel: 'geschichte_15'),
+  Platte('fruehstueck', 'Frühstück auf dem Wasser', Color(0xFF6FA3B8), kapitel: 'geschichte_16', rueckseite: 'Luft holen', rueckstueck: 'atempause', zugabe: 'Zwei Enden', zugabestueck: 'zwei_enden'),
   Platte('unterwegs', 'Unterwegs', Color(0xFF7FA05A), kapitel: 'geschichte_17', rueckseite: 'Siebenundzwanzig Haltestellen', rueckstueck: 'haltestellen'),
   // Aus der Altstadt.
   Platte('beschattung', 'Dreißig Schritte Abstand', Color(0xFF8C8FA8), kapitel: 'beschattung:mittwoch'),

@@ -414,3 +414,33 @@ Bus _schnurrollt(KlangZufall z) {
   }
   return _raum(p, raum: _draussen(), hall: 0.1, nach: 0.3);
 }
+
+// --- Möbel, die etwas von sich geben -----------------------------------------------------------
+
+/// Drei Fahrradklingeln aus einer Kiste. Die erste klingt nach Sommerferien,
+/// die zweite nach Mathematik, die dritte ist alt und jemand hat sie vermisst.
+Bus _dreiklingeln(KlangZufall z) {
+  final p = Float64List(_n(5.6));
+  for (var zug = 0; zug < 2; zug++) {
+    for (var k = 0; k < 9; k++) {
+      _moden(p, z, 0.05 + 0.42 * zug + 0.031 * k, 0.13 * (1 - 0.05 * k), const [(2350, 1, 0.5), (3900, 0.6, 0.3), (5480, 0.35, 0.18), (2368, 0.7, 0.5)]);
+    }
+  }
+  _moden(p, z, 1.85, 0.34, const [(3136, 1, 0.32), (6480, 0.3, 0.1), (1568, 0.2, 0.2)]);
+  _stoss(p, z, 1.85, 0.25, 0.001, Filter.hoch(4000));
+  for (final (t, a) in const [(3.0, 0.8), (3.09, 0.6), (3.2, 1.0), (3.3, 0.7)]) {
+    _moden(p, z, t, 0.26 * a, const [(1318, 1, 1.5), (1326, 0.8, 1.4), (2790, 0.5, 0.8), (4310, 0.25, 0.4), (659, 0.2, 1.1)]);
+  }
+  return _raum(p, raum: Raum.neu(0.5, vor: 0.008, dumpf: 0.6, samen: 1761), hall: 0.18, nach: 0.6);
+}
+
+/// Eine Standuhr im Dreivierteltakt: eins schwer, zwei und drei leicht.
+Bus _dreivierteluhr(KlangZufall z) {
+  final p = Float64List(_n(5.4));
+  for (var k = 0; k < 12; k++) {
+    final t = 0.05 + 0.42 * k, eins = k % 3 == 0, h = eins ? 0.8 : (k % 3 == 1 ? 1.06 : 1.0), a = eins ? 0.42 : 0.2;
+    _moden(p, z, t, a, [(940 * h, 1, 0.045), (2300 * h, 0.4, 0.02), (410 * h, 0.7, 0.07), (150 * h, eins ? 0.6 : 0.1, 0.09)]);
+    _stoss(p, z, t, a * 0.7, 0.0012, Filter.hoch(2200));
+  }
+  return _raum(p, raum: Raum.neu(0.6, vor: 0.01, dumpf: 0.6, samen: 1762), hall: 0.2, nach: 0.6);
+}
