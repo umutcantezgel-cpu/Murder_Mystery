@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 
 import 'bild/fundstuecke.dart';
 import 'bild/stift.dart' show MaterialZufall;
+import 'bild/untergrund.dart' show Untergrund;
 import 'handgriff.dart';
 
 /// Womit man eine Stelle absucht.
@@ -51,6 +52,7 @@ class SuchDing {
     this.sicht = Sicht.offen,
     this.noetig = true,
     this.lose = false,
+    this.haengt = false,
     this.ueber,
     this.auf,
     this.kennung,
@@ -72,6 +74,9 @@ class SuchDing {
 
   /// Lässt sich mit der Hand wegschieben.
   final bool lose;
+
+  /// Im Schrank: hängt an der Stange, statt auf dem Boden zu liegen.
+  final bool haengt;
 
   /// Kennung des Fundes, auf dem dieses Ding liegt.
   final String? ueber;
@@ -135,6 +140,7 @@ class NahaufnahmeSpiel extends ChangeNotifier {
       sicht: Sicht.values.asNameMap()[j.text('sicht')] ?? Sicht.offen,
       noetig: j.ja('noetig', true),
       lose: !fund && j.ja('lose'),
+      haengt: j.ja('haengt'),
       ueber: j['ueber'] as String?,
       auf: j['auf'] as String?,
       kennung: j['id'] as String?,
@@ -220,7 +226,7 @@ class NahaufnahmeSpiel extends ChangeNotifier {
     Offset neu(double x, double y) => Offset(r.left + r.width * x / 100, r.top + r.height * y / 100);
     Offset zieh(Offset o) => Offset(r.left + (o.dx - alt.left) / alt.width * r.width, r.top + (o.dy - alt.top) / alt.height * r.height);
     for (final d in [...funde, ...beiwerk]) {
-      d.ort = _innen(neu(d.x, d.y), d, r);
+      d.ort = _stelle(_innen(neu(d.x, d.y), d, r), d);
     }
     for (final d in [...funde, ...beiwerk]) {
       final traeger = d.auf == null ? null : [...beiwerk, ...funde].where((t) => t.kennung == d.auf).firstOrNull;
@@ -230,11 +236,11 @@ class NahaufnahmeSpiel extends ChangeNotifier {
     }
     for (final d in decken) {
       if (!erst) {
-        d.ort = zieh(d.ort);
+        d.ort = _stelle(zieh(d.ort), d);
         continue;
       }
       final ziel = d.ueber == null ? null : _fund(d.ueber!);
-      d.ort = ziel == null ? neu(d.x, d.y) : ziel.ort + Offset((d.samen % 5 - 2) * 0.3, (d.samen % 7 - 3) * 0.3);
+      d.ort = _stelle(ziel == null ? neu(d.x, d.y) : ziel.ort + Offset((d.samen % 5 - 2) * 0.3, (d.samen % 7 - 3) * 0.3), d);
     }
     if (erst) {
       zeiger = r.center;
@@ -253,6 +259,28 @@ class NahaufnahmeSpiel extends ChangeNotifier {
   static Offset _innen(Offset o, SuchDing d, Rect r) {
     final b = math.min(d.halbeBreite * 0.6, r.width / 2), h = math.min(d.halbeHoehe * 0.6, r.height / 2);
     return Offset(o.dx.clamp(r.left + b, r.right - b), o.dy.clamp(r.top + h, r.bottom - h));
+  }
+
+  late final List<double> _standflaechen = Untergrund.standflaechen(szene.text('grund'));
+
+  /// Im Regal, im Schrank und auf der Fensterbank stehen Dinge auf dem nächsten Brett unter
+  /// ihnen, Schilder hängen an dessen Kante. Was höher hängt oder klebt, bleibt, wo es ist.
+  Offset _stelle(Offset o, SuchDing d) {
+    if (_standflaechen.isEmpty) return o;
+    final unten = _standflaechen.last * flaeche.height, schrank = szene.text('grund') == 'schrank';
+    if (schrank && const {'mantel', 'pelzmantel'}.contains(d.was)) {
+      d.dreh = d.dreh.clamp(-0.04, 0.04);
+      return Offset(o.dx, Untergrund.stange(flaeche.height) + d.halbeHoehe * 0.95);
+    }
+    // Hängt an der Stange oder steckt in einem Mantel: [y] zählt von der Stange abwärts.
+    if (schrank && d.haengt) return Offset(o.dx, Untergrund.stange(flaeche.height) + d.y * 0.4);
+    if (_standflaechen.length == 1 && o.dy < unten - flaeche.height * (schrank ? 0.45 : 0.13)) return o;
+    final flach = d.bild.spur || const {'pulver', 'fleck'}.contains(d.was);
+    final brett = _standflaechen.map((a) => a * flaeche.height).firstWhere((y) => o.dy <= y + 0.5, orElse: () => unten);
+    if (const {'anhaenger', 'preisschild', 'pflanzschild'}.contains(d.was)) return Offset(o.dx, brett + 1.2);
+    if (flach) return Offset(o.dx, brett - 0.8);
+    d.dreh = d.dreh.clamp(-0.05, 0.05);
+    return Offset(o.dx, brett + 0.3 - d.halbeHoehe);
   }
 
   SuchDing? _fund(String id) {
@@ -362,6 +390,8 @@ class NahaufnahmeSpiel extends ChangeNotifier {
   }
 
   void lasse() {
+    final g = gegriffen;
+    if (g != null) g.ort = _stelle(g.ort, g);
     gegriffen = null;
     notifyListeners();
   }

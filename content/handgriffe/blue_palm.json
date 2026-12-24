@@ -169,19 +169,20 @@
         "handgriff": "nahaufnahme",
         "titel": "Der Wäscheschrank",
         "auftrag": "Heb die Tücher an, Stapel für Stapel.",
-        "grund": "dielen",
-        "rahmen": "schublade",
+        "grund": "regal",
         "grundfarbe": "A88A62",
         "funde": [
-          {"id": "buch", "was": "notizbuch", "x": 46, "y": 46, "fakt": "f_fundort_sol", "gross": 1.4, "farbe": "17171B", "name": "Luckys schwarzes Notizbuch", "text": "Zwischen zwei Betttüchern."},
-          {"id": "tasse", "was": "tasse", "x": 80, "y": 78, "fakt": "f_fundort_sol", "gross": 1.4, "name": "Eine Teetasse", "text": "Am Boden ein weißlicher Rest."},
-          {"id": "handtuch", "was": "schnupftuch", "x": 46, "y": 46, "ohne": "f_fundort_sol", "gross": 1.4, "farbe": "BFD9DE", "name": "Frische Handtücher", "text": "Sauber gefaltet. Sonst nichts."}
+          {"id": "buch", "was": "notizbuch", "x": 42, "y": 46, "fakt": "f_fundort_sol", "gross": 1.1, "farbe": "17171B", "name": "Luckys schwarzes Notizbuch", "text": "Zwischen zwei Betttüchern."},
+          {"id": "tasse", "was": "teetasse", "x": 80, "y": 78, "fakt": "f_fundort_sol", "gross": 1.5, "name": "Eine Teetasse", "text": "Am Boden ein weißlicher Rest."},
+          {"id": "handtuch", "was": "waesche", "x": 42, "y": 46, "ohne": "f_fundort_sol", "gross": 0.9, "farbe": "BFD9DE", "name": "Frische Handtücher", "text": "Sauber gefaltet. Sonst nichts."}
         ],
         "dinge": [
-          {"was": "tuch", "lose": true, "ueber": "buch", "gross": 1.35, "farbe": "F2EDE2", "fakt": "f_fundort_sol"},
-          {"was": "tuch", "lose": true, "ueber": "handtuch", "gross": 1.35, "farbe": "F2EDE2", "ohne": "f_fundort_sol"},
-          {"was": "tuch", "lose": true, "x": 64, "y": 40, "gross": 1.2, "farbe": "D9C3CC"},
-          {"was": "tuch", "lose": true, "x": 36, "y": 68, "gross": 1.2, "farbe": "C9D8C4"}
+          {"was": "waesche", "lose": true, "ueber": "buch", "gross": 1, "farbe": "F2EDE2", "fakt": "f_fundort_sol"},
+          {"was": "waesche", "lose": true, "ueber": "handtuch", "gross": 1, "farbe": "F2EDE2", "ohne": "f_fundort_sol"},
+          {"was": "waesche", "lose": true, "x": 78, "y": 46, "gross": 0.9, "farbe": "D9C3CC"},
+          {"was": "waesche", "lose": true, "x": 24, "y": 20, "farbe": "BFD0DA"},
+          {"was": "waesche", "lose": true, "x": 66, "y": 20, "gross": 0.95, "farbe": "E6D6A8"},
+          {"was": "waesche", "lose": true, "x": 40, "y": 78, "gross": 1, "farbe": "C9D8C4"}
         ]
       }
     ],
@@ -190,20 +191,17 @@
         "handgriff": "nahaufnahme",
         "titel": "Der Schrank in Zimmer 6",
         "auftrag": "Leere Bügel. Und unten eine Wolldecke.",
-        "grund": "dielen",
+        "grund": "schrank",
         "licht": "dunkel",
-        "rahmen": "schublade",
         "funde": [
-          {"id": "buch", "was": "notizbuch", "x": 48, "y": 52, "fakt": "f_fundort_frank", "gross": 1.4, "farbe": "17171B", "name": "Luckys schwarzes Notizbuch", "text": "Unter der Wolldecke versteckt."},
-          {"id": "lack", "was": "fleck", "x": 76, "y": 74, "fakt": "f_fundort_frank", "gross": 0.8, "farbe": "E88AA6", "name": "Rosa Lackflecken", "text": "Sie klebten auf der Decke."},
-          {"id": "nichts", "was": "staubrand", "x": 48, "y": 52, "ohne": "f_fundort_frank", "gross": 1.3, "name": "Nur Staub", "text": "Unter der Decke liegt nichts."}
+          {"id": "buch", "was": "notizbuch", "x": 48, "y": 90, "fakt": "f_fundort_frank", "gross": 1.4, "farbe": "17171B", "name": "Luckys schwarzes Notizbuch", "text": "Unter der Wolldecke versteckt."},
+          {"id": "lack", "was": "fleck", "x": 78, "y": 90, "fakt": "f_fundort_frank", "gross": 0.8, "farbe": "E88AA6", "name": "Rosa Lackflecken", "text": "Sie klebten auf der Decke."},
+          {"id": "nichts", "was": "staubstreifen", "x": 48, "y": 90, "ohne": "f_fundort_frank", "name": "Nur Staub", "text": "Unter der Decke liegt nichts."}
         ],
         "dinge": [
-          {"was": "tuch", "lose": true, "ueber": "buch", "gross": 1.6, "farbe": "6A5A3A", "fakt": "f_fundort_frank"},
-          {"was": "tuch", "lose": true, "ueber": "nichts", "gross": 1.6, "farbe": "6A5A3A", "ohne": "f_fundort_frank"},
-          {"was": "buegel", "x": 28, "y": 18},
-          {"was": "buegel", "x": 72, "y": 16, "dreh": 8},
-          {"was": "knopf", "x": 20, "y": 84}
+          {"was": "waesche", "lose": true, "ueber": "buch", "gross": 1.15, "farbe": "6A5A3A", "fakt": "f_fundort_frank"},
+          {"was": "waesche", "lose": true, "ueber": "nichts", "gross": 1.15, "farbe": "6A5A3A", "ohne": "f_fundort_frank"},
+          {"was": "knopf", "x": 20, "y": 90}
         ]
       }
     ],

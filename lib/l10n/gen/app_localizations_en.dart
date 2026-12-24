@@ -1946,7 +1946,7 @@ class LEn extends L {
 
   @override
   String get party_zug_wahl_bindung =>
-      'If the roll goes wrong, you try again in the same spot.';
+      'If the roll goes wrong, you try again here.';
 
   @override
   String get logo_stamp => 'Unsolved';

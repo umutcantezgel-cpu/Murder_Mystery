@@ -1958,7 +1958,7 @@ class LDe extends L {
 
   @override
   String get party_zug_wahl_bindung =>
-      'Geht der Wurf schief, versuchst du es an derselben Stelle noch einmal.';
+      'Geht der Wurf schief, versuchst du es hier noch einmal.';
 
   @override
   String get logo_stamp => 'Ungelöst';

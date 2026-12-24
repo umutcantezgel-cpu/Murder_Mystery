@@ -329,7 +329,7 @@
   "Befragen": "Question",
   "Untersuchen": "Examine",
   "Absuchen": "Search",
-  "Das ist endgültig. Danach gibt es in dieser Entscheidung keinen zweiten Versuch.": "This is final. There is no second attempt at this decision.",
+  "Das ist endgültig. Die anderen Möglichkeiten fallen in dieser Entscheidung dann weg.": "This is final. The other options are then gone for this decision.",
   "Ja, so machen wir es": "Yes, let's do it",
   "Aus einer Liste wählen": "Choose from a list",
   "Wähle eine Möglichkeit": "Choose an option",

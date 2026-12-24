@@ -3466,7 +3466,7 @@ abstract class L {
   /// No description provided for @party_zug_wahl_bindung.
   ///
   /// In de, this message translates to:
-  /// **'Geht der Wurf schief, versuchst du es an derselben Stelle noch einmal.'**
+  /// **'Geht der Wurf schief, versuchst du es hier noch einmal.'**
   String get party_zug_wahl_bindung;
 
   /// No description provided for @logo_stamp.
