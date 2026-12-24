@@ -4526,6 +4526,13 @@
    "gibt": [
     "f_lieder20"
    ],
+   "klaenge": [
+    "szene_liedkoenigskinder",
+    "szene_lieduebernsee",
+    "szene_liedsternlein",
+    "szene_liedlaterne",
+    "szene_liedgedanken"
+   ],
    "links": [
     "Für wie viele Leute ist der Tisch?",
     "Wie sollen die beiden dorthin kommen?",

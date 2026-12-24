@@ -92,6 +92,7 @@
   "geschichte_18",
   "geschichte_19",
   "geschichte_20",
+  "geschichte_21",
   "geschichte_22"
  ],
  "uebersicht": {
@@ -1107,6 +1108,17 @@
    },
    "minuten": 125
   },
+  "geschichte_21": {
+   "titel": {
+    "de": "Klasse sieben b schweigt",
+    "en": "Seven b says nothing"
+   },
+   "untertitel": {
+    "de": "Achtundzwanzig Kinder wissen es. Keines sagt es. Eines davon ist Milo.",
+    "en": "Twenty-eight children know. None of them will say. One of them is Milo."
+   },
+   "minuten": 125
+  },
   "geschichte_22": {
    "titel": {
     "de": "Das Bild ohne Rand",
@@ -2100,6 +2112,7 @@
   "f_halbe19": "geschichte_19",
   "f_vater19": "geschichte_19",
   "f_streifen20": "geschichte_20",
+  "f_streifen21": "geschichte_21",
   "f_streifen22": "geschichte_22"
  },
  "folgen": {
@@ -2307,6 +2320,7 @@
   "museum",
   "museum_herbst",
   "paris",
+  "schule",
   "see",
   "silvester",
   "tauwetter",

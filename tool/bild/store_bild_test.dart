@@ -8,18 +8,24 @@ import 'dart:io';
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/app/router.dart';
 import 'package:mordakte/detektei/akten.dart';
 import 'package:mordakte/detektei/detektei_seite.dart';
 import 'package:mordakte/ermittlung/kapitel.dart';
+import 'package:mordakte/game/input/erste_schritte.dart';
 import 'package:mordakte/game/mordakte_game.dart';
 import 'package:mordakte/geschichte/geschichte.dart';
 import 'package:mordakte/party/skript.dart';
-import 'package:mordakte/tagesfall/tagesfall.dart';
+import 'package:mordakte/puppenhaus/haeuser.dart';
+import 'package:mordakte/puppenhaus/nacht.dart';
 import 'package:mordakte/stil/stil.dart' show RollFlaeche;
+import 'package:mordakte/tagesfall/tagesfall.dart';
 import 'package:mordakte_core/mordakte_core.dart';
 
+import '../../test/altstadt/hilfe.dart';
+import '../../test/altstadt/seiten.dart';
 import 'store_werkbank.dart';
 
 /// Größe in Punkten, Pixel je Punkt, Rand oben und unten (Kamera und Wischbalken).
@@ -96,6 +102,51 @@ void main() {
     motiv('tagesfall', (w) async {
       Tagesfall.jetzt = () => DateTime(2027, 1, 10);
       await w.seite(Routes.tagesfall);
+    });
+    // Eine Nacht mittendrin: Um neun stehen alle, um zehn hält man die nächste Puppe in der Hand.
+    motiv('puppenhaus', (w) async {
+      late Nacht n;
+      await w.seite('${Routes.puppenhaus}?los=1', vorher: (meta) async {
+        final welt = await Puppenwelt.laden(), haus = welt.haeuser[3];
+        n = welt.nacht(haus.naechte[4])!;
+        for (final h in welt.haeuser.take(4)) {
+          for (var i = 0; i < (h == haus ? 4 : h.naechte.length); i++) {
+            meta.merkeNacht(h.kennung(i), 1 + (i * 7 + h.nr) % 3);
+          }
+        }
+        rootBundle.clear();
+      });
+      await w.bis(find.byKey(const ValueKey('uhr-0')));
+      Future<void> tippe(Finder f) async {
+        await w.t.tap(f, warnIfMissed: false);
+        await w.warte(1);
+      }
+
+      // Eine Stunde, in der noch nichts geschehen ist.
+      final zeit = [for (var t = 0; t < Haus.zeiten; t++) if (!n.wann.contains(t)) t].first;
+      await tippe(find.byKey(ValueKey('uhr-$zeit')));
+      for (var p = 0; p < n.puppen - 1; p++) {
+        await tippe(find.byKey(ValueKey('puppe-$p')));
+        await tippe(find.byKey(ValueKey('zimmer-${n.wege[p][zeit]}')));
+      }
+      await tippe(find.byKey(ValueKey('puppe-${n.puppen - 1}')));
+      await w.laufe(const Duration(milliseconds: 600));
+    });
+    // Abends am Brunnen, mitten in der freien Altstadt.
+    motiv('altstadt', (w) async {
+      final p = await Altstadtprobe.oeffne(w.t, stand: bekannterStand(stadtInhalt(), faelle: 3, zeit: 2), rahmen: w.rahmen, sprache: sprache);
+      for (final h in const [ErsteSchritte.laufen, ErsteSchritte.tun]) {
+        p.meta.hinweisGelesen(h);
+      }
+      await p.warteAuf(find.byKey(const ValueKey('los')));
+      await p.hinaus();
+      final k = p.seite.karte!;
+      final (x, y) = k.platz('brunnen')!;
+      for (var i = 0; i < 150; i++) {
+        k.szenenSchritt(0.1);
+      }
+      k.setzeDetektiv(x, y, facing: 1.2);
+      await w.laufe(const Duration(milliseconds: 800));
     });
     motiv('rollen', (w) => w.abend(const PartyDev(fall: 'schlosskeller', rollen: 6, bis: PartyPhase.rollen, salz: 'store')));
     motiv('anklage', (w) => w.abend(const PartyDev(fall: 'nachtexpress', rollen: 6, bis: PartyPhase.anklage, salz: 'store')));

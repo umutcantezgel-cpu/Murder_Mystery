@@ -18,11 +18,17 @@ import 'verschicken.dart';
 /// „Du bist der Dieb“: Man geht selbst durch den Abend, muss einmal mit dem Fundstück allein sein und denkt sich eine
 /// Ausrede aus. Was die anderen erzählen, schreibt das Spiel, und zwar so, dass genau eine Lösung bleibt.
 class PlanerSeite extends StatefulWidget {
-  const PlanerSeite({super.key, required this.welt, required this.onProbe, required this.onZu, this.saat});
+  const PlanerSeite({super.key, required this.welt, this.onProbe, this.onFertig, required this.onZu, this.leiste, this.saat});
   final Puppenwelt welt;
 
   /// Die fertige Nacht selbst lösen.
-  final ValueChanged<Nacht> onProbe;
+  final ValueChanged<Nacht>? onProbe;
+
+  /// Zu mehreren: Die fertige Nacht kommt auf den Tisch, statt verschickt zu werden.
+  final ValueChanged<Nacht>? onFertig;
+
+  /// Zu mehreren: eine Zeile unter dem Titel.
+  final Widget? leiste;
   final VoidCallback onZu;
 
   /// Für Proben immer gleich.
@@ -183,12 +189,12 @@ class _PlanerSeiteState extends State<PlanerSeite> {
 
   Widget _kopf(BuildContext context, bool breit) => Padding(
         padding: breit ? const EdgeInsets.fromLTRB(0, 22, 16, 10) : const EdgeInsets.fromLTRB(16, 4, 4, 4),
-        child: Row(
+        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [Row(
           children: [
             Expanded(child: Semantics(header: true, child: FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: Text(L.of(context).phaus_planen, style: MSchrift.von(context).titel.copyWith(fontSize: breit ? 40 : 25, height: 1.1))))),
             ZuKnopf(onZu: widget.onZu),
           ],
-        ),
+        ), ?widget.leiste]),
       );
 
   Widget _wahl(BuildContext context, bool breit) {
@@ -336,8 +342,11 @@ class _PlanerSeiteState extends State<PlanerSeite> {
                 spacing: MMass.s8,
                 runSpacing: MMass.s8,
                 children: [
-                  Builder(builder: (knopf) => MKnopf(key: const ValueKey('plan-schicken'), text: l.phaus_schicken, icon: Icons.ios_share_rounded, onPressed: () => unawaited(verschicke(knopf, _nacht!, e)))),
-                  MKnopf(key: const ValueKey('plan-probe'), text: l.phaus_plan_probe, art: MKnopfArt.zweit, onPressed: () => widget.onProbe(_nacht!)),
+                  if (widget.onFertig case final fertig?)
+                    MKnopf(key: const ValueKey('plan-fertig'), text: l.phaus_runde_abgeben, icon: Icons.check_rounded, onPressed: () => fertig(_nacht!))
+                  else
+                    Builder(builder: (knopf) => MKnopf(key: const ValueKey('plan-schicken'), text: l.phaus_schicken, icon: Icons.ios_share_rounded, onPressed: () => unawaited(verschicke(knopf, _nacht!, e)))),
+                  if (widget.onProbe case final probe?) MKnopf(key: const ValueKey('plan-probe'), text: l.phaus_plan_probe, art: MKnopfArt.zweit, onPressed: () => probe(_nacht!)),
                   MKnopf(text: l.phaus_plan_mischen, art: MKnopfArt.leise, onPressed: _schreibe),
                   zurueck,
                 ],

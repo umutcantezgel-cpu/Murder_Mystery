@@ -2,13 +2,13 @@ import 'dart:math' as math;
 import 'dart:typed_data';
 
 import '../zufall.dart';
-import 'atmosphaeren.dart' show RingKurve, quelleAquarium, quelleBach, quelleBarkasse, quelleBleche, quelleBratpfanne, quelleBrummer, quelleDachrinne, quelleFahrstuhl, quelleFegen, quelleFoyer, quelleFritteuse, quelleGeige, quelleHaartrockner, quelleHaltestelle, quelleHoererpendelt, quelleHuestuhr, quelleKanal, quelleKasper, quelleKessel, quelleKinder, quelleKlapptafel, quelleLichtpult, quelleLoeffel, quelleMarktbrunnen, quelleMarktstand, quelleNaehmaschine, quellePumpen, quelleRadiokind, quelleRohrklopfen, quelleSchluesselbein, quelleTeich, quelleWalzerschritte, quelleVermittlung, quelleNotstrom, quelleSchlafradio, quelleRositippt, quelleWasserpilz;
+import 'atmosphaeren.dart' show RingKurve, quelleAquarium, quelleBach, quelleBarkasse, quelleBleche, quelleBratpfanne, quelleBrummer, quelleDachrinne, quelleFahrstuhl, quelleFegen, quelleFoyer, quelleFritteuse, quelleGeige, quelleHaartrockner, quelleHaltestelle, quelleHoererpendelt, quelleHuestuhr, quelleKanal, quelleKasper, quelleKessel, quelleKinder, quelleEierkocher, quelleMueller, quelleSchwan, quelleKlapptafel, quelleLichtpult, quelleLoeffel, quelleMarktbrunnen, quelleMarktstand, quelleNaehmaschine, quellePumpen, quelleRadiokind, quelleRohrklopfen, quelleSchluesselbein, quelleTeich, quelleWalzerschritte, quelleVermittlung, quelleNotstrom, quelleSchlafradio, quelleRositippt, quelleWasserpilz;
 import 'grund.dart';
 import 'instrumente.dart';
 import 'pult.dart';
 import 'rubylied.dart';
 import 'stuecke/freibad.dart' show kioskband;
-import 'szenen.dart' show bahnhofsuhr, einzeltoene, gansImKasten, grammophonSeite, hauskonzert, marcysZimmer, marliesSummt, rohrwand, seilradSummt, viertakt;
+import 'szenen.dart' show bahnhofsuhr, einzeltoene, gansImKasten, grammophonSeite, hauskonzert, herrenSummen, marcysZimmer, marliesSummt, rohrwand, seilradSummt, viertakt;
 
 /// Klänge mit einem Ort auf der Karte: Kamin, Standuhr, Fernseher … Nahtlose
 /// Schleifen in Mono, ohne Raum und ohne Hintergrund, denn Nähe und Richtung
@@ -98,6 +98,10 @@ final Map<String, Bus Function()> klangQuellen = {
   'quelle_haartrockner': quelleHaartrockner,
   'quelle_wasserpilz': quelleWasserpilz,
   'quelle_verstaerker': quelleVerstaerker,
+  'quelle_mueller': quelleMueller,
+  'quelle_eierkocher': quelleEierkocher,
+  'quelle_schwan': quelleSchwan,
+  'quelle_herren': herrenSummen,
   'quelle_schnarchen': () => quelleSchnarchen(58, 1),
   'quelle_schlafatem': () => quelleSchnarchen(142, 0.25),
 };

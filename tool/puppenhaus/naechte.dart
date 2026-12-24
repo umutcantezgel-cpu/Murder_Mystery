@@ -2,6 +2,7 @@
 //
 //   dart run tool/puppenhaus/naechte.dart            alle Häuser
 //   dart run tool/puppenhaus/naechte.dart villa      nur dieses Haus, die anderen bleiben
+//   dart run tool/puppenhaus/naechte.dart tage       die Nächte der Tage nach content/puppenhaus/tage.json
 //
 // Dieselben Zahlen geben immer dieselben Nächte. Wer Stufen oder Regeln ändert, ändert damit alle:
 // Die Sterne im Spielstand hängen an der Nummer der Nacht, nicht an ihrem Inhalt.
@@ -21,8 +22,13 @@ const _plan = {
   'dampfer': [2, 2, 3, 3, 3, 4, 3, 4, 4, 4, 4, 5, 4, 5, 5, 5],
 };
 
+/// Die Nacht des Tages, von Montag bis Sonntag.
+const _woche = [0, 1, 2, 2, 3, 4, 5];
+const _wochen = 52;
+
 void main(List<String> nur) {
   final haeuser = ((jsonDecode(File('content/puppenhaus/haeuser.json').readAsStringSync()) as Map)['haeuser'] as List).cast<Map<String, Object?>>();
+  if (nur.contains('tage')) return _tage(haeuser);
   final ziel = File('content/puppenhaus/naechte.json');
   final alles = ziel.existsSync() ? (jsonDecode(ziel.readAsStringSync()) as Map).cast<String, Object?>() : <String, Object?>{};
   for (final (i, h) in haeuser.indexed) {
@@ -38,4 +44,17 @@ void main(List<String> nur) {
     stdout.writeln('$id (Stufe:Sätze/verzwickt)$zeile');
   }
   ziel.writeAsStringSync('${const JsonEncoder.withIndent(' ').convert({for (final h in haeuser) h['id']! as String: ?alles[h['id']]})}\n');
+}
+
+/// Jeden Tag ein anderes Haus; weil es sechs sind, wandern sie durch die Woche.
+void _tage(List<Map<String, Object?>> haeuser) {
+  final codes = [
+    for (var i = 0; i < _wochen * 7; i++)
+      () {
+        final h = i % haeuser.length;
+        return Nachtcode.schreibe(wuerfleNacht(20000 + i, haus: h, tueren: haeuser[h]['tueren']! as int, stufe: _woche[i % 7], dinge: (haeuser[h]['dinge']! as List).length));
+      }(),
+  ];
+  File('content/puppenhaus/tage.json').writeAsStringSync('${const JsonEncoder.withIndent(' ').convert(codes)}\n');
+  stdout.writeln('${codes.length} Tage, ${codes.toSet().length} verschiedene');
 }

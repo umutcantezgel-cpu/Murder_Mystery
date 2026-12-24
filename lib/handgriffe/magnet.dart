@@ -130,7 +130,8 @@ class _MagnetState extends AufgabeZustand<Magnet> {
     switch (was) {
       case MagnetEreignis.haftet:
         Haptics.medium();
-        Klang.instanz.spiele('riegel', laut: 0.6, tonhoehe: 1.25);
+        Klang.instanz.spiele('riegel', laut: 0.3, tonhoehe: 1.25);
+        Klang.instanz.einmal('szene_magnetklack', laut: 0.9);
         _tippFund = null;
         melde(l.handgriff_magnet_hilfe_hoch, sekunden: 5);
       case MagnetEreignis.faellt:
@@ -148,7 +149,7 @@ class _MagnetState extends AufgabeZustand<Magnet> {
     _gehoben = (i, 0);
     _ringe.add((_spiel.magnet.dx, 0));
     Haptics.medium();
-    Klang.instanz.spiele('szene_tropfen', laut: 0.6);
+    Klang.instanz.einmal('szene_ausdemwasser', laut: 0.9);
     Klang.instanz.spiele('stiftsitz', laut: 0.6);
     _finger = null;
     _tasten.clear();

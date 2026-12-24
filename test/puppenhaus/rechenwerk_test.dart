@@ -10,12 +10,13 @@ import 'package:mordakte/puppenhaus/code.dart';
 import 'package:mordakte/puppenhaus/haeuser.dart';
 import 'package:mordakte/puppenhaus/loeser.dart';
 import 'package:mordakte/puppenhaus/nacht.dart';
+import 'package:mordakte/puppenhaus/tage.dart';
 
 Map<String, Object?> _lies(String datei) => (jsonDecode(File('content/puppenhaus/$datei.json').readAsStringSync()) as Map).cast();
 
 Puppenwelt _welt(String sprache) {
   app.sprache.value = sprache;
-  return Puppenwelt.lies(_lies('haeuser'), _lies('naechte'));
+  return Puppenwelt.lies(_lies('haeuser'), _lies('naechte'), tage: jsonDecode(File('content/puppenhaus/tage.json').readAsStringSync()) as List);
 }
 
 void main() {
@@ -43,6 +44,34 @@ void main() {
         }
       }
     }
+  });
+
+  test('Jeder Tag hat seine Nacht: ein Jahr lang verschieden, montags leichter als sonntags', () {
+    final welt = _welt('de');
+    expect(welt.tage.length % 7, 0, reason: 'sonst wandern die Wochentage');
+    expect(welt.tage.toSet(), hasLength(welt.tage.length));
+    final puppen = {for (var t = 1; t <= 7; t++) t: <int>{}};
+    for (var i = 0; i < welt.tage.length; i++) {
+      final tag = DateTime(2027, 3, 1 + i), n = welt.nachtVom(tag);
+      expect(n, isNotNull, reason: '$tag');
+      puppen[tag.weekday]!.add(n!.puppen);
+    }
+    expect((puppen[DateTime.monday], puppen[DateTime.sunday]).toString(), '({4}, {6})');
+    expect(Nachtkalender.stelle(DateTime(2027, 3), welt.tage.length), Nachtkalender.stelle(DateTime(2028, 2, 28), welt.tage.length));
+  });
+
+  test('Der Kalender nimmt nur Tage, die es gibt und die schon da sind', () {
+    Nachtkalender.uhr = () => DateTime(2027, 3, 1, 0, 1);
+    addTearDown(() => Nachtkalender.uhr = DateTime.now);
+    expect(Nachtkalender.lies('heute'), DateTime(2027, 3));
+    expect(Nachtkalender.lies('2027-02-28'), DateTime(2027, 2, 28));
+    for (final t in ['2027-03-02', '2027-02-30', '2026-11-30', '2027-2-1', 'gestern', '']) {
+      expect(Nachtkalender.lies(t), isNull, reason: t);
+    }
+    expect(Nachtkalender.serie({}), 0);
+    expect(Nachtkalender.serie({'tag.2027-02-28': 1, 'tag.2027-02-27': 3, 'tag.2027-02-25': 3}), 2);
+    expect(Nachtkalender.serie({'tag.2027-03-01': 1, 'tag.2027-02-28': 1}), 2);
+    expect(Nachtkalender.serie({'tag.2027-02-27': 3}), 0);
   });
 
   for (final sprache in ['de', 'en']) {

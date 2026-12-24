@@ -7,6 +7,7 @@ import '../l10n/lookup.dart';
 import '../l10n/sprache.dart';
 import 'code.dart';
 import 'nacht.dart';
+import 'tage.dart';
 
 /// Ein Zimmer: wie es eingerichtet ist und wie es in Sätzen heißt.
 typedef Zimmer = ({String art, String name, String wo, String woher});
@@ -34,19 +35,23 @@ class Puppenhaus {
 
 /// Alles aus `content/puppenhaus/`. Zweisprachige Texte stehen als Paar in der Datei: deutsch, englisch.
 class Puppenwelt {
-  const Puppenwelt._(this.puppen, this.haeuser);
+  const Puppenwelt._(this.puppen, this.haeuser, this.tage);
   final List<Puppe> puppen;
   final List<Puppenhaus> haeuser;
+
+  /// Die Nächte der Tage als Codes, siehe [Nachtkalender].
+  final List<String> tage;
+  Nacht? nachtVom(DateTime tag) => tage.isEmpty ? null : nacht(tage[Nachtkalender.stelle(tag, tage.length)]);
 
   /// So viele Nächte im Haus davor öffnen das nächste.
   static const oeffnetNach = 6;
 
   static Future<Puppenwelt> laden() async {
-    final [h, n] = await Future.wait([rootBundle.loadString('content/puppenhaus/haeuser.json'), rootBundle.loadString('content/puppenhaus/naechte.json')]);
-    return lies(jsonDecode(h) as Map<String, Object?>, jsonDecode(n) as Map<String, Object?>);
+    final [h, n, t] = await Future.wait([for (final d in const ['haeuser', 'naechte', 'tage']) rootBundle.loadString('content/puppenhaus/$d.json')]);
+    return lies(jsonDecode(h) as Map<String, Object?>, jsonDecode(n) as Map<String, Object?>, tage: jsonDecode(t) as List);
   }
 
-  static Puppenwelt lies(Map<String, Object?> j, Map<String, Object?> naechte) {
+  static Puppenwelt lies(Map<String, Object?> j, Map<String, Object?> naechte, {List<Object?> tage = const []}) {
     String wort(Object? paar) => (paar as List)[sprache.value == 'de' ? 0 : 1] as String;
     List<Map<String, Object?>> liste(Object? l) => (l as List).cast<Map<String, Object?>>();
     return Puppenwelt._(
@@ -64,6 +69,7 @@ class Puppenwelt {
             naechte: ((naechte[h['id']] ?? const []) as List).cast(),
           ),
       ],
+      tage.cast(),
     );
   }
 

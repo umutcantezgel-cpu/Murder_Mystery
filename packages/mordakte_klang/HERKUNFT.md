@@ -325,6 +325,18 @@ Melodie spielt `kioskband` für den scheppernden Verstärker am Kiosk (`quelle_v
 `atmo_freibad`, `atmo_freibadstill` und `atmo_freibadabend` und die Quellen `quelle_pumpen`, `quelle_fritteuse`,
 `quelle_haartrockner` und `quelle_wasserpilz`. Badegäste, Turmfalken, Wespe und Trillerpfeife sind gerechnet.
 
+`stuecke/see.dart`: `windstille` (Windstille), `sechzig` (Sechzig), `nur_eine_decke` (Nur eine Decke) und `letzter_halt`
+(Letzter Halt), nur auf PC und Web, alle vier für dieses Spiel geschrieben, aus einer einzigen Melodie in zwei Stimmen.
+`musik/see.dart`: die Orte `atmo_see`, `atmo_seestill`, `atmo_seefrueh`, `atmo_pensionsgarten`, `atmo_schiffsbauch` und
+`atmo_pension`, dazu `quelle_mueller` (Schiffsdiesel), `quelle_eierkocher`, `quelle_schwan` und `quelle_herren`.
+`szenen_see.dart`: vierundvierzig Geräusche von `szene_maschineaus` bis `szene_liedgedanken`. Diesel, Schwan, Ente, Amsel
+und der Männerchor sind gerechnet, niemand hat dafür gesungen.
+
+Der Männerchor summt fünf Volkslieder ohne Worte. Alle sind überliefert und gemeinfrei, der Satz ist eigen:
+„Weißt du, wie viel Sternlein stehen“ (Volksweise, 1818 schon gedruckt), „Es waren zwei Königskinder“ (Volksweise),
+„Jetzt fahrn wir übern See“ (Volksweise, 19. Jahrhundert), „Ich geh mit meiner Laterne“ (Volksweise, 19. Jahrhundert)
+und „Die Gedanken sind frei“ (Volksweise, um 1815).
+
 Herr Perko flüstert: Seine Aufnahme wird mit WORLD ohne Tonhöhe neu zusammengesetzt (Zusatz `fluestert`). Rui
 schreibt, statt zu reden; den Bleistift rechnet `bleistift` in `werkstatt/stimme.py`.
 

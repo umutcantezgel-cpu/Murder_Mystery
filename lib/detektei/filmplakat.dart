@@ -47,10 +47,10 @@ class Filmtitel {
   final String? ansehenText;
 }
 
-/// Der Schriftzug einer Akte. Jeder Film hat seine eigene Schrift; lange Wörter brechen an der
-/// Wortfuge wie auf einem Plakat. Mit „Klare Schrift“ steht er in der Plakatschrift.
+/// Der Schriftzug einer Akte. Jeder Film hat seine eigene Schrift; auf dem Plakat brechen lange Wörter an der
+/// Wortfuge. Mit „Klare Schrift“ steht er in der Plakatschrift.
 class MAktentitel extends StatelessWidget {
-  const MAktentitel({super.key, required this.akte, required this.titel, this.groesse = 90, this.zentriert = false, this.fugen = true, this.farbe, this.schatten = true});
+  const MAktentitel({super.key, required this.akte, required this.titel, this.groesse = 90, this.zentriert = false, this.fugen = true, this.plakat = false, this.farbe, this.schatten = true});
 
   final String akte;
   final String titel;
@@ -59,8 +59,11 @@ class MAktentitel extends StatelessWidget {
   final double groesse;
   final bool zentriert;
 
-  /// Lange Wörter an der Wortfuge auf zwei Zeilen setzen.
+  /// Mehrere Wörter so auf die Zeilen verteilen, wie es am besten aussieht.
   final bool fugen;
+
+  /// Dazu lange Wörter an der Wortfuge auf zwei Zeilen setzen.
+  final bool plakat;
   final Color? farbe;
   final bool schatten;
 
@@ -69,14 +72,19 @@ class MAktentitel extends StatelessWidget {
     'blue_palm': (1.2, 0.92), 'sendeschluss': (0.98, 0.98), 'abendfrieden': (0.74, 1.02), 'siegel': (0.88, 1.02),
   };
 
-  static const _wortfugen = {
+  /// Nur auf dem schmalen Plakat. Groß über einer Seite läse sich „Schloss keller“ wie ein Fehler.
+  static const _plakatfugen = {
     'Schlosskeller': 'Schloss\nkeller',
     'Nachtexpress': 'Nacht\nexpress',
     'Sendeschluss': 'Sende\nschluss',
     'Abendfrieden': 'Abend\nfrieden',
+    'NACHTEINSÄTZE': 'NACHT\nEINSÄTZE',
+  };
+
+  static const _zeilen = {
     'Die andere Hälfte': 'DIE ANDERE\nHÄLFTE',
     'The Other Half': 'THE OTHER\nHALF',
-    'Nachteinsätze': 'NACHT\nEINSÄTZE',
+    'Nachteinsätze': 'NACHTEINSÄTZE',
     'Night jobs': 'NIGHT\nJOBS',
     'Freie Altstadt': 'FREIE\nALTSTADT',
     'Old town stroll': 'OLD TOWN\nSTROLL',
@@ -89,7 +97,7 @@ class MAktentitel extends StatelessWidget {
     final (mass, zeile) = MKlareSchrift.an ? (1.0, 0.96) : _mass[akte] ?? (1.0, 0.96);
     var text = titel;
     if (fugen) {
-      for (final f in _wortfugen.entries) {
+      for (final f in [..._zeilen.entries, if (plakat) ..._plakatfugen.entries]) {
         text = text.replaceAll(f.key, f.value);
       }
     }
@@ -238,7 +246,7 @@ class Filmplakat extends StatelessWidget {
               right: 6,
               top: breite * 0.08,
               child: MediaQuery.withNoTextScaling(
-                child: MAktentitel(akte: akte, titel: titel, groesse: breite * 0.19, zentriert: true),
+                child: MAktentitel(akte: akte, titel: titel, groesse: breite * 0.19, zentriert: true, plakat: true),
               ),
             ),
             if (geloest)

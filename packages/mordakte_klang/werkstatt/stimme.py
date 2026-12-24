@@ -166,7 +166,11 @@ ERZAEHLT = re.compile(r'„|(Er|Hedda|Marlies|Du) (?!sagst ja)|Sie (nickt|zuckt|
 
 def griffzeilen(k):
     """Was in den Handgriffen eines Kapitels vorgelesen oder gesagt wird, wie `kapitelzeilen`: Funde, Schlusssätze, was daneben
-    war, und die geführten Gespräche. `lib/handgriffe/vorleser.dart` spricht davon, was im Band liegt."""
+    war, und die geführten Gespräche. `lib/handgriffe/vorleser.dart` spricht davon, was im Band liegt. Dazu, was in den Möbeln
+    steckt und an verschlossenen Türen steht; das liest die Karte vor."""
+    for x in k.get('dinge', ()):
+        for z in [*x.get('zeilen', ()), *x.get('fehlt', ())]:
+            yield ('ding', '', z) if isinstance(z, str) else ('ding', z.get('wer') or '', z['text'])
     for r in k.get('raetsel', ()):
         h = r.get('szene') or {}
         for x in [*h.get('funde', ()), *h.get('dinge', ()), *h.get('stellen', ()), *h.get('ziele', ()), *h.get('abdruecke', ()), *([h['versteck']] if isinstance(h.get('versteck'), dict) else ())]:
@@ -194,9 +198,11 @@ def griffzeilen(k):
                     yield rede(x['satz'], True)
             if h.get('satz'):
                 yield rede(h['satz'])
-        elif h.get('handgriff') == 'klopfen':
+        elif h.get('handgriff') in ('klopfen', 'sterne'):
             for x in h['schritte']:
                 yield from (('klopft', '', y['text']) for y in [x, *x.get('worte', ())] if y.get('text'))
+                if x.get('warum'):
+                    yield 'warum', '', x['warum']
         if h.get('ende'):
             yield 'geschafft', '', h['ende']
 
@@ -207,7 +213,7 @@ def mit_umfeld(k, lesen=kapitelzeilen):
     szenen += [(None, {'ereignisse': [x]}) for x in k.get('ereignisse', ())]
     szenen += [(None, {a: v}) for a, v in k.items() if a in ('vorspann', 'stellen', 'raetsel', 'schluesse', 'abspann')]
     if lesen is griffzeilen:
-        szenen = [((r.get('szene') or {}).get('person'), {'raetsel': [r]}) for r in k.get('raetsel', ())]
+        szenen = [((r.get('szene') or {}).get('person'), {'raetsel': [r]}) for r in k.get('raetsel', ())] + [(None, {'dinge': [x]}) for x in k.get('dinge', ())]
     for partner, szene in szenen:
         davor = []
         for wo, wer, text in lesen(szene):

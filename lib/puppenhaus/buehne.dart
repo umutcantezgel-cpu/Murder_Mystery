@@ -257,7 +257,7 @@ class _PuppenBuehneState extends State<PuppenBuehne> {
     final puppe = widget.welt.puppen[p], r = widget.wege[p][widget.zeit];
     final gezogen = _zug == p, beweglich = widget.onStelle != null, dran = widget.gewaehlt;
     // Wer eine Puppe in der Hand hat und auf eine andere tippt, meint deren Zimmer.
-    final hin = r != null && dran != null && dran != p && widget.wege[dran][widget.zeit] != r && widget.onZimmer != null && (widget.offeneZimmer == null || widget.offeneZimmer! >> r & 1 == 1);
+    final hin = r != null && dran != null && (widget.onWaehle == null || (dran != p && widget.wege[dran][widget.zeit] != r)) && widget.onZimmer != null && (widget.offeneZimmer == null || widget.offeneZimmer! >> r & 1 == 1);
     final onTap = hin ? () => widget.onZimmer!(r) : (widget.onWaehle == null ? null : () => widget.onWaehle!(p));
     final figur = PuppenFigur(puppe, groesse: g, gewaehlt: gezogen || widget.gewaehlt == p, blass: widget.entlastet.contains(p));
     final o = gezogen ? _ort : ort;

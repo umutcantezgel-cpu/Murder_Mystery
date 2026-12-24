@@ -1698,6 +1698,7 @@ Ganz oben klebt ein Zettel: „Erst singen, wenn auf der Insel zwei sitzen. Dann
 = Not a word said
 Du fragst. Sie singen. Welches Lied ist die Antwort worauf?
 = You ask. They sing. Which song is the answer to what?
+$ klaenge: ["szene_liedkoenigskinder", "szene_lieduebernsee", "szene_liedsternlein", "szene_liedlaterne", "szene_liedgedanken"]
 +links
 Für wie viele Leute ist der Tisch?
 = How many people is the table for?

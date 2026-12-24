@@ -7,7 +7,7 @@ import '../../stil/schonung.dart';
 import '../iso_math.dart';
 import 'becken.dart';
 import 'ding_oeffnung.dart';
-import 'ding_painter.dart' show Freibad, Museum;
+import 'ding_painter.dart' show Freibad, Museum, Schule;
 import 'floor_painter.dart';
 import 'haeuser.dart';
 import 'kulisse.dart';
@@ -146,7 +146,8 @@ class FloorTile {
 
 /// Alles Statische eines Szenarios: Böden (als Bild), Wände, Türen, Props (als Picture).
 class StaticScene {
-  final ScenarioDef scenario;
+  /// Wechselt nur, wenn eine andere Seite denselben Ort weiterverwendet (`Ortslager`).
+  ScenarioDef scenario;
   final ScenePalette pal;
   final WallPainter wallPainter;
   final PropPainter propPainter;
@@ -381,7 +382,14 @@ class StaticScene {
         'clock' => 0.2,
         _ => 0.15,
       };
-      final eigen = p.gestalt?.startsWith('stadt_') ?? false ? Stadtmoebel.ueberstand(p.gestalt!) : p.gestalt?.startsWith('bad_') ?? false ? Freibad.ueberstand(p.gestalt!) : p.gestalt?.startsWith('mus_') ?? false ? Museum.ueberstand(p.gestalt!) : null;
+      final g = p.gestalt ?? '';
+      final eigen = g.startsWith('stadt_')
+          ? Stadtmoebel.ueberstand(g)
+          : g.startsWith('bad_')
+              ? Freibad.ueberstand(g)
+              : g.startsWith('schul_')
+                  ? Schule.ueberstand(g)
+                  : g.startsWith('mus_') ? Museum.ueberstand(g) : null;
       final d = StaticDrawable(
         kind: StaticKind.prop,
         x: p.x,
@@ -841,6 +849,7 @@ class StaticScene {
   // Ortes viele Sekunden an und füllte die Grafikkarte. Stattdessen wünscht sich, was ins Bild
   // kommt, ein Bild auf einem kleinen Bogen. Gleiche Wände teilen sich eines.
   double _bogenRes = 2;
+  double get bogenAufloesung => _bogenRes;
   final Set<(StaticDrawable, bool)> _wuensche = {};
   final Map<String, BogenBild> _jeSchluessel = {};
 

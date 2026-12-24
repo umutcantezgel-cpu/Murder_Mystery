@@ -111,7 +111,10 @@ enum HandgriffArt {
   fernrohr,
 
   /// Nichts tun, bis ein junger Falke sich traut.
-  stille;
+  stille,
+
+  /// An etwas vorbeisehen, um es zu erkennen.
+  daneben;
 
   static HandgriffArt? von(Object? wort) {
     for (final a in values) {
