@@ -23,7 +23,7 @@ import 'szenen_erweiterung.dart';
 /// Wahl und Zug liest sie nur aus der
 /// [KartenQuelle]. Geführte Wege, Vorschläge, Gespräche und die Rückblende
 /// gehören den Unterklassen (am Tisch: `PartyKartenSession`).
-abstract class WeltSzene implements GameSession, SzenenErweiterung, SzenenMitspieler, SzenenGlanz, SzenenKamera, SzenenKlasse, SzenenWahl, SzenenWegzeichen, SzenenDinge, SzenenSchleichen {
+abstract class WeltSzene implements GameSession, SzenenErweiterung, SzenenMitspieler, SzenenGlanz, SzenenKamera, SzenenKlasse, SzenenWahl, SzenenWegzeichen, SzenenDinge, SzenenSchleichen, SzenenFundort {
   WeltSzene(this.daten, this.quelle, {this.klasse}) {
     final kanon = daten.kanon;
     final d = kanon.figur((kanon.figurenJson['detektiv'] as Map)['id'] as String)!;
@@ -294,13 +294,28 @@ abstract class WeltSzene implements GameSession, SzenenErweiterung, SzenenMitspi
     _ausgang = (nummer: (_ausgang?.nummer ?? 0) + 1, ort: ort, person: ziel?.person != null, gelungen: gelungen);
   }
 
+  /// Das Opfer, wenn es den Schlag nicht überlebt hat.
+  @override
+  Map<String, Ruhestatt> get ruhende => {if ((_opfer, daten.fundorte.firstOrNull) case (final id?, final r?)) id: r};
+
+  late final String? _opfer = daten.npcKennung[(daten.kanon.figurenJson['opfer'] as Map?)?['id']];
+
+  /// Wo jemand ruht, der bei ([x], [y]) nicht mehr aufsteht: das Opfer am nächsten
+  /// Fundort, jeder andere dort am Boden.
+  @protected
+  Ruhestatt ruhestattBei(String npcId, double x, double y) =>
+      (npcId == _opfer ? daten.fundorte.where((r) => (Offset(r.x, r.y) - Offset(x, y)).distance < 2.2).firstOrNull : null) ?? Ruhestatt(x, y);
+
   /// Figuren der Szene und wer von ihnen gerade geht. Vorgabe: alle Personen
   /// an ihren Ermittlungsorten, niemand geht.
   @protected
   ({List<NpcView> npcs, Set<String> gehend}) figurenAnsicht() => (
         npcs: [
           for (final f in daten.karte.figuren)
-            NpcView(id: daten.npcKennung[f.id]!, x: f.x, y: f.y, alive: true, talkingTo: sprichtMit(f.id) ? 'me' : null),
+            if (ruhende[daten.npcKennung[f.id]] case final r?)
+              NpcView(id: daten.npcKennung[f.id]!, x: r.x, y: r.y, alive: false)
+            else
+              NpcView(id: daten.npcKennung[f.id]!, x: f.x, y: f.y, alive: true, talkingTo: sprichtMit(f.id) ? 'me' : null),
         ],
         gehend: const <String>{},
       );

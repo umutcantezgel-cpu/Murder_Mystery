@@ -145,6 +145,9 @@ class DiaSession extends WeltSzene implements GefuehrteSzene {
   }
 
   @override
+  Map<String, Ruhestatt> get ruhende => {for (final s in _stand) if (s.liegt) s.npc: ruhestattBei(s.npc, s.x, s.y)};
+
+  @override
   bool get zeigtErmittlung => false;
 
   @override

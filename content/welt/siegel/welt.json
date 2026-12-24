@@ -10,5 +10,11 @@
   ],
   "wetter": "dust",
   "kulisse": "wueste",
-  "geruechte": "geruechte.json"
+  "geruechte": "geruechte.json",
+  "opfer": {
+    "lage": "sitzt",
+    "x": 5.5,
+    "y": 2.5,
+    "hut": "#c8b083"
+  }
 }
