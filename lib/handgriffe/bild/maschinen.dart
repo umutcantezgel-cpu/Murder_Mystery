@@ -7,8 +7,14 @@ import 'package:mordakte_core/mordakte_core.dart' show LookDef;
 import '../maschine_spiel.dart';
 import 'abfahrt.dart';
 import 'aufzug.dart';
+import 'bandgeraet.dart';
+import 'bechertablett.dart';
+import 'bogentuer.dart';
+import 'handtuchschwan.dart';
 import 'kaminfeuer.dart';
+import 'kistenstapel.dart';
 import 'notstrom.dart';
+import 'ritterhelm.dart';
 import 'seilbahn.dart';
 import 'stift.dart';
 import 'uhrwerk.dart';
@@ -63,6 +69,12 @@ abstract class Maschinenbild {
     'uhrwerk' => Uhrwerk(frei, g),
     'kaminfeuer' => Kaminfeuer(frei, g),
     'abfahrt' => Abfahrt(frei, g),
+    'bandgeraet' => Bandgeraet(frei, g),
+    'bogentuer' => Bogentuer(frei, g),
+    'ritterhelm' => Ritterhelm(frei, g),
+    'handtuchschwan' => Handtuchschwan(frei, g),
+    'bechertablett' => Bechertablett(frei, g),
+    'kistenstapel' => Kistenstapel(frei, g),
     _ => Notstrom(frei, g),
   };
 
@@ -92,6 +104,9 @@ abstract class Maschinenbild {
   /// Wie es klingt, wenn [teil] sitzt oder darauf geklopft wird, und wie weit der Lappen reicht.
   String klang(String teil) => 'stufe';
   double get lappen => 5;
+
+  /// Wie es klingt, wenn [teil] noch nicht dran ist.
+  String antwort(String teil) => 'ruettel';
 
   /// Alles, was sich nicht bewegt. Gezeichnet in m, der Nullpunkt ist die Ecke; die Fläche reicht darüber hinaus.
   void hinten(Canvas c, Rect alles);

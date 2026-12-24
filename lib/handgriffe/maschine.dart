@@ -114,7 +114,10 @@ class _MaschineState extends HandgriffZustand<Maschine> {
       final k = _bild.statt[e.key] ?? e.key;
       if (!_bild.da(e.key, _spiel) || _spiel.erledigt.contains(k)) continue;
       // Kleines liegt oft auf Großem: Wer näher an der Mitte ist, gewinnt.
-      final d = (p - _ort(e.key)).distance / math.max(e.value.griff * _bild.m, rand), dran = jetzt.contains(k);
+      var d = (p - _ort(e.key)).distance / math.max(e.value.griff * _bild.m, rand);
+      // Wischen darf man überall anfangen, wo etwas zu wischen ist.
+      if (d > 1 && e.value.flecken.any((f) => (p - _bild.ecke - f * _bild.m).distance < _bild.lappen * _bild.m)) d = 1;
+      final dran = jetzt.contains(k);
       if (d > 1 || nah != null && jetzt.contains(nah) && !dran) continue;
       if (d < weit || dran && !jetzt.contains(nah)) {
         weit = d;
@@ -289,10 +292,11 @@ class _MaschineState extends HandgriffZustand<Maschine> {
         _sage('los', l.handgriff_maschine_los);
       case Maschinenereignis.zufrueh:
         Haptics.medium();
-        Klang.instanz.spiele('ruettel', laut: 0.5);
+        Klang.instanz.spiele(_bild.antwort(teil), laut: 0.5);
         s == null || s.frueh.isEmpty ? _sage('spaeter', l.handgriff_maschine_spaeter) : melde(s.frueh);
       case Maschinenereignis.hastig:
         Haptics.heavy();
+        _lage.wackelt[teil] = 1;
         Klang.instanz.spiele('ruettel', laut: 0.7);
         _sage(s?.art == Bedienung.laeuten ? 'laeuten' : 'eile', s?.art == Bedienung.laeuten ? l.handgriff_maschine_laeuten : l.handgriff_maschine_eile);
       case Maschinenereignis.lahm:

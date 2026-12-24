@@ -404,22 +404,11 @@ Sibel weigerte sich zu stehen, solange das Gespenst nicht gefunden ist.
 ! Zeynep sieht sich dein Kreidebild an. „Saubere Raumaufteilung“, sagt sie. Dann merkt sie, was sie gerade zugegeben hat.
 = Zeynep looks at your chalk drawing. “Nice use of space,” she says. Then she realises what she has just admitted.
 
-@raetsel r_beschlag art=reihe gibt=m_tuer_heil
+@raetsel r_beschlag art=handgriff gibt=m_tuer_heil
 # Eine Tür wird verarztet
 = Treating a door
-Wojtek hat das richtige Werkzeug, Azra weiß, wie man es richtig macht. Bring die Schritte in die richtige Reihenfolge.
-= Wojtek has the right tools, Azra knows how it should be done. Put the steps in the right order.
-+teile
-Das falsche Wachs vorsichtig herauskratzen
-= Carefully scrape out the wrong wax
-Den Staub mit einem trockenen Pinsel entfernen
-= Brush away the dust with a dry brush
-Die Schramme mit einem Tropfen Leinöl beruhigen
-= Soothe the scratch with a drop of linseed oil
-Den eisernen Beschlag anlegen
-= Put the iron fitting in place
-Zwei alte Nägel in die alten Löcher drücken
-= Press two old nails into the old holes
+Mach die Schramme heil. Das Werkzeug liegt auf dem Tuch.
+= Mend the scratch. The tools are on the cloth.
 ? Erst muss alles Falsche heraus, bevor das Richtige hineindarf.
 = Everything wrong has to come out before anything right may go in.
 ? Der Beschlag kommt fast zum Schluss. Nur die Nägel kommen noch danach.
@@ -428,6 +417,54 @@ Zwei alte Nägel in die alten Löcher drücken
 = Wax, dust, linseed oil, fitting, nails.
 ! Der Vogel sieht gleich viel weniger beleidigt aus.
 = The bird looks a lot less offended already.
+$ handgriff: "handwerk"
+$ bild: "bogentuer"
++anfang
+Wojtek hat das richtige Werkzeug, Azra weiß, wie man es richtig macht. Du hast die ruhigste Hand.
+= Wojtek has the right tools, Azra knows how it should be done. You have the steadiest hand.
++rat
+Erst muss alles Falsche heraus, bevor das Richtige hineindarf.
+= Everything wrong has to come out before anything right may go in.
++rat
+Der Beschlag kommt fast zum Schluss. Nur die Nägel kommen noch danach.
+= The fitting comes almost last. Only the nails come after it.
++schritt wachs teil=schramme art=wischen
+Das falsche Wachs vorsichtig herauskratzen
+= Carefully scrape out the wrong wax
+! Es ist Möbelwachs in der Farbe „Honigkiefer“. Azra spricht das Wort aus wie eine Diagnose.
+= It is furniture wax in a shade called “honey pine”. Azra pronounces the words like a diagnosis.
++schritt staub art=wischen
+Den Staub mit einem trockenen Pinsel entfernen
+= Brush away the dust with a dry brush
+! Darunter kommt das echte Holz zum Vorschein. Es ist dunkel, alt und erleichtert.
+= The real wood appears underneath. It is dark, old and relieved.
++schritt oel art=tragen langsam=ja
+Die Schramme mit einem Tropfen Leinöl beruhigen
+= Soothe the scratch with a drop of linseed oil
+! Ein Tropfen, mehr nicht. Das Holz trinkt ihn und wird sofort dunkler.
+= One drop, no more. The wood drinks it and turns darker at once.
+> „Öl auf Staub gibt Matsch“, sagt Azra. „Erst sauber, dann satt.“
+= “Oil on dust makes mud,” says Azra. “First clean, then fed.”
++schritt ranke art=tragen
+Den eisernen Beschlag anlegen
+= Put the iron fitting in place
+! Er passt auf den hellen Fleck wie ein Schlüssel in sein Schloss.
+= It fits the pale patch like a key in its lock.
+> „Der Schmuck kommt nach der Salbe“, sagt Azra.
+= “Jewellery comes after the ointment,” says Azra.
++schritt naegel teil=nagel1,nagel2 art=tragen
+Beide Nägel stecken schon ein Stück im Holz. Kein Hammer. Azra hat das Wort verboten.
+= Both nails are already a little way into the wood. No hammer. Azra has banned the word.
+> Ohne Beschlag wären das einfach zwei Nägel in einer Tür.
+= Without the fitting, those would just be two nails in a door.
++schritt druecken teil=loch1,loch2 art=druecken sek=1.8
+Zwei alte Nägel in die alten Löcher drücken
+= Press two old nails into the old holes
+! Das Eisen sitzt. Wojtek rüttelt daran, ganz sachte, und nickt dem Vogel zu.
+= The iron holds. Wojtek jiggles it, very gently, and nods to the bird.
++ruf los
+„Mit dem Daumen“, sagt Wojtek. „Und erst aufhören, wenn das Eisen aufhört.“
+= “With your thumb,” says Wojtek. “And don’t stop until the iron does.”
 
 @stelle tuer_heilen ort=2.5/9.5 wenn=f_beschlag,f_wojtek_wahr
 # Verbandskasten für eine Tür

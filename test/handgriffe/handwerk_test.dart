@@ -1,3 +1,6 @@
+import 'dart:convert';
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/handgriffe/bild/maschinen.dart';
@@ -8,6 +11,13 @@ import 'package:mordakte/handgriffe/maschine_spiel.dart';
 import '../party_widgets/hilfe.dart';
 import 'probe.dart';
 import 'szenen.dart';
+
+/// Jedes Handwerk, das in einem Kapitel steht.
+List<Map<String, Object?>> _ausKapiteln() => [
+  for (final d in Directory('content/ermittlung').listSync(recursive: true).whereType<File>().where((d) => RegExp(r'\d\d\.json$').hasMatch(d.path)).toList()..sort((a, b) => a.path.compareTo(b.path)))
+    for (final e in ((jsonDecode(d.readAsStringSync()) as Map)['raetsel'] as List? ?? const []).cast<Map<String, Object?>>())
+      if (e['szene'] case final Map szene when szene['handgriff'] == 'handwerk') {...szene.cast<String, Object?>(), 'id': e['id']},
+];
 
 void main() {
   setUpAll(echteSchriften);
@@ -87,7 +97,9 @@ void main() {
     expect(s.geschafft, isTrue);
   });
 
-  for (final szene in const [uhrwerkSzene, kaminSzene, abfahrtSzene]) {
+  test('Kapitel mit Handwerk werden gefunden', () => expect(_ausKapiteln().length, greaterThanOrEqualTo(8)));
+
+  for (final szene in [abfahrtSzene, ..._ausKapiteln()]) {
     for (final gross in const [Size(390, 844), Size(1280, 720), Size(320, 568)]) {
       testWidgets('${szene['titel']} mit der Hand, ${gross.width.round()}', (t) async {
         HandgriffErgebnis? raus;
@@ -115,6 +127,8 @@ void main() {
               final g = await t.startGesture(ort(teil, 0));
               await warte(t, (s.sek * 26).round());
               await g.up();
+            case Bedienung.warten:
+              await warte(t, (s.sek * 26).round());
             default:
               await t.tapAt(ort(teil));
           }
@@ -137,6 +151,10 @@ void main() {
       await warte(t, 2);
       for (var i = 0; i < 300 && !spiel.geschafft; i++) {
         final s = spiel.jetzt!, teil = s.teile.firstWhere((x) => !spiel.erledigt.contains(x)), f = bild.teile[teil]!.flecken;
+        if (s.art == Bedienung.warten) {
+          await warte(t, (s.sek * 26).round());
+          continue;
+        }
         await t.tapAt(f.isEmpty ? bild.ort(teil, spiel.wert(teil)) * u : (bild.ecke + f[i % f.length] * bild.m) * u);
         await warte(t, 8);
       }

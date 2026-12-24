@@ -783,7 +783,7 @@ Zuruf, meistens nicht ganz. Was noch nicht dran ist, klemmt, und jemand sagt etw
 | Feld | Bedeutung |
 | --- | --- |
 | `titel`, `auftrag`, `ende`, `id` | wie oben |
-| `bild` | `notstrom` (nur mit Taschenlampe: `hahn`, `klappe`, `kurbel`, `hebel`), `seilbahn` (`riegel`, `glocke`, `bremse`), `aufzug` (`kurbel`, `welle`, `bremse`, `tuer`) |
+| `bild` | `notstrom` (nur mit Taschenlampe: `hahn`, `klappe`, `kurbel`, `hebel`), `seilbahn` (`riegel`, `glocke`, `bremse`), `aufzug` (`kurbel`, `welle`, `bremse`, `tuer`), dazu alle unter `handwerk` |
 | `wer` | wer im `aufzug` steckt |
 | `schritte` | der Reihe nach: `id`, `teil` (sonst gilt `id`), `art`, `text`, `gut`, `frueh` |
 | `anfang`, `tipps`, `rufe` | was zuerst dasteht, die Tipps der Reihe nach, und was jemand bei `eile`, `laeuten`, `lahm`, `ungeduld`, `zukurz`, `zuweit`, `spaeter` sagt |
@@ -798,6 +798,40 @@ Zuruf, meistens nicht ganz. Was noch nicht dran ist, klemmt, und jemand sagt etw
 
 Neue Maschine: eine Klasse wie `Notstrom` in `lib/handgriffe/bild/`, mit `teile` für hoch und quer, und eine Zeile in
 `Maschinenbild.von`.
+
+## `handwerk`: etwas mit den Händen machen
+
+Derselbe Handgriff wie `maschine`, mit denselben Feldern, nur steht in der Hilfe etwas anderes. Beide verstehen alle
+`art`en; ein `bild` gehört zu keinem von beiden fest (`abfahrt` läuft als `maschine`). Dies ist der erste Griff, wenn eine
+Liste „Bring die Schritte in die richtige Reihenfolge“ zu etwas werden soll, das man tut: Es fehlt dann nur ein Bild.
+
+| `art` | Was man tut |
+| --- | --- |
+| `tragen` | das Stück nehmen und an seinen Platz bringen; mit `langsam: true` fällt es zurück, wenn man rennt |
+| `wischen` | über alle Stellen fahren, bis nichts mehr da ist (die letzten paar Krümel zählen nicht) |
+| `druecken` | `sek` Sekunden drücken und nicht loslassen, sonst von vorn (Ruf `los`); dreimal antippen genügt auch |
+| `klopfen` | `mal` antippen |
+
+`teil` darf eine Liste sein (`nagel1,nagel2`, ohne Leerzeichen): Dann gehören alle zum selben Schritt, egal in welcher
+Reihenfolge. Teile des Bildes, die in keinem Schritt vorkommen, darf man auch anfassen. Sie sagen den Ruf mit ihrem Namen,
+sonst „Das gehört nicht dazu“.
+
+| `bild` | Teile |
+| --- | --- |
+| `uhrwerk` | `platte` (wischen), `federhaus`, `rad1` bis `rad3`, `unruh`, `blatt`, `schraube1`, `schraube2` (drehen), `kurz`, `lang`; `uebrig` |
+| `kaminfeuer` | `klappe`, `scheit1` bis `scheit3`, `spaene`, `schachtel`, `streichholz`, `foen`, `abzug` (druecken); `nass1`, `nass2` |
+| `abfahrt` | `gast1` bis `gast8` (klopfen, Gesichter aus `gaeste`), `gurt`, `bremse`, `laterne`, `pfeife`, `boden` |
+| `bandgeraet` | `spule`, `anfang`, `schlitz` (beide ziehen), `wickel` (drehen), `taste1` bis `taste6` (klopfen; mit `taste3` läuft es) |
+| `bogentuer` | `schramme`, `staub` (wischen), `oel`, `ranke`, `nagel1`, `nagel2`, `loch1`, `loch2` (druecken) |
+| `ritterhelm` | `schulter` (klopfen), `riemen`, `schnalle`, `helm`, `heben` (alle ziehen) |
+| `handtuchschwan` | `tuch` (wischen), `oben`, `unten`, `hals`, `kopf` (alle ziehen), `schwan` (tragen; beim `warten` danach kommen drei andere dazu) |
+| `bechertablett` | `zettel` (tragen), `links`, `rechts` (klopfen), `heben` (ziehen), `tablett` (tragen); `wackler`, `stein` |
+| `kistenstapel` | `glocken`, `porzellan`, `kaese`, `buecher`, `naehmaschine`, `amboss`; `koffer` |
+
+Neues Bild: wie bei `maschine`. In `Maschinenteil` stehen `weg` (wohin), `naehe` (wie genau man trifft) und `flecken` (was
+wegmuss). Dazu gibt es `da` (gibt es das Teil schon oder noch), `statt` (Wer den Pinsel nimmt, meint die Platte), `klang`,
+`antwort` (wie es klingt, wenn es zu früh ist) und `dauer` (was weiterläuft). `test/handgriffe/handwerk_test.dart` spielt
+jedes Handwerk aus den Kapiteln von selbst durch, mit der Hand und nur mit Antippen, am Handy und am PC.
 
 ## `chemie`: eine Probe im Reagenzglas
 

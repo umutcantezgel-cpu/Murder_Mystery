@@ -576,25 +576,6 @@ const uhrwerkSzene = <String, Object?>{
     {'id': 'eile', 'text': 'Ruhige Hände.'},
   ],
 };
-const kaminSzene = <String, Object?>{
-  'handgriff': 'handwerk',
-  'bild': 'kaminfeuer',
-  'id': 'kamin',
-  'titel': 'Kamin',
-  'auftrag': 'Mach Feuer.',
-  'schritte': [
-    {'id': 'klappe', 'text': 'Klappe.'},
-    {'id': 'scheite', 'teil': 'scheit1,scheit2,scheit3', 'art': 'tragen', 'text': 'Scheite.'},
-    {'id': 'spaene', 'art': 'tragen'},
-    {'id': 'schachtel'},
-    {'id': 'streichholz', 'art': 'tragen'},
-    {'id': 'foen', 'art': 'tragen', 'frueh': 'Noch nicht.'},
-    {'id': 'pusten', 'teil': 'abzug', 'art': 'druecken', 'sek': 3},
-  ],
-  'rufe': [
-    {'id': 'los', 'text': 'Dranbleiben!'},
-  ],
-};
 const abfahrtSzene = <String, Object?>{
   'handgriff': 'maschine',
   'bild': 'abfahrt',
