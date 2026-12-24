@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
@@ -14,6 +15,7 @@ import '../../app/router.dart';
 import '../../auf_sendung/kurzkrimi.dart';
 import '../../auf_sendung/stueck.dart' show Folge, Programm;
 import '../../detektei/dienstausweis.dart' show detektivAussehen;
+import '../../detektei/name_dialog.dart' show ErsterAusweis, Gesichtskachel;
 import '../../geraet/wach_bleiben.dart';
 import '../../geschichte/geschichte.dart';
 import '../../geschichte/verhandlung.dart' show Verhandlung, Vorladung;
@@ -71,7 +73,12 @@ class _GemeinsamSeiteState extends State<GemeinsamSeite> with WachBleiben {
   bool _alle = false;
 
   Ermittlungsrunde? get _runde => Ermittlungsrunde.laufend.value;
-  LookDef get _look => detektivAussehen(_meta);
+
+  /// Wer nur über eine Einladung hier ist, hat noch nie ein Gesicht gewählt, und dann sähen alle in der Runde gleich
+  /// aus. Darum steht hier eines der acht zur Wahl, schon ausgelost; `null`, sobald es ein eigenes gibt.
+  late int? _gesicht = _meta.loadout.gesicht.istVorgabe ? math.Random().nextInt(ErsterAusweis.gesichter.length) : null;
+
+  LookDef get _look => detektivAussehen(_meta, gesicht: switch (_gesicht) { final i? => ErsterAusweis.gesichter[i], _ => null });
 
   @override
   void initState() {
@@ -115,6 +122,10 @@ class _GemeinsamSeiteState extends State<GemeinsamSeite> with WachBleiben {
     });
     final weg = GoRouter.of(context);
     _meta.name ??= name;
+    if (_gesicht case final i?) {
+      _meta.loadout = _meta.loadout.mit(gesicht: ErsterAusweis.gesichter[i]);
+      _gesicht = null;
+    }
     try {
       final r = await los(a, name);
       r.beiKapitel = (k) => weg.go(Routes.rundeIn(k.id));
@@ -232,6 +243,25 @@ class _GemeinsamSeiteState extends State<GemeinsamSeite> with WachBleiben {
               focusedBorder: _linie(f.akzent, 3),
             ),
           ),
+          if (_gesicht case final gewaehlt?) ...[
+            const SizedBox(height: MMass.s16),
+            SizedBox(
+              height: 74,
+              child: ListView.separated(
+                scrollDirection: Axis.horizontal,
+                itemCount: ErsterAusweis.gesichter.length,
+                separatorBuilder: (_, _) => const SizedBox(width: MMass.s8),
+                itemBuilder: (_, i) => Gesichtskachel(
+                  key: ValueKey('gesicht-$i'),
+                  look: detektivAussehen(_meta, gesicht: ErsterAusweis.gesichter[i]),
+                  name: l.name_prompt_gesicht(i + 1),
+                  breite: 66,
+                  gewaehlt: i == gewaehlt,
+                  onTap: () => setState(() => _gesicht = i),
+                ),
+              ),
+            ),
+          ],
           const SizedBox(height: MMass.s24),
           ExcludeSemantics(child: Text(l.gemeinsam_beitreten, style: s.marke)),
           const SizedBox(height: MMass.s8),

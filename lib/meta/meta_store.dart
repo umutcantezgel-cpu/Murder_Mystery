@@ -47,6 +47,9 @@ class Gesicht {
     schal: schal ?? this.schal,
   );
 
+  /// Noch nie eines gewählt: das Gesicht, mit dem jeder Spielstand anfängt.
+  bool get istVorgabe => toJson().toString() == const Gesicht().toJson().toString();
+
   /// Dieses Gesicht mit Mantelfarbe und Hut, so wie der Zeichner es braucht.
   LookDef look({required String mantel, required String hut}) => LookDef(
     coat: mantel,
