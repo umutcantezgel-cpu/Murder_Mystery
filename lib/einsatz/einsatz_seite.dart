@@ -12,6 +12,7 @@ import '../game/szenen_erweiterung.dart' show SzenenRand, SzenenUmgebung;
 import '../handgriffe/handgriff_szene.dart';
 import '../klang/geschichte.dart';
 import '../l10n/lookup.dart';
+import '../detektei/dienstausweis.dart' show detektivAussehen;
 import '../meta/meta_store.dart';
 import '../party/daten.dart';
 import '../stil/schonung.dart';
@@ -264,7 +265,7 @@ class EinsatzSpielState extends State<EinsatzSpiel> with WidgetsBindingObserver 
     onEnde: (r) {
       if (mounted) widget.onFertig(r);
     },
-  );
+  )..eigenesAussehen = detektivAussehen(context.read<MetaStore>());
   final _fokus = FocusNode(debugLabel: 'Nachteinsatz');
 
   // Was gerade über der Szene liegt.

@@ -193,7 +193,7 @@ Glühbirnen, Spieluhr, Messton, Gong, Kaffeemaschine, Dachlawine und Lastwagen, 
 gerechnet. In `szene_geburtstag` singen sieben gerechnete Stimmen ohne Worte ein
 Geburtstagslied. Die Melodie stammt von Patty und Mildred Hill („Good Morning to All“,
 1893) und ist gemeinfrei: in den USA seit dem Urteil und Vergleich von 2015/2016, in
-der EU seit dem 1. Januar 2017. Sie ist neben „Ihr Kinderlein, kommet“ (siehe unten) die einzige fremde Melodie im Spiel. Dazu die
+der EU seit dem 1. Januar 2017. Weitere fremde Melodien, alle gemeinfrei, stehen bei ihrem Stück (siehe unten). Dazu die
 Orte `atmo_spiegel`, `atmo_dunkelmaske`, `atmo_lautlos`, `atmo_blech` und
 `atmo_tauwetter`, und nur auf PC und Web (`stuecke/sendung.dart`) `verhoer_karl` (Es war
 immer er, c-Moll), `verhoer_poldi` (Das alte Geräusch, G-Dur), `verhoer_vera` (Drei
@@ -284,6 +284,35 @@ eigenem Platz im Raum. Gesungen wird nur das eigene Lied „Frag mich nicht“.
 `fruehling.dart`: vier Orte (`atmo_brueckenstrasse` bei Tauwetter, `atmo_taustube`, `atmo_hafen`,
 `atmo_unterdeck`) und vier Dinge zum Horchen (`quelle_dachrinne`, `quelle_klapptafel`,
 `quelle_bratpfanne`, `quelle_barkasse`). Alles gerechnet.
+
+## Das zweite Buch
+
+`stuecke/fruehling.dart`: `zwei_stuehle` (Zwei Stühle), `maskenball` (Bis Mitternacht) und `tauwetter`
+(Guten Morgen, Frau Zumbusch), alle nur auf PC und Web. `zwei_stuehle` spielt das Volkslied „Alle Vögel
+sind schon da“: Die Weise stammt aus dem 18. Jahrhundert, der Text von Hoffmann von Fallersleben
+(gestorben 1874), beides ist gemeinfrei. Der Satz und alles andere ist für dieses Spiel geschrieben.
+
+`szenen_fruehling.dart`: dreißig Geräusche für erzählte Stellen, von `szene_rohrvoegel` bis
+`szene_tastenleer`. Dasselbe Volkslied klopft dort jemand auf ein Heizungsrohr, spielen zwei Akkordeons
+zu zweit und bläst eine Trompete. Die Tasten `taste_rohr_57` bis `taste_rohr_87` sind das Rohr im
+Rätsel. Alles gerechnet.
+
+`stuecke/garten.dart`: `unterwegs` (Unterwegs) und `haltestellen` (Siebenundzwanzig Haltestellen), nur auf PC
+und Web. `unterwegs` spielt den Galopp aus „Orpheus in der Unterwelt“ von Jacques Offenbach (1858, gestorben
+1880, gemeinfrei) so langsam, wie eine Schildkröte läuft, und zwei Takte lang im richtigen Tempo. In
+`haltestellen` pfeift jemand eine eigene Melodie (`LinienArt.pfeifen`, gerechnet, niemand hat gepfiffen).
+
+`szenen_garten.dart`: zweiundzwanzig Geräusche von `szene_gartentor` bis `szene_tassefern`, darunter eine
+Schildkröte, ein Karpfen und zwei Bienenvölker, die ein Kontrabass sind. Alles gerechnet.
+
+`stuecke/hafen.dart`: `fruehstueck` (Frühstück auf dem Wasser), `atempause` (Luft holen) und `zwei_enden` (Zwei
+Enden), nur auf PC und Web, alle drei für dieses Spiel geschrieben. `szenen_hafen.dart`: vierundzwanzig
+Geräusche von `szene_lochzange` bis `szene_schnurrollt`, dazu die Orte `atmo_hafenebbe` und
+`atmo_hafenabend`. Schiffshörner, Krähen und elf Nieser sind gerechnet.
+
+Marlies holt vor dem letzten Wort Luft. Der Satz ist am Stück gesprochen, die Pause setzt `stimme.py atem`
+hinein, und auch der Atemzug darin ist gerechnet. Der Papagei ist die Stimme der Person, die er nachmacht,
+höher gelegt und rau gemacht (Zusatz `papagei` in `werkstatt/stimme.py`).
 
 ## Was Handys nachladen
 

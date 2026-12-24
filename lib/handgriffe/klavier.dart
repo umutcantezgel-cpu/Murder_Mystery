@@ -45,6 +45,10 @@ class _KlavierState extends HandgriffZustand<Klavier> {
 
   String get _art => widget.szene.text('instrument', 'klavier') == 'spieluhr' ? 'spieluhr' : 'klavier';
 
+  /// Wer die Melodie vorspielt, wenn es nicht das Instrument selbst ist: `rohr`
+  /// sind die Heizungsrohre im Treppenhaus.
+  String get _vorspielArt => widget.szene.text('vorspiel', _art) == 'rohr' ? 'rohr' : _art;
+
   @override
   void initState() {
     super.initState();
@@ -74,7 +78,7 @@ class _KlavierState extends HandgriffZustand<Klavier> {
     if (_spiel.stumm.contains(m) && !_spiel.fund && _spiel.phase != KlavierPhase.vorspiel) {
       Klang.instanz.spiele('taste_stumm', laut: 0.9);
     } else {
-      Klang.instanz.taste(m, art: _art, laut: laut);
+      Klang.instanz.taste(m, art: _spiel.phase == KlavierPhase.vorspiel ? _vorspielArt : _art, laut: laut);
     }
     _tasten[m] = lang;
     if (licht) _licht[m] = 1;

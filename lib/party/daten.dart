@@ -148,66 +148,46 @@ class PartyDaten {
   }
 
   /// Lädt alle Dateien einer Akte aus den Assets (`content/party/<fall>/`), in der Sprache der App.
+  ///
+  /// In zwei Schritten, jeder ganz zugleich: Im Browser kostet jede Datei einen Weg übers Netz, nacheinander
+  /// wartete man Sekunden auf den Ort.
   static Future<PartyDaten> laden(AssetBundle buendel, {String fall = 'schlosskeller'}) async {
     final bundle = inhalte(buendel);
-    final eigen = await _ordner(bundle, 'content/party/$fall');
-    // Andere Akten ergänzen ui-Texte aus der eingefrorenen Basis (A-061), nie aus dem Schlosskeller.
-    final basis = fall == 'schlosskeller' ? null : await _ordner(bundle, 'content/party/basis-ui', nurTexte: true);
-    final vorlagePfad = eigen.vorlage ?? 'content/scenarios/ravensmoor.json';
-    final vorlage = jsonDecode(await bundle.loadString(vorlagePfad)) as Map<String, dynamic>;
-    // Darstellungsschicht der Akte (Außenräume, Wetter); ohne Datei wie bisher.
-    Map<String, Object?>? welt;
-    try {
-      welt = jsonDecode(await bundle.loadString('content/welt/$fall/welt.json')) as Map<String, Object?>;
-    } catch (_) {
-      welt = null;
-    }
-    // Gespräche mit Wahl (M6) nur für Akten aus dem Verzeichnis; alle anderen
-    // spielen wie bisher.
-    final verzeichnis = jsonDecode(await bundle.loadString('content/erzaehlung/index.json')) as Map<String, Object?>;
-    final erzaehlung = (verzeichnis['akten'] as List).contains(fall)
-        ? jsonDecode(await bundle.loadString('content/erzaehlung/$fall/gespraeche.json')) as Map<String, Object?>
-        : null;
-    // Zusätze der Akte (Klassen, Druck …) und die Gerüchte der Klassenfähigkeit; ohne Datei wie bisher.
-    AkteInfo? akte;
-    try {
-      akte = (await AktenKatalog.laden(bundle)).where((a) => a.id == fall).firstOrNull;
-    } catch (_) {
-      akte = null;
-    }
-    // Gerüchte nur, wenn welt.json sie nennt (nie eine fehlende Datei anfragen).
-    final geruechte = welt?['geruechte'] is String
-        ? jsonDecode(await bundle.loadString('content/welt/$fall/${welt!['geruechte']}')) as Map<String, Object?>
-        : null;
-    // Die Diashow nur, wenn die Akte den Zusatz hat (akte_pruefen hält Datei und Zusatz zusammen).
-    Map<String, Object?>? diashow;
-    if (akte?.hat('diashow') ?? false) {
-      try {
-        diashow = jsonDecode(await bundle.loadString('content/welt/$fall/diashow.json')) as Map<String, Object?>;
-      } catch (_) {
-        diashow = null;
-      }
-    }
-    // Vorspiel und Morgen (M7b) nur mit dem Zusatz langfassung und nur, wenn welt.json die Datei nennt.
-    Map<String, Object?>? vorspielMorgen;
-    if ((akte?.hat('langfassung') ?? false) && welt?['vorspielMorgen'] is String) {
-      try {
-        vorspielMorgen = jsonDecode(await bundle.loadString('content/welt/$fall/${welt!['vorspielMorgen']}')) as Map<String, Object?>;
-      } catch (_) {
-        vorspielMorgen = null;
-      }
-    }
-    // „Dein Moment“ (Finale §3) nur mit dem Zusatz einfluss; die Datei liegt neben den Abstechern.
-    // Ihre Sterne sind zugleich die Ziele der Erzählerakte.
-    final einfluss = (akte?.hat('einfluss') ?? false)
-        ? jsonDecode(await bundle.loadString('content/party/zusatz/$fall/einfluss.json')) as Map<String, Object?>
-        : null;
-    // Stellen zum Selbstsuchen nur für Akten aus dem Verzeichnis.
-    final haende = jsonDecode(await bundle.loadString('content/handgriffe/index.json')) as Map<String, Object?>;
-    final handarbeit = (haende['akten'] as List).contains(fall)
-        ? jsonDecode(await bundle.loadString('content/handgriffe/$fall.json')) as Map<String, Object?>
-        : null;
-    final erzaehlteil = await _erzaehlteil(bundle, fall, akte);
+    Future<Map<String, Object?>> json(String pfad) async => jsonDecode(await bundle.loadString(pfad)) as Map<String, Object?>;
+    Future<T?> oderNichts<T extends Object>(Future<T?> f) => f.then<T?>((w) => w, onError: (Object _) => null);
+
+    const ueblich = 'content/scenarios/ravensmoor.json';
+    final (eigen, basis, welt, verzeichnis, akte, haende, ravensmoor) = await (
+      _ordner(bundle, 'content/party/$fall'),
+      // Andere Akten ergänzen ui-Texte aus der eingefrorenen Basis (A-061), nie aus dem Schlosskeller.
+      fall == 'schlosskeller' ? Future<_Ordner?>.value() : _ordner(bundle, 'content/party/basis-ui', nurTexte: true),
+      // Darstellungsschicht der Akte (Außenräume, Wetter); ohne Datei wie bisher.
+      oderNichts(json('content/welt/$fall/welt.json')),
+      json('content/erzaehlung/index.json'),
+      // Zusätze der Akte (Klassen, Druck …); ohne Datei wie bisher.
+      oderNichts(AktenKatalog.laden(bundle).then((alle) => alle.where((a) => a.id == fall).firstOrNull)),
+      json('content/handgriffe/index.json'),
+      json(ueblich),
+    ).wait;
+
+    bool zusatz(String name) => akte?.hat(name) ?? false;
+    Future<Map<String, Object?>?> wenn(bool gibtEs, String pfad) => gibtEs ? json(pfad) : Future.value();
+    final (vorlage, erzaehlung, geruechte, diashow, vorspielMorgen, einfluss, handarbeit, erzaehlteil) = await (
+      eigen.vorlage == null || eigen.vorlage == ueblich ? Future.value(ravensmoor) : json(eigen.vorlage!),
+      // Gespräche mit Wahl (M6) und Stellen zum Selbstsuchen nur für Akten aus ihrem Verzeichnis.
+      wenn((verzeichnis['akten'] as List).contains(fall), 'content/erzaehlung/$fall/gespraeche.json'),
+      // Gerüchte der Klassenfähigkeit nur, wenn welt.json sie nennt (nie eine fehlende Datei anfragen).
+      wenn(welt?['geruechte'] is String, 'content/welt/$fall/${welt?['geruechte']}'),
+      // Die Diashow nur, wenn die Akte den Zusatz hat (akte_pruefen hält Datei und Zusatz zusammen).
+      oderNichts(wenn(zusatz('diashow'), 'content/welt/$fall/diashow.json')),
+      // Vorspiel und Morgen (M7b) nur mit dem Zusatz langfassung und nur, wenn welt.json die Datei nennt.
+      oderNichts(wenn(zusatz('langfassung') && welt?['vorspielMorgen'] is String, 'content/welt/$fall/${welt?['vorspielMorgen']}')),
+      // „Dein Moment“ (Finale §3) nur mit dem Zusatz einfluss; die Datei liegt neben den Abstechern.
+      // Ihre Sterne sind zugleich die Ziele der Erzählerakte.
+      wenn(zusatz('einfluss'), 'content/party/zusatz/$fall/einfluss.json'),
+      wenn((haende['akten'] as List).contains(fall), 'content/handgriffe/$fall.json'),
+      _erzaehlteil(bundle, fall, akte),
+    ).wait;
     return PartyDaten.aus(eigen.lies, vorlage,
         fall: fall,
         basis: basis?.lies,

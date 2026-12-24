@@ -13597,6 +13597,120 @@ abstract class L {
   /// **'Überzeuge vor Gericht alle zwölf.'**
   String get abzeichen_gericht_text;
 
+  /// Zusatz nach den Regeln, wenn mehrere gemeinsam verhandeln.
+  ///
+  /// In de, this message translates to:
+  /// **'Heute sitzt ihr zusammen auf der Bank, und jeder hat andere Beweise in der Hand. Redet miteinander. Vielleicht hält jemand anderes genau die Hälfte, die dir fehlt.'**
+  String get gericht_verteilt;
+
+  /// Warnung an Gäste, bevor sie den Saal betreten.
+  ///
+  /// In de, this message translates to:
+  /// **'Hier kommt heraus, wer es war. Diese Akte hast du selbst noch nicht gelöst.'**
+  String get gericht_verraet;
+
+  /// Knopf unter der Warnung.
+  ///
+  /// In de, this message translates to:
+  /// **'Trotzdem hinein'**
+  String get gericht_trotzdem;
+
+  /// Knopf unter der Warnung, führt zurück zur Runde.
+  ///
+  /// In de, this message translates to:
+  /// **'Draußen warten'**
+  String get gericht_draussen;
+
+  /// Die anderen lesen noch, solange kann niemand weiterspielen.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =1{{namen} hört noch zu.} other{{namen} hören noch zu.}}'**
+  String gericht_hoert_zu(int n, String namen);
+
+  /// Bei Zeugen und Schlusswort, wenn mehrere verhandeln.
+  ///
+  /// In de, this message translates to:
+  /// **'Du bist dran.'**
+  String get gericht_du_dran;
+
+  /// Wer nicht dran ist, zeigt auf eine Antwort.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} ist dran. Tipp an, was du nehmen würdest.'**
+  String gericht_dran(String name);
+
+  /// Überschrift über dem Beweis, den jemand hochhält.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} zeigt dir etwas'**
+  String gericht_zeigt(String name);
+
+  /// Antwort auf einen hochgehaltenen Beweis.
+  ///
+  /// In de, this message translates to:
+  /// **'Passt'**
+  String get gericht_passt;
+
+  /// Antwort auf einen hochgehaltenen Beweis.
+  ///
+  /// In de, this message translates to:
+  /// **'Passt nicht'**
+  String get gericht_passt_nicht;
+
+  /// Aufgabe unter dem halben Satz, wenn mehrere verhandeln.
+  ///
+  /// In de, this message translates to:
+  /// **'Wer von euch hat den Beweis, der die andere Hälfte zurückbringt? Tipp eine Karte an, dann sehen sie alle.'**
+  String get gericht_aufgabe_runde;
+
+  /// Kurze Nachricht, wenn jemand anderes einen Beweis vorlegt.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} legt vor: {text}'**
+  String gericht_legt(String name, String text);
+
+  /// Kurze Nachricht, wenn jemand anderes einen Zeugen aufruft.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} ruft auf: {text}'**
+  String gericht_ruft(String name, String text);
+
+  /// Knopf nach dem Urteil, wenn mehrere verhandelt haben.
+  ///
+  /// In de, this message translates to:
+  /// **'Zurück zur Runde'**
+  String get gericht_zur_runde;
+
+  /// Für Vorleser: was jemand gerade zeigt.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} hält hoch: {text}'**
+  String gericht_haelt(String name, String text);
+
+  /// Überschrift über den Verhandlungen in der Auswahl des Gastgebers.
+  ///
+  /// In de, this message translates to:
+  /// **'Oder zusammen vor Gericht'**
+  String get gemeinsam_gericht;
+
+  /// Steht über den Verhandlungen in der Auswahl des Gastgebers.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Akte ist gelöst, jetzt müssen zwölf Geschworene überzeugt werden. Jeder von euch hält einen Teil der Beweise in der Hand.'**
+  String get gemeinsam_gericht_text;
+
+  /// Wie gericht_zeugen, wenn mehrere gemeinsam verhandeln.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =1{Einen Zeugen dürft ihr noch aufrufen.} other{Ihr dürft noch {n} Zeugen aufrufen.}}'**
+  String gericht_zeugen_runde(int n);
+
+  /// Wie gericht_frage, wenn mehrere gemeinsam verhandeln.
+  ///
+  /// In de, this message translates to:
+  /// **'Ihr habt eine Frage.'**
+  String get gericht_frage_runde;
+
   /// Wie viele Abzeichen es schon sind
   ///
   /// In de, this message translates to:
@@ -16456,6 +16570,54 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Tipp auf eine Person oder ein rundes Zeichen, und du kümmerst dich darum.'**
   String get welt_hilfe_tun_handy;
+
+  /// Hinweis in einer Beschattung am PC, wie man jemandem folgt
+  ///
+  /// In de, this message translates to:
+  /// **'Klick auf {name}, und du gehst mit etwas Abstand hinterher.'**
+  String welt_hilfe_folgen_pc(String name);
+
+  /// Hinweis in einer Beschattung am Handy, wie man jemandem folgt
+  ///
+  /// In de, this message translates to:
+  /// **'Tipp auf {name}, und du gehst mit etwas Abstand hinterher.'**
+  String welt_hilfe_folgen_handy(String name);
+
+  /// Zettel, wenn in einer Beschattung etwas geschieht, das ein Foto wert ist
+  ///
+  /// In de, this message translates to:
+  /// **'Da geschieht etwas. Heb die Kamera!'**
+  String get beschattung_jetzt_bild;
+
+  /// Im Sucher: Die Person ist zu weit entfernt
+  ///
+  /// In de, this message translates to:
+  /// **'Zu weit weg, geh näher'**
+  String get beschattung_mangel_weit;
+
+  /// Im Sucher: Etwas steht zwischen Kamera und Person
+  ///
+  /// In de, this message translates to:
+  /// **'Etwas ist im Weg'**
+  String get beschattung_mangel_verdeckt;
+
+  /// Im Sucher: Die Person versteckt sich hinter einer Zeitung
+  ///
+  /// In de, this message translates to:
+  /// **'Die Zeitung verdeckt das Gesicht'**
+  String get beschattung_mangel_zeitung;
+
+  /// Im Sucher: Gleich geschieht etwas
+  ///
+  /// In de, this message translates to:
+  /// **'Warte auf den Augenblick'**
+  String get beschattung_mangel_warten;
+
+  /// Fotowand: Das gewählte Bild zeigt etwas anderes
+  ///
+  /// In de, this message translates to:
+  /// **'Darauf sieht man: {was}. Für diese Antwort reicht das nicht.'**
+  String beschattung_beweis_anderes(String was);
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

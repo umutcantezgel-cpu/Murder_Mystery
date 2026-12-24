@@ -75,7 +75,7 @@ class Verhandlung {
     ];
   }
 
-  static Future<Verhandlung> laden(MetaStore meta, String akte) async {
+  static Future<Verhandlung> laden(MetaStore meta, String akte, {Set<String>? mitgenommen}) async {
     final j = jsonDecode(await rootBundle.loadString('$_ordner/$akte.json')) as Json;
     final alle = await Ermittlungen.verzeichnis();
     final kapitel = <String, Future<Kapitel>>{};
@@ -95,7 +95,7 @@ class Verhandlung {
     for (final id in (j['mappe'] as List).cast<String>()) {
       final f = (await lies(alle.bleibende[id]!)).faktVon[id]!;
       // Was am Rand lag, hat nur dabei, wer es gefunden hat.
-      if (!f.amRand || meta.mitgenommen.contains(id)) mappe.add(f);
+      if (!f.amRand || (mitgenommen ?? meta.mitgenommen).contains(id)) mappe.add(f);
     }
     return Verhandlung._(
       akte: akte,

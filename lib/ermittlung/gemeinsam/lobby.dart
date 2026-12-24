@@ -15,6 +15,7 @@ import '../../app/router.dart';
 import '../../detektei/dienstausweis.dart' show detektivAussehen;
 import '../../geraet/wach_bleiben.dart';
 import '../../geschichte/geschichte.dart';
+import '../../geschichte/verhandlung.dart' show Verhandlung, Vorladung;
 import '../../l10n/lookup.dart';
 import '../../meta/meta_store.dart';
 import '../../netz/relay_einstellung.dart';
@@ -23,6 +24,9 @@ import '../bausteine.dart' show WahlZeile;
 import 'ablage.dart';
 import 'runde.dart';
 import 'teile.dart';
+
+/// Was die Runde aufschlagen kann: ein Kapitel oder eine Verhandlung.
+typedef _Ziel = ({String id, String titel, String unter, IconData icon});
 
 /// „Gemeinsam ermitteln“ (Route `/gemeinsam`): eine Runde eröffnen oder mit Code
 /// dazukommen, danach ein Kapitel aufschlagen. Die Runde läuft weiter, auch wenn
@@ -44,6 +48,7 @@ class _GemeinsamSeiteState extends State<GemeinsamSeite> with WachBleiben {
   final _nameFokus = FocusNode();
   RundenAblage? _ablage;
   Geschichte? _geschichte;
+  List<Vorladung> _vorladungen = const [];
   bool _verbindet = false;
   String? _fehler;
 
@@ -58,11 +63,12 @@ class _GemeinsamSeiteState extends State<GemeinsamSeite> with WachBleiben {
   void initState() {
     super.initState();
     unawaited(() async {
-      final (a, g) = await (RundenAblage.laden(), Geschichte.laden()).wait;
+      final (a, g, v) = await (RundenAblage.laden(), Geschichte.laden(), Verhandlung.vorladungen()).wait;
       if (!mounted) return;
       setState(() {
         _ablage = a;
         _geschichte = g;
+        _vorladungen = v;
         if (_code.text.isEmpty) _code.text = raumCodeSchoen(a.code ?? '');
       });
       // Wer über eine Einladung kommt und schon einen Namen hat, klopft gleich an.
@@ -95,7 +101,7 @@ class _GemeinsamSeiteState extends State<GemeinsamSeite> with WachBleiben {
     _meta.name ??= name;
     try {
       final r = await los(a, name);
-      r.beiKapitel = (k) => weg.go(Routes.ermittlungVon(k.id));
+      r.beiKapitel = (k) => weg.go(Routes.rundeIn(k.id));
     } on AbendFehler {
       if (mounted) setState(() => _fehler = l.online_fehler_relay);
     } finally {
@@ -118,6 +124,7 @@ class _GemeinsamSeiteState extends State<GemeinsamSeite> with WachBleiben {
     if (alt != null && alt.id == id && _meta.ermittlungsStand(rundenPlatz(id)) != null) return _runde!.beginne(alt);
     final k = RundenKapitel(id: id, lauf: Ermittlungsrunde.neuerLauf(), mitgenommen: _meta.mitgenommen, merker: _meta.merker);
     final allein = _meta.ermittlungsStand(id);
+    // Eine Verhandlung fängt zusammen immer von vorn an.
     _meta.merkeErmittlung(rundenPlatz(id), allein == null ? null : {...allein, 'runde': {'lauf': k.lauf}});
     _runde!.beginne(k);
   }
@@ -246,11 +253,16 @@ class _GemeinsamSeiteState extends State<GemeinsamSeite> with WachBleiben {
     final link = rundenLink(r.gruppe.code);
     final text = l.gemeinsam_einladung(link ?? '', code);
     final g = _geschichte;
-    final offen = g == null ? const <GeschichteKapitel>[] : [for (final k in g.kapitel) if (g.offen(_meta, k.id)) k];
+    final offen = [
+      if (g != null)
+        for (final k in g.kapitel)
+          if (g.offen(_meta, k.id)) _kapitel(k),
+    ];
+    final saele = [for (final v in _vorladungen) if (_meta.ermittlungFertig(v.nach) != null) _saal(v)];
     final zuletzt = r.kapitel ?? _ablage?.zuletzt;
     final vor = zuletzt != null && _meta.ermittlungsStand(rundenPlatz(zuletzt.id)) != null ? zuletzt.id : null;
     final id = _wahl ?? vor ?? g?.naechstes(_meta)?.id ?? offen.lastOrNull?.id;
-    final k = offen.where((k) => k.id == id).firstOrNull ?? g?.kapitel.where((k) => k.id == id).firstOrNull;
+    final k = [...offen, ...saele].where((k) => k.id == id).firstOrNull ?? g?.kapitel.where((k) => k.id == id).map(_kapitel).firstOrNull;
     return NachtSeite(
       figurAmPc: false,
       marke: l.gemeinsam_titel,
@@ -281,7 +293,9 @@ class _GemeinsamSeiteState extends State<GemeinsamSeite> with WachBleiben {
       ),
       aktionen: [
         MKnopf(text: l.gemeinsam_verlassen, art: MKnopfArt.leise, onPressed: _verlassen),
-        MKnopf(text: l.gemeinsam_aufschlagen, icon: Icons.auto_stories_rounded, onPressed: k == null ? null : () => _aufschlagen(k.id)),
+        RundenKapitel.gerichtAus(k?.id) != null
+            ? MKnopf(text: l.gericht_betreten, icon: Icons.balance_rounded, onPressed: () => _aufschlagen(k!.id))
+            : MKnopf(text: l.gemeinsam_aufschlagen, icon: Icons.auto_stories_rounded, onPressed: k == null ? null : () => _aufschlagen(k.id)),
       ],
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -296,23 +310,37 @@ class _GemeinsamSeiteState extends State<GemeinsamSeite> with WachBleiben {
           if (k != null && !_alle) ...[
             _zeile(k, true, onTap: () => setState(() => _alle = true)),
             if (k.id == vor) Padding(padding: const EdgeInsets.only(top: MMass.s8), child: Text(l.gemeinsam_wieder, style: s.leise)),
-          ] else
+          ] else ...[
             // Das neueste Kapitel zuerst: Dort geht es meistens weiter.
-            for (final x in offen.reversed)
-              _zeile(x, x.id == id, onTap: () => setState(() {
-                    _wahl = x.id;
-                    _alle = false;
-                  })),
+            for (final x in offen.reversed) _zeile(x, x.id == id, onTap: () => _nimm(x)),
+            if (saele.isNotEmpty) ...[
+              const SizedBox(height: MMass.s24),
+              Text(l.gemeinsam_gericht, style: s.marke),
+              Text(l.gemeinsam_gericht_text, style: s.leise),
+              const SizedBox(height: MMass.s12),
+              for (final x in saele) _zeile(x, x.id == id, onTap: () => _nimm(x)),
+            ],
+          ],
         ],
       ),
     );
   }
 
-  Widget _zeile(GeschichteKapitel k, bool gewaehlt, {required VoidCallback onTap}) {
-    final l = L.of(context);
-    final fertig = _meta.ermittlungFertig(k.id) != null;
-    return WahlZeile(k.titel, unter: '${k.untertitel} ${l.geschichte_minuten(k.minuten)}', icon: fertig ? Icons.check_rounded : Icons.auto_stories_rounded, gewaehlt: gewaehlt, hinten: _alle ? null : const Icon(Icons.expand_more_rounded), onTap: onTap);
-  }
+  _Ziel _kapitel(GeschichteKapitel k) => (
+        id: k.id,
+        titel: k.titel,
+        unter: '${k.untertitel} ${L.of(context).geschichte_minuten(k.minuten)}',
+        icon: _meta.ermittlungFertig(k.id) != null ? Icons.check_rounded : Icons.auto_stories_rounded,
+      );
+  _Ziel _saal(Vorladung v) => (id: RundenKapitel.gerichtId(v.akte), titel: v.titel, unter: v.untertitel, icon: Icons.balance_rounded);
+
+  void _nimm(_Ziel z) => setState(() {
+        _wahl = z.id;
+        _alle = false;
+      });
+
+  Widget _zeile(_Ziel z, bool gewaehlt, {required VoidCallback onTap}) =>
+      WahlZeile(z.titel, key: ValueKey('ziel-${z.id}'), unter: z.unter, icon: z.icon, gewaehlt: gewaehlt, hinten: _alle ? null : const Icon(Icons.expand_more_rounded), onTap: onTap);
 
   // --- Gast ----------------------------------------------------------------------
 
@@ -329,7 +357,7 @@ class _GemeinsamSeiteState extends State<GemeinsamSeite> with WachBleiben {
       GruppenPlatz.voll => (l.gemeinsam_titel, l.gemeinsam_voll),
       GruppenPlatz.drin => (l.gemeinsam_runde, k != null ? l.gemeinsam_wieder : l.gemeinsam_warte_kapitel(r.gastgeberName.isEmpty ? r.mitspieler.firstOrNull?.name ?? '' : r.gastgeberName)),
     };
-    final kapitel = _geschichte?.kapitel.where((x) => x.id == k?.id).firstOrNull;
+    final wohin = _geschichte?.kapitel.where((x) => x.id == k?.id).firstOrNull?.titel ?? _vorladungen.where((v) => v.akte == k?.gericht).firstOrNull?.titel ?? '';
     return NachtSeite(
       figur: Buesten([if (drin) for (final m in r.anwesend.take(1)) m.look, r.ichLook, if (drin) for (final m in r.anwesend.skip(1).take(1)) m.look], tiefe: true),
       marke: r.codeSchoen,
@@ -337,7 +365,7 @@ class _GemeinsamSeiteState extends State<GemeinsamSeite> with WachBleiben {
       untertitel: text,
       aktionen: [
         MKnopf(text: drin ? l.gemeinsam_verlassen : l.common_back, art: MKnopfArt.leise, onPressed: _verlassen),
-        if (drin && k != null) MKnopf(text: l.gemeinsam_weiter_kapitel(kapitel?.titel ?? ''), icon: Icons.play_arrow_rounded, onPressed: () => context.go(Routes.ermittlungVon(k.id))),
+        if (drin && k != null) MKnopf(text: l.gemeinsam_weiter_kapitel(wohin), icon: Icons.play_arrow_rounded, onPressed: () => context.go(Routes.rundeIn(k.id))),
       ],
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,

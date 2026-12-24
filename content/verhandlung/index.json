@@ -29,6 +29,21 @@
    "On a Monday that autumn"
   ]
  },
+ "gewoelbe": {
+  "nach": "gewoelbe_09",
+  "titel": [
+   "Merle gegen Merle",
+   "Merle against Merle"
+  ],
+  "untertitel": [
+   "Zwölf Stühle, eine Tür und eine Anklägerin, die auf der falschen Seite sitzt.",
+   "Twelve chairs, one door and a prosecutor sitting on the wrong side."
+  ],
+  "wann": [
+   "Vier Samstage danach",
+   "Four Saturdays later"
+  ]
+ },
  "nachtexpress": {
   "nach": "nachtexpress_09",
   "titel": [
@@ -57,6 +72,21 @@
   "wann": [
    "Im Januar danach",
    "The following January"
+  ]
+ },
+ "schlosskeller": {
+  "nach": "schlosskeller_09",
+  "titel": [
+   "Das Schloss gegen Fatma",
+   "The Castle against Fatma"
+  ],
+  "untertitel": [
+   "Zwölf Zünfte, zwölf Lampen und ein Kläger, der gar nicht klagen will.",
+   "Twelve guilds, twelve light bulbs and a plaintiff who doesn't want to complain at all."
+  ],
+  "wann": [
+   "Am vierten Advent",
+   "On the fourth Sunday in Advent"
   ]
  },
  "sendeschluss": {

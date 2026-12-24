@@ -76,11 +76,18 @@ for art in ${GERAETE:-iPhone iPad}; do
   fi
   touch "$marke"
   if spielen "$art" "$id"; then continue; fi
-  if grafikdienst_weg "$marke"; then
-    echo "Der Grafikdienst des Simulators ist abgestürzt, nicht die App. Der Abend beginnt einmal von vorn."
-    if spielen "$art" "$id"; then continue; fi
-  fi
-  gut=0
+  # Der Grafikdienst fällt manchmal zweimal hintereinander um. Neu begonnen wird nur, wenn ein frischer Bericht das zeigt.
+  geschafft=0
+  for _ in 1 2 3; do
+    if ! grafikdienst_weg "$marke"; then break; fi
+    echo "Der Grafikdienst des Simulators ist abgestürzt, nicht die App. Der Abend beginnt von vorn."
+    touch "$marke"
+    if spielen "$art" "$id"; then
+      geschafft=1
+      break
+    fi
+  done
+  if [ "$geschafft" = 0 ]; then gut=0; fi
 done
 for bericht in "$berichte"/Runner*.ips "$berichte"/SimMetalHost*.ips; do
   if [ -f "$bericht" ]; then head -c 20000 "$bericht" >"$ziel/absturz-$(basename "$bericht" .ips).txt"; fi

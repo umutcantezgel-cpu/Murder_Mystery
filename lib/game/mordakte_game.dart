@@ -216,9 +216,19 @@ class _LocalPing {
 
 /// Die isometrische Spielszene. Liest `session.world.value` direkt pro Frame.
 class MordakteGame extends Game with KeyboardEvents {
-  MordakteGame({required this.session});
+  MordakteGame({required this.session}) {
+    session.world.addListener(_merkeSprung);
+  }
 
-  GameSession session;
+  final GameSession session;
+
+  /// Wohin die Sitzung den Detektiv gesetzt hat und ob das hinter einem Fenster geschah. Steht in nur einem Weltbild;
+  /// ruht die Szene gerade, kommt schon das nächste, bevor sie hinsieht, und die Figur glitte durch die Wände zum Ziel.
+  ({double x, double y, bool verdeckt})? _sprung;
+
+  void _merkeSprung() {
+    if (session.world.value case WorldSnapshot(correctX: final x?, correctY: final y?)) _sprung = (x: x, y: y, verdeckt: _verdeckt);
+  }
 
   /// Fokus der Szene (für Tastatur).
   FocusNode? focusNode;
@@ -304,6 +314,9 @@ class MordakteGame extends Game with KeyboardEvents {
   /// Ist die eigene Figur schon ein Stück gelaufen, und hat sie schon etwas getan? Danach
   /// richten sich die Hinweise für den Anfang ([ErsteSchritte]).
   final ValueNotifier<bool> gelaufen = ValueNotifier(false), gehandelt = ValueNotifier(false);
+
+  /// Geht oder ging sie schon einmal jemandem von selbst hinterher?
+  final ValueNotifier<bool> gefolgt = ValueNotifier(false);
   double _strecke = 0;
   Standbild? _bereitFuer;
 
@@ -435,6 +448,16 @@ class MordakteGame extends Game with KeyboardEvents {
     if (_scene == null || grid == null || !_hasPos || _fuehrung?.eingabeGesperrt == true) return false;
     _freistellen(grid);
     final ziel = _tippZiel(local);
+    _hinterher = false;
+    if (_verfolgung case final v? when _meintVerfolgten(local, v, ziel?.$1)) {
+      _hinterher = true;
+      _hinterherSeit = _time;
+      _tippAktion = _tippMarke = _tippZielPunkt = null;
+      gefolgt.value = true;
+      (session as SzenenVerfolgung).verfolge();
+      _planeHinterher(grid, v);
+      return true;
+    }
     // Eigene Zeichen der Szene: Sie führt den Detektiv selbst hin.
     if (_wegzeichen case final z? when ziel != null && z.wegzeichen.any((x) => x.id == ziel.$1 && !x.laufen)) return z.wegzeichenGewaehlt(ziel.$1);
     final w = ziel?.$2 ?? screenToWorld(local);
@@ -454,6 +477,57 @@ class MordakteGame extends Game with KeyboardEvents {
     return true;
   }
 
+  // --- Hinterhergehen -------------------------------------------------------
+
+  Verfolgung? get _verfolgung => switch (session) {
+        final SzenenVerfolgung s => s.verfolgung,
+        _ => null,
+      };
+
+  /// Geht die Figur jemandem von selbst nach? Jede andere Eingabe beendet das.
+  bool _hinterher = false;
+  double _hinterherT = 0, _hinterherSeit = 0, _hinterherTempo = 0;
+
+  /// Gilt der Klick der verfolgten Person? Ihr Wegweiser und sie selbst zählen,
+  /// Leute mit einer eigenen Handlung ([ziel]) gehen vor.
+  bool _meintVerfolgten(Offset local, Verfolgung v, String? ziel) =>
+      ziel == v.id || (ziel == null || _dingVon(ziel) != null) && _abstandZurFigur(local, v.x, v.y) < 30 * _zoom + 12;
+
+  /// Plant den Weg hinter [v] her. Er endet kurz vor dem gewünschten Abstand, und
+  /// je näher der ist, desto genauer passt sich das Tempo an: kein Rennen, kein Stocken.
+  void _planeHinterher(TileGrid grid, Verfolgung v) {
+    _hinterherT = 0;
+    final weg = _wegZu(grid, Offset(v.x, v.y), nah: true);
+    if (weg == null) return;
+    var von = Offset(_px, _py), laenge = 0.0;
+    for (final p in [...weg, Offset(v.x, v.y)]) {
+      laenge += (p - von).distance;
+      von = p;
+    }
+    // Solange nichts dazwischensteht, zählt die Luftlinie; um Ecken herum der Weg.
+    if (grid.freieBahn(_px, _py, v.x, v.y, 0.05)) laenge = dist(_px, _py, v.x, v.y);
+    final fehlt = laenge - v.abstand;
+    _hinterherTempo = fehlt > 5 ? Tuning.playerSpeed : v.tempo * (1 + fehlt * 0.6).clamp(0.4, 1.6);
+    var rest = fehlt + 0.6;
+    final kurz = <Offset>[];
+    von = Offset(_px, _py);
+    for (final p in weg) {
+      if (rest <= 0.05) break;
+      final d = (p - von).distance;
+      kurz.add(d <= rest ? p : von + (p - von) * (rest / d));
+      rest -= d;
+      von = p;
+    }
+    _tippWeg = kurz.isEmpty ? null : kurz;
+  }
+
+  /// Abstand auf dem Bildschirm zur Strecke vom Fuß bis zum Kopf einer Figur.
+  double _abstandZurFigur(Offset local, double x, double y) {
+    final fuss = worldToScreen(x, y), kopf = fuss.translate(0, -58 * _zoom);
+    final t = ((local.dy - kopf.dy) / (fuss.dy - kopf.dy)).clamp(0.0, 1.0);
+    return (local - Offset.lerp(kopf, fuss, t)!).distance;
+  }
+
   /// Person oder Ort unter dem Finger (Bildschirmabstand), mit Weltposition.
   (String, Offset)? _tippZiel(Offset local) {
     final cv = session.caseView.value;
@@ -464,7 +538,7 @@ class MordakteGame extends Game with KeyboardEvents {
     var bestD = double.infinity;
     // Wegweiser und Anstecker der Wahl gelten immer, auch in fernen Räumen.
     for (final z in _wegweiser) {
-      if ((local - z.mitte).distance < 24) return (z.id, z.ort);
+      if ((local - z.mitte).distance < 24 * _wegweiserMass) return (z.id, z.ort);
     }
     if (_scene case final scene?) {
       for (final w in _wahlOrte(scene)) {
@@ -476,19 +550,16 @@ class MordakteGame extends Game with KeyboardEvents {
       }
       if (best != null) return best;
     }
+    // Um Personen herum ist Platz zum Danebentippen, aber nicht auf dem Möbel, vor dem sie stehen und an dem es etwas gibt.
+    final moebelort = _dingUnter(local, nurOrte: true);
     final ext = _ext;
     for (final n in _world?.npcs ?? const <NpcView>[]) {
       if (!n.alive || (ext != null && ext.npcAktion(n.id) == null) || _heimlich(n.id) != null) continue;
       final tr = _tracks['n:${n.id}'];
       final nx = tr?.x ?? n.x, ny = tr?.y ?? n.y;
       if (_nebelSicht(nx, ny) < 0.5) continue;
-      final fuss = bild(nx, ny);
-      final kopf = fuss.translate(0, -58 * _zoom);
-      // Abstand zur Strecke Fuß–Kopf.
-      final t = ((local.dy - kopf.dy) / (fuss.dy - kopf.dy)).clamp(0.0, 1.0);
-      final p = Offset.lerp(kopf, fuss, t)!;
-      final d = (local - p).distance;
-      if (d < 26 * _zoom + 10 && d < bestD) {
+      final d = _abstandZurFigur(local, nx, ny);
+      if (d < (moebelort == null ? 26 * _zoom + 10 : 12 * _zoom) && d < bestD) {
         bestD = d;
         best = (n.id, Offset(nx, ny));
       }
@@ -512,19 +583,29 @@ class MordakteGame extends Game with KeyboardEvents {
       }
     }
     if (best != null) return best;
-    // Freie Möbel und Türen: nur, wer den Körper trifft, meint das Ding und
-    // nicht den Boden davor. Was weiter vorn steht, gewinnt.
-    final dinge = _dingSzene;
-    final welt = _scene;
+    return _dingUnter(local);
+  }
+
+  /// Freie Möbel und Türen: nur, wer den Körper trifft, meint das Ding und
+  /// nicht den Boden davor. Was weiter vorn steht, gewinnt. Gehört zum Möbel
+  /// ein Ort, an dem es noch etwas gibt, ist der gemeint.
+  (String, Offset)? _dingUnter(Offset local, {bool nurOrte = false}) {
+    final dinge = _dingSzene, welt = _scene, s = session.scenario, sitzung = session;
+    if (dinge == null || welt == null || s == null) return null;
+    final orte = sitzung is SzenenMoebelorte ? sitzung as SzenenMoebelorte : null;
+    if (nurOrte && orte == null) return null;
+    (String, Offset)? best;
     var vorn = -1.0;
-    for (final d in dinge == null || welt == null ? const <StaticDrawable>[] : [...welt.propAt.values, ...welt.doors]) {
+    for (final d in [...welt.propAt.values, ...welt.doors]) {
       final p = Pt(d.x, d.y);
-      if (d.depth <= vorn || dinge!.dingAktion(p.x, p.y) == null || _nebelSicht(p.x + 0.5, p.y + 0.5) < 0.5) continue;
-      final m = bild(p.x + 0.5, p.y + 0.5), oben = _dingHoehe(d) * Iso.unitZ * _zoom;
+      if (d.depth <= vorn || _nebelSicht(p.x + 0.5, p.y + 0.5) < 0.5) continue;
+      final m = worldToScreen(p.x + 0.5, p.y + 0.5), oben = _dingHoehe(d) * Iso.unitZ * _zoom;
       final seite = (local.dx - m.dx).abs();
       if (seite > Iso.halfW * 0.8 * _zoom || local.dy > m.dy + (Iso.halfH * _zoom - seite * 0.5) || local.dy < m.dy - oben - (Iso.halfH * _zoom - seite * 0.5)) continue;
+      final ort = s.hotspotById[orte?.ortAmMoebel(p.x, p.y)];
+      if (ort == null && (nurOrte || dinge.dingAktion(p.x, p.y) == null)) continue;
       vorn = d.depth;
-      best = (_dingKennung(p.x, p.y), Offset(p.x + 0.5, p.y + 0.5));
+      best = ort == null ? (_dingKennung(p.x, p.y), Offset(p.x + 0.5, p.y + 0.5)) : (ort.id, Offset(ort.x + 0.5, ort.y + 0.5));
     }
     return best;
   }
@@ -742,6 +823,7 @@ class MordakteGame extends Game with KeyboardEvents {
     final d = Iso.worldDirToScreen(z.dx - _px, z.dy - _py);
     final l = d.distance;
     if (l < 1e-6) return Offset.zero;
+    if (_hinterher) return d / l * math.min(1, _hinterherTempo / Tuning.playerSpeed);
     // Auf den letzten Metern langsamer (Ankommen statt Aufprallen).
     final rest = weg.length == 1 ? dist(_px, _py, z.dx, z.dy) : 9.0;
     return d / l * (0.45 + 0.55 * (rest / 0.8).clamp(0.0, 1.0));
@@ -867,6 +949,10 @@ class MordakteGame extends Game with KeyboardEvents {
   @visibleForTesting
   List<Offset>? get tippWeg => _tippWeg == null ? null : List.unmodifiable(_tippWeg!);
 
+  /// Kennung der Person, Stelle oder des Möbels unter einem Klick (Tests).
+  @visibleForTesting
+  String? zielUnter(Offset local) => _tippZiel(local)?.$1;
+
   /// Musste der laufende oder letzte Tippweg nach einem Hängen neu geplant werden? (Tests)
   @visibleForTesting
   bool get tippNeuGeplant => _neuGeplant;
@@ -892,6 +978,7 @@ class MordakteGame extends Game with KeyboardEvents {
   }
 
   void dispose() {
+    session.world.removeListener(_merkeSprung);
     _belebung?.dispose();
     _scene?.dispose();
     _scene = null;
@@ -914,6 +1001,7 @@ class MordakteGame extends Game with KeyboardEvents {
     bereit.dispose();
     gelaufen.dispose();
     gehandelt.dispose();
+    gefolgt.dispose();
     channelProgress.dispose();
   }
 
@@ -933,6 +1021,8 @@ class MordakteGame extends Game with KeyboardEvents {
 
   @override
   KeyEventResult onKeyEvent(KeyEvent event, Set<LogicalKeyboardKey> keysPressed) {
+    // Steuert gerade jemand anderes (die Kamera im Anschlag, ein Film), gehören ihm auch die Tasten.
+    if (begleitet) return KeyEventResult.ignored;
     final k = event.logicalKey;
     if (k == LogicalKeyboardKey.keyE || k == LogicalKeyboardKey.space || k == LogicalKeyboardKey.enter) {
       if (event is KeyDownEvent) triggerAction();
@@ -1478,9 +1568,12 @@ class MordakteGame extends Game with KeyboardEvents {
         _sentF = _pf;
       }
     }
-    if (w.correctX != null && w.correctY != null) {
-      _px = w.correctX!;
-      _py = w.correctY!;
+    if (_sprung ?? (w.correctX != null && w.correctY != null ? (x: w.correctX!, y: w.correctY!, verdeckt: _verdeckt) : null) case final s?) {
+      // Hinter einem Fenster ist die Kamera beim Öffnen schon da, statt quer durchs Haus hinterherzufliegen.
+      if (s.verdeckt && dist(s.x, s.y, _px, _py) > 3) _camInit = false;
+      _sprung = null;
+      _px = s.x;
+      _py = s.y;
       _sentX = _px;
       _sentY = _py;
       _hasPos = true;
@@ -1536,6 +1629,8 @@ class MordakteGame extends Game with KeyboardEvents {
     if (_fuehrung?.eingabeGesperrt == true && me != null) {
       _tippWeg = null;
       _tippAktion = null;
+      // Die Kamera unterbricht das Hinterhergehen nur, ein Ende beendet es.
+      if (_verfolgung == null) _hinterher = false;
       _walk += dist(_px, _py, me.x, me.y) * 7.5;
       _px = _sentX = me.x;
       _py = _sentY = me.y;
@@ -1575,7 +1670,16 @@ class MordakteGame extends Game with KeyboardEvents {
       // Eigene Steuerung bricht einen Tippweg ab.
       _tippWeg = null;
       _tippAktion = null;
+      _hinterher = false;
     } else {
+      if (_hinterher && (_hinterherT += dt) >= 0.3) {
+        if (_verfolgung case final v?) {
+          _planeHinterher(grid, v);
+        } else {
+          _hinterher = false;
+          _tippWeg = null;
+        }
+      }
       input = _tippEingabe();
     }
     final mag = math.min(1.0, input.distance);
@@ -1636,7 +1740,7 @@ class MordakteGame extends Game with KeyboardEvents {
     final r = grid.roomAtPos(_px, _py);
     if (r != null && !_isDoorTile(_px, _py)) _playerRoom = r.id;
     _walk += moved * 7.5;
-    if (!gelaufen.value && !idle && (_strecke += moved) > 1.5) gelaufen.value = true;
+    if (!gelaufen.value && !idle && !_hinterher && (_strecke += moved) > 1.5) gelaufen.value = true;
     _moveAmt += ((moved > 1e-4 ? 1.0 : 0.0) - _moveAmt) * math.min(1.0, dt * 12);
     // Senden: ≤ 15 Hz und nur bei Änderung.
     if (me != null && _time - _lastSendT >= 1 / 15) {
@@ -2036,7 +2140,8 @@ class MordakteGame extends Game with KeyboardEvents {
             name: sus?.name.resolve() ?? n.id,
           ),
           dist(_px, _py, nx, ny),
-          -0.05,
+          // Steht jemand, der nichts Neues weiß, genau vor einem Fund, geht der Fund vor.
+          session is SzenenMoebelorte && ext is SzenenWahl && !(ext as SzenenWahl).wahl.containsKey(n.id) ? 0.6 : -0.05,
         );
       }
       for (final it in cv.items) {
@@ -3057,6 +3162,8 @@ class MordakteGame extends Game with KeyboardEvents {
   /// Wegweiser am Bildrand aus dem letzten Bild (zum Antippen).
   final List<({String id, Offset ort, Offset mitte})> _wegweiser = [];
 
+  double get _wegweiserMass => (math.min(size.x, size.y) / 430).clamp(1.0, 1.8);
+
   /// Wegweiser am Bildrand (Tests).
   @visibleForTesting
   List<({String id, Offset ort, Offset mitte})> get wegweiser => List.unmodifiable(_wegweiser);
@@ -3103,7 +3210,9 @@ class MordakteGame extends Game with KeyboardEvents {
     if (_fuehrung?.eingabeGesperrt == true || !_hasPos || _ext?.kamera != null || _intro >= 0) return;
     final frei = _freierBereich();
     // Unten bleibt Platz für Joystick und Aktionsknopf.
-    final rand = Rect.fromLTRB(frei.left + 20, frei.top + 22, frei.right - 20, frei.bottom - 74);
+    // Auf großen Bildschirmen sind sie größer, sonst übersieht man sie.
+    final mass = _wegweiserMass;
+    final rand = Rect.fromLTRB(frei.left + 20 * mass, frei.top + 22 * mass, frei.right - 20 * mass, frei.bottom - 74);
     if (rand.width < 80 || rand.height < 60) return;
     final mitte = rand.center;
     for (final w in _wahlOrte(scene)) {
@@ -3116,12 +3225,12 @@ class MordakteGame extends Game with KeyboardEvents {
       final ueberKnopf = frei.bottom - 136;
       if (o.dy > ueberKnopf && ueberKnopf > rand.top && (o.dx > frei.right - 128 || o.dx < frei.left + 128)) o = Offset(o.dx, ueberKnopf);
       // Liegen zwei übereinander, rückt der zweite am Rand entlang.
-      for (var i = 0; i < 4 && _wegweiser.any((z) => (z.mitte - o).distance < 30); i++) {
+      for (var i = 0; i < 4 && _wegweiser.any((z) => (z.mitte - o).distance < 30 * mass); i++) {
         o = (o.dx - rand.left).abs() < 1 || (o.dx - rand.right).abs() < 1
-            ? Offset(o.dx, o.dy + (o.dy > mitte.dy ? -31 : 31))
-            : Offset(o.dx + (o.dx > mitte.dx ? -31 : 31), o.dy);
+            ? Offset(o.dx, o.dy + (o.dy > mitte.dy ? -31 : 31) * mass)
+            : Offset(o.dx + (o.dx > mitte.dx ? -31 : 31) * mass, o.dy);
       }
-      WahlZeichen.wegweiser(c, o, (p - o).direction, w.bild, _time + w.id.hashCode % 5, ruhig: _ruhigeZeichen);
+      WahlZeichen.wegweiser(c, o, (p - o).direction, w.bild, _time + w.id.hashCode % 5, massstab: mass, ruhig: _ruhigeZeichen);
       _wegweiser.add((id: w.id, ort: w.ort, mitte: o));
     }
   }
@@ -3523,6 +3632,9 @@ class MordakteGame extends Game with KeyboardEvents {
         WahlZeichen.zielmarke(c, marke, _pal.accent, _tippMarkeT, deckung: weg == null ? 1 - t : 1, ruhig: _ruhigeZeichen);
       }
     }
+    if (_hinterher && !(_strasse?.nurBild ?? false)) {
+      if (_verfolgung case final v?) WahlZeichen.zielmarke(c, Offset(v.x, v.y), _pal.accent, _time - _hinterherSeit, ruhig: _ruhigeZeichen);
+    }
     // Führt die Szene selbst, zeigt dieselbe Spur ihren Weg.
     if (_szenenSpur case final spur when spur.isNotEmpty) {
       WahlZeichen.spur(c, Offset(_px, _py), spur, _pal.accent, _time, ruhig: _ruhigeZeichen);
@@ -3762,6 +3874,12 @@ class MordakteGame extends Game with KeyboardEvents {
   /// Deckkraft hoher Dinge, hinter denen der Detektiv steht.
   static const _verblasst = 0.32;
 
+  /// Stellen rings um den Detektiv, die kein Haus verdecken soll.
+  static final _umkreis = [
+    for (final r in const [3.0, 5.5])
+      for (var i = 0; i < 8; i++) (math.cos(i * math.pi / 4) * r, math.sin(i * math.pi / 4) * r),
+  ];
+
   void _blendeObjekte(StaticScene scene, Rect cull) {
     // Verdeckungsrechteck des eigenen Spielers
     Rect? meRect;
@@ -3778,7 +3896,12 @@ class MordakteGame extends Game with KeyboardEvents {
     final wichtig = scene.map.bauten.isEmpty
         ? const <Offset>[]
         : [
-            if (_hasPos) Offset(_px, _py),
+            if (_hasPos) ...[
+              Offset(_px, _py),
+              // Auch die Straße ringsum: Wohin man als Nächstes geht, soll man sehen.
+              for (final (dx, dy) in _umkreis)
+                if (_grid?.walkable((_px + dx).floor(), (_py + dy).floor()) ?? false) Offset(_px + dx, _py + dy),
+            ],
             if (session case final SzenenHausblick s) ...s.hinterHaeusern,
           ];
     final frei = {
@@ -4375,6 +4498,14 @@ class MordakteGame extends Game with KeyboardEvents {
       final z = figur ? 0.0 : tg.z;
       final a = _toView(Iso.toScreen(tp.dx, tp.dy, z));
       targetAnchor = a.translate(0, figur ? -headPx - 10 : -18 * _zoom - 10);
+      // Steht man selbst davor, rückt das Schild über den Hut statt vors Gesicht.
+      final ich = _hasPos && !(_me?.hidden ?? false) ? _toView(Iso.toScreen(_px, _py)) : null;
+      if (ich != null) {
+        final hut = headPx + switch (_me?.hat) { 'top' => 18, 'none' => 4, _ => 13 } * _zoom;
+        final kopf = Rect.fromLTRB(ich.dx - 17 * _zoom, ich.dy - hut, ich.dx + 17 * _zoom, ich.dy - 26 * _zoom);
+        final schild = m.targetLabelRect(targetAnchor, tg.name, bild: _zielBild(tg));
+        if (schild.overlaps(kopf)) targetAnchor = targetAnchor.translate(0, kopf.top - 4 - schild.bottom);
+      }
       placed.add(m.targetLabelRect(targetAnchor, tg.name, bild: _zielBild(tg)).inflate(1));
     }
     for (final d in w?.detectives ?? const <DetectiveView>[]) {

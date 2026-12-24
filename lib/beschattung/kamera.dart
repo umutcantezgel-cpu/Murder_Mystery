@@ -8,6 +8,7 @@ import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 
 import '../einsatz/bausteine.dart';
+import '../game/schleichen.dart' show Bildmangel;
 import '../klang/klang.dart';
 import '../l10n/lookup.dart';
 import '../stil/schonung.dart';
@@ -41,7 +42,8 @@ mixin MitKamera<T extends StatefulWidget> on State<T> {
     if (szene.sucher) return szene.hebeKamera(false);
     if ((szene.film ?? 1) <= 0) return sage(L.of(context).beschattung_film_leer, sekunden: 3);
     final g = MediaQuery.sizeOf(context);
-    setState(() => _mitte = szene.zielImBild ?? Offset(g.width / 2, g.height * 0.42));
+    final ziel = szene.zielImBild;
+    setState(() => _mitte = ziel == null ? Offset(g.width / 2, g.height * 0.42) : szene.mitNachbarn(ziel, _rahmenGroesse(g)));
     szene.hebeKamera(true);
   }
 
@@ -94,9 +96,11 @@ mixin MitKamera<T extends StatefulWidget> on State<T> {
     });
     if ((k.film ?? 1) <= 0) k.hebeKamera(false);
     entwickelt(a);
-    unawaited(Future<void>.delayed(const Duration(milliseconds: 2600), () {
-      if (mounted && identical(_frisch, a)) setState(() => _frisch = null);
-    }));
+    unawaited(
+      Future<void>.delayed(const Duration(milliseconds: 2600), () {
+        if (mounted && identical(_frisch, a)) setState(() => _frisch = null);
+      }),
+    );
   }
 
   /// Im Stapel zählt auch ein leeres Kind für die Größe, darum hat es einen festen Platz.
@@ -173,7 +177,10 @@ mixin MitKamera<T extends StatefulWidget> on State<T> {
                     child: Text.rich(
                       TextSpan(
                         children: [
-                          TextSpan(text: '${r.wer}: ', style: TextStyle(color: f.akzentHell, fontWeight: FontWeight.w700)),
+                          TextSpan(
+                            text: '${r.wer}: ',
+                            style: TextStyle(color: f.akzentHell, fontWeight: FontWeight.w700),
+                          ),
                           TextSpan(text: r.text),
                         ],
                       ),
@@ -202,14 +209,21 @@ mixin MitKamera<T extends StatefulWidget> on State<T> {
         tween: Tween(begin: 0, end: 1),
         duration: MBewegung.normal(context),
         curve: Curves.easeOutBack,
-        builder: (context, k, kind) => Transform.rotate(angle: -0.06 * k, child: Transform.scale(scale: 0.5 + 0.5 * k, child: kind)),
+        builder: (context, k, kind) => Transform.rotate(
+          angle: -0.06 * k,
+          child: Transform.scale(scale: 0.5 + 0.5 * k, child: kind),
+        ),
         child: Abzug(a, breite: 150, unten: guetetext(L.of(context), a.guete)),
       ),
     ),
   );
 
   /// Der weiße Augenblick beim Auslösen.
-  Widget get blitz => !_blitzt ? _nichts : const Positioned.fill(child: IgnorePointer(child: ColoredBox(color: Color(0xF2FFFFFF))));
+  Widget get blitz => !_blitzt
+      ? _nichts
+      : const Positioned.fill(
+          child: IgnorePointer(child: ColoredBox(color: Color(0xF2FFFFFF))),
+        );
 }
 
 String guetetext(L l, int guete) => switch (guete) {
@@ -217,6 +231,15 @@ String guetetext(L l, int guete) => switch (guete) {
   1 => l.beschattung_guete_1,
   2 => l.beschattung_guete_2,
   _ => l.beschattung_guete_3,
+};
+
+/// Was man tun kann, damit das Bild besser wird.
+String? mangeltext(L l, Bildmangel? m) => switch (m) {
+  Bildmangel.weit => l.beschattung_mangel_weit,
+  Bildmangel.verdeckt => l.beschattung_mangel_verdeckt,
+  Bildmangel.zeitung => l.beschattung_mangel_zeitung,
+  Bildmangel.warten => l.beschattung_mangel_warten,
+  null => null,
 };
 
 /// Der Blick durch die Kamera: Der Rahmen lässt sich ziehen, mit den Pfeilen
@@ -250,6 +273,7 @@ class _SucherState extends State<Sucher> with SingleTickerProviderStateMixin {
   late final Timer _blick;
   Duration _alt = Duration.zero;
   int _guete = 0;
+  Bildmangel? _mangel;
 
   @override
   void initState() {
@@ -277,11 +301,13 @@ class _SucherState extends State<Sucher> with SingleTickerProviderStateMixin {
   }
 
   void _pruefe() {
-    final g = widget.szene.vorschau(widget.rahmen);
-    if (g != _guete) {
-      if (g == 3) unawaited(HapticFeedback.selectionClick());
-      setState(() => _guete = g);
-    }
+    final g = widget.szene.vorschau(widget.rahmen), m = g == 1 ? widget.szene.mangel(widget.rahmen) : null;
+    if (g == _guete && m == _mangel) return;
+    if (g == 3 && g != _guete) unawaited(HapticFeedback.selectionClick());
+    setState(() {
+      _guete = g;
+      _mangel = m;
+    });
   }
 
   @override
@@ -313,9 +339,13 @@ class _SucherState extends State<Sucher> with SingleTickerProviderStateMixin {
             top: math.max(MediaQuery.paddingOf(context).top + 4, widget.rahmen.top - 34),
             child: IgnorePointer(
               child: Text(
-                _guete == 0 ? (widget.szene.film == null ? '' : l.beschattung_film(widget.szene.film!)) : guetetext(l, _guete),
+                _guete == 0 ? (widget.szene.film == null ? '' : l.beschattung_film(widget.szene.film!)) : mangeltext(l, _mangel) ?? guetetext(l, _guete),
                 textAlign: TextAlign.center,
-                style: t.text.copyWith(color: _guete == 3 ? f.akzentHell : Colors.white, fontWeight: FontWeight.w700, shadows: const [Shadow(color: Color(0xFF000000), blurRadius: 6)]),
+                style: t.text.copyWith(
+                  color: _guete == 3 ? f.akzentHell : Colors.white,
+                  fontWeight: FontWeight.w700,
+                  shadows: const [Shadow(color: Color(0xFF000000), blurRadius: 6)],
+                ),
               ),
             ),
           ),
@@ -377,9 +407,10 @@ class _SucherBild extends CustomPainter {
         p,
       );
     }
-    final m = rahmen.center, q = Paint()
-      ..color = farbe.withValues(alpha: 0.7)
-      ..strokeWidth = 1.4;
+    final m = rahmen.center,
+        q = Paint()
+          ..color = farbe.withValues(alpha: 0.7)
+          ..strokeWidth = 1.4;
     c.drawLine(m.translate(-9, 0), m.translate(9, 0), q);
     c.drawLine(m.translate(0, -9), m.translate(0, 9), q);
     // Drittellinien, ganz leise.
@@ -429,7 +460,13 @@ class Abzug extends StatelessWidget {
               if (unten case final u?)
                 Padding(
                   padding: EdgeInsets.only(top: breite * 0.03),
-                  child: Text(u, textAlign: TextAlign.center, maxLines: 2, overflow: TextOverflow.ellipsis, style: MSchrift.von(context).text.copyWith(color: const Color(0xFF2A2420), fontSize: (breite * 0.075).clamp(12.0, 17.0), height: 1.2)),
+                  child: Text(
+                    u,
+                    textAlign: TextAlign.center,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: MSchrift.von(context).text.copyWith(color: const Color(0xFF2A2420), fontSize: (breite * 0.075).clamp(12.0, 17.0), height: 1.2),
+                  ),
                 ),
             ],
           ),

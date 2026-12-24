@@ -44,6 +44,7 @@ flutter:
     - assets/kulissen/
     - assets/kapitel/
     - assets/plakate/
+    - assets/plakate/klein/
     - assets/klang/
     - assets/klang/musik/
     # Vierte Stücke der langen Kapitel, für Handys zu viel.
@@ -132,6 +133,12 @@ flutter:
     - path: assets/klang/stimme/geschichte_06/
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/geschichte_07/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/geschichte_08/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/geschichte_09/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/geschichte_10/
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/gewoelbe_01/
       platforms: [web, windows, linux, macos]

@@ -1,0 +1,1833 @@
+{
+ "format": "verhandlung/1",
+ "leute": {
+  "fatma": {
+   "aus": [
+    "schlosskeller_09",
+    "fatma"
+   ]
+  },
+  "can": {
+   "aus": [
+    "schlosskeller_09",
+    "can"
+   ]
+  },
+  "olli": {
+   "aus": [
+    "schlosskeller_09",
+    "olli"
+   ]
+  },
+  "emine": {
+   "aus": [
+    "schlosskeller_09",
+    "emine"
+   ]
+  },
+  "ahmet": {
+   "aus": [
+    "schlosskeller_09",
+    "ahmet"
+   ]
+  },
+  "serkan": {
+   "aus": [
+    "schlosskeller_09",
+    "serkan"
+   ]
+  },
+  "aylin": {
+   "aus": [
+    "schlosskeller_09",
+    "aylin"
+   ]
+  },
+  "leyla": {
+   "aus": [
+    "schlosskeller_09",
+    "leyla"
+   ]
+  },
+  "tim": {
+   "aus": [
+    "schlosskeller_09",
+    "tim"
+   ]
+  },
+  "richter": {
+   "aus": [
+    "schlosskeller_09",
+    "ebert"
+   ]
+  },
+  "anklage": {
+   "aus": [
+    "schlosskeller_09",
+    "schneider"
+   ]
+  }
+ },
+ "stuehle": [
+  {
+   "id": "schlosser",
+   "traut": "ding",
+   "name": [
+    "Herr Wittkamp",
+    "Mr. Wittkamp"
+   ],
+   "text": [
+    "Schlosser. Verkauft Schlüssel, zu denen niemand mehr ein Schloss hat.",
+    "Locksmith. Sells keys for locks that nobody has any more."
+   ],
+   "look": {
+    "coat": "#4a5560",
+    "skin": "#e9c2a4",
+    "hair": "#5a4432",
+    "hat": "cap",
+    "build": "broad",
+    "gender": "m"
+   }
+  },
+  {
+   "id": "glaserin",
+   "traut": "ding",
+   "name": [
+    "Frau Reuter",
+    "Ms. Reuter"
+   ],
+   "text": [
+    "Glaserin. Hat die neue Scheibe in die Vitrine gesetzt und dreimal geputzt.",
+    "Glazier. Put the new pane in the display case and polished it three times."
+   ],
+   "look": {
+    "coat": "#7fa8b5",
+    "skin": "#f1d0b6",
+    "hair": "#c9924e",
+    "hat": "none",
+    "build": "slim",
+    "gender": "w"
+   }
+  },
+  {
+   "id": "baecker",
+   "traut": "ding",
+   "name": [
+    "Herr Baumann",
+    "Mr. Baumann"
+   ],
+   "text": [
+    "Bäcker. Hat die Stelle mit dem Brot zweimal nachgelesen.",
+    "Baker. Has read the part about the bread twice."
+   ],
+   "look": {
+    "coat": "#c9a25a",
+    "skin": "#efc7a6",
+    "hair": "#8a7a6a",
+    "hat": "none",
+    "build": "broad",
+    "gender": "m"
+   }
+  },
+  {
+   "id": "karussell",
+   "traut": "aussage",
+   "name": [
+    "Frau Rossi",
+    "Ms. Rossi"
+   ],
+   "text": [
+    "Betreibt das Karussell. Hört an der Stimme, wer noch eine Runde möchte.",
+    "Runs the carousel. Can tell from a voice who would like another go."
+   ],
+   "look": {
+    "coat": "#b5475a",
+    "skin": "#e2b08c",
+    "hair": "#2a1a14",
+    "hat": "bun",
+    "build": "normal",
+    "gender": "w"
+   }
+  },
+  {
+   "id": "maroni",
+   "traut": "aussage",
+   "name": [
+    "Herr Popescu",
+    "Mr. Popescu"
+   ],
+   "text": [
+    "Verkauft heiße Maronen. Wer sich bei ihm die Hände wärmt, erzählt ihm alles.",
+    "Sells hot chestnuts. People who warm their hands at his stall tell him everything."
+   ],
+   "look": {
+    "coat": "#6a4a33",
+    "skin": "#dba983",
+    "hair": "#1f1813",
+    "hat": "beret",
+    "build": "small",
+    "gender": "m"
+   }
+  },
+  {
+   "id": "schafe",
+   "traut": "aussage",
+   "name": [
+    "Frau Ahlers",
+    "Ms. Ahlers"
+   ],
+   "text": [
+    "Hat vier Schafe mitgebracht. Weiß immer, welches gleich blökt.",
+    "Has brought four sheep. Always knows which one is about to bleat."
+   ],
+   "look": {
+    "coat": "#8a9a72",
+    "skin": "#f0ccb0",
+    "hair": "#a8a096",
+    "hat": "none",
+    "build": "normal",
+    "gender": "w"
+   }
+  },
+  {
+   "id": "drucker",
+   "traut": "schrift",
+   "name": [
+    "Herr Krohn",
+    "Mr. Krohn"
+   ],
+   "text": [
+    "Druckt Karten mit der Hand. Liest alles zuerst spiegelverkehrt.",
+    "Prints cards by hand. Reads everything in mirror writing first."
+   ],
+   "look": {
+    "coat": "#3a4a6b",
+    "skin": "#f3d5bf",
+    "hair": "#d9c08a",
+    "hat": "none",
+    "build": "tall",
+    "gender": "m"
+   }
+  },
+  {
+   "id": "wunschzettel",
+   "traut": "schrift",
+   "name": [
+    "Frau Amadi",
+    "Ms. Amadi"
+   ],
+   "text": [
+    "Nimmt Wunschzettel an. Liest auch die Rückseite, denn da stehen die echten Wünsche.",
+    "Collects letters to Santa. Reads the back as well, because that is where the real wishes are."
+   ],
+   "look": {
+    "coat": "#d98a4f",
+    "skin": "#6b4532",
+    "hair": "#17110e",
+    "hat": "none",
+    "build": "slim",
+    "gender": "w"
+   }
+  },
+  {
+   "id": "buchbinderin",
+   "traut": "schrift",
+   "name": [
+    "Frau Mertens",
+    "Ms. Mertens"
+   ],
+   "text": [
+    "Buchbinderin. Klebt wieder ein, was andere herausgerissen haben.",
+    "Bookbinder. Pastes back in what other people have torn out."
+   ],
+   "look": {
+    "coat": "#7a5a78",
+    "skin": "#ebc4a8",
+    "hair": "#6e2f22",
+    "hat": "none",
+    "build": "normal",
+    "gender": "w"
+   }
+  },
+  {
+   "id": "uhrmacher",
+   "traut": "gedanke",
+   "name": [
+    "Herr Santos",
+    "Mr. Santos"
+   ],
+   "text": [
+    "Uhrmacher. Zwei Minuten sind für ihn eine lange Zeit.",
+    "Watchmaker. To him, two minutes is a long time."
+   ],
+   "look": {
+    "coat": "#4f6b5a",
+    "skin": "#c08a64",
+    "hair": "#8f8a84",
+    "hat": "none",
+    "build": "small",
+    "gender": "m"
+   }
+  },
+  {
+   "id": "krippe",
+   "traut": "gedanke",
+   "name": [
+    "Herr Dudek",
+    "Mr. Dudek"
+   ],
+   "text": [
+    "Schnitzt Krippenfiguren. Gibt jeder einen kleinen Fehler, damit man sie mag.",
+    "Carves nativity figures. Gives each one a small flaw so that people will like it."
+   ],
+   "look": {
+    "coat": "#9a7a4a",
+    "skin": "#f0cdb0",
+    "hair": "#e0d8cc",
+    "hat": "none",
+    "build": "broad",
+    "gender": "m"
+   }
+  },
+  {
+   "id": "sterne",
+   "traut": "gedanke",
+   "name": [
+    "Frau Pham",
+    "Ms. Pham"
+   ],
+   "text": [
+    "Faltet Sterne. Weiß, dass ein Stern erst ganz am Schluss nach Stern aussieht.",
+    "Folds paper stars. Knows that a star only looks like a star right at the end."
+   ],
+   "look": {
+    "coat": "#c9b24a",
+    "skin": "#edc49e",
+    "hair": "#15110f",
+    "hat": "none",
+    "build": "small",
+    "gender": "w"
+   }
+  }
+ ],
+ "mappe": [
+  "blatt_schlosskeller_ganz",
+  "f_weisse_handschuhe",
+  "f_ebert_antwort",
+  "f_grauer_rand",
+  "f_zwei_nachrichten",
+  "f_brief",
+  "f_brot",
+  "f_sprung",
+  "f_serviette",
+  "f_daumen",
+  "f_ebert_ja",
+  "f_schneider_klappe",
+  "f_keine_absicht",
+  "f_gurt_riss",
+  "f_beule",
+  "f_fatma_wahr",
+  "f_fatma_olli",
+  "f_emine_wahr",
+  "f_frage_gestellt",
+  "f_schneider_antwort",
+  "f_quittung",
+  "f_olli_wahr",
+  "f_ahmet_wahr",
+  "f_wojtek_wahr",
+  "f_schneider_warm",
+  "f_sonderaufgabe",
+  "f_vorher",
+  "f_can_gesteht",
+  "f_wird_gesendet",
+  "f_schere_tisch",
+  "f_marcy_wusste",
+  "f_handschuh",
+  "f_maske",
+  "f_marzipan",
+  "f_plan"
+ ],
+ "szenen": {
+  "auftakt": [
+   [
+    null,
+    "Vierter Advent, fünf Uhr. Oben im Schlosshof riecht es nach Waffeln. Unten im Keller tagt das Zunftgericht, wie jedes Jahr, seit es den Markt gibt.",
+    "The fourth Sunday in Advent, five o'clock. Up in the courtyard it smells of waffles. Down in the cellar the Guild Court is in session, as it has been every year since the market began."
+   ],
+   [
+    null,
+    "Zwölf Stände schicken je einen Stuhl. Meistens geht es um angebrannte Mandeln. Im vorigen Jahr hat der Töpfer das Karussell verklagt und einen Kakao gewonnen.",
+    "Twelve stalls each send a chair. Usually it's about burnt almonds. Last year the potter took the carousel to court and won a cup of cocoa."
+   ],
+   [
+    null,
+    "Vor den Stühlen hängen zwölf schwarze Schattenrisse. Sie kamen mit der Post, gratis, für den guten Zweck. Herr Schneider hat jeden einzeln umgedreht. Hinten stand nichts. Er hat trotzdem noch einmal nachgesehen.",
+    "Twelve black silhouettes hang in front of the chairs. They came in the post, free of charge, for a good cause. Mr. Schneider turned every one of them over. There was nothing on the back. He checked again all the same."
+   ],
+   [
+    null,
+    "Quer durch das Gewölbe hängt Tims Lichterkette. Zwölf Lampen, alle aus. Frau Ebert genehmigt sie einzeln.",
+    "Tim's string of lights hangs right across the vault. Twelve bulbs, all of them off. Ms. Ebert is approving them one by one."
+   ],
+   [
+    "richter",
+    "Ebert, Stiftung. Mir fehlt zu einem Vorgang vom Geburtstag ein Beschluss. Ohne Beschluss kann ich die Zeile nicht schließen. Und ich schließe gern.",
+    "Ebert, from the foundation. One item from the birthday is still missing a ruling. Without a ruling I can't close the line. And I do like closing things."
+   ],
+   [
+    null,
+    "Fatma steht auf. Niemand hat sie vorgeladen. Sie hat sich selbst angemeldet, auf einem Zettel mit zwei Sätzen.",
+    "Fatma stands up. Nobody summoned her. She put her own name down, on a slip of paper with two sentences on it."
+   ],
+   [
+    "fatma",
+    "Alle waren so nett zu mir. Aber es hat mich nie jemand richtig gefragt. Ich möchte einmal antworten dürfen.",
+    "Everybody has been so kind to me. But nobody ever really asked me. I'd like to be allowed to answer, just once."
+   ],
+   [
+    "richter",
+    "Spricht jemand für die junge Dame?",
+    "Does anybody speak for the young lady?"
+   ],
+   [
+    "ich",
+    "Ja. Es war mein Geburtstag. Und mein erster Bericht.",
+    "Yes. It was my birthday. And my first report."
+   ]
+  ],
+  "regeln": [
+   [
+    null,
+    "Herr Schneider setzt sich an den Tisch des Klägers. Er trägt ein frisches Hemd und schlechte Laune. Das Hemd passt besser.",
+    "Mr. Schneider sits down at the plaintiff's table. He is wearing a clean shirt and a bad mood. The shirt fits better."
+   ],
+   [
+    "anklage",
+    "Ich klage nicht! Ich lese nur vor, was auf den Zetteln steht. Das ist so eine alte Regel, und Regel ist Regel.",
+    "I'm not complaining! I'm only reading out what's on these slips. It's one of those old rules, and a rule is a rule."
+   ],
+   [
+    "richter",
+    "Zunftordnung, Seite eins. Der Kläger liest den ersten Satz. Den zweiten bringt, wer ihn hat.",
+    "Guild rules, page one. The plaintiff reads the first sentence. The second is brought by whoever has it."
+   ],
+   [
+    "anklage",
+    "Ich hätte auch einen zweiten! Ich habe immer einen zweiten!",
+    "I've got a second one, too! I always have a second one!"
+   ],
+   [
+    "richter",
+    "Heute nicht, Herr Schneider.",
+    "Not today, Mr. Schneider."
+   ],
+   [
+    null,
+    "Er presst die Lippen zusammen. Man sieht genau, wie dahinter die zweite Nachricht arbeitet.",
+    "He presses his lips together. You can see exactly how the second message is struggling behind them."
+   ]
+  ],
+  "zeugen": [
+   [
+    "richter",
+    "Drei Zeugen, jeder eine Frage. Ich habe Formblätter ausgeteilt. Bitte beide Seiten benutzen.",
+    "Three witnesses, one question each. I have handed out forms. Please use both sides."
+   ],
+   [
+    "anklage",
+    "Und keiner lehnt sich an die Rüstung!",
+    "And nobody leans on the armour!"
+   ]
+  ],
+  "schluss": [
+   [
+    "richter",
+    "Ihr Schlusswort, bitte. Drei Sätze. Ich schreibe mit, also langsam.",
+    "Your closing words, please. Three sentences. I am taking notes, so go slowly."
+   ],
+   [
+    null,
+    "Von oben kommt leise Musik. Das Karussell dreht eine leere Runde, weil alle hier unten zuhören.",
+    "Quiet music comes from above. The carousel is going round empty, because everybody is down here listening."
+   ]
+  ],
+  "letztes": [
+   [
+    "richter",
+    "Das letzte Wort hat die junge Dame. Sie dürfen dabei sitzen.",
+    "The young lady has the last word. You may remain seated."
+   ],
+   [
+    null,
+    "Fatma bleibt stehen. Sie hat keinen Zettel dabei.",
+    "Fatma stays on her feet. She has no slip of paper with her."
+   ],
+   [
+    "fatma",
+    "Ich habe Ihnen wehgetan. Dahinter kommt kein zweiter Satz, der das wegmacht. Ich habe danach gesucht.",
+    "I hurt you. There's no second sentence after that to make it go away. I've looked for one."
+   ],
+   [
+    "fatma",
+    "Aber ich habe eine Frage. Und diesmal frage ich, bevor ich etwas nehme. Was kann ich tun?",
+    "But I do have a question. And this time I'm asking before I take anything. What can I do?"
+   ],
+   [
+    null,
+    "Die Zünfte stecken die Köpfe zusammen. Herr Schneider tippt unter dem Tisch etwas in sein Telefon. Es dauert. Es hat Tasten.",
+    "The guilds put their heads together. Under the table Mr. Schneider is typing something on his phone. It takes a while. It has keys."
+   ]
+  ]
+ },
+ "halbe": [
+  {
+   "id": "satz",
+   "auftakt": [
+    [
+     "anklage",
+     "Zettel eins. Das habe ich selbst geschrieben, an einem Donnerstag, kurz nach elf. Ich lese es höchst ungern vor.",
+     "Slip number one. I wrote this myself, on a Thursday, just after eleven at night. I'm reading it out most reluctantly."
+    ]
+   ],
+   "satz": [
+    "„Die Studentin fasst mir die Schatulle nicht an,“",
+    "“The student is not to touch my box,”"
+   ],
+   "hilfe": [
+    "Die Nachricht war länger. Wo stand der Rest, und was lag längst bereit?",
+    "The message was longer than that. Where was the rest, and what had been ready for days?"
+   ],
+   "falsch": [
+    "Das ist es nicht. Ich darf ja nichts sagen. Aber das ist es nicht!",
+    "That's not it. I'm not allowed to say anything. But that's not it!"
+   ],
+   "antworten": [
+    {
+     "fakt": "blatt_schlosskeller_ganz",
+     "stark": true,
+     "rest": [
+      "„nicht ohne Handschuhe. Gebt ihr welche und lasst sie zeichnen, so lange sie will.“",
+      "“not without gloves. Give her a pair and let her draw for as long as she likes.”"
+     ],
+     "zeilen": [
+      [
+       "ich",
+       "Danach kommt noch eine Zeile. „Endlich mal eine, die hinsieht.“",
+       "There's one more line after that. “At last, somebody who really looks.”"
+      ],
+      [
+       null,
+       "Herr Schneider putzt seine Brille. Sie war sauber. Fatma sieht ihm zu, bis er damit fertig ist.",
+       "Mr. Schneider polishes his glasses. They were clean. Fatma watches him until he has finished."
+      ]
+     ]
+    },
+    {
+     "fakt": "f_weisse_handschuhe",
+     "stark": true,
+     "rest": [
+      "und im Schlüsselkasten lagen da schon Handschuhe, Baumwolle, neu: „Für die Studentin.“",
+      "and in the key cabinet there was already a pair of gloves, cotton, brand new: “For the student.”"
+     ],
+     "zeilen": [
+      [
+       null,
+       "Herr Wittkamp zieht einen davon über seine Schlosserhand. Er passt nur bis zum Daumen. Es war also wirklich ihre Größe.",
+       "Mr. Wittkamp pulls one of them over his locksmith's hand. It only goes on as far as the thumb. So it really was her size."
+      ]
+     ]
+    },
+    {
+     "fakt": "f_ebert_antwort",
+     "stark": false,
+     "rest": [
+      "und am nächsten Morgen um sechs stand darunter: „Einverstanden.“",
+      "and at six the next morning it said underneath: “Agreed.”"
+     ],
+     "zeilen": [
+      [
+       "richter",
+       "Von mir. In Großbuchstaben, damit es niemand übersieht. Es hat auch niemand übersehen. Es hat nur jemand nicht bekommen.",
+       "From me. In capital letters, so that nobody would overlook it. And nobody did overlook it. Somebody simply never got it."
+      ]
+     ]
+    },
+    {
+     "fakt": "f_grauer_rand",
+     "stark": false,
+     "rest": [
+      "und unter dem Punkt war auf dem Bild noch ein Streifen Grau, dünn wie ein Fingernagel.",
+      "and under the full stop there was still a strip of grey in the picture, as thin as a fingernail."
+     ],
+     "zeilen": [
+      [
+       "fatma",
+       "Den habe ich gesehen, gleich am ersten Abend. Ich dachte, das ist Schmutz.",
+       "I saw it, on the very first evening. I thought it was dirt."
+      ]
+     ]
+    },
+    {
+     "fakt": "f_zwei_nachrichten",
+     "stark": false,
+     "rest": [
+      "und wer ihn kennt, wartet immer auf die zweite Nachricht.",
+      "and anybody who knows him always waits for the second message."
+     ],
+     "zeilen": [
+      [
+       "ahmet",
+       "Erst die Keule, dann das Pflaster. Das weiß bei uns jeder. Also, jeder, der in der Gruppe ist.",
+       "First the club, then the plaster. We all know that. I mean, everyone who is in the group."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "vitrine",
+   "auftakt": [
+    [
+     "anklage",
+     "Zettel zwei. Die Vitrine. Mehrere hundert Jahre alt, die Schatulle! Und die Scheibe war auch nicht billig.",
+     "Slip number two. The display case. That box is several hundred years old! And the pane wasn't cheap, either."
+    ]
+   ],
+   "satz": [
+    "Sie hat die Schatulle heimlich aus der Vitrine genommen,",
+    "She secretly took the box out of the display case,"
+   ],
+   "hilfe": [
+    "Was hat sie davor versucht? Und was lag danach unter dem Samt?",
+    "What had she tried before that? And what was lying under the velvet afterwards?"
+   ],
+   "falsch": [
+    "Falsch. Das hat mit der Vitrine nichts zu tun. Und lehnen Sie sich da nicht an!",
+    "Wrong. That has nothing to do with the display case. And don't lean on it!"
+   ],
+   "antworten": [
+    {
+     "fakt": "f_brief",
+     "stark": true,
+     "rest": [
+      "und davor hat sie viermal angefangen, um Erlaubnis zu bitten.",
+      "and before that she had started four times to ask for permission."
+     ],
+     "zeilen": [
+      [
+       "ich",
+       "„Guten Abend, Herr Schneider, dürfte ich vielleicht.“ Viermal geschrieben, dreimal durchgestrichen. Vom Donnerstag.",
+       "“Good evening, Mr. Schneider, might I perhaps.” Written four times, crossed out three times. On the Thursday."
+      ],
+      [
+       "fatma",
+       "Am Freitag kam dann die Antwort. Bevor ich gefragt hatte.",
+       "And on the Friday came the answer. Before I had asked."
+      ]
+     ]
+    },
+    {
+     "fakt": "f_brot",
+     "stark": true,
+     "rest": [
+      "und ein Brot hineingelegt und zugedeckt, damit niemand erschrickt.",
+      "and put a loaf of bread in there and covered it up so that nobody would get a fright."
+     ],
+     "zeilen": [
+      [
+       null,
+       "Herr Baumann richtet sich auf. „Roggen mit Kümmel“, sagt er. „Das ist kein Einbruch. Das ist eine Vertretung.“",
+       "Mr. Baumann sits up straight. “Rye with caraway,” he says. “That isn't a burglary. That's a stand-in.”"
+      ]
+     ]
+    },
+    {
+     "fakt": "f_sprung",
+     "stark": false,
+     "rest": [
+      "und die Scheibe war da schon locker, weil jemand eine Rüstung für einen Menschen gehalten hatte.",
+      "and by then the pane was already loose, because somebody had taken a suit of armour for a person."
+     ],
+     "zeilen": [
+      [
+       null,
+       "Frau Reuter nickt. „Ein Finger hätte gereicht“, sagt sie. „Bei der neuen reichen zehn nicht.“",
+       "Ms. Reuter nods. “One finger would have done it,” she says. “With the new one, ten wouldn't.”"
+      ]
+     ]
+    },
+    {
+     "fakt": "f_serviette",
+     "stark": false,
+     "rest": [
+      "und danach lag auf ihrer Zeichnung, wo vorher ein Fragezeichen war, ein winziger Daumen.",
+      "and afterwards, in her drawing, where there had been a question mark, there was a tiny thumb."
+     ],
+     "zeilen": [
+      [
+       "anklage",
+       "Mit Fingernagel! Den Fingernagel hat vor ihr keiner gezeichnet!",
+       "Fingernail and all! Nobody before her ever drew the fingernail!"
+      ],
+      [
+       null,
+       "Er merkt, auf welcher Seite er sitzt, und hustet.",
+       "He notices which side he is sitting on, and coughs."
+      ]
+     ]
+    },
+    {
+     "fakt": "f_daumen",
+     "stark": false,
+     "rest": [
+      "und den Daumen gefunden, der dort seit Jahrhunderten auf die Waage drückt.",
+      "and found the thumb that has been pressing down on those scales for centuries."
+     ],
+     "zeilen": [
+      [
+       "anklage",
+       "Fünf Jahre habe ich dafür gebraucht. Das gehört hier nicht her. Ich sage es trotzdem.",
+       "It took me five years. That's beside the point. I'm saying it anyway."
+      ]
+     ]
+    },
+    {
+     "fakt": "f_ebert_ja",
+     "stark": false,
+     "rest": [
+      "und im Formular steht dafür: „Ausleihe ohne Quittung.“",
+      "and on the form it says: “Borrowed without a receipt.”"
+     ],
+     "zeilen": [
+      [
+       "richter",
+       "Für die drei Tropfen Wachs musste ich ein eigenes Kästchen zeichnen. Es ist sehr gerade geworden.",
+       "For the three drops of wax I had to draw a box of their own. It turned out very straight."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beule",
+   "auftakt": [
+    [
+     "anklage",
+     "Zettel drei. Die Beule. Links über dem Ohr. Man kann sie noch fühlen, wenn man möchte. Bitte nicht.",
+     "Slip number three. The bump. On the left, above the ear. You can still feel it, if you like. Please don't."
+    ]
+   ],
+   "satz": [
+    "Sie hat mir im Dunkeln eins mit meinem eigenen Kerzenständer gegeben,",
+    "In the dark she gave me one with my own candlestick,"
+   ],
+   "hilfe": [
+    "Was geschah in der Sekunde davor? Sieh dir auch ihre Tasche an.",
+    "What happened in the second before that? Have a look at her bag as well."
+   ],
+   "falsch": [
+    "Das erklärt die Beule nicht. Und ich wüsste es inzwischen selbst gern ganz.",
+    "That doesn't explain the bump. And by now I'd quite like to know the whole of it myself."
+   ],
+   "antworten": [
+    {
+     "fakt": "f_schneider_klappe",
+     "stark": true,
+     "rest": [
+      "nachdem jemand sie gepackt hatte, der gar nicht wusste, wen er da festhält.",
+      "after somebody had grabbed her who had no idea who he was holding."
+     ],
+     "zeilen": [
+      [
+       "anklage",
+       "Das war ich. Ich habe gerufen und zugegriffen. Ich dachte, es ist der mit der Maske. Ich habe sie sehr erschreckt.",
+       "That was me. I shouted and grabbed. I thought it was the one in the mask. I frightened her badly."
+      ],
+      [
+       "richter",
+       "Herr Schneider, das war ein zweiter Satz.",
+       "Mr. Schneider, that was a second sentence."
+      ],
+      [
+       "anklage",
+       "Er ist mir herausgerutscht.",
+       "It slipped out."
+      ]
+     ]
+    },
+    {
+     "fakt": "f_keine_absicht",
+     "stark": true,
+     "rest": [
+      "und eine Sekunde vorher wusste niemand im Keller, dass es überhaupt dunkel wird.",
+      "and one second before that, nobody in the cellar knew that it was going to get dark at all."
+     ],
+     "zeilen": [
+      [
+       null,
+       "Tim hebt in der letzten Reihe die Hand. Es war seine Kaffeemaschine. Er meldet sich seitdem lieber gleich.",
+       "In the back row Tim puts his hand up. It was his coffee machine. Since then he prefers to own up straight away."
+      ]
+     ]
+    },
+    {
+     "fakt": "f_gurt_riss",
+     "stark": false,
+     "rest": [
+      "und da hing sie schon an ihrer eigenen Tasche fest, so sehr, dass die Naht aufging.",
+      "and by then she was already caught by her own bag, so hard that the seam gave way."
+     ],
+     "zeilen": [
+      [
+       null,
+       "Frau Mertens fährt mit dem Finger über die Naht. „Das hat nicht nur eine Seite gezogen“, sagt sie.",
+       "Ms. Mertens runs a finger along the seam. “It wasn't just one side doing the pulling,” she says."
+      ]
+     ]
+    },
+    {
+     "fakt": "f_beule",
+     "stark": false,
+     "rest": [
+      "und zwar ein einziges Mal, nicht besonders fest, wie jemand, der sich erschrocken hat.",
+      "and just the once, not very hard, like somebody who has had a fright."
+     ],
+     "zeilen": [
+      [
+       "serkan",
+       "So steht es in meinem Befund. Den Befund habe ich auf einen Pappteller geschrieben. Er gilt trotzdem.",
+       "That's what it says in my findings. I wrote my findings on a paper plate. They still count."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nacht",
+   "auftakt": [
+    [
+     "anklage",
+     "Zettel vier. Eine ganze Nacht lang haben alle gesucht. Mit Taschenlampen! In meinem Keller!",
+     "Slip number four. The whole night long everybody was searching. With torches! In my cellar!"
+    ]
+   ],
+   "satz": [
+    "Und sie saß daneben und hat nichts gesagt,",
+    "And she sat there and said nothing,"
+   ],
+   "hilfe": [
+    "Für wen hat sie trotzdem den Mund aufgemacht? Und wie war es, als du sie gefragt hast?",
+    "For whom did she speak up all the same? And what was it like when you asked her?"
+   ],
+   "falsch": [
+    "Das hilft ihr nicht. Mir wäre es lieber, es würde ihr helfen. Das steht hier aber nicht.",
+    "That doesn't help her. I'd prefer it if it did. But it doesn't say so here."
+   ],
+   "antworten": [
+    {
+     "fakt": "f_fatma_wahr",
+     "stark": true,
+     "rest": [
+      "und als man sie fragte, hat sie alles gesagt, auch das, was niemand wissen konnte.",
+      "and when she was asked she told everything, including what nobody could have known."
+     ],
+     "zeilen": [
+      [
+       "ich",
+       "Sie hat mir gesagt, woran sie dabei gedacht hat. Das hätte in keinem Beweis gestanden.",
+       "She told me what she was thinking when she did it. No piece of evidence would ever have shown that."
+      ],
+      [
+       null,
+       "Herr Popescu schiebt die Hände in die Ärmel. So reden die Leute an seinem Stand, kurz bevor es ihnen besser geht.",
+       "Mr. Popescu pushes his hands up his sleeves. That is how people talk at his stall, shortly before they start to feel better."
+      ]
+     ]
+    },
+    {
+     "fakt": "f_fatma_olli",
+     "stark": true,
+     "rest": [
+      "und als alle auf Olli zeigten, ist sie als Einzige aufgestanden: „Er war es nicht.“",
+      "and when everybody was pointing at Olli she was the only one who stood up: “It wasn't him.”"
+     ],
+     "zeilen": [
+      [
+       "olli",
+       "Ich hab gedacht, sie ist einfach so nett. Ich hab nicht gewusst, was sie das gekostet hat.",
+       "I thought she was just being kind. I didn't know what it cost her."
+      ]
+     ]
+    },
+    {
+     "fakt": "f_emine_wahr",
+     "stark": false,
+     "rest": [
+      "und neben ihr saß ihre Freundin und bat nur darum, dass man freundlich fragt.",
+      "and next to her sat her friend, asking only that somebody would please ask kindly."
+     ],
+     "zeilen": [
+      [
+       "emine",
+       "Das ist eine Regel aus der ersten Klasse. Sie gilt länger, als man denkt.",
+       "That's a rule from first grade. It applies for longer than you'd think."
+      ]
+     ]
+    },
+    {
+     "fakt": "f_frage_gestellt",
+     "stark": false,
+     "rest": [
+      "und am Morgen hat sie laut die Frage gestellt, für die sie vorher vier Briefe brauchte.",
+      "and in the morning she asked out loud the question that had taken her four letters before."
+     ],
+     "zeilen": [
+      [
+       null,
+       "Frau Rossi lächelt. Sie kennt das von ihrem Karussell. Manche stehen eine Stunde davor, bis sie fragen.",
+       "Ms. Rossi smiles. She knows that from her carousel. Some of them stand in front of it for an hour before they ask."
+      ]
+     ]
+    },
+    {
+     "fakt": "f_schneider_antwort",
+     "stark": false,
+     "rest": [
+      "und am Morgen hat ihr jemand geantwortet: „Montag. Zehn Uhr.“",
+      "and in the morning somebody answered her: “Monday. Ten o'clock.”"
+     ],
+     "zeilen": [
+      [
+       "richter",
+       "Mit einem weichen Bleistift, steht hier.",
+       "With a soft pencil, it says here."
+      ],
+      [
+       "anklage",
+       "Der harte kratzt.",
+       "The hard ones scratch."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "alle",
+   "auftakt": [
+    [
+     "anklage",
+     "Zettel fünf. Der ist nicht von mir. Den hat die Stiftung vorgedruckt, der liegt jedes Jahr dabei.",
+     "Slip number five. This one isn't mine. The foundation has it pre-printed, it's in there every year."
+    ]
+   ],
+   "satz": [
+    "Sie war an diesem Abend nicht ehrlich zu den anderen,",
+    "She wasn't honest with the others that evening,"
+   ],
+   "hilfe": [
+    "Wer hat an dem Abend sonst noch etwas verschwiegen? Frag auch bei der Miete nach.",
+    "Who else was keeping something quiet that evening? Try asking about the rent, too."
+   ],
+   "falsch": [
+    "Davon weiß ich nichts. Und wenn ich etwas davon weiß, sage ich es nicht.",
+    "I know nothing about that. And if I do know something about it, I'm not telling."
+   ],
+   "antworten": [
+    {
+     "fakt": "f_quittung",
+     "stark": true,
+     "rest": [
+      "und die Miete war es auch nicht: Auf der Quittung steht ein Betrag von null Euro.",
+      "and neither was the rent: on the receipt the amount is zero euros."
+     ],
+     "zeilen": [
+      [
+       "aylin",
+       "Ich habe sie gerahmt. Es ist die ehrlichste Quittung, die ich je geprüft habe.",
+       "I've had it framed. It's the most honest receipt I have ever audited."
+      ],
+      [
+       null,
+       "Ahmet sinkt auf seinem Stuhl um einen halben Kopf. Dann richtet er sich wieder auf. Er übt das.",
+       "Ahmet sinks half a head lower in his chair. Then he straightens up again. He is practising that."
+      ]
+     ]
+    },
+    {
+     "fakt": "f_olli_wahr",
+     "stark": true,
+     "rest": [
+      "und Olli auch nicht: Er hatte ein gutes Alibi und hat es für einen Freund verschwiegen.",
+      "and neither was Olli: he had a good alibi and kept quiet about it for a friend's sake."
+     ],
+     "zeilen": [
+      [
+       "olli",
+       "Eis. Es war Eis. Ich sag es jetzt immer gleich dazu, wenn mich jemand irgendwas fragt.",
+       "Ice. It was ice. These days I always say so straight off, whatever anybody asks me."
+      ]
+     ]
+    },
+    {
+     "fakt": "f_ahmet_wahr",
+     "stark": false,
+     "rest": [
+      "und Ahmet auch nicht: Er hat sich vertippt, sich geschämt und eine Miete erfunden.",
+      "and neither was Ahmet: he mistyped, was ashamed and made up a rent."
+     ],
+     "zeilen": [
+      [
+       "ahmet",
+       "Vierzig statt zwanzig. Ich tippe seitdem nur noch mit einem Finger. Den beobachte ich.",
+       "Forty instead of twenty. Since then I only type with one finger. I keep an eye on it."
+      ]
+     ]
+    },
+    {
+     "fakt": "f_wojtek_wahr",
+     "stark": false,
+     "rest": [
+      "und Wojtek auch nicht: Er stand hinter Olli und schwieg, und Ollis Rücken ist breit.",
+      "and neither was Wojtek: he stood behind Olli and said nothing, and Olli has a broad back."
+     ],
+     "zeilen": [
+      [
+       null,
+       "In der dritten Reihe misst jemand mit den Händen zwei Zentimeter ab und lässt sie wieder sinken.",
+       "In the third row somebody measures two centimetres with his fingers and lets his hands drop again."
+      ]
+     ]
+    },
+    {
+     "fakt": "f_schneider_warm",
+     "stark": false,
+     "rest": [
+      "und der Kläger auch nicht: Er bezahlt die kleinen Schäden selbst und meldet, alles sei heil.",
+      "and neither was the plaintiff: he pays for the minor damage himself and reports that nothing is broken."
+     ],
+     "zeilen": [
+      [
+       "richter",
+       "Jeden Dezember derselbe Satz im Gästebuch. „Alles heil. Schneider.“ Ich habe mich schon gewundert.",
+       "Every December the same sentence in the visitors' book. “All in one piece. Schneider.” I did wonder."
+      ],
+      [
+       "anklage",
+       "Das gehört nicht zur Sache!",
+       "That's beside the point!"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "schnitt",
+   "auftakt": [
+    [
+     "anklage",
+     "Letzter Zettel. Der betrifft den jungen Mann da hinten. Er hat mich gebeten, ihn nicht auszulassen.",
+     "Last slip. This one concerns the young man at the back. He asked me not to leave it out."
+    ],
+    [
+     null,
+     "Can steht auf, obwohl ihn noch niemand aufgerufen hat.",
+     "Can stands up, although nobody has called him yet."
+    ]
+   ],
+   "satz": [
+    "Abgeschnitten hat die Nachricht Can, mit einem einzigen Wisch,",
+    "It was Can who cut the message off, with a single swipe,"
+   ],
+   "hilfe": [
+    "Wer hat ihm gesagt, wo er schneiden soll? Und was steckte da schon im Umschlag?",
+    "Who told him where to cut? And what was already in the envelope by then?"
+   ],
+   "falsch": [
+    "Das war es nicht. Und suchen Sie bitte gründlich. Der Junge schläft schlecht.",
+    "That wasn't it. And please search properly. The boy isn't sleeping well."
+   ],
+   "antworten": [
+    {
+     "fakt": "f_sonderaufgabe",
+     "stark": true,
+     "rest": [
+      "weil in einem Brief stand: „Such eine Nachricht aus zwei Teilen. Nimm den ersten.“",
+      "because a letter said: “Find a message in two parts. Take the first.”"
+     ],
+     "zeilen": [
+      [
+       "can",
+       "Und ganz unten: „Es passiert nichts Schlimmes. Es stimmt ja alles.“ Das ist der Satz, den ich nicht mehr loswerde.",
+       "And right at the bottom: “Nothing bad will happen. It is all true, after all.” That's the sentence I can't get rid of."
+      ]
+     ]
+    },
+    {
+     "fakt": "f_vorher",
+     "stark": true,
+     "rest": [
+      "und da steckte der Schattenriss von Herrn Schneider schon fertig im Umschlag.",
+      "and by then the silhouette of Mr. Schneider was already lying finished in the envelope."
+     ],
+     "zeilen": [
+      [
+       "anklage",
+       "Mit beleidigtem Kinn! Dabei war ich da noch gar nicht beleidigt!",
+       "With an offended chin! And I hadn't even been offended yet!"
+      ],
+      [
+       null,
+       "Herr Santos rechnet nach. Erst das Bild, dann der Schnitt, dann die Beule. So herum läuft keine Uhr.",
+       "Mr. Santos works it out. First the picture, then the cut, then the bump. No clock runs that way round."
+      ]
+     ]
+    },
+    {
+     "fakt": "f_can_gesteht",
+     "stark": false,
+     "rest": [
+      "und kurz vor Mitternacht hat er ihr Gesicht gesehen und den Rest hinterhergeschickt.",
+      "and shortly before midnight he saw her face and sent the rest after it."
+     ],
+     "zeilen": [
+      [
+       "can",
+       "Aus einem Keller ohne Empfang. Ich bin nicht das hellste Lämpchen an Tims Kette.",
+       "From a cellar with no signal. I'm not the brightest bulb on Tim's string."
+      ]
+     ]
+    },
+    {
+     "fakt": "f_wird_gesendet",
+     "stark": false,
+     "rest": [
+      "und unter dem Rest stand dann sieben Stunden lang eine kleine Uhr: Wird gesendet.",
+      "and under the rest of it there was a little clock for seven hours: Sending."
+     ],
+     "zeilen": [
+      [
+       null,
+       "Frau Amadi liest die Uhrzeit laut vor. Dann liest sie die andere vor. Dazwischen sagt niemand etwas.",
+       "Ms. Amadi reads the time out loud. Then she reads out the other one. In between nobody says a word."
+      ]
+     ]
+    },
+    {
+     "fakt": "f_schere_tisch",
+     "stark": false,
+     "rest": [
+      "und in derselben Woche schnitt eine Dame an Herrn Schneiders Tisch an schwarzem Papier.",
+      "and that same week a lady was snipping at black paper at Mr. Schneider's desk."
+     ],
+     "zeilen": [
+      [
+       "anklage",
+       "Mit meiner Schere! Ich habe ihr noch gesagt, dass sie gut schneidet.",
+       "With my scissors! I even told her that they cut well."
+      ]
+     ]
+    },
+    {
+     "fakt": "f_marcy_wusste",
+     "stark": false,
+     "rest": [
+      "und am Morgen fragte eine Stimme am Telefon nach einer Beule, von der noch niemand erzählt hatte.",
+      "and in the morning a voice on the phone asked about a bump that nobody had told anyone about yet."
+     ],
+     "zeilen": [
+      [
+       "richter",
+       "Für so etwas habe ich kein Feld.",
+       "I don't have a box for that sort of thing."
+      ],
+      [
+       null,
+       "Sie zeichnet mit dem Lineal ein neues. Es bleibt vorerst leer.",
+       "She takes her ruler and draws a new one. It stays empty for now."
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "zeugen": [
+  {
+   "person": "can",
+   "rolle": [
+    "Nachteule Nummer dreihundertfünf, außer Dienst",
+    "Night Owl number three hundred and five, retired"
+   ],
+   "auftakt": [
+    [
+     "anklage",
+     "Du hast das Plakat für heute gemacht. Kann man lassen.",
+     "You made the poster for today. It'll do."
+    ],
+    [
+     "can",
+     "Danke. Ich rahme das auch noch ein.",
+     "Thanks. I'll frame that, too."
+    ]
+   ],
+   "fragen": [
+    {
+     "id": "gesicht",
+     "text": [
+      "Was hast du kurz vor zwölf in ihrem Gesicht gesehen?",
+      "What did you see in her face just before midnight?"
+     ],
+     "zeilen": [
+      [
+       "can",
+       "Nichts Lustiges. Ich warte bei Leuten immer darauf, dass sie lachen. Das ist quasi mein Beruf.",
+       "Nothing funny. With people I'm always waiting for them to laugh. It's pretty much my job."
+      ],
+      [
+       "can",
+       "Sie hat nicht gelacht. Da hab ich zum ersten Mal gelesen, was ich verschickt hatte. Bis zum Punkt. Und dann den Rest.",
+       "She didn't laugh. That was the first time I read what I had sent. As far as the full stop. And then the rest."
+      ],
+      [
+       null,
+       "Frau Rossi hört auf zu lächeln, aber auf eine gute Art.",
+       "Ms. Rossi stops smiling, but in a good way."
+      ]
+     ],
+     "gewinnt": "karussell"
+    },
+    {
+     "id": "plakat",
+     "text": [
+      "Was steht heute auf deinem Plakat?",
+      "What does it say on your poster today?"
+     ],
+     "zeilen": [
+      [
+       "can",
+       "„Zunftgericht, fünf Uhr, Eintritt frei.“ Und unten ganz klein: „Dieser Text ist vollständig.“",
+       "“Guild Court, five o'clock, admission free.” And at the bottom, very small: “This text is complete.”"
+      ]
+     ]
+    },
+    {
+     "id": "schuld",
+     "text": [
+      "Also ist alles deine Schuld?",
+      "So it's all your fault?"
+     ],
+     "zeilen": [
+      [
+       "can",
+       "Ja.",
+       "Yes."
+      ],
+      [
+       "fatma",
+       "Nein!",
+       "No!"
+      ],
+      [
+       null,
+       "Jetzt streiten sich zwei Leute um dieselbe Schuld. Auf der Bank weiß niemand mehr, wem man glauben soll.",
+       "Now two people are arguing over the same guilt. In the jury box nobody knows whom to believe any more."
+      ]
+     ],
+     "verliert": true
+    }
+   ]
+  },
+  {
+   "person": "emine",
+   "rolle": [
+    "Lehrerin, hat eigenen Tee dabei",
+    "Teacher, has brought her own tea"
+   ],
+   "auftakt": [
+    [
+     "anklage",
+     "Sie haben gesagt, die beiden saßen nebeneinander. Die ganze Zeit.",
+     "You said the two of you were sitting side by side. The whole time."
+    ],
+    [
+     "emine",
+     "Das habe ich gesagt. Ich habe mir dafür selbst einen Eintrag ins Klassenbuch geschrieben.",
+     "I did say that. I've written myself a note in the class register for it."
+    ]
+   ],
+   "fragen": [
+    {
+     "id": "hand",
+     "text": [
+      "Wer hat im Dunkeln wessen Hand gehalten?",
+      "Who was holding whose hand in the dark?"
+     ],
+     "zeilen": [
+      [
+       "emine",
+       "Sie meine. Ihre Finger waren eiskalt, und sie hat gesagt: Keine Angst, gleich geht das Licht an.",
+       "She was holding mine. Her fingers were ice-cold, and she said: don't be scared, the lights will be back in a moment."
+      ],
+      [
+       "emine",
+       "Sie hat mich getröstet. Ich habe erst zu Hause verstanden, wer da wen hätte trösten müssen.",
+       "She was comforting me. It was only when I got home that I understood who should have been comforting whom."
+      ],
+      [
+       null,
+       "Frau Ahlers denkt an ihr leisestes Schaf. Es ist nie das, das blökt.",
+       "Ms. Ahlers thinks of her quietest sheep. It's never the one that bleats."
+      ]
+     ],
+     "gewinnt": "schafe"
+    },
+    {
+     "id": "tee",
+     "text": [
+      "Was ist in der Thermoskanne?",
+      "What's in the thermos?"
+     ],
+     "zeilen": [
+      [
+       "emine",
+       "Kamille. Für alle, die heute noch etwas zugeben. Ich habe zwanzig Becher dabei.",
+       "Camomile. For everybody who still has something to admit today. I've brought twenty cups."
+      ]
+     ]
+    },
+    {
+     "id": "gelogen",
+     "text": [
+      "Warum hast du mich angelogen?",
+      "Why did you lie to me?"
+     ],
+     "zeilen": [
+      [
+       "emine",
+       "Weil sie gezittert hat. Und weil du gerade Augenbrauen gemacht hast wie auf dem Amt.",
+       "Because she was trembling. And because your eyebrows looked like a government office."
+      ],
+      [
+       null,
+       "Zwölf Leute sehen sich deine Augenbrauen an. Es stimmt.",
+       "Twelve people look at your eyebrows. It's true."
+      ]
+     ],
+     "verliert": true
+    }
+   ]
+  },
+  {
+   "person": "olli",
+   "rolle": [
+    "Trägt heute nur, was durch die Tür passt",
+    "Today he only carries what fits through the door"
+   ],
+   "auftakt": [
+    [
+     "anklage",
+     "Zweitausend Euro! Das war mein erstes Wort in der Sache!",
+     "Two thousand euros! That was my first word on the matter!"
+    ],
+    [
+     "olli",
+     "Stimmt. Und dann kam noch eins.",
+     "True. And then there was another one."
+    ]
+   ],
+   "fragen": [
+    {
+     "id": "zweitausend",
+     "text": [
+      "Was ist aus den zweitausend Euro geworden?",
+      "What became of the two thousand euros?"
+     ],
+     "zeilen": [
+      [
+       "olli",
+       "Konfetti. Er hat den Zettel zerrissen, morgens um sechs. Dafür streich ich im Frühling die Bänke. Alle.",
+       "Confetti. He tore up the bill, at six in the morning. In return I'm painting the benches in spring. All of them."
+      ],
+      [
+       "olli",
+       "Und Fatma mischt mir das Grün. Sie sagt, das jetzige sieht aus wie Behörde.",
+       "And Fatma's mixing the green for me. She says the one we've got looks like a public authority."
+      ],
+      [
+       null,
+       "Herr Wittkamp kennt die Bänke. Es sind vierundsechzig. Wer die streichen darf, dem ist verziehen.",
+       "Mr. Wittkamp knows the benches. There are sixty-four of them. Anyone who's allowed to paint those has been forgiven."
+      ]
+     ],
+     "gewinnt": "schlosser"
+    },
+    {
+     "id": "tuer",
+     "text": [
+      "Hält die Bogentür?",
+      "Is the arched door holding?"
+     ],
+     "zeilen": [
+      [
+       "olli",
+       "Die hält. Ich mach sie jeden Morgen einmal auf und wieder zu. Ich glaub, sie mag das.",
+       "It's holding. I open and close it once every morning. I think it likes that."
+      ]
+     ]
+    },
+    {
+     "id": "angst",
+     "text": [
+      "Hattest du Angst vor Herrn Schneider?",
+      "Were you afraid of Mr. Schneider?"
+     ],
+     "zeilen": [
+      [
+       "olli",
+       "Klar. Alle. Also früher. Also bis zum Frühstück.",
+       "Sure. We all were. I mean, before. I mean, until breakfast."
+      ],
+      [
+       null,
+       "Herr Schneider sieht auf seine Zettel. Die Zünfte sehen einen alten Mann, der das bisher nicht wusste.",
+       "Mr. Schneider looks at his slips of paper. What the guilds see is an old man who hadn't known that until now."
+      ]
+     ],
+     "verliert": true
+    }
+   ]
+  },
+  {
+   "person": "serkan",
+   "rolle": [
+    "Fahrdienst und Eisbeutel",
+    "Lifts home and ice packs"
+   ],
+   "auftakt": [
+    [
+     "anklage",
+     "Er hat mir mit einer Taschenlampe ins Auge geleuchtet. In beide!",
+     "He shone a torch in my eye. In both of them!"
+    ]
+   ],
+   "fragen": [
+    {
+     "id": "wehtun",
+     "text": [
+      "Wie schlägt jemand zu, der wehtun will?",
+      "How does somebody hit you if they want to hurt you?"
+     ],
+     "zeilen": [
+      [
+       "serkan",
+       "Zweimal.",
+       "Twice."
+      ],
+      [
+       null,
+       "Mehr sagt er nicht. Herr Santos schaut auf die Uhr. Es hat zwei Sekunden gedauert und war lang genug.",
+       "He says no more than that. Mr. Santos looks at his watch. It took two seconds, and that was long enough."
+      ]
+     ],
+     "gewinnt": "uhrmacher"
+    },
+    {
+     "id": "heim",
+     "text": [
+      "Wer fährt heute wen nach Hause?",
+      "Who's driving whom home today?"
+     ],
+     "zeilen": [
+      [
+       "serkan",
+       "Fahrt eins, die Schafe. Danach sehen wir weiter.",
+       "Trip number one, the sheep. After that we'll see."
+      ]
+     ]
+    },
+    {
+     "id": "schlimmer",
+     "text": [
+      "Hätte das auch schlimm ausgehen können?",
+      "Could it have ended badly?"
+     ],
+     "zeilen": [
+      [
+       "serkan",
+       "Ja. Zwei Fingerbreit weiter vorn, und ich hätte nicht den Eisbeutel geholt, sondern einen Wagen mit Blaulicht.",
+       "Yes. Two fingers further forward, and I wouldn't have fetched an ice pack but an ambulance."
+      ],
+      [
+       null,
+       "Er sagt es ganz ruhig. Fatma schließt die Augen. Es ist wahr, und es ist sehr still.",
+       "He says it quite calmly. Fatma closes her eyes. It is true, and it is very quiet."
+      ]
+     ],
+     "verliert": true
+    }
+   ]
+  },
+  {
+   "person": "aylin",
+   "rolle": [
+    "Prüft Kassen, auch freiwillig",
+    "Audits accounts, sometimes for fun"
+   ],
+   "auftakt": [
+    [
+     "anklage",
+     "Bitte keine Fragen zu meinen Büchern.",
+     "Please don't ask about my books."
+    ],
+    [
+     "aylin",
+     "Keine Sorge. Ich habe nur das vom Adventsmarkt dabei.",
+     "Don't worry. I've only brought the one for the Advent market."
+    ]
+   ],
+   "fragen": [
+    {
+     "id": "kasse",
+     "text": [
+      "Was steht im Kassenbuch über die Handschuhe?",
+      "What does the cash book say about the gloves?"
+     ],
+     "zeilen": [
+      [
+       "aylin",
+       "„Ein Paar, Baumwolle, kleinste Größe. Gekauft am Donnerstag, neun Uhr früh. Bezahlt: Schneider, privat.“",
+       "“One pair, cotton, smallest size. Bought on the Thursday, nine in the morning. Paid for by: Schneider, privately.”"
+      ],
+      [
+       "aylin",
+       "Das war vierzehn Stunden vor der ersten Nachricht. Die zweite Hälfte lag also schon im Schrank, bevor er die erste geschrieben hat.",
+       "That was fourteen hours before the first message. So the second half was already in the cabinet before he had written the first."
+      ],
+      [
+       null,
+       "Frau Mertens möchte die Seite einmal anfassen. Es ist die Sorte Seite, die immer als Erstes herausgerissen wird.",
+       "Ms. Mertens would like to touch the page. It's the kind of page that always gets torn out first."
+      ]
+     ],
+     "gewinnt": "buchbinderin"
+    },
+    {
+     "id": "rad",
+     "text": [
+      "Wie geht es Blitz?",
+      "How is Blitz?"
+     ],
+     "zeilen": [
+      [
+       "aylin",
+       "Er steht wieder im Flur. Wir gehen alle um ihn herum. Es ist herrlich.",
+       "Back in our hallway. We all have to walk round him. It's wonderful."
+      ]
+     ]
+    },
+    {
+     "id": "anteil",
+     "text": [
+      "Hat Fatma an dem Abend ihren Anteil bezahlt?",
+      "Did Fatma pay her share that evening?"
+     ],
+     "zeilen": [
+      [
+       "aylin",
+       "Nein. Das hat jemand für sie getan. Er wollte nicht, dass sie es erfährt.",
+       "No. Somebody did that for her. He didn't want her to find out."
+      ],
+      [
+       null,
+       "Jetzt weiß sie es, und vierzig andere auch. Ahmet sieht unter die Bank, als läge dort ein Ausgang.",
+       "Now she knows, and so do forty other people. Ahmet looks under the bench as if there might be an exit there."
+      ]
+     ],
+     "verliert": true
+    }
+   ]
+  },
+  {
+   "person": "brot",
+   "rolle": [
+    "Vertritt den Kollegen vom Geburtstag",
+    "Standing in for its colleague from the birthday"
+   ],
+   "auftakt": [
+    [
+     "anklage",
+     "Das ist ein Brot!",
+     "That is a loaf of bread!"
+    ],
+    [
+     "ich",
+     "Ja. An dem Abend haben Sie das eine Weile nicht gemerkt.",
+     "Yes. That evening it took you a while to notice."
+    ],
+    [
+     null,
+     "Lejla trägt es auf blauem Samt herein. Sie hat es heute früh gebacken, das dreizehnte. Es ist noch warm.",
+     "Lejla carries it in on blue velvet. She baked it this morning, number thirteen. It is still warm."
+    ],
+    [
+     "richter",
+     "Und was soll es bezeugen?",
+     "And what is it supposed to testify to?"
+    ],
+    [
+     "ich",
+     "Dass jemand an alle gedacht hat, mitten in etwas Falschem. Sonst nichts.",
+     "That somebody was thinking of everyone, right in the middle of doing something wrong. That's all."
+    ],
+    [
+     null,
+     "Lejla schneidet auf. Das erste Stück bekommt Fatma, das zweite der Kläger.",
+     "Lejla cuts it up. The first slice goes to Fatma, the second to the plaintiff."
+    ],
+    [
+     "anklage",
+     "Bisschen trocken.",
+     "Bit dry."
+    ],
+    [
+     null,
+     "Alle warten. Man kennt ihn inzwischen.",
+     "Everybody waits. They know him by now."
+    ],
+    [
+     "anklage",
+     "Aber gut.",
+     "But good."
+    ]
+   ],
+   "fragen": [],
+   "name": [
+    "Ein Kastenbrot",
+    "A tin loaf"
+   ],
+   "gewinnt": "baecker"
+  }
+ ],
+ "saetze": [
+  {
+   "traut": "ding",
+   "text": [
+    "Sie hat ein Brot zugedeckt, damit niemand erschrickt. So sieht kein Diebstahl aus.",
+    "She covered up a loaf of bread so that nobody would get a fright. That isn't what theft looks like."
+   ],
+   "zeilen": []
+  },
+  {
+   "traut": "aussage",
+   "text": [
+    "Niemand hat sie hierherbestellt. Sie wollte gefragt werden, und sie hat geantwortet.",
+    "Nobody ordered her to come here. She wanted to be asked, and she answered."
+   ],
+   "zeilen": []
+  },
+  {
+   "traut": "schrift",
+   "text": [
+    "Die Erlaubnis stand seit Donnerstag da, schwarz auf grau. Ihr hat nur jemand die Hälfte gegeben.",
+    "The permission had been there since Thursday, in black on grey. Only somebody gave her just half of it."
+   ],
+   "zeilen": []
+  },
+  {
+   "traut": "gedanke",
+   "text": [
+    "Geben Sie ihr am Freitag den ganzen Satz, und es gibt kein Brot, keinen Schlag und keine Beule.",
+    "Give her the whole sentence on the Friday, and there is no bread, no blow and no bump."
+   ],
+   "zeilen": []
+  },
+  {
+   "traut": null,
+   "text": [
+    "Es war doch wirklich nur eine kleine Beule.",
+    "Honestly, it was only a little bump."
+   ],
+   "zeilen": [
+    [
+     null,
+     "Herr Schneider fasst sich ans Ohr und sagt nichts. Das kommt so gut wie nie vor.",
+     "Mr. Schneider touches his ear and says nothing. That almost never happens."
+    ],
+    [
+     "fatma",
+     "Mir kam sie groß vor.",
+     "It seemed big to me."
+    ]
+   ]
+  },
+  {
+   "traut": null,
+   "text": [
+    "Herr Schneider hätte ja auch einfach freundlicher schreiben können.",
+    "Mr. Schneider could simply have written something kinder."
+   ],
+   "zeilen": [
+    [
+     "anklage",
+     "Stimmt.",
+     "True."
+    ],
+    [
+     null,
+     "Er faltet seinen Zettel zusammen, sehr klein. Fatma schüttelt den Kopf. So hat sie es nicht gemeint, und so sieht es jetzt aus.",
+     "He folds up his slip of paper, very small. Fatma shakes her head. That isn't what she meant, and that is how it looks now."
+    ]
+   ]
+  }
+ ],
+ "urteile": [
+  {
+   "ab": 12,
+   "titel": [
+    "Mit Handschuhen",
+    "With gloves"
+   ],
+   "zeilen": [
+    [
+     null,
+     "Zwölf Lampen brennen. Tim hält trotzdem den Stecker fest, zur Sicherheit.",
+     "All twelve bulbs are lit. Tim is holding on to the plug all the same, just in case."
+    ],
+    [
+     "richter",
+     "Haben Sie alles gelesen?",
+     "Have you read everything?"
+    ],
+    [
+     null,
+     "Herr Krohn steht auf. „Beide Nachrichten“, sagt er. „Erst spiegelverkehrt und dann richtig herum.“",
+     "Mr. Krohn stands up. “Both messages,” he says. “In mirror writing first, and then the right way round.”"
+    ],
+    [
+     "richter",
+     "Dann der Beschluss. Die junge Dame poliert den Kerzenständer, drei Stunden. Danach zeichnet sie alles im Schloss, woran sonst jeder vorbeigeht. Mit Handschuhen.",
+     "Then here is the ruling. The young lady will polish the candlestick, three hours. After that she will draw everything in the castle that people usually walk past. With gloves on."
+    ],
+    [
+     "richter",
+     "Und der Kläger schreibt in Zukunft den zweiten Satz zuerst.",
+     "And in future the plaintiff will write the second sentence first."
+    ],
+    [
+     null,
+     "Es macht Pling, in vier Taschen gleichzeitig. Es ist eine einzige Nachricht, und sie fängt mit dem Pflaster an.",
+     "There is a ping, in four pockets at once. It is just one message, and it starts with the plaster."
+    ],
+    [
+     null,
+     "Fatma liest sie bis zum Schluss. Dann liest sie sie noch einmal, weil sie es kann. „Waffeln gehen auf mich. Schneider.“",
+     "Fatma reads it right to the end. Then she reads it again, because she can. “Waffles are on me. Schneider.”"
+    ],
+    [
+     null,
+     "Frau Ebert setzt einen Haken in ihr Formular. Sie macht ihn so leise, als wollte sie niemanden stören.",
+     "Ms. Ebert puts a tick on her form. She does it so quietly that she might be trying not to disturb anyone."
+    ]
+   ]
+  },
+  {
+   "ab": 8,
+   "titel": [
+    "Auf Probe",
+    "On probation"
+   ],
+   "zeilen": [
+    [
+     null,
+     "Nicht alle Lampen brennen. Aber es reicht, damit man sich gegenseitig sieht.",
+     "Not all the bulbs are lit. But it's enough for people to see each other."
+    ],
+    [
+     "richter",
+     "Haben Sie alles gelesen?",
+     "Have you read everything?"
+    ],
+    [
+     null,
+     "Frau Mertens steht auf. „Fast alle“, sagt sie. „Ein paar von uns sind bei der Beule hängen geblieben.“",
+     "Ms. Mertens stands up. “Nearly all of us,” she says. “A few got stuck at the bump.”"
+    ],
+    [
+     "richter",
+     "Dann wird poliert, drei Stunden. Und gezeichnet wird montags um zehn. Bis Ostern sitzt der Kläger daneben und passt auf.",
+     "Then there will be polishing, three hours. And drawing on Mondays at ten. Until Easter the plaintiff will sit beside her and keep watch."
+    ],
+    [
+     "anklage",
+     "Bis Ostern? Da habe ich zu tun!",
+     "Until Easter? I'm busy!"
+    ],
+    [
+     null,
+     "Er holt seinen Kalender heraus und trägt jeden Montag einzeln ein. Bei Ostern hört er nicht auf.",
+     "He takes out his diary and enters every single Monday. He doesn't stop at Easter."
+    ]
+   ]
+  },
+  {
+   "ab": 0,
+   "titel": [
+    "Nur die erste Nachricht",
+    "Only the first message"
+   ],
+   "zeilen": [
+    [
+     null,
+     "Es brennen so wenige Lampen, dass Tim den Stecker wieder zieht. Frau Ebert arbeitet mit der Taschenlampe weiter.",
+     "So few bulbs are lit that Tim pulls the plug again. Ms. Ebert carries on by torchlight."
+    ],
+    [
+     "richter",
+     "Haben Sie alles gelesen?",
+     "Have you read everything?"
+    ],
+    [
+     null,
+     "„Das, was zuerst kam“, sagt jemand. „Das andere stand so weit unten.“",
+     "“The part that came first,” somebody says. “The rest was so far down.”"
+    ],
+    [
+     "richter",
+     "Dann bleibt es bei der Beule. Drei Stunden polieren. Gezeichnet wird bis auf Weiteres durch das Glas.",
+     "Then the bump stands. Three hours of polishing. Until further notice, drawing is to be done through the glass."
+    ],
+    [
+     null,
+     "Fatma nickt und holt sich ein Tuch. Oben klappen die Stände ihre Läden zu.",
+     "Fatma nods and fetches a cloth. Up above, the stalls are folding down their shutters."
+    ],
+    [
+     null,
+     "Als alle gegangen sind, macht es irgendwo Pling. Es ist die zweite Nachricht. Sie kommt an, aber es ist niemand mehr da.",
+     "When everybody has gone there is a ping somewhere. It is the second message. It has arrived, but there's nobody left to read it."
+    ],
+    [
+     null,
+     "Du kannst wiederkommen. In der Mappe steckt noch mehr, als du heute vorgelesen hast.",
+     "You can come back. There is more in the folder than you read out today."
+    ]
+   ]
+  }
+ ],
+ "akte": "schlosskeller",
+ "nach": "schlosskeller_09",
+ "aufrufe": 3,
+ "angeklagt": "fatma",
+ "saal": "lichter",
+ "titel": [
+  "Das Schloss gegen Fatma",
+  "The Castle against Fatma"
+ ],
+ "untertitel": [
+  "Zwölf Zünfte, zwölf Lampen und ein Kläger, der gar nicht klagen will.",
+  "Twelve guilds, twelve light bulbs and a plaintiff who doesn't want to complain at all."
+ ],
+ "wann": [
+  "Am vierten Advent",
+  "On the fourth Sunday in Advent"
+ ]
+}

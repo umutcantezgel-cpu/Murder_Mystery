@@ -140,6 +140,65 @@ class Plakatfiguren extends StatelessWidget {
 /// Die Bilder, die ein Plakat braucht: Wer es abseits des Bildschirms zeichnet, lädt sie vorher.
 List<ImageProvider> plakatBilder(String akte) => [AssetImage(Kulissenbild.pfad(akte, 1)), AssetImage('assets/plakate/$akte.webp')];
 
+/// Raum und Leute eines Plakats ohne Schrift. Bis [klein] Punkte Breite liegt das Bild fertig bereit
+/// (`tool/bild/plakate_klein.sh`): Zwölf Plakate aus ihren großen Einzelbildern belegten auf der Startseite über
+/// hundert Megabyte in der Grafikkarte.
+class Plakatkunst extends StatelessWidget {
+  const Plakatkunst({super.key, required this.akte, required this.breite, this.fertig = true});
+
+  final String akte;
+  final double breite;
+
+  /// Aus: immer aus den Einzelbildern, für das Werkzeug.
+  final bool fertig;
+
+  static const klein = 220.0;
+  static String pfad(String akte) => 'assets/plakate/klein/$akte.webp';
+
+  @override
+  Widget build(BuildContext context) => fertig && breite <= klein
+      ? Image.asset(
+          pfad(akte),
+          fit: BoxFit.cover,
+          gaplessPlayback: true,
+          excludeFromSemantics: true,
+          filterQuality: FilterQuality.medium,
+          errorBuilder: (_, _, _) => _gross(),
+        )
+      : _gross();
+
+  Widget _gross() {
+    final farbe = AkteStil.fuer(akte).hintergrund;
+    return ColoredBox(
+      color: farbe,
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          Kulissenbild(akte: akte),
+          DecoratedBox(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [farbe.withValues(alpha: 0.94), farbe.withValues(alpha: 0.5), farbe.withValues(alpha: 0.05), farbe.withValues(alpha: 0.75)],
+                stops: const [0, 0.38, 0.62, 1],
+              ),
+            ),
+          ),
+          Positioned(
+            left: -breite * 0.34,
+            right: -breite * 0.34,
+            bottom: -2,
+            // Der halbe Schattenriss steht frei, damit der Hut nicht in den Titel ragt.
+            height: breite * switch (akte) { 'haelfte' => 0.9, 'nacht' => 1.04, _ => 1.12 },
+            child: Plakatfiguren(akte: akte),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 /// Das Filmplakat einer Akte: Raum, Leute, Schriftzug.
 class Filmplakat extends StatelessWidget {
   const Filmplakat({super.key, required this.akte, required this.titel, required this.breite, this.gewaehlt = false, this.geloest = false});
@@ -171,25 +230,7 @@ class Filmplakat extends StatelessWidget {
         child: Stack(
           fit: StackFit.expand,
           children: [
-            Kulissenbild(akte: akte),
-            DecoratedBox(
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: [farbe.withValues(alpha: 0.94), farbe.withValues(alpha: 0.5), farbe.withValues(alpha: 0.05), farbe.withValues(alpha: 0.75)],
-                  stops: const [0, 0.38, 0.62, 1],
-                ),
-              ),
-            ),
-            Positioned(
-              left: -breite * 0.34,
-              right: -breite * 0.34,
-              bottom: -2,
-              // Der halbe Schattenriss steht frei, damit der Hut nicht in den Titel ragt.
-              height: breite * switch (akte) { 'haelfte' => 0.9, 'nacht' => 1.04, _ => 1.12 },
-              child: Plakatfiguren(akte: akte),
-            ),
+            Plakatkunst(akte: akte, breite: breite),
             Positioned(
               left: 6,
               right: 6,

@@ -16,6 +16,12 @@
                 { "key": "Cross-Origin-Opener-Policy", "value": "same-origin" },
                 { "key": "Cross-Origin-Embedder-Policy", "value": "require-corp" }
             ]
+        },
+        {
+            "source": "/assets/(.*).(webp|ttf|otf)",
+            "headers": [
+                { "key": "Cache-Control", "value": "public, max-age=600, stale-while-revalidate=604800" }
+            ]
         }
     ],
     "rewrites": [
