@@ -6003,6 +6003,13 @@ class LEn extends L {
   String get teilen_bild_speichern => 'Save picture';
 
   @override
+  String get kopieren_selbst_titel => 'To copy';
+
+  @override
+  String get kopieren_selbst =>
+      'Copying didn’t work here. Select the text and copy it yourself.';
+
+  @override
   String get fehler_blatt =>
       'Something went wrong here. Go back or restart the game. An evening in progress stays saved.';
 

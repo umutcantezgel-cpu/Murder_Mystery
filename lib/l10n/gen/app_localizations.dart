@@ -10153,6 +10153,18 @@ abstract class L {
   /// **'Bild speichern'**
   String get teilen_bild_speichern;
 
+  /// No description provided for @kopieren_selbst_titel.
+  ///
+  /// In de, this message translates to:
+  /// **'Zum Kopieren'**
+  String get kopieren_selbst_titel;
+
+  /// No description provided for @kopieren_selbst.
+  ///
+  /// In de, this message translates to:
+  /// **'Das Kopieren hat hier nicht geklappt. Markiere den Text und kopiere ihn selbst.'**
+  String get kopieren_selbst;
+
   /// No description provided for @fehler_blatt.
   ///
   /// In de, this message translates to:

@@ -9,6 +9,7 @@ import '../app/router.dart';
 import '../l10n/lookup.dart';
 import '../meta/meta_store.dart';
 import '../party/datei_knopf.dart';
+import '../party/kopieren.dart';
 import '../party/rechner_datei_web.dart' if (dart.library.io) '../party/rechner_datei.dart';
 import '../party/teilen.dart';
 import '../stil/mappe/assistent_formular.dart';
@@ -261,8 +262,7 @@ class _EinladungSeiteState extends State<EinladungSeite> {
     final ort = box == null || !box.hasSize ? null : box.localToGlobal(Offset.zero) & box.size;
     if (!amRechner && await nachrichtTeilen(nachricht, betreff: l.gastkarte_betreff(akte.titel), ursprung: ort)) return;
     // Am Rechner und in Browsern ohne Teilen-Menü liegt der Text in der Zwischenablage.
-    await Clipboard.setData(ClipboardData(text: nachricht));
-    if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.gastkarte_kopiert)));
+    if (mounted) await kopiereMitMeldung(context, nachricht, l.gastkarte_kopiert);
   }
 
   Future<FertigeDatei> _bild(AkteInfo akte, Einladungstext text) async {

@@ -12,6 +12,7 @@ import '../l10n/gen/app_localizations.dart';
 import '../l10n/sprache.dart';
 import '../stil/stil.dart';
 import 'druck_speichern.dart';
+import 'kopieren.dart';
 import 'rechner_datei_web.dart' if (dart.library.io) 'rechner_datei.dart';
 import 'sitzung.dart';
 
@@ -146,7 +147,7 @@ String teilText(PartySitzung s) {
 /// Nach dem Teilen am Rechner und in Browsern ohne Teilen-Menü: die Karte in groß
 /// und wo Bild und Text liegen. So lässt sie sich auch gleich als Screenshot aufnehmen.
 class TeilBlatt extends StatelessWidget {
-  const TeilBlatt({super.key, required this.karte, this.pfad, this.speichern});
+  const TeilBlatt({super.key, required this.karte, this.pfad, this.speichern, this.selbst});
 
   final TeilKarte karte;
 
@@ -155,6 +156,9 @@ class TeilBlatt extends StatelessWidget {
 
   /// Speichert das Bild auf Knopfdruck (im Browser: ein Download); `null`, wenn es schon liegt.
   final VoidCallback? speichern;
+
+  /// Der Text zum Markieren, wenn er sich nicht kopieren ließ.
+  final String? selbst;
 
   @override
   Widget build(BuildContext context) {
@@ -180,7 +184,7 @@ class TeilBlatt extends StatelessWidget {
           Text(ort.last, style: MPapierSchrift.maschine.copyWith(fontSize: 14, color: MRoh.tinteLeise)),
           const SizedBox(height: MMass.s16),
         ],
-        Text(_de.teilen_rechner_text, style: MPapierSchrift.text),
+        if (selbst case final t?) SelbstKopieren(t) else Text(_de.teilen_rechner_text, style: MPapierSchrift.text),
       ],
     );
     return MKarteikartenDialog(
@@ -294,9 +298,9 @@ Future<void> abendTeilen(BuildContext context, PartySitzung s, {Rect? ursprung})
     if (amRechner) {
       // Am Rechner gibt es kein Teilen-Menü: Das Bild liegt in „Downloads“, der Text in der Zwischenablage.
       // Beides sagt ein Blatt im Spiel; ein fremdes Fenster über dem Vollbild ginge am Fernseher unter.
-      await Clipboard.setData(ClipboardData(text: text));
+      final kopiert = await inDieAblage(text);
       final pfad = png == null ? null : await dateiAblegen(name, png, oeffnen: false);
-      if (context.mounted) await showDialog<void>(context: context, builder: (_) => TeilBlatt(karte: teilKarteFuer(s), pfad: pfad));
+      if (context.mounted) await showDialog<void>(context: context, builder: (_) => TeilBlatt(karte: teilKarteFuer(s), pfad: pfad, selbst: kopiert ? null : text));
       return;
     }
     try {
@@ -312,7 +316,7 @@ Future<void> abendTeilen(BuildContext context, PartySitzung s, {Rect? ursprung})
       );
     } catch (e) {
       debugPrint('TEILEN kein Teilen auf diesem Gerät: $e');
-      await Clipboard.setData(ClipboardData(text: text));
+      final kopiert = await inDieAblage(text);
       if (!context.mounted) return;
       final bild = png ?? await widgetAlsPng(context, teilKarteFuer(s), groesse: TeilKarte.groesse, bilder: plakatBilder(s.daten.fall));
       if (!context.mounted) return;
@@ -320,6 +324,7 @@ Future<void> abendTeilen(BuildContext context, PartySitzung s, {Rect? ursprung})
         context: context,
         builder: (_) => TeilBlatt(
           karte: teilKarteFuer(s),
+          selbst: kopiert ? null : text,
           speichern: bild == null || !dateiWege(name, typ: 'image/png').contains(DateiWeg.herunterladen) ? null : () => unawaited(dateiAnbieten(name, bild, typ: 'image/png', weg: DateiWeg.herunterladen)),
         ),
       );

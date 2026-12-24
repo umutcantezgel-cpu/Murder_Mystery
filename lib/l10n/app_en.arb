@@ -1622,6 +1622,8 @@
   "teilen_rechner_text": "The text for it has been copied. Just paste it into your group.",
   "teilen_rechner_oeffnen": "Open picture",
   "teilen_bild_speichern": "Save picture",
+  "kopieren_selbst_titel": "To copy",
+  "kopieren_selbst": "Copying didn’t work here. Select the text and copy it yourself.",
   "fehler_blatt": "Something went wrong here. Go back or restart the game. An evening in progress stays saved.",
   "protokoll_text": "Is something not working? The error log helps to find the cause. It stays on this computer until you send it to someone.",
   "protokoll_zeigen": "Show log",

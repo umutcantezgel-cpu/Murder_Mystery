@@ -2,7 +2,6 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mordakte_core/runden.dart' show Sitz;
 import 'package:mordakte_netz/mordakte_netz.dart' show AbendFehler;
@@ -16,6 +15,7 @@ import '../../klang/klang.dart';
 import '../../l10n/lookup.dart';
 import '../../meta/meta_store.dart';
 import '../../netz/relay_einstellung.dart';
+import '../../party/kopieren.dart';
 import '../../stil/stil.dart';
 import '../abend_halter.dart';
 import '../einrichtung/abschnitte.dart' show FesteLoesungHinweis;
@@ -418,11 +418,7 @@ class OnlineCodeTafel extends StatelessWidget {
   /// `false`, wenn die [OnlineQrKarte] schon woanders auf der Seite steht.
   final bool mitQr;
 
-  void _kopieren(BuildContext context, String text) {
-    final l = L.of(context);
-    unawaited(Clipboard.setData(ClipboardData(text: text)));
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.online_kopiert)));
-  }
+  void _kopieren(BuildContext context, String text) => unawaited(kopiereMitMeldung(context, text, L.of(context).online_kopiert));
 
   @override
   Widget build(BuildContext context) {
