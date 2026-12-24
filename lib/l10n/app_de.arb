@@ -8822,5 +8822,15 @@
   "einsatz_muenze_kurz": "Münze",
   "@einsatz_muenze_kurz": {"description": "Kurzes Wort auf dem Knopf im Kopf der Spielwelt (PC)."},
   "beschattung_umziehen": "Umziehen",
-  "@beschattung_umziehen": {"description": "Kurzes Wort auf dem Knopf im Kopf der Spielwelt (PC)."}
+  "@beschattung_umziehen": {"description": "Kurzes Wort auf dem Knopf im Kopf der Spielwelt (PC)."},
+  "welt_hilfe_laufen_pc": "Klick auf den Boden, und du läufst hin. Oder nimm die Tasten:",
+  "@welt_hilfe_laufen_pc": {"description": "Erster Hinweis in der Spielwelt am PC; danach stehen die Tasten W A S D"},
+  "welt_hilfe_laufen_handy": "Tipp auf den Boden, und du läufst hin. Oder zieh unten links mit dem Daumen.",
+  "@welt_hilfe_laufen_handy": {"description": "Erster Hinweis in der Spielwelt am Handy"},
+  "welt_hilfe_laufen_pad": "Lauf mit dem linken Stick.",
+  "@welt_hilfe_laufen_pad": {"description": "Erster Hinweis in der Spielwelt mit Controller"},
+  "welt_hilfe_tun_pc": "Klick auf eine Person oder ein rundes Zeichen, und du kümmerst dich darum. Stehst du daneben, geht auch:",
+  "@welt_hilfe_tun_pc": {"description": "Zweiter Hinweis in der Spielwelt am PC; danach steht die Taste E"},
+  "welt_hilfe_tun_handy": "Tipp auf eine Person oder ein rundes Zeichen, und du kümmerst dich darum.",
+  "@welt_hilfe_tun_handy": {"description": "Zweiter Hinweis in der Spielwelt am Handy"}
 }

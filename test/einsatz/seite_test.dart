@@ -8,6 +8,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mordakte/einsatz/einsatz_seite.dart';
 import 'package:mordakte/einsatz/einsatz.dart';
+import 'package:mordakte/game/input/erste_schritte.dart';
 import 'package:mordakte/game/mordakte_game.dart';
 import 'package:mordakte/handgriffe/handgriff_szene.dart';
 import 'package:mordakte/l10n/gen/app_localizations.dart';
@@ -53,10 +54,18 @@ void main() {
       await t.pumpWidget(app(m, EinsatzSpiel(einsatz: e, daten: klassenDaten('ravensmoor'), merker: const {}, onFertig: (_) {}, onRaus: () {})));
       await laufe(t, 6);
       final spiel = t.widget<GameWidget<MordakteGame>>(find.byType(GameWidget<MordakteGame>)).game!;
-      final vorher = spiel.eigenePosition, ziel = vorher.translate(-1.5, 0.5);
+      // Beim allerersten Mal steht da, wie es geht; danach nie wieder.
+      final erst = find.textContaining(pc ? 'Klick auf den Boden' : 'Tipp auf den Boden'), dann = find.textContaining('ein rundes Zeichen');
+      expect((erst.evaluate().length, dann.evaluate().length), (1, 0));
+      final vorher = spiel.eigenePosition, ziel = vorher.translate(-1.8, 0.5);
       await t.tapAt(spiel.worldToScreen(ziel.dx, ziel.dy));
       await laufe(t, 2);
       expect((spiel.eigenePosition - ziel).distance, lessThan(0.3), reason: 'von $vorher');
+      expect((erst.evaluate().length, dann.evaluate().length), (0, 1));
+      spiel.gehandelt.value = true;
+      await laufe(t);
+      expect(dann, findsNothing);
+      expect(m.hinweisOffen(ErsteSchritte.laufen) || m.hinweisOffen(ErsteSchritte.tun), isFalse);
       await t.pumpWidget(const SizedBox());
       debugDefaultTargetPlatformOverride = null;
     });
@@ -67,7 +76,13 @@ void main() {
     final m = await meta(t);
     final wege = GoRouter(
       initialLocation: '/einsatz/ravensmoor_1',
-      routes: [GoRoute(path: '/einsatz/:id', builder: (_, s) => EinsatzSeite(id: s.pathParameters['id']!)), GoRoute(path: '/einsaetze', builder: (_, _) => const Text('Auswahl'))],
+      routes: [
+        GoRoute(
+          path: '/einsatz/:id',
+          builder: (_, s) => EinsatzSeite(id: s.pathParameters['id']!),
+        ),
+        GoRoute(path: '/einsaetze', builder: (_, _) => const Text('Auswahl')),
+      ],
     );
     await t.pumpWidget(
       ChangeNotifierProvider.value(

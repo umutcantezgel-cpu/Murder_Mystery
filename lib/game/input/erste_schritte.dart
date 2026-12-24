@@ -1,0 +1,143 @@
+import 'package:flutter/foundation.dart' show ValueListenable;
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
+import '../../l10n/gen/app_localizations.dart';
+import '../../meta/meta_store.dart';
+import '../../stil/stil.dart';
+
+/// Zeigt beim allerersten Mal, wie man läuft und wie man etwas tut. Jeder Hinweis geht von selbst,
+/// sobald es einmal geklappt hat, und kommt nie wieder ([MetaStore.hinweisGelesen]). Er fängt
+/// keine Klicks ab und hält nichts auf.
+class ErsteSchritte extends StatefulWidget {
+  const ErsteSchritte({super.key, required this.bereit, required this.gelaufen, required this.gehandelt});
+
+  /// Der Ort steht; vorher gibt es nichts, worauf man klicken könnte.
+  final ValueListenable<bool> bereit;
+
+  /// Die Figur ist ein Stück selbst gelaufen, und sie hat zum ersten Mal etwas getan.
+  final ValueListenable<bool> gelaufen, gehandelt;
+
+  static const laufen = 'welt_laufen', tun = 'welt_tun';
+
+  @override
+  State<ErsteSchritte> createState() => _ErsteSchritteState();
+}
+
+class _ErsteSchritteState extends State<ErsteSchritte> {
+  /// Fehlt ohne Spielstand (Entwicklerwege, Vorschauen): dann bleibt alles leer.
+  late final MetaStore? _stand = _suche();
+
+  MetaStore? _suche() {
+    try {
+      return context.read<MetaStore>();
+    } on ProviderNotFoundException {
+      return null;
+    }
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    widget.gelaufen.addListener(_gelernt);
+    widget.gehandelt.addListener(_gelernt);
+  }
+
+  @override
+  void didUpdateWidget(ErsteSchritte alt) {
+    super.didUpdateWidget(alt);
+    if (alt.gelaufen == widget.gelaufen) return;
+    alt.gelaufen.removeListener(_gelernt);
+    alt.gehandelt.removeListener(_gelernt);
+    widget.gelaufen.addListener(_gelernt);
+    widget.gehandelt.addListener(_gelernt);
+  }
+
+  @override
+  void dispose() {
+    widget.gelaufen.removeListener(_gelernt);
+    widget.gehandelt.removeListener(_gelernt);
+    super.dispose();
+  }
+
+  void _gelernt() {
+    if (widget.gelaufen.value) _stand?.hinweisGelesen(ErsteSchritte.laufen);
+    // Wer etwas getan hat, ist auch hingekommen.
+    if (widget.gehandelt.value) {
+      _stand
+        ?..hinweisGelesen(ErsteSchritte.laufen)
+        ..hinweisGelesen(ErsteSchritte.tun);
+    }
+    if (mounted) setState(() {});
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final stand = _stand;
+    if (stand == null) return const SizedBox.shrink();
+    return ListenableBuilder(
+      listenable: Listenable.merge([widget.bereit, Eingabe.pad]),
+      builder: (context, _) {
+        final l = L.of(context), tasten = Eingabe.tastatur, pad = Eingabe.pad.value;
+        final (text, zeichen) = !widget.bereit.value
+            ? (null, const <Widget>[])
+            : stand.hinweisOffen(ErsteSchritte.laufen)
+            ? pad
+                  ? (l.welt_hilfe_laufen_pad, const <Widget>[])
+                  : tasten
+                  ? (l.welt_hilfe_laufen_pc, const [MTaste('W', hell: true), MTaste('A', hell: true), MTaste('S', hell: true), MTaste('D', hell: true)])
+                  : (l.welt_hilfe_laufen_handy, const <Widget>[])
+            : stand.hinweisOffen(ErsteSchritte.tun)
+            ? (tasten || pad ? l.welt_hilfe_tun_pc : l.welt_hilfe_tun_handy, tasten || pad ? const [MTaste('E', pad: 'A', hell: true)] : const <Widget>[])
+            : (null, const <Widget>[]);
+        return IgnorePointer(
+          child: AnimatedSwitcher(
+            duration: const Duration(milliseconds: 260),
+            child: text == null ? const SizedBox.shrink() : _Tafel(key: ValueKey(text), text: text, zeichen: zeichen, handy: !tasten),
+          ),
+        );
+      },
+    );
+  }
+}
+
+class _Tafel extends StatelessWidget {
+  const _Tafel({super.key, required this.text, required this.zeichen, required this.handy});
+  final String text;
+  final List<Widget> zeichen;
+  final bool handy;
+
+  @override
+  Widget build(BuildContext context) {
+    final f = MFarben.von(context), s = MSchrift.von(context);
+    return Semantics(
+      liveRegion: true,
+      child: ConstrainedBox(
+        constraints: BoxConstraints(maxWidth: handy ? 480 : 760),
+        child: DecoratedBox(
+          decoration: ShapeDecoration(
+            color: f.grund.withValues(alpha: 0.9),
+            shape: MSchraege(schraege: 12, side: BorderSide(color: f.akzent.withValues(alpha: 0.7))),
+          ),
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(20, 12, 28, 12),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(handy ? Icons.touch_app_rounded : Icons.ads_click_rounded, color: f.akzent, size: 28),
+                const SizedBox(width: MMass.s12),
+                Flexible(
+                  child: Text(
+                    text,
+                    style: s.text.copyWith(color: f.papier, fontSize: handy ? 16 : 18, height: 1.3),
+                  ),
+                ),
+                if (zeichen.isNotEmpty) ...[const SizedBox(width: MMass.s12), for (final z in zeichen) Padding(padding: const EdgeInsets.only(right: 4), child: z)],
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
