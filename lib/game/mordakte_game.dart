@@ -4375,6 +4375,14 @@ class MordakteGame extends Game with KeyboardEvents {
       final z = figur ? 0.0 : tg.z;
       final a = _toView(Iso.toScreen(tp.dx, tp.dy, z));
       targetAnchor = a.translate(0, figur ? -headPx - 10 : -18 * _zoom - 10);
+      // Steht man selbst davor, rückt das Schild über den Hut statt vors Gesicht.
+      final ich = _hasPos && !(_me?.hidden ?? false) ? _toView(Iso.toScreen(_px, _py)) : null;
+      if (ich != null) {
+        final hut = headPx + switch (_me?.hat) { 'top' => 18, 'none' => 4, _ => 13 } * _zoom;
+        final kopf = Rect.fromLTRB(ich.dx - 17 * _zoom, ich.dy - hut, ich.dx + 17 * _zoom, ich.dy - 26 * _zoom);
+        final schild = m.targetLabelRect(targetAnchor, tg.name, bild: _zielBild(tg));
+        if (schild.overlaps(kopf)) targetAnchor = targetAnchor.translate(0, kopf.top - 4 - schild.bottom);
+      }
       placed.add(m.targetLabelRect(targetAnchor, tg.name, bild: _zielBild(tg)).inflate(1));
     }
     for (final d in w?.detectives ?? const <DetectiveView>[]) {
