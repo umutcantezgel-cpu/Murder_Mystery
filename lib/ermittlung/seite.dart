@@ -7,7 +7,7 @@ import 'package:mordakte_core/mordakte_core.dart' hide Fakt;
 import 'package:provider/provider.dart';
 
 import '../app/router.dart';
-import '../game/detektiv_look.dart';
+import '../detektei/dienstausweis.dart' show detektivAussehen;
 import '../game/game_view.dart';
 import '../game/schleich_plan.dart';
 import '../game/schleichen.dart';
@@ -156,7 +156,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
   late final ErmittlungsStand _stand = ErmittlungsStand(_k, gemeinsam: _lauf?.merker ?? _merker, mitgebracht: widget.geladen.mitgebracht, stand: _gespeichert);
   late final ErmittlungsKarte _karte = ErmittlungsKarte(_daten, _stand, runde: _runde, onZiel: _ziel, onDing: (e) {
     if (_fenster == null && _szene == null) _zeige(e);
-  });
+  })..eigenesAussehen = detektivAussehen(_meta);
   final _fokus = FocusNode(debugLabel: 'Ermittlung');
   late final Timer _uhr;
   Timer? _speichern;
@@ -223,7 +223,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
     final neu = _titelbild;
     if (neu) Kapitelton.kapitel();
     WidgetsBinding.instance.addPostFrameCallback((_) async {
-      await _ersteStimme;
+      await _kurzAufStimme;
       if (!neu && mounted && !_rueckblick(danach: _zu)) _weiter();
     });
   }
@@ -234,10 +234,17 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
   /// Will man das Kapitel unter Siegel lösen? Das gibt es nur allein.
   late bool _siegel = _stand.mitSiegel;
 
-  /// Der Vorspann wartet auf seine Stimme, falls sie noch lädt.
+  /// Der Vorspann wartet kurz auf seine Stimme, falls sie noch lädt. Über ein langsames Netz sind das
+  /// mehrere Sekunden: Dann beginnt er ohne sie, und sie setzt mit der nächsten Zeile ein.
   late final Future<void> _ersteStimme = _holeStimme();
+  Future<void> get _kurzAufStimme => _ersteStimme.timeout(const Duration(seconds: 1), onTimeout: () {});
+
+  /// Der Vorspann ist bestellt; der Knopf zeigt es sofort.
+  bool _beginnt = false;
   Future<void> _beginne() async {
-    await _ersteStimme;
+    if (_beginnt) return;
+    setState(() => _beginnt = true);
+    await _kurzAufStimme;
     if (!mounted || !_titelbild) return;
     if (_siegel) _stand.merke(ErmittlungsStand.siegelMerkmal);
     setState(() => _titelbild = false);
@@ -1019,10 +1026,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
   // --- Personen ----------------------------------------------------------------
 
   late final Map<String, Sprecher> _neue = {for (final n in _k.neue) n.id: sprecherAus(n)};
-  late final Sprecher _ich = () {
-    final d = _daten.kanon.figur((_daten.kanon.figurenJson['detektiv'] as Map)['id'] as String)!;
-    return (name: L.of(context).ermittlung_du, rolle: '', look: _runde?.ichLook ?? detektivLook(d, null));
-  }();
+  late final Sprecher _ich = (name: L.of(context).ermittlung_du, rolle: '', look: _runde?.ichLook ?? detektivAussehen(_meta));
 
   /// Woher jeder Fund dieses Kapitels kommt.
   late final Map<String, Herkunft> _herkunft = herkunftVon(_k);
@@ -1152,7 +1156,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
               ),
         aktionen: [
           MKnopf(text: l.common_back, art: MKnopfArt.leise, onPressed: _raus),
-          MKnopf(text: l.ermittlung_weiter, icon: Icons.chevron_right_rounded, onPressed: _beginne),
+          MKnopf(text: l.ermittlung_weiter, icon: _beginnt ? Icons.hourglass_top_rounded : Icons.chevron_right_rounded, onPressed: _beginnt ? null : _beginne),
         ],
       ),
     );

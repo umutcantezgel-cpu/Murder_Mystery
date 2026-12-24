@@ -8,6 +8,7 @@ import 'package:mordakte_core/mordakte_core.dart' show LookDef;
 import 'package:provider/provider.dart';
 
 import '../app/router.dart';
+import '../detektei/dienstausweis.dart' show detektivAussehen;
 import '../ermittlung/bausteine.dart';
 import '../ermittlung/beweishand.dart';
 import '../ermittlung/fenster.dart' show HilfeSatz;
@@ -16,9 +17,7 @@ import '../ermittlung/gemeinsam/teile.dart';
 import '../ermittlung/gemeinsam/zugfolge.dart';
 import '../ermittlung/gespraech.dart' show Fragestreifen;
 import '../ermittlung/kapitel.dart';
-import '../ermittlung/laden.dart';
 import '../ermittlung/zitat.dart';
-import '../game/detektiv_look.dart';
 import '../geraet/wach_bleiben.dart' show Wachhalter;
 import '../klang/geschichte.dart';
 import '../klang/klang.dart';
@@ -66,7 +65,7 @@ class _Saal extends StatefulWidget {
 class _SaalState extends State<_Saal> {
   late final MetaStore _meta = context.read<MetaStore>();
   Verhandlung? _v;
-  late LookDef _look;
+  late final LookDef _look = _runde?.ichLook ?? detektivAussehen(_meta);
 
   /// Was dieses Gerät schon gesehen hat.
   late Gerichtslage _lage;
@@ -142,10 +141,6 @@ class _SaalState extends State<_Saal> {
     final ladung = (await Verhandlung.vorladungen()).where((x) => x.akte == widget.akte).firstOrNull;
     final geloest = ladung != null && _meta.ermittlungFertig(ladung.nach) != null;
     final v = ladung != null && (geloest || _runde != null) ? await Verhandlung.laden(_meta, widget.akte, mitgenommen: _lauf?.mitgenommen) : null;
-    if (v != null) {
-      final kanon = (await Ermittlungen.ort(widget.akte)).kanon;
-      _look = _runde?.ichLook ?? detektivLook(kanon.figur((kanon.figurenJson['detektiv'] as Map)['id'] as String)!, null);
-    }
     if (!mounted) return;
     setState(() {
       _zu = v == null;

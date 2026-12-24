@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
+import '../detektei/dienstausweis.dart' show detektivAussehen;
 import '../einsatz/bausteine.dart';
 import '../einsatz/kopf.dart';
 import '../game/game_view.dart';
@@ -77,7 +78,9 @@ class StrassenSpielState extends State<StrassenSpiel> with WidgetsBindingObserve
     aufnahmen: _aufnahmen,
     onEnde: _ende,
     onHinweis: sage,
-  )..halte(true);
+  )
+    ..eigenesAussehen = detektivAussehen(context.read<MetaStore>())
+    ..halte(true);
 
   void _auf(VoidCallback was) {
     if (!mounted) return;
