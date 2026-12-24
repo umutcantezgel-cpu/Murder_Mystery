@@ -370,6 +370,8 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
     if (_szene == null) _rede(null);
     _karte.halte(still: _fenster != null || _szene != null || _titelbild, spricht: _spricht, stelle: _nah);
     _runde?.tut(_fenster != null ? _tut : (_szene != null ? 'liest' : null));
+    // Erst nachsehen, ob es wirklich zurück auf die Karte geht: Oft folgt gleich die nächste Szene.
+    if (_gefunden.isNotEmpty && _fenster == null && _szene == null) WidgetsBinding.instance.addPostFrameCallback((_) => _feiere());
   }
 
   /// Wer in der laufenden Szene gerade spricht: Reden andere miteinander, sieht man sie dabei.
@@ -390,6 +392,16 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
       _szene = (titel: titel, marke: marke, zeilen: e.zeilen, neu: e.neu, danach: danach, von: von, weg: weg, davor: davor, lampe: lampe);
     });
     _halte();
+    if (e.neu.isNotEmpty) _gefunden.add((e.neu, _karte.handlungsZiel ?? _karte.wo));
+  }
+
+  /// Was seit dem letzten Blick auf die Karte dazukam, und wo.
+  final List<(List<Fakt>, Offset)> _gefunden = [];
+
+  void _feiere() {
+    if (_gefunden.isEmpty || _fenster != null || _szene != null || _titelbild || !mounted) return;
+    _karte.feiere([for (final (neu, _) in _gefunden.reversed) ...neu], _gefunden.last.$2);
+    _gefunden.clear();
   }
 
   /// Wer das Spiel mitten in einer Szene verlassen hat, hört sie noch einmal. Sonst fehlte ihm ein Stück

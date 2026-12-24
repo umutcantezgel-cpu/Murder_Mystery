@@ -425,8 +425,9 @@ abstract final class WahlZeichen {
   // --- Ausgang -------------------------------------------------------------------
 
   /// Ein Fund: Lichtring, Funken und die neue Karte, die über [o] aufsteigt
-  /// und davonfliegt. [person]: ein Notizblatt statt eines Fotos.
-  static void fund(Canvas c, Offset o, double t, {required bool person, bool ruhig = false}) {
+  /// und davonfliegt. [person]: ein Notizblatt statt eines Fotos. Mit [fotos] sieht
+  /// man, was es ist, und die Karten fliegen nach [nach], wo das Notizbuch liegt.
+  static void fund(Canvas c, Offset o, double t, {required bool person, List<void Function(Canvas c, Rect feld)> fotos = const [], Offset? nach, double massstab = 1, bool ruhig = false}) {
     if (t < 0 || t >= fundDauer) return;
     if (!ruhig) {
       final k = _weich(t / 0.6);
@@ -459,6 +460,7 @@ abstract final class WahlZeichen {
     final fort = _weich((t - 1.45) / (fundDauer - 1.45));
     final deckung = 1 - fort;
     if (deckung <= 0.01) return;
+    if (fotos.isNotEmpty) return _faecher(c, o, t, fotos, nach, massstab, ruhig);
     c.save();
     c.translate(o.dx, o.dy - 24 * auf - (ruhig ? 0 : 34 * fort) - (ruhig ? 0 : math.sin(t * 3) * 1.2));
     c.rotate(ruhig ? -0.06 : -0.5 * (1 - auf) - 0.07 + math.sin(t * 2.4) * 0.05 + fort * 0.35);
@@ -467,6 +469,35 @@ abstract final class WahlZeichen {
     c.drawOval(glut, Paint()..blendMode = BlendMode.plus..shader = Gradient.radial(Offset.zero, 31, [withAlpha(_gold, 0.5 * deckung), withAlpha(_gold, 0)], const [0.25, 1]));
     _karte(c, person, deckung);
     c.restore();
+  }
+
+  /// Bis zu drei Fotos steigen nacheinander auf, stehen kurz als Fächer da und fliegen davon.
+  static void _faecher(Canvas c, Offset o, double t, List<void Function(Canvas c, Rect feld)> fotos, Offset? nach, double massstab, bool ruhig) {
+    final n = math.min(fotos.length, 3);
+    for (var i = 0; i < n; i++) {
+      final tt = t - i * 0.12;
+      if (tt <= 0) continue;
+      final auf = ruhig ? 1.0 : _federn((tt / 0.42).clamp(0.0, 1.0));
+      final fort = ruhig ? 0.0 : _weich((tt - 1.3) / (fundDauer - 1.3 - 0.24));
+      if (fort >= 1) continue;
+      final seite = i - (n - 1) / 2;
+      final hier = o + Offset(seite * 38 * auf, -66 * auf + seite.abs() * 5 - (ruhig ? 0 : math.sin(tt * 3) * 1.2)) * massstab;
+      final ziel = nach ?? hier.translate(0, -40);
+      // Im Bogen hinüber, wie ins Notizbuch gesteckt.
+      final p = Offset.lerp(hier, ziel, fort)!.translate(0, -26 * massstab * math.sin(fort * math.pi));
+      c
+        ..save()
+        ..translate(p.dx, p.dy)
+        ..rotate(seite * 0.16 - (ruhig ? 0 : 0.5 * (1 - auf)) + fort * 0.5)
+        ..scale(massstab * (0.25 + 0.75 * auf) * (1 - 0.72 * fort));
+      final karte = Rect.fromCenter(center: Offset.zero, width: 46, height: 44), foto = Rect.fromLTRB(karte.left + 3, karte.top + 3, karte.right - 3, karte.bottom - 9);
+      c
+        ..drawRect(karte.shift(const Offset(1.8, 2.6)), Paint()..color = const Color(0x73000000))
+        ..drawRect(karte, Paint()..color = _papier)
+        ..drawRect(foto, Paint()..color = const Color(0xFF201812));
+      fotos[i](c, foto);
+      c.restore();
+    }
   }
 
   /// Die neue Karte der Fallakte: Foto mit Lupe oder Notizblatt mit Zeilen.

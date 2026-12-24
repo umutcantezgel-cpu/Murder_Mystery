@@ -3191,6 +3191,7 @@ class MordakteGame extends Game with KeyboardEvents {
       // Leicht versetzt, damit die Zeichen nacheinander aufspringen.
       _wahlSeit[id] ??= _time + (_wahlSeit.length % 5) * 0.09;
     }
+    _rueckeZeichen(dt);
     final a = s.ausgang;
     final nummer = a?.nummer ?? 0;
     if (_ausgangNummer == null) {
@@ -3218,17 +3219,49 @@ class MordakteGame extends Game with KeyboardEvents {
         yield (id: e.key, bild: _bildFuer(e.value), ort: Offset(tr.x, tr.y), spitze: Iso.toScreen(tr.x, tr.y).translate(0, -67), figur: true, wichtig: wichtig);
       } else if (scene.scenario.hotspotById[e.key] case final h?) {
         final x = h.x + 0.5, y = h.y + 0.5;
-        yield (id: e.key, bild: _bildFuer(e.value), ort: Offset(x, y), spitze: _ueberDing(scene, x, y), figur: false, wichtig: wichtig);
+        yield (id: e.key, bild: _bildFuer(e.value), ort: Offset(x, y), spitze: _ueberDing(scene, x, y).translate(_zeichenRuck[e.key] ?? 0, 0), figur: false, wichtig: wichtig);
       }
     }
     for (final z in _wegzeichen?.wegzeichen ?? const <Wegzeichen>[]) {
       if (_tracks['n:${z.id}'] case final tr?) {
         yield (id: z.id, bild: z.bild, ort: Offset(tr.x, tr.y), spitze: Iso.toScreen(tr.x, tr.y).translate(0, -67), figur: true, wichtig: z.wichtig);
       } else {
-        yield (id: z.id, bild: z.bild, ort: Offset(z.x, z.y), spitze: _ueberDing(scene, z.x, z.y), figur: false, wichtig: z.wichtig);
+        yield (id: z.id, bild: z.bild, ort: Offset(z.x, z.y), spitze: _ueberDing(scene, z.x, z.y).translate(_zeichenRuck[z.id] ?? 0, 0), figur: false, wichtig: z.wichtig);
       }
     }
   }
+
+  /// So weit steht das Zeichen eines Möbels gerade neben der Mitte.
+  final Map<String, double> _zeichenRuck = {};
+
+  /// Steht jemand vor einem Möbel, läge dessen Zeichen auf dem Gesicht. Es rückt zur Seite.
+  void _rueckeZeichen(double dt) {
+    final scene = _scene;
+    if (scene == null) return;
+    final mass = _ansteckerMass, frei = 11 + 8 * mass;
+    final koepfe = [
+      for (final e in _tracks.entries)
+        if (e.key != 'shadow') Iso.toScreen(e.value.x, e.value.y).translate(0, -50),
+    ];
+    for (final w in [..._wahlOrte(scene)]) {
+      if (w.figur) continue;
+      final ruck = _zeichenRuck[w.id] ?? 0, mitte = w.spitze.translate(-ruck, -16 * mass);
+      var hin = 0.0;
+      for (final k in koepfe) {
+        final d = mitte - k;
+        if (d.distance >= frei) continue;
+        final seite = ruck != 0 ? ruck.sign : (d.dx < 0 ? -1.0 : 1.0);
+        final weg = seite * math.sqrt(frei * frei - d.dy * d.dy) - d.dx;
+        if (weg.abs() > hin.abs()) hin = weg;
+      }
+      final neu = _ruhigeZeichen || !_wahlGerueckt ? hin : ruck + (hin - ruck) * math.min(1, dt * 6);
+      neu.abs() < 0.1 ? _zeichenRuck.remove(w.id) : _zeichenRuck[w.id] = neu;
+    }
+    _wahlGerueckt = _tracks.isNotEmpty;
+  }
+
+  /// Beim ersten Mal stehen die Zeichen gleich richtig.
+  bool _wahlGerueckt = false;
 
   /// Punkt der Szene knapp über dem Möbel bei [x], [y] (oder über dem Boden).
   Offset _ueberDing(StaticScene scene, double x, double y) {
@@ -3284,7 +3317,7 @@ class MordakteGame extends Game with KeyboardEvents {
     if (a.gelungen) {
       final prop = a.person ? null : scene.propAt[Pt(a.ort.dx.floor(), a.ort.dy.floor())]?.prop;
       final o = Iso.toScreen(a.ort.dx, a.ort.dy, prop == null ? 0.3 : PropPainter.topZ(prop));
-      WahlZeichen.fund(c, a.person ? o.translate(0, -50) : o, _ausgangT, person: a.person, ruhig: _ruhigeZeichen);
+      WahlZeichen.fund(c, a.person ? o.translate(0, -50) : o, _ausgangT, person: a.person, fotos: a.fotos, nach: (Offset(size.x - (size.x > 1100 ? 290 : 90), 44) - Offset(size.x / 2, size.y * _camY)) / _zoom + _cam, massstab: _ansteckerMass * 0.9, ruhig: _ruhigeZeichen);
     } else {
       WahlZeichen.spuk(c, Iso.toScreen(a.ort.dx, a.ort.dy, 0.5), _ausgangT, ruhig: _ruhigeZeichen);
     }
@@ -4238,7 +4271,8 @@ class MordakteGame extends Game with KeyboardEvents {
         continue;
       }
       if (!cull.contains(o)) continue;
-      if (k.art != 'stelle') items.add((tiefe: k.x + k.y, rang: 2, feld: Kleintiere.feld(o, k), malen: () => Kleintiere.male(c, o, k, _ruhigeZeichen ? 0 : _time)));
+      final tiefe = switch (k.stuetze) { null => k.x + k.y, (final x, final y) => math.max(k.x + k.y, x + y + 1.02) };
+      if (k.art != 'stelle') items.add((tiefe: tiefe, rang: 2, feld: Kleintiere.feld(o, k), malen: () => Kleintiere.male(c, o, k, _ruhigeZeichen ? 0 : _time)));
       if (k.funkelt && !(_strasse?.nurBild ?? false)) {
         final p = Iso.toScreen(k.x, k.y, k.z + 0.5);
         items.add((tiefe: k.x + k.y + 0.02, rang: 1, feld: zeichen(p), malen: () => _markers!.hotspot(c, p, 'fresh', 'lab', _time, k.id.hashCode % 13)));
