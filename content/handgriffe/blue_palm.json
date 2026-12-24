@@ -249,10 +249,10 @@
         "person": "frank",
         "titel": "Er sitzt hier nur",
         "auftrag": "Frank antwortet kurz. Bring ihn auf ganze Sätze.",
-        "satz": "Er kurbelt das Fenster ganz herunter. Das ist bei ihm wohl so etwas wie ein Eid. „Kurz“, sagt er. „Wie immer.“",
+        "satz": "Er klappt einen zweiten Stuhl auf. Das ist bei ihm wohl so etwas wie ein Eid. „Kurz“, sagt er. „Wie immer.“",
         "schritte": [
           {"art": "ton", "text": "Frank kaut. „Ich sitze hier nur“, sagt er. Damit hält er das Gespräch für beendet.", "miene": "ruhig", "antworten": [{"text": "Sie sind Polizist. Also reden Sie.", "gut": 0, "antwort": "„Außer Dienst“, sagt er. Zwei Wörter. Mehr gibt es dafür nicht.", "miene": "aergerlich"}, {"text": "Das sehe ich.", "gut": 1, "antwort": "„Gutes Auge“, sagt er.", "miene": "ruhig"}, {"text": "Dann sitze ich auch.", "gut": 2, "antwort": "Eine ganze Minute lang sitzt ihr beide nur. „Nicht schlecht“, sagt Frank anerkennend.", "miene": "freundlich"}]},
-          {"art": "schweigen", "text": "Aus seinem Wagen knackt es leise. „Das ist der Motor“, sagt Frank. Der Motor ist aus.", "miene": "misstrauisch", "sekunden": 5, "zeilen": ["„Der kühlt ab.“", "„Seit drei Stunden.“"], "antwort": "„Eben“, sagt er und kurbelt das Fenster hoch.", "satz": "Es knackt noch einmal, und diesmal sagt der Motor klar und deutlich: „Zentrale, bitte kommen.“ Frank seufzt."}
+          {"art": "schweigen", "text": "Aus seinem Wagen knackt es leise. „Das ist der Motor“, sagt Frank. Der Motor ist aus.", "miene": "misstrauisch", "sekunden": 5, "zeilen": ["„Der kühlt ab.“", "„Seit drei Stunden.“"], "antwort": "„Eben“, sagt er und drückt die Wagentür zu.", "satz": "Es knackt noch einmal, und diesmal sagt der Motor klar und deutlich: „Zentrale, bitte kommen.“ Frank seufzt."}
         ]
       }
     ],

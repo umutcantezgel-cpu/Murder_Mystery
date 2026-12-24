@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import '../kino.dart';
@@ -134,7 +136,8 @@ class MFilmszene extends StatelessWidget {
                           ),
                   ),
                   ConstrainedBox(
-                    constraints: BoxConstraints(maxHeight: box.maxHeight * (breit ? 0.66 : 0.64)),
+                    // In einem niedrigen Fenster am PC passen so noch zwei Zeilen und drei Antworten ohne Rollen.
+                    constraints: BoxConstraints(maxHeight: breit ? math.max(box.maxHeight * 0.66, math.min(468, box.maxHeight * 0.78)) : box.maxHeight * 0.64),
                     child: _Untertitel(child: breit ? _neben(rand) : _unter(rand)),
                   ),
                 ],
