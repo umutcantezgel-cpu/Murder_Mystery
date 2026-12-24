@@ -7,17 +7,22 @@ import '../../stil/stil.dart' show MSchriftFamilie;
 import '../bilderreihe_spiel.dart';
 import 'geraet.dart' show maleHolz, maleSchraube;
 import 'reihe_blaetter.dart';
+import 'reihe_daumen.dart';
 import 'reihe_fotos.dart';
+import 'reihe_kinder.dart';
 import 'reihe_laternen.dart';
 import 'reihe_toene.dart';
 import 'stift.dart';
 
-/// Worauf die Bilder sind: alte Fotos im Schaukasten, gezeichnete Blätter auf einem Tisch, Laternen an einer Stange. Geräusche
+/// Worauf die Bilder sind: alte Fotos im Schaukasten, gezeichnete Blätter auf einem Tisch, Laternen an einer Stange, Daumen an
+/// Konrads Werkzeugwand, Wachsmalkreide auf dem Boden im Teppichlager. Geräusche
 /// sind Licht im Dunkeln, Tonspuren auf einem Schirm oder Filzstift auf Servietten.
 enum Reihenart {
   fotos(Size(40, 30), Size(43.4, 33.4)),
   blaetter(Size(30, 38), Size(30, 38)),
   laternen(Size(26, 30), Size(29, 42.4)),
+  daumen(Size(31.6, 33.6), Size(31.6, 33.6)),
+  kinder(Size(38, 32), Size(38, 32)),
   dunkel(Size(34, 30), Size(34, 30)),
   spur(Size(34, 30), Size(34, 30)),
   tischtuch(Size(34, 30), Size(34, 30));
@@ -93,6 +98,10 @@ abstract final class Reihenmaler {
         _tisch(c, s, r, p);
       case Reihenart.laternen:
         _wintergarten(c, s, r, p);
+      case Reihenart.daumen:
+        Reihendaumen.raum(c, s, r);
+      case Reihenart.kinder:
+        Reihenkinder.raum(c, s, r);
       case Reihenart.dunkel || Reihenart.spur || Reihenart.tischtuch:
         Reihentoene.raum(c, s, r, p);
     }
@@ -251,6 +260,10 @@ abstract final class Reihenmaler {
         c.restore();
       case Reihenart.laternen:
         Reihenlaternen.male(c, b.motiv, i);
+      case Reihenart.daumen:
+        Reihendaumen.male(c, b.motiv, i);
+      case Reihenart.kinder:
+        Reihenkinder.male(c, b.motiv, i);
       case Reihenart.dunkel || Reihenart.spur || Reihenart.tischtuch:
         Reihentoene.karte(c, art, b, i, offen: offen);
     }
