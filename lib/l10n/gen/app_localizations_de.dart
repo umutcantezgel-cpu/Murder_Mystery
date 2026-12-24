@@ -10650,4 +10650,7 @@ class LDe extends L {
   String beschattung_stern_gestutzt(int a, int b) {
     return 'Aufgefallen: $a, neu angesetzt: $b';
   }
+
+  @override
+  String get befragung_naechste => 'Nächste Person wählen';
 }

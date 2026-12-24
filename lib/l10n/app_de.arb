@@ -9250,5 +9250,7 @@
   "beschattung_stern_fehlt": "Noch nicht im Bild: {was}",
   "@beschattung_stern_fehlt": {"description": "Unter dem Stern für die Bilder: was noch fehlt", "placeholders": {"was": {"type": "String"}}},
   "beschattung_stern_gestutzt": "Aufgefallen: {a}, neu angesetzt: {b}",
-  "@beschattung_stern_gestutzt": {"description": "Unter dem Stern fürs unauffällige Folgen: zwei Zahlen", "placeholders": {"a": {"type": "int"}, "b": {"type": "int"}}}
+  "@beschattung_stern_gestutzt": {"description": "Unter dem Stern fürs unauffällige Folgen: zwei Zahlen", "placeholders": {"a": {"type": "int"}, "b": {"type": "int"}}},
+  "befragung_naechste": "Nächste Person wählen",
+  "@befragung_naechste": {"description": "Knopf nach einer Befragung im Schlosskeller, allein gespielt: zurück zur Auswahl, wen man als Nächstes befragt"}
 }

@@ -79,7 +79,11 @@ class _BefragungBildschirmState extends State<BefragungBildschirm> {
       marke: '$_runde  ·  ${s.ui('ui.befragung.titel')}',
       onFrage: (f) => s.befragen(k.id, f),
       aktionen: [
-        PartyKnopf(text: s.ui('ui.allgemein.zurueck'), haupt: false, icon: Icons.arrow_back_rounded, onPressed: () => setState(() => _vor = null)),
+        // Ist noch jemand frei zu wählen, geht es über die Übersicht weiter, nicht zurück.
+        if (k.gefragt && !s.kannWeiter && weiter == null)
+          PartyKnopf(key: const ValueKey('befragung-naechste'), text: oberflaeche.befragung_naechste, icon: Icons.arrow_forward_rounded, onPressed: () => setState(() => _vor = null))
+        else
+          PartyKnopf(text: s.ui('ui.allgemein.zurueck'), haupt: false, icon: Icons.arrow_back_rounded, onPressed: () => setState(() => _vor = null)),
         if (k.gefragt)
           if (s.kannWeiter)
             PartyKnopf(text: s.ui('ui.runde.weiter'), onPressed: s.weiter)

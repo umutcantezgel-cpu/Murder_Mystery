@@ -10609,4 +10609,7 @@ class LEn extends L {
   String beschattung_stern_gestutzt(int a, int b) {
     return 'Noticed: $a, started over: $b';
   }
+
+  @override
+  String get befragung_naechste => 'Choose the next person';
 }
