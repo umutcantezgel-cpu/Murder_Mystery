@@ -236,6 +236,24 @@ flutter:
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/schlosskeller_09/
       platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/sendeschluss_01/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/sendeschluss_02/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/sendeschluss_03/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/sendeschluss_04/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/sendeschluss_05/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/sendeschluss_06/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/sendeschluss_07/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/sendeschluss_08/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/sendeschluss_09/
+      platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/siegel_01/
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/siegel_02/
