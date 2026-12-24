@@ -12,6 +12,7 @@ import '../gespraechsbuehne.dart';
 import '../gruppenfoto.dart';
 import '../party_stil.dart';
 import '../sitzung.dart';
+import '../spurenweg.dart';
 import '../teilen.dart';
 import 'einfluss_teile.dart' show EinflussAufloesungAnsicht;
 import 'erzaehlerpult.dart' show ErzaehlerpultZudecken;
@@ -120,6 +121,8 @@ class _AufloesungBildschirmState extends State<AufloesungBildschirm> {
           ),
           if (s.erzaehlerAmPult && offen) ...[ErzaehlerpultZudecken(sitzung: s), const SizedBox(height: MMass.s12)],
           if (s.nachspiel.isNotEmpty) _Nachspiel(sitzung: s, saetze: s.nachspiel),
+          // Mit „Dein Moment“ steht das Protokoll der Nacht da.
+          if (s.einflussAufloesung == null) ...[if (s.nachspiel.isNotEmpty) const SizedBox(height: MMass.s12), Spurenweg(key: const ValueKey('spurenweg'), sitzung: s)],
           // „Dein Moment“ (Finale §3.10): Protokoll der Nacht, Sterne, Tipps, Tischbonus und Endwert.
           if (s.einflussAufloesung case final a?) ...[
             const SizedBox(height: MMass.s12),
@@ -136,7 +139,7 @@ class _AufloesungBildschirmState extends State<AufloesungBildschirm> {
     final onEnde = widget.onEnde;
     final namen = Gruppenfoto.namen(s);
     final fakten = [
-      _Wert(titel: s.ui('ui.aufloesung.punkte_titel'), wert: s.ui('ui.aufloesung.punkte', {'punkte': '${s.spiel.punkte}'})),
+      _Wert(titel: s.ui('ui.aufloesung.punkte_titel'), wert: s.ui('ui.aufloesung.punkte', {'punkte': '${s.spiel.punkte}'}), hinweis: oberflaeche.aufloesung_punkte_hinweis(s.solo ? 'ja' : 'nein')),
       _Wert(titel: s.ui('ui.aufloesung.taeter_titel'), wert: s.figurName(s.pfad), bild: MPortrait(look: s.figurAussehen(s.pfad), groesse: breit ? 72 : 56, akzent: s.figurFarbe(s.pfad))),
       // Eine Akte mit fester Lösung kennt keinen Fall-Code; der Code ließe sich nirgends eingeben.
       if (!s.daten.kanon.festeLoesung) _Wert(titel: s.ui('ui.aufloesung.code_titel'), wert: s.fallCode.code, hinweis: s.ui('ui.aufloesung.code_hinweis')),

@@ -4107,6 +4107,7 @@ class MordakteGame extends Game with KeyboardEvents {
     }
     // NPCs
     final deadIds = <String>{...?cv?.deadNpcs};
+    final zurWahl = _wahlSzene?.wahl;
     for (final n in w?.npcs ?? const <NpcView>[]) {
       if (!n.alive || deadIds.contains(n.id)) continue;
       final sus = s.suspectById[n.id];
@@ -4114,7 +4115,8 @@ class MordakteGame extends Game with KeyboardEvents {
       if (tr == null) continue;
       final o = Iso.toScreen(tr.x, tr.y);
       if (!cull.contains(o)) continue;
-      if (_nebelSicht(tr.x, tr.y) < 0.02) continue;
+      // Wer zur Wahl steht, ist auch im dunklen Raum zu ahnen: Sonst schwebt sein Zeichen über leerem Boden.
+      if (_nebelSicht(tr.x, tr.y) < 0.02 && !(zurWahl?.containsKey(n.id) ?? false)) continue;
       final deutlich = _strasse?.sichtbarkeit(n.id) ?? 1;
       if (deutlich < 0.03) continue;
       final traegt = Last.values.asNameMap()[_strasse?.traegt(n.id)];

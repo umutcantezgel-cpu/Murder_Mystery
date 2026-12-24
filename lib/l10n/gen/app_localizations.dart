@@ -19726,6 +19726,42 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Fund {nr}'**
   String ohr_fund(int nr);
+
+  /// Auflösung: Überschrift über den neun Entscheidungen des Abends
+  ///
+  /// In de, this message translates to:
+  /// **'{solo, select, ja{Deine Spuren} other{Eure Spuren}}'**
+  String spurenweg_titel(String solo);
+
+  /// Auflösung: wie viele Entscheidungen zur besten Spur führten
+  ///
+  /// In de, this message translates to:
+  /// **'{heiss} von {alle} waren heiß.'**
+  String spurenweg_zahl(String heiss, String alle);
+
+  /// Auflösung: ab wann das beste Ende wartet
+  ///
+  /// In de, this message translates to:
+  /// **'{solo, select, ja{Ab {n} heißen Spuren kannst du alles beweisen.} other{Ab {n} heißen Spuren könnt ihr alles beweisen.}}'**
+  String spurenweg_meister(String solo, String n);
+
+  /// Auflösung: Die gewählte Möglichkeit war die beste
+  ///
+  /// In de, this message translates to:
+  /// **'Heiße Spur: {option}'**
+  String spurenweg_heiss(String option);
+
+  /// Auflösung: Die Möglichkeit, die besser gewesen wäre; option ist etwa „Enzo befragen“
+  ///
+  /// In de, this message translates to:
+  /// **'Heißer war: {option}.'**
+  String spurenweg_besser(String option);
+
+  /// Unter den Punkten am Ende eines Abends
+  ///
+  /// In de, this message translates to:
+  /// **'{solo, select, ja{So oft bist du der heißen Spur gefolgt.} other{So oft seid ihr der heißen Spur gefolgt.}}'**
+  String aufloesung_punkte_hinweis(String solo);
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

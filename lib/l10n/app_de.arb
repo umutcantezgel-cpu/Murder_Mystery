@@ -10005,5 +10005,65 @@
         "type": "int"
       }
     }
+  },
+  "spurenweg_titel": "{solo, select, ja{Deine Spuren} other{Eure Spuren}}",
+  "@spurenweg_titel": {
+    "description": "Auflösung: Überschrift über den neun Entscheidungen des Abends",
+    "placeholders": {
+      "solo": {
+        "type": "String"
+      }
+    }
+  },
+  "spurenweg_zahl": "{heiss} von {alle} waren heiß.",
+  "@spurenweg_zahl": {
+    "description": "Auflösung: wie viele Entscheidungen zur besten Spur führten",
+    "placeholders": {
+      "heiss": {
+        "type": "String"
+      },
+      "alle": {
+        "type": "String"
+      }
+    }
+  },
+  "spurenweg_meister": "{solo, select, ja{Ab {n} heißen Spuren kannst du alles beweisen.} other{Ab {n} heißen Spuren könnt ihr alles beweisen.}}",
+  "@spurenweg_meister": {
+    "description": "Auflösung: ab wann das beste Ende wartet",
+    "placeholders": {
+      "solo": {
+        "type": "String"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "spurenweg_heiss": "Heiße Spur: {option}",
+  "@spurenweg_heiss": {
+    "description": "Auflösung: Die gewählte Möglichkeit war die beste",
+    "placeholders": {
+      "option": {
+        "type": "String"
+      }
+    }
+  },
+  "spurenweg_besser": "Heißer war: {option}.",
+  "@spurenweg_besser": {
+    "description": "Auflösung: Die Möglichkeit, die besser gewesen wäre; option ist etwa „Enzo befragen“",
+    "placeholders": {
+      "option": {
+        "type": "String"
+      }
+    }
+  },
+  "aufloesung_punkte_hinweis": "{solo, select, ja{So oft bist du der heißen Spur gefolgt.} other{So oft seid ihr der heißen Spur gefolgt.}}",
+  "@aufloesung_punkte_hinweis": {
+    "description": "Unter den Punkten am Ende eines Abends",
+    "placeholders": {
+      "solo": {
+        "type": "String"
+      }
+    }
   }
 }

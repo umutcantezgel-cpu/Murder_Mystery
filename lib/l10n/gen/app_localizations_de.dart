@@ -12189,4 +12189,46 @@ class LDe extends L {
   String ohr_fund(int nr) {
     return 'Fund $nr';
   }
+
+  @override
+  String spurenweg_titel(String solo) {
+    String _temp0 = intl.Intl.selectLogic(solo, {
+      'ja': 'Deine Spuren',
+      'other': 'Eure Spuren',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String spurenweg_zahl(String heiss, String alle) {
+    return '$heiss von $alle waren heiß.';
+  }
+
+  @override
+  String spurenweg_meister(String solo, String n) {
+    String _temp0 = intl.Intl.selectLogic(solo, {
+      'ja': 'Ab $n heißen Spuren kannst du alles beweisen.',
+      'other': 'Ab $n heißen Spuren könnt ihr alles beweisen.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String spurenweg_heiss(String option) {
+    return 'Heiße Spur: $option';
+  }
+
+  @override
+  String spurenweg_besser(String option) {
+    return 'Heißer war: $option.';
+  }
+
+  @override
+  String aufloesung_punkte_hinweis(String solo) {
+    String _temp0 = intl.Intl.selectLogic(solo, {
+      'ja': 'So oft bist du der heißen Spur gefolgt.',
+      'other': 'So oft seid ihr der heißen Spur gefolgt.',
+    });
+    return '$_temp0';
+  }
 }

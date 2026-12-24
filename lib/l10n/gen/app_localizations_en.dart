@@ -12142,4 +12142,46 @@ class LEn extends L {
   String ohr_fund(int nr) {
     return 'Find $nr';
   }
+
+  @override
+  String spurenweg_titel(String solo) {
+    String _temp0 = intl.Intl.selectLogic(solo, {
+      'ja': 'Your leads',
+      'other': 'Your leads',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String spurenweg_zahl(String heiss, String alle) {
+    return '$heiss of $alle were hot.';
+  }
+
+  @override
+  String spurenweg_meister(String solo, String n) {
+    String _temp0 = intl.Intl.selectLogic(solo, {
+      'ja': 'With $n hot leads you can prove it all.',
+      'other': 'With $n hot leads you can prove it all.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String spurenweg_heiss(String option) {
+    return 'Hot lead: $option';
+  }
+
+  @override
+  String spurenweg_besser(String option) {
+    return 'The hotter lead: $option.';
+  }
+
+  @override
+  String aufloesung_punkte_hinweis(String solo) {
+    String _temp0 = intl.Intl.selectLogic(solo, {
+      'ja': 'That is how often you followed the hot lead.',
+      'other': 'That is how often you followed the hot lead.',
+    });
+    return '$_temp0';
+  }
 }
