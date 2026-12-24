@@ -273,6 +273,12 @@ class Anlauf {
   double _losgeschickt = 0;
   bool _lauscht = false;
 
+  /// Ein Schritt ist unterwegs, seine Meldung steht noch aus.
+  bool get offen => _seit != null;
+
+  /// Ruft, sobald der nächste Schritt an der Reihe ist.
+  VoidCallback? weiter;
+
   /// Hört zu, wann der Browser mit einem Bild fertig ist.
   void lausche(bool an) {
     if (an == _lauscht) return;
@@ -298,14 +304,39 @@ class Anlauf {
     _seit = _lauscht ? SchedulerBinding.instance.currentSystemFrameTimeStamp.inMicroseconds : null;
   }
 
+  /// So viele Millisekunden zeichnet der Browser zurzeit an einem Bild.
+  double zeichnet = 0;
+
+  int? _laeuftSeit, _vorher;
+
+  /// Bewegt sich die Welt gerade ohne Pause? Dann zeigt der Abstand der fertigen Bilder, ob der
+  /// Rechner mitkommt. Am Takt des Spiels sieht man das nicht: Der läuft weiter, auch wenn der
+  /// Browser die Hälfte der Bilder auslässt.
+  void bewegt(bool an) {
+    if (!an) {
+      _laeuftSeit = _vorher = null;
+    } else {
+      _laeuftSeit ??= SchedulerBinding.instance.currentSystemFrameTimeStamp.inMicroseconds;
+    }
+  }
+
   void _fertig(List<FrameTiming> zeiten) {
+    for (final z in zeiten) {
+      zeichnet += (z.rasterDuration.inMicroseconds / 1000 - zeichnet) * 0.2;
+      if (_laeuftSeit case final seit? when z.timestampInMicroseconds(FramePhase.buildStart) >= seit) {
+        final fertig = z.timestampInMicroseconds(FramePhase.rasterFinish);
+        if (_vorher case final vorher?) Bildwaage.da.bild((fertig - vorher) / 1e6);
+        _vorher = fertig;
+      }
+    }
     final seit = _seit;
     if (seit == null) return;
     for (final z in zeiten) {
       if (z.timestampInMicroseconds(FramePhase.buildStart) < seit) continue;
       final ms = (z.timestampInMicroseconds(FramePhase.rasterFinish) - z.timestampInMicroseconds(FramePhase.buildStart)) / 1000;
-      menge = (ms < 45 ? menge * 2 : ms > 120 ? menge ~/ 2 : menge).clamp(1, 12);
+      menge = (ms < 45 ? menge * 2 : ms > 120 ? menge ~/ 2 : menge).clamp(1, 48);
       _seit = null;
+      weiter?.call();
       return;
     }
   }

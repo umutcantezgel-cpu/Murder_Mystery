@@ -419,8 +419,8 @@ class PegelBalken extends StatefulWidget {
   State<PegelBalken> createState() => _PegelBalkenState();
 }
 
-class _PegelBalkenState extends State<PegelBalken> with SingleTickerProviderStateMixin {
-  late final _takt = AnimationController(vsync: this, duration: const Duration(seconds: 6));
+class _PegelBalkenState extends State<PegelBalken> with RuhigerTakt {
+  late final _takt = AnimationController(vsync: ruhig, duration: const Duration(seconds: 6));
 
   @override
   void didChangeDependencies() {

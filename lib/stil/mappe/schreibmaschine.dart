@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 
 import '../../klang/klang.dart';
+import '../ruhiger_takt.dart';
 import '../tokens.dart';
 
 /// Text, der wie auf der Schreibmaschine Zeichen für Zeichen erscheint.
@@ -36,8 +37,8 @@ class MSchreibmaschine extends StatefulWidget {
   State<MSchreibmaschine> createState() => _MSchreibmaschineState();
 }
 
-class _MSchreibmaschineState extends State<MSchreibmaschine> with SingleTickerProviderStateMixin {
-  late final Ticker _takt = createTicker(_tick);
+class _MSchreibmaschineState extends State<MSchreibmaschine> with RuhigerTakt {
+  late final Ticker _takt = ruhig.createTicker(_tick);
   int _sichtbar = 0;
   bool _gestartet = false;
 
