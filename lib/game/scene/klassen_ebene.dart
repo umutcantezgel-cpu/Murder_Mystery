@@ -79,15 +79,23 @@ class KlassenEbene {
         c.drawCircle(
           Offset.zero,
           0.75,
-          Paint()..shader = Gradient.radial(Offset.zero, 0.75, [withAlpha(_gold, (0.32 + 0.12 * puls) * a), withAlpha(_gold, 0)]),
+          Paint()
+            ..blendMode = BlendMode.plus
+            ..shader = Gradient.radial(Offset.zero, 0.75, [withAlpha(_gold, (0.26 + 0.1 * puls) * a), withAlpha(_gold, 0)]),
         );
+        // Der Ring liegt um das Ding herum: Vorn sieht man ihn ganz, hinten verschwindet er dahinter.
         c.drawCircle(
           Offset.zero,
           0.48 + 0.05 * puls,
           Paint()
-            ..color = withAlpha(_gold, 0.7 * a)
+            // Zum Betrachter zeigt am Boden die Diagonale, ein Achtel des Kreises.
+            ..shader = Gradient.sweep(
+              Offset.zero,
+              [for (final k in const [0.4, 1.0, 0.0, 0.0, 0.4]) withAlpha(_gold, 0.85 * a * k)],
+              const [0.0, 0.125, 0.33, 0.92, 1.0],
+            )
             ..style = PaintingStyle.stroke
-            ..strokeWidth = 0.045,
+            ..strokeWidth = 0.05,
         );
         c.restore();
       }

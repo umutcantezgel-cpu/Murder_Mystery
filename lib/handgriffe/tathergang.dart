@@ -118,11 +118,14 @@ class _TathergangState extends HandgriffZustand<Tathergang> {
   @override
   void vermessen(Rect frei, Size pixel, double dichte) {
     if (_zeiger == Offset.zero) _zeiger = frei.center;
-    final r = SzenenRand(oben: frei.top * einheit + 34, unten: pixel.height - frei.bottom * einheit + _leistenHoehe, links: 6, rechts: 6);
+    final r = SzenenRand(oben: frei.top * einheit + 34 + _kopfZugabe(context), unten: pixel.height - frei.bottom * einheit + _leistenHoehe(context), links: 6, rechts: 6);
     if (_game.sichtRand != r) _game.sichtRand = r;
   }
 
-  static const _leistenHoehe = 118.0;
+  /// Was eine größere Schrift an Höhe dazu braucht: oben der Auftrag, in der Leiste Namen und Uhrzeiten.
+  static double _kopfZugabe(BuildContext context) => math.max(0, MediaQuery.textScalerOf(context).scale(14) - 14) * 2.6;
+  static double _namenHoehe(BuildContext context) => 70 + math.max(0, MediaQuery.textScalerOf(context).scale(11) - 11) * 1.4;
+  static double _leistenHoehe(BuildContext context) => 48 + _namenHoehe(context) + math.max(0, MediaQuery.textScalerOf(context).scale(13) - 13) * 1.4;
 
   Offset _aufBild(Offset kachel) => _game.worldToScreen(kachel.dx, kachel.dy);
 
@@ -300,7 +303,7 @@ class _TathergangState extends HandgriffZustand<Tathergang> {
           spielflaeche(
             flaechenKey: const Key('tathergang-flaeche'),
             cursor: _spielt ? SystemMouseCursors.basic : SystemMouseCursors.click,
-            maler: () => _TatMaler(this, MediaQuery.paddingOf(context).top + HandgriffRahmen.oben),
+            maler: () => _TatMaler(this, MediaQuery.paddingOf(context).top + HandgriffRahmen.oben + _kopfZugabe(context)),
           ),
         ],
       ),
@@ -335,11 +338,11 @@ class _Leiste extends StatelessWidget {
       child: Portrait(look: looks[id]!, size: g, circle: true),
     );
     return SizedBox(
-      height: _TathergangState._leistenHoehe - 6,
+      height: _TathergangState._leistenHoehe(context) - 6,
       child: Column(
         children: [
           SizedBox(
-            height: 70,
+            height: _TathergangState._namenHoehe(context),
             child: Center(
               child: SingleChildScrollView(
                 scrollDirection: Axis.horizontal,

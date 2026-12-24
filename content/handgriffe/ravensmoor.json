@@ -292,6 +292,7 @@
         "person": "gaertner",
         "titel": "Ein Mann der Rosen",
         "auftrag": "Silas brummt. Finde heraus, was er damit meint.",
+        "schlussmiene": "ruhig",
         "satz": "Er steckt die Schere weg. Das hat er heute noch nicht getan. „Ich sage, was ich gesehen habe. Nicht mehr. Und nicht zweimal.“",
         "schritte": [
           {"art": "ton", "text": "„Hm“, sagt Silas. Nach einer langen Pause sagt er es noch einmal, diesmal etwas tiefer. Die Gartenschere schnippt in die Luft.", "miene": "misstrauisch", "antworten": [{"text": "War das ein Ja oder ein Nein?", "gut": 1, "antwort": "„Das war ein Hm“, sagt er, und mehr Auskunft gibt es dazu nicht.", "miene": "ruhig"}, {"text": "Antworten Sie bitte in ganzen Sätzen.", "gut": 0, "antwort": "„Hm“, sagt er. Es ist das kürzeste bisher.", "miene": "aergerlich"}, {"text": "Bei dem Regen stehen die Rosen morgen im Wasser, oder?", "gut": 2, "antwort": "Zum ersten Mal sieht er dich richtig an. „Die an der Mauer nicht. Die habe ich höher gesetzt. Wusste ja, was kommt. Ich weiß immer, was kommt.“", "miene": "freundlich"}]},
@@ -305,6 +306,7 @@
         "person": "aerztin",
         "titel": "Sprechstunde",
         "auftrag": "Doktor Marsh stellt sonst selbst die Fragen.",
+        "schlussmiene": "ruhig",
         "satz": "„Sie wollen wissen, was er mir versprochen hat“, sagt sie. „Und was er daraus machen wollte. Schreiben Sie mit, ich sage es kurz.“",
         "schritte": [
           {"art": "ton", "text": "Doktor Marsh greift nach deinem Handgelenk und zählt. „Achtundachtzig. Sie sind aufgeregt. Das legt sich, wenn man Leuten keine Fragen stellt.“", "miene": "ruhig", "antworten": [{"text": "Lassen Sie das bitte.", "gut": 0, "antwort": "Sie lässt los und schreibt etwas auf. „Gereizt“, liest sie halblaut vor.", "miene": "misstrauisch"}, {"text": "Und wie hoch ist Ihr Puls, Frau Doktor?", "gut": 2, "antwort": "Sie stutzt, legt zwei Finger an den eigenen Hals und zählt wirklich. „Sechsundneunzig“, sagt sie langsam. „Interessant. Fragen Sie weiter.“", "miene": "freundlich"}, {"text": "Ist das bedenklich?", "gut": 1, "antwort": "„Nur, wenn es aufhört.“", "miene": "ruhig"}]},
@@ -318,6 +320,7 @@
         "person": "anwalt",
         "titel": "Das kommt darauf an",
         "auftrag": "Mr Crane sagt nie Ja. Finde die richtige Frage.",
+        "schlussmiene": "ruhig",
         "satz": "„Im Sinne der Wahrheit, und ohne jede Gewähr“, sagt er und nimmt den Kneifer ab. „Beim Donnerschlag war ich in der Bibliothek nicht der Einzige, auf den ich geachtet habe.“",
         "schritte": [
           {"art": "ton", "text": "Mr Crane rückt den Kneifer zurecht und schlägt seine Mappe auf. „Bevor Sie etwas fragen: Ich habe nichts gesagt. Und auch das nur unter Vorbehalt.“", "miene": "ruhig", "antworten": [{"text": "Dann frage ich nicht den Anwalt. Ich frage den Herrn im Lesesessel.", "gut": 2, "antwort": "Er denkt nach, blättert und findet offenbar keinen Paragrafen dagegen. „Der Herr im Lesesessel“, sagt er vorsichtig, „hat gute Ohren.“", "miene": "freundlich"}, {"text": "Es bleibt alles unter uns.", "gut": 1, "antwort": "„Das sagen meine Mandanten auch immer, und dann steht es im Testament.“", "miene": "misstrauisch"}, {"text": "Sie müssen mir antworten.", "gut": 0, "antwort": "„Muss ich das? Interessant. Auf welcher Grundlage?“ Er zückt die Feder und sieht zum ersten Mal glücklich aus. Es dauert lange.", "miene": "ruhig"}]},
@@ -331,6 +334,7 @@
         "person": "neffe",
         "titel": "Eine kleine Wette",
         "auftrag": "Julian lacht gern. Sieh nach, was dahinter ist.",
+        "schlussmiene": "traurig",
         "satz": "Er legt eine Karte vor dich hin, verdeckt. „Na schön. Die ganze Hand. Es ist kein gutes Blatt, das sage ich gleich.“",
         "schritte": [
           {"art": "ton", "text": "Julian fächert ein Kartenspiel auf. „Zehn Shilling, dass Sie mich gleich nach meinem Onkel fragen. Zwanzig, dass Sie dabei die Stirn runzeln.“", "miene": "freundlich", "antworten": [{"text": "Ich wette nicht.", "gut": 1, "antwort": "„Klug“, sagt er. „Teuer war immer nur das Gegenteil.“", "miene": "ruhig"}, {"text": "Ich halte dagegen: Ich frage zuerst nach Ihnen.", "gut": 2, "antwort": "Die Karten bleiben in der Luft stehen. „Nach mir“, sagt er. „Das hat hier schon lange keiner mehr getan.“", "miene": "traurig"}, {"text": "Ihr Onkel ist tot, und Sie spielen Karten?", "gut": 0, "antwort": "Das Lächeln bleibt, aber es wohnt niemand mehr darin. Er steckt das Spiel weg.", "miene": "aergerlich"}]},
@@ -344,6 +348,7 @@
         "person": "anwalt",
         "titel": "Im Namen des Mandanten",
         "auftrag": "Er darf nicht reden. Aber er möchte.",
+        "schlussmiene": "ruhig",
         "satz": "„Ich erzähle Ihnen nun eine Geschichte ohne Namen“, sagt er. „Die Namen dürfen Sie selbst einsetzen.“",
         "schritte": [
           {"art": "schweigen", "text": "Mr Crane legt die Hände auf die Mappe. „Über Julian Ravensmoor kann ich nichts sagen. Das Mandantengeheimnis, Sie verstehen. Kein Wort.“", "miene": "ruhig", "sekunden": 7, "zeilen": ["„Nicht einmal ein kurzes.“", "„Auch nicht darüber, dass es heute Nacht war.“", "„Das habe ich jetzt nicht gesagt.“"], "antwort": "„Richtig, Sie haben völlig recht“, sagt er, obwohl du noch gar nichts gesagt hast, und klappt die Mappe zu.", "satz": "Er seufzt so lange, dass die Kerze flackert. „Es drückt mich seit Mitternacht. Schweigen ist ein sehr lautes Geräusch.“"},
@@ -357,6 +362,7 @@
         "person": "koechin",
         "titel": "Nach Mitternacht",
         "auftrag": "Mrs Hobbs hat etwas gesehen. Es schmeckt ihr nicht.",
+        "schlussmiene": "ruhig",
         "satz": "Sie wischt sich die Hände an der Schürze ab, obwohl sie sauber sind. „Es war kurz nach zwölf. Und im Salon brannte noch etwas.“",
         "schritte": [
           {"art": "gesicht", "saetze": [{"text": "„Nach Mitternacht mache ich mir immer noch eine Milch warm.“", "miene": "ruhig"}, {"text": "„Dann gehe ich gerade hinauf in mein Bett, ohne Umweg.“", "miene": "freundlich", "verrat": "misstrauisch"}, {"text": "„Der Kamin im Salon ist für mich viel zu weit zum Fegen.“", "miene": "ruhig"}, {"text": "„Und in meinem Alter braucht man seinen Schlaf.“", "miene": "freundlich"}], "antwort": "Sie klopft sich mit dem Löffel auf die Finger. „Na gut. Ein kleiner Umweg. Ich wollte sehen, ob das Feuer aus ist.“"},

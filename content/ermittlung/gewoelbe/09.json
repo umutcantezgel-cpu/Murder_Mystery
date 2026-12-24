@@ -340,7 +340,13 @@
    "ort": "an_der_torte",
    "titel": "Die Torte",
    "text": [
-    "Drei Stockwerke, zwölf Zinnen und oben ein Fähnchen. Eine Nacht lang stand sie zwischen Kartoffeln und Verbrechen. Sie hat nicht einen Krümel verloren."
+    "Drei Stockwerke, zwölf Zinnen und oben ein Fähnchen. Eine Nacht lang stand sie zwischen Kartoffeln und Verbrechen. Sie hat nicht einen Krümel verloren.",
+    "Tomasz steht mit geschlossenen Augen davor und geht den Weg im Kopf durch.",
+    {
+     "wer": "tomasz",
+     "text": "Langsam. Links herum. Atmen. Nicht atmen. Jetzt wieder atmen."
+    },
+    "Es ist der gefährlichste Augenblick der ganzen Nacht."
    ],
    "wenn": [
     "gw_saetze"
@@ -350,15 +356,13 @@
      "id": "tragen9",
      "text": "Sie mit Tomasz hinübertragen",
      "zeilen": [
-      {
-       "wer": "tomasz",
-       "text": "Langsam. Links herum. Atmen. Nicht atmen. Jetzt wieder atmen."
-      },
-      "Es ist der gefährlichste Augenblick der ganzen Nacht."
+      "Sie steht. Tomasz zählt die Zinnen, von links nach rechts und dann sicherheitshalber zurück. Es sind immer noch zwölf.",
+      "Dann setzt er sich auf die Bank und holt alle Atemzüge nach."
      ],
      "gibt": [
       "m_torte_getragen"
-     ]
+     ],
+     "raetsel": "r_torte9"
     }
    ]
   },
@@ -1515,6 +1519,71 @@
   }
  ],
  "raetsel": [
+  {
+   "id": "r_torte9",
+   "art": "handgriff",
+   "titel": "Drei Stockwerke",
+   "text": [],
+   "hilfen": [
+    "Kipp das Brett in die andere Richtung, sobald sie losrutscht. Lieber wenig und früh.",
+    "In einer Linkskurve will sie nach rechts. In einer Rechtskurve nach links."
+   ],
+   "geloest": [],
+   "szene": {
+    "titel": "Drei Stockwerke",
+    "auftrag": "Trag die Torte mit Tomasz hinüber, ohne dass sie rutscht.",
+    "handgriff": "tragen",
+    "mit": "tomasz",
+    "weg": [
+     {
+      "art": "gerade",
+      "sek": 3.5,
+      "text": "„Auf drei“, sagt Tomasz. „Eins. Zwei. Warte. Kommt auf drei oder nach drei?“"
+     },
+     {
+      "art": "links",
+      "sek": 4.5,
+      "text": "„Links herum! Mein Links! Nein, deins!“"
+     },
+     {
+      "art": "stufe",
+      "sek": 4,
+      "text": "„Stufen. Zwei. Oder drei. Wer baut denn so etwas in eine Burg?“"
+     },
+     {
+      "art": "gerade",
+      "sek": 3,
+      "text": "„Atmen“, sagt Tomasz. „Aber zur Seite.“"
+     },
+     {
+      "art": "tuer",
+      "sek": 5,
+      "text": "„Die Tür. Bauch einziehen. Nicht atmen.“"
+     },
+     {
+      "art": "rechts",
+      "sek": 4.5,
+      "text": "„Rechts herum. Paulina, leg das Klemmbrett weg und halt dir die Augen zu.“"
+     },
+     {
+      "art": "beine",
+      "sek": 5,
+      "text": "„Beine! Dino, da liegen deine Beine! Beide!“"
+     },
+     {
+      "art": "gerade",
+      "sek": 3,
+      "text": "„Da ist der Tisch“, flüstert Tomasz. „Nicht erschrecken. Er steht schon.“"
+     }
+    ],
+    "rutscht": [
+     "„Halt! Alle bleiben stehen! Auch die, die sitzen!“",
+     "Tomasz schiebt sie mit einem Finger zurück in die Mitte. Er sagt etwas auf Polnisch. Es klingt nach einem Gebet mit Butter.",
+     "„Der Ritter hat die Augen zugemacht“, sagt Tomasz. „Noch einmal. Für den Ritter.“"
+    ]
+   },
+   "funde": {}
+  },
   {
    "id": "r_buch9",
    "art": "auswahl",

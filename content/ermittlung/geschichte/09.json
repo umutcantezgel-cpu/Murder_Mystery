@@ -976,7 +976,8 @@
      ],
      "gibt": [
       "m_waehlt9"
-     ]
+     ],
+     "raetsel": "r_waehlen9"
     }
    ]
   },
@@ -3263,6 +3264,34 @@
     "a9_rechnung"
    ],
    "loesung": "2600"
+  },
+  {
+   "id": "r_waehlen9",
+   "art": "handgriff",
+   "titel": "Das zweite Telefon",
+   "text": [],
+   "hilfen": [
+    "Hedda saß an Maschine fünf, am Fenster.",
+    "Nichts ist auch eine Ziffer. Sie ist ganz unten auf der Scheibe."
+   ],
+   "geloest": [],
+   "szene": {
+    "titel": "Das zweite Telefon",
+    "auftrag": "Hedda sagt die Nummer an. Auf ihre Art.",
+    "handgriff": "waehlscheibe",
+    "nummer": "3500",
+    "farbe": "grau",
+    "zettel": [
+     "Die Hälfte von sechs.",
+     "Dann meine Maschine.",
+     "Dann zweimal nichts. Das kann ich gut."
+    ],
+    "falsch": [
+     "„Fischhalle, Kühlraum“, ruft jemand. „Machen Sie schnell, mir friert der Hörer an!“",
+     "Es hebt niemand ab. „Das war auch nicht meine Nummer“, sagt Hedda zufrieden."
+    ]
+   },
+   "funde": {}
   }
  ],
  "schluesse": [

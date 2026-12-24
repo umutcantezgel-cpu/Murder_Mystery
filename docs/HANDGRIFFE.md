@@ -35,9 +35,9 @@ Eine neue Art braucht außerdem eine Schublade im Rätselkabinett, siehe `docs/K
 | Feld | Bedeutung |
 | --- | --- |
 | `titel`, `auftrag`, `ende` | Überschrift, ein Satz, Text auf der letzten Karte (darf fehlen) |
-| `grund` | `schreibtisch`, `dielen`, `parkett`, `teppich`, `laeufer`, `erde`, `gras`, `stein`, `pflaster`, `fliesen`, `sand`, `schnee`, `asphalt`, `samt`, `leinen`, `metall`, `papier`, `kork`, `wasser`; als Ort: `fenster`, `eisfenster`, `fensterplatz` (Fenster mit Teppich davor), `klavier`, `schreibmaschine`, `schrank`, `regal`, `wand`, `uhrkasten`, `muenztelefon` |
+| `grund` | `schreibtisch`, `dielen`, `parkett`, `teppich`, `laeufer`, `erde`, `gras`, `stein`, `pflaster`, `fliesen`, `sand`, `schnee`, `asphalt`, `samt`, `leinen`, `metall`, `papier`, `kork`, `wasser`; als Ort: `fenster`, `eisfenster`, `fensterplatz` (Fenster mit Teppich davor), `klavier`, `schreibmaschine`, `schrank`, `regal`, `wand`, `uhrkasten`, `muenztelefon`, `sessel`, `steintuer`, `tor`, `kessel`, `hutschachtel`, `nische`, `liegestuhl`, `untermregal` |
 | `grundfarbe` | andere Farbe für den Grund (bei Fenster, Schrank und Regal: das Holz) |
-| `rahmen` | `schublade`, `koffer`, `kiste`, `grube`, `kamin`, `ofen`, `handschuhfach` |
+| `rahmen` | `schublade`, `koffer`, `kiste`, `grube`, `kamin`, `ofen`, `handschuhfach`, `eimer` (oval mit Henkeln, von oben), `dose` (ohne Henkel) |
 | `licht` | `dunkel`: man sieht nur im Kegel der Lampe |
 | `belag` | `staub`, `sand`, `asche`, `schnee`, `erde`, `gras` (Moos auf Stein): muss weggepinselt werden |
 | `funde` | was man findet, siehe unten |
@@ -51,6 +51,10 @@ Einheiten von der Mitte aus, etwa ein Tropfen auf einem Deckel) und `sicht`: `of
 Streiflicht), `uv` (nur unter UV-Licht), `pinsel` (unter dem Belag). Die Werkzeuge
 in der Leiste ergeben sich daraus.
 
+Mit `lampe` wird ein Abdruck zur Vertiefung im Streiflicht. Was wirklich daliegt (Schlüssel, Zettel) oder eigene
+Farbe hat (Eis, Fleck, Pulver, in den Fundstücken `eben: true`), sieht im Licht aus wie es selbst. Ziehen oder langes
+Drücken an einem Fund gilt wie Antippen.
+
 Im `regal`, im `schrank` und auf der Bank am Fenster stehen die Dinge von selbst
 richtig: Jedes rutscht auf das nächste Brett unter seinem Punkt, auch nach dem
 Wegschieben. Im `schrank` hängen `mantel` und `pelzmantel` an der Stange und gleiten
@@ -59,7 +63,7 @@ Fensterglas klebt (`sprung`, `eisriegel`), bleibt, wo es ist. Eine Szene ansehen
 `SZENEN='content/handgriffe/nachtexpress.json|Im Klavier' flutter test tool/bild/nahaufnahme_bogen_test.dart`
 (`HOCH=1` für das Handy).
 
-`was` ist eins von: `blatt`, `ahornblatt`, `laub`, `zweig`, `bluete`, `feder`, `kiesel`, `erdklumpen`, `samen`, `muschel`, `skarabaeus`, `tonscherbe`, `papyrus`, `pinsel`, `spachtel`, `tasse`, `tasse_leer`, `teller`, `loeffel`, `brieföffner`, `schere`, `garnrolle`, `kerze`, `wachs`, `glassplitter`, `scherbe`, `schraube`, `zahnrad`, `draht`, `gluehbirne`, `filmrolle`, `tonband`, `mikrofon`, `lampe`, `seil`, `tuch`, `kissen`, `schachtel`, `knopf`, `haar`, `faden`, `stofffetzen`, `schluessel`, `schluesselbund`, `muenze`, `ring`, `ohrring`, `perle`, `kette`, `uhr`, `armbanduhr`, `brille`, `handschuh`, `taschentuch`, `streichholz`, `streichholzschachtel`, `lippenstift`, `spiegel`, `kamm`, `flaeschchen`, `pille`, `nadel`, `krawattennadel`, `geldschein`, `zettel`, `halbblatt`, `brief`, `umschlag`, `telegramm`, `zeitung`, `papiere`, `foto`, `karte`, `fahrkarte`, `buch`, `notizbuch`, `fuellfeder`, `bleistift`, `tintenfass`, `stempel`, `siegel`, `schattenriss`, `schuhabdruck`, `absatzabdruck`, `pfotenabdruck`, `fingerabdruck`, `handabdruck`, `fleck`, `tassenrand`, `kratzer`, `staubrand`, `schleifspur`, `reifenspur`, `durchdruck`, `pulver`, `maske`, `buendel`, `tonkassette`, `stimmgabel`, `spinnwebe`, `schatulle`, `brot`, `eis`, `kohle`, `brandrest`, `leuchter`, `torte`, `sicherung`, `sicherung_durch`, `heissluftpistole`, `kuvert`, `siegelring`, `schnupftuch`, `zimtstange`, `scheit`, `splitter`, `topfdeckel`, `halbe_pfanne`, `sonnenanhaenger`, `stecker`, `farbband`, `pelz`, `sack`, `muellsack`, `buegel`, `karton`, `filmdose`, `filmkamera`, `brautstrauss`, `stiftstummel`, `perueckennadel`, `klebeband`, `fliege`, `pailletten`, `theaterdolch`, `peruecke`, `holzkopf`, `anhaenger`, `kruemel`, `plan`, `eisflaeche`, `socken`, `drahtbaum`, `preisschild`, `einmachglas`, `gartenzwerg`, `wurzel`, `spaten`, `fingerhut`, `angelfliege`, `glocke`, `pflanzschild`, `tomate`, `blumentopf`, `rose`, `giesskanne`, `pokal`, `siegellack`, `siegelmasse`, `farbstrich`, `mondsiegel`, `teedose`, `kamelbild`, `ladenschild`, `stulle`, `schachfigur`, `stroh`, `glasstein`, `quaste`, `radiergummi`, `silberhammer`, `blechdose`, `kartenrolle`, `hutschleife`, `tonkrug`, `dattel`, `eisbecher`, `teeblaetter`, `seidenpapier`, `handy`, `eulenhandy`, `beschlag`, `schokolade`, `knieabdruck`, `cordabdruck`, `muenzschatulle`, `messingdaumen`, `schal`, `saege`, `notentuch`, `aushang`, `scherenstufe`, `zinnsoldat`, `stiefel`, `pendel`, `motte`, `inschrift`, `stollen`, `basilikum`, `bohne`, `donnerblech`, `eisriegel`, `erbsensieb`, `erdbeere`, `herzbube`, `kieskiste`, `kokosnuss`, `lineal`, `loewenzahn`, `mantel`, `moehre`, `pelzmantel`, `salat`, `schildkroete`, `silberkasten`, `sprung`, `staerkebeutel`, `staubstreifen`, `teetasse`, `tuerchen`, `waesche`, `wasserschuessel`, `windmaschine`, `zellophan`, `zwiebel`, `zahlenschloss`, `hammerdruck`, `rotpinsel`, `wollmaus`, `koffergriff`, `reissverschluss`, `schlossblech`, `steckdose`, `jukebox`, `weste`, `schuerze`.
+`was` ist eins von: `blatt`, `ahornblatt`, `laub`, `zweig`, `bluete`, `feder`, `kiesel`, `erdklumpen`, `samen`, `muschel`, `skarabaeus`, `tonscherbe`, `papyrus`, `pinsel`, `spachtel`, `tasse`, `tasse_leer`, `teller`, `loeffel`, `brieföffner`, `schere`, `garnrolle`, `kerze`, `wachs`, `glassplitter`, `scherbe`, `schraube`, `zahnrad`, `draht`, `gluehbirne`, `filmrolle`, `tonband`, `mikrofon`, `lampe`, `seil`, `tuch`, `kissen`, `schachtel`, `knopf`, `haar`, `faden`, `stofffetzen`, `schluessel`, `schluesselbund`, `muenze`, `ring`, `ohrring`, `perle`, `kette`, `uhr`, `armbanduhr`, `brille`, `handschuh`, `taschentuch`, `streichholz`, `streichholzschachtel`, `lippenstift`, `spiegel`, `kamm`, `flaeschchen`, `pille`, `nadel`, `krawattennadel`, `geldschein`, `zettel`, `halbblatt`, `brief`, `umschlag`, `telegramm`, `zeitung`, `papiere`, `foto`, `karte`, `fahrkarte`, `buch`, `notizbuch`, `fuellfeder`, `bleistift`, `tintenfass`, `stempel`, `siegel`, `schattenriss`, `schuhabdruck`, `absatzabdruck`, `pfotenabdruck`, `fingerabdruck`, `handabdruck`, `fleck`, `tassenrand`, `kratzer`, `staubrand`, `schleifspur`, `reifenspur`, `durchdruck`, `pulver`, `maske`, `buendel`, `tonkassette`, `stimmgabel`, `spinnwebe`, `schatulle`, `brot`, `eis`, `kohle`, `brandrest`, `leuchter`, `torte`, `sicherung`, `sicherung_durch`, `heissluftpistole`, `kuvert`, `siegelring`, `schnupftuch`, `zimtstange`, `scheit`, `splitter`, `topfdeckel`, `halbe_pfanne`, `sonnenanhaenger`, `stecker`, `farbband`, `pelz`, `sack`, `muellsack`, `buegel`, `karton`, `filmdose`, `filmkamera`, `brautstrauss`, `stiftstummel`, `perueckennadel`, `klebeband`, `fliege`, `pailletten`, `theaterdolch`, `peruecke`, `holzkopf`, `anhaenger`, `kruemel`, `plan`, `eisflaeche`, `socken`, `drahtbaum`, `preisschild`, `einmachglas`, `gartenzwerg`, `wurzel`, `spaten`, `fingerhut`, `angelfliege`, `glocke`, `pflanzschild`, `tomate`, `blumentopf`, `rose`, `giesskanne`, `pokal`, `siegellack`, `siegelmasse`, `farbstrich`, `mondsiegel`, `teedose`, `kamelbild`, `ladenschild`, `stulle`, `schachfigur`, `stroh`, `glasstein`, `quaste`, `radiergummi`, `silberhammer`, `blechdose`, `kartenrolle`, `hutschleife`, `tonkrug`, `dattel`, `eisbecher`, `teeblaetter`, `seidenpapier`, `handy`, `eulenhandy`, `beschlag`, `schokolade`, `knieabdruck`, `cordabdruck`, `muenzschatulle`, `messingdaumen`, `schal`, `saege`, `notentuch`, `aushang`, `scherenstufe`, `zinnsoldat`, `stiefel`, `pendel`, `motte`, `inschrift`, `stollen`, `basilikum`, `bohne`, `donnerblech`, `eisriegel`, `erbsensieb`, `erdbeere`, `herzbube`, `kieskiste`, `kokosnuss`, `lineal`, `loewenzahn`, `mantel`, `moehre`, `pelzmantel`, `salat`, `schildkroete`, `silberkasten`, `sprung`, `staerkebeutel`, `staubstreifen`, `teetasse`, `tuerchen`, `waesche`, `wasserschuessel`, `windmaschine`, `zellophan`, `zwiebel`, `zahlenschloss`, `hammerdruck`, `rotpinsel`, `wollmaus`, `koffergriff`, `reissverschluss`, `schlossblech`, `steckdose`, `jukebox`, `weste`, `schuerze`, `panzerhandschuh`, `harke`, `lautsprecher`, `staubklinge`, `staubkreis`, `staubhammer`.
 
 ## `abdruck`: Fingerabdruck sichern und zuordnen
 
@@ -291,6 +295,7 @@ groß im Bild und lebt, ihr Gesicht gehört zum Rätsel. Die Szene steht wie die
 | `schritte` | 2 oder 3, siehe unten |
 | `fund`, `fundfarbe` | was sie herzeigt, falls die Wahl eine Suche ist (ein Wort aus der Liste oben): steht nachher auf dem Ergebnisblatt, sonst das Notizbuch |
 | `satz` | womit sie am Ende zu erzählen anfängt. Die Aussage selbst steht erst auf der Karte danach |
+| `schlussmiene` | ihr Gesicht bei diesem Satz, sonst `freundlich` |
 
 | `art` | Was man tut | Felder |
 | --- | --- | --- |
@@ -599,6 +604,219 @@ zählt die nächste Gruppe mit, und der Zeiger rückt vor. Danebengeklopft fäll
 | `titel`, `auftrag`, `ende`, `id`, `hilfen` | wie oben |
 | `von` | bei welcher Zahl es losgeht; sie sinkt mit jedem richtigen Schlag um eins |
 | `zaehler` | je Gruppe `bild` (`tuer`, `fenster` oder `lautsprecher`), `zahl` (was sie am Anfang ruft), `text` (wenn sie mitzählt) und `raus` (wenn sie herausfällt) |
+
+## `waehlscheibe`: eine Nummer erraten und wählen
+
+Ein altes Telefon und ein Zettel, auf dem die Nummer umschrieben ist („Zwei Türme, vier Ecken, ein Herr, null
+Geduld“). Finger ins Loch, drehen bis zum Anschlag, loslassen; die Scheibe schnurrt zurück. Antippen und die
+Zifferntasten gehen auch. Ein Druck auf die Gabel oder die Rücktaste fängt von vorn an. Wer sich verwählt, hat
+jemand anderen am Apparat.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `titel`, `auftrag`, `ende`, `id`, `hilfen` | wie oben |
+| `nummer` | die Ziffern als Text, drei bis sechs |
+| `zettel` | Zeilen auf dem Zettel; aus ihnen muss die Nummer in beiden Sprachen hervorgehen |
+| `falsch` | wer abhebt, wenn die Nummer nicht stimmt, der Reihe nach |
+| `farbe` | `grau`, `schwarz`, `gruen`, `rot`, `elfenbein` |
+| `herz` | in das wievielte Kästchen jemand ein Herz gemalt hat (0: keines) |
+
+## `einschenken`: Kaffee und Tee
+
+Eine Kanne und eine bis sieben Tassen, im Schnitt gezeichnet, damit man sieht, wie es steigt. Kanne festhalten und
+nach unten ziehen: Sie neigt sich, und es läuft. Je leerer sie wird, desto weiter muss man sie neigen. Jede Tasse hat
+einen hellen Strich, bis dorthin soll sie voll sein. Ist sie zu voll, tippt man sie an und trinkt einen Schluck ab.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `titel`, `auftrag`, `ende`, `id`, `hilfen` | wie oben |
+| `tassen` | `id`, `name` (Schild davor, darf fehlen), `ziel` (0.2 bis 0.95, eins ist der Rand), `text`, wenn sie stimmt |
+| `was` | `kaffee` (sonst) oder `tee` |
+| `kalt` | `true`: dunkler Tee, und es dampft nicht |
+| `gefaess` | `glas` für geschwungene Teegläser, `glaeschen` für eine Probe, sonst Becher |
+| `kanne`, `farbe` | `glas` oder Blech in `creme`, `blau`, `gruen`, `messing`, `silber` |
+| `tassen_farbe` | dieselben Farben für die Becher |
+| `ort` | `diner` (Kacheln), `stube` (Holzwand), sonst eine Kantine |
+| `uhr` | eine Küchenuhr an der Wand, `"20:10"` |
+| `verschuettet` | was jemand sagt, wenn etwas danebengeht |
+
+## `zwinkern`: im Fernsehstudio die Leiche spielen
+
+Man sitzt im Ohrensessel und sieht durch die eigenen Lider auf Kamera und Lampen. Die Augen werden trocken, die Lider
+schwer, und wer zu lange wartet, blinzelt von selbst. Tippen heißt blinzeln. Drei Lämpchen zählen an, dann brennt das
+rote Licht: Von da an blinzelt eine Leiche nicht mehr. Also im letzten Augenblick davor. Der Bogen um das Rotlicht
+zeigt, wie lange es noch dauert, die Filmbilder unten, was schon im Kasten ist.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `titel`, `auftrag`, `ende`, `id`, `hilfen` | wie oben |
+| `leute` | zwei Kennungen, die neben der Kamera stehen und zusehen |
+| `einstellungen` | `sek` (bis 6.5), `stoert` (`staub`, `fliege` oder nichts), `text` zu Beginn, `gut` danach |
+| `schnitt` | was jemand sagt, wenn die Leiche geblinzelt hat, der Reihe nach |
+
+## `bilderschrift`: mit der Laterne vor der Grabwand
+
+Eine Wand voller Bilderschrift im Dunkeln. Der Finger führt eine Sturmlaterne, ihr Licht streift über die Wand, und je
+nachdem, wo sie hängt, liegt eine andere Kante im Schatten. Antippen heißt: Das ist es. Manche Zeichen liegen unter
+Staub, den wischt man weg. Ein Fund bekommt einen Kringel aus Kreide.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `titel`, `auftrag`, `ende`, `id`, `hilfen` | wie oben |
+| `wand` | die Zeichen der Reihe nach, mit Komma und ohne Leerzeichen, `*` dahinter: unter Staub; 48 passen auf Handy und PC |
+| `gesucht` | welches Zeichen man sucht |
+| `zeichen` | `id` und `text`: was einem einfällt, wenn man ein falsches antippt |
+| `funde` | was man beim ersten, zweiten, dritten Fund denkt |
+
+Welche Zeichen es gibt, steht in `Bilderschrift.arten` (`lib/handgriffe/bild/bilderschrift.dart`).
+
+## `zwerge`: zwölf Gartenzwerge und ihre Schilder
+
+Ein Regal im Geräteschuppen, darin eingezogene Gartenzwerge. Unten liegen ihre Schilder, eines ist zu lesen. Man tippt
+den Zwerg an, zu dem es passt, oder zieht es hin. Antippen des Schilds legt es nach hinten. Was sie angestellt haben,
+sieht man ihnen an, manchmal nur an der Nummer auf ihrem Fuß.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `titel`, `auftrag`, `ende`, `id`, `hilfen` | wie oben |
+| `zwerge` | `id` (was er tut), `nr` (auf dem Fuß), `text` (sein Schild), `gut` (wenn es wieder hängt) |
+| `falsch` | was man denkt, wenn es nicht passt, der Reihe nach |
+
+Welche Zwerge es gibt, steht in `Zwergenbild.arten` (`lib/handgriffe/bild/zwerge.dart`).
+
+## `trocknen`: ein nasser Hut vor dem Ofen
+
+Ein Glockenhut hängt an einem Haken vor dem offenen Ofen, draußen zieht die Nacht vorbei. Man zieht daran, und er dreht
+sich. Die Seite am Feuer trocknet, die dunklen sind noch nass. Bleibt eine trockene Seite zu lange vorn, riecht es, und
+wer kreiselt, macht nur Wind. In Kurven dreht er sich von allein weiter. Kleiner wird er in jedem Fall: Unten auf dem
+Bord stehen eine Dame aus Holz, eine Puppe, eine Katze und ein Ei, und er sitzt immer dort, wo er gerade noch passt.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `titel`, `auftrag`, `ende`, `id`, `hilfen` | wie oben |
+| `brenzlig` | was jemand sagt, wenn es angebrannt riecht, der Reihe nach |
+| `kleiner` | wenn er der Dame, der Puppe, der Katze nicht mehr passt |
+
+## `tragen`: zu zweit eine Torte tragen
+
+Man hat das eine Ende des Bretts in den Händen, am anderen geht jemand rückwärts und sagt an, was kommt. Dazwischen
+steht eine Torte mit drei Stockwerken. In Kurven rutscht sie nach außen, auf Stufen hin und her, in der Tür ist wenig
+Platz. Man kippt das Brett und hält dagegen. Kommt sie an den Rand, bleiben alle stehen, und das Stück beginnt von vorn,
+jedes Mal ein wenig langsamer.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `titel`, `auftrag`, `ende`, `id`, `hilfen` | wie oben |
+| `mit` | wer das andere Ende hält |
+| `weg` | je Stück `art` (`gerade`, `links`, `rechts`, `stufe`, `tuer`, `beine`), `sek` und `text` |
+| `rutscht` | was jemand sagt, wenn sie an den Rand gerutscht ist, der Reihe nach |
+
+## `kurve`: ein Temperaturschreiber
+
+Ein Kästchen mit einer Papierrolle, auf der eine Nadel Tag und Nacht aufzeichnet, wie warm es ist. Man zieht das Papier
+nach oben (oder dreht am Rad), dann läuft die Zeit zurück. Auf Zetteln steht, was an diesem Tag geschah, einer nach dem
+anderen. Man sucht die Stelle, an der die Kurve so aussieht, und tippt darauf: Dort steckt dann ein Fähnchen.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `titel`, `auftrag`, `ende`, `id`, `hilfen` | wie oben |
+| `von`, `bis` | Anfang und Ende des Streifens in Stunden seit der ersten Mitternacht (31 ist sieben Uhr früh am zweiten Tag) |
+| `ruhig` | von wann an die Linie wie am Lineal läuft (sonst 22.5) |
+| `merkmale` | `id`, `art` (`dellen`, `tal`, `krakel`, `stufe`, `absturz`), `um`, `lang`, `tief` (bis etwa 0.5), `n` für die Zahl der Dellen, `name` für das Fähnchen, `text` für den Zettel, `gut` für den Fund. Ohne `text` wird die Stelle nicht gesucht, `gut` steht dann da, wenn jemand darauf tippt |
+| `falsch` | was man denkt, wenn an der Stelle nichts ist, der Reihe nach |
+
+## `sicherungen`: ein alter Sicherungskasten
+
+Drehschalter mit Schildern, eine Anzeige mit Nadel und eine Sicherung aus Porzellan. Niemand sagt, was wie viel Strom
+braucht: Man schaltet ein und sieht auf die Nadel. Steht sie zu lange im orangen Feld, knallt es, alles wird dunkel, und
+man dreht mit dem Finger eine neue Sicherung hinein. Geschafft ist es, wenn die verlangte Zahl von Dingen läuft und hält.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `titel`, `auftrag`, `ende`, `id`, `hilfen` | wie oben |
+| `grenze` | so viel hält die Sicherung aus |
+| `anzahl` | so viele Dinge sollen am Ende laufen; es muss genau eine Lösung geben |
+| `verbraucher` | bis sechs: `id` (zugleich das Bild auf dem Schild: `kette`, `kessel`, `kuehlschrank`, `treppe`, `strahler`, `verstaerker`), `name`, `braucht`, `text` beim ersten Einschalten |
+| `knall` | was geschieht, wenn sie durchbrennt, der Reihe nach |
+
+## `taschenuhr`: eine Uhr aufmachen
+
+Eine silberne Taschenuhr von hinten und ein Taschentuch daneben. Krone herausziehen, Deckel an der Kerbe aufhebeln, die
+Feder am Sperrrad Klick für Klick entspannen, drei Schrauben lösen, das Werk auf das Taschentuch legen. Niemand sagt die
+Reihenfolge, man fasst an und merkt es. Wer an der Feder zu schnell dreht, verliert ein Stück. Antippen geht überall auch.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `titel`, `auftrag`, `ende`, `id`, `hilfen` | wie oben |
+| `anfang` | was geschieht, sobald man sie anfasst |
+| `schritte` | zu `krone`, `deckel`, `feder`, `schrauben`, `werk`: `text` (der Zettel, kommt als Tipp) und `gut` |
+| `zufrueh` | was jemand sagt, wenn `deckel`, `schrauben` oder `werk` noch nicht dran sind, und bei `eile` |
+
+## `kochen`: ein Rezept, das niemand richtig verrät
+
+Topf, Eimer oder Schüssel auf dem Feuer, daneben die Zutaten durcheinander. Man nimmt, was als Nächstes hineingehört, und
+macht es von Hand. Gerührt wird im Kreis, bis die Schlieren verschwunden sind, zu schnell spritzt es, zu lange still brennt
+es an. Beim Zwiebelschneiden kommen die Tränen, dann sieht man eine Weile nichts. Antippen geht überall auch.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `titel`, `auftrag`, `ende`, `id` | wie oben |
+| `gefaess`, `ort` | `topf`, `eimer`, `schuessel` und `kueche`, `zelt`, `grabung` |
+| `feuer` | `true`: Wer sechs Sekunden nicht rührt, dem setzt es an |
+| `schritte` | das Rezept in der richtigen Reihenfolge, `mit: true` heißt gleichzeitig mit dem vorigen |
+| `anfang`, `tipps`, `rufe` | was zuerst dasteht, die Tipps der Reihe nach, und was jemand bei `eile`, `erst`, `brennt`, `weint`, `nachsehen`, `spaeter` sagt |
+
+Ein Schritt hat `id` (davon hängt das Bild ab: `zwiebeln`, `kurkuma`, `linsen`, `wasser`, `zitrone`, `koriander`, `harz`,
+`pulver`, `oel`, `mehl`, `tuch`, `platte`, `deckel`), `name`, `text`, `gut`, `frueh` und eine `tat`:
+
+| `tat` | Was man tut |
+| --- | --- |
+| `schneiden` | auf dem Brett klein schneiden, `anzahl` Zwiebeln zu je vier Schnitten |
+| `hinein` | hineinfallen lassen |
+| `streuen`, `giessen`, `pressen` | über dem Topf schütteln, kippen, ausdrücken |
+| `ruehren`, `kneten` | ein eigener Schritt ohne Zutat, `runden` weit; jede andere Zutat kann danach auch `runden` haben und mit `tempo` langsamer gerührt werden wollen (Runden je Sekunde) |
+| `formen` | `anzahl` Fladen auf die Platte legen |
+| `deckel` | zudecken und `sek` Sekunden nicht nachsehen |
+
+Neue Zutat: Bild in `Kochbild.ding`, Farbe in `Kochstoff.alle` (`lib/handgriffe/bild/kochstelle.dart`).
+
+## `maschine`: etwas Altes in Gang setzen
+
+Eine Maschine von vorn, jedes Teil lässt sich so bewegen, wie es aussieht. Die Reihenfolge verrät ein Schild oder ein
+Zuruf, meistens nicht ganz. Was noch nicht dran ist, klemmt, und jemand sagt etwas dazu. Antippen geht überall auch.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `titel`, `auftrag`, `ende`, `id` | wie oben |
+| `bild` | `notstrom` (nur mit Taschenlampe: `hahn`, `klappe`, `kurbel`, `hebel`), `seilbahn` (`riegel`, `glocke`, `bremse`), `aufzug` (`kurbel`, `welle`, `bremse`, `tuer`) |
+| `wer` | wer im `aufzug` steckt |
+| `schritte` | der Reihe nach: `id`, `teil` (sonst gilt `id`), `art`, `text`, `gut`, `frueh` |
+| `anfang`, `tipps`, `rufe` | was zuerst dasteht, die Tipps der Reihe nach, und was jemand bei `eile`, `laeuten`, `lahm`, `ungeduld`, `zukurz`, `zuweit`, `spaeter` sagt |
+
+| `art` | Was man tut |
+| --- | --- |
+| `ziehen` | bis `nach` (1 oder 0) schieben; mit `langsam: true` rutscht es zurück, wenn man reißt |
+| `drehen`, `kurbeln` | `mal` Umdrehungen; mit `kraeftig: true` zählt nur, was Schwung hat, und Loslassen fängt von vorn an |
+| `laeuten` | `mal` am Seil ziehen, mit Pause dazwischen |
+| `warten` | `sek` Sekunden nichts anfassen; heißt der Schritt `antwort`, läutet es dabei dreimal zurück |
+| `halten` | es fährt und zählt, solange die Bremse offen ist; bei `bei` muss sie zu sein, ein paar Zähler auf oder ab |
+
+Neue Maschine: eine Klasse wie `Notstrom` in `lib/handgriffe/bild/`, mit `teile` für hoch und quer, und eine Zeile in
+`Maschinenbild.von`.
+
+## `regler`: ein schwerer Regler am Mischpult
+
+Schwarzes Blech, weiße Griffe, ein beleuchtetes Zeigerinstrument und eine Uhr. Man schiebt den Regler ganz rechts
+hoch. Er geht schwer und kommt nur langsam nach. Am anderen Ende atmet jemand, mal lauter, mal leiser, und die Nadel
+atmet mit. Steht sie im Grünen, wenn der Sekundenzeiger oben ankommt, ist es geschafft; sonst läuft er noch einmal an.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `titel`, `auftrag`, `ende`, `id`, `hilfen` | wie oben |
+| `schilder` | Beschriftung der Regler, kurz (Zahlen); der letzte ist der richtige |
+| `hoert` | was man hört, sobald er offen ist |
+| `pfeift` | was bei zu viel geschieht |
+| `nochmal` | was jemand sagt, wenn der Zeiger oben ist und die Nadel nicht im Grünen steht |
 
 ## `vermittlung`: eine alte Telefonvermittlung
 

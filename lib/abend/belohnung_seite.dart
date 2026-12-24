@@ -98,7 +98,9 @@ class _BelohnungSeiteState extends State<BelohnungSeite> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => MZurueck(onZurueck: _zurDetektei, child: _seite(context));
+
+  Widget _seite(BuildContext context) {
     final l = L.of(context);
     final a = _abschluss;
     return AkteThema(

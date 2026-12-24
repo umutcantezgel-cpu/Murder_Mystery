@@ -10611,6 +10611,220 @@ class LEn extends L {
       'Turn the crank, always clockwise.';
 
   @override
+  String get handgriff_regler_hilfe =>
+      'Push the fader on the far right up slowly.';
+
+  @override
+  String get handgriff_regler_pfeift =>
+      'Too far! It’s whistling. Pull back a little.';
+
+  @override
+  String get handgriff_regler_nochmal =>
+      'The needle wasn’t in the green. Once more, nice and calmly.';
+
+  @override
+  String get handgriff_regler_tipp =>
+      'Up to the middle, then hold it steady. The needle should stay in the green.';
+
+  @override
+  String get handgriff_waehlen_hilfe =>
+      'Finger in the hole, turn it to the stop, let go.';
+
+  @override
+  String get handgriff_waehlen_anschlag =>
+      'Turn it right to the stop, or it doesn’t count.';
+
+  @override
+  String get handgriff_waehlen_falsch =>
+      'Wrong number. Read the note once more.';
+
+  @override
+  String get handgriff_einschenken_hilfe =>
+      'Hold the pot and pull down to tilt it. Fill each cup up to the line.';
+
+  @override
+  String get handgriff_einschenken_daneben =>
+      'That missed. Good thing there’s a cloth lying there.';
+
+  @override
+  String get handgriff_einschenken_voll =>
+      'Too full! Tap the cup and sip a little off.';
+
+  @override
+  String get handgriff_einschenken_tipp =>
+      'Up to the bright line, and then let go in time.';
+
+  @override
+  String get handgriff_zwinkern_hilfe =>
+      'Tap to blink. Just not while the red light is on.';
+
+  @override
+  String get handgriff_zwinkern_schnitt =>
+      'Cut! The corpse blinked. Once more from the top.';
+
+  @override
+  String get handgriff_zwinkern_tipp =>
+      'Blink at the very last moment, on the third little lamp.';
+
+  @override
+  String get handgriff_wandschrift_hilfe =>
+      'Drag the lantern across the wall. Tap what you are looking for.';
+
+  @override
+  String get handgriff_wandschrift_staub =>
+      'There is dust on it. Wipe it off with your finger.';
+
+  @override
+  String get handgriff_wandschrift_falsch => 'That isn’t it. Look closely.';
+
+  @override
+  String get handgriff_wandschrift_tipp =>
+      'Somewhere around here. Look closely.';
+
+  @override
+  String handgriff_wandschrift_stand(int n, int alle) {
+    return '$n of $alle';
+  }
+
+  @override
+  String get handgriff_zwerge_hilfe =>
+      'Tap the gnome the sign belongs to. Tap the sign for the next one.';
+
+  @override
+  String get handgriff_zwerge_falsch =>
+      'That isn’t his. He smiles all the same.';
+
+  @override
+  String get handgriff_trocknen_hilfe =>
+      'Drag the hat to turn it. The dark sides are still wet.';
+
+  @override
+  String get handgriff_trocknen_brenzlig =>
+      'Something is scorching. Keep turning, quickly!';
+
+  @override
+  String get handgriff_trocknen_tipp =>
+      'Wettest side to the fire. Don’t wait too long, and don’t spin it.';
+
+  @override
+  String get handgriff_tragen_hilfe =>
+      'Drag left or right to tilt the board. The cake slides that way.';
+
+  @override
+  String get handgriff_tragen_rutscht =>
+      'Stop! It’s slipping. Everybody stand still.';
+
+  @override
+  String get handgriff_tragen_tipp =>
+      'You get some help for a moment. Small movements, and early.';
+
+  @override
+  String get handgriff_kurve_hilfe =>
+      'Drag the paper up and the night runs backwards. Tap the place the note is talking about.';
+
+  @override
+  String get handgriff_kurve_anders =>
+      'Something happened here, too. But not that.';
+
+  @override
+  String get handgriff_sicherungen_hilfe =>
+      'Tap a switch and watch the needle. In the orange zone the fuse gets hot.';
+
+  @override
+  String get handgriff_sicherungen_knall => 'Bang. Screw in a new fuse.';
+
+  @override
+  String get handgriff_sicherungen_drehen =>
+      'Drag in a circle around the fuse. First the old one out, then the new one in.';
+
+  @override
+  String get handgriff_taschenuhr_hilfe =>
+      'Take hold of whatever comes first. Then pull, pry or turn in circles, always anticlockwise.';
+
+  @override
+  String get handgriff_taschenuhr_zufrueh =>
+      'Not yet. Something else comes first.';
+
+  @override
+  String get handgriff_taschenuhr_eile => 'Slower. Click by click.';
+
+  @override
+  String get handgriff_kochen_hilfe =>
+      'Take whatever goes in first and bring it to the pot. Tapping works too.';
+
+  @override
+  String get handgriff_kochen_schneiden =>
+      'Draw the knife downwards, cut by cut.';
+
+  @override
+  String get handgriff_kochen_ruehren => 'Stir in circles. Not too fast.';
+
+  @override
+  String get handgriff_kochen_kneten =>
+      'Push the dough away in long strokes, each time in a different direction.';
+
+  @override
+  String get handgriff_kochen_formen =>
+      'Lay the flat loaves side by side on the hot plate.';
+
+  @override
+  String get handgriff_kochen_spaeter => 'That comes later.';
+
+  @override
+  String get handgriff_kochen_erst => 'Stir first.';
+
+  @override
+  String get handgriff_kochen_erst_kneten => 'Knead first.';
+
+  @override
+  String get handgriff_kochen_eile => 'Slower. It\'s splashing.';
+
+  @override
+  String get handgriff_kochen_brennt => 'Stir! It\'s sticking.';
+
+  @override
+  String get handgriff_kochen_weint =>
+      'You can\'t see a thing. Wait until the tears have dried.';
+
+  @override
+  String get handgriff_kochen_nachsehen => 'No peeking.';
+
+  @override
+  String handgriff_kochen_naechstes(String was) {
+    return 'Next: $was.';
+  }
+
+  @override
+  String get handgriff_maschine_hilfe =>
+      'Take hold of a part and move it the way it wants to go. Tapping works too.';
+
+  @override
+  String get handgriff_maschine_spaeter =>
+      'Not yet. Something else comes first.';
+
+  @override
+  String get handgriff_maschine_eile =>
+      'Slowly. This thing is older than you are.';
+
+  @override
+  String get handgriff_maschine_laeuten => 'One at a time.';
+
+  @override
+  String get handgriff_maschine_lahm =>
+      'Put your back into it, and don\'t let go.';
+
+  @override
+  String get handgriff_maschine_ungeduld => 'Hands off. Now you have to wait.';
+
+  @override
+  String get handgriff_maschine_zukurz =>
+      'Too soon. It is still hanging in mid-air.';
+
+  @override
+  String get handgriff_maschine_zuweit =>
+      'Too late. It bumps and springs back.';
+
+  @override
   String get handgriff_schere_hilfe =>
       'Pick up the scissors, set them down at the start and guide them slowly along the line.';
 
@@ -12090,6 +12304,363 @@ class LEn extends L {
   }
 
   @override
+  String get zeitung_kw_richtig => 'Everything you have written is right.';
+
+  @override
+  String zeitung_kw_falsch(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n letters are wrong.',
+      one: 'One letter is wrong.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String zeitung_kw_gitter(int g, int n) {
+    return 'Crossword, $g of $n words solved';
+  }
+
+  @override
+  String zeitung_kw_stand(int g, int n) {
+    return '$g of $n words';
+  }
+
+  @override
+  String get zeitung_kw_buchstabe => 'Show a letter';
+
+  @override
+  String get zeitung_kw_pruefen => 'Check';
+
+  @override
+  String get zeitung_kw_quer => 'Across';
+
+  @override
+  String get zeitung_kw_runter => 'Down';
+
+  @override
+  String get zeitung_kw_davor => 'Previous clue';
+
+  @override
+  String get zeitung_kw_danach => 'Next clue';
+
+  @override
+  String zeitung_kw_laenge(int n) {
+    return '($n)';
+  }
+
+  @override
+  String get zeitung_kw_loesung => 'Hidden word';
+
+  @override
+  String get zeitung_kw_loeschen => 'Delete letter';
+
+  @override
+  String get zeitung_bild_original => 'Original';
+
+  @override
+  String get zeitung_bild_faelschung => 'Forgery';
+
+  @override
+  String zeitung_bild_stand(int g, int n) {
+    return '$g of $n differences';
+  }
+
+  @override
+  String get zeitung_bild_hilfe => 'Show roughly where';
+
+  @override
+  String get zeitung_titel => 'The Lantern';
+
+  @override
+  String get zeitung_motto => 'The paper for everyone still awake at night';
+
+  @override
+  String zeitung_nummer(int n) {
+    return 'Number $n';
+  }
+
+  @override
+  String get zeitung_preis => 'Price: a little time';
+
+  @override
+  String get zeitung_kurz => 'In brief';
+
+  @override
+  String get zeitung_detektei => 'From the agency';
+
+  @override
+  String get zeitung_rat => 'Miss Zwick advises';
+
+  @override
+  String get zeitung_wetter => 'The weather';
+
+  @override
+  String get zeitung_kw_titel => 'Crossword';
+
+  @override
+  String zeitung_kw_text(int n) {
+    return '$n words and one hidden word';
+  }
+
+  @override
+  String get zeitung_kw_weiter => 'Started. The pencil is still there.';
+
+  @override
+  String get zeitung_bild_titel => 'Original and forgery';
+
+  @override
+  String zeitung_bild_text(int n) {
+    return '$n things are wrong in the second picture.';
+  }
+
+  @override
+  String zeitung_bild_gefunden(int n) {
+    return 'You found all $n differences. Not much gets past you.';
+  }
+
+  @override
+  String get zeitung_scheine => 'Also today';
+
+  @override
+  String get zeitung_schein_fall => 'A small case, solved in ten minutes';
+
+  @override
+  String get zeitung_schein_nacht =>
+      'One house, one clock, one question: who was where?';
+
+  @override
+  String get zeitung_schein_runde => 'Five tasks, the same for everyone';
+
+  @override
+  String get zeitung_schein_da => 'Used for today';
+
+  @override
+  String get zeitung_anzeigen => 'Small ads';
+
+  @override
+  String get zeitung_anzeigen_text => 'Like one? Tap to cut it out.';
+
+  @override
+  String get zeitung_ausschneiden => 'Cut out';
+
+  @override
+  String get zeitung_loch => 'You cut an ad out here.';
+
+  @override
+  String get zeitung_mappe => 'Scrapbook';
+
+  @override
+  String zeitung_mappe_stand(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Scrapbook, $n ads',
+      one: 'Scrapbook, 1 ad',
+      zero: 'Scrapbook, still empty',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String zeitung_mappe_text(int n, int m) {
+    return '$n of $m ads from The Lantern, all cut out by hand.';
+  }
+
+  @override
+  String get zeitung_gestern => 'Yesterday’s solution';
+
+  @override
+  String get zeitung_gestern_dreh =>
+      'Yesterday’s solution is printed upside down. Tap to turn it.';
+
+  @override
+  String get zeitung_stapel => 'Still lying around';
+
+  @override
+  String get zeitung_heute => 'Today';
+
+  @override
+  String zeitung_stapel_stand(int n) {
+    return '$n of 2 puzzles solved';
+  }
+
+  @override
+  String get zeitung_zur_titelseite => 'Back to the front page';
+
+  @override
+  String zeitung_serie(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n days',
+      one: '1 day',
+    );
+    return 'Read $_temp0 in a row';
+  }
+
+  @override
+  String zeitung_teilen(String datum) {
+    return 'Mordakte, The Lantern of $datum:';
+  }
+
+  @override
+  String get zeitung_unter =>
+      'Fresh every day: a crossword, a picture puzzle and everything that went wrong in the old town.';
+
+  @override
+  String get zeitung_marke => 'Daily';
+
+  @override
+  String get zeitung_lesen => 'Read the paper';
+
+  @override
+  String get zeitung_gelesen => 'Read today';
+
+  @override
+  String get abzeichen_abonnent => 'Subscriber';
+
+  @override
+  String get abzeichen_abonnent_text =>
+      'Solve both puzzles in The Lantern on ten days.';
+
+  @override
+  String get abzeichen_schnipsel => 'Sharp Scissors';
+
+  @override
+  String get abzeichen_schnipsel_text =>
+      'Cut twenty five small ads out of The Lantern.';
+
+  @override
+  String get zeitung_bote_kanal => 'The daily paper';
+
+  @override
+  String get zeitung_bote_leer => 'A fresh edition is waiting at the door.';
+
+  @override
+  String get zeitung_bote_dazu => 'Crossword and picture puzzle are waiting.';
+
+  @override
+  String get zeitung_bote_titel => 'Shall the paper knock?';
+
+  @override
+  String get zeitung_bote_text =>
+      'One notification a day with the headline, never more.';
+
+  @override
+  String zeitung_bote_um(int n) {
+    return '$n:00';
+  }
+
+  @override
+  String get zeitung_bote_nie => 'Not at all';
+
+  @override
+  String get zeitung_bote_verboten =>
+      'Notifications are switched off for Mordakte. You can allow them in the settings of your device.';
+
+  @override
+  String get zeitung_bote_widget => 'Put it on the home screen';
+
+  @override
+  String get zeitung_krimi => 'The Weekly Mystery';
+
+  @override
+  String get zeitung_krimi_reihe => 'Frau Kiebitz takes a look';
+
+  @override
+  String zeitung_krimi_teil(int n) {
+    return 'Part $n of 7';
+  }
+
+  @override
+  String zeitung_krimi_weiter(String tag) {
+    return 'To be continued on $tag';
+  }
+
+  @override
+  String get zeitung_krimi_ende_heute => 'Today: the solution.';
+
+  @override
+  String get zeitung_krimi_tipp => 'My guess';
+
+  @override
+  String get zeitung_krimi_streichen => 'Cross out';
+
+  @override
+  String get zeitung_krimi_zurueck => 'Suspect again';
+
+  @override
+  String get zeitung_krimi_hilfe =>
+      'Cross out who cannot have done it. The sooner you guess right, the more stars you get.';
+
+  @override
+  String zeitung_krimi_getippt(String tag) {
+    return 'Your guess has stood since $tag. You can change it until Sunday.';
+  }
+
+  @override
+  String get zeitung_krimi_aufloesen => 'Read the solution';
+
+  @override
+  String get zeitung_krimi_erst => 'Make your guess first, then look.';
+
+  @override
+  String get zeitung_krimi_so_war_es => 'What really happened';
+
+  @override
+  String get zeitung_krimi_richtig => 'You were right';
+
+  @override
+  String get zeitung_krimi_falsch => 'Not quite';
+
+  @override
+  String zeitung_krimi_lohn(int n, String tag) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n stars',
+      one: 'One star',
+    );
+    return '$_temp0 for your office, guessed on $tag';
+  }
+
+  @override
+  String get zeitung_krimi_neu => 'A new case begins on Monday.';
+
+  @override
+  String zeitung_krimi_entlastet(String tag) {
+    return 'In the clear since $tag';
+  }
+
+  @override
+  String get zeitung_krimi_wars => 'This was the one';
+
+  @override
+  String get zeitung_krimi_stand_gestrichen => 'crossed out';
+
+  @override
+  String get zeitung_krimi_stand_tipp => 'your guess';
+
+  @override
+  String zeitung_krimi_teilen(String titel, String tag) {
+    return 'Mordakte, weekly mystery “$titel”: guessed right on $tag.';
+  }
+
+  @override
+  String get zeitung_bote_krimi_neu => 'A new weekly mystery begins today.';
+
+  @override
+  String get zeitung_bote_krimi_ende => 'Today you find out who did it.';
+
+  @override
+  String get abzeichen_kiebitz => 'Lapwing';
+
+  @override
+  String get abzeichen_kiebitz_text => 'Guessed five weekly mysteries right.';
+
+  @override
   String get ohr_tag => 'Tape of the Day';
 
   @override
@@ -12142,4 +12713,11 @@ class LEn extends L {
   String ohr_fund(int nr) {
     return 'Find $nr';
   }
+
+  @override
+  String get zeitung_schein_band => 'Listen in the dark: who is walking there?';
+
+  @override
+  String get ermittlung_zurueck_nochmal =>
+      'Go back once more to leave the chapter. Your progress is saved.';
 }

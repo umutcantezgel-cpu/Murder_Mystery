@@ -50,6 +50,18 @@ export const texte = {
       { id: 'buero', titel: 'Dein eigenes Büro', text: 'Mit jedem gelösten Fall verdienst du Sterne für Möbel, vom Ohrensessel bis zum Fernrohr. Richte die Detektei ein, wie sie dir gefällt, und Leute aus deinen Fällen kommen zu Besuch.', knopf: 'Ins Büro', alt: 'Ein warmes Zimmer mit Kamin, Aquarium und Christbaum, im Sessel sitzt die Spielfigur' },
       { id: 'puppenhaus', titel: 'Eine Puppe lügt', text: 'Sechs Zimmer, vier Uhrzeiten, eine Ausrede. In 96 Nächten knobelst du aus, wer es war, und jeden Tag kommt eine neue dazu. Oder du planst selbst eine und lässt deine Freunde rätseln.', knopf: 'Ins Puppenhaus', alt: 'Ein aufgeschnittenes Puppenhaus mit sechs Zimmern, darunter die Aussagen der Puppen' },
     ],
+    taeglich: {
+      titel: 'Jeden Tag etwas Neues',
+      text: 'Der Laternenbote bringt jeden Morgen ein Kreuzworträtsel, ein Suchbild und das Neueste aus der Altstadt. Im Wochenkrimi steht bis Samstag täglich eine Spur, am Sonntag die Auflösung.',
+      scheine: [
+        ['tagesfall', 'Fall des Tages', 'In zehn Minuten gelöst.'],
+        ['puppenhaus?tag=heute', 'Nacht des Tages', 'Sechs Zimmer, vier Uhrzeiten: Welche Puppe lügt?'],
+        ['kabinett?tag=heute', 'Runde des Tages', 'Fünf Aufgaben für die Finger aus dem Rätselkabinett.'],
+        ['ohrenzeuge?tag=heute', 'Band des Tages', 'Licht aus, Ohren auf: Wer geht da?'],
+      ],
+      knopf: 'Zeitung aufschlagen',
+      alt: 'Titelseite der Zeitung „Der Laternenbote“ mit Kreuzworträtsel, Suchbild, Wochenkrimi und Meldungen',
+    },
     ablaufTitel: 'Von der Dämmerung bis zum Morgen',
     ablauf: [
       { zeit: 'Am Abend', bild: 'rollen', titel: 'Rollen verteilen', text: 'Jede Person liest ihre Rolle verdeckt: wer sie ist, was sie weiß und was sie lieber für sich behält.', alt: 'Verdeckte Rollenvergabe: Das Handy geht reihum' },
@@ -114,6 +126,18 @@ export const texte = {
       { id: 'buero', titel: 'An office of your own', text: 'Every case you solve earns stars for furniture, from the wing chair to the telescope. Furnish the agency the way you like it, and people from your cases come to visit.', knopf: 'Go to the office', alt: 'A warm room with a fireplace, an aquarium and a Christmas tree, your character sitting in an armchair' },
       { id: 'puppenhaus', titel: 'One doll is lying', text: 'Six rooms, four hours, one excuse. In 96 nights you work out who did it, and a new night arrives every day. Or plan one yourself and let your friends puzzle over it.', knopf: 'Open the dollhouse', alt: 'A dollhouse cut open to show six rooms, with the statements of the dolls below' },
     ],
+    taeglich: {
+      titel: 'Something new every day',
+      text: 'Every morning The Lantern brings a crossword, a picture puzzle and the latest from the old town. The weekly mystery gives you one clue a day until Saturday, and the solution on Sunday.',
+      scheine: [
+        ['tagesfall', 'Case of the day', 'Solved in ten minutes.'],
+        ['puppenhaus?tag=heute', 'Night of the day', 'Six rooms, four hours: which doll is lying?'],
+        ['kabinett?tag=heute', 'Round of the day', 'Five hands-on tasks from the Puzzle Cabinet.'],
+        ['ohrenzeuge?tag=heute', 'Tape of the day', 'Lights off, ears open: who is walking there?'],
+      ],
+      knopf: 'Open the paper',
+      alt: 'Front page of the newspaper “The Lantern” with a crossword, a picture puzzle, the weekly mystery and short news',
+    },
     ablaufTitel: 'From dusk until morning',
     ablauf: [
       { zeit: 'In the evening', bild: 'rollen', titel: 'Hand out the roles', text: 'Everyone reads their role in secret: who they are, what they know and what they would rather keep quiet.', alt: 'Secret roles: the phone goes around the table' },

@@ -890,7 +890,8 @@
      "text": "Den Hörer abnehmen",
      "zeilen": [
       "Rüdiger ist mitgekommen. Er steht an der Tür, mit Albert unter dem Arm, und beide sehen aus, als wollten sie den Kopf einziehen."
-     ]
+     ],
+     "raetsel": "r_waehlen17"
     }
    ]
   },
@@ -3310,6 +3311,34 @@
      "s....n..Z"
     ],
     "ende": "Das Band reißt. Er bleibt stehen, mit einem roten Stück über dem Panzer, und sieht sich nach etwas zu essen um."
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_waehlen17",
+   "art": "handgriff",
+   "titel": "Am anderen Ende der Linie vier",
+   "text": [],
+   "hilfen": [
+    "Vier Angaben, vier Ziffern, der Reihe nach.",
+    "Linie vier, Haus neun, zwei Schwestern. Und die Gartenzwerge sind null."
+   ],
+   "geloest": [],
+   "szene": {
+    "titel": "Am anderen Ende der Linie vier",
+    "auftrag": "Sie steht im Telefonbuch. Jutta hat daneben etwas gezählt.",
+    "handgriff": "waehlscheibe",
+    "nummer": "4920",
+    "farbe": "gruen",
+    "zettel": [
+     "Rabe, Ottilie. Linie vier,",
+     "gelbes Haus Nummer neun.",
+     "Zwei Schwestern, null Gartenzwerge."
+    ],
+    "falsch": [
+     "„Leitstelle Straßenbahn“, sagt jemand. „Nein, hier fährt nichts mehr. Wir auch nicht.“",
+     "„Rabe?“, fragt jemand. „Nein. Meise.“ Es ist sein voller Ernst."
+    ]
    },
    "funde": {}
   },

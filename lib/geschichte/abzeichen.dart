@@ -53,7 +53,10 @@ enum Abzeichen {
   tablett(Icons.extension_rounded),
   ohren(Icons.hearing_rounded),
   goldohr(Icons.headphones_rounded),
-  zettel(Icons.album_rounded);
+  zettel(Icons.album_rounded),
+  abonnent(Icons.newspaper_rounded),
+  schnipsel(Icons.content_cut_rounded),
+  kiebitz(Icons.person_search_rounded);
 
   const Abzeichen(this.zeichen);
 
@@ -94,6 +97,9 @@ enum Abzeichen {
         ohren => l.abzeichen_ohren,
         goldohr => l.abzeichen_goldohr,
         zettel => l.abzeichen_zettel,
+        abonnent => l.abzeichen_abonnent,
+        schnipsel => l.abzeichen_schnipsel,
+        kiebitz => l.abzeichen_kiebitz,
       };
 
   String text(L l) => switch (this) {
@@ -128,6 +134,9 @@ enum Abzeichen {
         ohren => l.abzeichen_ohren_text,
         goldohr => l.abzeichen_goldohr_text,
         zettel => l.abzeichen_zettel_text,
+        abonnent => l.abzeichen_abonnent_text,
+        schnipsel => l.abzeichen_schnipsel_text,
+        kiebitz => l.abzeichen_kiebitz_text,
       };
 }
 
@@ -177,6 +186,9 @@ Map<Abzeichen, ({int da, int von})> abzeichenStand(MetaStore m, {required List<S
         Abzeichen.goldohr => zahl(m.baender.values.where((s) => s == 4).length, 10),
         // Acht Kisten zu sechs Bändern; die Bänder der Tage zählen hier nicht mit.
         Abzeichen.zettel => zahl(m.baender.keys.where((k) => !k.startsWith('tag.')).length, 48),
+        Abzeichen.abonnent => zahl(m.zeitung.ganzGelesen, 10),
+        Abzeichen.schnipsel => zahl(m.zeitung.schnipsel.length, 25),
+        Abzeichen.kiebitz => zahl(m.zeitung.krimisRichtig, 5),
         _ => tat(a),
       },
   };

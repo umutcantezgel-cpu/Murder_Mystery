@@ -203,13 +203,34 @@ So hat Doktor Marsh es durch das Schlüsselloch diktiert.
 = The desk in the study
 Die Kanne steht noch da, wo sie um zehn hingestellt wurde. Der Tee ist kalt und schwarz. Jemand hat eine Decke über Lord Edmund gelegt. Sie hat ein Muster aus kleinen Raben.
 = The pot is still where it was put down at ten. The tea is cold and black. Somebody has laid a blanket over Lord Edmund. It has a pattern of little ravens.
-+griff kanne gibt=f_teeprobe
++griff kanne raetsel=r_teeprobe gibt=f_teeprobe
 # Etwas Tee in ein Gläschen gießen
 = Pour some tea into a little glass jar
 Am Boden der Kanne liegt etwas Weißes. Du hältst den Atem an. Dann probierst du es mit dem kleinen Finger. Es ist Zucker. Es ist unfassbar viel Zucker.
 = There is something white at the bottom of the pot. You hold your breath. Then you try it with your little finger. It is sugar. It is an unbelievable amount of sugar.
 Pell sagte, ein Stück. Offenbar hat Lord Edmund nachgeholfen, sobald Pell aus dem Zimmer war.
 = One lump, Pell said. Evidently Lord Edmund helped things along as soon as Pell had left the room.
+@raetsel r_teeprobe art=handgriff
+# Ein Fingerbreit Tee
+= A finger's breadth of tea
+Gieß ein wenig in das Gläschen. Der Rest bleibt in der Kanne.
+= Pour a little into the jar. The rest stays in the pot.
+$ handgriff: "einschenken"
+$ ort: "stube"
+$ was: "tee"
+$ kalt: true
+$ gefaess: "glaeschen"
+$ farbe: "silber"
++tasse probe ziel=0.45
+Ein Fingerbreit. Er läuft langsam, viel langsamer als Tee sonst läuft.
+= A finger's breadth. It runs slowly, much more slowly than tea ought to run.
++verschuettet
+Ein Tropfen landet auf dem Schreibtisch. Er klebt sofort fest.
+= A drop lands on the desk. It sticks there at once.
+? Zieh die Kanne nach unten, dann neigt sie sich. Ein wenig genügt.
+= Pull the pot down and it tilts. A little is enough.
+? Bis zum hellen Strich, und dann rechtzeitig loslassen.
+= Up to the bright line, and then let go in time.
 @fakt f_teeprobe ding
 # Ein Gläschen Tee
 = A little jar of tea

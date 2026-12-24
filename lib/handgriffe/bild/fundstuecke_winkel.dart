@@ -81,6 +81,58 @@ final Map<String, Fundstueck> _winkel = {
     s.linie(eckPfad(const Offset(0, 4), 9.2, 5.2, 0.6), ton(f, 0.5).withValues(alpha: 0.7), 0.14);
     s.strich(const Offset(-5, 1.2), const Offset(5, 1.2), ton(f, -0.5), 0.36);
   }),
+  // Ein Panzerhandschuh: Stulpe, Platten über dem Handrücken, Glieder an den Fingern.
+  'panzerhandschuh': Fundstueck(21, 30, (s) {
+    final f = s.wahl(const Color(0xFF8E959E));
+    for (final (i, x, laenge, w) in const [(0, -5.4, 9.0, -0.16), (1, -1.9, 10.6, -0.05), (2, 1.7, 10.0, 0.06), (3, 5.0, 8.0, 0.2)]) {
+      final wurzel = Offset(x, -1.6);
+      for (var g = 2; g >= 0; g--) {
+        final l = laenge / 3, m = Offset(0, -l * (g + 0.5));
+        s.metall(gedreht(eckPfad(m, 3.1 - g * 0.24, l + 0.9, 1.1), w, wurzel), ton(f, i.isEven ? 0.02 : -0.04), h: 0.5 + g * 0.1);
+      }
+    }
+    for (var g = 2; g >= 0; g--) {
+      s.metall(gedreht(eckPfad(Offset(0, -2.9 * (g + 0.4)), 3.2 - g * 0.2, 3.7, 1.2), 0.85, const Offset(6.2, 4.4)), f, h: 0.6);
+    }
+    s.metall(Path()..moveTo(-7, -2.4)..quadraticBezierTo(0, -4.4, 6.8, -2)..lineTo(6.2, 6.4)..quadraticBezierTo(0, 8, -6.2, 6.4)..close(), f, h: 0.9);
+    for (final y in const [0.4, 3.4]) {
+      s.linie(Path()..moveTo(-6.7, y)..quadraticBezierTo(0, y + 1.8, 6.5, y), ton(f, -0.55), 0.3);
+      s.linie(Path()..moveTo(-6.7, y + 0.35)..quadraticBezierTo(0, y + 2.15, 6.5, y + 0.35), ton(f, 0.5), 0.16);
+    }
+    s.metall(Path()..moveTo(-6, 6)..quadraticBezierTo(0, 7.6, 6, 6)..lineTo(9, 14)..quadraticBezierTo(0, 16.4, -9, 14)..close(), ton(f, -0.05), h: 1);
+    s.linie(Path()..moveTo(-8.4, 12.8)..quadraticBezierTo(0, 15.2, 8.4, 12.8), ton(f, -0.45), 0.26);
+    for (var i = -2; i <= 2; i++) {
+      s.metall(kreisPfad(Offset(i * 3.1, 13.0 + (4 - i * i) * 0.22 - 1.6), 0.5), const Color(0xFFC79A3F), h: 0.2);
+    }
+  }),
+  // Eine Harke, liegend: langer Stiel, vorn die Zinken.
+  'harke': Fundstueck(40, 12, (s) {
+    final f = s.wahl(const Color(0xFF6B7078));
+    s.koerper(eckPfad(const Offset(-3, 0), 33, 1.2, 0.5), const Color(0xFFA9793F), h: 0.8);
+    s.strich(const Offset(-19, -0.24), const Offset(12, -0.24), const Color(0x66FFE6BE), 0.2);
+    s.metall(eckPfad(const Offset(13.4, 0), 3.4, 1.9, 0.4), f, h: 0.5);
+    s.metall(eckPfad(const Offset(15.6, 0), 1.3, 11, 0.5), f, h: 0.7);
+    for (var i = -5; i <= 5; i++) {
+      s.strang(Path()..moveTo(15.8, i * 1.02)..quadraticBezierTo(18.4, i * 1.02, 19.2, i * 1.02 + 0.3), f, 0.44, h: 0.4);
+    }
+  }),
+  // Eine kleine Lautsprecherbox.
+  'lautsprecher': Fundstueck(13, 19, (s) {
+    final f = s.wahl(const Color(0xFF26272C));
+    s.koerper(eckPfad(Offset.zero, 12, 18, 1), f, h: 1.4, glanz: 0.24);
+    s.linie(eckPfad(Offset.zero, 11, 17, 0.7), ton(f, 0.3), 0.16);
+    for (final (y, r) in const [(-4.8, 2.4), (2.8, 4.4)]) {
+      final m = Offset(0, y);
+      s.metall(kreisPfad(m, r + 0.45), const Color(0xFF8D929A), h: 0.3);
+      s.koerper(kreisPfad(m, r), const Color(0xFF121317), h: 0, glanz: 0.12);
+      for (var i = 1; i < 4; i++) {
+        s.linie(kreisPfad(m, r * i / 4), const Color(0x44FFFFFF), 0.12);
+      }
+      s.koerper(kreisPfad(m, r * 0.32), const Color(0xFF3A3C43), h: 0.2, glanz: 0.5);
+    }
+    s.kreis(const Offset(4.4, 7.8), 0.42, const Color(0xFF6FE08A));
+    s.hauch(const Offset(4.4, 7.8), 1.3, const Color(0x666FE08A));
+  }),
   // Ledergriff eines Koffers mit zwei Ringen.
   'koffergriff': Fundstueck(24, 8, (s) {
     final f = s.wahl(_leder);

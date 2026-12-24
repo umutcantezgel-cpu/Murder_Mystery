@@ -15,6 +15,7 @@ import 'package:mordakte/l10n/lookup.dart';
 import 'package:mordakte/meta/meta_store.dart';
 import 'package:mordakte/puppenhaus/tage.dart';
 import 'package:mordakte/stil/stil.dart';
+import 'package:mordakte/ermittlung/bausteine.dart';
 import 'package:provider/provider.dart';
 
 import '../schriften.dart';
@@ -156,6 +157,22 @@ void main() {
       expect(find.byKey(const ValueKey('kab-weiter')), findsNothing);
       await tippe(t, find.byKey(const ValueKey('kab-zu')));
       expect(find.byKey(const ValueKey('kab-frisch')), findsOneWidget);
+    });
+
+    testWidgets('Wer eine Schublade zumacht, steht wieder an derselben Stelle vor dem Schrank', (t) async {
+      await zeige(t, const KabinettSeite(zurueck: '/'));
+      await warte(t);
+      double hoehe() => t.state<ScrollableState>(find.byType(Scrollable).first).position.pixels;
+      final lade = find.byKey(const ValueKey('lade-kochen'));
+      await t.ensureVisible(lade);
+      await t.pump(const Duration(milliseconds: 400));
+      final vorher = hoehe();
+      expect(vorher, greaterThan(200));
+      await tippe(t, lade);
+      expect(lade, findsNothing);
+      await tippe(t, find.byType(ZuKnopf));
+      expect(lade, findsOneWidget);
+      expect(hoehe(), vorher);
     });
 
     testWidgets('Eine gelöste Stufe öffnet die nächste', (t) async {

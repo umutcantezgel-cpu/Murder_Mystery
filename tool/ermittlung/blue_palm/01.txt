@@ -751,7 +751,7 @@ Am Montag gehört das Blue Palm jemandem. Lucky hat nicht gesagt, wem. Sol ist g
 = The coffee pot
 Auf der Theke türmen sich Sandwiches. Dazwischen steht die Kanne, warm und zuverlässig.
 = Sandwiches are piled high on the counter. Among them stands the pot, warm and dependable.
-+griff zwei wenn=!ereignis:e_abendessen gibt=f_zwei_tassen
++griff zwei wenn=!ereignis:e_abendessen raetsel=r_zwei gibt=f_zwei_tassen
 # Zwei Tassen eingießen und dich setzen
 = Pour two cups and sit down
 Du stellst eine vor dich und eine vor den leeren Hocker daneben. Dann wartest du.
@@ -760,11 +760,62 @@ Dale setzt sich fast. Toby setzt sich fast. Marcy sieht die Tasse an, dann dich,
 = Dale almost sits down. Toby almost sits down. Marcy looks at the cup, then at you, and walks on.
 Dann knarrt der Hocker. Frank riecht nach Regen, obwohl es noch gar nicht regnet.
 = Then the stool creaks. Frank smells of rain, although it isn’t raining yet.
-+griff warten wenn=ereignis:e_dreimal gibt=f_tasse_lucky
++griff warten wenn=ereignis:e_dreimal raetsel=r_lucky gibt=f_tasse_lucky
 # Zwei Tassen eingießen und auf Lucky warten
 = Pour two cups and wait for Lucky
 Es ist kurz vor zwölf. Du stellst eine Tasse vor dich und eine vor den leeren Hocker. Sie ist sehr voll. Er soll ja viel erzählen.
 = It is just before twelve. You put one cup in front of yourself and one in front of the empty stool. It is very full. He has a lot to tell, after all.
+@raetsel r_zwei art=handgriff
+# Zwei Tassen
+= Two cups
+Schenk eine für dich ein und eine für den leeren Hocker.
+= Pour one for yourself and one for the empty stool.
+$ handgriff: "einschenken"
+$ ort: "diner"
+$ kanne: "glas"
++tasse du ziel=0.7
+# Du
+= You
+Eine für dich. Schwarz, ohne Zucker, und nicht reden.
+= One for you. Black, no sugar, and no talking.
++tasse hocker ziel=0.8
+# Der leere Hocker
+= The empty stool
+Und eine für den, der sich setzt. Er weiß es nur noch nicht.
+= And one for whoever sits down. They just don’t know it yet.
++verschuettet
+Sol schiebt dir einen Lappen hin, ohne hinzusehen. „Passiert“, sagt sie. „Sonst nur Touristen.“
+= Sol pushes a cloth across to you without looking. “It happens,” she says. “Usually to tourists.”
+? Zieh die Kanne nach unten, dann neigt sie sich. Lass los, kurz bevor der Strich erreicht ist.
+= Pull the pot down and it tilts. Let go just before you reach the line.
+? Zu voll? Tipp die Tasse an und trink einen Schluck ab.
+= Too full? Tap the cup and sip a little off.
+@raetsel r_lucky art=handgriff
+# Eine Tasse für Lucky
+= A cup for Lucky
+Er soll viel erzählen. Seine darf ruhig sehr voll sein.
+= He has a lot to tell. His can be very full indeed.
+$ handgriff: "einschenken"
+$ uhr: "23:54"
+$ ort: "diner"
+$ kanne: "glas"
++tasse du ziel=0.45
+# Du
+= You
+Eine halbe reicht dir. Heute hörst du nur zu.
+= Half a cup is enough for you. Tonight you are only listening.
++tasse lucky ziel=0.91
+# Lucky
+= Lucky
+Bis ganz an den Rand. Jetzt darf nur niemand mehr niesen.
+= Right up to the brim. Now nobody must sneeze.
++verschuettet
+Ein kleiner See auf der Theke. Zum Glück sieht es um diese Zeit keiner mehr.
+= A small lake on the counter. Luckily nobody is looking at this hour.
+? Die Kanne ist nicht mehr voll. Neig sie ein Stück weiter als beim ersten Mal.
+= The pot isn’t full any more. Tilt it a little further than the first time.
+? Kurz vor dem Rand nur noch ganz wenig neigen.
+= Just before the brim, tilt it only a tiny bit.
 @fakt f_zwei_tassen gedanke amRand
 # Zwei Tassen
 = Two cups

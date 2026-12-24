@@ -69,9 +69,8 @@
         "handgriff": "nahaufnahme",
         "titel": "Das Vereinstor",
         "auftrag": "Leuchte zwischen die beiden Torflügel.",
-        "grund": "dielen",
+        "grund": "tor",
         "licht": "dunkel",
-        "grundfarbe": "4A5A44",
         "funde": [
           {"id": "netz", "was": "spinnwebe", "x": 50, "y": 46, "sicht": "lampe", "gross": 1.9, "name": "Ein großes Spinnennetz", "text": "Kein einziger Riss. Hier ging niemand durch."}
         ],
@@ -93,8 +92,10 @@
           {"id": "spaten", "was": "spaten", "x": 50, "y": 50, "gross": 1.7, "dreh": -14, "farbe": "D9A93C", "name": "Der Goldene Spaten", "text": "Sauber abgewischt."}
         ],
         "dinge": [
-          {"was": "sack", "lose": true, "x": 36, "y": 52, "gross": 1.35, "dreh": -8},
-          {"was": "sack", "lose": true, "x": 66, "y": 47, "gross": 1.35, "dreh": 6},
+          {"was": "sack", "lose": true, "x": 34, "y": 50, "gross": 1.3, "dreh": -8},
+          {"was": "harke", "lose": true, "x": 58, "y": 62, "gross": 1.5, "dreh": -22},
+          {"was": "harke", "lose": true, "x": 52, "y": 34, "gross": 1.5, "dreh": 16},
+          {"was": "sack", "lose": true, "x": 68, "y": 47, "gross": 1.25, "dreh": 6},
           {"was": "spaten", "x": 46, "y": 20, "gross": 1.4, "dreh": 6},
           {"was": "spaten", "x": 52, "y": 82, "gross": 1.4, "dreh": -4, "farbe": "7C6A5A"},
           {"was": "garnrolle", "x": 16, "y": 54},
@@ -142,17 +143,16 @@
         "handgriff": "nahaufnahme",
         "titel": "Juttas Liegestuhl",
         "auftrag": "Da steckt etwas zwischen Stoff und Holz.",
-        "grund": "leinen",
-        "rahmen": "kiste",
-        "grundfarbe": "D9B44A",
+        "grund": "liegestuhl",
+        
         "funde": [
-          {"id": "wahl", "was": "zettel", "x": 56, "y": 60, "fakt": "f_z_jutta", "gross": 1.3, "dreh": -8, "name": "Der Wahlzettel für morgen", "text": "Am Rand steht: „Jutta: nein.“"},
-          {"id": "heft", "was": "buch", "x": 56, "y": 60, "ohne": "f_z_jutta", "gross": 0.9, "dreh": -8, "farbe": "3A86A8", "name": "Ein Heft", "text": "Über Kreuzfahrten."}
+          {"id": "wahl", "was": "zettel", "x": 76, "y": 58, "fakt": "f_z_jutta", "gross": 1.3, "dreh": -8, "name": "Der Wahlzettel für morgen", "text": "Am Rand steht: „Jutta: nein.“"},
+          {"id": "heft", "was": "buch", "x": 76, "y": 58, "ohne": "f_z_jutta", "gross": 0.9, "dreh": -8, "farbe": "3A86A8", "name": "Ein Heft", "text": "Über Kreuzfahrten."}
         ],
         "dinge": [
-          {"was": "tuch", "lose": true, "x": 56, "y": 58, "gross": 1.5, "farbe": "E9E4DA"},
+          {"was": "tuch", "lose": true, "x": 70, "y": 56, "gross": 1.5, "farbe": "E9E4DA"},
           {"was": "brille", "x": 26, "y": 26, "dreh": 12},
-          {"was": "flaeschchen", "x": 82, "y": 24, "farbe": "E0A040"}
+          {"was": "flaeschchen", "x": 50, "y": 24, "farbe": "E0A040"}
         ]
       }
     ],
@@ -319,6 +319,7 @@
         "person": "tarek",
         "titel": "Ganz ruhig",
         "auftrag": "Tarek spricht sehr leise. Werde es auch.",
+        "schlussmiene": "ruhig",
         "satz": "Er wartet, bis auch die letzte Biene auf ihrer Blüte sitzt. „Zehn Minuten“, sagt er. „Ich erzähle sie Ihnen ganz langsam.“",
         "schritte": [
           {"art": "ton", "text": "Auf deinem Ärmel sitzt eine Biene. „Nicht bewegen“, sagt Tarek leise. „Sie ruht sich nur aus.“", "miene": "ruhig", "antworten": [{"text": "Dann warten wir, bis sie fertig ist.", "gut": 2, "antwort": "Ihr wartet. Die Biene putzt sich in aller Ruhe die Fühler. Als sie abhebt, lächelt Tarek zum ersten Mal richtig. „Danke“, sagt er. Er meint es auch von ihr.", "miene": "freundlich"}, {"text": "Nehmen Sie das Vieh weg!", "gut": 0, "antwort": "Die Biene fliegt auf. „Vieh“, wiederholt Tarek, noch leiser als sonst.", "miene": "aergerlich"}, {"text": "Können Sie sie bitte nehmen?", "gut": 1, "antwort": "Er hält einen Finger hin, und sie steigt um. „Sie mochte Sie“, sagt er.", "miene": "ruhig"}]},
@@ -358,6 +359,7 @@
         "person": "gisela",
         "titel": "Frisch geharkt",
         "auftrag": "Gisela lobt nur mit Zögern. Fang du damit an.",
+        "schlussmiene": "ruhig",
         "satz": "Sie schiebt dir den Beutel hin und sieht dabei über den Zaun. „Die Seitentasche“, sagt sie. „Und bitte mit sauberen Händen.“",
         "schritte": [
           {"art": "ton", "text": "Gisela zupft ein Blatt ab, das gar nicht welk war. „Sie stehen auf meinem Kiesweg“, sagt sie. „Er war frisch geharkt.“", "miene": "ruhig", "antworten": [{"text": "Das ist doch nur Kies.", "gut": 1, "antwort": "„Das sagen manche auch über Perlen“, sagt sie.", "miene": "misstrauisch"}, {"text": "Verzeihung. So gerade Rillen habe ich noch nie gesehen.", "gut": 2, "antwort": "Sie sieht erst den Weg an und dann dich. „Man gibt sich Mühe“, sagt sie und lässt das nächste Blatt hängen.", "miene": "freundlich"}, {"text": "Um den Weg geht es hier nicht.", "gut": 0, "antwort": "Das nächste Blatt zupft sie nicht. Sie reißt es ab.", "miene": "aergerlich"}]},

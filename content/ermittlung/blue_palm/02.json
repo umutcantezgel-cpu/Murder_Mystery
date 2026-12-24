@@ -468,7 +468,8 @@
      ],
      "wenn": [
       "!f_kanne"
-     ]
+     ],
+     "raetsel": "r_sieben"
     },
     {
      "id": "serviette",
@@ -1361,6 +1362,71 @@
      "bp_teppich"
     ]
    }
+  },
+  {
+   "id": "r_sieben",
+   "art": "handgriff",
+   "titel": "Sieben Tassen",
+   "text": [],
+   "hilfen": [
+    "Jede Tasse hat ihren eigenen Strich. Toby und Dale bekommen weniger.",
+    "Die Kanne wird leichter. Gegen Ende musst du sie weiter neigen."
+   ],
+   "geloest": [],
+   "szene": {
+    "titel": "Sieben Tassen",
+    "auftrag": "Schenk jedem so viel ein, wie er heute Nacht braucht.",
+    "handgriff": "einschenken",
+    "uhr": "1:05",
+    "ort": "diner",
+    "kanne": "glas",
+    "tassen": [
+     {
+      "id": "viv",
+      "name": "Viv",
+      "ziel": 0.85,
+      "text": "Vivs Tasse ist fast voll. Sie braucht etwas Warmes für die Hände."
+     },
+     {
+      "id": "sol",
+      "name": "Sol",
+      "ziel": 0.7,
+      "text": "Sol bekommt ihren eigenen Kaffee eingeschenkt. Das ist ihr seit Jahren nicht passiert."
+     },
+     {
+      "id": "gus",
+      "name": "Gus",
+      "ziel": 0.8,
+      "text": "Gus salutiert der Tasse."
+     },
+     {
+      "id": "dale",
+      "name": "Dale",
+      "ziel": 0.5,
+      "text": "Dale bekommt eine halbe. Er ist auch so schon wach genug."
+     },
+     {
+      "id": "dottie",
+      "name": "Dottie",
+      "ziel": 0.75,
+      "text": "Dottie hat schon eine Serviette daruntergelegt. Sie sieht aus wie ein Schwan."
+     },
+     {
+      "id": "frank",
+      "name": "Frank",
+      "ziel": 0.8,
+      "text": "Frank nickt. Mehr braucht es bei Frank nicht."
+     },
+     {
+      "id": "toby",
+      "name": "Toby",
+      "ziel": 0.4,
+      "text": "Bei Toby hörst du früh auf. Der Rest wird Milch."
+     }
+    ],
+    "verschuettet": "Sieben Leute sehen auf den Fleck. Keiner sagt etwas. Endlich sind sich alle einig."
+   },
+   "funde": {}
   },
   {
    "id": "r_wo",

@@ -1,0 +1,531 @@
+# Wörter und Hinweise für das Kreuzworträtsel im Laternenboten.
+# Eine Zeile je Wort: Wort | Hinweis. Umlaute werden im Gitter zu AE, OE, UE, das ß zu SS.
+# Drei bis neun Kästchen. Keine Ziffern, keine Gedankenstriche, höchstens achtzig Zeichen. Der Hinweis muss stimmen,
+# auch wenn er schmunzelt. Nichts aus den Fällen verraten.
+Uhr | Geht den ganzen Tag und bleibt doch an der Wand
+Eis | Schmilzt schneller, als man es teilen kann
+Tee | Muss ziehen und wird davon nicht müde
+Hut | Sitzt auf dem Kopf und wird zum Gruß gelüftet
+rot | Bei dieser Farbe bleiben alle stehen
+Ast | Arm eines Baums
+Ohr | Hört mit, auch durch die Tür
+Tor | Groß genug für ein Auto oder einen Ball
+Rad | Dreht sich und kommt trotzdem voran
+nie | Das Gegenteil von immer
+Arm | Hat den Ellbogen in der Mitte
+Hof | Liegt hinter dem Haus und kennt alle Fahrräder
+Weg | Führt irgendwohin, manchmal sogar zurück
+Tag | Hört mit dem Abend auf
+See | Wasser mit Ufer rundherum
+Kuh | Steht auf der Wiese und denkt lange nach
+Reh | Scheues Tier am Waldrand
+Mut | Braucht man vor dem ersten Schritt
+Rat | Den gibt man gern und nimmt man selten
+Zug | Fährt ab, wenn man gerade ankommt
+Bus | Kommt zu spät und dann zu zweit
+alt | Sind Akten, Käse und gute Freunde
+neu | Noch mit Preisschild
+Oma | Mutter der Mutter, meistens mit Keksen
+Opa | Erzählt alles zweimal, beim zweiten Mal besser
+Ulk | Altes Wort für Spaß
+Eid | Den schwört man vor Gericht
+Lid | Klappe vor dem Auge
+Ort | Mit „Tat“ davor wird er abgesperrt
+eng | So steht man zu sechst im Aufzug
+elf | Eine mehr als zehn
+Zoo | Dort wohnen Löwe und Pinguin in derselben Straße
+Lob | Kostet nichts und wird trotzdem gespart
+Kai | Anlegeplatz im Hafen
+Tau | Nass auf der Wiese, dick auf dem Schiff
+Bad | Zimmer mit dem längsten Stau am Morgen
+Alm | Sommerwiese in den Bergen
+Ufo | Fliegt, und keiner weiß, was es ist
+Abt | Chef im Kloster
+Mai | Monat nach dem April
+Erz | Gestein, aus dem man Metall holt
+gut | Besser als mittel
+Ode | Feierliches Gedicht
+Aal | Glatter Fisch, schwer festzuhalten
+Uni | Dort studiert man
+Dur | Klingt fröhlicher als Moll
+Los | Kauft man auf dem Jahrmarkt und hofft
+Fee | Erfüllt gern drei Wünsche
+Kur | Urlaub, den der Arzt verschreibt
+Not | Macht erfinderisch
+Sieb | Hält die Nudeln und lässt das Wasser gehen
+Igel | Rollt sich ein, wenn es ihm zu viel wird
+Eule | Vogel mit Nachtdienst
+Akte | Dick, staubig und voller Antworten
+Spur | Führt vom Tatort weg
+Dieb | Nimmt gern, fragt nie
+Geld | Liegt selten auf der Straße
+Boot | Kleiner Bruder vom Schiff
+Mond | Leuchtet nachts mit geliehenem Licht
+Lupe | Macht Kleines groß und Verdächtige nervös
+Dach | Oben am Haus, unten sitzt man trocken
+Tür | Steht offen, zu oder einen Spalt weit
+Seil | Hält den Bergsteiger und das Zelt
+Haus | Hat Wände, Fenster und Nachbarn
+Maus | Wohnt gern hinter der Fußleiste
+Katze | Tut, als gehöre ihr die Wohnung
+Hund | Freut sich, wenn man vom Briefkasten kommt
+Esel | Hat lange Ohren und einen eigenen Willen
+Ente | Schwimmt auf dem Teich oder steht falsch in der Zeitung
+Gans | Schnattert und bewacht den Hof
+Hase | Hoppelt und schläft angeblich mit offenen Augen
+Wolf | Kommt im Märchen als Großmutter
+Bär | Mag Honig und lange Winter
+Löwe | Trägt Mähne und gähnt viel
+Tiger | Große Katze im Streifenpullover
+Affe | Turnt durch die Bäume und mag Bananen
+Biene | Fleißig, gestreift und süß im Ergebnis
+Wespe | Kommt zum Pflaumenkuchen, ohne eingeladen zu sein
+Rabe | Schwarzer Vogel mit Sinn für Glänzendes
+Fisch | Atmet unter Wasser
+Hai | Seine Flosse sieht man zuerst
+Wal | Groß wie ein Bus und trotzdem kein Fisch
+Robbe | Liegt am Strand und zahlt keine Kurtaxe
+Möwe | Holt sich das Fischbrötchen aus der Hand
+Specht | Klopft an, obwohl niemand öffnet
+Dohle | Kleiner schwarzer Vogel im Kirchturm
+Amsel | Singt morgens vom Dach
+Storch | Klappert auf dem Schornstein
+Frosch | Quakt am Teich und wird im Märchen geküsst
+Unke | Kröte, die angeblich Unheil ruft
+Laus | Winzig, aber alle kratzen sich
+Floh | Springt höher, als man ihm zutraut
+Motte | Fliegt ins Licht und isst den Pullover
+Spinne | Baut ihr Netz am liebsten in der Ecke
+Hirsch | Trägt sein Geweih und wirft es jedes Jahr ab
+Fuchs | Rot, schlau und oft unter Verdacht
+Dachs | Wohnt im Bau und trägt Streifen im Gesicht
+Pferd | Hat Hufe und wird mit Äpfeln bestochen
+Huhn | Legt etwas Rundes und erzählt es allen
+Kamel | Trägt Höcker durch die Wüste
+Rose | Schön, aber mit Dornen
+Tulpe | Kommt im Frühling und angeblich aus Holland
+Nelke | Blume im Knopfloch, Gewürz im Rotkohl
+Moos | Grünes Polster im Wald
+Farn | Grüne Wedel im Schatten
+Eiche | Baum mit Geduld und Eicheln
+Birke | Baum mit weißer Rinde
+Linde | Baum, der im Sommer duftet und tropft
+Tanne | Steht im Dezember im Wohnzimmer
+Ahorn | Seine Samen fliegen wie kleine Propeller
+Apfel | Fällt nicht weit vom Stamm
+Birne | Obst oder Licht an der Decke
+Kirsche | Obst mit Kern, gern zu zweit am Stiel
+Pflaume | Wird im Alter zur Dörrware
+Nuss | Harte Schale, braucht einen Knacker
+Möhre | Orange, knackig und beim Hasen beliebt
+Zwiebel | Bringt beim Schneiden jeden zum Weinen
+Kohl | Gemüse in Köpfen
+Erbse | Rund und grün, stört Prinzessinnen beim Schlafen
+Bohne | Gibt es grün, dick und im Kaffee
+Linse | Schwimmt in der Suppe oder sitzt im Fernrohr
+Salat | Kopf, den man waschen und schleudern darf
+Gurke | Grün, lang, auch sauer im Glas
+Tomate | Rot, und streng genommen eine Beere
+Brot | Wird altbacken, wenn es zu lange wartet
+Käse | Hat manchmal Löcher und immer eine Meinung im Kühlschrank
+Suppe | Die löffelt man aus, auch wenn man sie nicht eingebrockt hat
+Kuchen | Verschwindet auf Ämtern zwischen drei und vier Uhr
+Torte | Kuchen mit Stockwerken
+Keks | Hinterlässt Krümel als Beweis
+Honig | Süß, golden und Bienenarbeit
+Salz | Fehlt immer oder ist zu viel
+Pfeffer | Bringt Suppen und Nasen zum Kribbeln
+Senf | Den gibt mancher zu allem dazu
+Milch | Kocht über, sobald man wegsieht
+Kakao | Durch ihn soll man niemanden ziehen
+Kaffee | Hält Ermittler wach
+Saft | Obst zum Trinken
+Zimt | Gewürz, das nach Dezember riecht
+Zucker | Macht Tee süß und Kinder munter
+Mehl | Staubt beim Backen auf die Schürze
+Tasse | Hat einen Henkel und selten alle im Schrank
+Teller | Rund, flach und nach dem Essen niemandes Aufgabe
+Gabel | Hat Zinken und isst mit
+Löffel | Passt zur Suppe und zum Hasen
+Messer | Schneidet Brot und besser keine Grimassen
+Topf | Auf jeden passt ein Deckel
+Pfanne | Darin brutzelt das Spiegelei
+Kanne | Gießt Tee ein und Blumen auch
+Glas | Durchsichtig und schnell in Scherben
+Dose | Lässt sich ohne Öffner lange bitten
+Korb | Den trägt man zum Markt oder bekommt ihn
+Tisch | Hat vier Beine und geht nie weg
+Stuhl | Wackelt immer der, auf dem man sitzt
+Sofa | Dort verschwinden Münzen und Nachmittage
+Bett | Wird morgens gemacht und abends rückgängig
+Lampe | Macht hell, wenn man sie bittet
+Regal | Trägt Bücher und biegt sich höflich
+Spiegel | Zeigt jeden, der hineinsieht, und verrät keinen
+Teppich | Darunter wird gern gekehrt
+Kissen | Weich, und am Sonntag unersetzlich
+Decke | Oben im Zimmer oder warm auf den Knien
+Wand | Hat manchmal Ohren
+Keller | Unten, kühl und voller Dinge von früher
+Treppe | Knarrt immer auf derselben Stufe
+Fenster | Dort sitzt die aufmerksamste Nachbarin
+Balkon | Garten für Leute ohne Garten
+Garten | Dort wächst Salat, und dort wohnen Zwerge
+Zaun | Darüber spricht man mit den Nachbarn
+Ofen | Macht warm und knistert dabei
+Kamin | Feuerstelle, durch die im Märchen Besuch kommt
+Besen | Kehrt, und fliegt nur im Märchen
+Eimer | Steht dort, wo es durchs Dach tropft
+Leiter | Lehnt an der Wand und führt nach oben
+Hammer | Trifft den Nagel, manchmal den Daumen
+Nagel | Steckt in der Wand oder sitzt am Finger
+Säge | Hat Zähne und mag Holz
+Zange | Packt fest zu und lässt erst los, wenn man sie lässt
+Schere | Schneidet Papier und verliert gegen den Stein
+Nadel | Verschwindet am liebsten im Heuhaufen
+Faden | Den verliert man beim Erzählen
+Knopf | Fehlt am Mantel und liegt am Tatort
+Mantel | Ohne ihn geht kein Detektiv vor die Tür
+Schal | Warmes um den Hals
+Socke | Kommt aus der Wäsche oft allein zurück
+Schuh | Drückt, und zwar jeden woanders
+Stiefel | Hinterlässt im Matsch den besten Abdruck
+Hose | Hat zwei Beine und geht nicht allein
+Rock | Trägt man oder tanzt man
+Kleid | Raschelt auf dem Ball
+Gürtel | Hält oben, was sonst rutscht
+Brille | Sucht man, während man sie trägt
+Tasche | Darin ist alles, nur nicht, was man sucht
+Ring | Rund, golden und selten ohne Geschichte
+Kette | Hängt um den Hals oder am Fahrrad
+Perle | Wächst in der Muschel
+Krone | Sitzt auf dem König oder auf dem Zahn
+Schirm | Bleibt im Bus, sobald die Sonne scheint
+Koffer | Reist mit und kommt manchmal woanders an
+Brief | Ist heute selten und darum doppelt schön
+Marke | Klebt auf dem Brief und wird gestempelt
+Stempel | Macht aus Papier etwas Amtliches
+Tinte | Blau, flüssig und nie aus dem Hemd zu bekommen
+Feder | Leicht, und früher schrieb man damit
+Stift | Liegt nie neben dem Telefon
+Papier | Ist geduldig
+Heft | Hat Linien oder Kästchen
+Buch | Hält viele wach, nur noch dieses eine Kapitel
+Seite | Blättert man um
+Zettel | Klein, gelb und voller guter Vorsätze
+Karte | Zeigt den Weg oder sticht
+Wort | Eines gibt das andere
+Satz | Hat einen Punkt am Ende
+Reim | Haus und Maus sind einer
+Roman | Dickes Buch, in dem fast alles erfunden ist
+Krimi | Am Ende weiß man, wer es war
+Rätsel | Man sitzt gerade davor
+Frage | Hat hinten einen Haken
+Lüge | Hat kurze Beine
+Verhör | Gespräch mit Lampe
+Zeuge | Hat etwas gesehen, aber von hinten
+Alibi | Damit war man es nicht
+Motiv | Der Grund für die Tat
+Täter | Den sucht man bis zur letzten Seite
+Beute | Was der Dieb mitnimmt
+Beweis | Macht aus einer Ahnung einen Fall
+Indiz | Kleiner Hinweis, der allein nicht reicht
+Tatort | Dort beginnt die Arbeit
+Fund | Was man entdeckt hat
+Kripo | Kurzform für Leute mit Dienstmarke
+Polizei | Kommt mit Blaulicht
+Richter | Trägt eine Robe und hat das letzte Wort
+Anwalt | Redet vor Gericht für andere
+Urteil | Steht am Ende des Prozesses
+Zelle | Zimmer mit Gittern und Hausordnung
+Gitter | Vor dem Fenster im Gefängnis
+Schloss | Hängt am Tor oder steht auf dem Berg
+Riegel | Schiebt man vor, wenn niemand kommen soll
+Dietrich | Öffnet Türen, ohne Schlüssel zu sein
+Tresor | Schwer, aus Stahl und innen hoffentlich voll
+Safe | Kurzer Name für den Geldschrank
+Geheimnis | Weiß nur einer, höchstens zwei
+Versteck | Dort liegt es seit Jahren, und niemand hat nachgesehen
+Maske | Trägt man im Fasching und beim Bankraub
+Tarnung | Sonnenbrille und falscher Bart
+Bart | Hängt am Kinn oder am Schlüssel
+Detektiv | Geht jeder Spur nach, auch der falschen
+Notiz | Schnell geschrieben, später unleserlich
+Foto | Hält einen Augenblick fest
+Kamera | Sieht alles, wenn der Deckel ab ist
+Film | Läuft im Kino
+Kino | Dunkler Saal mit Popcorn
+Bühne | Darauf wird mit Absicht gelogen
+Theater | Haus mit Vorhang und Applaus
+Oper | Dort wird gesungen, auch beim Sterben
+Chor | Viele singen zusammen, einer zu laut
+Lied | Drei Strophen und ein Refrain
+Note | Steht auf der Linie oder im Zeugnis
+Geige | Spielt die erste oder die zweite
+Klavier | Hat schwarze und weiße Tasten
+Flöte | Instrument zum Hineinblasen
+Trommel | Laut, rund und bei Nachbarn unbeliebt
+Harfe | Instrument der Engel
+Orgel | Großes Instrument mit Pfeifen
+Radio | Spricht aus der Küche
+Walzer | Tanz im Dreivierteltakt
+Tango | Tanz mit strengem Blick
+Tanz | Bewegung zu Musik
+Ball | Rollt über den Rasen oder findet im Frack statt
+Schach | Spiel für zwei Könige
+Dame | Zieht im Schach am weitesten
+Turm | Steht im Schach in der Ecke
+Läufer | Zieht schräg und liegt im Flur
+Bauer | Kleinster auf dem Schachbrett, Frühaufsteher auf dem Land
+Würfel | Hat sechs Seiten und keine Ahnung von Gerechtigkeit
+Joker | Karte, die alles sein darf
+Puppe | Sitzt im Puppenhaus und schweigt
+Drachen | Steigt im Herbst an der Schnur
+Kreide | Quietscht an der Tafel
+Schule | Dort gibt es große Pausen
+Lehrer | Fragt Dinge, die er längst weiß
+Pause | Schönste Stunde in der Schule, leider kürzer
+Tafel | Darauf steht der Unterricht oder das Essen
+Markt | Platz mit Ständen und lauten Stimmen
+Laden | Dort klingelt die Tür
+Kasse | Man steht immer an der langsameren
+Preis | Steht auf dem Schild oder auf dem Siegertreppchen
+Münze | Hat zwei Seiten
+Bank | Dort sitzt man oder spart man
+Post | Kommt mit dem Fahrrad
+Amt | Dort zieht man eine Nummer
+Rathaus | Dort sitzt der Bürgermeister
+Kirche | Hat einen Turm und Glocken
+Glocke | Schlägt die Stunde
+Museum | Dort ist Anfassen verboten
+Hotel | Dort macht ein anderer das Bett
+Gast | Kommt zu Besuch und lobt den Kuchen
+Koch | Viele davon verderben den Brei
+Kellner | Kommt, wenn man gerade kaut
+Bäcker | Steht auf, wenn andere ins Bett gehen
+Gärtner | Ist im Krimi sprichwörtlich immer der Täter
+Butler | Öffnet die Tür und weiß mehr, als er sagt
+Pilot | Sitzt im Flugzeug ganz vorn
+Kapitän | Geht als Letzter von Bord
+Matrose | Schrubbt das Deck
+Pirat | Hat ein Schiff, aber keine Papiere
+Anker | Hält das Schiff fest
+Segel | Fängt den Wind
+Mast | Steht senkrecht auf dem Schiff
+Hafen | Dort dürfen Schiffe schlafen
+Insel | Rundherum Wasser
+Strand | Sand bis in die Brotdose
+Ebbe | Das Meer ist gerade nicht da
+Flut | Das Meer kommt zurück
+Welle | Rollt an den Strand
+Ufer | Rand vom Fluss
+Fluss | Läuft und hat doch ein Bett
+Brücke | Führt über das Wasser, ohne nass zu werden
+Fähre | Schiff, das immer dieselbe Strecke fährt
+Teich | Kleiner See mit Enten
+Berg | Von oben schöner, von unten bequemer
+Tal | Liegt zwischen den Bergen
+Wald | Viele Bäume und ein Kuckuck
+Wiese | Grün, mit Gänseblümchen
+Feld | Dort wächst Korn oder steht eine Vogelscheuche
+Dorf | Klein, und jeder kennt jeden
+Stadt | Viele Häuser, wenig Parkplätze
+Straße | Darauf fahren Autos
+Gasse | Schmal, dunkel und gut zum Verschwinden
+Park | Dort wohnen Bänke und Tauben
+Taube | Grauer Vogel, der Bahnhöfe liebt
+Bahnhof | Dort wartet man auf Durchsagen
+Gleis | Darauf fährt der Zug
+Auto | Hat vier Räder und findet keinen Platz
+Taxi | Auto mit Uhr
+Tram | Fährt auf Schienen durch die Stadt
+Tunnel | Kurz dunkel, dann wieder Landschaft
+Reise | Beginnt mit dem Koffer auf dem Bett
+Sonne | Scheint, wenn man im Büro sitzt
+Regen | Macht aus Fußspuren Pfützen
+Schnee | Verrät, wer nachts am Haus war
+Hagel | Regen mit schlechter Laune
+Nebel | Macht aus jeder Laterne einen Verdacht
+Wind | Dreht Schirme um
+Sturm | Wind, der es ernst meint
+Wolke | Schwebt und sieht manchmal aus wie ein Schaf
+Blitz | Kommt vor dem Donner
+Donner | Poltert hinter dem Blitz her
+Frost | Malt Blumen ans Fenster
+Stern | Fällt er, darf man sich etwas wünschen
+Himmel | Oben, meistens grau
+Erde | Unser Planet und das im Blumentopf
+Mars | Roter Planet
+Komet | Himmelskörper mit Schweif
+Nacht | Dann sind alle Katzen grau
+Abend | Beginnt mit dem Feierabend
+Morgen | Kommt immer zu früh
+Mittag | Dann klappert das Besteck
+Montag | Den mag nur der Dienstag
+Woche | Hat sieben Tage und gefühlt fünf Montage
+Monat | Zwölf davon machen ein Jahr
+Jahr | Fängt mit einem Knall an
+Winter | Dann heizt man und sucht Handschuhe
+Sommer | Dann schmilzt das Eis und der Asphalt
+Herbst | Dann werden die Blätter bunt
+Ostern | Dann versteckt jemand Eier
+Advent | Vier Kerzen, eine nach der anderen
+Kerze | Brennt und wird dabei kleiner
+Engel | Hat Flügel und sitzt auf der Baumspitze
+Zwerg | Klein, mit Mütze, steht im Garten
+Riese | Hat Schuhe in Bootsgröße
+Hexe | Wohnt im Knusperhaus
+Geist | Spukt im Schloss und putzt nie
+König | Sitzt auf dem Thron
+Prinz | Wartet, bis der Alte aufsteht
+Ritter | Klappert beim Gehen
+Burg | Alte Mauern mit Zugbrücke
+Schwert | Lange Klinge aus der Rüstkammer
+Helm | Schützt den Kopf
+Schatz | Liegt unter dem Kreuz auf der Karte
+Gold | Glänzt, und nicht alles, was glänzt, ist es
+Silber | Glänzt auf dem zweiten Platz
+Eisen | Rostet und wird geschmiedet, solange es heiß ist
+Stein | Liegt schwer in der Tasche und schlägt die Schere
+Sand | Rieselt durch die Uhr
+Lehm | Klebt am Stiefel und verrät den Weg
+Holz | Brennt im Ofen und knarrt in der Treppe
+Leder | Daraus sind Schuhe und alte Sessel
+Wolle | Kommt vom Schaf und wird zum Pullover
+Seide | Feiner Stoff von einer Raupe
+Samt | Weicher Stoff für Vorhänge
+Nase | Mitten im Gesicht und manchmal zu tief in fremden Sachen
+Auge | Sieht viel, eines davon drückt man zu
+Mund | Den hält man besser, wenn man etwas weiß
+Zahn | Der der Zeit nagt an allem
+Hand | Eine wäscht die andere
+Finger | Seinen Abdruck gibt es nur einmal
+Daumen | Den drückt man anderen für die Prüfung
+Knie | Gelenk zwischen Oberschenkel und Wade
+Fuß | Unten am Bein, in alten Zeiten auch ein Maß
+Zeh | Findet nachts jede Bettkante
+Herz | Schlägt schneller, wenn die Treppe knarrt
+Kopf | Darauf fällt die Decke, wenn man zu lange zu Hause sitzt
+Haar | Findet sich immer in der Suppe
+Kamm | Hat Zähne und beißt nie
+Seife | Wird weniger, je sauberer man wird
+Schaum | Leicht, weiß und obenauf
+Arzt | Sagt „Machen Sie mal Aah“
+Pille | Klein, rund und schwer zu schlucken
+Vater | Kennt die schlechtesten Witze
+Mutter | Weiß, wo die Socken sind
+Bruder | Hat denselben Nachnamen und mehr vom Nachtisch
+Tante | Schwester der Mutter
+Onkel | Bruder des Vaters
+Enkel | Bekommt bei Oma Nachschlag
+Nichte | Tochter der Schwester
+Baby | Schläft, wenn alle anderen wach sind
+Freund | Kommt auch, wenn umgezogen wird
+Feind | Mit ihm trinkt man keinen Tee
+Nachbar | Leiht sich Eier und bringt Neuigkeiten
+Fest | Mit Luftschlangen, und am Tag danach wird gefegt
+Gruß | Steht auf jeder Ansichtskarte
+Kuss | Kommt im Film vor dem Abspann
+Liebe | Macht angeblich blind
+Glück | Wohnt im Klee mit vier Blättern
+Pech | Klebt, vor allem am Freitag
+Trost | Hilft, wenn der Kuchen heruntergefallen ist
+Neid | Ist gelb oder grün, je nachdem, wen man fragt
+Zorn | Große Wut in vier Buchstaben
+Angst | Lässt einen im Keller schneller gehen
+Ruhe | Herrscht vor dem Sturm
+Lärm | Kommt meistens von oben
+Traum | Beim Aufwachen schon halb vergessen
+Schlaf | Den sucht man nachts um drei
+Idee | Kommt unter der Dusche
+Plan | Den hat man, bis etwas dazwischenkommt
+Fehler | Aus ihm wird man klug
+Trick | Der Zauberer verrät ihn nicht
+Zauber | Mit Hut, Stab und Kaninchen
+Echo | Ruft zurück, aber nur, was man selbst gerufen hat
+Schatten | Folgt jedem, sobald es hell ist
+Licht | Geht im Treppenhaus immer zu früh aus
+Farbe | Kommt aus dem Topf an die Wand
+Bild | Hängt schief
+Rahmen | Um das Bild herum
+Pinsel | Damit malt man und findet Abdrücke
+Atlas | Dickes Buch voller Länder
+Globus | Die Welt zum Drehen
+Europa | Unser Kontinent
+Italien | Land in Stiefelform
+Rom | Dorthin führen alle Wege
+Paris | Stadt mit Eiffelturm
+London | Dort steht der Big Ben
+Wien | Stadt der Kaffeehäuser
+Berlin | Hauptstadt mit Bären im Wappen
+Prag | Stadt an der Moldau
+Oslo | Hauptstadt von Norwegen
+Bern | Hauptstadt der Schweiz
+Nil | Langer Fluss in Ägypten
+Rhein | Fließt an Köln vorbei
+Donau | Fließt durch Wien
+Elbe | Fließt durch Hamburg
+Alpen | Gebirge mit Kuhglocken
+Afrika | Kontinent mit Giraffen
+Oase | Grüner Fleck in der Wüste
+Wüste | Viel Sand und kein Eimerchen
+Palme | Baum für die Ansichtskarte
+Iglu | Haus aus Schnee
+Zelt | Haus zum Zusammenrollen
+Floß | Fahrzeug aus Baumstämmen
+Kanu | Schmales Boot mit Paddel
+Ruder | Bewegt das Boot und den Rücken
+Rakete | Fliegt zum Mond oder an Silvester
+Motor | Brummt unter der Haube
+Bremse | Hält das Rad an und sticht im Sommer
+Hupe | Die benutzt immer der hinter einem
+Ampel | Zeigt Rot, wenn man es eilig hat
+Schild | Sagt, wo man nicht parken darf
+Draht | Dünnes Metall, auf ihm sitzen Vögel
+Kabel | Verknotet sich in der Schublade von selbst
+Telefon | Klingelt, sobald man in der Badewanne sitzt
+Paket | Wird beim Nachbarn abgegeben
+Kiste | Aus Holz, mit Deckel und Geheimnis
+Kordel | Dicke Schnur am Vorhang
+Knoten | Geht nur auf, wenn man nicht zieht
+Netz | Fängt Fische oder Tennisbälle
+Angel | Damit fischt man, und darin hängt die Tür
+Käfer | Krabbelt, oft mit Punkten
+Ameise | Trägt mehr, als sie wiegt
+Raupe | Wird später Schmetterling
+Schnecke | Reist mit Haus
+Wurm | Lebt unter der Erde und fürchtet die Amsel
+Anis | Gewürz im Weihnachtsgebäck
+Reis | Kleine Körner, die man auf Hochzeiten wirft
+Nudel | Lang, und rutscht von der Gabel
+Pilz | Hat einen Hut und keinen Kopf
+Ernte | Danach ist das Feld leer
+Imker | Lebt von fleißigen Mitarbeiterinnen
+Tenor | Hohe Männerstimme in der Oper
+Arie | Lied in der Oper
+Solo | Ganz allein musiziert
+Trio | Drei, die zusammen spielen
+Duo | Zwei, die zusammen spielen
+Ära | Längerer Abschnitt der Geschichte
+Antik | Alt und darum teuer
+Erbe | Das bekommt man, wenn die Tante es gut meinte
+Testament | Letzter Wille auf Papier
+Notar | Liest das Testament vor
+Diener | Verbeugung oder Angestellter im Schloss
+Graf | Adliger, unter dem Fürsten
+Baron | Adliger mit kleinerem Schloss
+Allee | Straße mit Bäumen auf beiden Seiten
+Etage | Stockwerk
+Aroma | Duft und Geschmack
+Eile | Mit Weile kommt man weiter
+Ziel | Dort hört das Rennen auf
+Start | Dort fängt das Rennen an
+Sieger | Steht ganz oben auf dem Treppchen
+Pokal | Trophäe zum Abstauben
+Tennis | Sport mit gelbem Ball und Netz
+Boden | Liegt einem zu Füßen
+Ecke | Dort sitzt die Spinne
+Kante | Rand vom Tisch, sucht Schienbeine
+Loch | Hat nichts und ist doch im Käse
+Riss | Spalt in der Wand
+Rest | Bleibt übrig und liegt im Kühlschrank
+Ende | Danach kommt nichts mehr
