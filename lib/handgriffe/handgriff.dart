@@ -164,6 +164,9 @@ enum HandgriffArt {
   /// Den Streifen eines Temperaturschreibers zurückwickeln und Stellen darauf finden.
   kurve,
 
+  /// Am Sicherungskasten ausprobieren, was zusammen laufen darf.
+  sicherungen,
+
   /// Eine Nummer vom Zettel erraten und auf einer Wählscheibe wählen.
   waehlscheibe,
 

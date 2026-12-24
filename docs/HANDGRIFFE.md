@@ -708,6 +708,20 @@ anderen. Man sucht die Stelle, an der die Kurve so aussieht, und tippt darauf: D
 | `merkmale` | `id`, `art` (`dellen`, `tal`, `krakel`, `stufe`, `absturz`), `um`, `lang`, `tief` (bis etwa 0.5), `n` für die Zahl der Dellen, `name` für das Fähnchen, `text` für den Zettel, `gut` für den Fund. Ohne `text` wird die Stelle nicht gesucht, `gut` steht dann da, wenn jemand darauf tippt |
 | `falsch` | was man denkt, wenn an der Stelle nichts ist, der Reihe nach |
 
+## `sicherungen`: ein alter Sicherungskasten
+
+Drehschalter mit Schildern, eine Anzeige mit Nadel und eine Sicherung aus Porzellan. Niemand sagt, was wie viel Strom
+braucht: Man schaltet ein und sieht auf die Nadel. Steht sie zu lange im orangen Feld, knallt es, alles wird dunkel, und
+man dreht mit dem Finger eine neue Sicherung hinein. Geschafft ist es, wenn die verlangte Zahl von Dingen läuft und hält.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `titel`, `auftrag`, `ende`, `id`, `hilfen` | wie oben |
+| `grenze` | so viel hält die Sicherung aus |
+| `anzahl` | so viele Dinge sollen am Ende laufen; es muss genau eine Lösung geben |
+| `verbraucher` | bis sechs: `id` (zugleich das Bild auf dem Schild: `kette`, `kessel`, `kuehlschrank`, `treppe`, `strahler`, `verstaerker`), `name`, `braucht`, `text` beim ersten Einschalten |
+| `knall` | was geschieht, wenn sie durchbrennt, der Reihe nach |
+
 ## `regler`: ein schwerer Regler am Mischpult
 
 Schwarzes Blech, weiße Griffe, ein beleuchtetes Zeigerinstrument und eine Uhr. Man schiebt den Regler ganz rechts

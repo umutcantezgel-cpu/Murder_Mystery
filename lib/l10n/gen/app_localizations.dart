@@ -17465,6 +17465,24 @@ abstract class L {
   /// **'Hier ist auch etwas passiert. Aber nicht das.'**
   String get handgriff_kurve_anders;
 
+  /// Handgriff Sicherungen (am Sicherungskasten schalten)
+  ///
+  /// In de, this message translates to:
+  /// **'Tippe auf einen Schalter und sieh auf die Nadel. Im orangen Feld wird die Sicherung heiß.'**
+  String get handgriff_sicherungen_hilfe;
+
+  /// Handgriff Sicherungen (am Sicherungskasten schalten)
+  ///
+  /// In de, this message translates to:
+  /// **'Es knallt. Dreh eine neue Sicherung hinein.'**
+  String get handgriff_sicherungen_knall;
+
+  /// Handgriff Sicherungen (am Sicherungskasten schalten)
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh im Kreis um die Sicherung. Erst die alte hinaus, dann die neue hinein.'**
+  String get handgriff_sicherungen_drehen;
+
   /// Handgriff Aufschneiden (mit der Schere an einer Kante entlang)
   ///
   /// In de, this message translates to:

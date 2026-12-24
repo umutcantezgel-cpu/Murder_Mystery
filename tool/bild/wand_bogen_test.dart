@@ -16,7 +16,10 @@ import 'package:mordakte/handgriffe/bilderschrift_spiel.dart';
 import 'package:mordakte/handgriffe/handgriff_szene.dart';
 import 'package:mordakte/handgriffe/nahaufnahme.dart';
 import 'package:mordakte/handgriffe/raetsel_szene.dart';
+import 'package:mordakte/handgriffe/bild/kasten.dart';
 import 'package:mordakte/handgriffe/bild/schreiber.dart';
+import 'package:mordakte/handgriffe/sicherungen.dart';
+import 'package:mordakte/handgriffe/sicherungen_spiel.dart';
 import 'package:mordakte/handgriffe/kurve.dart';
 import 'package:mordakte/handgriffe/kurve_spiel.dart';
 import 'package:mordakte/handgriffe/tragen.dart';
@@ -360,6 +363,37 @@ void main() {
         }
         await _ruhe(t, 30);
         await _bild(t, '${id}_3');
+        await t.pumpWidget(const SizedBox());
+        return;
+      }
+      if (s['handgriff'] == 'sicherungen') {
+        final zustand = t.state(find.byType(Sicherungskasten)) as dynamic, spiel = zustand.spiel as SicherungenSpiel, plan = zustand.plan as Kastenplan, u = zustand.einheit as double;
+        await t.tapAt(plan.schalter(0) * u);
+        await _ruhe(t, 8);
+        await t.tapAt(plan.schalter(1) * u);
+        await _ruhe(t, 8);
+        await _bild(t, '${id}_2');
+        await t.tapAt(plan.schalter(4) * u);
+        for (var i = 0; i < 100 && spiel.heil; i++) {
+          await t.pump(const Duration(milliseconds: 40));
+        }
+        await t.pump(const Duration(milliseconds: 120));
+        await _bild(t, '${id}_3');
+        await _ruhe(t, 12);
+        await _bild(t, '${id}_4');
+        for (final i in [1, 4]) {
+          await t.tapAt(plan.schalter(i) * u);
+        }
+        spiel.drehe(2.2);
+        await _ruhe(t, 2);
+        await _bild(t, '${id}_5');
+        spiel.drehe(9);
+        for (final i in spiel.loesung) {
+          if (!spiel.an[i]) await t.tapAt(plan.schalter(i) * u);
+          await _ruhe(t, 3);
+        }
+        await _ruhe(t, 40);
+        await _bild(t, '${id}_6');
         await t.pumpWidget(const SizedBox());
         return;
       }

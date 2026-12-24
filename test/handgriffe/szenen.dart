@@ -485,6 +485,25 @@ const waehlSzene = <String, Object?>{
   'falsch': ['Der Zahnarzt.', 'Die Zeitansage.'],
 };
 
+/// Sechs Dinge wollen Strom, vier dürfen.
+const sicherungsSzene = <String, Object?>{
+  'handgriff': 'sicherungen',
+  'id': 'sicherungen',
+  'titel': 'Zehn und nicht mehr',
+  'auftrag': 'Vier Dinge sollen laufen, ohne dass es knallt.',
+  'grenze': 10,
+  'anzahl': 4,
+  'knall': ['Es knallt.', 'Es knallt noch einmal.'],
+  'verbraucher': [
+    {'id': 'kette', 'name': 'Lichterkette', 'braucht': 1, 'text': 'Oh.'},
+    {'id': 'kessel', 'name': 'Punschkessel', 'braucht': 7, 'text': 'Es blubbert.'},
+    {'id': 'kuehlschrank', 'name': 'Kühlschrank', 'braucht': 3, 'text': 'Er schüttelt sich.'},
+    {'id': 'treppe', 'name': 'Treppe', 'braucht': 4, 'text': 'Es wird hell.'},
+    {'id': 'strahler', 'name': 'Heizstrahler', 'braucht': 8, 'text': 'Es knistert.'},
+    {'id': 'verstaerker', 'name': 'Verstärker', 'braucht': 2, 'text': 'Er brummt.'},
+  ],
+};
+
 /// Ein Tag und eine Nacht auf der Rolle eines Temperaturschreibers.
 const kurvenSzene = <String, Object?>{
   'handgriff': 'kurve',

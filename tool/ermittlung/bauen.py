@@ -405,6 +405,14 @@ def handgriff(d, b, felder, kapitel):
             # `regler`: was man hört, sobald er offen ist, was bei zu viel geschieht und was jemand sagt, wenn der Zeiger oben ist und die Nadel nicht im Grünen
             szene[t.typ] = zusammen(d, zeilen)
             continue
+        if t.typ == 'verbraucher' and szene['handgriff'] == 'sicherungen':
+            # `+verbraucher kessel braucht=7` mit `# Punschkessel`, darunter, was geschieht, wenn er zum ersten Mal läuft
+            szene.setdefault('verbraucher', []).append({'id': t.id, 'name': titel(t)} | {k: wert(v) for k, v in t.werte.items()} | {'text': zusammen(d, zeilen) if zeilen else ''})
+            continue
+        if t.typ == 'knall' and szene['handgriff'] == 'sicherungen':
+            # was geschieht, wenn es geknallt hat, der Reihe nach
+            szene.setdefault('knall', []).append(zusammen(d, zeilen))
+            continue
         if t.typ == 'merkmal' and szene['handgriff'] == 'kurve':
             # `+merkmal tuer art=tal um=19 lang=0.75 tief=0.2` mit `# Haustür` für das Fähnchen, darunter der Zettel,
             # und mit `! `, was man denkt, wenn man es gefunden hat. Ohne Zettel sucht es niemand.

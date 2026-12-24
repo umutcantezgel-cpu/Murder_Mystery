@@ -10716,6 +10716,18 @@ class LDe extends L {
       'Hier ist auch etwas passiert. Aber nicht das.';
 
   @override
+  String get handgriff_sicherungen_hilfe =>
+      'Tippe auf einen Schalter und sieh auf die Nadel. Im orangen Feld wird die Sicherung heiß.';
+
+  @override
+  String get handgriff_sicherungen_knall =>
+      'Es knallt. Dreh eine neue Sicherung hinein.';
+
+  @override
+  String get handgriff_sicherungen_drehen =>
+      'Zieh im Kreis um die Sicherung. Erst die alte hinaus, dann die neue hinein.';
+
+  @override
   String get handgriff_schere_hilfe =>
       'Nimm die Schere, setz sie an und führ sie langsam an der Linie entlang.';
 

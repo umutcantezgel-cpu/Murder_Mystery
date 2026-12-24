@@ -10674,6 +10674,17 @@ class LEn extends L {
       'Something happened here, too. But not that.';
 
   @override
+  String get handgriff_sicherungen_hilfe =>
+      'Tap a switch and watch the needle. In the orange zone the fuse gets hot.';
+
+  @override
+  String get handgriff_sicherungen_knall => 'Bang. Screw in a new fuse.';
+
+  @override
+  String get handgriff_sicherungen_drehen =>
+      'Drag in a circle around the fuse. First the old one out, then the new one in.';
+
+  @override
   String get handgriff_schere_hilfe =>
       'Pick up the scissors, set them down at the start and guide them slowly along the line.';
 
