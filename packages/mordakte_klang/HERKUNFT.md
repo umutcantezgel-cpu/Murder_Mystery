@@ -318,6 +318,16 @@ ist ganz eigen. `szenen_burg.dart`: einunddreißig Geräusche von `szene_felsdre
 die Orte `atmo_burgjuni`, `atmo_burgnacht`, `atmo_stollen`, die Quelle `quelle_bach` und die einzelnen Schläge
 `felsklopf` und `felsdrueben`. Dohle, Mauersegler, Tuba und Gelächter sind gerechnet.
 
+`stuecke/freibad.dart`: `freibad` (Fünfundsiebzig Sommer), `nummer_vier` (Nummer vier), `waldmeister` (Waldmeister
+und Zitrone) und `von_hier` (Von hier), nur auf PC und Web, alle vier für dieses Spiel geschrieben. Dieselbe
+Melodie spielt `kioskband` für den scheppernden Verstärker am Kiosk (`quelle_verstaerker`).
+`szenen_freibad.dart`: zweiunddreißig Geräusche von `szene_dreikurz` bis `szene_ruischreibt`, dazu die Orte
+`atmo_freibad`, `atmo_freibadstill` und `atmo_freibadabend` und die Quellen `quelle_pumpen`, `quelle_fritteuse`,
+`quelle_haartrockner` und `quelle_wasserpilz`. Badegäste, Turmfalken, Wespe und Trillerpfeife sind gerechnet.
+
+Herr Perko flüstert: Seine Aufnahme wird mit WORLD ohne Tonhöhe neu zusammengesetzt (Zusatz `fluestert`). Rui
+schreibt, statt zu reden; den Bleistift rechnet `bleistift` in `werkstatt/stimme.py`.
+
 Marlies holt vor dem letzten Wort Luft. Der Satz ist am Stück gesprochen, die Pause setzt `stimme.py atem`
 hinein, und auch der Atemzug darin ist gerechnet. Der Papagei ist die Stimme der Person, die er nachmacht,
 höher gelegt und rau gemacht (Zusatz `papagei` in `werkstatt/stimme.py`).

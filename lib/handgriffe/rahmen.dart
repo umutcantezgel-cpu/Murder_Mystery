@@ -7,6 +7,7 @@ import '../klang/klang.dart';
 import '../l10n/gen/app_localizations.dart';
 import '../stil/stil.dart';
 import 'bild/fundstuecke.dart';
+import 'vorleser.dart';
 
 /// Tasten, die den Zeiger lenken, und Tasten, die wie ein Finger drücken.
 final handgriffPfeile = {LogicalKeyboardKey.arrowLeft, LogicalKeyboardKey.arrowRight, LogicalKeyboardKey.arrowUp, LogicalKeyboardKey.arrowDown};
@@ -353,8 +354,15 @@ class _HandgriffAuflageState extends State<HandgriffAuflage> {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) _fokus.requestFocus();
+      if (!mounted) return;
+      _fokus.requestFocus();
+      Vorleser.lies(context, widget.text);
     });
+  }
+
+  void _zu() {
+    Vorleser.still(context);
+    widget.onKnopf();
   }
 
   @override
@@ -388,12 +396,12 @@ class _HandgriffAuflageState extends State<HandgriffAuflage> {
             ),
           ),
         const SizedBox(height: MMass.s24),
-        MKnopf(key: const Key('handgriff-knopf'), text: widget.knopf, onPressed: widget.onKnopf, gross: true),
+        MKnopf(key: const Key('handgriff-knopf'), text: widget.knopf, onPressed: _zu, gross: true),
       ],
     );
     return CallbackShortcuts(
       bindings: {
-        for (final t in [LogicalKeyboardKey.escape, ...handgriffDruck]) SingleActivator(t): widget.onKnopf,
+        for (final t in [LogicalKeyboardKey.escape, ...handgriffDruck]) SingleActivator(t): _zu,
       },
       child: TweenAnimationBuilder<double>(
         tween: Tween(begin: 0, end: 1),

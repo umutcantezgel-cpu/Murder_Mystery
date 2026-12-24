@@ -27,7 +27,7 @@ class Stille extends StatefulWidget {
 }
 
 class _StilleState extends AufgabeZustand<Stille> {
-  /// Was einen in Versuchung führt: `text` sagt, was geschieht, `knopf`, was man jetzt gern täte.
+  /// Was einen in Versuchung führt: `text` sagt, was geschieht, `knopf`, was man jetzt gern täte, `klang`, was man dabei hört.
   late final List<Map<String, Object?>> _momente = szene.liste('momente');
 
   int _schritt = 0;
@@ -95,6 +95,9 @@ class _StilleState extends AufgabeZustand<Stille> {
     final hin = _schritt / math.max(1, _momente.length);
     _wo += (hin - _wo) * math.min(1, dt * 3.2);
     if (_schreck < 1.2) return true;
+    if (_ruhe == 0) {
+      if (_momente[_schritt].text('klang') case final k when k.isNotEmpty) Klang.instanz.einmal(k, laut: 0.6);
+    }
     _ruhe += dt;
     if (_ruhe < _weile) return true;
     _ruhe = 0;

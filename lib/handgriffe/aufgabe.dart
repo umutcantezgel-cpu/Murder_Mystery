@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
@@ -10,6 +11,7 @@ import '../l10n/gen/app_localizations.dart';
 import '../stil/stil.dart';
 import '../ui/haptics.dart';
 import 'handgriff.dart';
+import 'vorleser.dart';
 
 /// Was die Denkaufgaben teilen, die man mit der Hand löst (Reihe, Fäden,
 /// Stempel, Zahlenschloss, Scheibe): die Aufgabe auf einem Blatt, Tipps in der
@@ -134,7 +136,9 @@ abstract class AufgabeZustand<T extends StatefulWidget> extends State<T> with Si
   void melde(String? t, {int sekunden = 6}) {
     _meldungAus?.cancel();
     setState(() => meldung = t);
-    if (t != null) _meldungAus = Timer(Duration(seconds: sekunden), () => mounted ? setState(() => meldung = null) : null);
+    if (t == null) return;
+    final ms = math.max(sekunden * 1000, (Vorleser.lies(context, t)?.inMilliseconds ?? 0) + 900);
+    _meldungAus = Timer(Duration(milliseconds: ms), () => mounted ? setState(() => meldung = null) : null);
   }
 
   void merke() {

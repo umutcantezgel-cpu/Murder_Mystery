@@ -132,9 +132,9 @@
    "motiveAndConflict": "Hört alles und malt alles. Fünf Nächte in der Woche ist er allein.",
    "look": {
     "haut": "#efc9a6",
-    "haar": "#5b3a22",
+    "haar": "#5e3c23",
     "kopf": "none",
-    "statur": "small",
+    "statur": "child",
     "schnitt": "suit"
    },
    "visualSpecs": {

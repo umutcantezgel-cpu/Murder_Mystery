@@ -3405,11 +3405,13 @@
     "momente": [
      {
       "text": "Eine Wespe setzt sich auf deine Nase. Sie hat Zeit.",
-      "knopf": "Wegwedeln"
+      "knopf": "Wegwedeln",
+      "klang": "szene_wespe"
      },
      {
       "text": "In deiner Tasche brummt das Telefon. Bestimmt ist es wichtig. Bisher war es noch nie wichtig.",
-      "knopf": "Kurz nachsehen"
+      "knopf": "Kurz nachsehen",
+      "klang": "szene_hosentelefon"
      },
      {
       "text": "Jemand hat dir ein Eis in die Hand gedrückt. Es ist schon am Handgelenk und geht jetzt Richtung Ellbogen.",
@@ -3421,7 +3423,8 @@
      },
      {
       "text": "Jetzt steht er ganz vorn. Er schüttelt einen Flügel aus und dann den anderen. Dreihundert Leute denken dieselben zwei Wörter.",
-      "knopf": "„Nun los!“ rufen"
+      "knopf": "„Nun los!“ rufen",
+      "klang": "szene_falkenruf"
      }
     ]
    },

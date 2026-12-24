@@ -169,6 +169,9 @@ def wert(v):
     return {'ja': True, 'nein': False}[v] if v in ('ja', 'nein') else float(v) if re.fullmatch(r'-?\d*\.\d+', v) else int(v) if re.fullmatch(r'-?\d+', v) else v
 
 
+# Was `lib/handgriffe/sterne_spiel.dart` am Himmel kennt.
+STERNBILDER = ('wagen', 'kassiopeia', 'schwan', 'leier', 'kepheus', 'kleiner_wagen')
+
 # Szenen zum Hören: `+satz greta schnitt=ja` + `# Name` + Text, `! ` sagt, warum es das nicht ist.
 HOEREN = {'satz': 'saetze', 'schnipsel': 'schnipsel', 'person': 'personen', 'anruf': 'anruf', 'versteck': 'versteck', 'sender': 'sender', 'rede': 'gespraech'}
 
@@ -278,12 +281,27 @@ def handgriff(d, b, felder, kapitel):
                 {'hoer': titel(t), 'text': zusammen(d, zeilen) if zeilen else ''} if t.typ == 'klopft' else {'worte': [
                     {'wort': titel(w), 'text': zusammen(d, w.worte_text('')) if w.worte_text('') else ''} | {k: wert(v) for k, v in w.werte.items()} for w in t.kinder]})
             continue
+        if t.typ in ('bild', 'pol', 'richtung') and szene['handgriff'] == 'sterne':
+            # `sterne`: `+bild wagen`, `+pol` oder `+richtung sued`, je mit `# Name`, dem Text danach und bei der Richtung `! `, warum eine andere nicht stimmt
+            if t.typ == 'bild' and t.id not in STERNBILDER:
+                raise Fehler(f'Zeile {t.nr}: das Sternbild „{t.id}“ gibt es nicht (nur {", ".join(STERNBILDER)})')
+            s = {'pol': True} if t.typ == 'pol' else {t.typ: t.id}
+            szene.setdefault('schritte', []).append(s | {'name': titel(t)} | ({'text': zusammen(d, zeilen)} if zeilen else {}) | {'warum': w for w in t.worte_text('!')})
+            continue
+        if t.typ == 'fang':
+            # `magnet`: `+fang glas was=einmachglas x=62 tief=92 schwer=2 muss=ja gibt=f_x` und darunter, was man dazu denkt
+            if t.werte.get('was') not in BILDER:
+                raise Fehler(f'Zeile {t.nr}: „was={t.werte.get("was")}“ kann keine Szene zeichnen')
+            szene.setdefault('funde', []).append({'id': t.id} | {k: wert(v) for k, v in t.werte.items() if k != 'gibt'} | ({'text': zusammen(d, zeilen)} if zeilen else {}))
+            if 'gibt' in t.werte:
+                funde[t.id] = liste(t.werte['gibt'])
+            continue
         if t.typ in ('ton', 'gesicht', 'schweigen'):
             szene.setdefault('schritte', []).append(gespraechsschritt(d, t))
             continue
         if t.typ == 'moment' and szene['handgriff'] == 'stille':
-            # `+moment wespe`, `# Wegwedeln` steht auf dem Knopf, den man nicht drücken soll, darunter, was geschieht
-            szene.setdefault('momente', []).append({'text': zeilen[0], 'knopf': titel(t)})
+            # `+moment wespe klang=szene_wespe`, `# Wegwedeln` steht auf dem Knopf, den man nicht drücken soll, darunter, was geschieht
+            szene.setdefault('momente', []).append({'text': zeilen[0], 'knopf': titel(t)} | {k: t.werte[k] for k in ('klang',) if k in t.werte})
             continue
         if t.typ == 'ziel' and szene['handgriff'] == 'fernrohr':
             # `+ziel vier ort=zehner gibt=`, `# Name`, Text. Die Plätze stehen in lib/handgriffe/bild/zehner.dart.
@@ -439,9 +457,11 @@ def lies(d, id_):
         aus['wetter'] = False
     k.nimm(aus, 'braucht', 'nimmt', 'ende', 'tot')
     if 'verborgen' in k.werte:
-        # `verborgen=barkasse:ereignis:zurueck`: Der Raum fehlt auf der Karte, bis das gilt.
-        raum, wenn = k.werte['verborgen'].split(':', 1)
-        aus['verborgen'] = {raum: liste(wenn)}
+        # `verborgen=barkasse:ereignis:zurueck`: Der Raum fehlt auf der Karte, bis das gilt. Mehrere: `garten,steg:ereignis:da;boot:ereignis:los`.
+        aus['verborgen'] = {}
+        for teil in k.werte['verborgen'].split(';'):
+            raeume, wenn = teil.split(':', 1)
+            aus['verborgen'] |= {raum: liste(wenn) for raum in liste(raeume)}
     for teil in ('vorspann', 'abspann'):
         if b := d.eins(teil):
             aus[teil] = b.zeilen()

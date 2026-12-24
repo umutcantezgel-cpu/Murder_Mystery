@@ -39,7 +39,7 @@ Future<void> _ruhe(WidgetTester t, [int n = 14]) async {
 
 List<Map<String, Object?>> _szenen() {
   final datei = _umgebung['DATEI'];
-  if (datei == null) return const [reiheSzene, faedenSzene, stempelSzene, zahlenschlossSzene, scheibeSzene];
+  if (datei == null) return const [reiheSzene, faedenSzene, stempelSzene, zahlenschlossSzene, scheibeSzene, sterneSzene, magnetSzene];
   final r = (jsonDecode(File(datei).readAsStringSync()) as Map)['raetsel'];
   return [
     for (final e in (r is Map ? r.values : r as List).cast<Map<String, Object?>>())
@@ -132,6 +132,38 @@ void main() {
         }
         await _ruhe(t, 40);
         await _bild(t, '${id}_3');
+      }
+      if (s['handgriff'] == 'sterne') {
+        for (final (n, bild) in const [(5, '2'), (9, '3'), (2, '4'), (4, '5'), (7, '6'), (20, '7')]) {
+          for (var k = 0; k < n && find.byKey(const Key('handgriff-tipp')).evaluate().isNotEmpty; k++) {
+            await t.tap(find.byKey(const Key('handgriff-tipp')), warnIfMissed: false);
+            await _ruhe(t, 4);
+          }
+          await _ruhe(t, 50);
+          await _bild(t, '${id}_$bild');
+        }
+      }
+      if (s['handgriff'] == 'magnet') {
+        final f = ((s['funde']! as List).first as Map), feld = t.getRect(find.byKey(const Key('see')));
+        final z = await t.startGesture(feld.center);
+        await _ruhe(t, 25);
+        await _bild(t, '${id}_2');
+        for (var k = 0; k < 40; k++) {
+          await z.moveTo(Offset(feld.left + 12 + (feld.width - 24) * (f['x']! as num) / 100, feld.top + feld.height * (0.5 + 0.0105 * k)));
+          await _ruhe(t, 2);
+        }
+        await _ruhe(t, 20);
+        for (var k = 0; k < 30; k++) {
+          await z.moveBy(const Offset(0.5, -5));
+          await _ruhe(t, 2);
+        }
+        await _bild(t, '${id}_3');
+        await z.up();
+        for (var k = 0; k < 30 && find.byKey(const Key('handgriff-tipp')).evaluate().isNotEmpty; k++) {
+          await t.tap(find.byKey(const Key('handgriff-tipp')), warnIfMissed: false);
+          await _ruhe(t, 20);
+        }
+        await _bild(t, '${id}_4');
       }
       if (s['handgriff'] == 'tischordnung') {
         for (final (n, bild) in const [(4, 2), (12, 3)]) {
