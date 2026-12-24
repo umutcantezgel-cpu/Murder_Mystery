@@ -1,0 +1,82 @@
+import 'dart:math' as math;
+
+import 'package:flutter/material.dart';
+
+import '../alibi/spiel.dart' show Rundenart;
+import '../l10n/lookup.dart';
+
+/// Was auf dem Programmzettel stehen kann.
+enum Nummernart {
+  verhoer('alibi', Icons.record_voice_over_rounded),
+  geschichten('alibi', Icons.call_split_rounded),
+  skizze('alibi', Icons.draw_rounded),
+  zug('augenzeuge', Icons.train_rounded),
+  wette('kabinett', Icons.timer_rounded),
+  vonuns('bunterabend', Icons.how_to_vote_rounded),
+  glas('bunterabend', Icons.bubble_chart_rounded),
+  zwoelf('bunterabend', Icons.schedule_rounded),
+  tat('bunterabend', Icons.flashlight_on_rounded);
+
+  const Nummernart(this.akte, this.zeichen);
+
+  /// Farben und Kulisse, siehe `AkteStil`.
+  final String akte;
+  final IconData zeichen;
+
+  /// Ein ganzes Spiel. Alles andere ist eine kurze Zwischennummer.
+  bool get gross => index <= wette.index;
+
+  /// Nur mit mindestens drei Leuten lohnt sich das Schwindeln.
+  Rundenart? get alibi => switch (this) { verhoer => Rundenart.verhoer, geschichten => Rundenart.geschichten, skizze => Rundenart.skizze, _ => null };
+
+  String titel(L l) => switch (this) {
+    verhoer => l.alibi_verhoer,
+    geschichten => l.alibi_geschichten,
+    skizze => l.alibi_skizze,
+    zug => l.zeuge_titel,
+    wette => l.wette_titel,
+    vonuns => l.bunt_vonuns,
+    glas => l.bunt_glas,
+    zwoelf => l.bunt_zwoelf,
+    tat => l.bunt_tat,
+  };
+}
+
+/// Der Ablauf eines Abends: k ist eine kurze Nummer, g eine große. Es fängt klein an und hört groß auf.
+enum Abendlaenge {
+  kurz('kgkgg'),
+  normal('kgkgkgkg'),
+  lang('kggkggkgkgkg');
+
+  const Abendlaenge(this.muster);
+  final String muster;
+
+  /// Grob geschätzt: Je mehr mitspielen, desto länger dauern die großen Nummern.
+  int minuten(int leute) => muster.split('').fold(0, (n, m) => n + (m == 'g' ? 3 + leute : 2));
+
+  /// Stellt das Programm für so viele Leute zusammen. Nichts kommt zweimal, bevor nicht alles einmal dran war.
+  List<Nummernart> programm(int leute, math.Random w) {
+    final grosse = _Beutel([for (final n in Nummernart.values) if (n.gross && (n.alibi == null || leute >= 3)) n], w);
+    // Zum Aufwärmen fragt niemand nach Können.
+    final kleine = _Beutel([for (final n in Nummernart.values) if (!n.gross) n], w, zuerst: Nummernart.vonuns);
+    return [for (final m in muster.split('')) (m == 'g' ? grosse : kleine).zieh()];
+  }
+}
+
+class _Beutel {
+  _Beutel(this._alle, this._w, {Nummernart? zuerst}) {
+    if (zuerst != null) _rest.addAll([..._alle.where((n) => n != zuerst).toList()..shuffle(_w), zuerst]);
+  }
+  final List<Nummernart> _alle;
+  final math.Random _w;
+  final List<Nummernart> _rest = [];
+  Nummernart? _letzte;
+
+  Nummernart zieh() {
+    if (_rest.isEmpty) {
+      _rest.addAll([..._alle]..shuffle(_w));
+      if (_rest.length > 1 && _rest.last == _letzte) _rest.insert(0, _rest.removeLast());
+    }
+    return _letzte = _rest.removeLast();
+  }
+}

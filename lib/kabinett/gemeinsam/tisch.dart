@@ -36,7 +36,7 @@ class Wettknobler {
 /// Um die Wette knobeln, jeder am eigenen Gerät: Wer hinten liegt, sucht eine Schublade aus, dann lösen alle dieselbe
 /// Aufgabe daraus. Jedes Gerät misst selbst, wie lange es gedauert hat, eine langsame Leitung kostet also nichts.
 ///
-/// Züge: `sitz [Kennung, Name]…`, `los Zahl Runden Stufe Streiche Fassung`, und dann, immer mit der Nummer des Schritts:
+/// Züge: `sitz [Kennung, Name]…`, `los Zahl Runden Stufe Streiche Fassung [Wer zuerst aussucht]`, und dann, immer mit der Nummer des Schritts:
 /// `lade Nummer`, `geloest Güte Sekunden` (Güte null heißt aufgegeben), `fertig` und `ohne` (nicht länger warten).
 class Wetttisch implements Tischregeln {
   Wetttisch({required List<String> frische}) : arten = [for (final a in frische) if (!ungeeignet.contains(a)) a];
@@ -111,8 +111,8 @@ class Wetttisch implements Tischregeln {
     switch (z.was) {
       case ['sitz', ...final wer]:
         return wer.isNotEmpty && wer.every((x) => _sitz(x) != null);
-      case ['los', int _, final int wieViele, final int schwer, bool _, String _]:
-        return !laeuft && sitzt(von) && sitze.length >= mindestens && sitze.length <= hoechstens && wieViele > 0 && wieViele < 20 && schwer > 0 && schwer <= 5;
+      case ['los', int _, final int wieViele, final int schwer, bool _, String _, ...final zuerst]:
+        return zuerst.every((x) => x is String && sitzt(x)) && !laeuft && sitzt(von) && sitze.length >= mindestens && sitze.length <= hoechstens && wieViele > 0 && wieViele < 20 && schwer > 0 && schwer <= 5;
       case [final String was, final int nr, ...final rest]:
         if (!laeuft || nr != schritt || ruht || !sitzt(von)) return false;
         final i = platz(von);
@@ -137,7 +137,7 @@ class Wetttisch implements Tischregeln {
         sitze = [for (final x in wer) _sitz(x)!];
         // Wer dazukommt, knobelt sofort mit.
         if (laeuft) leute = [...leute, for (final (id, name) in sitze) if (platz(id) == null && leute.length < hoechstens) Wettknobler(id, name)];
-      case ['los', final int saat, final int wieViele, final int schwer, final bool mitStreichen, final String derAnderen]:
+      case ['los', final int saat, final int wieViele, final int schwer, final bool mitStreichen, final String derAnderen, ...final zuerst]:
         andereFassung = derAnderen != fassung;
         _r = Rng(saat);
         runden = wieViele;
@@ -148,6 +148,7 @@ class Wetttisch implements Tischregeln {
         _gewaehlt.clear();
         runde = 0;
         _lege();
+        if (zuerst.firstOrNull case final String wer) waehlt = wer;
       case ['lade', _, final int welche]:
         _oeffne(welche);
       case ['geloest', _, final int guete, final int sekunden]:

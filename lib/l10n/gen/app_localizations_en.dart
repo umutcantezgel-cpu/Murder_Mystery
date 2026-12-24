@@ -14994,4 +14994,252 @@ class LEn extends L {
   @override
   String get wette_kurz =>
       'Everyone on their own phone. You all get the same task, and the clock is running.';
+
+  @override
+  String get bunt_titel => 'Variety Night';
+
+  @override
+  String get bunt_marke => 'A whole evening for your group';
+
+  @override
+  String get bunt_text =>
+      'Two to eight people, everyone on their own phone. Philomena Samt hosts a programme made of all the party games, and in the end the stage belongs to one of you.';
+
+  @override
+  String get bunt_unter =>
+      'All the party games in one programme, with one score for everything';
+
+  @override
+  String get bunt_hin => 'To the stage';
+
+  @override
+  String get bunt_1 =>
+      'Big and small acts take turns. Guessing, drawing, bluffing, puzzling, it is all in there.';
+
+  @override
+  String get bunt_2 =>
+      'Every big act is worth five, three or two points. Everyone who took part always gets one.';
+
+  @override
+  String get bunt_3 =>
+      'The final act counts double. Nothing is decided until then.';
+
+  @override
+  String get bunt_laenge => 'How long?';
+
+  @override
+  String bunt_nummern(int n) {
+    return '$n acts';
+  }
+
+  @override
+  String get bunt_los => 'Raise the curtain';
+
+  @override
+  String bunt_nummer(int n, int von) {
+    return 'Act $n of $von';
+  }
+
+  @override
+  String get bunt_programm => 'The programme';
+
+  @override
+  String get bunt_doppelt => 'counts double';
+
+  @override
+  String get bunt_vonuns => 'Which of us?';
+
+  @override
+  String get bunt_vonuns_text =>
+      'Tap a person. Two points if most of you agree.';
+
+  @override
+  String bunt_vonuns_einig(String wer) {
+    return 'No doubt: $wer';
+  }
+
+  @override
+  String get bunt_vonuns_uneinig => 'No two of you agree';
+
+  @override
+  String bunt_vonuns_urkunde(String wer) {
+    return 'One point for $wer, two for everyone who thought so.';
+  }
+
+  @override
+  String get bunt_vonuns_niemand =>
+      'Everybody means somebody else. No points for that, but plenty to talk about.';
+
+  @override
+  String get bunt_glas => 'The full jar';
+
+  @override
+  String get bunt_glas_schau => 'Look closely';
+
+  @override
+  String get bunt_glas_schau_text =>
+      'Philomena is about to carry the jar off again.';
+
+  @override
+  String bunt_glas_frage(String was) {
+    return 'How many $was were in the jar?';
+  }
+
+  @override
+  String get bunt_glas_gib => 'That many';
+
+  @override
+  String bunt_glas_loesung(int n, String was) {
+    return 'There were $n $was';
+  }
+
+  @override
+  String get bunt_glas_loesung_text =>
+      'Three points for the best guess, two and one for the next. An exact hit earns one extra.';
+
+  @override
+  String get bunt_glas_knoepfe => 'buttons';
+
+  @override
+  String get bunt_glas_murmeln => 'marbles';
+
+  @override
+  String get bunt_glas_muttern => 'nuts';
+
+  @override
+  String get bunt_glas_bonbons => 'sweets';
+
+  @override
+  String get bunt_zwoelf => 'Twelve sharp';
+
+  @override
+  String get bunt_zwoelf_text =>
+      'The hand goes round once. On the way the light goes out. Tap when it is back at the top.';
+
+  @override
+  String get bunt_zwoelf_los => 'Let it run';
+
+  @override
+  String get bunt_zwoelf_jetzt => 'Now!';
+
+  @override
+  String get bunt_zwoelf_loesung => 'This close to twelve';
+
+  @override
+  String bunt_zwoelf_frueh(String zeit) {
+    return '$zeit s early';
+  }
+
+  @override
+  String bunt_zwoelf_spaet(String zeit) {
+    return '$zeit s late';
+  }
+
+  @override
+  String get bunt_zwoelf_genau => 'Right on time';
+
+  @override
+  String get bunt_tat => 'Caught in the act';
+
+  @override
+  String get bunt_tat_text =>
+      'Tap every window with the burglar in it. He looks out five times. Everyone else lives there.';
+
+  @override
+  String get bunt_tat_los => 'I am watching';
+
+  @override
+  String bunt_tat_noch(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n more times',
+      one: 'Once more',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bunt_tat_strafe => 'They live here! +1 s';
+
+  @override
+  String get bunt_tat_loesung => 'The fastest fingers';
+
+  @override
+  String bunt_sekunden(String zeit) {
+    return '$zeit s';
+  }
+
+  @override
+  String get bunt_naechste_text =>
+      'Three points for the best, then two and one.';
+
+  @override
+  String get bunt_abgegeben => 'Handed in';
+
+  @override
+  String get bunt_ruht_text =>
+      'On your own it is only a rehearsal. As soon as there are two of you again, the curtain goes up.';
+
+  @override
+  String get bunt_ehre_zugnummer => 'Star turn of the evening';
+
+  @override
+  String get bunt_ehre_klein => 'Great in the small acts';
+
+  @override
+  String get bunt_ehre_munde => 'The talk of the town';
+
+  @override
+  String get bunt_ehre_treu => 'The most loyal audience';
+
+  @override
+  String get bunt_zugabe => 'Encore';
+
+  @override
+  String get bunt_ruf_applaus => 'Applause!';
+
+  @override
+  String get bunt_ruf_bravo => 'Bravo!';
+
+  @override
+  String get bunt_ruf_buh => 'Boo!';
+
+  @override
+  String get bunt_ruf_glueck => 'Pure luck!';
+
+  @override
+  String get bunt_ruf_spannend => 'This is exciting!';
+
+  @override
+  String bunt_plakat_stand(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n evenings played',
+      one: 'One evening played',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bunt_plakat_zeile =>
+      'Round up your people. Everyone takes their own phone, Philomena Samt announces the rest.';
+
+  @override
+  String bunt_tat_fenster(int n) {
+    return 'Window $n';
+  }
+
+  @override
+  String get bunt_tat_dieb => 'the burglar';
+
+  @override
+  String get bunt_tat_katze => 'the cat';
+
+  @override
+  String get bunt_tat_oma => 'the grandmother';
+
+  @override
+  String get bunt_tat_geist => 'the ghost';
 }

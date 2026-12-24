@@ -24160,6 +24160,402 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Jeder am eigenen Handy. Alle bekommen dieselbe Aufgabe, und die Uhr läuft.'**
   String get wette_kurz;
+
+  /// No description provided for @bunt_titel.
+  ///
+  /// In de, this message translates to:
+  /// **'Der bunte Abend'**
+  String get bunt_titel;
+
+  /// No description provided for @bunt_marke.
+  ///
+  /// In de, this message translates to:
+  /// **'Ein ganzer Abend für die Runde'**
+  String get bunt_marke;
+
+  /// No description provided for @bunt_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Zwei bis acht Leute, jeder am eigenen Handy. Philomena Samt führt durch ein Programm aus allen Partyspielen, und am Ende gehört einer Person die Bühne.'**
+  String get bunt_text;
+
+  /// No description provided for @bunt_unter.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle Partyspiele in einem Programm, mit einem Punktestand für alles'**
+  String get bunt_unter;
+
+  /// No description provided for @bunt_hin.
+  ///
+  /// In de, this message translates to:
+  /// **'Zur Bühne'**
+  String get bunt_hin;
+
+  /// No description provided for @bunt_1.
+  ///
+  /// In de, this message translates to:
+  /// **'Große und kleine Nummern wechseln sich ab. Raten, zeichnen, flunkern, knobeln, alles kommt vor.'**
+  String get bunt_1;
+
+  /// No description provided for @bunt_2.
+  ///
+  /// In de, this message translates to:
+  /// **'Jede große Nummer bringt fünf, drei oder zwei Punkte. Wer dabei war, bekommt immer einen.'**
+  String get bunt_2;
+
+  /// No description provided for @bunt_3.
+  ///
+  /// In de, this message translates to:
+  /// **'Die letzte Nummer zählt doppelt. Bis dahin ist nichts entschieden.'**
+  String get bunt_3;
+
+  /// No description provided for @bunt_laenge.
+  ///
+  /// In de, this message translates to:
+  /// **'Wie lang?'**
+  String get bunt_laenge;
+
+  /// No description provided for @bunt_nummern.
+  ///
+  /// In de, this message translates to:
+  /// **'{n} Nummern'**
+  String bunt_nummern(int n);
+
+  /// No description provided for @bunt_los.
+  ///
+  /// In de, this message translates to:
+  /// **'Vorhang auf'**
+  String get bunt_los;
+
+  /// No description provided for @bunt_nummer.
+  ///
+  /// In de, this message translates to:
+  /// **'Nummer {n} von {von}'**
+  String bunt_nummer(int n, int von);
+
+  /// No description provided for @bunt_programm.
+  ///
+  /// In de, this message translates to:
+  /// **'Das Programm'**
+  String get bunt_programm;
+
+  /// No description provided for @bunt_doppelt.
+  ///
+  /// In de, this message translates to:
+  /// **'zählt doppelt'**
+  String get bunt_doppelt;
+
+  /// No description provided for @bunt_vonuns.
+  ///
+  /// In de, this message translates to:
+  /// **'Wer von uns?'**
+  String get bunt_vonuns;
+
+  /// No description provided for @bunt_vonuns_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Tippe auf eine Person. Zwei Punkte, wenn die meisten so denken wie du.'**
+  String get bunt_vonuns_text;
+
+  /// No description provided for @bunt_vonuns_einig.
+  ///
+  /// In de, this message translates to:
+  /// **'Ganz klar: {wer}'**
+  String bunt_vonuns_einig(String wer);
+
+  /// No description provided for @bunt_vonuns_uneinig.
+  ///
+  /// In de, this message translates to:
+  /// **'Da ist sich niemand einig'**
+  String get bunt_vonuns_uneinig;
+
+  /// No description provided for @bunt_vonuns_urkunde.
+  ///
+  /// In de, this message translates to:
+  /// **'Ein Punkt für {wer}, zwei für alle, die das auch fanden.'**
+  String bunt_vonuns_urkunde(String wer);
+
+  /// No description provided for @bunt_vonuns_niemand.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle meinen jemand anderen. Dafür gibt es keine Punkte, aber Gesprächsstoff.'**
+  String get bunt_vonuns_niemand;
+
+  /// No description provided for @bunt_glas.
+  ///
+  /// In de, this message translates to:
+  /// **'Das volle Glas'**
+  String get bunt_glas;
+
+  /// No description provided for @bunt_glas_schau.
+  ///
+  /// In de, this message translates to:
+  /// **'Schau genau hin'**
+  String get bunt_glas_schau;
+
+  /// No description provided for @bunt_glas_schau_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Gleich trägt Philomena das Glas wieder weg.'**
+  String get bunt_glas_schau_text;
+
+  /// No description provided for @bunt_glas_frage.
+  ///
+  /// In de, this message translates to:
+  /// **'Wie viele {was} waren im Glas?'**
+  String bunt_glas_frage(String was);
+
+  /// No description provided for @bunt_glas_gib.
+  ///
+  /// In de, this message translates to:
+  /// **'So viele waren es'**
+  String get bunt_glas_gib;
+
+  /// No description provided for @bunt_glas_loesung.
+  ///
+  /// In de, this message translates to:
+  /// **'Es waren {n} {was}'**
+  String bunt_glas_loesung(int n, String was);
+
+  /// No description provided for @bunt_glas_loesung_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Drei Punkte für die beste Schätzung, zwei und einer für die nächsten. Wer genau trifft, bekommt einen dazu.'**
+  String get bunt_glas_loesung_text;
+
+  /// No description provided for @bunt_glas_knoepfe.
+  ///
+  /// In de, this message translates to:
+  /// **'Knöpfe'**
+  String get bunt_glas_knoepfe;
+
+  /// No description provided for @bunt_glas_murmeln.
+  ///
+  /// In de, this message translates to:
+  /// **'Murmeln'**
+  String get bunt_glas_murmeln;
+
+  /// No description provided for @bunt_glas_muttern.
+  ///
+  /// In de, this message translates to:
+  /// **'Schraubenmuttern'**
+  String get bunt_glas_muttern;
+
+  /// No description provided for @bunt_glas_bonbons.
+  ///
+  /// In de, this message translates to:
+  /// **'Bonbons'**
+  String get bunt_glas_bonbons;
+
+  /// No description provided for @bunt_zwoelf.
+  ///
+  /// In de, this message translates to:
+  /// **'Punkt zwölf'**
+  String get bunt_zwoelf;
+
+  /// No description provided for @bunt_zwoelf_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Zeiger läuft einmal herum. Unterwegs geht das Licht aus. Tippe, wenn er wieder oben steht.'**
+  String get bunt_zwoelf_text;
+
+  /// No description provided for @bunt_zwoelf_los.
+  ///
+  /// In de, this message translates to:
+  /// **'Zeiger loslassen'**
+  String get bunt_zwoelf_los;
+
+  /// No description provided for @bunt_zwoelf_jetzt.
+  ///
+  /// In de, this message translates to:
+  /// **'Jetzt!'**
+  String get bunt_zwoelf_jetzt;
+
+  /// No description provided for @bunt_zwoelf_loesung.
+  ///
+  /// In de, this message translates to:
+  /// **'So nah an zwölf'**
+  String get bunt_zwoelf_loesung;
+
+  /// No description provided for @bunt_zwoelf_frueh.
+  ///
+  /// In de, this message translates to:
+  /// **'{zeit} s zu früh'**
+  String bunt_zwoelf_frueh(String zeit);
+
+  /// No description provided for @bunt_zwoelf_spaet.
+  ///
+  /// In de, this message translates to:
+  /// **'{zeit} s zu spät'**
+  String bunt_zwoelf_spaet(String zeit);
+
+  /// No description provided for @bunt_zwoelf_genau.
+  ///
+  /// In de, this message translates to:
+  /// **'Auf den Punkt'**
+  String get bunt_zwoelf_genau;
+
+  /// No description provided for @bunt_tat.
+  ///
+  /// In de, this message translates to:
+  /// **'Auf frischer Tat'**
+  String get bunt_tat;
+
+  /// No description provided for @bunt_tat_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Tippe auf jedes Fenster, in dem der Einbrecher steht. Fünfmal schaut er heraus. Alle anderen wohnen dort.'**
+  String get bunt_tat_text;
+
+  /// No description provided for @bunt_tat_los.
+  ///
+  /// In de, this message translates to:
+  /// **'Ich passe auf'**
+  String get bunt_tat_los;
+
+  /// No description provided for @bunt_tat_noch.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =1{Noch einmal} other{Noch {n}-mal}}'**
+  String bunt_tat_noch(int n);
+
+  /// No description provided for @bunt_tat_strafe.
+  ///
+  /// In de, this message translates to:
+  /// **'Der wohnt hier! +1 s'**
+  String get bunt_tat_strafe;
+
+  /// No description provided for @bunt_tat_loesung.
+  ///
+  /// In de, this message translates to:
+  /// **'Die schnellsten Finger'**
+  String get bunt_tat_loesung;
+
+  /// No description provided for @bunt_sekunden.
+  ///
+  /// In de, this message translates to:
+  /// **'{zeit} s'**
+  String bunt_sekunden(String zeit);
+
+  /// No description provided for @bunt_naechste_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Drei Punkte für die Besten, danach zwei und einer.'**
+  String get bunt_naechste_text;
+
+  /// No description provided for @bunt_abgegeben.
+  ///
+  /// In de, this message translates to:
+  /// **'Abgegeben'**
+  String get bunt_abgegeben;
+
+  /// No description provided for @bunt_ruht_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Allein ist es nur eine Probe. Sobald wieder zwei da sind, geht der Vorhang auf.'**
+  String get bunt_ruht_text;
+
+  /// No description provided for @bunt_ehre_zugnummer.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Zugnummer des Abends'**
+  String get bunt_ehre_zugnummer;
+
+  /// No description provided for @bunt_ehre_klein.
+  ///
+  /// In de, this message translates to:
+  /// **'Groß in den kleinen Nummern'**
+  String get bunt_ehre_klein;
+
+  /// No description provided for @bunt_ehre_munde.
+  ///
+  /// In de, this message translates to:
+  /// **'In aller Munde'**
+  String get bunt_ehre_munde;
+
+  /// No description provided for @bunt_ehre_treu.
+  ///
+  /// In de, this message translates to:
+  /// **'Das treueste Publikum'**
+  String get bunt_ehre_treu;
+
+  /// No description provided for @bunt_zugabe.
+  ///
+  /// In de, this message translates to:
+  /// **'Zugabe'**
+  String get bunt_zugabe;
+
+  /// No description provided for @bunt_ruf_applaus.
+  ///
+  /// In de, this message translates to:
+  /// **'Applaus!'**
+  String get bunt_ruf_applaus;
+
+  /// No description provided for @bunt_ruf_bravo.
+  ///
+  /// In de, this message translates to:
+  /// **'Bravo!'**
+  String get bunt_ruf_bravo;
+
+  /// No description provided for @bunt_ruf_buh.
+  ///
+  /// In de, this message translates to:
+  /// **'Buh!'**
+  String get bunt_ruf_buh;
+
+  /// No description provided for @bunt_ruf_glueck.
+  ///
+  /// In de, this message translates to:
+  /// **'Reines Glück!'**
+  String get bunt_ruf_glueck;
+
+  /// No description provided for @bunt_ruf_spannend.
+  ///
+  /// In de, this message translates to:
+  /// **'Ist das spannend!'**
+  String get bunt_ruf_spannend;
+
+  /// No description provided for @bunt_plakat_stand.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =1{Ein Abend gespielt} other{{n} Abende gespielt}}'**
+  String bunt_plakat_stand(int n);
+
+  /// No description provided for @bunt_plakat_zeile.
+  ///
+  /// In de, this message translates to:
+  /// **'Trommle deine Leute zusammen. Jeder nimmt das eigene Handy, den Rest sagt Philomena Samt an.'**
+  String get bunt_plakat_zeile;
+
+  /// No description provided for @bunt_tat_fenster.
+  ///
+  /// In de, this message translates to:
+  /// **'Fenster {n}'**
+  String bunt_tat_fenster(int n);
+
+  /// No description provided for @bunt_tat_dieb.
+  ///
+  /// In de, this message translates to:
+  /// **'der Einbrecher'**
+  String get bunt_tat_dieb;
+
+  /// No description provided for @bunt_tat_katze.
+  ///
+  /// In de, this message translates to:
+  /// **'die Katze'**
+  String get bunt_tat_katze;
+
+  /// No description provided for @bunt_tat_oma.
+  ///
+  /// In de, this message translates to:
+  /// **'die Großmutter'**
+  String get bunt_tat_oma;
+
+  /// No description provided for @bunt_tat_geist.
+  ///
+  /// In de, this message translates to:
+  /// **'das Gespenst'**
+  String get bunt_tat_geist;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

@@ -54,8 +54,9 @@ class _WettrundeSeiteState extends State<WettrundeSeite> with FolgtRunde {
 }
 
 class WettrundeTisch extends StatefulWidget {
-  const WettrundeTisch({super.key, required this.runde, this.werkstatt, this.sekunden});
+  const WettrundeTisch({super.key, required this.runde, this.werkstatt, this.sekunden, this.neben});
   final Ermittlungsrunde runde;
+  final Nebentisch? neben;
   final Werkstatt? werkstatt;
   final Stream<void>? sekunden;
 
@@ -66,6 +67,8 @@ class WettrundeTisch extends StatefulWidget {
 class WettrundeTischState extends State<WettrundeTisch> with AmTisch<WettrundeTisch, Wetttisch> {
   @override
   Ermittlungsrunde get runde => widget.runde;
+  @override
+  Nebentisch? get neben => widget.neben;
   @override
   String get spielId => RundenKapitel.kabinett;
   @override
@@ -271,7 +274,7 @@ class WettrundeTischState extends State<WettrundeTisch> with AmTisch<WettrundeTi
     final l = L.of(context), t = tisch, fehlen = t.fehlen, ich = t.platz(meineId);
     return Tischseite(
       key: key,
-      marke: marke ?? l.kab_turnier_runde(t.runde + 1, t.runden),
+      marke: neben?.marke ?? marke ?? l.kab_turnier_runde(t.runde + 1, t.runden),
       titel: titel,
       text: text,
       rollt: rollt,
@@ -549,7 +552,7 @@ class WettrundeTischState extends State<WettrundeTisch> with AmTisch<WettrundeTi
       text: bereit ? l.gemeinsam_fehlt(_namen(t.fehlen)) : l.wette_regel,
       knoepfe: [
         if (t.platz(meineId) != null && !bereit)
-          MKnopf(key: const ValueKey('wette-weiter'), text: letzte ? l.kab_turnier_zum_ende : l.kab_turnier_naechste, icon: letzte ? Icons.emoji_events_rounded : Icons.arrow_forward_rounded, onPressed: () => zieh('fertig')),
+          MKnopf(key: const ValueKey('wette-weiter'), text: neben != null ? l.abend_weiter : letzte ? l.kab_turnier_zum_ende : l.kab_turnier_naechste, icon: neben != null ? Icons.arrow_forward_rounded : letzte ? Icons.emoji_events_rounded : Icons.arrow_forward_rounded, onPressed: () => zieh('fertig')),
       ],
       child: Punkteschienen(
         leute: [

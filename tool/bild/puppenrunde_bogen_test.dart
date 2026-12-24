@@ -94,7 +94,7 @@ void main() {
 
     await zeige(const GemeinsamSeite(ziel: RundenKapitel.puppenhaus));
     await bild('treffen');
-    b.ben.beginne(RundenKapitel.puppen());
+    b.ben.beginne(RundenKapitel.spiel(RundenKapitel.puppenhaus));
     await warte(3);
     mira.setzDich();
     ole.setzDich();

@@ -107,7 +107,7 @@ void main() {
     await zeige(const GemeinsamSeite(ziel: RundenKapitel.kabinett));
     await warte(12);
     await bild('treffen');
-    b.ben.beginne(RundenKapitel.amSchrank());
+    b.ben.beginne(RundenKapitel.spiel(RundenKapitel.kabinett));
     await warte();
     await zeige(WettrundeSeite(werkstatt: werkstatt, sekunden: uhr.stream));
     await warte(12);

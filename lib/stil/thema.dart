@@ -283,6 +283,18 @@ class AkteStil {
     sigel: 'AZ',
   );
 
+  /// Der bunte Abend: ein pflaumenfarbener Vorhang, goldene Fransen und Rampenlicht.
+  static const bunterabend = AkteStil(
+    id: 'bunterabend',
+    akzent: Color(0xFFFFCB5C),
+    akzentHell: Color(0xFFFFE9B0),
+    hintergrund: Color(0xFF6C2650),
+    nacht: Color(0xFF170A14),
+    signal: Color(0xFFD9482F),
+    akzent2: Color(0xFF6CC4B8),
+    sigel: 'BA',
+  );
+
   /// Der Laternenbote: Papier unter einer Straßenlaterne, ringsum blaue Stunde.
   static const zeitung = AkteStil(
     id: 'zeitung',
@@ -424,6 +436,7 @@ class AkteStil {
         'zeitung' => zeitung,
         'alibi' => alibi,
         'augenzeuge' => augenzeuge,
+        'bunterabend' => bunterabend,
         _ => kerzenmessing,
       };
 
