@@ -90,4 +90,13 @@ void main() {
     final n = welt.nacht(Nachtcode.schreibe(probe!));
     expect(n?.wege[n.dieb].sublist(1), [3, 5, 4]);
   });
+
+  testWidgets('Beim Planen heißt ein Tipp auf die eigene Puppe: hier bleiben', (t) async {
+    await zeige(t, PlanerSeite(welt: welt, saat: 12, onZu: () {}));
+    await tippe(t, 'haus-theater');
+    expect(find.text('Um neun: Wohin gehst du?'), findsOneWidget);
+    await t.tap(find.text('Cora'));
+    await t.pump(const Duration(milliseconds: 300));
+    expect(find.text('Um zehn: Wohin gehst du?'), findsOneWidget);
+  });
 }

@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
+import '../app/router.dart';
 import '../ermittlung/bausteine.dart' show ZuKnopf;
 import '../l10n/lookup.dart';
 import '../meta/meta_store.dart';
@@ -14,7 +15,7 @@ import 'bauer.dart';
 import 'haeuser.dart';
 import 'haus_bild.dart';
 import 'nacht.dart';
-import 'nacht_seite.dart';
+import 'knobel_seite.dart';
 import 'planer_seite.dart';
 
 /// Das Puppenhaus (Route `/puppenhaus`): sechs Häuser mit je sechzehn Nächten, gewürfelte Nächte, selbst geplante
@@ -105,7 +106,7 @@ class _PuppenhausSeiteState extends State<PuppenhausSeite> {
     if (w == null) return Scaffold(backgroundColor: MFarben.von(context).grund, body: const SizedBox.expand());
     if (_plant && _offen == null) return PlanerSeite(welt: w, onProbe: (n) => setState(() => _offen = (nacht: n, haus: null, nr: -2)), onZu: () => setState(() => _plant = false));
     if (_offen case final o?) {
-      return NachtSeite(
+      return KnobelSeite(
         key: ObjectKey(o.nacht),
         welt: w,
         nacht: o.nacht,
@@ -152,6 +153,7 @@ class _PuppenhausSeiteState extends State<PuppenhausSeite> {
                       runSpacing: MMass.s8,
                       children: [
                         MKnopf(key: const ValueKey('phaus-planen'), text: l.phaus_planen, icon: Icons.theater_comedy_rounded, onPressed: () => setState(() => _plant = true)),
+                        MKnopf(key: const ValueKey('phaus-runde'), text: l.phaus_zu_mehreren, art: MKnopfArt.zweit, icon: Icons.groups_rounded, onPressed: () => context.go(Routes.puppenrundeTreffen)),
                         MKnopf(key: const ValueKey('phaus-endlos'), text: l.phaus_endlos, art: MKnopfArt.zweit, icon: Icons.casino_rounded, onPressed: _wuerfelt ? null : () => unawaited(_wuerfle())),
                       ],
                     ),

@@ -8198,6 +8198,106 @@ class LEn extends L {
   }
 
   @override
+  String get phaus_zu_mehreren => 'With friends';
+
+  @override
+  String get phaus_runde_titel => 'Thieves in Turn';
+
+  @override
+  String get phaus_runde_text =>
+      'You all plan a night at the same time. Then you puzzle them out one by one, while the planner watches.';
+
+  @override
+  String get phaus_runde_los => 'Into the dollhouse';
+
+  @override
+  String get phaus_runde_abgeben => 'Serve it to the others';
+
+  @override
+  String phaus_runde_unterwegs(String namen) {
+    return 'Still sneaking around: $namen';
+  }
+
+  @override
+  String get phaus_runde_ohne => 'Stop waiting';
+
+  @override
+  String phaus_runde_nacht(String name) {
+    return '$name’s night';
+  }
+
+  @override
+  String get phaus_runde_deine => 'Your night';
+
+  @override
+  String get phaus_runde_zusehen =>
+      'The others are puzzling over your night. Every wrong accusation is a point for you.';
+
+  @override
+  String get phaus_runde_knobelt => 'is puzzling';
+
+  @override
+  String get phaus_runde_durchschaut => 'saw through you';
+
+  @override
+  String phaus_runde_verdacht(String puppen) {
+    return 'Wrongly accused: $puppen';
+  }
+
+  @override
+  String phaus_runde_zeit(String ich, String name, int n) {
+    String _temp0 = intl.Intl.selectLogic(ich, {
+      'ja': 'You have it',
+      'other': '$name has it',
+    });
+    return '$_temp0! $n seconds left.';
+  }
+
+  @override
+  String phaus_runde_warte(String namen) {
+    return 'Still puzzling: $namen';
+  }
+
+  @override
+  String phaus_runde_bereit(String namen) {
+    return 'Waiting for: $namen';
+  }
+
+  @override
+  String get phaus_runde_stand => 'Standings';
+
+  @override
+  String phaus_runde_punkte(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n points',
+      one: '1 point',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get phaus_runde_weiter => 'Continue';
+
+  @override
+  String phaus_runde_gewinnt(String name) {
+    return '$name wins!';
+  }
+
+  @override
+  String get phaus_runde_du_gewinnst => 'You win!';
+
+  @override
+  String get phaus_runde_gleich => 'It’s a tie!';
+
+  @override
+  String get phaus_runde_nochmal => 'Another round';
+
+  @override
+  String get phaus_runde_zeit_um => 'not solved';
+
+  @override
   String get phaus_unter =>
       'One of the dolls has taken something. They all talk about their evening, and one of them is lying.';
 
@@ -8917,7 +9017,7 @@ class LEn extends L {
   }
 
   @override
-  String get gemeinsam_kapitel => 'Which chapter?';
+  String get gemeinsam_kapitel => 'What will you play?';
 
   @override
   String get gemeinsam_aufschlagen => 'Open the chapter';

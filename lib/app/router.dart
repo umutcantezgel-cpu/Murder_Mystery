@@ -30,6 +30,7 @@ import '../beschattung/uebersicht.dart';
 import '../einsatz/einsatz_seite.dart';
 import '../einsatz/uebersicht.dart';
 import '../party/skript.dart';
+import '../puppenhaus/gemeinsam/seite.dart';
 import '../puppenhaus/puppenhaus_seite.dart';
 import '../stil/tokens.dart';
 import '../geschichte/abzeichen.dart';
@@ -110,6 +111,8 @@ abstract final class Routes {
   /// Beschattungen: Auswahl und ein einzelner Auftrag.
   static const altstadt = '/altstadt';
   static const puppenhaus = '/puppenhaus';
+  static const puppenrunde = '/puppenhaus/runde';
+  static const puppenrundeTreffen = '/gemeinsam?ziel=${RundenKapitel.puppenhaus}';
   static const beschattungen = '/beschattungen';
   static const beschattung = '/beschattung/:id';
   static String beschattungVon(String id) => '/beschattung/$id';
@@ -129,7 +132,7 @@ abstract final class Routes {
   static String gemeinsamMit(String code) => '/gemeinsam?raum=$code';
 
   /// Wohin es geht, wenn die Runde [id] aufschlägt: in ein Kapitel oder in eine Verhandlung.
-  static String rundeIn(String id) => switch (RundenKapitel.gerichtAus(id)) { final akte? => gerichtVon(akte), _ => ermittlungVon(id) };
+  static String rundeIn(String id) => switch (RundenKapitel.gerichtAus(id)) { final akte? => gerichtVon(akte), _ when id == RundenKapitel.puppenhaus => puppenrunde, _ => ermittlungVon(id) };
   static String geschichteTeil(String id) => '/geschichte?teil=$id';
   static String geschichteRadio(int nr) => '/geschichte/radio/$nr';
   static String geschichtePost(String id) => '/geschichte/post/$id';
@@ -248,6 +251,7 @@ GoRouter buildRouter(AppState app, {String initialLocation = Routes.start, Abend
       },
     ),
     GoRoute(path: Routes.altstadt, pageBuilder: (c, s) => _fade(c, s, const AltstadtSeite())),
+    GoRoute(path: Routes.puppenrunde, pageBuilder: (c, s) => _fade(c, s, _zurueckNach(Routes.gemeinsam, const PuppenrundeSeite()))),
     GoRoute(
       path: Routes.puppenhaus,
       pageBuilder: (c, s) {
@@ -342,8 +346,8 @@ GoRouter buildRouter(AppState app, {String initialLocation = Routes.start, Abend
     GoRoute(
       path: Routes.gemeinsam,
       pageBuilder: (c, s) {
-        final raum = s.uri.queryParameters['raum'];
-        return _fade(c, s, _zurueckNach(Routes.geschichte, GemeinsamSeite(key: ValueKey(raum), raum: raum)));
+        final raum = s.uri.queryParameters['raum'], ziel = s.uri.queryParameters['ziel'];
+        return _fade(c, s, _zurueckNach(ziel == RundenKapitel.puppenhaus ? Routes.puppenhaus : Routes.geschichte, GemeinsamSeite(key: ValueKey(raum), raum: raum, ziel: ziel)));
       },
     ),
     GoRoute(
