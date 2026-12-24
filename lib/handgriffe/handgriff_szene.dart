@@ -42,6 +42,7 @@ import 'sterne.dart';
 import 'stille.dart';
 import 'stimmprobe.dart';
 import 'takt.dart';
+import 'taschenuhr.dart';
 import 'tathergang.dart';
 import 'tischordnung.dart';
 import 'tonband.dart';
@@ -150,6 +151,7 @@ class HandgriffSzene extends StatelessWidget {
         HandgriffArt.tragen => TorteTragen(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.kurve => KurveLesen(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.sicherungen => Sicherungskasten(szene: szene, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.taschenuhr => UhrOeffnen(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.waehlscheibe => Waehlscheibe(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.takt => TaktGeben(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.wunderkerzen => Wunderkerzen(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),

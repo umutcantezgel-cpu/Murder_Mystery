@@ -485,6 +485,23 @@ const waehlSzene = <String, Object?>{
   'falsch': ['Der Zahnarzt.', 'Die Zeitansage.'],
 };
 
+/// Eine Taschenuhr von hinten, fünf Schritte bis zum leeren Gehäuse.
+const taschenuhrSzene = <String, Object?>{
+  'handgriff': 'taschenuhr',
+  'id': 'taschenuhr',
+  'titel': 'Eine Uhr aufmachen',
+  'auftrag': 'Öffne die Uhr, ohne dass die Feder erschrickt.',
+  'anfang': 'Sie tickt wieder.',
+  'schritte': [
+    {'id': 'krone', 'text': 'Die Krone herausziehen.', 'gut': 'Still.'},
+    {'id': 'deckel', 'text': 'Den Deckel anheben.', 'gut': 'Klack.'},
+    {'id': 'feder', 'text': 'Die Feder entspannen.', 'gut': 'Sie schläft.'},
+    {'id': 'schrauben', 'text': 'Die Schrauben lösen.', 'gut': 'Alle drei.'},
+    {'id': 'werk', 'text': 'Das Werk herausheben.', 'gut': 'Leer.'},
+  ],
+  'zufrueh': {'deckel': 'Sie tickt noch.', 'schrauben': 'Die Feder ist wach.', 'werk': 'Es hängt fest.', 'eile': 'Langsam.'},
+};
+
 /// Sechs Dinge wollen Strom, vier dürfen.
 const sicherungsSzene = <String, Object?>{
   'handgriff': 'sicherungen',

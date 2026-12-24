@@ -18,6 +18,9 @@ import 'package:mordakte/handgriffe/nahaufnahme.dart';
 import 'package:mordakte/handgriffe/raetsel_szene.dart';
 import 'package:mordakte/handgriffe/bild/kasten.dart';
 import 'package:mordakte/handgriffe/bild/schreiber.dart';
+import 'package:mordakte/handgriffe/bild/taschenuhr.dart';
+import 'package:mordakte/handgriffe/taschenuhr.dart';
+import 'package:mordakte/handgriffe/taschenuhr_spiel.dart';
 import 'package:mordakte/handgriffe/sicherungen.dart';
 import 'package:mordakte/handgriffe/sicherungen_spiel.dart';
 import 'package:mordakte/handgriffe/kurve.dart';
@@ -363,6 +366,54 @@ void main() {
         }
         await _ruhe(t, 30);
         await _bild(t, '${id}_3');
+        await t.pumpWidget(const SizedBox());
+        return;
+      }
+      if (s['handgriff'] == 'taschenuhr') {
+        final zustand = t.state(find.byType(UhrOeffnen)) as dynamic, spiel = zustand.spiel as TaschenuhrSpiel, plan = zustand.plan as Uhrplan, u = zustand.einheit as double;
+        await t.tapAt(plan.krone * u);
+        await _ruhe(t, 2);
+        await t.tapAt(plan.uhr * u);
+        await _ruhe(t, 3);
+        await _bild(t, '${id}_2');
+        await t.tapAt(plan.krone * u);
+        await _ruhe(t, 2);
+        await t.tapAt(plan.kerbe * u);
+        await _ruhe(t, 2);
+        await t.tapAt(plan.kerbe * u);
+        await _ruhe(t, 3);
+        await _bild(t, '${id}_3');
+        await t.tapAt(plan.kerbe * u);
+        await _ruhe(t, 20);
+        for (var i = 0; i < 5; i++) {
+          await t.tapAt(plan.sperrrad * u);
+          await _ruhe(t, 3);
+        }
+        await t.tap(find.byIcon(Icons.lightbulb_outline_rounded).first);
+        await _ruhe(t, 3);
+        await _bild(t, '${id}_4');
+        for (var i = 0; i < 9; i++) {
+          await t.tapAt(plan.sperrrad * u);
+          await _ruhe(t, 3);
+        }
+        for (var i = 0; i < 3; i++) {
+          for (var k = 0; k < 3; k++) {
+            await t.tapAt(plan.schraube(i) * u);
+            await _ruhe(t, 2);
+            if (i == 2 && k == 1) await _bild(t, '${id}_5');
+          }
+        }
+        await _ruhe(t, 12);
+        final g = await t.startGesture(plan.uhr * u);
+        await g.moveBy(const Offset(20, 30));
+        await g.moveTo((Offset.lerp(plan.uhr, plan.werkplatz, 0.5)!) * u);
+        await _ruhe(t, 3);
+        await _bild(t, '${id}_6');
+        await g.moveTo(plan.werkplatz * u);
+        await g.up();
+        await _ruhe(t, 40);
+        expect(spiel.fertig, isTrue);
+        await _bild(t, '${id}_7');
         await t.pumpWidget(const SizedBox());
         return;
       }

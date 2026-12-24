@@ -722,6 +722,19 @@ man dreht mit dem Finger eine neue Sicherung hinein. Geschafft ist es, wenn die 
 | `verbraucher` | bis sechs: `id` (zugleich das Bild auf dem Schild: `kette`, `kessel`, `kuehlschrank`, `treppe`, `strahler`, `verstaerker`), `name`, `braucht`, `text` beim ersten Einschalten |
 | `knall` | was geschieht, wenn sie durchbrennt, der Reihe nach |
 
+## `taschenuhr`: eine Uhr aufmachen
+
+Eine silberne Taschenuhr von hinten und ein Taschentuch daneben. Krone herausziehen, Deckel an der Kerbe aufhebeln, die
+Feder am Sperrrad Klick für Klick entspannen, drei Schrauben lösen, das Werk auf das Taschentuch legen. Niemand sagt die
+Reihenfolge, man fasst an und merkt es. Wer an der Feder zu schnell dreht, verliert ein Stück. Antippen geht überall auch.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `titel`, `auftrag`, `ende`, `id`, `hilfen` | wie oben |
+| `anfang` | was geschieht, sobald man sie anfasst |
+| `schritte` | zu `krone`, `deckel`, `feder`, `schrauben`, `werk`: `text` (der Zettel, kommt als Tipp) und `gut` |
+| `zufrueh` | was jemand sagt, wenn `deckel`, `schrauben` oder `werk` noch nicht dran sind, und bei `eile` |
+
 ## `regler`: ein schwerer Regler am Mischpult
 
 Schwarzes Blech, weiße Griffe, ein beleuchtetes Zeigerinstrument und eine Uhr. Man schiebt den Regler ganz rechts

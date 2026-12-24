@@ -10728,6 +10728,17 @@ class LDe extends L {
       'Zieh im Kreis um die Sicherung. Erst die alte hinaus, dann die neue hinein.';
 
   @override
+  String get handgriff_taschenuhr_hilfe =>
+      'Fass an, was zuerst drankommt. Dann ziehen, hebeln oder im Kreis drehen, immer gegen den Uhrzeiger.';
+
+  @override
+  String get handgriff_taschenuhr_zufrueh =>
+      'Noch nicht. Etwas anderes kommt vorher.';
+
+  @override
+  String get handgriff_taschenuhr_eile => 'Langsamer. Klick für Klick.';
+
+  @override
   String get handgriff_schere_hilfe =>
       'Nimm die Schere, setz sie an und führ sie langsam an der Linie entlang.';
 

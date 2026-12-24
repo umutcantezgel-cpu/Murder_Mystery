@@ -10685,6 +10685,17 @@ class LEn extends L {
       'Drag in a circle around the fuse. First the old one out, then the new one in.';
 
   @override
+  String get handgriff_taschenuhr_hilfe =>
+      'Take hold of whatever comes first. Then pull, pry or turn in circles, always anticlockwise.';
+
+  @override
+  String get handgriff_taschenuhr_zufrueh =>
+      'Not yet. Something else comes first.';
+
+  @override
+  String get handgriff_taschenuhr_eile => 'Slower. Click by click.';
+
+  @override
   String get handgriff_schere_hilfe =>
       'Pick up the scissors, set them down at the start and guide them slowly along the line.';
 

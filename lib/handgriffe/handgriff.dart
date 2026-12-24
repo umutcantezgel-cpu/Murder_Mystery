@@ -167,6 +167,9 @@ enum HandgriffArt {
   /// Am Sicherungskasten ausprobieren, was zusammen laufen darf.
   sicherungen,
 
+  /// Eine Taschenuhr aufmachen, in der richtigen Reihenfolge.
+  taschenuhr,
+
   /// Eine Nummer vom Zettel erraten und auf einer Wählscheibe wählen.
   waehlscheibe,
 

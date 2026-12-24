@@ -665,28 +665,56 @@ Fünf Schritte. Brändli nickt zu jedem, und beim letzten hält er die Luft an.
 = First you need to know what comes when. Brändli is right: no haste.
 Brändli nimmt die Lupe vom Auge. „Sie hat ihm die Uhr aufgezogen“, sagt er leise. „Und dann hat sie ihn hineingelegt.“
 = Brändli takes the magnifying glass from his eye. “She wound his watch for him,” he says softly. “And then she put him inside it.”
-@raetsel r_werk art=reihe
+@raetsel r_werk art=handgriff
 # Eine Uhr aufmachen
 = Opening a watch
-Brändli hat fünf Zettel geschrieben. Bring sie in die richtige Reihenfolge.
-= Brändli has written five notes. Put them in the right order.
-+teile
+Öffne die Uhr. Brändli sagt nur etwas, wenn es falsch ist.
+= Open the watch. Brändli only speaks up when something is wrong.
+$ handgriff: "taschenuhr"
++anfang
+Kaum hast du sie angefasst, tickt sie wieder. „Das macht sie“, sagt Brändli. „Sie glaubt, sie wird gebraucht.“
+= The moment you touch her she starts ticking again. “She does that,” says Brändli. “She thinks she's needed.”
++schritt krone
 Die Krone herausziehen. Dann hält alles still, auch der Mensch.
 = Pull out the crown. Then everything keeps still, the person too.
+! Die Uhr hält den Atem an. Brändli auch.
+= The watch holds her breath. So does Brändli.
++schritt deckel
 Mit dem Daumennagel den hinteren Deckel anheben. Darunter sieht man die Feder.
 = Lift the back lid with your thumbnail. Underneath you can see the spring.
+! Ein leises Klack, wie eine Keksdose mit Manieren. Darunter liegt alles, was sonst nur Uhrmacher sehen.
+= A soft click, like a biscuit tin with good manners. Underneath lies everything that only watchmakers get to see.
++schritt feder
 Die Feder entspannen, Klick für Klick, bis sie schläft.
 = Let the spring down, click by click, until it is asleep.
+! Klick. Klick. Und dann nichts mehr. Sie schläft.
+= Click. Click. And then nothing more. It is asleep.
++schritt schrauben
 Erst wenn die Feder schläft, die drei kleinen Schrauben lösen.
 = Only once the spring is asleep, undo the three little screws.
+! Brändli zählt sie laut, damit keine verreist. „Eins, zwei, drei. Brav.“
+= Brändli counts them aloud so that none of them goes travelling. “One, two, three. Good.”
++schritt werk
 Das lose Werk herausheben und auf das Taschentuch legen.
 = Lift out the loose works and lay them on the handkerchief.
+! Das Werk liegt auf dem Taschentuch. Die Uhr ist leer. Fast.
+= The works are lying on the handkerchief. The watch is empty. Almost.
++zufrueh deckel
+„Sie tickt noch“, sagt Brändli. „Man nimmt auch niemandem den Hut ab, während er redet.“
+= “She's still ticking,” says Brändli. “You don't take somebody's hat off while they're talking, either.”
++zufrueh schrauben
+Brändli hält deine Hand fest. „Die Feder ist noch wach. Lösen Sie jetzt die Schrauben, und wir suchen bis Ostern.“
+= Brändli holds on to your hand. “The spring is still awake. Undo the screws now and we'll be searching till Easter.”
++zufrueh werk
+„Es hängt noch fest“, sagt Brändli. „Ziehen hilft nur bei Schubladen.“
+= “It's still held in,” says Brändli. “Pulling only helps with drawers.”
++zufrueh eile
+Die Feder surrt dir davon. „Langsam“, flüstert Brändli. „Man weckt sie nicht, man bringt sie ins Bett.“
+= The spring whirrs away from you. “Slowly,” whispers Brändli. “You're not waking it up, you're putting it to bed.”
 ? Solange sich noch etwas bewegt, fasst ein Uhrmacher nichts an.
 = As long as anything is moving, a watchmaker touches nothing.
 ? An die Feder kommt man erst, wenn der Deckel offen ist. An die Schrauben erst, wenn die Feder schläft.
 = You can only reach the spring once the lid is open. And the screws only once the spring is asleep.
-! Das Werk liegt auf dem Taschentuch. Die Uhr ist leer. Fast.
-= The works are lying on the handkerchief. The watch is empty. Almost.
 @raetsel r_deckel art=handgriff
 # Im Gehäuse
 = Inside the case

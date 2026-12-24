@@ -17483,6 +17483,24 @@ abstract class L {
   /// **'Zieh im Kreis um die Sicherung. Erst die alte hinaus, dann die neue hinein.'**
   String get handgriff_sicherungen_drehen;
 
+  /// Handgriff Taschenuhr (eine Uhr öffnen)
+  ///
+  /// In de, this message translates to:
+  /// **'Fass an, was zuerst drankommt. Dann ziehen, hebeln oder im Kreis drehen, immer gegen den Uhrzeiger.'**
+  String get handgriff_taschenuhr_hilfe;
+
+  /// Handgriff Taschenuhr (eine Uhr öffnen)
+  ///
+  /// In de, this message translates to:
+  /// **'Noch nicht. Etwas anderes kommt vorher.'**
+  String get handgriff_taschenuhr_zufrueh;
+
+  /// Handgriff Taschenuhr (eine Uhr öffnen)
+  ///
+  /// In de, this message translates to:
+  /// **'Langsamer. Klick für Klick.'**
+  String get handgriff_taschenuhr_eile;
+
   /// Handgriff Aufschneiden (mit der Schere an einer Kante entlang)
   ///
   /// In de, this message translates to:
