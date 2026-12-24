@@ -35,6 +35,10 @@ class LebendesPortrait extends StatefulWidget {
   /// Wohin die Augen gehen, je Achse etwa −1 bis 1; ohne Wert wandern sie von selbst.
   final ValueListenable<Offset?>? schaut;
 
+  /// Wie viele Büsten bisher von Grund auf gemalt wurden.
+  @visibleForTesting
+  static int gemalt = 0;
+
   @override
   State<LebendesPortrait> createState() => _LebendesPortraitState();
 }
@@ -97,7 +101,7 @@ class _LebendesPortraitState extends State<LebendesPortrait> with SingleTickerPr
     _takt?.cancel();
     _regung.dispose();
     _atem.dispose();
-    _tafel?.dispose();
+    _tafel?.gib();
     super.dispose();
   }
 
@@ -171,11 +175,9 @@ class _LebendesPortraitState extends State<LebendesPortrait> with SingleTickerPr
 
   @override
   Widget build(BuildContext context) {
-    final dichte = MediaQuery.devicePixelRatioOf(context), ruhe = _maler();
-    if (_tafel == null || _tafel!.dichte != dichte || _tafel!.groesse != widget.size || ruhe.shouldRepaint(_tafel!.maler)) {
-      _tafel?.dispose();
-      _tafel = _Tafel(ruhe, widget.size, dichte);
-    }
+    final alt = _tafel;
+    _tafel = _Tafel.hole(_maler(), _Tafel.stufe(context, widget.size), MediaQuery.devicePixelRatioOf(context));
+    alt?.gib();
     return SizedBox.square(
       dimension: widget.size,
       child: RepaintBoundary(
@@ -194,46 +196,178 @@ class _LebendesPortraitState extends State<LebendesPortrait> with SingleTickerPr
   }
 }
 
-/// Die ruhenden Ebenen einer Büste als Bilder.
+/// Die ruhenden Ebenen einer Büste als Bilder, geteilt von allen, die sie gerade zeigen.
+///
+/// Im Browser bleiben sie noch eine Weile liegen: Wer im Gespräch wieder an die Reihe kommt, ist
+/// gleich da.
 class _Tafel {
-  _Tafel(this.maler, this.groesse, this.dichte) {
-    final size = Size.square(groesse);
+  _Tafel._(this.maler, this.groesse, this.dichte) {
+    LebendesPortrait.gemalt++;
+    final size = Size.square(groesse), kasten = (groesse * dichte).ceil();
     final (a, m) = maler._bereit(size);
     ui.Image bild(void Function(Canvas) male) {
       final r = ui.PictureRecorder(), c = Canvas(r)..scale(dichte);
       male(c);
-      final p = r.endRecording(), i = p.toImageSync((groesse * dichte).ceil(), (groesse * dichte).ceil());
+      final p = r.endRecording(), i = p.toImageSync(kasten, kasten);
       p.dispose();
       return i;
     }
 
-    ui.Image ebene(_Teil t) => bild((c) {
-      if (t == _Teil.hinten && maler.background) maler._hintergrund(c, size);
+    void lege(Canvas c, ui.Image i) => c.drawImage(i, Offset.zero, Paint()..filterQuality = FilterQuality.low);
+    // Jeder Strich der Figur wird nur einmal gezogen. Licht und Kante entstehen aus dem fertigen Bild.
+    ui.Image roh(_Teil t) => bild((c) => maler._bueste(c..scale(groesse / 100), a, m, size, {t}));
+    final hintenRoh = roh(_Teil.hinten), vornRoh = roh(_Teil.vorn);
+    ui.Image belichtet(ui.Image i, {bool grund = false}) => bild((c) {
+      if (grund) maler._hintergrund(c, size);
       c.scale(groesse / 100);
-      maler._imLicht(c, size, (c) => maler._bueste(c, a, m, size, {t}), mitKante: false);
+      maler._imLicht(c, size, (c) => lege(c..scale(100 / (groesse * dichte)), i), mitKante: false);
     });
-    hinten = ebene(_Teil.hinten);
-    vorn = ebene(_Teil.vorn);
-    kante = maler.kante == null
-        ? null
-        : bild((c) {
-            c.scale(groesse / 100);
-            final r = ui.PictureRecorder();
-            maler._bueste(Canvas(r), a, m, size);
-            maler._kantenlicht(c, const Rect.fromLTWH(0, 0, 100, 100), r.endRecording());
-          });
+    hinten = belichtet(hintenRoh, grund: maler.background);
+    vorn = belichtet(vornRoh);
+    if (maler.kante == null) {
+      kante = null;
+    } else {
+      final ganz = bild((c) {
+        c.save();
+        lege(c..scale(1 / dichte), hintenRoh);
+        c.restore();
+        c.save();
+        maler._bueste(c..scale(groesse / 100), a, m, size, const {_Teil.kopf});
+        c.restore();
+        lege(c..scale(1 / dichte), vornRoh);
+      });
+      kante = bild((c) {
+        final r = ui.PictureRecorder();
+        lege(Canvas(r)..scale(100 / (groesse * dichte)), ganz);
+        final p = r.endRecording();
+        maler._kantenlicht(c..scale(groesse / 100), const Rect.fromLTWH(0, 0, 100, 100), p);
+        p.dispose();
+      });
+      ganz.dispose();
+    }
+    hintenRoh.dispose();
+    vornRoh.dispose();
   }
 
   final PortraitPainter maler;
   final double groesse, dichte;
   late final ui.Image hinten, vorn;
   late final ui.Image? kante;
+  int _nutzer = 0;
 
-  void dispose() {
-    hinten.dispose();
-    vorn.dispose();
-    kante?.dispose();
+  static final _da = <Object, _Tafel>{};
+
+  /// Was gerade niemand zeigt, darf im Browser zusammen so viele Bildpunkte haben (rund 64 MB).
+  static int get _platz => Schonung.an ? 16000000 : 0;
+
+  /// Die Tafel zu [maler]. Wer sie holt, muss sie mit [gib] zurückgeben.
+  static _Tafel hole(PortraitPainter maler, double groesse, double dichte) {
+    final schluessel = (_merkmale(maler.look), maler.background, maler.accent, maler.kante, maler.fein, groesse, dichte);
+    final t = _da.remove(schluessel) ?? _Tafel._(maler, groesse, dichte);
+    // Zuletzt Gebrauchtes steht hinten.
+    return (_da[schluessel] = t).._nutzer += 1;
   }
+
+  void gib() {
+    _nutzer--;
+    final frei = [for (final e in _da.entries) if (e.value._nutzer == 0) e.key];
+    var punkte = frei.fold(0, (n, k) => n + _da[k]!._punkte);
+    for (final k in frei) {
+      if (punkte <= _platz) return;
+      final t = _da.remove(k)!;
+      punkte -= t._punkte;
+      t.hinten.dispose();
+      t.vorn.dispose();
+      t.kante?.dispose();
+    }
+  }
+
+  int get _punkte => hinten.width * hinten.height * (kante == null ? 2 : 3);
+
+  /// In welcher Größe eine Büste von [size] gemalt wird.
+  ///
+  /// Im Browser fast immer in derselben, die zum Fenster passt: Braucht ein langer Satz mehr Platz,
+  /// rücken die Figuren zusammen, und dafür soll nichts neu gemalt werden.
+  static double stufe(BuildContext context, double size) {
+    if (!Schonung.an || size < 240) return size;
+    double auf(double x) => (x / 120).ceil() * 120;
+    final fenster = MediaQuery.sizeOf(context);
+    final ueblich = auf(math.min(fenster.height * 0.95, fenster.width * 1.1)).clamp(360.0, 1080.0);
+    return size <= ueblich && size >= ueblich / 2 ? ueblich : auf(size);
+  }
+}
+
+/// Malt im Browser nach und nach vor, wer in einem Gespräch noch an die Reihe kommt, damit der Satz
+/// nicht auf das Gesicht warten muss. Zu sehen ist davon nichts.
+class PortraitVorrat extends StatefulWidget {
+  const PortraitVorrat(this.leute, {super.key, required this.size});
+
+  /// Aussehen und Farbe wie bei [LebendesPortrait.kante] und [LebendesPortrait.accent].
+  final List<(LookDef, Color)> leute;
+
+  /// So groß stehen sie ungefähr im Bild.
+  final double size;
+
+  @override
+  State<PortraitVorrat> createState() => _PortraitVorratState();
+}
+
+class _PortraitVorratState extends State<PortraitVorrat> {
+  final _tafeln = <_Tafel>[];
+  final _schritt = ValueNotifier<int>(-1);
+  Timer? _takt;
+
+  /// Der erste Satz steht schon, wenn das nächste Gesicht entsteht.
+  static const _pause = Duration(milliseconds: 240);
+
+  @override
+  void initState() {
+    super.initState();
+    if (Schonung.an) _takt = Timer.periodic(_pause, (_) => _weiter());
+  }
+
+  void _weiter() {
+    final n = _schritt.value + 1;
+    if (n >= widget.leute.length * 3) return _takt?.cancel();
+    if (n % 3 == 0) {
+      final (look, farbe) = widget.leute[n ~/ 3];
+      _tafeln.add(_Tafel.hole(PortraitPainter(look: look, background: false, accent: farbe, kante: farbe), _Tafel.stufe(context, widget.size), MediaQuery.devicePixelRatioOf(context)));
+    }
+    _schritt.value = n;
+  }
+
+  @override
+  void dispose() {
+    _takt?.cancel();
+    _schritt.dispose();
+    for (final t in _tafeln) {
+      t.gib();
+    }
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => CustomPaint(size: const Size.square(1), painter: _Vorzeichner(this));
+}
+
+/// Ein Bild ist mit `--wasm` erst fertig, wenn es zum ersten Mal gezeichnet wurde. Hier auf einem
+/// halben Punkt.
+class _Vorzeichner extends CustomPainter {
+  _Vorzeichner(this.z) : super(repaint: z._schritt);
+
+  final _PortraitVorratState z;
+
+  @override
+  void paint(Canvas c, Size size) {
+    final n = z._schritt.value;
+    if (n < 0) return;
+    final t = z._tafeln[n ~/ 3];
+    final i = [t.hinten, t.vorn, t.kante!][n % 3];
+    c.drawImageRect(i, Offset.zero & Size(i.width.toDouble(), i.height.toDouble()), Offset.zero & const Size(0.5, 0.5), Paint()..filterQuality = FilterQuality.low);
+  }
+
+  @override
+  bool shouldRepaint(_Vorzeichner alt) => false;
 }
 
 class _Lebensmaler extends CustomPainter {
@@ -243,13 +377,15 @@ class _Lebensmaler extends CustomPainter {
   final _Tafel tafel;
 
   @override
-  void paint(Canvas c, Size size) {
+  void paint(Canvas c, Size platz) {
+    final size = Size.square(tafel.groesse);
     void bild(ui.Image i) => c.drawImageRect(i, Offset.zero & Size(i.width.toDouble(), i.height.toDouble()), Offset.zero & Size(i.width / tafel.dichte, i.height / tafel.dichte), Paint()..filterQuality = FilterQuality.medium);
     final m = z._maler(z._regung.value);
     final (a, masse) = m._bereit(size);
     c
       ..save()
-      ..clipRect(Offset.zero & size);
+      ..clipRect(Offset.zero & platz)
+      ..scale(platz.width / size.width);
     bild(tafel.hinten);
     c
       ..save()

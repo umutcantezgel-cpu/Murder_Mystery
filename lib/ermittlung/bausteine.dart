@@ -418,6 +418,13 @@ class _LesungState extends State<Lesung> {
 
   Sprecher? _wer(String? wer) => switch (wer) { null => null, 'ich' => widget.ich, final w => widget.sprecher(w) };
 
+  /// Alle, die in dieser Szene ein Gesicht zeigen.
+  late final _leute = [
+    for (final w in {widget.davor?.wer, for (final z in widget.zeilen) z.wer})
+      if (w != 'nachtradio')
+        if (_wer(w)?.look case final look?) (look, sprecherFarbe(look)),
+  ];
+
   /// Wer bis zur aktuellen Zeile links und rechts Platz genommen hat. Der Spieler sitzt links, alle
   /// anderen wechseln sich rechts ab; ohne ihn sprechen zwei von beiden Seiten.
   (String?, String?) _plaetze() {
@@ -530,11 +537,13 @@ class _LesungState extends State<Lesung> {
         );
 
     final st = widget.stimme;
+    final fenster = MediaQuery.sizeOf(context);
     return MFokusFang(
       onZurueck: _weiter,
       child: Stack(
         fit: StackFit.expand,
         children: [
+          Positioned(left: 0, top: 0, child: PortraitVorrat(_leute, size: math.min(fenster.height * 0.6, fenster.width * 0.9))),
           if (widget.bild == null) IgnorePointer(child: ColoredBox(color: f.grund.withValues(alpha: links == null && rechts == null ? 0.18 : 0.4))),
           if (_funde && FundeTisch.passt(context))
             FundeTisch(neu: widget.neu, quelle: widget.quelle ?? (_) => (wer: null, wo: null), onFertig: _weiter)
