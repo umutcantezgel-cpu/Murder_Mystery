@@ -32,7 +32,7 @@ void main() {
 
   test('Jedes Plakat der Startseite liegt fertig bereit (tool/bild/plakate_klein.sh)', () async {
     TestWidgetsFlutterBinding.ensureInitialized();
-    for (final id in ['haelfte', 'nacht', 'strasse', 'altstadt', 'puppenhaus', for (final a in await AktenKatalog.laden()) a.id]) {
+    for (final id in ['haelfte', 'nacht', 'strasse', 'altstadt', 'buero', 'puppenhaus', for (final a in await AktenKatalog.laden()) a.id]) {
       expect(File(Plakatkunst.pfad(id)).existsSync(), isTrue, reason: id);
     }
   });

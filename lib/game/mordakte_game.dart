@@ -4120,23 +4120,12 @@ class MordakteGame extends Game with KeyboardEvents {
       final platz = tr.move < 0.3 && liegt == 0 ? scene.sitzplatz(tr.x, tr.y) : null;
       if (platz != null) {
         final sitz = platz.sitz!;
-        void male(SitzTeil teil) => _fig.standing(c, o + sitz.versatz, look, facing: sitz.blick, kopf: tr.facing, sitz: sitz.hoehe, teil: teil, shadow: false, ruhe: ruhe,
-            taetigkeit: tat, taetigkeitsGrad: grad, taetigkeitsZeit: tz, rede: rede, traegt: traegt);
         items.add((
           tiefe: platz.depth + 0.01,
           rang: 2,
           feld: figur(o).expandToInclude(platz.feld),
-          malen: () {
-            if (!sitz.davor) return male(SitzTeil.ganz);
-            // Die Lehne steht vor der Figur: erst die Beine, dann das Möbel, dann der Rest.
-            male(SitzTeil.beine);
-            _drawStatic(c, platz, scene);
-            male(SitzTeil.rumpf);
-            c.save();
-            c.clipPath(sitz.lehne(platz.x, platz.y));
-            _drawStatic(c, platz, scene);
-            c.restore();
-          },
+          malen: () => _aufSitz(c, scene, platz, (teil) => _fig.standing(c, o + sitz.versatz, look, facing: sitz.blick, kopf: tr.facing, sitz: sitz.hoehe, teil: teil, shadow: false, ruhe: ruhe,
+              taetigkeit: tat, taetigkeitsGrad: grad, taetigkeitsZeit: tz, rede: rede, traegt: traegt)),
         ));
         continue;
       }
@@ -4185,6 +4174,20 @@ class MordakteGame extends Game with KeyboardEvents {
       final move = isMe ? _moveAmt : tr!.move;
       final ghost = d.life == LifeState.ghost;
       if (!ghost && !d.hidden) _merkeSchatten(scene, 'd:${d.id}', x, y, look, facing);
+      // Auf ein Möbel kommt man nur, wenn die Sitzung einen hinsetzt (Dein Büro).
+      final platz = move < 0.3 && !ghost && !d.hidden && _foto == null ? scene.sitzplatz(x, y) : null;
+      if (platz != null) {
+        final sitz = platz.sitz!;
+        // Der Kopf dreht sich mit, aber nicht ganz herum.
+        final kopf = sitz.blick + (_lerpAngle(sitz.blick, facing, 1) - sitz.blick).clamp(-1.3, 1.3);
+        items.add((
+          tiefe: platz.depth + 0.01,
+          rang: 2,
+          feld: figur(o).expandToInclude(platz.feld),
+          malen: () => _aufSitz(c, scene, platz, (teil) => _fig.standing(c, o + sitz.versatz, look, facing: sitz.blick, kopf: kopf, sitz: sitz.hoehe, teil: teil, shadow: false, ruhe: _ruhigeZeichen ? 0 : _time)),
+        ));
+        continue;
+      }
       items.add((
         tiefe: x + y,
         rang: 2,
@@ -4365,6 +4368,20 @@ class MordakteGame extends Game with KeyboardEvents {
     }
     if (ruck != 0) c.restore();
     if (faded) c.restore();
+  }
+
+  /// Jemand sitzt auf [platz]. [male] malt die Figur oder nur einen Teil davon.
+  void _aufSitz(Canvas c, StaticScene scene, StaticDrawable platz, void Function(SitzTeil teil) male) {
+    final sitz = platz.sitz!;
+    if (!sitz.davor) return male(SitzTeil.ganz);
+    // Die Lehne steht vor der Figur: erst die Beine, dann das Möbel, dann der Rest.
+    male(SitzTeil.beine);
+    _drawStatic(c, platz, scene);
+    male(SitzTeil.rumpf);
+    c.save();
+    c.clipPath(sitz.lehne(platz.x, platz.y));
+    _drawStatic(c, platz, scene);
+    c.restore();
   }
 
   void _drawDetective(

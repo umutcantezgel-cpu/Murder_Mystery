@@ -66,6 +66,21 @@ class ScenarioDef {
   /// Dieselbe Welt mit anderen Untersuchungsstellen und Personen (Ermittlungskapitel).
   ScenarioDef mit({required List<HotspotDef> hotspots, required List<SuspectDef> suspects}) => _kopie(hotspots: hotspots, suspects: suspects);
 
+  /// Dieselben Räume, anders eingerichtet: Möbel, Böden und Farben der Wände („Dein Büro“). Die eigene
+  /// Kennung [id] sagt dem Renderer, dass er neu zeichnen muss.
+  ScenarioDef eingerichtet({required String id, required List<PropDef> props, required List<RoomDef> rooms, Map<String, String> palette = const {}, String? weather}) => _kopie(
+        id: id,
+        map: MapDef(rows: map.rows, rooms: rooms, props: props, spawn: map.spawn, councilRoom: map.councilRoom, bauten: map.bauten),
+        theme: ThemeDef(
+          palette: {...theme.palette, ...palette},
+          weather: weather ?? theme.weather,
+          lightning: weather == null && theme.lightning,
+          backdrop: theme.backdrop,
+          dayAmbient: theme.dayAmbient,
+          nightAmbient: theme.nightAmbient,
+        ),
+      );
+
   /// Dieselbe Welt, in der einige Räume fehlen, etwa eine Barkasse, die noch unterwegs ist. Sie hat eine
   /// eigene Kennung, damit der Renderer sie als andere Szene erkennt. In [weg] dürfen auch Möbel stehen,
   /// [moebel] sind dann ihre Kacheln (`RaumGraph.kacheln`).
