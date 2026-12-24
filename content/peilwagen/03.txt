@@ -1,0 +1,53 @@
+nacht toth | Vierzig Kilo Mehl | Forty Kilos of Flour
+datum Freitag, 23. Oktober 1959 | Friday, 23 October 1959
+unter Das unbrauchbarste Rezept von Wien, jede Nacht um zwei. | The least useful recipe in Vienna, every night at two.
+uhr 02:00
+minuten 35
+start rennweg
+suchen 1130
+sender toth apostel musik=
+  toth: Zwei Uhr. Backstube. Guten Morgen, oder wie man das nennt. | Two o'clock. The bakery. Good morning, or whatever you call it.
+  toth: Man nehme vierzig Kilo Roggenmehl. Wer weniger zu Hause hat, nimmt weniger. | Take forty kilos of rye flour. If you have less at home, take less.
+  ~ mehlsack | Ein Sack fällt auf einen Tisch. | A sack drops on a table.
+  toth: Dazu sechsundzwanzig Liter Wasser, handwarm. Wer kalte Hände hat, borgt sich welche. | Add twenty-six litres of water, as warm as your hand. If your hands are cold, borrow some.
+  toth: Jetzt kneten. Das dauert zwanzig Minuten. Inzwischen erzähle ich von meiner Schwiegermutter. | Now knead. That takes twenty minutes. Meanwhile I shall tell you about my mother-in-law.
+  toth: Sie war dagegen. | She was against it.
+  ~ ofentuer | Eine schwere Ofentür. | A heavy oven door.
+  toth: So. Und jetzt muss er rasten. Der Teig. Ich nicht. | Right. And now it has to rest. The dough, that is. Not me.
+
+> vor
+sperl: Diesmal wissen wir die Welle nicht genau. Sie müssen ihn erst auf der Skala finden. | This time we do not know the exact wavelength. You have to find him on the dial first.
+vrba: Wenn es pfeift, sind Sie knapp daneben. Wie bei meinem Mann. | If it whistles, you are only just off. Like my husband.
+sperl: Die Meldung lautet: Ein Unbekannter verlangt nachts vierzig Kilo Mehl. | The report says: a stranger demands forty kilos of flour at night.
+vrba: Von wem? | From whom?
+sperl: Von allen. | From everybody.
+
+> tuer
+toth: Tür zu, der Teig verkühlt sich! | Shut the door, the dough will catch cold!
+sperl: Sie senden ein Rezept für zweihundert Laibe. | You are broadcasting a recipe for two hundred loaves.
+toth: Ein anderes kann ich nicht. | It's the only one I know.
+vrba: Mit wem reden Sie sonst die ganze Nacht? | Who else do you talk to all night?
+toth: Mit dem Teig. Er antwortet. Aber langsam. | To the dough. It answers. But slowly.
+toth: Neunzehn Jahre bin ich da herunten allein. Um sechs kommen die Leute, sagen „zwei Semmeln“, und ich geh schlafen. | Nineteen years I've been down here on my own. At six people come in, say “two rolls”, and I go to bed.
+toth: Seit September kommt eine Frau und sagt: „Vierzig Kilo hatte ich nicht, aber er ist aufgegangen.“ | Since September there's been a woman who says: “I didn't have forty kilos, but it rose.”
+vrba: Und seither? | And since then?
+toth: Seither sag ich dazu, dass man Salz nimmt. | Since then I mention the salt.
+
+> anzeige
+sperl: Ich schreibe: Gerät vorgefunden, noch warm. | I shall write: apparatus found, still warm.
+toth: Das sind die Semmeln. Nehmen Sie, bitte. | Those are the rolls. Please, help yourselves.
+
+> warnung
+sperl: Rechnen Sie es wenigstens auf einen Haushalt um. | At least work it out for one household.
+toth: Ein halbes Pfund Mehl? Das ist kein Brot, das ist ein Irrtum. | Half a pound of flour? That's not bread, that's a mistake.
+
+> genehmigt
+vrba: Zum Zwecke der Wissenschaft. Und dafür geben Sie uns jeden Freitag drei Semmeln. | For scientific purposes. And in return you give us three rolls every Friday.
+sperl: Das ist Bestechung. | That is bribery.
+vrba: Mit Mohn, Herr Ingenieur. | With poppy seeds, Mr Sperl.
+
+> nach
+toth: Um drei mach ich immer kurz Pause. Da ist einer im Radio, der deckt den Tisch. Er redet nichts. Aber es ist angenehm, wenn wer im Haus ist. | At three I always take a short break. There's somebody on the radio laying the table. He doesn't say anything. But it's nice to have someone about the house.
+
+> tipp
+vrba: Drehen Sie erst am kleinen Knopf, bis die Stimme klar ist. Dann erst am großen Reifen. | First turn the small knob until the voice is clear. Only then the big hoop.

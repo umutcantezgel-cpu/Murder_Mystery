@@ -1,0 +1,61 @@
+nacht pokorny | Frühstück für einen | Breakfast for One
+datum Mittwoch, 10. Februar 1960 | Wednesday, 10 February 1960
+unter Um drei klappert Geschirr. Aber diesmal spricht jemand dazu. | At three there is a clatter of crockery. But this time somebody is talking.
+uhr 02:55
+minuten 45
+start hauptallee
+gleichlauf
+erst kueche
+sender pokorny hetz musik=peil_reklame
+  ~ haeferl_neu | Eine Tasse, sehr hell. | A cup, very bright.
+  pokorny: Drei Uhr früh. Sie frühstücken allein? Dann wenigstens mit Porzellan von Pokorny! | Three in the morning. Having breakfast alone? Then at least do it with Pokorny china!
+  ~ haeferl_neu | Noch eine Tasse. | Another cup.
+  pokorny: Das Einzelgedeck Modell Witwer. Eine Tasse, ein Teller, neunundzwanzig Schilling. | Our single place setting, model Widower. One cup, one plate, twenty-nine schillings.
+  pokorny: Pokorny, Hetzgasse sieben. Damit es wenigstens schön klappert. | Pokorny, Hetzgasse seven. So that at least the clatter is pretty.
+sender kueche keiner musik=
+  ~ kueche_kurz | Zwei Häferl werden hingestellt. Ein Sessel rückt. Dann vier Sekunden nichts. | Two cups are set down. A chair is moved. Then nothing for four seconds.
+
+> vor
+sperl: Seit einer Woche macht jemand unseren Küchensender nach. Mit Reklame. | For a week now somebody has been imitating our kitchen station. With advertisements.
+vrba: Er sagt ja sogar seine Adresse. Da brauchen wir nicht peilen. | He even says his address. We needn't take any lines.
+sperl: Doch. Er liegt auf derselben Welle. Der echte ist darunter, viel leiser. Wenn Sie den Pokorny ausblenden, bleibt der andere übrig. | We do. He is on the same wavelength. The real one is underneath, much fainter. If you fade out Pokorny, the other one is left.
+vrba: Dann hören wir ihn heute zum ersten Mal richtig. | Then tonight we shall hear him properly for the first time.
+
+> kueche
+vrba: Jetzt. Der Pokorny ist weg. Still. | Now. Pokorny is gone. Hush.
+sperl: Das ist er. Zwei Häferl. | That is him. Two cups.
+vrba: Und dann ist es ganz still. Eins, zwei, drei, vier. Und dann geht es weiter. | And then it goes completely silent. One, two, three, four. And then it carries on.
+sperl: In jeder Nacht an derselben Stelle. Da fehlt etwas. | At the same point every night. Something is missing there.
+vrba: Und jetzt läuten wir bei dem anderen. | And now we shall ring the other one's bell.
+
+> tuer
+pokorny: Treten Sie ein! Suchen Sie etwas für eine Person oder für zwei? | Do come in! Are you looking for something for one person or for two?
+sperl: Sie machen einen Sender nach. | You are imitating a station.
+pokorny: Haben Sie eine Ahnung, wie viele Leute um drei zuhören? Die halbe Landstraße! Und keiner verkauft ihnen etwas! Das ist ein Markt! | Have you any idea how many people listen at three? Half the Landstrasse! And nobody is selling them anything! That is a market!
+vrba: Das ist ein Mensch. | That is a person.
+pokorny: Ein Mensch mit sehr altem Geschirr. Das hör ich. Eins hat einen Sprung. | A person with very old crockery. I can hear that. One of them is cracked.
+vrba: Welches? | Which one?
+pokorny: Das, aus dem niemand trinkt. | The one nobody drinks from.
+
+> anzeige
+sperl: Reklame auf fremder Welle. Das wird teuer. | Advertising on somebody else's wavelength. That will be expensive.
+pokorny: Mehr als neunundzwanzig Schilling? | More than twenty-nine schillings?
+sperl: Ja. | Yes.
+
+> warnung
+sperl: Sie schalten ab. Sofort. Und das Modell Witwer nennen Sie um. | You switch off. At once. And you rename the model Widower.
+pokorny: Wie denn? | To what?
+vrba: Früh auf. | Early Riser.
+
+> genehmigt
+vrba: Bitte. Aber die Genehmigung ist für die Wissenschaft, nicht für den Verkauf. | Here. But the licence is for science, not for sales.
+pokorny: Dann forsche ich eben. Was glauben Sie, warum die Leute alle zwei Tassen kaufen? Auch die, die allein sind? | Then I shall do research. Why do you think people always buy two cups? Even the ones who live alone?
+vrba: Schreiben Sie es auf, wenn Sie es wissen. | Write it down when you know.
+
+> nach
+sperl: Frau Vrba. Ich habe in der ersten Nacht geglaubt, er stört. | Mrs Vrba. On the first night I thought he was causing interference.
+vrba: Und jetzt? | And now?
+sperl: Jetzt stehe ich um drei auf. | Now I get up at three.
+
+> tipp
+vrba: Drehen Sie den Pokorny weg, dann bleibt die Küche übrig. Danach suchen wir sein Haus, falls Sie es ihm nicht glauben. | Turn Pokorny away, and the kitchen is left. After that we'll look for his house, in case you don't believe him.

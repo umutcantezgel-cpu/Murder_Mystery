@@ -1,0 +1,56 @@
+nacht edith | Dreiundzwanzig Teilnehmer | Twenty-three Callers
+datum Donnerstag, 24. Dezember 1959 | Thursday, 24 December 1959
+unter Heiliger Abend, Schnee, und jemand steckt die Leitungen zusammen. | Christmas Eve, snow, and somebody is plugging the lines together.
+uhr 20:30
+minuten 55
+start stadion
+schnee
+gesperrt nagl-rochus dietrich-loewen rotunden-loewen apostel-nagl
+sender edith amt musik=peil_heiligabend
+  edith: Fernamt Landstraße, Fräulein Edith. Wer heute allein ist, hebt ab und sagt nichts. Ich stecke Sie zusammen. | Landstrasse exchange, Miss Edith speaking. If you are alone tonight, pick up and say nothing. I shall put you through to each other.
+  ~ stoepsel | Ein Stöpsel, dann noch einer. | A plug goes in, then another.
+  teilnehmer: Hallo? Ist da wer? | Hello? Is anybody there?
+  teilnehmerin: Ja. Ich. Aber ich kenne Sie nicht. | Yes. Me. But I don't know you.
+  teilnehmer: Das macht nichts. Haben Sie einen Baum? | That doesn't matter. Have you got a tree?
+  teilnehmerin: Einen Ast. Er steht in der Milchkanne. | A branch. It is standing in the milk can.
+  edith: Dreiundzwanzig Teilnehmer in der Leitung. Bitte nicht alle auf einmal reden. Singen geht. | Twenty-three callers on the line. Please don't all talk at once. Singing is all right.
+
+> vor
+vrba: Heute hätten Sie auch zu Hause bleiben können, Herr Ingenieur. | You could have stayed at home tonight, Mr Sperl.
+sperl: Der Dienstplan sieht jemanden vor. | The rota requires somebody.
+vrba: Den Dienstplan schreiben Sie. | You write the rota.
+sperl: Ja. | Yes.
+vrba: Es schneit. Vier Gassen sind zu. Ich fahre, so weit ich komme. | It is snowing. Four streets are closed. I shall drive as far as I can.
+
+> tuer
+sperl: Das ist eine Amtsleitung. | That is an official line.
+edith: Ja. Unsere. | Yes. Ours.
+sperl: Und der Sender? | And the transmitter?
+edith: Aus dem Lager. Für Leute, die kein Telefon haben. Die können wenigstens zuhören. | From the storeroom. For people who haven't got a telephone. At least they can listen.
+edith: Am Heiligen Abend ruft hier niemand an. Tausend Lämpchen, und keines brennt. Da hab ich gedacht, ich fang einmal an. | On Christmas Eve nobody calls here. A thousand little lamps, and not one of them lit. So I thought, I'll start.
+edith: Der Herr mit dem Baum ist auf Leitung vier. Die Dame mit dem Ast auf elf. Sie reden seit zwei Stunden. | The gentleman with the tree is on line four. The lady with the branch on eleven. They have been talking for two hours.
+vrba: Und wer ist auf vierundzwanzig? | And who is on twenty-four?
+edith: Da ist noch frei. | That one is still free.
+sperl: Ich bin im Dienst. | I am on duty.
+edith: Das sind hier alle, Herr Ingenieur. Setzen Sie sich. Der Kopfhörer drückt ein bisschen. | So is everybody here, Mr Sperl. Sit down. The headphones pinch a little.
+
+> anzeige
+sperl: Ich schreibe es auf. Nachher. | I shall write it down. Afterwards.
+edith: Es ist genug Papier da. | There is plenty of paper.
+
+> warnung
+sperl: Nur heute. | Only tonight.
+edith: Und zu Silvester? | And on New Year's Eve?
+sperl: Zu Silvester ist auch heute. | New Year's Eve is a tonight as well.
+
+> genehmigt
+vrba: Vierundzwanzig Teilnehmer. Ich trage es gleich so ein. | Twenty-four callers. I shall put it down like that straight away.
+sperl: Dreiundzwanzig. | Twenty-three.
+vrba: Vierundzwanzig, Herr Ingenieur. | Twenty-four, Mr Sperl.
+
+> nach
+vrba: Er sitzt noch immer oben und redet mit einem Bäcker über Salz. | He is still up there, talking to a baker about salt.
+vrba: Frohe Weihnachten. Ich fahre Sie heim. Und um drei drehen wir noch einmal das Radio auf, ja? Nur um zu wissen, ob er da ist. | Merry Christmas. I'll drive you home. And at three we shall turn the radio on once more, shall we? Just to know that he is there.
+
+> tipp
+vrba: Schauen Sie erst, welche Gassen zu sind. Von dieser Seite kommen wir nur über die Lände und die Remise hinein. | First see which streets are closed. From this side we can only get in by the Lände and the tram depot.

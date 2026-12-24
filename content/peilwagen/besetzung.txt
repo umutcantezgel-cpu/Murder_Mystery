@@ -1,0 +1,23 @@
+// Wer spricht. Kennung, Stimme, Halbtöne[, Zusatz] | Name | name | wer das ist | who that is
+stimme vrba vera -2 nah | Rosa Vrba | Rosa Vrba | Fährt den Wagen. Früher die Straßenbahn. | Drives the van. Used to drive a tram.
+stimme sperl george -1 nah | Ingenieur Sperl | Mr Sperl | Funküberwachung. Drei Bleistifte, alle gespitzt. | Radio surveillance. Three pencils, all sharpened.
+stimme bertl eponine 3 nah | Bertl | Bertl | Zwölf Jahre alt, ein Band vom Lexikon. | Twelve years old, one volume of the encyclopaedia.
+stimme mutter fantine -1 | Bertls Mutter | Bertl's mother | Ruft durch das Stiegenhaus. | Calls up the staircase.
+stimme kielmann jane -2 nah | Hermine Kielmann | Hermine Kielmann | Hat vierzig Jahre Tanzstunde gegeben. | Taught dancing for forty years.
+stimme toth george -3 nah | Bäcker Toth | Mr Toth, baker | Bäckt allein, seit neunzehn Jahren. | Has baked alone for nineteen years.
+stimme marek anna -1.5 nah | Ilse Marek | Ilse Marek | War Funkerin bei der Donauschifffahrt. | Was a radio operator for the Danube shipping line.
+stimme emil charles 0.5 nah | Emil | Emil | Pensionist mit Balkon. | Pensioner with a balcony.
+stimme hanna fantine -2 nah | Hanna | Hanna | Ihr gehört die Geisterbahn. | Owns the ghost train.
+stimme novotny paul -2 nah | Herr Novotny | Mr Novotny | Klavierstimmer. Sieht nichts, hört alles. | Piano tuner. Sees nothing, hears everything.
+stimme jolan eve -1 nah | Jolán | Jolán | Fährt den Schleppkahn Ilonka. | Skipper of the barge Ilonka.
+stimme zahl azelma -1 | Die Zahlenstimme | The numbers voice | Niemand kennt sie. | Nobody knows her.
+stimme kral michael 1.5 nah | Herr Kral | Mr Kral | Maschinist am Riesenrad. | Machinist at the Giant Wheel.
+stimme edith eve 1 nah | Fräulein Edith | Miss Edith | Nachtdienst im Fernamt. | Night shift at the telephone exchange.
+stimme teilnehmer charles -2 telefon | Ein Teilnehmer | A caller | Leitung vier. | Line four.
+stimme teilnehmerin mary -1 telefon | Eine Teilnehmerin | A caller | Leitung elf. | Line eleven.
+stimme agathe anna 1 nah | Schwester Agathe | Sister Agathe | Hebamme, Nachtdienst. | Midwife, night shift.
+stimme chef charles -3.5 | Der Mann im Lieferwagen | The man in the lorry | Sagt nur Zahlen. | Speaks in numbers only.
+stimme zinner javert -2 nah | Hofrat Dr. Zinner | Dr Zinner | Leiter der Funküberwachung. Unterschreibt alles. | Head of radio surveillance. Signs everything.
+stimme pokorny paul 0 nah | Direktor Pokorny | Mr Pokorny | Porzellan, Glas, Geschenke. | China, glass, gifts.
+stimme ferdl paul 1.5 nah | Ferdl | Ferdl | Tontechniker beim Rundfunk. | Sound engineer at Broadcasting House.
+stimme poldi michael -2 nah | Leopold Navratil | Leopold Navratil | Geräuschemacher im Ruhestand. | Sound effects man, retired.
