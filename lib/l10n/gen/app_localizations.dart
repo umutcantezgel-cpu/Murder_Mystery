@@ -13741,6 +13741,216 @@ abstract class L {
   /// **'{n, plural, =1{1 Nacht gelöst} other{{n} Nächte gelöst}}'**
   String phaus_stand(int n);
 
+  /// Übersicht: Knopf zur Runde für zwei bis vier
+  ///
+  /// In de, this message translates to:
+  /// **'Zu mehreren'**
+  String get phaus_zu_mehreren;
+
+  /// Spiel zu mehreren im Puppenhaus
+  ///
+  /// In de, this message translates to:
+  /// **'Reihum der Dieb'**
+  String get phaus_runde_titel;
+
+  /// Erklärung in der Runde
+  ///
+  /// In de, this message translates to:
+  /// **'Alle planen zugleich eine Nacht. Dann knobelt ihr sie nacheinander, und wer sie geplant hat, sieht zu.'**
+  String get phaus_runde_text;
+
+  /// Knopf des Gastgebers
+  ///
+  /// In de, this message translates to:
+  /// **'Ins Puppenhaus'**
+  String get phaus_runde_los;
+
+  /// Planen zu mehreren: fertig
+  ///
+  /// In de, this message translates to:
+  /// **'Den anderen vorsetzen'**
+  String get phaus_runde_abgeben;
+
+  /// Wer noch plant
+  ///
+  /// In de, this message translates to:
+  /// **'Noch unterwegs: {namen}'**
+  String phaus_runde_unterwegs(String namen);
+
+  /// Knopf: ohne die anderen anfangen
+  ///
+  /// In de, this message translates to:
+  /// **'Nicht länger warten'**
+  String get phaus_runde_ohne;
+
+  /// Titel beim Knobeln
+  ///
+  /// In de, this message translates to:
+  /// **'Die Nacht von {name}'**
+  String phaus_runde_nacht(String name);
+
+  /// Titel beim Zusehen
+  ///
+  /// In de, this message translates to:
+  /// **'Deine Nacht'**
+  String get phaus_runde_deine;
+
+  /// Zusehen
+  ///
+  /// In de, this message translates to:
+  /// **'Die anderen knobeln an deiner Nacht. Jeder falsche Verdacht ist ein Punkt für dich.'**
+  String get phaus_runde_zusehen;
+
+  /// Zeile hinter dem Namen
+  ///
+  /// In de, this message translates to:
+  /// **'knobelt'**
+  String get phaus_runde_knobelt;
+
+  /// Zeile hinter dem Namen: gelöst
+  ///
+  /// In de, this message translates to:
+  /// **'hat dich durchschaut'**
+  String get phaus_runde_durchschaut;
+
+  /// Wen jemand zu Unrecht beschuldigt hat
+  ///
+  /// In de, this message translates to:
+  /// **'Falscher Verdacht: {puppen}'**
+  String phaus_runde_verdacht(String puppen);
+
+  /// Die Uhr läuft, seit jemand gelöst hat; ich ist ja, wenn man es selbst war
+  ///
+  /// In de, this message translates to:
+  /// **'{ich, select, ja{Du hast es} other{{name} hat es}}! Noch {n} Sekunden.'**
+  String phaus_runde_zeit(String ich, String name, int n);
+
+  /// Unter der Auflösung
+  ///
+  /// In de, this message translates to:
+  /// **'Noch am Knobeln: {namen}'**
+  String phaus_runde_warte(String namen);
+
+  /// Zwischenstand: wer noch nicht weiter will
+  ///
+  /// In de, this message translates to:
+  /// **'Es fehlt noch: {namen}'**
+  String phaus_runde_bereit(String namen);
+
+  /// Nach jeder Nacht
+  ///
+  /// In de, this message translates to:
+  /// **'Zwischenstand'**
+  String get phaus_runde_stand;
+
+  /// Punkte
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =1{1 Punkt} other{{n} Punkte}}'**
+  String phaus_runde_punkte(int n);
+
+  /// Knopf im Zwischenstand
+  ///
+  /// In de, this message translates to:
+  /// **'Weiter'**
+  String get phaus_runde_weiter;
+
+  /// Siegerehrung
+  ///
+  /// In de, this message translates to:
+  /// **'{name} gewinnt!'**
+  String phaus_runde_gewinnt(String name);
+
+  /// Siegerehrung
+  ///
+  /// In de, this message translates to:
+  /// **'Du gewinnst!'**
+  String get phaus_runde_du_gewinnst;
+
+  /// Siegerehrung
+  ///
+  /// In de, this message translates to:
+  /// **'Gleichstand!'**
+  String get phaus_runde_gleich;
+
+  /// Knopf des Gastgebers
+  ///
+  /// In de, this message translates to:
+  /// **'Noch eine Runde'**
+  String get phaus_runde_nochmal;
+
+  /// Zeile hinter dem Namen: Zeit war um
+  ///
+  /// In de, this message translates to:
+  /// **'nicht gelöst'**
+  String get phaus_runde_zeit_um;
+
+  /// Puppenhaus: jeden Tag eine Nacht, Überschrift
+  ///
+  /// In de, this message translates to:
+  /// **'Nacht des Tages'**
+  String get phaus_tag_titel;
+
+  /// Unter der Überschrift
+  ///
+  /// In de, this message translates to:
+  /// **'Jeden Tag eine neue, für alle dieselbe. Montags leicht, sonntags gemein.'**
+  String get phaus_tag_text;
+
+  /// Knopf
+  ///
+  /// In de, this message translates to:
+  /// **'Heute lösen'**
+  String get phaus_tag_los;
+
+  /// Statt des Knopfs, wenn die Nacht gelöst ist
+  ///
+  /// In de, this message translates to:
+  /// **'Für heute gelöst. Um Mitternacht geht das nächste Fenster auf.'**
+  String get phaus_tag_fertig;
+
+  /// Wie viele Tage hintereinander gelöst sind
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =1{1 Nacht} other{{n} Nächte}} in Folge'**
+  String phaus_tag_serie(int n);
+
+  /// Vorgelesen bei Fenstern, die noch kommen
+  ///
+  /// In de, this message translates to:
+  /// **'noch zu'**
+  String get phaus_tag_zu;
+
+  /// Knopf nach der Lösung
+  ///
+  /// In de, this message translates to:
+  /// **'Ergebnis verschicken'**
+  String get phaus_tag_teilen;
+
+  /// Wird mit einem Link verschickt; sterne sind drei Sternzeichen
+  ///
+  /// In de, this message translates to:
+  /// **'Mordakte, das Puppenhaus vom {datum}: {sterne} Findest du heraus, wer lügt?'**
+  String phaus_tag_teilen_text(String datum, String sterne);
+
+  /// Knopf nach der Lösung
+  ///
+  /// In de, this message translates to:
+  /// **'Zum Kalender'**
+  String get phaus_tag_kalender;
+
+  /// Pfeil im Kalender
+  ///
+  /// In de, this message translates to:
+  /// **'Voriger Monat'**
+  String get phaus_monat_davor;
+
+  /// Pfeil im Kalender
+  ///
+  /// In de, this message translates to:
+  /// **'Nächster Monat'**
+  String get phaus_monat_danach;
+
   /// Untertitel der Übersicht
   ///
   /// In de, this message translates to:
@@ -14812,7 +15022,7 @@ abstract class L {
   /// No description provided for @gemeinsam_kapitel.
   ///
   /// In de, this message translates to:
-  /// **'Welches Kapitel?'**
+  /// **'Was spielt ihr?'**
   String get gemeinsam_kapitel;
 
   /// No description provided for @gemeinsam_aufschlagen.

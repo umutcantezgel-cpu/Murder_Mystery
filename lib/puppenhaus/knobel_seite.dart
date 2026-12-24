@@ -21,8 +21,8 @@ import 'nacht.dart';
 import 'verschicken.dart';
 
 /// Eine Nacht zum Lösen: oben das Haus, darunter die Uhren und was die Puppen erzählen.
-class NachtSeite extends StatefulWidget {
-  const NachtSeite({super.key, required this.welt, required this.nacht, required this.titel, this.kennung, this.lernen = false, this.onWeiter, required this.onZu});
+class KnobelSeite extends StatefulWidget {
+  const KnobelSeite({super.key, required this.welt, required this.nacht, required this.titel, this.kennung, this.lernen = false, this.onWeiter, required this.onZu, this.leiste, this.fuss, this.entlastet = const {}, this.onFalsch, this.onTipp, this.onGeloest});
   final Puppenwelt welt;
   final Nacht nacht;
   final String titel;
@@ -35,14 +35,26 @@ class NachtSeite extends StatefulWidget {
   final VoidCallback? onWeiter;
   final VoidCallback onZu;
 
+  /// Eine Zeile unter dem Titel, und was unter der Auflösung statt der Knöpfe steht.
+  final Widget? leiste, fuss;
+
+  /// Wen man schon zu Unrecht in Verdacht hatte, wenn man zurückkommt.
+  final Set<int> entlastet;
+  final ValueChanged<int>? onFalsch, onTipp;
+  final VoidCallback? onGeloest;
+
   @override
-  State<NachtSeite> createState() => _NachtSeiteState();
+  State<KnobelSeite> createState() => _KnobelSeiteState();
 }
 
 enum _Lage { knobeln, zeigen, irrtum, geloest }
 
-class _NachtSeiteState extends State<NachtSeite> {
-  late final Aufstellung _a = Aufstellung(widget.nacht)..addListener(_neu);
+class _KnobelSeiteState extends State<KnobelSeite> {
+  late final Aufstellung _a = () {
+    final a = Aufstellung(widget.nacht);
+    widget.entlastet.forEach(a.entlaste);
+    return a..addListener(_neu);
+  }();
   late Erzaehler _e;
   _Lage _lage = _Lage.knobeln;
   bool _regeln = false;
@@ -75,6 +87,7 @@ class _NachtSeiteState extends State<NachtSeite> {
     if (t == null) return;
     Klang.instanz.spiele('blatt', laut: 0.6);
     _tipps++;
+    widget.onTipp?.call(t.puppe);
     _a.entlaste(t.puppe);
     setState(() {
       _beweis = t;
@@ -87,6 +100,7 @@ class _NachtSeiteState extends State<NachtSeite> {
     Klang.instanz.spiele('pech', laut: 0.6);
     Haptics.medium();
     _fehler++;
+    widget.onFalsch?.call(p);
     _a.entlaste(p);
     setState(() {
       _beweis = (puppe: p, saetze: entlastung(n, p)!);
@@ -98,6 +112,7 @@ class _NachtSeiteState extends State<NachtSeite> {
     Haptics.medium();
     Klang.instanz.spiele('erfolg');
     if (widget.kennung case final k?) context.read<MetaStore>().merkeNacht(k, _sterne);
+    widget.onGeloest?.call();
     setState(() => _lage = _Lage.geloest);
     _spieleAb();
   }
@@ -206,25 +221,31 @@ class _NachtSeiteState extends State<NachtSeite> {
     final s = MSchrift.von(context), l = L.of(context);
     return Padding(
       padding: breit ? const EdgeInsets.fromLTRB(0, 22, 16, 10) : const EdgeInsets.fromLTRB(16, 4, 4, 4),
-      child: Row(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Semantics(header: true, child: FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: Text(widget.titel, style: s.titel.copyWith(fontSize: breit ? 40 : 25, height: 1.1)))),
-                Text(_e.haus.name, style: s.marke.copyWith(fontSize: breit ? 18 : 14.5)),
-              ],
-            ),
+          Row(
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Semantics(header: true, child: FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: Text(widget.titel, style: s.titel.copyWith(fontSize: breit ? 40 : 25, height: 1.1)))),
+                    Text(_e.haus.name, style: s.marke.copyWith(fontSize: breit ? 18 : 14.5)),
+                  ],
+                ),
+              ),
+              IconButton(
+                key: const ValueKey('phaus-regeln'),
+                onPressed: () => setState(() => _regeln = true),
+                icon: const Icon(Icons.question_mark_rounded, size: 22),
+                tooltip: l.phaus_regeln,
+                style: IconButton.styleFrom(foregroundColor: MFarben.von(context).papier, backgroundColor: MFarben.von(context).grund.withValues(alpha: 0.6), minimumSize: const Size.square(MMass.tippflaeche)),
+              ),
+              ZuKnopf(onZu: widget.onZu),
+            ],
           ),
-          IconButton(
-            key: const ValueKey('phaus-regeln'),
-            onPressed: () => setState(() => _regeln = true),
-            icon: const Icon(Icons.question_mark_rounded, size: 22),
-            tooltip: l.phaus_regeln,
-            style: IconButton.styleFrom(foregroundColor: MFarben.von(context).papier, backgroundColor: MFarben.von(context).grund.withValues(alpha: 0.6), minimumSize: const Size.square(MMass.tippflaeche)),
-          ),
-          ZuKnopf(onZu: widget.onZu),
+          ?widget.leiste,
         ],
       ),
     );
@@ -457,7 +478,7 @@ class _NachtSeiteState extends State<NachtSeite> {
   }
 
   Widget _aufloesung(BuildContext context, bool breit) {
-    final l = L.of(context), s = MSchrift.von(context), f = MFarben.von(context);
+    final l = L.of(context), s = MSchrift.von(context);
     final luegen = [for (final x in n.saetze) if (x.wer == n.dieb && x.betrifft(n.zeit)) x];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -466,7 +487,7 @@ class _NachtSeiteState extends State<NachtSeite> {
           children: [
             Expanded(child: Semantics(liveRegion: true, header: true, child: Text(l.phaus_war_es(_e.name(n.dieb)), style: s.titel.copyWith(fontSize: breit ? 46 : 32, height: 1.05)))),
             if (widget.kennung != null)
-              ExcludeSemantics(child: Row(children: [for (var i = 0; i < 3; i++) Icon(i < _sterne ? Icons.star_rounded : Icons.star_outline_rounded, size: breit ? 38 : 30, color: i < _sterne ? f.akzentHell : f.linieStark)])),
+              Sterne(_sterne, groesse: breit ? 38 : 30),
           ],
         ),
         const SizedBox(height: 4),
@@ -475,7 +496,7 @@ class _NachtSeiteState extends State<NachtSeite> {
         Text(l.phaus_gelogen, style: s.marke.copyWith(fontSize: breit ? 17 : 14.5)),
         for (final x in luegen) Text(zitat(l, _e.satz(x)), style: s.erzaehler.copyWith(fontSize: breit ? 21 : 17.5, height: 1.28)),
         const SizedBox(height: MMass.s16),
-        Wrap(
+        widget.fuss ?? Wrap(
           spacing: MMass.s8,
           runSpacing: MMass.s8,
           children: [
@@ -485,6 +506,24 @@ class _NachtSeiteState extends State<NachtSeite> {
           ],
         ),
       ],
+    );
+  }
+}
+
+/// Einer bis drei von drei Sternen.
+class Sterne extends StatelessWidget {
+  const Sterne(this.zahl, {super.key, required this.groesse});
+  final int zahl;
+  final double groesse;
+
+  @override
+  Widget build(BuildContext context) {
+    final f = MFarben.von(context);
+    return ExcludeSemantics(
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [for (var i = 0; i < 3; i++) Icon(i < zahl ? Icons.star_rounded : Icons.star_outline_rounded, size: groesse, color: i < zahl ? f.akzentHell : f.linieStark)],
+      ),
     );
   }
 }

@@ -8226,6 +8226,151 @@ class LDe extends L {
   }
 
   @override
+  String get phaus_zu_mehreren => 'Zu mehreren';
+
+  @override
+  String get phaus_runde_titel => 'Reihum der Dieb';
+
+  @override
+  String get phaus_runde_text =>
+      'Alle planen zugleich eine Nacht. Dann knobelt ihr sie nacheinander, und wer sie geplant hat, sieht zu.';
+
+  @override
+  String get phaus_runde_los => 'Ins Puppenhaus';
+
+  @override
+  String get phaus_runde_abgeben => 'Den anderen vorsetzen';
+
+  @override
+  String phaus_runde_unterwegs(String namen) {
+    return 'Noch unterwegs: $namen';
+  }
+
+  @override
+  String get phaus_runde_ohne => 'Nicht länger warten';
+
+  @override
+  String phaus_runde_nacht(String name) {
+    return 'Die Nacht von $name';
+  }
+
+  @override
+  String get phaus_runde_deine => 'Deine Nacht';
+
+  @override
+  String get phaus_runde_zusehen =>
+      'Die anderen knobeln an deiner Nacht. Jeder falsche Verdacht ist ein Punkt für dich.';
+
+  @override
+  String get phaus_runde_knobelt => 'knobelt';
+
+  @override
+  String get phaus_runde_durchschaut => 'hat dich durchschaut';
+
+  @override
+  String phaus_runde_verdacht(String puppen) {
+    return 'Falscher Verdacht: $puppen';
+  }
+
+  @override
+  String phaus_runde_zeit(String ich, String name, int n) {
+    String _temp0 = intl.Intl.selectLogic(ich, {
+      'ja': 'Du hast es',
+      'other': '$name hat es',
+    });
+    return '$_temp0! Noch $n Sekunden.';
+  }
+
+  @override
+  String phaus_runde_warte(String namen) {
+    return 'Noch am Knobeln: $namen';
+  }
+
+  @override
+  String phaus_runde_bereit(String namen) {
+    return 'Es fehlt noch: $namen';
+  }
+
+  @override
+  String get phaus_runde_stand => 'Zwischenstand';
+
+  @override
+  String phaus_runde_punkte(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Punkte',
+      one: '1 Punkt',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get phaus_runde_weiter => 'Weiter';
+
+  @override
+  String phaus_runde_gewinnt(String name) {
+    return '$name gewinnt!';
+  }
+
+  @override
+  String get phaus_runde_du_gewinnst => 'Du gewinnst!';
+
+  @override
+  String get phaus_runde_gleich => 'Gleichstand!';
+
+  @override
+  String get phaus_runde_nochmal => 'Noch eine Runde';
+
+  @override
+  String get phaus_runde_zeit_um => 'nicht gelöst';
+
+  @override
+  String get phaus_tag_titel => 'Nacht des Tages';
+
+  @override
+  String get phaus_tag_text =>
+      'Jeden Tag eine neue, für alle dieselbe. Montags leicht, sonntags gemein.';
+
+  @override
+  String get phaus_tag_los => 'Heute lösen';
+
+  @override
+  String get phaus_tag_fertig =>
+      'Für heute gelöst. Um Mitternacht geht das nächste Fenster auf.';
+
+  @override
+  String phaus_tag_serie(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Nächte',
+      one: '1 Nacht',
+    );
+    return '$_temp0 in Folge';
+  }
+
+  @override
+  String get phaus_tag_zu => 'noch zu';
+
+  @override
+  String get phaus_tag_teilen => 'Ergebnis verschicken';
+
+  @override
+  String phaus_tag_teilen_text(String datum, String sterne) {
+    return 'Mordakte, das Puppenhaus vom $datum: $sterne Findest du heraus, wer lügt?';
+  }
+
+  @override
+  String get phaus_tag_kalender => 'Zum Kalender';
+
+  @override
+  String get phaus_monat_davor => 'Voriger Monat';
+
+  @override
+  String get phaus_monat_danach => 'Nächster Monat';
+
+  @override
   String get phaus_unter =>
       'Eine Puppe hat etwas mitgenommen. Alle erzählen von ihrem Abend, und eine lügt.';
 
@@ -8950,7 +9095,7 @@ class LDe extends L {
   }
 
   @override
-  String get gemeinsam_kapitel => 'Welches Kapitel?';
+  String get gemeinsam_kapitel => 'Was spielt ihr?';
 
   @override
   String get gemeinsam_aufschlagen => 'Kapitel aufschlagen';
