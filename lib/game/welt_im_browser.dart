@@ -304,7 +304,31 @@ class Anlauf {
     _seit = _lauscht ? SchedulerBinding.instance.currentSystemFrameTimeStamp.inMicroseconds : null;
   }
 
+  /// So viele Millisekunden zeichnet der Browser zurzeit an einem Bild.
+  double zeichnet = 0;
+
+  int? _laeuftSeit, _vorher;
+
+  /// Bewegt sich die Welt gerade ohne Pause? Dann zeigt der Abstand der fertigen Bilder, ob der
+  /// Rechner mitkommt. Am Takt des Spiels sieht man das nicht: Der läuft weiter, auch wenn der
+  /// Browser die Hälfte der Bilder auslässt.
+  void bewegt(bool an) {
+    if (!an) {
+      _laeuftSeit = _vorher = null;
+    } else {
+      _laeuftSeit ??= SchedulerBinding.instance.currentSystemFrameTimeStamp.inMicroseconds;
+    }
+  }
+
   void _fertig(List<FrameTiming> zeiten) {
+    for (final z in zeiten) {
+      zeichnet += (z.rasterDuration.inMicroseconds / 1000 - zeichnet) * 0.2;
+      if (_laeuftSeit case final seit? when z.timestampInMicroseconds(FramePhase.buildStart) >= seit) {
+        final fertig = z.timestampInMicroseconds(FramePhase.rasterFinish);
+        if (_vorher case final vorher?) Bildwaage.da.bild((fertig - vorher) / 1e6);
+        _vorher = fertig;
+      }
+    }
     final seit = _seit;
     if (seit == null) return;
     for (final z in zeiten) {
