@@ -390,7 +390,7 @@ class AltstadtSeiteState extends State<AltstadtSeite> with WidgetsBindingObserve
                           : SzenenRand(oben: rand.top + 72, unten: rand.bottom + 200),
                       umgebung: SzenenUmgebung(mitte: Color.lerp(f.nachtOben, f.schein, 0.1)!, rand: f.grund),
                       ersteSchritte: true,
-                      vorhang: MLadevorhang(akte: 'strasse', text: _frei ? L.of(context).beschattung_laedt : null),
+                      vorhang: MLadevorhang(akte: _stadtbild.$1, bild: _stadtbild.$2, text: _frei ? L.of(context).beschattung_laedt : null),
                     ),
                   ),
                 ),
@@ -542,14 +542,21 @@ class AltstadtSeiteState extends State<AltstadtSeite> with WidgetsBindingObserve
     ),
   );
 
+  /// Akte und Nummer des Szenenbilds zur Tageszeit, für das Titelbild und bis die Straße steht.
+  (String, int) get _stadtbild => switch (leben?.stand.zeit ?? 0) {
+    0 => ('altstadt', 1),
+    2 => ('strasse', 4),
+    _ => ('strasse', 1),
+  };
+
   /// Morgens und wenn sich das Licht ändert: der Tag groß wie ein Filmtitel vor der Stadt, das Wetter, ein Satz.
   Widget _blende(BuildContext context) {
     final l = L.of(context), f = MFarben.von(context), t = MSchrift.von(context), b = leben;
-    final groesse = MediaQuery.sizeOf(context), breit = groesse.width >= 700 && groesse.height >= 420, zeit = b?.stand.zeit ?? 0;
+    final groesse = MediaQuery.sizeOf(context), breit = groesse.width >= 700 && groesse.height >= 420;
     return Stack(
       fit: StackFit.expand,
       children: [
-        ColoredBox(color: f.grund, child: Kulissenbild(akte: zeit == 0 ? 'altstadt' : 'strasse', bild: zeit == 2 ? 4 : 1)),
+        ColoredBox(color: f.grund, child: Kulissenbild(akte: _stadtbild.$1, bild: _stadtbild.$2)),
         // Links und unten liegt die Schrift, dort ist es dunkel. Rechts oben bleibt die Stadt zu sehen.
         DecoratedBox(
           decoration: BoxDecoration(
