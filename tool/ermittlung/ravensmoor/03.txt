@@ -340,12 +340,24 @@ Du musst dich setzen. Der einzige Stuhl ist seiner. Du setzt dich trotzdem.
 = Open the book marked “Money”
 Zahlen in geraden Reihen. Und daneben, ganz klein, was die Zahlen bedeuten.
 = Figures in straight columns. And beside them, very small, what the figures mean.
-@raetsel r_kopie art=reihe
+@raetsel r_kopie art=handgriff
 # Das Kopierbuch
 = The copy book
-Von jedem Brief hat Lord Edmund einen Abdruck behalten. Die feuchten Blätter sind durcheinandergeraten. Bringe den Brief an Mr Palmer in die richtige Reihenfolge.
-= Lord Edmund kept a pressed copy of every letter. The damp sheets have got mixed up. Put the letter to Mr Palmer in the right order.
-+teile
+Dreh die Blätter um und leg sie aneinander.
+= Turn the sheets over and put them together.
+? Der Brief fängt höflich an. Und dann kommt gleich die Hauptsache.
+= The letter begins politely. And then comes the main point at once.
+? Erst singt sie, dann weiß er es, dann ist sie allein, dann die Lampe, dann der Preis.
+= First she sings, then he knows, then she is alone, then the lamp, then the price.
+! Unter dem letzten Satz ist ein Tintenfleck. Er hat die Feder lange dort stehen lassen.
+= There is a blot beneath the last sentence. He let the pen rest there for a long time.
+$ handgriff: "streifen"
+$ bild: "kopie"
+$ spiegel: true
++anfang
+Von jedem Brief hat Lord Edmund einen Abdruck behalten, in Spiegelschrift. Dreh die feuchten Blätter um und leg sie aneinander.
+= Lord Edmund kept a copy of every letter, in mirror writing. Turn the damp sheets over and put them together.
++zeilen
 Sehr geehrter Mr Palmer, meine Frau singt.
 = Dear Mr Palmer, my wife sings.
 Sie glaubt, ich weiß es nicht.
@@ -358,12 +370,6 @@ Was kostet ein Theater für einen Abend?
 = What does a theatre cost for one evening?
 Bitte antworten Sie bald. Ich kann es ihr nicht sagen, aber ich kann es ihr schenken.
 = Please reply soon. I can't say it to her, but I can give it to her.
-? Der Brief fängt höflich an. Und dann kommt gleich die Hauptsache.
-= The letter begins politely. And then comes the main point at once.
-? Erst singt sie, dann weiß er es, dann ist sie allein, dann die Lampe, dann der Preis.
-= First she sings, then he knows, then she is alone, then the lamp, then the price.
-! Unter dem letzten Satz ist ein Tintenfleck. Er hat die Feder lange dort stehen lassen.
-= There is a blot beneath the last sentence. He let the pen rest there for a long time.
 @fakt f_kopie schrift bleibt
 # Lord Edmunds Brief an Mr Palmer
 = Lord Edmund's letter to Mr Palmer

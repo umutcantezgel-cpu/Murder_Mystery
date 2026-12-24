@@ -30,6 +30,15 @@ import 'package:mordakte/handgriffe/kochen_spiel.dart';
 import 'package:mordakte/handgriffe/bild/taschenuhr.dart';
 import 'package:mordakte/handgriffe/taschenuhr.dart';
 import 'package:mordakte/handgriffe/tasten.dart';
+import 'package:mordakte/handgriffe/bild/bilderreihe.dart';
+import 'package:mordakte/handgriffe/bild/streifen.dart';
+import 'package:mordakte/handgriffe/streifen.dart';
+import 'package:mordakte/handgriffe/streifen_spiel.dart';
+import 'package:mordakte/handgriffe/bilderreihe.dart';
+import 'package:mordakte/handgriffe/bilderreihe_spiel.dart';
+import 'package:mordakte/handgriffe/waage.dart';
+import 'package:mordakte/handgriffe/waage_spiel.dart';
+import 'package:mordakte/handgriffe/bild/laufwaage.dart';
 import 'package:mordakte/handgriffe/tasten_spiel.dart';
 import 'package:mordakte/handgriffe/bild/tastuhr.dart';
 import 'package:mordakte/handgriffe/taschenuhr_spiel.dart';
@@ -551,6 +560,100 @@ void main() {
         await _ruhe(t, 40);
         expect(spiel.fertig, isTrue);
         await _bild(t, '${id}_7');
+        await t.pumpWidget(const SizedBox());
+        return;
+      }
+      if (s['handgriff'] == 'streifen') {
+        final zustand = t.state(find.byType(StreifenFuegen)) as dynamic, spiel = zustand.spiel as StreifenSpiel, plan = zustand.plan as Streifenplan, u = zustand.einheit as double;
+        await _ruhe(t, 8);
+        await _bild(t, '${id}_1');
+        for (final i in [...spiel.verkehrt]) {
+          await t.tapAt(plan.orte(spiel.gruppen)[i]! * u);
+          await _ruhe(t, 10);
+        }
+        final n = spiel.zeilen.length;
+        for (var i = 1; i < n; i++) {
+          // Der nächste kommt unter das, was schon hängt.
+          final von = plan.orte(spiel.gruppen)[i]!, ziel = plan.orte(spiel.gruppen)[i - 1]! + Offset(0, plan.hoehen[i - 1] / 2 + 1.4);
+          if (spiel.gruppen.any((g) => g.contains(i) && g.contains(i - 1))) continue;
+          final g = await t.startGesture(von * u);
+          final weit = von.dy < ziel.dy ? 0.0 : plan.hoehen[i] / 2;
+          for (var k = 1; k <= 24; k++) {
+            await g.moveTo((Offset.lerp(von, ziel + Offset(0, weit), k / 24)! + const Offset(2, 0)) * u);
+            await _ruhe(t, 1);
+            if (i == 2 && k == 15) await _bild(t, '${id}_2');
+          }
+          await g.up();
+          await _ruhe(t, 12);
+          if (i == 1) await _bild(t, '${id}_3');
+        }
+        await _ruhe(t, 40);
+        await _bild(t, '${id}_4');
+        await t.pumpWidget(const SizedBox());
+        return;
+      }
+      if (s['handgriff'] == 'bilderreihe') {
+        final zustand = t.state(find.byType(BilderOrdnen)) as dynamic, spiel = zustand.spiel as BilderreiheSpiel, plan = zustand.plan as Reihenplan, u = zustand.einheit as double;
+        await _ruhe(t, 6);
+        await _bild(t, '${id}_1');
+        for (var i = 0; i < spiel.bilder.length; i++) {
+          await t.tapAt(plan.platz(spiel.folge.indexOf(i)) * u);
+          await _ruhe(t, 12);
+          await _bild(t, '${id}_nah$i');
+          await t.tapAt(plan.mitte * u);
+          await _ruhe(t, 8);
+        }
+        final von = plan.platz(spiel.folge.indexOf(0)), g = await t.startGesture(von * u);
+        for (var k = 0.2; k < 0.9; k += 0.1) {
+          await g.moveTo(Offset.lerp(von, plan.platz(0), k)! * u);
+          await _ruhe(t, 1);
+        }
+        await _bild(t, '${id}_2');
+        await g.moveTo(plan.platz(0) * u);
+        await g.up();
+        await _ruhe(t, 10);
+        await t.tap(find.byKey(const Key('bilder-pruefen')));
+        await _ruhe(t, 10);
+        for (var i = 0; i < spiel.bilder.length; i++) {
+          spiel
+            ..halte(i, i)
+            ..lege();
+        }
+        await _ruhe(t, 14);
+        await _bild(t, '${id}_3');
+        await t.tap(find.byKey(const Key('bilder-pruefen')));
+        await _ruhe(t, 24);
+        await _bild(t, '${id}_4');
+        await t.pumpWidget(const SizedBox());
+        return;
+      }
+      if (s['handgriff'] == 'waage') {
+        final zustand = t.state(find.byType(Teppichwaage)) as dynamic, spiel = zustand.spiel as WaageSpiel, plan = zustand.plan as Waageplan, u = zustand.einheit as double;
+        await _ruhe(t, 12);
+        await _bild(t, '${id}_1');
+        var n = 2;
+        final g = await t.startGesture(plan.her(plan.wartet(0)) * u);
+        for (var k = 0.1; k < 0.8; k += 0.1) {
+          await g.moveTo(plan.her(Offset.lerp(plan.wartet(0), plan.platz, k)!) * u);
+          await _ruhe(t, 1);
+        }
+        await _bild(t, '${id}_${n++}');
+        await g.moveTo(plan.her(plan.platz) * u);
+        await g.up();
+        await _ruhe(t, 14);
+        await _bild(t, '${id}_${n++}');
+        for (final i in [0, spiel.luegt]) {
+          if (spiel.auf != i) await t.tapAt(plan.her(plan.wartet(i)) * u);
+          await _ruhe(t, 6);
+          spiel
+            ..stelleZehner(spiel.last ~/ 10)
+            ..stelleEiner(spiel.last % 10);
+          await _ruhe(t, 50);
+          await _bild(t, '${id}_${n++}');
+        }
+        await t.tap(find.byKey(const Key('waage-urteil')));
+        await _ruhe(t, 6);
+        await _bild(t, '${id}_${n++}');
         await t.pumpWidget(const SizedBox());
         return;
       }

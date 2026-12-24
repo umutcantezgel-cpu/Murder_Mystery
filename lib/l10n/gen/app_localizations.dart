@@ -17879,6 +17879,120 @@ abstract class L {
   /// **'So spät ist es'**
   String get handgriff_tasten_pruefen;
 
+  /// Handgriff Waage (Rollen wiegen)
+  ///
+  /// In de, this message translates to:
+  /// **'Leg eine Rolle auf die Waage. Dann schieb die beiden Gewichte, bis der Balken gerade steht.'**
+  String get handgriff_waage_hilfe;
+
+  /// Handgriff Waage (Rollen wiegen)
+  ///
+  /// In de, this message translates to:
+  /// **'Die ist ehrlich. Rechne ab, wer noch auf der Waage ist.'**
+  String get handgriff_waage_falsch;
+
+  /// Handgriff Waage (Rollen wiegen)
+  ///
+  /// In de, this message translates to:
+  /// **'Die hier lügt'**
+  String get handgriff_waage_urteil;
+
+  /// Handgriff Waage (Rollen wiegen)
+  ///
+  /// In de, this message translates to:
+  /// **'Buch'**
+  String get handgriff_waage_buch;
+
+  /// Handgriff Waage (Rollen wiegen)
+  ///
+  /// In de, this message translates to:
+  /// **'Waage'**
+  String get handgriff_waage_waage;
+
+  /// Handgriff Waage (Rollen wiegen)
+  ///
+  /// In de, this message translates to:
+  /// **'Leg diese Rolle auf die Waage.'**
+  String get handgriff_waage_tipp_rolle;
+
+  /// Handgriff Waage (Rollen wiegen)
+  ///
+  /// In de, this message translates to:
+  /// **'So steht der Balken gerade. Oben sind die Zehner, unten die Einer.'**
+  String get handgriff_waage_tipp_gewicht;
+
+  /// Handgriff Waage (Rollen wiegen)
+  ///
+  /// In de, this message translates to:
+  /// **'Bei dieser Rolle ist der Unterschied größer als bei allen anderen.'**
+  String get handgriff_waage_tipp_luegt;
+
+  /// Handgriff Bilderreihe (Bilder ordnen)
+  ///
+  /// In de, this message translates to:
+  /// **'Tippe ein Bild an, um es genau anzusehen. Dann zieh es an seinen Platz.'**
+  String get handgriff_bilder_hilfe;
+
+  /// Handgriff Bilderreihe (Bilder ordnen)
+  ///
+  /// In de, this message translates to:
+  /// **'So war es'**
+  String get handgriff_bilder_pruefen;
+
+  /// Handgriff Bilderreihe (Bilder ordnen)
+  ///
+  /// In de, this message translates to:
+  /// **'Noch nicht. Schon am richtigen Platz: {zahl}.'**
+  String handgriff_bilder_falsch(int zahl);
+
+  /// Handgriff Bilderreihe (Bilder ordnen)
+  ///
+  /// In de, this message translates to:
+  /// **'Dieses Bild gehört auf Platz {platz}.'**
+  String handgriff_bilder_tipp(int platz);
+
+  /// Handgriff Bilderreihe (Bilder ordnen)
+  ///
+  /// In de, this message translates to:
+  /// **'Schau sie noch einmal in Ruhe durch. Es stimmt alles.'**
+  String get handgriff_bilder_tipp_fertig;
+
+  /// Handgriff Streifen (Papier zusammenfügen)
+  ///
+  /// In de, this message translates to:
+  /// **'Schieb die Streifen untereinander. Wenn zwei Kanten passen, hörst du es.'**
+  String get handgriff_streifen_hilfe;
+
+  /// Handgriff Streifen (Papier zusammenfügen)
+  ///
+  /// In de, this message translates to:
+  /// **'Tippe einen Streifen an, dann dreht er sich um. Danach leg aneinander, was zusammengehört.'**
+  String get handgriff_streifen_hilfe_spiegel;
+
+  /// Handgriff Streifen (Papier zusammenfügen)
+  ///
+  /// In de, this message translates to:
+  /// **'Lies das Ende des einen laut und dann den Anfang des anderen.'**
+  String get handgriff_streifen_falsch;
+
+  /// Handgriff Streifen (Papier zusammenfügen)
+  ///
+  /// In de, this message translates to:
+  /// **'Langsamer. Das Papier hält keine Eile aus.'**
+  String get handgriff_streifen_bricht;
+
+  /// Handgriff Streifen (Papier zusammenfügen)
+  ///
+  /// In de, this message translates to:
+  /// **'Diese beiden gehören zusammen.'**
+  String get handgriff_streifen_tipp;
+
+  /// Handgriff Streifen (Papier zusammenfügen)
+  ///
+  /// In de, this message translates to:
+  /// **'Jetzt liegt alles richtig herum.'**
+  String get handgriff_streifen_tipp_drehen;
+
   /// Handgriff Maschine
   ///
   /// In de, this message translates to:

@@ -10931,6 +10931,78 @@ class LEn extends L {
   String get handgriff_tasten_pruefen => 'That’s the time';
 
   @override
+  String get handgriff_waage_hilfe =>
+      'Put a roll on the scales. Then slide the two weights until the beam is level.';
+
+  @override
+  String get handgriff_waage_falsch =>
+      'That one is honest. Subtract whoever else is on the scales.';
+
+  @override
+  String get handgriff_waage_urteil => 'This one’s lying';
+
+  @override
+  String get handgriff_waage_buch => 'Book';
+
+  @override
+  String get handgriff_waage_waage => 'Scales';
+
+  @override
+  String get handgriff_waage_tipp_rolle => 'Put this roll on the scales.';
+
+  @override
+  String get handgriff_waage_tipp_gewicht =>
+      'Now the beam is level. Tens at the top, ones at the bottom.';
+
+  @override
+  String get handgriff_waage_tipp_luegt =>
+      'With this roll the difference is bigger than with all the others.';
+
+  @override
+  String get handgriff_bilder_hilfe =>
+      'Tap a picture to look at it closely. Then drag it to its place.';
+
+  @override
+  String get handgriff_bilder_pruefen => 'That’s how it was';
+
+  @override
+  String handgriff_bilder_falsch(int zahl) {
+    return 'Not yet. Already in the right place: $zahl.';
+  }
+
+  @override
+  String handgriff_bilder_tipp(int platz) {
+    return 'This picture belongs in place $platz.';
+  }
+
+  @override
+  String get handgriff_bilder_tipp_fertig =>
+      'Look through them once more. Everything is right.';
+
+  @override
+  String get handgriff_streifen_hilfe =>
+      'Slide the strips under one another. When two edges fit, you’ll hear it.';
+
+  @override
+  String get handgriff_streifen_hilfe_spiegel =>
+      'Tap a strip to turn it over. Then put together what belongs together.';
+
+  @override
+  String get handgriff_streifen_falsch =>
+      'Read the end of one out loud, and then the beginning of the other.';
+
+  @override
+  String get handgriff_streifen_bricht =>
+      'Slower. This paper can’t stand being hurried.';
+
+  @override
+  String get handgriff_streifen_tipp => 'These two belong together.';
+
+  @override
+  String get handgriff_streifen_tipp_drehen =>
+      'Now everything is the right way round.';
+
+  @override
   String get handgriff_handwerk_hilfe =>
       'Take a piece and put it where it belongs. Tapping works too.';
 

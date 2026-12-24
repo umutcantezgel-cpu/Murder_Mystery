@@ -3615,11 +3615,9 @@
   },
   {
    "id": "r_laternen23",
-   "art": "reihe",
+   "art": "handgriff",
    "titel": "Jemand wird größer",
-   "text": [
-    "Bring die Laternen in die richtige Reihenfolge. Die Zahlen brauchst du dafür nicht."
-   ],
+   "text": [],
    "hilfen": [
     "Erst wächst ein Zahn. Viel später fällt er wieder aus.",
     "Lesen muss man können, bevor man heimlich liest."
@@ -3630,16 +3628,51 @@
    "gibt": [
     "f_milo23"
    ],
-   "teile": [
-    "Ein einzelner Zahn, sehr stolz gemalt",
-    "Zwei winzige Schuhe, einer davon falsch herum",
-    "Ein Dreirad, und dahinter eine rennende Mutter",
-    "Ein Mund mit einer Lücke, daneben eine Schultüte",
-    "Ein Buch und eine Taschenlampe unter einer Bettdecke",
-    "Ein kleines Radio, auf dem eine Eule sitzt",
-    "Eine Matheseite mit einer Eins und einem Teefleck",
-    "Eine Mütze und zwei Enden Seil, die verknotet sind"
-   ]
+   "szene": {
+    "titel": "Jemand wird größer",
+    "auftrag": "Häng die Laternen in die richtige Reihenfolge.",
+    "handgriff": "bilderreihe",
+    "bild": "laternen",
+    "anfang": "Auf acht von ihnen wird jemand größer. Sieh dir jede an und bring sie in die richtige Reihenfolge.",
+    "bilder": [
+     {
+      "id": "zahn",
+      "text": "Ein einzelner Zahn, sehr stolz gemalt"
+     },
+     {
+      "id": "schuhe",
+      "text": "Zwei winzige Schuhe, einer davon falsch herum"
+     },
+     {
+      "id": "dreirad",
+      "text": "Ein Dreirad, und dahinter eine rennende Mutter"
+     },
+     {
+      "id": "luecke",
+      "text": "Ein Mund mit einer Lücke, daneben eine Schultüte"
+     },
+     {
+      "id": "buch",
+      "text": "Ein Buch und eine Taschenlampe unter einer Bettdecke"
+     },
+     {
+      "id": "radio",
+      "text": "Ein kleines Radio, auf dem eine Eule sitzt"
+     },
+     {
+      "id": "mathe",
+      "text": "Eine Matheseite mit einer Eins und einem Teefleck"
+     },
+     {
+      "id": "muetze",
+      "text": "Eine Mütze und zwei Enden Seil, die verknotet sind"
+     }
+    ],
+    "falsch": [
+     "So würde jemand zwischendurch wieder jünger. Das wünschen sich viele."
+    ]
+   },
+   "funde": {}
   },
   {
    "id": "r_nacht23",

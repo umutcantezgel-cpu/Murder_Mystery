@@ -10974,6 +10974,78 @@ class LDe extends L {
   String get handgriff_tasten_pruefen => 'So spät ist es';
 
   @override
+  String get handgriff_waage_hilfe =>
+      'Leg eine Rolle auf die Waage. Dann schieb die beiden Gewichte, bis der Balken gerade steht.';
+
+  @override
+  String get handgriff_waage_falsch =>
+      'Die ist ehrlich. Rechne ab, wer noch auf der Waage ist.';
+
+  @override
+  String get handgriff_waage_urteil => 'Die hier lügt';
+
+  @override
+  String get handgriff_waage_buch => 'Buch';
+
+  @override
+  String get handgriff_waage_waage => 'Waage';
+
+  @override
+  String get handgriff_waage_tipp_rolle => 'Leg diese Rolle auf die Waage.';
+
+  @override
+  String get handgriff_waage_tipp_gewicht =>
+      'So steht der Balken gerade. Oben sind die Zehner, unten die Einer.';
+
+  @override
+  String get handgriff_waage_tipp_luegt =>
+      'Bei dieser Rolle ist der Unterschied größer als bei allen anderen.';
+
+  @override
+  String get handgriff_bilder_hilfe =>
+      'Tippe ein Bild an, um es genau anzusehen. Dann zieh es an seinen Platz.';
+
+  @override
+  String get handgriff_bilder_pruefen => 'So war es';
+
+  @override
+  String handgriff_bilder_falsch(int zahl) {
+    return 'Noch nicht. Schon am richtigen Platz: $zahl.';
+  }
+
+  @override
+  String handgriff_bilder_tipp(int platz) {
+    return 'Dieses Bild gehört auf Platz $platz.';
+  }
+
+  @override
+  String get handgriff_bilder_tipp_fertig =>
+      'Schau sie noch einmal in Ruhe durch. Es stimmt alles.';
+
+  @override
+  String get handgriff_streifen_hilfe =>
+      'Schieb die Streifen untereinander. Wenn zwei Kanten passen, hörst du es.';
+
+  @override
+  String get handgriff_streifen_hilfe_spiegel =>
+      'Tippe einen Streifen an, dann dreht er sich um. Danach leg aneinander, was zusammengehört.';
+
+  @override
+  String get handgriff_streifen_falsch =>
+      'Lies das Ende des einen laut und dann den Anfang des anderen.';
+
+  @override
+  String get handgriff_streifen_bricht =>
+      'Langsamer. Das Papier hält keine Eile aus.';
+
+  @override
+  String get handgriff_streifen_tipp => 'Diese beiden gehören zusammen.';
+
+  @override
+  String get handgriff_streifen_tipp_drehen =>
+      'Jetzt liegt alles richtig herum.';
+
+  @override
   String get handgriff_handwerk_hilfe =>
       'Nimm ein Stück und bring es dorthin, wo es hingehört. Antippen geht auch.';
 

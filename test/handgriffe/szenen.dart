@@ -645,6 +645,49 @@ const tastenSzene = <String, Object?>{
   ],
 };
 
+/// Drei Rollen, und wer nicht herunterwill, wiegt achtundvierzig.
+const waageSzene = <String, Object?>{
+  'handgriff': 'waage',
+  'id': 'waage',
+  'titel': 'Eine wiegt zu viel',
+  'auftrag': 'Wieg nach: Welche Rolle lügt?',
+  'mit_wiegt': 48,
+  'allein': 'Achtundvierzig.',
+  'rollen': [
+    {'id': 'eins', 'buch': 12, 'wiegt': 12, 'text': 'Eins.'},
+    {'id': 'zwei', 'buch': 9, 'wiegt': 9, 'text': 'Zwei.'},
+    {'id': 'drei', 'buch': 21, 'wiegt': 63, 'text': 'Drei.'},
+  ],
+};
+
+/// Sechsmal dieselbe Wiese, und die Hecke wächst.
+const bilderreiheSzene = <String, Object?>{
+  'handgriff': 'bilderreihe',
+  'id': 'bilderreihe',
+  'titel': 'Die Hecke wächst',
+  'auftrag': 'Häng die Fotos auf, das älteste zuerst.',
+  'bild': 'fotos',
+  'falsch': ['Die Hecke wird kleiner.'],
+  'bilder': [
+    {'id': 'loch', 'text': 'Ein Loch.'},
+    {'id': 'turm', 'text': 'Ein Turm.'},
+    {'id': 'kasse', 'text': 'Eine Kasse.'},
+    {'id': 'bagger', 'text': 'Ein Bagger.'},
+    {'id': 'band', 'text': 'Ein Band.'},
+    {'id': 'jubel', 'text': 'Luftballons.'},
+  ],
+};
+
+/// Vier Streifen, die an drei Kanten zusammenpassen.
+const streifenSzene = <String, Object?>{
+  'handgriff': 'streifen',
+  'id': 'streifen',
+  'titel': 'Vier schmale Streifen',
+  'auftrag': 'Füge die vier Streifen zusammen.',
+  'bild': 'maschine',
+  'zeilen': ['In dieser Zeit hat nie ein Blatt gefehlt.', 'Auch das letzte hat nicht sie hinausgetragen.', 'Das weiß ich, denn ich habe es gehört.', 'Ich bitte das Haus, sie zu behalten.'],
+};
+
 /// Sechs Dinge wollen Strom, vier dürfen.
 const sicherungsSzene = <String, Object?>{
   'handgriff': 'sicherungen',

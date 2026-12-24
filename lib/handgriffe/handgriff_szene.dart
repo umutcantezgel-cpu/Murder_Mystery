@@ -6,6 +6,7 @@ import '../party/daten.dart';
 import 'abdruck.dart';
 import 'aufschneiden.dart';
 import 'befragen.dart';
+import 'bilderreihe.dart';
 import 'bilderschrift.dart';
 import 'blicke.dart';
 import 'blindekuh.dart';
@@ -44,6 +45,7 @@ import 'stempel.dart';
 import 'sterne.dart';
 import 'stille.dart';
 import 'stimmprobe.dart';
+import 'streifen.dart';
 import 'takt.dart';
 import 'taschenuhr.dart';
 import 'tasten.dart';
@@ -56,6 +58,7 @@ import 'trocknen.dart';
 import 'vermittlung.dart';
 import 'vorleser.dart';
 import 'waehlscheibe.dart';
+import 'waage.dart';
 import 'wand.dart';
 import 'wenden.dart';
 import 'wunderkerzen.dart';
@@ -154,6 +157,9 @@ class HandgriffSzene extends StatelessWidget {
         HandgriffArt.trocknen => HutTrocknen(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.tragen => TorteTragen(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.kurve => KurveLesen(szene: szene, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.bilderreihe => BilderOrdnen(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.streifen => StreifenFuegen(szene: szene, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.waage => Teppichwaage(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.tasten => UhrErtasten(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.sicherungen => Sicherungskasten(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.taschenuhr => UhrOeffnen(szene: szene, onFertig: onFertig, onZurueck: zurueck),
