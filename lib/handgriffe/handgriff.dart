@@ -108,7 +108,10 @@ enum HandgriffArt {
   stille,
 
   /// An etwas vorbeisehen, um es zu erkennen.
-  daneben;
+  daneben,
+
+  /// Weichen stellen und Büchsen durch eine alte Rohrpost schicken.
+  rohrpost;
 
   static HandgriffArt? von(Object? wort) {
     for (final a in values) {

@@ -75,6 +75,47 @@ void main() {
     if (nur == null || nur == name) testWidgets(name, lauf);
   }
 
+  szene('sessel', (t) async {
+    await zeige(t, sesselSzene);
+    await bild(t, 'sessel_1');
+    for (var i = 0; i < 260; i++) {
+      await t.pump(const Duration(milliseconds: 50));
+    }
+    await bild(t, 'sessel_2');
+    for (var i = 0; i < 195; i++) {
+      await t.pump(const Duration(milliseconds: 50));
+    }
+    await bild(t, 'sessel_3');
+    for (var i = 0; i < 80; i++) {
+      await t.pump(const Duration(milliseconds: 50));
+    }
+    await t.pump(const Duration(seconds: 5));
+  });
+
+  szene('rohrpost', (t) async {
+    await zeige(t, rohrpostSzene);
+    await bild(t, 'rohrpost_1');
+    for (final i in [0, 1, 2, 3, 5]) {
+      await t.tapAt(t.getCenter(find.byKey(ValueKey('weiche-$i'))));
+      await t.pump(const Duration(milliseconds: 50));
+    }
+    await ruhe(t);
+    await bild(t, 'rohrpost_2_gestellt');
+    for (var n = 0; n < 5; n++) {
+      await t.tap(find.byKey(const Key('rohrpost-hebel')));
+      for (var i = 0; i < 30; i++) {
+        await t.pump(const Duration(milliseconds: 50));
+      }
+      if (n == 1) await bild(t, 'rohrpost_3_faehrt');
+      for (var i = 0; i < 30; i++) {
+        await t.pump(const Duration(milliseconds: 50));
+      }
+    }
+    await bild(t, 'rohrpost_4_da');
+    await t.pump(const Duration(seconds: 5));
+    await t.pump(const Duration(seconds: 5));
+  });
+
   szene('schreibtisch', (t) async {
     await zeige(t, schreibtischSzene);
     await bild(t, 'schreibtisch_1');

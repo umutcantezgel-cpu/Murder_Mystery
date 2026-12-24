@@ -8,6 +8,7 @@ import '../klang/klang.dart';
 import '../l10n/gen/app_localizations.dart';
 import '../ui/haptics.dart';
 import 'aufgabe.dart';
+import 'bild/sessel.dart';
 import 'bild/zehner.dart';
 import 'handgriff.dart';
 import 'rahmen.dart';
@@ -15,6 +16,8 @@ import 'rahmen.dart';
 /// Ganz still halten. Oben auf dem Zehner sitzt ein junger Falke und überlegt.
 /// Mit jeder ruhigen Weile geht er einen Schritt nach vorn, dann springt er. Wer
 /// unterwegs irgendetwas drückt, erschreckt ihn, und er geht einen Schritt zurück.
+/// Mit `bild: sessel` sitzt dort Hedda und sieht aus dem Fenster: Sie dreht sich
+/// nur um, wenn man nach seiner Frage wirklich nichts mehr sagt.
 class Stille extends StatefulWidget {
   const Stille({super.key, required this.szene, required this.onFertig, required this.onZurueck});
 
@@ -37,7 +40,8 @@ class _StilleState extends AufgabeZustand<Stille> {
   VoidCallback? _danach;
 
   late final double _weile = szene.zahl('weile', 5.5);
-  static const _flugzeit = 5.2;
+  late final bool _sessel = szene.text('bild') == 'sessel';
+  double get _flugzeit => _sessel ? 3.4 : 5.2;
 
   @override
   Map<String, Object?> get szene => widget.szene;
@@ -147,12 +151,37 @@ class _StilleState extends AufgabeZustand<Stille> {
         child: RepaintBoundary(
           child: CustomPaint(
             size: Size.infinite,
-            painter: _StilleMaler(wo: _wo, uhr: ruhig ? 0 : _uhr, duckt: _schreck < 1.6 ? math.min(1, _schreck * 6) * (1 - math.max(0, _schreck - 1) / 0.6).clamp(0.0, 1.0) : 0, flug: _flug, sorge: ruhig ? 0 : _ruhe / _weile),
+            painter: _sessel ? _SesselMaler(wo: _wo, uhr: ruhig ? 0 : _uhr, weg: (2.2 - _schreck).clamp(0.0, 1.0), gibt: _flug) : _StilleMaler(wo: _wo, uhr: ruhig ? 0 : _uhr, duckt: _schreck < 1.6 ? math.min(1, _schreck * 6) * (1 - math.max(0, _schreck - 1) / 0.6).clamp(0.0, 1.0) : 0, flug: _flug, sorge: ruhig ? 0 : _ruhe / _weile),
           ),
         ),
       ),
     );
   }
+}
+
+class _SesselMaler extends CustomPainter {
+  _SesselMaler({required this.wo, required this.uhr, required this.weg, required this.gibt});
+
+  final double wo, uhr, weg, gibt;
+
+  @override
+  void paint(Canvas c, Size s) {
+    final quer = s.width > s.height, k = quer ? math.max(s.width / 118, s.height / 74) : s.width / 53;
+    c
+      ..save()
+      ..clipRect(Offset.zero & s)
+      ..translate(s.width / 2, s.height * (quer ? 0.5 : 0.49))
+      ..scale(k)
+      ..translate(-Sesselbild.mitte.dx, -Sesselbild.mitte.dy)
+      ..drawPicture(Sesselbild.stehend);
+    Sesselbild.draussen(c, uhr);
+    Sesselbild.hedda(c, uhr, wo: wo, weg: weg, gibt: gibt);
+    Sesselbild.licht(c, wo);
+    c.restore();
+  }
+
+  @override
+  bool shouldRepaint(_SesselMaler alt) => alt.wo != wo || alt.uhr != uhr || alt.weg != weg || alt.gibt != gibt;
 }
 
 class _StilleMaler extends CustomPainter {

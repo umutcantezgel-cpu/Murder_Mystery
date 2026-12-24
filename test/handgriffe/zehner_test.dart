@@ -5,6 +5,7 @@ import 'package:mordakte/handgriffe/handgriff_szene.dart';
 
 import '../party_widgets/hilfe.dart';
 import 'probe.dart';
+import 'szenen.dart';
 
 const _rohr = <String, Object?>{
   'titel': 'Durchs Fernrohr',
@@ -86,5 +87,17 @@ void main() {
     expect(find.text('Deine Nase juckt.'), findsOneWidget);
     await warte(t, 320);
     expect(fertig.single.guete, 2);
+  });
+
+  testWidgets('Hedda antwortet, wenn man nach der Frage nichts mehr sagt', (t) async {
+    final fertig = <HandgriffErgebnis>[];
+    await zeigeHandgriff(t, {...sesselSzene, 'weile': 2}, onFertig: fertig.add, groesse: const Size(1200, 700));
+    await warte(t, 25);
+    await t.tap(find.text('Etwas Nettes sagen'));
+    await t.pump();
+    expect(find.text('„Zu früh“, sagt sie zum Fenster.'), findsOneWidget);
+    await warte(t, 260);
+    expect(fertig, hasLength(1));
+    expect(t.takeException(), isNull);
   });
 }

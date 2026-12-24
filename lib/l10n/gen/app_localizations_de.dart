@@ -10174,6 +10174,52 @@ class LDe extends L {
       '„Ich bin das nicht“, sagt jemand sehr höflich.';
 
   @override
+  String get handgriff_rohrpost_hilfe =>
+      'Stell erst alle Weichen. Dann zieh für jede Büchse einmal am Hebel.';
+
+  @override
+  String get handgriff_rohrpost_hebel => 'Hebel ziehen';
+
+  @override
+  String handgriff_rohrpost_stand(int n, int alle) {
+    return '$n von $alle';
+  }
+
+  @override
+  String get handgriff_rohrpost_klemmt =>
+      'Die ist festgerostet. Durch sie geht es immer in dieselbe Richtung.';
+
+  @override
+  String get handgriff_rohrpost_druck =>
+      'Unter Druck lässt sich keine Weiche stellen. Erst müssen alle Büchsen durch oder zurück.';
+
+  @override
+  String handgriff_rohrpost_falsch(String ort) {
+    return '$ort: „Das ist nicht für uns!“ Alles kommt zurück.';
+  }
+
+  @override
+  String get handgriff_rohrpost_stumm =>
+      'Kein Klack. Diese Büchse ist nirgends angekommen. Alles kommt zurück.';
+
+  @override
+  String get handgriff_rohrpost_tipp =>
+      'Diese Weiche muss am Anfang anders herum stehen.';
+
+  @override
+  String get handgriff_rohrpost_stimmt =>
+      'Alle Weichen stehen richtig. Zieh am Hebel.';
+
+  @override
+  String handgriff_rohrpost_ansage(int nr, String seite) {
+    String _temp0 = intl.Intl.selectLogic(seite, {
+      'links': 'links',
+      'other': 'rechts',
+    });
+    return 'Weiche $nr steht nach $_temp0.';
+  }
+
+  @override
   String get handgriff_beet_hilfe =>
       'Zieh jede Pflanze an eine Stelle. Oder tippe erst die Pflanze an, dann die Stelle.';
 

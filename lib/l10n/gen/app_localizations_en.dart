@@ -10134,6 +10134,52 @@ class LEn extends L {
       '“That’s not me,” says someone, very politely.';
 
   @override
+  String get handgriff_rohrpost_hilfe =>
+      'Set all the points first. Then pull the lever once for each capsule.';
+
+  @override
+  String get handgriff_rohrpost_hebel => 'Pull the lever';
+
+  @override
+  String handgriff_rohrpost_stand(int n, int alle) {
+    return '$n of $alle';
+  }
+
+  @override
+  String get handgriff_rohrpost_klemmt =>
+      'That one has rusted solid. It always sends things the same way.';
+
+  @override
+  String get handgriff_rohrpost_druck =>
+      'You can’t move the points under pressure. All the capsules have to go through or come back first.';
+
+  @override
+  String handgriff_rohrpost_falsch(String ort) {
+    return '$ort: “That isn’t for us!” Everything comes back.';
+  }
+
+  @override
+  String get handgriff_rohrpost_stumm =>
+      'No clack. That capsule hasn’t arrived anywhere. Everything comes back.';
+
+  @override
+  String get handgriff_rohrpost_tipp =>
+      'These points need to start the other way round.';
+
+  @override
+  String get handgriff_rohrpost_stimmt =>
+      'All the points are set correctly. Pull the lever.';
+
+  @override
+  String handgriff_rohrpost_ansage(int nr, String seite) {
+    String _temp0 = intl.Intl.selectLogic(seite, {
+      'links': 'left',
+      'other': 'right',
+    });
+    return 'Points $nr are set to the $_temp0.';
+  }
+
+  @override
   String get handgriff_beet_hilfe =>
       'Drag each plant to a spot. Or tap the plant first, then the spot.';
 
