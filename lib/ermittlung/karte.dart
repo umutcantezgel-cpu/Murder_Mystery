@@ -119,12 +119,14 @@ class ErmittlungsKarte extends WeltSzene implements GefuehrteSzene, SzenenEbenen
     final g = daten.kanon.graph, titel = s.titel.toLowerCase(), raum = g.raumAn(p.$1, p.$2)?.id;
     if (g.einrichtung.containsKey(s.platz.ort) || g.tueren.containsKey(s.platz.ort)) return Offset(p.$1, p.$2);
     Offset? best;
-    var wert = 1.7;
+    var wert = double.infinity;
     for (final e in g.einrichtung.values) {
       final x = e.x + 0.5, y = e.y + 0.5, d = dist(x, y, p.$1, p.$2);
-      final genannt = e.name.toLowerCase().split(RegExp('[^a-zäöüß]+')).any((w) => w.length > 3 && titel.contains(w));
-      final w = genannt ? d - 1.6 : d;
-      if (w < wert && g.raumAn(x, y)?.id == raum) (best, wert) = (Offset(x, y), w);
+      // Das längste gemeinsame Wort zählt am meisten: „Dein Schreibtisch“ meint nicht „Dein Stuhl“.
+      final wort = e.name.toLowerCase().split(RegExp('[^a-zäöüß]+')).where((w) => w.length > 3 && titel.contains(w)).fold(0, (l, w) => math.max(l, w.length));
+      if (d >= (wort > 0 ? 3.3 : 1.7) || g.raumAn(x, y)?.id != raum) continue;
+      final w = wort > 0 ? d - 1.6 - wort * 0.1 : d;
+      if (w < wert) (best, wert) = (Offset(x, y), w);
     }
     return best ?? Offset(p.$1, p.$2);
   }
