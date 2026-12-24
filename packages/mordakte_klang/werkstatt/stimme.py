@@ -195,7 +195,7 @@ def griffzeilen(k):
                 if x.get('antwort'):
                     yield rede(x['antwort'])
                 if x.get('satz'):
-                    yield rede(x['satz'], True)
+                    yield rede(x['satz'], '“, sagt' not in x['satz'])
             if h.get('satz'):
                 yield rede(h['satz'])
         elif h.get('handgriff') in ('klopfen', 'sterne'):

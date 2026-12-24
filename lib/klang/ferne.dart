@@ -97,6 +97,13 @@ class FerneLaute {
     'atmo_pensionsgarten': ['turm', 'hund', 'laden'],
     'atmo_schiffsbauch': ['kette', 'seil'],
     'atmo_pension': ['schritte', 'knarz'],
+    // Eine Schule hört man durch die Wände. Und nachts nur noch von außen.
+    'atmo_schule': ['tuer', 'schritte', 'heizung'],
+    'atmo_schulhof': ['turm', 'bahn', 'hund'],
+    'atmo_klasse': ['tuer', 'schritte'],
+    'atmo_turnhalle': ['tuer', 'heizung'],
+    'atmo_sternwarte': ['knarz', 'eis'],
+    'atmo_sternnacht': ['kauz', 'turm', 'bahn'],
     'atmo_hundert': ['tuer', 'seil'],
     'atmo_rotlicht': ['heizung'],
     'atmo_mast': ['seil', 'eis', 'turm'],
