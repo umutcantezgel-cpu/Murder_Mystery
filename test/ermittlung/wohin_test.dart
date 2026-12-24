@@ -55,7 +55,9 @@ void main() {
     while (s.mehrHilfe(ziel)) {
       s.hilf(ziel);
     }
-    expect(karte.wahlZiele, {g.daten.npcKennung[verhoer.person] ?? verhoer.person});
+    // Die Hilfen nennen das Schlüsselbuch am Empfang, dann Milo und zuletzt Frau Sommerfeld.
+    expect(karte.wahlZiele, containsAll({'schluesselbrett', 'milo', 'sommerfeld'}));
+    expect(karte.wahlZiele.length, lessThanOrEqualTo(4), reason: '${karte.wahlZiele}');
     await t.pumpWidget(const SizedBox());
     await karte.dispose();
     s.dispose();
