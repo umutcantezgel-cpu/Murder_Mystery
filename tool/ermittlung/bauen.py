@@ -7,6 +7,7 @@ Tafel content/sprachen/en/ermittlung_<akte>.json, content/ermittlung/index.json 
 content/ermittlung/raetsel.json (alle Rätsel für das Rätselkabinett).
 
     python3 tool/ermittlung/bauen.py            alles bauen und prüfen
+    python3 tool/ermittlung/bauen.py --pruefen  nichts schreiben, nur melden, welche Datei nicht zu ihrem Drehbuch passt
     python3 tool/ermittlung/bauen.py siegel_02  nur dieses Kapitel ausführlich prüfen (gebaut wird alles)
 """
 import itertools
@@ -971,8 +972,19 @@ def stellungen(k, r):
     return f
 
 
+def schreibe(ziel, text):
+    """Mit `--pruefen` bleibt die Datei, wie sie ist, und wird nur gemeldet, wenn sie nicht zum Drehbuch passt."""
+    if not PRUEFEN:
+        ziel.write_text(text, encoding='utf-8')
+    elif not ziel.exists() or ziel.read_text(encoding='utf-8') != text:
+        ABWEICHEND.append(ziel.relative_to(WURZEL))
+
+
+PRUEFEN, ABWEICHEND = '--pruefen' in sys.argv, []
+
+
 def main():
-    nur = sys.argv[1] if len(sys.argv) > 1 else None
+    nur = '' if PRUEFEN else sys.argv[1] if len(sys.argv) > 1 else None
     folge = json.loads((QUELLEN / 'reihenfolge.json').read_text(encoding='utf-8'))
     da = {f'{p.parent.name}_{p.stem}': p for p in QUELLEN.glob('*/[0-9][0-9].txt')}
 
@@ -1028,20 +1040,22 @@ def main():
         schlecht += len(f)
         ziel = ZIEL / id_.rsplit('_', 1)[0] / f'{id_.rsplit("_", 1)[1]}.json'
         ziel.parent.mkdir(parents=True, exist_ok=True)
-        ziel.write_text(json.dumps(k, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+        schreibe(ziel, json.dumps(k, ensure_ascii=False, indent=1) + '\n')
         gebaut[id_] = k
     for a, t in tafeln.items():
-        (TAFELN / f'ermittlung_{a}.json').write_text(json.dumps({'format': 'sprachtafel/1', 'sprache': 'en', 'akte': f'ermittlung_{a}', 'texte': dict(sorted(t.items()))}, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+        schreibe(TAFELN / f'ermittlung_{a}.json', json.dumps({'format': 'sprachtafel/1', 'sprache': 'en', 'akte': f'ermittlung_{a}', 'texte': dict(sorted(t.items()))}, ensure_ascii=False, indent=1) + '\n')
     # Das Rätselkabinett zählt und nennt die Rätsel, ohne ein Kapitel zu lesen: Kennung, Art, Titel. Gänge laufen in der
     # Spielwelt und gehören nicht hinein.
     raetsel = {
         k: [[r['id'], r['szene']['handgriff'] if r['art'] == 'handgriff' else r['art'], r['titel'], tafeln[k.rsplit('_', 1)[0]].get(r['titel'], r['titel'])] for r in gebaut[k].get('raetsel', []) if r['art'] != 'schleichen']
         for k in kapitel
     }
-    (ZIEL / 'raetsel.json').write_text('{\n' + ',\n'.join(f' {json.dumps(k)}: {json.dumps(v, ensure_ascii=False)}' for k, v in raetsel.items()) + '\n}\n', encoding='utf-8')
-    (ZIEL / 'index.json').write_text(json.dumps({'kapitel': kapitel, 'uebersicht': uebersicht, 'bleibende': bleibende, 'folgen': folgen(gebaut), 'orte': sorted(o.name for o in (ZIEL / 'orte').glob('*') if o.is_dir())}, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+    schreibe(ZIEL / 'raetsel.json', '{\n' + ',\n'.join(f' {json.dumps(k)}: {json.dumps(v, ensure_ascii=False)}' for k, v in raetsel.items()) + '\n}\n')
+    schreibe(ZIEL / 'index.json', json.dumps({'kapitel': kapitel, 'uebersicht': uebersicht, 'bleibende': bleibende, 'folgen': folgen(gebaut), 'orte': sorted(o.name for o in (ZIEL / 'orte').glob('*') if o.is_dir())}, ensure_ascii=False, indent=1) + '\n')
     print(f'{len(kapitel)} Kapitel, etwa {summe / 60:.1f} Stunden')
-    sys.exit(1 if schlecht else 0)
+    for z in ABWEICHEND:
+        print(f'{z} passt nicht zum Drehbuch: dort ändern, dann python3 tool/ermittlung/bauen.py')
+    sys.exit(1 if ABWEICHEND or schlecht and not PRUEFEN else 0)
 
 
 def folgen(kapitel):
