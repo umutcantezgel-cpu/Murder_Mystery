@@ -29,6 +29,9 @@ import 'package:mordakte/handgriffe/kochen.dart';
 import 'package:mordakte/handgriffe/kochen_spiel.dart';
 import 'package:mordakte/handgriffe/bild/taschenuhr.dart';
 import 'package:mordakte/handgriffe/taschenuhr.dart';
+import 'package:mordakte/handgriffe/tasten.dart';
+import 'package:mordakte/handgriffe/tasten_spiel.dart';
+import 'package:mordakte/handgriffe/bild/tastuhr.dart';
 import 'package:mordakte/handgriffe/taschenuhr_spiel.dart';
 import 'package:mordakte/handgriffe/sicherungen.dart';
 import 'package:mordakte/handgriffe/sicherungen_spiel.dart';
@@ -548,6 +551,41 @@ void main() {
         await _ruhe(t, 40);
         expect(spiel.fertig, isTrue);
         await _bild(t, '${id}_7');
+        await t.pumpWidget(const SizedBox());
+        return;
+      }
+      if (s['handgriff'] == 'tasten') {
+        final zustand = t.state(find.byType(UhrErtasten)) as dynamic, spiel = zustand.spiel as TastenSpiel, plan = zustand.plan as Tastplan, u = zustand.einheit as double;
+        var n = 2;
+        for (var i = 0; i < spiel.uhren.length; i++) {
+          final g = await t.startGesture((plan.uhr + Offset(0, -plan.r * 0.9)) * u);
+          for (var w = 0.0; w < 7.2; w += 0.12) {
+            await g.moveTo((plan.uhr + Offset(math.sin(w), -math.cos(w)) * plan.r * (w > 6.3 ? 0.5 : 0.84)) * u);
+            await t.pump(const Duration(milliseconds: 50));
+          }
+          await _bild(t, '${id}_${n++}');
+          for (final w in [Tastuhr.kurz(spiel.uhr.minuten), Tastuhr.lang(spiel.uhr.minuten)]) {
+            for (var k = 0.0; k < 0.8; k += 0.05) {
+              await g.moveTo((plan.uhr + Offset(math.sin(w + spiel.uhr.dreh), -math.cos(w + spiel.uhr.dreh)) * plan.r * k) * u);
+              await t.pump(const Duration(milliseconds: 40));
+            }
+          }
+          await g.up();
+          await _ruhe(t, 2);
+          await _bild(t, '${id}_${n++}');
+          spiel.stelle(spiel.uhr.minuten - spiel.gestellt - 15);
+          await _ruhe(t, 2);
+          await t.tap(find.byKey(const Key('handgriff-tipp')), warnIfMissed: false);
+          await _ruhe(t, 4);
+          await _bild(t, '${id}_${n++}');
+          spiel.stelle(15);
+          await t.tap(find.byKey(const Key('tasten-pruefen')));
+          await _ruhe(t, 9);
+          await _bild(t, '${id}_${n++}');
+          for (var k = 0; k < 40; k++) {
+            await t.pump(const Duration(milliseconds: 60));
+          }
+        }
         await t.pumpWidget(const SizedBox());
         return;
       }

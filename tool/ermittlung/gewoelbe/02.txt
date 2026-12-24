@@ -342,22 +342,11 @@ Ketten rasseln, und darunter quietscht es noch einmal
 ! Du sagst es dir leise dreimal vor. Beim dritten Mal wird dir kalt. Das war kein Spiel. Das hat jemand wirklich gerufen.
 = You repeat it to yourself three times under your breath. The third time you turn cold. That was no game. Somebody really shouted that.
 
-@raetsel r_erbsen art=reihe gibt=m_versorgt
+@raetsel r_erbsen art=handgriff gibt=m_versorgt
 # Erste Hilfe mit Tiefkühlkost
 = First aid with frozen food
 Diyar ist Pfleger und plötzlich sehr ruhig. „Sag du an“, bittet er. „Dann machen es alle, und keiner redet durcheinander.“
 = Diyar is a nurse and suddenly very calm. “You call it out,” he asks you. “Then everybody will do it and nobody will talk at once.”
-+teile
-Ihn ansprechen und die Hand auf seine Schulter legen
-= Talk to him and put a hand on his shoulder
-Prüfen, ob er ruhig atmet
-= Check that he is breathing calmly
-Ihn auf die Seite drehen und warm zudecken
-= Turn him on his side and cover him up warmly
-Einen Beutel Erbsen in ein Handtuch wickeln und kühlen
-= Wrap a bag of peas in a towel and cool the bump
-Jemanden losschicken, der Hilfe ruft
-= Send somebody to call for help
 ? Als Erstes musst du wissen, ob er dich hört.
 = The first thing you need to know is whether he can hear you.
 ? Ansprechen, atmen, zudecken. Die Beule ist wichtig, aber nicht das Wichtigste.
@@ -366,6 +355,72 @@ Jemanden losschicken, der Hilfe ruft
 = Talk to him, check his breathing, cover him up, cool the bump, call for help.
 ! Er atmet, tief und empört. Dann öffnet er ein Auge und sieht den Beutel an. „Das“, sagt er, „sind meine guten Erbsen.“
 = He is breathing, deeply and indignantly. Then he opens one eye and looks at the bag. “Those,” he says, “are my good peas.”
+$ handgriff: "handwerk"
+$ bild: "erstehilfe"
+$ wer: "burgwart"
+$ gaeste: ["adnan","jonas","diyar"]
++anfang
+Drei Gesichter sehen dich an. Der Burgwart nicht. Seine Augen sind zu.
+= Three faces are looking at you. The warden isn’t. His eyes are shut.
++rat
+Als Erstes musst du wissen, ob er dich hört.
+= The first thing you need to know is whether he can hear you.
++rat
+Ansprechen, atmen, zudecken. Die Beule ist wichtig, aber nicht das Wichtigste.
+= Talk, breathing, blanket. The bump matters, but it isn’t what matters most.
++schritt schulter art=klopfen mal=2
+Ihn ansprechen und die Hand auf seine Schulter legen
+= Talk to him and put a hand on his shoulder
+! „Herr Lüddecke?“ Er brummt. Brummen ist eine Antwort.
+= “Mr. Lüddecke?” He grunts. A grunt is an answer.
++schritt brust art=druecken sek=4
+Prüfen, ob er ruhig atmet
+= Check that he is breathing calmly
+! Die Weste hebt sich und senkt sich. Zwanzig Leute im Gewölbe atmen mit.
+= The waistcoat goes up and comes down. Twenty people in the vault breathe along.
+> Erst ansprechen. Vielleicht erschrickt er sonst.
+= Talk to him first. Otherwise you might startle him.
++schritt seite art=ziehen langsam=ja
+Ihn auf die Seite drehen und warm zudecken
+= Turn him on his side and cover him up warmly
+> Diyar hält deine Hand fest. „Erst der Atem. Dann drehen.“
+= Diyar stops your hand. “Breathing first. Then turning.”
++schritt decke art=tragen
+Ihn auf die Seite drehen und warm zudecken
+= Turn him on his side and cover him up warmly
+! Der Steinboden ist kalt, die Decke kratzt. Er zieht sie sich im Schlaf bis ans Kinn.
+= The stone floor is cold and the blanket is scratchy. Half asleep, he pulls it up to his chin.
+> Eine warme Decke, gute Idee. Aber noch liegt er nicht richtig.
+= A warm blanket, good idea. But he isn’t lying properly yet.
++schritt erbsen art=tragen
+Einen Beutel Erbsen in ein Handtuch wickeln und kühlen
+= Wrap a bag of peas in a towel and cool the bump
+> Die Beule läuft nicht weg. Er hat etwas anderes nötiger.
+= The bump isn’t going anywhere. There is something he needs more.
++schritt wickel art=tragen langsam=ja
+Einen Beutel Erbsen in ein Handtuch wickeln und kühlen
+= Wrap a bag of peas in a towel and cool the bump
+! Es knistert leise. Seine Stirn wird glatt, eine Falte nach der anderen.
+= There is a soft crackle. His forehead smooths out, one wrinkle after another.
++schritt helfer art=klopfen mal=1
+Jemanden losschicken, der Hilfe ruft
+= Send somebody to call for help
+! Jonas rennt schon. Netz gibt es nur ganz oben.
+= Jonas is already running. The only signal is right at the top.
+> Jonas steht schon auf den Zehenspitzen. Gleich darf er rennen.
+= Jonas is already up on his toes. He can run in a moment.
++ruf eile
+„Langsam“, sagt Diyar. „Er ist kein Kartoffelsack.“
+= “Slowly,” says Diyar. “He isn’t a sack of potatoes.”
++ruf lampe
+Adnan hält die Lampe mit beiden Händen. Sie zittert trotzdem.
+= Adnan is holding the lamp with both hands. It is trembling all the same.
++ruf pfleger
+Diyar bleibt genau hier. Er zählt leise mit.
+= Diyar is staying right here. He is counting under his breath.
++ruf muetze
+Die Mütze hat jetzt auch eine Beule. Nach innen.
+= The cap has a bump now, too. An inward one.
 
 @raetsel r_wachs art=handgriff
 # Wachs auf kaltem Stein

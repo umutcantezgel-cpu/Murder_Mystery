@@ -1384,27 +1384,37 @@
   },
   {
    "id": "r_fuehlen",
-   "art": "auswahl",
+   "art": "handgriff",
    "titel": "Wie spät ist es?",
-   "text": [
-    "Du fühlst: Oben sind zwei Punkte, das ist die Zwölf. Rechts, unten und links ist je einer. Der kurze Zeiger liegt zwischen der Neun und der Zehn, genau in der Mitte. Der lange zeigt ganz nach unten."
-   ],
+   "text": [],
    "hilfen": [
     "Der lange Zeiger zeigt nach unten. Dann ist es immer halb.",
     "Die Neun ist links. Der kurze Zeiger ist schon ein Stück darüber hinaus."
    ],
    "geloest": [
-    "Eine Uhr für Leute, die nichts sehen. Man fragt niemanden mehr. Man greift in die Tasche und weiß es selbst."
+    "Eine Uhr für Leute, die nichts sehen. Man fragt niemanden mehr. Man greift in die Tasche und weiß es selbst.",
+    "Halb zehn. Du hast nichts gesehen und weißt es trotzdem.",
+    "Viertel vor zehn. Diesmal hat dein Daumen von allein nach den zwei Punkten gesucht."
    ],
-   "loesung": [
-    2
-   ],
-   "optionen": [
-    "Viertel vor neun",
-    "Neun Uhr",
-    "Halb zehn",
-    "Halb elf"
-   ]
+   "szene": {
+    "titel": "Wie spät ist es?",
+    "auftrag": "Augen zu. Lies die Uhr mit dem Daumen.",
+    "handgriff": "tasten",
+    "uhren": [
+     {
+      "id": "erste",
+      "um": "9:30"
+     },
+     {
+      "id": "zweite",
+      "um": "9:45",
+      "dreh": 130,
+      "vor": "Eine Viertelstunde später, noch einmal. In deiner Tasche hat sie sich gedreht."
+     }
+    ],
+    "hastig": "Die Zeiger zittern unter deinem Daumen. Kein Glas, kein Schutz. Langsamer."
+   },
+   "funde": {}
   },
   {
    "id": "r_postbuch",

@@ -739,6 +739,22 @@ man dreht mit dem Finger eine neue Sicherung hinein. Geschafft ist es, wenn die 
 | `verbraucher` | bis sechs: `id` (zugleich das Bild auf dem Schild: `kette`, `kessel`, `kuehlschrank`, `treppe`, `strahler`, `verstaerker`), `name`, `braucht`, `text` beim ersten Einschalten |
 | `knall` | was geschieht, wenn sie durchbrennt, der Reihe nach |
 
+## `tasten`: im Dunkeln eine Uhr fühlen
+
+Eine Uhr ohne Glas, aber mit erhabenen Punkten: zwei bei der Zwölf, je einer bei drei, sechs und neun. Man sieht nichts.
+Was der Daumen berührt, leuchtet auf und verblasst wieder; jeder Punkt und jeder Zeiger klingt anders. Wer über die offenen
+Zeiger wischt, statt zu tasten, bringt sie zum Zittern und hat alles vergessen. Danach stellt man die Uhr im Kopf: außen den
+langen Zeiger, innen den kurzen, oder mit „Früher“ und „Später“. Stimmt sie, geht das Licht an. Liegt die Uhr schief in der
+Hand, muss man erst die zwei Punkte finden.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `titel`, `auftrag`, `ende`, `id` | wie oben |
+| `uhren` | der Reihe nach: `um` („9:30“), `dreh` (wie schief sie liegt, in Grad), `vor` (was man vorher denkt), `text` (was man denkt, wenn es stimmt). Die Zeiger sollten nicht übereinander liegen |
+| `raster` | in welchen Schritten man stellt, in Minuten (sonst 15) |
+| `merken` | wie viele Sekunden die Erinnerung hält (sonst 9) |
+| `hastig` | was geschieht, wenn man wischt |
+
 ## `taschenuhr`: eine Uhr aufmachen
 
 Eine silberne Taschenuhr von hinten und ein Taschentuch daneben. Krone herausziehen, Deckel an der Kerbe aufhebeln, die
