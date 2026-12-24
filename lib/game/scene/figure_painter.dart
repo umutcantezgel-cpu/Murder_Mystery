@@ -120,6 +120,9 @@ class FigurePainter {
 
   FigurAussehen _fuerRig(FigureLook l) => _aussehen[Object.hash(l.coat, l.skin, l.hair, l.hatColor, l.hat, l.build, l.dress, l.weiblich, l.kleidung, l.merkmal)] ??= aussehenAus(l);
 
+  /// Färbt Figuren je nach Standort um, siehe [Morgensonne.figurenfarbe].
+  ColorFilter? Function(Offset feet)? farbe;
+
   /// Stehende oder gehende Figur (Figuren 3.0, [FigurRig]); Ursprung an den Füßen.
   /// [traegt] geht vor dem, was die Kleidung der Figur ohnehin in der Hand hat.
   void standing(
@@ -148,7 +151,11 @@ class FigurePainter {
       final r = Rect.fromCenter(center: feet.translate(1.5, 0.5), width: 26 * wm, height: 10);
       c.drawOval(r, Paint()..shader = Gradient.radial(r.center, 13 * wm, [withAlpha(_black, 0.5), withAlpha(_black, 0)], const [0.35, 1]));
     }
-    c.save();
+    if (ghost ? null : farbe?.call(feet) case final f?) {
+      c.saveLayer(Rect.fromLTRB(feet.dx - 60, feet.dy - 120, feet.dx + 60, feet.dy + 24), Paint()..colorFilter = f);
+    } else {
+      c.save();
+    }
     c.translate(feet.dx, feet.dy);
     _rig.zeichne(
       c,

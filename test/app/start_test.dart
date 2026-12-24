@@ -213,7 +213,7 @@ void main() {
     handy(tester, 1600, 1, hoehe: 1000);
     final state = await starte(tester);
     for (final (i, titel) in akten.indexed.skip(1)) {
-      await tester.tap(find.byType(Filmplakat).at(i + 4));
+      await tester.tap(find.byType(Filmplakat).at(i + 5));
       await warten(tester);
       final held = find.byWidgetPredicate((w) => w is MAktentitel && w.titel == titel && w.groesse > 50);
       expect(held, findsOneWidget, reason: titel);

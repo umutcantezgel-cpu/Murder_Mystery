@@ -1,0 +1,63 @@
+// ignore_for_file: invalid_use_of_protected_member
+// Zeichen in der Welt eines Kapitels: Golden und mit Pfeil ist nur, was das Ziel oben beim
+// Namen nennt. Alles andere bleibt klein, und verraten wird nichts.
+import 'package:flame/game.dart' show GameWidget;
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:mordakte/ermittlung/karte.dart';
+import 'package:mordakte/ermittlung/laden.dart';
+import 'package:mordakte/ermittlung/stand.dart';
+import 'package:mordakte/game/mordakte_game.dart';
+
+void main() {
+  testWidgets('Am Anfang der Geschichte weist nur ein Zeichen den Weg: der eigene Schreibtisch', (t) async {
+    final g = (await t.runAsync(() async => (await Ermittlungen.verzeichnis()).lade('geschichte_01', mitgenommen: const {})))!;
+    final s = ErmittlungsStand(g.kapitel, gemeinsam: const {}, mitgebracht: g.mitgebracht);
+    final karte = ErmittlungsKarte(g.daten, s, onZiel: ({stelle, person}) {});
+    expect(karte.wahlZiele, {'dein_schreibtisch'});
+    expect(karte.wahl.length, greaterThan(4), reason: 'Der Rest bleibt zu sehen, nur kleiner');
+
+    final game = MordakteGame(session: karte);
+    await t.pumpWidget(Directionality(textDirection: TextDirection.ltr, child: GameWidget(game: game)));
+    Future<void> warte() async {
+      for (var i = 0; i < 500; i++) {
+        await t.pump(const Duration(milliseconds: 16));
+      }
+    }
+
+    // Aus dem Treppenhaus ist der Schreibtisch nicht zu sehen: Ein Pfeil weist hin, sonst keiner.
+    final bueste = karte.platz(s.stellen.firstWhere((x) => x.id == 'bueste').platz)!;
+    karte.stelleDetektiv(bueste.$1, bueste.$2);
+    await warte();
+    expect(game.wegweiser.map((w) => w.id), ['dein_schreibtisch']);
+
+    await t.pumpWidget(const SizedBox());
+    await karte.dispose();
+    s.dispose();
+  });
+
+  testWidgets('Nennt das Ziel nichts, weisen höchstens drei Pfeile auf das Nächste, und Namen fallen erst mit der Hilfe', (t) async {
+    final g = (await t.runAsync(() async => (await Ermittlungen.verzeichnis()).lade('geschichte_01', mitgenommen: const {})))!;
+    final verhoer = g.kapitel.verhoere.first;
+    final s = ErmittlungsStand(g.kapitel, gemeinsam: {'f_ausweis', 'ereignis:streit', ...verhoer.wenn}, mitgebracht: g.mitgebracht);
+    final karte = ErmittlungsKarte(g.daten, s, onZiel: ({stelle, person}) {});
+    final game = MordakteGame(session: karte);
+    await t.pumpWidget(Directionality(textDirection: TextDirection.ltr, child: GameWidget(game: game)));
+    for (var i = 0; i < 500; i++) {
+      await t.pump(const Duration(milliseconds: 16));
+    }
+    expect(s.verhoerMit(verhoer.person), isNotNull);
+    expect(karte.wahlZiele, isEmpty, reason: 'Wen man verdächtigen soll, sagt kein Zeichen von selbst');
+    expect(karte.wahl.length, greaterThan(4));
+    expect(game.wegweiser.length, lessThanOrEqualTo(3));
+
+    final ziel = s.ziele.firstWhere((z) => !s.erreicht(z));
+    while (s.mehrHilfe(ziel)) {
+      s.hilf(ziel);
+    }
+    expect(karte.wahlZiele, {g.daten.npcKennung[verhoer.person] ?? verhoer.person});
+    await t.pumpWidget(const SizedBox());
+    await karte.dispose();
+    s.dispose();
+  });
+}

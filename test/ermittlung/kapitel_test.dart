@@ -101,6 +101,23 @@ void spiele(ErmittlungsStand s, {int wahl = 0, void Function()? jeSchritt}) {
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
+  test('Was man Milo sagt, fragt das Spiel gleich nach seiner Szene und nicht erst nach dem Anruf', () async {
+    final alle = await Ermittlungen.verzeichnis();
+    final g = await alle.lade('geschichte_01', mitgenommen: const {});
+    final s = ErmittlungsStand(g.kapitel, gemeinsam: const {}, mitgebracht: g.mitgebracht);
+    addTearDown(s.dispose);
+    ['ereignis:streit', 'm_tor_offen'].forEach(s.merke);
+    expect(s.anstehend?.id, 'geschafft');
+    s.geschieht(s.anstehend!);
+    expect(s.anstehend, isNull, reason: 'erst die Antwort, dann das Telefon');
+    final milo = s.offeneWahl!;
+    expect((milo.id, milo.gefragtVon), ('geschafft', 'milo'), reason: 'davor sprach Herr Kubin');
+    s.waehle(milo, milo.wahl!.optionen.first);
+    expect(s.anstehend?.id, 'anruf');
+    s.geschieht(s.anstehend!);
+    expect(s.offeneWahl?.gefragtVon, 'nachtradio');
+  });
+
   test('Jedes Kapitel lässt sich zu Ende spielen, jeder Platz liegt auf der Karte', () async {
     final alle = await Ermittlungen.verzeichnis();
     final mitgenommen = <String>{};

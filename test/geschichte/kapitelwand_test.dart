@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:mordakte/app/app.dart';
 import 'package:mordakte/app/app_state.dart';
 import 'package:mordakte/app/router.dart';
+import 'package:mordakte/stil/kino.dart' show Kulissenbild;
 import 'package:mordakte/ermittlung/laden.dart';
 import 'package:mordakte/ermittlung/rueckblick.dart';
 import 'package:mordakte/geschichte/geschichte.dart';
@@ -30,6 +31,12 @@ void main() {
     TestWidgetsFlutterBinding.ensureInitialized();
     final fehlt = [for (final k in (await Ermittlungen.verzeichnis()).kapitel) if (!File(Kapitelbild.pfad(k)).existsSync()) k];
     expect(fehlt, isEmpty, reason: 'AKTE=<akte> flutter test tool/bild/kapitelbilder_test.dart, dann bash tool/bild/kapitelbilder.sh <kapitel>');
+  });
+
+  test('Hinter dem Titel jedes Kapitels steht sein eigener Ort', () async {
+    TestWidgetsFlutterBinding.ensureInitialized();
+    final fehlt = [for (final k in (await Ermittlungen.verzeichnis()).kapitel) if (k.startsWith('geschichte_') && !File(Kulissenbild.pfad(k, 1)).existsSync()) k];
+    expect(fehlt, isEmpty, reason: 'bash tool/bild/titelkulissen.sh <kapitel>');
   });
 
   testWidgets('Ein Foto antippen nimmt es in die Hand, der Knopf darunter öffnet das Kapitel', (t) async {

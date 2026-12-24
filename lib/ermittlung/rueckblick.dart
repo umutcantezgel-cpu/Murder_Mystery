@@ -40,6 +40,10 @@ String kulisseZu(Kapitel k) {
   return reihe == 'geschichte' ? 'haelfte' : reihe;
 }
 
+/// Der Raum hinter Titel und Fenstern: Kapitel der langen Geschichte zeigen ihren eigenen Ort
+/// (`tool/bild/kapitelbilder_test.dart` mit BREIT=1), die anderen einen Raum ihrer Akte.
+({String akte, int bild}) titelkulisse(Kapitel k) => k.id.startsWith('geschichte_') ? (akte: k.id, bild: 1) : (akte: kulisseZu(k), bild: 1 + k.nr % 4);
+
 /// Zeigt ein gelöstes Kapitel noch einmal als Filmstreifen, über der Seite, auf der man gerade ist.
 Future<void> zeigeRueckblick(NavigatorState navigator, String kapitel) async {
   final g = await (await Ermittlungen.verzeichnis()).lade(kapitel, mitgenommen: const {});
