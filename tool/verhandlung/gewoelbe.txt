@@ -1,0 +1,620 @@
+// Vor Gericht: Mord im Gewölbe. Niemand ist gestorben, und Moser hat keine Akte. Also tagt das alte Burggericht:
+// Merle klagt sich selbst an, auf Karteikarten, und merkt nicht, dass jede Karte in der Mitte aufhört.
+// Der Burgwart muss richten und hat dafür nur seine kleinen Zettel. Auch das Urteil passt nicht auf einen.
+// Für jeden Überzeugten geht die reparierte Eichentür eine Handbreit weiter auf.
+@verhandlung akte=gewoelbe nach=gewoelbe_09 zeugen=3 angeklagt=merle saal=eichentuer
+# Merle gegen Merle
+= Merle against Merle
+* Zwölf Stühle, eine Tür und eine Anklägerin, die auf der falschen Seite sitzt.
+= Twelve chairs, one door and a prosecutor sitting on the wrong side.
+~ Vier Samstage danach
+= Four Saturdays later
+
+@aus gewoelbe_09 merle rojda jonas elif kamil moser fatma richter=burgwart anklage=merle
+
+// ---------------------------------------------------------------- Die zwölf Stühle
+
+@stuhl schreinerin traut=ding coat=#8a5a34 skin=#f0ccaf hair=#9c5a2e hat=none build=broad gender=w
+# Frau Holzapfel
+= Ms Holzapfel
+* Schreinerin im Tal. Hat die Eichentür schon von beiden Seiten gestreichelt.
+= Joiner in the valley. Has already stroked the oak door on both sides.
+@stuhl schmied traut=ding coat=#4a4f5a skin=#d9a27c hair=#2b2320 hat=cap build=broad gender=m
+# Herr Brack
+= Mr Brack
+* Schmied. Hat Kunibert die rechte Hand wieder festgemacht.
+= Blacksmith. Put Kunibert's right hand back on.
+@stuhl wanderin traut=ding coat=#6f8a4e skin=#e8bd99 hair=#c7b9a6 hat=none build=slim gender=w
+# Frau Kolbe
+= Ms Kolbe
+* Führt Wanderer. Sieht an einem Abdruck, wer müde war.
+= Leads hikes. Can tell from a footprint who was tired.
+@stuhl schulbus traut=aussage coat=#c98f2f skin=#5c3d2b hair=#15100d hat=none build=tall gender=m
+# Herr Okonjo
+= Mr Okonjo
+* Fährt den Schulbus. Hört hinten jedes Wort, auch wenn er nach vorn sieht.
+= Drives the school bus. Hears every word from the back, even while looking ahead.
+@stuhl chor traut=aussage coat=#7a3f52 skin=#f3d4bd hair=#7d7770 hat=bun build=normal gender=w
+# Frau Sandner
+= Ms Sandner
+* Leitet den Bergmannschor. Merkt, wenn einer nur die Lippen bewegt.
+= Conducts the miners' choir. Notices when somebody is only moving their lips.
+@stuhl friseur traut=aussage coat=#3f7f86 skin=#e0b08c hair=#1c1613 hat=none build=slim gender=m
+# Herr Zoric
+= Mr Zoric
+* Friseur. Bei ihm redet jeder, weil man dabei nicht weglaufen kann.
+= Hairdresser. Everybody talks to him, because they can't run away while he works.
+@stuhl buecherei traut=schrift coat=#5a4a86 skin=#c48f69 hair=#1a1311 hat=kopftuch build=normal gender=w
+# Frau Iqbal
+= Ms Iqbal
+* Bücherei. Weiß genau, wer auf Seite zehn aufgehört hat.
+= Library. Knows exactly who stopped at page ten.
+@stuhl amt traut=schrift coat=#5f6a58 skin=#f1d1b8 hair=#b7afa3 hat=none build=small gender=m
+# Herr Thielen
+= Mr Thielen
+* Gemeindeamt. Unterschreibt nichts, was auf einen kleinen Zettel passt.
+= Town office. Never signs anything that fits on a small slip of paper.
+@stuhl steinmetz traut=schrift coat=#9a8f80 skin=#ecc3a2 hair=#4a2d1f hat=none build=normal gender=w
+# Frau Haas
+= Ms Haas
+* Steinmetzin. Überlegt sich jeden Buchstaben vorher.
+= Stonemason. Thinks about every letter beforehand.
+@stuhl schach traut=gedanke coat=#34465f skin=#efcbb0 hair=#d9d3c8 hat=none build=tall gender=m
+# Herr Novotny
+= Mr Novotny
+* Spielt Schach per Post. Sein nächster Zug kommt im März.
+= Plays chess by post. His next move is due in March.
+@stuhl pilze traut=gedanke coat=#b0623a skin=#e6b793 hair=#5f4128 hat=none build=small gender=w
+# Frau Hollerbach
+= Ms Hollerbach
+* Sucht Pilze. Wo einer steht, steht meistens noch einer.
+= Picks mushrooms. Where there's one, there's usually another.
+@stuhl wetter traut=gedanke coat=#6d93b8 skin=#f2d7c4 hair=#e0c88f hat=beret build=normal gender=m
+# Herr Eklund
+= Mr Eklund
+* Misst jeden Morgen das Wetter. Traut keiner Zahl, die allein steht.
+= Measures the weather every morning. Never trusts a number that stands alone.
+
+// ---------------------------------------------------------------- Was in der Mappe liegt
+
+@mappe gw_taler_dose gw_zurueckgebracht gw_dosenbuch gw_ultimatum
+@mappe blatt_gewoelbe_ganz gw_kein_punkt gw_durchdruck gw_zweiter_zettel gw_ritsch gw_tuerzettel
+@mappe gw_gestaendnis gw_ablauf gw_laken gw_merle_dunkel gw_rojda_streich
+@mappe gw_nicht_ernst gw_notwehr gw_rief_mich gw_hergang gw_name_merle
+@mappe gw_spur gw_band gw_bund_gefunden gw_schluessel_weg gw_nachts_kunibert
+@mappe gw_aufgabe_neunzig gw_schere_post gw_dame gw_mass gw_karte_stiftung
+@mappe gw_jonas_sohle gw_verdacht gw_ring gw_reif
+
+// ---------------------------------------------------------------- Auftakt
+
+@szene auftakt
+Samstag, zehn Uhr, auf Burg Schartenfels. Die Eichentür hängt wieder in den Angeln. Sie ist noch zu. Jeder, der hereinkommt, streicht einmal über das Holz.
+= Saturday, ten o'clock, at Schartenfels Castle. The oak door is back on its hinges. It is still shut. Everybody who comes in runs a hand over the wood.
+Heute tagt das Burggericht. Das letzte Mal war vor zweihundertzwölf Jahren. Es ging um eine Ziege, und die Ziege hat gewonnen.
+= The castle court is in session today. The last time was two hundred and twelve years ago. It was about a goat, and the goat won.
+Zwölf Leute sind aus dem Tal heraufgekommen. Vor ihren Stühlen hängen zwölf Schattenrisse. Sie lagen am Montag im Briefkasten, gratis.
+= Twelve people have come up from the valley. In front of their chairs hang twelve silhouettes. They were in the letterbox on Monday, free of charge.
+Fatma hat sie gemessen. „Sie passen genau in die alten Rahmen“, sagt sie. „So etwas passt nicht zufällig.“
+= Fatma has measured them. “They fit the old frames exactly,” she says. “That sort of thing doesn't fit by accident.”
+richter: Glück auf. Wer hier aufpasst, der richtet auch. Steht über dem Tor, auf Latein. Die Lehrerin hat’s mir übersetzt, und jetzt hab ich den Salat.
+= Glück auf. Whoever minds the place is also the judge. It says so over the gate, in Latin. Teacher translated it for me, and now I'm stuck with it.
+Der Burgwart setzt sich an den Kamin, mit einem Block kleiner Zettel auf dem Knie, und zeigt auf die Eichentür.
+= The castle warden sits down by the fireplace, a pad of small slips on his knee, and points at the oak door.
+richter: Für jeden von den zwölf, der was verstanden hat, geht die eine Handbreit auf. Draußen scheint nämlich die Sonne. Also, wer klagt?
+= For every one of the twelve who's understood something, that door opens a hand's breadth. The sun's shining out there, you see. Now then, who's bringing the charge?
+Merle steht auf. Dann merkt sie, dass sie auf dem Stuhl der Angeklagten sitzt, geht hinüber, zögert und kommt zurück.
+= Merle stands up. Then she notices that she is on the defendant's chair, walks across, hesitates and comes back.
+anklage: Ich. Gegen mich. Es hat ja sonst keiner gemacht.
+= I am. Against me. Nobody else would do it.
+richter: Und wer hält dagegen?
+= And who's speaking up for her?
+ich: Ich. Es war mein Geburtstag.
+= I am. It was my birthday.
+
+@szene regeln
+Merle hat einen Stapel Karteikarten in der Hand. Sie hat nummeriert, unterstrichen und zu jeder Karte die Quelle notiert.
+= Merle is holding a stack of index cards. She has numbered them, underlined things and noted the source on each one.
+anklage: Fun Fact: Hier gilt der Burgfrieden. Wer darin zuschlägt, verliert die rechte Hand. Burgordnung, erste Seite, gut leserlich.
+= Fun fact: the peace of the castle applies here. Whoever strikes a blow within it loses their right hand. Castle ordinance, page one, perfectly legible.
+richter: Die rechte? Mit der hält sie doch den Leim.
+= The right one? That's the one she holds the glue with.
+anklage: Ich lese nur vor, was ich getan habe. Damit ich nichts beschönige, steht es auf Karten.
+= I'm only going to read out what I did. It's on cards, so that I don't make it sound any better.
+Du siehst über ihre Schulter. Auf jeder Karte steht ein halber Satz. Danach war kein Platz mehr. Merle hat es noch nicht gemerkt.
+= You look over her shoulder. On each card there is half a sentence. After that there was no room left. Merle hasn't noticed yet.
+
+// ---------------------------------------------------------------- Sechs halbe Sätze
+
+@halb taler
+anklage: Karte eins. Der Silberhauer Ausbeutetaler. Einmalig. Quelle: ich selbst.
+= Card one. The Silberhau mining thaler. The only one there is. Source: myself.
+# Der Taler war weg, und ich hatte ihn in meiner Tasche,
+= The thaler was gone, and I had it in my bag,
+? Wo lag der Taler am Ende? Und was hat das mit einer Kaffeedose zu tun?
+= Where did the thaler end up? And what does that have to do with a coffee tin?
+! Das hat mit dem Taler nichts zu tun. Fun Fact: Schade.
+= That has nothing to do with the thaler. Fun fact: pity.
++antwort gw_taler_dose stark
+~ und um Mitternacht lag er wieder in der Dose, genau wie verlangt.
+= and at midnight it was back in the tin, exactly as requested.
+richter: Zwischen den Knöpfen. Bei dem Foto. Das macht keiner, dem’s egal ist.
+= In among the buttons. Next to the photo. Nobody does that if they don't care.
++antwort gw_zurueckgebracht stark
+~ und wer etwas im Dunkeln zurückbringt, wollte es nie behalten.
+= and anybody who brings something back in the dark never wanted to keep it.
+Frau Hollerbach nickt. Wer Pilze stehlen will, trägt sie auch nicht nachts in den Wald.
+= Ms Hollerbach nods. People who want to steal mushrooms don't carry them into the forest at night, either.
++antwort gw_dosenbuch
+~ und das war das achte Mal in dreißig Jahren, dass die Dose voll wurde und keiner gefragt hat.
+= and that was the eighth time in thirty years that the tin filled up and nobody asked.
+Merle blättert ihre Karten durch. Das hatte sie nicht. Es ist eine Quelle, und sie hat sie übersehen.
+= Merle leafs through her cards. She didn't have that. It's a source, and she missed it.
++antwort gw_ultimatum
+~ und dafür war Zeit bis Mitternacht, so hat es der Burgwart selbst gesagt.
+= and there was time until midnight for that, the warden said so himself.
+richter: Ich hab gesagt, ich frag nicht, wer. Das hätt ich mir auch glauben sollen.
+= I said I wouldn't ask who. I should've believed myself, too.
+
+@halb zettel
+anklage: Karte zwei. Ich hatte einen Beweis, dass ich angezeigt werde. Schriftlich. Handschrift eindeutig.
+= Card two. I had proof that I was going to be reported. In writing. The hand is beyond doubt.
+# Auf dem Zettel stand: „Ich rufe die Polizei“,
+= On the slip it said: “I shall call the police,”
+? Wie viele Zettel braucht der Burgwart für einen Satz? Und was fehlte hinter dem letzten Wort?
+= How many slips does the warden need for one sentence? And what was missing after the last word?
+! Das steht auf keinem der beiden Zettel. Ich habe sie oft genug gelesen.
+= That isn't on either of the slips. I've read them often enough.
++antwort blatt_gewoelbe_ganz stark
+~ und auf dem nächsten stand: „nicht. Die bringt ihn von selbst zurück, die ist in Ordnung.“
+= and on the next one it said: “not. She'll bring it back herself, that one's all right.”
+Merle hat den Satz auswendig gelernt. Sie bewegt trotzdem die Lippen mit, bis zum Punkt.
+= Merle knows the sentence by heart. She still mouths it along with you, right to the full stop.
++antwort gw_kein_punkt stark
+~ und dahinter fehlte der Punkt, den er sonst durch das halbe Papier drückt.
+= and after it there was no full stop, and he usually presses that halfway through the paper.
+Frau Haas fährt mit dem Daumen über das Papier. In Stein wäre das nicht passiert. In Stein überlegt man sich, wo es endet.
+= Ms Haas runs her thumb over the paper. It wouldn't have happened in stone. With stone you think about where it ends.
++antwort gw_durchdruck
+~ und auf dem zweiten Zettel sieht man den ersten noch, ganz ohne Farbe, hineingedrückt.
+= and on the second slip you can still see the first, without any colour, pressed into it.
+richter: Ich schreib halt fest. Damit’s hält.
+= I press hard, that's all. So that it lasts.
++antwort gw_zweiter_zettel
+~ und am Nagel hing währenddessen einer, der mitten im Satz anfing.
+= and meanwhile there was one hanging on the nail that started in the middle of a sentence.
+ich: Ich habe ihn in der Nacht gelesen und mich gewundert. Dann habe ich etwas Wichtigeres gesucht.
+= I read it that night and wondered. Then I went looking for something more important.
++antwort gw_ritsch
+~ und eine halbe Sekunde lang hört man auf Band, wie jemand nur den oberen abreißt.
+= and for half a second you can hear somebody on tape tearing off only the top one.
+Rojda sieht auf ihre Schuhe. Sie hat das Band nicht gelöscht. Sie hat es beschriftet.
+= Rojda looks at her shoes. She didn't erase the tape. She labelled it.
++antwort gw_tuerzettel
+~ aber auf einen Zettel passt es bei ihm nie, das stand schon bei der Tür so.
+= but with him it never fits on one slip, it was just the same with the door.
+kamil: „Oder du reparierst sie. Das wär mir lieber.“ Der zweite ist bei ihm immer der bessere.
+= “Or you repair it. I'd like that better.” With him the second one is always the good one.
+
+@halb gespenst
+anklage: Karte drei. Verkleidung. Ich schäme mich besonders für die Wimper.
+= Card three. The disguise. I'm especially ashamed of the eyelash.
+# Ich bin als Gespenst in seine Speisekammer geschlichen,
+= I sneaked into his larder dressed as a ghost,
+? Wozu gehörte das Laken eigentlich? Und warum ist sie nicht einfach als Merle gegangen?
+= What was the sheet actually for? And why didn't she simply go as Merle?
+! Das passt nicht zum Laken. Ich habe das Laken vermessen.
+= That doesn't go with the sheet. I've measured the sheet.
++antwort gw_gestaendnis stark
+~ weil ich mich als Merle nicht getraut habe.
+= because I didn't dare to go as Merle.
+Es ist ihre eigene zweite Hälfte. Sie sagt sie laut und sieht aus, als hätte jemand anders gesprochen.
+= It is her own second half. She says it aloud and looks as if somebody else had spoken.
++antwort gw_ablauf stark
+~ und auf dem Plan für deinen Geburtstag ist neben dem Gespenst ein kleines Herz gemalt.
+= and on the plan for your birthday there's a little heart drawn next to the ghost.
+ich: Das Gespenst war für mich bestimmt. Mit Torte hinterher.
+= That ghost was meant for me. With cake afterwards.
+rojda: Das Herz ist von mir. Ich mach die immer ein bisschen schief.
+= The heart is mine. I always make them a bit crooked.
++antwort gw_laken
+~ und mir dafür zwei Löcher ausgeschnitten und eine Wimper daraufgemalt.
+= and I cut two holes for it and painted an eyelash on one.
+Herr Zoric möchte wissen, ob es das linke Auge war. Es war das linke. Er findet das mutig.
+= Mr Zoric would like to know whether it was the left eye. It was the left. He thinks that's brave.
++antwort gw_merle_dunkel
+~ obwohl ich im Dunkeln sonst keine drei Schritte gehe.
+= although normally I won't walk three steps in the dark.
+richter: Und dann ist die Lampe ausgegangen. Das arme Mädchen.
+= And then the lamp went out. Poor girl.
++antwort gw_rojda_streich
+~ und dass es dunkel wurde, war ein Streich, ein Hebel und ein Punschkessel.
+= and the fact that it went dark was a prank, a lever and a punch kettle.
+rojda: Der Hebel war ich. Der Kessel war der Kessel.
+= The lever was me. The kettle was the kettle.
+
+@halb schlag
+anklage: Karte vier. Die ist die schwerste. Ich habe sie dreimal neu geschrieben.
+= Card four. That's the hardest one. I rewrote it three times.
+# Ich habe im Dunkeln mit einem Kerzenständer nach einem alten Mann geschlagen,
+= In the dark I struck out at an old man with a candlestick,
+? Was hat der alte Mann eine Sekunde vorher getan? Er sagt es dir selbst.
+= What did the old man do one second earlier? He'll tell you himself.
+! Das macht den Schlag nicht kleiner. Es macht ihn nur später.
+= That doesn't make the blow any smaller. It only makes it later.
++antwort gw_nicht_ernst stark
+~ nachdem der alte Mann mich gepackt und „Hab ich dich!“ gerufen hatte, aus Spaß.
+= after the old man had grabbed me and shouted “Got you!”, for fun.
+richter: Ich hab nämlich gesagt, ich guck nicht. Und dann hab ich geguckt. Das schreib ich jetzt auch auf.
+= I'd said I wouldn't look, you see. And then I looked. I'm writing that down, too.
+Er schreibt. Es passt auf einen Zettel. Er sieht ihn sich lange an.
+= He writes. It fits on one slip. He looks at it for a long time.
++antwort gw_notwehr stark
+~ und wer im Dunkeln gepackt wird, darf sich wehren, auch wenn er sich irrt.
+= and anybody who is grabbed in the dark may defend themselves, even if they are mistaken.
+elif: Dafür braucht man aber beide Hälften. Mit nur einer ist es ein Schlag. Mit beiden ist es ein Irrtum.
+= But you need both halves for that. With only one of them it's a blow. With both it's a mistake.
++antwort gw_rief_mich
+~ und danach seinen Namen gerufen, zweimal, ganz leise.
+= and afterwards I called his name, twice, very quietly.
+richter: Hab ich gehört. Ich konnt nur nicht antworten. Ich hab gedacht: Ja. Was ist denn, Mädchen.
+= I heard. I just couldn't answer. I thought: yes. What is it, girl.
++antwort gw_hergang
+~ und ein Taler, ein Spaß und ein Schreck sind dabei zusammengestoßen.
+= and a thaler, a joke and a fright ran into each other there.
+Herr Eklund kennt das. Warme Luft, kalte Luft, ein Berg. Keiner von den dreien ist das Gewitter.
+= Mr Eklund knows about that. Warm air, cold air, a mountain. None of the three is the thunderstorm.
++antwort gw_name_merle
+~ und dann bin ich stehen geblieben, bis ich hören konnte, ob er atmet.
+= and then I stood there until I could hear whether he was breathing.
+Frau Sandner hält selbst einen Augenblick die Luft an. Sie weiß, wie lang so etwas dauert.
+= Ms Sandner holds her own breath for a moment. She knows how long that sort of thing lasts.
+
+@halb schluessel
+anklage: Karte fünf. Die Schlüssel. Neunzehn Leute eingesperrt, alle meine Freunde. Und Ottokar.
+= Card five. The keys. Nineteen people locked in, all of them my friends. And Ottokar.
+# Dann habe ich die Schlüssel genommen, damit niemand telefonieren kann,
+= Then I took the keys so that nobody could make a phone call,
+? Wohin führt die Spur mit der Lücke im Absatz? Und wen hat sie um vier Uhr früh angerufen?
+= Where does the trail with the gap in the heel lead? And whom did she call at four in the morning?
+! Damit hat noch niemand eine Burg aufgeschlossen. Bitte weitersuchen.
+= Nobody ever unlocked a castle with that. Please keep looking.
++antwort gw_spur stark
+~ und stand damit vor dem offenen Tor und bin umgekehrt.
+= and with them I stood at the open gate and turned back.
+Frau Kolbe hat die Fotos der Spur vor sich. „Da“, sagt sie. „Hier hat sie gestanden. Bestimmt eine Minute. Und dann zurück, mit kürzeren Schritten.“
+= Ms Kolbe has the photos of the trail in front of her. “There,” she says. “This is where she stood. For a minute at least. And then back, with shorter steps.”
++antwort gw_band stark
+~ und um vier Uhr früh habe ich selbst telefoniert und mich angezeigt.
+= and at four in the morning I made a phone call myself and turned myself in.
+moser: Nach dem Piepton. Sie hat mir noch einen schönen Sonntag gewünscht. Ich hab es zu Hause meiner Frau vorgespielt.
+= After the beep. She even wished me a nice Sunday. I played it to my wife at home.
++antwort gw_bund_gefunden
+~ und zwar ausgehakt, nicht abgerissen, so vorsichtig, wie man einem Schlafenden die Brille abnimmt.
+= and I unhooked them, I didn't tear them off, as carefully as you take the glasses off somebody who is asleep.
+richter: Der Haken ist heil. Ich hab extra geschaut. Eine Diebin schaut nicht nach dem Haken.
+= The hook's in one piece. I made a point of checking. A thief doesn't bother about the hook.
++antwort gw_schluessel_weg
+~ und einen Zettel dagelassen: „Entschuldigung. Ich bringe sie zurück.“
+= and left a note: “Sorry. I'll bring them back.”
+Herr Thielen möchte den Zettel sehen. Er ist klein, aber der Satz ist fertig. Das lässt er gelten.
+= Mr Thielen would like to see the note. It is small, but the sentence is finished. He lets it pass.
++antwort gw_nachts_kunibert
+~ und mich um drei Uhr nachts bei einer Rüstung entschuldigt, weil sonst keiner wach war.
+= and apologised to a suit of armour at three in the morning, because nobody else was awake.
+richter: Der Kunibert hat’s keinem erzählt. Drum erzähl ich’s jetzt.
+= Kunibert never told a soul. So I'm telling you now.
+
+@halb selbst
+anklage: Letzte Karte. Zusammenfassung. Da brauchst du nicht zu suchen, da kommt nichts mehr.
+= Last card. Summary. You needn't look for anything there, that's all there is.
+# Das alles habe ich mir ganz allein zuzuschreiben,
+= I have only myself to blame for all of this,
+? Wer hat den Zettel auf ihr Heft gelegt? Und warum sind die Zettel hier so klein?
+= Who put the slip on her exercise book? And why are the slips here so small?
+! Das ändert nichts an der Zusammenfassung. Ich habe sie unterstrichen.
+= That doesn't change the summary. I've underlined it.
++antwort gw_aufgabe_neunzig stark
+~ bis auf den einen Zettel, der in einer Aufgabe stand: „Nur den obersten.“
+= except for one slip, which somebody had put in a challenge: “Only the top one.”
+rojda: Nachteule Nummer zweihundertsieben. Ich hab gekichert. Auf dem Band hört man, dass ich gekichert hab.
+= Night Owl number two hundred and seven. I giggled. On the tape you can hear that I giggled.
+Merle geht zu ihr hinüber. Als Anklägerin dürfte sie das wahrscheinlich nicht.
+= Merle walks over to her. As the prosecutor she probably isn't allowed to do that.
++antwort gw_schere_post stark
+~ bis auf das Papier, auf das kein ganzer Satz passt, und das war ein Geschenk.
+= except for the paper that no whole sentence will fit on, and that was a present.
+Herr Novotny schiebt in Gedanken eine Figur. Ein halbes Jahr zwischen zwei Zügen. Er hat Respekt davor und mag es nicht.
+= In his mind Mr Novotny moves a piece. Half a year between two moves. He respects that, and he doesn't like it.
++antwort gw_dame
+~ bis auf eine Dame mit Handschuhen, die fand, hier fehle es an Papier.
+= except for a lady with gloves who felt that there was a shortage of paper here.
+richter: Nett war sie. Das ist ja das Blöde.
+= She was nice. That's the stupid thing about it.
++antwort gw_mass
+~ bis auf drei gerade Kanten, und die sind mit einer Schere gemacht, tausendmal.
+= except for three straight edges, and those were made with a pair of scissors, a thousand times over.
+fatma: Ich habe hundert davon gemessen. Sie sind alle gleich. Das ist keine Sparsamkeit, das ist ein Plan.
+= I measured a hundred of them. They're all the same. That isn't thrift, that's a plan.
++antwort gw_karte_stiftung
+~ bis auf tausend kleine Zettel, „zur freien Verwendung“.
+= except for a thousand little slips, “for your use, with no obligation”.
+Herr Thielen beugt sich vor. Er kennt jede Stiftung im Bezirk. „Welche denn?“, fragt er. Genau das steht nicht darauf.
+= Mr Thielen leans forward. He knows every foundation in the district. “Which one?” he asks. That is exactly what it doesn't say.
+
+// ---------------------------------------------------------------- Zeugen
+
+@szene zeugen
+richter: Drei dürfen was sagen. Jeder auf eine Frage. Und wer nicht fertig wird, der kriegt von mir einen zweiten Zettel.
+= Three can have their say. One question each. And anyone who can't finish gets a second slip from me.
+anklage: Das steht so nicht in der Burgordnung.
+= That isn't in the castle ordinance.
+richter: Jetzt schon.
+= It is now.
+
+@zeuge rojda
+* Sammelt Geräusche, fragt jetzt vorher
+= Collects sounds, asks first these days
+anklage: Du musst das nicht, Rojda.
+= You don't have to do this, Rojda.
+rojda: Doch.
+= Yes I do.
++frage ritsch gewinnt=chor
+# Warum hast du das Band nicht gelöscht?
+= Why didn't you erase the tape?
+rojda: Weil da ein Stück fehlen würde. Ich hab an dem Abend schon einmal gemacht, dass irgendwo ein Stück fehlt.
+= Because then there'd be a bit missing. That evening I'd already made a bit go missing once.
+rojda: Es ist eine halbe Sekunde. Ritsch. Ich spiel sie mir vor, bevor ich etwas herausschneide. Meistens lass ich es dann drin.
+= It's half a second. Rrrip. I play it to myself before I cut anything out. Most of the time I leave it in, then.
+Frau Sandner summt einen Ton, ohne es zu merken. Es ist der, der in ihrem Chor immer fehlt.
+= Ms Sandner hums a note without noticing. It's the one that is always missing in her choir.
++frage mikrofon
+# Läuft dein Mikrofon gerade?
+= Is your microphone on right now?
+rojda: Nein. Es hört nur zu. Das ist Gewohnheit.
+= No. It's just listening. Force of habit.
++frage kichern verliert
+# Warum hast du gekichert?
+= Why did you giggle?
+rojda: Weil ich gedacht hab, sie freut sich.
+= Because I thought she'd be pleased.
+Danach sagt eine ganze Weile niemand etwas. Merle hat vergessen, welche Karte dran ist. Im Saal wird es kälter.
+= After that nobody says anything for quite a while. Merle has forgotten which card comes next. The hall grows colder.
+
+@zeuge jonas
+* Organisiert heute ausnahmsweise nichts
+= For once, he isn't organising anything today
+anklage: Fünf Stunden lang haben alle gedacht, du warst es. Und ich wusste es besser.
+= For five hours everybody thought it was you. And I knew better.
+jonas: Leute. Also, Merle. Setz dich doch.
+= People. I mean, Merle. Do sit down.
++frage satz gewinnt=friseur
+# Was hättest du ihr an dem Morgen gern gesagt?
+= What would you have liked to say to her that morning?
+jonas: Dass sie schneller war als ich. Sie hat fünf Stunden gebraucht, bis sie die Wahrheit gesagt hat. Ich ein halbes Jahr.
+= That she was faster than I was. It took her five hours to tell the truth. It took me half a year.
+jonas: Und ich hatte immerhin Tageslicht.
+= And I did at least have daylight.
+Herr Zoric nickt sehr langsam. So einen Kunden hatte er seit Juni. Der wollte immer nur die Spitzen geschnitten haben.
+= Mr Zoric nods very slowly. He has had a customer like that since June. He only ever wanted the ends trimmed.
++frage dienstag
+# Wo warst du am Dienstagvormittag?
+= Where were you on Tuesday morning?
+jonas: Bei einem Kundentermin! Einem echten! Mit einem Kunden! Er hatte sogar Kekse.
+= At a client meeting! A real one! With a client! He even had biscuits.
++frage verziehen verliert
+# Hast du ihr verziehen?
+= Have you forgiven her?
+jonas: Ich arbeite daran. Es steht im Plan, übernächsten Dienstag.
+= I'm working on it. It's on the schedule, Tuesday week.
+Er meint es ernst, und Merle nickt sofort. Auf der Bank schreibt jemand „übernächsten Dienstag“ auf und wartet lieber ab.
+= He means it, and Merle nods at once. In the jury box somebody writes down “Tuesday week” and decides to wait and see.
+
+@zeuge elif
+* Studiert Jura, sammelt keine Servietten mehr
+= Studies law, no longer collects napkins
+anklage: Du hast an dem Abend sieben Punkte gegen den Falschen aufgeschrieben.
+= That evening you wrote down seven points against the wrong person.
+elif: Sauber nummeriert. Die Serviette hängt über meinem Schreibtisch. Damit ich weiß, wie ordentlich man sich irren kann.
+= Neatly numbered. The napkin is hanging over my desk. So that I know how tidily a person can be wrong.
++frage wort gewinnt=amt
+# Wie heißt das, was Merle getan hat?
+= What is the word for what Merle did?
+elif: Putativnotwehr. Es klingt wie ein Husten. Es heißt: Sie durfte sich wehren, weil sie nicht wissen konnte, dass es Spaß war.
+= Putative self-defence. It sounds like a cough. It means that she was allowed to defend herself, because she couldn't have known it was a joke.
+elif: Das Wort ist so lang, weil die ganze Geschichte hineinmuss. Auf einen kleinen Zettel passt es nicht.
+= The term is so long because the whole story has to fit inside it. It won't go on a small slip of paper.
+Herr Thielen holt einen Bogen aus der Tasche, groß, mit Rand. Er schreibt das Wort darauf und hat immer noch Platz.
+= Mr Thielen takes a sheet of paper out of his bag, a large one, with a margin. He writes the words on it and still has room.
++frage hand
+# Und was ist mit der rechten Hand?
+= And what about the right hand?
+elif: Die Burgordnung ist seit dreihundert Jahren außer Kraft. Ich habe nachgesehen. Zur Sicherheit zweimal.
+= The castle ordinance has been out of force for three hundred years. I checked. Twice, to be on the safe side.
++frage garantie verliert
+# Hätte jedes Gericht das so gesehen?
+= Would every court have seen it that way?
+elif: Das kann ich nicht versprechen. Vielleicht hätte es zwei Jahre gedauert. Vielleicht hätte einer nur den oberen Zettel gelesen.
+= I can't promise that. It might have taken two years. Somebody might have read only the top slip.
+Es ist ehrlich, und es macht Merle sehr blass. Zwei von den zwölf sehen lieber auf den Boden.
+= It is honest, and it makes Merle very pale. Two of the twelve prefer to look at the floor.
+
+@zeuge kamil
+* Tischlermeister, hat den Leim mitgebracht
+= Master carpenter, brought the glue
+anklage: Du bist befangen. Du hast mir das Schleifen beigebracht.
+= You're biased. You taught me how to sand.
+kamil: Stimmt.
+= True.
++frage splitter gewinnt=schreinerin
+# Wer hat die Eichentür repariert?
+= Who repaired the oak door?
+kamil: Merle. Ich hab gehalten. Neues Holz wär in einer Stunde gegangen. Sie wollte den alten Splitter wieder drin haben.
+= Merle did. I held things. With new wood it would have taken an hour. She wanted the old splinter back in.
+kamil: Dreiundzwanzig Teile. Vier Samstage. Man sieht die Naht, wenn man weiß, wo. Soll man auch.
+= Twenty-three pieces. Four Saturdays. You can see the join if you know where to look. You're supposed to.
+Frau Holzapfel hatte die Naht längst gefunden. Sie hat nur gewartet, dass jemand sagt, von wem sie ist.
+= Ms Holzapfel found the join long ago. She was only waiting for somebody to say whose it was.
++frage quietschen
+# Quietscht sie noch?
+= Does it still squeak?
+kamil: Einmal, ganz am Schluss. Der Burgwart hat gesagt, das bleibt. Damit er weiß, wann einer kommt.
+= Once, right at the end. The warden said that stays. So that he knows when somebody's coming.
++frage fehler verliert
+# Was hat sie am ersten Samstag falsch gemacht?
+= What did she get wrong on the first Saturday?
+kamil: Die Tür hing verkehrt herum.
+= The door was the wrong way round.
+Merle nimmt eine leere Karte und schreibt es dazu. Die Anklage hat jetzt eine Karte mehr. Das war nicht der Plan.
+= Merle takes a blank card and adds it. The prosecution now has one more card. That was not the plan.
+
+@zeuge moser
+* Ist heute privat hier, mit Mütze
+= Here in a private capacity today, with his cap on
+anklage: Sie haben alles aufgenommen. Ich möchte, dass Sie es vorlegen.
+= You took it all down. I'd like you to produce it.
+moser: Tut mir leid. Über ein Frühstück führt man keine Akte.
+= Sorry. You don't keep a file on a breakfast.
++frage blatt gewinnt=buecherei
+# Was steht auf Ihrem großen Blatt?
+= What does it say on your big sheet of paper?
+moser: Alles. Von „Glück auf“ bis „Guten Appetit“. Es ist das erste Protokoll, das ich zweimal gelesen hab, weil’s so schön ausgeht.
+= Everything. From “Glück auf” to “Enjoy your meal”. It's the first report I ever read twice because it ends so nicely.
+moser: Es liegt bei mir im Küchenschrank. Unter den Rezepten. Da schaut die Dienstaufsicht nicht nach.
+= It's in my kitchen cupboard. Under the recipes. Head office doesn't look there.
+Frau Iqbal schreibt sich etwas auf. Es ist eine Signatur. Sie überlegt nur noch, in welches Regal.
+= Ms Iqbal writes something down. It's a shelf mark. She is only wondering which shelf.
++frage dienst
+# Sind Sie heute im Dienst?
+= Are you on duty today?
+moser: Nein. Drum schmeckt’s mir auch.
+= No. That's why I'm enjoying the food.
++frage akte verliert
+# Hätten Sie eine Akte anlegen müssen?
+= Should you have opened a file?
+moser: Das sag ich jetzt nicht vor zwölf Leuten.
+= I'm not saying that in front of twelve people.
+Zwölf Leute haben es trotzdem gehört. Einer von ihnen arbeitet im Gemeindeamt.
+= Twelve people heard it all the same. One of them works at the town office.
+
+@zeuge kunibert gewinnt=schmied
+# Kunibert
+= Kunibert
+* Rüstung, war die ganze Nacht dabei
+= Suit of armour, was there all night
+anklage: Der kann nichts aussagen. Er ist hohl.
+= He can't testify. He's hollow.
+ich: Er hatte die Schlüssel die ganze Nacht im Kopf und hat nichts gesagt. Und eine Entschuldigung hat er auch gehört.
+= He had the keys in his head all night and didn't say a word. And he heard an apology, too.
+richter: Der ist länger im Dienst wie wir alle. Den lassen wir reden.
+= He's been on duty longer than any of us. We'll let him speak.
+Kunibert sagt nichts. Aber sein rechter Handschuh steht noch immer so, als wollte er jemandem etwas geben.
+= Kunibert says nothing. But his right glove is still held out as if he wanted to give somebody something.
+Merle geht hin. Beim letzten Mal ist die Hand abgefallen. Sie nimmt sie trotzdem, ganz vorsichtig.
+= Merle goes over to him. Last time the hand came off. She takes it all the same, very carefully.
+Sie hält. Herr Brack tut so, als sähe er aus dem Fenster. Es gibt hier kein Fenster.
+= It holds. Mr Brack pretends to be looking out of the window. There is no window here.
+
+// ---------------------------------------------------------------- Schlusswort
+
+@szene schluss
+richter: So, Geburtstag. Drei Sätze. Und lass dir Platz auf dem Zettel.
+= Right, Birthday. Three sentences. And leave yourself some room on the slip.
+Durch den Spalt der Eichentür fällt ein Streifen Sonne. Ein Fuchs sitzt darin und tut, als wäre das Zufall.
+= A strip of sunlight is falling through the gap in the oak door. A fox is sitting in it, pretending that this is a coincidence.
+
+@satz ding
+# Um Mitternacht lag der Taler in der Dose. Danach kam nur noch Schreck.
+= At midnight the thaler was in the tin. After that there was nothing but fright.
+@satz aussage
+# Sie hat sich um vier Uhr früh selbst angezeigt. Und heute steht sie schon wieder hier.
+= At four in the morning she turned herself in. And today she is standing here again.
+@satz schrift
+# Zwischen „Polizei“ und „nicht“ war ein Nagel. Mehr Platz hat das ganze Unglück nicht gebraucht.
+= Between “police” and “not” there was a nail. The whole misfortune needed no more room than that.
+@satz gedanke
+# Einer hat im Spaß zugepackt, eine hat im Ernst zugeschlagen, und beide wollten etwas gutmachen.
+= One of them grabbed for fun, one of them struck in earnest, and both were trying to put something right.
+@satz falsch
+# Im Grunde ist doch der Burgwart selbst schuld.
+= When you think about it, it's the warden's own fault.
+richter: Das hab ich mir auch schon gesagt. Jede Nacht um zwei vor zwölf.
+= I've told myself that, too. Every night at two minutes to twelve.
+merle: Nein! Das nimmst du zurück!
+= No! Take that back!
+@satz falsch
+# Am besten vergessen wir das Ganze einfach.
+= It would be best if we simply forgot the whole thing.
+merle: Ich unterrichte Geschichte. Nichts vergessen, das ist ungefähr der ganze Beruf.
+= I teach history. Not forgetting things is more or less the whole job.
+Frau Iqbal klappt ihr Notizbuch zu. Vergessen ist für sie auch nur eine Art, Seiten herauszureißen.
+= Ms Iqbal snaps her notebook shut. To her, forgetting is just another way of tearing out pages.
+
+@szene letztes
+richter: Jetzt noch mal du, Mädchen. Aber ohne Karten.
+= Now you again, girl. But without the cards.
+Merle legt den Stapel weg. Dabei sieht sie zum ersten Mal, dass alle sechs mitten im Satz aufhören.
+= Merle puts the stack down. As she does, she sees for the first time that all six of them stop in the middle of a sentence.
+merle: Ach. Ich hab nur die oberen Zettel gelesen. Bei mir selbst.
+= Oh. I only read the top slips. My own.
+merle: In sieben Monaten bring ich Kindern bei, dass man eine Quelle bis zum Ende liest. Ich glaub, ich üb das noch.
+= In seven months I'll be teaching children to read a source right to the end. I think I'll go on practising.
+Der Burgwart leckt den Bleistift an und schreibt. Dann nimmt er einen zweiten Zettel. Er sieht zu Merle hinüber und hebt ihn hoch, damit sie weiß, dass es ihn gibt.
+= The warden licks his pencil and writes. Then he takes a second slip. He looks across at Merle and holds it up so that she knows it exists.
+
+// ---------------------------------------------------------------- Urteil
+
+@urteil ab=12
+# Die rechte Hand
+= The right hand
+Die Eichentür steht weit offen. Man sieht den ganzen Hof, den Brunnen und dahinter das Tal. Es quietscht einmal, ganz am Schluss.
+= The oak door is wide open. You can see the whole courtyard, the well and the valley beyond. It squeaks once, right at the end.
+richter: Habt ihr alles gelesen?
+= Have you read everything?
+„Vorn und hinten“, sagt Frau Iqbal. „Und dazwischen.“
+= “Front and back,” says Ms Iqbal. “And in between.”
+richter: „Schuldig. Die rechte Hand gehört ab heute der Burg …“
+= “Guilty. As of today the right hand belongs to the castle …”
+Der Zettel ist zu Ende. Er sucht den anderen. Es dauert drei Sekunden. Merle wartet. Sie hat gelernt, wie das geht.
+= The slip has come to an end. He looks for the other one. It takes three seconds. Merle waits. She has learnt how.
+richter: „… samstags. Von neun bis zwölf, zum Schleifen und zum Ölen. Danach gibt’s Suppe.“ Punkt.
+= “… on Saturdays. From nine to twelve, for sanding and oiling. After that there's soup.” Full stop.
+merle: Fun Fact: Das ist das mildeste Urteil in vierhundert Jahren.
+= Fun fact: that's the mildest sentence in four hundred years.
+richter: Dafür gilt’s lang.
+= It's a long one, though.
+Er spießt beide Zettel auf den Nagel. Den zweiten zuerst, damit man ihn nicht übersehen kann. Dann denkt er nach und klebt sie zusammen.
+= He spikes both slips on the nail. The second one on top, so that nobody can overlook it. Then he thinks about it and glues them together.
+
+@urteil ab=8
+# Halb offen
+= Half open
+Die Eichentür steht halb offen. Es reicht für die Sonne und für den Fuchs.
+= The oak door is half open. That's enough for the sun and for the fox.
+richter: Habt ihr alles gelesen?
+= Have you read everything?
+Frau Hollerbach steht auf. „Das meiste“, sagt sie. „Aber unter ein paar Blättern haben wir nicht nachgesehen.“
+= Ms Hollerbach stands up. “Most of it,” she says. “But there were a few leaves we didn't look under.”
+richter: „Schuldig. Noch vier Samstage. Die Fensterläden …“
+= “Guilty. Four more Saturdays. The shutters …”
+Er sucht den zweiten Zettel, in der Jacke, unter dem Stuhl, bei Kunibert. Er findet ihn nicht.
+= He looks for the second slip, in his jacket, under his chair, with Kunibert. He can't find it.
+merle: Macht nichts, Eckehard. Ich komm am Samstag. Dann sagst du ihn mir.
+= Never mind, Eckehard. I'll come on Saturday. You can tell me then.
+
+@urteil ab=0
+# Der oberste Zettel
+= The top slip
+Die Eichentür geht nur einen Spalt weit auf. Es zieht herein, und alle behalten die Jacken an.
+= The oak door only opens a crack. There's a draught, and everybody keeps their coats on.
+richter: Habt ihr alles gelesen?
+= Have you read everything?
+„Das, was oben lag“, sagt jemand.
+= “What was on top,” somebody says.
+richter: Dann steht hier: „Schuldig.“
+= Then here it says: “Guilty.”
+Er hält den Zettel noch einen Augenblick hoch. Aber die Ersten stehen schon auf, und Merle hat schon genickt.
+= He holds up the slip a moment longer. But the first people are already getting up, and Merle has already nodded.
+Später hängt am Nagel noch ein zweiter. Der Wind dreht ihn um und wieder zurück. Es ist niemand mehr da, der ihn liest.
+= Later there is a second one hanging on the nail. The wind turns it over and back again. There is nobody left to read it.
+Du kannst wiederkommen. In der Mappe steckt noch mehr, als du heute vorgelesen hast.
+= You can come back. There is more in the folder than you read out today.
