@@ -8,10 +8,12 @@ import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 import '../app/router.dart';
+import '../einsatz/dahinter.dart';
 import '../klang/geschichte.dart';
 import '../l10n/lookup.dart';
 import '../meta/meta_store.dart';
 import '../party/daten.dart';
+import '../stil/schonung.dart';
 import '../stil/stil.dart';
 import '../ui/widgets/portrait.dart';
 import 'auftrag.dart';
@@ -57,8 +59,11 @@ class _BeschattungSeiteState extends State<BeschattungSeite> {
   void _raus() => context.canPop() ? context.pop() : context.go(Routes.beschattungen);
   void _geh(_Teil t) => setState(() => _teil = t);
 
+  /// Vorgespräch und Auftrag: Dahinter entsteht im Browser schon die Straße.
+  bool get _davor => _teil == _Teil.anfang || _teil == _Teil.bereit;
+
   void _los() => setState(() {
-    _versuch++;
+    if (!_davor) _versuch++;
     _wirfWeg();
     _teil = _Teil.strasse;
   });
@@ -153,19 +158,22 @@ class _BeschattungSeiteState extends State<BeschattungSeite> {
                 ),
               );
             }
-            if (_teil == _Teil.strasse) {
-              return StrassenSpiel(
-                key: ValueKey(_versuch),
-                auftrag: a,
-                daten: (i) => snap.data!.$2[i],
-                onFertig: (b) => setState(() {
-                  _bilanz = b;
-                  _teil = _Teil.wand;
-                }),
-                onRaus: () => _geh(_Teil.bereit),
-              );
-            }
-            return KapitelMusik(
+            Widget strasse({required bool wartet}) => StrassenSpiel(
+              key: ValueKey(_versuch),
+              auftrag: a,
+              daten: (i) => snap.data!.$2[i],
+              wartet: wartet,
+              onFertig: (b) => setState(() {
+                _bilanz = b;
+                _teil = _Teil.wand;
+              }),
+              onRaus: () => setState(() {
+                _versuch++;
+                _teil = _Teil.bereit;
+              }),
+            );
+            if (_teil == _Teil.strasse) return Dahinter(welt: strasse(wartet: false));
+            final seite = KapitelMusik(
               akte: 'haelfte',
               szene: _teil == _Teil.wand ? Kapitelszene.raetsel : Kapitelszene.gespraech,
               child: MKulisse(
@@ -175,6 +183,7 @@ class _BeschattungSeiteState extends State<BeschattungSeite> {
                 child: Scaffold(backgroundColor: MFarben.von(context).grund, body: _seite(context, a, alle)),
               ),
             );
+            return Schonung.an && _davor ? Dahinter(welt: strasse(wartet: true), davor: seite) : seite;
           },
         ),
       ),

@@ -82,7 +82,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               ...switch (_reiter) {
                 0 => [_Schrank(meta: meta)],
                 1 => [_Dienstakte(meta: meta), const SizedBox(height: MMass.s32), _Erfolge(meta: meta)],
-                2 => [Plattenkiste(akten: meta.akten)],
+                2 => [Plattenkiste(akten: meta.akten, fertig: (was) => geschafft(meta, was))],
                 _ => const [_Einstellungen()],
               },
               const SizedBox(height: MMass.s16),

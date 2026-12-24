@@ -67,6 +67,23 @@ class RaumGraph {
     );
   }
 
+  /// Derselbe Plan ohne die Räume [weg], mit allem, was darin steht, und ohne ihre Türen.
+  RaumGraph ohne(Set<String> weg) => weg.isEmpty
+      ? this
+      : RaumGraph._(
+          raeume: {for (final r in raeume.values) if (!weg.contains(r.id)) r.id: r},
+          tueren: {for (final t in tueren.values) if (!weg.contains(t.von) && !weg.contains(t.nach)) t.id: t},
+          einrichtung: {for (final e in einrichtung.values) if (!weg.contains(raumAn(e.x + 0.5, e.y + 0.5)?.id)) e.id: e},
+          orte: {for (final o in orte.values) if (!weg.contains(o.raum)) o.id: o},
+          lichtquellen: lichtquellen,
+          luftzug: luftzug,
+          nachbarn: {for (final p in nachbarn) if (!weg.contains(p.$1) && !weg.contains(p.$2)) p},
+          geschlosseneNachbarn: {for (final p in geschlosseneNachbarn) if (!weg.contains(p.$1) && !weg.contains(p.$2)) p},
+          breite: breite,
+          hoehe: hoehe,
+          bauten: bauten,
+        );
+
   static (String, String) _paar(String a, String b) => a.compareTo(b) <= 0 ? (a, b) : (b, a);
 
   Raum? raumAn(double x, double y) {

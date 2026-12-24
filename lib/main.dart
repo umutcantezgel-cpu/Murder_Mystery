@@ -52,7 +52,9 @@ Future<void> main() async {
   await Stimmlager.instanz.laden();
   Aufnahmen.instanz
     ..da = Stimmlager.instanz.da
-    ..ort = Stimmlager.instanz.ort;
+    ..ort = Stimmlager.instanz.ort
+    ..kommt = Stimmlager.instanz.kommt
+    ..bald = Stimmlager.instanz.einzeln;
 
   final meta = await MetaStore.load();
   try {

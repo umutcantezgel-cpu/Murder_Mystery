@@ -29,8 +29,13 @@ def _ohr():
 
 
 def zerlegt(x):
+    return _zerlegt(np.ascontiguousarray(x, dtype='f8').tobytes())
+
+
+@functools.lru_cache(16)
+def _zerlegt(roh):
     import pyworld as w
-    x = np.ascontiguousarray(x, dtype='f8')
+    x = np.frombuffer(roh, 'f8')
     f0, t = w.harvest(x, RATE, f0_floor=60, f0_ceil=520, frame_period=1000 * RAHMEN)
     f0 = w.stonemask(x, f0, t, RATE)
     return f0, w.cheaptrick(x, f0, t, RATE), w.d4c(x, f0, t, RATE)

@@ -397,6 +397,7 @@ class Kapitel {
         ereignisse = _liste(j['ereignisse'], Ereignis.new),
         bericht = j['bericht'] == null ? null : Bericht((j['bericht'] as Map).cast<String, Object?>()),
         dinge = {for (final d in _liste(j['dinge'], Ding.new)) d.id: d},
+        verborgen = {for (final MapEntry(:key, :value) in (j['verborgen'] as Map? ?? const {}).entries) key as String: _worte(value)},
         ende = _worte(j['ende']) {
     if (j['format'] != 'ermittlung/1') throw FormatException('Kapitel $id: unbekanntes Format ${j['format']}');
   }
@@ -428,6 +429,9 @@ class Kapitel {
   final List<Ereignis> ereignisse;
   final Bericht? bericht;
   final Map<String, Ding> dinge;
+
+  /// Räume, die auf der Karte fehlen, bis ihre Bedingung gilt.
+  final Map<String, List<String>> verborgen;
 
   /// Das Kapitel ist zu Ende, sobald das gilt (Vorgabe: der Bericht stimmt).
   final List<String> ende;

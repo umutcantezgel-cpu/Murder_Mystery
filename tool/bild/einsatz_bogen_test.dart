@@ -12,12 +12,23 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/einsatz/einsatz_seite.dart';
+import 'package:mordakte/game/input/erste_schritte.dart';
 import 'package:mordakte/l10n/gen/app_localizations.dart';
+import 'package:mordakte/meta/meta_store.dart';
 import 'package:mordakte/stil/thema.dart';
+import 'package:provider/provider.dart';
 
 import '../../test/einsatz/roboter.dart';
 import '../../test/party_widgets/hilfe.dart';
 import '../../test/party_widgets/klasse_hilfe.dart';
+
+/// Mit ERSTMALS=1 oder ERSTMALS=2 steht der erste oder zweite Hinweis für Neulinge im Bild.
+MetaStore _stand() {
+  final m = MetaStore.memory(), wie = Platform.environment['ERSTMALS'];
+  if (wie != null) m.setzeHinweise(true);
+  if (wie == '2') m.hinweisGelesen(ErsteSchritte.laufen);
+  return m;
+}
 
 const _geraete = {'hoch': Size(390, 844), 'quer': Size(844, 390), 'pc': Size(1440, 810)};
 
@@ -45,13 +56,16 @@ void main() {
         await t.pumpWidget(
           RepaintBoundary(
             key: rahmen,
-            child: MaterialApp(
-              debugShowCheckedModeBanner: false,
-              locale: const Locale('de'),
-              localizationsDelegates: L.localizationsDelegates,
-              supportedLocales: L.supportedLocales,
-              theme: buildMordakteTheme(akte: AkteStil.fuer(akte)),
-              home: EinsatzSpiel(einsatz: e, daten: klassenDaten(akte), merker: {...?Platform.environment['MERKER']?.split(',')}, onFertig: (_) {}, onRaus: () {}),
+            child: ChangeNotifierProvider<MetaStore>.value(
+              value: _stand(),
+              child: MaterialApp(
+                debugShowCheckedModeBanner: false,
+                locale: const Locale('de'),
+                localizationsDelegates: L.localizationsDelegates,
+                supportedLocales: L.supportedLocales,
+                theme: buildMordakteTheme(akte: AkteStil.fuer(akte)),
+                home: EinsatzSpiel(einsatz: e, daten: klassenDaten(akte), merker: {...?Platform.environment['MERKER']?.split(',')}, onFertig: (_) {}, onRaus: () {}),
+              ),
             ),
           ),
         );

@@ -13,7 +13,7 @@ import '../party/karten_quelle.dart';
 /// Der echte Raum der Akte als Bühne: Hier stehen nur die Figuren des
 /// Tathergangs, und sie gehen von Platz zu Platz.
 class TathergangBuehne extends WeltSzene implements GefuehrteSzene, SzenenBuehne, SzenenRegie {
-  TathergangBuehne(PartyDaten daten, {required this.plaetze, required this.tuer}) : super(daten, _Ruhe()) {
+  TathergangBuehne(PartyDaten daten, {required this.plaetze, required this.tuer, this.tag = false}) : super(daten, _Ruhe()) {
     stelleDetektiv(plaetze.values.first.dx, plaetze.values.first.dy);
     zeigeFall();
   }
@@ -23,6 +23,9 @@ class TathergangBuehne extends WeltSzene implements GefuehrteSzene, SzenenBuehne
 
   /// Wo Figuren den Raum betreten und verlassen.
   final Offset tuer;
+
+  /// Es geschah bei Tageslicht und trockenem Wetter.
+  final bool tag;
 
   final Map<String, Offset> _stand = {};
   final Map<String, List<Offset>> _weg = {};
@@ -139,15 +142,17 @@ class TathergangBuehne extends WeltSzene implements GefuehrteSzene, SzenenBuehne
 
   /// Gedämpftes Haus, ein ruhiger heller Schein über dem Schauplatz.
   @override
-  SzenenLicht? get licht => SzenenLicht(
-    dunkel: 0.5,
-    taschenlampe: false,
-    punkte: [
-      ...dekoKerzen,
-      SzenenLichtpunkt(mitte.dx, mitte.dy, z: 2.4, radius: 7.5, farbe: const Color(0xFFE9D3AC)),
-      for (final p in plaetze.values) SzenenLichtpunkt(p.dx, p.dy, z: 1.6, radius: 2.2, farbe: const Color(0xFF8A7350)),
-    ],
-  );
+  SzenenLicht? get licht => tag
+      ? const SzenenLicht(dunkel: 0, tag: true, taschenlampe: false, windstill: true)
+      : SzenenLicht(
+          dunkel: 0.5,
+          taschenlampe: false,
+          punkte: [
+            ...dekoKerzen,
+            SzenenLichtpunkt(mitte.dx, mitte.dy, z: 2.4, radius: 7.5, farbe: const Color(0xFFE9D3AC)),
+            for (final p in plaetze.values) SzenenLichtpunkt(p.dx, p.dy, z: 1.6, radius: 2.2, farbe: const Color(0xFF8A7350)),
+          ],
+        );
 
   // SzenenRegie
 

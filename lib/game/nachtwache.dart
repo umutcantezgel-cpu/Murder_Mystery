@@ -169,6 +169,10 @@ class Nachtwache extends Schleichen {
   @override
   List<SchleichFigur> get figuren => waechter;
 
+  /// Eine Wache hat ihn (Tests).
+  @visibleForTesting
+  void fange() => _beende(SchleichEnde.entdeckt);
+
   bool get gejagt => waechter.any((w) => w.tun == WachTun.jagt);
   bool get gesucht => waechter.any((w) => w.tun == WachTun.sucht || w.tun == WachTun.horcht);
 

@@ -8,6 +8,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mordakte/einsatz/einsatz_seite.dart';
 import 'package:mordakte/einsatz/einsatz.dart';
+import 'package:mordakte/game/input/erste_schritte.dart';
 import 'package:mordakte/game/mordakte_game.dart';
 import 'package:mordakte/handgriffe/handgriff_szene.dart';
 import 'package:mordakte/l10n/gen/app_localizations.dart';
@@ -53,10 +54,18 @@ void main() {
       await t.pumpWidget(app(m, EinsatzSpiel(einsatz: e, daten: klassenDaten('ravensmoor'), merker: const {}, onFertig: (_) {}, onRaus: () {})));
       await laufe(t, 6);
       final spiel = t.widget<GameWidget<MordakteGame>>(find.byType(GameWidget<MordakteGame>)).game!;
-      final vorher = spiel.eigenePosition, ziel = vorher.translate(-1.5, 0.5);
+      // Beim allerersten Mal steht da, wie es geht; danach nie wieder.
+      final erst = find.textContaining(pc ? 'Klick auf den Boden' : 'Tipp auf den Boden'), dann = find.textContaining('ein rundes Zeichen');
+      expect((erst.evaluate().length, dann.evaluate().length), (1, 0));
+      final vorher = spiel.eigenePosition, ziel = vorher.translate(-1.8, 0.5);
       await t.tapAt(spiel.worldToScreen(ziel.dx, ziel.dy));
       await laufe(t, 2);
       expect((spiel.eigenePosition - ziel).distance, lessThan(0.3), reason: 'von $vorher');
+      expect((erst.evaluate().length, dann.evaluate().length), (0, 1));
+      spiel.gehandelt.value = true;
+      await laufe(t);
+      expect(dann, findsNothing);
+      expect(m.hinweisOffen(ErsteSchritte.laufen) || m.hinweisOffen(ErsteSchritte.tun), isFalse);
       await t.pumpWidget(const SizedBox());
       debugDefaultTargetPlatformOverride = null;
     });
@@ -67,7 +76,13 @@ void main() {
     final m = await meta(t);
     final wege = GoRouter(
       initialLocation: '/einsatz/ravensmoor_1',
-      routes: [GoRoute(path: '/einsatz/:id', builder: (_, s) => EinsatzSeite(id: s.pathParameters['id']!)), GoRoute(path: '/einsaetze', builder: (_, _) => const Text('Auswahl'))],
+      routes: [
+        GoRoute(
+          path: '/einsatz/:id',
+          builder: (_, s) => EinsatzSeite(id: s.pathParameters['id']!),
+        ),
+        GoRoute(path: '/einsaetze', builder: (_, _) => const Text('Auswahl')),
+      ],
     );
     await t.pumpWidget(
       ChangeNotifierProvider.value(
@@ -104,6 +119,33 @@ void main() {
     await t.tap(find.text('Zurück'));
     await laufe(t);
     expect(find.text('Auswahl'), findsOneWidget);
+    await t.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('Viermal erwischt: Erledigtes bleibt, die Wachen werden müder, und man darf wieder hinein', (t) async {
+    geraet(t, const Size(390, 844));
+    final m = await meta(t);
+    final e = einsaetzeVon('ravensmoor').firstWhere((e) => e.nr == 1);
+    await t.pumpWidget(app(m, EinsatzSpiel(einsatz: e, daten: klassenDaten('ravensmoor'), merker: const {}, onFertig: (_) {}, onRaus: () {})));
+    await laufe(t);
+    final karte = t.state<EinsatzSpielState>(find.byType(EinsatzSpiel)).karte;
+    karte.erledige(karte.aufgaben.first);
+    await laufe(t, 0.3);
+    await t.tap(find.text('Weiter'));
+    await laufe(t, 0.3);
+    var (weit, nachsicht) = (karte.wache.sichtweite, karte.wache.nachsicht);
+    for (var i = 0; i < 4; i++) {
+      karte.wache.fange();
+      await laufe(t, 2);
+      expect(find.text('Erwischt'), findsOneWidget);
+      await t.tap(find.text('Noch einmal'));
+      await laufe(t, 0.5);
+      expect(karte.wache.sichtweite, lessThan(weit));
+      expect(karte.wache.nachsicht, greaterThan(nachsicht));
+      (weit, nachsicht) = (karte.wache.sichtweite, karte.wache.nachsicht);
+    }
+    expect(karte.steht, isFalse);
+    expect(karte.erledigt, {karte.aufgaben.first.id});
     await t.pumpWidget(const SizedBox());
   });
 

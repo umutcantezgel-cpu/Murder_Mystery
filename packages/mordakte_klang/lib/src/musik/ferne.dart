@@ -36,6 +36,7 @@ final Map<String, (Bus Function(KlangZufall z, int v), double)> _katalog = {
   'palme': (_palme, -30),
   'seil': (_seil, -29),
   'eis': (_eis, -29),
+  'turm': (_turm, -28),
 };
 
 int _n(double s) => (s * musikRate).round();
@@ -447,4 +448,19 @@ Bus _eis(KlangZufall z, int v) {
   splitter(v == 1 ? 0.62 : 0.55, 1, v == 1 ? 20 : 13, 0.022);
   if (v == 2) splitter(1.05, 0.55, 9, 0.028);
   return _fern(p, dumpf: 5200, raum: _hof(), hall: 0.45, nach: 1.2);
+}
+
+/// Der Kirchturm hinter der Domgasse: ein Viertel, oder ein paar Stunden. Die
+/// Glocke hat einen Sprung, den außer dem Küster niemand hört.
+Bus _turm(KlangZufall z, int v) {
+  final schlaege = v == 1 ? const [(0.05, 1.0), (1.35, 0.84)] : const [(0.05, 0.84), (2.1, 0.84), (4.15, 0.84)];
+  final p = Float64List(_n(v == 1 ? 6.4 : 9.0));
+  for (final (ab, um) in schlaege) {
+    for (final (r, a, t60) in const [(0.5, 0.5, 4.2), (1.0, 0.8, 3.4), (1.19, 0.5, 2.6), (1.5, 0.35, 2.0), (2.0, 0.45, 1.8), (2.67, 0.2, 1.1), (3.01, 0.15, 0.8)]) {
+      mode(p, 330 * um * r * (1 + 0.001 * z.rauschen()), 0.2 * a, t60, ab: _n(ab));
+      mode(p, 331.4 * um * r, 0.08 * a, t60 * 0.9, ab: _n(ab));
+    }
+    _stoss(p, z, ab, 0.10, 0.02, Filter.band(900, q: 0.8));
+  }
+  return _fern(p, dumpf: 1500, raum: _hof(), hall: 1.0, nach: 1.8);
 }
