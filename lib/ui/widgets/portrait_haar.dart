@@ -147,11 +147,12 @@ extension _PortraetHaar on PortraitPainter {
   void _scheitel(Canvas c, FigurAussehen a, _Masse m) {
     final b = m.b, o = m.oben;
     final sx = 50 - b * 0.42;
-    // Kurze Seite links vom Scheitel, darüber die Tolle nach rechts.
+    // Kurze Seite links vom Scheitel, darüber die Tolle nach rechts. Die Seite reicht unter die Tolle,
+    // sonst klafft oben am Scheitel eine Kerbe.
     final links = Path()
       ..moveTo(50 - b - 0.7, m.augenY + 0.4)
-      ..cubicTo(50 - b * 1.16, o + 8, 50 - b * 0.98, o - 1.5, sx, o - 3.6)
-      ..lineTo(sx - 0.4, o + 5.6)
+      ..cubicTo(50 - b * 1.18, o + 8, 50 - b * 1.02, o - 2.2, sx + 3.4, o - 4.4)
+      ..lineTo(sx + 2, o + 6)
       ..quadraticBezierTo(50 - b * 0.8, o + 8.5, 50 - b * 0.86, o + 13)
       ..lineTo(50 - b + 1.7, m.augenY)
       ..close();

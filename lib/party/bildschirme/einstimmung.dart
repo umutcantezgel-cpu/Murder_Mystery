@@ -148,9 +148,12 @@ class VorstellungsKarte extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
                 Expanded(
-                  child: Padding(
-                    padding: const EdgeInsets.only(bottom: MFilmszene.ueberlappung - 12),
-                    child: SingleChildScrollView(reverse: true, child: _angaben(context, 84)),
+                  child: CustomPaint(
+                    painter: _Schattenfeld(context.farben.grund),
+                    child: Padding(
+                      padding: const EdgeInsets.only(bottom: MFilmszene.ueberlappung - 12),
+                      child: SingleChildScrollView(reverse: true, child: _angaben(context, 84)),
+                    ),
                   ),
                 ),
                 const SizedBox(width: MMass.s32),
@@ -226,4 +229,41 @@ String? vorstellungSpieler(PartySitzung s, String figur) {
   final n = s.solo ? '' : (s.namen[figur] ?? '').trim();
   if (n.isNotEmpty) return _de.einstimmung_gespielt_von(n);
   return s.solo || s.online ? _de.einstimmung_app_spielt(s.figurName(figur)) : null;
+}
+
+/// Ein weicher Schatten links unten: Name und Satz stehen auch vor einem hellen Boden gut lesbar da.
+class _Schattenfeld extends CustomPainter {
+  const _Schattenfeld(this.farbe);
+
+  final Color farbe;
+
+  @override
+  void paint(Canvas c, Size size) {
+    final feld = Rect.fromCenter(center: Offset(size.width * 0.16, size.height * 0.72), width: size.width * 2.1, height: size.height * 1.7);
+    c.drawOval(
+      feld,
+      Paint()
+        ..shader = RadialGradient(
+          colors: [farbe.withValues(alpha: 0.8), farbe.withValues(alpha: 0.62), farbe.withValues(alpha: 0)],
+          stops: const [0, 0.45, 1],
+          transform: _Oval(feld),
+        ).createShader(Rect.fromCircle(center: feld.center, radius: feld.width / 2)),
+    );
+  }
+
+  @override
+  bool shouldRepaint(_Schattenfeld alt) => alt.farbe != farbe;
+}
+
+/// Drückt einen runden Verlauf auf die Höhe von [feld].
+class _Oval extends GradientTransform {
+  const _Oval(this.feld);
+
+  final Rect feld;
+
+  @override
+  Matrix4 transform(Rect bounds, {TextDirection? textDirection}) => Matrix4.identity()
+    ..translateByDouble(0, feld.center.dy, 0, 1)
+    ..scaleByDouble(1, feld.height / feld.width, 1, 1)
+    ..translateByDouble(0, -feld.center.dy, 0, 1);
 }
