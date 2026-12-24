@@ -3,7 +3,8 @@
 // Text, Knöpfe, die man nicht trifft, und Stellen, an denen es nicht weitergeht.
 //   KAP=geschichte_24 GERAET=handy SPRACHE=en flutter test --no-pub tool/ermittlung/durchspiel_test.dart
 // GERAET: handy, klein, quer, laptop, pc. SAAT ändert die Reihenfolge, SCHRIFT vergrößert die Schrift, BILD=1 legt zu
-// jedem Fund ein Bild nach build/bild/durchspiel/. Viele Kapitel auf einmal: tool/ermittlung/durchspielen.py
+// jedem Fund ein Bild nach build/bild/durchspiel/, NEUSTART=1 beendet die App mitten in Szenen, TASTEN=1 nimmt nur die
+// Tasten, die auch der Controller hat. Viele Kapitel auf einmal: tool/ermittlung/durchspielen.py
 // ignore_for_file: invalid_use_of_visible_for_testing_member
 import 'dart:convert';
 import 'dart:io';
@@ -15,6 +16,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mordakte/app/tastatur.dart';
 import 'package:mordakte/ermittlung/bausteine.dart';
 import 'package:mordakte/ermittlung/block.dart';
 import 'package:mordakte/ermittlung/entscheidung.dart';
@@ -35,12 +37,14 @@ import 'package:mordakte/handgriffe/lausch_tafel.dart';
 import 'package:mordakte/l10n/lookup.dart';
 import 'package:mordakte/l10n/sprache.dart' as app;
 import 'package:mordakte/meta/meta_store.dart';
+import 'package:mordakte/stil/fokus_rahmen.dart';
 import 'package:mordakte/stil/stil.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../test/schriften.dart';
 import 'blick.dart';
+import 'tasten.dart';
 
 void main() {
   final umgebung = Platform.environment;
@@ -73,6 +77,9 @@ class _Spieler {
 
   /// Beendet das Spiel immer wieder mitten in einer Szene (`NEUSTART=1`).
   final bool neustart = Platform.environment['NEUSTART'] != null;
+
+  /// Spielt mit den Tasten, die auch der Controller hat, und tippt nirgends (`TASTEN=1`).
+  final bool tasten = Platform.environment['TASTEN'] != null;
 
   final _rahmen = GlobalKey();
   final funde = <String, int>{};
@@ -132,6 +139,15 @@ class _Spieler {
       await melde('„$was“ fehlt');
       return false;
     }
+    if (tasten) {
+      if (await geheZu(t, f)) {
+        await taste(t, LogicalKeyboardKey.enter);
+        await warte(1);
+        return true;
+      }
+      if (f.evaluate().isEmpty) return false;
+      await melde('„$was“ ist mit den Tasten nicht zu erreichen');
+    }
     final ziel = f.last;
     if (ziel.hitTestable().evaluate().isEmpty) {
       await t.ensureVisible(ziel);
@@ -163,7 +179,7 @@ class _Spieler {
       if (_tippen.evaluate().isNotEmpty) {
         // In der Mitte liegt manchmal die Zeile von vorhin, die sich aufklappen lässt; der Knopf gilt immer.
         final knopf = _knopf(l.ermittlung_weiter).hitTestable();
-        await t.tap(knopf.evaluate().isNotEmpty ? knopf.last : _tippen.last, warnIfMissed: false);
+        tasten ? await taste(t, LogicalKeyboardKey.enter) : await t.tap(knopf.evaluate().isNotEmpty ? knopf.last : _tippen.last, warnIfMissed: false);
       }
       await warte(1);
     }
@@ -196,7 +212,7 @@ class _Spieler {
     for (var i = 0; i < 6 && !_frei; i++) {
       final zu = find.byIcon(Icons.close_rounded);
       if (zu.evaluate().isEmpty) break;
-      await t.tap(zu.last, warnIfMissed: false);
+      tasten ? await taste(t, LogicalKeyboardKey.escape) : await t.tap(zu.last, warnIfMissed: false);
       await warte(3);
       await lies();
     }
@@ -504,7 +520,7 @@ class _Spieler {
           locale: Locale(sprache),
           supportedLocales: L.supportedLocales,
           localizationsDelegates: L.localizationsDelegates,
-          builder: (context, kind) => MediaQuery(data: MediaQuery.of(context).copyWith(textScaler: TextScaler.linear(schrift)), child: kind!),
+          builder: (context, kind) => MediaQuery(data: MediaQuery.of(context).copyWith(textScaler: TextScaler.linear(schrift)), child: tasten ? Tastatur(zurueck: () async => false, child: kind!) : kind!),
           home: ErmittlungSeite(kapitel: kapitel),
         ),
       ),
@@ -536,6 +552,12 @@ class _Spieler {
     t.view.physicalSize = geraeteMasse[geraet]!;
     t.view.devicePixelRatio = 1;
     addTearDown(t.view.reset);
+    Eingabe.pad.value = tasten;
+    if (tasten) FokusRahmen.zeigen();
+    addTearDown(() {
+      Eingabe.pad.value = false;
+      FokusRahmen.verbergen();
+    });
     // Was frühere Kapitel mitgeben, liegt schon im Notizbuch.
     final [akte, nr] = kapitel.split(RegExp(r'_(?=\d+$)'));
     final nimmt = ((jsonDecode(File('content/ermittlung/$akte/$nr.json').readAsStringSync()) as Map)['nimmt'] as List? ?? const []).cast<String>();

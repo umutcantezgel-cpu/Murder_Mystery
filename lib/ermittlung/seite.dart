@@ -27,6 +27,8 @@ import '../l10n/lookup.dart';
 import '../meta/meta_store.dart';
 import '../party/daten.dart';
 import '../party/erzaehler_szene.dart' show Titelkarte;
+import '../party/szenen_tasten.dart';
+import '../stil/fokus_rahmen.dart';
 import '../stil/stil.dart';
 import '../ui/widgets/portrait.dart' show PortraitStimmung;
 import 'bausteine.dart';
@@ -164,6 +166,9 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
     if (_fenster == null && _szene == null) _zeige(e);
   })..eigenesAussehen = detektivAussehen(_meta);
   final _fokus = FocusNode(debugLabel: 'Ermittlung');
+
+  /// Die Knöpfe über der Karte: Zettel oder Bericht, Notizbuch, Wohin.
+  final _kopfFokus = FocusNode(debugLabel: 'Ermittlung, Kopf', canRequestFocus: false, skipTraversal: true);
   late final Timer _uhr;
   Timer? _speichern;
   bool _wach = true;
@@ -328,6 +333,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
     _stand.removeListener(_geaendert);
     _karte.dispose();
     _fokus.dispose();
+    _kopfFokus.dispose();
     _stand.dispose();
     Stimmlager.instanz.removeListener(_holeStimme);
     _stimme?.dispose();
@@ -580,6 +586,13 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
   void _zu() {
     _schliesse();
     _weiter();
+  }
+
+  /// L oder X am Controller: von der Karte hinauf zu den Knöpfen. Auf der Karte gehören die Pfeile den Füßen; ohne
+  /// diesen Weg käme am Controller niemand an die Ziele oder zum Bericht.
+  void _zumKopf() {
+    FokusRahmen.zeigen();
+    MFokus.hauptknopf(_kopfFokus, szene: false)?.requestFocus();
   }
 
   void _raus() => _runde != null ? context.go(Routes.gemeinsam) : (context.canPop() ? context.pop() : context.go(Routes.geschichte));
@@ -1100,7 +1113,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
     // Über einer Szene oder am Handy über einem Fenster stünde die Nachricht auf dem Titel.
     final zettel = frei || (breit && szene == null && !_titelbild) ? _zettel : null;
     final gast = _runde?.gastgeber ?? false ? _runde!.gruppe.klopfendeJetzt.firstOrNull : null;
-    return CallbackShortcuts(
+    final tasten = CallbackShortcuts(
       bindings: ruhig
           ? {
               const SingleActivator(LogicalKeyboardKey.keyN): _notizbuch,
@@ -1112,20 +1125,25 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
       child: Stack(
         fit: StackFit.expand,
         children: [
-          GameView(
-            session: _karte,
-            fokus: _fokus,
-            steuerung: frei,
-            verdeckt: !frei,
-            regung: (_fenster, _szenenNr, _nah, _spricht),
-            kameraPassend: true,
-            sichtRand: _rand(context),
-            umgebung: SzenenUmgebung(mitte: Color.lerp(f.nachtOben, f.schein, 0.1)!, rand: f.grund),
-            ersteSchritte: true,
-            vorhang: MLadevorhang(akte: titelkulisse(_k).akte, bild: titelkulisse(_k).bild, text: frei ? l.abend_laedt : null),
+          // Solange die Wahl oben auf den Knöpfen steht, gehen die Pfeile von Knopf zu Knopf und nicht zurück auf die Karte.
+          ListenableBuilder(
+            listenable: _kopfFokus,
+            builder: (context, welt) => ExcludeFocusTraversal(excluding: _kopfFokus.hasFocus, child: welt!),
+            child: GameView(
+              session: _karte,
+              fokus: _fokus,
+              steuerung: frei,
+              verdeckt: !frei,
+              regung: (_fenster, _szenenNr, _nah, _spricht),
+              kameraPassend: true,
+              sichtRand: _rand(context),
+              umgebung: SzenenUmgebung(mitte: Color.lerp(f.nachtOben, f.schein, 0.1)!, rand: f.grund),
+              ersteSchritte: true,
+              vorhang: MLadevorhang(akte: titelkulisse(_k).akte, bild: titelkulisse(_k).bild, text: frei ? l.abend_laedt : null),
+            ),
           ),
           if (_gang case final g? when frei) LauschTafel(g, nameVon: (id) => _sprecher(_daten.kanonKennung[id] ?? id)?.name ?? id),
-          if (frei) _kopf(context, breit: breit, ruhig: ruhig),
+          if (frei) Focus(focusNode: _kopfFokus, child: _kopf(context, breit: breit, ruhig: ruhig)),
           if (_fenster case final w? when szene == null) w(),
           if (_titelbild) _titelseite(context),
           if (szene != null) ...[
@@ -1171,6 +1189,13 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
             ),
         ],
       ),
+    );
+    return SzenenTasten(
+      szene: _fokus,
+      frei: ruhig,
+      liste: _zumKopf,
+      // Mitten im Gang führt Zurück aus dem Gang, nicht aus dem Kapitel.
+      child: Actions(actions: {if (_gang != null) MZurueckIntent: CallbackAction<MZurueckIntent>(onInvoke: (_) => _gangAus())}, child: tasten),
     );
   }
 
@@ -1219,7 +1244,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    _KopfKnopf(icon: Icons.arrow_back_rounded, text: l.common_back, onTap: _gang == null ? _raus : _gangAus),
+                    MNebensache(child: _KopfKnopf(icon: Icons.arrow_back_rounded, text: l.common_back, onTap: _gang == null ? _raus : _gangAus)),
                     const SizedBox(width: MMass.s8),
                     Expanded(
                       child: Align(
@@ -1228,18 +1253,30 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
                             ? const SizedBox.shrink()
                             : ConstrainedBox(
                                 constraints: const BoxConstraints(maxWidth: 560),
-                                child: ZielZettel(
-                                  ziel: ziel,
-                                  stand: _stand,
-                                  merk: _zielMerk,
-                                  onTap: _ziele,
-                                  sonst: _stand.berichtOffen ? MKnopf(text: l.ermittlung_bericht_schreiben, icon: Icons.edit_note_rounded, onPressed: _bericht) : null,
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Flexible(
+                                      child: ZielZettel(
+                                        ziel: ziel,
+                                        stand: _stand,
+                                        merk: _zielMerk,
+                                        onTap: _ziele,
+                                        sonst: _stand.berichtOffen ? MKnopf(text: l.ermittlung_bericht_schreiben, icon: Icons.edit_note_rounded, onPressed: _bericht) : null,
+                                      ),
+                                    ),
+                                    if (breit)
+                                      ValueListenableBuilder(
+                                        valueListenable: Eingabe.pad,
+                                        builder: (context, amPad, _) => amPad ? const Padding(padding: EdgeInsets.only(left: 10), child: MTaste('L', pad: 'X', hell: true)) : const SizedBox.shrink(),
+                                      ),
+                                  ],
                                 ),
                               ),
                       ),
                     ),
                     const SizedBox(width: MMass.s8),
-                    _KopfKnopf(icon: Icons.menu_book_rounded, text: l.ermittlung_notizbuch, taste: breit ? 'N' : null, zahl: _stand.ungelesen, onTap: ruhig ? _notizbuch : null),
+                    _KopfKnopf(icon: Icons.menu_book_rounded, text: l.ermittlung_notizbuch, taste: breit ? 'N' : null, pad: 'Y', zahl: _stand.ungelesen, onTap: ruhig ? _notizbuch : null),
                     const SizedBox(width: MMass.s8),
                     _KopfKnopf(icon: Icons.map_outlined, text: l.ermittlung_wohin, taste: breit ? 'O' : null, onTap: ruhig ? _orte : null),
                   ],
@@ -1263,12 +1300,14 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
 
 /// Schräger Knopf im Kopf der Spielwelt; am PC mit Wort und Taste.
 class _KopfKnopf extends StatelessWidget {
-  const _KopfKnopf({required this.icon, required this.text, required this.onTap, this.zahl = 0, this.taste});
+  const _KopfKnopf({required this.icon, required this.text, required this.onTap, this.zahl = 0, this.taste, this.pad});
   final IconData icon;
   final String text;
   final VoidCallback? onTap;
   final int zahl;
-  final String? taste;
+
+  /// Die Taste mit derselben Wirkung, und der Knopf am Controller, wenn es einen eigenen gibt.
+  final String? taste, pad;
 
   @override
   Widget build(BuildContext context) {
@@ -1307,8 +1346,10 @@ class _KopfKnopf extends StatelessWidget {
                               Icon(icon, color: f.papier, size: 24),
                               const SizedBox(width: 10),
                               Text(text, style: s.marke.copyWith(color: f.papier, fontSize: 18)),
-                              const SizedBox(width: 10),
-                              MTaste(taste!, hell: true),
+                              ValueListenableBuilder(
+                                valueListenable: Eingabe.pad,
+                                builder: (context, amPad, _) => amPad && pad == null ? const SizedBox.shrink() : Padding(padding: const EdgeInsets.only(left: 10), child: MTaste(taste!, pad: pad, hell: true)),
+                              ),
                             ],
                           ),
                         ),
