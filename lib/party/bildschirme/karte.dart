@@ -27,6 +27,7 @@ import 'gespraech_szene.dart';
 import 'moment.dart' show EinflussDarstellung;
 import 'notizbuch.dart';
 import 'npc_karte.dart';
+import 'selbst_suchen.dart' show selbstGeschafft;
 import 'zug_tafel.dart';
 
 L get _de => oberflaeche;
@@ -69,6 +70,9 @@ class _KartenBildschirmState extends State<KartenBildschirm> {
 
   /// Abstecher, dessen Bestätigung gerade offen ist.
   AbstecherOrt? _abstecher;
+
+  /// Der Zug, in dem man gerade selbst fragt, statt zu würfeln.
+  int? _fragt;
 
   PartySitzung get s => widget.sitzung;
 
@@ -235,7 +239,21 @@ class _KartenBildschirmState extends State<KartenBildschirm> {
               ),
               // Solange der Vorleser die Folgen liest, wartet alles andere.
               if (!s.folgenOffen) ...[
-                if (zug?.phase == RundenZugPhase.wurf) _szeneDarueber('wurf', WuerfelTafel(key: ValueKey(zug!.aktion), sitzung: s), dunkel: 0.6),
+                if (zug?.phase == RundenZugPhase.wurf)
+                  if (_fragt == zug!.aktion && s.selbstFragen && s.handszenen.isNotEmpty)
+                    _szeneDarueber('nachfragen-${zug.aktion}', Befragen(
+                      szene: s.handszenen.first,
+                      daten: s.daten,
+                      ueberKarte: true,
+                      umkehrbar: true,
+                      onFertig: (e) {
+                        setState(() => _fragt = null);
+                        selbstGeschafft(s, e.guete);
+                      },
+                      onZurueck: () => setState(() => _fragt = null),
+                    ), dunkel: 0.45)
+                  else
+                    _szeneDarueber('wurf', WuerfelTafel(key: ValueKey(zug.aktion), sitzung: s, onFragen: () => setState(() => _fragt = zug.aktion)), dunkel: 0.6),
                 if (zug?.phase == RundenZugPhase.tischruf) _szeneDarueber('tischruf', TischrufTafel(sitzung: s), dunkel: 0.6),
                 // Bei einer Person fragt man erst selbst, dann kommt ihre Aussage.
                 if (s.gespraechsszene case final szene?)

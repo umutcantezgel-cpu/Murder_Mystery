@@ -24,7 +24,7 @@ import 'vorleser.dart';
 /// Schweigen aus, bis sie von selbst weiterredet. Was sie dann zu erzählen
 /// hat, steht nicht hier, sondern auf der Fundkarte.
 class Befragen extends StatefulWidget {
-  const Befragen({super.key, required this.szene, this.daten, this.wer, required this.onFertig, required this.onZurueck, this.ueberKarte = false, this.gewinn}) : assert(daten != null || wer != null);
+  const Befragen({super.key, required this.szene, this.daten, this.wer, required this.onFertig, required this.onZurueck, this.ueberKarte = false, this.umkehrbar = false, this.gewinn}) : assert(daten != null || wer != null);
 
   final Map<String, Object?> szene;
   final PartyDaten? daten;
@@ -36,6 +36,9 @@ class Befragen extends StatefulWidget {
 
   /// Über der Karte bleibt der Ort zu sehen, und wer nicht mag, überspringt das Gespräch.
   final bool ueberKarte;
+
+  /// Über der Karte, aber wer geht, lässt nichts aus: Es wartet noch der Wurf.
+  final bool umkehrbar;
 
   /// So viele Nachtminuten spart es, wenn jeder Ton sitzt.
   final int? gewinn;
@@ -324,7 +327,7 @@ class BefragenState extends State<Befragen> with SingleTickerProviderStateMixin 
     final fertig = spiel.fertig, geantwortet = _antwort != null;
     // Weg von hier geht es immer; am quer gehaltenen Handy steht das oben, damit unten Platz ist.
     final weg = [
-      if (!widget.ueberKarte)
+      if (!widget.ueberKarte || widget.umkehrbar)
         MKnopf(text: l.common_back, art: MKnopfArt.leise, icon: Icons.arrow_back_rounded, onPressed: widget.onZurueck)
       else if (!fertig)
         MKnopf(key: const Key('befragen-ueberspringen'), text: l.befragen_ueberspringen, art: MKnopfArt.leise, icon: Icons.skip_next_rounded, onPressed: widget.onZurueck),

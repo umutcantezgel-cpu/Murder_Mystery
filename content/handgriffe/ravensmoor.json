@@ -79,7 +79,7 @@
         "werkzeuge": ["lupe"],
         "funde": [
           {"id": "briefe", "was": "brief", "x": 42, "y": 48, "gross": 1.2, "name": "Verschobene Briefe", "text": "Jemand hat darin gelesen."},
-          {"id": "schloss", "was": "kratzer", "x": 80, "y": 16, "sicht": "lupe", "gross": 0.8, "name": "Kratzer am Schloss", "text": "Hier war ein Nachschlüssel am Werk."},
+          {"id": "schloss", "was": "kratzer", "auf": "schloss_blech", "x": 0.6, "y": 0.4, "sicht": "lupe", "gross": 0.6, "name": "Kratzer am Schloss", "text": "Hier war ein Nachschlüssel am Werk."},
           {"id": "tinte", "was": "fingerabdruck", "x": 74, "y": 74, "fakt": "f_z_butler", "sicht": "lupe", "gross": 0.9, "farbe": "26335A", "name": "Tintenfinger", "text": "Blauschwarz und noch frisch."},
           {"id": "staub", "was": "pulver", "x": 74, "y": 74, "ohne": "f_z_butler", "sicht": "lupe", "gross": 0.8, "farbe": "D8D0C0", "name": "Eine dünne Staubschicht", "text": "Sie liegt auf den unteren Briefen."}
         ],
@@ -87,6 +87,7 @@
           {"was": "papiere", "lose": true, "ueber": "briefe", "gross": 1.1},
           {"was": "umschlag", "lose": true, "x": 66, "y": 52, "dreh": 20},
           {"was": "umschlag", "lose": true, "x": 26, "y": 74, "dreh": -14, "gross": 0.9},
+          {"id": "schloss_blech", "was": "schlossblech", "x": 80, "y": 20, "gross": 1.2, "dreh": 0},
           {"was": "fuellfeder", "x": 30, "y": 12, "dreh": 6},
           {"was": "siegel", "x": 88, "y": 46},
           {"was": "tintenfass", "x": 14, "y": 24}
@@ -104,10 +105,11 @@
         "werkzeuge": ["lupe"],
         "funde": [
           {"id": "diplom", "was": "telegramm", "x": 48, "y": 34, "gross": 1.5, "dreh": -4, "name": "Ein Diplom", "text": "Ausgestellt auf den Namen Henry Marsh."},
-          {"id": "tinte", "was": "fingerabdruck", "x": 82, "y": 82, "fakt": "f_z_aerztin", "sicht": "lupe", "gross": 0.9, "farbe": "26335A", "name": "Tintenfinger", "text": "Blauschwarz und frisch, am Griff."},
-          {"id": "faden", "was": "faden", "x": 82, "y": 82, "ohne": "f_z_aerztin", "sicht": "lupe", "gross": 0.6, "farbe": "7A6A8A", "name": "Ein Wollfaden", "text": "Am Griff, zwischen etwas Glasstaub."}
+          {"id": "tinte", "was": "fingerabdruck", "auf": "griff", "x": 0, "y": -2.8, "fakt": "f_z_aerztin", "sicht": "lupe", "gross": 0.9, "farbe": "26335A", "name": "Tintenfinger", "text": "Blauschwarz und frisch, am Griff."},
+          {"id": "faden", "was": "faden", "auf": "griff", "x": 0, "y": -2.8, "ohne": "f_z_aerztin", "sicht": "lupe", "gross": 0.6, "farbe": "7A6A8A", "name": "Ein Wollfaden", "text": "Am Griff, zwischen etwas Glasstaub."}
         ],
         "dinge": [
+          {"id": "griff", "was": "koffergriff", "x": 80, "y": 84, "farbe": "3A2A20", "dreh": 0},
           {"was": "tuch", "lose": true, "ueber": "diplom", "gross": 1.2, "farbe": "2F5662"},
           {"was": "flaeschchen", "x": 18, "y": 74, "text": "Sauber beschriftet."},
           {"was": "flaeschchen", "x": 32, "y": 74, "farbe": "7A5A2C"},
@@ -142,21 +144,17 @@
         "handgriff": "nahaufnahme",
         "titel": "Hinter dem Pendel",
         "auftrag": "Halte das Pendel nicht an. Leuchte ins Gehäuse.",
-        "grund": "dielen",
+        "grund": "uhrkasten",
         "licht": "dunkel",
-        "rahmen": "schublade",
-        "grundfarbe": "4A2C18",
         "funde": [
-          {"id": "ring", "was": "siegelring", "x": 60, "y": 66, "fakt": "f_fundort_witwe", "gross": 2, "name": "Ein Siegelring", "text": "Er gehört Lord Edmund."},
-          {"id": "schluessel", "was": "schluessel", "x": 60, "y": 66, "ohne": "f_fundort_witwe", "gross": 1.4, "dreh": 80, "name": "Ein Schlüssel", "text": "Für den Vorratskeller. Er hängt immer hier."}
+          {"id": "ring", "was": "siegelring", "x": 62, "y": 88, "fakt": "f_fundort_witwe", "gross": 2, "name": "Ein Siegelring", "text": "Er gehört Lord Edmund."},
+          {"id": "schluessel", "was": "schluessel", "x": 62, "y": 88, "ohne": "f_fundort_witwe", "gross": 1.4, "dreh": 80, "name": "Ein Schlüssel", "text": "Für den Vorratskeller. Er hängt immer hier."}
         ],
         "dinge": [
           {"was": "tuch", "lose": true, "ueber": "ring", "gross": 0.9, "farbe": "4A3A2A", "fakt": "f_fundort_witwe"},
           {"was": "tuch", "lose": true, "ueber": "schluessel", "gross": 0.9, "farbe": "4A3A2A", "ohne": "f_fundort_witwe"},
-          {"was": "zahnrad", "x": 24, "y": 18, "gross": 1.6},
-          {"was": "zahnrad", "x": 38, "y": 24, "gross": 1.1},
-          {"was": "kette", "x": 78, "y": 26, "gross": 1.3},
-          {"was": "spinnwebe", "x": 20, "y": 80, "gross": 0.8}
+          {"was": "wollmaus", "x": 28, "y": 88},
+          {"was": "spinnwebe", "x": 90, "y": 12, "gross": 0.8}
         ]
       }
     ],
@@ -168,7 +166,7 @@
         "grund": "regal",
         "funde": [
           {"id": "ring", "was": "siegelring", "x": 54, "y": 40, "fakt": "f_fundort_butler", "gross": 2, "name": "Ein Siegelring", "text": "Er gehört Lord Edmund."},
-          {"id": "staub", "was": "staubstreifen", "x": 54, "y": 40, "ohne": "f_fundort_butler", "name": "Nur Staub", "text": "Hinter dem Silberkasten liegt nichts."}
+          {"id": "staub", "was": "wollmaus", "x": 54, "y": 40, "ohne": "f_fundort_butler", "name": "Nur Staub", "text": "Hinter dem Silberkasten liegt nichts."}
         ],
         "dinge": [
           {"was": "silberkasten", "lose": true, "ueber": "ring", "gross": 1.1, "fakt": "f_fundort_butler"},

@@ -19,6 +19,7 @@ class ErzaehlerSzene extends StatefulWidget {
     this.marke,
     this.titel,
     this.figuren,
+    this.bild,
     this.kulisse = 1,
     this.hinweis,
     this.kopf,
@@ -36,6 +37,9 @@ class ErzaehlerSzene extends StatefulWidget {
 
   /// Was über dem Text steht, je Baustein (ab 0).
   final Widget? Function(BuildContext context, int nr)? figuren;
+
+  /// Das Bild zum Baustein mit dieser Kennung; `null`: die Kulisse.
+  final Widget? Function(BuildContext context, String kennung)? bild;
 
   /// Erste Kulisse; jeder Baustein zeigt die nächste.
   final int kulisse;
@@ -88,6 +92,7 @@ class _ErzaehlerSzeneState extends State<ErzaehlerSzene> {
     void weiter() => setState(() => _nr = nr + 1);
     final figuren = widget.figuren?.call(context, nr) ?? (offen ? _person(kennungen[nr]) : null);
     return PartySzene(
+      bild: kennungen.isEmpty ? null : widget.bild?.call(context, kennungen[nr]),
       kulisse: (widget.kulisse - 1 + nr) % 4 + 1,
       durchsichtig: widget.durchsichtig,
       marke: widget.marke,

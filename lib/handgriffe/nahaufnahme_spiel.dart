@@ -274,7 +274,14 @@ class NahaufnahmeSpiel extends ChangeNotifier {
     }
     // Hängt an der Stange oder steckt in einem Mantel: [y] zählt von der Stange abwärts.
     if (schrank && d.haengt) return Offset(o.dx, Untergrund.stange(flaeche.height) + d.y * 0.4);
-    if (_standflaechen.length == 1 && o.dy < unten - flaeche.height * (schrank ? 0.45 : 0.13)) return o;
+    // Vor dem Fenster liegt der Teppich: Was darauf liegt, bleibt dort.
+    if (szene.text('grund') == 'fensterplatz' && o.dy > (1 - Untergrund.fensterteppich) * flaeche.height) return o;
+    if (szene.text('grund') == 'wand') {
+      // Was lose ist, fällt zu Boden; was fest an der Wand sitzt oder auf den Kacheln liegt, bleibt.
+      if (o.dy > unten || (!d.lose && d.was != 'jukebox')) return o;
+    } else if (_standflaechen.length == 1 && o.dy < unten - flaeche.height * (schrank ? 0.45 : 0.13)) {
+      return o;
+    }
     final flach = d.bild.spur || const {'pulver', 'fleck'}.contains(d.was);
     final brett = _standflaechen.map((a) => a * flaeche.height).firstWhere((y) => o.dy <= y + 0.5, orElse: () => unten);
     if (const {'anhaenger', 'preisschild', 'pflanzschild'}.contains(d.was)) return Offset(o.dx, brett + 1.2);
@@ -319,10 +326,22 @@ class NahaufnahmeSpiel extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// So weit bleibt die Lampe hinter der Hand zurück.
+  static const _nachhang = lichtRadius * 0.45;
+
+  /// Eben ins Dunkle gegriffen, wohin noch kein Licht fiel.
+  bool _blind = false;
+
   void bewege(Offset p) {
     zeiger = p;
-    if (werkzeug == Suchwerkzeug.lampe) {
-      lampe = p;
+    final leuchtet = werkzeug == Suchwerkzeug.lampe, nachgezogen = dunkel && werkzeug == Suchwerkzeug.hand;
+    if (leuchtet) lampe = p;
+    // Im Dunkeln hält die andere Hand die Lampe: Sie kommt ein Stück dahinter mit.
+    if (nachgezogen) {
+      final weg = p - lampe;
+      if (weg.distance > _nachhang) lampe = p - weg / weg.distance * _nachhang;
+    }
+    if (leuchtet || nachgezogen) {
       for (final f in funde) {
         if (f.sicht == Sicht.lampe && streiflicht(f) > 0.6 && !verdeckt(f)) f.gesehen = true;
       }
@@ -338,6 +357,7 @@ class NahaufnahmeSpiel extends ChangeNotifier {
 
   /// Finger oder Maustaste unten. Wahr, wenn etwas gegriffen wurde.
   bool druecke(Offset p, {double rand = 2.4}) {
+    _blind = dunkel && werkzeug == Suchwerkzeug.hand && (lampe - p).distance > lichtRadius;
     bewege(p);
     if (werkzeug == Suchwerkzeug.hand) {
       for (final d in decken.reversed) {
@@ -404,6 +424,11 @@ class NahaufnahmeSpiel extends ChangeNotifier {
       if (f.sicht == Sicht.lampe && (dunkel || werkzeug == Suchwerkzeug.lampe) && !verdeckt(f) && streiflicht(f) > 0.15) f.gesehen = true;
     }
     bewege(p);
+    // Ein Tipp ins Finstere holt nur das Licht dorthin.
+    if (_blind) {
+      _blind = false;
+      return (folge: Tippfolge.nichts, ding: null);
+    }
     SuchDing? best;
     var nah = double.infinity;
     for (final f in funde) {
