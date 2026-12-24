@@ -13580,7 +13580,7 @@ class LDe extends L {
 
   @override
   String get abzeichen_sendeschluss_text =>
-      'Sende alle zehn Folgen von „Auf Sendung“.';
+      'Sende die ersten zehn Folgen von „Auf Sendung“.';
 
   @override
   String get send_leute => 'Wer steht am Tisch?';
@@ -13939,7 +13939,7 @@ class LDe extends L {
   String get send_unter => 'Funkhaus Wien, 1958. Du machst die Geräusche.';
 
   @override
-  String get send_marke => 'Zehn Live-Hörspiele';
+  String get send_marke => 'Zwanzig Live-Hörspiele';
 
   @override
   String get send_vorwort =>
@@ -14732,4 +14732,424 @@ class LDe extends L {
 
   @override
   String get zeitung_schein_zug => 'Augen auf: Wer saß am Fenster?';
+
+  @override
+  String ohr_fund_von(Object name) {
+    return 'Fund von $name';
+  }
+
+  @override
+  String get ohr_schicken => 'Band verschicken';
+
+  @override
+  String ohr_schicken_text(Object kiste, Object sterne) {
+    return 'Ein Band aus dem Karton, „$kiste“: Wer geht da im Dunkeln? Ich habe $sterne. Setz Kopfhörer auf und hör selbst.';
+  }
+
+  @override
+  String ohr_schicken_tag(Object sterne) {
+    return 'Das Band des Tages: Wer geht da im Dunkeln? Ich habe $sterne. Setz Kopfhörer auf und hör selbst.';
+  }
+
+  @override
+  String get abzeichen_weltreise => 'Weltreise';
+
+  @override
+  String get abzeichen_weltreise_text =>
+      'Bring Fräulein Fips wieder nach Hause.';
+
+  @override
+  String get send_takt_hoer => 'Zuhören …';
+
+  @override
+  String get send_takt_du => 'Jetzt du, im selben Takt';
+
+  @override
+  String get send_staffel1 => 'Kommissar Nebel';
+
+  @override
+  String get send_staffel2 => 'Fräulein Fips verreist';
+
+  @override
+  String get send_staffel2_unter =>
+      'Zweite Staffel, Herbst 1959 bis Frühling 1960';
+
+  @override
+  String get send_staffel2_text =>
+      'Derselbe Tisch, aber nichts klingt mehr wie gelernt: Die Kokosnuss ist ein Herz, das Donnerblech ein Gletscher, und das Pferd fährt zur See. Zehn neue Fälle auf Reisen.';
+
+  @override
+  String get send_staffel2_zu => 'Beginnt, sobald Folge 10 gelaufen ist.';
+
+  @override
+  String get send_band_schicken => 'Mitschnitt verschicken';
+
+  @override
+  String send_band_gruss(String titel) {
+    return 'Ich war auf Sendung! Hör dir „$titel“ an, alle Geräusche sind von mir. Auch die falschen.';
+  }
+
+  @override
+  String get send_band => 'Mitschnitt';
+
+  @override
+  String send_band_von(String name) {
+    return 'Mitschnitt von $name';
+  }
+
+  @override
+  String get send_band_ende => 'Das war die Sendung';
+
+  @override
+  String get send_band_ende_text =>
+      'Jedes Geräusch war von Hand gemacht, live und ohne zweiten Versuch. Kannst du das auch?';
+
+  @override
+  String get send_band_selbst => 'Selbst ins Studio';
+
+  @override
+  String get send_band_nochmal => 'Noch einmal anhören';
+
+  @override
+  String get send_band_fremd => 'Dieses Band läuft hier nicht';
+
+  @override
+  String get send_band_fremd_text =>
+      'Es stammt aus einer anderen Fassung des Spiels, oder beim Kopieren ging etwas verloren. Lass dir den Link noch einmal schicken.';
+
+  @override
+  String get peil_titel => 'Der Peilwagen';
+
+  @override
+  String get peil_unter => 'Wo es still wird, dort wohnt er';
+
+  @override
+  String get peil_vorwort =>
+      'Wien, Herbst 1959. In der Landstraße senden Leute, die nicht senden dürfen: ein Bub vom Dachboden, ein Bäcker um vier Uhr früh, jemand aus der Gondel des Riesenrads. Du bist das neue Paar Ohren im grauen Wagen der Post. Dreh den Rahmen, bis nichts mehr zu hören ist, zieh deine Striche in den Stadtplan und läute an der richtigen Tür.';
+
+  @override
+  String get peil_kopfhoerer =>
+      'Mit Ton am schönsten. Der Zeiger und die Mitschrift zeigen alles auch ohne.';
+
+  @override
+  String get peil_beginnen => 'Einsteigen';
+
+  @override
+  String get peil_weiter => 'Weiter';
+
+  @override
+  String get peil_ueberspringen => 'Überspringen';
+
+  @override
+  String get peil_losfahren => 'Losfahren';
+
+  @override
+  String get peil_karte => 'Stadtplan. Pfeiltasten wählen ein Ziel.';
+
+  @override
+  String get peil_rad => 'Peilrahmen';
+
+  @override
+  String get peil_himmel => 'NOSW';
+
+  @override
+  String get peil_zeiger => 'Empfang';
+
+  @override
+  String get peil_still => 'still';
+
+  @override
+  String get peil_laut => 'laut';
+
+  @override
+  String get peil_welle => 'Welle';
+
+  @override
+  String get peil_nichts => '… Rauschen …';
+
+  @override
+  String get peil_vorher => 'Noch ist nichts zu hören.';
+
+  @override
+  String get peil_ziel => 'Haus oder Ecke antippen';
+
+  @override
+  String get peil_ziel_ecke => 'Ecke antippen';
+
+  @override
+  String get peil_hin_frei => 'Hinfahren';
+
+  @override
+  String get peil_laeuten_frei => 'Läuten';
+
+  @override
+  String get peil_strich_frei => 'Strich ziehen';
+
+  @override
+  String get peil_warten => 'Bis drei Uhr warten';
+
+  @override
+  String get peil_morgen => 'Morgen um dieselbe Zeit';
+
+  @override
+  String get peil_tipp => 'Frau Vrba fragen';
+
+  @override
+  String get peil_wischen => 'Strich weg';
+
+  @override
+  String get peil_t_links => 'Rahmen links';
+
+  @override
+  String get peil_t_rechts => 'Rahmen rechts';
+
+  @override
+  String get peil_t_wechsel => 'Plan oder Rahmen';
+
+  @override
+  String get peil_lern_drehen =>
+      'Dreh das Rad, bis der Zeiger ganz links bei „still“ liegt.';
+
+  @override
+  String get peil_lern_strich =>
+      'Hier ist es still: In dieser Richtung wohnt er. Zieh den Strich.';
+
+  @override
+  String get peil_lern_fahren =>
+      'Tipp auf eine Ecke, die weit neben dem Strich liegt, und fahr hin.';
+
+  @override
+  String get peil_lern_haus =>
+      'Zwei Striche kreuzen sich. Tipp auf das Haus dort und läute.';
+
+  @override
+  String get peil_platz =>
+      'Such dir eine Ecke aus, an der ihr um drei stehen sollt.';
+
+  @override
+  String get peil_formular =>
+      'Post- und Telegraphenverwaltung, Funküberwachung';
+
+  @override
+  String get peil_genehmigt => 'Genehmigung';
+
+  @override
+  String get peil_genehmigt_text =>
+      'Frau Vrba hat noch alte Formulare. Der Sender darf weitersenden.';
+
+  @override
+  String get peil_warnung => 'Verwarnung';
+
+  @override
+  String get peil_warnung_text => 'Kein Akt, aber eine Bedingung.';
+
+  @override
+  String get peil_anzeige => 'Anzeige';
+
+  @override
+  String get peil_anzeige_text =>
+      'So steht es in der Vorschrift. Ingenieur Sperl schreibt mit.';
+
+  @override
+  String get peil_gold =>
+      'Goldener Kopfhörer: schnell, ohne falsche Tür und ohne zu fragen.';
+
+  @override
+  String get peil_e_zeit => 'Gefunden nach';
+
+  @override
+  String get peil_e_striche => 'Striche';
+
+  @override
+  String get peil_e_falsch => 'Falsche Türen';
+
+  @override
+  String get peil_e_tipps => 'Frau Vrba gefragt';
+
+  @override
+  String get peil_naechste => 'Nächste Nacht';
+
+  @override
+  String get peil_nochmal => 'Noch einmal';
+
+  @override
+  String get peil_heim => 'In die Garage';
+
+  @override
+  String peil_grad(int grad) {
+    return '$grad Grad';
+  }
+
+  @override
+  String peil_hin(int min) {
+    return 'Hinfahren, $min Min.';
+  }
+
+  @override
+  String peil_laeuten(int min) {
+    return 'Läuten, $min Min.';
+  }
+
+  @override
+  String peil_strich(int min) {
+    return 'Strich ziehen, $min Min.';
+  }
+
+  @override
+  String peil_rest(int min) {
+    return 'sendet noch $min Min.';
+  }
+
+  @override
+  String peil_abend(int nr, int min) {
+    return '$nr. Abend, noch $min Min.';
+  }
+
+  @override
+  String peil_freund(String ort) {
+    return 'Dreh den Rahmen, bis der Strich genau durch „$ort“ geht.';
+  }
+
+  @override
+  String peil_akt(int nr) {
+    return 'Akt $nr';
+  }
+
+  @override
+  String peil_minuten(int min) {
+    return '$min Minuten';
+  }
+
+  @override
+  String peil_e_abende(int n) {
+    return '$n Abenden';
+  }
+
+  @override
+  String peil_sterne(int n) {
+    return '$n von 3 Sternen';
+  }
+
+  @override
+  String get peil_marke => 'Wien bei Nacht';
+
+  @override
+  String get peil_alle => 'Alle Nächte';
+
+  @override
+  String get peil_tag => 'Der Sender des Tages';
+
+  @override
+  String get peil_tag_text =>
+      'Heute Nacht sendet jemand. Für alle derselbe, an derselben Tür.';
+
+  @override
+  String get peil_tag_fertig => 'Gefunden. Morgen sendet jemand anderer.';
+
+  @override
+  String get peil_lose => 'Lose Nächte';
+
+  @override
+  String get peil_lose_text =>
+      'Kleine Sender an gewürfelten Türen, so viele du willst.';
+
+  @override
+  String get peil_noch_eine => 'Noch eine Nacht';
+
+  @override
+  String get peil_wohnen => 'Wer alles sendet';
+
+  @override
+  String get peil_wohnen_text =>
+      'Tipp auf ein Gesicht, um den Sender noch einmal in Ruhe zu hören.';
+
+  @override
+  String get peil_wohnen_leer =>
+      'Noch hängt hier niemand. Wen du findest, der bekommt sein Bild auf den Plan.';
+
+  @override
+  String peil_stand(int n) {
+    return '$n von 16 Nächten';
+  }
+
+  @override
+  String peil_weiterfahren(int nr) {
+    return 'Weiter mit Nacht $nr';
+  }
+
+  @override
+  String peil_lose_nr(int nr) {
+    return 'Lose Nacht $nr';
+  }
+
+  @override
+  String peil_lose_von(String name) {
+    return 'Lose Nacht von $name';
+  }
+
+  @override
+  String peil_lose_stand(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n gefunden',
+      one: '1 gefunden',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String peil_nachhoeren(String name) {
+    return 'Nachhören: $name';
+  }
+
+  @override
+  String peil_zu(int nr) {
+    return 'Erst Nacht $nr';
+  }
+
+  @override
+  String peil_schicken_text(int min, String sterne) {
+    return 'Der Peilwagen: Ich habe den Sender nach $min Minuten gefunden. $sterne Findest du ihn schneller?';
+  }
+
+  @override
+  String peil_schicken_tag(int min, String sterne) {
+    return 'Der Peilwagen, Sender des Tages: gefunden nach $min Minuten. $sterne';
+  }
+
+  @override
+  String peil_hin_kurz(int min) {
+    return 'Hin, $min Min.';
+  }
+
+  @override
+  String get peil_ziel_kurz => 'Ziel antippen';
+
+  @override
+  String get abzeichen_antenne => 'Es zieht';
+
+  @override
+  String get abzeichen_antenne_text => 'Finde den ersten geheimen Sender.';
+
+  @override
+  String get abzeichen_genehmigung => 'Nummer sieben';
+
+  @override
+  String get abzeichen_genehmigung_text =>
+      'Erteile sieben Genehmigungen aus dem Jahr einunddreißig.';
+
+  @override
+  String get abzeichen_haeferl => 'Drei Uhr früh';
+
+  @override
+  String get abzeichen_haeferl_text =>
+      'Finde heraus, wer jede Nacht zwei Häferl hinstellt.';
+
+  @override
+  String get abzeichen_nachtzulage => 'Nachtzulage';
+
+  @override
+  String get abzeichen_nachtzulage_text =>
+      'Finde fünfundzwanzig Sender in losen Nächten.';
 }
