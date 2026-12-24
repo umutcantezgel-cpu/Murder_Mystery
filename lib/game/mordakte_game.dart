@@ -1465,7 +1465,7 @@ class MordakteGame extends Game with KeyboardEvents {
       'keller' => 'atmo_keller',
       'burg' || 'burgsommer' || 'schloss' || 'hoehe' => 'atmo_wind',
       'wueste' => 'atmo_wueste',
-      'kleingarten' || 'altstadt' when t.weather == 'snow' => 'atmo_wind',
+      'kleingarten' || 'altstadt' when t.weather == 'snow' || t.herbst => 'atmo_wind',
       'garten' || 'moor' || 'kleingarten' || 'tannenhoehe' || 'altstadt' => 'atmo_regen',
       'gleis' => 'atmo_zug',
       'motel' => 'atmo_neon',
@@ -1508,6 +1508,8 @@ class MordakteGame extends Game with KeyboardEvents {
       'snow' => ('schritt_schnee', 0.35),
       _ when aussen && (_scene?.scenario.theme.verschneit ?? false) => ('schritt_schnee', 0.35),
       'grass' => ('schritt_gras', 0.35),
+      // Im Herbst raschelt jeder Schritt.
+      _ when aussen && (_scene?.scenario.theme.herbst ?? false) => ('schritt_gras', 0.32),
       'gravel' when wetter == 'dust' => ('schritt_sand', 0.35),
       'gravel' || 'asphalt' => ('schritt_kies', 0.3),
       'parquet' || 'planks' => ('schritt_holz', 0.32),
@@ -2277,6 +2279,7 @@ class MordakteGame extends Game with KeyboardEvents {
     final (farbe, menge, groesse) = switch ((aussen, boden, wetter)) {
       (true, _, 'snow') || (_, 'snow', _) => (const Color(0xFFF2F6FA), 5, 2.4),
       (true, _, 'rain') => (const Color(0xFFBFD0E0), 4, 1.6),
+      (true, _, 'laub') => (const Color(0xFFD79A33), 3, 1.8),
       (true, 'grass', _) => (const Color(0xFF9DB07A), 2, 1.3),
       (true, _, _) => (const Color(0xFFC9BCA4), 4, 2.0),
       _ => (const Color(0xFFD8CFC0), schritt.isEven ? 2 : 0, 1.5),

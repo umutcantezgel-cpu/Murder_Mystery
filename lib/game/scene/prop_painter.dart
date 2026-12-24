@@ -6,6 +6,7 @@ import 'package:mordakte_core/mordakte_core.dart';
 import '../iso_math.dart';
 import 'ding_painter.dart';
 import 'iso_pen.dart';
+import 'laub.dart';
 import 'palette.dart';
 import 'party_props.dart';
 import 'stadtmoebel.dart';
@@ -36,6 +37,9 @@ class PropPainter {
 
   /// Draußen liegt Schnee oder Eis.
   final bool schnee;
+
+  /// Im Herbst sind Bäume und Büsche bunt.
+  bool get _herbst => weather == 'laub';
 
   final PartyProps _party;
   final DingPainter _dinge;
@@ -1433,7 +1437,7 @@ class PropPainter {
   }
 
   void _bush(IsoPen pen, Color? custom, Rng rng, {bool rosen = false}) {
-    final leaf = custom ?? mix(const Color(0xFF2F5A2C), pal.fog, 0.1);
+    final leaf = custom ?? mix(_herbst && !rosen ? shade(Laub.krone(rng), -0.12) : const Color(0xFF2F5A2C), pal.fog, 0.1);
     final blobs = [(0.35, 0.4, 0.35, 0.25), (0.66, 0.42, 0.37, 0.24), (0.5, 0.66, 0.3, 0.26), (0.3, 0.66, 0.27, 0.2), (0.72, 0.68, 0.28, 0.2), (0.5, 0.45, 0.55, 0.23)];
     blobs.sort((a, b) => (a.$1 + a.$2 + a.$3 * 0.5).compareTo(b.$1 + b.$2 + b.$3 * 0.5));
     for (final (u, v, z, r) in blobs) {
@@ -1464,7 +1468,7 @@ class PropPainter {
   }
 
   void _tree(IsoPen pen, Color? custom, Rng rng) {
-    final leaf = custom ?? mix(const Color(0xFF2A4A26), pal.fog, 0.15);
+    final leaf = custom ?? mix(_herbst ? Laub.krone(rng) : const Color(0xFF2A4A26), pal.fog, _herbst ? 0.06 : 0.15);
     const rinde = Color(0xFF4A3424);
     final c = pen.c;
     // Stamm mit Wurzelanlauf, Borke und zwei Ästen in die Krone.

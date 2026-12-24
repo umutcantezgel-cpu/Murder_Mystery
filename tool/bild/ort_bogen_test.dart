@@ -28,7 +28,7 @@ void main() {
     final aussen = {...?(welt['aussen'] as List?)};
     final d = lies('$basis/setting.json')['darstellung'] as Map<String, dynamic>;
     final j = lies(d['vorlage'] as String);
-    j['theme'] = {'palette': d['palette'], 'weather': d['wetter'] == 'snow' ? 'snow' : 'none', 'lightning': false, 'backdrop': umgebung ? welt['kulisse'] : 'none', 'dayAmbient': d['tagLicht'], 'nightAmbient': d['nachtLicht']};
+    j['theme'] = {'palette': d['palette'], 'weather': const {'snow', 'laub'}.contains(d['wetter']) ? d['wetter'] : 'none', 'lightning': false, 'backdrop': umgebung ? welt['kulisse'] : 'none', 'dayAmbient': d['tagLicht'], 'nightAmbient': d['nachtLicht']};
     j['map'] = {
       'rows': g.karte.rows,
       'rooms': [

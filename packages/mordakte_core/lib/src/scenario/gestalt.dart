@@ -253,6 +253,14 @@ const gestaltHoehen = <String, double>{
   'bad_preistafel': 1.4,
   'bad_stoppuhr': 1.76,
   'bad_picknick': 0.7,
+  // Museum
+  'mus_hochzeitsbild': 1.86,
+  'mus_kordel': 0.54,
+  'mus_apfelbild': 0.92,
+  'mus_bilderregal': 1.45,
+  'mus_stehleiter': 1.47,
+  'mus_regeneimer': 0.4,
+  'mus_laubhaufen': 0.36,
   'geraeuschtisch': 1.02,
   'frisierstuhl': 1.1,
 };
@@ -308,6 +316,14 @@ const _regeln = <_Regel>[
   (muster: 'preistafel', gestalt: 'bad_preistafel', arten: {'cabinet'}),
   (muster: 'korb mit broten', gestalt: 'bad_picknick', arten: {'crate'}),
   (muster: 'große stoppuhr', gestalt: 'bad_stoppuhr', arten: {'clock'}),
+  // Museum
+  (muster: 'hochzeitsbild', gestalt: 'mus_hochzeitsbild', arten: {'cabinet', 'statue'}),
+  (muster: 'kordel', gestalt: 'mus_kordel', arten: {'crate'}),
+  (muster: 'gerahmte äpfel', gestalt: 'mus_apfelbild', arten: {'cabinet', 'crate', 'statue'}),
+  (muster: 'regal mit bildern', gestalt: 'mus_bilderregal', arten: {'cabinet', 'bookshelf'}),
+  (muster: 'eimer (mit regenwasser|unter|nummer)', gestalt: 'mus_regeneimer', arten: {'crate'}),
+  (muster: 'laubhaufen', gestalt: 'mus_laubhaufen', arten: {'crate'}),
+  (muster: 'stehleiter', gestalt: 'mus_stehleiter', arten: {'cabinet', 'statue', 'crate'}),
   // Theater
   (muster: 'reihe .*(samt|sitze)', gestalt: 'theatersitze', arten: {'seat'}),
   (muster: 'bühnenvorhang', gestalt: 'theatervorhang', arten: null),

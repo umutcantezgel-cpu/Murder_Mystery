@@ -1,0 +1,338 @@
+{
+ "settingId": "museum_herbst",
+ "detektiv": {
+  "id": "detective",
+  "title": "Der Detektiv / Die Detektivin",
+  "selectableGenders": [
+   "m",
+   "w"
+  ],
+  "colorCode": "#B8A48A",
+  "farbname": "Sandbeige",
+  "startRoom": "halle",
+  "ermittlungsOrt": "am_eingang",
+  "coordinates": {
+   "x": 16.5,
+   "y": 13.5
+  },
+  "visualSpecs": {
+   "silhouette": "Mittelgroß, aufmerksame Haltung, Kopf leicht schief beim Zuhören",
+   "baseOutfit": "Heller sandbeiger Trenchcoat über Alltagskleidung, schwarze Jeans, dunkle Turnschuhe",
+   "accessories": [
+    "Markante Brille",
+    "Braun karierter Detektivhut",
+    "Unangezündete Pfeife, aus der Seifenblasen steigen"
+   ],
+   "interactiveTool": "Handy in der Hand mit Taschenlampen-Lichtkegel",
+   "idleAnimation": "Bläst mit der Pfeife ein paar Seifenblasen und tippt aufs Handy"
+  },
+  "tatnacht": "",
+  "auftrag": "",
+  "nieVerdaechtig": true,
+  "look": {
+   "haut": "#d9a983",
+   "haar": "#4a3222",
+   "kopf": "detektivhut",
+   "statur": "normal",
+   "schnitt": "suit"
+  }
+ },
+ "figuren": [
+  {
+   "id": "konstantin",
+   "name": "Herr Zumbusch",
+   "vollerName": "Konstantin Zumbusch",
+   "age": 47,
+   "geschlecht": "m",
+   "roleTitle": "Auktionator, übt das Fragen",
+   "isPotentialKiller": false,
+   "colorCode": "#5A2338",
+   "farbname": "Hammerrot",
+   "ermittlungsOrt": "am_hammerpult",
+   "motiveAndConflict": "Zählt alles bis drei. Fragt neuerdings vorher.",
+   "look": {
+    "haut": "#eac6a8",
+    "haar": "#6f6a63",
+    "kopf": "none",
+    "statur": "tall",
+    "schnitt": "suit"
+   },
+   "visualSpecs": {
+    "outfit": "Weinroter Anzug, gestreifte Krawatte",
+    "accessories": [
+     "Kleiner Hammer"
+    ]
+   }
+  },
+  {
+   "id": "kamp",
+   "name": "Herr Kamp",
+   "vollerName": "Herr Kamp",
+   "age": 62,
+   "geschlecht": "m",
+   "roleTitle": "Trägt die Bilder",
+   "isPotentialKiller": false,
+   "colorCode": "#6B7076",
+   "farbname": "Handschuhgrau",
+   "ermittlungsOrt": "rechts_vom_bild",
+   "motiveAndConflict": "Trägt alles. Sagt nichts. Man merkt es erst, wenn man danach gefragt wird.",
+   "look": {
+    "haut": "#e6bb96",
+    "haar": "#c9c4ba",
+    "kopf": "cap",
+    "statur": "broad",
+    "schnitt": "suit"
+   },
+   "visualSpecs": {
+    "outfit": "Grauer Kittelmantel, Uniform der Spedition, weiße Handschuhe",
+    "accessories": [
+     "Schnurrbart"
+    ]
+   }
+  },
+  {
+   "id": "renate",
+   "name": "Frau Oswald",
+   "vollerName": "Renate Oswald",
+   "age": 66,
+   "geschlecht": "w",
+   "roleTitle": "Die Braut auf dem Bild",
+   "isPotentialKiller": false,
+   "colorCode": "#B5523C",
+   "farbname": "Ziegelrot",
+   "ermittlungsOrt": "erste_reihe_links",
+   "motiveAndConflict": "Lacht auf dem Bild am lautesten. Sonst eher leise.",
+   "look": {
+    "haut": "#f0c8a8",
+    "haar": "#b9854a",
+    "kopf": "none",
+    "statur": "slim",
+    "schnitt": "dress"
+   },
+   "visualSpecs": {
+    "outfit": "Ziegelrotes Kleid mit Strickjacke",
+    "accessories": [
+     "Handtasche"
+    ]
+   }
+  },
+  {
+   "id": "gisbert",
+   "name": "Herr Oswald",
+   "vollerName": "Gisbert Oswald",
+   "age": 68,
+   "geschlecht": "m",
+   "roleTitle": "Der Bräutigam auf dem Bild",
+   "isPotentialKiller": false,
+   "colorCode": "#3F6B8C",
+   "farbname": "Taubenblau",
+   "ermittlungsOrt": "erste_reihe_gang",
+   "motiveAndConflict": "Hat auf dem Standesamt „Vielleicht“ gesagt. Es war als Ja gemeint.",
+   "look": {
+    "haut": "#e2b18c",
+    "haar": "#8d8a86",
+    "kopf": "none",
+    "statur": "normal",
+    "schnitt": "suit"
+   },
+   "visualSpecs": {
+    "outfit": "Blauer Sonntagsanzug, Fliege",
+    "accessories": [
+     "Brille"
+    ]
+   }
+  },
+  {
+   "id": "edda",
+   "name": "Tante Edda",
+   "vollerName": "Edda Haferkamp",
+   "age": 81,
+   "geschlecht": "w",
+   "roleTitle": "Hat auf der Hochzeit gesungen",
+   "isPotentialKiller": false,
+   "colorCode": "#6A5A7D",
+   "farbname": "Veilchenlila",
+   "ermittlungsOrt": "zweite_reihe_links",
+   "motiveAndConflict": "Hat einmal im Leben vor Leuten gesungen. Danach nur noch vor Kartoffeln.",
+   "look": {
+    "haut": "#eec7a8",
+    "haar": "#f2efe8",
+    "kopf": "cloche",
+    "statur": "small",
+    "schnitt": "dress"
+   },
+   "visualSpecs": {
+    "outfit": "Veilchenfarbenes Kostüm mit Brosche",
+    "accessories": [
+     "Fächer"
+    ]
+   }
+  },
+  {
+   "id": "siebenhaar",
+   "name": "Professor Siebenhaar",
+   "vollerName": "Prof. Dr. Lothar Siebenhaar",
+   "age": 59,
+   "geschlecht": "m",
+   "roleTitle": "Dreihundertzwölf Seiten über drei Wörter",
+   "isPotentialKiller": false,
+   "colorCode": "#55604A",
+   "farbname": "Bibliotheksgrün",
+   "ermittlungsOrt": "zweite_reihe_rechts",
+   "motiveAndConflict": "Hat ein Buch über das Bild geschrieben. Das Bild hat es nicht gelesen.",
+   "look": {
+    "haut": "#edc5a4",
+    "haar": "#4b4038",
+    "kopf": "none",
+    "statur": "tall",
+    "schnitt": "suit"
+   },
+   "visualSpecs": {
+    "outfit": "Grünes Tweedsakko, Rollkragenpullover",
+    "accessories": [
+     "Brille",
+     "Dickes Buch"
+    ]
+   }
+  },
+  {
+   "id": "cosima",
+   "name": "Cosima Rehbein",
+   "vollerName": "Cosima Rehbein",
+   "age": 84,
+   "geschlecht": "w",
+   "roleTitle": "Malerin. Seit langem nur noch Äpfel",
+   "isPotentialKiller": false,
+   "colorCode": "#8FAE3C",
+   "farbname": "Apfelgrün",
+   "ermittlungsOrt": "an_den_aepfeln",
+   "motiveAndConflict": "Malt seit dreiundvierzig Jahren Äpfel. „Äpfel gehen nicht weg.“",
+   "look": {
+    "haut": "#e9bf9c",
+    "haar": "#e6e2d8",
+    "kopf": "kopftuch",
+    "statur": "small",
+    "schnitt": "dress"
+   },
+   "visualSpecs": {
+    "outfit": "Farbbeklecktes Kleid, grüner Mantel",
+    "accessories": [
+     "Pinsel hinter dem Ohr"
+    ]
+   }
+  },
+  {
+   "id": "quast",
+   "name": "Frau Direktorin Quast",
+   "vollerName": "Dr. Henriette Quast",
+   "age": 57,
+   "geschlecht": "w",
+   "roleTitle": "Unterschreibt alles",
+   "isPotentialKiller": false,
+   "colorCode": "#2F3E63",
+   "farbname": "Tintenblau",
+   "ermittlungsOrt": "an_der_mappe",
+   "motiveAndConflict": "Unterschreibt alles, wenn der Stift schon offen ist.",
+   "look": {
+    "haut": "#f1cdb2",
+    "haar": "#2d2826",
+    "kopf": "none",
+    "statur": "slim",
+    "schnitt": "suit"
+   },
+   "visualSpecs": {
+    "outfit": "Tintenblauer Hosenanzug",
+    "accessories": [
+     "Füllfederhalter"
+    ]
+   }
+  },
+  {
+   "id": "zobel",
+   "name": "Frau Zobel",
+   "vollerName": "Vivien Zobel",
+   "age": 38,
+   "geschlecht": "w",
+   "roleTitle": "Kauft Bilder für eine Versicherung",
+   "isPotentialKiller": false,
+   "colorCode": "#1F7A78",
+   "farbname": "Policengrün",
+   "ermittlungsOrt": "ganz_hinten",
+   "motiveAndConflict": "Sucht etwas Heiteres für die Schadensabteilung.",
+   "look": {
+    "haut": "#c98d66",
+    "haar": "#1f1a19",
+    "kopf": "none",
+    "statur": "tall",
+    "schnitt": "dress"
+   },
+   "visualSpecs": {
+    "outfit": "Petrolfarbenes Kostüm",
+    "accessories": [
+     "Telefon am Ohr"
+    ]
+   }
+  },
+  {
+   "id": "fatma",
+   "name": "Fatma",
+   "age": 26,
+   "geschlecht": "w",
+   "colorCode": "#6B1D2F",
+   "farbname": "Beerenrot",
+   "look": {
+    "haut": "#e6be9e",
+    "haar": "#2b1d14",
+    "kopf": "kopftuch",
+    "statur": "slim",
+    "schnitt": "dress",
+    "kopftuchFarbe": "#9A8C98"
+   },
+   "roleTitle": "Papier und Schnitt",
+   "isPotentialKiller": false,
+   "ermittlungsOrt": "am_zeichentisch"
+  },
+  {
+   "id": "milo",
+   "name": "Milo",
+   "vollerName": "Milo Brenner",
+   "age": 12,
+   "geschlecht": "m",
+   "roleTitle": "Zeichnet den Rand mit",
+   "isPotentialKiller": false,
+   "colorCode": "#C8782E",
+   "farbname": "Kürbisorange",
+   "ermittlungsOrt": "an_der_stehleiter",
+   "look": {
+    "haut": "#efc9a6",
+    "haar": "#5e3c23",
+    "kopf": "none",
+    "statur": "child",
+    "schnitt": "suit"
+   },
+   "visualSpecs": {
+    "outfit": "Kapuzenpulli",
+    "distinguishingFeature": "bartlos"
+   }
+  },
+  {
+   "id": "nachtweih",
+   "name": "Herr Nachtweih",
+   "vollerName": "Jupp Nachtweih",
+   "age": 63,
+   "geschlecht": "m",
+   "roleTitle": "Der Nachtwächter, heute am Tag",
+   "isPotentialKiller": false,
+   "colorCode": "#3F6C8F",
+   "farbname": "Nachtblau",
+   "ermittlungsOrt": "an_den_eimern",
+   "look": {
+    "haut": "#e9c6a8",
+    "haar": "#8f8a86",
+    "kopf": "cap",
+    "statur": "broad",
+    "schnitt": "suit"
+   }
+  }
+ ]
+}
