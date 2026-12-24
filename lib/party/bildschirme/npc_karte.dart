@@ -53,15 +53,11 @@ class FundKarte extends StatelessWidget {
               children: [
                 Bauchbinde(name: s.figurName(person), farbe: s.figurFarbe(person), dazu: s.figurTitel(person)),
                 if (ziel.art == ZielArt.gegenstand) ...[const SizedBox(height: MMass.s8), Text(ziel.name, style: t.ueberschrift)],
-                const SizedBox(height: MMass.s8),
-                Text(
-                  s.solo
-                      ? s.ui('ui.solo.gast')
-                      : s.besetzt.contains(person)
-                          ? s.ui('ui.npc.besetzt', {'name': s.spielerName(person)})
-                          : s.ui('ui.npc.unbesetzt'),
-                  style: t.leise,
-                ),
+                // Allein spielt das Spiel alle Figuren, das muss nicht jedes Mal dabeistehen.
+                if (!s.solo) ...[
+                  const SizedBox(height: MMass.s8),
+                  Text(s.besetzt.contains(person) ? s.ui('ui.npc.besetzt', {'name': s.spielerName(person)}) : s.ui('ui.npc.unbesetzt'), style: t.leise),
+                ],
               ],
             ),
       saetze: [for (final f in funde) f.text],

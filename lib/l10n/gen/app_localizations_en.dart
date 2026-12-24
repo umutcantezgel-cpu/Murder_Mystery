@@ -171,12 +171,6 @@ class LEn extends L {
       'The guests have secretly decided whether to help you. Only the culprit can use this to harm you. You won\'t find out who chose what.';
 
   @override
-  String get party_solo_gast => 'The game plays this character.';
-
-  @override
-  String get party_solo_npc => 'Guest without a voting role';
-
-  @override
   String get party_solo_notizen => 'Conversations you heard';
 
   @override
@@ -1906,15 +1900,15 @@ class LEn extends L {
 
   @override
   String get party_zug_teilerfolg_folge =>
-      'The find is yours. Your choice stays the same.';
+      'The find is yours, but you gain no time.';
 
   @override
   String get party_zug_pech_folge =>
-      'No find yet. You get a token; then choose second try or detour.';
+      'Bad luck means no find yet, but you get a token. Then you try again or take a detour.';
 
   @override
   String get party_zug_auftakt_folge =>
-      'A practice roll with no find and no time cost. Bad luck earns you a token.';
+      'This is only a practice roll. It brings no find and costs no time. Bad luck earns you a token.';
 
   @override
   String party_zug_rechnung(
@@ -10612,4 +10606,7 @@ class LEn extends L {
 
   @override
   String get befragung_naechste => 'Choose the next person';
+
+  @override
+  String get solo_fluestern => 'What they whisper to you';
 }

@@ -373,18 +373,6 @@ abstract class L {
   /// **'Die Gäste haben heimlich entschieden, ob sie dir helfen. Nur wer es war, kann dir dabei schaden. Wer was gewählt hat, erfährst du nicht.'**
   String get party_solo_gruppenwahl;
 
-  /// No description provided for @party_solo_gast.
-  ///
-  /// In de, this message translates to:
-  /// **'Diese Figur wird vom Spiel übernommen.'**
-  String get party_solo_gast;
-
-  /// No description provided for @party_solo_npc.
-  ///
-  /// In de, this message translates to:
-  /// **'Gast ohne Stimmrolle'**
-  String get party_solo_npc;
-
   /// No description provided for @party_solo_notizen.
   ///
   /// In de, this message translates to:
@@ -3400,25 +3388,25 @@ abstract class L {
   /// No description provided for @party_zug_erfolg_folge.
   ///
   /// In de, this message translates to:
-  /// **'Der Fund wird frei. Du gewinnst 7 Nachtminuten.'**
+  /// **'Du bekommst den Fund und gewinnst 7 Nachtminuten.'**
   String get party_zug_erfolg_folge;
 
   /// No description provided for @party_zug_teilerfolg_folge.
   ///
   /// In de, this message translates to:
-  /// **'Der Fund wird frei. Die Auswahl bleibt unverändert.'**
+  /// **'Du bekommst den Fund. Zeit gewinnst du dabei nicht.'**
   String get party_zug_teilerfolg_folge;
 
   /// No description provided for @party_zug_pech_folge.
   ///
   /// In de, this message translates to:
-  /// **'Noch kein Fund. Eine Marke dazu; danach Nochmal oder Umweg.'**
+  /// **'Bei Pech gibt es noch keinen Fund, aber eine Marke. Dann versuchst du es noch einmal oder nimmst einen Umweg.'**
   String get party_zug_pech_folge;
 
   /// No description provided for @party_zug_auftakt_folge.
   ///
   /// In de, this message translates to:
-  /// **'Probewurf ohne Fund oder Zeitkosten. Pech schenkt eine Marke.'**
+  /// **'Das ist nur ein Probewurf: Er bringt keinen Fund und kostet keine Zeit. Bei Pech bekommst du eine Marke.'**
   String get party_zug_auftakt_folge;
 
   /// No description provided for @party_zug_rechnung.
@@ -17404,6 +17392,12 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Nächste Person wählen'**
   String get befragung_naechste;
+
+  /// Titel, wenn die Gäste dem Detektiv allein mit Bots einen Hinweis geben
+  ///
+  /// In de, this message translates to:
+  /// **'Was man dir zuflüstert'**
+  String get solo_fluestern;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

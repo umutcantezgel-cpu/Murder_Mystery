@@ -143,6 +143,9 @@ class _NahaufnahmeState extends HandgriffZustand<Nahaufnahme> {
     melde(
       _spiel.verdeckt(f)
           ? l.handgriff_tipp_unter
+          // Schon freigelegt oder beleuchtet: Dann fehlt nur noch der Tipp darauf.
+          : _spiel.sichtbar(f)
+          ? l.handgriff_tipp_offen
           : switch (f.sicht) {
               Sicht.offen => l.handgriff_tipp_offen,
               Sicht.lupe => l.handgriff_tipp_lupe,

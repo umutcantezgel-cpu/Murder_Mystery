@@ -81,8 +81,6 @@
   "party_solo_vorherige": "Vorherige Gespräche",
   "party_solo_fertig": "Alle Aussagen gehört. Jetzt entscheidest du auf der Karte.",
   "party_solo_gruppenwahl": "Die Gäste haben heimlich entschieden, ob sie dir helfen. Nur wer es war, kann dir dabei schaden. Wer was gewählt hat, erfährst du nicht.",
-  "party_solo_gast": "Diese Figur wird vom Spiel übernommen.",
-  "party_solo_npc": "Gast ohne Stimmrolle",
   "party_solo_notizen": "Gehörte Gespräche",
   "hub_section_classic": "Klassische Fälle",
   "hub_section_meta": "Sammlung und Profil",
@@ -1105,10 +1103,10 @@
   "party_zug_erfolg": "Erfolg",
   "party_zug_teilerfolg": "Teilerfolg",
   "party_zug_pech": "Pech",
-  "party_zug_erfolg_folge": "Der Fund wird frei. Du gewinnst 7 Nachtminuten.",
-  "party_zug_teilerfolg_folge": "Der Fund wird frei. Die Auswahl bleibt unverändert.",
-  "party_zug_pech_folge": "Noch kein Fund. Eine Marke dazu; danach Nochmal oder Umweg.",
-  "party_zug_auftakt_folge": "Probewurf ohne Fund oder Zeitkosten. Pech schenkt eine Marke.",
+  "party_zug_erfolg_folge": "Du bekommst den Fund und gewinnst 7 Nachtminuten.",
+  "party_zug_teilerfolg_folge": "Du bekommst den Fund. Zeit gewinnst du dabei nicht.",
+  "party_zug_pech_folge": "Bei Pech gibt es noch keinen Fund, aber eine Marke. Dann versuchst du es noch einmal oder nimmst einen Umweg.",
+  "party_zug_auftakt_folge": "Das ist nur ein Probewurf: Er bringt keinen Fund und kostet keine Zeit. Bei Pech bekommst du eine Marke.",
   "party_zug_rechnung": "2W6: {a} + {b} + {mod} = {summe} · Anlauf {anlauf}",
   "@party_zug_rechnung": {
     "placeholders": {
@@ -9252,5 +9250,9 @@
   "beschattung_stern_gestutzt": "Aufgefallen: {a}, neu angesetzt: {b}",
   "@beschattung_stern_gestutzt": {"description": "Unter dem Stern fürs unauffällige Folgen: zwei Zahlen", "placeholders": {"a": {"type": "int"}, "b": {"type": "int"}}},
   "befragung_naechste": "Nächste Person wählen",
-  "@befragung_naechste": {"description": "Knopf nach einer Befragung im Schlosskeller, allein gespielt: zurück zur Auswahl, wen man als Nächstes befragt"}
+  "@befragung_naechste": {"description": "Knopf nach einer Befragung im Schlosskeller, allein gespielt: zurück zur Auswahl, wen man als Nächstes befragt"},
+  "solo_fluestern": "Was man dir zuflüstert",
+  "@solo_fluestern": {
+    "description": "Titel, wenn die Gäste dem Detektiv allein mit Bots einen Hinweis geben"
+  }
 }

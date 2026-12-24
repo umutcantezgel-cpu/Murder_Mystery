@@ -31,8 +31,6 @@ Map<String, String> _baueRundenTexte() => {
   'ui.solo.vorherige': _de.party_solo_vorherige,
   'ui.solo.fertig': _de.party_solo_fertig,
   'ui.solo.gruppenwahl': _de.party_solo_gruppenwahl,
-  'ui.solo.gast': _de.party_solo_gast,
-  'ui.solo.npc': _de.party_solo_npc,
   'ui.solo.notizen': _de.party_solo_notizen,
   'ui.zug.auftakt': _de.party_zug_auftakt,
   'ui.zug.auftakt_hinweis': _de.party_zug_auftakt_hinweis,

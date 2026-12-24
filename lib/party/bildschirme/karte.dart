@@ -474,9 +474,26 @@ class _KartenBildschirmState extends State<KartenBildschirm> {
     final t = context.schrift;
     final breit = MRahmen.doppelseite(context);
     final gruendlichKarten = kartenDerArt(s.vorrat, const {KartenArt.gruendlich});
+    final hand = !s.hatKarten || !suche
+        ? null
+        : KartenHand(
+            vorrat: s.vorrat,
+            aktiv: gruendlichKarten,
+            gewaehlt: {?_gruendlichKarte},
+            hinweis: gruendlichKarten.isEmpty ? null : KartenTexte.handGruendlich,
+            figurVon: s.kartenFigur,
+            onTipp: (k) {
+              if (k.art != KartenArt.gruendlich || !s.vorrat.verfuegbar(k.id)) return;
+              setState(() {
+                _gruendlichKarte = _gruendlichKarte == k.id ? null : k.id;
+                _gruendlich = _gruendlichKarte != null;
+              });
+            },
+          );
     return MFilmszene(
       durchsichtig: true,
       marke: z.name,
+      ueberKnoepfen: breit ? hand : null,
       figuren: z.person == null ? null : Gespraechsbuehne(sprecher: s.figurAussehen(z.person!), farbe: s.figurFarbe(z.person!)),
       aktionen: [
         MKnopf(text: s.ui('ui.karte.ja'), onPressed: () {
@@ -512,23 +529,7 @@ class _KartenBildschirmState extends State<KartenBildschirm> {
               if (!_gruendlich) _gruendlichKarte = null;
             }),
           ),
-          if (s.hatKarten && suche) ...[
-            const SizedBox(height: MMass.s8),
-            KartenHand(
-              vorrat: s.vorrat,
-              aktiv: gruendlichKarten,
-              gewaehlt: {?_gruendlichKarte},
-              hinweis: gruendlichKarten.isEmpty ? null : KartenTexte.handGruendlich,
-              figurVon: s.kartenFigur,
-              onTipp: (k) {
-                if (k.art != KartenArt.gruendlich || !s.vorrat.verfuegbar(k.id)) return;
-                setState(() {
-                  _gruendlichKarte = _gruendlichKarte == k.id ? null : k.id;
-                  _gruendlich = _gruendlichKarte != null;
-                });
-              },
-            ),
-          ],
+          if (hand != null && !breit) ...[const SizedBox(height: MMass.s8), hand],
         ],
       ),
     );

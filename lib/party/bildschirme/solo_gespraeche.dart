@@ -130,7 +130,7 @@ class _SoloGespraecheBildschirmState extends State<SoloGespraecheBildschirm> {
                   child: PersonenZeile(
                     look: s.figurAussehen(g.rolle),
                     farbe: s.figurFarbe(g.rolle),
-                    name: oberflaeche.solo_am_rande_wer(s.figurName(g.rolle), s.personAmTisch(g.partner)),
+                    name: oberflaeche.solo_am_rande_wer(s.figurName(g.rolle), s.personAmTisch(g.anrede)),
                     dazu: g.thema,
                     erledigt: s.soloNotizen.any((n) => n.id == g.id),
                     onTap: () {
@@ -176,8 +176,8 @@ class _GespraechsAnsichtState extends State<GespraechsAnsicht> {
       figuren: Gespraechsbuehne(
         sprecher: s.figurAussehen(g.rolle),
         farbe: s.figurFarbe(g.rolle),
-        partner: s.kanon.figur(g.partner) == null ? null : s.figurAussehen(g.partner),
-        partnerFarbe: s.kanon.figur(g.partner) == null ? null : s.figurFarbe(g.partner),
+        partner: s.kanon.figur(g.anrede) == null ? null : s.figurAussehen(g.anrede),
+        partnerFarbe: s.kanon.figur(g.anrede) == null ? null : s.figurFarbe(g.anrede),
         stimmung: stimmungZu(g.text),
         spricht: _spricht,
       ),
@@ -191,8 +191,8 @@ class _GespraechsAnsichtState extends State<GespraechsAnsicht> {
               name: s.figurName(g.rolle),
               farbe: s.figurFarbe(g.rolle),
               dazu: [
-                s.ui('ui.rollen.gespraech_mit', {'name': s.personAmTisch(g.partner)}),
-                if (!s.besetzt.contains(g.rolle)) s.ui('ui.solo.npc'),
+                if (s.figurTitel(g.rolle) case final titel when titel.isNotEmpty) titel,
+                s.ui('ui.rollen.gespraech_mit', {'name': s.personAmTisch(g.anrede)}),
               ].join(' · '),
             ),
           ),
@@ -237,8 +237,7 @@ class BotSprechblase extends StatelessWidget {
       children: [
         MGanzeWorte(s.figurName(g.rolle), stil: MPapierSchrift.ueberschrift.copyWith(fontSize: 20)),
         const SizedBox(height: 2),
-        MGanzeWorte(s.ui('ui.rollen.gespraech_mit', {'name': s.personAmTisch(g.partner)}), stil: MPapierSchrift.leise),
-        if (!s.besetzt.contains(g.rolle)) MGanzeWorte(s.ui('ui.solo.npc'), stil: MPapierSchrift.leise),
+        MGanzeWorte(s.ui('ui.rollen.gespraech_mit', {'name': s.personAmTisch(g.anrede)}), stil: MPapierSchrift.leise),
       ],
     );
     final hoeren = AussageStimme(sitzung: s, kennung: g.id, text: g.text);

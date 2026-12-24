@@ -171,12 +171,6 @@ class LDe extends L {
       'Die Gäste haben heimlich entschieden, ob sie dir helfen. Nur wer es war, kann dir dabei schaden. Wer was gewählt hat, erfährst du nicht.';
 
   @override
-  String get party_solo_gast => 'Diese Figur wird vom Spiel übernommen.';
-
-  @override
-  String get party_solo_npc => 'Gast ohne Stimmrolle';
-
-  @override
   String get party_solo_notizen => 'Gehörte Gespräche';
 
   @override
@@ -1914,19 +1908,19 @@ class LDe extends L {
 
   @override
   String get party_zug_erfolg_folge =>
-      'Der Fund wird frei. Du gewinnst 7 Nachtminuten.';
+      'Du bekommst den Fund und gewinnst 7 Nachtminuten.';
 
   @override
   String get party_zug_teilerfolg_folge =>
-      'Der Fund wird frei. Die Auswahl bleibt unverändert.';
+      'Du bekommst den Fund. Zeit gewinnst du dabei nicht.';
 
   @override
   String get party_zug_pech_folge =>
-      'Noch kein Fund. Eine Marke dazu; danach Nochmal oder Umweg.';
+      'Bei Pech gibt es noch keinen Fund, aber eine Marke. Dann versuchst du es noch einmal oder nimmst einen Umweg.';
 
   @override
   String get party_zug_auftakt_folge =>
-      'Probewurf ohne Fund oder Zeitkosten. Pech schenkt eine Marke.';
+      'Das ist nur ein Probewurf: Er bringt keinen Fund und kostet keine Zeit. Bei Pech bekommst du eine Marke.';
 
   @override
   String party_zug_rechnung(
@@ -10653,4 +10647,7 @@ class LDe extends L {
 
   @override
   String get befragung_naechste => 'Nächste Person wählen';
+
+  @override
+  String get solo_fluestern => 'Was man dir zuflüstert';
 }

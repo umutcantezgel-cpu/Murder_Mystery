@@ -23,6 +23,7 @@ class MFilmszene extends StatelessWidget {
     this.oben,
     required this.text,
     this.aktionen = const [],
+    this.ueberKnoepfen,
     this.onTippen,
     this.textBreite = 860,
     this.figurenTippbar = false,
@@ -44,6 +45,10 @@ class MFilmszene extends StatelessWidget {
 
   final Widget text;
   final List<Widget> aktionen;
+
+  /// Am PC über den Knöpfen, wo sonst nichts steht, etwa die Karten auf der Hand. So bleibt der Text
+  /// kurz genug, um ohne Rollen zu passen. Auf dem Handy gehört es in den [text].
+  final Widget? ueberKnoepfen;
   final VoidCallback? onTippen;
 
   /// Breiter wird der Text am PC nicht.
@@ -129,7 +134,7 @@ class MFilmszene extends StatelessWidget {
                           ),
                   ),
                   ConstrainedBox(
-                    constraints: BoxConstraints(maxHeight: box.maxHeight * (breit ? 0.62 : 0.64)),
+                    constraints: BoxConstraints(maxHeight: box.maxHeight * (breit ? 0.66 : 0.64)),
                     child: _Untertitel(child: breit ? _neben(rand) : _unter(rand)),
                   ),
                 ],
@@ -312,6 +317,7 @@ class MFilmszene extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
       children: [
+        if (ueberKnoepfen case final u?) ...[u, const SizedBox(height: MMass.s16)],
         ...saetze,
         for (final (i, k) in knoepfe.indexed) ...[if (i > 0) const SizedBox(height: MMass.s12), k],
       ],
