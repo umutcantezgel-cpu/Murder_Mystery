@@ -78,7 +78,7 @@ class Aktenlage {
     'wege' => [(text: l.buero_zu_wege, icon: Icons.alt_route_rounded, ziel: Routes.geschichteWege)],
     'profil' => [(text: l.buero_zu_profil, icon: Icons.badge_rounded, ziel: Routes.profile)],
     'abzeichen' => [(text: l.buero_zu_abzeichen, icon: Icons.military_tech_rounded, ziel: Routes.geschichteAbzeichen)],
-    'gemeinsam' => [(text: l.buero_zu_gemeinsam, icon: Icons.groups_rounded, ziel: Routes.gemeinsam), (text: l.alibi_titel, icon: Icons.how_to_vote_rounded, ziel: Routes.alibi)],
+    'gemeinsam' => [(text: l.buero_zu_gemeinsam, icon: Icons.groups_rounded, ziel: Routes.gemeinsam), (text: l.alibi_titel, icon: Icons.how_to_vote_rounded, ziel: Routes.alibi), (text: l.zeuge_titel, icon: Icons.train_rounded, ziel: Routes.augenzeuge)],
     'sammlung' => [(text: l.buero_zu_sammlung, icon: Icons.style_rounded, ziel: Routes.sammlung)],
     'puppenhaus' => [(text: l.buero_zu_puppenhaus, icon: Icons.cottage_rounded, ziel: Routes.puppenhaus)],
     'zeitung' => [(text: l.zeitung_lesen, icon: Icons.newspaper_rounded, ziel: '${Routes.zeitung}?aus=buero')],

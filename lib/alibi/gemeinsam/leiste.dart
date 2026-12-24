@@ -30,16 +30,20 @@ enum Alibiruf {
   };
 }
 
+/// Ein Tischruf: seine Kennung für die anderen Geräte und wie er hier heißt.
+typedef Tischruf = ({String id, String text});
+
 /// Alle am Tisch in einer Reihe: wer dran ist, wer schon fertig ist, wer gerade fehlt. Daneben die Zurufe.
 class Tischleiste extends StatefulWidget {
-  const Tischleiste({super.key, required this.leute, required this.da, required this.dran, required this.fertig, this.blase, required this.onRuf});
+  const Tischleiste({super.key, required this.leute, required this.da, required this.dran, required this.fertig, this.blase, required this.rufe, required this.onRuf});
   final List<Platz> leute;
   final List<bool> da;
   final Set<int> dran, fertig;
 
-  /// Der Zuruf von eben, wo in der Reihe Platz dafür ist.
+  /// Der Tischruf von eben, wo in der Reihe Platz dafür ist.
   final Widget? blase;
-  final ValueChanged<Alibiruf> onRuf;
+  final List<Tischruf> rufe;
+  final ValueChanged<String> onRuf;
 
   @override
   State<Tischleiste> createState() => _TischleisteState();
@@ -83,10 +87,10 @@ class _TischleisteState extends State<Tischleiste> {
               spacing: 6,
               runSpacing: 6,
               children: [
-                for (final r in Alibiruf.values)
-                  Wortkarte(r.text(l), key: ValueKey('ruf-${r.name}'), onTap: () {
+                for (final r in widget.rufe)
+                  Wortkarte(r.text, key: ValueKey('ruf-${r.id}'), onTap: () {
                     setState(() => _offen = false);
-                    widget.onRuf(r);
+                    widget.onRuf(r.id);
                   }),
               ],
             ),

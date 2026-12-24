@@ -13881,4 +13881,435 @@ class LEn extends L {
     });
     return '$_temp0';
   }
+
+  @override
+  String get zeuge_titel => 'The Eyewitness';
+
+  @override
+  String get zeuge_echt => 'The real face';
+
+  @override
+  String get zeuge_deins => 'Your picture';
+
+  @override
+  String get zeuge_gesucht => 'Wanted';
+
+  @override
+  String get zeuge_stimmt => 'correct';
+
+  @override
+  String get zeuge_falsch => 'wrong';
+
+  @override
+  String get zeuge_unter =>
+      'A train goes past. There is someone behind the lit windows, and you will be asked about them straight afterwards.';
+
+  @override
+  String get zeuge_allein => 'Alone at the crossing';
+
+  @override
+  String get zeuge_zusammen => 'Together';
+
+  @override
+  String get zeuge_tag => 'Train of the day';
+
+  @override
+  String get zeuge_tag_text =>
+      'The same for everyone. Your first result counts.';
+
+  @override
+  String zeuge_tag_punkte(int n, int m) {
+    return '$n of $m points today';
+  }
+
+  @override
+  String get zeuge_bummel => 'The slow train';
+
+  @override
+  String get zeuge_bummel_text => 'Stops briefly at every window.';
+
+  @override
+  String get zeuge_eil => 'The fast train';
+
+  @override
+  String get zeuge_eil_text =>
+      'Only slows down at the windows. Up to three are lit.';
+
+  @override
+  String get zeuge_nacht => 'The night express';
+
+  @override
+  String get zeuge_nacht_text =>
+      'Does not slow down at all. Up to four windows are lit.';
+
+  @override
+  String zeuge_beste(int n, int m) {
+    return 'Best result: $n of $m';
+  }
+
+  @override
+  String get zeuge_tisch => 'Everyone on one device';
+
+  @override
+  String get zeuge_tisch_text =>
+      'One person sees the train and describes, the others build. With a new rule every time.';
+
+  @override
+  String get zeuge_jeder_text =>
+      'Two to eight people. Everyone builds at once, then the pictures hang side by side.';
+
+  @override
+  String zeuge_fahrt_nr(int n, int m) {
+    return 'Train $n of $m';
+  }
+
+  @override
+  String get zeuge_warte => 'The barrier is down';
+
+  @override
+  String zeuge_warte_text(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'The train is coming. Remember the people in all $n lit windows.',
+      one: 'The train is coming. One window is lit. Remember the face.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get zeuge_los => 'Send the train';
+
+  @override
+  String get zeuge_schau => 'Look closely';
+
+  @override
+  String get zeuge_kommt => 'The train is passing';
+
+  @override
+  String get zeuge_bau => 'Whom did you see?';
+
+  @override
+  String get zeuge_bau_text => 'Rebuild the face from the window.';
+
+  @override
+  String zeuge_bau_fenster(String i) {
+    String _temp0 = intl.Intl.selectLogic(i, {
+      '0': 'Rebuild the person from the first window.',
+      '1': 'Rebuild the person from the second window.',
+      '2': 'Rebuild the person from the third window.',
+      'other': 'Rebuild the person from the fourth window.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get zeuge_so => 'That is what they looked like';
+
+  @override
+  String get zeuge_erkennen => 'Who was on the train?';
+
+  @override
+  String get zeuge_erkennen_text =>
+      'Tap the right person. The others only look like them.';
+
+  @override
+  String get zeuge_fremd => 'Who was not on the train?';
+
+  @override
+  String get zeuge_fremd_text => 'All but one of them have just gone past.';
+
+  @override
+  String get zeuge_noch_einer => 'No. You have one more try.';
+
+  @override
+  String zeuge_treffer(int n, int m) {
+    return '$n of $m parts are right';
+  }
+
+  @override
+  String get zeuge_erkannt => 'Well spotted';
+
+  @override
+  String get zeuge_verwechselt => 'Mixed up';
+
+  @override
+  String zeuge_unterschied(String was) {
+    return 'The difference: $was.';
+  }
+
+  @override
+  String get zeuge_ende => 'The barrier goes up';
+
+  @override
+  String zeuge_punkte(int n, int m) {
+    return '$n of $m points';
+  }
+
+  @override
+  String get zeuge_ende_0 => 'The guard believes you that a train went past.';
+
+  @override
+  String get zeuge_ende_1 => 'That helps. A little, anyway.';
+
+  @override
+  String get zeuge_ende_2 =>
+      'Good eyes. The police would like to have you at the crossing more often.';
+
+  @override
+  String get zeuge_ende_3 =>
+      'Nothing escapes you. Everyone on the train is a little nervous now.';
+
+  @override
+  String get zeuge_nochmal => 'Another train';
+
+  @override
+  String get zeuge_fahrplan => 'Back to the timetable';
+
+  @override
+  String get zeuge_teilen => 'Share the result';
+
+  @override
+  String zeuge_teilen_text(int n, int m, String reihe) {
+    return 'The Eyewitness, train of the day: $n of $m points $reihe';
+  }
+
+  @override
+  String get zeuge_weg => 'Leave the crossing?';
+
+  @override
+  String get zeuge_weg_text => 'This journey will not count then.';
+
+  @override
+  String get zeuge_weg_ja => 'Leave';
+
+  @override
+  String get zeuge_weg_nein => 'Stay';
+
+  @override
+  String get zeuge_wie_1 =>
+      'One person takes the device and watches the train alone.';
+
+  @override
+  String get zeuge_wie_2 =>
+      'They pass the device on and describe the face, following a rule that everyone knows.';
+
+  @override
+  String get zeuge_wie_3 =>
+      'The others build until time is up. Then both pictures hang side by side.';
+
+  @override
+  String get zeuge_reihum =>
+      'Take turns, so that it is someone else each time.';
+
+  @override
+  String get zeuge_zeit => 'Time to build';
+
+  @override
+  String zeuge_sekunden(int n) {
+    return '$n seconds';
+  }
+
+  @override
+  String get zeuge_t_los => 'Let us begin';
+
+  @override
+  String get zeuge_t_fenster => 'Who takes the window seat?';
+
+  @override
+  String get zeuge_t_fenster_text =>
+      'That person takes the device. Everyone else looks away.';
+
+  @override
+  String get zeuge_t_allein => 'Nobody is peeking';
+
+  @override
+  String get zeuge_t_regel => 'Pass the device on';
+
+  @override
+  String get zeuge_t_regel_text =>
+      'Read your rule aloud first. You may not look at the device again until time is up.';
+
+  @override
+  String get zeuge_t_andere => 'Another rule';
+
+  @override
+  String get zeuge_t_weiter => 'Passed on, start the clock';
+
+  @override
+  String get zeuge_t_bau => 'Build what you hear';
+
+  @override
+  String get zeuge_t_fertig => 'Done';
+
+  @override
+  String get zeuge_t_euer => 'Your picture';
+
+  @override
+  String get zeuge_t_naechste => 'Next train';
+
+  @override
+  String get zeuge_t_ende => 'The album is full';
+
+  @override
+  String get zeuge_t_ende_0 =>
+      'A lot was described. Nobody would have recognised anybody.';
+
+  @override
+  String get zeuge_t_ende_1 => 'Some of the hats are right. That is a start.';
+
+  @override
+  String get zeuge_t_ende_2 =>
+      'With your pictures the police will find most of them. The others will turn up offended of their own accord.';
+
+  @override
+  String get zeuge_t_ende_3 => 'Nobody has ever listened this closely.';
+
+  @override
+  String get zeuge_zeile =>
+      'A train goes past, and you are the only one who looked. Who was at the window?';
+
+  @override
+  String get zeuge_marke => 'Remember faces and rebuild them';
+
+  @override
+  String get zeuge_alle => 'See the timetable';
+
+  @override
+  String zeuge_plakat_stand(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n trains of the day seen',
+      one: '1 train of the day seen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get zeuge_unter_jeder =>
+      'Two to eight people, everyone on their own phone.';
+
+  @override
+  String get zeuge_hin => 'To the crossing';
+
+  @override
+  String get zeuge_entwickelt => 'Here comes the real photo';
+
+  @override
+  String get zeuge_ruht_text =>
+      'Describing needs someone who builds. As soon as there are two of you again, it goes on.';
+
+  @override
+  String get zeuge_j_1 =>
+      'Taking turns, one person sees the train, only on their own phone.';
+
+  @override
+  String get zeuge_j_2 =>
+      'They describe the face following an absurd rule. Everyone else builds at the same time, each on their own.';
+
+  @override
+  String get zeuge_j_3 =>
+      'Then all the pictures hang side by side. Every correct part scores, and so does the description.';
+
+  @override
+  String get zeuge_j_male => 'How often everyone sees the train';
+
+  @override
+  String zeuge_j_mal(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n times',
+      two: 'Twice',
+      one: 'Once',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String zeuge_j_gegangen(String name) {
+    return '$name left and took the face along. Here comes a new one.';
+  }
+
+  @override
+  String zeuge_j_sieht(String name) {
+    return '$name is watching the train';
+  }
+
+  @override
+  String get zeuge_j_sieht_text =>
+      'In a moment you will hear who was at the window. Then you build.';
+
+  @override
+  String get zeuge_j_du => 'You are at the crossing';
+
+  @override
+  String get zeuge_j_du_text =>
+      'Only you can see the train. Then you describe to the others who was at the window.';
+
+  @override
+  String get zeuge_j_regel => 'Your rule';
+
+  @override
+  String get zeuge_j_regel_text =>
+      'This is how you have to describe the person. Only you keep the photo.';
+
+  @override
+  String get zeuge_j_anfangen => 'I am starting';
+
+  @override
+  String get zeuge_j_beschreib => 'Describe the face';
+
+  @override
+  String get zeuge_j_beschreib_text =>
+      'Everyone is building. Whoever is done has a tick at the top.';
+
+  @override
+  String zeuge_j_beschreibt(String name) {
+    return '$name is describing';
+  }
+
+  @override
+  String get zeuge_j_abgegeben => 'Your picture is in';
+
+  @override
+  String get zeuge_j_galerie => 'Who listened well?';
+
+  @override
+  String zeuge_j_beschrieb(String name, String regel) {
+    return '$name had the rule: $regel';
+  }
+
+  @override
+  String get zeuge_j_wertung =>
+      'One point for every correct part. Whoever describes gets the average of the others.';
+
+  @override
+  String get zeuge_ende_j =>
+      'All the trains have gone through. You may keep the pictures, but not the faces.';
+
+  @override
+  String get zeuge_ehre_auge => 'Listens most closely';
+
+  @override
+  String get zeuge_ehre_zunge => 'Describes best';
+
+  @override
+  String get zeuge_ruf_langsam => 'Slower, please!';
+
+  @override
+  String get zeuge_ruf_farbe => 'What colour?';
+
+  @override
+  String get zeuge_ruf_hut => 'Hat or no hat?';
+
+  @override
+  String get zeuge_ruf_haare => 'And the hair?';
+
+  @override
+  String get zeuge_ruf_nochmal => 'From the top again.';
+
+  @override
+  String get zeuge_ruf_klar => 'I can see it before me.';
 }

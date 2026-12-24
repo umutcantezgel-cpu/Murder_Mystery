@@ -272,6 +272,17 @@ class AkteStil {
     sigel: 'FL',
   );
 
+  /// Der Augenzeuge: Nachtblau über den Gleisen, dazu das warme Licht aus den Zugfenstern.
+  static const augenzeuge = AkteStil(
+    id: 'augenzeuge',
+    akzent: Color(0xFFFFC766),
+    akzentHell: Color(0xFFFFE7B4),
+    hintergrund: Color(0xFF243766),
+    nacht: Color(0xFF080C1B),
+    signal: Color(0xFFC8402F),
+    sigel: 'AZ',
+  );
+
   /// Der Laternenbote: Papier unter einer Straßenlaterne, ringsum blaue Stunde.
   static const zeitung = AkteStil(
     id: 'zeitung',
@@ -412,6 +423,7 @@ class AkteStil {
         'kabinett' => kabinett,
         'zeitung' => zeitung,
         'alibi' => alibi,
+        'augenzeuge' => augenzeuge,
         _ => kerzenmessing,
       };
 

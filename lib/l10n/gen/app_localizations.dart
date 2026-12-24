@@ -22408,6 +22408,696 @@ abstract class L {
   /// In de, this message translates to:
   /// **'{solo, select, ja{So oft bist du der heißen Spur gefolgt.} other{So oft seid ihr der heißen Spur gefolgt.}}'**
   String aufloesung_punkte_hinweis(String solo);
+
+  /// No description provided for @zeuge_titel.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Augenzeuge'**
+  String get zeuge_titel;
+
+  /// No description provided for @zeuge_echt.
+  ///
+  /// In de, this message translates to:
+  /// **'So war es'**
+  String get zeuge_echt;
+
+  /// No description provided for @zeuge_deins.
+  ///
+  /// In de, this message translates to:
+  /// **'Dein Bild'**
+  String get zeuge_deins;
+
+  /// No description provided for @zeuge_gesucht.
+  ///
+  /// In de, this message translates to:
+  /// **'Gesucht'**
+  String get zeuge_gesucht;
+
+  /// No description provided for @zeuge_stimmt.
+  ///
+  /// In de, this message translates to:
+  /// **'stimmt'**
+  String get zeuge_stimmt;
+
+  /// No description provided for @zeuge_falsch.
+  ///
+  /// In de, this message translates to:
+  /// **'stimmt nicht'**
+  String get zeuge_falsch;
+
+  /// No description provided for @zeuge_unter.
+  ///
+  /// In de, this message translates to:
+  /// **'Ein Zug fährt vorbei. Hinter den hellen Fenstern sitzt jemand, und gleich danach wirst du gefragt.'**
+  String get zeuge_unter;
+
+  /// No description provided for @zeuge_allein.
+  ///
+  /// In de, this message translates to:
+  /// **'Allein am Bahnübergang'**
+  String get zeuge_allein;
+
+  /// No description provided for @zeuge_zusammen.
+  ///
+  /// In de, this message translates to:
+  /// **'Zusammen'**
+  String get zeuge_zusammen;
+
+  /// No description provided for @zeuge_tag.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Zug des Tages'**
+  String get zeuge_tag;
+
+  /// No description provided for @zeuge_tag_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Für alle derselbe. Dein erstes Ergebnis gilt.'**
+  String get zeuge_tag_text;
+
+  /// No description provided for @zeuge_tag_punkte.
+  ///
+  /// In de, this message translates to:
+  /// **'Heute {n} von {m} Punkten'**
+  String zeuge_tag_punkte(int n, int m);
+
+  /// No description provided for @zeuge_bummel.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Bummelzug'**
+  String get zeuge_bummel;
+
+  /// No description provided for @zeuge_bummel_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Hält an jedem Fenster kurz an.'**
+  String get zeuge_bummel_text;
+
+  /// No description provided for @zeuge_eil.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Eilzug'**
+  String get zeuge_eil;
+
+  /// No description provided for @zeuge_eil_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Wird vor den Fenstern nur langsamer. Bis zu drei sind hell.'**
+  String get zeuge_eil_text;
+
+  /// No description provided for @zeuge_nacht.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Nachtexpress'**
+  String get zeuge_nacht;
+
+  /// No description provided for @zeuge_nacht_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Fährt durch. Bis zu vier Fenster sind hell.'**
+  String get zeuge_nacht_text;
+
+  /// No description provided for @zeuge_beste.
+  ///
+  /// In de, this message translates to:
+  /// **'Bestes Ergebnis: {n} von {m}'**
+  String zeuge_beste(int n, int m);
+
+  /// No description provided for @zeuge_tisch.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle an einem Gerät'**
+  String get zeuge_tisch;
+
+  /// No description provided for @zeuge_tisch_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Eine Person sieht den Zug und beschreibt, die anderen bauen. Jedes Mal nach einer neuen Regel.'**
+  String get zeuge_tisch_text;
+
+  /// No description provided for @zeuge_jeder_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Zwei bis acht Leute. Alle bauen zugleich, danach hängen die Bilder nebeneinander.'**
+  String get zeuge_jeder_text;
+
+  /// No description provided for @zeuge_fahrt_nr.
+  ///
+  /// In de, this message translates to:
+  /// **'Vorbeifahrt {n} von {m}'**
+  String zeuge_fahrt_nr(int n, int m);
+
+  /// No description provided for @zeuge_warte.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Schranke ist zu'**
+  String get zeuge_warte;
+
+  /// No description provided for @zeuge_warte_text.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =1{Gleich kommt der Zug. Ein Fenster ist hell. Merk dir das Gesicht.} other{Gleich kommt der Zug. Merk dir die Leute in allen {n} hellen Fenstern.}}'**
+  String zeuge_warte_text(int n);
+
+  /// No description provided for @zeuge_los.
+  ///
+  /// In de, this message translates to:
+  /// **'Zug ab'**
+  String get zeuge_los;
+
+  /// No description provided for @zeuge_schau.
+  ///
+  /// In de, this message translates to:
+  /// **'Schau genau hin'**
+  String get zeuge_schau;
+
+  /// No description provided for @zeuge_kommt.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Zug fährt vorbei'**
+  String get zeuge_kommt;
+
+  /// No description provided for @zeuge_bau.
+  ///
+  /// In de, this message translates to:
+  /// **'Wen hast du gesehen?'**
+  String get zeuge_bau;
+
+  /// No description provided for @zeuge_bau_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Bau das Gesicht aus dem Fenster nach.'**
+  String get zeuge_bau_text;
+
+  /// No description provided for @zeuge_bau_fenster.
+  ///
+  /// In de, this message translates to:
+  /// **'{i, select, 0{Bau die Person aus dem ersten Fenster nach.} 1{Bau die Person aus dem zweiten Fenster nach.} 2{Bau die Person aus dem dritten Fenster nach.} other{Bau die Person aus dem vierten Fenster nach.}}'**
+  String zeuge_bau_fenster(String i);
+
+  /// No description provided for @zeuge_so.
+  ///
+  /// In de, this message translates to:
+  /// **'So sah die Person aus'**
+  String get zeuge_so;
+
+  /// No description provided for @zeuge_erkennen.
+  ///
+  /// In de, this message translates to:
+  /// **'Wer saß im Zug?'**
+  String get zeuge_erkennen;
+
+  /// No description provided for @zeuge_erkennen_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Tipp auf die richtige Person. Die anderen sehen ihr nur ähnlich.'**
+  String get zeuge_erkennen_text;
+
+  /// No description provided for @zeuge_fremd.
+  ///
+  /// In de, this message translates to:
+  /// **'Wer saß nicht im Zug?'**
+  String get zeuge_fremd;
+
+  /// No description provided for @zeuge_fremd_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle bis auf eine Person sind eben vorbeigefahren.'**
+  String get zeuge_fremd_text;
+
+  /// No description provided for @zeuge_noch_einer.
+  ///
+  /// In de, this message translates to:
+  /// **'Nein. Einen Versuch hast du noch.'**
+  String get zeuge_noch_einer;
+
+  /// No description provided for @zeuge_treffer.
+  ///
+  /// In de, this message translates to:
+  /// **'{n} von {m} Teilen stimmen'**
+  String zeuge_treffer(int n, int m);
+
+  /// No description provided for @zeuge_erkannt.
+  ///
+  /// In de, this message translates to:
+  /// **'Richtig erkannt'**
+  String get zeuge_erkannt;
+
+  /// No description provided for @zeuge_verwechselt.
+  ///
+  /// In de, this message translates to:
+  /// **'Verwechselt'**
+  String get zeuge_verwechselt;
+
+  /// No description provided for @zeuge_unterschied.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Unterschied: {was}.'**
+  String zeuge_unterschied(String was);
+
+  /// No description provided for @zeuge_ende.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Schranke geht hoch'**
+  String get zeuge_ende;
+
+  /// No description provided for @zeuge_punkte.
+  ///
+  /// In de, this message translates to:
+  /// **'{n} von {m} Punkten'**
+  String zeuge_punkte(int n, int m);
+
+  /// No description provided for @zeuge_ende_0.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Schaffner glaubt dir, dass ein Zug vorbeigefahren ist.'**
+  String get zeuge_ende_0;
+
+  /// No description provided for @zeuge_ende_1.
+  ///
+  /// In de, this message translates to:
+  /// **'Das hilft weiter. Jedenfalls ein bisschen.'**
+  String get zeuge_ende_1;
+
+  /// No description provided for @zeuge_ende_2.
+  ///
+  /// In de, this message translates to:
+  /// **'Gute Augen. Die Wache hätte dich gern öfter am Bahnübergang.'**
+  String get zeuge_ende_2;
+
+  /// No description provided for @zeuge_ende_3.
+  ///
+  /// In de, this message translates to:
+  /// **'Dir entgeht nichts. Im Zug sind jetzt alle ein wenig nervös.'**
+  String get zeuge_ende_3;
+
+  /// No description provided for @zeuge_nochmal.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch ein Zug'**
+  String get zeuge_nochmal;
+
+  /// No description provided for @zeuge_fahrplan.
+  ///
+  /// In de, this message translates to:
+  /// **'Zum Fahrplan'**
+  String get zeuge_fahrplan;
+
+  /// No description provided for @zeuge_teilen.
+  ///
+  /// In de, this message translates to:
+  /// **'Ergebnis verschicken'**
+  String get zeuge_teilen;
+
+  /// No description provided for @zeuge_teilen_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Augenzeuge, Zug des Tages: {n} von {m} Punkten {reihe}'**
+  String zeuge_teilen_text(int n, int m, String reihe);
+
+  /// No description provided for @zeuge_weg.
+  ///
+  /// In de, this message translates to:
+  /// **'Den Bahnübergang verlassen?'**
+  String get zeuge_weg;
+
+  /// No description provided for @zeuge_weg_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Diese Fahrt zählt dann nicht.'**
+  String get zeuge_weg_text;
+
+  /// No description provided for @zeuge_weg_ja.
+  ///
+  /// In de, this message translates to:
+  /// **'Weggehen'**
+  String get zeuge_weg_ja;
+
+  /// No description provided for @zeuge_weg_nein.
+  ///
+  /// In de, this message translates to:
+  /// **'Bleiben'**
+  String get zeuge_weg_nein;
+
+  /// No description provided for @zeuge_wie_1.
+  ///
+  /// In de, this message translates to:
+  /// **'Eine Person nimmt das Gerät und sieht den Zug allein.'**
+  String get zeuge_wie_1;
+
+  /// No description provided for @zeuge_wie_2.
+  ///
+  /// In de, this message translates to:
+  /// **'Sie gibt das Gerät weiter und beschreibt das Gesicht, nach einer Regel, die alle kennen.'**
+  String get zeuge_wie_2;
+
+  /// No description provided for @zeuge_wie_3.
+  ///
+  /// In de, this message translates to:
+  /// **'Die anderen bauen, bis die Zeit um ist. Dann hängen beide Bilder nebeneinander.'**
+  String get zeuge_wie_3;
+
+  /// No description provided for @zeuge_reihum.
+  ///
+  /// In de, this message translates to:
+  /// **'Reihum ist jedes Mal jemand anderes dran.'**
+  String get zeuge_reihum;
+
+  /// No description provided for @zeuge_zeit.
+  ///
+  /// In de, this message translates to:
+  /// **'Zeit zum Bauen'**
+  String get zeuge_zeit;
+
+  /// No description provided for @zeuge_sekunden.
+  ///
+  /// In de, this message translates to:
+  /// **'{n} Sekunden'**
+  String zeuge_sekunden(int n);
+
+  /// No description provided for @zeuge_t_los.
+  ///
+  /// In de, this message translates to:
+  /// **'Los geht es'**
+  String get zeuge_t_los;
+
+  /// No description provided for @zeuge_t_fenster.
+  ///
+  /// In de, this message translates to:
+  /// **'Wer setzt sich ans Fenster?'**
+  String get zeuge_t_fenster;
+
+  /// No description provided for @zeuge_t_fenster_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Diese Person nimmt das Gerät. Alle anderen schauen weg.'**
+  String get zeuge_t_fenster_text;
+
+  /// No description provided for @zeuge_t_allein.
+  ///
+  /// In de, this message translates to:
+  /// **'Niemand schaut mit'**
+  String get zeuge_t_allein;
+
+  /// No description provided for @zeuge_t_regel.
+  ///
+  /// In de, this message translates to:
+  /// **'Gib das Gerät weiter'**
+  String get zeuge_t_regel;
+
+  /// No description provided for @zeuge_t_regel_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Lies vorher deine Regel laut vor. Auf das Gerät schaust du erst wieder, wenn die Zeit um ist.'**
+  String get zeuge_t_regel_text;
+
+  /// No description provided for @zeuge_t_andere.
+  ///
+  /// In de, this message translates to:
+  /// **'Andere Regel'**
+  String get zeuge_t_andere;
+
+  /// No description provided for @zeuge_t_weiter.
+  ///
+  /// In de, this message translates to:
+  /// **'Weitergegeben, Zeit läuft'**
+  String get zeuge_t_weiter;
+
+  /// No description provided for @zeuge_t_bau.
+  ///
+  /// In de, this message translates to:
+  /// **'Baut, was ihr hört'**
+  String get zeuge_t_bau;
+
+  /// No description provided for @zeuge_t_fertig.
+  ///
+  /// In de, this message translates to:
+  /// **'Fertig'**
+  String get zeuge_t_fertig;
+
+  /// No description provided for @zeuge_t_euer.
+  ///
+  /// In de, this message translates to:
+  /// **'Euer Bild'**
+  String get zeuge_t_euer;
+
+  /// No description provided for @zeuge_t_naechste.
+  ///
+  /// In de, this message translates to:
+  /// **'Nächster Zug'**
+  String get zeuge_t_naechste;
+
+  /// No description provided for @zeuge_t_ende.
+  ///
+  /// In de, this message translates to:
+  /// **'Das Album ist voll'**
+  String get zeuge_t_ende;
+
+  /// No description provided for @zeuge_t_ende_0.
+  ///
+  /// In de, this message translates to:
+  /// **'Beschrieben wurde viel. Erkannt hätte niemand jemanden.'**
+  String get zeuge_t_ende_0;
+
+  /// No description provided for @zeuge_t_ende_1.
+  ///
+  /// In de, this message translates to:
+  /// **'Einzelne Hüte stimmen. Das ist ein Anfang.'**
+  String get zeuge_t_ende_1;
+
+  /// No description provided for @zeuge_t_ende_2.
+  ///
+  /// In de, this message translates to:
+  /// **'Mit euren Bildern findet die Wache die meisten. Die anderen melden sich beleidigt von selbst.'**
+  String get zeuge_t_ende_2;
+
+  /// No description provided for @zeuge_t_ende_3.
+  ///
+  /// In de, this message translates to:
+  /// **'So genau hat noch nie jemand hingehört.'**
+  String get zeuge_t_ende_3;
+
+  /// No description provided for @zeuge_zeile.
+  ///
+  /// In de, this message translates to:
+  /// **'Ein Zug fährt vorbei, und du bist der einzige Mensch, der hingeschaut hat. Wer saß am Fenster?'**
+  String get zeuge_zeile;
+
+  /// No description provided for @zeuge_marke.
+  ///
+  /// In de, this message translates to:
+  /// **'Gesichter merken und nachbauen'**
+  String get zeuge_marke;
+
+  /// No description provided for @zeuge_alle.
+  ///
+  /// In de, this message translates to:
+  /// **'Zum Fahrplan'**
+  String get zeuge_alle;
+
+  /// No description provided for @zeuge_plakat_stand.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =1{1 Zug des Tages gesehen} other{{n} Züge des Tages gesehen}}'**
+  String zeuge_plakat_stand(int n);
+
+  /// No description provided for @zeuge_unter_jeder.
+  ///
+  /// In de, this message translates to:
+  /// **'Zwei bis acht Leute, jeder am eigenen Handy.'**
+  String get zeuge_unter_jeder;
+
+  /// No description provided for @zeuge_hin.
+  ///
+  /// In de, this message translates to:
+  /// **'Zum Bahnübergang'**
+  String get zeuge_hin;
+
+  /// No description provided for @zeuge_entwickelt.
+  ///
+  /// In de, this message translates to:
+  /// **'Das echte Foto kommt'**
+  String get zeuge_entwickelt;
+
+  /// No description provided for @zeuge_ruht_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Zum Beschreiben braucht es noch jemanden, der baut. Sobald wieder zwei da sind, geht es weiter.'**
+  String get zeuge_ruht_text;
+
+  /// No description provided for @zeuge_j_1.
+  ///
+  /// In de, this message translates to:
+  /// **'Reihum sieht eine Person den Zug, nur auf dem eigenen Handy.'**
+  String get zeuge_j_1;
+
+  /// No description provided for @zeuge_j_2.
+  ///
+  /// In de, this message translates to:
+  /// **'Sie beschreibt das Gesicht nach einer verrückten Regel. Alle anderen bauen zugleich, jeder für sich.'**
+  String get zeuge_j_2;
+
+  /// No description provided for @zeuge_j_3.
+  ///
+  /// In de, this message translates to:
+  /// **'Dann hängen alle Bilder nebeneinander. Punkte gibt es für jedes richtige Teil, auch für die Beschreibung.'**
+  String get zeuge_j_3;
+
+  /// No description provided for @zeuge_j_male.
+  ///
+  /// In de, this message translates to:
+  /// **'So oft sieht jede Person den Zug'**
+  String get zeuge_j_male;
+
+  /// No description provided for @zeuge_j_mal.
+  ///
+  /// In de, this message translates to:
+  /// **'{n} Mal'**
+  String zeuge_j_mal(int n);
+
+  /// No description provided for @zeuge_j_gegangen.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} ist gegangen und hat das Gesicht mitgenommen. Hier kommt ein neues.'**
+  String zeuge_j_gegangen(String name);
+
+  /// No description provided for @zeuge_j_sieht.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} sieht gerade den Zug'**
+  String zeuge_j_sieht(String name);
+
+  /// No description provided for @zeuge_j_sieht_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Gleich hörst du, wer am Fenster saß. Dann baust du.'**
+  String get zeuge_j_sieht_text;
+
+  /// No description provided for @zeuge_j_du.
+  ///
+  /// In de, this message translates to:
+  /// **'Du sitzt am Bahnübergang'**
+  String get zeuge_j_du;
+
+  /// No description provided for @zeuge_j_du_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Nur du siehst den Zug. Gleich beschreibst du den anderen, wer am Fenster saß.'**
+  String get zeuge_j_du_text;
+
+  /// No description provided for @zeuge_j_regel.
+  ///
+  /// In de, this message translates to:
+  /// **'Deine Regel'**
+  String get zeuge_j_regel;
+
+  /// No description provided for @zeuge_j_regel_text.
+  ///
+  /// In de, this message translates to:
+  /// **'So musst du die Person beschreiben. Das Foto behältst nur du.'**
+  String get zeuge_j_regel_text;
+
+  /// No description provided for @zeuge_j_anfangen.
+  ///
+  /// In de, this message translates to:
+  /// **'Ich fange an'**
+  String get zeuge_j_anfangen;
+
+  /// No description provided for @zeuge_j_beschreib.
+  ///
+  /// In de, this message translates to:
+  /// **'Beschreib das Gesicht'**
+  String get zeuge_j_beschreib;
+
+  /// No description provided for @zeuge_j_beschreib_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle bauen gerade. Wer fertig ist, hat oben einen Haken.'**
+  String get zeuge_j_beschreib_text;
+
+  /// No description provided for @zeuge_j_beschreibt.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} beschreibt'**
+  String zeuge_j_beschreibt(String name);
+
+  /// No description provided for @zeuge_j_abgegeben.
+  ///
+  /// In de, this message translates to:
+  /// **'Dein Bild ist abgegeben'**
+  String get zeuge_j_abgegeben;
+
+  /// No description provided for @zeuge_j_galerie.
+  ///
+  /// In de, this message translates to:
+  /// **'Wer hat gut zugehört?'**
+  String get zeuge_j_galerie;
+
+  /// No description provided for @zeuge_j_beschrieb.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} hatte die Regel: {regel}'**
+  String zeuge_j_beschrieb(String name, String regel);
+
+  /// No description provided for @zeuge_j_wertung.
+  ///
+  /// In de, this message translates to:
+  /// **'Ein Punkt je richtigem Teil. Wer beschreibt, bekommt so viel wie die anderen im Schnitt.'**
+  String get zeuge_j_wertung;
+
+  /// No description provided for @zeuge_ende_j.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle Züge sind durch. Die Bilder darfst du behalten, die Gesichter nicht.'**
+  String get zeuge_ende_j;
+
+  /// No description provided for @zeuge_ehre_auge.
+  ///
+  /// In de, this message translates to:
+  /// **'Hört am genauesten hin'**
+  String get zeuge_ehre_auge;
+
+  /// No description provided for @zeuge_ehre_zunge.
+  ///
+  /// In de, this message translates to:
+  /// **'Beschreibt am besten'**
+  String get zeuge_ehre_zunge;
+
+  /// No description provided for @zeuge_ruf_langsam.
+  ///
+  /// In de, this message translates to:
+  /// **'Langsamer, bitte!'**
+  String get zeuge_ruf_langsam;
+
+  /// No description provided for @zeuge_ruf_farbe.
+  ///
+  /// In de, this message translates to:
+  /// **'Welche Farbe?'**
+  String get zeuge_ruf_farbe;
+
+  /// No description provided for @zeuge_ruf_hut.
+  ///
+  /// In de, this message translates to:
+  /// **'Hut oder kein Hut?'**
+  String get zeuge_ruf_hut;
+
+  /// No description provided for @zeuge_ruf_haare.
+  ///
+  /// In de, this message translates to:
+  /// **'Und die Haare?'**
+  String get zeuge_ruf_haare;
+
+  /// No description provided for @zeuge_ruf_nochmal.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch mal von vorn.'**
+  String get zeuge_ruf_nochmal;
+
+  /// No description provided for @zeuge_ruf_klar.
+  ///
+  /// In de, this message translates to:
+  /// **'Ich sehe es genau vor mir.'**
+  String get zeuge_ruf_klar;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

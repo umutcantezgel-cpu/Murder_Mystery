@@ -1,21 +1,15 @@
 import 'dart:async';
 import 'dart:math' as math;
 
-import 'package:flutter/foundation.dart' show listEquals;
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:mordakte_core/mordakte_core.dart' show LookDef;
-import 'package:provider/provider.dart';
 
 import '../../app/router.dart';
 import '../../ermittlung/gemeinsam/runde.dart';
 import '../../ermittlung/gemeinsam/teile.dart';
-import '../../ermittlung/gemeinsam/zugfolge.dart';
-import '../../geraet/wach_bleiben.dart';
 import '../../klang/klang.dart';
 import '../../l10n/lookup.dart';
 import '../../l10n/sprache.dart';
-import '../../meta/meta_store.dart';
 import '../../puppenhaus/tage.dart';
 import '../../stil/stil.dart';
 import '../auftritt.dart';
@@ -26,6 +20,7 @@ import '../teile.dart';
 import '../vorrat.dart';
 import '../zeichen.dart';
 import '../zeichenblatt.dart';
+import 'am_tisch.dart';
 import 'leiste.dart';
 import 'tisch.dart';
 import 'zuschauen.dart';
@@ -64,25 +59,21 @@ class AlibirundeTisch extends StatefulWidget {
   State<AlibirundeTisch> createState() => AlibirundeTischState();
 }
 
-class AlibirundeTischState extends State<AlibirundeTisch> with SingleTickerProviderStateMixin {
-  late final MetaStore _meta = context.read<MetaStore>();
-  late final Ermittlungsrunde _r = widget.runde;
-  late final RundenKapitel _lauf = _r.kapitel!;
+class AlibirundeTischState extends State<AlibirundeTisch> with SingleTickerProviderStateMixin, AmTisch<AlibirundeTisch, Alibitisch> {
+  @override
+  Ermittlungsrunde get runde => widget.runde;
+  @override
+  String get spielId => RundenKapitel.alibi;
+  @override
+  Alibitisch neuerTisch() => Alibitisch(vorrat: _vorrat!);
+  @override
+  List<Tischruf> zurufe(L l) => [for (final r in Alibiruf.values) (id: r.name, text: r.text(l))];
   Alibivorrat? _vorrat;
-  late Alibitisch tisch;
-  Zugfolge? _folge;
-  int _pos = 0, _fassung = 0;
 
   // Was nur dieses Gerät angeht: Jeder neue Schritt räumt es ab.
-  int _schritt = -1;
   bool _gelesen = false, _gestempelt = false, _zaehlt = false, _gezaehlt = false, _karteOffen = false;
   int? _wahl;
   List<Offset>? _strich;
-
-  /// So lange wartet man höflich, dann darf man die anderen überspringen.
-  static const geduld = Duration(seconds: 25);
-  Timer? _geduld;
-  bool _ungeduldig = false;
 
   /// Welche Runde an diesem Gerät schon ausgezählt und aufgelöst wurde. Die Regeln sind da längst weiter.
   int _ausgezaehlt = -1, _aufgeloest = -1;
@@ -92,121 +83,62 @@ class AlibirundeTischState extends State<AlibirundeTisch> with SingleTickerProvi
   Set<Rundenart> _arten = {...Rundenart.values};
 
   late final Mitschau _fremd = Mitschau(this);
-  late final Vorzeichner _vorzeichner = Vorzeichner((p) => _r.winke(['zug', tisch.schritt, packe(glaette(p))]));
-  ({String von, Alibiruf ruf})? _ruf;
-  Timer? _rufUhr;
+  late final Vorzeichner _vorzeichner = Vorzeichner((p) => runde.winke(['zug', tisch.schritt, packe(glaette(p))]));
 
-  String get _ich => _r.ich;
   Alibispiel? get spiel => tisch.spiel;
 
   @override
   void initState() {
     super.initState();
-    Wachhalter.instanz.an();
-    final stand = _meta.alibi;
+    final stand = meta.alibi;
     if (rundenWahl.contains(stand.runden)) _runden = stand.runden;
     if (stand.arten.isNotEmpty) _arten = stand.arten;
     if (widget.vorrat case final v?) {
-      _setzDich(v);
+      _vorrat = v;
+      setzDich();
     } else {
       unawaited(Alibivorrat.laden(sprache.value).then((v) {
-        if (mounted) setState(() => _setzDich(v));
+        if (mounted) setState(() => _vorrat = v);
+        if (mounted) setzDich();
       }));
     }
   }
 
   @override
   void dispose() {
-    _geduld?.cancel();
-    _rufUhr?.cancel();
     _vorzeichner.halt();
     _fremd.dispose();
-    Wachhalter.instanz.aus();
-    _r.removeListener(_rundeNeu);
-    if (_folge case final z?) {
-      _r.verlasseSaal(z);
-      z.dispose();
-    }
     super.dispose();
   }
 
-  void _setzDich(Alibivorrat v) {
-    _vorrat = v;
-    tisch = Alibitisch(vorrat: v);
-    final alt = _meta.ermittlungsStand(rundenPlatz(_lauf.id));
-    final z = _folge = _r.verhandle(
-      darf: (z) {
-        _hole();
-        return tisch.darf(z);
-      },
-      bisher: (alt?['runde'] as Map?)?['lauf'] == _lauf.lauf ? Zugfolge.ausJson(alt!['zuege']) : const [],
-    );
-    _hole();
-    z.addListener(_zuegeNeu);
-    _r
-      ..addListener(_rundeNeu)
-      ..beiWink = _wink
-      ..tut(RundenKapitel.alibi);
-    _platziere();
-    _raeumeAuf();
-  }
+  @override
+  Object? stelle() => (spiel, spiel?.runde, spiel?.phase, spiel?.zug);
 
-  void _hole() {
-    final z = _folge;
-    if (z == null) return;
-    if (_fassung != z.fassung) {
-      _fassung = z.fassung;
-      tisch = Alibitisch(vorrat: _vorrat!);
-      _pos = 0;
-    }
-    z.zuege.skip(_pos).forEach(tisch.wende);
-    _pos = z.laenge;
-  }
-
-  /// Wer die Liste führt, schreibt auf, wer am Tisch sitzt, auch wenn jemand kommt oder geht.
-  void _platziere() {
-    final z = _folge!;
-    if (!z.leitet()) return;
-    _hole();
-    final wer = [(_ich, _r.ichName), for (final m in _r.imKapitel) (m.id, m.name)]..sort((a, b) => a.$1.compareTo(b.$1));
-    if (!listEquals(wer, tisch.sitze)) z.ziehe(['sitz', for (final (id, name) in wer) [id, name]]);
-  }
-
-  void _rundeNeu() {
-    if (!mounted) return;
-    _platziere();
-    setState(() {});
-  }
-
-  void _zuegeNeu() {
-    if (!mounted) return;
-    final vorher = (spiel, spiel?.runde, spiel?.phase, spiel?.zug);
-    _hole();
+  @override
+  void geaendert(Object? vorher) {
     final s = spiel;
-    _meta.merkeErmittlung(rundenPlatz(_lauf.id), s == null || s.phase == Alibiphase.ende ? null : {'runde': {'lauf': _lauf.lauf}, 'zuege': _folge!.alsJson()});
-    if (s != null) {
-      if (!identical(s, vorher.$1)) {
-        _ausgezaehlt = _aufgeloest = -1;
-        _angesagt.clear();
-        _stelltAuf = false;
-        Klang.instanz.spiele('vorhang', laut: 0.6);
-      } else if (s.phase != vorher.$3) {
-        _phaseNeu(s, vorher.$3!);
-      }
-      if (s.phase == Alibiphase.zeichnen && (s.phase != vorher.$3 || s.zug != vorher.$4) && s.leute[s.zeichnet].gast == _ich) Klang.instanz.spiele('glocke', laut: 0.7);
+    if (s == null) return;
+    _gesichter();
+    final (alt, _, phase, zug) = vorher! as (Alibispiel?, int?, Alibiphase?, int?);
+    if (!identical(s, alt)) {
+      _ausgezaehlt = _aufgeloest = -1;
+      _angesagt.clear();
+      _stelltAuf = false;
+      Klang.instanz.spiele('vorhang', laut: 0.6);
+    } else if (s.phase != phase) {
+      _phaseNeu(s, phase!);
     }
-    _raeumeAuf();
-    setState(() {});
+    if (s.phase == Alibiphase.zeichnen && (s.phase != phase || s.zug != zug) && s.leute[s.zeichnet].gast == meineId) Klang.instanz.spiele('glocke', laut: 0.7);
   }
 
   void _phaseNeu(Alibispiel s, Alibiphase alt) {
     switch (s.phase) {
       case Alibiphase.stand when alt != Alibiphase.stand:
-        _meta.alibi.merkeGehabt(s.gehabt);
+        meta.alibi.merkeGehabt(s.gehabt);
         if (s.r.motiv != null) unawaited(Skizzenbuch.klebeEin(_blatt(s)));
       case Alibiphase.ende:
         Klang.instanz.spiele('erfolg', laut: 0.8);
-        _meta.alibi.merkeEnde(Nachtkalender.schreibe(Nachtkalender.heute));
+        meta.alibi.merkeEnde(Nachtkalender.schreibe(Nachtkalender.heute));
       case Alibiphase.karten || Alibiphase.beraten:
         Klang.instanz.spiele('blatt', laut: 0.7);
       default:
@@ -218,69 +150,46 @@ class AlibirundeTischState extends State<AlibirundeTisch> with SingleTickerProvi
     return Skizzenblattstand(motiv: s.vorrat.motive[t].motive[m], leute: [for (final p in s.leute) ('', p.name)], falsch: s.r.falsch, striche: [...s.r.striche]);
   }
 
-  void _raeumeAuf() {
+  void _gesichter() {
     for (final t in spiel?.leute ?? const <Teilnehmer>[]) {
-      t.look = _look(t.gast);
+      t.look = lookVon(t.gast);
     }
-    if (_schritt == tisch.schritt) return;
-    _schritt = tisch.schritt;
-    _gelesen = _gestempelt = _zaehlt = _gezaehlt = _karteOffen = _ungeduldig = false;
+  }
+
+  @override
+  void neuerSchritt() {
+    _gesichter();
+    _gelesen = _gestempelt = _zaehlt = _gezaehlt = _karteOffen = false;
     _wahl = null;
     _strich = null;
     _vorzeichner.halt();
     _fremd.leere();
-    _geduld?.cancel();
-    _geduld = Timer(geduld, () => setState(() => _ungeduldig = true));
   }
 
   // --- Was nur jetzt zählt ---------------------------------------------------------
 
-  void _wink(String von, Object? was) {
-    if (!mounted) return;
+  @override
+  void wink(String von, List<Object?> was) {
     switch (was) {
       case ['zug', final int schritt, final String punkte] when schritt == tisch.schritt && tisch.platz(von) == spiel?.zeichnet && spiel?.phase == Alibiphase.zeichnen:
         if (punkte.isEmpty || Alibitisch.lesbar(punkte)) _fremd.empfange(entpacke(punkte));
       case ['drei', final int schritt] when schritt == tisch.schritt && spiel?.phase == Alibiphase.fragen && !_zaehlt:
         setState(() => _zaehlt = true);
-      case ['ruf', final String ruf]:
-        if (Alibiruf.values.asNameMap()[ruf] case final r?) _zeigeRuf(von, r);
     }
   }
 
-  void _zeigeRuf(String von, Alibiruf ruf) {
-    Klang.instanz.spiele('tippen', varianten: 3, laut: 0.6);
-    setState(() => _ruf = (von: von, ruf: ruf));
-    _rufUhr?.cancel();
-    _rufUhr = Timer(const Duration(milliseconds: 3600), () => setState(() => _ruf = null));
-  }
-
-  void _rufe(Alibiruf ruf) {
-    _r.winke(['ruf', ruf.name]);
-    _zeigeRuf(_ich, ruf);
-  }
-
   void _drei() {
-    _r.winke(['drei', tisch.schritt]);
+    runde.winke(['drei', tisch.schritt]);
     setState(() => _zaehlt = true);
   }
 
   // --- Züge ------------------------------------------------------------------------
 
-  /// Mehrere ziehen zugleich, darum bleibt die Liste an jedem Zug dran, bis er steht oder zu spät kommt.
-  void _zieh(String was, [Object? mit]) => _folge!.bestehe([was, tisch.schritt, ?mit]);
-
   void los() {
-    _meta.alibi.merkeTisch(_meta.alibi.leute, _runden, _arten);
-    _folge!.bestehe(['los', math.Random().nextInt(1 << 30), _runden, [for (final a in _arten) a.name], [..._meta.alibi.gehabt], Alibitisch.fassung(_vorrat!)]);
+    meta.alibi.merkeTisch(meta.alibi.leute, _runden, _arten);
+    ziehFrei(['los', math.Random().nextInt(1 << 30), _runden, [for (final a in _arten) a.name], [...meta.alibi.gehabt], Alibitisch.fassung(_vorrat!)]);
   }
 
-  bool get _fuehrt => _r.gastgeber || _folge!.leitet();
-
-  void _raus() => context.go(Routes.gemeinsam);
-
-  // --- Wer ist wer -----------------------------------------------------------------
-
-  LookDef _look(String id) => id == _ich ? _r.ichLook : _r.wer(id)?.look ?? const LookDef();
   String _namen(Alibispiel s, Iterable<int> plaetze) => [for (final i in plaetze) s.leute[i].name].join(', ');
 
   // --- Seiten ----------------------------------------------------------------------
@@ -290,35 +199,19 @@ class AlibirundeTischState extends State<AlibirundeTisch> with SingleTickerProvi
     if (_vorrat == null) return Scaffold(backgroundColor: MFarben.von(context).grund);
     final s = spiel;
     return MZurueck(
-      onZurueck: _karteOffen ? () => setState(() => _karteOffen = false) : _raus,
-      child: Stack(
-        children: [
-          Positioned.fill(child: s == null || _stelltAuf ? _aufstellung(context) : _inhalt(context, s)),
-          // Am Rechner steht der Zuruf in der Leiste, am Handy ist dort kein Platz.
-          if (_ruf case final r? when !MRahmen.doppelseite(context))
-            Positioned(
-              top: MediaQuery.paddingOf(context).top + 12,
-              left: 16,
-              right: 76,
-              child: IgnorePointer(child: Align(alignment: Alignment.topLeft, child: _blase(context, r))),
-            ),
-        ],
-      ),
+      onZurueck: _karteOffen ? () => setState(() => _karteOffen = false) : raus,
+      child: mitZuruf(context, s == null || _stelltAuf ? _aufstellung(context) : _inhalt(context, s)),
     );
   }
 
-  Widget _blase(BuildContext context, ({String von, Alibiruf ruf}) r, {double groesse = 52}) => Zurufblase(key: ObjectKey(r), look: _look(r.von), farbe: _stift(r.von), groesse: groesse, text: L.of(context).alibi_ruft(r.von == _ich ? _r.ichName : _r.nameVon(r.von), r.ruf.text(L.of(context))));
-
-  Color _stift(String id) => stiftfarben[(tisch.platz(id) ?? tisch.sitze.indexWhere((s) => s.$1 == id)).clamp(0, stiftfarben.length - 1)];
-
   Widget _inhalt(BuildContext context, Alibispiel s) {
-    if (tisch.andereFassung) return _meldung(context, L.of(context).alibi_fassung, Icons.system_update_rounded);
-    if (tisch.ruht) return _meldung(context, L.of(context).alibi_ruht_text, Icons.event_seat_rounded, titel: L.of(context).alibi_ruht);
-    final ich = tisch.platz(_ich), dabei = tisch.dabei(_ich);
+    if (tisch.andereFassung) return meldung(context, titel: L.of(context).alibi_titel, text: L.of(context).alibi_fassung, zeichen: Icons.system_update_rounded);
+    if (tisch.ruht) return meldung(context, titel: L.of(context).alibi_ruht, text: L.of(context).alibi_ruht_text, zeichen: Icons.event_seat_rounded);
+    final ich = tisch.platz(meineId), dabei = tisch.dabei(meineId);
     if (_karteOffen && dabei) return _karte(context, s, ich!, noch: true);
     return switch (s.phase) {
       Alibiphase.karten when !dabei => _seite(context, s, titel: artname(L.of(context), s.r.art), text: L.of(context).alibi_zuschauen, knoepfe: const [], child: Rundenansage(s.r.art)),
-      Alibiphase.karten when _angesagt.contains(s.r.art) || tisch.fertig(_ich) => _karte(context, s, ich!),
+      Alibiphase.karten when _angesagt.contains(s.r.art) || tisch.fertig(meineId) => _karte(context, s, ich!),
       Alibiphase.karten => _ansage(context, s),
       Alibiphase.fragen => _frage(context, s, ich, dabei),
       Alibiphase.zeichnen => _zeichnen(context, s, ich, dabei),
@@ -343,15 +236,15 @@ class AlibirundeTischState extends State<AlibirundeTisch> with SingleTickerProvi
     bool wartetAuch = true,
     required Widget child,
   }) {
-    final l = L.of(context), fehlen = tisch.fehlen, ich = tisch.platz(_ich);
+    final l = L.of(context), fehlen = tisch.fehlen, ich = tisch.platz(meineId);
     return Tischseite(
       key: key,
       marke: marke ?? rundenmarke(l, s),
       titel: titel,
       text: text,
       rollt: rollt,
-      onZu: _raus,
-      kopf: _kopf(
+      onZu: raus,
+      kopf: tischkopf(
         context,
         Tischleiste(
           leute: s.plaetze,
@@ -359,52 +252,31 @@ class AlibirundeTischState extends State<AlibirundeTisch> with SingleTickerProvi
           // Wer zeichnet oder antwortet, ist dran; sonst zeigt der Haken, wer schon so weit ist.
           dran: s.phase == Alibiphase.zeichnen || s.phase == Alibiphase.fragen || s.phase == Alibiphase.raten ? fehlen.toSet() : const {},
           fertig: s.phase == Alibiphase.karten || s.phase == Alibiphase.beraten || s.phase == Alibiphase.stand ? {for (final i in s.r.reihe) if (!fehlen.contains(i)) i} : const {},
-          blase: switch (_ruf) { final r? when MRahmen.doppelseite(context) => _blase(context, r, groesse: 40), _ => null },
-          onRuf: _rufe,
+          blase: leistenruf(context),
+          rufe: zurufe(l),
+          onRuf: rufe,
         ),
       ),
       knoepfe: [
-        if (wartetAuch && _ungeduldig && fehlen.isNotEmpty && ich != null && !fehlen.contains(ich) && s.phase != Alibiphase.fragen)
-          MKnopf(key: const ValueKey('alibi-ohne'), text: l.gemeinsam_ohne, art: MKnopfArt.leise, icon: Icons.skip_next_rounded, onPressed: () => _zieh('ohne')),
+        if (wartetAuch && ungeduldig && fehlen.isNotEmpty && ich != null && !fehlen.contains(ich) && s.phase != Alibiphase.fragen)
+          MKnopf(key: const ValueKey('alibi-ohne'), text: l.gemeinsam_ohne, art: MKnopfArt.leise, icon: Icons.skip_next_rounded, onPressed: () => zieh('ohne')),
         ...knoepfe,
       ],
       child: child,
     );
   }
 
-  Widget _kopf(BuildContext context, Widget leiste) => Column(
-    crossAxisAlignment: CrossAxisAlignment.stretch,
-    children: [
-      for (final gast in _r.gastgeber ? _r.gruppe.klopfendeJetzt : const []) Padding(padding: const EdgeInsets.only(bottom: MMass.s12), child: KlopfZettel(runde: _r, gast: gast)),
-      if (!_r.verbunden) Padding(padding: const EdgeInsets.only(bottom: MMass.s12), child: RundenZettel(text: L.of(context).online_fehler_relay, icon: Icons.cloud_off_rounded)),
-      leiste,
-    ],
-  );
-
-  Widget _meldung(BuildContext context, String text, IconData zeichen, {String? titel}) {
-    final f = MFarben.von(context);
-    return Tischseite(
-      titel: titel ?? L.of(context).alibi_titel,
-      text: text,
-      onZu: _raus,
-      kopf: _kopf(context, const SizedBox.shrink()),
-      knoepfe: [MKnopf(text: L.of(context).gemeinsam_runde, art: MKnopfArt.zweit, icon: Icons.groups_rounded, onPressed: _raus)],
-      child: Padding(padding: const EdgeInsets.symmetric(vertical: 40), child: Icon(zeichen, size: 120, color: f.akzent)),
-    );
-  }
-
   Widget _aufstellung(BuildContext context) {
     final l = L.of(context), text = MSchrift.von(context).text, breit = MRahmen.doppelseite(context), fehlen = Alibispiel.mindestens - tisch.sitze.length;
-    final wirt = _r.gastgeber ? _r.ichName : _r.gastgeberName;
     return Tischseite(
       key: const ValueKey('alibi-runde-tisch'),
-      marke: '${l.gemeinsam_code} ${_r.codeSchoen}',
+      marke: '${l.gemeinsam_code} ${runde.codeSchoen}',
       titel: l.alibi_titel,
-      text: _fuehrt ? l.alibi_jeder_text : l.alibi_stellt_auf(wirt.isEmpty ? _r.mitspieler.firstOrNull?.name ?? '' : wirt),
-      onZu: _raus,
-      kopf: _kopf(context, const SizedBox.shrink()),
+      text: fuehrt ? l.alibi_jeder_text : l.alibi_stellt_auf(wirt),
+      onZu: raus,
+      kopf: tischkopf(context),
       knoepfe: [
-        if (_fuehrt) MKnopf(key: const ValueKey('alibi-los'), text: l.alibi_los, icon: Icons.how_to_reg_rounded, onPressed: fehlen > 0 || _arten.isEmpty ? null : los),
+        if (fuehrt) MKnopf(key: const ValueKey('alibi-los'), text: l.alibi_los, icon: Icons.how_to_reg_rounded, onPressed: fehlen > 0 || _arten.isEmpty ? null : los),
       ],
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -413,13 +285,13 @@ class AlibirundeTischState extends State<AlibirundeTisch> with SingleTickerProvi
             spacing: 12,
             runSpacing: 10,
             children: [
-              for (final (i, (id, name)) in tisch.sitze.indexed) Kopf((look: _look(id), name: name), stiftfarben[i % stiftfarben.length], groesse: breit ? 118 : 74),
+              for (final (i, (id, name)) in tisch.sitze.indexed) Kopf((look: lookVon(id), name: name), stiftfarben[i % stiftfarben.length], groesse: breit ? 118 : 74),
             ],
           ),
           const SizedBox(height: MMass.s12),
           if (fehlen > 0) Text(l.alibi_noch(fehlen), style: text.copyWith(fontSize: breit ? 20 : 17, fontWeight: FontWeight.w700, color: MFarben.von(context).akzentHell)),
           const SizedBox(height: MMass.s20),
-          if (_fuehrt)
+          if (fuehrt)
             Spielwahl(leute: math.max(Alibispiel.mindestens, tisch.sitze.length), runden: _runden, arten: _arten, onRunden: (n) => setState(() => _runden = n), onArten: (a) => setState(() => _arten = a))
           else
             for (final a in Rundenart.values)
@@ -455,7 +327,7 @@ class AlibirundeTischState extends State<AlibirundeTisch> with SingleTickerProvi
 
   /// Die eigene Karte: beim Austeilen und, mit [noch], jederzeit wieder.
   Widget _karte(BuildContext context, Alibispiel s, int ich, {bool noch = false}) {
-    final l = L.of(context), wartet = !noch && tisch.fertig(_ich);
+    final l = L.of(context), wartet = !noch && tisch.fertig(meineId);
     return _seite(
       context,
       s,
@@ -471,7 +343,7 @@ class AlibirundeTischState extends State<AlibirundeTisch> with SingleTickerProvi
             key: const ValueKey('alibi-gemerkt'),
             text: _gelesen ? l.alibi_du_gemerkt : l.alibi_erst_ansehen,
             icon: _gelesen ? Icons.check_rounded : Icons.touch_app_rounded,
-            onPressed: _gelesen ? () => _zieh('fertig') : null,
+            onPressed: _gelesen ? () => zieh('fertig') : null,
           ),
       ],
       child: Geheimblatt(
@@ -489,7 +361,7 @@ class AlibirundeTischState extends State<AlibirundeTisch> with SingleTickerProvi
   Widget _frage(BuildContext context, Alibispiel s, int? ich, bool dabei) {
     final (:wen, :karte) = s.jetzt;
     final l = L.of(context), alle = wen == null, meine = wen == ich && ich != null, mach = karte.art == Kartenart.mach;
-    void weiter() => _zieh('weiter');
+    void weiter() => zieh('weiter');
     return _seite(
       context,
       s,
@@ -500,15 +372,15 @@ class AlibirundeTischState extends State<AlibirundeTisch> with SingleTickerProvi
           ? const []
           : [
               if (!_zaehlt) _meineKarte(l),
-              if (s.genug && !_zaehlt) MKnopf(key: const ValueKey('alibi-genug'), text: l.alibi_genug, art: MKnopfArt.leise, icon: Icons.how_to_vote_rounded, onPressed: () => _zieh('genug')),
-              if (!_zaehlt && (alle || meine)) MKnopf(key: const ValueKey('alibi-andere'), text: l.alibi_andere, art: MKnopfArt.leise, icon: Icons.cached_rounded, onPressed: () => _zieh('andere')),
+              if (s.genug && !_zaehlt) MKnopf(key: const ValueKey('alibi-genug'), text: l.alibi_genug, art: MKnopfArt.leise, icon: Icons.how_to_vote_rounded, onPressed: () => zieh('genug')),
+              if (!_zaehlt && (alle || meine)) MKnopf(key: const ValueKey('alibi-andere'), text: l.alibi_andere, art: MKnopfArt.leise, icon: Icons.cached_rounded, onPressed: () => zieh('andere')),
               if (alle && !_zaehlt)
                 MKnopf(key: const ValueKey('alibi-drei'), text: l.alibi_auf_drei, icon: Icons.back_hand_rounded, onPressed: _drei)
               else if (alle)
                 MKnopf(key: const ValueKey('alibi-weiter'), text: l.alibi_weiter, icon: Icons.arrow_forward_rounded, onPressed: _gezaehlt ? weiter : null)
               else if (meine)
                 MKnopf(key: const ValueKey('alibi-weiter'), text: mach ? l.alibi_vorgemacht : l.alibi_geantwortet, icon: Icons.check_rounded, onPressed: weiter)
-              else if (_ungeduldig)
+              else if (ungeduldig)
                 MKnopf(key: const ValueKey('alibi-weiter'), text: l.alibi_weiter, art: MKnopfArt.zweit, icon: Icons.arrow_forward_rounded, onPressed: weiter),
             ],
       child: Frageblatt(s, zaehlt: _zaehlt, onJetzt: () => setState(() => _gezaehlt = true)),
@@ -541,7 +413,7 @@ class AlibirundeTischState extends State<AlibirundeTisch> with SingleTickerProvi
                     setState(() => _strich = null);
                   },
           ),
-          MKnopf(key: const ValueKey('alibi-strich'), text: l.alibi_strich_ab, icon: Icons.check_rounded, onPressed: p == null ? null : () => _zieh('strich', packe(p))),
+          MKnopf(key: const ValueKey('alibi-strich'), text: l.alibi_strich_ab, icon: Icons.check_rounded, onPressed: p == null ? null : () => zieh('strich', packe(p))),
         ],
       ],
       child: LayoutBuilder(
@@ -596,7 +468,7 @@ class AlibirundeTischState extends State<AlibirundeTisch> with SingleTickerProvi
               ? null
               : () {
                   Klang.instanz.spiele('zettel', laut: 0.7);
-                  _zieh('stimme', s.leute[w].gast);
+                  zieh('stimme', s.leute[w].gast);
                 },
         ),
       ],
@@ -622,7 +494,7 @@ class AlibirundeTischState extends State<AlibirundeTisch> with SingleTickerProvi
       knoepfe: [
         MKnopf(
           key: const ValueKey('alibi-nach-auftritt'),
-          text: _gestempelt && r.enttarnt && r.falsch != tisch.platz(_ich) ? l.alibi_raet(name) : (_gestempelt && r.enttarnt ? l.alibi_du_raetst : l.alibi_weiter),
+          text: _gestempelt && r.enttarnt && r.falsch != tisch.platz(meineId) ? l.alibi_raet(name) : (_gestempelt && r.enttarnt ? l.alibi_du_raetst : l.alibi_weiter),
           icon: Icons.arrow_forward_rounded,
           onPressed: _gestempelt ? () => setState(() => _ausgezaehlt = s.runde) : null,
         ),
@@ -651,12 +523,12 @@ class AlibirundeTischState extends State<AlibirundeTisch> with SingleTickerProvi
       knoepfe: [
         if (g != null) MKnopf(key: const ValueKey('alibi-geraten'), text: l.alibi_weiter, icon: Icons.arrow_forward_rounded, onPressed: () => setState(() => _aufgeloest = s.runde)),
       ],
-      child: Ratetafel(s, onRate: ichRate && g == null ? (i) => _zieh('rate', i) : null),
+      child: Ratetafel(s, onRate: ichRate && g == null ? (i) => zieh('rate', i) : null),
     );
   }
 
   Widget _stand(BuildContext context, Alibispiel s, int? ich) {
-    final l = L.of(context), letzte = s.runde + 1 >= s.runden, bereit = tisch.fertig(_ich);
+    final l = L.of(context), letzte = s.runde + 1 >= s.runden, bereit = tisch.fertig(meineId);
     return _seite(
       context,
       s,
@@ -666,7 +538,7 @@ class AlibirundeTischState extends State<AlibirundeTisch> with SingleTickerProvi
       text: bereit ? l.gemeinsam_fehlt(_namen(s, tisch.fehlen)) : s.schlusssatz,
       knoepfe: [
         if (ich != null && !bereit)
-          MKnopf(key: const ValueKey('alibi-naechste'), text: letzte ? l.kab_turnier_zum_ende : l.kab_turnier_naechste, icon: letzte ? Icons.emoji_events_rounded : Icons.arrow_forward_rounded, onPressed: () => _zieh('fertig')),
+          MKnopf(key: const ValueKey('alibi-naechste'), text: letzte ? l.kab_turnier_zum_ende : l.kab_turnier_naechste, icon: letzte ? Icons.emoji_events_rounded : Icons.arrow_forward_rounded, onPressed: () => zieh('fertig')),
       ],
       child: Punkteblatt(s, onVerschicken: () => unawaited(zeigeSkizze(context, _blatt(s)))),
     );
@@ -682,12 +554,12 @@ class AlibirundeTischState extends State<AlibirundeTisch> with SingleTickerProvi
       titel: l.kab_turnier_sieg(s.rangfolge.first.name),
       text: l.alibi_ende_text,
       knoepfe: [
-        if (_fuehrt) ...[
+        if (fuehrt) ...[
           MKnopf(key: const ValueKey('alibi-revanche'), text: l.kab_turnier_revanche, icon: Icons.replay_rounded, onPressed: tisch.sitze.length < Alibispiel.mindestens ? null : los),
           MKnopf(key: const ValueKey('alibi-tisch'), text: l.alibi_andere_runden, art: MKnopfArt.leise, onPressed: () => setState(() => _stelltAuf = true)),
         ],
         ErgebnisTeilen(s),
-        MKnopf(text: l.gemeinsam_runde, art: MKnopfArt.leise, icon: Icons.groups_rounded, onPressed: _raus),
+        MKnopf(text: l.gemeinsam_runde, art: MKnopfArt.leise, icon: Icons.groups_rounded, onPressed: raus),
       ],
       child: Ehrenblatt(s),
     );

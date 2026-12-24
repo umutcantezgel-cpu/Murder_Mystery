@@ -1,0 +1,75 @@
+# Der Baukasten für Gesichter, in der Reihenfolge von lib/augenzeuge/gesicht.dart (nur ans Ende anhängen).
+# == griff | Deutsch | Englisch, darunter je Teil: deutsch | englisch
+== haare | Haare | Hair
+kurz | short
+Scheitel | parted
+Locken | curls
+lang | long
+Zopf | plait
+Dutt | bun
+Glatze | bald
+
+== haarfarbe | Haarfarbe | Hair colour
+schwarz | black
+braun | brown
+rot | red
+blond | blond
+grau | grey
+weiß | white
+
+== hut | Hut | Hat
+ohne | none
+Melone | bowler
+Schlapphut | fedora
+Schiebermütze | flat cap
+Zylinder | top hat
+Baskenmütze | beret
+Glockenhut | cloche
+Strohhut | straw hat
+Tropenhelm | sun helmet
+
+== brille | Brille | Glasses
+ohne | none
+Brille | glasses
+
+== bart | Bart | Beard
+ohne | none
+Schnurrbart | moustache
+Vollbart | full beard
+
+== schmuck | Schmuck | Jewellery
+ohne | none
+Brosche | brooch
+Medaillon | locket
+
+== kleidung | Kleidung | Clothes
+Jacke | jacket
+Frack | tailcoat
+Rollkragen | polo neck
+Strickjacke | cardigan
+Latzhose | dungarees
+Uniform | uniform
+Weste | waistcoat
+Kapuze | hood
+kariert | checked
+Schürze | apron
+
+== farbe | Farbe | Colour
+rot | red
+blau | blue
+grün | green
+gelb | yellow
+braun | brown
+grau | grey
+violett | purple
+hell | light
+
+== extra | Auffällig | Striking
+nichts | nothing
+roter Schal | red scarf
+gelber Schal | yellow scarf
+Kopfhörer | headphones
+Kamera | camera
+Stoppuhr | stopwatch
+Stift am Ohr | ear pencil
+Pflaster | plaster

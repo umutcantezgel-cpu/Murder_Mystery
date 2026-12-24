@@ -2,6 +2,7 @@ import '../../ermittlung/gemeinsam/zugfolge.dart' show Zug;
 import '../spiel.dart';
 import '../stand.dart' show entpacke;
 import '../vorrat.dart';
+import 'am_tisch.dart' show Tischregeln;
 
 /// Was jemand eingestellt hat, bevor die Karten verteilt werden.
 typedef Tischwahl = ({int runden, Set<Rundenart> arten});
@@ -14,16 +15,19 @@ typedef Tischwahl = ({int runden, Set<Rundenart> arten});
 /// `sitz [Kennung, Name]…` (wer gerade am Tisch sitzt), `los Zahl Runden [Arten] [Gehabtes] Vorrat`, und dann, immer mit
 /// der Nummer des Schritts, zu dem sie gehören: `fertig`, `weiter`, `andere`, `genug`, `strich Punkte`,
 /// `stimme Kennung`, `rate Nummer` und `ohne` (nicht länger warten).
-class Alibitisch {
+class Alibitisch implements Tischregeln {
   Alibitisch({required this.vorrat});
   final Alibivorrat vorrat;
 
-  /// Kennung und Name, in fester Reihenfolge.
+  @override
   List<(String, String)> sitze = const [];
   Alibispiel? spiel;
 
   /// Zählt mit allem, was den Tisch weiterbringt. Ein Zug zu einem alten Schritt kommt zu spät und gilt nicht.
+  @override
   int schritt = 0;
+  @override
+  bool get laeuft => spiel != null && spiel!.phase != Alibiphase.ende;
   final Set<String> _fertig = {};
 
   /// Wer mitten in der Runde gegangen ist und das falsche Alibi mitgenommen hat; dann gab es neue Karten.
@@ -35,7 +39,7 @@ class Alibitisch {
   bool sitzt(String wer) => sitze.any((s) => s.$1 == wer);
   bool fertig(String wer) => _fertig.contains(wer);
 
-  /// Der Platz im Spiel; `null`, wer nur zusieht.
+  @override
   int? platz(String wer) => switch (spiel?.leute.indexWhere((t) => t.gast == wer)) { null || -1 => null, final i => i };
   bool _da(int platz) => !spiel!.leer.contains(platz);
 
@@ -73,6 +77,7 @@ class Alibitisch {
   static String fassung(Alibivorrat v) => [v.orte.length, for (final f in v.fragen.values) f.length, for (final m in v.motive) m.motive.length].join('.');
 
   /// Darf [z] jetzt geschehen?
+  @override
   bool darf(Zug z) {
     final s = spiel, von = z.von;
     switch (z.was) {
@@ -109,6 +114,7 @@ class Alibitisch {
   }
 
   /// Führt [z] aus. `false`, wenn der Zug nicht passt; dann ist nichts geschehen, und zwar auf keinem Gerät.
+  @override
   bool wende(Zug z) {
     if (!darf(z)) return false;
     final s = spiel;

@@ -337,9 +337,15 @@ class _AufDreiState extends State<AufDrei> {
 
 /// Eine Stoppuhr, die rückwärts läuft. Antippen hält sie an.
 class Bedenkzeit extends StatefulWidget {
-  const Bedenkzeit({super.key, required this.sekunden, required this.groesse});
+  const Bedenkzeit({super.key, required this.sekunden, required this.groesse, this.haelt = true, this.onUm});
   final int sekunden;
   final double groesse;
+
+  /// Lässt sich antippen, um anzuhalten. An mehreren Geräten zugleich liefe die Zeit sonst auseinander.
+  final bool haelt;
+
+  /// Die Zeit ist um.
+  final VoidCallback? onUm;
 
   @override
   State<Bedenkzeit> createState() => _BedenkzeitState();
@@ -360,6 +366,7 @@ class _BedenkzeitState extends State<Bedenkzeit> {
     if (_rest <= 0) {
       t.cancel();
       Klang.instanz.spiele('glocke', laut: 0.8);
+      widget.onUm?.call();
     } else if (_rest <= 5) {
       Klang.instanz.spiele('ticken', laut: 0.7);
     }
@@ -383,12 +390,12 @@ class _BedenkzeitState extends State<Bedenkzeit> {
   Widget build(BuildContext context) {
     final l = L.of(context), f = MFarben.von(context), g = widget.groesse, zeit = '${_rest ~/ 60}:${'${_rest % 60}'.padLeft(2, '0')}', laeuft = _takt?.isActive ?? false;
     return Semantics(
-      button: true,
+      button: widget.haelt,
       label: _rest <= 0 ? l.alibi_zeit_um : zeit,
       excludeSemantics: true,
-      onTap: _schalte,
+      onTap: widget.haelt ? _schalte : null,
       child: MTipp(
-        onTap: _schalte,
+        onTap: widget.haelt ? _schalte : null,
         child: SizedBox.square(
           dimension: g,
           child: Stack(
@@ -411,7 +418,7 @@ class _BedenkzeitState extends State<Bedenkzeit> {
                         child: Text(_rest <= 0 ? l.alibi_zeit_um : zeit, textAlign: TextAlign.center, style: MSchrift.von(context).ueberschrift.copyWith(fontSize: _rest <= 0 ? 20 : 40, height: 1)),
                       ),
                     ),
-                    if (_rest > 0) Icon(laeuft ? Icons.pause_rounded : Icons.play_arrow_rounded, color: f.akzentHell, size: 22),
+                    if (_rest > 0 && widget.haelt) Icon(laeuft ? Icons.pause_rounded : Icons.play_arrow_rounded, color: f.akzentHell, size: 22),
                   ],
                 ),
               ),
