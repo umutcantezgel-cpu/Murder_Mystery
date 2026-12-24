@@ -575,7 +575,7 @@
   },
   {
    "id": "kassenbuecher",
-   "name": "Regal mit einunddreißig Kassenbüchern",
+   "name": "Regal mit dreiunddreißig Kassenbüchern",
    "typ": "bookshelf",
    "x": 18,
    "y": 1,
@@ -2159,7 +2159,7 @@
   },
   {
    "id": "dosenregal",
-   "name": "Regal mit einunddreißig Dosen",
+   "name": "Regal mit dreiunddreißig Dosen",
    "typ": "bookshelf",
    "x": 42,
    "y": 21,
@@ -2167,7 +2167,7 @@
   },
   {
    "id": "chlorfass",
-   "name": "Fass mit einem Totenkopf und einer Schleife",
+   "name": "Tonne mit einem Warnschild und einer Schleife",
    "typ": "barrel",
    "x": 42,
    "y": 24,

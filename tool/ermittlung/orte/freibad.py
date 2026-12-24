@@ -80,7 +80,7 @@ EINRICHTUNG = [
     ding('kassentheke_3', 'Kasse mit der Klingel', 'counter', 17, 3),
     ding('kassenstuhl', 'Drehstuhl mit Kissen', 'chair', 16, 1),
     ding('kassentresor', 'Kleiner Geldschrank', 'cabinet', 14, 1),
-    ding('kassenbuecher', 'Regal mit einunddreißig Kassenbüchern', 'bookshelf', 18, 1),
+    ding('kassenbuecher', 'Regal mit dreiunddreißig Kassenbüchern', 'bookshelf', 18, 1),
     ding('preistafel_neu', 'Schwarzes Brett mit den Preisen', 'cabinet', 20, 1),
     ding('kassenventilator', 'Ventilator, sehr bemüht', 'lamp', 14, 6),
     ding('kassenpalme', 'Palme aus Plastik', 'plant', 20, 6),
@@ -191,8 +191,8 @@ EINRICHTUNG = [
     ding('pumpe_2', 'Pumpe zwei', 'barrel', 39, 22),
     ding('pumpe_3', 'Pumpe drei', 'barrel', 39, 23),
     ding('ventile', 'Schrank mit Ventilen', 'cabinet', 42, 19),
-    ding('dosenregal', 'Regal mit einunddreißig Dosen', 'bookshelf', 42, 21),
-    ding('chlorfass', 'Fass mit einem Totenkopf und einer Schleife', 'barrel', 42, 24),
+    ding('dosenregal', 'Regal mit dreiunddreißig Dosen', 'bookshelf', 42, 21),
+    ding('chlorfass', 'Tonne mit einem Warnschild und einer Schleife', 'barrel', 42, 24),
     ding('pumpenlampe', 'Kellerlampe', 'lamp', 38, 26),
     ding('pumpentisch', 'Werkbank mit Zangen', 'table', 41, 26),
 ]
@@ -260,7 +260,7 @@ ORTE = [
 NEUE = [
     person('ilse', 'Frau Rademacher', 'Ilse Rademacher', 61, 'w', 'Sitzt an der Kasse', 'hinter_der_kasse',
            {'haut': '#f0c9a8', 'haar': '#9b9792', 'kopf': 'bun', 'statur': 'slim', 'schnitt': 'dress'}, '#3F7F93', 'Kachelblau',
-           'Zählt alles zweimal. Seit einunddreißig Sommern kommt dabei dasselbe heraus: zu viel.')
+           'Zählt alles zweimal. Seit dreiunddreißig Sommern kommt dabei dasselbe heraus: zu viel.')
     | kleidung('Hellblaue Kittelbluse, Lesebrille an einer Kette', 'Brille'),
     person('theo', 'Herr Lindemann', 'Theodor Lindemann', 80, 'm', 'Saß früher an der Kasse', 'am_fernrohr_bad',
            {'haut': '#d9a884', 'haar': '#f4f1ea', 'kopf': 'cap', 'statur': 'small', 'schnitt': 'suit'}, '#7A5C3E', 'Kassenbraun',
@@ -286,6 +286,10 @@ NEUE = [
            {'haut': '#f3cdae', 'haar': '#c9873d', 'kopf': 'none', 'statur': 'small', 'schnitt': 'suit'}, '#4C9A5B', 'Froschgrün',
            'Hat ein Handtuch, eine Badehose und vierzig Cent zu wenig.')
     | kleidung('Grüne Badehose, Handtuch mit Fröschen um den Hals'),
+    person('rui', 'Rui', 'Rui Santos', 29, 'm', 'Stoppt die Zeiten beim Schwimmverein', 'an_den_klappstuehlen',
+           {'haut': '#a8683f', 'haar': '#1d1512', 'kopf': 'none', 'statur': 'slim', 'schnitt': 'suit'}, '#2F8F83', 'Startsignalgrün',
+           'Bibis Bruder. Hört nichts und sieht alles. Wartet seit sieben Wochen darauf, dass ihn jemand etwas fragt.')
+    | kleidung('Grünes Vereinshemd, kurze Hose, Stoppuhr um den Hals', 'Notizblock'),
     # Sie sieht aus wie im März; dort steht sie nur im Kapitel und nicht auf der Karte.
     person('jette', 'Jette', 'Jette Tietjen', 12, 'w', 'Hat keine Angst vor Brettern', 'am_sprungbecken',
            {'haut': '#efc8a8', 'haar': '#4a3626', 'kopf': 'none', 'statur': 'small', 'schnitt': 'suit'}, '#C2572B', 'Rostrot',

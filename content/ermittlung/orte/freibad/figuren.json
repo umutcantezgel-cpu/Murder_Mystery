@@ -49,7 +49,7 @@
    "colorCode": "#3F7F93",
    "farbname": "Kachelblau",
    "ermittlungsOrt": "hinter_der_kasse",
-   "motiveAndConflict": "Zählt alles zweimal. Seit einunddreißig Sommern kommt dabei dasselbe heraus: zu viel.",
+   "motiveAndConflict": "Zählt alles zweimal. Seit dreiunddreißig Sommern kommt dabei dasselbe heraus: zu viel.",
    "look": {
     "haut": "#f0c9a8",
     "haar": "#9b9792",
@@ -206,6 +206,32 @@
    },
    "visualSpecs": {
     "outfit": "Grüne Badehose, Handtuch mit Fröschen um den Hals"
+   }
+  },
+  {
+   "id": "rui",
+   "name": "Rui",
+   "vollerName": "Rui Santos",
+   "age": 29,
+   "geschlecht": "m",
+   "roleTitle": "Stoppt die Zeiten beim Schwimmverein",
+   "isPotentialKiller": false,
+   "colorCode": "#2F8F83",
+   "farbname": "Startsignalgrün",
+   "ermittlungsOrt": "an_den_klappstuehlen",
+   "motiveAndConflict": "Bibis Bruder. Hört nichts und sieht alles. Wartet seit sieben Wochen darauf, dass ihn jemand etwas fragt.",
+   "look": {
+    "haut": "#a8683f",
+    "haar": "#1d1512",
+    "kopf": "none",
+    "statur": "slim",
+    "schnitt": "suit"
+   },
+   "visualSpecs": {
+    "outfit": "Grünes Vereinshemd, kurze Hose, Stoppuhr um den Hals",
+    "accessories": [
+     "Notizblock"
+    ]
    }
   },
   {
