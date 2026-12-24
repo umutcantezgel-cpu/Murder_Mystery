@@ -906,6 +906,18 @@
    "was": "muenze",
    "farbe": "7A5A3A"
   },
+  "bilderreihe": {
+   "name": [
+    "Bilder ohne Datum",
+    "Pictures without a date"
+   ],
+   "text": [
+    "Irgendetwas wächst immer.",
+    "Something is always growing."
+   ],
+   "was": "foto",
+   "farbe": "3F7A6C"
+  },
   "kochen": {
    "name": [
     "Am Herd",
@@ -1419,6 +1431,83 @@
     [
      "„Ich störe doch nicht“, sagt {A}. Der Zeiger zittert.",
      "“I’m not in the way, am I?” says {A}. The pointer trembles."
+    ]
+   ]
+  },
+  "bilderreihe": {
+   "titel": [
+    [
+     "Es tropft",
+     "It is dripping"
+    ],
+    [
+     "Warten im Regen",
+     "Waiting in the rain"
+    ],
+    [
+     "Ein Eimer lang",
+     "One bucket long"
+    ]
+   ],
+   "auftrag": [
+    "Leg die Blätter so, wie sie entstanden sind.",
+    "Put the sheets in the order they were drawn."
+   ],
+   "ende": [
+    [
+     "Das Dach ist inzwischen dicht. Der Eimer wird vermisst.",
+     "The roof has been mended. People miss the bucket."
+    ],
+    [
+     "Alle haben gewartet, und keiner weiß mehr, worauf.",
+     "Everybody was waiting, and nobody remembers what for."
+    ],
+    [
+     "Schnell durchgeblättert sieht man es steigen. Man möchte sofort einen Lappen holen.",
+     "Flick through them quickly and you can watch it rise. It makes you want to fetch a cloth."
+    ]
+   ],
+   "hilfen": [],
+   "anfang": [
+    [
+     "Alle haben am selben Eimer gewartet. Sieh nach, wie voll er ist.",
+     "They all waited by the same bucket. Look how full it is."
+    ]
+   ],
+   "zollstock": [
+    [
+     "{A} misst etwas nach. Es stimmt um ein Haar.",
+     "{A} is measuring something. It is right by a hair."
+    ]
+   ],
+   "faecher": [
+    [
+     "{A} fächelt. Es hilft vor allem dem Fächer.",
+     "{A} is waving a fan. It mostly helps the fan."
+    ]
+   ],
+   "telefon": [
+    [
+     "{A} telefoniert und hört vor allem zu.",
+     "{A} is on the telephone, mostly listening."
+    ]
+   ],
+   "fliege": [
+    [
+     "{A} rückt etwas gerade, das schon gerade war.",
+     "{A} is straightening something that was straight already."
+    ]
+   ],
+   "buch": [
+    [
+     "{A} liest und ist auf der letzten Seite. Seit einer Weile.",
+     "{A} is reading, on the last page. And has been for a while."
+    ]
+   ],
+   "wischer": [
+    [
+     "{A} wischt schon einmal vorsorglich.",
+     "{A} is mopping, just in case."
     ]
    ]
   },

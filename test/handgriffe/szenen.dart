@@ -660,6 +660,24 @@ const waageSzene = <String, Object?>{
   ],
 };
 
+/// Sechsmal dieselbe Wiese, und die Hecke wächst.
+const bilderreiheSzene = <String, Object?>{
+  'handgriff': 'bilderreihe',
+  'id': 'bilderreihe',
+  'titel': 'Die Hecke wächst',
+  'auftrag': 'Häng die Fotos auf, das älteste zuerst.',
+  'bild': 'fotos',
+  'falsch': ['Die Hecke wird kleiner.'],
+  'bilder': [
+    {'id': 'loch', 'text': 'Ein Loch.'},
+    {'id': 'turm', 'text': 'Ein Turm.'},
+    {'id': 'kasse', 'text': 'Eine Kasse.'},
+    {'id': 'bagger', 'text': 'Ein Bagger.'},
+    {'id': 'band', 'text': 'Ein Band.'},
+    {'id': 'jubel', 'text': 'Luftballons.'},
+  ],
+};
+
 /// Sechs Dinge wollen Strom, vier dürfen.
 const sicherungsSzene = <String, Object?>{
   'handgriff': 'sicherungen',

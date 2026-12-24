@@ -10963,6 +10963,27 @@ class LDe extends L {
       'Bei dieser Rolle ist der Unterschied größer als bei allen anderen.';
 
   @override
+  String get handgriff_bilder_hilfe =>
+      'Tippe ein Bild an, um es genau anzusehen. Dann zieh es an seinen Platz.';
+
+  @override
+  String get handgriff_bilder_pruefen => 'So war es';
+
+  @override
+  String handgriff_bilder_falsch(int zahl) {
+    return 'Noch nicht. Schon am richtigen Platz: $zahl.';
+  }
+
+  @override
+  String handgriff_bilder_tipp(int platz) {
+    return 'Dieses Bild gehört auf Platz $platz.';
+  }
+
+  @override
+  String get handgriff_bilder_tipp_fertig =>
+      'Schau sie noch einmal in Ruhe durch. Es stimmt alles.';
+
+  @override
   String get handgriff_handwerk_hilfe =>
       'Nimm ein Stück und bring es dorthin, wo es hingehört. Antippen geht auch.';
 

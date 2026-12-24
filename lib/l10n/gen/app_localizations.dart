@@ -17867,6 +17867,36 @@ abstract class L {
   /// **'Bei dieser Rolle ist der Unterschied größer als bei allen anderen.'**
   String get handgriff_waage_tipp_luegt;
 
+  /// Handgriff Bilderreihe (Bilder ordnen)
+  ///
+  /// In de, this message translates to:
+  /// **'Tippe ein Bild an, um es genau anzusehen. Dann zieh es an seinen Platz.'**
+  String get handgriff_bilder_hilfe;
+
+  /// Handgriff Bilderreihe (Bilder ordnen)
+  ///
+  /// In de, this message translates to:
+  /// **'So war es'**
+  String get handgriff_bilder_pruefen;
+
+  /// Handgriff Bilderreihe (Bilder ordnen)
+  ///
+  /// In de, this message translates to:
+  /// **'Noch nicht. Schon am richtigen Platz: {zahl}.'**
+  String handgriff_bilder_falsch(int zahl);
+
+  /// Handgriff Bilderreihe (Bilder ordnen)
+  ///
+  /// In de, this message translates to:
+  /// **'Dieses Bild gehört auf Platz {platz}.'**
+  String handgriff_bilder_tipp(int platz);
+
+  /// Handgriff Bilderreihe (Bilder ordnen)
+  ///
+  /// In de, this message translates to:
+  /// **'Schau sie noch einmal in Ruhe durch. Es stimmt alles.'**
+  String get handgriff_bilder_tipp_fertig;
+
   /// Handgriff Maschine
   ///
   /// In de, this message translates to:

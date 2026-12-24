@@ -176,6 +176,9 @@ enum HandgriffArt {
   /// Rollen auf eine große Waage legen, auf der schon jemand sitzt, und die finden, die nicht zum Buch passt.
   waage,
 
+  /// Bilder ohne Datum nach dem ordnen, was auf ihnen wächst: eine Hecke, das Wasser im Eimer, ein Kind.
+  bilderreihe,
+
   /// Kochen von Hand, nach einem Rezept, das jemand nur ungefähr verrät.
   kochen,
 

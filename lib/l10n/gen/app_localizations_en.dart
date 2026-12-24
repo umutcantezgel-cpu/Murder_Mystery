@@ -10920,6 +10920,27 @@ class LEn extends L {
       'With this roll the difference is bigger than with all the others.';
 
   @override
+  String get handgriff_bilder_hilfe =>
+      'Tap a picture to look at it closely. Then drag it to its place.';
+
+  @override
+  String get handgriff_bilder_pruefen => 'That’s how it was';
+
+  @override
+  String handgriff_bilder_falsch(int zahl) {
+    return 'Not yet. Already in the right place: $zahl.';
+  }
+
+  @override
+  String handgriff_bilder_tipp(int platz) {
+    return 'This picture belongs in place $platz.';
+  }
+
+  @override
+  String get handgriff_bilder_tipp_fertig =>
+      'Look through them once more. Everything is right.';
+
+  @override
   String get handgriff_handwerk_hilfe =>
       'Take a piece and put it where it belongs. Tapping works too.';
 

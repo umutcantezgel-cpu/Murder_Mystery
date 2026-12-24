@@ -453,6 +453,16 @@ def handgriff(d, b, felder, kapitel):
         if t.typ == 'daneben' and szene['handgriff'] == 'waage':
             szene.setdefault('falsch', []).append(zusammen(d, zeilen))
             continue
+        if t.typ == 'bild' and szene['handgriff'] == 'bilderreihe':
+            # `+bild telefon wer=zobel wasser=0.5 hand=ja`, in der richtigen Reihenfolge, darunter, was man darauf sieht
+            szene.setdefault('bilder', []).append({'id': t.id} | {k: wert(v) for k, v in t.werte.items()} | {'text': zusammen(d, zeilen)})
+            continue
+        if t.typ in ('anfang', 'daneben') and szene['handgriff'] == 'bilderreihe':
+            if t.typ == 'anfang':
+                szene['anfang'] = zusammen(d, zeilen)
+            else:
+                szene.setdefault('falsch', []).append(zusammen(d, zeilen))
+            continue
         if t.typ == 'uhr' and szene['handgriff'] == 'tasten':
             # `+uhr erste um=9:30 dreh=0`, darunter, was man denkt, bevor man sie fühlt, mit `! `, was man denkt, wenn es stimmt
             szene.setdefault('uhren', []).append(

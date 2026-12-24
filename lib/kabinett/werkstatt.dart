@@ -86,6 +86,7 @@ class Werkstatt {
         'dietrich' => _dietrich(r, s),
         'tasten' => _tasten(r, s, v),
         'waage' => _waage(r, s, v),
+        'bilderreihe' => _bilderreihe(r, s, v),
         'klavier' => _klavier(r, s),
         'schloss' => _schloss(r, s, v),
         'scheibe' => _scheibe(r, s, v),
@@ -156,6 +157,25 @@ class Werkstatt {
             'dreh': i == 0 && s < 3 ? 0 : (r.nextInt(2) == 0 ? -1 : 1) * (20 + r.nextInt(const [30, 60, 100, 140, 160][s])),
             if (i > 0) 'vor': _t(vor[i]),
             'text': _t(gut[i]),
+          },
+      ],
+    };
+  }
+
+  /// Vier bis acht Blätter mit demselben Eimer. Mit jeder Stufe steigt das Wasser von Blatt zu Blatt weniger.
+  Json _bilderreihe(Rng r, int s, Json v) {
+    final n = const [4, 5, 6, 7, 8][s], von = const [0.0, 0.0, 0.05, 0.1, 0.2][s], bis = const [1.2, 1.2, 1.0, 1.0, 0.9][s], schritt = (bis - von) / (n - 1);
+    final motive = ['zollstock', 'faecher', 'telefon', 'fliege', 'buch', 'wischer']..shuffleMit(r), wer = leute.keys.toList()..shuffleMit(r);
+    return {
+      'bild': 'blaetter',
+      'anfang': r.pick(v['anfang']! as List),
+      'bilder': [
+        for (var i = 0; i < n; i++)
+          {
+            'id': motive[i % motive.length],
+            'wer': wer[i % wer.length],
+            'wasser': ((von + i * schritt + (i == 0 || i == n - 1 ? 0 : (r.nextDouble() - 0.5) * schritt * 0.4)) * 100).round() / 100,
+            'text': _satz(r.pick(v[motive[i % motive.length]]! as List), {'A': leute[wer[i % wer.length]]!.name}),
           },
       ],
     };

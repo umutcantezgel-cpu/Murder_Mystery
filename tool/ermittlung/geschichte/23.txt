@@ -1480,34 +1480,49 @@ Du drehst die erste um. Dann die zweite. Es sind keine Martinslaternen. Es sind 
 +griff ordnen23 raetsel=r_laternen23
 # Acht davon der Reihe nach aufhängen
 = Hang eight of them in the right order
-@raetsel r_laternen23 art=reihe gibt=f_milo23
+@raetsel r_laternen23 art=handgriff gibt=f_milo23
 # Jemand wird größer
 = Somebody is growing
-Bring die Laternen in die richtige Reihenfolge. Die Zahlen brauchst du dafür nicht.
-= Put the lanterns in the right order. You won’t need the numbers.
-+teile
-Ein einzelner Zahn, sehr stolz gemalt
-= A single tooth, very proudly painted
-Zwei winzige Schuhe, einer davon falsch herum
-= Two tiny shoes, one of them back to front
-Ein Dreirad, und dahinter eine rennende Mutter
-= A tricycle, and behind it a running mother
-Ein Mund mit einer Lücke, daneben eine Schultüte
-= A mouth with a gap in it, and next to it a school cone full of sweets
-Ein Buch und eine Taschenlampe unter einer Bettdecke
-= A book and a torch under a bedspread
-Ein kleines Radio, auf dem eine Eule sitzt
-= A little radio with an owl sitting on it
-Eine Matheseite mit einer Eins und einem Teefleck
-= A page of sums with top marks and a tea stain
-Eine Mütze und zwei Enden Seil, die verknotet sind
-= A cap and two ends of rope, tied together
+Häng die Laternen in die richtige Reihenfolge.
+= Hang the lanterns in the right order.
 ? Erst wächst ein Zahn. Viel später fällt er wieder aus.
 = First a tooth grows. Much later it falls out again.
 ? Lesen muss man können, bevor man heimlich liest.
 = You have to be able to read before you can read in secret.
 ! Die letzte ist noch ganz neu. Zwei Enden, die nicht zusammenpassen, und ein Knoten, der trotzdem hält. Es gibt nur einen Jungen, der diesen Knoten auf dem Schreibtisch liegen hat.
 = The last one is still quite new. Two ends that don’t match, and a knot that holds all the same. There is only one boy who has that knot lying on his desk.
+$ handgriff: "bilderreihe"
+$ bild: "laternen"
++anfang
+Auf acht von ihnen wird jemand größer. Sieh dir jede an und bring sie in die richtige Reihenfolge.
+= On eight of them somebody is growing. Look at each one and put them in the right order.
++bild zahn
+Ein einzelner Zahn, sehr stolz gemalt
+= A single tooth, very proudly painted
++bild schuhe
+Zwei winzige Schuhe, einer davon falsch herum
+= Two tiny shoes, one of them back to front
++bild dreirad
+Ein Dreirad, und dahinter eine rennende Mutter
+= A tricycle, and behind it a running mother
++bild luecke
+Ein Mund mit einer Lücke, daneben eine Schultüte
+= A mouth with a gap in it, and next to it a school cone full of sweets
++bild buch
+Ein Buch und eine Taschenlampe unter einer Bettdecke
+= A book and a torch under a bedspread
++bild radio
+Ein kleines Radio, auf dem eine Eule sitzt
+= A little radio with an owl sitting on it
++bild mathe
+Eine Matheseite mit einer Eins und einem Teefleck
+= A page of sums with top marks and a tea stain
++bild muetze
+Eine Mütze und zwei Enden Seil, die verknotet sind
+= A cap and two ends of rope, tied together
++daneben
+So würde jemand zwischendurch wieder jünger. Das wünschen sich viele.
+= That way somebody would be getting younger in between. Many people wish they could.
 @fakt f_milo23 gedanke
 # Es ist Milo
 = It is Milo

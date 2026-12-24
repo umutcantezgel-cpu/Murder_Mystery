@@ -770,6 +770,24 @@ steht. Ist sie gewogen und liegt noch auf, sagt man: „Die hier lügt.“
 | `anfang`, `allein`, `ruf` | was zuerst dasteht, was man denkt, wenn nur der Mitfahrer gewogen ist, und was er sagt, wenn man ihn antippt |
 | `falsch` | was jemand sagt, wenn die Rolle ehrlich ist, der Reihe nach |
 
+## `bilderreihe`: was wächst da?
+
+Bilder ohne Datum. Antippen holt eins nah heran, und darunter steht, was man sieht. Ziehen bringt es an einen anderen Platz, die
+übrigen rücken. Auf „So war es“ sagt jemand, was nicht stimmt, danach, wie viele schon richtig hängen. Zum Schluss laufen sie
+wie ein Daumenkino durch: Die Hecke wächst, der Eimer läuft voll. Laternen gehen stattdessen eine nach der anderen an.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `titel`, `auftrag`, `ende`, `id` | wie oben |
+| `bild` | `fotos` (Schaukasten im Freibad), `blaetter` (gezeichnet, mit Eimer) oder `laternen` (im Wintergarten) |
+| `bilder` | vier bis acht, in der richtigen Reihenfolge: `id` ist das Motiv, `text` steht darunter, wenn man es ansieht |
+| `anfang`, `falsch` | was zuerst dasteht, und was jemand sagt, wenn es nicht stimmt, der Reihe nach |
+
+Motive für `fotos`: `loch`, `turm`, `kasse`, `bagger`, `band`, `jubel`. Für `laternen`: `zahn`, `schuhe`, `dreirad`, `luecke`,
+`buch`, `radio`, `mathe`, `muetze`. Für `blaetter`: `zollstock`, `faecher`, `telefon`, `fliege`, `buch`, `wischer`, dazu `wer`
+(eine Person), `wasser` (0 ist leer, 1 steht am Rand, darüber läuft es) und auf Wunsch `hand`, `rand`, `fleck`. Neue Motive malt
+man in `lib/handgriffe/bild/reihe_*.dart`.
+
 ## `taschenuhr`: eine Uhr aufmachen
 
 Eine silberne Taschenuhr von hinten und ein Taschentuch daneben. Krone herausziehen, Deckel an der Kerbe aufhebeln, die
