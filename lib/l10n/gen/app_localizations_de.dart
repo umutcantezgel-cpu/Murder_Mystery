@@ -10529,6 +10529,104 @@ class LDe extends L {
   }
 
   @override
+  String get handgriff_kerze_hilfe =>
+      'Nimm das Streichholz und zieh es schnell über die Schachtel.';
+
+  @override
+  String get handgriff_kerze_holz =>
+      'Jetzt hinüber zu einer Wunderkerze. Halt die Flamme daran, bis sie sprüht.';
+
+  @override
+  String get handgriff_kerze_weiter =>
+      'Nimm eine brennende Wunderkerze und halt sie an die daneben.';
+
+  @override
+  String get handgriff_kerze_weit =>
+      'Da steht noch niemand mit Licht daneben. Fang bei den Nachbarn an.';
+
+  @override
+  String get handgriff_kerze_wind => 'Eine Böe. Warte, bis sie vorbei ist.';
+
+  @override
+  String handgriff_kerze_stand(int n, int alle) {
+    return '$n von $alle';
+  }
+
+  @override
+  String get handgriff_takt_hilfe =>
+      'Klopf auf den Tisch, wenn der Ring die Glocke erreicht. Einmal je Sekunde.';
+
+  @override
+  String get handgriff_takt_frueh => 'Ein bisschen zu früh. Hör auf die Uhr.';
+
+  @override
+  String get handgriff_takt_spaet => 'Ein bisschen zu spät. Hör auf die Uhr.';
+
+  @override
+  String get handgriff_takt_tipp =>
+      'Beim nächsten Tick geht es von allein. Danach wieder du.';
+
+  @override
+  String handgriff_takt_stand(int n, int alle) {
+    return '$n von $alle';
+  }
+
+  @override
+  String get handgriff_schleifen_hilfe =>
+      'Tritt ein paarmal auf das Pedal, bis der Stein läuft.';
+
+  @override
+  String get handgriff_schleifen_schere =>
+      'Jetzt drück die Schere auf den Stein und zieh sie der Länge nach darüber.';
+
+  @override
+  String get handgriff_schleifen_langsam =>
+      'Der Stein ist müde. Tritt noch einmal auf das Pedal.';
+
+  @override
+  String get handgriff_schleifen_tipp =>
+      'Dort, wo es blitzt, ist sie noch scharf.';
+
+  @override
+  String get handgriff_vermittlung_hilfe =>
+      'Tippe auf ein Lämpchen, das blinkt, und hör hinein.';
+
+  @override
+  String get handgriff_vermittlung_stecken =>
+      'Jetzt nimm die Schnur und steck sie unten in den richtigen Anschluss.';
+
+  @override
+  String get handgriff_vermittlung_kurbel =>
+      'Dreh die Kurbel, immer rechtsherum.';
+
+  @override
+  String get handgriff_schere_hilfe =>
+      'Nimm die Schere, setz sie an und führ sie langsam an der Linie entlang.';
+
+  @override
+  String get handgriff_schere_schnell => 'Langsam. Es soll nichts zerreißen.';
+
+  @override
+  String get handgriff_schere_daneben =>
+      'Bleib an der Kante. Hier wird nur aufgemacht.';
+
+  @override
+  String get handgriff_schere_tipp =>
+      'Immer nur ein kleines Stück, dann das nächste.';
+
+  @override
+  String get handgriff_birne_hilfe =>
+      'Nimm eine Birne und dreh sie links herum.';
+
+  @override
+  String get handgriff_birne_tipp =>
+      'Links herum. Antippen geht auch, ein paarmal hintereinander.';
+
+  @override
+  String get handgriff_birne_falsch =>
+      'Andersherum. So sitzt sie nur noch fester.';
+
+  @override
   String get handgriff_schraffur_hilfe =>
       'Reib mit dem Stift über das Blatt. Die Rillen bleiben weiß.';
 

@@ -10487,6 +10487,104 @@ class LEn extends L {
   }
 
   @override
+  String get handgriff_kerze_hilfe =>
+      'Take the match and draw it quickly across the box.';
+
+  @override
+  String get handgriff_kerze_holz =>
+      'Now over to a sparkler. Hold the flame to it until it catches.';
+
+  @override
+  String get handgriff_kerze_weiter =>
+      'Take a burning sparkler and hold it to the one next to it.';
+
+  @override
+  String get handgriff_kerze_weit =>
+      'Nobody next to them has a light yet. Start with the neighbours.';
+
+  @override
+  String get handgriff_kerze_wind => 'A gust. Wait until it has passed.';
+
+  @override
+  String handgriff_kerze_stand(int n, int alle) {
+    return '$n of $alle';
+  }
+
+  @override
+  String get handgriff_takt_hilfe =>
+      'Knock on the table when the ring reaches the bell. Once every second.';
+
+  @override
+  String get handgriff_takt_frueh => 'A little too early. Listen to the clock.';
+
+  @override
+  String get handgriff_takt_spaet => 'A little too late. Listen to the clock.';
+
+  @override
+  String get handgriff_takt_tipp =>
+      'The next tick will take care of itself. After that it is your turn again.';
+
+  @override
+  String handgriff_takt_stand(int n, int alle) {
+    return '$n of $alle';
+  }
+
+  @override
+  String get handgriff_schleifen_hilfe =>
+      'Press the pedal a few times until the stone is turning.';
+
+  @override
+  String get handgriff_schleifen_schere =>
+      'Now press the scissors onto the stone and draw them across it lengthwise.';
+
+  @override
+  String get handgriff_schleifen_langsam =>
+      'The stone is getting tired. Press the pedal again.';
+
+  @override
+  String get handgriff_schleifen_tipp =>
+      'Wherever it flashes, they are still sharp.';
+
+  @override
+  String get handgriff_vermittlung_hilfe =>
+      'Tap a lamp that is blinking and listen in.';
+
+  @override
+  String get handgriff_vermittlung_stecken =>
+      'Now take the cord and plug it into the right socket below.';
+
+  @override
+  String get handgriff_vermittlung_kurbel =>
+      'Turn the crank, always clockwise.';
+
+  @override
+  String get handgriff_schere_hilfe =>
+      'Pick up the scissors, set them down at the start and guide them slowly along the line.';
+
+  @override
+  String get handgriff_schere_schnell => 'Slowly. Nothing is supposed to tear.';
+
+  @override
+  String get handgriff_schere_daneben =>
+      'Stay on the edge. All we are doing is opening.';
+
+  @override
+  String get handgriff_schere_tipp =>
+      'Just a little at a time, then a little more.';
+
+  @override
+  String get handgriff_birne_hilfe =>
+      'Take hold of a bulb and turn it anticlockwise.';
+
+  @override
+  String get handgriff_birne_tipp =>
+      'Anticlockwise. Tapping works too, a few times in a row.';
+
+  @override
+  String get handgriff_birne_falsch =>
+      'The other way round. You are only screwing it in tighter.';
+
+  @override
   String get handgriff_schraffur_hilfe =>
       'Rub the pencil across the sheet. The grooves stay white.';
 

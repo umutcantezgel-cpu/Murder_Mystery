@@ -17183,6 +17183,156 @@ abstract class L {
   /// **'Du hörst: {ruf}. {wo, select, links{Links von dir.} rechts{Rechts von dir.} vorn{Vor dir.} other{Hinter dir.}}'**
   String handgriff_kuh_ansage(String ruf, String wo);
 
+  /// Handgriff Wunderkerzen (Licht von Paar zu Paar weitergeben)
+  ///
+  /// In de, this message translates to:
+  /// **'Nimm das Streichholz und zieh es schnell über die Schachtel.'**
+  String get handgriff_kerze_hilfe;
+
+  /// Handgriff Wunderkerzen (Licht von Paar zu Paar weitergeben)
+  ///
+  /// In de, this message translates to:
+  /// **'Jetzt hinüber zu einer Wunderkerze. Halt die Flamme daran, bis sie sprüht.'**
+  String get handgriff_kerze_holz;
+
+  /// Handgriff Wunderkerzen (Licht von Paar zu Paar weitergeben)
+  ///
+  /// In de, this message translates to:
+  /// **'Nimm eine brennende Wunderkerze und halt sie an die daneben.'**
+  String get handgriff_kerze_weiter;
+
+  /// Handgriff Wunderkerzen (Licht von Paar zu Paar weitergeben)
+  ///
+  /// In de, this message translates to:
+  /// **'Da steht noch niemand mit Licht daneben. Fang bei den Nachbarn an.'**
+  String get handgriff_kerze_weit;
+
+  /// Handgriff Wunderkerzen (Licht von Paar zu Paar weitergeben)
+  ///
+  /// In de, this message translates to:
+  /// **'Eine Böe. Warte, bis sie vorbei ist.'**
+  String get handgriff_kerze_wind;
+
+  /// Handgriff Wunderkerzen (Licht von Paar zu Paar weitergeben)
+  ///
+  /// In de, this message translates to:
+  /// **'{n} von {alle}'**
+  String handgriff_kerze_stand(int n, int alle);
+
+  /// Handgriff Takt (klopfen, bis alle zusammen zählen)
+  ///
+  /// In de, this message translates to:
+  /// **'Klopf auf den Tisch, wenn der Ring die Glocke erreicht. Einmal je Sekunde.'**
+  String get handgriff_takt_hilfe;
+
+  /// Handgriff Takt (klopfen, bis alle zusammen zählen)
+  ///
+  /// In de, this message translates to:
+  /// **'Ein bisschen zu früh. Hör auf die Uhr.'**
+  String get handgriff_takt_frueh;
+
+  /// Handgriff Takt (klopfen, bis alle zusammen zählen)
+  ///
+  /// In de, this message translates to:
+  /// **'Ein bisschen zu spät. Hör auf die Uhr.'**
+  String get handgriff_takt_spaet;
+
+  /// Handgriff Takt (klopfen, bis alle zusammen zählen)
+  ///
+  /// In de, this message translates to:
+  /// **'Beim nächsten Tick geht es von allein. Danach wieder du.'**
+  String get handgriff_takt_tipp;
+
+  /// Handgriff Takt (klopfen, bis alle zusammen zählen)
+  ///
+  /// In de, this message translates to:
+  /// **'{n} von {alle}'**
+  String handgriff_takt_stand(int n, int alle);
+
+  /// Handgriff Schleifen (eine Schere am Schleifstein stumpf machen)
+  ///
+  /// In de, this message translates to:
+  /// **'Tritt ein paarmal auf das Pedal, bis der Stein läuft.'**
+  String get handgriff_schleifen_hilfe;
+
+  /// Handgriff Schleifen (eine Schere am Schleifstein stumpf machen)
+  ///
+  /// In de, this message translates to:
+  /// **'Jetzt drück die Schere auf den Stein und zieh sie der Länge nach darüber.'**
+  String get handgriff_schleifen_schere;
+
+  /// Handgriff Schleifen (eine Schere am Schleifstein stumpf machen)
+  ///
+  /// In de, this message translates to:
+  /// **'Der Stein ist müde. Tritt noch einmal auf das Pedal.'**
+  String get handgriff_schleifen_langsam;
+
+  /// Handgriff Schleifen (eine Schere am Schleifstein stumpf machen)
+  ///
+  /// In de, this message translates to:
+  /// **'Dort, wo es blitzt, ist sie noch scharf.'**
+  String get handgriff_schleifen_tipp;
+
+  /// Handgriff Vermittlung (alte Telefonvermittlung mit Schnüren und Kurbel)
+  ///
+  /// In de, this message translates to:
+  /// **'Tippe auf ein Lämpchen, das blinkt, und hör hinein.'**
+  String get handgriff_vermittlung_hilfe;
+
+  /// Handgriff Vermittlung (alte Telefonvermittlung mit Schnüren und Kurbel)
+  ///
+  /// In de, this message translates to:
+  /// **'Jetzt nimm die Schnur und steck sie unten in den richtigen Anschluss.'**
+  String get handgriff_vermittlung_stecken;
+
+  /// Handgriff Vermittlung (alte Telefonvermittlung mit Schnüren und Kurbel)
+  ///
+  /// In de, this message translates to:
+  /// **'Dreh die Kurbel, immer rechtsherum.'**
+  String get handgriff_vermittlung_kurbel;
+
+  /// Handgriff Aufschneiden (mit der Schere an einer Kante entlang)
+  ///
+  /// In de, this message translates to:
+  /// **'Nimm die Schere, setz sie an und führ sie langsam an der Linie entlang.'**
+  String get handgriff_schere_hilfe;
+
+  /// Handgriff Aufschneiden (mit der Schere an einer Kante entlang)
+  ///
+  /// In de, this message translates to:
+  /// **'Langsam. Es soll nichts zerreißen.'**
+  String get handgriff_schere_schnell;
+
+  /// Handgriff Aufschneiden (mit der Schere an einer Kante entlang)
+  ///
+  /// In de, this message translates to:
+  /// **'Bleib an der Kante. Hier wird nur aufgemacht.'**
+  String get handgriff_schere_daneben;
+
+  /// Handgriff Aufschneiden (mit der Schere an einer Kante entlang)
+  ///
+  /// In de, this message translates to:
+  /// **'Immer nur ein kleines Stück, dann das nächste.'**
+  String get handgriff_schere_tipp;
+
+  /// Handgriff Glühbirnen (am Schminkspiegel herausdrehen)
+  ///
+  /// In de, this message translates to:
+  /// **'Nimm eine Birne und dreh sie links herum.'**
+  String get handgriff_birne_hilfe;
+
+  /// Handgriff Glühbirnen (am Schminkspiegel herausdrehen)
+  ///
+  /// In de, this message translates to:
+  /// **'Links herum. Antippen geht auch, ein paarmal hintereinander.'**
+  String get handgriff_birne_tipp;
+
+  /// Handgriff Glühbirnen (am Schminkspiegel herausdrehen)
+  ///
+  /// In de, this message translates to:
+  /// **'Andersherum. So sitzt sie nur noch fester.'**
+  String get handgriff_birne_falsch;
+
   /// Handgriff Schraffur (durchgedrückte Schrift mit dem Bleistift freireiben)
   ///
   /// In de, this message translates to:

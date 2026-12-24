@@ -131,7 +131,7 @@ class Drehbuch:
         if zeichen == '!' and teil.typ == 'karte' and any(w == 'handgriff' and 'wenden' in t for _, w, t in b.texte):
             return teil  # die Rückseite einer Karte, auch mehrere Zeilen
         if zeichen == '!' and not teil.worte_text('!') and (
-                teil.typ in ('schnipsel', 'person', 'antwort', 'schweigen', 'gast') or teil.typ == 'moment' and wer
+                teil.typ in ('schnipsel', 'person', 'antwort', 'schweigen', 'gast', 'zaehler', 'leitung') or teil.typ == 'moment' and wer
                 or teil.typ == 'ding' and any(w == 'handgriff' and 'geraeusche' in t for _, w, t in b.texte)):
             return teil
         return teil if teil.typ == 'moment' and wer else b
@@ -300,6 +300,14 @@ def handgriff(d, b, felder, kapitel):
                 raise Fehler(f'Zeile {t.nr}: `+gast {t.id}` braucht drei `- `-Zeilen: Horchen, Hand, Ärmel')
             szene.setdefault('gaeste', []).append({'id': t.id, 'text': titel(t), 'klang': t.werte['klang'], 'zeilen': t.worte_text('-'), 'pech': zusammen(d, t.worte_text('!')), 'antwort': zusammen(d, t.worte_text('>'))})
             continue
+        if t.typ == 'paar' and szene['handgriff'] == 'wunderkerzen':
+            # `+paar wenk mit=enzo`, darunter, was geschieht, wenn ihre Wunderkerze angeht
+            szene.setdefault('paare', []).append({'a': t.id, 'b': t.werte['mit'], 'text': zusammen(d, zeilen) if zeilen else ''})
+            continue
+        if t.typ == 'zaehler' and szene['handgriff'] == 'takt':
+            # `+zaehler tuer zahl=9`, darunter, was geschieht, wenn sie mitzählen, und mit `! `, wenn sie wieder herausfallen
+            szene.setdefault('zaehler', []).append({'bild': t.id, 'zahl': int(t.werte.get('zahl', 9)), 'text': zusammen(d, zeilen) if zeilen else ''} | ({'raus': zusammen(d, t.worte_text('!'))} if t.worte_text('!') else {}))
+            continue
         if t.typ in ('gast', 'marke'):
             # `tischordnung`: `+gast petersen` (unbekannte mit `# Name`), `+marke tuer bei=0,1` mit `# Tür`
             e = {'id': t.id} | ({'name': titel(t)} if t.worte_text('#') else {})
@@ -378,6 +386,24 @@ def handgriff(d, b, felder, kapitel):
                 szene |= dict(zip(('tafel', 'tafel_rest'), zeilen))
             else:
                 szene['ausgerollt'] = zusammen(d, zeilen)
+            continue
+        if t.typ in ('leitung', 'anschluss') and szene['handgriff'] == 'vermittlung':
+            # `+leitung crane nach=foyer` mit `# Schild`, darunter, was man hört, und mit `! `, was geschieht, wenn es stimmt. Ohne `nach`
+            # wartet der Anrufer. `+anschluss foyer`, darunter, was dort ein falscher Anrufer auslöst; ohne `# ` hat er kein Schild.
+            e = {'id': t.id, 'name': titel(t) if t.worte_text('#') else ''}
+            if t.typ == 'leitung':
+                e |= {'ruf': zusammen(d, zeilen)} | ({'nach': t.werte['nach']} if 'nach' in t.werte else {}) | ({'gut': zusammen(d, t.worte_text('!'))} if t.worte_text('!') else {})
+            else:
+                e['falsch'] = zusammen(d, zeilen) if zeilen else ''
+            szene.setdefault('leitungen' if t.typ == 'leitung' else 'anschluesse', []).append(e)
+            continue
+        if t.typ == 'kurbel':
+            # `vermittlung`: Danach ruft man selbst an. Darunter, was jemand dazu sagt.
+            szene['kurbel'] = zusammen(d, zeilen)
+            continue
+        if t.typ == 'wechsel':
+            # `schleifen`: was jemand sagt, wenn die erste Klinge stumpf ist
+            szene['wechsel'] = zusammen(d, zeilen)
             continue
         if t.typ in ('ton', 'gesicht', 'schweigen'):
             szene.setdefault('schritte', []).append(gespraechsschritt(d, t))
