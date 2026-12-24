@@ -31,6 +31,12 @@ Future<void> verschickeRunde(BuildContext knopf, DateTime tag, List<int> stempel
   '${L.of(knopf).kab_tag_teilen_text(DateFormat.MMMMd(sprache.value).format(tag), [for (final g in stempel) g == 3 ? '●' : (g == 2 ? '◐' : '○')].join(), uhrzeit(sekunden))}\n${rundenAdresse(tag)}',
 );
 
+/// Das Ergebnis eines Turniers, die Besten zuerst.
+Future<void> verschickeTurnier(BuildContext knopf, List<(String name, int punkte)> rang) => _gibWeiter(
+  knopf,
+  '${L.of(knopf).kab_turnier_teilen_text([for (final (n, p) in rang) '$n $p'].join(', '))}\n${_adresse('turnier=1', null)}',
+);
+
 /// Über das Teilen des Geräts, am PC in die Zwischenablage.
 Future<void> _gibWeiter(BuildContext knopf, String text) async {
   final l = L.of(knopf), box = knopf.findRenderObject() as RenderBox?;

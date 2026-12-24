@@ -19,13 +19,14 @@ import 'runde.dart';
 import 'schrank.dart';
 import 'spieltisch.dart';
 import 'stand.dart';
+import 'turnier_seite.dart';
 import 'verschicken.dart';
 import 'werkstatt.dart';
 
 /// Das Rätselkabinett (Route `/kabinett`): ein Schrank mit einer Schublade je Art, darin alle Rätsel der
 /// Geschichte und frische aus der [Werkstatt]. Dazu jeden Tag fünf Aufgaben, für alle dieselben.
 class KabinettSeite extends StatefulWidget {
-  const KabinettSeite({super.key, this.fach, this.aufgabe, this.tag, required this.zurueck});
+  const KabinettSeite({super.key, this.fach, this.aufgabe, this.tag, this.turnier = false, required this.zurueck});
 
   /// Gleich vor dieser Schublade (`?fach=lampen`).
   final String? fach;
@@ -35,6 +36,9 @@ class KabinettSeite extends StatefulWidget {
 
   /// Die Runde eines Tages, `heute` oder ein Datum.
   final String? tag;
+
+  /// Gleich zur Aufstellung des Turniers (`?turnier=1`).
+  final bool turnier;
   final String zurueck;
 
   @override
@@ -46,6 +50,8 @@ class _KabinettSeiteState extends State<KabinettSeite> {
   bool _kaputt = false;
   String? _fach;
   Karte? _karte;
+  late bool _turnier = widget.turnier;
+  final _turnierSeite = GlobalKey<TurnierSeiteState>();
 
   /// Zählt die Aufgaben, damit jede einen frischen Tisch bekommt.
   int _nr = 0;
@@ -136,7 +142,17 @@ class _KabinettSeiteState extends State<KabinettSeite> {
     ];
   }
 
-  void _zurueck() => _karte != null ? _zu() : (_fach != null ? _oeffne(null) : context.go(widget.zurueck));
+  void _zurueck() {
+    if (_turnier) {
+      unawaited(_turnierSeite.currentState?.zurueck());
+    } else if (_karte != null) {
+      _zu();
+    } else if (_fach != null) {
+      _oeffne(null);
+    } else {
+      context.go(widget.zurueck);
+    }
+  }
 
   @override
   Widget build(BuildContext context) => PopScope(
@@ -150,6 +166,7 @@ class _KabinettSeiteState extends State<KabinettSeite> {
   Widget _inhalt(BuildContext context) {
     final da = _da;
     if (da == null) return Scaffold(backgroundColor: MFarben.von(context).grund, body: const SizedBox.expand());
+    if (_turnier) return TurnierSeite(key: _turnierSeite, werkstatt: da.werkstatt, onZu: () => setState(() => _turnier = false));
     if (_karte case final k?) {
       return Spieltisch(key: ValueKey(_nr), karte: k, werkstatt: da.werkstatt, buch: da.buch, onZu: _zu, onNochmal: () => _spiele(k), onWeiter: _danach(k));
     }
@@ -188,6 +205,7 @@ class _KabinettSeiteState extends State<KabinettSeite> {
         if (_kaputt) Padding(padding: const EdgeInsets.only(top: 8), child: Text(l.kab_kaputt, style: s.text.copyWith(color: f.signal, fontSize: breit ? 19 : 16))),
       ],
     );
+    final turnier = _TurnierSchild(werkstatt: w, breit: breit, onTap: () => setState(() => _turnier = true));
     final heute = _heute(context, w, stand, breit), zu = ZuKnopf(onZu: () => context.go(widget.zurueck));
     return Scaffold(
       backgroundColor: f.grund,
@@ -204,12 +222,20 @@ class _KabinettSeiteState extends State<KabinettSeite> {
                     if (breit)
                       Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [Expanded(child: kopf), const SizedBox(width: 40), Expanded(child: heute), const SizedBox(width: 8), zu],
+                        children: [
+                          Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [kopf, const SizedBox(height: MMass.s20), turnier])),
+                          const SizedBox(width: 40),
+                          Expanded(child: heute),
+                          const SizedBox(width: 8),
+                          zu,
+                        ],
                       )
                     else ...[
                       Row(crossAxisAlignment: CrossAxisAlignment.start, children: [Expanded(child: kopf), zu]),
                       const SizedBox(height: MMass.s24),
                       heute,
+                      const SizedBox(height: MMass.s20),
+                      turnier,
                     ],
                     const SizedBox(height: MMass.s32),
                     Schrank(
@@ -279,6 +305,74 @@ class _KabinettSeiteState extends State<KabinettSeite> {
             ],
           ),
       ],
+    );
+  }
+}
+
+/// Der Weg zum Turnier: drei Stammgäste, die schon warten.
+class _TurnierSchild extends StatelessWidget {
+  const _TurnierSchild({required this.werkstatt, required this.breit, required this.onTap});
+  final Werkstatt werkstatt;
+  final bool breit;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = L.of(context), s = MSchrift.von(context), f = MFarben.von(context), d = breit ? 68.0 : 54.0;
+    final gaeste = werkstatt.leute.values.toList();
+    return Semantics(
+      key: const ValueKey('kab-turnier'),
+      button: true,
+      label: '${l.kab_turnier}. ${l.kab_turnier_text}',
+      excludeSemantics: true,
+      onTap: onTap,
+      child: MTipp(
+        onTap: onTap,
+        child: Container(
+          constraints: const BoxConstraints(maxWidth: 620),
+          padding: EdgeInsets.fromLTRB(breit ? 16 : 12, 12, 12, 12),
+          decoration: BoxDecoration(color: f.flaeche, borderRadius: BorderRadius.circular(MMass.r6), border: Border.all(color: f.linieStark, width: 1.5)),
+          child: Row(
+            children: [
+              AlsBild(
+                rand: 3,
+                child: SizedBox(
+                  width: d * 2.1,
+                  height: d,
+                  child: Stack(
+                    children: [
+                      for (final (i, g) in const [3, 4, 2].indexed)
+                        Positioned(
+                          left: i * d * 0.55,
+                          child: Container(
+                            width: d,
+                            height: d,
+                            clipBehavior: Clip.antiAlias,
+                            decoration: BoxDecoration(shape: BoxShape.circle, color: f.grund),
+                            foregroundDecoration: BoxDecoration(shape: BoxShape.circle, border: Border.all(color: knaufFarben[3 - i], width: 2.5)),
+                            child: MPortrait(look: gaeste[g].look, groesse: d, rahmen: false, kreis: true),
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+              ),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(l.kab_turnier, style: s.ueberschrift.copyWith(fontSize: breit ? 28 : 22, height: 1.1)),
+                    const SizedBox(height: 2),
+                    Text(l.kab_turnier_text, style: s.text.copyWith(fontSize: breit ? 18 : 15.5, height: 1.25)),
+                  ],
+                ),
+              ),
+              Icon(Icons.chevron_right_rounded, color: f.akzent, size: 30),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }

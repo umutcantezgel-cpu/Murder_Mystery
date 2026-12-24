@@ -9,7 +9,8 @@ Ein Schrank voller Schubladen (`/kabinett`, Plakat auf der Startseite, Rätselsc
 - **Runde des Tages** (`runde.dart`): fünf Aufgaben, aus jeder Gruppe eine, für alle dieselben, montags leicht und sonntags schwer.
 - **Stempel**: ohne Hilfe, gelöst, mit Hilfe. Im Kapitel selbst zählen sie auch. Aus gestempelten Karten und frischen Aufgaben wird der Rang einer Schublade, zu sehen am Knauf. Sterne gehen in dieselbe Kasse wie alle anderen (`stand.dart`).
 - **Spielstand**: eine Zeile `kabinett` im `MetaStore`.
-- **Adressen**: `/kabinett?aufgabe=lampen-3-2n9c` eine geschickte Aufgabe, `?tag=heute` oder `?tag=2026-12-24` eine Runde, `?fach=lampen` eine Schublade.
+- **Adressen**: `/kabinett?aufgabe=lampen-3-2n9c` eine geschickte Aufgabe, `?tag=heute` oder `?tag=2026-12-24` eine Runde, `?fach=lampen` eine Schublade, `?turnier=1` das Turnier.
+- **Turnier** (`turnier.dart`, `turnier_seite.dart`): zwei bis sechs Leute an einem Gerät. Wer hinten liegt, zieht eine von drei Schubladen, alle lösen daraus eine eigene Aufgabe gleicher Stufe. Punkte: der Stempel (3, 2, 1), dazu 2 für die schnellste Lösung und ab drei Leuten 1 für die zweitschnellste. Ohne `auswahl`, `tischordnung` und `stille`, dort sieht oder hört man beim Zusehen zu viel. Stempel im eigenen Stand gibt es im Turnier nicht.
 
 ## Inhalt schreiben
 
@@ -34,7 +35,7 @@ flutter test --no-pub test/kabinett         # baut jede Art auf jeder Stufe und 
 
 ```bash
 NUR=lampen,reihe STUFE=5 SAAT=7 GERAET=pc flutter test --no-pub tool/bild/kabinett_bogen_test.dart   # frische Aufgaben
-NUR=schrank,lade,stempel,tag,runde flutter test --no-pub tool/bild/kabinett_seite_test.dart          # die Seite selbst
+NUR=schrank,lade,stempel,tag,runde,turnier5 flutter test --no-pub tool/bild/kabinett_seite_test.dart          # die Seite selbst
 ```
 
 Plakat und Hintergrund: `tool/bild/kabinett_plakat_test.dart`.

@@ -271,7 +271,7 @@ GoRouter buildRouter(AppState app, {String initialLocation = Routes.start, Abend
       path: Routes.kabinett,
       pageBuilder: (c, s) {
         final q = s.uri.queryParameters;
-        return _fade(c, s, KabinettSeite(key: ValueKey((q['fach'], q['aufgabe'], q['tag'])), fach: q['fach'], aufgabe: q['aufgabe'], tag: q['tag'], zurueck: q['aus'] == 'geschichte' ? Routes.geschichte : Routes.detektei));
+        return _fade(c, s, KabinettSeite(key: ValueKey((q['fach'], q['aufgabe'], q['tag'], q['turnier'])), fach: q['fach'], aufgabe: q['aufgabe'], tag: q['tag'], turnier: q['turnier'] == '1', zurueck: q['aus'] == 'geschichte' ? Routes.geschichte : Routes.detektei));
       },
     ),
     GoRoute(

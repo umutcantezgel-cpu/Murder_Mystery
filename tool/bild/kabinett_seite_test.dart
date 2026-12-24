@@ -11,6 +11,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/handgriffe/handgriff_szene.dart';
 import 'package:mordakte/kabinett/kabinett_seite.dart';
+import 'package:mordakte/kabinett/turnier.dart';
+import 'package:mordakte/kabinett/turnier_seite.dart';
 import 'package:mordakte/l10n/gen/app_localizations.dart';
 import 'package:mordakte/l10n/sprache.dart';
 import 'package:mordakte/meta/meta_store.dart';
@@ -64,7 +66,7 @@ void main() {
     }
   }
 
-  for (final was in _umgebung['NUR']?.split(',') ?? ['schrank', 'lade', 'stempel', 'tag', 'runde']) {
+  for (final was in _umgebung['NUR']?.split(',') ?? ['schrank', 'lade', 'stempel', 'tag', 'runde', for (var i = 1; i < 6; i++) 'turnier$i']) {
     testWidgets(was, (t) async {
       rootBundle.clear();
       sprache.value = spr;
@@ -82,7 +84,7 @@ void main() {
             locale: Locale(spr),
             localizationsDelegates: L.localizationsDelegates,
             supportedLocales: L.supportedLocales,
-            home: KabinettSeite(zurueck: '/', fach: was == 'lade' ? 'gitter' : null, aufgabe: was == 'stempel' ? 'lampen-3-7' : null, tag: was == 'tag' || was == 'runde' ? 'heute' : null),
+            home: KabinettSeite(zurueck: '/', turnier: was.startsWith('turnier'), fach: was == 'lade' ? 'gitter' : null, aufgabe: was == 'stempel' ? 'lampen-3-7' : null, tag: was == 'tag' || was == 'runde' ? 'heute' : null),
           ),
         ),
       ));
@@ -92,6 +94,35 @@ void main() {
         await warte(t);
       }
 
+      // Eins stellt auf, zwei sucht aus, drei reicht weiter, vier zählt, fünf ehrt.
+      if (was.startsWith('turnier')) {
+        final weit = int.parse(was.substring(7)), seite = t.state<TurnierSeiteState>(find.byType(TurnierSeite));
+        Future<void> tippe(String key) async {
+          await t.ensureVisible(find.byKey(ValueKey(key)));
+          await warte(t, 4);
+          await t.tap(find.byKey(ValueKey(key)));
+          await warte(t);
+        }
+
+        for (var i = 0; i < 2; i++) {
+          await tippe('turnier-dazu');
+        }
+        if (weit > 1) await tippe('turnier-los');
+        var zug = 0;
+        while (weit > 2 && seite.turnier!.phase != TurnierPhase.ende) {
+          final phase = seite.turnier!.phase;
+          if (weit == 3 && zug == 6 || weit == 4 && zug == 8 && phase == TurnierPhase.stand) break;
+          if (phase == TurnierPhase.aussuchen) await tippe('turnier-lade-0');
+          if (phase == TurnierPhase.stand) await tippe('turnier-weiter');
+          if (phase == TurnierPhase.spielen) {
+            await tippe('turnier-bereit');
+            await loese(const [3, 1, 2, 3, 2, 2, 3][zug++ % 7]);
+          }
+        }
+        await warte(t, 24);
+        FocusManager.instance.primaryFocus?.unfocus();
+        await warte(t, 4);
+      }
       if (was == 'stempel' || was == 'tag') await loese(3);
       if (was == 'runde') {
         for (var i = 0; i < 3; i++) {

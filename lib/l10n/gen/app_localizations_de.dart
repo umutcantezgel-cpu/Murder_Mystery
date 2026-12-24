@@ -11598,6 +11598,171 @@ class LDe extends L {
       'Schaffe zehn Runden des Tages im Rätselkabinett.';
 
   @override
+  String get kab_turnier => 'Rätselturnier';
+
+  @override
+  String get kab_turnier_text =>
+      'Zwei bis sechs Leute, ein Gerät. Jede Runde öffnet ihr eine Schublade, und alle lösen daraus eine eigene Aufgabe.';
+
+  @override
+  String get kab_turnier_los => 'Turnier beginnen';
+
+  @override
+  String get kab_turnier_auf => 'Turnier aufstellen';
+
+  @override
+  String get kab_turnier_wer => 'Wer spielt mit?';
+
+  @override
+  String get kab_turnier_name => 'Name';
+
+  @override
+  String kab_turnier_gesicht(String name) {
+    return 'Anderes Gesicht für $name';
+  }
+
+  @override
+  String get kab_turnier_dazu => 'Noch jemand';
+
+  @override
+  String kab_turnier_weg(String name) {
+    return '$name spielt nicht mit';
+  }
+
+  @override
+  String get kab_turnier_runden => 'Runden';
+
+  @override
+  String get kab_turnier_schwer => 'Wie knifflig?';
+
+  @override
+  String get kab_turnier_leicht => 'Gemütlich';
+
+  @override
+  String get kab_turnier_mittel => 'Ordentlich';
+
+  @override
+  String get kab_turnier_hart => 'Knifflig';
+
+  @override
+  String kab_turnier_dauer(int n) {
+    return 'Dauert etwa $n Minuten.';
+  }
+
+  @override
+  String kab_turnier_runde(int n, int m) {
+    return 'Runde $n von $m';
+  }
+
+  @override
+  String kab_turnier_sucht(String name) {
+    return '$name sucht aus';
+  }
+
+  @override
+  String get kab_turnier_warum =>
+      'Wer hinten liegt, darf die Schublade wählen. Und wer wählt, fängt an.';
+
+  @override
+  String kab_turnier_warum_erst(String name) {
+    return 'Noch liegt niemand hinten. Darum fängt $name einfach an.';
+  }
+
+  @override
+  String kab_turnier_dran(String name) {
+    return '$name ist dran';
+  }
+
+  @override
+  String kab_turnier_gib(String name) {
+    return 'Gib das Gerät an $name. Die Uhr läuft erst, wenn die Aufgabe daliegt.';
+  }
+
+  @override
+  String get kab_turnier_zusehen =>
+      'Zusehen ist erlaubt. Jeder bekommt eine andere Aufgabe.';
+
+  @override
+  String get kab_turnier_bereit => 'Ich bin so weit';
+
+  @override
+  String kab_turnier_davor(String name, String stempel, String zeit) {
+    return '$name: $stempel, $zeit';
+  }
+
+  @override
+  String get kab_turnier_auf_wort => 'Aufgegeben';
+
+  @override
+  String get kab_turnier_aufgeben => 'Aufgeben?';
+
+  @override
+  String kab_turnier_aufgeben_text(String name) {
+    return 'Dann gibt es in dieser Runde keine Punkte für $name.';
+  }
+
+  @override
+  String get kab_turnier_doch => 'Weiterspielen';
+
+  @override
+  String get kab_turnier_ja => 'Aufgeben';
+
+  @override
+  String get kab_turnier_stand => 'So steht es';
+
+  @override
+  String kab_turnier_punkte(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Punkte',
+      one: '1 Punkt',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get kab_turnier_regel =>
+      'Ohne Hilfe gibt es drei Punkte, gelöst zwei, mit Hilfe einen. Wer am schnellsten war, bekommt zwei dazu.';
+
+  @override
+  String get kab_turnier_naechste => 'Nächste Runde';
+
+  @override
+  String get kab_turnier_zum_ende => 'Zur Siegerehrung';
+
+  @override
+  String kab_turnier_sieg(String name) {
+    return '$name gewinnt';
+  }
+
+  @override
+  String kab_turnier_gleich(String name) {
+    return 'Gleich viele Punkte. $name war nur schneller.';
+  }
+
+  @override
+  String get kab_turnier_sieg_text =>
+      'Der Schrank verbeugt sich. Es klemmt kurz, dann geht es wieder.';
+
+  @override
+  String get kab_turnier_revanche => 'Revanche';
+
+  @override
+  String kab_turnier_teilen_text(String liste) {
+    return 'Mordakte, Rätselturnier: $liste. Wer traut sich beim nächsten Mal?';
+  }
+
+  @override
+  String get kab_turnier_abbruch => 'Turnier beenden?';
+
+  @override
+  String get kab_turnier_abbruch_text => 'Der Punktestand geht dabei verloren.';
+
+  @override
+  String get kab_turnier_abbruch_ja => 'Beenden';
+
+  @override
   String kab_mehr(int n) {
     return 'Weitere Karten ($n)';
   }

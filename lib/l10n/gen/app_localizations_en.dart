@@ -11552,6 +11552,171 @@ class LEn extends L {
       'Complete ten rounds of the day in the Puzzle Cabinet.';
 
   @override
+  String get kab_turnier => 'Puzzle tournament';
+
+  @override
+  String get kab_turnier_text =>
+      'Two to six people, one device. Each round you open a drawer, and everyone solves a puzzle of their own from it.';
+
+  @override
+  String get kab_turnier_los => 'Start the tournament';
+
+  @override
+  String get kab_turnier_auf => 'Set up a tournament';
+
+  @override
+  String get kab_turnier_wer => 'Who is playing?';
+
+  @override
+  String get kab_turnier_name => 'Name';
+
+  @override
+  String kab_turnier_gesicht(String name) {
+    return 'A different face for $name';
+  }
+
+  @override
+  String get kab_turnier_dazu => 'One more';
+
+  @override
+  String kab_turnier_weg(String name) {
+    return '$name is not playing';
+  }
+
+  @override
+  String get kab_turnier_runden => 'Rounds';
+
+  @override
+  String get kab_turnier_schwer => 'How tricky?';
+
+  @override
+  String get kab_turnier_leicht => 'Easy-going';
+
+  @override
+  String get kab_turnier_mittel => 'Solid';
+
+  @override
+  String get kab_turnier_hart => 'Tricky';
+
+  @override
+  String kab_turnier_dauer(int n) {
+    return 'Takes about $n minutes.';
+  }
+
+  @override
+  String kab_turnier_runde(int n, int m) {
+    return 'Round $n of $m';
+  }
+
+  @override
+  String kab_turnier_sucht(String name) {
+    return '$name chooses';
+  }
+
+  @override
+  String get kab_turnier_warum =>
+      'Whoever is behind picks the drawer. And whoever picks goes first.';
+
+  @override
+  String kab_turnier_warum_erst(String name) {
+    return 'Nobody is behind yet, so $name simply goes first.';
+  }
+
+  @override
+  String kab_turnier_dran(String name) {
+    return '$name is up';
+  }
+
+  @override
+  String kab_turnier_gib(String name) {
+    return 'Hand the device to $name. The clock only starts once the puzzle is on the table.';
+  }
+
+  @override
+  String get kab_turnier_zusehen =>
+      'Watching is allowed. Everyone gets a different puzzle.';
+
+  @override
+  String get kab_turnier_bereit => 'I’m ready';
+
+  @override
+  String kab_turnier_davor(String name, String stempel, String zeit) {
+    return '$name: $stempel, $zeit';
+  }
+
+  @override
+  String get kab_turnier_auf_wort => 'Gave up';
+
+  @override
+  String get kab_turnier_aufgeben => 'Give up?';
+
+  @override
+  String kab_turnier_aufgeben_text(String name) {
+    return 'Then $name gets no points this round.';
+  }
+
+  @override
+  String get kab_turnier_doch => 'Keep playing';
+
+  @override
+  String get kab_turnier_ja => 'Give up';
+
+  @override
+  String get kab_turnier_stand => 'The score';
+
+  @override
+  String kab_turnier_punkte(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n points',
+      one: '1 point',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get kab_turnier_regel =>
+      'Three points without help, two for solving it, one with a hint. The fastest gets two more.';
+
+  @override
+  String get kab_turnier_naechste => 'Next round';
+
+  @override
+  String get kab_turnier_zum_ende => 'To the prize-giving';
+
+  @override
+  String kab_turnier_sieg(String name) {
+    return '$name wins';
+  }
+
+  @override
+  String kab_turnier_gleich(String name) {
+    return 'The same number of points. $name was just quicker.';
+  }
+
+  @override
+  String get kab_turnier_sieg_text =>
+      'The cabinet takes a bow. It sticks for a moment, then it’s fine again.';
+
+  @override
+  String get kab_turnier_revanche => 'Rematch';
+
+  @override
+  String kab_turnier_teilen_text(String liste) {
+    return 'Mordakte, puzzle tournament: $liste. Who dares next time?';
+  }
+
+  @override
+  String get kab_turnier_abbruch => 'End the tournament?';
+
+  @override
+  String get kab_turnier_abbruch_text => 'The score will be lost.';
+
+  @override
+  String get kab_turnier_abbruch_ja => 'End it';
+
+  @override
   String kab_mehr(int n) {
     return 'More cards ($n)';
   }
