@@ -11475,6 +11475,9 @@ class LDe extends L {
   String get ohr_welche => 'Welche? (ein Stern)';
 
   @override
+  String get ohr_nochmal => 'Noch einmal hören';
+
+  @override
   String get ohr_rat => 'Poldis Rat';
 
   @override

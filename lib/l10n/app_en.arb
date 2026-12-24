@@ -3443,6 +3443,7 @@
   "ohr_fehlt": "There is still a gap on the label.",
   "ohr_falsch": "{n, plural, =1{One entry is wrong.} other{{n} entries are wrong.}}",
   "ohr_welche": "Which? (one star)",
+  "ohr_nochmal": "Hear it again",
   "ohr_rat": "Poldi's advice",
   "ohr_licht": "Lights on!",
   "ohr_weiter": "Next tape",

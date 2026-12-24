@@ -11431,6 +11431,9 @@ class LEn extends L {
   String get ohr_welche => 'Which? (one star)';
 
   @override
+  String get ohr_nochmal => 'Hear it again';
+
+  @override
   String get ohr_rat => 'Poldi\'s advice';
 
   @override

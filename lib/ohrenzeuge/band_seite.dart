@@ -14,6 +14,7 @@ import '../puppenhaus/knobel_seite.dart' show Sterne;
 import '../stil/stil.dart';
 import 'band.dart';
 import 'geraet.dart';
+import 'poldi.dart';
 import 'raum_bild.dart';
 import 'schuh_bild.dart';
 import 'streifen.dart';
@@ -21,7 +22,7 @@ import 'zettel.dart';
 
 /// Ein Band zum Beschriften: der dunkle Raum, das Gerät, Poldis Schuhregal und der Zettel.
 class BandSeite extends StatefulWidget {
-  const BandSeite({super.key, required this.kiste, required this.band, required this.titel, this.kennung, this.onGeloest, this.schluss, this.onWeiter, required this.onZu, this.licht = false});
+  const BandSeite({super.key, required this.kiste, required this.band, required this.titel, this.kennung, this.onGeloest, this.poldi, this.vorweg, this.schluss, this.onWeiter, required this.onZu, this.licht = false});
   final Kiste kiste;
   final Band band;
   final String titel;
@@ -29,6 +30,12 @@ class BandSeite extends StatefulWidget {
   /// Name im Spielstand; ohne ihn zählt das Band nicht.
   final String? kennung;
   final VoidCallback? onGeloest;
+
+  /// Seine Stimme; ohne sie liest man selbst.
+  final Poldi? poldi;
+
+  /// Was Poldi zur ganzen Kiste sagt, bevor ihr erstes Band läuft.
+  final Satz? vorweg;
 
   /// Was Poldi sagt, wenn die Kiste damit leer ist.
   final Satz? schluss;
@@ -58,8 +65,15 @@ class _BandSeiteState extends State<BandSeite> with SingleTickerProviderStateMix
   @override
   void initState() {
     super.initState();
-    if (widget.licht) _z.geloest = true;
+    if (widget.licht) {
+      _z.geloest = true;
+    } else {
+      widget.poldi?.sag(_anfang, warte: const Duration(milliseconds: 900));
+    }
   }
+
+  List<Satz> get _anfang => [?widget.vorweg, widget.band.vor];
+  List<Satz> get _schluss => [widget.band.nach, ?widget.schluss];
 
   @override
   void dispose() {
@@ -72,6 +86,8 @@ class _BandSeiteState extends State<BandSeite> with SingleTickerProviderStateMix
 
   void _neu() {
     if (_g.laeuft && _kreise && !_z.geloest) _gesehen = true;
+    // Läuft das Band, ist Poldi still.
+    if (_g.laeuft) widget.poldi?.still();
     if (mounted) setState(() {});
   }
 
@@ -93,7 +109,14 @@ class _BandSeiteState extends State<BandSeite> with SingleTickerProviderStateMix
       _abzeichen = neueAbzeichen(meta, () => meta.merkeBand(id, _z.sterne, gold: !_gesehen && _z.fehler == 0));
     }
     widget.onGeloest?.call();
+    widget.poldi?.sag(_schluss, warte: const Duration(milliseconds: 2300));
     if (_rolle.hasClients) unawaited(_rolle.animateTo(0, duration: const Duration(milliseconds: 400), curve: Curves.easeOut));
+  }
+
+  void _gibRat() {
+    setState(() => _rat = true);
+    _g.halt();
+    widget.poldi?.sag([widget.band.tipp]);
   }
 
   KeyEventResult _taste(FocusNode _, KeyEvent e) {
@@ -335,7 +358,7 @@ class _BandSeiteState extends State<BandSeite> with SingleTickerProviderStateMix
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(widget.band.vor.text, style: s.kursiv.copyWith(fontSize: groesse, height: 1.32)),
+        PoldiSagt(widget.poldi, _anfang, groesse: groesse, kopf: breit ? 92 : 68),
         const SizedBox(height: 12),
         if (regal != null && _z.spuren > 0) ...[regal, const SizedBox(height: 14)],
         Container(
@@ -370,11 +393,11 @@ class _BandSeiteState extends State<BandSeite> with SingleTickerProviderStateMix
           children: [
             MKnopf(key: const ValueKey('ohr-pruefen'), text: l.ohr_pruefen, icon: Icons.lightbulb_outline_rounded, onPressed: _z.voll ? _pruefe : null),
             if ((_falsch ?? 0) > 0 && !_z.gezeigt && _z.falscheSpuren.length + _z.falscheFragen.length > 0) MKnopf(key: const ValueKey('ohr-welche'), text: l.ohr_welche, art: MKnopfArt.zweit, onPressed: _z.zeige),
-            if (!_rat && widget.band.tipp.de.isNotEmpty) MKnopf(key: const ValueKey('ohr-rat'), text: l.ohr_rat, art: MKnopfArt.leise, onPressed: () => setState(() => _rat = true)),
+            if (!_rat && widget.band.tipp.de.isNotEmpty) MKnopf(key: const ValueKey('ohr-rat'), text: l.ohr_rat, art: MKnopfArt.leise, onPressed: _gibRat),
           ],
         ),
         if (!_z.voll) Padding(padding: const EdgeInsets.only(top: 4), child: Text(l.ohr_fehlt, style: s.leise.copyWith(fontSize: breit ? 16 : 14))),
-        if (_rat) Padding(padding: const EdgeInsets.only(top: 10), child: Text(widget.band.tipp.text, style: s.kursiv.copyWith(fontSize: groesse, height: 1.3, color: f.akzentHell))),
+        if (_rat) Padding(padding: const EdgeInsets.only(top: 10), child: PoldiSagt(widget.poldi, [widget.band.tipp], groesse: groesse, farbe: f.akzentHell, kopf: breit ? 64 : 52)),
         if (regal != null && _z.spuren == 0) ...[const SizedBox(height: 18), regal],
       ],
     );
@@ -525,13 +548,7 @@ class _BandSeiteState extends State<BandSeite> with SingleTickerProviderStateMix
         Row(children: [Text(l.ohr_licht, style: s.titel.copyWith(fontSize: breit ? 46 : 32, height: 1.1)), const SizedBox(width: 14), Sterne(_z.sterne, groesse: breit ? 34 : 27)]),
         if (gold) Padding(padding: const EdgeInsets.only(top: 6), child: Row(children: [Icon(Icons.hearing_rounded, color: f.akzentHell, size: 26), const SizedBox(width: 8), Expanded(child: Text(l.ohr_gold, style: s.text.copyWith(fontSize: groesse - 2, color: f.akzentHell)))])),
         const SizedBox(height: 10),
-        Text(widget.band.nach.text, style: s.kursiv.copyWith(fontSize: groesse, height: 1.36)),
-        if (widget.schluss case final sl?) ...[
-          const SizedBox(height: 16),
-          const MSignalstrich(),
-          const SizedBox(height: 10),
-          Text(sl.text, style: s.kursiv.copyWith(fontSize: groesse, height: 1.36, color: f.akzentHell)),
-        ],
+        PoldiSagt(widget.poldi, _schluss, groesse: groesse, farbe: widget.schluss == null ? null : f.akzentHell, kopf: breit ? 112 : 76),
         if (_abzeichen.isNotEmpty) Padding(padding: const EdgeInsets.only(top: 18), child: AbzeichenZeilen(_abzeichen)),
         const SizedBox(height: 18),
         Wrap(

@@ -18701,6 +18701,12 @@ abstract class L {
   /// **'Welche? (ein Stern)'**
   String get ohr_welche;
 
+  /// No description provided for @ohr_nochmal.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch einmal hören'**
+  String get ohr_nochmal;
+
   /// No description provided for @ohr_rat.
   ///
   /// In de, this message translates to:

@@ -15,6 +15,7 @@ import '../stil/stil.dart';
 import 'band.dart';
 import 'band_seite.dart';
 import 'kisten.dart';
+import 'poldi.dart';
 import 'schuh_bild.dart';
 import 'wuerfel.dart';
 
@@ -34,6 +35,7 @@ class OhrenzeugeSeite extends StatefulWidget {
 }
 
 class _OhrenzeugeSeiteState extends State<OhrenzeugeSeite> {
+  final Poldi _poldi = Poldi();
   List<Kiste>? _kisten;
   (int kiste, int band)? _offen;
 
@@ -44,6 +46,12 @@ class _OhrenzeugeSeiteState extends State<OhrenzeugeSeite> {
   void initState() {
     super.initState();
     unawaited(_lade());
+  }
+
+  @override
+  void dispose() {
+    _poldi.dispose();
+    super.dispose();
   }
 
   Future<void> _lade() async {
@@ -66,8 +74,18 @@ class _OhrenzeugeSeiteState extends State<OhrenzeugeSeite> {
 
   int _fertig(Kiste k, Map<String, int> da) => [for (var i = 0; i < k.baender.length; i++) if (da.containsKey(k.kennung(i))) i].length;
 
-  void _oeffne(int kiste, int band) {
+  void _legeEin() {
+    _poldi.still();
     Klang.instanz.spiele('bandtaste');
+  }
+
+  void _zurKiste() {
+    _poldi.still();
+    setState(() => _offen = _los = null);
+  }
+
+  void _oeffne(int kiste, int band) {
+    _legeEin();
     setState(() {
       _offen = (kiste, band);
       _los = null;
@@ -75,13 +93,13 @@ class _OhrenzeugeSeiteState extends State<OhrenzeugeSeite> {
   }
 
   void _oeffneTag() {
-    Klang.instanz.spiele('bandtaste');
+    _legeEin();
     final (k, b) = LoseBaender.desTages(_kisten!, Nachtkalender.heute);
     setState(() => _los = (kiste: k, band: b, schwer: null, saat: 0));
   }
 
   void _oeffneLos(int schwer) {
-    Klang.instanz.spiele('bandtaste');
+    _legeEin();
     final saat = 1 + math.Random().nextInt(99999);
     final (k, b) = LoseBaender.lose(_kisten!, saat, schwer);
     setState(() => _los = (kiste: k, band: b, schwer: schwer, saat: saat));
@@ -108,8 +126,10 @@ class _OhrenzeugeSeiteState extends State<OhrenzeugeSeite> {
         kennung: kiste.kennung(b),
         // Der Schluss der Kiste kommt, wenn damit alle Zettel geschrieben sind.
         schluss: [for (var n = 0; n < kiste.baender.length; n++) n == b || da.containsKey(kiste.kennung(n))].every((x) => x) ? kiste.nach : null,
+        poldi: _poldi,
+        vorweg: b == 0 ? kiste.vor : null,
         onWeiter: _danach(i, b),
-        onZu: () => setState(() => _offen = null),
+        onZu: _zurKiste,
       );
     }
     if (_los case final x?) {
@@ -120,8 +140,9 @@ class _OhrenzeugeSeiteState extends State<OhrenzeugeSeite> {
         titel: x.schwer == null ? l.ohr_tag : '${x.kiste.name.text}, ${l.ohr_fund(x.saat)}',
         kennung: x.schwer == null ? x.band.id : null,
         onGeloest: x.schwer == null ? null : context.read<MetaStore>().zaehleLosesBand,
+        poldi: _poldi,
         onWeiter: x.schwer == null ? null : () => _oeffneLos(x.schwer!),
-        onZu: () => setState(() => _los = null),
+        onZu: _zurKiste,
       );
     }
     return _uebersicht(context, k);

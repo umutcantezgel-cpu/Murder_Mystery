@@ -1,0 +1,70 @@
+import 'dart:io';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:mordakte/klang/kapitelstimme.dart';
+import 'package:mordakte/l10n/lookup.dart';
+import 'package:mordakte/meta/meta_store.dart';
+import 'package:mordakte/ohrenzeuge/band_seite.dart';
+import 'package:mordakte/ohrenzeuge/kisten.dart';
+import 'package:mordakte/ohrenzeuge/wuerfel.dart';
+import 'package:provider/provider.dart';
+
+void main() {
+  final kisten = [for (final (i, n) in Kisten.namen.indexed) Kisten.lies(File('content/ohrenzeuge/$n.txt').readAsStringSync(), i)];
+
+  testWidgets('das erste Band: Schuhe in die Spuren legen, antworten, Licht an', (t) async {
+    t.view
+      ..physicalSize = const Size(1440, 2200)
+      ..devicePixelRatio = 1;
+    addTearDown(t.view.reset);
+    final meta = MetaStore.memory();
+    var fertig = false;
+    await t.pumpWidget(ChangeNotifierProvider.value(
+      value: meta,
+      child: MaterialApp(
+        locale: const Locale('de'),
+        localizationsDelegates: L.localizationsDelegates,
+        supportedLocales: L.supportedLocales,
+        home: BandSeite(kiste: kisten.first, band: kisten.first.baender.first, titel: 'Probe', kennung: 'laden.1', onGeloest: () => fertig = true, onZu: () {}),
+      ),
+    ));
+    Future<void> tippe(String key) async {
+      await t.ensureVisible(find.byKey(ValueKey(key)));
+      await t.tap(find.byKey(ValueKey(key)));
+      await t.pump(const Duration(milliseconds: 200));
+    }
+
+    for (final (i, wer) in ['wimmer', 'krautwurst', 'ferdl'].indexed) {
+      await tippe('schuh-$wer');
+      await tippe('spur-$i');
+    }
+    await tippe('antwort-0-${kisten.first.baender.first.fragen.first.richtig}');
+    await tippe('ohr-pruefen');
+    expect(fertig, isFalse, reason: 'Zwei Paar Schuhe sind vertauscht.');
+    for (final (i, wer) in [(1, 'ferdl'), (2, 'krautwurst')]) {
+      await tippe('schuh-$wer');
+      await tippe('spur-$i');
+    }
+    await tippe('ohr-pruefen');
+    await t.pump(const Duration(seconds: 3));
+    expect(fertig, isTrue);
+    expect(meta.baender['laden.1'], 2);
+    expect(find.text('Licht an!'), findsOneWidget);
+  });
+
+  for (final sprache in ['de', 'en']) {
+    test('Poldi hat für alles, was er sagt, eine Aufnahme ($sprache)', () {
+      final band = Kapitelstimme.aus('ohrenzeuge', File('assets/klang/stimme/${sprache == 'de' ? '' : 'en/'}ohrenzeuge/zeilen.band').readAsBytesSync());
+      final stumm = [
+        for (final s in [
+          for (final k in kisten) ...[k.vor, k.nach, for (final b in k.baender) ...[b.vor, b.tipp, b.nach]],
+          for (var i = 0; i < 300; i++)
+            if (LoseBaender.lose(kisten, i, i % 7 + 1).$2 case final b) ...[b.vor, b.tipp, b.nach],
+        ])
+          if (s.de.isNotEmpty && !band.hat('poldi', sprache == 'de' ? s.de : s.en)) s.de,
+      ];
+      expect(stumm.toSet(), isEmpty);
+    });
+  }
+}

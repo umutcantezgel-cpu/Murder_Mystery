@@ -90,7 +90,7 @@ void main() {
         }
         final wahl = (Platform.environment['BAND'] ?? 'laden.6').split('.'), i = int.parse(wahl[1]) - 1;
         final k = Kisten.lies(File('content/ohrenzeuge/${wahl[0]}.txt').readAsStringSync(), Kisten.namen.indexOf(wahl[0])), b = k.baender[i], ton = Tonband(k, b);
-        await zeige(BandSeite(kiste: k, band: b, titel: '${k.name.text}, Band ${i + 1}', kennung: 'x', schluss: i == 5 ? k.nach : null, onWeiter: () {}, onZu: () {}));
+        await zeige(BandSeite(kiste: k, band: b, titel: '${k.name.text}, Band ${i + 1}', kennung: 'x', vorweg: i == 0 ? k.vor : null, schluss: i == 5 ? k.nach : null, onWeiter: () {}, onZu: () {}));
         await bild();
         await tippe('schuh-${ton.spuren.firstOrNull?.person ?? k.leute.keys.first}');
         await bild();
