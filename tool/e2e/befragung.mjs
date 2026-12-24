@@ -14,7 +14,7 @@ const ersteFrage = page => page.locator('flt-semantics[flt-semantics-identifier^
  * Führt die Befragungen einer Runde, bis [fertig] wahr ist: erst die erste Frage
  * jeder offenen Karte (feste zuerst, sie stehen oben), dann klappt es die oberste
  * freie Befragung auf, solange freie Wahlen offen sind; nach einer Antwort geht es
- * mit „Zurück“ zu den Gästen; zuletzt tippt es
+ * mit „Nächste Person wählen“ oder „Zurück“ zu den Gästen; zuletzt tippt es
  * „Beantwortet“ für Menschen am Tisch. [nachFrage] bekommt die Kennung der
  * Befragung nach jeder Frage. Steht nichts im Bild, rollt es weiter nach unten.
  * Gibt die Zahl der Fragen, Wahlen und Antworten zurück.
@@ -50,7 +50,8 @@ export async function befragungenFuehren(page, { tippe, fertig, nachFrage, frist
       continue;
     }
     // Die Antwort steht als eigene Szene im Bild: zurück zu den Gästen, die noch zu fragen sind.
-    const zurueck = page.getByRole('button', { name: 'Zurück', exact: true });
+    // Ist noch jemand frei zu wählen, heißt der Knopf „Nächste Person wählen“, sonst „Zurück“.
+    const zurueck = page.getByRole('button', { name: /^(Nächste Person wählen|Zurück)$/ });
     if (await zurueck.count() === 1) {
       await tippe(zurueck, 'zurück zu den Gästen');
       continue;
