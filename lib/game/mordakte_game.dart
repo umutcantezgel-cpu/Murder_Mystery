@@ -527,7 +527,7 @@ class MordakteGame extends Game with KeyboardEvents {
     var bestD = double.infinity;
     // Wegweiser und Anstecker der Wahl gelten immer, auch in fernen Räumen.
     for (final z in _wegweiser) {
-      if ((local - z.mitte).distance < 24) return (z.id, z.ort);
+      if ((local - z.mitte).distance < 24 * _wegweiserMass) return (z.id, z.ort);
     }
     if (_scene case final scene?) {
       for (final w in _wahlOrte(scene)) {
@@ -3130,6 +3130,8 @@ class MordakteGame extends Game with KeyboardEvents {
   /// Wegweiser am Bildrand aus dem letzten Bild (zum Antippen).
   final List<({String id, Offset ort, Offset mitte})> _wegweiser = [];
 
+  double get _wegweiserMass => (math.min(size.x, size.y) / 430).clamp(1.0, 1.8);
+
   /// Wegweiser am Bildrand (Tests).
   @visibleForTesting
   List<({String id, Offset ort, Offset mitte})> get wegweiser => List.unmodifiable(_wegweiser);
@@ -3176,7 +3178,9 @@ class MordakteGame extends Game with KeyboardEvents {
     if (_fuehrung?.eingabeGesperrt == true || !_hasPos || _ext?.kamera != null || _intro >= 0) return;
     final frei = _freierBereich();
     // Unten bleibt Platz für Joystick und Aktionsknopf.
-    final rand = Rect.fromLTRB(frei.left + 20, frei.top + 22, frei.right - 20, frei.bottom - 74);
+    // Auf großen Bildschirmen sind sie größer, sonst übersieht man sie.
+    final mass = _wegweiserMass;
+    final rand = Rect.fromLTRB(frei.left + 20 * mass, frei.top + 22 * mass, frei.right - 20 * mass, frei.bottom - 74);
     if (rand.width < 80 || rand.height < 60) return;
     final mitte = rand.center;
     for (final w in _wahlOrte(scene)) {
@@ -3189,12 +3193,12 @@ class MordakteGame extends Game with KeyboardEvents {
       final ueberKnopf = frei.bottom - 136;
       if (o.dy > ueberKnopf && ueberKnopf > rand.top && (o.dx > frei.right - 128 || o.dx < frei.left + 128)) o = Offset(o.dx, ueberKnopf);
       // Liegen zwei übereinander, rückt der zweite am Rand entlang.
-      for (var i = 0; i < 4 && _wegweiser.any((z) => (z.mitte - o).distance < 30); i++) {
+      for (var i = 0; i < 4 && _wegweiser.any((z) => (z.mitte - o).distance < 30 * mass); i++) {
         o = (o.dx - rand.left).abs() < 1 || (o.dx - rand.right).abs() < 1
-            ? Offset(o.dx, o.dy + (o.dy > mitte.dy ? -31 : 31))
-            : Offset(o.dx + (o.dx > mitte.dx ? -31 : 31), o.dy);
+            ? Offset(o.dx, o.dy + (o.dy > mitte.dy ? -31 : 31) * mass)
+            : Offset(o.dx + (o.dx > mitte.dx ? -31 : 31) * mass, o.dy);
       }
-      WahlZeichen.wegweiser(c, o, (p - o).direction, w.bild, _time + w.id.hashCode % 5, ruhig: _ruhigeZeichen);
+      WahlZeichen.wegweiser(c, o, (p - o).direction, w.bild, _time + w.id.hashCode % 5, massstab: mass, ruhig: _ruhigeZeichen);
       _wegweiser.add((id: w.id, ort: w.ort, mitte: o));
     }
   }
