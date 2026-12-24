@@ -366,7 +366,7 @@ AUFGABEN = {
         ],
     ),
     'abdruck': dict(
-        titel=[['Wessen Finger war das?', 'Whose finger was that?'], ['Spuren am Glas', 'Marks on the glass'], ['Bitte nicht abwischen', 'Please do not wipe']],
+        titel=[['Wessen Finger war das?', 'Whose finger was that?'], ['Da hat jemand hingefasst', 'Somebody touched this'], ['Bitte nicht abwischen', 'Please do not wipe']],
         auftrag=['Sichere die Abdrücke und vergleiche sie.', 'Lift the prints and compare them.'],
         frage=['Zu wem gehört dieser Abdruck?', 'Whose print is this?'],
         ende=[['Rillen lügen nicht. Sie erzählen nur nicht, warum jemand da war.', 'Ridges do not lie. They just do not say why someone was there.'], ['Alle Abdrücke sind zugeordnet. Jetzt darf Alwine endlich putzen.', 'All prints are matched. Now Alwine may finally clean.'], ['Deine eigenen sind auch dabei. Das passiert den Besten.', 'Your own are among them, too. It happens to the best.']],
