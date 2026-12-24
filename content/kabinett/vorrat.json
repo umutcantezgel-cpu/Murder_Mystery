@@ -903,6 +903,17 @@
     "Tap, flap, crank, lever. But in which order?"
    ],
    "was": "schraube"
+  },
+  "chemie": {
+   "name": [
+    "Chemie",
+    "Chemistry"
+   ],
+   "text": [
+    "Ein Tropfen. Nicht zwei.",
+    "One drop. Not two."
+   ],
+   "was": "flaeschchen"
   }
  },
  "aufgaben": {

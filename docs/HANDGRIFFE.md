@@ -799,6 +799,26 @@ Zuruf, meistens nicht ganz. Was noch nicht dran ist, klemmt, und jemand sagt etw
 Neue Maschine: eine Klasse wie `Notstrom` in `lib/handgriffe/bild/`, mit `teile` für hoch und quer, und eine Zeile in
 `Maschinenbild.von`.
 
+## `chemie`: eine Probe im Reagenzglas
+
+Auf dem Tisch stehen ein Gläschen, ein Reagenzglas, eine Kerze, eine braune Flasche und Papierstreifen. Jedes Ding
+nimmt man in die Hand und hält es dorthin, wo es gebraucht wird. Antippen genügt auch, dann findet die Hand den Weg allein.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `titel`, `auftrag`, `ende`, `id` | wie oben |
+| `schritte` | der Reihe nach: `id`, `text` (kommt auch als Tipp), `gut`, `frueh` |
+| `bis` | bis wohin gezählt wird, sonst 20 |
+| `anfang`, `tipps`, `rufe` | wie bei `maschine`; Rufe: `warm`, `einer`, `nass`, `brodelt`, `zuviel`, `eile`, `spaeter` |
+
+| Schritt | Was man tut |
+| --- | --- |
+| `tee` | das Gläschen über das Glas halten, bis alles drin ist |
+| `flamme` | das Glas über die Flamme halten, bis es dampft, und zurückstellen; zu nah kocht es über |
+| `tropfen` | genau einen Tropfen fallen lassen; beim zweiten geht es von vorn los |
+| `zaehlen` | tippen oder die Hand liegen lassen; wer hetzt, bleibt stehen |
+| `papier` | eintauchen, warten, herausziehen |
+
 ## `regler`: ein schwerer Regler am Mischpult
 
 Schwarzes Blech, weiße Griffe, ein beleuchtetes Zeigerinstrument und eine Uhr. Man schiebt den Regler ganz rechts

@@ -10825,6 +10825,34 @@ class LEn extends L {
       'Too late. It bumps and springs back.';
 
   @override
+  String get handgriff_chemie_hilfe =>
+      'Take something from the table and hold it where it is needed. Tapping works too.';
+
+  @override
+  String get handgriff_chemie_spaeter => 'Not yet. Something else comes first.';
+
+  @override
+  String get handgriff_chemie_warm =>
+      'It is steaming. Warm enough. Put the glass back.';
+
+  @override
+  String get handgriff_chemie_einer =>
+      'One. Away with the bottle before the second one falls.';
+
+  @override
+  String get handgriff_chemie_nass => 'Wet enough. Pull the paper out.';
+
+  @override
+  String get handgriff_chemie_brodelt =>
+      'It is about to boil over. Hold it higher.';
+
+  @override
+  String get handgriff_chemie_zuviel => 'That was one too many. Start again.';
+
+  @override
+  String get handgriff_chemie_eile => 'Too fast. Count more slowly.';
+
+  @override
   String get handgriff_schere_hilfe =>
       'Pick up the scissors, set them down at the start and guide them slowly along the line.';
 

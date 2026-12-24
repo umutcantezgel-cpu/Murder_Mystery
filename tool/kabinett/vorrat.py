@@ -85,6 +85,7 @@ FAECHER = {
     'taschenuhr': (['Taschenuhren', 'Pocket watches'], ['Deckel auf, und dann noch einen Deckel.', 'Open the lid, and then another lid.'], 'uhr', None),
     'kochen': (['Am Herd', 'At the stove'], ['Erst rühren, dann reden.', 'Stir first, talk later.'], 'zwiebel', None),
     'maschine': (['Alte Maschinen', 'Old machines'], ['Hahn, Klappe, Kurbel, Hebel. Aber in welcher Reihenfolge?', 'Tap, flap, crank, lever. But in which order?'], 'schraube', None),
+    'chemie': (['Chemie', 'Chemistry'], ['Ein Tropfen. Nicht zwei.', 'One drop. Not two.'], 'flaeschchen', None),
 }
 
 # --- Frische Aufgaben -------------------------------------------------------------

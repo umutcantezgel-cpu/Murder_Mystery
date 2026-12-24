@@ -485,6 +485,25 @@ const waehlSzene = <String, Object?>{
   'falsch': ['Der Zahnarzt.', 'Die Zeitansage.'],
 };
 
+/// Fünf Schritte einer Probe.
+const chemieSzene = <String, Object?>{
+  'handgriff': 'chemie',
+  'id': 'probe',
+  'titel': 'Die Probe',
+  'auftrag': 'Mach die Probe.',
+  'schritte': [
+    {'id': 'tee', 'text': 'Tee hinein.'},
+    {'id': 'flamme', 'text': 'Wärmen.', 'frueh': 'Leer wird es nur schwarz.'},
+    {'id': 'tropfen', 'text': 'Ein Tropfen.', 'frueh': 'Erst warm.'},
+    {'id': 'zaehlen', 'text': 'Zählen.', 'gut': 'Zwanzig.'},
+    {'id': 'papier', 'text': 'Eintauchen.', 'frueh': 'Zuletzt.'},
+  ],
+  'rufe': [
+    {'id': 'zuviel', 'text': 'Zwei!'},
+    {'id': 'eile', 'text': 'Langsam.'},
+  ],
+};
+
 /// Drei Maschinen, je eine Anleitung.
 const notstromSzene = <String, Object?>{
   'handgriff': 'maschine',

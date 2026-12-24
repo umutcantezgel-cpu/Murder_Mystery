@@ -18,7 +18,10 @@ import 'package:mordakte/handgriffe/nahaufnahme.dart';
 import 'package:mordakte/handgriffe/raetsel_szene.dart';
 import 'package:mordakte/handgriffe/bild/kasten.dart';
 import 'package:mordakte/handgriffe/bild/kochstelle.dart';
+import 'package:mordakte/handgriffe/bild/labor.dart';
 import 'package:mordakte/handgriffe/bild/maschinen.dart';
+import 'package:mordakte/handgriffe/chemie.dart';
+import 'package:mordakte/handgriffe/chemie_spiel.dart';
 import 'package:mordakte/handgriffe/bild/schreiber.dart';
 import 'package:mordakte/handgriffe/maschine.dart';
 import 'package:mordakte/handgriffe/maschine_spiel.dart';
@@ -372,6 +375,24 @@ void main() {
         }
         await _ruhe(t, 30);
         await _bild(t, '${id}_3');
+        await t.pumpWidget(const SizedBox());
+        return;
+      }
+      if (s['handgriff'] == 'chemie') {
+        final zustand = t.state(find.byType(Chemie)) as dynamic, spiel = zustand.spiel as ChemieSpiel, plan = zustand.plan as Laborplan, u = zustand.einheit as double;
+        var n = 2;
+        for (var i = 0; i < 300 && !spiel.geschafft; i++) {
+          final vorher = spiel.stand;
+          if (i % 9 == 0) await t.tapAt(plan.weg(plan.ruhe(spiel.jetzt!.was.ding)) * u);
+          if (spiel.jetzt!.was == Probe.zaehlen) await t.tapAt(plan.weg(plan.ruhe(Labording.glas)) * u);
+          await _ruhe(t, 14);
+          if (spiel.stand != vorher || i % 5 == 2) await _bild(t, '${id}_${n++}');
+        }
+        expect(spiel.geschafft, isTrue);
+        for (var i = 0; i < 4; i++) {
+          await _ruhe(t, 22);
+          await _bild(t, '${id}_${n++}');
+        }
         await t.pumpWidget(const SizedBox());
         return;
       }

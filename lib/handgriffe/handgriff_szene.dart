@@ -11,6 +11,7 @@ import 'blicke.dart';
 import 'blindekuh.dart';
 import 'blinken.dart';
 import 'brief.dart';
+import 'chemie.dart';
 import 'daneben.dart';
 import 'dietrich.dart';
 import 'einschenken.dart';
@@ -156,6 +157,7 @@ class HandgriffSzene extends StatelessWidget {
         HandgriffArt.taschenuhr => UhrOeffnen(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.kochen => Kochen(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.maschine => Maschine(szene: szene, onFertig: onFertig, onZurueck: zurueck, leute: leute),
+        HandgriffArt.chemie => Chemie(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.waehlscheibe => Waehlscheibe(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.takt => TaktGeben(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.wunderkerzen => Wunderkerzen(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),

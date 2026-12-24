@@ -176,6 +176,9 @@ enum HandgriffArt {
   /// Eine Maschine von Hand in Gang setzen, Teil für Teil.
   maschine,
 
+  /// Eine Probe im Reagenzglas: wärmen, tropfen, zählen, Papier eintauchen.
+  chemie,
+
   /// Eine Nummer vom Zettel erraten und auf einer Wählscheibe wählen.
   waehlscheibe,
 
