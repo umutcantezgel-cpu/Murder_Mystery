@@ -6379,7 +6379,10 @@
     ],
     "ohlsen": "kaimitte",
     "tjark": "an_der_karre",
-    "hein": "an_den_postkarten",
+    "hein": [
+     15.5,
+     4.5
+    ],
     "wiebke": [
      9.5,
      16.5

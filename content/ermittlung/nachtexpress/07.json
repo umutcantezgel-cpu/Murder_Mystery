@@ -72,7 +72,7 @@
   "secretary": "neben_der_schreibmaschine",
   "conductor": [
    24.5,
-   9.5
+   10.5
   ],
   "student": [
    25.5,
@@ -2083,8 +2083,8 @@
      11.5
     ],
     "conductor": [
-     22.5,
-     9.5
+     23.5,
+     11.5
     ],
     "secretary": "neben_der_schreibmaschine"
    }

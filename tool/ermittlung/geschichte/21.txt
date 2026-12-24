@@ -1563,7 +1563,7 @@ Du siehst nach oben. Die Luke steht offen, und jemand geht dort hin und her.
 = You look up. The hatch is open, and somebody is walking up and down there.
 holger: Er ist rauf. Vor einer Viertelstunde. Dreizehn Sprossen, ganz ohne Tasten. Die weiß er noch.
 = He’s gone up. A quarter of an hour ago. Thirteen rungs, without feeling for them at all. He still knows them.
-+personen kessler=an_der_kurbel holger=an_der_physikbank walter=am_skelett prange=am_lehrertisch sandig=hinter_dem_direktorpult yildiz=am_versuchstisch
++personen kessler=an_der_kurbel holger=an_der_physikbank walter=am_skelett prange=24.5/6.5 sandig=hinter_dem_direktorpult yildiz=am_versuchstisch
 @fakt f_umschlag21 ding
 # Der Umschlag aus der Brückenstraße
 = The envelope from Bridge Street

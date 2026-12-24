@@ -94,7 +94,10 @@
  "personen": {
   "achleitner": "dienstmitte",
   "enzo": "am_ofen",
-  "zirngibl": "auf_der_bank",
+  "zirngibl": [
+   15.5,
+   11.5
+  ],
   "moser": "am_schalter",
   "merle": "am_streckenplan",
   "fatma": "an_der_waage",

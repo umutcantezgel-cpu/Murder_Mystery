@@ -839,7 +839,7 @@ Quast steckt den Umschlag in die Innentasche und klettert herunter. Er nimmt dic
 = Quast puts the envelope in his inside pocket and climbs down. He takes you by the sleeve and pulls you behind the camera.
 quast: Lenz, eine Fachfrage. Wie beweist man etwas, das fehlt?
 = Lenz, a professional question. How do you prove something that is missing?
-+personen quast=8.5/12.5 voss=am_regiepult hedda=am_mischpult vera=am_papierfarn thea=am_sesseltischchen marlies=am_frisierstuhl bruno=an_kamera_2 poldi=am_geraeuschetisch enzo=am_lichtpult
++personen quast=8.5/12.5 voss=am_regiepult hedda=am_mischpult vera=am_papierfarn thea=am_sesseltischchen marlies=25.5/11.5 bruno=an_kamera_2 poldi=am_geraeuschetisch enzo=am_lichtpult
 +wahl
 # Wie beweist man etwas, das fehlt?
 = How do you prove something that is missing?

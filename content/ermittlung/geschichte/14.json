@@ -3610,8 +3610,14 @@
      13.5
     ],
     "petersen": "am_gong",
-    "kubin": "an_der_saaltuer",
-    "marlies": "vor_reihe_eins"
+    "kubin": [
+     17.5,
+     15.5
+    ],
+    "marlies": [
+     14.5,
+     9.5
+    ]
    }
   },
   {
@@ -3653,7 +3659,10 @@
      19.5,
      15.5
     ],
-    "marlies": "vor_reihe_eins",
+    "marlies": [
+     14.5,
+     9.5
+    ],
     "pia": "am_ofen",
     "fatma": [
      18.5,
@@ -3974,7 +3983,10 @@
      10.5,
      20.5
     ],
-    "pia": "am_naehtisch",
+    "pia": [
+     3.5,
+     21.5
+    ],
     "fatma": "an_den_stangen",
     "brenner": "am_eingang",
     "milo": "am_stehtisch"

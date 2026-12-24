@@ -4774,7 +4774,10 @@
     "kessler": "an_der_kurbel",
     "holger": "an_der_physikbank",
     "walter": "am_skelett",
-    "prange": "am_lehrertisch",
+    "prange": [
+     24.5,
+     6.5
+    ],
     "sandig": "hinter_dem_direktorpult",
     "yildiz": "am_versuchstisch"
    }

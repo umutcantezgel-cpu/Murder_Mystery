@@ -92,7 +92,10 @@
    17.5
   ],
   "poldi": "am_kuehlschrank",
-  "marlies": "am_schwarzen_brett"
+  "marlies": [
+   14.5,
+   16.5
+  ]
  },
  "fakten": [
   {

@@ -2221,7 +2221,7 @@ Er macht den Mund auf und wieder zu. Dann fängt er an zu lachen. Es dauert lang
 = He opens his mouth and shuts it again. Then he begins to laugh. It takes a long time, because he has thirty-three summers to catch up on. Mrs. Rademacher laughs with him, behind the glass, until it is so misted up that you can’t see her any more.
 Später zeigt er ihr die beiden Hälften. Sie liest erst oben, dann unten. Ihr Daumen bleibt auf der Kante liegen, genau da, wo geschnitten wurde.
 = Later he shows her the two halves. She reads the top first, then the bottom. Her thumb stays on the edge, right where it was cut.
-+personen brenner=an_der_turmbank theo=am_sprungbecken emil=am_turmschild ilse=am_beckenrand walter=im_flachen dorle=an_den_startbloecken milo=an_den_beckenliegen jette=am_dreimeterbrett marlies=auf_der_wiese
++personen brenner=30.5/26.5 theo=am_sprungbecken emil=am_turmschild ilse=am_beckenrand walter=im_flachen dorle=an_den_startbloecken milo=an_den_beckenliegen jette=am_dreimeterbrett marlies=auf_der_wiese
 @ziel z_brenner19 wenn=ereignis:abend19 fertig=ereignis:unten19
 # Frau Brenner sitzt auf der Bank am Turm. Setz dich zu ihr.
 = Mrs. Brenner is sitting on the bench by the tower. Join her.
@@ -2289,7 +2289,7 @@ milo: Das war aber nur die Hälfte.
 = But that was only half of it.
 brenner: Ja. Das war nur die Hälfte.
 = Yes. That was only half of it.
-+personen milo=29.5/24.5
++personen milo=29.5/26.5
 @ereignis sonjasagt19 wenn=m_karte_b19,wahl:frage19=mutter
 # Nicht leise
 = Not quiet

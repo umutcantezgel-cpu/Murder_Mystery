@@ -735,7 +735,7 @@ behn: Gestern war hier noch ein Kasten!
 = There was a letter box here yesterday!
 Vor ihr sind vier Löcher im Pflaster. Mehr ist nicht übrig.
 = In front of her there are four holes in the paving. That is all that is left.
-+personen behn=an_den_loechern walter=7.5/16.5 ohlsen=kaimitte tjark=an_der_karre hein=an_den_postkarten wiebke=9.5/16.5 zoellner=12.5/17.5 rahimi=13.5/17.5 kapitaenin=kai_reihe_2 milo=an_milos_lager jette=an_jettes_lager nuri=24.5/3.5 kessler=an_den_teekisten
++personen behn=an_den_loechern walter=7.5/16.5 ohlsen=kaimitte tjark=an_der_karre hein=15.5/4.5 wiebke=9.5/16.5 zoellner=12.5/17.5 rahimi=13.5/17.5 kapitaenin=kai_reihe_2 milo=an_milos_lager jette=an_jettes_lager nuri=24.5/3.5 kessler=an_den_teekisten
 @ziel z_behn24 wenn=ereignis:morgen24 fertig=f_unterwegs24,f_spuren24
 # Sprich mit der Postbotin und such das Pflaster ab, bevor alles zugeschneit ist.
 = Talk to the postwoman and search the paving before everything is snowed over.

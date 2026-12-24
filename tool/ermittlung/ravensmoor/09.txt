@@ -366,7 +366,7 @@ ich: Dieser Brief ist schon einmal beschnitten worden.
 = This letter has been cut once already.
 Pell sagt nichts. Aber er sieht auf deine Tasche, so wie er dreißig Jahre lang auf eine Tür gesehen hat.
 = Pell says nothing. But he looks at your pocket the way he looked at a door for thirty years.
-+personen butler=22.5/12.5 bodkin=an_der_aufsicht konstabler=am_pult
++personen butler=21.5/13.5 bodkin=an_der_aufsicht konstabler=am_pult
 
 @gespraech butler wenn=ereignis:e_schere,!ereignis:e_ganz
 Er steht gerade, die Hände an der Naht. Die Fingerspitzen der linken sind noch ein wenig blau.

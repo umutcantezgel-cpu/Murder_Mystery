@@ -1200,7 +1200,7 @@ zofe: Haben Sie mich etwas gefragt?
 = Did you ask me something?
 Sie sagt es ganz leise. Du wünschst dir, sie hätte es frech gesagt.
 = She says it very softly. You wish she had said it cheekily.
-+personen gaertner=16.5/14.4 anwalt=15.5/13.5 zofe=13.5/13.5 aerztin=- witwe=bei_witwe koechin=bei_koechin neffe=treffpunkt_salon
++personen gaertner=16.5/14.4 anwalt=15.5/13.5 zofe=13.5/13.5 aerztin=- witwe=bei_witwe koechin=21.5/4.5 neffe=treffpunkt_salon
 @fakt rm_karte ding amRand bleibt
 # Eine Karte mit einem Kranich
 = A card with a crane on it
