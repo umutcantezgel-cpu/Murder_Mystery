@@ -5,8 +5,8 @@ import 'band.dart';
 import 'figur.dart' show Gestalt;
 
 /// Zufall, der überall gleich fällt: auf dem Handy, im Browser und am PC.
-class _Glueck {
-  _Glueck(int saat) : _s = saat % 2147483646 + 1 {
+class Glueck {
+  Glueck(int saat) : _s = saat % 2147483646 + 1 {
     for (var i = 0; i < 5; i++) {
       _wurf();
     }
@@ -42,19 +42,19 @@ abstract final class LoseBaender {
 
   /// Ein loses Band, [schwer] von 1 bis 7.
   static (Kiste, Band) lose(List<Kiste> kisten, int saat, int schwer) {
-    final k = kisten[_Glueck(saat * 31 + schwer).bis(raeume)];
+    final k = kisten[Glueck(saat * 31 + schwer).bis(raeume)];
     return (k, wuerfle(k, saat, schwer, id: 'lose.$saat.$schwer'));
   }
 
   static Band wuerfle(Kiste k, int saat, int schwer, {required String id}) {
     for (var versuch = 0; versuch < 60; versuch++) {
-      final b = _versuch(k, _Glueck(saat * 97 + versuch * 1009 + schwer), schwer, id);
+      final b = _versuch(k, Glueck(saat * 97 + versuch * 1009 + schwer), schwer, id);
       if (b != null) return b;
     }
     throw StateError('$id: kein Band gefunden');
   }
 
-  static Band? _versuch(Kiste k, _Glueck w, int schwer, String id) {
+  static Band? _versuch(Kiste k, Glueck w, int schwer, String id) {
     final alle = w.misch(k.leute.values).take(math.min(k.leute.length, 3 + (schwer + 1) ~/ 3)).toList();
     final tueren = [for (final o in k.orte.values) if (o.tuer) o], dinge = [for (final o in k.orte.values) if (!o.tuer) o];
     final wo = <String, String>{}, war = <String>{}, zeilen = <String>[];

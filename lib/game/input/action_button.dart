@@ -117,6 +117,9 @@ class Aktionsleiste extends StatelessWidget {
       final f = MFarben.von(context), s = MSchrift.von(context);
       return ExcludeFocus(
         child: Semantics(
+          // Ein eigener Eintrag für Vorleser. Sonst verschmilzt der Knopf mit der ganzen Seite: Sie wird selbst zum
+          // Knopf, der Browser baut sie neu auf, und die Spielwelt verliert dabei die Tasten.
+          container: true,
           button: true,
           label: ziel.label,
           excludeSemantics: true,

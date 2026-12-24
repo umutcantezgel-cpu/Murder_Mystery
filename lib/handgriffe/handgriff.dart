@@ -179,6 +179,12 @@ enum HandgriffArt {
   /// Bilder ohne Datum nach dem ordnen, was auf ihnen wächst: eine Hecke, das Wasser im Eimer, ein Kind.
   bilderreihe,
 
+  /// Geräusche anhören und so ordnen, wie sie zu hören waren. Dann läuft das Band und stolpert, wo es nicht stimmt.
+  hoerfolge,
+
+  /// Erraten, was jemand ohne Worte vormacht, und die passende Karte hochhalten.
+  pantomime,
+
   /// Papierstreifen aneinanderlegen, bis die Risskanten passen, auch verkohlte und solche in Spiegelschrift.
   streifen,
 

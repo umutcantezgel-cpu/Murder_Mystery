@@ -4,14 +4,26 @@
 //   SPRACHE=en GERAET=handy NUR=verhoer,karte flutter test tool/bild/store_bild_test.dart
 //   →  build/store-bilder/roh/<gerät>-<motiv>-<sprache>.png
 // Nie den Täter zeigen: keine Auflösung, kein Finale, kein letztes Kapitel.
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mordakte/alibi/alibi_seite.dart';
+import 'package:mordakte/alibi/spiel.dart';
+import 'package:mordakte/alibi/vorrat.dart';
 import 'package:mordakte/app/router.dart';
+import 'package:mordakte/augenzeuge/augenzeuge_seite.dart';
+import 'package:mordakte/augenzeuge/gesicht.dart';
+import 'package:mordakte/augenzeuge/tischrunde.dart';
+import 'package:mordakte/augenzeuge/vorrat.dart';
+import 'package:mordakte/auf_sendung/regie.dart';
+import 'package:mordakte/auf_sendung/sendung_seite.dart';
+import 'package:mordakte/auf_sendung/stueck.dart';
 import 'package:mordakte/buero/seite.dart';
 import 'package:mordakte/detektei/akten.dart';
 import 'package:mordakte/detektei/detektei_seite.dart';
@@ -23,12 +35,14 @@ import 'package:mordakte/party/skript.dart';
 import 'package:mordakte/puppenhaus/haeuser.dart';
 import 'package:mordakte/puppenhaus/nacht.dart';
 import 'package:mordakte/puppenhaus/tage.dart';
-import 'package:mordakte/stil/stil.dart' show RollFlaeche;
+import 'package:mordakte/stil/stil.dart' show AkteThema, RollFlaeche;
 import 'package:mordakte/tagesfall/tagesfall.dart';
 import 'package:mordakte_core/mordakte_core.dart';
 
 import '../../test/altstadt/hilfe.dart';
 import '../../test/altstadt/seiten.dart';
+import '../../test/auf_sendung/spieler.dart';
+import 'alibi_schnecke.dart';
 import 'store_werkbank.dart';
 
 /// Größe in Punkten, Pixel je Punkt, Rand oben und unten (Kamera und Wischbalken).
@@ -183,6 +197,61 @@ void main() {
       final seite = await oeffne();
       seite.karte!.setzeDich(seite.leben!.buero.steht.firstWhere((s) => s.moebel.id == 'sofa'));
       await w.laufe(const Duration(milliseconds: 1500));
+    });
+    // Fünf Leute haben zusammen eine Schnecke gezeichnet, und jemand davon weiß nicht, dass es eine ist.
+    motiv('alibi', (w) async {
+      final vorrat = (await w.t.runAsync(() => Alibivorrat.laden(sprache)))!;
+      w.meta.alibi.merkeTisch([for (final MapEntry(:key, :value) in vorrat.leute.entries.take(5)) (key, value.name)], 3, {Rundenart.skizze});
+      w.meta.alibi.merkeGehabt([for (final (i, m) in vorrat.motive.indexed) for (var j = 0; j < m.motive.length; j++) if (i + j > 0) 'm$i.$j']);
+      await w.zeige(AlibiSeite(zurueck: '/', saat: 7, vorrat: vorrat));
+      final AlibiSeiteState seite = w.t.state(find.byType(AlibiSeite))..los();
+      final s = seite.spiel!..beginne();
+      while (s.phase == Alibiphase.karten) {
+        s.gemerkt();
+      }
+      while (s.phase == Alibiphase.zeichnen) {
+        s.zeichne(schneckenstrich(s.zug));
+      }
+      (seite.context as Element).markNeedsBuild();
+      await w.warte(12);
+    });
+    // Jemand preist ein Gesicht an wie ein Haus, die anderen bauen es nach.
+    motiv('augenzeuge', (w) async {
+      final vorrat = (await w.t.runAsync(() => Zeugenvorrat.laden(sprache)))!, haus = vorrat.vorgaben.indexWhere((v) => v.contains(RegExp('Haus|house')));
+      w.meta.augenzeuge.merkeGehabt([for (var i = 0; i < vorrat.vorgaben.length; i++) if (i != haus) i]);
+      await w.zeige(AugenzeugeSeite(zurueck: '/', saat: 7, vorrat: vorrat));
+      Future<void> auf(String knopf) async {
+        final ziel = find.byKey(ValueKey(knopf));
+        await w.t.ensureVisible(ziel);
+        await w.t.pump();
+        await w.t.tap(ziel, warnIfMissed: false);
+        await w.laufe(const Duration(milliseconds: 300));
+      }
+
+      for (final k in const ['zeuge-zeile-tisch', 'zeuge-tisch-los', 'zeuge-allein']) {
+        await auf(k);
+      }
+      await w.laufe(const Duration(seconds: 12));
+      await auf('zeuge-weitergegeben');
+      final gesucht = Gesicht.lies('w251100630')!;
+      for (final g in const [Griff.haare, Griff.haarfarbe, Griff.brille, Griff.kleidung, Griff.farbe, Griff.hut]) {
+        await auf('griff-${g.name}');
+        await auf('teil-${gesucht[g]}');
+      }
+      expect(find.byType(Tischrunde), findsOneWidget);
+      await w.laufe(const Duration(milliseconds: 600));
+    });
+    // Mitten in der Sendung: Im Manuskript steht gleich ein Geräusch, die Dinge dafür liegen auf dem Tisch.
+    motiv('auf_sendung', (w) async {
+      final p = (await w.t.runAsync(Programm.laden))!, f = p.folgen.first;
+      final r = Regie(f, p.ensemble, Sprecher.stumm(), uhr: () => w.t.binding.clock.now().millisecondsSinceEpoch, zufall: math.Random(3)), hand = Spieler(r);
+      await w.zeige(AkteThema(akte: 'auf_sendung', child: SendungSeite(programm: p, folge: f, regie: r, onWeiter: () {}, onZu: () {})));
+      unawaited(r.beginne());
+      for (var i = 0; i < 20000 && !(r.einsatz != null && r.zahl > 0 && r.wertungen.length > 2); i++) {
+        await w.t.pump(const Duration(milliseconds: 60));
+        if (r.bereit && r.akt == Akt.vor) r.aufSendung();
+        hand.schritt();
+      }
     });
     // Die Zeitung von morgens, noch ungelesen.
     Future<void> zeitung(Werkbank w) async {

@@ -1,0 +1,45 @@
+# Was das Protokoll nach einer Runde festhält. {wer} ist die Person mit dem falschen Alibi, {opfer} die zu Unrecht
+# Beschuldigte, {ort} „im Zirkus“ oder das Motiv. Ohne „er“ oder „sie“: Das Spiel weiß nicht, wer am Tisch sitzt.
+
+== entkommen
+{wer} ist entkommen und grüßt aus sicherer Entfernung. | {wer} got away and sends regards from a safe distance.
+{wer} hat gelogen, und alle haben genickt. | {wer} lied, and everyone nodded.
+Das Protokoll verneigt sich vor {wer}. Nur kurz, es ist ja verboten. | The minutes bow to {wer}. Only briefly, since it is not allowed.
+{wer} saß die ganze Zeit mit am Tisch und hat Tee nachgeschenkt. | {wer} was at the table the whole time, pouring more tea.
+Niemand hat {wer} etwas nachgewiesen. Das wird sich herumsprechen. | Nobody proved a thing against {wer}. Word will get around.
+{wer} hat ein Gesicht wie eine verschlossene Schublade. | {wer} has a face like a locked drawer.
+Ein perfektes Alibi. Schade nur, dass es falsch war. | A perfect alibi. What a pity that it was false.
+{wer} verlässt den Saal durch die Vordertür. | {wer} leaves the room by the front door.
+
+== unschuldig
+{opfer} war wirklich dort und möchte bitte eine Entschuldigung. | {opfer} really was there and would like an apology.
+{opfer} hat die Wahrheit gesagt. Es hat leider nicht geholfen. | {opfer} told the truth. Sadly it did not help.
+Das Protokoll streicht {opfer} von der Liste und schämt sich ein wenig. | The minutes cross {opfer} off the list and feel a little ashamed.
+{opfer} sieht eben immer so aus. | That is simply what {opfer} looks like.
+{opfer} hat nur gezögert, weil die Frage so dumm war. | {opfer} only hesitated because it was such a silly question.
+Für {opfer} war es ein langer Abend. | It has been a long evening for {opfer}.
+
+== gleichstand
+Die Stimmen gehen auseinander, und im Zweifel geht niemand mit. | The votes are split, and when in doubt nobody gets taken away.
+Keine Mehrheit, keine Verhaftung. {wer} bedankt sich. | No majority, no arrest. {wer} says thank you.
+Alle haben jemand anderen angeschaut. {wer} hat mitgemacht. | Everyone was looking at someone else. {wer} joined in.
+
+== enttarnt
+{wer} war es. Der Tee wird trotzdem ausgetrunken. | It was {wer}. The tea gets finished all the same.
+{wer} hat zu lange überlegt. Das machen nur Ehrliche oder Schuldige. | {wer} thought for too long. Only the honest and the guilty do that.
+Erwischt. {wer} war vermutlich einfach zu Hause. | Caught. {wer} was probably just at home.
+{wer} hat zu viel gelächelt. | {wer} smiled too much.
+Das Protokoll schließt mit einem kräftigen Punkt hinter {wer}. | The minutes close with a firm full stop after {wer}.
+{wer} gibt alles zu, auch Dinge, nach denen niemand gefragt hat. | {wer} confesses to everything, including things nobody asked about.
+Der Tisch war sich einig, und der Tisch hatte recht. | The table agreed, and the table was right.
+{wer} wusste nur, dass da irgendetwas war. | {wer} only knew that something had been going on.
+
+== geraten
+{wer} hat zugehört und weiß jetzt mehr als vorher. | {wer} listened and now knows more than before.
+Enttarnt, aber nicht dumm. | Caught, but no fool.
+{wer} hat es am Ende doch gewusst. Leider zu spät für das Alibi. | {wer} knew it in the end. Too late for the alibi, sadly.
+
+== verraten
+Nicht einmal das hat {wer} gewusst. | {wer} did not even know that much.
+Knapp daneben. {wer} behauptet, es sei Absicht gewesen. | A near miss. {wer} claims it was on purpose.
+Das Protokoll schreibt es auf, damit alle noch lange lachen. | The minutes write it down so that everyone can laugh for a long time.

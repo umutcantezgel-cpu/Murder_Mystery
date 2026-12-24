@@ -1128,11 +1128,9 @@
   },
   {
    "id": "r_band8",
-   "art": "reihe",
+   "art": "handgriff",
    "titel": "Fünfzehn Minuten Kellerhals",
-   "text": [
-    "Rojda spielt dir Schnipsel vor. In welcher Reihenfolge hat ihr Mikrofon sie gehört?"
-   ],
+   "text": [],
    "hilfen": [
     "Erst wird geschrieben, dann aufgespießt. Und erst dann kann jemand etwas abreißen.",
     "Ein Satz, der nicht passt, hat auf dem ersten Zettel keinen Punkt.",
@@ -1144,14 +1142,43 @@
    "gibt": [
     "gw_ritsch"
    ],
-   "teile": [
-    "Schlurfende Schritte, ein Seufzer. Jemand leckt an einem Bleistift.",
-    "Der Bleistift kratzt, stößt am Rand an und hört auf, ohne zu klopfen.",
-    "Ein neues Blatt. Er kratzt weiter. Am Ende klopft es einmal, laut wie ein Specht.",
-    "Zweimal macht Papier auf einem Nagel leise Plopp. Der Burgwart summt und geht.",
-    "Leichte Schritte. Ein Kichern.",
-    "Ritsch. Dann läuft jemand schnell davon."
-   ]
+   "szene": {
+    "titel": "Fünfzehn Minuten Kellerhals",
+    "auftrag": "Rojda spielt dir Schnipsel vor. In welcher Reihenfolge hat ihr Mikrofon sie gehört?",
+    "handgriff": "hoerfolge",
+    "bild": "spur",
+    "anfang": "Sechs Schnipsel, und auf keinem steht eine Uhrzeit. Tippe sie an und hör hinein.",
+    "bilder": [
+     {
+      "id": "schlurf",
+      "text": "Schlurfende Schritte, ein Seufzer. Jemand leckt an einem Bleistift."
+     },
+     {
+      "id": "kratzen",
+      "text": "Der Bleistift kratzt, stößt am Rand an und hört auf, ohne zu klopfen."
+     },
+     {
+      "id": "blatt",
+      "text": "Ein neues Blatt. Er kratzt weiter. Am Ende klopft es einmal, laut wie ein Specht."
+     },
+     {
+      "id": "nagel",
+      "text": "Zweimal macht Papier auf einem Nagel leise Plopp. Der Burgwart summt und geht."
+     },
+     {
+      "id": "kichern",
+      "text": "Leichte Schritte. Ein Kichern."
+     },
+     {
+      "id": "ritsch",
+      "text": "Ritsch. Dann läuft jemand schnell davon."
+     }
+    ],
+    "falsch": [
+     "Rojda zieht die Nase kraus. So hört man die Klebestellen."
+    ]
+   },
+   "funde": {}
   },
   {
    "id": "r_samt8",

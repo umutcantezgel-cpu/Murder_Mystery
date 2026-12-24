@@ -7,15 +7,25 @@ import '../../stil/stil.dart' show MSchriftFamilie;
 import '../bilderreihe_spiel.dart';
 import 'geraet.dart' show maleHolz, maleSchraube;
 import 'reihe_blaetter.dart';
+import 'reihe_daumen.dart';
 import 'reihe_fotos.dart';
+import 'reihe_kinder.dart';
 import 'reihe_laternen.dart';
+import 'reihe_toene.dart';
 import 'stift.dart';
 
-/// Worauf die Bilder sind: alte Fotos im Schaukasten, gezeichnete Blätter auf einem Tisch, Laternen an einer Stange.
+/// Worauf die Bilder sind: alte Fotos im Schaukasten, gezeichnete Blätter auf einem Tisch, Laternen an einer Stange, Daumen an
+/// Konrads Werkzeugwand, Wachsmalkreide auf dem Boden im Teppichlager. Geräusche
+/// sind Licht im Dunkeln, Tonspuren auf einem Schirm oder Filzstift auf Servietten.
 enum Reihenart {
   fotos(Size(40, 30), Size(43.4, 33.4)),
   blaetter(Size(30, 38), Size(30, 38)),
-  laternen(Size(26, 30), Size(29, 42.4));
+  laternen(Size(26, 30), Size(29, 42.4)),
+  daumen(Size(31.6, 33.6), Size(31.6, 33.6)),
+  kinder(Size(38, 32), Size(38, 32)),
+  dunkel(Size(34, 30), Size(34, 30)),
+  spur(Size(34, 30), Size(34, 30)),
+  tischtuch(Size(34, 30), Size(34, 30));
 
   const Reihenart(this.bild, this.ganz);
 
@@ -88,13 +98,19 @@ abstract final class Reihenmaler {
         _tisch(c, s, r, p);
       case Reihenart.laternen:
         _wintergarten(c, s, r, p);
+      case Reihenart.daumen:
+        Reihendaumen.raum(c, s, r);
+      case Reihenart.kinder:
+        Reihenkinder.raum(c, s, r);
+      case Reihenart.dunkel || Reihenart.spur || Reihenart.tischtuch:
+        Reihentoene.raum(c, s, r, p);
     }
     for (var i = 0; i < p.zahl; i++) {
-      final o = p.zahlBei(i), k = math.max(p.mass, 0.44);
+      final o = p.zahlBei(i), k = math.max(p.mass, 0.74);
       s
         ..metall(kreisPfad(o, 1.75 * k), const Color(0xFFD9AE5C), h: 0.35)
-        ..kreis(o, 1.3 * k, const Color(0xFF3A2A18));
-      _zahl(c, '${i + 1}', o, 2.1 * k, const Color(0xFFF6E3B4));
+        ..kreis(o, 1.42 * k, const Color(0xFF3A2A18));
+      _zahl(c, '${i + 1}', o, 2.6 * k, const Color(0xFFF6E3B4));
     }
   }
 
@@ -199,7 +215,7 @@ abstract final class Reihenmaler {
   }
 
   /// Ein Bild mit allem, was darum herum gehört, um seine Mitte.
-  static void bild(Canvas c, Reihenart art, Reihenbild b, int i, LookDef? Function(String) look) {
+  static void bild(Canvas c, Reihenart art, Reihenbild b, int i, LookDef? Function(String) look, {bool offen = true}) {
     final s = Stift(c, 60 + i), g = art.ganz;
     switch (art) {
       case Reihenart.fotos:
@@ -244,6 +260,12 @@ abstract final class Reihenmaler {
         c.restore();
       case Reihenart.laternen:
         Reihenlaternen.male(c, b.motiv, i);
+      case Reihenart.daumen:
+        Reihendaumen.male(c, b.motiv, i);
+      case Reihenart.kinder:
+        Reihenkinder.male(c, b.motiv, i);
+      case Reihenart.dunkel || Reihenart.spur || Reihenart.tischtuch:
+        Reihentoene.karte(c, art, b, i, offen: offen);
     }
   }
 }

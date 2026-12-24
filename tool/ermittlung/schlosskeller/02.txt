@@ -759,26 +759,11 @@ aylin: Ohne Datum kann ich das nicht einordnen.
 = I can’t file that without a date.
 
 // ------------------------------------------------------------- Rätsel
-@raetsel r_toene art=reihe gibt=f_ablauf
+@raetsel r_toene art=handgriff gibt=f_ablauf
 # Was man im Dunkeln hört
 = What you hear in the dark
 Alle haben etwas gehört, und jeder etwas anderes. Leg die Geräusche in die richtige Reihenfolge.
 = Everybody heard something, and everybody heard something different. Put the sounds in the right order.
-+teile
-Der Knall an der Steckdose
-= The bang from the power strip
-Die Vorratstür quietscht in drei Tönen
-= The storeroom door squeaks in three notes
-Herr Schneider ruft: „Hab ich dich!“
-= Mr. Schneider shouts: “Got you!”
-Getrappel von zwei Paar Füßen
-= The patter of two pairs of feet
-Herr Schneider ruft: „Stehen bleiben!“
-= Mr. Schneider shouts: “Stop right there!”
-Der Kerzenständer scheppert über den Stein
-= The candlestick clatters across the stone
-Ein Schlüsselbund klimpert davon
-= A bunch of keys jingles away
 ? Damir kennt den Anfang, Emine das Ende. Joanna hat die Mitte gezählt.
 = Damir knows the beginning, Emine the end. Joanna counted the middle.
 ? Der Knall kommt zuerst, die Schlüssel kommen zuletzt. Das Getrappel gehört zwischen die beiden Rufe.
@@ -787,6 +772,39 @@ Ein Schlüsselbund klimpert davon
 = Bang, door, first shout, pattering, second shout, clatter, keys.
 ! Du liest es laut vor. Im Saal wird es still. Alle hören es noch einmal, und einer von ihnen hört es zum dritten Mal.
 = You read it aloud. The hall goes quiet. Everyone hears it all over again, and one of them is hearing it for the third time.
+$ handgriff: "hoerfolge"
+$ bild: "tischtuch"
++anfang
+Links geht das Licht aus, rechts geht es wieder an. Dazwischen liegen sieben Geräusche.
+= On the left the lights go out, on the right they come back on. In between there are seven sounds.
++ton stecker
+Der Knall an der Steckdose
+= The bang from the power strip
++ton tuer
+Die Vorratstür quietscht in drei Tönen
+= The storeroom door squeaks in three notes
++ton ruf wer=schneider
+Herr Schneider ruft: „Hab ich dich!“
+= Mr. Schneider shouts: “Got you!”
+! Hab ich dich!
+= Got you!
++ton fuesse
+Getrappel von zwei Paar Füßen
+= The patter of two pairs of feet
++ton halt wer=schneider
+Herr Schneider ruft: „Stehen bleiben!“
+= Mr. Schneider shouts: “Stop right there!”
+! Stehen bleiben!
+= Stop right there!
++ton leuchter
+Der Kerzenständer scheppert über den Stein
+= The candlestick clatters across the stone
++ton schluessel
+Ein Schlüsselbund klimpert davon
+= A bunch of keys jingles away
++daneben
+Damir schüttelt den Kopf, Emine auch. Nur Joanna zählt noch.
+= Damir shakes his head, and so does Emine. Only Joanna is still counting.
 
 @stelle zeugentafel ort=vor_theke wenn=f_ohr_damir,f_ohr_emine,f_ohr_joanna
 # Die Papiertischdecke auf der Theke

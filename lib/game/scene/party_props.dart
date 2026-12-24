@@ -28,15 +28,20 @@ class Anschluss {
 /// Zinne, Laterne und Beet für Hof, Garten, Wehrgang und Außenwelt, dazu
 /// Herd und Truhe für Küche, Halle und Turmzimmer.
 class PartyProps {
-  PartyProps(this.pal);
+  PartyProps(this.pal, {this.kulisse = ''});
 
   final ScenePalette pal;
+
+  /// Kulisse der Akte: In der Burg ist der Kerzenständer aus Eisen und trägt Bienenwachs, im
+  /// Schlosskeller ist er aus Messing mit roten Kerzen.
+  final String kulisse;
 
   static const _white = Color(0xFFFFFFFF);
   static const _porzellan = Color(0xFFEDE8DF);
   static const _brass = Color(0xFFC8A24A);
   static const _stahl = Color(0xFF9AA0A6);
   static const _wachsRot = Color(0xFFB0283A);
+  static const _bienenwachs = Color(0xFFE6C98A);
   static const _teelicht = Color(0xFFFFE2B0);
   static const _schwarz = Color(0xFF000000);
   static const _eisen = Color(0xFF26272B);
@@ -584,15 +589,16 @@ class PartyProps {
 
   void _kerzenstaenderLiegt(IsoPen pen) {
     // Umgestoßen auf dem Steinboden vor der Vorratsraumtür (Kanon: gegenstaende.json, kerzenstaender).
-    pen.c.drawLine(pen.p(0.25, 0.6, 0.04), pen.p(0.75, 0.4, 0.04), pen.stroke(_brass, 3.0));
-    pen.oval(0.22, 0.62, 0.02, 0.09, pen.fill(shade(_brass, -0.15)));
+    final burg = kulisse == 'burg', metall = burg ? shade(_eisen, 0.22) : _brass, wachs = burg ? _bienenwachs : _wachsRot;
+    pen.c.drawLine(pen.p(0.25, 0.6, 0.04), pen.p(0.75, 0.4, 0.04), pen.stroke(metall, 3.0));
+    pen.oval(0.22, 0.62, 0.02, 0.09, pen.fill(shade(metall, -0.15)));
     for (final (u, v) in [(0.62, 0.28), (0.75, 0.42), (0.7, 0.58)]) {
-      pen.c.drawLine(pen.p(0.6, 0.44, 0.04), pen.p(u, v, 0.05), pen.stroke(_brass, 1.6));
-      pen.c.drawLine(pen.p(u, v, 0.05), pen.p(u + 0.12, v - 0.04, 0.05), pen.stroke(_wachsRot, 2.4));
+      pen.c.drawLine(pen.p(0.6, 0.44, 0.04), pen.p(u, v, 0.05), pen.stroke(metall, 1.6));
+      pen.c.drawLine(pen.p(u, v, 0.05), pen.p(u + 0.12, v - 0.04, 0.05), pen.stroke(wachs, burg ? 3 : 2.4));
     }
     // erstarrte Wachstropfen
     for (final (u, v) in [(0.5, 0.7), (0.58, 0.76), (0.44, 0.78)]) {
-      pen.oval(u, v, 0.005, 0.025, pen.fill(_wachsRot));
+      pen.oval(u, v, 0.005, 0.025, pen.fill(wachs));
     }
   }
 

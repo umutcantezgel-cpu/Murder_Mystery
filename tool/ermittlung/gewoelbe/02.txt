@@ -315,24 +315,11 @@ Nass wie ein Badeschwamm. Jemand hat den Stapel mit der falschen Seite nach oben
 Das Flämmchen duckt sich. Dranbleiben!
 = The little flame ducks down. Stay on it!
 
-@raetsel r_toene2 art=reihe
+@raetsel r_toene2 art=handgriff
 # Zwei Minuten im Dunkeln
 = Two minutes in the dark
 Was kam zuerst? Ordne die Geräusche, solange du sie noch im Ohr hast.
 = What came first? Put the sounds in order while they are still in your ears.
-+teile
-Der Knall, und alles ist dunkel
-= The bang, and everything goes dark
-Die Eisentür quietscht zum ersten Mal
-= The iron door squeaks for the first time
-Ein Klimpern, hell, wie Silber auf Blech
-= A clink, bright, like silver on tin
-Eine tiefe Stimme ruft: „Hab ich dich!“
-= A deep voice shouts: “Got you!”
-Ein dumpfer Schlag, dann rollen Dosen
-= A dull thud, then tins roll about
-Ketten rasseln, und darunter quietscht es noch einmal
-= Chains rattle, and underneath them it squeaks once more
 ? Erst wird es dunkel. Dann muss jemand hinein, bevor drinnen etwas klimpern kann.
 = First it goes dark. Then somebody has to go in before anything can clink in there.
 ? Der Ruf kam nach dem Klimpern. Der Schlag kam nach dem Ruf. Die Ketten kamen als Letztes.
@@ -341,6 +328,35 @@ Ketten rasseln, und darunter quietscht es noch einmal
 = Bang, door, clink, shout, thud, chains.
 ! Du sagst es dir leise dreimal vor. Beim dritten Mal wird dir kalt. Das war kein Spiel. Das hat jemand wirklich gerufen.
 = You repeat it to yourself three times under your breath. The third time you turn cold. That was no game. Somebody really shouted that.
+$ handgriff: "hoerfolge"
+$ bild: "dunkel"
+$ vorspiel: true
++anfang
+So lagen sie nicht. Tippe sie an, hör hin, und häng sie wieder richtig auf.
+= That isn’t how they were. Tap them, listen, and hang them up properly again.
++ton knall
+Der Knall, und alles ist dunkel
+= The bang, and everything goes dark
++ton tuer
+Die Eisentür quietscht zum ersten Mal
+= The iron door squeaks for the first time
++ton klimpern
+Ein Klimpern, hell, wie Silber auf Blech
+= A clink, bright, like silver on tin
++ton ruf wer=burgwart
+Eine tiefe Stimme ruft: „Hab ich dich!“
+= A deep voice shouts: “Got you!”
+! Hab ich dich!
+= Got you!
++ton dosen
+Ein dumpfer Schlag, dann rollen Dosen
+= A dull thud, then tins roll about
++ton ketten
+Ketten rasseln, und darunter quietscht es noch einmal
+= Chains rattle, and underneath them it squeaks once more
++daneben
+Nein. So herum hättest du dich weniger erschrocken.
+= No. That way round it would have given you less of a fright.
 
 @raetsel r_erbsen art=handgriff gibt=m_versorgt
 # Erste Hilfe mit Tiefkühlkost
@@ -432,17 +448,18 @@ $ grund: "stein"
 $ licht: "dunkel"
 +ding was=kerze x=80 y=22 gross=1.1 dreh=80
 +ding was=kiesel x=14 y=24 gross=0.8
++ding was=wachslache x=56 y=58 gross=0.95
 +fund flecken was=wachs x=30 y=36 gross=0.9 sicht=lampe
 # Wachsspritzer
 = Splashes of wax
 Eine ganze Reihe, wie von einem Pinsel geschleudert. Jemand hat den Kerzenständer geschwungen, als die Kerzen gerade erst aus waren.
 = A whole row, as if flicked from a brush. Somebody swung the candlestick when the candles had only just gone out.
-+fund absatz was=absatzabdruck x=56 y=58 gross=1.2 sicht=lampe
++fund absatz was=stollenluecke x=56 y=58 gross=1.6 sicht=lampe
 # Der Abdruck eines Absatzes
 = The print of a heel
 Stollenprofil, tief und klar. Das Wachs war noch flüssig, als jemand hineintrat. Auf diesem Stein dauert das nur Sekunden.
 = A studded sole, deep and clear. The wax was still liquid when somebody trod in it. On this stone that only lasts for seconds.
-+fund luecke was=kratzer x=66 y=66 gross=0.4 sicht=lupe
++fund luecke was=glattstelle x=53 y=60 gross=0.8 sicht=lupe
 # Eine Lücke im Profil
 = A gap in the tread
 Am äußeren Rand fehlt ein Stollen. Das Wachs ist dort ganz glatt.

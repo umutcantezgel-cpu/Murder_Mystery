@@ -14,6 +14,7 @@ import '../stil/schriften.dart';
 import '../stil/thema.dart';
 import 'anzeige_skala.dart';
 import 'app_state.dart';
+import 'aufwaermen.dart';
 import 'router.dart';
 import 'tastatur.dart';
 
@@ -83,9 +84,11 @@ class _MordakteAppState extends State<MordakteApp> {
           // Beendet das Handy die App im Hintergrund, öffnet sie danach wieder dieselbe Seite.
           restorationScopeId: 'mordakte',
           routerConfig: _router,
-          builder: (context, child) => SymbolMenue(
-            child: AnzeigeSkala(
-              child: Tastatur(zurueck: _router.routerDelegate.popRoute, child: child ?? const SizedBox.shrink()),
+          builder: (context, child) => Aufwaermen(
+            child: SymbolMenue(
+              child: AnzeigeSkala(
+                child: Tastatur(zurueck: _router.routerDelegate.popRoute, child: child ?? const SizedBox.shrink()),
+              ),
             ),
           ),
         ),

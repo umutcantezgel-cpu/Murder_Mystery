@@ -132,8 +132,10 @@ class Drehbuch:
             return teil
         if zeichen == '!' and teil.typ == 'karte' and any(w == 'handgriff' and 'wenden' in t for _, w, t in b.texte):
             return teil  # die Rückseite einer Karte, auch mehrere Zeilen
+        if zeichen == '!' and teil.typ == 'runde' and any(w == 'handgriff' and 'pantomime' in t for _, w, t in b.texte):
+            return teil  # was geschieht, wenn richtig geraten ist
         if zeichen == '!' and not teil.worte_text('!') and (
-                teil.typ in ('schnipsel', 'person', 'antwort', 'schweigen', 'gast', 'zaehler', 'leitung', 'einstellung', 'zwerg', 'merkmal', 'schritt', 'zutat') or teil.typ == 'moment' and wer
+                teil.typ in ('schnipsel', 'person', 'antwort', 'schweigen', 'gast', 'zaehler', 'leitung', 'einstellung', 'zwerg', 'merkmal', 'schritt', 'zutat', 'ton') or teil.typ == 'moment' and wer
                 or teil.typ == 'ding' and any(w == 'handgriff' and 'geraeusche' in t for _, w, t in b.texte)):
             return teil
         return teil if teil.typ == 'moment' and wer else b
@@ -462,11 +464,29 @@ def handgriff(d, b, felder, kapitel):
             else:
                 szene[t.typ] = zusammen(d, zeilen)
             continue
+        if t.typ == 'ton' and szene['handgriff'] == 'hoerfolge':
+            # `+ton tuer klang=szene_quietschen,klopfen1:0.8`, in der richtigen Reihenfolge, darunter, was es war, mit `! `, was jemand ruft
+            szene.setdefault('bilder', []).append({'id': t.id} | {k: wert(v) for k, v in t.werte.items()} | {'text': zusammen(d, zeilen)} | ({'ruf': zusammen(d, t.worte_text('!'))} if t.worte_text('!') else {}))
+            continue
         if t.typ == 'bild' and szene['handgriff'] == 'bilderreihe':
             # `+bild telefon wer=zobel wasser=0.5 hand=ja`, in der richtigen Reihenfolge, darunter, was man darauf sieht
             szene.setdefault('bilder', []).append({'id': t.id} | {k: wert(v) for k, v in t.werte.items()} | {'text': zusammen(d, zeilen)})
             continue
-        if t.typ in ('anfang', 'daneben') and szene['handgriff'] == 'bilderreihe':
+        if t.typ in ('anfang', 'daneben') and szene['handgriff'] in ('bilderreihe', 'hoerfolge'):
+            if t.typ == 'anfang':
+                szene['anfang'] = zusammen(d, zeilen)
+            else:
+                szene.setdefault('falsch', []).append(zusammen(d, zeilen))
+            continue
+        if t.typ == 'karte' and szene['handgriff'] == 'pantomime':
+            # `+karte salz was=salzstreuer passt=schuetteln` mit `# Salzstreuer`, darunter, wie er schaut, wenn man sie hochhält
+            szene.setdefault('karten', []).append({'id': t.id} | dict(t.werte) | {'name': titel(t)} | ({'falsch': zusammen(d, zeilen)} if zeilen else {}))
+            continue
+        if t.typ == 'runde' and szene['handgriff'] == 'pantomime':
+            # `+runde salz gesten=ohr,schuetteln klang=…`: gesucht ist die Karte `salz`; darunter, worum es geht, mit `! `, was danach geschieht
+            szene.setdefault('runden', []).append({'id': t.id} | dict(t.werte) | ({'text': zusammen(d, zeilen)} if zeilen else {}) | ({'gut': zusammen(d, t.worte_text('!'))} if t.worte_text('!') else {}))
+            continue
+        if t.typ in ('anfang', 'daneben') and szene['handgriff'] == 'pantomime':
             if t.typ == 'anfang':
                 szene['anfang'] = zusammen(d, zeilen)
             else:

@@ -1,0 +1,353 @@
+// „Nebel in drei Minuten“: Bausteine, aus denen lib/auf_sendung/kurzkrimi.dart jeden Tag einen neuen Fall zusammensetzt.
+// Eine Zeile: Art, Angaben, wer es sagt: Deutsch | English. Aufbau und Regeln: LIESMICH.md, „Nebel in drei Minuten“.
+
+// Wer verdächtig sein kann: Kennung, wer ihn spielt, Halbtöne, wie er gehen kann | Name | name
+wer blaha pichler -3 herr stock | Kommerzialrat Blaha | Councillor Blaha
+ist blaha: Blaha. Schrauben, Muttern, Beilagscheiben. Ich habe kein Motiv. Motive kosten Geld. | Blaha. Screws, nuts and washers. I have no motive. Motives cost money.
+ist blaha: Machen Sie es kurz, Herr Kommissar. Meine Zeit ist teuer, und ich zahle sie selbst. | Keep it short, Inspector. My time is expensive, and I am the one paying for it.
+mit schluessel blaha: Meine Schlüssel trage ich alle selbst. Achtundvierzig Stück. Wer einen hergibt, hat bald keinen Keller mehr. | I carry all my keys myself. Forty-eight of them. Give one away, and soon you have no cellar.
+mit wecker blaha: Meine Taschenuhr tickt so laut, damit jeder hört, was er mich gerade kostet. | My pocket watch ticks that loudly so that everyone can hear what he is costing me.
+mit sellerie blaha: Das Knacken ist mein Knie. Der Arzt wollte zwanzig Schilling. Jetzt knackt es eben. | That crack is my knee. The doctor wanted twenty schillings. So now it cracks.
+fort muehle blaha: Ich fahre mein Automobil selbst. Ein Chauffeur würde ja essen. | I drive my own motor car. A chauffeur would only want feeding.
+fort bretter blaha: Ich nehme den Zug. Dritte Klasse. Die vierte haben sie leider abgeschafft. | I take the train. Third class. Unfortunately they have done away with fourth.
+fort hupe blaha: Ich habe ein Fahrrad mit Hupe. Es braucht kein Benzin, nur Leute, die ausweichen. | I have a bicycle with a horn. It needs no petrol, only people who jump aside.
+rein zwei blaha: Ich klopfe zweimal. Öfter nützt nur die Tür ab. | I knock twice. Any more merely wears out the door.
+rein telefon blaha: Ich rufe vorher an und lege auf, bevor jemand abhebt. Dann kostet es nichts. | I telephone first and hang up before anyone answers. That way it is free.
+nein blaha: Bitte, verhaften Sie mich. Aber dann will ich die Nacht mit Frühstück. | Very well, arrest me. But in that case I want breakfast included.
+ja blaha: Es stand da, und es war umsonst! Wissen Sie, was das mit einem Mann wie mir macht? | It was standing there, and it was free! Do you know what that does to a man like me?
+
+wer quendel pichler -1 herr stock | Professor Quendel | Professor Quendel
+ist quendel: Quendel, Pilzkunde. Verzeihung, bin ich hier der Zeuge oder das Opfer? | Quendel, fungi. I beg your pardon, am I the witness here or the victim?
+ist quendel: Guten Abend. Ich wollte eigentlich in die Bibliothek. Vorgestern. | Good evening. I was actually on my way to the library. The day before yesterday.
+mit ballon quendel: Meine Schuhe quietschen, seit ich damit im Moor war. Die Studenten sagen, es sei das Beste an der Vorlesung. | My shoes have squeaked ever since I wore them in the bog. The students say it is the best part of the lecture.
+mit wecker quendel: In dieser Tasche tickt ein Wecker. Er erinnert mich an etwas. Ich weiß nur nicht mehr, woran. | There is an alarm clock ticking in this pocket. It is there to remind me of something. I only wish I knew what.
+mit korken quendel: Das Fläschchen? Pilzauszug. Ich probiere stündlich, ob er noch giftig ist. | The little bottle? Extract of mushroom. I try it every hour to see whether it is still poisonous.
+fort kokos quendel: Ich komme zu Pferd. Es kennt den Weg nach Hause, und einer von uns beiden muss das. | I come on horseback. The horse knows the way home, and one of us has to.
+fort bretter quendel: Ich fahre immer mit dem Zug. Wohin, das entscheidet der Zug. | I always go by train. Where to is up to the train.
+fort muehle quendel: Ein Automobil habe ich, ja. Es hat vorne Moos angesetzt. Sehr schönes Moos. | I do have a motor car, yes. It has grown moss at the front. Very fine moss.
+rein vier quendel: Ich klopfe viermal. Beim ersten Mal weiß ich noch nicht, ob ich es war. | I knock four times. After the first I am never sure whether it was me.
+rein zwei quendel: Zweimal. Ich klopfe zweimal. Oder ist das der Specht? | Twice. I knock twice. Or is that the woodpecker?
+nein quendel: Verhaftet? Wie schön. Dann weiß ich wenigstens, wo ich morgen bin. | Arrested? How nice. Then at least I know where I shall be tomorrow.
+ja quendel: Ach, das war ich? Das erklärt, warum es in meinem Bett liegt. | Oh, was that me? That explains why it is in my bed.
+
+wer josef pichler 1 herr stock | Oberkellner Josef | Josef the head waiter
+ist josef: Man nennt mich Herr Josef. Ich habe Minister bedient und Trinkgelder überlebt. | They call me Herr Josef. I have waited on ministers and survived their tips.
+ist josef: Wünschen der Herr Kommissar zu verhören? Drinnen oder auf der Terrasse? | Would the Inspector care to interrogate? Inside, or on the terrace?
+mit korken josef: Den Flaschenöffner habe ich immer dabei. Es gibt Abende, da ploppt er von allein. | I always have a corkscrew on me. There are evenings when it pops all by itself.
+mit sellerie josef: Vierzig Jahre Verbeugungen, Herr Kommissar. Seither knackt mein Rücken beim Guten Tag. | Forty years of bowing, Inspector. Ever since then my back cracks when I say good evening.
+mit schluessel josef: Schlüssel zum Weinkeller, zum Silber und zum Stammgast. Sie hängen alle an diesem Bund. | The key to the wine cellar, to the silver and to the regular in the corner. All on this ring.
+fort hupe josef: Ich fahre Fahrrad, mit Hupe. Auf einer Hand das Tablett. Man kommt nie aus der Übung. | I ride a bicycle with a horn. Tray on one hand. One must keep in practice.
+fort kokos josef: Man holt mich mit der Kutsche. Ein Pferd, zwei Laternen. Darunter tue ich es nicht. | I am fetched by carriage. One horse, two lanterns. I do not settle for less.
+fort bretter josef: Ich nehme den letzten Zug. Darin sitzen lauter Kellner. Keiner steht für den anderen auf. | I take the last train. It is full of waiters. None of them gets up for the others.
+rein zwei josef: Ich klopfe zweimal, sehr leise. Dann räuspere ich mich. Dann bin ich bereits im Zimmer. | I knock twice, very softly. Then I clear my throat. By then I am already in the room.
+rein telefon josef: Ich lasse vorher läuten. Einmal, am Apparat. Wie sich das gehört. | I ring beforehand. Once, on the telephone. As is proper.
+nein josef: Wie der Herr Kommissar wünschen. Darf es zur falschen Verhaftung ein Glas Wasser sein? | As the Inspector wishes. Might I bring a glass of water with the wrongful arrest?
+ja josef: Vierzig Jahre lang habe ich den Leuten alles gebracht. Einmal wollte ich etwas mitnehmen. | For forty years I have brought people everything. Just once I wanted to take something away.
+
+wer blasl pichler 3 herr dame | Kammersänger Blasl | Blasl the tenor
+ist blasl: Blasl! Tenor! Sie dürfen klatschen. Die anderen dürfen gehen. | Blasl! Tenor! You may applaud. The others may leave.
+ist blasl: Leiser, ich bitte Sie. Meine Stimme schläft noch, und sie wird ungern geweckt. | Lower your voice, I beg you. Mine is still asleep and does not like to be woken.
+mit korken blasl: Alle halbe Stunde ein Schluck Eierlikör. Für die hohen Töne. Die tiefen trinken Bier. | Every half hour a sip of egg liqueur. For the high notes. The low ones drink beer.
+mit ballon blasl: Diese Schuhe sind neu und quietschen auf dem hohen C. Ich behalte sie. | These shoes are new, and they squeak a top C. I am keeping them.
+mit wecker blasl: Ich trage ein Metronom in der Brust. Alle anderen nennen es eine laute Uhr. | I carry a metronome over my heart. Everyone else calls it a loud watch.
+fort kokos blasl: Verehrer haben mir einmal die Pferde ausgespannt. Seither fahre ich nur noch mit Pferd. | Admirers once unhitched my horses. Since then I travel by horse and nothing else.
+fort muehle blasl: Mein Automobil summt ein reines B. Beim Bremsen ein H. Ich bremse selten. | My motor car hums a perfect B flat. When braking, a B. I seldom brake.
+fort hupe blasl: Ich fahre Fahrrad. Aber mit einer Hupe, die Verdi kann. | I ride a bicycle. But with a horn that knows its Verdi.
+rein vier blasl: Ich klopfe viermal. Ta, ta, ta, taa. Man soll wissen, dass jemand Bedeutender kommt. | I knock four times. Da, da, da, daa. People should know that somebody important is coming.
+rein telefon blasl: Ich kündige mich telefonisch an. Meistens weint dann jemand vor Glück. | I announce myself by telephone. As a rule somebody then weeps with joy.
+nein blasl: Man verhaftet mich? Vor Publikum? Warten Sie, ich stelle mich ins Licht. | I am being arrested? In front of an audience? One moment, let me find my light.
+ja blasl: Man hat mich seit Dienstag nicht mehr erkannt! Irgendetwas musste ich tun! | Nobody has recognised me since Tuesday! I had to do something!
+
+wer nemec ferdl 0 herr stock | Briefträger Nemec | Nemec the postman
+ist nemec: Nemec, Post. Ich habe nichts gelesen. Und es stand auch nichts Interessantes drin. | Nemec, postal service. I have not read a thing. And there was nothing interesting in it either.
+ist nemec: Ich trage nur aus, Herr Kommissar. Was drin ist, geht mich erst nachher etwas an. | I only deliver, Inspector. What is inside is none of my business until later.
+mit schluessel nemec: Ich hab für jedes Haustor einen Schlüssel. Man hört mich schon zwei Gassen weiter klimpern. | I've got a key to every front door. You can hear me jingling two streets away.
+mit ballon nemec: Die Dienstschuhe quietschen. Alle. Damit die Hunde wissen, wann es losgeht. | The regulation shoes squeak. All of them. It lets the dogs know when to start.
+mit sellerie nemec: Dritter Stock ohne Lift, sechzehn Jahre lang. Hören Sie das Knie? Das ist Hausnummer vier. | Third floor, no lift, sixteen years. Do you hear the knee? That is number four.
+fort hupe nemec: Dienstrad mit Hupe. Zweimal hupen heißt Brief, dreimal heißt Rechnung. | Regulation bicycle, with a horn. Two hoots for a letter, three for a bill.
+fort bretter nemec: Ich fahr mit dem Postzug. Zwischen den Paketen ist es warm, und keines redet. | I ride on the mail train. It is warm among the parcels, and none of them talks.
+fort muehle nemec: Wir haben jetzt ein Postauto. Es fährt genau so schnell, wie die Leute glauben, dass wir sind. | We have a mail van now. It goes exactly as fast as people think we are.
+rein vier nemec: Ich klopf viermal. Bei dreimal sagen alle, sie hätten nichts gehört. | I knock four times. After three they all say they never heard a thing.
+rein zwei nemec: Zweimal klopfen, dann ein Zettel. Das ist Vorschrift. | Two knocks, then a card through the door. Those are the regulations.
+nein nemec: Eingesperrt? Dann kommt morgen keine Post. Sie wollten es so. | Locked up? Then there is no post tomorrow. That was your choice.
+ja nemec: Es war falsch adressiert! Es stand überhaupt nichts drauf! Da hab ich es zu mir zugestellt. | It was wrongly addressed! There was nothing on it at all! So I delivered it to myself.
+
+wer zobel kovacs -1 dame stock | Frau Hofrat Zobel | Frau Hofrat Zobel
+ist zobel: Zobel. Dreimal verwitwet, jedes Mal pünktlich. Fragen Sie. | Zobel. Widowed three times, punctual every time. Ask away.
+ist zobel: Ich trage Schwarz, Herr Kommissar. Es passt zu allem, was noch kommt. | I wear black, Inspector. It goes with whatever is coming next.
+mit korken zobel: Ein Schlückchen Melissengeist, sooft ich an meinen seligen Mann denke. An alle drei. Es läppert sich. | A drop of herbal spirit whenever I think of my dear late husband. Of all three. It adds up.
+mit wecker zobel: Das ist die Uhr meines Zweiten. Er blieb stehen, sie nicht. | That is my second one's watch. He stopped. It didn't.
+mit schluessel zobel: Drei Männer, drei Häuser. Und alle Schlüssel sind bei mir. | Three husbands, three houses. And I have all the keys.
+fort muehle zobel: Ich fahre das Automobil meines Dritten. Er sitzt nicht mehr so gern darin. | I drive my third one's motor car. He is no longer keen on it.
+fort bretter zobel: Ich nehme den Zug. Im Abteil für Damen. Dort wird über Herren geschwiegen. | I take the train. The ladies' compartment. Nobody mentions gentlemen there.
+fort kokos zobel: Eine Kutsche. Schwarzes Pferd. Es war im Angebot, vom letzten Mal. | A carriage. Black horse. It was going cheap, after the last time.
+rein vier zobel: Ich klopfe viermal. Dreimal für meine Männer, einmal für mich. | I knock four times. Three for my husbands and one for me.
+rein telefon zobel: Ich rufe vorher an. Die Leute möchten sich gern noch verabschieden. | I telephone first. People do like to say their goodbyes.
+nein zobel: Sie irren sich. Das sind drei Männer vor Ihnen auch schon. | You are mistaken. So were three men before you.
+ja zobel: Ich verliere immer alles, Herr Kommissar. Einmal wollte ich etwas behalten. | I always lose everything, Inspector. For once I wanted to keep something.
+
+wer graefin kovacs 0.5 dame stock | Gräfin Kreuzschnabel | Countess Crossbill
+ist graefin: Kreuzschnabel. Uralter Adel. Das Schloss ist vermietet, der Turm auch, und den Titel trage ich auf. | Crossbill. Ancient nobility. The castle is let, so is the tower, and the title I am wearing out.
+ist graefin: Sie dürfen sich setzen, Herr Kommissar. Ich habe nur den einen Stuhl, aber Sie dürfen. | You may be seated, Inspector. I only own the one chair, but you may.
+mit sellerie graefin: Das bin ich. Ich knacke. In unserer Familie knacken alle, seit den Kreuzzügen. | That is me. I crack. Everyone in our family has cracked since the Crusades.
+mit ballon graefin: Es sind Gummischuhe, und sie quietschen. Die echten sind beim Pfandleiher und quietschen dort. | They are galoshes, and they squeak. My real shoes are at the pawnbroker's, squeaking there.
+mit schluessel graefin: Dreihundert Zimmer, dreihundert Schlüssel. Die Zimmer sind weg. Die Schlüssel klimpern noch. | Three hundred rooms, three hundred keys. The rooms are gone. The keys still jingle.
+fort kokos graefin: Eine Kreuzschnabel reitet. Das Pferd gehört dem Milchmann, aber das weiß es nicht. | A Crossbill rides. The horse belongs to the milkman, but it does not know that.
+fort hupe graefin: Ich fahre Rad und hupe. Mein Großvater hatte dafür einen Trompeter. | I cycle, and I honk. My grandfather had a trumpeter for that.
+fort bretter graefin: Ich reise mit der Bahn. Einst hielt der Zug, wo ich wollte. Heute hält er, wo er will. | I travel by rail. Once the train stopped where I wished. Now it stops where it wishes.
+rein zwei graefin: Ich klopfe zweimal. Früher tat das jemand für mich. | I knock twice. There used to be somebody to do it for me.
+rein telefon graefin: Man meldet sich telefonisch an. Ich benutze dafür den Apparat in der Apotheke. | One announces oneself by telephone. I use the one at the chemist's.
+nein graefin: Ein Kerker? Mit Heizung? Sagen Sie das noch einmal. | A dungeon? With heating? Say that again.
+ja graefin: Ich habe es nicht gestohlen. Ich habe es enteignet. Man hat es uns vorgemacht. | I did not steal it. I confiscated it. We were shown how it is done.
+
+wer lamour kovacs 2.5 dame herr | Lola Lamour | Lola Lamour
+ist lamour: Lola Lamour. Sie kennen mich aus dem Kino. Dritte Leiche von links. | Lola Lamour. You know me from the pictures. Third corpse from the left.
+ist lamour: Darf ich weinen, Herr Kommissar? Ich kann es links, rechts und beidseitig. | May I cry, Inspector? I can do left, right and both sides.
+mit korken lamour: Ein Fläschchen Schaumwein. Es ploppt, wenn ich berühmt werde. Ich übe täglich. | A little bottle of sparkling wine. It pops when I become famous. I rehearse daily.
+mit ballon lamour: Lackschuhe. Sie quietschen, wenn sie einen Produzenten sehen. | Patent leather. They squeak whenever they see a producer.
+mit wecker lamour: In der Handtasche tickt mein Wecker. Eine Schauspielerin darf ihren Auftritt nie verschlafen. | That is my alarm clock ticking in the handbag. An actress must never sleep through her entrance.
+fort muehle lamour: Ich fahre einen Sportwagen. Einen halben. Die andere Hälfte gehört der Bank. | I drive a sports car. Half of one. The other half belongs to the bank.
+fort kokos lamour: Zu Pferd natürlich. Mein letzter Film war ein Western. Das Pferd wurde besser besprochen. | On horseback, of course. My last picture was a Western. The horse got the better reviews.
+fort hupe lamour: Ich fahre Roller. Wer nicht hupt, wird nicht angesehen. | I ride a scooter. If you do not honk, nobody looks.
+rein vier lamour: Viermal klopfen und dann eine Pause. Alle sollen sich umdrehen können. | Four knocks, then a pause. Everyone must have time to turn round.
+rein zwei lamour: Zweimal. Klopf, klopf. So stand es im Drehbuch. | Twice. Knock, knock. That is how it was in the script.
+nein lamour: Unschuldig verhaftet! Endlich eine Hauptrolle! | Arrested though innocent! A leading part at last!
+ja lamour: Gut. Ich war es. Haben Sie das im Bild? Soll ich es noch einmal machen, mit Tränen? | Very well. It was me. Did you get that? Shall I do it again, with tears?
+
+wer wondra kovacs -3 herr dame | Frau Wondratschek | Frau Wondratschek
+ist wondra: Wondratschek, Hausmeisterin. Ich weiß alles. Aber mich fragt ja keiner. | Wondratschek, caretaker. I know everything. But nobody ever asks me.
+ist wondra: Füße abputzen, Herr Kommissar! Verhören können Sie nachher auch noch. | Wipe your feet, Inspector! You can interrogate afterwards.
+mit schluessel wondra: Alle Schlüssel vom ganzen Haus. Ich brauch sie nicht. Mir macht jeder freiwillig auf. | All the keys to the whole building. I don't need them. Everyone opens up for me of their own accord.
+mit sellerie wondra: Vier Stiegen, jeden Tag auf den Knien. Seither knacken sie. Es klingt sauber, finden Sie nicht? | Four staircases, on my knees, every day. They have cracked ever since. It sounds clean, don't you think?
+mit korken wondra: Ein Stamperl gegen den Staub. Es ist sehr staubig, Herr Kommissar. | A nip against the dust. It is very dusty, Inspector.
+fort bretter wondra: Mit der Bahn. Ich setz mich hin, wo ich alles seh, und sag den Leuten, wo sie aussteigen. | By rail. I sit where I can see everything and tell people where to get off.
+fort hupe wondra: Ich hab mir vom Buben im zweiten Stock das Rad geborgt. Mit Hupe. Er weiß es noch nicht. | I have borrowed the bicycle from the lad on the second floor. With a horn. He does not know yet.
+fort muehle wondra: Mich nimmt der vom Kohlenhandel mit, im Lastauto. Er hat Angst vor mir. | The coal merchant gives me a lift in his lorry. He is afraid of me.
+rein vier wondra: Viermal, mit der Faust. Dann wissen sie, dass es der Eimer ist und kein Besuch. | Four times, with the fist. Then they know it is the mop bucket and not company.
+rein zwei wondra: Zweimal klopf ich. Beim ersten Mal verstecken sie die Katze. | I knock twice. The first one is when they hide the cat.
+nein wondra: Einsperren wollen Sie mich? Und wer macht dann die Stiege? Sie? | You want to lock me up? And who is going to do the stairs? You?
+ja wondra: Es ist seit Wochen im Weg gestanden! Ich hab nur aufgeräumt. Zu mir hinein. | It had been in the way for weeks! I was only tidying up. Into my place.
+
+wer moll brandl 0 dame herr | Fräulein Moll | Miss Moll
+ist moll: Moll, Klavierstunden. Ich zähle bis vier, und dann fange ich an. | Moll, piano lessons. I count to four, and then I begin.
+ist moll: Bitte nicht so laut, Herr Kommissar. Ich unterrichte Kinder. Ich höre schon genug. | Not so loud, please, Inspector. I teach children. I hear quite enough.
+mit wecker moll: Es tickt, weil ich ein Metronom in der Tasche habe. Ohne Takt gehe ich nicht aus dem Haus. | It is ticking because I have a metronome in my bag. I never leave the house without a beat.
+mit ballon moll: Mein linker Schuh quietscht. Ein Fis. Man gewöhnt sich, aber man verzeiht nicht. | My left shoe squeaks. An F sharp. One gets used to it, but one does not forgive.
+mit sellerie moll: Ich knacke mit den Fingern, bevor ich etwas anfasse. Alle Pianisten tun das. | I crack my fingers before I touch anything. All pianists do.
+fort bretter moll: Ich fahre mit dem Zug. Er hat ein wunderbares Gefühl für Rhythmus und keines für Zeit. | I go by train. It has a marvellous sense of rhythm and none of time.
+fort kokos moll: Zu Pferd. Es geht im Dreivierteltakt. Ich habe es ihm beigebracht. | On horseback. It walks in waltz time. I taught it to.
+fort muehle moll: Ein Schüler hat mir seinen Wagen überlassen. Damit ich ihm die Tonleitern erlasse. | A pupil let me have his car. In return I let him off his scales.
+rein vier moll: Vier Viertel, vier Mal klopfen. Alles andere wäre ein Auftakt. | Four beats to the bar, four knocks. Anything else would be an upbeat.
+rein telefon moll: Ich rufe an und lasse es zwei Takte lang läuten. Dann komme ich. | I telephone and let it ring for two bars. Then I come.
+nein moll: Falsch. Noch einmal von vorn, Herr Kommissar, und diesmal mit beiden Ohren. | Wrong. Once more from the beginning, Inspector, and this time with both ears.
+ja moll: Zwanzig Jahre Fingerübungen! Irgendwann wollen die Finger auch einmal etwas haben. | Twenty years of finger exercises! Sooner or later the fingers want something for themselves.
+
+// Was fehlt: Kennung, Ding, wie oft | Titel | title | was rot dasteht | the red line
+tat torte besteck 2 | Die halbe Torte | Half a Gateau | Eine Kuchengabel. Zweimal. | A cake fork. Twice.
+titel torte ansage: Kommissar Nebel in drei Minuten. Heute: Die halbe Torte. | Inspector Nebel in three minutes. Tonight: Half a Gateau.
+ort torte ansage: Die Konditorei Demmler. In der Auslage steht eine Nusstorte mit sechzehn Stück. Sie ist für den Bürgermeister. | Demmler's cake shop. In the window stands a walnut gateau with sixteen slices. It is for the Mayor.
+fund torte nebel: Acht Stück fehlen, Fips. Genau die Hälfte. Der Täter ist entweder satt oder gerecht. | Eight slices are gone, Fips. Exactly half. Our thief is either full or fair.
+tat papagei handschuh 3 | Der Papagei, der zu viel wusste | The Parrot Who Knew Too Much | Flügel. Dreimal. | Wings. Three times.
+titel papagei ansage: Kommissar Nebel in drei Minuten. Heute: Der Papagei, der zu viel wusste. | Inspector Nebel in three minutes. Tonight: The Parrot Who Knew Too Much.
+ort papagei ansage: Die Kanzlei des Notars Grimm. Im Käfig sitzt Cicero. Er wiederholt alles, was hier besprochen wird. | The office of Grimm the notary. In the cage sits Cicero. He repeats everything that is said here.
+fund papagei nebel: Ein leerer Käfig und eine Feder. Irgendwo in dieser Stadt redet jetzt jemand mit fremder Stimme. | An empty cage and one feather. Somewhere in this city somebody is now talking in someone else's voice.
+tat goldfisch wanne 1 | Der Goldfisch im zweiten Stock | The Goldfish on the Second Floor | Es plätschert. Einmal. | A splash. Just one.
+titel goldfisch ansage: Kommissar Nebel in drei Minuten. Heute: Der Goldfisch im zweiten Stock. | Inspector Nebel in three minutes. Tonight: The Goldfish on the Second Floor.
+ort goldfisch ansage: Das Hotel Metropol. Auf Zimmer zweihundertelf wohnt ein Goldfisch. Er hat bis Sonntag bezahlt. | The Hotel Metropol. In room two hundred and eleven lives a goldfish. He has paid until Sunday.
+fund goldfisch nebel: Das Glas ist da, das Wasser ist da, der Fisch ist fort. Er hat nicht einmal ausgecheckt. | The bowl is here, the water is here, the fish is gone. He did not even check out.
+tat luster kette 2 | Der Luster vom Ballsaal | The Ballroom Chandelier | Eine Kette rasselt. Zweimal. | A chain rattles. Twice.
+titel luster ansage: Kommissar Nebel in drei Minuten. Heute: Der Luster vom Ballsaal. | Inspector Nebel in three minutes. Tonight: The Ballroom Chandelier.
+ort luster ansage: Das Palais Rosenfeld. Unter der Decke hängen vierhundert Kilo Kristall an einer einzigen Kette. | The Rosenfeld Palace. From the ceiling hang four hundred kilos of crystal on a single chain.
+fund luster nebel: Vierhundert Kilo, Fips. Suchen Sie jemanden, der müde aussieht. | Four hundred kilos, Fips. Look for someone who seems tired.
+tat tresor tuer 1 | Der höfliche Einbruch | The Polite Burglary | Eine schwere Tür geht auf. | A heavy door swings open.
+titel tresor ansage: Kommissar Nebel in drei Minuten. Heute: Der höfliche Einbruch. | Inspector Nebel in three minutes. Tonight: The Polite Burglary.
+ort tresor ansage: Das Bankhaus Hirsch und Söhne. Der Tresor ist so dick wie die Direktoren. | The bank of Hirsch and Sons. The safe is as stout as the directors.
+fund tresor nebel: Leer. Bis auf einen Zettel. Darauf steht: Danke, hat gut gepasst. | Empty. Except for a note. It says: Thank you, a perfect fit.
+tat krone kuebel 1 | Die Krone aus Vitrine sieben | The Crown from Case Seven | Glas zerbricht. | Glass breaks.
+titel krone ansage: Kommissar Nebel in drei Minuten. Heute: Die Krone aus Vitrine sieben. | Inspector Nebel in three minutes. Tonight: The Crown from Case Seven.
+ort krone ansage: Das Stadtmuseum. In Vitrine sieben liegt die Krone von König Alarich dem Kurzen. | The City Museum. In case seven lies the crown of King Alaric the Short.
+fund krone nebel: Die Krone ist fort. Der Täter hat sie sicher gleich aufgesetzt. Das tun sie alle. | The crown is gone. The thief will have tried it on at once. They all do.
+tat glocke glocke 1 | Die Glocke von Sankt Anton | The Bell of Saint Anthony's | Die Glocke. Ein einziges Mal. | The bell. Just once.
+titel glocke ansage: Kommissar Nebel in drei Minuten. Heute: Die Glocke von Sankt Anton. | Inspector Nebel in three minutes. Tonight: The Bell of Saint Anthony's.
+ort glocke ansage: Ein Dorf in den Bergen. Die Glocke von Sankt Anton läutet seit dreihundert Jahren zu spät. | A village in the mountains. The bell of Saint Anthony's has been ringing late for three hundred years.
+fund glocke nebel: Der Turm ist leer. Das ganze Dorf hat verschlafen, und niemand hat es bemerkt. | The tower is empty. The entire village has overslept, and nobody has noticed.
+tat schinken lineal 1 | Der Schinken des Generals | The General's Ham | Eine Mausefalle schnappt zu. Daneben. | A mousetrap snaps shut. It misses.
+titel schinken ansage: Kommissar Nebel in drei Minuten. Heute: Der Schinken des Generals. | Inspector Nebel in three minutes. Tonight: The General's Ham.
+ort schinken ansage: Die Speisekammer des Generals von Trotz. Der Schinken hängt neben den Orden und wird öfter geputzt. | The larder of General von Trotz. The ham hangs next to the medals and gets polished more often.
+fund schinken nebel: Ein Haken, eine Mausefalle, kein Schinken. Die Maus war es nicht. Die Maus sitzt da und staunt. | One hook, one mousetrap, no ham. It was not the mouse. The mouse is sitting there, amazed.
+tat ritter besteck 4 | Der Ritter ohne Helm | The Knight without a Helmet | Eine Rüstung scheppert. Viermal. | A suit of armour clatters. Four times.
+titel ritter ansage: Kommissar Nebel in drei Minuten. Heute: Der Ritter ohne Helm. | Inspector Nebel in three minutes. Tonight: The Knight without a Helmet.
+ort ritter ansage: Burg Hohenzugig. Im Gang steht Ritter Kunibert. Er hat seit sechshundert Jahren keinen Schritt getan. | Draughty Castle. In the passage stands Sir Cuthbert. He has not taken a step in six hundred years.
+fund ritter nebel: Der Helm ist fort. Und darunter, Fips, war all die Jahre niemand. | The helmet is gone. And underneath it, Fips, there has been nobody all these years.
+tat saege saege 2s | Die singende Säge | The Singing Saw | Die Säge singt. Einmal, erschrocken. | The saw sings. Once, startled.
+titel saege ansage: Kommissar Nebel in drei Minuten. Heute: Die singende Säge. | Inspector Nebel in three minutes. Tonight: The Singing Saw.
+ort saege ansage: Das Varieté Apollo. In der Garderobe schläft das berühmteste Werkzeug Europas in rotem Samt. | The Apollo Music Hall. In the dressing room the most famous tool in Europe sleeps in red velvet.
+fund saege nebel: Der Koffer ist leer. Fips, gehen Sie in jede Werkstatt, und hören Sie, ob eine weint. | The case is empty. Fips, visit every workshop, and listen for one that weeps.
+tat dach blech 2 | Wer stiehlt ein Dach? | Who Steals a Roof? | Blech. Es wehrt sich. Zweimal. | Sheet metal. It puts up a fight. Twice.
+titel dach ansage: Kommissar Nebel in drei Minuten. Heute: Wer stiehlt ein Dach? | Inspector Nebel in three minutes. Tonight: Who Steals a Roof?
+ort dach ansage: Ein Gartenhäuschen am Stadtrand. Vier Wände, eine Bank, ein Dach aus Blech. | A summerhouse on the edge of town. Four walls, one bench, one tin roof.
+fund dach nebel: Die Wände sind noch da. Man sieht jetzt die Sterne. Das ist kein Trost, Fips, das ist ein Tatort. | The walls are still here. One can see the stars now. That is no consolation, Fips, that is a crime scene.
+tat wanne wanne 2 | Die Badewanne der Baronin | The Baroness's Bathtub | Wasser schwappt. Zweimal. | Water slops. Twice.
+titel wanne ansage: Kommissar Nebel in drei Minuten. Heute: Die Badewanne der Baronin. | Inspector Nebel in three minutes. Tonight: The Baroness's Bathtub.
+ort wanne ansage: Das Badezimmer der Baronin Seif. Eine Wanne auf Löwenfüßen, frisch eingelassen. | The bathroom of Baroness Seif. A tub on lion's feet, freshly drawn.
+fund wanne nebel: Die Wanne ist gestohlen. Das Wasser hat er dagelassen. Es steht im Zimmer herum und weiß nicht, wohin. | The tub has been stolen. He left the water. It is standing about the room with nowhere to go.
+tat orden kette 1 | Der Orden vom Goldenen Schnabel | The Order of the Golden Beak | Eine Ordenskette klirrt. | A chain of office clinks.
+titel orden ansage: Kommissar Nebel in drei Minuten. Heute: Der Orden vom Goldenen Schnabel. | Inspector Nebel in three minutes. Tonight: The Order of the Golden Beak.
+ort orden ansage: Der Verein der Kanarienzüchter. Auf einem Kissen liegt der höchste Orden, den ein Vogel tragen kann. | The Canary Breeders' Society. On a cushion lies the highest order a bird can wear.
+fund orden nebel: Das Kissen ist noch warm. Hier hat jemand geschlafen, Fips. Und dann hat er sich etwas gegönnt. | The cushion is still warm. Someone has been sleeping here, Fips. And then he treated himself.
+tat gulasch tuer 2 | Das Rezept der Frau Swoboda | Frau Swoboda's Recipe | Ein Küchenkasten knarrt. Auf und zu. | A kitchen cupboard creaks. Open and shut.
+titel gulasch ansage: Kommissar Nebel in drei Minuten. Heute: Das Rezept der Frau Swoboda. | Inspector Nebel in three minutes. Tonight: Frau Swoboda's Recipe.
+ort gulasch ansage: Das Gasthaus zur Letzten Laterne. Im Küchenkasten liegt das Rezept für ein Gulasch, das schon Ehen gerettet hat. | The Last Lantern Inn. In the kitchen cupboard lies the recipe for a goulash that has saved marriages.
+fund gulasch nebel: Das Rezept ist verschwunden. Bis wir es haben, isst hier niemand mehr. Ich zuletzt. | The recipe has vanished. Until we have it, nobody eats here any more. Least of all me.
+
+// Wie die Nacht ist: an und aus
+wetter erbsen | Regen, die ganze Nacht. | Rain, all night long. | Der Regen hört auf. | The rain stops.
+wetter kurbel | Wind ums Haus. | Wind around the house. | Der Wind legt sich. | The wind drops.
+wetter zello | Im Kamin brennt noch Feuer. | A fire is still burning in the grate. | Das Feuer geht aus. | The fire goes out.
+
+// Was rot im Manuskript steht: ankommen, hinein, gehen, dabeihaben, eintreten
+rot fort muehle an | Ein Automobil kommt näher. | A motor car draws near.
+rot fort muehle aus | Der Motor geht aus. | The engine stops.
+rot fort bretter an | Ein Zug fährt ein. | A train pulls in.
+rot fort bretter aus | Der Zug steht. | The train stops.
+rot fort kokos 6 | Hufe auf Pflaster. Sechsmal. | Hooves on cobbles. Six times.
+rot fort hupe 2 | Eine Hupe. Zweimal. | A bulb horn. Twice.
+rot rein zwei knoechel 2 | Es klopft. Zweimal. | A knock. Twice.
+rot rein vier knoechel 4 | Es klopft. Viermal. | A knock. Four times.
+rot rein telefon telefon 2s | Das Telefon. Niemand hebt ab. | The telephone. Nobody answers.
+rot gang herr 4 | Feste Schritte. Vier. | Firm steps. Four.
+rot gang dame 4 | Schritte mit Absatz. Vier. | Steps in heels. Four.
+rot gang stock 3 | Ein Stock auf Parkett. Dreimal. | A stick on parquet. Three times.
+rot mit schluessel 2 | Etwas klimpert. Zweimal. | Something jingles. Twice.
+rot mit korken 1 | Ein Korken. Jemand trinkt. | A cork. Someone takes a sip.
+rot mit sellerie 1 | Etwas knackt. Kein Holz. | Something cracks. Not wood.
+rot mit ballon 3 | Es quietscht. Dreimal. | A squeak. Three times.
+rot mit wecker an | Es tickt. | Something is ticking.
+rot mit wecker aus | Das Ticken entfernt sich. | The ticking fades away.
+rot weg herr 2 | Die Schritte entfernen sich. Zwei noch. | The steps move off. Two more.
+rot weg dame 2 | Die Absätze entfernen sich. Zwei noch. | The heels move off. Two more.
+rot weg stock 2 | Der Stock entfernt sich. Zweimal noch. | The stick moves off. Twice more.
+rot kommt herr 3 | {} kommt herein. Drei feste Schritte. | {} comes in. Three firm steps.
+rot kommt dame 3 | {} kommt herein. Drei Schritte mit Absatz. | {} comes in. Three steps in heels.
+rot kommt stock 2 | {} kommt herein, am Stock. Zweimal. | {} comes in, with a stick. Twice.
+rot frei | Etwas fällt um. Nehmen Sie, was Sie wollen. | Something falls over. Use whatever you like.
+
+nacht ansage: Halb zwölf. Alles schläft. Einer nicht. | Half past eleven. Everyone is asleep. Except one.
+nacht ansage: Mitternacht. Die Stunde, in der anständige Leute nichts hören. | Midnight. The hour when decent people hear nothing.
+nacht ansage: Es ist ein Uhr. Der Nachtwächter ist zuverlässig eingeschlafen. | It is one o'clock. The night watchman has dropped off, reliable as ever.
+nacht ansage: Zwanzig nach zwei. Man sieht nichts. Hören Sie gut hin. | Twenty past two. There is nothing to be seen. Listen carefully.
+nacht ansage: Kurz vor Mitternacht. Jemand kommt, der nicht eingeladen ist. | Shortly before midnight. Somebody arrives who was not invited.
+nacht ansage: Drei Uhr früh. Um diese Zeit geht niemand spazieren. Beinahe niemand. | Three in the morning. Nobody goes for a walk at this hour. Almost nobody.
+
+nachher ansage: Dann war es still. Bis zum Frühstück. | Then all was quiet. Until breakfast.
+nachher ansage: Am Morgen fand man die Bescherung. | In the morning they found the mess.
+nachher ansage: Und niemand will etwas gehört haben. Außer Ihnen. | And nobody claims to have heard a thing. Except you.
+nachher ansage: Um sieben Uhr früh trifft der Kommissar ein. Er hat noch nicht gefrühstückt. | At seven in the morning the Inspector arrives. He has not yet had breakfast.
+
+fips fips: Drei Verdächtige, Herr Kommissar. Mehr konnten wir uns nicht leisten. | Three suspects, Inspector. We could not afford any more.
+fips fips: Ich habe alles mitgeschrieben, Herr Kommissar. Auch die Geräusche. | I have written everything down, Inspector. The noises as well.
+fips fips: Der Nachtwächter hat alles gehört. Er dachte, er träumt. | The night watchman heard it all. He thought he was dreaming.
+fips fips: Drei Leute waren in der Nähe. Alle drei haben schlecht geschlafen. | Three people were nearby. All three slept badly.
+fips fips: Die Verdächtigen warten draußen. Einer hat schon nach Kaffee gefragt. | The suspects are waiting outside. One of them has already asked for coffee.
+
+herein nebel: Der Nächste, bitte. | Next, please.
+herein nebel: Kommen Sie herein. Vorsicht, die Stufe lügt. | Do come in. Mind the step, it lies.
+herein nebel: Und wer sind Sie, wenn niemand hinsieht? | And who are you when nobody is looking?
+herein nebel: Setzen Sie sich. Nein, da sitzt schon das Beweisstück. | Take a seat. No, the evidence is sitting there.
+herein nebel: Sie wissen, warum Sie hier sind? Gut. Dann wissen Sie mehr als ich. | Do you know why you are here? Good. Then you know more than I do.
+herein nebel: Nur herein. Ich beiße nicht. Fips manchmal. | Do come in. I don't bite. Fips does, now and then.
+
+fragmit nebel: Und was ist das für ein Geräusch an Ihnen? | And what is that noise about your person?
+fragmit nebel: Einen Augenblick. Was höre ich da? | One moment. What is that I hear?
+fragmit nebel: Sie klingen nach etwas. Wonach? | You sound of something. What is it?
+fragmit nebel: Man hat Sie also schon von Weitem gehört? | So people could hear you from a long way off?
+fragfort nebel: Wie sind Sie hergekommen? | How did you get here?
+fragfort nebel: Und wie kommen Sie nachts durch die Stadt? | And how do you get about the city at night?
+fragfort nebel: Zu Fuß werden Sie ja nicht gekommen sein. | You will hardly have come on foot.
+fragrein nebel: Und wenn Sie jemanden besuchen? Klopfen Sie? | And when you call on someone? Do you knock?
+fragrein nebel: Wie melden Sie sich an, wenn Sie irgendwo hineinwollen? | How do you announce yourself when you want to go in somewhere?
+fragrein nebel: Angenommen, da ist eine Tür. Was tun Sie? | Suppose there is a door. What do you do?
+
+danke nebel: Danke. Bleiben Sie in der Stadt. Es regnet ohnehin überall. | Thank you. Stay in town. It is raining everywhere else.
+danke nebel: Danke. Fips, schreiben Sie auf: verdächtig ehrlich. | Thank you. Fips, make a note: suspiciously honest.
+danke nebel: Aha. Mehr sage ich dazu nicht. Aber ich denke es laut. | I see. I shall say no more. But I am thinking it loudly.
+danke fips: Das klang ehrlich, Herr Kommissar. Soll ich es trotzdem unterstreichen? | That sounded honest, Inspector. Shall I underline it all the same?
+danke fips: Ich glaube jedes Wort. Darum frage ich lieber noch einmal nach. | I believe every word. Which is why I would rather check.
+danke nebel: Gehen Sie langsam hinaus. Ich möchte zuhören. | Leave slowly, please. I should like to listen.
+
+ende ansage: An dieser Stelle fehlt der Schluss. Fräulein Brandl hatte nur eine Kaffeepause Zeit. | At this point the ending is missing. Miss Brandl had only one coffee break to write it.
+ende ansage: Das Funkhaus hat noch vierzig Sekunden und keinen Täter. Das Telefon ist besetzt. | Broadcasting House has forty seconds left and no culprit. The telephone is engaged.
+ende ansage: Wer war es? Im Manuskript steht: Fragen wir den Herrn mit den Geräuschen. | Who did it? The script says: Let us ask the gentleman with the sound effects.
+ende nebel: Ich weiß, wer es war. Ich muss es nur noch erfahren. | I know who did it. I merely have to be told.
+ende nebel: Einer von Ihnen klingt wie gestern Nacht. | One of you sounds like last night.
+
+fragt brandl: Der Schluss? Ich dachte, den machen Sie. | The ending? I thought you were doing that.
+fragt brandl: Suchen Sie sich einen aus. Aber bitte den Richtigen. | Pick one. But do pick the right one.
+fragt ferdl: Ich hätte es auf Band. Aber das wäre geschummelt. | I've got it on tape. But that would be cheating.
+fragt poldi: Sie haben die Nacht gemacht. Dann wissen Sie auch, wer darin herumgegangen ist. | You made the night. So you know who was walking about in it.
+fragt leni: Ich sag nichts. Aber gehört hab ich es auch. | I'm not saying a word. But I heard it too.
+
+haft nebel: Niemand rührt sich. Ich habe die Nacht noch im Ohr. | Nobody move. I still have last night in my ear.
+haft nebel: Fips, schließen Sie die Tür. Und jetzt hören wir alle noch einmal hin. | Fips, close the door. And now we shall all listen once more.
+haft nebel: Das Auge kann man täuschen. Das Ohr war gestern Nacht hellwach. | The eye can be fooled. The ear was wide awake last night.
+haft nebel: Jeder Mensch macht ein Geräusch, wenn er lügt. Es ist immer sein eigenes. | Everyone makes a noise when they lie. It is always their own.
+
+grund herr nebel: Feste Schritte. Kein Absatz, kein Stock. Genau so sind Sie hereingekommen. | Firm steps. No heels, no stick. Exactly the way you came in.
+grund dame nebel: Absätze. Nachts um diese Zeit. Und Sie haben sie noch an. | High heels. At that hour of the night. And you are still wearing them.
+grund stock nebel: Ein Stock auf Parkett. Er steht jetzt neben Ihnen und schaut unschuldig. | A stick on parquet. It is standing next to you now, looking innocent.
+grund schluessel nebel: Es hat geklimpert. Die Schlüssel, bitte. Alle. | Something jingled. The keys, please. All of them.
+grund korken nebel: Mitten im Einbruch hat jemand einen Schluck genommen. Zum Wohl. | In the middle of the burglary somebody took a sip. Your health.
+grund wecker nebel: Es hat getickt. Und es tickt noch immer. Hören Sie? Das sind Sie. | Something was ticking. It still is. Do you hear? That is you.
+grund sellerie nebel: Etwas hat geknackt. Der Boden war es nicht. Der Boden ist aus Marmor. | Something cracked. It was not the floor. The floor is marble.
+grund ballon nebel: Es hat gequietscht. Eine Maus trägt keine Schuhe. | Something squeaked. A mouse does not wear shoes.
+grund muehle nebel: Vor dem Haus lief ein Motor. Und Sie sind nicht zu Fuß gekommen. | There was an engine running outside the house. And you did not come on foot.
+grund bretter nebel: Der Nachtzug hat gehalten. Es ist nur einer ausgestiegen. | The night train stopped. Only one person got off.
+grund kokos nebel: Hufe auf dem Pflaster. Das Pferd hat schon gestanden. | Hooves on the cobbles. The horse has already confessed.
+grund hupe nebel: Wer nachts um diese Zeit hupt, will entweder gehört werden, oder er kann nicht anders. | Anyone who honks at that hour either wants to be heard or cannot help it.
+grund zwei nebel: Zweimal hat es geklopft. Nicht dreimal, nicht viermal. Zweimal. | There were two knocks. Not three, not four. Two.
+grund vier nebel: Viermal hat es geklopft. So klopft nicht jeder. So klopfen Sie. | There were four knocks. Not everyone knocks like that. You do.
+grund telefon nebel: Das Telefon hat geläutet, bevor jemand kam. Ein Einbrecher mit Manieren. | The telephone rang before anyone came. A burglar with manners.
+
+falsch fips: Herr Kommissar, gestern Nacht hat es anders geklungen. Hören Sie noch einmal. | Inspector, it sounded different last night. Listen again.
+falsch fips: Verzeihung, Herr Kommissar. Der Falsche ist gerade beleidigt gegangen. | I beg your pardon, Inspector. The wrong one has just left in a huff.
+falsch fips: Das war knapp daneben, Herr Kommissar. Um genau einen Stuhl. | That was a near miss, Inspector. By exactly one chair.
+falsch nebel: Ich wollte nur sehen, ob alle wach sind. Also noch einmal, und diesmal richtig. | I was only testing whether everyone is awake. Once more, then, and properly this time.
+
+aus ansage: Das war Nebel in drei Minuten. Wir hatten vier. Und nun das Wetter: Es findet statt. | That was Nebel in three minutes. We took four. And now the weather: there will be some.
+aus ansage: Das war Kommissar Nebel. Die Wasserstandsmeldungen entfallen, das Wasser ist noch da. | That was Inspector Nebel. There will be no river levels tonight, the river is still there.
+aus ansage: Der Fall ist gelöst, die Zeit ist um. Es folgen Volkslieder. Wir bitten um Verständnis. | The case is solved, the time is up. Folk songs follow. We apologise.
+aus ansage: Morgen um dieselbe Zeit wieder. Bis dahin schließen Sie bitte ab. | Tomorrow at the same time again. Until then, please lock up.
+aus ansage: Sie hörten ein Verbrechen aus dem Studio drei. Und nun die Zeit: Es ist später, als Sie denken. | You have been listening to a crime from Studio Three. And now the time: it is later than you think.
+aus ansage: Das Funkhaus dankt allen Beteiligten, besonders dem Täter. Gute Nacht. | Broadcasting House thanks all concerned, the culprit in particular. Good night.
+
+// Vor dem roten Licht, je Nummer ein kleines Gespräch
+vor 1 brandl: Drei Minuten. Er will einen ganzen Mord in drei Minuten. | Three minutes. He wants an entire murder in three minutes.
+vor 1 lamprecht: Keinen Mord. Vor dem Wetterbericht bitte nur Diebstahl. | No murder. Before the weather forecast, theft only, please.
+vor 2 lamprecht: Zwischen den Nachrichten und dem Wetter ist ein Loch. Stopfen Sie es. | There is a hole between the news and the weather. Fill it.
+vor 2 poldi: Stopfen kann meine Frau. Wir hier machen Krach. | My wife does the darning. We make noise.
+vor 3 pichler: Ich spiele heute zwei Herren. Der eine kann den anderen nicht leiden. | I am playing two gentlemen tonight. One of them can't stand the other.
+vor 3 kovacs: Das kenn ich. Mir geht es mit Ihnen allein schon so. | I know that feeling. I get it with just the one of you.
+vor 4 ferdl: Das Blatt ist noch warm. Frau Brandl hat es eben erst aus der Maschine gezogen. | The page is still warm. Miss Brandl only just pulled it out of the typewriter.
+vor 4 brandl: Der Schluss fehlt. Fragen Sie nicht. Fragen Sie nachher. | The ending is missing. Don't ask. Ask afterwards.
+vor 5 leni: Wieder ohne Probe? | No rehearsal again?
+vor 5 poldi: Eine Probe wäre ja geschwindelt. In der Nacht weiß auch keiner, was gleich kommt. | A rehearsal would be cheating. At night nobody knows what is coming either.
+vor 6 wessely: Drei Minuten! Ich brauche allein vier, um einen Raum zu betreten. | Three minutes! It takes me four merely to enter a room.
+vor 6 horn: Dann bleiben Sie heute schon drinnen stehen, Herr Kammerschauspieler. | Then you had better be standing inside it already tonight.
+vor 7 ferdl: Wenn heute wieder das Wetter ausfällt, dürfen wir überziehen. | If the weather gets cancelled again tonight, we're allowed to overrun.
+vor 7 lamprecht: Das Wetter fällt nicht aus, Ferdl. Es wird nur nicht angesagt. | The weather does not get cancelled, Ferdl. It merely goes unannounced.
+vor 8 poldi: Merken Sie sich die Nacht. Alles, was Sie da machen, hat jemand getan. | Remember the night. Everything you do there, somebody did.
+vor 8 leni: Und dann sagt jeder, wie er klingt. Die Leute verraten sich so gern. | And then they all tell you what they sound like. People do love to give themselves away.
+
+// Nach dem Wetterbericht
+nach 1 leni: Kurz war es. Aber gestohlen haben sie gut. | It was short. But they stole nicely.
+nach 1 poldi: Ein halber Mord wäre mir lieber gewesen. | I'd have preferred half a murder.
+nach 2 ferdl: Zwei Hörer haben angerufen. Einer hat gestanden. | Two listeners rang up. One of them confessed.
+nach 2 brandl: Den nehm ich morgen. | I'll use him tomorrow.
+nach 3 lamprecht: Vier Minuten und elf Sekunden. Das Wetter lässt sich entschuldigen. | Four minutes and eleven seconds. The weather sends its apologies.
+nach 3 wessely: Ich habe eine Pause gemacht. Sie war sehr gut. | I made a pause. It was a very good one.
+nach 4 leni: Ich hab es bei den Schritten gewusst. | I knew it from the footsteps.
+nach 4 poldi: Du weißt es immer bei den Schritten. | You always know it from the footsteps.
+nach 5 kovacs: Sie haben mich verhaftet. In drei Wochen zum vierten Mal. | I was arrested. For the fourth time in three weeks.
+nach 5 pichler: Sie spielen es aber auch sehr überzeugend. | Well, you do play it very convincingly.
+nach 6 brandl: Morgen wieder. Ich hab noch eine Kaffeepause frei. | Same again tomorrow. I have one coffee break left.
+nach 6 leni: Dann bring ich Kuchen mit. Gegen die Diebstähle. | Then I'll bring cake. Against the thefts.

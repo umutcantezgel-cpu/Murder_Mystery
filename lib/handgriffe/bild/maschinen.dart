@@ -14,6 +14,7 @@ import 'erstehilfe.dart';
 import 'handtuchschwan.dart';
 import 'kaminfeuer.dart';
 import 'kistenstapel.dart';
+import 'neonschild.dart';
 import 'notstrom.dart';
 import 'ritterhelm.dart';
 import 'seilbahn.dart';
@@ -79,6 +80,7 @@ abstract class Maschinenbild {
     'kistenstapel' => Kistenstapel(frei, g),
     'sturmlaken' => Sturmlaken(frei, g),
     'erstehilfe' => ErsteHilfe(frei, g),
+    'neonschild' => Neonschild(frei, g),
     _ => Notstrom(frei, g),
   };
 
@@ -108,6 +110,9 @@ abstract class Maschinenbild {
   /// Wie es klingt, wenn [teil] sitzt oder darauf geklopft wird, und wie weit der Lappen reicht.
   String klang(String teil) => 'stufe';
   double get lappen => 5;
+
+  /// Wie es klingt, wenn man über [teil] fährt.
+  String wischklang(String teil) => 'hand_pinsel';
 
   /// Wie es klingt, wenn [teil] noch nicht dran ist.
   String antwort(String teil) => 'ruettel';

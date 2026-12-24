@@ -117,7 +117,7 @@ class _BeitretenSeiteState extends State<BeitretenSeite> {
             children: [
               ExcludeSemantics(child: Text(l.online_code_feld, style: marke)),
               const SizedBox(height: MMass.s8),
-              CodeFeld(feldKey: const ValueKey('beitreten-code'), controller: _code, enabled: !_laeuft, semantik: l.online_code_feld, onVoll: () => _name.text.trim().isEmpty ? _nameFokus.requestFocus() : FocusScope.of(context).unfocus()),
+              CodeFeld(feldKey: const ValueKey('beitreten-code'), controller: _code, enabled: !_laeuft, semantik: l.online_code_feld, onVoll: () => _name.text.trim().isEmpty ? _nameFokus.requestFocus() : MFokus.loslassen()),
               const SizedBox(height: MMass.s24),
               ExcludeSemantics(child: Text(l.online_name_feld, style: marke)),
               const SizedBox(height: MMass.s8),

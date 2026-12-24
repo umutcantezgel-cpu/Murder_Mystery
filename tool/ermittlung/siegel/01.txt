@@ -927,28 +927,40 @@ Alle sehen auf das Glas. Alle sehen auf den Löffel darin. Der Löffel ist drei�
 = Everyone looks at the glass. Everyone looks at the spoon in it. The spoon is a foot long and made of steel.
 konrad: Ach. Darum schmeckt der Tee heute so solide.
 = Oh. That's why the tea tastes so solid today.
-@raetsel r_daumen art=reihe
+@raetsel r_daumen art=handgriff
 # Fünf Daumen
 = Five thumbs
 Mit jedem Griff wird Konrads Daumen sauberer. Wo war er zuerst, wo zuletzt?
 = Konrad's thumb gets cleaner with everything he touches. Where was he first, and where last?
-+teile
-Am Tankdeckel: pechschwarz und noch nass.
-= On the petrol cap: pitch black and still wet.
-Am Laternenmast: dunkelgrau, am Rand schon blass.
-= On the lamp post: dark grey, fading at the edges.
-Auf der Wassertonne: mittelgrau, daneben der Ring von einem Teeglas.
-= On the water butt: medium grey, beside the ring of a tea glass.
-Auf Pips Wecker: hellgrau, fast nicht zu sehen.
-= On Pip's alarm clock: light grey, hardly visible.
-Am Teeglas: nur noch ein Schatten.
-= On the tea glass: no more than a shadow.
 ? Öl nutzt sich ab. Am Anfang steht der Motor.
 = Oil wears off. The engine comes first.
 ? Von schwarz nach hell. Das Teeglas ist das Letzte.
 = From black to light. The tea glass is last.
 ! Pip schreibt sich die Methode auf. „Daumenkunde“, sagt er ehrfürchtig.
 = Pip writes down the method. “Thumbology,” he says reverently.
+$ handgriff: "bilderreihe"
+$ bild: "daumen"
++anfang
+Pip hat jeden Daumen auf eine Karte gebracht. Sieh dir an, wie viel Öl noch daran ist.
+= Pip has put every thumb on a card. Look at how much oil is left on each.
++bild tank
+Am Tankdeckel: pechschwarz und noch nass.
+= On the petrol cap: pitch black and still wet.
++bild mast
+Am Laternenmast: dunkelgrau, am Rand schon blass.
+= On the lamp post: dark grey, fading at the edges.
++bild tonne
+Auf der Wassertonne: mittelgrau, daneben der Ring von einem Teeglas.
+= On the water butt: medium grey, beside the ring of a tea glass.
++bild wecker
+Auf Pips Wecker: hellgrau, fast nicht zu sehen.
+= On Pip's alarm clock: light grey, hardly visible.
++bild teeglas
+Am Teeglas: nur noch ein Schatten.
+= On the tea glass: no more than a shadow.
++daneben
+Pip schüttelt den Kopf. So herum müsste Konrad unterwegs Öl nachgefüllt haben.
+= Pip shakes his head. That way round, Konrad would have had to top up his oil on the way.
 @fakt f_schluessel ding amRand
 # Der Schraubenschlüssel im Tee
 = The spanner in the tea

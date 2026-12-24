@@ -46,8 +46,10 @@ class Uhrwerk extends Maschinenbild {
   @override
   String klang(String teil) => switch (teil) {
     'kurz' || 'lang' => 'nadel',
-    'blatt' => 'ding_tasse',
-    _ => 'rasten',
+    'blatt' => 'hand_blatt',
+    'federhaus' => 'hand_feder',
+    'schraube1' || 'schraube2' => 'hand_schraube',
+    _ => 'hand_rad',
   };
 
   @override

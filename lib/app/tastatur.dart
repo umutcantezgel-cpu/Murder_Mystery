@@ -1,4 +1,6 @@
 import 'dart:async';
+import 'dart:math' as math;
+
 
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
@@ -140,13 +142,75 @@ class _TastaturState extends State<Tastatur> with WidgetsBindingObserver {
     if (ziel == null || Scrollable.maybeOf(ziel) == null) return;
     final ruhig = MediaQuery.disableAnimationsOf(ziel);
     final dauer = ruhig ? Duration.zero : const Duration(milliseconds: 180);
-    unawaited(Scrollable.ensureVisible(ziel, alignment: 0.5, duration: dauer, curve: Curves.easeOutCubic));
+    // Ist der Eintrag höher als sein Ausschnitt, beginnt man an seiner Kante zu lesen.
+    final platz = r == null || _zuHoch(knoten) == null ? 0.5 : (r == TraversalDirection.up ? 1.0 : 0.0);
+    unawaited(Scrollable.ensureVisible(ziel, alignment: platz, duration: dauer, curve: Curves.easeOutCubic));
+  }
+
+  /// Die Liste um einen Knopf, der höher ist als ihr sichtbarer Ausschnitt (eine aufgeklappte Karte); sonst nichts.
+  static RollGriff? _zuHoch(FocusNode k) {
+    final ort = k.context;
+    if (ort == null || k is FocusScopeNode || MFokus.inSzene(k) || Actions.maybeFind<ActivateIntent>(ort) == null) return null;
+    final liste = RollFlaeche.aktive(ort);
+    return liste != null && liste.enthaelt(ort) && k.rect.height > liste.sichtbar.height ? liste : null;
+  }
+
+  /// Eine Karte, die nicht ins Bild passt, liest man erst zu Ende, dann geht es zum nächsten Knopf.
+  static bool _liestWeiter(FocusNode k, TraversalDirection r) {
+    if (r != TraversalDirection.down && r != TraversalDirection.up) return false;
+    final liste = _zuHoch(k);
+    if (liste == null) return false;
+    final runter = r == TraversalDirection.down, sicht = liste.sichtbar;
+    final fehlt = math.min(runter ? k.rect.bottom - sicht.bottom : sicht.top - k.rect.top, liste.rest(unten: runter));
+    if (fehlt <= 8) return false;
+    final anteil = math.min((fehlt + 16) / sicht.height, 0.55);
+    liste.rolle(runter ? anteil : -anteil);
+    return true;
+  }
+
+  /// Wer den gewählten Knopf beim Lesen aus dem Bild gerollt hat, macht beim nächsten Knopf weiter, der zu sehen ist.
+  static FocusNode? _imBild(FocusNode k, TraversalDirection r) {
+    final ort = k.context;
+    if (ort == null || k is FocusScopeNode || (r != TraversalDirection.down && r != TraversalDirection.up)) return null;
+    final liste = RollFlaeche.aktive(ort);
+    if (liste == null || !liste.enthaelt(ort)) return null;
+    final sicht = liste.sichtbar, runter = r == TraversalDirection.down;
+    if (k.rect.isFinite && (runter ? k.rect.bottom > sicht.top : k.rect.top < sicht.bottom)) return null;
+    FocusNode? bester;
+    for (final x in k.enclosingScope?.traversalDescendants ?? const <FocusNode>[]) {
+      if (x == k || x is FocusScopeNode || x.context == null || !liste.enthaelt(x.context!)) continue;
+      if (!x.rect.isFinite || x.rect.top < sicht.top || x.rect.bottom > sicht.bottom) continue;
+      if (bester == null || (runter ? x.rect.top < bester.rect.top : x.rect.bottom > bester.rect.bottom)) bester = x;
+    }
+    return bester;
+  }
+
+  /// Hat sich die Seite hinter einem offenen Dialog die Wahl geholt, holt der nächste Druck sie nach vorn. Sonst
+  /// bewegten die Pfeile etwas, das niemand sieht, und kein Knopf des Dialogs wäre zu erreichen.
+  static bool _nachVorn() {
+    final ort = primaryFocus?.context;
+    if (ort == null || !ort.mounted || (ModalRoute.of(ort)?.isCurrent ?? true)) return false;
+    Route<dynamic>? oben;
+    Navigator.of(ort).popUntil((seite) {
+      oben = seite;
+      return true;
+    });
+    final vorn = oben is ModalRoute<dynamic> ? (oben! as ModalRoute<dynamic>).subtreeContext : null;
+    if (vorn == null) return false;
+    final bereich = FocusScope.of(vorn);
+    FokusRahmen.waehle(MFokus.hauptknopf(bereich) ?? bereich);
+    return true;
   }
 
   void _gehe(TraversalDirection r) {
     FokusRahmen.zeigen();
     final jetzt = primaryFocus;
-    if (jetzt == null) return;
+    if (jetzt == null || _nachVorn()) return;
+    if (_imBild(jetzt, r) case final naechster?) {
+      FokusRahmen.waehle(naechster);
+      return;
+    }
+    if (_liestWeiter(jetzt, r)) return;
     _richtung = r;
     _gerollt = false;
     // Eine Fläche, die ringsherum selbst auf Tasten hört, liegt nie „darüber“: Sonst landet die Wahl auf ihr statt auf dem
@@ -167,11 +231,14 @@ class _TastaturState extends State<Tastatur> with WidgetsBindingObserver {
           weiter = jetzt.focusInDirection(r);
         }
       }
+      // Ohne einen einzigen Knopf im Bild meldet Flutter trotzdem „gefunden“, nämlich die Seite selbst.
+      if (jetzt is FocusScopeNode && jetzt.focusedChild == null && !_gerollt) weiter = false;
       if (!weiter) {
         if (_hinein(jetzt) case final innen?) {
           innen.requestFocus();
         } else if (ort != null && (r == TraversalDirection.up || r == TraversalDirection.down)) {
-          RollFlaeche.aktive(ort)?.rolle(r == TraversalDirection.down ? 0.55 : -0.55);
+          final runter = r == TraversalDirection.down;
+          RollFlaeche.naechste(ort, jetzt.nearestScope?.context, unten: runter)?.rolle(runter ? 0.55 : -0.55);
         }
       }
     } finally {
@@ -191,7 +258,7 @@ class _TastaturState extends State<Tastatur> with WidgetsBindingObserver {
   void _druecke() {
     final jetzt = primaryFocus;
     final ort = jetzt?.context;
-    if (jetzt == null || ort == null || MAbschnittswechsel.ruht(ort)) return;
+    if (jetzt == null || ort == null || _nachVorn() || MAbschnittswechsel.ruht(ort)) return;
     // Aus einem Textfeld, in das die Schreibmaschine nicht schreiben kann, führt A am Controller zum Hauptknopf.
     if (_imTextfeld) {
       final bereich = jetzt.enclosingScope;
@@ -209,7 +276,7 @@ class _TastaturState extends State<Tastatur> with WidgetsBindingObserver {
 
   void _zurueck() {
     if (_imTextfeld && !Eingabe.pad.value) {
-      primaryFocus?.unfocus();
+      MFokus.loslassen();
     } else {
       unawaited(widget.zurueck());
     }
@@ -227,7 +294,7 @@ class _TastaturState extends State<Tastatur> with WidgetsBindingObserver {
             _SeiteIntent: CallbackAction<_SeiteIntent>(
               onInvoke: (i) {
                 final ort = primaryFocus?.context;
-                if (ort != null) RollFlaeche.aktive(ort)?.rolle(i.anteil);
+                if (ort != null) RollFlaeche.naechste(ort, primaryFocus?.nearestScope?.context, unten: i.anteil > 0)?.rolle(i.anteil);
                 return null;
               },
             ),

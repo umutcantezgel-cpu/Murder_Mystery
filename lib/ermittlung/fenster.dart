@@ -858,15 +858,21 @@ class _BerichtFensterState extends State<BerichtFenster> with SingleTickerProvid
   static final _marke = RegExp(r'\{([a-z0-9_]+)\}');
 
   /// Die erste leere Lücke in der Reihenfolge, in der man liest.
-  String? get _ersteFreie => [
-        for (final satz in widget.stand.kapitel.bericht!.saetze) ..._marke.allMatches(satz).map((m) => m.group(1)!),
-      ].where((k) => widget.stand.eingesetzt(k) == null).firstOrNull;
+  String? get _ersteFreie => _naechsteFreie(null);
+
+  /// Die nächste leere Lücke hinter [nach]: Wer in der Mitte anfängt, soll nicht nach oben gerissen werden.
+  /// Erst wenn dahinter alles voll ist, geht es von vorn weiter.
+  String? _naechsteFreie(String? nach) {
+    final alle = [for (final satz in widget.stand.kapitel.bericht!.saetze) ..._marke.allMatches(satz).map((m) => m.group(1)!)];
+    final ab = nach == null ? 0 : alle.indexOf(nach) + 1;
+    return [...alle.skip(ab), ...alle.take(ab)].where((k) => widget.stand.eingesetzt(k) == null).firstOrNull;
+  }
 
   void _setze(String luecke, int wort) {
     setState(() {
       widget.stand.setzeEin(luecke, wort);
       _meldung = null;
-      _luecke = _ersteFreie;
+      _luecke = _naechsteFreie(luecke);
     });
     _zurLuecke();
   }

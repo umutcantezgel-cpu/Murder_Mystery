@@ -528,6 +528,7 @@ class AltstadtSeiteState extends State<AltstadtSeite> with WidgetsBindingObserve
       child: HandgriffSzene(
         szene: _griff!.szene,
         onFertig: (e) => e.geschafft ? rede(_griff!.danach()) : auf(Auflagenart.keine),
+        onAbgeben: () => rede(_griff!.danach()),
         onZurueck: () => auf(Auflagenart.keine),
       ),
     ),

@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/detektei/akten.dart';
 import 'package:mordakte/game/game_view.dart';
+import 'package:mordakte/l10n/sprache.dart';
 import 'package:mordakte/party/daten.dart';
 import 'package:mordakte/party/dia_session.dart';
 import 'package:mordakte/party/rueckblendebilder.dart';
@@ -12,6 +13,8 @@ import 'package:mordakte/stil/schonung.dart';
 import 'package:mordakte_core/mordakte_core.dart';
 
 import 'hilfe.dart';
+
+String _eng(String s) => s.replaceAll(RegExp(r'\s+'), ' ').trim();
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -40,6 +43,35 @@ void main() {
       }
     }
     expect(befunde, isEmpty, reason: befunde.join('\n'));
+  });
+
+  test('zu jedem Bild gehört ein Absatz, auf Deutsch und auf Englisch', () async {
+    addTearDown(() => sprache.value = 'de');
+    final befunde = <String>[];
+    for (final kennung in ['de', 'en']) {
+      sprache.value = kennung;
+      for (final a in await AktenKatalog.laden()) {
+        final d = await PartyDaten.laden(rootBundle, fall: a.id);
+        if (d.kanon.hatSimulation) continue;
+        for (final pfad in d.kanon.pfade) {
+          final wo = '${d.fall}, $pfad, $kennung', text = neueSitzung(daten: d, pfad: pfad).text('rueckblende.$pfad');
+          final teile = rueckblendeAbsaetze(d, pfad, text), bilder = rueckblendebilder(d, pfad)!.dias.length;
+          if (teile == null || teile.length != bilder) {
+            befunde.add('$wo: ${teile?.length} Absätze zu $bilder Bildern');
+            continue;
+          }
+          if (teile.any((s) => s.isEmpty)) befunde.add('$wo: ein Absatz ist leer');
+          if (_eng(teile.join(' ')) != _eng(text)) befunde.add('$wo: der Text ist nicht vollständig');
+        }
+      }
+    }
+    expect(befunde, isEmpty, reason: befunde.join('\n'));
+  });
+
+  test('ein Bild steht so lange, wie sein Absatz braucht', () {
+    expect(RueckblendeBilder.lesezeit('Kurz.').inMilliseconds, 4500);
+    expect(RueckblendeBilder.lesezeit('a' * 200).inMilliseconds, closeTo(12200, 100));
+    expect(RueckblendeBilder.lesezeit('a' * 2000).inSeconds, 26);
   });
 
   testWidgets('die Bilder laufen von selbst bis zum letzten; mit „Bewegung reduzieren“ nur auf Knopfdruck', (t) async {

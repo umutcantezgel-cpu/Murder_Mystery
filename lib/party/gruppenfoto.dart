@@ -18,7 +18,7 @@ import 'sitzung.dart';
 /// in Reihen in einem Raum ihres Falls, der Detektiv mit der Lupe in der Mitte.
 /// Nur Darstellung nach dem Ende, ohne Eingabe und ohne Ermittlung.
 class GruppenfotoSzene extends WeltSzene implements GefuehrteSzene, SzenenFoto {
-  GruppenfotoSzene(PartyDaten daten, this.rollen, {required this.jubel, this.unterTitel = false}) : super(daten, const _Ende()) {
+  GruppenfotoSzene(PartyDaten daten, this.rollen, {required this.jubel, String taeter = '', this.unterTitel = false}) : taeter = daten.npcKennung[taeter], super(daten, const _Ende()) {
     aufstellung = Fotoaufstellung.finde(raster, daten.szenario.map.rooms, rollen.length);
     final d = aufstellung.detektiv;
     stelleDetektiv(d.dx, d.dy);
@@ -31,6 +31,9 @@ class GruppenfotoSzene extends WeltSzene implements GefuehrteSzene, SzenenFoto {
 
   @override
   final bool jubel;
+
+  @override
+  final String? taeter;
 
   /// Über den Köpfen bleibt Platz für einen Titel.
   final bool unterTitel;
@@ -215,10 +218,10 @@ class _Ende implements KartenQuelle {
 /// Gruppenfoto als Abzug mit weißem Rand. Er entwickelt sich beim Öffnen wie
 /// ein Sofortbild; darunter stehen die Namen am Tisch, Reihe für Reihe wie im Bild.
 class Gruppenfoto extends StatefulWidget {
-  const Gruppenfoto({super.key, required this.daten, required this.rollen, required this.name, required this.jubel, this.rahmenlos = false});
+  const Gruppenfoto({super.key, required this.daten, required this.rollen, required this.name, required this.jubel, this.taeter = '', this.rahmenlos = false});
 
   /// Das Foto des Abends am Tisch und beim Gastgeber.
-  Gruppenfoto.sitzung(PartySitzung s, {super.key, this.rahmenlos = false}) : daten = s.daten, rollen = s.besetzt, name = s.spielerName, jubel = s.ende.richtig;
+  Gruppenfoto.sitzung(PartySitzung s, {super.key, this.rahmenlos = false}) : daten = s.daten, rollen = s.besetzt, name = s.spielerName, jubel = s.ende.richtig, taeter = s.pfad;
 
   final PartyDaten daten;
 
@@ -230,6 +233,9 @@ class Gruppenfoto extends StatefulWidget {
 
   /// Fall gelöst: Alle reißen die Arme hoch, und es regnet Konfetti.
   final bool jubel;
+
+  /// Wer es war (Kanon-Kennung), leer solange es offen ist.
+  final String taeter;
 
   /// Nur das Bild, so groß wie der Platz, ohne Abzug und Namen (Schlussbild des Abends).
   final bool rahmenlos;
@@ -259,7 +265,7 @@ class _GruppenfotoState extends State<Gruppenfoto> {
     super.didChangeDependencies();
     final rollen = [for (final r in widget.rollen) if (widget.daten.npcKennung.containsKey(r)) r];
     if (rollen.isEmpty) return;
-    (_szene ??= GruppenfotoSzene(widget.daten, rollen, jubel: widget.jubel, unterTitel: widget.rahmenlos)).bewegungReduziert = MediaQuery.disableAnimationsOf(context);
+    (_szene ??= GruppenfotoSzene(widget.daten, rollen, jubel: widget.jubel, taeter: widget.taeter, unterTitel: widget.rahmenlos)).bewegungReduziert = MediaQuery.disableAnimationsOf(context);
   }
 
   @override

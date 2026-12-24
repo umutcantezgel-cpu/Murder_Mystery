@@ -261,6 +261,28 @@ class AkteStil {
     sigel: 'RK',
   );
 
+  /// Das falsche Alibi: Ziegelrot wie ein Bühnenvorhang, dazu das Türkis der verdeckten Karten.
+  static const alibi = AkteStil(
+    id: 'alibi',
+    akzent: Color(0xFFFFCB6B),
+    akzentHell: Color(0xFFFFE6B0),
+    hintergrund: Color(0xFF85372C),
+    nacht: Color(0xFF1A0B0A),
+    signal: Color(0xFF177C79),
+    sigel: 'FL',
+  );
+
+  /// Der Augenzeuge: Nachtblau über den Gleisen, dazu das warme Licht aus den Zugfenstern.
+  static const augenzeuge = AkteStil(
+    id: 'augenzeuge',
+    akzent: Color(0xFFFFC766),
+    akzentHell: Color(0xFFFFE7B4),
+    hintergrund: Color(0xFF243766),
+    nacht: Color(0xFF080C1B),
+    signal: Color(0xFFC8402F),
+    sigel: 'AZ',
+  );
+
   /// Der Laternenbote: Papier unter einer Straßenlaterne, ringsum blaue Stunde.
   static const zeitung = AkteStil(
     id: 'zeitung',
@@ -400,6 +422,8 @@ class AkteStil {
         'buero' => buero,
         'kabinett' => kabinett,
         'zeitung' => zeitung,
+        'alibi' => alibi,
+        'augenzeuge' => augenzeuge,
         _ => kerzenmessing,
       };
 

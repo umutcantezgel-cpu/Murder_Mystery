@@ -83,6 +83,23 @@ class RundenKapitel {
   static const puppenhaus = 'puppenhaus';
   factory RundenKapitel.puppen() => RundenKapitel(id: puppenhaus, lauf: Ermittlungsrunde.neuerLauf(), mitgenommen: const {}, merker: const {});
 
+  /// Eine Folge von „Auf Sendung“, an der alle zusammen die Geräusche machen.
+  static const _funk = 'sendung:';
+  static String sendungId(int nr) => '$_funk$nr';
+  static int? sendungAus(String? id) => id != null && id.startsWith(_funk) ? int.tryParse(id.substring(_funk.length)) : null;
+  factory RundenKapitel.sendung(int nr) => RundenKapitel(id: sendungId(nr), lauf: Ermittlungsrunde.neuerLauf(), mitgenommen: const {}, merker: const {});
+
+  /// „Das falsche Alibi“, jeder am eigenen Gerät.
+  static const alibi = 'alibi';
+  factory RundenKapitel.amTisch() => RundenKapitel(id: alibi, lauf: Ermittlungsrunde.neuerLauf(), mitgenommen: const {}, merker: const {});
+
+  /// „Der Augenzeuge“, jeder am eigenen Gerät.
+  static const augenzeuge = 'augenzeuge';
+  factory RundenKapitel.amBahnuebergang() => RundenKapitel(id: augenzeuge, lauf: Ermittlungsrunde.neuerLauf(), mitgenommen: const {}, merker: const {});
+
+  /// So viele passen hinein.
+  static int plaetze(String? id) => id == alibi || id == augenzeuge ? 8 : 4;
+
   /// Die Akte, die verhandelt wird, sonst `null`.
   String? get gericht => gerichtAus(id);
 
@@ -92,7 +109,7 @@ class RundenKapitel {
 /// Ein Wurf entscheidet, wenn die Runde sich nicht einig ist.
 typedef Streitwurf = ({String ereignis, Map<String, int> augen, String option});
 
-/// Zwei bis vier Leute, die ein Kapitel zusammen spielen, jeder am eigenen Gerät.
+/// Leute, die zusammen spielen, jeder am eigenen Gerät: ein Kapitel zu viert, „Das falsche Alibi“ zu acht.
 /// Lebt über Seiten und Kapitel hinweg; [laufend] ist die Runde dieses Geräts.
 class Ermittlungsrunde extends ChangeNotifier {
   Ermittlungsrunde(this.gruppe, {required String name, required LookDef look, math.Random? zufall})
@@ -184,6 +201,7 @@ class Ermittlungsrunde extends ChangeNotifier {
   /// Schlägt für alle ein Kapitel auf.
   void beginne(RundenKapitel k) {
     kapitel = k;
+    gruppe.maxLeute = RundenKapitel.plaetze(k.id);
     _sende({'los': k.alsJson()});
     beiKapitel?.call(k);
     notifyListeners();
@@ -260,6 +278,7 @@ class Ermittlungsrunde extends ChangeNotifier {
     beiKommen = null;
     beiGehen = null;
     beiZuruf = null;
+    beiWink = null;
     _frage = null;
     _abgleich?.schliessen();
     _abgleich = null;
@@ -273,6 +292,10 @@ class Ermittlungsrunde extends ChangeNotifier {
 
   Json? get abgleichStand => _abgleich?.alsJson();
   bool verbundenMit(ErmittlungsStand stand) => _abgleich?.stand == stand;
+
+  /// Was im Funkhaus geschieht (`lib/auf_sendung/runde.dart`); nur für Geräte im selben Lauf.
+  void Function(String von, Json m)? beiFunk;
+  void funke(Json m) => _sende({'l': kapitel?.lauf, 'f': m});
 
   // --- Wo und was ----------------------------------------------------------------
 
@@ -337,6 +360,12 @@ class Ermittlungsrunde extends ChangeNotifier {
 
   Zuruf? eigenerZuruf;
   DateTime eigenerZurufSeit = DateTime.fromMillisecondsSinceEpoch(0);
+
+  /// Schickt etwas, das nur jetzt zählt, zum Beispiel einen Strich, der gerade entsteht. Geht es verloren, fehlt es niemandem.
+  void winke(Object? was) => _sende({'l': kapitel?.lauf, 'wink': was});
+
+  /// Ein Wink von jemand anderem aus demselben Spiel.
+  void Function(String von, Object? was)? beiWink;
 
   /// Zeigt den anderen eine Stelle auf dem Boden.
   void zeige(double x, double y) {
@@ -506,6 +535,8 @@ class Ermittlungsrunde extends ChangeNotifier {
       _zuege!.empfange(von, z.cast<String, Object?>());
       if (neu) notifyListeners();
     }
+    if (p['f'] case final Map<Object?, Object?> f when p['l'] == kapitel?.lauf) beiFunk?.call(von, f.cast<String, Object?>());
+    if (p.containsKey('wink') && p['l'] == kapitel?.lauf) beiWink?.call(von, p['wink']);
     if (p['wuerfle'] case final String e when _leitet && _frage?.id == e) _wuerfle(_frage!);
     if (p['wurf'] case {'e': final String e, 'w': final Map<Object?, Object?> w, 'o': final String o}) {
       _zeigeWurf((ereignis: e, augen: w.cast<String, int>(), option: o));

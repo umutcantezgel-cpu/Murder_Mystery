@@ -180,10 +180,14 @@ def griffzeilen(k):
         for x in [*h.get('funde', ()), *h.get('dinge', ()), *h.get('stellen', ()), *h.get('ziele', ()), *h.get('abdruecke', ()), *([h['versteck']] if isinstance(h.get('versteck'), dict) else ())]:
             if isinstance(x, dict) and x.get('text'):
                 yield 'fund', '', x['text']
-        for x in [*h.get('blicke', ()), *h.get('paare', ()), *h.get('zaehler', ()), *({'text': x.get('raus')} for x in h.get('zaehler', ())), *h.get('buechsen', ()), {'text': h.get('ausgerollt')}, {'text': h.get('wechsel')}, {'text': h.get('kurbel')}, *({'text': h.get(w)} for w in ('hoert', 'pfeift', 'nochmal', 'verschuettet')), *h.get('tassen', ()), *((*h.get('zeichen', ()), *({'text': z} for z in h.get('funde', ()))) if h.get('handgriff') == 'bilderschrift' else ()), *({'text': t} for w in ('brenzlig', 'kleiner', 'rutscht', 'knall') for t in h.get(w, ())), *h.get('weg', ()), *h.get('verbraucher', ()), *h.get('uhren', ()), *h.get('rollen', ()), *h.get('bilder', ()), *([{'text': h.get('bricht')}, *({'text': z} for z in h.get('zeilen', ()))] if h.get('handgriff') == 'streifen' else ()), {'text': h.get('allein')}, *([{'text': h.get('ruf')}, *({'text': f} for f in h.get('falsch', ()))] if h.get('handgriff') in ('waage', 'bilderreihe', 'streifen') else ()), *({'text': x.get('vor')} for x in h.get('uhren', ())), {'text': h.get('hastig')}, {'text': h.get('anfang')}, *h.get('schritte', ()), *({'text': x.get(w)} for x in h.get('schritte', ()) for w in ('gut', 'frueh')), *h.get('rufe', ()), *h.get('tipps', ()), *({'text': t} for t in (h.get('zufrueh') or {}).values()), *({'text': x.get('gut')} for x in h.get('merkmale', ())), *({'text': f} for f in (h.get('falsch', ()) if h.get('handgriff') == 'kurve' else ())), *h.get('zwerge', ()), *({'text': z.get('gut')} for z in h.get('zwerge', ())), *({'text': f} for f in (h.get('falsch', ()) if h.get('handgriff') == 'zwerge' else ())), *h.get('einstellungen', ()), *({'text': e.get('gut')} for e in h.get('einstellungen', ())), *({'text': z} for z in (h.get('schnitt') if isinstance(h.get('schnitt'), list) else ())), *({'text': z} for z in (h.get('falsch') if isinstance(h.get('falsch'), list) else ())),
+        for x in [*h.get('blicke', ()), *h.get('paare', ()), *h.get('zaehler', ()), *({'text': x.get('raus')} for x in h.get('zaehler', ())), *h.get('buechsen', ()), {'text': h.get('ausgerollt')}, {'text': h.get('wechsel')}, {'text': h.get('kurbel')}, *({'text': h.get(w)} for w in ('hoert', 'pfeift', 'nochmal', 'verschuettet')), *h.get('tassen', ()), *((*h.get('zeichen', ()), *({'text': z} for z in h.get('funde', ()))) if h.get('handgriff') == 'bilderschrift' else ()), *({'text': t} for w in ('brenzlig', 'kleiner', 'rutscht', 'knall') for t in h.get(w, ())), *h.get('weg', ()), *h.get('verbraucher', ()), *h.get('uhren', ()), *h.get('rollen', ()), *h.get('bilder', ()), *([{'text': h.get('bricht')}, *({'text': z} for z in h.get('zeilen', ()))] if h.get('handgriff') == 'streifen' else ()), {'text': h.get('allein')}, *(({'text': x.get(w)} for k, w in (('runden', 'text'), ('runden', 'gut'), ('karten', 'falsch')) for x in h.get(k, ())) if h.get('handgriff') == 'pantomime' else ()), *([{'text': h.get('ruf')}, *({'text': f} for f in h.get('falsch', ()))] if h.get('handgriff') in ('waage', 'bilderreihe', 'hoerfolge', 'streifen', 'pantomime') else ()), *({'text': x.get('vor')} for x in h.get('uhren', ())), {'text': h.get('hastig')}, {'text': h.get('anfang')}, *(x for x in h.get('schritte', ()) if h.get('handgriff') not in ('befragen', 'klopfen', 'sterne', 'blinken')), *({'text': x.get(w)} for x in h.get('schritte', ()) for w in ('gut', 'frueh')), *h.get('rufe', ()), *h.get('tipps', ()), *({'text': t} for t in (h.get('zufrueh') or {}).values()), *({'text': x.get('gut')} for x in h.get('merkmale', ())), *({'text': f} for f in (h.get('falsch', ()) if h.get('handgriff') == 'kurve' else ())), *h.get('zwerge', ()), *({'text': z.get('gut')} for z in h.get('zwerge', ())), *({'text': f} for f in (h.get('falsch', ()) if h.get('handgriff') == 'zwerge' else ())), *h.get('einstellungen', ()), *({'text': e.get('gut')} for e in h.get('einstellungen', ())), *({'text': z} for z in (h.get('schnitt') if isinstance(h.get('schnitt'), list) else ())), *({'text': z} for z in (h.get('falsch') if isinstance(h.get('falsch'), list) else ())),
                   *({'text': x.get(w)} for x in h.get('leitungen', ()) for w in ('ruf', 'gut')), *({'text': x.get('falsch')} for x in h.get('anschluesse', ()))]:
             if isinstance(x, dict) and x.get('text'):
                 yield 'fund', '', x['text']
+        # In einer Hörfolge ruft jemand selbst, und zwar jedes Mal, wenn man das Geräusch antippt.
+        for x in h.get('bilder', ()):
+            if x.get('ruf'):
+                yield 'rede', x.get('wer', ''), x['ruf']
         for x in h.get('kinder', ()):
             if isinstance(x, dict) and x.get('antwort'):
                 yield 'fund', '', x['antwort']
@@ -421,6 +425,14 @@ def sendezeilen(repo):
     for z in zeilen('uebung.txt'):
         wer, text = ('ferdl', z.split(' | ', 1)[1].split(' | ')[KURZ != 'de'].strip()) if z.startswith('ruf ') else satz(re.sub(r'^(?:lob \d+|daneben|aus) ', '', z))
         aus['sendung_uebung'].append((wer, text, leute[wer]))
+    aus['sendung_kurz'], rollen = [], {**studio, 'nebel': leute['nebel'], 'fips': leute['fips'], 'ansage': [*studio['lamprecht'][:2], 'sender']}
+    for z in zeilen('kurz.txt'):
+        w = z.split(' ')
+        if w[0] == 'wer':
+            rollen[w[1]] = [studio[w[2]][0], studio[w[2]][1] + float(w[3]), 'sender']
+        elif w[0] not in ('tat', 'wetter', 'rot'):
+            wer, text = satz(re.sub(r'^[^:]* (?=\S+:)', '', z))
+            aus['sendung_kurz'].append((wer, text, rollen[wer]))
     for f in sorted(ordner.glob('[0-9][0-9].txt')):
         rollen, liste_ = dict(studio), []
         for z in zeilen(f.name):

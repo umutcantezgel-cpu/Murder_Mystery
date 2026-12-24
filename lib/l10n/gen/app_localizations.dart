@@ -3319,6 +3319,12 @@ abstract class L {
   /// **'Gründlich suchen · +2 auf den Wurf · 2 Nachtminuten mehr'**
   String get party_zug_gruendlich;
 
+  /// No description provided for @party_zug_gruendlich_selbst.
+  ///
+  /// In de, this message translates to:
+  /// **'Gründlich suchen · ein Tipp frei oder +2 auf den Wurf · 2 Nachtminuten mehr'**
+  String get party_zug_gruendlich_selbst;
+
   /// No description provided for @party_zug_wuerfel.
   ///
   /// In de, this message translates to:
@@ -3468,6 +3474,12 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Geht der Wurf schief, versuchst du es hier noch einmal.'**
   String get party_zug_wahl_bindung;
+
+  /// No description provided for @party_zug_wahl_selbst.
+  ///
+  /// In de, this message translates to:
+  /// **'Gleich versuchst du es selbst oder lässt die Würfel entscheiden.'**
+  String get party_zug_wahl_selbst;
 
   /// No description provided for @logo_stamp.
   ///
@@ -10837,6 +10849,36 @@ abstract class L {
   /// **'Tipp'**
   String get handgriff_tipp;
 
+  /// Handgriff: nach vielen Tipps die Aufgabe abgeben
+  ///
+  /// In de, this message translates to:
+  /// **'Soll jemand anders ran?'**
+  String get handgriff_abgeben_titel;
+
+  /// Handgriff: nach vielen Tipps die Aufgabe abgeben
+  ///
+  /// In de, this message translates to:
+  /// **'Niemand muss alles selbst können. Jemand mit ruhiger Hand erledigt das, und die Geschichte geht weiter.'**
+  String get handgriff_abgeben_text;
+
+  /// Handgriff: nach drei misslungenen Versuchen beim Schleichen
+  ///
+  /// In de, this message translates to:
+  /// **'Niemand muss alles selbst können. Jemand mit leiseren Schuhen geht für dich, und du erfährst jedes Wort.'**
+  String get handgriff_abgeben_leise;
+
+  /// Handgriff: nach vielen Tipps die Aufgabe abgeben
+  ///
+  /// In de, this message translates to:
+  /// **'Ja, bitte'**
+  String get handgriff_abgeben_ja;
+
+  /// Handgriff: nach vielen Tipps die Aufgabe abgeben
+  ///
+  /// In de, this message translates to:
+  /// **'Ich mache weiter'**
+  String get handgriff_abgeben_nein;
+
   /// Handgriff: Szene verlassen, ohne sie zu lösen
   ///
   /// In de, this message translates to:
@@ -15226,7 +15268,7 @@ abstract class L {
   /// No description provided for @gemeinsam_voll.
   ///
   /// In de, this message translates to:
-  /// **'Die Runde ist voll. Mehr als vier Leute passen nicht in ein Kapitel.'**
+  /// **'Die Runde ist voll. In ein Kapitel passen vier Leute, an den Tisch mit dem falschen Alibi acht.'**
   String get gemeinsam_voll;
 
   /// No description provided for @gemeinsam_warte_kapitel.
@@ -17957,6 +17999,96 @@ abstract class L {
   /// **'Schau sie noch einmal in Ruhe durch. Es stimmt alles.'**
   String get handgriff_bilder_tipp_fertig;
 
+  /// Handgriff Pantomime (erraten, was jemand stumm zeigt)
+  ///
+  /// In de, this message translates to:
+  /// **'Errate, was hier jemand ohne Worte zeigt.'**
+  String get handgriff_pantomime_auftrag;
+
+  /// Handgriff Pantomime (erraten, was jemand stumm zeigt)
+  ///
+  /// In de, this message translates to:
+  /// **'Schau genau hin und halte dann die passende Karte hoch. Die Schilder am Tisch zeigen eine Geste noch einmal.'**
+  String get handgriff_pantomime_hilfe;
+
+  /// Handgriff Pantomime (erraten, was jemand stumm zeigt)
+  ///
+  /// In de, this message translates to:
+  /// **'Bitte Ruhe'**
+  String get handgriff_pantomime_ruhe;
+
+  /// Handgriff Pantomime (erraten, was jemand stumm zeigt)
+  ///
+  /// In de, this message translates to:
+  /// **'{nummer} von {von}'**
+  String handgriff_pantomime_stand(int nummer, int von);
+
+  /// Handgriff Pantomime (erraten, was jemand stumm zeigt)
+  ///
+  /// In de, this message translates to:
+  /// **'Energisches Kopfschütteln. Das ist es überhaupt nicht.'**
+  String get handgriff_pantomime_falsch;
+
+  /// Handgriff Pantomime (erraten, was jemand stumm zeigt)
+  ///
+  /// In de, this message translates to:
+  /// **'Eine flache Hand wackelt. Ein Teil stimmt, aber eben nicht alles.'**
+  String get handgriff_pantomime_knapp;
+
+  /// Handgriff Pantomime (erraten, was jemand stumm zeigt)
+  ///
+  /// In de, this message translates to:
+  /// **'Achte vor allem auf diese Geste.'**
+  String get handgriff_pantomime_tipp_geste;
+
+  /// Handgriff Pantomime (erraten, was jemand stumm zeigt)
+  ///
+  /// In de, this message translates to:
+  /// **'Diese Karten passen am wenigsten. Leg sie weg.'**
+  String get handgriff_pantomime_tipp_weniger;
+
+  /// Handgriff Pantomime (erraten, was jemand stumm zeigt)
+  ///
+  /// In de, this message translates to:
+  /// **'Halte diese Karte hoch.'**
+  String get handgriff_pantomime_tipp_karte;
+
+  /// Handgriff Hörfolge (Geräusche ordnen)
+  ///
+  /// In de, this message translates to:
+  /// **'Tippe ein Geräusch an, um es zu hören. Dann zieh es an seinen Platz.'**
+  String get handgriff_toene_hilfe;
+
+  /// Handgriff Hörfolge (Geräusche ordnen)
+  ///
+  /// In de, this message translates to:
+  /// **'Hör genau zu. Gleich liegt alles durcheinander.'**
+  String get handgriff_toene_vorspiel;
+
+  /// Handgriff Hörfolge (Geräusche ordnen)
+  ///
+  /// In de, this message translates to:
+  /// **'Abspielen'**
+  String get handgriff_toene_abspielen;
+
+  /// Handgriff Hörfolge (Geräusche ordnen)
+  ///
+  /// In de, this message translates to:
+  /// **'{zahl, plural, =0{Schon das erste Geräusch stimmt nicht.} =1{Das erste Geräusch stimmt. Danach stolpert es.} other{Die ersten {zahl} stimmen. Danach stolpert es.}}'**
+  String handgriff_toene_falsch(int zahl);
+
+  /// Handgriff Hörfolge (Geräusche ordnen)
+  ///
+  /// In de, this message translates to:
+  /// **'Dieses Geräusch kommt an Stelle {platz}.'**
+  String handgriff_toene_tipp(int platz);
+
+  /// Handgriff Hörfolge (Geräusche ordnen)
+  ///
+  /// In de, this message translates to:
+  /// **'Es stimmt alles. Spiel es ab.'**
+  String get handgriff_toene_tipp_fertig;
+
   /// Handgriff Streifen (Papier zusammenfügen)
   ///
   /// In de, this message translates to:
@@ -19198,6 +19330,12 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Klicke auf ein Möbel und ziehe es an seinen neuen Platz. Neues ziehst du aus der Schublade ins Zimmer.'**
   String get buero_hilfe_tasten;
+
+  /// No description provided for @buero_hilfe_pad.
+  ///
+  /// In de, this message translates to:
+  /// **'A nimmt ein Möbel und stellt es ab, Y färbt es um. X führt in die Schublade, B zurück ins Zimmer.'**
+  String get buero_hilfe_pad;
 
   /// No description provided for @buero_woher.
   ///
@@ -21131,6 +21269,582 @@ abstract class L {
   /// **'„{titel}“, der Roman aus dem Laternenboten, hat bei mir diesen Schluss: {schluss}. Und bei dir?'**
   String zeitung_roman_teilen(String titel, String schluss);
 
+  /// No description provided for @alibi_titel.
+  ///
+  /// In de, this message translates to:
+  /// **'Das falsche Alibi'**
+  String get alibi_titel;
+
+  /// No description provided for @alibi_unter.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle waren dabei, bis auf eine Person. Drei bis acht Leute, ein Gerät, zehn Minuten.'**
+  String get alibi_unter;
+
+  /// No description provided for @alibi_marke.
+  ///
+  /// In de, this message translates to:
+  /// **'Schnelles Spiel für die Runde'**
+  String get alibi_marke;
+
+  /// No description provided for @alibi_spielen.
+  ///
+  /// In de, this message translates to:
+  /// **'An den Tisch'**
+  String get alibi_spielen;
+
+  /// No description provided for @alibi_plakat_stand.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =1{1 Mal gespielt} other{{n} Mal gespielt}}'**
+  String alibi_plakat_stand(int n);
+
+  /// No description provided for @alibi_wer.
+  ///
+  /// In de, this message translates to:
+  /// **'Wer sitzt am Tisch?'**
+  String get alibi_wer;
+
+  /// No description provided for @alibi_was.
+  ///
+  /// In de, this message translates to:
+  /// **'Was wollt ihr spielen?'**
+  String get alibi_was;
+
+  /// No description provided for @alibi_verhoer.
+  ///
+  /// In de, this message translates to:
+  /// **'Das Verhör'**
+  String get alibi_verhoer;
+
+  /// No description provided for @alibi_verhoer_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Fragen, antworten, schwindeln. Eine Person weiß nicht, wo ihr wart.'**
+  String get alibi_verhoer_text;
+
+  /// No description provided for @alibi_geschichten.
+  ///
+  /// In de, this message translates to:
+  /// **'Zwei Geschichten'**
+  String get alibi_geschichten;
+
+  /// No description provided for @alibi_geschichten_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Eine Person war woanders. Sie weiß es selbst nicht.'**
+  String get alibi_geschichten_text;
+
+  /// No description provided for @alibi_skizze.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Skizze'**
+  String get alibi_skizze;
+
+  /// No description provided for @alibi_skizze_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle zeichnen an einem Bild. Eine Person rät, was es wird.'**
+  String get alibi_skizze_text;
+
+  /// No description provided for @alibi_los.
+  ///
+  /// In de, this message translates to:
+  /// **'Los geht es'**
+  String get alibi_los;
+
+  /// No description provided for @alibi_austeilen.
+  ///
+  /// In de, this message translates to:
+  /// **'Karten austeilen'**
+  String get alibi_austeilen;
+
+  /// No description provided for @alibi_verhoer_1.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle bekommen heimlich eine Eintrittskarte. Darauf steht, wo ihr wart und was du dort gemacht hast. Eine Karte ist leer.'**
+  String get alibi_verhoer_1;
+
+  /// No description provided for @alibi_verhoer_2.
+  ///
+  /// In de, this message translates to:
+  /// **'Dann fragt das Spiel reihum. Antwortet so, dass man euch glaubt, aber nicht zu genau. Die leere Karte hört mit.'**
+  String get alibi_verhoer_2;
+
+  /// No description provided for @alibi_verhoer_3.
+  ///
+  /// In de, this message translates to:
+  /// **'Am Schluss stimmt ihr ab. Wer erwischt wird, darf noch raten, wo ihr wart.'**
+  String get alibi_verhoer_3;
+
+  /// No description provided for @alibi_geschichten_1.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle bekommen einen Ort. Nur eine Person bekommt einen anderen, und die beiden sind sich sehr ähnlich.'**
+  String get alibi_geschichten_1;
+
+  /// No description provided for @alibi_geschichten_2.
+  ///
+  /// In de, this message translates to:
+  /// **'Niemand weiß, wer das ist. Achtet darauf, wessen Antworten nicht zu euren passen.'**
+  String get alibi_geschichten_2;
+
+  /// No description provided for @alibi_geschichten_3.
+  ///
+  /// In de, this message translates to:
+  /// **'Vielleicht bist du es selbst. Dann hilft nur noch Schwindeln.'**
+  String get alibi_geschichten_3;
+
+  /// No description provided for @alibi_skizze_1.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle sehen heimlich, was gezeichnet wird. Eine Person kennt nur das Thema.'**
+  String get alibi_skizze_1;
+
+  /// No description provided for @alibi_skizze_2.
+  ///
+  /// In de, this message translates to:
+  /// **'Ihr zeichnet reihum auf einem Blatt, immer nur einen Strich.'**
+  String get alibi_skizze_2;
+
+  /// No description provided for @alibi_skizze_3.
+  ///
+  /// In de, this message translates to:
+  /// **'Deutlich genug, dass man dir glaubt. Undeutlich genug, dass man es nicht errät.'**
+  String get alibi_skizze_3;
+
+  /// No description provided for @alibi_nur_fuer.
+  ///
+  /// In de, this message translates to:
+  /// **'Nur für {name}'**
+  String alibi_nur_fuer(String name);
+
+  /// No description provided for @alibi_weg.
+  ///
+  /// In de, this message translates to:
+  /// **'Gib das Gerät an {name}. Alle anderen schauen weg.'**
+  String alibi_weg(String name);
+
+  /// No description provided for @alibi_finger.
+  ///
+  /// In de, this message translates to:
+  /// **'Leg den Finger auf die Karte. Sie liegt nur offen, solange er dort bleibt.'**
+  String get alibi_finger;
+
+  /// No description provided for @alibi_druecken.
+  ///
+  /// In de, this message translates to:
+  /// **'Halte die Karte gedrückt. Sie liegt nur offen, solange du drückst.'**
+  String get alibi_druecken;
+
+  /// No description provided for @alibi_karte_zeigen.
+  ///
+  /// In de, this message translates to:
+  /// **'Karte aufdecken'**
+  String get alibi_karte_zeigen;
+
+  /// No description provided for @alibi_karte_zu.
+  ///
+  /// In de, this message translates to:
+  /// **'Karte zudecken'**
+  String get alibi_karte_zu;
+
+  /// No description provided for @alibi_gemerkt.
+  ///
+  /// In de, this message translates to:
+  /// **'Gemerkt, weiter an {name}'**
+  String alibi_gemerkt(String name);
+
+  /// No description provided for @alibi_gemerkt_letzte.
+  ///
+  /// In de, this message translates to:
+  /// **'Gemerkt, es geht los'**
+  String get alibi_gemerkt_letzte;
+
+  /// No description provided for @alibi_erst_ansehen.
+  ///
+  /// In de, this message translates to:
+  /// **'Erst die Karte ansehen'**
+  String get alibi_erst_ansehen;
+
+  /// No description provided for @alibi_du_warst.
+  ///
+  /// In de, this message translates to:
+  /// **'Du warst {wo}.'**
+  String alibi_du_warst(String wo);
+
+  /// No description provided for @alibi_leer_titel.
+  ///
+  /// In de, this message translates to:
+  /// **'Nicht dabei'**
+  String get alibi_leer_titel;
+
+  /// No description provided for @alibi_leer.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle anderen waren am selben Ort. Finde heraus, wo, und lass dir nichts anmerken.'**
+  String get alibi_leer;
+
+  /// No description provided for @alibi_zwei_fuss.
+  ///
+  /// In de, this message translates to:
+  /// **'Eine Person war woanders. Vielleicht du.'**
+  String get alibi_zwei_fuss;
+
+  /// No description provided for @alibi_motiv_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Daran zeichnet ihr alle, immer nur einen Strich.'**
+  String get alibi_motiv_text;
+
+  /// No description provided for @alibi_skizze_leer.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle anderen kennen das Motiv. Zeichne mit und schau überzeugt.'**
+  String get alibi_skizze_leer;
+
+  /// No description provided for @alibi_frage_an.
+  ///
+  /// In de, this message translates to:
+  /// **'Frage an {name}'**
+  String alibi_frage_an(String name);
+
+  /// No description provided for @alibi_mach_an.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} macht es vor'**
+  String alibi_mach_an(String name);
+
+  /// No description provided for @alibi_alle.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle zugleich'**
+  String get alibi_alle;
+
+  /// No description provided for @alibi_laut.
+  ///
+  /// In de, this message translates to:
+  /// **'Laut vorlesen, dann antworten.'**
+  String get alibi_laut;
+
+  /// No description provided for @alibi_alle_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Lest die Karte vor. Auf drei machen es alle gleichzeitig.'**
+  String get alibi_alle_text;
+
+  /// No description provided for @alibi_weiter.
+  ///
+  /// In de, this message translates to:
+  /// **'Weiter'**
+  String get alibi_weiter;
+
+  /// No description provided for @alibi_andere.
+  ///
+  /// In de, this message translates to:
+  /// **'Andere Karte'**
+  String get alibi_andere;
+
+  /// No description provided for @alibi_genug.
+  ///
+  /// In de, this message translates to:
+  /// **'Genug gehört'**
+  String get alibi_genug;
+
+  /// No description provided for @alibi_auf_drei.
+  ///
+  /// In de, this message translates to:
+  /// **'Eins, zwei, drei'**
+  String get alibi_auf_drei;
+
+  /// No description provided for @alibi_jetzt.
+  ///
+  /// In de, this message translates to:
+  /// **'Jetzt!'**
+  String get alibi_jetzt;
+
+  /// No description provided for @alibi_zeichnet.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} zeichnet'**
+  String alibi_zeichnet(String name);
+
+  /// No description provided for @alibi_ein_strich.
+  ///
+  /// In de, this message translates to:
+  /// **'Ein einziger Strich. Wenn du absetzt, ist er fertig.'**
+  String get alibi_ein_strich;
+
+  /// No description provided for @alibi_strich_nr.
+  ///
+  /// In de, this message translates to:
+  /// **'Strich {n} von {m}'**
+  String alibi_strich_nr(int n, int m);
+
+  /// No description provided for @alibi_radieren.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch einmal'**
+  String get alibi_radieren;
+
+  /// No description provided for @alibi_strich_weiter.
+  ///
+  /// In de, this message translates to:
+  /// **'Weiter an {name}'**
+  String alibi_strich_weiter(String name);
+
+  /// No description provided for @alibi_bild_fertig.
+  ///
+  /// In de, this message translates to:
+  /// **'Das Bild ist fertig'**
+  String get alibi_bild_fertig;
+
+  /// No description provided for @alibi_blatt.
+  ///
+  /// In de, this message translates to:
+  /// **'Das gemeinsame Blatt mit {n} Strichen'**
+  String alibi_blatt(int n);
+
+  /// No description provided for @alibi_beraten.
+  ///
+  /// In de, this message translates to:
+  /// **'Wer schwindelt?'**
+  String get alibi_beraten;
+
+  /// No description provided for @alibi_beraten_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Redet, beschuldigt, streitet alles ab. Sagt nur nicht laut, wo ihr wart.'**
+  String get alibi_beraten_text;
+
+  /// No description provided for @alibi_beraten_skizze.
+  ///
+  /// In de, this message translates to:
+  /// **'Wessen Strich passt nicht ins Bild? Sagt nur nicht laut, was es werden sollte.'**
+  String get alibi_beraten_skizze;
+
+  /// No description provided for @alibi_zeit_um.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Zeit ist um'**
+  String get alibi_zeit_um;
+
+  /// No description provided for @alibi_abstimmen.
+  ///
+  /// In de, this message translates to:
+  /// **'Geheim abstimmen'**
+  String get alibi_abstimmen;
+
+  /// No description provided for @alibi_zeigen.
+  ///
+  /// In de, this message translates to:
+  /// **'Auf drei zeigen alle'**
+  String get alibi_zeigen;
+
+  /// No description provided for @alibi_zeigen_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Finger bereit? Auf drei zeigt ihr alle auf eine Person.'**
+  String get alibi_zeigen_text;
+
+  /// No description provided for @alibi_stimmt_ab.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} stimmt ab'**
+  String alibi_stimmt_ab(String name);
+
+  /// No description provided for @alibi_stimme_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Wer hat das falsche Alibi?'**
+  String get alibi_stimme_text;
+
+  /// No description provided for @alibi_bin_ich.
+  ///
+  /// In de, this message translates to:
+  /// **'Ich bin {name}'**
+  String alibi_bin_ich(String name);
+
+  /// No description provided for @alibi_einwerfen.
+  ///
+  /// In de, this message translates to:
+  /// **'Zettel einwerfen'**
+  String get alibi_einwerfen;
+
+  /// No description provided for @alibi_zeigt_auf.
+  ///
+  /// In de, this message translates to:
+  /// **'Auf wen zeigt {name}?'**
+  String alibi_zeigt_auf(String name);
+
+  /// No description provided for @alibi_zaehlen.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Zettel werden ausgezählt'**
+  String get alibi_zaehlen;
+
+  /// No description provided for @alibi_echt.
+  ///
+  /// In de, this message translates to:
+  /// **'Echt'**
+  String get alibi_echt;
+
+  /// No description provided for @alibi_falsch.
+  ///
+  /// In de, this message translates to:
+  /// **'Falsch'**
+  String get alibi_falsch;
+
+  /// No description provided for @alibi_erwischt.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} ist enttarnt'**
+  String alibi_erwischt(String name);
+
+  /// No description provided for @alibi_entkommen.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} ist entkommen'**
+  String alibi_entkommen(String name);
+
+  /// No description provided for @alibi_stimmen.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =0{keine Stimme} =1{1 Stimme} other{{n} Stimmen}}'**
+  String alibi_stimmen(int n);
+
+  /// No description provided for @alibi_raet.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} darf noch raten'**
+  String alibi_raet(String name);
+
+  /// No description provided for @alibi_raet_ort.
+  ///
+  /// In de, this message translates to:
+  /// **'Wo waren die anderen?'**
+  String get alibi_raet_ort;
+
+  /// No description provided for @alibi_raet_motiv.
+  ///
+  /// In de, this message translates to:
+  /// **'Was sollte das Bild werden?'**
+  String get alibi_raet_motiv;
+
+  /// No description provided for @alibi_regel.
+  ///
+  /// In de, this message translates to:
+  /// **'Richtig verdächtigt: {a} Punkte. Unentdeckt geblieben: {b}. Enttarnt und trotzdem richtig geraten: {a}.'**
+  String alibi_regel(int a, int b);
+
+  /// No description provided for @alibi_ihr_wart.
+  ///
+  /// In de, this message translates to:
+  /// **'Ihr wart {wo}.'**
+  String alibi_ihr_wart(String wo);
+
+  /// No description provided for @alibi_ihr_und.
+  ///
+  /// In de, this message translates to:
+  /// **'Ihr wart {wo}. {name} war {anders}.'**
+  String alibi_ihr_und(String wo, String name, String anders);
+
+  /// No description provided for @alibi_motiv_war.
+  ///
+  /// In de, this message translates to:
+  /// **'Das Motiv: {motiv}'**
+  String alibi_motiv_war(String motiv);
+
+  /// No description provided for @alibi_schild.
+  ///
+  /// In de, this message translates to:
+  /// **'Falsches Alibi'**
+  String get alibi_schild;
+
+  /// No description provided for @alibi_ende_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Das Protokoll ist geschlossen. Der Tee ist kalt geworden.'**
+  String get alibi_ende_text;
+
+  /// No description provided for @alibi_neuer_tisch.
+  ///
+  /// In de, this message translates to:
+  /// **'Tisch ändern'**
+  String get alibi_neuer_tisch;
+
+  /// No description provided for @alibi_buch.
+  ///
+  /// In de, this message translates to:
+  /// **'Skizzenbuch'**
+  String get alibi_buch;
+
+  /// No description provided for @alibi_buch_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Eure letzten gemeinsamen Bilder. Sie bleiben auf diesem Gerät.'**
+  String get alibi_buch_text;
+
+  /// No description provided for @alibi_buch_falsch.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} hatte keine Ahnung, was das wird.'**
+  String alibi_buch_falsch(String name);
+
+  /// No description provided for @alibi_buch_zu.
+  ///
+  /// In de, this message translates to:
+  /// **'Zurück an den Tisch'**
+  String get alibi_buch_zu;
+
+  /// No description provided for @alibi_abbruch.
+  ///
+  /// In de, this message translates to:
+  /// **'Spiel beenden?'**
+  String get alibi_abbruch;
+
+  /// No description provided for @alibi_abbruch_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Dann geht der Punktestand verloren.'**
+  String get alibi_abbruch_text;
+
+  /// No description provided for @alibi_abbruch_ja.
+  ///
+  /// In de, this message translates to:
+  /// **'Beenden'**
+  String get alibi_abbruch_ja;
+
+  /// No description provided for @alibi_abbruch_nein.
+  ///
+  /// In de, this message translates to:
+  /// **'Weiterspielen'**
+  String get alibi_abbruch_nein;
+
+  /// No description provided for @alibi_teilen.
+  ///
+  /// In de, this message translates to:
+  /// **'Ergebnis teilen'**
+  String get alibi_teilen;
+
+  /// No description provided for @alibi_teilen_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Mordakte, Das falsche Alibi: {liste}. Wem glaubt man beim nächsten Mal?'**
+  String alibi_teilen_text(String liste);
+
+  /// No description provided for @alibi_unbekannt.
+  ///
+  /// In de, this message translates to:
+  /// **'Unbekannt'**
+  String get alibi_unbekannt;
+
+  /// No description provided for @alibi_laut_mach.
+  ///
+  /// In de, this message translates to:
+  /// **'Laut vorlesen, dann vormachen. Ohne ein Wort dazu.'**
+  String get alibi_laut_mach;
+
   /// No description provided for @abzeichen_donner.
   ///
   /// In de, this message translates to:
@@ -21166,6 +21880,156 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Sende alle zehn Folgen von „Auf Sendung“.'**
   String get abzeichen_sendeschluss_text;
+
+  /// No description provided for @send_leute.
+  ///
+  /// In de, this message translates to:
+  /// **'Wer steht am Tisch?'**
+  String get send_leute;
+
+  /// No description provided for @send_leute_zahl.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =1{Eine Person} other{{n} Leute}}'**
+  String send_leute_zahl(int n);
+
+  /// No description provided for @send_leute_allein.
+  ///
+  /// In de, this message translates to:
+  /// **'Du hast den ganzen Tisch für dich.'**
+  String get send_leute_allein;
+
+  /// No description provided for @send_leute_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Jeder bekommt eigene Dinge und eine Farbe. Im Manuskript steht, wer dran ist.'**
+  String get send_leute_text;
+
+  /// No description provided for @send_geraete.
+  ///
+  /// In de, this message translates to:
+  /// **'Jeder am eigenen Gerät'**
+  String get send_geraete;
+
+  /// No description provided for @send_geraete_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Jedes Handy wird ein Stück vom Geräuschtisch. Im selben Zimmer oder jeder bei sich zu Hause.'**
+  String get send_geraete_text;
+
+  /// No description provided for @send_blau.
+  ///
+  /// In de, this message translates to:
+  /// **'Blau'**
+  String get send_blau;
+
+  /// No description provided for @send_gelb.
+  ///
+  /// In de, this message translates to:
+  /// **'Gelb'**
+  String get send_gelb;
+
+  /// No description provided for @send_gruen.
+  ///
+  /// In de, this message translates to:
+  /// **'Grün'**
+  String get send_gruen;
+
+  /// No description provided for @send_rosa.
+  ///
+  /// In de, this message translates to:
+  /// **'Rosa'**
+  String get send_rosa;
+
+  /// No description provided for @send_plan_titel.
+  ///
+  /// In de, this message translates to:
+  /// **'Wer macht was?'**
+  String get send_plan_titel;
+
+  /// No description provided for @send_plan_text.
+  ///
+  /// In de, this message translates to:
+  /// **'So liegt der Tisch heute. Geht jemand mitten in der Sendung, springt das Studio ein.'**
+  String get send_plan_text;
+
+  /// No description provided for @send_plan_fern.
+  ///
+  /// In de, this message translates to:
+  /// **'Wir sitzen nicht im selben Zimmer'**
+  String get send_plan_fern;
+
+  /// No description provided for @send_plan_fern_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Jedes Gerät spielt die ganze Sendung. Am besten telefoniert ihr nebenbei.'**
+  String get send_plan_fern_text;
+
+  /// No description provided for @send_plan_nah_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Nur dieses Gerät macht Ton. Stell es laut und in die Mitte.'**
+  String get send_plan_nah_text;
+
+  /// No description provided for @send_plan_ich.
+  ///
+  /// In de, this message translates to:
+  /// **'Ich mache auch Geräusche'**
+  String get send_plan_ich;
+
+  /// No description provided for @send_plan_ich_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Sonst ist dieses Gerät nur das Studio, etwa am Fernseher.'**
+  String get send_plan_ich_text;
+
+  /// No description provided for @send_plan_deins.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} schaltet gleich das rote Licht ein. Das hier ist dein Teil vom Tisch, probier ihn aus.'**
+  String send_plan_deins(String name);
+
+  /// No description provided for @send_plan_zu.
+  ///
+  /// In de, this message translates to:
+  /// **'Du hast diesmal nichts am Tisch. Hör zu und rate mit, wer es war.'**
+  String get send_plan_zu;
+
+  /// No description provided for @gemeinsam_warte_studio.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} teilt gerade den Tisch auf.'**
+  String gemeinsam_warte_studio(String name);
+
+  /// No description provided for @send_wahl_runde.
+  ///
+  /// In de, this message translates to:
+  /// **'Beratet euch. Wen du antippst, der steht im Schluss.'**
+  String get send_wahl_runde;
+
+  /// No description provided for @send_wahl_gast.
+  ///
+  /// In de, this message translates to:
+  /// **'Tipp an, wen du verdächtigst. Die anderen sehen es, und das Studio entscheidet.'**
+  String get send_wahl_gast;
+
+  /// No description provided for @send_punktgenau.
+  ///
+  /// In de, this message translates to:
+  /// **'{gut} von {von} auf den Punkt.'**
+  String send_punktgenau(int gut, int von);
+
+  /// No description provided for @send_daneben.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =1{Einmal danebengegriffen.} other{{n}-mal danebengegriffen.}}'**
+  String send_daneben(int n);
+
+  /// No description provided for @send_runde_unter.
+  ///
+  /// In de, this message translates to:
+  /// **'Folge {nr}. Alle machen zusammen die Geräusche.'**
+  String send_runde_unter(int nr);
 
   /// No description provided for @send_uebung.
   ///
@@ -21244,6 +22108,294 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Vier Dinge für den Anfang. Hör zu, greif zu.'**
   String get send_uebung_bereit;
+
+  /// No description provided for @send_schreib.
+  ///
+  /// In de, this message translates to:
+  /// **'Dein eigener Fall'**
+  String get send_schreib;
+
+  /// No description provided for @send_schreib_vorwort.
+  ///
+  /// In de, this message translates to:
+  /// **'Frau Brandl hat Urlaub, das Blatt in der Maschine ist leer. Such dir aus, was fehlt, wer in der Nähe war und wie jeder klingt. Dann schick den Fall jemandem, der ihn lösen soll. Alle Stimmen und Geräusche sind schon da.'**
+  String get send_schreib_vorwort;
+
+  /// No description provided for @send_schreib_karte.
+  ///
+  /// In de, this message translates to:
+  /// **'Denk dir selbst einen Kurzkrimi aus und schick ihn Freunden. Sie machen die Geräusche und müssen herausfinden, wer es war.'**
+  String get send_schreib_karte;
+
+  /// No description provided for @send_schreib_los.
+  ///
+  /// In de, this message translates to:
+  /// **'Selbst schreiben'**
+  String get send_schreib_los;
+
+  /// No description provided for @send_schreib_was.
+  ///
+  /// In de, this message translates to:
+  /// **'Was fehlt am Morgen?'**
+  String get send_schreib_was;
+
+  /// No description provided for @send_schreib_worauf.
+  ///
+  /// In de, this message translates to:
+  /// **'Woran erkennt man den Täter?'**
+  String get send_schreib_worauf;
+
+  /// No description provided for @send_schreib_stufe1.
+  ///
+  /// In de, this message translates to:
+  /// **'Am Gang und an dem, was er bei sich hat'**
+  String get send_schreib_stufe1;
+
+  /// No description provided for @send_schreib_stufe2.
+  ///
+  /// In de, this message translates to:
+  /// **'Dazu, womit er kommt'**
+  String get send_schreib_stufe2;
+
+  /// No description provided for @send_schreib_stufe3.
+  ///
+  /// In de, this message translates to:
+  /// **'Dazu, wie er sich meldet'**
+  String get send_schreib_stufe3;
+
+  /// No description provided for @send_schreib_wetter.
+  ///
+  /// In de, this message translates to:
+  /// **'Und das Wetter?'**
+  String get send_schreib_wetter;
+
+  /// No description provided for @send_schreib_gang.
+  ///
+  /// In de, this message translates to:
+  /// **'Geht so'**
+  String get send_schreib_gang;
+
+  /// No description provided for @send_schreib_mit.
+  ///
+  /// In de, this message translates to:
+  /// **'Hat bei sich'**
+  String get send_schreib_mit;
+
+  /// No description provided for @send_schreib_fort.
+  ///
+  /// In de, this message translates to:
+  /// **'Kommt mit'**
+  String get send_schreib_fort;
+
+  /// No description provided for @send_schreib_rein.
+  ///
+  /// In de, this message translates to:
+  /// **'Meldet sich'**
+  String get send_schreib_rein;
+
+  /// No description provided for @send_schreib_anders.
+  ///
+  /// In de, this message translates to:
+  /// **'anders als der Täter'**
+  String get send_schreib_anders;
+
+  /// No description provided for @send_schreib_sagt.
+  ///
+  /// In de, this message translates to:
+  /// **'„{satz}“'**
+  String send_schreib_sagt(String satz);
+
+  /// No description provided for @send_schreib_vorige.
+  ///
+  /// In de, this message translates to:
+  /// **'Zurückblättern'**
+  String get send_schreib_vorige;
+
+  /// No description provided for @send_schreib_naechste.
+  ///
+  /// In de, this message translates to:
+  /// **'Weiterblättern'**
+  String get send_schreib_naechste;
+
+  /// No description provided for @send_schreib_war.
+  ///
+  /// In de, this message translates to:
+  /// **'Hat es getan'**
+  String get send_schreib_war;
+
+  /// No description provided for @send_schreib_war_nicht.
+  ///
+  /// In de, this message translates to:
+  /// **'War es nicht'**
+  String get send_schreib_war_nicht;
+
+  /// No description provided for @send_schreib_leicht.
+  ///
+  /// In de, this message translates to:
+  /// **'Geht auf. Wer zuhört, hat es bald.'**
+  String get send_schreib_leicht;
+
+  /// No description provided for @send_schreib_mittel.
+  ///
+  /// In de, this message translates to:
+  /// **'Geht auf. Da muss man gut hinhören.'**
+  String get send_schreib_mittel;
+
+  /// No description provided for @send_schreib_schwer.
+  ///
+  /// In de, this message translates to:
+  /// **'Geht auf, und es ist gemein: Jeder weicht nur in einer Sache ab.'**
+  String get send_schreib_schwer;
+
+  /// No description provided for @send_schreib_gleich.
+  ///
+  /// In de, this message translates to:
+  /// **'{wer} klingt genau wie {taeter}. Ändere etwas an einem von beiden.'**
+  String send_schreib_gleich(String wer, String taeter);
+
+  /// No description provided for @send_schreib_stimme.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle drei werden von derselben Person gesprochen, und im Studio steht sie nur einmal. Tausch jemanden aus.'**
+  String get send_schreib_stimme;
+
+  /// No description provided for @send_schreib_schicken.
+  ///
+  /// In de, this message translates to:
+  /// **'Verschicken'**
+  String get send_schreib_schicken;
+
+  /// No description provided for @send_schreib_gruss.
+  ///
+  /// In de, this message translates to:
+  /// **'Mordakte, ein Kurzkrimi von mir: „{titel}“. Mach die Geräusche und finde heraus, wer es war.'**
+  String send_schreib_gruss(String titel);
+
+  /// No description provided for @send_schreib_probe.
+  ///
+  /// In de, this message translates to:
+  /// **'Selbst senden'**
+  String get send_schreib_probe;
+
+  /// No description provided for @send_schreib_runde.
+  ///
+  /// In de, this message translates to:
+  /// **'Zusammen spielen'**
+  String get send_schreib_runde;
+
+  /// No description provided for @send_schreib_wuerfeln.
+  ///
+  /// In de, this message translates to:
+  /// **'Anderer Fall'**
+  String get send_schreib_wuerfeln;
+
+  /// No description provided for @send_schreib_code.
+  ///
+  /// In de, this message translates to:
+  /// **'Am PC geht es auch mit dem Code:'**
+  String get send_schreib_code;
+
+  /// No description provided for @send_schreib_weiter.
+  ///
+  /// In de, this message translates to:
+  /// **'Weiterschreiben'**
+  String get send_schreib_weiter;
+
+  /// No description provided for @send_fall_oeffnen.
+  ///
+  /// In de, this message translates to:
+  /// **'Code eingeben'**
+  String get send_fall_oeffnen;
+
+  /// No description provided for @send_fall_frage.
+  ///
+  /// In de, this message translates to:
+  /// **'Hat dir jemand einen Fall geschrieben? Tippe hier den Code ein oder füge den ganzen Link ein.'**
+  String get send_fall_frage;
+
+  /// No description provided for @send_fall_feld.
+  ///
+  /// In de, this message translates to:
+  /// **'Code oder Link'**
+  String get send_fall_feld;
+
+  /// No description provided for @send_fall_los.
+  ///
+  /// In de, this message translates to:
+  /// **'Auf Sendung'**
+  String get send_fall_los;
+
+  /// No description provided for @send_fall_falsch.
+  ///
+  /// In de, this message translates to:
+  /// **'Zu diesem Code gibt es keinen Fall. Fehlt ein Zeichen?'**
+  String get send_fall_falsch;
+
+  /// No description provided for @send_fall_von.
+  ///
+  /// In de, this message translates to:
+  /// **'Ein Fall von {name}'**
+  String send_fall_von(String name);
+
+  /// No description provided for @send_fall_selbst.
+  ///
+  /// In de, this message translates to:
+  /// **'Zurückschreiben'**
+  String get send_fall_selbst;
+
+  /// No description provided for @send_kurz.
+  ///
+  /// In de, this message translates to:
+  /// **'Nebel in drei Minuten'**
+  String get send_kurz;
+
+  /// No description provided for @send_kurz_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Jeden Tag ein frischer Fall, für alle derselbe. Nachts kommt jemand und nimmt etwas mit, und du machst, wie es klingt. Danach kommen drei Verdächtige herein. Nur bei einem klingt alles genauso.'**
+  String get send_kurz_text;
+
+  /// No description provided for @send_kurz_zu.
+  ///
+  /// In de, this message translates to:
+  /// **'Nach der ersten Folge darf der Kommissar täglich ins Programm.'**
+  String get send_kurz_zu;
+
+  /// No description provided for @send_kurz_heute.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Fall von heute'**
+  String get send_kurz_heute;
+
+  /// No description provided for @send_kurz_noch.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch ein Fall'**
+  String get send_kurz_noch;
+
+  /// No description provided for @send_kurz_stand.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =1{Ein Kurzkrimi gelöst} other{{n} Kurzkrimis gelöst}}'**
+  String send_kurz_stand(int n);
+
+  /// No description provided for @send_kurz_runde.
+  ///
+  /// In de, this message translates to:
+  /// **'Nebel in drei Minuten. Der Fall von heute, alle machen zusammen die Geräusche.'**
+  String get send_kurz_runde;
+
+  /// No description provided for @abzeichen_stammhoerer.
+  ///
+  /// In de, this message translates to:
+  /// **'Stammhörer'**
+  String get abzeichen_stammhoerer;
+
+  /// No description provided for @abzeichen_stammhoerer_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Löse zwanzig Kurzkrimis mit Kommissar Nebel.'**
+  String get abzeichen_stammhoerer_text;
 
   /// No description provided for @abzeichen_finger.
   ///
@@ -21545,6 +22697,258 @@ abstract class L {
   /// **'Der Ton ist aus. Du kannst trotzdem senden: Alles, was gesagt wird, steht hier.'**
   String get send_kein_ton;
 
+  /// No description provided for @alibi_karte_frage.
+  ///
+  /// In de, this message translates to:
+  /// **'Eine Person hatte keine Ahnung, was es wird. Wer?'**
+  String get alibi_karte_frage;
+
+  /// No description provided for @alibi_karte_teilen.
+  ///
+  /// In de, this message translates to:
+  /// **'Skizze verschicken'**
+  String get alibi_karte_teilen;
+
+  /// No description provided for @alibi_jeder.
+  ///
+  /// In de, this message translates to:
+  /// **'Jeder am eigenen Handy'**
+  String get alibi_jeder;
+
+  /// No description provided for @alibi_jeder_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Bis zu acht Leute. Jeder bekommt seine geheime Karte aufs eigene Gerät, gezeichnet wird auf einem gemeinsamen Blatt. Sitzt ihr nicht im selben Zimmer, ruft euch dazu an.'**
+  String get alibi_jeder_text;
+
+  /// No description provided for @alibi_noch.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =1{Noch eine Person, dann geht es los.} other{Noch {n} Leute, dann geht es los.}}'**
+  String alibi_noch(int n);
+
+  /// No description provided for @alibi_stellt_auf.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} sucht gerade die Runden aus.'**
+  String alibi_stellt_auf(String name);
+
+  /// No description provided for @alibi_du_dran.
+  ///
+  /// In de, this message translates to:
+  /// **'Du bist dran'**
+  String get alibi_du_dran;
+
+  /// No description provided for @alibi_du_mach.
+  ///
+  /// In de, this message translates to:
+  /// **'Mach es vor'**
+  String get alibi_du_mach;
+
+  /// No description provided for @alibi_du_antworte.
+  ///
+  /// In de, this message translates to:
+  /// **'Antworte laut, aber nicht zu genau.'**
+  String get alibi_du_antworte;
+
+  /// No description provided for @alibi_du_vormachen.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle schauen zu. Ohne ein Wort dazu.'**
+  String get alibi_du_vormachen;
+
+  /// No description provided for @alibi_hoer_zu.
+  ///
+  /// In de, this message translates to:
+  /// **'Hör gut hin. Passt das zu deiner Karte?'**
+  String get alibi_hoer_zu;
+
+  /// No description provided for @alibi_schau_zu.
+  ///
+  /// In de, this message translates to:
+  /// **'Schau gut hin. Weiß da jemand, was es wird?'**
+  String get alibi_schau_zu;
+
+  /// No description provided for @alibi_geantwortet.
+  ///
+  /// In de, this message translates to:
+  /// **'Geantwortet'**
+  String get alibi_geantwortet;
+
+  /// No description provided for @alibi_vorgemacht.
+  ///
+  /// In de, this message translates to:
+  /// **'Vorgemacht'**
+  String get alibi_vorgemacht;
+
+  /// No description provided for @alibi_meine_karte.
+  ///
+  /// In de, this message translates to:
+  /// **'Meine Karte'**
+  String get alibi_meine_karte;
+
+  /// No description provided for @alibi_karte_weg.
+  ///
+  /// In de, this message translates to:
+  /// **'Karte einstecken'**
+  String get alibi_karte_weg;
+
+  /// No description provided for @alibi_deine_karte.
+  ///
+  /// In de, this message translates to:
+  /// **'Deine Karte'**
+  String get alibi_deine_karte;
+
+  /// No description provided for @alibi_deine_karte_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Halte dein Gerät so, dass niemand mitliest.'**
+  String get alibi_deine_karte_text;
+
+  /// No description provided for @alibi_du_gemerkt.
+  ///
+  /// In de, this message translates to:
+  /// **'Gemerkt'**
+  String get alibi_du_gemerkt;
+
+  /// No description provided for @alibi_du_zeichnest.
+  ///
+  /// In de, this message translates to:
+  /// **'Du zeichnest'**
+  String get alibi_du_zeichnest;
+
+  /// No description provided for @alibi_strich_ab.
+  ///
+  /// In de, this message translates to:
+  /// **'Strich abgeben'**
+  String get alibi_strich_ab;
+
+  /// No description provided for @alibi_gleich_du.
+  ///
+  /// In de, this message translates to:
+  /// **'Danach bist du dran.'**
+  String get alibi_gleich_du;
+
+  /// No description provided for @alibi_urne.
+  ///
+  /// In de, this message translates to:
+  /// **'Dein Zettel ist in der Urne'**
+  String get alibi_urne;
+
+  /// No description provided for @alibi_ruht.
+  ///
+  /// In de, this message translates to:
+  /// **'Zu wenige am Tisch'**
+  String get alibi_ruht;
+
+  /// No description provided for @alibi_ruht_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Ab drei Leuten geht es weiter, genau dort, wo ihr wart.'**
+  String get alibi_ruht_text;
+
+  /// No description provided for @alibi_neu_gemischt.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} ist gegangen und hat das falsche Alibi mitgenommen. Es gibt neue Karten.'**
+  String alibi_neu_gemischt(String name);
+
+  /// No description provided for @alibi_zuschauen.
+  ///
+  /// In de, this message translates to:
+  /// **'Du bist ab der nächsten Runde dabei. Bis dahin darfst du zuhören.'**
+  String get alibi_zuschauen;
+
+  /// No description provided for @alibi_du_raetst.
+  ///
+  /// In de, this message translates to:
+  /// **'Du darfst noch raten'**
+  String get alibi_du_raetst;
+
+  /// No description provided for @alibi_raet_noch.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} überlegt noch.'**
+  String alibi_raet_noch(String name);
+
+  /// No description provided for @alibi_fassung.
+  ///
+  /// In de, this message translates to:
+  /// **'Auf deinem Gerät ist eine andere Fassung des Spiels. Bringt alle Geräte auf den neuesten Stand, dann passen die Karten zusammen.'**
+  String get alibi_fassung;
+
+  /// No description provided for @alibi_andere_runden.
+  ///
+  /// In de, this message translates to:
+  /// **'Andere Runden'**
+  String get alibi_andere_runden;
+
+  /// No description provided for @alibi_ruf_aha.
+  ///
+  /// In de, this message translates to:
+  /// **'Aha!'**
+  String get alibi_ruf_aha;
+
+  /// No description provided for @alibi_ruf_nie.
+  ///
+  /// In de, this message translates to:
+  /// **'Das glaube ich dir nicht.'**
+  String get alibi_ruf_nie;
+
+  /// No description provided for @alibi_ruf_gut.
+  ///
+  /// In de, this message translates to:
+  /// **'Gute Antwort.'**
+  String get alibi_ruf_gut;
+
+  /// No description provided for @alibi_ruf_ich.
+  ///
+  /// In de, this message translates to:
+  /// **'Ich war das nicht!'**
+  String get alibi_ruf_ich;
+
+  /// No description provided for @alibi_ruf_was.
+  ///
+  /// In de, this message translates to:
+  /// **'Warte, was?'**
+  String get alibi_ruf_was;
+
+  /// No description provided for @alibi_ruf_verdacht.
+  ///
+  /// In de, this message translates to:
+  /// **'Sehr verdächtig.'**
+  String get alibi_ruf_verdacht;
+
+  /// No description provided for @alibi_ruf_genau.
+  ///
+  /// In de, this message translates to:
+  /// **'Genau so war es.'**
+  String get alibi_ruf_genau;
+
+  /// No description provided for @alibi_ruf_schnell.
+  ///
+  /// In de, this message translates to:
+  /// **'Beeil dich!'**
+  String get alibi_ruf_schnell;
+
+  /// No description provided for @alibi_ruft.
+  ///
+  /// In de, this message translates to:
+  /// **'{name}: {text}'**
+  String alibi_ruft(String name, String text);
+
+  /// No description provided for @gemeinsam_zu_viele.
+  ///
+  /// In de, this message translates to:
+  /// **'In ein Kapitel passen höchstens vier Leute. Zu mehreren spielt ihr am besten „Das falsche Alibi“.'**
+  String get gemeinsam_zu_viele;
+
+  /// No description provided for @alibi_unter_jeder.
+  ///
+  /// In de, this message translates to:
+  /// **'Drei bis acht Leute, jeder am eigenen Handy.'**
+  String get alibi_unter_jeder;
+
   /// Auflösung: Überschrift über den neun Entscheidungen des Abends
   ///
   /// In de, this message translates to:
@@ -21580,6 +22984,702 @@ abstract class L {
   /// In de, this message translates to:
   /// **'{solo, select, ja{So oft bist du der heißen Spur gefolgt.} other{So oft seid ihr der heißen Spur gefolgt.}}'**
   String aufloesung_punkte_hinweis(String solo);
+
+  /// No description provided for @zeuge_titel.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Augenzeuge'**
+  String get zeuge_titel;
+
+  /// No description provided for @zeuge_echt.
+  ///
+  /// In de, this message translates to:
+  /// **'So war es'**
+  String get zeuge_echt;
+
+  /// No description provided for @zeuge_deins.
+  ///
+  /// In de, this message translates to:
+  /// **'Dein Bild'**
+  String get zeuge_deins;
+
+  /// No description provided for @zeuge_gesucht.
+  ///
+  /// In de, this message translates to:
+  /// **'Gesucht'**
+  String get zeuge_gesucht;
+
+  /// No description provided for @zeuge_stimmt.
+  ///
+  /// In de, this message translates to:
+  /// **'stimmt'**
+  String get zeuge_stimmt;
+
+  /// No description provided for @zeuge_falsch.
+  ///
+  /// In de, this message translates to:
+  /// **'stimmt nicht'**
+  String get zeuge_falsch;
+
+  /// No description provided for @zeuge_unter.
+  ///
+  /// In de, this message translates to:
+  /// **'Ein Zug fährt vorbei. Hinter den hellen Fenstern sitzt jemand, und gleich danach wirst du gefragt.'**
+  String get zeuge_unter;
+
+  /// No description provided for @zeuge_allein.
+  ///
+  /// In de, this message translates to:
+  /// **'Allein am Bahnübergang'**
+  String get zeuge_allein;
+
+  /// No description provided for @zeuge_zusammen.
+  ///
+  /// In de, this message translates to:
+  /// **'Zusammen'**
+  String get zeuge_zusammen;
+
+  /// No description provided for @zeuge_tag.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Zug des Tages'**
+  String get zeuge_tag;
+
+  /// No description provided for @zeuge_tag_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Für alle derselbe. Dein erstes Ergebnis gilt.'**
+  String get zeuge_tag_text;
+
+  /// No description provided for @zeuge_tag_punkte.
+  ///
+  /// In de, this message translates to:
+  /// **'Heute {n} von {m} Punkten'**
+  String zeuge_tag_punkte(int n, int m);
+
+  /// No description provided for @zeuge_bummel.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Bummelzug'**
+  String get zeuge_bummel;
+
+  /// No description provided for @zeuge_bummel_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Hält an jedem Fenster kurz an.'**
+  String get zeuge_bummel_text;
+
+  /// No description provided for @zeuge_eil.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Eilzug'**
+  String get zeuge_eil;
+
+  /// No description provided for @zeuge_eil_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Wird vor den Fenstern nur langsamer. Bis zu drei sind hell.'**
+  String get zeuge_eil_text;
+
+  /// No description provided for @zeuge_nacht.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Nachtexpress'**
+  String get zeuge_nacht;
+
+  /// No description provided for @zeuge_nacht_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Fährt durch. Bis zu vier Fenster sind hell.'**
+  String get zeuge_nacht_text;
+
+  /// No description provided for @zeuge_beste.
+  ///
+  /// In de, this message translates to:
+  /// **'Bestes Ergebnis: {n} von {m}'**
+  String zeuge_beste(int n, int m);
+
+  /// No description provided for @zeuge_tisch.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle an einem Gerät'**
+  String get zeuge_tisch;
+
+  /// No description provided for @zeuge_tisch_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Eine Person sieht den Zug und beschreibt, die anderen bauen. Jedes Mal nach einer neuen Regel.'**
+  String get zeuge_tisch_text;
+
+  /// No description provided for @zeuge_jeder_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Zwei bis acht Leute. Alle bauen zugleich, danach hängen die Bilder nebeneinander.'**
+  String get zeuge_jeder_text;
+
+  /// No description provided for @zeuge_fahrt_nr.
+  ///
+  /// In de, this message translates to:
+  /// **'Vorbeifahrt {n} von {m}'**
+  String zeuge_fahrt_nr(int n, int m);
+
+  /// No description provided for @zeuge_warte.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Schranke ist zu'**
+  String get zeuge_warte;
+
+  /// No description provided for @zeuge_warte_text.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =1{Gleich kommt der Zug. Ein Fenster ist hell. Merk dir das Gesicht.} other{Gleich kommt der Zug. Merk dir die Leute in allen {n} hellen Fenstern.}}'**
+  String zeuge_warte_text(int n);
+
+  /// No description provided for @zeuge_los.
+  ///
+  /// In de, this message translates to:
+  /// **'Zug ab'**
+  String get zeuge_los;
+
+  /// No description provided for @zeuge_schau.
+  ///
+  /// In de, this message translates to:
+  /// **'Schau genau hin'**
+  String get zeuge_schau;
+
+  /// No description provided for @zeuge_kommt.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Zug fährt vorbei'**
+  String get zeuge_kommt;
+
+  /// No description provided for @zeuge_bau.
+  ///
+  /// In de, this message translates to:
+  /// **'Wen hast du gesehen?'**
+  String get zeuge_bau;
+
+  /// No description provided for @zeuge_bau_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Bau das Gesicht aus dem Fenster nach.'**
+  String get zeuge_bau_text;
+
+  /// No description provided for @zeuge_bau_fenster.
+  ///
+  /// In de, this message translates to:
+  /// **'{i, select, 0{Bau die Person aus dem ersten Fenster nach.} 1{Bau die Person aus dem zweiten Fenster nach.} 2{Bau die Person aus dem dritten Fenster nach.} other{Bau die Person aus dem vierten Fenster nach.}}'**
+  String zeuge_bau_fenster(String i);
+
+  /// No description provided for @zeuge_so.
+  ///
+  /// In de, this message translates to:
+  /// **'So sah die Person aus'**
+  String get zeuge_so;
+
+  /// No description provided for @zeuge_erkennen.
+  ///
+  /// In de, this message translates to:
+  /// **'Wer saß im Zug?'**
+  String get zeuge_erkennen;
+
+  /// No description provided for @zeuge_erkennen_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Tipp auf die richtige Person. Die anderen sehen ihr nur ähnlich.'**
+  String get zeuge_erkennen_text;
+
+  /// No description provided for @zeuge_fremd.
+  ///
+  /// In de, this message translates to:
+  /// **'Wer saß nicht im Zug?'**
+  String get zeuge_fremd;
+
+  /// No description provided for @zeuge_fremd_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle bis auf eine Person sind eben vorbeigefahren.'**
+  String get zeuge_fremd_text;
+
+  /// No description provided for @zeuge_noch_einer.
+  ///
+  /// In de, this message translates to:
+  /// **'Nein. Einen Versuch hast du noch.'**
+  String get zeuge_noch_einer;
+
+  /// No description provided for @zeuge_treffer.
+  ///
+  /// In de, this message translates to:
+  /// **'{n} von {m} Teilen stimmen'**
+  String zeuge_treffer(int n, int m);
+
+  /// No description provided for @zeuge_erkannt.
+  ///
+  /// In de, this message translates to:
+  /// **'Richtig erkannt'**
+  String get zeuge_erkannt;
+
+  /// No description provided for @zeuge_verwechselt.
+  ///
+  /// In de, this message translates to:
+  /// **'Verwechselt'**
+  String get zeuge_verwechselt;
+
+  /// No description provided for @zeuge_unterschied.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Unterschied: {was}.'**
+  String zeuge_unterschied(String was);
+
+  /// No description provided for @zeuge_ende.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Schranke geht hoch'**
+  String get zeuge_ende;
+
+  /// No description provided for @zeuge_punkte.
+  ///
+  /// In de, this message translates to:
+  /// **'{n} von {m} Punkten'**
+  String zeuge_punkte(int n, int m);
+
+  /// No description provided for @zeuge_ende_0.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Schaffner glaubt dir, dass ein Zug vorbeigefahren ist.'**
+  String get zeuge_ende_0;
+
+  /// No description provided for @zeuge_ende_1.
+  ///
+  /// In de, this message translates to:
+  /// **'Das hilft weiter. Jedenfalls ein bisschen.'**
+  String get zeuge_ende_1;
+
+  /// No description provided for @zeuge_ende_2.
+  ///
+  /// In de, this message translates to:
+  /// **'Gute Augen. Die Wache hätte dich gern öfter am Bahnübergang.'**
+  String get zeuge_ende_2;
+
+  /// No description provided for @zeuge_ende_3.
+  ///
+  /// In de, this message translates to:
+  /// **'Dir entgeht nichts. Im Zug sind jetzt alle ein wenig nervös.'**
+  String get zeuge_ende_3;
+
+  /// No description provided for @zeuge_nochmal.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch ein Zug'**
+  String get zeuge_nochmal;
+
+  /// No description provided for @zeuge_fahrplan.
+  ///
+  /// In de, this message translates to:
+  /// **'Zum Fahrplan'**
+  String get zeuge_fahrplan;
+
+  /// No description provided for @zeuge_teilen.
+  ///
+  /// In de, this message translates to:
+  /// **'Ergebnis verschicken'**
+  String get zeuge_teilen;
+
+  /// No description provided for @zeuge_teilen_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Augenzeuge, Zug des Tages: {n} von {m} Punkten {reihe}'**
+  String zeuge_teilen_text(int n, int m, String reihe);
+
+  /// No description provided for @zeuge_weg.
+  ///
+  /// In de, this message translates to:
+  /// **'Den Bahnübergang verlassen?'**
+  String get zeuge_weg;
+
+  /// No description provided for @zeuge_weg_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Diese Fahrt zählt dann nicht.'**
+  String get zeuge_weg_text;
+
+  /// No description provided for @zeuge_weg_ja.
+  ///
+  /// In de, this message translates to:
+  /// **'Weggehen'**
+  String get zeuge_weg_ja;
+
+  /// No description provided for @zeuge_weg_nein.
+  ///
+  /// In de, this message translates to:
+  /// **'Bleiben'**
+  String get zeuge_weg_nein;
+
+  /// No description provided for @zeuge_wie_1.
+  ///
+  /// In de, this message translates to:
+  /// **'Eine Person nimmt das Gerät und sieht den Zug allein.'**
+  String get zeuge_wie_1;
+
+  /// No description provided for @zeuge_wie_2.
+  ///
+  /// In de, this message translates to:
+  /// **'Sie gibt das Gerät weiter und beschreibt das Gesicht, nach einer Regel, die alle kennen.'**
+  String get zeuge_wie_2;
+
+  /// No description provided for @zeuge_wie_3.
+  ///
+  /// In de, this message translates to:
+  /// **'Die anderen bauen, bis die Zeit um ist. Dann hängen beide Bilder nebeneinander.'**
+  String get zeuge_wie_3;
+
+  /// No description provided for @zeuge_reihum.
+  ///
+  /// In de, this message translates to:
+  /// **'Reihum ist jedes Mal jemand anderes dran.'**
+  String get zeuge_reihum;
+
+  /// No description provided for @zeuge_zeit.
+  ///
+  /// In de, this message translates to:
+  /// **'Zeit zum Bauen'**
+  String get zeuge_zeit;
+
+  /// No description provided for @zeuge_sekunden.
+  ///
+  /// In de, this message translates to:
+  /// **'{n} Sekunden'**
+  String zeuge_sekunden(int n);
+
+  /// No description provided for @zeuge_t_los.
+  ///
+  /// In de, this message translates to:
+  /// **'Los geht es'**
+  String get zeuge_t_los;
+
+  /// No description provided for @zeuge_t_fenster.
+  ///
+  /// In de, this message translates to:
+  /// **'Wer setzt sich ans Fenster?'**
+  String get zeuge_t_fenster;
+
+  /// No description provided for @zeuge_t_fenster_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Diese Person nimmt das Gerät. Alle anderen schauen weg.'**
+  String get zeuge_t_fenster_text;
+
+  /// No description provided for @zeuge_t_allein.
+  ///
+  /// In de, this message translates to:
+  /// **'Niemand schaut mit'**
+  String get zeuge_t_allein;
+
+  /// No description provided for @zeuge_t_regel.
+  ///
+  /// In de, this message translates to:
+  /// **'Gib das Gerät weiter'**
+  String get zeuge_t_regel;
+
+  /// No description provided for @zeuge_t_regel_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Lies vorher deine Regel laut vor. Auf das Gerät schaust du erst wieder, wenn die Zeit um ist.'**
+  String get zeuge_t_regel_text;
+
+  /// No description provided for @zeuge_t_andere.
+  ///
+  /// In de, this message translates to:
+  /// **'Andere Regel'**
+  String get zeuge_t_andere;
+
+  /// No description provided for @zeuge_t_weiter.
+  ///
+  /// In de, this message translates to:
+  /// **'Weitergegeben, Zeit läuft'**
+  String get zeuge_t_weiter;
+
+  /// No description provided for @zeuge_t_bau.
+  ///
+  /// In de, this message translates to:
+  /// **'Baut, was ihr hört'**
+  String get zeuge_t_bau;
+
+  /// No description provided for @zeuge_t_fertig.
+  ///
+  /// In de, this message translates to:
+  /// **'Fertig'**
+  String get zeuge_t_fertig;
+
+  /// No description provided for @zeuge_t_euer.
+  ///
+  /// In de, this message translates to:
+  /// **'Euer Bild'**
+  String get zeuge_t_euer;
+
+  /// No description provided for @zeuge_t_naechste.
+  ///
+  /// In de, this message translates to:
+  /// **'Nächster Zug'**
+  String get zeuge_t_naechste;
+
+  /// No description provided for @zeuge_t_ende.
+  ///
+  /// In de, this message translates to:
+  /// **'Das Album ist voll'**
+  String get zeuge_t_ende;
+
+  /// No description provided for @zeuge_t_ende_0.
+  ///
+  /// In de, this message translates to:
+  /// **'Beschrieben wurde viel. Erkannt hätte niemand jemanden.'**
+  String get zeuge_t_ende_0;
+
+  /// No description provided for @zeuge_t_ende_1.
+  ///
+  /// In de, this message translates to:
+  /// **'Einzelne Hüte stimmen. Das ist ein Anfang.'**
+  String get zeuge_t_ende_1;
+
+  /// No description provided for @zeuge_t_ende_2.
+  ///
+  /// In de, this message translates to:
+  /// **'Mit euren Bildern findet die Wache die meisten. Die anderen melden sich beleidigt von selbst.'**
+  String get zeuge_t_ende_2;
+
+  /// No description provided for @zeuge_t_ende_3.
+  ///
+  /// In de, this message translates to:
+  /// **'So genau hat noch nie jemand hingehört.'**
+  String get zeuge_t_ende_3;
+
+  /// No description provided for @zeuge_zeile.
+  ///
+  /// In de, this message translates to:
+  /// **'Ein Zug fährt vorbei, und du bist der einzige Mensch, der hingeschaut hat. Wer saß am Fenster?'**
+  String get zeuge_zeile;
+
+  /// No description provided for @zeuge_marke.
+  ///
+  /// In de, this message translates to:
+  /// **'Gesichter merken und nachbauen'**
+  String get zeuge_marke;
+
+  /// No description provided for @zeuge_alle.
+  ///
+  /// In de, this message translates to:
+  /// **'Zum Fahrplan'**
+  String get zeuge_alle;
+
+  /// No description provided for @zeuge_plakat_stand.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =1{1 Zug des Tages gesehen} other{{n} Züge des Tages gesehen}}'**
+  String zeuge_plakat_stand(int n);
+
+  /// No description provided for @zeuge_unter_jeder.
+  ///
+  /// In de, this message translates to:
+  /// **'Zwei bis acht Leute, jeder am eigenen Handy.'**
+  String get zeuge_unter_jeder;
+
+  /// No description provided for @zeuge_hin.
+  ///
+  /// In de, this message translates to:
+  /// **'Zum Bahnübergang'**
+  String get zeuge_hin;
+
+  /// No description provided for @zeuge_entwickelt.
+  ///
+  /// In de, this message translates to:
+  /// **'Das echte Foto kommt'**
+  String get zeuge_entwickelt;
+
+  /// No description provided for @zeuge_ruht_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Zum Beschreiben braucht es noch jemanden, der baut. Sobald wieder zwei da sind, geht es weiter.'**
+  String get zeuge_ruht_text;
+
+  /// No description provided for @zeuge_j_1.
+  ///
+  /// In de, this message translates to:
+  /// **'Reihum sieht eine Person den Zug, nur auf dem eigenen Handy.'**
+  String get zeuge_j_1;
+
+  /// No description provided for @zeuge_j_2.
+  ///
+  /// In de, this message translates to:
+  /// **'Sie beschreibt das Gesicht nach einer verrückten Regel. Alle anderen bauen zugleich, jeder für sich.'**
+  String get zeuge_j_2;
+
+  /// No description provided for @zeuge_j_3.
+  ///
+  /// In de, this message translates to:
+  /// **'Dann hängen alle Bilder nebeneinander. Punkte gibt es für jedes richtige Teil, auch für die Beschreibung.'**
+  String get zeuge_j_3;
+
+  /// No description provided for @zeuge_j_male.
+  ///
+  /// In de, this message translates to:
+  /// **'So oft sieht jede Person den Zug'**
+  String get zeuge_j_male;
+
+  /// No description provided for @zeuge_j_mal.
+  ///
+  /// In de, this message translates to:
+  /// **'{n} Mal'**
+  String zeuge_j_mal(int n);
+
+  /// No description provided for @zeuge_j_gegangen.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} ist gegangen und hat das Gesicht mitgenommen. Hier kommt ein neues.'**
+  String zeuge_j_gegangen(String name);
+
+  /// No description provided for @zeuge_j_sieht.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} sieht gerade den Zug'**
+  String zeuge_j_sieht(String name);
+
+  /// No description provided for @zeuge_j_sieht_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Gleich hörst du, wer am Fenster saß. Dann baust du.'**
+  String get zeuge_j_sieht_text;
+
+  /// No description provided for @zeuge_j_du.
+  ///
+  /// In de, this message translates to:
+  /// **'Du sitzt am Bahnübergang'**
+  String get zeuge_j_du;
+
+  /// No description provided for @zeuge_j_du_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Nur du siehst den Zug. Gleich beschreibst du den anderen, wer am Fenster saß.'**
+  String get zeuge_j_du_text;
+
+  /// No description provided for @zeuge_j_regel.
+  ///
+  /// In de, this message translates to:
+  /// **'Deine Regel'**
+  String get zeuge_j_regel;
+
+  /// No description provided for @zeuge_j_regel_text.
+  ///
+  /// In de, this message translates to:
+  /// **'So musst du die Person beschreiben. Das Foto behältst nur du.'**
+  String get zeuge_j_regel_text;
+
+  /// No description provided for @zeuge_j_anfangen.
+  ///
+  /// In de, this message translates to:
+  /// **'Ich fange an'**
+  String get zeuge_j_anfangen;
+
+  /// No description provided for @zeuge_j_beschreib.
+  ///
+  /// In de, this message translates to:
+  /// **'Beschreib das Gesicht'**
+  String get zeuge_j_beschreib;
+
+  /// No description provided for @zeuge_j_beschreib_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle bauen gerade. Wer fertig ist, hat oben einen Haken.'**
+  String get zeuge_j_beschreib_text;
+
+  /// No description provided for @zeuge_j_beschreibt.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} beschreibt'**
+  String zeuge_j_beschreibt(String name);
+
+  /// No description provided for @zeuge_j_abgegeben.
+  ///
+  /// In de, this message translates to:
+  /// **'Dein Bild ist abgegeben'**
+  String get zeuge_j_abgegeben;
+
+  /// No description provided for @zeuge_j_galerie.
+  ///
+  /// In de, this message translates to:
+  /// **'Wer hat gut zugehört?'**
+  String get zeuge_j_galerie;
+
+  /// No description provided for @zeuge_j_beschrieb.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} hatte die Regel: {regel}'**
+  String zeuge_j_beschrieb(String name, String regel);
+
+  /// No description provided for @zeuge_j_wertung.
+  ///
+  /// In de, this message translates to:
+  /// **'Ein Punkt je richtigem Teil. Wer beschreibt, bekommt so viel wie die anderen im Schnitt.'**
+  String get zeuge_j_wertung;
+
+  /// No description provided for @zeuge_ende_j.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle Züge sind durch. Die Bilder darfst du behalten, die Gesichter nicht.'**
+  String get zeuge_ende_j;
+
+  /// No description provided for @zeuge_ehre_auge.
+  ///
+  /// In de, this message translates to:
+  /// **'Hört am genauesten hin'**
+  String get zeuge_ehre_auge;
+
+  /// No description provided for @zeuge_ehre_zunge.
+  ///
+  /// In de, this message translates to:
+  /// **'Beschreibt am besten'**
+  String get zeuge_ehre_zunge;
+
+  /// No description provided for @zeuge_ruf_langsam.
+  ///
+  /// In de, this message translates to:
+  /// **'Langsamer, bitte!'**
+  String get zeuge_ruf_langsam;
+
+  /// No description provided for @zeuge_ruf_farbe.
+  ///
+  /// In de, this message translates to:
+  /// **'Welche Farbe?'**
+  String get zeuge_ruf_farbe;
+
+  /// No description provided for @zeuge_ruf_hut.
+  ///
+  /// In de, this message translates to:
+  /// **'Hut oder kein Hut?'**
+  String get zeuge_ruf_hut;
+
+  /// No description provided for @zeuge_ruf_haare.
+  ///
+  /// In de, this message translates to:
+  /// **'Und die Haare?'**
+  String get zeuge_ruf_haare;
+
+  /// No description provided for @zeuge_ruf_nochmal.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch mal von vorn.'**
+  String get zeuge_ruf_nochmal;
+
+  /// No description provided for @zeuge_ruf_klar.
+  ///
+  /// In de, this message translates to:
+  /// **'Ich sehe es genau vor mir.'**
+  String get zeuge_ruf_klar;
+
+  /// No description provided for @zeitung_schein_zug.
+  ///
+  /// In de, this message translates to:
+  /// **'Augen auf: Wer saß am Fenster?'**
+  String get zeitung_schein_zug;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

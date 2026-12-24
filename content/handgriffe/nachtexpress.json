@@ -51,7 +51,7 @@
         "handgriff": "nahaufnahme",
         "titel": "Rubys Hutschachtel",
         "auftrag": "Federn, Perlen, ein loses Futter.",
-        "grund": "samt",
+        "grund": "hutschachtel",
         "grundfarbe": "B58A98",
         "funde": [
           {"id": "pass", "was": "notizbuch", "x": 46, "y": 42, "gross": 1.5, "farbe": "2F4A3A", "dreh": -6, "name": "Ein Pass", "text": "Auf den Namen Ruth Kowalski."},
