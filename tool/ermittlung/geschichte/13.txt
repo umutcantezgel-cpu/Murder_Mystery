@@ -1439,6 +1439,7 @@ Fünf Rohre, fünf Töne. Spiel sie nach.
 = Five pipes, five notes. Play them back.
 $ handgriff: "klavier"
 $ melodie: ["C5","E5","G5","C6","A5","C6","A5","G5:2"]
+$ vorspiel: "rohr"
 $ tempo: 92
 +ende
 Beim letzten Ton nimmt Frau Sommerfeld die Hände vor den Mund. „Alle Vögel sind schon da“, sagt sie. „Und immer noch viel zu schnell.“

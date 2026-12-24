@@ -153,6 +153,32 @@
    "yilmaz": ["vera", 0.5], "jutta": ["jane", -1.5, "telefon"], "rojda@sturm12": ["eve", 0, "telefon"], "wache12": ["paul", 0.5, "telefon"], "kranz": ["mary", -3, "telefon"], "gast11": ["eve", -2],
    "gast12": ["michael", 1.5], "hedda@l_bank12": ["anna", -3, "alt", "leise"], "marcy@l_bank12": ["vera", -1, "leise"], "rojda_telefon": ["eve", 0, "telefon"], "gast_morgen": ["charles", 2.5, "telefon"]
   },
+  "geschichte_13": {
+   "hedda": ["anna", -3, "telefon", "alt"], "brenner": ["jane", 0], "yilmaz": ["vera", 0.5], "petersen@lied_zu_zweit13": ["george", -1, "leise"], "kubin@lied_zu_zweit13": ["charles", -0.5, "leise"], "kubin@wahl13": ["charles", -0.5, "leise"],
+   "brenner@brenner_bis_wohin13": ["jane", 0, "leise"]
+  },
+  "geschichte_14": {
+   "brenner": ["jane", 0], "pfannstiel": ["paul", 1], "krall": ["michael", -2], "sacht": ["mary", 0, "leise"], "eule": ["mary", 0, "leise"], "schneemann": ["michael", -2], "wetter": ["eve", 1], "umschlag": ["eponine", 0], "overall": ["george", -1],
+   "scheitel": ["charles", -0.5], "mond": ["george", -3.5, "nah"], "quitt": ["george", -3.5]
+  },
+  "geschichte_15": {
+   "brenner": ["jane", 0], "rieke": ["fantine", 0.5], "dombrowsky": ["george", 1.5], "tietjen": ["charles", 0.5], "jette": ["eve", 2.5], "noack": ["paul", 1], "grabowski": ["michael", -3], "mandel": ["azelma", -2.5], "konstantin": ["michael", 1],
+   "zumbusch": ["vera", -2.5, "alt"], "walter_telefon": ["paul", -2.5, "telefon"], "rieke@gestanden15": ["fantine", 0.5, "leise"], "rieke@geht15": ["fantine", 0.5, "leise"], "rieke@stube15": ["fantine", 0.5, "leise"]
+  },
+  "geschichte_16": {
+   "arne": ["michael", -1.5], "tjark": ["paul", 3.5], "ohlsen": ["eve", -1.5], "wiebke": ["jane", -2.5], "rahimi": ["paul", 0], "zoellner": ["george", 2], "kapitaenin": ["vera", -0.5, "atem"], "hein": ["charles", 0, "alt"],
+   "marlies": ["fantine", -3, "alt", "atem"], "brenner": ["jane", 0], "marlies_hafen": ["fantine", -3, "alt", "hafen", "atem"], "kapitaenin_hafen": ["vera", -0.5, "hafen", "atem"], "kapitaenin@brief16": ["vera", -0.5, "hafen", "atem"],
+   "marlies@r_band16:anruf": ["fantine", 0, "band", "atem"], "marlies@r_band16:probe": ["fantine", -3, "alt", "nah", "atem"], "kapitaenin@r_band16": ["vera", -0.5, "nah"], "ohlsen@r_band16": ["eve", -1.5, "nah"], "wiebke@r_band16": ["jane", -2.5, "nah"],
+   "papagei_wiebke": ["jane", 2.5, "papagei"], "papagei_adomako": ["vera", 4, "papagei"], "papagei_ohlsen": ["eve", 3.5, "papagei"], "papagei_arne": ["michael", 5, "papagei"], "papagei_hein": ["charles", 7, "papagei"],
+   "enzo@stuhl_a16": ["george", -1.5, "alt", "leise"], "enzo@wahl16": ["george", -1.5, "alt", "leise"], "arne@knoten16": ["michael", -1.5, "leise"], "tjark@niedrig16": ["paul", 3.5, "leise"]
+  },
+  "geschichte_17": {
+   "hannes": ["michael", 0], "jutta": ["eponine", -1, "telefon"], "ruediger": ["charles", 0], "gisela": ["vera", -2], "hilde": ["azelma", -2.5], "tarek": ["george", 1.5], "swantje": ["jane", 0],
+   "ottilie": ["eve", -2, "alt"], "ottilie_telefon": ["eve", -2, "telefon", "alt"], "taxi": ["paul", 1.5], "marlies": ["fantine", -3, "telefon", "alt"],
+   "walter@treffen17": ["paul", -2.5, "leise"], "gisela@treffen17": ["vera", -2, "leise"], "hannes@treffen17": ["michael", 0, "leise"], "tarek@treffen17": ["george", 1.5, "leise"],
+   "hilde@wer17": ["azelma", -2.5, "leise"], "ruediger@gesteht17": ["charles", 0, "langsam"], "ruediger@vonallein17": ["charles", 0, "leise"], "ruediger@gefunden17": ["charles", 0, "leise"],
+   "ruediger@albert_o17": ["charles", 0, "leise"], "ottilie@albert_o17": ["eve", -2, "leise", "alt"], "hilde@taxi17": ["azelma", -2.5, "leise"]
+  },
   "gewoelbe": {"moser": ["charles", -2.5, "langsam"]},
   "abendfrieden": {"halm": ["george", -2.5], "baumpflege": ["michael", -3, "telefon"], "chefin": ["mary", -3], "adeyemi": ["vera", 0], "bruno": ["michael", -2]},
   "abendfrieden_02": {"chefin": ["mary", -3, "telefon"]},

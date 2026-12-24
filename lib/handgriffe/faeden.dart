@@ -1,7 +1,9 @@
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../klang/kapitelstimme.dart';
 import '../klang/klang.dart';
 import '../l10n/gen/app_localizations.dart';
 import '../ui/haptics.dart';
@@ -10,6 +12,7 @@ import 'pinnwand.dart';
 
 /// Wollfäden zwischen Karten spannen: `links[i]` gehört zu `rechts[i]`. Mit
 /// `hinweise` wird daraus eine Denkaufgabe, deren Sätze sich durchstreichen lassen.
+/// Nennt `stimme` ein Kapitel, reden die linken Karten, wenn man sie anfasst.
 class FadenSpannen extends StatefulWidget {
   const FadenSpannen({super.key, required this.szene, required this.onFertig, required this.onZurueck, this.vorher, this.onStand});
 
@@ -41,6 +44,25 @@ class _FadenSpannenState extends PinnwandZustand<FadenSpannen> {
   int? _gewaehlt, _zug;
   bool _zugVonRechts = false;
   Offset _finger = Offset.zero;
+
+  Kapitelstimme? _stimme;
+
+  @override
+  void initState() {
+    super.initState();
+    final kapitel = szene.text('stimme');
+    if (kapitel.isNotEmpty) unawaited(Kapitelstimme.laden(kapitel).then((s) => mounted ? _stimme = s : s.dispose()));
+  }
+
+  @override
+  void dispose() {
+    _stimme
+      ?..stopp()
+      ..dispose();
+    super.dispose();
+  }
+
+  void _rede(int i) => i < _n ? unawaited(_stimme?.sprich(null, _links[i]) ?? Future.value()) : null;
 
   List<int>? _vorher() {
     final v = widget.vorher;
@@ -186,6 +208,7 @@ class _FadenSpannenState extends PinnwandZustand<FadenSpannen> {
     marke = i;
     Haptics.light();
     Klang.instanz.spiele('karte', laut: 0.4);
+    _rede(i);
   }
 
   /// Die Karte der anderen Seite unter dem Finger, mit etwas Nachsicht.
@@ -240,6 +263,7 @@ class _FadenSpannenState extends PinnwandZustand<FadenSpannen> {
       _waehle(i);
       Haptics.light();
       Klang.instanz.spiele('karte', laut: 0.5);
+      _rede(i);
     } else if (g == i) {
       _waehle(null);
       final an = i < _n ? i : _wert.indexOf(i - _n);

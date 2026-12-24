@@ -110,6 +110,12 @@ const platten = [
   Platte('hundert_stuehle', 'Hundert Stühle', Color(0xFFC9A24B), kapitel: 'geschichte_10'),
   Platte('fuenf_leitungen', 'Fünf Leitungen', Color(0xFF5FA8A0), kapitel: 'geschichte_11', rueckseite: 'Nachdenken', rueckstueck: 'nachdenken'),
   Platte('ganz', 'Ganz', Color(0xFFF2DDB0), kapitel: 'geschichte_12', rueckseite: 'Danach', rueckstueck: 'danach'),
+  // Das zweite Buch.
+  Platte('zwei_stuehle', 'Zwei Stühle', Color(0xFFB5533C), kapitel: 'geschichte_13'),
+  Platte('maskenball', 'Bis Mitternacht', Color(0xFFE2C35A), kapitel: 'geschichte_14'),
+  Platte('tauwetter', 'Guten Morgen, Frau Zumbusch', Color(0xFF8FC3C9), kapitel: 'geschichte_15'),
+  Platte('fruehstueck', 'Frühstück auf dem Wasser', Color(0xFF6FA3B8), kapitel: 'geschichte_16', rueckseite: 'Luft holen', rueckstueck: 'atempause', zugabe: 'Zwei Enden', zugabestueck: 'zwei_enden'),
+  Platte('unterwegs', 'Unterwegs', Color(0xFF7FA05A), kapitel: 'geschichte_17', rueckseite: 'Siebenundzwanzig Haltestellen', rueckstueck: 'haltestellen'),
   // Aus der Altstadt.
   Platte('beschattung', 'Dreißig Schritte Abstand', Color(0xFF8C8FA8), kapitel: 'beschattung:mittwoch'),
   Platte('altstadt', 'Linie drei', Color(0xFFD9A441), kapitel: 'altstadt', rueckseite: 'Zweiundzwanzig Laternen', rueck: 'abend', zugabe: 'Ein Schirm zu viel', zugabestueck: 'altstadt_regen'),
