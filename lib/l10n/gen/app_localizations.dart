@@ -18532,6 +18532,12 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Schnee'**
   String get buero_boden_snow;
+
+  /// Bestätigen einer Entscheidung: was danach nicht mehr geht
+  ///
+  /// In de, this message translates to:
+  /// **'Das ist endgültig. Die anderen Möglichkeiten fallen in dieser Entscheidung dann weg.'**
+  String get party_karte_endgueltig;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

@@ -73,7 +73,7 @@
     },
     {
       "id": "ui.karte.endgueltig",
-      "text": "Das ist endgültig. Die anderen Möglichkeiten fallen in dieser Entscheidung dann weg."
+      "text": "Das ist endgültig. Danach gibt es in dieser Entscheidung keinen zweiten Versuch."
     },
     {
       "id": "ui.karte.ja",

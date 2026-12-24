@@ -66,6 +66,7 @@ Map<String, String> _baueRundenTexte() => {
   'ui.zug.rechnung': _de.party_zug_rechnung('{a}', '{b}', '{mod}', '{summe}', '{anlauf}'),
   'ui.zug.tischruf': _de.party_zug_tischruf,
   'ui.zug.pech_szene': _de.party_zug_pech_szene,
+  'ui.karte.endgueltig': _de.party_karte_endgueltig,
   'ui.zug.nochmal': _de.party_zug_nochmal,
   'ui.zug.umweg_knopf': _de.party_zug_umweg_knopf,
   'ui.zug.fund_zeigen': _de.party_zug_fund_zeigen,

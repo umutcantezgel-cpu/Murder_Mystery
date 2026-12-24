@@ -3414,5 +3414,6 @@
   "buero_boden_gravel": "Gravel",
   "buero_boden_grass": "Grass",
   "buero_boden_gasse": "Cobbles",
-  "buero_boden_snow": "Snow"
+  "buero_boden_snow": "Snow",
+  "party_karte_endgueltig": "This is final. The other options are then gone for this decision."
 }

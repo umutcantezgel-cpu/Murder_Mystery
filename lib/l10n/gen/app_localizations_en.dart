@@ -11330,4 +11330,8 @@ class LEn extends L {
 
   @override
   String get buero_boden_snow => 'Snow';
+
+  @override
+  String get party_karte_endgueltig =>
+      'This is final. The other options are then gone for this decision.';
 }

@@ -9606,5 +9606,9 @@
   "buero_boden_gravel": "Kies",
   "buero_boden_grass": "Gras",
   "buero_boden_gasse": "Kopfstein",
-  "buero_boden_snow": "Schnee"
+  "buero_boden_snow": "Schnee",
+  "party_karte_endgueltig": "Das ist endgültig. Die anderen Möglichkeiten fallen in dieser Entscheidung dann weg.",
+  "@party_karte_endgueltig": {
+    "description": "Bestätigen einer Entscheidung: was danach nicht mehr geht"
+  }
 }

@@ -11374,4 +11374,8 @@ class LDe extends L {
 
   @override
   String get buero_boden_snow => 'Schnee';
+
+  @override
+  String get party_karte_endgueltig =>
+      'Das ist endgültig. Die anderen Möglichkeiten fallen in dieser Entscheidung dann weg.';
 }
