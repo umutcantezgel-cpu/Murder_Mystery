@@ -10872,6 +10872,9 @@ class LDe extends L {
   String get buero_hinsetzen => 'Hinsetzen';
 
   @override
+  String get buero_aufstehen => 'Aufstehen';
+
+  @override
   String get buero_abheben => 'Abheben';
 
   @override

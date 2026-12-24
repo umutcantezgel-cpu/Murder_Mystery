@@ -56,6 +56,12 @@ marlies: Der Hafen riecht nach Teer und Abfahrt. Ich habe einen kleinen Knoten i
 marlies: Enzo hat angerufen. Er hat gesagt, das Licht ist gut. // Enzo rang. He said the light is good.
 du: Sonst nichts? // Nothing else?
 marlies: Von Enzo ist das ein Liebesbrief. // From Enzo that is a love letter.
+@alltag marlies | nach:geschichte_22
+marlies: Ich lese jetzt auch die Rückseite von Schildern. Seit Oktober. // I have started reading the backs of signs as well. Since October.
+du: Und was steht da? // And what do they say?
+marlies: Meistens nichts. Aber jetzt weiß ich es. // Nothing, mostly. But now I know.
+@alltag marlies | nach:geschichte_23
+marlies: Das Klavier am Hang klirrt nicht mehr. Herr Habicht hat sich beschwert. // The piano up at Hillside House has stopped rattling. Mr. Habicht has complained.
 
 @wer walter | detektei | Walter // Walter | briefkaesten kastanie hofbank kuechentisch modellbahn tomaten rosen gartenpumpe | nach:geschichte_02
 @alltag walter
@@ -86,6 +92,11 @@ walter: Den Satz „Unbekannt verzogen“ gibt es bei mir nicht mehr. Alle sind 
 walter: Ich schwimme! Bis zur dritten Kachel. Dorle sagt, die vierte ist nur Kopfsache. // I can swim! As far as the third tile. Dorle says the fourth is all in the mind.
 @alltag walter | nach:geschichte_20
 walter: Bei den Füßen bin ich schon. Der Rest von mir ist unterwegs. // My feet have got the hang of it. The rest of me is on its way.
+@alltag walter | nach:geschichte_22
+walter: Mir ist heute die halbe Zeitung in eine Pfütze gefallen. Es war die Hälfte mit dem Wetter. Hat sogar gestimmt. // I dropped half the newspaper in a puddle today. It was the half with the weather in it. It was even right.
+@alltag walter | nach:geschichte_23
+walter: Zum Haus am Hang geh ich jetzt zu Fuß, Dreizehn. Der Busfahrer sagt, nach ihm kommt nur noch Wetter. // I walk up to Hillside House these days, Thirteen. The bus driver says after him there’s nothing but weather.
+walter: Und? Das Wetter ist ganz nett, wenn man es grüßt. // So what? The weather is quite nice if you say hello to it.
 
 @wer fatma | detektei | Fatma // Fatma | zeichentisch lesetisch buecherregal kuechentisch sofa_buero fernrohr vogel gemaelde | nach:schlosskeller_09
 @alltag fatma
@@ -108,6 +119,10 @@ fatma: Seit Neujahr falte ich Papier wieder, ohne vorher nachzusehen, wer es ges
 fatma: Weißt du, wie man zwei Hälften klebt? Mit Weizenstärke und Geduld. Die Stärke habe ich. // Know how you glue two halves together? With wheat starch and patience. I have the starch.
 @alltag fatma | wetter:snow
 fatma: Schnee ist auch nur Papier, auf dem noch keiner war. // Snow is just paper nobody has written on yet.
+@alltag fatma | nach:geschichte_22
+fatma: Der Professor war da und wollte meine Naht sehen. Ich hab ihm genau gezeigt, wo man nichts sieht. // The professor came by and wanted to see my seam. I showed him exactly where there’s nothing to see.
+du: Und? // And?
+fatma: Er schreibt drei Seiten darüber, Schatz. // He is writing three pages about it, honey.
 
 @wer can | detektei | Can // Can | kuehlschrank sofa_buero tonbandgeraet jukebox tischtennis lesetisch radio | nach:schlosskeller_09
 @alltag can
@@ -180,6 +195,9 @@ kubin: Ein Brunnen im Hof. Wissen Sie, wer den im Winter abstellt? Ich weiß es 
 kubin: Ein Schlüsselbrett! Endlich jemand, der versteht, dass Schlüssel auch irgendwo zu Hause sein wollen. // A key board! At last someone who understands that keys want a home too.
 @alltag kubin | nach:geschichte_13
 kubin: Herr Petersen kommt jetzt um acht zu mir in den Keller. Wir klopfen nicht mehr. Wir sitzen. // Mr. Petersen comes down to my cellar at eight now. We no longer knock on the pipes. We sit.
+@alltag kubin | nach:geschichte_22
+kubin: Das Museum hat noch meinen Eimer. Mit einem Schild daran: „Leihgabe.“ // The museum still has my bucket. With a label on it: “On loan.”
+kubin: So gut hatte der es bei mir nie. // He never had it that good with me.
 
 @wer milo | haus | Milo // Milo | heizkessel kuechentisch kuechenstuhl_1 lesetisch puppenhaus modellbahn schneekugel fahrrad kastanie | nach:geschichte_04
 @alltag milo
@@ -208,6 +226,10 @@ milo: Ich schreib gerade etwas. Es ist noch kein Brief. Es ist erst ein Anfang m
 milo: Jette sagt, in der sieben b darf man jetzt alles fragen. Herr Kessler hat eine Liste gemacht. Meine Frage steht zweimal drauf. // Jette says in class seven b you’re allowed to ask anything now. Mr. Kessler made a list. My question is on it twice.
 
 # --- Besuch aus dem Haus und von den ersten Fällen ----------------------------------------------
+@alltag milo | nach:geschichte_23
+milo: Ich bin jetzt dreizehn. Seit zwei Uhr elf. Ich war extra wach. // I’m thirteen now. Since eleven minutes past two. I stayed awake specially.
+du: Und? Merkt man was? // And? Can you tell?
+milo: Nein. Nur alle anderen haben so geguckt, als ob. // No. It’s just that everyone else looked as if they could.
 
 @wer petersen | haus | Herr Petersen // Mr. Petersen
 @wer sommerfeld | haus | Frau Sommerfeld // Mrs. Sommerfeld
@@ -568,6 +590,15 @@ rosi: Das ganze Zeugnis. Auswendig. Ich habe mitgeschrieben. Maschine sechs, die
 @wer kessler | schule | Herr Kessler // Mr. Kessler
 @wer sandig | schule | Frau Doktor Sandig // Dr. Sandig
 @wer holger | schule | Herr Matuschek // Mr. Matuschek
+@wer ansgar | geschichte_22 | Ansgar Haferkamp // Ansgar Haferkamp
+@wer renate | museum_herbst | Renate Oswald // Renate Oswald
+@wer cosima | museum_herbst | Cosima Rehbein // Cosima Rehbein
+@wer siebenhaar | museum_herbst | Professor Siebenhaar // Professor Siebenhaar
+@wer blank | museum_herbst | Frau Direktorin Blank // Director Blank
+@wer edda | museum_herbst | Tante Edda // Aunt Edda
+@wer nothnagel | hanghaus_martin | Frau Nothnagel // Mrs. Nothnagel
+@wer wachsmuth | hanghaus_martin | Herr Wachsmuth // Mr. Wachsmuth
+@wer wenk | hanghaus_martin | Herr Wenk // Mr. Wenk
 @wer hedda | hanghaus | Hedda // Hedda
 @wer habicht | hanghaus | Herr Habicht // Mr. Habicht
 @wer pfannstiel | theater | Herr Pfannstiel // Mr. Pfannstiel
@@ -1101,6 +1132,130 @@ milo: Man hört, dass man hinhört. Das ist fast dasselbe. // You can hear yours
 = Wachsein geübt, mit Milo. Einer von uns ist durchgefallen und schlief ein. // Practised being awake, with Milo. One of us failed and fell asleep.
 = Man hört, dass man hinhört. (Milo) // You can hear yourself listening. (Milo)
 
+@besuch haferkamp | ansgar renate | nach:geschichte_22 | gemaelde | Sechs Wörter // Six words
+ansgar: Guten Tag. Ich hab was mitgebracht. // Good afternoon. I brought something along.
+renate: Das waren sechs Wörter! Auf so viele am Stück habe ich dreiundvierzig Jahre gewartet. // That was six words! I waited forty-three years for that many in a row.
+-: Er packt ein schmales Bild aus. Darauf ist ein Hund mit sehr viel Wurst. // He unwraps a narrow picture. It shows a dog with a great many sausages.
+ansgar: Frau Rehbein hat ihn noch einmal gemalt. Allein. Damit er auch einmal in der Mitte steht. // Ms. Rehbein painted him again. On his own. So that he gets to be in the middle for once.
+? Und wo sind Sie auf dem Bild? // And where are you in the picture?
+ansgar: Nirgends. Ich hab es nur getragen. // Nowhere. I just carried it.
+renate: Dreh es um. // Turn it round.
+-: Hinten steht in Renates Schrift: „Getragen von Ansgar. Unterwegs nicht verloren gegangen.“ // On the back, in Renate’s handwriting: “Carried by Ansgar. Not lost on the way.”
+? Wie hieß der Hund eigentlich? // What was the dog called, by the way?
+-: Die beiden sehen sich an. Dann fangen sie gleichzeitig an zu lachen. // The two of them look at each other. Then they both start laughing at once.
+renate: Dreiundvierzig Jahre! Und keiner hat gefragt! // Forty-three years! And nobody ever asked!
+ansgar: Ich ruf den Schorsch an. // I’ll ring Schorsch.
+renate: Er ruft jemanden an! // He is going to ring somebody!
+= Auf der Vorderseite ein Hund, auf der Rückseite Ansgar. Zusammen ein Familienbild. // A dog on the front, Ansgar on the back. Together, a family portrait.
+= Ansgar Haferkamp hat freiwillig telefoniert. Der Hund bekommt nachträglich einen Namen. // Ansgar Haferkamp made a telephone call of his own free will. The dog is to get his name after all.
+
+@besuch cosima | cosima | nach:geschichte_22 | kuechentisch | Kein Apfel // Not an apple
+cosima: Ich wollte heute früh den nächsten Apfel malen. Und auf einmal wusste ich nicht, wozu. // I was going to paint the next apple this morning. And suddenly I didn’t know what for.
+-: Sie sieht in die Küche. Auf einem Teller liegt eine Birne. // She looks into the kitchen. There is a pear on a plate.
+cosima: Darf ich? // May I?
+? Die Birne? Nur zu. // The pear? Go ahead.
+-: Eine Stunde lang ist es still. Dann hält sie das Blatt hoch. Es ist eindeutig ein Apfel. // For an hour it is quiet. Then she holds up the sheet. It is quite clearly an apple.
+cosima: Das dauert noch. Dreiundvierzig Jahre legt man nicht einfach in die Obstschale. // This will take a while. You don’t just put forty-three years down in the fruit bowl.
+-: Dann beißt sie in die Birne. „Schmeckt anders“, sagt sie, sehr nachdenklich. // Then she bites into the pear. “Tastes different,” she says, very thoughtfully.
+? Malen Sie doch Marlies. // Why not paint Marlies?
+marlies: Von rechts bitte. Links bin ich noch nicht fertig. // From the right, please. I’m not finished on the left yet.
+cosima: Sie halten ja still. Das können sonst nur Äpfel. // You are holding still. Usually only apples can do that.
+marlies: Fernsehen. Man sitzt da und wartet auf das rote Licht. // Television. You sit there and wait for the red light.
+-: Auf dem Bild lächelt Marlies. In der Hand hält sie, ganz klein, einen Apfel. // In the picture Marlies is smiling. In her hand, very small, she is holding an apple.
+= Cosima Rehbein hat eine Birne gemalt. Sie sieht aus wie ein Apfel mit guten Vorsätzen. // Cosima Rehbein has painted a pear. It looks like an apple with good intentions.
+= Marlies ist jetzt ein Gemälde. Sie hat stillgehalten, bis der Tee kalt war. // Marlies is now a painting. She held still until the tea was cold.
+
+@besuch siebenhaar | siebenhaar | nach:geschichte_22 | lesetisch | Widerlegt // Refuted
+siebenhaar: Ich bin widerlegt. Vor neun Zeugen und einem Hund. So glücklich war ich zuletzt als Student. // I have been refuted. Before nine witnesses and a dog. I haven’t been this happy since I was a student.
+siebenhaar: Nun schreibe ich ein neues Buch. Es fehlt nur noch der Titel. // So now I am writing a new book. All it needs is a title.
+? „Der Hund.“ // “The Dog.”
+siebenhaar: Ist das offen gemeint? // Is that meant to be open-ended?
+du: Nein. Das ist der Hund. // No. That is the dog.
+-: Er schreibt es auf. Er schreibt noch etwas dahinter, streicht es durch und atmet aus. // He writes it down. He adds something, crosses it out and breathes a sigh of relief.
+? Fragen Sie doch die Malerin. // Why not ask the painter?
+siebenhaar: Das tue ich. Wir telefonieren jetzt dienstags. Sie sagt jedes Mal: „Es ist, was drauf ist.“ // I do. We talk on the telephone on Tuesdays now. Each time she says: “It is what’s in it.”
+siebenhaar: Ich verstehe es noch nicht ganz. Aber ich komme näher. // I don’t quite understand it yet. But I’m getting closer.
+= Das neue Buch von Professor Siebenhaar heißt „Der Hund“. Es hat bisher eine Seite, und die stimmt. // Professor Siebenhaar’s new book is called “The Dog”. So far it has one page, and that page is right.
+= Professor Siebenhaar telefoniert dienstags mit der Wahrheit. Sie malt nebenbei. // Professor Siebenhaar talks to the truth on Tuesdays. It paints while it listens.
+
+@besuch blank | blank | nach:geschichte_22 | empfang | Genehmigt // Approved
+blank: Ja, genehmigt. Worum geht es? // Approved, yes. What is it about?
+-: Frau Direktorin Blank ist noch nicht ganz zur Tür herein. Die Fußmatte ist schon unterschrieben. // Director Blank is not quite through the door. The doormat has already been signed.
+? Nur um eine Tasse Tee. // Just about a cup of tea.
+blank: In dreifacher Ausfertigung? // In triplicate?
+du: In einer Tasse. // In one cup.
+-: Sie unterschreibt die Untertasse und lehnt sich zurück. Es sieht aus wie Urlaub. // She signs the saucer and leans back. It looks like a holiday.
+? Lesen Sie das eigentlich vorher? // Do you ever read it first?
+blank: Seit Oktober. Es dauert, aber man erfährt so viel! Wussten Sie, dass unser Museum einen Garten hat? // Since October. It takes time, but one learns so much! Did you know that our museum has a garden?
+du: Ja. Da wohnt ein Igel. // Yes. A hedgehog lives there.
+blank: Den habe ich genehmigt? // Did I approve him?
+-: Sie blättert zurück. Sie hat. Sogar mit Schnörkel. // She leafs back. She did. With a flourish, even.
+= Diese Seite ist genehmigt. Die Untertasse auch. // This page is approved. So is the saucer.
+= Frau Direktorin Blank liest jetzt, was sie unterschreibt. Der Igel darf bleiben. // Director Blank now reads what she signs. The hedgehog may stay.
+
+@besuch edda | edda renate | nach:geschichte_22 | sofa_buero | Die vierte Strophe // The fourth verse
+edda: Kindchen, zieht es hier? // My dear, is there a draught in here?
+? Ich mache das Fenster zu. // I will close the window.
+edda: Auf! Ich singe besser, wenn es zieht. // Open it! I sing better in a draught.
+-: Sie singt vier Strophen. Die vierte handelt von einem Hund. Im Treppenhaus klatscht jemand. // She sings four verses. The fourth is about a dog. Somebody claps in the stairwell.
+renate: Bei der Hochzeit waren es drei. // At the wedding there were three.
+edda: Da wusste ich ja noch nicht, wie es ausgeht. // I didn’t know how it ended back then.
+? Singen Sie uns etwas vor? // Will you sing for us?
+edda: Erst seit Oktober wieder. Vorher dachte ich, sie lachen über mein Lied. // I only started again in October. Before that I thought they were laughing at my song.
+renate: Und ich dachte, über meinen Schleier. // And I thought it was my veil.
+marlies: Ich dachte einmal ein Jahr lang, das Wetter sei meinetwegen so. // I once thought for a whole year that the weather was my fault.
+-: Dann singen sie zu dritt. Es ist nicht schön. Es ist sehr schön. // Then the three of them sing. It isn’t beautiful. It is very beautiful.
+= Tante Edda hat vier Strophen gesungen. Bei der letzten hat der Wind mitgepfiffen. // Aunt Edda sang four verses. The wind whistled along with the last one.
+= Drei Frauen, ein Lied und kein Schleier in der Torte. Zugabe bis zum Abend. // Three women, one song and no veil in the cake. Encores until evening.
+
+@besuch nothnagel | nothnagel milo | nach:geschichte_23 | garderobe | Dreimal gemessen // Measured three times
+nothnagel: Von der Haustür bis zu mir sind es neun Meter vierzig. Sie dürfen näher kommen. // From the front door to me it is nine metres forty. You may come closer.
+milo: Sie hat mich schon mal gemessen. Da war ich einundfünfzig Zentimeter. // She has measured me before. I was fifty-one centimetres then.
+nothnagel: Dreimal gemessen. Stell dich gerade hin, Junge. // Measured three times. Stand up straight, boy.
+-: Sie misst dreimal. Marlies macht einen Strich an den Türrahmen. Darüber ist noch viel Platz. // She measures three times. Marlies makes a mark on the door frame. There is plenty of room above it.
+? Und wer misst Sie, Frau Nothnagel? // And who measures you, Mrs. Nothnagel?
+nothnagel: Mich? Das hat noch nie jemand gefragt. // Me? Nobody has ever asked that.
+milo: Eins neunundvierzig. Mit Hut eins achtundfünfzig. // One metre forty-nine. One fifty-eight with a hat.
+nothnagel: Dann bin ich nur so groß? Dafür habe ich aber sehr weit gesehen. // Is that all I am? I did see a very long way for that.
+? Wie groß ist eigentlich unser Büro? // How big is our office, actually?
+nothnagel: Leer ist es klein. Mit Leuten darin messe ich nicht. Dann stimmt es nie. // Empty, it is small. I don’t measure it with people in it. Then it never comes out right.
+milo: Zu klein oder zu groß? // Too small or too big?
+nothnagel: Größer. Jedes Mal. // Bigger. Every time.
+= Zwei Striche am Türrahmen: Milo und Frau Nothnagel. Milo ist höher, sagt es aber nicht. // Two marks on the door frame: Milo and Mrs. Nothnagel. Milo’s is higher, but he isn’t saying so.
+= Frau Nothnagel hat das Büro vermessen. Mit Leuten darin ist es größer. // Mrs. Nothnagel has surveyed the office. It is bigger with people in it.
+
+@besuch wachsmuth | wachsmuth | nach:geschichte_23 | empfang | Zweck des Besuchs // Purpose of visit
+wachsmuth: Name, Uhrzeit, Zweck. Ich bin heute privat hier. Darum trage ich mich selbst ein. // Name, time, purpose. I’m here privately today. So I am signing myself in.
+-: Er blättert in eurem Gästebuch. Dann blättert er noch einmal zurück. // He leafs through your guest book. Then he leafs back again.
+wachsmuth: Es fehlt die Spalte für hinaus! Woher wissen Sie, wer noch da ist? // There is no column for leaving! How do you know who is still here?
+? Wir sehen nach. // We go and look.
+wachsmuth: Bei jedem einzeln? // Each one, separately?
+-: Er steht auf, geht durch alle Zimmer und sagt jedem guten Tag. Er braucht fast eine Stunde. // He gets up, walks through all the rooms and says hello to everybody. It takes him almost an hour.
+wachsmuth: Das ist genauer als mein Buch. // That is more accurate than my book.
+? Wir zählen die Tassen. // We count the cups.
+wachsmuth: Und wer zählt den, der zählt? // And who counts the one who is counting?
+marlies: Darum steht immer eine mehr da. // That is why there is always one more.
+-: Herr Wachsmuth nimmt die Tasse, die eine zu viel ist. Er stempelt sie nicht. Er überlegt nur kurz. // Mr. Wachsmuth takes the one cup too many. He doesn’t stamp it. He only thinks about it for a moment.
+= Name: Wachsmuth. Zweck: Guten Tag sagen. Vollständig. // Name: Wachsmuth. Purpose: to say hello. Complete.
+= Herr Wachsmuth hat die Tasse zu viel genommen. Damit geht es auf. // Mr. Wachsmuth took the one cup too many. So now it adds up.
+
+@besuch wenk | wenk kubin | nach:geschichte_23 | heizkessel | Ein zufriedenes Rohr // A contented pipe
+wenk: Erlauben Sie? // May I?
+-: Herr Wenk legt das Ohr an das Heizungsrohr und hebt einen Finger. // Mr. Wenk puts his ear to the heating pipe and lifts one finger.
+wenk: Sie haben es gut hier. Das ist ein zufriedenes Rohr. // You are lucky here. This is a contented pipe.
+kubin: Das ist der Rücklauf. // That is the return pipe.
+wenk: Sage ich doch. Da kommt etwas zurück. // As I said. Something is coming back.
+? Kann man damit etwas verschicken? // Could you send something through it?
+kubin: Wärme. // Heat.
+wenk: Ohne Büchse? So weit waren wir nie! // Without a canister? We never got that far!
+? Wie geht es Ihrer Rohrpost? // How is your pneumatic post?
+wenk: Sie bleibt in der Wand. Amtlich. Ich habe ihr den Brief vorgelesen. // She is staying in the wall. It’s official. I read her the letter.
+kubin: Und? // And?
+wenk: Sie hat durch die Nase geatmet. Ganz höflich. // She breathed through her nose. Very politely.
+kubin: Das macht mein Kessel auch. // My boiler does that too.
+= Unser Heizungsrohr verschickt Wärme, ganz ohne Büchse. Herr Wenk hat den Hut gezogen. // Our heating pipe sends heat, with no canister at all. Mr. Wenk took off his hat to it.
+= Eine Rohrpost und ein Heizkessel lassen sich gegenseitig grüßen. Zwei Herren richten es aus. // A pneumatic post and a boiler send each other their regards. Two gentlemen are passing them on.
+
 # --- Wünsche ------------------------------------------------------------------------------------
 
 @wunsch w_licht | marlies | - | @licht | bei=marlies_schreibtisch weit=2
@@ -1198,3 +1353,10 @@ dank Es kam einer. Er hat nichts gesagt, und wir haben uns gut unterhalten. // S
 @wunsch w_tafel | kessler | nach:geschichte_21 | tafel globus landkarte | -
 bitte Ich vermisse nachmittags etwas, vor dem man stehen und erklären kann. Der Kühlschrank hört zu, aber er fragt nicht nach. // In the afternoons I miss something to stand in front of and explain. The fridge listens, but it doesn’t ask questions.
 dank Ich habe eine Stunde lang die Gezeiten erklärt. Can hat mitgeschrieben. Oder gemalt. Es roch nach Kreide. // I spent an hour explaining the tides. Can took notes. Or drew. It smelled of chalk.
+
+@wunsch w_apfel | cosima | nach:geschichte_22 | @tische | raum=hinterhof
+bitte Ich möchte einmal einen Apfel malen, der noch hängt. Dafür brauche ich einen Tisch im Hof, unter dem Himmel. // I should like to paint an apple that is still on the tree for once. For that I need a table in the yard, under the sky.
+dank Er hängt nicht, es ist nämlich eine Kastanie. Aber es ist die erste Kastanie, die ich je gemalt habe. // It isn’t hanging, because it’s a chestnut. But it is the first chestnut I have ever painted.
+@wunsch w_gong | wachsmuth | nach:geschichte_23 | @klang | raum=treppenhaus
+bitte In Ihrem Treppenhaus hört man nicht, wenn jemand geht. Etwas, das klingt, und man weiß Bescheid. // In your stairwell you can’t hear anyone leave. Something that makes a sound, and one would know.
+dank Es hat geklungen, als ich ging. Da bin ich noch einmal umgekehrt und habe mich verabschiedet. // It rang as I was leaving. So I turned round and said goodbye again.

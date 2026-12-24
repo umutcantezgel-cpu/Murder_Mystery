@@ -13,6 +13,7 @@ import 'package:mordakte/buero/stand.dart';
 import 'package:mordakte/l10n/lookup.dart';
 import 'package:mordakte/meta/meta_store.dart';
 import 'package:mordakte/stil/stil.dart';
+import 'package:mordakte_core/mordakte_core.dart' show Tuning;
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -117,6 +118,25 @@ void main() {
     expect(find.textContaining('Jetzt sehe ich, was ich geschrieben habe'), findsOneWidget);
     expect(b.uebrig, vorher + Buero.wunschlohn);
     debugDefaultTargetPlatformOverride = null;
+    await ende(t);
+  });
+
+  testWidgets('Hinsetzen und wieder aufstehen', (t) async {
+    await oeffne(t);
+    final BueroSeiteState seite = t.state(find.byType(BueroSeite));
+    await warte(t, () => seite.karte != null);
+    final k = seite.karte!, sessel = seite.leben!.buero.steht.firstWhere((s) => s.moebel.id == 'dein_stuhl');
+    expect(k.dingAktion(sessel.x, sessel.y)!.aktion, 'Hinsetzen');
+    k.onStueck(sessel);
+    await t.pump(const Duration(milliseconds: 400));
+    expect(k.sitztAuf(sessel), isTrue);
+    expect(seite.blatt, Bueroblatt.ansehen);
+    seite.auf(Bueroblatt.keines);
+    await t.pump(const Duration(milliseconds: 400));
+    expect(k.dingAktion(sessel.x, sessel.y)!.aktion, 'Aufstehen');
+    k.onStueck(sessel);
+    expect(k.sitztAuf(sessel), isFalse);
+    expect(k.raster.canStand(k.wo.$1, k.wo.$2, Tuning.playerRadius), isTrue);
     await ende(t);
   });
 

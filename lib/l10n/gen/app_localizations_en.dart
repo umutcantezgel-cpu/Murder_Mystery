@@ -10830,6 +10830,9 @@ class LEn extends L {
   String get buero_hinsetzen => 'Sit down';
 
   @override
+  String get buero_aufstehen => 'Stand up';
+
+  @override
   String get buero_abheben => 'Pick up';
 
   @override

@@ -6,6 +6,7 @@ import 'package:mordakte_core/mordakte_core.dart';
 import 'package:mordakte_core/runden.dart' hide KartenQuelle;
 
 import '../game/scene/ding_oeffnung.dart';
+import '../game/scene/sitze.dart';
 import '../game/szenen_erweiterung.dart';
 import '../game/welt_szene.dart';
 import '../l10n/sprache.dart';
@@ -174,6 +175,28 @@ class BueroKarte extends WeltSzene implements GefuehrteSzene, SzenenMoebelorte {
     return best;
   }
 
+  /// Auf [s] kann man sitzen, und es ist noch frei.
+  bool _sitzbar(Stueck s) =>
+      Sitzplatz.auf(s.moebel.alsProp(s.x, s.y), east: false, rueck: false) != null && !_auf(detektivX, detektivY, s) && !_leute.values.any((m) => identical(m.sitzt, s));
+
+  static bool _auf(double x, double y, Stueck s) => x.floor() == s.x && y.floor() == s.y;
+
+  /// Du sitzt auf diesem Möbel.
+  bool sitztAuf(Stueck s) => _auf(detektivX, detektivY, s);
+
+  /// Hinsetzen, und wer schon sitzt, steht wieder auf. `false`: Der Platz ist besetzt.
+  bool setzeDich(Stueck s) {
+    if (entsorgt) return false;
+    if (sitztAuf(s)) {
+      final o = neben(s);
+      if (o != null) stelleDetektiv(o.$1, o.$2, facing: detektivBlick);
+      return true;
+    }
+    if (!_sitzbar(s)) return false;
+    stelleDetektiv(s.x + 0.5, s.y + 0.5, facing: detektivBlick);
+    return true;
+  }
+
   void _kommt(String id, List<String> plaetze, {bool klopft = false}) {
     final da = [for (final p in plaetze) ...buero.steht.where((s) => s.moebel.id == p)];
     // Fehlt sein Lieblingsplatz, stellt man sich irgendwohin, wo es etwas zu sehen gibt.
@@ -187,6 +210,7 @@ class BueroKarte extends WeltSzene implements GefuehrteSzene, SzenenMoebelorte {
       ..bei = s
       ..klopft = klopft
       ..pause = 6 + w.nextDouble() * 30;
+    if (!klopft && _sitzbar(s)) _leute[id]!.setzt(s);
   }
 
   (double, double)? _tuer() {
@@ -229,8 +253,13 @@ class BueroKarte extends WeltSzene implements GefuehrteSzene, SzenenMoebelorte {
     }
   }
 
-  List<(double, double)> _wegNach(_Mensch m, (double, double) ziel) =>
-      [for (final p in raster.findPath(Pt(m.x.floor(), m.y.floor()), Pt(ziel.$1.floor(), ziel.$2.floor())) ?? const <Pt>[]) (p.x + 0.5, p.y + 0.5)];
+  List<(double, double)> _wegNach(_Mensch m, (double, double) ziel) {
+    // Wer sitzt, steht erst auf.
+    final auf = m.sitzt == null ? null : neben(m.sitzt!);
+    m.sitzt = null;
+    final (x, y) = auf ?? (m.x, m.y);
+    return [?auf, for (final p in raster.findPath(Pt(x.floor(), y.floor()), Pt(ziel.$1.floor(), ziel.$2.floor())) ?? const <Pt>[]) (p.x + 0.5, p.y + 0.5)];
+  }
 
   double _seitBild = 0;
 
@@ -259,7 +288,11 @@ class BueroKarte extends WeltSzene implements GefuehrteSzene, SzenenMoebelorte {
               continue;
             }
             m.pause = 14 + m.zufall.nextDouble() * 40;
-            if (m.bei case final s?) m.blick = math.atan2(s.y + 0.5 - m.y, s.x + 0.5 - m.x);
+            if (m.bei case final s? when _sitzbar(s)) {
+              m.setzt(s);
+            } else if (m.bei case final s?) {
+              m.blick = math.atan2(s.y + 0.5 - m.y, s.x + 0.5 - m.x);
+            }
           }
         } else {
           m
@@ -274,13 +307,14 @@ class BueroKarte extends WeltSzene implements GefuehrteSzene, SzenenMoebelorte {
       if ((m.pause -= dt) > 0 || m.ziele.length < 2 && !m.klopft) continue;
       final s = m.klopft ? m.bei! : m.ziele[m.zufall.nextInt(m.ziele.length)];
       final o = neben(s);
-      if (o == null || m.klopft && dist(m.x, m.y, o.$1, o.$2) < 0.8) {
+      if (o == null || m.klopft && (identical(m.sitzt, s) || dist(m.x, m.y, o.$1, o.$2) < 0.8)) {
         m.pause = 20;
         continue;
       }
+      final weg = _wegNach(m, o);
       m
         ..bei = s
-        ..weg = _wegNach(m, o)
+        ..weg = weg
         ..pause = 5;
     }
     _seitBild += dt;
@@ -310,7 +344,7 @@ class BueroKarte extends WeltSzene implements GefuehrteSzene, SzenenMoebelorte {
   @override
   ({String name, String aktion})? dingAktion(int x, int y) {
     final s = _still ? null : _bei(x, y);
-    return s == null ? null : (name: s.moebel.name, aktion: tatwort(oberflaeche, s.moebel, brennt: buero.brennt(s)));
+    return s == null ? null : (name: s.moebel.name, aktion: s.moebel.tut == 'sitzen' && sitztAuf(s) ? oberflaeche.buero_aufstehen : tatwort(oberflaeche, s.moebel, brennt: buero.brennt(s)));
   }
 
   @override
@@ -380,6 +414,14 @@ class _Mensch {
   double x, y, blick = 0, pause = 0;
   List<(double, double)> weg = const [];
   Stueck? bei;
+
+  /// Darauf sitzt man gerade.
+  Stueck? sitzt;
+  void setzt(Stueck s) {
+    sitzt = s;
+    x = s.x + 0.5;
+    y = s.y + 0.5;
+  }
 
   /// Wartet als Besuch darauf, dass man ihn anspricht; geht wieder.
   bool klopft = false, geht = false;

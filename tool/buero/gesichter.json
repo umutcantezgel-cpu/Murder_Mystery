@@ -605,6 +605,103 @@
   "clothing": "Blaue Latzhose, graues Hemd, gelbe Farbe an den Händen",
   "feature": "Schraubenzieher"
  },
+ "ansgar": {
+  "coat": "#6b7076",
+  "skin": "#e6bb96",
+  "hair": "#c9c4ba",
+  "hat": "none",
+  "build": "broad",
+  "outfit": "suit",
+  "gender": "m"
+ },
+ "renate": {
+  "coat": "#B5523C",
+  "skin": "#f0c8a8",
+  "hair": "#b9854a",
+  "hat": "none",
+  "build": "slim",
+  "outfit": "dress",
+  "gender": "w",
+  "clothing": "Ziegelrotes Kleid mit Strickjacke",
+  "feature": "Handtasche"
+ },
+ "cosima": {
+  "coat": "#8FAE3C",
+  "skin": "#e9bf9c",
+  "hair": "#e6e2d8",
+  "hat": "kopftuch",
+  "build": "small",
+  "outfit": "dress",
+  "gender": "w",
+  "clothing": "Farbbeklecktes Kleid, grüner Mantel",
+  "feature": "Pinsel hinter dem Ohr"
+ },
+ "siebenhaar": {
+  "coat": "#55604A",
+  "skin": "#edc5a4",
+  "hair": "#4b4038",
+  "hat": "none",
+  "build": "tall",
+  "outfit": "suit",
+  "gender": "m",
+  "clothing": "Grünes Tweedsakko, Rollkragenpullover",
+  "feature": "Brille. Dickes Buch"
+ },
+ "blank": {
+  "coat": "#2F3E63",
+  "skin": "#f1cdb2",
+  "hair": "#2d2826",
+  "hat": "none",
+  "build": "slim",
+  "outfit": "suit",
+  "gender": "w",
+  "clothing": "Tintenblauer Hosenanzug",
+  "feature": "Füllfederhalter"
+ },
+ "edda": {
+  "coat": "#6A5A7D",
+  "skin": "#eec7a8",
+  "hair": "#f2efe8",
+  "hat": "cloche",
+  "build": "small",
+  "outfit": "dress",
+  "gender": "w",
+  "clothing": "Veilchenfarbenes Kostüm mit Brosche",
+  "feature": "Fächer"
+ },
+ "nothnagel": {
+  "coat": "#4F6F8F",
+  "skin": "#e2b48f",
+  "hair": "#d8d3ca",
+  "hat": "beret",
+  "build": "small",
+  "outfit": "dress",
+  "gender": "w",
+  "clothing": "Blaue Strickjacke über dunklem Kleid",
+  "feature": "Brille"
+ },
+ "wachsmuth": {
+  "coat": "#3B4F78",
+  "skin": "#e6b996",
+  "hair": "#8d8a84",
+  "hat": "cap",
+  "build": "broad",
+  "outfit": "suit",
+  "gender": "m",
+  "clothing": "Dunkelblaue Uniformjacke",
+  "feature": "Schnurrbart"
+ },
+ "wenk": {
+  "coat": "#8A6A2F",
+  "skin": "#f0cfb8",
+  "hair": "#c9c4ba",
+  "hat": "none",
+  "build": "small",
+  "outfit": "suit",
+  "gender": "m",
+  "clothing": "Brauner Pullover über hellem Hemd",
+  "feature": "Brille"
+ },
  "hedda": {
   "coat": "#D09A2C",
   "skin": "#ecd0ba",

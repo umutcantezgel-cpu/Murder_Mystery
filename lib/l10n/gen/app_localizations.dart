@@ -17717,6 +17717,12 @@ abstract class L {
   /// **'Hinsetzen'**
   String get buero_hinsetzen;
 
+  /// No description provided for @buero_aufstehen.
+  ///
+  /// In de, this message translates to:
+  /// **'Aufstehen'**
+  String get buero_aufstehen;
+
   /// No description provided for @buero_abheben.
   ///
   /// In de, this message translates to:

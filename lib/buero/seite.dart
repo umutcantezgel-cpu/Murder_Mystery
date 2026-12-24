@@ -190,6 +190,10 @@ class BueroSeiteState extends State<BueroSeite> {
       Klang.instanz.spiele('schalter', laut: 0.5);
       return karte!.zeigeWelt();
     }
+    if (m.tut == 'sitzen') {
+      final steht = karte!.sitztAuf(s);
+      if (karte!.setzeDich(s) && steht) return;
+    }
     _stueck = s;
     switch (m.tut) {
       case 'platten':

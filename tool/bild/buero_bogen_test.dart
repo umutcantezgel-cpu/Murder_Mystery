@@ -1,7 +1,8 @@
 // Bildwerkstatt: „Dein Büro“ auf seiner echten Seite, auf Handy und PC. Keine Behauptungen; nur zum Ansehen.
-//   GERAET=hoch,quer,pc SPRACHE=en NUR=karte,abend,besuch,ansehen,platten,himmel,buch,einrichten,wahl flutter test --no-pub tool/bild/buero_bogen_test.dart
+//   GERAET=hoch,quer,pc SPRACHE=en NUR=karte,abend,besuch,sitzen,ansehen,platten,himmel,buch,einrichten,wahl flutter test --no-pub tool/bild/buero_bogen_test.dart
 //   →  build/bild/buero/. KAPITEL=30 bestimmt, wie viele Kapitel gelöst sind, STAND='{…}' den eingerichteten Stand,
-//   STUNDE=9 die Uhrzeit, BESUCH=<id> wer klopft, BESUCHE=7 wie viele schon da waren.
+//   STUNDE=9 die Uhrzeit, BESUCH=<id> wer klopft, BESUCHE=7 wie viele schon da waren,
+//   MOEBEL=<id> worauf man sitzt.
 import 'dart:convert';
 import 'dart:io';
 import 'dart:ui' as ui;
@@ -40,7 +41,7 @@ void main() {
 
   for (final MapEntry(key: name, value: groesse) in _geraete.entries) {
     if (!geraet.contains(name)) continue;
-    for (final was in const ['karte', 'abend', 'besuch', 'ansehen', 'platten', 'himmel', 'buch', 'einrichten', 'wahl']) {
+    for (final was in const ['karte', 'abend', 'besuch', 'sitzen', 'ansehen', 'platten', 'himmel', 'buch', 'einrichten', 'wahl']) {
       if (nur != null && !nur.contains(was)) continue;
       testWidgets('$name $was', (t) async {
         if (name == 'pc') debugDefaultTargetPlatformOverride = TargetPlatform.linux;
@@ -90,6 +91,8 @@ void main() {
             if (env['BESUCH'] case final id?) seite.leben!.buch.besuche.retainWhere((b) => b.id == id);
             await t.pump(const Duration(seconds: 8));
             await warte(40);
+          case 'sitzen':
+            seite.karte!.setzeDich(seite.leben!.buero.steht.firstWhere((s) => s.moebel.id == (env['MOEBEL'] ?? 'dein_stuhl')));
           case 'ansehen':
             seite.karte!.onStueck(seite.leben!.buero.steht.firstWhere((s) => s.moebel.tut == 'fallwand' || s.moebel.tut == 'weiter'));
           case 'himmel':
