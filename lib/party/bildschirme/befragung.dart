@@ -9,6 +9,7 @@ import '../aussage_stimme.dart';
 import '../ersthinweis.dart';
 import '../erzaehler_szene.dart';
 import '../gespraechsbuehne.dart';
+import '../handarbeit.dart' show Erwiderung;
 import '../party_stil.dart';
 import '../personenkachel.dart';
 import '../sitzung.dart';
@@ -176,7 +177,9 @@ class _BefragungBildschirmState extends State<BefragungBildschirm> {
 }
 
 /// Eine Befragung als Szene: die Person groß im Bild, unten das Thema und die Fragen als Knöpfe.
-/// Nach der Frage steht ihre Antwort da, je Preisgabe ein eigenes Zitat.
+/// Nach der Frage steht ihre Antwort da, je Preisgabe ein eigenes Zitat. Spricht die App die Rolle
+/// und kennt die Akte Erwiderungen, bleiben die übrigen Fragen zum Nachfragen stehen: Jede bekommt
+/// ihre eigene Erwiderung, am Stand des Abends ändert das nichts.
 class VerhoerSzene extends StatefulWidget {
   const VerhoerSzene({super.key, required this.sitzung, required this.karte, required this.marke, required this.onFrage, required this.aktionen, this.ueberKarte = false, this.dazu});
 
@@ -197,16 +200,58 @@ class VerhoerSzene extends StatefulWidget {
 }
 
 class _VerhoerSzeneState extends State<VerhoerSzene> {
-  bool _spricht = false;
+  bool _spricht = false, _erwidert = false;
 
   /// Hier gefragt: Nur dann spricht die Antwort von selbst.
   bool _frisch = false;
+
+  /// Fragen, die nach der ersten noch gestellt wurden, die jüngste zuletzt.
+  final List<int> _nachgefragt = [];
+  final _kopf = GlobalKey();
+
+  void _frageNach(int i) {
+    setState(() => _nachgefragt.add(i));
+    // Auf kleinen Handys ist die Seite bis zu den Fragen gerollt: Die Erwiderung steht oben.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (_kopf.currentContext case final c? when c.mounted) Scrollable.ensureVisible(c, duration: MBewegung.ruhig(c) ? Duration.zero : const Duration(milliseconds: 220));
+    });
+  }
+
+  Widget _frage(int i, int nummer, VoidCallback onTap) => Padding(
+    padding: const EdgeInsets.only(bottom: MMass.s8),
+    // Eigener Knoten, damit die Kennung nicht in der Karte aufgeht (Browserproben).
+    child: Semantics(
+      container: true,
+      identifier: 'befragung-frage-${widget.karte.id}-$i',
+      child: Antwortbalken(nummer: nummer, text: widget.karte.fragen[i], onTap: onTap),
+    ),
+  );
 
   @override
   Widget build(BuildContext context) {
     final s = widget.sitzung, k = widget.karte;
     final antwort = k.antwortKarten;
     final breit = MRahmen.doppelseite(context);
+    final erwiderungen = antwort == null ? const <Erwiderung>[] : s.daten.handarbeit?.erwiderungen(k.id) ?? const <Erwiderung>[];
+    final gestellt = _nachgefragt.lastOrNull ?? k.frage;
+    final erwiderung = gestellt == null ? null : erwiderungen.elementAtOrNull(gestellt);
+    final nachfragen = [
+      if (erwiderungen.isNotEmpty)
+        for (var i = 0; i < k.fragen.length; i++)
+          if (i != k.frage && !_nachgefragt.contains(i)) i,
+    ];
+    final stimme = switch (k.antwort) {
+      final a? => AussageStimme(
+        sitzung: s,
+        kennung: k.id,
+        text: a.join(' '),
+        vonSelbst: _frisch ? 0 : null,
+        onSpricht: (an) {
+          if (mounted) setState(() => _spricht = an);
+        },
+      ),
+      _ => null,
+    };
     return PartySzene(
       kulisse: 1 + (s.runde + k.id.hashCode) % 4,
       offen: 0.8,
@@ -218,8 +263,8 @@ class _VerhoerSzeneState extends State<VerhoerSzene> {
         sprecher: s.figurAussehen(k.rolle),
         farbe: s.figurFarbe(k.rolle),
         partner: breit ? s.figurAussehen(Besetzung.detektiv) : null,
-        stimmung: antwort == null ? PortraitStimmung.misstrauisch : stimmungZu(antwort.expand((z) => z).join(' ')),
-        spricht: _spricht,
+        stimmung: erwiderung?.miene ?? (antwort == null ? PortraitStimmung.misstrauisch : stimmungZu(antwort.expand((z) => z).join(' '))),
+        spricht: _spricht || _erwidert,
       ),
       text: Semantics(
         container: true,
@@ -230,6 +275,7 @@ class _VerhoerSzeneState extends State<VerhoerSzene> {
           mainAxisSize: MainAxisSize.min,
           children: [
             Row(
+              key: _kopf,
               children: [
                 Expanded(
                   child: Align(
@@ -237,42 +283,44 @@ class _VerhoerSzeneState extends State<VerhoerSzene> {
                     child: Bauchbinde(name: s.spielerName(k.rolle), farbe: s.figurFarbe(k.rolle), dazu: s.figurTitel(k.rolle)),
                   ),
                 ),
-                if (k.antwort case final a?)
-                  AussageStimme(
-                    sitzung: s,
-                    kennung: k.id,
-                    text: a.join(' '),
-                    vonSelbst: _frisch ? 0 : null,
-                    onSpricht: (an) {
-                      if (mounted) setState(() => _spricht = an);
-                    },
-                  ),
+                if (erwiderung == null) ?stimme,
               ],
             ),
             const SizedBox(height: MMass.s12),
             if (!k.gefragt && k.waehlbar)
               for (var i = 0; i < k.fragen.length; i++)
-                Padding(
-                  padding: const EdgeInsets.only(bottom: MMass.s8),
-                  // Eigener Knoten, damit die Kennung nicht in der Karte aufgeht (Browserproben).
-                  child: Semantics(
-                    container: true,
-                    identifier: 'befragung-frage-${k.id}-$i',
-                    child: Antwortbalken(
-                      nummer: i + 1,
-                      text: k.fragen[i],
-                      onTap: () {
-                        setState(() => _frisch = true);
-                        widget.onFrage(i);
-                      },
-                    ),
-                  ),
-                )
+                _frage(i, i + 1, () {
+                  setState(() => _frisch = true);
+                  widget.onFrage(i);
+                })
             else if (k.gefragt) ...[
-              Text(k.fragen[k.frage!], style: context.schrift.leise.copyWith(fontSize: breit ? 18 : 16)),
+              Text(k.fragen[gestellt!], style: context.schrift.leise.copyWith(fontSize: breit ? 18 : 16)),
               const SizedBox(height: MMass.s8),
-              if (antwort != null && antwort.isEmpty) Text(s.ui('ui.befragung.nichts'), style: MRohSchrift.erzaehler),
-              for (final z in antwort ?? const <List<String>>[]) AussageKarte(z, gross: true),
+              if (erwiderung != null) ...[
+                Gesprochenes(
+                  key: ValueKey('erwiderung-${k.id}-$gestellt'),
+                  sitzung: s,
+                  kennung: k.id,
+                  text: erwiderung.text,
+                  hoerbar: false,
+                  onSpricht: (an) {
+                    if (mounted && an != _erwidert) setState(() => _erwidert = an);
+                  },
+                ),
+                const SizedBox(height: MMass.s12),
+                // Darunter, was die Befragung ergeben hat; das bleibt bei jeder Nachfrage gleich.
+                Row(
+                  children: [
+                    Expanded(child: Text(oberflaeche.solo_notiert.toUpperCase(), style: context.schrift.marke)),
+                    ?stimme,
+                  ],
+                ),
+                const SizedBox(height: MMass.s4),
+              ],
+              if (antwort != null && antwort.isEmpty) Text(s.ui('ui.befragung.nichts'), style: erwiderung == null ? MRohSchrift.erzaehler : MPapierSchrift.kursiv),
+              for (final z in antwort ?? const <List<String>>[]) AussageKarte(z, gross: erwiderung == null),
+              if (nachfragen.isNotEmpty) const SizedBox(height: MMass.s4),
+              for (final (n, i) in nachfragen.indexed) _frage(i, n + 1, () => _frageNach(i)),
             ] else
               Text(s.ui('ui.befragung.vergeben'), style: context.schrift.leise),
             if (widget.dazu case final d? when !k.gefragt) ...[const SizedBox(height: MMass.s12), d],
