@@ -12975,6 +12975,87 @@ class LDe extends L {
   String get zeitung_sammel_neu => 'Aufschlagen';
 
   @override
+  String get zeitung_roman => 'Der Fortsetzungsroman';
+
+  @override
+  String zeitung_roman_teil(int n, int m) {
+    return 'Teil $n von $m';
+  }
+
+  @override
+  String zeitung_roman_von(String name) {
+    return 'von $name';
+  }
+
+  @override
+  String get zeitung_roman_briefe =>
+      'Drei Briefe liegen bereit. Du entscheidest, welcher gedruckt wird.';
+
+  @override
+  String get zeitung_roman_post => 'Post für die Autorin';
+
+  @override
+  String get zeitung_roman_post_text =>
+      'Einer wird abgedruckt. Danach richtet sich, wie es weitergeht.';
+
+  @override
+  String get zeitung_roman_drucken => 'Abdrucken';
+
+  @override
+  String get zeitung_roman_gedruckt => 'Abgedruckt';
+
+  @override
+  String get zeitung_roman_wort =>
+      'Dem Setzer ist ein Wort heruntergefallen. Welches war es?';
+
+  @override
+  String get zeitung_roman_wort_erst =>
+      'Im Text fehlt noch ein Wort. Setz es ein, dann geht die Post weiter.';
+
+  @override
+  String get zeitung_roman_notiz => 'Anmerkung der Autorin';
+
+  @override
+  String get zeitung_roman_redaktion => 'Aus der Redaktion';
+
+  @override
+  String get zeitung_roman_zurueck => 'Voriger Teil';
+
+  @override
+  String get zeitung_roman_vor => 'Nächster Teil';
+
+  @override
+  String zeitung_roman_schluesse(int n, int m) {
+    return '$n von $m Schlüssen gefunden';
+  }
+
+  @override
+  String get zeitung_roman_offen => 'Noch nicht gefunden';
+
+  @override
+  String get zeitung_roman_neu => 'Noch einmal von vorn';
+
+  @override
+  String get zeitung_roman_neu_text =>
+      'Andere Briefe, anderer Schluss. Es kommt darauf an, wen du am häufigsten druckst.';
+
+  @override
+  String zeitung_roman_lohn(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Sterne für dein Büro',
+      one: '$n Stern für dein Büro',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String zeitung_roman_teilen(String titel, String schluss) {
+    return '„$titel“, der Roman aus dem Laternenboten, hat bei mir diesen Schluss: $schluss. Und bei dir?';
+  }
+
+  @override
   String get abzeichen_donner => 'Donner mit der Hand';
 
   @override
