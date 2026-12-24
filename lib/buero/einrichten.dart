@@ -16,6 +16,7 @@ import '../game/scene/wall_painter.dart' show kDoorTop;
 import '../klang/klang.dart';
 import '../l10n/lookup.dart';
 import '../party/daten.dart';
+import '../stil/fokus_rahmen.dart';
 import '../stil/stil.dart';
 import '../ui/als_bild.dart';
 import 'karte.dart';
@@ -75,6 +76,10 @@ class EinrichtenSeiteState extends State<EinrichtenSeite> {
 
   final _fokus = FocusNode(debugLabel: 'Einrichten');
 
+  /// Hier liegen die Knöpfe zum gewählten Möbel und die Dinge in der Schublade; X am Controller führt dorthin.
+  final _amMoebel = FocusNode(debugLabel: 'Möbelblatt', canRequestFocus: false, skipTraversal: true);
+  final _inDerSchublade = FocusNode(debugLabel: 'Schublade', canRequestFocus: false, skipTraversal: true);
+
   @override
   void initState() {
     super.initState();
@@ -97,6 +102,8 @@ class EinrichtenSeiteState extends State<EinrichtenSeite> {
     buero.removeListener(_baue);
     _hinweisZeit?.cancel();
     _fokus.dispose();
+    _amMoebel.dispose();
+    _inDerSchublade.dispose();
     _bild?.dispose();
     super.dispose();
   }
@@ -247,7 +254,12 @@ class EinrichtenSeiteState extends State<EinrichtenSeite> {
   void _ausDerSchublade(Moebel m) {
     final l = L.of(context);
     if (!buero.freigespielt(m)) return _sage(l.buero_nach_kapitel(zitat(l, widget.titelVon(m.nach!))));
-    if (buero.stehenVon(m) >= m.anzahl) return waehle(buero.steht.firstWhere((s) => s.moebel.id == m.id));
+    if (buero.stehenVon(m) >= m.anzahl) {
+      final s = buero.steht.firstWhere((s) => s.moebel.id == m.id);
+      _kachel = s.ort;
+      _insZimmer();
+      return waehle(s);
+    }
     if (m.preis > buero.uebrig) return _sage(l.buero_zu_teuer(m.preis - buero.uebrig));
     final k = _zurKachel(_groesse.center(Offset.zero));
     final platz = buero.plan.platzFuer(m, buero.steht, x: k.x, y: k.y);
@@ -258,6 +270,7 @@ class EinrichtenSeiteState extends State<EinrichtenSeite> {
       _kachel = Pt(platz.$1, platz.$2);
     });
     _holeInsBild(_kachel);
+    _insZimmer();
     Klang.instanz.spiele(m.teppich ? 'regung_stoff' : 'rasten', laut: 0.5);
   }
 
@@ -269,7 +282,30 @@ class EinrichtenSeiteState extends State<EinrichtenSeite> {
   void _raeumeWeg(Stueck s) {
     buero.raeumeWeg(s);
     setState(() => _wahl = null);
+    _insZimmer();
     Klang.instanz.spiele('schublade', laut: 0.4);
+  }
+
+  /// Am Controller gehören die Pfeile danach wieder dem Zimmer.
+  void _insZimmer() {
+    if (!Eingabe.pad.value) return;
+    _mitTasten = true;
+    FokusRahmen.waehle(_fokus);
+  }
+
+  /// Vom Zimmer zu den Knöpfen: erst zu dem, was man mit dem gewählten Möbel tun kann, sonst in die Schublade.
+  void _zuDenKnoepfen() {
+    if (_hand != null) return;
+    FokusRahmen.zeigen();
+    final ziel = (_wahl == null ? null : MFokus.hauptknopf(_amMoebel, szene: false)) ?? MFokus.hauptknopf(_inDerSchublade, szene: false);
+    if (ziel != null) FokusRahmen.waehle(ziel);
+  }
+
+  /// Zurück aus den Knöpfen führt erst wieder ins Zimmer.
+  KeyEventResult _randTaste(FocusNode _, KeyEvent e) {
+    if (e is! KeyDownEvent || e.logicalKey != LogicalKeyboardKey.escape || _fokus.hasPrimaryFocus || !Eingabe.pad.value) return KeyEventResult.ignored;
+    _insZimmer();
+    return KeyEventResult.handled;
   }
 
   Future<void> _allesZurueck() async {
@@ -372,10 +408,16 @@ class EinrichtenSeiteState extends State<EinrichtenSeite> {
         }
       case LogicalKeyboardKey.delete || LogicalKeyboardKey.backspace || LogicalKeyboardKey.keyX || LogicalKeyboardKey.gameButtonX when _wahl != null && !_wahl!.moebel.fest:
         _raeumeWeg(_wahl!);
-      case LogicalKeyboardKey.keyF || LogicalKeyboardKey.gameButtonY when _wahl != null && _wahl!.moebel.farben.length > 1:
+      case LogicalKeyboardKey.keyF || LogicalKeyboardKey.keyN || LogicalKeyboardKey.gameButtonY when _wahl != null && _wahl!.moebel.farben.length > 1:
         _faerbe(_wahl!, (_wahl!.farbe + 1) % _wahl!.moebel.farben.length);
       case LogicalKeyboardKey.escape || LogicalKeyboardKey.gameButtonB when _hand != null:
         _loslassen();
+      case LogicalKeyboardKey.keyL when Eingabe.pad.value:
+        _zuDenKnoepfen();
+      case LogicalKeyboardKey.pageUp:
+        _zoome(1.2, _groesse.center(Offset.zero));
+      case LogicalKeyboardKey.pageDown:
+        _zoome(1 / 1.2, _groesse.center(Offset.zero));
       default:
         return KeyEventResult.ignored;
     }
@@ -448,16 +490,20 @@ class EinrichtenSeiteState extends State<EinrichtenSeite> {
                 ],
               ),
             ),
-            if (_wahl case final s? when _hand == null) Positioned(left: MMass.s12, right: MMass.s12, bottom: MMass.s12, child: _Wahlblatt(this, s)),
+            if (_wahl case final s? when _hand == null) Positioned(left: MMass.s12, right: MMass.s12, bottom: MMass.s12, child: Focus(focusNode: _amMoebel, child: _Wahlblatt(this, s))),
           ],
         );
       },
     );
-    return ColoredBox(
-      color: f.grund,
-      child: breit
-          ? Row(children: [Expanded(child: ClipRect(child: buehne)), SizedBox(width: math.min(430, groesse.width * 0.34), child: schublade)])
-          : Column(children: [Expanded(child: ClipRect(child: buehne)), schublade]),
+    return Focus(
+      onKeyEvent: _randTaste,
+      canRequestFocus: false,
+      child: ColoredBox(
+        color: f.grund,
+        child: breit
+            ? Row(children: [Expanded(child: ClipRect(child: buehne)), SizedBox(width: math.min(430, groesse.width * 0.34), child: schublade)])
+            : Column(children: [Expanded(child: ClipRect(child: buehne)), schublade]),
+      ),
     );
   }
 
@@ -716,6 +762,7 @@ class _Schublade extends StatelessWidget {
         ),
     ];
     final kacheln = [for (final m in liste) _Kachel(s, m, key: ValueKey('moebel-${m.id}'))];
+    Widget imFach(Widget kind) => Focus(focusNode: s._inDerSchublade, child: kind);
     final lager = fach != Moebelgruppe.haus
         ? null
         : Padding(
@@ -751,9 +798,9 @@ class _Schublade extends StatelessWidget {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
-                            if (fach == null) _Farben(s) else lager ?? Wrap(spacing: 8, runSpacing: 8, children: kacheln),
+                            imFach(fach == null ? _Farben(s) : lager ?? Wrap(spacing: 8, runSpacing: 8, children: kacheln)),
                             const SizedBox(height: MMass.s20),
-                            Text(l.buero_hilfe_tasten, style: t.leise),
+                            ValueListenableBuilder(valueListenable: Eingabe.pad, builder: (context, amPad, _) => Text(amPad ? l.buero_hilfe_pad : l.buero_hilfe_tasten, style: t.leise)),
                             const SizedBox(height: MMass.s8),
                             Text(l.buero_woher, style: t.leise),
                           ],
@@ -770,16 +817,18 @@ class _Schublade extends StatelessWidget {
                   SingleChildScrollView(scrollDirection: Axis.horizontal, padding: const EdgeInsets.fromLTRB(MMass.s12, MMass.s8, MMass.s12, 0), child: Row(children: reiter)),
                   SizedBox(
                     height: 176,
-                    child: fach == null || lager != null
-                        ? SingleChildScrollView(key: ValueKey(fach), padding: const EdgeInsets.symmetric(horizontal: MMass.s12), child: lager ?? _Farben(s))
-                        : ListView.separated(
-                                key: ValueKey(fach),
-                                scrollDirection: Axis.horizontal,
-                                padding: const EdgeInsets.symmetric(horizontal: MMass.s12, vertical: 2),
-                                itemCount: kacheln.length,
-                                separatorBuilder: (_, _) => const SizedBox(width: 8),
-                                itemBuilder: (_, i) => kacheln[i],
-                              ),
+                    child: imFach(
+                      fach == null || lager != null
+                          ? SingleChildScrollView(key: ValueKey(fach), padding: const EdgeInsets.symmetric(horizontal: MMass.s12), child: lager ?? _Farben(s))
+                          : ListView.separated(
+                              key: ValueKey(fach),
+                              scrollDirection: Axis.horizontal,
+                              padding: const EdgeInsets.symmetric(horizontal: MMass.s12, vertical: 2),
+                              itemCount: kacheln.length,
+                              separatorBuilder: (_, _) => const SizedBox(width: 8),
+                              itemBuilder: (_, i) => kacheln[i],
+                            ),
+                    ),
                   ),
                 ],
               ),

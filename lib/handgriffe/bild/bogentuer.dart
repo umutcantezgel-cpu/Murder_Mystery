@@ -61,11 +61,14 @@ class Bogentuer extends Maschinenbild {
   };
 
   @override
+  String wischklang(String teil) => teil == 'schramme' ? 'hand_kratzen' : 'hand_pinsel';
+
+  @override
   String klang(String teil) => switch (teil) {
-    'oel' => 'tau',
-    'ranke' => 'riegel',
+    'oel' => 'hand_oel',
+    'ranke' => 'hand_beschlag',
     'nagel1' || 'nagel2' => 'nadel',
-    'loch1' || 'loch2' => 'stock',
+    'loch1' || 'loch2' => 'hand_nagel',
     _ => 'stufe',
   };
 

@@ -60,7 +60,8 @@ enum Abzeichen {
   donner(Icons.thunderstorm_rounded),
   mikrofon(Icons.mic_rounded),
   sendeschluss(Icons.radio_rounded),
-  finger(Icons.back_hand_rounded);
+  finger(Icons.back_hand_rounded),
+  stammhoerer(Icons.today_rounded);
 
   const Abzeichen(this.zeichen);
 
@@ -108,6 +109,7 @@ enum Abzeichen {
         mikrofon => l.abzeichen_mikrofon,
         sendeschluss => l.abzeichen_sendeschluss,
         finger => l.abzeichen_finger,
+        stammhoerer => l.abzeichen_stammhoerer,
       };
 
   String text(L l) => switch (this) {
@@ -149,6 +151,7 @@ enum Abzeichen {
         mikrofon => l.abzeichen_mikrofon_text,
         sendeschluss => l.abzeichen_sendeschluss_text,
         finger => l.abzeichen_finger_text,
+        stammhoerer => l.abzeichen_stammhoerer_text,
       };
 }
 
@@ -205,6 +208,7 @@ Map<Abzeichen, ({int da, int von})> abzeichenStand(MetaStore m, {required List<S
         Abzeichen.mikrofon => zahl(m.sendungen.values.where((s) => s == 4).length, 3),
         Abzeichen.sendeschluss => zahl(m.sendungen.length, 10),
         Abzeichen.finger => zahl(m.uebungRekord, 50),
+        Abzeichen.stammhoerer => zahl(m.kurzkrimisGeloest, 20),
         _ => tat(a),
       },
   };

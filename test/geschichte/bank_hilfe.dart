@@ -52,6 +52,7 @@ class Bankrunde {
     final relay = RelayParameter(url: relais.url, schluessel: relais.schluessel);
     RundenAblage.relayZumPruefen = relay;
     final chef = await (await RundenAblage.laden()).oeffnen('Ben', ben);
+    if (gaeste.length > 3) chef.gruppe.maxLeute = gaeste.length + 1;
     final alle = <Bankgast>[];
     for (final (name, look) in gaeste) {
       alle.add(Bankgast(Ermittlungsrunde(await Gruppe.beitreten(chef.gruppe.code, relay: relay, geheim: neuesGruppenGeheimnis(), profil: Ermittlungsrunde.profil(name, look)), name: name, look: look)));

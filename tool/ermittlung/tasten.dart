@@ -39,9 +39,13 @@ bool _gewaehlt(WidgetTester t, Element ziel) {
 /// Wie oft [geheZu] zuletzt gedrückt hat.
 var gedrueckt = 0;
 
+/// Der Weg dorthin: jeder Druck und das Feld, das danach gewählt war.
+final wegBeschreibung = <String>[];
+
 /// Geht mit den Pfeilen zu [ziel]. Falsch, wenn man dort nicht hinkommt.
 Future<bool> geheZu(WidgetTester t, Finder ziel) async {
   final versucht = <(FocusNode?, int, LogicalKeyboardKey), int>{};
+  wegBeschreibung.clear();
   for (var n = 0; n < 90; n++) {
     gedrueckt = n;
     final e = ziel.evaluate().lastOrNull;
@@ -61,6 +65,8 @@ Future<bool> geheZu(WidgetTester t, Finder ziel) async {
     final p = _pfeile.keys.reduce((a, b) => oft(a) != oft(b) ? (oft(a) < oft(b) ? a : b) : (nutzen(a) >= nutzen(b) ? a : b));
     versucht[(k, ort, p)] = oft(p) + 1;
     await taste(t, p);
+    final feld = primaryFocus?.rect;
+    wegBeschreibung.add('${p.keyLabel.split(' ').last} ${feld != null && feld.isFinite ? '${feld.left.round()},${feld.top.round()} ${feld.width.round()}x${feld.height.round()}' : 'aus dem Bild'}');
   }
   return false;
 }

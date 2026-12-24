@@ -5142,11 +5142,9 @@
   },
   {
    "id": "r_reihe24",
-   "art": "reihe",
+   "art": "handgriff",
    "titel": "Sieben Besuche in einer Nacht",
-   "text": [
-    "Jeder fand den Kasten so vor, wie der Letzte ihn zurückließ. Bring die Besuche in die richtige Reihenfolge."
-   ],
+   "text": [],
    "hilfen": [
     "Milo hat dir den Kasten um neun gezeigt. Wie lag da der Schnee?",
     "Erst klebt das Papier ganz, dann halb, dann flattert es.",
@@ -5158,15 +5156,48 @@
    "gibt": [
     "f_reihe24"
    ],
-   "teile": [
-    "Carla: Eine mit einer riesigen Gabel. Obendrauf lag der Schnee ganz glatt, den hat sie weggewischt.",
-    "Oskar: Einer mit einem Haken. Auf dem Kasten lag kein Schnee, und er hat sich die Nase zugehalten.",
-    "Bo: Warum zupft einer mit Taschenlampe einen roten Faden aus dem Schlitz und klebt Papier darüber?",
-    "Jette: Eine mit einem dicken Buch. Das Papier hat sie nur halb abgezogen, dann hat sie geseufzt.",
-    "Mailin: Das Papier flatterte im Wind. Einer mit langen Ärmeln schraubte unten, und dann rumste es.",
-    "Fritzi: Der Kasten lag auf der Nase. Ein Alter in Pantoffeln hat ihn zugedeckt wie ein Kind.",
-    "Kasimir: Da lag nur eine blaue Decke. Einer stand lange davor. Er hatte einen Karren mit zwei Rädern."
-   ]
+   "szene": {
+    "titel": "Sieben Besuche in einer Nacht",
+    "auftrag": "Jeder fand den Kasten so vor, wie der Letzte ihn zurückließ. Bring die Besuche in die richtige Reihenfolge.",
+    "handgriff": "bilderreihe",
+    "bild": "kinder",
+    "anfang": "Nuri hat alle malen lassen, was sie am Fenster gesehen haben. Sieh dir auf jedem Bild den Kasten an.",
+    "bilder": [
+     {
+      "id": "gabel",
+      "text": "Carla: Eine mit einer riesigen Gabel. Obendrauf lag der Schnee ganz glatt, den hat sie weggewischt."
+     },
+     {
+      "id": "haken",
+      "text": "Oskar: Einer mit einem Haken. Auf dem Kasten lag kein Schnee, und er hat sich die Nase zugehalten."
+     },
+     {
+      "id": "faden",
+      "text": "Bo: Warum zupft einer mit Taschenlampe einen roten Faden aus dem Schlitz und klebt Papier darüber?"
+     },
+     {
+      "id": "buch",
+      "text": "Jette: Eine mit einem dicken Buch. Das Papier hat sie nur halb abgezogen, dann hat sie geseufzt."
+     },
+     {
+      "id": "schrauben",
+      "text": "Mailin: Das Papier flatterte im Wind. Einer mit langen Ärmeln schraubte unten, und dann rumste es."
+     },
+     {
+      "id": "decke",
+      "text": "Fritzi: Der Kasten lag auf der Nase. Ein Alter in Pantoffeln hat ihn zugedeckt wie ein Kind."
+     },
+     {
+      "id": "karren",
+      "text": "Kasimir: Da lag nur eine blaue Decke. Einer stand lange davor. Er hatte einen Karren mit zwei Rädern."
+     }
+    ],
+    "falsch": [
+     "Nuri blättert zurück und schüttelt den Kopf. So herum hätte der Schnee nach oben fallen müssen.",
+     "Abgestimmt wird nicht, sagt Nuri. Der Kasten fällt nur einmal um."
+    ]
+   },
+   "funde": {}
   },
   {
    "id": "r_anruf24",

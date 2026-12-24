@@ -21,6 +21,7 @@ import '../geraet/stimmlager.dart';
 import '../handgriffe/handgriff_szene.dart';
 import '../handgriffe/lausch_tafel.dart';
 import '../handgriffe/raetsel_szene.dart';
+import '../handgriffe/rahmen.dart' show HandgriffAuflage;
 import '../klang/geschichte.dart';
 import '../klang/kapitelstimme.dart';
 import '../l10n/lookup.dart';
@@ -878,6 +879,10 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
           stand: _stand.raetselStand(r),
           onStand: (w) => _stand.merkeRaetsel(r, w),
           onZurueck: zu,
+          onAbgeben: () {
+            _stand.fehler++;
+            geloest({...raetsel.funde.keys});
+          },
           onFertig: (e) {
             if (e.guete < 2) _stand.fehler++;
             // Der Stempel zählt auch im Rätselkabinett.
@@ -890,14 +895,30 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
   }
 
   /// Der Gang läuft in der Spielwelt selbst. Wer entdeckt wird, darf es noch
-  /// einmal versuchen, aber die Leute wissen es dann.
-  void _schleiche(Raetsel r, VoidCallback geloest) {
-    final plan = r.daten['gang'] as Json;
+  /// einmal versuchen, aber die Leute wissen es dann. Nach dem dritten Mal darf jemand anders gehen.
+  void _schleiche(Raetsel r, VoidCallback geloest, {bool selbst = false}) {
+    final plan = r.daten['gang'] as Json, vergeblich = switch (_stand.raetselStand(r.id)) { final int n => n, _ => 0 };
+    void alles() => _zeige((zeilen: [...r.text, ...Zeile.liste(plan['saetze'])], neu: const []), titel: r.titel, danach: geloest);
+    if (vergeblich >= 3 && !selbst) {
+      final l = L.of(context);
+      return _oeffne(
+        () => HandgriffAuflage(
+          key: ValueKey('abgeben-${r.id}'),
+          titel: l.handgriff_abgeben_titel,
+          text: l.handgriff_abgeben_leise,
+          knopf: l.handgriff_abgeben_ja,
+          onKnopf: () {
+            _schliesse();
+            alles();
+          },
+          lieber: l.handgriff_abgeben_nein,
+          onLieber: () => _schleiche(r, geloest, selbst: true),
+        ),
+      );
+    }
     _schliesse();
     // Wer die Karte nicht sieht, hört gleich alles.
-    if (MediaQuery.accessibleNavigationOf(context)) {
-      return _zeige((zeilen: [...r.text, ...Zeile.liste(plan['saetze'])], neu: const []), titel: r.titel, danach: geloest);
-    }
+    if (MediaQuery.accessibleNavigationOf(context)) return alles();
     _zeige(
       (zeilen: r.text, neu: const []),
       titel: r.titel,
@@ -909,6 +930,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
             _gangAus();
             if (e == SchleichEnde.gelungen) return geloest();
             if (e == SchleichEnde.entdeckt) _stand.entdeckt(r.id);
+            _stand.merkeRaetsel(r.id, vergeblich + 1);
             _zeige((zeilen: Zeile.liste(r.daten[e.name]), neu: const []));
           }),
         );

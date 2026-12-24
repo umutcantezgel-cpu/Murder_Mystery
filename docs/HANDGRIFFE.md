@@ -17,6 +17,11 @@ gehen überall: Pfeile lenken den Zeiger, Enter oder A drückt (halten zieht),
 Ziffern, Bild auf und ab oder LB und RB wählen ein Werkzeug, T oder Y gibt einen
 Tipp, F oder X drückt den goldenen Knopf, Escape oder B geht zurück.
 
+Wer nach fünf Tipps noch nicht weiter ist, darf die Aufgabe abgeben (`lib/handgriffe/beistand.dart`). Das geht überall, wo
+`HandgriffSzene` ein `onAbgeben` bekommt: in den Kapiteln, in der Altstadt und bei der Post, nicht im Rätselkabinett. Dafür
+muss jede Szene ihren `HandgriffRahmen` mit `onTipp` benutzen. Beim Schleichen fragt es nach dem dritten misslungenen Versuch.
+Nachspielen: `ABGEBEN=1` vor `tool/ermittlung/durchspielen.py`.
+
 `auftrag` und `frage` haben auf dem Handy zwei Zeilen, also höchstens etwa 60 Zeichen.
 
 Plätze `x` und `y` sind Hundertstel der freien Fläche, `gross` ist ein Faktor
@@ -779,14 +784,57 @@ wie ein Daumenkino durch: Die Hecke wächst, der Eimer läuft voll. Laternen geh
 | Feld | Bedeutung |
 | --- | --- |
 | `titel`, `auftrag`, `ende`, `id` | wie oben |
-| `bild` | `fotos` (Schaukasten im Freibad), `blaetter` (gezeichnet, mit Eimer) oder `laternen` (im Wintergarten) |
+| `bild` | `fotos` (Schaukasten im Freibad), `blaetter` (gezeichnet, mit Eimer), `laternen` (im Wintergarten), `daumen` (Konrads Werkzeugwand) oder `kinder` (Wachsmalkreide) |
 | `bilder` | vier bis acht, in der richtigen Reihenfolge: `id` ist das Motiv, `text` steht darunter, wenn man es ansieht |
 | `anfang`, `falsch` | was zuerst dasteht, und was jemand sagt, wenn es nicht stimmt, der Reihe nach |
 
 Motive für `fotos`: `loch`, `turm`, `kasse`, `bagger`, `band`, `jubel`. Für `laternen`: `zahn`, `schuhe`, `dreirad`, `luecke`,
 `buch`, `radio`, `mathe`, `muetze`. Für `blaetter`: `zollstock`, `faecher`, `telefon`, `fliege`, `buch`, `wischer`, dazu `wer`
-(eine Person), `wasser` (0 ist leer, 1 steht am Rand, darüber läuft es) und auf Wunsch `hand`, `rand`, `fleck`. Neue Motive malt
+(eine Person), `wasser` (0 ist leer, 1 steht am Rand, darüber läuft es) und auf Wunsch `hand`, `rand`, `fleck`. Für `daumen`:
+`tank`, `mast`, `tonne`, `wecker`, `teeglas`. Für `kinder`: `gabel`, `haken`, `faden`, `buch`, `schrauben`, `decke`, `karren`. Neue Motive malt
 man in `lib/handgriffe/bild/reihe_*.dart`.
+
+## `hoerfolge`: was war zuerst zu hören?
+
+Dasselbe mit Geräuschen. Auf den Karten ist nur ein Ohr. Antippen spielt das Geräusch, und danach sieht man, was es war. Ziehen
+ordnet, „Abspielen“ lässt alles am Stück laufen, und beim ersten falschen Geräusch stolpert das Band. Mit `vorspiel` läuft zuerst
+alles einmal richtig durch, zum Merken. Ohne Ton geht es auch: Zeichnung, Umriss und Satz sagen dasselbe.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `titel`, `auftrag`, `ende`, `id` | wie oben |
+| `bild` | `dunkel` (Linien aus Licht im Keller), `spur` (Schnipsel auf einem Rekorder) oder `tischtuch` (Filzstift auf Papierservietten) |
+| `bilder` | vier bis acht, in der richtigen Reihenfolge: `id` ist das Motiv, `text` steht darunter, wenn man es gehört hat |
+| `bilder.klang` | auf Wunsch andere Geräusche als die zum Motiv, mit Sekunden bis zum Einsatz: `szene_quietschen,klopfen1:0.8` |
+| `bilder.ruf`, `bilder.wer` | was dabei jemand ruft, und wer. Das spricht die Person selbst |
+| `vorspiel` | `true`: erst zuhören, dann liegt alles durcheinander |
+| `anfang`, `falsch` | was zuerst dasteht, und was jemand sagt, wenn das Band stolpert, der Reihe nach |
+
+Motive: `knall`, `stecker`, `tuer`, `klimpern`, `ruf`, `halt`, `dosen`, `ketten`, `fuesse`, `leuchter`, `schluessel`, `schlurf`,
+`kratzen`, `blatt`, `nagel`, `kichern`, `ritsch`, `glocke`, `hund`, `kuckuck`, `kauz`, `niesen`, `streichholz`. Neue zeichnet man
+als Striche in `lib/handgriffe/bild/reihe_toene.dart`, wie sie klingen, steht in `Reihenbild`.
+
+## `pantomime`: jemand zeigt es, statt es zu sagen
+
+Jemand darf nicht reden und macht vor, was fehlt, eine Geste nach der anderen. Man hält Karten hoch, antippen oder ziehen. Bei
+einer falschen wackelt eine flache Hand (ein Teil stimmt) oder ein Finger (gar nichts), und danach kommt die Geste noch einmal,
+zu der die Karte nicht passt. Die Schilder am Tisch zeigen jede Geste einzeln.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `titel`, `auftrag`, `ende`, `id` | wie oben |
+| `wer` | wer es vormacht |
+| `runden` | was der Reihe nach zu raten ist: `id` ist die richtige Karte, `gesten` zwei bis drei, `text`, worum es geht, `gut`, was danach geschieht, `klang` dazu mit Lautstärke (`szene_ruehren:0.8`) |
+| `karten` | vier bis zehn: `id`, `was` (ein Gegenstand der Nahaufnahme), `name`, `falsch`, wie er schaut, wenn man sie hochhält, `passt`, welche Gesten dazu passen (sonst gilt `pantomimenKartei`) |
+| `anfang`, `falsch` | was zuerst dasteht, und Sätze für falsche Karten ohne eigenen |
+
+Zu allen Gesten einer Runde darf nur eine Karte passen, das prüft `test/handgriffe/pantomime_test.dart`. Gesten: `ohr`,
+`schuetteln`, `karpfen`, `trinken`, `ruehren`, `heiss`, `gross`, `laut`, `reiten`, `kurbeln`, `schneiden`, `schreiben`,
+`schlafen`, `klopfen`, `drehen`, `schnuppern`, `piksen`, `pusten`, `frieren`, `blick`, `kaemmen`, `lesen`, `telefon`, `giessen`,
+`schminken`, `wickeln`, `angeln`, `graben`, `schwitzen`, `essen`, `loeffeln`, `zaehlen`, `uhr`, `singen`, `dunkel`, `verliebt`,
+`anstecken`, `naehen`, `denken`, `ziehen`, `malen`, `saegen`, `knipsen`, `tippen`, `anreissen`. Eine neue kommt in `Geste`
+(`pantomime_spiel.dart`) und als Bewegung in `lib/handgriffe/bild/mime.dart`: wo die Hände sind, wie die Finger stehen und wie
+das Gesicht schaut, zu jedem Zeitpunkt. `Mime` bewegt jede Person des Spiels so.
 
 ## `streifen`: Papier zusammenfügen
 
@@ -895,6 +943,9 @@ sonst „Das gehört nicht dazu“.
 | `handtuchschwan` | `tuch` (wischen), `oben`, `unten`, `hals`, `kopf` (alle ziehen), `schwan` (tragen; beim `warten` danach kommen drei andere dazu) |
 | `bechertablett` | `zettel` (tragen), `links`, `rechts` (klopfen), `heben` (ziehen), `tablett` (tragen); `wackler`, `stein` |
 | `kistenstapel` | `glocken`, `porzellan`, `kaese`, `buecher`, `naehmaschine`, `amboss`; `koffer` |
+| `sturmlaken` | `du`, `laken`, `alle`, `riegel` (alle ziehen), `arm` (druecken); `deck` |
+| `erstehilfe` | `schulter`, `helfer` (klopfen), `brust` (druecken), `seite` (ziehen), `decke`, `erbsen`, `wickel` (tragen), Gesichter aus `wer` und `gaeste`; `lampe`, `pfleger`, `muetze` |
+| `neonschild` | `aus`, `an` (ziehen), `wasser` (wischen), `draht`, `theodora` (tragen), `schraube` (drehen), `deckel` (ziehen); `klemme1`, `eidechse` |
 
 Neues Bild: wie bei `maschine`. In `Maschinenteil` stehen `weg` (wohin), `naehe` (wie genau man trifft) und `flecken` (was
 wegmuss). Dazu gibt es `da` (gibt es das Teil schon oder noch), `statt` (Wer den Pinsel nimmt, meint die Platte), `klang`,

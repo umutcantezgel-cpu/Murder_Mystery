@@ -930,26 +930,11 @@ Es liegt aufgeschlagen auf dem Kissen. Die Schrift läuft schräg über drei Sei
 +griff ordnen24 raetsel=r_reihe24
 # Die sieben Aussagen ordnen
 = Put the seven statements in order
-@raetsel r_reihe24 art=reihe gibt=f_reihe24
+@raetsel r_reihe24 art=handgriff gibt=f_reihe24
 # Sieben Besuche in einer Nacht
 = Seven visits in one night
 Jeder fand den Kasten so vor, wie der Letzte ihn zurückließ. Bring die Besuche in die richtige Reihenfolge.
 = Everybody found the box the way the last person left it. Put the visits in the right order.
-+teile
-Carla: Eine mit einer riesigen Gabel. Obendrauf lag der Schnee ganz glatt, den hat sie weggewischt.
-= Carla: Somebody with a gigantic fork. The snow on top was perfectly smooth, and she brushed it off.
-Oskar: Einer mit einem Haken. Auf dem Kasten lag kein Schnee, und er hat sich die Nase zugehalten.
-= Oskar: Somebody with a hook. There was no snow on the box, and he held his nose.
-Bo: Warum zupft einer mit Taschenlampe einen roten Faden aus dem Schlitz und klebt Papier darüber?
-= Bo: Why would somebody with a torch pick a red thread out of the slot and stick paper over it?
-Jette: Eine mit einem dicken Buch. Das Papier hat sie nur halb abgezogen, dann hat sie geseufzt.
-= Jette: Somebody with a thick book. She only pulled the paper half off, and then she sighed.
-Mailin: Das Papier flatterte im Wind. Einer mit langen Ärmeln schraubte unten, und dann rumste es.
-= Mailin: The paper was flapping in the wind. Somebody with long sleeves was unscrewing something at the bottom, and then there was a crash.
-Fritzi: Der Kasten lag auf der Nase. Ein Alter in Pantoffeln hat ihn zugedeckt wie ein Kind.
-= Fritzi: The box was lying on its face. An old man in slippers tucked it in like a child.
-Kasimir: Da lag nur eine blaue Decke. Einer stand lange davor. Er hatte einen Karren mit zwei Rädern.
-= Kasimir: There was only a blue blanket. Somebody stood in front of it for a long time. He had a cart with two wheels.
 ? Milo hat dir den Kasten um neun gezeigt. Wie lag da der Schnee?
 = You saw the box at nine with Milo. What did the snow look like then?
 ? Erst klebt das Papier ganz, dann halb, dann flattert es.
@@ -958,6 +943,38 @@ Kasimir: Da lag nur eine blaue Decke. Einer stand lange davor. Er hatte einen Ka
 = It can’t fall over until no screw is holding it. It can’t be tucked in until it is lying down.
 ! Sieben Leute in einer Nacht, und jeder dachte, er wäre der einzige. Der letzte hatte einen Karren.
 = Seven people in one night, and each of them thought they were the only one. The last one had a cart.
+$ handgriff: "bilderreihe"
+$ bild: "kinder"
++anfang
+Nuri hat alle malen lassen, was sie am Fenster gesehen haben. Sieh dir auf jedem Bild den Kasten an.
+= Nuri had everybody draw what they saw from the window. Look at the box in every picture.
++bild gabel
+Carla: Eine mit einer riesigen Gabel. Obendrauf lag der Schnee ganz glatt, den hat sie weggewischt.
+= Carla: Somebody with a gigantic fork. The snow on top was perfectly smooth, and she brushed it off.
++bild haken
+Oskar: Einer mit einem Haken. Auf dem Kasten lag kein Schnee, und er hat sich die Nase zugehalten.
+= Oskar: Somebody with a hook. There was no snow on the box, and he held his nose.
++bild faden
+Bo: Warum zupft einer mit Taschenlampe einen roten Faden aus dem Schlitz und klebt Papier darüber?
+= Bo: Why would somebody with a torch pick a red thread out of the slot and stick paper over it?
++bild buch
+Jette: Eine mit einem dicken Buch. Das Papier hat sie nur halb abgezogen, dann hat sie geseufzt.
+= Jette: Somebody with a thick book. She only pulled the paper half off, and then she sighed.
++bild schrauben
+Mailin: Das Papier flatterte im Wind. Einer mit langen Ärmeln schraubte unten, und dann rumste es.
+= Mailin: The paper was flapping in the wind. Somebody with long sleeves was unscrewing something at the bottom, and then there was a crash.
++bild decke
+Fritzi: Der Kasten lag auf der Nase. Ein Alter in Pantoffeln hat ihn zugedeckt wie ein Kind.
+= Fritzi: The box was lying on its face. An old man in slippers tucked it in like a child.
++bild karren
+Kasimir: Da lag nur eine blaue Decke. Einer stand lange davor. Er hatte einen Karren mit zwei Rädern.
+= Kasimir: There was only a blue blanket. Somebody stood in front of it for a long time. He had a cart with two wheels.
++daneben
+Nuri blättert zurück und schüttelt den Kopf. So herum hätte der Schnee nach oben fallen müssen.
+= Nuri leafs back and shakes his head. That way round, the snow would have had to fall upwards.
++daneben
+Abgestimmt wird nicht, sagt Nuri. Der Kasten fällt nur einmal um.
+= We don’t vote on this, says Nuri. The box only falls over once.
 @fakt f_reihe24 schrift
 # Sieben Besuche in einer Nacht
 = Seven visits in one night

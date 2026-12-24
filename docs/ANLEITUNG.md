@@ -123,7 +123,8 @@ Die Startseite zeigt immer ein **Filmplakat**. Darunter liegt die Reihe aller Pl
 - **Die andere Hälfte**, die lange Geschichte: **Geschichte beginnen** oder **Weiterspielen**, dazu **Alle Kapitel**.
 - **Nachteinsätze** und **Beschattungen** (Abschnitt 3.2).
 - **Die freie Altstadt**, **dein Büro**, die Zeitung **Der Laternenbote**, **Auf Sendung**, **Ohrenzeuge**, das
-  **Puppenhaus** und das **Rätselkabinett** (Abschnitt 3.3).
+  **Puppenhaus**, das **Rätselkabinett** und die Partyspiele **Das falsche Alibi** und **Der Augenzeuge**
+  (Abschnitt 3.3).
 - **Die acht Akten** für einen Abend: **Spielen** öffnet den Assistenten (Abschnitt 4), **Akte ansehen** die Seite der
   Akte. Beim ersten Mal heißt der Knopf am Schlosskeller **Sofort ermitteln** und führt ohne Einstellungen hinein,
   **Eigenen Abend planen** steht daneben.
@@ -212,12 +213,14 @@ Fernrohr. Ab und zu klopft jemand aus einem früheren Fall.
 
 **Der Laternenbote:** Jeden Tag liegt eine neue Zeitung da, mit Kreuzworträtsel, Suchbild und Meldungen aus der
 Altstadt. Im **Wochenkrimi** steht jeden Tag eine Spur mehr. Bis Samstag kannst du tippen, am Sonntag steht drin, wer
-es war.
+es war. Im **Fortsetzungsroman** wählst du, wessen Leserbrief gedruckt wird: Danach richtet sich, wie es weitergeht.
 
 **Auf Sendung:** Zehn Hörspiele, live im Funkhaus. Die Schauspieler lesen, und was im Manuskript rot steht, machst du
 mit den Dingen auf dem Tisch: antippen, gedrückt halten oder laufen lassen. Am Computer gehen auch die Tasten 1 bis 0.
 Geht etwas daneben, reagieren alle darauf. Zum Schluss fragt der Kommissar dich, wer es war. In der **Fingerübung** wird
-es immer schneller.
+es immer schneller. **Nebel in drei Minuten** bringt jeden Tag einen kurzen Fall, und unter **Dein eigener Fall** stellst
+du selbst einen zusammen und schickst ihn Freunden. Bis zu vier Leute teilen sich einen Tisch, oder jeder spielt am
+eigenen Gerät mit.
 
 **Ohrenzeuge:** Du hörst ein Tonband und siehst nur einen dunklen Raum. Jeder Schuh klingt anders: In **Poldis
 Schuhregal** hörst du sie dir an, tippst einen an und dann auf die Spur, zu der er gehört. Dazu gibt es ein paar
@@ -230,6 +233,18 @@ eine Nacht planen und sie Freunden schicken.
 **Das Rätselkabinett:** In jeder Schublade liegt eine Art Aufgabe zum Anfassen. Die **Runde des Tages** hat jeden
 Morgen fünf neue. Beim **Rätselturnier** spielen zwei bis sechs Leute an einem Gerät: Jede Runde öffnet ihr eine Schublade,
 und alle lösen daraus eine eigene Aufgabe.
+
+**Das falsche Alibi:** Ein schnelles Spiel für drei bis acht Leute, an einem Gerät oder jeder am eigenen. Alle waren am selben Ort, nur eine
+Person weiß nicht, an welchem. Ihr fragt reihum, zeichnet zusammen an einem Bild und stimmt ab, wer schwindelt. Halte
+deine geheime Karte gedrückt, solange du liest: Lässt du los, liegt sie wieder verdeckt. Mit **Jeder am eigenen Handy**
+trefft ihr euch über einen Rundencode oder QR-Code: Dann gibt niemand ein Gerät herum, und beim Zeichnen seht ihr den
+Strich der anderen entstehen. Wer später kommt, spielt ab der nächsten Runde mit.
+
+**Der Augenzeuge:** Ein Zug fährt vorbei, in den hellen Fenstern sitzen Leute. Danach baust du ein Gesicht aus dem
+Gedächtnis nach oder erkennst es unter ähnlichen wieder. Der **Bummelzug** hält an jedem Fenster, der **Nachtexpress**
+fährt durch. Der **Zug des Tages** ist für alle derselbe. Zusammen spielt ihr zu zweit bis zu acht: Eine Person sieht
+den Zug und beschreibt das Gesicht nach einer verrückten Regel, die anderen bauen gegen die Uhr. An einem Gerät baut ihr
+gemeinsam ein Bild. Mit **Jeder am eigenen Handy** baut jede Person ihr eigenes, und danach hängen alle nebeneinander.
 
 ---
 

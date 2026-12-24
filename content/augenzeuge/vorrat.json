@@ -1,0 +1,754 @@
+{
+ "teile": {
+  "haare": {
+   "name": {
+    "de": "Haare",
+    "en": "Hair"
+   },
+   "texte": [
+    {
+     "de": "kurz",
+     "en": "short"
+    },
+    {
+     "de": "Scheitel",
+     "en": "parted"
+    },
+    {
+     "de": "Locken",
+     "en": "curls"
+    },
+    {
+     "de": "lang",
+     "en": "long"
+    },
+    {
+     "de": "Zopf",
+     "en": "plait"
+    },
+    {
+     "de": "Dutt",
+     "en": "bun"
+    },
+    {
+     "de": "Glatze",
+     "en": "bald"
+    }
+   ]
+  },
+  "haarfarbe": {
+   "name": {
+    "de": "Haarfarbe",
+    "en": "Hair colour"
+   },
+   "texte": [
+    {
+     "de": "schwarz",
+     "en": "black"
+    },
+    {
+     "de": "braun",
+     "en": "brown"
+    },
+    {
+     "de": "rot",
+     "en": "red"
+    },
+    {
+     "de": "blond",
+     "en": "blond"
+    },
+    {
+     "de": "grau",
+     "en": "grey"
+    },
+    {
+     "de": "weiß",
+     "en": "white"
+    }
+   ]
+  },
+  "hut": {
+   "name": {
+    "de": "Hut",
+    "en": "Hat"
+   },
+   "texte": [
+    {
+     "de": "ohne",
+     "en": "none"
+    },
+    {
+     "de": "Melone",
+     "en": "bowler"
+    },
+    {
+     "de": "Schlapphut",
+     "en": "fedora"
+    },
+    {
+     "de": "Schiebermütze",
+     "en": "flat cap"
+    },
+    {
+     "de": "Zylinder",
+     "en": "top hat"
+    },
+    {
+     "de": "Baskenmütze",
+     "en": "beret"
+    },
+    {
+     "de": "Glockenhut",
+     "en": "cloche"
+    },
+    {
+     "de": "Strohhut",
+     "en": "straw hat"
+    },
+    {
+     "de": "Tropenhelm",
+     "en": "sun helmet"
+    }
+   ]
+  },
+  "brille": {
+   "name": {
+    "de": "Brille",
+    "en": "Glasses"
+   },
+   "texte": [
+    {
+     "de": "ohne",
+     "en": "none"
+    },
+    {
+     "de": "Brille",
+     "en": "glasses"
+    }
+   ]
+  },
+  "bart": {
+   "name": {
+    "de": "Bart",
+    "en": "Beard"
+   },
+   "texte": [
+    {
+     "de": "ohne",
+     "en": "none"
+    },
+    {
+     "de": "Schnurrbart",
+     "en": "moustache"
+    },
+    {
+     "de": "Vollbart",
+     "en": "full beard"
+    }
+   ]
+  },
+  "schmuck": {
+   "name": {
+    "de": "Schmuck",
+    "en": "Jewellery"
+   },
+   "texte": [
+    {
+     "de": "ohne",
+     "en": "none"
+    },
+    {
+     "de": "Brosche",
+     "en": "brooch"
+    },
+    {
+     "de": "Medaillon",
+     "en": "locket"
+    }
+   ]
+  },
+  "kleidung": {
+   "name": {
+    "de": "Kleidung",
+    "en": "Clothes"
+   },
+   "texte": [
+    {
+     "de": "Jacke",
+     "en": "jacket"
+    },
+    {
+     "de": "Frack",
+     "en": "tailcoat"
+    },
+    {
+     "de": "Rollkragen",
+     "en": "polo neck"
+    },
+    {
+     "de": "Strickjacke",
+     "en": "cardigan"
+    },
+    {
+     "de": "Latzhose",
+     "en": "dungarees"
+    },
+    {
+     "de": "Uniform",
+     "en": "uniform"
+    },
+    {
+     "de": "Weste",
+     "en": "waistcoat"
+    },
+    {
+     "de": "Kapuze",
+     "en": "hood"
+    },
+    {
+     "de": "kariert",
+     "en": "checked"
+    },
+    {
+     "de": "Schürze",
+     "en": "apron"
+    }
+   ]
+  },
+  "farbe": {
+   "name": {
+    "de": "Farbe",
+    "en": "Colour"
+   },
+   "texte": [
+    {
+     "de": "rot",
+     "en": "red"
+    },
+    {
+     "de": "blau",
+     "en": "blue"
+    },
+    {
+     "de": "grün",
+     "en": "green"
+    },
+    {
+     "de": "gelb",
+     "en": "yellow"
+    },
+    {
+     "de": "braun",
+     "en": "brown"
+    },
+    {
+     "de": "grau",
+     "en": "grey"
+    },
+    {
+     "de": "violett",
+     "en": "purple"
+    },
+    {
+     "de": "hell",
+     "en": "light"
+    }
+   ]
+  },
+  "extra": {
+   "name": {
+    "de": "Auffällig",
+    "en": "Extras"
+   },
+   "texte": [
+    {
+     "de": "nichts",
+     "en": "nothing"
+    },
+    {
+     "de": "roter Schal",
+     "en": "red scarf"
+    },
+    {
+     "de": "gelber Schal",
+     "en": "yellow scarf"
+    },
+    {
+     "de": "Kopfhörer",
+     "en": "headphones"
+    },
+    {
+     "de": "Kamera",
+     "en": "camera"
+    },
+    {
+     "de": "Stoppuhr",
+     "en": "stopwatch"
+    },
+    {
+     "de": "Stift am Ohr",
+     "en": "ear pencil"
+    },
+    {
+     "de": "Pflaster",
+     "en": "plaster"
+    }
+   ]
+  }
+ },
+ "vorgaben": [
+  {
+   "de": "Nenne keine einzige Farbe beim Namen.",
+   "en": "Never call a colour by its name."
+  },
+  {
+   "de": "Vergleiche alles mit Essen.",
+   "en": "Compare everything to food."
+  },
+  {
+   "de": "Vergleiche alles mit Tieren.",
+   "en": "Compare everything to animals."
+  },
+  {
+   "de": "Sprich nur in Fragen.",
+   "en": "Speak only in questions."
+  },
+  {
+   "de": "Kein Satz hat mehr als drei Wörter.",
+   "en": "No sentence may have more than three words."
+  },
+  {
+   "de": "Beschreibe die Person wie ein Haus, das du verkaufen willst.",
+   "en": "Describe the person like a house you are trying to sell."
+  },
+  {
+   "de": "Du bist die Durchsage am Bahnhof.",
+   "en": "You are the announcement at the station."
+  },
+  {
+   "de": "Erzähle es als Wetterbericht.",
+   "en": "Tell it as a weather forecast."
+  },
+  {
+   "de": "Erzähle es als Gutenachtgeschichte.",
+   "en": "Tell it as a bedtime story."
+  },
+  {
+   "de": "Du berichtest live von einem Fußballspiel.",
+   "en": "You are commentating live on a football match."
+  },
+  {
+   "de": "Flüstere. Niemand sonst darf es hören.",
+   "en": "Whisper. Nobody else may hear it."
+  },
+  {
+   "de": "Du bist beleidigt. Diese Person hat dir den Fensterplatz weggenommen.",
+   "en": "You are offended. This person took your window seat."
+  },
+  {
+   "de": "Du hast dich auf den ersten Blick verliebt.",
+   "en": "You have fallen in love at first sight."
+  },
+  {
+   "de": "Sag bei allem zuerst, was es nicht ist.",
+   "en": "For everything, first say what it is not."
+  },
+  {
+   "de": "Von selbst sagst du nichts. Du antwortest nur auf Fragen.",
+   "en": "You offer nothing yourself. You only answer questions."
+  },
+  {
+   "de": "Du sagst nur Ja, Nein und Vielleicht. Die anderen müssen fragen.",
+   "en": "You only say yes, no and maybe. The others have to ask."
+  },
+  {
+   "de": "Reime, so gut es eben geht.",
+   "en": "Rhyme as well as you can."
+  },
+  {
+   "de": "Sing es. Die Melodie ist egal.",
+   "en": "Sing it. Any tune will do."
+  },
+  {
+   "de": "Halte dir beim Reden die Nase zu.",
+   "en": "Hold your nose while you talk."
+  },
+  {
+   "de": "Du bist sehr müde. Gähne zwischendurch.",
+   "en": "You are very tired. Yawn now and then."
+  },
+  {
+   "de": "Du bist dir bei nichts ganz sicher und sagst das auch.",
+   "en": "You are not quite sure about anything, and you say so."
+  },
+  {
+   "de": "Fang bei der Kleidung an und hör beim Hut auf.",
+   "en": "Start with the clothes and finish with the hat."
+  },
+  {
+   "de": "Sprich wie ein Navigationsgerät.",
+   "en": "Talk like a satnav."
+  },
+  {
+   "de": "Erkläre es jemandem, der noch nie einen Menschen gesehen hat.",
+   "en": "Explain it to someone who has never seen a human being."
+  },
+  {
+   "de": "Sag, was deine Großmutter an der Person auszusetzen hätte.",
+   "en": "Say what your grandmother would find fault with."
+  },
+  {
+   "de": "Verkaufe die Person wie einen gebrauchten Wagen.",
+   "en": "Sell the person like a used car."
+  },
+  {
+   "de": "Du führst eine Gruppe durchs Museum, und das ist das wichtigste Bild.",
+   "en": "You are leading a group through a museum, and this is the most important picture."
+  },
+  {
+   "de": "Es ist ein Kochrezept. Zähle die Zutaten auf.",
+   "en": "It is a recipe. List the ingredients."
+  },
+  {
+   "de": "Mach nach jedem Satz eine lange Pause. Es soll spannend bleiben.",
+   "en": "Take a long pause after every sentence. Keep up the suspense."
+  },
+  {
+   "de": "Du bist furchtbar höflich und entschuldigst dich für alles.",
+   "en": "You are terribly polite and apologise for everything."
+  },
+  {
+   "de": "Benutze die Wörter Hut, Haare und Bart nicht.",
+   "en": "Do not use the words hat, hair or beard."
+  },
+  {
+   "de": "Erzähle es wie einen Klatsch, den du eigentlich niemandem sagen darfst.",
+   "en": "Tell it like gossip you are really not allowed to share."
+  },
+  {
+   "de": "Du bewirbst dich mit dieser Beschreibung als Dichter.",
+   "en": "You are applying for a job as a poet with this description."
+  },
+  {
+   "de": "Tu so, als hättest du die Person schon dreimal gewarnt.",
+   "en": "Act as if you had already warned this person three times."
+  }
+ ],
+ "gesucht": [
+  {
+   "de": "Hat im Speisewagen das letzte Stück Kuchen genommen.",
+   "en": "Took the last piece of cake in the dining car."
+  },
+  {
+   "de": "Hat fremde Kreuzworträtsel gelöst, mit Kugelschreiber.",
+   "en": "Solved other people’s crosswords, in ink."
+  },
+  {
+   "de": "Pfeift seit drei Stationen dasselbe Lied.",
+   "en": "Has been whistling the same tune for three stations."
+  },
+  {
+   "de": "Hat dem Schaffner seine eigene Fahrkarte verkauft.",
+   "en": "Sold the conductor his own ticket."
+  },
+  {
+   "de": "Hat den Koffer auf den Fensterplatz gesetzt und sich daneben.",
+   "en": "Put the suitcase in the window seat and sat down beside it."
+  },
+  {
+   "de": "Hat das Ende des Krimis laut vorgelesen.",
+   "en": "Read the end of the crime novel out loud."
+  },
+  {
+   "de": "Hat die Notbremse für einen Regenschirm gehalten.",
+   "en": "Mistook the emergency brake for an umbrella."
+  },
+  {
+   "de": "Hat im Ruhewagen Popcorn gegessen.",
+   "en": "Ate popcorn in the quiet carriage."
+  },
+  {
+   "de": "Hat ein Ei gepellt und die Schale verschenkt.",
+   "en": "Peeled an egg and gave away the shell."
+  },
+  {
+   "de": "Hat sich als Heizung ausgegeben.",
+   "en": "Pretended to be the radiator."
+  },
+  {
+   "de": "Hat allen Mitreisenden denselben Witz erzählt.",
+   "en": "Told every passenger the same joke."
+  },
+  {
+   "de": "Hat die Bahnhofsuhr nach dem eigenen Magen gestellt.",
+   "en": "Set the station clock by a rumbling stomach."
+  },
+  {
+   "de": "Hat aus der Zeitung nur das Wetter mitgenommen.",
+   "en": "Took only the weather out of the newspaper."
+  },
+  {
+   "de": "Hat einen Kaktus als Handgepäck angemeldet und dann umarmt.",
+   "en": "Declared a cactus as hand luggage and then hugged it."
+  },
+  {
+   "de": "Hat den falschen Hut mitgenommen. Er stand besser.",
+   "en": "Took the wrong hat. It looked better."
+  },
+  {
+   "de": "Hat eine Taube schwarzfahren lassen.",
+   "en": "Let a pigeon travel without a ticket."
+  },
+  {
+   "de": "Hat im Tunnel gerufen, dass es dunkel ist.",
+   "en": "Called out in the tunnel that it was dark."
+  },
+  {
+   "de": "Hat dem Echo widersprochen.",
+   "en": "Contradicted the echo."
+  },
+  {
+   "de": "Hat die Marmelade alphabetisch sortiert, aber falsch.",
+   "en": "Sorted the jam alphabetically, but wrongly."
+  },
+  {
+   "de": "Hat einem Schneemann die Nase geborgt und nicht zurückgebracht.",
+   "en": "Borrowed a snowman’s nose and never brought it back."
+  },
+  {
+   "de": "Hat im Schlafwagen das Schnarchen dirigiert.",
+   "en": "Conducted the snoring in the sleeping car."
+  },
+  {
+   "de": "Hat beim Kofferpacken einen fremden Koffer gepackt.",
+   "en": "Packed a suitcase. Somebody else’s."
+  },
+  {
+   "de": "Hat den Zuckerstreuer mit Salz bekannt gemacht.",
+   "en": "Introduced the sugar shaker to the salt."
+  },
+  {
+   "de": "Hat behauptet, der Zug fahre rückwärts, bis alle umgestiegen sind.",
+   "en": "Claimed the train was going backwards until everybody had changed."
+  },
+  {
+   "de": "Hat ein Selbstgespräch geführt und gewonnen.",
+   "en": "Had an argument alone and won it."
+  },
+  {
+   "de": "Hat der Statue auf dem Vorplatz ein Eis gekauft.",
+   "en": "Bought an ice cream for the statue outside the station."
+  },
+  {
+   "de": "Hat den Fahrplan gelesen und dabei gelacht.",
+   "en": "Read the timetable and laughed."
+  },
+  {
+   "de": "Hat in der Schlange gestanden, obwohl es gar keine gab.",
+   "en": "Stood in a queue that did not exist."
+  },
+  {
+   "de": "Hat das Gepäcknetz für eine Hängematte gehalten.",
+   "en": "Mistook the luggage rack for a hammock."
+  },
+  {
+   "de": "Hat einen Regenwurm vor dem Regen gewarnt.",
+   "en": "Warned an earthworm about the rain."
+  },
+  {
+   "de": "Hat sieben Löffel in der Tasche und keine Suppe.",
+   "en": "Has seven spoons in one pocket and no soup."
+  },
+  {
+   "de": "Hat dem Papagei des Direktors das Wort Feierabend beigebracht.",
+   "en": "Taught the director’s parrot the words home time."
+  },
+  {
+   "de": "Hat die Durchsage nachgemacht. Vier Leute sind ausgestiegen.",
+   "en": "Imitated the announcement. Four people got off."
+  },
+  {
+   "de": "Hat einem Kartenspiel die Damen gestohlen.",
+   "en": "Stole the queens from a pack of cards."
+  },
+  {
+   "de": "Hat ein Nickerchen gemacht, auf fremder Schulter.",
+   "en": "Took a nap, on a stranger’s shoulder."
+  },
+  {
+   "de": "Hat im Fundbüro nach dem Sinn gefragt.",
+   "en": "Asked for the meaning of it all at the lost property office."
+  },
+  {
+   "de": "Hat die Blumen am Bahnsteig gegossen. Es waren Plastikblumen.",
+   "en": "Watered the flowers on the platform. They were plastic."
+  },
+  {
+   "de": "Hat ein Klavier als Fahrrad eingecheckt.",
+   "en": "Checked in a piano as a bicycle."
+  },
+  {
+   "de": "Hat jedem Kind im Zug eine Trillerpfeife geschenkt.",
+   "en": "Gave every child on the train a whistle."
+  },
+  {
+   "de": "Hat den Butterkeks an allen Ecken angebissen.",
+   "en": "Took a bite out of every corner of the biscuit."
+  },
+  {
+   "de": "Hat in der Bibliothek geniest, siebzehnmal.",
+   "en": "Sneezed in the library, seventeen times."
+  },
+  {
+   "de": "Hat eine Pfütze verkauft, als See.",
+   "en": "Sold a puddle as a lake."
+  },
+  {
+   "de": "Hat dem Nachbarn die Zeitung vorgelesen, vom Nachbarn.",
+   "en": "Read the neighbour’s newspaper to the neighbour."
+  },
+  {
+   "de": "Hat beim Verstecken gewonnen und wird seitdem gesucht.",
+   "en": "Won at hide and seek and has been wanted ever since."
+  },
+  {
+   "de": "Hat den Wegweiser gedreht, damit ihm nicht langweilig wird.",
+   "en": "Turned the signpost so that it would not get bored."
+  },
+  {
+   "de": "Hat ein Denkmal gegrüßt und auf Antwort bestanden.",
+   "en": "Greeted a monument and insisted on an answer."
+  },
+  {
+   "de": "Hat im Aufzug alle Knöpfe gedrückt, der Reihe nach.",
+   "en": "Pressed every button in the lift, in order."
+  },
+  {
+   "de": "Hat eine Gans überredet, Eintritt zu verlangen.",
+   "en": "Talked a goose into charging admission."
+  },
+  {
+   "de": "Hat den Teller abgeleckt. Im Schaufenster.",
+   "en": "Licked the plate. In the shop window."
+  },
+  {
+   "de": "Hat eine Postkarte geschrieben und selbst beantwortet.",
+   "en": "Wrote a postcard and answered it too."
+  },
+  {
+   "de": "Hat das Orchester gebeten, etwas leiser zu üben, während des Konzerts.",
+   "en": "Asked the orchestra to practise a little more quietly, during the concert."
+  },
+  {
+   "de": "Hat die Gurke im Gemüsebeet umbenannt.",
+   "en": "Renamed the cucumber in the vegetable patch."
+  },
+  {
+   "de": "Hat dem Bürgermeister die Schuhe zugebunden. Aneinander.",
+   "en": "Tied the mayor’s shoes. To each other."
+  },
+  {
+   "de": "Hat mit dem Finger einen Schnurrbart auf jedes beschlagene Fenster gemalt.",
+   "en": "Drew a moustache on every steamed up window."
+  },
+  {
+   "de": "Hat aus Versehen eine Führung durch das falsche Museum gegeben.",
+   "en": "Accidentally gave a guided tour of the wrong museum."
+  },
+  {
+   "de": "Hat einen Schatten verfolgt. Es war der eigene.",
+   "en": "Followed a shadow. It was the wrong one to follow."
+  }
+ ],
+ "urteil": {
+  "genau": [
+   {
+    "de": "Das ist die Person. Sogar das Spiegelbild würde grüßen.",
+    "en": "That is the person. Even the mirror would say hello."
+   },
+   {
+    "de": "Besser hätte es kein Fotoapparat gekonnt.",
+    "en": "No camera could have done it better."
+   },
+   {
+    "de": "Diese Augen sollte man versichern.",
+    "en": "Those eyes ought to be insured."
+   },
+   {
+    "de": "Der Schaffner hat sofort genickt.",
+    "en": "The conductor nodded at once."
+   },
+   {
+    "de": "Das Bild hängt noch heute im Wartesaal.",
+    "en": "The picture still hangs in the waiting room."
+   }
+  ],
+  "nah": [
+   {
+    "de": "Mit etwas gutem Willen und wenig Licht passt es.",
+    "en": "With some goodwill and not much light, it fits."
+   },
+   {
+    "de": "Der Schaffner hat nur kurz gezögert.",
+    "en": "The conductor hesitated only briefly."
+   },
+   {
+    "de": "Eine Tante hätte die Person erkannt.",
+    "en": "An aunt would have recognised the person."
+   },
+   {
+    "de": "Das wird reichen, solange niemand genau hinsieht.",
+    "en": "That will do, as long as nobody looks too closely."
+   },
+   {
+    "de": "Fast. Und fast zählt vor Gericht nicht.",
+    "en": "Almost. And almost does not count in court."
+   }
+  ],
+  "fern": [
+   {
+    "de": "Die Person hat viele Verwandte. Jemanden davon hast du getroffen.",
+    "en": "The person has relatives, and you have caught one of them."
+   },
+   {
+    "de": "Der Schaffner schaut auf das Bild und dann aus dem Fenster.",
+    "en": "The conductor looks at the picture and then out of the window."
+   },
+   {
+    "de": "Es wurden bereits drei Falsche gegrüßt.",
+    "en": "Three wrong people have been greeted already."
+   },
+   {
+    "de": "Der Zug war schnell. Lassen wir das so stehen.",
+    "en": "The train was fast. Let us leave it at that."
+   },
+   {
+    "de": "Die Richtung stimmt, der Rest ist unterwegs.",
+    "en": "The direction is right, the rest is on its way."
+   }
+  ],
+  "daneben": [
+   {
+    "de": "Diese Person gibt es nicht. Noch nicht.",
+    "en": "This person does not exist. Not yet."
+   },
+   {
+    "de": "Mit diesem Bild kommt die Person an jeder Wache vorbei.",
+    "en": "With this picture, the person can stroll past any police station."
+   },
+   {
+    "de": "Der Schaffner hat gefragt, ob das ein Gemälde ist.",
+    "en": "The conductor asked whether this was a painting."
+   },
+   {
+    "de": "Die Person ist sicher. Vor uns.",
+    "en": "The person is safe. From us."
+   },
+   {
+    "de": "Es war dunkel, es war spät, und es war ein anderer Zug.",
+    "en": "It was dark, it was late, and it was a different train."
+   }
+  ]
+ }
+}

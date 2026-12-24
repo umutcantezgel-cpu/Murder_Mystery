@@ -31,41 +31,89 @@ class RollFlaeche extends StatefulWidget {
   /// Seite; auf einer breiten Doppelseite die, in der [ort] liegt.
   static RollGriff? aktive(BuildContext ort) {
     final offen = _offene.where((r) => r._bereit).toList();
-    return offen.where((r) => r.enthaelt(ort)).lastOrNull ?? offen.lastOrNull;
+    if (offen.where((r) => r.enthaelt(ort)).lastOrNull case final um?) return um;
+    // Auch eine gewöhnliche Liste rollt: Sonst bliebe Text über, zwischen und unter den Knöpfen ungelesen.
+    final liste = Scrollable.maybeOf(ort, axis: Axis.vertical);
+    if (liste != null && liste.position.hasContentDimensions && liste.position.maxScrollExtent > 0) return _Liste(liste);
+    return offen.lastOrNull;
+  }
+
+  /// Die Fläche für einen Knopf, in dessen Richtung nichts mehr kommt: seine eigene, sonst die größte der Seite
+  /// [seite], auf der noch etwas folgt. So lässt sich auch Text lesen, in dem kein einziger Knopf steht.
+  static RollGriff? naechste(BuildContext ort, BuildContext? seite, {required bool unten}) {
+    final eigene = aktive(ort);
+    if (seite == null || eigene != null && (eigene.enthaelt(ort) || eigene is! _Liste)) return eigene;
+    _Liste? beste;
+    void suche(Element e) {
+      if (e.widget case Offstage(offstage: true)) return;
+      if (e case StatefulElement(state: final ScrollableState s) when s.position.axis == Axis.vertical && s.position.hasContentDimensions) {
+        final liste = _Liste(s);
+        if (liste.rest(unten: unten) > 8 && liste.sichtbar.height > (beste?.sichtbar.height ?? 0)) beste = liste;
+      }
+      e.visitChildren(suche);
+    }
+
+    seite.visitChildElements(suche);
+    return beste;
   }
 
   @override
   State<RollFlaeche> createState() => _RollFlaecheState();
 }
 
+/// Griff auf die Liste, in der ein Knopf steht.
+class _Liste implements RollGriff {
+  const _Liste(this.liste);
+
+  final ScrollableState liste;
+
+  @override
+  double rest({required bool unten}) => unten ? liste.position.extentAfter : liste.position.extentBefore;
+
+  @override
+  Rect get sichtbar => _feld(liste.context);
+
+  @override
+  bool enthaelt(BuildContext ort) => Scrollable.maybeOf(ort, axis: Axis.vertical) == liste;
+
+  @override
+  void rolle(double anteil) => _rollen(liste.position, anteil, liste.context);
+}
+
+Rect _feld(BuildContext ort) {
+  final feld = ort.findRenderObject()! as RenderBox;
+  return MatrixUtils.transformRect(feld.getTransformTo(null), Offset.zero & feld.size);
+}
+
+void _rollen(ScrollPosition p, double anteil, BuildContext ort) {
+  final ziel = (p.pixels + p.viewportDimension * anteil).clamp(p.minScrollExtent, p.maxScrollExtent);
+  if (MediaQuery.disableAnimationsOf(ort)) {
+    p.jumpTo(ziel);
+  } else {
+    p.animateTo(ziel, duration: const Duration(milliseconds: 240), curve: Curves.easeOutCubic);
+  }
+}
+
 class _RollFlaecheState extends State<RollFlaeche> implements RollGriff {
   final _rolle = ScrollController();
   bool _mehr = false;
 
-  bool get _bereit => mounted && _rolle.hasClients && (ModalRoute.of(context)?.isCurrent ?? true);
+  /// Steht die Fläche gerade hinter einer anderen? Dann gehören ihr die Tasten nicht.
+  bool _ruht = false;
+
+  bool get _bereit => mounted && !_ruht && _rolle.hasClients && (ModalRoute.of(context)?.isCurrent ?? true);
 
   @override
   double rest({required bool unten}) => unten ? _rolle.position.extentAfter : _rolle.position.extentBefore;
 
   @override
-  Rect get sichtbar {
-    final feld = context.findRenderObject()! as RenderBox;
-    return MatrixUtils.transformRect(feld.getTransformTo(null), Offset.zero & feld.size);
-  }
+  Rect get sichtbar => _feld(context);
 
   @override
   bool enthaelt(BuildContext ort) => Scrollable.maybeOf(ort)?.position == _rolle.position;
 
   @override
-  void rolle(double anteil) {
-    final p = _rolle.position;
-    final ziel = (p.pixels + p.viewportDimension * anteil).clamp(p.minScrollExtent, p.maxScrollExtent);
-    if (MediaQuery.disableAnimationsOf(context)) {
-      p.jumpTo(ziel);
-    } else {
-      p.animateTo(ziel, duration: const Duration(milliseconds: 240), curve: Curves.easeOutCubic);
-    }
-  }
+  void rolle(double anteil) => _rollen(_rolle.position, anteil, context);
 
   void _pruefe() {
     if (!mounted || !_rolle.hasClients) return;
@@ -78,6 +126,12 @@ class _RollFlaecheState extends State<RollFlaeche> implements RollGriff {
     super.initState();
     _rolle.addListener(_pruefe);
     RollFlaeche._offene.add(this);
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _ruht = !TickerMode.valuesOf(context).enabled;
   }
 
   @override

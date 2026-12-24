@@ -49,10 +49,10 @@ class Kaminfeuer extends Maschinenbild {
     'klappe' => 'gitter',
     'schachtel' => 'streichholz',
     'streichholz' => 'licht',
-    'spaene' => 'zettel',
+    'spaene' => 'hand_spaene',
     'foen' => 'schalter',
-    'abzug' => 'erfolg',
-    _ => 'stock',
+    'abzug' => 'hand_feuer',
+    _ => 'hand_scheit',
   };
 
   @override

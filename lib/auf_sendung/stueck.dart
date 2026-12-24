@@ -86,10 +86,13 @@ class Folge {
   final List<(String, Satz)> verdacht;
   final String richtig;
 
-  String get id => 'sendung.${nr.toString().padLeft(2, '0')}';
+  /// Eine aus „Nebel in drei Minuten“ (`kurzkrimi.dart`), keine der zehn großen.
+  bool get kurz => nr > Programm.anzahl;
+
+  String get id => kurz ? 'kurz.$nr' : 'sendung.${nr.toString().padLeft(2, '0')}';
 
   /// Das Band mit den Stimmen dieser Folge.
-  String get band => 'sendung_${nr.toString().padLeft(2, '0')}';
+  String get band => kurz ? 'sendung_kurz' : 'sendung_${nr.toString().padLeft(2, '0')}';
 
   List<Zeile> teil(String name) => teile[name] ?? const [];
 
@@ -140,34 +143,34 @@ class Programm {
         return Programm(liesEnsemble(texte[0]), liesDinge(texte[1]), liesPost(texte[2]), [for (final t in texte.skip(3)) liesFolge(t)]);
       }();
 
-  static Iterable<String> _zeilen(String text) => const LineSplitter().convert(text).where((z) => z.trim().isNotEmpty && !z.startsWith('//'));
+  static Iterable<String> zeilen(String text) => const LineSplitter().convert(text).where((z) => z.trim().isNotEmpty && !z.startsWith('//'));
 
-  static Rede _rede(String z) {
+  static Rede rede(String z) {
     final i = z.indexOf(':');
     if (i < 0) throw FormatException('Wer sagt das?', z);
     return Rede(z.substring(0, i).trim(), Satz.lies(z.substring(i + 1)));
   }
 
   static Map<String, Dingname> liesDinge(String text) => {
-        for (final z in _zeilen(text))
+        for (final z in zeilen(text))
           if (z.split(' | ') case [final id, final a, final b, final c, final d]) id: (ist: Satz(a, b), klingt: Satz(c, d)),
       };
 
   static List<Brief> liesPost(String text) => [
-        for (final z in _zeilen(text))
+        for (final z in zeilen(text))
           if (z.split(' | ') case [final wann, final a, final b, final c, final d]) (wann: wann.split(' ')[1], text: Satz(a, b), von: Satz(c, d)),
       ];
 
   static Ensemble liesEnsemble(String text) {
     final stimmen = <String, Stimme>{};
     final becken = <String, List<Stegreif>>{for (final n in ['falsch', 'fehlt', 'zuviel', 'abbruch']) n: []};
-    for (final z in _zeilen(text)) {
+    for (final z in zeilen(text)) {
       final w = z.split(' ');
       if (w.first == 'stimme') {
         final t = z.split(' | ');
         stimmen[w[1]] = Stimme(w[1], Satz(t[1], t[2]), Satz(t[3], t[4]));
       } else {
-        becken[w.first]!.add((ding: w[1], rede: _rede(w.skip(2).join(' '))));
+        becken[w.first]!.add((ding: w[1], rede: rede(w.skip(2).join(' '))));
       }
     }
     return Ensemble(stimmen, becken['falsch']!, becken['fehlt']!, becken['zuviel']!, becken['abbruch']!);
@@ -179,11 +182,11 @@ class Programm {
     var tisch = const <String>[], richtig = '';
     final rollen = <String, Rolle>{}, teile = <String, List<Zeile>>{}, schluesse = <String, List<Zeile>>{}, verdacht = <(String, Satz)>[];
     List<Zeile>? teil;
-    for (final z in _zeilen(text)) {
+    for (final z in zeilen(text)) {
       final w = z.trim().split(' '), rest = z.trim().substring(w.first.length).trim();
       if (z.startsWith('  ')) {
         // Eine Antwort zum freien Einsatz darüber.
-        (teil!.last as Einsatzzeile).antworten[w.first] = _rede(rest);
+        (teil!.last as Einsatzzeile).antworten[w.first] = rede(rest);
         continue;
       }
       switch (w.first) {
@@ -211,16 +214,16 @@ class Programm {
         case 'musik' || 'klang':
           teil!.add(Einspiel(w[1], musik: w.first == 'musik'));
         case '!' || '~':
-          teil!.add(_einsatz(rest, vonAlleine: w.first == '~'));
+          teil!.add(einsatz(rest, vonAlleine: w.first == '~'));
         default:
-          teil!.add(_rede(z));
+          teil!.add(rede(z));
       }
     }
     return Folge(nr: nr, datum: datum, titel: titel, unter: unter, tisch: tisch, rollen: rollen, teile: teile, schluesse: schluesse, frage: frage, verdacht: verdacht, richtig: richtig);
   }
 
   /// `kokos 6 | …`, `erbsen an | …`, `telefon 2s | …`, `still 4s | …`, `frei | …`
-  static Einsatzzeile _einsatz(String s, {required bool vonAlleine}) {
+  static Einsatzzeile einsatz(String s, {bool vonAlleine = false}) {
     final i = s.indexOf(' | '), w = s.substring(0, i).split(' '), text = Satz.lies(s.substring(i + 3));
     final wie = w.length > 1 ? w[1] : '1';
     if (w.first == 'frei') return Einsatzzeile(Einsatzart.frei, text, antworten: {});

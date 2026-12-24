@@ -1,0 +1,7 @@
+# Titel für die Ehrung am Schluss: kennung | deutsch | englisch | wofür deutsch | wofür englisch
+pokergesicht | Das Pokergesicht | The poker face | am öftesten unentdeckt geblieben | stayed undetected most often
+spuernase | Die Spürnase | The bloodhound | am öftesten richtig verdächtigt | suspected the right person most often
+suendenbock | Der Sündenbock | The scapegoat | am öftesten zu Unrecht beschuldigt | wrongly accused most often
+ohr | Das große Ohr | The big ear | enttarnt und trotzdem alles gewusst | caught and still knew everything
+irrlicht | Das Irrlicht | The will o' the wisp | hat zuverlässig die Falschen verdächtigt | reliably suspected the wrong people
+unschuld | Die reine Unschuld | The picture of innocence | nie ein einziges Mal verdächtigt worden | never suspected a single time

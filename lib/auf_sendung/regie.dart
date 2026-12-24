@@ -106,24 +106,14 @@ class _Fenster {
   final Completer<(_Aus, String?)> aus = Completer();
 }
 
-/// Führt durch eine Sendung: Die Schauspieler sprechen, die roten Stellen warten auf den Tisch,
-/// und was von dort kommt, nehmen sie, wie es kommt.
-class Regie extends ChangeNotifier {
-  Regie(this.folge, this.ensemble, this.sprecher, {this.geduld = false, int Function()? uhr, math.Random? zufall}) : _zufall = zufall ?? math.Random() {
-    final s = Stopwatch()..start();
-    _jetzt = uhr ?? () => s.elapsedMilliseconds;
-    tisch = Tisch(folge.tisch, jetzt: () => _jetzt())..melde = _griff..schreibe = (was) => _schreib(klang: was);
-  }
-
+/// Eine Sendung, so wie die Seite sie zeigt: hier geführt ([Regie]) oder auf dem Gerät, an dem jemand
+/// anderer Regie führt, gespiegelt (`runde.dart`).
+abstract class Vorgang extends ChangeNotifier {
+  Vorgang(this.folge, this.ensemble, this.sprecher);
   final Folge folge;
   final Ensemble ensemble;
   final Sprecher sprecher;
-
-  /// Das Stück wartet auf jeden Einsatz, so lange es sein muss.
-  final bool geduld;
-  final math.Random _zufall;
-  late final int Function() _jetzt;
-  late final Tisch tisch;
+  Tisch get tisch;
 
   Akt akt = Akt.vor;
   List<Zeile> zeilen = const [];
@@ -141,38 +131,28 @@ class Regie extends ChangeNotifier {
   int lacher = 0;
   final List<Tonstelle> mitschnitt = [];
 
-  _Fenster? _offen;
-  Timer? _takt;
-  bool _weg = false;
-  int _lauf = 0;
-  Completer<void>? _weiter;
-  Completer<String>? _antwort;
-  final Set<Rede> _gesagt = {};
-  final Map<String, Wertung> _laufend = {};
-  String? _ausrutscher, _abbruch;
-  int _seitStegreif = 9, _redeEnde = 0, _bandAb = 0, _gelacht = -9999, _haeltAb = 0;
-  List<Griff> _vorab = const [];
+  /// Führt dieses Gerät Regie?
+  bool get leitet;
 
-  Einsatzzeile? get einsatz => _offen?.zeile;
+  /// Das Stück wartet auf jeden Einsatz, so lange es sein muss.
+  bool get geduld;
 
-  /// Wie oft schon, bei Einsätzen mit einer Zahl.
-  int get zahl => _offen?.wertung.zahl ?? 0;
-
-  /// Wie viel Geduld die Schauspieler noch haben (1 voll, 0 leer); bei Stille, wie viel geschafft ist.
-  double get frist {
-    final o = _offen;
-    if (o == null) return 0;
-    final um = _jetzt() - o.ab;
-    return switch (o.zeile.art) {
-      Einsatzart.still => (um / o.zeile.dauer.inMilliseconds).clamp(0.0, 1.0),
-      Einsatzart.halten when o.seit != null => ((_jetzt() - o.seit!) / o.zeile.dauer.inMilliseconds).clamp(0.0, 1.0),
-      _ => geduld || o.erster != null ? 1 : (1 - um / _geduldMs(o.zeile)).clamp(0.0, 1.0),
-    };
-  }
+  /// Der rote Einsatz, der gerade offen ist, wie oft er schon klang und wie viel Zeit noch ist.
+  Einsatzzeile? get einsatz;
+  int get zahl;
+  double get frist;
 
   int _geduldMs(Einsatzzeile z) => switch (z.art) {
         Einsatzart.aus || Einsatzart.frei => 6500,
         _ => folge.nr == 1 ? 6000 : 4000,
+      };
+
+  /// Wie viel Geduld die Schauspieler noch haben (1 voll, 0 leer), wenn [z] seit [um] Millisekunden offen ist;
+  /// bei Stille und beim Drücken, wie viel geschafft ist.
+  double fristVon(Einsatzzeile z, int um, {int? seit, bool erster = false}) => switch (z.art) {
+        Einsatzart.still => (um / z.dauer.inMilliseconds).clamp(0.0, 1.0),
+        Einsatzart.halten when seit != null => (seit / z.dauer.inMilliseconds).clamp(0.0, 1.0),
+        _ => geduld || erster ? 1 : (1 - um / _geduldMs(z)).clamp(0.0, 1.0),
       };
 
   bool get richtig => gewaehlt == folge.richtig;
@@ -188,6 +168,61 @@ class Regie extends ChangeNotifier {
 
   /// Alles auf den Punkt, live, und der Täter dazu.
   bool get gold => !geduld && richtig && wertungen.every((w) => w.guete == 2 && !w.daneben);
+
+  void aufSendung();
+  void waehle(String id);
+  void ueberspringe();
+  void halte(bool ja);
+}
+
+/// Führt durch eine Sendung: Die Schauspieler sprechen, die roten Stellen warten auf den Tisch,
+/// und was von dort kommt, nehmen sie, wie es kommt.
+class Regie extends Vorgang {
+  /// [dinge] legt dieselben Sachen in anderer Reihenfolge auf den Tisch.
+  Regie(super.folge, super.ensemble, super.sprecher, {this.geduld = false, List<String>? dinge, int Function()? uhr, math.Random? zufall}) : _zufall = zufall ?? math.Random() {
+    final s = Stopwatch()..start();
+    _jetzt = uhr ?? () => s.elapsedMilliseconds;
+    tisch = Tisch(dinge ?? folge.tisch, jetzt: () => _jetzt())..melde = _griff..schreibe = (was) => _schreib(klang: was);
+  }
+
+  @override
+  final bool geduld;
+  final math.Random _zufall;
+  late final int Function() _jetzt;
+  @override
+  late final Tisch tisch;
+
+  @override
+  bool get leitet => true;
+
+  _Fenster? _offen;
+  Timer? _takt;
+  bool _weg = false;
+  int _lauf = 0;
+  Completer<void>? _weiter;
+  Completer<String>? _antwort;
+  final Set<Rede> _gesagt = {};
+  final Map<String, Wertung> _laufend = {};
+  String? _ausrutscher, _abbruch;
+  int _seitStegreif = 9, _redeEnde = 0, _bandAb = 0, _gelacht = -9999, _haeltAb = 0;
+  List<Griff> _vorab = const [];
+
+  @override
+  Einsatzzeile? get einsatz => _offen?.zeile;
+
+  /// Wie oft schon, bei Einsätzen mit einer Zahl.
+  @override
+  int get zahl => _offen?.wertung.zahl ?? 0;
+
+  @override
+  double get frist {
+    final o = _offen;
+    if (o == null) return 0;
+    return fristVon(o.zeile, _jetzt() - o.ab, seit: o.seit == null ? null : _jetzt() - o.seit!, erster: o.erster != null);
+  }
+
+  /// Wie lange der offene Einsatz schon wartet, und wie lange schon gedrückt wird. Für die Geräte der anderen.
+  ({int um, int? seit, bool erster})? get offenSeit => switch (_offen) { null => null, final o => (um: _jetzt() - o.ab, seit: o.seit == null ? null : _jetzt() - o.seit!, erster: o.erster != null) };
 
   // --- Ablauf ---------------------------------------------------------------------------------
 
@@ -205,7 +240,10 @@ class Regie extends ChangeNotifier {
   void _uhrwerk() => _takt ??= Timer.periodic(const Duration(milliseconds: 60), (_) => _tick());
 
   /// Das rote Licht geht an.
-  Future<void> aufSendung() async {
+  @override
+  void aufSendung() => unawaited(_senden());
+
+  Future<void> _senden() async {
     if (akt != Akt.vor) return;
     _uhrwerk();
     final l = ++_lauf;
@@ -251,11 +289,13 @@ class Regie extends ChangeNotifier {
     _fertig();
   }
 
+  @override
   void waehle(String id) {
     if (akt == Akt.frage && _antwort != null && !_antwort!.isCompleted) _antwort!.complete(id);
   }
 
   /// Überspringt, was vor und nach der Sendung geredet wird.
+  @override
   void ueberspringe() {
     if (akt == Akt.vor) {
       _lauf++;
@@ -278,6 +318,7 @@ class Regie extends ChangeNotifier {
     _neu();
   }
 
+  @override
   void halte(bool ja) {
     if (haelt == ja || akt == Akt.fertig) return;
     haelt = ja;
@@ -353,18 +394,29 @@ class Regie extends ChangeNotifier {
     }
 
     if (e.musik) {
-      spiel(() => Klang.instanz.stich('stich_${e.name}', weichen: 0));
+      spiel(() => einspiel(e));
       return _pause(switch (e.name) { 'nebelauf' => 10400, 'nebelbruecke' => 3600, _ => 2500 }, l);
     }
     switch (e.name) {
       case 'handtasche':
-        spiel(() => Klang.instanz.bandKlang('tisch_tasche', lage: 0.8, laut: 1.3));
+        spiel(() => einspiel(e));
         return _pause(1700, l);
       case 'lachen':
         _lache(immer: true);
         return _pause(700, l);
     }
   }
+
+  /// Musik und Handtasche; gelacht wird in [_lache].
+  static void einspiel(Einspiel e) {
+    if (e.musik) return Klang.instanz.stich('stich_${e.name}', weichen: 0);
+    if (e.name == 'handtasche') Klang.instanz.bandKlang('tisch_tasche', lage: 0.8, laut: 1.3);
+  }
+
+  static void lache(int n, {bool laut = false}) => Klang.instanz.bandKlang('eigen_kicher$n', lage: 0.75, laut: laut ? 1.3 : 1);
+
+  /// Hört jedes Lachen mit, für die Geräte der anderen.
+  void Function(int n, bool laut)? beiLachen;
 
   void _lampe() => Klang.instanz.bandKlang('tisch_licht', lage: 0.5);
 
@@ -374,8 +426,9 @@ class Regie extends ChangeNotifier {
     _gelacht = _jetzt();
     if (!immer) lacher++;
     final n = 1 + _zufall.nextInt(2);
-    void was() => Klang.instanz.bandKlang('eigen_kicher$n', lage: 0.75, laut: immer ? 1.3 : 1);
+    void was() => lache(n, laut: immer);
     was();
+    beiLachen?.call(n, immer);
     _schreib(klang: was);
   }
 
@@ -594,6 +647,9 @@ class Regie extends ChangeNotifier {
   void _schreib({Rede? rede, void Function()? klang}) {
     if (rot && !haelt) mitschnitt.add((ms: _jetzt() - _bandAb, rede: rede, klang: klang));
   }
+
+  /// Etwas neben dem Ablauf hat sich geändert, etwa eine Stimme zur Täterfrage.
+  void melde() => _neu();
 
   void _neu() {
     if (!_weg) notifyListeners();

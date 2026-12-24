@@ -6,6 +6,7 @@ import '../party/daten.dart';
 import 'abdruck.dart';
 import 'aufschneiden.dart';
 import 'befragen.dart';
+import 'beistand.dart';
 import 'bilderreihe.dart';
 import 'bilderschrift.dart';
 import 'blicke.dart';
@@ -33,6 +34,7 @@ import 'locken.dart';
 import 'magnet.dart';
 import 'maschine.dart';
 import 'nahaufnahme.dart';
+import 'pantomime.dart';
 import 'regler.dart';
 import 'reihe.dart';
 import 'rohrpost.dart';
@@ -73,7 +75,7 @@ export 'handgriff.dart';
 /// die Szene gelöst ist, [onZurueck], wenn man sie verlässt (sonst schließt
 /// sich die Seite).
 class HandgriffSzene extends StatelessWidget {
-  const HandgriffSzene({super.key, required this.szene, required this.onFertig, this.onZurueck, this.daten, this.wer, this.leute, this.stand, this.onStand, this.stimme});
+  const HandgriffSzene({super.key, required this.szene, required this.onFertig, this.onZurueck, this.daten, this.wer, this.leute, this.stand, this.onStand, this.stimme, this.onAbgeben});
 
   final Map<String, Object?> szene;
   final ValueChanged<HandgriffErgebnis> onFertig;
@@ -99,6 +101,11 @@ class HandgriffSzene extends StatelessWidget {
   /// Liest vor, was auf den Funden steht, und spricht für die Befragten.
   final Kapitelstimme? stimme;
 
+  /// Wer nach vielen Tipps nicht weiterkommt, darf die Aufgabe abgeben ([Beistand]). Ohne das wird es nicht angeboten.
+  final VoidCallback? onAbgeben;
+
+  String get _id => '${szene['id'] ?? ''} ${szene['handgriff']} ${szene['titel']}';
+
   @override
   Widget build(BuildContext context) {
     void zurueck() {
@@ -108,7 +115,14 @@ class HandgriffSzene extends StatelessWidget {
 
     void onFertig(HandgriffErgebnis e) {
       stimme?.stopp();
+      Beistand.vergiss(_id);
       this.onFertig(e);
+    }
+
+    void abgeben() {
+      stimme?.stopp();
+      Beistand.vergiss(_id);
+      onAbgeben!();
     }
 
     final spiel = Material(
@@ -157,7 +171,8 @@ class HandgriffSzene extends StatelessWidget {
         HandgriffArt.trocknen => HutTrocknen(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.tragen => TorteTragen(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.kurve => KurveLesen(szene: szene, onFertig: onFertig, onZurueck: zurueck),
-        HandgriffArt.bilderreihe => BilderOrdnen(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.bilderreihe || HandgriffArt.hoerfolge => BilderOrdnen(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.pantomime => Pantomime(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.streifen => StreifenFuegen(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.waage => Teppichwaage(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.tasten => UhrErtasten(szene: szene, onFertig: onFertig, onZurueck: zurueck),
@@ -176,6 +191,6 @@ class HandgriffSzene extends StatelessWidget {
         _ => Nahaufnahme(szene: szene, onFertig: onFertig, onZurueck: zurueck),
       },
     );
-    return Vorleser(stimme: stimme, child: spiel);
+    return Vorleser(stimme: stimme, child: Beistand(id: _id, uebernimmt: onAbgeben == null ? null : abgeben, child: spiel));
   }
 }

@@ -120,6 +120,7 @@ class _GameViewState extends State<GameView> {
     _game = _createGame(widget.session);
     _joy.addListener(_onJoy);
     MFokus.alsSzene(_focus);
+    HardwareKeyboard.instance.addHandler(_verirrteTaste);
   }
 
   /// Die Einblendung der Seite ([MordakteGame.wartet]).
@@ -180,8 +181,20 @@ class _GameViewState extends State<GameView> {
     }
   }
 
+  /// Hat der Browser die Seite aus dem Blick verloren (er tut das, wenn das Element mit dem Fokus verschwindet), hört
+  /// niemand mehr auf die Tasten. Die nächste Lauftaste holt die Welt zurück, statt ins Leere zu gehen.
+  bool _verirrteTaste(KeyEvent e) {
+    if (e is KeyUpEvent || !widget.steuerung || widget.verdeckt) return false;
+    final jetzt = FocusManager.instance.primaryFocus;
+    if (jetzt != null && jetzt != FocusManager.instance.rootScope) return false;
+    if (!(ModalRoute.of(context)?.isCurrent ?? true)) return false;
+    _focus.requestFocus();
+    return _game.onKeyEvent(e, HardwareKeyboard.instance.logicalKeysPressed) == KeyEventResult.handled;
+  }
+
   @override
   void dispose() {
+    HardwareKeyboard.instance.removeHandler(_verirrteTaste);
     _longPress?.cancel();
     _einblendung?.removeStatusListener(_eingeblendet);
     _joy.removeListener(_onJoy);

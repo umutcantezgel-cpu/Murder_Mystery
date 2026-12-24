@@ -5,10 +5,11 @@ import 'stueck.dart';
 
 /// Was die Hörer nach einer Sendung schreiben: zuerst immer jemand zur Folge selbst,
 /// dann zu dem, was danebenging, und zuletzt, wer sich auskennt.
-List<Brief> hoererpost(List<Brief> alle, Regie r, {int hoechstens = 3}) {
+List<Brief> hoererpost(List<Brief> alle, Vorgang r, {int hoechstens = 3}) {
+  if (r.folge.kurz) hoechstens = 2;
   final z = math.Random(r.folge.nr * 97 + r.wertungen.fold(0, (s, w) => s * 3 + w.guete) % 9973);
   final gelegenheiten = [
-    'folge:${r.folge.nr}',
+    r.folge.kurz ? 'kurz' : 'folge:${r.folge.nr}',
     for (final w in r.wertungen) ...[
       if (w.statt case final d? when w.zeile.art != Einsatzart.still) 'statt:$d',
       if (w.zeile.art == Einsatzart.still && w.daneben) 'still',

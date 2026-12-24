@@ -30,11 +30,10 @@ class Ritterhelm extends Maschinenbild {
 
   @override
   String klang(String teil) => switch (teil) {
-    'schulter' => 'klopfen',
-    'riemen' => 'karte',
-    'schnalle' => 'schalter',
-    'helm' => 'riegel',
-    _ => 'scheppern',
+    'schulter' => 'hand_ruestung',
+    'riemen' => 'hand_riemen',
+    'schnalle' => 'hand_schnalle',
+    _ => 'hand_helm',
   };
 
   static const _stahl = Color(0xFF9AA2A9);

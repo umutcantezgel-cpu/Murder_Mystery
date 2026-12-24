@@ -44,6 +44,7 @@ class _MaschineState extends HandgriffZustand<Maschine> {
   double _um = 0, _winkel = 0, _zug = 0, _naechste = 0;
   String? _teil;
   String _klang = '';
+  double _gewischt = 0;
   int _antworten = 0;
   final _reihe = <String, int>{};
 
@@ -273,7 +274,13 @@ class _MaschineState extends HandgriffZustand<Maschine> {
         break;
       case Maschinenereignis.raste:
         Haptics.light();
-        if (s?.art != Bedienung.wischen) Klang.instanz.spiele(_spiel.faehrt ? 'ticken' : 'rasten', laut: 0.35);
+        if (s?.art != Bedienung.wischen) {
+          Klang.instanz.spiele(_spiel.faehrt ? 'ticken' : 'rasten', laut: 0.35);
+        } else if (zeit.value - _gewischt > 0.19) {
+          // Ein Strich nach dem anderen, nicht jeder Krümel für sich.
+          _gewischt = zeit.value;
+          Klang.instanz.spiele(_bild.wischklang(teil), laut: 0.6, streuung: 0.06);
+        }
       case Maschinenereignis.runde:
         _lage.runde = 0;
         Haptics.medium();

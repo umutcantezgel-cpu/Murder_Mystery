@@ -316,6 +316,8 @@ flutter:
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/sendung_10/
       platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/sendung_kurz/
+      platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/sendung_stegreif/
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/sendung_uebung/
@@ -440,6 +442,8 @@ flutter:
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/en/sendung_10/
       platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/sendung_kurz/
+      platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/en/sendung_stegreif/
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/en/sendung_uebung/
@@ -473,6 +477,8 @@ flutter:
     - content/ohrenzeuge/
     - content/buero/
     - content/kabinett/
+    - content/alibi/
+    - content/augenzeuge/
     - content/zeitung/
     - content/puppenhaus/
     - content/ermittlung/

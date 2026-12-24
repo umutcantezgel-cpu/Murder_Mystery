@@ -1007,24 +1007,98 @@
  "raetsel": [
   {
    "id": "r_pantomime",
-   "art": "auswahl",
+   "art": "handgriff",
    "titel": "Was fehlt ihm?",
-   "text": [
-    "Ohr. Etwas Kleines am Griff, das man schüttelt. Und gleich kommt Besuch."
-   ],
+   "text": [],
    "hilfen": [
     "Was hört man, wenn jemand an der Haustür steht?"
    ],
    "geloest": [],
-   "loesung": [
-    1
-   ],
-   "optionen": [
-    "Ein Salzstreuer",
-    "Eine Glocke",
-    "Ein Thermometer",
-    "Ein Hustensaft"
-   ]
+   "szene": {
+    "titel": "Was fehlt ihm?",
+    "auftrag": "Errate, was Poldi ohne ein Wort zeigt.",
+    "handgriff": "pantomime",
+    "wer": "poldi",
+    "anfang": "Im Deckel seiner Kiste steckt zu jedem Geräusch eine Karte. Schau ihm zu, dann halte die richtige hoch.",
+    "runden": [
+     {
+      "id": "tasse",
+      "gesten": "trinken,ruehren,heiss",
+      "klang": "szene_ruehren:0.8",
+      "text": "Drinnen rührt Lord Ashcombe in einer leeren Tasse. Man hört nichts. Vierzehn Millionen Menschen hören nichts.",
+      "gut": "Er zieht eine Tasse unter dem Tisch hervor und rührt. Drinnen lächelt Lord Ashcombe, als wäre es seine."
+     },
+     {
+      "id": "blech",
+      "gesten": "gross,laut,ohr",
+      "klang": "szene_donnerblech:0.8",
+      "text": "Im Drehbuch steht jetzt ein Gewitter. Vor dem Fenster steht ein Mann mit einer Taschenlampe und blinkt.",
+      "gut": "Einmal kräftig am Blech gewackelt. Hinter dir duckt sich ein Kabelträger, und der war bei der Probe dabei."
+     },
+     {
+      "id": "glocke",
+      "gesten": "ohr,schuetteln,karpfen",
+      "text": "Ohr. Etwas Kleines am Griff, das man schüttelt. Und gleich kommt Besuch.",
+      "gut": "Die Glocke. Er zeigt unter den Tisch. Dort ist eine leere Stelle im Staub, genau so groß wie eine Glocke."
+     }
+    ],
+    "karten": [
+     {
+      "id": "tasse",
+      "was": "teetasse",
+      "name": "Teetasse"
+     },
+     {
+      "id": "blech",
+      "was": "donnerblech",
+      "name": "Donnerblech"
+     },
+     {
+      "id": "glocke",
+      "was": "glocke",
+      "passt": "ohr,schuetteln,karpfen,klopfen",
+      "name": "Glocke"
+     },
+     {
+      "id": "salz",
+      "was": "salzstreuer",
+      "passt": "schuetteln",
+      "name": "Salzstreuer",
+      "falsch": "Er sieht das Salz an, dann dich. So schlecht kocht hier niemand."
+     },
+     {
+      "id": "saft",
+      "was": "flaeschchen",
+      "passt": "trinken,schuetteln",
+      "name": "Hustensaft",
+      "falsch": "Er ist nicht heiser. Er darf nur nicht. Das ist ein großer Unterschied, zeigt er mit beiden Händen."
+     },
+     {
+      "id": "schluessel",
+      "was": "schluesselbund",
+      "passt": "drehen,schuetteln,ohr",
+      "name": "Schlüsselbund",
+      "falsch": "Er überlegt kurz. Nein. Wer zu Besuch kommt, hat eben keinen Schlüssel."
+     },
+     {
+      "id": "nuss",
+      "was": "kokosnuss",
+      "name": "Kokosnuss",
+      "falsch": "Damit kommen die Pferde. Er zeigt auf den Kalender. Die Pferde kommen am Freitag."
+     },
+     {
+      "id": "wind",
+      "was": "windmaschine",
+      "passt": "kurbeln,gross,laut",
+      "name": "Windmaschine",
+      "falsch": "Er pustet dir ins Gesicht und schüttelt den Kopf. Wind kann er selbst."
+     }
+    ],
+    "falsch": [
+     "Er schließt die Augen und zählt stumm bis drei. Dann fängt er freundlich von vorn an."
+    ]
+   },
+   "funde": {}
   },
   {
    "id": "r_glocke",
