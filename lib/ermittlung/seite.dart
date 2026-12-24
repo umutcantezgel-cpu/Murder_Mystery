@@ -101,21 +101,24 @@ class _LadenState extends State<_Laden> {
         builder: (context, snap) => switch (snap.data) {
           final g? => AkteThema(akte: kulisseZu(g.kapitel), child: _kulisse(g.kapitel, _Spiel(g, runde: widget.runde))),
           // Erst dunkel wie im Kino. Nur wer wirklich wartet, liest etwas und kann zurück.
-          null => Center(
-            child: TweenAnimationBuilder(
-              tween: Tween(begin: 0.0, end: 1.0),
-              duration: const Duration(milliseconds: 1400),
-              curve: const Interval(0.6, 1),
-              builder: (context, sicht, kind) => Opacity(opacity: snap.hasError ? 1 : sicht, child: kind),
-              child: Padding(
-                padding: const EdgeInsets.all(MMass.s24),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(snap.hasError ? l.ermittlung_fehler : l.abend_laedt, style: MSchrift.von(context).text, textAlign: TextAlign.center),
-                    const SizedBox(height: MMass.s24),
-                    MKnopf(text: l.common_back, art: MKnopfArt.zweit, icon: Icons.arrow_back_rounded, onPressed: () => context.go(Routes.detektei)),
-                  ],
+          null => MZurueck(
+            onZurueck: () => context.go(Routes.detektei),
+            child: Center(
+              child: TweenAnimationBuilder(
+                tween: Tween(begin: 0.0, end: 1.0),
+                duration: const Duration(milliseconds: 1400),
+                curve: const Interval(0.6, 1),
+                builder: (context, sicht, kind) => Opacity(opacity: snap.hasError ? 1 : sicht, child: kind),
+                child: Padding(
+                  padding: const EdgeInsets.all(MMass.s24),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(snap.hasError ? l.ermittlung_fehler : l.abend_laedt, style: MSchrift.von(context).text, textAlign: TextAlign.center),
+                      const SizedBox(height: MMass.s24),
+                      MKnopf(text: l.common_back, art: MKnopfArt.zweit, icon: Icons.arrow_back_rounded, onPressed: () => context.go(Routes.detektei)),
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -580,6 +583,14 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
   void _zu() {
     _schliesse();
     _weiter();
+  }
+
+  /// Zurück auf der Karte: Beim Lauschen kommt man aus dem Versteck, über Szenen und Fenstern ohne Ausgang geschieht nichts.
+  bool _zurueck() {
+    if (_fenster != null || _szene != null) return true;
+    if (_gang == null) return false;
+    _gangAus();
+    return true;
   }
 
   void _raus() => _runde != null ? context.go(Routes.gemeinsam) : (context.canPop() ? context.pop() : context.go(Routes.geschichte));
@@ -1078,7 +1089,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
   // --- Bild --------------------------------------------------------------------
 
   @override
-  Widget build(BuildContext context) => KapitelMusik(akte: _k.akte, kapitel: _k.id, tag: _stand.zeit == Tageszeit.tag, weiss: _stand.weiss, szene: _stand.weiss('m_vorspann') ? _klang : Kapitelszene.titel, druck: _druck, tut: _tut, child: _bild(context));
+  Widget build(BuildContext context) => KapitelMusik(akte: _k.akte, kapitel: _k.id, tag: _stand.zeit == Tageszeit.tag, weiss: _stand.weiss, szene: _stand.weiss('m_vorspann') ? _klang : Kapitelszene.titel, druck: _druck, tut: _tut, child: MZweimalZurueck(vorher: _zurueck, onRaus: _raus, hinweis: L.of(context).ermittlung_zurueck_nochmal, child: _bild(context)));
 
   /// Was von der Karte neben Fenster und Szene frei bleibt.
   SzenenRand _rand(BuildContext context) {

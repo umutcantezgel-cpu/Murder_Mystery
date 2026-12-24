@@ -115,7 +115,10 @@ class _OhrenzeugeSeiteState extends State<OhrenzeugeSeite> {
   }
 
   @override
-  Widget build(BuildContext context) => AkteThema(akte: 'ohrenzeuge', child: Builder(builder: _inhalt));
+  Widget build(BuildContext context) => MZurueck(
+    onZurueck: () => _offen == null && _los == null ? context.go(widget.zurueck) : _zurKiste(),
+    child: AkteThema(akte: 'ohrenzeuge', child: Builder(builder: _inhalt)),
+  );
 
   Widget _inhalt(BuildContext context) {
     final k = _kisten, l = L.of(context);

@@ -12716,4 +12716,8 @@ class LEn extends L {
 
   @override
   String get zeitung_schein_band => 'Listen in the dark: who is walking there?';
+
+  @override
+  String get ermittlung_zurueck_nochmal =>
+      'Go back once more to leave the chapter. Your progress is saved.';
 }

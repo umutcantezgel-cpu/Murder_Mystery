@@ -273,7 +273,10 @@ class _GastSeiteState extends State<GastSeite> with WachBleiben {
       ),
     );
     // Wer zum ersten Mal mitspielt, findet an seinem Handy kurze Hinweiszettel.
-    return stand == null ? seite : ErsthinweisBereich(stand: stand, child: seite);
+    return MZurueck(
+      onZurueck: () => d.geschlossen ? _zurDetektei() : unawaited(_verlassen()),
+      child: stand == null ? seite : ErsthinweisBereich(stand: stand, child: seite),
+    );
   }
 }
 

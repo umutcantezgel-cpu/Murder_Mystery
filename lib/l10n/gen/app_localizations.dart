@@ -20632,6 +20632,12 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Im Dunkeln lauschen: Wer geht da?'**
   String get zeitung_schein_band;
+
+  /// No description provided for @ermittlung_zurueck_nochmal.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch einmal zurück, dann verlässt du das Kapitel. Dein Stand bleibt.'**
+  String get ermittlung_zurueck_nochmal;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

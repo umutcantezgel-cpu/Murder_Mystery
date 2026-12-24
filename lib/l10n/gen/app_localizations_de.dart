@@ -12763,4 +12763,8 @@ class LDe extends L {
 
   @override
   String get zeitung_schein_band => 'Im Dunkeln lauschen: Wer geht da?';
+
+  @override
+  String get ermittlung_zurueck_nochmal =>
+      'Noch einmal zurück, dann verlässt du das Kapitel. Dein Stand bleibt.';
 }

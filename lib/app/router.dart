@@ -270,7 +270,7 @@ GoRouter buildRouter(AppState app, {String initialLocation = Routes.start, Abend
       path: Routes.ohrenzeuge,
       pageBuilder: (c, s) {
         final q = s.uri.queryParameters, zurueck = _woher(s);
-        return _fade(c, s, _zurueckNach(zurueck, OhrenzeugeSeite(los: q['los'] == '1', heute: q['tag'] == 'heute', zurueck: zurueck)));
+        return _fade(c, s, OhrenzeugeSeite(los: q['los'] == '1', heute: q['tag'] == 'heute', zurueck: zurueck));
       },
     ),
     GoRoute(
@@ -278,7 +278,7 @@ GoRouter buildRouter(AppState app, {String initialLocation = Routes.start, Abend
       pageBuilder: (c, s) {
         final code = s.uri.queryParameters['nacht'], tag = s.uri.queryParameters['tag'];
         final zurueck = _woher(s);
-        return _fade(c, s, _zurueckNach(zurueck, PuppenhausSeite(key: ValueKey((code, tag)), code: code, tag: tag, los: s.uri.queryParameters['los'] == '1', zurueck: zurueck)));
+        return _fade(c, s, PuppenhausSeite(key: ValueKey((code, tag)), code: code, tag: tag, los: s.uri.queryParameters['los'] == '1', zurueck: zurueck));
       },
     ),
     GoRoute(
@@ -403,7 +403,7 @@ GoRouter buildRouter(AppState app, {String initialLocation = Routes.start, Abend
       path: Routes.einladung,
       pageBuilder: (c, s) {
         final id = s.pathParameters['id'] ?? '';
-        return _fade(c, s, AktenMusik(akte: id, child: EinladungSeite(akteId: id)));
+        return _fade(c, s, AktenMusik(akte: id, child: _zurueckNach(Routes.akteVon(id), EinladungSeite(akteId: id))));
       },
     ),
     GoRoute(
