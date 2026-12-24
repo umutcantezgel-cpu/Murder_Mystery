@@ -123,12 +123,25 @@
    "id": "finale",
    "bild": "marcy",
    "kapitel": [
-    "geschichte"
+    "geschichte_10",
+    "geschichte_11",
+    "geschichte_12"
    ],
    "titel": "Live auf der Tannenhöhe",
    "untertitel": "Das Finale",
    "datum": "Heute, Silvester",
    "text": "Eis auf der Straße, Kameras im Haus und acht halbe Blätter auf acht Stühlen. Um Mitternacht geht das Rotlicht an."
+  },
+  {
+   "id": "zweites_buch",
+   "bild": "brandt",
+   "kapitel": [
+    "geschichte"
+   ],
+   "titel": "Von wem?",
+   "untertitel": "Das zweite Buch",
+   "datum": "Heute, jeden Monat ein Fall",
+   "text": "Die Schere liegt still. Aber in jeder Straße gibt es noch halbe Blätter, und jedes hat jemand bestellt."
   }
  ]
 }
