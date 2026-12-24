@@ -1775,11 +1775,11 @@
     },
     {
      "id": "dorle_rat_d19",
-     "frage": "Was sagt man jemandem, der oben steht?",
+     "frage": "Was hilft, wenn man sich nicht traut?",
      "zeilen": [
       {
        "wer": "dorle",
-       "text": "Gar nichts. „Spring!“, das rufen alle. Davon ist noch keiner gesprungen, höchstens gefallen. Man guckt nur, als hätte man den ganzen Tag Zeit."
+       "text": "Gar nichts sagen. „Nun los!“, das rufen alle, und davon wurde noch keiner mutiger. Man guckt nur, als hätte man den ganzen Tag Zeit."
       }
      ],
      "gibt": [
@@ -2455,7 +2455,7 @@
        "wer": "ich",
        "text": "Nein. Du kannst auch die Leiter nehmen. Frau Wieland sagt, das ist sogar schwerer."
       },
-      "Milo sieht die Leiter an. Dann sieht er zum Zehner hinauf, wo jetzt niemand mehr steht.",
+      "Milo sieht die Leiter an. Dann sieht er zum Zehner hinauf. Der ist jetzt wieder frei.",
       {
        "wer": "milo",
        "text": "Und wenn ich trotzdem will?"
@@ -3396,7 +3396,7 @@
     "Leg die Hände in den Schoß. Es geht von allein."
    ],
    "geloest": [
-    "Er sieht nicht zu dir. Er sieht auch nicht zu den anderen. Er sieht nach vorn. Und dann ist auf dem Zehner niemand mehr."
+    "Er sieht nicht zu dir. Er sieht auch nicht zu den anderen. Er sieht nach vorn. Und dann macht er die Flügel auf."
    ],
    "szene": {
     "titel": "Nichts tun",
@@ -3420,8 +3420,8 @@
       "knopf": "Niesen"
      },
      {
-      "text": "Jetzt steht er ganz vorn. Er sieht hinunter. Dreihundert Leute denken dasselbe Wort.",
-      "knopf": "„Spring!“ rufen"
+      "text": "Jetzt steht er ganz vorn. Er schüttelt einen Flügel aus und dann den anderen. Dreihundert Leute denken dieselben zwei Wörter.",
+      "knopf": "„Nun los!“ rufen"
      }
     ]
    },
@@ -4151,7 +4151,7 @@
   {
    "id": "sprung19",
    "zeilen": [
-    "Zuerst fällt er nur. Einen Meter, zwei. Dann fällt ihm ein, dass er Flügel hat.",
+    "Zuerst ist er nur schnell. Einen Meter, zwei. Dann fällt ihm ein, wofür die Flügel da sind.",
     "Er fliegt über das Sprungbecken, über die Wiese und einmal um den Lichtmast. Seine Mutter lässt vor Schreck die Maus fallen. Sie landet in einem der Schuhe von Frau Doktor Stolze.",
     "Keiner klatscht. Dreihundert Leute heben beide Hände und wackeln mit allen Fingern. Es sieht aus, als wollte die ganze Wiese gleich hinterher.",
     "Rui drückt auf seine Stoppuhr. Er schreibt etwas auf den Block und hält ihn hoch: „Dreieinhalb Tage und zwei Sekunden.“",

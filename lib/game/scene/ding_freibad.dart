@@ -52,6 +52,8 @@ extension Freibad on DingPainter {
         _preistafel(pen, rng);
       case 'bad_stoppuhr':
         _grosseUhr(pen);
+      case 'bad_picknick':
+        _picknickkorb(pen);
       default:
         return false;
     }
@@ -441,5 +443,37 @@ extension Freibad on DingPainter {
       }
       c.drawCircle(m, 0.045, Paint()..color = const Color(0xFF2B3036));
     });
+  }
+
+  /// Henkelkorb auf einer karierten Decke, unter dem Tuch liegen die Brote.
+  void _picknickkorb(IsoPen pen) {
+    const weide = Color(0xFFB98544), tuch = Color(0xFFF4EFE2);
+    pen.poly([pen.w(-0.12, 0.06, 0.012), pen.w(0.98, -0.08, 0.012), pen.w(1.12, 0.98, 0.012), pen.w(0.02, 1.1, 0.012)], pen.fill(tuch));
+    for (var i = 0; i < 7; i++) {
+      final t = (i + 0.5) / 7;
+      final quer = [Offset.lerp(pen.w(-0.12, 0.06, 0.013), pen.w(0.02, 1.1, 0.013), t)!, Offset.lerp(pen.w(0.98, -0.08, 0.013), pen.w(1.12, 0.98, 0.013), t)!];
+      final laengs = [Offset.lerp(pen.w(-0.12, 0.06, 0.013), pen.w(0.98, -0.08, 0.013), t)!, Offset.lerp(pen.w(0.02, 1.1, 0.013), pen.w(1.12, 0.98, 0.013), t)!];
+      for (final l in [quer, laengs]) {
+        pen.c.drawLine(l[0], l[1], pen.stroke(withAlpha(_rot, 0.42), 2.6)..strokeCap = StrokeCap.butt);
+      }
+    }
+    pen.box(0.2, 0.28, 0.82, 0.74, 0.02, 0.34, weide, drawTop: false);
+    pen.onFront(0.74, () {
+      for (var i = 0; i < 4; i++) {
+        pen.c.drawLine(Offset(0.2, 0.08 + i * 0.075), Offset(0.82, 0.08 + i * 0.075), _strich(withAlpha(shade(weide, -0.5), 0.6), 0.014));
+      }
+      for (var i = 1; i < 9; i++) {
+        pen.c.drawLine(Offset(0.2 + i * 0.069, 0.03), Offset(0.2 + i * 0.069, 0.33), _strich(withAlpha(shade(weide, 0.4), 0.45), 0.012));
+      }
+    });
+    pen.box(0.17, 0.25, 0.85, 0.77, 0.34, 0.38, shade(weide, -0.12), top: const Color(0xFF4A3420));
+    for (final (u, v) in const [(0.34, 0.42), (0.52, 0.5), (0.68, 0.42)]) {
+      pen.sphere(u, v, 0.4, 0.11, const Color(0xFFD49A55), squash: 0.6);
+    }
+    pen.poly([pen.p(0.42, 0.3, 0.44), pen.p(0.82, 0.3, 0.44), pen.p(0.86, 0.78, 0.38), pen.p(0.86, 0.8, 0.2), pen.p(0.62, 0.8, 0.26), pen.p(0.5, 0.78, 0.38)], pen.fill(shade(_tuerkis, 0.25)));
+    final a = pen.p(0.18, 0.51, 0.36), b = pen.p(0.84, 0.51, 0.36), k = pen.p(0.51, 0.51, 1.0);
+    for (final (w, f) in [(3.4, shade(weide, -0.45)), (2.2, shade(weide, 0.1))]) {
+      pen.c.drawPath(Path()..moveTo(a.dx, a.dy)..quadraticBezierTo(k.dx, k.dy, b.dx, b.dy), pen.stroke(f, w));
+    }
   }
 }

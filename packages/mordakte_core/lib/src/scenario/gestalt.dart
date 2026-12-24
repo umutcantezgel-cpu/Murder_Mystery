@@ -240,6 +240,7 @@ const gestaltHoehen = <String, double>{
   'bad_drehkreuz': 0.78,
   'bad_preistafel': 1.4,
   'bad_stoppuhr': 1.76,
+  'bad_picknick': 0.7,
   'geraeuschtisch': 1.02,
   'frisierstuhl': 1.1,
 };
@@ -290,6 +291,7 @@ const _regeln = <_Regel>[
   (muster: 'badekabine', gestalt: 'bad_kabine', arten: null),
   (muster: 'drehkreuz', gestalt: 'bad_drehkreuz', arten: {'crate'}),
   (muster: 'preistafel', gestalt: 'bad_preistafel', arten: {'cabinet'}),
+  (muster: 'korb mit broten', gestalt: 'bad_picknick', arten: {'crate'}),
   (muster: 'große stoppuhr', gestalt: 'bad_stoppuhr', arten: {'clock'}),
   // Theater
   (muster: 'reihe .*(samt|sitze)', gestalt: 'theatersitze', arten: {'seat'}),

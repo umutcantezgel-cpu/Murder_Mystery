@@ -1126,10 +1126,10 @@ Sie hebt den Kopf. Sie sieht zum ersten Mal wieder hinauf, und sie sieht lange h
 dorle: Der Kleine? Na, dem glaube ich, dass es hoch ist.
 = That little one? Well, I believe him when he says it’s high.
 +thema rat_d19 gibt=m_rat19
-# Was sagt man jemandem, der oben steht?
-= What do you say to somebody who is standing up there?
-dorle: Gar nichts. „Spring!“, das rufen alle. Davon ist noch keiner gesprungen, höchstens gefallen. Man guckt nur, als hätte man den ganzen Tag Zeit.
-= Nothing at all. “Jump!” is what they all shout. That never made anybody jump, only fall. You just look as if you had all day.
+# Was hilft, wenn man sich nicht traut?
+= What helps when you don’t dare?
+dorle: Gar nichts sagen. „Nun los!“, das rufen alle, und davon wurde noch keiner mutiger. Man guckt nur, als hätte man den ganzen Tag Zeit.
+= Saying nothing at all. “Come on!” is what they all shout, and it never made anybody braver. You just look as if you had all day.
 +nichts
 dorle: Dazu weiß ich nichts. Aber heute sage ich das wenigstens gleich.
 = I know nothing about that. But at least today I say so right away.
@@ -1820,19 +1820,19 @@ Jemand hat dir ein Eis in die Hand gedrückt. Es ist schon am Handgelenk und geh
 Die Sonne kitzelt dich. Herr Pagel hält für dich mit die Luft an.
 = The sun is tickling you. Mr. Pagel is holding his breath for both of you.
 +moment rufen19
-# „Spring!“ rufen
-= Shout “Jump!”
-Jetzt steht er ganz vorn. Er sieht hinunter. Dreihundert Leute denken dasselbe Wort.
-= Now he is right at the front. He looks down. Three hundred people are thinking the same word.
+# „Nun los!“ rufen
+= Shout “Come on!”
+Jetzt steht er ganz vorn. Er schüttelt einen Flügel aus und dann den anderen. Dreihundert Leute denken dieselben zwei Wörter.
+= Now he is right at the front. He shakes out one wing and then the other. Three hundred people are thinking the same two words.
 ? Leg die Hände in den Schoß. Es geht von allein.
 = Put your hands in your lap. It happens all by itself.
-! Er sieht nicht zu dir. Er sieht auch nicht zu den anderen. Er sieht nach vorn. Und dann ist auf dem Zehner niemand mehr.
-= He doesn’t look at you. He doesn’t look at the others either. He looks ahead. And then there is nobody left on the ten.
+! Er sieht nicht zu dir. Er sieht auch nicht zu den anderen. Er sieht nach vorn. Und dann macht er die Flügel auf.
+= He doesn’t look at you. He doesn’t look at the others either. He looks ahead. And then he opens his wings.
 @ereignis sprung19 wenn=raetsel:r_stille19 zu=am_sprungbecken
 # Sofern gewünscht
 = If desired
-Zuerst fällt er nur. Einen Meter, zwei. Dann fällt ihm ein, dass er Flügel hat.
-= At first he only falls. One metre, two. Then it occurs to him that he has wings.
+Zuerst ist er nur schnell. Einen Meter, zwei. Dann fällt ihm ein, wofür die Flügel da sind.
+= At first he is only fast. One metre, two. Then he remembers what the wings are for.
 Er fliegt über das Sprungbecken, über die Wiese und einmal um den Lichtmast. Seine Mutter lässt vor Schreck die Maus fallen. Sie landet in einem der Schuhe von Frau Doktor Stolze.
 = He flies over the diving pool, over the lawn and once round the lamp mast. His mother drops the mouse in surprise. It lands in one of Dr. Stolze’s shoes.
 Keiner klatscht. Dreihundert Leute heben beide Hände und wackeln mit allen Fingern. Es sieht aus, als wollte die ganze Wiese gleich hinterher.
@@ -2006,8 +2006,8 @@ milo: Nicht?
 = I don’t?
 ich: Nein. Du kannst auch die Leiter nehmen. Frau Wieland sagt, das ist sogar schwerer.
 = No. You can take the ladder as well. Mrs. Wieland says it’s even harder.
-Milo sieht die Leiter an. Dann sieht er zum Zehner hinauf, wo jetzt niemand mehr steht.
-= Milo looks at the ladder. Then he looks up at the ten, where nobody is standing now.
+Milo sieht die Leiter an. Dann sieht er zum Zehner hinauf. Der ist jetzt wieder frei.
+= Milo looks at the ladder. Then he looks up at the ten. It is free again now.
 milo: Und wenn ich trotzdem will?
 = And what if I want to anyway?
 +nichts
