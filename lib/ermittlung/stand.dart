@@ -288,13 +288,23 @@ class ErmittlungsStand extends ChangeNotifier {
     final g = gespraechMit(person);
     if (g == null) return (zeilen: const [], neu: const []);
     for (final (i, r) in g.reaktionen.indexed) {
-      if (r.fakten.contains(faktId) && _gilt(r.wenn)) return _gib(r.gibt, r.zeilen, dazu: 'gezeigt:$person:$faktId', szene: 'reaktion:${g.id}:$i:$faktId');
+      if (!r.fakten.contains(faktId) || !_gilt(r.wenn)) continue;
+      final antwort = 'reaktion:${g.id}:$i:$faktId';
+      _merkmale.add(antwort);
+      return _gib(r.gibt, r.zeilen, dazu: 'gezeigt:$person:$faktId', szene: antwort);
     }
     final n = _nichts[person] = (_nichts[person] ?? -1) + 1;
     return _gib(const [], g.nichts.isEmpty ? const [] : [g.nichts[n % g.nichts.length]], dazu: 'gezeigt:$person:$faktId', szene: 'nichts:${g.id}:${g.nichts.isEmpty ? 0 : n % g.nichts.length}:$faktId');
   }
 
-  bool gezeigt(String person, String faktId) => weiss('gezeigt:$person:$faktId');
+  /// Hat die Person zu dieser Karte schon alles gesagt? Antwortet sie im jetzigen Gespräch anders als beim
+  /// letzten Mal, gilt die Karte wieder als neu. Sonst stünde „Schon gezeigt“ auf der, die man gerade braucht.
+  bool gezeigt(String person, String faktId) {
+    if (!weiss('gezeigt:$person:$faktId')) return false;
+    final g = gespraechMit(person);
+    final i = g?.reaktionen.indexWhere((r) => r.fakten.contains(faktId) && _gilt(r.wenn)) ?? -1;
+    return i < 0 || weiss('reaktion:${g!.id}:$i:$faktId');
+  }
 
   // --- Verhör ------------------------------------------------------------------
 

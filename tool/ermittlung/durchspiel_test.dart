@@ -223,7 +223,7 @@ class _Spieler {
                 _gezeigt.add(was);
                 await _zeige(p, f);
                 // Kam ein Neustart dazwischen, ist die Karte noch auf der Hand.
-                if (!stand.gezeigt(p, f)) _gezeigt.remove(was);
+                if (!stand.weiss('reaktion:$was:$f')) _gezeigt.remove(was);
               },
           if (s.verhoerMit(p) case final v? when v.runden[s.verhoerStand(v).runde].behauptungen.any((b) => b.bricht.any(s.weiss))) () => _verhoer(v),
         ],
