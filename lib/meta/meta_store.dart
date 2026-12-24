@@ -635,16 +635,25 @@ class MetaStore extends ChangeNotifier {
   }
 
   /// „Nebel in drei Minuten“: die Sterne für die Folge jedes Tages (`tag.2026-12-24`, 4 wie bei [sendungen]) und wie
-  /// viele Fälle überhaupt gelöst sind. Wer denselben gleich noch einmal sendet, hat ihn deshalb nicht zweimal gelöst.
+  /// viele Fälle überhaupt gelöst sind. Wer denselben gleich noch einmal sendet, hat ihn deshalb nicht zweimal gelöst, und der
+  /// eigene zählt nicht.
   Map<String, int> get kurzkrimis => switch (_get('auf_sendung_tage')) { null || '' => const {}, final v => (jsonDecode(v) as Map).cast() };
   int get kurzkrimisGeloest => int.tryParse(_get('auf_sendung_kurz') ?? '') ?? 0;
   void merkeKurzkrimi(int nr, String? tag, int sterne, {bool gold = false, required bool geloest}) {
     final da = kurzkrimis, neu = gold ? 4 : sterne;
-    if (geloest && _get('auf_sendung_kurz_nr') != '$nr') {
+    if (geloest && _get('auf_sendung_kurz_nr') != '$nr' && nr != eigenerKrimi) {
       _put('auf_sendung_kurz', '${kurzkrimisGeloest + 1}');
       _put('auf_sendung_kurz_nr', '$nr');
     }
     if (tag != null && (da[tag] ?? 0) < neu) _put('auf_sendung_tage', jsonEncode({...da, tag: neu}));
+    notifyListeners();
+  }
+
+  /// Der Fall, an dem man selbst schreibt (`Kurzplan.nummer`), 0 ohne einen.
+  int get eigenerKrimi => int.tryParse(_get('auf_sendung_eigen') ?? '') ?? 0;
+  set eigenerKrimi(int nr) {
+    if (nr == eigenerKrimi) return;
+    _put('auf_sendung_eigen', '$nr');
     notifyListeners();
   }
 

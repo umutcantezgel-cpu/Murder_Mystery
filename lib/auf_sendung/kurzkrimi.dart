@@ -3,6 +3,7 @@ import 'package:flutter/services.dart' show AssetBundle, rootBundle;
 import '../ohrenzeuge/band.dart' show Satz;
 import '../ohrenzeuge/wuerfel.dart' show Glueck;
 import '../puppenhaus/tage.dart';
+import 'kurzplan.dart';
 import 'stueck.dart';
 import 'tisch.dart' show Dinge;
 
@@ -35,10 +36,10 @@ typedef _Merkmale = Map<Merkmal, String>;
 /// „Nebel in drei Minuten“: Aus `content/auf_sendung/kurz.txt` wird zu jeder Nummer eine eigene kurze Folge. Nachts hört
 /// man jemanden kommen und etwas mitnehmen, danach erzählen drei Verdächtige, wie sie klingen. Genau einer passt.
 class Kurzbuch {
-  Kurzbuch._(this.leute, this._taten, this._wetter, this._rot, this._becken);
+  Kurzbuch._(this.leute, this.taten, this.wetter, this._rot, this._becken);
   final List<Verdaechtiger> leute;
-  final List<Tat> _taten;
-  final List<(Einsatzzeile, Einsatzzeile)> _wetter;
+  final List<Tat> taten;
+  final List<(Einsatzzeile, Einsatzzeile)> wetter;
   final Map<String, List<Einsatzzeile>> _rot;
 
   /// Sätze, die in jeden Fall passen, nach ihrer Art (`nacht`, `herein`, `grund stock`, `vor 3` …).
@@ -50,6 +51,9 @@ class Kurzbuch {
   /// Nummern ab hier gehören den kurzen Folgen; darunter liegen die zehn großen.
   static const _tage = 1000000, _lose = 2000000;
   static bool istKurz(int nr) => nr >= _tage;
+
+  /// Ein Fall, den sich jemand ausgedacht hat ([Kurzplan]).
+  static bool istEigen(int nr) => nr >= Kurzplan.ab;
 
   /// Die Sendung von heute, für alle dieselbe: montags leicht, am Wochenende schwer.
   static int desTages(DateTime tag) => _tage + DateTime.utc(tag.year, tag.month, tag.day).difference(DateTime.utc(2026, 1, 5)).inDays;
@@ -103,17 +107,22 @@ class Kurzbuch {
     return Kurzbuch._(leute, taten, wetter, rot, becken);
   }
 
+  /// Was rot dasteht, wenn jemand so klingt.
+  Einsatzzeile rot(Merkmal m, String wert) => _rot['${m.name} $wert']!.first;
+
   /// Alles, was jemand sagen kann.
   Iterable<Rede> get reden => [
         for (final v in leute) ...[...v.ist, for (final e in v.erzaehlt.values) ...e.values, ...v.nein, ...v.ja],
-        for (final t in _taten) ...[t.ansage, t.ort, t.fund],
+        for (final t in taten) ...[t.ansage, t.ort, t.fund],
         ..._becken.values.expand((l) => l),
       ];
 
   /// Wer als Täter in Frage kommt, wenn man nur auf [an] hört.
   static Iterable<int> _passt(List<_Merkmale> alle, _Merkmale t, Iterable<Merkmal> an) => [for (final (i, x) in alle.indexed) if (an.every((m) => x[m] == t[m])) i];
 
-  Folge folge(int nr) {
+  /// [unter] steht über dem Manuskript, wenn den Fall jemand geschrieben hat.
+  Folge folge(int nr, {Satz unter = Satz.leer}) {
+    if (Kurzplan.lies(nr, this) case final plan?) return _ausPlan(nr, plan, unter);
     final schwer = stufe(nr), offen = Merkmal.values.take(schwer + 1).toList();
     for (var versuch = 0; ; versuch++) {
       final w = Glueck(nr * 97 + versuch * 1009), drei = w.misch(leute).take(3).toList();
@@ -127,13 +136,20 @@ class Kurzbuch {
       if (schwer > 1 && weicht[0].length == weicht[1].length && weicht[0].containsAll(weicht[1])) continue;
       // Woran man es am Ende festmacht: für jeden der beiden anderen eines, das ihn ausschließt.
       final verrat = {for (final d in weicht) w.eins(d.toList())};
-      return _setze(nr, w, drei, merkmale, t, offen, [for (final m in offen) if (verrat.contains(m)) m]);
+      return _setze(nr, w, w.eins(taten), w.eins(wetter), drei, merkmale, t, offen, [for (final m in offen) if (verrat.contains(m)) m]);
     }
   }
 
-  Folge _setze(int nr, Glueck w, List<Verdaechtiger> leute, List<_Merkmale> merkmale, int t, List<Merkmal> offen, List<Merkmal> verrat) {
-    final tat = w.eins(_taten), taeter = merkmale[t], teile = <String, List<Zeile>>{};
-    final (an, aus) = w.eins(_wetter);
+  Folge _ausPlan(int nr, Kurzplan p, Satz unter) {
+    // Klein genug, dass auch der Browser beim Würfeln auf den Punkt rechnet.
+    final w = Glueck(nr % 1000003), offen = p.offen, verrat = {for (var i = 0; i < 3; i++) if (i != p.taeter) w.eins(p.anders(this, i).toList())};
+    final merkmale = [for (var i = 0; i < 3; i++) {for (final m in Merkmal.values) m: p.wert(this, i, m)}];
+    return _setze(nr, w, taten[p.tat], wetter[p.wetter], [for (final x in p.leute) leute[x.wer]], merkmale, p.taeter, offen, [for (final m in offen) if (verrat.contains(m)) m], unter: unter);
+  }
+
+  Folge _setze(int nr, Glueck w, Tat tat, (Einsatzzeile, Einsatzzeile) himmel, List<Verdaechtiger> leute, List<_Merkmale> merkmale, int t, List<Merkmal> offen, List<Merkmal> verrat, {Satz unter = Satz.leer}) {
+    final taeter = merkmale[t], teile = <String, List<Zeile>>{};
+    final (an, aus) = himmel;
     final gemischt = {for (final e in _becken.entries) e.key: w.misch(e.value)}, dran = <String, int>{};
     // Kein Satz zweimal in derselben Folge.
     Rede satz(String art) => gemischt[art]![(dran[art] = (dran[art] ?? -1) + 1) % gemischt[art]!.length];
@@ -199,7 +215,7 @@ class Kurzbuch {
       nr: nr,
       datum: const Satz('Nebel in drei Minuten', 'Nebel in Three Minutes'),
       titel: tat.titel,
-      unter: Satz.leer,
+      unter: unter,
       tisch: [for (final d in Dinge.alle) if (tisch.contains(d)) d],
       rollen: {
         'nebel': const Rolle('nebel', 'wessely', Satz('Kommissar Nebel', 'Inspector Nebel')),

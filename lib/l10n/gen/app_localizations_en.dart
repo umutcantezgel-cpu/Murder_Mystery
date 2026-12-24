@@ -13079,6 +13079,138 @@ class LEn extends L {
       'Four things to begin with. Listen, then grab.';
 
   @override
+  String get send_schreib => 'Your Own Case';
+
+  @override
+  String get send_schreib_vorwort =>
+      'Frau Brandl is on holiday and the page in the typewriter is blank. Choose what is missing, who was nearby and what everyone sounds like. Then send the case to someone who has to solve it. All the voices and sounds are ready.';
+
+  @override
+  String get send_schreib_karte =>
+      'Make up a short case yourself and send it to friends. They make the sounds and have to work out who did it.';
+
+  @override
+  String get send_schreib_los => 'Write one yourself';
+
+  @override
+  String get send_schreib_was => 'What is missing in the morning?';
+
+  @override
+  String get send_schreib_worauf => 'What gives the culprit away?';
+
+  @override
+  String get send_schreib_stufe1 => 'The walk, and what they carry';
+
+  @override
+  String get send_schreib_stufe2 => 'Also how they arrive';
+
+  @override
+  String get send_schreib_stufe3 => 'Also how they announce themselves';
+
+  @override
+  String get send_schreib_wetter => 'And the weather?';
+
+  @override
+  String get send_schreib_gang => 'Walks like this';
+
+  @override
+  String get send_schreib_mit => 'Carries';
+
+  @override
+  String get send_schreib_fort => 'Arrives by';
+
+  @override
+  String get send_schreib_rein => 'Announces themselves';
+
+  @override
+  String get send_schreib_anders => 'unlike the culprit';
+
+  @override
+  String send_schreib_sagt(String satz) {
+    return '“$satz”';
+  }
+
+  @override
+  String get send_schreib_vorige => 'Go back';
+
+  @override
+  String get send_schreib_naechste => 'Go on';
+
+  @override
+  String get send_schreib_war => 'Did it';
+
+  @override
+  String get send_schreib_war_nicht => 'Did not do it';
+
+  @override
+  String get send_schreib_leicht =>
+      'It works. Anyone who listens will soon have it.';
+
+  @override
+  String get send_schreib_mittel => 'It works. You have to listen carefully.';
+
+  @override
+  String get send_schreib_schwer =>
+      'It works, and it is mean: each of the others differs in just one thing.';
+
+  @override
+  String send_schreib_gleich(String wer, String taeter) {
+    return '$wer sounds exactly like $taeter. Change something about one of them.';
+  }
+
+  @override
+  String get send_schreib_stimme =>
+      'All three are played by the same person, and there is only one of them in the studio. Swap somebody.';
+
+  @override
+  String get send_schreib_schicken => 'Send it';
+
+  @override
+  String send_schreib_gruss(String titel) {
+    return 'Mordakte, a short case I wrote: “$titel”. Make the sounds and work out who did it.';
+  }
+
+  @override
+  String get send_schreib_probe => 'Try it yourself';
+
+  @override
+  String get send_schreib_runde => 'Play it together';
+
+  @override
+  String get send_schreib_wuerfeln => 'Different case';
+
+  @override
+  String get send_schreib_code => 'On a PC the code works too:';
+
+  @override
+  String get send_schreib_weiter => 'Back to writing';
+
+  @override
+  String get send_fall_oeffnen => 'Enter a code';
+
+  @override
+  String get send_fall_frage =>
+      'Has someone written you a case? Type the code here, or paste the whole link.';
+
+  @override
+  String get send_fall_feld => 'Code or link';
+
+  @override
+  String get send_fall_los => 'On the air';
+
+  @override
+  String get send_fall_falsch =>
+      'There is no case for this code. Is a character missing?';
+
+  @override
+  String send_fall_von(String name) {
+    return 'A case by $name';
+  }
+
+  @override
+  String get send_fall_selbst => 'Write one back';
+
+  @override
   String get send_kurz => 'Nebel in Three Minutes';
 
   @override

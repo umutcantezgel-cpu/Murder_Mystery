@@ -25,11 +25,14 @@ import 'tisch_bild.dart';
 
 /// Eine Folge, live: oben das Studio, dann das Manuskript, unten der Tisch.
 class SendungSeite extends StatefulWidget {
-  const SendungSeite({super.key, required this.programm, required this.folge, this.geduld = false, this.onWeiter, required this.onZu, this.regie, this.plan, this.neu, this.stimmen});
+  const SendungSeite({super.key, required this.programm, required this.folge, this.geduld = false, this.onWeiter, this.weiter, required this.onZu, this.regie, this.plan, this.neu, this.stimmen});
   final Programm programm;
   final Folge folge;
   final bool geduld;
   final VoidCallback? onWeiter;
+
+  /// Was auf dem Knopf nach dem Schluss steht; ohne Angabe die nächste Folge.
+  final String? weiter;
   final VoidCallback onZu;
 
   /// Für Bilder und Proben: eine Regie, die schon läuft.
@@ -221,7 +224,7 @@ class _SendungSeiteState extends State<SendungSeite> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(_f.kurz ? _f.datum.text : '${l.send_folge(_f.nr)}, ${_f.datum.text}', maxLines: 1, overflow: TextOverflow.ellipsis, style: s.marke.copyWith(fontSize: breit ? 17 : 14)),
+              Text(_f.kurz ? [_f.datum.text, if (_f.unter.text.isNotEmpty) _f.unter.text].join(', ') : '${l.send_folge(_f.nr)}, ${_f.datum.text}', maxLines: 1, overflow: TextOverflow.ellipsis, style: s.marke.copyWith(fontSize: breit ? 17 : 14)),
               Semantics(header: true, child: Text(_f.titel.text, maxLines: 1, overflow: TextOverflow.ellipsis, style: s.ueberschrift.copyWith(fontSize: breit ? 34 : 22, height: 1.1))),
             ],
           ),
@@ -387,7 +390,7 @@ class _SendungSeiteState extends State<SendungSeite> {
           spacing: 8,
           runSpacing: 8,
           children: [
-            if (widget.onWeiter != null) MKnopf(key: const ValueKey('send-naechste'), text: _f.kurz ? l.send_kurz_noch : l.send_naechste, icon: Icons.arrow_forward_rounded, onPressed: widget.onWeiter),
+            if (widget.onWeiter != null) MKnopf(key: const ValueKey('send-naechste'), text: widget.weiter ?? (_f.kurz ? l.send_kurz_noch : l.send_naechste), icon: Icons.arrow_forward_rounded, onPressed: widget.onWeiter),
             if (_r.leitet) MKnopf(key: const ValueKey('send-nochmal'), text: l.send_nochmal, art: MKnopfArt.zweit, icon: Icons.replay_rounded, onPressed: _nochmal),
             MKnopf(text: l.send_alle, art: MKnopfArt.leise, onPressed: widget.onZu),
           ],

@@ -5,7 +5,9 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/auf_sendung/auf_sendung_seite.dart';
 import 'package:mordakte/auf_sendung/kurzkrimi.dart';
+import 'package:mordakte/auf_sendung/kurzplan.dart';
 import 'package:mordakte/auf_sendung/regie.dart';
+import 'package:mordakte/auf_sendung/schreib_seite.dart';
 import 'package:mordakte/auf_sendung/sendung_seite.dart';
 import 'package:mordakte/auf_sendung/stueck.dart';
 import 'package:mordakte/auf_sendung/uebung.dart';
@@ -126,6 +128,66 @@ void main() {
     expect(noch, 1);
     await t.pumpWidget(const SizedBox());
     await t.pump(const Duration(seconds: 2));
+  });
+
+  testWidgets('ein eigener Fall: schreiben, selbst senden, verschicken, öffnen', (t) async {
+    t.view
+      ..physicalSize = const Size(1440, 2400)
+      ..devicePixelRatio = 1;
+    addTearDown(t.view.reset);
+    final meta = MetaStore.memory()..name = 'Anna Maria';
+    Future<void> warte() async {
+      for (var i = 0; i < 5; i++) {
+        await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
+        await t.pump(const Duration(milliseconds: 100));
+      }
+    }
+
+    // Eine Sache reicht nie: Wer genauso klingt wie der Täter, muss erst geändert werden.
+    final plan = Kurzplan(leute: [Planperson(0), Planperson(1), Planperson(4, {Merkmal.mit: 1})])..taeter = 0;
+    plan.leute[1].wie[Merkmal.gang] = 1;
+    meta.eigenerKrimi = plan.nummer;
+    Kurzplan? probe;
+    await t.pumpWidget(huelle(meta, SchreibSeite(programm: p, buch: kurz, onProbe: (x) => probe = x, onZu: () {}, stumm: true)));
+    await t.pump(const Duration(milliseconds: 100));
+    Finder k(String key) => find.byKey(ValueKey(key));
+    expect(t.widget<SelectableText>(k('schreib-code')).data, plan.code);
+    await t.tap(k('wie-1-gang-herr'));
+    await t.tap(k('tat-goldfisch'));
+    await t.tap(k('stufe-2'));
+    await t.pump(const Duration(milliseconds: 100));
+    await t.tap(k('taeter-2'));
+    await t.pump(const Duration(milliseconds: 100));
+    final neu = Kurzplan.lies(meta.eigenerKrimi, kurz)!;
+    expect((neu.taeter, neu.stufe, kurz.taten[neu.tat].id, neu.leute[1].wie[Merkmal.gang]), (2, 2, 'goldfisch', 0));
+    expect(t.widget<SelectableText>(k('schreib-code')).data, neu.code);
+    await t.tap(k('schreib-probe'));
+    expect(probe!.nummer, neu.nummer);
+    final adresse = fallAdresse(neu, von: meta.name, seite: Uri.parse('https://spiel.example/'));
+    expect(adresse, 'https://spiel.example/#/auf-sendung?fall=${neu.code}&von=Anna+Maria');
+    await t.pumpWidget(const SizedBox());
+    await t.pump(const Duration(seconds: 5));
+
+    // Beim anderen: Der Link geht gleich auf Sendung, darüber steht, von wem er ist.
+    final ziel = Uri.parse(Uri.parse(adresse).fragment).queryParameters, dort = MetaStore.memory();
+    await t.pumpWidget(huelle(dort, AufSendungSeite(fall: ziel['fall'], von: ziel['von'], zurueck: '/')));
+    await warte();
+    final seite = t.widget<SendungSeite>(find.byType(SendungSeite));
+    expect((seite.folge.nr, seite.folge.unter.de, seite.weiter), (neu.nummer, 'Ein Fall von Anna Maria', 'Zurückschreiben'));
+    expect(find.textContaining('Ein Fall von Anna Maria'), findsOneWidget);
+    await t.pumpWidget(const SizedBox());
+    await t.pump(const Duration(seconds: 5));
+
+    // Ein kaputter Code fragt nach, statt etwas Falsches zu spielen.
+    await t.pumpWidget(huelle(dort, const AufSendungSeite(key: ValueKey('kaputt'), fall: 'ZZZ', zurueck: '/')));
+    await warte();
+    expect(find.byType(SendungSeite), findsNothing);
+    await t.enterText(k('fall-code'), neu.code.toLowerCase());
+    await t.tap(k('fall-los'));
+    await warte();
+    expect(t.widget<SendungSeite>(find.byType(SendungSeite)).folge.nr, neu.nummer);
+    await t.pumpWidget(const SizedBox());
+    await t.pump(const Duration(seconds: 5));
   });
 
   testWidgets('im Programmheft öffnet jede gesendete Folge die nächste', (t) async {

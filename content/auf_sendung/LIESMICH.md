@@ -51,3 +51,11 @@ Aus `kurz.txt` setzt `lib/auf_sendung/kurzkrimi.dart` jeden Tag einen neuen Fall
 ## Was dahintersteckt
 
 Poldis Hand war nie verbrannt. Dreißig Jahre stand er am Tisch, wenn das Licht rot war, und Leni saß neben der Tür. Jetzt sitzt er neben ihr. Jede Woche verschwindet die letzte Seite des Manuskripts: Leni nimmt sie mit, ohne sie zu lesen. „Solange ich es nicht weiß, geht es weiter.“ Sie stirbt im März 1959. In Folge zehn lacht niemand mehr, auch nicht, wenn etwas danebengeht. Ihr zweites Lachen aus Folge neun liegt auf Ferdls Band; wohin es kommt, erzählt der Ohrenzeuge.
+
+## Dein eigener Fall
+
+Auf dem Schreibtisch (`lib/auf_sendung/schreib_seite.dart`) baut man aus denselben Bausteinen selbst einen Fall. Der ganze
+Fall passt in eine Zahl (`kurzplan.dart`), die als Code verschickt wird: `/auf-sendung?fall=…&von=…`. Er zeigt auf Plätze in
+`kurz.txt`. Darum neue Leute, Taten, Wetter und Merkmale immer nur hinten anfügen und nichts umstellen, sonst zeigen
+verschickte Codes auf einen anderen Fall. Platz ist für 40 Taten, 4 Wetter, 20 Leute, je 2 Gangarten, 4 Dinge, 4 Anreisen
+und 3 Arten, sich zu melden.

@@ -13128,6 +13128,137 @@ class LDe extends L {
       'Vier Dinge für den Anfang. Hör zu, greif zu.';
 
   @override
+  String get send_schreib => 'Dein eigener Fall';
+
+  @override
+  String get send_schreib_vorwort =>
+      'Frau Brandl hat Urlaub, das Blatt in der Maschine ist leer. Such dir aus, was fehlt, wer in der Nähe war und wie jeder klingt. Dann schick den Fall jemandem, der ihn lösen soll. Alle Stimmen und Geräusche sind schon da.';
+
+  @override
+  String get send_schreib_karte =>
+      'Denk dir selbst einen Kurzkrimi aus und schick ihn Freunden. Sie machen die Geräusche und müssen herausfinden, wer es war.';
+
+  @override
+  String get send_schreib_los => 'Selbst schreiben';
+
+  @override
+  String get send_schreib_was => 'Was fehlt am Morgen?';
+
+  @override
+  String get send_schreib_worauf => 'Woran erkennt man den Täter?';
+
+  @override
+  String get send_schreib_stufe1 => 'Am Gang und an dem, was er bei sich hat';
+
+  @override
+  String get send_schreib_stufe2 => 'Dazu, womit er kommt';
+
+  @override
+  String get send_schreib_stufe3 => 'Dazu, wie er sich meldet';
+
+  @override
+  String get send_schreib_wetter => 'Und das Wetter?';
+
+  @override
+  String get send_schreib_gang => 'Geht so';
+
+  @override
+  String get send_schreib_mit => 'Hat bei sich';
+
+  @override
+  String get send_schreib_fort => 'Kommt mit';
+
+  @override
+  String get send_schreib_rein => 'Meldet sich';
+
+  @override
+  String get send_schreib_anders => 'anders als der Täter';
+
+  @override
+  String send_schreib_sagt(String satz) {
+    return '„$satz“';
+  }
+
+  @override
+  String get send_schreib_vorige => 'Zurückblättern';
+
+  @override
+  String get send_schreib_naechste => 'Weiterblättern';
+
+  @override
+  String get send_schreib_war => 'Hat es getan';
+
+  @override
+  String get send_schreib_war_nicht => 'War es nicht';
+
+  @override
+  String get send_schreib_leicht => 'Geht auf. Wer zuhört, hat es bald.';
+
+  @override
+  String get send_schreib_mittel => 'Geht auf. Da muss man gut hinhören.';
+
+  @override
+  String get send_schreib_schwer =>
+      'Geht auf, und es ist gemein: Jeder weicht nur in einer Sache ab.';
+
+  @override
+  String send_schreib_gleich(String wer, String taeter) {
+    return '$wer klingt genau wie $taeter. Ändere etwas an einem von beiden.';
+  }
+
+  @override
+  String get send_schreib_stimme =>
+      'Alle drei werden von derselben Person gesprochen, und im Studio steht sie nur einmal. Tausch jemanden aus.';
+
+  @override
+  String get send_schreib_schicken => 'Verschicken';
+
+  @override
+  String send_schreib_gruss(String titel) {
+    return 'Mordakte, ein Kurzkrimi von mir: „$titel“. Mach die Geräusche und finde heraus, wer es war.';
+  }
+
+  @override
+  String get send_schreib_probe => 'Selbst senden';
+
+  @override
+  String get send_schreib_runde => 'Zusammen spielen';
+
+  @override
+  String get send_schreib_wuerfeln => 'Anderer Fall';
+
+  @override
+  String get send_schreib_code => 'Am PC geht es auch mit dem Code:';
+
+  @override
+  String get send_schreib_weiter => 'Weiterschreiben';
+
+  @override
+  String get send_fall_oeffnen => 'Code eingeben';
+
+  @override
+  String get send_fall_frage =>
+      'Hat dir jemand einen Fall geschrieben? Tippe hier den Code ein oder füge den ganzen Link ein.';
+
+  @override
+  String get send_fall_feld => 'Code oder Link';
+
+  @override
+  String get send_fall_los => 'Auf Sendung';
+
+  @override
+  String get send_fall_falsch =>
+      'Zu diesem Code gibt es keinen Fall. Fehlt ein Zeichen?';
+
+  @override
+  String send_fall_von(String name) {
+    return 'Ein Fall von $name';
+  }
+
+  @override
+  String get send_fall_selbst => 'Zurückschreiben';
+
+  @override
   String get send_kurz => 'Nebel in drei Minuten';
 
   @override

@@ -10,13 +10,16 @@ import '../ermittlung/bausteine.dart' show ZuKnopf;
 import '../klang/klang.dart';
 import '../l10n/lookup.dart';
 import '../meta/meta_store.dart';
+import '../ohrenzeuge/band.dart' show Satz;
 import '../puppenhaus/knobel_seite.dart' show Sterne;
 import '../puppenhaus/tage.dart';
 import '../stil/stil.dart';
 import 'bausteine.dart';
 import 'ding_bild.dart';
 import 'kurzkrimi.dart';
+import 'kurzplan.dart';
 import 'runde.dart';
+import 'schreib_seite.dart';
 import 'sendung_seite.dart';
 import 'stueck.dart';
 import 'uebung.dart';
@@ -24,10 +27,13 @@ import 'uebung_seite.dart';
 
 /// Auf Sendung (Route `/auf-sendung`): zehn Live-Hörspiele, eines nach dem anderen.
 class AufSendungSeite extends StatefulWidget {
-  const AufSendungSeite({super.key, this.los = false, required this.zurueck});
+  const AufSendungSeite({super.key, this.los = false, this.fall, this.von, required this.zurueck});
 
   /// Gleich in die nächste Folge, die noch nicht gelaufen ist.
   final bool los;
+
+  /// Ein Fall, den jemand geschrieben und geschickt hat ([Kurzplan.code]), und wer.
+  final String? fall, von;
   final String zurueck;
 
   @override
@@ -42,7 +48,7 @@ class _AufSendungSeiteState extends State<AufSendungSeite> {
   /// Die kurze Folge, die gerade läuft.
   Folge? _kurz;
   int? _offen;
-  bool _uebt = false;
+  bool _uebt = false, _schreibt = false;
 
   /// Wie viele an diesem Gerät am Tisch stehen.
   int _leute = 1;
@@ -61,6 +67,31 @@ class _AufSendungSeiteState extends State<AufSendungSeite> {
       _zettel = z;
       _kurzbuch = k;
       if (widget.los) _offen = _naechste(p, context.read<MetaStore>().sendungen);
+      if (widget.fall case final code?) _spieleFall(Kurzplan.ausText(code, k), von: widget.von);
+    });
+    if (widget.fall != null && _kurz == null) WidgetsBinding.instance.addPostFrameCallback((_) => mounted ? unawaited(_frageCode(widget.fall)) : null);
+  }
+
+  void _spieleFall(Kurzplan? p, {String? von}) {
+    if (p == null) return;
+    // Der Name kommt aus einem Link: kurz und in einer Zeile.
+    final wer = (von ?? '').replaceAll(RegExp(r'\s+'), ' ').trim().characters.take(20).toString();
+    _kurz = _kurzbuch!.folge(p.nummer, unter: wer.isEmpty ? Satz.leer : Satz(lookupL(const Locale('de')).send_fall_von(wer), lookupL(const Locale('en')).send_fall_von(wer)));
+  }
+
+  /// Fragt nach dem Code eines geschickten Falls; [schon] war keiner.
+  Future<void> _frageCode([String? schon]) async {
+    final p = await showDialog<Kurzplan>(context: context, builder: (_) => _CodeDialog(buch: _kurzbuch!, schon: schon));
+    if (p == null || !mounted) return;
+    Klang.instanz.spiele('bandtaste');
+    setState(() => _spieleFall(p));
+  }
+
+  void _schreibe(bool an) {
+    Klang.instanz.spiele('bandtaste');
+    setState(() {
+      _kurz = null;
+      _schreibt = an;
     });
   }
 
@@ -103,10 +134,13 @@ class _AufSendungSeiteState extends State<AufSendungSeite> {
         folge: f,
         geduld: context.read<MetaStore>().sendungGeduldig,
         plan: _leute == 1 ? null : _plan(context, f),
-        onWeiter: _oeffneKurz,
+        // Wer einen Fall geschickt bekam, schreibt am besten gleich zurück.
+        weiter: !Kurzbuch.istEigen(f.nr) ? null : (_schreibt ? L.of(context).send_schreib_weiter : L.of(context).send_fall_selbst),
+        onWeiter: Kurzbuch.istEigen(f.nr) ? () => _schreibe(true) : _oeffneKurz,
         onZu: () => setState(() => _kurz = null),
       );
     }
+    if (_schreibt) return SchreibSeite(programm: p, buch: _kurzbuch!, onProbe: (plan) => setState(() => _spieleFall(plan)), onZu: () => _schreibe(false));
     if (_uebt) return UebungSeite(programm: p, zettel: _zettel!, onZu: () => setState(() => _uebt = false));
     return _uebersicht(context, p);
   }
@@ -151,6 +185,34 @@ class _AufSendungSeiteState extends State<AufSendungSeite> {
       onHeute: da.isEmpty ? null : () => _oeffneKurz(Kurzbuch.desTages(Nachtkalender.heute)),
       onNoch: _oeffneKurz,
     );
+    final uebung = _Karte(
+      breit: breit,
+      marke: meta.uebungRekord > 0 ? l.send_uebung_rekord(meta.uebungRekord) : '',
+      titel: l.send_uebung,
+      text: da.isEmpty ? l.send_uebung_zu : l.send_uebung_text,
+      zu: da.isEmpty,
+      knoepfe: [
+        MKnopf(
+          key: const ValueKey('send-uebung'),
+          text: l.send_uebung_los,
+          art: MKnopfArt.zweit,
+          icon: Icons.back_hand_rounded,
+          onPressed: () {
+            Klang.instanz.spiele('bandtaste');
+            setState(() => _uebt = true);
+          },
+        ),
+      ],
+    );
+    final schreiben = _Karte(
+      breit: breit,
+      titel: l.send_schreib,
+      text: l.send_schreib_karte,
+      knoepfe: [
+        MKnopf(key: const ValueKey('send-schreiben'), text: l.send_schreib_los, art: MKnopfArt.zweit, icon: Icons.edit_note_rounded, onPressed: () => _schreibe(true)),
+        MKnopf(key: const ValueKey('send-code'), text: l.send_fall_oeffnen, art: MKnopfArt.leise, icon: Icons.password_rounded, onPressed: () => unawaited(_frageCode())),
+      ],
+    );
     return Scaffold(
       backgroundColor: f.grund,
       body: MHintergrund(
@@ -176,16 +238,9 @@ class _AufSendungSeiteState extends State<AufSendungSeite> {
                       IntrinsicHeight(child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, spacing: 24, children: [Expanded(child: kurz), Expanded(child: leute)]))
                     else ...[leute, const SizedBox(height: 12), kurz],
                     SizedBox(height: breit ? 20 : 12),
-                    _Uebungskarte(
-                      breit: breit,
-                      rekord: meta.uebungRekord,
-                      onTap: da.isEmpty
-                          ? null
-                          : () {
-                              Klang.instanz.spiele('bandtaste');
-                              setState(() => _uebt = true);
-                            },
-                    ),
+                    if (breit)
+                      IntrinsicHeight(child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, spacing: 24, children: [Expanded(child: uebung), Expanded(child: schreiben)]))
+                    else ...[schreiben, const SizedBox(height: 12), uebung],
                     SizedBox(height: breit ? 20 : 12),
                     LayoutBuilder(
                       builder: (context, box) {
@@ -320,38 +375,84 @@ class _Kurzkarte extends StatelessWidget {
   }
 }
 
-/// Die Fingerübung, zwischen den Sendungen.
-class _Uebungskarte extends StatelessWidget {
-  const _Uebungskarte({required this.breit, required this.rekord, required this.onTap});
-  final bool breit;
-  final int rekord;
-  final VoidCallback? onTap;
+/// Was es zwischen den Sendungen zu tun gibt: die Fingerübung, der eigene Fall.
+class _Karte extends StatelessWidget {
+  const _Karte({required this.breit, this.marke = '', required this.titel, required this.text, this.zu = false, required this.knoepfe});
+  final bool breit, zu;
+  final String marke, titel, text;
+  final List<Widget> knoepfe;
 
   @override
   Widget build(BuildContext context) {
-    final l = L.of(context), s = MSchrift.von(context), f = MFarben.von(context), zu = onTap == null;
-    final knopf = zu ? null : MKnopf(key: const ValueKey('send-uebung'), text: l.send_uebung_los, art: MKnopfArt.zweit, icon: Icons.back_hand_rounded, onPressed: onTap);
+    final s = MSchrift.von(context), f = MFarben.von(context);
     return MTafelGrund(
       child: Padding(
         padding: EdgeInsets.all(breit ? 20 : 13),
-        child: Row(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  if (rekord > 0) Text(l.send_uebung_rekord(rekord), style: s.marke.copyWith(fontSize: breit ? 17.5 : 15)),
-                  Semantics(header: true, child: Text(l.send_uebung, style: s.ueberschrift.copyWith(fontSize: breit ? 31 : 24, height: 1.1, color: zu ? f.papierLeise : null))),
-                  const SizedBox(height: 3),
-                  Text(zu ? l.send_uebung_zu : l.send_uebung_text, style: s.text.copyWith(fontSize: breit ? 18.5 : 16, height: 1.28, color: zu ? f.papierLeise : null)),
-                  if (!breit && knopf != null) Padding(padding: const EdgeInsets.only(top: 10), child: knopf),
-                ],
-              ),
-            ),
-            if (breit && knopf != null) Padding(padding: const EdgeInsets.only(left: 24), child: knopf),
+            if (marke.isNotEmpty) Text(marke, style: s.marke.copyWith(fontSize: breit ? 17.5 : 15)),
+            Semantics(header: true, child: Text(titel, style: s.ueberschrift.copyWith(fontSize: breit ? 31 : 24, height: 1.1, color: zu ? f.papierLeise : null))),
+            const SizedBox(height: 3),
+            Text(text, style: s.text.copyWith(fontSize: breit ? 18.5 : 16, height: 1.28, color: zu ? f.papierLeise : null)),
+            if (!zu) Padding(padding: const EdgeInsets.only(top: 12), child: Wrap(spacing: 8, runSpacing: 8, children: knoepfe)),
           ],
         ),
       ),
+    );
+  }
+}
+
+/// Nimmt den Code eines geschickten Falls oder gleich den ganzen Link.
+class _CodeDialog extends StatefulWidget {
+  const _CodeDialog({required this.buch, this.schon});
+  final Kurzbuch buch;
+  final String? schon;
+
+  @override
+  State<_CodeDialog> createState() => _CodeDialogState();
+}
+
+class _CodeDialogState extends State<_CodeDialog> {
+  late final _feld = TextEditingController(text: widget.schon);
+  late bool _falsch = widget.schon != null;
+
+  @override
+  void dispose() {
+    _feld.dispose();
+    super.dispose();
+  }
+
+  void _los() {
+    final p = Kurzplan.ausText(_feld.text, widget.buch);
+    p == null ? setState(() => _falsch = true) : Navigator.of(context).pop(p);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = L.of(context), s = MSchrift.von(context), f = MFarben.von(context);
+    return MKarteikartenDialog(
+      titel: l.send_fall_oeffnen,
+      text: _falsch ? l.send_fall_falsch : l.send_fall_frage,
+      inhalt: Semantics(
+        label: l.send_fall_feld,
+        child: TextField(
+          key: const ValueKey('fall-code'),
+          controller: _feld,
+          autofocus: true,
+          autocorrect: false,
+          enableSuggestions: false,
+          textInputAction: TextInputAction.done,
+          style: s.text.copyWith(fontSize: 21, letterSpacing: 1.5),
+          cursorColor: f.akzent,
+          decoration: InputDecoration(hintText: l.send_fall_feld, hintStyle: s.text.copyWith(fontSize: 19, color: f.papierLeise.withValues(alpha: 0.7)), filled: true, fillColor: f.flaeche.withValues(alpha: 0.8), contentPadding: const EdgeInsets.fromLTRB(16, 14, 16, 12)),
+          onSubmitted: (_) => _los(),
+        ),
+      ),
+      aktionen: [
+        MKnopf(text: l.common_back, art: MKnopfArt.leise, onPressed: () => Navigator.of(context).pop()),
+        MKnopf(key: const ValueKey('fall-los'), text: l.send_fall_los, icon: Icons.mic_rounded, onPressed: _los),
+      ],
     );
   }
 }

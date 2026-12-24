@@ -4,6 +4,7 @@ import 'dart:math' as math;
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/auf_sendung/kurzkrimi.dart';
+import 'package:mordakte/auf_sendung/kurzplan.dart';
 import 'package:mordakte/auf_sendung/regie.dart';
 import 'package:mordakte/auf_sendung/stueck.dart';
 import 'package:mordakte/auf_sendung/tisch.dart';
@@ -72,9 +73,38 @@ void main() {
     expect(b.folge(1000355).richtig, Kurzbuch.lies(File('content/auf_sendung/kurz.txt').readAsStringSync()).folge(1000355).richtig);
   });
 
-  for (final nr in [1000350, 1000353, 1000356, 2000002]) {
-    testWidgets('$nr läuft durch, Stufe ${Kurzbuch.stufe(nr)}', (t) async {
-      final f = b.folge(nr);
+  test('Selbst geschrieben: Jeder Fall passt in seinen Code, und genau einer war es', () {
+    final codes = <String>{};
+    for (var i = 0; i < 1500; i++) {
+      final plan = Kurzplan.wuerfle(b, i * 131), nr = plan.nummer, f = b.folge(nr);
+      expect(nr, lessThan(9007199254740991), reason: 'Im Browser sind Zahlen nur bis dahin genau.');
+      expect(Kurzbuch.istEigen(nr) && Kurzbuch.istKurz(nr) && Kurzbuch.tag(nr) == null, isTrue);
+      expect(passend(b, f), [f.richtig], reason: plan.code);
+      expect(f.richtig, b.leute[plan.leute[plan.taeter].wer].id);
+      expect(f.titel, same(b.taten[plan.tat].titel));
+      expect(f.tisch.length, inInclusiveRange(4, 8), reason: '${plan.code} ${f.tisch}');
+      for (final text in [plan.code, plan.code.toLowerCase(), plan.code.replaceAll('0', 'O').replaceAll('1', 'l'), ' ${plan.code.substring(0, 4)}-${plan.code.substring(4)} ', 'Schau: https://spiel.example/#/auf-sendung?fall=${plan.code}&von=Anna']) {
+        expect(Kurzplan.ausText(text, b)?.nummer, nr, reason: text);
+      }
+      codes.add(plan.code);
+    }
+    expect(codes, hasLength(1500));
+    for (final falsch in ['', '1', 'ZZZZZZZZZZ', 'UUUU', 'hallo', '!!', 'https://example.org', '99999999999999999999']) {
+      expect(Kurzplan.ausText(falsch, b), isNull, reason: falsch);
+    }
+    // Alle drei gleich: kein Fall.
+    final gleich = Kurzplan(leute: [Planperson(0), Planperson(1), Planperson(4)]);
+    for (final p in gleich.leute) {
+      p.wie[Merkmal.gang] = 0;
+    }
+    final fehler = gleich.fehler(b);
+    expect(fehler.isEmpty, gleich.anders(b, 1).isNotEmpty && gleich.anders(b, 2).isNotEmpty);
+    expect(Kurzplan(leute: [Planperson(0), Planperson(1), Planperson(2)]).fehler(b).whereType<NurEineStimme>(), hasLength(1), reason: 'Pichler allein.');
+  });
+
+  for (final nr in [1000350, 1000353, 1000356, 2000002, 0]) {
+    testWidgets(nr == 0 ? 'Ein selbst geschriebener läuft durch' : '$nr läuft durch, Stufe ${Kurzbuch.stufe(nr)}', (t) async {
+      final f = b.folge(nr == 0 ? Kurzplan.wuerfle(b, 7).nummer : nr);
       final r = Regie(f, p.ensemble, Sprecher.stumm(), uhr: () => t.binding.clock.now().millisecondsSinceEpoch, zufall: math.Random(3)), hand = Spieler(r);
       if (Platform.environment['ZEIGE'] != null) {
         for (final e in [...f.teile.entries, ...f.schluesse.entries]) {

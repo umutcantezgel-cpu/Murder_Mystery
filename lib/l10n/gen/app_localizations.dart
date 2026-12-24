@@ -21119,6 +21119,240 @@ abstract class L {
   /// **'Vier Dinge für den Anfang. Hör zu, greif zu.'**
   String get send_uebung_bereit;
 
+  /// No description provided for @send_schreib.
+  ///
+  /// In de, this message translates to:
+  /// **'Dein eigener Fall'**
+  String get send_schreib;
+
+  /// No description provided for @send_schreib_vorwort.
+  ///
+  /// In de, this message translates to:
+  /// **'Frau Brandl hat Urlaub, das Blatt in der Maschine ist leer. Such dir aus, was fehlt, wer in der Nähe war und wie jeder klingt. Dann schick den Fall jemandem, der ihn lösen soll. Alle Stimmen und Geräusche sind schon da.'**
+  String get send_schreib_vorwort;
+
+  /// No description provided for @send_schreib_karte.
+  ///
+  /// In de, this message translates to:
+  /// **'Denk dir selbst einen Kurzkrimi aus und schick ihn Freunden. Sie machen die Geräusche und müssen herausfinden, wer es war.'**
+  String get send_schreib_karte;
+
+  /// No description provided for @send_schreib_los.
+  ///
+  /// In de, this message translates to:
+  /// **'Selbst schreiben'**
+  String get send_schreib_los;
+
+  /// No description provided for @send_schreib_was.
+  ///
+  /// In de, this message translates to:
+  /// **'Was fehlt am Morgen?'**
+  String get send_schreib_was;
+
+  /// No description provided for @send_schreib_worauf.
+  ///
+  /// In de, this message translates to:
+  /// **'Woran erkennt man den Täter?'**
+  String get send_schreib_worauf;
+
+  /// No description provided for @send_schreib_stufe1.
+  ///
+  /// In de, this message translates to:
+  /// **'Am Gang und an dem, was er bei sich hat'**
+  String get send_schreib_stufe1;
+
+  /// No description provided for @send_schreib_stufe2.
+  ///
+  /// In de, this message translates to:
+  /// **'Dazu, womit er kommt'**
+  String get send_schreib_stufe2;
+
+  /// No description provided for @send_schreib_stufe3.
+  ///
+  /// In de, this message translates to:
+  /// **'Dazu, wie er sich meldet'**
+  String get send_schreib_stufe3;
+
+  /// No description provided for @send_schreib_wetter.
+  ///
+  /// In de, this message translates to:
+  /// **'Und das Wetter?'**
+  String get send_schreib_wetter;
+
+  /// No description provided for @send_schreib_gang.
+  ///
+  /// In de, this message translates to:
+  /// **'Geht so'**
+  String get send_schreib_gang;
+
+  /// No description provided for @send_schreib_mit.
+  ///
+  /// In de, this message translates to:
+  /// **'Hat bei sich'**
+  String get send_schreib_mit;
+
+  /// No description provided for @send_schreib_fort.
+  ///
+  /// In de, this message translates to:
+  /// **'Kommt mit'**
+  String get send_schreib_fort;
+
+  /// No description provided for @send_schreib_rein.
+  ///
+  /// In de, this message translates to:
+  /// **'Meldet sich'**
+  String get send_schreib_rein;
+
+  /// No description provided for @send_schreib_anders.
+  ///
+  /// In de, this message translates to:
+  /// **'anders als der Täter'**
+  String get send_schreib_anders;
+
+  /// No description provided for @send_schreib_sagt.
+  ///
+  /// In de, this message translates to:
+  /// **'„{satz}“'**
+  String send_schreib_sagt(String satz);
+
+  /// No description provided for @send_schreib_vorige.
+  ///
+  /// In de, this message translates to:
+  /// **'Zurückblättern'**
+  String get send_schreib_vorige;
+
+  /// No description provided for @send_schreib_naechste.
+  ///
+  /// In de, this message translates to:
+  /// **'Weiterblättern'**
+  String get send_schreib_naechste;
+
+  /// No description provided for @send_schreib_war.
+  ///
+  /// In de, this message translates to:
+  /// **'Hat es getan'**
+  String get send_schreib_war;
+
+  /// No description provided for @send_schreib_war_nicht.
+  ///
+  /// In de, this message translates to:
+  /// **'War es nicht'**
+  String get send_schreib_war_nicht;
+
+  /// No description provided for @send_schreib_leicht.
+  ///
+  /// In de, this message translates to:
+  /// **'Geht auf. Wer zuhört, hat es bald.'**
+  String get send_schreib_leicht;
+
+  /// No description provided for @send_schreib_mittel.
+  ///
+  /// In de, this message translates to:
+  /// **'Geht auf. Da muss man gut hinhören.'**
+  String get send_schreib_mittel;
+
+  /// No description provided for @send_schreib_schwer.
+  ///
+  /// In de, this message translates to:
+  /// **'Geht auf, und es ist gemein: Jeder weicht nur in einer Sache ab.'**
+  String get send_schreib_schwer;
+
+  /// No description provided for @send_schreib_gleich.
+  ///
+  /// In de, this message translates to:
+  /// **'{wer} klingt genau wie {taeter}. Ändere etwas an einem von beiden.'**
+  String send_schreib_gleich(String wer, String taeter);
+
+  /// No description provided for @send_schreib_stimme.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle drei werden von derselben Person gesprochen, und im Studio steht sie nur einmal. Tausch jemanden aus.'**
+  String get send_schreib_stimme;
+
+  /// No description provided for @send_schreib_schicken.
+  ///
+  /// In de, this message translates to:
+  /// **'Verschicken'**
+  String get send_schreib_schicken;
+
+  /// No description provided for @send_schreib_gruss.
+  ///
+  /// In de, this message translates to:
+  /// **'Mordakte, ein Kurzkrimi von mir: „{titel}“. Mach die Geräusche und finde heraus, wer es war.'**
+  String send_schreib_gruss(String titel);
+
+  /// No description provided for @send_schreib_probe.
+  ///
+  /// In de, this message translates to:
+  /// **'Selbst senden'**
+  String get send_schreib_probe;
+
+  /// No description provided for @send_schreib_runde.
+  ///
+  /// In de, this message translates to:
+  /// **'Zusammen spielen'**
+  String get send_schreib_runde;
+
+  /// No description provided for @send_schreib_wuerfeln.
+  ///
+  /// In de, this message translates to:
+  /// **'Anderer Fall'**
+  String get send_schreib_wuerfeln;
+
+  /// No description provided for @send_schreib_code.
+  ///
+  /// In de, this message translates to:
+  /// **'Am PC geht es auch mit dem Code:'**
+  String get send_schreib_code;
+
+  /// No description provided for @send_schreib_weiter.
+  ///
+  /// In de, this message translates to:
+  /// **'Weiterschreiben'**
+  String get send_schreib_weiter;
+
+  /// No description provided for @send_fall_oeffnen.
+  ///
+  /// In de, this message translates to:
+  /// **'Code eingeben'**
+  String get send_fall_oeffnen;
+
+  /// No description provided for @send_fall_frage.
+  ///
+  /// In de, this message translates to:
+  /// **'Hat dir jemand einen Fall geschrieben? Tippe hier den Code ein oder füge den ganzen Link ein.'**
+  String get send_fall_frage;
+
+  /// No description provided for @send_fall_feld.
+  ///
+  /// In de, this message translates to:
+  /// **'Code oder Link'**
+  String get send_fall_feld;
+
+  /// No description provided for @send_fall_los.
+  ///
+  /// In de, this message translates to:
+  /// **'Auf Sendung'**
+  String get send_fall_los;
+
+  /// No description provided for @send_fall_falsch.
+  ///
+  /// In de, this message translates to:
+  /// **'Zu diesem Code gibt es keinen Fall. Fehlt ein Zeichen?'**
+  String get send_fall_falsch;
+
+  /// No description provided for @send_fall_von.
+  ///
+  /// In de, this message translates to:
+  /// **'Ein Fall von {name}'**
+  String send_fall_von(String name);
+
+  /// No description provided for @send_fall_selbst.
+  ///
+  /// In de, this message translates to:
+  /// **'Zurückschreiben'**
+  String get send_fall_selbst;
+
   /// No description provided for @send_kurz.
   ///
   /// In de, this message translates to:

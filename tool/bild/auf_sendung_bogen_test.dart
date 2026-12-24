@@ -1,5 +1,5 @@
 // Bildwerkstatt: „Auf Sendung“ auf Handy und PC. Keine Behauptungen; nur zum Ansehen. Aufruf:
-//   GERAET=handy SPRACHE=en NUR=uebersicht,folge,sitze,geraete FOLGE=5 (heute: der Kurzkrimi des Tages) flutter test --no-pub tool/bild/auf_sendung_bogen_test.dart  →  build/bild/auf_sendung/
+//   GERAET=handy SPRACHE=en NUR=uebersicht,folge,uebung,schreiben,sitze,geraete FOLGE=5 (heute: der Kurzkrimi des Tages) flutter test --no-pub tool/bild/auf_sendung_bogen_test.dart  →  build/bild/auf_sendung/
 // ignore_for_file: invalid_use_of_visible_for_testing_member
 import 'dart:async';
 import 'dart:io';
@@ -12,9 +12,11 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/auf_sendung/auf_sendung_seite.dart';
 import 'package:mordakte/auf_sendung/kurzkrimi.dart';
+import 'package:mordakte/auf_sendung/kurzplan.dart';
 import 'package:mordakte/auf_sendung/regie.dart';
 import 'package:mordakte/auf_sendung/runde.dart';
 import 'package:mordakte/auf_sendung/runde_seite.dart';
+import 'package:mordakte/auf_sendung/schreib_seite.dart';
 import 'package:mordakte/auf_sendung/sendung_seite.dart';
 import 'package:mordakte/auf_sendung/stueck.dart';
 import 'package:mordakte/auf_sendung/uebung.dart';
@@ -44,6 +46,7 @@ void main() {
   late Programm p;
   late Zettel z;
   late Folge folge;
+  late Kurzbuch buch;
 
   setUpAll(() async {
     app.sprache.value = sprache;
@@ -53,12 +56,13 @@ void main() {
     HttpOverrides.global = null;
     p = await Programm.laden();
     z = await Zettel.laden();
-    folge = Kurzbuch.istKurz(nr) ? (await Kurzbuch.laden()).folge(nr) : p.folgen[nr - 1];
+    buch = await Kurzbuch.laden();
+    folge = Kurzbuch.istKurz(nr) ? buch.folge(nr) : p.folgen[nr - 1];
   });
 
   for (final MapEntry(key: name, value: groesse) in _geraete.entries) {
     if (!geraet.contains(name)) continue;
-    for (final was in const ['uebersicht', 'folge', 'uebung', 'sitze', 'geraete']) {
+    for (final was in const ['uebersicht', 'folge', 'uebung', 'schreiben', 'sitze', 'geraete']) {
       if (nur != null && !nur.contains(was)) continue;
       testWidgets('$name $was', (t) async {
         t.view.physicalSize = groesse;
@@ -101,6 +105,20 @@ void main() {
           await t.tap(find.byKey(const ValueKey('send-leute-3')));
           await t.pump(const Duration(milliseconds: 400));
           return bild('1leute');
+        }
+        if (was == 'schreiben') {
+          meta.eigenerKrimi = Kurzplan.wuerfle(buch, nr).nummer;
+          await zeige(SchreibSeite(programm: p, buch: buch, onProbe: (_) {}, onZu: () {}, stumm: true));
+          await t.pump(const Duration(milliseconds: 400));
+          await bild('0');
+          for (final (i, taste) in const ['stufe-3', 'vor-1', 'taeter-1', 'schreib-code'].indexed) {
+            await t.ensureVisible(find.byKey(ValueKey(taste)));
+            if (i < 3) await t.tap(find.byKey(ValueKey(taste)));
+            await t.pump(const Duration(milliseconds: 400));
+            await bild('${i + 1}');
+          }
+          await t.pumpWidget(const SizedBox());
+          return t.pump(const Duration(seconds: 5));
         }
         if (was == 'geraete') {
           SharedPreferences.setMockInitialValues({});
