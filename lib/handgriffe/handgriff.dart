@@ -101,6 +101,12 @@ enum HandgriffArt {
   /// Mit einem Magneten an der Leine im trüben Wasser angeln.
   magnet,
 
+  /// Den Blicken in einem Bild mit einem Faden folgen, später den abgeschnittenen Rand anlegen.
+  blicke,
+
+  /// Neben dem Hammer stehen und sehen, wer im Saal wirklich bietet.
+  gebote,
+
   /// Durch ein Fernrohr schwenken, scharf stellen und finden, wer wo sitzt.
   fernrohr,
 
@@ -108,7 +114,10 @@ enum HandgriffArt {
   stille,
 
   /// An etwas vorbeisehen, um es zu erkennen.
-  daneben;
+  daneben,
+
+  /// Weichen stellen und Büchsen durch eine alte Rohrpost schicken.
+  rohrpost;
 
   static HandgriffArt? von(Object? wort) {
     for (final a in values) {

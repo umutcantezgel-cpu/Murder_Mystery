@@ -5,14 +5,17 @@ import 'package:mordakte_core/mordakte_core.dart';
 
 import '../iso_math.dart';
 import 'iso_pen.dart';
+import 'laub.dart';
 import 'palette.dart';
 import 'palme.dart';
 
 part 'ding_bahnhof.dart';
 part 'ding_freibad.dart';
+part 'ding_museum.dart';
 part 'ding_hafen.dart';
 part 'ding_strasse.dart';
 part 'ding_schule.dart';
+part 'ding_rohrpost.dart';
 part 'ding_haus.dart';
 part 'ding_schrank.dart';
 part 'ding_theater.dart';
@@ -191,7 +194,7 @@ class DingPainter {
       case 'wasserkanister':
         _kanister(pen);
       default:
-        return garten(pen, p, farbe, rng, rueck: rueck) || grabung(pen, p, farbe, rng) || detektei(pen, p, farbe, rng, offen: offen) || bahnhof(pen, p) || theater(pen, p) || haus(pen, p, rng) || schrank(pen, p, farbe, rng) || hafen(pen, p, farbe, rng) || strasse(pen, p, farbe, rng) || grube(pen, p, rng) || freibad(pen, p, rng) || schule(pen, p, rng);
+        return garten(pen, p, farbe, rng, rueck: rueck) || grabung(pen, p, farbe, rng) || detektei(pen, p, farbe, rng, offen: offen) || bahnhof(pen, p) || theater(pen, p) || haus(pen, p, rng) || schrank(pen, p, farbe, rng) || hafen(pen, p, farbe, rng) || strasse(pen, p, farbe, rng) || grube(pen, p, rng) || freibad(pen, p, rng) || schule(pen, p, rng) || museum(pen, p, rng) || rohrpost(pen, p);
     }
     return true;
   }

@@ -17,7 +17,7 @@ In deiner Brusttasche liegt der Brief. Du hast ihn unterwegs kein einziges Mal g
 Du kennst die andere Hälfte seit zwei Nächten. Clara kennt sie noch nicht. So schwer war Papier noch nie.
 = You have known the other half for two nights. Clara doesn't know it yet. Paper has never been so heavy.
 
-@personen nadia=15.5/20.5 dame=16.5/20.5 hosni=hinter_dem_pult clara=in_23 colette=in_elf
+@personen nadia=15.5/19.5 dame=16.5/20.5 hosni=hinter_dem_pult clara=in_23 colette=in_elf
 @neu clara coat=#D9A441 skin=#f0cbb0 hair=#5a3322 hat=bun build=slim outfit=dress gender=w
 # Clara
 = Clara
@@ -406,7 +406,7 @@ Frau Hosni bringt Clara nach nebenan. Sie rückt ihr den Stuhl zurecht und stell
 = Mrs Hosni takes Clara next door. She pulls out the chair for her and puts down a glass of water. Then she sits on the warder's stool and takes off both pairs of glasses.
 hosni: Damit ich nichts sehe. Hören muss ich leider.
 = So that I don't see anything. I'm afraid I can't help hearing.
-+personen clara=besuch_innen hosni=an_der_aufsicht nadia=an_der_besuchstuer dame=-
++personen clara=besuch_innen hosni=an_der_aufsicht nadia=22.5/12.5 dame=-
 
 // ---------------------------------------------------------------- Der Brief
 
@@ -784,7 +784,7 @@ Du läufst. In Zelle elf fällt ein Stück Kreide herunter, die Taube fliegt auf
 = You run. In cell eleven a piece of chalk drops, the pigeon flies up and Mrs Hosni shouts something after you. She shouts it right to the end.
 Eine Frau, die sehr gerade sitzt. Auf der Bank, an der du vor zwei Stunden vorbeigelaufen bist. „Haben Sie es eilig?“, hat sie gefragt. Und du hast genickt.
 = A woman who sits very straight. On the bench you hurried past two hours ago. “Are you in a hurry?” she asked. And you nodded.
-+personen nadia=15.5/20.5
++personen nadia=15.5/19.5
 
 @gespraech nadia wenn=ereignis:e_bank,!ereignis:e_besuch
 Nadia sitzt auf der Bank. Neben ihr liegt das Kissen, und auf dem Kissen liegt ein Umschlag. Sonst ist da niemand.

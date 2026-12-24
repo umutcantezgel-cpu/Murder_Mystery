@@ -730,7 +730,7 @@ merle: Ich halte die Tür auf. Das ist auch eine Aufgabe. Einer muss die Tür au
 = I’ll hold the door. That’s a job too. Somebody has to hold the door, or else it’s just a hole.
 Irgendwo oben läutet die Glocke von Silberhau. Es ist Abend geworden. In dieser Burg merkt man das zuletzt.
 = Somewhere above, the bell of Silberhau is ringing. Evening has come. In this castle you are always the last to notice.
-+personen merle=am_einmachregal fatma=am_punschkessel kamil=am_kuchentisch adnan=vor_der_buehne rojda=14.5/8.5 moser=am_torsofa thekla=an_der_dritten_zinne stiefel=18.5/19.5
++personen merle=am_einmachregal fatma=am_punschkessel kamil=am_kuchentisch adnan=vor_der_buehne rojda=14.5/8.5 moser=12.5/3.5 thekla=an_der_dritten_zinne stiefel=18.5/19.5
 
 // ============================================================= Zweiter Akt: Die Nacht
 @ziel z_lampen18 wenn=ereignis:abend18 fertig=raetsel:r_lampen18
@@ -1360,7 +1360,7 @@ Um Mitternacht ist die Burg still. Moser schnarcht in ganzen Sätzen. Du sitzt o
 = At midnight the castle is quiet. Moser is snoring in complete sentences. You are sitting upstairs behind the pillar, by the peonies, watching a coffee tin.
 Auf dem Wehrgang geht eine Tür. Jemand kommt auf Zehenspitzen, mit Schuhen in der Hand. An der Tür bleibt der Schatten stehen und wartet, bis die Wolke vor dem Mond vorbei ist.
 = A door opens on the wall walk. Somebody is coming on tiptoe, shoes in hand. By the door the shadow stops and waits for the cloud to pass the moon.
-+personen merle=am_einmachregal moser=am_torsofa thekla=an_der_dritten_zinne stiefel=am_kamin fatma=am_feldbett kamil=an_der_bank adnan=vor_der_buehne rojda=14.5/8.5
++personen merle=am_einmachregal moser=12.5/3.5 thekla=an_der_dritten_zinne stiefel=am_kamin fatma=am_feldbett kamil=13.5/17.5 adnan=vor_der_buehne rojda=14.5/8.5
 @ziel z_folgen18 wenn=ereignis:nacht18 fertig=raetsel:r_folgen18
 # Jemand ist wach und trägt die Schuhe in der Hand. Geh leise hinterher.
 = Somebody is awake and carrying their shoes in their hand. Follow quietly.
@@ -1474,7 +1474,7 @@ Es ist neun Uhr. In drei Stunden ist das Radio da, und auf dem Hof sitzen dann z
 = It is nine o’clock. In three hours the radio goes on air, and two hundred people will be sitting in the courtyard in front of an empty chair.
 merle: Sie ist im Zwinger! Seit sechs! Sie sagt, sie prüft den Rasen. Fun Fact: Da ist kein Rasen.
 = She’s in the outer ward! Since six! She says she’s inspecting the lawn. Fun fact: there isn’t a lawn.
-+personen merle=vor_torhaus moser=am_brunnen thekla=auf_der_zwingerbank fatma=am_kuchentisch kamil=am_kamin adnan=an_der_kabeltrommel rojda=14.5/8.5 stiefel=an_der_tuba
++personen merle=vor_torhaus moser=am_brunnen thekla=7.5/6.5 fatma=am_kuchentisch kamil=am_kamin adnan=an_der_kabeltrommel rojda=14.5/8.5 stiefel=an_der_tuba
 
 @ziel z_thekla18 wenn=ereignis:morgen18 fertig=raetsel:r_thekla18
 # Zwischen neun und zehn hat die Bürgermeisterin etwas frei. Sie sitzt im Zwinger am Bach.
@@ -1853,7 +1853,7 @@ Der Fuchs kommt, riecht an den Socken und an der Bürgermeisterin und legt sich 
 = The fox comes along, sniffs at the socks and at the mayor, and lies down across both pairs of feet.
 burgwart: Hier, Geburtstag. Der Schlüssel gehört doch zu was. Häng ihn nachher zurück.
 = Here, Birthday. That key belongs to something after all. Hang it back up later.
-+personen burgwart=am_bach thekla=auf_der_zwingerbank merle=am_apfelbaum
++personen burgwart=am_bach thekla=7.5/6.5 merle=am_apfelbaum
 
 @gespraech burgwart wenn=ereignis:heraus18,!raetsel:r_rede18
 Er wringt eine Socke aus. Die linke. Er tut es gründlich, wie alles.
@@ -1935,7 +1935,7 @@ ich: Schreib es auf. Das kannst du.
 = Write it down. You can do that.
 Er denkt nach. Dann holt er den roten Stummel aus der Tasche und sehr kleine Zettel. Er braucht sieben. Der Wind braucht einen.
 = The warden thinks about it. Then he takes the red stub out of his pocket, and some very small slips of paper. He needs seven. The wind only needs one go.
-+personen burgwart=vor_der_buehne thekla=hinter_den_stuehlen merle=im_raureif
++personen burgwart=vor_der_buehne thekla=21.5/10.5 merle=20.5/9.5
 @ziel z_rede18 wenn=ereignis:noch_eine18 fertig=raetsel:r_rede18
 # Seine Rede liegt in sieben Zetteln auf dem Pult, und sie liegt falsch.
 = His speech is lying on the lectern in seven slips, and in the wrong order.
@@ -2043,7 +2043,7 @@ Aus Rojdas Kopfhörer sagt eine Stimme: „Jetzt bitte nichts sagen, Rojda. Das 
 = Out of Rojda’s headphones a voice says: “Don’t say anything now, please, Rojda. This is good radio.”
 merle: Fun Fact: In Silberhau gab es acht Helden. Steht ab heute in Fußnote eins.
 = Fun fact: there were eight heroes in Silberhau. As of today it says so in footnote one.
-+personen burgwart=am_festpult thekla=vor_der_buehne stiefel=an_der_tuba merle=im_raureif kamil=an_der_hoftuer fatma=hinter_den_stuehlen moser=am_brunnen adnan=an_der_kabeltrommel
++personen burgwart=am_festpult thekla=vor_der_buehne stiefel=an_der_tuba merle=20.5/9.5 kamil=an_der_hoftuer fatma=23.5/10.5 moser=am_brunnen adnan=an_der_kabeltrommel
 
 @ziel z_schild18 wenn=ereignis:fest18 fertig=ereignis:schild18
 # Kamil steht an der Tür zum Turm und hält ein Schild, auf dem eine Zeile fehlt.

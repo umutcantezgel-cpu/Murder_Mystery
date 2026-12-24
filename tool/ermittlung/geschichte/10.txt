@@ -903,7 +903,7 @@ enzo: Tamme steht unten am Hebel. Auf eigene Rechnung, hat er gesagt. Er schickt
 = Tamme’s at the lever down there. Off his own bat, he said. He’ll be sending two people up every other minute now. That’ll go on until nine. I told him to listen while he’s at it.
 Durch die offene Luke siehst du die Gondel wieder hinunterfahren. Hinauf, hinab, hinauf, immer am selben Faden. Es sieht aus, als nähte jemand den Berg an die Stadt.
 = Through the open hatch you can see the gondola going down again. Up, down, up, always on the same thread. It looks as if somebody were stitching the hill to the town.
-+personen enzo=an_den_frachtscheinen milo=auf_der_rampe marlies=am_regiepult rosi=an_maschine_sechs
++personen enzo=an_den_frachtscheinen milo=auf_der_rampe marlies=am_regiepult rosi=19.5/14.5
 
 @gespraech enzo wenn=ereignis:fahrt6,!ereignis:lesen10
 Enzo hat eine Glühbirne aus der Jackentasche geholt und reibt sie am Ärmel blank.
@@ -957,7 +957,7 @@ Um kurz nach fünf läutet es sehr lange. Aus der Gondel ragt ein Wäschewagen. 
 = Shortly after five the bell rings for a very long time. A laundry trolley is sticking out of the gondola. In it sit two old ladies in hats, playing cards. “Ward three,” says Mr. Wachsmuth, the night porter. “All present. Where’s the porter’s lodge?”
 Unter den Damen liegen neunundneunzig Kontobücher, gut verpackt in Laken. Um sechs ist es draußen dunkel, und Station drei sitzt. Vorher hat jeder seinen Klappstuhl einmal umgestellt. Herr Petersen hat jedem einzelnen guten Abend gesagt. Er ist ganz heiser davon und sehr glücklich.
 = Underneath the ladies are ninety-nine account books, neatly packed in sheets. By six it is dark outside, and ward three is seated. Before that, every one of them moved their folding chair to a different spot. Mr. Petersen has said good evening to every single one of them. It has made him quite hoarse, and very happy.
-+personen wachsmuth=am_empfang_foyer nothnagel=an_der_terrassentuer habicht=am_klavier_studio wenk=heizungsmitte petersen=in_reihe_zwei_foyer sommerfeld=ganz_hinten kubin=an_der_foyeruhr yilmaz=hinten_links walter=an_den_stapeln can=an_der_tonbandmaschine brenner=am_kuchen_foyer milo=an_den_leitungen schneider=im_gang enzo=am_pappkamin
++personen wachsmuth=am_empfang_foyer nothnagel=an_der_terrassentuer habicht=am_klavier_studio wenk=heizungsmitte petersen=in_reihe_zwei_foyer sommerfeld=ganz_hinten kubin=an_der_foyeruhr yilmaz=hinten_links walter=an_den_stapeln can=an_der_tonbandmaschine brenner=am_kuchen_foyer milo=6.5/4.5 schneider=im_gang enzo=am_pappkamin
 
 // ============================================================= Der Abend: das zweite Telefon und Station drei
 @fakt a10_telefon ding bleibt
@@ -1002,7 +1002,7 @@ Milo strahlt so sehr, dass man die Lampe über den Leitungen ausschalten könnte
 = Milo is beaming so hard that you could switch off the lamp above the lines.
 milo: Es geht! Er hat gleich gefragt!
 = It works! He asked straight away!
-+personen rosi=an_maschine_sechs hedda=am_regiepult schneider=am_tischende burgwart=hinter_stuhl_drei merle=hinter_stuhl_vier swantje=hinter_stuhl_fuenf fatma=hinter_stuhl_sieben frank=studiotuer
++personen rosi=19.5/14.5 hedda=3.5/4.5 schneider=am_tischende burgwart=hinter_stuhl_drei merle=hinter_stuhl_vier swantje=hinter_stuhl_fuenf fatma=hinter_stuhl_sieben frank=studiotuer
 
 // ----- Station drei im Saal
 @gespraech wachsmuth wenn=ereignis:abend10
@@ -1502,7 +1502,7 @@ Acht Gesichter sehen dich an. „Ja“, sagt Frank langsam. „Das wissen wir.�
 = Say nothing, and watch.
 Du siehst hin. Frank geht zuerst, dann Fatma, dann alle anderen, jeder in eine andere Richtung. Du hättest etwas sagen können. Auf deinem Zettel steht jetzt sehr genau, wer wohin gegangen ist. So hat es bei Greta Falk auch einmal angefangen.
 = You watch. Frank goes first, then Fatma, then all the others, each in a different direction. You could have said something. Your notes now say very precisely who went where. That is how it once began for Greta Falk, too.
-+personen hedda=am_regiepult schneider=an_der_deckentruhe fatma=an_maschine_drei burgwart=am_ofen merle=am_lesetisch_archiv frank=am_gelaender swantje=am_sofa_neun enzo=am_pappkamin marlies=hinter_stuhl_zwei
++personen hedda=3.5/4.5 schneider=an_der_deckentruhe fatma=an_maschine_drei burgwart=am_ofen merle=26.5/5.5 frank=am_gelaender swantje=25.5/12.5 enzo=am_pappkamin marlies=hinter_stuhl_zwei
 
 @stelle lautsprecher10 ort=studiotuer wenn=ereignis:lesen10,!ereignis:kommen10
 # Der Lautsprecher über der Tür
@@ -2429,7 +2429,7 @@ Sie kommen. Keiner schnell, und keiner sieht den anderen an. Fatma hat den Blume
 = They come. None of them quickly, and none of them looking at the others. Fatma has brought the flowerpot. There is snow on Frank’s shoulders. Hedda is walking on Marlies’s arm. Behind them, in the open doorway, the whole foyer is standing, and nobody is eating.
 Einer nach dem anderen setzt sich. Die Stühle knarren, sonst hört man nichts.
 = One after another they sit down. The chairs creak, and otherwise there is nothing to be heard.
-+personen hedda=am_tischende schneider=hinter_stuhl_zwei fatma=hinter_stuhl_drei burgwart=hinter_stuhl_vier merle=hinter_stuhl_fuenf frank=hinter_stuhl_sechs swantje=hinter_stuhl_sieben enzo=hinter_stuhl_acht marlies=am_pappkamin
++personen hedda=3.5/11.5 schneider=5.5/10.5 fatma=7.5/10.5 burgwart=9.5/10.5 merle=11.5/10.5 frank=12.5/12.5 swantje=10.5/12.5 enzo=8.5/12.5 marlies=am_pappkamin
 
 @ereignis kreis10 wenn=ereignis:kommen10 gibt=a10_blaetter
 # Einmal im Kreis
@@ -2799,7 +2799,7 @@ Er fragt den Stuhl. Er wartet sogar kurz. Dann klappt er ihn auf, mit zwei Finge
 = He is asking the chair. He even waits for a moment. Then he opens it, with two fingers, and it doesn’t so much as squeak.
 schneider: Na also. Man muss nur ordentlich mit ihnen reden.
 = There you are. You only have to talk to them properly.
-+personen petersen=in_reihe_zwei_foyer sommerfeld=in_reihe_zwei_foyer walter=an_der_waage nothnagel=im_gang yilmaz=hinten_links habicht=am_klavier_studio hedda=am_regiepult
++personen petersen=16.5/19.5 sommerfeld=17.5/19.5 walter=an_der_waage nothnagel=im_gang yilmaz=hinten_links habicht=am_klavier_studio hedda=3.5/4.5
 
 // ----- Zehn vor elf
 @ziel z_waage10 wenn=ereignis:hundert10 fertig=ereignis:rueckseite10
@@ -2874,4 +2874,4 @@ Du siehst hinauf. Über der Studiotür hängt eine Lampe aus rotem Glas. „Send
 = You look up. Above the studio door hangs a lamp made of red glass. “On air,” it says.
 Sie ist noch aus.
 = It is still off.
-+personen hedda=am_regiepult milo=an_den_leitungen can=an_der_tonbandmaschine walter=studiotuer marlies=am_pappkamin rosi=in_reihe_eins brenner=in_reihe_eins wenk=ganz_hinten kubin=ganz_hinten
++personen hedda=3.5/4.5 milo=6.5/4.5 can=an_der_tonbandmaschine walter=studiotuer marlies=am_pappkamin rosi=23.5/19.5 brenner=24.5/19.5 wenk=21.5/21.5 kubin=22.5/21.5

@@ -4069,7 +4069,10 @@
      14.5,
      8.5
     ],
-    "moser": "am_torsofa",
+    "moser": [
+     12.5,
+     3.5
+    ],
     "thekla": "an_der_dritten_zinne",
     "stiefel": [
      18.5,
@@ -4129,11 +4132,17 @@
    "zu": "an_der_toilette",
    "personen": {
     "merle": "am_einmachregal",
-    "moser": "am_torsofa",
+    "moser": [
+     12.5,
+     3.5
+    ],
     "thekla": "an_der_dritten_zinne",
     "stiefel": "am_kamin",
     "fatma": "am_feldbett",
-    "kamil": "an_der_bank",
+    "kamil": [
+     13.5,
+     17.5
+    ],
     "adnan": "vor_der_buehne",
     "rojda": [
      14.5,
@@ -4178,7 +4187,10 @@
    "personen": {
     "merle": "vor_torhaus",
     "moser": "am_brunnen",
-    "thekla": "auf_der_zwingerbank",
+    "thekla": [
+     7.5,
+     6.5
+    ],
     "fatma": "am_kuchentisch",
     "kamil": "am_kamin",
     "adnan": "an_der_kabeltrommel",
@@ -4432,7 +4444,10 @@
    "zu": "am_mundloch",
    "personen": {
     "burgwart": "am_bach",
-    "thekla": "auf_der_zwingerbank",
+    "thekla": [
+     7.5,
+     6.5
+    ],
     "merle": "am_apfelbaum"
    }
   },
@@ -4456,8 +4471,14 @@
    "titel": "Noch eine halbe Stunde",
    "personen": {
     "burgwart": "vor_der_buehne",
-    "thekla": "hinter_den_stuehlen",
-    "merle": "im_raureif"
+    "thekla": [
+     21.5,
+     10.5
+    ],
+    "merle": [
+     20.5,
+     9.5
+    ]
    }
   },
   {
@@ -4497,9 +4518,15 @@
     "burgwart": "am_festpult",
     "thekla": "vor_der_buehne",
     "stiefel": "an_der_tuba",
-    "merle": "im_raureif",
+    "merle": [
+     20.5,
+     9.5
+    ],
     "kamil": "an_der_hoftuer",
-    "fatma": "hinter_den_stuehlen",
+    "fatma": [
+     23.5,
+     10.5
+    ],
     "moser": "am_brunnen",
     "adnan": "an_der_kabeltrommel"
    }

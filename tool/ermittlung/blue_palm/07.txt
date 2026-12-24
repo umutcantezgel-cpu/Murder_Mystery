@@ -512,7 +512,7 @@ Sol nimmt eine Tasse vom Haken. Sie stellt sie vor seinen Hocker. Ihre Hand zitt
 = Sol takes a cup off its hook. She puts it in front of his stool. Her hand is trembling so much that it rings.
 sol: Setz dich. Ich weiß noch nicht, was ich dir sage. Aber setz dich.
 = Sit down. I don’t know yet what I’m going to say to you. But sit down.
-+personen frank=23.5/10.5 sol=hinter_der_theke viv=an_der_buehne gus=22.5/13.5 toby=25.5/11.5 dottie=26.5/10.5 marcy=am_kassettenregal dale=am_lounge_tisch
++personen frank=23.5/10.5 sol=hinter_der_theke viv=an_der_buehne gus=22.5/13.5 toby=25.5/11.5 dottie=26.5/10.5 marcy=am_kassettenregal dale=24.5/13.5
 
 @gespraech frank wenn=ereignis:e_hinein
 Er sitzt auf seinem Hocker, in Socken. Zwischen ihm und dir steht eine Tasse. Sie ist noch voll.

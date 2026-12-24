@@ -117,7 +117,10 @@
   }
  ],
  "personen": {
-  "marlies": "am_spiegel",
+  "marlies": [
+   3.5,
+   2.5
+  ],
   "sacht": "am_kasten",
   "pfannstiel": "foyermitte",
   "krall": "an_der_schneemaschine",
@@ -125,12 +128,21 @@
    26.5,
    3.5
   ],
-  "pia": "am_naehtisch",
-  "enzo": "am_lichtpult",
+  "pia": [
+   3.5,
+   21.5
+  ],
+  "enzo": [
+   26.5,
+   10.5
+  ],
   "fatma": "an_der_bilderwand",
   "can": "am_kuchen",
   "merle": "an_der_garderobe",
-  "walter": "am_foyersofa",
+  "walter": [
+   11.5,
+   22.5
+  ],
   "kubin": [
    9.5,
    20.5
@@ -3902,27 +3914,27 @@
     ],
     "fatma": [
      12.5,
-     10.5
+     11.5
     ],
     "can": [
      14.5,
-     10.5
+     11.5
     ],
     "merle": [
      11.5,
-     10.5
+     11.5
     ],
     "walter": [
      10.5,
-     10.5
+     11.5
     ],
     "kubin": [
      19.5,
-     10.5
+     11.5
     ],
     "hopf": [
      17.5,
-     12.5
+     13.5
     ],
     "pfannstiel": "an_der_saaltuer",
     "milo": [
@@ -4009,7 +4021,10 @@
     "fatma": "am_lesepult",
     "can": "am_kuchen",
     "merle": "im_mittelgang",
-    "walter": "am_foyersofa",
+    "walter": [
+     11.5,
+     22.5
+    ],
     "kubin": [
      9.5,
      20.5
@@ -4018,8 +4033,14 @@
     "pfannstiel": "foyermitte",
     "krall": "an_den_hebeln",
     "milo": "seitenmitte",
-    "pia": "fundusmitte",
-    "enzo": "am_lichtpult"
+    "pia": [
+     3.5,
+     21.5
+    ],
+    "enzo": [
+     26.5,
+     10.5
+    ]
    }
   },
   {
@@ -4122,27 +4143,27 @@
     "sacht": "vor_reihe_eins",
     "fatma": [
      12.5,
-     10.5
+     11.5
     ],
     "can": [
      14.5,
-     10.5
+     11.5
     ],
     "merle": [
      11.5,
-     10.5
+     11.5
     ],
     "walter": [
      10.5,
-     10.5
+     11.5
     ],
     "kubin": [
      19.5,
-     10.5
+     11.5
     ],
     "hopf": [
      17.5,
-     12.5
+     13.5
     ],
     "pfannstiel": "an_der_saaltuer",
     "milo": [
@@ -4394,7 +4415,10 @@
     "can": "am_stehtisch",
     "fatma": "am_telefon",
     "merle": "an_der_garderobe",
-    "walter": "am_foyersofa",
+    "walter": [
+     11.5,
+     22.5
+    ],
     "kubin": [
      20.5,
      20.5

@@ -32,7 +32,7 @@ Und das Buch Nummer siebenundachtzig steht einen Fingerbreit vor.
 * Hundert Jahre und sieben Tage, am Telefon
 = A hundred years and seven days old, on the telephone
 
-@personen marlies=an_marlies_tisch walter=vor_der_tafel fatma=am_sofa petersen=am_fenster_petersen sommerfeld=am_klavier yilmaz=an_yilmaz_tisch kubin=am_heizkessel
+@personen marlies=an_marlies_tisch walter=vor_der_tafel fatma=11.5/7.5 petersen=1.5/2.5 sommerfeld=3.5/15.5 yilmaz=34.5/3.5 kubin=am_heizkessel
 
 // ------------------------------------------------------------- Türen und Möbel
 @ding tuer_petersen zu=m_offen13
@@ -647,7 +647,7 @@ milo: Von jemandem aus dem Haus? Krass.
 = From someone in this building? Wicked.
 Danach ist es einen Moment lang still. Nicht lange. Aber du sitzt am richtigen Platz, und du siehst alle Hände.
 = After that it is quiet for a moment. Not for long. But you are in the right seat, and you can see everybody’s hands.
-+personen walter=am_christbaum petersen=am_kopfende sommerfeld=am_anderen_ende kubin=am_kachelofen yilmaz=hinter_der_tafel milo=am_radio brenner=an_deinem_tisch
++personen walter=am_christbaum petersen=17.5/3.5 sommerfeld=13.5/3.5 kubin=am_kachelofen yilmaz=13.5/5.5 milo=15.5/3.5 brenner=15.5/5.5
 
 @ziel z_haende13 wenn=ereignis:kuchen13 fertig=f_hand_sommerfeld13,f_hand_kubin13,f_hand_yilmaz13,f_hand_brenner13
 # Jemand hier hat den Brief geschrieben. Sprich beim Kuchen mit allen.
@@ -791,7 +791,7 @@ Der Rand ist fort. Das Siegel klebt noch am Papier und hat ein Auge zu.
 = The margin is gone. The seal is still stuck to the paper, one eye shut.
 marlies: In diesem Haus. In meinem Haus. Unter meiner Kuchenhaube.
 = In this building. In my building. Under my cake dome.
-+personen marlies=am_kopfende fatma=am_sofa petersen=am_fenster_petersen sommerfeld=am_klavier kubin=am_heizkessel yilmaz=an_yilmaz_tisch milo=am_milo_tisch brenner=milo_mitte walter=am_telefon
++personen marlies=am_kopfende fatma=11.5/7.5 petersen=1.5/2.5 sommerfeld=3.5/15.5 kubin=am_heizkessel yilmaz=34.5/3.5 milo=15.5/16.5 brenner=milo_mitte walter=am_telefon
 
 @ziel z_tatort13 wenn=ereignis:frueh13 fertig=f_gerissen13,f_gefegt13
 # Jemand hat den Rand geholt. Sieh dir den Tatort an.
@@ -1405,7 +1405,7 @@ Im dritten Stock geht eine Tür auf. Milo hängt über dem Geländer.
 = On the third floor a door opens. Milo is hanging over the banister.
 milo: Das ist gar keine Luft! Das sind Töne! C, E, G!
 = That isn’t air at all! Those are notes! C, E, G!
-+personen milo=am_notenschrank sommerfeld=am_klavier petersen=petersen_mitte marlies=matte_detektei kubin=am_heizkessel yilmaz=yilmaz_mitte walter=an_den_briefkaesten brenner=milo_mitte fatma=am_aushang
++personen milo=am_notenschrank sommerfeld=3.5/15.5 petersen=4.5/4.5 marlies=matte_detektei kubin=am_heizkessel yilmaz=yilmaz_mitte walter=an_den_briefkaesten brenner=milo_mitte fatma=am_aushang
 
 @ziel z_klopfen13 wenn=ereignis:acht13 fertig=raetsel:r_lied13
 # Die Heizung klopft jeden Abend um acht. Hör genau hin und spiel es nach.

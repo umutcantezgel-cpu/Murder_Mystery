@@ -25,7 +25,7 @@ Du hebst ihn heraus. Er ist schwer. In seinem Inneren klappert etwas Flaches.
 Draußen singt der erste Vogel. Jemand steigt aus dem Wasser und wickelt sich in ein Handtuch.
 = Outside the first bird is singing. Somebody is climbing out of the water and wrapping a towel around herself.
 
-@personen halm=bei_halm jutta=9.5/9.5 swantje=am_schreibtisch_swantje gisela=5.5/6.5 walter=3.5/6.5 hannes=8.5/6.5 hilde=9.5/6.5 ruediger=2.5/5.5 tarek=2.5/4.5
+@personen halm=bei_halm jutta=9.5/9.5 swantje=am_schreibtisch_swantje gisela=5.5/6.5 walter=2.5/6.5 hannes=8.5/6.5 hilde=9.5/6.5 ruediger=2.5/5.5 tarek=2.5/4.5
 
 // ------------------------------------------------------------- Fakten
 @fakt af_taub gedanke bleibt

@@ -29,7 +29,7 @@ Du weißt bis heute nicht, warum du sie geschrieben hast. „Der Fall ist gelös
 Marlies klappt die Mappe zu. „Drei Wochen später habe ich Ihnen den Brief geschickt“, sagt sie. „Wegen dieser Zeile.“
 = Marlies closes the folder. “Three weeks later I sent you the letter,” she says. “Because of that line.”
 
-@personen halm=bei_halm jutta=18.5/14.5 ruediger=17.5/14.5 gisela=16.5/14.5 walter=15.5/14.5 swantje=18.5/12.5 hannes=12.5/14.5 hilde=16.5/12.5 tarek=15.5/12.5
+@personen halm=bei_halm jutta=17.5/15.5 ruediger=17.5/14.5 gisela=16.5/14.5 walter=15.5/14.5 swantje=18.5/12.5 hannes=12.5/14.5 hilde=16.5/12.5 tarek=15.5/12.5
 
 // ------------------------------------------------------------- Fakten
 @fakt af_fingerhut ding bleibt

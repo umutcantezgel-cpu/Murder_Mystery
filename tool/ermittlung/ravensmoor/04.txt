@@ -17,7 +17,7 @@ Das letzte Wort sagt sie sehr deutlich.
 In der Bibliothek riecht es nach Karbol und nach angesengtem Papier.
 = The library smells of carbolic, and of singed paper.
 
-@personen aerztin=bei_witwe witwe=treffpunkt_salon neffe=am_kartentisch anwalt=an_der_anrichte koechin=bei_koechin gaertner=bei_gaertner zofe=bei_zofe butler=bei_butler edmund=bei_edmund
+@personen aerztin=bei_witwe witwe=6.5/11.5 neffe=am_kartentisch anwalt=26.5/10.5 koechin=bei_koechin gaertner=20.5/4.5 zofe=bei_zofe butler=bei_butler edmund=bei_edmund
 
 // ---------------------------------------------------------------- Ziele
 

@@ -7,7 +7,7 @@ import '../iso_math.dart';
 import 'figur_rig.dart';
 
 
-export 'figur_rig.dart' show Taetigkeit, fnv32;
+export 'figur_rig.dart' show SitzTeil, Taetigkeit, fnv32;
 export 'zier.dart' show Last;
 import 'palette.dart';
 
@@ -124,6 +124,8 @@ class FigurePainter {
   ColorFilter? Function(Offset feet)? farbe;
 
   /// Stehende oder gehende Figur (Figuren 3.0, [FigurRig]); Ursprung an den Füßen.
+  /// Mit [sitz] sitzt sie auf einer Fläche dieser Höhe (Bildpunkte bei Zoom 1);
+  /// [kopf] ist dann die Blickrichtung des Kopfes.
   /// [traegt] geht vor dem, was die Kleidung der Figur ohnehin in der Hand hat.
   void standing(
     Canvas c,
@@ -143,6 +145,9 @@ class FigurePainter {
     double taetigkeitsZeit = 0,
     double rede = 0,
     double hocke = 0,
+    double? sitz,
+    SitzTeil teil = SitzTeil.ganz,
+    double? kopf,
     Last? traegt,
   }) {
     final (wm, _) = buildScale(look.build);
@@ -174,6 +179,9 @@ class FigurePainter {
       taetigkeitsZeit: taetigkeitsZeit,
       rede: rede,
       hocke: hocke,
+      sitz: sitz,
+      teil: teil,
+      kopf: kopf == null ? null : (x: Iso.facingToScreen(kopf).dx, y: Iso.facingToScreen(kopf).dy),
       traegt: traegt,
     );
     c.restore();

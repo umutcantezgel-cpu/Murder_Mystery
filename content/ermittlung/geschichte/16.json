@@ -42,7 +42,10 @@
  ],
  "personen": {
   "enzo": "am_fenster_halle",
-  "marlies": "auf_der_gruenen_bank",
+  "marlies": [
+   4.5,
+   11.5
+  ],
   "milo": "an_der_anzeige",
   "arne": "am_wegweiser",
   "tjark": "am_losen_tau",
@@ -4090,7 +4093,7 @@
    "personen": {
     "marlies": [
      26.5,
-     24.5
+     25.5
     ],
     "enzo": [
      28.5,
@@ -4217,14 +4220,17 @@
    ],
    "titel": "Eine Minute dunkel",
    "personen": {
-    "arne": "an_der_kaibank",
+    "arne": [
+     29.5,
+     17.5
+    ],
     "milo": [
      29.5,
      19.5
     ],
     "marlies": [
      26.5,
-     24.5
+     25.5
     ],
     "enzo": [
      28.5,
@@ -4301,7 +4307,10 @@
      29.5,
      19.5
     ],
-    "arne": "an_der_kaibank"
+    "arne": [
+     29.5,
+     17.5
+    ]
    }
   },
   {

@@ -42,7 +42,10 @@
   "thea": "vor_dem_gefaengnis_tau",
   "falk": "hinter_dem_tresen_falk",
   "hedda": "an_der_telefonzelle",
-  "marlies": "an_der_bank_tau",
+  "marlies": [
+   22.5,
+   7.5
+  ],
   "voss": "am_fenstertisch_tau",
   "bruno": "am_kuchentisch",
   "karl": "am_stuhl_tau",
@@ -1914,7 +1917,10 @@
    "titel": "Es ist angerichtet",
    "zeit": "nacht",
    "personen": {
-    "vera": "veras_platz"
+    "vera": [
+     10.5,
+     13.5
+    ]
    }
   },
   {

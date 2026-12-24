@@ -8,6 +8,7 @@ import 'package:mordakte/game/game_view.dart';
 import 'package:mordakte/party/daten.dart';
 import 'package:mordakte/party/dia_session.dart';
 import 'package:mordakte/party/rueckblendebilder.dart';
+import 'package:mordakte/stil/schonung.dart';
 import 'package:mordakte_core/mordakte_core.dart';
 
 import 'hilfe.dart';
@@ -73,6 +74,36 @@ void main() {
     await warte(const Duration(seconds: 1));
     expect(bild(), 1);
     expect(t.takeException(), isNull);
+    await t.pumpWidget(const SizedBox.shrink());
+  });
+
+  testWidgets('im Browser zählt die Zeit eines Bildes erst, wenn der Ort zu sehen ist', (t) async {
+    Schonung.an = true;
+    addTearDown(() => Schonung.an = false);
+    late final PartyDaten d;
+    await t.runAsync(() async => d = await PartyDaten.laden(rootBundle, fall: 'ravensmoor'));
+    final show = rueckblendebilder(d, 'butler')!;
+    await t.pumpWidget(rahmen(MediaQuery(
+      data: const MediaQueryData(size: Size(390, 844)),
+      child: SizedBox(height: 320, child: RueckblendeBilder(daten: d, show: show)),
+    )));
+    final szene = t.widget<GameView>(find.byType(GameView));
+    final session = szene.session as DiaSession;
+    Future<void> warte(Duration dauer) async {
+      for (var ms = 0; ms < dauer.inMilliseconds; ms += 200) {
+        await t.pump(const Duration(milliseconds: 200));
+      }
+    }
+
+    szene.onBereit!(false);
+    await warte(RueckblendeBilder.dauer * 2);
+    expect(session.nr, 0);
+    expect(session.wartet, isTrue);
+    szene.onBereit!(true);
+    await warte(RueckblendeBilder.dauer - const Duration(seconds: 1));
+    expect(session.nr, 0);
+    await warte(const Duration(seconds: 2));
+    expect(session.nr, 1);
     await t.pumpWidget(const SizedBox.shrink());
   });
 }

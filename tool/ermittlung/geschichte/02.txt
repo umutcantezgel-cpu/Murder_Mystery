@@ -45,7 +45,7 @@ Trotzdem schreibst du ganz unten auf die Seite, wie von selbst: Etwas fehlt. Und
 * Erster Stock links, grüßt nie zurück
 = First floor left, never returns a greeting
 
-@personen marlies=an_marlies_tisch fatma=am_buecherregal can=an_der_wartebank walter=am_kuechentisch kubin=am_hoftor milo=unter_der_kastanie petersen=treppenhaus_ende
+@personen marlies=an_marlies_tisch fatma=am_buecherregal can=12.5/6.5 walter=am_kuechentisch kubin=am_hoftor milo=unter_der_kastanie petersen=treppenhaus_ende
 
 // ------------------------------------------------------------- Fakten
 @fakt f_zeichnung ding bleibt

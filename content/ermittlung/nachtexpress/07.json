@@ -56,7 +56,10 @@
   }
  ],
  "personen": {
-  "singer": "am_sofa",
+  "singer": [
+   19.5,
+   12.5
+  ],
   "doctor": [
    19.5,
    9.5
@@ -1926,7 +1929,10 @@
    ],
    "personen": {
     "singer": "neben_dem_klavier",
-    "doctor": "am_sofa",
+    "doctor": [
+     20.5,
+     12.5
+    ],
     "countess": "beim_sessel",
     "waiter": [
      15.5,
@@ -1991,7 +1997,7 @@
     ],
     "singer": [
      19.5,
-     11.5
+     12.5
     ]
    }
   },
@@ -2054,11 +2060,11 @@
    "personen": {
     "singer": [
      24.5,
-     10.5
+     9.5
     ],
     "doctor": [
      25.5,
-     11.5
+     12.5
     ],
     "countess": [
      23.5,

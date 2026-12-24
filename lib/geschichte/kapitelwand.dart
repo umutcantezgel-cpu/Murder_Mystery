@@ -10,6 +10,7 @@ import '../ermittlung/siegel.dart' show Goldsiegel;
 import '../klang/klang.dart';
 import '../l10n/lookup.dart';
 import '../stil/stil.dart';
+import '../ui/als_bild.dart';
 import '../ui/haptics.dart';
 import 'postkarte.dart';
 import 'schattenriss.dart' show EulenZeichen;
@@ -194,47 +195,51 @@ class _SofortbildState extends State<_Sofortbild> {
           alignment: Alignment.topCenter,
           duration: MBewegung.schnell(context),
           curve: Curves.easeOutCubic,
-          child: DecoratedBox(
-            decoration: BoxDecoration(
-              color: zu ? const Color(0xFFB9B2A6) : const Color(0xFFF7F3EA),
-              boxShadow: [
-                BoxShadow(color: Colors.black.withValues(alpha: an ? 0.65 : 0.5), blurRadius: an ? 22 : 10, offset: Offset(2, an ? 12 : 6)),
-                if (an || naechstes) BoxShadow(color: f.signal, spreadRadius: 3),
-              ],
-            ),
-            child: Material(
-              type: MaterialType.transparency,
-              child: InkWell(
-                onTap: b.onTap,
-                onHover: (x) => setState(() => _an = x),
-                onFocusChange: (x) => setState(() => _an = x),
-                hoverColor: Colors.transparent,
-                focusColor: Colors.transparent,
-                highlightColor: Colors.transparent,
-                child: LayoutBuilder(
-                  builder: (context, box) => Padding(
-                    padding: const EdgeInsets.fromLTRB(_Sofortbild._rand, _Sofortbild._rand, _Sofortbild._rand, 0),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        AspectRatio(aspectRatio: 1.5, child: switch (b) { final Kapitelbild k => _foto(context, k), Radiobild(:final neu) => _radio(neu) }),
-                        Expanded(
-                          child: zu
-                              ? const SizedBox.shrink()
-                              : Padding(
-                                  padding: const EdgeInsets.symmetric(horizontal: 2),
-                                  child: Center(
-                                    child: Text(
-                                      b.titel,
-                                      textAlign: TextAlign.center,
-                                      maxLines: 2,
-                                      overflow: TextOverflow.ellipsis,
-                                      style: MDruckSchrift.hand.copyWith(fontSize: MKlareSchrift.an ? _Sofortbild._schrift(box.maxWidth) - 4 : _Sofortbild._schrift(box.maxWidth), height: 1.05, color: MDruck.tinte),
+          child: AlsBild(
+            rand: 40,
+            feinheit: 1.5,
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                color: zu ? const Color(0xFFB9B2A6) : const Color(0xFFF7F3EA),
+                boxShadow: [
+                  BoxShadow(color: Colors.black.withValues(alpha: an ? 0.65 : 0.5), blurRadius: an ? 22 : 10, offset: Offset(2, an ? 12 : 6)),
+                  if (an || naechstes) BoxShadow(color: f.signal, spreadRadius: 3),
+                ],
+              ),
+              child: Material(
+                type: MaterialType.transparency,
+                child: InkWell(
+                  onTap: b.onTap,
+                  onHover: (x) => setState(() => _an = x),
+                  onFocusChange: (x) => setState(() => _an = x),
+                  hoverColor: Colors.transparent,
+                  focusColor: Colors.transparent,
+                  highlightColor: Colors.transparent,
+                  child: LayoutBuilder(
+                    builder: (context, box) => Padding(
+                      padding: const EdgeInsets.fromLTRB(_Sofortbild._rand, _Sofortbild._rand, _Sofortbild._rand, 0),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          AspectRatio(aspectRatio: 1.5, child: switch (b) { final Kapitelbild k => _foto(context, k), Radiobild(:final neu) => _radio(neu) }),
+                          Expanded(
+                            child: zu
+                                ? const SizedBox.shrink()
+                                : Padding(
+                                    padding: const EdgeInsets.symmetric(horizontal: 2),
+                                    child: Center(
+                                      child: Text(
+                                        b.titel,
+                                        textAlign: TextAlign.center,
+                                        maxLines: 2,
+                                        overflow: TextOverflow.ellipsis,
+                                        style: MDruckSchrift.hand.copyWith(fontSize: MKlareSchrift.an ? _Sofortbild._schrift(box.maxWidth) - 4 : _Sofortbild._schrift(box.maxWidth), height: 1.05, color: MDruck.tinte),
+                                      ),
                                     ),
                                   ),
-                                ),
-                        ),
-                      ],
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ),
@@ -362,24 +367,28 @@ class Fotoabzug extends StatelessWidget {
     final schrift = (breite * 0.078).clamp(17.0, 32.0);
     return Transform.rotate(
       angle: winkel,
-      child: Container(
-        width: breite,
-        padding: EdgeInsets.fromLTRB(rand, rand, rand, 0),
-        decoration: BoxDecoration(color: const Color(0xFFF7F3EA), boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.7), blurRadius: breite * 0.08, offset: Offset(4, breite * 0.04))]),
-        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
-          AspectRatio(
-            aspectRatio: 1.5,
-            child: Stack(fit: StackFit.expand, children: [
-              Kapitelfoto(id, frisch: frisch),
-              if (sterne case final n?) Positioned(right: 10, bottom: 8, child: Sternreihe(n, groesse: 34)),
-              if (siegel) Positioned(right: 10, top: 10, child: Goldsiegel(groesse: breite * 0.17)),
-            ]),
-          ),
-          Padding(
-            padding: EdgeInsets.fromLTRB(4, rand, 4, rand * 1.3),
-            child: Semantics(header: true, child: Text(titel, textAlign: TextAlign.center, style: MDruckSchrift.hand.copyWith(fontSize: MKlareSchrift.an ? schrift * 0.8 : schrift, height: 1.05, color: MDruck.tinte))),
-          ),
-        ]),
+      child: AlsBild(
+        rand: breite * 0.2,
+        feinheit: 1.5,
+        child: Container(
+          width: breite,
+          padding: EdgeInsets.fromLTRB(rand, rand, rand, 0),
+          decoration: BoxDecoration(color: const Color(0xFFF7F3EA), boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.7), blurRadius: breite * 0.08, offset: Offset(4, breite * 0.04))]),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
+            AspectRatio(
+              aspectRatio: 1.5,
+              child: Stack(fit: StackFit.expand, children: [
+                Kapitelfoto(id, frisch: frisch),
+                if (sterne case final n?) Positioned(right: 10, bottom: 8, child: Sternreihe(n, groesse: 34)),
+                if (siegel) Positioned(right: 10, top: 10, child: Goldsiegel(groesse: breite * 0.17)),
+              ]),
+            ),
+            Padding(
+              padding: EdgeInsets.fromLTRB(4, rand, 4, rand * 1.3),
+              child: Semantics(header: true, child: Text(titel, textAlign: TextAlign.center, style: MDruckSchrift.hand.copyWith(fontSize: MKlareSchrift.an ? schrift * 0.8 : schrift, height: 1.05, color: MDruck.tinte))),
+            ),
+          ]),
+        ),
       ),
     );
   }

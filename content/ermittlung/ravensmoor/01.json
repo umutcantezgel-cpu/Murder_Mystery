@@ -27,7 +27,10 @@
  "personen": {
   "butler": "bei_butler",
   "zofe": "am_treppenaufgang",
-  "edmund": "am_schreibtisch",
+  "edmund": [
+   13.5,
+   2.5
+  ],
   "witwe": "bei_witwe",
   "neffe": "am_kartentisch",
   "aerztin": "am_chemiekasten",

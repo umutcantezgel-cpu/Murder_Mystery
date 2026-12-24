@@ -142,8 +142,27 @@ Knopf, der dazu einlädt, erschreckt ihn: ein Schritt zurück, und die Weile beg
 | `momente` | 3 bis 7 Versuchungen: `text` sagt, was geschieht, `knopf`, was man jetzt gern täte |
 | `weile` | Sekunden je Moment, sonst 5.5 |
 | `schreck` | Satz, wenn er zurückgeht |
+| `bild` | `bank`: statt des Falken ein Mann auf einer Bank unter dem Ahorn, nachts vor einem erleuchteten Fenster, hinter dem versteigert wird. Er rückt mit jeder Weile näher, am Ende dreht er sich um und redet. Beim dritten Moment kommt ein Igel aus dem Laub, beim fünften steht eine Papprolle zwischen den beiden; die Texte sollten dazu passen |
+| `bild` | `sessel`: Statt des Falken sitzt Hedda am Fenster (`lib/handgriffe/bild/sessel.dart`). Sie dreht sich mit jeder ruhigen Weile weiter herein und hält einem am Ende einen Streifen hin |
 
 Im Drehbuch: `+moment wespe klang=szene_wespe` (der Klang ist freiwillig), `# Wegwedeln`, darunter, was geschieht.
+
+## `rohrpost`: Weichen stellen, bevor es losgeht
+
+Vom Hebel führt ein Messingrohr zur ersten Weiche, jede Weiche lässt nach links oder
+rechts durch. Vor der ersten Büchse stellt man alle, danach keine mehr: Jede Büchse
+stößt die Weichen, durch die sie fährt, hinter sich um. Kommt eine falsch an, kommt
+alles zurück, und die Weichen stehen wieder, wie man sie gestellt hat.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `titel`, `auftrag`, `hilfen` | wie oben |
+| `weichen` | `id`, `x`, `y` (0 bis 100, `y` nach unten), `links` und `rechts` (Weiche oder Station), `steht` (`links` oder `rechts`), `klemmt`; `links_ueber`/`rechts_ueber` sind Ecken `[[x, y], …]`, an denen das Rohr abbiegt |
+| `stationen` | `id`, `x`, `y`, `name`; `still`: ohne Schild, bis dort etwas landet |
+| `buechsen` | der Reihe nach `nach`, `name`, `text`; `offen`: Das Ziel steht als „?“ da |
+
+Rohre sollten sich nicht kreuzen, und es darf nur eine Stellung geben, bei der alles
+ankommt. Das prüfen `bauen.py` und `test/handgriffe/rohrpost_test.dart`.
 
 ## `daneben`: an etwas vorbeisehen
 
@@ -437,6 +456,44 @@ langsamer, und die Leine wird rot, bevor etwas abfällt.
 | --- | --- |
 | `titel`, `auftrag`, `ende`, `id`, `hilfen` | wie oben |
 | `funde` | `id`, `was` (wie bei der Nahaufnahme), `x` und `tief` in Prozent (96 ist der Grund, weniger hängt im Wasser), `schwer` 1 bis 3, `gross`, `farbe`, `text` und `muss` für alles, was nach oben gehört |
+
+## `blicke`: wohin alle schauen
+
+Ein Gemälde hängt an der Wand: neun Leute an einer Hochzeitstafel, und fast alle lachen. Die Lupe
+zeigt ein Auge aus der Nähe. Man dreht einen roten Faden, bis er durch die Pupille geht, dann bleibt
+er und läuft durch das ganze Bild. Hängen alle Fäden, tippt man dorthin, wo sie sich treffen: neben
+dem Rahmen, wo nichts hängt. Die Lupe vergrößert dabei die Stelle, auf die man zeigt.
+
+Mit `rand: true` ist es die zweite Hälfte der Geschichte: Das Bild hängt ohne Rahmen da, der
+abgeschnittene Streifen liegt aufgerollt davor. Man zieht ihn auf und schiebt ihn an den Rand.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `titel`, `auftrag`, `ende`, `id`, `hilfen` | wie oben |
+| `tafel`, `tafel_rest` | der Titel auf der Messingplatte, bis zum Schnitt und danach |
+| `blicke` | wem man folgt: `id` (`vater`, `edda`, `vetter`, `oma`, `renate`, `gisbert`, `schorsch`, `kind`, `tante`), `name` und `text` (was man dazu denkt) |
+| `rand`, `ausgerollt` | die zweite Aufgabe, und der Gedanke, wenn der Streifen offen liegt |
+
+Im Drehbuch: `+blick edda` mit `# Edda` und dem Gedanken darunter, `+tafel` mit den beiden Hälften
+des Titels, `$ rand: true` und `+ausgerollt`. Gemalt ist das Bild in `lib/handgriffe/bild/hochzeitsbild.dart`.
+
+## `gebote`: wer bietet wirklich
+
+Man steht neben dem Hammer und sieht in den Saal. Alle tun etwas: fächeln, winken, niesen, Karten
+heben. Ein Gebot ist es nur, wenn jemand dabei den Hammer ansieht. Man tippt auf diese Person, der
+Preis auf der Tafel steigt. Rechts steht das Bild von hinten, zwei weiße Handschuhe halten es fest,
+und auch ein Finger kann bieten. Zeitdruck gibt es keinen: Nach „Zum Dritten“ fängt der Ruf von vorn
+an. Wer Bewegung abgeschaltet hat, sieht alle Gesten auf einmal.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `titel`, `auftrag`, `ende`, `id`, `hilfen` | wie oben |
+| `start` | womit es losgeht |
+| `leute` | wer im Saal sitzt, von hinten links nach vorn rechts, am besten acht |
+| `gebote` | der Reihe nach: `wer` (oder `bild`), `geste`, `preis`, `text` (was der Auktionator danach sagt), `nebenbei` (`wer`, `geste`) und `schauen` (sehen nur zu) |
+| `proteste` | `wer`, `text`: was jemand sagt, den man zu Unrecht antippt, auch für `bild` |
+
+Gesten: `karte`, `nase`, `winken`, `faecher`, `buch`, `strecken`, `niesen`, dazu `finger` nur am Bild.
 
 ## `funk`: am Funkgerät suchen und mitschreiben
 

@@ -405,7 +405,7 @@ eigene Rolle und keine Stimme. Sie verfolgen den öffentlichen Verlauf mit.
   Das Relais sieht nur verschlüsselte Pakete. Offen sind nur Raumcode, Akte, freie Plätze und öffentliche Schlüssel.
 - Der Raumcode ist an den Schlüssel des Gastgebers gebunden. So kann sich niemand im Relais als Gastgeber ausgeben.
 - **Das Gastgeber-Gerät muss im Vordergrund bleiben.** Lass den Bildschirm an. Geht die App in den Hintergrund,
-  sehen die Gäste **„Gastgeber getrennt – Abend pausiert“**. Der Abend geht weiter, sobald du zurück bist.
+  sehen die Gäste **„Gastgeber getrennt, Abend pausiert“**. Der Abend geht weiter, sobald du zurück bist.
 - **Alle Geräte brauchen dieselbe App-Version.** Seit „Dein Moment“ gilt eine neue Fassung des Online-Protokolls.
   Ältere Apps kommen nicht in den Raum („Diese App-Version passt nicht zum Raum“).
 

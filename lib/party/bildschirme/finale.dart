@@ -43,25 +43,30 @@ class _FinaleBildschirmState extends State<FinaleBildschirm> {
     final knopf = letzter
         ? MKnopf(text: s.ui('ui.allgemein.weiter'), onPressed: s.kannWeiter ? s.weiter : null)
         : PartyKnopf(key: const ValueKey('erzaehler-weiter'), text: oberflaeche.einstimmung_weiter, icon: Icons.arrow_forward_rounded, onPressed: weiter);
+    final film = kennungen.isNotEmpty && kennungen[nr] == 'rueckblende.${s.pfad}';
     // Ein Feld für alle Bausteine: Die Stimme liest durch und schaltet die Bilder weiter.
     final text = ErzaehlerFeld(
       key: _feld,
       sitzung: s,
       kennungen: kennungen,
       film: true,
+      spalte: film && (_bilder != null || s.hatRueckblende),
       nur: nr,
       onBaustein: (i) => setState(() => _nr = i),
     );
-    if (kennungen.isNotEmpty && kennungen[nr] == 'rueckblende.${s.pfad}') {
+    if (film) {
+      // Am PC läuft der Film groß neben dem Text, seine Bedienung liegt unten darauf.
+      final daneben = MRahmen.doppelseite(context);
       Widget rahmen(BuildContext context, Widget? bild, Widget? bedienung) => PartySzene(
             bild: bild,
             kulisse: 4,
             marke: s.ui('ui.finale.marke'),
             titel: s.ui('ui.finale.rueckblende'),
             figurenTippbar: true,
+            bildDaneben: true,
             figuren: bedienung == null
                 ? null
-                : Align(alignment: Alignment.bottomCenter, child: Padding(padding: const EdgeInsets.only(bottom: MFilmszene.ueberlappung - 24), child: bedienung)),
+                : Align(alignment: Alignment.bottomCenter, child: Padding(padding: EdgeInsets.only(bottom: daneben ? 0 : MFilmszene.ueberlappung - 24), child: bedienung)),
             textBreite: 980,
             aktionen: [knopf],
             text: text,

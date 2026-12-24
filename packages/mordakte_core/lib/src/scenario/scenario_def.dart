@@ -164,11 +164,14 @@ class ThemeDef {
     'accent', 'light', 'danger', 'text', 'fog',
   ];
 
-  static const weathers = {'rain', 'snow', 'neon', 'dust', 'none'};
+  static const weathers = {'rain', 'snow', 'neon', 'dust', 'laub', 'none'};
   static const backdrops = {'none', 'keller', 'burg', 'burgsommer', 'garten', 'moor', 'gleis', 'motel', 'schloss', 'hoehe', 'wueste', 'kleingarten', 'tannenhoehe', 'altstadt', 'bergbahnhof', 'hafen', 'see'};
 
   /// Liegt draußen Schnee oder Eis? Auf der Tannenhöhe auch bei Eisregen.
   bool get verschneit => weather == 'snow' || backdrop == 'tannenhoehe';
+
+  /// Herbst: bunte Bäume, Laub am Boden und in der Luft.
+  bool get herbst => weather == 'laub';
 
   /// Haus mit Garten, gleich in welcher Umgebung.
   bool get hausMitGarten => const {'garten', 'moor', 'kleingarten', 'tannenhoehe', 'altstadt', 'bergbahnhof', 'hafen', 'see'}.contains(backdrop);

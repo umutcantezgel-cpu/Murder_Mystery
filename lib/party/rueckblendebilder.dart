@@ -4,6 +4,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:mordakte_core/mordakte_core.dart';
 
+import '../stil/schonung.dart';
 import '../stil/stil.dart';
 import 'daten.dart';
 import 'diashow_ansicht.dart';
@@ -272,6 +273,9 @@ class _RueckblendeBilderState extends State<RueckblendeBilder> {
   Timer? _uhr;
   bool _ruhig = true;
 
+  /// Im Browser entsteht jeder Ort erst nach und nach: Die Zeit eines Bildes zählt, wenn es zu sehen ist.
+  bool _da = !Schonung.an;
+
   bool get _letztes => _nr >= widget.show.dias.length - 1;
 
   @override
@@ -285,7 +289,12 @@ class _RueckblendeBilderState extends State<RueckblendeBilder> {
 
   void _stellen() {
     _uhr?.cancel();
-    _uhr = _ruhig || _letztes ? null : Timer(RueckblendeBilder.dauer, _weiter);
+    _uhr = _ruhig || _letztes || !_da ? null : Timer(RueckblendeBilder.dauer, _weiter);
+  }
+
+  void _bereit(bool da) {
+    _da = da;
+    if (mounted) _stellen();
   }
 
   void _weiter() {
@@ -332,7 +341,7 @@ class _RueckblendeBilderState extends State<RueckblendeBilder> {
     final bild = GestureDetector(
       excludeFromSemantics: true,
       onTap: _weiter,
-      child: DiashowAnsicht(daten: widget.daten, show: widget.show, nr: _nr, abzug: false, beschriftung: zaehler),
+      child: DiashowAnsicht(daten: widget.daten, show: widget.show, nr: _nr, abzug: false, beschriftung: zaehler, onBereit: _bereit),
     );
     if (widget.rahmen case final r?) return r(context, bild, bedienung);
     return ColoredBox(

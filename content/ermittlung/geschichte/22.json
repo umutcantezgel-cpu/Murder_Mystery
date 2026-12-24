@@ -1,0 +1,5286 @@
+{
+ "format": "ermittlung/1",
+ "id": "geschichte_22",
+ "akte": "museum_herbst",
+ "nr": 22,
+ "titel": "Das Bild ohne Rand",
+ "untertitel": "Neun Leute lachen seit dreiundvierzig Jahren. Keiner weiß mehr, worüber.",
+ "minuten": 125,
+ "start": "am_eingang",
+ "zeit": "tag",
+ "ende": [
+  "ereignis:schluss22"
+ ],
+ "vorspann": [
+  "Im Oktober lassen alle etwas fallen. Die Bäume ihr Laub, Walter die halbe Zeitung und das Stadtmuseum einen Teil von seinem Dach.",
+  "Um zwei klingelt in der Detektei das Telefon. „Guten Tag, zum Ersten“, sagt eine Stimme. Dann kommt lange nichts. Dann, sehr leise: „Dürfte ich Sie etwas fragen? Zum Zweiten?“",
+  "Es ist Konstantin Zumbusch, der Auktionator. Im März hat er gelernt, dass man vorher fragt. Seitdem fragt er. Es fehlt ihm nur noch die Übung.",
+  "„Ich versteigere heute Abend um acht ein Bild“, sagt er. „Ich fürchte, es ist nicht ganz da.“"
+ ],
+ "abspann": [
+  "Die neuen Ziegel kommen am Dienstag. Bis dahin grüßt Herr Nachtweih auch die Eimer, jeden einzeln und mit Namen.",
+  "Im Protokoll der Versteigerung steht zum ersten Mal der ganze Titel. Unter Bemerkungen hat jemand eingetragen: „Gelacht wurde bis halb elf.“",
+  "An deinem Schlüsselbund hängt jetzt eine kleine Schraube aus Messing. Sie hat dreiundvierzig Jahre lang einen halben Satz festgehalten. Der ganze Satz braucht eine längere."
+ ],
+ "neue": [
+  {
+   "id": "ansgar",
+   "name": "Ansgar Haferkamp",
+   "titel": "Trägt die Bilder. Redet. Noch nicht lange",
+   "look": {
+    "coat": "#6b7076",
+    "skin": "#e6bb96",
+    "hair": "#c9c4ba",
+    "hat": "none",
+    "build": "broad",
+    "outfit": "suit",
+    "gender": "m"
+   }
+  }
+ ],
+ "personen": {
+  "konstantin": "am_hammerpult",
+  "kamp": "rechts_vom_bild",
+  "renate": [
+   35.5,
+   5.5
+  ],
+  "gisbert": [
+   36.5,
+   5.5
+  ],
+  "edda": [
+   35.5,
+   7.5
+  ],
+  "siebenhaar": [
+   41.5,
+   7.5
+  ],
+  "zobel": "ganz_hinten",
+  "blank": [
+   34.5,
+   11.5
+  ],
+  "nachtweih": "an_den_eimern",
+  "milo": "an_der_stehleiter",
+  "cosima": null,
+  "fatma": null
+ },
+ "fakten": [
+  {
+   "id": "f_lage22",
+   "titel": "Ein Bild für ein Dach",
+   "text": "Das Stadtmuseum hat ein Loch im Dach. Darum versteigert Konstantin Zumbusch heute Abend um acht das große Bild aus Saal vier.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_auftrag22",
+   "titel": "Vierzig Zentimeter",
+   "text": "Im Vertrag ist das Bild drei Meter zwanzig breit, an der Wand nur zwei Meter achtzig. Stimmt das Maß bis acht Uhr nicht, gilt der Verkauf nicht, und das Dach bleibt offen.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_rahmen22",
+   "titel": "Rechts hört es nur auf",
+   "text": "Rechts ist die Leinwand glatt abgeschnitten und der Rahmen neuer. Am Rand sind noch ein bisschen Blau mit einer Naht und etwas Braunes im Gras. Das Schild ist auch kürzer geworden.",
+   "art": "ding"
+  },
+  {
+   "id": "f_eingang22",
+   "titel": "Donnerstag, drei Meter zwanzig",
+   "text": "So steht es im Eingangsbuch, dritte Woche im Oktober vor dreiundvierzig Jahren. Als das Bild ins Haus kam, war es noch ganz.",
+   "art": "schrift",
+   "zeilen": [
+    "Zwei Mann haben es getragen.",
+    "Einer blieb lange davor stehen."
+   ]
+  },
+  {
+   "id": "f_lachen22",
+   "titel": "Jeder glaubt, es geht um ihn",
+   "text": "Renate denkt an ihren Schleier, Gisbert an sein Vielleicht, Edda an ihr Lied. Man behält immer nur das, was einem selbst peinlich war.",
+   "art": "gedanke"
+  },
+  {
+   "id": "f_blicke22",
+   "titel": "Knapp über dem Gras",
+   "text": "Acht Leute sehen auf denselben Punkt, rechts neben dem Bild und sehr weit unten. Höher als bis zum Knie reicht es nicht. Dort steht kein Mensch, über den man lachen könnte.",
+   "art": "gedanke"
+  },
+  {
+   "id": "f_zehn22",
+   "titel": "Neun Leute, zehn Teller",
+   "text": "Neun Leute, aber zehn Teller, ein leerer Stuhl und der Schatten von einem Arm. In der Hand hält er etwas Kleines, Eckiges.",
+   "art": "ding"
+  },
+  {
+   "id": "f_heft22",
+   "titel": "„Guten Abend, alle zehn“",
+   "text": "So grüßte der alte Wächter das Bild am Donnerstag. Am Freitag grüßte er nur noch neun und hielt es für einen Fehler. Es war aber keiner.",
+   "art": "schrift"
+  },
+  {
+   "id": "f_jemand22",
+   "titel": "Da stand noch jemand",
+   "text": "Am rechten Rand stand ein zehnter Gast. In der ersten Nacht im Museum hat ihn jemand abgeschnitten, vierzig Zentimeter breit.",
+   "art": "gedanke"
+  },
+  {
+   "id": "f_ansgar22",
+   "titel": "Ansgar",
+   "text": "Renates Bruder, damals neunzehn. Mitten in seiner Rede haben alle gelacht. Danach war er weg, für immer. Renate weiß nicht mehr, worüber sie gelacht hat. Sie glaubt, die Malerin hat ihn weggelassen.",
+   "art": "aussage",
+   "zeilen": [
+    "Er sagte: „Ich wünsche euch, dass …“",
+    "Dann stand das Gartentor offen."
+   ]
+  },
+  {
+   "id": "f_cosima22",
+   "titel": "Die Malerin hat ihn gemalt",
+   "text": "Ansgar stand auf dem Bild, und hinter ihm das, worüber alle lachen. Cosima glaubt, Renate hat ihn abschneiden lassen. Renate glaubt, Cosima hat ihn nie gemalt. Gefragt hat keine von beiden.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_buch57_22",
+   "titel": "Buch siebenundfünfzig",
+   "text": "Der Rand liegt also hier im Haus. Seit dreiundvierzig Jahren, zwei Türen weiter.",
+   "art": "schrift",
+   "zeilen": [
+    "Was: ein Rand, vierzig Zentimeter",
+    "Wem: Renate Oswald",
+    "Wo: Stadtmuseum, Depot, bei den Kartenröhren"
+   ]
+  },
+  {
+   "id": "f_luecke22",
+   "titel": "Röhre siebenundfünfzig ist weg",
+   "text": "Der Rand war da, bis heute Nachmittag. Geblieben sind ein Kreis im Staub, ein weißer Baumwollfaden und ein feuchtes Ahornblatt aus dem Hof.",
+   "art": "ding"
+  },
+  {
+   "id": "f_zettel22",
+   "titel": "„Wird bewegt“",
+   "text": "„Röhre siebenundfünfzig wird bewegt.“ Unterschrieben von Frau Direktorin Blank. Von wem und wohin, steht nicht da.",
+   "art": "schrift"
+  },
+  {
+   "id": "f_deckel22",
+   "titel": "Ein Deckel mit einer Zahl",
+   "text": "Um Viertel nach fünf stand die Röhre im Kasten der Rathausuhr und hat das Pendel angehalten. Danach hat sie jemand wieder herausgeholt. Der Deckel blieb hängen.",
+   "art": "ding"
+  },
+  {
+   "id": "f_schritte22",
+   "titel": "Mitten durch die Halle",
+   "text": "Um Viertel nach fünf trug jemand die Röhre vom Depot durch die Werkstatt und quer durch die Halle zu den Uhren. Er ging schwer und ruhig wie jeden Tag. Er hat sich nicht versteckt.",
+   "art": "ding"
+  },
+  {
+   "id": "f_alibi22",
+   "titel": "„Da war niemand“",
+   "text": "Um Viertel nach fünf standen drei Leute auf dem Weg vom Depot zu den Uhren. Alle drei sagen: Es kam niemand vorbei. Herr Nachtweih sagt es auch, und Frau Direktorin Blank.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_hand22",
+   "titel": "Die Hand am Rand",
+   "text": "Auf fünf von sechs Zeichnungen ist ganz am Rand ein weißer Handschuh. Nur um Viertel nach fünf fehlt er. Milo hat es nicht gemerkt. Er hat einfach alles gemalt, was da war.",
+   "art": "ding"
+  },
+  {
+   "id": "f_karte22",
+   "titel": "Die Rede",
+   "text": "Ansgars Kärtchen von der Hochzeit. Er hat es all die Jahre bei sich getragen. Heute lag es zerrissen im Packstroh, hier im Museum.",
+   "art": "schrift",
+   "zeilen": [
+    "Es hört auf mit: „Ich wünsche euch, dass“"
+   ]
+  },
+  {
+   "id": "f_titel22",
+   "titel": "Der Titel ging weiter",
+   "text": "Auf dem Schild stand einmal mehr als „Alle lachen über“. Über Ansgar lacht auf dem Bild kein Einziger, sagt Cosima. Worüber sie lachen, steht auf dem fehlenden Stück.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_keine22",
+   "titel": "Keine von beiden",
+   "text": "Weder Renate noch Cosima hat den Rand bestellt. Im Buch steht, wem er fehlt. Wer darum gebeten hat, stand in der vierten Spalte.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_niemand22",
+   "titel": "Nur der Träger",
+   "text": "Er hat Eimer gerückt und Türen aufgehalten, mit der Röhre in einer Decke unter dem Arm. Alle haben ihn gesehen. Keiner hat ihn mitgezählt.",
+   "art": "gedanke"
+  },
+  {
+   "id": "f_kamp22",
+   "titel": "Die hintere Hälfte",
+   "text": "Herr Kamp ist Ansgar Haferkamp. Er steht seit heute früh zehn Schritte neben seiner Schwester. Und er war es, der damals am rechten Rand stand.",
+   "art": "gedanke"
+  },
+  {
+   "id": "f_gebot22",
+   "titel": "Er bietet auf sich selbst",
+   "text": "Das höchste Gebot kam von hinter dem Bild. Als alle hinsahen, lief Ansgar davon, durch den Packraum in den Hof. Zum zweiten Mal.",
+   "art": "ding"
+  },
+  {
+   "id": "f_streifen22",
+   "titel": "Der Streifen aus Buch siebenundfünfzig",
+   "text": "Er steckte dreiundvierzig Jahre in einer Brieftasche und ist krumm wie eine Hosentasche.",
+   "art": "schrift",
+   "bleibt": true,
+   "zeilen": [
+    "Von wem: Ansgar Haferkamp, Träger",
+    "Welche Zeile macht ihm Angst: „Alle lachen über“",
+    "Er sagt: „Dann können sie in Ruhe lachen.“"
+   ]
+  },
+  {
+   "id": "f_ganz22",
+   "titel": "Alle lachen über den Hund hinter Ansgar",
+   "text": "Mitten in der Rede lief der Hund vom Nachbarn mit der Wurstkette hinter Ansgar über die Wiese. Alle haben ihn gesehen. Nur einer nicht. Der stand davor.",
+   "art": "ding"
+  }
+ ],
+ "stellen": [
+  {
+   "id": "bild22",
+   "ort": "vor_dem_bild",
+   "titel": "„Alle lachen über“",
+   "text": [
+    "Ein Garten im Mai, ein langer Tisch, neun Leute. Einer hält sich den Bauch. Einer Dame rutscht der Hut. Ein Kind hat Sahne auf der Backe.",
+    "Man lacht schon mit, bevor man weiß, worüber. Dann merkt man, dass man es nicht weiß."
+   ],
+   "wenn": [
+    "!ereignis:uhr22"
+   ],
+   "handgriffe": [
+    {
+     "id": "schild22",
+     "text": "Das Schild am Rahmen lesen",
+     "zeilen": [
+      "Messing, in schöner Schreibschrift: „Alle lachen über“. Danach kommt kein Punkt. Danach kommt überhaupt nichts mehr."
+     ]
+    },
+    {
+     "id": "kante22",
+     "text": "Die rechte Seite vom Rahmen absuchen",
+     "zeilen": [
+      "Links ist das Gold dunkel und voller Risse. Rechts glänzt es ein bisschen zu freundlich."
+     ],
+     "wenn": [
+      "f_auftrag22"
+     ],
+     "raetsel": "r_rahmen22"
+    },
+    {
+     "id": "teller22",
+     "text": "Teller zählen",
+     "zeilen": [
+      "Neun Leute. Zehn Teller. Der zehnte ist nur noch halb da. Dahinter steht ein Stuhl, den am Tisch keiner braucht.",
+      "Und auf dem Tischtuch liegt ein Schatten. Es ist der Schatten von einem Arm. In der Hand hält er etwas Kleines, Eckiges. Er gehört zu niemandem, den du siehst."
+     ],
+     "gibt": [
+      "f_zehn22"
+     ],
+     "wenn": [
+      "f_blicke22"
+     ]
+    },
+    {
+     "id": "blicke_g22",
+     "text": "Den Blicken folgen",
+     "zeilen": [
+      "Wer lacht, sieht hin. Also wohin?"
+     ],
+     "wenn": [
+      "ereignis:milo22"
+     ],
+     "raetsel": "r_blicke22"
+    }
+   ]
+  },
+  {
+   "id": "eingang22",
+   "ort": "am_eingangsbuch",
+   "titel": "Das Eingangsbuch",
+   "text": [
+    "Ein Buch wie eine Türschwelle. Vor dreiundvierzig Jahren, dritte Woche im Oktober: fünf Zeilen, fünf Stücke. Leider stehen die Stücke links und die Zeilen rechts, und dazwischen war einmal Kaffee."
+   ],
+   "wenn": [
+    "m_buch22",
+    "!ereignis:uhr22"
+   ],
+   "handgriffe": [
+    {
+     "id": "lesen_e22",
+     "text": "Die fünf Zeilen zuordnen",
+     "zeilen": [
+      "Der alte Direktor hat keine Namen in die Zeilen geschrieben. Das hätte ja Tinte gekostet."
+     ],
+     "raetsel": "r_eingang22"
+    }
+   ]
+  },
+  {
+   "id": "heft22",
+   "ort": "am_mitschnitt",
+   "titel": "Das Heft mit den Grüßen",
+   "text": [
+    "Ein dickes Heft in Wachstuch. Für jeden Saal eine Seite, für jedes Stück ein Gruß. Die ersten zwölf Jahre sind in einer steilen, alten Schrift."
+   ],
+   "wenn": [
+    "f_blicke22",
+    "!ereignis:uhr22"
+   ],
+   "handgriffe": [
+    {
+     "id": "lesen22",
+     "text": "Saal vier aufschlagen",
+     "zeilen": [
+      "„Donnerstag. Neues Bild, noch halb im Papier. Guten Abend, alle zehn.“",
+      "„Freitag. Guten Abend, alle neun. Habe mich gestern wohl verzählt.“",
+      "Danach steht dort jeden Abend: alle neun. Dreiundvierzig Jahre lang."
+     ],
+     "gibt": [
+      "f_heft22"
+     ]
+    },
+    {
+     "id": "igel_h22",
+     "text": "Weiterblättern",
+     "zeilen": [
+      "„Lieferhof. Guten Abend, Laub. Guten Abend, Igel. Guten Abend, Mond, falls da.“"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "roehren22",
+   "ort": "an_den_kartenroehren",
+   "titel": "Die Kartenröhren",
+   "text": [
+    "Sie stehen in einem Korb wie lange Brote. Auf jedem Deckel klebt eine Zahl. Sechsundfünfzig. Achtundfünfzig."
+   ],
+   "wenn": [
+    "f_buch57_22",
+    "!ereignis:auktion22"
+   ],
+   "handgriffe": [
+    {
+     "id": "absuchen22",
+     "text": "Die Lücke dazwischen absuchen",
+     "zeilen": [
+      "Hier hat dreiundvierzig Jahre lang etwas gestanden. Und seit heute steht es nicht mehr hier."
+     ],
+     "raetsel": "r_roehren22"
+    },
+    {
+     "id": "andere22",
+     "text": "In die Röhre daneben sehen",
+     "zeilen": [
+      "Ein Stadtplan. Am Rand steht: „Alle Wege führen zum Markt.“ Auf der Rückseite: „Bis auf einen.“"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rathausuhr22",
+   "ort": "an_der_rathausuhr",
+   "titel": "Die Rathausuhr",
+   "text": [
+    "Zwei Meter dreißig, Eiche, sehr aufrecht. Sie ging ihr Leben lang vor. Jetzt steht sie da wie jemand, dem mitten im Satz etwas eingefallen ist.",
+    "Der Schlüssel zum Kasten steckt sonst immer. Heute steckt er nicht."
+   ],
+   "wenn": [
+    "ereignis:uhr22",
+    "!ereignis:auktion22"
+   ],
+   "handgriffe": [
+    {
+     "id": "kasten22",
+     "text": "Den Kasten vorsichtig öffnen",
+     "zeilen": [
+      "„Entschuldigung“, sagst du, weil Herr Nachtweih von der Tür aus zusieht."
+     ],
+     "raetsel": "r_kasten22"
+    },
+    {
+     "id": "pendel22",
+     "text": "Hinter das Pendel leuchten",
+     "zeilen": [
+      "Zwischen Pendel und Rückwand klemmt ein runder Deckel aus Pappe. Darauf klebt eine Zahl: siebenundfünfzig. Von der Röhre, die dazugehört, ist nur noch eine Spur im Staub zu sehen.",
+      "Du nimmst den Deckel heraus. Die Uhr räuspert sich. Dann tickt sie weiter, als wäre nichts gewesen."
+     ],
+     "gibt": [
+      "f_deckel22"
+     ],
+     "wenn": [
+      "raetsel:r_kasten22"
+     ]
+    },
+    {
+     "id": "stellen22",
+     "text": "Die Zeiger nachstellen",
+     "zeilen": [
+      "„Lassen Sie“, sagt Herr Nachtweih leise. „Sie soll selbst entscheiden, ob sie das aufholt.“"
+     ],
+     "wenn": [
+      "f_deckel22"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "band22",
+   "ort": "am_mitschnitt",
+   "titel": "Das Tonband",
+   "text": [
+    "„Haus, Samstag, fünf bis sechs“, steht auf der Schachtel. Herr Nachtweih hat ein kleines Haus dazugemalt. Es lächelt."
+   ],
+   "wenn": [
+    "m_band22",
+    "!ereignis:auktion22"
+   ],
+   "handgriffe": [
+    {
+     "id": "hoeren22",
+     "text": "Viertel nach fünf suchen und zuhören",
+     "zeilen": [
+      "Schritte. Sie fangen weit rechts an, hinten beim Packraum."
+     ],
+     "raetsel": "r_schritte22"
+    }
+   ]
+  },
+  {
+   "id": "liste22",
+   "ort": "neben_dem_hammer",
+   "titel": "Die Liste",
+   "text": [
+    "„Wo waren Sie um Viertel nach fünf?“, steht oben. Und darunter, kleiner: „Falls ich das fragen darf.“"
+   ],
+   "wenn": [
+    "ereignis:uhr22",
+    "!ereignis:auktion22"
+   ],
+   "handgriffe": [
+    {
+     "id": "stellen_l22",
+     "text": "Alle an ihre Plätze stellen",
+     "zeilen": [
+      "Zwischen den Äpfeln und den Uhren muss er vorbeigekommen sein."
+     ],
+     "raetsel": "r_viertel22"
+    }
+   ]
+  },
+  {
+   "id": "blaetter22",
+   "ort": "an_den_schnittchen",
+   "titel": "Sechs Zeichnungen",
+   "text": [
+    "Sechs Leute, die warten. Und auf jedem Blatt der Eimer. Milo hat ihn sehr genau genommen, jedes Mal neu."
+   ],
+   "wenn": [
+    "m_bilder22",
+    "!ereignis:auktion22"
+   ],
+   "handgriffe": [
+    {
+     "id": "ordnen22",
+     "text": "In die richtige Reihenfolge legen",
+     "zeilen": [
+      "Uhrzeiten stehen keine dabei. Dafür tropft es."
+     ],
+     "raetsel": "r_blaetter22"
+    },
+    {
+     "id": "rand22",
+     "text": "Nur auf die Ränder sehen",
+     "zeilen": [
+      "Du schaust knapp an den Leuten vorbei. Auf dem ersten Blatt ist am Rand eine weiße Hand. Auf dem zweiten auch. Auf dem dritten, auf dem vierten.",
+      "Auf dem fünften Blatt ist der Rand leer.",
+      "Auf dem sechsten ist sie wieder da und hält einen Putzlappen."
+     ],
+     "gibt": [
+      "f_hand22"
+     ],
+     "wenn": [
+      "raetsel:r_blaetter22"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stroh22",
+   "ort": "im_packraum",
+   "titel": "Die Kiste mit dem Packstroh",
+   "text": [
+    "Decken, Gurte, ein Paar weiße Handschuhe zum Trocknen. Obenauf im Stroh liegen Papierstücke. Das Papier ist sehr alt. Die Risse sind von heute."
+   ],
+   "wenn": [
+    "f_luecke22",
+    "!ereignis:auktion22"
+   ],
+   "handgriffe": [
+    {
+     "id": "karte_g22",
+     "text": "Die Stücke zusammenlegen",
+     "zeilen": [
+      "Sie sind klein und steif, wie von einer Karte, die man in der Hand hält."
+     ],
+     "raetsel": "r_karte22"
+    },
+    {
+     "id": "dose22",
+     "text": "In die Brotdose sehen",
+     "zeilen": [
+      "Ein Apfel, eine Stulle, ein Zettel: „Danke, schmeckt.“ Er hat die Dose selbst gepackt. Er hat es sich auch selbst geschrieben."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "neben22",
+   "ort": "am_besucherbuch",
+   "titel": "Neben der Malerin stehen bleiben",
+   "text": [
+    "Im Besucherbuch steht unter Saal vier fast immer dasselbe: „Schön! Aber worüber?“"
+   ],
+   "wenn": [
+    "f_buch57_22",
+    "!f_titel22"
+   ],
+   "handgriffe": [
+    {
+     "id": "fragen22",
+     "text": "Noch einmal fragen",
+     "zeilen": [
+      "Sie nimmt den Apfel aus der Tasche und reibt ihn am Mantel. Weg geht sie nicht."
+     ],
+     "raetsel": "r_cosima22"
+    }
+   ]
+  },
+  {
+   "id": "hammer22",
+   "ort": "neben_dem_hammer",
+   "titel": "Neben dem Hammer",
+   "text": [
+    "Von hier sieht man alle Gesichter und die Rückseite vom Bild. Es ist ein bisschen wie auf einer Bühne. Man merkt, wer sich nur kratzt."
+   ],
+   "wenn": [
+    "ereignis:auktion22",
+    "!raetsel:r_gebote22"
+   ],
+   "handgriffe": [
+    {
+     "id": "bieten_g22",
+     "text": "„Fangen Sie an.“",
+     "zeilen": [
+      "Herr Zumbusch hebt den Hammer. „Meine Damen und Herren“, sagt er. „Dürfte ich anfangen?“"
+     ],
+     "raetsel": "r_gebote22"
+    }
+   ]
+  },
+  {
+   "id": "tuer22",
+   "ort": "am_bilderregal",
+   "titel": "Die Tür zum Hof",
+   "text": [
+    "Sie steht einen Spalt offen. Draußen raschelt es. Ein Lieferwagen geht auf und wieder zu."
+   ],
+   "wenn": [
+    "ereignis:weg22",
+    "!raetsel:r_folgen22"
+   ],
+   "handgriffe": [
+    {
+     "id": "hinterher22",
+     "text": "Warten und leise folgen",
+     "zeilen": [],
+     "raetsel": "r_folgen22"
+    }
+   ]
+  },
+  {
+   "id": "bank22",
+   "ort": "unter_dem_ahorn",
+   "titel": "Das freie Ende",
+   "text": [
+    "Eine Bank für zwei. Auf der anderen Seite sitzt ein Mann, der seit dreiundvierzig Jahren nicht gefragt werden will."
+   ],
+   "wenn": [
+    "ereignis:tor22",
+    "!raetsel:r_stille22"
+   ],
+   "handgriffe": [
+    {
+     "id": "setzen22",
+     "text": "Dich neben ihn setzen",
+     "zeilen": [],
+     "raetsel": "r_stille22"
+    }
+   ]
+  },
+  {
+   "id": "rand_s22",
+   "ort": "vor_dem_bild",
+   "titel": "Ohne Rahmen",
+   "text": [
+    "Frau Direktorin Blank hat unterschrieben, dass der Rahmen heruntergenommen werden darf. Diesmal hat sie es zweimal gelesen.",
+    "Fatma steht daneben und hält Leim, Pinsel und den Atem an."
+   ],
+   "wenn": [
+    "ereignis:roehre22",
+    "!raetsel:r_rand22"
+   ],
+   "handgriffe": [
+    {
+     "id": "anlegen22",
+     "text": "Den Rand anlegen",
+     "zeilen": [
+      "Es ist so still im Saal, dass man den Eimer hört. Auch der gibt sich Mühe."
+     ],
+     "raetsel": "r_rand22"
+    }
+   ]
+  }
+ ],
+ "gespraeche": [
+  {
+   "person": "nachtweih",
+   "gruss": [
+    "Herr Nachtweih trägt eine Sonnenbrille. Die Sonne scheint gar nicht. Es ist nur Tag, und das ist er nicht gewohnt.",
+    {
+     "wer": "nachtweih",
+     "text": "Guten Abend, Besuch. Ach nein. Guten … Wie sagt man um diese Zeit?"
+    },
+    {
+     "wer": "ich",
+     "text": "Guten Tag."
+    },
+    {
+     "wer": "nachtweih",
+     "text": "Guten Tag. Richtig. Das übe ich noch."
+    }
+   ],
+   "themen": [
+    {
+     "id": "nachtweih_tag22",
+     "frage": "Warum sind Sie am Tag hier?",
+     "zeilen": [
+      {
+       "wer": "nachtweih",
+       "text": "Wegen dem Dach. Die Eimer brauchen jemanden, den sie kennen. Da habe ich getauscht. Ich komme nur mit dem Licht nicht zurecht. Man sieht alles auf einmal!"
+      },
+      {
+       "wer": "nachtweih",
+       "text": "Nachts nehme ich die Taschenlampe und besuche jeden einzeln. Das ist viel höflicher."
+      },
+      {
+       "wer": "nachtweih",
+       "text": "Herr Zumbusch wartet hinten in Saal vier. Er hat mich gefragt, ob er Sie anrufen darf. Und danach, ob er mich das fragen durfte."
+      }
+     ],
+     "gibt": [
+      "f_lage22"
+     ]
+    },
+    {
+     "id": "nachtweih_saal_n22",
+     "frage": "Saal vier haben Sie mir im Winter gar nicht gezeigt.",
+     "zeilen": [
+      {
+       "wer": "nachtweih",
+       "text": "Nein. Da lachen sie. Wenn man da nachts um eins mit der Taschenlampe hineinleuchtet, dann lacht es zurück. Ich grüße immer nur von der Tür aus."
+      },
+      {
+       "wer": "nachtweih",
+       "text": "Durch die Uhren, durch Saal fünf und dann rechts. Wenn Sie anfangen zu lächeln, sind Sie da."
+      }
+     ]
+    },
+    {
+     "id": "nachtweih_dach22",
+     "frage": "Wie schlimm ist es mit dem Dach?",
+     "zeilen": [
+      {
+       "wer": "nachtweih",
+       "text": "Da ist ein Loch, so groß wie ein Klavier. Genau über dem fröhlichsten Bild im ganzen Haus. Bisher regnet es daneben."
+      },
+      {
+       "wer": "nachtweih",
+       "text": "Jetzt soll das Bild das Dach bezahlen. Es wurde nicht gefragt. Es hat aber auch nicht aufgehört zu lachen."
+      }
+     ]
+    },
+    {
+     "id": "nachtweih_heft_n22",
+     "frage": "Wie grüßen Sie das Bild in Saal vier?",
+     "zeilen": [
+      {
+       "wer": "nachtweih",
+       "text": "„Guten Abend, alle neun.“ So steht es im Heft. Das hat mein Vorgänger angefangen, der war sehr genau. Nur ein einziges Mal hat er sich verzählt."
+      },
+      {
+       "wer": "nachtweih",
+       "text": "Es liegt in meiner Stube, neben dem Tonband. Schauen Sie ruhig hinein. Es sind nur Grüße."
+      }
+     ],
+     "wenn": [
+      "f_zehn22"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "nachtweih",
+     "text": "Zeigen Sie es dem Eimer da vorn. Der ist neu, der interessiert sich noch für alles."
+    }
+   ],
+   "wenn": [
+    "!ereignis:uhr22"
+   ]
+  },
+  {
+   "person": "konstantin",
+   "gruss": [
+    "Herr Zumbusch steht hinter seinem Pult und hält ein Maßband von sich weg, als hätte es nach ihm geschnappt.",
+    {
+     "wer": "konstantin",
+     "text": "Guten Tag, zum Ersten. Danke, dass Sie kommen, zum Zweiten. Setzen Sie sich. Falls Sie möchten. Möchten Sie?"
+    }
+   ],
+   "themen": [
+    {
+     "id": "konstantin_fehlt22",
+     "frage": "Was heißt: nicht ganz da?",
+     "zeilen": [
+      {
+       "wer": "konstantin",
+       "text": "Im Vertrag steht: drei Meter zwanzig. Ich habe gemessen. Zwei Meter achtzig, zum Ersten. Zwei Meter achtzig, zum Zweiten. Beim dritten Mal habe ich mich hingesetzt."
+      },
+      {
+       "wer": "konstantin",
+       "text": "Früher hätte ich die Zahl geändert. Verkauft ist verkauft. Jetzt frage ich vorher. Das haben Sie mir eingebrockt, Sie und meine Tante."
+      },
+      {
+       "wer": "konstantin",
+       "text": "Stimmt das Maß nicht, gilt der Verkauf nicht. Dann gibt es kein Dach. Finden Sie vierzig Zentimeter, bevor es acht schlägt?"
+      },
+      {
+       "wer": "ich",
+       "text": "Zum Dritten."
+      },
+      "Er sieht aus, als würde er gern lächeln. Hinter ihm tun es neun Leute für ihn."
+     ],
+     "gibt": [
+      "f_auftrag22"
+     ]
+    },
+    {
+     "id": "konstantin_bild_k22",
+     "frage": "Was wissen Sie über das Bild?",
+     "zeilen": [
+      {
+       "wer": "konstantin",
+       "text": "„Alle lachen über“. Öl auf Leinwand. Cosima Rehbein hat es gemalt, vor dreiundvierzig Jahren. Eine Hochzeit im Mai. Worüber gelacht wird, steht nicht im Katalog."
+      },
+      {
+       "wer": "konstantin",
+       "text": "Das Brautpaar sitzt in der ersten Reihe. Die beiden bieten nicht mit. Sie möchten sich nur verabschieden."
+      }
+     ],
+     "wenn": [
+      "f_auftrag22"
+     ]
+    },
+    {
+     "id": "konstantin_tante22",
+     "frage": "Wie geht es Ihrer Tante?",
+     "zeilen": [
+      {
+       "wer": "konstantin",
+       "text": "Sie hat jeden Tag Besuch. Gestern hat sie mich nach meiner Meinung gefragt. Ich hatte gerade keine dabei."
+      }
+     ]
+    },
+    {
+     "id": "konstantin_traeger22",
+     "frage": "Wer ist der Herr mit den weißen Handschuhen?",
+     "zeilen": [
+      "Er dreht sich um. Er hat offenbar vergessen, dass dort jemand steht.",
+      {
+       "wer": "konstantin",
+       "text": "Ach so. Das ist nur der Träger. Von der Spedition. Herr Kamp, glaube ich. Er trägt seit Jahren für mich. Er spricht nicht. Das ist sehr angenehm."
+      }
+     ]
+    },
+    {
+     "id": "konstantin_lachen_k22",
+     "frage": "Worüber lachen die da, was meinen Sie?",
+     "zeilen": [
+      {
+       "wer": "konstantin",
+       "text": "Über mich. Ich habe heute früh den Hammer fallen lassen. Auf meinen Fuß, zum Ersten. Auf den anderen, zum Zweiten."
+      }
+     ],
+     "wenn": [
+      "f_eingang22"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "konstantin",
+     "text": "Dazu habe ich kein Gebot. Darf man das so sagen? Ich frage nur."
+    }
+   ],
+   "wenn": [
+    "!ereignis:uhr22"
+   ]
+  },
+  {
+   "person": "kamp",
+   "gruss": [
+    "Neben dem Bild steht ein breiter Mann in einem grauen Kittel, mit Mütze und weißen Handschuhen. Er steht so still, dass du ihn erst beim zweiten Hinsehen mitzählst.",
+    "Er nickt. Dann holt er einen Block aus der Tasche und schreibt: „Bitte nicht anlehnen.“"
+   ],
+   "themen": [
+    {
+     "id": "kamp_stumm22",
+     "frage": "Sprechen Sie nicht?",
+     "zeilen": [
+      "„Selten“, schreibt er. Er überlegt, streicht es durch und schreibt darunter: „Nie.“"
+     ]
+    },
+    {
+     "id": "kamp_kennen22",
+     "frage": "Kennen Sie das Bild?",
+     "zeilen": [
+      "Er schreibt lange. Dann reißt er das Blatt ab, steckt es ein und schreibt ein neues. Darauf steht: „Ich hab es hereingetragen.“"
+     ]
+    },
+    {
+     "id": "kamp_schwer22",
+     "frage": "Ist es schwer?",
+     "zeilen": [
+      "„Rechts zu leicht“, schreibt er. Dann sieht er seinen eigenen Satz an, als hätte ihn jemand anders geschrieben."
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_jemand22"
+     ],
+     "zeilen": [
+      "Er liest sehr langsam. Dann schreibt er: „Bitte nicht anlehnen.“ Du lehnst gar nicht."
+     ]
+    }
+   ],
+   "nichts": [
+    "Er blättert eine Seite zurück und hält sie dir hin. „Bitte nicht anlehnen.“"
+   ],
+   "wenn": [
+    "!ereignis:uhr22"
+   ]
+  },
+  {
+   "person": "blank",
+   "gruss": [
+    "Frau Direktorin Blank unterschreibt etwas. Dann unterschreibt sie etwas anderes. Dann sieht sie dich an und sucht nach der gestrichelten Linie.",
+    {
+     "wer": "blank",
+     "text": "Ja, genehmigt. Worum geht es?"
+    }
+   ],
+   "themen": [
+    {
+     "id": "blank_buch_b22",
+     "frage": "Dürfte ich ins Eingangsbuch sehen?",
+     "zeilen": [
+      {
+       "wer": "blank",
+       "text": "Selbstverständlich. Es liegt drüben auf dem Sekretär. Mein Vorgänger hat es geführt. Er war sehr sparsam mit Tinte. Und mit Auskünften."
+      }
+     ],
+     "gibt": [
+      "m_buch22"
+     ],
+     "wenn": [
+      "f_rahmen22"
+     ]
+    },
+    {
+     "id": "blank_verkauf_b22",
+     "frage": "Fällt es Ihnen schwer, das Bild herzugeben?",
+     "zeilen": [
+      {
+       "wer": "blank",
+       "text": "Ich habe jeden Mittag davor gegessen. Man ist in Gesellschaft und muss nichts sagen. Ich habe den Vertrag dreimal unterschreiben müssen, bis es ging."
+      }
+     ]
+    },
+    {
+     "id": "blank_lesen_b22",
+     "frage": "Lesen Sie, was Sie unterschreiben?",
+     "zeilen": [
+      {
+       "wer": "blank",
+       "text": "Früher. Da war ich im März noch nicht mit dem Januar fertig. Jetzt lese ich den ersten Satz. Die meisten Leute meinen es gut. Im ersten Satz."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "blank",
+     "text": "Soll ich das unterschreiben?"
+    }
+   ],
+   "wenn": [
+    "!ereignis:uhr22"
+   ]
+  },
+  {
+   "person": "renate",
+   "gruss": [
+    "Frau Oswald hält ihre Handtasche auf dem Schoß wie eine Fahrkarte. Auf dem Bild trägt sie Weiß und lacht am lautesten.",
+    {
+     "wer": "renate",
+     "text": "Ja, das bin ich. Das glaubt mir immer keiner."
+    }
+   ],
+   "themen": [
+    {
+     "id": "renate_schleier22",
+     "frage": "Worüber lachen Sie da?",
+     "zeilen": [
+      {
+       "wer": "renate",
+       "text": "Ich lache nur mit. Die anderen lachen über mich. Sehen Sie den Schleier? Der hängt in der Torte. Gesagt hat es mir keiner. Den ganzen Tag nicht."
+      },
+      {
+       "wer": "renate",
+       "text": "Dreiundvierzig Jahre ist das her. Und wenn irgendwo jemand lacht, fasse ich mir heute noch an den Kopf."
+      }
+     ],
+     "gibt": [
+      "m_schleier22"
+     ]
+    },
+    {
+     "id": "renate_tag_r22",
+     "frage": "War es ein schöner Tag?",
+     "zeilen": [
+      {
+       "wer": "renate",
+       "text": "Bis halb vier."
+      },
+      "Sie sieht zum rechten Ende vom Bild. Nur kurz. Dann sieht sie wieder ihre Handtasche an."
+     ]
+    },
+    {
+     "id": "renate_geschenk22",
+     "frage": "Möchten Sie es nicht selbst behalten?",
+     "zeilen": [
+      {
+       "wer": "renate",
+       "text": "Es war einmal ein Geschenk für uns. Wir haben es hier zum ersten Mal gesehen, an der Wand, mit einem Schild daran. Da holt man es nicht mehr herunter."
+      }
+     ]
+    },
+    {
+     "id": "renate_zehnter22",
+     "frage": "Für wen war der zehnte Teller?",
+     "zeilen": [
+      "Sie macht die Handtasche auf. Sie macht sie wieder zu.",
+      {
+       "wer": "renate",
+       "text": "Für meinen Bruder. Ansgar. Er war neunzehn, und er sollte die Rede halten. Sechs Wochen hat er geübt. Er ist aufgestanden, mit seinem Kärtchen, und hat gesagt: „Ich wünsche euch, dass …“"
+      },
+      {
+       "wer": "renate",
+       "text": "Und da haben alle gelacht. Ich auch. Als ich mich wieder umgedreht habe, war sein Stuhl leer, und das Gartentor stand offen."
+      },
+      {
+       "wer": "ich",
+       "text": "Worüber haben Sie gelacht?"
+      },
+      {
+       "wer": "renate",
+       "text": "Das ist es ja. Ich weiß es nicht mehr. Ich denke seit dreiundvierzig Jahren darüber nach. Ich weiß nur noch: Ich hab gelacht, und dann war er weg."
+      },
+      {
+       "wer": "renate",
+       "text": "Ich hab ihn gesucht. In jedem Telefonbuch. Es gibt elf Haferkamps im Land, und keiner davon ist meiner."
+      },
+      {
+       "wer": "renate",
+       "text": "Auf dem Bild war er nie. Cosima hat ihn weggelassen, weil er weggelaufen ist. Seitdem reden wir nicht mehr. Fragen Sie die Malerin, warum. Ich frage sie nicht."
+      }
+     ],
+     "gibt": [
+      "f_ansgar22"
+     ],
+     "wenn": [
+      "f_jemand22"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "renate",
+     "text": "Das hat bestimmt eine Bedeutung. Ich komme nur gerade nicht darauf."
+    }
+   ],
+   "wenn": [
+    "!ereignis:uhr22"
+   ]
+  },
+  {
+   "person": "gisbert",
+   "gruss": [
+    "Herr Oswald trägt die Fliege von damals. Man sieht ihr an, dass sie seitdem nicht mehr aufgemacht wurde.",
+    {
+     "wer": "gisbert",
+     "text": "Guten Tag. Ich bin der Bräutigam. Also, ich war es. Nein. Ich bin es noch."
+    }
+   ],
+   "themen": [
+    {
+     "id": "gisbert_vielleicht22",
+     "frage": "Worüber lachen alle?",
+     "zeilen": [
+      {
+       "wer": "gisbert",
+       "text": "Über mich. Der Standesbeamte hat gefragt, ob ich will. Und ich hab gesagt: „Vielleicht.“"
+      },
+      {
+       "wer": "gisbert",
+       "text": "Ich war aufgeregt! Ich wollte höflich sein. Er hat dreimal nachgefragt. Und beim Essen haben sie es dann noch einmal erzählt. Mit verteilten Rollen."
+      }
+     ],
+     "gibt": [
+      "m_vielleicht22"
+     ]
+    },
+    {
+     "id": "gisbert_kaffee22",
+     "frage": "Und wie ist es ausgegangen?",
+     "zeilen": [
+      {
+       "wer": "gisbert",
+       "text": "Dreiundvierzig Jahre. Sie fragt mich jeden Morgen, ob ich Kaffee will. Raten Sie, was ich sage."
+      }
+     ]
+    },
+    {
+     "id": "gisbert_schwager22",
+     "frage": "Was wissen Sie über Ansgar?",
+     "zeilen": [
+      {
+       "wer": "gisbert",
+       "text": "Ein feiner Kerl. Er hat mir beim Umzug das Klavier hochgetragen. Allein. Ich hab von dem Ganzen gar nichts mitbekommen. Ich hab gerade woanders hingesehen."
+      }
+     ],
+     "wenn": [
+      "f_ansgar22"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "gisbert",
+     "text": "Vielleicht."
+    }
+   ],
+   "wenn": [
+    "!ereignis:uhr22"
+   ]
+  },
+  {
+   "person": "edda",
+   "gruss": [
+    "Tante Edda fächelt sich Luft zu. Im Saal sind es zwölf Grad, und über der Leiter ist der Himmel offen.",
+    {
+     "wer": "edda",
+     "text": "Kindchen, zieht es hier? Ich hätte es gern noch etwas zugiger."
+    }
+   ],
+   "themen": [
+    {
+     "id": "edda_lied22",
+     "frage": "Worüber lachen alle auf dem Bild?",
+     "zeilen": [
+      {
+       "wer": "edda",
+       "text": "Über mich natürlich. Ich habe gesungen. „Das Reh am Bach“, alle vier Strophen. Bei der dritten haben sie Tränen gelacht. Dabei stirbt es da gar nicht."
+      },
+      {
+       "wer": "edda",
+       "text": "Seitdem singe ich nur noch beim Kartoffelschälen. Kartoffeln sind ein sehr anständiges Publikum."
+      }
+     ],
+     "gibt": [
+      "m_lied22"
+     ]
+    },
+    {
+     "id": "edda_erinnern22",
+     "frage": "Ist sonst noch etwas passiert an dem Tag?",
+     "zeilen": [
+      {
+       "wer": "edda",
+       "text": "Bestimmt. Auf einer Hochzeit passiert alles Mögliche. Aber man behält ja immer nur das, was einem selbst peinlich war."
+      }
+     ]
+    },
+    {
+     "id": "edda_familie22",
+     "frage": "Gehören Sie zur Braut oder zum Bräutigam?",
+     "zeilen": [
+      {
+       "wer": "edda",
+       "text": "Zur Braut. Ich bin eine Haferkamp. Davon hatten wir früher einen ganzen Tisch voll. Heute gibt es noch Renate und mich. Und …"
+      },
+      "Der Fächer klappt zu.",
+      {
+       "wer": "edda",
+       "text": "Und mich."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_ansgar22"
+     ],
+     "zeilen": [
+      {
+       "wer": "edda",
+       "text": "Er hat im Kohlenkeller geübt, damit es keiner hört. Wir haben ihn alle gehört. Jeden Abend: „Ich wünsche euch, dass.“ Er hatte so eine schöne Stimme. Wie ein Brummkreisel."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "edda",
+     "text": "Hübsch. Kann man das falten? Ich bräuchte noch einen Fächer für links."
+    }
+   ],
+   "wenn": [
+    "!ereignis:uhr22"
+   ]
+  },
+  {
+   "person": "siebenhaar",
+   "gruss": [
+    "Der Professor hat ein dickes Buch auf den Knien. Es ist von ihm. Er liest es offenbar gern.",
+    {
+     "wer": "siebenhaar",
+     "text": "Sie stehen vor dem offensten Titel der neueren Malerei. Ich habe dreihundertzwölf Seiten darüber geschrieben."
+    }
+   ],
+   "themen": [
+    {
+     "id": "siebenhaar_welt22",
+     "frage": "Und worüber lachen die Leute?",
+     "zeilen": [
+      {
+       "wer": "siebenhaar",
+       "text": "Über nichts! Das ist ja das Großartige. „Alle lachen über“, und dann: der Abgrund. Das offene Ende als Zustand der Welt!"
+      }
+     ],
+     "gibt": [
+      "m_welt22"
+     ]
+    },
+    {
+     "id": "siebenhaar_malerin_s22",
+     "frage": "Haben Sie die Malerin einmal gefragt?",
+     "zeilen": [
+      {
+       "wer": "siebenhaar",
+       "text": "Selbstverständlich nicht. Man fragt doch nicht den, der es gemalt hat. Der ist ja nicht neutral."
+      }
+     ]
+    },
+    {
+     "id": "siebenhaar_seite22",
+     "frage": "Was steht auf Seite dreihundertzwölf?",
+     "zeilen": [
+      {
+       "wer": "siebenhaar",
+       "text": "„Man müsste einmal nachmessen.“ Das war als kleiner Scherz gedacht."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_rahmen22"
+     ],
+     "zeilen": [
+      {
+       "wer": "siebenhaar",
+       "text": "Abgeschnitten? Dann wäre ja das Offene … Nein. Nein, das fände ich sehr unhöflich von dem Bild."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "siebenhaar",
+     "text": "Dazu verweise ich auf Kapitel neun. Und auf die Fußnoten. Vor allem auf die Fußnoten."
+    }
+   ],
+   "wenn": [
+    "!ereignis:uhr22"
+   ]
+  },
+  {
+   "person": "zobel",
+   "gruss": [
+    "Frau Zobel hält eine Hand vor das Telefon. „Schadensabteilung“, flüstert sie. „Eine Badewanne ist durch die Decke gekommen. Zu Besuch.“",
+    {
+     "wer": "zobel",
+     "text": "Ich soll etwas Heiteres kaufen. Für den Flur, in dem die Leute warten, denen etwas kaputtgegangen ist."
+    }
+   ],
+   "themen": [
+    {
+     "id": "zobel_versichert22",
+     "frage": "Worüber lachen die auf dem Bild, was meinen Sie?",
+     "zeilen": [
+      {
+       "wer": "zobel",
+       "text": "Über einen, der nicht versichert war. So sieht das bei uns auch immer aus. Nur sitzt der, über den gelacht wird, sonst mit am Tisch."
+      }
+     ],
+     "gibt": [
+      "m_preis22"
+     ]
+    },
+    {
+     "id": "zobel_bieten22",
+     "frage": "Wie viel wollen Sie bieten?",
+     "zeilen": [
+      {
+       "wer": "zobel",
+       "text": "Das sage ich nicht. Wir sind eine Versicherung. Wir zahlen nie gern. Aber heute hätten wir Lust."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "zobel",
+     "text": "Ist das ein Schaden? Nein? Dann bin ich nicht zuständig."
+    }
+   ],
+   "wenn": [
+    "!ereignis:uhr22"
+   ]
+  },
+  {
+   "person": "milo",
+   "gruss": [
+    "Milo sitzt auf der untersten Stufe der Leiter und zeichnet. Ab und zu macht es im Eimer neben ihm „Plitsch“. Er malt es jedes Mal dazu.",
+    {
+     "wer": "milo",
+     "text": "Hausaufgabe. „Zeichne Menschen, die warten.“ Hier ist es super. Hier warten alle."
+    }
+   ],
+   "themen": [
+    {
+     "id": "milo_bild_m22",
+     "frage": "Wie findest du das Bild?",
+     "zeilen": [
+      {
+       "wer": "milo",
+       "text": "Schön. Aber gemein. Als wenn man in eine Klasse kommt, und alle lachen. Und keiner sagt, warum."
+      }
+     ]
+    },
+    {
+     "id": "milo_zeichnen22",
+     "frage": "Darf ich mal sehen?",
+     "zeilen": [
+      {
+       "wer": "milo",
+       "text": "Wenn alle fertig sind. Die Leute wackeln so. Nur der Mann mit den Handschuhen nicht. Den hätte ich gern gemalt. Der geht aber immer aus dem Bild."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "milo",
+     "text": "Ich glaub, das müssen Sie einem Großen zeigen."
+    }
+   ],
+   "wenn": [
+    "!ereignis:milo22"
+   ]
+  },
+  {
+   "person": "milo",
+   "gruss": [
+    {
+     "wer": "milo",
+     "text": "Haben Sie schon geguckt, wohin die gucken?"
+    }
+   ],
+   "themen": [
+    {
+     "id": "milo_kessler22",
+     "frage": "Wie bist du darauf gekommen?",
+     "zeilen": [
+      {
+       "wer": "milo",
+       "text": "Herr Kessler sagt, man soll nicht immer dahin schauen, wo alle hinschauen. Sondern dahin, wo die hinschauen, die auf dem Bild sind. Oder so. Er sagt das kürzer."
+      }
+     ]
+    },
+    {
+     "id": "milo_mama22",
+     "frage": "Weiß deine Mutter, dass du hier bist?",
+     "zeilen": [
+      {
+       "wer": "milo",
+       "text": "Ja. Der Zettel für Hamburg liegt immer noch neben dem Zucker. Wir nehmen beide keinen Zucker mehr."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_ansgar22"
+     ],
+     "zeilen": [
+      {
+       "wer": "milo",
+       "text": "Der ist einfach aufgestanden und gegangen? Und keiner ist hinterher?"
+      },
+      "Er zeichnet eine Weile gar nichts."
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "milo",
+     "text": "Das sagt mir nichts. Aber ich male es mal auf."
+    }
+   ],
+   "wenn": [
+    "ereignis:milo22",
+    "!ereignis:uhr22"
+   ],
+   "id": "milo#2"
+  },
+  {
+   "person": "cosima",
+   "gruss": [
+    "Eine kleine Frau mit einem Pinsel hinter dem Ohr und einem Apfel in der Manteltasche. Sie sieht zur Tür mit den Uhren wie zu einer Treppe, auf der sie einmal gefallen ist.",
+    {
+     "wer": "cosima",
+     "text": "Bis hierher und keinen Schritt weiter. Ich will nur wissen, wer es kauft."
+    }
+   ],
+   "themen": [
+    {
+     "id": "cosima_aepfel22",
+     "frage": "Sind die Äpfel von Ihnen?",
+     "zeilen": [
+      {
+       "wer": "cosima",
+       "text": "Jeden Oktober einen. Dreiundvierzig Stück. Mit Leuten bin ich fertig. Leute gehen weg. Äpfel gehen nicht weg."
+      }
+     ]
+    },
+    {
+     "id": "cosima_rand_c22",
+     "frage": "Ihr Bild war einmal vierzig Zentimeter breiter.",
+     "zeilen": [
+      {
+       "wer": "cosima",
+       "text": "Das müssen Sie mir nicht sagen. Ich hab’s gemalt."
+      },
+      {
+       "wer": "cosima",
+       "text": "Mein Hochzeitsgeschenk war das. Der alte Direktor hat es sich vorher ausgeliehen. „Nur bis Montag.“ Und bei der Eröffnung stehe ich davor, und Ansgar fehlt. Und das hinter ihm auch."
+      },
+      {
+       "wer": "ich",
+       "text": "Haben Sie gefragt, warum?"
+      },
+      {
+       "wer": "cosima",
+       "text": "Wen denn? Renate stand daneben und hat kein Wort gesagt. Da wusste ich Bescheid. Er ist ihr weggelaufen, also hat sie ihn abschneiden lassen."
+      }
+     ],
+     "gibt": [
+      "f_cosima22"
+     ]
+    },
+    {
+     "id": "cosima_hinter22",
+     "frage": "Was war denn hinter ihm?",
+     "zeilen": [
+      {
+       "wer": "cosima",
+       "text": "Das, worüber sie lachen. Fragen Sie die Braut. Die war dabei."
+      }
+     ],
+     "wenn": [
+      "f_cosima22"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_ansgar22"
+     ],
+     "zeilen": [
+      {
+       "wer": "cosima",
+       "text": "Weggelassen? Ich? Das hat sie gesagt? Ich lasse keinen weg. Ich hab den Jungen gemalt, bis auf den letzten Knopf. Vierzig Zentimeter hat er gebraucht, mit Ellbogen. Sie hat ihn abschneiden lassen!"
+      }
+     ],
+     "gibt": [
+      "f_cosima22"
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "cosima",
+     "text": "Ist es ein Apfel? Dann interessiert es mich nicht."
+    }
+   ],
+   "wenn": [
+    "ereignis:cosima22",
+    "!ereignis:uhr22"
+   ]
+  },
+  {
+   "person": "fatma",
+   "gruss": [
+    "Fatma hat die Schraube, zwei Fäden und das Buch vor sich hingelegt, als wollte sie daraus kochen.",
+    {
+     "wer": "fatma",
+     "text": "Den Schnitt kenn ich. Kein Zittern, kein Haken, und danach noch schön abgeklebt. So arbeitet nur eine Firma."
+    }
+   ],
+   "themen": [
+    {
+     "id": "fatma_buch22",
+     "frage": "Das Kontor?",
+     "zeilen": [
+      {
+       "wer": "fatma",
+       "text": "Buch siebenundfünfzig, dritte Woche im Oktober. Ich hab im Zug schon mal geblättert. Da, lies selbst, Schatz."
+      },
+      "Drei Spalten. Und rechts eine Reihe winziger Löcher, wo einmal die vierte war."
+     ],
+     "gibt": [
+      "f_buch57_22"
+     ]
+    },
+    {
+     "id": "fatma_warum_f22",
+     "frage": "Warum schneidet man jemanden aus einem Bild?",
+     "zeilen": [
+      {
+       "wer": "fatma",
+       "text": "Weil einer drum bittet. Das Kontor hat nie von selbst angefangen. Das ist ja das Blöde daran. Man kann nicht mal richtig böse sein."
+      }
+     ],
+     "wenn": [
+      "f_buch57_22"
+     ]
+    },
+    {
+     "id": "fatma_heil22",
+     "frage": "Kannst du es wieder ganz machen?",
+     "zeilen": [
+      {
+       "wer": "fatma",
+       "text": "Gib mir den Rand und eine Stunde. Dann siehst du die Naht nur noch, wenn du weißt, dass da eine ist."
+      }
+     ],
+     "wenn": [
+      "f_buch57_22"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_karte22"
+     ],
+     "zeilen": [
+      {
+       "wer": "fatma",
+       "text": "Das Papier ist weich wie ein Taschentuch. Das hat jemand nicht gelesen, das hat jemand festgehalten."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "f_zettel22"
+     ],
+     "zeilen": [
+      {
+       "wer": "fatma",
+       "text": "Die unterschreibt ja wirklich alles! Leg ihr mal meine Steuer hin."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "fatma",
+     "text": "Schön, Schatz. Und wo kleb ich das hin?"
+    }
+   ],
+   "wenn": [
+    "ereignis:uhr22",
+    "!ereignis:auktion22"
+   ]
+  },
+  {
+   "person": "blank",
+   "gruss": [
+    "Frau Direktorin Blank hat eine neue Patrone im Füller. Man merkt es an der Stimmung im Raum.",
+    {
+     "wer": "blank",
+     "text": "Genehmigt. Ach, Sie sind es noch einmal."
+    }
+   ],
+   "themen": [
+    {
+     "id": "blank_ganz_b22",
+     "frage": "Stand auf dem Zettel noch mehr?",
+     "zeilen": [
+      {
+       "wer": "blank",
+       "text": "Das kann gut sein. Der erste Satz war jedenfalls einwandfrei."
+      }
+     ],
+     "wenn": [
+      "m_blank22"
+     ]
+    },
+    {
+     "id": "blank_rahmen_b22",
+     "frage": "Wenn wir den Rand finden: Darf der Rahmen herunter?",
+     "zeilen": [
+      {
+       "wer": "blank",
+       "text": "Das möchte ich lesen, bevor ich es unterschreibe."
+      },
+      "Sie sieht selbst ein bisschen erschrocken aus. Dann liest sie, Wort für Wort, und unterschreibt langsam."
+     ],
+     "wenn": [
+      "f_buch57_22"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_zettel22"
+     ],
+     "zeilen": [
+      {
+       "wer": "blank",
+       "text": "Das ist meine Unterschrift. Sie ist sogar besonders gut gelungen."
+      },
+      {
+       "wer": "ich",
+       "text": "Wer hat Ihnen den Zettel gebracht?"
+      },
+      {
+       "wer": "blank",
+       "text": "Niemand. Er lag da, und dann war er unterschrieben. Hier war den ganzen Nachmittag kein Mensch. Nur der Träger, wegen einer Decke."
+      }
+     ],
+     "gibt": [
+      "m_blank22"
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "blank",
+     "text": "Ich unterschreibe es gern. Ich weiß nur nicht, wofür."
+    }
+   ],
+   "wenn": [
+    "ereignis:uhr22",
+    "!ereignis:auktion22"
+   ],
+   "id": "blank#2"
+  },
+  {
+   "person": "nachtweih",
+   "gruss": [
+    "Herr Nachtweih steht ein bisschen schief da, damit er in die Halle sehen und zugleich zu den Uhren hören kann.",
+    {
+     "wer": "nachtweih",
+     "text": "Ich habe mich bei ihr entschuldigt. Ich weiß nur noch nicht, wofür."
+    }
+   ],
+   "themen": [
+    {
+     "id": "nachtweih_schluessel22",
+     "frage": "Wo ist der Schlüssel zum Uhrenkasten?",
+     "zeilen": [
+      {
+       "wer": "nachtweih",
+       "text": "Der steckt sonst immer. Ich bin gleich in die Stube gelaufen und wollte den zweiten holen. Als ich wiederkam, war alles wie vorher. Kein Mensch da."
+      },
+      {
+       "wer": "nachtweih",
+       "text": "Doch, der Träger. Mit einer Decke, zusammengerollt. Er hat mir die Tür aufgehalten."
+      }
+     ]
+    },
+    {
+     "id": "nachtweih_band_n22",
+     "frage": "Haben Sie um Viertel nach fünf etwas gehört?",
+     "zeilen": [
+      {
+       "wer": "nachtweih",
+       "text": "Ich? Nein. Aber mein Tonband. Seit dem Winter nehme ich jeden Tag eine Stunde das Haus auf. Für später, falls es einmal ganz still wird."
+      },
+      {
+       "wer": "nachtweih",
+       "text": "Von fünf bis sechs, in der Stube. Hören Sie ruhig hinein. Es sind meistens nur Schritte und ich."
+      }
+     ],
+     "gibt": [
+      "m_band22"
+     ],
+     "wenn": [
+      "f_deckel22"
+     ]
+    },
+    {
+     "id": "nachtweih_dunkel22",
+     "frage": "Ist es Ihnen jetzt dunkel genug?",
+     "zeilen": [
+      {
+       "wer": "nachtweih",
+       "text": "Es wird. Noch eine halbe Stunde, dann bin ich wieder ganz ich."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_buch57_22"
+     ],
+     "zeilen": [
+      {
+       "wer": "nachtweih",
+       "text": "Die ganze Zeit? Bei den Kartenröhren? Ich habe die Nummer siebenundfünfzig jeden Abend gegrüßt. Sie hätte doch etwas sagen können."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "nachtweih",
+     "text": "Das ist nicht aus diesem Haus. Ich hätte es begrüßt."
+    }
+   ],
+   "wenn": [
+    "ereignis:uhr22",
+    "!ereignis:auktion22"
+   ],
+   "id": "nachtweih#2"
+  },
+  {
+   "person": "konstantin",
+   "gruss": [
+    "Herr Zumbusch hat zwölf Leute hintereinander etwas gefragt. Er sieht aus wie nach einem Umzug.",
+    {
+     "wer": "konstantin",
+     "text": "Eine Liste, zum Ersten. Alle haben geantwortet, zum Zweiten. Es hat sogar jemand Bitte gesagt."
+    }
+   ],
+   "themen": [
+    {
+     "id": "konstantin_zeit22",
+     "frage": "Wie viel Zeit haben wir noch?",
+     "zeilen": [
+      {
+       "wer": "konstantin",
+       "text": "Bis acht. Ich kann nur bis drei zählen, aber die Uhr zählt weiter."
+      }
+     ]
+    },
+    {
+     "id": "konstantin_sonst22",
+     "frage": "Was machen Sie, wenn der Rand nicht auftaucht?",
+     "zeilen": [
+      {
+       "wer": "konstantin",
+       "text": "Dann sage ich, wie es ist. Früher hätte ich den Satz einfach etwas früher aufgehört."
+      }
+     ]
+    },
+    {
+     "id": "konstantin_bereit22",
+     "frage": "Es kann losgehen.",
+     "zeilen": [
+      {
+       "wer": "konstantin",
+       "text": "Haben Sie die vierzig Zentimeter?"
+      },
+      {
+       "wer": "ich",
+       "text": "Ich weiß, wer sie hat. Rufen Sie alle zusammen."
+      }
+     ],
+     "gibt": [
+      "m_acht22"
+     ],
+     "wenn": [
+      "f_kamp22",
+      "f_keine22",
+      "f_schritte22",
+      "f_karte22",
+      "f_deckel22",
+      "m_blank22"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_deckel22"
+     ],
+     "zeilen": [
+      {
+       "wer": "konstantin",
+       "text": "In der Uhr! Das ist kein Diebstahl. Das ist eine Zwischenablage."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "f_zettel22"
+     ],
+     "zeilen": [
+      {
+       "wer": "konstantin",
+       "text": "Meine Verträge hat sie auch so unterschrieben. Ich lese ihr seitdem den zweiten Satz laut vor."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "konstantin",
+     "text": "Dazu habe ich niemanden gefragt. Soll ich?"
+    }
+   ],
+   "wenn": [
+    "ereignis:uhr22",
+    "!ereignis:auktion22"
+   ],
+   "id": "konstantin#2"
+  },
+  {
+   "person": "milo",
+   "gruss": [
+    {
+     "wer": "milo",
+     "text": "Der Eimer war voll. Ich hab ihn mit Frau Oswald ausgeleert. Sie kann super wischen."
+    }
+   ],
+   "themen": [
+    {
+     "id": "milo_fertig22",
+     "frage": "Sind deine Zeichnungen fertig?",
+     "zeilen": [
+      {
+       "wer": "milo",
+       "text": "Alle sechs. Liegen da hinten, bei den Broten. Sie sind nur durcheinander. Und eine ist auf den Käse gefallen."
+      }
+     ],
+     "gibt": [
+      "m_bilder22"
+     ]
+    },
+    {
+     "id": "milo_niemand_m22",
+     "frage": "War um Viertel nach fünf jemand im Saal, der nicht hierhergehört?",
+     "zeilen": [
+      {
+       "wer": "milo",
+       "text": "Nö. Bloß einer weniger. Glaub ich. Es war auf einmal so viel Platz."
+      }
+     ]
+    },
+    {
+     "id": "milo_foto22",
+     "frage": "Woran denkst du?",
+     "zeilen": [
+      {
+       "wer": "milo",
+       "text": "Auf Mamas altem Foto ist am Rand auch so was. Ein Ärmel. Ein blauer. Von vor mir."
+      },
+      {
+       "wer": "milo",
+       "text": "Ich hab immer gedacht, da ist einer zufällig vorbeigelaufen."
+      }
+     ],
+     "wenn": [
+      "f_hand22"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_deckel22"
+     ],
+     "zeilen": [
+      {
+       "wer": "milo",
+       "text": "Im Uhrkasten! Da hätt ich’s auch versteckt. Da guckt man nur aufs Zifferblatt."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "milo",
+     "text": "Hm."
+    },
+    "Er malt es trotzdem ab."
+   ],
+   "wenn": [
+    "ereignis:uhr22",
+    "!ereignis:auktion22"
+   ],
+   "id": "milo#3"
+  },
+  {
+   "person": "cosima",
+   "gruss": [
+    {
+     "wer": "cosima",
+     "text": "Der Eimer hier hat Talent. Hören Sie? Immer auf die Zwei."
+    }
+   ],
+   "themen": [
+    {
+     "id": "cosima_zurueck22",
+     "frage": "Warum kommen Sie nicht mit in Saal vier?",
+     "zeilen": [
+      {
+       "wer": "cosima",
+       "text": "Weil ich weiß, was fehlt. Wenn man es weiß, sieht man nur noch das."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_karte22"
+     ],
+     "zeilen": [
+      "Sie liest es und dreht sich zu den Äpfeln um. Es dauert, bis sie sich wieder zurückdreht.",
+      {
+       "wer": "cosima",
+       "text": "Die hatte er in der Hand. Ich hab sie gemalt. Mit Eselsohr."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "cosima",
+     "text": "Hängen Sie es zu den Äpfeln."
+    }
+   ],
+   "wenn": [
+    "ereignis:uhr22",
+    "!ereignis:beide22"
+   ],
+   "id": "cosima#2"
+  },
+  {
+   "person": "renate",
+   "gruss": [
+    {
+     "wer": "renate",
+     "text": "Ich höre sie bis hierher. Sie hat immer noch diese Stimme."
+    }
+   ],
+   "themen": [
+    {
+     "id": "renate_gemalt22",
+     "frage": "Cosima hat Ihren Bruder gemalt.",
+     "zeilen": [
+      {
+       "wer": "renate",
+       "text": "Sie hat was?"
+      },
+      {
+       "wer": "ich",
+       "text": "Bis auf den letzten Knopf. Sie glaubt, Sie haben ihn abschneiden lassen."
+      },
+      "Renate Oswald steht auf. Die Handtasche lässt sie liegen. Das hat ihr Mann in dreiundvierzig Jahren noch nie gesehen."
+     ],
+     "gibt": [
+      "m_gemalt22"
+     ],
+     "wenn": [
+      "f_titel22"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_karte22"
+     ],
+     "zeilen": [
+      "Sie streicht mit dem Finger über das letzte Wort.",
+      {
+       "wer": "renate",
+       "text": "Das ist seine Schrift. Woher haben Sie das? Die hatte er doch in der Hand!"
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "renate",
+     "text": "Entschuldigung. Ich höre gerade in die Halle."
+    }
+   ],
+   "wenn": [
+    "ereignis:uhr22",
+    "!ereignis:beide22"
+   ],
+   "id": "renate#2"
+  },
+  {
+   "person": "gisbert",
+   "gruss": [
+    {
+     "wer": "gisbert",
+     "text": "Ich hab ihr den Platz freigehalten. Falls sie wiederkommt. Vielleicht bringt sie ja jemanden mit."
+    }
+   ],
+   "themen": [
+    {
+     "id": "gisbert_gesehen22",
+     "frage": "Sie sehen auf dem Bild als Einziger woandershin.",
+     "zeilen": [
+      "Er rückt die Fliege gerade. Sie war schon gerade.",
+      {
+       "wer": "gisbert",
+       "text": "Ja. Ich hatte da etwas Besseres."
+      }
+     ],
+     "wenn": [
+      "f_blicke22"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "gisbert",
+     "text": "Vielleicht. Vielleicht auch nicht."
+    }
+   ],
+   "wenn": [
+    "ereignis:uhr22",
+    "!ereignis:auktion22"
+   ],
+   "id": "gisbert#2"
+  },
+  {
+   "person": "edda",
+   "gruss": [
+    {
+     "wer": "edda",
+     "text": "Ein Gurkenbrot fehlt. Ich sage nicht, wer es war. Ich sage nur, es war sehr gut."
+    }
+   ],
+   "themen": [
+    {
+     "id": "edda_stemmler22",
+     "frage": "Was hat Ansgar gemacht, bevor er wegging?",
+     "zeilen": [
+      {
+       "wer": "edda",
+       "text": "Getragen hat er. Schon mit sechzehn. Er konnte einen Schrank die Treppe hinauftragen, als wäre der Schrank müde und er nicht."
+      }
+     ],
+     "wenn": [
+      "f_karte22"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "edda",
+     "text": "Fragen Sie das Publikum."
+    }
+   ],
+   "wenn": [
+    "ereignis:uhr22",
+    "!ereignis:auktion22"
+   ],
+   "id": "edda#2"
+  },
+  {
+   "person": "siebenhaar",
+   "gruss": [
+    {
+     "wer": "siebenhaar",
+     "text": "Frau Rehbein ist da draußen. Ich habe eine einzige Frage an sie. Ich habe sie mir vor zwanzig Jahren aufgeschrieben. Und jetzt traue ich mich nicht."
+    }
+   ],
+   "themen": [
+    {
+     "id": "siebenhaar_frage_s22",
+     "frage": "Wie heißt die Frage?",
+     "zeilen": [
+      {
+       "wer": "siebenhaar",
+       "text": "„Worüber?“"
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "siebenhaar",
+     "text": "Das gehört in eine Fußnote."
+    }
+   ],
+   "wenn": [
+    "ereignis:uhr22",
+    "!ereignis:auktion22"
+   ],
+   "id": "siebenhaar#2"
+  },
+  {
+   "person": "zobel",
+   "gruss": [
+    {
+     "wer": "zobel",
+     "text": "Die Badewanne ist wieder oben. Jetzt fehlt der Teppich. Der ist mit ihr hinaufgegangen."
+    }
+   ],
+   "themen": [
+    {
+     "id": "zobel_tuer22",
+     "frage": "Wer hat Ihnen um Viertel nach fünf die Tür aufgehalten?",
+     "zeilen": [
+      {
+       "wer": "zobel",
+       "text": "Der Träger. Das habe ich doch gesagt. Außer mir war da niemand."
+      },
+      "Sie hört sich selbst zu. Dann klingelt das Telefon."
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "zobel",
+     "text": "Dafür bräuchte ich drei Kostenvoranschläge."
+    }
+   ],
+   "wenn": [
+    "ereignis:uhr22",
+    "!ereignis:auktion22"
+   ],
+   "id": "zobel#2"
+  },
+  {
+   "person": "kamp",
+   "gruss": [
+    "Herr Kamp steht rechts neben dem Bild, genau wie vorhin. An seinem Ärmel hängt ein bisschen Staub. Er ist älter als du."
+   ],
+   "themen": [
+    {
+     "id": "kamp_handschuh_k22",
+     "frage": "Darf ich Ihre Handschuhe sehen?",
+     "zeilen": [
+      "Er hält sie dir hin, beide Hände, wie ein Kind vor dem Essen. Am linken Daumen fehlt eine Masche. Er schreibt nichts dazu."
+     ],
+     "wenn": [
+      "f_hand22"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_buch57_22"
+     ],
+     "zeilen": [
+      "Er liest die Zeile mit dem Namen. Er liest sie zweimal. Dann schreibt er: „Bitte nicht anlehnen.“ Und darunter, sehr klein: „Bitte.“"
+     ]
+    },
+    {
+     "fakt": [
+      "f_karte22"
+     ],
+     "zeilen": [
+      "Er schüttelt den Kopf. Er schüttelt ihn noch, als du die Karte längst wieder eingesteckt hast."
+     ]
+    }
+   ],
+   "nichts": [
+    "Er nickt höflich und sieht knapp an dir vorbei. Er hat Übung darin."
+   ],
+   "wenn": [
+    "ereignis:uhr22",
+    "!ereignis:auktion22"
+   ],
+   "id": "kamp#2"
+  },
+  {
+   "person": "renate",
+   "gruss": [
+    {
+     "wer": "renate",
+     "text": "Dreiundvierzig Jahre! Und sie malt Äpfel, und ich nehme immer den anderen Bus."
+    }
+   ],
+   "themen": [
+    {
+     "id": "renate_sohn22",
+     "frage": "Und jetzt?",
+     "zeilen": [
+      {
+       "wer": "renate",
+       "text": "Jetzt bleibe ich hier stehen, bis mir etwas einfällt. Mir ist noch nie etwas eingefallen, aber ich stehe gern neben ihr."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [],
+   "wenn": [
+    "ereignis:beide22",
+    "!ereignis:auktion22"
+   ],
+   "id": "renate#3"
+  },
+  {
+   "person": "cosima",
+   "gruss": [
+    {
+     "wer": "cosima",
+     "text": "Sie hat gefragt, ob die Äpfel gut schmecken. Es sind Bilder! … Ich hab ja gesagt."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [],
+   "wenn": [
+    "ereignis:beide22",
+    "!ereignis:auktion22"
+   ],
+   "id": "cosima#3"
+  },
+  {
+   "person": "konstantin",
+   "gruss": [
+    {
+     "wer": "konstantin",
+     "text": "Wer hat geboten? Die Dame mit dem Fächer? Der Herr mit der Nase? Früher habe ich einfach alle genommen!"
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [],
+   "wenn": [
+    "ereignis:auktion22",
+    "!raetsel:r_gebote22"
+   ],
+   "id": "konstantin#3"
+  },
+  {
+   "person": "kamp",
+   "gruss": [
+    "Er hält das Bild von hinten fest. Oder es hält ihn, das ist von hier aus schwer zu sagen."
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [],
+   "wenn": [
+    "ereignis:auktion22",
+    "!ereignis:weg22"
+   ],
+   "id": "kamp#3"
+  },
+  {
+   "person": "renate",
+   "gruss": [
+    {
+     "wer": "renate",
+     "text": "Ich kann da nicht hinsehen. Ist es schon verkauft? Nein? Und jetzt?"
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [],
+   "wenn": [
+    "ereignis:auktion22",
+    "!ereignis:roehre22"
+   ],
+   "id": "renate#4"
+  },
+  {
+   "person": "gisbert",
+   "gruss": [
+    {
+     "wer": "gisbert",
+     "text": "Ich sitze auf meinen Händen. Falls ich mich wieder verspreche."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [],
+   "wenn": [
+    "ereignis:auktion22",
+    "!ereignis:hund22"
+   ],
+   "id": "gisbert#3"
+  },
+  {
+   "person": "edda",
+   "gruss": [
+    {
+     "wer": "edda",
+     "text": "Kindchen, ist das aufregend! Wie früher beim Singen, nur dass es diesmal ein anderer ist."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [],
+   "wenn": [
+    "ereignis:auktion22",
+    "!ereignis:hund22"
+   ],
+   "id": "edda#3"
+  },
+  {
+   "person": "siebenhaar",
+   "gruss": [
+    {
+     "wer": "siebenhaar",
+     "text": "Neunhundert Taler! Meine Frau weiß noch nichts davon. Es ist gewissermaßen auch ein offenes Ende."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [],
+   "wenn": [
+    "ereignis:auktion22",
+    "!ereignis:hund22"
+   ],
+   "id": "siebenhaar#3"
+  },
+  {
+   "person": "zobel",
+   "gruss": [
+    {
+     "wer": "zobel",
+     "text": "Wissen Sie, wie selten ich etwas kaufe, das noch ganz ist? Ach so. Das ist es ja gar nicht."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [],
+   "wenn": [
+    "ereignis:auktion22",
+    "!ereignis:hund22"
+   ],
+   "id": "zobel#3"
+  },
+  {
+   "person": "nachtweih",
+   "gruss": [
+    {
+     "wer": "nachtweih",
+     "text": "So viele Leute, und alle sitzen. Ich habe vorhin aus Versehen die Stühle gegrüßt."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [],
+   "wenn": [
+    "ereignis:auktion22",
+    "!ereignis:hund22"
+   ],
+   "id": "nachtweih#3"
+  },
+  {
+   "person": "blank",
+   "gruss": [
+    {
+     "wer": "blank",
+     "text": "Ich habe den Stift zugeschraubt. Es ist ein ganz neues Gefühl."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [],
+   "wenn": [
+    "ereignis:auktion22",
+    "!ereignis:hund22"
+   ],
+   "id": "blank#3"
+  },
+  {
+   "person": "milo",
+   "gruss": [
+    {
+     "wer": "milo",
+     "text": "Es tropft nicht mehr. Ich glaub, das Dach hört auch zu."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [],
+   "wenn": [
+    "ereignis:auktion22",
+    "!ereignis:hund22"
+   ],
+   "id": "milo#4"
+  },
+  {
+   "person": "cosima",
+   "gruss": [
+    {
+     "wer": "cosima",
+     "text": "Ein Fuß drin, ein Fuß draußen. Mehr verspreche ich nicht."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [],
+   "wenn": [
+    "ereignis:auktion22",
+    "!ereignis:hund22"
+   ],
+   "id": "cosima#4"
+  },
+  {
+   "person": "fatma",
+   "gruss": [
+    {
+     "wer": "fatma",
+     "text": "Leim ist warm. Pinsel ist da. Jetzt fehlt nur noch das, was fehlt."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [],
+   "wenn": [
+    "ereignis:auktion22",
+    "!ereignis:hund22"
+   ],
+   "id": "fatma#2"
+  },
+  {
+   "person": "konstantin",
+   "gruss": [
+    {
+     "wer": "konstantin",
+     "text": "Zum Zweiten und drei Achtel. Meine Tante hat recht. Man soll die Leute vorher fragen. Aber muss es so lange dauern?"
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [],
+   "wenn": [
+    "ereignis:weg22",
+    "!ereignis:roehre22"
+   ],
+   "id": "konstantin#4"
+  },
+  {
+   "person": "kamp",
+   "gruss": [
+    {
+     "wer": "kamp",
+     "text": "Haferkamp. Ansgar. Das haben Sie ja schon."
+    }
+   ],
+   "themen": [
+    {
+     "id": "kamp_stimme22",
+     "frage": "Sie können ja reden.",
+     "zeilen": [
+      {
+       "wer": "kamp",
+       "text": "Mit einem geht es. Mit zweien wird es eng. Ab drei schreibe ich."
+      }
+     ]
+    },
+    {
+     "id": "kamp_bestellt22",
+     "frage": "Haben Sie den Rand abschneiden lassen?",
+     "zeilen": [
+      {
+       "wer": "kamp",
+       "text": "Ich hab das Bild selbst hereingetragen. Es war noch halb eingepackt. Unten stand „Alle lachen über“, und drüber war ich. Mit offenem Mund. Weiter hab ich es nicht ausgepackt."
+      },
+      {
+       "wer": "kamp",
+       "text": "Am selben Abend hatten wir noch ein Klavier für das Haus am Hang. Da saß eine Dame auf dem Flur. Sie hat gefragt: „Möchten Sie, dass der Rand wegbleibt?“"
+      },
+      {
+       "wer": "kamp",
+       "text": "Ich hab gedacht: Dann können sie in Ruhe lachen."
+      }
+     ],
+     "gibt": [
+      "m_bestellt22"
+     ]
+    },
+    {
+     "id": "kamp_kaufen22",
+     "frage": "Und warum haben Sie heute mitgeboten?",
+     "zeilen": [
+      {
+       "wer": "kamp",
+       "text": "Ich wollte es mit nach Hause nehmen. Und umdrehen. Dann lachen sie die Wand an. Der macht das nichts."
+      }
+     ],
+     "wenn": [
+      "m_bestellt22"
+     ]
+    },
+    {
+     "id": "kamp_nah22",
+     "frage": "Ihre Schwester sitzt da drinnen.",
+     "zeilen": [
+      {
+       "wer": "kamp",
+       "text": "Weiß ich. Ich hab ihr heute früh den Stuhl hingestellt. Sie hat Danke gesagt. Sie hat mich nicht … Man sieht mich nicht. Darin bin ich gut."
+      }
+     ],
+     "wenn": [
+      "m_bestellt22"
+     ]
+    },
+    {
+     "id": "kamp_offen22",
+     "frage": "Haben Sie die Röhre je aufgemacht?",
+     "zeilen": [
+      {
+       "wer": "kamp",
+       "text": "Wozu? Ich weiß ja, wer drauf ist."
+      }
+     ],
+     "gibt": [
+      "m_nie22"
+     ],
+     "wenn": [
+      "m_bestellt22"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_keine22"
+     ],
+     "zeilen": [
+      {
+       "wer": "kamp",
+       "text": "Sie haben gedacht … eine von ihnen? Die ganze Zeit? Das wollte ich nicht. Ich wollte nur, dass ich fehle. Nicht, dass etwas fehlt."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "f_blicke22"
+     ],
+     "zeilen": [
+      {
+       "wer": "ich",
+       "text": "Acht Leute sehen auf denselben Punkt. Er liegt knapp über dem Gras. Höher als bis zum Knie reicht es nicht."
+      },
+      "Er sieht auf sein Knie. Er war damals schon einen Kopf größer als alle anderen am Tisch.",
+      {
+       "wer": "kamp",
+       "text": "Da unten war ich nicht."
+      }
+     ],
+     "gibt": [
+      "m_knie22"
+     ],
+     "wenn": [
+      "m_nie22"
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "kamp",
+     "text": "Das verstehe ich nicht. Aber Sie dürfen es noch mal sagen."
+    }
+   ],
+   "wenn": [
+    "raetsel:r_stille22",
+    "!ereignis:roehre22"
+   ],
+   "id": "kamp#4"
+  },
+  {
+   "person": "konstantin",
+   "gruss": [
+    {
+     "wer": "konstantin",
+     "text": "Zum Zweiten und drei Viertel. Zum Zweiten und vier Fünftel. Beeilen Sie sich, ich konnte noch nie gut Brüche!"
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [],
+   "wenn": [
+    "ereignis:roehre22",
+    "!raetsel:r_rand22"
+   ],
+   "id": "konstantin#5"
+  },
+  {
+   "person": "ansgar",
+   "gruss": [
+    "Er steht rechts neben dem Bild, wie den ganzen Tag. Nur sehen ihn diesmal alle. Er sieht nicht zurück. Aber er bleibt.",
+    {
+     "wer": "ansgar",
+     "text": "Machen Sie schnell. Bitte."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [],
+   "wenn": [
+    "ereignis:roehre22",
+    "!raetsel:r_rand22"
+   ]
+  },
+  {
+   "person": "renate",
+   "gruss": [
+    "Renate Oswald sagt kein Wort. Sie sieht den Träger an. Dann seine Hände. Dann wieder den Träger. Gisbert hält ihre Handtasche."
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [],
+   "wenn": [
+    "ereignis:roehre22",
+    "!raetsel:r_rand22"
+   ],
+   "id": "renate#5"
+  },
+  {
+   "person": "renate",
+   "gruss": [
+    {
+     "wer": "renate",
+     "text": "Er hat dieselben Ohren. Dass ich die nicht gesehen habe! Er stand den ganzen Tag da."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [],
+   "wenn": [
+    "ereignis:hund22",
+    "!ereignis:apfel22"
+   ],
+   "id": "renate#6"
+  },
+  {
+   "person": "gisbert",
+   "gruss": [
+    {
+     "wer": "gisbert",
+     "text": "Ein Hund also. Ich hatte immer Angst, es geht um das Vielleicht."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [],
+   "wenn": [
+    "ereignis:hund22",
+    "!ereignis:apfel22"
+   ],
+   "id": "gisbert#4"
+  },
+  {
+   "person": "edda",
+   "gruss": [
+    {
+     "wer": "edda",
+     "text": "Dann hat gar keiner über mein Lied gelacht? Oh. Dann schulde ich den Leuten noch eine vierte Strophe."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [],
+   "wenn": [
+    "ereignis:hund22",
+    "!ereignis:apfel22"
+   ],
+   "id": "edda#4"
+  },
+  {
+   "person": "siebenhaar",
+   "gruss": [
+    {
+     "wer": "siebenhaar",
+     "text": "Sehen Sie die Haltung? Das linke Ohr! Das ist kein gewöhnlicher Hund, das ist ein Standpunkt!"
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [],
+   "wenn": [
+    "ereignis:hund22",
+    "!ereignis:apfel22"
+   ],
+   "id": "siebenhaar#4"
+  },
+  {
+   "person": "zobel",
+   "gruss": [
+    {
+     "wer": "zobel",
+     "text": "Eine ganze Kette Würste. Und der Nachbar war bestimmt nicht versichert."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [],
+   "wenn": [
+    "ereignis:hund22",
+    "!ereignis:apfel22"
+   ],
+   "id": "zobel#4"
+  },
+  {
+   "person": "blank",
+   "gruss": [
+    {
+     "wer": "blank",
+     "text": "Dreiundvierzig Jahre hing das Schild da. Ich habe immer nur den ersten Satz gelesen. Es war ja auch nur einer. Und der war nicht fertig."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [],
+   "wenn": [
+    "ereignis:hund22",
+    "!ereignis:apfel22"
+   ],
+   "id": "blank#4"
+  },
+  {
+   "person": "nachtweih",
+   "gruss": [
+    {
+     "wer": "nachtweih",
+     "text": "Zehn. Und ein Hund. Mein Vorgänger hat sich gar nicht verzählt. Das muss ich ihm morgen erzählen. Er wohnt jetzt am Meer."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [],
+   "wenn": [
+    "ereignis:hund22",
+    "!ereignis:apfel22"
+   ],
+   "id": "nachtweih#4"
+  },
+  {
+   "person": "milo",
+   "gruss": [
+    {
+     "wer": "milo",
+     "text": "Der Hund ist super. Der guckt als Einziger geradeaus."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [],
+   "wenn": [
+    "ereignis:hund22",
+    "!ereignis:apfel22"
+   ],
+   "id": "milo#5"
+  },
+  {
+   "person": "cosima",
+   "gruss": [
+    {
+     "wer": "cosima",
+     "text": "Der Ellbogen ist zu lang. Das sehe ich jetzt erst. Dreiundvierzig Jahre hab ich mich über den falschen Ellbogen geärgert."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [],
+   "wenn": [
+    "ereignis:hund22",
+    "!ereignis:apfel22"
+   ],
+   "id": "cosima#5"
+  },
+  {
+   "person": "fatma",
+   "gruss": [
+    {
+     "wer": "fatma",
+     "text": "Hält. Der Hund hat jetzt eine Naht, aber das macht ihm nichts, der läuft weiter."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [],
+   "wenn": [
+    "ereignis:hund22",
+    "!ereignis:apfel22"
+   ],
+   "id": "fatma#3"
+  },
+  {
+   "person": "ansgar",
+   "gruss": [
+    "Er zieht die weißen Handschuhe aus. Erst den linken, dann den rechten. Er hat sehr rote Ohren."
+   ],
+   "themen": [
+    {
+     "id": "ansgar_laut22",
+     "frage": "Jetzt.",
+     "zeilen": [
+      {
+       "wer": "ansgar",
+       "text": "Liebe Renate. Lieber Gisbert. Ich rede nicht gern. Darum sage ich nur einen einzigen Satz. Ich wünsche euch, dass …"
+      },
+      "Er hört auf. Diesmal lacht keiner. Er dreht sich trotzdem um. Hinter ihm ist kein Hund.",
+      {
+       "wer": "ansgar",
+       "text": "… dass immer einer fragt, wo der andere ist."
+      }
+     ],
+     "gibt": [
+      "m_rede22"
+     ],
+     "wenn": [
+      "g_zb_ansgar_redet"
+     ]
+    },
+    {
+     "id": "ansgar_leise22",
+     "frage": "Darf ich das Blatt weitergeben?",
+     "zeilen": [
+      "Er nickt. Renate nimmt es mit beiden Händen. Sie liest laut, und er steht daneben und bewegt die Lippen mit.",
+      {
+       "wer": "renate",
+       "text": "„Liebe Renate, lieber Gisbert. Ich wünsche euch, dass immer einer fragt, wo der andere ist.“"
+      },
+      "„Punkt“, sagt er dann, laut und deutlich. Es war ihm wichtig, dass einer dasteht."
+     ],
+     "gibt": [
+      "m_rede22"
+     ],
+     "wenn": [
+      "g_zb_ansgar_schreibt"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [],
+   "wenn": [
+    "ereignis:hund22",
+    "!ereignis:rede22"
+   ],
+   "id": "ansgar#2"
+  },
+  {
+   "person": "konstantin",
+   "gruss": [
+    {
+     "wer": "konstantin",
+     "text": "Drei Meter zwanzig, zum Ersten. Das Maß stimmt, zum Zweiten. Das höchste Gebot hat der Herr auf dem zehnten Stuhl. Darf ich jetzt?"
+    }
+   ],
+   "themen": [
+    {
+     "id": "konstantin_dritten22",
+     "frage": "Zum Dritten.",
+     "zeilen": [
+      "Der Hammer fällt. Er fällt auf das Pult und auf keinen einzigen Fuß."
+     ],
+     "gibt": [
+      "m_dritten22"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "konstantin",
+     "text": "Bitte! Ich spüre den Arm nicht mehr. Dürfte ich vorher zuschlagen?"
+    }
+   ],
+   "wenn": [
+    "ereignis:rede22",
+    "!ereignis:zuschlag22"
+   ],
+   "id": "konstantin#6"
+  },
+  {
+   "person": "renate",
+   "gruss": [
+    {
+     "wer": "renate",
+     "text": "Er wohnt vier Straßen weiter. Vier! Ich hab in jedem Telefonbuch gesucht, von hier bis ans Meer."
+    },
+    {
+     "wer": "renate",
+     "text": "Haferkamp und Kamp. Ich hätte nur einmal unter K nachsehen müssen."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [],
+   "wenn": [
+    "ereignis:apfel22"
+   ],
+   "id": "renate#7"
+  },
+  {
+   "person": "gisbert",
+   "gruss": [
+    {
+     "wer": "gisbert",
+     "text": "Sie haben mich gefragt, ob ich ihn am Donnerstag zum Essen einladen möchte. Ich hab ja gesagt. Einfach so."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [],
+   "wenn": [
+    "ereignis:apfel22"
+   ],
+   "id": "gisbert#5"
+  },
+  {
+   "person": "ansgar",
+   "gruss": [
+    {
+     "wer": "ansgar",
+     "text": "Fünf Leute. Ich hab eben mit fünf Leuten geredet. Gleichzeitig."
+    }
+   ],
+   "themen": [
+    {
+     "id": "ansgar_hedda22",
+     "frage": "Wissen Sie noch, wie die Dame hieß? Im Haus am Hang?",
+     "zeilen": [
+      {
+       "wer": "ansgar",
+       "text": "Nein. Ich hab sie nicht gefragt. Aber sie hat mir die Tür aufgehalten, für das Klavier. Und sie hat gesagt: „Der Nächste, der fragt, bekommt Kuchen.“"
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [],
+   "wenn": [
+    "ereignis:apfel22"
+   ],
+   "id": "ansgar#3"
+  },
+  {
+   "person": "edda",
+   "gruss": [
+    {
+     "wer": "edda",
+     "text": "Vier Strophen, und keiner hat gelacht. Ich bin fast ein bisschen enttäuscht."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [],
+   "wenn": [
+    "ereignis:apfel22"
+   ],
+   "id": "edda#5"
+  },
+  {
+   "person": "siebenhaar",
+   "gruss": [
+    {
+     "wer": "siebenhaar",
+     "text": "„Der Hund als Zustand der Welt.“ Zwei Bände. Ich habe sie sogar gefragt, zum Ersten: Worüber? Und sie hat geantwortet! Warum macht das eigentlich niemand?"
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [],
+   "wenn": [
+    "ereignis:apfel22"
+   ],
+   "id": "siebenhaar#5"
+  },
+  {
+   "person": "zobel",
+   "gruss": [
+    {
+     "wer": "zobel",
+     "text": "Der Teppich ist auch wieder da. Er war in der Badewanne. Man muss die Leute nur ausreden lassen."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [],
+   "wenn": [
+    "ereignis:apfel22"
+   ],
+   "id": "zobel#5"
+  },
+  {
+   "person": "blank",
+   "gruss": [
+    {
+     "wer": "blank",
+     "text": "Ich habe heute drei ganze Seiten gelesen. Auf der letzten stand etwas über mich. Es war sehr nett."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [],
+   "wenn": [
+    "ereignis:apfel22"
+   ],
+   "id": "blank#5"
+  },
+  {
+   "person": "konstantin",
+   "gruss": [
+    {
+     "wer": "konstantin",
+     "text": "Dreiundzwanzig Fragen an einem Tag. Und niemand hat mich hinausgeworfen. Darf ich mich bedanken?"
+    },
+    {
+     "wer": "ich",
+     "text": "Zum Ersten."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [],
+   "wenn": [
+    "ereignis:apfel22"
+   ],
+   "id": "konstantin#7"
+  },
+  {
+   "person": "cosima",
+   "gruss": [
+    {
+     "wer": "cosima",
+     "text": "Renate sitzt mir am Dienstag. Mit Schleier. Sie will unbedingt den Schleier."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [],
+   "wenn": [
+    "ereignis:apfel22"
+   ],
+   "id": "cosima#6"
+  },
+  {
+   "person": "nachtweih",
+   "gruss": [
+    {
+     "wer": "nachtweih",
+     "text": "Guten Abend. Ach, ist das schön, wenn es wieder stimmt."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [],
+   "wenn": [
+    "ereignis:apfel22"
+   ],
+   "id": "nachtweih#5"
+  },
+  {
+   "person": "milo",
+   "gruss": [
+    "Milo hat ein neues Blatt angefangen. Es ist noch leer. Nur am Rand hat er schon etwas gemalt.",
+    {
+     "wer": "milo",
+     "text": "Ich fang jetzt immer am Rand an. Zur Sicherheit."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [],
+   "wenn": [
+    "ereignis:apfel22",
+    "!ereignis:schluss22"
+   ],
+   "id": "milo#6"
+  },
+  {
+   "person": "fatma",
+   "gruss": [
+    {
+     "wer": "fatma",
+     "text": "Hier, Schatz. Lag heute früh im Kasten. Ich hab’s vor lauter Bild vergessen."
+    }
+   ],
+   "themen": [
+    {
+     "id": "fatma_post22",
+     "frage": "Von wem?",
+     "zeilen": [
+      {
+       "wer": "fatma",
+       "text": "Lies erst mal, was da steht. Und dann, von wem."
+      }
+     ],
+     "gibt": [
+      "m_post22"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "fatma",
+     "text": "Erst die Post, Schatz."
+    }
+   ],
+   "wenn": [
+    "ereignis:apfel22",
+    "!ereignis:schluss22"
+   ],
+   "id": "fatma#4"
+  }
+ ],
+ "raetsel": [
+  {
+   "id": "r_rahmen22",
+   "art": "handgriff",
+   "titel": "Zu freundliches Gold",
+   "text": [],
+   "hilfen": [
+    "Nimm die Lupe für die feinen Sachen. Unten im Gras ist es dunkel, da hilft die Lampe."
+   ],
+   "geloest": [],
+   "gibt": [
+    "f_rahmen22"
+   ],
+   "szene": {
+    "titel": "Zu freundliches Gold",
+    "auftrag": "Ein Rahmen altert überall gleich. Dieser nicht.",
+    "handgriff": "nahaufnahme",
+    "grund": "leinen",
+    "grundfarbe": "8d9a5c",
+    "menge": 3,
+    "streu": [
+     "kruemel"
+    ],
+    "funde": [
+     {
+      "was": "schraube",
+      "x": 26,
+      "y": 24,
+      "gross": 1.1,
+      "id": "schraube22",
+      "name": "Eine Schraube aus Messing",
+      "text": "Drei Ecken vom Schild halten Nägel, schwarz vor Alter. In der vierten sitzt eine Schraube. Sie sitzt sehr dicht hinter dem letzten Wort."
+     },
+     {
+      "was": "faden",
+      "x": 70,
+      "y": 34,
+      "gross": 1.1,
+      "sicht": "lupe",
+      "id": "faeden22",
+      "name": "Glatte Fäden",
+      "text": "Links franst die Leinwand aus, wie sie will. Rechts endet jeder Faden genau gleich. Das hat jemand mit sehr viel Ruhe gemacht."
+     },
+     {
+      "was": "farbstrich",
+      "x": 48,
+      "y": 56,
+      "gross": 1.1,
+      "farbe": "3a62a8",
+      "sicht": "lupe",
+      "id": "blau22",
+      "name": "Ein bisschen Blau",
+      "text": "Ganz am Rand, kaum breiter als ein Fingernagel. Himmel ist es nicht. Himmel hat keine Naht."
+     },
+     {
+      "was": "farbstrich",
+      "x": 74,
+      "y": 78,
+      "gross": 1.2,
+      "farbe": "8a4326",
+      "sicht": "lampe",
+      "id": "braun22",
+      "name": "Etwas Braunes im Gras",
+      "text": "Rund, glänzend, mit einem Zipfel am Ende. Es könnte alles sein. Am ehesten sieht es aus wie Wurst."
+     }
+    ],
+    "ende": "Der Rahmen ist rechts viel jünger als links. Und das Bild ist hier nicht zu Ende. Es hört nur auf."
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_eingang22",
+   "art": "gitter",
+   "titel": "Dritte Woche im Oktober",
+   "text": [
+    "Fünf Stücke kamen in einer Woche ins Haus. Welche Zeile gehört zu welchem?"
+   ],
+   "hilfen": [
+    "„Geht vor“ sagt man nur von einem einzigen Ding auf dieser Liste.",
+    "Das längste Stück ist das Boot. Danach kommt schon das Bild."
+   ],
+   "geloest": [
+    "Donnerstag. Drei Meter zwanzig. Herr Zumbusch hat also richtig gelesen und richtig gemessen. Dazwischen liegen vierzig Zentimeter und dreiundvierzig Jahre.",
+    "In der Spalte für den Titel steht: „Siehe Rahmen. Spart Tinte.“"
+   ],
+   "gibt": [
+    "f_eingang22"
+   ],
+   "links": [
+    "die Suppenschüssel",
+    "die Rathausuhr",
+    "der Schlitten",
+    "das Hochzeitsbild",
+    "das Ruderboot"
+   ],
+   "rechts": [
+    "„Mittwoch. Ein Meter zehn. Kam von selbst, leicht bergab.“",
+    "„Freitag. Vier Meter. Geht nicht durch die Tür.“",
+    "„Montag. Dreißig Zentimeter. Klappert beim Tragen.“",
+    "„Donnerstag. Drei Meter zwanzig. Zwei Mann. Einer blieb lange davor stehen.“",
+    "„Dienstag. Zwei Meter dreißig. Geht vor.“"
+   ],
+   "hinweise": [
+    "Die Suppenschüssel hat einen Deckel, der nie ganz gepasst hat.",
+    "Der Hof hat ein Gefälle. Für alles mit Kufen ist das eine Einladung.",
+    "Die Rathausuhr war schon immer etwas schneller als das Rathaus.",
+    "Ein Ruderboot braucht Wasser, einen See oder wenigstens eine sehr breite Tür.",
+    "Das Hochzeitsbild ist kürzer als ein Boot und länger als eine Uhr."
+   ]
+  },
+  {
+   "id": "r_blicke22",
+   "art": "handgriff",
+   "titel": "Wohin sie schauen",
+   "text": [],
+   "hilfen": [
+    "Jeder Faden läuft vom Auge in die Richtung, in die der Augenstern zeigt.",
+    "Die Fäden hören nicht am Rahmen auf. Such den Punkt daneben, auf der Wand."
+   ],
+   "geloest": [
+    "Acht Fäden treffen sich an einer Stelle, an der nur Wand ist. Sie liegt nicht in Kopfhöhe. Sie liegt knapp über dem Gras.",
+    "Der neunte Faden geht zur Braut. Der Bräutigam hat als Einziger nichts mitbekommen."
+   ],
+   "gibt": [
+    "f_blicke22"
+   ],
+   "szene": {
+    "titel": "Wohin sie schauen",
+    "auftrag": "Neun Leute, neun Blicke. Worüber lachen sie?",
+    "handgriff": "blicke",
+    "tafel": "Alle lachen über",
+    "tafel_rest": "den Hund hinter Ansgar.",
+    "blicke": [
+     {
+      "id": "vater",
+      "name": "Vater Haferkamp",
+      "text": "Er hält sich den Bauch. An der Torte schaut er glatt vorbei."
+     },
+     {
+      "id": "edda",
+      "name": "Edda",
+      "text": "Sie singt gar nicht. Sie lacht selbst am schönsten."
+     },
+     {
+      "id": "vetter",
+      "name": "Vetter Kuno",
+      "text": "Seine Brille ist beschlagen. Trotzdem weiß er, wohin."
+     },
+     {
+      "id": "oma",
+      "name": "Oma Lotte",
+      "text": "Sie hört schlecht. Trotzdem lacht sie. Also hat sie etwas gesehen."
+     },
+     {
+      "id": "renate",
+      "name": "Renate",
+      "text": "Von ihrem Schleier weiß sie noch nichts. Sie schaut nach rechts unten."
+     },
+     {
+      "id": "gisbert",
+      "name": "Gisbert",
+      "text": "Er schaut nicht mit. Er schaut Renate an."
+     },
+     {
+      "id": "schorsch",
+      "name": "Schorsch, der Nachbar",
+      "text": "Als Einziger ist er aufgesprungen. Auf seiner Platte liegt nichts mehr."
+     },
+     {
+      "id": "kind",
+      "name": "Klärchen",
+      "text": "Sie ist die Kleinste. Sie muss den Kopf kaum senken."
+     },
+     {
+      "id": "tante",
+      "name": "Tante Trude",
+      "text": "Sie schaut steil nach unten. Es muss ganz nah sein."
+     }
+    ]
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_roehren22",
+   "art": "handgriff",
+   "titel": "Zwischen sechsundfünfzig und achtundfünfzig",
+   "text": [],
+   "hilfen": [
+    "Pinsel erst den Staub weg. Der Faden ist sehr dünn, nimm die Lupe."
+   ],
+   "geloest": [],
+   "gibt": [
+    "f_luecke22"
+   ],
+   "szene": {
+    "titel": "Zwischen sechsundfünfzig und achtundfünfzig",
+    "auftrag": "Sieh nach, was die Röhre dagelassen hat.",
+    "handgriff": "nahaufnahme",
+    "grund": "dielen",
+    "belag": "staub",
+    "menge": 5,
+    "streu": [
+     "kruemel",
+     "splitter"
+    ],
+    "funde": [
+     {
+      "was": "staubrand",
+      "x": 50,
+      "y": 34,
+      "gross": 1.5,
+      "id": "kreis22",
+      "name": "Ein Kreis ohne Staub",
+      "text": "So rund wie ein Suppenteller. Ringsum ist der Staub älter als du."
+     },
+     {
+      "was": "faden",
+      "x": 24,
+      "y": 58,
+      "gross": 1.1,
+      "farbe": "f6f2e8",
+      "sicht": "lupe",
+      "id": "faden22",
+      "name": "Ein weißer Faden",
+      "text": "Baumwolle, ganz fein gestrickt. Er hängt an einem Splitter vom Korb. Hier trägt niemand Weiß. Das wird ja gleich grau."
+     },
+     {
+      "was": "ahornblatt",
+      "x": 78,
+      "y": 26,
+      "gross": 1.1,
+      "id": "ahorn22",
+      "name": "Ein Ahornblatt",
+      "text": "Noch feucht. Es kam unter einem Schuh herein, der gerade erst im Hof war."
+     },
+     {
+      "was": "zettel",
+      "x": 74,
+      "y": 72,
+      "gross": 1.1,
+      "id": "zettel_f22",
+      "name": "Ein Zettel",
+      "text": "„Röhre siebenundfünfzig wird bewegt.“ Darunter, mit viel Schwung: „Blank.“"
+     }
+    ],
+    "ende": "Die Röhre ist seit heute Nachmittag weg. Jemand hat sie nicht gestohlen. Er hat sich dafür sogar eine Unterschrift geholt."
+   },
+   "funde": {
+    "zettel_f22": [
+     "f_zettel22"
+    ]
+   }
+  },
+  {
+   "id": "r_kasten22",
+   "art": "handgriff",
+   "titel": "Sie ist sehr stolz",
+   "text": [],
+   "hilfen": [
+    "Drück langsam und lass los, sobald es klickt."
+   ],
+   "geloest": [],
+   "szene": {
+    "titel": "Sie ist sehr stolz",
+    "auftrag": "Ein Schloss von achtzehnhundertelf. Drück nur den Stift, der klemmt.",
+    "handgriff": "dietrich",
+    "stifte": 4,
+    "schloss": "messing",
+    "id": "r_kasten22"
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_schritte22",
+   "art": "handgriff",
+   "titel": "Schritte um Viertel nach fünf",
+   "text": [],
+   "hilfen": [
+    "Erst Holz, dann Kies mit Laub. Er ist also durch den Hof gegangen.",
+    "Die Treppe mit fünf Stufen gibt es nur einmal: vom Depot in die Werkstatt.",
+    "Zum Schluss geht es über den Stein der Halle und durch die Glastür zu den Uhren."
+   ],
+   "geloest": [
+    "Mitten durch die Halle! Dort standen Leute. Und in der Halle bleibt er sogar stehen und rückt einen Eimer gerade."
+   ],
+   "gibt": [
+    "f_schritte22"
+   ],
+   "szene": {
+    "titel": "Schritte um Viertel nach fünf",
+    "auftrag": "Fang im Packraum an. Wohin ging er?",
+    "handgriff": "schritte",
+    "hoerer": "wache",
+    "weg": [
+     "packraum",
+     "hof",
+     "depot",
+     "werkstatt",
+     "halle",
+     "uhren"
+    ],
+    "gang": {
+     "takt": 0.72,
+     "schrittweite": 0.8
+    },
+    "raeume": [
+     {
+      "id": "uhren",
+      "name": "Uhren",
+      "boden": "holz",
+      "x": 10,
+      "y": 0,
+      "b": 10,
+      "h": 6
+     },
+     {
+      "id": "dinge",
+      "name": "Saal fünf",
+      "boden": "teppich",
+      "x": 20,
+      "y": 0,
+      "b": 8,
+      "h": 6
+     },
+     {
+      "id": "werkstatt",
+      "name": "Werkstatt",
+      "boden": "holz",
+      "x": 0,
+      "y": 6,
+      "b": 10,
+      "h": 6
+     },
+     {
+      "id": "halle",
+      "name": "Halle",
+      "boden": "stein",
+      "x": 10,
+      "y": 6,
+      "b": 10,
+      "h": 6
+     },
+     {
+      "id": "wache",
+      "name": "Stube",
+      "boden": "holz",
+      "x": 20,
+      "y": 6,
+      "b": 8,
+      "h": 6
+     },
+     {
+      "id": "packraum",
+      "name": "Packraum",
+      "boden": "holz",
+      "x": 28,
+      "y": 6,
+      "b": 7,
+      "h": 6
+     },
+     {
+      "id": "depot",
+      "name": "Depot",
+      "boden": "stein",
+      "x": 0,
+      "y": 12,
+      "b": 12,
+      "h": 6
+     },
+     {
+      "id": "hof",
+      "name": "Hof",
+      "boden": "kies",
+      "x": 12,
+      "y": 12,
+      "b": 23,
+      "h": 6
+     }
+    ],
+    "tueren": [
+     {
+      "von": "packraum",
+      "nach": "hof",
+      "art": "tuer"
+     },
+     {
+      "von": "hof",
+      "nach": "wache",
+      "art": "glas"
+     },
+     {
+      "von": "hof",
+      "nach": "depot",
+      "art": "gitter"
+     },
+     {
+      "von": "depot",
+      "nach": "werkstatt",
+      "art": "treppe",
+      "stufen": 5
+     },
+     {
+      "von": "werkstatt",
+      "nach": "halle",
+      "art": "tuer"
+     },
+     {
+      "von": "halle",
+      "nach": "wache",
+      "art": "vorhang"
+     },
+     {
+      "von": "halle",
+      "nach": "uhren",
+      "art": "glas"
+     },
+     {
+      "von": "uhren",
+      "nach": "dinge",
+      "art": "vorhang"
+     },
+     {
+      "von": "dinge",
+      "nach": "wache",
+      "art": "schwelle"
+     }
+    ],
+    "unterwegs": [
+     {
+      "klang": "szene_blattfaellt",
+      "text": "Laub raschelt",
+      "bei": 1
+     },
+     {
+      "klang": "szene_pappe",
+      "text": "Pappe auf Holz",
+      "bei": 2
+     },
+     {
+      "klang": "szene_eimerrueckt",
+      "text": "Eimer rückt",
+      "bei": 4
+     }
+    ],
+    "notizen": [
+     "Im Hof liegt Kies, darüber Laub.",
+     "Vor der Werkstatt sind fünf Stufen.",
+     "In der Halle und im Depot ist der Boden aus Stein."
+    ],
+    "frage": "Was weißt du jetzt über diese Schritte?",
+    "antworten": [
+     {
+      "richtig": true,
+      "text": "Schwer und ruhig, wie jeden Tag"
+     },
+     {
+      "text": "Jemand schleicht",
+      "warum": "Wer schleicht, rückt unterwegs keine Eimer gerade."
+     },
+     {
+      "text": "Jemand rennt",
+      "warum": "Ein Schritt nach dem anderen. Eilig hat es hier keiner."
+     }
+    ],
+    "id": "r_schritte22"
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_viertel22",
+   "art": "handgriff",
+   "titel": "Zehn Minuten",
+   "text": [],
+   "hilfen": [
+    "Lies nach, wann Frau Zobel und Tante Edda losgegangen sind."
+   ],
+   "geloest": [],
+   "gibt": [
+    "f_alibi22"
+   ],
+   "szene": {
+    "titel": "Zehn Minuten",
+    "auftrag": "Stell alle dorthin, wo sie sagen, dass sie waren.",
+    "handgriff": "tathergang",
+    "licht": "tag",
+    "figuren": [
+     "cosima",
+     "nachtweih",
+     "zobel",
+     "edda",
+     "siebenhaar"
+    ],
+    "tuer": "am_eingang",
+    "plaetze": [
+     {
+      "ort": "an_den_aepfeln",
+      "id": "aepfel",
+      "name": "Äpfel"
+     },
+     {
+      "ort": "an_den_eimern",
+      "id": "eimer",
+      "name": "Eimer"
+     },
+     {
+      "ort": "am_eingang",
+      "id": "eingang",
+      "name": "Eingangstür"
+     },
+     {
+      "ort": "am_uhrensessel",
+      "id": "sessel",
+      "name": "Sessel"
+     },
+     {
+      "ort": "an_der_rathausuhr",
+      "id": "rathaus",
+      "name": "Rathausuhr"
+     }
+    ],
+    "aussagen": [
+     "Cosima Rehbein: „Vor meinen Äpfeln, die ganze Zeit. Es kam niemand vorbei. Nur der Träger, der hat einen Eimer gerade gerückt.“",
+     "Herr Nachtweih: „Bei den Eimern, bis es still wurde. Dann bin ich sofort zur Rathausuhr.“",
+     "Frau Zobel: „Im Sessel bei den Uhren, am Telefon. Um Viertel nach bin ich zum Eingang, da ist der Empfang besser. Dort bin ich geblieben. Unterwegs war niemand. Der Träger hat mir die Tür aufgehalten.“",
+     "Tante Edda: „Erst am Eingang. Ich wollte schon gehen. Vor Viertel nach saß ich wieder in Saal vier. Ich gehe nie, bevor es peinlich wird.“",
+     "Professor Siebenhaar: „In Saal vier, vor dem Abgrund. Den ganzen Nachmittag.“"
+    ],
+    "momente": [
+     {
+      "zeit": "17:10",
+      "text": "Vierzig Uhren ticken.",
+      "loesung": {
+       "cosima": "aepfel",
+       "nachtweih": "eimer",
+       "zobel": "sessel",
+       "edda": "eingang",
+       "siebenhaar": "-"
+      },
+      "einwaende": {
+       "cosima": "Sie hat sich die ganze Zeit nicht von ihren Äpfeln gerührt.",
+       "nachtweih": "Noch tickt alles. Er bleibt bei den Eimern.",
+       "zobel": "Bis Viertel nach saß sie bei den Uhren.",
+       "edda": "Sie wollte gerade gehen.",
+       "siebenhaar": "Saal vier ist hier nicht im Bild."
+      }
+     },
+     {
+      "zeit": "17:15",
+      "text": "Eine Uhr bleibt stehen.",
+      "loesung": {
+       "cosima": "aepfel",
+       "nachtweih": "eimer",
+       "zobel": "eingang",
+       "edda": "-",
+       "siebenhaar": "-"
+      },
+      "einwaende": {
+       "cosima": "Die ganze Zeit, sagt sie.",
+       "nachtweih": "Es wird gerade erst still. Er hebt eben den Finger.",
+       "zobel": "Um Viertel nach suchte sie besseren Empfang.",
+       "edda": "Da saß sie schon wieder in Saal vier.",
+       "siebenhaar": "Den ganzen Nachmittag in Saal vier."
+      }
+     },
+     {
+      "zeit": "17:20",
+      "text": "Neununddreißig Uhren ticken.",
+      "loesung": {
+       "cosima": "aepfel",
+       "nachtweih": "rathaus",
+       "zobel": "eingang",
+       "edda": "-",
+       "siebenhaar": "-"
+      },
+      "einwaende": {
+       "cosima": "Sie steht da noch immer.",
+       "nachtweih": "Als es still wurde, ging er sofort los.",
+       "zobel": "Sie ist am Eingang geblieben.",
+       "edda": "Sie saß wieder in Saal vier und fächelte.",
+       "siebenhaar": "Der Abgrund lässt ihn nicht los."
+      }
+     }
+    ],
+    "ende": "Alle stehen dort, wo sie sagen. Es passt auf die Minute. Und in den Saal der Uhren ist niemand gegangen. Das sagen alle.",
+    "id": "r_viertel22"
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_blaetter22",
+   "art": "reihe",
+   "titel": "Sechs Blätter und ein Eimer",
+   "text": [
+    "Es hat den ganzen Nachmittag in denselben Eimer getropft. Leg die Blätter so, wie sie entstanden sind."
+   ],
+   "hilfen": [
+    "Fang mit dem leeren Eimer an.",
+    "Eine Handbreit unter dem Rand kommt vor ganz voll."
+   ],
+   "geloest": [
+    "Von drei Uhr bis sechs, ein Eimer lang. Auf dem Blatt mit dem Professor hat Milo klein an den Rand geschrieben: „Komisch still. Viertel nach fünf?“"
+   ],
+   "teile": [
+    "Herr Zumbusch misst. Im Eimer ist gar nichts.",
+    "Tante Edda fächelt. Im Eimer ist gerade der Boden nass.",
+    "Frau Zobel telefoniert. Der Eimer ist halb voll.",
+    "Herr Oswald rückt die Fliege gerade. Es fehlt noch eine Handbreit.",
+    "Der Professor liest. Das Wasser steht genau am Rand.",
+    "Frau Oswald wischt auf. Der Eimer hat aufgegeben."
+   ]
+  },
+  {
+   "id": "r_karte22",
+   "art": "handgriff",
+   "titel": "Eine kleine, steife Karte",
+   "text": [],
+   "hilfen": [],
+   "geloest": [],
+   "gibt": [
+    "f_karte22"
+   ],
+   "szene": {
+    "titel": "Eine kleine, steife Karte",
+    "auftrag": "Setz sie wieder zusammen.",
+    "handgriff": "brief",
+    "teile": 9,
+    "rand": "gerissen",
+    "schrift": "hand",
+    "papier": "e9dcc0",
+    "text": "Liebe Renate,\nlieber Gisbert,\nich rede nicht gern.\nDarum sage ich nur\neinen einzigen Satz.\nIch wünsche euch, dass",
+    "stellen": [
+     {
+      "id": "satz22",
+      "name": "Ein einziger Satz",
+      "text": "Dahinter ist noch Platz. Es ist nie etwas dazugekommen.",
+      "worte": "Ich wünsche euch, dass"
+     }
+    ],
+    "ende": "Die Ecken sind rund, so oft hat jemand die Karte in der Hand gehabt. Dreiundvierzig Jahre lang. Und heute hat er sie zerrissen."
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_cosima22",
+   "art": "handgriff",
+   "titel": "Lange Titel",
+   "text": [],
+   "hilfen": [
+    "Wer unterbrochen wird, fängt von vorn an. Warte einfach."
+   ],
+   "geloest": [],
+   "gibt": [
+    "f_titel22"
+   ],
+   "szene": {
+    "titel": "Lange Titel",
+    "auftrag": "Sie redet gern. Man muss sie nur lassen.",
+    "handgriff": "befragen",
+    "person": "cosima",
+    "schritte": [
+     {
+      "art": "ton",
+      "miene": "misstrauisch",
+      "text": "Worüber die lachen? Das steht doch dran.",
+      "antworten": [
+       {
+        "gut": 2,
+        "miene": "ruhig",
+        "text": "Es steht nur noch die Hälfte dran.",
+        "antwort": "Das Schild auch? Das haben sie auch gekürzt? Ich war ja seit der Eröffnung nicht mehr drin."
+       },
+       {
+        "gut": 1,
+        "miene": "freundlich",
+        "text": "Der Professor sagt, über nichts.",
+        "antwort": "Der hat mir das Buch geschickt. Ich stelle meine Terpentinflasche darauf."
+       },
+       {
+        "gut": 0,
+        "miene": "misstrauisch",
+        "text": "Dann war es wohl nicht so wichtig.",
+        "antwort": "Nicht wichtig! Gehen Sie Äpfel ansehen."
+       }
+      ]
+     },
+     {
+      "art": "ton",
+      "miene": "ruhig",
+      "text": "Ich mache lange Titel. Damit mich jeder richtig versteht. Und dann kommt einer und sägt mitten im Satz.",
+      "antworten": [
+       {
+        "gut": 2,
+        "miene": "freundlich",
+        "text": "Wie ging der Titel weiter?",
+        "antwort": "So, dass keiner sich schämen muss. Vor allem einer nicht."
+       },
+       {
+        "gut": 1,
+        "miene": "ruhig",
+        "text": "Wer hat gesägt?",
+        "antwort": "Ich hab immer gedacht: Renate. Wer denn sonst?"
+       },
+       {
+        "gut": 0,
+        "miene": "misstrauisch",
+        "text": "Hätte ein kurzer Titel nicht gereicht?",
+        "antwort": "Doch. „Apfel.“ So heißen sie jetzt alle."
+       }
+      ]
+     },
+     {
+      "art": "schweigen",
+      "miene": "ruhig",
+      "sekunden": 7,
+      "text": "Über den Jungen haben sie nämlich gar nicht gelacht. Kein einziger. Und genau das hat er nie erfahren. Weil …",
+      "zeilen": [
+       "Sie reibt den Apfel blank.",
+       "Der Eimer macht „Plitsch“. Auf die Zwei.",
+       "Hinter der Glastür ticken die Uhren."
+      ],
+      "antwort": "Du fragst: „Weil was?“ Sie steckt den Apfel ein. „Weil mich immer einer unterbricht“, sagt sie. Dann holt sie ihn wieder heraus.",
+      "satz": "Weil ich es ihm malen wollte. Damit er es sieht. Ich hab gewartet, dass er zur Eröffnung kommt. Und dann war er nicht mal mehr auf dem Bild."
+     }
+    ],
+    "satz": "Mehr sage ich nicht. Wenn man es nur erzählt, glaubt es keiner. Bringen Sie mir den Rand. Dann sehen es alle."
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_gebote22",
+   "art": "handgriff",
+   "titel": "Zum Ersten, zum Zweiten",
+   "text": [],
+   "hilfen": [
+    "Viele bewegen sich. Nur einer sieht dabei zum Hammer.",
+    "Wenn im Saal keiner zum Hammer sieht, dann schau nach rechts, auf den Rahmen."
+   ],
+   "geloest": [
+    "Drei Gebote kamen von einem weißen Finger auf dem Rahmen. Der Mann dahinter will das Bild kaufen. Er bietet auf sich selbst, und zwar alles, was er hat."
+   ],
+   "gibt": [
+    "m_gebote22"
+   ],
+   "szene": {
+    "titel": "Zum Ersten, zum Zweiten",
+    "auftrag": "Wer wirklich bietet, schaut den Hammer an.",
+    "handgriff": "gebote",
+    "start": 400,
+    "leute": [
+     "nachtweih",
+     "zobel",
+     "edda",
+     "siebenhaar",
+     "fatma",
+     "renate",
+     "gisbert",
+     "milo"
+    ],
+    "gebote": [
+     {
+      "wer": "zobel",
+      "geste": "karte",
+      "preis": 450,
+      "nebenbei": [
+       {
+        "wer": "edda",
+        "geste": "faecher"
+       },
+       {
+        "wer": "milo",
+        "geste": "winken"
+       }
+      ],
+      "schauen": [
+       "renate"
+      ],
+      "text": "Vierhundertfünfzig, ganz hinten. Für die Schadensabteilung."
+     },
+     {
+      "wer": "siebenhaar",
+      "geste": "buch",
+      "preis": 600,
+      "nebenbei": [
+       {
+        "wer": "gisbert",
+        "geste": "nase"
+       },
+       {
+        "wer": "zobel",
+        "geste": "niesen"
+       },
+       {
+        "wer": "nachtweih",
+        "geste": "strecken"
+       }
+      ],
+      "schauen": [],
+      "text": "Sechshundert, mit Buch! Darf man das? Ich frage nur."
+     },
+     {
+      "wer": "zobel",
+      "geste": "karte",
+      "preis": 700,
+      "nebenbei": [
+       {
+        "wer": "edda",
+        "geste": "faecher"
+       },
+       {
+        "wer": "fatma",
+        "geste": "strecken"
+       }
+      ],
+      "schauen": [
+       "milo"
+      ],
+      "text": "Siebenhundert, zum Ersten. Zum Ersten und ein bisschen."
+     },
+     {
+      "wer": "bild",
+      "geste": "finger",
+      "preis": 750,
+      "nebenbei": [
+       {
+        "wer": "edda",
+        "geste": "faecher"
+       },
+       {
+        "wer": "milo",
+        "geste": "winken"
+       },
+       {
+        "wer": "siebenhaar",
+        "geste": "nase"
+       }
+      ],
+      "schauen": [],
+      "text": "Siebenhundertfünfzig, von … Moment. Da vorn sitzt doch gar keiner."
+     },
+     {
+      "wer": "siebenhaar",
+      "geste": "buch",
+      "preis": 900,
+      "nebenbei": [
+       {
+        "wer": "renate",
+        "geste": "nase"
+       },
+       {
+        "wer": "nachtweih",
+        "geste": "niesen"
+       }
+      ],
+      "schauen": [
+       "gisbert"
+      ],
+      "text": "Neunhundert, wieder mit Buch. Zum Ersten und ein halbes."
+     },
+     {
+      "wer": "bild",
+      "geste": "finger",
+      "preis": 950,
+      "nebenbei": [
+       {
+        "wer": "zobel",
+        "geste": "strecken"
+       },
+       {
+        "wer": "fatma",
+        "geste": "faecher"
+       }
+      ],
+      "schauen": [
+       "edda"
+      ],
+      "text": "Neunhundertfünfzig. Von rechts. Von sehr weit rechts."
+     },
+     {
+      "wer": "zobel",
+      "geste": "karte",
+      "preis": 1200,
+      "nebenbei": [
+       {
+        "wer": "milo",
+        "geste": "niesen"
+       },
+       {
+        "wer": "gisbert",
+        "geste": "nase"
+       },
+       {
+        "wer": "edda",
+        "geste": "winken"
+       }
+      ],
+      "schauen": [
+       "siebenhaar"
+      ],
+      "text": "Tausendzweihundert! Mehr hat die Schadensabteilung nicht genehmigt."
+     },
+     {
+      "wer": "bild",
+      "geste": "finger",
+      "preis": 1250,
+      "nebenbei": [
+       {
+        "wer": "edda",
+        "geste": "faecher"
+       },
+       {
+        "wer": "nachtweih",
+        "geste": "strecken"
+       }
+      ],
+      "schauen": [
+       "zobel",
+       "siebenhaar"
+      ],
+      "text": "Tausendzweihundertfünfzig. Das Bild bietet mit. Das Bild bietet auf sich selbst!"
+     }
+    ],
+    "proteste": [
+     {
+      "wer": "nachtweih",
+      "text": "Ich habe nur dem Eimer zugenickt."
+     },
+     {
+      "wer": "zobel",
+      "text": "Das war das Telefon, nicht ich."
+     },
+     {
+      "wer": "edda",
+      "text": "Kindchen, mir ist nur warm."
+     },
+     {
+      "wer": "siebenhaar",
+      "text": "Das war eine Fußnote."
+     },
+     {
+      "wer": "fatma",
+      "text": "Ich kauf doch kein halbes Bild, Schatz."
+     },
+     {
+      "wer": "renate",
+      "text": "Ich bin schon drauf."
+     },
+     {
+      "wer": "gisbert",
+      "text": "Vielleicht. Nein."
+     },
+     {
+      "wer": "milo",
+      "text": "Ich hab zwei Taler vierzig."
+     },
+     {
+      "wer": "bild",
+      "text": "Der Handschuh hält nur fest."
+     }
+    ]
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_folgen22",
+   "titel": "Laub unter den Schuhen",
+   "text": [
+    "Er hat die Röhre im Arm wie etwas, das schläft. Bleib hinter ihm, aber nicht zu nah."
+   ],
+   "hilfen": [
+    "Im Laub hört man jeden Schritt. Geh nur, wenn er auch geht."
+   ],
+   "geloest": [],
+   "gang": {
+    "art": "folgen",
+    "wer": "kamp",
+    "start": "am_auktionswagen",
+    "schwer": "mittel",
+    "ich": "am_packtor",
+    "weg": [
+     {
+      "ort": "unter_dem_ahorn",
+      "pause": 3,
+      "umdrehen": true
+     },
+     {
+      "ort": "im_laub",
+      "pause": 2,
+      "umdrehen": true
+     },
+     {
+      "ort": "am_museumswagen",
+      "pause": 3
+     },
+     {
+      "ort": "hofmitte",
+      "pause": 1,
+      "umdrehen": true
+     },
+     {
+      "ort": "am_hoftor",
+      "pause": 5
+     }
+    ]
+   },
+   "art": "schleichen",
+   "entdeckt": [
+    "Er bleibt stehen. Er schreibt etwas auf seinen Block und hält ihn unter die Laterne: „Bitte nicht nachkommen.“ Dann überlegt er und streicht das Nicht durch. Dann streicht er alles durch.",
+    "Du gehst zurück zur Tür. Als du wieder hinaussiehst, steht er noch immer beim Wagen."
+   ],
+   "verloren": [
+    "Nur noch Laub. Dann hörst du ihn doch: Er geht im Kreis. Er ist sehr gut im Weggehen, nur mit dem Ankommen hapert es."
+   ]
+  },
+  {
+   "id": "r_stille22",
+   "art": "handgriff",
+   "titel": "Nichts sagen",
+   "text": [],
+   "hilfen": [
+    "Leg die Hände in den Schoß. Es geht von allein."
+   ],
+   "geloest": [
+    "„Schön“, sagt jemand. Die Stimme klingt wie ein Scharnier, das man lange nicht gebraucht hat. „Schön, dass mal einer nicht fragt.“"
+   ],
+   "szene": {
+    "titel": "Nichts sagen",
+    "auftrag": "Er redet nur, wenn keiner fragt.",
+    "handgriff": "stille",
+    "bild": "bank",
+    "momente": [
+     {
+      "text": "Ein Ahornblatt landet auf deinem Knie. Es hat Zeit.",
+      "knopf": "Wegwischen",
+      "klang": "szene_blattfaellt"
+     },
+     {
+      "text": "Er seufzt. Es gäbe da eine sehr naheliegende Frage.",
+      "knopf": "„Geht es Ihnen gut?“"
+     },
+     {
+      "text": "Im Laubhaufen raschelt es. Jemand kommt heraus, sieht euch beide an und geht wieder hinein.",
+      "knopf": "„Ein Igel!“",
+      "klang": "szene_igel"
+     },
+     {
+      "text": "Drinnen ruft Herr Zumbusch: „Zum Zweiten und ein Drittel!“ Es klingt verzweifelt, aber richtig gerechnet.",
+      "knopf": "Auf die Uhr sehen",
+      "klang": "szene_saalsummt"
+     },
+     {
+      "text": "Er nimmt die Röhre von den Knien und stellt sie zwischen euch auf die Bank.",
+      "knopf": "Danach greifen",
+      "klang": "szene_bankknarrt"
+     },
+     {
+      "text": "Er holt Luft. Er lässt sie wieder hinaus. Er holt noch einmal Luft.",
+      "knopf": "„Ja?“",
+      "klang": "szene_tiefluft"
+     }
+    ]
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_rand22",
+   "art": "handgriff",
+   "titel": "Vierzig Zentimeter",
+   "text": [],
+   "hilfen": [
+    "Zieh den Streifen erst ganz auf. Dann schieb ihn an die rechte Kante."
+   ],
+   "geloest": [
+    "Der Hund hat eine ganze Kette Würste im Maul. Die letzte hängt noch auf der anderen Seite vom Schnitt, im Gras. Er sieht sehr glücklich aus.",
+    "Drei Meter zwanzig. Und auf dem Schild steht endlich, worüber."
+   ],
+   "gibt": [
+    "f_ganz22"
+   ],
+   "szene": {
+    "titel": "Vierzig Zentimeter",
+    "auftrag": "Dreiundvierzig Jahre war das aufgerollt.",
+    "handgriff": "blicke",
+    "rand": true,
+    "tafel": "Alle lachen über",
+    "tafel_rest": "den Hund hinter Ansgar.",
+    "ausgerollt": "Ein blauer Anzug, ein offener Mund, ein Kärtchen. Und ganz unten, hinter seinen Schuhen, läuft ein Hund."
+   },
+   "funde": {}
+  }
+ ],
+ "schluesse": [
+  {
+   "aus": [
+    "f_zehn22",
+    "f_heft22"
+   ],
+   "zeilen": [
+    "Am Donnerstag waren es zehn. Am Freitag waren es neun. Dazwischen lag eine einzige Nacht."
+   ],
+   "gibt": [
+    "f_jemand22"
+   ]
+  },
+  {
+   "aus": [
+    "f_alibi22",
+    "f_hand22"
+   ],
+   "zeilen": [
+    "Da war niemand, sagen sie. Und jedes Mal kommt danach noch ein halber Satz: Nur der Träger."
+   ],
+   "gibt": [
+    "f_niemand22"
+   ]
+  },
+  {
+   "aus": [
+    "f_niemand22",
+    "f_ansgar22"
+   ],
+   "zeilen": [
+    "Haferkamp. Kamp. Er hat sich gar nicht versteckt. Er hat nur vorne etwas weggelassen."
+   ],
+   "gibt": [
+    "f_kamp22"
+   ]
+  }
+ ],
+ "ziele": [
+  {
+   "id": "z_nacht22",
+   "text": "Herr Nachtweih steht zwischen drei Eimern und winkt mit einem Lappen.",
+   "hilfen": [
+    "Du bist in der Eingangshalle. Er steht gleich links bei den Eimern."
+   ],
+   "fertig": [
+    "f_lage22"
+   ]
+  },
+  {
+   "id": "z_konst22",
+   "text": "Herr Zumbusch wartet in Saal vier. Durch die Uhren, durch Saal fünf und dann rechts.",
+   "hilfen": [
+    "Aus der Halle geht es geradeaus zu den vierzig Uhren. Von dort nach rechts in Saal fünf und weiter in Saal vier."
+   ],
+   "wenn": [
+    "f_lage22"
+   ],
+   "fertig": [
+    "f_auftrag22"
+   ]
+  },
+  {
+   "id": "z_bild22",
+   "text": "Sieh dir das Bild genau an. Vor allem die rechte Seite.",
+   "hilfen": [
+    "Stell dich in Saal vier vor das Bild und such den Rahmen ab."
+   ],
+   "wenn": [
+    "f_auftrag22"
+   ],
+   "fertig": [
+    "f_rahmen22"
+   ]
+  },
+  {
+   "id": "z_buch22",
+   "text": "Wie breit war das Bild, als es ins Haus kam? Frag in der Direktion nach dem Eingangsbuch.",
+   "hilfen": [
+    "Die Direktion liegt direkt hinter Saal vier.",
+    "Das Buch liegt auf dem Sekretär. Frau Direktorin Blank unterschreibt dir das bestimmt."
+   ],
+   "wenn": [
+    "f_rahmen22"
+   ],
+   "fertig": [
+    "f_eingang22"
+   ]
+  },
+  {
+   "id": "z_leute22",
+   "text": "Drei Leute auf dem Bild sitzen im Saal davor. Frag herum, worüber gelacht wird.",
+   "hilfen": [
+    "Renate und Gisbert Oswald sitzen vorn, Tante Edda und der Professor dahinter.",
+    "Ganz hinten telefoniert Frau Zobel. Sie hat auch eine Meinung."
+   ],
+   "wenn": [
+    "f_eingang22"
+   ],
+   "fertig": [
+    "ereignis:milo22"
+   ]
+  },
+  {
+   "id": "z_blicke22",
+   "text": "Wer über etwas lacht, sieht hin. Finde heraus, wohin die neun schauen.",
+   "hilfen": [
+    "Stell dich vor das Bild und folge den Blicken."
+   ],
+   "wenn": [
+    "ereignis:milo22"
+   ],
+   "fertig": [
+    "f_blicke22"
+   ]
+  },
+  {
+   "id": "z_zehn22",
+   "text": "Wer war da noch? Zähl nach, was auf dem gemalten Tisch steht. Und frag Herrn Nachtweih, wie er das Bild grüßt.",
+   "hilfen": [
+    "Zähl vor dem Bild die Teller.",
+    "Das Heft mit den Grüßen liegt in der Wächterstube, neben dem Tonband.",
+    "Leg beides im Notizbuch zusammen."
+   ],
+   "wenn": [
+    "f_blicke22"
+   ],
+   "fertig": [
+    "f_jemand22"
+   ]
+  },
+  {
+   "id": "z_renate22",
+   "text": "Zehn Teller, ein leerer Stuhl. Frag die Braut, für wen er war.",
+   "hilfen": [
+    "Renate Oswald sitzt in der ersten Reihe, ganz links."
+   ],
+   "wenn": [
+    "f_jemand22"
+   ],
+   "fertig": [
+    "f_ansgar22"
+   ]
+  },
+  {
+   "id": "z_cosima22",
+   "text": "Cosima Rehbein steht in der Halle und kommt nicht weiter. Sprich mit ihr.",
+   "hilfen": [
+    "Sie steht vor den gerahmten Äpfeln, rechts vom Eingang."
+   ],
+   "wenn": [
+    "ereignis:cosima22"
+   ],
+   "fertig": [
+    "f_cosima22"
+   ]
+  },
+  {
+   "id": "z_fatma22",
+   "text": "Fatma sieht sich den Schnitt in der Werkstatt an. Frag sie, was sie dazu meint.",
+   "hilfen": [
+    "Die Werkstatt liegt links von der Eingangshalle."
+   ],
+   "wenn": [
+    "ereignis:uhr22"
+   ],
+   "fertig": [
+    "f_buch57_22"
+   ]
+  },
+  {
+   "id": "z_roehre22",
+   "text": "Hol den Rand aus dem Depot. Er soll bei den Kartenröhren liegen.",
+   "hilfen": [
+    "Ins Depot kommst du durch die Werkstatt.",
+    "Die Kartenröhren stehen im Depot ganz rechts, neben der Tür zur Rampe."
+   ],
+   "wenn": [
+    "f_buch57_22"
+   ],
+   "fertig": [
+    "f_luecke22",
+    "f_zettel22"
+   ]
+  },
+  {
+   "id": "z_blank22",
+   "text": "Frau Direktorin Blank hat den Zettel unterschrieben. Zeig ihn ihr.",
+   "hilfen": [
+    "Sie sitzt in der Direktion, hinter Saal vier. Zeig ihr den Zettel aus dem Notizbuch."
+   ],
+   "wenn": [
+    "f_zettel22"
+   ],
+   "fertig": [
+    "m_blank22"
+   ]
+  },
+  {
+   "id": "z_uhr22",
+   "text": "Die Rathausuhr steht. Finde heraus, was ihr fehlt.",
+   "hilfen": [
+    "Sie steht im Saal der Uhren, ganz links."
+   ],
+   "wenn": [
+    "ereignis:uhr22"
+   ],
+   "fertig": [
+    "f_deckel22"
+   ]
+  },
+  {
+   "id": "z_band22",
+   "text": "In der Wächterstube läuft ein Tonband mit. Hör dir an, wer um Viertel nach fünf unterwegs war.",
+   "hilfen": [
+    "Das Tonband steht in der Wächterstube, rechts von der Halle."
+   ],
+   "wenn": [
+    "m_band22"
+   ],
+   "fertig": [
+    "f_schritte22"
+   ]
+  },
+  {
+   "id": "z_viertel22",
+   "text": "Herr Zumbusch hat alle gefragt, wo sie um Viertel nach fünf waren. Sieh dir seine Liste an.",
+   "hilfen": [
+    "Er steht in Saal vier. Die Liste liegt neben dem Hammer."
+   ],
+   "wenn": [
+    "ereignis:uhr22"
+   ],
+   "fertig": [
+    "f_alibi22"
+   ]
+  },
+  {
+   "id": "z_milo22",
+   "text": "Milo hat den ganzen Nachmittag im Saal gezeichnet. Vielleicht hat er etwas gesehen.",
+   "hilfen": [
+    "Er sitzt an der Leiter in Saal vier.",
+    "Seine Blätter liegen auf dem Tisch mit den Schnittchen."
+   ],
+   "wenn": [
+    "ereignis:uhr22"
+   ],
+   "fertig": [
+    "f_hand22"
+   ]
+  },
+  {
+   "id": "z_pack22",
+   "text": "Das Ahornblatt kam vom Hof. Zwischen Hof und Saal vier liegt der Packraum. Sieh dich dort um.",
+   "hilfen": [
+    "Der Packraum ist hinter Saal vier, neben der Direktion.",
+    "Schau in das Packstroh."
+   ],
+   "wenn": [
+    "f_luecke22"
+   ],
+   "fertig": [
+    "f_karte22"
+   ]
+  },
+  {
+   "id": "z_titel22",
+   "text": "Cosima Rehbein weiß, was auf dem Rand ist. Frag sie noch einmal, aber mit Geduld.",
+   "hilfen": [
+    "Sie steht immer noch bei ihren Äpfeln. Stell dich zu ihr, ans Besucherbuch."
+   ],
+   "wenn": [
+    "f_buch57_22"
+   ],
+   "fertig": [
+    "f_titel22"
+   ]
+  },
+  {
+   "id": "z_beide22",
+   "text": "Cosima hat Ansgar gemalt. Das weiß Renate nicht. Sag es ihr.",
+   "hilfen": [
+    "Renate Oswald sitzt noch in der ersten Reihe."
+   ],
+   "wenn": [
+    "f_titel22"
+   ],
+   "fertig": [
+    "f_keine22"
+   ]
+  },
+  {
+   "id": "z_wer22",
+   "text": "Alle sagen: Da war niemand. Auf Milos Blättern ist am Rand immer dieselbe Hand. Leg beides zusammen.",
+   "hilfen": [
+    "Nimm im Notizbuch „Da war niemand“ und „Die Hand am Rand“."
+   ],
+   "wenn": [
+    "f_alibi22",
+    "f_hand22"
+   ],
+   "fertig": [
+    "f_niemand22"
+   ]
+  },
+  {
+   "id": "z_kamp22",
+   "text": "Er heißt Kamp. Warum nimmt Herr Kamp den Rand? Denk an die Familie der Braut.",
+   "hilfen": [
+    "Tante Edda heißt mit Nachnamen Haferkamp. Sprich es einmal langsam aus.",
+    "Leg „Nur der Träger“ und „Ansgar“ zusammen."
+   ],
+   "wenn": [
+    "f_niemand22"
+   ],
+   "fertig": [
+    "f_kamp22"
+   ]
+  },
+  {
+   "id": "z_acht22",
+   "text": "Gleich ist es acht. Ansgar läuft dir nicht weg, er hat das Bild zu halten. Sag Herrn Zumbusch, dass es losgehen kann.",
+   "hilfen": [
+    "Herr Zumbusch steht in Saal vier hinter seinem Pult."
+   ],
+   "wenn": [
+    "f_kamp22",
+    "f_keine22",
+    "f_schritte22",
+    "f_karte22",
+    "f_deckel22",
+    "m_blank22"
+   ],
+   "fertig": [
+    "ereignis:auktion22"
+   ]
+  },
+  {
+   "id": "z_hammer22",
+   "text": "Herr Zumbusch sieht vor lauter Aufregung nur noch Hände. Stell dich neben den Hammer und hilf ihm.",
+   "hilfen": [
+    "Der Platz ist gleich neben seinem Pult, vorn rechts."
+   ],
+   "wenn": [
+    "ereignis:auktion22"
+   ],
+   "fertig": [
+    "raetsel:r_gebote22"
+   ]
+  },
+  {
+   "id": "z_folgen22",
+   "text": "Damals ist ihm keiner nachgegangen. Geh ihm nach. Leise, damit er nicht wieder wegläuft.",
+   "hilfen": [
+    "Durch den Packraum kommst du in den Hof."
+   ],
+   "wenn": [
+    "ereignis:weg22"
+   ],
+   "fertig": [
+    "raetsel:r_folgen22"
+   ]
+  },
+  {
+   "id": "z_stille22",
+   "text": "Auf der Bank unter dem Ahorn ist noch Platz. Setz dich dazu. Und sag nichts.",
+   "hilfen": [
+    "Die Bank steht im Hof unter dem großen Ahorn."
+   ],
+   "wenn": [
+    "ereignis:tor22"
+   ],
+   "fertig": [
+    "raetsel:r_stille22"
+   ]
+  },
+  {
+   "id": "z_reden22",
+   "text": "Er redet. Hör zu.",
+   "hilfen": [
+    "Sprich mit ihm, auf der Bank."
+   ],
+   "wenn": [
+    "raetsel:r_stille22"
+   ],
+   "fertig": [
+    "m_nie22"
+   ]
+  },
+  {
+   "id": "z_zeigen22",
+   "text": "Er glaubt, sie lachen über ihn. Du weißt, wohin sie wirklich sehen. Zeig es ihm.",
+   "hilfen": [
+    "Zeig ihm aus dem Notizbuch „Knapp über dem Gras“."
+   ],
+   "wenn": [
+    "m_nie22"
+   ],
+   "fertig": [
+    "ereignis:roehre22"
+   ]
+  },
+  {
+   "id": "z_rand22",
+   "text": "Zurück in Saal vier! Herr Zumbusch hält sich gerade noch bei zum Zweiten und drei Viertel.",
+   "hilfen": [
+    "Das Bild wartet in Saal vier, ohne Rahmen. Geh ganz nah heran."
+   ],
+   "wenn": [
+    "ereignis:roehre22"
+   ],
+   "fertig": [
+    "raetsel:r_rand22"
+   ]
+  },
+  {
+   "id": "z_rede22",
+   "text": "In diesem Saal ist noch ein halber Satz offen. Er steht rechts neben dem Bild.",
+   "hilfen": [
+    "Sprich mit Ansgar."
+   ],
+   "wenn": [
+    "ereignis:hund22"
+   ],
+   "fertig": [
+    "ereignis:rede22"
+   ]
+  },
+  {
+   "id": "z_dritten22",
+   "text": "Herr Zumbusch hält seit einer Stunde den Hammer hoch. Erlöse ihn.",
+   "hilfen": [
+    "Er steht hinter seinem Pult, und sein Arm zittert."
+   ],
+   "wenn": [
+    "ereignis:rede22"
+   ],
+   "fertig": [
+    "ereignis:apfel22"
+   ]
+  },
+  {
+   "id": "z_ende22",
+   "text": "Milo sitzt draußen im Hof auf der Bank. Fatma hat etwas für dich. Sag gute Nacht und geh hinaus.",
+   "hilfen": [
+    "In den Hof kommst du durch die Wächterstube oder durch den Packraum.",
+    "Fatma steht mitten im Hof."
+   ],
+   "wenn": [
+    "ereignis:apfel22"
+   ],
+   "fertig": [
+    "ereignis:schluss22"
+   ]
+  }
+ ],
+ "dinge": [
+  {
+   "id": "eimer_halle_2",
+   "zeilen": [
+    "„Plitsch“, sagt der Eimer. Am Henkel hängt ein Schild: „Leihgabe, bitte nicht berühren.“ Herr Nachtweih beschriftet alles, was länger als einen Tag im Haus ist."
+   ]
+  },
+  {
+   "id": "garderobe",
+   "zeilen": [
+    "Elf Mäntel und ein Regenschirm. Der Regenschirm steht seit dem Frühjahr hier. Er hat inzwischen einen Haken mit seinem Namen."
+   ]
+  },
+  {
+   "id": "halle_bank",
+   "zeilen": [
+    "Auf dem Schildchen steht: „Bank für müde Füße. Gestiftet von müden Füßen.“"
+   ]
+  },
+  {
+   "id": "uhr_5",
+   "zeilen": [
+    "Vierzig Uhren, und alle gehen. Es ist kein Ticken, es ist eher ein Teppich. Herr Nachtweih sagt: „Man hört ihn erst, wenn ein Faden fehlt.“"
+   ]
+  },
+  {
+   "id": "kissen_stopfpilz",
+   "zeilen": [
+    "Der Stopfpilz liegt auf Samt. Daneben steht: „Wofür? Vorschläge bitte in den Kasten.“ Im Kasten liegen vierundsechzig Vorschläge und ein Socken."
+   ]
+  },
+  {
+   "id": "schnittchen",
+   "zeilen": [
+    "Käse, Gurke, Käse. Auf einem Kärtchen steht: „Bitte erst nach dem dritten Schlag.“ In der Mitte fehlt eins. Dort hat jemand nur zwei Schläge abgewartet."
+   ]
+  },
+  {
+   "id": "eimer_vier_1",
+   "zeilen": [
+    "Der Eimer steht unter dem Loch. Eigentlich ist das der beste Platz im Saal. Man sieht von hier das Bild und den Himmel."
+   ]
+  },
+  {
+   "id": "direktionsakten",
+   "zeilen": [
+    "Drei Ordner: „Unterschrieben“, „Auch unterschrieben“ und „Vermutlich unterschrieben“."
+   ]
+  },
+  {
+   "id": "direktionsfarn",
+   "zeilen": [
+    "Auf einem der unteren Blätter steht in blauer Tinte: „Genehmigt. Blank.“ Der Farn wächst seitdem ohne jedes Bedenken."
+   ]
+  },
+  {
+   "id": "auktionswagen",
+   "zeilen": [
+    "„Stemmler trägt alles“, steht auf dem Wagen der Spedition. In den Staub darunter hat jemand mit dem Finger ein Gesicht gemalt. Es hat keinen Mund."
+   ]
+  },
+  {
+   "id": "laubhaufen",
+   "zeilen": [
+    "Der Haufen atmet. Ein Schild steckt darin: „Igel. Bitte bis März nicht wecken.“ Die Handschrift kennst du von den Eimern."
+   ]
+  },
+  {
+   "id": "kochplatte",
+   "zeilen": [
+    "Der Kessel ist noch warm. Herr Nachtweih trinkt seinen Tagtee genau wie seinen Nachttee. Er macht dabei nur die Augen zu."
+   ]
+  }
+ ],
+ "ereignisse": [
+  {
+   "id": "milo22",
+   "zeilen": [
+    "Du stehst im Gang zwischen den Stühlen und schlägst das Notizbuch auf. Ein Schleier, ein Vielleicht, ein Reh, ein Abgrund und eine Badewanne.",
+    {
+     "wer": "milo",
+     "text": "Ich hab mitgehört. Fünf Leute, und jeder glaubt, es geht um ihn."
+    },
+    {
+     "wer": "ich",
+     "text": "Der Professor nicht. Der glaubt, es geht um die Welt."
+    },
+    {
+     "wer": "milo",
+     "text": "Um seine. Aber irgendwas stimmt nicht. Wenn ich über jemanden lache, dann guck ich den doch an."
+    },
+    "Ihr seht beide zum Bild. Neun Leute sehen überallhin. Nur nicht zur Torte."
+   ],
+   "wenn": [
+    "m_schleier22",
+    "m_vielleicht22",
+    "m_lied22",
+    "m_welt22",
+    "m_preis22"
+   ],
+   "gibt": [
+    "f_lachen22"
+   ],
+   "titel": "Fünf Antworten",
+   "zu": "im_gang"
+  },
+  {
+   "id": "cosima22",
+   "zeilen": [
+    "In der Halle scheppert es. Man hört Herrn Nachtweih rufen: „Guten Abend! Tag! Frau Rehbein!“",
+    "Der Professor nimmt sein Buch vom Schoß und setzt sich gerade hin. „Die Malerin“, flüstert er. „Die lebt?“",
+    "Renate Oswald sagt nichts. Sie dreht sich nur mit dem Rücken zur Tür. Du gehst los, durch die Uhren."
+   ],
+   "wenn": [
+    "f_ansgar22"
+   ],
+   "titel": "Ein Eimer fällt um",
+   "zu": "uhrenmitte",
+   "personen": {
+    "cosima": "an_den_aepfeln"
+   }
+  },
+  {
+   "id": "uhr22",
+   "zeilen": [
+    "Erst hörst du gar nichts Besonderes. Dann hörst du genau das.",
+    "Herr Nachtweih hebt den Finger. Er nimmt sogar die Sonnenbrille ab. Draußen wird es blau.",
+    {
+     "wer": "nachtweih",
+     "text": "Neununddreißig."
+    },
+    {
+     "wer": "ich",
+     "text": "Was?"
+    },
+    {
+     "wer": "nachtweih",
+     "text": "Es ticken nur neununddreißig. Die Rathausuhr ist stehen geblieben. Das hat sie noch nie getan!"
+    },
+    "Sie zeigt Viertel nach fünf. In weniger als drei Stunden fällt der Hammer.",
+    "Hinter euch geht die Tür. Fatma hat Laub im Haar und ein Buch unter dem Arm. Auf dem Rücken steht eine Siebenundfünfzig.",
+    {
+     "wer": "fatma",
+     "text": "Herr Zumbusch hat bei mir auch angerufen. Er wollte fragen, ob er noch jemanden fragen darf. Zeig mir mal den Rahmen, Schatz."
+    }
+   ],
+   "wenn": [
+    "f_cosima22",
+    "f_lachen22"
+   ],
+   "titel": "Ein Faden fehlt",
+   "zeit": "abend",
+   "zu": "uhrenmitte",
+   "personen": {
+    "fatma": "am_zeichentisch"
+   }
+  },
+  {
+   "id": "beide22",
+   "zeilen": [
+    "Renate Oswald geht durch Saal fünf und durch die Uhren. Sie geht sehr schnell. In der Halle bleibt sie stehen. Zwischen ihr und Cosima Rehbein stehen zwei Eimer.",
+    {
+     "wer": "renate",
+     "text": "Du hast ihn gemalt."
+    },
+    {
+     "wer": "cosima",
+     "text": "Natürlich hab ich ihn gemalt. Und du hast ihn abschneiden lassen."
+    },
+    {
+     "wer": "renate",
+     "text": "Ich? Ich hab gedacht, du hast ihn weggelassen!"
+    },
+    "„Plitsch“, sagt der eine Eimer. „Plitsch“, sagt der andere.",
+    {
+     "wer": "cosima",
+     "text": "Ich lasse keinen weg."
+    },
+    {
+     "wer": "renate",
+     "text": "Ich schneide keinen ab."
+    },
+    "Man sieht, wie sie beide rechnen. Dreiundvierzig Jahre, durch eine einzige Frage.",
+    {
+     "wer": "cosima",
+     "text": "Ja, aber wer denn dann?"
+    }
+   ],
+   "wenn": [
+    "m_gemalt22"
+   ],
+   "gibt": [
+    "f_keine22"
+   ],
+   "titel": "Zwei Eimer",
+   "zu": "hallenmitte",
+   "personen": {
+    "renate": "hallenmitte"
+   }
+  },
+  {
+   "id": "auktion22",
+   "zeilen": [
+    "Neununddreißig Uhren schlagen acht. Die Rathausuhr lässt sich Zeit. Man soll ruhig merken, dass sie krank war.",
+    "In Saal vier sitzen alle auf ihren Klappstühlen. Das Bild steht jetzt vorn auf einer Staffelei. Zwei weiße Handschuhe halten es von hinten fest.",
+    "Cosima Rehbein ist bis zur Tür mitgekommen. Mit einem Fuß ist sie im Saal. Der andere ist noch dagegen.",
+    {
+     "wer": "ich",
+     "text": "Fangen Sie an. Aber langsam."
+    },
+    {
+     "wer": "konstantin",
+     "text": "Ich kann nur bis drei zählen!"
+    },
+    {
+     "wer": "ich",
+     "text": "Dann zählen Sie in Vierteln."
+    }
+   ],
+   "wenn": [
+    "m_acht22"
+   ],
+   "titel": "Es schlägt acht",
+   "zeit": "nacht",
+   "zu": "im_gang",
+   "personen": {
+    "renate": [
+     35.5,
+     5.5
+    ],
+    "gisbert": [
+     36.5,
+     5.5
+    ],
+    "edda": [
+     35.5,
+     7.5
+    ],
+    "siebenhaar": [
+     41.5,
+     7.5
+    ],
+    "zobel": "ganz_hinten",
+    "fatma": [
+     40.5,
+     5.5
+    ],
+    "nachtweih": [
+     40.5,
+     7.5
+    ],
+    "milo": "an_der_stehleiter",
+    "blank": "an_den_schnittchen",
+    "cosima": [
+     32.5,
+     4.5
+    ],
+    "kamp": "rechts_vom_bild",
+    "konstantin": "am_hammerpult"
+   }
+  },
+  {
+   "id": "weg22",
+   "zeilen": [
+    {
+     "wer": "konstantin",
+     "text": "Tausendzweihundertfünfzig, zum Ersten. Zum Zweiten. Zum … Dürfte ich fragen, wer da bietet?"
+    },
+    "Früher hätte er einfach zugeschlagen. Zwölf Köpfe drehen sich nach rechts. Zwölf Leute sehen genau dorthin, wo er steht.",
+    "Das hat er sich dreiundvierzig Jahre lang erspart.",
+    "Fatma ist die Schnellste. Sie hat die Staffelei, bevor sie kippt. Dahinter steht niemand mehr. Die Tür zum Packraum geht langsam wieder zu.",
+    {
+     "wer": "ich",
+     "text": "Zählen Sie weiter. Ich hole den Rest."
+    },
+    {
+     "wer": "konstantin",
+     "text": "Zum Zweiten. Zum Zweiten und ein Viertel."
+    }
+   ],
+   "wenn": [
+    "raetsel:r_gebote22"
+   ],
+   "gibt": [
+    "f_gebot22"
+   ],
+   "titel": "„Dürfte ich fragen?“",
+   "zu": "im_gang",
+   "personen": {
+    "kamp": "am_packtor"
+   }
+  },
+  {
+   "id": "tor22",
+   "zeilen": [
+    "Das Hoftor steht offen. Dahinter sind die Straße, die Laternen und der Rest der Welt. Er bleibt davor stehen, die Röhre im Arm.",
+    "Vor dreiundvierzig Jahren war es ein Gartentor.",
+    "Er steht lange da. Dann dreht er um. Er geht zu der Bank unter dem Ahorn, setzt sich an das eine Ende und lässt das andere frei."
+   ],
+   "wenn": [
+    "raetsel:r_folgen22"
+   ],
+   "titel": "Das offene Tor",
+   "zu": "im_laub",
+   "personen": {
+    "kamp": [
+     36.5,
+     16.5
+    ]
+   }
+  },
+  {
+   "id": "roehre22",
+   "zeilen": [
+    "Er nimmt die Röhre auf den Schoß. Einen Deckel hat sie nicht mehr. Den hast du in der Manteltasche.",
+    "Das Papier kommt heraus wie eine Zunge. Er rollt es auf, eine Handbreit. Er rollt noch eine Handbreit. Du sitzt auf der falschen Seite. Du siehst nicht das Bild. Du siehst nur ihn.",
+    "Er sieht oben hin und verzieht das Gesicht. Dann wandern seine Augen nach unten. Sehr weit nach unten.",
+    "Zuerst klingt es wie ein Husten. Dann klingt es wie ein rostiges Tor. Es dauert, bis du verstehst, was es ist. Er lacht.",
+    {
+     "wer": "kamp",
+     "text": "Das müssen Sie … Nein. Das müssen die sehen!"
+    },
+    "Er steht schon. Dann fällt ihm ein, wo er hinwill. Er setzt sich wieder.",
+    {
+     "wer": "kamp",
+     "text": "Da drinnen sind zwölf."
+    },
+    "Er holt einen schmalen Streifen aus der Brieftasche und gibt ihn dir. „Den brauche ich dann wohl nicht mehr“, sagt er."
+   ],
+   "wenn": [
+    "m_knie22"
+   ],
+   "gibt": [
+    "f_streifen22"
+   ],
+   "titel": "Siebenundfünfzig",
+   "zu": "unter_dem_ahorn",
+   "wahl": {
+    "frage": "Was rätst du ihm?",
+    "optionen": [
+     {
+      "id": "redet22",
+      "text": "„Reden Sie. Es fehlt ja nur ein halber Satz.“",
+      "zeilen": [
+       {
+        "wer": "kamp",
+        "text": "Ein halber."
+       },
+       "Er übt auf dem ganzen Weg über den Hof. „Ich wünsche euch, dass. Ich wünsche euch, dass.“ Der Igel hört zu und lacht nicht."
+      ],
+      "gibt": [
+       "g_zb_ansgar_redet"
+      ]
+     },
+     {
+      "id": "schreibt22",
+      "text": "„Schreiben Sie es auf. Jemand liest es vor.“",
+      "zeilen": [
+       "Er setzt den Block aufs Knie. Diesmal streicht er nichts durch. Er schreibt eine einzige Zeile, reißt das Blatt ab und faltet es nicht.",
+       {
+        "wer": "kamp",
+        "text": "So geht es. So habe ich es ja die ganze Zeit gemacht. Nur nie den richtigen Leuten."
+       }
+      ],
+      "gibt": [
+       "g_zb_ansgar_schreibt"
+      ]
+     }
+    ]
+   },
+   "personen": {
+    "kamp": null,
+    "ansgar": "rechts_vom_bild"
+   }
+  },
+  {
+   "id": "hund22",
+   "zeilen": [
+    "Einen Augenblick lang sagt niemand etwas. Auf dem Bild lachen neun Leute, und davor stehen zwölf und sehen auf eine Stelle knapp über dem Gras.",
+    {
+     "wer": "renate",
+     "text": "Der Hund."
+    },
+    "Dann, viel lauter:",
+    {
+     "wer": "renate",
+     "text": "Schorschs Hund! Mit den Würsten! Mit der ganzen Kette! Er ist zweimal um den Flieder gelaufen!"
+    },
+    "Sie lacht. Sie lacht genau wie auf dem Bild. Es ist dasselbe Lachen, es ist nur dreiundvierzig Jahre lang nicht benutzt worden.",
+    {
+     "wer": "renate",
+     "text": "Das war es! Das habe ich nicht mehr gewusst. Ich hab mich umgedreht, und du warst weg, und von da an wusste ich nur noch, dass du weg warst."
+    },
+    "Er schaut auf das Bild. Er schaut auf seine Schwester. Hinter ihm geht die Tür ganz auf.",
+    {
+     "wer": "cosima",
+     "text": "Links herum. Er ist links herum um den Flieder."
+    },
+    "Cosima Rehbein steht im Saal. Mit beiden Füßen.",
+    {
+     "wer": "siebenhaar",
+     "text": "Dreihundertzwölf Seiten!"
+    },
+    "Der Professor ist aufgestanden. Alle rechnen mit dem Schlimmsten.",
+    {
+     "wer": "siebenhaar",
+     "text": "Dreihundertzwölf Seiten, und es ist ein Hund! Das ist ja herrlich! Dann muss ich ja noch einmal ganz von vorn anfangen!"
+    },
+    {
+     "wer": "gisbert",
+     "text": "Was denn für ein Hund?"
+    },
+    "Alle drehen sich zu ihm um.",
+    {
+     "wer": "renate",
+     "text": "Den hast du nicht gesehen? Der ist doch mitten durch die Wiese gelaufen!"
+    },
+    {
+     "wer": "gisbert",
+     "text": "Ich hab dich angesehen."
+    }
+   ],
+   "wenn": [
+    "raetsel:r_rand22"
+   ],
+   "titel": "Der Hund",
+   "zu": "vor_dem_bild",
+   "personen": {
+    "cosima": "im_gang",
+    "siebenhaar": [
+     39.5,
+     4.5
+    ],
+    "renate": [
+     37.5,
+     3.5
+    ]
+   }
+  },
+  {
+   "id": "rede22",
+   "zeilen": [
+    {
+     "wer": "renate",
+     "text": "Ich hab gefragt. Dreiundvierzig Jahre hab ich gefragt."
+    },
+    {
+     "wer": "ansgar",
+     "text": "Ich hab nur gehört, dass ihr gelacht habt."
+    },
+    "Sie geht zu ihm. Es sind genau zehn Schritte. Sie nimmt ihn am Ärmel, so, wie man jemanden nimmt, der sonst wieder geht.",
+    "Gisbert steht auf und klappt einen Stuhl auf. Er stellt ihn in die erste Reihe, ganz rechts.",
+    {
+     "wer": "gisbert",
+     "text": "Der war die ganze Zeit frei."
+    },
+    "Es ist so still, dass man den Eimer hört. Dann hört man noch etwas. Es ist Tante Edda. Sie summt „Das Reh am Bach“. Bei der dritten Strophe summen alle mit.",
+    {
+     "wer": "konstantin",
+     "text": "Zum Zweiten und neun Zehntel. Ich frage ja nur!"
+    }
+   ],
+   "wenn": [
+    "m_rede22"
+   ],
+   "titel": "Der zehnte Stuhl",
+   "zu": "vor_dem_bild",
+   "personen": {
+    "ansgar": [
+     42.5,
+     5.5
+    ],
+    "renate": [
+     41.5,
+     5.5
+    ],
+    "gisbert": [
+     40.5,
+     5.5
+    ],
+    "fatma": [
+     36.5,
+     3.5
+    ],
+    "siebenhaar": [
+     41.5,
+     7.5
+    ]
+   }
+  },
+  {
+   "id": "zuschlag22",
+   "zeilen": [
+    "Ansgar Haferkamp gehört jetzt ein Bild, auf dem alle über einen Hund lachen. Umdrehen will er es nicht mehr.",
+    {
+     "wer": "ansgar",
+     "text": "Und wohin damit? Ich hab ein Zimmer. Das Bild ist länger als das Zimmer."
+    },
+    "Er sieht dich an. Renate sieht dich an. Neun Leute auf dem Bild sehen den Hund an."
+   ],
+   "wenn": [
+    "m_dritten22"
+   ],
+   "titel": "Zugeschlagen",
+   "zu": "vor_dem_bild",
+   "wahl": {
+    "frage": "Wohin gehört das Bild?",
+    "optionen": [
+     {
+      "id": "haengt22",
+      "text": "Hierher. Damit es alle zu Ende lesen können.",
+      "zeilen": [
+       {
+        "wer": "ansgar",
+        "text": "Als Leihgabe. Nur bis Montag."
+       },
+       "Alle lachen, sogar die Direktorin. Von welchem Montag er redet, fragt niemand. Herr Nachtweih schreibt schon ins Heft: „Guten Abend, alle zehn. Guten Abend, Hund.“"
+      ],
+      "gibt": [
+       "g_zb_bild_haengt"
+      ]
+     },
+     {
+      "id": "geht22",
+      "text": "Zu Renate und Gisbert. Es war ein Hochzeitsgeschenk.",
+      "zeilen": [
+       {
+        "wer": "renate",
+        "text": "So eine lange Wand haben wir gar nicht!"
+       },
+       {
+        "wer": "gisbert",
+        "text": "Dann nehmen wir eben den Schrank raus."
+       },
+       {
+        "wer": "ansgar",
+        "text": "Den trage ich."
+       },
+       "Cosima Rehbein sagt nichts. Sie holt nur das alte Kärtchen aus der Manteltasche: „Zur Hochzeit. Mit etwas Verspätung.“ Das letzte Wort schreibt sie eben noch dazu."
+      ],
+      "gibt": [
+       "g_zb_bild_geht"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "apfel22",
+   "zeilen": [
+    "Herr Zumbusch hat schon eingepackt. Dann sieht er zum Loch im Dach und packt den Hammer wieder aus.",
+    {
+     "wer": "konstantin",
+     "text": "Frau Rehbein, dürfte ich Sie etwas fragen? Dürfte ich Ihre Äpfel versteigern?"
+    },
+    {
+     "wer": "cosima",
+     "text": "Äpfel gehen nicht weg."
+    },
+    {
+     "wer": "konstantin",
+     "text": "Zum Ersten?"
+    },
+    "Frau Zobel lässt das Telefon sinken. „Heiter und unbeschädigt“, sagt sie andächtig. „Ich nehme zwanzig.“ Die Direktorin nimmt einen und liest vorher das Kleingedruckte. Tante Edda nimmt den mit dem Wurm.",
+    "Eine Viertelstunde später hat das Museum ein Dach. In der Halle hängen dreiundvierzig Nägel und kein einziger Apfel.",
+    {
+     "wer": "konstantin",
+     "text": "Weg."
+    },
+    "Cosima Rehbein sieht die leere Wand an, lange und mit schiefem Kopf. Dann zieht sie den Pinsel hinter dem Ohr hervor.",
+    {
+     "wer": "cosima",
+     "text": "Dann muss ich jetzt wohl wieder Leute malen."
+    }
+   ],
+   "wenn": [
+    "ereignis:zuschlag22"
+   ],
+   "titel": "Äpfel",
+   "zu": "im_gang",
+   "personen": {
+    "milo": [
+     20.5,
+     16.5
+    ],
+    "fatma": "hofmitte",
+    "cosima": "an_den_aepfeln",
+    "nachtweih": "an_den_eimern",
+    "renate": [
+     41.5,
+     3.5
+    ],
+    "gisbert": [
+     42.5,
+     4.5
+    ]
+   }
+  },
+  {
+   "id": "schluss22",
+   "zeilen": [
+    "Eine Postkarte. Vorn ist das Haus am Hang, mit Schnee darauf, obwohl noch gar keiner liegt. Hinten stehen drei Zeilen in einer Schrift, die du inzwischen kennst.",
+    "„Kommen Sie im November. Bringen Sie eine Frage mit, die mir noch niemand gestellt hat. Ich habe schon hundert. Hedda Brandt.“",
+    "Milo liest mit. Dann sieht er wieder auf sein Blatt. Am Rand ist ein Ärmel. Er ist blau.",
+    {
+     "wer": "milo",
+     "text": "Ich hab gesagt, da ist einer zufällig vorbeigelaufen."
+    },
+    {
+     "wer": "ich",
+     "text": "Und jetzt?"
+    },
+    "Über euch lässt der Ahorn ein Blatt los. Es nimmt sich Zeit.",
+    {
+     "wer": "milo",
+     "text": "Jetzt glaub ich, am Rand ist nie einer zufällig."
+    }
+   ],
+   "wenn": [
+    "m_post22"
+   ],
+   "titel": "Am Rand",
+   "zu": "an_der_hofbank"
+  }
+ ]
+}

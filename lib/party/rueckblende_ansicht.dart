@@ -6,6 +6,7 @@ import 'package:mordakte_core/mordakte_core.dart';
 import '../game/game_view.dart';
 import '../game/szenen_erweiterung.dart' show SzenenUmgebung;
 import '../klang/tat_ton.dart';
+import '../stil/schonung.dart';
 import '../stil/stil.dart';
 import 'karte_session.dart';
 import 'rueckblende_regie.dart';
@@ -45,7 +46,9 @@ class _RueckblendeAnsichtState extends State<RueckblendeAnsicht> {
       });
       return;
     }
-    final session = _session = PartyKartenSession(widget.sitzung, rueckblendeModus: true, zeitraffer: widget.sitzung.zeitraffer, mitRegie: true);
+    final session = _session = PartyKartenSession(widget.sitzung, rueckblendeModus: true, zeitraffer: widget.sitzung.zeitraffer, mitRegie: true)
+      // Im Browser entsteht das Haus erst nach und nach: Der Film beginnt, wenn es zu sehen ist.
+      ..wartet = Schonung.an;
     session.fertig.addListener(_fertig);
     _ton = TatTon(session.zeit, widget.sitzung.rueckblende.ablauf.matrix.ereignisse);
   }
@@ -114,7 +117,13 @@ class _RueckblendeAnsichtState extends State<RueckblendeAnsicht> {
           ),
         ),
         // Schmales Handy mit sehr großer Schrift: Der Knopf wird kleiner, statt aus dem Bild zu laufen.
-        Flexible(child: FittedBox(fit: BoxFit.scaleDown, child: FilmTaste(text: widget.sitzung.ui('ui.rueckblende.nochmal'), icon: Icons.replay_rounded, onTap: session.neuStarten))),
+        Expanded(
+          child: Align(
+            alignment: Alignment.centerRight,
+            heightFactor: 1,
+            child: FittedBox(fit: BoxFit.scaleDown, child: FilmTaste(text: widget.sitzung.ui('ui.rueckblende.nochmal'), icon: Icons.replay_rounded, onTap: session.neuStarten)),
+          ),
+        ),
       ],
     );
     final leiste = switch (session.regie) {
@@ -122,7 +131,7 @@ class _RueckblendeAnsichtState extends State<RueckblendeAnsicht> {
       null => null,
     };
     // Die Szene malt sonst über ihren Rand in die Kopfzeile mit der Uhr (F6-SPIEL-01).
-    final film = ClipRect(child: GameView(session: session, steuerung: false, umgebung: SzenenUmgebung.nacht));
+    final film = ClipRect(child: GameView(session: session, steuerung: false, umgebung: SzenenUmgebung.nacht, onBereit: (da) => session.wartet = !da));
     if (widget.rahmen case final r?) return r(context, film, Column(mainAxisSize: MainAxisSize.min, children: [uhr, ?leiste]));
     return ColoredBox(
       color: const Color(0xFF0B0A0E),

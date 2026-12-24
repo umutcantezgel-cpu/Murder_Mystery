@@ -336,7 +336,7 @@ class _BeschattungSeiteState extends State<BeschattungSeite> {
                     child: InkWell(
                       key: ValueKey('album-${x.nr}'),
                       onTap: () => unawaited(_insAlbum(a, x)),
-                      child: Abzug(x, breite: 150, gewaehlt: identical(x, _album)),
+                      child: Abzug(x, breite: !MRahmen.doppelseite(context) ? 150 : (bilder.length <= 3 ? 270 : 200), gewaehlt: identical(x, _album)),
                     ),
                   ),
               ],

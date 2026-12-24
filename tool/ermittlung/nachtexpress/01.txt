@@ -15,7 +15,7 @@ Der Nachtexpress hält. Eine Tür geht auf, jemand steigt aus, und genau da muss
 „Gesundheit“, sagt eine freundliche Stimme. Als du die Augen wieder aufmachst, ist der Bahnsteig leer. Schade. Du hättest dich gern bedankt.
 = “Bless you,” says a friendly voice. When you open your eyes again, the platform is empty. Pity. You would have liked to say thank you.
 
-@personen conductor=2.5/10.5 lindqvist=16.5/11.5 countess=beim_sessel singer=neben_dem_klavier doctor=am_salonende secretary=neben_der_schreibmaschine waiter=bordkueche watchmaker=am_wagenende nagl=im_postwagen
+@personen conductor=2.5/10.5 lindqvist=16.5/11.5 countess=beim_sessel singer=neben_dem_klavier doctor=am_salonende secretary=22.5/12.5 waiter=bordkueche watchmaker=am_wagenende nagl=im_postwagen
 @neu nagl coat=#3E5A46 skin=#eac0a0 hair=#c9a25a hat=cap build=tall outfit=suit gender=m
 # Nagl
 = Nagl
@@ -633,7 +633,7 @@ singer: Hey, Sie da! F-Dur! Mein Pianist sitzt in Salzburg und wartet auf den fa
 = Hey, you there! F major! My pianist is sitting in Salzburg waiting for the wrong train. I need a left hand!
 Sie klappt den Deckel auf. Alle rücken näher. Sogar Greta ist aus dem Speisewagen gekommen und bleibt beim Sofa stehen.
 = She opens the lid. Everybody moves closer. Even Greta has come over from the dining car and stops by the sofa.
-+personen secretary=20.5/11.5 lindqvist=16.5/11.5 watchmaker=19.5/11.5 waiter=20.5/9.5
++personen secretary=20.5/12.5 lindqvist=16.5/11.5 watchmaker=19.5/11.5 waiter=20.5/9.5
 @gespraech singer wenn=ereignis:e_lied,!ereignis:e_hut
 singer: Setzen Sie sich, Honey. Ich mache das Feuerwerk, Sie machen den Boden, auf dem es steht.
 = Sit down, honey. I'll do the fireworks, you do the ground they stand on.
@@ -679,7 +679,7 @@ Greta fängt sie auf. Sie stellt sie zurück und drückt den Deckel fest. Dann r
 = Greta catches it. She puts it back and presses down the lid. Then she hands the doctor a towel.
 singer: Mein Lebensretter! Und jetzt noch mal, ohne Hut!
 = You're a lifesaver! And now once more, without the hat!
-+personen secretary=neben_der_schreibmaschine lindqvist=5.5/2.5 watchmaker=am_wagenende waiter=bordkueche
++personen secretary=22.5/12.5 lindqvist=5.5/2.5 watchmaker=am_wagenende waiter=bordkueche
 @fakt ne_hut aussage bleibt
 # Der Hut in der Teekanne
 = The hat in the teapot

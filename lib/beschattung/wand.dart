@@ -1,8 +1,10 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../l10n/lookup.dart';
+import '../party/gespraechsbuehne.dart' show Antwortbalken;
 import '../stil/stil.dart';
 import 'auftrag.dart';
 import 'karte.dart';
@@ -40,6 +42,27 @@ class _FotowandState extends State<Fotowand> {
   (Aufnahme, int)? _daneben;
 
   Wandfrage get _frage => widget.auftrag.wand[_nr];
+
+  @override
+  void initState() {
+    super.initState();
+    HardwareKeyboard.instance.addHandler(_taste);
+  }
+
+  @override
+  void dispose() {
+    HardwareKeyboard.instance.removeHandler(_taste);
+    super.dispose();
+  }
+
+  /// Am Rechner: Wird ein Bild gesucht, wählt die Ziffer das Bild mit dieser Nummer.
+  bool _taste(KeyEvent e) {
+    if (_schritt != _Schritt.bild || _gross != null || e is! KeyDownEvent || !(ModalRoute.of(context)?.isCurrent ?? true)) return false;
+    final a = widget.aufnahmen.where((a) => e.logicalKey.keyId == LogicalKeyboardKey.digit0.keyId + a.nr || e.logicalKey.keyId == LogicalKeyboardKey.numpad0.keyId + a.nr).firstOrNull;
+    if (a == null) return false;
+    _zeige(a);
+    return true;
+  }
 
   void _antworte(int i) {
     final a = _frage.antworten[i];
@@ -113,7 +136,9 @@ class _FotowandState extends State<Fotowand> {
           for (final (i, a) in q.antworten.indexed)
             Padding(
               padding: const EdgeInsets.only(bottom: MMass.s8),
-              child: MKnopf(key: ValueKey('antwort-$i'), text: a.text, art: MKnopfArt.zweit, breit: true, onPressed: _falsch.contains(i) ? null : () => _antworte(i)),
+              child: _falsch.contains(i)
+                  ? MKnopf(text: a.text, art: MKnopfArt.zweit, breit: true, onPressed: null)
+                  : Antwortbalken(key: ValueKey('antwort-$i'), nummer: i + 1, text: a.text, onTap: () => _antworte(i)),
             ),
         if (_schritt == _Schritt.bild) MKnopf(key: const ValueKey('kein-bild'), text: l.beschattung_beweis_keins, art: MKnopfArt.leise, breit: true, onPressed: () => _zeige(null)),
         if (_schritt == _Schritt.beleg) MKnopf(key: const ValueKey('wand-weiter'), text: l.beschattung_weiter, icon: Icons.chevron_right_rounded, breit: true, onPressed: _weiter),
@@ -177,11 +202,18 @@ class _FotowandState extends State<Fotowand> {
   Widget _wand(BuildContext context) => LayoutBuilder(
     builder: (context, box) {
       final f = MFarben.von(context);
-      // Wenige Bilder hängen groß, solange zwei Reihen in den Bildschirm passen.
-      final gross = box.maxWidth < 620 || MediaQuery.sizeOf(context).height > box.maxWidth * 0.86 + 40;
-      final n = widget.aufnahmen.length,
-          spalten = math.min((box.maxWidth / 170).floor(), n <= 4 && gross ? 2 : (n <= 9 ? 3 : 4)).clamp(2, 4),
-          breite = (box.maxWidth - MMass.s16 * (spalten - 1) - MMass.s24) / spalten;
+      final n = widget.aufnahmen.length;
+      final platz = box.maxWidth - MMass.s24, hoch = MediaQuery.sizeOf(context).height - 2 * MMass.s32 - 2 * MMass.s20;
+      double passend(int spalten) {
+        final reihen = (n / spalten).ceil();
+        // Ein Abzug mit Unterschrift ist knapp so hoch wie breit.
+        return math.min((platz - MMass.s16 * (spalten - 1)) / spalten, (hoch - MMass.s20 * (reihen - 1)) / reihen / 0.9);
+      }
+
+      // Am Rechner hängen die Bilder so groß, wie alle zusammen auf eine Seite passen. Am Handy rollt die Wand.
+      final breite = box.maxWidth < 620
+          ? (platz - MMass.s16) / 2
+          : [for (var i = 1; i <= 4; i++) passend(i)].reduce(math.max).clamp(150.0, 440.0);
       return Container(
         width: double.infinity,
         decoration: BoxDecoration(

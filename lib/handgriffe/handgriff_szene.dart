@@ -5,12 +5,14 @@ import '../klang/kapitelstimme.dart';
 import '../party/daten.dart';
 import 'abdruck.dart';
 import 'befragen.dart';
+import 'blicke.dart';
 import 'brief.dart';
 import 'daneben.dart';
 import 'dietrich.dart';
 import 'faeden.dart';
 import 'fernrohr.dart';
 import 'funk.dart';
+import 'gebote.dart';
 import 'geraeusche.dart';
 import 'handgriff.dart';
 import 'klavier.dart';
@@ -20,6 +22,7 @@ import 'locken.dart';
 import 'magnet.dart';
 import 'nahaufnahme.dart';
 import 'reihe.dart';
+import 'rohrpost.dart';
 import 'scheibe.dart';
 import 'schritte.dart';
 import 'stempel.dart';
@@ -54,13 +57,13 @@ class HandgriffSzene extends StatelessWidget {
   /// Mit wem man beim Befragen spricht, wenn die Person nicht im Kanon steht.
   final Sprecher? wer;
 
-  /// Name und Aussehen aller, die bei der Tischordnung vorkommen.
+  /// Name und Aussehen aller, die bei der Tischordnung oder den Geboten vorkommen.
   final Sprecher? Function(String id)? leute;
 
   /// Ein früher gemeldeter Zwischenstand, mit dem es weitergeht, und wohin ein
   /// neuer kommt. Das kennen die Aufgaben an der Pinnwand,
   /// das Zahlenschloss, die Scheibe, die Tischordnung, die Karten, das Locken, die Lampen, das Klopfen, die Sterne,
-  /// der Magnet, das Fernrohr und das Vorbeisehen.
+  /// der Magnet, die Blicke, die Gebote, das Fernrohr, das Vorbeisehen und die Rohrpost.
   final Object? stand;
   final ValueChanged<Object>? onStand;
 
@@ -107,9 +110,12 @@ class HandgriffSzene extends StatelessWidget {
         HandgriffArt.klopfen => Klopfen(szene: szene, onFertig: onFertig, onZurueck: zurueck, vorher: stand, onStand: onStand),
         HandgriffArt.sterne => Sterne(szene: szene, onFertig: onFertig, onZurueck: zurueck, vorher: stand, onStand: onStand),
         HandgriffArt.magnet => Magnet(szene: szene, onFertig: onFertig, onZurueck: zurueck, vorher: stand, onStand: onStand),
+        HandgriffArt.blicke => Blicke(szene: szene, onFertig: onFertig, onZurueck: zurueck, vorher: stand, onStand: onStand),
+        HandgriffArt.gebote => Gebote(szene: szene, onFertig: onFertig, onZurueck: zurueck, leute: leute, vorher: stand, onStand: onStand),
         HandgriffArt.fernrohr => Fernrohr(szene: szene, onFertig: onFertig, onZurueck: zurueck, vorher: stand, onStand: onStand),
         HandgriffArt.stille => Stille(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.daneben => Daneben(szene: szene, onFertig: onFertig, onZurueck: zurueck, vorher: stand, onStand: onStand),
+        HandgriffArt.rohrpost => Rohrpost(szene: szene, onFertig: onFertig, onZurueck: zurueck, vorher: stand, onStand: onStand),
         _ => Nahaufnahme(szene: szene, onFertig: onFertig, onZurueck: zurueck),
       },
     );

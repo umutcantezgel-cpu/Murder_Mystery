@@ -51,7 +51,10 @@
   "countess": "beim_sessel",
   "singer": "neben_dem_klavier",
   "doctor": "am_salonende",
-  "secretary": "neben_der_schreibmaschine",
+  "secretary": [
+   22.5,
+   12.5
+  ],
   "waiter": "bordkueche",
   "watchmaker": "am_wagenende",
   "nagl": "im_postwagen"
@@ -1964,7 +1967,7 @@
    "personen": {
     "secretary": [
      20.5,
-     11.5
+     12.5
     ],
     "lindqvist": [
      16.5,
@@ -2004,7 +2007,10 @@
     10.5
    ],
    "personen": {
-    "secretary": "neben_der_schreibmaschine",
+    "secretary": [
+     22.5,
+     12.5
+    ],
     "lindqvist": [
      5.5,
      2.5

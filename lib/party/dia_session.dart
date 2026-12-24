@@ -68,6 +68,14 @@ class DiaSession extends WeltSzene implements GefuehrteSzene {
 
   Dia get dia => diashow.dias[_nr];
 
+  /// Der Ort des Bildes entsteht noch (Browser): Die Fahrt steht, bis er zu sehen ist.
+  bool get wartet => _wartet;
+  bool _wartet = false;
+  set wartet(bool wert) {
+    _wartet = wert;
+    wert ? _seit.stop() : _seit.start();
+  }
+
   /// Zeigt Bild [nr]; die Fahrt beginnt von vorn.
   void zeige(int nr) {
     if (entsorgt) return;
@@ -78,9 +86,8 @@ class DiaSession extends WeltSzene implements GefuehrteSzene {
 
   void _zeige(int nr) {
     _nr = nr.clamp(0, diashow.dias.length - 1);
-    _seit
-      ..reset()
-      ..start();
+    _seit.reset();
+    if (!_wartet) _seit.start();
     _stand = _stellen(dia);
     final z = ziel;
     stelleDetektiv(z.dx, z.dy);

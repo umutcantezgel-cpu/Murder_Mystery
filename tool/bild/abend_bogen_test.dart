@@ -4,7 +4,7 @@
 // Aufruf: flutter test tool/bild/abend_bogen_test.dart
 //   →  build/bild/abend_<gerät>_<nr><schritt>.png
 // GERAET=<name> wählt eines der Geräte, FILM=<sekunden> die Stelle der
-// zweiten Aufnahme der Rückblende.
+// zweiten Aufnahme der Rückblende, AB=finale lässt alles davor aus.
 import 'dart:io';
 import 'dart:ui' as ui;
 
@@ -21,7 +21,7 @@ import 'package:mordakte_core/mordakte_core.dart';
 import '../../test/party_widgets/hilfe.dart';
 import '../../test/party_widgets/rundgang_hilfe.dart';
 
-const _geraete = {'hoch': Size(390, 844), 'klein': Size(360, 640), 'tablet': Size(1024, 768), 'pc': Size(1440, 810)};
+const _geraete = {'hoch': Size(390, 844), 'klein': Size(360, 640), 'tablet': Size(1024, 768), 'pc': Size(1440, 810), 'laptop': Size(1280, 720), 'gross': Size(1920, 1080)};
 
 void main() {
   setUpAll(() async {
@@ -68,26 +68,34 @@ void main() {
       });
     }
 
-    while (s.phase != PartyPhase.intro) {
+    final abFinale = Platform.environment['AB'] == 'finale';
+    while (!abFinale && s.phase != PartyPhase.intro) {
       s.weiter();
     }
-    if (s.einstimmung != null) {
-      await bild('einstimmung');
-      s.einstimmungUeberspringen();
+    if (!abFinale) {
+      if (s.einstimmung != null) {
+        await bild('einstimmung');
+        s.einstimmungUeberspringen();
+      }
+      for (var i = 0; i < 3 && s.rundgang != null; i++) {
+        await bild('vorspiel', 4);
+        s.rundgangWeiter();
+      }
+      if (s.rundgang != null) s.rundgangUeberspringen();
+      await bild('einleitung', 4);
+      spieleBis(s, PartyPhase.gruppenwahl);
+      await bild('gruppenwahl');
+      spieleBis(s, PartyPhase.anklage);
+      await bild('anklage');
     }
-    for (var i = 0; i < 3 && s.rundgang != null; i++) {
-      await bild('vorspiel', 4);
-      s.rundgangWeiter();
-    }
-    if (s.rundgang != null) s.rundgangUeberspringen();
-    await bild('einleitung', 4);
-    spieleBis(s, PartyPhase.gruppenwahl);
-    await bild('gruppenwahl');
-    spieleBis(s, PartyPhase.anklage);
-    await bild('anklage');
     spieleBis(s, PartyPhase.finale);
-    // Die Rückblende läuft nach der Uhr dieses Werkzeugs, nicht nach der Wanduhr.
-    await t.pump();
+    await bild('urteil');
+    // Bis zur Rückblende blättern.
+    while (find.byType(GameView).evaluate().isEmpty) {
+      await t.tap(find.byKey(const ValueKey('erzaehler-weiter')));
+      await t.pump(const Duration(milliseconds: 50));
+    }
+    // Sie läuft nach der Uhr dieses Werkzeugs, nicht nach der Wanduhr.
     uhr = 0;
     (t.widget<GameView>(find.byType(GameView)).session as PartyKartenSession)
       // ignore: invalid_use_of_visible_for_testing_member
