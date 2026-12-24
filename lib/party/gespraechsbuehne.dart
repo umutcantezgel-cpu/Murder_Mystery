@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:mordakte_core/mordakte_core.dart' show LookDef;
 
 import '../stil/stil.dart';
@@ -391,9 +392,13 @@ class GeraetAn extends StatelessWidget {
 /// Was du sagen kannst: ein schräger Balken mit dem ganzen Satz, auf Wunsch mit Zeichen und
 /// kleiner Zeile darüber ([haltung]).
 class Antwortbalken extends StatefulWidget {
-  const Antwortbalken({super.key, required this.text, this.haltung, this.icon, required this.onTap});
+  const Antwortbalken({super.key, required this.text, this.haltung, this.icon, this.nummer, required this.onTap});
 
   final String text;
+
+  /// Zifferntaste (1 bis 9), mit der sich diese Antwort auch wählen lässt. Am Rechner steht sie
+  /// statt des Bildchens da.
+  final int? nummer;
   final String? haltung;
   final IconData? icon;
   final VoidCallback onTap;
@@ -406,10 +411,34 @@ class _AntwortbalkenState extends State<Antwortbalken> {
   bool _nah = false;
 
   @override
+  void initState() {
+    super.initState();
+    HardwareKeyboard.instance.addHandler(_taste);
+  }
+
+  @override
+  void dispose() {
+    HardwareKeyboard.instance.removeHandler(_taste);
+    super.dispose();
+  }
+
+  /// Die Ziffer gilt, wohin auch immer der Fokus zeigt, solange kein Fenster über den Antworten liegt.
+  bool _taste(KeyEvent e) {
+    final n = widget.nummer;
+    if (n == null || e is! KeyDownEvent || !(ModalRoute.of(context)?.isCurrent ?? true) || !TickerMode.valuesOf(context).enabled) return false;
+    if (FocusManager.instance.primaryFocus?.context?.widget is EditableText) return false;
+    if (e.logicalKey.keyId != LogicalKeyboardKey.digit0.keyId + n && e.logicalKey.keyId != LogicalKeyboardKey.numpad0.keyId + n) return false;
+    widget.onTap();
+    return true;
+  }
+
+  @override
   Widget build(BuildContext context) {
     final f = context.farben;
     final breit = MRahmen.doppelseite(context);
     final auf = _nah ? f.signalAuf : f.papier;
+    final zeichen = _nah ? f.signalAuf : f.akzent;
+    final taste = Eingabe.tastatur && !Eingabe.pad.value ? widget.nummer : null;
     return Semantics(
       container: true,
       button: true,
@@ -436,14 +465,20 @@ class _AntwortbalkenState extends State<Antwortbalken> {
             padding: const EdgeInsets.fromLTRB(16, 9, 30, 10),
             child: Row(
               children: [
-                Icon(widget.icon ?? Icons.chat_bubble_outline_rounded, size: 21, color: _nah ? f.signalAuf : f.akzent),
+                if (taste != null) SizedBox(width: 24, child: MTaste('$taste', hell: true)) else Icon(widget.icon ?? Icons.chat_bubble_outline_rounded, size: 21, color: zeichen),
                 const SizedBox(width: MMass.s12),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      if (widget.haltung case final h?) Text(h, style: MRohSchrift.knopf.copyWith(fontSize: 14, color: _nah ? f.signalAuf : f.akzent)),
+                      if (widget.haltung case final h?)
+                        Row(
+                          children: [
+                            if (taste != null && widget.icon != null) ...[Icon(widget.icon, size: 16, color: zeichen), const SizedBox(width: 6)],
+                            Flexible(child: Text(h, style: MRohSchrift.knopf.copyWith(fontSize: 14, color: zeichen))),
+                          ],
+                        ),
                       Text(
                         widget.text,
                         style: context.schrift.text.copyWith(fontSize: breit ? 19 : 17, height: 1.25, color: auf),

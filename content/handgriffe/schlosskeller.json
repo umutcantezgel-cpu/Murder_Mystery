@@ -349,5 +349,249 @@
         ]
       }
     ]
+  },
+  "nachfragen": {
+    "bf_ahmet_1": [
+      {"text": "„Wo soll ein Gastgeber schon sein? Da, wo gerade etwas fehlt.“", "miene": "freundlich"},
+      {"text": "„Kurz vor zwölf macht man als Gastgeber alles gleichzeitig. Und nichts davon fertig.“", "miene": "ruhig"},
+      {"text": "„Bei mir steht nie jemand lange. Wer bei mir steht, bekommt etwas zu tragen.“", "miene": "freundlich"}
+    ],
+    "bf_fatma_1": [
+      {"text": "„Im Dunkeln. Wie alle.“ Sie zupft ihr Kopftuch zurecht. „Vorher war es heller.“", "miene": "misstrauisch"},
+      {"text": "„Seit wann interessiert sich jemand für meine Tasche? Sie ist nicht einmal in Mode.“", "miene": "freundlich"},
+      {"text": "„Das Gebäck. Es war sehr ruhig und hat keine Fragen gestellt.“", "miene": "misstrauisch"}
+    ],
+    "bf_olli_1": [
+      {"text": "„Auf meinen vier Buchstaben. Das kommt selten vor, sonst trage ich immer etwas.“", "miene": "freundlich"},
+      {"text": "„Bemerkt? Ich bemerke Leute erst, wenn sie im Weg stehen.“", "miene": "ruhig"}
+    ],
+    "bf_can_1": [
+      {"text": "„Muss ich das laut sagen? Vor allen? Na gut. Aber keiner lacht.“", "miene": "freundlich"},
+      {"text": "„Da, wo ich war, schaut man sich besser nicht gegenseitig zu.“", "miene": "misstrauisch"}
+    ],
+    "bf_leyla_1": [
+      {"text": "„Auf den Beinen. Wer ein Buffet plant, sitzt nicht. Der hofft.“", "miene": "ruhig"},
+      {"text": "„Ich sage es nur ungern. Aber schreib es auf, dann habe ich es hinter mir.“", "miene": "traurig"}
+    ],
+    "bf_emine_1": [
+      {"text": "„Auf dem Boden, so wie ich es den Kindern beibringe. Die Kinder sind dabei allerdings leiser als ich.“", "miene": "freundlich"},
+      {"text": "„Das ist eine gute Frage. Gute Fragen bekommen bei mir ein Sternchen, keine schnelle Antwort.“", "miene": "misstrauisch"}
+    ],
+    "bf_tim_1": [
+      {"text": "„Unterwegs zum Strom. Andere laufen weg, wenn es knallt. Ich frage, welche Sicherung.“", "miene": "freundlich"},
+      {"text": "„Erst mal gar nichts. Und dann etwas, das ich lieber nicht gesehen hätte.“", "miene": "erschrocken"}
+    ],
+    "bf_johanna_1": [
+      {"text": "„Ohne mein Handy. Also praktisch nirgends.“", "miene": "traurig"},
+      {"text": "„Ein paar. Ungefähr vierhundert.“ Sie steckt das Handy ein. „Die Hälfte ist unscharf.“", "miene": "misstrauisch"}
+    ],
+    "bf_murat_1": [
+      {"text": "„Im Dunkeln. Ich weiß, das hilft dir nicht. Mir hat es auch nicht geholfen.“", "miene": "ruhig"},
+      {"text": "„Vorbei ist gut. Fast durch mich durch. Seitdem habe ich kalte Hände, und ich arbeite mit heißen Töpfen.“", "miene": "erschrocken"}
+    ],
+    "bf_zeynep_1": [
+      {"text": "„Auf den Beinen, wie immer. Sitzen kann ich nach dem Abpfiff.“", "miene": "freundlich"},
+      {"text": "Sie dreht ihre Kappe einmal um den Kopf. „Ja. Und ich hab kurz vergessen, wie man wegläuft.“", "miene": "erschrocken"}
+    ],
+    "bf_baran_1": [
+      {"text": "„Da, wo meine Box war. Wo die ist, bin ich. Das ist ganz einfach.“", "miene": "freundlich"},
+      {"text": "„Mehr, als mir lieb ist. Gute Ohren kann man nicht abnehmen.“", "miene": "ruhig"}
+    ],
+    "bf_meryem_1": [
+      {"text": "„Bei der Arbeit. Ruß geht nicht von allein weg.“ Sie zeigt ihre Hände. „Von mir auch nicht.“", "miene": "freundlich"},
+      {"text": "„Im Wald fällt mir jeder geknickte Zweig auf. Hier drinnen waren es andere Dinge.“", "miene": "ruhig"}
+    ],
+    "bf_serkan_1": [
+      {"text": "„Beim Ausgang. Ich will immer wissen, wo der ist. Berufskrankheit.“", "miene": "ruhig"},
+      {"text": "„An mir kommt keiner vorbei, der nicht angeschnallt ist.“", "miene": "freundlich"}
+    ],
+    "bf_aylin_1": [
+      {"text": "„Dort, wo ich meine Unterlagen im Blick habe. Also bei meinen Unterlagen.“", "miene": "ruhig"},
+      {"text": "„Ordnung. Nach Datum. Danach hat mich heute Abend noch niemand gefragt.“", "miene": "freundlich"}
+    ],
+    "bf_kaan_1": [
+      {"text": "„Zwischen zwei sehr alten Mauern. Genauer geht es auch, aber dann hole ich das Maßband.“", "miene": "freundlich"},
+      {"text": "„Mehr mit den Ohren als mit den Augen. Ungefähr achtzig zu zwanzig.“", "miene": "ruhig"}
+    ],
+    "bf_dilara_1": [
+      {"text": "„Beim Gebäck. Und dann auf einmal sehr klein.“", "miene": "erschrocken"},
+      {"text": "„Mir fällt immer etwas auf. Auf dem Flohmarkt ist das ein Segen, unter Freunden eine Plage.“", "miene": "misstrauisch"}
+    ],
+    "bf_enes_1": [
+      {"text": "„Beim Tee. Du kannst mich auch fragen, wo ich nächstes Jahr bin. Beim Tee.“", "miene": "freundlich"},
+      {"text": "„Ich merke mir Leute sonst nach Zucker. Für dich versuche ich es mit Namen.“", "miene": "ruhig"}
+    ],
+    "bf_selin_1": [
+      {"text": "„Weit weg von der Ritterrüstung. Das ist die Hauptsache.“", "miene": "erschrocken"},
+      {"text": "„Etwas Seltsames? Ich habe heute eine leere Rüstung angeschrien. Ich bin vorsichtig geworden mit dem Wort.“", "miene": "ruhig"}
+    ],
+    "bf_hakan_1": [
+      {"text": "„Auf einem Stuhl, die Hände ganz ruhig auf dem Tisch. Einer muss ja damit anfangen.“", "miene": "freundlich"},
+      {"text": "„Dass er streng ist. Und dass streng nicht dasselbe ist wie böse.“", "miene": "ruhig"}
+    ],
+    "bf_tugba_1": [
+      {"text": "„Laut Plan gab es um zwölf Torte. Ein Knall stand da nicht.“", "miene": "aergerlich"},
+      {"text": "„Alles. Auch, wer seinen Teller nicht weggeräumt hat.“", "miene": "misstrauisch"}
+    ],
+    "bf_ahmet_2": [
+      {"text": "„Warum fragt mich das heute jeder? Hat denn hier noch nie jemand eine Serviette gebraucht?“", "miene": "aergerlich"},
+      {"text": "„Für heute Abend. Für euch. Für alles eben.“ Er lächelt ein bisschen zu lange.", "miene": "misstrauisch"}
+    ],
+    "bf_fatma_2": [
+      {"text": "„Mein halbes Studium. Die andere Hälfte liegt zu Hause auf dem Fußboden.“", "miene": "freundlich"},
+      {"text": "„Ja. Fragst du das alle, oder habe nur ich so ein Glück?“", "miene": "aergerlich"}
+    ],
+    "bf_olli_2": [
+      {"text": "„Frag den Stuhl. Der hat geknarrt, als ich mich hingesetzt habe.“", "miene": "misstrauisch"},
+      {"text": "„Meinen Magen. Und danach alle anderen.“", "miene": "freundlich"}
+    ],
+    "bf_can_2": [
+      {"text": "„Nur das, was alle erzählen. Und sie erzählen es ganz schön gut.“", "miene": "freundlich"},
+      {"text": "„Auf die Uhr hab ich nicht geschaut. Ich hatte es eilig.“", "miene": "misstrauisch"}
+    ],
+    "bf_leyla_2": [
+      {"text": "„Ich bemerke leider viel. In der Apotheke ist das praktisch. Hier nicht so sehr.“", "miene": "ruhig"},
+      {"text": "„Alle hatten etwas in der Hand, es gab schließlich ein Buffet.“ Sie seufzt. „Ich weiß schon, was du meinst.“", "miene": "traurig"}
+    ],
+    "bf_emine_2": [
+      {"text": "„Ich habe leise bis hundert gezählt. Bei neunzig musste ich noch einmal anfangen.“", "miene": "ruhig"},
+      {"text": "Sie schraubt den Deckel ihrer Thermoskanne zu. „Im Dunkeln wird nicht gepetzt.“", "miene": "misstrauisch"}
+    ],
+    "bf_tim_2": [
+      {"text": "„Da kommt vieles zusammen.“ Er schaut auf seine Schuhe. „Strom ist kompliziert.“", "miene": "misstrauisch"},
+      {"text": "„Zum Sicherungskasten. Die Hände voraus, das Schienbein zuerst.“", "miene": "freundlich"}
+    ],
+    "bf_johanna_2": [
+      {"text": "„Sobald ich sie sortiert habe. Das dauert bei mir ungefähr bis Ostern.“", "miene": "misstrauisch"},
+      {"text": "„Viele Köpfe, wenig Licht.“ Sie schaut weg. „Mehr sage ich dazu nicht.“", "miene": "traurig"}
+    ],
+    "bf_murat_2": [
+      {"text": "„Ich beliefere Hochzeiten. Ich dachte, ich hätte schon alles gesehen.“", "miene": "erschrocken"},
+      {"text": "„Weg von mir. Das war mir in dem Moment die liebste Richtung.“", "miene": "freundlich"}
+    ],
+    "bf_zeynep_2": [
+      {"text": "„Von da, wo ich gerade nicht hingeschaut habe. Wie jedes Gegentor.“", "miene": "ruhig"},
+      {"text": "„Der ist älter als ich. Eigentlich müsste er auf mich aufpassen.“", "miene": "misstrauisch"}
+    ],
+    "bf_baran_2": [
+      {"text": "„In einer sehr schlechten. Als Lied würde ich das nicht auflegen.“", "miene": "freundlich"},
+      {"text": "„Wenn ich die Augen zumache, höre ich Richtungen. Im Dunkeln war das ganz einfach.“", "miene": "ruhig"}
+    ],
+    "bf_meryem_2": [
+      {"text": "„Ein Kamin zieht die Leute an. Sogar, wenn er aus ist.“", "miene": "ruhig"},
+      {"text": "„Nicht viele. Ich rieche seit halb zwölf wie eine geräucherte Forelle.“", "miene": "freundlich"}
+    ],
+    "bf_serkan_2": [
+      {"text": "„Zu. Ich habe gerüttelt, gezogen und höflich gefragt.“", "miene": "freundlich"},
+      {"text": "„Der Wind. Der kommt durch jede Ritze und bleibt nie lange.“", "miene": "ruhig"}
+    ],
+    "bf_aylin_2": [
+      {"text": "„Genug, um schlecht zu schlafen. Falsche Zahlen sind für mich lauter als Musik.“", "miene": "ruhig"},
+      {"text": "„Jemand mit einem sehr netten Lächeln. Auf meinen Beleg warte ich noch.“", "miene": "aergerlich"}
+    ],
+    "bf_kaan_2": [
+      {"text": "„Eine Schulter. Zu der Schulter gehörte bestimmt jemand, aber vorgestellt hat sich keiner.“", "miene": "ruhig"},
+      {"text": "„Mit einem, der mir helfen wollte. Das ist mir lieber als zehn, die nur reden.“", "miene": "freundlich"}
+    ],
+    "bf_dilara_2": [
+      {"text": "„Falsches Gold erkenne ich auf drei Meter. Bei Menschen brauche ich etwas länger.“", "miene": "ruhig"},
+      {"text": "„Über fremde Taschen redet man nicht. Das hier ist eine Ausnahme.“", "miene": "traurig"}
+    ],
+    "bf_enes_2": [
+      {"text": "„Leute, die keinen Tee wollten. So etwas merke ich mir.“", "miene": "freundlich"},
+      {"text": "„Wenn einer fehlt, ist es zu leise. Das lernt man im Kindergarten am ersten Tag.“", "miene": "ruhig"}
+    ],
+    "bf_selin_2": [
+      {"text": "„Zum Glück nicht zu mir. Dafür habe ich mich im Stillen bedankt.“", "miene": "erschrocken"},
+      {"text": "„Das Einzige, was ich gehört habe, war ich.“", "miene": "freundlich"}
+    ],
+    "bf_hakan_2": [
+      {"text": "„Weil er für alles geradesteht. Davon bekommt man einen steifen Rücken.“", "miene": "ruhig"},
+      {"text": "„Die Liste, mit wem er keinen hatte, wäre kürzer.“", "miene": "misstrauisch"}
+    ],
+    "bf_tugba_2": [
+      {"text": "„Zu viele. Für eine Torte braucht man Publikum.“", "miene": "aergerlich"},
+      {"text": "„Das Wort ‚angeblich‘ habe ich zweimal unterstrichen.“", "miene": "misstrauisch"}
+    ],
+    "bf_ahmet_3": [
+      {"text": "„Es ist zwei Uhr nachts. Um diese Zeit habe ich nur noch eine Geschichte.“", "miene": "traurig"},
+      {"text": "„Papier. In Umschlägen ist meistens Papier.“", "miene": "misstrauisch"}
+    ],
+    "bf_fatma_3": [
+      {"text": "„Alle reden über mich, und keiner fragt, ob ich etwas trinken möchte.“", "miene": "traurig"},
+      {"text": "„Ändern? Ich ändere seit Wochen nichts anderes als meine Entwürfe.“ Sie verschränkt die Arme. „Das hier bleibt.“", "miene": "ruhig"}
+    ],
+    "bf_olli_3": [
+      {"text": "„Ja. Und langsam sitze ich auf heißen Kohlen, falls dir das hilft.“", "miene": "misstrauisch"},
+      {"text": "„Mit dem redet man nicht. Dem hört man zu, bis man gehen darf.“", "miene": "aergerlich"}
+    ],
+    "bf_can_3": [
+      {"text": "„Ich bleibe dabei. Also nicht mehr dort. Aber dabei.“", "miene": "misstrauisch"},
+      {"text": "„Ich habe nur dieses eine Gesicht dabei. Und das wird gerade rot.“", "miene": "erschrocken"}
+    ],
+    "bf_leyla_3": [
+      {"text": "„Ich verkaufe Pflaster. Schützen ist mein Beruf.“", "miene": "traurig"},
+      {"text": "„Ja. Ich wünschte, ich hätte in dem Moment Teller gezählt.“", "miene": "traurig"}
+    ],
+    "bf_emine_3": [
+      {"text": "„Ja. Den Platz könnte ich dir aufmalen. Mit Buntstiften.“", "miene": "ruhig"},
+      {"text": "„Freundinnen schützt man. Aber beim Diktat sitzt trotzdem jede allein.“", "miene": "misstrauisch"}
+    ],
+    "bf_tim_3": [
+      {"text": "„Ja. Seitdem leuchte ich in jede Ecke. Auch in die unter meinem Stuhl.“", "miene": "ruhig"},
+      {"text": "„Herumgespielt ist so ein hässliches Wort.“ Er reibt sich den Nacken.", "miene": "erschrocken"}
+    ],
+    "bf_johanna_3": [
+      {"text": "„Ja.“ Sie atmet aus. „So. Wenigstens das habe ich jetzt nicht verschwiegen.“", "miene": "traurig"},
+      {"text": "„Freunde. Das ist ja das Schwierige.“", "miene": "traurig"}
+    ],
+    "bf_murat_3": [
+      {"text": "„Ja. So ein Gesicht vergisst man nicht, auch wenn man gern möchte.“", "miene": "ruhig"},
+      {"text": "„Jemand mit gesunder Gesichtsfarbe jedenfalls nicht.“", "miene": "freundlich"}
+    ],
+    "bf_zeynep_3": [
+      {"text": "„Ich trainiere Verteidigung. Zieh deine eigenen Schlüsse.“", "miene": "misstrauisch"},
+      {"text": "„Ja. Ich schaue immer zweimal hin, bevor ich pfeife.“", "miene": "ruhig"}
+    ],
+    "bf_baran_3": [
+      {"text": "„Ich stimme Gitarren nach Gehör. Einen Ruf bekomme ich auch noch hin.“", "miene": "ruhig"},
+      {"text": "„Meine Box. Sie ist sehr zuverlässig und sagt nur etwas, wenn ich es will.“", "miene": "freundlich"}
+    ],
+    "bf_meryem_3": [
+      {"text": "„Ja. Ich verwechsle ja auch keine Buche mit einer Eiche.“", "miene": "ruhig"},
+      {"text": "„Mit dieser Nase finde ich im Wald Pilze. Heute hätte ich sie lieber zu Hause gelassen.“", "miene": "ruhig"}
+    ],
+    "bf_serkan_3": [
+      {"text": "„So sicher wie beim Anschnallen. Ich prüfe immer zweimal.“", "miene": "ruhig"},
+      {"text": "„Ein Schloss. Ein sehr geschlossenes Schloss.“", "miene": "freundlich"}
+    ],
+    "bf_aylin_3": [
+      {"text": "„Zeigen ja. Anfassen nein. Und bitte kein Teeglas in der Nähe.“", "miene": "ruhig"},
+      {"text": "„Sehr wenig. Und trotzdem mehr, als manchen lieb ist.“", "miene": "misstrauisch"}
+    ],
+    "bf_kaan_3": [
+      {"text": "„Ja. Und ich mag ihn deswegen nicht weniger. Schreib das bitte auch auf.“", "miene": "traurig"},
+      {"text": "„Durch eine Tür, die ich auswendig kenne. Ich habe sie heute oft genug angeschaut.“", "miene": "ruhig"}
+    ],
+    "bf_dilara_3": [
+      {"text": "„Ja. Ich war sehr klein und sehr still. Beides liegt mir sonst nicht.“", "miene": "freundlich"},
+      {"text": "„Dass alte Dinge mehr erzählen, als ihren Besitzern lieb ist.“", "miene": "misstrauisch"}
+    ],
+    "bf_enes_3": [
+      {"text": "„Ja. Wem ich Tee anbiete, den habe ich auch gesehen.“", "miene": "ruhig"},
+      {"text": "„Neben mir war vor allem die Angst. Die nimmt übrigens drei Stück Zucker.“", "miene": "erschrocken"}
+    ],
+    "bf_selin_3": [
+      {"text": "„Ja. Wer Angst hat, schaut genauer hin als alle anderen.“", "miene": "ruhig"},
+      {"text": "„Zur Bogentür. Durch die gehe ich heute nicht mehr allein. Zu zweit auch nicht.“", "miene": "erschrocken"}
+    ],
+    "bf_hakan_3": [
+      {"text": "„Den Abend. Für alle Leute einzeln reicht meine Kraft nicht mehr.“", "miene": "ruhig"},
+      {"text": "„‚Füße vom Tisch.‘ Ganz gleich, worum es geht.“", "miene": "freundlich"}
+    ],
+    "bf_tugba_3": [
+      {"text": "„Meine Liste passt. Die Leute passen nicht.“", "miene": "aergerlich"},
+      {"text": "„Das steht auf einem eigenen Blatt. Es ist recht voll.“", "miene": "misstrauisch"}
+    ]
   }
 }

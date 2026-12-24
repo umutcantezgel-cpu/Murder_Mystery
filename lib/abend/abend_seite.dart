@@ -7,6 +7,7 @@ import 'package:mordakte_core/runden.dart' show Sitz;
 import 'package:provider/provider.dart';
 
 import '../app/router.dart';
+import '../game/ortslager.dart';
 import '../l10n/lookup.dart';
 import '../meta/meta_store.dart';
 import '../meta/progression.dart' show AbendUmstand;
@@ -62,6 +63,7 @@ class _AbendSeiteState extends State<AbendSeite> {
   @override
   void initState() {
     super.initState();
+    Ortslager.oeffne();
     _online = context.read<OnlineHalter?>();
     final s = _sitzung;
     if (s == null) {
@@ -89,6 +91,7 @@ class _AbendSeiteState extends State<AbendSeite> {
       if (s is GastgeberSitzung) _online?.vergissDienst(s.dienst);
     }
     super.dispose();
+    Ortslager.schliesse();
   }
 
   /// Das Ende ist gelesen: Ergebnis für die Belohnung merken und dorthin wechseln.

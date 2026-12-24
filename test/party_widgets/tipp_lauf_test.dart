@@ -143,6 +143,27 @@ void main() {
     });
   }
 
+  test('Ein Klick knapp neben ein Zeichen meint das Zeichen, nicht den Boden dahinter', () {
+    final s = _sitzung('schlosskeller');
+    final k = PartyKartenSession(s);
+    addTearDown(k.dispose);
+    final game = MordakteGame(session: k)..onGameResize(Vector2(1536, 690));
+    addTearDown(game.dispose);
+    for (var i = 0; i < 400; i++) {
+      game.update(1 / 60);
+    }
+    var geprueft = 0;
+    for (final (:id, :mitte) in game.wahlZeichen) {
+      for (final weg in const [Offset(-26, 0), Offset(26, 0), Offset(0, -26)]) {
+        // Steht dort jemand oder etwas anderes, gilt der Klick dem.
+        final getroffen = game.zielUnter(mitte + weg);
+        expect(getroffen, isNotNull, reason: '$id, $weg');
+        if (getroffen == id) geprueft++;
+      }
+    }
+    expect(geprueft, greaterThan(2));
+  });
+
   test('Joystick rastet auf Weltrichtungen und bleibt an der Wand stehen statt zu gleiten', () {
     final s = _sitzung('schlosskeller');
     final k = PartyKartenSession(s);
