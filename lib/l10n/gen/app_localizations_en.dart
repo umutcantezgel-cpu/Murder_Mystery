@@ -9395,6 +9395,124 @@ class LEn extends L {
   }
 
   @override
+  String get handgriff_lampen_hilfe =>
+      'Tap the tunnel to hang up a lamp. It shines straight ahead until it meets rock.';
+
+  @override
+  String get handgriff_lampen_kreide =>
+      'Every stroke on the rock means: a lamp hangs right beside it. A circle means: none.';
+
+  @override
+  String get handgriff_lampen_eingang =>
+      'Somebody has to get through here. It should be bright, but nothing may hang here.';
+
+  @override
+  String get handgriff_lampen_blendet =>
+      'Two lamps are shining at each other. Then nobody can see a thing in between.';
+
+  @override
+  String get handgriff_lampen_weg =>
+      'This lamp is in the way. There is a cross on that spot now.';
+
+  @override
+  String get handgriff_lampen_tipp =>
+      'This lamp is in the right place. See what it still leaves dark.';
+
+  @override
+  String handgriff_lampen_dunkel(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n dark spots',
+      one: 'One dark spot',
+      zero: 'All bright',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String handgriff_lampen_ansage(int reihe, int feld, String was) {
+    String _temp0 = intl.Intl.selectLogic(was, {
+      'lampe': 'a lamp',
+      'kreuz': 'none hangs here',
+      'hell': 'bright',
+      'other': 'dark',
+    });
+    return 'Row $reihe, square $feld: $_temp0.';
+  }
+
+  @override
+  String handgriff_lampen_ansage_fels(int reihe, int feld, int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n lamps beside it',
+      one: 'one lamp beside it',
+      zero: 'no lamp beside it',
+    );
+    return 'Row $reihe, square $feld: rock with chalk, $_temp0.';
+  }
+
+  @override
+  String get handgriff_klopfen_hilfe_hoeren =>
+      'Somebody is knocking. You write down every knock.';
+
+  @override
+  String get handgriff_klopfen_hilfe_lesen =>
+      'First the row, then the column. Tap the letter.';
+
+  @override
+  String get handgriff_klopfen_hilfe_waehlen => 'What do you knock back?';
+
+  @override
+  String handgriff_klopfen_hilfe_reihe(String b) {
+    return 'Tap the rock: which row is $b in?';
+  }
+
+  @override
+  String handgriff_klopfen_hilfe_spalte(String b) {
+    return 'And now the column: where in that row is $b?';
+  }
+
+  @override
+  String get handgriff_klopfen_andersherum =>
+      'Not that one. Count again: first down, then across.';
+
+  @override
+  String handgriff_klopfen_verzaehlt(String b) {
+    return 'That was not $b. Somebody knocks impatiently on the other side. Once more.';
+  }
+
+  @override
+  String get handgriff_klopfen_tipp_lesen => 'This one here.';
+
+  @override
+  String get handgriff_klopfen_tipp_klopfen =>
+      'Here it is. Count from the top, then from the left.';
+
+  @override
+  String get handgriff_klopfen_nochmal => 'Listen again';
+
+  @override
+  String get handgriff_klopfen_reihe_fertig => 'Row done';
+
+  @override
+  String get handgriff_klopfen_spalte_fertig => 'Column done';
+
+  @override
+  String handgriff_klopfen_stand(int n, int alle) {
+    return '$n of $alle';
+  }
+
+  @override
+  String handgriff_klopfen_ansage(int reihe, int spalte) {
+    return 'From the other side: row $reihe, column $spalte.';
+  }
+
+  @override
+  String get handgriff_klopfen_fels => 'The rock. Tap to knock.';
+
+  @override
   String get handgriff_beet_hilfe =>
       'Drag each plant to a spot. Or tap the plant first, then the spot.';
 

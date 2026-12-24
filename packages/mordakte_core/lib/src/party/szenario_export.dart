@@ -155,8 +155,8 @@ List<Map<String, Object?>> partyProps(Kanon kanon) {
     for (final e in g.einrichtung.values)
       if (!e.blockiert && (e.typ == 'rug' || e.typ == 'puddle')) e,
   ];
-  final nass = {for (final e in flach) if (e.typ == 'puddle') (e.x, e.y)};
-  bool imBecken(int x, int y) => [(1, 0), (-1, 0), (0, 1), (0, -1)].where((r) => nass.contains((x + r.$1, y + r.$2))).length >= 2;
+  final nass = {for (final e in flach) if (e.typ == 'puddle' && gestalt(e.typ, e.x, e.y) == null) (e.x, e.y)};
+  bool imBecken(int x, int y) => nass.contains((x, y)) && [(1, 0), (-1, 0), (0, 1), (0, -1)].where((r) => nass.contains((x + r.$1, y + r.$2))).length >= 2;
 
   // Den umgestoßenen Kerzenständer gibt es nur im Schlosskeller.
   final ks = kanon.gegenstaende.where((x) => x['id'] == 'kerzenstaender').firstOrNull;
@@ -165,7 +165,7 @@ List<Map<String, Object?>> partyProps(Kanon kanon) {
   final eimer = g.einrichtung['ascheneimer'];
   return [
     for (final p in g.karte.props) ding(p),
-    for (final e in flach) {'type': e.typ == 'puddle' && imBecken(e.x, e.y) ? 'becken' : e.typ, 'x': e.x, 'y': e.y},
+    for (final e in flach) {'type': e.typ == 'puddle' && imBecken(e.x, e.y) ? 'becken' : e.typ, 'x': e.x, 'y': e.y, if (e.typ == 'puddle') 'gestalt': ?gestalt(e.typ, e.x, e.y)},
     if (eimer != null) {'type': 'party_ascheneimer', 'x': eimer.x, 'y': eimer.y},
     if (liegt != null) {'type': 'party_kerzenstaender', 'x': liegt.x.floor(), 'y': liegt.y.floor()},
   ];

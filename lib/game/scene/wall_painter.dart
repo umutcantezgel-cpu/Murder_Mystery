@@ -27,7 +27,7 @@ KronenArt kronenArt(WallInfo w, String kulisse) {
   if (w.glas) return KronenArt.glas;
   final stein = w.southStil == WandStil.stein || w.eastStil == WandStil.stein;
   return switch (kulisse) {
-    'burg' || 'schloss' || 'hoehe' || 'keller' => KronenArt.stein,
+    'burg' || 'burgsommer' || 'schloss' || 'hoehe' || 'keller' => KronenArt.stein,
     'wueste' => stein ? KronenArt.stein : KronenArt.zelt,
     'motel' => KronenArt.dach,
     'gleis' => KronenArt.blech,
@@ -61,7 +61,7 @@ WandStil wandStil(RoomDef? r, String kulisse) {
   // Im Haus mit Garten sind nur Keller und Zellen gemauert; eine Halle mit Steinboden
   // ist tapeziert wie die anderen Zimmer.
   if (const {'garten', 'moor', 'kleingarten', 'tannenhoehe'}.contains(kulisse) && !_keller.hasMatch(r.id)) return WandStil.tapete;
-  if (kulisse == 'keller' || kulisse == 'burg' || kulisse == 'schloss' || kulisse == 'hoehe' || r.floor == 'stone') return WandStil.stein;
+  if (kulisse == 'keller' || kulisse == 'burg' || kulisse == 'burgsommer' || kulisse == 'schloss' || kulisse == 'hoehe' || r.floor == 'stone') return WandStil.stein;
   return WandStil.tapete;
 }
 

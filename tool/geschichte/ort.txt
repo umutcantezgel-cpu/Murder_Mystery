@@ -5091,3 +5091,237 @@ Briefträger, wieder im Dienst
 = Postman, back on duty
 Zwölf Jahre alt, mit gelber Schaufel
 = Twelve years old, with a yellow shovel
+
+@ort burg_juni
+Grünes Telefon
+= Green telephone
+Sofa mit Wollsocken darunter
+= Sofa with woolly socks underneath
+Die Wohnung des Burgwarts. Ein Sofa, ein Ofen, ein Telefon, das nie klingelt, wenn er da ist. Das Bett ist so ordentlich, als hätte es heute Nacht frei gehabt.
+= The warden’s home. A sofa, a stove, a telephone that never rings when the warden is in. The bed is so tidy that it seems to have had last night off.
+Klappstühle in Reihen
+= Folding chairs in rows
+Zwischen den alten Mauern stehen neue Klappstühle. Über dem Brunnen hängt die Grubenlampe. Sie ist aus.
+= New folding chairs stand between the old walls. The miner’s lamp hangs over the well. It is out.
+Dohlen
+= Jackdaws
+Von hier sieht man bis nach Silberhau. An der dritten Zinne gibt es Empfang und meistens auch eine Dohle, die mithört.
+= From here you can see as far as Silberhau. At the third battlement there is a signal, and usually a jackdaw listening in as well.
+In der Schauvitrine liegt der Taler auf seinem Samt. Daneben ist ein runder Abdruck, wo seit gestern etwas anderes stehen sollte.
+= The thaler lies on its velvet in the display case. Beside it is a round mark, where something else should have been standing since yesterday.
+Der kleine Ritter
+= The little knight
+Hier steht Kunibert, frisch geputzt, mit grünem Schal. Neben ihm steht der kleine Ritter. Niemand weiß genau, seit wann.
+= Kunibert stands here, freshly polished, in a green scarf. Next to him stands the little knight. Nobody knows exactly since when.
+Der Fuß der Wendeltreppe. Vom Sicherungskasten laufen neue Kabel in drei Richtungen, alle beschriftet.
+= The foot of the spiral staircase. New cables run from the fuse box in three directions, all of them labelled.
+Kaffeedose
+= Coffee tin
+Kühl und dunkel. Es riecht nach Kartoffeln, Seife und ein wenig nach Stein. Die Kaffeedose ist nicht an ihrem Platz.
+= Cool and dark. It smells of potatoes, soap and a little of stone. The coffee tin is not in its place.
+Ausstellung
+= Exhibition
+„Dreißig Jahre Burgwart“ steht auf einem Tuch. Darunter hängen alte Zeitungen, und in einer Vitrine liegt alles, was von der Grube übrig ist.
+= “Thirty Years a Warden”, says a cloth banner. Old newspapers hang beneath it, and a glass case holds all that is left of the mine.
+Zwinger
+= Outer ward
+Alter Apfelbaum
+= Old apple tree
+Ein Bach, der aus der Mauer kommt
+= A stream that comes out of the wall
+Ein Streifen Gras zwischen zwei Mauern. Früher sollten sich hier Angreifer verlaufen. Heute wohnt hier ein Fuchs.
+= A strip of grass between two walls. In the old days attackers were meant to lose their way here. Today a fox lives here.
+Wasserstollen
+= Water tunnel
+Grubenwasser
+= Mine water
+Grubenhölzer
+= Pit props
+Eine Kiste als Tisch
+= A crate for a table
+Das Wasser läuft an der Wand entlang, so klar, dass man es erst hört und dann sieht. Hier hat jemand eine Decke, eine Kiste und sehr viele Wurstbrote.
+= The water runs along the wall, so clear that you hear it before you see it. Somebody has a blanket here, a crate and a great many sausage sandwiches.
+Zechenstube
+= Miners’ parlour
+Lampenbrett mit acht Haken
+= Lamp board with eight hooks
+Tisch aus Grubenholz
+= Table made of pit timber
+Ein Spalt im Fels
+= A crack in the rock
+Hier haben die Bergleute gegessen, bevor es hinunterging. Der Tisch steht noch. Der Staub liegt überall gleich hoch, nur nicht auf einem Haken.
+= This is where the miners ate before they went down. The table is still standing. The dust lies equally deep everywhere, except on one hook.
+Wetterstollen
+= Air tunnel
+Alte Lore
+= Old mine cart
+Kalte Luft
+= Cold air
+So niedrig, dass man höflich wird. Der Stollen hat früher der Grube Luft gebracht. Er atmet immer noch.
+= So low that it makes you polite. The tunnel used to bring the mine its air. It is still breathing.
+Kleine Pforte
+= Small gate
+Gitter in der Mauer
+= Grating in the wall
+Kleine eiserne Tür
+= Small iron door
+Durchgang zur Zechenstube
+= Way through to the miners’ parlour
+Kessel mit Erdbeerpunsch
+= Cauldron of strawberry punch
+Bett des Burgwarts
+= The warden’s bed
+Sofa im Torhaus
+= Sofa in the gatehouse
+Lesepult mit Mikrofon
+= Lectern with microphone
+Mischpult vom Radio
+= Mixing desk from the radio
+Tuba auf einem Stuhl
+= Tuba on a chair
+Junger Apfelbaum
+= Young apple tree
+Bank im Zwinger
+= Bench in the outer ward
+Hecke vor dem Fuchsbau
+= Hedge in front of the fox’s den
+Kräuterbeet
+= Herb bed
+Rosen an der Mauer
+= Roses by the wall
+Bach
+= Stream
+Pinnwand mit alten Zeitungen
+= Pinboard with old newspapers
+Schauvitrine mit Sachen aus der Grube
+= Glass case with things from the mine
+Tisch mit dem Modell der Grube
+= Table with the model of the mine
+Pinnwand mit den Klopfzeichen
+= Pinboard with the knock signals
+Grubenholz
+= Pit prop
+Lore mit Steinen
+= Mine cart full of stones
+Truhe der Bergleute
+= The miners’ chest
+Alter Ofen aus Eisen
+= Old iron stove
+Spalt im Fels
+= Crack in the rock
+Felsbrocken
+= Boulder
+Kiste mit Wurstbroten
+= Crate of sausage sandwiches
+Geleucht auf einem Stein
+= Miner’s lamp on a stone
+an der Festtafel, rechts
+= at the long table, on the right
+am Platz der Kaffeedose
+= at the coffee tin’s place
+unter dem Regal
+= under the shelf
+neben der Eisentür
+= next to the iron door
+am grünen Telefon
+= at the green telephone
+am Bett des Burgwarts
+= at the warden’s bed
+vor dem Rednerpult
+= in front of the lectern
+an der Kabeltrommel
+= at the cable drum
+bei der Tuba
+= by the tuba
+an der kleinen Pforte
+= at the small gate
+zwischen den Klappstühlen
+= among the folding chairs
+unter dem Apfelbaum
+= under the apple tree
+am Fuchsbau
+= at the fox’s den
+am Gitter in der Mauer
+= at the grating in the wall
+am Bach
+= by the stream
+mitten im Zwinger
+= in the middle of the outer ward
+beim kleinen Ritter
+= by the little knight
+am Einmachregal
+= at the shelf of preserves
+vor der kleinen Tür
+= in front of the small door
+an der Tafel mit den Zeitungen
+= at the board with the newspapers
+an der Vitrine mit den Grubensachen
+= at the case with the mine things
+am Modell der Grube
+= at the model of the mine
+an der Tafel mit den Klopfzeichen
+= at the board with the knock signals
+an deinem Feldbett
+= at your camp bed
+hinter der kleinen Tür
+= behind the small door
+im Wetterstollen
+= in the air tunnel
+an der alten Lore
+= at the old mine cart
+am Lampenbrett
+= at the lamp board
+am Spalt
+= at the crack
+am Tisch aus Grubenholz
+= at the table made of pit timber
+an der Truhe
+= at the chest
+am eisernen Ofen
+= at the iron stove
+am Lager des Burgwarts
+= at the warden’s camp
+hinter dem Spalt
+= behind the crack
+am Grubenwasser
+= by the mine water
+hinter dem Gitter
+= behind the grating
+Frau Doktor Harnisch
+= Dr. Harnisch
+Bürgermeisterin von Silberhau
+= Mayor of Silberhau
+Seit Januar im Amt. Hat für alles einen Plan und für den Plan einen zweiten.
+= In office since January. Has a plan for everything, and a second plan for the plan.
+Beerenrotes Kleid, feste Schuhe
+= Berry-red dress, sturdy shoes
+Klemmbrett
+= Clipboard
+Stiefel
+= Boots
+Tuba in der Bergkapelle
+= Tuba in the miners’ band
+War fünfunddreißig Jahre unter Tage. Dort hieß er Stiefel, und so heißt er immer noch.
+= Spent thirty-five years underground. They called him Boots down there, and they still do.
+Schwarzer Bergmannskittel mit goldenen Knöpfen
+= Black miner’s tunic with gold buttons
+Tuba
+= Tuba
+Der einzige Polizist im Tal
+= The only police officer in the valley
+Schreibt seit dem Winter nur noch auf große Blätter.
+= Has written only on large sheets of paper since the winter.
+Grüne Uniformjacke, Schirmmütze
+= Green uniform jacket, peaked cap
+Großer Schreibblock
+= Large writing pad
+Hat ihn vorgeschlagen
+= Nominated him
+Überträgt es im Radio
+= Putting it on the radio
+Nicht auffindbar
+= Nowhere to be found
+Macht die Bühne
+= Building the stage
+Burg Schartenfels über Silberhau, im Juni
+= Schartenfels Castle above Silberhau, in June

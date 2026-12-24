@@ -9436,6 +9436,124 @@ class LDe extends L {
   }
 
   @override
+  String get handgriff_lampen_hilfe =>
+      'Tippe auf den Gang und häng eine Lampe auf. Sie scheint geradeaus bis zum Fels.';
+
+  @override
+  String get handgriff_lampen_kreide =>
+      'Jeder Strich am Fels heißt: Direkt daneben hängt eine Lampe. Ein Kreis heißt: keine.';
+
+  @override
+  String get handgriff_lampen_eingang =>
+      'Hier muss jemand durch. Hell soll es sein, aber hängen darf hier nichts.';
+
+  @override
+  String get handgriff_lampen_blendet =>
+      'Zwei Lampen scheinen sich an. Dann sieht dazwischen niemand mehr etwas.';
+
+  @override
+  String get handgriff_lampen_weg =>
+      'Diese Lampe stört. An der Stelle ist jetzt ein Kreuz.';
+
+  @override
+  String get handgriff_lampen_tipp =>
+      'Diese Lampe hängt richtig. Sieh nach, was sie noch dunkel lässt.';
+
+  @override
+  String handgriff_lampen_dunkel(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n dunkle Stellen',
+      one: 'Eine dunkle Stelle',
+      zero: 'Alles hell',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String handgriff_lampen_ansage(int reihe, int feld, String was) {
+    String _temp0 = intl.Intl.selectLogic(was, {
+      'lampe': 'eine Lampe',
+      'kreuz': 'hier hängt keine',
+      'hell': 'hell',
+      'other': 'dunkel',
+    });
+    return 'Reihe $reihe, Feld $feld: $_temp0.';
+  }
+
+  @override
+  String handgriff_lampen_ansage_fels(int reihe, int feld, int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'daneben hängen $n Lampen',
+      one: 'daneben hängt eine Lampe',
+      zero: 'daneben hängt keine Lampe',
+    );
+    return 'Reihe $reihe, Feld $feld: Fels mit Kreide, $_temp0.';
+  }
+
+  @override
+  String get handgriff_klopfen_hilfe_hoeren =>
+      'Da klopft jemand. Du schreibst jeden Schlag mit.';
+
+  @override
+  String get handgriff_klopfen_hilfe_lesen =>
+      'Erst die Reihe, dann die Spalte. Tippe den Buchstaben an.';
+
+  @override
+  String get handgriff_klopfen_hilfe_waehlen => 'Was klopfst du zurück?';
+
+  @override
+  String handgriff_klopfen_hilfe_reihe(String b) {
+    return 'Tippe an den Fels: In welcher Reihe steht $b?';
+  }
+
+  @override
+  String handgriff_klopfen_hilfe_spalte(String b) {
+    return 'Und jetzt die Spalte: Wo in der Reihe steht $b?';
+  }
+
+  @override
+  String get handgriff_klopfen_andersherum =>
+      'Der ist es nicht. Zähl noch einmal: erst nach unten, dann nach rechts.';
+
+  @override
+  String handgriff_klopfen_verzaehlt(String b) {
+    return 'Das war kein $b. Drüben klopft jemand ungeduldig. Noch einmal.';
+  }
+
+  @override
+  String get handgriff_klopfen_tipp_lesen => 'Dieser hier.';
+
+  @override
+  String get handgriff_klopfen_tipp_klopfen =>
+      'Hier steht er. Zähl von oben, dann von links.';
+
+  @override
+  String get handgriff_klopfen_nochmal => 'Noch einmal hören';
+
+  @override
+  String get handgriff_klopfen_reihe_fertig => 'Reihe fertig';
+
+  @override
+  String get handgriff_klopfen_spalte_fertig => 'Spalte fertig';
+
+  @override
+  String handgriff_klopfen_stand(int n, int alle) {
+    return '$n von $alle';
+  }
+
+  @override
+  String handgriff_klopfen_ansage(int reihe, int spalte) {
+    return 'Von drüben: Reihe $reihe, Spalte $spalte.';
+  }
+
+  @override
+  String get handgriff_klopfen_fels => 'Der Fels. Tippe, um zu klopfen.';
+
+  @override
   String get handgriff_beet_hilfe =>
       'Zieh jede Pflanze an eine Stelle. Oder tippe erst die Pflanze an, dann die Stelle.';
 

@@ -36,7 +36,7 @@ void main() {
       ],
       'props': [
         for (final e in g.einrichtung.values)
-          if (e.blockiert || e.typ == 'rug' || e.typ == 'puddle') {'type': e.id == 'garderobe' ? 'party_jackenstaender' : e.id.startsWith(RegExp('becken|grube')) ? 'becken' : e.typ, 'x': e.x, 'y': e.y, 'gestalt': ?gestaltNach(typ: e.typ, id: e.id, name: e.urname)},
+          if (e.blockiert || e.typ == 'rug' || e.typ == 'puddle') {'type': e.id == 'garderobe' ? 'party_jackenstaender' : e.id.startsWith(RegExp('becken|grube_')) ? 'becken' : e.typ, 'x': e.x, 'y': e.y, 'gestalt': ?gestaltNach(typ: e.typ, id: e.id, name: e.urname)},
       ],
       'bauten': [for (final b in g.bauten) b.toJson()],
       'spawn': [

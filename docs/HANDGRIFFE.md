@@ -336,6 +336,38 @@ man sie zurück. Ein Blatt außer Sicht nimmt man mit einem Antippen wieder auf.
 `test/handgriffe/locken_test.dart` rechnet nach, ob jedes Feld aufgeht. Schwer wird es, wenn der
 kurze Weg an Erdbeeren vorbeiführt.
 
+## `lampen`: einen Stollen hell machen
+
+Ein Stollen von oben, alles dunkel. Man tippt auf den Gang und hängt Grubenlampen auf. Jede
+scheint geradeaus in vier Richtungen bis zum Fels. Kein Winkel darf dunkel bleiben, und keine
+Lampe darf eine andere anscheinen. Kreidestriche am Fels sagen, wie viele direkt daneben hängen,
+ein Kreis heißt keine. Noch einmal tippen macht ein Kreuz: hier hängt keine. Ist alles hell,
+gehen kleine Stiefel vom Eingang zum Ausgang.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `titel`, `auftrag`, `ende`, `id` | wie oben |
+| `feld` | Zeilen, höchstens 9 breit und 12 hoch: `.` Gang, `#` Fels, `0` bis `4` Fels mit Strichen, `A` Eingang, `Z` Ausgang (dort hängt nichts) |
+
+`test/handgriffe/lampen_test.dart` prüft, dass jeder Stollen genau eine Lösung hat. Sechs mal sieben
+Felder dauern zwei bis drei Minuten, acht mal zehn etwa sechs.
+
+## `klopfen`: durch den Fels reden
+
+Von drüben klopft es. Jeder Buchstabe sind zwei Gruppen: erst die Reihe auf der Schiefertafel, dann
+die Spalte. Man liest das Wort, wählt eine Antwort und klopft sie selbst: tippen, kurz warten, wieder
+tippen. Alles Hörbare steht auch als Strich da. Wer Bewegung abgeschaltet hat, schließt eine Gruppe
+mit dem Knopf statt mit einer Pause.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `titel`, `auftrag`, `ende`, `id` | wie oben |
+| `schritte` | der Reihe nach: `{hoer, text}` klopft von drüben (der Text kommt, wenn man es gelesen hat), `{worte: [{wort, text, gut}]}` klopft man selbst. Bei einem Wort gibt es keine Wahl |
+
+Im Drehbuch: `+klopft` mit `# WER` und dem Gedanken dazu, `+klopfe` und darunter `++wort gut=ja` mit
+`# ICH` und dem, was dann geschieht. Die Wörter haben nur Großbuchstaben, höchstens neun, ohne Umlaute
+und ohne J, auch im Englischen.
+
 ## `funk`: am Funkgerät suchen und mitschreiben
 
 Im Rauschen liegen Stimmen und Morsezeichen. Je näher man einem Sender kommt, desto
