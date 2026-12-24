@@ -174,6 +174,8 @@ Mal geht es an derselben Stelle weiter, nach einer längeren Pause mit einem kur
 
 - **Gehen:** Am Handy tippst du auf den Boden oder nimmst den Steuerkreis, am Rechner gehen auch Klick und
   Pfeiltasten. **Wohin?** öffnet den Grundriss, dort tippst du einen Raum an und dann auf **Hingehen**.
+- **Am Rechner:** Reihen wie die Plakate der Detektei rollt das Mausrad, oder du ziehst sie mit gedrückter Taste. Im
+  Browser stellt das Zeichen neben dem Lautsprecher auf Vollbild, im Programm geht das mit **F11**.
 - **Reden und suchen:** Zeichen über Leuten und Dingen sagen, wo es etwas gibt. Manches machst du mit der Hand: Sand
   wegpinseln, Schlösser öffnen, Briefe zusammensetzen, Tonbänder abhören.
 - **Notizbuch:** Alles, was du weißt, hängt an deiner **Fallwand**. Zieh einen Faden von Nadel zu Nadel, wenn zwei

@@ -1176,11 +1176,9 @@
   },
   {
    "id": "r_erbsen",
-   "art": "reihe",
+   "art": "handgriff",
    "titel": "Erste Hilfe mit Tiefkühlkost",
-   "text": [
-    "Diyar ist Pfleger und plötzlich sehr ruhig. „Sag du an“, bittet er. „Dann machen es alle, und keiner redet durcheinander.“"
-   ],
+   "text": [],
    "hilfen": [
     "Als Erstes musst du wissen, ob er dich hört.",
     "Ansprechen, atmen, zudecken. Die Beule ist wichtig, aber nicht das Wichtigste.",
@@ -1192,13 +1190,98 @@
    "gibt": [
     "m_versorgt"
    ],
-   "teile": [
-    "Ihn ansprechen und die Hand auf seine Schulter legen",
-    "Prüfen, ob er ruhig atmet",
-    "Ihn auf die Seite drehen und warm zudecken",
-    "Einen Beutel Erbsen in ein Handtuch wickeln und kühlen",
-    "Jemanden losschicken, der Hilfe ruft"
-   ]
+   "szene": {
+    "titel": "Erste Hilfe mit Tiefkühlkost",
+    "auftrag": "Diyar ist Pfleger und plötzlich sehr ruhig. „Sag du an“, bittet er. „Dann machen es alle, und keiner redet durcheinander.“",
+    "handgriff": "handwerk",
+    "bild": "erstehilfe",
+    "wer": "burgwart",
+    "gaeste": [
+     "adnan",
+     "jonas",
+     "diyar"
+    ],
+    "anfang": "Drei Gesichter sehen dich an. Der Burgwart nicht. Seine Augen sind zu.",
+    "tipps": [
+     {
+      "text": "Als Erstes musst du wissen, ob er dich hört."
+     },
+     {
+      "text": "Ansprechen, atmen, zudecken. Die Beule ist wichtig, aber nicht das Wichtigste."
+     }
+    ],
+    "schritte": [
+     {
+      "id": "schulter",
+      "art": "klopfen",
+      "mal": 2,
+      "text": "Ihn ansprechen und die Hand auf seine Schulter legen",
+      "gut": "„Herr Lüddecke?“ Er brummt. Brummen ist eine Antwort."
+     },
+     {
+      "id": "brust",
+      "art": "druecken",
+      "sek": 4,
+      "text": "Prüfen, ob er ruhig atmet",
+      "gut": "Die Weste hebt sich und senkt sich. Zwanzig Leute im Gewölbe atmen mit.",
+      "frueh": "Erst ansprechen. Vielleicht erschrickt er sonst."
+     },
+     {
+      "id": "seite",
+      "art": "ziehen",
+      "langsam": true,
+      "text": "Ihn auf die Seite drehen und warm zudecken",
+      "frueh": "Diyar hält deine Hand fest. „Erst der Atem. Dann drehen.“"
+     },
+     {
+      "id": "decke",
+      "art": "tragen",
+      "text": "Ihn auf die Seite drehen und warm zudecken",
+      "gut": "Der Steinboden ist kalt, die Decke kratzt. Er zieht sie sich im Schlaf bis ans Kinn.",
+      "frueh": "Eine warme Decke, gute Idee. Aber noch liegt er nicht richtig."
+     },
+     {
+      "id": "erbsen",
+      "art": "tragen",
+      "text": "Einen Beutel Erbsen in ein Handtuch wickeln und kühlen",
+      "frueh": "Die Beule läuft nicht weg. Er hat etwas anderes nötiger."
+     },
+     {
+      "id": "wickel",
+      "art": "tragen",
+      "langsam": true,
+      "text": "Einen Beutel Erbsen in ein Handtuch wickeln und kühlen",
+      "gut": "Es knistert leise. Seine Stirn wird glatt, eine Falte nach der anderen."
+     },
+     {
+      "id": "helfer",
+      "art": "klopfen",
+      "mal": 1,
+      "text": "Jemanden losschicken, der Hilfe ruft",
+      "gut": "Jonas rennt schon. Netz gibt es nur ganz oben.",
+      "frueh": "Jonas steht schon auf den Zehenspitzen. Gleich darf er rennen."
+     }
+    ],
+    "rufe": [
+     {
+      "id": "eile",
+      "text": "„Langsam“, sagt Diyar. „Er ist kein Kartoffelsack.“"
+     },
+     {
+      "id": "lampe",
+      "text": "Adnan hält die Lampe mit beiden Händen. Sie zittert trotzdem."
+     },
+     {
+      "id": "pfleger",
+      "text": "Diyar bleibt genau hier. Er zählt leise mit."
+     },
+     {
+      "id": "muetze",
+      "text": "Die Mütze hat jetzt auch eine Beule. Nach innen."
+     }
+    ]
+   },
+   "funde": {}
   },
   {
    "id": "r_wachs",

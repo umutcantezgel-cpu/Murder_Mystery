@@ -308,30 +308,43 @@ Badekappen mit Blumen, Badehosen aus Wolle, ein Bürgermeister mit Schwimmreifen
 +griff fotos19 wenn=m_neu19 raetsel=r_fotos19
 # Die sechs Fotos wieder aufhängen
 = Put the six photos back up
-@raetsel r_fotos19 art=reihe gibt=f_altkasse19
+@raetsel r_fotos19 art=handgriff gibt=f_altkasse19
 # Die Hecke wächst
 = The hedge is growing
-Kein Foto hat ein Datum. Aber auf fast jedem steht dieselbe Hecke. Bring sie in die richtige Reihenfolge, das älteste zuerst.
-= None of the photos is dated. But the same hedge is in almost all of them. Put them in the right order, the oldest first.
-+teile
-Ein Loch, ein Zaun und zwölf Leute mit Spaten
-= A hole, a fence and twelve people with spades
-Der Turm im Gerüst, davor fünf kleine Büsche mit Schleifen
-= The tower in scaffolding, in front of it five little bushes with bows on
-Ein Mann im Kassenhaus, die Büsche reichen bis zum Fensterbrett
-= A man in a ticket booth, the bushes come up to the window sill
-Ein Bagger neben dem Kassenhaus, die Hecke sieht zum Fenster hinein
-= A digger next to the ticket booth, the hedge is looking in at the window
-Ein Band vor der neuen Kasse, hinten schaut ein Dach aus der Hecke
-= A ribbon across the new ticket hall, at the back a roof is peeping out of the hedge
-Fünfzig Jahre Lerchenfeld: Luftballons, dahinter nur noch Hecke
-= Fifty years of Larkfield: balloons, and behind them nothing but hedge
+Häng die Fotos auf, das älteste zuerst.
+= Put the photos back up, the oldest first.
 ? Hecken werden in diesem Bad nicht kürzer.
 = In this lido hedges don’t get any shorter.
 ? Erst wird gebaggert, dann wird ein Band durchgeschnitten.
 = First you dig, then you cut a ribbon.
 ! Zwischen dem fünften und dem sechsten Foto ist ein ganzes Haus verschwunden. Niemand hat es abgerissen. Man hat nur nicht mehr geschnitten.
 = Between the fifth photo and the sixth a whole house has disappeared. Nobody pulled it down. They just stopped cutting.
+$ handgriff: "bilderreihe"
+$ bild: "fotos"
++anfang
+Kein Foto hat ein Datum. Aber auf fast jedem steht dieselbe Hecke. Bring sie in die richtige Reihenfolge, das älteste zuerst.
+= None of the photos is dated. But the same hedge is in almost all of them. Put them in the right order, the oldest first.
++bild loch
+Ein Loch, ein Zaun und zwölf Leute mit Spaten
+= A hole, a fence and twelve people with spades
++bild turm
+Der Turm im Gerüst, davor fünf kleine Büsche mit Schleifen
+= The tower in scaffolding, in front of it five little bushes with bows on
++bild kasse
+Ein Mann im Kassenhaus, die Büsche reichen bis zum Fensterbrett
+= A man in a ticket booth, the bushes come up to the window sill
++bild bagger
+Ein Bagger neben dem Kassenhaus, die Hecke sieht zum Fenster hinein
+= A digger next to the ticket booth, the hedge is looking in at the window
++bild band
+Ein Band vor der neuen Kasse, hinten schaut ein Dach aus der Hecke
+= A ribbon across the new ticket hall, at the back a roof is peeping out of the hedge
++bild jubel
+Fünfzig Jahre Lerchenfeld: Luftballons, dahinter nur noch Hecke
+= Fifty years of Larkfield: balloons, and behind them nothing but hedge
++daneben
+Die Hecke wird zwischendurch kleiner. Das wäre hier das erste Mal.
+= The hedge gets smaller in between. That would be a first in this place.
 @fakt f_altkasse19 gedanke
 # Ein Haus in der Hecke
 = A house in the hedge

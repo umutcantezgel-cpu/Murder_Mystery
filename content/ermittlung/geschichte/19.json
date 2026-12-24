@@ -2993,11 +2993,9 @@
   },
   {
    "id": "r_fotos19",
-   "art": "reihe",
+   "art": "handgriff",
    "titel": "Die Hecke wächst",
-   "text": [
-    "Kein Foto hat ein Datum. Aber auf fast jedem steht dieselbe Hecke. Bring sie in die richtige Reihenfolge, das älteste zuerst."
-   ],
+   "text": [],
    "hilfen": [
     "Hecken werden in diesem Bad nicht kürzer.",
     "Erst wird gebaggert, dann wird ein Band durchgeschnitten."
@@ -3008,14 +3006,43 @@
    "gibt": [
     "f_altkasse19"
    ],
-   "teile": [
-    "Ein Loch, ein Zaun und zwölf Leute mit Spaten",
-    "Der Turm im Gerüst, davor fünf kleine Büsche mit Schleifen",
-    "Ein Mann im Kassenhaus, die Büsche reichen bis zum Fensterbrett",
-    "Ein Bagger neben dem Kassenhaus, die Hecke sieht zum Fenster hinein",
-    "Ein Band vor der neuen Kasse, hinten schaut ein Dach aus der Hecke",
-    "Fünfzig Jahre Lerchenfeld: Luftballons, dahinter nur noch Hecke"
-   ]
+   "szene": {
+    "titel": "Die Hecke wächst",
+    "auftrag": "Häng die Fotos auf, das älteste zuerst.",
+    "handgriff": "bilderreihe",
+    "bild": "fotos",
+    "anfang": "Kein Foto hat ein Datum. Aber auf fast jedem steht dieselbe Hecke. Bring sie in die richtige Reihenfolge, das älteste zuerst.",
+    "bilder": [
+     {
+      "id": "loch",
+      "text": "Ein Loch, ein Zaun und zwölf Leute mit Spaten"
+     },
+     {
+      "id": "turm",
+      "text": "Der Turm im Gerüst, davor fünf kleine Büsche mit Schleifen"
+     },
+     {
+      "id": "kasse",
+      "text": "Ein Mann im Kassenhaus, die Büsche reichen bis zum Fensterbrett"
+     },
+     {
+      "id": "bagger",
+      "text": "Ein Bagger neben dem Kassenhaus, die Hecke sieht zum Fenster hinein"
+     },
+     {
+      "id": "band",
+      "text": "Ein Band vor der neuen Kasse, hinten schaut ein Dach aus der Hecke"
+     },
+     {
+      "id": "jubel",
+      "text": "Fünfzig Jahre Lerchenfeld: Luftballons, dahinter nur noch Hecke"
+     }
+    ],
+    "falsch": [
+     "Die Hecke wird zwischendurch kleiner. Das wäre hier das erste Mal."
+    ]
+   },
+   "funde": {}
   },
   {
    "id": "r_fuss19",

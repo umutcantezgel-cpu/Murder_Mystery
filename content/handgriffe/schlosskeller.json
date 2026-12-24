@@ -230,6 +230,7 @@
         "auftrag": "Joanna hält alles fest. Bis auf eine Sache.",
         "schlussmiene": "ruhig",
         "satz": "„Ich habe jemandem versprochen, nichts zu sagen“, sagt sie und dreht das Handy langsam zu dir. „Von Zeigen war keine Rede.“",
+        "fund": "handyfoto",
         "schritte": [
           {"art": "ton", "text": "Joanna hält dir das Handy vors Gesicht. „Kinn runter, Schultern locker. Du guckst wie ein Passbild.“", "miene": "freundlich", "antworten": [{"text": "Zeig mir lieber die Bilder von heute.", "gut": 1, "antwort": "„Welche Bilder?“, fragt sie, mit einem Handy voller Bilder in der Hand.", "miene": "misstrauisch"}, {"text": "Und wer fotografiert eigentlich dich?", "gut": 2, "antwort": "Das Handy sinkt. „Keiner“, sagt sie. „Ich bin auf keinem einzigen Bild von heute. Ist mir gerade erst aufgefallen.“", "miene": "traurig"}, {"text": "Dein Handy ist ab jetzt ein Beweisstück.", "gut": 0, "antwort": "Sie drückt es an die Brust. „Das ist kein Beweisstück. Das ist praktisch mein Arm.“", "miene": "erschrocken"}]},
           {"art": "gesicht", "saetze": [{"text": "„Ich habe heute Abend vierhundert Bilder gemacht.“", "miene": "freundlich"}, {"text": "„Und auf allen wird gelacht. Wirklich auf allen.“", "miene": "freundlich", "verrat": "traurig"}, {"text": "„Die Hälfte ist unscharf, weil ihr nie stillhaltet.“", "miene": "freundlich"}], "antwort": "Sie wischt ein Bild weiter, dann noch eins, dann hält der Daumen an. „Auf fast allen“, sagt sie leise. „Eins passt nicht ins Album.“"}
@@ -270,6 +271,7 @@
         "titel": "Laut Plan",
         "auftrag": "Tugba hat für alles einen Plan. Nur nicht für heute.",
         "satz": "Sie streicht die Seite glatt und dreht das goldene Buch zu dir. „Aber nicht knicken. Und nichts dazuschreiben.“",
+        "fund": "namensliste",
         "schritte": [
           {"art": "ton", "text": "„Halb eins: Torte“, liest Tugba vor. „Danach: mein Spiel. Ein Verhör steht hier nicht. Ich könnte dich um zehn nach drei einschieben.“", "miene": "ruhig", "antworten": [{"text": "Zehn nach drei ist mir zu spät.", "gut": 1, "antwort": "„Dann hättest du dich anmelden müssen“, sagt sie und hakt etwas ab.", "miene": "misstrauisch"}, {"text": "Vergiss den Plan. Der Abend ist vorbei.", "gut": 0, "antwort": "Sie klappt das Buch zu, direkt vor deiner Nase. „Vorbei ist er, wenn ich einen Haken mache.“", "miene": "aergerlich"}, {"text": "Welcher Punkt auf dem Plan war dir der wichtigste?", "gut": 2, "antwort": "Der Stift bleibt stehen. „Dass alle zusammen am Tisch sitzen“, sagt sie. „Das stand ganz oben. Noch vor der Torte.“", "miene": "traurig"}]},
           {"art": "schweigen", "text": "„In dem Buch stehen nur Uhrzeiten und Namen“, sagt sie. „Nichts Spannendes.“ Ihr Daumen liegt fest auf einer Seite.", "miene": "misstrauisch", "sekunden": 5, "zeilen": ["„Eine Einkaufsliste ist auch dabei.“", "„Und die Torte. Mit Skizze.“"], "antwort": "„Gut, dass wir das geklärt haben“, sagt sie und macht einen Haken hinter deinen Namen.", "satz": "Der Daumen rutscht zur Seite. „Ich schreibe eben alles auf“, sagt sie. „Auch wenn ich da noch nicht wusste, wofür.“"}
@@ -284,6 +286,7 @@
         "auftrag": "Tim erklärt gern alles. Außer einer Sache.",
         "schlussmiene": "ruhig",
         "satz": "Er nimmt die Stirnlampe ab und dreht sie in den Händen. „Wenn ich dir das jetzt sage, lachst du bitte nicht. Es ist kein Witz.“",
+        "fund": "mehrfachsteckdose",
         "schritte": [
           {"art": "gesicht", "saetze": [{"text": "„So ein alter Keller hat seine eigenen Launen.“", "miene": "ruhig"}, {"text": "„Die Leitungen hier sind älter als meine Oma.“", "miene": "freundlich"}, {"text": "„Also an mir liegt so etwas grundsätzlich nie.“", "miene": "freundlich", "verrat": "erschrocken"}, {"text": "„Im Dunkeln suche ich immer zuerst meine Stirnlampe.“", "miene": "ruhig"}], "antwort": "Der Schraubenzieher rutscht ihm vom Ohr. „Habe ich das gerade gesagt?“, fragt er. „Komisch. Hat ja gar keiner gefragt.“"},
           {"art": "ton", "text": "„Was hasst ein Elektriker am meisten?“, fragt Tim und lacht schon einmal vor. „Wenn es knistert!“ Außer ihm lacht keiner.", "miene": "freundlich", "antworten": [{"text": "Den kannte ich schon.", "gut": 1, "antwort": "„Den kennt jeder“, sagt er. „Das ist ja das Gute daran.“", "miene": "ruhig"}, {"text": "Bei mir war mal das ganze Haus dunkel. Toaster und Föhn, gleichzeitig.", "gut": 2, "antwort": "„Echt jetzt?“ Er sieht aus, als hättest du ihm einen schweren Koffer abgenommen. „Das passiert den Besten. Sagt man.“", "miene": "freundlich"}, {"text": "Lenk nicht ab.", "gut": 0, "antwort": "„Ich lenke nicht ab, ich leite um“, sagt er schnell und klopft sehr lange gegen einen Kabelkanal.", "miene": "erschrocken"}]}
@@ -352,6 +355,7 @@
         "titel": "Beleg Nummer eins",
         "auftrag": "Aylin gibt nichts heraus ohne Grund. Nenn ihr einen.",
         "satz": "Sie öffnet die Mappe einen Spalt breit und zieht einen Zettel heraus, mit zwei Fingern, an der äußersten Ecke. „Ansehen ja. Mitnehmen nein.“",
+        "fund": "quittung",
         "schritte": [
           {"art": "ton", "text": "Aylin sitzt kerzengerade, die Mappe vor der Brust. „Einsicht in Belege nur bei berechtigtem Interesse“, sagt sie. Klick macht der Kugelschreiber.", "miene": "ruhig", "antworten": [{"text": "Gib die Mappe her.", "gut": 0, "antwort": "Sie klappt sie zu und setzt sich darauf. „Abgelehnt.“", "miene": "aergerlich"}, {"text": "Ich bin sehr berechtigt interessiert.", "gut": 1, "antwort": "„Das ist Grammatik“, sagt sie. „Kein Grund.“ Klick.", "miene": "ruhig"}, {"text": "Geht die Rechnung von heute Abend denn auf?", "gut": 2, "antwort": "Das Klicken hört auf. „Nein“, sagt sie, und man merkt, dass ihr das seit Stunden wehtut. „Hinten und vorne nicht.“", "miene": "traurig"}]},
           {"art": "gesicht", "saetze": [{"text": "„Belege sortiere ich nach Datum und dann nach Größe.“", "miene": "ruhig"}, {"text": "„Ein Fehler in der Kasse ist wie ein Krümel im Bett.“", "miene": "freundlich"}, {"text": "„Ums Geld geht es mir dabei überhaupt nicht.“", "miene": "ruhig", "verrat": "aergerlich"}], "antwort": "Klick, klick, klick. „Es geht mir ums Prinzip“, sagt sie. „Das Prinzip hat allerdings einen Betrag.“"}

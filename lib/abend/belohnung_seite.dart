@@ -119,8 +119,10 @@ class _BelohnungSeiteState extends State<BelohnungSeite> {
                 titel: l.abend_belohnung_titel,
                 untertitel: ende.isEmpty ? null : ende,
                 figur: _tisch(),
+                // Am PC gehört die Breite den Karten und dem Nachspiel; die eigene Figur steht links.
+                figurAmPc: false,
                 hoehe: 0.36,
-                linkeSpalte: b != null && !_fehler ? _Erfahrung(belohnung: b) : null,
+                linkeSpalte: b != null && !_fehler ? _linkeSpalte(context, b) : null,
                 aktionen: [MKnopf(text: l.abend_belohnung_detektei, icon: Icons.home_rounded, onPressed: _zurDetektei)],
                 child: _inhalt(context),
               ),
@@ -128,6 +130,23 @@ class _BelohnungSeiteState extends State<BelohnungSeite> {
           );
         },
       ),
+    );
+  }
+
+  /// Die Erfahrung, am PC darunter der ganze Tisch, soweit über dem Knopf noch Platz ist.
+  Widget _linkeSpalte(BuildContext context, AbendBelohnung b) {
+    final erfahrung = _Erfahrung(belohnung: b);
+    if (!MRahmen.doppelseite(context)) return erfahrung;
+    final frei = MediaQuery.sizeOf(context).height - (b.rangAufstieg ? 660 : 520) * MediaQuery.textScalerOf(context).scale(1);
+    final tisch = _tisch();
+    if (tisch == null || frei < 150) return erfahrung;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        erfahrung,
+        const SizedBox(height: MMass.s16),
+        SizedBox(height: frei.clamp(150.0, 380.0), child: BuestenAuslauf(child: tisch)),
+      ],
     );
   }
 

@@ -2,6 +2,7 @@
 // Bilder der Zeitung: NUR=titel,kreuzwort GERAET=pc SPRACHE=en TAG=2026-12-24 flutter test --no-pub tool/bild/zeitung_test.dart
 // titel: die Seite, wie sie morgens daliegt; gelesen: mit Stempeln und Löchern; fertig: nach dem Kreuzworträtsel; mappe;
 // sammelband: die Hefte im Regal; heft: das vierte davon, mitten im Lesen.
+// roman: der Fortsetzungsroman; BRIEFE=krt nimmt die gedruckten Briefe, acht davon zeigen den Schluss.
 import 'dart:convert';
 import 'dart:io';
 import 'dart:ui' as ui;
@@ -22,6 +23,7 @@ import 'package:mordakte/zeitung/faelschung_spiel.dart';
 import 'package:mordakte/zeitung/kreuzwort.dart';
 import 'package:mordakte/zeitung/kreuzwort_spiel.dart';
 import 'package:mordakte/zeitung/krimi.dart';
+import 'package:mordakte/zeitung/roman.dart';
 import 'package:mordakte/zeitung/zeitung_seite.dart';
 import 'package:provider/provider.dart';
 
@@ -46,13 +48,13 @@ void main() {
     }
   }
 
-  for (final was in _umgebung['NUR']?.split(',') ?? ['titel', 'gelesen', 'fertig', 'mappe', 'krimi', 'sammelband', 'heft', 'kreuzwort', 'bild']) {
+  for (final was in _umgebung['NUR']?.split(',') ?? ['titel', 'gelesen', 'fertig', 'mappe', 'krimi', 'sammelband', 'heft', 'roman', 'kreuzwort', 'bild']) {
     testWidgets(was, (t) async {
       rootBundle.clear();
       sprache.value = spr;
       final ganz = was == 'titel' || was == 'gelesen', regal = was == 'sammelband' || was == 'heft';
       var heft = 0;
-      t.view.physicalSize = (_pc ? Size(1440, ganz ? 1750 : 810) : Size(390, ganz ? 4500 : switch (was) { 'krimi' || 'heft' => 2700, 'sammelband' => 1900, _ => 844 })) * 2;
+      t.view.physicalSize = (_pc ? Size(1440, ganz ? 1750 : 810) : Size(390, ganz ? 4500 : switch (was) { 'krimi' || 'heft' => 2700, 'roman' => 2600, 'sammelband' => 1900, _ => 844 })) * 2;
       t.view.devicePixelRatio = 2;
       addTearDown(t.view.reset);
       final woerter = <Wortkarte>[
@@ -60,7 +62,7 @@ void main() {
           if (!z.startsWith('#')) if (z.split('|') case [final a, final b]) (gitter: Kreuzwort.gitterform(a.trim()), wort: a.trim(), hinweis: b.trim()),
       ];
       final r = Kreuzwort.baue(woerter, [(gitter: 'LATERNE', wort: 'Laterne', satz: 'x')], int.parse(_umgebung['SAAT'] ?? '3'));
-      final seite = ganz || was == 'fertig' || was == 'mappe' || was == 'krimi' || regal;
+      final seite = ganz || was == 'fertig' || was == 'mappe' || was == 'krimi' || was == 'roman' || regal;
       if (_umgebung['TAG'] case final tag?) Nachtkalender.uhr = () => DateTime.parse(tag);
       final meta = MetaStore.memory(), h = Nachtkalender.heute;
       if (was == 'gelesen' || was == 'mappe') {
@@ -86,6 +88,14 @@ void main() {
           ..tippe(woche, 3, 3);
         if (_umgebung['LOESUNG'] != null) meta.zeitung.loeseKrimi(woche, richtig: true);
       }
+      if (was == 'roman') {
+        final j = Roman((jsonDecode(File('content/zeitung/roman.json').readAsStringSync()) as Map).cast(), spr), briefe = _umgebung['BRIEFE'] ?? '';
+        for (final (i, b) in briefe.split('').indexed) {
+          if (j.luecke(i) case final l?) meta.zeitung.setzeWort(l.name, (i + 1) % 3);
+          meta.zeitung.druckeBrief(b);
+        }
+        if (j.schluss(meta.zeitung.roman) case final s?) meta.zeitung.merkeSchluss(s);
+      }
       if (regal) {
         final band = Krimivorrat(jsonDecode(File('content/zeitung/krimi.json').readAsStringSync()).cast<Map<String, dynamic>>(), spr).sammelband(h);
         for (final (i, k) in band.take(4).indexed) {
@@ -105,7 +115,7 @@ void main() {
           localizationsDelegates: L.localizationsDelegates,
           supportedLocales: L.supportedLocales,
           home: seite
-              ? ZeitungSeite(spiel: regal ? 'sammelband' : (was == 'krimi' ? was : null), zurueck: '/')
+              ? ZeitungSeite(spiel: regal ? 'sammelband' : (was == 'krimi' || was == 'roman' ? was : null), zurueck: '/')
               : was == 'bild'
               ? FaelschungSpiel(bild: Faelschung.baue(int.parse(_umgebung['SAAT'] ?? '3')), titel: 'Original und Fälschung', text: 'Unser Fotograf war auf dem Flohmarkt.', onFertig: (_, _) {}, onZu: () {})
               : KreuzwortSpiel(raetsel: r, titel: 'Kreuzworträtsel', onStand: (_, _) {}, onFertig: (_) {}, onZu: () {}),
