@@ -139,7 +139,7 @@ class _KlopfenState extends AufgabeZustand<Klopfen> {
         final (_, i, g) = _plan[_gespielt++];
         if (_spiel.phase == KlopfPhase.hoeren) _striche[i][g]++;
         _wellen.add((null, 0));
-        Klang.instanz.spiele('klopfen', laut: 0.75, tonhoehe: 0.82);
+        Klang.instanz.spiele('felsdrueben', laut: 0.9);
       }
       if (!_spielt && _spiel.phase == KlopfPhase.hoeren) _spiel.gehoert();
     }
@@ -162,7 +162,7 @@ class _KlopfenState extends AufgabeZustand<Klopfen> {
     _spiel.klopf();
     _still = 0;
     if (!ruhig) _wellen.add((o ?? _bild?.wand.center, 0));
-    Klang.instanz.spiele('klopfen', laut: 1);
+    Klang.instanz.spiele('felsklopf');
     Haptics.medium();
     melde(null);
     lebe();
