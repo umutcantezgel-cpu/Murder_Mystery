@@ -1107,7 +1107,7 @@
   "party_zug_teilerfolg_folge": "Du bekommst den Fund. Zeit gewinnst du dabei nicht.",
   "party_zug_pech_folge": "Bei Pech gibt es noch keinen Fund, aber eine Marke. Dann versuchst du es noch einmal oder nimmst einen Umweg.",
   "party_zug_auftakt_folge": "Das ist nur ein Probewurf: Er bringt keinen Fund und kostet keine Zeit. Bei Pech bekommst du eine Marke.",
-  "party_zug_rechnung": "2W6: {a} + {b} + {mod} = {summe} · Anlauf {anlauf}",
+  "party_zug_rechnung": "Gewürfelt: {a} und {b}, Bonus {mod}, zusammen {summe} · Anlauf {anlauf}",
   "@party_zug_rechnung": {
     "placeholders": {
       "a": {

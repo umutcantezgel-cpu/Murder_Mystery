@@ -3412,7 +3412,7 @@ abstract class L {
   /// No description provided for @party_zug_rechnung.
   ///
   /// In de, this message translates to:
-  /// **'2W6: {a} + {b} + {mod} = {summe} · Anlauf {anlauf}'**
+  /// **'Gewürfelt: {a} und {b}, Bonus {mod}, zusammen {summe} · Anlauf {anlauf}'**
   String party_zug_rechnung(
     String a,
     String b,

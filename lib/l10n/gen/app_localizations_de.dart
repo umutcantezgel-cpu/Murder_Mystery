@@ -1930,7 +1930,7 @@ class LDe extends L {
     String summe,
     String anlauf,
   ) {
-    return '2W6: $a + $b + $mod = $summe · Anlauf $anlauf';
+    return 'Gewürfelt: $a und $b, Bonus $mod, zusammen $summe · Anlauf $anlauf';
   }
 
   @override

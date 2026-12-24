@@ -1918,7 +1918,7 @@ class LEn extends L {
     String summe,
     String anlauf,
   ) {
-    return '2d6: $a + $b + $mod = $summe · Attempt $anlauf';
+    return 'Rolled $a and $b, bonus $mod, total $summe · Attempt $anlauf';
   }
 
   @override
