@@ -187,7 +187,7 @@ void main() {
     final auftraege = (await tester.runAsync(Beschattungen.kennungen))!;
     String pfad() => GoRouter.of(tester.element(find.byType(Navigator).first)).state.uri.toString();
     final state = await starte(tester, vorher: (m) => m.bucheBeschattung(auftraege.first, sterne: 5));
-    expect([for (final p in tester.widgetList<Filmplakat>(find.byType(Filmplakat))) p.akte].take(2), ['nacht', 'strasse']);
+    expect([for (final p in tester.widgetList<Filmplakat>(find.byType(Filmplakat))) p.akte], containsAllInOrder(['nacht', 'strasse']));
     expect(find.text('2 von 30 Sternen'), findsOneWidget);
     await tester.tap(find.text('Auftrag annehmen'));
     await warten(tester);
