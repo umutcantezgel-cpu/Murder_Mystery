@@ -23,7 +23,7 @@ const handys = ['verhoer', 'wand', 'geschichte', 'kartei', 'altstadt', 'puppenha
 const verzeichnis = JSON.parse(await fs.readFile(path.join(repo, 'content/ermittlung/index.json'), 'utf8'));
 const umfang = {
   kapitel: Math.floor((verzeichnis.kapitel.length - 1) / 10) * 10,
-  stunden: Math.floor(verzeichnis.kapitel.reduce((summe, k) => summe + verzeichnis.uebersicht[k].minuten, 0) / 300) * 5,
+  stunden: Math.floor(verzeichnis.kapitel.reduce((summe, k) => summe + verzeichnis.uebersicht[k].minuten, 0) / 600) * 10,
 };
 const fuelle = (text) => text.replace('{kapitel}', umfang.kapitel).replace('{stunden}', umfang.stunden);
 
