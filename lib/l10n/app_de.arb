@@ -1128,7 +1128,7 @@
     }
   },
   "party_zug_tischruf": "Tischruf: Wie geht es weiter?",
-  "party_zug_pech_szene": "Die Spur verläuft sich kurz. Die Quelle bleibt dieselbe. Glück im Unglück: eine Marke!",
+  "party_zug_pech_szene": "Dieser Versuch geht schief. Die Spur bleibt aber da, und zum Trost gibt es eine Marke.",
   "party_zug_nochmal": "Nochmal · 3 Nachtminuten",
   "party_zug_umweg_knopf": "Umweg · 3 Nachtminuten",
   "party_zug_fund_zeigen": "Fund ansehen",
@@ -9373,6 +9373,10 @@
   "party_solo_karte_ja": "Ja, das mache ich",
   "@party_solo_karte_ja": {
     "description": "Abend allein: die gewählte Tat auf der Karte bestätigen"
+  },
+  "party_solo_nach_pech": "Wie geht es weiter?",
+  "@party_solo_nach_pech": {
+    "description": "Abend allein: Überschrift nach einem Wurf mit Pech (am Tisch „Tischruf“)"
   },
   "party_solo_dank": "Danke fürs Ermitteln und Mitgruseln.",
   "@party_solo_dank": {

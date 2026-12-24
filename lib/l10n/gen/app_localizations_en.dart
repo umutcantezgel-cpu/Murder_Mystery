@@ -1926,7 +1926,7 @@ class LEn extends L {
 
   @override
   String get party_zug_pech_szene =>
-      'The trail goes cold for a moment. The source stays the same. Luck in bad luck: a token!';
+      'This attempt fails. The trail is still there, and you get a token as a consolation.';
 
   @override
   String get party_zug_nochmal => 'Second try · 3 night minutes';
@@ -10860,6 +10860,9 @@ class LEn extends L {
 
   @override
   String get party_solo_karte_ja => 'Yes, I’ll do that';
+
+  @override
+  String get party_solo_nach_pech => 'What happens next?';
 
   @override
   String get party_solo_dank =>

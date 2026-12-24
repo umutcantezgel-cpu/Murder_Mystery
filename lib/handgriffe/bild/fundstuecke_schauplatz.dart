@@ -34,10 +34,21 @@ final Map<String, Fundstueck> _schauplatz = {
       final y = (i - 4) * 0.62;
       s.strang(Path()..moveTo(7.4, y * 0.8)..quadraticBezierTo(2.6, y * 0.2, -2, y * 1.6), const Color(0xFF7F7A4C), 0.26, h: 0.2);
     }
-    for (var i = 0; i < 15; i++) {
-      final o = Offset(s.z.zwischen(-7, -1), s.z.zwischen(-4.4, 4.4)), f = [const Color(0xFFD9C3A0), const Color(0xFFC79C8C), const Color(0xFFB98F6A)][i % 3];
-      s.koerper(s.klecks(o, 1.5, 1.4, ecken: 9, unruhe: 0.25), f, h: 0.35, kante: 0.08);
-      s.linie(s.klecks(o, 0.7, 0.6, ecken: 7), ton(f, -0.35), 0.12);
+    for (final (x, y) in const [(-3.2, -3.6), (-3.4, 3.7), (-6.4, -1.8), (-6.2, 2.3), (-1.2, -2.5), (-1.3, 2.4)]) {
+      s.koerper(gedreht(Path()..moveTo(-1.5, 0)..quadraticBezierTo(0, -0.9, 1.7, 0)..quadraticBezierTo(0, 0.9, -1.5, 0), math.atan2(y, x), Offset(x, y) * 1.12), const Color(0xFF7C7A4A), h: 0.2, kante: 0.06);
+    }
+    // Getrocknete Rosen: außen lose Blätter, innen eingerollt.
+    const koepfe = [(-5.9, -3.0), (-6.0, 3.1), (-7.0, 0.1), (-2.6, -3.7), (-2.5, 3.6), (-4.4, -1.5), (-4.3, 1.6), (-1.6, -0.9), (-1.5, 1.2)];
+    for (final (i, (x, y)) in koepfe.indexed) {
+      final o = Offset(x, y), f = [const Color(0xFFD8BC94), const Color(0xFFC48E80), const Color(0xFFB98A62)][i % 3];
+      for (final (k, r) in const [1.85, 1.35, 0.9].indexed) {
+        for (var b = 0; b < 5; b++) {
+          final w = b * math.pi * 2 / 5 + k * 0.6 + i;
+          s.koerper(s.klecks(o + Offset(math.cos(w), math.sin(w)) * r * 0.44, r * 0.62, r * 0.56, ecken: 9, unruhe: 0.12), ton(f, 0.14 - k * 0.1), h: k == 0 ? 0.25 : 0.1, kante: 0.07);
+        }
+      }
+      s.linie(Path()..addArc(Rect.fromCircle(center: o, radius: 0.42), i * 1.0, 4.6), ton(f, -0.55), 0.13);
+      s.linie(Path()..addArc(Rect.fromCircle(center: o, radius: 0.18), i * 1.0 + 2, 4), ton(f, -0.6), 0.11);
     }
     s.koerper(eckPfad(const Offset(3, 0), 1.8, 3, 0.4), s.wahl(const Color(0xFFE6DCE4)), h: 0.3);
     s.linie(Path()..moveTo(3, 1.2)..cubicTo(3.8, 3.4, 2.4, 3.8, 3.6, 5), s.wahl(const Color(0xFFE6DCE4)), 0.7);

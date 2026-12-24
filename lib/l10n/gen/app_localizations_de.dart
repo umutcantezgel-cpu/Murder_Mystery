@@ -1938,7 +1938,7 @@ class LDe extends L {
 
   @override
   String get party_zug_pech_szene =>
-      'Die Spur verläuft sich kurz. Die Quelle bleibt dieselbe. Glück im Unglück: eine Marke!';
+      'Dieser Versuch geht schief. Die Spur bleibt aber da, und zum Trost gibt es eine Marke.';
 
   @override
   String get party_zug_nochmal => 'Nochmal · 3 Nachtminuten';
@@ -10903,6 +10903,9 @@ class LDe extends L {
 
   @override
   String get party_solo_karte_ja => 'Ja, das mache ich';
+
+  @override
+  String get party_solo_nach_pech => 'Wie geht es weiter?';
 
   @override
   String get party_solo_dank => 'Danke fürs Ermitteln und Mitgruseln.';

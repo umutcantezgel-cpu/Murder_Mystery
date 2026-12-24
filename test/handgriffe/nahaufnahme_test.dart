@@ -49,6 +49,17 @@ void main() {
       expect(s.tippe(f.ort).ding, f, reason: 'die Lampe liegt noch da');
     });
 
+    test('Ein Abdruck im Licht lässt sich ohne Umweg antippen, im Dunkeln erst beim zweiten Mal', () {
+      for (final (weit, gleich) in const [(9.0, true), (60.0, false)]) {
+        final s = spiel(gartenSzene), f = fund(s, 'schuh');
+        // Die Lampe liegt schon da, bewegt wurde noch nichts.
+        s.lampe = f.ort + Offset(0, weit);
+        expect(s.tippe(f.ort).folge == Tippfolge.fund, gleich);
+        // Spätestens jetzt steht sie genau darüber.
+        expect(s.tippe(f.ort).ding, f);
+      }
+    });
+
     test('Unter Sand wird frei, was man wirklich gepinselt hat', () {
       final s = spiel(grabungSzene), f = fund(s, 'papyrus');
       s.waehle(Suchwerkzeug.pinsel);

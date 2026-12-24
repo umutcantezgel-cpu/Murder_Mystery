@@ -368,6 +368,11 @@ class NahaufnahmeSpiel extends ChangeNotifier {
 
   /// Antippen an [p]: hebt einen sichtbaren Fund auf oder gibt eine Bemerkung.
   ({Tippfolge folge, SuchDing? ding}) tippe(Offset p, {double rand = 2.6}) {
+    // Was im Licht der Lampe schon zu sehen war, darf man sofort antippen. Das Antippen selbst
+    // rückt die Lampe genau darüber, dort ist eine Vertiefung kaum noch zu erkennen.
+    for (final f in funde) {
+      if (f.sicht == Sicht.lampe && (dunkel || werkzeug == Suchwerkzeug.lampe) && !verdeckt(f) && streiflicht(f) > 0.15) f.gesehen = true;
+    }
     bewege(p);
     SuchDing? best;
     var nah = double.infinity;

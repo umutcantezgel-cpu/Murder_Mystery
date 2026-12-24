@@ -3430,7 +3430,7 @@ abstract class L {
   /// No description provided for @party_zug_pech_szene.
   ///
   /// In de, this message translates to:
-  /// **'Die Spur verläuft sich kurz. Die Quelle bleibt dieselbe. Glück im Unglück: eine Marke!'**
+  /// **'Dieser Versuch geht schief. Die Spur bleibt aber da, und zum Trost gibt es eine Marke.'**
   String get party_zug_pech_szene;
 
   /// No description provided for @party_zug_nochmal.
@@ -17746,6 +17746,12 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Ja, das mache ich'**
   String get party_solo_karte_ja;
+
+  /// Abend allein: Überschrift nach einem Wurf mit Pech (am Tisch „Tischruf“)
+  ///
+  /// In de, this message translates to:
+  /// **'Wie geht es weiter?'**
+  String get party_solo_nach_pech;
 
   /// Abend allein: letzter Satz unter dem Schlussbild
   ///
