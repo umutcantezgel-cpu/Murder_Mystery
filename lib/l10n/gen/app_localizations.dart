@@ -24068,7 +24068,7 @@ abstract class L {
   /// No description provided for @peil_vorwort.
   ///
   /// In de, this message translates to:
-  /// **'Wien, Herbst 1959. In der Landstraße senden Leute, die nicht senden dürfen: ein Bub vom Dachboden, ein Bäcker um vier Uhr früh, jemand aus der Gondel des Riesenrads. Du bist das neue Paar Ohren im grauen Wagen der Post. Dreh den Rahmen, bis nichts mehr zu hören ist, zieh deine Striche in den Stadtplan und läute an der richtigen Tür.'**
+  /// **'Wien, Herbst 1959. In der Landstraße senden Leute, die nicht senden dürfen. Ein Bub vom Dachboden, ein Bäcker um vier Uhr früh, jemand aus der Gondel des Riesenrads. Du bist das neue Paar Ohren im grauen Wagen der Post. Dreh den Rahmen, bis nichts mehr zu hören ist, zieh deine Striche in den Stadtplan und läute an der richtigen Tür.'**
   String get peil_vorwort;
 
   /// No description provided for @peil_kopfhoerer.
