@@ -201,6 +201,9 @@ class Klangquellen {
     'kartenraum': 'atmo_klasse',
     'turnhalle': 'atmo_turnhalle',
     'sternwarte': 'atmo_sternwarte',
+    // Im Oktober hat Saal vier ein Loch in der Decke, so groß wie ein Klavier.
+    'saal_vier': 'atmo_saalvier',
+    'packraum': 'atmo_depot',
   };
 
   /// Ab dieser Entfernung (Kacheln) ist nichts mehr zu hören.

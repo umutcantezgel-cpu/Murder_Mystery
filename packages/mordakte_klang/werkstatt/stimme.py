@@ -161,7 +161,7 @@ def kapitelzeilen(k):
 
 
 # So fängt an, was beim Befragen erzählt und nicht gesagt wird. Steht eine Anführung darin, ist es auch erzählt.
-ERZAEHLT = re.compile(r'„|(Er|Hedda|Marlies|Du) (?!sagst ja)|Sie (nickt|zuckt|zählt|macht|sieht) |Ihre Lippen |Eine Münze |Hinter d|Der Wind |In der ersten |Jemand |Über dir |Im Teich |Weit hinten |Ein Papierboot |Drüben |An dieser Stelle |Ole tritt |Im Eimer |Tilda prüft |Maike klebt |Über euch |Hinten auf der Bank ')
+ERZAEHLT = re.compile(r'„|(Er|Hedda|Marlies|Du) (?!sagst ja)|Sie (nickt|zuckt|zählt|macht|sieht|reibt) |Ihre Lippen |Eine Münze |Hinter d|Der Wind |In der ersten |Jemand |Über dir |Im Teich |Weit hinten |Ein Papierboot |Drüben |An dieser Stelle |Ole tritt |Im Eimer |Tilda prüft |Maike klebt |Über euch |Hinten auf der Bank ')
 
 
 def griffzeilen(k):
@@ -176,6 +176,18 @@ def griffzeilen(k):
         for x in [*h.get('funde', ()), *h.get('dinge', ()), *h.get('stellen', ()), *h.get('ziele', ()), *h.get('abdruecke', ()), *([h['versteck']] if isinstance(h.get('versteck'), dict) else ())]:
             if isinstance(x, dict) and x.get('text'):
                 yield 'fund', '', x['text']
+        for x in [*h.get('blicke', ()), *h.get('buechsen', ()), {'text': h.get('ausgerollt')}]:
+            if isinstance(x, dict) and x.get('text'):
+                yield 'fund', '', x['text']
+        for x in h.get('kinder', ()):
+            if isinstance(x, dict) and x.get('antwort'):
+                yield 'fund', '', x['antwort']
+        # Der Auktionator ruft die Gebote aus, und wer gar nicht geboten hat, wehrt sich selbst.
+        for x in h.get('gebote', ()):
+            if x.get('text'):
+                yield 'rede', h.get('ruft', 'konstantin'), x['text']
+        for x in h.get('proteste', ()):
+            yield 'rede', x['wer'] if x['wer'] != 'bild' else '', x['text']
         for x in [*h.get('dinge', ()), *h.get('schnipsel', ()), *h.get('personen', ()), *h.get('antworten', ())]:
             if isinstance(x, dict) and x.get('warum'):
                 yield 'warum', '', x['warum']
@@ -183,7 +195,8 @@ def griffzeilen(k):
             wer = h['person']
 
             def rede(text, sicher=False):
-                return ('rede', wer if sicher or not ERZAEHLT.match(text) and '„' not in text else '', text)
+                # „Doch. „Apfel.“ So heißen sie jetzt alle.“ ist gesagt, obwohl eine Anführung darin steht.
+                return ('rede', wer if sicher or not ERZAEHLT.match(text) and ('„' not in text or text.startswith('Doch. ')) else '', text)
 
             for x in h['schritte']:
                 if x.get('text'):

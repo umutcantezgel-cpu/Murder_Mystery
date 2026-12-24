@@ -352,6 +352,14 @@ höher gelegt und rau gemacht (Zusatz `papagei` in `werkstatt/stimme.py`).
 Geräusche von `szene_schulgong` bis `szene_karteischub`. Kinderlachen, Schluckauf, Stimmengewirr und der falsche Gesang
 von Herrn Prange sind gerechnet, kein Kind wurde dafür aufgenommen.
 
+`stuecke/rand.dart`: `alle_lachen` (Alle lachen über), `neununddreissig` (Neununddreißig), `zum_zweiten` (Zum Zweiten und neun
+Zehntel), `freies_ende` (Das freie Ende) und `alle_zehn` (Guten Abend, alle zehn), nur auf PC und Web, alle fünf für dieses Spiel
+geschrieben. Vom Bild sind sieben Achtel übrig, darum hat der Hochzeitswalzer sieben Takte statt acht; der achte kommt erst in
+`alle_zehn`. Auch Tante Eddas Lied „Das Reh am Bach“ gibt es nur hier. `musik/herbst.dart`: die Orte `atmo_museumtag`,
+`atmo_saalvier` und `atmo_herbsthof`, dazu `quelle_neuneimer` (neun Eimer tropfen Eddas Lied, der neunte daneben),
+`quelle_fuellfeder` und `quelle_neununddreissig` (vierzig Uhren, eine steht). `szenen_herbst.dart`: fünfzig Geräusche von
+`szene_dachpfanne` bis `szene_staubfinger`. Gelächter, Summen, der Hund und der Igel sind gerechnet, niemand wurde dafür aufgenommen.
+
 ## Was Handys nachladen
 
 `assets/klang/stimme/schauplatz/` enthält die Orte, Dinge und Szenengeräusche, die nur in der langen

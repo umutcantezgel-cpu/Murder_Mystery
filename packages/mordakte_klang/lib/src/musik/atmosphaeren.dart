@@ -14,6 +14,7 @@ part 'fruehling.dart';
 part 'gipfel.dart';
 part 'haus.dart';
 part 'orte.dart';
+part 'herbst.dart';
 part 'schule.dart';
 part 'see.dart';
 part 'stadt.dart';
@@ -115,6 +116,9 @@ final Map<String, Bus Function()> stereoAtmosphaeren = {
   'atmo_turnhalle': atmoTurnhalle,
   'atmo_sternwarte': atmoSternwarte,
   'atmo_sternnacht': atmoSternnacht,
+  'atmo_museumtag': atmoMuseumtag,
+  'atmo_saalvier': atmoSaalvier,
+  'atmo_herbsthof': atmoHerbsthof,
 };
 
 /// Zufallskurve in [0, 1], deren Ende an den Anfang anschließt.

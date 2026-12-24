@@ -21,6 +21,7 @@ import 'stuecke/motel.dart';
 import 'stuecke/museum.dart';
 import 'stuecke/nacht.dart';
 import 'stuecke/nachtexpress.dart';
+import 'stuecke/rand.dart';
 import 'stuecke/ravensmoor.dart';
 import 'stuecke/reise.dart';
 import 'stuecke/ruhig.dart';
@@ -165,6 +166,11 @@ final Map<String, Partitur Function()> musikKatalog = {
   'verhoer_igel': verhoerIgel,
   'achtundzwanzig_saetze': achtundzwanzigSaetze,
   'da_ist_er': daIstEr,
+  'alle_lachen': alleLachen,
+  'neununddreissig': neununddreissig,
+  'zum_zweiten': zumZweiten,
+  'freies_ende': freiesEnde,
+  'alle_zehn': alleZehn,
   // Die Nachteinsätze
   'schleichen': schleichen,
   'schleichen_haus': schleichenHaus,
