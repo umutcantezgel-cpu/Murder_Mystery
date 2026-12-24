@@ -387,6 +387,7 @@ class AltstadtSeiteState extends State<AltstadtSeite> with WidgetsBindingObserve
                           ? SzenenRand(oben: rand.top + 64, unten: rand.bottom + 16, links: rand.left + 24, rechts: rand.right + 120)
                           : SzenenRand(oben: rand.top + 72, unten: rand.bottom + 200),
                       umgebung: SzenenUmgebung(mitte: Color.lerp(f.nachtOben, f.schein, 0.1)!, rand: f.grund),
+                      vorhang: MLadevorhang(akte: 'strasse', text: _frei ? L.of(context).beschattung_laedt : null),
                     ),
                   ),
                 ),
