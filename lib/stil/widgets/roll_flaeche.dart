@@ -96,7 +96,10 @@ class _RollFlaecheState extends State<RollFlaeche> implements RollGriff {
         Scrollbar(
           controller: _rolle,
           thumbVisibility: true,
-          child: SingleChildScrollView(controller: _rolle, padding: widget.padding, child: widget.child),
+          child: ClipRect(
+            clipper: const _MitUmlaut(),
+            child: SingleChildScrollView(controller: _rolle, padding: widget.padding, clipBehavior: Clip.none, child: widget.child),
+          ),
         ),
         // Ein flacher Verlauf am Rand und ein kleiner Pfeil rechts außen: Er zeigt,
         // dass unten mehr folgt, ohne Buchstaben zu verdecken (E-038).
@@ -136,4 +139,16 @@ class _RollFlaecheState extends State<RollFlaeche> implements RollGriff {
       ],
     );
   }
+}
+
+/// Titel sind so eng gesetzt, dass die Punkte von Ä, Ö und Ü über ihre Zeile ragen. Oben bleibt darum ein Streifen frei,
+/// sonst steht in der ersten Zeile „SCHLUSSEL“.
+class _MitUmlaut extends CustomClipper<Rect> {
+  const _MitUmlaut();
+
+  @override
+  Rect getClip(Size size) => Rect.fromLTRB(0, -10, size.width, size.height);
+
+  @override
+  bool shouldReclip(_MitUmlaut alt) => false;
 }

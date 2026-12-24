@@ -2,6 +2,7 @@
 // das lebende Porträt keine Bilder auf Vorrat, die Spielwelt zeichnet im Stand
 // seltener, beim Laufen voll, und hinter einem Fenster gar nicht mehr. Einen
 // neuen Ort malt sie in Schritten statt in einem einzigen langen Bild.
+// ignore_for_file: invalid_use_of_protected_member
 import 'dart:ui' show FrameTiming;
 
 import 'package:flame/game.dart' show GameWidget;
@@ -102,7 +103,13 @@ void main() {
     game.verdeckt = true;
     await bilder(400);
     expect(await bilder(60), 0);
+    expect((game.eigenePosition - start).distance, greaterThan(1));
+    // Hinter dem Fenster versetzt, danach meldet die Karte noch oft ihre Welt.
+    karte.stelleDetektiv(start.dx, start.dy);
+    await bilder(60);
     game.verdeckt = false;
+    await bilder(2);
+    expect((game.eigenePosition - start).distance, lessThan(0.3), reason: 'steht gleich dort, statt durch die Wände zu gleiten');
     expect(await bilder(60), greaterThan(8), reason: 'lebt wieder');
     await t.pumpWidget(const SizedBox());
     karte.dispose();

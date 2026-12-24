@@ -216,9 +216,19 @@ class _LocalPing {
 
 /// Die isometrische Spielszene. Liest `session.world.value` direkt pro Frame.
 class MordakteGame extends Game with KeyboardEvents {
-  MordakteGame({required this.session});
+  MordakteGame({required this.session}) {
+    session.world.addListener(_merkeSprung);
+  }
 
-  GameSession session;
+  final GameSession session;
+
+  /// Wohin die Sitzung den Detektiv gesetzt hat und ob das hinter einem Fenster geschah. Steht in nur einem Weltbild;
+  /// ruht die Szene gerade, kommt schon das nächste, bevor sie hinsieht, und die Figur glitte durch die Wände zum Ziel.
+  ({double x, double y, bool verdeckt})? _sprung;
+
+  void _merkeSprung() {
+    if (session.world.value case WorldSnapshot(correctX: final x?, correctY: final y?)) _sprung = (x: x, y: y, verdeckt: _verdeckt);
+  }
 
   /// Fokus der Szene (für Tastatur).
   FocusNode? focusNode;
@@ -892,6 +902,7 @@ class MordakteGame extends Game with KeyboardEvents {
   }
 
   void dispose() {
+    session.world.removeListener(_merkeSprung);
     _belebung?.dispose();
     _scene?.dispose();
     _scene = null;
@@ -1478,9 +1489,12 @@ class MordakteGame extends Game with KeyboardEvents {
         _sentF = _pf;
       }
     }
-    if (w.correctX != null && w.correctY != null) {
-      _px = w.correctX!;
-      _py = w.correctY!;
+    if (_sprung ?? (w.correctX != null && w.correctY != null ? (x: w.correctX!, y: w.correctY!, verdeckt: _verdeckt) : null) case final s?) {
+      // Hinter einem Fenster ist die Kamera beim Öffnen schon da, statt quer durchs Haus hinterherzufliegen.
+      if (s.verdeckt && dist(s.x, s.y, _px, _py) > 3) _camInit = false;
+      _sprung = null;
+      _px = s.x;
+      _py = s.y;
       _sentX = _px;
       _sentY = _py;
       _hasPos = true;
