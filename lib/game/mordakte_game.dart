@@ -764,12 +764,14 @@ class MordakteGame extends Game with KeyboardEvents {
           final mx = p.x + 0.5, my = p.y + 0.5;
           if (!grid.canStand(mx, my, Tuning.playerRadius)) continue;
           final d = dist(mx, my, w.dx, w.dy);
-          if (nah && d > Tuning.interactRange * 0.85) continue;
+          // Steht das Ziel in einer Ecke, bleibt nur die Kachel schräg daneben: zur Not auch die.
+          if (nah && d > Tuning.interactRange * 0.95) continue;
+          final schraeg = nah && d > Tuning.interactRange * 0.85;
           // Ungern auf einer Person stehen bleiben.
           final belegt = leute.any((l) => dist(mx, my, l.dx, l.dy) < 0.6);
           // Neben einer Person stehen, nicht vor ihr.
           final davor = nah ? KartenAktion.imWeg(mx - w.dx, my - w.dy) : 0.0;
-          kandidaten.add((p, d + dist(mx, my, _px, _py) * 0.05 + davor + (belegt ? 4 : 0)));
+          kandidaten.add((p, d + dist(mx, my, _px, _py) * 0.05 + davor + (belegt ? 4 : 0) + (schraeg ? 3 : 0)));
         }
       }
       kandidaten.sort((a, b) => a.$2.compareTo(b.$2));

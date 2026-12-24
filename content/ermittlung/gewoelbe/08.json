@@ -1412,6 +1412,10 @@
  ],
  "dinge": [
   {
+   "id": "torhaus_tuer",
+   "stand": "offen"
+  },
+  {
    "id": "waeschekorb",
    "zeilen": [
     "Jemand hat das Laken Nummer sieben hineingelegt, gefaltet, Ecke auf Ecke. An der Wimper klebt ein Zettel: „Entschuldigung an das Laken.“"

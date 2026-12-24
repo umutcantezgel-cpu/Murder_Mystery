@@ -1777,6 +1777,10 @@
  ],
  "dinge": [
   {
+   "id": "torhaus_tuer",
+   "stand": "offen"
+  },
+  {
    "id": "tiefkuehltruhe",
    "zeilen": [
     "Eine Beutelform fehlt zwischen den Erbsen. Jemand hat ein Schild hineingestellt: „Im Einsatz.“"

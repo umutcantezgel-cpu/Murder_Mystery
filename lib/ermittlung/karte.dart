@@ -28,7 +28,7 @@ class ErmittlungsKarte extends WeltSzene implements GefuehrteSzene, SzenenEbenen
     _welt = _baue();
     // Der Stand kann von einer älteren Karte stammen: Wer jetzt in einer Wand stünde, beginnt am Anfang.
     final alt = switch (stand.stelle) { (final x, final y) when raster.canStand(x, y, Tuning.playerRadius) => (x, y), _ => null };
-    final (x, y) = alt ?? platz(stand.kapitel.start) ?? (detektivX, detektivY);
+    final (x, y) = _heraus(alt ?? platz(stand.kapitel.start) ?? (detektivX, detektivY));
     stelleDetektiv(x, y);
     stand.addListener(_neu);
     zeigeFall();
@@ -172,17 +172,41 @@ class ErmittlungsKarte extends WeltSzene implements GefuehrteSzene, SzenenEbenen
 
   String? get raumHier => daten.kanon.graph.raumAn(detektivX, detektivY)?.id;
 
-  /// Kommt man hinein? Nicht, solange alle Türen dorthin verschlossen sind.
+  /// Kommt man hinein? Nicht, solange auf jedem Weg dorthin eine verschlossene Tür liegt. Wohin von
+  /// hier gar keine Tür führt (ein anderes Haus), zählen nur die eigenen Türen des Raums.
   bool betretbar(String raum) {
     if (_fort.contains(raum)) return false;
+    final hier = raumHier;
+    if (raum == hier) return true;
+    if (hier != null) {
+      if (_verbunden(hier, (t) => !_zu(t)).contains(raum)) return true;
+      if (_verbunden(hier, (_) => true).contains(raum)) return false;
+    }
     final tueren = daten.kanon.graph.tueren.values.where((t) => t.von == raum || t.nach == raum);
-    return raum == raumHier || tueren.isEmpty || tueren.any((t) => !stand.verschlossen(t.id));
+    return tueren.isEmpty || tueren.any((t) => !_zu(t));
+  }
+
+  /// Verschließt das Kapitel die Tür, oder kennt der Plan sie nur verschlossen und das Kapitel sagt nichts dazu?
+  bool _zu(Tuer t) => stand.verschlossen(t.id) || (_imPlanZu(t.id) && !stand.kapitel.dinge.containsKey(t.id));
+
+  /// Alle Räume, in die man von [raum] aus durch Türen kommt, die [durch] gelten lässt.
+  Set<String> _verbunden(String raum, bool Function(Tuer t) durch) {
+    final da = {raum}, offen = [raum];
+    while (offen.isNotEmpty) {
+      final r = offen.removeLast();
+      for (final t in daten.kanon.graph.tueren.values) {
+        if ((t.von != r && t.nach != r) || _fort.contains(t.von) || _fort.contains(t.nach) || !durch(t)) continue;
+        final n = t.von == r ? t.nach : t.von;
+        if (da.add(n)) offen.add(n);
+      }
+    }
+    return da;
   }
 
   /// Geht ohne Weg in einen Raum: an den ersten Ort darin.
   void geheIn(String raum) {
     for (final o in daten.kanon.graph.orte.values) {
-      if (o.raum == raum && raster.canStand(o.x, o.y, Tuning.playerRadius)) return versetze(Platz.kachel(o.x, o.y));
+      if (o.raum == raum && raster.canStand(o.x, o.y, Tuning.playerRadius) && !_eingeschlossen.contains(Pt(o.x.floor(), o.y.floor()))) return versetze(Platz.kachel(o.x, o.y));
     }
   }
 
@@ -192,10 +216,46 @@ class ErmittlungsKarte extends WeltSzene implements GefuehrteSzene, SzenenEbenen
   void versetze(Platz p) {
     final z = platz(p);
     if (z == null) return;
-    final frei = _daneben(z);
+    final frei = _daneben(_heraus(z));
     stelleDetektiv(frei.$1, frei.$2);
     stand.stelle = frei;
     runde?.bewegt(frei.$1, frei.$2, detektivBlick, raumHier);
+  }
+
+  /// Kacheln, die ringsum von Möbeln und Wänden eingeschlossen sind: Wer dort hingestellt wird, kommt nicht mehr weg.
+  late final Set<Pt> _eingeschlossen = () {
+    final aus = <Pt>{}, gesehen = <Pt>{};
+    // Verschlossene Türen zählen als Ausgang; sie gehen im Lauf des Kapitels auf.
+    bool frei(int x, int y) => !raster.blocked(x, y) || raster.charAt(x, y) == TileChar.lockedDoor;
+    for (var y = 0; y < raster.height; y++) {
+      for (var x = 0; x < raster.width; x++) {
+        if (!frei(x, y) || !gesehen.add(Pt(x, y))) continue;
+        final insel = [Pt(x, y)];
+        for (var i = 0; i < insel.length; i++) {
+          for (final (dx, dy) in const [(1, 0), (-1, 0), (0, 1), (0, -1)]) {
+            final n = Pt(insel[i].x + dx, insel[i].y + dy);
+            if (frei(n.x, n.y) && gesehen.add(n)) insel.add(n);
+          }
+        }
+        if (insel.length < 6 && insel.every((p) => !raster.isDoor(p.x, p.y))) aus.addAll(insel);
+      }
+    }
+    return aus;
+  }();
+
+  /// Aus einer eingeschlossenen Ecke heraus auf die nächste Kachel im selben Raum, von der man weiterkommt.
+  (double, double) _heraus((double, double) z) {
+    bool fest(double x, double y) => _eingeschlossen.contains(Pt(x.floor(), y.floor()));
+    if (!fest(z.$1, z.$2)) return z;
+    final raum = daten.kanon.graph.raumAn(z.$1, z.$2)?.id;
+    var best = z, weit = double.infinity;
+    for (var dy = -3; dy <= 3; dy++) {
+      for (var dx = -3; dx <= 3; dx++) {
+        final x = z.$1.floor() + dx + 0.5, y = z.$2.floor() + dy + 0.5, w = dist(x, y, z.$1, z.$2);
+        if (w < weit && raster.canStand(x, y, Tuning.playerRadius) && !fest(x, y) && daten.kanon.graph.raumAn(x, y)?.id == raum) (best, weit) = ((x, y), w);
+      }
+    }
+    return best;
   }
 
   /// Steht dort schon jemand, stellt man sich davor statt darauf.
@@ -208,7 +268,7 @@ class ErmittlungsKarte extends WeltSzene implements GefuehrteSzene, SzenenEbenen
     final raum = daten.kanon.graph.raumAn(z.$1, z.$2)?.id;
     for (final (dx, dy) in const [(0.0, 1.1), (1.1, 0.0), (0.8, 0.8), (-0.8, 0.8), (0.8, -0.8), (-1.1, 0.0), (0.0, -1.1), (-0.8, -0.8), (0.0, 1.8), (1.8, 0.0)]) {
       final x = z.$1 + dx, y = z.$2 + dy;
-      if (raster.canStand(x, y, Tuning.playerRadius) && !besetzt(x, y) && daten.kanon.graph.raumAn(x, y)?.id == raum) return (x, y);
+      if (raster.canStand(x, y, Tuning.playerRadius) && !besetzt(x, y) && !_eingeschlossen.contains(Pt(x.floor(), y.floor())) && daten.kanon.graph.raumAn(x, y)?.id == raum) return (x, y);
     }
     return z;
   }
@@ -232,7 +292,7 @@ class ErmittlungsKarte extends WeltSzene implements GefuehrteSzene, SzenenEbenen
       suspects: [
         ...w.suspects,
         for (final n in k.neue)
-          SuspectDef(id: n.id, name: _fest(n.name), role: _fest(n.titel), bio: _fest(''), look: LookDef.fromJson(n.look), x: 0, y: 0, traits: const {}, candidate: false, motives: const [], witness: false, lines: const {}),
+          SuspectDef(id: _kennung(n.id), name: _fest(n.name), role: _fest(n.titel), bio: _fest(''), look: LookDef.fromJson(n.look), x: 0, y: 0, traits: const {}, candidate: false, motives: const [], witness: false, lines: const {}),
       ],
     );
   }
@@ -263,8 +323,13 @@ class ErmittlungsKarte extends WeltSzene implements GefuehrteSzene, SzenenEbenen
   }
 
   /// Kennung der Person im Renderer.
-  String _kennung(String person) => daten.npcKennung[person] ?? person;
-  String _person(String kennung) => daten.kanonKennung[kennung] ?? kennung;
+  String _kennung(String person) => _doppelt.contains(person) ? '$_eigen$person' : daten.npcKennung[person] ?? person;
+  String _person(String kennung) => kennung.startsWith(_eigen) ? kennung.substring(_eigen.length) : daten.kanonKennung[kennung] ?? kennung;
+
+  /// Neue Leute des Kapitels, deren Kennung in der Welt schon jemand anderem gehört: Der Neffe bekäme sonst
+  /// das Gesicht und die Gespräche des Schließers.
+  late final Set<String> _doppelt = {for (final n in stand.kapitel.neue) if (!daten.npcKennung.containsKey(n.id) && daten.kanonKennung.containsKey(n.id)) n.id};
+  static const _eigen = 'kapitel:';
 
   @override
   ({List<NpcView> npcs, Set<String> gehend}) figurenAnsicht() => (
@@ -365,10 +430,16 @@ class ErmittlungsKarte extends WeltSzene implements GefuehrteSzene, SzenenEbenen
   /// Möbel, an denen etwas untersucht wurde, bleiben offen stehen.
   bool _untersucht(String id) => stand.kapitel.stellen.any((s) => s.platz.ort == id && stand.weiss('stelle:${s.id}'));
 
+  bool _imPlanZu(String tuer) => daten.kanon.graph.tueren[tuer]!.kacheln.any((k) => raster.charAt(k.x, k.y) == TileChar.lockedDoor);
+
+  bool _bleibtOffen(({String id, String name, PropDef? moebel}) d) => d.moebel == null && !stand.verschlossen(d.id) && _imPlanZu(d.id);
+
   DingStand? _dingStand(({String id, String name, PropDef? moebel}) d) {
     if (stand.verschlossen(d.id)) return DingStand.verschlossen;
     final anders = stand.umgelegt(d.id);
     final p = d.moebel;
+    // Eine Tür, die der Plan verschlossen zeichnet und das Kapitel aufschließt, bleibt offen: Sonst käme niemand hindurch.
+    if (p == null && _imPlanZu(d.id)) return DingStand.offen;
     if (p == null) return (stand.kapitel.dinge[d.id]?.stand == 'offen') != anders ? DingStand.offen : null;
     if (DingOeffnung.kann(p)) return (stand.kapitel.dinge[d.id]?.stand == 'offen' || _untersucht(d.id)) != anders ? DingStand.offen : null;
     return (stand.kapitel.dinge[d.id]?.stand == 'aus') != anders ? DingStand.aus : null;
@@ -380,7 +451,7 @@ class ErmittlungsKarte extends WeltSzene implements GefuehrteSzene, SzenenEbenen
   @override
   ({String name, String aktion})? dingAktion(int x, int y) {
     final d = _still ? null : _dinge[(x, y)];
-    if (d == null) return null;
+    if (d == null || _bleibtOffen(d)) return null;
     final s = _dingStand(d), l = oberflaeche, p = d.moebel;
     return (
       name: d.name,
@@ -396,7 +467,7 @@ class ErmittlungsKarte extends WeltSzene implements GefuehrteSzene, SzenenEbenen
   @override
   void benutzeDing(int x, int y) {
     final d = _still || entsorgt ? null : _dinge[(x, y)];
-    if (d == null) return;
+    if (d == null || _bleibtOffen(d)) return;
     final e = stand.benutze(d.id);
     if (e.zeilen.isEmpty && e.neu.isEmpty) return;
     if (!stand.verschlossen(d.id)) dingKlingt(stand.kapitel.id, d.id);

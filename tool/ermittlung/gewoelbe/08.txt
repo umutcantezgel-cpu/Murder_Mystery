@@ -116,6 +116,7 @@ Niemand hat den Satz des Burgwarts zerschnitten. Man hat ihm Papier geschenkt, a
 = Nobody cut up the warden’s sentence. They gave him paper too small for a whole sentence, and then they waited for half a year.
 
 // ------------------------------------------------------------- Möbel
+@ding torhaus_tuer offen
 @ding waeschekorb
 Jemand hat das Laken Nummer sieben hineingelegt, gefaltet, Ecke auf Ecke. An der Wimper klebt ein Zettel: „Entschuldigung an das Laken.“
 = Somebody has put sheet number seven in here, folded, corner to corner. A note is stuck to the eyelash: “Sorry, sheet.”

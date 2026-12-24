@@ -96,6 +96,7 @@ Marlies hat angerufen und vorgelesen: „Kann die junge Dame Kanzleischrift lese
 = Marlies rang up and read out: “Can the young lady read chancery hand? Then there is a desk here.” It wobbles on the left. Merle says that suits her.
 
 // ------------------------------------------------------------- Möbel
+@ding torhaus_tuer offen
 @ding tiefkuehltruhe
 Eine Beutelform fehlt zwischen den Erbsen. Jemand hat ein Schild hineingestellt: „Im Einsatz.“
 = There is a bag-shaped gap among the peas. Somebody has put up a sign in it: “On duty.”
