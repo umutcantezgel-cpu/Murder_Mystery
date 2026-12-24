@@ -8437,7 +8437,7 @@
   "gemeinsam_wartet_text": "Wer die Runde eröffnet hat, muss dich noch hereinlassen.",
   "gemeinsam_abgelehnt": "Diesmal bleibt die Tür zu. Frag noch einmal nach, ob du dabei sein kannst.",
   "gemeinsam_voll": "Die Runde ist voll. In ein Kapitel passen vier Leute, an den Tisch mit dem falschen Alibi acht.",
-  "gemeinsam_warte_kapitel": "{name} schlägt gleich ein Kapitel auf.",
+  "gemeinsam_warte_kapitel": "{name} sucht aus, was ihr spielt.",
   "@gemeinsam_warte_kapitel": {
     "placeholders": {
       "name": {

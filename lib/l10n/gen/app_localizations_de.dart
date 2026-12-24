@@ -9265,7 +9265,7 @@ class LDe extends L {
 
   @override
   String gemeinsam_warte_kapitel(String name) {
-    return '$name schlägt gleich ein Kapitel auf.';
+    return '$name sucht aus, was ihr spielt.';
   }
 
   @override

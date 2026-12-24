@@ -15292,7 +15292,7 @@ abstract class L {
   /// No description provided for @gemeinsam_warte_kapitel.
   ///
   /// In de, this message translates to:
-  /// **'{name} schlägt gleich ein Kapitel auf.'**
+  /// **'{name} sucht aus, was ihr spielt.'**
   String gemeinsam_warte_kapitel(String name);
 
   /// No description provided for @gemeinsam_kapitel.

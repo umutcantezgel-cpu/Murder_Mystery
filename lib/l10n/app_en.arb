@@ -2612,7 +2612,7 @@
   "gemeinsam_wartet_text": "Whoever opened the group still has to let you in.",
   "gemeinsam_abgelehnt": "The door stays closed this time. Ask again whether you can join.",
   "gemeinsam_voll": "The group is full. A chapter has room for four people, the table with the false alibi for eight.",
-  "gemeinsam_warte_kapitel": "{name} is about to open a chapter.",
+  "gemeinsam_warte_kapitel": "{name} is choosing what you will play.",
   "gemeinsam_kapitel": "What will you play?",
   "gemeinsam_aufschlagen": "Open the chapter",
   "gemeinsam_wieder": "You carry on where you left off.",

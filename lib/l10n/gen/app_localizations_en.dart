@@ -9230,7 +9230,7 @@ class LEn extends L {
 
   @override
   String gemeinsam_warte_kapitel(String name) {
-    return '$name is about to open a chapter.';
+    return '$name is choosing what you will play.';
   }
 
   @override
