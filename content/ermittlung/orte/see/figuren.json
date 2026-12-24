@@ -252,7 +252,7 @@
     "haut": "#f3cdae",
     "haar": "#c4702f",
     "kopf": "ponytail",
-    "statur": "small",
+    "statur": "child",
     "schnitt": "suit"
    },
    "visualSpecs": {
@@ -278,7 +278,7 @@
     "haut": "#f3cdae",
     "haar": "#c4702f",
     "kopf": "none",
-    "statur": "small",
+    "statur": "child",
     "schnitt": "suit"
    },
    "visualSpecs": {
@@ -301,7 +301,7 @@
     "haut": "#f3cdae",
     "haar": "#d98a45",
     "kopf": "bun",
-    "statur": "small",
+    "statur": "child",
     "schnitt": "dress"
    },
    "visualSpecs": {

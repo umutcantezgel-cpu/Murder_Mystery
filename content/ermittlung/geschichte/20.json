@@ -1,0 +1,5987 @@
+{
+ "format": "ermittlung/1",
+ "id": "geschichte_20",
+ "akte": "see",
+ "nr": 20,
+ "titel": "Windstille",
+ "untertitel": "Zwanzig Leute auf einem Schiff, mitten auf dem See. Und der Schlüssel der Maschine ist weg.",
+ "minuten": 125,
+ "start": "an_der_laufplanke_see",
+ "zeit": "abend",
+ "wetter": false,
+ "ende": [
+  "ereignis:schluss20"
+ ],
+ "verborgen": {
+  "fruehstueck": [
+   "ereignis:steg20"
+  ],
+  "pensionskueche": [
+   "ereignis:steg20"
+  ],
+  "diele": [
+   "ereignis:steg20"
+  ],
+  "zimmer_vier": [
+   "ereignis:steg20"
+  ],
+  "garten_see": [
+   "ereignis:steg20"
+  ],
+  "steg": [
+   "ereignis:steg20"
+  ],
+  "ruderboot": [
+   "ereignis:boot20"
+  ],
+  "badeinsel": [
+   "ereignis:boot20"
+  ],
+  "tretschwan": [
+   "ereignis:walter20"
+  ]
+ },
+ "vorspann": [
+  "Der August riecht nach Sonnencreme und fremden Handtüchern. Fatma hängt ein Schild an die Tür der Detektei. „Sind auf dem Wasser“, steht darauf.",
+  "„Heute arbeiten wir nicht“, sagt sie. Dann drückt sie dir einen zugeklebten Umschlag in die Hand. So lange hat das gehalten.",
+  "Das Schiff heißt „Geduld“. Es fährt um halb zehn abends los, in der Nacht, in der die Sterne fallen. Auf der Fahrkarte steht: „Rückkehr gegen Mitternacht.“",
+  "Das mit gegen Mitternacht stimmt. Es ist sogar ziemlich weit dagegen."
+ ],
+ "abspann": [
+  "Vom Zug aus sieht man den See noch einmal. Die „Geduld“ ist ein weißer Punkt. Der Punkt steht still, genau dort, wo ein Steg ist.",
+  "An deinem Schlüsselbund hängt jetzt ein kleiner Anker. Er hält nichts fest. Er erinnert nur daran, dass man es könnte.",
+  "Im neuen Fahrplan hat die Pension wieder eine Zeile. Dahinter steht ein Zeichen, das es vorher nicht gab. Ganz unten wird es erklärt.",
+  "„Hält auch nachts.“"
+ ],
+ "personen": {
+  "lorenz": "am_steuerrad_see",
+  "hedwig": "auf_der_heckbank",
+  "maike": "am_lichtpult_see",
+  "taube": "am_musterkoffer",
+  "pohl": "am_liegestuhl_pohl",
+  "alma": "am_ersten_liegestuhl",
+  "justus": [
+   13.5,
+   20.5
+  ],
+  "kraut": "am_kombuesenherd",
+  "tilda": "am_angelplatz",
+  "ole": "an_der_heckleine",
+  "mimi": [
+   30.5,
+   27.5
+  ],
+  "boettcher": "an_der_bugbank",
+  "fatma": [
+   19.5,
+   20.5
+  ],
+  "milo": "an_der_schiffsglocke",
+  "walter": null
+ },
+ "fakten": [
+  {
+   "id": "f_umschlag20",
+   "titel": "Der zugeklebte Umschlag",
+   "text": "Untere Hälfte eines Briefs, aus Buch einundsiebzig. Er ist achtundzwanzig Jahre alt und gehört Hedwig Sommer. Niemand liest ihn vor ihr.",
+   "art": "ding"
+  },
+  {
+   "id": "f_haelfte20",
+   "titel": "„Treffen wir uns in der Mitte“",
+   "text": "Die obere Hälfte des Briefs, den Kapitän Abt vor achtundzwanzig Jahren an Frau Sommer schrieb. Danach ist das Papier glatt abgeschnitten. Sie hält es für ein geiziges Angebot.",
+   "art": "schrift",
+   "zeilen": [
+    "Schrift: mit dem Lineal geübt",
+    "Stempel: Beweisstück eins"
+   ]
+  },
+  {
+   "id": "f_verkauf20",
+   "titel": "Morgen um neun",
+   "text": "Kapitän Lorenz Abt verkauft die „Geduld“. Wer sie kauft, weiß er selbst nicht. Es läuft über einen Notar.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_fahrplan20",
+   "titel": "Eine Haltestelle fehlt",
+   "text": "Am dreizehnten August vor achtundzwanzig Jahren hat jemand die Pension Sommer aus dem Fahrplan gestrichen. Seitdem hält die „Geduld“ dort nicht mehr.",
+   "art": "schrift"
+  },
+  {
+   "id": "f_minute20",
+   "titel": "Der falsche Schlüssel",
+   "text": "Um elf war das Schiff eine Minute lang ganz dunkel. Der Schlüssel steckte im Pult, und Lorenz stand draußen. Danach steckte ein anderer Schlüssel darin.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_schluessel20",
+   "titel": "Der Schlüssel von Zimmer vier",
+   "text": "Im Pult der Maschine steckt ein Zimmerschlüssel aus der Pension Sommer. Jemand hat ihn in der dunklen Minute gegen den echten getauscht.",
+   "art": "ding"
+  },
+  {
+   "id": "f_farbe20",
+   "titel": "Frische grüne Farbe",
+   "text": "Wer den Schlüssel getauscht hat, hatte grüne Farbe an den Fingern. Auf dem Schiff ist nichts frisch gestrichen. Jedenfalls nichts, was man sieht.",
+   "art": "ding"
+  },
+  {
+   "id": "f_ganz20",
+   "titel": "Was Lorenz geschrieben hat",
+   "text": "„Treffen wir uns in der Mitte vom See, in der Nacht, in der die Sterne fallen. Ich rudere. Bringen Sie nur eine Decke mit.“ Es war kein Angebot. Es war eine Einladung.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_alma20",
+   "titel": "„Ich habe ihn verloren“, sagt sie",
+   "text": "Alma Winter sagt, sie habe den Schlüssel von Zimmer vier verloren. Ihr Mann soll es nicht wissen.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_justus20",
+   "titel": "„Ich habe ihn verloren“, sagt er",
+   "text": "Justus Winter sagt, er habe den Schlüssel von Zimmer vier verloren. Seine Frau soll es nicht wissen.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_beide20",
+   "titel": "Zwei Lügen, kein Verlust",
+   "text": "Wenn beide den Schlüssel verloren haben, hat ihn keiner verloren. Jemand anders muss ihn zuletzt gehabt haben. Frag noch einmal nach.",
+   "art": "gedanke"
+  },
+  {
+   "id": "f_ring20",
+   "titel": "Eine Sonne für Zimmer vier",
+   "text": "Am Abend hat Herr Taube den Schlüssel von Zimmer vier mitgenommen, um einen Anhänger anzubringen. Die Winters haben ihn seitdem nicht gesehen.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_pult20",
+   "titel": "Er lag auf dem Lichtpult",
+   "text": "Vor elf lag der Schlüssel von Zimmer vier hinten auf dem Lichtpult, unter der besten Lampe an Bord. Kurz darauf war er weg.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_schritte20",
+   "titel": "Sekunde zwanzig, Sekunde fünfzig",
+   "text": "Jemand stieg im Dunkeln über Frau Doktor Pohls Füße, erst nach vorn, dann zurück nach hinten. Die Person stolperte nicht über das Kabel und roch nach frischer Farbe.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_alibi20",
+   "titel": "Eine Stimme ist kein Alibi",
+   "text": "Auf dem Sonnendeck war jeder dort, wo er sagt. Nur vom Lichtpult weiß man es nicht. Von dort kam eine Stimme, sonst nichts.",
+   "art": "gedanke"
+  },
+  {
+   "id": "f_band20",
+   "titel": "Die Stimme kam vom Band",
+   "text": "Die Stimme, die um elf bis sechzig gezählt hat, war eine Aufnahme aus dem Mai. Im Hintergrund singt eine Amsel, und Amseln singen im August nicht mehr.",
+   "art": "ding",
+   "zeilen": [
+    "Gezählt hat: Maike, drei Monate zu früh"
+   ]
+  },
+  {
+   "id": "f_decken20",
+   "titel": "Zwanzig Decken",
+   "text": "In den Truhen lagen genau zwanzig Decken, eine davon für einen Bären. Jemand wusste vorher, wer mitfährt. Und dass die Nacht lang wird.",
+   "art": "ding"
+  },
+  {
+   "id": "f_glas20",
+   "titel": "Ein Glas an einer Schnur",
+   "text": "Am Heck hängt ein Marmeladenglas im Wasser, darin klappert etwas. Auf dem Deckel steht: „Bitte bis Sonnenaufgang dranlassen. Danke.“ Die Kinder haben sich daran gehalten.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_echter20",
+   "titel": "Der echte Schlüssel",
+   "text": "Er steckte in einem Pflaumenglas aus der Pension Sommer. Niemand wollte ihn stehlen. Jemand wollte nur, dass das Schiff bis Sonnenaufgang genau hier bleibt.",
+   "art": "ding"
+  },
+  {
+   "id": "f_bordbuch20",
+   "titel": "„Gewartet bis fünf“",
+   "text": "Seit siebenundzwanzig Jahren stellt Lorenz in dieser Nacht für eine Minute die Maschine ab. Im Jahr davor steht: „Gerudert. Gewartet bis fünf. Weiter.“",
+   "art": "schrift",
+   "zeilen": [
+    "Ort: jedes Mal mitten auf dem See",
+    "Auf wen: steht nicht da"
+   ]
+  },
+  {
+   "id": "f_antwort20",
+   "titel": "„Nie im Leben“",
+   "text": "Hedwigs Antwort von damals. „In der Mitte? Nie im Leben. Das Ganze oder gar nichts.“ Lorenz hat sie zerrissen und alle zehn Schnipsel in einer Keksdose aufgehoben.",
+   "art": "schrift"
+  },
+  {
+   "id": "f_vorbei20",
+   "titel": "Zwei halbe Gespräche",
+   "text": "Er lud sie auf den See ein. Sie lehnte einen Preis ab. Seit achtundzwanzig Jahren glauben beide, der andere habe Nein gesagt.",
+   "art": "gedanke"
+  },
+  {
+   "id": "f_sueden20",
+   "titel": "Süden liegt hinten rechts",
+   "text": "Das frische Kreuz auf der Karte liegt südlich vom Schiff. Süden ist hinten, auf der Steuerbordseite. Dort ist nichts zu sehen. Noch nicht.",
+   "art": "gedanke"
+  },
+  {
+   "id": "f_insel20",
+   "titel": "Ein Licht mitten auf dem See",
+   "text": "Auf dem Wasser schwimmt eine Badeinsel mit einem Tisch und einer Laterne. Sie liegt genau dort, wo das zweite Kreuz ist: in der Mitte vom See.",
+   "art": "ding"
+  },
+  {
+   "id": "f_tisch20",
+   "titel": "Der gedeckte Tisch",
+   "text": "Auf der Badeinsel mitten im See ist für zwei gedeckt. Klebeband, Ersatzbirne und Laterne kommen aus einem Theater, die Tassen aus der Pension.",
+   "art": "ding"
+  },
+  {
+   "id": "f_lieder20",
+   "titel": "Fünf Antworten ohne ein Wort",
+   "text": "Der Liederkranz soll singen, sobald zwei Leute auf der Badeinsel sitzen. Bestellt hat ihn jemand mit einer Laterne.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_kaeufer20",
+   "titel": "Der Käufer ist schon an Bord",
+   "text": "Herr Taube kauft die „Geduld“. Nach einunddreißig Jahren auf der Straße will er etwas, das dableibt. Den Schlüssel hat er nicht genommen. Er wollte nur messen.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_wort20",
+   "titel": "Nachgebaut, Wort für Wort",
+   "text": "Wer das alles vorbereitet hat, kennt die untere Hälfte des Briefs. Lorenz hat sie geschrieben, aber er war so überrascht wie alle. Hedwig hat sie nie gesehen. Es gibt also noch jemanden.",
+   "art": "gedanke",
+   "zeilen": [
+    "Und die kennt nur: wer sie hat abschneiden lassen"
+   ]
+  },
+  {
+   "id": "f_maike20",
+   "titel": "Maike",
+   "text": "Sie hat den Schlüssel getauscht, während ihre Stimme vom Band zählte. Und sie kennt die untere Hälfte. Dafür gibt es nur einen Grund.",
+   "art": "gedanke"
+  },
+  {
+   "id": "f_gestaendnis20",
+   "titel": "Was Maike getan hat",
+   "text": "Mit elf hat sie die Post geholt und den Brief gelesen. Ihr Vater war ein Jahr tot. Sie wollte nur nicht, dass jemand auf seinem Stuhl sitzt. Am selben Tag sang sie mit dem Schulchor im Haus am Hang. Dort fragte eine alte Dame: „Möchtest du die untere Hälfte behalten?“",
+   "art": "aussage",
+   "zeilen": [
+    "Heute Nacht: holt sie es nach"
+   ]
+  },
+  {
+   "id": "f_streifen20",
+   "titel": "Der Streifen aus Buch einundsiebzig",
+   "text": "Schmal, mit Zähnen an einer Seite und einem Rest von schwarzem Klebeband.",
+   "art": "schrift",
+   "bleibt": true,
+   "zeilen": [
+    "Von wem: Maike Sommer, elf Jahre",
+    "Welche Zeile macht ihr Angst: „Bringen Sie nur eine Decke mit.“",
+    "Sie sagt: „Dann sitzt er auf Papas Stuhl.“"
+   ]
+  }
+ ],
+ "stellen": [
+  {
+   "id": "fahrplan20",
+   "ort": "am_alten_fahrplan",
+   "titel": "Der alte Fahrplan",
+   "text": [
+    "Ein Schaukasten mit einem vergilbten Blatt. Zehn Haltestellen rund um den See, und durch eine geht ein Strich."
+   ],
+   "handgriffe": [
+    {
+     "id": "strich20",
+     "text": "Die durchgestrichene Zeile",
+     "zeilen": [
+      "„Pension Sommer. Letzter Halt des Tages, zwanzig Uhr zehn.“ Der Strich ist mit dem Lineal gezogen. An einer Stelle hat das Lineal gezittert.",
+      "Darunter steht klein ein Datum: der dreizehnte August, vor achtundzwanzig Jahren. Morgen ist der dreizehnte August."
+     ],
+     "gibt": [
+      "f_fahrplan20"
+     ]
+    },
+    {
+     "id": "rest20",
+     "text": "Die anderen Haltestellen",
+     "zeilen": [
+      "Überall hält die „Geduld“ zwei Minuten. Nur an der Pension waren es zwanzig. „Wegen Kuchen“, steht in Klammern dahinter."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "laden20",
+   "ort": "am_ersten_salontisch",
+   "titel": "Mimis Laden",
+   "text": [
+    "Auf dem Tisch liegen sechs Sachen auf einer Serviette. An jeder klebt ein Preisschild. Alles kostet einen Knopf."
+   ],
+   "wenn": [
+    "!raetsel:r_laden20"
+   ],
+   "handgriffe": [
+    {
+     "id": "zurueckgeben20",
+     "text": "Alles zurückgeben, was jemandem gehört",
+     "zeilen": [],
+     "raetsel": "r_laden20"
+    }
+   ]
+  },
+  {
+   "id": "pult_s20",
+   "ort": "an_der_zuendung",
+   "titel": "Das Pult im Ruderhaus",
+   "text": [
+    "Ein Hebel, drei Lampen, ein Schlüsselloch. Der falsche Schlüssel steckt noch und gibt sich Mühe, richtig auszusehen."
+   ],
+   "wenn": [
+    "ereignis:minute20",
+    "!raetsel:r_schluessel20"
+   ],
+   "handgriffe": [
+    {
+     "id": "ansehen20",
+     "text": "Den Schlüssel herausziehen und ansehen",
+     "zeilen": [],
+     "raetsel": "r_schluessel20"
+    }
+   ]
+  },
+  {
+   "id": "nachstellen20",
+   "ort": "sonnendeckmitte",
+   "titel": "Mitten auf dem Sonnendeck",
+   "text": [
+    "Von hier aus sind es fünf Schritte bis zu Frau Doktor Pohls Füßen. Und jeder an Bord hat dir gesagt, wo er war."
+   ],
+   "wenn": [
+    "f_schritte20",
+    "!raetsel:r_wo20"
+   ],
+   "handgriffe": [
+    {
+     "id": "wer_wo20",
+     "text": "Alle an ihren Platz stellen",
+     "zeilen": [],
+     "raetsel": "r_wo20"
+    }
+   ]
+  },
+  {
+   "id": "pult20",
+   "ort": "am_lichtpult_see",
+   "titel": "Das Lichtpult",
+   "text": [
+    "Zwanzig Regler, sauber beschriftet. Daneben steht ein altes Tonbandgerät. Frau Sommer sitzt zwei Schritte weiter und sieht gründlich in die andere Richtung."
+   ],
+   "wenn": [
+    "raetsel:r_wo20"
+   ],
+   "handgriffe": [
+    {
+     "id": "regler20",
+     "text": "Die Beschriftung",
+     "zeilen": [
+      "„Lampions vorn“, „Lampions hinten“, „Salon“. Unter dem letzten Regler steht: „Unten.“ Er gehört zu keiner Lampe, die du kennst."
+     ]
+    },
+    {
+     "id": "geraet20",
+     "text": "Das Tonbandgerät einschalten",
+     "zeilen": [],
+     "wenn": [
+      "!raetsel:r_band20"
+     ],
+     "raetsel": "r_band20"
+    }
+   ]
+  },
+  {
+   "id": "decken20",
+   "ort": "an_den_deckentruhen",
+   "titel": "Die Truhen mit den Decken",
+   "text": [
+    "Der Deckel ist nicht abgeschlossen. Er klemmt nicht einmal. Er hat gewartet."
+   ],
+   "wenn": [
+    "ereignis:minute20"
+   ],
+   "handgriffe": [
+    {
+     "id": "zaehlen20",
+     "text": "Die Decken zählen",
+     "zeilen": [
+      "Neunzehn große Wolldecken, frisch gewaschen. Und eine zwanzigste, so klein wie ein Taschentuch, mit einem gestickten Knopf in der Ecke.",
+      "Du verteilst sie. Es geht genau auf. Herr Knopf bekommt seine zuletzt und sieht aus, als hätte er nichts anderes erwartet."
+     ],
+     "gibt": [
+      "f_decken20"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fragen20",
+   "ort": "an_der_heckleine",
+   "titel": "Der Platz für Leute mit Fragen",
+   "text": [
+    "Vom Poller läuft eine zweite Schnur ins Wasser. Sie gehört nicht zu den Kindern. Sie ist aus Nylon und sehr ordentlich verknotet."
+   ],
+   "wenn": [
+    "ereignis:minute20",
+    "!raetsel:r_tilda20"
+   ],
+   "handgriffe": [
+    {
+     "id": "richtig20",
+     "text": "Tilda etwas fragen. Aber richtig.",
+     "zeilen": [],
+     "raetsel": "r_tilda20"
+    }
+   ]
+  },
+  {
+   "id": "angel20",
+   "ort": "an_der_heckleine",
+   "titel": "Der Poller am Heck",
+   "text": [
+    "Unten im Wasser ist es schwarz. Manchmal blinkt etwas. Es kann ein Stern sein, der sich verlaufen hat."
+   ],
+   "wenn": [
+    "f_glas20",
+    "!raetsel:r_magnet20"
+   ],
+   "handgriffe": [
+    {
+     "id": "angeln20",
+     "text": "Den Magneten hinunterlassen",
+     "zeilen": [],
+     "raetsel": "r_magnet20"
+    }
+   ]
+  },
+  {
+   "id": "bordbuch20",
+   "ort": "an_den_bordbuechern",
+   "titel": "Das Regal mit den Bordbüchern",
+   "text": [
+    "Neununddreißig Bände, alle gleich blau. Lorenz hat jeden Tag seines Lebens eine Zeile gegönnt. Nie zwei."
+   ],
+   "handgriffe": [
+    {
+     "id": "alltag20",
+     "text": "Irgendeinen Band aufschlagen",
+     "zeilen": [
+      "„Wind West. Achtzehn Gäste. Einer hat gewinkt.“ Am nächsten Tag: „Wind West. Zwölf Gäste. Keiner.“"
+     ]
+    },
+    {
+     "id": "august20",
+     "text": "Immer den zwölften August aufschlagen",
+     "zeilen": [
+      "Du ziehst Band um Band heraus. Siebenundzwanzig Mal steht dort dieselbe Zeile: „Maschine aus. Eine Minute. Weiter.“",
+      "Nur im ersten Jahr steht etwas anderes. „Gerudert. Gewartet bis fünf. Weiter.“ Das letzte Wort ist so fest geschrieben, dass man es drei Seiten später noch fühlt."
+     ],
+     "gibt": [
+      "f_bordbuch20"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "koje20",
+   "ort": "an_der_koje_see",
+   "titel": "Die Koje und die Keksdose",
+   "text": [
+    "Eine Decke, sehr glatt. Darüber zwei Haken. Am einen hängt eine Öljacke. Der andere ist blank geputzt, und es hängt nichts daran."
+   ],
+   "handgriffe": [
+    {
+     "id": "dose20",
+     "text": "Die Keksdose öffnen",
+     "zeilen": [
+      "Kein Ersatzschlüssel. Papierschnipsel. Jemand hat einen Brief zerrissen und dann jedes einzelne Stück aufgehoben."
+     ],
+     "raetsel": "r_antwort20"
+    }
+   ]
+  },
+  {
+   "id": "karte20",
+   "ort": "am_seekartentisch",
+   "titel": "Der Kartentisch",
+   "text": [
+    "Der See auf Papier, mit allen Tiefen. In der Mitte steht ein Bleistiftkreuz. Es ist achtundzwanzig Mal nachgezogen und schon halb durch das Papier."
+   ],
+   "wenn": [
+    "ereignis:minute20"
+   ],
+   "handgriffe": [
+    {
+     "id": "kreuz20",
+     "text": "Das zweite Kreuz",
+     "zeilen": [
+      "Daneben ist noch eins, ganz frisch. Es liegt einen Daumen breit weiter südlich. Der Daumen selbst ist auch da, in Grün."
+     ]
+    },
+    {
+     "id": "kompass20",
+     "text": "Nach Süden, sagt der Kompass, geht es …",
+     "zeilen": [
+      "Die Nadel zeigt auf Tilda. Tilda geht drei Schritte nach links. Die Nadel auch. Du siehst zu, wie Norden an der Reling entlangläuft und einen Eimer trägt.",
+      "Solange dieser Magnet an Bord ist, braucht man für Süden etwas, das höher hängt."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sterne20",
+   "ort": "liege_4",
+   "titel": "Der freie Liegestuhl",
+   "text": [
+    "Frau Doktor Pohl klopft zweimal auf das Polster neben sich. Das gibt es bei ihr sonst nur ab vier Sternen."
+   ],
+   "wenn": [
+    "stelle:karte20",
+    "!raetsel:r_sterne20"
+   ],
+   "handgriffe": [
+    {
+     "id": "hinlegen20",
+     "text": "Hinlegen und nach oben sehen",
+     "zeilen": [],
+     "raetsel": "r_sterne20"
+    }
+   ]
+  },
+  {
+   "id": "regler20b",
+   "ort": "hinter_dem_lichtpult",
+   "titel": "Der letzte Regler",
+   "text": [
+    "„Unten“, steht darunter. Vorhin dachtest du an unter Deck. Jetzt denkst du an die Seekarte. Süden ist auf jeder Karte unten."
+   ],
+   "wenn": [
+    "raetsel:r_sterne20",
+    "!f_insel20"
+   ],
+   "handgriffe": [
+    {
+     "id": "schieben20",
+     "text": "Den Regler nach oben schieben",
+     "zeilen": [
+      "Erst passiert nichts. Dann wird es weit draußen auf dem Wasser ein bisschen gelb. Eine Laterne geht an, ganz langsam, so wie Maike das kann.",
+      "Unter der Laterne ist ein Tisch. Um den Tisch herum ist ein bisschen Boden. Um den Boden herum ist See."
+     ],
+     "gibt": [
+      "f_insel20"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "boot_s20",
+   "ort": "am_bootsheck",
+   "titel": "Das Ruderboot",
+   "text": [
+    "Zwei Riemen, zwei Kissen, eine Bank für zwei. Im Bug liegt eine Papiertüte mit einem frischen Pflaumenkern."
+   ],
+   "wenn": [
+    "ereignis:boot20"
+   ],
+   "handgriffe": [
+    {
+     "id": "name20",
+     "text": "Unter der neuen Farbe steht etwas",
+     "zeilen": [
+      "Man kann es nicht lesen, aber mit dem Finger fühlen. „Morgen“, heißt das Boot. Lorenz hat es vor achtundzwanzig Jahren getauft. An einem elften August."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tisch20",
+   "ort": "am_inseltisch",
+   "titel": "Ein Tisch für zwei",
+   "text": [
+    "Weißes Tuch, zwei Stühle, eine Laterne. Die Insel schaukelt so wenig, dass man es eher denkt als fühlt."
+   ],
+   "wenn": [
+    "ereignis:boot20",
+    "!raetsel:r_tisch20"
+   ],
+   "handgriffe": [
+    {
+     "id": "absuchen20",
+     "text": "Den gedeckten Tisch genau ansehen",
+     "zeilen": [],
+     "raetsel": "r_tisch20"
+    }
+   ]
+  },
+  {
+   "id": "truhe20",
+   "ort": "an_der_inselkiste",
+   "titel": "Die Truhe auf der Insel",
+   "text": [
+    "Darin liegt nur eine einzige Sache, dafür eine sehr große."
+   ],
+   "wenn": [
+    "ereignis:boot20"
+   ],
+   "handgriffe": [
+    {
+     "id": "decke20",
+     "text": "Die Decke herausnehmen",
+     "zeilen": [
+      "Auf dem Schiff gab es zwanzig Decken, für jeden eine. Hier gibt es eine für zwei. Ein Zettel hängt daran: „Nur eine. Steht so da.“"
+     ],
+     "gibt": [
+      "m_decke20"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mappe20",
+   "ort": "ganz_vorn",
+   "titel": "Die Notenmappe",
+   "text": [
+    "Ganz oben klebt ein Zettel: „Erst singen, wenn auf der Insel zwei sitzen. Dann aber richtig.“ Fünf Lieder sind angekreuzt."
+   ],
+   "wenn": [
+    "ereignis:boot20",
+    "!raetsel:r_lieder20"
+   ],
+   "handgriffe": [
+    {
+     "id": "fragen20l",
+     "text": "Fragen stellen und genau hinhören",
+     "zeilen": [],
+     "raetsel": "r_lieder20"
+    }
+   ]
+  },
+  {
+   "id": "klavier20",
+   "ort": "am_bordklavier",
+   "titel": "Hinter dem Klavier",
+   "text": [
+    "Du hörst ein Maßband schnurren. Und eine Kinderstimme, die längst schlafen sollte."
+   ],
+   "wenn": [
+    "ereignis:glas20",
+    "f_pult20",
+    "!f_kaeufer20"
+   ],
+   "handgriffe": [
+    {
+     "id": "lauschen20",
+     "text": "Hinhören",
+     "zeilen": [],
+     "raetsel": "r_taube20"
+    }
+   ]
+  },
+  {
+   "id": "platz20",
+   "ort": "vordeckmitte",
+   "titel": "Der Platz neben Maike",
+   "text": [
+    "Maike hat die Rolle mit dem Klebeband im Schoß. Sie sieht dich kommen und rückt ein Stück."
+   ],
+   "wenn": [
+    "f_maike20",
+    "f_pult20",
+    "f_kaeufer20",
+    "f_decken20",
+    "f_bordbuch20",
+    "raetsel:r_lieder20",
+    "!raetsel:r_maike20"
+   ],
+   "handgriffe": [
+    {
+     "id": "setzen20",
+     "text": "Dich danebensetzen",
+     "zeilen": [],
+     "raetsel": "r_maike20"
+    }
+   ]
+  },
+  {
+   "id": "himmel20",
+   "ort": "liege_4",
+   "titel": "Der Himmel, für alle",
+   "text": [
+    "Achtzehn Leute liegen, sitzen und stehen auf dem Sonnendeck und sehen nach oben, so auffällig sie können."
+   ],
+   "wenn": [
+    "ereignis:rudern20",
+    "!raetsel:r_himmel20"
+   ],
+   "handgriffe": [
+    {
+     "id": "zeigen20",
+     "text": "Allen den Himmel zeigen",
+     "zeilen": [],
+     "raetsel": "r_himmel20"
+    }
+   ]
+  },
+  {
+   "id": "schild20",
+   "ort": "am_stegschild",
+   "titel": "Das Schild am Steg",
+   "text": [
+    "„Anlegen verboten. Gemeint ist die ‚Geduld‘.“ Die Farbe ist alle zwei Jahre nachgestrichen worden. Zuletzt vorigen Sommer."
+   ],
+   "wenn": [
+    "ereignis:steg20"
+   ],
+   "handgriffe": [
+    {
+     "id": "lineal20",
+     "text": "Lorenz das Lineal halten",
+     "zeilen": [
+      "Er will es nicht abnehmen. Es ist ein gutes Schild. Er zieht nur einen Strich, mit dem Lineal, durch ein einziges Wort. Diesmal zittert nichts.",
+      "„Anlegen. Gemeint ist die ‚Geduld‘.“ Hedwig sieht es vom Küchenfenster aus. „Mein Anwalt fand den zweiten Satz immer unnötig“, ruft sie."
+     ],
+     "gibt": [
+      "m_schild20"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "brett20",
+   "ort": "am_schluesselbrett_see",
+   "titel": "Das Brett mit den Schlüsseln",
+   "text": [
+    "Sechs Haken, fünf Schlüssel. Unter der Vier ist es leer. Unter der Zwei hängt einer, der noch nie einen Anhänger hatte."
+   ],
+   "wenn": [
+    "ereignis:steg20"
+   ],
+   "handgriffe": [
+    {
+     "id": "haken20",
+     "text": "Den Schlüssel von Zimmer vier zurückhängen",
+     "zeilen": [
+      "Messing, runder Griff, dazu eine kleine Sonne. Er schaukelt noch ein bisschen nach. Er hat heute Nacht mehr erlebt als in den letzten neun Jahren."
+     ],
+     "gibt": [
+      "m_haken20"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "eier20",
+   "ort": "am_eierkocher",
+   "titel": "Der Eierkocher",
+   "text": [
+    "Daneben hing eine Kopie: „Treffen wir uns in der Mitte.“ Jetzt hängt sie nicht mehr da."
+   ],
+   "wenn": [
+    "ereignis:steg20"
+   ],
+   "handgriffe": [
+    {
+     "id": "brief20h",
+     "text": "Was hängt jetzt da?",
+     "zeilen": [
+      "Beide Hälften, mit einem Streifen von schwarzem Klebeband in der Mitte. Abgerissen mit den Zähnen. Von wem, sieht man nicht. Es sind kleine Zähne und große."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fruehstueck20",
+   "ort": "mitten_im_fruehstueck",
+   "titel": "Der Tisch am Fenster",
+   "text": [
+    "Hedwig hat drei Tische zusammengeschoben. Die Kinder, die Winters und der Liederkranz sitzen schon draußen unter dem Apfelbaum. Für drinnen gibt es zehn Plätze und einen Stuhl, der frei bleibt."
+   ],
+   "wenn": [
+    "m_schild20",
+    "m_haken20",
+    "m_taube20",
+    "m_kind20",
+    "!raetsel:r_fruehstueck20"
+   ],
+   "handgriffe": [
+    {
+     "id": "setzen20f",
+     "text": "Allen einen Platz geben",
+     "zeilen": [],
+     "raetsel": "r_fruehstueck20"
+    }
+   ]
+  }
+ ],
+ "gespraeche": [
+  {
+   "person": "fatma",
+   "gruss": [
+    "Fatma trägt einen Sonnenhut. Die Sonne ist seit einer halben Stunde weg. „Urlaub ist Urlaub“, sagt der Hut.",
+    {
+     "wer": "fatma",
+     "text": "Kein Wort über Arbeit, Schatz. Wir haben frei. Hast du den Umschlag?"
+    }
+   ],
+   "themen": [
+    {
+     "id": "fatma_umschlag20",
+     "frage": "Was ist da drin?",
+     "zeilen": [
+      {
+       "wer": "fatma",
+       "text": "Die untere Hälfte von einem Brief. Buch einundsiebzig. Achtundzwanzig Jahre hat die gewartet. Ich hab sie geglättet und zugeklebt."
+      },
+      {
+       "wer": "fatma",
+       "text": "Gelesen hab ich sie nicht. Erst die, der sie gehört. Das ist bei uns Gesetz. Es hängt seit heute früh an der Wand."
+      },
+      {
+       "wer": "fatma",
+       "text": "Hedwig Sommer. Ihr gehört die kleine Pension drüben am Ufer. Sie sitzt ganz hinten auf der Bank und sieht aus, als hätte sie Zahnweh."
+      }
+     ],
+     "gibt": [
+      "f_umschlag20"
+     ]
+    },
+    {
+     "id": "fatma_pension20",
+     "frage": "Warst du schon einmal in dieser Pension?",
+     "zeilen": [
+      {
+       "wer": "fatma",
+       "text": "Zwei Nächte. Das Frühstück! Ich hab danach eine Woche lang kein anderes Ei angesehen. Aus Respekt."
+      },
+      {
+       "wer": "fatma",
+       "text": "Komisch ist nur eins. Dieses Schiff fährt jeden Tag an ihrem Steg vorbei. Und hält nie."
+      }
+     ]
+    },
+    {
+     "id": "fatma_heute20",
+     "frage": "Warum ausgerechnet heute?",
+     "zeilen": [
+      {
+       "wer": "fatma",
+       "text": "Weil sie heute an Bord ist. Zum ersten Mal seit achtundzwanzig Jahren. Ihre Tochter hat ihr die Karte geschenkt."
+      },
+      {
+       "wer": "fatma",
+       "text": "Und weil ich Sternschnuppen sehen will. Ich hab eine Liste mit Wünschen. Sie ist nicht kurz."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_haelfte20"
+     ],
+     "zeilen": [
+      {
+       "wer": "fatma",
+       "text": "„Treffen wir uns in der Mitte.“ Und dann Schluss. Schatz, das ist kein Satz. Das ist ein Geländer, das mitten auf der Treppe aufhört."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "fatma",
+     "text": "Das ist schön. Das sehe ich mir an, wenn ich nicht im Urlaub bin."
+    }
+   ],
+   "wenn": [
+    "!ereignis:minute20"
+   ]
+  },
+  {
+   "person": "hedwig",
+   "gruss": [
+    "Frau Sommer hat die Bank gewählt, von der aus man am wenigsten Schiff sieht. Sie hält ihre Handtasche mit beiden Händen, wie ein Steuerrad.",
+    {
+     "wer": "hedwig",
+     "text": "Sagen Sie nicht, es sei ein schöner Abend. Das sehe ich selbst. Ich bin trotzdem dagegen."
+    }
+   ],
+   "themen": [
+    {
+     "id": "hedwig_abgeben20",
+     "frage": "Frau Sommer, das hier gehört Ihnen.",
+     "zeilen": [
+      "Sie liest, was vorn darauf steht. „Untere Hälfte.“ Sie nimmt die Hände nicht von der Tasche.",
+      {
+       "wer": "hedwig",
+       "text": "Davon habe ich die obere. Die hat mir gereicht."
+      },
+      "Die Tasche schnappt auf. Darin liegt ein Blatt in einer Klarsichthülle, unten glatt abgeschnitten. In der Ecke klebt der Stempel eines Anwalts: „Beweisstück eins.“",
+      "„Liebe Frau Sommer, über das Steggeld haben wir lange genug gestritten. Treffen wir uns in der Mitte“",
+      {
+       "wer": "hedwig",
+       "text": "In der Mitte! Mein Mann war ein Jahr tot. Ich hatte vier Zimmer, ein Kind und ein undichtes Dach. Und der da vorn will handeln wie auf dem Markt."
+      },
+      {
+       "wer": "ich",
+       "text": "Und wenn es unten weitergeht?"
+      },
+      {
+       "wer": "hedwig",
+       "text": "Dann ist es achtundzwanzig Jahre zu spät. Ich fahre mit, weil meine Tochter mich gebeten hat. Ich fahre mit. Ich rede nicht mit."
+      },
+      "Sie schiebt dir den Umschlag zurück. Aber sie schiebt ihn sehr vorsichtig, mit einem Finger, als könnte er aufwachen."
+     ],
+     "gibt": [
+      "f_haelfte20"
+     ],
+     "wenn": [
+      "f_umschlag20"
+     ]
+    },
+    {
+     "id": "hedwig_tochter20",
+     "frage": "Ihre Tochter ist auch an Bord?",
+     "zeilen": [
+      {
+       "wer": "hedwig",
+       "text": "Maike. Da drüben am Pult, keine drei Schritte. Sonst macht sie Licht an großen Theatern. Heute macht sie Lampions."
+      },
+      {
+       "wer": "hedwig",
+       "text": "Die Fahrkarte lag auf meinem Frühstücksteller. Unter dem Ei. Sagen Sie da mal nein."
+      }
+     ]
+    },
+    {
+     "id": "hedwig_steg20",
+     "frage": "Warum hält das Schiff nicht an Ihrem Steg?",
+     "zeilen": [
+      {
+       "wer": "hedwig",
+       "text": "Erst kam der Streit um das Steggeld. Dann kam dieser Brief. Dann kam mein Anwalt. Und dann kam das Schild."
+      },
+      {
+       "wer": "ich",
+       "text": "Welches Schild?"
+      },
+      {
+       "wer": "hedwig",
+       "text": "„Anlegen verboten. Gemeint ist die ‚Geduld‘.“ Mein Anwalt fand den zweiten Satz unnötig. Ich nicht."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_verkauf20"
+     ],
+     "zeilen": [
+      {
+       "wer": "hedwig",
+       "text": "So. Verkauft er. Na, dann ist ja Ruhe."
+      },
+      "Sie sieht aufs Wasser. Es ist sehr ruhig. Es scheint ihr nicht zu gefallen."
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "hedwig",
+     "text": "Ich habe gesagt, ich rede nicht mit. Das war schon viel."
+    }
+   ],
+   "wenn": [
+    "!ereignis:minute20"
+   ]
+  },
+  {
+   "person": "maike",
+   "gruss": [
+    "Maike klebt ein Kabel fest. Sie reißt das Klebeband mit den Zähnen ab, hält es an, schüttelt den Kopf und reißt ein neues ab.",
+    {
+     "wer": "maike",
+     "text": "Stolper bitte nicht, das ist mein gutes Kabel. Ich bin Maike. Ich mach hier das Licht. Und nachher mach ich es aus."
+    }
+   ],
+   "themen": [
+    {
+     "id": "maike_aus20",
+     "frage": "Du machst das Licht aus?",
+     "zeilen": [
+      {
+       "wer": "maike",
+       "text": "Um elf, für eine Minute. Lorenz stellt die Maschine ab, ich nehm alle Lampen weg. Das macht er jedes Jahr in dieser Nacht."
+      },
+      {
+       "wer": "maike",
+       "text": "Dieses Jahr zähl ich dazu bis sechzig, über den Lautsprecher. Damit keiner denkt, es ist was passiert."
+      }
+     ]
+    },
+    {
+     "id": "maike_warum20",
+     "frage": "Warum macht er das?",
+     "zeilen": [
+      {
+       "wer": "maike",
+       "text": "Das hat er noch keinem erzählt."
+      },
+      "Sie sagt es zu ihrem Klebeband."
+     ]
+    },
+    {
+     "id": "maike_wetter20",
+     "frage": "Deine Mutter sitzt gleich da drüben.",
+     "zeilen": [
+      {
+       "wer": "maike",
+       "text": "Ja. Wir haben schon über das Wetter gesprochen. Dann über das Wetter von morgen. Jetzt müssten wir langsam über etwas anderes reden."
+      }
+     ]
+    },
+    {
+     "id": "maike_morgen_m20",
+     "frage": "Was ist denn morgen?",
+     "zeilen": [
+      {
+       "wer": "maike",
+       "text": "Um neun kommt der Käufer. Das ist die letzte Fahrt mit Lorenz. Wer noch was sagen will, der muss es heute sagen."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_haelfte20"
+     ],
+     "zeilen": [
+      {
+       "wer": "maike",
+       "text": "Das hängt bei uns in der Küche. Die Kopie, neben dem Eierkocher. Ich kenn es auswendig."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "f_umschlag20"
+     ],
+     "zeilen": [
+      "Das Klebeband reißt, obwohl niemand daran gezogen hat.",
+      {
+       "wer": "maike",
+       "text": "Hat sie ihn gelesen? Nein? Na ja. Die Nacht ist ja noch lang."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "maike",
+     "text": "Halt das mal bitte ins Licht. Danke. Sieht gut aus. Ich weiß nicht, was es ist, aber es sieht gut aus."
+    }
+   ],
+   "wenn": [
+    "!ereignis:minute20"
+   ]
+  },
+  {
+   "person": "lorenz",
+   "gruss": [
+    "„Nicht mit dem Kapitän sprechen“, steht über dem Steuerrad. Es ist seine eigene Schrift, mit dem Lineal geübt.",
+    {
+     "wer": "lorenz",
+     "text": "Abend."
+    }
+   ],
+   "themen": [
+    {
+     "id": "lorenz_verkauf20",
+     "frage": "Stimmt es, dass du das Schiff verkaufst?",
+     "zeilen": [
+      {
+       "wer": "lorenz",
+       "text": "Morgen um neun."
+      },
+      {
+       "wer": "ich",
+       "text": "An wen?"
+      },
+      {
+       "wer": "lorenz",
+       "text": "Weiß ich nicht. Läuft über einen Notar. Er hat bezahlt, was ich gesagt hab, und nicht gehandelt. Das war mir recht."
+      },
+      {
+       "wer": "ich",
+       "text": "Und warum verkaufst du?"
+      },
+      {
+       "wer": "lorenz",
+       "text": "Ich bin einundsiebzig. Früher hatte ich zehn Haltestellen. Jetzt hab ich neun. Es ist die eine, die fehlt."
+      },
+      "Für seine Verhältnisse war das eine Rede. Er muss sich kurz setzen."
+     ],
+     "gibt": [
+      "f_verkauf20"
+     ]
+    },
+    {
+     "id": "lorenz_elf20",
+     "frage": "Was passiert um elf?",
+     "zeilen": [
+      {
+       "wer": "lorenz",
+       "text": "Maschine aus. Licht aus. Eine Minute. Weiter."
+      },
+      {
+       "wer": "ich",
+       "text": "Und wofür?"
+      },
+      "Er dreht das Steuerrad ein kleines Stück. Das Schiff merkt nichts davon. Es war nur für ihn.",
+      {
+       "wer": "lorenz",
+       "text": "Für die Sterne."
+      }
+     ],
+     "gibt": [
+      "m_lorenz20"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_haelfte20"
+     ],
+     "zeilen": [
+      "Er sieht das Papier an, wie man ein Haus ansieht, in dem man einmal gewohnt hat.",
+      {
+       "wer": "lorenz",
+       "text": "Meine Schrift. Den Rest kenn ich. Die Antwort auch."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "f_fahrplan20"
+     ],
+     "zeilen": [
+      {
+       "wer": "lorenz",
+       "text": "Das war ich. Mit dem Lineal. Ich wollte, dass es ordentlich aussieht. Es hat trotzdem nicht ordentlich ausgesehen."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "lorenz",
+     "text": "Schön."
+    },
+    "Er zeigt auf das Schild."
+   ],
+   "wenn": [
+    "!ereignis:minute20"
+   ]
+  },
+  {
+   "person": "pohl",
+   "gruss": [
+    "Frau Doktor Pohl liegt unter drei Schals. Neben ihr liegen ein Notizbuch, sechs gespitzte Bleistifte und ein leeres Etui in der Form einer Uhr.",
+    {
+     "wer": "pohl",
+     "text": "Leise bitte, ich arbeite. Eben war eine da. Klein, aber sauber ausgeführt. Drei von fünf."
+    }
+   ],
+   "themen": [
+    {
+     "id": "pohl_vergeben20",
+     "frage": "Sie geben Sternschnuppen Sterne?",
+     "zeilen": [
+      {
+       "wer": "pohl",
+       "text": "Ich prüfe seit zweiundzwanzig Jahren Gasthäuser. Betten, Suppen, Vögel vor dem Fenster. Irgendwann vergibt man für alles Sterne. Warum nicht einmal für Sterne."
+      },
+      {
+       "wer": "pohl",
+       "text": "Ich schreibe zu jeder die genaue Sekunde auf. Auch alles andere, was mich dabei stört."
+      }
+     ]
+    },
+    {
+     "id": "pohl_haus_p20",
+     "frage": "Kennen Sie die Pension Sommer?",
+     "zeilen": [
+      {
+       "wer": "pohl",
+       "text": "Fünf Sterne. Trotz des Vogels. Erzählen Sie das nicht herum, ich habe einen Ruf."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "pohl",
+     "text": "Bitte nicht in mein Blickfeld halten. Dahinter könnte eine fallen."
+    }
+   ],
+   "wenn": [
+    "!ereignis:minute20"
+   ]
+  },
+  {
+   "person": "alma",
+   "gruss": [
+    "Frau Winter summt etwas mit drei Tönen. Dann wartet sie, als käme gleich noch eine andere Stimme dazu.",
+    {
+     "wer": "alma",
+     "text": "Guten Abend. Wir sind die Winters, Zimmer vier. Mein Mann ist der da, der so tut, als könnte er im Stehen nicht schlafen."
+    }
+   ],
+   "themen": [
+    {
+     "id": "alma_amsel20",
+     "frage": "Kommen Sie jedes Jahr hierher?",
+     "zeilen": [
+      {
+       "wer": "alma",
+       "text": "Seit neun Jahren, immer im Mai. Wegen der Amsel. Sie singt um fünf Uhr früh, und wir pfeifen die zweite Stimme."
+      },
+      {
+       "wer": "alma",
+       "text": "Diesmal hat uns Maike noch einmal im August eingeladen. Da ist es still. Im August singen Amseln nicht. Die sind heiser vom Frühling."
+      }
+     ]
+    },
+    {
+     "id": "alma_schluessel_a20",
+     "frage": "Haben Sie Ihren Zimmerschlüssel dabei?",
+     "zeilen": [
+      {
+       "wer": "alma",
+       "text": "Den hat mein Mann."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "alma",
+     "text": "Das hat keine Melodie. Da kann ich nichts zu sagen."
+    }
+   ],
+   "wenn": [
+    "!ereignis:minute20"
+   ]
+  },
+  {
+   "person": "justus",
+   "gruss": [
+    "Herr Winter steht sehr gerade und sehr still. Dann macht er ein Auge auf.",
+    {
+     "wer": "justus",
+     "text": "Ich habe nicht geschlafen. Ich habe der Musik zugehört. Es spielt keine? Eben. Deshalb musste ich so genau hinhören."
+    }
+   ],
+   "themen": [
+    {
+     "id": "justus_schluessel_j20",
+     "frage": "Haben Sie Ihren Zimmerschlüssel dabei?",
+     "zeilen": [
+      {
+       "wer": "justus",
+       "text": "Den hat meine Frau."
+      }
+     ]
+    },
+    {
+     "id": "justus_stimme20",
+     "frage": "Pfeifen Sie wirklich mit der Amsel?",
+     "zeilen": [
+      {
+       "wer": "justus",
+       "text": "Nur die zweite Stimme. Die erste kann sie besser."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "justus",
+     "text": "Sehr interessant. Zeigen Sie es meiner Frau. Die sagt mir dann, was ich davon halte."
+    }
+   ],
+   "wenn": [
+    "!ereignis:minute20"
+   ]
+  },
+  {
+   "person": "taube",
+   "gruss": [
+    "Herr Taube klappt einen Koffer auf. Darin hängen hundertzwanzig Schlüsselanhänger, nach Farben sortiert, und kein einziger Schlüssel.",
+    {
+     "wer": "taube",
+     "text": "Taube, Schlüsselanhänger, seit einunddreißig Jahren unterwegs. Was darf es sein? Ein Anker? Eine kleine Sonne? Ein Haus?"
+    }
+   ],
+   "themen": [
+    {
+     "id": "taube_muster20",
+     "frage": "Einen Anker, bitte.",
+     "zeilen": [
+      {
+       "wer": "taube",
+       "text": "Gratismuster. Nehmen Sie, nehmen Sie. Heute mache ich jedem an Bord einen an den Schlüssel. Wer weiß, wann ich wieder dazu komme."
+      }
+     ],
+     "gibt": [
+      "m_anker20"
+     ]
+    },
+    {
+     "id": "taube_unterwegs20",
+     "frage": "Einunddreißig Jahre unterwegs?",
+     "zeilen": [
+      {
+       "wer": "taube",
+       "text": "Sechshundert Pensionen. Man verkauft den ganzen Tag Leuten etwas für ihren Hausschlüssel. Abends hängt man seinen eigenen an ein fremdes Brett."
+      },
+      "Er klappt den Koffer zu, wieder auf und wieder zu.",
+      {
+       "wer": "taube",
+       "text": "Haben Sie zufällig ein Maßband gesehen? Ein gelbes. Ich brauche es nicht. Ich wüsste nur gern, wo es ist."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_verkauf20"
+     ],
+     "zeilen": [
+      "Herr Taube sieht sehr schnell aus dem Bullauge. Es ist aber nur Wasser da.",
+      {
+       "wer": "taube",
+       "text": "So. Morgen um neun. Das ist ja bald."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "taube",
+     "text": "Daran könnte man einen kleinen Ring machen. Dann hinge es an etwas."
+    }
+   ],
+   "wenn": [
+    "!ereignis:minute20"
+   ]
+  },
+  {
+   "person": "kraut",
+   "gruss": [
+    "Herr Kraut rührt in einem Topf Kakao und liest dabei eine Liste. Hinter keinem Punkt ist ein Haken.",
+    {
+     "wer": "kraut",
+     "text": "Punkt eins, Kinder ins Bett. Punkt zwei, Kinder im Bett lassen. Weiter bin ich seit zehn Jahren nicht gekommen."
+    }
+   ],
+   "themen": [
+    {
+     "id": "kraut_zwanzig20",
+     "frage": "Wie viele Leute sind heute an Bord?",
+     "zeilen": [
+      {
+       "wer": "kraut",
+       "text": "Zwanzig. Neunzehn und Herr Knopf. Das ist Mimis Bär. Ich musste ihn im Juni mit anmelden, sonst wäre sie nicht mitgekommen. Er hat eine eigene Karte."
+      }
+     ],
+     "gibt": [
+      "m_zwanzig20"
+     ]
+    },
+    {
+     "id": "kraut_angeln_k20",
+     "frage": "Was machen Ihre beiden Großen da hinten?",
+     "zeilen": [
+      {
+       "wer": "kraut",
+       "text": "Angeln. Mit einem Magneten. Sie haben schon einen Löffel, eine Fahrradklingel und eine halbe Bratpfanne. Fragen Sie sie ruhig. Aber fragen Sie genau."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "kraut",
+     "text": "Das steht nicht auf meiner Liste. Ein Glück."
+    }
+   ],
+   "wenn": [
+    "!ereignis:minute20"
+   ]
+  },
+  {
+   "person": "tilda",
+   "gruss": [
+    "Tilda sitzt auf der Reling und lässt eine Schnur ins Wasser. Neben ihr steht ein Eimer mit einer halben Bratpfanne.",
+    {
+     "wer": "tilda",
+     "text": "Wir angeln Metall. Fische haben zu wenig Eisen. Ich hab’s probiert."
+    }
+   ],
+   "themen": [
+    {
+     "id": "tilda_halb20",
+     "frage": "Wo ist die andere Hälfte der Pfanne?",
+     "zeilen": [
+      {
+       "wer": "tilda",
+       "text": "Weiß ich nicht. Aber ich glaub, die liegt auch irgendwo und fragt sich das."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "tilda",
+     "text": "Ist das magnetisch? Nein? Schade."
+    }
+   ],
+   "wenn": [
+    "!ereignis:minute20"
+   ]
+  },
+  {
+   "person": "ole",
+   "gruss": [
+    "Ole hält das Ende der Schnur mit beiden Händen fest. Er sieht aus, als hinge daran das Schiff.",
+    {
+     "wer": "ole",
+     "text": "Ich darf nicht loslassen. Das ist die wichtigste Aufgabe. Ich muss mal."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [],
+   "wenn": [
+    "!ereignis:minute20"
+   ]
+  },
+  {
+   "person": "boettcher",
+   "gruss": [
+    "Fünf Herren in dunkelroten Jacken sitzen dicht nebeneinander. Herr Böttcher sitzt in der Mitte und klopft mit dem Finger einen Takt.",
+    {
+     "wer": "boettcher",
+     "text": "Liederkranz, gegründet vor hundertsechs Jahren. Wir sind heute privat hier. Rein privat! Es gibt keinen besonderen Grund. Wir sind auch nicht nervös."
+    },
+    "Alle fünf fangen an zu summen. Sie merken es selbst erst nach dem ersten Vers."
+   ],
+   "themen": [
+    {
+     "id": "boettcher_privat20",
+     "frage": "Was singen Sie da?",
+     "zeilen": [
+      {
+       "wer": "boettcher",
+       "text": "Nichts! Das heißt, leise. Das heißt, es ist noch zu früh."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "boettcher",
+     "text": "Dazu fällt mir kein Lied ein. Und das will etwas heißen."
+    }
+   ],
+   "wenn": [
+    "!ereignis:minute20"
+   ]
+  },
+  {
+   "person": "milo",
+   "gruss": [
+    "Milo steht an der Schiffsglocke, die Hände auf dem Rücken. So steht man da, wenn man etwas nicht anfassen will und sehr daran denkt.",
+    {
+     "wer": "milo",
+     "text": "Wenn man die läutet, müssen alle aufstehen. Steht da. Ich läute sie nicht. Ich weiß nur, dass ich könnte."
+    }
+   ],
+   "themen": [
+    {
+     "id": "milo_wasser20",
+     "frage": "Hast du deiner Mutter nicht versprochen, nicht aufs Wasser zu gehen?",
+     "zeilen": [
+      {
+       "wer": "milo",
+       "text": "Ein See zählt nicht, sagt Mama. Der hat rundherum Ufer. Wenn man immer geradeaus fährt, kommt man wieder nach Hause."
+      }
+     ]
+    },
+    {
+     "id": "milo_halbe20",
+     "frage": "Hast du ihm inzwischen geschrieben?",
+     "zeilen": [
+      "Er sieht auf die Glocke. Er weiß sofort, wen du meinst.",
+      {
+       "wer": "milo",
+       "text": "Noch nicht. Ich will erst wissen, was unten steht."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_umschlag20"
+     ],
+     "zeilen": [
+      {
+       "wer": "milo",
+       "text": "Da steht „Untere Hälfte“ drauf. Und die will das gar nicht wissen? Obwohl es da ist? In der Hand?"
+      },
+      "Er schüttelt den Kopf, sehr lange und sehr langsam."
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "milo",
+     "text": "Hm. Sagt mir nichts. Aber ich denk drüber nach."
+    }
+   ],
+   "wenn": [
+    "!ereignis:minute20"
+   ]
+  },
+  {
+   "person": "mimi",
+   "gruss": [
+    "Mimi trägt ein Nachthemd und darüber eine Schwimmweste. Neben ihr sitzt ein Bär, der auch eine trägt.",
+    {
+     "wer": "mimi",
+     "text": "Das ist Herr Knopf. Der ist noch gar nicht müde. Ich hab einen Laden aufgemacht!"
+    }
+   ],
+   "themen": [
+    {
+     "id": "mimi_laden_m20",
+     "frage": "Was verkaufst du denn?",
+     "zeilen": [
+      {
+       "wer": "mimi",
+       "text": "Alles. Hab ich gefunden. Es lag einfach bei den Leuten."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "mimi",
+     "text": "Das kauf ich. Ich hab aber nur einen Knopf."
+    }
+   ],
+   "wenn": [
+    "!ereignis:minute20"
+   ]
+  },
+  {
+   "person": "lorenz",
+   "gruss": [
+    "Lorenz hat die Hände auf dem Steuerrad. Es gibt nichts zu steuern. Er steuert trotzdem."
+   ],
+   "themen": [
+    {
+     "id": "lorenz_ersatz20",
+     "frage": "Gibt es keinen Ersatzschlüssel?",
+     "zeilen": [
+      {
+       "wer": "lorenz",
+       "text": "Unten in der Kajüte. Keksdose, bei den Büchern. Vielleicht."
+      }
+     ],
+     "gibt": [
+      "m_dose20"
+     ]
+    },
+    {
+     "id": "lorenz_wo_l20",
+     "frage": "Wo warst du in der dunklen Minute?",
+     "zeilen": [
+      {
+       "wer": "lorenz",
+       "text": "An der Reling, beim Fernrohr. Von da sieht man am besten hinüber."
+      },
+      {
+       "wer": "ich",
+       "text": "Hinüber wohin?"
+      },
+      {
+       "wer": "lorenz",
+       "text": "Hinüber."
+      }
+     ]
+    },
+    {
+     "id": "lorenz_rudern20",
+     "frage": "Könnte man nicht einfach rudern?",
+     "zeilen": [
+      {
+       "wer": "lorenz",
+       "text": "Sechzig Tonnen? Nein."
+      },
+      "Er denkt nach.",
+      {
+       "wer": "lorenz",
+       "text": "Es gibt ein Boot. Hängt hinten, unter der Plane. War seit achtundzwanzig Jahren nicht im Wasser."
+      }
+     ]
+    },
+    {
+     "id": "lorenz_ganz20",
+     "frage": "Was hast du ihr damals geschrieben? Alles, bitte. Bis zum Schluss.",
+     "zeilen": [
+      "Er sieht lange auf die dunkle Seite vom See. Dann sagt er es auf, ohne ein einziges Mal zu stocken.",
+      {
+       "wer": "lorenz",
+       "text": "„Treffen wir uns in der Mitte vom See, in der Nacht, in der die Sterne fallen. Ich rudere. Bringen Sie nur eine Decke mit.“"
+      },
+      {
+       "wer": "ich",
+       "text": "In der Mitte vom See."
+      },
+      {
+       "wer": "lorenz",
+       "text": "Wo denn sonst?"
+      }
+     ],
+     "gibt": [
+      "f_ganz20"
+     ],
+     "wenn": [
+      "f_antwort20",
+      "f_haelfte20"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_farbe20"
+     ],
+     "zeilen": [
+      {
+       "wer": "lorenz",
+       "text": "Grün? Das Boot ist grün. War es mal. Heute ist es eher ein Gerücht."
+      }
+     ],
+     "gibt": [
+      "m_boot20"
+     ]
+    },
+    {
+     "fakt": [
+      "f_glas20"
+     ],
+     "zeilen": [
+      {
+       "wer": "lorenz",
+       "text": "Mit „bitte“? Dann muss es wohl hängen bleiben."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "f_antwort20"
+     ],
+     "zeilen": [
+      "Er nimmt das geflickte Blatt und liest es nicht. Er kennt es.",
+      {
+       "wer": "lorenz",
+       "text": "„Nie im Leben.“ Da weiß man wenigstens Bescheid."
+      }
+     ],
+     "wenn": [
+      "!f_ganz20"
+     ]
+    },
+    {
+     "fakt": [
+      "f_band20"
+     ],
+     "zeilen": [
+      {
+       "wer": "lorenz",
+       "text": "Hm. Da ist eine Amsel drauf."
+      },
+      "Er spult zurück und hört sie noch einmal."
+     ]
+    },
+    {
+     "fakt": [
+      "f_tisch20"
+     ],
+     "zeilen": [
+      {
+       "wer": "lorenz",
+       "text": "Zwei Tassen? Ich hab damals auch zwei Tassen mitgenommen. Die hängen oben. Ganz hinten."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "lorenz",
+     "text": "Passt auch nicht ins Schloss."
+    }
+   ],
+   "wenn": [
+    "ereignis:minute20",
+    "!ereignis:gestehen20"
+   ],
+   "id": "lorenz#2"
+  },
+  {
+   "person": "alma",
+   "gruss": [
+    "Frau Winter hat sich zurückgelehnt und zählt Sterne an den Fingern ab. Sie ist bei der zweiten Hand."
+   ],
+   "themen": [
+    {
+     "id": "alma_vier_a20",
+     "frage": "Ist das hier Ihr Zimmerschlüssel?",
+     "zeilen": [
+      "Sie sieht zu ihrem Mann hinüber. Er hört nicht zu. Er steht da und schläft.",
+      {
+       "wer": "alma",
+       "text": "Den habe ich verloren. Ich ganz allein. Mein Mann weiß nichts davon, und das kann auch so bleiben."
+      }
+     ],
+     "gibt": [
+      "f_alma20"
+     ],
+     "wenn": [
+      "f_schluessel20"
+     ]
+    },
+    {
+     "id": "alma_zuletzt_a20",
+     "frage": "Ihr Mann sagt genau dasselbe von sich.",
+     "zeilen": [
+      {
+       "wer": "alma",
+       "text": "Justus? Der nimmt das auf sich? Für mich?"
+      },
+      "Sie betrachtet ihn, wie er da steht, mit offenem Mund.",
+      {
+       "wer": "alma",
+       "text": "Vierundfünfzig Jahre. Und er lügt immer noch so schlecht wie am ersten Tag."
+      },
+      {
+       "wer": "alma",
+       "text": "Dann war es ja keiner von uns! Warten Sie. Herr Taube wollte einen Anhänger daran machen. Ich hatte mir eine Sonne ausgesucht."
+      }
+     ],
+     "gibt": [
+      "f_ring20"
+     ],
+     "wenn": [
+      "f_beide20"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_band20"
+     ],
+     "zeilen": [
+      "Sie hört drei Töne lang zu. Dann setzt sie sich kerzengerade hin.",
+      {
+       "wer": "alma",
+       "text": "Das sind wir! Justus, das sind wir! Zweite Stimme! Das ist die Amsel vor unserem Fenster, im Mai!"
+      },
+      {
+       "wer": "justus",
+       "text": "Ich war ein bisschen zu tief."
+      }
+     ],
+     "gibt": [
+      "m_mai20"
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "alma",
+     "text": "Fragen Sie morgen noch einmal. Ich habe gerade einen Stern gezählt, der vielleicht ein Flugzeug war."
+    }
+   ],
+   "wenn": [
+    "ereignis:minute20",
+    "!ereignis:gestehen20"
+   ],
+   "id": "alma#2"
+  },
+  {
+   "person": "justus",
+   "gruss": [
+    "Herr Winter klopft seine Westentaschen ab, eine nach der anderen. Dann fängt er wieder bei der ersten an."
+   ],
+   "themen": [
+    {
+     "id": "justus_vier_j20",
+     "frage": "Ist das hier Ihr Zimmerschlüssel?",
+     "zeilen": [
+      "Er zieht dich zwei Schritte zur Seite, damit seine Frau es nicht hört.",
+      {
+       "wer": "justus",
+       "text": "Den habe ich verloren. Bitte sagen Sie es ihr nicht. Alma verliert nie etwas. Sie hat ja nicht einmal mich verloren, und ich bleibe überall stehen."
+      }
+     ],
+     "gibt": [
+      "f_justus20"
+     ],
+     "wenn": [
+      "f_schluessel20"
+     ]
+    },
+    {
+     "id": "justus_zuletzt_j20",
+     "frage": "Ihre Frau sagt genau dasselbe von sich.",
+     "zeilen": [
+      {
+       "wer": "justus",
+       "text": "Alma? Aber die verliert doch nie …"
+      },
+      "Er sieht zu ihr hinüber. Es dauert eine Weile, bis er weiterredet.",
+      {
+       "wer": "justus",
+       "text": "Dann war es keiner von uns. Dann hat ihn noch Herr Taube! Der wollte eine kleine Sonne daran machen."
+      }
+     ],
+     "gibt": [
+      "f_ring20"
+     ],
+     "wenn": [
+      "f_beide20"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "justus",
+     "text": "Das ist nicht mein Schlüssel. Das ist überhaupt kein Schlüssel. Aber danke, dass Sie fragen."
+    }
+   ],
+   "wenn": [
+    "ereignis:minute20",
+    "!ereignis:gestehen20"
+   ],
+   "id": "justus#2"
+  },
+  {
+   "person": "taube",
+   "gruss": [
+    "Herr Taube steht mitten im Salon, sehr gerade, die Hände auf dem Rücken. Zwischen seinen Fingern schaut etwas Gelbes hervor."
+   ],
+   "themen": [
+    {
+     "id": "taube_ring20",
+     "frage": "Sie hatten den Schlüssel von Zimmer vier.",
+     "zeilen": [
+      {
+       "wer": "taube",
+       "text": "Nur eine Viertelstunde! Ich habe die Sonne angebracht. Dann wollte ich sehen, ob sie gerade hängt. Das beste Licht an Bord ist hinten am Lichtpult."
+      },
+      {
+       "wer": "taube",
+       "text": "Da habe ich ihn hingelegt. Und dann fehlte mir mein Maßband. Als ich wiederkam, war er fort."
+      },
+      {
+       "wer": "ich",
+       "text": "Und Sie haben nichts gesagt?"
+      },
+      {
+       "wer": "taube",
+       "text": "Ich dachte, die Herrschaften hätten ihn geholt. Man denkt ja immer, das hat schon jemand anders."
+      }
+     ],
+     "gibt": [
+      "f_pult20"
+     ],
+     "wenn": [
+      "f_ring20"
+     ]
+    },
+    {
+     "id": "taube_messen20",
+     "frage": "Was messen Sie da eigentlich?",
+     "zeilen": [
+      {
+       "wer": "taube",
+       "text": "Nichts! Luft. Ich messe gern Luft. Vier Meter zwanzig."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_verkauf20"
+     ],
+     "zeilen": [
+      {
+       "wer": "taube",
+       "text": "Ich weiß davon gar nichts. Um neun, sagten Sie?"
+      },
+      "Du hattest gar keine Uhrzeit gesagt."
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "taube",
+     "text": "Damit reise ich nicht."
+    }
+   ],
+   "wenn": [
+    "ereignis:minute20",
+    "!f_kaeufer20"
+   ],
+   "id": "taube#2"
+  },
+  {
+   "person": "pohl",
+   "gruss": [
+    {
+     "wer": "pohl",
+     "text": "Vierunddreißig Stück bisher. Eine davon hat gewackelt. Dafür gibt es Abzug."
+    }
+   ],
+   "themen": [
+    {
+     "id": "pohl_stoerung20",
+     "frage": "Hat Sie in der dunklen Minute etwas gestört?",
+     "zeilen": [
+      {
+       "wer": "pohl",
+       "text": "Gestört! Zweimal. Hier steht es."
+      },
+      "Sie blättert, ohne hinzusehen.",
+      {
+       "wer": "pohl",
+       "text": "„Sekunde zwanzig. Jemand steigt über meine Füße, nach vorn. Leise Sohlen. Sekunde fünfzig. Dieselbe Person steigt zurück. Keine Entschuldigung. Geruch: frische Farbe.“"
+      },
+      {
+       "wer": "ich",
+       "text": "Woher wissen Sie, dass es dieselbe Person war?"
+      },
+      {
+       "wer": "pohl",
+       "text": "Neben meinen Füßen liegt ein Kabel. Darüber sind heute Abend schon elf Leute gestolpert, bei Licht. Diese Person nicht. Im Dunkeln. Zweimal."
+      }
+     ],
+     "gibt": [
+      "f_schritte20"
+     ]
+    },
+    {
+     "id": "pohl_sueden_p20",
+     "frage": "Können Sie mir zeigen, wo Süden ist?",
+     "zeilen": [
+      {
+       "wer": "pohl",
+       "text": "Selbstverständlich. Legen Sie sich daneben. Stehend sieht man den Himmel ja nur von der Seite."
+      }
+     ],
+     "wenn": [
+      "stelle:karte20"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_schluessel20"
+     ],
+     "zeilen": [
+      {
+       "wer": "pohl",
+       "text": "Zimmer vier. Gute Matratze, schwieriger Vogel."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "f_band20"
+     ],
+     "zeilen": [
+      {
+       "wer": "pohl",
+       "text": "Ein Vogel, im August, um elf Uhr nachts? Dafür würde ich zum ersten Mal null Sterne vergeben."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "pohl",
+     "text": "Darf ich Ihnen ein Wort dazu ins Buch schreiben? „Verdeckt die Kassiopeia.“"
+    }
+   ],
+   "wenn": [
+    "ereignis:minute20",
+    "!ereignis:gestehen20"
+   ],
+   "id": "pohl#2"
+  },
+  {
+   "person": "hedwig",
+   "gruss": [
+    "Frau Sommer hat sich eine Decke um die Knie gelegt. Unter Protest, das sieht man an den Falten.",
+    {
+     "wer": "hedwig",
+     "text": "Stehen geblieben. Mitten auf dem See. Das passt zu ihm."
+    }
+   ],
+   "themen": [
+    {
+     "id": "hedwig_passt20",
+     "frage": "Warum passt das zu ihm?",
+     "zeilen": [
+      {
+       "wer": "hedwig",
+       "text": "Weil er immer stehen bleibt. Er hat früher zwanzig Minuten an meinem Steg gehalten und nur gesagt: „Schöner Kuchen.“ Zwanzig Minuten! Zwei Wörter!"
+      },
+      {
+       "wer": "ich",
+       "text": "Und Sie?"
+      },
+      {
+       "wer": "hedwig",
+       "text": "Ich habe gesagt: „Pflaume.“"
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_schluessel20"
+     ],
+     "zeilen": [
+      {
+       "wer": "hedwig",
+       "text": "Der gehört an mein Schlüsselbrett. Messing, runder Griff. Eckige kneifen in der Tasche."
+      },
+      "Du kennst diesen Satz schon. Du hast ihn vor Kurzem aus einem anderen Mund gehört."
+     ]
+    },
+    {
+     "fakt": [
+      "f_antwort20"
+     ],
+     "zeilen": [
+      {
+       "wer": "hedwig",
+       "text": "Das hat er aufgehoben? In Stücken?"
+      },
+      "Sie streicht mit dem Finger über die Klebestellen. Es sind sehr viele.",
+      {
+       "wer": "hedwig",
+       "text": "Auf „Nie im Leben“ war ich stolz. Eine Woche lang ungefähr."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "f_bordbuch20"
+     ],
+     "zeilen": [
+      {
+       "wer": "hedwig",
+       "text": "Gewartet? Auf wen denn?"
+      },
+      "Du siehst auf den Umschlag. Sie sieht auch auf den Umschlag. Dann sieht sie schnell aufs Wasser."
+     ]
+    },
+    {
+     "fakt": [
+      "f_ganz20"
+     ],
+     "zeilen": [
+      "Du machst den Mund auf. Dann machst du ihn wieder zu. Das ist nicht dein Satz. Er steckt in ihrem Umschlag."
+     ]
+    },
+    {
+     "fakt": [
+      "f_band20"
+     ],
+     "zeilen": [
+      {
+       "wer": "hedwig",
+       "text": "Sie hat etwas vor. Ich kenne das Kind seit neununddreißig Jahren. Wenn sie so freundlich zu mir ist, hat sie etwas vor."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "hedwig",
+     "text": "Ich rede nicht mit. Ich weiß nur gern, worüber die anderen reden."
+    }
+   ],
+   "wenn": [
+    "ereignis:minute20",
+    "!ereignis:gestehen20"
+   ],
+   "id": "hedwig#2"
+  },
+  {
+   "person": "maike",
+   "gruss": [
+    "Maike überprüft die Kabel am Bug. Es sind zwei. Sie überprüft sie schon eine ganze Weile.",
+    {
+     "wer": "maike",
+     "text": "Alles in Ordnung hier. Also, bis auf alles."
+    }
+   ],
+   "themen": [
+    {
+     "id": "maike_ruhig20",
+     "frage": "Du wirkst ziemlich ruhig.",
+     "zeilen": [
+      {
+       "wer": "maike",
+       "text": "Wenn auf der Bühne was schiefgeht, sieht man mich ja nicht. Da übt man das. Im Dunkeln stehen und atmen."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_farbe20"
+     ],
+     "zeilen": [
+      "Sie steckt die Hände in die Hosentaschen. Zu spät. Am linken Daumen war etwas Grünes.",
+      {
+       "wer": "maike",
+       "text": "Bühnenfarbe. Geht nie ab."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "f_band20"
+     ],
+     "zeilen": [
+      {
+       "wer": "maike",
+       "text": "Ja. Das bin ich. Ich zähl schneller, wenn ich aufgeregt bin. Vom Band sind es genau sechzig Sekunden."
+      },
+      {
+       "wer": "ich",
+       "text": "Und wo warst du in der Zeit?"
+      },
+      {
+       "wer": "maike",
+       "text": "Fragst du mich das noch mal, wenn du alles weißt? Nicht vorher. Bitte."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "f_glas20"
+     ],
+     "zeilen": [
+      {
+       "wer": "maike",
+       "text": "Kinder. Man klebt extra einen Zettel dran."
+      },
+      "Sie beißt sich auf die Lippe. Es ist ihr zu spät eingefallen, dass sie das nicht wissen kann."
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "maike",
+     "text": "Gehört das zum Licht? Nein? Dann weiß ich es nicht."
+    }
+   ],
+   "wenn": [
+    "ereignis:minute20",
+    "!ereignis:gestehen20"
+   ],
+   "id": "maike#2"
+  },
+  {
+   "person": "fatma",
+   "gruss": [
+    "Fatma schneidet Pflaumenkuchen in zwanzig gleiche Stücke. Eines davon ist so groß wie ein Daumennagel.",
+    {
+     "wer": "fatma",
+     "text": "Für den Bären. Man darf keinen vergessen, Schatz. Sonst hat man nachher eine Akte."
+    }
+   ],
+   "themen": [
+    {
+     "id": "fatma_kalt20",
+     "frage": "Wie geht es den Leuten?",
+     "zeilen": [
+      {
+       "wer": "fatma",
+       "text": "Sie frieren und tun so, als wär es romantisch. Hinten auf dem Achterdeck stehen Truhen. Sieh mal nach, ob da Decken drin sind."
+      }
+     ]
+    },
+    {
+     "id": "fatma_meinung20",
+     "frage": "Fatma, was hältst du von den beiden?",
+     "zeilen": [
+      {
+       "wer": "fatma",
+       "text": "Zwei Leute, die sich seit achtundzwanzig Jahren jeden Tag ansehen. Über einen halben See hinweg. Und beide sagen: Der andere hat angefangen."
+      },
+      {
+       "wer": "fatma",
+       "text": "In Papier kann ich so was kleben. In Menschen muss man warten, bis sie es selber merken."
+      }
+     ],
+     "wenn": [
+      "f_antwort20"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_decken20"
+     ],
+     "zeilen": [
+      {
+       "wer": "fatma",
+       "text": "Zwanzig? Genau zwanzig? Schatz, ich pack seit vierzig Jahren für andere Leute. So viele nimmt man nur mit, wenn man die Liste kennt."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "f_antwort20"
+     ],
+     "zeilen": [
+      {
+       "wer": "fatma",
+       "text": "Gutes Papier. Schlechte Laune. Und einer hat jeden Schnipsel aufgehoben. Weißt du, was das heißt? Ich schon."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "fatma",
+     "text": "Leg es da hin. Nicht auf den Kuchen!"
+    }
+   ],
+   "wenn": [
+    "ereignis:minute20",
+    "!ereignis:gestehen20"
+   ],
+   "id": "fatma#2"
+  },
+  {
+   "person": "tilda",
+   "gruss": [
+    {
+     "wer": "tilda",
+     "text": "Wir geben Auskunft. Aber nur auf richtige Fragen."
+    },
+    "Sie zeigt auf den Poller neben sich. Das ist offenbar der Platz für Leute mit Fragen."
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [],
+   "wenn": [
+    "ereignis:minute20",
+    "!f_glas20"
+   ],
+   "id": "tilda#2"
+  },
+  {
+   "person": "ole",
+   "gruss": [
+    {
+     "wer": "ole",
+     "text": "Ich weiß was. Aber ich hab Tilda gesagt, ich sag nur was, wenn einer fragt."
+    }
+   ],
+   "themen": [
+    {
+     "id": "ole_weisst20",
+     "frage": "Was weißt du denn?",
+     "zeilen": [
+      {
+       "wer": "ole",
+       "text": "Dass man nicht alles essen darf, was in einem Marmeladenglas ist."
+      }
+     ]
+    },
+    {
+     "id": "ole_mal20",
+     "frage": "Musst du immer noch mal?",
+     "zeilen": [
+      {
+       "wer": "ole",
+       "text": "Ich war. Tilda hat solange gehalten. Sie sagt, es war nicht dasselbe."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [],
+   "wenn": [
+    "ereignis:minute20",
+    "!ereignis:morgen20"
+   ],
+   "id": "ole#2"
+  },
+  {
+   "person": "tilda",
+   "gruss": [
+    {
+     "wer": "tilda",
+     "text": "Du kannst meinen Magneten haben. Aber langsam ziehen. Metall ist scheu."
+    }
+   ],
+   "themen": [
+    {
+     "id": "tilda_bitte20",
+     "frage": "Warum habt ihr das Glas nicht aufgemacht?",
+     "zeilen": [
+      {
+       "wer": "tilda",
+       "text": "Da stand bitte. Wenn einer bitte schreibt, ist es ihm wichtig. Sonst schreibt man Achtung."
+      }
+     ]
+    },
+    {
+     "id": "tilda_pfanne20",
+     "frage": "Passt die andere Hälfte?",
+     "zeilen": [
+      "Tilda hält die beiden Hälften der Pfanne aneinander. Es fehlt ein Splitter in der Mitte, sonst stimmt es.",
+      {
+       "wer": "tilda",
+       "text": "Die hat auf dem Grund gewartet. Ich hab’s ja gesagt."
+      }
+     ],
+     "wenn": [
+      "m_pfanne20"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "tilda",
+     "text": "Da stand nicht bitte drauf. Dann ist es nicht so wichtig."
+    }
+   ],
+   "wenn": [
+    "f_glas20",
+    "!ereignis:morgen20"
+   ],
+   "id": "tilda#3"
+  },
+  {
+   "person": "walter",
+   "gruss": [
+    "Walter hat die Schuhe ausgezogen und hält die Füße ins Wasser. Die Mütze bleibt auf. „Im Dienst“, sagt er."
+   ],
+   "themen": [
+    {
+     "id": "walter_schwan20",
+     "frage": "Du bist mit dem Tretschwan gekommen?",
+     "zeilen": [
+      {
+       "wer": "walter",
+       "text": "Das Fahrrad schwimmt nicht. Hab ich vorgestern festgestellt."
+      }
+     ]
+    },
+    {
+     "id": "walter_insel_w20",
+     "frage": "Wie kommt eigentlich eine Badeinsel mitten auf den See?",
+     "zeilen": [
+      {
+       "wer": "walter",
+       "text": "Briefgeheimnis."
+      },
+      {
+       "wer": "ich",
+       "text": "Das ist kein Brief. Das sind Bohlen auf vier Tonnen."
+      },
+      {
+       "wer": "walter",
+       "text": "War aber richtig adressiert. „Mitte vom See, bis Mittwoch.“ Drei Stunden hab ich gestrampelt. Mehr sag ich nicht."
+      }
+     ],
+     "gibt": [
+      "m_walter20"
+     ]
+    },
+    {
+     "id": "walter_post20",
+     "frage": "Und für wen ist die Eilpost?",
+     "zeilen": [
+      {
+       "wer": "walter",
+       "text": "Für den Kleinen. Von der Tietjen. Aber die kriegt er zum Frühstück. Nachts liest man Briefe falsch."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_haelfte20"
+     ],
+     "zeilen": [
+      {
+       "wer": "walter",
+       "text": "Glatt geschnitten. Von der Sorte hab ich dieses Jahr schon einen ganzen Sack ausgetragen."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "walter",
+     "text": "Falsch frankiert."
+    }
+   ],
+   "wenn": [
+    "ereignis:walter20",
+    "!ereignis:gestehen20"
+   ]
+  },
+  {
+   "person": "boettcher",
+   "gruss": [
+    "Die fünf Herren summen. Als sie dich sehen, summen sie etwas anderes."
+   ],
+   "themen": [
+    {
+     "id": "boettcher_versprochen20",
+     "frage": "Sie wissen doch etwas.",
+     "zeilen": [
+      {
+       "wer": "boettcher",
+       "text": "Wir haben versprochen, kein Wort zu sagen. Alle fünf. Mit Handschlag."
+      },
+      {
+       "wer": "ich",
+       "text": "Und singen?"
+      },
+      "Es wird still am Bug. Fünf Herren sehen einander an. Dann holt Herr Böttcher sehr langsam die Notenmappe hervor."
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_lieder20"
+     ],
+     "zeilen": [
+      {
+       "wer": "boettcher",
+       "text": "Wir haben nichts gesagt! Ich stelle fest: Wir haben nichts gesagt."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "f_farbe20"
+     ],
+     "zeilen": [
+      {
+       "wer": "boettcher",
+       "text": "Ich habe jetzt auch welche. Es geht nicht ab. Ich habe es mit Mineralwasser probiert."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "boettcher",
+     "text": "Das ist leider kein Lied."
+    }
+   ],
+   "wenn": [
+    "ereignis:minute20",
+    "!ereignis:gestehen20"
+   ],
+   "id": "boettcher#2"
+  },
+  {
+   "person": "taube",
+   "gruss": [
+    {
+     "wer": "taube",
+     "text": "Bitte sagen Sie es ihm nicht vor neun. Er soll noch eine Nacht Kapitän sein, ohne dass einer daneben steht und misst."
+    }
+   ],
+   "themen": [
+    {
+     "id": "taube_bleiben20",
+     "frage": "Ein Schiff, damit sich nichts mehr bewegt?",
+     "zeilen": [
+      {
+       "wer": "taube",
+       "text": "Wenn Sie es so sagen, klingt es nach einem Denkfehler."
+      },
+      "Er sieht auf das Schlüsselbrett in seinem Musterkoffer. Es hat hundertzwanzig Haken. Keiner davon ist seiner."
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "taube",
+     "text": "Vier Meter zwanzig. Entschuldigung. Das war nicht für Sie."
+    }
+   ],
+   "wenn": [
+    "f_kaeufer20",
+    "!ereignis:gestehen20"
+   ],
+   "id": "taube#3"
+  },
+  {
+   "person": "hedwig",
+   "gruss": [
+    "Frau Sommer hat die Brille aufgesetzt. Sie braucht sie eigentlich nur für Rechnungen."
+   ],
+   "themen": [
+    {
+     "id": "hedwig_oeffnen20",
+     "frage": "Möchten Sie es laut lesen?",
+     "zeilen": [
+      "Das Klebeband geht ganz leicht ab. Fatma nimmt immer das gute. Das Blatt hat oben eine glatte Kante.",
+      {
+       "wer": "hedwig",
+       "text": "„… vom See.“"
+      },
+      "Sie hört auf. Sie holt die obere Hälfte aus der Klarsichthülle und legt beide auf ihren Knien aneinander. Es passt. Es passt so genau, dass man die Stelle nicht mehr findet.",
+      {
+       "wer": "hedwig",
+       "text": "„Treffen wir uns in der Mitte vom See. In der Nacht, in der die Sterne fallen. Ich rudere. Bringen Sie nur eine Decke mit.“"
+      },
+      "Vorn fällt eine Sternschnuppe. Niemand schreibt sie auf. Frau Doktor Pohl hält den Bleistift in der Luft und hört zu.",
+      {
+       "wer": "hedwig",
+       "text": "Und ich hab einen Anwalt genommen."
+      }
+     ],
+     "gibt": [
+      "m_gelesen20"
+     ]
+    },
+    {
+     "id": "hedwig_zeit20",
+     "frage": "Er hat damals gewartet. Bis fünf.",
+     "zeilen": [
+      "Sie sieht nicht dich an. Sie sieht das Bordbuch an, das unter deinem Arm klemmt.",
+      {
+       "wer": "hedwig",
+       "text": "Wie spät ist es jetzt?"
+      },
+      {
+       "wer": "ich",
+       "text": "Zwanzig vor."
+      },
+      "Frau Sommer steht auf. Sie faltet ihre Decke, einmal, zweimal, sehr ordentlich. Dann klemmt sie sie unter den Arm.",
+      {
+       "wer": "hedwig",
+       "text": "Dann hab ich ja noch zwanzig Minuten. Sagen Sie ihm das bitte. Ich … ich rede ja nicht mit."
+      }
+     ],
+     "gibt": [
+      "m_zeit20"
+     ],
+     "wenn": [
+      "m_gelesen20"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "hedwig",
+     "text": "Später. Ich lese."
+    }
+   ],
+   "wenn": [
+    "ereignis:gestehen20",
+    "!ereignis:rudern20"
+   ],
+   "id": "hedwig#3"
+  },
+  {
+   "person": "maike",
+   "gruss": [
+    "Maike hat die Hände in den Ärmeln. „Sie liest“, flüstert sie. „Sie liest wirklich.“"
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "maike",
+     "text": "Jetzt nicht. Jetzt trau ich mich nicht mal zu atmen."
+    }
+   ],
+   "wenn": [
+    "ereignis:gestehen20",
+    "!ereignis:rudern20"
+   ],
+   "id": "maike#3"
+  },
+  {
+   "person": "lorenz",
+   "gruss": [
+    "Lorenz hat gesehen, dass hinten jemand gelesen hat. Er hat das Steuerrad losgelassen. Das macht er sonst nie auf dem Wasser."
+   ],
+   "themen": [
+    {
+     "id": "lorenz_sagen20",
+     "frage": "Frau Sommer lässt fragen, ob es noch vor fünf ist.",
+     "zeilen": [
+      "Er sieht auf die Uhr über dem Kartentisch. Dann nimmt er die Uhr von der Wand und hält sie sich ans Ohr, ob sie auch wirklich geht.",
+      {
+       "wer": "lorenz",
+       "text": "Ja."
+      },
+      "Er geht in die Kombüse. Man hört etwas klirren, ganz hinten auf dem Bord. Er kommt mit zwei Tassen zurück. Kleine blaue Vögel, kein einziger Kratzer.",
+      {
+       "wer": "lorenz",
+       "text": "Ich rudere."
+      }
+     ],
+     "gibt": [
+      "m_rudern20"
+     ],
+     "wenn": [
+      "m_zeit20"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "lorenz",
+     "text": "Gleich."
+    }
+   ],
+   "wenn": [
+    "ereignis:gestehen20",
+    "!ereignis:rudern20"
+   ],
+   "id": "lorenz#3"
+  },
+  {
+   "person": "hedwig",
+   "gruss": [
+    "Sie zeigt mit dem Finger nach oben, ohne dich anzusehen. Das heißt wohl: Da sind die Sterne. Da kannst du hinsehen."
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "hedwig",
+     "text": "Nachher."
+    }
+   ],
+   "wenn": [
+    "ereignis:rudern20",
+    "!ereignis:morgen20"
+   ],
+   "id": "hedwig#4"
+  },
+  {
+   "person": "lorenz",
+   "gruss": [
+    "Lorenz redet. Er redet in ganzen Sätzen. Du gehst rückwärts zur Leiter, so leise du kannst."
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "lorenz",
+     "text": "Kollege. Bitte."
+    }
+   ],
+   "wenn": [
+    "ereignis:rudern20",
+    "!ereignis:morgen20"
+   ],
+   "id": "lorenz#4"
+  },
+  {
+   "person": "fatma",
+   "gruss": [
+    {
+     "wer": "fatma",
+     "text": "Nicht hingucken, Schatz! Er hat gerade etwas gesagt, das länger war als ein Satz."
+    },
+    {
+     "wer": "ich",
+     "text": "Woher weißt du das, wenn du nicht hinguckst?"
+    },
+    {
+     "wer": "fatma",
+     "text": "Ich höre in diese Richtung."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "fatma",
+     "text": "Nach oben, hab ich gesagt."
+    }
+   ],
+   "wenn": [
+    "ereignis:rudern20",
+    "!ereignis:morgen20"
+   ],
+   "id": "fatma#3"
+  },
+  {
+   "person": "walter",
+   "gruss": [
+    {
+     "wer": "walter",
+     "text": "Achtundzwanzig Jahre Laufzeit. Und dann zwanzig Minuten vor Schluss zugestellt. Das ist knapp. Aber es zählt."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "walter",
+     "text": "Nicht jetzt. Ich gucke nach oben."
+    }
+   ],
+   "wenn": [
+    "ereignis:gestehen20",
+    "!ereignis:morgen20"
+   ],
+   "id": "walter#2"
+  },
+  {
+   "person": "taube",
+   "gruss": [
+    {
+     "wer": "taube",
+     "text": "Hören Sie das? Sie lacht. Da drüben. Ich habe in sechshundert Pensionen geschlafen, und ich habe noch nie eine Wirtin so lachen gehört."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "taube",
+     "text": "Morgen. Morgen ist auch noch ein Tag. Das sage ich sonst nie."
+    }
+   ],
+   "wenn": [
+    "ereignis:gestehen20",
+    "!ereignis:morgen20"
+   ],
+   "id": "taube#4"
+  },
+  {
+   "person": "pohl",
+   "gruss": [
+    {
+     "wer": "pohl",
+     "text": "Ich habe eine ausgelassen. Zum ersten Mal seit zweiundzwanzig Jahren. Vier Uhr siebzehn. Sie war bestimmt sehr gut."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "pohl",
+     "text": "Ich zeige gleich allen den Himmel. Legen Sie sich dazu."
+    }
+   ],
+   "wenn": [
+    "ereignis:gestehen20",
+    "!ereignis:morgen20"
+   ],
+   "id": "pohl#3"
+  },
+  {
+   "person": "alma",
+   "gruss": [
+    {
+     "wer": "alma",
+     "text": "Wir haben auch einmal in einem Boot gesessen, Justus und ich. Er hat gerudert. Im Kreis. Er hat es erst nach einer Stunde gemerkt."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "alma",
+     "text": "Pst. Wir schauen doch nach oben."
+    }
+   ],
+   "wenn": [
+    "ereignis:gestehen20",
+    "!ereignis:morgen20"
+   ],
+   "id": "alma#3"
+  },
+  {
+   "person": "justus",
+   "gruss": [
+    {
+     "wer": "justus",
+     "text": "Es war kein Kreis. Es war eine sehr lange Kurve."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "justus",
+     "text": "Ich schaue schon nach oben. Seit Stunden. Mit geschlossenen Augen."
+    }
+   ],
+   "wenn": [
+    "ereignis:gestehen20",
+    "!ereignis:morgen20"
+   ],
+   "id": "justus#3"
+  },
+  {
+   "person": "kraut",
+   "gruss": [
+    "Herr Kraut hat hinter „Kinder ins Bett“ einen Strich gemacht. Es ist kein Haken. Es ist ein Eingeständnis."
+   ],
+   "themen": [
+    {
+     "id": "kraut_liste20",
+     "frage": "Wie viele Leute sind jetzt an Bord?",
+     "zeilen": [
+      {
+       "wer": "kraut",
+       "text": "Zwanzig, solange keiner etwas anderes behauptet. Bitte behaupten Sie nichts anderes."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_decken20"
+     ],
+     "zeilen": [
+      {
+       "wer": "kraut",
+       "text": "Eine Decke für Herrn Knopf? Mit gesticktem Knopf? Das hat uns im Juni eine Frau am Telefon gefragt. Ob der Bär auch friert. Ich dachte, das gehört zum Service."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "kraut",
+     "text": "Kann ich das abhaken? Nein? Dann bitte weiter."
+    }
+   ],
+   "wenn": [
+    "ereignis:minute20",
+    "!ereignis:morgen20"
+   ],
+   "id": "kraut#2"
+  },
+  {
+   "person": "mimi",
+   "gruss": [
+    {
+     "wer": "mimi",
+     "text": "Wir sind noch gar nicht müde. Herr Knopf hat nur die Augen zu, weil er dann besser hört."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "mimi",
+     "text": "Herr Knopf sagt Nein. Aber er sagt danke."
+    }
+   ],
+   "wenn": [
+    "ereignis:minute20",
+    "!ereignis:morgen20"
+   ],
+   "id": "mimi#2"
+  },
+  {
+   "person": "milo",
+   "gruss": [
+    {
+     "wer": "milo",
+     "text": "Ein Schiff, das nicht fährt, ist eigentlich eine Insel. Das zählt dann erst recht nicht als Wasser."
+    }
+   ],
+   "themen": [
+    {
+     "id": "milo_glas_m20",
+     "frage": "Was denkst du über das Glas?",
+     "zeilen": [
+      {
+       "wer": "milo",
+       "text": "Wer klaut und dann danke dranschreibt, der klaut nicht. Der wartet auf was."
+      }
+     ],
+     "wenn": [
+      "ereignis:glas20"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_antwort20"
+     ],
+     "zeilen": [
+      {
+       "wer": "milo",
+       "text": "Sie hat auf was anderes geantwortet als er gefragt hat. Deshalb schreib ich noch nicht. Genau deshalb."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "milo",
+     "text": "Hm. Sagt mir nichts. Aber ich denk drüber nach."
+    }
+   ],
+   "wenn": [
+    "ereignis:minute20",
+    "!ereignis:gestehen20"
+   ],
+   "id": "milo#2"
+  },
+  {
+   "person": "milo",
+   "gruss": [
+    "Milo und Maike lehnen nebeneinander an der Reling. Beide sehen sehr gründlich nach oben."
+   ],
+   "themen": [
+    {
+     "id": "milo_haelfte_m20",
+     "frage": "Worüber redet ihr?",
+     "zeilen": [
+      {
+       "wer": "milo",
+       "text": "Meine Mama hat auch so eine Hälfte. Die unten. Die liegt noch da, wo sie liegt. Sie holt sie dieses Jahr noch, hat sie gesagt. Nicht heute."
+      },
+      {
+       "wer": "maike",
+       "text": "Und du willst fragen, wann."
+      },
+      {
+       "wer": "milo",
+       "text": "Jeden Tag ungefähr."
+      },
+      "Maike reißt ein Stück Klebeband ab und klebt es sich auf den Handrücken. Sie denkt damit nach.",
+      {
+       "wer": "maike",
+       "text": "Frag nicht, wann. Frag, ob du mitkommen darfst. Mich hat das damals keiner gefragt. Ich hätte sofort Ja gesagt."
+      },
+      {
+       "wer": "milo",
+       "text": "Das ist gut. Das schreib ich mir auf. Oben und unten auf denselben Zettel."
+      }
+     ],
+     "gibt": [
+      "m_milo20"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "milo",
+     "text": "Ich guck nach oben. Hat Fatma gesagt."
+    }
+   ],
+   "wenn": [
+    "ereignis:rudern20",
+    "!ereignis:morgen20"
+   ],
+   "id": "milo#3"
+  },
+  {
+   "person": "maike",
+   "gruss": [
+    {
+     "wer": "maike",
+     "text": "Hab ich die Laterne hell genug gemacht? Zu hell? Ich könnte sie noch ein bisschen … Nein. Ich rühr heute nichts mehr an."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "maike",
+     "text": "Leg es irgendwohin. Ich halt gerade die Luft an."
+    }
+   ],
+   "wenn": [
+    "ereignis:rudern20",
+    "!ereignis:morgen20"
+   ],
+   "id": "maike#4"
+  },
+  {
+   "person": "boettcher",
+   "gruss": [
+    {
+     "wer": "boettcher",
+     "text": "Jetzt! Jetzt sitzen zwei! Meine Herren, leise. Nein, leiser. Das ist kein Konzert. Das ist Wetter."
+    },
+    "Fünf Herren singen, so leise, dass man es auch für den See halten könnte."
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "boettcher",
+     "text": "Erst singen. Dann gucken."
+    }
+   ],
+   "wenn": [
+    "ereignis:gestehen20",
+    "!ereignis:morgen20"
+   ],
+   "id": "boettcher#3"
+  },
+  {
+   "person": "tilda",
+   "gruss": [
+    {
+     "wer": "tilda",
+     "text": "Wir haben die ganze Nacht nicht geschlafen. Das ist unser Rekord. Vorher war es bis zehn."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [],
+   "wenn": [
+    "ereignis:morgen20",
+    "!ereignis:steg20"
+   ],
+   "id": "tilda#4"
+  },
+  {
+   "person": "lorenz",
+   "gruss": [
+    "Über dem Steuerrad hängt noch immer das Schild: „Nicht mit dem Kapitän sprechen.“ Frau Sommer steht darunter und spricht mit dem Kapitän."
+   ],
+   "themen": [
+    {
+     "id": "lorenz_wohin20",
+     "frage": "Wohin fahren wir?",
+     "zeilen": [
+      {
+       "wer": "lorenz",
+       "text": "Zwanzig Uhr zehn. Pension Sommer. Letzter Halt."
+      },
+      {
+       "wer": "ich",
+       "text": "Es ist zehn nach sechs. Morgens."
+      },
+      {
+       "wer": "lorenz",
+       "text": "Wir haben ein bisschen Verspätung."
+      }
+     ],
+     "gibt": [
+      "m_wohin20"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "lorenz",
+     "text": "Gleich. Ich muss anlegen. Das hab ich lange nicht gemacht. Nicht da."
+    }
+   ],
+   "wenn": [
+    "ereignis:morgen20",
+    "!ereignis:steg20"
+   ],
+   "id": "lorenz#5"
+  },
+  {
+   "person": "hedwig",
+   "gruss": [
+    {
+     "wer": "hedwig",
+     "text": "Er wollte wissen, ob der Kuchen noch derselbe ist. Achtundzwanzig Jahre, und er fragt nach dem Kuchen!"
+    },
+    {
+     "wer": "ich",
+     "text": "Und? Ist er?"
+    },
+    {
+     "wer": "hedwig",
+     "text": "Besser. Ich hatte ja Zeit."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "hedwig",
+     "text": "Nach dem Frühstück. Alles nach dem Frühstück."
+    }
+   ],
+   "wenn": [
+    "ereignis:morgen20",
+    "!ereignis:steg20"
+   ],
+   "id": "hedwig#5"
+  },
+  {
+   "person": "maike",
+   "gruss": [
+    {
+     "wer": "maike",
+     "text": "Sie haben noch nichts zu mir gesagt. Sie haben mir nur zugenickt. Beide gleichzeitig. Das hab ich noch nie gesehen."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "maike",
+     "text": "Später. Ich roll erst die Kabel auf. Dabei kann ich gut Angst haben."
+    }
+   ],
+   "wenn": [
+    "ereignis:morgen20",
+    "!ereignis:steg20"
+   ],
+   "id": "maike#5"
+  },
+  {
+   "person": "milo",
+   "gruss": [
+    {
+     "wer": "milo",
+     "text": "Lorenz hat gesagt, wenn wir da sind, darf ich sie läuten. Einmal. Ich übe es schon. Ohne anfassen."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "milo",
+     "text": "Ich kann nicht. Ich bin im Dienst."
+    }
+   ],
+   "wenn": [
+    "ereignis:morgen20",
+    "!ereignis:steg20"
+   ],
+   "id": "milo#4"
+  },
+  {
+   "person": "taube",
+   "gruss": [
+    "Herr Taube steht vor dem alten Fahrplan. Er hat das Maßband in der Hand und misst nichts.",
+    {
+     "wer": "taube",
+     "text": "Der Boden zittert. Ganz leicht. Merken Sie das? Ich dachte immer, das wäre auf einem Schiff anders."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "taube",
+     "text": "Um neun. Um neun sage ich es ihm."
+    }
+   ],
+   "wenn": [
+    "ereignis:morgen20",
+    "!ereignis:steg20"
+   ],
+   "id": "taube#5"
+  },
+  {
+   "person": "fatma",
+   "gruss": [
+    {
+     "wer": "fatma",
+     "text": "Hast du geschlafen, Schatz? Ich auch nicht. Schöner Urlaub. Wir haben einen Brief zugestellt."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "fatma",
+     "text": "Erst Kaffee."
+    }
+   ],
+   "wenn": [
+    "ereignis:morgen20",
+    "!ereignis:steg20"
+   ],
+   "id": "fatma#4"
+  },
+  {
+   "person": "walter",
+   "gruss": [
+    {
+     "wer": "walter",
+     "text": "Den Schwan haben wir hinten angebunden. Er darf jetzt mal gezogen werden."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "walter",
+     "text": "Nach dem Frühstück bin ich wieder zuständig."
+    }
+   ],
+   "wenn": [
+    "ereignis:morgen20",
+    "!ereignis:steg20"
+   ],
+   "id": "walter#3"
+  },
+  {
+   "person": "lorenz",
+   "gruss": [
+    "Lorenz steht auf dem Steg und sieht seine eigenen Füße an. Sie stehen auf Holz, das nicht ihm gehört."
+   ],
+   "themen": [
+    {
+     "id": "lorenz_nacht_l20",
+     "frage": "Wie war es? In der Mitte vom See?",
+     "zeilen": [
+      {
+       "wer": "lorenz",
+       "text": "Kalt. Schön. Sie hat gefragt, was ich damals mitgebracht hatte. Ich hab gesagt: Zwei Tassen."
+      },
+      "Er zählt an den Fingern ab, wie viele Sätze das waren. Er wirkt zufrieden."
+     ]
+    },
+    {
+     "id": "lorenz_nein_l20",
+     "frage": "Verkaufst du immer noch?",
+     "zeilen": [
+      {
+       "wer": "lorenz",
+       "text": "Um neun kommt der Käufer. Ich muss ihm was sagen. Ich weiß bloß nicht, was für einer das ist."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "lorenz",
+     "text": "Später. Ich steh hier gerade."
+    }
+   ],
+   "wenn": [
+    "ereignis:steg20",
+    "!raetsel:r_fruehstueck20"
+   ],
+   "id": "lorenz#6"
+  },
+  {
+   "person": "taube",
+   "gruss": [
+    "Herr Taube steht vor dem Schlüsselbrett, wie andere Leute vor einem Gemälde."
+   ],
+   "themen": [
+    {
+     "id": "taube_sagen_t20",
+     "frage": "Wollen Sie es ihm jetzt sagen?",
+     "zeilen": [
+      {
+       "wer": "taube",
+       "text": "Ich habe ein Schiff gekauft, damit sich nichts mehr bewegt. Heute Morgen hat es gezittert. Da ist mir etwas klar geworden."
+      },
+      {
+       "wer": "ich",
+       "text": "Dass Sie kein Schiff wollen?"
+      },
+      {
+       "wer": "taube",
+       "text": "Dass ich einen Haken will."
+      },
+      "Lorenz steht in der Tür. Du weißt nicht, wie lange schon.",
+      {
+       "wer": "lorenz",
+       "text": "Sie sind das?"
+      },
+      {
+       "wer": "taube",
+       "text": "Ich bin das. Es tut mir leid. Ich möchte bitte nicht kaufen."
+      },
+      {
+       "wer": "lorenz",
+       "text": "Ich möchte bitte nicht verkaufen."
+      },
+      "Sie geben sich die Hand darauf. Es ist das kürzeste Geschäft, das ein Notar je umsonst vorbereitet hat.",
+      {
+       "wer": "hedwig",
+       "text": "Die Zwei ist frei! Straßenseite. Sie sehen jeden Morgen Ihr Auto. Es steht dann einfach nur da."
+      },
+      "Herr Taube nimmt den Schlüssel von der Zwei. Er hat hundertzwanzig Anhänger im Koffer. Er braucht sehr lange, um sich einen auszusuchen."
+     ],
+     "gibt": [
+      "m_taube20"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "taube",
+     "text": "Entschuldigung. Ich wohne hier."
+    }
+   ],
+   "wenn": [
+    "ereignis:steg20",
+    "!raetsel:r_fruehstueck20"
+   ],
+   "id": "taube#6"
+  },
+  {
+   "person": "hedwig",
+   "gruss": [
+    "Frau Sommer kocht einundzwanzig Eier in einem Eierkocher für sechs. Sie dirigiert ihn mit einem Löffel."
+   ],
+   "themen": [
+    {
+     "id": "hedwig_kind20",
+     "frage": "Haben Sie schon mit Maike geredet?",
+     "zeilen": [
+      "Sie sieht durch das Küchenfenster in den Garten. Dort hängt jemand sehr sorgfältig zwanzig Decken auf.",
+      {
+       "wer": "hedwig",
+       "text": "Sie wartet, dass ich schimpfe. Seit achtundzwanzig Jahren wartet das Kind, dass ich schimpfe. Und ich hab gedacht, sie ist einfach still."
+      },
+      {
+       "wer": "hedwig",
+       "text": "Beim Frühstück. Da kann sie nicht weglaufen. Da sind Eier."
+      }
+     ],
+     "gibt": [
+      "m_kind20"
+     ]
+    },
+    {
+     "id": "hedwig_stuhl20",
+     "frage": "Der Stuhl am Fenster …",
+     "zeilen": [
+      {
+       "wer": "hedwig",
+       "text": "Der bleibt, wo er ist. Und er bleibt frei."
+      },
+      "Sie nimmt den Deckel vom Eierkocher und setzt ihn wieder auf.",
+      {
+       "wer": "hedwig",
+       "text": "Aber daneben ist Platz. Daneben war eigentlich immer Platz. Ich hab da nur nie einen Stuhl hingestellt."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_streifen20"
+     ],
+     "zeilen": [
+      {
+       "wer": "hedwig",
+       "text": "Elf. In ihrer besten Schrift. Das Ypsilon hat sie nie richtig hingekriegt."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "hedwig",
+     "text": "Auf den Tisch damit. Alles kommt auf den Tisch."
+    }
+   ],
+   "wenn": [
+    "ereignis:steg20",
+    "!raetsel:r_fruehstueck20"
+   ],
+   "id": "hedwig#6"
+  },
+  {
+   "person": "maike",
+   "gruss": [
+    {
+     "wer": "maike",
+     "text": "Ich häng die auf, bis mir was einfällt, das ich sagen kann. Ich hab noch vier Decken."
+    }
+   ],
+   "themen": [
+    {
+     "id": "maike_fertig20",
+     "frage": "Und wenn sie alle hängen?",
+     "zeilen": [
+      {
+       "wer": "maike",
+       "text": "Dann nehm ich sie wieder ab."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "maike",
+     "text": "Halt mal die Klammer. Danke."
+    }
+   ],
+   "wenn": [
+    "ereignis:steg20",
+    "!raetsel:r_fruehstueck20"
+   ],
+   "id": "maike#6"
+  },
+  {
+   "person": "milo",
+   "gruss": [
+    "Milo steht unter dem Apfelbaum und horcht. Es ist ganz still darin.",
+    {
+     "wer": "milo",
+     "text": "Da wohnt die Amsel. Sie singt nicht. Sie guckt nur. Ich glaub, sie hat Ferien."
+    }
+   ],
+   "themen": [
+    {
+     "id": "milo_ferien20",
+     "frage": "Und deine Ferien?",
+     "zeilen": [
+      {
+       "wer": "milo",
+       "text": "Noch zwei Wochen. Dann bin ich in der sieben b, bei Jette. Ich hab sie gefragt, wie die da so sind. Da hat sie ihren Schuh zugemacht. Er war schon zu."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "milo",
+     "text": "Hm. Sagt mir nichts. Aber ich denk drüber nach."
+    }
+   ],
+   "wenn": [
+    "ereignis:steg20",
+    "!raetsel:r_fruehstueck20"
+   ],
+   "id": "milo#5"
+  },
+  {
+   "person": "walter",
+   "gruss": [
+    {
+     "wer": "walter",
+     "text": "Dreiunddreißig Jahre Post, und heute hat mir zum ersten Mal eine Ente hinterhergerufen."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "walter",
+     "text": "Hab ich schon zugestellt. Oder ich stell es nachher zu."
+    }
+   ],
+   "wenn": [
+    "ereignis:steg20",
+    "!raetsel:r_fruehstueck20"
+   ],
+   "id": "walter#4"
+  },
+  {
+   "person": "fatma",
+   "gruss": [
+    {
+     "wer": "fatma",
+     "text": "Riechst du das? Das sind die Eier. Ich hab es dir gesagt. Man hat danach eine Woche lang keine Augen für andere."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "fatma",
+     "text": "Nicht vor dem Ei, Schatz."
+    }
+   ],
+   "wenn": [
+    "ereignis:steg20",
+    "!raetsel:r_fruehstueck20"
+   ],
+   "id": "fatma#5"
+  },
+  {
+   "person": "pohl",
+   "gruss": [
+    "Frau Doktor Pohl steht vor dem Gästebuch. Sie hat fünf Sterne gemalt und denkt nach. Dann malt sie noch einen dazu.",
+    {
+     "wer": "pohl",
+     "text": "Den hatte ich heute Nacht übrig."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "pohl",
+     "text": "Trotz des Vogels. Oder wegen. Ich prüfe das noch."
+    }
+   ],
+   "wenn": [
+    "ereignis:steg20",
+    "!raetsel:r_fruehstueck20"
+   ],
+   "id": "pohl#4"
+  },
+  {
+   "person": "alma",
+   "gruss": [
+    {
+     "wer": "alma",
+     "text": "Wir haben ausgemacht, dass ab heute jeder seinen Schlüssel selbst verliert."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "alma",
+     "text": "Zeigen Sie es Justus. Er hat gerade die Augen auf."
+    }
+   ],
+   "wenn": [
+    "ereignis:steg20",
+    "!raetsel:r_fruehstueck20"
+   ],
+   "id": "alma#4"
+  },
+  {
+   "person": "justus",
+   "gruss": [
+    {
+     "wer": "justus",
+     "text": "Sie hätte für mich gelogen! Nach vierundfünfzig Jahren! Ich bin ganz gerührt. Ich muss mich hinsetzen. Ich schlafe dabei nicht."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "justus",
+     "text": "Sehr schön. Was ist es?"
+    }
+   ],
+   "wenn": [
+    "ereignis:steg20",
+    "!raetsel:r_fruehstueck20"
+   ],
+   "id": "justus#4"
+  },
+  {
+   "person": "kraut",
+   "gruss": [
+    {
+     "wer": "kraut",
+     "text": "Einundzwanzig. Einundzwanzig! Woher kommt der Postbote?"
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "kraut",
+     "text": "Ich schreibe nur noch auf, was schon passiert ist. Dann stimmt es wenigstens."
+    }
+   ],
+   "wenn": [
+    "ereignis:steg20",
+    "!raetsel:r_fruehstueck20"
+   ],
+   "id": "kraut#3"
+  },
+  {
+   "person": "tilda",
+   "gruss": [
+    {
+     "wer": "tilda",
+     "text": "Hier am Steg liegt ganz viel. Achtundzwanzig Jahre hat da keiner geangelt."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [],
+   "wenn": [
+    "ereignis:steg20"
+   ],
+   "id": "tilda#5"
+  },
+  {
+   "person": "ole",
+   "gruss": [
+    {
+     "wer": "ole",
+     "text": "Ich muss nicht. Ich wollte es nur mal sagen."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [],
+   "wenn": [
+    "ereignis:morgen20"
+   ],
+   "id": "ole#3"
+  },
+  {
+   "person": "mimi",
+   "gruss": [
+    "Mimi schläft im Sitzen. Herr Knopf passt auf. Er hat einen kleinen Anker um den Hals."
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [],
+   "wenn": [
+    "ereignis:morgen20"
+   ],
+   "id": "mimi#3"
+  },
+  {
+   "person": "boettcher",
+   "gruss": [
+    {
+     "wer": "boettcher",
+     "text": "Wir sind heiser. Es war das leiseste Konzert unserer Geschichte. Und das beste."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "boettcher",
+     "text": "Dazu später. In Dur."
+    }
+   ],
+   "wenn": [
+    "ereignis:morgen20",
+    "!raetsel:r_fruehstueck20"
+   ],
+   "id": "boettcher#4"
+  },
+  {
+   "person": "walter",
+   "gruss": [
+    {
+     "wer": "walter",
+     "text": "So. Jetzt ist Tag. Jetzt kann man lesen."
+    }
+   ],
+   "themen": [
+    {
+     "id": "walter_eilpost20",
+     "frage": "Die Eilpost für Milo?",
+     "zeilen": [
+      {
+       "wer": "walter",
+       "text": "Komm mit. Ich stell nicht gern allein zu, wenn draußen „Dringend“ draufsteht. Dreimal unterstrichen."
+      }
+     ],
+     "gibt": [
+      "m_eilpost20"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "walter",
+     "text": "Erst der Brief."
+    }
+   ],
+   "wenn": [
+    "ereignis:ei20",
+    "!ereignis:schluss20"
+   ],
+   "id": "walter#5"
+  },
+  {
+   "person": "lorenz",
+   "gruss": [
+    {
+     "wer": "lorenz",
+     "text": "„Seite zwei. Fahrplan. Neu.“"
+    },
+    "Er macht mit dem Bleistift ein Kreuz in die Zeitung. Dann schiebt er sie Hedwig hin. Sie macht noch eins daneben."
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [],
+   "wenn": [
+    "ereignis:ei20"
+   ],
+   "id": "lorenz#7"
+  },
+  {
+   "person": "hedwig",
+   "gruss": [
+    {
+     "wer": "hedwig",
+     "text": "Über das Steggeld reden wir noch."
+    },
+    {
+     "wer": "lorenz",
+     "text": "Treffen wir uns in der Mitte?"
+    },
+    {
+     "wer": "hedwig",
+     "text": "Vom See. Donnerstag."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [],
+   "wenn": [
+    "ereignis:ei20"
+   ],
+   "id": "hedwig#7"
+  },
+  {
+   "person": "maike",
+   "gruss": [
+    {
+     "wer": "maike",
+     "text": "Sie hat gesagt, ich soll den Eierkocher erben. Das ist bei uns so was wie: Ich hab dich lieb."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [],
+   "wenn": [
+    "ereignis:ei20"
+   ],
+   "id": "maike#7"
+  },
+  {
+   "person": "fatma",
+   "gruss": [
+    {
+     "wer": "fatma",
+     "text": "Fünf Minuten zwanzig. Und dann Pause, Schatz. Man muss das Ei in Ruhe lassen. Es ist wie mit Leuten."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [],
+   "wenn": [
+    "ereignis:ei20"
+   ],
+   "id": "fatma#6"
+  },
+  {
+   "person": "taube",
+   "gruss": [
+    {
+     "wer": "taube",
+     "text": "Ich habe einen Anhänger für die Zwei gefunden. Es ist ein Haus. Ich hatte das Muster einunddreißig Jahre im Koffer, und keiner wollte es."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [],
+   "wenn": [
+    "ereignis:ei20"
+   ],
+   "id": "taube#7"
+  },
+  {
+   "person": "pohl",
+   "gruss": [
+    {
+     "wer": "pohl",
+     "text": "Kein Wort zu niemandem. Wenn das herumkommt, kriege ich hier nie wieder ein Zimmer."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [],
+   "wenn": [
+    "ereignis:ei20"
+   ],
+   "id": "pohl#5"
+  },
+  {
+   "person": "boettcher",
+   "gruss": [
+    {
+     "wer": "boettcher",
+     "text": "Wir dürfen wieder reden! Uns fällt nur nichts ein."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [],
+   "wenn": [
+    "ereignis:ei20"
+   ],
+   "id": "boettcher#5"
+  },
+  {
+   "person": "milo",
+   "gruss": [
+    {
+     "wer": "milo",
+     "text": "Die Amsel hat gerade einmal gepiept. Ganz kurz. Ich glaub, sie hat geübt."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [],
+   "wenn": [
+    "ereignis:ei20",
+    "!ereignis:schluss20"
+   ],
+   "id": "milo#6"
+  }
+ ],
+ "raetsel": [
+  {
+   "id": "r_laden20",
+   "art": "zuordnen",
+   "titel": "Es lag einfach bei den Leuten",
+   "text": [
+    "Sechs Sachen, und alle haben schon jemanden. Wem gehört was?"
+   ],
+   "hilfen": [
+    "Farbige Folie steckt man vor Lampen.",
+    "Die Feder hat einmal im Mai gesungen.",
+    "Einer sucht etwas, das er angeblich nicht braucht. Es ist gelb."
+   ],
+   "geloest": [
+    "Mimi bekommt für alles zusammen sechs Knöpfe und eine Tasse Kakao. „Geschlossen“, sagt sie und legt den Bären auf den Tisch.",
+    "Herr Taube steckt sein Maßband so schnell ein, dass es noch einmal herausschnellt. Wozu braucht jemand auf einer Nachtfahrt ein Maßband?"
+   ],
+   "gibt": [
+    "m_laden20"
+   ],
+   "links": [
+    "Eine Stoppuhr, die Zehntel zählt",
+    "Eine Stimmgabel in einem Samtbeutel",
+    "Ein gelbes Maßband, ganz neu",
+    "Rote Folie, in Quadrate geschnitten",
+    "Eine schwarze Feder in Seidenpapier",
+    "Ein Bleistift, an den Haken nicht abgenutzt"
+   ],
+   "rechts": [
+    "Frau Doktor Pohl",
+    "Herr Böttcher",
+    "Herr Taube",
+    "Maike",
+    "Die Winters",
+    "Herr Kraut"
+   ]
+  },
+  {
+   "id": "r_schluessel20",
+   "art": "handgriff",
+   "titel": "Der falsche Schlüssel",
+   "text": [],
+   "hilfen": [
+    "Die Zahl ist winzig. Nimm die Lupe."
+   ],
+   "geloest": [],
+   "szene": {
+    "titel": "Der falsche Schlüssel",
+    "auftrag": "Was erzählt er über den, der ihn hier hineingesteckt hat?",
+    "handgriff": "nahaufnahme",
+    "grund": "metall",
+    "menge": 3,
+    "streu": [
+     "kruemel"
+    ],
+    "funde": [
+     {
+      "was": "schluessel",
+      "x": 36,
+      "y": 34,
+      "gross": 1.8,
+      "sicht": "lupe",
+      "id": "vier20",
+      "name": "Eine abgegriffene Vier",
+      "text": "Messing, runder Griff. Darauf ist eine Vier eingeritzt, von vielen Daumen fast weggerieben. So sieht kein Schlüssel für eine Maschine aus. So sieht ein Zimmer aus."
+     },
+     {
+      "was": "anhaenger",
+      "x": 68,
+      "y": 28,
+      "gross": 1.3,
+      "id": "sonne20",
+      "name": "Eine kleine Sonne",
+      "text": "Der Anhänger ist ganz neu. Hinten klebt noch ein Punkt: „Gratismuster.“"
+     },
+     {
+      "was": "farbstrich",
+      "x": 26,
+      "y": 70,
+      "gross": 1.3,
+      "farbe": "4f8f58",
+      "sicht": "lampe",
+      "id": "gruen20",
+      "name": "Ein grüner Strich",
+      "text": "Farbe, noch ein bisschen weich. Jemand hatte sie an den Fingern. Die Maschine ist auch grün, aber seit zwanzig Jahren trocken."
+     },
+     {
+      "was": "klebeband",
+      "x": 74,
+      "y": 72,
+      "gross": 1.0,
+      "sicht": "lupe",
+      "id": "band_s20",
+      "name": "Ein Fussel Klebeband",
+      "text": "Schwarz, aus Stoff. Maike hat heute das halbe Schiff damit beklebt. Es hängt an jedem Schuh, auch an deinem."
+     }
+    ],
+    "ende": "„So welche hatte sie immer“, sagt Lorenz hinter dir. „Messing, runder Griff. Sie hat gesagt, eckige kneifen in der Tasche.“ Dann merkt er, dass er geredet hat."
+   },
+   "funde": {
+    "vier20": [
+     "f_schluessel20"
+    ],
+    "sonne20": [
+     "m_sonne20"
+    ],
+    "gruen20": [
+     "f_farbe20"
+    ]
+   }
+  },
+  {
+   "id": "r_wo20",
+   "art": "handgriff",
+   "titel": "Sechzig Sekunden",
+   "text": [],
+   "hilfen": [
+    "Lies nach, wann Herr Winter und Herr Taube losgegangen sind."
+   ],
+   "geloest": [],
+   "gibt": [
+    "f_alibi20"
+   ],
+   "szene": {
+    "titel": "Sechzig Sekunden",
+    "auftrag": "Stell alle dorthin, wo sie sagen, dass sie waren.",
+    "handgriff": "tathergang",
+    "figuren": [
+     "lorenz",
+     "alma",
+     "justus",
+     "taube",
+     "pohl",
+     "maike"
+    ],
+    "tuer": "am_niedergang",
+    "plaetze": [
+     {
+      "ort": "am_ersten_liegestuhl",
+      "id": "liege",
+      "name": "Liegestuhl"
+     },
+     {
+      "x": 14.5,
+      "y": 17.5,
+      "id": "planke",
+      "name": "Laufplanke"
+     },
+     {
+      "ort": "am_liegestuhl_pohl",
+      "id": "decken",
+      "name": "Drei Schals"
+     },
+     {
+      "ort": "am_niedergang",
+      "id": "treppe",
+      "name": "Niedergang"
+     },
+     {
+      "x": 24.5,
+      "y": 18.5,
+      "id": "rohr",
+      "name": "Fernrohr"
+     },
+     {
+      "ort": "am_steuerrad_see",
+      "id": "rad",
+      "name": "Steuerrad"
+     }
+    ],
+    "aussagen": [
+     "Lorenz: „An der Reling, beim Fernrohr. Die ganze Minute.“",
+     "Frau Winter: „Im Liegestuhl. Ich bin nicht aufgestanden. In meinem Alter überlegt man sich das vorher.“",
+     "Herr Winter: „Erst neben meiner Frau. Bei fünfzehn bin ich zur Laufplanke, etwas suchen. Bei vierzig stand ich wieder neben ihr.“",
+     "Herr Taube: „Am Niedergang. Bei fünfzehn bin ich hinunter in den Salon. Ich mag es nicht, wenn man den Boden nicht sieht.“",
+     "Frau Doktor Pohl: „Ich lag. Ich liege noch.“",
+     "Maike: „Hinten am Pult. Ich hab gezählt. Hat ja jeder gehört.“"
+    ],
+    "momente": [
+     {
+      "zeit": "0:10",
+      "text": "Alle sehen nach oben.",
+      "loesung": {
+       "lorenz": "rohr",
+       "alma": "liege",
+       "justus": "liege",
+       "taube": "treppe",
+       "pohl": "decken",
+       "maike": "-"
+      },
+      "einwaende": {
+       "lorenz": "Er ging hinaus, bevor das Licht ausging. Das Steuerrad war allein.",
+       "alma": "Sie sagt, sie ist nicht aufgestanden.",
+       "justus": "Losgegangen ist er erst bei fünfzehn.",
+       "taube": "Bei zehn war er noch oben.",
+       "pohl": "Sie lag. Sie liegt noch.",
+       "maike": "Ihre Stimme kam von hinten. Das Lichtpult ist hier nicht im Bild."
+      }
+     },
+     {
+      "zeit": "0:20",
+      "text": "Jemand steigt über Frau Doktor Pohls Füße.",
+      "loesung": {
+       "lorenz": "rohr",
+       "alma": "liege",
+       "justus": "planke",
+       "taube": "-",
+       "pohl": "decken",
+       "maike": "-"
+      },
+      "einwaende": {
+       "lorenz": "Die ganze Minute, sagt er.",
+       "justus": "Er suchte etwas an der Laufplanke.",
+       "taube": "Da war er schon unten im Salon.",
+       "maike": "Bei zwanzig hat sie weitergezählt, hinten, laut und deutlich."
+      }
+     },
+     {
+      "zeit": "0:50",
+      "text": "Dieselbe Person steigt zurück.",
+      "loesung": {
+       "lorenz": "rohr",
+       "alma": "liege",
+       "justus": "liege",
+       "taube": "-",
+       "pohl": "decken",
+       "maike": "-"
+      },
+      "einwaende": {
+       "lorenz": "Er hat sich nicht vom Fleck gerührt.",
+       "justus": "Seit vierzig stand er wieder neben seiner Frau.",
+       "taube": "Er kam erst wieder hoch, als das Licht anging.",
+       "maike": "Bei fünfzig hat sie weitergezählt, hinten, laut und deutlich."
+      }
+     }
+    ],
+    "ende": "Alle stehen dort, wo sie sagen. Und trotzdem geht jemand mitten hindurch. Fünf Leute hast du gesehen, bevor das Licht ausging. Eine Person hast du nur gehört.",
+    "id": "r_wo20"
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_band20",
+   "art": "handgriff",
+   "titel": "Bis sechzig",
+   "text": [],
+   "hilfen": [
+    "Achte auf die Uhr, nicht auf die Zahlen. Einmal knackt es nur."
+   ],
+   "geloest": [
+    "Jetzt hörst du auch den Rest. Hinter den Zahlen singt eine Amsel. Zwei Leute pfeifen die zweite Stimme dazu.",
+    "Frau Sommer hat den Kopf gehoben. „Das bin ja ich“, sagt sie. „Das war im Mai. Sie stand am Küchenfenster und hat gezählt. Ich dachte, das ist fürs Theater.“ Dann sieht sie wieder weg. Aber nicht mehr so gründlich."
+   ],
+   "gibt": [
+    "f_band20"
+   ],
+   "szene": {
+    "titel": "Bis sechzig",
+    "auftrag": "Im Hintergrund tickt eine Küchenuhr. Wo stolpert sie? Setz das fehlende Stück ein.",
+    "handgriff": "tonband",
+    "saetze": [
+     {
+      "name": "Maike",
+      "text": "Licht aus in drei, zwei, eins.",
+      "wer": "maike"
+     },
+     {
+      "name": "Maike",
+      "text": "Eins. Zwei. Drei. Vier. Fünf. Sechs.",
+      "wer": "maike"
+     },
+     {
+      "knackt": true,
+      "name": "Maike",
+      "text": "Vierzehn. Fünfzehn. Sechzehn. Siebzehn.",
+      "wer": "maike"
+     },
+     {
+      "name": "Maike",
+      "text": "Neunundzwanzig. Dreißig. Einunddreißig.",
+      "wer": "maike"
+     },
+     {
+      "schnitt": true,
+      "name": "Maike",
+      "text": "Sechsunddreißig. Siebenunddreißig.",
+      "wer": "maike"
+     },
+     {
+      "name": "Maike",
+      "text": "Achtunddreißig. Neununddreißig. Vierzig.",
+      "wer": "maike"
+     },
+     {
+      "name": "Maike",
+      "text": "Achtundfünfzig. Neunundfünfzig. Sechzig.",
+      "wer": "maike"
+     }
+    ],
+    "schnipsel": [
+     {
+      "nach": 4,
+      "name": "Das Stück mit dem Klappern",
+      "text": "Maike? Mit wem redest du denn? Die Eier sind fertig!",
+      "wer": "hedwig"
+     },
+     {
+      "name": "Ein Stück mit Husten",
+      "text": "Einundvierzig. Nein. Noch mal von vorn.",
+      "wer": "maike",
+      "warum": "Da tickt keine Küchenuhr. Da rauscht eine Heizung. Das ist ein anderer Tag."
+     },
+     {
+      "name": "Ein gepfiffenes Stück",
+      "text": "Justus, nicht so laut. Das ist ihre Stelle.",
+      "wer": "alma",
+      "warum": "Das kommt viel früher am Morgen. Da ist von Eiern noch keine Rede."
+     }
+    ],
+    "id": "r_band20",
+    "kapitel": "geschichte_20"
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_tilda20",
+   "art": "handgriff",
+   "titel": "Richtige Fragen",
+   "text": [],
+   "hilfen": [
+    "Zwei Fragen in einem Satz sind erlaubt, wenn sie gut sind."
+   ],
+   "geloest": [],
+   "gibt": [
+    "f_glas20"
+   ],
+   "szene": {
+    "titel": "Richtige Fragen",
+    "auftrag": "Frag genau. Sie antwortet genau.",
+    "handgriff": "befragen",
+    "person": "tilda",
+    "schritte": [
+     {
+      "art": "ton",
+      "miene": "ruhig",
+      "text": "Eine Frage nach der anderen. Ole führt eine Strichliste.",
+      "antworten": [
+       {
+        "gut": 2,
+        "miene": "freundlich",
+        "text": "Habt ihr heute etwas hochgezogen, das nicht in eurem Eimer ist?",
+        "antwort": "Ja."
+       },
+       {
+        "gut": 1,
+        "miene": "ruhig",
+        "text": "Gibt es etwas Neues?",
+        "antwort": "Ole musste mal."
+       },
+       {
+        "gut": 0,
+        "miene": "misstrauisch",
+        "text": "Habt ihr etwas angestellt?",
+        "antwort": "Nein. Das war eine schlechte Frage."
+       }
+      ]
+     },
+     {
+      "art": "ton",
+      "miene": "freundlich",
+      "text": "Jetzt kannst du es schon besser. Noch eine.",
+      "antworten": [
+       {
+        "gut": 2,
+        "miene": "ruhig",
+        "text": "Was war es, und wo ist es jetzt?",
+        "antwort": "Das sind zwei Fragen. Ein Marmeladenglas. Und da, wo es vorher war."
+       },
+       {
+        "gut": 1,
+        "miene": "ruhig",
+        "text": "War es groß?",
+        "antwort": "Mittel."
+       },
+       {
+        "gut": 0,
+        "miene": "misstrauisch",
+        "text": "Darf ich mal eure Eltern sprechen?",
+        "antwort": "Papa hat eine Liste. Stell dich hinten an."
+       }
+      ]
+     },
+     {
+      "art": "schweigen",
+      "miene": "misstrauisch",
+      "sekunden": 7,
+      "text": "Drin hat es geklappert. Aufgemacht haben wir es nicht. Auf dem Deckel stand nämlich …",
+      "zeilen": [
+       "Ole tritt von einem Bein auf das andere.",
+       "Im Eimer klappert die halbe Pfanne.",
+       "Tilda prüft, ob du noch zuhörst."
+      ],
+      "antwort": "Du fragst, was auf dem Deckel stand. „Das wollte ich gerade sagen“, sagt Tilda streng und fängt noch einmal an.",
+      "satz": "… bitte bis Sonnenaufgang dranlassen. Danke. Da stand bitte und danke!"
+     }
+    ],
+    "satz": "Also haben wir es wieder reingelassen. Bei bitte und danke kann man nichts machen."
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_magnet20",
+   "art": "handgriff",
+   "titel": "Metall ist scheu",
+   "text": [],
+   "hilfen": [
+    "Das Glas hängt an einer Schnur, rechts von der Mitte. Es liegt nicht auf dem Grund."
+   ],
+   "geloest": [
+    "Auf dem Glas klebt ein Etikett in einer runden Schrift: „Pflaume, Pension Sommer.“ Pflaumen sind keine drin."
+   ],
+   "szene": {
+    "titel": "Metall ist scheu",
+    "auftrag": "Hol das Glas mit dem Magneten nach oben. Langsam.",
+    "handgriff": "magnet",
+    "funde": [
+     {
+      "id": "glas20",
+      "was": "einmachglas",
+      "x": 70,
+      "tief": 62,
+      "schwer": 2,
+      "muss": true,
+      "text": "Da ist es. Der Deckel ist aus Blech, und darunter klappert es."
+     },
+     {
+      "id": "loeffel20",
+      "was": "loeffel",
+      "x": 18,
+      "tief": 95,
+      "schwer": 1,
+      "text": "Ein Löffel. Tilda legt ihn zu dem anderen. „Bald können wir aufdecken“, sagt sie."
+     },
+     {
+      "id": "pfanne20",
+      "was": "halbe_pfanne",
+      "x": 42,
+      "tief": 95,
+      "schwer": 3,
+      "text": "Tilda sagt erst gar nichts. Dann holt sie die halbe Pfanne aus dem Eimer. „Die andere Hälfte“, flüstert sie."
+     }
+    ]
+   },
+   "funde": {
+    "pfanne20": [
+     "m_pfanne20"
+    ]
+   }
+  },
+  {
+   "id": "r_antwort20",
+   "art": "handgriff",
+   "titel": "Zehn Schnipsel in einer Keksdose",
+   "text": [],
+   "hilfen": [],
+   "geloest": [],
+   "gibt": [
+    "f_antwort20"
+   ],
+   "szene": {
+    "titel": "Zehn Schnipsel in einer Keksdose",
+    "auftrag": "Setz den Brief zusammen.",
+    "handgriff": "brief",
+    "teile": 10,
+    "rand": "gerissen",
+    "schrift": "hand",
+    "papier": "f3ead2",
+    "text": "Herr Abt,\nin der Mitte?\nNie im Leben.\nDas Ganze\noder gar nichts.",
+    "gruss": "Hedwig Sommer",
+    "stellen": [
+     {
+      "id": "ganze20",
+      "name": "Das Ganze",
+      "text": "Sie meinte die Rechnung. Aber das steht nirgends. Es steht nur da: Das Ganze.",
+      "worte": "Das Ganze"
+     }
+    ],
+    "ende": "Du liest es zweimal. Als Antwort auf ein Angebot ist es stur. Als Antwort auf eine Einladung ist es etwas ganz anderes. Es kommt darauf an, was er sie gefragt hat."
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_sterne20",
+   "art": "handgriff",
+   "titel": "Wo ist Süden?",
+   "text": [],
+   "hilfen": [
+    "Verlängere die Hinterräder vom Wagen fünfmal nach oben."
+   ],
+   "geloest": [
+    "„Im Liegen ist links und rechts vertauscht“, sagt Frau Doktor Pohl. „Beim Himmel wie bei den Menschen. Suchen Sie das Gegenüber vom Polarstern.“"
+   ],
+   "gibt": [
+    "f_sueden20"
+   ],
+   "szene": {
+    "titel": "Wo ist Süden?",
+    "auftrag": "Der Kompass zeigt auf Tilda. Frag den Himmel.",
+    "handgriff": "sterne",
+    "nord": 45,
+    "schritte": [
+     {
+      "bild": "wagen",
+      "name": "Der Große Wagen",
+      "text": "„Vier Räder, eine Deichsel, kein Fahrer“, sagt Frau Doktor Pohl. „Und trotzdem jede Nacht pünktlich.“"
+     },
+     {
+      "pol": true,
+      "name": "Der Polarstern",
+      "text": "„Die beiden hinteren Räder zeigen auf ihn. Alle anderen laufen im Kreis. Er bleibt, wo er ist. Den mag ich am liebsten.“"
+     },
+     {
+      "richtung": "sued",
+      "name": "Süden",
+      "text": "Norden ist da, wo der Polarstern steht. Süden ist genau dahinter, wenn man sich umdreht. Also hinten, auf der Steuerbordseite. Da ist es stockfinster."
+     }
+    ]
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_tisch20",
+   "art": "handgriff",
+   "titel": "Für zwei gedeckt",
+   "text": [],
+   "hilfen": [
+    "Unter den Lampenschirm fällt kein Licht. Nimm deine eigene Lampe."
+   ],
+   "geloest": [],
+   "gibt": [
+    "f_tisch20"
+   ],
+   "szene": {
+    "titel": "Für zwei gedeckt",
+    "auftrag": "Wer hat hier gedeckt? Der Tisch verrät es.",
+    "handgriff": "nahaufnahme",
+    "grund": "leinen",
+    "menge": 4,
+    "streu": [
+     "kruemel",
+     "samen"
+    ],
+    "funde": [
+     {
+      "was": "tasse",
+      "x": 30,
+      "y": 36,
+      "gross": 1.4,
+      "id": "tasse20",
+      "name": "Eine Tasse mit einem Namen",
+      "text": "„Pension Sommer“, steht unten auf dem Boden. Daneben steht noch eine. Sie sind so hingestellt, dass man sich ansehen muss."
+     },
+     {
+      "was": "klebeband",
+      "x": 80,
+      "y": 24,
+      "gross": 1.3,
+      "sicht": "lupe",
+      "id": "klebe20",
+      "name": "Das Tuch ist festgeklebt",
+      "text": "Schwarzes Band aus Stoff, mit den Zähnen abgerissen. Das macht hier an Bord nur eine."
+     },
+     {
+      "was": "gluehbirne",
+      "x": 66,
+      "y": 60,
+      "gross": 1.2,
+      "sicht": "lampe",
+      "id": "birne20",
+      "name": "Eine Ersatzbirne",
+      "text": "In Seidenpapier, für alle Fälle. Wer eine Ersatzbirne mitnimmt, hat schon einmal erlebt, wie im schönsten Moment das Licht ausgeht."
+     },
+     {
+      "was": "anhaenger",
+      "x": 24,
+      "y": 74,
+      "gross": 1.2,
+      "sicht": "lupe",
+      "id": "schild20",
+      "name": "Ein Schild an der Laterne",
+      "text": "„Stadttheater, Beleuchtung, Nummer sieben. Bitte zurück.“ Da steht auch bitte."
+     }
+    ],
+    "ende": "Zwei Stühle stehen am Tisch. Der eine ist vom Schiff, der andere aus dem Garten der Pension. Auf keinem davon hat jemals jemand Bestimmtes gesessen."
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_lieder20",
+   "art": "zuordnen",
+   "titel": "Kein Wort gesagt",
+   "text": [
+    "Du fragst. Sie singen. Welches Lied ist die Antwort worauf?"
+   ],
+   "hilfen": [
+    "Nur eine an Bord geht den ganzen Abend mit Lampen herum.",
+    "Königskinder kommen meistens zu zweit."
+   ],
+   "geloest": [
+    "Nach dem letzten Lied wischt sich Herr Böttcher die Stirn. „Das war das Lauteste, was wir je nicht gesagt haben“, flüstert er."
+   ],
+   "gibt": [
+    "f_lieder20"
+   ],
+   "links": [
+    "Für wie viele Leute ist der Tisch?",
+    "Wie sollen die beiden dorthin kommen?",
+    "Warum ausgerechnet heute Nacht?",
+    "Wer hat Sie zum Singen bestellt?",
+    "Und warum sagen Sie mir das nicht einfach?"
+   ],
+   "rechts": [
+    "„Es waren zwei Königskinder“",
+    "„Jetzt fahrn wir übern See“",
+    "„Weißt du, wie viel Sternlein stehen“",
+    "„Ich geh mit meiner Laterne“",
+    "„Die Gedanken sind frei“"
+   ]
+  },
+  {
+   "id": "r_taube20",
+   "titel": "Was Herr Taube misst",
+   "text": [
+    "Bleib in Deckung, bis die beiden fertig sind. Oder die drei, wenn man Herrn Knopf mitzählt."
+   ],
+   "hilfen": [
+    "Das Klavier ist breit genug für dich. Der Musterkoffer auch, wenn du dich klein machst."
+   ],
+   "geloest": [
+    "Das Maßband schnurrt zurück. Sehr lange sagt niemand etwas. Dann bekommt Mimi einen kleinen Anker für Herrn Knopf. „Damit er dableibt“, sagt Herr Taube."
+   ],
+   "gibt": [
+    "f_kaeufer20"
+   ],
+   "gang": {
+    "art": "belauschen",
+    "ort": "am_zweiten_salontisch",
+    "leute": [
+     "taube",
+     "mimi"
+    ],
+    "schwer": "leicht",
+    "ich": "am_bordklavier",
+    "saetze": [
+     {
+      "wer": "mimi",
+      "text": "Was machst du da?"
+     },
+     {
+      "wer": "taube",
+      "text": "Ich messe, ob ein Bett hineinpasst."
+     },
+     {
+      "wer": "mimi",
+      "text": "Für wen?"
+     },
+     {
+      "wer": "taube",
+      "text": "Für mich. Aber das weiß noch keiner."
+     },
+     {
+      "wer": "mimi",
+      "text": "Herr Knopf weiß es jetzt."
+     },
+     {
+      "wer": "taube",
+      "text": "Einunddreißig Jahre, Herr Knopf. Jeden Abend ein anderes Bett. Ich habe alles gespart und mir ein Schiff gekauft."
+     },
+     {
+      "wer": "mimi",
+      "text": "Damit du wegfahren kannst?"
+     },
+     {
+      "wer": "taube",
+      "text": "Damit ich dableiben kann. Es soll sich nie wieder etwas bewegen."
+     },
+     {
+      "wer": "mimi",
+      "text": "Herr Knopf sagt, ein Schiff bewegt sich aber immer ein bisschen."
+     }
+    ]
+   },
+   "art": "schleichen",
+   "entdeckt": [
+    {
+     "wer": "mimi",
+     "text": "Da ist einer hinter dem Klavier! Spielst du mit?"
+    },
+    "Herr Taube misst sehr schnell die Tischkante. Du gehst noch einmal hinaus und kommst leiser wieder."
+   ]
+  },
+  {
+   "id": "r_maike20",
+   "art": "handgriff",
+   "titel": "Nicht vorher, hat sie gesagt",
+   "text": [],
+   "hilfen": [],
+   "geloest": [],
+   "gibt": [
+    "f_gestaendnis20",
+    "f_streifen20"
+   ],
+   "szene": {
+    "titel": "Nicht vorher, hat sie gesagt",
+    "auftrag": "Sieh ihr zu, während sie redet.",
+    "handgriff": "befragen",
+    "person": "maike",
+    "schritte": [
+     {
+      "art": "ton",
+      "miene": "erschrocken",
+      "text": "Du weißt es. Das sieht man. Du hast dich hingesetzt, ohne was zu fragen.",
+      "antworten": [
+       {
+        "gut": 2,
+        "miene": "traurig",
+        "text": "Ich weiß, was unten steht. Du kennst es schon länger.",
+        "antwort": "Seit achtundzwanzig Jahren. Ich kann es singen, wenn du willst."
+       },
+       {
+        "gut": 1,
+        "miene": "ruhig",
+        "text": "Die Amsel hat dich verraten.",
+        "antwort": "Die Amsel! Ich hab extra gewartet, bis der Eierkocher still war. An die Amsel hab ich nicht gedacht."
+       },
+       {
+        "gut": 0,
+        "miene": "misstrauisch",
+        "text": "Du hast den Schlüssel gestohlen.",
+        "antwort": "Geliehen. Mit Zettel. Da steht sogar danke drauf."
+       }
+      ]
+     },
+     {
+      "art": "gesicht",
+      "saetze": [
+       {
+        "miene": "freundlich",
+        "text": "Die zwanzig Decken hab ich alle selbst gewaschen."
+       },
+       {
+        "miene": "ruhig",
+        "text": "Das Boot hab ich nachts gestrichen, drei Nächte lang."
+       },
+       {
+        "miene": "ruhig",
+        "verrat": "traurig",
+        "text": "Mama wäre sowieso nicht hingegangen."
+       },
+       {
+        "miene": "freundlich",
+        "text": "Und Walter hat drei Stunden gestrampelt und kein Wort gefragt."
+       }
+      ],
+      "antwort": "Doch. Sie wär hingegangen. Sie hat an dem Abend zwei Decken gelüftet, noch bevor die Post kam. Einfach so. Ich hab das gesehen."
+     },
+     {
+      "art": "ton",
+      "miene": "traurig",
+      "text": "Es ging gar nicht um ihn. Es ging um den Stuhl.",
+      "antworten": [
+       {
+        "gut": 2,
+        "miene": "traurig",
+        "text": "Erzähl mir von dem Stuhl.",
+        "antwort": "Der steht am Fenster. Da hat Papa immer die Zeitung gelesen. Laut, damit wir auch was davon haben."
+       },
+       {
+        "gut": 1,
+        "miene": "ruhig",
+        "text": "Der im Frühstücksraum?",
+        "antwort": "Ja. Auf den setzt sich keiner. Das steht nirgends. Das weiß man."
+       },
+       {
+        "gut": 0,
+        "miene": "erschrocken",
+        "text": "Wegen eines Stuhls haben die beiden so lange nicht geredet?",
+        "antwort": "Ja. Sag es ruhig so. Ich sag es mir auch immer so."
+       }
+      ]
+     },
+     {
+      "art": "schweigen",
+      "miene": "traurig",
+      "sekunden": 9,
+      "text": "Ich hab’s ihr jedes Jahr sagen wollen. Und jedes Jahr war es …",
+      "zeilen": [
+       "Über euch fällt eine sehr lange. Vier von fünf, würde Frau Doktor Pohl sagen.",
+       "Maike klebt sich einen Streifen Klebeband auf das Knie und zieht ihn wieder ab.",
+       "Hinten auf der Bank hustet ihre Mutter. Maike dreht sich sofort um."
+      ],
+      "antwort": "Du sagst schnell, dass sie ja erst elf war. „Das sagen dann alle“, meint sie und sieht wieder aufs Wasser. Dann fängt sie noch einmal an.",
+      "satz": "… ein Jahr mehr."
+     }
+    ],
+    "satz": "Sie holt etwas aus der Brusttasche. Es ist in Klebeband eingeschlagen, damit es nicht nass wird. „Das kam vor sieben Jahren mit der Post“, sagt sie. „Ohne Absender. Da stand mein Name drauf. Ich hatte vergessen, dass ich mich jemals getraut hab, den zu sagen.“"
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_himmel20",
+   "art": "handgriff",
+   "titel": "Alle sehen nach oben",
+   "text": [],
+   "hilfen": [
+    "Der Schwan fliegt die Milchstraße entlang. Die Leier steht gleich daneben und hat den hellsten Stern."
+   ],
+   "geloest": [
+    "„Dort noch nicht“, sagt Frau Doktor Pohl. „Die Sonne kommt aus dem Osten. Darauf ist seit Langem Verlass.“"
+   ],
+   "szene": {
+    "titel": "Alle sehen nach oben",
+    "auftrag": "Zeig ihnen Bilder. Und dann die Stelle, an der es hell wird.",
+    "handgriff": "sterne",
+    "nord": 45,
+    "schritte": [
+     {
+      "bild": "schwan",
+      "name": "Der Schwan",
+      "text": "„Wie meiner“, sagt Walter. „Nur dass der da oben nicht quietscht.“"
+     },
+     {
+      "bild": "leier",
+      "name": "Die Leier",
+      "text": "„Eine Leier!“, sagt Herr Taube. „Klein, aber alles dran. Das gäbe einen schönen Anhänger.“"
+     },
+     {
+      "bild": "kassiopeia",
+      "name": "Die Kassiopeia",
+      "text": "„Das ist ein W“, sagt Milo. „Oder ein M. Kommt drauf an, wo man liegt.“ Maike sieht es sehr lange an."
+     },
+     {
+      "richtung": "ost",
+      "name": "Osten",
+      "text": "Da, wo der Himmel aussieht, als hätte jemand den letzten Regler ein kleines Stück nach oben geschoben."
+     }
+    ]
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_fruehstueck20",
+   "art": "handgriff",
+   "titel": "Daneben ist Platz",
+   "text": [],
+   "hilfen": [
+    "Fang am Fenster an. Links und rechts vom freien Stuhl sind die Plätze schon vergeben."
+   ],
+   "geloest": [],
+   "szene": {
+    "titel": "Daneben ist Platz",
+    "auftrag": "Neun Leute, zehn Stühle. Und einer bleibt frei.",
+    "handgriff": "tischordnung",
+    "oben": 4,
+    "unten": 4,
+    "links": 1,
+    "rechts": 1,
+    "gaeste": [
+     {
+      "id": "stuhl",
+      "name": "Papas Stuhl"
+     },
+     {
+      "id": "hedwig"
+     },
+     {
+      "id": "lorenz"
+     },
+     {
+      "id": "maike"
+     },
+     {
+      "id": "milo"
+     },
+     {
+      "id": "walter"
+     },
+     {
+      "id": "fatma"
+     },
+     {
+      "id": "taube"
+     },
+     {
+      "id": "pohl"
+     },
+     {
+      "id": "du"
+     }
+    ],
+    "marken": [
+     {
+      "id": "fenster",
+      "name": "Fenster",
+      "bei": [
+       9
+      ]
+     },
+     {
+      "id": "kueche",
+      "name": "Küche",
+      "bei": [
+       4
+      ]
+     },
+     {
+      "id": "see",
+      "name": "Seeseite",
+      "bei": [
+       0,
+       1,
+       2,
+       3
+      ]
+     }
+    ],
+    "regeln": [
+     {
+      "art": "bei",
+      "wer": [
+       "stuhl",
+       "fenster"
+      ],
+      "text": "Der Stuhl bleibt am Fenster. Und er bleibt frei."
+     },
+     {
+      "art": "neben",
+      "wer": [
+       "lorenz",
+       "stuhl"
+      ],
+      "text": "„Daneben ist Platz“, sagt Hedwig zu Lorenz."
+     },
+     {
+      "art": "bei",
+      "wer": [
+       "lorenz",
+       "see"
+      ],
+      "text": "Lorenz will das Schiff hinter sich wissen."
+     },
+     {
+      "art": "neben",
+      "wer": [
+       "maike",
+       "stuhl"
+      ],
+      "text": "Auf der anderen Seite sitzt Maike. Da saß sie immer."
+     },
+     {
+      "art": "bei",
+      "wer": [
+       "hedwig",
+       "kueche"
+      ],
+      "text": "Hedwig muss zur Küche. Die Eier!"
+     },
+     {
+      "art": "neben",
+      "wer": [
+       "milo",
+       "maike"
+      ],
+      "text": "Milo will neben Maike. Sie reden noch."
+     },
+     {
+      "art": "gegenueber",
+      "wer": [
+       "walter",
+       "milo"
+      ],
+      "text": "Walter will Milo ansehen. Er hat Post für ihn."
+     },
+     {
+      "art": "neben",
+      "wer": [
+       "du",
+       "milo"
+      ],
+      "text": "Du sitzt neben Milo. Das sagt er so."
+     },
+     {
+      "art": "gegenueber",
+      "wer": [
+       "taube",
+       "du"
+      ],
+      "text": "Herr Taube will dich ansehen. Es geht um einen Anker."
+     },
+     {
+      "art": "neben",
+      "wer": [
+       "fatma",
+       "hedwig"
+      ],
+      "text": "Fatma will neben Hedwig. Es geht um ein Rezept."
+     },
+     {
+      "art": "nicht",
+      "wer": [
+       "pohl",
+       "taube"
+      ],
+      "text": "Bloß nicht neben den Koffer, sagt Frau Doktor Pohl. Er klappert."
+     }
+    ],
+    "loesung": {
+     "stuhl": 9,
+     "hedwig": 4,
+     "lorenz": 0,
+     "maike": 8,
+     "milo": 7,
+     "walter": 1,
+     "fatma": 3,
+     "taube": 2,
+     "pohl": 5,
+     "du": 6
+    }
+   },
+   "funde": {}
+  }
+ ],
+ "schluesse": [
+  {
+   "aus": [
+    "f_alma20",
+    "f_justus20"
+   ],
+   "zeilen": [
+    "Jeder glaubt, es war der andere. Und jeder nimmt es auf sich. Das ist die netteste Lüge, die du seit Langem gehört hast. Zweimal."
+   ],
+   "gibt": [
+    "f_beide20"
+   ]
+  },
+  {
+   "aus": [
+    "f_antwort20",
+    "f_ganz20"
+   ],
+   "zeilen": [
+    "Er fragt nach einer Nacht. Sie antwortet auf eine Rechnung. Beide Antworten passen, und keine davon stimmt. Das ist das Gemeine an halben Sätzen: Sie passen fast überall."
+   ],
+   "gibt": [
+    "f_vorbei20"
+   ]
+  },
+  {
+   "aus": [
+    "f_ganz20",
+    "f_tisch20"
+   ],
+   "zeilen": [
+    "„In der Mitte vom See.“ Da liegt die Insel. „In der Nacht, in der die Sterne fallen.“ Das ist heute. „Nur eine Decke.“ Sie liegt in der Truhe. Jemand hat die untere Hälfte nachgebaut, Wort für Wort."
+   ],
+   "gibt": [
+    "f_wort20"
+   ]
+  },
+  {
+   "aus": [
+    "f_wort20",
+    "f_band20"
+   ],
+   "zeilen": [
+    "Klebeband, mit den Zähnen abgerissen. Ein grüner Daumen. Eine Laterne aus dem Theater. Eine Stimme, die im Mai schon wusste, was im August passiert. Und ein Kind, das vor achtundzwanzig Jahren elf war und die Post geholt hat."
+   ],
+   "gibt": [
+    "f_maike20"
+   ]
+  }
+ ],
+ "ziele": [
+  {
+   "id": "z_fatma20",
+   "text": "Fatma steht auf dem Sonnendeck und winkt mit einem Stück Pflaumenkuchen.",
+   "hilfen": [
+    "Du bist gerade erst an Bord gekommen. Sie ist nur ein paar Schritte weiter."
+   ],
+   "fertig": [
+    "f_umschlag20"
+   ]
+  },
+  {
+   "id": "z_hedwig20",
+   "text": "Der Umschlag gehört Hedwig Sommer. Sie sitzt ganz hinten.",
+   "hilfen": [
+    "Geh durch die Pforte in der Reling auf das Achterdeck."
+   ],
+   "wenn": [
+    "f_umschlag20"
+   ],
+   "fertig": [
+    "f_haelfte20"
+   ]
+  },
+  {
+   "id": "z_runde20",
+   "text": "Sie redet nicht mit. Dreh eine Runde und sieh nach, wer es tut.",
+   "hilfen": [
+    "Maike steht am Lichtpult, Frau Doktor Pohl liegt auf dem Sonnendeck. Der Kapitän ist im Ruderhaus, dort gibt es zwei Dinge zu fragen.",
+    "Der Salon liegt unter Deck. Dort hängt der alte Fahrplan, und Mimi hat einen Laden aufgemacht."
+   ],
+   "wenn": [
+    "f_haelfte20"
+   ],
+   "fertig": [
+    "f_verkauf20",
+    "m_lorenz20",
+    "f_fahrplan20",
+    "raetsel:r_laden20",
+    "gruss:pohl",
+    "gruss:maike"
+   ]
+  },
+  {
+   "id": "z_schluessel20",
+   "text": "Wessen Schlüssel ist das? Sieh ihn dir am Pult genau an.",
+   "hilfen": [
+    "Das Pult ist im Ruderhaus, gleich neben dem Steuerrad."
+   ],
+   "wenn": [
+    "ereignis:minute20"
+   ],
+   "fertig": [
+    "raetsel:r_schluessel20"
+   ]
+  },
+  {
+   "id": "z_winters20",
+   "text": "Zimmer vier haben die Winters. Frag beide, und zwar einzeln.",
+   "hilfen": [
+    "Sie sind auf dem Sonnendeck. Danach leg ihre beiden Aussagen im Notizbuch nebeneinander."
+   ],
+   "wenn": [
+    "f_schluessel20"
+   ],
+   "fertig": [
+    "f_beide20"
+   ]
+  },
+  {
+   "id": "z_ring20",
+   "text": "Wer hatte den Schlüssel von Zimmer vier zuletzt?",
+   "hilfen": [
+    "Sag einem der beiden Winters, was der andere gesagt hat. Danach führt die Spur zu einem Koffer im Salon."
+   ],
+   "wenn": [
+    "f_beide20"
+   ],
+   "fertig": [
+    "f_pult20"
+   ]
+  },
+  {
+   "id": "z_pohl20",
+   "text": "Jemand hat in der dunklen Minute jede Sekunde mitgeschrieben.",
+   "hilfen": [
+    "Frau Doktor Pohl liegt immer noch auf dem Sonnendeck."
+   ],
+   "wenn": [
+    "ereignis:minute20"
+   ],
+   "fertig": [
+    "f_schritte20"
+   ]
+  },
+  {
+   "id": "z_wo20",
+   "text": "Stell die dunkle Minute auf dem Sonnendeck nach.",
+   "hilfen": [
+    "Stell dich mitten auf das Deck, zwischen die Liegestühle."
+   ],
+   "wenn": [
+    "f_schritte20"
+   ],
+   "fertig": [
+    "raetsel:r_wo20"
+   ]
+  },
+  {
+   "id": "z_band20",
+   "text": "Eine Stimme ist kein Alibi. Sieh dir das Lichtpult an.",
+   "hilfen": [
+    "Es steht hinten auf dem Achterdeck. Maike ist gerade vorn am Bug."
+   ],
+   "wenn": [
+    "raetsel:r_wo20"
+   ],
+   "fertig": [
+    "raetsel:r_band20"
+   ]
+  },
+  {
+   "id": "z_decken20",
+   "text": "Es wird kühl an Deck. Such Decken für alle.",
+   "hilfen": [
+    "Hinten auf dem Achterdeck stehen zwei Truhen, links an der Wand."
+   ],
+   "wenn": [
+    "ereignis:minute20"
+   ],
+   "fertig": [
+    "f_decken20"
+   ]
+  },
+  {
+   "id": "z_kinder20",
+   "text": "Zwei Leute an Bord sehen den ganzen Abend ins Wasser.",
+   "hilfen": [
+    "Tilda und Ole angeln am Heck. Sie antworten genau auf das, was man sie fragt."
+   ],
+   "wenn": [
+    "ereignis:minute20"
+   ],
+   "fertig": [
+    "f_glas20"
+   ]
+  },
+  {
+   "id": "z_magnet20",
+   "text": "Leih dir Tildas Magneten und hol das Glas herauf.",
+   "hilfen": [
+    "Der Poller am Heck ist jetzt dein Platz."
+   ],
+   "wenn": [
+    "f_glas20"
+   ],
+   "fertig": [
+    "raetsel:r_magnet20"
+   ]
+  },
+  {
+   "id": "z_kajuete20",
+   "text": "Lorenz sagt, in der Kajüte steht eine Keksdose. Vielleicht mit Ersatzschlüssel.",
+   "hilfen": [
+    "Die Kajüte liegt unter Deck, zwischen Maschine und Kombüse. Sieh dir das Regal und die Koje an."
+   ],
+   "wenn": [
+    "m_dose20"
+   ],
+   "fertig": [
+    "f_bordbuch20",
+    "raetsel:r_antwort20"
+   ]
+  },
+  {
+   "id": "z_ganz20",
+   "text": "Was hat Lorenz damals wirklich geschrieben? Er weiß es noch.",
+   "hilfen": [
+    "Er steht im Ruderhaus. Frag ihn nach dem ganzen Brief."
+   ],
+   "wenn": [
+    "f_antwort20"
+   ],
+   "fertig": [
+    "f_ganz20"
+   ]
+  },
+  {
+   "id": "z_karte20",
+   "text": "Warum genau hier? Sieh nach, wo das Schiff steht.",
+   "hilfen": [
+    "Die Seekarte liegt im Ruderhaus auf dem Tisch. Für die Himmelsrichtung brauchst du die Sterne. Frau Doktor Pohl hat neben sich einen Liegestuhl frei."
+   ],
+   "wenn": [
+    "ereignis:glas20"
+   ],
+   "fertig": [
+    "raetsel:r_sterne20"
+   ]
+  },
+  {
+   "id": "z_unten20",
+   "text": "Hinten an Steuerbord ist es dunkel. An welchem Regler könnte das liegen?",
+   "hilfen": [
+    "Auf Maikes Lichtpult gab es einen, der zu keiner Lampe gehörte."
+   ],
+   "wenn": [
+    "raetsel:r_sterne20"
+   ],
+   "fertig": [
+    "f_insel20"
+   ]
+  },
+  {
+   "id": "z_insel20",
+   "text": "Rudere hinüber und sieh nach, für wen da gedeckt ist.",
+   "hilfen": [
+    "Das Boot liegt am Heck, hinter der Bootspforte. Von dort führt eine Leiter auf die Badeinsel."
+   ],
+   "wenn": [
+    "ereignis:boot20"
+   ],
+   "fertig": [
+    "raetsel:r_tisch20"
+   ]
+  },
+  {
+   "id": "z_lieder20",
+   "text": "Der Liederkranz weiß etwas und darf es nicht sagen. Von Singen war keine Rede.",
+   "hilfen": [
+    "Die fünf Herren sitzen vorn am Bug. Ihre Notenmappe liegt gleich daneben."
+   ],
+   "wenn": [
+    "ereignis:boot20"
+   ],
+   "fertig": [
+    "raetsel:r_lieder20"
+   ]
+  },
+  {
+   "id": "z_messen20",
+   "text": "Im Salon rollt jemand ein Maßband aus. Nachts, wenn keiner fragt.",
+   "hilfen": [
+    "Hinter dem Klavier sieht dich keiner."
+   ],
+   "wenn": [
+    "ereignis:glas20",
+    "f_pult20"
+   ],
+   "fertig": [
+    "f_kaeufer20"
+   ]
+  },
+  {
+   "id": "z_wort20",
+   "text": "In der Mitte vom See. Eine Decke. Das hast du heute schon einmal gehört.",
+   "hilfen": [
+    "Leg im Notizbuch nebeneinander, was Lorenz geschrieben hat und was auf der Insel steht."
+   ],
+   "wenn": [
+    "raetsel:r_tisch20",
+    "f_ganz20"
+   ],
+   "fertig": [
+    "f_wort20"
+   ]
+  },
+  {
+   "id": "z_wer20",
+   "text": "Wer kennt die untere Hälfte und hat heute Nacht nur aus dem Lautsprecher gesprochen?",
+   "hilfen": [
+    "Leg den nachgebauten Brief neben die Stimme vom Band."
+   ],
+   "wenn": [
+    "f_wort20"
+   ],
+   "fertig": [
+    "f_maike20"
+   ]
+  },
+  {
+   "id": "z_maike20",
+   "text": "Jetzt weißt du alles. Fast. Setz dich zu Maike an den Bug.",
+   "hilfen": [
+    "Neben ihr auf der Bugbank ist ein Platz frei."
+   ],
+   "wenn": [
+    "f_maike20",
+    "f_pult20",
+    "f_kaeufer20",
+    "f_decken20",
+    "f_bordbuch20",
+    "raetsel:r_lieder20"
+   ],
+   "fertig": [
+    "raetsel:r_maike20"
+   ]
+  },
+  {
+   "id": "z_lesen20",
+   "text": "Frau Sommer hält den Umschlag in der Hand. Bleib bei ihr.",
+   "hilfen": [
+    "Sie sitzt auf der Heckbank."
+   ],
+   "wenn": [
+    "ereignis:gestehen20"
+   ],
+   "fertig": [
+    "m_zeit20"
+   ]
+  },
+  {
+   "id": "z_sagen20",
+   "text": "Zwanzig Minuten. Lauf zum Ruderhaus und sag es Lorenz.",
+   "hilfen": [
+    "Er steht am Steuerrad, wie immer."
+   ],
+   "wenn": [
+    "m_zeit20"
+   ],
+   "fertig": [
+    "ereignis:rudern20"
+   ]
+  },
+  {
+   "id": "z_himmel20",
+   "text": "Halte alle an Bord beschäftigt. Frau Doktor Pohl hat dafür einen ganzen Himmel.",
+   "hilfen": [
+    "Der freie Liegestuhl neben ihr. Im August stehen Schwan und Leier hoch oben."
+   ],
+   "wenn": [
+    "ereignis:rudern20"
+   ],
+   "fertig": [
+    "raetsel:r_himmel20"
+   ]
+  },
+  {
+   "id": "z_wohin20",
+   "text": "Die Maschine läuft. Frag Lorenz, wohin die Reise geht.",
+   "hilfen": [
+    "Im Ruderhaus stehen jetzt zwei."
+   ],
+   "wenn": [
+    "ereignis:morgen20"
+   ],
+   "fertig": [
+    "ereignis:steg20"
+   ]
+  },
+  {
+   "id": "z_land20",
+   "text": "Bis sieben ist noch viel zu tun. Sieh dich an Land um.",
+   "hilfen": [
+    "Am Steg steht noch ein Schild. In der Diele hängt ein leerer Haken, und davor steht Herr Taube.",
+    "Hedwig ist in der Küche der Pension. Maike hängt im Garten die Decken auf."
+   ],
+   "wenn": [
+    "ereignis:steg20"
+   ],
+   "fertig": [
+    "griff:schild20.lineal20",
+    "griff:brett20.haken20",
+    "thema:taube_sagen_t20",
+    "thema:hedwig_kind20"
+   ]
+  },
+  {
+   "id": "z_tisch20",
+   "text": "Es ist sieben. Einer muss sagen, wer wo sitzt.",
+   "hilfen": [
+    "Der große Tisch steht im Frühstücksraum am Fenster."
+   ],
+   "wenn": [
+    "m_schild20",
+    "m_haken20",
+    "m_taube20",
+    "m_kind20"
+   ],
+   "fertig": [
+    "raetsel:r_fruehstueck20"
+   ]
+  },
+  {
+   "id": "z_ende20",
+   "text": "Walter hat noch einen Brief. Er ist nach dem Frühstück wieder zuständig.",
+   "hilfen": [
+    "Er sitzt hinten im Frühstücksraum und hat die Mütze schon wieder auf."
+   ],
+   "wenn": [
+    "ereignis:ei20"
+   ],
+   "fertig": [
+    "ereignis:schluss20"
+   ]
+  }
+ ],
+ "dinge": [
+  {
+   "id": "heckring",
+   "zeilen": [
+    "„Geduld“, steht auf dem Ring. Darunter hat jemand mit Filzstift geschrieben: „Bitte erst rufen, dann werfen.“"
+   ]
+  },
+  {
+   "id": "kissenkiste",
+   "zeilen": [
+    "Vierzig Kissen, alle verschieden. Man merkt, dass hier über Jahre vergessen wurde, was andere Leute Sofakissen nennen."
+   ]
+  },
+  {
+   "id": "flaggenschrank",
+   "zeilen": [
+    "Sechsundzwanzig Flaggen, sauber gefaltet. Nur eine liegt obenauf, zerknittert vom vielen Hinsehen. Sie bedeutet: „Ich möchte mit Ihnen in Verbindung treten.“"
+   ]
+  },
+  {
+   "id": "bordfunk",
+   "zeilen": [
+    "Das Funkgerät rauscht freundlich. Die Hafenmeisterei meldet sich mit einem Band: „Wir sind ab sechs Uhr für Sie da. Bitte sinken Sie nicht vorher.“"
+   ]
+  },
+  {
+   "id": "tassenbord_schiff",
+   "zeilen": [
+    "Sechzig Tassen an sechzig Haken. Zwei haben ein anderes Muster, kleine blaue Vögel. Sie hängen ganz hinten und sind die einzigen ohne Kratzer."
+   ]
+  },
+  {
+   "id": "salonklavier",
+   "zeilen": [
+    "Der Deckel ist zu. Darauf steht: „Nur bei Windstille.“ Heute dürfte man."
+   ]
+  },
+  {
+   "id": "bugkiste",
+   "zeilen": [
+    "Schwimmwesten, nach Größe sortiert. Die kleinste ist so klein, dass nur ein Bär hineinpasst. Es klebt auch ein Schild daran: „Herr Knopf.“"
+   ]
+  },
+  {
+   "id": "ankerwinde",
+   "zeilen": [
+    "Der Anker hat Rost an den Schultern. Lorenz hat ihm einen Topflappen umgebunden, damit es nachts nicht klappert."
+   ]
+  },
+  {
+   "id": "schiffsdiesel",
+   "zeilen": [
+    "Der Diesel ist noch warm. Auf dem grünen Lack steht ein Name, sehr klein und sehr ordentlich. Er heißt „Herr Müller“."
+   ]
+  },
+  {
+   "id": "maschinenwerkbank",
+   "zeilen": [
+    "Jede Schraube liegt in einer eigenen Marmeladendose. Auf den Deckeln steht: „Erdbeere“, „Kirsche“, „Passt nirgends“."
+   ]
+  }
+ ],
+ "ereignisse": [
+  {
+   "id": "minute20",
+   "zeilen": [
+    "Um elf stehen alle an Deck. Lorenz nimmt den Hebel zurück. Die Maschine schnauft noch zweimal, dann ist sie still. Er geht hinaus an die Reling, wie jedes Jahr.",
+    "Es gibt keinen Wind und keine Welle. Der See liegt da wie etwas, das jemand glatt gestrichen hat.",
+    "„Licht aus in drei, zwei, eins“, sagt Maikes Stimme aus dem Lautsprecher. Dann ist alles weg. Das Schiff, die Leute, die eigenen Hände.",
+    "Und nach und nach kommt etwas anderes. Sterne, oben. Und unten noch einmal.",
+    "Die Stimme zählt, ganz ruhig. Bei neun fällt der erste. Zwanzig Leute sagen gleichzeitig „Oh“. Herr Knopf auch, sagt Mimi später.",
+    "Irgendwo knarrt eine Planke. „Achtundfünfzig. Neunundfünfzig. Sechzig.“ Die Lampions gehen an, einer nach dem anderen, wie Leute, die sich recken.",
+    "Lorenz geht zurück ans Pult und dreht den Schlüssel. Er dreht ihn noch einmal. Er dreht ihn andersherum.",
+    {
+     "wer": "lorenz",
+     "text": "Das ist nicht mein Schlüssel."
+    },
+    "Es wird sehr still. Auf einem Schiff mitten auf dem See hört man Stille besonders gut. Dann fangen fünf Herren an zu summen.",
+    {
+     "wer": "fatma",
+     "text": "Wir haben Urlaub. Hab ich das laut genug gesagt, Schatz?"
+    }
+   ],
+   "wenn": [
+    "f_haelfte20",
+    "f_verkauf20",
+    "m_lorenz20",
+    "f_fahrplan20",
+    "raetsel:r_laden20",
+    "gruss:pohl",
+    "gruss:maike"
+   ],
+   "gibt": [
+    "f_minute20"
+   ],
+   "titel": "Die dunkle Minute",
+   "zeit": "nacht",
+   "zu": "an_der_ruderhaustuer",
+   "personen": {
+    "lorenz": [
+     30.5,
+     20.5
+    ],
+    "hedwig": "auf_der_heckbank",
+    "maike": "an_der_bugbank_oben",
+    "taube": [
+     30.5,
+     25.5
+    ],
+    "pohl": "am_liegestuhl_pohl",
+    "alma": "am_ersten_liegestuhl",
+    "justus": [
+     13.5,
+     20.5
+    ],
+    "kraut": [
+     21.5,
+     24.5
+    ],
+    "tilda": "am_angelplatz",
+    "ole": [
+     6.5,
+     25.5
+    ],
+    "mimi": [
+     30.5,
+     27.5
+    ],
+    "boettcher": "an_der_bugbank",
+    "fatma": [
+     22.5,
+     27.5
+    ],
+    "milo": [
+     24.5,
+     19.5
+    ]
+   }
+  },
+  {
+   "id": "glas20",
+   "zeilen": [
+    "Im Glas liegt der echte Schlüssel, in ein Geschirrtuch gewickelt, damit er nicht friert. Ein grüner Daumen hat den Deckel zugedrückt.",
+    "Du könntest ihn jetzt nach vorn bringen. In zwanzig Minuten wärt ihr alle zu Hause.",
+    {
+     "wer": "milo",
+     "text": "Aber da steht bitte."
+    }
+   ],
+   "wenn": [
+    "raetsel:r_magnet20"
+   ],
+   "gibt": [
+    "f_echter20"
+   ],
+   "titel": "Bitte und danke",
+   "zu": "heckmitte",
+   "wahl": {
+    "frage": "Was machst du mit dem Schlüssel?",
+    "optionen": [
+     {
+      "id": "gleich20",
+      "text": "Lorenz soll ihn haben. Es ist sein Schiff.",
+      "zeilen": [
+       "Lorenz sieht den Schlüssel an. Dann liest er den Deckel, zweimal. Dann steckt er den Schlüssel ein. Nicht ins Pult, in die Brusttasche.",
+       {
+        "wer": "lorenz",
+        "text": "Wer bitte schreibt, hat einen Grund. Sonnenaufgang ist um sechs. Das halten wir aus."
+       }
+      ],
+      "gibt": [
+       "g_zb_schluessel_gleich"
+      ]
+     },
+     {
+      "id": "morgen20w",
+      "text": "Er bleibt, wo er war. Bis Sonnenaufgang.",
+      "zeilen": [
+       "Du schraubst den Deckel zu und lässt das Glas wieder hinunter. Tilda macht den Knoten. Sie nickt dir zu, wie einem Kollegen.",
+       "Lorenz steht plötzlich hinter euch. Er hat alles gesehen.",
+       {
+        "wer": "lorenz",
+        "text": "Hängt er gut?"
+       },
+       {
+        "wer": "ich",
+        "text": "Er hängt gut."
+       },
+       {
+        "wer": "lorenz",
+        "text": "Dann ist ja gut."
+       }
+      ],
+      "gibt": [
+       "g_zb_schluessel_morgen"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "boot20",
+   "zeilen": [
+    "„Ein Boot zu Wasser lassen“, liest Herr Kraut vor. „Punkt elf. Den habe ich zum Spaß hingeschrieben.“",
+    "Man braucht dazu zwei Leute. Der Liederkranz kommt zu fünft und fragt nicht, wohin die Fahrt geht. Er fragt es so auffällig nicht, dass du es dir merkst.",
+    "Die Plane fliegt zur Seite. Das Boot ist grün. Es ist sehr grün. Es ist so grün, dass Herr Böttcher seine Hand ansieht und dann an seiner Jacke abwischt.",
+    {
+     "wer": "kraut",
+     "text": "Ein Haken! Ich habe einen Haken gemacht!"
+    },
+    {
+     "wer": "milo",
+     "text": "Ich halte so lange die Laterne. Ein Ruderboot ist nämlich auf dem Wasser. Richtig drauf."
+    }
+   ],
+   "wenn": [
+    "f_insel20"
+   ],
+   "titel": "Punkt elf der Liste",
+   "zu": "an_der_bootspforte"
+  },
+  {
+   "id": "walter20",
+   "zeilen": [
+    "Aus dem Dunkeln kommt ein Schwan. Er quietscht. Er kommt sehr langsam und sehr gerade auf dich zu, und auf seinem Rücken sitzt jemand mit Mütze.",
+    {
+     "wer": "walter",
+     "text": "Moin. Ist das hier in der Mitte vom See?"
+    },
+    {
+     "wer": "ich",
+     "text": "Walter. Es ist ein Uhr nachts."
+    },
+    {
+     "wer": "walter",
+     "text": "Eben. Eilpost."
+    },
+    "Damit seid ihr einundzwanzig. Herr Kraut wird seine Liste ändern müssen."
+   ],
+   "wenn": [
+    "raetsel:r_tisch20"
+   ],
+   "titel": "Post",
+   "zu": "an_der_inselkiste",
+   "personen": {
+    "walter": "auf_der_badeinsel"
+   }
+  },
+  {
+   "id": "gestehen20",
+   "zeilen": [
+    "Vom Bug bis zum Heck sind es auf der „Geduld“ zweiunddreißig Schritte. Maike geht die ersten zweiundzwanzig ganz normal.",
+    "Dann bleibt sie stehen. Ihre Mutter sitzt auf der Bank und sieht aufs Wasser, zu dem gelben Licht hinüber. Es ist kurz nach vier.",
+    {
+     "wer": "maike",
+     "text": "Soll ich es zuerst sagen? Oder soll sie zuerst lesen?"
+    }
+   ],
+   "wenn": [
+    "raetsel:r_maike20"
+   ],
+   "titel": "Zehn Schritte",
+   "zu": "heckmitte",
+   "wahl": {
+    "frage": "Was kommt zuerst?",
+    "optionen": [
+     {
+      "id": "maike20w",
+      "text": "Sag du es ihr. Der Brief läuft nicht weg.",
+      "zeilen": [
+       {
+        "wer": "maike",
+        "text": "Mama. Ich hab damals die Post geholt."
+       },
+       {
+        "wer": "hedwig",
+        "text": "Du hast jeden Tag die Post geholt."
+       },
+       {
+        "wer": "maike",
+        "text": "Der Brief war zu Ende, als du ihn bekommen hast. Vorher war er nicht zu Ende."
+       },
+       "Frau Sommer sagt lange nichts. Dann hält sie dir die Hand hin, mit der Fläche nach oben. Sie will den Umschlag."
+      ],
+      "gibt": [
+       "g_zb_maike_sagt"
+      ]
+     },
+     {
+      "id": "brief20w",
+      "text": "Lass sie erst lesen. Und setz dich daneben.",
+      "zeilen": [
+       "Maike setzt sich auf die Bank, ganz an den Rand. Du legst den Umschlag auf die Handtasche. Diesmal schiebt Frau Sommer ihn nicht zurück.",
+       {
+        "wer": "hedwig",
+        "text": "Du bist ja ganz kalt, Kind."
+       },
+       "Sie legt ihrer Tochter die halbe Decke um. Ohne Protest. Dann nimmt sie den Umschlag in die Hand."
+      ],
+      "gibt": [
+       "g_zb_brief_sagt"
+      ]
+     }
+    ]
+   },
+   "personen": {
+    "maike": "an_der_heckreling",
+    "hedwig": "auf_der_heckbank",
+    "lorenz": [
+     30.5,
+     20.5
+    ],
+    "milo": "an_der_schiffsglocke",
+    "walter": "vordeckmitte",
+    "fatma": [
+     19.5,
+     20.5
+    ],
+    "taube": "an_der_ruderhaustuer",
+    "kraut": [
+     14.5,
+     18.5
+    ],
+    "mimi": "an_der_laufplanke_see",
+    "tilda": [
+     22.5,
+     19.5
+    ],
+    "ole": [
+     22.5,
+     20.5
+    ]
+   }
+  },
+  {
+   "id": "rudern20",
+   "zeilen": [
+    "An der Bootspforte stehen sie sich gegenüber. Es ist ein schmales Schiff. Weiter weg als achtzig Zentimeter ging es nicht.",
+    {
+     "wer": "lorenz",
+     "text": "Schöner Abend."
+    },
+    {
+     "wer": "hedwig",
+     "text": "Es ist fast fünf Uhr morgens."
+    },
+    {
+     "wer": "lorenz",
+     "text": "Ja."
+    },
+    "Er hält ihr die Hand hin, wegen der Leiter. Sie nimmt sie, wegen der Leiter. Unten sind sie schon lange, da hat noch keiner losgelassen.",
+    "Dann hört man Riemen im Wasser. Sehr gleichmäßig. So rudert einer, der das achtundzwanzig Jahre lang im Kopf geübt hat.",
+    {
+     "wer": "fatma",
+     "text": "So. Und jetzt gucken alle nach oben. Alle! Wer nach hinten guckt, kriegt keinen Kuchen."
+    }
+   ],
+   "wenn": [
+    "m_rudern20"
+   ],
+   "titel": "Ich rudere",
+   "zu": "sonnendeckmitte",
+   "personen": {
+    "lorenz": [
+     12.5,
+     35.5
+    ],
+    "hedwig": [
+     10.5,
+     35.5
+    ],
+    "maike": [
+     15.5,
+     20.5
+    ],
+    "fatma": [
+     19.5,
+     20.5
+    ],
+    "walter": [
+     21.5,
+     19.5
+    ],
+    "taube": [
+     24.5,
+     19.5
+    ],
+    "kraut": [
+     14.5,
+     18.5
+    ],
+    "mimi": "an_der_laufplanke_see",
+    "tilda": [
+     22.5,
+     19.5
+    ],
+    "ole": [
+     22.5,
+     20.5
+    ],
+    "milo": [
+     16.5,
+     20.5
+    ],
+    "boettcher": "an_der_bugbank"
+   }
+  },
+  {
+   "id": "morgen20",
+   "zeilen": [
+    "Um sechs ist die Sonne da. Sie kommt über das Ufer wie jemand, der nur mal nachsehen will, ob alle noch leben.",
+    "Das Ruderboot legt am Heck an. Zwei Leute steigen aus und tragen zusammen eine Decke. Man kann eine Decke auch allein tragen. Keiner sagt etwas dazu.",
+    "Tilda sieht auf den Sonnenaufgang, dann auf den Deckel vom Marmeladenglas. „Ab jetzt darf man“, sagt sie.",
+    "Der richtige Schlüssel passt sofort. Herr Müller hustet zweimal, schüttelt sich und läuft. Fünf Herren in dunkelroten Jacken klatschen für einen Diesel."
+   ],
+   "wenn": [
+    "raetsel:r_himmel20"
+   ],
+   "titel": "Sonnenaufgang",
+   "zeit": "tag",
+   "zu": "vordeckmitte",
+   "personen": {
+    "lorenz": "am_steuerrad_see",
+    "hedwig": [
+     30.5,
+     20.5
+    ],
+    "maike": "an_der_bugbank_oben",
+    "fatma": "an_der_kuchentheke",
+    "walter": "am_ersten_salontisch",
+    "taube": "am_alten_fahrplan",
+    "kraut": [
+     14.5,
+     18.5
+    ],
+    "mimi": "an_der_laufplanke_see",
+    "tilda": [
+     22.5,
+     19.5
+    ],
+    "ole": [
+     22.5,
+     20.5
+    ],
+    "milo": "an_der_schiffsglocke",
+    "pohl": "am_liegestuhl_pohl",
+    "alma": "am_ersten_liegestuhl",
+    "justus": [
+     13.5,
+     20.5
+    ],
+    "boettcher": "an_der_bugbank"
+   }
+  },
+  {
+   "id": "steg20",
+   "zeilen": [
+    "Der Steg der Pension Sommer ist kurz und schief. Am Ende steht das Schild: „Anlegen verboten. Gemeint ist die ‚Geduld‘.“ Die „Geduld“ fährt genau darauf zu.",
+    "Lorenz nimmt den Hebel zurück. Niemand redet. Es sind noch zwei Meter, noch einer, noch eine Handbreit. Dann macht es leise „tock“.",
+    "Milo läutet die Glocke. Einmal. Man hört, dass er zwei Wochen lang daran denken wird.",
+    {
+     "wer": "hedwig",
+     "text": "Na also. Zwanzig nach sechs. Frühstück gibt es um sieben. Und wehe, einer sagt, er hat keinen Hunger."
+    }
+   ],
+   "wenn": [
+    "m_wohin20"
+   ],
+   "titel": "Letzter Halt",
+   "zu": "auf_dem_steg",
+   "personen": {
+    "lorenz": [
+     16.5,
+     14.5
+    ],
+    "hedwig": "am_pensionsherd",
+    "maike": "an_der_waescheleine",
+    "fatma": "am_buffet_see",
+    "walter": "am_gartentisch",
+    "taube": [
+     20.5,
+     4.5
+    ],
+    "kraut": [
+     26.5,
+     11.5
+    ],
+    "mimi": "an_der_uferbank",
+    "tilda": [
+     27.5,
+     9.5
+    ],
+    "ole": [
+     29.5,
+     10.5
+    ],
+    "milo": "unter_dem_apfelbaum",
+    "pohl": "am_gaestebuch",
+    "alma": "am_bett_vier",
+    "justus": "am_fenster_vier",
+    "boettcher": [
+     18.5,
+     10.5
+    ]
+   }
+  },
+  {
+   "id": "ei20",
+   "zeilen": [
+    "Es ist genau so, wie Fatma gesagt hat. Man sieht das Ei an und versteht, was man bisher für ein Ei gehalten hat.",
+    "Hedwig setzt sich als Letzte. Sie stellt Maike ein Ei hin. Maike sieht das Ei an, als wäre es ein Zeugnis.",
+    {
+     "wer": "maike",
+     "text": "Mama, ich …"
+    },
+    {
+     "wer": "hedwig",
+     "text": "Du warst elf. Du hattest Angst um einen Stuhl. Und ich war sechsunddreißig und hab wegen eines halben Satzes einen Anwalt genommen. Sag mal ehrlich: Wer war hier das Kind?"
+    },
+    "Maike lacht. Es klingt, als hätte es achtundzwanzig Jahre lang in einem Schrank gehangen und passte noch.",
+    "Lorenz sitzt neben dem Stuhl am Fenster. Neben, nicht darauf. Er rückt ihn ein kleines Stück zurecht, damit die Sonne daraufscheint. Dann schlägt er die Zeitung auf.",
+    {
+     "wer": "lorenz",
+     "text": "„Wetter. Windstill.“"
+    },
+    "Er liest laut. Damit die anderen auch was davon haben."
+   ],
+   "wenn": [
+    "raetsel:r_fruehstueck20"
+   ],
+   "titel": "Das Ei",
+   "zu": "mitten_im_fruehstueck",
+   "personen": {
+    "lorenz": [
+     3.5,
+     4.5
+    ],
+    "hedwig": [
+     7.5,
+     4.5
+    ],
+    "maike": [
+     3.5,
+     5.5
+    ],
+    "fatma": [
+     6.5,
+     4.5
+    ],
+    "walter": [
+     8.5,
+     4.5
+    ],
+    "taube": [
+     9.5,
+     4.5
+    ],
+    "pohl": [
+     6.5,
+     5.5
+    ],
+    "milo": "unter_dem_apfelbaum"
+   }
+  },
+  {
+   "id": "schluss20",
+   "zeilen": [
+    "Milo macht den Brief auf, vorsichtig, an der Seite, wo er zugeklebt ist. Er liest zuerst, was ganz unten steht. Dann alles von vorn.",
+    {
+     "wer": "milo",
+     "text": "Von Jette. „Du kommst zu uns in die sieben b. Da gibt es etwas, das wissen alle. Und keiner sagt es. Ich auch nicht. Wir haben abgestimmt.“"
+    },
+    {
+     "wer": "ich",
+     "text": "Und was ist es?"
+    },
+    "Er dreht den Brief um. Hinten steht nichts. Er hält ihn gegen die Sonne.",
+    {
+     "wer": "milo",
+     "text": "„Ich wollte nur, dass du weißt, dass es was gibt. Frag nicht. Bring Kuchen mit.“"
+    },
+    "Er faltet den Brief zusammen, einmal, ganz gerade. Oben und unten liegen genau aufeinander.",
+    {
+     "wer": "milo",
+     "text": "Zwei Wochen noch."
+    },
+    "Über euch, im Apfelbaum, sitzt eine Amsel und sagt nichts. Es ist August. Sie muss auch nicht."
+   ],
+   "wenn": [
+    "m_eilpost20"
+   ],
+   "titel": "Dringend, dreimal unterstrichen",
+   "zu": "unter_dem_apfelbaum"
+  }
+ ]
+}

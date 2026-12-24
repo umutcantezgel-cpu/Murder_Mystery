@@ -247,6 +247,25 @@ final Map<String, Fundstueck> _akten = {
       s.kreis(Offset(s.z.zwischen(-3, 3), s.z.zwischen(-1.7, 1.7)), s.z.zwischen(0.06, 0.18), const Color(0xEEF4F1E8));
     }
   }),
+  // Eine Bratpfanne, in der Mitte durchgebrochen. Der Stiel ist noch dran.
+  'halbe_pfanne': Fundstueck(40, 26, (s) {
+    final f = s.wahl(const Color(0xFF3A3B3E));
+    s.koerper(eckPfad(const Offset(-12, 0), 15, 3.2, 1.5), ton(f, 0.08), h: 1.0, glanz: 0.35);
+    s.kreis(const Offset(-17.6, 0), 0.7, const Color(0xCC10151A));
+    Path haelfte(double r, double kante) {
+      final p = Path()..moveTo(6 + kante, -r)..arcToPoint(Offset(6 + kante, r), radius: Radius.circular(r), clockwise: false);
+      for (final (x, y) in const [(7.4, 0.7), (5.4, 0.42), (8.0, 0.16), (5.6, -0.12), (7.6, -0.4), (5.2, -0.72)]) {
+        p.lineTo(x + kante, y * r);
+      }
+      return p..close();
+    }
+    s.koerper(haelfte(12, 0), f, h: 1.5, glanz: 0.35, kante: 0.3);
+    s.koerper(haelfte(10, -0.2), ton(f, -0.3), h: 0, glanz: 0.2, tief: 0.35);
+    s.linie(haelfte(10, -0.2), ton(f, 0.35), 0.16);
+    for (var i = 0; i < 16; i++) {
+      s.kreis(Offset(s.z.zwischen(-2.5, 4.5), s.z.zwischen(-7, 7)), s.z.zwischen(0.2, 0.75), const Color(0x558A4F2C));
+    }
+  }, deckt: true),
   'topfdeckel': Fundstueck(36, 36, (s) {
     final f = s.wahl(_kupfer);
     s.metall(kreisPfad(Offset.zero, 17.6), f, h: 1.6);

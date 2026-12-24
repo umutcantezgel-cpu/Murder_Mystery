@@ -1,0 +1,2684 @@
+// Zweites Buch, achter Monat. Eine Augustnacht auf dem See, ein Schlüssel, der nicht passt, und ein Brief, der mitten in der Mitte aufhört.
+@kapitel minuten=125 start=an_der_laufplanke_see zeit=abend trocken akte=see ende=ereignis:schluss20 verborgen=fruehstueck,pensionskueche,diele,zimmer_vier,garten_see,steg:ereignis:steg20;ruderboot,badeinsel:ereignis:boot20;tretschwan:ereignis:walter20
+# Windstille
+= Dead Calm
+* Zwanzig Leute auf einem Schiff, mitten auf dem See. Und der Schlüssel der Maschine ist weg.
+= Twenty people on a ship in the middle of a lake. And the key to the engine is gone.
+
+@vorspann
+Der August riecht nach Sonnencreme und fremden Handtüchern. Fatma hängt ein Schild an die Tür der Detektei. „Sind auf dem Wasser“, steht darauf.
+= August smells of sun cream and other people’s towels. Fatma hangs a sign on the agency door. “Gone out on the water,” it says.
+„Heute arbeiten wir nicht“, sagt sie. Dann drückt sie dir einen zugeklebten Umschlag in die Hand. So lange hat das gehalten.
+= “We are not working today,” she says. Then she presses a sealed envelope into your hand. That’s how long that lasted.
+Das Schiff heißt „Geduld“. Es fährt um halb zehn abends los, in der Nacht, in der die Sterne fallen. Auf der Fahrkarte steht: „Rückkehr gegen Mitternacht.“
+= The ship is called the “Patience”. She sails at half past nine in the evening, on the night when the stars fall. On the ticket it says: “Back by midnight, more or less.”
+Das mit gegen Mitternacht stimmt. Es ist sogar ziemlich weit dagegen.
+= The more or less is correct. It is more. It is quite a lot more.
+
+@abspann
+Vom Zug aus sieht man den See noch einmal. Die „Geduld“ ist ein weißer Punkt. Der Punkt steht still, genau dort, wo ein Steg ist.
+= From the train you see the lake one more time. The “Patience” is a white dot. The dot isn’t moving, and it isn’t moving exactly where there is a jetty.
+An deinem Schlüsselbund hängt jetzt ein kleiner Anker. Er hält nichts fest. Er erinnert nur daran, dass man es könnte.
+= There is a small anchor on your key ring now. It doesn’t hold anything. It only reminds you that you could.
+Im neuen Fahrplan hat die Pension wieder eine Zeile. Dahinter steht ein Zeichen, das es vorher nicht gab. Ganz unten wird es erklärt.
+= In the new timetable the guest house has its own line again. After it comes a sign that wasn’t there before. It is explained right at the bottom.
+„Hält auch nachts.“
+= “Also stops at night.”
+
+// ------------------------------------------------------------- Personen
+@personen lorenz=am_steuerrad_see hedwig=auf_der_heckbank maike=am_lichtpult_see taube=am_musterkoffer pohl=am_liegestuhl_pohl alma=am_ersten_liegestuhl justus=13.5/20.5 kraut=am_kombuesenherd tilda=am_angelplatz ole=an_der_heckleine mimi=30.5/27.5 boettcher=an_der_bugbank fatma=19.5/20.5 milo=an_der_schiffsglocke walter=-
+
+// ------------------------------------------------------------- Kleinkram
+@ding heckring
+„Geduld“, steht auf dem Ring. Darunter hat jemand mit Filzstift geschrieben: „Bitte erst rufen, dann werfen.“
+= “Patience,” it says on the ring. Underneath somebody has written in felt pen: “Please shout first, then throw.”
+@ding kissenkiste
+Vierzig Kissen, alle verschieden. Man merkt, dass hier über Jahre vergessen wurde, was andere Leute Sofakissen nennen.
+= Forty cushions, no two alike. You can tell that over the years people have left behind what others would call their sofa.
+@ding flaggenschrank
+Sechsundzwanzig Flaggen, sauber gefaltet. Nur eine liegt obenauf, zerknittert vom vielen Hinsehen. Sie bedeutet: „Ich möchte mit Ihnen in Verbindung treten.“
+= Twenty-six flags, neatly folded. Only one lies on top, crumpled from being looked at so often. It means: “I wish to communicate with you.”
+@ding bordfunk
+Das Funkgerät rauscht freundlich. Die Hafenmeisterei meldet sich mit einem Band: „Wir sind ab sechs Uhr für Sie da. Bitte sinken Sie nicht vorher.“
+= The radio hisses pleasantly. The harbour office answers with a recording: “We are here for you from six o’clock. Please do not sink before then.”
+@ding tassenbord_schiff
+Sechzig Tassen an sechzig Haken. Zwei haben ein anderes Muster, kleine blaue Vögel. Sie hängen ganz hinten und sind die einzigen ohne Kratzer.
+= Sixty cups on sixty hooks. Two have a different pattern, little blue birds. They hang right at the back and are the only ones without a scratch.
+@ding salonklavier
+Der Deckel ist zu. Darauf steht: „Nur bei Windstille.“ Heute dürfte man.
+= The lid is closed. On it is written: “Only in a dead calm.” Tonight it would be allowed.
+@ding bugkiste
+Schwimmwesten, nach Größe sortiert. Die kleinste ist so klein, dass nur ein Bär hineinpasst. Es klebt auch ein Schild daran: „Herr Knopf.“
+= Life jackets, sorted by size. The smallest is so small that it would only fit a bear. There is even a label on it: “Mr. Button.”
+@ding ankerwinde
+Der Anker hat Rost an den Schultern. Lorenz hat ihm einen Topflappen umgebunden, damit es nachts nicht klappert.
+= The anchor has rust on its shoulders. Lorenz has tied an oven cloth round it so that it doesn’t rattle at night.
+@ding schiffsdiesel
+Der Diesel ist noch warm. Auf dem grünen Lack steht ein Name, sehr klein und sehr ordentlich. Er heißt „Herr Müller“.
+= The diesel is still warm. There is a name on the green paint, very small and very neat. It is called “Mr. Müller”.
+@ding maschinenwerkbank
+Jede Schraube liegt in einer eigenen Marmeladendose. Auf den Deckeln steht: „Erdbeere“, „Kirsche“, „Passt nirgends“.
+= Every screw has its own jam tin. The lids say: “Strawberry”, “Cherry”, “Doesn’t fit anything”.
+
+// ============================================================= Erster Akt: Halb zehn abends
+@ziel z_fatma20 fertig=f_umschlag20
+# Fatma steht auf dem Sonnendeck und winkt mit einem Stück Pflaumenkuchen.
+= Fatma is standing on the sun deck, waving a piece of plum cake.
+? Du bist gerade erst an Bord gekommen. Sie ist nur ein paar Schritte weiter.
+= You have only just come on board. She is just a few steps further on.
+@gespraech fatma wenn=!ereignis:minute20
+Fatma trägt einen Sonnenhut. Die Sonne ist seit einer halben Stunde weg. „Urlaub ist Urlaub“, sagt der Hut.
+= Fatma is wearing a sun hat. The sun has been gone for half an hour. “A holiday is a holiday,” says the hat.
+fatma: Kein Wort über Arbeit, Schatz. Wir haben frei. Hast du den Umschlag?
+= Not a word about work, darling. We’re off duty. Have you got the envelope?
++thema umschlag20 gibt=f_umschlag20
+# Was ist da drin?
+= What’s in it?
+fatma: Die untere Hälfte von einem Brief. Buch einundsiebzig. Achtundzwanzig Jahre hat die gewartet. Ich hab sie geglättet und zugeklebt.
+= The bottom half of a letter. Book seventy-one. It’s been waiting for twenty-eight years. I smoothed it out and sealed it up.
+fatma: Gelesen hab ich sie nicht. Erst die, der sie gehört. Das ist bei uns Gesetz. Es hängt seit heute früh an der Wand.
+= I haven’t read it. Whoever it belongs to goes first. That’s the law with us. It’s been up on the wall since this morning.
+fatma: Hedwig Sommer. Ihr gehört die kleine Pension drüben am Ufer. Sie sitzt ganz hinten auf der Bank und sieht aus, als hätte sie Zahnweh.
+= Hedwig Sommer. She owns the little guest house over on the shore. She’s sitting on the bench right at the back, looking as if she had toothache.
++thema pension20
+# Warst du schon einmal in dieser Pension?
+= Have you ever stayed at that guest house?
+fatma: Zwei Nächte. Das Frühstück! Ich hab danach eine Woche lang kein anderes Ei angesehen. Aus Respekt.
+= Two nights. The breakfast! I didn’t look at another egg for a week afterwards. Out of respect.
+fatma: Komisch ist nur eins. Dieses Schiff fährt jeden Tag an ihrem Steg vorbei. Und hält nie.
+= There’s only one odd thing. This ship goes past her jetty every single day. And never stops.
++thema heute20
+# Warum ausgerechnet heute?
+= Why tonight of all nights?
+fatma: Weil sie heute an Bord ist. Zum ersten Mal seit achtundzwanzig Jahren. Ihre Tochter hat ihr die Karte geschenkt.
+= Because tonight she’s on board. For the first time in twenty-eight years. Her daughter gave her the ticket.
+fatma: Und weil ich Sternschnuppen sehen will. Ich hab eine Liste mit Wünschen. Sie ist nicht kurz.
+= And because I want to see shooting stars. I’ve got a list of wishes. It isn’t short.
++zeige f_haelfte20
+fatma: „Treffen wir uns in der Mitte.“ Und dann Schluss. Schatz, das ist kein Satz. Das ist ein Geländer, das mitten auf der Treppe aufhört.
+= “Let’s meet in the middle.” And then nothing. Darling, that’s not a sentence. That’s a banister that stops halfway down the stairs.
++nichts
+fatma: Das ist schön. Das sehe ich mir an, wenn ich nicht im Urlaub bin.
+= That’s lovely. I’ll look at it when I’m not on holiday.
+@fakt f_umschlag20 ding
+# Der zugeklebte Umschlag
+= The sealed envelope
+Untere Hälfte eines Briefs, aus Buch einundsiebzig. Er ist achtundzwanzig Jahre alt und gehört Hedwig Sommer. Niemand liest ihn vor ihr.
+= The bottom half of a letter, from book seventy-one. It is twenty-eight years old and belongs to Hedwig Sommer. Nobody reads it before she does.
+
+@ziel z_hedwig20 wenn=f_umschlag20 fertig=f_haelfte20
+# Der Umschlag gehört Hedwig Sommer. Sie sitzt ganz hinten.
+= The envelope belongs to Hedwig Sommer. She is sitting right at the back.
+? Geh durch die Pforte in der Reling auf das Achterdeck.
+= Go through the gate in the rail to the aft deck.
+@gespraech hedwig wenn=!ereignis:minute20
+Frau Sommer hat die Bank gewählt, von der aus man am wenigsten Schiff sieht. Sie hält ihre Handtasche mit beiden Händen, wie ein Steuerrad.
+= Mrs. Sommer has chosen the bench from which you can see the least ship. She is holding her handbag with both hands, like a steering wheel.
+hedwig: Sagen Sie nicht, es sei ein schöner Abend. Das sehe ich selbst. Ich bin trotzdem dagegen.
+= Don’t tell me it’s a beautiful evening. I can see that for myself. I am against it all the same.
++thema abgeben20 wenn=f_umschlag20 gibt=f_haelfte20
+# Frau Sommer, das hier gehört Ihnen.
+= Mrs. Sommer, this belongs to you.
+Sie liest, was vorn darauf steht. „Untere Hälfte.“ Sie nimmt die Hände nicht von der Tasche.
+= She reads what is written on the front. “Bottom half.” She doesn’t take her hands off the bag.
+hedwig: Davon habe ich die obere. Die hat mir gereicht.
+= I have the top one. That was quite enough for me.
+Die Tasche schnappt auf. Darin liegt ein Blatt in einer Klarsichthülle, unten glatt abgeschnitten. In der Ecke klebt der Stempel eines Anwalts: „Beweisstück eins.“
+= The bag snaps open. Inside is a sheet of paper in a plastic cover, cut off cleanly at the bottom. In the corner is a lawyer’s stamp: “Exhibit one.”
+„Liebe Frau Sommer, über das Steggeld haben wir lange genug gestritten. Treffen wir uns in der Mitte“
+= “Dear Mrs. Sommer, we have argued about the mooring fee for long enough. Let us meet in the middle”
+hedwig: In der Mitte! Mein Mann war ein Jahr tot. Ich hatte vier Zimmer, ein Kind und ein undichtes Dach. Und der da vorn will handeln wie auf dem Markt.
+= In the middle! My husband had been dead for a year. I had four rooms, a child and a leaking roof. And that one up there wants to haggle as if we were at the market.
+ich: Und wenn es unten weitergeht?
+= And what if it goes on at the bottom?
+hedwig: Dann ist es achtundzwanzig Jahre zu spät. Ich fahre mit, weil meine Tochter mich gebeten hat. Ich fahre mit. Ich rede nicht mit.
+= Then it is twenty-eight years too late. I am coming along because my daughter asked me to. I am coming along. I am not joining in.
+Sie schiebt dir den Umschlag zurück. Aber sie schiebt ihn sehr vorsichtig, mit einem Finger, als könnte er aufwachen.
+= She pushes the envelope back to you. But she pushes it very carefully, with one finger, as if it might wake up.
++thema tochter20
+# Ihre Tochter ist auch an Bord?
+= Your daughter is on board, too?
+hedwig: Maike. Da drüben am Pult, keine drei Schritte. Sonst macht sie Licht an großen Theatern. Heute macht sie Lampions.
+= Maike. Over there at the desk, not three steps away. Usually she lights big theatres. Tonight she is lighting paper lanterns.
+hedwig: Die Fahrkarte lag auf meinem Frühstücksteller. Unter dem Ei. Sagen Sie da mal nein.
+= The ticket was on my breakfast plate. Under the egg. You try saying no to that.
++thema steg20
+# Warum hält das Schiff nicht an Ihrem Steg?
+= Why doesn’t the ship stop at your jetty?
+hedwig: Erst kam der Streit um das Steggeld. Dann kam dieser Brief. Dann kam mein Anwalt. Und dann kam das Schild.
+= First came the argument about the mooring fee. Then came this letter. Then came my lawyer. And then came the sign.
+ich: Welches Schild?
+= What sign?
+hedwig: „Anlegen verboten. Gemeint ist die ‚Geduld‘.“ Mein Anwalt fand den zweiten Satz unnötig. Ich nicht.
+= “No mooring. This means the ‘Patience’.” My lawyer thought the second sentence was unnecessary. I didn’t.
++zeige f_verkauf20
+hedwig: So. Verkauft er. Na, dann ist ja Ruhe.
+= So. He’s selling. Well, then we’ll have some peace.
+Sie sieht aufs Wasser. Es ist sehr ruhig. Es scheint ihr nicht zu gefallen.
+= She looks at the water. It is very peaceful. She doesn’t seem to like it.
++nichts
+hedwig: Ich habe gesagt, ich rede nicht mit. Das war schon viel.
+= I said I wasn’t joining in. That was plenty.
+@fakt f_haelfte20 schrift
+# „Treffen wir uns in der Mitte“
+= “Let us meet in the middle”
+Die obere Hälfte des Briefs, den Kapitän Abt vor achtundzwanzig Jahren an Frau Sommer schrieb. Danach ist das Papier glatt abgeschnitten. Sie hält es für ein geiziges Angebot.
+= The top half of the letter Captain Abt wrote to Mrs. Sommer twenty-eight years ago. After that the paper has been cut off cleanly. She thinks it was a stingy offer.
+- Schrift: mit dem Lineal geübt
+= Hand: practised with a ruler
+- Stempel: Beweisstück eins
+= Stamp: Exhibit one
+
+@ziel z_runde20 wenn=f_haelfte20 fertig=f_verkauf20,m_lorenz20,f_fahrplan20,raetsel:r_laden20,gruss:pohl,gruss:maike
+# Sie redet nicht mit. Dreh eine Runde und sieh nach, wer es tut.
+= She isn’t joining in. Do the rounds and see who is.
+? Maike steht am Lichtpult, Frau Doktor Pohl liegt auf dem Sonnendeck. Der Kapitän ist im Ruderhaus, dort gibt es zwei Dinge zu fragen.
+= Maike is at the lighting desk, Doctor Pohl is lying on the sun deck. The captain is in the wheelhouse, where there are two things to ask.
+? Der Salon liegt unter Deck. Dort hängt der alte Fahrplan, und Mimi hat einen Laden aufgemacht.
+= The saloon is below deck. That is where the old timetable hangs, and Mimi has opened a shop there.
+
+@gespraech maike wenn=!ereignis:minute20
+Maike klebt ein Kabel fest. Sie reißt das Klebeband mit den Zähnen ab, hält es an, schüttelt den Kopf und reißt ein neues ab.
+= Maike is taping down a cable. She tears the tape with her teeth, holds it up, shakes her head and tears off another piece.
+maike: Stolper bitte nicht, das ist mein gutes Kabel. Ich bin Maike. Ich mach hier das Licht. Und nachher mach ich es aus.
+= Please don’t trip, that’s my good cable. I’m Maike. I do the lights here. And later on I do them off.
++thema aus20
+# Du machst das Licht aus?
+= You turn the lights off?
+maike: Um elf, für eine Minute. Lorenz stellt die Maschine ab, ich nehm alle Lampen weg. Das macht er jedes Jahr in dieser Nacht.
+= At eleven, for one minute. Lorenz stops the engine, and I take out all the lights. He does it every year on this night.
+maike: Dieses Jahr zähl ich dazu bis sechzig, über den Lautsprecher. Damit keiner denkt, es ist was passiert.
+= This year I’m going to count to sixty over the loudspeaker as well. So that nobody thinks something’s happened.
++thema warum20
+# Warum macht er das?
+= Why does he do it?
+maike: Das hat er noch keinem erzählt.
+= He’s never told anybody.
+Sie sagt es zu ihrem Klebeband.
+= She says it to her sticky tape.
++thema wetter20
+# Deine Mutter sitzt gleich da drüben.
+= Your mother is sitting just over there.
+maike: Ja. Wir haben schon über das Wetter gesprochen. Dann über das Wetter von morgen. Jetzt müssten wir langsam über etwas anderes reden.
+= Yes. We’ve already talked about the weather. Then about tomorrow’s weather. We’re running out of weather.
++thema morgen_m20
+# Was ist denn morgen?
+= What’s happening tomorrow?
+maike: Um neun kommt der Käufer. Das ist die letzte Fahrt mit Lorenz. Wer noch was sagen will, der muss es heute sagen.
+= The buyer’s coming at nine. This is the last trip with Lorenz. If you’ve still got something to say, you’ve got to say it tonight.
++zeige f_haelfte20
+maike: Das hängt bei uns in der Küche. Die Kopie, neben dem Eierkocher. Ich kenn es auswendig.
+= That’s up in our kitchen. The copy, next to the egg boiler. I know it by heart.
++zeige f_umschlag20
+Das Klebeband reißt, obwohl niemand daran gezogen hat.
+= The tape tears, although nobody was pulling at it.
+maike: Hat sie ihn gelesen? Nein? Na ja. Die Nacht ist ja noch lang.
+= Did she read it? No? Oh well. The night’s still young.
++nichts
+maike: Halt das mal bitte ins Licht. Danke. Sieht gut aus. Ich weiß nicht, was es ist, aber es sieht gut aus.
+= Hold that up to the light, would you? Thanks. Looks good. I don’t know what it is, but it looks good.
+
+@gespraech lorenz wenn=!ereignis:minute20
+„Nicht mit dem Kapitän sprechen“, steht über dem Steuerrad. Es ist seine eigene Schrift, mit dem Lineal geübt.
+= “Do not talk to the captain,” it says above the wheel. It is his own hand, practised with a ruler.
+lorenz: Abend.
+= Evening.
++thema verkauf20 gibt=f_verkauf20
+# Stimmt es, dass du das Schiff verkaufst?
+= Is it true that you’re selling the ship?
+lorenz: Morgen um neun.
+= Tomorrow at nine.
+ich: An wen?
+= Who to?
+lorenz: Weiß ich nicht. Läuft über einen Notar. Er hat bezahlt, was ich gesagt hab, und nicht gehandelt. Das war mir recht.
+= Don’t know. It’s going through a solicitor. He paid what I asked and didn’t haggle. That suited me.
+ich: Und warum verkaufst du?
+= And why are you selling?
+lorenz: Ich bin einundsiebzig. Früher hatte ich zehn Haltestellen. Jetzt hab ich neun. Es ist die eine, die fehlt.
+= I’m seventy-one. I used to have ten stops. Now I have nine. It’s the one that’s missing.
+Für seine Verhältnisse war das eine Rede. Er muss sich kurz setzen.
+= By his standards that was a speech. He has to sit down for a moment.
++thema elf20 gibt=m_lorenz20
+# Was passiert um elf?
+= What happens at eleven?
+lorenz: Maschine aus. Licht aus. Eine Minute. Weiter.
+= Engine off. Lights off. One minute. Carry on.
+ich: Und wofür?
+= What for?
+Er dreht das Steuerrad ein kleines Stück. Das Schiff merkt nichts davon. Es war nur für ihn.
+= He turns the wheel a tiny bit. The ship doesn’t notice. It was only for him.
+lorenz: Für die Sterne.
+= For the stars.
++zeige f_haelfte20
+Er sieht das Papier an, wie man ein Haus ansieht, in dem man einmal gewohnt hat.
+= He looks at the paper the way you look at a house you once lived in.
+lorenz: Meine Schrift. Den Rest kenn ich. Die Antwort auch.
+= My writing. I know the rest. I know the answer, too.
++zeige f_fahrplan20
+lorenz: Das war ich. Mit dem Lineal. Ich wollte, dass es ordentlich aussieht. Es hat trotzdem nicht ordentlich ausgesehen.
+= That was me. With a ruler. I wanted it to look tidy. It didn’t look tidy all the same.
++nichts
+lorenz: Schön.
+= Nice.
+Er zeigt auf das Schild.
+= He points at the sign.
+@fakt f_verkauf20 aussage
+# Morgen um neun
+= Tomorrow at nine
+Kapitän Lorenz Abt verkauft die „Geduld“. Wer sie kauft, weiß er selbst nicht. Es läuft über einen Notar.
+= Captain Lorenz Abt is selling the “Patience”. He doesn’t know himself who is buying her. It is being handled by a solicitor.
+
+@gespraech pohl wenn=!ereignis:minute20
+Frau Doktor Pohl liegt unter drei Schals. Neben ihr liegen ein Notizbuch, sechs gespitzte Bleistifte und ein leeres Etui in der Form einer Uhr.
+= Doctor Pohl is lying under three shawls. Next to her are a notebook, six sharpened pencils and an empty case in the shape of a watch.
+pohl: Leise bitte, ich arbeite. Eben war eine da. Klein, aber sauber ausgeführt. Drei von fünf.
+= Quietly, please, I am working. There was one just now. Small, but cleanly executed. Three out of five.
++thema vergeben20
+# Sie geben Sternschnuppen Sterne?
+= You give stars to shooting stars?
+pohl: Ich prüfe seit zweiundzwanzig Jahren Gasthäuser. Betten, Suppen, Vögel vor dem Fenster. Irgendwann vergibt man für alles Sterne. Warum nicht einmal für Sterne.
+= I have been inspecting inns for twenty-two years. Beds, soups, birds outside the window. At some point one gives stars to everything. So why not to stars, for once.
+pohl: Ich schreibe zu jeder die genaue Sekunde auf. Auch alles andere, was mich dabei stört.
+= I write down the exact second for each of them. And everything else that disturbs me while I am at it.
++thema haus_p20
+# Kennen Sie die Pension Sommer?
+= Do you know the Sommer guest house?
+pohl: Fünf Sterne. Trotz des Vogels. Erzählen Sie das nicht herum, ich habe einen Ruf.
+= Five stars. In spite of the bird. Don’t spread it about, I have a reputation.
++nichts
+pohl: Bitte nicht in mein Blickfeld halten. Dahinter könnte eine fallen.
+= Please don’t hold that in front of me. One might fall behind it.
+
+@gespraech alma wenn=!ereignis:minute20
+Frau Winter summt etwas mit drei Tönen. Dann wartet sie, als käme gleich noch eine andere Stimme dazu.
+= Mrs. Winter is humming something with three notes. Then she waits, as if another voice were about to join in.
+alma: Guten Abend. Wir sind die Winters, Zimmer vier. Mein Mann ist der da, der so tut, als könnte er im Stehen nicht schlafen.
+= Good evening. We’re the Winters, room four. My husband is that one over there, pretending he can’t sleep standing up.
++thema amsel20
+# Kommen Sie jedes Jahr hierher?
+= Do you come here every year?
+alma: Seit neun Jahren, immer im Mai. Wegen der Amsel. Sie singt um fünf Uhr früh, und wir pfeifen die zweite Stimme.
+= For nine years, always in May. Because of the blackbird. She sings at five in the morning, and we whistle the second part.
+alma: Diesmal hat uns Maike noch einmal im August eingeladen. Da ist es still. Im August singen Amseln nicht. Die sind heiser vom Frühling.
+= This time Maike invited us back in August as well. It’s quiet then. Blackbirds don’t sing in August. They’re hoarse from the spring.
++thema schluessel_a20
+# Haben Sie Ihren Zimmerschlüssel dabei?
+= Have you got your room key with you?
+alma: Den hat mein Mann.
+= My husband has it.
++nichts
+alma: Das hat keine Melodie. Da kann ich nichts zu sagen.
+= That hasn’t got a tune. I can’t say anything about it.
+
+@gespraech justus wenn=!ereignis:minute20
+Herr Winter steht sehr gerade und sehr still. Dann macht er ein Auge auf.
+= Mr. Winter is standing very straight and very still. Then he opens one eye.
+justus: Ich habe nicht geschlafen. Ich habe der Musik zugehört. Es spielt keine? Eben. Deshalb musste ich so genau hinhören.
+= I wasn’t asleep. I was listening to the music. There isn’t any? Quite. That’s why I had to listen so closely.
++thema schluessel_j20
+# Haben Sie Ihren Zimmerschlüssel dabei?
+= Have you got your room key with you?
+justus: Den hat meine Frau.
+= My wife has it.
++thema stimme20
+# Pfeifen Sie wirklich mit der Amsel?
+= Do you really whistle along with the blackbird?
+justus: Nur die zweite Stimme. Die erste kann sie besser.
+= Only the second part. She’s better at the first.
++nichts
+justus: Sehr interessant. Zeigen Sie es meiner Frau. Die sagt mir dann, was ich davon halte.
+= Very interesting. Show it to my wife. She’ll tell me what I think of it.
+
+@gespraech taube wenn=!ereignis:minute20
+Herr Taube klappt einen Koffer auf. Darin hängen hundertzwanzig Schlüsselanhänger, nach Farben sortiert, und kein einziger Schlüssel.
+= Mr. Taube flips open a suitcase. Inside hang a hundred and twenty key rings, sorted by colour, and not a single key.
+taube: Taube, Schlüsselanhänger, seit einunddreißig Jahren unterwegs. Was darf es sein? Ein Anker? Eine kleine Sonne? Ein Haus?
+= Taube, key rings, on the road for thirty-one years. What will it be? An anchor? A little sun? A house?
++thema muster20 gibt=m_anker20
+# Einen Anker, bitte.
+= An anchor, please.
+taube: Gratismuster. Nehmen Sie, nehmen Sie. Heute mache ich jedem an Bord einen an den Schlüssel. Wer weiß, wann ich wieder dazu komme.
+= Free sample. Take it, take it. Tonight I’m putting one on everybody’s key. Who knows when I’ll get round to it again.
++thema unterwegs20
+# Einunddreißig Jahre unterwegs?
+= Thirty-one years on the road?
+taube: Sechshundert Pensionen. Man verkauft den ganzen Tag Leuten etwas für ihren Hausschlüssel. Abends hängt man seinen eigenen an ein fremdes Brett.
+= Six hundred guest houses. All day long you sell people something for their front door key. In the evening you hang your own on somebody else’s board.
+Er klappt den Koffer zu, wieder auf und wieder zu.
+= He shuts the suitcase, opens it and shuts it again.
+taube: Haben Sie zufällig ein Maßband gesehen? Ein gelbes. Ich brauche es nicht. Ich wüsste nur gern, wo es ist.
+= Have you seen a tape measure, by any chance? A yellow one. I don’t need it. I’d just like to know where it is.
++zeige f_verkauf20
+Herr Taube sieht sehr schnell aus dem Bullauge. Es ist aber nur Wasser da.
+= Mr. Taube looks out of the porthole very quickly. But there is only water out there.
+taube: So. Morgen um neun. Das ist ja bald.
+= I see. Tomorrow at nine. That’s quite soon.
++nichts
+taube: Daran könnte man einen kleinen Ring machen. Dann hinge es an etwas.
+= You could put a little ring on that. Then it would be attached to something.
+
+@gespraech kraut wenn=!ereignis:minute20
+Herr Kraut rührt in einem Topf Kakao und liest dabei eine Liste. Hinter keinem Punkt ist ein Haken.
+= Mr. Kraut is stirring a pan of cocoa and reading a list. There isn’t a tick behind a single item.
+kraut: Punkt eins, Kinder ins Bett. Punkt zwei, Kinder im Bett lassen. Weiter bin ich seit zehn Jahren nicht gekommen.
+= Item one, children to bed. Item two, keep children in bed. I haven’t got any further than that in ten years.
++thema zwanzig20 gibt=m_zwanzig20
+# Wie viele Leute sind heute an Bord?
+= How many people are on board tonight?
+kraut: Zwanzig. Neunzehn und Herr Knopf. Das ist Mimis Bär. Ich musste ihn im Juni mit anmelden, sonst wäre sie nicht mitgekommen. Er hat eine eigene Karte.
+= Twenty. Nineteen and Mr. Button. That’s Mimi’s bear. I had to put him down as well when I booked in June, or she wouldn’t have come. He has his own ticket.
++thema angeln_k20
+# Was machen Ihre beiden Großen da hinten?
+= What are your two older ones doing at the back there?
+kraut: Angeln. Mit einem Magneten. Sie haben schon einen Löffel, eine Fahrradklingel und eine halbe Bratpfanne. Fragen Sie sie ruhig. Aber fragen Sie genau.
+= Fishing. With a magnet. So far they have caught a spoon, a bicycle bell and half a frying pan. Do ask them. But ask precisely.
++nichts
+kraut: Das steht nicht auf meiner Liste. Ein Glück.
+= That isn’t on my list. What a relief.
+
+@gespraech tilda wenn=!ereignis:minute20
+Tilda sitzt auf der Reling und lässt eine Schnur ins Wasser. Neben ihr steht ein Eimer mit einer halben Bratpfanne.
+= Tilda is sitting on the rail, letting a string down into the water. Beside her is a bucket with half a frying pan in it.
+tilda: Wir angeln Metall. Fische haben zu wenig Eisen. Ich hab’s probiert.
+= We’re fishing for metal. Fish haven’t got enough iron. I’ve tried.
++thema halb20
+# Wo ist die andere Hälfte der Pfanne?
+= Where’s the other half of the frying pan?
+tilda: Weiß ich nicht. Aber ich glaub, die liegt auch irgendwo und fragt sich das.
+= I don’t know. But I think it’s lying about somewhere wondering the same thing.
++nichts
+tilda: Ist das magnetisch? Nein? Schade.
+= Is that magnetic? No? Pity.
+
+@gespraech ole wenn=!ereignis:minute20
+Ole hält das Ende der Schnur mit beiden Händen fest. Er sieht aus, als hinge daran das Schiff.
+= Ole is holding the end of the string with both hands. He looks as if the ship were hanging from it.
+ole: Ich darf nicht loslassen. Das ist die wichtigste Aufgabe. Ich muss mal.
+= I mustn’t let go. It’s the most important job. I need the loo.
+
+@gespraech boettcher wenn=!ereignis:minute20
+Fünf Herren in dunkelroten Jacken sitzen dicht nebeneinander. Herr Böttcher sitzt in der Mitte und klopft mit dem Finger einen Takt.
+= Five gentlemen in dark red jackets are sitting close together. Mr. Böttcher is in the middle, tapping a rhythm with one finger.
+boettcher: Liederkranz, gegründet vor hundertsechs Jahren. Wir sind heute privat hier. Rein privat! Es gibt keinen besonderen Grund. Wir sind auch nicht nervös.
+= The choral society, founded a hundred and six years ago. We are here in private tonight. Entirely in private! There is no particular reason. Nor are we nervous.
+Alle fünf fangen an zu summen. Sie merken es selbst erst nach dem ersten Vers.
+= All five of them start humming. They don’t notice it themselves until the end of the first verse.
++thema privat20
+# Was singen Sie da?
+= What’s that you’re singing?
+boettcher: Nichts! Das heißt, leise. Das heißt, es ist noch zu früh.
+= Nothing! That is to say, softly. That is to say, it’s still too early.
++nichts
+boettcher: Dazu fällt mir kein Lied ein. Und das will etwas heißen.
+= I can’t think of a song for that. And that is saying something.
+
+@gespraech milo wenn=!ereignis:minute20
+Milo steht an der Schiffsglocke, die Hände auf dem Rücken. So steht man da, wenn man etwas nicht anfassen will und sehr daran denkt.
+= Milo is standing by the ship’s bell with his hands behind his back. That is how you stand when you don’t want to touch something and are thinking about it a lot.
+milo: Wenn man die läutet, müssen alle aufstehen. Steht da. Ich läute sie nicht. Ich weiß nur, dass ich könnte.
+= If you ring it, everybody has to get up. It says so. I’m not going to ring it. I just know that I could.
++thema wasser20
+# Hast du deiner Mutter nicht versprochen, nicht aufs Wasser zu gehen?
+= Didn’t you promise your mother not to go out on the water?
+milo: Ein See zählt nicht, sagt Mama. Der hat rundherum Ufer. Wenn man immer geradeaus fährt, kommt man wieder nach Hause.
+= A lake doesn’t count, Mum says. It’s got shore all the way round. If you keep going straight on, you end up back home.
++thema halbe20
+# Hast du ihm inzwischen geschrieben?
+= Have you written to him yet?
+Er sieht auf die Glocke. Er weiß sofort, wen du meinst.
+= He looks at the bell. He knows at once who you mean.
+milo: Noch nicht. Ich will erst wissen, was unten steht.
+= Not yet. I want to know what it says at the bottom first.
++zeige f_umschlag20
+milo: Da steht „Untere Hälfte“ drauf. Und die will das gar nicht wissen? Obwohl es da ist? In der Hand?
+= It says “Bottom half” on it. And she doesn’t even want to know? When it’s right there? In your hand?
+Er schüttelt den Kopf, sehr lange und sehr langsam.
+= He shakes his head, for a very long time and very slowly.
++nichts
+milo: Hm. Sagt mir nichts. Aber ich denk drüber nach.
+= Hm. Doesn’t mean anything to me. But I’ll think about it.
+
+// ------------------------------------------------------------- Der Fahrplan
+@stelle fahrplan20 ort=am_alten_fahrplan
+# Der alte Fahrplan
+= The old timetable
+Ein Schaukasten mit einem vergilbten Blatt. Zehn Haltestellen rund um den See, und durch eine geht ein Strich.
+= A showcase with a yellowed sheet of paper. Ten stops round the lake, and a line through one of them.
++griff strich20 gibt=f_fahrplan20
+# Die durchgestrichene Zeile
+= The crossed-out line
+„Pension Sommer. Letzter Halt des Tages, zwanzig Uhr zehn.“ Der Strich ist mit dem Lineal gezogen. An einer Stelle hat das Lineal gezittert.
+= “Sommer guest house. Last stop of the day, ten past eight.” The line was drawn with a ruler. At one point the ruler was shaking.
+Darunter steht klein ein Datum: der dreizehnte August, vor achtundzwanzig Jahren. Morgen ist der dreizehnte August.
+= Below it is a date in small writing: the thirteenth of August, twenty-eight years ago. Tomorrow is the thirteenth of August.
++griff rest20
+# Die anderen Haltestellen
+= The other stops
+Überall hält die „Geduld“ zwei Minuten. Nur an der Pension waren es zwanzig. „Wegen Kuchen“, steht in Klammern dahinter.
+= The “Patience” stops for two minutes everywhere. Only at the guest house was it twenty. “Because of cake,” it says in brackets.
+@fakt f_fahrplan20 schrift
+# Eine Haltestelle fehlt
+= One stop is missing
+Am dreizehnten August vor achtundzwanzig Jahren hat jemand die Pension Sommer aus dem Fahrplan gestrichen. Seitdem hält die „Geduld“ dort nicht mehr.
+= On the thirteenth of August twenty-eight years ago somebody crossed the Sommer guest house off the timetable. Since then the “Patience” has not stopped there.
+
+// ------------------------------------------------------------- Mimis Laden
+@gespraech mimi wenn=!ereignis:minute20
+Mimi trägt ein Nachthemd und darüber eine Schwimmweste. Neben ihr sitzt ein Bär, der auch eine trägt.
+= Mimi is wearing a nightdress with a life jacket over it. Next to her sits a bear who is wearing one, too.
+mimi: Das ist Herr Knopf. Der ist noch gar nicht müde. Ich hab einen Laden aufgemacht!
+= This is Mr. Button. He isn’t tired at all yet. I’ve opened a shop!
++thema laden_m20
+# Was verkaufst du denn?
+= What are you selling?
+mimi: Alles. Hab ich gefunden. Es lag einfach bei den Leuten.
+= Everything. I found it. It was just lying about next to people.
++nichts
+mimi: Das kauf ich. Ich hab aber nur einen Knopf.
+= I’ll buy that. I’ve only got a button, though.
+@stelle laden20 ort=am_ersten_salontisch wenn=!raetsel:r_laden20
+# Mimis Laden
+= Mimi’s shop
+Auf dem Tisch liegen sechs Sachen auf einer Serviette. An jeder klebt ein Preisschild. Alles kostet einen Knopf.
+= Six things are lying on a napkin on the table. Each of them has a price tag. Everything costs one button.
++griff zurueckgeben20 raetsel=r_laden20
+# Alles zurückgeben, was jemandem gehört
+= Give back whatever belongs to somebody
+@raetsel r_laden20 art=zuordnen gibt=m_laden20
+# Es lag einfach bei den Leuten
+= It was just lying about next to people
+Sechs Sachen, und alle haben schon jemanden. Wem gehört was?
+= Six things, and they all belong to somebody already. Which is whose?
++links
+Eine Stoppuhr, die Zehntel zählt
+= A stopwatch that counts tenths of a second
+Eine Stimmgabel in einem Samtbeutel
+= A tuning fork in a velvet pouch
+Ein gelbes Maßband, ganz neu
+= A yellow tape measure, brand new
+Rote Folie, in Quadrate geschnitten
+= Red film, cut into squares
+Eine schwarze Feder in Seidenpapier
+= A black feather in tissue paper
+Ein Bleistift, an den Haken nicht abgenutzt
+= A pencil that has never worn down from ticking
++rechts
+Frau Doktor Pohl
+= Doctor Pohl
+Herr Böttcher
+= Mr. Böttcher
+Herr Taube
+= Mr. Taube
+Maike
+= Maike
+Die Winters
+= The Winters
+Herr Kraut
+= Mr. Kraut
+? Farbige Folie steckt man vor Lampen.
+= Coloured film goes in front of lamps.
+? Die Feder hat einmal im Mai gesungen.
+= The feather once sang in May.
+? Einer sucht etwas, das er angeblich nicht braucht. Es ist gelb.
+= Somebody is looking for something he says he doesn’t need. It is yellow.
+! Mimi bekommt für alles zusammen sechs Knöpfe und eine Tasse Kakao. „Geschlossen“, sagt sie und legt den Bären auf den Tisch.
+= Mimi gets six buttons and a cup of cocoa for the lot. “Closed,” she says and lays the bear on the table.
+! Herr Taube steckt sein Maßband so schnell ein, dass es noch einmal herausschnellt. Wozu braucht jemand auf einer Nachtfahrt ein Maßband?
+= Mr. Taube puts his tape measure away so fast that it shoots out again. What would anybody want with a tape measure on a night cruise?
+
+// ------------------------------------------------------------- Um elf
+@ereignis minute20 wenn=f_haelfte20,f_verkauf20,m_lorenz20,f_fahrplan20,raetsel:r_laden20,gruss:pohl,gruss:maike gibt=f_minute20 zeit=nacht zu=an_der_ruderhaustuer
+# Die dunkle Minute
+= The dark minute
+Um elf stehen alle an Deck. Lorenz nimmt den Hebel zurück. Die Maschine schnauft noch zweimal, dann ist sie still. Er geht hinaus an die Reling, wie jedes Jahr.
+= At eleven everybody is on deck. Lorenz eases back the lever. The engine huffs twice more, then it is silent. He goes out to the rail, as he does every year.
+Es gibt keinen Wind und keine Welle. Der See liegt da wie etwas, das jemand glatt gestrichen hat.
+= There is no wind and not a ripple. The lake looks like something that somebody has smoothed out by hand.
+„Licht aus in drei, zwei, eins“, sagt Maikes Stimme aus dem Lautsprecher. Dann ist alles weg. Das Schiff, die Leute, die eigenen Hände.
+= “Lights off in three, two, one,” says Maike’s voice over the loudspeaker. Then everything is gone. The ship, the people, your own hands.
+Und nach und nach kommt etwas anderes. Sterne, oben. Und unten noch einmal.
+= And little by little something else appears. Stars, above. And below, all over again.
+Die Stimme zählt, ganz ruhig. Bei neun fällt der erste. Zwanzig Leute sagen gleichzeitig „Oh“. Herr Knopf auch, sagt Mimi später.
+= The voice is counting, quite calmly. At nine the first one falls. Twenty people say “Oh” at the same time. Mr. Button did, too, Mimi says later.
+Irgendwo knarrt eine Planke. „Achtundfünfzig. Neunundfünfzig. Sechzig.“ Die Lampions gehen an, einer nach dem anderen, wie Leute, die sich recken.
+= Somewhere a plank creaks. “Fifty-eight. Fifty-nine. Sixty.” The paper lanterns come on, one after the other, like people stretching.
+Lorenz geht zurück ans Pult und dreht den Schlüssel. Er dreht ihn noch einmal. Er dreht ihn andersherum.
+= Lorenz goes back to the panel and turns the key. He turns it again. He turns it the other way.
+lorenz: Das ist nicht mein Schlüssel.
+= That’s not my key.
+Es wird sehr still. Auf einem Schiff mitten auf dem See hört man Stille besonders gut. Dann fangen fünf Herren an zu summen.
+= It goes very quiet. On a ship in the middle of a lake you can hear silence particularly well. Then five gentlemen start humming.
+fatma: Wir haben Urlaub. Hab ich das laut genug gesagt, Schatz?
+= We’re on holiday. Did I say that loud enough, darling?
++personen lorenz=30.5/20.5 hedwig=auf_der_heckbank maike=an_der_bugbank_oben taube=30.5/25.5 pohl=am_liegestuhl_pohl alma=am_ersten_liegestuhl justus=13.5/20.5 kraut=21.5/24.5 tilda=am_angelplatz ole=6.5/25.5 mimi=30.5/27.5 boettcher=an_der_bugbank fatma=22.5/27.5 milo=24.5/19.5
+@fakt f_minute20 aussage
+# Der falsche Schlüssel
+= The wrong key
+Um elf war das Schiff eine Minute lang ganz dunkel. Der Schlüssel steckte im Pult, und Lorenz stand draußen. Danach steckte ein anderer Schlüssel darin.
+= At eleven the ship was completely dark for one minute. The key was in the panel, and Lorenz was outside. Afterwards there was a different key in it.
+
+// ============================================================= Zweiter Akt: Die Nacht auf dem See
+@ziel z_schluessel20 wenn=ereignis:minute20 fertig=raetsel:r_schluessel20
+# Wessen Schlüssel ist das? Sieh ihn dir am Pult genau an.
+= Whose key is it? Take a close look at it at the panel.
+? Das Pult ist im Ruderhaus, gleich neben dem Steuerrad.
+= The panel is in the wheelhouse, right beside the wheel.
+@stelle pult_s20 ort=an_der_zuendung wenn=ereignis:minute20,!raetsel:r_schluessel20
+# Das Pult im Ruderhaus
+= The panel in the wheelhouse
+Ein Hebel, drei Lampen, ein Schlüsselloch. Der falsche Schlüssel steckt noch und gibt sich Mühe, richtig auszusehen.
+= One lever, three lights, one keyhole. The wrong key is still in it, doing its best to look like the right one.
++griff ansehen20 raetsel=r_schluessel20
+# Den Schlüssel herausziehen und ansehen
+= Take out the key and look at it
+@raetsel r_schluessel20 art=handgriff
+# Der falsche Schlüssel
+= The wrong key
+Was erzählt er über den, der ihn hier hineingesteckt hat?
+= What does it say about whoever put it there?
+$ handgriff: "nahaufnahme"
+$ grund: "metall"
+$ menge: 3
+$ streu: ["kruemel"]
++fund vier20 was=schluessel x=36 y=34 gross=1.8 sicht=lupe gibt=f_schluessel20
+# Eine abgegriffene Vier
+= A worn-down four
+Messing, runder Griff. Darauf ist eine Vier eingeritzt, von vielen Daumen fast weggerieben. So sieht kein Schlüssel für eine Maschine aus. So sieht ein Zimmer aus.
+= Brass, with a round bow. There is a four scratched into it, almost rubbed away by many thumbs. That is not what a key to an engine looks like. That is what a room looks like.
++fund sonne20 was=anhaenger x=68 y=28 gross=1.3 gibt=m_sonne20
+# Eine kleine Sonne
+= A little sun
+Der Anhänger ist ganz neu. Hinten klebt noch ein Punkt: „Gratismuster.“
+= The key ring is quite new. There is still a dot stuck to the back: “Free sample.”
++fund gruen20 was=farbstrich x=26 y=70 gross=1.3 farbe=4f8f58 sicht=lampe gibt=f_farbe20
+# Ein grüner Strich
+= A green streak
+Farbe, noch ein bisschen weich. Jemand hatte sie an den Fingern. Die Maschine ist auch grün, aber seit zwanzig Jahren trocken.
+= Paint, still a little soft. Somebody had it on their fingers. The engine is green as well, but it has been dry for twenty years.
++fund band_s20 was=klebeband x=74 y=72 gross=1.0 sicht=lupe
+# Ein Fussel Klebeband
+= A shred of tape
+Schwarz, aus Stoff. Maike hat heute das halbe Schiff damit beklebt. Es hängt an jedem Schuh, auch an deinem.
+= Black, made of cloth. Maike has taped down half the ship with it today. It sticks to every shoe, yours included.
++ende
+„So welche hatte sie immer“, sagt Lorenz hinter dir. „Messing, runder Griff. Sie hat gesagt, eckige kneifen in der Tasche.“ Dann merkt er, dass er geredet hat.
+= “She always had keys like that,” says Lorenz behind you. “Brass, with a round bow. She said square ones pinch in your pocket.” Then he notices that he has been talking.
+? Die Zahl ist winzig. Nimm die Lupe.
+= The number is tiny. Use the magnifying glass.
+@fakt f_schluessel20 ding
+# Der Schlüssel von Zimmer vier
+= The key to room four
+Im Pult der Maschine steckt ein Zimmerschlüssel aus der Pension Sommer. Jemand hat ihn in der dunklen Minute gegen den echten getauscht.
+= The key in the engine panel belongs to a room at the Sommer guest house. Somebody swapped it for the real one in the dark minute.
+@fakt f_farbe20 ding
+# Frische grüne Farbe
+= Fresh green paint
+Wer den Schlüssel getauscht hat, hatte grüne Farbe an den Fingern. Auf dem Schiff ist nichts frisch gestrichen. Jedenfalls nichts, was man sieht.
+= Whoever swapped the key had green paint on their fingers. Nothing on the ship has been freshly painted. Nothing you can see, anyway.
+
+@gespraech lorenz wenn=ereignis:minute20,!ereignis:gestehen20
+Lorenz hat die Hände auf dem Steuerrad. Es gibt nichts zu steuern. Er steuert trotzdem.
+= Lorenz has his hands on the wheel. There is nothing to steer. He is steering all the same.
++thema ersatz20 gibt=m_dose20
+# Gibt es keinen Ersatzschlüssel?
+= Isn’t there a spare key?
+lorenz: Unten in der Kajüte. Keksdose, bei den Büchern. Vielleicht.
+= Down in the cabin. Biscuit tin, by the books. Maybe.
++thema wo_l20
+# Wo warst du in der dunklen Minute?
+= Where were you in the dark minute?
+lorenz: An der Reling, beim Fernrohr. Von da sieht man am besten hinüber.
+= At the rail, by the telescope. That’s where you get the best view across.
+ich: Hinüber wohin?
+= Across to where?
+lorenz: Hinüber.
+= Across.
++thema rudern20
+# Könnte man nicht einfach rudern?
+= Couldn’t we just row?
+lorenz: Sechzig Tonnen? Nein.
+= Sixty tons? No.
+Er denkt nach.
+= He thinks.
+lorenz: Es gibt ein Boot. Hängt hinten, unter der Plane. War seit achtundzwanzig Jahren nicht im Wasser.
+= There’s a boat. Hangs at the back, under the tarpaulin. Hasn’t been in the water for twenty-eight years.
++zeige f_farbe20 gibt=m_boot20
+lorenz: Grün? Das Boot ist grün. War es mal. Heute ist es eher ein Gerücht.
+= Green? The boat’s green. Used to be. These days it’s more of a rumour.
++zeige f_glas20
+lorenz: Mit „bitte“? Dann muss es wohl hängen bleiben.
+= With “please”? Then I suppose it’ll have to stay there.
++zeige f_antwort20 wenn=!f_ganz20
+Er nimmt das geflickte Blatt und liest es nicht. Er kennt es.
+= He takes the mended sheet and doesn’t read it. He knows it.
+lorenz: „Nie im Leben.“ Da weiß man wenigstens Bescheid.
+= “Not on your life.” At least you know where you stand.
++thema ganz20 wenn=f_antwort20,f_haelfte20 gibt=f_ganz20
+# Was hast du ihr damals geschrieben? Alles, bitte. Bis zum Schluss.
+= What did you write to her back then? All of it, please. Right to the end.
+Er sieht lange auf die dunkle Seite vom See. Dann sagt er es auf, ohne ein einziges Mal zu stocken.
+= He looks for a long time at the dark side of the lake. Then he recites it, without faltering once.
+lorenz: „Treffen wir uns in der Mitte vom See, in der Nacht, in der die Sterne fallen. Ich rudere. Bringen Sie nur eine Decke mit.“
+= “Let us meet in the middle of the lake, on the night when the stars fall. I will row. Just bring a blanket.”
+ich: In der Mitte vom See.
+= In the middle of the lake.
+lorenz: Wo denn sonst?
+= Where else?
++zeige f_band20
+lorenz: Hm. Da ist eine Amsel drauf.
+= Hm. There’s a blackbird on it.
+Er spult zurück und hört sie noch einmal.
+= He winds it back and listens to it again.
++zeige f_tisch20
+lorenz: Zwei Tassen? Ich hab damals auch zwei Tassen mitgenommen. Die hängen oben. Ganz hinten.
+= Two cups? I took two cups with me, too, back then. They’re hanging in the galley. Right at the back.
++nichts
+lorenz: Passt auch nicht ins Schloss.
+= Doesn’t fit the lock either.
+@fakt f_ganz20 aussage
+# Was Lorenz geschrieben hat
+= What Lorenz wrote
+„Treffen wir uns in der Mitte vom See, in der Nacht, in der die Sterne fallen. Ich rudere. Bringen Sie nur eine Decke mit.“ Es war kein Angebot. Es war eine Einladung.
+= “Let us meet in the middle of the lake, on the night when the stars fall. I will row. Just bring a blanket.” It wasn’t an offer. It was an invitation.
+
+// ------------------------------------------------------------- Zimmer vier
+@ziel z_winters20 wenn=f_schluessel20 fertig=f_beide20
+# Zimmer vier haben die Winters. Frag beide, und zwar einzeln.
+= Room four belongs to the Winters. Ask them both, one at a time.
+? Sie sind auf dem Sonnendeck. Danach leg ihre beiden Aussagen im Notizbuch nebeneinander.
+= They are on the sun deck. Then put their two statements side by side in your notebook.
+@gespraech alma wenn=ereignis:minute20,!ereignis:gestehen20
+Frau Winter hat sich zurückgelehnt und zählt Sterne an den Fingern ab. Sie ist bei der zweiten Hand.
+= Mrs. Winter has leaned back and is counting stars on her fingers. She is on her second hand.
++thema vier_a20 wenn=f_schluessel20 gibt=f_alma20
+# Ist das hier Ihr Zimmerschlüssel?
+= Is this your room key?
+Sie sieht zu ihrem Mann hinüber. Er hört nicht zu. Er steht da und schläft.
+= She looks across at her husband. He isn’t listening. He is standing there asleep.
+alma: Den habe ich verloren. Ich ganz allein. Mein Mann weiß nichts davon, und das kann auch so bleiben.
+= I lost it. I did, nobody else. My husband doesn’t know, and there’s no need for that to change.
++thema zuletzt_a20 wenn=f_beide20 gibt=f_ring20
+# Ihr Mann sagt genau dasselbe von sich.
+= Your husband says exactly the same about himself.
+alma: Justus? Der nimmt das auf sich? Für mich?
+= Justus? He’s taking the blame? For me?
+Sie betrachtet ihn, wie er da steht, mit offenem Mund.
+= She studies him standing there with his mouth open.
+alma: Vierundfünfzig Jahre. Und er lügt immer noch so schlecht wie am ersten Tag.
+= Fifty-four years. And he still lies as badly as on the first day.
+alma: Dann war es ja keiner von uns! Warten Sie. Herr Taube wollte einen Anhänger daran machen. Ich hatte mir eine Sonne ausgesucht.
+= Then it was neither of us! Wait. Mr. Taube wanted to put a key ring on it. I’d chosen a sun.
++zeige f_band20 gibt=m_mai20
+Sie hört drei Töne lang zu. Dann setzt sie sich kerzengerade hin.
+= She listens for three notes. Then she sits bolt upright.
+alma: Das sind wir! Justus, das sind wir! Zweite Stimme! Das ist die Amsel vor unserem Fenster, im Mai!
+= That’s us! Justus, that’s us! The second part! That’s the blackbird outside our window, in May!
+justus: Ich war ein bisschen zu tief.
+= I was a little flat.
++nichts
+alma: Fragen Sie morgen noch einmal. Ich habe gerade einen Stern gezählt, der vielleicht ein Flugzeug war.
+= Ask me again tomorrow. I’ve just counted a star that may have been an aeroplane.
+@gespraech justus wenn=ereignis:minute20,!ereignis:gestehen20
+Herr Winter klopft seine Westentaschen ab, eine nach der anderen. Dann fängt er wieder bei der ersten an.
+= Mr. Winter is patting his waistcoat pockets, one after the other. Then he starts again with the first.
++thema vier_j20 wenn=f_schluessel20 gibt=f_justus20
+# Ist das hier Ihr Zimmerschlüssel?
+= Is this your room key?
+Er zieht dich zwei Schritte zur Seite, damit seine Frau es nicht hört.
+= He draws you two steps aside so that his wife can’t hear.
+justus: Den habe ich verloren. Bitte sagen Sie es ihr nicht. Alma verliert nie etwas. Sie hat ja nicht einmal mich verloren, und ich bleibe überall stehen.
+= I lost it. Please don’t tell her. Alma never loses anything. She hasn’t even lost me, and I stop and stare everywhere we go.
++thema zuletzt_j20 wenn=f_beide20 gibt=f_ring20
+# Ihre Frau sagt genau dasselbe von sich.
+= Your wife says exactly the same about herself.
+justus: Alma? Aber die verliert doch nie …
+= Alma? But she never loses …
+Er sieht zu ihr hinüber. Es dauert eine Weile, bis er weiterredet.
+= He looks across at her. It takes him a while to go on.
+justus: Dann war es keiner von uns. Dann hat ihn noch Herr Taube! Der wollte eine kleine Sonne daran machen.
+= Then it was neither of us. Then Mr. Taube must still have it! He wanted to put a little sun on it.
++nichts
+justus: Das ist nicht mein Schlüssel. Das ist überhaupt kein Schlüssel. Aber danke, dass Sie fragen.
+= That isn’t my key. That isn’t a key at all. But thank you for asking.
+@fakt f_alma20 aussage
+# „Ich habe ihn verloren“, sagt sie
+= “I lost it,” she says
+Alma Winter sagt, sie habe den Schlüssel von Zimmer vier verloren. Ihr Mann soll es nicht wissen.
+= Alma Winter says she lost the key to room four. Her husband isn’t to know.
+@fakt f_justus20 aussage
+# „Ich habe ihn verloren“, sagt er
+= “I lost it,” he says
+Justus Winter sagt, er habe den Schlüssel von Zimmer vier verloren. Seine Frau soll es nicht wissen.
+= Justus Winter says he lost the key to room four. His wife isn’t to know.
+@schluss f_alma20,f_justus20 gibt=f_beide20
+Jeder glaubt, es war der andere. Und jeder nimmt es auf sich. Das ist die netteste Lüge, die du seit Langem gehört hast. Zweimal.
+= Each thinks it was the other. And each takes the blame. It is the kindest lie you have heard for a long time. Twice.
+@fakt f_beide20 gedanke
+# Zwei Lügen, kein Verlust
+= Two lies, no loss
+Wenn beide den Schlüssel verloren haben, hat ihn keiner verloren. Jemand anders muss ihn zuletzt gehabt haben. Frag noch einmal nach.
+= If both of them lost the key, neither of them did. Somebody else must have had it last. Ask again.
+
+@ziel z_ring20 wenn=f_beide20 fertig=f_pult20
+# Wer hatte den Schlüssel von Zimmer vier zuletzt?
+= Who was the last to have the key to room four?
+? Sag einem der beiden Winters, was der andere gesagt hat. Danach führt die Spur zu einem Koffer im Salon.
+= Tell either of the Winters what the other one said. After that the trail leads to a suitcase in the saloon.
+@gespraech taube wenn=ereignis:minute20,!f_kaeufer20
+Herr Taube steht mitten im Salon, sehr gerade, die Hände auf dem Rücken. Zwischen seinen Fingern schaut etwas Gelbes hervor.
+= Mr. Taube is standing in the middle of the saloon, very straight, his hands behind his back. Something yellow is peeping out between his fingers.
++thema ring20 wenn=f_ring20 gibt=f_pult20
+# Sie hatten den Schlüssel von Zimmer vier.
+= You had the key to room four.
+taube: Nur eine Viertelstunde! Ich habe die Sonne angebracht. Dann wollte ich sehen, ob sie gerade hängt. Das beste Licht an Bord ist hinten am Lichtpult.
+= Only for a quarter of an hour! I put the sun on. Then I wanted to see if it was hanging straight. The best light on board is at the lighting desk at the back.
+taube: Da habe ich ihn hingelegt. Und dann fehlte mir mein Maßband. Als ich wiederkam, war er fort.
+= I put it down there. And then I couldn’t find my tape measure. When I came back, the key was gone.
+ich: Und Sie haben nichts gesagt?
+= And you didn’t say anything?
+taube: Ich dachte, die Herrschaften hätten ihn geholt. Man denkt ja immer, das hat schon jemand anders.
+= I thought the lady and gentleman had fetched it. One always thinks somebody else has seen to it.
++thema messen20
+# Was messen Sie da eigentlich?
+= What are you measuring, actually?
+taube: Nichts! Luft. Ich messe gern Luft. Vier Meter zwanzig.
+= Nothing! Air. I like measuring air. Four metres twenty.
++zeige f_verkauf20
+taube: Ich weiß davon gar nichts. Um neun, sagten Sie?
+= I know nothing at all about that. At nine, you said?
+Du hattest gar keine Uhrzeit gesagt.
+= You hadn’t mentioned any time.
++nichts
+taube: Damit reise ich nicht.
+= I don’t carry that line.
+@fakt f_ring20 aussage
+# Eine Sonne für Zimmer vier
+= A sun for room four
+Am Abend hat Herr Taube den Schlüssel von Zimmer vier mitgenommen, um einen Anhänger anzubringen. Die Winters haben ihn seitdem nicht gesehen.
+= In the evening Mr. Taube took the key to room four in order to put a key ring on it. The Winters haven’t seen it since.
+@fakt f_pult20 aussage
+# Er lag auf dem Lichtpult
+= It was on the lighting desk
+Vor elf lag der Schlüssel von Zimmer vier hinten auf dem Lichtpult, unter der besten Lampe an Bord. Kurz darauf war er weg.
+= Before eleven the key to room four was lying on the lighting desk at the back, under the best lamp on board. Soon after that it was gone.
+
+// ------------------------------------------------------------- Sekunde zwanzig
+@ziel z_pohl20 wenn=ereignis:minute20 fertig=f_schritte20
+# Jemand hat in der dunklen Minute jede Sekunde mitgeschrieben.
+= Somebody was writing down every second of the dark minute.
+? Frau Doktor Pohl liegt immer noch auf dem Sonnendeck.
+= Doctor Pohl is still lying on the sun deck.
+@gespraech pohl wenn=ereignis:minute20,!ereignis:gestehen20
+pohl: Vierunddreißig Stück bisher. Eine davon hat gewackelt. Dafür gibt es Abzug.
+= Thirty-four so far. One of them wobbled. That loses marks.
++thema stoerung20 gibt=f_schritte20
+# Hat Sie in der dunklen Minute etwas gestört?
+= Did anything disturb you in the dark minute?
+pohl: Gestört! Zweimal. Hier steht es.
+= Disturb me! Twice. Here it is.
+Sie blättert, ohne hinzusehen.
+= She turns the pages without looking.
+pohl: „Sekunde zwanzig. Jemand steigt über meine Füße, nach vorn. Leise Sohlen. Sekunde fünfzig. Dieselbe Person steigt zurück. Keine Entschuldigung. Geruch: frische Farbe.“
+= “Second twenty. Somebody climbs over my feet, heading forward. Soft soles. Second fifty. The same person climbs back. No apology. Smell: fresh paint.”
+ich: Woher wissen Sie, dass es dieselbe Person war?
+= How do you know it was the same person?
+pohl: Neben meinen Füßen liegt ein Kabel. Darüber sind heute Abend schon elf Leute gestolpert, bei Licht. Diese Person nicht. Im Dunkeln. Zweimal.
+= There is a cable next to my feet. Eleven people have tripped over it this evening, with the lights on. This person didn’t. In the dark. Twice.
++thema sueden_p20 wenn=stelle:karte20
+# Können Sie mir zeigen, wo Süden ist?
+= Can you show me where south is?
+pohl: Selbstverständlich. Legen Sie sich daneben. Stehend sieht man den Himmel ja nur von der Seite.
+= Naturally. Lie down next to me. If you stand, you only see the sky from the side.
++zeige f_schluessel20
+pohl: Zimmer vier. Gute Matratze, schwieriger Vogel.
+= Room four. Good mattress, difficult bird.
++zeige f_band20
+pohl: Ein Vogel, im August, um elf Uhr nachts? Dafür würde ich zum ersten Mal null Sterne vergeben.
+= A bird, in August, at eleven o’clock at night? For that I would give no stars for the first time ever.
++nichts
+pohl: Darf ich Ihnen ein Wort dazu ins Buch schreiben? „Verdeckt die Kassiopeia.“
+= May I write a word about that in my notebook? “Obscures Cassiopeia.”
+@fakt f_schritte20 aussage
+# Sekunde zwanzig, Sekunde fünfzig
+= Second twenty, second fifty
+Jemand stieg im Dunkeln über Frau Doktor Pohls Füße, erst nach vorn, dann zurück nach hinten. Die Person stolperte nicht über das Kabel und roch nach frischer Farbe.
+= Somebody climbed over Doctor Pohl’s feet in the dark, first forward, then back again. The person didn’t trip over the cable and smelled of fresh paint.
+
+@ziel z_wo20 wenn=f_schritte20 fertig=raetsel:r_wo20
+# Stell die dunkle Minute auf dem Sonnendeck nach.
+= Re-enact the dark minute on the sun deck.
+? Stell dich mitten auf das Deck, zwischen die Liegestühle.
+= Stand in the middle of the deck, among the deckchairs.
+@stelle nachstellen20 ort=sonnendeckmitte wenn=f_schritte20,!raetsel:r_wo20
+# Mitten auf dem Sonnendeck
+= In the middle of the sun deck
+Von hier aus sind es fünf Schritte bis zu Frau Doktor Pohls Füßen. Und jeder an Bord hat dir gesagt, wo er war.
+= From here it is five steps to Doctor Pohl’s feet. And everybody on board has told you where they were.
++griff wer_wo20 raetsel=r_wo20
+# Alle an ihren Platz stellen
+= Put everybody in their places
+@raetsel r_wo20 art=handgriff gibt=f_alibi20
+# Sechzig Sekunden
+= Sixty seconds
+Stell alle dorthin, wo sie sagen, dass sie waren.
+= Put everybody where they say they were.
+$ handgriff: "tathergang"
+$ figuren: ["lorenz", "alma", "justus", "taube", "pohl", "maike"]
+$ tuer: "am_niedergang"
++platz liege ort=am_ersten_liegestuhl
+# Liegestuhl
+= Deckchair
++platz planke x=14.5 y=17.5
+# Laufplanke
+= Gangplank
++platz decken ort=am_liegestuhl_pohl
+# Drei Schals
+= Three shawls
++platz treppe ort=am_niedergang
+# Niedergang
+= Companionway
++platz rohr x=24.5 y=18.5
+# Fernrohr
+= Telescope
++platz rad ort=am_steuerrad_see
+# Steuerrad
+= Wheel
++aussagen
+- Lorenz: „An der Reling, beim Fernrohr. Die ganze Minute.“
+= Lorenz: “At the rail, by the telescope. The whole minute.”
+- Frau Winter: „Im Liegestuhl. Ich bin nicht aufgestanden. In meinem Alter überlegt man sich das vorher.“
+= Mrs. Winter: “In my deckchair. I didn’t get up. At my age you think about that beforehand.”
+- Herr Winter: „Erst neben meiner Frau. Bei fünfzehn bin ich zur Laufplanke, etwas suchen. Bei vierzig stand ich wieder neben ihr.“
+= Mr. Winter: “First next to my wife. At fifteen I went to the gangplank to look for something. At forty I was standing next to her again.”
+- Herr Taube: „Am Niedergang. Bei fünfzehn bin ich hinunter in den Salon. Ich mag es nicht, wenn man den Boden nicht sieht.“
+= Mr. Taube: “At the companionway. At fifteen I went down to the saloon. I don’t like not being able to see the floor.”
+- Frau Doktor Pohl: „Ich lag. Ich liege noch.“
+= Doctor Pohl: “I was lying down. I still am.”
+- Maike: „Hinten am Pult. Ich hab gezählt. Hat ja jeder gehört.“
+= Maike: “At the desk at the back. I was counting. Everybody heard me, after all.”
++moment 0:10 lorenz=rohr alma=liege justus=liege taube=treppe pohl=decken maike=-
+Alle sehen nach oben.
+= Everybody is looking up.
+! lorenz: Er ging hinaus, bevor das Licht ausging. Das Steuerrad war allein.
+= He went out before the lights did. The wheel was on its own.
+! alma: Sie sagt, sie ist nicht aufgestanden.
+= She says she didn’t get up.
+! justus: Losgegangen ist er erst bei fünfzehn.
+= He didn’t set off until fifteen.
+! taube: Bei zehn war er noch oben.
+= At ten he was still up here.
+! pohl: Sie lag. Sie liegt noch.
+= She was lying down. She still is.
+! maike: Ihre Stimme kam von hinten. Das Lichtpult ist hier nicht im Bild.
+= Her voice came from the back. The lighting desk isn’t in this picture.
++moment 0:20 lorenz=rohr alma=liege justus=planke taube=- pohl=decken maike=-
+Jemand steigt über Frau Doktor Pohls Füße.
+= Somebody climbs over Doctor Pohl’s feet.
+! lorenz: Die ganze Minute, sagt er.
+= The whole minute, he says.
+! justus: Er suchte etwas an der Laufplanke.
+= He was looking for something at the gangplank.
+! taube: Da war er schon unten im Salon.
+= By then he was already down in the saloon.
+! maike: Bei zwanzig hat sie weitergezählt, hinten, laut und deutlich.
+= At twenty she was still counting, at the back, loud and clear.
++moment 0:50 lorenz=rohr alma=liege justus=liege taube=- pohl=decken maike=-
+Dieselbe Person steigt zurück.
+= The same person climbs back.
+! lorenz: Er hat sich nicht vom Fleck gerührt.
+= He didn’t move from the spot.
+! justus: Seit vierzig stand er wieder neben seiner Frau.
+= He had been back beside his wife since forty.
+! taube: Er kam erst wieder hoch, als das Licht anging.
+= He didn’t come back up until the lights came on.
+! maike: Bei fünfzig hat sie weitergezählt, hinten, laut und deutlich.
+= At fifty she was still counting, at the back, loud and clear.
++ende
+Alle stehen dort, wo sie sagen. Und trotzdem geht jemand mitten hindurch. Fünf Leute hast du gesehen, bevor das Licht ausging. Eine Person hast du nur gehört.
+= Everybody is standing where they say. And yet somebody walks right through the middle. Five of these people you saw before the lights went out. One person you only heard.
+? Lies nach, wann Herr Winter und Herr Taube losgegangen sind.
+= Read again when Mr. Winter and Mr. Taube set off.
+@fakt f_alibi20 gedanke
+# Eine Stimme ist kein Alibi
+= A voice is not an alibi
+Auf dem Sonnendeck war jeder dort, wo er sagt. Nur vom Lichtpult weiß man es nicht. Von dort kam eine Stimme, sonst nichts.
+= On the sun deck everybody was where they say they were. Only about the lighting desk can’t you be sure. A voice came from there, nothing else.
+
+// ------------------------------------------------------------- Das Band
+@ziel z_band20 wenn=raetsel:r_wo20 fertig=raetsel:r_band20
+# Eine Stimme ist kein Alibi. Sieh dir das Lichtpult an.
+= A voice is not an alibi. Take a look at the lighting desk.
+? Es steht hinten auf dem Achterdeck. Maike ist gerade vorn am Bug.
+= It is on the aft deck. Maike is up at the bow just now.
+@stelle pult20 ort=am_lichtpult_see wenn=raetsel:r_wo20
+# Das Lichtpult
+= The lighting desk
+Zwanzig Regler, sauber beschriftet. Daneben steht ein altes Tonbandgerät. Frau Sommer sitzt zwei Schritte weiter und sieht gründlich in die andere Richtung.
+= Twenty sliders, neatly labelled. Beside them is an old tape recorder. Mrs. Sommer is sitting two steps away, looking thoroughly in the other direction.
++griff regler20
+# Die Beschriftung
+= The labels
+„Lampions vorn“, „Lampions hinten“, „Salon“. Unter dem letzten Regler steht: „Unten.“ Er gehört zu keiner Lampe, die du kennst.
+= “Lanterns front”, “Lanterns back”, “Saloon”. Under the last slider it says: “Bottom.” It doesn’t belong to any lamp you know.
++griff geraet20 raetsel=r_band20 wenn=!raetsel:r_band20
+# Das Tonbandgerät einschalten
+= Turn on the tape recorder
+@raetsel r_band20 art=handgriff gibt=f_band20
+# Bis sechzig
+= Up to sixty
+Im Hintergrund tickt eine Küchenuhr. Wo stolpert sie? Setz das fehlende Stück ein.
+= A kitchen clock is ticking in the background. Where does it stumble? Put the missing piece back in.
+$ handgriff: "tonband"
++satz maike
+# Maike
+= Maike
+Licht aus in drei, zwei, eins.
+= Lights off in three, two, one.
++satz maike
+# Maike
+= Maike
+Eins. Zwei. Drei. Vier. Fünf. Sechs.
+= One. Two. Three. Four. Five. Six.
++satz maike knackt=ja
+# Maike
+= Maike
+Vierzehn. Fünfzehn. Sechzehn. Siebzehn.
+= Fourteen. Fifteen. Sixteen. Seventeen.
++satz maike
+# Maike
+= Maike
+Neunundzwanzig. Dreißig. Einunddreißig.
+= Twenty-nine. Thirty. Thirty-one.
++satz maike schnitt=ja
+# Maike
+= Maike
+Sechsunddreißig. Siebenunddreißig.
+= Thirty-six. Thirty-seven.
++satz maike
+# Maike
+= Maike
+Achtunddreißig. Neununddreißig. Vierzig.
+= Thirty-eight. Thirty-nine. Forty.
++satz maike
+# Maike
+= Maike
+Achtundfünfzig. Neunundfünfzig. Sechzig.
+= Fifty-eight. Fifty-nine. Sixty.
++schnipsel hedwig nach=4
+# Das Stück mit dem Klappern
+= The piece with the clattering
+Maike? Mit wem redest du denn? Die Eier sind fertig!
+= Maike? Who are you talking to? The eggs are ready!
++schnipsel maike
+# Ein Stück mit Husten
+= A piece with coughing
+Einundvierzig. Nein. Noch mal von vorn.
+= Forty-one. No. Once more from the beginning.
+! Da tickt keine Küchenuhr. Da rauscht eine Heizung. Das ist ein anderer Tag.
+= There is no kitchen clock ticking there. There is a radiator hissing. That was another day.
++schnipsel alma
+# Ein gepfiffenes Stück
+= A whistled piece
+Justus, nicht so laut. Das ist ihre Stelle.
+= Justus, not so loud. This is her bit.
+! Das kommt viel früher am Morgen. Da ist von Eiern noch keine Rede.
+= That is from much earlier in the morning. Nobody is talking about eggs yet.
+? Achte auf die Uhr, nicht auf die Zahlen. Einmal knackt es nur.
+= Listen to the clock, not to the numbers. In one place it only crackles.
+! Jetzt hörst du auch den Rest. Hinter den Zahlen singt eine Amsel. Zwei Leute pfeifen die zweite Stimme dazu.
+= Now you can hear the rest as well. Behind the numbers a blackbird is singing. Two people are whistling the second part.
+! Frau Sommer hat den Kopf gehoben. „Das bin ja ich“, sagt sie. „Das war im Mai. Sie stand am Küchenfenster und hat gezählt. Ich dachte, das ist fürs Theater.“ Dann sieht sie wieder weg. Aber nicht mehr so gründlich.
+= Mrs. Sommer has raised her head. “But that’s me,” she says. “That was in May. She was standing at the kitchen window, counting. I thought it was for the theatre.” Then she looks away again. But no longer so thoroughly.
+@fakt f_band20 ding
+# Die Stimme kam vom Band
+= The voice was on tape
+Die Stimme, die um elf bis sechzig gezählt hat, war eine Aufnahme aus dem Mai. Im Hintergrund singt eine Amsel, und Amseln singen im August nicht mehr.
+= The voice that counted to sixty at eleven was a recording made in May. In the background a blackbird is singing, and blackbirds no longer sing in August.
+- Gezählt hat: Maike, drei Monate zu früh
+= Counted by: Maike, three months early
+
+@gespraech hedwig wenn=ereignis:minute20,!ereignis:gestehen20
+Frau Sommer hat sich eine Decke um die Knie gelegt. Unter Protest, das sieht man an den Falten.
+= Mrs. Sommer has put a blanket round her knees. Under protest, you can tell by the creases.
+hedwig: Stehen geblieben. Mitten auf dem See. Das passt zu ihm.
+= Stopped dead. In the middle of the lake. That’s just like him.
++thema passt20
+# Warum passt das zu ihm?
+= Why is that just like him?
+hedwig: Weil er immer stehen bleibt. Er hat früher zwanzig Minuten an meinem Steg gehalten und nur gesagt: „Schöner Kuchen.“ Zwanzig Minuten! Zwei Wörter!
+= Because he always stops dead. He used to stay at my jetty for twenty minutes, and all he’d say was: “Nice cake.” Twenty minutes! Two words!
+ich: Und Sie?
+= And you?
+hedwig: Ich habe gesagt: „Pflaume.“
+= I said: “Plum.”
++zeige f_schluessel20
+hedwig: Der gehört an mein Schlüsselbrett. Messing, runder Griff. Eckige kneifen in der Tasche.
+= That belongs on my key rack. Brass, with a round bow. Square ones pinch in your pocket.
+Du kennst diesen Satz schon. Du hast ihn vor Kurzem aus einem anderen Mund gehört.
+= You already know that sentence. You heard it a short while ago from somebody else.
++zeige f_antwort20
+hedwig: Das hat er aufgehoben? In Stücken?
+= He kept that? In pieces?
+Sie streicht mit dem Finger über die Klebestellen. Es sind sehr viele.
+= She runs a finger over the joins. There are a great many of them.
+hedwig: Auf „Nie im Leben“ war ich stolz. Eine Woche lang ungefähr.
+= I was proud of “Not on your life”. For about a week.
++zeige f_bordbuch20
+hedwig: Gewartet? Auf wen denn?
+= Waited? Who for?
+Du siehst auf den Umschlag. Sie sieht auch auf den Umschlag. Dann sieht sie schnell aufs Wasser.
+= You look at the envelope. She looks at the envelope, too. Then she quickly looks at the water.
++zeige f_ganz20
+Du machst den Mund auf. Dann machst du ihn wieder zu. Das ist nicht dein Satz. Er steckt in ihrem Umschlag.
+= You open your mouth. Then you shut it again. It isn’t your sentence. It is in her envelope.
++zeige f_band20
+hedwig: Sie hat etwas vor. Ich kenne das Kind seit neununddreißig Jahren. Wenn sie so freundlich zu mir ist, hat sie etwas vor.
+= She’s up to something. I’ve known that child for thirty-nine years. When she’s this nice to me, she’s up to something.
++nichts
+hedwig: Ich rede nicht mit. Ich weiß nur gern, worüber die anderen reden.
+= I’m not joining in. I just like to know what the others are talking about.
+
+@gespraech maike wenn=ereignis:minute20,!ereignis:gestehen20
+Maike überprüft die Kabel am Bug. Es sind zwei. Sie überprüft sie schon eine ganze Weile.
+= Maike is checking the cables at the bow. There are two of them. She has been checking them for quite a while.
+maike: Alles in Ordnung hier. Also, bis auf alles.
+= Everything’s all right here. Well, except for everything.
++thema ruhig20
+# Du wirkst ziemlich ruhig.
+= You seem pretty calm.
+maike: Wenn auf der Bühne was schiefgeht, sieht man mich ja nicht. Da übt man das. Im Dunkeln stehen und atmen.
+= When something goes wrong on stage, nobody can see me. So you practise. Standing in the dark and breathing.
++zeige f_farbe20
+Sie steckt die Hände in die Hosentaschen. Zu spät. Am linken Daumen war etwas Grünes.
+= She puts her hands in her trouser pockets. Too late. There was something green on her left thumb.
+maike: Bühnenfarbe. Geht nie ab.
+= Stage paint. Never comes off.
++zeige f_band20
+maike: Ja. Das bin ich. Ich zähl schneller, wenn ich aufgeregt bin. Vom Band sind es genau sechzig Sekunden.
+= Yes. That’s me. I count faster when I’m nervous. On tape it’s exactly sixty seconds.
+ich: Und wo warst du in der Zeit?
+= And where were you in the meantime?
+maike: Fragst du mich das noch mal, wenn du alles weißt? Nicht vorher. Bitte.
+= Will you ask me again when you know everything? Not before. Please.
++zeige f_glas20
+maike: Kinder. Man klebt extra einen Zettel dran.
+= Kids. You even stick a note on it.
+Sie beißt sich auf die Lippe. Es ist ihr zu spät eingefallen, dass sie das nicht wissen kann.
+= She bites her lip. It has occurred to her too late that she can’t possibly know that.
++nichts
+maike: Gehört das zum Licht? Nein? Dann weiß ich es nicht.
+= Is that anything to do with the lights? No? Then I don’t know.
+
+// ------------------------------------------------------------- Kalte Füße
+@gespraech fatma wenn=ereignis:minute20,!ereignis:gestehen20
+Fatma schneidet Pflaumenkuchen in zwanzig gleiche Stücke. Eines davon ist so groß wie ein Daumennagel.
+= Fatma is cutting plum cake into twenty equal slices. One of them is the size of a thumbnail.
+fatma: Für den Bären. Man darf keinen vergessen, Schatz. Sonst hat man nachher eine Akte.
+= For the bear. You mustn’t forget anybody, darling. Or you end up with a case file.
++thema kalt20
+# Wie geht es den Leuten?
+= How is everybody?
+fatma: Sie frieren und tun so, als wär es romantisch. Hinten auf dem Achterdeck stehen Truhen. Sieh mal nach, ob da Decken drin sind.
+= They’re freezing and pretending it’s romantic. There are chests at the back on the aft deck. Have a look and see if there are any blankets in them.
++thema meinung20 wenn=f_antwort20
+# Fatma, was hältst du von den beiden?
+= Fatma, what do you make of those two?
+fatma: Zwei Leute, die sich seit achtundzwanzig Jahren jeden Tag ansehen. Über einen halben See hinweg. Und beide sagen: Der andere hat angefangen.
+= Two people who’ve been looking at each other every day for twenty-eight years. Across half a lake. And both of them say: the other one started it.
+fatma: In Papier kann ich so was kleben. In Menschen muss man warten, bis sie es selber merken.
+= With paper I can mend that kind of thing. With people you have to wait until they notice for themselves.
++zeige f_decken20
+fatma: Zwanzig? Genau zwanzig? Schatz, ich pack seit vierzig Jahren für andere Leute. So viele nimmt man nur mit, wenn man die Liste kennt.
+= Twenty? Exactly twenty? Darling, I’ve been packing for other people for forty years. You only bring that many if you’ve seen the list.
++zeige f_antwort20
+fatma: Gutes Papier. Schlechte Laune. Und einer hat jeden Schnipsel aufgehoben. Weißt du, was das heißt? Ich schon.
+= Good paper. Bad temper. And somebody kept every scrap. Do you know what that means? I do.
++nichts
+fatma: Leg es da hin. Nicht auf den Kuchen!
+= Put it over there. Not on the cake!
+
+@ziel z_decken20 wenn=ereignis:minute20 fertig=f_decken20
+# Es wird kühl an Deck. Such Decken für alle.
+= It is getting chilly on deck. Find blankets for everybody.
+? Hinten auf dem Achterdeck stehen zwei Truhen, links an der Wand.
+= There are two chests on the aft deck, on the left by the wall.
+@stelle decken20 ort=an_den_deckentruhen wenn=ereignis:minute20
+# Die Truhen mit den Decken
+= The blanket chests
+Der Deckel ist nicht abgeschlossen. Er klemmt nicht einmal. Er hat gewartet.
+= The lid isn’t locked. It doesn’t even stick. It has been waiting.
++griff zaehlen20 gibt=f_decken20
+# Die Decken zählen
+= Count the blankets
+Neunzehn große Wolldecken, frisch gewaschen. Und eine zwanzigste, so klein wie ein Taschentuch, mit einem gestickten Knopf in der Ecke.
+= Nineteen big woollen blankets, freshly washed. And a twentieth, as small as a handkerchief, with a button embroidered in one corner.
+Du verteilst sie. Es geht genau auf. Herr Knopf bekommt seine zuletzt und sieht aus, als hätte er nichts anderes erwartet.
+= You hand them out. They go round exactly. Mr. Button gets his last and looks as if he had expected nothing less.
+@fakt f_decken20 ding
+# Zwanzig Decken
+= Twenty blankets
+In den Truhen lagen genau zwanzig Decken, eine davon für einen Bären. Jemand wusste vorher, wer mitfährt. Und dass die Nacht lang wird.
+= There were exactly twenty blankets in the chests, one of them for a bear. Somebody knew in advance who would be on board. And that it would be a long night.
+
+// ------------------------------------------------------------- Bitte dranlassen
+@ziel z_kinder20 wenn=ereignis:minute20 fertig=f_glas20
+# Zwei Leute an Bord sehen den ganzen Abend ins Wasser.
+= Two people on board have been looking into the water all evening.
+? Tilda und Ole angeln am Heck. Sie antworten genau auf das, was man sie fragt.
+= Tilda and Ole are fishing at the stern. They answer exactly what they are asked.
+@gespraech tilda wenn=ereignis:minute20,!f_glas20
+tilda: Wir geben Auskunft. Aber nur auf richtige Fragen.
+= We’re giving out information. But only for proper questions.
+Sie zeigt auf den Poller neben sich. Das ist offenbar der Platz für Leute mit Fragen.
+= She points at the bollard next to her. That is evidently the place for people with questions.
+@gespraech ole wenn=ereignis:minute20,!ereignis:morgen20
+ole: Ich weiß was. Aber ich hab Tilda gesagt, ich sag nur was, wenn einer fragt.
+= I know something. But I told Tilda I’d only say it if somebody asks.
++thema weisst20
+# Was weißt du denn?
+= What do you know?
+ole: Dass man nicht alles essen darf, was in einem Marmeladenglas ist.
+= That you mustn’t eat everything that’s in a jam jar.
++thema mal20
+# Musst du immer noch mal?
+= Do you still need the loo?
+ole: Ich war. Tilda hat solange gehalten. Sie sagt, es war nicht dasselbe.
+= I went. Tilda held it while I was gone. She says it wasn’t the same.
+@stelle fragen20 ort=an_der_heckleine wenn=ereignis:minute20,!raetsel:r_tilda20
+# Der Platz für Leute mit Fragen
+= The place for people with questions
+Vom Poller läuft eine zweite Schnur ins Wasser. Sie gehört nicht zu den Kindern. Sie ist aus Nylon und sehr ordentlich verknotet.
+= A second line runs from the bollard into the water. It doesn’t belong to the children. It is nylon and very neatly tied.
++griff richtig20 raetsel=r_tilda20
+# Tilda etwas fragen. Aber richtig.
+= Ask Tilda something. But properly.
+@raetsel r_tilda20 art=handgriff gibt=f_glas20
+# Richtige Fragen
+= Proper questions
+Frag genau. Sie antwortet genau.
+= Ask precisely. She answers precisely.
+$ handgriff: "befragen"
+$ person: "tilda"
++ton miene=ruhig
+Eine Frage nach der anderen. Ole führt eine Strichliste.
+= One question at a time. Ole’s keeping a tally.
+++antwort gut=2 miene=freundlich
+# Habt ihr heute etwas hochgezogen, das nicht in eurem Eimer ist?
+= Did you pull anything up today that isn’t in your bucket?
+Ja.
+= Yes.
+++antwort gut=1 miene=ruhig
+# Gibt es etwas Neues?
+= Is there any news?
+Ole musste mal.
+= Ole needed the loo.
+++antwort gut=0 miene=misstrauisch
+# Habt ihr etwas angestellt?
+= Have you been up to something?
+Nein. Das war eine schlechte Frage.
+= No. That was a bad question.
++ton miene=freundlich
+Jetzt kannst du es schon besser. Noch eine.
+= You’re getting better at it. One more.
+++antwort gut=2 miene=ruhig
+# Was war es, und wo ist es jetzt?
+= What was it, and where is it now?
+Das sind zwei Fragen. Ein Marmeladenglas. Und da, wo es vorher war.
+= That’s two questions. A jam jar. And back where it was before.
+++antwort gut=1 miene=ruhig
+# War es groß?
+= Was it big?
+Mittel.
+= Medium.
+++antwort gut=0 miene=misstrauisch
+# Darf ich mal eure Eltern sprechen?
+= May I speak to your parents?
+Papa hat eine Liste. Stell dich hinten an.
+= Dad has a list. Join the queue.
++schweigen miene=misstrauisch sekunden=7
+Drin hat es geklappert. Aufgemacht haben wir es nicht. Auf dem Deckel stand nämlich …
+= There was something rattling inside. We didn’t open it. Because on the lid it said …
+- Ole tritt von einem Bein auf das andere.
+= Ole shifts from one leg to the other.
+- Im Eimer klappert die halbe Pfanne.
+= The half frying pan rattles in the bucket.
+- Tilda prüft, ob du noch zuhörst.
+= Tilda checks whether you are still listening.
+! Du fragst, was auf dem Deckel stand. „Das wollte ich gerade sagen“, sagt Tilda streng und fängt noch einmal an.
+= You ask what it said on the lid. “I was just about to tell you,” says Tilda sternly, and starts again.
+> … bitte bis Sonnenaufgang dranlassen. Danke. Da stand bitte und danke!
+= … please leave until sunrise. Thank you. It said please and thank you!
++ende
+Also haben wir es wieder reingelassen. Bei bitte und danke kann man nichts machen.
+= So we let it back in. There’s nothing you can do about please and thank you.
+? Zwei Fragen in einem Satz sind erlaubt, wenn sie gut sind.
+= Two questions in one sentence are allowed if they are good ones.
+@fakt f_glas20 aussage
+# Ein Glas an einer Schnur
+= A jar on a string
+Am Heck hängt ein Marmeladenglas im Wasser, darin klappert etwas. Auf dem Deckel steht: „Bitte bis Sonnenaufgang dranlassen. Danke.“ Die Kinder haben sich daran gehalten.
+= A jam jar is hanging in the water at the stern, with something rattling inside. The lid says: “Please leave until sunrise. Thank you.” The children did as they were asked.
+
+@ziel z_magnet20 wenn=f_glas20 fertig=raetsel:r_magnet20
+# Leih dir Tildas Magneten und hol das Glas herauf.
+= Borrow Tilda’s magnet and bring up the jar.
+? Der Poller am Heck ist jetzt dein Platz.
+= The bollard at the stern is your place now.
+@gespraech tilda wenn=f_glas20,!ereignis:morgen20
+tilda: Du kannst meinen Magneten haben. Aber langsam ziehen. Metall ist scheu.
+= You can have my magnet. But pull slowly. Metal is shy.
++thema bitte20
+# Warum habt ihr das Glas nicht aufgemacht?
+= Why didn’t you open the jar?
+tilda: Da stand bitte. Wenn einer bitte schreibt, ist es ihm wichtig. Sonst schreibt man Achtung.
+= It said please. If somebody writes please, it matters to them. Otherwise people write warning.
++thema pfanne20 wenn=m_pfanne20
+# Passt die andere Hälfte?
+= Does the other half fit?
+Tilda hält die beiden Hälften der Pfanne aneinander. Es fehlt ein Splitter in der Mitte, sonst stimmt es.
+= Tilda holds the two halves of the frying pan together. There is a splinter missing in the middle, otherwise it matches.
+tilda: Die hat auf dem Grund gewartet. Ich hab’s ja gesagt.
+= It was waiting on the bottom. I told you.
++nichts
+tilda: Da stand nicht bitte drauf. Dann ist es nicht so wichtig.
+= It didn’t say please on that. Then it isn’t so important.
+@stelle angel20 ort=an_der_heckleine wenn=f_glas20,!raetsel:r_magnet20
+# Der Poller am Heck
+= The bollard at the stern
+Unten im Wasser ist es schwarz. Manchmal blinkt etwas. Es kann ein Stern sein, der sich verlaufen hat.
+= Down in the water it is black. Now and then something glints. It may be a star that has lost its way.
++griff angeln20 raetsel=r_magnet20
+# Den Magneten hinunterlassen
+= Let down the magnet
+@raetsel r_magnet20 art=handgriff
+# Metall ist scheu
+= Metal is shy
+Hol das Glas mit dem Magneten nach oben. Langsam.
+= Bring the jar up with the magnet. Slowly.
+$ handgriff: "magnet"
++fang glas20 was=einmachglas x=70 tief=62 schwer=2 muss=ja
+Da ist es. Der Deckel ist aus Blech, und darunter klappert es.
+= There it is. The lid is tin, and something is rattling underneath it.
++fang loeffel20 was=loeffel x=18 tief=95 schwer=1
+Ein Löffel. Tilda legt ihn zu dem anderen. „Bald können wir aufdecken“, sagt sie.
+= A spoon. Tilda puts it with the other one. “We’ll be able to lay the table soon,” she says.
++fang pfanne20 was=halbe_pfanne x=42 tief=95 schwer=3 gibt=m_pfanne20
+Tilda sagt erst gar nichts. Dann holt sie die halbe Pfanne aus dem Eimer. „Die andere Hälfte“, flüstert sie.
+= At first Tilda says nothing at all. Then she takes the half frying pan out of the bucket. “The other half,” she whispers.
+? Das Glas hängt an einer Schnur, rechts von der Mitte. Es liegt nicht auf dem Grund.
+= The jar is hanging on a string, right of centre. It isn’t on the bottom.
+! Auf dem Glas klebt ein Etikett in einer runden Schrift: „Pflaume, Pension Sommer.“ Pflaumen sind keine drin.
+= There is a label on the jar in a round hand: “Plum, Sommer guest house.” There are no plums in it.
+@ereignis glas20 wenn=raetsel:r_magnet20 gibt=f_echter20 zu=heckmitte
+# Bitte und danke
+= Please and thank you
+Im Glas liegt der echte Schlüssel, in ein Geschirrtuch gewickelt, damit er nicht friert. Ein grüner Daumen hat den Deckel zugedrückt.
+= In the jar lies the real key, wrapped in a tea towel so that it won’t catch cold. A green thumb pressed the lid shut.
+Du könntest ihn jetzt nach vorn bringen. In zwanzig Minuten wärt ihr alle zu Hause.
+= You could take it forward now. In twenty minutes you would all be home.
+milo: Aber da steht bitte.
+= But it says please.
++wahl
+# Was machst du mit dem Schlüssel?
+= What do you do with the key?
+++option gleich20 gibt=g_zb_schluessel_gleich
+# Lorenz soll ihn haben. Es ist sein Schiff.
+= Lorenz should have it. It’s his ship.
+Lorenz sieht den Schlüssel an. Dann liest er den Deckel, zweimal. Dann steckt er den Schlüssel ein. Nicht ins Pult, in die Brusttasche.
+= Lorenz looks at the key. Then he reads the lid, twice. Then he puts the key away. Not in the panel, in his breast pocket.
+lorenz: Wer bitte schreibt, hat einen Grund. Sonnenaufgang ist um sechs. Das halten wir aus.
+= If somebody writes please, there’s a reason. Sunrise is at six. We can manage that.
+++option morgen20w gibt=g_zb_schluessel_morgen
+# Er bleibt, wo er war. Bis Sonnenaufgang.
+= It stays where it was. Until sunrise.
+Du schraubst den Deckel zu und lässt das Glas wieder hinunter. Tilda macht den Knoten. Sie nickt dir zu, wie einem Kollegen.
+= You screw the lid back on and let the jar down again. Tilda ties the knot. She gives you a nod, the kind you give a colleague.
+Lorenz steht plötzlich hinter euch. Er hat alles gesehen.
+= Lorenz is suddenly standing behind you. He has seen everything.
+lorenz: Hängt er gut?
+= Is it hanging all right?
+ich: Er hängt gut.
+= It’s hanging fine.
+lorenz: Dann ist ja gut.
+= That’s all right, then.
+@fakt f_echter20 ding
+# Der echte Schlüssel
+= The real key
+Er steckte in einem Pflaumenglas aus der Pension Sommer. Niemand wollte ihn stehlen. Jemand wollte nur, dass das Schiff bis Sonnenaufgang genau hier bleibt.
+= It was in a plum jar from the Sommer guest house. Nobody wanted to steal it. Somebody just wanted the ship to stay exactly here until sunrise.
+
+// ------------------------------------------------------------- Die Keksdose
+@ziel z_kajuete20 wenn=m_dose20 fertig=f_bordbuch20,raetsel:r_antwort20
+# Lorenz sagt, in der Kajüte steht eine Keksdose. Vielleicht mit Ersatzschlüssel.
+= Lorenz says there is a biscuit tin in the cabin. Maybe with a spare key.
+? Die Kajüte liegt unter Deck, zwischen Maschine und Kombüse. Sieh dir das Regal und die Koje an.
+= The cabin is below deck, between the engine and the galley. Look at the shelf and the bunk.
+@stelle bordbuch20 ort=an_den_bordbuechern
+# Das Regal mit den Bordbüchern
+= The shelf with the logbooks
+Neununddreißig Bände, alle gleich blau. Lorenz hat jeden Tag seines Lebens eine Zeile gegönnt. Nie zwei.
+= Thirty-nine volumes, all the same blue. Lorenz has granted every day of his life one line. Never two.
++griff alltag20
+# Irgendeinen Band aufschlagen
+= Open any volume
+„Wind West. Achtzehn Gäste. Einer hat gewinkt.“ Am nächsten Tag: „Wind West. Zwölf Gäste. Keiner.“
+= “Wind from the west. Eighteen guests. One waved.” The next day: “Wind from the west. Twelve guests. None.”
++griff august20 gibt=f_bordbuch20
+# Immer den zwölften August aufschlagen
+= Look up the twelfth of August each time
+Du ziehst Band um Band heraus. Siebenundzwanzig Mal steht dort dieselbe Zeile: „Maschine aus. Eine Minute. Weiter.“
+= You pull out volume after volume. Twenty-seven times it is the same line: “Engine off. One minute. On.”
+Nur im ersten Jahr steht etwas anderes. „Gerudert. Gewartet bis fünf. Weiter.“ Das letzte Wort ist so fest geschrieben, dass man es drei Seiten später noch fühlt.
+= Only in the first year does it say something else. “Rowed. Waited until five. On.” The last word is written so hard that you can still feel it three pages later.
+@fakt f_bordbuch20 schrift
+# „Gewartet bis fünf“
+= “Waited until five”
+Seit siebenundzwanzig Jahren stellt Lorenz in dieser Nacht für eine Minute die Maschine ab. Im Jahr davor steht: „Gerudert. Gewartet bis fünf. Weiter.“
+= For twenty-seven years Lorenz has stopped the engine for one minute on this night. The year before that it says: “Rowed. Waited until five. On.”
+- Ort: jedes Mal mitten auf dem See
+= Place: the middle of the lake every time
+- Auf wen: steht nicht da
+= For whom: it doesn’t say
+@stelle koje20 ort=an_der_koje_see
+# Die Koje und die Keksdose
+= The bunk and the biscuit tin
+Eine Decke, sehr glatt. Darüber zwei Haken. Am einen hängt eine Öljacke. Der andere ist blank geputzt, und es hängt nichts daran.
+= One blanket, very smooth. Two hooks above it. An oilskin hangs on one. The other has been polished until it shines, and there is nothing on it.
++griff dose20 raetsel=r_antwort20
+# Die Keksdose öffnen
+= Open the biscuit tin
+Kein Ersatzschlüssel. Papierschnipsel. Jemand hat einen Brief zerrissen und dann jedes einzelne Stück aufgehoben.
+= No spare key. Scraps of paper. Somebody tore up a letter and then kept every single piece.
+@raetsel r_antwort20 art=handgriff gibt=f_antwort20
+# Zehn Schnipsel in einer Keksdose
+= Ten scraps in a biscuit tin
+Setz den Brief zusammen.
+= Put the letter back together.
+$ handgriff: "brief"
+$ teile: 10
+$ rand: "gerissen"
+$ schrift: "hand"
+$ papier: "f3ead2"
++text
+Herr Abt,
+= Mr. Abt,
+in der Mitte?
+= in the middle?
+Nie im Leben.
+= Not on your life.
+Das Ganze
+= The whole thing
+oder gar nichts.
+= or nothing at all.
++gruss
+Hedwig Sommer
+= Hedwig Sommer
++stelle ganze20
+# Das Ganze
+= The whole thing
+Sie meinte die Rechnung. Aber das steht nirgends. Es steht nur da: Das Ganze.
+= She meant the bill. But it doesn’t say so anywhere. All it says is: the whole thing.
+- Das Ganze
+= The whole thing
++ende
+Du liest es zweimal. Als Antwort auf ein Angebot ist es stur. Als Antwort auf eine Einladung ist es etwas ganz anderes. Es kommt darauf an, was er sie gefragt hat.
+= You read it twice. As an answer to an offer it is stubborn. As an answer to an invitation it is something else entirely. It all depends on what he asked her.
+@fakt f_antwort20 schrift
+# „Nie im Leben“
+= “Not on your life”
+Hedwigs Antwort von damals. „In der Mitte? Nie im Leben. Das Ganze oder gar nichts.“ Lorenz hat sie zerrissen und alle zehn Schnipsel in einer Keksdose aufgehoben.
+= Hedwig’s answer back then. “In the middle? Not on your life. The whole thing or nothing at all.” Lorenz tore it up and kept all ten scraps in a biscuit tin.
+@ziel z_ganz20 wenn=f_antwort20 fertig=f_ganz20
+# Was hat Lorenz damals wirklich geschrieben? Er weiß es noch.
+= What did Lorenz really write back then? He still remembers.
+? Er steht im Ruderhaus. Frag ihn nach dem ganzen Brief.
+= He is in the wheelhouse. Ask him about the whole letter.
+@schluss f_antwort20,f_ganz20 gibt=f_vorbei20
+Er fragt nach einer Nacht. Sie antwortet auf eine Rechnung. Beide Antworten passen, und keine davon stimmt. Das ist das Gemeine an halben Sätzen: Sie passen fast überall.
+= He asks about a night. She answers a bill. Both answers fit, and neither is right. That is the mean thing about half sentences: they fit almost anywhere.
+@fakt f_vorbei20 gedanke
+# Zwei halbe Gespräche
+= Two half conversations
+Er lud sie auf den See ein. Sie lehnte einen Preis ab. Seit achtundzwanzig Jahren glauben beide, der andere habe Nein gesagt.
+= He invited her out on the lake. She turned down a price. For twenty-eight years they have both believed that the other one said no.
+
+// ------------------------------------------------------------- Einen Daumen weiter südlich
+@ziel z_karte20 wenn=ereignis:glas20 fertig=raetsel:r_sterne20
+# Warum genau hier? Sieh nach, wo das Schiff steht.
+= Why right here? Find out where the ship is.
+? Die Seekarte liegt im Ruderhaus auf dem Tisch. Für die Himmelsrichtung brauchst du die Sterne. Frau Doktor Pohl hat neben sich einen Liegestuhl frei.
+= The chart is on the table in the wheelhouse. For the direction you need the stars. Doctor Pohl has a free deckchair beside her.
+@stelle karte20 ort=am_seekartentisch wenn=ereignis:minute20
+# Der Kartentisch
+= The chart table
+Der See auf Papier, mit allen Tiefen. In der Mitte steht ein Bleistiftkreuz. Es ist achtundzwanzig Mal nachgezogen und schon halb durch das Papier.
+= The lake on paper, with all its depths. There is a pencil cross in the middle. It has been traced over twenty-eight times and is halfway through the paper.
++griff kreuz20
+# Das zweite Kreuz
+= The second cross
+Daneben ist noch eins, ganz frisch. Es liegt einen Daumen breit weiter südlich. Der Daumen selbst ist auch da, in Grün.
+= There is another one beside it, quite fresh. It is a thumb’s width further south. The thumb is there as well, in green.
++griff kompass20
+# Nach Süden, sagt der Kompass, geht es …
+= South, says the compass, is …
+Die Nadel zeigt auf Tilda. Tilda geht drei Schritte nach links. Die Nadel auch. Du siehst zu, wie Norden an der Reling entlangläuft und einen Eimer trägt.
+= The needle points at Tilda. Tilda takes three steps to the left. So does the needle. You watch north walk along the rail, carrying a bucket.
+Solange dieser Magnet an Bord ist, braucht man für Süden etwas, das höher hängt.
+= As long as that magnet is on board, you need something that hangs higher up to find south.
+@stelle sterne20 ort=liege_4 wenn=stelle:karte20,!raetsel:r_sterne20
+# Der freie Liegestuhl
+= The free deckchair
+Frau Doktor Pohl klopft zweimal auf das Polster neben sich. Das gibt es bei ihr sonst nur ab vier Sternen.
+= Doctor Pohl pats the cushion next to her twice. Normally she only does that for four stars or more.
++griff hinlegen20 raetsel=r_sterne20
+# Hinlegen und nach oben sehen
+= Lie down and look up
+@raetsel r_sterne20 art=handgriff gibt=f_sueden20
+# Wo ist Süden?
+= Where is south?
+Der Kompass zeigt auf Tilda. Frag den Himmel.
+= The compass points at Tilda. Ask the sky.
+$ handgriff: "sterne"
+$ nord: 45
++bild wagen
+# Der Große Wagen
+= The Plough
+„Vier Räder, eine Deichsel, kein Fahrer“, sagt Frau Doktor Pohl. „Und trotzdem jede Nacht pünktlich.“
+= “Four wheels, one shaft, no driver,” says Doctor Pohl. “And on time every night all the same.”
++pol
+# Der Polarstern
+= The Pole Star
+„Die beiden hinteren Räder zeigen auf ihn. Alle anderen laufen im Kreis. Er bleibt, wo er ist. Den mag ich am liebsten.“
+= “The two back wheels point to it. All the others go round in circles. It stays where it is. That’s the one I like best.”
++richtung sued
+# Süden
+= South
+Norden ist da, wo der Polarstern steht. Süden ist genau dahinter, wenn man sich umdreht. Also hinten, auf der Steuerbordseite. Da ist es stockfinster.
+= North is where the Pole Star is. South is exactly behind you when you turn round. So towards the stern, on the starboard side. It is pitch dark there.
+! „Im Liegen ist links und rechts vertauscht“, sagt Frau Doktor Pohl. „Beim Himmel wie bei den Menschen. Suchen Sie das Gegenüber vom Polarstern.“
+= “When you lie down, left and right swap over,” says Doctor Pohl. “It’s the same with the sky as with people. Look for the place opposite the Pole Star.”
+? Verlängere die Hinterräder vom Wagen fünfmal nach oben.
+= Extend the line of the back wheels upwards five times.
+@fakt f_sueden20 gedanke
+# Süden liegt hinten rechts
+= South is to the right of the stern
+Das frische Kreuz auf der Karte liegt südlich vom Schiff. Süden ist hinten, auf der Steuerbordseite. Dort ist nichts zu sehen. Noch nicht.
+= The fresh cross on the chart is to the south of the ship. South is towards the stern, on the starboard side. There is nothing to be seen there. Not yet.
+
+@ziel z_unten20 wenn=raetsel:r_sterne20 fertig=f_insel20
+# Hinten an Steuerbord ist es dunkel. An welchem Regler könnte das liegen?
+= It is dark to starboard of the stern. Which slider might have something to do with it?
+? Auf Maikes Lichtpult gab es einen, der zu keiner Lampe gehörte.
+= There was one on Maike’s lighting desk that didn’t belong to any lamp.
+@stelle regler20b ort=hinter_dem_lichtpult wenn=raetsel:r_sterne20,!f_insel20
+# Der letzte Regler
+= The last slider
+„Unten“, steht darunter. Vorhin dachtest du an unter Deck. Jetzt denkst du an die Seekarte. Süden ist auf jeder Karte unten.
+= “Bottom,” it says below it. Before, you thought of below deck. Now you think of the chart. South is at the bottom of every map.
++griff schieben20 gibt=f_insel20
+# Den Regler nach oben schieben
+= Push the slider up
+Erst passiert nichts. Dann wird es weit draußen auf dem Wasser ein bisschen gelb. Eine Laterne geht an, ganz langsam, so wie Maike das kann.
+= At first nothing happens. Then, far out on the water, it turns a little yellow. A lantern comes up, very slowly, the way Maike does it.
+Unter der Laterne ist ein Tisch. Um den Tisch herum ist ein bisschen Boden. Um den Boden herum ist See.
+= Under the lantern there is a table. Around the table there is a little floor. Around the floor there is lake.
+@fakt f_insel20 ding
+# Ein Licht mitten auf dem See
+= A light in the middle of the lake
+Auf dem Wasser schwimmt eine Badeinsel mit einem Tisch und einer Laterne. Sie liegt genau dort, wo das zweite Kreuz ist: in der Mitte vom See.
+= A bathing raft with a table and a lantern is floating on the water. It is exactly where the second cross is: in the middle of the lake.
+@ereignis boot20 wenn=f_insel20 zu=an_der_bootspforte
+# Punkt elf der Liste
+= Item eleven on the list
+„Ein Boot zu Wasser lassen“, liest Herr Kraut vor. „Punkt elf. Den habe ich zum Spaß hingeschrieben.“
+= “Launch a boat,” Mr. Kraut reads out. “Item eleven. I put that in as a joke.”
+Man braucht dazu zwei Leute. Der Liederkranz kommt zu fünft und fragt nicht, wohin die Fahrt geht. Er fragt es so auffällig nicht, dass du es dir merkst.
+= You need two people for that. The choral society arrives as five and doesn’t ask where you are off to. They don’t ask so conspicuously that you make a note of it.
+Die Plane fliegt zur Seite. Das Boot ist grün. Es ist sehr grün. Es ist so grün, dass Herr Böttcher seine Hand ansieht und dann an seiner Jacke abwischt.
+= The tarpaulin flies aside. The boat is green. It is very green. It is so green that Mr. Böttcher looks at his hand and then wipes it on his jacket.
+kraut: Ein Haken! Ich habe einen Haken gemacht!
+= A tick! I’ve made a tick!
+milo: Ich halte so lange die Laterne. Ein Ruderboot ist nämlich auf dem Wasser. Richtig drauf.
+= I’ll hold the lantern while you’re gone. Because a rowing boat is on the water. Really on it.
+
+// ------------------------------------------------------------- Die Badeinsel
+@ziel z_insel20 wenn=ereignis:boot20 fertig=raetsel:r_tisch20
+# Rudere hinüber und sieh nach, für wen da gedeckt ist.
+= Row across and see who the table is laid for.
+? Das Boot liegt am Heck, hinter der Bootspforte. Von dort führt eine Leiter auf die Badeinsel.
+= The boat is at the stern, behind the boat gate. From there a ladder leads up to the bathing raft.
+@stelle boot_s20 ort=am_bootsheck wenn=ereignis:boot20
+# Das Ruderboot
+= The rowing boat
+Zwei Riemen, zwei Kissen, eine Bank für zwei. Im Bug liegt eine Papiertüte mit einem frischen Pflaumenkern.
+= Two oars, two cushions, a bench for two. In the bow there is a paper bag with a fresh plum stone in it.
++griff name20
+# Unter der neuen Farbe steht etwas
+= There is something under the new paint
+Man kann es nicht lesen, aber mit dem Finger fühlen. „Morgen“, heißt das Boot. Lorenz hat es vor achtundzwanzig Jahren getauft. An einem elften August.
+= You can’t read it, but you can feel it with your finger. The boat is called “Tomorrow”. Lorenz named it twenty-eight years ago. On an eleventh of August.
+@stelle tisch20 ort=am_inseltisch wenn=ereignis:boot20,!raetsel:r_tisch20
+# Ein Tisch für zwei
+= A table for two
+Weißes Tuch, zwei Stühle, eine Laterne. Die Insel schaukelt so wenig, dass man es eher denkt als fühlt.
+= A white cloth, two chairs, a lantern. The raft rocks so little that you think it rather than feel it.
++griff absuchen20 raetsel=r_tisch20
+# Den gedeckten Tisch genau ansehen
+= Take a close look at the laid table
+@raetsel r_tisch20 art=handgriff gibt=f_tisch20
+# Für zwei gedeckt
+= Laid for two
+Wer hat hier gedeckt? Der Tisch verrät es.
+= Who laid this table? The table gives it away.
+$ handgriff: "nahaufnahme"
+$ grund: "leinen"
+$ menge: 4
+$ streu: ["kruemel", "samen"]
++fund tasse20 was=tasse x=30 y=36 gross=1.4
+# Eine Tasse mit einem Namen
+= A cup with a name
+„Pension Sommer“, steht unten auf dem Boden. Daneben steht noch eine. Sie sind so hingestellt, dass man sich ansehen muss.
+= “Sommer guest house,” it says on the bottom. There is another one next to it. They have been placed so that you have to look at each other.
++fund klebe20 was=klebeband x=80 y=24 gross=1.3 sicht=lupe
+# Das Tuch ist festgeklebt
+= The cloth is taped down
+Schwarzes Band aus Stoff, mit den Zähnen abgerissen. Das macht hier an Bord nur eine.
+= Black cloth tape, torn off with somebody’s teeth. There is only one person on board who does that.
++fund birne20 was=gluehbirne x=66 y=60 gross=1.2 sicht=lampe
+# Eine Ersatzbirne
+= A spare bulb
+In Seidenpapier, für alle Fälle. Wer eine Ersatzbirne mitnimmt, hat schon einmal erlebt, wie im schönsten Moment das Licht ausgeht.
+= In tissue paper, just in case. Anybody who brings a spare bulb has seen the lights go out at the best moment.
++fund schild20 was=anhaenger x=24 y=74 gross=1.2 sicht=lupe
+# Ein Schild an der Laterne
+= A tag on the lantern
+„Stadttheater, Beleuchtung, Nummer sieben. Bitte zurück.“ Da steht auch bitte.
+= “City Theatre, Lighting, number seven. Please return.” It says please there, too.
++ende
+Zwei Stühle stehen am Tisch. Der eine ist vom Schiff, der andere aus dem Garten der Pension. Auf keinem davon hat jemals jemand Bestimmtes gesessen.
+= There are two chairs at the table. One is from the ship, the other from the garden of the guest house. Nobody in particular has ever sat on either of them.
+? Unter den Lampenschirm fällt kein Licht. Nimm deine eigene Lampe.
+= No light falls underneath the lampshade. Use your own torch.
+@stelle truhe20 ort=an_der_inselkiste wenn=ereignis:boot20
+# Die Truhe auf der Insel
+= The chest on the raft
+Darin liegt nur eine einzige Sache, dafür eine sehr große.
+= There is only one thing in it, but it is a very large one.
++griff decke20 gibt=m_decke20
+# Die Decke herausnehmen
+= Take out the blanket
+Auf dem Schiff gab es zwanzig Decken, für jeden eine. Hier gibt es eine für zwei. Ein Zettel hängt daran: „Nur eine. Steht so da.“
+= On the ship there were twenty blankets, one for everybody. Here there is one for two. There is a note on it: “Just a blanket. That’s what it says.”
+@fakt f_tisch20 ding
+# Der gedeckte Tisch
+= The laid table
+Auf der Badeinsel mitten im See ist für zwei gedeckt. Klebeband, Ersatzbirne und Laterne kommen aus einem Theater, die Tassen aus der Pension.
+= The table on the bathing raft in the middle of the lake is laid for two. The tape, the spare bulb and the lantern come from a theatre, the cups from the guest house.
+
+@ereignis walter20 wenn=raetsel:r_tisch20 zu=an_der_inselkiste
+# Post
+= Post
+Aus dem Dunkeln kommt ein Schwan. Er quietscht. Er kommt sehr langsam und sehr gerade auf dich zu, und auf seinem Rücken sitzt jemand mit Mütze.
+= A swan comes out of the darkness. It squeaks. It comes towards you very slowly and very straight, and on its back sits somebody in a cap.
+walter: Moin. Ist das hier in der Mitte vom See?
+= Morning. Is this the middle of the lake?
+ich: Walter. Es ist ein Uhr nachts.
+= Walter. It’s one o’clock in the morning.
+walter: Eben. Eilpost.
+= Exactly. Express delivery.
+Damit seid ihr einundzwanzig. Herr Kraut wird seine Liste ändern müssen.
+= That makes twenty-one of you. Mr. Kraut will have to change his list.
++personen walter=auf_der_badeinsel
+@gespraech walter wenn=ereignis:walter20,!ereignis:gestehen20
+Walter hat die Schuhe ausgezogen und hält die Füße ins Wasser. Die Mütze bleibt auf. „Im Dienst“, sagt er.
+= Walter has taken off his shoes and is dangling his feet in the water. The cap stays on. “On duty,” he says.
++thema schwan20
+# Du bist mit dem Tretschwan gekommen?
+= You came on the swan pedalo?
+walter: Das Fahrrad schwimmt nicht. Hab ich vorgestern festgestellt.
+= The bike doesn’t float. I found that out the day before yesterday.
++thema insel_w20 gibt=m_walter20
+# Wie kommt eigentlich eine Badeinsel mitten auf den See?
+= How does a bathing raft get to the middle of a lake, by the way?
+walter: Briefgeheimnis.
+= Confidentiality of the post.
+ich: Das ist kein Brief. Das sind Bohlen auf vier Tonnen.
+= It isn’t a letter. It’s planks on four barrels.
+walter: War aber richtig adressiert. „Mitte vom See, bis Mittwoch.“ Drei Stunden hab ich gestrampelt. Mehr sag ich nicht.
+= It was properly addressed, though. “Middle of the lake, by Wednesday.” I pedalled for three hours. That’s all I’m saying.
++thema post20
+# Und für wen ist die Eilpost?
+= And who is the express delivery for?
+walter: Für den Kleinen. Von der Tietjen. Aber die kriegt er zum Frühstück. Nachts liest man Briefe falsch.
+= For the lad. From young Tietjen. But he’ll get it at breakfast. You read letters wrong at night.
++zeige f_haelfte20
+walter: Glatt geschnitten. Von der Sorte hab ich dieses Jahr schon einen ganzen Sack ausgetragen.
+= Cut clean. I’ve already delivered a whole sackful of that kind this year.
++nichts
+walter: Falsch frankiert.
+= Wrong postage.
+
+// ------------------------------------------------------------- Fünf Herren schweigen
+@ziel z_lieder20 wenn=ereignis:boot20 fertig=raetsel:r_lieder20
+# Der Liederkranz weiß etwas und darf es nicht sagen. Von Singen war keine Rede.
+= The choral society knows something and isn’t allowed to say it. Nobody mentioned singing.
+? Die fünf Herren sitzen vorn am Bug. Ihre Notenmappe liegt gleich daneben.
+= The five gentlemen are sitting at the bow. Their music folder is right beside them.
+@gespraech boettcher wenn=ereignis:minute20,!ereignis:gestehen20
+Die fünf Herren summen. Als sie dich sehen, summen sie etwas anderes.
+= The five gentlemen are humming. When they see you, they hum something else.
++thema versprochen20
+# Sie wissen doch etwas.
+= You do know something.
+boettcher: Wir haben versprochen, kein Wort zu sagen. Alle fünf. Mit Handschlag.
+= We’ve promised not to say a word. All five of us. We shook hands on it.
+ich: Und singen?
+= What about singing?
+Es wird still am Bug. Fünf Herren sehen einander an. Dann holt Herr Böttcher sehr langsam die Notenmappe hervor.
+= It goes quiet at the bow. Five gentlemen look at one another. Then Mr. Böttcher very slowly brings out the music folder.
++zeige f_lieder20
+boettcher: Wir haben nichts gesagt! Ich stelle fest: Wir haben nichts gesagt.
+= We didn’t say anything! Let it be noted: we didn’t say anything.
++zeige f_farbe20
+boettcher: Ich habe jetzt auch welche. Es geht nicht ab. Ich habe es mit Mineralwasser probiert.
+= I’ve got some now, too. It won’t come off. I tried mineral water.
++nichts
+boettcher: Das ist leider kein Lied.
+= I’m afraid that isn’t a song.
+@stelle mappe20 ort=ganz_vorn wenn=ereignis:boot20,!raetsel:r_lieder20
+# Die Notenmappe
+= The music folder
+Ganz oben klebt ein Zettel: „Erst singen, wenn auf der Insel zwei sitzen. Dann aber richtig.“ Fünf Lieder sind angekreuzt.
+= There is a note stuck to the top: “Don’t sing until there are two people on the raft. But then sing properly.” Five songs have been ticked.
++griff fragen20l raetsel=r_lieder20
+# Fragen stellen und genau hinhören
+= Ask questions and listen closely
+@raetsel r_lieder20 art=zuordnen gibt=f_lieder20
+# Kein Wort gesagt
+= Not a word said
+Du fragst. Sie singen. Welches Lied ist die Antwort worauf?
+= You ask. They sing. Which song is the answer to what?
++links
+Für wie viele Leute ist der Tisch?
+= How many people is the table for?
+Wie sollen die beiden dorthin kommen?
+= How are those two supposed to get there?
+Warum ausgerechnet heute Nacht?
+= Why tonight, of all nights?
+Wer hat Sie zum Singen bestellt?
+= Who asked you to sing?
+Und warum sagen Sie mir das nicht einfach?
+= And why don’t you just tell me?
++rechts
+„Es waren zwei Königskinder“
+= “There Were Two Royal Children”
+„Jetzt fahrn wir übern See“
+= “Now We’re Sailing Across the Lake”
+„Weißt du, wie viel Sternlein stehen“
+= “Do You Know How Many Stars There Are”
+„Ich geh mit meiner Laterne“
+= “I Walk with My Lantern”
+„Die Gedanken sind frei“
+= “Thoughts Are Free”
+? Nur eine an Bord geht den ganzen Abend mit Lampen herum.
+= There is only one person on board who has been walking about with lamps all evening.
+? Königskinder kommen meistens zu zweit.
+= Royal children mostly come in twos.
+! Nach dem letzten Lied wischt sich Herr Böttcher die Stirn. „Das war das Lauteste, was wir je nicht gesagt haben“, flüstert er.
+= After the last song Mr. Böttcher wipes his forehead. “That was the loudest thing we’ve ever not said,” he whispers.
+@fakt f_lieder20 aussage
+# Fünf Antworten ohne ein Wort
+= Five answers without a word
+Der Liederkranz soll singen, sobald zwei Leute auf der Badeinsel sitzen. Bestellt hat ihn jemand mit einer Laterne.
+= The choral society is to sing as soon as two people are sitting on the bathing raft. They were asked to by somebody with a lantern.
+
+// ------------------------------------------------------------- Vier Meter zwanzig
+@ziel z_messen20 wenn=ereignis:glas20,f_pult20 fertig=f_kaeufer20
+# Im Salon rollt jemand ein Maßband aus. Nachts, wenn keiner fragt.
+= Somebody is unrolling a tape measure in the saloon. At night, when nobody asks.
+? Hinter dem Klavier sieht dich keiner.
+= Nobody can see you behind the piano.
+@stelle klavier20 ort=am_bordklavier wenn=ereignis:glas20,f_pult20,!f_kaeufer20
+# Hinter dem Klavier
+= Behind the piano
+Du hörst ein Maßband schnurren. Und eine Kinderstimme, die längst schlafen sollte.
+= You hear the whirr of a tape measure. And a child’s voice that should have been asleep long ago.
++griff lauschen20 raetsel=r_taube20
+# Hinhören
+= Listen
+@raetsel r_taube20 art=schleichen gibt=f_kaeufer20
+# Was Herr Taube misst
+= What Mr. Taube is measuring
+Bleib in Deckung, bis die beiden fertig sind. Oder die drei, wenn man Herrn Knopf mitzählt.
+= Stay under cover until the two of them have finished. Or the three of them, if you count Mr. Button.
+$ art: "belauschen"
+$ ort: "am_zweiten_salontisch"
+$ leute: ["taube","mimi"]
+$ schwer: "leicht"
+$ ich: "am_bordklavier"
++saetze
+mimi: Was machst du da?
+= What are you doing?
+taube: Ich messe, ob ein Bett hineinpasst.
+= I’m measuring to see if a bed will fit in.
+mimi: Für wen?
+= For whom?
+taube: Für mich. Aber das weiß noch keiner.
+= For me. But nobody knows that yet.
+mimi: Herr Knopf weiß es jetzt.
+= Mr. Button knows now.
+taube: Einunddreißig Jahre, Herr Knopf. Jeden Abend ein anderes Bett. Ich habe alles gespart und mir ein Schiff gekauft.
+= Thirty-one years, Mr. Button. A different bed every night. I’ve saved up everything and bought myself a ship.
+mimi: Damit du wegfahren kannst?
+= So that you can go away?
+taube: Damit ich dableiben kann. Es soll sich nie wieder etwas bewegen.
+= So that I can stay. I never want anything to move again.
+mimi: Herr Knopf sagt, ein Schiff bewegt sich aber immer ein bisschen.
+= Mr. Button says a ship always moves a bit, though.
++entdeckt
+mimi: Da ist einer hinter dem Klavier! Spielst du mit?
+= There’s somebody behind the piano! Are you playing, too?
+Herr Taube misst sehr schnell die Tischkante. Du gehst noch einmal hinaus und kommst leiser wieder.
+= Mr. Taube very quickly measures the edge of the table. You go out again and come back more quietly.
+? Das Klavier ist breit genug für dich. Der Musterkoffer auch, wenn du dich klein machst.
+= The piano is wide enough for you. So is the sample case if you make yourself small.
+! Das Maßband schnurrt zurück. Sehr lange sagt niemand etwas. Dann bekommt Mimi einen kleinen Anker für Herrn Knopf. „Damit er dableibt“, sagt Herr Taube.
+= The tape measure whirrs back. For a very long time nobody says anything. Then Mimi gets a little anchor for Mr. Button. “So that he stays,” says Mr. Taube.
+@fakt f_kaeufer20 aussage
+# Der Käufer ist schon an Bord
+= The buyer is already on board
+Herr Taube kauft die „Geduld“. Nach einunddreißig Jahren auf der Straße will er etwas, das dableibt. Den Schlüssel hat er nicht genommen. Er wollte nur messen.
+= Mr. Taube is buying the “Patience”. After thirty-one years on the road he wants something that stays put. He didn’t take the key. He only wanted to measure.
+@gespraech taube wenn=f_kaeufer20,!ereignis:gestehen20
+taube: Bitte sagen Sie es ihm nicht vor neun. Er soll noch eine Nacht Kapitän sein, ohne dass einer daneben steht und misst.
+= Please don’t tell him before nine. He should have one more night as captain without somebody standing next to him, measuring.
++thema bleiben20
+# Ein Schiff, damit sich nichts mehr bewegt?
+= A ship, so that nothing ever moves again?
+taube: Wenn Sie es so sagen, klingt es nach einem Denkfehler.
+= When you put it like that, it sounds like a mistake.
+Er sieht auf das Schlüsselbrett in seinem Musterkoffer. Es hat hundertzwanzig Haken. Keiner davon ist seiner.
+= He looks at the key rack in his sample case. It has a hundred and twenty hooks. None of them is his.
++nichts
+taube: Vier Meter zwanzig. Entschuldigung. Das war nicht für Sie.
+= Four metres twenty. Sorry. That wasn’t meant for you.
+
+// ------------------------------------------------------------- Wer kennt die untere Hälfte
+@ziel z_wort20 wenn=raetsel:r_tisch20,f_ganz20 fertig=f_wort20
+# In der Mitte vom See. Eine Decke. Das hast du heute schon einmal gehört.
+= The middle of the lake. One blanket. You have heard that once already today.
+? Leg im Notizbuch nebeneinander, was Lorenz geschrieben hat und was auf der Insel steht.
+= In your notebook, put what Lorenz wrote next to what is on the raft.
+@schluss f_ganz20,f_tisch20 gibt=f_wort20
+„In der Mitte vom See.“ Da liegt die Insel. „In der Nacht, in der die Sterne fallen.“ Das ist heute. „Nur eine Decke.“ Sie liegt in der Truhe. Jemand hat die untere Hälfte nachgebaut, Wort für Wort.
+= “The middle of the lake.” That is where the raft is. “On the night when the stars fall.” That is tonight. “Just a blanket.” It is in the chest. Somebody has rebuilt the bottom half, word for word.
+@fakt f_wort20 gedanke
+# Nachgebaut, Wort für Wort
+= Rebuilt, word for word
+Wer das alles vorbereitet hat, kennt die untere Hälfte des Briefs. Lorenz hat sie geschrieben, aber er war so überrascht wie alle. Hedwig hat sie nie gesehen. Es gibt also noch jemanden.
+= Whoever prepared all this knows the bottom half of the letter. Lorenz wrote it, but he was as surprised as everybody else. Hedwig has never seen it. So there is somebody else.
+- Und die kennt nur: wer sie hat abschneiden lassen
+= And that can only be: the person who had it cut off
+@ziel z_wer20 wenn=f_wort20 fertig=f_maike20
+# Wer kennt die untere Hälfte und hat heute Nacht nur aus dem Lautsprecher gesprochen?
+= Who knows the bottom half, and spoke only through the loudspeaker tonight?
+? Leg den nachgebauten Brief neben die Stimme vom Band.
+= Put the rebuilt letter next to the voice on the tape.
+@schluss f_wort20,f_band20 gibt=f_maike20
+Klebeband, mit den Zähnen abgerissen. Ein grüner Daumen. Eine Laterne aus dem Theater. Eine Stimme, die im Mai schon wusste, was im August passiert. Und ein Kind, das vor achtundzwanzig Jahren elf war und die Post geholt hat.
+= Tape torn off with somebody’s teeth. A green thumb. A lantern from the theatre. A voice that knew in May what would happen in August. And a child who was eleven twenty-eight years ago and fetched the post.
+@fakt f_maike20 gedanke
+# Maike
+= Maike
+Sie hat den Schlüssel getauscht, während ihre Stimme vom Band zählte. Und sie kennt die untere Hälfte. Dafür gibt es nur einen Grund.
+= She swapped the key while her voice was counting on tape. And she knows the bottom half. There is only one reason for that.
+
+@ziel z_maike20 wenn=f_maike20,f_pult20,f_kaeufer20,f_decken20,f_bordbuch20,raetsel:r_lieder20 fertig=raetsel:r_maike20
+# Jetzt weißt du alles. Fast. Setz dich zu Maike an den Bug.
+= Now you know everything. Almost. Sit down with Maike at the bow.
+? Neben ihr auf der Bugbank ist ein Platz frei.
+= There is a free place next to her on the bow bench.
+@stelle platz20 ort=vordeckmitte wenn=f_maike20,f_pult20,f_kaeufer20,f_decken20,f_bordbuch20,raetsel:r_lieder20,!raetsel:r_maike20
+# Der Platz neben Maike
+= The place next to Maike
+Maike hat die Rolle mit dem Klebeband im Schoß. Sie sieht dich kommen und rückt ein Stück.
+= Maike has the roll of tape in her lap. She sees you coming and moves up a little.
++griff setzen20 raetsel=r_maike20
+# Dich danebensetzen
+= Sit down beside her
+@raetsel r_maike20 art=handgriff gibt=f_gestaendnis20,f_streifen20
+# Nicht vorher, hat sie gesagt
+= Not before, she said
+Sieh ihr zu, während sie redet.
+= Watch her while she talks.
+$ handgriff: "befragen"
+$ person: "maike"
++ton miene=erschrocken
+Du weißt es. Das sieht man. Du hast dich hingesetzt, ohne was zu fragen.
+= You know. I can tell. You sat down without asking anything.
+++antwort gut=2 miene=traurig
+# Ich weiß, was unten steht. Du kennst es schon länger.
+= I know what the bottom half says. You’ve known it for longer.
+Seit achtundzwanzig Jahren. Ich kann es singen, wenn du willst.
+= For twenty-eight years. I can sing it for you if you like.
+++antwort gut=1 miene=ruhig
+# Die Amsel hat dich verraten.
+= The blackbird gave you away.
+Die Amsel! Ich hab extra gewartet, bis der Eierkocher still war. An die Amsel hab ich nicht gedacht.
+= The blackbird! I waited specially until the egg boiler was quiet. I never thought of the blackbird.
+++antwort gut=0 miene=misstrauisch
+# Du hast den Schlüssel gestohlen.
+= You stole the key.
+Geliehen. Mit Zettel. Da steht sogar danke drauf.
+= Borrowed. With a note. It even says thank you.
++gesicht
+++satz miene=freundlich
+Die zwanzig Decken hab ich alle selbst gewaschen.
+= I washed all twenty of those blankets myself.
+++satz miene=ruhig
+Das Boot hab ich nachts gestrichen, drei Nächte lang.
+= I painted the boat at night, three nights running.
+++satz miene=ruhig verrat=traurig
+Mama wäre sowieso nicht hingegangen.
+= Mum wouldn’t have gone anyway.
+++satz miene=freundlich
+Und Walter hat drei Stunden gestrampelt und kein Wort gefragt.
+= And Walter pedalled for three hours and didn’t ask a thing.
+! Doch. Sie wär hingegangen. Sie hat an dem Abend zwei Decken gelüftet, noch bevor die Post kam. Einfach so. Ich hab das gesehen.
+= Yes, she would. She aired two blankets that evening, before the post even came. Just like that. I saw it.
++ton miene=traurig
+Es ging gar nicht um ihn. Es ging um den Stuhl.
+= It wasn’t about him at all. It was about the chair.
+++antwort gut=2 miene=traurig
+# Erzähl mir von dem Stuhl.
+= Tell me about the chair.
+Der steht am Fenster. Da hat Papa immer die Zeitung gelesen. Laut, damit wir auch was davon haben.
+= It’s by the window. Dad always read the paper there. Out loud, so that we got something out of it, too.
+++antwort gut=1 miene=ruhig
+# Der im Frühstücksraum?
+= The one in the breakfast room?
+Ja. Auf den setzt sich keiner. Das steht nirgends. Das weiß man.
+= Yes. Nobody sits on it. It doesn’t say so anywhere. You just know.
+++antwort gut=0 miene=erschrocken
+# Wegen eines Stuhls haben die beiden so lange nicht geredet?
+= Those two haven’t spoken all this time because of a chair?
+Ja. Sag es ruhig so. Ich sag es mir auch immer so.
+= Yes. Go ahead, put it like that. That’s how I always put it to myself.
++schweigen miene=traurig sekunden=9
+Ich hab’s ihr jedes Jahr sagen wollen. Und jedes Jahr war es …
+= I wanted to tell her every year. And every year it was …
+- Über euch fällt eine sehr lange. Vier von fünf, würde Frau Doktor Pohl sagen.
+= A very long one falls above you. Four out of five, Doctor Pohl would say.
+- Maike klebt sich einen Streifen Klebeband auf das Knie und zieht ihn wieder ab.
+= Maike sticks a strip of tape on her knee and pulls it off again.
+- Hinten auf der Bank hustet ihre Mutter. Maike dreht sich sofort um.
+= On the bench at the back her mother coughs. Maike turns round at once.
+! Du sagst schnell, dass sie ja erst elf war. „Das sagen dann alle“, meint sie und sieht wieder aufs Wasser. Dann fängt sie noch einmal an.
+= You quickly say that she was only eleven, after all. “That’s what everybody would say,” she says and looks at the water again. Then she starts once more.
+> … ein Jahr mehr.
+= … one more year.
++ende
+Sie holt etwas aus der Brusttasche. Es ist in Klebeband eingeschlagen, damit es nicht nass wird. „Das kam vor sieben Jahren mit der Post“, sagt sie. „Ohne Absender. Da stand mein Name drauf. Ich hatte vergessen, dass ich mich jemals getraut hab, den zu sagen.“
+= She takes something out of her breast pocket. It is wrapped in tape so that it won’t get wet. “This came in the post seven years ago,” she says. “No sender. It had my name on it. I’d forgotten that I ever dared to say it.”
+@fakt f_gestaendnis20 aussage
+# Was Maike getan hat
+= What Maike did
+Mit elf hat sie die Post geholt und den Brief gelesen. Ihr Vater war ein Jahr tot. Sie wollte nur nicht, dass jemand auf seinem Stuhl sitzt. Am selben Tag sang sie mit dem Schulchor im Haus am Hang. Dort fragte eine alte Dame: „Möchtest du die untere Hälfte behalten?“
+= When she was eleven she fetched the post and read the letter. Her father had been dead for a year. She just didn’t want anybody to sit on his chair. That same day she sang with the school choir at the House on the Slope. An old lady there asked her: “Would you like me to keep the bottom half?”
+- Heute Nacht: holt sie es nach
+= Tonight: she is making up for it
+@fakt f_streifen20 schrift bleibt
+# Der Streifen aus Buch einundsiebzig
+= The strip from book seventy-one
+Schmal, mit Zähnen an einer Seite und einem Rest von schwarzem Klebeband.
+= Narrow, with teeth along one edge and a trace of black tape.
+- Von wem: Maike Sommer, elf Jahre
+= Who from: Maike Sommer, aged eleven
+- Welche Zeile macht ihr Angst: „Bringen Sie nur eine Decke mit.“
+= Which line frightens her: “Just bring a blanket.”
+- Sie sagt: „Dann sitzt er auf Papas Stuhl.“
+= She says: “Then he’ll sit on Dad’s chair.”
+
+// ============================================================= Dritter Akt: Bis fünf
+@ereignis gestehen20 wenn=raetsel:r_maike20 zu=heckmitte
+# Zehn Schritte
+= Ten steps
+Vom Bug bis zum Heck sind es auf der „Geduld“ zweiunddreißig Schritte. Maike geht die ersten zweiundzwanzig ganz normal.
+= On the “Patience” it is thirty-two steps from bow to stern. Maike walks the first twenty-two quite normally.
+Dann bleibt sie stehen. Ihre Mutter sitzt auf der Bank und sieht aufs Wasser, zu dem gelben Licht hinüber. Es ist kurz nach vier.
+= Then she stops. Her mother is sitting on the bench, looking across the water at the yellow light. It is just after four.
+maike: Soll ich es zuerst sagen? Oder soll sie zuerst lesen?
+= Should I tell her first? Or should she read it first?
++wahl
+# Was kommt zuerst?
+= What comes first?
+++option maike20w gibt=g_zb_maike_sagt
+# Sag du es ihr. Der Brief läuft nicht weg.
+= You tell her. The letter isn’t going anywhere.
+maike: Mama. Ich hab damals die Post geholt.
+= Mum. I fetched the post that day.
+hedwig: Du hast jeden Tag die Post geholt.
+= You fetched the post every day.
+maike: Der Brief war zu Ende, als du ihn bekommen hast. Vorher war er nicht zu Ende.
+= The letter was finished when you got it. Before that it wasn’t finished.
+Frau Sommer sagt lange nichts. Dann hält sie dir die Hand hin, mit der Fläche nach oben. Sie will den Umschlag.
+= Mrs. Sommer says nothing for a long time. Then she holds out her hand to you, palm up. She wants the envelope.
+++option brief20w gibt=g_zb_brief_sagt
+# Lass sie erst lesen. Und setz dich daneben.
+= Let her read it first. And sit down next to her.
+Maike setzt sich auf die Bank, ganz an den Rand. Du legst den Umschlag auf die Handtasche. Diesmal schiebt Frau Sommer ihn nicht zurück.
+= Maike sits down on the bench, right at the end. You put the envelope on the handbag. This time Mrs. Sommer doesn’t push it back.
+hedwig: Du bist ja ganz kalt, Kind.
+= But you’re freezing, child.
+Sie legt ihrer Tochter die halbe Decke um. Ohne Protest. Dann nimmt sie den Umschlag in die Hand.
+= She puts half the blanket round her daughter. Without protest. Then she picks up the envelope.
++personen maike=an_der_heckreling hedwig=auf_der_heckbank lorenz=30.5/20.5 milo=an_der_schiffsglocke walter=vordeckmitte fatma=19.5/20.5 taube=an_der_ruderhaustuer kraut=14.5/18.5 mimi=an_der_laufplanke_see tilda=22.5/19.5 ole=22.5/20.5
+
+@ziel z_lesen20 wenn=ereignis:gestehen20 fertig=m_zeit20
+# Frau Sommer hält den Umschlag in der Hand. Bleib bei ihr.
+= Mrs. Sommer is holding the envelope. Stay with her.
+? Sie sitzt auf der Heckbank.
+= She is sitting on the stern bench.
+@gespraech hedwig wenn=ereignis:gestehen20,!ereignis:rudern20
+Frau Sommer hat die Brille aufgesetzt. Sie braucht sie eigentlich nur für Rechnungen.
+= Mrs. Sommer has put on her glasses. She only really needs them for bills.
++thema oeffnen20 gibt=m_gelesen20
+# Möchten Sie es laut lesen?
+= Would you like to read it out loud?
+Das Klebeband geht ganz leicht ab. Fatma nimmt immer das gute. Das Blatt hat oben eine glatte Kante.
+= The tape comes off quite easily. Fatma always uses the good kind. The sheet has a clean edge at the top.
+hedwig: „… vom See.“
+= “… of the lake.”
+Sie hört auf. Sie holt die obere Hälfte aus der Klarsichthülle und legt beide auf ihren Knien aneinander. Es passt. Es passt so genau, dass man die Stelle nicht mehr findet.
+= She stops. She takes the top half out of its plastic sleeve and puts the two together on her knees. They fit. They fit so exactly that you can’t find the place any more.
+hedwig: „Treffen wir uns in der Mitte vom See. In der Nacht, in der die Sterne fallen. Ich rudere. Bringen Sie nur eine Decke mit.“
+= “Let us meet in the middle of the lake. On the night when the stars fall. I will row. Just bring a blanket.”
+Vorn fällt eine Sternschnuppe. Niemand schreibt sie auf. Frau Doktor Pohl hält den Bleistift in der Luft und hört zu.
+= A shooting star falls ahead. Nobody writes it down. Doctor Pohl is holding her pencil in the air and listening.
+hedwig: Und ich hab einen Anwalt genommen.
+= And I got myself a lawyer.
++thema zeit20 wenn=m_gelesen20 gibt=m_zeit20
+# Er hat damals gewartet. Bis fünf.
+= He waited that night. Until five.
+Sie sieht nicht dich an. Sie sieht das Bordbuch an, das unter deinem Arm klemmt.
+= She doesn’t look at you. She looks at the logbook under your arm.
+hedwig: Wie spät ist es jetzt?
+= What time is it now?
+ich: Zwanzig vor.
+= Twenty to.
+Frau Sommer steht auf. Sie faltet ihre Decke, einmal, zweimal, sehr ordentlich. Dann klemmt sie sie unter den Arm.
+= Mrs. Sommer stands up. She folds her blanket, once, twice, very neatly. Then she tucks it under her arm.
+hedwig: Dann hab ich ja noch zwanzig Minuten. Sagen Sie ihm das bitte. Ich … ich rede ja nicht mit.
+= Then I’ve still got twenty minutes. Please tell him that. I … I’m not joining in, after all.
++nichts
+hedwig: Später. Ich lese.
+= Later. I’m reading.
+@gespraech maike wenn=ereignis:gestehen20,!ereignis:rudern20
+Maike hat die Hände in den Ärmeln. „Sie liest“, flüstert sie. „Sie liest wirklich.“
+= Maike has pulled her hands up into her sleeves. “She’s reading,” she whispers. “She’s really reading it.”
++nichts
+maike: Jetzt nicht. Jetzt trau ich mich nicht mal zu atmen.
+= Not now. I hardly dare to breathe right now.
+
+@ziel z_sagen20 wenn=m_zeit20 fertig=ereignis:rudern20
+# Zwanzig Minuten. Lauf zum Ruderhaus und sag es Lorenz.
+= Twenty minutes. Run to the wheelhouse and tell Lorenz.
+? Er steht am Steuerrad, wie immer.
+= He is at the wheel, as always.
+@gespraech lorenz wenn=ereignis:gestehen20,!ereignis:rudern20
+Lorenz hat gesehen, dass hinten jemand gelesen hat. Er hat das Steuerrad losgelassen. Das macht er sonst nie auf dem Wasser.
+= Lorenz has seen that somebody was reading at the stern. He has let go of the wheel. He never does that on the water.
++thema sagen20 wenn=m_zeit20 gibt=m_rudern20
+# Frau Sommer lässt fragen, ob es noch vor fünf ist.
+= Mrs. Sommer would like to know if it is still before five.
+Er sieht auf die Uhr über dem Kartentisch. Dann nimmt er die Uhr von der Wand und hält sie sich ans Ohr, ob sie auch wirklich geht.
+= He looks at the clock above the chart table. Then he takes it off the wall and holds it to his ear to see if it is really going.
+lorenz: Ja.
+= Yes.
+Er geht in die Kombüse. Man hört etwas klirren, ganz hinten auf dem Bord. Er kommt mit zwei Tassen zurück. Kleine blaue Vögel, kein einziger Kratzer.
+= He goes into the galley. You hear something clink, right at the back of the shelf. He comes back with two cups. Little blue birds, not a single scratch.
+lorenz: Ich rudere.
+= I’ll row.
++nichts
+lorenz: Gleich.
+= In a minute.
+
+@ereignis rudern20 wenn=m_rudern20 zu=sonnendeckmitte
+# Ich rudere
+= I’ll row
+An der Bootspforte stehen sie sich gegenüber. Es ist ein schmales Schiff. Weiter weg als achtzig Zentimeter ging es nicht.
+= They stand facing each other at the boat gate. It is a narrow ship. Further apart than eighty centimetres just wasn’t possible.
+lorenz: Schöner Abend.
+= Nice evening.
+hedwig: Es ist fast fünf Uhr morgens.
+= It’s nearly five o’clock in the morning.
+lorenz: Ja.
+= Yes.
+Er hält ihr die Hand hin, wegen der Leiter. Sie nimmt sie, wegen der Leiter. Unten sind sie schon lange, da hat noch keiner losgelassen.
+= He holds out his hand to her, because of the ladder. She takes it, because of the ladder. They have been at the bottom for quite a while, and still neither has let go.
+Dann hört man Riemen im Wasser. Sehr gleichmäßig. So rudert einer, der das achtundzwanzig Jahre lang im Kopf geübt hat.
+= Then you hear oars in the water. Very even. That is how somebody rows who has been practising it in his head for twenty-eight years.
+fatma: So. Und jetzt gucken alle nach oben. Alle! Wer nach hinten guckt, kriegt keinen Kuchen.
+= Right. And now everybody looks up. Everybody! Anyone who looks at the stern gets no cake.
++personen lorenz=12.5/35.5 hedwig=10.5/35.5 maike=15.5/20.5 fatma=19.5/20.5 walter=21.5/19.5 taube=24.5/19.5 kraut=14.5/18.5 mimi=an_der_laufplanke_see tilda=22.5/19.5 ole=22.5/20.5 milo=16.5/20.5 boettcher=an_der_bugbank
+
+// ------------------------------------------------------------- Alle sehen nach oben
+@gespraech hedwig wenn=ereignis:rudern20,!ereignis:morgen20
+Sie zeigt mit dem Finger nach oben, ohne dich anzusehen. Das heißt wohl: Da sind die Sterne. Da kannst du hinsehen.
+= She points upwards with one finger without looking at you. That probably means: the stars are up there. Look at those.
++nichts
+hedwig: Nachher.
+= Afterwards.
+@gespraech lorenz wenn=ereignis:rudern20,!ereignis:morgen20
+Lorenz redet. Er redet in ganzen Sätzen. Du gehst rückwärts zur Leiter, so leise du kannst.
+= Lorenz is talking. He is talking in whole sentences. You walk backwards to the ladder as quietly as you can.
++nichts
+lorenz: Kollege. Bitte.
+= My friend. Please.
+@gespraech fatma wenn=ereignis:rudern20,!ereignis:morgen20
+fatma: Nicht hingucken, Schatz! Er hat gerade etwas gesagt, das länger war als ein Satz.
+= Don’t look, darling! He’s just said something that was longer than one sentence.
+ich: Woher weißt du das, wenn du nicht hinguckst?
+= How do you know that if you’re not looking?
+fatma: Ich höre in diese Richtung.
+= I’m listening in that direction.
++nichts
+fatma: Nach oben, hab ich gesagt.
+= Up, I said.
+@gespraech walter wenn=ereignis:gestehen20,!ereignis:morgen20
+walter: Achtundzwanzig Jahre Laufzeit. Und dann zwanzig Minuten vor Schluss zugestellt. Das ist knapp. Aber es zählt.
+= Twenty-eight years in transit. And then delivered twenty minutes before the deadline. That’s close. But it counts.
++nichts
+walter: Nicht jetzt. Ich gucke nach oben.
+= Not now. I’m looking up.
+@gespraech taube wenn=ereignis:gestehen20,!ereignis:morgen20
+taube: Hören Sie das? Sie lacht. Da drüben. Ich habe in sechshundert Pensionen geschlafen, und ich habe noch nie eine Wirtin so lachen gehört.
+= Do you hear that? She’s laughing. Over there. I’ve slept in six hundred guest houses, and I’ve never heard a landlady laugh like that.
++nichts
+taube: Morgen. Morgen ist auch noch ein Tag. Das sage ich sonst nie.
+= Tomorrow. There’s always tomorrow. I never normally say that.
+@gespraech pohl wenn=ereignis:gestehen20,!ereignis:morgen20
+pohl: Ich habe eine ausgelassen. Zum ersten Mal seit zweiundzwanzig Jahren. Vier Uhr siebzehn. Sie war bestimmt sehr gut.
+= I missed one. For the first time in twenty-two years. Seventeen minutes past four. I’m sure it was very good.
++nichts
+pohl: Ich zeige gleich allen den Himmel. Legen Sie sich dazu.
+= I’m about to show everybody the sky. Lie down and join us.
+@gespraech alma wenn=ereignis:gestehen20,!ereignis:morgen20
+alma: Wir haben auch einmal in einem Boot gesessen, Justus und ich. Er hat gerudert. Im Kreis. Er hat es erst nach einer Stunde gemerkt.
+= We once sat in a boat, too, Justus and I. He rowed. In circles. It took him an hour to notice.
++nichts
+alma: Pst. Wir schauen doch nach oben.
+= Shh. We’re all looking up, remember?
+@gespraech justus wenn=ereignis:gestehen20,!ereignis:morgen20
+justus: Es war kein Kreis. Es war eine sehr lange Kurve.
+= It wasn’t a circle. It was a very long curve.
++nichts
+justus: Ich schaue schon nach oben. Seit Stunden. Mit geschlossenen Augen.
+= I’m already looking up. I have been for hours. With my eyes shut.
+@gespraech kraut wenn=ereignis:minute20,!ereignis:morgen20
+Herr Kraut hat hinter „Kinder ins Bett“ einen Strich gemacht. Es ist kein Haken. Es ist ein Eingeständnis.
+= Mr. Kraut has drawn a line after “Children to bed”. It isn’t a tick. It is an admission.
++thema liste20
+# Wie viele Leute sind jetzt an Bord?
+= How many people are on board now?
+kraut: Zwanzig, solange keiner etwas anderes behauptet. Bitte behaupten Sie nichts anderes.
+= Twenty, as long as nobody says any different. Please don’t say any different.
++zeige f_decken20
+kraut: Eine Decke für Herrn Knopf? Mit gesticktem Knopf? Das hat uns im Juni eine Frau am Telefon gefragt. Ob der Bär auch friert. Ich dachte, das gehört zum Service.
+= A blanket for Mr. Button? With an embroidered button? A woman asked us that on the phone in June. Whether the bear gets cold, too. I thought it was part of the service.
++nichts
+kraut: Kann ich das abhaken? Nein? Dann bitte weiter.
+= Can I tick that off? No? Then please move along.
+@gespraech mimi wenn=ereignis:minute20,!ereignis:morgen20
+mimi: Wir sind noch gar nicht müde. Herr Knopf hat nur die Augen zu, weil er dann besser hört.
+= We’re not tired at all. Mr. Button’s only got his eyes shut because he can hear better that way.
++nichts
+mimi: Herr Knopf sagt Nein. Aber er sagt danke.
+= Mr. Button says no. But he says thank you.
+@gespraech milo wenn=ereignis:minute20,!ereignis:gestehen20
+milo: Ein Schiff, das nicht fährt, ist eigentlich eine Insel. Das zählt dann erst recht nicht als Wasser.
+= A ship that doesn’t move is really an island. So then it definitely doesn’t count as water.
++thema glas_m20 wenn=ereignis:glas20
+# Was denkst du über das Glas?
+= What do you think about the jar?
+milo: Wer klaut und dann danke dranschreibt, der klaut nicht. Der wartet auf was.
+= If somebody steals something and then writes thank you on it, it isn’t stealing. They’re waiting for something.
++zeige f_antwort20
+milo: Sie hat auf was anderes geantwortet als er gefragt hat. Deshalb schreib ich noch nicht. Genau deshalb.
+= She answered something different from what he asked. That’s why I’m not writing yet. That’s exactly why.
++nichts
+milo: Hm. Sagt mir nichts. Aber ich denk drüber nach.
+= Hm. Doesn’t mean anything to me. But I’ll think about it.
+@gespraech milo wenn=ereignis:rudern20,!ereignis:morgen20
+Milo und Maike lehnen nebeneinander an der Reling. Beide sehen sehr gründlich nach oben.
+= Milo and Maike are leaning side by side against the rail. Both are looking up very thoroughly.
++thema haelfte_m20 gibt=m_milo20
+# Worüber redet ihr?
+= What are you two talking about?
+milo: Meine Mama hat auch so eine Hälfte. Die unten. Die liegt noch da, wo sie liegt. Sie holt sie dieses Jahr noch, hat sie gesagt. Nicht heute.
+= My mum’s got a half like that, too. The bottom one. It’s still where it is. She’s going to fetch it this year, she said. Not today.
+maike: Und du willst fragen, wann.
+= And you want to ask when.
+milo: Jeden Tag ungefähr.
+= About every day.
+Maike reißt ein Stück Klebeband ab und klebt es sich auf den Handrücken. Sie denkt damit nach.
+= Maike tears off a piece of tape and sticks it on the back of her hand. It helps her think.
+maike: Frag nicht, wann. Frag, ob du mitkommen darfst. Mich hat das damals keiner gefragt. Ich hätte sofort Ja gesagt.
+= Don’t ask when. Ask if you can come, too. Nobody asked me that back then. I’d have said yes straight away.
+milo: Das ist gut. Das schreib ich mir auf. Oben und unten auf denselben Zettel.
+= That’s good. I’ll write that down. The top and the bottom on the same piece of paper.
++nichts
+milo: Ich guck nach oben. Hat Fatma gesagt.
+= I’m looking up. Fatma said so.
+@gespraech maike wenn=ereignis:rudern20,!ereignis:morgen20
+maike: Hab ich die Laterne hell genug gemacht? Zu hell? Ich könnte sie noch ein bisschen … Nein. Ich rühr heute nichts mehr an.
+= Did I make the lantern bright enough? Too bright? I could just turn it a little … No. I’m not touching anything else tonight.
++nichts
+maike: Leg es irgendwohin. Ich halt gerade die Luft an.
+= Put it down somewhere. I’m holding my breath.
+@gespraech boettcher wenn=ereignis:gestehen20,!ereignis:morgen20
+boettcher: Jetzt! Jetzt sitzen zwei! Meine Herren, leise. Nein, leiser. Das ist kein Konzert. Das ist Wetter.
+= Now! There are two of them now! Quietly, gentlemen. No, more quietly. This isn’t a concert. This is weather.
+Fünf Herren singen, so leise, dass man es auch für den See halten könnte.
+= Five gentlemen sing so quietly that you might take it for the lake.
++nichts
+boettcher: Erst singen. Dann gucken.
+= Sing first. Look later.
+@gespraech tilda wenn=ereignis:morgen20,!ereignis:steg20
+tilda: Wir haben die ganze Nacht nicht geschlafen. Das ist unser Rekord. Vorher war es bis zehn.
+= We haven’t slept all night. That’s our record. Before that it was until ten.
+
+@ziel z_himmel20 wenn=ereignis:rudern20 fertig=raetsel:r_himmel20
+# Halte alle an Bord beschäftigt. Frau Doktor Pohl hat dafür einen ganzen Himmel.
+= Keep everybody on board busy. Doctor Pohl has a whole sky for that.
+? Der freie Liegestuhl neben ihr. Im August stehen Schwan und Leier hoch oben.
+= The free deckchair next to her. In August the Swan and the Lyre are high up.
+@stelle himmel20 ort=liege_4 wenn=ereignis:rudern20,!raetsel:r_himmel20
+# Der Himmel, für alle
+= The sky, for everybody
+Achtzehn Leute liegen, sitzen und stehen auf dem Sonnendeck und sehen nach oben, so auffällig sie können.
+= Eighteen people are lying, sitting and standing on the sun deck, looking up as conspicuously as they can.
++griff zeigen20 raetsel=r_himmel20
+# Allen den Himmel zeigen
+= Show everybody the sky
+@raetsel r_himmel20 art=handgriff
+# Alle sehen nach oben
+= Everybody looks up
+Zeig ihnen Bilder. Und dann die Stelle, an der es hell wird.
+= Show them pictures. And then the place where it gets light.
+$ handgriff: "sterne"
+$ nord: 45
++bild schwan
+# Der Schwan
+= The Swan
+„Wie meiner“, sagt Walter. „Nur dass der da oben nicht quietscht.“
+= “Like mine,” says Walter. “Except that the one up there doesn’t squeak.”
++bild leier
+# Die Leier
+= The Lyre
+„Eine Leier!“, sagt Herr Taube. „Klein, aber alles dran. Das gäbe einen schönen Anhänger.“
+= “A lyre!” says Mr. Taube. “Small, but all there. That would make a lovely key ring.”
++bild kassiopeia
+# Die Kassiopeia
+= Cassiopeia
+„Das ist ein W“, sagt Milo. „Oder ein M. Kommt drauf an, wo man liegt.“ Maike sieht es sehr lange an.
+= “That’s a W,” says Milo. “Or an M. Depends on where you’re lying.” Maike looks at it for a very long time.
++richtung ost
+# Osten
+= East
+Da, wo der Himmel aussieht, als hätte jemand den letzten Regler ein kleines Stück nach oben geschoben.
+= There, where the sky looks as if somebody had pushed the last slider up a tiny bit.
+! „Dort noch nicht“, sagt Frau Doktor Pohl. „Die Sonne kommt aus dem Osten. Darauf ist seit Langem Verlass.“
+= “Not there, not yet,” says Doctor Pohl. “The sun comes from the east. You’ve been able to rely on that for a long time.”
+? Der Schwan fliegt die Milchstraße entlang. Die Leier steht gleich daneben und hat den hellsten Stern.
+= The Swan flies along the Milky Way. The Lyre is right next to it and has the brightest star.
+
+// ------------------------------------------------------------- Der Morgen
+@ereignis morgen20 wenn=raetsel:r_himmel20 zeit=tag zu=vordeckmitte
+# Sonnenaufgang
+= Sunrise
+Um sechs ist die Sonne da. Sie kommt über das Ufer wie jemand, der nur mal nachsehen will, ob alle noch leben.
+= At six the sun is there. It comes over the shore like somebody who just wants to check that everyone is still alive.
+Das Ruderboot legt am Heck an. Zwei Leute steigen aus und tragen zusammen eine Decke. Man kann eine Decke auch allein tragen. Keiner sagt etwas dazu.
+= The rowing boat comes alongside at the stern. Two people get out, carrying a blanket between them. One person can perfectly well carry a blanket. Nobody mentions it.
+Tilda sieht auf den Sonnenaufgang, dann auf den Deckel vom Marmeladenglas. „Ab jetzt darf man“, sagt sie.
+= Tilda looks at the sunrise, then at the lid of the jam jar. “We’re allowed to now,” she says.
+Der richtige Schlüssel passt sofort. Herr Müller hustet zweimal, schüttelt sich und läuft. Fünf Herren in dunkelroten Jacken klatschen für einen Diesel.
+= The right key fits at once. Mr. Müller coughs twice, shakes himself and starts running. Five gentlemen in dark red jackets applaud a diesel engine.
++personen lorenz=am_steuerrad_see hedwig=30.5/20.5 maike=an_der_bugbank_oben fatma=an_der_kuchentheke walter=am_ersten_salontisch taube=am_alten_fahrplan kraut=14.5/18.5 mimi=an_der_laufplanke_see tilda=22.5/19.5 ole=22.5/20.5 milo=an_der_schiffsglocke pohl=am_liegestuhl_pohl alma=am_ersten_liegestuhl justus=13.5/20.5 boettcher=an_der_bugbank
+@ziel z_wohin20 wenn=ereignis:morgen20 fertig=ereignis:steg20
+# Die Maschine läuft. Frag Lorenz, wohin die Reise geht.
+= The engine is running. Ask Lorenz where you are heading.
+? Im Ruderhaus stehen jetzt zwei.
+= There are two people in the wheelhouse now.
+@gespraech lorenz wenn=ereignis:morgen20,!ereignis:steg20
+Über dem Steuerrad hängt noch immer das Schild: „Nicht mit dem Kapitän sprechen.“ Frau Sommer steht darunter und spricht mit dem Kapitän.
+= The sign is still hanging above the wheel: “Do not speak to the captain.” Mrs. Sommer is standing beneath it, speaking to the captain.
++thema wohin20 gibt=m_wohin20
+# Wohin fahren wir?
+= Where are we going?
+lorenz: Zwanzig Uhr zehn. Pension Sommer. Letzter Halt.
+= Ten past eight in the evening. Sommer guest house. Last stop.
+ich: Es ist zehn nach sechs. Morgens.
+= It’s ten past six. In the morning.
+lorenz: Wir haben ein bisschen Verspätung.
+= We’re running a little late.
++nichts
+lorenz: Gleich. Ich muss anlegen. Das hab ich lange nicht gemacht. Nicht da.
+= In a minute. I have to dock. I haven’t done that for a long time. Not there.
+@gespraech hedwig wenn=ereignis:morgen20,!ereignis:steg20
+hedwig: Er wollte wissen, ob der Kuchen noch derselbe ist. Achtundzwanzig Jahre, und er fragt nach dem Kuchen!
+= He wanted to know if the cake is still the same. Twenty-eight years, and he asks about the cake!
+ich: Und? Ist er?
+= And? Is it?
+hedwig: Besser. Ich hatte ja Zeit.
+= Better. I had plenty of time, after all.
++nichts
+hedwig: Nach dem Frühstück. Alles nach dem Frühstück.
+= After breakfast. Everything after breakfast.
+@gespraech maike wenn=ereignis:morgen20,!ereignis:steg20
+maike: Sie haben noch nichts zu mir gesagt. Sie haben mir nur zugenickt. Beide gleichzeitig. Das hab ich noch nie gesehen.
+= They haven’t said anything to me yet. They just nodded to me. Both at the same time. I’ve never seen that before.
++nichts
+maike: Später. Ich roll erst die Kabel auf. Dabei kann ich gut Angst haben.
+= Later. I’ll roll up the cables first. It’s a good way to be scared.
+@gespraech milo wenn=ereignis:morgen20,!ereignis:steg20
+milo: Lorenz hat gesagt, wenn wir da sind, darf ich sie läuten. Einmal. Ich übe es schon. Ohne anfassen.
+= Lorenz said when we get there I can ring it. Once. I’m practising already. Without touching it.
++nichts
+milo: Ich kann nicht. Ich bin im Dienst.
+= I can’t. I’m on duty.
+@gespraech taube wenn=ereignis:morgen20,!ereignis:steg20
+Herr Taube steht vor dem alten Fahrplan. Er hat das Maßband in der Hand und misst nichts.
+= Mr. Taube is standing in front of the old timetable. He has the tape measure in his hand and isn’t measuring anything.
+taube: Der Boden zittert. Ganz leicht. Merken Sie das? Ich dachte immer, das wäre auf einem Schiff anders.
+= The floor’s trembling. Ever so slightly. Can you feel it? I always thought it would be different on a ship.
++nichts
+taube: Um neun. Um neun sage ich es ihm.
+= At nine. I’ll tell him at nine.
+@gespraech fatma wenn=ereignis:morgen20,!ereignis:steg20
+fatma: Hast du geschlafen, Schatz? Ich auch nicht. Schöner Urlaub. Wir haben einen Brief zugestellt.
+= Did you get any sleep, darling? Me neither. Lovely holiday. We’ve delivered a letter.
++nichts
+fatma: Erst Kaffee.
+= Coffee first.
+@gespraech walter wenn=ereignis:morgen20,!ereignis:steg20
+walter: Den Schwan haben wir hinten angebunden. Er darf jetzt mal gezogen werden.
+= We’ve tied the swan to the back. It’s his turn to be towed.
++nichts
+walter: Nach dem Frühstück bin ich wieder zuständig.
+= I’ll be in charge again after breakfast.
+
+@ereignis steg20 wenn=m_wohin20 zu=auf_dem_steg
+# Letzter Halt
+= Last stop
+Der Steg der Pension Sommer ist kurz und schief. Am Ende steht das Schild: „Anlegen verboten. Gemeint ist die ‚Geduld‘.“ Die „Geduld“ fährt genau darauf zu.
+= The jetty of the Sommer guest house is short and crooked. At the end stands the sign: “No mooring. This means the ‘Patience’.” The “Patience” is heading straight for it.
+Lorenz nimmt den Hebel zurück. Niemand redet. Es sind noch zwei Meter, noch einer, noch eine Handbreit. Dann macht es leise „tock“.
+= Lorenz eases back the lever. Nobody speaks. Two more metres, one more, another hand’s width. Then there is a quiet “tock”.
+Milo läutet die Glocke. Einmal. Man hört, dass er zwei Wochen lang daran denken wird.
+= Milo rings the bell. Once. You can hear that he will be thinking about it for the next two weeks.
+hedwig: Na also. Zwanzig nach sechs. Frühstück gibt es um sieben. Und wehe, einer sagt, er hat keinen Hunger.
+= There we are, then. Twenty past six. Breakfast is at seven. And don’t anybody dare to say they aren’t hungry.
++personen lorenz=16.5/14.5 hedwig=am_pensionsherd maike=an_der_waescheleine fatma=am_buffet_see walter=am_gartentisch taube=20.5/4.5 kraut=26.5/11.5 mimi=an_der_uferbank tilda=27.5/9.5 ole=29.5/10.5 milo=unter_dem_apfelbaum pohl=am_gaestebuch alma=am_bett_vier justus=am_fenster_vier boettcher=18.5/10.5
+
+// ------------------------------------------------------------- An Land
+@ziel z_land20 wenn=ereignis:steg20 fertig=griff:schild20.lineal20,griff:brett20.haken20,thema:taube_sagen_t20,thema:hedwig_kind20
+# Bis sieben ist noch viel zu tun. Sieh dich an Land um.
+= There is still a lot to do before seven. Have a look round ashore.
+? Am Steg steht noch ein Schild. In der Diele hängt ein leerer Haken, und davor steht Herr Taube.
+= There is still a sign on the jetty. In the hall there is an empty hook, with Mr. Taube standing in front of it.
+? Hedwig ist in der Küche der Pension. Maike hängt im Garten die Decken auf.
+= Hedwig is in the guest house kitchen. Maike is hanging up the blankets in the garden.
+@gespraech lorenz wenn=ereignis:steg20,!raetsel:r_fruehstueck20
+Lorenz steht auf dem Steg und sieht seine eigenen Füße an. Sie stehen auf Holz, das nicht ihm gehört.
+= Lorenz is standing on the jetty, looking at his own feet. They are standing on wood that doesn’t belong to him.
++thema nacht_l20
+# Wie war es? In der Mitte vom See?
+= What was it like? In the middle of the lake?
+lorenz: Kalt. Schön. Sie hat gefragt, was ich damals mitgebracht hatte. Ich hab gesagt: Zwei Tassen.
+= Cold. Lovely. She asked what I’d brought along that night. I said: two cups.
+Er zählt an den Fingern ab, wie viele Sätze das waren. Er wirkt zufrieden.
+= He counts on his fingers how many sentences that was. He seems pleased.
++thema nein_l20
+# Verkaufst du immer noch?
+= Are you still selling?
+lorenz: Um neun kommt der Käufer. Ich muss ihm was sagen. Ich weiß bloß nicht, was für einer das ist.
+= The buyer’s coming at nine. I have to tell him something. I just don’t know what sort of person it is.
++nichts
+lorenz: Später. Ich steh hier gerade.
+= Later. I’m standing here just now.
+@stelle schild20 ort=am_stegschild wenn=ereignis:steg20
+# Das Schild am Steg
+= The sign on the jetty
+„Anlegen verboten. Gemeint ist die ‚Geduld‘.“ Die Farbe ist alle zwei Jahre nachgestrichen worden. Zuletzt vorigen Sommer.
+= “No mooring. This means the ‘Patience’.” It has been repainted every other year. Most recently last summer.
++griff lineal20 gibt=m_schild20
+# Lorenz das Lineal halten
+= Hold the ruler for Lorenz
+Er will es nicht abnehmen. Es ist ein gutes Schild. Er zieht nur einen Strich, mit dem Lineal, durch ein einziges Wort. Diesmal zittert nichts.
+= He doesn’t want to take it down. It is a good sign. He just draws a line, with the ruler, through a single word. This time nothing trembles.
+„Anlegen. Gemeint ist die ‚Geduld‘.“ Hedwig sieht es vom Küchenfenster aus. „Mein Anwalt fand den zweiten Satz immer unnötig“, ruft sie.
+= “Mooring. This means the ‘Patience’.” Hedwig sees it from the kitchen window. “My lawyer always thought the second sentence was unnecessary,” she calls.
+
+@stelle brett20 ort=am_schluesselbrett_see wenn=ereignis:steg20
+# Das Brett mit den Schlüsseln
+= The key rack
+Sechs Haken, fünf Schlüssel. Unter der Vier ist es leer. Unter der Zwei hängt einer, der noch nie einen Anhänger hatte.
+= Six hooks, five keys. There is nothing under the four. Under the two hangs one that has never had a key ring.
++griff haken20 gibt=m_haken20
+# Den Schlüssel von Zimmer vier zurückhängen
+= Hang the key to room four back up
+Messing, runder Griff, dazu eine kleine Sonne. Er schaukelt noch ein bisschen nach. Er hat heute Nacht mehr erlebt als in den letzten neun Jahren.
+= Brass, a round bow and a little sun. It goes on swinging for a bit. It has been through more tonight than in the past nine years.
+
+@gespraech taube wenn=ereignis:steg20,!raetsel:r_fruehstueck20
+Herr Taube steht vor dem Schlüsselbrett, wie andere Leute vor einem Gemälde.
+= Mr. Taube is standing in front of the key rack the way other people stand in front of a painting.
++thema sagen_t20 gibt=m_taube20
+# Wollen Sie es ihm jetzt sagen?
+= Do you want to tell him now?
+taube: Ich habe ein Schiff gekauft, damit sich nichts mehr bewegt. Heute Morgen hat es gezittert. Da ist mir etwas klar geworden.
+= I bought a ship so that nothing would ever move again. This morning it trembled. And something dawned on me.
+ich: Dass Sie kein Schiff wollen?
+= That you don’t want a ship?
+taube: Dass ich einen Haken will.
+= That I want a hook.
+Lorenz steht in der Tür. Du weißt nicht, wie lange schon.
+= Lorenz is standing in the doorway. You don’t know how long he has been there.
+lorenz: Sie sind das?
+= It’s you?
+taube: Ich bin das. Es tut mir leid. Ich möchte bitte nicht kaufen.
+= It’s me. I’m sorry. I’d rather not buy, please.
+lorenz: Ich möchte bitte nicht verkaufen.
+= I’d rather not sell, please.
+Sie geben sich die Hand darauf. Es ist das kürzeste Geschäft, das ein Notar je umsonst vorbereitet hat.
+= They shake hands on it. It is the shortest deal that a solicitor has ever drawn up for nothing.
+hedwig: Die Zwei ist frei! Straßenseite. Sie sehen jeden Morgen Ihr Auto. Es steht dann einfach nur da.
+= Number two’s free! Overlooking the road. You can see your car every morning. It’ll just be standing there.
+Herr Taube nimmt den Schlüssel von der Zwei. Er hat hundertzwanzig Anhänger im Koffer. Er braucht sehr lange, um sich einen auszusuchen.
+= Mr. Taube takes the key to number two. He has a hundred and twenty key rings in his suitcase. It takes him a very long time to choose one.
++nichts
+taube: Entschuldigung. Ich wohne hier.
+= Excuse me. I live here.
+@gespraech hedwig wenn=ereignis:steg20,!raetsel:r_fruehstueck20
+Frau Sommer kocht einundzwanzig Eier in einem Eierkocher für sechs. Sie dirigiert ihn mit einem Löffel.
+= Mrs. Sommer is boiling twenty-one eggs in an egg boiler made for six. She is conducting it with a spoon.
++thema kind20 gibt=m_kind20
+# Haben Sie schon mit Maike geredet?
+= Have you talked to Maike yet?
+Sie sieht durch das Küchenfenster in den Garten. Dort hängt jemand sehr sorgfältig zwanzig Decken auf.
+= She looks through the kitchen window into the garden. Somebody is hanging up twenty blankets there, very carefully.
+hedwig: Sie wartet, dass ich schimpfe. Seit achtundzwanzig Jahren wartet das Kind, dass ich schimpfe. Und ich hab gedacht, sie ist einfach still.
+= She’s waiting for me to scold her. For twenty-eight years that child has been waiting for me to scold her. And I thought she was just quiet.
+hedwig: Beim Frühstück. Da kann sie nicht weglaufen. Da sind Eier.
+= At breakfast. She can’t run away then. There are eggs.
++thema stuhl20
+# Der Stuhl am Fenster …
+= The chair by the window …
+hedwig: Der bleibt, wo er ist. Und er bleibt frei.
+= It stays where it is. And it stays empty.
+Sie nimmt den Deckel vom Eierkocher und setzt ihn wieder auf.
+= She takes the lid off the egg boiler and puts it back on.
+hedwig: Aber daneben ist Platz. Daneben war eigentlich immer Platz. Ich hab da nur nie einen Stuhl hingestellt.
+= But there’s room next to it. There’s always been room next to it, really. I just never put a chair there.
++zeige f_streifen20
+hedwig: Elf. In ihrer besten Schrift. Das Ypsilon hat sie nie richtig hingekriegt.
+= Eleven. In her best handwriting. She never could get her Ks right.
++nichts
+hedwig: Auf den Tisch damit. Alles kommt auf den Tisch.
+= Put it on the table. Everything goes on the table.
+@stelle eier20 ort=am_eierkocher wenn=ereignis:steg20
+# Der Eierkocher
+= The egg boiler
+Daneben hing eine Kopie: „Treffen wir uns in der Mitte.“ Jetzt hängt sie nicht mehr da.
+= A copy used to hang beside it: “Let us meet in the middle.” It isn’t hanging there any more.
++griff brief20h
+# Was hängt jetzt da?
+= What is hanging there now?
+Beide Hälften, mit einem Streifen von schwarzem Klebeband in der Mitte. Abgerissen mit den Zähnen. Von wem, sieht man nicht. Es sind kleine Zähne und große.
+= Both halves, with a strip of black tape across the middle. Torn off with somebody’s teeth. You can’t tell whose. There are small tooth marks and big ones.
+@gespraech maike wenn=ereignis:steg20,!raetsel:r_fruehstueck20
+maike: Ich häng die auf, bis mir was einfällt, das ich sagen kann. Ich hab noch vier Decken.
+= I’ll keep hanging these up until I think of something to say. I’ve got four blankets left.
++thema fertig20
+# Und wenn sie alle hängen?
+= And when they’re all up?
+maike: Dann nehm ich sie wieder ab.
+= Then I’ll take them down again.
++nichts
+maike: Halt mal die Klammer. Danke.
+= Hold this peg. Thanks.
+@gespraech milo wenn=ereignis:steg20,!raetsel:r_fruehstueck20
+Milo steht unter dem Apfelbaum und horcht. Es ist ganz still darin.
+= Milo is standing under the apple tree, listening. It is quite silent up there.
+milo: Da wohnt die Amsel. Sie singt nicht. Sie guckt nur. Ich glaub, sie hat Ferien.
+= That’s where the blackbird lives. She isn’t singing. She’s just looking. I think she’s on holiday.
++thema ferien20
+# Und deine Ferien?
+= What about your holidays?
+milo: Noch zwei Wochen. Dann bin ich in der sieben b, bei Jette. Ich hab sie gefragt, wie die da so sind. Da hat sie ihren Schuh zugemacht. Er war schon zu.
+= Two more weeks. Then I’m in 7b, with Jette. I asked her what they’re like. And she did up her shoe. It was done up already.
++nichts
+milo: Hm. Sagt mir nichts. Aber ich denk drüber nach.
+= Hm. Doesn’t mean anything to me. But I’ll think about it.
+@gespraech walter wenn=ereignis:steg20,!raetsel:r_fruehstueck20
+walter: Dreiunddreißig Jahre Post, und heute hat mir zum ersten Mal eine Ente hinterhergerufen.
+= Thirty-three years in the post, and today for the first time a duck shouted after me.
++nichts
+walter: Hab ich schon zugestellt. Oder ich stell es nachher zu.
+= I’ve already delivered that. Or I’ll deliver it later.
+@gespraech fatma wenn=ereignis:steg20,!raetsel:r_fruehstueck20
+fatma: Riechst du das? Das sind die Eier. Ich hab es dir gesagt. Man hat danach eine Woche lang keine Augen für andere.
+= Can you smell that? That’s the eggs. I told you. You don’t look at any others for a whole week afterwards.
++nichts
+fatma: Nicht vor dem Ei, Schatz.
+= Not before the egg, darling.
+@gespraech pohl wenn=ereignis:steg20,!raetsel:r_fruehstueck20
+Frau Doktor Pohl steht vor dem Gästebuch. Sie hat fünf Sterne gemalt und denkt nach. Dann malt sie noch einen dazu.
+= Doctor Pohl is standing in front of the guest book. She has drawn five stars and is thinking. Then she adds another one.
+pohl: Den hatte ich heute Nacht übrig.
+= I had one left over from last night.
++nichts
+pohl: Trotz des Vogels. Oder wegen. Ich prüfe das noch.
+= In spite of the bird. Or because of it. I’m still looking into that.
+@gespraech alma wenn=ereignis:steg20,!raetsel:r_fruehstueck20
+alma: Wir haben ausgemacht, dass ab heute jeder seinen Schlüssel selbst verliert.
+= We’ve agreed that from today each of us loses our own key.
++nichts
+alma: Zeigen Sie es Justus. Er hat gerade die Augen auf.
+= Show it to Justus. He’s got his eyes open just now.
+@gespraech justus wenn=ereignis:steg20,!raetsel:r_fruehstueck20
+justus: Sie hätte für mich gelogen! Nach vierundfünfzig Jahren! Ich bin ganz gerührt. Ich muss mich hinsetzen. Ich schlafe dabei nicht.
+= She would have lied for me! After fifty-four years! I’m quite touched. I need to sit down. I won’t be asleep.
++nichts
+justus: Sehr schön. Was ist es?
+= Very nice. What is it?
+@gespraech kraut wenn=ereignis:steg20,!raetsel:r_fruehstueck20
+kraut: Einundzwanzig. Einundzwanzig! Woher kommt der Postbote?
+= Twenty-one. Twenty-one! Where did the postman come from?
++nichts
+kraut: Ich schreibe nur noch auf, was schon passiert ist. Dann stimmt es wenigstens.
+= From now on I’ll only write down what’s already happened. At least then it’ll be right.
+@gespraech tilda wenn=ereignis:steg20
+tilda: Hier am Steg liegt ganz viel. Achtundzwanzig Jahre hat da keiner geangelt.
+= There’s loads down here by the jetty. Nobody’s fished here for twenty-eight years.
+@gespraech ole wenn=ereignis:morgen20
+ole: Ich muss nicht. Ich wollte es nur mal sagen.
+= I don’t need the loo. I just wanted to say so.
+@gespraech mimi wenn=ereignis:morgen20
+Mimi schläft im Sitzen. Herr Knopf passt auf. Er hat einen kleinen Anker um den Hals.
+= Mimi is asleep sitting up. Mr. Button is keeping watch. He has a little anchor round his neck.
+@gespraech boettcher wenn=ereignis:morgen20,!raetsel:r_fruehstueck20
+boettcher: Wir sind heiser. Es war das leiseste Konzert unserer Geschichte. Und das beste.
+= We’re hoarse. It was the quietest concert in our history. And the best.
++nichts
+boettcher: Dazu später. In Dur.
+= More about that later. In a major key.
+
+// ------------------------------------------------------------- Frühstück für einundzwanzig
+@ziel z_tisch20 wenn=m_schild20,m_haken20,m_taube20,m_kind20 fertig=raetsel:r_fruehstueck20
+# Es ist sieben. Einer muss sagen, wer wo sitzt.
+= It is seven o’clock. Somebody has to say who sits where.
+? Der große Tisch steht im Frühstücksraum am Fenster.
+= The big table is by the window in the breakfast room.
+@stelle fruehstueck20 ort=mitten_im_fruehstueck wenn=m_schild20,m_haken20,m_taube20,m_kind20,!raetsel:r_fruehstueck20
+# Der Tisch am Fenster
+= The table by the window
+Hedwig hat drei Tische zusammengeschoben. Die Kinder, die Winters und der Liederkranz sitzen schon draußen unter dem Apfelbaum. Für drinnen gibt es zehn Plätze und einen Stuhl, der frei bleibt.
+= Hedwig has pushed three tables together. The children, the Winters and the choral society are already sitting outside under the apple tree. Inside there are ten places, and one chair that stays empty.
++griff setzen20f raetsel=r_fruehstueck20
+# Allen einen Platz geben
+= Give everybody a place
+@raetsel r_fruehstueck20 art=handgriff
+# Daneben ist Platz
+= There’s room next to it
+Neun Leute, zehn Stühle. Und einer bleibt frei.
+= Nine people, ten chairs. And one stays empty.
+$ handgriff: "tischordnung"
+$ oben: 4
+$ unten: 4
+$ links: 1
+$ rechts: 1
++gast stuhl
+# Papas Stuhl
+= Dad’s chair
++gast hedwig
++gast lorenz
++gast maike
++gast milo
++gast walter
++gast fatma
++gast taube
++gast pohl
++gast du
++marke fenster bei=9
+# Fenster
+= Window
++marke kueche bei=4
+# Küche
+= Kitchen
++marke see bei=0,1,2,3
+# Seeseite
+= Lake side
++regel bei=stuhl,fenster
+Der Stuhl bleibt am Fenster. Und er bleibt frei.
+= The chair stays by the window. And it stays empty.
++regel neben=lorenz,stuhl
+„Daneben ist Platz“, sagt Hedwig zu Lorenz.
+= “There’s room next to it,” says Hedwig to Lorenz.
++regel bei=lorenz,see
+Lorenz will das Schiff hinter sich wissen.
+= Lorenz wants to know the ship is behind him.
++regel neben=maike,stuhl
+Auf der anderen Seite sitzt Maike. Da saß sie immer.
+= Maike sits on the other side. She always did.
++regel bei=hedwig,kueche
+Hedwig muss zur Küche. Die Eier!
+= Hedwig needs the kitchen. The eggs!
++regel neben=milo,maike
+Milo will neben Maike. Sie reden noch.
+= Milo wants to be next to Maike. They’re still talking.
++regel gegenueber=walter,milo
+Walter will Milo ansehen. Er hat Post für ihn.
+= Walter wants to face Milo. He has post for him.
++regel neben=du,milo
+Du sitzt neben Milo. Das sagt er so.
+= You sit next to Milo. He says so.
++regel gegenueber=taube,du
+Herr Taube will dich ansehen. Es geht um einen Anker.
+= Mr. Taube wants to face you. It’s about an anchor.
++regel neben=fatma,hedwig
+Fatma will neben Hedwig. Es geht um ein Rezept.
+= Fatma wants to be next to Hedwig. It’s about a recipe.
++regel nicht=pohl,taube
+Bloß nicht neben den Koffer, sagt Frau Doktor Pohl. Er klappert.
+= Anywhere but next to that suitcase, says Doctor Pohl. It rattles.
+? Fang am Fenster an. Links und rechts vom freien Stuhl sind die Plätze schon vergeben.
+= Start by the window. The places to the left and right of the empty chair are already taken.
+
+@ereignis ei20 wenn=raetsel:r_fruehstueck20 zu=mitten_im_fruehstueck
+# Das Ei
+= The egg
+Es ist genau so, wie Fatma gesagt hat. Man sieht das Ei an und versteht, was man bisher für ein Ei gehalten hat.
+= It is exactly as Fatma said. You look at the egg and realise what you have been calling an egg until now.
+Hedwig setzt sich als Letzte. Sie stellt Maike ein Ei hin. Maike sieht das Ei an, als wäre es ein Zeugnis.
+= Hedwig is the last to sit down. She puts an egg in front of Maike. Maike looks at the egg as if it were a school report.
+maike: Mama, ich …
+= Mum, I …
+hedwig: Du warst elf. Du hattest Angst um einen Stuhl. Und ich war sechsunddreißig und hab wegen eines halben Satzes einen Anwalt genommen. Sag mal ehrlich: Wer war hier das Kind?
+= You were eleven. You were afraid for a chair. And I was thirty-six and got myself a lawyer over half a sentence. Tell me honestly: which of us was the child?
+Maike lacht. Es klingt, als hätte es achtundzwanzig Jahre lang in einem Schrank gehangen und passte noch.
+= Maike laughs. It sounds as if it had been hanging in a wardrobe for twenty-eight years and still fitted.
+Lorenz sitzt neben dem Stuhl am Fenster. Neben, nicht darauf. Er rückt ihn ein kleines Stück zurecht, damit die Sonne daraufscheint. Dann schlägt er die Zeitung auf.
+= Lorenz is sitting next to the chair by the window. Next to it, not on it. He moves it a tiny bit so that the sun shines on it. Then he opens the newspaper.
+lorenz: „Wetter. Windstill.“
+= “Weather. Calm.”
+Er liest laut. Damit die anderen auch was davon haben.
+= He reads it out loud. So that the others get something out of it, too.
++personen lorenz=3.5/4.5 hedwig=7.5/4.5 maike=3.5/5.5 fatma=6.5/4.5 walter=8.5/4.5 taube=9.5/4.5 pohl=6.5/5.5 milo=unter_dem_apfelbaum
+@ziel z_ende20 wenn=ereignis:ei20 fertig=ereignis:schluss20
+# Walter hat noch einen Brief. Er ist nach dem Frühstück wieder zuständig.
+= Walter still has a letter. After breakfast he is in charge again.
+? Er sitzt hinten im Frühstücksraum und hat die Mütze schon wieder auf.
+= He is sitting at the back of the breakfast room and already has his cap back on.
+@gespraech walter wenn=ereignis:ei20,!ereignis:schluss20
+walter: So. Jetzt ist Tag. Jetzt kann man lesen.
+= Right. It’s daytime now. Now people can read.
++thema eilpost20 gibt=m_eilpost20
+# Die Eilpost für Milo?
+= The express delivery for Milo?
+walter: Komm mit. Ich stell nicht gern allein zu, wenn draußen „Dringend“ draufsteht. Dreimal unterstrichen.
+= Come with me. I don’t like delivering on my own when it says “Urgent” on the outside. Underlined three times.
++nichts
+walter: Erst der Brief.
+= The letter first.
+@gespraech lorenz wenn=ereignis:ei20
+lorenz: „Seite zwei. Fahrplan. Neu.“
+= “Page two. Timetable. New.”
+Er macht mit dem Bleistift ein Kreuz in die Zeitung. Dann schiebt er sie Hedwig hin. Sie macht noch eins daneben.
+= He pencils a cross in the newspaper. Then he pushes it over to Hedwig. She puts another one beside it.
+@gespraech hedwig wenn=ereignis:ei20
+hedwig: Über das Steggeld reden wir noch.
+= We’re not finished with that mooring fee.
+lorenz: Treffen wir uns in der Mitte?
+= Meet in the middle?
+hedwig: Vom See. Donnerstag.
+= Of the lake. Thursday.
+@gespraech maike wenn=ereignis:ei20
+maike: Sie hat gesagt, ich soll den Eierkocher erben. Das ist bei uns so was wie: Ich hab dich lieb.
+= She said I’m to inherit the egg boiler. In our family that’s more or less: I love you.
+@gespraech fatma wenn=ereignis:ei20
+fatma: Fünf Minuten zwanzig. Und dann Pause, Schatz. Man muss das Ei in Ruhe lassen. Es ist wie mit Leuten.
+= Five minutes twenty. And then a break, darling. You have to leave the egg in peace. It’s the same with people.
+@gespraech taube wenn=ereignis:ei20
+taube: Ich habe einen Anhänger für die Zwei gefunden. Es ist ein Haus. Ich hatte das Muster einunddreißig Jahre im Koffer, und keiner wollte es.
+= I’ve found a key ring for number two. It’s a house. I had that sample in my case for thirty-one years, and nobody wanted it.
+@gespraech pohl wenn=ereignis:ei20
+pohl: Kein Wort zu niemandem. Wenn das herumkommt, kriege ich hier nie wieder ein Zimmer.
+= Not a word to anybody. If this gets round, I’ll never get a room here again.
+@gespraech boettcher wenn=ereignis:ei20
+boettcher: Wir dürfen wieder reden! Uns fällt nur nichts ein.
+= We’re allowed to talk again! We just can’t think of anything to say.
+@gespraech milo wenn=ereignis:ei20,!ereignis:schluss20
+milo: Die Amsel hat gerade einmal gepiept. Ganz kurz. Ich glaub, sie hat geübt.
+= The blackbird just gave one cheep. Very short. I think she was practising.
+@ereignis schluss20 wenn=m_eilpost20 zu=unter_dem_apfelbaum
+# Dringend, dreimal unterstrichen
+= Urgent, underlined three times
+Milo macht den Brief auf, vorsichtig, an der Seite, wo er zugeklebt ist. Er liest zuerst, was ganz unten steht. Dann alles von vorn.
+= Milo opens the letter, carefully, on the side where it is stuck down. First he reads what is at the very bottom. Then everything from the beginning.
+milo: Von Jette. „Du kommst zu uns in die sieben b. Da gibt es etwas, das wissen alle. Und keiner sagt es. Ich auch nicht. Wir haben abgestimmt.“
+= It’s from Jette. “You’re joining us in 7b. There’s something that everybody knows. And nobody says it. Neither do I. We took a vote.”
+ich: Und was ist es?
+= And what is it?
+Er dreht den Brief um. Hinten steht nichts. Er hält ihn gegen die Sonne.
+= He turns the letter over. There is nothing on the back. He holds it up to the sun.
+milo: „Ich wollte nur, dass du weißt, dass es was gibt. Frag nicht. Bring Kuchen mit.“
+= “I just wanted you to know that there is something. Don’t ask. Bring cake.”
+Er faltet den Brief zusammen, einmal, ganz gerade. Oben und unten liegen genau aufeinander.
+= He folds the letter, once, quite straight. The top and the bottom lie exactly on top of each other.
+milo: Zwei Wochen noch.
+= Two weeks to go.
+Über euch, im Apfelbaum, sitzt eine Amsel und sagt nichts. Es ist August. Sie muss auch nicht.
+= Above you in the apple tree sits a blackbird, saying nothing. It is August. She doesn’t have to.

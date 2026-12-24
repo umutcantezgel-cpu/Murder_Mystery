@@ -304,15 +304,15 @@ NEUE = [
            'Drei Kinder, eine Liste und kein Haken dahinter.')
     | kleidung('Orange Regenjacke, kurze Hose'),
     person('tilda', 'Tilda', 'Tilda Kraut', 10, 'w', 'Angelt mit einem Magneten', 'am_angelplatz',
-           {'haut': '#f3cdae', 'haar': '#c4702f', 'kopf': 'ponytail', 'statur': 'small', 'schnitt': 'suit'}, '#2F8F86', 'Flaschengrün',
+           {'haut': '#f3cdae', 'haar': '#c4702f', 'kopf': 'ponytail', 'statur': 'child', 'schnitt': 'suit'}, '#2F8F86', 'Flaschengrün',
            'Antwortet genau auf das, was man fragt. Auf mehr nicht.')
     | kleidung('Grüner Kapuzenpulli, Gummistiefel', 'Magnet an einer Schnur'),
     person('ole', 'Ole', 'Ole Kraut', 8, 'm', 'Hält die Schnur', 'an_der_heckleine',
-           {'haut': '#f3cdae', 'haar': '#c4702f', 'kopf': 'none', 'statur': 'small', 'schnitt': 'suit'}, '#3C6FB0', 'Schwimmbadblau',
+           {'haut': '#f3cdae', 'haar': '#c4702f', 'kopf': 'none', 'statur': 'child', 'schnitt': 'suit'}, '#3C6FB0', 'Schwimmbadblau',
            'Hält die Schnur. Das ist die wichtigste Aufgabe, sagt seine Schwester.')
     | kleidung('Blaues Ringelhemd, Schwimmweste'),
     person('mimi', 'Mimi', 'Mimi Kraut', 5, 'w', 'Ist noch gar nicht müde', 'am_ersten_salontisch',
-           {'haut': '#f3cdae', 'haar': '#d98a45', 'kopf': 'bun', 'statur': 'small', 'schnitt': 'dress'}, '#D46A8C', 'Himbeerrosa',
+           {'haut': '#f3cdae', 'haar': '#d98a45', 'kopf': 'bun', 'statur': 'child', 'schnitt': 'dress'}, '#D46A8C', 'Himbeerrosa',
            'Ist noch gar nicht müde. Schon seit halb acht nicht.')
     | kleidung('Rosa Nachthemd, Schwimmweste'),
     person('boettcher', 'Herr Böttcher', 'Friedhelm Böttcher', 66, 'm', 'Erster Vorsitzender vom Liederkranz', 'an_der_bugbank',
