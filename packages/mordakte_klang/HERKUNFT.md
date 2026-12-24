@@ -20,6 +20,7 @@ Spiel verkauft, gestreamt und in Trailern benutzt werden.
 | Erzähler und Figuren | `stimme/<akte>/*.ogg` | Erzähltexte, Aussagen und Gespräche der Akten, gesprochen mit `werkstatt/stimme.py` |
 | Fall des Tages | `stimme/tagesfall/*.ogg`, `stimme/en/tagesfall/*.ogg` | Kurzfälle aus `content/tagesfall/faelle.json`, gesprochen mit `werkstatt/stimme.py`; wer wen spricht, steht unter `tagesfall` in `werkstatt/besetzung.json` |
 | Kapitel der langen Geschichte | `stimme/<akte>_<nr>/zeilen.band`, ebenso unter `stimme/en/` | Kapiteltexte aus `content/ermittlung`, gesprochen mit `werkstatt/stimme.py`, alle Zeilen eines Kapitels in einer Datei; Besetzung unter `kapitel` in `werkstatt/besetzung.json`, Geräusche in `werkstatt/kapitelklang.json` |
+| Vorgelesene Zustellungen | `stimme/post_<akte>/zeilen.band`, ebenso unter `stimme/en/` | Texte aus `content/geschichte/zustellungen.json`, gesprochen mit `werkstatt/stimme.py post`; Besetzung unter `post` |
 | Wachen der Nachteinsätze | `stimme/wachen_<haus>/zeilen.band`, ebenso unter `stimme/en/` | Sätze aus `assets/klang/wachrufe.json`, gesprochen mit `werkstatt/stimme.py wachen`; Besetzung unter `wachen` |
 | Gesprochene Einladungen | `einladung/*.mp3` | Texte in `werkstatt/einladungen.json`, gemischt mit `werkstatt/einladung.py` aus Stimme, Geräuschen und Musik von oben |
 | Tonprobe und Zeitansagen | `stimme/*_de.ogg`, `stimme/*_en.ogg` | Texte in `werkstatt/ansagen.json`, gesprochen vom Erzähler, zusammengestellt mit `werkstatt/ansagen.py` |
@@ -192,7 +193,7 @@ Glühbirnen, Spieluhr, Messton, Gong, Kaffeemaschine, Dachlawine und Lastwagen, 
 gerechnet. In `szene_geburtstag` singen sieben gerechnete Stimmen ohne Worte ein
 Geburtstagslied. Die Melodie stammt von Patty und Mildred Hill („Good Morning to All“,
 1893) und ist gemeinfrei: in den USA seit dem Urteil und Vergleich von 2015/2016, in
-der EU seit dem 1. Januar 2017. Sie ist die einzige fremde Melodie im Spiel. Dazu die
+der EU seit dem 1. Januar 2017. Sie ist neben „Ihr Kinderlein, kommet“ (siehe unten) die einzige fremde Melodie im Spiel. Dazu die
 Orte `atmo_spiegel`, `atmo_dunkelmaske`, `atmo_lautlos`, `atmo_blech` und
 `atmo_tauwetter`, und nur auf PC und Web (`stuecke/sendung.dart`) `verhoer_karl` (Es war
 immer er, c-Moll), `verhoer_poldi` (Das alte Geräusch, G-Dur), `verhoer_vera` (Drei
@@ -205,8 +206,10 @@ Registrierkasse, Standuhr, Pelikan, Möwe und drei Wagen, alles gerechnet, dazu 
 
 Das Lied „Frag mich nicht“ gibt es auch mit Worten, Deutsch und Englisch. Text und
 Melodie sind für das Spiel geschrieben, die Kapelle steht in `stuecke/lied.dart`.
-Gesungen wird es von denselben Stimmen wie oben: `werkstatt/lied.py` lässt sie die
-Zeilen sprechen und legt sie mit `werkstatt/singen.py` auf die Melodie. Dafür dienen
+Die fertige Aufnahme mit Kapelle und Chor liegt nur PC und Web bei
+(`musik_frag_mich_nicht_de`, `musik_frag_mich_nicht_en`). Gesungen wird es von denselben
+Stimmen wie oben: `werkstatt/lied.py` lässt sie die Zeilen sprechen und legt sie mit
+`werkstatt/singen.py` auf die Melodie. Dafür dienen
 WORLD (geänderte BSD-Lizenz) und pyworld (MIT) als Werkzeug; beide liegen dem Spiel
 nicht bei und stellen keine Ansprüche an das Ergebnis.
 
@@ -216,3 +219,74 @@ d-Moll, 59 s, `backen.dart trailer --wav=<Ordner>`). Musik und Sprecher mischt
 
 Das Soundtrack-Album (22 Stücke zum Durchhören als MP3 und FLAC) baut
 `werkstatt/album.py` aus denselben Dateien; es liegt nicht im Spiel.
+
+## Die freie Altstadt
+
+Musik (`stuecke/altstadt.dart`): `altstadt` (Linie drei, G-Dur, ein Spaziergang), `altstadt_abend`
+(Zweiundzwanzig Laternen, d-Moll, langsamer Walzer; die Celesta spielt am Anfang und am Ende
+Lichter an), `altstadt_regen` (Ein Schirm zu viel, F-Dur, nur PC und Web), `lichterfest` (Wer
+fängt an?, C-Dur) und `beschattung` (Dreißig Schritte Abstand, c-Moll, zwei Spuren). Das Lied vom
+Lichterfest ist eine eigene Melodie; dieselben Töne spielt man im Spiel auf dem Klavier im Café
+nach, und Gustl pfeift sie beim Fegen (`quelle_fegen`). Iljas Stück in h-Moll (`quelle_geige`)
+ist ebenfalls neu.
+
+Atmosphären und Orte (`stadt.dart`): `atmo_altstadt`, `atmo_altstadt_abend`, `atmo_altstadt_regen`,
+`atmo_altstadt_schnee`, `atmo_lichterfest`, `atmo_buchladen`; `quelle_marktbrunnen`, `quelle_marktstand`,
+`quelle_teich`, `quelle_kanal`, `quelle_haltestelle`, `quelle_geige`, `quelle_fegen`,
+`quelle_walzerschritte`, `quelle_kasper`, `quelle_kinder`. Die Stimmen darin sind Sägezahn und zwei
+Formanten, niemand hat etwas gesagt. Der Kirchturm heißt `fern_turm`.
+
+## Das Haus an Heiligabend und die Kammerspiele
+
+Heiligabend (`stuecke/haus.dart`, `haus.dart`, `szenen_haus.dart`): `einer_mehr` (Einer mehr) und
+`verhoer_fahrstuhl` (zwei Spuren), die Orte `atmo_haus`, `atmo_tafel` und `atmo_hanghaus`, dazu elf
+Dinge in den Wohnungen, die man durch den Fahrstuhlschacht hört (`quelle_aquarium` bis
+`quelle_viertakt`). In `quelle_hauskonzert` und `szene_allesingen` singt das Haus „Ihr Kinderlein,
+kommet“: Die Melodie schrieb Johann Abraham Peter Schulz 1794, sie ist gemeinfrei. Satz und Klang
+sind neu gerechnet, gesungen wird ohne Worte.
+
+Die Kammerspiele (`stuecke/theater.dart`, `menge.dart`, `theater.dart`, `szenen_theater.dart`):
+`kammerspiele` (Zwanzig Minuten Pause, G-Dur, Walzer) und `verhoer_fluestern` (… hinterher,
+a-Moll, zwei Spuren), beide nur auf PC und Web; die Orte `atmo_saal`, `atmo_saalstill` und
+`atmo_leerbuehne`; sechs Dinge hinter der Bühne (`quelle_foyer`, `quelle_huestuhr`,
+`quelle_naehmaschine`, `quelle_rohrklopfen`, `quelle_lichtpult`, `quelle_hoererpendelt`). Die 111
+Leute im Saal lachen, reden, klatschen und atmen gerechnet, jede und jeder mit eigener Tonhöhe und
+eigenem Einsatz. Es gibt keine Aufnahme von einem Publikum.
+
+Das Haus am Hang (`stuecke/hang.dart`, `szenen_hang.dart`): `donnerstag` (Ist schon Donnerstag?,
+F-Dur) und `verhoer_habicht` (Das Haus arbeitet, C-Dur mit einem verstimmten C, zwei Spuren), beide
+nur auf PC und Web; drei Dinge zum Horchen (`quelle_einzeltoene`, `quelle_marcyszimmer`,
+`quelle_rohrwand`) und achtzehn Geräusche für erzählte Stellen, von `szene_einton` bis
+`szene_zweicent`.
+
+## Silvester auf der Tannenhöhe
+
+Das Finale (`stuecke/gipfel.dart`, `gipfel.dart`, `szenen_gipfel.dart`): `hundert_stuehle` (Hundert
+Stühle, G-Dur), `fuenf_leitungen` (Fünf Leitungen, d-Moll), `nachdenken` (Nachdenken, G-Dur, drei
+Viertel), `danach` (Danach, F-Dur) und `ganz` (Ganz, D-Dur), alle nur auf PC und Web. `ganz` führt
+zusammen, was es im Spiel schon gibt: das Motiv der Titelmusik, die acht Töne des Nachtradios, das
+eigene Lied „Frag mich nicht“ und Rosis Weise, die mit Heddas Pausenzeichen C A F E anfängt. Alle
+vier Melodien sind für dieses Spiel geschrieben.
+
+Sieben Orte (`atmo_tannenhoehe`, `atmo_hundert`, `atmo_rotlicht`, `atmo_mast`, `atmo_neujahr`,
+`atmo_hundertschlafen`, `atmo_neujahrsmorgen`), vier Dinge zum Horchen (`quelle_vermittlung`,
+`quelle_notstrom`, `quelle_schlafradio`, `quelle_rositippt`) und siebzig Geräusche für erzählte
+Stellen, von `szene_seileins` bis `szene_fensteran`. Glocken, Raketen, Klappstühle und schlafende
+Leute sind gerechnet, einzeln und jedes Mal ein wenig anders.
+
+Die Rufe und der Gesang der hundert Leute (`werkstatt/chor.py`) entstehen aus zwölf der oben
+genannten Sprecherstimmen: Jede spricht die Worte mehrmals, das freie Verfahren WORLD legt sie auf die
+eigene Melodie und macht aus jeder Aufnahme mehrere Rufer mit eigener Höhe, eigenem Einsatz und
+eigenem Platz im Raum. Gesungen wird nur das eigene Lied „Frag mich nicht“.
+
+## Brückenstraße und Hafen
+
+`fruehling.dart`: vier Orte (`atmo_brueckenstrasse` bei Tauwetter, `atmo_taustube`, `atmo_hafen`,
+`atmo_unterdeck`) und vier Dinge zum Horchen (`quelle_dachrinne`, `quelle_klapptafel`,
+`quelle_bratpfanne`, `quelle_barkasse`). Alles gerechnet.
+
+## Was Handys nachladen
+
+`assets/klang/stimme/schauplatz/` enthält die Orte, Dinge und Szenengeräusche, die nur in der langen
+Geschichte, den Beschattungen und der freien Altstadt vorkommen (`wirdNachgeladen` in `namen.dart`).
+PC und Web bringen sie mit, Handys holen sie beim Spielen. Entstanden sind sie wie alle anderen.

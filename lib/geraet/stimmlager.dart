@@ -27,6 +27,9 @@ typedef StimmHolen = Future<Uint8List?> Function(Uri adresse);
 /// Dateien das sind, mit Größe und Prüfsumme, schreibt `tool/stimmen/liste.py`
 /// nach `assets/klang/stimme/nachladen.json`. Was dort nicht steht, liegt in der App.
 ///
+/// Im Ordner `schauplatz` liegen Orte und Geräusche, die in vielen Kapiteln
+/// vorkommen. Davon kommt nur, was gebraucht wird ([einzeln]).
+///
 /// Fehlt eine Datei oder das Netz, liest wie bei jedem Text ohne Aufnahme die
 /// Stimme des Geräts. Nichts hier hält das Spiel auf.
 class Stimmlager extends ChangeNotifier {
@@ -39,6 +42,9 @@ class Stimmlager extends ChangeNotifier {
   static const _wurzel = 'assets/klang/stimme/';
   static const _merker = 'stimmen_nachladen';
   static const _zugleich = 6;
+
+  /// Klänge ohne Sprache. Hier kommt jede Datei für sich.
+  static const _klaenge = 'schauplatz';
 
   final StimmHolen _holen;
   final bool _aktiv;
@@ -132,6 +138,10 @@ class Stimmlager extends ChangeNotifier {
     final kurz = _kurz(datei);
     if (kurz == null || _da.contains(kurz)) return true;
     final ordner = kurz.substring(0, kurz.lastIndexOf('/'));
+    if (ordner == _klaenge) {
+      einzeln([datei]);
+      return false;
+    }
     // Gefragt wird auch mitten im Aufbau einer Seite, darum erst danach.
     if (_erlaubt && _angestossen.add(ordner)) scheduleMicrotask(() => _einreihen([ordner], vorn: true));
     return false;
@@ -141,6 +151,33 @@ class Stimmlager extends ChangeNotifier {
   String? ort(String datei) {
     final kurz = _kurz(datei);
     return kurz == null || !_da.contains(kurz) ? null : _platz?.pfad(_ablage(kurz));
+  }
+
+  /// Holt genau diese Dateien (Pfade im Bündel), etwa die Geräusche eines
+  /// Kapitels, bevor man sie zum ersten Mal hört.
+  void einzeln(Iterable<String> dateien) {
+    if (!_erlaubt) return;
+    final neu = [for (final d in dateien) if (_kurz(d) case final kurz? when !_da.contains(kurz) && _angestossen.add(kurz)) kurz];
+    if (neu.isNotEmpty) scheduleMicrotask(() => _dateienEinreihen(neu, vorn: true));
+  }
+
+  /// Wartet, bis [datei] da ist, höchstens [geduld]. `false`, wenn sie nicht kommt.
+  Future<bool> kommt(String datei, {Duration geduld = const Duration(seconds: 40)}) {
+    if (da(datei)) return Future.value(true);
+    if (!_erlaubt) return Future.value(false);
+    final fertig = Completer<bool>();
+    late final Timer uhr;
+    void sehen() {
+      final kurz = _kurz(datei);
+      if (kurz != null && !_da.contains(kurz) && !_gibtEsNicht.contains(kurz) && uhr.isActive) return;
+      uhr.cancel();
+      removeListener(sehen);
+      if (!fertig.isCompleted) fertig.complete(kurz == null || _da.contains(kurz));
+    }
+
+    uhr = Timer(geduld, sehen);
+    addListener(sehen);
+    return fertig.future;
   }
 
   /// Beim Öffnen von [kapitel]: lädt dessen Stimmen und dahinter die von
@@ -174,6 +211,7 @@ class Stimmlager extends ChangeNotifier {
     _runde++;
     final weg = {for (final kurz in _da) _ablage(kurz)};
     _da.clear();
+    _angestossen.removeWhere((k) => k.startsWith('$_klaenge/'));
     notifyListeners();
     try {
       await _platz?.entfernen(weg);
@@ -186,7 +224,7 @@ class Stimmlager extends ChangeNotifier {
   String ordner(String kapitel) => sprache == 'de' ? kapitel : '$sprache/$kapitel';
 
   /// Alle nachladbaren Ordner der eingestellten Sprache.
-  Iterable<String> get alleOrdner => _liste.keys.where((o) => sprache == 'de' ? !o.contains('/') : o.startsWith('$sprache/'));
+  Iterable<String> get alleOrdner => _liste.keys.where((o) => o == _klaenge || (sprache == 'de' ? !o.contains('/') : o.startsWith('$sprache/')));
 
   /// Stand eines Kapitels, `null`, wenn seine Stimmen in der App liegen.
   StimmStand? stand(String kapitel) => _liste.containsKey(ordner(kapitel)) ? _summe([ordner(kapitel)]) : null;
@@ -226,16 +264,17 @@ class Stimmlager extends ChangeNotifier {
     return '${kurz.substring(0, punkt)}.${_angabe(kurz).summe.toRadixString(16)}${kurz.substring(punkt)}';
   }
 
-  void _einreihen(Iterable<String> ordner, {bool vorn = false}) {
+  void _einreihen(Iterable<String> ordner, {bool vorn = false}) => _dateienEinreihen([
+        for (final o in ordner)
+          for (final datei in _liste[o]?.keys ?? const <String>[]) '$o/$datei',
+      ], vorn: vorn);
+
+  void _dateienEinreihen(Iterable<String> dateien, {bool vorn = false}) {
     if (_platz == null) return;
     _pause?.cancel();
     _pause = null;
     _hindernis = null;
-    final neu = [
-      for (final o in ordner)
-        for (final datei in _liste[o]?.keys ?? const <String>[])
-          if ('$o/$datei' case final kurz when !_da.contains(kurz) && !_unterwegs.contains(kurz) && !_gibtEsNicht.contains(kurz)) kurz,
-    ];
+    final neu = [for (final kurz in dateien) if (!_da.contains(kurz) && !_unterwegs.contains(kurz) && !_gibtEsNicht.contains(kurz)) kurz];
     if (neu.isEmpty) return _weiter();
     final menge = neu.toSet();
     _schlange.removeWhere(menge.contains);

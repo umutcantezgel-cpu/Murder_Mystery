@@ -49,6 +49,9 @@ flutter:
     # Vierte Stücke der langen Kapitel, für Handys zu viel.
     - path: assets/klang/nacht/
       platforms: [web, windows, linux, macos]
+    # Orte, Quellen und Szenengeräusche der langen Geschichte und der Altstadt: Handys holen sie beim Spielen.
+    - path: assets/klang/stimme/schauplatz/
+      platforms: [web, windows, linux, macos]
     - assets/klang/einladung/
     - assets/klang/einladung/en/
     - assets/klang/stimme/
@@ -98,6 +101,24 @@ flutter:
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/abendfrieden_09/
       platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/blue_palm_01/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/blue_palm_02/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/blue_palm_03/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/blue_palm_04/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/blue_palm_05/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/blue_palm_06/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/blue_palm_07/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/blue_palm_08/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/blue_palm_09/
+      platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/geschichte_01/
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/geschichte_02/
@@ -107,6 +128,10 @@ flutter:
     - path: assets/klang/stimme/geschichte_04/
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/geschichte_05/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/geschichte_06/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/geschichte_07/
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/gewoelbe_01/
       platforms: [web, windows, linux, macos]
@@ -126,6 +151,24 @@ flutter:
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/gewoelbe_09/
       platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/nachtexpress_01/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/nachtexpress_02/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/nachtexpress_03/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/nachtexpress_04/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/nachtexpress_05/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/nachtexpress_06/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/nachtexpress_07/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/nachtexpress_08/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/nachtexpress_09/
+      platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/nachtradio_01/
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/nachtradio_02/
@@ -141,6 +184,26 @@ flutter:
     - path: assets/klang/stimme/nachtradio_07/
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/nachtradio_08/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/post_abendfrieden/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/post_blue_palm/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/post_funken/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/post_gewoelbe/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/post_gleis_drei/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/post_nachtexpress/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/post_ravensmoor/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/post_schlosskeller/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/post_sendeschluss/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/post_siegel/
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/ravensmoor_01/
       platforms: [web, windows, linux, macos]
@@ -178,6 +241,24 @@ flutter:
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/schlosskeller_09/
       platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/sendeschluss_01/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/sendeschluss_02/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/sendeschluss_03/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/sendeschluss_04/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/sendeschluss_05/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/sendeschluss_06/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/sendeschluss_07/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/sendeschluss_08/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/sendeschluss_09/
+      platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/siegel_01/
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/siegel_02/
@@ -211,6 +292,26 @@ flutter:
     - path: assets/klang/stimme/wachen_sendeschluss/
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/wachen_siegel/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/post_abendfrieden/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/post_blue_palm/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/post_funken/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/post_gewoelbe/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/post_gleis_drei/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/post_nachtexpress/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/post_ravensmoor/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/post_schlosskeller/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/post_sendeschluss/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/post_siegel/
       platforms: [web, windows, linux, macos]
     - content/scenarios/
     - krimidinner/spuk-im-gewoelbe/10_kanon/

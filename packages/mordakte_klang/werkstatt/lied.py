@@ -3,6 +3,7 @@
     dart run packages/mordakte_klang/bin/backen.dart lied_kapelle --wav=<ordner>
     python lied.py vorsprechen <arbeit> <de|en> [anzahl]   (Umgebung mit pocket_tts)
     python lied.py waehlen <arbeit> <de|en>                (Umgebung mit pyworld, faster_whisper)
+    python lied.py kind <arbeit> <de|en>                   (nach vorsprechen, mit faster_whisper)
     python lied.py mischen <arbeit> <de|en> <ordner>/musik_lied_kapelle.wav <ziel.ogg>
     python lied.py szenen <arbeit> <de|en> <ordner>/musik_lied_kapelle.wav <kapitelordner>
     python lied.py einsetzen <arbeit> <de|en> <ordner>/musik_lied_kapelle.wav <kapitelordner>
@@ -50,7 +51,7 @@ ABLAUF = [
 ]
 # Dale singt eine Zeile zu früh, so gut es ein Lied mit zwei Zeilen zulässt.
 ZU_FRUEH = {'dale': -0.5}
-KIND = {'de': ('Eins. Zwei.', 'Drei!', 'Und weiter?'), 'en': ('One. Two.', 'Three!', 'And then what?')}
+KIND = {'de': ('Eins. Zwei.', 'Drei!', 'Und weiter?'), 'en': ('One. Two.', 'Three!', 'And then?')}
 
 
 def vorsprechen(arbeit, k, anzahl=14):
@@ -72,6 +73,37 @@ def vorsprechen(arbeit, k, anzahl=14):
         for wort, text in zip(('eins', 'zwei'), lied.GESPROCHEN[k]):
             for i in range(int(anzahl)):
                 sprich(f'{k}_{wort}_{st}', text, probe, i)
+    probe = modell.get_state_for_audio_prompt('fantine')
+    for j, text in enumerate(KIND[k]):
+        for i in range(8):
+            sprich(f'{k}_kindprobe{j}', text, probe, i)
+
+
+def kind(arbeit, k):
+    """Sucht zu jedem Satz des Kindes das Vorsprechen, das man am besten versteht, und macht die Stimme klein."""
+    import difflib
+    import re
+    import soundfile as sf
+    from faster_whisper import WhisperModel
+    ohr = WhisperModel('large-v3-turbo', device='cpu', compute_type='int8', cpu_threads=2)
+    zahlen = {'1': 'eins one', '2': 'zwei two', '3': 'drei three'}
+
+    def glatt(t):
+        return re.sub(r'[^a-zäöüß ]', '', t.lower()).split()
+    for j, satz in enumerate(KIND[k]):
+        beste = (-1, None)
+        for roh in sorted((arbeit / 'roh').glob(f'{k}_kindprobe{j}_*.wav')):
+            klein = roh.with_name(f'{k}_kind{j}.probe.wav')
+            subprocess.run(['ffmpeg', '-v', 'error', '-y', '-nostdin', '-i', roh, '-af', 'rubberband=pitch=1.32:tempo=0.97:formant=shifted', '-ar', str(RATE), '-ac', '1', klein], check=True)
+            x, _ = sf.read(klein)
+            text = ' '.join(t.text for t in ohr.transcribe(_ff(np.pad(x, 6000), 'aresample=16000', rate=16000).astype('f4'), language=k, beam_size=5)[0])
+            gehoert = [zahlen.get(w, '').split()[('de', 'en').index(k)] if w in zahlen else w for w in re.sub(r'[^\w ]', ' ', text.lower()).split()]
+            wert = difflib.SequenceMatcher(None, glatt(satz), gehoert).ratio() - 0.02 * len(x) / RATE
+            if wert > beste[0]:
+                beste = (wert, text)
+                sf.write(arbeit / 'roh' / f'{k}_kind{j}.wav', x, RATE)
+            klein.unlink()
+        print(satz, beste, flush=True)
 
 
 def waehlen(arbeit, k):
@@ -113,6 +145,13 @@ def _ff(x, kette, rate=STUDIO, kanaele=1, von=RATE):
     return aus if kanaele == 1 else aus.reshape(-1, 2)
 
 
+def _kapelle(datei):
+    """Die Kapelle rechnet das Paket mit seiner eigenen Abtastrate, gemischt wird im Studio."""
+    import soundfile as sf
+    band, rate = sf.read(datei)
+    return _ff(band, 'aresample=resampler=soxr' if rate != STUDIO else 'anull', kanaele=2, von=rate)
+
+
 def _raum(n, t60, dumpf, samen):
     """Ein Saal aus Rauschen: zwei Ohren, oben klingt er kürzer."""
     z = np.random.default_rng(samen)
@@ -134,11 +173,11 @@ BUEHNE = 'highpass=f=95,equalizer=f=230:t=q:w=1:g=-1.5,equalizer=f=3300:t=q:w=1:
 def mischen(arbeit, k, kapelle, ziel):
     import pyloudnorm
     import soundfile as sf
+    from scipy.ndimage import uniform_filter1d
     from scipy.signal import fftconvolve
     import singen
     wahl = json.loads((arbeit / f'wahl_{k}.json').read_text())
-    band, rate = sf.read(kapelle)
-    assert rate == STUDIO
+    band = _kapelle(kapelle)
     n = len(band)
     trocken, hall = np.zeros((n, 2)), np.zeros((n, 2))
     alt = np.zeros(n)
@@ -192,12 +231,13 @@ def mischen(arbeit, k, kapelle, ziel):
         knistern[i:i + 60] += (0.02 + 0.05 * z.random() ** 3) * z.standard_normal(60) * np.exp(-np.arange(60) / 9)
     alt_ganz = (klein * 10 ** (-3 / 20) + rauschen + knistern) * (1 - offen) + alt
     # Wo jemand singt, macht die Kapelle ein wenig Platz.
-    huelle = np.sqrt(np.convolve(trocken.mean(1) ** 2, np.ones(4800) / 4800, 'same'))
-    huelle = np.convolve(np.pad(huelle, (6000, 5999), mode='edge'), np.hanning(12000) / np.hanning(12000).sum(), 'valid')
+    huelle = np.sqrt(np.maximum(uniform_filter1d(trocken.mean(1) ** 2, 4800), 0))
+    huelle = uniform_filter1d(uniform_filter1d(huelle, 6000), 6000)
     ducken = 10 ** (-2.2 * np.clip(huelle / (np.percentile(huelle[huelle > 0], 80) + 1e-9), 0, 1) / 20)
     ir = _raum(2.2, 1.7, 0.5, 5)
     nass = np.stack([fftconvolve(hall[:, c], ir[:, c])[:n] for c in (0, 1)], 1)
     aus = band * offen[:, None] * ducken[:, None] + trocken + nass * 1.6 + alt_ganz[:, None]
+    assert np.isfinite(aus).all()
     aus *= 10 ** ((-16 - messer.integrated_loudness(aus)) / 20)
     ende = np.clip((n - t) / (1.2 * STUDIO), 0, 1)[:, None]
     fertig = _ff(aus * ende, 'acompressor=threshold=-16dB:ratio=1.8:attack=20:release=220:makeup=1.2,alimiter=limit=0.89:level=0', kanaele=2, von=STUDIO)
@@ -230,7 +270,7 @@ class Studio:
         import pyloudnorm
         import soundfile as sf
         self.arbeit, self.k = arbeit, k
-        self.band = sf.read(kapelle)[0].mean(1)
+        self.band = _kapelle(kapelle).mean(1)
         self.messer = pyloudnorm.Meter(STUDIO, block_size=0.2)
 
     def pegel(self, x, db):

@@ -3899,6 +3899,42 @@ class LDe extends L {
       'regung_gans': 'Im Kasten schnattert es',
       'regung_summen': 'Zwei Töne lang wird gesummt',
       'regung_stoppuhr': 'Eine Stoppuhr klickt',
+      'fern_turm': 'Vom Kirchturm schlägt es',
+      'quelle_geige': 'Irgendwo spielt jemand Geige',
+      'quelle_fegen': 'Jemand fegt und pfeift dazu',
+      'quelle_kasper': 'Eine Klatsche knallt, Kinder rufen',
+      'quelle_walzerschritte': 'Jemand zählt leise bis drei',
+      'quelle_kinder': 'Kinder hüpfen über Kreidestriche',
+      'quelle_tippen': 'Weiter hinten tippt jemand',
+      'quelle_gans': 'Aus einem Kasten schnattert es',
+      'quelle_klavier': 'Nebenan spielt jemand Klavier',
+      'quelle_klaviertief': 'Nebenan spielt jemand sehr leise Klavier',
+      'quelle_schnarchen': 'Jemand schnarcht',
+      'quelle_bleche': 'Ein Blech klappert, und jemand zählt leise',
+      'quelle_viertakt': 'Vier Takte Klavier, dann eine Pause',
+      'quelle_schluesselbein':
+          'Jemand erklärt etwas sehr höflich und bekommt keine Antwort',
+      'quelle_radiokind': 'Ein Radio redet, und jemand sagt „ja“',
+      'quelle_brummer': 'Jemand brummt und zählt dann Werkzeuge auf',
+      'quelle_summen': 'Jemand summt beim Rühren',
+      'quelle_hauskonzert': 'Drei Hände, ein Akkordeon, und alle singen',
+      'quelle_fahrstuhl': 'Der Fahrstuhl fährt. „Ping.“',
+      'quelle_foyer': 'Im Foyer reden alle über denselben halben Satz',
+      'quelle_huestuhr': 'Eine Standuhr holt aus und hustet',
+      'quelle_naehmaschine': 'Eine Nähmaschine rattert los und bleibt stehen',
+      'quelle_rohrklopfen':
+          'Unten klopft es an ein Rohr: drei Mal, Pause, drei Mal',
+      'quelle_hoererpendelt': 'Irgendwo tutet ein Hörer, der noch schwingt',
+      'quelle_einzeltoene':
+          'Jemand schlägt einzelne Töne an, einer ist verstimmt',
+      'quelle_marcyszimmer': 'Ein Radio flüstert in einem leeren Zimmer',
+      'quelle_rohrwand': 'In den Rohren atmet das ganze Haus',
+      'quelle_vermittlung':
+          'Eine Vermittlung summt, und an jeder Leitung wartet jemand',
+      'quelle_notstrom': 'Ein Aggregat hustet und brummt weiter',
+      'quelle_schlafradio':
+          'Ein kleines Radio sendet, wie hundert Leute schlafen',
+      'quelle_rositippt': 'Eine Schreibmaschine: fünf Anschläge, Pause, zwei Anschläge, ein Punkt',
       'other': '',
     });
     return '$_temp0';

@@ -224,7 +224,13 @@ class StrassenSpielState extends State<StrassenSpiel> with WidgetsBindingObserve
     builder: (_, _, kind) {
       final g = karte.gang;
       final druck = !_frei ? 0.0 : math.max(g.argwohn > 0.5 ? 0.8 : (g.argwohn > g.gemerkt + 0.1 ? 0.45 : 0.0), g.kalt > 0.4 ? 0.7 : 0.0);
-      return KapitelMusik(akte: 'haelfte', szene: Kapitelszene.schleichen, druck: druck, child: kind!);
+      return KapitelMusik(
+        akte: 'beschattung',
+        szene: Kapitelszene.schleichen,
+        kapitel: karte.lage,
+        druck: druck,
+        child: kind!,
+      );
     },
     child: kind,
   );

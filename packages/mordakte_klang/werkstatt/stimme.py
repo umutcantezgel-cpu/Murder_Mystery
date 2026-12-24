@@ -190,7 +190,8 @@ def klangstellen(plan, text):
         # `en` ist leer, solange die Übersetzung noch fehlt.
         if g[KURZ] and (a := text.find(g[KURZ])) >= 0:
             ende = re.search(r'[.!?…]+[“”"]?(?=\s|$)', text[a + len(g[KURZ]) - 1:])
-            schnitte.append((a + len(g[KURZ]) - 1 + ende.end() if ende else len(text), g))
+            # `klang_en`: Dort klingt es anders, etwa weil ein getippter Satz mehr Anschläge hat.
+            schnitte.append((a + len(g[KURZ]) - 1 + ende.end() if ende else len(text), {**g, 'klang': g.get(f'klang_{KURZ}', g['klang'])}))
     von = 0
     for bis, g in sorted(schnitte, key=lambda x: x[0]):
         yield text[von:bis].strip(), g
@@ -206,11 +207,11 @@ FREMDES_WORT = {'de': 'Donnerstag', 'en': 'Thursdays'}
 
 
 def rollen_der_reden(k, text, wer, partner, davor):
-    """Je Anführung im Erzähltext die Rolle, die sie spricht, oder `None` für den Erzähler. Ein Eintrag mit `wer` in kapitelzitate.json geht vor: eine Person oder `null`."""
+    """Je Anführung im Erzähltext die Rolle, die sie spricht, oder `None` für den Erzähler. Ein Eintrag mit `wer` in kapitelzitate.json geht vor: eine Person oder `null`, mit `im` nur dort, wo auch das im Text steht."""
     personen = sprecher(text, wer, partner, davor)
     for i, rede in enumerate(ZITAT.findall(text)):
         for z in KAPITELZITATE.get(k['id'], ()):
-            if 'wer' in z and z['de'] in rede:
+            if 'wer' in z and z['de'] in rede and z.get('im', '') in text:
                 personen[i] = z['wer']
     return [besetzt(k['id'], k['akte'], p) if p else None for p in personen]
 
@@ -268,6 +269,49 @@ def wachen(repo, arbeit, *nur):
     arbeit.mkdir(parents=True, exist_ok=True)
     (arbeit / 'texte.json').write_text(json.dumps(alle, ensure_ascii=False, indent=1))
     print({a.split('/')[1]: len(t) for a, t in alle.items()}, len(liste(arbeit)), 'Abschnitte')
+
+
+def am_stueck(zeilen):
+    """Die Zeilen eines Blatts als ein Text, wie `Poststimme.amStueck` in der App: Nur wo ein neuer Satz beginnt, kommt ein Punkt dazwischen."""
+    text = zeilen[0]
+    for z in zeilen[1:]:
+        text += ('. ' if re.search(r'\w$', text) and z[0].isupper() else ' ') + z
+    return text
+
+
+def post(repo, arbeit, *nur):
+    """Die Zustellungen (content/geschichte/zustellungen.json), je Akte ein Band `post_<akte>`: Der Erzähler liest den Zettel mit der Hälfte,
+    das ganze Blatt spricht, wer es geschrieben hat, und die Antwort, wer sie schickt (Besetzung unter `post`)."""
+    tafel = json.loads((repo / f'content/sprachen/{KURZ}/geschichte.json').read_text())['texte'] if KURZ != 'de' else {}
+    alle, personen, k = {}, leute(repo)['geschichte'], {'id': 'post', 'akte': 'geschichte'}
+    for nummer, f in enumerate(json.loads((repo / 'content/geschichte/zustellungen.json').read_text())['faelle']):
+        if nur and f['nach'] not in nur:
+            continue
+        t = alle.setdefault(f"kapitel/post_{f['nach']}", {})
+        ganz, antwort = BESETZUNG['post'][f['id']]
+        stuecke = [('zettel', [STIMME, 0], z) for z in f['zeilen']] + [('halb', [STIMME, 0], [x['text'] for x in f['halb']]), ('ganz', ganz, [x['text'] for x in f['ganz']])]
+        for art, rolle, text in stuecke + [('antwort', antwort, z) for z in f['antwort']['zeilen']]:
+            reden = rollen_der_reden(k, text, personen, None, []) if art == 'zettel' else []
+            # Was auf der Rückseite steht, hat jemand geschrieben, den man nie sieht: jedes Mal eine andere Stimme, dicht am Ohr.
+            for i, rede in enumerate(ZITAT.findall(text) if reden else ()):
+                if 'Aufgabe ' in rede:
+                    reden[i] = BESETZUNG['post']['aufgabe'][nummer % len(BESETZUNG['post']['aufgabe'])]
+            text = am_stueck([tafel.get(z, z) for z in ([text] if isinstance(text, str) else text)])
+            if any(reden) and len(ZITAT.findall(text)) != len(reden):
+                print('Zahl der Reden weicht ab:', f['id'], text)
+                reden = []
+            t['|'.join([art, f"{f['id']}.{art}", str(len(t)), json.dumps(rolle), *(map(json.dumps, reden) if any(reden) else ())])] = text
+        # Ein Tonband oder ein Funkgerät unter den Aufgaben bringt sein eigenes Band mit.
+        for szene in (s['daten'].get('szene') or {} for s in f['schritte'] if 'daten' in s):
+            for wo, wer, text in kapitelzeilen({'raetsel': [{'szene': szene}]}):
+                if not wer:  # Morsezeichen
+                    continue
+                rolle = [*BESETZUNG['kapitel'][szene['kapitel']][wer][:2], TECHNIK[wo]]
+                band = alle.setdefault(f"kapitel/{szene['kapitel']}", {})
+                band['|'.join([wo, wer, str(len(band)), json.dumps(rolle)])] = tafel.get(text, text)
+    arbeit.mkdir(parents=True, exist_ok=True)
+    (arbeit / 'texte.json').write_text(json.dumps(alle, ensure_ascii=False, indent=1))
+    print({a.split('/')[1]: f"{len(t)} Zeilen, {sum(len(x.split()) for x in t.values())} Wörter" for a, t in alle.items()}, len(liste(arbeit)), 'Abschnitte')
 
 
 # Aussprache: So liest die Stimme Namen, die sie sonst verschluckt.
@@ -826,7 +870,7 @@ def hoehen(repo):
     def hz(rollen):
         return ', '.join(f"'{wer}': {round(STIMMLAGE[r[0]] * 2 ** (r[1] / 12))}" for wer, r in sorted(rollen.items()) if '@' not in wer and isinstance(r[0], str) and r[0] in STIMMLAGE)
 
-    kapitel, akten = BESETZUNG['kapitel'], {a: r for a, r in BESETZUNG.items() if a not in ('kapitel', 'tagesfall', 'wachen')}
+    kapitel, akten = BESETZUNG['kapitel'], {a: r for a, r in BESETZUNG.items() if a not in ('kapitel', 'tagesfall', 'wachen', 'post')}
     zeilen = [f"  '{a}': {{{hz({**akten.get(a, {}), **kapitel.get(a, {})})}}}," for a in [*akten, *(k for k in kapitel if k not in akten)]]
     (repo / 'lib/klang/stimmlage.dart').write_text('''// Erzeugt mit `werkstatt/stimme.py hoehen <repo>` aus der Besetzung. Nicht von Hand ändern.
 
@@ -845,4 +889,4 @@ if __name__ == '__main__':
     if rest and rest[-1].startswith('--sprache='):
         KURZ = rest.pop().split('=')[1]
         STIMME, SPRACHE = SPRACHEN[KURZ]
-    {f.__name__: f for f in (texte, kapitel, wachen, sprechen, pruefen, packen, baender, hoehen)}[befehl](*[Path(r) if '/' in r and not re.fullmatch(r'\d+/\d+', r) else r for r in rest])
+    {f.__name__: f for f in (texte, kapitel, wachen, post, sprechen, pruefen, packen, baender, hoehen)}[befehl](*[Path(r) if '/' in r and not re.fullmatch(r'\d+/\d+', r) else r for r in rest])
