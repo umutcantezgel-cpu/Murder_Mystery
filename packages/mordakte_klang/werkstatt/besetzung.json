@@ -172,6 +172,13 @@
    "papagei_wiebke": ["jane", 2.5, "papagei"], "papagei_adomako": ["vera", 4, "papagei"], "papagei_ohlsen": ["eve", 3.5, "papagei"], "papagei_arne": ["michael", 5, "papagei"], "papagei_hein": ["charles", 7, "papagei"],
    "enzo@stuhl_a16": ["george", -1.5, "alt", "leise"], "enzo@wahl16": ["george", -1.5, "alt", "leise"], "arne@knoten16": ["michael", -1.5, "leise"], "tjark@niedrig16": ["paul", 3.5, "leise"]
   },
+  "geschichte_18": {
+   "thekla": ["jane", 0], "stiefel": ["george", -3], "burgwart": ["michael", -2.5], "moser": ["charles", -2.5, "langsam"],
+   "burgwart@rede18": ["michael", -2.5, "fels"], "burgwart@spalt18": ["michael", -2.5, "fels"], "burgwart@treffen18": ["michael", -2.5, "fels"], "burgwart_fels": ["michael", -2.5, "fels"],
+   "thekla@erzaehlt18": ["jane", 0, "leise"], "thekla@treffen18": ["jane", 0, "nah"], "thekla_leise": ["jane", 0, "leise"], "thekla_fels": ["jane", 0, "fels"],
+   "milo": ["azelma", 1.5, "telefon"], "marcy_funk": ["vera", -1, "telefon"], "kind18": ["azelma", 2.5], "gast18": ["paul", 1.5, "ruft"],
+   "kamil": ["paul", -2], "adnan": ["george", 0]
+  },
   "geschichte_17": {
    "hannes": ["michael", 0], "jutta": ["eponine", -1, "telefon"], "ruediger": ["charles", 0], "gisela": ["vera", -2], "hilde": ["azelma", -2.5], "tarek": ["george", 1.5], "swantje": ["jane", 0],
    "ottilie": ["eve", -2, "alt"], "ottilie_telefon": ["eve", -2, "telefon", "alt"], "taxi": ["paul", 1.5], "marlies": ["fantine", -3, "telefon", "alt"],
