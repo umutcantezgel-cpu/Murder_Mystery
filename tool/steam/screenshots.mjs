@@ -40,6 +40,13 @@ const buero = {
   },
 };
 
+// Das Rätselkabinett nach vielen Abenden: gut die Hälfte der Karten gestempelt, darum glänzen manche Knäufe.
+const raetsel = JSON.parse(await fs.readFile(path.join(repo, 'content/ermittlung/raetsel.json'), 'utf8'));
+const kabinett = {
+  ...fertig,
+  kabinett: { stempel: Object.fromEntries(Object.entries(raetsel).flatMap(([k, liste]) => liste.map((r) => `${k}.${r[0]}`)).filter((_, i) => i % 5 < 3).map((k, i) => [k, 1 + (i % 3)])), frisch: { lampen: [14, 11, 4], sterne: [5, 4, 2], tresor: [13, 9, 4], funk: [4, 3, 2] }, tage: {} },
+};
+
 /// [name, Adresse, Wartezeit, Tasten, Pausen und Klicks [x, y], gespeicherter Stand]
 const ansichten = [
   ['01-karte-ravensmoor', abend('ravensmoor', 'entscheidungen'), 22000, karte],
@@ -71,6 +78,8 @@ const ansichten = [
   ['24-altstadt', '#/altstadt', 24000, [[200, 976], 9000, [560, 700], 14000], fertig],
   ['25-puppenhaus', '#/puppenhaus', 12000, [[184, 616], 9000], fertig],
   ['26-hafen', '#/ermittlung/geschichte/24', 24000, ['Enter', 9000, 'Enter', 2500, 'Enter', 2500, 'Enter', 2500, 'Enter', 2500, 'Enter', 7000], fertig],
+  ['27-ohrenzeuge', '#/ohrenzeuge?los=1', 16000, ['Space', 5200], fertig],
+  ['28-kabinett', '#/kabinett', 14000, [], kabinett],
 ];
 
 const nur = process.argv.slice(2);
