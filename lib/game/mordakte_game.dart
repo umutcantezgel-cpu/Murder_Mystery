@@ -4484,7 +4484,7 @@ class MordakteGame extends Game with KeyboardEvents {
   }
 
   void _renderOverlays(Canvas c, StaticScene scene, WorldSnapshot? w, MarkerPainter m) {
-    final headPx = 54.0 * _zoom;
+    final headPx = 54.0 * _zoom, gross = m.schrift = (math.min(size.x, size.y) / 520).clamp(1.0, 1.6);
     // Namensschilder und Kanal-Ringe; merkt sich die Oberkante für Sprechblasen.
     final stackTop = <String, Offset>{};
     final placed = <Rect>[];
@@ -4528,14 +4528,14 @@ class MordakteGame extends Game with KeyboardEvents {
         // Überlappende Schilder nach oben schieben.
         var anchor = top.translate(0, -4);
         for (var guard = 0; guard < 4; guard++) {
-          final r = Rect.fromCenter(center: anchor.translate(0, -9), width: 70, height: 18);
+          final r = Rect.fromCenter(center: anchor.translate(0, -9 * gross), width: 70 * gross, height: 18 * gross);
           final hit = placed.where((p) => p.overlaps(r)).toList();
           if (hit.isEmpty) break;
           anchor = Offset(anchor.dx, hit.map((h) => h.top).reduce(math.min) - 2);
         }
-        placed.add(Rect.fromCenter(center: anchor.translate(0, -9), width: 70, height: 18));
+        placed.add(Rect.fromCenter(center: anchor.translate(0, -9 * gross), width: 70 * gross, height: 18 * gross));
         m.nameTag(c, anchor, d.name, col, alpha: d.life == LifeState.ghost ? 0.5 : (d.connected ? 1 : 0.55));
-        top = Offset(top.dx, anchor.dy - 20);
+        top = Offset(top.dx, anchor.dy - 20 * gross);
       }
       final ch = d.channel;
       if (ch != null) {

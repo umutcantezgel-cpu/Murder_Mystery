@@ -8930,5 +8930,9 @@
   "beschattung_mangel_warten": "Warte auf den Augenblick",
   "@beschattung_mangel_warten": {"description": "Im Sucher: Gleich geschieht etwas"},
   "beschattung_beweis_anderes": "Darauf sieht man: {was}. Für diese Antwort reicht das nicht.",
-  "@beschattung_beweis_anderes": {"description": "Fotowand: Das gewählte Bild zeigt etwas anderes", "placeholders": {"was": {"type": "String"}}}
+  "@beschattung_beweis_anderes": {"description": "Fotowand: Das gewählte Bild zeigt etwas anderes", "placeholders": {"was": {"type": "String"}}},
+  "beschattung_stern_fehlt": "Noch nicht im Bild: {was}",
+  "@beschattung_stern_fehlt": {"description": "Unter dem Stern für die Bilder: was noch fehlt", "placeholders": {"was": {"type": "String"}}},
+  "beschattung_stern_gestutzt": "Aufgefallen: {a}, neu angesetzt: {b}",
+  "@beschattung_stern_gestutzt": {"description": "Unter dem Stern fürs unauffällige Folgen: zwei Zahlen", "placeholders": {"a": {"type": "int"}, "b": {"type": "int"}}}
 }
