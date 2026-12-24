@@ -437,14 +437,25 @@ class BueroSeiteState extends State<BueroSeite> {
       backgroundColor: f.grund,
       body: MFokusFang(
         onZurueck: _verlasse,
-        child: MRahmen(
-          titel: l.buero_titel,
-          untertitel: l.buero_unter,
-          aktionen: [
-            if (zu) MKnopf(text: l.buero_eintreten, icon: Icons.play_arrow_rounded, onPressed: () => context.go(Routes.ermittlungVon(BueroSeite.ab))),
-            MKnopf(text: l.common_back, art: MKnopfArt.zweit, icon: Icons.arrow_back_rounded, onPressed: _verlasse),
-          ],
-          child: Text(zu ? l.buero_gesperrt : l.beschattung_fehler, style: t.text.copyWith(fontSize: 20)),
+        // Das leere Büro steht schon da; wer hineinwill, spielt zuerst das Kapitel mit dem Schrank.
+        child: MKulisse(
+          offen: 0.75,
+          child: MFilmszene(
+            marke: l.buero_marke,
+            titel: l.buero_titel,
+            text: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(zu ? l.buero_gesperrt : l.beschattung_fehler, style: t.erzaehler),
+                if (zu) Padding(padding: const EdgeInsets.only(top: MMass.s8), child: Text(l.buero_unter, style: t.text.copyWith(color: f.papierLeise))),
+              ],
+            ),
+            aktionen: [
+              if (zu) MKnopf(text: l.geschichte_beginnen, icon: Icons.play_arrow_rounded, onPressed: () => context.go(Routes.ermittlungVon(BueroSeite.ab))),
+              MKnopf(text: l.common_back, art: MKnopfArt.zweit, icon: Icons.arrow_back_rounded, onPressed: _verlasse),
+            ],
+          ),
         ),
       ),
     );
