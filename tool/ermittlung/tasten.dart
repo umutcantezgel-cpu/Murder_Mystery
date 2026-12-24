@@ -36,10 +36,14 @@ bool _gewaehlt(WidgetTester t, Element ziel) {
   return r.width * r.height < bild.width * bild.height * 0.4 && _unter(ziel, e);
 }
 
+/// Wie oft [geheZu] zuletzt gedrückt hat.
+var gedrueckt = 0;
+
 /// Geht mit den Pfeilen zu [ziel]. Falsch, wenn man dort nicht hinkommt.
 Future<bool> geheZu(WidgetTester t, Finder ziel) async {
   final versucht = <(FocusNode?, int, LogicalKeyboardKey), int>{};
   for (var n = 0; n < 90; n++) {
+    gedrueckt = n;
     final e = ziel.evaluate().lastOrNull;
     if (e == null) return false;
     if (_gewaehlt(t, e)) return true;
