@@ -16,8 +16,6 @@ import 'krimi.dart';
 import 'papier.dart';
 import 'stand.dart';
 
-const _rotstift = Color(0xFFB3261E);
-
 /// Der Wochenkrimi zum Lesen und Mitraten: links die Teile, die schon erschienen sind, rechts die fünf Verdächtigen mit
 /// Zeitungsfoto. Durchstreichen, tippen und am Sonntag nachsehen.
 ///
@@ -100,7 +98,7 @@ class _KrimiSpielState extends State<KrimiSpiel> {
         for (var i = 1; i <= math.min(_da, 6); i++) teil(i, _k.teile[i - 1].text),
         if (s.gelesen) ...[
           teil(7, _k.teile[6].text),
-          Center(child: MStempel(text: s.richtig ? l.zeitung_krimi_richtig : l.zeitung_krimi_falsch, farbe: s.richtig ? const Color(0xFF2F6B3C) : _rotstift, groesse: breit ? 32 : 26, aufschlagen: true)),
+          Center(child: MStempel(text: s.richtig ? l.zeitung_krimi_richtig : l.zeitung_krimi_falsch, farbe: s.richtig ? const Color(0xFF2F6B3C) : rotstift, groesse: breit ? 32 : 26, aufschlagen: true)),
           const SizedBox(height: 14),
           if (s.richtig) Text(l.zeitung_krimi_lohn(Zeitungsstand.krimisterne(s.tag), _tag(s.tag)), textAlign: TextAlign.center, style: lesen),
           if (!_band) Text(l.zeitung_krimi_neu, textAlign: TextAlign.center, style: leise),
@@ -111,11 +109,11 @@ class _KrimiSpielState extends State<KrimiSpiel> {
               spacing: 10,
               runSpacing: 10,
               children: [
-                if (widget.onNaechster case final weiter?) _Papierknopf(key: const ValueKey('krimi-naechster'), text: l.zeitung_sammel_naechster, icon: Icons.arrow_forward_rounded, gewaehlt: true, onTap: weiter),
-                _Papierknopf(key: const ValueKey('krimi-sammelband'), text: l.zeitung_sammel, icon: Icons.auto_stories_rounded, onTap: widget.onSammelband),
+                if (widget.onNaechster case final weiter?) Papierknopf(key: const ValueKey('krimi-naechster'), text: l.zeitung_sammel_naechster, icon: Icons.arrow_forward_rounded, gewaehlt: true, onTap: weiter),
+                Papierknopf(key: const ValueKey('krimi-sammelband'), text: l.zeitung_sammel, icon: Icons.auto_stories_rounded, onTap: widget.onSammelband),
                 if (s.richtig)
                   Builder(
-                    builder: (knopf) => _Papierknopf(
+                    builder: (knopf) => Papierknopf(
                       key: const ValueKey('krimi-teilen'),
                       text: l.kab_tag_teilen,
                       icon: Icons.ios_share_rounded,
@@ -136,7 +134,7 @@ class _KrimiSpielState extends State<KrimiSpiel> {
                 children: [
                   Text(_band ? l.zeitung_sammel_ende : l.zeitung_krimi_ende_heute, textAlign: TextAlign.center, style: lesen),
                   const SizedBox(height: 10),
-                  _Papierknopf(key: const ValueKey('krimi-aufloesen'), text: l.zeitung_krimi_aufloesen, icon: Icons.auto_stories_rounded, onTap: s.tipp < 0 ? null : _loese),
+                  Papierknopf(key: const ValueKey('krimi-aufloesen'), text: l.zeitung_krimi_aufloesen, icon: Icons.auto_stories_rounded, onTap: s.tipp < 0 ? null : _loese),
                   if (s.tipp < 0) Padding(padding: const EdgeInsets.only(top: 8), child: Text(l.zeitung_krimi_erst, textAlign: TextAlign.center, style: leise)),
                 ],
               ),
@@ -144,7 +142,7 @@ class _KrimiSpielState extends State<KrimiSpiel> {
           ),
           const SizedBox(height: 10),
         ] else if (_band)
-          Center(child: _Papierknopf(key: const ValueKey('krimi-blaettern'), text: l.zeitung_sammel_weiter(_tag(_da + 1)), icon: Icons.arrow_forward_rounded, onTap: _blaettere))
+          Center(child: Papierknopf(key: const ValueKey('krimi-blaettern'), text: l.zeitung_sammel_weiter(_tag(_da + 1)), icon: Icons.arrow_forward_rounded, onTap: _blaettere))
         else
           Text(l.zeitung_krimi_weiter(_tag(_da + 1)), textAlign: TextAlign.center, style: lesen.copyWith(fontStyle: FontStyle.italic)),
       ],
@@ -206,30 +204,6 @@ class _KrimiSpielState extends State<KrimiSpiel> {
 }
 
 /// Ein Knopf, wie er auf Zeitungspapier passt.
-class _Papierknopf extends StatelessWidget {
-  const _Papierknopf({super.key, required this.text, required this.icon, required this.onTap, this.gewaehlt = false});
-  final String text;
-  final IconData icon;
-  final VoidCallback? onTap;
-  final bool gewaehlt;
-
-  @override
-  Widget build(BuildContext context) => OutlinedButton.icon(
-    onPressed: onTap,
-    icon: Icon(icon, size: 21),
-    label: Text(text),
-    style: OutlinedButton.styleFrom(
-      foregroundColor: gewaehlt ? const Color(0xFFFDF8EE) : MDruck.tinte,
-      disabledForegroundColor: MDruck.tinteLeiseKlar,
-      backgroundColor: gewaehlt ? _rotstift : null,
-      side: BorderSide(color: gewaehlt ? _rotstift : MDruck.tinte, width: 1.4),
-      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(4))),
-      textStyle: MDruckSchrift.leise.copyWith(fontSize: 17, fontWeight: FontWeight.w600),
-      padding: const EdgeInsets.symmetric(horizontal: 14),
-      minimumSize: const Size(48, 48),
-    ),
-  );
-}
 
 /// Eine verdächtige Person: Foto, Satz, Rotstift.
 class _Karte extends StatelessWidget {
@@ -262,20 +236,20 @@ class _Karte extends StatelessWidget {
                   excludeSemantics: true,
                   child: Text(
                     verdacht.name,
-                    style: MDruckSchrift.text.copyWith(fontSize: breit ? 21 : 19, height: 1.15, fontWeight: FontWeight.w700, color: tinte, decoration: gestrichen ? TextDecoration.lineThrough : null, decorationColor: _rotstift, decorationThickness: 2),
+                    style: MDruckSchrift.text.copyWith(fontSize: breit ? 21 : 19, height: 1.15, fontWeight: FontWeight.w700, color: tinte, decoration: gestrichen ? TextDecoration.lineThrough : null, decorationColor: rotstift, decorationThickness: 2),
                   ),
                 ),
                 const SizedBox(height: 3),
                 Text(verdacht.satz, style: MDruckSchrift.text.copyWith(fontSize: breit ? 17.5 : 16.5, height: 1.32, color: tinte)),
                 const SizedBox(height: 8),
                 if (ergebnis != null)
-                  Text(ergebnis!, style: MDruckSchrift.leise.copyWith(fontSize: breit ? 17 : 16, fontWeight: FontWeight.w700, color: wars ? _rotstift : MDruck.tinteLeiseKlar))
+                  Text(ergebnis!, style: MDruckSchrift.leise.copyWith(fontSize: breit ? 17 : 16, fontWeight: FontWeight.w700, color: wars ? rotstift : MDruck.tinteLeiseKlar))
                 else
                   Wrap(
                     spacing: 8,
                     runSpacing: 8,
                     children: [
-                      _Papierknopf(key: ValueKey('krimi-tipp-$nr'), text: l.zeitung_krimi_tipp, icon: tipp ? Icons.radio_button_checked_rounded : Icons.radio_button_off_rounded, gewaehlt: tipp, onTap: onTipp),
+                      Papierknopf(key: ValueKey('krimi-tipp-$nr'), text: l.zeitung_krimi_tipp, icon: tipp ? Icons.radio_button_checked_rounded : Icons.radio_button_off_rounded, gewaehlt: tipp, onTap: onTipp),
                       IconButton(
                         key: ValueKey('krimi-strich-$nr'),
                         onPressed: onStrich,
@@ -345,7 +319,7 @@ class Personenfoto extends CustomPainter {
   /// Höhe im Verhältnis zur Breite.
   static const hoehe = 1.12;
 
-  static const _grau = ColorFilter.matrix([
+  static const grau = ColorFilter.matrix([
     0.38, 0.56, 0.16, 0, 16, //
     0.36, 0.54, 0.16, 0, 12,
     0.33, 0.5, 0.15, 0, 4,
@@ -359,7 +333,7 @@ class Personenfoto extends CustomPainter {
       ..save()
       ..clipRect(r)
       ..drawRect(r, Paint()..color = const Color(0xFFB8B1A3))
-      ..saveLayer(r, Paint()..colorFilter = _grau)
+      ..saveLayer(r, Paint()..colorFilter = grau)
       ..drawRect(r, Paint()..color = const Color(0xFFC9C3B8));
     PortraitPainter(look: look, background: false, fein: false).paint(canvas, size);
     canvas.restore();
@@ -377,7 +351,7 @@ abstract class _Rotstift extends CustomPainter {
   const _Rotstift(this.t);
   final double t;
 
-  Paint stift(Size s) => Paint()..color = _rotstift..style = PaintingStyle.stroke..strokeWidth = math.max(2, s.width * 0.045)..strokeCap = StrokeCap.round;
+  Paint stift(Size s) => Paint()..color = rotstift..style = PaintingStyle.stroke..strokeWidth = math.max(2, s.width * 0.045)..strokeCap = StrokeCap.round;
 
   @override
   bool shouldRepaint(_Rotstift alt) => alt.t != t;

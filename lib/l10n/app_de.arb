@@ -4621,6 +4621,10 @@
   "@rechner_vollbild_aus": {
     "description": "Schalter Vollbild, Bildschirmleser"
   },
+  "rechner_vollbild_verlassen": "Vollbild verlassen",
+  "@rechner_vollbild_verlassen": {
+    "description": "Knopf im Browser, solange das Spiel im Vollbild läuft"
+  },
   "rechner_ruhig": "Weniger Bewegung",
   "@rechner_ruhig": {
     "description": "Schalter: kurze Blenden, kein Flackern, keine Kamerafahrten"
@@ -10269,6 +10273,7 @@
   "@zeitung_kw_laenge": {"placeholders": {"n": {"type": "int"}}},
   "zeitung_kw_loesung": "Lösungswort",
   "zeitung_kw_loeschen": "Buchstabe löschen",
+  "zeitung_kw_schreiben": "Buchstaben wählen",
   "zeitung_bild_original": "Original",
   "zeitung_bild_faelschung": "Fälschung",
   "zeitung_bild_stand": "{g} von {n} Unterschieden",
@@ -10399,66 +10404,6 @@
       }
     }
   },
-  "spurenweg_titel": "{solo, select, ja{Deine Spuren} other{Eure Spuren}}",
-  "@spurenweg_titel": {
-    "description": "Auflösung: Überschrift über den neun Entscheidungen des Abends",
-    "placeholders": {
-      "solo": {
-        "type": "String"
-      }
-    }
-  },
-  "spurenweg_zahl": "{heiss} von {alle} waren heiß.",
-  "@spurenweg_zahl": {
-    "description": "Auflösung: wie viele Entscheidungen zur besten Spur führten",
-    "placeholders": {
-      "heiss": {
-        "type": "String"
-      },
-      "alle": {
-        "type": "String"
-      }
-    }
-  },
-  "spurenweg_meister": "{solo, select, ja{Ab {n} heißen Spuren kannst du alles beweisen.} other{Ab {n} heißen Spuren könnt ihr alles beweisen.}}",
-  "@spurenweg_meister": {
-    "description": "Auflösung: ab wann das beste Ende wartet",
-    "placeholders": {
-      "solo": {
-        "type": "String"
-      },
-      "n": {
-        "type": "String"
-      }
-    }
-  },
-  "spurenweg_heiss": "Heiße Spur: {option}",
-  "@spurenweg_heiss": {
-    "description": "Auflösung: Die gewählte Möglichkeit war die beste",
-    "placeholders": {
-      "option": {
-        "type": "String"
-      }
-    }
-  },
-  "spurenweg_besser": "Heißer war: {option}.",
-  "@spurenweg_besser": {
-    "description": "Auflösung: Die Möglichkeit, die besser gewesen wäre; option ist etwa „Enzo befragen“",
-    "placeholders": {
-      "option": {
-        "type": "String"
-      }
-    }
-  },
-  "aufloesung_punkte_hinweis": "{solo, select, ja{So oft bist du der heißen Spur gefolgt.} other{So oft seid ihr der heißen Spur gefolgt.}}",
-  "@aufloesung_punkte_hinweis": {
-    "description": "Unter den Punkten am Ende eines Abends",
-    "placeholders": {
-      "solo": {
-        "type": "String"
-      }
-    }
-  },
   "zeitung_schein_band": "Im Dunkeln lauschen: Wer geht da?",
   "ermittlung_zurueck_nochmal": "Noch einmal zurück, dann verlässt du das Kapitel. Dein Stand bleibt.",
   "zeitung_sammel": "Der Sammelband",
@@ -10476,6 +10421,31 @@
   "zeitung_sammel_teilen": "Mordakte, Frau Kiebitz und „{titel}“: am {tag} richtig getippt.",
   "@zeitung_sammel_teilen": {"placeholders": {"titel": {"type": "String"}, "tag": {"type": "String"}}},
   "zeitung_sammel_neu": "Aufschlagen",
+  "zeitung_roman": "Der Fortsetzungsroman",
+  "zeitung_roman_teil": "Teil {n} von {m}",
+  "@zeitung_roman_teil": {"placeholders": {"n": {"type": "int"}, "m": {"type": "int"}}},
+  "zeitung_roman_von": "von {name}",
+  "@zeitung_roman_von": {"placeholders": {"name": {"type": "String"}}},
+  "zeitung_roman_briefe": "Drei Briefe liegen bereit. Du entscheidest, welcher gedruckt wird.",
+  "zeitung_roman_post": "Post für die Autorin",
+  "zeitung_roman_post_text": "Einer wird abgedruckt. Danach richtet sich, wie es weitergeht.",
+  "zeitung_roman_drucken": "Abdrucken",
+  "zeitung_roman_gedruckt": "Abgedruckt",
+  "zeitung_roman_wort": "Dem Setzer ist ein Wort heruntergefallen. Welches war es?",
+  "zeitung_roman_wort_erst": "Im Text fehlt noch ein Wort. Setz es ein, dann geht die Post weiter.",
+  "zeitung_roman_notiz": "Anmerkung der Autorin",
+  "zeitung_roman_redaktion": "Aus der Redaktion",
+  "zeitung_roman_zurueck": "Voriger Teil",
+  "zeitung_roman_vor": "Nächster Teil",
+  "zeitung_roman_schluesse": "{n} von {m} Schlüssen gefunden",
+  "@zeitung_roman_schluesse": {"placeholders": {"n": {"type": "int"}, "m": {"type": "int"}}},
+  "zeitung_roman_offen": "Noch nicht gefunden",
+  "zeitung_roman_neu": "Noch einmal von vorn",
+  "zeitung_roman_neu_text": "Andere Briefe, anderer Schluss. Es kommt darauf an, wen du am häufigsten druckst.",
+  "zeitung_roman_lohn": "{n, plural, one{{n} Stern für dein Büro} other{{n} Sterne für dein Büro}}",
+  "@zeitung_roman_lohn": {"placeholders": {"n": {"type": "int"}}},
+  "zeitung_roman_teilen": "„{titel}“, der Roman aus dem Laternenboten, hat bei mir diesen Schluss: {schluss}. Und bei dir?",
+  "@zeitung_roman_teilen": {"placeholders": {"titel": {"type": "String"}, "schluss": {"type": "String"}}},
   "abzeichen_donner": "Donner mit der Hand",
   "abzeichen_donner_text": "Bring in „Auf Sendung“ eine Folge zu Ende.",
   "abzeichen_mikrofon": "Goldenes Mikrofon",
@@ -10638,5 +10608,65 @@
   "send_gold": "Jeder Einsatz auf den Punkt: ein goldenes Mikrofon.",
   "send_richtig": "Du hast es gewusst.",
   "send_falsch": "Es war jemand anderer. Beim nächsten Mal hörst du genauer hin.",
-  "send_kein_ton": "Der Ton ist aus. Du kannst trotzdem senden: Alles, was gesagt wird, steht hier."
+  "send_kein_ton": "Der Ton ist aus. Du kannst trotzdem senden: Alles, was gesagt wird, steht hier.",
+  "spurenweg_titel": "{solo, select, ja{Deine Spuren} other{Eure Spuren}}",
+  "@spurenweg_titel": {
+    "description": "Auflösung: Überschrift über den neun Entscheidungen des Abends",
+    "placeholders": {
+      "solo": {
+        "type": "String"
+      }
+    }
+  },
+  "spurenweg_zahl": "{heiss} von {alle} waren heiß.",
+  "@spurenweg_zahl": {
+    "description": "Auflösung: wie viele Entscheidungen zur besten Spur führten",
+    "placeholders": {
+      "heiss": {
+        "type": "String"
+      },
+      "alle": {
+        "type": "String"
+      }
+    }
+  },
+  "spurenweg_meister": "{solo, select, ja{Ab {n} heißen Spuren kannst du alles beweisen.} other{Ab {n} heißen Spuren könnt ihr alles beweisen.}}",
+  "@spurenweg_meister": {
+    "description": "Auflösung: ab wann das beste Ende wartet",
+    "placeholders": {
+      "solo": {
+        "type": "String"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "spurenweg_heiss": "Heiße Spur: {option}",
+  "@spurenweg_heiss": {
+    "description": "Auflösung: Die gewählte Möglichkeit war die beste",
+    "placeholders": {
+      "option": {
+        "type": "String"
+      }
+    }
+  },
+  "spurenweg_besser": "Heißer war: {option}.",
+  "@spurenweg_besser": {
+    "description": "Auflösung: Die Möglichkeit, die besser gewesen wäre; option ist etwa „Enzo befragen“",
+    "placeholders": {
+      "option": {
+        "type": "String"
+      }
+    }
+  },
+  "aufloesung_punkte_hinweis": "{solo, select, ja{So oft bist du der heißen Spur gefolgt.} other{So oft seid ihr der heißen Spur gefolgt.}}",
+  "@aufloesung_punkte_hinweis": {
+    "description": "Unter den Punkten am Ende eines Abends",
+    "placeholders": {
+      "solo": {
+        "type": "String"
+      }
+    }
+  }
 }

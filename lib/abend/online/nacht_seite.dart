@@ -91,7 +91,7 @@ class NachtSeite extends StatelessWidget {
                       bottom: 0,
                       width: figurBreite,
                       height: figurBreite,
-                      child: _Auslauf(child: f),
+                      child: BuestenAuslauf(child: f),
                     ),
                     Align(
                       alignment: Alignment.topLeft,
@@ -156,7 +156,7 @@ class NachtSeite extends StatelessWidget {
                   right: -MMass.s20,
                   top: -MMass.s12,
                   height: hoch + MMass.s12,
-                  child: _Auslauf(child: f),
+                  child: BuestenAuslauf(child: f),
                 ),
               Padding(
                 padding: EdgeInsets.only(top: f == null ? 0 : hoch * 0.74),
@@ -177,8 +177,8 @@ class NachtSeite extends StatelessWidget {
 }
 
 /// Lässt eine Figur nach unten im Dunkel des Raums verschwinden. Wechselt sie, tritt die neue auf.
-class _Auslauf extends StatelessWidget {
-  const _Auslauf({required this.child});
+class BuestenAuslauf extends StatelessWidget {
+  const BuestenAuslauf({super.key, required this.child});
 
   final Widget child;
 

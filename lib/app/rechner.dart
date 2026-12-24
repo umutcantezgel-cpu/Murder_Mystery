@@ -7,6 +7,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../stil/eingabe.dart';
 import '../stil/schriften.dart';
 import 'steuergeraet.dart';
+import 'vollbild_stub.dart' if (dart.library.js_interop) 'vollbild_web.dart';
 
 /// Die App als Programm am Rechner (Windows, Linux, macOS, Steam Deck):
 /// Vollbild, Größe der Oberfläche, weniger Bewegung, Beenden.
@@ -31,6 +32,11 @@ class Rechner {
   /// Läuft die App als Programm am Rechner? In Widget-Tests nie (dort gilt Android).
   static bool get aktiv => !kIsWeb && Eingabe.tastatur;
 
+  /// Im Browser, und der kann Vollbild. Es gilt bis zum Verlassen und wird nicht gemerkt: Von selbst dürfte eine Seite es
+  /// nicht einschalten.
+  static final bool imBrowser = kIsWeb && vollbildMoeglich;
+  static bool get kannVollbild => aktiv || imBrowser;
+
   /// Große Fenster vergrößern die Oberfläche: am Rechner und im Browser. Handy und
   /// Tablet behalten die Größe des Systems.
   static bool get skaliert => aktiv || kIsWeb;
@@ -50,6 +56,7 @@ class Rechner {
       debugPrint('ANZEIGE start fehler $e');
     }
     if (!skaliert) return;
+    if (imBrowser) vollbildBeobachten((an) => vollbild.value = an);
     if (aktiv) {
       _kanal.setMethodCallHandler((aufruf) async {
         if (aufruf.method == 'pad') Steuergeraet.instanz.empfange((aufruf.arguments as List).cast<int>());
@@ -83,6 +90,15 @@ class Rechner {
   }
 
   Future<void> setzeVollbild(bool wert, {bool merken = true}) async {
+    if (imBrowser) {
+      try {
+        await vollbildImBrowser(wert);
+      } catch (e) {
+        debugPrint('RECHNER vollbild fehler $e');
+      }
+      vollbild.value = vollbildAn;
+      return;
+    }
     if (!aktiv) return;
     try {
       vollbild.value = await _kanal.invokeMethod<bool>('vollbild', wert) ?? wert;
@@ -94,6 +110,7 @@ class Rechner {
 
   /// Wechselt nach dem wirklichen Zustand: Vollbild lässt sich auch über das System verlassen.
   Future<void> vollbildUmschalten() async {
+    if (imBrowser) return setzeVollbild(!vollbildAn);
     if (!aktiv) return;
     var ist = vollbild.value;
     try {

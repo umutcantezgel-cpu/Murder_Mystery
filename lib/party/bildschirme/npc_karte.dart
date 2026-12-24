@@ -1,7 +1,10 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:mordakte_core/mordakte_core.dart';
 import 'package:mordakte_core/runden.dart' show Wurf;
 
+import '../../handgriffe/rahmen.dart' show FundBild;
 import '../../l10n/gen/app_localizations.dart';
 import '../../l10n/sprache.dart';
 import '../../stil/mappe/abend2_bausteine.dart' show MGanzwortText;
@@ -43,6 +46,7 @@ class FundKarte extends StatelessWidget {
       marke: _de.abend2_beweisstueck(nr),
       sitzung: s,
       wurf: wurf,
+      gezeigt: person == null ? null : s.gezeigt(ziel.option),
       onGelesen: onGelesen,
       figur: person == null ? null : Gespraechsbuehne(sprecher: s.figurAussehen(person), farbe: s.figurFarbe(person)),
       kopf: person == null
@@ -71,7 +75,7 @@ class FundKarte extends StatelessWidget {
 
 /// Gerüst eines Funds: wer oder wo, dann groß, was sich gezeigt hat.
 class FundSzene extends StatelessWidget {
-  const FundSzene({super.key, required this.sitzung, required this.marke, required this.kopf, required this.saetze, required this.onGelesen, this.figur, this.dazu, this.wurf});
+  const FundSzene({super.key, required this.sitzung, required this.marke, required this.kopf, required this.saetze, required this.onGelesen, this.figur, this.dazu, this.wurf, this.gezeigt});
 
   final PartySitzung sitzung;
   final String marke;
@@ -86,6 +90,9 @@ class FundSzene extends StatelessWidget {
   final Widget? dazu;
   final Wurf? wurf;
 
+  /// Was die Person herzeigt; mit einem [wurf] liegen dort die Würfel.
+  final ({String was, Color? farbe})? gezeigt;
+
   @override
   Widget build(BuildContext context) {
     final breit = MRahmen.doppelseite(context);
@@ -94,11 +101,12 @@ class FundSzene extends StatelessWidget {
     // Ein kurzer Fund steht groß da, ein langer bleibt lesbar.
     final gross = laenge < 180 ? (breit ? 27.0 : 20.0) : laenge < 420 ? (breit ? 23.0 : 18.0) : (breit ? 20.0 : 17.0);
     final wuerfel = wurf == null ? null : Wuerfelbuehne(wurf: wurf, fund: sitzung.handfund, klein: figur != null);
+    final ding = wuerfel == null && gezeigt != null ? _GezeigtesDing(was: gezeigt!.was, farbe: gezeigt!.farbe) : null;
     return MFilmszene(
       durchsichtig: true,
       marke: marke,
       textBreite: 940,
-      figuren: figur == null && wuerfel == null ? null : Stack(clipBehavior: Clip.none, fit: StackFit.expand, children: [?figur, ?wuerfel]),
+      figuren: figur == null && wuerfel == null ? null : Stack(clipBehavior: Clip.none, fit: StackFit.expand, children: [?figur, ?wuerfel, ?ding]),
       aktionen: [MKnopf(text: sitzung.ui('ui.karte.gelesen'), onPressed: onGelesen)],
       text: NachDemWurf(
         wurf: wurf,
@@ -148,4 +156,36 @@ class OrtZeile extends StatelessWidget {
           if (unter != null) Text(unter!, style: context.schrift.leise),
         ],
       );
+}
+
+/// Was die Person herzeigt, groß neben ihr. Es kommt einen Moment nach ihr ins Bild.
+class _GezeigtesDing extends StatelessWidget {
+  const _GezeigtesDing({required this.was, this.farbe});
+
+  final String was;
+  final Color? farbe;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, box) {
+      final breit = MRahmen.doppelseite(context);
+      final hoehe = math.min(box.maxHeight * (breit ? 0.6 : 0.32), breit ? 280.0 : 130.0);
+      final ruhig = MediaQuery.disableAnimationsOf(context);
+      return Align(
+        alignment: breit ? const Alignment(0.7, -0.5) : Alignment.topRight,
+        child: ExcludeSemantics(
+          child: TweenAnimationBuilder<double>(
+            tween: Tween(begin: 0, end: 1),
+            duration: ruhig ? Duration.zero : const Duration(milliseconds: 900),
+            curve: const Interval(0.35, 1, curve: Curves.easeOutCubic),
+            builder: (context, t, child) => Opacity(
+              opacity: t,
+              child: Transform.translate(offset: Offset((1 - t) * -48, (1 - t) * 26), child: Transform.scale(scale: 0.86 + 0.14 * t, child: child)),
+            ),
+            child: SizedBox(width: hoehe * 1.55, height: hoehe, child: FundBild(was, 7, farbe: farbe)),
+          ),
+        ),
+      );
+    },
+  );
 }

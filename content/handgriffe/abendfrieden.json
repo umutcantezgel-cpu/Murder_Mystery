@@ -87,7 +87,7 @@
         "handgriff": "nahaufnahme",
         "titel": "Zwischen den Harken",
         "auftrag": "Ein Spaten hier ist nicht wie die anderen.",
-        "grund": "dielen",
+        "grund": "stein",
         "funde": [
           {"id": "spaten", "was": "spaten", "x": 50, "y": 50, "gross": 1.7, "dreh": -14, "farbe": "D9A93C", "name": "Der Goldene Spaten", "text": "Sauber abgewischt."}
         ],
@@ -347,6 +347,7 @@
         "titel": "Ein Löffel geht immer",
         "auftrag": "Hannes rührt gern. Auch um den heißen Brei herum.",
         "satz": "Er wischt sich die gelben Finger ab und reicht dir ein Heft voller Flecken. „Lesen Sie“, sagt er. „Aber nicht auf leeren Magen.“",
+        "fund": "rezeptheft",
         "schritte": [
           {"art": "ton", "text": "Hannes hält dir einen Löffel hin. „Probieren“, sagt er. Auf dem Löffel ist Suppe. Sie ist sehr gelb.", "miene": "freundlich", "antworten": [{"text": "Von Verdächtigen esse ich nichts.", "gut": 0, "antwort": "Er isst den Löffel selbst leer, ganz langsam, damit du es auch siehst.", "miene": "aergerlich"}, {"text": "Was ist da drin?", "gut": 1, "antwort": "„Liebe“, sagt er. „Und Kurkuma. Sehr viel Kurkuma.“", "miene": "ruhig"}, {"text": "Da fehlt nur noch eins: ein ganzer Teller.", "gut": 2, "antwort": "„Ein Teller!“, ruft er und füllt ihn bis zum Rand. „Das ist das Schönste, was heute jemand zu mir gesagt hat.“", "miene": "freundlich"}]},
           {"art": "gesicht", "saetze": [{"text": "„Eine gute Suppe braucht vier Stunden.“", "miene": "ruhig"}, {"text": "„Das Salz kommt immer zuletzt.“", "miene": "freundlich"}, {"text": "„Kritik nehme ich wie ein Profi.“", "miene": "freundlich", "verrat": "aergerlich"}], "antwort": "Er rührt so heftig in der Luft, dass man sich ducken möchte. „Wie ein Profi mit einem sehr guten Gedächtnis“, sagt er."}
@@ -361,6 +362,7 @@
         "auftrag": "Gisela lobt nur mit Zögern. Fang du damit an.",
         "schlussmiene": "ruhig",
         "satz": "Sie schiebt dir den Beutel hin und sieht dabei über den Zaun. „Die Seitentasche“, sagt sie. „Und bitte mit sauberen Händen.“",
+        "fund": "zollstock",
         "schritte": [
           {"art": "ton", "text": "Gisela zupft ein Blatt ab, das gar nicht welk war. „Sie stehen auf meinem Kiesweg“, sagt sie. „Er war frisch geharkt.“", "miene": "ruhig", "antworten": [{"text": "Das ist doch nur Kies.", "gut": 1, "antwort": "„Das sagen manche auch über Perlen“, sagt sie.", "miene": "misstrauisch"}, {"text": "Verzeihung. So gerade Rillen habe ich noch nie gesehen.", "gut": 2, "antwort": "Sie sieht erst den Weg an und dann dich. „Man gibt sich Mühe“, sagt sie und lässt das nächste Blatt hängen.", "miene": "freundlich"}, {"text": "Um den Weg geht es hier nicht.", "gut": 0, "antwort": "Das nächste Blatt zupft sie nicht. Sie reißt es ab.", "miene": "aergerlich"}]},
           {"art": "schweigen", "text": "„In dem Beutel ist nur Wolle“, sagt sie. „Und Geduld.“ Ihre weiße Hand liegt fest auf dem Verschluss.", "miene": "misstrauisch", "sekunden": 5, "zeilen": ["„Graue Wolle.“", "„Sehr viel Geduld.“"], "antwort": "„Sehen Sie, jetzt haben Sie die Geduld verloren“, sagt sie und strickt weiter.", "satz": "Der weiße Handschuh löst sich, Finger für Finger. „Manches trägt man mit sich herum“, sagt sie, „weil man nicht weiß, wohin damit.“"}
@@ -400,6 +402,7 @@
         "titel": "Schlechte Augen",
         "auftrag": "Hilde sieht sehr schlecht. Sagt sie.",
         "satz": "Sie winkt dich näher heran. „Heute war jemand bei ihm“, sagt sie. „Ich habe nur ganz zufällig mitgezählt.“",
+        "fund": "einmachglas",
         "schritte": [
           {"art": "gesicht", "saetze": [{"text": "„Am Nachmittag sitze ich immer am Weg.“", "miene": "ruhig"}, {"text": "„Da kommt ja jeder einmal vorbei.“", "miene": "freundlich"}, {"text": "„Aber sehen kann ich da gar nichts, mein Kind.“", "miene": "freundlich", "verrat": "misstrauisch"}], "antwort": "Sie beißt auf ihr Bonbon. „Ihr linker Schnürsenkel ist offen“, sagt sie. Er ist offen."},
           {"art": "ton", "text": "„Hannes ist so ein lieber Junge“, sagt sie und raschelt mit der Tüte. „Seine Gurken sind ein Gedicht.“", "miene": "freundlich", "antworten": [{"text": "Dann soll er wegen Gurken auch keinen Ärger bekommen.", "gut": 2, "antwort": "„Das ist ein Wort“, sagt sie und gibt dir zwei Bonbons auf einmal.", "miene": "freundlich"}, {"text": "Essen Sie oft bei ihm?", "gut": 1, "antwort": "„Nur, wenn ich zufällig vorbeikomme“, sagt sie. „Das passiert mir täglich.“", "miene": "ruhig"}, {"text": "Lieb sein ist kein Alibi.", "gut": 0, "antwort": "„Das war auch kein Alibi“, sagt sie. „Das war ein Kompliment.“", "miene": "aergerlich"}]}

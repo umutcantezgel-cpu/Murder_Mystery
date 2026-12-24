@@ -5473,6 +5473,9 @@ class LEn extends L {
   String get rechner_vollbild_aus => 'Full screen is off';
 
   @override
+  String get rechner_vollbild_verlassen => 'Leave full screen';
+
+  @override
   String get rechner_ruhig => 'Less motion';
 
   @override
@@ -12626,6 +12629,9 @@ class LEn extends L {
   String get zeitung_kw_loeschen => 'Delete letter';
 
   @override
+  String get zeitung_kw_schreiben => 'Choose letters';
+
+  @override
   String get zeitung_bild_original => 'Original';
 
   @override
@@ -12984,48 +12990,6 @@ class LEn extends L {
   }
 
   @override
-  String spurenweg_titel(String solo) {
-    String _temp0 = intl.Intl.selectLogic(solo, {
-      'ja': 'Your leads',
-      'other': 'Your leads',
-    });
-    return '$_temp0';
-  }
-
-  @override
-  String spurenweg_zahl(String heiss, String alle) {
-    return '$heiss of $alle were hot.';
-  }
-
-  @override
-  String spurenweg_meister(String solo, String n) {
-    String _temp0 = intl.Intl.selectLogic(solo, {
-      'ja': 'With $n hot leads you can prove it all.',
-      'other': 'With $n hot leads you can prove it all.',
-    });
-    return '$_temp0';
-  }
-
-  @override
-  String spurenweg_heiss(String option) {
-    return 'Hot lead: $option';
-  }
-
-  @override
-  String spurenweg_besser(String option) {
-    return 'The hotter lead: $option.';
-  }
-
-  @override
-  String aufloesung_punkte_hinweis(String solo) {
-    String _temp0 = intl.Intl.selectLogic(solo, {
-      'ja': 'That is how often you followed the hot lead.',
-      'other': 'That is how often you followed the hot lead.',
-    });
-    return '$_temp0';
-  }
-
-  @override
   String get zeitung_schein_band => 'Listen in the dark: who is walking there?';
 
   @override
@@ -13079,6 +13043,87 @@ class LEn extends L {
 
   @override
   String get zeitung_sammel_neu => 'Open';
+
+  @override
+  String get zeitung_roman => 'The Serial Novel';
+
+  @override
+  String zeitung_roman_teil(int n, int m) {
+    return 'Part $n of $m';
+  }
+
+  @override
+  String zeitung_roman_von(String name) {
+    return 'by $name';
+  }
+
+  @override
+  String get zeitung_roman_briefe =>
+      'Three letters are waiting. You decide which one gets printed.';
+
+  @override
+  String get zeitung_roman_post => 'Letters to the Author';
+
+  @override
+  String get zeitung_roman_post_text =>
+      'One of them gets printed. The novel then follows it.';
+
+  @override
+  String get zeitung_roman_drucken => 'Print this one';
+
+  @override
+  String get zeitung_roman_gedruckt => 'Printed';
+
+  @override
+  String get zeitung_roman_wort =>
+      'The typesetter has dropped a word. Which one was it?';
+
+  @override
+  String get zeitung_roman_wort_erst =>
+      'The text is still missing a word. Put it in, then you can deal with the letters.';
+
+  @override
+  String get zeitung_roman_notiz => 'Author’s note';
+
+  @override
+  String get zeitung_roman_redaktion => 'From the editor';
+
+  @override
+  String get zeitung_roman_zurueck => 'Previous part';
+
+  @override
+  String get zeitung_roman_vor => 'Next part';
+
+  @override
+  String zeitung_roman_schluesse(int n, int m) {
+    return '$n of $m endings found';
+  }
+
+  @override
+  String get zeitung_roman_offen => 'Not found yet';
+
+  @override
+  String get zeitung_roman_neu => 'Start again';
+
+  @override
+  String get zeitung_roman_neu_text =>
+      'Different letters, different ending. It depends on whose letters you print most often.';
+
+  @override
+  String zeitung_roman_lohn(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n stars for your office',
+      one: '$n star for your office',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String zeitung_roman_teilen(String titel, String schluss) {
+    return '“$titel”, the novel in The Lantern, ended like this for me: $schluss. How does yours end?';
+  }
 
   @override
   String get abzeichen_donner => 'Thunder by Hand';
@@ -13351,4 +13396,46 @@ class LEn extends L {
   @override
   String get send_kein_ton =>
       'The sound is off. You can still broadcast: everything that is said appears here.';
+
+  @override
+  String spurenweg_titel(String solo) {
+    String _temp0 = intl.Intl.selectLogic(solo, {
+      'ja': 'Your leads',
+      'other': 'Your leads',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String spurenweg_zahl(String heiss, String alle) {
+    return '$heiss of $alle were hot.';
+  }
+
+  @override
+  String spurenweg_meister(String solo, String n) {
+    String _temp0 = intl.Intl.selectLogic(solo, {
+      'ja': 'With $n hot leads you can prove it all.',
+      'other': 'With $n hot leads you can prove it all.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String spurenweg_heiss(String option) {
+    return 'Hot lead: $option';
+  }
+
+  @override
+  String spurenweg_besser(String option) {
+    return 'The hotter lead: $option.';
+  }
+
+  @override
+  String aufloesung_punkte_hinweis(String solo) {
+    String _temp0 = intl.Intl.selectLogic(solo, {
+      'ja': 'That is how often you followed the hot lead.',
+      'other': 'That is how often you followed the hot lead.',
+    });
+    return '$_temp0';
+  }
 }

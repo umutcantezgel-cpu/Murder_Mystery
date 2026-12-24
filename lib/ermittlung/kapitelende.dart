@@ -150,7 +150,8 @@ class _EndeFensterState extends State<EndeFenster> with SingleTickerProviderStat
     ];
     // Viel zu erzählen: Dann treten Titel und Marken zurück, damit die Leute zu sehen bleiben.
     final eng = breit && widget.abzeichen.length + wahlen.length > 2 && MediaQuery.sizeOf(context).height < 900;
-    final titelgroesse = breit ? (k.titel.length > 22 ? 84.0 : 112.0) * (eng ? 0.7 : 1) : (k.titel.length > 22 ? 46.0 : 58.0);
+    final dicht = !breit && widget.abzeichen.take(2).length + wahlen.length > 1;
+    final titelgroesse = breit ? (k.titel.length > 22 ? 84.0 : 112.0) * (eng ? 0.7 : 1) : (k.titel.length > 22 ? 46.0 : 58.0) * (dicht ? 0.78 : 1);
     final ausrichtung = breit ? CrossAxisAlignment.start : CrossAxisAlignment.center;
     final textlage = breit ? TextAlign.left : TextAlign.center;
 
@@ -172,8 +173,8 @@ class _EndeFensterState extends State<EndeFenster> with SingleTickerProviderStat
       ),
     );
     final sterne = Semantics(label: l.ermittlung_sterne(widget.stand.sterne), child: Row(mainAxisSize: MainAxisSize.min, children: [
-      for (var i = 0; i < 3; i++) _stern(i, breit ? 74 : 58, f),
-      if (widget.stand.siegelHeil) Padding(padding: const EdgeInsets.only(left: MMass.s16), child: _stempel(_einsatz + _siegel, Goldsiegel(groesse: breit ? 92 : 70))),
+      for (var i = 0; i < 3; i++) _stern(i, breit ? 74 : (dicht ? 46 : 58), f),
+      if (widget.stand.siegelHeil) Padding(padding: const EdgeInsets.only(left: MMass.s16), child: _stempel(_einsatz + _siegel, Goldsiegel(groesse: breit ? 92 : (dicht ? 56 : 70)))),
     ]));
     final abspann = _spaeter(
       0.78,
@@ -199,7 +200,7 @@ class _EndeFensterState extends State<EndeFenster> with SingleTickerProviderStat
                   Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      _stempel(math.min(_dauer, _einsatz + _toene.last + 450 + i * 260), Dienstmarke(a, da: true, groesse: eng ? 48 : breit ? 76 : 58)),
+                      _stempel(math.min(_dauer, _einsatz + _toene.last + 450 + i * 260), Dienstmarke(a, da: true, groesse: eng || dicht ? 48 : breit ? 76 : 58)),
                       const SizedBox(width: MMass.s12),
                       Flexible(
                         child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
@@ -257,7 +258,11 @@ class _EndeFensterState extends State<EndeFenster> with SingleTickerProviderStat
           final mitLeuten = _reihe.isNotEmpty && h >= 520 && MediaQuery.textScalerOf(context).scale(10) <= 15;
           // Am Handy stehen die Leute über dem Text, so hoch er auch wird. Am PC reichen Titel und
           // Foto ihnen nur bis an die Brust.
-          final buehne = breit ? (_text == 0 ? h * 0.68 : (h * 1.06 - _text - 48).clamp(h * 0.4, h * 0.68)) : (_text == 0 ? h * 0.56 : (h - _text - rand.top - rand.bottom - 26).clamp(h * 0.26, h * 0.56));
+          // Dort zählt der Platz bis zur Kapitelzeile: Wird er knapp, fallen zuerst die Namen weg.
+          final platz = _text == 0 ? h * 0.6 : h - _text - rand.top - rand.bottom - MMass.s20;
+          final namen = breit || platz >= 230;
+          final oben = breit ? h * 0.05 : rand.top + (namen ? 30 : 4);
+          final buehne = breit ? (_text == 0 ? h * 0.68 : (h * 1.06 - _text - 48).clamp(h * 0.4, h * 0.68)) : (platz + rand.top + 14 - oben).clamp(h * 0.18, h * 0.56);
           // Neben dem Foto des nächsten Kapitels rücken sie zusammen, sonst steht jemand dahinter.
           final fotobreite = w < 1440 ? 230.0 : 300.0;
           final daneben = breit && h >= 700 ? foto(fotobreite) : null;
@@ -295,16 +300,16 @@ class _EndeFensterState extends State<EndeFenster> with SingleTickerProviderStat
                 Positioned(
                   left: breit ? w * 0.08 : 0,
                   right: daneben != null ? 52 + fotobreite : (breit ? w * 0.08 : 0),
-                  top: breit ? h * 0.05 : rand.top + 30,
+                  top: oben,
                   height: buehne,
                   child: Personenreihe(leute: [for (final (i, p) in _reihe.indexed) (look: p.look, farbe: sprecherFarbe(p.look), hell: i < _hell)]),
                 ),
-              if (mitLeuten)
+              if (mitLeuten && namen)
                 Positioned(
                   left: MMass.s24,
                   right: MMass.s24,
                   top: rand.top + (breit ? MMass.s32 : MMass.s20),
-                  child: _spaeter(0.1, Text([for (final p in _reihe) p.name].join('   '), textAlign: TextAlign.center, style: s.marke.copyWith(fontSize: breit ? 21 : 15, letterSpacing: breit ? 3 : 1.6, height: 1.5, color: f.papier, shadows: schatten)), weg: -14),
+                  child: _spaeter(0.1, Text([for (final p in _reihe) p.name.replaceAll(' ', '\u00A0')].join('   '), textAlign: TextAlign.center, style: s.marke.copyWith(fontSize: breit ? 21 : 15, letterSpacing: breit ? 3 : 1.6, height: 1.5, color: f.papier, shadows: schatten)), weg: -14),
                 ),
               // Unter den Köpfen geht das Bild in den Titel über.
               Positioned(

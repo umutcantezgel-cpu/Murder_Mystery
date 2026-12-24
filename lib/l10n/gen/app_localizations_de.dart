@@ -5482,6 +5482,9 @@ class LDe extends L {
   String get rechner_vollbild_aus => 'Vollbild ist aus';
 
   @override
+  String get rechner_vollbild_verlassen => 'Vollbild verlassen';
+
+  @override
   String get rechner_ruhig => 'Weniger Bewegung';
 
   @override
@@ -12674,6 +12677,9 @@ class LDe extends L {
   String get zeitung_kw_loeschen => 'Buchstabe löschen';
 
   @override
+  String get zeitung_kw_schreiben => 'Buchstaben wählen';
+
+  @override
   String get zeitung_bild_original => 'Original';
 
   @override
@@ -13033,48 +13039,6 @@ class LDe extends L {
   }
 
   @override
-  String spurenweg_titel(String solo) {
-    String _temp0 = intl.Intl.selectLogic(solo, {
-      'ja': 'Deine Spuren',
-      'other': 'Eure Spuren',
-    });
-    return '$_temp0';
-  }
-
-  @override
-  String spurenweg_zahl(String heiss, String alle) {
-    return '$heiss von $alle waren heiß.';
-  }
-
-  @override
-  String spurenweg_meister(String solo, String n) {
-    String _temp0 = intl.Intl.selectLogic(solo, {
-      'ja': 'Ab $n heißen Spuren kannst du alles beweisen.',
-      'other': 'Ab $n heißen Spuren könnt ihr alles beweisen.',
-    });
-    return '$_temp0';
-  }
-
-  @override
-  String spurenweg_heiss(String option) {
-    return 'Heiße Spur: $option';
-  }
-
-  @override
-  String spurenweg_besser(String option) {
-    return 'Heißer war: $option.';
-  }
-
-  @override
-  String aufloesung_punkte_hinweis(String solo) {
-    String _temp0 = intl.Intl.selectLogic(solo, {
-      'ja': 'So oft bist du der heißen Spur gefolgt.',
-      'other': 'So oft seid ihr der heißen Spur gefolgt.',
-    });
-    return '$_temp0';
-  }
-
-  @override
   String get zeitung_schein_band => 'Im Dunkeln lauschen: Wer geht da?';
 
   @override
@@ -13128,6 +13092,87 @@ class LDe extends L {
 
   @override
   String get zeitung_sammel_neu => 'Aufschlagen';
+
+  @override
+  String get zeitung_roman => 'Der Fortsetzungsroman';
+
+  @override
+  String zeitung_roman_teil(int n, int m) {
+    return 'Teil $n von $m';
+  }
+
+  @override
+  String zeitung_roman_von(String name) {
+    return 'von $name';
+  }
+
+  @override
+  String get zeitung_roman_briefe =>
+      'Drei Briefe liegen bereit. Du entscheidest, welcher gedruckt wird.';
+
+  @override
+  String get zeitung_roman_post => 'Post für die Autorin';
+
+  @override
+  String get zeitung_roman_post_text =>
+      'Einer wird abgedruckt. Danach richtet sich, wie es weitergeht.';
+
+  @override
+  String get zeitung_roman_drucken => 'Abdrucken';
+
+  @override
+  String get zeitung_roman_gedruckt => 'Abgedruckt';
+
+  @override
+  String get zeitung_roman_wort =>
+      'Dem Setzer ist ein Wort heruntergefallen. Welches war es?';
+
+  @override
+  String get zeitung_roman_wort_erst =>
+      'Im Text fehlt noch ein Wort. Setz es ein, dann geht die Post weiter.';
+
+  @override
+  String get zeitung_roman_notiz => 'Anmerkung der Autorin';
+
+  @override
+  String get zeitung_roman_redaktion => 'Aus der Redaktion';
+
+  @override
+  String get zeitung_roman_zurueck => 'Voriger Teil';
+
+  @override
+  String get zeitung_roman_vor => 'Nächster Teil';
+
+  @override
+  String zeitung_roman_schluesse(int n, int m) {
+    return '$n von $m Schlüssen gefunden';
+  }
+
+  @override
+  String get zeitung_roman_offen => 'Noch nicht gefunden';
+
+  @override
+  String get zeitung_roman_neu => 'Noch einmal von vorn';
+
+  @override
+  String get zeitung_roman_neu_text =>
+      'Andere Briefe, anderer Schluss. Es kommt darauf an, wen du am häufigsten druckst.';
+
+  @override
+  String zeitung_roman_lohn(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Sterne für dein Büro',
+      one: '$n Stern für dein Büro',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String zeitung_roman_teilen(String titel, String schluss) {
+    return '„$titel“, der Roman aus dem Laternenboten, hat bei mir diesen Schluss: $schluss. Und bei dir?';
+  }
 
   @override
   String get abzeichen_donner => 'Donner mit der Hand';
@@ -13403,4 +13448,46 @@ class LDe extends L {
   @override
   String get send_kein_ton =>
       'Der Ton ist aus. Du kannst trotzdem senden: Alles, was gesagt wird, steht hier.';
+
+  @override
+  String spurenweg_titel(String solo) {
+    String _temp0 = intl.Intl.selectLogic(solo, {
+      'ja': 'Deine Spuren',
+      'other': 'Eure Spuren',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String spurenweg_zahl(String heiss, String alle) {
+    return '$heiss von $alle waren heiß.';
+  }
+
+  @override
+  String spurenweg_meister(String solo, String n) {
+    String _temp0 = intl.Intl.selectLogic(solo, {
+      'ja': 'Ab $n heißen Spuren kannst du alles beweisen.',
+      'other': 'Ab $n heißen Spuren könnt ihr alles beweisen.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String spurenweg_heiss(String option) {
+    return 'Heiße Spur: $option';
+  }
+
+  @override
+  String spurenweg_besser(String option) {
+    return 'Heißer war: $option.';
+  }
+
+  @override
+  String aufloesung_punkte_hinweis(String solo) {
+    String _temp0 = intl.Intl.selectLogic(solo, {
+      'ja': 'So oft bist du der heißen Spur gefolgt.',
+      'other': 'So oft seid ihr der heißen Spur gefolgt.',
+    });
+    return '$_temp0';
+  }
 }

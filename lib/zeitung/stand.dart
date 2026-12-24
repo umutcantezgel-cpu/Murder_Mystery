@@ -1,5 +1,7 @@
 import 'dart:math' as math;
 
+import 'roman.dart' show Romanlauf;
+
 /// Wie weit jemand mit dem Krimi einer Woche ist: der Tipp (`-1` für keinen), an welchem Tag er fiel, wer durchgestrichen ist
 /// und ob die Auflösung gelesen ist.
 typedef Krimistand = ({int tipp, int tag, Set<int> gestrichen, bool gelesen, bool richtig});
@@ -84,6 +86,37 @@ class Zeitungsstand {
 
   int get krimisRichtig => _krimis.values.where((l) => l[3] == 2).length;
 
+  /// Wie weit der Fortsetzungsroman geschrieben ist.
+  late Romanlauf _roman = switch (_j['roman']) {
+    {'briefe': final String b, 'worte': final Map w, 'schluesse': final List s} => (briefe: b, worte: {for (final e in w.entries) if (e.value case final num n) '${e.key}': n.toInt()}, schluesse: [...s.whereType<String>()]),
+    _ => (briefe: '', worte: const {}, schluesse: const []),
+  };
+  Romanlauf get roman => _roman;
+
+  void setzeWort(String luecke, int wort) {
+    _roman = (briefe: _roman.briefe, worte: {..._roman.worte, luecke: wort}, schluesse: _roman.schluesse);
+    _merke();
+  }
+
+  void druckeBrief(String leser) {
+    _roman = (briefe: _roman.briefe + leser, worte: _roman.worte, schluesse: _roman.schluesse);
+    _merke();
+  }
+
+  void merkeSchluss(String schluss) {
+    if (_roman.schluesse.contains(schluss)) return;
+    _roman = (briefe: _roman.briefe, worte: _roman.worte, schluesse: [..._roman.schluesse, schluss]);
+    _merke();
+  }
+
+  void beginneRomanNeu() {
+    _roman = (briefe: '', worte: const {}, schluesse: _roman.schluesse);
+    _merke();
+  }
+
+  /// Der erste Schluss bringt drei Sterne, jeder weitere noch zwei.
+  static int romansterne(int schluesse) => schluesse == 0 ? 0 : 1 + 2 * schluesse;
+
   /// Ausgeschnittene Kleinanzeigen, die jüngste zuletzt.
   late final List<int> schnipsel = [if (_j['schnipsel'] case final List l) for (final n in l) if (n is num) n.toInt()];
 
@@ -105,6 +138,7 @@ class Zeitungsstand {
     'tage': _tage,
     'schnipsel': schnipsel,
     if (_krimis.isNotEmpty) 'krimi': _krimis,
+    if (_roman.briefe.isNotEmpty || _roman.worte.isNotEmpty || _roman.schluesse.isNotEmpty) 'roman': {'briefe': _roman.briefe, 'worte': _roman.worte, 'schluesse': _roman.schluesse},
     'entwurf': {for (final e in _entwurf.entries) e.key: [e.value.$1, e.value.$2, e.value.$3]},
   });
 
@@ -137,7 +171,7 @@ class Zeitungsstand {
   }
 
   /// Für das Büro: ein Stern je gelöstem Rätsel, noch einer, wenn an einem Tag beide ohne Hilfe gelangen, dazu die aus den
-  /// Wochenkrimis.
+  /// Wochenkrimis und dem Roman.
   int get sterne =>
-      _tage.values.fold(0, (n, l) => n + (l[0] > 0 ? 1 : 0) + (l[2] > 0 ? 1 : 0) + (l[0] == 3 && l[2] == 3 ? 1 : 0)) + _krimis.values.where((l) => l[3] == 2).fold(0, (n, l) => n + krimisterne(l[1]));
+      _tage.values.fold(0, (n, l) => n + (l[0] > 0 ? 1 : 0) + (l[2] > 0 ? 1 : 0) + (l[0] == 3 && l[2] == 3 ? 1 : 0)) + _krimis.values.where((l) => l[3] == 2).fold<int>(0, (n, l) => n + krimisterne(l[1])) + romansterne(_roman.schluesse.length);
 }
