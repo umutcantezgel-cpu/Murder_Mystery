@@ -1839,7 +1839,10 @@ class MordakteGame extends Game with KeyboardEvents {
         final id = e.key.substring(2);
         final d = dist(t.x, t.y, _px, _py);
         final nah = belebt && _gruppen.inRunde(id) ? 2.0 : 4.0;
-        final want = _foto != null ? Gruppen.kamera : d < nah && _hasPos ? math.atan2(_py - t.y, _px - t.x) : belebt ? _gruppen.blick(id, _time) : Gruppen.kamera;
+        final sitz = _scene?.sitzplatz(t.x, t.y)?.sitz;
+        var want = d < nah && _hasPos && _foto == null ? math.atan2(_py - t.y, _px - t.x) : sitz != null && !(belebt && _gruppen.inRunde(id)) ? sitz.blick : _foto == null && belebt ? _gruppen.blick(id, _time) : Gruppen.kamera;
+        // Im Sitzen dreht sich nur der Kopf, und der nicht ganz herum.
+        if (sitz != null) want = sitz.blick + (_lerpAngle(sitz.blick, want, 1) - sitz.blick).clamp(-1.3, 1.3);
         t.facing = _lerpAngle(t.facing, want, math.min(1.0, dt * 4));
       }
     }
@@ -4060,6 +4063,29 @@ class MordakteGame extends Game with KeyboardEvents {
       final blick = tat == Taetigkeit.umsehen ? tr.facing + math.sin(tz * 0.6) * 0.7 * grad : tr.facing;
       final liegt = _haltungen[n.id]?.liegt ?? 0;
       if (liegt < 0.5) _merkeSchatten(scene, 'n:${n.id}', tr.x, tr.y, look, blick);
+      final platz = tr.move < 0.3 && liegt == 0 ? scene.sitzplatz(tr.x, tr.y) : null;
+      if (platz != null) {
+        final sitz = platz.sitz!;
+        void male(SitzTeil teil) => _fig.standing(c, o, look, facing: sitz.blick, kopf: tr.facing, sitz: sitz.hoehe, teil: teil, shadow: false, ruhe: ruhe,
+            taetigkeit: tat, taetigkeitsGrad: grad, taetigkeitsZeit: tz, rede: rede, traegt: traegt);
+        items.add((
+          tiefe: platz.depth + 0.01,
+          rang: 2,
+          feld: figur(o).expandToInclude(platz.feld),
+          malen: () {
+            if (!sitz.davor) return male(SitzTeil.ganz);
+            // Die Lehne steht vor der Figur: erst die Beine, dann das Möbel, dann der Rest.
+            male(SitzTeil.beine);
+            _drawStatic(c, platz, scene);
+            male(SitzTeil.rumpf);
+            c.save();
+            c.clipPath(sitz.lehne(platz.x, platz.y));
+            _drawStatic(c, platz, scene);
+            c.restore();
+          },
+        ));
+        continue;
+      }
       final feld = figur(o, weit: scene.wassertiefe(tr.x, tr.y) > 0);
       items.add((
         tiefe: tr.x + tr.y,

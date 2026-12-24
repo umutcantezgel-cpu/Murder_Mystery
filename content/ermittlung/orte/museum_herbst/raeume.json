@@ -1430,6 +1430,14 @@
    "blockiert": true
   },
   {
+   "id": "hofbank_3",
+   "name": "Bank unter dem Ahorn",
+   "typ": "party_bank",
+   "x": 37,
+   "y": 16,
+   "blockiert": true
+  },
+  {
    "id": "laubhaufen",
    "name": "Laubhaufen mit einem Bewohner",
    "typ": "crate",

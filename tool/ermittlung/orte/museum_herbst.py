@@ -52,7 +52,7 @@ NEU = [
     ding('bilderregal_1', 'Regal mit Bildern', 'cabinet', 41, 11), ding('bilderregal_2', 'Regal mit Bildern, zweite Reihe', 'cabinet', 42, 11), ding('packtisch', 'Tisch mit Decken und Gurten', 'table', 45, 12), ding('packkiste', 'Kiste mit Packstroh, halb leer', 'crate', 45, 14), ding('packlampe', 'Stehlampe', 'lamp', 45, 11), ding('packhocker', 'Hocker', 'chair', 41, 13),
     # Lieferhof
     ding('ahorn_1', 'Alter Ahorn', 'tree', 34, 18), ding('ahorn_2', 'Ahorn', 'tree', 40, 20), ding('ahorn_3', 'Kastanie', 'tree', 30, 16), ding('strauch_1', 'Haselstrauch', 'bush', 14, 21), ding('strauch_2', 'Haselstrauch', 'bush', 22, 21), ding('strauch_3', 'Haselstrauch', 'bush', 36, 21),
-    ding('auktionswagen', 'Lieferwagen der Spedition', 'car', 44, 19), ding('hoflaterne_3', 'Hoflaterne', 'party_laterne', 41, 16), ding('hofbank_2', 'Bank unter dem Ahorn', 'party_bank', 36, 16), ding('laubhaufen', 'Laubhaufen mit einem Bewohner', 'crate', 32, 20),
+    ding('auktionswagen', 'Lieferwagen der Spedition', 'car', 44, 19), ding('hoflaterne_3', 'Hoflaterne', 'party_laterne', 41, 16), ding('hofbank_2', 'Bank unter dem Ahorn', 'party_bank', 36, 16), ding('hofbank_3', 'Bank unter dem Ahorn', 'party_bank', 37, 16), ding('laubhaufen', 'Laubhaufen mit einem Bewohner', 'crate', 32, 20),
 ]
 ORTE_NEU = [
     ('an_der_hallenbank', 'halle', 12.5, 13.5, 'an der Bank'),

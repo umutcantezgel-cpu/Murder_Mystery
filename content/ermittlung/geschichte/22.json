@@ -8,7 +8,6 @@
  "minuten": 125,
  "start": "am_eingang",
  "zeit": "tag",
- "wetter": false,
  "ende": [
   "ereignis:schluss22"
  ],
@@ -42,12 +41,27 @@
  "personen": {
   "konstantin": "am_hammerpult",
   "kamp": "rechts_vom_bild",
-  "renate": "erste_reihe_links",
-  "gisbert": "erste_reihe_gang",
-  "edda": "zweite_reihe_links",
-  "siebenhaar": "zweite_reihe_rechts",
+  "renate": [
+   35.5,
+   5.5
+  ],
+  "gisbert": [
+   36.5,
+   5.5
+  ],
+  "edda": [
+   35.5,
+   7.5
+  ],
+  "siebenhaar": [
+   41.5,
+   7.5
+  ],
   "zobel": "ganz_hinten",
-  "blank": "an_der_mappe",
+  "blank": [
+   34.5,
+   11.5
+  ],
   "nachtweih": "an_den_eimern",
   "milo": "an_der_stehleiter",
   "cosima": null,
@@ -4865,15 +4879,30 @@
    "zeit": "nacht",
    "zu": "im_gang",
    "personen": {
-    "renate": "erste_reihe_links",
-    "gisbert": "erste_reihe_gang",
-    "edda": "zweite_reihe_links",
-    "siebenhaar": "zweite_reihe_rechts",
+    "renate": [
+     35.5,
+     5.5
+    ],
+    "gisbert": [
+     36.5,
+     5.5
+    ],
+    "edda": [
+     35.5,
+     7.5
+    ],
+    "siebenhaar": [
+     41.5,
+     7.5
+    ],
     "zobel": "ganz_hinten",
-    "fatma": "erste_reihe_rechts",
+    "fatma": [
+     40.5,
+     5.5
+    ],
     "nachtweih": [
      40.5,
-     6.5
+     7.5
     ],
     "milo": "an_der_stehleiter",
     "blank": "an_den_schnittchen",
@@ -4930,8 +4959,8 @@
    "zu": "im_laub",
    "personen": {
     "kamp": [
-     35.5,
-     17.5
+     36.5,
+     16.5
     ]
    }
   },
@@ -5056,6 +5085,10 @@
     "siebenhaar": [
      39.5,
      4.5
+    ],
+    "renate": [
+     37.5,
+     3.5
     ]
    }
   },
@@ -5089,14 +5122,25 @@
    "zu": "vor_dem_bild",
    "personen": {
     "ansgar": [
+     42.5,
+     5.5
+    ],
+    "renate": [
      41.5,
-     4.5
+     5.5
+    ],
+    "gisbert": [
+     40.5,
+     5.5
     ],
     "fatma": [
      36.5,
      3.5
     ],
-    "siebenhaar": "zweite_reihe_rechts"
+    "siebenhaar": [
+     41.5,
+     7.5
+    ]
    }
   },
   {
@@ -5190,7 +5234,10 @@
    "titel": "Äpfel",
    "zu": "im_gang",
    "personen": {
-    "milo": "an_der_hofbank",
+    "milo": [
+     20.5,
+     16.5
+    ],
     "fatma": "hofmitte",
     "cosima": "an_den_aepfeln",
     "nachtweih": "an_den_eimern",

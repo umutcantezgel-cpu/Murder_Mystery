@@ -1468,7 +1468,7 @@ class PropPainter {
   }
 
   void _tree(IsoPen pen, Color? custom, Rng rng) {
-    final leaf = custom ?? mix(_herbst ? Laub.krone(rng) : const Color(0xFF2A4A26), pal.fog, _herbst ? 0.06 : 0.15);
+    final leaf = custom ?? mix(_herbst ? Laub.baumkrone(rng) : const Color(0xFF2A4A26), pal.fog, _herbst ? 0.06 : 0.15);
     const rinde = Color(0xFF4A3424);
     final c = pen.c;
     // Stamm mit Wurzelanlauf, Borke und zwei Ästen in die Krone.

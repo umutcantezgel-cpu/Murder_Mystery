@@ -14,6 +14,7 @@ import 'kulisse.dart';
 import 'kulisse_altstadt.dart';
 import 'kulisse_hafen.dart';
 import 'lighting.dart' show FensterLicht, GlowLight, WandLicht;
+import 'sitze.dart';
 import 'palette.dart';
 import 'party_props.dart';
 import 'prop_painter.dart';
@@ -86,6 +87,9 @@ class StaticDrawable {
   /// Unterlage für das geöffnete Möbel, wenn auf dem geschlossenen etwas steht.
   Picture? offenPicture;
 
+  /// Wer auf dieser Kachel steht, sitzt hier.
+  Sitzplatz? sitz;
+
   /// Grober Silhouetten-Test gegen ein Bildschirm-Rechteck (Spielerfigur).
   bool occludes(Rect r) {
     if (!bounds.overlaps(r)) return false;
@@ -151,6 +155,12 @@ class StaticScene {
   final List<StaticDrawable> doors = [];
   final List<PropDef> lightProps = [];
   final Map<Pt, StaticDrawable> propAt = {};
+
+  /// Das Möbel, auf dem jemand an dieser Stelle sitzt.
+  StaticDrawable? sitzplatz(double x, double y) {
+    final d = propAt[Pt(x.floor(), y.floor())];
+    return d?.sitz == null || (x - x.floor() - 0.5).abs() > 0.3 || (y - y.floor() - 0.5).abs() > 0.3 ? null : d;
+  }
 
   /// Fenster, die in einen Innenraum schauen (Licht von draußen).
   final List<FensterLicht> fensterLichter = [];
@@ -394,6 +404,7 @@ class StaticScene {
               ? PropDef(type: 'lamp', gestalt: 'bahnlaterne', x: p.x, y: p.y)
               : p;
       d.picture = _record(d.bounds, (c) => propPainter.paint(c, bild, east: east, rueck: rueck && !garten, reihe: reihe));
+      d.sitz = Sitzplatz.auf(bild, east: east, rueck: rueck && !garten);
       if (const {'geraetekiste', 'gemaelde', 'piano'}.contains(p.gestalt ?? p.type)) {
         d.offenPicture = _record(d.bounds, (c) => propPainter.paint(c, bild, east: east, reihe: reihe, offen: true));
       }
@@ -498,6 +509,11 @@ class StaticScene {
   /// Tisch oder Teppich in der Nähe. `null` = wie die Wand es vorgibt.
   Offset? _sitzBlick(PropDef p) {
     if (!_sitze.contains(p.type)) return null;
+    // Vor dem großen Bild sitzt das Publikum: Alle Stühle im Saal schauen dorthin.
+    if (p.gestalt == 'klappstuhl') {
+      final saal = map.roomAt(p.x, p.y)?.id;
+      if (map.props.any((d) => d.gestalt == 'mus_hochzeitsbild' && d.y < p.y && map.roomAt(d.x, d.y)?.id == saal)) return const Offset(0, -1);
+    }
     const richtungen = [Offset(0, 1), Offset(1, 0), Offset(0, -1), Offset(-1, 0)];
     String? art(Offset r, int n) => _dinge[Pt(p.x + r.dx.toInt() * n, p.y + r.dy.toInt() * n)]?.type;
     // Sofas in einer Reihe zeigen alle zur selben Seite, quer zur Reihe.

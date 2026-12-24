@@ -1,5 +1,5 @@
 // Zweites Buch, zehnter Monat. Ein Loch im Dach, eine Versteigerung und ein Bild, auf dem neun Leute über etwas lachen, das nicht mehr darauf ist.
-@kapitel minuten=125 start=am_eingang zeit=tag trocken akte=museum_herbst ende=ereignis:schluss22
+@kapitel minuten=125 start=am_eingang zeit=tag akte=museum_herbst ende=ereignis:schluss22
 # Das Bild ohne Rand
 = The Picture without an Edge
 * Neun Leute lachen seit dreiundvierzig Jahren. Keiner weiß mehr, worüber.
@@ -29,7 +29,7 @@ An deinem Schlüsselbund hängt jetzt eine kleine Schraube aus Messing. Sie hat 
 = Ansgar Haferkamp
 * Trägt die Bilder. Redet. Noch nicht lange
 = Carries the pictures. Talks. Hasn’t been doing it for long
-@personen konstantin=am_hammerpult kamp=rechts_vom_bild renate=erste_reihe_links gisbert=erste_reihe_gang edda=zweite_reihe_links siebenhaar=zweite_reihe_rechts zobel=ganz_hinten blank=an_der_mappe nachtweih=an_den_eimern milo=an_der_stehleiter cosima=- fatma=-
+@personen konstantin=am_hammerpult kamp=rechts_vom_bild renate=35.5/5.5 gisbert=36.5/5.5 edda=35.5/7.5 siebenhaar=41.5/7.5 zobel=ganz_hinten blank=34.5/11.5 nachtweih=an_den_eimern milo=an_der_stehleiter cosima=- fatma=-
 
 // ------------------------------------------------------------- Kleinkram
 @ding eimer_halle_2
@@ -1694,7 +1694,7 @@ konstantin: Ich kann nur bis drei zählen!
 = I can only count to three!
 ich: Dann zählen Sie in Vierteln.
 = Then count in quarters.
-+personen renate=erste_reihe_links gisbert=erste_reihe_gang edda=zweite_reihe_links siebenhaar=zweite_reihe_rechts zobel=ganz_hinten fatma=erste_reihe_rechts nachtweih=40.5/6.5 milo=an_der_stehleiter blank=an_den_schnittchen cosima=32.5/4.5 kamp=rechts_vom_bild konstantin=am_hammerpult
++personen renate=35.5/5.5 gisbert=36.5/5.5 edda=35.5/7.5 siebenhaar=41.5/7.5 zobel=ganz_hinten fatma=40.5/5.5 nachtweih=40.5/7.5 milo=an_der_stehleiter blank=an_den_schnittchen cosima=32.5/4.5 kamp=rechts_vom_bild konstantin=am_hammerpult
 @ziel z_hammer22 wenn=ereignis:auktion22 fertig=raetsel:r_gebote22
 # Herr Zumbusch sieht vor lauter Aufregung nur noch Hände. Stell dich neben den Hammer und hilf ihm.
 = Mr. Zumbusch is so nervous that all he can see is hands. Stand next to the hammer and help him.
@@ -1879,7 +1879,7 @@ Vor dreiundvierzig Jahren war es ein Gartentor.
 = Forty-three years ago it was a garden gate.
 Er steht lange da. Dann dreht er um. Er geht zu der Bank unter dem Ahorn, setzt sich an das eine Ende und lässt das andere frei.
 = He stands there for a long time. Then he turns round. He walks to the bench under the maple, sits down at one end and leaves the other end free.
-+personen kamp=35.5/17.5
++personen kamp=36.5/16.5
 @ziel z_stille22 wenn=ereignis:tor22 fertig=raetsel:r_stille22
 # Auf der Bank unter dem Ahorn ist noch Platz. Setz dich dazu. Und sag nichts.
 = There is room on the bench under the maple. Sit down next to him. And don’t say anything.
@@ -2128,7 +2128,7 @@ renate: Den hast du nicht gesehen? Der ist doch mitten durch die Wiese gelaufen!
 = You didn’t see it? It ran right across the grass!
 gisbert: Ich hab dich angesehen.
 = I was looking at you.
-+personen cosima=im_gang siebenhaar=39.5/4.5
++personen cosima=im_gang siebenhaar=39.5/4.5 renate=37.5/3.5
 @gespraech renate wenn=ereignis:hund22,!ereignis:apfel22
 renate: Er hat dieselben Ohren. Dass ich die nicht gesehen habe! Er stand den ganzen Tag da.
 = He’s got the same ears. How could I not have seen them! He was standing there all day.
@@ -2202,7 +2202,7 @@ Es ist so still, dass man den Eimer hört. Dann hört man noch etwas. Es ist Tan
 = It is so quiet that you can hear the bucket. Then you can hear something else. It is Aunt Edda. She is humming “The Deer by the Brook”. By the third verse everybody is humming along.
 konstantin: Zum Zweiten und neun Zehntel. Ich frage ja nur!
 = Going twice and nine tenths. I’m only asking!
-+personen ansgar=41.5/4.5 fatma=36.5/3.5 siebenhaar=zweite_reihe_rechts
++personen ansgar=42.5/5.5 renate=41.5/5.5 gisbert=40.5/5.5 fatma=36.5/3.5 siebenhaar=41.5/7.5
 
 // ------------------------------------------------------------- Der Hammer
 @ziel z_dritten22 wenn=ereignis:rede22 fertig=ereignis:apfel22
@@ -2272,7 +2272,7 @@ Cosima Rehbein sieht die leere Wand an, lange und mit schiefem Kopf. Dann zieht 
 = Cosima Rehbein looks at the empty wall, for a long time and with her head on one side. Then she takes the brush from behind her ear.
 cosima: Dann muss ich jetzt wohl wieder Leute malen.
 = Then I suppose I’ll have to go back to painting people.
-+personen milo=an_der_hofbank fatma=hofmitte cosima=an_den_aepfeln nachtweih=an_den_eimern renate=41.5/3.5 gisbert=42.5/4.5
++personen milo=20.5/16.5 fatma=hofmitte cosima=an_den_aepfeln nachtweih=an_den_eimern renate=41.5/3.5 gisbert=42.5/4.5
 @ziel z_ende22 wenn=ereignis:apfel22 fertig=ereignis:schluss22
 # Milo sitzt draußen im Hof auf der Bank. Fatma hat etwas für dich. Sag gute Nacht und geh hinaus.
 = Milo is sitting on the bench out in the yard. Fatma has something for you. Say good night and go outside.

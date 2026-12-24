@@ -10,6 +10,7 @@ export 'zier.dart';
 
 part 'figur_koerper.dart';
 part 'figur_kopf.dart';
+part 'figur_sitz.dart';
 part 'figur_zier.dart';
 
 /// Figuren 3.0: eine per Code gezeichnete, gegliederte Figur (2,5D-Ausschnitt).
@@ -49,10 +50,20 @@ class FigurRig {
     double taetigkeitsZeit = 0,
     double rede = 0,
     double hocke = 0,
+    double? sitz,
+    SitzTeil teil = SitzTeil.ganz,
+    ({double x, double y})? kopf,
     Last? traegt,
   }) {
     final p = _Pose(a, sx, sy, walk, moveAmt, ruhe, suchen, befragen, handlungsZeit,
-        taetigkeit: taetigkeit, grad: taetigkeitsGrad, tz: taetigkeitsZeit, rede: rede, hocke: hocke, traegt: traegt);
+        taetigkeit: taetigkeit, grad: taetigkeitsGrad, tz: taetigkeitsZeit, rede: rede, hocke: hocke, sitzt: sitz != null, traegt: traegt);
+    if (sitz != null && !ghost) {
+      // Wer sitzt, dreht nur den Kopf.
+      final k = kopf == null
+          ? p
+          : _Pose(a, kopf.x, kopf.y, 0, 0, ruhe, suchen, befragen, handlungsZeit, taetigkeit: taetigkeit, grad: taetigkeitsGrad, tz: taetigkeitsZeit, rede: rede, sitzt: true);
+      return _sitzend(c, p, k, sitz, teil);
+    }
 
     c.save();
     if (suchen) {
@@ -220,13 +231,16 @@ int fnv32(String s) {
 /// Ruhige Tätigkeit einer stehenden Figur (NPC-Leben, nur Darstellung).
 enum Taetigkeit { keine, uhr, notiz, tasse, verschraenkt, umsehen, reden, zuhoeren, lachen, jubel, hurra, zeitung, geben, winken, foto, tanz }
 
+/// Bei einer Lehne zum Betrachter kommen erst die Beine, dann das Möbel, dann der Rest.
+enum SitzTeil { ganz, beine, rumpf }
+
 /// Frisuren des Rigs (aus dem Aussehen abgeleitet).
 enum Frisur { kurz, seitenscheitel, zurueck, locken, lang, zopf, glatze }
 
 /// Abgeleitete Pose eines Bildes: Drehung, Proportionen, Gang, Ruhe.
 class _Pose {
   _Pose(this.a, double sx, double sy, this.walk, double moveAmt, this.ruhe, this.suchen, this.befragen, this.handlungsZeit,
-      {this.taetigkeit = Taetigkeit.keine, double grad = 0, this.tz = 0, double rede = 0, this.hocke = 0, this.traegt})
+      {this.taetigkeit = Taetigkeit.keine, double grad = 0, this.tz = 0, double rede = 0, this.hocke = 0, this.sitzt = false, this.traegt})
       : move = moveAmt.clamp(0.0, 1.0),
         grad = (suchen || befragen || moveAmt > 0.3) ? 0.0 : grad.clamp(0.0, 1.0) {
     // Gierwinkel: 0 = zum Betrachter, ±π/2 = seitlich, π = abgewandt.
@@ -307,6 +321,9 @@ class _Pose {
 
   /// Wie tief die Figur in der Hocke ist (0..1).
   final double hocke;
+
+  /// Sitzt auf einem Stuhl oder einer Bank: Die Hände liegen auf dem Schoß.
+  final bool sitzt;
 
   /// Um wie viel die Hüfte in der Hocke sinkt und der Rumpf kürzer wird.
   double get sinken => 9.0 * hm * hocke;

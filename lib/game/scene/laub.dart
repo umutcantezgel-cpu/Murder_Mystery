@@ -7,13 +7,16 @@ import 'palette.dart';
 
 /// Herbst (Wetter `laub`): bunte Kronen, Blätter in der Luft und am Boden.
 abstract final class Laub {
-  /// Kronen, von noch grün bis rot. Jeder Baum bekommt eine davon.
+  /// Kronen, von noch grün bis rot. Jeder Strauch bekommt eine davon.
   static const kronen = [Color(0xFFC8892B), Color(0xFFB35A24), Color(0xFFD0A43A), Color(0xFF9E3F27), Color(0xFF8C8A35), Color(0xFFBF7427)];
 
   /// Was heruntergefallen ist.
   static const blaetter = [Color(0xFFD79A33), Color(0xFFC2632A), Color(0xFFE0BC55), Color(0xFFA8452B), Color(0xFF9A7A34), Color(0xFF7C5A2E)];
 
   static Color krone(Rng rng) => kronen[rng.nextInt(kronen.length)];
+
+  /// Für Bäume: Neben Sträuchern, die noch grün sind, leuchten sie alle.
+  static Color baumkrone(Rng rng) => const [Color(0xFFC8892B), Color(0xFFB35A24), Color(0xFFD0A43A), Color(0xFF9E3F27)][rng.nextInt(4)];
 
   /// Ein Blatt mit Spitze, Stiel und einer hellen Hälfte. [l] ist die Länge.
   static void blatt(Canvas c, Offset m, double l, double winkel, Color farbe) {
