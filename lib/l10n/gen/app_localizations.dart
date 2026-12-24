@@ -10849,6 +10849,36 @@ abstract class L {
   /// **'Tipp'**
   String get handgriff_tipp;
 
+  /// Handgriff: nach vielen Tipps die Aufgabe abgeben
+  ///
+  /// In de, this message translates to:
+  /// **'Soll jemand anders ran?'**
+  String get handgriff_abgeben_titel;
+
+  /// Handgriff: nach vielen Tipps die Aufgabe abgeben
+  ///
+  /// In de, this message translates to:
+  /// **'Niemand muss alles selbst können. Jemand mit ruhiger Hand erledigt das, und die Geschichte geht weiter.'**
+  String get handgriff_abgeben_text;
+
+  /// Handgriff: nach drei misslungenen Versuchen beim Schleichen
+  ///
+  /// In de, this message translates to:
+  /// **'Niemand muss alles selbst können. Jemand mit leiseren Schuhen geht für dich, und du erfährst jedes Wort.'**
+  String get handgriff_abgeben_leise;
+
+  /// Handgriff: nach vielen Tipps die Aufgabe abgeben
+  ///
+  /// In de, this message translates to:
+  /// **'Ja, bitte'**
+  String get handgriff_abgeben_ja;
+
+  /// Handgriff: nach vielen Tipps die Aufgabe abgeben
+  ///
+  /// In de, this message translates to:
+  /// **'Ich mache weiter'**
+  String get handgriff_abgeben_nein;
+
   /// Handgriff: Szene verlassen, ohne sie zu lösen
   ///
   /// In de, this message translates to:

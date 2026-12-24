@@ -6467,6 +6467,23 @@ class LDe extends L {
   String get handgriff_tipp => 'Tipp';
 
   @override
+  String get handgriff_abgeben_titel => 'Soll jemand anders ran?';
+
+  @override
+  String get handgriff_abgeben_text =>
+      'Niemand muss alles selbst können. Jemand mit ruhiger Hand erledigt das, und die Geschichte geht weiter.';
+
+  @override
+  String get handgriff_abgeben_leise =>
+      'Niemand muss alles selbst können. Jemand mit leiseren Schuhen geht für dich, und du erfährst jedes Wort.';
+
+  @override
+  String get handgriff_abgeben_ja => 'Ja, bitte';
+
+  @override
+  String get handgriff_abgeben_nein => 'Ich mache weiter';
+
+  @override
   String get handgriff_zurueck => 'Zurück';
 
   @override

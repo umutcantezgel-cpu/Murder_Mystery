@@ -6449,6 +6449,23 @@ class LEn extends L {
   String get handgriff_tipp => 'Hint';
 
   @override
+  String get handgriff_abgeben_titel => 'Shall someone else have a go?';
+
+  @override
+  String get handgriff_abgeben_text =>
+      'Nobody has to do everything themselves. Someone with a steady hand will see to it, and the story goes on.';
+
+  @override
+  String get handgriff_abgeben_leise =>
+      'Nobody has to do everything themselves. Someone with quieter shoes will go for you, and you will hear every word.';
+
+  @override
+  String get handgriff_abgeben_ja => 'Yes, please';
+
+  @override
+  String get handgriff_abgeben_nein => 'I’ll keep going';
+
+  @override
   String get handgriff_zurueck => 'Back';
 
   @override

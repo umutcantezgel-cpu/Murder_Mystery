@@ -17,6 +17,11 @@ gehen überall: Pfeile lenken den Zeiger, Enter oder A drückt (halten zieht),
 Ziffern, Bild auf und ab oder LB und RB wählen ein Werkzeug, T oder Y gibt einen
 Tipp, F oder X drückt den goldenen Knopf, Escape oder B geht zurück.
 
+Wer nach fünf Tipps noch nicht weiter ist, darf die Aufgabe abgeben (`lib/handgriffe/beistand.dart`). Das geht überall, wo
+`HandgriffSzene` ein `onAbgeben` bekommt: in den Kapiteln, in der Altstadt und bei der Post, nicht im Rätselkabinett. Dafür
+muss jede Szene ihren `HandgriffRahmen` mit `onTipp` benutzen. Beim Schleichen fragt es nach dem dritten misslungenen Versuch.
+Nachspielen: `ABGEBEN=1` vor `tool/ermittlung/durchspielen.py`.
+
 `auftrag` und `frage` haben auf dem Handy zwei Zeilen, also höchstens etwa 60 Zeichen.
 
 Plätze `x` und `y` sind Hundertstel der freien Fläche, `gross` ist ein Faktor
