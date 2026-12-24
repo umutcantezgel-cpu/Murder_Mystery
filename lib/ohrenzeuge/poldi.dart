@@ -52,7 +52,7 @@ class Poldi extends ChangeNotifier {
     if (_wunsch case (final was, final wann) when DateTime.now().difference(wann) < const Duration(seconds: 6)) unawaited(_rede(was));
   }
 
-  bool hat(Satz s) => _band?.hat('poldi', s.text) ?? false;
+  bool hat(Satz s) => _band != null && Satz.absaetze(s.text).every((a) => _band!.hat('poldi', a));
   bool get redet => _sagt != null;
   bool sagt(Satz s) => identical(_sagt, s);
 
@@ -60,7 +60,13 @@ class Poldi extends ChangeNotifier {
   void sag(List<Satz> was, {Duration warte = Duration.zero}) {
     still();
     final alle = [for (final s in was) if (s.de.isNotEmpty) s];
-    if (alle.isNotEmpty) _gleich = Timer(warte, () => unawaited(_rede(alle)));
+    if (alle.isEmpty) return;
+    late final Timer meiner;
+    _gleich = meiner = Timer(warte, () async {
+      // Im Browser startet die Tonausgabe erst mit dem ersten Tipp.
+      if (Klang.instanz.an.value) await Klang.instanz.wirdBereit();
+      if (identical(_gleich, meiner)) unawaited(_rede(alle));
+    });
   }
 
   Future<void> _rede(List<Satz> was) async {
@@ -69,9 +75,10 @@ class Poldi extends ChangeNotifier {
     if (_weg || !was.every(hat) || !Klang.instanz.an.value) return;
     _sagt = was.first;
     notifyListeners();
-    await _band!.sprichAlle([for (final s in was) ('poldi', s.text)], vor: (i) {
+    final teile = [for (final s in was) for (final a in Satz.absaetze(s.text)) (s, a)];
+    await _band!.sprichAlle([for (final (_, a) in teile) ('poldi', a)], vor: (i) {
       if (_weg) return;
-      _sagt = was[i];
+      _sagt = teile[i].$1;
       notifyListeners();
     });
     if (_weg || _sagt == null || !identical(_sagt, was.last)) return;
@@ -81,6 +88,7 @@ class Poldi extends ChangeNotifier {
 
   void still() {
     _gleich?.cancel();
+    _gleich = null;
     _wunsch = null;
     if (_sagt == null) return;
     _sagt = null;
@@ -100,10 +108,13 @@ class Poldi extends ChangeNotifier {
 
 /// Poldi neben dem, was er sagt. Ein Tipp, und er sagt es noch einmal.
 class PoldiSagt extends StatelessWidget {
-  const PoldiSagt(this.poldi, this.saetze, {super.key, required this.groesse, this.farbe, this.kopf = 92});
+  const PoldiSagt(this.poldi, this.saetze, {super.key, required this.groesse, this.farbe, this.kopf = 92, this.vorher});
   final Poldi? poldi;
   final List<Satz> saetze;
   final double groesse, kopf;
+
+  /// Bevor er auf einen Tipp hin redet: Das Band hält an.
+  final VoidCallback? vorher;
 
   /// Die Farbe des letzten Satzes, etwa für das Ende einer Kiste.
   final Color? farbe;
@@ -154,7 +165,11 @@ class PoldiSagt extends StatelessWidget {
       hint: redet ? null : l.ohr_nochmal,
       child: InkWell(
         borderRadius: const BorderRadius.all(Radius.circular(MMass.r6)),
-        onTap: () => redet ? p.still() : p.sag(saetze),
+        onTap: () {
+          if (redet) return p.still();
+          vorher?.call();
+          p.sag(saetze);
+        },
         child: zeile,
       ),
     );

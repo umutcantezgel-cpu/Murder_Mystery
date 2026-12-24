@@ -220,6 +220,8 @@ flutter:
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/nachtradio_08/
       platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/ohrenzeuge/
+      platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/post_abendfrieden/
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/post_blue_palm/
@@ -327,6 +329,8 @@ flutter:
     - path: assets/klang/stimme/wachen_sendeschluss/
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/wachen_siegel/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/ohrenzeuge/
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/en/post_abendfrieden/
       platforms: [web, windows, linux, macos]

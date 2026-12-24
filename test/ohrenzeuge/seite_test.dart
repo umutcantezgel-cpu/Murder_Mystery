@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/klang/kapitelstimme.dart';
 import 'package:mordakte/l10n/lookup.dart';
 import 'package:mordakte/meta/meta_store.dart';
+import 'package:mordakte/ohrenzeuge/band.dart';
 import 'package:mordakte/ohrenzeuge/band_seite.dart';
 import 'package:mordakte/ohrenzeuge/kisten.dart';
 import 'package:mordakte/ohrenzeuge/wuerfel.dart';
@@ -62,7 +63,9 @@ void main() {
           for (var i = 0; i < 300; i++)
             if (LoseBaender.lose(kisten, i, i % 7 + 1).$2 case final b) ...[b.vor, b.tipp, b.nach],
         ])
-          if (s.de.isNotEmpty && !band.hat('poldi', sprache == 'de' ? s.de : s.en)) s.de,
+          if (s.de.isNotEmpty)
+            for (final a in Satz.absaetze(sprache == 'de' ? s.de : s.en))
+              if (!band.hat('poldi', a)) a,
       ];
       expect(stumm.toSet(), isEmpty);
     });

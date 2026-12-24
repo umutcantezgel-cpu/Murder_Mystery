@@ -13,6 +13,9 @@ class Satz {
   final String de, en;
   String get text => sprache.value == 'en' ? en : de;
 
+  /// Mehrere Zeilen derselben Art stehen als Absätze untereinander.
+  static List<String> absaetze(String text) => text.split('\n\n');
+
   static const leer = Satz('', '');
 
   /// `Ladentür | Shop door`

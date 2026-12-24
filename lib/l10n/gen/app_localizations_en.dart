@@ -11496,7 +11496,7 @@ class LEn extends L {
 
   @override
   String get ohr_kopfhoerer =>
-      'Best with headphones: you can hear whether someone walks on the left or on the right.';
+      'Best with headphones: you can hear whether someone walks on the left or on the right. It works for two as well: one of you has the headphones, the other has the label, and you will have to talk.';
 
   @override
   String get ohr_reihe => 'Tap them in order.';

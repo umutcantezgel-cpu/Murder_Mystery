@@ -11541,7 +11541,7 @@ class LDe extends L {
 
   @override
   String get ohr_kopfhoerer =>
-      'Am besten mit Kopfhörern: Dann hörst du, ob jemand links oder rechts geht.';
+      'Am besten mit Kopfhörern: Dann hörst du, ob jemand links oder rechts geht. Zu zweit geht es auch: Eine Person hat die Kopfhörer, die andere den Zettel, und ihr müsst reden.';
 
   @override
   String get ohr_reihe => 'Tippe sie der Reihe nach an.';

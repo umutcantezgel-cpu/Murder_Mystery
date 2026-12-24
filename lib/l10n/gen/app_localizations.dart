@@ -18800,7 +18800,7 @@ abstract class L {
   /// No description provided for @ohr_kopfhoerer.
   ///
   /// In de, this message translates to:
-  /// **'Am besten mit Kopfhörern: Dann hörst du, ob jemand links oder rechts geht.'**
+  /// **'Am besten mit Kopfhörern: Dann hörst du, ob jemand links oder rechts geht. Zu zweit geht es auch: Eine Person hat die Kopfhörer, die andere den Zettel, und ihr müsst reden.'**
   String get ohr_kopfhoerer;
 
   /// No description provided for @ohr_reihe.

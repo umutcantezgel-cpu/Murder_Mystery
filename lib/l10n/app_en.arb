@@ -3459,7 +3459,7 @@
   "ohr_band": "Tape {nr}",
   "ohr_stand": "{n, plural, =1{One tape labelled} other{{n} tapes labelled}}",
   "ohr_kein_ton": "The sound is off. That is why the line below the room says what you would be hearing.",
-  "ohr_kopfhoerer": "Best with headphones: you can hear whether someone walks on the left or on the right.",
+  "ohr_kopfhoerer": "Best with headphones: you can hear whether someone walks on the left or on the right. It works for two as well: one of you has the headphones, the other has the label, and you will have to talk.",
   "ohr_reihe": "Tap them in order.",
   "ohr_weniger": "One less",
   "ohr_mehr": "One more",

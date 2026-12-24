@@ -14,6 +14,7 @@ enum Ohr { beide, links, rechts }
 class Bandgeraet extends ChangeNotifier {
   Bandgeraet(this.band, this.ton) {
     unawaited(_lade());
+    Klang.instanz.an.addListener(_geschaltet);
   }
 
   final Band band;
@@ -45,8 +46,18 @@ class Bandgeraet extends ChangeNotifier {
   /// Wie weit das Band schon gehört wurde.
   double gehoert = 0;
 
+  /// Es kommt kein Ton: ausgeschaltet, oder die Tonausgabe blieb aus.
+  bool get stumm => !Klang.instanz.an.value || (_bereit && !Klang.instanz.bereit);
+
+  void _geschaltet() {
+    if (Klang.instanz.an.value) unawaited(_lade());
+    notifyListeners();
+  }
+
   Future<void> _lade() async {
     try {
+      // Im Browser startet die Tonausgabe erst mit dem Tipp, der dieses Band eingelegt hat.
+      if (Klang.instanz.an.value) await Klang.instanz.wirdBereit();
       await Klang.instanz.bandLaden([ton.kiste.atmo, for (final s in ton.schall) s.datei, for (final p in ton.kiste.leute.values) ...probe(p).map((s) => s.datei)]).timeout(const Duration(seconds: 12));
     } catch (_) {}
     if (_weg) return;
@@ -69,8 +80,12 @@ class Bandgeraet extends ChangeNotifier {
     Klang.instanz.bandKlang(s.datei, laut: laut, lage: lage, tempo: s.hoehe * tempo, ab: Duration(microseconds: (ab * s.hoehe * 1000).round()));
   }
 
+  /// Wird gerufen, bevor etwas zu hören ist: Dann schweigt, wer gerade redet.
+  VoidCallback? ruhe;
+
   void los() {
     if (_laeuft) return;
+    ruhe?.call();
     if (amEnde) _ab = 0;
     _laeuft = true;
     Klang.instanz.stimmeSpricht(true, allein: true);
@@ -185,6 +200,7 @@ class Bandgeraet extends ChangeNotifier {
   String? get probiert => _probiert;
 
   void probiere(Person p) {
+    ruhe?.call();
     halt();
     probeAus();
     _probiert = p.id;
@@ -212,6 +228,7 @@ class Bandgeraet extends ChangeNotifier {
   @override
   void dispose() {
     _weg = true;
+    Klang.instanz.an.removeListener(_geschaltet);
     _takt?.cancel();
     probeAus();
     if (_laeuft) Klang.instanz.stimmeSpricht(false);
