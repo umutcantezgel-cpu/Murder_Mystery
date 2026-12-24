@@ -84,14 +84,20 @@ class _MausebildState extends State<Mausebild> {
     final f = widget.fach, l = L.of(context), wo = _wo, woher = [l.unruh_hoch, l.unruh_rechts, l.unruh_runter, l.unruh_links];
     return LayoutBuilder(
       builder: (context, box) {
-        const pfeil = 50.0;
+        const pfeil = 54.0;
         // Hochkant liegen die Pfeile unter dem Feld, dann ist es so breit wie möglich.
         final hoch = box.maxHeight > box.maxWidth + pfeil;
         final b = math.min(hoch ? math.min(box.maxWidth, 420.0) : math.min(box.maxWidth - 2 * pfeil, 420.0), box.maxHeight - (hoch ? 1.3 : 2) * pfeil), feld = b / Labyrinth.groesse;
         Widget knopf(int w, IconData bild) => SizedBox(
           width: hoch ? b / 4 : (w.isOdd ? pfeil : 110),
           height: hoch ? pfeil : (w.isOdd ? 110 : pfeil),
-          child: IconButton(key: ValueKey('maus-$w'), tooltip: woher[w], onPressed: f.fertig ? null : () => _lauf(w), icon: Icon(bild, size: 40, color: f.fertig ? Holz.hell : Holz.messingHell)),
+          child: Padding(
+            padding: const EdgeInsets.all(3),
+            child: CustomPaint(
+              painter: Knopfgrund(unten: f.fertig),
+              child: IconButton(key: ValueKey('maus-$w'), tooltip: woher[w], padding: EdgeInsets.zero, onPressed: f.fertig ? null : () => _lauf(w), icon: Icon(bild, size: 36, color: Holz.dunkel)),
+            ),
+          ),
         );
         final brett = Semantics(
                     label: l.unruh_maus_feld(_ort(l, f.gang.naegel[0]), _ort(l, f.gang.naegel[1]), _ort(l, wo), _ort(l, f.kaese)),

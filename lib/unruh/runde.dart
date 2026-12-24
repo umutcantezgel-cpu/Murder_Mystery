@@ -199,7 +199,7 @@ class UnruhrundeTischState extends State<UnruhrundeTisch> with AmTisch<Unruhrund
       Hausphase.leer => _aussuchen(context, v),
       Hausphase.danach when _sucht => _aussuchen(context, v),
       Hausphase.vorher => _vorher(context, v),
-      Hausphase.spielt => Hausspiel(key: ValueKey('spiel-${t.schritt}'), tisch: t, vorrat: v, uhr: uhr, ich: meineId, onTu: _tu, onZu: () => unawaited(_zurueck()), namen: _namen, kopf: _leiste(context)),
+      Hausphase.spielt => Hausspiel(key: ValueKey('spiel-${t.schritt}'), tisch: t, vorrat: v, uhr: uhr, ich: meineId, onTu: _tu, onZu: () => unawaited(_zurueck()), namen: _namen, kopf: _leiste(context), rufe: zurufe(l), onRuf: rufe),
       Hausphase.danach => _danach(context, v),
     };
   }
@@ -230,23 +230,29 @@ class UnruhrundeTischState extends State<UnruhrundeTisch> with AmTisch<Unruhrund
 
   Widget _vorher(BuildContext context, Unruhvorrat v) {
     final l = L.of(context), t = tisch, schrank = t.schrank!, s = MSchrift.von(context), breit = MRahmen.doppelseite(context), f = MFarben.von(context), fehlen = t.fehlen, bereit = t.bereit(meineId);
-    Widget zimmer(String titel, String text, List<String> wer, IconData zeichen) => Container(
-      padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
-      decoration: BoxDecoration(color: f.flaeche, borderRadius: BorderRadius.circular(MMass.r6), border: Border.all(color: f.linieStark, width: 1.2)),
-      child: Row(
-        children: [
-          Icon(zeichen, size: breit ? 54 : 40, color: f.akzent),
-          const SizedBox(width: 14),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [Text(titel, style: s.ueberschrift.copyWith(fontSize: breit ? 26 : 21, height: 1.15)), Text(text, style: s.text.copyWith(fontSize: breit ? 19 : 16.5, height: 1.3))],
+    Widget zimmer(String titel, String text, List<String> wer, IconData zeichen) {
+      // Am Handy stehen mehrere Köpfe unter dem Text, sonst bleibt für ihn kein Platz.
+      final unten = !breit && wer.length > 1;
+      final koepfe = [for (final id in wer) Padding(padding: EdgeInsets.only(left: unten ? 0 : 8, right: unten ? 10 : 0, top: unten ? 10 : 0), child: Kopf(_platz(id), stiftVon(id), groesse: breit ? 76 : 54))];
+      return Container(
+        padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+        decoration: BoxDecoration(color: f.flaeche, borderRadius: BorderRadius.circular(MMass.r6), border: Border.all(color: f.linieStark, width: 1.2)),
+        child: Row(
+          children: [
+            Icon(zeichen, size: breit ? 54 : 40, color: f.akzent),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [Text(titel, style: s.ueberschrift.copyWith(fontSize: breit ? 26 : 21, height: 1.15)), Text(text, style: s.text.copyWith(fontSize: breit ? 19 : 16.5, height: 1.3)), if (unten) Row(children: koepfe)],
+              ),
             ),
-          ),
-          for (final id in wer) Padding(padding: const EdgeInsets.only(left: 8), child: Kopf(_platz(id), stiftVon(id), groesse: breit ? 76 : (wer.length > 2 ? 40 : 54))),
-        ],
-      ),
-    );
+            if (!unten) ...koepfe,
+          ],
+        ),
+      );
+    }
+
     return Tischseite(
       key: const ValueKey('unruh-vorher'),
       marke: schranktitel(l, v, schrank.plan),

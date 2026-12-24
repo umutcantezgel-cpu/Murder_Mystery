@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../alibi/auftritt.dart' show Kopf;
 import '../klang/klang.dart';
 import '../l10n/lookup.dart';
 import '../meta/meta_store.dart' show MetaStore;
@@ -10,6 +11,7 @@ import '../ui/als_bild.dart';
 import 'haus.dart';
 import 'vorrat.dart';
 import 'werk.dart' show Seite;
+import 'zwillinge.dart';
 
 /// Ein halber Brief: links abgerissen heißt Wilhelmine, rechts abgerissen Anselm.
 class Briefhaelfte extends StatelessWidget {
@@ -33,7 +35,15 @@ class Briefhaelfte extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Text(von ?? (anselm ? l.unruh_anselm : l.unruh_wilhelmine), style: MDruckSchrift.leise.copyWith(fontSize: 16, fontWeight: FontWeight.w700)),
+                Row(
+                  children: [
+                    if (von == null) ...[
+                      Kopf((look: anselm ? anselmUnruh : wilhelmineUnruh, name: ''), anselm ? const Color(0xFF6B4A2E) : const Color(0xFF6A4C86), groesse: breit ? 58 : 48, name: false),
+                      const SizedBox(width: 10),
+                    ],
+                    Expanded(child: Text(von ?? (anselm ? l.unruh_anselm : l.unruh_wilhelmine), style: MDruckSchrift.leise.copyWith(fontSize: 16, fontWeight: FontWeight.w700))),
+                  ],
+                ),
                 const SizedBox(height: 6),
                 Text(text, style: (anselm ? MDruckSchrift.maschine : MDruckSchrift.hand).copyWith(fontSize: anselm ? (breit ? 20 : 17.5) : (breit ? 27 : 23.5), height: anselm ? 1.45 : 1.18)),
               ],

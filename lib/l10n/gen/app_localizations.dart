@@ -25234,6 +25234,66 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Dieses Gerät braucht dafür kein Internet. Dieselbe Nummer ergibt immer dieselben Regeln.'**
   String get unruh_buch_hinweis;
+
+  /// No description provided for @unruh_plakat_zeile.
+  ///
+  /// In de, this message translates to:
+  /// **'Zwei Geschwister, zwei Zimmer, eine Wand. Du siehst den Schrank, dein Gegenüber das Handbuch, und die Uhr läuft.'**
+  String get unruh_plakat_zeile;
+
+  /// No description provided for @unruh_marke.
+  ///
+  /// In de, this message translates to:
+  /// **'Für zwei, die gut reden können'**
+  String get unruh_marke;
+
+  /// No description provided for @unruh_plakat_stand.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =1{1 von 24 Schränken offen} other{{n} von 24 Schränken offen}}'**
+  String unruh_plakat_stand(int n);
+
+  /// No description provided for @unruh_rohr_waehle.
+  ///
+  /// In de, this message translates to:
+  /// **'Tippt den Schlüssel an, der passt.'**
+  String get unruh_rohr_waehle;
+
+  /// No description provided for @zeitung_schein_schrank.
+  ///
+  /// In de, this message translates to:
+  /// **'Einer beschreibt, einer hat das Handbuch'**
+  String get zeitung_schein_schrank;
+
+  /// No description provided for @unruh_taste_auf.
+  ///
+  /// In de, this message translates to:
+  /// **'Bild ↑'**
+  String get unruh_taste_auf;
+
+  /// No description provided for @unruh_taste_ab.
+  ///
+  /// In de, this message translates to:
+  /// **'Bild ↓'**
+  String get unruh_taste_ab;
+
+  /// No description provided for @unruh_taste_seite.
+  ///
+  /// In de, this message translates to:
+  /// **'blättern'**
+  String get unruh_taste_seite;
+
+  /// No description provided for @unruh_taste_fach.
+  ///
+  /// In de, this message translates to:
+  /// **'anderes Fach'**
+  String get unruh_taste_fach;
+
+  /// No description provided for @unruh_taste_zimmer.
+  ///
+  /// In de, this message translates to:
+  /// **'anderes Zimmer'**
+  String get unruh_taste_zimmer;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

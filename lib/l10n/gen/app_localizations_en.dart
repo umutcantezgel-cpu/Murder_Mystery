@@ -15703,4 +15703,44 @@ class LEn extends L {
   @override
   String get unruh_buch_hinweis =>
       'This device needs no internet for it. The same number always gives the same rules.';
+
+  @override
+  String get unruh_plakat_zeile =>
+      'Two siblings, two rooms, one wall. You see the cabinet, your partner has the handbook, and the clock is running.';
+
+  @override
+  String get unruh_marke => 'For two who talk well together';
+
+  @override
+  String unruh_plakat_stand(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n of 24 cabinets open',
+      one: '1 of 24 cabinets open',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get unruh_rohr_waehle => 'Tap the key that fits.';
+
+  @override
+  String get zeitung_schein_schrank =>
+      'One describes, the other has the handbook';
+
+  @override
+  String get unruh_taste_auf => 'PgUp';
+
+  @override
+  String get unruh_taste_ab => 'PgDn';
+
+  @override
+  String get unruh_taste_seite => 'turn pages';
+
+  @override
+  String get unruh_taste_fach => 'other compartment';
+
+  @override
+  String get unruh_taste_zimmer => 'other room';
 }

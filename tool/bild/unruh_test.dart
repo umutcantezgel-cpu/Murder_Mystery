@@ -1,7 +1,7 @@
 // Bildwerkstatt: „Das Haus Unruh“ ohne Verbindung. Keine Behauptungen; nur zum Ansehen.
 // Aufruf: flutter test --no-pub tool/bild/unruh_test.dart   →  build/bild/unruh_<was>[_pc][_klein][_en].png
-//   GERAET=pc quer, KLEIN=1 kleines Handy, SPRACHE=en, NUR=werke|buch|seiten|glas nur ein Teil, SAAT=7 andere Schränke.
-import 'dart:convert';
+//   GERAET=pc quer, KLEIN=1 kleines Handy, SPRACHE=en, NUR=werke|buch|seiten nur ein Teil, SAAT=7 andere Schränke.
+// ignore_for_file: invalid_use_of_visible_for_testing_member
 import 'dart:io';
 import 'dart:ui' as ui;
 
@@ -9,7 +9,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mordakte/augenzeuge/vorrat.dart';
 import 'package:mordakte/l10n/gen/app_localizations.dart';
 import 'package:mordakte/l10n/sprache.dart';
 import 'package:mordakte/meta/meta_store.dart' show MetaStore;
@@ -21,21 +20,16 @@ import 'package:mordakte/unruh/hausspiel.dart';
 import 'package:mordakte/unruh/tisch.dart';
 import 'package:mordakte/unruh/uhr.dart';
 import 'package:mordakte/unruh/unruh_seite.dart';
-import 'package:mordakte/unruh/vorrat.dart';
 import 'package:mordakte/unruh/werk.dart';
 import 'package:mordakte/unruh/werke/glocke.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../test/party_widgets/hilfe.dart';
+import '../../test/unruh/hilfe.dart';
 
 final _rahmen = GlobalKey(), _umgebung = Platform.environment;
 final _pc = _umgebung['GERAET'] == 'pc', _klein = _umgebung['KLEIN'] == '1', _spr = _umgebung['SPRACHE'] ?? 'de', _nur = _umgebung['NUR'], _saat = int.parse(_umgebung['SAAT'] ?? '11');
-
-Unruhvorrat vorratVonPlatte(String spr) {
-  Map<String, dynamic> j(String p) => jsonDecode(File(p).readAsStringSync()) as Map<String, dynamic>;
-  return Unruhvorrat(j('content/unruh/vorrat.json'), Zeugenvorrat(j('content/augenzeuge/vorrat.json'), spr), spr);
-}
 
 void main() {
   setUpAll(() async {

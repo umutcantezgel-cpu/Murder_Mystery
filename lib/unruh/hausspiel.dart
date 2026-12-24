@@ -4,9 +4,11 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-import '../ermittlung/bausteine.dart' show ZuKnopf;
+import '../alibi/gemeinsam/leiste.dart' show Tischruf;
+import '../ermittlung/bausteine.dart' show Wortkarte, ZuKnopf;
 import '../klang/klang.dart';
 import '../l10n/lookup.dart';
+import '../stil/fokus_rahmen.dart';
 import '../stil/stil.dart';
 import '../ui/als_bild.dart';
 import '../ui/haptics.dart';
@@ -24,7 +26,7 @@ import 'werk.dart';
 /// Solange die Uhr läuft: für eine Person der Schrank, für die anderen das Handbuch. Wer allein spielt, geht zwischen
 /// beiden Zimmern hin und her.
 class Hausspiel extends StatefulWidget {
-  const Hausspiel({super.key, required this.tisch, required this.vorrat, required this.uhr, required this.ich, required this.onTu, required this.onZu, this.kopf, this.namen = const {}});
+  const Hausspiel({super.key, required this.tisch, required this.vorrat, required this.uhr, required this.ich, required this.onTu, required this.onZu, this.kopf, this.rufe = const [], this.onRuf, this.namen = const {}});
   final Haustisch tisch;
   final Unruhvorrat vorrat;
   final Schrankuhr uhr;
@@ -34,8 +36,10 @@ class Hausspiel extends StatefulWidget {
   final void Function(int fach, Seite seite, List<int> was) onTu;
   final VoidCallback onZu;
 
-  /// Die Leiste mit allen am Tisch, wo Platz dafür ist.
+  /// Die Leiste mit allen am Tisch, wo Platz dafür ist. Am Handy bleiben davon die [rufe].
   final Widget? kopf;
+  final List<Tischruf> rufe;
+  final ValueChanged<String>? onRuf;
 
   /// Wie die anderen heißen, je Kennung.
   final Map<String, String> namen;
@@ -55,7 +59,8 @@ class HausspielState extends State<Hausspiel> with SingleTickerProviderStateMixi
   late int _gesehen = _t.letzte?.nr ?? 0;
   late int _rest = widget.uhr.rest.value;
   final Set<int> _launen = {};
-  bool _dunkel = false, _kuckuck = false;
+  final _knoten = FocusNode(debugLabel: 'Haus Unruh', skipTraversal: true);
+  bool _dunkel = false, _kuckuck = false, _rufen = false;
   Offset? _finger;
   String? _ruf;
   Timer? _rufuhr, _lichtuhr, _vogeluhr;
@@ -77,6 +82,7 @@ class HausspielState extends State<Hausspiel> with SingleTickerProviderStateMixi
   void dispose() {
     widget.uhr.rest.removeListener(_tickt);
     _ruettel.dispose();
+    _knoten.dispose();
     for (final t in [?_rufuhr, ?_lichtuhr, ?_vogeluhr, ..._spaeter]) {
       t.cancel();
     }
@@ -120,7 +126,9 @@ class HausspielState extends State<Hausspiel> with SingleTickerProviderStateMixi
         if (t.fach == _fach) {
           _nach(1100, () {
             final n = [for (var i = 1; i <= _s.faecher.length; i++) (t.fach + i) % _s.faecher.length].where((i) => !_s.faecher[i].fertig).firstOrNull;
-            if (n != null && _fach == t.fach) setState(() => _fach = n);
+            if (n == null || _fach != t.fach) return;
+            setState(() => _fach = n);
+            _haltFest();
           });
         }
       case Antwort.weiter:
@@ -200,28 +208,37 @@ class HausspielState extends State<Hausspiel> with SingleTickerProviderStateMixi
       Klang.instanz.spiele('schritt_holz', varianten: 3, nach: Duration(milliseconds: i * 130), laut: 0.7);
     }
     setState(() => _drueben = !_drueben);
+    _haltFest();
   }
 
+  /// Verschwindet der gewählte Knopf mit seinem Fach oder Zimmer, hören die Tasten trotzdem weiter zu.
+  void _haltFest() => WidgetsBinding.instance.addPostFrameCallback((_) {
+    if (mounted && !_knoten.hasFocus && (ModalRoute.of(context)?.isCurrent ?? true)) FokusRahmen.waehle(_knoten);
+  });
+
   void _blaettere(int um) {
-    if (_seiten.isEmpty) return;
+    if (_seiten.length < 2) return;
     Klang.instanz.spiele('blatt', laut: 0.6);
     setState(() => _seite = _seiten[(_seiten.indexOf(_seite) + um) % _seiten.length]);
+    _haltFest();
   }
 
   void _oeffne(int i) {
     if (i >= _s.faecher.length || i == _fach) return;
     Klang.instanz.spiele('schublade', laut: 0.5);
     setState(() => _fach = i);
+    _haltFest();
   }
 
+  /// Der Controller drückt dieselben Tasten: LB und RB sind Bild auf und ab, Y ist N.
   KeyEventResult _taste(FocusNode _, KeyEvent e) {
     if (e is! KeyDownEvent) return KeyEventResult.ignored;
     final n = e.logicalKey.keyId - LogicalKeyboardKey.digit1.keyId, buch = !_amSchrank || _drueben;
-    if (e.logicalKey == LogicalKeyboardKey.pageDown || e.logicalKey == LogicalKeyboardKey.gameButtonRight1) {
+    if (e.logicalKey == LogicalKeyboardKey.pageDown) {
       buch ? _blaettere(1) : _oeffne((_fach + 1) % _s.faecher.length);
-    } else if (e.logicalKey == LogicalKeyboardKey.pageUp || e.logicalKey == LogicalKeyboardKey.gameButtonLeft1) {
+    } else if (e.logicalKey == LogicalKeyboardKey.pageUp) {
       buch ? _blaettere(-1) : _oeffne((_fach - 1) % _s.faecher.length);
-    } else if (_t.allein && (e.logicalKey == LogicalKeyboardKey.keyH || e.logicalKey == LogicalKeyboardKey.gameButtonY)) {
+    } else if (_t.allein && (e.logicalKey == LogicalKeyboardKey.keyH || e.logicalKey == LogicalKeyboardKey.keyN)) {
       _geh();
     } else if (n >= 0 && n < 9 && !buch) {
       _oeffne(n);
@@ -237,7 +254,8 @@ class HausspielState extends State<Hausspiel> with SingleTickerProviderStateMixi
   Widget build(BuildContext context) {
     final buch = !_amSchrank || _drueben;
     return Focus(
-      canRequestFocus: false,
+      focusNode: _knoten,
+      autofocus: true,
       onKeyEvent: _taste,
       child: Scaffold(
         backgroundColor: const Color(0xFF150D08),
@@ -252,6 +270,7 @@ class HausspielState extends State<Hausspiel> with SingleTickerProviderStateMixi
                 ],
               ),
             ),
+            if (_klein(context)) ..._zurufe(context, buch: buch),
             if (_ruf case final r?)
               Positioned(
                 left: 16,
@@ -263,6 +282,50 @@ class HausspielState extends State<Hausspiel> with SingleTickerProviderStateMixi
         ),
       ),
     );
+  }
+
+  bool _klein(BuildContext context) => widget.rufe.isNotEmpty && !MRahmen.doppelseite(context);
+
+  /// Am Handy: ein Knopf oben, darunter klappt auf, was man hinüberrufen kann.
+  List<Widget> _zurufe(BuildContext context, {required bool buch}) {
+    final oben = MediaQuery.paddingOf(context).top + 6, l = L.of(context);
+    return [
+      if (_rufen)
+        Positioned.fill(
+          child: GestureDetector(behavior: HitTestBehavior.opaque, excludeFromSemantics: true, onTap: () => setState(() => _rufen = false), child: const ColoredBox(color: Color(0x66000000))),
+        ),
+      Positioned(
+        top: oben,
+        left: buch ? null : 8,
+        right: buch ? 62 : null,
+        child: IconButton(
+          key: const ValueKey('unruh-rufen'),
+          tooltip: l.gemeinsam_rufen,
+          isSelected: _rufen,
+          style: IconButton.styleFrom(foregroundColor: Holz.bein, backgroundColor: const Color(0xCC1D1210), minimumSize: const Size.square(MMass.tippflaeche)),
+          icon: Icon(_rufen ? Icons.close_rounded : Icons.chat_bubble_rounded, size: 22),
+          onPressed: () => setState(() => _rufen = !_rufen),
+        ),
+      ),
+      if (_rufen)
+        Positioned(
+          top: oben + 60,
+          left: 12,
+          right: 12,
+          child: Wrap(
+            alignment: buch ? WrapAlignment.end : WrapAlignment.start,
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              for (final r in widget.rufe)
+                Wortkarte(r.text, key: ValueKey('ruf-${r.id}'), onTap: () {
+                  setState(() => _rufen = false);
+                  widget.onRuf?.call(r.id);
+                }),
+            ],
+          ),
+        ),
+    ];
   }
 
   Widget _zimmer(BuildContext context, Widget kind, {required bool offen, required double von}) => Positioned.fill(
@@ -309,6 +372,7 @@ class HausspielState extends State<Hausspiel> with SingleTickerProviderStateMixi
                             const SizedBox(height: 16),
                             Expanded(child: _faecher(context, breit: true)),
                             if (_t.allein) ...[const SizedBox(height: 10), _tuer(context)],
+                            _tasten(context, buch: false),
                             if (widget.kopf case final k?) ...[const SizedBox(height: 12), k],
                           ],
                         ),
@@ -372,14 +436,16 @@ class HausspielState extends State<Hausspiel> with SingleTickerProviderStateMixi
             ),
             SizedBox(height: breit ? 14 : 8),
             Expanded(
-              child: werkbild(
-                f,
-                key: ValueKey('werk-${_t.schritt}-$_fach'),
-                vorrat: v,
-                papagei: _papagei,
-                rest: widget.uhr.rest,
-                letzte: tatAn(_t, _fach),
-                onTu: (was) => _tu(_fach, Seite.schrank, was),
+              child: _Lupe(
+                child: werkbild(
+                  f,
+                  key: ValueKey('werk-${_t.schritt}-$_fach'),
+                  vorrat: v,
+                  papagei: _papagei,
+                  rest: widget.uhr.rest,
+                  letzte: tatAn(_t, _fach),
+                  onTu: (was) => _tu(_fach, Seite.schrank, was),
+                ),
               ),
             ),
           ],
@@ -457,6 +523,28 @@ class HausspielState extends State<Hausspiel> with SingleTickerProviderStateMixi
     );
   }
 
+  /// Am Rechner und am Controller steht dabei, welche Taste was tut.
+  Widget _tasten(BuildContext context, {required bool buch}) => ValueListenableBuilder(
+    valueListenable: Eingabe.pad,
+    builder: (context, pad, _) {
+      if (!pad && !Eingabe.tastatur) return const SizedBox.shrink();
+      final l = L.of(context), stil = MSchrift.von(context).text.copyWith(fontSize: 16, height: 1.2, color: const Color(0xFFE9D9BD));
+      Widget paar(List<Widget> tasten, String text) => Row(mainAxisSize: MainAxisSize.min, children: [for (final t in tasten) Padding(padding: const EdgeInsets.only(right: 5), child: t), Text(text, style: stil)]);
+      return Padding(
+        padding: const EdgeInsets.only(top: 10),
+        child: Wrap(
+          spacing: 16,
+          runSpacing: 4,
+          alignment: WrapAlignment.center,
+          children: [
+            if ((buch ? _seiten : _s.faecher).length > 1) paar([MTaste(l.unruh_taste_auf, pad: 'LB', hell: true), MTaste(l.unruh_taste_ab, pad: 'RB', hell: true)], buch ? l.unruh_taste_seite : l.unruh_taste_fach),
+            if (_t.allein) paar([const MTaste('H', pad: 'Y', hell: true)], l.unruh_taste_zimmer),
+          ],
+        ),
+      );
+    },
+  );
+
   Widget _buch(BuildContext context) {
     final i = _s.faecher.indexWhere((f) => f.werk == _seite), da = i >= 0;
     return Handbuchblatt(
@@ -476,7 +564,8 @@ class HausspielState extends State<Hausspiel> with SingleTickerProviderStateMixi
       offen: {for (final f in _s.faecher) if (f.fertig) f.werk},
       uhr: widget.uhr.rest,
       kopf: widget.kopf,
-      fuss: _t.allein ? _tuer(context) : null,
+      rand: _klein(context) ? 54 : 0,
+      fuss: MRahmen.doppelseite(context) ? Column(children: [if (_t.allein) _tuer(context), _tasten(context, buch: true)]) : (_t.allein ? _tuer(context) : null),
       onZu: widget.onZu,
     );
   }
@@ -532,4 +621,27 @@ class _Funzel extends CustomPainter {
 
   @override
   bool shouldRepaint(_Funzel alt) => alt.o != o;
+}
+
+/// Auf großen Schirmen wächst das Werk mit, statt klein in der Mitte zu sitzen. Am Handy ändert sich nichts.
+class _Lupe extends StatelessWidget {
+  const _Lupe({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, box) {
+      final k = math.min(box.maxWidth / 600, box.maxHeight / 430).clamp(1.0, 2.0);
+      final m = MediaQuery.of(context);
+      return FittedBox(
+        child: SizedBox(
+          width: box.maxWidth / k,
+          height: box.maxHeight / k,
+          // Fertig abgelegte Bilder (AlsBild) richten sich hiernach und bleiben so auch vergrößert scharf.
+          child: MediaQuery(data: m.copyWith(devicePixelRatio: m.devicePixelRatio * k), child: child),
+        ),
+      );
+    },
+  );
 }

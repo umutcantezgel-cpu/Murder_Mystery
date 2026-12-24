@@ -15749,4 +15749,44 @@ class LDe extends L {
   @override
   String get unruh_buch_hinweis =>
       'Dieses Gerät braucht dafür kein Internet. Dieselbe Nummer ergibt immer dieselben Regeln.';
+
+  @override
+  String get unruh_plakat_zeile =>
+      'Zwei Geschwister, zwei Zimmer, eine Wand. Du siehst den Schrank, dein Gegenüber das Handbuch, und die Uhr läuft.';
+
+  @override
+  String get unruh_marke => 'Für zwei, die gut reden können';
+
+  @override
+  String unruh_plakat_stand(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n von 24 Schränken offen',
+      one: '1 von 24 Schränken offen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get unruh_rohr_waehle => 'Tippt den Schlüssel an, der passt.';
+
+  @override
+  String get zeitung_schein_schrank =>
+      'Einer beschreibt, einer hat das Handbuch';
+
+  @override
+  String get unruh_taste_auf => 'Bild ↑';
+
+  @override
+  String get unruh_taste_ab => 'Bild ↓';
+
+  @override
+  String get unruh_taste_seite => 'blättern';
+
+  @override
+  String get unruh_taste_fach => 'anderes Fach';
+
+  @override
+  String get unruh_taste_zimmer => 'anderes Zimmer';
 }

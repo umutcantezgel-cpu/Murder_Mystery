@@ -27,6 +27,7 @@ const _wege = [
   Routes.buero, Routes.tagesfall, Routes.einsaetze, Routes.beschattungen, //
   Routes.aufSendung, '${Routes.aufSendung}?los=1', Routes.altstadt, '${Routes.geschichteGericht}?akte=ravensmoor', Routes.profilErfolge, //
   Routes.geschichte, Routes.geschichteAbzeichen, Routes.geschichteKartei, Routes.geschichteAsservate, Routes.geschichteWege, //
+  Routes.unruh, '${Routes.unruh}?tag=heute', Routes.unruhBuch, '${Routes.unruhBuch}?auflage=87', //
   Routes.gemeinsam, Routes.abendNeu, Routes.beitreten, Routes.sammlung, Routes.sammlungDeck, Routes.profile, //
   '/akte/ravensmoor', '/akte/schlosskeller/druck', '/akte/ravensmoor/steckbriefe', '/akte/ravensmoor/ideen', '/akte/ravensmoor/einladung', //
 ];

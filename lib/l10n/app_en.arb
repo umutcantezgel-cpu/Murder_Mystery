@@ -4723,5 +4723,15 @@
   "unruh_warte": "Waiting for the others",
   "unruh_ich_schrank": "I would rather take the cabinet",
   "unruh_buch_text": "For the person in the other room. The edition number is shown at the cabinet.",
-  "unruh_buch_hinweis": "This device needs no internet for it. The same number always gives the same rules."
+  "unruh_buch_hinweis": "This device needs no internet for it. The same number always gives the same rules.",
+  "unruh_plakat_zeile": "Two siblings, two rooms, one wall. You see the cabinet, your partner has the handbook, and the clock is running.",
+  "unruh_marke": "For two who talk well together",
+  "unruh_plakat_stand": "{n, plural, =1{1 of 24 cabinets open} other{{n} of 24 cabinets open}}",
+  "unruh_rohr_waehle": "Tap the key that fits.",
+  "zeitung_schein_schrank": "One describes, the other has the handbook",
+  "unruh_taste_auf": "PgUp",
+  "unruh_taste_ab": "PgDn",
+  "unruh_taste_seite": "turn pages",
+  "unruh_taste_fach": "other compartment",
+  "unruh_taste_zimmer": "other room"
 }

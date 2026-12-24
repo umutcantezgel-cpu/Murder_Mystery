@@ -232,8 +232,8 @@ class _WetterbildState extends State<Wetterbild> {
     final f = widget.fach, l = L.of(context), v = widget.vorrat, stunde = f.fertig ? f.stunde : _stunde;
     return LayoutBuilder(
       builder: (context, box) {
-        final b = math.min(box.maxWidth, 600.0), neben = b > 460, h = math.min(box.maxHeight, neben ? 330.0 : 480.0);
-        final uhr = neben ? math.min(b * 0.5, h - 66) : math.min(b * 0.72, h * 0.46), haus = neben ? Size(b * 0.44, h - 20) : Size(b * 0.8, h - uhr - 76);
+        final b = math.min(box.maxWidth, 600.0), neben = b > 460 || b > box.maxHeight * 1.05, h = math.min(box.maxHeight, neben ? 330.0 : 480.0);
+        final uhr = neben ? math.min(b * (b > 460 ? 0.5 : 0.54), h - 66) : math.min(b * 0.72, h * 0.46), haus = neben ? Size(b * (b > 460 ? 0.44 : 0.42), h - 20) : Size(b * 0.8, h - uhr - 76);
         final haeuschen = Semantics(
           label: '${v.wort('mond', f.mond)}, ${v.wort('figur', f.figur)}, ${v.wort('wochentag', f.tag)}',
           excludeSemantics: true,
@@ -274,7 +274,7 @@ class _WetterbildState extends State<Wetterbild> {
             SizedBox(width: math.min(uhr, 240), height: 52, child: Beinknopf(key: const ValueKey('uhr-stellen'), name: l.unruh_stellen, onTap: f.fertig ? null : () => widget.onTu([_stunde]))),
           ],
         );
-        return Center(child: neben ? Row(mainAxisAlignment: MainAxisAlignment.center, children: [haeuschen, const SizedBox(width: 24), stellen]) : Column(mainAxisSize: MainAxisSize.min, children: [haeuschen, const SizedBox(height: 10), stellen]));
+        return Center(child: neben ? Row(mainAxisAlignment: MainAxisAlignment.center, children: [haeuschen, SizedBox(width: b > 460 ? 24 : b * 0.03), stellen]) : Column(mainAxisSize: MainAxisSize.min, children: [haeuschen, const SizedBox(height: 10), stellen]));
       },
     );
   }

@@ -333,7 +333,7 @@ GoRouter buildRouter(AppState app, {String initialLocation = Routes.start, Abend
     GoRoute(path: Routes.augenzeuge, pageBuilder: (c, s) => _fade(c, s, AugenzeugeSeite(key: ValueKey(s.uri.queryParameters['tag']), zurueck: _woher(s), heute: s.uri.queryParameters['tag'] == 'heute'))),
     GoRoute(path: Routes.zeugenrunde, pageBuilder: (c, s) => _fade(c, s, const ZeugenrundeSeite())),
     GoRoute(path: Routes.bunterabend, pageBuilder: (c, s) => _fade(c, s, const BunterabendSeite())),
-    GoRoute(path: Routes.unruh, pageBuilder: (c, s) => _fade(c, s, UnruhSeite(zurueck: _woher(s)))),
+    GoRoute(path: Routes.unruh, pageBuilder: (c, s) => _fade(c, s, UnruhSeite(key: ValueKey(s.uri.queryParameters['tag']), zurueck: _woher(s), heute: s.uri.queryParameters['tag'] == 'heute'))),
     GoRoute(
       path: Routes.unruhBuch,
       pageBuilder: (c, s) => _fade(c, s, HandbuchSeite(key: ValueKey(s.uri), auflage: switch (int.tryParse(s.uri.queryParameters['auflage'] ?? '')) { final n? when n > 0 && n <= HandbuchSeite.hoechste => n, _ => null }, papagei: s.uri.queryParameters['papagei'])),

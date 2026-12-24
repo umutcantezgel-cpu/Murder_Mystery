@@ -11508,5 +11508,16 @@
   "unruh_warte": "Warten auf die anderen",
   "unruh_ich_schrank": "Lieber ich vor den Schrank",
   "unruh_buch_text": "Für die Person im anderen Zimmer. Die Nummer der Auflage steht am Schrank.",
-  "unruh_buch_hinweis": "Dieses Gerät braucht dafür kein Internet. Dieselbe Nummer ergibt immer dieselben Regeln."
+  "unruh_buch_hinweis": "Dieses Gerät braucht dafür kein Internet. Dieselbe Nummer ergibt immer dieselben Regeln.",
+  "unruh_plakat_zeile": "Zwei Geschwister, zwei Zimmer, eine Wand. Du siehst den Schrank, dein Gegenüber das Handbuch, und die Uhr läuft.",
+  "unruh_marke": "Für zwei, die gut reden können",
+  "unruh_plakat_stand": "{n, plural, =1{1 von 24 Schränken offen} other{{n} von 24 Schränken offen}}",
+  "@unruh_plakat_stand": {"placeholders": {"n": {"type": "int"}}},
+  "unruh_rohr_waehle": "Tippt den Schlüssel an, der passt.",
+  "zeitung_schein_schrank": "Einer beschreibt, einer hat das Handbuch",
+  "unruh_taste_auf": "Bild ↑",
+  "unruh_taste_ab": "Bild ↓",
+  "unruh_taste_seite": "blättern",
+  "unruh_taste_fach": "anderes Fach",
+  "unruh_taste_zimmer": "anderes Zimmer"
 }

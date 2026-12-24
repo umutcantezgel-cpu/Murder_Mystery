@@ -178,7 +178,10 @@ class _BrettseiteState extends State<Brettseite> {
         ),
         if (widget.onTu != null) ...[
           const SizedBox(height: 12),
-          MKnopf(
+          if (_hand == null && !f!.fertig)
+            SizedBox(height: MMass.tippflaeche, child: Center(child: Text(l.unruh_rohr_waehle, textAlign: TextAlign.center, style: MDruckSchrift.text)))
+          else MKnopf(
+            key: const ValueKey('rohr-los'),
             text: f!.fertig ? l.unruh_rohr_passt : l.unruh_rohr_los,
             icon: Icons.upload_rounded,
             onPressed: frei && _hand != null
@@ -440,15 +443,25 @@ class _WetterseiteState extends State<Wetterseite> {
                 children: [
                   Padding(
                     padding: const EdgeInsets.symmetric(vertical: 3),
-                    child: Row(
-                      children: [
-                        DecoratedBox(
-                          decoration: const BoxDecoration(color: Color(0xFF14233F), shape: BoxShape.circle),
-                          child: SizedBox.square(dimension: 38, child: Padding(padding: const EdgeInsets.all(6), child: CustomPaint(painter: Kleinbild((c, s) => maleMond(c, Offset.zero & s, m, const Color(0xFFFFE9AE)), m)))),
-                        ),
-                        const SizedBox(width: 6),
-                        Expanded(child: Text(v.wort('mond', m), style: MDruckSchrift.leise.copyWith(fontSize: 14.5, height: 1.15))),
-                      ],
+                    child: LayoutBuilder(
+                      builder: (context, box) {
+                        // Am Handy steht der Name unter dem Mond, sonst daneben.
+                        final schmal = box.maxWidth < 130;
+                        return Flex(
+                          direction: schmal ? Axis.vertical : Axis.horizontal,
+                          children: [
+                            DecoratedBox(
+                              decoration: const BoxDecoration(color: Color(0xFF14233F), shape: BoxShape.circle),
+                              child: SizedBox.square(dimension: 38, child: Padding(padding: const EdgeInsets.all(6), child: CustomPaint(painter: Kleinbild((c, s) => maleMond(c, Offset.zero & s, m, const Color(0xFFFFE9AE)), m)))),
+                            ),
+                            SizedBox(width: 6, height: schmal ? 2 : 0),
+                            Flexible(
+                              flex: schmal ? 0 : 1,
+                              child: Text(v.wort('mond', m), textAlign: schmal ? TextAlign.center : TextAlign.start, style: MDruckSchrift.leise.copyWith(fontSize: 14, height: 1.1)),
+                            ),
+                          ],
+                        );
+                      },
                     ),
                   ),
                   for (var f = 0; f < Wetterbuch.figuren; f++)

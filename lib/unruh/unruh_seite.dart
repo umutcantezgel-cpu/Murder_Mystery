@@ -15,6 +15,7 @@ import '../klang/klang.dart';
 import '../l10n/lookup.dart';
 import '../l10n/sprache.dart';
 import '../meta/meta_store.dart' show MetaStore;
+import '../puppenhaus/tage.dart';
 import '../stil/stil.dart';
 import 'briefe.dart';
 import 'ergebnis.dart';
@@ -31,8 +32,11 @@ import 'werk.dart' show Seite;
 /// Zimmer. Hier sucht man sich einen aus und spielt allein oder mit dem Handbuch auf einem zweiten Gerät; wer verbunden
 /// spielt, trifft sich unter `/gemeinsam` (`runde.dart`).
 class UnruhSeite extends StatefulWidget {
-  const UnruhSeite({super.key, required this.zurueck, this.vorrat, this.saat});
+  const UnruhSeite({super.key, required this.zurueck, this.heute = false, this.vorrat, this.saat});
   final String zurueck;
+
+  /// Gleich vor den Schrank des Tages.
+  final bool heute;
 
   /// Nur für Tests und Bilder.
   final Unruhvorrat? vorrat;
@@ -48,8 +52,8 @@ class UnruhSeiteState extends State<UnruhSeite> with WachBleiben {
   static const _ich = 'ich';
 
   Unruhvorrat? _v;
-  _Wo _wo = _Wo.haus;
-  Bauplan? _plan;
+  late _Wo _wo = widget.heute ? _Wo.schrank : _Wo.haus;
+  late Bauplan? _plan = widget.heute ? Bauplan.des(Nachtkalender.schreibe(Nachtkalender.heute)) : null;
 
   /// Erst mit der Spielweise wird der Schrank gebaut.
   Haustisch? tisch;
@@ -127,7 +131,7 @@ class UnruhSeiteState extends State<UnruhSeite> with WachBleiben {
   void _tu(int fach, Seite seite, List<int> was) => _zieh(['tu', tisch!.schritt, tisch!.taten(_ich), fach, seite.index, uhr.rest.value, was]);
 
   Future<void> _zurueck() async {
-    if (_wo == _Wo.haus) return context.go(widget.zurueck);
+    if (_wo == _Wo.haus || widget.heute && _wo == _Wo.schrank && tisch == null) return context.go(widget.zurueck);
     if (tisch?.phase == Hausphase.spielt) {
       final l = L.of(context);
       final ja = await frageKarteikarte(context, titel: l.unruh_weg, text: l.unruh_weg_text, ja: l.unruh_weg_ja, nein: l.unruh_weg_nein, gefaehrlich: true);

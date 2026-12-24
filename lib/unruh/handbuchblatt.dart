@@ -33,6 +33,7 @@ class Handbuchblatt extends StatefulWidget {
     this.offen = const {},
     this.uhr,
     this.kopf,
+    this.rand = 0,
     this.fuss,
     required this.onZu,
   });
@@ -52,7 +53,13 @@ class Handbuchblatt extends StatefulWidget {
   /// Was am Schrank schon offen ist.
   final Set<Werk> offen;
   final ValueNotifier<int>? uhr;
-  final Widget? kopf, fuss;
+
+  /// Nur auf breiten Schirmen.
+  final Widget? kopf;
+  final Widget? fuss;
+
+  /// So viel Platz bleibt am Handy oben neben dem Schließen frei.
+  final double rand;
   final VoidCallback onZu;
 
   @override
@@ -110,13 +117,19 @@ class _HandbuchblattState extends State<Handbuchblatt> {
                 : Column(
                     children: [
                       Padding(
-                        padding: const EdgeInsets.fromLTRB(10, 6, 62, 6),
+                        padding: EdgeInsets.fromLTRB(10, 6, 62 + widget.rand, 6),
                         child: SizedBox(
                           height: 46,
                           child: Row(
                             children: [
                               if (widget.uhr case final u?) ...[_uhr(u, 42), const SizedBox(width: 12)],
-                              Expanded(child: widget.kopf ?? Text(L.of(context).unruh_handbuch, maxLines: 1, overflow: TextOverflow.ellipsis, style: MRohSchrift.titel.copyWith(fontSize: 24, height: 1.1, color: _tinte))),
+                              Expanded(
+                                child: FittedBox(
+                                  fit: BoxFit.scaleDown,
+                                  alignment: Alignment.centerLeft,
+                                  child: Text(L.of(context).unruh_handbuch, maxLines: 1, style: MRohSchrift.titel.copyWith(fontSize: 24, height: 1.1, color: _tinte)),
+                                ),
+                              ),
                             ],
                           ),
                         ),
@@ -212,7 +225,7 @@ class _HandbuchblattState extends State<Handbuchblatt> {
                     const SizedBox(width: 12),
                     Expanded(child: Text(widget.vorrat.buchtitel(w), maxLines: 1, overflow: TextOverflow.ellipsis, style: MSchrift.von(context).text.copyWith(fontSize: 19, height: 1.1, fontWeight: FontWeight.w700, color: farbe))),
                     if (widget.fremde[w] case final n?) Text(n, maxLines: 1, style: MSchrift.von(context).text.copyWith(fontSize: 16, height: 1.1, color: farbe)),
-                    if (widget.offen.contains(w)) Icon(Icons.check_circle_rounded, size: 20, color: an ? const Color(0xFF3F7A2E) : const Color(0xFF9BE07A)),
+                    if (widget.offen.contains(w)) ...[const SizedBox(width: 8), Icon(Icons.check_circle_rounded, size: 20, color: an ? const Color(0xFF3F7A2E) : const Color(0xFF9BE07A))],
                   ],
                 ),
               ),
