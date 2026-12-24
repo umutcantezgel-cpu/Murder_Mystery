@@ -10644,6 +10644,18 @@ class LDe extends L {
       'Bis zum hellen Strich, und dann rechtzeitig loslassen.';
 
   @override
+  String get handgriff_zwinkern_hilfe =>
+      'Tipp, um zu blinzeln. Nur nicht, solange das rote Licht brennt.';
+
+  @override
+  String get handgriff_zwinkern_schnitt =>
+      'Schnitt! Die Leiche hat geblinzelt. Alles noch einmal.';
+
+  @override
+  String get handgriff_zwinkern_tipp =>
+      'Blinzle ganz zum Schluss, beim dritten Lämpchen.';
+
+  @override
   String get handgriff_schere_hilfe =>
       'Nimm die Schere, setz sie an und führ sie langsam an der Linie entlang.';
 

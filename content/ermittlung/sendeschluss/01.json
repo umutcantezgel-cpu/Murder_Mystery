@@ -291,7 +291,8 @@
      "text": "Dich hineinsetzen",
      "zeilen": [
       "„Augen offen lassen!“, ruft Enzo. „Sie sind tot, aber Sie sind neugierig!“ Aus einem Lautsprecher zählt Voss rückwärts, drei, zwei, eins."
-     ]
+     ],
+     "raetsel": "r_tot1"
     }
    ]
   },
@@ -1601,6 +1602,51 @@
   }
  ],
  "raetsel": [
+  {
+   "id": "r_tot1",
+   "art": "handgriff",
+   "titel": "Lord Ashcombe ist tot",
+   "text": [],
+   "hilfen": [
+    "Deine eigene Liste, Punkt eins: Ein Toter blinzelt nicht. Vorher darf er so oft, wie er will.",
+    "Drei Lämpchen zählen an. Blinzle beim dritten, dann reicht es für die ganze Aufnahme."
+   ],
+   "geloest": [],
+   "szene": {
+    "titel": "Lord Ashcombe ist tot",
+    "auftrag": "Ein Toter blinzelt nicht, solange das rote Licht brennt.",
+    "handgriff": "zwinkern",
+    "leute": [
+     "bruno",
+     "enzo"
+    ],
+    "einstellungen": [
+     {
+      "sek": 3.4,
+      "text": "„Nur für die Kamera“, sagt Bruno. „Sie sind sehr überzeugend. Fast ein bisschen zu sehr.“",
+      "gut": "„Gestorben“, sagt Voss aus dem Lautsprecher. So sagt man hier, wenn etwas geglückt ist."
+     },
+     {
+      "sek": 4.8,
+      "stoert": "staub",
+      "text": "Enzo wischt noch schnell eine Lampe ab. Alles, was darauf lag, liegt jetzt in der Luft.",
+      "gut": "„Auch gestorben. Wer hat da eben gehustet? Das war nicht im Text.“"
+     },
+     {
+      "sek": 5.8,
+      "stoert": "fliege",
+      "text": "Eine Fliege landet auf deiner Nase. Sie hat das Drehbuch nicht gelesen.",
+      "gut": "„Gestorben! Die Fliege bleibt drin“, sagt Voss. „Die war gut.“"
+     }
+    ],
+    "schnitt": [
+     "„Schnitt!“, ruft Voss. „Die Leiche hat geblinzelt.“ Jemand in der Kulisse kichert.",
+     "„Noch einmal!“ Bruno zuckt mit den Schultern. „Der echte Lord Ashcombe blinzelt auch immer“, sagt er.",
+     "„Schnitt. Denken Sie an etwas Schönes“, sagt Enzo. „Aber nicht zu schön. Sie sind ja tot.“"
+    ]
+   },
+   "funde": {}
+  },
   {
    "id": "r_geraeusche",
    "art": "handgriff",

@@ -10602,6 +10602,18 @@ class LEn extends L {
       'Up to the bright line, and then let go in time.';
 
   @override
+  String get handgriff_zwinkern_hilfe =>
+      'Tap to blink. Just not while the red light is on.';
+
+  @override
+  String get handgriff_zwinkern_schnitt =>
+      'Cut! The corpse blinked. Once more from the top.';
+
+  @override
+  String get handgriff_zwinkern_tipp =>
+      'Blink at the very last moment, on the third little lamp.';
+
+  @override
   String get handgriff_schere_hilfe =>
       'Pick up the scissors, set them down at the start and guide them slowly along the line.';
 

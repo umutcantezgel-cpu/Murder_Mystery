@@ -623,6 +623,20 @@ einen hellen Strich, bis dorthin soll sie voll sein. Ist sie zu voll, tippt man 
 | `uhr` | eine Küchenuhr an der Wand, `"20:10"` |
 | `verschuettet` | was jemand sagt, wenn etwas danebengeht |
 
+## `zwinkern`: im Fernsehstudio die Leiche spielen
+
+Man sitzt im Ohrensessel und sieht durch die eigenen Lider auf Kamera und Lampen. Die Augen werden trocken, die Lider
+schwer, und wer zu lange wartet, blinzelt von selbst. Tippen heißt blinzeln. Drei Lämpchen zählen an, dann brennt das
+rote Licht: Von da an blinzelt eine Leiche nicht mehr. Also im letzten Augenblick davor. Der Bogen um das Rotlicht
+zeigt, wie lange es noch dauert, die Filmbilder unten, was schon im Kasten ist.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `titel`, `auftrag`, `ende`, `id`, `hilfen` | wie oben |
+| `leute` | zwei Kennungen, die neben der Kamera stehen und zusehen |
+| `einstellungen` | `sek` (bis 6.5), `stoert` (`staub`, `fliege` oder nichts), `text` zu Beginn, `gut` danach |
+| `schnitt` | was jemand sagt, wenn die Leiche geblinzelt hat, der Reihe nach |
+
 ## `regler`: ein schwerer Regler am Mischpult
 
 Schwarzes Blech, weiße Griffe, ein beleuchtetes Zeigerinstrument und eine Uhr. Man schiebt den Regler ganz rechts

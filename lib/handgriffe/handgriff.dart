@@ -146,6 +146,9 @@ enum HandgriffArt {
   /// Kaffee oder Tee einschenken, jede Tasse bis zum Strich.
   einschenken,
 
+  /// Mit offenen Augen die Leiche spielen und nur blinzeln, wenn das rote Licht aus ist.
+  zwinkern,
+
   /// Eine Nummer vom Zettel erraten und auf einer Wählscheibe wählen.
   waehlscheibe,
 

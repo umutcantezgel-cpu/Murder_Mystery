@@ -485,6 +485,21 @@ const waehlSzene = <String, Object?>{
   'falsch': ['Der Zahnarzt.', 'Die Zeitansage.'],
 };
 
+/// Lord Ashcombe ist tot. Er darf nur nicht blinzeln.
+const zwinkerSzene = <String, Object?>{
+  'handgriff': 'zwinkern',
+  'id': 'zwinkern',
+  'titel': 'Lord Ashcombe ist tot',
+  'auftrag': 'Nicht blinzeln, solange das rote Licht brennt.',
+  'leute': ['bruno', 'enzo'],
+  'schnitt': ['Schnitt!', 'Noch einmal!'],
+  'einstellungen': [
+    {'sek': 3.4, 'text': 'Ruhe bitte.', 'gut': 'Gestorben.'},
+    {'sek': 4.6, 'stoert': 'staub', 'text': 'Staub rieselt.'},
+    {'sek': 5.6, 'stoert': 'fliege', 'text': 'Eine Fliege.'},
+  ],
+};
+
 /// Eine für dich und eine für den, der reden soll. Die zweite ist sehr voll.
 const einschenkSzene = <String, Object?>{
   'handgriff': 'einschenken',

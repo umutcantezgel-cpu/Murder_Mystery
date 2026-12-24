@@ -348,6 +348,26 @@ void main() {
         await t.pumpWidget(const SizedBox());
         return;
       }
+      if (s['handgriff'] == 'zwinkern') {
+        final o = t.getCenter(find.byKey(const Key('zwinkern-flaeche')));
+        await t.tapAt(o);
+        await t.pump(const Duration(milliseconds: 40));
+        await t.pump(const Duration(milliseconds: 40));
+        await t.pump(const Duration(milliseconds: 40));
+        await _bild(t, '${id}_2');
+        await _ruhe(t, 100);
+        await _bild(t, '${id}_3');
+        await _ruhe(t, 55);
+        await _bild(t, '${id}_4');
+        for (var i = 0, n = 5; i < 60 && find.byKey(const Key('zwinkern-fertig')).evaluate().isEmpty; i++) {
+          if (find.byKey(const Key('handgriff-tipp')).evaluate().isNotEmpty) await t.tap(find.byKey(const Key('handgriff-tipp')), warnIfMissed: false);
+          await _ruhe(t, 50);
+          if (i > 7 && n < 10) await _bild(t, '${id}_${n++}');
+        }
+        await _bild(t, '${id}_10');
+        await t.pumpWidget(const SizedBox());
+        return;
+      }
       if (s['handgriff'] == 'einschenken') {
         for (var i = 0; i < 9 && find.byKey(const Key('handgriff-tipp')).evaluate().isNotEmpty; i++) {
           await t.tap(find.byKey(const Key('handgriff-tipp')), warnIfMissed: false);

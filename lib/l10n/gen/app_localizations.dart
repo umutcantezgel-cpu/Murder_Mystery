@@ -17357,6 +17357,24 @@ abstract class L {
   /// **'Bis zum hellen Strich, und dann rechtzeitig loslassen.'**
   String get handgriff_einschenken_tipp;
 
+  /// Handgriff Zwinkern (im Fernsehstudio eine Leiche mit offenen Augen spielen)
+  ///
+  /// In de, this message translates to:
+  /// **'Tipp, um zu blinzeln. Nur nicht, solange das rote Licht brennt.'**
+  String get handgriff_zwinkern_hilfe;
+
+  /// Handgriff Zwinkern (im Fernsehstudio eine Leiche mit offenen Augen spielen)
+  ///
+  /// In de, this message translates to:
+  /// **'Schnitt! Die Leiche hat geblinzelt. Alles noch einmal.'**
+  String get handgriff_zwinkern_schnitt;
+
+  /// Handgriff Zwinkern (im Fernsehstudio eine Leiche mit offenen Augen spielen)
+  ///
+  /// In de, this message translates to:
+  /// **'Blinzle ganz zum Schluss, beim dritten Lämpchen.'**
+  String get handgriff_zwinkern_tipp;
+
   /// Handgriff Aufschneiden (mit der Schere an einer Kante entlang)
   ///
   /// In de, this message translates to:

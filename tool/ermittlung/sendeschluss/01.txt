@@ -292,11 +292,46 @@ pfoertner: Das steht hier nicht drin.
 = Lord Ashcombe's wing chair
 Drei Wände des Salons sind gemalt, die vierte fehlt. Dort steht das ganze Land und schaut herein. Der Sessel ist das einzige Möbel, das keiner angemalt hat.
 = Three walls of the drawing room are painted, and the fourth is missing. That is where the whole country stands and looks in. The chair is the only piece of furniture that nobody has painted.
-+griff sitzen
++griff sitzen raetsel=r_tot1
 # Dich hineinsetzen
 = Sit down in it
 „Augen offen lassen!“, ruft Enzo. „Sie sind tot, aber Sie sind neugierig!“ Aus einem Lautsprecher zählt Voss rückwärts, drei, zwei, eins.
 = “Keep your eyes open!” calls Enzo. “You're dead, but you're curious!” From a loudspeaker Voss counts down: three, two, one.
+@raetsel r_tot1 art=handgriff
+# Lord Ashcombe ist tot
+= Lord Ashcombe is dead
+Ein Toter blinzelt nicht, solange das rote Licht brennt.
+= A dead man does not blink while the red light is on.
+$ handgriff: "zwinkern"
+$ leute: ["bruno", "enzo"]
++einstellung sek=3.4
+„Nur für die Kamera“, sagt Bruno. „Sie sind sehr überzeugend. Fast ein bisschen zu sehr.“
+= “It's only for the camera,” says Bruno. “You are very convincing. Almost a little too convincing.”
+! „Gestorben“, sagt Voss aus dem Lautsprecher. So sagt man hier, wenn etwas geglückt ist.
+= “Dead and buried,” says Voss from the loudspeaker. That is what they say here when a shot has worked.
++einstellung sek=4.8 stoert=staub
+Enzo wischt noch schnell eine Lampe ab. Alles, was darauf lag, liegt jetzt in der Luft.
+= Enzo just quickly wipes one of the lamps. Everything that was on it is now in the air.
+! „Auch gestorben. Wer hat da eben gehustet? Das war nicht im Text.“
+= “Dead and buried too. Who was that coughing? It isn't in the script.”
++einstellung sek=5.8 stoert=fliege
+Eine Fliege landet auf deiner Nase. Sie hat das Drehbuch nicht gelesen.
+= A fly lands on your nose. It hasn't read the script.
+! „Gestorben! Die Fliege bleibt drin“, sagt Voss. „Die war gut.“
+= “Dead and buried! The fly stays in,” says Voss. “It was good.”
++schnitt
+„Schnitt!“, ruft Voss. „Die Leiche hat geblinzelt.“ Jemand in der Kulisse kichert.
+= “Cut!” calls Voss. “The corpse blinked.” Somebody behind the set giggles.
++schnitt
+„Noch einmal!“ Bruno zuckt mit den Schultern. „Der echte Lord Ashcombe blinzelt auch immer“, sagt er.
+= “Once more!” Bruno shrugs. “The real Lord Ashcombe always blinks as well,” he says.
++schnitt
+„Schnitt. Denken Sie an etwas Schönes“, sagt Enzo. „Aber nicht zu schön. Sie sind ja tot.“
+= “Cut. Think of something nice,” says Enzo. “But not too nice. You're dead, after all.”
+? Deine eigene Liste, Punkt eins: Ein Toter blinzelt nicht. Vorher darf er so oft, wie er will.
+= Your own list, number one: A dead man does not blink. Before that he may do it as often as he likes.
+? Drei Lämpchen zählen an. Blinzle beim dritten, dann reicht es für die ganze Aufnahme.
+= Three little lamps count you in. Blink on the third, and it will last for the whole shot.
 @ereignis e_probe wenn=griff:sessel.sitzen gibt=sd_acht zu=am_ohrensessel
 # Nummer Siebzehn
 = Number Seventeen
