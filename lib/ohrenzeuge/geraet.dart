@@ -21,6 +21,9 @@ class Bandgeraet extends ChangeNotifier {
   final Tonband ton;
 
   bool _bereit = false, _laeuft = false, _weg = false;
+
+  /// Die Klänge kamen, als es schon eine Tonausgabe gab.
+  bool _geladen = false;
   bool get laeuft => _laeuft;
 
   /// Alle Klänge sind da (oder es gibt keinen Ton).
@@ -62,6 +65,7 @@ class Bandgeraet extends ChangeNotifier {
     } catch (_) {}
     if (_weg) return;
     _bereit = true;
+    _geladen = Klang.instanz.bereit;
     notifyListeners();
   }
 
@@ -86,6 +90,12 @@ class Bandgeraet extends ChangeNotifier {
   void los() {
     if (_laeuft) return;
     ruhe?.call();
+    if (!_geladen && Klang.instanz.an.value && Klang.instanz.bereit) {
+      _bereit = false;
+      notifyListeners();
+      unawaited(_lade().then((_) => _weg ? null : los()));
+      return;
+    }
     if (amEnde) _ab = 0;
     _laeuft = true;
     Klang.instanz.stimmeSpricht(true, allein: true);
