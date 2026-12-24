@@ -9301,7 +9301,7 @@ class LDe extends L {
   String get altstadt_heim => 'Hineingehen';
 
   @override
-  String get altstadt_helfen => 'Kann ich Ihnen helfen?';
+  String get altstadt_helfen => 'Kann ich helfen?';
 
   @override
   String get altstadt_zeigen => 'Gehört das Ihnen?';

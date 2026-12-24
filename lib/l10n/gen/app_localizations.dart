@@ -15459,7 +15459,7 @@ abstract class L {
   /// Antwort im Gespräch: nach einem Gefallen fragen.
   ///
   /// In de, this message translates to:
-  /// **'Kann ich Ihnen helfen?'**
+  /// **'Kann ich helfen?'**
   String get altstadt_helfen;
 
   /// Antwort im Gespräch: Fundsachen zeigen.

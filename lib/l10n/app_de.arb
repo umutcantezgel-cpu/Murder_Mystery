@@ -8575,7 +8575,7 @@
   "@altstadt_detektei": {"description": "Die Tür zur eigenen Detektei."},
   "altstadt_heim": "Hineingehen",
   "@altstadt_heim": {"description": "In die Detektei gehen (Knopf)."},
-  "altstadt_helfen": "Kann ich Ihnen helfen?",
+  "altstadt_helfen": "Kann ich helfen?",
   "@altstadt_helfen": {"description": "Antwort im Gespräch: nach einem Gefallen fragen."},
   "altstadt_zeigen": "Gehört das Ihnen?",
   "@altstadt_zeigen": {"description": "Antwort im Gespräch: Fundsachen zeigen."},
