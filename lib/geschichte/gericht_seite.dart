@@ -196,7 +196,15 @@ class _GerichtSeiteState extends State<GerichtSeite> {
         child: Stack(
           fit: StackFit.expand,
           children: [
-            const RepaintBoundary(child: CustomPaint(painter: Gerichtssaal())),
+            // Mit jedem überzeugten Stuhl rückt das Licht ein Stück weiter.
+            RepaintBoundary(
+              child: TweenAnimationBuilder(
+                tween: Tween<double>(end: _p.gewonnen.length.toDouble()),
+                duration: MediaQuery.disableAnimationsOf(context) ? Duration.zero : const Duration(milliseconds: 1600),
+                curve: Curves.easeInOutCubic,
+                builder: (_, stand, _) => CustomPaint(painter: Gerichtssaal(art: Saalart.values.byName(v.saal), stand: stand)),
+              ),
+            ),
             // Während jemand spricht, wartet der Saal, wie er ist.
             Offstage(
               offstage: _lesung != null,

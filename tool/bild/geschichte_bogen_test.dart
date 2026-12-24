@@ -458,7 +458,8 @@ void main() {
       }
 
       // Vor Gericht: Auftakt, halber Satz, ergänzt, Zeugen, Schlusswort, Urteil.
-      final gericht = await t.runAsync(() => Verhandlung.laden(meta, 'ravensmoor'));
+      final akte = Platform.environment['AKTE'] ?? 'ravensmoor';
+      final gericht = await t.runAsync(() => Verhandlung.laden(meta, akte));
       Future<void> lies(Finder ziel) async {
         await bis(find.byType(Geschworenenbank));
         for (var i = 0; i < 90 && ziel.evaluate().isEmpty; i++) {
@@ -469,16 +470,16 @@ void main() {
         await t.pump(const Duration(milliseconds: 900));
       }
 
-      void saal(int runde, List<String> gewonnen, [List<String> gerufen = const [], List<int> gesagt = const []]) => meta.merkeProzess('ravensmoor', {'runde': runde, 'fehler': 0, 'gewonnen': gewonnen, 'gespielt': <String>[], 'gerufen': gerufen, 'gesagt': gesagt});
+      void saal(int runde, List<String> gewonnen, [List<String> gerufen = const [], List<int> gesagt = const []]) => meta.merkeProzess(akte, {'runde': runde, 'fehler': 0, 'gewonnen': gewonnen, 'gespielt': <String>[], 'gerufen': gerufen, 'gesagt': gesagt});
       final stuehle = [for (final s in gericht!.stuehle) s.id];
-      const seite = GerichtSeite(akte: 'ravensmoor');
+      final seite = GerichtSeite(akte: akte);
+      final zeugen = [for (final z in gericht.zeugen) z.person];
       final hilfe = find.byKey(const ValueKey('gericht-hilfe'));
       if (nur?.any((n) => n.startsWith('gericht')) ?? true) {
-        meta.schliesseErmittlung('ravensmoor_09', sterne: 3, minuten: 60);
-        for (final k in v.kapitel.where((k) => k.startsWith('ravensmoor'))) {
+        for (final k in v.kapitel.where((k) => k.startsWith('${akte}_'))) {
           if (meta.ermittlungFertig(k) == null) meta.schliesseErmittlung(k, sterne: 3, minuten: 60);
         }
-        await bild('gericht_ladung', (_) => const GeschichteSeite(teil: 'ravensmoor'), vorher: () async {
+        await bild('gericht_ladung', (_) => GeschichteSeite(teil: akte), vorher: () async {
           final blatt = find.byType(Vorladungsblatt);
           await bis(blatt);
           await t.ensureVisible(blatt);
@@ -499,8 +500,8 @@ void main() {
         saal(2, stuehle.take(3).toList());
         await bild('gericht_ergaenzt', (_) => seite, vorher: () async {
           await lies(hilfe);
-          final p = Prozess(gericht, stand: meta.prozess('ravensmoor'));
-          final karte = find.byKey(ValueKey('karte-${p.satz.antworten.first.fakt}'), skipOffstage: false);
+          final p = Prozess(gericht, stand: meta.prozess(akte));
+          final karte = find.byKey(ValueKey('karte-${p.satz.antworten.firstWhere((a) => p.hand.any((f) => f.id == a.fakt)).fakt}'), skipOffstage: false);
           await t.dragUntilVisible(karte, find.byType(Beweishand), const Offset(-120, 0));
           await warte(200);
           final von = t.getCenter(karte), nach = t.getCenter(find.byType(Schnittblatt)) + const Offset(0, 50);
@@ -514,16 +515,16 @@ void main() {
           await warte(1400);
         });
         saal(6, stuehle.take(5).toList());
-        await bild('gericht_zeugen', (_) => seite, vorher: () => lies(find.byKey(const ValueKey('zeuge-koechin'))));
+        await bild('gericht_zeugen', (_) => seite, vorher: () => lies(find.byKey(ValueKey('zeuge-${zeugen.first}'))));
         await bild('gericht_frage', (_) => seite, vorher: () async {
-          await lies(find.byKey(const ValueKey('zeuge-koechin')));
-          await t.tap(find.byKey(const ValueKey('zeuge-koechin')));
+          await lies(find.byKey(ValueKey('zeuge-${zeugen.first}')));
+          await t.tap(find.byKey(ValueKey('zeuge-${zeugen.first}')));
           await t.pump();
-          await lies(find.byKey(const ValueKey('frage-aber')));
+          await lies(find.byKey(ValueKey('frage-${gericht.zeugen.first.fragen.first.id}')));
         });
-        saal(6, stuehle.take(9).toList(), ['koechin', 'witwe', 'tilly']);
+        saal(6, stuehle.take(9).toList(), zeugen.take(3).toList());
         await bild('gericht_schluss', (_) => seite, vorher: () => lies(find.byKey(const ValueKey('schluss-0'))));
-        saal(6, stuehle, ['koechin', 'witwe', 'tilly'], [0, 1, 2]);
+        saal(6, stuehle, zeugen.take(3).toList(), [0, 1, 2]);
         await bild('gericht_urteil', (_) => seite, vorher: () => lies(find.byKey(const ValueKey('gericht-nochmal'))));
       }
 

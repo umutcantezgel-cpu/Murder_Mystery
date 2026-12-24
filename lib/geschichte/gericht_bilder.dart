@@ -286,37 +286,112 @@ class _Fehlt extends CustomPainter {
   bool shouldRepaint(_Fehlt alt) => alt.hell != hell || alt.an != an;
 }
 
-/// Der Saal: dunkle Täfelung, kaltes Licht aus hohen Fenstern.
+/// Wo verhandelt wird. Jede Akte hat ihren eigenen Saal (`saal=` im Drehbuch).
+enum Saalart {
+  /// Dunkle Täfelung, hohes Fenster mit kaltem Licht.
+  fenster(Color(0xFF2B1E17), Color(0xFF1A110D), Color(0xFF0E0908), Color(0xFFBFD6EC)),
+
+  /// Verputzte Wand, Fensterläden und der Schatten eines Deckenventilators.
+  ventilator(Color(0xFF5A3D22), Color(0xFF38230F), Color(0xFF160D06), Color(0xFFFFD08A));
+
+  const Saalart(this.oben, this.mitte, this.unten, this.licht);
+  final Color oben, mitte, unten, licht;
+}
+
+/// Der Saal hinter allem. [stand] zählt die überzeugten Stühle: Damit wandert das Licht.
 class Gerichtssaal extends CustomPainter {
-  const Gerichtssaal();
+  const Gerichtssaal({this.art = Saalart.fenster, this.stand = 0});
+  final Saalart art;
+  final double stand;
 
   @override
   void paint(Canvas canvas, Size size) {
-    final w = size.width, h = size.height, r = Offset.zero & size;
-    canvas.drawRect(r, Paint()..shader = const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xFF2B1E17), Color(0xFF1A110D), Color(0xFF0E0908)]).createShader(r));
-    final feld = math.max(74.0, w / 11);
+    final r = Offset.zero & size;
+    canvas.drawRect(r, Paint()..shader = LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [art.oben, art.mitte, art.unten]).createShader(r));
+    switch (art) {
+      case Saalart.fenster:
+        _taefelung(canvas, size);
+        _bahnen(canvas, size);
+      case Saalart.ventilator:
+        _laeden(canvas, size);
+        _ventilator(canvas, size);
+        _sockel(canvas, size);
+    }
+  }
+
+  void _taefelung(Canvas canvas, Size size) {
+    final w = size.width, h = size.height, feld = math.max(74.0, w / 11);
     final fuge = Paint()..color = const Color(0x66000000)..strokeWidth = 2;
-    final licht = Paint()..color = const Color(0x14FFDFAE)..strokeWidth = 1;
+    final kante = Paint()..color = const Color(0x14FFDFAE)..strokeWidth = 1;
     for (var x = feld / 2; x < w; x += feld) {
       canvas
         ..drawLine(Offset(x, 0), Offset(x, h), fuge)
-        ..drawLine(Offset(x + 2, 0), Offset(x + 2, h), licht);
+        ..drawLine(Offset(x + 2, 0), Offset(x + 2, h), kante);
     }
     for (final y in [h * 0.36, h * 0.72]) {
       canvas
         ..drawRect(Rect.fromLTWH(0, y, w, 7), Paint()..color = const Color(0x4D000000))
-        ..drawLine(Offset(0, y + 8), Offset(w, y + 8), licht);
-    }
-    // Drei schräge Bahnen aus dem hohen Fenster links oben.
-    for (var i = 0; i < 3; i++) {
-      final x = w * (0.02 + i * 0.19);
-      final bahn = Path()..addPolygon([Offset(x, 0), Offset(x + w * 0.1, 0), Offset(x + w * 0.46, h), Offset(x + w * 0.24, h)], true);
-      canvas.drawPath(bahn, Paint()..shader = const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0x24BFD6EC), Color(0x00BFD6EC)]).createShader(r));
+        ..drawLine(Offset(0, y + 8), Offset(w, y + 8), kante);
     }
   }
 
+  /// Drei schräge Bahnen aus dem hohen Fenster links oben.
+  void _bahnen(Canvas canvas, Size size) {
+    final w = size.width, h = size.height, weiter = w * 0.012 * stand;
+    for (var i = 0; i < 3; i++) {
+      final x = w * (0.02 + i * 0.19) + weiter;
+      final bahn = Path()..addPolygon([Offset(x, 0), Offset(x + w * 0.1, 0), Offset(x + w * 0.46 - weiter, h), Offset(x + w * 0.24 - weiter, h)], true);
+      canvas.drawPath(bahn, _schein(size, 0.14));
+    }
+  }
+
+  Paint _schein(Size size, double staerke) => Paint()
+    ..shader = LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [art.licht.withValues(alpha: staerke), art.licht.withValues(alpha: 0)]).createShader(Offset.zero & size);
+
+  /// Sonne durch Fensterläden: ein schräges Feld aus schmalen Streifen, das langsam die Wand hinunterzieht.
+  void _laeden(Canvas canvas, Size size) {
+    final w = size.width, h = size.height, breit = math.min(w * 0.62, 620.0), hoch = h * 0.03;
+    canvas
+      ..save()
+      ..translate(w * 0.06, h * (0.3 + 0.012 * stand))
+      ..skew(0, 0.2);
+    final farbe = Paint()..shader = LinearGradient(colors: [art.licht.withValues(alpha: 0.2), art.licht.withValues(alpha: 0.05)]).createShader(Rect.fromLTWH(0, 0, breit, h));
+    for (var i = 0; i < 11; i++) {
+      for (final x in [0.0, breit * 0.52]) {
+        canvas.drawRect(Rect.fromLTWH(x, i * hoch * 1.7, breit * 0.48, hoch), farbe);
+      }
+    }
+    canvas.restore();
+  }
+
+  /// Er dreht sich nur, wenn sich im Saal etwas bewegt.
+  void _ventilator(Canvas canvas, Size size) {
+    final w = size.width, h = size.height, lang = math.min(w * 0.5, h * 0.42);
+    final schatten = Paint()..color = const Color(0x38000000);
+    canvas
+      ..save()
+      ..translate(w * 0.62, h * 0.42)
+      ..scale(1, 0.5)
+      ..rotate(0.4 + stand * math.pi / 3)
+      ..drawCircle(Offset.zero, lang * 0.11, schatten);
+    for (var i = 0; i < 4; i++) {
+      canvas
+        ..rotate(math.pi / 2)
+        ..drawPath(Path()..addPolygon([Offset(lang * 0.1, -lang * 0.035), Offset(lang * 0.92, -lang * 0.11), Offset(lang, lang * 0.02), Offset(lang * 0.92, lang * 0.11), Offset(lang * 0.1, lang * 0.05)], true), schatten);
+    }
+    canvas.restore();
+  }
+
+  /// Unten ist die Wand mit dunkler Ölfarbe gestrichen, wie in jedem Amt.
+  void _sockel(Canvas canvas, Size size) {
+    final w = size.width, h = size.height, y = h * 0.7;
+    canvas
+      ..drawRect(Rect.fromLTRB(0, y, w, h), Paint()..color = const Color(0x59101E1B))
+      ..drawRect(Rect.fromLTWH(0, y, w, 3), Paint()..color = art.licht.withValues(alpha: 0.16));
+  }
+
   @override
-  bool shouldRepaint(Gerichtssaal alt) => false;
+  bool shouldRepaint(Gerichtssaal alt) => alt.art != art || alt.stand != stand;
 }
 
 /// Die Vorladung auf dem Tisch der gelösten Akte: amtliches Papier, unten die zwölf Stühle.

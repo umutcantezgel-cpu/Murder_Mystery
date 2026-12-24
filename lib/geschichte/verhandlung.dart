@@ -34,12 +34,15 @@ typedef Vorladung = ({String akte, String nach, String titel, String untertitel,
 /// `tool/verhandlung/bauen.py`). Die Anklage liest halbe Sätze vor; die anderen Hälften stecken in den
 /// Beweisen aus neun Kapiteln.
 class Verhandlung {
-  Verhandlung._({required this.akte, required this.angeklagt, required this.aufrufe, required this.titel, required this.wann, required this.leute, required this.stuehle, required this.mappe, required this.szenen, required this.halbe, required this.zeugen, required this.saetze, required this.urteile});
+  Verhandlung._({required this.akte, required this.angeklagt, required this.saal, required this.aufrufe, required this.titel, required this.wann, required this.leute, required this.stuehle, required this.mappe, required this.szenen, required this.halbe, required this.zeugen, required this.saetze, required this.urteile});
 
   final String akte, titel, wann;
 
   /// Um wen es geht, eine Kennung aus [leute].
   final String angeklagt;
+
+  /// Wie der Saal aussieht ([Saalart]).
+  final String saal;
 
   /// So viele Zeugen darf man aufrufen.
   final int aufrufe;
@@ -97,6 +100,7 @@ class Verhandlung {
     return Verhandlung._(
       akte: akte,
       angeklagt: j['angeklagt'] as String,
+      saal: j['saal'] as String,
       aufrufe: j['aufrufe'] as int,
       titel: _wort(j['titel']),
       wann: _wort(j['wann']),

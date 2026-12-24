@@ -13,5 +13,20 @@
    "Im Januar danach",
    "The following January"
   ]
+ },
+ "siegel": {
+  "nach": "siegel_09",
+  "titel": [
+   "Kairo gegen Clara Winterfeld",
+   "Cairo against Clara Winterfeld"
+  ],
+  "untertitel": [
+   "Zwölf Stühle, ein Komma und ein Konsul, der um vier zum Zug muss.",
+   "Twelve chairs, one comma and a consul who has a train to catch at four."
+  ],
+  "wann": [
+   "Im Mai danach",
+   "The following May"
+  ]
  }
 }
