@@ -1,0 +1,68 @@
+import 'package:flutter/foundation.dart';
+import 'package:mordakte_core/mordakte_core.dart';
+
+import 'scene/static_scene.dart';
+
+/// Hebt den zuletzt gezeigten Ort auf, solange ein Abend läuft: Vorgeschichte, Runde und Rückblende
+/// zeigen dasselbe Haus, jede auf einer eigenen Seite. Ohne das Lager entstünden Böden, Wände und
+/// Möbel jedes Mal neu, und im Browser wartete man jedes Mal einige Sekunden.
+abstract final class Ortslager {
+  static int _offen = 0;
+  static StaticScene? _ort;
+
+  /// Orte, die gerade irgendwo zu sehen sind ([_abdruck]).
+  static final Map<String, int> _gezeigt = {};
+
+  static final _abdruecke = Expando<String>();
+
+  /// Ein Abend beginnt. Zu jedem Aufruf gehört ein [schliesse].
+  static void oeffne() => _offen++;
+
+  /// Liegt gerade ein Ort bereit (Tests)?
+  @visibleForTesting
+  static bool get belegt => _ort != null;
+
+  static void schliesse() {
+    if (--_offen > 0) return;
+    _ort?.dispose();
+    _ort = null;
+  }
+
+  /// Zeigt noch eine andere Seite diesen Ort? Dann ist er gleich zu haben.
+  static bool gleichFrei(ScenarioDef s) => _offen > 0 && _gezeigt.containsKey(_abdruck(s)) && !_passt(s);
+
+  /// Der fertige Ort zu [s], falls er hier liegt, sonst baut ihn [bauen]. Seine Schärfe darf von
+  /// [aufloesung] ein wenig abweichen: Mal steht ein Kopf über der Karte, mal nicht.
+  static StaticScene nimm(ScenarioDef s, double aufloesung, StaticScene Function() bauen) {
+    final StaticScene ort;
+    if (_passt(s) && (_ort!.bogenAufloesung / aufloesung - 1).abs() < 0.2) {
+      ort = _ort!..scenario = s;
+      _ort = null;
+    } else {
+      ort = bauen();
+    }
+    _gezeigt.update(_abdruck(s), (n) => n + 1, ifAbsent: () => 1);
+    return ort;
+  }
+
+  /// Eine Seite ist fertig mit [ort]. Ohne laufenden Abend wird er gleich weggeworfen.
+  static void gib(StaticScene ort) {
+    final wer = _abdruck(ort.scenario), n = (_gezeigt[wer] ?? 1) - 1;
+    n > 0 ? _gezeigt[wer] = n : _gezeigt.remove(wer);
+    if (_offen == 0) return ort.dispose();
+    _ort?.dispose();
+    _ort = ort;
+  }
+
+  static bool _passt(ScenarioDef s) => _ort != null && _abdruck(_ort!.scenario) == _abdruck(s);
+
+  /// Alles, was das Aussehen bestimmt. Suchstellen und Leute gehören nicht dazu: Der Rundgang und
+  /// die Runde kennen verschiedene.
+  static String _abdruck(ScenarioDef s) => _abdruecke[s] ??= [
+    ...s.map.rows,
+    for (final r in s.map.rooms) '${r.id} ${r.x} ${r.y} ${r.w} ${r.h} ${r.floor} ${r.lit} ${r.outdoor}',
+    for (final p in s.map.props) '${p.type} ${p.x} ${p.y} ${p.color} ${p.gestalt}',
+    for (final b in s.map.bauten) '${b.toJson()}',
+    '${s.theme.palette} ${s.theme.weather} ${s.theme.lightning} ${s.theme.backdrop} ${s.theme.dayAmbient} ${s.theme.nightAmbient}',
+  ].join('\n');
+}

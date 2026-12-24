@@ -21,6 +21,7 @@ import '../stil/ruhiger_takt.dart';
 import '../stil/schonung.dart';
 import '../ui/pfade.dart';
 import 'iso_math.dart';
+import 'ortslager.dart';
 import 'scene/belebung.dart';
 import 'scene/becken.dart';
 import 'scene/figure_painter.dart';
@@ -269,6 +270,9 @@ class MordakteGame extends Game with KeyboardEvents {
   /// Treppe hinauf und zurück backt nicht neu. Höchstens [_szenenHalten]
   /// neben der gezeigten, die am längsten nicht gezeigte geht zuerst.
   final Map<String, StaticScene> _szenen = {};
+
+  /// So lange wartet diese Welt schon auf den Ort der vorigen Seite ([Ortslager.gleichFrei]).
+  double? _ortSeit;
   static const _szenenHalten = 2;
 
   /// Dauer der Überblendung nach einem Ebenenwechsel (Sekunden).
@@ -980,12 +984,10 @@ class MordakteGame extends Game with KeyboardEvents {
   void dispose() {
     session.world.removeListener(_merkeSprung);
     _belebung?.dispose();
-    _scene?.dispose();
-    _scene = null;
-    for (final sz in _szenen.values) {
-      sz.dispose();
-    }
+    _szenen.values.forEach(Ortslager.gib);
     _szenen.clear();
+    if (_scene case final ort?) Ortslager.gib(ort);
+    _scene = null;
     _standbild?.dispose();
     _standbild = null;
     _nebelBild?.dispose();
@@ -1332,11 +1334,16 @@ class MordakteGame extends Game with KeyboardEvents {
   /// In Schritten, bei denen Kacheln und Stücke auf ganzen Bildpunkten beginnen.
   double get _stueckAufloesung => Schonung.an ? ((_bogenAufloesung / 1.25).clamp(1.2, 2.6) * Iso.halfH).round() / Iso.halfH : _bogenAufloesung;
 
+  /// So scharf wie Wände und Möbel, auch wenn der Ort von einer anderen Seite kommt ([Ortslager]).
+  Standbild _neuesStandbild(StaticScene ort) => Standbild(ort, Schonung.an ? ort.bogenAufloesung : _stueckAufloesung, fertig: Schonung.an);
+
   void _syncScenario() {
     final s = session.scenario;
     if (s == null) return;
     if (s.id == _scenarioId && (_scene != null || _buildFailed)) return;
     if (wartet && _scene == null) return;
+    // Die vorige Seite blendet noch aus und zeigt denselben Ort. Gleich gibt sie ihn her.
+    if (Schonung.an && _scene == null && Ortslager.gleichFrei(s) && _time - (_ortSeit ??= _time) < 1.5) return;
     final ebenen = session is SzenenEbenen ? (session as SzenenEbenen).ebenenSzenarien : const <String>{};
     final alt = _scene, altId = _scenarioId;
     // Ebenenwechsel: die alte Szene bleibt gebacken, die neue kommt aus dem Speicher.
@@ -1344,18 +1351,23 @@ class MordakteGame extends Game with KeyboardEvents {
     if (wechsel) {
       _szenen[altId] = alt;
       while (_szenen.length > _szenenHalten) {
-        _szenen.remove(_szenen.keys.firstWhere((k) => k != s.id))!.dispose();
+        Ortslager.gib(_szenen.remove(_szenen.keys.firstWhere((k) => k != s.id))!);
       }
-    } else {
-      alt?.dispose();
+    } else if (alt != null) {
+      Ortslager.gib(alt);
     }
     _scene = null;
     _buildFailed = false;
     try {
       final gespeichert = _szenen.remove(s.id);
-      if (gespeichert == null) szenenGebacken++;
+      final ort =
+          gespeichert ??
+          Ortslager.nimm(s, _stueckAufloesung, () {
+            szenenGebacken++;
+            return StaticScene.build(s, bogenAufloesung: _stueckAufloesung);
+          });
       // Türen wie frisch gebacken: Den Stand der Ebene setzt gleich _syncCase.
-      _scene = (gespeichert?..setOpenDoors(const {})) ?? StaticScene.build(s, bogenAufloesung: _stueckAufloesung);
+      _scene = ort..setOpenDoors(const {});
     } catch (e, st) {
       debugPrint('Mordakte: Szene konnte nicht gebaut werden: $e\n$st');
       _scene = null;
@@ -1364,6 +1376,7 @@ class MordakteGame extends Game with KeyboardEvents {
       return;
     }
     _scenarioId = s.id;
+    _ortSeit = null;
     _pal = _scene!.pal;
     _grid = TileGrid(s.map);
     _openDoors = {};
@@ -1375,7 +1388,7 @@ class MordakteGame extends Game with KeyboardEvents {
     _markers = MarkerPainter(_pal, _text);
     _klassenEbene = KlassenEbene(_pal, _text);
     _standbild?.dispose();
-    _standbild = Standbild(_scene!, _stueckAufloesung, fertig: Schonung.an);
+    _standbild = _neuesStandbild(_scene!);
     _lighting?.dispose();
     _lighting = LightingRenderer(_pal);
     _belebung?.dispose();
@@ -2489,7 +2502,7 @@ class MordakteGame extends Game with KeyboardEvents {
       final sonne = _sonne = sonnig ? Morgensonne(scene) : null;
       _fig.farbe = sonne == null ? null : (o) => sonne.scheintAuf(o) ? sonne.figurenfarbe : null;
       _standbild?.dispose();
-      _standbild = Standbild(scene, _stueckAufloesung, fertig: Schonung.an);
+      _standbild = _neuesStandbild(scene);
     }
     final tag = szLicht == null ? phase != Phase.night && phase != Phase.council && phase != Phase.accusation : szLicht.tag;
     final rand = sonnig ? const SzenenUmgebung(mitte: Morgensonne.dunstMitte, rand: Morgensonne.dunstRand) : umg;

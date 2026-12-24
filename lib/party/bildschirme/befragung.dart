@@ -259,6 +259,7 @@ class _VerhoerSzeneState extends State<VerhoerSzene> {
                     container: true,
                     identifier: 'befragung-frage-${k.id}-$i',
                     child: Antwortbalken(
+                      nummer: i + 1,
                       text: k.fragen[i],
                       onTap: () {
                         setState(() => _frisch = true);
