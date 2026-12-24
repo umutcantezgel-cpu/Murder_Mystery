@@ -9644,4 +9644,14 @@ class LEn extends L {
   @override
   String get welt_hilfe_tun_handy =>
       'Tap a person or a round marker to deal with it.';
+
+  @override
+  String welt_hilfe_folgen_pc(String name) {
+    return 'Click on $name to follow at a safe distance.';
+  }
+
+  @override
+  String welt_hilfe_folgen_handy(String name) {
+    return 'Tap $name to follow at a safe distance.';
+  }
 }

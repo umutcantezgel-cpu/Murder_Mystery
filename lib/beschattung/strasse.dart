@@ -200,6 +200,7 @@ class StrassenSpielState extends State<StrassenSpiel> with WidgetsBindingObserve
                             : SzenenRand(oben: rand.top + 72, unten: rand.bottom + 200),
                         umgebung: SzenenUmgebung(mitte: Color.lerp(f.nachtOben, f.schein, 0.1)!, rand: f.grund),
                         ersteSchritte: true,
+                        wem: karte.abschnitt.art == AbschnittArt.folgen ? karte.abschnitt.ziel.name : null,
                         vorhang: MLadevorhang(akte: 'strasse', text: _frei ? L.of(context).beschattung_laedt : null),
                       ),
                     ),

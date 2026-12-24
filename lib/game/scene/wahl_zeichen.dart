@@ -273,6 +273,14 @@ abstract final class WahlZeichen {
           ..lineTo(5.4, 4.6)
           ..close();
         c.drawPath(stufen, Paint()..color = farbe..strokeJoin = StrokeJoin.round);
+      case Handlungsbild.folgen:
+        // Zwei Schuhabdrücke, einer vor dem anderen.
+        final sohle = Paint()..color = farbe;
+        for (final (x, y) in const [(-2.7, 1.5), (2.7, -1.5)]) {
+          c
+            ..drawOval(Rect.fromCenter(center: Offset(x, y - 1.6), width: 3.9, height: 5.4), sohle)
+            ..drawOval(Rect.fromCenter(center: Offset(x, y + 3), width: 3, height: 2.8), sohle);
+        }
     }
     c.restore();
   }

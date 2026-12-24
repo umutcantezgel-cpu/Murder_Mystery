@@ -9686,4 +9686,14 @@ class LDe extends L {
   @override
   String get welt_hilfe_tun_handy =>
       'Tipp auf eine Person oder ein rundes Zeichen, und du kümmerst dich darum.';
+
+  @override
+  String welt_hilfe_folgen_pc(String name) {
+    return 'Klick auf $name, und du gehst mit etwas Abstand hinterher.';
+  }
+
+  @override
+  String welt_hilfe_folgen_handy(String name) {
+    return 'Tipp auf $name, und du gehst mit etwas Abstand hinterher.';
+  }
 }

@@ -8828,5 +8828,9 @@
   "welt_hilfe_tun_pc": "Klick auf eine Person oder ein rundes Zeichen, und du kümmerst dich darum. Stehst du daneben, geht auch:",
   "@welt_hilfe_tun_pc": {"description": "Zweiter Hinweis in der Spielwelt am PC; danach steht die Taste E"},
   "welt_hilfe_tun_handy": "Tipp auf eine Person oder ein rundes Zeichen, und du kümmerst dich darum.",
-  "@welt_hilfe_tun_handy": {"description": "Zweiter Hinweis in der Spielwelt am Handy"}
+  "@welt_hilfe_tun_handy": {"description": "Zweiter Hinweis in der Spielwelt am Handy"},
+  "welt_hilfe_folgen_pc": "Klick auf {name}, und du gehst mit etwas Abstand hinterher.",
+  "@welt_hilfe_folgen_pc": {"description": "Hinweis in einer Beschattung am PC, wie man jemandem folgt", "placeholders": {"name": {"type": "String"}}},
+  "welt_hilfe_folgen_handy": "Tipp auf {name}, und du gehst mit etwas Abstand hinterher.",
+  "@welt_hilfe_folgen_handy": {"description": "Hinweis in einer Beschattung am Handy, wie man jemandem folgt", "placeholders": {"name": {"type": "String"}}}
 }

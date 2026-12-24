@@ -42,6 +42,7 @@ class GameView extends StatefulWidget {
     this.onWahl,
     this.vorhang,
     this.ersteSchritte = false,
+    this.wem,
   });
 
   final GameSession session;
@@ -76,6 +77,9 @@ class GameView extends StatefulWidget {
 
   /// Beim allerersten Mal zeigen, wie man läuft und etwas tut ([ErsteSchritte]).
   final bool ersteSchritte;
+
+  /// Name der Person, der man hier hinterhergehen soll, für den Hinweis dazu.
+  final String? wem;
 
   /// Eigener Fokus der Szene, damit die Seite ihn nach einem Fenster zurückgeben kann.
   final FocusNode? fokus;
@@ -328,8 +332,12 @@ class _GameViewState extends State<GameView> {
                 left: 16,
                 right: 16,
                 top: amPc ? null : math.max(pad.top + 8, widget.sichtRand.oben + 8),
-                bottom: amPc ? _buttonMargin + pad.bottom + 12 : null,
-                child: Center(heightFactor: 1, child: ErsteSchritte(bereit: _game.bereit, gelaufen: _game.gelaufen, gehandelt: _game.gehandelt)),
+                // Darunter bleibt Platz für das, was die Leute sagen.
+                bottom: amPc ? _buttonMargin + pad.bottom + 48 : null,
+                child: Center(
+                  heightFactor: 1,
+                  child: ErsteSchritte(bereit: _game.bereit, gelaufen: _game.gelaufen, gehandelt: _game.gehandelt, gefolgt: _game.gefolgt, ziel: _game.target, wem: widget.wem),
+                ),
               ),
             if (widget.steuerung && amPc)
               Positioned(

@@ -1,0 +1,88 @@
+// Ein Klick auf die Person heißt dranbleiben: Der Detektiv geht ihr von selbst
+// nach, mit Abstand, und hört damit auf, sobald man etwas anderes tut.
+import 'dart:ui';
+
+import 'package:flame/game.dart' show Vector2;
+import 'package:flutter_test/flutter_test.dart';
+import 'package:mordakte/beschattung/karte.dart';
+import 'package:mordakte/game/mordakte_game.dart';
+import 'package:mordakte/game/schleichen.dart';
+import 'package:mordakte_core/mordakte_core.dart' show dist;
+
+import 'hilfe.dart';
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  (StrassenKarte, MordakteGame) spiel() {
+    final a = auftraege().first, s = a.abschnitte.first;
+    final k = StrassenKarte(
+      stadtDaten(wetter: s.wetter ?? a.wetter, zeit: s.zeit ?? a.zeit),
+      a,
+      onEnde: (_) {},
+    );
+    addTearDown(k.dispose);
+    return (k, MordakteGame(session: k)..onGameResize(Vector2(1280, 720)));
+  }
+
+  void lauf(StrassenKarte k, MordakteGame g, double sekunden, [void Function()? jeden]) {
+    for (var t = 0.0; t < sekunden && k.gang.ende == null; t += 1 / 30) {
+      g.update(1 / 30);
+      jeden?.call();
+    }
+  }
+
+  double abstand(StrassenKarte k, MordakteGame g) => dist(k.gang.ziel.x, k.gang.ziel.y, g.eigenePosition.dx, g.eigenePosition.dy);
+
+  test('Ein Klick auf die Person, und man bleibt mit Abstand an ihr dran', () {
+    final (k, g) = spiel();
+    lauf(k, g, 3);
+    expect(k.verfolgung, isNotNull);
+    expect(g.tippen(g.worldToScreen(k.gang.ziel.x, k.gang.ziel.y, 0.8)), isTrue);
+    expect(g.gefolgt.value, isTrue);
+    final start = g.eigenePosition;
+    var naechster = 99.0, weitester = 0.0, gerannt = 0;
+    lauf(k, g, 40, () {
+      final d = abstand(k, g);
+      naechster = d < naechster ? d : naechster;
+      weitester = d > weitester ? d : weitester;
+      if (k.gang.rennt) gerannt++;
+    });
+    printOnFailure('$naechster bis $weitester, gerannt $gerannt');
+    expect((g.eigenePosition - start).distance, greaterThan(6));
+    expect(naechster, greaterThan(2.5));
+    expect(weitester, lessThan(11));
+    expect(k.gang.ende, isNot(SchleichEnde.verloren));
+    // Wer hinterherschlendert, fällt nicht durch Rennen auf.
+    expect(gerannt, lessThan(30));
+  });
+
+  test('Ein Klick auf den Boden beendet das Hinterhergehen', () {
+    final (k, g) = spiel();
+    lauf(k, g, 3);
+    g.tippen(g.worldToScreen(k.gang.ziel.x, k.gang.ziel.y, 0.8));
+    lauf(k, g, 1);
+    final hier = g.eigenePosition;
+    expect(g.tippen(g.worldToScreen(hier.dx, hier.dy)), isTrue);
+    lauf(k, g, 1.5);
+    final dort = g.eigenePosition;
+    lauf(k, g, 2);
+    expect((g.eigenePosition - dort).distance, lessThan(0.05));
+  });
+
+  test('Verliert man sie, zeigt ein Zeichen, wo sie steckt', () {
+    final (k, g) = spiel();
+    // Stehen bleiben, bis sie um die Ecke ist.
+    lauf(k, g, 7.1);
+    for (var i = 0; i < 1200 && k.gang.kalt < 0.1 && k.gang.ende == null; i++) {
+      expect(k.wegzeichen, k.gang.imBlick || k.gang.kalt < 0.06 ? isEmpty : isNotEmpty);
+      g.update(1 / 30);
+    }
+    expect(k.gang.ende, isNull);
+    expect(k.wegzeichen.single.bild.name, 'folgen');
+    g.render(Canvas(PictureRecorder()));
+    expect(g.wegweiser.map((w) => w.id), contains(k.gang.ziel.id));
+    expect(g.tippen(g.wegweiser.first.mitte), isTrue);
+    expect(g.gefolgt.value, isTrue);
+  });
+}

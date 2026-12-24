@@ -18,7 +18,7 @@ export 'strassenszene.dart' show Aufnahme;
 
 /// Die Altstadt während eines Auftrags: Jemand geht seiner Wege, andere auch,
 /// und der Detektiv bleibt dran. Die Regeln stehen in [Beschattung].
-class StrassenKarte extends Strassenszene {
+class StrassenKarte extends Strassenszene implements SzenenVerfolgung {
   StrassenKarte(super.daten, this.auftrag, {this.abschnittNr = 0, this._film = 12, this._umgezogen = false, List<Aufnahme>? aufnahmen, this.onEnde, this.onHinweis})
     : aufnahmen = aufnahmen ?? [] {
     welt = bevoelkere([abschnitt.ziel, ...abschnitt.personen, ..._passanten]);
@@ -96,6 +96,7 @@ class StrassenKarte extends Strassenszene {
       gang.spuleVor(ab);
       _spult = false;
     }
+    _abZeit = gang.zeit;
     final hin = math.atan2(ziel.y - y, ziel.x - x);
     stelleDetektiv(x, y, facing: abschnitt.art == AbschnittArt.folgen ? hin : hin + math.pi);
     gang.blickDetektiv = detektivBlick;
@@ -231,6 +232,23 @@ class StrassenKarte extends Strassenszene {
 
   @override
   List<Offset> get hinterHaeusern => [if (gang.ziel.zuSehen && gang.imBlick) Offset(gang.ziel.x, gang.ziel.y)];
+
+  /// Wer auf die Person klickt, bleibt mit gutem Abstand an ihr dran.
+  @override
+  Verfolgung? get verfolgung {
+    final z = gang.ziel;
+    if (still || abschnitt.art != AbschnittArt.folgen || !z.da || z.imHaus || z.fertig) return null;
+    return (id: z.id, x: z.x, y: z.y, abstand: 7, tempo: z.tempo);
+  }
+
+  /// Zu Beginn zeigt ein Zeichen, um wen es geht, und später, wo sie steckt, sobald man
+  /// sie aus den Augen verliert.
+  @override
+  List<Wegzeichen> get wegzeichen => switch (verfolgung) {
+    final v? when gang.zeit - _abZeit < 7 || !gang.imBlick && gang.kalt > 0.06 => [Wegzeichen(v.id, v.x, v.y, Handlungsbild.folgen)],
+    _ => const [],
+  };
+  double _abZeit = 0;
 
   /// Tarnplätze in der Nähe funkeln, solange man noch keinen nutzt.
   @override

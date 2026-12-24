@@ -16132,6 +16132,18 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Tipp auf eine Person oder ein rundes Zeichen, und du kümmerst dich darum.'**
   String get welt_hilfe_tun_handy;
+
+  /// Hinweis in einer Beschattung am PC, wie man jemandem folgt
+  ///
+  /// In de, this message translates to:
+  /// **'Klick auf {name}, und du gehst mit etwas Abstand hinterher.'**
+  String welt_hilfe_folgen_pc(String name);
+
+  /// Hinweis in einer Beschattung am Handy, wie man jemandem folgt
+  ///
+  /// In de, this message translates to:
+  /// **'Tipp auf {name}, und du gehst mit etwas Abstand hinterher.'**
+  String welt_hilfe_folgen_handy(String name);
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {
