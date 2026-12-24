@@ -382,10 +382,12 @@ class Klang {
     }
 
     if (datei.startsWith('fern_') || datei.startsWith('szene_')) return unawaited(_hole(datei).then(los));
+    // `taste_spieluhr_81` heißt selbst so, `donner2` ist die zweite Fassung von `donner`.
     final m = RegExp(r'^(.*?)(\d*)$').firstMatch(datei)!;
-    if (!geraeuschNamen.containsKey(m[1])) return;
-    unawaited(_geraeusch(m[1]!).then((fassungen) {
-      if (fassungen.isNotEmpty) los(fassungen[((int.tryParse(m[2]!) ?? 1) - 1).clamp(0, fassungen.length - 1)]);
+    final (name, fassung) = geraeuschNamen.containsKey(datei) ? (datei, 1) : (m[1]!, int.tryParse(m[2]!) ?? 1);
+    if (!geraeuschNamen.containsKey(name)) return;
+    unawaited(_geraeusch(name).then((fassungen) {
+      if (fassungen.isNotEmpty) los(fassungen[(fassung - 1).clamp(0, fassungen.length - 1)]);
     }));
   }
 
@@ -438,7 +440,7 @@ class Klang {
   static const _eigeneWelt = {'atmo_studio', 'atmo_garten', 'atmo_wueste', 'atmo_morgen', 'atmo_schneezug', 'atmo_hurrikan'};
 
   /// Was von draußen kommt und im Haus leiser wird.
-  static const _vonDraussen = {'atmo_regen', 'atmo_wind', 'atmo_neon', 'atmo_garten', 'atmo_wueste', 'atmo_morgen', 'atmo_moor', 'atmo_schnee', 'atmo_grabung', 'atmo_pool', 'atmo_nachsturm', 'atmo_sonntag', 'atmo_sandsturm', 'atmo_gartenfest', 'atmo_gartennacht', 'atmo_gartenfrueh', 'atmo_tauwetter', 'atmo_hafen', 'atmo_hafenebbe', 'atmo_hafenabend', 'atmo_burgjuni', 'atmo_burgnacht', 'atmo_freibad', 'atmo_freibadstill', 'atmo_freibadabend'};
+  static const _vonDraussen = {'atmo_regen', 'atmo_wind', 'atmo_neon', 'atmo_garten', 'atmo_wueste', 'atmo_morgen', 'atmo_moor', 'atmo_schnee', 'atmo_grabung', 'atmo_pool', 'atmo_nachsturm', 'atmo_sonntag', 'atmo_sandsturm', 'atmo_gartenfest', 'atmo_gartennacht', 'atmo_gartenfrueh', 'atmo_tauwetter', 'atmo_hafen', 'atmo_hafenebbe', 'atmo_hafenabend', 'atmo_burgjuni', 'atmo_burgnacht', 'atmo_freibad', 'atmo_freibadstill', 'atmo_freibadabend', 'atmo_see', 'atmo_seestill', 'atmo_seefrueh', 'atmo_pensionsgarten'};
 
   double _imHaus = 1;
   double get _atmoLaut => atmosphaere * _unterStimme * (_vonDraussen.contains(_atmoName) ? _imHaus : 1);

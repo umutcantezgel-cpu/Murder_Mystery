@@ -157,6 +157,11 @@ class _SterneState extends AufgabeZustand<Sterne> {
 
   // --- Verbinden -------------------------------------------------------------------
 
+  /// Jede Linie ist ein Ton. Wer die Bilder zeichnet, spielt die Melodie vom See
+  /// (`windstille`), ohne dass es jemand sagt.
+  static const _melodie = [71, 76, 74, 71, 72, 71, 69, 69, 71, 76, 74, 79, 78, 76, 74, 71, 72, 69, 71, 67, 69, 71, 76, 74, 74, 76, 74, 72, 72, 71, 74, 79, 83, 81, 79, 76, 72, 71, 74, 69, 71, 67];
+  int _note = 0;
+
   void _verbinde(int b) {
     final a = _von;
     if (a == null || a == b) return;
@@ -166,7 +171,7 @@ class _SterneState extends AufgabeZustand<Sterne> {
       case SternZug.neu:
         _von = b;
         _tippLinie = -1;
-        Klang.instanz.spiele('taste_spieluhr_69', laut: 0.7, tonhoehe: 1 + _spiel.gezogen.length * 0.12);
+        Klang.instanz.taste(_melodie[_note++ % _melodie.length], art: 'spieluhr', laut: 0.8);
         Haptics.light();
         melde(null);
         if (_spiel.ganz) _bildFertig();
