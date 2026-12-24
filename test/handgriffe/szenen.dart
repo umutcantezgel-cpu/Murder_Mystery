@@ -472,3 +472,22 @@ const sesselSzene = <String, Object?>{
     {'text': 'Sie atmet ein.', 'knopf': 'Ihren Satz beenden'},
   ],
 };
+
+/// Zwei wollen verbunden werden, einer will nur, dass jemand zuhört. Danach ruft man selbst an.
+const schrankSzene = <String, Object?>{
+  'handgriff': 'vermittlung',
+  'id': 'vermittlung',
+  'titel': 'Drei auf einmal',
+  'auftrag': 'Steck jeden dorthin, wo er hinwill.',
+  'leitungen': [
+    {'id': 'crane', 'name': 'Crane', 'ruf': 'Ist der Ofen aus?', 'nach': 'foyer', 'gut': 'Im Foyer atmet jemand auf.'},
+    {'id': 'wren', 'name': 'Wren', 'ruf': 'Geht es ihr gut? Ich warte.'},
+    {'id': 'regie', 'name': 'Regie', 'ruf': 'Deine eigene Schnur.', 'nach': 'gondel'},
+  ],
+  'anschluesse': [
+    {'id': 'studio', 'name': 'Studio', 'falsch': 'Da drin ist alles auf Sendung!'},
+    {'id': 'foyer', 'name': 'Foyer', 'falsch': 'Im Foyer ist sie nicht.'},
+    {'id': 'gondel', 'name': '', 'falsch': ''},
+  ],
+  'kurbel': 'Jetzt die Kurbel.',
+};
