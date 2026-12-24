@@ -22,7 +22,7 @@ import 'zettel.dart';
 
 /// Ein Band zum Beschriften: der dunkle Raum, das Gerät, Poldis Schuhregal und der Zettel.
 class BandSeite extends StatefulWidget {
-  const BandSeite({super.key, required this.kiste, required this.band, required this.titel, this.kennung, this.onGeloest, this.poldi, this.vorweg, this.schluss, this.onWeiter, required this.onZu, this.licht = false});
+  const BandSeite({super.key, required this.kiste, required this.band, required this.titel, this.kennung, this.onGeloest, this.poldi, this.vorweg, this.schluss, this.onWeiter, this.onSchicken, required this.onZu, this.licht = false});
   final Kiste kiste;
   final Band band;
   final String titel;
@@ -40,6 +40,9 @@ class BandSeite extends StatefulWidget {
   /// Was Poldi sagt, wenn die Kiste damit leer ist.
   final Satz? schluss;
   final VoidCallback? onWeiter;
+
+  /// Gibt das gelöste Band an andere weiter, mit den eigenen Sternen.
+  final void Function(BuildContext knopf, int sterne)? onSchicken;
   final VoidCallback onZu;
 
   /// Für Bilder und Proben: gleich bei Licht.
@@ -557,6 +560,8 @@ class _BandSeiteState extends State<BandSeite> with SingleTickerProviderStateMix
           runSpacing: 8,
           children: [
             if (widget.onWeiter != null) MKnopf(key: const ValueKey('ohr-weiter'), text: l.ohr_weiter, icon: Icons.skip_next_rounded, onPressed: widget.onWeiter),
+            if (widget.onSchicken case final schicke?)
+              Builder(builder: (knopf) => MKnopf(key: const ValueKey('ohr-schicken'), text: l.ohr_schicken, icon: Icons.ios_share_rounded, art: MKnopfArt.zweit, onPressed: () => schicke(knopf, _z.sterne))),
             MKnopf(key: const ValueKey('ohr-kisten'), text: l.ohr_kisten, art: MKnopfArt.zweit, onPressed: widget.onZu),
           ],
         ),

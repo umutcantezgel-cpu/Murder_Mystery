@@ -1,0 +1,121 @@
+folge 12 | Donnerstag, 29. Oktober 1959 | Thursday, 29 October 1959
+titel Das Echo ist pünktlich | The Echo Is Punctual
+unter Dreitausend Meter über dem Meer gibt es alles zweimal. Fast alles. | Ten thousand feet above the sea, everything happens twice. Nearly everything.
+tisch kurbel glocke hupe lineal telefon ballon besteck sellerie blech
+heute kurbel | sehr viel Luft | a great deal of air
+heute glocke | eine Kuh. Wirklich. | a cow. Really.
+heute hupe | ein Jagdhorn | a hunting horn
+heute lineal | ein Stein fällt | a falling stone
+heute telefon | das Hüttentelefon | the hut's telephone
+heute ballon | die Seilbahn | the cableway
+heute besteck | Steigeisen | climbing irons
+heute sellerie | altes Brot | old bread
+heute blech | ein Berg dreht sich um | a mountain turning over
+rolle nebel wessely | Herr Nebel, in Pension | Mr Nebel, retired
+rolle fips horn | Fräulein Fips | Miss Fips
+rolle ansage lamprecht | Ansage | Announcer
+rolle alois pichler -2 | Hüttenwirt Alois | Alois, who keeps the hut
+rolle enzian kovacs -1 | Doktor Enzian | Doctor Enzian
+rolle kletter pichler 3 | Graf Kletterberg | Count Kletterberg
+
+> vor
+kovacs: Seit wann hängt da eigentlich niemand seinen Mantel hin? Da steht doch ein Sessel. | Since when does nobody hang his coat there? There is a perfectly good chair.
+ferdl: Der ist besetzt, Frau Kovacs. | That one is taken, Mrs Kovacs.
+kovacs: Da sitzt doch niemand. | But nobody is sitting on it.
+ferdl: Eben. | Exactly.
+brandl: Heute kommt alles zweimal, einmal vom Tisch und einmal vom Berg. Wer macht mir den Berg? | Tonight everything comes twice, once from the table and once from the mountain. Who will do my mountain?
+poldi: Ich steh sowieso grad da. Ich geh auf den Gang hinaus. Von dort klingt alles weit weg. | I happen to be standing here. I'll go out into the corridor. From there everything sounds far away.
+lamprecht: Er macht mit. Bitte sieht jetzt niemand hin. Zehn Sekunden. | He is joining in. Nobody look, please. Ten seconds.
+
+> sendung
+musik fipsauf
+ansage: Hier ist das Funkhaus. Sie hören: Fräulein Fips verreist. Heute: Das Echo ist pünktlich. | This is Broadcasting House. You are listening to Miss Fips Goes Away. Tonight: The Echo Is Punctual.
+ansage: Die Schutzhütte am Großen Zinken. Darüber kommt nur noch der Gipfel, und darüber kommt nichts. | The mountain hut on the Great Zinken. Above it there is only the summit, and above that there is nothing.
+! kurbel an | Luft. Sehr viel davon, und nirgends eine Wand. | Air. A great deal of it, and not a wall in sight.
+! besteck 4 | Steigeisen auf Stein. Vier Schritte. | Climbing irons on rock. Four steps.
+nebel: Fips. Wer hat das Klavier in den Koffer getan? | Fips. Who put the piano in the suitcase?
+fips: Das ist mein Hut, Herr Kommissar. Rufen Sie einmal etwas ins Tal. | That is my hat, Inspector. Do shout something into the valley.
+! glocke | Eine Kuh. Diesmal ist es wirklich eine. | A cow. This time it really is one.
+~ glocke | Die Kuh, vom Berg zurück. Das macht Poldi draußen am Gang. | The cow, sent back by the mountain. Poldi does this one, out in the corridor.
+fips: Hören Sie? Hier kommt alles zurück. | Do you hear? Up here everything comes back.
+nebel: Dann hoffentlich auch mein Atem. | Then I hope my breath will, too.
+! still 3s | Drei Sekunden. Diese Stelle lassen wir frei, wie immer. | Three seconds. We leave this spot free, as always.
+! ballon 3 | Die Materialseilbahn. Sie bringt die Suppe, dreimal quietschen. | The supply cableway. It is bringing the soup, three squeaks.
+alois: Grüß Gott auf der Zinkenhütte! Ich bin der Alois. Wir haben Suppe, Speck und seit heute früh kein Gipfelbuch mehr. | Welcome to the Zinken hut! I'm Alois. We have soup, bacon and, since this morning, no summit book.
+fips: Kein Gipfelbuch? | No summit book?
+enzian: Das Buch, in das sich jeder einträgt, der oben war! Achtzig Jahre alt! Enzian, Doktor der Botanik. Ich wollte nachsehen, wer mir seit elf Jahren das Edelweiß abpflückt. | The book in which everyone signs who has been to the top! Eighty years old! Enzian, doctor of botany. I wanted to find out who has been picking my edelweiss these eleven years.
+alois: Es liegt in einer Kassette oben am Kreuz. Gestern Abend war es noch da. Die Kassette ist noch da. | It lives in a tin box up by the cross. Last night it was still there. The box is still there.
+! blech | Weit drüben dreht sich ein Berg um. | Far across the valley, a mountain turns over.
+~ blech | Und noch einmal, von der anderen Seite. | And once more, from the other side.
+nebel: Was war das? | What was that?
+alois: Der Kleine Zinken. Der schläft schlecht. | The Little Zinken. He is a poor sleeper.
+! lineal | Ein Stein schlägt auf. | A stone hits the rock.
+~ lineal | Und noch einmal, der Berg sagt es nach. | And again, the mountain repeats it.
+fips: Da ist jemand in der Wand. | There is somebody on the rock face.
+kletter: Nur ich, meine Gnädigste! Graf Kletterberg! Ich komme gerade vom Gipfel. Zum elften Mal! Ich gehe jedes Jahr hinauf, bevor die anderen den Kaffee kochen! | Only me, dear lady! Count Kletterberg! Just back from the summit. For the eleventh time! Every year I am up there before the others have put the coffee on!
+nebel: Und das Buch? | And the book?
+kletter: War fort, als ich ankam! Ein Skandal! Ich habe sofort ins Horn geblasen, zum Alarm! Sie müssen es gehört haben! | Gone when I arrived! A scandal! I blew my horn at once, to raise the alarm! You must have heard it! 
+alois: Um sechs in der Früh war das. Ich hab es gehört, und die Frau Doktor auch. | That was at six this morning. I heard it, and so did the doctor.
+fips: Machen wir es noch einmal wie um sechs. Alles still, bitte. Um sechs war Folgendes zu hören. | Let us do six o'clock once more. Quiet, everybody, please. This is what could be heard at six.
+! hupe 2 | Das Horn des Grafen. Zweimal. | The Count's horn. Twice.
+! still 4s | Vier Sekunden. Hier steht im Manuskript nichts, auch nicht für den Gang. | Four seconds. There is nothing in the script here, not even for the corridor.
+alois: Genau so. | Exactly like that.
+enzian: Genau so. Zweimal, und dann war Ruhe. | Exactly like that. Twice, and then silence.
+! kurbel aus | Die Hüttentür geht zu. Drinnen ist die Luft kleiner. | The door of the hut closes. Indoors the air is smaller.
+! sellerie 2 | Jemand beißt in ein Stück Brot, das älter ist als das Buch. | Somebody bites into a piece of bread that is older than the book.
+nebel: Frau Doktor, wo waren Sie um sechs? | Doctor, where were you at six?
+enzian: Auf der Wiese, bei den Kühen. Ich zähle Blüten. Kühe zählen mit. | In the meadow, with the cows. I count blossoms. The cows count along.
+! telefon 1s | Der Hüttenapparat. Ein kurzer Ruf aus dem Tal. | The hut's telephone. One short call from the valley.
+alois: Zinkenhütte. Ja. Nein. Ja. Das Tal fragt, ob wir noch oben sind. | Zinken hut. Yes. No. Yes. The valley wants to know whether we are still up here.
+fips: Herr Graf, in welchem Jahr waren Sie das erste Mal am Gipfel? | Count, in what year did you first reach the summit?
+kletter: Achtundvierzig! Es steht alles im Buch! Leider. | Forty-eight! It is all in the book! Alas.
+! frei | Im Keller der Hütte fällt etwas um. | Something falls over in the cellar of the hut.
+  hupe kletter: Das war nicht mein Horn! Mein Horn liegt im Keller! Ich meine: am Gipfel! | That was not my horn! My horn is in the cellar! I mean: on the summit!
+  glocke alois: Wer hat die Kuh hereingelassen? | Who let the cow in?
+  besteck enzian: Jemand geht mit Steigeisen durch den Keller. Zum Wein. | Somebody is walking through the cellar in climbing irons. Towards the wine.
+  blech nebel: Das kam von unten. Wir sollten höher schlafen. | That came from below. We ought to sleep higher up.
+fips: Danke. Mir ist etwas aufgefallen, was nicht da war. | Thank you. I have noticed something that was not there.
+ansage: Fräulein Fips vermisst ein Geräusch. Vermissen Sie es auch? | Miss Fips is missing a sound. Are you missing it, too?
+
+> frage
+poldi: Ich steh am Gang und mach den Berg. Bei der Kuh hab ich zu tun gehabt. Beim Stein auch. | I am out in the corridor, being the mountain. With the cow I had work to do. With the stone as well.
+frage Wer hat das Gipfelbuch? | Who has the summit book?
+wer alois | Hüttenwirt Alois | Alois
+wer enzian | Doktor Enzian | Doctor Enzian
+wer kletter | Graf Kletterberg | Count Kletterberg
+richtig kletter
+
+> schluss kletter
+fips: Herr Graf. Die Kuh kam zurück. Der Stein kam zurück. Ihr Horn kam nicht zurück. | Count. The cow came back. The stone came back. Your horn did not come back.
+kletter: Vielleicht war der Berg müde! | Perhaps the mountain was tired!
+fips: Auf dem Gipfel hat jedes Geräusch ein Echo. Im Keller nicht. Sie haben um sechs im Keller geblasen, neben dem Wein. | On the summit every sound has an echo. In the cellar there is none. At six you blew your horn in the cellar, next to the wine.
+nebel: Und warum stiehlt man ein Gipfelbuch, Herr Graf? | And why does one steal a summit book, Count?
+enzian: Weil er nicht darin steht! Elf Jahre, und keine einzige Unterschrift! | Because he is not in it! Eleven years, and not one signature!
+kletter: Mir wird auf einem Sessel schwindlig. Es sollte nur niemand nachsehen. | I get dizzy on a chair. I just did not want anyone to look it up.
+fips: Sie sind immerhin bis zur Hütte gekommen. Das schreiben wir hinein. | You did get as far as the hut. We shall write that in.
+! besteck 2 | Er unterschreibt, und seine Steigeisen zittern. | He signs, and his climbing irons tremble.
+
+> schluss alois
+fips: Alois. | Alois.
+alois: Ich brauch kein Buch, Fräulein. Ich kenn jeden, der oben war. Vom Schnarchen. | I don't need a book, miss. I know everyone who's been up there. By their snoring.
+
+> schluss enzian
+fips: Frau Doktor. | Doctor.
+enzian: Ich wollte es lesen, nicht haben! Und mein Edelweiß war es auch wert! | I wanted to read it, not to own it! And my edelweiss was worth it!
+
+> falsch
+nebel: Machen wir es noch einmal wie um sechs. | Let us do six o'clock once more.
+! hupe 2 | Das Horn. Zweimal. | The horn. Twice.
+! still 3s | Und der Berg sagt nichts. | And the mountain says nothing.
+fips: Dieses Horn war nie auf einem Gipfel. Graf Kletterberg! | That horn was never on any summit. Count Kletterberg!
+
+> abspann
+ansage: Das war: Das Echo ist pünktlich. Den Berg spielte heute jemand, der eigentlich nicht mehr mitmacht. | That was The Echo Is Punctual. The part of the mountain was taken by somebody who no longer takes part.
+musik fipsschluss
+
+> nach
+poldi: Das zweite Blatt. „Das Telefon hat im Gebirge geläutet. Und der Berg hat abgehoben.“ | The second sheet. "The telephone rang in the mountains. And the mountain picked it up."
+wessely: Das ist besser als alles, was ich in Klagenfurt gespielt habe. | That is better than anything I ever played in Klagenfurt.
+horn: War sie gern in den Bergen? | Did she like the mountains?
+poldi: Am Kahlenberg waren wir. Mit der Straßenbahn. Sie hat hinuntergerufen, und es ist nichts zurückgekommen. Da hat sie gesagt: Der muss erst nachdenken. | We went up the Kahlenberg. By tram. She shouted down, and nothing came back. So she said: he has to think about it first.
+poldi: Heute hab ich ihr geantwortet. Vom Gang aus. | Tonight I gave her the answer. From the corridor.

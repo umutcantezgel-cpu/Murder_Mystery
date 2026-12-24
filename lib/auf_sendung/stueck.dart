@@ -57,12 +57,15 @@ enum Einsatzart {
 
 /// Was rot im Manuskript steht.
 class Einsatzzeile extends Zeile {
-  const Einsatzzeile(this.art, this.text, {this.ding = '', this.mal = 1, this.dauer = Duration.zero, this.antworten = const {}, this.vonAlleine = false});
+  const Einsatzzeile(this.art, this.text, {this.ding = '', this.mal = 1, this.dauer = Duration.zero, this.takt = const [], this.antworten = const {}, this.vonAlleine = false});
   final Einsatzart art;
   final Satz text;
   final String ding;
   final int mal;
   final Duration dauer;
+
+  /// Die Abstände zwischen den Schlägen in Zehntelsekunden, wenn ein Takt nachzumachen ist; sonst leer.
+  final List<int> takt;
 
   /// Bei `frei`: was wer zu welchem Ding sagt.
   final Map<String, Rede> antworten;
@@ -72,12 +75,15 @@ class Einsatzzeile extends Zeile {
 }
 
 class Folge {
-  const Folge({required this.nr, required this.datum, required this.titel, required this.unter, required this.tisch, required this.rollen, required this.teile, required this.schluesse, required this.frage, required this.verdacht, required this.richtig});
+  const Folge({required this.nr, required this.datum, required this.titel, required this.unter, required this.tisch, required this.rollen, required this.teile, required this.schluesse, required this.frage, required this.verdacht, required this.richtig, this.heute = const {}});
   final int nr;
   final Satz datum, titel, unter, frage;
 
   /// Was auf dem Tisch liegt, von links nach rechts.
   final List<String> tisch;
+
+  /// Wonach die Dinge in dieser Folge klingen, wenn nicht wie sonst.
+  final Map<String, Satz> heute;
   final Map<String, Rolle> rollen;
 
   /// `vor`, `sendung`, `frage`, `falsch`, `abspann`, `nach`.
@@ -86,8 +92,14 @@ class Folge {
   final List<(String, Satz)> verdacht;
   final String richtig;
 
-  /// Eine aus „Nebel in drei Minuten“ (`kurzkrimi.dart`), keine der zehn großen.
+  /// Eine aus „Nebel in drei Minuten“ (`kurzkrimi.dart`), keine der zwanzig großen.
   bool get kurz => nr > Programm.anzahl;
+
+  /// „Fräulein Fips verreist“: Nichts klingt mehr wie gelernt.
+  bool get zweite => !kurz && nr > Programm.staffel;
+
+  /// Neben der Tür sitzt Leni und strickt. Seit dem April 1959 ist ihr Sessel frei.
+  bool get mitLeni => nr < Programm.staffel || kurz;
 
   String get id => kurz ? 'kurz.$nr' : 'sendung.${nr.toString().padLeft(2, '0')}';
 
@@ -112,11 +124,13 @@ class Folge {
 typedef Stegreif = ({String ding, Rede rede});
 
 class Ensemble {
-  const Ensemble(this.stimmen, this.falsch, this.fehlt, this.zuviel, this.abbruch);
+  const Ensemble(this.stimmen, this.falsch, this.fehlt, this.zuviel, this.abbruch, [this.takt = const []]);
   final Map<String, Stimme> stimmen;
-  final List<Stegreif> falsch, fehlt, zuviel, abbruch;
 
-  Iterable<Rede> get reden => [...falsch, ...fehlt, ...zuviel, ...abbruch].map((s) => s.rede);
+  /// [takt]: wenn ein Takt nicht stimmt.
+  final List<Stegreif> falsch, fehlt, zuviel, abbruch, takt;
+
+  Iterable<Rede> get reden => [...falsch, ...fehlt, ...zuviel, ...abbruch, ...takt].map((s) => s.rede);
 }
 
 /// Ein Ding vom Tisch: was es ist, und was man hört.
@@ -127,20 +141,30 @@ typedef Brief = ({String wann, Satz text, Satz von});
 
 /// Alle Folgen und wer darin spricht, aus `content/auf_sendung/` (Aufbau: siehe dort `LIESMICH.md`).
 class Programm {
-  const Programm(this.ensemble, this.dinge, this.post, this.folgen);
+  const Programm(this.ensemble, this.unterwegs, this.dinge, this.post, this.folgen);
   final Ensemble ensemble;
+
+  /// Dieselben Leute in der zweiten Staffel: Sie sagen anderes, wenn etwas danebengeht.
+  final Ensemble unterwegs;
   final Map<String, Dingname> dinge;
   final List<Brief> post;
   final List<Folge> folgen;
 
-  static const anzahl = 10;
+  /// Alle Folgen, und so viele davon mit Kommissar Nebel im Dienst.
+  static const anzahl = 20, staffel = 10;
+
+  Ensemble fuer(Folge f) => f.zweite ? unterwegs : ensemble;
+
+  /// Was auf dem Tisch liegt und wonach es heute klingt.
+  Map<String, Dingname> dingeFuer(Folge f) => f.heute.isEmpty ? dinge : {...dinge, for (final MapEntry(:key, :value) in f.heute.entries) key: (ist: dinge[key]!.ist, klingt: value)};
+
   static Future<Programm>? _alles;
 
   static Future<Programm> laden([AssetBundle? bundle]) => _alles ??= () async {
         final b = bundle ?? rootBundle;
         Future<String> hol(String n) => b.loadString('content/auf_sendung/$n.txt');
         final texte = await Future.wait([hol('besetzung'), hol('dinge'), hol('post'), for (var i = 1; i <= anzahl; i++) hol(i.toString().padLeft(2, '0'))]);
-        return Programm(liesEnsemble(texte[0]), liesDinge(texte[1]), liesPost(texte[2]), [for (final t in texte.skip(3)) liesFolge(t)]);
+        return Programm(liesEnsemble(texte[0]), liesEnsemble(texte[0], staffel: '2'), liesDinge(texte[1]), liesPost(texte[2]), [for (final t in texte.skip(3)) liesFolge(t)]);
       }();
 
   static Iterable<String> zeilen(String text) => const LineSplitter().convert(text).where((z) => z.trim().isNotEmpty && !z.startsWith('//'));
@@ -161,26 +185,28 @@ class Programm {
           if (z.split(' | ') case [final wann, final a, final b, final c, final d]) (wann: wann.split(' ')[1], text: Satz(a, b), von: Satz(c, d)),
       ];
 
-  static Ensemble liesEnsemble(String text) {
+  /// [staffel] steht hinter dem Namen der Sammlung (`falsch2`), für die erste nichts.
+  static Ensemble liesEnsemble(String text, {String staffel = ''}) {
     final stimmen = <String, Stimme>{};
-    final becken = <String, List<Stegreif>>{for (final n in ['falsch', 'fehlt', 'zuviel', 'abbruch']) n: []};
+    final becken = <String, List<Stegreif>>{for (final n in ['falsch', 'fehlt', 'zuviel', 'abbruch', 'takt']) '$n$staffel': []};
     for (final z in zeilen(text)) {
       final w = z.split(' ');
       if (w.first == 'stimme') {
         final t = z.split(' | ');
         stimmen[w[1]] = Stimme(w[1], Satz(t[1], t[2]), Satz(t[3], t[4]));
       } else {
-        becken[w.first]!.add((ding: w[1], rede: rede(w.skip(2).join(' '))));
+        becken[w.first]?.add((ding: w[1], rede: rede(w.skip(2).join(' '))));
       }
     }
-    return Ensemble(stimmen, becken['falsch']!, becken['fehlt']!, becken['zuviel']!, becken['abbruch']!);
+    if (becken.values.toList() case [final a, final b, final c, final d, final e]) return Ensemble(stimmen, a, b, c, d, e);
+    throw StateError('Besetzung');
   }
 
   static Folge liesFolge(String text) {
     var nr = 0;
     Satz datum = Satz.leer, titel = Satz.leer, unter = Satz.leer, frage = Satz.leer;
     var tisch = const <String>[], richtig = '';
-    final rollen = <String, Rolle>{}, teile = <String, List<Zeile>>{}, schluesse = <String, List<Zeile>>{}, verdacht = <(String, Satz)>[];
+    final heute = <String, Satz>{}, rollen = <String, Rolle>{}, teile = <String, List<Zeile>>{}, schluesse = <String, List<Zeile>>{}, verdacht = <(String, Satz)>[];
     List<Zeile>? teil;
     for (final z in zeilen(text)) {
       final w = z.trim().split(' '), rest = z.trim().substring(w.first.length).trim();
@@ -200,6 +226,8 @@ class Programm {
           unter = Satz.lies(rest);
         case 'tisch':
           tisch = w.skip(1).toList();
+        case 'heute':
+          heute[w[1]] = Satz.lies(rest.substring(w[1].length + 3));
         case 'rolle':
           final t = z.split(' | ');
           rollen[w[1]] = Rolle(w[1], w[2], Satz(t[1], t[2]));
@@ -219,10 +247,10 @@ class Programm {
           teil!.add(rede(z));
       }
     }
-    return Folge(nr: nr, datum: datum, titel: titel, unter: unter, tisch: tisch, rollen: rollen, teile: teile, schluesse: schluesse, frage: frage, verdacht: verdacht, richtig: richtig);
+    return Folge(nr: nr, datum: datum, titel: titel, unter: unter, tisch: tisch, rollen: rollen, teile: teile, schluesse: schluesse, frage: frage, verdacht: verdacht, richtig: richtig, heute: heute);
   }
 
-  /// `kokos 6 | …`, `erbsen an | …`, `telefon 2s | …`, `still 4s | …`, `frei | …`
+  /// `kokos 6 | …`, `erbsen an | …`, `telefon 2s | …`, `still 4s | …`, `frei | …`, `hupe 3 takt 3-8 | …`
   static Einsatzzeile einsatz(String s, {bool vonAlleine = false}) {
     final i = s.indexOf(' | '), w = s.substring(0, i).split(' '), text = Satz.lies(s.substring(i + 3));
     final wie = w.length > 1 ? w[1] : '1';
@@ -232,6 +260,7 @@ class Programm {
       final d = Duration(seconds: int.parse(wie.substring(0, wie.length - 1)));
       return w.first == 'still' ? Einsatzzeile(Einsatzart.still, text, dauer: d) : Einsatzzeile(Einsatzart.halten, text, ding: w.first, dauer: d, vonAlleine: vonAlleine);
     }
-    return Einsatzzeile(Einsatzart.mal, text, ding: w.first, mal: int.parse(wie), vonAlleine: vonAlleine);
+    final takt = w.length > 3 && w[2] == 'takt' ? [for (final x in w[3].split('-')) int.parse(x)] : const <int>[];
+    return Einsatzzeile(Einsatzart.mal, text, ding: w.first, mal: int.parse(wie), takt: takt, vonAlleine: vonAlleine);
   }
 }

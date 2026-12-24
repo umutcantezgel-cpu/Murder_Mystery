@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 import '../app/router.dart';
+import '../detektei/schreibtisch.dart' show GanzeWorte;
 import '../ermittlung/bausteine.dart' show ZuKnopf;
 import '../klang/klang.dart';
 import '../l10n/lookup.dart';
@@ -14,10 +15,12 @@ import '../ohrenzeuge/band.dart' show Satz;
 import '../puppenhaus/knobel_seite.dart' show Sterne;
 import '../puppenhaus/tage.dart';
 import '../stil/stil.dart';
+import 'bandpost.dart';
 import 'bausteine.dart';
 import 'ding_bild.dart';
 import 'kurzkrimi.dart';
 import 'kurzplan.dart';
+import 'regie.dart';
 import 'runde.dart';
 import 'schreib_seite.dart';
 import 'sendung_seite.dart';
@@ -27,13 +30,16 @@ import 'uebung_seite.dart';
 
 /// Auf Sendung (Route `/auf-sendung`): zehn Live-Hörspiele, eines nach dem anderen.
 class AufSendungSeite extends StatefulWidget {
-  const AufSendungSeite({super.key, this.los = false, this.fall, this.von, required this.zurueck});
+  const AufSendungSeite({super.key, this.los = false, this.fall, this.band, this.von, required this.zurueck});
 
   /// Gleich in die nächste Folge, die noch nicht gelaufen ist.
   final bool los;
 
   /// Ein Fall, den jemand geschrieben und geschickt hat ([Kurzplan.code]), und wer.
   final String? fall, von;
+
+  /// Ein Mitschnitt, den jemand geschickt hat ([Bandpost.code]).
+  final String? band;
   final String zurueck;
 
   @override
@@ -48,6 +54,9 @@ class _AufSendungSeiteState extends State<AufSendungSeite> {
   /// Die kurze Folge, die gerade läuft.
   Folge? _kurz;
   int? _offen;
+
+  /// Der geschickte Mitschnitt, der gerade läuft.
+  (Folge, List<Tonstelle>)? _band;
   bool _uebt = false, _schreibt = false;
 
   /// Wie viele an diesem Gerät am Tisch stehen.
@@ -68,23 +77,65 @@ class _AufSendungSeiteState extends State<AufSendungSeite> {
       _kurzbuch = k;
       if (widget.los) _offen = _naechste(p, context.read<MetaStore>().sendungen);
       if (widget.fall case final code?) _spieleFall(Kurzplan.ausText(code, k), von: widget.von);
+      if (widget.band case final code?) _spieleBand(code);
     });
+    if (widget.band != null && _band == null) WidgetsBinding.instance.addPostFrameCallback((_) => mounted ? unawaited(_bandFremd()) : null);
     if (widget.fall != null && _kurz == null) WidgetsBinding.instance.addPostFrameCallback((_) => mounted ? unawaited(_frageCode(widget.fall)) : null);
+  }
+
+  /// Der Name kommt aus einem Link: kurz und in einer Zeile.
+  static String _name(String? von) => (von ?? '').replaceAll(RegExp(r'\s+'), ' ').trim().characters.take(20).toString();
+
+  void _spieleBand(String code) {
+    final p = _programm!, nr = Bandpost.nummer(code);
+    if (nr == null || nr < 1) return;
+    try {
+      final f = nr <= Programm.anzahl ? p.folgen[nr - 1] : _kurzbuch!.folge(nr);
+      if (Bandpost.lies(code, f, p.fuer(f)) case final band?) _band = (f, band);
+    } catch (_) {
+      // Eine Nummer, zu der es keinen Fall gibt.
+    }
+  }
+
+  Future<void> _bandFremd() => showDialog<void>(
+        context: context,
+        builder: (context) {
+          final l = L.of(context);
+          return MKarteikartenDialog(
+            titel: l.send_band_fremd,
+            text: l.send_band_fremd_text,
+            aktionen: [MKnopf(text: l.send_weiter, onPressed: () => Navigator.of(context).pop())],
+          );
+        },
+      );
+
+  /// Wer ein Band gehört hat, will es selbst versuchen: dieselbe Folge, wenn sie schon offen ist, sonst die nächste.
+  void _nachBand(Folge f) {
+    final p = _programm!, da = context.read<MetaStore>().sendungen, n = _naechste(p, da);
+    Klang.instanz.spiele('bandtaste');
+    setState(() {
+      _band = null;
+      if (f.kurz) {
+        _kurz = f;
+      } else {
+        _offen = da.containsKey(f.id) || n == null ? f.nr - 1 : n;
+      }
+    });
   }
 
   void _spieleFall(Kurzplan? p, {String? von}) {
     if (p == null) return;
-    // Der Name kommt aus einem Link: kurz und in einer Zeile.
-    final wer = (von ?? '').replaceAll(RegExp(r'\s+'), ' ').trim().characters.take(20).toString();
+    final wer = _name(von);
     _kurz = _kurzbuch!.folge(p.nummer, unter: wer.isEmpty ? Satz.leer : Satz(lookupL(const Locale('de')).send_fall_von(wer), lookupL(const Locale('en')).send_fall_von(wer)));
   }
 
   /// Fragt nach dem Code eines geschickten Falls; [schon] war keiner.
   Future<void> _frageCode([String? schon]) async {
-    final p = await showDialog<Kurzplan>(context: context, builder: (_) => _CodeDialog(buch: _kurzbuch!, schon: schon));
+    final p = await showDialog<Object>(context: context, builder: (_) => _CodeDialog(buch: _kurzbuch!, schon: schon));
     if (p == null || !mounted) return;
     Klang.instanz.spiele('bandtaste');
-    setState(() => _spieleFall(p));
+    setState(() => p is Kurzplan ? _spieleFall(p) : _spieleBand('$p'));
+    if (p is String && _band == null) await _bandFremd();
   }
 
   void _schreibe(bool an) {
@@ -116,6 +167,18 @@ class _AufSendungSeiteState extends State<AufSendungSeite> {
   Widget _inhalt(BuildContext context) {
     final p = _programm;
     if (p == null) return Scaffold(backgroundColor: MFarben.von(context).grund, body: const SizedBox.expand());
+    if (_band case (final f, final band)?) {
+      final wer = _name(widget.von), l = L.of(context);
+      return SendungSeite(
+        key: const ValueKey('band'),
+        programm: p,
+        folge: f,
+        marke: wer.isEmpty ? l.send_band : l.send_band_von(wer),
+        neu: () => Bandsendung(f, p.fuer(f), Sprecher([f.band, 'sendung_stegreif']), band, dinge: p.dingeFuer(f)),
+        ende: (context, nochmal) => _Bandende(folge: f, von: wer, onSelbst: () => _nachBand(f), onNochmal: nochmal, onZu: () => setState(() => _band = null)),
+        onZu: () => setState(() => _band = null),
+      );
+    }
     if (_offen case final i?) {
       return SendungSeite(
         key: ValueKey(p.folgen[i].id),
@@ -154,6 +217,24 @@ class _AufSendungSeiteState extends State<AufSendungSeite> {
   Widget _uebersicht(BuildContext context, Programm p) {
     final l = L.of(context), s = MSchrift.von(context), f = MFarben.von(context), meta = context.watch<MetaStore>();
     final breit = MRahmen.doppelseite(context), rand = MediaQuery.paddingOf(context), da = meta.sendungen, naechste = _naechste(p, da);
+    // Die zweite Staffel steht oben, sobald sie läuft; vorher verrät das Heft nur, dass es sie gibt.
+    final zweite = da.containsKey(p.folgen[Programm.staffel - 1].id);
+    Widget folgen(int ab, int bis) => LayoutBuilder(
+          builder: (context, box) {
+            final spalten = box.maxWidth >= 860 ? 2 : 1, b = (box.maxWidth - (spalten - 1) * 24) / spalten;
+            return Wrap(
+              spacing: 24,
+              runSpacing: breit ? 20 : 12,
+              children: [
+                for (var i = ab; i < bis; i++)
+                  SizedBox(
+                    width: b,
+                    child: _Folgenkarte(folge: p.folgen[i], dinge: p.dinge, sterne: da[p.folgen[i].id], breit: breit, dran: i == naechste, onTap: i == 0 || da.containsKey(p.folgen[i].id) || da.containsKey(p.folgen[i - 1].id) ? () => _oeffne(i) : null),
+                  ),
+              ],
+            );
+          },
+        );
     final kopf = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -242,22 +323,11 @@ class _AufSendungSeiteState extends State<AufSendungSeite> {
                       IntrinsicHeight(child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, spacing: 24, children: [Expanded(child: uebung), Expanded(child: schreiben)]))
                     else ...[schreiben, const SizedBox(height: 12), uebung],
                     SizedBox(height: breit ? 20 : 12),
-                    LayoutBuilder(
-                      builder: (context, box) {
-                        final spalten = box.maxWidth >= 860 ? 2 : 1, b = (box.maxWidth - (spalten - 1) * 24) / spalten;
-                        return Wrap(
-                          spacing: 24,
-                          runSpacing: breit ? 20 : 12,
-                          children: [
-                            for (final (i, x) in p.folgen.indexed)
-                              SizedBox(
-                                width: b,
-                                child: _Folgenkarte(folge: x, dinge: p.dinge, sterne: da[x.id], breit: breit, dran: i == naechste, onTap: i == 0 || da.containsKey(x.id) || da.containsKey(p.folgen[i - 1].id) ? () => _oeffne(i) : null),
-                              ),
-                          ],
-                        );
-                      },
-                    ),
+                    if (zweite) ...[_Staffelkopf(breit: breit, offen: true), SizedBox(height: breit ? 14 : 8), folgen(Programm.staffel, p.folgen.length), SizedBox(height: breit ? 34 : 22)],
+                    if (zweite) Semantics(header: true, child: Text(l.send_staffel1, style: s.ueberschrift.copyWith(fontSize: breit ? 40 : 28, height: 1.1))),
+                    if (zweite) SizedBox(height: breit ? 14 : 8),
+                    folgen(0, Programm.staffel),
+                    if (!zweite) ...[SizedBox(height: breit ? 34 : 22), _Staffelkopf(breit: breit, offen: false)],
                   ],
                 ),
               ),
@@ -404,6 +474,48 @@ class _Karte extends StatelessWidget {
 }
 
 /// Nimmt den Code eines geschickten Falls oder gleich den ganzen Link.
+/// Nach einem geschickten Mitschnitt: Jetzt du.
+class _Bandende extends StatelessWidget {
+  const _Bandende({required this.folge, required this.von, required this.onSelbst, required this.onNochmal, required this.onZu});
+  final Folge folge;
+  final String von;
+  final VoidCallback onSelbst, onNochmal, onZu;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = L.of(context), s = MSchrift.von(context), f = MFarben.von(context), breit = MRahmen.doppelseite(context);
+    return Center(
+      child: SingleChildScrollView(
+        padding: EdgeInsets.all(breit ? 32 : 18),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 720),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Wrap(spacing: 10, children: [for (final d in folge.tisch.take(breit ? 7 : 5)) DingBild(d, groesse: breit ? 76 : 52)]),
+              const SizedBox(height: 16),
+              Text(von.isEmpty ? folge.titel.text : '${folge.titel.text}, ${l.send_band_von(von)}', style: s.marke.copyWith(fontSize: breit ? 19 : 16, color: f.akzentHell)),
+              Semantics(header: true, child: GanzeWorte(l.send_band_ende, style: s.ueberschrift.copyWith(fontSize: breit ? 60 : 38, height: 1.05))),
+              const SizedBox(height: 10),
+              Text(l.send_band_ende_text, style: s.text.copyWith(fontSize: breit ? 21 : 17.5, height: 1.34)),
+              const SizedBox(height: 22),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  MKnopf(key: const ValueKey('band-selbst'), text: l.send_band_selbst, icon: Icons.mic_rounded, onPressed: onSelbst),
+                  MKnopf(key: const ValueKey('band-nochmal'), text: l.send_band_nochmal, art: MKnopfArt.zweit, icon: Icons.replay_rounded, onPressed: onNochmal),
+                  MKnopf(text: l.send_alle, art: MKnopfArt.leise, onPressed: onZu),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 class _CodeDialog extends StatefulWidget {
   const _CodeDialog({required this.buch, this.schon});
   final Kurzbuch buch;
@@ -424,7 +536,8 @@ class _CodeDialogState extends State<_CodeDialog> {
   }
 
   void _los() {
-    final p = Kurzplan.ausText(_feld.text, widget.buch);
+    // Auch der Link zu einem Mitschnitt darf hier hinein.
+    final Object? p = Bandpost.ausText(_feld.text) ?? Kurzplan.ausText(_feld.text, widget.buch);
     p == null ? setState(() => _falsch = true) : Navigator.of(context).pop(p);
   }
 
@@ -453,6 +566,44 @@ class _CodeDialogState extends State<_CodeDialog> {
         MKnopf(text: l.common_back, art: MKnopfArt.leise, onPressed: () => Navigator.of(context).pop()),
         MKnopf(key: const ValueKey('fall-los'), text: l.send_fall_los, icon: Icons.mic_rounded, onPressed: _los),
       ],
+    );
+  }
+}
+
+/// Die Überschrift der zweiten Staffel im Programmheft: Fräulein Fips mit Hut und Koffern.
+class _Staffelkopf extends StatelessWidget {
+  const _Staffelkopf({required this.breit, required this.offen});
+  final bool breit, offen;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = L.of(context), s = MSchrift.von(context), f = MFarben.von(context);
+    return MTafelGrund(
+      child: Padding(
+        padding: EdgeInsets.all(breit ? 22 : 14),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Semantics(header: true, child: Text(l.send_staffel2, style: s.ueberschrift.copyWith(fontSize: breit ? 40 : 28, height: 1.1))),
+                  const SizedBox(height: 2),
+                  Text(l.send_staffel2_unter, style: s.text.copyWith(fontSize: breit ? 20 : 16.5, height: 1.25, color: f.akzentHell)),
+                  const SizedBox(height: 8),
+                  ConstrainedBox(constraints: const BoxConstraints(maxWidth: 800), child: Text(l.send_staffel2_text, style: s.text.copyWith(fontSize: breit ? 19 : 16, height: 1.32))),
+                  if (!offen) Padding(padding: const EdgeInsets.only(top: 8), child: Text(l.send_staffel2_zu, style: s.leise.copyWith(fontSize: breit ? 18 : 15.5, height: 1.28))),
+                ],
+              ),
+            ),
+            if (breit) ...[
+              const SizedBox(width: 18),
+              for (final d in const ['kokos', 'blech', 'saege']) Padding(padding: const EdgeInsets.only(left: 6), child: DingBild(d, groesse: 84)),
+            ],
+          ],
+        ),
+      ),
     );
   }
 }

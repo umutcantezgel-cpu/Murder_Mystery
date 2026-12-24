@@ -23,6 +23,51 @@ enum Griffart { griff, an, los, still }
 
 typedef Griff = ({String ding, Griffart art, int ms});
 
+/// Etwas, das auf dem Band zu hören ist. Es klingt beim Abspielen wie in der Sendung, auch an einem anderen Gerät.
+sealed class Ton {
+  const Ton();
+
+  void spiel(Tisch tisch);
+}
+
+/// Ein Griff nach [ding], in einer seiner Fassungen.
+class Griffton extends Ton {
+  const Griffton(this.ding, this.fassung);
+  final String ding;
+  final int fassung;
+
+  @override
+  void spiel(Tisch tisch) => Klang.instanz.bandKlang(Dinge.dateien(ding)[fassung], laut: Dinge.laut(ding), lage: tisch.lage(ding));
+}
+
+/// Was ab jetzt läuft und wie: Kraft in Zwanzigsteln, Höhe (nur bei der Säge) in Fünfzigsteln.
+class Laufton extends Ton {
+  const Laufton(this.stand);
+  final Map<String, (int kraft, int hoehe)> stand;
+
+  @override
+  void spiel(Tisch tisch) => Klang.instanz.dauertoene({for (final MapEntry(key: id, value: (kraft, hoehe)) in stand.entries) Dinge.schleife(id): Dinge.lauf(id, kraft / 20, hoehe / 50)});
+}
+
+/// Leni lacht.
+class Lachton extends Ton {
+  const Lachton(this.fassung, {this.laut = false});
+  final int fassung;
+  final bool laut;
+
+  @override
+  void spiel(Tisch tisch) => Klang.instanz.bandKlang('eigen_kicher$fassung', lage: 0.75, laut: laut ? 1.3 : 1);
+}
+
+/// Musik ([name] wie in [Einspiel]) oder die Handtasche.
+class Einspielton extends Ton {
+  const Einspielton(this.name);
+  final String name;
+
+  @override
+  void spiel(Tisch tisch) => name == 'handtasche' ? Klang.instanz.bandKlang('tisch_tasche', lage: 0.8, laut: 1.3) : Klang.instanz.stich('stich_$name', weichen: 0);
+}
+
 /// Alles, was auf dem Tisch liegen kann, und wie es klingt.
 abstract final class Dinge {
   static const _tipp = {
@@ -66,6 +111,17 @@ abstract final class Dinge {
 
   static double laut(String id) => _laut[id] ?? 1;
 
+  /// Wie eine Schleife bei der Kraft [r] (0..1) klingt; [hoehe] zählt nur bei der Säge.
+  static ({double laut, double tonhoehe}) lauf(String id, double r, double hoehe) => switch (id) {
+        'kurbel' => (laut: 0.35 + 0.65 * r, tonhoehe: 0.72 + 0.5 * r),
+        'muehle' => (laut: 0.5 + 0.5 * r, tonhoehe: 0.66 + 0.44 * r),
+        'bretter' => (laut: 0.45 + 0.55 * r, tonhoehe: 0.7 + 0.36 * r),
+        'wecker' => (laut: 0.7 + 0.3 * r, tonhoehe: 1),
+        'saege' => (laut: 0.9, tonhoehe: hoehe),
+        'telefon' => (laut: 0.9, tonhoehe: 1),
+        _ => (laut: 0.35 + 0.65 * math.sqrt(r), tonhoehe: 0.94 + 0.08 * r),
+      };
+
   /// So lange klingt ein Griff nach, bis jemand etwas dazu sagt.
   static int nachMs(String id) => switch (id) {
         'blech' => 1300,
@@ -99,7 +155,7 @@ class Tisch {
   void Function(String id, int was, double y)? zeuge;
 
   /// Schreibt mit, was klingt, für den Mitschnitt.
-  void Function(void Function())? schreibe;
+  void Function(Ton)? schreibe;
 
   /// Wie sehr etwas gerade läuft (0..1). Bei gedrückten Dingen 1, solange die Hand darauf liegt.
   final Map<String, ValueNotifier<double>> kraft = {};
@@ -124,10 +180,26 @@ class Tisch {
   /// Links auf dem Tisch ist auch links im Kopfhörer.
   double lage(String id) => dinge.length < 2 ? 0 : 0.7 * (2 * dinge.indexOf(id) / (dinge.length - 1) - 1);
 
-  void _spiel(void Function() was) {
+  void _spiel(Ton ton) {
     if (stumm) return;
-    was();
-    schreibe?.call(was);
+    ton.spiel(this);
+    schreibe?.call(ton);
+  }
+
+  /// Rührt den Tisch so, wie [ton] auf dem Band klingt, ohne selbst zu klingen.
+  void zeige(Ton ton) {
+    switch (ton) {
+      case Griffton(:final ding):
+        griffe[ding]?.value++;
+      case Laufton(:final stand):
+        for (final id in dinge) {
+          final soll = (stand[id]?.$1 ?? 0) / 20, k = kraft[id]!;
+          if (k.value == 0 && soll > 0) griffe[id]!.value++;
+          k.value = soll;
+        }
+      case Lachton() || Einspielton():
+        break;
+    }
   }
 
   /// Die Hand geht hinunter.
@@ -154,15 +226,19 @@ class Tisch {
     }
   }
 
-  /// Ein einzelner Klang, ohne dass es als Griff zählt.
-  void klopf(String id) {
+  /// Ein einzelner Klang, ohne dass es als Griff zählt. [vor]: nur im Kopfhörer, leiser und nicht auf dem Band.
+  void klopf(String id, {bool vor = false}) {
     zeuge?.call(id, 3, 0);
-    _klopf(id);
+    _klopf(id, vor: vor);
   }
 
-  void _klopf(String id) {
-    final d = Dinge.dateien(id), n = _fassung[id] = ((_fassung[id] ?? -1) + 1) % d.length, l = lage(id);
-    _spiel(() => Klang.instanz.bandKlang(d[n], laut: Dinge.laut(id), lage: l));
+  void _klopf(String id, {bool vor = false}) {
+    final d = Dinge.dateien(id), n = _fassung[id] = ((_fassung[id] ?? -1) + 1) % d.length;
+    if (vor) {
+      if (!stumm) Klang.instanz.bandKlang(d[n], laut: Dinge.laut(id) * 0.7, lage: lage(id));
+      return;
+    }
+    _spiel(Griffton(id, n));
     fuehle('knopf');
   }
 
@@ -244,28 +320,19 @@ class Tisch {
     }
   }
 
-  Map<String, ({double laut, double tonhoehe})> _stand = const {};
+  Map<String, (int, int)> _stand = const {};
 
   void _stelle() {
-    final neu = <String, ({double laut, double tonhoehe})>{};
+    final neu = <String, (int, int)>{};
     for (final id in dinge) {
       final k = kraft[id]!.value;
       if (k <= 0.02 || Dinge.art(id) == Dingart.tipp) continue;
       // Gerundet, damit der Mitschnitt nicht jeden Hauch festhält.
-      final r = (k * 20).ceil() / 20;
-      neu[Dinge.schleife(id)] = switch (id) {
-        'kurbel' => (laut: 0.35 + 0.65 * r, tonhoehe: 0.72 + 0.5 * r),
-        'muehle' => (laut: 0.5 + 0.5 * r, tonhoehe: 0.66 + 0.44 * r),
-        'bretter' => (laut: 0.45 + 0.55 * r, tonhoehe: 0.7 + 0.36 * r),
-        'wecker' => (laut: 0.7 + 0.3 * r, tonhoehe: 1),
-        'saege' => (laut: 0.9, tonhoehe: (_hoehe * 50).round() / 50),
-        'telefon' => (laut: 0.9, tonhoehe: 1),
-        _ => (laut: 0.35 + 0.65 * math.sqrt(r), tonhoehe: 0.94 + 0.08 * r),
-      };
+      neu[id] = ((k * 20).ceil(), id == 'saege' ? (_hoehe * 50).round() : 50);
     }
     if (mapEquals(neu, _stand)) return;
     _stand = neu;
-    _spiel(() => Klang.instanz.dauertoene(neu));
+    _spiel(Laufton(neu));
   }
 
   /// Mit [klang] gehen auch die geladenen Klänge; beim Umräumen bleiben sie.
