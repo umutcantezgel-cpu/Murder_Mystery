@@ -3,7 +3,8 @@ import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
-import 'package:flutter/services.dart' show MethodChannel, rootBundle;
+import 'package:flutter/semantics.dart';
+import 'package:flutter/services.dart' show HardwareKeyboard, KeyEvent, MethodChannel, rootBundle;
 import 'package:flutter/widgets.dart' show AppLifecycleListener;
 import 'package:mordakte_klang/mordakte_klang.dart' show geraeuschDateien, geraeuschNamen, liederMitWorten, musikDatei, tastenMitte;
 import 'package:shared_preferences/shared_preferences.dart';
@@ -92,13 +93,24 @@ class Klang {
     // Liegt die App im Hintergrund, schweigt sie; danach geht es weiter, wo sie war.
     AppLifecycleListener(onHide: () => _ruhen(true), onShow: () => _ruhen(false));
     if (kIsWeb) {
-      void beiBeruehrung(PointerEvent e) {
-        if (e is! PointerDownEvent) return;
-        GestureBinding.instance.pointerRouter.removeGlobalRoute(beiBeruehrung);
-        unawaited(_hochfahren());
+      // Wer nur mit Tasten spielt oder sich die Seite vorlesen lässt, berührt nie etwas.
+      late final void Function() los;
+      void beiBeruehrung(PointerEvent e) => e is PointerDownEvent ? los() : null;
+      void beiVorgelesenem(SemanticsActionEvent e) => los();
+      bool beiTaste(KeyEvent e) {
+        los();
+        return false;
       }
 
+      los = () {
+        GestureBinding.instance.pointerRouter.removeGlobalRoute(beiBeruehrung);
+        SemanticsBinding.instance.removeSemanticsActionListener(beiVorgelesenem);
+        HardwareKeyboard.instance.removeHandler(beiTaste);
+        unawaited(_hochfahren());
+      };
       GestureBinding.instance.pointerRouter.addGlobalRoute(beiBeruehrung);
+      SemanticsBinding.instance.addSemanticsActionListener(beiVorgelesenem);
+      HardwareKeyboard.instance.addHandler(beiTaste);
     } else {
       unawaited(_hochfahren());
     }

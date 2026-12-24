@@ -9714,6 +9714,30 @@
   "buero_boden_grass": "Gras",
   "buero_boden_gasse": "Kopfstein",
   "buero_boden_snow": "Schnee",
+  "abzeichen_ohren": "Feines Gehör",
+  "@abzeichen_ohren": {
+    "description": "Abzeichen für den Ohrenzeugen"
+  },
+  "abzeichen_ohren_text": "Beschrifte im Ohrenzeugen zehn Bänder.",
+  "@abzeichen_ohren_text": {
+    "description": "Abzeichen für den Ohrenzeugen"
+  },
+  "abzeichen_goldohr": "Goldenes Ohr",
+  "@abzeichen_goldohr": {
+    "description": "Abzeichen für den Ohrenzeugen"
+  },
+  "abzeichen_goldohr_text": "Beschrifte zehn Bänder ohne Ringe und ohne Fehler.",
+  "@abzeichen_goldohr_text": {
+    "description": "Abzeichen für den Ohrenzeugen"
+  },
+  "abzeichen_zettel": "Nichts mehr ohne Zettel",
+  "@abzeichen_zettel": {
+    "description": "Abzeichen für den Ohrenzeugen"
+  },
+  "abzeichen_zettel_text": "Beschrifte alle Bänder in Poldis acht Kisten.",
+  "@abzeichen_zettel_text": {
+    "description": "Abzeichen für den Ohrenzeugen"
+  },
   "ohr_titel": "Ohrenzeuge",
   "ohr_unter": "Du siehst nichts. Du hörst alles.",
   "ohr_marke": "Acht Kisten Tonband",
@@ -9759,6 +9783,7 @@
     }
   },
   "ohr_welche": "Welche? (ein Stern)",
+  "ohr_nochmal": "Noch einmal hören",
   "ohr_rat": "Poldis Rat",
   "ohr_licht": "Licht an!",
   "ohr_weiter": "Nächstes Band",
@@ -9805,7 +9830,7 @@
     }
   },
   "ohr_kein_ton": "Der Ton ist aus. Darum steht unter dem Raum, was gerade zu hören wäre.",
-  "ohr_kopfhoerer": "Am besten mit Kopfhörern: Dann hörst du, ob jemand links oder rechts geht.",
+  "ohr_kopfhoerer": "Am besten mit Kopfhörern: Dann hörst du, ob jemand links oder rechts geht. Zu zweit geht es auch: Eine Person hat die Kopfhörer, die andere den Zettel, und ihr müsst reden.",
   "ohr_reihe": "Tippe sie der Reihe nach an.",
   "ohr_weniger": "Eins weniger",
   "ohr_mehr": "Eins mehr",
@@ -9948,5 +9973,37 @@
   "kab_turnier_abbruch_text": "Der Punktestand geht dabei verloren.",
   "kab_turnier_abbruch_ja": "Beenden",
   "kab_mehr": "Weitere Karten ({n})",
-  "@kab_mehr": {"placeholders": {"n": {"type": "int"}}}
+  "@kab_mehr": {"placeholders": {"n": {"type": "int"}}},
+  "ohr_tag": "Band des Tages",
+  "ohr_tag_text": "Für alle dasselbe, montags leicht, sonntags schwer.",
+  "ohr_tag_fertig": "Für heute beschriftet. Morgen liegt ein neues da.",
+  "ohr_serie": "{n, plural, =1{Ein Tag am Stück} other{{n} Tage am Stück}}",
+  "ohr_lose": "Lose Bänder",
+  "ohr_lose_text": "Ein ganzer Karton ohne Reihenfolge. Er wird nie leer.",
+  "ohr_leicht": "Leicht",
+  "ohr_mittel": "Mittel",
+  "ohr_schwer": "Schwer",
+  "ohr_lose_stand": "{n, plural, =1{Ein loses Band beschriftet} other{{n} lose Bänder beschriftet}}",
+  "ohr_fund": "Fund {nr}",
+  "@ohr_serie": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@ohr_lose_stand": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@ohr_fund": {
+    "placeholders": {
+      "nr": {
+        "type": "int"
+      }
+    }
+  }
 }

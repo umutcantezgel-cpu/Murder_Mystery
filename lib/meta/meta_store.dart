@@ -606,6 +606,13 @@ class MetaStore extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Wie viele gewürfelte Bänder schon beschriftet sind.
+  int get loseBaender => int.tryParse(_get('ohrenzeuge_lose') ?? '') ?? 0;
+  void zaehleLosesBand() {
+    _put('ohrenzeuge_lose', '${loseBaender + 1}');
+    notifyListeners();
+  }
+
   /// „Dein Büro“ (`lib/buero/stand.dart`): was wo steht, Farben, Besuche.
   Map<String, Object?> get buero => switch (_get('buero')) { null || '' => const {}, final v => (jsonDecode(v) as Map).cast() };
   void sichereBuero(Map<String, Object?> stand) {

@@ -18755,6 +18755,42 @@ abstract class L {
   /// **'Schnee'**
   String get buero_boden_snow;
 
+  /// Abzeichen für den Ohrenzeugen
+  ///
+  /// In de, this message translates to:
+  /// **'Feines Gehör'**
+  String get abzeichen_ohren;
+
+  /// Abzeichen für den Ohrenzeugen
+  ///
+  /// In de, this message translates to:
+  /// **'Beschrifte im Ohrenzeugen zehn Bänder.'**
+  String get abzeichen_ohren_text;
+
+  /// Abzeichen für den Ohrenzeugen
+  ///
+  /// In de, this message translates to:
+  /// **'Goldenes Ohr'**
+  String get abzeichen_goldohr;
+
+  /// Abzeichen für den Ohrenzeugen
+  ///
+  /// In de, this message translates to:
+  /// **'Beschrifte zehn Bänder ohne Ringe und ohne Fehler.'**
+  String get abzeichen_goldohr_text;
+
+  /// Abzeichen für den Ohrenzeugen
+  ///
+  /// In de, this message translates to:
+  /// **'Nichts mehr ohne Zettel'**
+  String get abzeichen_zettel;
+
+  /// Abzeichen für den Ohrenzeugen
+  ///
+  /// In de, this message translates to:
+  /// **'Beschrifte alle Bänder in Poldis acht Kisten.'**
+  String get abzeichen_zettel_text;
+
   /// No description provided for @ohr_titel.
   ///
   /// In de, this message translates to:
@@ -18899,6 +18935,12 @@ abstract class L {
   /// **'Welche? (ein Stern)'**
   String get ohr_welche;
 
+  /// No description provided for @ohr_nochmal.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch einmal hören'**
+  String get ohr_nochmal;
+
   /// No description provided for @ohr_rat.
   ///
   /// In de, this message translates to:
@@ -18992,7 +19034,7 @@ abstract class L {
   /// No description provided for @ohr_kopfhoerer.
   ///
   /// In de, this message translates to:
-  /// **'Am besten mit Kopfhörern: Dann hörst du, ob jemand links oder rechts geht.'**
+  /// **'Am besten mit Kopfhörern: Dann hörst du, ob jemand links oder rechts geht. Zu zweit geht es auch: Eine Person hat die Kopfhörer, die andere den Zettel, und ihr müsst reden.'**
   String get ohr_kopfhoerer;
 
   /// No description provided for @ohr_reihe.
@@ -19618,6 +19660,72 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Weitere Karten ({n})'**
   String kab_mehr(int n);
+
+  /// No description provided for @ohr_tag.
+  ///
+  /// In de, this message translates to:
+  /// **'Band des Tages'**
+  String get ohr_tag;
+
+  /// No description provided for @ohr_tag_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Für alle dasselbe, montags leicht, sonntags schwer.'**
+  String get ohr_tag_text;
+
+  /// No description provided for @ohr_tag_fertig.
+  ///
+  /// In de, this message translates to:
+  /// **'Für heute beschriftet. Morgen liegt ein neues da.'**
+  String get ohr_tag_fertig;
+
+  /// No description provided for @ohr_serie.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =1{Ein Tag am Stück} other{{n} Tage am Stück}}'**
+  String ohr_serie(int n);
+
+  /// No description provided for @ohr_lose.
+  ///
+  /// In de, this message translates to:
+  /// **'Lose Bänder'**
+  String get ohr_lose;
+
+  /// No description provided for @ohr_lose_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Ein ganzer Karton ohne Reihenfolge. Er wird nie leer.'**
+  String get ohr_lose_text;
+
+  /// No description provided for @ohr_leicht.
+  ///
+  /// In de, this message translates to:
+  /// **'Leicht'**
+  String get ohr_leicht;
+
+  /// No description provided for @ohr_mittel.
+  ///
+  /// In de, this message translates to:
+  /// **'Mittel'**
+  String get ohr_mittel;
+
+  /// No description provided for @ohr_schwer.
+  ///
+  /// In de, this message translates to:
+  /// **'Schwer'**
+  String get ohr_schwer;
+
+  /// No description provided for @ohr_lose_stand.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =1{Ein loses Band beschriftet} other{{n} lose Bänder beschriftet}}'**
+  String ohr_lose_stand(int n);
+
+  /// No description provided for @ohr_fund.
+  ///
+  /// In de, this message translates to:
+  /// **'Fund {nr}'**
+  String ohr_fund(int nr);
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

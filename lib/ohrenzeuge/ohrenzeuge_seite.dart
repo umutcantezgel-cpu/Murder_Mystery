@@ -10,11 +10,14 @@ import '../klang/klang.dart';
 import '../l10n/lookup.dart';
 import '../meta/meta_store.dart';
 import '../puppenhaus/knobel_seite.dart' show Sterne;
+import '../puppenhaus/tage.dart' show Nachtkalender;
 import '../stil/stil.dart';
 import 'band.dart';
 import 'band_seite.dart';
 import 'kisten.dart';
+import 'poldi.dart';
 import 'schuh_bild.dart';
+import 'wuerfel.dart';
 
 /// Der Ohrenzeuge (Route `/ohrenzeuge`): acht Kisten mit je sechs Bändern.
 class OhrenzeugeSeite extends StatefulWidget {
@@ -32,13 +35,23 @@ class OhrenzeugeSeite extends StatefulWidget {
 }
 
 class _OhrenzeugeSeiteState extends State<OhrenzeugeSeite> {
+  final Poldi _poldi = Poldi();
   List<Kiste>? _kisten;
   (int kiste, int band)? _offen;
+
+  /// Ein gewürfeltes Band: das des Tages oder ein loses mit seiner Schwere.
+  ({Kiste kiste, Band band, int? schwer, int saat})? _los;
 
   @override
   void initState() {
     super.initState();
     unawaited(_lade());
+  }
+
+  @override
+  void dispose() {
+    _poldi.dispose();
+    super.dispose();
   }
 
   Future<void> _lade() async {
@@ -61,9 +74,35 @@ class _OhrenzeugeSeiteState extends State<OhrenzeugeSeite> {
 
   int _fertig(Kiste k, Map<String, int> da) => [for (var i = 0; i < k.baender.length; i++) if (da.containsKey(k.kennung(i))) i].length;
 
-  void _oeffne(int kiste, int band) {
+  void _legeEin() {
+    _poldi.still();
     Klang.instanz.spiele('bandtaste');
-    setState(() => _offen = (kiste, band));
+  }
+
+  void _zurKiste() {
+    _poldi.still();
+    setState(() => _offen = _los = null);
+  }
+
+  void _oeffne(int kiste, int band) {
+    _legeEin();
+    setState(() {
+      _offen = (kiste, band);
+      _los = null;
+    });
+  }
+
+  void _oeffneTag() {
+    _legeEin();
+    final (k, b) = LoseBaender.desTages(_kisten!, Nachtkalender.heute);
+    setState(() => _los = (kiste: k, band: b, schwer: null, saat: 0));
+  }
+
+  void _oeffneLos(int schwer) {
+    _legeEin();
+    final saat = 1 + math.Random().nextInt(99999);
+    final (k, b) = LoseBaender.lose(_kisten!, saat, schwer);
+    setState(() => _los = (kiste: k, band: b, schwer: schwer, saat: saat));
   }
 
   VoidCallback? _danach(int kiste, int band) {
@@ -87,11 +126,62 @@ class _OhrenzeugeSeiteState extends State<OhrenzeugeSeite> {
         kennung: kiste.kennung(b),
         // Der Schluss der Kiste kommt, wenn damit alle Zettel geschrieben sind.
         schluss: [for (var n = 0; n < kiste.baender.length; n++) n == b || da.containsKey(kiste.kennung(n))].every((x) => x) ? kiste.nach : null,
+        poldi: _poldi,
+        vorweg: b == 0 ? kiste.vor : null,
         onWeiter: _danach(i, b),
-        onZu: () => setState(() => _offen = null),
+        onZu: _zurKiste,
+      );
+    }
+    if (_los case final x?) {
+      return BandSeite(
+        key: ValueKey(x.band.id),
+        kiste: x.kiste,
+        band: x.band,
+        titel: x.schwer == null ? l.ohr_tag : '${x.kiste.name.text}, ${l.ohr_fund(x.saat)}',
+        kennung: x.schwer == null ? x.band.id : null,
+        onGeloest: x.schwer == null ? null : context.read<MetaStore>().zaehleLosesBand,
+        poldi: _poldi,
+        onWeiter: x.schwer == null ? null : () => _oeffneLos(x.schwer!),
+        onZu: _zurKiste,
       );
     }
     return _uebersicht(context, k);
+  }
+
+  /// Das Band des Tages und der Karton mit den losen Bändern.
+  Widget _zusatz(BuildContext context, bool breit, Map<String, int> da) {
+    final l = L.of(context), s = MSchrift.von(context), f = MFarben.von(context);
+    final heute = da[Nachtkalender.kennung(Nachtkalender.heute)], serie = Nachtkalender.serie(da), lose = context.watch<MetaStore>().loseBaender;
+    Widget karte(String titel, String text, List<Widget> unten, {Widget? neben}) => MTafelGrund(
+          child: Padding(
+            padding: EdgeInsets.all(breit ? 18 : 13),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(children: [Expanded(child: Semantics(header: true, child: Text(titel, style: s.ueberschrift.copyWith(fontSize: breit ? 28 : 22, height: 1.1)))), ?neben]),
+                const SizedBox(height: 3),
+                Text(text, style: s.text.copyWith(fontSize: breit ? 18 : 16, height: 1.28)),
+                const SizedBox(height: 11),
+                Wrap(spacing: 8, runSpacing: 8, crossAxisAlignment: WrapCrossAlignment.center, children: unten),
+              ],
+            ),
+          ),
+        );
+    Widget stand(String wort) => Text(wort, style: s.marke.copyWith(fontSize: breit ? 17 : 15, color: f.akzentHell));
+    final tag = karte(
+      l.ohr_tag,
+      heute == null ? l.ohr_tag_text : l.ohr_tag_fertig,
+      [
+        MKnopf(key: const ValueKey('ohr-tag'), text: l.ohr_beginnen, icon: Icons.today_rounded, art: heute == null ? MKnopfArt.haupt : MKnopfArt.zweit, onPressed: _oeffneTag),
+        if (serie > 0) stand(l.ohr_serie(serie)),
+      ],
+      neben: heute == null ? null : Sterne(math.min(3, heute), groesse: 24),
+    );
+    final los = karte(l.ohr_lose, l.ohr_lose_text, [
+      for (final (i, (wort, schwer)) in [(l.ohr_leicht, 2), (l.ohr_mittel, 4), (l.ohr_schwer, 7)].indexed) MKnopf(key: ValueKey('ohr-lose-$i'), text: wort, art: MKnopfArt.zweit, onPressed: () => _oeffneLos(schwer)),
+      if (lose > 0) stand(l.ohr_lose_stand(lose)),
+    ]);
+    return breit ? IntrinsicHeight(child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [Expanded(child: tag), const SizedBox(width: 28), Expanded(child: los)])) : Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [tag, const SizedBox(height: 12), los]);
   }
 
   Widget _uebersicht(BuildContext context, List<Kiste> kisten) {
@@ -124,8 +214,17 @@ class _OhrenzeugeSeiteState extends State<OhrenzeugeSeite> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Row(crossAxisAlignment: CrossAxisAlignment.start, children: [Expanded(child: kopf), ZuKnopf(onZu: () => context.go(widget.zurueck))]),
-                    SizedBox(height: breit ? 34 : 22),
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Expanded(child: kopf),
+                        if (breit) ExcludeSemantics(child: Image.asset('assets/plakate/ohrenzeuge.webp', height: 270, errorBuilder: (_, _, _) => const SizedBox.shrink())),
+                        ZuKnopf(onZu: () => context.go(widget.zurueck)),
+                      ],
+                    ),
+                    SizedBox(height: breit ? 26 : 18),
+                    _zusatz(context, breit, da),
+                    SizedBox(height: breit ? 28 : 16),
                     LayoutBuilder(
                       builder: (context, box) {
                         final spalten = box.maxWidth >= 860 ? 2 : 1, b = (box.maxWidth - (spalten - 1) * 28) / spalten;

@@ -11479,6 +11479,26 @@ class LEn extends L {
   String get buero_boden_snow => 'Snow';
 
   @override
+  String get abzeichen_ohren => 'A Keen Ear';
+
+  @override
+  String get abzeichen_ohren_text => 'Label ten tapes in Earwitness.';
+
+  @override
+  String get abzeichen_goldohr => 'Golden Ear';
+
+  @override
+  String get abzeichen_goldohr_text =>
+      'Label ten tapes without rings and without a mistake.';
+
+  @override
+  String get abzeichen_zettel => 'Everything Labelled';
+
+  @override
+  String get abzeichen_zettel_text =>
+      'Label every tape in Poldi’s eight boxes.';
+
+  @override
   String get ohr_titel => 'Earwitness';
 
   @override
@@ -11565,6 +11585,9 @@ class LEn extends L {
   String get ohr_welche => 'Which? (one star)';
 
   @override
+  String get ohr_nochmal => 'Hear it again';
+
+  @override
   String get ohr_rat => 'Poldi\'s advice';
 
   @override
@@ -11627,7 +11650,7 @@ class LEn extends L {
 
   @override
   String get ohr_kopfhoerer =>
-      'Best with headphones: you can hear whether someone walks on the left or on the right.';
+      'Best with headphones: you can hear whether someone walks on the left or on the right. It works for two as well: one of you has the headphones, the other has the label, and you will have to talk.';
 
   @override
   String get ohr_reihe => 'Tap them in order.';
@@ -12064,5 +12087,59 @@ class LEn extends L {
   @override
   String kab_mehr(int n) {
     return 'More cards ($n)';
+  }
+
+  @override
+  String get ohr_tag => 'Tape of the Day';
+
+  @override
+  String get ohr_tag_text =>
+      'The same one for everybody, easy on Mondays, hard on Sundays.';
+
+  @override
+  String get ohr_tag_fertig =>
+      'Labelled for today. There will be a new one tomorrow.';
+
+  @override
+  String ohr_serie(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n days in a row',
+      one: 'One day in a row',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ohr_lose => 'Loose Tapes';
+
+  @override
+  String get ohr_lose_text =>
+      'A whole box in no particular order. It never runs out.';
+
+  @override
+  String get ohr_leicht => 'Easy';
+
+  @override
+  String get ohr_mittel => 'Medium';
+
+  @override
+  String get ohr_schwer => 'Hard';
+
+  @override
+  String ohr_lose_stand(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n loose tapes labelled',
+      one: 'One loose tape labelled',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ohr_fund(int nr) {
+    return 'Find $nr';
   }
 }

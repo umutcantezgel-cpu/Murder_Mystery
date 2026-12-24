@@ -20,7 +20,7 @@ import 'zustellung.dart';
 /// Unter diesem Namen steht im Spielstand, dass [kapitel] mit heilem Siegel gelöst ist.
 String siegelTat(String kapitel) => 'siegel_$kapitel';
 
-/// Die Abzeichen der langen Geschichte und des Puppenhauses. Fast alle ergeben sich aus dem, was gespielt ist; nur wie etwas
+/// Die Abzeichen der langen Geschichte, des Puppenhauses und der übrigen Spielteile. Fast alle ergeben sich aus dem, was gespielt ist; nur wie etwas
 /// gelungen ist, merkt sich das Kapitel als Tat.
 enum Abzeichen {
   schrank(Icons.lock_open_rounded),
@@ -50,7 +50,10 @@ enum Abzeichen {
   gaeste(Icons.menu_book_rounded),
   wunschlos(Icons.chair_rounded),
   stempler(Icons.approval_rounded),
-  tablett(Icons.extension_rounded);
+  tablett(Icons.extension_rounded),
+  ohren(Icons.hearing_rounded),
+  goldohr(Icons.headphones_rounded),
+  zettel(Icons.album_rounded);
 
   const Abzeichen(this.zeichen);
 
@@ -88,6 +91,9 @@ enum Abzeichen {
         wunschlos => l.abzeichen_wunschlos,
         stempler => l.abzeichen_stempler,
         tablett => l.abzeichen_tablett,
+        ohren => l.abzeichen_ohren,
+        goldohr => l.abzeichen_goldohr,
+        zettel => l.abzeichen_zettel,
       };
 
   String text(L l) => switch (this) {
@@ -119,6 +125,9 @@ enum Abzeichen {
         wunschlos => l.abzeichen_wunschlos_text,
         stempler => l.abzeichen_stempler_text,
         tablett => l.abzeichen_tablett_text,
+        ohren => l.abzeichen_ohren_text,
+        goldohr => l.abzeichen_goldohr_text,
+        zettel => l.abzeichen_zettel_text,
       };
 }
 
@@ -164,6 +173,10 @@ Map<Abzeichen, ({int da, int von})> abzeichenStand(MetaStore m, {required List<S
         Abzeichen.wunschlos => zahl((m.buero['wuensche'] as List?)?.length ?? 0, 12),
         Abzeichen.stempler => zahl(m.kabinett.stempel.values.where((g) => g == 3).length, 50),
         Abzeichen.tablett => zahl(m.kabinett.tageFertig, 10),
+        Abzeichen.ohren => zahl(m.baender.length, 10),
+        Abzeichen.goldohr => zahl(m.baender.values.where((s) => s == 4).length, 10),
+        // Acht Kisten zu sechs Bändern; die Bänder der Tage zählen hier nicht mit.
+        Abzeichen.zettel => zahl(m.baender.keys.where((k) => !k.startsWith('tag.')).length, 48),
         _ => tat(a),
       },
   };
