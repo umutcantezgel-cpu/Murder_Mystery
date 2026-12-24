@@ -12,6 +12,7 @@ import '../abend/online/online_halter.dart';
 import '../auf_sendung/auf_sendung_seite.dart';
 import '../buero/rueckweg.dart';
 import '../buero/seite.dart';
+import '../bunterabend/seite.dart';
 import '../detektei/akte_seite.dart';
 import '../detektei/detektei_seite.dart';
 import '../detektei/druckmappe_seite.dart';
@@ -53,6 +54,7 @@ import '../geschichte/kartei.dart';
 import '../geschichte/nachtradio.dart';
 import '../geschichte/zustellung.dart';
 import '../ermittlung/gemeinsam/lobby.dart';
+import '../ermittlung/gemeinsam/partyspiel.dart';
 import '../ermittlung/gemeinsam/runde.dart' show RundenKapitel;
 import '../ermittlung/seite.dart';
 import '../tagesfall/tagesfall_seite.dart';
@@ -126,6 +128,8 @@ abstract final class Routes {
   static const buero = '/buero';
   static const puppenhaus = '/puppenhaus';
   static const kabinett = '/kabinett';
+  static const bunterabend = '/bunterabend';
+  static const bunterabendTreffen = '/gemeinsam?ziel=${RundenKapitel.bunterabend}';
   static const wettrunde = '/kabinett/runde';
   static const wettrundeTreffen = '/gemeinsam?ziel=${RundenKapitel.kabinett}';
   static const alibi = '/alibi';
@@ -156,7 +160,7 @@ abstract final class Routes {
   static String gemeinsamMit(String code) => '/gemeinsam?raum=$code';
 
   /// Wohin es geht, wenn die Runde [id] aufschlägt: in ein Kapitel oder in eine Verhandlung.
-  static String rundeIn(String id) => switch (RundenKapitel.gerichtAus(id)) { final akte? => gerichtVon(akte), _ when id == RundenKapitel.puppenhaus => puppenrunde, _ when id == RundenKapitel.alibi => alibirunde, _ when id == RundenKapitel.augenzeuge => zeugenrunde, _ when id == RundenKapitel.kabinett => wettrunde, _ => ermittlungVon(id) };
+  static String rundeIn(String id) => switch (RundenKapitel.gerichtAus(id)) { final akte? => gerichtVon(akte), _ => Partyspiel.von(id)?.weg ?? ermittlungVon(id) };
   static String geschichteTeil(String id) => '/geschichte?teil=$id';
   static String geschichteRadio(int nr) => '/geschichte/radio/$nr';
   static String geschichtePost(String id) => '/geschichte/post/$id';
@@ -310,6 +314,7 @@ GoRouter buildRouter(AppState app, {String initialLocation = Routes.start, Abend
     GoRoute(path: Routes.alibi, pageBuilder: (c, s) => _fade(c, s, AlibiSeite(zurueck: _woher(s)))),
     GoRoute(path: Routes.augenzeuge, pageBuilder: (c, s) => _fade(c, s, AugenzeugeSeite(key: ValueKey(s.uri.queryParameters['tag']), zurueck: _woher(s), heute: s.uri.queryParameters['tag'] == 'heute'))),
     GoRoute(path: Routes.zeugenrunde, pageBuilder: (c, s) => _fade(c, s, const ZeugenrundeSeite())),
+    GoRoute(path: Routes.bunterabend, pageBuilder: (c, s) => _fade(c, s, const BunterabendSeite())),
     GoRoute(path: Routes.wettrunde, pageBuilder: (c, s) => _fade(c, s, const WettrundeSeite())),
     GoRoute(path: Routes.alibirunde, pageBuilder: (c, s) => _fade(c, s, const AlibirundeSeite())),
     GoRoute(

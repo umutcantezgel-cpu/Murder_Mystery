@@ -36,6 +36,17 @@ abstract interface class Tischregeln {
   bool wende(Zug z);
 }
 
+/// Dasselbe Spiel als Nummer in einem größeren: Die Züge gehen durch dessen Liste, und das Merken, die Plätze und der
+/// Ausgang sind seine Sache (`lib/bunterabend/`).
+class Nebentisch {
+  const Nebentisch({required this.folge, required this.marke, required this.raus});
+  final Tischfolge folge;
+
+  /// Steht statt der Runde über jeder Seite.
+  final String marke;
+  final VoidCallback raus;
+}
+
 /// Was jede Seite braucht, an der alle mit dem eigenen Gerät am selben Tisch sitzen: Züge holen und schicken, aufschreiben,
 /// wer da ist, Zurufe zeigen und nach einer Weile nicht länger auf jemanden warten.
 mixin AmTisch<W extends StatefulWidget, T extends Tischregeln> on State<W> {
@@ -43,6 +54,9 @@ mixin AmTisch<W extends StatefulWidget, T extends Tischregeln> on State<W> {
 
   /// Kennung des Spiels in [RundenKapitel].
   String get spielId;
+
+  /// Gesetzt, wenn dieses Spiel nur eine Nummer in einem größeren ist.
+  Nebentisch? get neben => null;
 
   /// Ein leerer Tisch, auf dem gleich alle bisherigen Züge ausgeführt werden.
   T neuerTisch();
@@ -63,7 +77,8 @@ mixin AmTisch<W extends StatefulWidget, T extends Tischregeln> on State<W> {
   late final MetaStore meta = context.read<MetaStore>();
   late final RundenKapitel _lauf = runde.kapitel!;
   late T tisch;
-  Zugfolge? _folge;
+  Tischfolge? _folge;
+  void Function(String von, Object? was)? _winkVorher;
   int _pos = 0, _fassung = 0, _schritt = -1;
 
   /// So lange wartet man höflich, dann darf man die anderen überspringen.
@@ -77,18 +92,23 @@ mixin AmTisch<W extends StatefulWidget, T extends Tischregeln> on State<W> {
   @override
   void initState() {
     super.initState();
-    Wachhalter.instanz.an();
+    if (neben == null) Wachhalter.instanz.an();
   }
 
   @override
   void dispose() {
     _geduld?.cancel();
     _rufUhr?.cancel();
-    Wachhalter.instanz.aus();
+    if (neben == null) Wachhalter.instanz.aus();
     runde.removeListener(_rundeNeu);
-    if (_folge case final z?) {
-      runde.verlasseSaal(z);
-      z.dispose();
+    switch (_folge) {
+      case final Zugfolge z:
+        runde.verlasseSaal(z);
+        z.dispose();
+      case final z?:
+        z.removeListener(_zuegeNeu);
+        runde.beiWink = _winkVorher;
+      case null:
     }
     super.dispose();
   }
@@ -96,6 +116,16 @@ mixin AmTisch<W extends StatefulWidget, T extends Tischregeln> on State<W> {
   /// Sobald der Vorrat gelesen ist.
   void setzDich() {
     tisch = neuerTisch();
+    if (neben case final n?) {
+      final z = _folge = n.folge;
+      _hole();
+      z.addListener(_zuegeNeu);
+      _winkVorher = runde.beiWink;
+      runde
+        ..addListener(_rundeNeu)
+        ..beiWink = _wink;
+      return _raeumeAuf();
+    }
     final alt = meta.ermittlungsStand(rundenPlatz(_lauf.id));
     final z = _folge = runde.verhandle(
       darf: (z) {
@@ -128,8 +158,8 @@ mixin AmTisch<W extends StatefulWidget, T extends Tischregeln> on State<W> {
 
   /// Wer die Liste führt, schreibt auf, wer am Tisch sitzt, auch wenn jemand kommt oder geht.
   void _platziere() {
-    final z = _folge!;
-    if (!z.leitet()) return;
+    final z = _folge;
+    if (z is! Zugfolge || !z.leitet()) return;
     _hole();
     final wer = [(meineId, runde.ichName), for (final m in runde.imKapitel) (m.id, m.name)]..sort((a, b) => a.$1.compareTo(b.$1));
     if (!listEquals(wer, tisch.sitze)) z.ziehe(['sitz', for (final (id, name) in wer) [id, name]]);
@@ -145,7 +175,7 @@ mixin AmTisch<W extends StatefulWidget, T extends Tischregeln> on State<W> {
     if (!mounted) return;
     final vorher = stelle();
     _hole();
-    meta.merkeErmittlung(rundenPlatz(_lauf.id), tisch.laeuft ? {'runde': {'lauf': _lauf.lauf}, 'zuege': _folge!.alsJson()} : null);
+    if (_folge case final Zugfolge z) meta.merkeErmittlung(rundenPlatz(_lauf.id), tisch.laeuft ? {'runde': {'lauf': _lauf.lauf}, 'zuege': z.alsJson()} : null);
     geaendert(vorher);
     _raeumeAuf();
     setState(() {});
@@ -190,7 +220,10 @@ mixin AmTisch<W extends StatefulWidget, T extends Tischregeln> on State<W> {
   void ziehFrei(List<Object?> was) => _folge!.bestehe(was);
 
   bool get fuehrt => runde.gastgeber || _folge!.leitet();
-  void raus() => context.go(Routes.gemeinsam);
+  void raus() => neben == null ? context.go(Routes.gemeinsam) : neben!.raus();
+
+  /// Die Liste aller Züge, für Spiele, die andere in sich tragen.
+  Tischfolge get folge => _folge!;
   LookDef lookVon(String id) => id == meineId ? runde.ichLook : runde.wer(id)?.look ?? const LookDef();
   Color stiftVon(String id) => stiftfarben[(tisch.platz(id) ?? tisch.sitze.indexWhere((s) => s.$1 == id)).clamp(0, stiftfarben.length - 1)];
 

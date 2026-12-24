@@ -14526,4 +14526,252 @@ class LDe extends L {
   @override
   String get wette_kurz =>
       'Jeder am eigenen Handy. Alle bekommen dieselbe Aufgabe, und die Uhr läuft.';
+
+  @override
+  String get bunt_titel => 'Der bunte Abend';
+
+  @override
+  String get bunt_marke => 'Ein ganzer Abend für die Runde';
+
+  @override
+  String get bunt_text =>
+      'Zwei bis acht Leute, jeder am eigenen Handy. Philomena Samt führt durch ein Programm aus allen Partyspielen, und am Ende gehört einer Person die Bühne.';
+
+  @override
+  String get bunt_unter =>
+      'Alle Partyspiele in einem Programm, mit einem Punktestand für alles';
+
+  @override
+  String get bunt_hin => 'Zur Bühne';
+
+  @override
+  String get bunt_1 =>
+      'Große und kleine Nummern wechseln sich ab. Raten, zeichnen, flunkern, knobeln, alles kommt vor.';
+
+  @override
+  String get bunt_2 =>
+      'Jede große Nummer bringt fünf, drei oder zwei Punkte. Wer dabei war, bekommt immer einen.';
+
+  @override
+  String get bunt_3 =>
+      'Die letzte Nummer zählt doppelt. Bis dahin ist nichts entschieden.';
+
+  @override
+  String get bunt_laenge => 'Wie lang?';
+
+  @override
+  String bunt_nummern(int n) {
+    return '$n Nummern';
+  }
+
+  @override
+  String get bunt_los => 'Vorhang auf';
+
+  @override
+  String bunt_nummer(int n, int von) {
+    return 'Nummer $n von $von';
+  }
+
+  @override
+  String get bunt_programm => 'Das Programm';
+
+  @override
+  String get bunt_doppelt => 'zählt doppelt';
+
+  @override
+  String get bunt_vonuns => 'Wer von uns?';
+
+  @override
+  String get bunt_vonuns_text =>
+      'Tippe auf eine Person. Zwei Punkte, wenn die meisten so denken wie du.';
+
+  @override
+  String bunt_vonuns_einig(String wer) {
+    return 'Ganz klar: $wer';
+  }
+
+  @override
+  String get bunt_vonuns_uneinig => 'Da ist sich niemand einig';
+
+  @override
+  String bunt_vonuns_urkunde(String wer) {
+    return 'Ein Punkt für $wer, zwei für alle, die das auch fanden.';
+  }
+
+  @override
+  String get bunt_vonuns_niemand =>
+      'Alle meinen jemand anderen. Dafür gibt es keine Punkte, aber Gesprächsstoff.';
+
+  @override
+  String get bunt_glas => 'Das volle Glas';
+
+  @override
+  String get bunt_glas_schau => 'Schau genau hin';
+
+  @override
+  String get bunt_glas_schau_text =>
+      'Gleich trägt Philomena das Glas wieder weg.';
+
+  @override
+  String bunt_glas_frage(String was) {
+    return 'Wie viele $was waren im Glas?';
+  }
+
+  @override
+  String get bunt_glas_gib => 'So viele waren es';
+
+  @override
+  String bunt_glas_loesung(int n, String was) {
+    return 'Es waren $n $was';
+  }
+
+  @override
+  String get bunt_glas_loesung_text =>
+      'Drei Punkte für die beste Schätzung, zwei und einer für die nächsten. Wer genau trifft, bekommt einen dazu.';
+
+  @override
+  String get bunt_glas_knoepfe => 'Knöpfe';
+
+  @override
+  String get bunt_glas_murmeln => 'Murmeln';
+
+  @override
+  String get bunt_glas_muttern => 'Schraubenmuttern';
+
+  @override
+  String get bunt_glas_bonbons => 'Bonbons';
+
+  @override
+  String get bunt_zwoelf => 'Punkt zwölf';
+
+  @override
+  String get bunt_zwoelf_text =>
+      'Der Zeiger läuft einmal herum. Unterwegs geht das Licht aus. Tippe, wenn er wieder oben steht.';
+
+  @override
+  String get bunt_zwoelf_los => 'Zeiger loslassen';
+
+  @override
+  String get bunt_zwoelf_jetzt => 'Jetzt!';
+
+  @override
+  String get bunt_zwoelf_loesung => 'So nah an zwölf';
+
+  @override
+  String bunt_zwoelf_frueh(String zeit) {
+    return '$zeit s zu früh';
+  }
+
+  @override
+  String bunt_zwoelf_spaet(String zeit) {
+    return '$zeit s zu spät';
+  }
+
+  @override
+  String get bunt_zwoelf_genau => 'Auf den Punkt';
+
+  @override
+  String get bunt_tat => 'Auf frischer Tat';
+
+  @override
+  String get bunt_tat_text =>
+      'Tippe auf jedes Fenster, in dem der Einbrecher steht. Fünfmal schaut er heraus. Alle anderen wohnen dort.';
+
+  @override
+  String get bunt_tat_los => 'Ich passe auf';
+
+  @override
+  String bunt_tat_noch(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Noch $n-mal',
+      one: 'Noch einmal',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bunt_tat_strafe => 'Der wohnt hier! +1 s';
+
+  @override
+  String get bunt_tat_loesung => 'Die schnellsten Finger';
+
+  @override
+  String bunt_sekunden(String zeit) {
+    return '$zeit s';
+  }
+
+  @override
+  String get bunt_naechste_text =>
+      'Drei Punkte für die Besten, danach zwei und einer.';
+
+  @override
+  String get bunt_abgegeben => 'Abgegeben';
+
+  @override
+  String get bunt_ruht_text =>
+      'Allein ist es nur eine Probe. Sobald wieder zwei da sind, geht der Vorhang auf.';
+
+  @override
+  String get bunt_ehre_zugnummer => 'Die Zugnummer des Abends';
+
+  @override
+  String get bunt_ehre_klein => 'Groß in den kleinen Nummern';
+
+  @override
+  String get bunt_ehre_munde => 'In aller Munde';
+
+  @override
+  String get bunt_ehre_treu => 'Das treueste Publikum';
+
+  @override
+  String get bunt_zugabe => 'Zugabe';
+
+  @override
+  String get bunt_ruf_applaus => 'Applaus!';
+
+  @override
+  String get bunt_ruf_bravo => 'Bravo!';
+
+  @override
+  String get bunt_ruf_buh => 'Buh!';
+
+  @override
+  String get bunt_ruf_glueck => 'Reines Glück!';
+
+  @override
+  String get bunt_ruf_spannend => 'Ist das spannend!';
+
+  @override
+  String bunt_plakat_stand(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Abende gespielt',
+      one: 'Ein Abend gespielt',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bunt_plakat_zeile =>
+      'Trommle deine Leute zusammen. Jeder nimmt das eigene Handy, den Rest sagt Philomena Samt an.';
+
+  @override
+  String bunt_tat_fenster(int n) {
+    return 'Fenster $n';
+  }
+
+  @override
+  String get bunt_tat_dieb => 'der Einbrecher';
+
+  @override
+  String get bunt_tat_katze => 'die Katze';
+
+  @override
+  String get bunt_tat_oma => 'die Großmutter';
+
+  @override
+  String get bunt_tat_geist => 'das Gespenst';
 }

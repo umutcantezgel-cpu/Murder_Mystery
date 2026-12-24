@@ -53,8 +53,9 @@ class _ZeugenrundeSeiteState extends State<ZeugenrundeSeite> with FolgtRunde {
 }
 
 class ZeugenrundeTisch extends StatefulWidget {
-  const ZeugenrundeTisch({super.key, required this.runde, this.vorrat});
+  const ZeugenrundeTisch({super.key, required this.runde, this.vorrat, this.neben});
   final Ermittlungsrunde runde;
+  final Nebentisch? neben;
   final Zeugenvorrat? vorrat;
 
   @override
@@ -67,6 +68,8 @@ enum _Fenster { schranke, zug, regel }
 class ZeugenrundeTischState extends State<ZeugenrundeTisch> with SingleTickerProviderStateMixin, AmTisch<ZeugenrundeTisch, Zeugentisch> {
   @override
   Ermittlungsrunde get runde => widget.runde;
+  @override
+  Nebentisch? get neben => widget.neben;
   @override
   String get spielId => RundenKapitel.augenzeuge;
   @override
@@ -176,7 +179,7 @@ class ZeugenrundeTischState extends State<ZeugenrundeTisch> with SingleTickerPro
     final l = L.of(context), t = tisch, fehlen = t.fehlen, ich = t.platz(meineId);
     return Tischseite(
       key: key,
-      marke: marke ?? l.kab_turnier_runde(t.runde + 1, t.reihe.length),
+      marke: neben?.marke ?? marke ?? l.kab_turnier_runde(t.runde + 1, t.reihe.length),
       titel: titel,
       text: text,
       rollt: rollt,
@@ -357,7 +360,7 @@ class ZeugenrundeTischState extends State<ZeugenrundeTisch> with SingleTickerPro
       text: bereit ? l.gemeinsam_fehlt(_namen(t.fehlen)) : l.zeuge_j_beschrieb(_name(r.zeuge), _vorrat!.vorgaben[r.vorgabe]),
       knoepfe: [
         if (t.platz(meineId) != null && !bereit)
-          MKnopf(key: const ValueKey('zeuge-weiter'), text: letzte ? l.kab_turnier_zum_ende : l.zeuge_t_naechste, icon: letzte ? Icons.emoji_events_rounded : Icons.train_rounded, onPressed: () => zieh('fertig')),
+          MKnopf(key: const ValueKey('zeuge-weiter'), text: neben != null ? l.abend_weiter : letzte ? l.kab_turnier_zum_ende : l.zeuge_t_naechste, icon: neben != null ? Icons.arrow_forward_rounded : letzte ? Icons.emoji_events_rounded : Icons.train_rounded, onPressed: () => zieh('fertig')),
       ],
       child: LayoutBuilder(
         builder: (context, box) {

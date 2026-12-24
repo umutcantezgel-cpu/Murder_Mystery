@@ -8,6 +8,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../alibi/stand.dart';
 import '../augenzeuge/stand.dart';
+import '../bunterabend/stand.dart';
 import '../kabinett/stand.dart';
 import '../zeitung/stand.dart';
 import 'gaesteliste.dart';
@@ -671,6 +672,12 @@ class MetaStore extends ChangeNotifier {
   /// Der Augenzeuge: Punkte je Zug und je Tag, dazu die Regeln, die am Tisch schon dran waren.
   Augenzeugenstand get augenzeuge => Augenzeugenstand(switch (_get('augenzeuge')) { null || '' => const {}, final v => (jsonDecode(v) as Map).cast() }, (stand) {
     _put('augenzeuge', jsonEncode(stand));
+    notifyListeners();
+  });
+
+  /// Der bunte Abend: wie viele, wie oft gewonnen, und welche Fragen schon dran waren.
+  Bunterabendstand get bunterabend => Bunterabendstand(switch (_get('bunterabend')) { null || '' => const {}, final v => (jsonDecode(v) as Map).cast() }, (stand) {
+    _put('bunterabend', jsonEncode(stand));
     notifyListeners();
   });
 
