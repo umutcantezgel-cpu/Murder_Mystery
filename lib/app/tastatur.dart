@@ -136,7 +136,7 @@ class _TastaturState extends State<Tastatur> with WidgetsBindingObserver {
         }
       }
     }
-    knoten.requestFocus();
+    FokusRahmen.waehle(knoten);
     if (ziel == null || Scrollable.maybeOf(ziel) == null) return;
     final ruhig = MediaQuery.disableAnimationsOf(ziel);
     final dauer = ruhig ? Duration.zero : const Duration(milliseconds: 180);
@@ -149,6 +149,12 @@ class _TastaturState extends State<Tastatur> with WidgetsBindingObserver {
     if (jetzt == null) return;
     _richtung = r;
     _gerollt = false;
+    // Eine Fläche, die ringsherum selbst auf Tasten hört, liegt nie „darüber“: Sonst landet die Wahl auf ihr statt auf dem
+    // nächsten Knopf.
+    final huellen = [for (final k in jetzt.ancestors) if (k is! FocusScopeNode && !k.skipTraversal) k];
+    for (final k in huellen) {
+      k.skipTraversal = true;
+    }
     try {
       var weiter = jetzt.focusInDirection(r);
       final bereich = jetzt.enclosingScope;
@@ -169,6 +175,9 @@ class _TastaturState extends State<Tastatur> with WidgetsBindingObserver {
         }
       }
     } finally {
+      for (final k in huellen) {
+        k.skipTraversal = false;
+      }
       _richtung = null;
     }
   }

@@ -3752,6 +3752,7 @@
   "zeitung_kw_laenge": "({n})",
   "zeitung_kw_loesung": "Hidden word",
   "zeitung_kw_loeschen": "Delete letter",
+  "zeitung_kw_schreiben": "Choose letters",
   "zeitung_bild_original": "Original",
   "zeitung_bild_faelschung": "Forgery",
   "zeitung_bild_stand": "{g} of {n} differences",

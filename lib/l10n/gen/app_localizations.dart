@@ -20075,6 +20075,12 @@ abstract class L {
   /// **'Buchstabe löschen'**
   String get zeitung_kw_loeschen;
 
+  /// No description provided for @zeitung_kw_schreiben.
+  ///
+  /// In de, this message translates to:
+  /// **'Buchstaben wählen'**
+  String get zeitung_kw_schreiben;
+
   /// No description provided for @zeitung_bild_original.
   ///
   /// In de, this message translates to:

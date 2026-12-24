@@ -12403,6 +12403,9 @@ class LDe extends L {
   String get zeitung_kw_loeschen => 'Buchstabe löschen';
 
   @override
+  String get zeitung_kw_schreiben => 'Buchstaben wählen';
+
+  @override
   String get zeitung_bild_original => 'Original';
 
   @override

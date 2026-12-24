@@ -32,10 +32,13 @@ class Druckstrich extends StatelessWidget {
 
 /// Eine aufgeschlagene Zeitungsseite, die fast den ganzen Bildschirm füllt: oben Zurück, Titel und zwei Hilfen.
 class Zeitungsrahmen extends StatelessWidget {
-  const Zeitungsrahmen({super.key, required this.titel, required this.unter, required this.onZu, required this.knoepfe, required this.child});
+  const Zeitungsrahmen({super.key, required this.titel, required this.unter, required this.onZu, required this.knoepfe, this.pad = const {}, required this.child});
   final String titel, unter;
   final VoidCallback onZu;
   final List<(IconData, String, VoidCallback, String key)> knoepfe;
+
+  /// Welcher Knopf am Controller dasselbe tut, je `key` aus [knoepfe].
+  final Map<String, String> pad;
   final Widget child;
 
   @override
@@ -77,7 +80,13 @@ class Zeitungsrahmen extends StatelessWidget {
                                 key: ValueKey(key),
                                 onPressed: tu,
                                 icon: Icon(icon, size: 22),
-                                label: Text(text),
+                                label: switch (pad[key]) {
+                                  final taste? => ValueListenableBuilder(
+                                    valueListenable: Eingabe.pad,
+                                    builder: (context, amPad, _) => Row(mainAxisSize: MainAxisSize.min, spacing: 8, children: [Text(text), if (amPad) MTaste(taste, farbe: MDruck.tinte)]),
+                                  ),
+                                  _ => Text(text),
+                                },
                                 style: OutlinedButton.styleFrom(
                                   foregroundColor: MDruck.tinte,
                                   side: const BorderSide(color: MDruck.tinte, width: 1.5),
