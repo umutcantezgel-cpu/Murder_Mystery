@@ -15743,25 +15743,25 @@ abstract class L {
   /// **'Reihe {reihe}, Feld {feld}: Hier sieht er ein Blatt.'**
   String handgriff_locken_feld(int reihe, int feld);
 
-  /// Beet bepflanzen (Handgriff Tischordnung mit art beet)
+  /// Beet bepflanzen (Handgriff Tischordnung mit bild beet)
   ///
   /// In de, this message translates to:
   /// **'Zieh jede Pflanze an eine Stelle. Oder tippe erst die Pflanze an, dann die Stelle.'**
   String get handgriff_beet_hilfe;
 
-  /// Beet bepflanzen (Handgriff Tischordnung mit art beet)
+  /// Beet bepflanzen (Handgriff Tischordnung mit bild beet)
   ///
   /// In de, this message translates to:
   /// **'{name}, Stelle {nummer}'**
   String handgriff_beet_platz(String name, int nummer);
 
-  /// Beet bepflanzen (Handgriff Tischordnung mit art beet)
+  /// Beet bepflanzen (Handgriff Tischordnung mit bild beet)
   ///
   /// In de, this message translates to:
   /// **'Stelle {nummer} im Beet'**
   String handgriff_beet_stelle(int nummer);
 
-  /// Beet bepflanzen (Handgriff Tischordnung mit art beet)
+  /// Beet bepflanzen (Handgriff Tischordnung mit bild beet)
   ///
   /// In de, this message translates to:
   /// **'{name}: Das ist die richtige Stelle.'**

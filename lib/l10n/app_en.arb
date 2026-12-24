@@ -2777,13 +2777,13 @@
   "handgriff_locken_feld": "Row {reihe}, square {feld}: he would see a leaf here.",
   "@handgriff_locken_feld": {"description": "Handgriff Locken (Schildkröte)", "placeholders": {"reihe": {"type": "int"}, "feld": {"type": "int"}}},
   "handgriff_beet_hilfe": "Drag each plant to a spot. Or tap the plant first, then the spot.",
-  "@handgriff_beet_hilfe": {"description": "Beet bepflanzen (Handgriff Tischordnung mit art beet)"},
+  "@handgriff_beet_hilfe": {"description": "Beet bepflanzen (Handgriff Tischordnung mit bild beet)"},
   "handgriff_beet_platz": "{name}, spot {nummer}",
-  "@handgriff_beet_platz": {"description": "Beet bepflanzen (Handgriff Tischordnung mit art beet)", "placeholders": {"name": {"type": "String"}, "nummer": {"type": "int"}}},
+  "@handgriff_beet_platz": {"description": "Beet bepflanzen (Handgriff Tischordnung mit bild beet)", "placeholders": {"name": {"type": "String"}, "nummer": {"type": "int"}}},
   "handgriff_beet_stelle": "Spot {nummer} in the bed",
-  "@handgriff_beet_stelle": {"description": "Beet bepflanzen (Handgriff Tischordnung mit art beet)", "placeholders": {"nummer": {"type": "int"}}},
+  "@handgriff_beet_stelle": {"description": "Beet bepflanzen (Handgriff Tischordnung mit bild beet)", "placeholders": {"nummer": {"type": "int"}}},
   "handgriff_beet_tipp": "{name}: that’s the right spot.",
-  "@handgriff_beet_tipp": {"description": "Beet bepflanzen (Handgriff Tischordnung mit art beet)", "placeholders": {"name": {"type": "String"}}},
+  "@handgriff_beet_tipp": {"description": "Beet bepflanzen (Handgriff Tischordnung mit bild beet)", "placeholders": {"name": {"type": "String"}}},
   "handgriff_tisch_hilfe": "Drag everyone to a chair. Or tap the person first, then the chair.",
   "@handgriff_tisch_hilfe": {
     "description": "Sitzordnung: wie man Leute setzt"

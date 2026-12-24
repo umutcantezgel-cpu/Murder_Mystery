@@ -19,7 +19,7 @@ import 'tischordnung_spiel.dart';
 
 /// Leute an einen Tisch setzen. Man zieht jeden auf einen Stuhl oder tippt erst
 /// die Person und dann den Stuhl an. Neben jedem Wunsch steht sofort, ob er
-/// erfüllt ist; sind es alle, gehen die Kerzen an. Mit `art: beet` sind es
+/// erfüllt ist; sind es alle, gehen die Kerzen an. Mit `bild: beet` sind es
 /// Pflanzen in einem Beet, und zum Schluss scheint die Sonne darauf.
 class Tischordnung extends StatefulWidget {
   const Tischordnung({super.key, required this.szene, required this.onFertig, required this.onZurueck, this.leute, this.vorher, this.onStand});
@@ -39,7 +39,7 @@ class Tischordnung extends StatefulWidget {
 
 class _TischordnungState extends AufgabeZustand<Tischordnung> {
   late final TischordnungSpiel _spiel = TischordnungSpiel(widget.szene)..uebernimm(widget.vorher);
-  late final bool _beet = szene.text('art') == 'beet';
+  late final bool _beet = szene.text('bild') == 'beet';
   late final List<Sprecher?> _leute = [for (final g in _spiel.gaeste) widget.leute?.call(g)];
   _Tischbild? _bild;
 
@@ -411,7 +411,7 @@ class _Tischbild {
   final TischordnungSpiel spiel;
   final Size pixel;
   final Rect frei;
-  late final bool beet = spiel.szene.text('art') == 'beet';
+  late final bool beet = spiel.szene.text('bild') == 'beet';
   late final double r;
   late final int reihen;
   late final Rect tisch, ablage;
