@@ -10521,6 +10521,21 @@ class LDe extends L {
   }
 
   @override
+  String get handgriff_schere_hilfe =>
+      'Nimm die Schere, setz sie an und führ sie langsam an der Linie entlang.';
+
+  @override
+  String get handgriff_schere_schnell => 'Langsam. Es soll nichts zerreißen.';
+
+  @override
+  String get handgriff_schere_daneben =>
+      'Bleib an der Kante. Hier wird nur aufgemacht.';
+
+  @override
+  String get handgriff_schere_tipp =>
+      'Immer nur ein kleines Stück, dann das nächste.';
+
+  @override
   String get handgriff_birne_hilfe =>
       'Nimm eine Birne und dreh sie links herum.';
 

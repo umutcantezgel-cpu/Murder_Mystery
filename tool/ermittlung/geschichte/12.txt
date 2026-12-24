@@ -756,9 +756,34 @@ hedda: Ich habe Schneiden gemeint. Das da ist Aufmachen. Es ist dieselbe Bewegun
 = “For Walter. Open after the last round.”
 Du setzt die Schere an der schmalen Kante an. Sie ist sehr scharf und sehr leise. Zum ersten Mal in ihrem Leben schneidet sie etwas auf statt ab. „Lies du“, sagt Walter. „Ich hör zu.“
 = You set the scissors to the narrow edge. They are very sharp and very quiet. For the first time in their life they are cutting something open instead of off. “You read it,” says Walter. “I’ll listen.”
-+griff lesen12 raetsel=r_elsbeth12
++griff schneiden12 raetsel=r_auf12 gibt=m_auf12
+# An der Kante entlangschneiden
+= Cut along the edge
+Walter hat die ganze Zeit die Luft angehalten. Jetzt atmet er aus, und auf einmal riecht die Bergstation nach Lavendel.
+= Walter has been holding his breath the whole time. Now he lets it out, and all at once the top station smells of lavender.
++griff lesen12 raetsel=r_elsbeth12 wenn=m_auf12
 # Den Brief lesen
 = Read the letter
+
+@raetsel r_auf12 art=handgriff
+# Aufmachen
+= Opening
+Zum ersten Mal schneidet sie etwas auf. Ganz langsam, an der Kante.
+= For the first time she is cutting something open. Slowly, along the edge.
+$ handgriff: "aufschneiden"
+$ was: "lavendel"
+$ grund: "dielen"
++text
+Für Walter.
+= For Walter.
+Nach Feierabend
+= Open after the
+öffnen.
+= last round.
+? Nimm die Schere und zieh sie an der Linie entlang, von links nach rechts.
+= Take hold of the scissors and draw them along the line, from left to right.
+? Wenn du zu schnell bist, bleibt sie stehen. Sie wartet auf dich.
+= If you go too fast, they stop. They will wait for you.
 
 @raetsel r_elsbeth12 art=handgriff gibt=a12_elsbeth
 # Zwei Seiten, beidseitig
@@ -1014,9 +1039,27 @@ hedda: Ich habe nur eine bekommen.
 = The oldest envelope in the house
 Hundert Jahre lang hat ihn jede Leitung gekannt oder nicht gekannt, und keine hat ihn geöffnet. Du fährst mit der Schere unter das Siegel. Der Kranich bleibt heil.
 = For a hundred years every Keeper either knew about it or didn’t, and none of them opened it. You slide the scissors under the seal. The crane stays whole.
-+griff lesen_s12 raetsel=r_seite12
++griff oeffnen_s12 raetsel=r_kranich12 gibt=m_kranich12
+# Unter dem Siegel entlang
+= Along beneath the seal
+Die Klappe geht auf, und der Kranich fährt mit, heil, auf einem Bein. So steht er seit über hundert Jahren. Ihn hat auch nie jemand gefragt, ob er sich setzen möchte.
+= The flap opens and the crane goes along for the ride, in one piece, on one leg. It has been standing like that for more than a hundred years. Nobody ever asked it whether it would like to sit down either.
++griff lesen_s12 raetsel=r_seite12 wenn=m_kranich12
 # Lesen
 = Read
+@raetsel r_kranich12 art=handgriff
+# Der zweite Schnitt
+= The second cut
+Führ die Schere um das Siegel herum. Der Kranich soll heil bleiben.
+= Guide the scissors around the seal. The crane is to stay in one piece.
+$ handgriff: "aufschneiden"
+$ was: "kranich"
+$ grund: "metall"
+? Erst schräg nach unten, dann im Bogen unter dem Siegel durch, dann wieder hinauf.
+= First down at a slant, then in a curve beneath the seal, then up again.
+? Im Bogen darfst du ruhig noch langsamer sein.
+= You can safely go even more slowly in the curve.
+
 @raetsel r_seite12 art=handgriff gibt=a12_seite_zwei
 # Die andere Hälfte der Urkunde
 = The other half of the charter
@@ -1825,7 +1868,7 @@ milo: Das muss noch fertig werden, bevor es hell wird. Sonst zählt es nicht. Bu
 = Book one hundred
 Es liegt vor Hedda auf dem Tisch, noch immer in Folie. Sie hat die Hände daraufgelegt, wie auf ein Tier, das schläft. „Es ist seit gestern dran“, sagt sie. „Ich bekomme es nicht auf. Hundert Jahre, und dann scheitert man an der Folie.“
 = It is lying in front of Hedda on the table, still in its wrapping. She has laid her hands on it, as you would on a sleeping animal. “It has been due since yesterday,” she says. “I can’t get it open. A hundred years, and then you’re defeated by the wrapping.”
-+griff auf100_12 gibt=a12_hundert
++griff auf100_12 raetsel=r_folie12 gibt=a12_hundert
 # Die Folie mit der Schere aufschneiden
 = Cut open the wrapping with the scissors
 Es ist der dritte Schnitt in dieser Nacht, und wieder geht dabei etwas auf. Hedda schlägt die erste Seite auf und schreibt drei Wörter, in jede Spalte eins. Was: „Nichts.“ Wem: „Niemandem.“ Wo: „Nirgends.“ Sie pustet über die Tinte. „So habe ich mir das immer vorgestellt“, sagt sie. „Leer, aber ausgefüllt.“
@@ -1835,6 +1878,17 @@ Es ist der dritte Schnitt in dieser Nacht, und wieder geht dabei etwas auf. Hedd
 = Leave it to her
 Hedda zupft an der Folie. Die Folie gewinnt. „Sie haben eine Schere in der Tasche, junger Mensch“, sagt sie. „Ich höre sie.“
 = Hedda picks at the wrapping. The wrapping wins. “You have a pair of scissors in your pocket, my dear,” she says. “I can hear them.”
+@raetsel r_folie12 art=handgriff
+# Der dritte Schnitt
+= The third cut
+Hinauf und dann hinüber. Hedda hört zu, ob du sauber schneidest.
+= Up and then across. Hedda is listening to hear whether you cut cleanly.
+$ handgriff: "aufschneiden"
+$ was: "folie"
+$ grund: "dielen"
+? Unten links anfangen und nach oben schneiden. An der Ecke geht es nach rechts weiter.
+= Start at the bottom left and cut upwards. At the corner it carries on to the right.
+
 @fakt a12_hundert ding bleibt
 # Die erste Zeile von Buch hundert
 = The first line of book one hundred

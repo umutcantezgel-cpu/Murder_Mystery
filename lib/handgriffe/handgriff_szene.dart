@@ -4,6 +4,7 @@ import '../ermittlung/bausteine.dart' show Sprecher;
 import '../klang/kapitelstimme.dart';
 import '../party/daten.dart';
 import 'abdruck.dart';
+import 'aufschneiden.dart';
 import 'befragen.dart';
 import 'blicke.dart';
 import 'blindekuh.dart';
@@ -119,6 +120,7 @@ class HandgriffSzene extends StatelessWidget {
         HandgriffArt.stille => Stille(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.daneben => Daneben(szene: szene, onFertig: onFertig, onZurueck: zurueck, vorher: stand, onStand: onStand),
         HandgriffArt.schraffur => Schraffur(szene: szene, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.aufschneiden => Aufschneiden(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.gluehbirnen => Gluehbirnen(szene: szene, wer: wer, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.blindekuh => BlindeKuh(szene: szene, onFertig: onFertig, onZurueck: zurueck, leute: leute, vorher: stand, onStand: onStand),
         HandgriffArt.rohrpost => Rohrpost(szene: szene, onFertig: onFertig, onZurueck: zurueck, vorher: stand, onStand: onStand),

@@ -10480,6 +10480,21 @@ class LEn extends L {
   }
 
   @override
+  String get handgriff_schere_hilfe =>
+      'Pick up the scissors, set them down at the start and guide them slowly along the line.';
+
+  @override
+  String get handgriff_schere_schnell => 'Slowly. Nothing is supposed to tear.';
+
+  @override
+  String get handgriff_schere_daneben =>
+      'Stay on the edge. All we are doing is opening.';
+
+  @override
+  String get handgriff_schere_tipp =>
+      'Just a little at a time, then a little more.';
+
+  @override
   String get handgriff_birne_hilfe =>
       'Take hold of a bulb and turn it anticlockwise.';
 

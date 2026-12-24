@@ -17171,6 +17171,30 @@ abstract class L {
   /// **'Du hörst: {ruf}. {wo, select, links{Links von dir.} rechts{Rechts von dir.} vorn{Vor dir.} other{Hinter dir.}}'**
   String handgriff_kuh_ansage(String ruf, String wo);
 
+  /// Handgriff Aufschneiden (mit der Schere an einer Kante entlang)
+  ///
+  /// In de, this message translates to:
+  /// **'Nimm die Schere, setz sie an und führ sie langsam an der Linie entlang.'**
+  String get handgriff_schere_hilfe;
+
+  /// Handgriff Aufschneiden (mit der Schere an einer Kante entlang)
+  ///
+  /// In de, this message translates to:
+  /// **'Langsam. Es soll nichts zerreißen.'**
+  String get handgriff_schere_schnell;
+
+  /// Handgriff Aufschneiden (mit der Schere an einer Kante entlang)
+  ///
+  /// In de, this message translates to:
+  /// **'Bleib an der Kante. Hier wird nur aufgemacht.'**
+  String get handgriff_schere_daneben;
+
+  /// Handgriff Aufschneiden (mit der Schere an einer Kante entlang)
+  ///
+  /// In de, this message translates to:
+  /// **'Immer nur ein kleines Stück, dann das nächste.'**
+  String get handgriff_schere_tipp;
+
   /// Handgriff Glühbirnen (am Schminkspiegel herausdrehen)
   ///
   /// In de, this message translates to:

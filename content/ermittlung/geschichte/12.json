@@ -340,9 +340,23 @@
    ],
    "handgriffe": [
     {
+     "id": "schneiden12",
+     "text": "An der Kante entlangschneiden",
+     "zeilen": [
+      "Walter hat die ganze Zeit die Luft angehalten. Jetzt atmet er aus, und auf einmal riecht die Bergstation nach Lavendel."
+     ],
+     "gibt": [
+      "m_auf12"
+     ],
+     "raetsel": "r_auf12"
+    },
+    {
      "id": "lesen12",
      "text": "Den Brief lesen",
      "zeilen": [],
+     "wenn": [
+      "m_auf12"
+     ],
      "raetsel": "r_elsbeth12"
     }
    ]
@@ -380,9 +394,23 @@
    ],
    "handgriffe": [
     {
+     "id": "oeffnen_s12",
+     "text": "Unter dem Siegel entlang",
+     "zeilen": [
+      "Die Klappe geht auf, und der Kranich fährt mit, heil, auf einem Bein. So steht er seit über hundert Jahren. Ihn hat auch nie jemand gefragt, ob er sich setzen möchte."
+     ],
+     "gibt": [
+      "m_kranich12"
+     ],
+     "raetsel": "r_kranich12"
+    },
+    {
      "id": "lesen_s12",
      "text": "Lesen",
      "zeilen": [],
+     "wenn": [
+      "m_kranich12"
+     ],
      "raetsel": "r_seite12"
     }
    ]
@@ -583,7 +611,8 @@
      ],
      "gibt": [
       "a12_hundert"
-     ]
+     ],
+     "raetsel": "r_folie12"
     },
     {
      "id": "zu100_12",
@@ -2574,6 +2603,26 @@
    ]
   },
   {
+   "id": "r_auf12",
+   "art": "handgriff",
+   "titel": "Aufmachen",
+   "text": [],
+   "hilfen": [
+    "Nimm die Schere und zieh sie an der Linie entlang, von links nach rechts.",
+    "Wenn du zu schnell bist, bleibt sie stehen. Sie wartet auf dich."
+   ],
+   "geloest": [],
+   "szene": {
+    "titel": "Aufmachen",
+    "auftrag": "Zum ersten Mal schneidet sie etwas auf. Ganz langsam, an der Kante.",
+    "handgriff": "aufschneiden",
+    "was": "lavendel",
+    "grund": "dielen",
+    "text": "Für Walter.\nNach Feierabend\nöffnen."
+   },
+   "funde": {}
+  },
+  {
    "id": "r_elsbeth12",
    "art": "handgriff",
    "titel": "Zwei Seiten, beidseitig",
@@ -2699,6 +2748,25 @@
    "funde": {}
   },
   {
+   "id": "r_kranich12",
+   "art": "handgriff",
+   "titel": "Der zweite Schnitt",
+   "text": [],
+   "hilfen": [
+    "Erst schräg nach unten, dann im Bogen unter dem Siegel durch, dann wieder hinauf.",
+    "Im Bogen darfst du ruhig noch langsamer sein."
+   ],
+   "geloest": [],
+   "szene": {
+    "titel": "Der zweite Schnitt",
+    "auftrag": "Führ die Schere um das Siegel herum. Der Kranich soll heil bleiben.",
+    "handgriff": "aufschneiden",
+    "was": "kranich",
+    "grund": "metall"
+   },
+   "funde": {}
+  },
+  {
    "id": "r_seite12",
    "art": "handgriff",
    "titel": "Die andere Hälfte der Urkunde",
@@ -2791,6 +2859,24 @@
     "„Zweihundert Tage“, sagt Frau Nothnagel. Sie zählt sie an den Regalbrettern ab. „Dann ist es der neunzehnte Juli. Nachmittags, gegen vier.“ Herr Wachsmuth trägt es sofort in ein Formular ein."
    ],
    "loesung": "200"
+  },
+  {
+   "id": "r_folie12",
+   "art": "handgriff",
+   "titel": "Der dritte Schnitt",
+   "text": [],
+   "hilfen": [
+    "Unten links anfangen und nach oben schneiden. An der Ecke geht es nach rechts weiter."
+   ],
+   "geloest": [],
+   "szene": {
+    "titel": "Der dritte Schnitt",
+    "auftrag": "Hinauf und dann hinüber. Hedda hört zu, ob du sauber schneidest.",
+    "handgriff": "aufschneiden",
+    "was": "folie",
+    "grund": "dielen"
+   },
+   "funde": {}
   },
   {
    "id": "l_bank12",

@@ -125,6 +125,9 @@ enum HandgriffArt {
   /// Die Glühbirnen an einem Schminkspiegel herausdrehen, bis es jemandem nicht mehr zu hell ist.
   gluehbirnen,
 
+  /// Mit der Schere an einer Kante entlang, bis ein Brief oder ein Buch aufgeht.
+  aufschneiden,
+
   /// Weichen stellen und Büchsen durch eine alte Rohrpost schicken.
   rohrpost;
 

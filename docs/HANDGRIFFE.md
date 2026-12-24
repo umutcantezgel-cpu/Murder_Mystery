@@ -519,6 +519,19 @@ das Gesicht im Spiegel ein Stück dunkler, und die Schultern sinken.
 | `dunkel` | Seiten, an denen schon keine Birne mehr brennt |
 | `miene`, `nachher` | das Gesicht am Anfang und nach der vierten Birne |
 
+## `aufschneiden`: mit der Kranichschere an der Kante entlang
+
+Ein Brief, ein versiegelter Umschlag oder ein Buch in Folie. Die Schere liegt daneben. Man nimmt sie,
+setzt sie am Anfang der Linie an und führt sie langsam daran entlang. Ist man zu schnell oder rutscht
+ab, bleibt sie stehen und wartet, kaputt geht nichts. Am Ende geht das Ding auf.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `titel`, `auftrag`, `ende`, `id`, `hilfen` | wie oben |
+| `was` | `lavendel` (Brief, gerade Kante), `kranich` (Umschlag, im Bogen unter dem Siegel durch), `folie` (Buch, hinauf und hinüber) |
+| `text` | was vorn in Handschrift auf dem Brief steht |
+| `grund`, `grundfarbe` | worauf es liegt |
+
 ## `gebote`: wer bietet wirklich
 
 Man steht neben dem Hammer und sieht in den Saal. Alle tun etwas: fächeln, winken, niesen, Karten

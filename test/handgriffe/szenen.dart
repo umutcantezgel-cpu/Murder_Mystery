@@ -317,6 +317,16 @@ const birnenSzene = <String, Object?>{
   'dunkel': ['oben'],
 };
 
+const schnittSzene = <String, Object?>{
+  'handgriff': 'aufschneiden',
+  'id': 'schnitt',
+  'titel': 'Aufmachen',
+  'auftrag': 'Ganz langsam, an der Kante.',
+  'was': 'lavendel',
+  'text': 'Für Walter.',
+  'ende': 'Es riecht nach Lavendel.',
+};
+
 /// Drei Gäste im Kreis, einer steht nur auf der Liste.
 const kuhSzene = <String, Object?>{
   'handgriff': 'blindekuh',
