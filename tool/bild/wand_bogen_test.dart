@@ -16,6 +16,7 @@ import 'package:mordakte/handgriffe/bilderschrift_spiel.dart';
 import 'package:mordakte/handgriffe/handgriff_szene.dart';
 import 'package:mordakte/handgriffe/nahaufnahme.dart';
 import 'package:mordakte/handgriffe/raetsel_szene.dart';
+import 'package:mordakte/handgriffe/bild/faustbank.dart';
 import 'package:mordakte/handgriffe/bild/kasten.dart';
 import 'package:mordakte/handgriffe/bild/kochstelle.dart';
 import 'package:mordakte/handgriffe/bild/labor.dart';
@@ -34,6 +35,8 @@ import 'package:mordakte/handgriffe/bild/bilderreihe.dart';
 import 'package:mordakte/handgriffe/bild/streifen.dart';
 import 'package:mordakte/handgriffe/bild/geraeuschecke.dart';
 import 'package:mordakte/handgriffe/bild/zaehltisch.dart';
+import 'package:mordakte/handgriffe/faust.dart';
+import 'package:mordakte/handgriffe/faust_spiel.dart';
 import 'package:mordakte/handgriffe/kasse.dart';
 import 'package:mordakte/handgriffe/kasse_spiel.dart';
 import 'package:mordakte/handgriffe/pantomime.dart';
@@ -595,6 +598,51 @@ void main() {
         }
         await _ruhe(t, 40);
         await _bild(t, '${id}_4');
+        await t.pumpWidget(const SizedBox());
+        return;
+      }
+      if (s['handgriff'] == 'faust') {
+        final zustand = t.state(find.byType(FaustSzene)) as dynamic, spiel = zustand.spiel as FaustSpiel, plan = zustand.plan as Faustplan, u = zustand.einheit as double;
+        await _ruhe(t, 10);
+        await _bild(t, '${id}_0');
+        Future<void> gib(int i, String name) async {
+          final g = await t.startGesture(plan.platz(i) * u);
+          await _ruhe(t, 2);
+          await g.moveTo((plan.platz(i) + (zustand.faustOrt as Offset)) / 2 * u);
+          await _ruhe(t, 3);
+          if (i == 0) await _bild(t, '${name}_traegt');
+          await g.moveTo((zustand.faustOrt as Offset) * u);
+          await _ruhe(t, 4);
+          final von = zustand.faustOrt as Offset, ende = zustand.endeOrt as Offset, r = plan.richtung;
+          await g.moveTo((von + r * 3) * u);
+          await _ruhe(t, 6);
+          for (var k = 0; k < 40 && spiel.phase == Faustphase.halten; k++) {
+            await g.moveTo((von + (von + r * (plan.schlaff + plan.weg * 0.62) - ende)) * u);
+            await _ruhe(t, 1);
+            if (k == 9) await _bild(t, '${name}_zieht');
+          }
+          await _ruhe(t, 5);
+          await _bild(t, '${name}_sagt');
+          if (spiel.phase == Faustphase.kampf) {
+            for (var k = 0; k < 900 && spiel.phase == Faustphase.kampf; k++) {
+              final zug = (0.62 - spiel.lage * 0.9).clamp(0.05, 1.1);
+              await g.moveTo((von + (von + r * (plan.schlaff + plan.weg * zug) - ende)) * u);
+              await _ruhe(t, 1);
+              if (k == 20 || k == 70 || k == 130) await _bild(t, '${name}_kampf$k');
+            }
+          }
+          await g.up();
+          await _ruhe(t, 36);
+        }
+
+        for (var i = 0; i < spiel.dinge.length; i++) {
+          await gib(i, '${id}_${i + 1}');
+        }
+        await _bild(t, '${id}_alle');
+        await gib(0, '${id}_falsch');
+        await _bild(t, '${id}_gestrichen');
+        await gib(spiel.dinge.indexWhere((d) => d.id == spiel.loesung), '${id}_richtig');
+        await _bild(t, '${id}_ende');
         await t.pumpWidget(const SizedBox());
         return;
       }

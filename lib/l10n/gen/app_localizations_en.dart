@@ -10997,6 +10997,57 @@ class LEn extends L {
       'Look through them once more. Everything is right.';
 
   @override
+  String get handgriff_faust_auftrag => 'Pull on each thing once.';
+
+  @override
+  String get handgriff_faust_hilfe =>
+      'Drag something from the cloth over to the hand, then give it a good pull.';
+
+  @override
+  String get handgriff_faust_zieh => 'Now hold on to the other end and pull.';
+
+  @override
+  String get handgriff_faust_reisst => 'Too hard. Pull, don’t tear.';
+
+  @override
+  String get handgriff_faust_falsch => 'A shake of the head. That wasn’t it.';
+
+  @override
+  String get handgriff_faust_nochmal =>
+      'Which thing was it? Put it in that hand once more.';
+
+  @override
+  String get handgriff_faust_kampf =>
+      'Somebody is pulling back! Keep the knot between the marks.';
+
+  @override
+  String get handgriff_faust_entgleitet =>
+      'It’s gone. Hold it tighter and pull once more.';
+
+  @override
+  String get handgriff_faust_kippt =>
+      'Somebody nearly fell off the chair. Just hold on, don’t topple anyone.';
+
+  @override
+  String get handgriff_faust_tipp_probier =>
+      'Take one that hasn’t been in that hand yet.';
+
+  @override
+  String get handgriff_faust_tipp_weniger =>
+      'It certainly wasn’t this one. One less.';
+
+  @override
+  String get handgriff_faust_tipp_dies => 'Now there is only one left.';
+
+  @override
+  String get handgriff_faust_tipp_zieh =>
+      'Hold the loose end and pull it slowly away from the hand until it goes tight.';
+
+  @override
+  String get handgriff_faust_tipp_halte =>
+      'When the other side leans back, pull harder. When it goes slack, ease off.';
+
+  @override
   String get handgriff_kasse_auftrag => 'Check every slot against the list.';
 
   @override

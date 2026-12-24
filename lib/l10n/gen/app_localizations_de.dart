@@ -11040,6 +11040,58 @@ class LDe extends L {
       'Schau sie noch einmal in Ruhe durch. Es stimmt alles.';
 
   @override
+  String get handgriff_faust_auftrag => 'Zieh an jedem Ding einmal.';
+
+  @override
+  String get handgriff_faust_hilfe =>
+      'Zieh ein Ding vom Tuch zur Hand hinüber, und dann zieh kräftig daran.';
+
+  @override
+  String get handgriff_faust_zieh =>
+      'Jetzt halte das andere Ende fest und zieh.';
+
+  @override
+  String get handgriff_faust_reisst => 'Zu doll. Ziehen, nicht reißen.';
+
+  @override
+  String get handgriff_faust_falsch => 'Kopfschütteln. Das war es nicht.';
+
+  @override
+  String get handgriff_faust_nochmal =>
+      'Welches Ding war es? Gib es noch einmal in die Hand.';
+
+  @override
+  String get handgriff_faust_kampf =>
+      'Da zieht jemand zurück! Halte den Knoten zwischen den Strichen.';
+
+  @override
+  String get handgriff_faust_entgleitet =>
+      'Weg ist es. Halte es fester und zieh gleich noch einmal.';
+
+  @override
+  String get handgriff_faust_kippt =>
+      'Beinahe wäre jemand vom Stuhl gefallen. Nur halten, nicht umreißen.';
+
+  @override
+  String get handgriff_faust_tipp_probier =>
+      'Nimm eins, das noch niemand in der Hand hatte.';
+
+  @override
+  String get handgriff_faust_tipp_weniger =>
+      'Dieses war es bestimmt nicht. Eins weniger.';
+
+  @override
+  String get handgriff_faust_tipp_dies => 'Jetzt ist nur noch eins übrig.';
+
+  @override
+  String get handgriff_faust_tipp_zieh =>
+      'Halte das lose Ende fest und zieh es langsam von der Hand weg, bis es spannt.';
+
+  @override
+  String get handgriff_faust_tipp_halte =>
+      'Lehnt sich da jemand zurück, dann zieh fester. Wird es locker, gib nach.';
+
+  @override
   String get handgriff_kasse_auftrag => 'Vergleiche jede Rinne mit dem Zettel.';
 
   @override

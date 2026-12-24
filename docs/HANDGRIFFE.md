@@ -836,6 +836,24 @@ Zu allen Gesten einer Runde darf nur eine Karte passen, das prüft `test/handgri
 (`pantomime_spiel.dart`) und als Bewegung in `lib/handgriffe/bild/mime.dart`: wo die Hände sind, wie die Finger stehen und wie
 das Gesicht schaut, zu jedem Zeitpunkt. `Mime` bewegt jede Person des Spiels so.
 
+## `faust`: mit verbundenen Augen
+
+Jemand sitzt mit einem Geschirrtuch um die Augen da und hält die Hand hin. Man zieht ein Ding vom Tuch zu ihm hinüber; sobald er
+zugreift, hat man selbst das andere Ende und zieht. Zu schlaff fühlt er nichts, zu fest reißt es ihm aus der Hand. Jedes Ding kommt
+einmal dran, und jedes Mal sagt er etwas dazu. Danach kommt sein Merksatz (`danach`), und man gibt ihm das eine noch einmal. Beim
+richtigen zieht er zurück: Der gelbe Knoten muss zwischen den Strichen bleiben. Kurz vor jedem Ruck lehnt er sich zurück.
+Loslassen und umreißen kosten nur Zeit, ab dem dritten Mal wird es leichter. Regeln: `faust_spiel.dart`, Bilder: `bild/faustbank.dart`.
+
+| Feld | Bedeutung |
+|---|---|
+| `wer` | wer dort sitzt |
+| `dinge` | drei bis sechs: `id`, `form`, `farbe` (sechs Stellen, freiwillig), `name`, `text` (beim ersten Mal), `falsch` (wenn er es noch einmal bekommt), `miene` (`froh`, `staunt`, `boese`, `traurig`, `schief`) |
+| `form` | `kordel`, `leder`, `gurt`, `band`, `wimpel`, `seil`, `schal`, `gummi`, `samt`, `kette`, `boa` |
+| `loesung` | die `id` des Gesuchten |
+| `sekunden`, `staerke`, `samen` | wie lange das Tauziehen dauert (9), wie wild es ist (1) und in welcher Folge er zieht |
+| `anfang`, `danach`, `kampf`, `reisst`, `entgleitet`, `kippt`, `haelt` | was dabei gesagt wird, alles freiwillig |
+| `miene` | sein Gesicht am Schluss (`traurig`) |
+
 ## `kasse`: zählen, bis es stimmt
 
 Kasse machen an einem Zählbrett mit acht Rinnen. Ein Häufchen antippen kippt es auf das Tuch, ein Wisch mit dem Finger schickt
