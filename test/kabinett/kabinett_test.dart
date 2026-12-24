@@ -192,7 +192,7 @@ void main() {
         await t.pump(const Duration(milliseconds: 16));
       }
       expect(bilder.evaluate().length, lessThan(5));
-      for (var i = 0; i < 60; i++) {
+      for (var i = 0; i < 85; i++) {
         await t.pump(const Duration(milliseconds: 16));
       }
       expect(bilder.evaluate().length, laden.evaluate().length);

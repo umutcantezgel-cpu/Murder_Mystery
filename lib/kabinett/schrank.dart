@@ -197,10 +197,12 @@ class Schrank extends StatelessWidget {
       final gross = MediaQuery.textScalerOf(context).scale(10) > 13;
       final spalten = box.maxWidth >= 1240 ? 7 : (box.maxWidth >= 1000 ? 6 : (box.maxWidth >= 760 ? 5 : (box.maxWidth >= 520 ? 4 : (gross ? 2 : 3))));
       final b = ((box.maxWidth - 2 * wange - (spalten - 1) * luft) / spalten).floorToDouble();
+      // Was man zuerst sieht, kommt zuerst: zwei Reihen neben dem breiten Kopf, am Handy die ersten drei.
+      final sofort = spalten * (eng ? 3 : 2);
       final rest = switch (laden.length % spalten) { 0 => spalten, final n => spalten - n };
       return Stack(
         children: [
-          Positioned.fill(child: Nachgereicht(nach: 2, child: AlsBild(rand: 12, child: CustomPaint(size: Size.infinite, painter: _Korpus(sims: sims, eng: eng))))),
+          Positioned.fill(child: Nachgereicht(nach: 2, child: AlsBild(rand: 12, child: CustomPaint(size: Size.infinite, painter: _Korpus(sims: sims, eng: eng, dichte: MediaQuery.devicePixelRatioOf(context)))))),
           Padding(
             padding: EdgeInsets.fromLTRB(wange, sims + luft, wange - 1, sims * 0.7 + luft),
             child: Wrap(
@@ -216,7 +218,7 @@ class Schrank extends StatelessWidget {
                     onTap: () => onLade(l.fach),
                     child: MTipp(
                       onTap: () => onLade(l.fach),
-                      child: Lade(name: name(l), stand: schild(l), dinge: [(l.fach.was, hexFarbe(l.fach.farbe))], rang: l.rang, breite: b, samen: i + 3, nach: 3 + i ~/ 2),
+                      child: Lade(name: name(l), stand: schild(l), dinge: [(l.fach.was, hexFarbe(l.fach.farbe))], rang: l.rang, breite: b, samen: i + 3, nach: i < sofort ? 3 + i ~/ 4 : 40 + i ~/ 2),
                     ),
                   ),
                 Semantics(
@@ -235,7 +237,7 @@ class Schrank extends StatelessWidget {
                       breite: b * rest + luft * (rest - 1),
                       hoehe: Lade.hoeheFuer(b),
                       samen: 77,
-                      nach: 4 + laden.length ~/ 2,
+                      nach: 41 + laden.length ~/ 2,
                     ),
                   ),
                 ),
@@ -249,9 +251,25 @@ class Schrank extends StatelessWidget {
 }
 
 class _Korpus extends CustomPainter {
-  _Korpus({required this.sims, required this.eng});
-  final double sims;
+  _Korpus({required this.sims, required this.eng, required this.dichte});
+  final double sims, dichte;
   final bool eng;
+
+  static const _brettHoehe = 62.0;
+  static (double, double, ui.Image)? _brett;
+
+  /// Ein Brett der Rückwand. Es wird einmal gezeichnet und dann den ganzen Schrank hinunter wiederholt.
+  static ui.Image _rueckwand(double breite, double fein) {
+    if (_brett case (final b, final f, final bild) when b == breite && f == fein) return bild;
+    final rekorder = ui.PictureRecorder(), feld = Rect.fromLTWH(0, 0, breite, _brettHoehe);
+    final c = Canvas(rekorder)..scale(fein);
+    maleHolz(Stift(c, 12), Path()..addRect(feld), const Color(0xFF3B2114), h: 0);
+    c.drawRect(feld.deflate(0.2), Paint()..style = PaintingStyle.stroke..strokeWidth = 0.5..color = const Color(0x55000000));
+    final bild = rekorder.endRecording(), fertig = bild.toImageSync((breite * fein).ceil(), (_brettHoehe * fein).ceil());
+    bild.dispose();
+    _brett = (breite, fein, fertig);
+    return fertig;
+  }
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -261,7 +279,13 @@ class _Korpus extends CustomPainter {
       ..save()
       ..scale(e);
     final stift = Stift(canvas, 12);
-    maleHolz(stift, Path()..addRect(Rect.fromLTRB(1.5, s * 0.5, b - 1.5, h - s * 0.3)), const Color(0xFF3B2114), h: 2);
+    final wand = Rect.fromLTRB(1.5, s * 0.5, b - 1.5, h - s * 0.3), brett = _rueckwand(wand.width, e * dichte);
+    stift.schatten(Path()..addRect(wand), h: 2, staerke: 0.7);
+    final reihen = math.max(1, (wand.height / _brettHoehe).round()), je = wand.height / reihen;
+    for (var i = 0; i < reihen; i++) {
+      canvas.drawImageRect(brett, Offset.zero & Size(brett.width.toDouble(), brett.height.toDouble()), Rect.fromLTWH(wand.left, wand.top + je * i, wand.width, je), Paint()..filterQuality = FilterQuality.low);
+    }
+    canvas.drawRect(wand, Paint()..shader = ui.Gradient.linear(wand.topLeft, wand.bottomRight, const [Color(0x10FFD9A0), Color(0x00000000), Color(0x44000000)], const [0, 0.4, 1]));
     canvas.drawRect(Rect.fromLTRB(1.5 + s * 0.35, s, b - 1.5 - s * 0.35, h - s * 0.6), Paint()..color = const Color(0x66000000));
     maleHolz(stift, Path()..addRRect(RRect.fromLTRBR(0, h - s * 0.62, b, h, const Radius.circular(1))), const Color(0xFF4A2B1A), h: 1.4);
     maleHolz(stift, Path()..addRRect(RRect.fromLTRBR(0, s * 0.42, b, s * 0.98, const Radius.circular(1))), const Color(0xFF4A2B1A), h: 1.6);
@@ -272,7 +296,7 @@ class _Korpus extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_Korpus alt) => alt.sims != sims || alt.eng != eng;
+  bool shouldRepaint(_Korpus alt) => alt.sims != sims || alt.eng != eng || alt.dichte != dichte;
 }
 
 /// Das Messingtablett mit den fünf Dingen der Tagesrunde.
