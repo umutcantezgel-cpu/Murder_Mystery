@@ -17171,6 +17171,42 @@ abstract class L {
   /// **'Du hörst: {ruf}. {wo, select, links{Links von dir.} rechts{Rechts von dir.} vorn{Vor dir.} other{Hinter dir.}}'**
   String handgriff_kuh_ansage(String ruf, String wo);
 
+  /// Handgriff Wunderkerzen (Licht von Paar zu Paar weitergeben)
+  ///
+  /// In de, this message translates to:
+  /// **'Nimm das Streichholz und zieh es schnell über die Schachtel.'**
+  String get handgriff_kerze_hilfe;
+
+  /// Handgriff Wunderkerzen (Licht von Paar zu Paar weitergeben)
+  ///
+  /// In de, this message translates to:
+  /// **'Jetzt hinüber zu einer Wunderkerze. Halt die Flamme daran, bis sie sprüht.'**
+  String get handgriff_kerze_holz;
+
+  /// Handgriff Wunderkerzen (Licht von Paar zu Paar weitergeben)
+  ///
+  /// In de, this message translates to:
+  /// **'Nimm eine brennende Wunderkerze und halt sie an die daneben.'**
+  String get handgriff_kerze_weiter;
+
+  /// Handgriff Wunderkerzen (Licht von Paar zu Paar weitergeben)
+  ///
+  /// In de, this message translates to:
+  /// **'Da steht noch niemand mit Licht daneben. Fang bei den Nachbarn an.'**
+  String get handgriff_kerze_weit;
+
+  /// Handgriff Wunderkerzen (Licht von Paar zu Paar weitergeben)
+  ///
+  /// In de, this message translates to:
+  /// **'Eine Böe. Warte, bis sie vorbei ist.'**
+  String get handgriff_kerze_wind;
+
+  /// Handgriff Wunderkerzen (Licht von Paar zu Paar weitergeben)
+  ///
+  /// In de, this message translates to:
+  /// **'{n} von {alle}'**
+  String handgriff_kerze_stand(int n, int alle);
+
   /// Handgriff Aufschneiden (mit der Schere an einer Kante entlang)
   ///
   /// In de, this message translates to:

@@ -10521,6 +10521,30 @@ class LDe extends L {
   }
 
   @override
+  String get handgriff_kerze_hilfe =>
+      'Nimm das Streichholz und zieh es schnell über die Schachtel.';
+
+  @override
+  String get handgriff_kerze_holz =>
+      'Jetzt hinüber zu einer Wunderkerze. Halt die Flamme daran, bis sie sprüht.';
+
+  @override
+  String get handgriff_kerze_weiter =>
+      'Nimm eine brennende Wunderkerze und halt sie an die daneben.';
+
+  @override
+  String get handgriff_kerze_weit =>
+      'Da steht noch niemand mit Licht daneben. Fang bei den Nachbarn an.';
+
+  @override
+  String get handgriff_kerze_wind => 'Eine Böe. Warte, bis sie vorbei ist.';
+
+  @override
+  String handgriff_kerze_stand(int n, int alle) {
+    return '$n von $alle';
+  }
+
+  @override
   String get handgriff_schere_hilfe =>
       'Nimm die Schere, setz sie an und führ sie langsam an der Linie entlang.';
 

@@ -128,6 +128,9 @@ enum HandgriffArt {
   /// Mit der Schere an einer Kante entlang, bis ein Brief oder ein Buch aufgeht.
   aufschneiden,
 
+  /// Ein Streichholz anreißen und das Licht mit Wunderkerzen von Paar zu Paar weitergeben.
+  wunderkerzen,
+
   /// Weichen stellen und Büchsen durch eine alte Rohrpost schicken.
   rohrpost;
 

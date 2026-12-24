@@ -316,7 +316,7 @@
    ],
    "wenn": [
     "thema:merle_trocken12",
-    "!raetsel:r_paare12"
+    "!raetsel:r_funken12"
    ],
    "handgriffe": [
     {
@@ -324,6 +324,15 @@
      "text": "Immer zwei zusammenbringen",
      "zeilen": [],
      "raetsel": "r_paare12"
+    },
+    {
+     "id": "anzuenden12",
+     "text": "Das Streichholz nehmen",
+     "zeilen": [],
+     "wenn": [
+      "raetsel:r_paare12"
+     ],
+     "raetsel": "r_funken12"
     }
    ]
   },
@@ -799,7 +808,7 @@
    ],
    "wenn": [
     "ereignis:kisten12",
-    "!raetsel:r_paare12"
+    "!raetsel:r_funken12"
    ]
   },
   {
@@ -2572,6 +2581,65 @@
  ],
  "raetsel": [
   {
+   "id": "r_funken12",
+   "art": "handgriff",
+   "titel": "Von Hand zu Hand",
+   "text": [],
+   "hilfen": [
+    "Das Streichholz liegt neben der Schachtel. Zieh es schnell über die raue Seite.",
+    "Von da an zieht immer eine brennende Wunderkerze zu einer dunklen daneben hinüber."
+   ],
+   "geloest": [],
+   "szene": {
+    "titel": "Von Hand zu Hand",
+    "auftrag": "Ein einziges Streichholz. Von da an geht es von Hand zu Hand.",
+    "handgriff": "wunderkerzen",
+    "paare": [
+     {
+      "a": "wenk",
+      "b": "enzo",
+      "text": "Herr Wenk hält den Draht mit beiden Händen. Enzo sagt zum ersten Mal an diesem Abend nichts."
+     },
+     {
+      "a": "nothnagel",
+      "b": "burgwart",
+      "text": "„Fünf Zentimeter Abstand“, sagt Frau Nothnagel. Dann misst sie nach. „Vier geht auch.“"
+     },
+     {
+      "a": "habicht",
+      "b": "sommerfeld",
+      "text": "Herr Habicht horcht auf das Knistern. „Ungefähr ein Fis“, sagt er. Frau Sommerfeld nickt sehr höflich."
+     },
+     {
+      "a": "rosi",
+      "b": "can",
+      "text": "Can will es filmen. Dann merkt er, dass er keine Hand mehr frei hat."
+     },
+     {
+      "a": "yilmaz",
+      "b": "kubin",
+      "text": "„Sie rasselt“, sagt Frau Doktor Yilmaz. „Das ist normal“, sagt Herr Kubin. „Die soll das.“"
+     },
+     {
+      "a": "gast11",
+      "b": "petersen",
+      "text": "Herr Petersen hält sie so vorsichtig, als könnte sie es sich noch anders überlegen."
+     },
+     {
+      "a": "swantje",
+      "b": "frank",
+      "text": "Swantje macht den Mund auf und vergisst den Kommentar. Frank sieht hinein wie in ein Fenster."
+     },
+     {
+      "a": "marlies",
+      "b": "hedda",
+      "text": "„Die erste heute, die ich nicht auspusten muss“, sagt Hedda."
+     }
+    ]
+   },
+   "funde": {}
+  },
+  {
    "id": "r_paare12",
    "art": "zuordnen",
    "titel": "Wer hält mit wem?",
@@ -2963,13 +3031,14 @@
    "text": "Merle hat auf der Terrasse etwas Trockenes gefunden. Geh hinaus.",
    "hilfen": [
     "Durch das Foyer und dann durch die Glastür.",
-    "Sie steht an der Kiste mit dem Feuerwerk."
+    "Sie steht an der Kiste mit dem Feuerwerk.",
+    "Erst bekommt jeder jemanden. Dann braucht es nur noch ein Streichholz."
    ],
    "wenn": [
     "ereignis:hundert12"
    ],
    "fertig": [
-    "raetsel:r_paare12"
+    "raetsel:r_funken12"
    ]
   },
   {
@@ -3636,7 +3705,7 @@
   {
    "id": "funken12",
    "zeilen": [
-    "Merle reißt ein einziges Streichholz an. Von da an geht das Licht von Hand zu Hand, einmal rund um die Terrasse.",
+    "Ein einziges Streichholz hat gereicht. Von da an ist das Licht von Hand zu Hand gegangen, einmal rund um die Terrasse.",
     "Erst ist es sehr still. Dann fragt jemand etwas. Dann noch jemand. Es klingt wie Regen, der sich nicht sicher ist, und dann ist er es.",
     {
      "wer": "wenk",

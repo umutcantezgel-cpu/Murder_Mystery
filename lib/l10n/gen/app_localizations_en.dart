@@ -10480,6 +10480,30 @@ class LEn extends L {
   }
 
   @override
+  String get handgriff_kerze_hilfe =>
+      'Take the match and draw it quickly across the box.';
+
+  @override
+  String get handgriff_kerze_holz =>
+      'Now over to a sparkler. Hold the flame to it until it catches.';
+
+  @override
+  String get handgriff_kerze_weiter =>
+      'Take a burning sparkler and hold it to the one next to it.';
+
+  @override
+  String get handgriff_kerze_weit =>
+      'Nobody next to them has a light yet. Start with the neighbours.';
+
+  @override
+  String get handgriff_kerze_wind => 'A gust. Wait until it has passed.';
+
+  @override
+  String handgriff_kerze_stand(int n, int alle) {
+    return '$n of $alle';
+  }
+
+  @override
   String get handgriff_schere_hilfe =>
       'Pick up the scissors, set them down at the start and guide them slowly along the line.';
 

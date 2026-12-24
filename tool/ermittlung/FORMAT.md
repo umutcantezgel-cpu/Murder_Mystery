@@ -297,6 +297,7 @@ Was man daran versteht.
 - Schraffur: `$ handgriff: "schraffur"`, `$ format: "quer"`, `+text`, `+gruss` und `+stelle id` wie beim Brief, kurze Zeilen, höchstens sechs.
 - Glühbirnen: `$ handgriff: "gluehbirnen"`, `$ person: "vera"`, `$ seite: "links"`, `$ dunkel: ["oben"]`, dazu `$ miene:` und `$ nachher:`.
 - Aufschneiden: `$ handgriff: "aufschneiden"`, `$ was: "lavendel"` (oder `"kranich"`, `"folie"`), dazu `$ grund:` und bei Bedarf `+text` für die Aufschrift.
+- Wunderkerzen: `$ handgriff: "wunderkerzen"`, dann je Paar `+paar wenk mit=enzo`, darunter, was geschieht, wenn ihre angeht.
 - Etwas, das an einem Ding sitzt (Wachs auf einem Deckel, ein Zettel im Stiefel): `+ding dose was=blechdose …` und `+fund tropfen was=wachs auf=dose x=2 y=-1`; `x` und `y` zählen dann in den Einheiten des Dings, von seiner Mitte aus.
 - Ruhig bleiben gibt es auch vor einem Pudding: `$ handgriff: "stille"`, `$ bild: "pudding"`.
 - Eine Sitzordnung als Liste (`art=gitter`) wird als `tischordnung` viel schöner: Die Hinweise werden zu `+regel`-Sätzen, Plätze mit Namen zu `+marke`. Marken lieber oben und an den Seiten, unten stehen die Gäste. Höchstens sechs kurze Regeln, sonst wird der Tisch auf dem Handy klein.

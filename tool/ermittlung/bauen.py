@@ -300,6 +300,10 @@ def handgriff(d, b, felder, kapitel):
                 raise Fehler(f'Zeile {t.nr}: `+gast {t.id}` braucht drei `- `-Zeilen: Horchen, Hand, Ärmel')
             szene.setdefault('gaeste', []).append({'id': t.id, 'text': titel(t), 'klang': t.werte['klang'], 'zeilen': t.worte_text('-'), 'pech': zusammen(d, t.worte_text('!')), 'antwort': zusammen(d, t.worte_text('>'))})
             continue
+        if t.typ == 'paar' and szene['handgriff'] == 'wunderkerzen':
+            # `+paar wenk mit=enzo`, darunter, was geschieht, wenn ihre Wunderkerze angeht
+            szene.setdefault('paare', []).append({'a': t.id, 'b': t.werte['mit'], 'text': zusammen(d, zeilen) if zeilen else ''})
+            continue
         if t.typ in ('gast', 'marke'):
             # `tischordnung`: `+gast petersen` (unbekannte mit `# Name`), `+marke tuer bei=0,1` mit `# Tür`
             e = {'id': t.id} | ({'name': titel(t)} if t.worte_text('#') else {})

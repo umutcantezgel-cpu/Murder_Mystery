@@ -40,6 +40,7 @@ import 'tresor.dart';
 import 'vorleser.dart';
 import 'wand.dart';
 import 'wenden.dart';
+import 'wunderkerzen.dart';
 import 'zahlenschloss.dart';
 
 export 'handgriff.dart';
@@ -61,7 +62,7 @@ class HandgriffSzene extends StatelessWidget {
   /// Mit wem man beim Befragen spricht, wenn die Person nicht im Kanon steht.
   final Sprecher? wer;
 
-  /// Name und Aussehen aller, die bei der Tischordnung, den Geboten oder der Blinden Kuh vorkommen.
+  /// Name und Aussehen aller, die bei der Tischordnung, den Geboten, der Blinden Kuh oder den Wunderkerzen vorkommen.
   final Sprecher? Function(String id)? leute;
 
   /// Ein früher gemeldeter Zwischenstand, mit dem es weitergeht, und wohin ein
@@ -122,6 +123,7 @@ class HandgriffSzene extends StatelessWidget {
         HandgriffArt.schraffur => Schraffur(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.aufschneiden => Aufschneiden(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.gluehbirnen => Gluehbirnen(szene: szene, wer: wer, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.wunderkerzen => Wunderkerzen(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.blindekuh => BlindeKuh(szene: szene, onFertig: onFertig, onZurueck: zurueck, leute: leute, vorher: stand, onStand: onStand),
         HandgriffArt.rohrpost => Rohrpost(szene: szene, onFertig: onFertig, onZurueck: zurueck, vorher: stand, onStand: onStand),
         _ => Nahaufnahme(szene: szene, onFertig: onFertig, onZurueck: zurueck),

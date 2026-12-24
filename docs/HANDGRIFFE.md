@@ -532,6 +532,18 @@ ab, bleibt sie stehen und wartet, kaputt geht nichts. Am Ende geht das Ding auf.
 | `text` | was vorn in Handschrift auf dem Brief steht |
 | `grund`, `grundfarbe` | worauf es liegt |
 
+## `wunderkerzen`: das Licht geht von Hand zu Hand
+
+Eine verschneite Terrasse in der Nacht. Paare stehen im Dunkeln und halten zusammen eine Wunderkerze.
+Man reißt das letzte Streichholz an (schnell über die Schachtel ziehen) und steckt die erste an. Danach
+zieht man immer eine brennende zu einer dunklen daneben hinüber, die kommt einem ein Stück entgegen.
+In einer Böe fängt nichts Feuer, man wartet sie ab. Antippen geht auch: Dann reicht der Nachbar weiter.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `titel`, `auftrag`, `ende`, `id`, `hilfen` | wie oben |
+| `paare` | je Paar `a` und `b` (Personen) und `text`, was geschieht, wenn ihre angeht; sechs bis zehn sehen gut aus |
+
 ## `gebote`: wer bietet wirklich
 
 Man steht neben dem Hammer und sieht in den Saal. Alle tun etwas: fächeln, winken, niesen, Karten

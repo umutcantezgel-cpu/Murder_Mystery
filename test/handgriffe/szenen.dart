@@ -317,6 +317,23 @@ const birnenSzene = <String, Object?>{
   'dunkel': ['oben'],
 };
 
+const kerzenSzene = <String, Object?>{
+  'handgriff': 'wunderkerzen',
+  'id': 'kerzen',
+  'titel': 'Von Hand zu Hand',
+  'auftrag': 'Ein einziges Streichholz.',
+  'paare': [
+    {'a': 'wenk', 'b': 'enzo', 'text': 'Null.'},
+    {'a': 'nothnagel', 'b': 'burgwart', 'text': 'Eins.'},
+    {'a': 'habicht', 'b': 'sommerfeld', 'text': 'Zwei.'},
+    {'a': 'rosi', 'b': 'can', 'text': 'Drei.'},
+    {'a': 'yilmaz', 'b': 'kubin', 'text': 'Vier.'},
+    {'a': 'tine', 'b': 'petersen', 'text': 'Fünf.'},
+    {'a': 'swantje', 'b': 'frank', 'text': 'Sechs.'},
+    {'a': 'marlies', 'b': 'hedda', 'text': ''},
+  ],
+};
+
 const schnittSzene = <String, Object?>{
   'handgriff': 'aufschneiden',
   'id': 'schnitt',
