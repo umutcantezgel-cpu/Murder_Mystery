@@ -31,10 +31,11 @@ abstract final class Ortslager {
   /// Zeigt noch eine andere Seite diesen Ort? Dann ist er gleich zu haben.
   static bool gleichFrei(ScenarioDef s) => _offen > 0 && _gezeigt.containsKey(_abdruck(s)) && !_passt(s);
 
-  /// Der fertige Ort zu [s], falls er hier liegt, sonst baut ihn [bauen].
+  /// Der fertige Ort zu [s], falls er hier liegt, sonst baut ihn [bauen]. Seine Schärfe darf von
+  /// [aufloesung] ein wenig abweichen: Mal steht ein Kopf über der Karte, mal nicht.
   static StaticScene nimm(ScenarioDef s, double aufloesung, StaticScene Function() bauen) {
     final StaticScene ort;
-    if (_passt(s) && _ort!.bogenAufloesung == aufloesung) {
+    if (_passt(s) && (_ort!.bogenAufloesung / aufloesung - 1).abs() < 0.2) {
       ort = _ort!..scenario = s;
       _ort = null;
     } else {

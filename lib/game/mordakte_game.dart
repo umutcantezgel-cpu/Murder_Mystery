@@ -1334,6 +1334,9 @@ class MordakteGame extends Game with KeyboardEvents {
   /// In Schritten, bei denen Kacheln und Stücke auf ganzen Bildpunkten beginnen.
   double get _stueckAufloesung => Schonung.an ? ((_bogenAufloesung / 1.25).clamp(1.2, 2.6) * Iso.halfH).round() / Iso.halfH : _bogenAufloesung;
 
+  /// So scharf wie Wände und Möbel, auch wenn der Ort von einer anderen Seite kommt ([Ortslager]).
+  Standbild _neuesStandbild(StaticScene ort) => Standbild(ort, Schonung.an ? ort.bogenAufloesung : _stueckAufloesung, fertig: Schonung.an);
+
   void _syncScenario() {
     final s = session.scenario;
     if (s == null) return;
@@ -1385,7 +1388,7 @@ class MordakteGame extends Game with KeyboardEvents {
     _markers = MarkerPainter(_pal, _text);
     _klassenEbene = KlassenEbene(_pal, _text);
     _standbild?.dispose();
-    _standbild = Standbild(_scene!, _stueckAufloesung, fertig: Schonung.an);
+    _standbild = _neuesStandbild(_scene!);
     _lighting?.dispose();
     _lighting = LightingRenderer(_pal);
     _belebung?.dispose();
@@ -2497,7 +2500,7 @@ class MordakteGame extends Game with KeyboardEvents {
       final sonne = _sonne = sonnig ? Morgensonne(scene) : null;
       _fig.farbe = sonne == null ? null : (o) => sonne.scheintAuf(o) ? sonne.figurenfarbe : null;
       _standbild?.dispose();
-      _standbild = Standbild(scene, _stueckAufloesung, fertig: Schonung.an);
+      _standbild = _neuesStandbild(scene);
     }
     final tag = szLicht == null ? phase != Phase.night && phase != Phase.council && phase != Phase.accusation : szLicht.tag;
     final rand = sonnig ? const SzenenUmgebung(mitte: Morgensonne.dunstMitte, rand: Morgensonne.dunstRand) : umg;
