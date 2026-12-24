@@ -82,8 +82,9 @@ h1 b { display: table; margin-top: .06em; padding: .06em .3em .03em .22em; font-
 .haelfte .links { margin-top: 5rem; }
 
 /* Zwei Bühnen nebeneinander, jede in ihrem Licht. Das Handy steht im Boden. */
-.zwischendurch { padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.zwischendurch { padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .zwischendurch > div { --akzent: #F2C14E; --signal: #C64A2B; --f: #0B1A22; position: relative; overflow: hidden; display: flex; flex-direction: column; background: var(--f); }
+.zwischendurch > .buero { --akzent: #F0B45A; --signal: #D24A2C; --f: #0C130F; }
 .zwischendurch > .puppenhaus { --akzent: #F5B95C; --signal: #D8472F; --f: #140A12; }
 .zwischendurch .raum { position: absolute; inset: 0; width: 100%; height: 72%; object-fit: cover; }
 .zwischendurch > div::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(0deg, var(--f) 34%, color-mix(in srgb, var(--f) 45%, transparent) 62%, color-mix(in srgb, var(--f) 25%, transparent)); }
