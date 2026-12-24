@@ -358,6 +358,27 @@ void main() {
         await t.pumpWidget(const SizedBox());
         return;
       }
+      if (s['handgriff'] == 'trocknen') {
+        final o = t.getCenter(find.byKey(const Key('trocknen-flaeche')));
+        await t.tapAt(o);
+        // Wer nur zusieht, dem brennt er an.
+        await _ruhe(t, 190);
+        await _bild(t, '${id}_2');
+        for (var n = 3, i = 0; i < 60 && find.byKey(const Key('trocknen-fertig')).evaluate().isEmpty; i++) {
+          final g = await t.startGesture(o);
+          for (var k = 0; k < 8; k++) {
+            await g.moveBy(const Offset(7, 0));
+            await t.pump(const Duration(milliseconds: 40));
+          }
+          await g.up();
+          await _ruhe(t, 5);
+          if (i % 9 == 2 && n < 6) await _bild(t, '${id}_${n++}');
+        }
+        await _ruhe(t, 10);
+        await _bild(t, '${id}_6');
+        await t.pumpWidget(const SizedBox());
+        return;
+      }
       if (s['handgriff'] == 'zwerge') {
         final zustand = t.state(find.byType(Zwergenregal)) as dynamic, spiel = zustand.spiel as ZwergeSpiel, u = zustand.einheit as double;
         await t.tapAt(spiel.zwerge[(spiel.stapel.first + 1) % spiel.gesamt].ort.center * u);

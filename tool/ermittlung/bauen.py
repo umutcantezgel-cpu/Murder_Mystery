@@ -405,6 +405,10 @@ def handgriff(d, b, felder, kapitel):
             # `regler`: was man hört, sobald er offen ist, was bei zu viel geschieht und was jemand sagt, wenn der Zeiger oben ist und die Nadel nicht im Grünen
             szene[t.typ] = zusammen(d, zeilen)
             continue
+        if t.typ in ('brenzlig', 'kleiner') and szene['handgriff'] == 'trocknen':
+            # was jemand sagt, wenn es brenzlig riecht, und wem der Hut noch passt, je dreimal der Reihe nach
+            szene.setdefault(t.typ, []).append(zusammen(d, zeilen))
+            continue
         if t.typ == 'zwerg' and szene['handgriff'] == 'zwerge':
             # `+zwerg winkt nr=22`, darunter, was auf seinem Schild steht, und mit `! `, was man denkt, wenn es wieder hängt
             szene.setdefault('zwerge', []).append(

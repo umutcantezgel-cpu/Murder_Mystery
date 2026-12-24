@@ -44,6 +44,7 @@ import 'tathergang.dart';
 import 'tischordnung.dart';
 import 'tonband.dart';
 import 'tresor.dart';
+import 'trocknen.dart';
 import 'vermittlung.dart';
 import 'vorleser.dart';
 import 'waehlscheibe.dart';
@@ -142,6 +143,7 @@ class HandgriffSzene extends StatelessWidget {
         HandgriffArt.zwinkern => Zwinkern(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.bilderschrift => Bilderwand(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.zwerge => Zwergenregal(szene: szene, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.trocknen => HutTrocknen(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.waehlscheibe => Waehlscheibe(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.takt => TaktGeben(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.wunderkerzen => Wunderkerzen(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),

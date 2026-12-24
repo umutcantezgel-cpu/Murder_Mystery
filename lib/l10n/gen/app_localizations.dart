@@ -17417,6 +17417,24 @@ abstract class L {
   /// **'Das ist nicht seins. Er lächelt trotzdem.'**
   String get handgriff_zwerge_falsch;
 
+  /// Handgriff Trocknen (einen nassen Hut vor dem Ofen drehen)
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh am Hut, um ihn zu drehen. Dunkle Seiten sind noch nass.'**
+  String get handgriff_trocknen_hilfe;
+
+  /// Handgriff Trocknen (einen nassen Hut vor dem Ofen drehen)
+  ///
+  /// In de, this message translates to:
+  /// **'Es riecht angebrannt. Schnell weiterdrehen!'**
+  String get handgriff_trocknen_brenzlig;
+
+  /// Handgriff Trocknen (einen nassen Hut vor dem Ofen drehen)
+  ///
+  /// In de, this message translates to:
+  /// **'Die nasseste Seite zum Feuer. Nicht zu lange warten, und nicht kreiseln.'**
+  String get handgriff_trocknen_tipp;
+
   /// Handgriff Aufschneiden (mit der Schere an einer Kante entlang)
   ///
   /// In de, this message translates to:

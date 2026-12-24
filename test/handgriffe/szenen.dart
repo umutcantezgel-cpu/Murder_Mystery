@@ -485,6 +485,16 @@ const waehlSzene = <String, Object?>{
   'falsch': ['Der Zahnarzt.', 'Die Zeitansage.'],
 };
 
+/// Ein Hut, der in einer Teekanne gelandet ist.
+const trockenSzene = <String, Object?>{
+  'handgriff': 'trocknen',
+  'id': 'trocknen',
+  'titel': 'Der Hut am Ofen',
+  'auftrag': 'Dreh den Hut, bis er überall trocken ist.',
+  'brenzlig': ['Es riecht nach Toast.', 'Schon wieder.'],
+  'kleiner': ['Ein Kinderhut.', 'Ein Katzenhut.', 'Ein Eierwärmer.'],
+};
+
 /// Zwölf Zwerge ohne Schild. Drei davon haben dieselbe Nummer auf dem Fuß.
 const zwergeSzene = <String, Object?>{
   'handgriff': 'zwerge',

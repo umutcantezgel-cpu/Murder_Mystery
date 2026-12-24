@@ -667,6 +667,19 @@ sieht man ihnen an, manchmal nur an der Nummer auf ihrem Fuß.
 
 Welche Zwerge es gibt, steht in `Zwergenbild.arten` (`lib/handgriffe/bild/zwerge.dart`).
 
+## `trocknen`: ein nasser Hut vor dem Ofen
+
+Ein Glockenhut hängt an einem Haken vor dem offenen Ofen, draußen zieht die Nacht vorbei. Man zieht daran, und er dreht
+sich. Die Seite am Feuer trocknet, die dunklen sind noch nass. Bleibt eine trockene Seite zu lange vorn, riecht es, und
+wer kreiselt, macht nur Wind. In Kurven dreht er sich von allein weiter. Kleiner wird er in jedem Fall: Unten auf dem
+Bord stehen eine Dame aus Holz, eine Puppe, eine Katze und ein Ei, und er sitzt immer dort, wo er gerade noch passt.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `titel`, `auftrag`, `ende`, `id`, `hilfen` | wie oben |
+| `brenzlig` | was jemand sagt, wenn es angebrannt riecht, der Reihe nach |
+| `kleiner` | wenn er der Dame, der Puppe, der Katze nicht mehr passt |
+
 ## `regler`: ein schwerer Regler am Mischpult
 
 Schwarzes Blech, weiße Griffe, ein beleuchtetes Zeigerinstrument und eine Uhr. Man schiebt den Regler ganz rechts

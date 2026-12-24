@@ -10684,6 +10684,18 @@ class LDe extends L {
       'Das ist nicht seins. Er lächelt trotzdem.';
 
   @override
+  String get handgriff_trocknen_hilfe =>
+      'Zieh am Hut, um ihn zu drehen. Dunkle Seiten sind noch nass.';
+
+  @override
+  String get handgriff_trocknen_brenzlig =>
+      'Es riecht angebrannt. Schnell weiterdrehen!';
+
+  @override
+  String get handgriff_trocknen_tipp =>
+      'Die nasseste Seite zum Feuer. Nicht zu lange warten, und nicht kreiseln.';
+
+  @override
   String get handgriff_schere_hilfe =>
       'Nimm die Schere, setz sie an und führ sie langsam an der Linie entlang.';
 

@@ -155,6 +155,9 @@ enum HandgriffArt {
   /// Eingezogenen Gartenzwergen die Schilder umhängen, die zu ihnen passen.
   zwerge,
 
+  /// Einen nassen Hut vor dem Ofen drehen, bis er überall trocken ist.
+  trocknen,
+
   /// Eine Nummer vom Zettel erraten und auf einer Wählscheibe wählen.
   waehlscheibe,
 

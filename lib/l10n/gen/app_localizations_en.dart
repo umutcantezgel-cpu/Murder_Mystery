@@ -10642,6 +10642,18 @@ class LEn extends L {
       'That isn’t his. He smiles all the same.';
 
   @override
+  String get handgriff_trocknen_hilfe =>
+      'Drag the hat to turn it. The dark sides are still wet.';
+
+  @override
+  String get handgriff_trocknen_brenzlig =>
+      'Something is scorching. Keep turning, quickly!';
+
+  @override
+  String get handgriff_trocknen_tipp =>
+      'Wettest side to the fire. Don’t wait too long, and don’t spin it.';
+
+  @override
   String get handgriff_schere_hilfe =>
       'Pick up the scissors, set them down at the start and guide them slowly along the line.';
 

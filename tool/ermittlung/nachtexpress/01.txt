@@ -716,11 +716,39 @@ Rubys Lied hat nur eine Strophe: „Frag mich nicht, woher ich komme. Frag mich,
 = The hat by the stove
 Rubys Glockenhut hängt an der Ofentür und tropft. Er riecht nach Tee, sagt die Ärztin. Du musst es ihr glauben.
 = Ruby's cloche hat is hanging on the stove door, dripping. It smells of tea, says the doctor. You have to take her word for it.
-+griff wenden
++griff wenden raetsel=r_hut1
 # Ihn umdrehen, damit er gleichmäßig trocknet
 = Turn it so that it dries evenly
 Er wird dabei kleiner. Man kann zusehen. Du hängst ihn vorsichtig zurück und gehst zügig weiter.
 = It is getting smaller. You can watch it happen. You carefully hang it back up and walk on briskly.
+@raetsel r_hut1 art=handgriff
+# Ein Hut mit Zitrone
+= A hat with lemon
+Dreh Rubys Hut, bis er auf allen Seiten trocken ist.
+= Turn Ruby's hat until it is dry on all sides.
+$ handgriff: "trocknen"
++kleiner
+Einer Dame passt er jetzt nur noch, wenn sie ihn als Frisur versteht.
+= A lady could still wear it, provided she thinks of it as a hairstyle.
++kleiner
+Jetzt wäre er etwas für eine Katze. Für eine, die sich nicht wehrt.
+= By now it would do for a cat. One that doesn't put up a fight.
++kleiner
+Er hält jetzt sehr gut ein Ei warm.
+= It would now keep an egg very warm.
++brenzlig
+Es riecht nach Tee, der zu lange nachgedacht hat. Dreh ihn weiter!
+= It smells of tea that has been thinking too long. Keep turning!
++brenzlig
+„Brennt da etwas?“, ruft Ruby. „Nein“, rufst du und drehst.
+= “Is something burning?” calls Ruby. “No,” you call back, turning.
++brenzlig
+Doktor Szabó sieht kurz herüber. „Verbrennung ersten Grades“, sagt sie. „Er wird es überleben.“
+= Doctor Szabó glances across. “First-degree burn,” she says. “It will pull through.”
+? Die dunklen Stellen sind nass. Dort darf er etwas länger am Feuer bleiben.
+= The dark patches are wet. Those may stay by the fire a little longer.
+? Nicht kreiseln. Langsam und gleichmäßig ist am schnellsten fertig.
+= Don't spin it. Slow and steady is done soonest.
 @gespraech secretary wenn=ereignis:e_hut,!ereignis:e_schnee
 Sie sitzt wieder an ihrer Maschine. Ein neues Blatt, ein schwarzes, noch ein weißes.
 = She is back at her machine. A new sheet, a black one, another white one.
