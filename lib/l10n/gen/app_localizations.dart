@@ -11509,6 +11509,12 @@ abstract class L {
   /// **'Der ist noch locker. Ein anderer Stift klemmt.'**
   String get handgriff_dietrich_locker;
 
+  /// Schlossknacken: dieser Stift ist dran
+  ///
+  /// In de, this message translates to:
+  /// **'Dieser klemmt. Schieb ihn weiter, bis es klickt.'**
+  String get handgriff_dietrich_klemmt;
+
   /// Schlossknacken: der Stift ist hoch genug
   ///
   /// In de, this message translates to:

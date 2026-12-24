@@ -6262,6 +6262,10 @@
   "@handgriff_dietrich_locker": {
     "description": "Schlossknacken: dieser Stift ist noch nicht dran"
   },
+  "handgriff_dietrich_klemmt": "Dieser klemmt. Schieb ihn weiter, bis es klickt.",
+  "@handgriff_dietrich_klemmt": {
+    "description": "Schlossknacken: dieser Stift ist dran"
+  },
   "handgriff_dietrich_klick": "Klick. Jetzt loslassen.",
   "@handgriff_dietrich_klick": {
     "description": "Schlossknacken: der Stift ist hoch genug"

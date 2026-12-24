@@ -6852,6 +6852,10 @@ class LDe extends L {
       'Der ist noch locker. Ein anderer Stift klemmt.';
 
   @override
+  String get handgriff_dietrich_klemmt =>
+      'Dieser klemmt. Schieb ihn weiter, bis es klickt.';
+
+  @override
   String get handgriff_dietrich_klick => 'Klick. Jetzt loslassen.';
 
   @override

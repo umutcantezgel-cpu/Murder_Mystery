@@ -23,6 +23,9 @@ void main() {
       s.unter(s.folge[1]);
       expect(s.hebe(5), Stiftereignis.locker);
       expect(s.lasse(), isFalse);
+      s.unter(s.folge[0]);
+      expect(s.hebe(5), Stiftereignis.klemmt);
+      expect(s.lasse(), isFalse, reason: 'Vor dem Klick bleibt er nicht oben.');
       for (final i in s.folge) {
         setze(s, i);
       }

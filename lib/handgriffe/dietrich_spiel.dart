@@ -18,7 +18,7 @@ class Schlossstift {
   bool gerastet = false;
 }
 
-enum Stiftereignis { nichts, locker, klick, zuWeit }
+enum Stiftereignis { nichts, locker, klemmt, klick, zuWeit }
 
 /// Regeln beim Schlossknacken. Unter Spannung klemmt immer nur ein Stift; nur
 /// der rastet ein. Die anderen federn zurück. Zu weit gedrückt, fällt der
@@ -89,7 +89,8 @@ class DietrichSpiel extends ChangeNotifier {
     }
     final war = s.gerastet;
     s.gerastet = s.hub >= s.soll;
-    return s.gerastet && !war ? Stiftereignis.klick : Stiftereignis.nichts;
+    if (s.gerastet && !war) return Stiftereignis.klick;
+    return !s.gerastet && vorher < 2 && s.hub >= 2 ? Stiftereignis.klemmt : Stiftereignis.nichts;
   }
 
   /// Lässt los. Wahr, wenn der Stift sitzen bleibt.

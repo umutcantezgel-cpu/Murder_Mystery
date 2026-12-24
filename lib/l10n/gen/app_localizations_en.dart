@@ -6831,6 +6831,10 @@ class LEn extends L {
       'That one is still loose. Another pin is binding.';
 
   @override
+  String get handgriff_dietrich_klemmt =>
+      'This one is binding. Keep pushing until it clicks.';
+
+  @override
   String get handgriff_dietrich_klick => 'Click. Let go now.';
 
   @override

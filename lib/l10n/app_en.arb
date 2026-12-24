@@ -1908,6 +1908,7 @@
   "karten_blatt_naechste": "Next card",
   "handgriff_dietrich_hilfe": "Hold a pin and push it up slowly.",
   "handgriff_dietrich_locker": "That one is still loose. Another pin is binding.",
+  "handgriff_dietrich_klemmt": "This one is binding. Keep pushing until it clicks.",
   "handgriff_dietrich_klick": "Click. Let go now.",
   "handgriff_dietrich_zuweit": "Too far. A pin has dropped again.",
   "handgriff_tipp_stift": "This pin is binding. Push it up to the line.",
