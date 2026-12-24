@@ -9301,7 +9301,7 @@ class LDe extends L {
   String get altstadt_heim => 'Hineingehen';
 
   @override
-  String get altstadt_helfen => 'Kann ich Ihnen helfen?';
+  String get altstadt_helfen => 'Kann ich helfen?';
 
   @override
   String get altstadt_zeigen => 'Gehört das Ihnen?';
@@ -9996,5 +9996,15 @@ class LDe extends L {
   @override
   String beschattung_beweis_anderes(String was) {
     return 'Darauf sieht man: $was. Für diese Antwort reicht das nicht.';
+  }
+
+  @override
+  String beschattung_stern_fehlt(String was) {
+    return 'Noch nicht im Bild: $was';
+  }
+
+  @override
+  String beschattung_stern_gestutzt(int a, int b) {
+    return 'Aufgefallen: $a, neu angesetzt: $b';
   }
 }

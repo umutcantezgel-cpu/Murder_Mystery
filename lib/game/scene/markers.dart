@@ -67,6 +67,9 @@ class MarkerPainter {
 
   MarkerPainter(this.pal, this.text);
 
+  /// Am großen Bildschirm sitzt man weiter weg: Dort wachsen die Schilder mit.
+  double schrift = 1;
+
   static const _white = Color(0xFFFFFFFF);
   static const _black = Color(0xFF000000);
 
@@ -463,7 +466,7 @@ class MarkerPainter {
 
   /// Namensschild (Bildschirm-Pixel, [anchor] = Unterkante Mitte).
   void nameTag(Canvas c, Offset anchor, String name, Color dot, {double alpha = 1}) {
-    final tp = text.get(name, 11, withAlpha(pal.text, alpha));
+    final tp = text.get(name, 11 * schrift, withAlpha(pal.text, alpha));
     final w = tp.width + 18, h = tp.height + 5;
     final r = RRect.fromRectAndRadius(Rect.fromLTWH(anchor.dx - w / 2, anchor.dy - h, w, h), Radius.circular(h / 2));
     c.drawRRect(r, Paint()..color = withAlpha(const Color(0xFF0C0A10), 0.62 * alpha));
@@ -473,14 +476,14 @@ class MarkerPainter {
 
   /// Bildschirmfläche der Zielbeschriftung (inkl. Spitze), zum Entzerren anderer Schilder.
   Rect targetLabelRect(Offset anchor, String name, {Handlungsbild? bild}) {
-    final tp = text.get(name, 12, pal.text, weight: FontWeight.w700);
+    final tp = text.get(name, 12 * schrift, pal.text, weight: FontWeight.w700);
     final w = tp.width + (bild == null ? 16 : 32), h = tp.height + 7;
     return Rect.fromLTWH(anchor.dx - w / 2, anchor.dy - h - 6, w, h + 6);
   }
 
   /// Beschriftung am Aktionsziel, auf Wunsch mit dem Bildzeichen der Handlung.
   void targetLabel(Canvas c, Offset anchor, String name, double alpha, {Handlungsbild? bild}) {
-    final tp = text.get(name, 12, withAlpha(pal.text, alpha), weight: FontWeight.w700);
+    final tp = text.get(name, 12 * schrift, withAlpha(pal.text, alpha), weight: FontWeight.w700);
     final w = tp.width + (bild == null ? 16 : 32), h = tp.height + 7;
     final r = RRect.fromRectAndRadius(
       Rect.fromLTWH(anchor.dx - w / 2, anchor.dy - h - 6, w, h),

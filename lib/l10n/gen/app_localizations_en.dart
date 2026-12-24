@@ -9960,4 +9960,14 @@ class LEn extends L {
   String beschattung_beweis_anderes(String was) {
     return 'This one shows: $was. It does not prove this answer.';
   }
+
+  @override
+  String beschattung_stern_fehlt(String was) {
+    return 'Not in a picture yet: $was';
+  }
+
+  @override
+  String beschattung_stern_gestutzt(int a, int b) {
+    return 'Noticed: $a, started over: $b';
+  }
 }

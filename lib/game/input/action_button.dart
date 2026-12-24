@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../../stil/schonung.dart';
+import '../../stil/stil.dart';
 import '../mordakte_game.dart';
 import '../scene/wahl_zeichen.dart';
 
@@ -85,6 +86,89 @@ class _ActionButtonState extends State<ActionButton> {
   }
 }
 
+/// Am PC steht statt des runden Knopfs eine Leiste wie oben im Bild: das
+/// Bildchen, das Wort in lesbarer Größe und die Taste. Ohne Ziel ist sie weg.
+class Aktionsleiste extends StatelessWidget {
+  const Aktionsleiste({super.key, required this.game});
+
+  final MordakteGame game;
+
+  @override
+  Widget build(BuildContext context) => ValueListenableBuilder<ActionTarget?>(
+    valueListenable: game.target,
+    builder: (context, ziel, _) {
+      if (ziel == null) return const SizedBox.shrink();
+      final f = MFarben.von(context), s = MSchrift.von(context);
+      return ExcludeFocus(
+        child: Semantics(
+          button: true,
+          label: ziel.label,
+          excludeSemantics: true,
+          onTap: game.triggerAction,
+          child: Material(
+            color: f.grund.withValues(alpha: 0.86),
+            shape: MSchraege(schraege: 10, side: BorderSide(color: f.akzent)),
+            clipBehavior: Clip.antiAlias,
+            child: InkWell(
+              onTap: game.triggerAction,
+              child: CustomPaint(
+                painter: _Fortschritt(ziel.kind == 'cancel' ? game.channelProgress : null, f.akzent),
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 0, 24, 0),
+                  child: SizedBox(
+                    height: 56,
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        SizedBox.square(dimension: 28, child: CustomPaint(painter: _Bildchen(ziel.kind, f.papier))),
+                        const SizedBox(width: 12),
+                        Flexible(child: Text(ziel.label, maxLines: 1, overflow: TextOverflow.ellipsis, style: s.marke.copyWith(color: f.papier, fontSize: 20))),
+                        const SizedBox(width: 14),
+                        ValueListenableBuilder<bool>(
+                          valueListenable: Eingabe.pad,
+                          builder: (context, amPad, _) => Text(amPad ? 'A' : 'E', style: s.marke.copyWith(color: f.akzent, fontSize: 20)),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+    },
+  );
+}
+
+class _Bildchen extends CustomPainter {
+  const _Bildchen(this.kind, this.farbe);
+  final String kind;
+  final Color farbe;
+
+  @override
+  void paint(Canvas canvas, Size size) => _zeichne(canvas, size.center(Offset.zero), kind, farbe);
+
+  @override
+  bool shouldRepaint(_Bildchen alt) => alt.kind != kind || alt.farbe != farbe;
+}
+
+/// Wie weit die eigene Handlung schon ist, als Streifen am unteren Rand.
+class _Fortschritt extends CustomPainter {
+  _Fortschritt(this.stand, this.farbe) : super(repaint: stand);
+  final ValueNotifier<double>? stand;
+  final Color farbe;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final p = stand?.value ?? 0;
+    if (p > 0) canvas.drawRect(Rect.fromLTWH(0, size.height - 5, size.width * p.clamp(0.0, 1.0), 5), Paint()..color = farbe);
+  }
+
+  @override
+  bool shouldRepaint(_Fortschritt alt) => alt.stand != stand || alt.farbe != farbe;
+}
+
 class _ButtonPainter extends CustomPainter {
   final bool enabled;
   final String kind;
@@ -112,64 +196,68 @@ class _ButtonPainter extends CustomPainter {
           ..strokeCap = StrokeCap.round,
       );
     }
-    final ic = c.translate(0, kind.isEmpty ? 0 : -12);
-    final ink = Paint()
-      ..color = enabled ? const Color(0xFFF3E9DC) : const Color(0x55F3E9DC)
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 2.4
-      ..strokeCap = StrokeCap.round
-      ..strokeJoin = StrokeJoin.round;
-    final fill = Paint()..color = ink.color;
-    switch (kind) {
-      case 'search' || 'body' || 'blood' || 'trace':
-        WahlZeichen.handlungsbild(canvas, ic, Handlungsbild.suchen, ink.color, groesse: 2.3);
-        if (kind == 'trace') canvas.drawCircle(ic.translate(-3, -3), 2.5, Paint()..color = const Color(0xFFE04050));
-      case 'lab':
-        final flask = Path()
-          ..moveTo(ic.dx - 3, ic.dy - 10)
-          ..lineTo(ic.dx - 3, ic.dy - 3)
-          ..lineTo(ic.dx - 9, ic.dy + 8)
-          ..lineTo(ic.dx + 9, ic.dy + 8)
-          ..lineTo(ic.dx + 3, ic.dy - 3)
-          ..lineTo(ic.dx + 3, ic.dy - 10);
-        canvas.drawPath(flask, ink);
-        canvas.drawLine(ic.translate(-5, -10), ic.translate(5, -10), ink);
-        canvas.drawCircle(ic.translate(-2, 4), 1.6, fill);
-        canvas.drawCircle(ic.translate(3, 2), 1.2, fill);
-      case 'hide':
-        canvas.drawRRect(RRect.fromRectAndRadius(Rect.fromCenter(center: ic, width: 16, height: 21), const Radius.circular(2)), ink);
-        canvas.drawLine(ic.translate(0, -10), ic.translate(0, 10), ink);
-        canvas.drawCircle(ic.translate(-2.5, 1), 1.2, fill);
-        canvas.drawCircle(ic.translate(2.5, 1), 1.2, fill);
-      case 'npc':
-        WahlZeichen.handlungsbild(canvas, ic, Handlungsbild.sprechen, ink.color, groesse: 2.2);
-      case 'item':
-        canvas.drawLine(ic.translate(0, -10), ic.translate(0, 4), ink);
-        canvas.drawLine(ic.translate(-5, -1), ic.translate(0, 4), ink);
-        canvas.drawLine(ic.translate(5, -1), ic.translate(0, 4), ink);
-        canvas.drawLine(ic.translate(-9, 9), ic.translate(9, 9), ink);
-      case 'revive':
-        final heart = Path()
-          ..moveTo(ic.dx, ic.dy + 9)
-          ..cubicTo(ic.dx - 14, ic.dy - 1, ic.dx - 7, ic.dy - 12, ic.dx, ic.dy - 5)
-          ..cubicTo(ic.dx + 7, ic.dy - 12, ic.dx + 14, ic.dy - 1, ic.dx, ic.dy + 9)
-          ..close();
-        canvas.drawPath(heart, Paint()..color = const Color(0xFFD8384A));
-        canvas.drawLine(ic.translate(-4, -1), ic.translate(4, -1), ink..strokeWidth = 2);
-        canvas.drawLine(ic.translate(0, -5), ic.translate(0, 3), ink);
-      case 'cancel':
-        canvas.drawLine(ic.translate(-7, -7), ic.translate(7, 7), ink);
-        canvas.drawLine(ic.translate(7, -7), ic.translate(-7, 7), ink);
-      default:
-        // Hand (nichts in Reichweite)
-        final hand = RRect.fromRectAndRadius(Rect.fromCenter(center: ic.translate(0, 3), width: 14, height: 12), const Radius.circular(4));
-        canvas.drawRRect(hand, ink);
-        for (final dx in [-4.5, -1.5, 1.5, 4.5]) {
-          canvas.drawLine(ic.translate(dx, -3), ic.translate(dx, -9 + dx.abs() * 0.4), ink..strokeWidth = 2.2);
-        }
-    }
+    _zeichne(canvas, c.translate(0, kind.isEmpty ? 0 : -12), kind, enabled ? const Color(0xFFF3E9DC) : const Color(0x55F3E9DC));
   }
 
   @override
   bool shouldRepaint(_ButtonPainter old) => old.enabled != enabled || old.kind != kind || old.accent != accent;
+}
+
+/// Das Bildchen einer Handlung, auf dem runden Knopf wie in der Leiste am PC.
+void _zeichne(Canvas canvas, Offset ic, String kind, Color farbe) {
+  final ink = Paint()
+    ..color = farbe
+    ..style = PaintingStyle.stroke
+    ..strokeWidth = 2.4
+    ..strokeCap = StrokeCap.round
+    ..strokeJoin = StrokeJoin.round;
+  final fill = Paint()..color = ink.color;
+  switch (kind) {
+    case 'search' || 'body' || 'blood' || 'trace':
+      WahlZeichen.handlungsbild(canvas, ic, Handlungsbild.suchen, ink.color, groesse: 2.3);
+      if (kind == 'trace') canvas.drawCircle(ic.translate(-3, -3), 2.5, Paint()..color = const Color(0xFFE04050));
+    case 'lab':
+      final flask = Path()
+        ..moveTo(ic.dx - 3, ic.dy - 10)
+        ..lineTo(ic.dx - 3, ic.dy - 3)
+        ..lineTo(ic.dx - 9, ic.dy + 8)
+        ..lineTo(ic.dx + 9, ic.dy + 8)
+        ..lineTo(ic.dx + 3, ic.dy - 3)
+        ..lineTo(ic.dx + 3, ic.dy - 10);
+      canvas.drawPath(flask, ink);
+      canvas.drawLine(ic.translate(-5, -10), ic.translate(5, -10), ink);
+      canvas.drawCircle(ic.translate(-2, 4), 1.6, fill);
+      canvas.drawCircle(ic.translate(3, 2), 1.2, fill);
+    case 'hide':
+      canvas.drawRRect(RRect.fromRectAndRadius(Rect.fromCenter(center: ic, width: 16, height: 21), const Radius.circular(2)), ink);
+      canvas.drawLine(ic.translate(0, -10), ic.translate(0, 10), ink);
+      canvas.drawCircle(ic.translate(-2.5, 1), 1.2, fill);
+      canvas.drawCircle(ic.translate(2.5, 1), 1.2, fill);
+    case 'npc':
+      WahlZeichen.handlungsbild(canvas, ic, Handlungsbild.sprechen, ink.color, groesse: 2.2);
+    case 'item':
+      canvas.drawLine(ic.translate(0, -10), ic.translate(0, 4), ink);
+      canvas.drawLine(ic.translate(-5, -1), ic.translate(0, 4), ink);
+      canvas.drawLine(ic.translate(5, -1), ic.translate(0, 4), ink);
+      canvas.drawLine(ic.translate(-9, 9), ic.translate(9, 9), ink);
+    case 'revive':
+      final heart = Path()
+        ..moveTo(ic.dx, ic.dy + 9)
+        ..cubicTo(ic.dx - 14, ic.dy - 1, ic.dx - 7, ic.dy - 12, ic.dx, ic.dy - 5)
+        ..cubicTo(ic.dx + 7, ic.dy - 12, ic.dx + 14, ic.dy - 1, ic.dx, ic.dy + 9)
+        ..close();
+      canvas.drawPath(heart, Paint()..color = const Color(0xFFD8384A));
+      canvas.drawLine(ic.translate(-4, -1), ic.translate(4, -1), ink..strokeWidth = 2);
+      canvas.drawLine(ic.translate(0, -5), ic.translate(0, 3), ink);
+    case 'cancel':
+      canvas.drawLine(ic.translate(-7, -7), ic.translate(7, 7), ink);
+      canvas.drawLine(ic.translate(7, -7), ic.translate(-7, 7), ink);
+    default:
+      // Hand (nichts in Reichweite)
+      final hand = RRect.fromRectAndRadius(Rect.fromCenter(center: ic.translate(0, 3), width: 14, height: 12), const Radius.circular(4));
+      canvas.drawRRect(hand, ink);
+      for (final dx in [-4.5, -1.5, 1.5, 4.5]) {
+        canvas.drawLine(ic.translate(dx, -3), ic.translate(dx, -9 + dx.abs() * 0.4), ink..strokeWidth = 2.2);
+      }
+  }
 }

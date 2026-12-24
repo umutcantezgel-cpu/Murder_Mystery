@@ -750,19 +750,22 @@ class AltstadtSeiteState extends State<AltstadtSeite> with WidgetsBindingObserve
       Text(l.altstadt_buero_text, style: t.text.copyWith(fontSize: 18, height: 1.45)),
       const SizedBox(height: MMass.s16),
       if (b.faelle.wartetJemand) ...[_klient(context), const SizedBox(height: MMass.s16)],
-      MKnopf(key: const ValueKey('schlafen'), text: l.altstadt_bis_morgen, icon: Icons.bedtime_rounded, art: b.faelle.wartetJemand ? MKnopfArt.zweit : MKnopfArt.haupt, breit: true, onPressed: schlafe),
-      if (b.stand.zeit < 2) ...[
-        const SizedBox(height: MMass.s8),
-        MKnopf(text: b.stand.zeit == 0 ? l.altstadt_bis_daemmerung : l.altstadt_bis_abend, icon: Icons.hourglass_bottom_rounded, art: MKnopfArt.zweit, breit: true, onPressed: () => unawaited(_wechsle(leben!.bleibSitzen, bei: StadtKarte.tuer))),
-      ],
+      for (final (i, k) in [
+        // Tagsüber steht das Weitergehen vorn: Wer nur kurz hineinschaut, soll
+        // mit der Eingabetaste nicht den ganzen Tag verschlafen.
+        if (b.stand.zeit < 2) ...[
+          MKnopf(key: const ValueKey('weiterbummeln'), text: l.altstadt_weiterbummeln, icon: Icons.directions_walk_rounded, art: b.faelle.wartetJemand ? MKnopfArt.zweit : MKnopfArt.haupt, breit: true, onPressed: () => auf(Auflagenart.keine)),
+          MKnopf(text: b.stand.zeit == 0 ? l.altstadt_bis_daemmerung : l.altstadt_bis_abend, icon: Icons.hourglass_bottom_rounded, art: MKnopfArt.zweit, breit: true, onPressed: () => unawaited(_wechsle(leben!.bleibSitzen, bei: StadtKarte.tuer))),
+        ],
+        MKnopf(key: const ValueKey('schlafen'), text: l.altstadt_bis_morgen, icon: Icons.bedtime_rounded, art: b.stand.zeit < 2 || b.faelle.wartetJemand ? MKnopfArt.zweit : MKnopfArt.haupt, breit: true, onPressed: schlafe),
+        if (b.stand.zeit >= 2) MKnopf(key: const ValueKey('weiterbummeln'), text: l.altstadt_weiterbummeln, art: MKnopfArt.leise, breit: true, onPressed: () => auf(Auflagenart.keine)),
+      ].indexed) ...[if (i > 0) const SizedBox(height: MMass.s8), k],
       if (b.stand.kleider.isNotEmpty) ...[
         const SizedBox(height: MMass.s20),
         Text(l.altstadt_garderobe, style: t.zwischentitel),
         const SizedBox(height: MMass.s8),
         Garderobe(leben: b),
       ],
-      const SizedBox(height: MMass.s16),
-      MKnopf(text: l.altstadt_weiterbummeln, art: MKnopfArt.leise, breit: true, onPressed: () => auf(Auflagenart.keine)),
     ]);
   }
 

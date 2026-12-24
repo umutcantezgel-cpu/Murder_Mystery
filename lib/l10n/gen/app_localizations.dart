@@ -15459,7 +15459,7 @@ abstract class L {
   /// Antwort im Gespräch: nach einem Gefallen fragen.
   ///
   /// In de, this message translates to:
-  /// **'Kann ich Ihnen helfen?'**
+  /// **'Kann ich helfen?'**
   String get altstadt_helfen;
 
   /// Antwort im Gespräch: Fundsachen zeigen.
@@ -16504,6 +16504,18 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Darauf sieht man: {was}. Für diese Antwort reicht das nicht.'**
   String beschattung_beweis_anderes(String was);
+
+  /// Unter dem Stern für die Bilder: was noch fehlt
+  ///
+  /// In de, this message translates to:
+  /// **'Noch nicht im Bild: {was}'**
+  String beschattung_stern_fehlt(String was);
+
+  /// Unter dem Stern fürs unauffällige Folgen: zwei Zahlen
+  ///
+  /// In de, this message translates to:
+  /// **'Aufgefallen: {a}, neu angesetzt: {b}'**
+  String beschattung_stern_gestutzt(int a, int b);
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {
