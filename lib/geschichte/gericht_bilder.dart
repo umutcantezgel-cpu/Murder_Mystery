@@ -303,7 +303,11 @@ enum Saalart {
 
   /// Türkis und Lachs wie ein altes Motel: Sonne durch ein breites Fenster, davor eine Palme. Ihr Schatten
   /// wandert über die Wand, je länger zugehört wird.
-  palme(Color(0xFF2F6460), Color(0xFF1C3A3B), Color(0xFF0D1717), Color(0xFFFFB58A));
+  palme(Color(0xFF2F6460), Color(0xFF1C3A3B), Color(0xFF0D1717), Color(0xFFFFB58A)),
+
+  /// Die Heizung ist aus. Hohe Fenster voller Eisblumen, die mit jedem überzeugten Stuhl weiter abtauen,
+  /// bis man den Baum im Hof sieht.
+  eisblumen(Color(0xFF2A3A4A), Color(0xFF18232E), Color(0xFF0B1015), Color(0xFFB9D9F2));
 
   const Saalart(this.oben, this.mitte, this.unten, this.licht);
   final Color oben, mitte, unten, licht;
@@ -335,6 +339,9 @@ class Gerichtssaal extends CustomPainter {
         _scheinwerfer(canvas, size);
       case Saalart.palme:
         _abendfenster(canvas, size);
+        _sockel(canvas, size);
+      case Saalart.eisblumen:
+        _winterfenster(canvas, size);
         _sockel(canvas, size);
     }
   }
@@ -562,6 +569,83 @@ class Gerichtssaal extends CustomPainter {
           ..style = PaintingStyle.stroke
           ..strokeWidth = math.max(2, lang * 0.016),
       );
+  }
+
+  void _winterfenster(Canvas canvas, Size size) {
+    final w = size.width, h = size.height, warm = (stand / 12).clamp(0.0, 1.0);
+    final breit = math.min(w * 0.42, h * 0.3), hoch = h * 0.6, anzahl = math.max(2, (w / (breit * 1.25)).floor()), luecke = (w - anzahl * breit) / (anzahl + 1);
+    final licht = Color.lerp(art.licht, const Color(0xFFFFE2B0), warm)!;
+    final rahmen = Paint()..color = const Color(0xFF131A20);
+    final ast = Paint()
+      ..color = const Color(0xFF16202A).withValues(alpha: 0.2 + 0.5 * warm)
+      ..style = PaintingStyle.stroke
+      ..strokeCap = StrokeCap.round;
+    final eis = Paint()
+      ..color = art.licht.withValues(alpha: 0.3)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.5
+      ..strokeCap = StrokeCap.round;
+    for (var i = 0; i < anzahl; i++) {
+      final feld = Rect.fromLTWH(luecke + i * (breit + luecke), h * 0.05, breit, hoch);
+      canvas
+        ..drawRect(feld.inflate(7), rahmen)
+        ..drawRect(feld, Paint()..shader = LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [licht.withValues(alpha: 0.3 + 0.12 * warm), licht.withValues(alpha: 0.12 + 0.08 * warm)]).createShader(feld))
+        ..save()
+        ..clipRect(feld);
+      // Ein einziger Baum steht hinter allen Fenstern.
+      _ast(canvas, Offset(w * 0.5, h * 0.72), -math.pi / 2, h * 0.17, math.min(w, h) * 0.03, 0, ast, math.Random(4));
+      final zufall = math.Random(31 + i), blumen = Path();
+      const zahl = 26;
+      for (var n = 0; n < zahl; n++) {
+        final unten = zufall.nextDouble() < 0.6, seite = zufall.nextBool();
+        final von = unten ? Offset(feld.left + zufall.nextDouble() * breit, feld.bottom) : Offset(seite ? feld.left : feld.right, feld.top + zufall.nextDouble() * hoch);
+        final winkel = (unten ? -math.pi / 2 : (seite ? -0.5 : math.pi + 0.5)) + (zufall.nextDouble() - 0.5) * 1.3;
+        final lang = breit * (0.4 + zufall.nextDouble() * 0.75), biegung = (zufall.nextDouble() - 0.5) * 0.12;
+        // Vom Rand her taut es zuletzt: Jede Blume schrumpft, die letzten verschwinden ganz.
+        final rest = (1.25 - 1.3 * warm - 0.25 * n / zahl).clamp(0.0, 1.0);
+        if (rest > 0.04) _eisblume(blumen, von, winkel, lang * rest, biegung);
+      }
+      canvas
+        ..drawPath(blumen, eis)
+        ..restore()
+        ..drawRect(Rect.fromLTWH(feld.center.dx - 3, feld.top, 6, hoch), rahmen)
+        ..drawRect(Rect.fromLTWH(feld.left, feld.top + hoch * 0.34, breit, 6), rahmen);
+      // Der Schein auf dem Boden davor.
+      final boden = Path()..addPolygon([Offset(feld.left, h * 0.7), Offset(feld.right, h * 0.7), Offset(feld.right + breit * 0.3, h), Offset(feld.left + breit * 0.1, h)], true);
+      canvas.drawPath(boden, Paint()..color = licht.withValues(alpha: 0.03 + 0.05 * warm));
+    }
+  }
+
+  void _ast(Canvas canvas, Offset von, double winkel, double lang, double dick, int tiefe, Paint farbe, math.Random zufall) {
+    final bis = von + Offset(math.cos(winkel), math.sin(winkel)) * lang;
+    canvas.drawLine(von, bis, farbe..strokeWidth = math.max(1.2, dick));
+    if (tiefe == 6) return;
+    for (final seite in const [-1, 1]) {
+      _ast(canvas, bis, winkel + seite * (0.3 + zufall.nextDouble() * 0.32), lang * (0.72 + zufall.nextDouble() * 0.14), dick * 0.62, tiefe + 1, farbe, zufall);
+    }
+  }
+
+  /// Ein Farnwedel aus Eis: ein gebogener Stiel, links und rechts Nadeln, die zur Spitze hin kürzer werden.
+  void _eisblume(Path weg, Offset von, double winkel, double lang, double biegung) {
+    const glieder = 13;
+    var p = von, w = winkel;
+    weg.moveTo(p.dx, p.dy);
+    for (var i = 1; i <= glieder; i++) {
+      w += biegung;
+      p += Offset(math.cos(w), math.sin(w)) * (lang / glieder);
+      weg.lineTo(p.dx, p.dy);
+      final nadel = lang * 0.3 * (1 - i / (glieder + 1));
+      for (final seite in const [-1, 1]) {
+        final q = p + Offset(math.cos(w + seite * 0.95), math.sin(w + seite * 0.95)) * nadel;
+        final mitte = Offset.lerp(p, q, 0.55)!, kurz = nadel * 0.34;
+        weg
+          ..moveTo(p.dx, p.dy)
+          ..lineTo(q.dx, q.dy)
+          ..moveTo(mitte.dx, mitte.dy)
+          ..lineTo(mitte.dx + math.cos(w) * kurz, mitte.dy + math.sin(w) * kurz);
+      }
+      weg.moveTo(p.dx, p.dy);
+    }
   }
 
   @override
