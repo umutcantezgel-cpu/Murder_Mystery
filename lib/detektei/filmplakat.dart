@@ -275,7 +275,7 @@ class Filmplakat extends StatelessWidget {
 /// Alle Titel nebeneinander. Fokus (Pfeiltasten, Controller) oder Tipp wählt; ein Tipp auf das
 /// gewählte Plakat öffnet dessen Seite.
 class Plakatreihe extends StatefulWidget {
-  const Plakatreihe({super.key, required this.titel, required this.gewaehlt, required this.onWahl, required this.breite, this.rand = 0});
+  const Plakatreihe({super.key, required this.titel, required this.gewaehlt, required this.onWahl, required this.breite, this.rand = 0, this.abschnitte = const {}});
 
   final List<Filmtitel> titel;
   final int gewaehlt;
@@ -285,9 +285,18 @@ class Plakatreihe extends StatefulWidget {
   /// Abstand zum Bildrand; die Reihe rollt bis an die Kante.
   final double rand;
 
-  static const luecke = 12.0;
+  /// Womit an dieser Stelle etwas Neues beginnt („Krimiabende“): steht über dem Plakat, davor bleibt mehr Platz.
+  final Map<int, String> abschnitte;
 
-  static double hoehe(double breite) => breite * Filmplakat.verhaeltnis * 1.1 + 12;
+  static const luecke = 12.0;
+  static const _absatz = 34.0;
+  static const _schild = 26.0;
+
+  static double hoehe(double breite) => breite * Filmplakat.verhaeltnis * 1.1 + _schild + 2;
+
+  /// Breite der ganzen Reihe ohne die Plakate selbst.
+  static double zwischenraum(int zahl, Map<int, String> abschnitte) =>
+      zahl < 2 ? 0 : (zahl - 1) * luecke + abschnitte.keys.where((i) => i > 0).length * (_absatz - luecke);
 
   @override
   State<Plakatreihe> createState() => _PlakatreiheState();
@@ -317,7 +326,9 @@ class _PlakatreiheState extends State<Plakatreihe> {
   void _zeigen({bool sofort = false}) {
     if (!mounted || !_rolle.hasClients) return;
     final p = _rolle.position;
-    final mitte = widget.gewaehlt * (widget.breite + Plakatreihe.luecke) + widget.breite / 2 + widget.rand - p.viewportDimension / 2;
+    final davor = {for (final MapEntry(:key, :value) in widget.abschnitte.entries) if (key <= widget.gewaehlt) key: value};
+    final links = widget.rand + widget.gewaehlt * widget.breite + Plakatreihe.zwischenraum(widget.gewaehlt + 1, davor);
+    final mitte = links + widget.breite / 2 - p.viewportDimension / 2;
     final ziel = mitte.clamp(0.0, p.maxScrollExtent);
     sofort || MBewegung.ruhig(context) ? _rolle.jumpTo(ziel) : _rolle.animateTo(ziel, duration: MBewegung.normal(context), curve: Curves.easeOutCubic);
   }
@@ -333,12 +344,12 @@ class _PlakatreiheState extends State<Plakatreihe> {
         clipBehavior: Clip.none,
         padding: EdgeInsets.symmetric(horizontal: widget.rand),
         itemCount: widget.titel.length,
-        separatorBuilder: (_, _) => const SizedBox(width: Plakatreihe.luecke),
+        separatorBuilder: (_, i) => SizedBox(width: widget.abschnitte.containsKey(i + 1) ? Plakatreihe._absatz : Plakatreihe.luecke),
         itemBuilder: (context, i) {
           final f = widget.titel[i];
           final an = i == widget.gewaehlt;
           void tippen() => an ? (f.ansehen ?? f.spielen)() : widget.onWahl(i);
-          return Align(
+          final plakat = Align(
             alignment: Alignment.bottomCenter,
             child: Semantics(
               button: true,
@@ -363,6 +374,25 @@ class _PlakatreiheState extends State<Plakatreihe> {
                 ),
               ),
             ),
+          );
+          final schild = widget.abschnitte[i];
+          if (schild == null) return plakat;
+          return Stack(
+            clipBehavior: Clip.none,
+            children: [
+              plakat,
+              // Das Schild darf breiter sein als sein Plakat: Daneben steht über der Reihe nichts.
+              Positioned(
+                left: 0,
+                top: 0,
+                child: IgnorePointer(
+                  child: Semantics(
+                    header: true,
+                    child: Text(schild, softWrap: false, textScaler: TextScaler.noScaling, style: MPapierSchrift.marke.copyWith(color: MFarben.von(context).akzentHell)),
+                  ),
+                ),
+              ),
+            ],
           );
         },
       ),

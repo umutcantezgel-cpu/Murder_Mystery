@@ -2237,6 +2237,15 @@ class LDe extends L {
   String get detektei_ton_abenteuer => 'Abenteuer';
 
   @override
+  String get detektei_reihe_geschichte => 'Die Geschichte';
+
+  @override
+  String get detektei_reihe_zwischendurch => 'Für zwischendurch';
+
+  @override
+  String get detektei_reihe_abende => 'Krimiabende, allein oder zusammen';
+
+  @override
   String get detektei_sammlung => 'Sammlung';
 
   @override

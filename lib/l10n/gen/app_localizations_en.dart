@@ -2224,6 +2224,15 @@ class LEn extends L {
   String get detektei_ton_abenteuer => 'Adventure';
 
   @override
+  String get detektei_reihe_geschichte => 'The story';
+
+  @override
+  String get detektei_reihe_zwischendurch => 'Side jobs and puzzles';
+
+  @override
+  String get detektei_reihe_abende => 'Mystery nights, solo or together';
+
+  @override
   String get detektei_sammlung => 'Collection';
 
   @override

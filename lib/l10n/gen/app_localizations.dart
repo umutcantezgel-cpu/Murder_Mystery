@@ -3877,6 +3877,24 @@ abstract class L {
   /// **'Abenteuer'**
   String get detektei_ton_abenteuer;
 
+  /// No description provided for @detektei_reihe_geschichte.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Geschichte'**
+  String get detektei_reihe_geschichte;
+
+  /// No description provided for @detektei_reihe_zwischendurch.
+  ///
+  /// In de, this message translates to:
+  /// **'Für zwischendurch'**
+  String get detektei_reihe_zwischendurch;
+
+  /// No description provided for @detektei_reihe_abende.
+  ///
+  /// In de, this message translates to:
+  /// **'Krimiabende, allein oder zusammen'**
+  String get detektei_reihe_abende;
+
   /// No description provided for @detektei_sammlung.
   ///
   /// In de, this message translates to:
