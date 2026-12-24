@@ -106,7 +106,7 @@
     "de": "Dein erster Tag in der Detektei beginnt mit einem Baum.",
     "en": "Your first day at the agency begins with a tree."
    },
-   "minuten": 55
+   "minuten": 80
   },
   "schlosskeller_01": {
    "titel": {
@@ -227,7 +227,7 @@
     "de": "Dein Geburtstag, deine Freunde und ein Mann, der Namen nicht verschenkt.",
     "en": "Your birthday, your friends and a man who doesn’t give names away."
    },
-   "minuten": 40
+   "minuten": 50
   },
   "gewoelbe_02": {
    "titel": {
@@ -337,7 +337,7 @@
     "de": "Oktober 1891. Du bist nur zum Essen hier. Dann bittet dich der Hausherr um einen Gefallen.",
     "en": "October 1891. You are only here for dinner. Then the master of the house asks you a favour."
    },
-   "minuten": 70
+   "minuten": 90
   },
   "ravensmoor_02": {
    "titel": {
@@ -348,7 +348,7 @@
     "de": "Ein Donnerschlag, zehn Minuten Dunkelheit, und Lord Edmund steht nicht mehr auf.",
     "en": "A clap of thunder, ten minutes of darkness, and Lord Edmund does not get up again."
    },
-   "minuten": 60
+   "minuten": 75
   },
   "ravensmoor_03": {
    "titel": {

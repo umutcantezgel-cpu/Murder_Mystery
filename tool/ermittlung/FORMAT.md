@@ -293,6 +293,11 @@ Was man daran versteht.
 - Magnet: `$ handgriff: "magnet"`, je Ding `+fang glas was=einmachglas x=62 tief=92 schwer=2 muss=ja gibt=f_x` und darunter der Gedanke dazu. Fertig, wenn alles mit `muss=ja` oben ist.
 - Blicke: `$ handgriff: "blicke"`, `+tafel` mit den zwei Hälften des Titels, je Mensch `+blick edda` mit `# Edda` und dem Gedanken darunter. Mit `$ rand: true` stattdessen `+ausgerollt`: Dann legt man den abgeschnittenen Streifen an.
 - Gebote: `$ handgriff: "gebote"`, `$ start: 400`, `$ leute: "nachtweih,zobel,edda"` (von hinten links nach vorn rechts), je Gebot `+gebot zobel geste=karte preis=450 nebenbei=edda:faecher,milo:winken schauen=renate` und darunter der Satz des Auktionators, für alle und für `bild` ein `+protest edda`.
+- Blinde Kuh: `$ handgriff: "blindekuh"`, `$ auch: ["tim","selin"]` (stehen zur Wahl, spielen aber nicht mit), je Gast `+gast baran klang=regung_summen` mit `# Summ, summ` (das Geräusch als Wort), drei Zeilen (Horchen, Hand, Ärmel), `! ` (falsch geraten) und `> ` (richtig geraten).
+- Schraffur: `$ handgriff: "schraffur"`, `$ format: "quer"`, `+text`, `+gruss` und `+stelle id` wie beim Brief, kurze Zeilen, höchstens sechs.
+- Etwas, das an einem Ding sitzt (Wachs auf einem Deckel, ein Zettel im Stiefel): `+ding dose was=blechdose …` und `+fund tropfen was=wachs auf=dose x=2 y=-1`; `x` und `y` zählen dann in den Einheiten des Dings, von seiner Mitte aus.
+- Ruhig bleiben gibt es auch vor einem Pudding: `$ handgriff: "stille"`, `$ bild: "pudding"`.
+- Eine Sitzordnung als Liste (`art=gitter`) wird als `tischordnung` viel schöner: Die Hinweise werden zu `+regel`-Sätzen, Plätze mit Namen zu `+marke`. Marken lieber oben und an den Seiten, unten stehen die Gäste. Höchstens sechs kurze Regeln, sonst wird der Tisch auf dem Handy klein.
 - Schlussfrage von Funk, Wand, Geräuschen und Schritten: `+frage` mit einer Zeile, dann 2 bis 4 Mal `+antwort` (die eine mit `richtig=ja`), bei den falschen `! `, warum nicht.
 
 ## Was wohin gehört

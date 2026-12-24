@@ -1,7 +1,7 @@
 // Bildwerkstatt: Aufgaben an der Pinnwand (Reihe, Fäden, Stempel), dazu Zahlenschloss und Scheibe, je am Anfang,
 // mitten im Zug und gelöst. Keine Behauptungen; nur zum Ansehen.
 // Aufruf: flutter test tool/bild/wand_bogen_test.dart   →  build/bild/wand_<id>_<n>.png
-//   GERAET=pc quer, NUR=<id>, DATEI=<kapitel.json> nimmt die Rätsel eines langen
+//   GERAET=pc quer, NUR=<id>[,<id>], DATEI=<kapitel.json> nimmt die Rätsel eines langen
 //   Kapitels, SCHRIFT=2 doppelt so große Schrift.
 import 'dart:convert';
 import 'dart:io';
@@ -69,7 +69,7 @@ void main() {
   });
   for (final s in _szenen()) {
     final id = s['id']! as String;
-    if ((_umgebung['NUR'] ?? id) != id) continue;
+    if (_umgebung['NUR'] case final nur? when !nur.split(',').contains(id)) continue;
     testWidgets(id, (t) async {
       t.view.physicalSize = (_pc ? const Size(1280, 720) : const Size(390, 844)) * 2;
       t.view.devicePixelRatio = 2;
