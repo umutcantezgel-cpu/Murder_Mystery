@@ -57,6 +57,8 @@ class _ZielZettelState extends State<ZielZettel> with SingleTickerProviderStateM
     _pruefe();
   }
 
+  final _neu = GlobalKey();
+
   void _pruefe() {
     final merk = widget.merk;
     final vorher = merk.zettel;
@@ -78,7 +80,8 @@ class _ZielZettelState extends State<ZielZettel> with SingleTickerProviderStateM
 
   @override
   Widget build(BuildContext context) {
-    final neu = widget.ziel == null ? (widget.sonst ?? const SizedBox.shrink()) : _Zettel(text: widget.ziel!.text, onTap: widget.onTap);
+    // Liegt darüber das alte Blatt, steht dieses eine Ebene tiefer; der Schlüssel behält ihm die Wahl am Controller.
+    final neu = KeyedSubtree(key: _neu, child: widget.ziel == null ? (widget.sonst ?? const SizedBox.shrink()) : _Zettel(text: widget.ziel!.text, onTap: widget.onTap));
     final alt = _alt;
     if (alt == null) return neu;
     return AnimatedBuilder(

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Zwischen diesen Sprachen wählt man in den Einstellungen von Android (ab 13) unter „App-Sprachen“.
+     lib/app/sprachwahl.dart hält das mit der Wahl im Spiel gleich. -->
+<locale-config xmlns:android="http://schemas.android.com/apk/res/android">
+    <locale android:name="en"/>
+    <locale android:name="de"/>
+</locale-config>

@@ -673,22 +673,11 @@ $ farbe: "4a2f1f"
 Es klackt, ganz trocken, wie ein müder Witz. Hinter der Scheibe liegt eine dritte Postkarte. Die hat Brandt nie abgeschickt.
 = It clicks, very drily, like a tired joke. Behind the dial is a third postcard. Brandt never sent that one.
 
-@raetsel r_einlegen art=reihe gibt=m_band_liegt
+@raetsel r_einlegen art=handgriff gibt=m_band_liegt
 # Ein Tonband einlegen
 = Threading a tape
-In der Schachtel liegt eine Karte in Lenz’ Schrift: „Für Anfänger. Also für mich.“ Die Schritte sind leider durcheinandergeraten.
-= In the box is a card in Lenz’s handwriting: “For beginners. That is to say, for me.” Unfortunately the steps have got mixed up.
-+teile
-Die volle Spule links aufsetzen
-= Put the full reel on the left
-Den Anfang des Bandes ein Stück herausziehen
-= Pull out a bit of the beginning of the tape
-Das Band durch den Schlitz am Tonkopf führen
-= Guide the tape through the slot by the sound head
-Das Ende um die leere Spule rechts wickeln
-= Wind the end round the empty reel on the right
-Die dritte Taste drücken und still sein
-= Press the third button and be quiet
+Leg das Band ein. Lenz’ Karte hilft, so gut sie kann.
+= Thread the tape. Lenz’s card helps as best it can.
 ? Ein Band läuft von links nach rechts, wie ein Satz.
 = A tape runs from left to right, like a sentence.
 ? Erst muss die Spule sitzen. Dann kann man an ihr ziehen.
@@ -697,6 +686,63 @@ Die dritte Taste drücken und still sein
 = Put it on the left, pull out, past the sound head, wind it on the right, press the button.
 ! Die Spulen drehen sich. Erst rauscht es nur. Fatma greift nach deinem Ärmel. Dann kommt der erste Ton, so klar, als wäre er gerade erst fertig geworden.
 = The reels turn. At first there is only hiss. Fatma reaches for your sleeve. Then comes the first note, as clear as if it had only just been finished.
+$ handgriff: "handwerk"
+$ bild: "bandgeraet"
++anfang
+In der Schachtel liegt eine Karte in Lenz’ Schrift: „Für Anfänger. Also für mich.“
+= In the box is a card in Lenz’s handwriting: “For beginners. That is to say, for me.”
++rat
+Ein Band läuft von links nach rechts, wie ein Satz.
+= A tape runs from left to right, like a sentence.
++schritt spule art=tragen
+Die volle Spule links aufsetzen
+= Put the full reel on the left
+! Sie rastet ein. Auf der Karte steht dazu: „Wenn es nicht klackt, ist es die Keksdose.“
+= It snaps into place. The card says about this: “If it doesn’t click, it’s the biscuit tin.”
++schritt anfang art=ziehen
+Den Anfang des Bandes ein Stück herausziehen
+= Pull out a bit of the beginning of the tape
+! Vorn klebt ein rotes Zipfelchen. Jemand wusste, dass Leute wie du kommen.
+= There is a little red tag stuck to the front. Somebody knew that people like you would come along.
++schritt schlitz art=ziehen langsam=ja
+Das Band durch den Schlitz am Tonkopf führen
+= Guide the tape through the slot by the sound head
+! Kein Knick, keine Falte. Fatma atmet wieder.
+= Not a kink, not a crease. Fatma starts breathing again.
++schritt wickel art=drehen mal=3
+Das Ende um die leere Spule rechts wickeln
+= Wind the end round the empty reel on the right
+! Drei Runden genügen. Die vierte wäre schon Angeberei.
+= Three turns are enough. A fourth would be showing off.
+> Die rechte Spule ist noch leer. Es gibt nichts, was sie aufwickeln könnte.
+= The reel on the right is still empty. There is nothing for it to wind up.
++schritt taste3 art=klopfen mal=1
+Die dritte Taste drücken und still sein
+= Press the third button and be quiet
+! Ein grünes Auge geht auf. Jetzt still sein.
+= A green eye opens. Now be quiet.
+> Die Spulen drehen sich sehr schön, aber es liegt noch kein Band dazwischen.
+= The reels turn very nicely, but there is no tape between them yet.
++schritt still teil=taste3 art=warten sek=4
+Es rauscht. Es klingt, als würde ein Zimmer tief Luft holen.
+= It hisses. It sounds as if a room were taking a deep breath.
+> Auf der Karte steht: „Still sein“ ist kein Vorschlag.
+= The card says that “be quiet” is not a suggestion.
++ruf taste1
+Die erste Taste macht Licht. Sonst nichts. Aber sehr schönes.
+= The first button makes a light come on. Nothing else. But a very nice light.
++ruf taste2
+Die zweite Taste klemmt. Das tut sie seit Jahren mit großer Zuverlässigkeit.
+= The second button sticks. It has been doing so for years, with great reliability.
++ruf taste4
+Die vierte Taste springt sofort wieder heraus. Sie will nicht.
+= The fourth button pops straight out again. It doesn’t want to.
++ruf taste5
+Unter der fünften Taste quietscht etwas. Du lässt es dabei.
+= Something squeaks under the fifth button. You leave it at that.
++ruf taste6
+„Die hier nicht.“ Du ziehst den Finger zurück. Fatma auch.
+= “Not this one.” You pull your finger back. So does Fatma.
 
 @raetsel r_schnitt art=handgriff gibt=a3_nicht_live
 # Die Sendung von gestern Nacht

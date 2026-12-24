@@ -475,7 +475,7 @@ class _AblageSeiteState extends State<AblageSeite> with TickerProviderStateMixin
                         width: Beweiskarte.breite,
                         child: Column(
                           children: [
-                            GestureDetector(onTap: () => zeigeStueck(context, x.stueck), child: Stueckbild(x.stueck, nummer: i + 1)),
+                            MTipp(key: ValueKey('daneben-$i'), onTap: () => zeigeStueck(context, x.stueck), child: Stueckbild(x.stueck, nummer: i + 1)),
                             const SizedBox(height: MMass.s8),
                             Text(r.kaesten[x.kasten].titel, textAlign: TextAlign.center, style: s.leise.copyWith(fontSize: 15, height: 1.2)),
                           ],

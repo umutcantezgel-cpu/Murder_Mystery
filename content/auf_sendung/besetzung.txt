@@ -1,0 +1,75 @@
+// Wer im Studio steht. Kennung, Stimme, Halbtöne[,Zusatz] | Name | name | wer das ist | who that is
+stimme poldi michael -2 nah | Poldi Navratil | Poldi Navratil | Geräuschemacher. Hat sich die Hand verbrannt. | Sound effects man. Has burnt his hand.
+stimme leni jane -0.5 nah | Leni Navratil | Leni Navratil | Seine Frau. Sitzt neben der Tür und strickt. | His wife. Sits by the door and knits.
+stimme ferdl paul 1.5 nah | Ferdl | Ferdl | Tontechniker, zwanzig. Sitzt hinter der Scheibe. | Sound engineer, twenty. Sits behind the glass.
+stimme brandl azelma 0 nah | Ilse Brandl | Ilse Brandl | Schreibt den Nebel. Bis zur letzten Minute. | Writes the Nebel. Up to the last minute.
+stimme lamprecht javert 0 nah | Dr. Lamprecht | Dr Lamprecht | Ansager und Abteilungsleiter. | Announcer and head of department.
+stimme wessely charles -1.5 nah | Raoul Wessely | Raoul Wessely | Kammerschauspieler. Ist der Kommissar Nebel. | Distinguished actor. Is Inspector Nebel.
+stimme horn eponine 0 nah | Trude Horn | Trude Horn | Spielt das Fräulein Fips. | Plays Miss Fips.
+stimme pichler george 0 nah | Ernstl Pichler | Ernstl Pichler | Spielt alle anderen Herren. | Plays all the other gentlemen.
+stimme kovacs mary -0.5 nah | Adele Kovacs | Adele Kovacs | Spielt alle anderen Damen, unter Protest. | Plays all the other ladies, under protest.
+
+// Was die Schauspieler sagen, wenn es anders klingt als im Buch. Kennung des Dings, das zu hören war.
+falsch kokos nebel: Ein Pferd. Hier drin. Fips, schreiben Sie auf: ein Pferd. | A horse. In here. Fips, make a note: one horse.
+falsch kokos nebel: Schon wieder dieses Pferd. Es gehört niemandem. Es kommt einfach. | That horse again. It belongs to nobody. It just turns up.
+falsch blech nebel: Es donnert. In geschlossenen Räumen. Das ist nie ein gutes Zeichen. | Thunder. Indoors. That is never a good sign.
+falsch blech fips: Das war der Himmel, Herr Kommissar. Er ist heute empfindlich. | That was the sky, Inspector. It is rather touchy today.
+falsch erbsen nebel: Es regnet herein. Fips, den Schirm. Oder wenigstens den Griff. | It is raining in here. Fips, the umbrella. Or at least the handle.
+falsch kurbel nebel: Hier zieht es. Wer hat das Meer offen gelassen? | There is a draught. Who left the sea open?
+falsch zello nebel: Riecht es hier verbrannt? Nein. Es klingt nur so. | Do I smell burning? No. It only sounds like it.
+falsch sellerie nebel: Das war ein Knochen. Hoffentlich keiner von meinen. | That was a bone. I do hope it was not one of mine.
+falsch sellerie fips: Da hat jemand in etwas gebissen, Herr Kommissar. In etwas Gesundes. | Someone has bitten into something, Inspector. Something healthy.
+falsch handschuh nebel: Eine Taube. Mitten im Satz. | A pigeon. In the middle of a sentence.
+falsch staerke nebel: Schnee. Im Haus. Das erklärt die Heizkosten. | Snow. Inside the house. That explains the heating bills.
+falsch herr nebel: Schritte. Wer geht da? Niemand. Er ist nur vorbeigegangen. | Footsteps. Who goes there? Nobody. He was only passing.
+falsch herr fips: Der Herr hat sich in der Tür geirrt. Und im Stück. | The gentleman has the wrong door. And the wrong play.
+falsch dame nebel: Absätze! Gnädige Frau? Schon fort. Sie hatte es eilig. | High heels! Madam? Gone already. She was in a hurry.
+falsch dame fips: Das war nicht ich, Herr Kommissar. Ich sitze. | That was not me, Inspector. I am sitting down.
+falsch stock nebel: Da klopft ein Stock. Der Herr dazu kommt sicher gleich nach. | A walking stick. The gentleman attached to it will surely follow.
+falsch knoechel nebel: Herein! Niemand. Das Haus arbeitet. | Come in! Nobody. The house is settling.
+falsch knoechel fips: Da klopft es, Herr Kommissar. Aber nicht bei uns. | Someone is knocking, Inspector. But not for us.
+falsch tuer nebel: Diese Tür geht von selbst auf. Man sollte sie verhören. | That door opens by itself. We ought to question it.
+falsch tuer fips: Es zieht. Und jetzt weiß auch jeder, warum. | There is a draught. And now everybody knows why.
+falsch telefon nebel: Nicht abheben, Fips. Um diese Zeit ist es immer meine Mutter. | Do not answer it, Fips. At this hour it is always my mother.
+falsch kuebel nebel: Um Himmels willen, das gute Porzellan! | Good heavens, the best china!
+falsch kuebel fips: Das zahlt aber das Amt, Herr Kommissar. | The office is paying for that, Inspector.
+falsch lineal nebel: Ein Schuss! Alle wohlauf? Dann hat er danebengeschossen. | A shot! Is everyone all right? Then he missed.
+falsch kette nebel: Ketten. Das Haus hat ein Gespenst, und niemand hat es gemeldet. | Chains. The house has a ghost, and nobody has reported it.
+falsch saege nebel: Hören Sie das? Eine singende Dame. Oder eine Säge. In diesen Kreisen schwer zu sagen. | Do you hear that? A lady singing. Or a saw. In these circles it is hard to tell.
+falsch ballon nebel: Eine Maus. Eine sehr große, und sie hat Schnupfen. | A mouse. A very large one, and it has a cold.
+falsch besteck nebel: Da kommt ein Ritter. Oder das Mittagessen. | Here comes a knight. Or lunch.
+falsch wanne nebel: Vorsicht, Wasser! Stand das vorhin schon hier? | Careful, water! Was that here before?
+falsch bretter nebel: Ein Zug! Durch das Vorzimmer! Fips, treten Sie vom Teppich zurück. | A train! Through the hall! Fips, stand clear of the carpet.
+falsch hupe nebel: Ein Automobil. Sagen Sie dem Fahrer, das hier ist kein Parkplatz. | A motor car. Tell the driver there is no parking here.
+falsch korken nebel: Wer trinkt da? Im Dienst? Ohne mich? | Who is drinking? On duty? Without me?
+falsch muehle nebel: Jemand lässt einen Motor laufen. Im Bücherregal. | Someone has left an engine running. In the bookcase.
+falsch wecker nebel: Es tickt. Niemand bewegt sich! Gut. Es ist meine Uhr. | Something is ticking. Nobody move! Very well. It is my watch.
+falsch schluessel nebel: Schlüssel. Immer hat sie ein anderer. | Keys. It is always someone else who has them.
+falsch glocke nebel: Eine Kuh. Oder ein Kirchturm. Der Unterschied liegt in der Entfernung. | A cow. Or a church tower. The difference is a matter of distance.
+
+// Was sie sagen, wenn gar nichts kommt.
+fehlt * nebel: Haben Sie das gehört, Fips? Nein? Genau das meine ich. | Did you hear that, Fips? No? That is precisely my point.
+fehlt * nebel: Diese Stille. Man könnte meinen, da hat jemand seinen Einsatz verpasst. | This silence. One might think somebody had missed his cue.
+fehlt * fips: Das war sehr leise, Herr Kommissar. Aber es war da. | It was very quiet, Inspector. But it was there.
+fehlt * nebel: Das Haus schweigt. Aber ich weiß, was es sagen wollte. | The house is silent. But I know what it meant to say.
+fehlt * fips: Ich habe es mir vorgestellt, Herr Kommissar. Es war ziemlich laut. | I imagined it, Inspector. It was quite loud.
+fehlt knoechel nebel: Da hat gerade niemand geklopft. Wir machen trotzdem auf. | Nobody knocked just now. We shall open the door all the same.
+fehlt telefon nebel: Das Telefon klingelt nicht. Ich hebe trotzdem ab. | The telephone is not ringing. I shall answer it anyway.
+fehlt herr nebel: Da kommt jemand auf Strümpfen. | Someone is coming in his socks.
+fehlt dame nebel: Da kommt jemand auf Strümpfen. Auf seidenen. | Someone is coming in stockings. Silk ones.
+fehlt lineal nebel: Ein Schuss! Mit Schalldämpfer. Der Mann hat an alles gedacht. | A shot! With a silencer. The man has thought of everything.
+fehlt tuer nebel: Die Tür ist frisch geölt. Auch das ist eine Spur. | The door has been oiled. That, too, is a clue.
+fehlt blech fips: Das Gewitter zieht ab, Herr Kommissar. Ohne ein Wort. | The storm is moving off, Inspector. Without a word.
+
+// Was sie sagen, wenn es zu oft klingt.
+zuviel * nebel: Das war öfter, als nötig gewesen wäre. | That was more often than strictly necessary.
+zuviel * fips: Da ist jemand sehr gründlich. | Somebody is being very thorough.
+zuviel * nebel: Danke! Wir haben es gehört. Nebenan hat man es auch gehört. | Thank you! We heard it. They heard it next door as well.
+
+// Was sie sagen, wenn etwas aufhört, das weitergehen sollte.
+abbruch erbsen fips: Es hat aufgehört zu regnen. Nein. Doch nicht. | It has stopped raining. No. It has not.
+abbruch kurbel nebel: Der Wind macht Pause. Das ist sein gutes Recht. | The wind is taking a break. It is entitled to one.
+abbruch zello fips: Herr Kommissar, das Feuer geht aus. Soll ich blasen? | Inspector, the fire is going out. Shall I blow on it?
+abbruch bretter nebel: Der Zug steht. Auf offener Strecke. Zu dieser Stunde. | The train has stopped. Between stations. At this hour.
+abbruch muehle fips: Der Motor ist abgestorben, Herr Kommissar. Wir rollen nur noch. | The engine has died, Inspector. We are merely rolling.
+abbruch wecker nebel: Es tickt nicht mehr. Das ist entweder sehr gut oder sehr schlecht. | It has stopped ticking. That is either very good or very bad.

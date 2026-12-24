@@ -1247,11 +1247,9 @@
   },
   {
    "id": "r_helm",
-   "art": "reihe",
+   "art": "handgriff",
    "titel": "Einem Ritter den Kopf abnehmen",
-   "text": [
-    "Azra weiß, wie man alte Rüstungen öffnet, ohne dass Herr Schneider weint. Bring die Handgriffe in die richtige Reihenfolge."
-   ],
+   "text": [],
    "hilfen": [
     "Höflichkeit zuerst. Auch bei Rittern.",
     "Riemen, Schnalle, drehen, heben."
@@ -1259,13 +1257,61 @@
    "geloest": [
     "„Mit Erlaubnis, Herr Ritter“, sagt Azra. Es klickt."
    ],
-   "teile": [
-    "Um Erlaubnis fragen",
-    "Den Riemen aus der Schlaufe ziehen",
-    "Die Schnalle öffnen",
-    "Den Helm eine Vierteldrehung nach links drehen",
-    "Den Helm mit beiden Händen anheben"
-   ]
+   "szene": {
+    "titel": "Einem Ritter den Kopf abnehmen",
+    "auftrag": "Nimm den Helm ab. Aber so, dass Herr Schneider nicht weint.",
+    "handgriff": "handwerk",
+    "bild": "ritterhelm",
+    "anfang": "Azra hält die Lampe. „Es gibt eine Reihenfolge“, sagt sie. „Sie beginnt nicht mit Ziehen.“",
+    "tipps": [
+     {
+      "text": "Höflichkeit zuerst. Auch bei Rittern."
+     },
+     {
+      "text": "Klopf ihm auf die Schulter. So fängt jedes gute Gespräch an."
+     }
+    ],
+    "schritte": [
+     {
+      "id": "erlaubnis",
+      "teil": "schulter",
+      "art": "klopfen",
+      "mal": 2,
+      "text": "Um Erlaubnis fragen",
+      "gut": "Es klingt hohl, aber nicht abgeneigt. Azra nickt. Das gilt als Ja."
+     },
+     {
+      "id": "riemen",
+      "art": "ziehen",
+      "text": "Den Riemen aus der Schlaufe ziehen",
+      "gut": "Er gleitet heraus wie frisch geölt. Er ist frisch geölt.",
+      "frueh": "„Würdest du dir von hinten an den Kragen fassen lassen?“, fragt Azra. „Eben. Frag erst.“"
+     },
+     {
+      "id": "schnalle",
+      "art": "ziehen",
+      "text": "Die Schnalle öffnen",
+      "gut": "Sie springt auf wie ein Gürtel nach dem Festessen.",
+      "frueh": "Die Schnalle geht nicht auf. Das Ende vom Riemen steckt noch in der Schlaufe."
+     },
+     {
+      "id": "helm",
+      "art": "ziehen",
+      "langsam": true,
+      "text": "Den Helm eine Vierteldrehung nach links drehen",
+      "gut": "Es knirscht, und die Eule verschwindet um die Ecke. Der Ritter sieht dich jetzt fast an.",
+      "frueh": "Der Helm rührt sich nicht. Unter dem Kinn hält ihn noch der Riemen."
+     },
+     {
+      "id": "heben",
+      "art": "ziehen",
+      "langsam": true,
+      "text": "Den Helm mit beiden Händen anheben",
+      "gut": "Darunter ist niemand. Das hast du gewusst. Trotzdem sagst du leise „Verzeihung“."
+     }
+    ]
+   },
+   "funde": {}
   },
   {
    "id": "r_tage",

@@ -111,9 +111,8 @@ class _Karte extends StatelessWidget {
       label: '${l.gericht_stuhl(s.name, an ? 'ja' : 'nein')}. ${s.text} ${traut(l, s)}',
       excludeSemantics: true,
       onTap: onTap == null ? null : () => onTap!(s),
-      child: GestureDetector(
+      child: MTipp(
         key: ValueKey('stuhl-${s.id}'),
-        behavior: HitTestBehavior.opaque,
         onTap: onTap == null ? null : () => onTap!(s),
         child: TweenAnimationBuilder<double>(
           tween: Tween(end: an ? 1 : 0),

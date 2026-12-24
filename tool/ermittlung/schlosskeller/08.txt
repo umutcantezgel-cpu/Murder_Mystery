@@ -293,28 +293,59 @@ Auch der älteste Gast hat eine Untermieterin.
 Du sagst Herrn Schneider nichts davon. Aber als du an ihm vorbeigehst, fragst du, ob er vielleicht Nüsse mag. Er wird rot bis an die Beule.
 = You don’t say a word about it to Mr. Schneider. But as you walk past him you ask whether he happens to like nuts. He goes red right up to the bump.
 
-@raetsel r_helm art=reihe
+@raetsel r_helm art=handgriff
 # Einem Ritter den Kopf abnehmen
 = Relieving a knight of his head
-Azra weiß, wie man alte Rüstungen öffnet, ohne dass Herr Schneider weint. Bring die Handgriffe in die richtige Reihenfolge.
-= Azra knows how to open old armour without making Mr. Schneider cry. Put the steps in the right order.
-+teile
-Um Erlaubnis fragen
-= Ask for permission
-Den Riemen aus der Schlaufe ziehen
-= Pull the strap out of the loop
-Die Schnalle öffnen
-= Undo the buckle
-Den Helm eine Vierteldrehung nach links drehen
-= Turn the helmet a quarter turn to the left
-Den Helm mit beiden Händen anheben
-= Lift the helmet with both hands
+Nimm den Helm ab. Aber so, dass Herr Schneider nicht weint.
+= Take the helmet off. But without making Mr. Schneider cry.
 ? Höflichkeit zuerst. Auch bei Rittern.
 = Politeness first. Even with knights.
 ? Riemen, Schnalle, drehen, heben.
 = Strap, buckle, turn, lift.
 ! „Mit Erlaubnis, Herr Ritter“, sagt Azra. Es klickt.
 = “By your leave, Sir Knight,” says Azra. There is a click.
+$ handgriff: "handwerk"
+$ bild: "ritterhelm"
++anfang
+Azra hält die Lampe. „Es gibt eine Reihenfolge“, sagt sie. „Sie beginnt nicht mit Ziehen.“
+= Azra is holding the lamp. “There is an order to this,” she says. “It doesn’t begin with pulling.”
++rat
+Höflichkeit zuerst. Auch bei Rittern.
+= Politeness first. Even with knights.
++rat
+Klopf ihm auf die Schulter. So fängt jedes gute Gespräch an.
+= Tap him on the shoulder. That is how every good conversation begins.
++schritt erlaubnis teil=schulter art=klopfen mal=2
+Um Erlaubnis fragen
+= Ask for permission
+! Es klingt hohl, aber nicht abgeneigt. Azra nickt. Das gilt als Ja.
+= It sounds hollow, but not unwilling. Azra nods. That counts as a yes.
++schritt riemen art=ziehen
+Den Riemen aus der Schlaufe ziehen
+= Pull the strap out of the loop
+! Er gleitet heraus wie frisch geölt. Er ist frisch geölt.
+= It slides out as if freshly oiled. It is freshly oiled.
+> „Würdest du dir von hinten an den Kragen fassen lassen?“, fragt Azra. „Eben. Frag erst.“
+= “Would you like somebody grabbing you by the collar from behind?” asks Azra. “Exactly. Ask first.”
++schritt schnalle art=ziehen
+Die Schnalle öffnen
+= Undo the buckle
+! Sie springt auf wie ein Gürtel nach dem Festessen.
+= It springs open like a belt after a banquet.
+> Die Schnalle geht nicht auf. Das Ende vom Riemen steckt noch in der Schlaufe.
+= The buckle won’t open. The end of the strap is still in the loop.
++schritt helm art=ziehen langsam=ja
+Den Helm eine Vierteldrehung nach links drehen
+= Turn the helmet a quarter turn to the left
+! Es knirscht, und die Eule verschwindet um die Ecke. Der Ritter sieht dich jetzt fast an.
+= It grates, and the owl disappears round the corner. The knight is almost looking at you now.
+> Der Helm rührt sich nicht. Unter dem Kinn hält ihn noch der Riemen.
+= The helmet doesn’t budge. The strap under the chin is still holding it.
++schritt heben art=ziehen langsam=ja
+Den Helm mit beiden Händen anheben
+= Lift the helmet with both hands
+! Darunter ist niemand. Das hast du gewusst. Trotzdem sagst du leise „Verzeihung“.
+= There is nobody underneath. You knew that. All the same you say “sorry” under your breath.
 
 @raetsel r_tage art=zuordnen
 # Mittwoch bis Samstag

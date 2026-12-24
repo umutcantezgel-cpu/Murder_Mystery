@@ -1004,28 +1004,68 @@ Hubers ganzes Reich hängt an drei Haken. Er setzt dir seine Mütze auf. Sie rut
 = Send the train on its way
 Du pfeifst. Der Pfiff kommt von den Bergen zurück, und dann noch einmal, als könnten sie es selbst kaum glauben.
 = You blow the whistle. The sound comes back from the mountains, and then once more, as if they could hardly believe it themselves.
-@raetsel r_abfahrt art=reihe
+@raetsel r_abfahrt art=handgriff
 # Abfahrt nach Huber
 = Departure the Huber way
-„Erst die Leute, dann die Kisten“, sagt Huber. „Was hält, muss loslassen. Grün kommt vor dem Pfiff. Und ganz zum Schluss frage ich den Boden.“
-= “First the people, then the crates,” says Huber. “Whatever is holding on must let go. Green comes before the whistle. And right at the end I ask the floor.”
-+teile
-Alle Fahrgäste zählen, auch den mit Pfoten
-= Count all the passengers, including the one with paws
-Sechs Kisten festbinden, diesmal richtig
-= Tie down six crates, properly this time
-Die Bremsen lösen
-= Release the brakes
-Die Laterne auf Grün drehen
-= Turn the lantern to green
-Einmal pfeifen, aber lang
-= Blow the whistle once, but make it a long one
-Die Hand auf den Boden legen und warten
-= Put a hand on the floor and wait
+Lass den Zug abfahren. Huber sagt dir, wie er es immer macht.
+= Send the train on its way. Huber tells you how he always does it.
 ? Die Bremse hält. Sie muss loslassen, bevor es grün wird.
 = The brake is holding on. It must let go before the light turns green.
 ! conductor: Er sagt Ja. Der Boden, meine ich. Festhalten!
 = It says yes. The floor, I mean. Hold tight!
+$ handgriff: "maschine"
+$ bild: "abfahrt"
+$ gaeste: ["countess","watchmaker","singer","doctor","secretary","waiter","student"]
++anfang
+„Erst die Leute, dann die Kisten“, sagt Huber. „Was hält, muss loslassen. Grün kommt vor dem Pfiff. Und ganz zum Schluss frage ich den Boden.“
+= “First the people, then the crates,” says Huber. “Whatever is holding on must let go. Green comes before the whistle. And right at the end I ask the floor.”
++rat
+„Erst die Leute, dann die Kisten“, sagt Huber. „Was hält, muss loslassen. Grün kommt vor dem Pfiff. Und ganz zum Schluss frage ich den Boden.“
+= “First the people, then the crates,” says Huber. “Whatever is holding on must let go. Green comes before the whistle. And right at the end I ask the floor.”
++rat
+Die Bremse hält. Sie muss loslassen, bevor es grün wird.
+= The brake is holding on. It must let go before the light turns green.
++schritt leute teil=gast1,gast2,gast3,gast4,gast5,gast6,gast7,gast8 art=klopfen mal=1
+Alle Fahrgäste zählen, auch den mit Pfoten
+= Count all the passengers, including the one with paws
+! Acht. Dessert hat sich zweimal gemeldet. Huber sagt, das macht er immer.
+= Eight. Dessert put himself forward twice. Huber says he always does that.
++schritt gurt art=ziehen
+Sechs Kisten festbinden, diesmal richtig
+= Tie down six crates, properly this time
+! Der Gurt sitzt. Eine der Kisten seufzt. Das muss der Käse sein.
+= The strap is tight. One of the crates sighs. That must be the cheese.
+> „Erst die Leute“, sagt Huber. „Kisten beschweren sich nicht.“
+= “The people first,” says Huber. “Crates don't complain.”
++schritt bremse art=drehen mal=2
+Die Bremsen lösen
+= Release the brakes
+! Unter dir atmet etwas Großes aus.
+= Something large breathes out underneath you.
+> Solange etwas lose herumsteht, bleibt der Zug lieber stehen. Und du auch.
+= As long as things are standing around loose, the train would rather stay put. And so would you.
++schritt laterne art=drehen mal=0.5
+Die Laterne auf Grün drehen
+= Turn the lantern to green
+! Grün. Vorn auf der Lokomotive hebt jemand die Hand.
+= Green. At the front, on the engine, somebody raises a hand.
+> Grün, und die Bremse hält noch? Der Lokführer würde weinen.
+= Green, with the brake still on? The driver would weep.
++schritt pfeife art=druecken sek=2.4
+Einmal pfeifen, aber lang
+= Blow the whistle once, but make it a long one
+! Im Speisewagen klirrt eine Tasse, und oben am Hang antwortet eine Dohle.
+= In the dining car a cup rattles, and up on the slope a jackdaw answers.
+> „Grün kommt vor dem Pfiff“, sagt Huber und hält sich vorsorglich die Ohren zu.
+= “Green comes before the whistle,” says Huber, and covers his ears just in case.
++schritt boden art=druecken sek=3
+Die Hand auf den Boden legen und warten
+= Put a hand on the floor and wait
+> Der Boden schweigt. Man muss ihm erst etwas zu sagen geben.
+= The floor is silent. You have to give it something to say first.
++ruf los
+„Länger“, sagt Huber. „Wer sich beeilt, hört nur sich selbst.“
+= “Longer,” says Huber. “If you hurry, all you hear is yourself.”
 
 @ding cabinet_20_9
 Rubys Notenblatt liegt noch da. Unter den sieben durchgestrichenen Zeilen steht jetzt eine achte. Sie hat nur ein Wort: „Vielleicht.“

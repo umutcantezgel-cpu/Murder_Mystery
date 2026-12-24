@@ -6,7 +6,8 @@ Person, der das Entwicklerkonto gehört. Kommt eine neue Akte dazu, diese Liste 
 ## Worum es im Spiel geht
 - Im Schlosskeller und im Gewölbe wird jemand bewusstlos geschlagen und wacht wieder auf. In den vier anderen Akten
   gibt es einen Toten. Die Tat wird nie gezeigt, nur in Texten beschrieben. Es gibt kein Blut und keine Wunden.
-- Tatwaffen sind Alltagsgegenstände. Schusswaffen kommen nicht vor, und Spieler können niemanden verletzen.
+- Tatwaffen sind Alltagsgegenstände, und Spieler können niemanden verletzen. Schusswaffen sind nicht zu sehen; in einem
+  Live-Hörspiel („Auf Sendung“, Folge 4) trifft ein Schuss eine Topfpflanze, zu hören ist ein Lineal.
 - Im Blue Palm Motel kommt ein Schlafmittel als Spur vor.
 - Kein Alkohol, kein Rauchen, keine Drogen (Tonregel des Spiels, geprüft durch `content/party/textregeln.json`).
 - Keine sexuellen Inhalte, keine derben Schimpfwörter.

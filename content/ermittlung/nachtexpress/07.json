@@ -1741,11 +1741,9 @@
   },
   {
    "id": "r_abfahrt",
-   "art": "reihe",
+   "art": "handgriff",
    "titel": "Abfahrt nach Huber",
-   "text": [
-    "„Erst die Leute, dann die Kisten“, sagt Huber. „Was hält, muss loslassen. Grün kommt vor dem Pfiff. Und ganz zum Schluss frage ich den Boden.“"
-   ],
+   "text": [],
    "hilfen": [
     "Die Bremse hält. Sie muss loslassen, bevor es grün wird."
    ],
@@ -1755,14 +1753,85 @@
      "text": "Er sagt Ja. Der Boden, meine ich. Festhalten!"
     }
    ],
-   "teile": [
-    "Alle Fahrgäste zählen, auch den mit Pfoten",
-    "Sechs Kisten festbinden, diesmal richtig",
-    "Die Bremsen lösen",
-    "Die Laterne auf Grün drehen",
-    "Einmal pfeifen, aber lang",
-    "Die Hand auf den Boden legen und warten"
-   ]
+   "szene": {
+    "titel": "Abfahrt nach Huber",
+    "auftrag": "Lass den Zug abfahren. Huber sagt dir, wie er es immer macht.",
+    "handgriff": "maschine",
+    "bild": "abfahrt",
+    "gaeste": [
+     "countess",
+     "watchmaker",
+     "singer",
+     "doctor",
+     "secretary",
+     "waiter",
+     "student"
+    ],
+    "anfang": "„Erst die Leute, dann die Kisten“, sagt Huber. „Was hält, muss loslassen. Grün kommt vor dem Pfiff. Und ganz zum Schluss frage ich den Boden.“",
+    "tipps": [
+     {
+      "text": "„Erst die Leute, dann die Kisten“, sagt Huber. „Was hält, muss loslassen. Grün kommt vor dem Pfiff. Und ganz zum Schluss frage ich den Boden.“"
+     },
+     {
+      "text": "Die Bremse hält. Sie muss loslassen, bevor es grün wird."
+     }
+    ],
+    "schritte": [
+     {
+      "id": "leute",
+      "teil": "gast1,gast2,gast3,gast4,gast5,gast6,gast7,gast8",
+      "art": "klopfen",
+      "mal": 1,
+      "text": "Alle Fahrgäste zählen, auch den mit Pfoten",
+      "gut": "Acht. Dessert hat sich zweimal gemeldet. Huber sagt, das macht er immer."
+     },
+     {
+      "id": "gurt",
+      "art": "ziehen",
+      "text": "Sechs Kisten festbinden, diesmal richtig",
+      "gut": "Der Gurt sitzt. Eine der Kisten seufzt. Das muss der Käse sein.",
+      "frueh": "„Erst die Leute“, sagt Huber. „Kisten beschweren sich nicht.“"
+     },
+     {
+      "id": "bremse",
+      "art": "drehen",
+      "mal": 2,
+      "text": "Die Bremsen lösen",
+      "gut": "Unter dir atmet etwas Großes aus.",
+      "frueh": "Solange etwas lose herumsteht, bleibt der Zug lieber stehen. Und du auch."
+     },
+     {
+      "id": "laterne",
+      "art": "drehen",
+      "mal": 0.5,
+      "text": "Die Laterne auf Grün drehen",
+      "gut": "Grün. Vorn auf der Lokomotive hebt jemand die Hand.",
+      "frueh": "Grün, und die Bremse hält noch? Der Lokführer würde weinen."
+     },
+     {
+      "id": "pfeife",
+      "art": "druecken",
+      "sek": 2.4,
+      "text": "Einmal pfeifen, aber lang",
+      "gut": "Im Speisewagen klirrt eine Tasse, und oben am Hang antwortet eine Dohle.",
+      "frueh": "„Grün kommt vor dem Pfiff“, sagt Huber und hält sich vorsorglich die Ohren zu."
+     },
+     {
+      "id": "boden",
+      "art": "druecken",
+      "sek": 3,
+      "text": "Die Hand auf den Boden legen und warten",
+      "frueh": "Der Boden schweigt. Man muss ihm erst etwas zu sagen geben."
+     }
+    ],
+    "rufe": [
+     {
+      "id": "los",
+      "text": "„Länger“, sagt Huber. „Wer sich beeilt, hört nur sich selbst.“"
+     }
+    ]
+   },
+   "funde": {}
   }
  ],
  "ziele": [

@@ -25,11 +25,12 @@ class Zeitungsstand {
         if (e.value case [final String b, final num h, final num s]) '${e.key}': (b, h.toInt(), s.toInt()),
   };
 
-  /// Je Woche: Tipp, Tag des Tipps, Durchgestrichene als Bitmuster, 0 offen, 1 daneben, 2 richtig.
+  /// Je Fall: Tipp, Tag des Tipps, Durchgestrichene als Bitmuster, 0 offen, 1 daneben, 2 richtig. Im Sammelband dazu, bis
+  /// zu welchem Tag gelesen ist.
   late final Map<String, List<int>> _krimis = {
     if (_j['krimi'] case final Map m)
       for (final e in m.entries)
-        if (e.value case final List l when l.length == 4 && l.every((x) => x is num)) '${e.key}': [for (final x in l) (x as num).toInt()],
+        if (e.value case final List l when (l.length == 4 || l.length == 5) && l.every((x) => x is num)) '${e.key}': [for (final x in l) (x as num).toInt()],
   };
 
   Krimistand krimi(String woche) {
@@ -38,6 +39,20 @@ class Zeitungsstand {
   }
 
   List<int> _krimi(String woche) => _krimis.putIfAbsent(woche, () => [-1, 0, 0, 0]);
+
+  /// Unter welchem Namen ein Fall aus dem Sammelband steht: Wer ihn schon in seiner Woche gelöst hat, hat ihn gelöst.
+  String krimiKennung({required String fall, required String woche}) => krimi(woche).gelesen ? woche : fall;
+
+  /// Bis zu welchem Tag ein Fall im Sammelband gelesen ist, von 1 an; 0 heißt: noch nicht aufgeschlagen.
+  int aufgeschlagen(String fall) => switch (_krimis[fall]) { final l? when l.length == 5 => l[4], _ => 0 };
+
+  void schlageAuf(String fall, int tag) {
+    final l = _krimi(fall);
+    if (l.length == 4) l.add(0);
+    if (l[4] >= tag) return;
+    l[4] = tag;
+    _merke();
+  }
 
   void streicheVerdacht(String woche, int person) {
     final l = _krimi(woche);

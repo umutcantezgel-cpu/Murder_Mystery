@@ -8,7 +8,7 @@ Kommt eine Akte dazu, zuerst diese Liste prüfen.
 | Thema | Antwort |
 |---|---|
 | Gewalt | Ein Todesfall oder eine bewusstlose Person ist der Ausgangspunkt jeder Akte. Die Tat wird nur in Texten beschrieben, nie gezeigt. Kein Blut, keine Wunden, Spieler verletzen niemanden. |
-| Waffen | Nur Alltagsgegenstände als Tatwaffe, im Text. Keine Schusswaffen. |
+| Waffen | Nur Alltagsgegenstände als Tatwaffe, im Text. Keine Schusswaffen zu sehen. In einem Live-Hörspiel („Auf Sendung“, Folge 4) trifft ein Schuss eine Topfpflanze; das Geräusch macht man mit einem Lineal. |
 | Angst und Grusel | Mild: Dunkelheit, Gewitter, ein altes Grab. Spuk und Fluch haben immer eine natürliche Erklärung. |
 | Drogen, Alkohol, Tabak | Ein Schlafmittel als Spur im Blue Palm Motel. Sonst nichts. |
 | Sexualität, Nacktheit, derbe Sprache | Nein |

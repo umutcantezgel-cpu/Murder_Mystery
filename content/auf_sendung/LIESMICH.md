@@ -1,0 +1,39 @@
+# Auf Sendung
+
+Zehn Live-Hörspiele aus dem Wiener Funkhaus, Oktober 1958 bis April 1959. Wer spielt, steht am Tisch des Geräuschemachers. Gelesen von `lib/auf_sendung/stueck.dart`, geprüft von `test/auf_sendung/folgen_test.dart`.
+
+- `besetzung.txt`: wer im Studio steht (`stimme Kennung Stimme Halbtöne[,Zusatz] | Name | Name | wer | who`) und die Sätze aus dem Stegreif: `falsch Ding Rolle:` (es klang anders als im Buch), `fehlt Ding|* Rolle:` (nichts kam), `zuviel *`, `abbruch Ding` (etwas hörte auf, das weiterlaufen sollte). Nur `nebel` und `fips` sprechen hier, sie sind in jeder Folge dabei.
+- `dinge.txt`: was auf dem Tisch liegen kann und wonach es klingt. Klänge und Handhabung: `lib/auf_sendung/tisch.dart`.
+- `post.txt`: Hörerbriefe nach der Sendung, je nachdem, was geschehen ist.
+- `01.txt` bis `10.txt`: die Folgen.
+- `uebung.txt`: die Fingerübung (`lib/auf_sendung/uebung.dart`). Drei Zettel je Ding, die Ferdl vorliest: Wer sie hört, muss auf ein einziges Ding kommen. Dazu, was die anderen bei runden Zahlen sagen. Eigenes Band `sendung_uebung`; nach jeder Änderung neu aufnehmen.
+
+## Eine Folge
+
+Kopf: `folge Nr | Datum | date`, `titel`, `unter`, `tisch` (höchstens zehn Dinge, von links nach rechts, damit die Tasten 1 bis 9 und 0 reichen), `rolle Kennung Sprecher [Halbtöne] | Name | name`.
+
+Teile: `> vor`, `> sendung`, `> frage`, je Verdacht `> schluss Kennung`, `> falsch` (folgt auf jeden falschen Schluss), `> abspann`, `> nach`.
+
+| Zeile | was geschieht |
+|---|---|
+| `nebel: Text \| text` | eine Rolle oder jemand aus dem Studio spricht |
+| `! kokos 6 \| … \| …` | roter Einsatz, sechsmal antippen |
+| `! erbsen an`, `! erbsen aus` | läuft ab hier, bis es enden soll |
+| `! telefon 2s` | zwei Sekunden drücken |
+| `! still 4s` | nichts anfassen |
+| `! frei` | irgendein Ding; darunter eingerückt `  ding rolle: Text \| text` für eigene Antworten, sonst antwortet der Stegreif |
+| `~ dame 4` | diesen Einsatz macht Poldi selbst |
+| `musik nebelauf`, `nebelbruecke`, `nebelschluss` | Musik |
+| `klang lachen` | Leni lacht, einmal in jeder Sendung |
+| `klang handtasche` | ihre Handtasche geht zu |
+
+In `> frage`: `frage …`, `wer Kennung | … | …`, `richtig Kennung`.
+
+## Regeln
+
+- Wer es war, muss allein aus dem folgen, was am Tisch zu hören war (oder nicht).
+- Nach jeder Textänderung neu aufnehmen: `werkstatt/stimme.py sendung <repo> <arbeit>`, dann sprechen, prüfen, `baender`.
+
+## Was dahintersteckt
+
+Poldis Hand war nie verbrannt. Dreißig Jahre stand er am Tisch, wenn das Licht rot war, und Leni saß neben der Tür. Jetzt sitzt er neben ihr. Jede Woche verschwindet die letzte Seite des Manuskripts: Leni nimmt sie mit, ohne sie zu lesen. „Solange ich es nicht weiß, geht es weiter.“ Sie stirbt im März 1959. In Folge zehn lacht niemand mehr, auch nicht, wenn etwas danebengeht. Ihr zweites Lachen aus Folge neun liegt auf Ferdls Band; wohin es kommt, erzählt der Ohrenzeuge.
