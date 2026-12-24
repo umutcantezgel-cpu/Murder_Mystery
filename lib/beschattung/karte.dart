@@ -75,8 +75,9 @@ class StrassenKarte extends Strassenszene {
       ziel: ziel,
       andere: [for (final l in leute.values) if (!identical(l, ziel)) l],
       glas: glas,
-      verlustweite: abschnitt.verlustweite,
-      nachsicht: abschnitt.nachsicht,
+      // Nach jedem Fehler ein wenig leichter: Hängen bleiben soll niemand.
+      verlustweite: abschnitt.verlustweite + math.min(fehler, 4),
+      nachsicht: abschnitt.nachsicht * (1 + 0.35 * math.min(fehler, 4)),
       film: _film,
       art: abschnitt.art,
       onEnde: _ende,

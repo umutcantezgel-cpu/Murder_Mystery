@@ -12289,23 +12289,11 @@ abstract class L {
   /// **'Man setzt dich vor die Tür. Was du in den Taschen hast, hat zum Glück niemand gesehen.'**
   String get einsatz_erwischt_text;
 
-  /// Wie oft man noch hineindarf.
+  /// Nach dem Erwischtwerden: Beim nächsten Versuch ist es leichter.
   ///
   /// In de, this message translates to:
-  /// **'{anzahl, plural, =1{Noch ein Versuch.} other{Noch {anzahl} Versuche.}}'**
-  String einsatz_versuche(int anzahl);
-
-  /// Große Überschrift, wenn man dreimal gefasst wurde.
-  ///
-  /// In de, this message translates to:
-  /// **'Für heute ist Schluss'**
-  String get einsatz_gescheitert;
-
-  /// Text nach dem dritten Erwischtwerden.
-  ///
-  /// In de, this message translates to:
-  /// **'Jetzt brennt im ganzen Haus Licht, und an jeder Tür steht jemand. Komm in einer anderen Nacht wieder.'**
-  String get einsatz_gescheitert_text;
+  /// **'Nach der Aufregung sind die Wachen müde. Sie sehen jetzt nicht mehr so weit und merken langsamer etwas.'**
+  String get einsatz_erwischt_muede;
 
   /// Große Überschrift nach einem gelungenen Einsatz.
   ///

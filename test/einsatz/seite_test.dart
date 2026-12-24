@@ -122,6 +122,33 @@ void main() {
     await t.pumpWidget(const SizedBox());
   });
 
+  testWidgets('Viermal erwischt: Erledigtes bleibt, die Wachen werden müder, und man darf wieder hinein', (t) async {
+    geraet(t, const Size(390, 844));
+    final m = await meta(t);
+    final e = einsaetzeVon('ravensmoor').firstWhere((e) => e.nr == 1);
+    await t.pumpWidget(app(m, EinsatzSpiel(einsatz: e, daten: klassenDaten('ravensmoor'), merker: const {}, onFertig: (_) {}, onRaus: () {})));
+    await laufe(t);
+    final karte = t.state<EinsatzSpielState>(find.byType(EinsatzSpiel)).karte;
+    karte.erledige(karte.aufgaben.first);
+    await laufe(t, 0.3);
+    await t.tap(find.text('Weiter'));
+    await laufe(t, 0.3);
+    var (weit, nachsicht) = (karte.wache.sichtweite, karte.wache.nachsicht);
+    for (var i = 0; i < 4; i++) {
+      karte.wache.fange();
+      await laufe(t, 2);
+      expect(find.text('Erwischt'), findsOneWidget);
+      await t.tap(find.text('Noch einmal'));
+      await laufe(t, 0.5);
+      expect(karte.wache.sichtweite, lessThan(weit));
+      expect(karte.wache.nachsicht, greaterThan(nachsicht));
+      (weit, nachsicht) = (karte.wache.sichtweite, karte.wache.nachsicht);
+    }
+    expect(karte.steht, isFalse);
+    expect(karte.erledigt, {karte.aufgaben.first.id});
+    await t.pumpWidget(const SizedBox());
+  });
+
   testWidgets('Mit Tasten: ducken, Münze, Meldung, Entscheidung, hinaus', (t) async {
     debugDefaultTargetPlatformOverride = TargetPlatform.linux;
     geraet(t, const Size(1280, 800));

@@ -7260,22 +7260,8 @@ class LEn extends L {
       'They put you out on the doorstep. Luckily nobody looked in your pockets.';
 
   @override
-  String einsatz_versuche(int anzahl) {
-    String _temp0 = intl.Intl.pluralLogic(
-      anzahl,
-      locale: localeName,
-      other: '$anzahl more tries.',
-      one: 'One more try.',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get einsatz_gescheitert => 'That is it for tonight';
-
-  @override
-  String get einsatz_gescheitert_text =>
-      'Now every lamp in the house is lit and someone stands at every door. Come back another night.';
+  String get einsatz_erwischt_muede =>
+      'After all the excitement the guards are tired. They do not see as far now and are slower to notice you.';
 
   @override
   String get einsatz_geschafft => 'Done';
