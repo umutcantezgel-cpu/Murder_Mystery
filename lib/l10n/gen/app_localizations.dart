@@ -20063,6 +20063,570 @@ abstract class L {
   /// **'Weitere Karten ({n})'**
   String kab_mehr(int n);
 
+  /// No description provided for @zeitung_kw_richtig.
+  ///
+  /// In de, this message translates to:
+  /// **'Alles, was dasteht, stimmt.'**
+  String get zeitung_kw_richtig;
+
+  /// No description provided for @zeitung_kw_falsch.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, one{Ein Buchstabe stimmt nicht.} other{{n} Buchstaben stimmen nicht.}}'**
+  String zeitung_kw_falsch(int n);
+
+  /// No description provided for @zeitung_kw_gitter.
+  ///
+  /// In de, this message translates to:
+  /// **'Kreuzworträtsel, {g} von {n} Wörtern gelöst'**
+  String zeitung_kw_gitter(int g, int n);
+
+  /// No description provided for @zeitung_kw_stand.
+  ///
+  /// In de, this message translates to:
+  /// **'{g} von {n} Wörtern'**
+  String zeitung_kw_stand(int g, int n);
+
+  /// No description provided for @zeitung_kw_buchstabe.
+  ///
+  /// In de, this message translates to:
+  /// **'Buchstabe zeigen'**
+  String get zeitung_kw_buchstabe;
+
+  /// No description provided for @zeitung_kw_pruefen.
+  ///
+  /// In de, this message translates to:
+  /// **'Prüfen'**
+  String get zeitung_kw_pruefen;
+
+  /// No description provided for @zeitung_kw_quer.
+  ///
+  /// In de, this message translates to:
+  /// **'Waagerecht'**
+  String get zeitung_kw_quer;
+
+  /// No description provided for @zeitung_kw_runter.
+  ///
+  /// In de, this message translates to:
+  /// **'Senkrecht'**
+  String get zeitung_kw_runter;
+
+  /// No description provided for @zeitung_kw_davor.
+  ///
+  /// In de, this message translates to:
+  /// **'Hinweis davor'**
+  String get zeitung_kw_davor;
+
+  /// No description provided for @zeitung_kw_danach.
+  ///
+  /// In de, this message translates to:
+  /// **'Nächster Hinweis'**
+  String get zeitung_kw_danach;
+
+  /// No description provided for @zeitung_kw_laenge.
+  ///
+  /// In de, this message translates to:
+  /// **'({n})'**
+  String zeitung_kw_laenge(int n);
+
+  /// No description provided for @zeitung_kw_loesung.
+  ///
+  /// In de, this message translates to:
+  /// **'Lösungswort'**
+  String get zeitung_kw_loesung;
+
+  /// No description provided for @zeitung_kw_loeschen.
+  ///
+  /// In de, this message translates to:
+  /// **'Buchstabe löschen'**
+  String get zeitung_kw_loeschen;
+
+  /// No description provided for @zeitung_bild_original.
+  ///
+  /// In de, this message translates to:
+  /// **'Original'**
+  String get zeitung_bild_original;
+
+  /// No description provided for @zeitung_bild_faelschung.
+  ///
+  /// In de, this message translates to:
+  /// **'Fälschung'**
+  String get zeitung_bild_faelschung;
+
+  /// No description provided for @zeitung_bild_stand.
+  ///
+  /// In de, this message translates to:
+  /// **'{g} von {n} Unterschieden'**
+  String zeitung_bild_stand(int g, int n);
+
+  /// No description provided for @zeitung_bild_hilfe.
+  ///
+  /// In de, this message translates to:
+  /// **'Ungefähr zeigen'**
+  String get zeitung_bild_hilfe;
+
+  /// No description provided for @zeitung_titel.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Laternenbote'**
+  String get zeitung_titel;
+
+  /// No description provided for @zeitung_motto.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Zeitung für alle, die abends noch wach sind'**
+  String get zeitung_motto;
+
+  /// No description provided for @zeitung_nummer.
+  ///
+  /// In de, this message translates to:
+  /// **'Nummer {n}'**
+  String zeitung_nummer(int n);
+
+  /// No description provided for @zeitung_preis.
+  ///
+  /// In de, this message translates to:
+  /// **'Preis: ein bisschen Zeit'**
+  String get zeitung_preis;
+
+  /// No description provided for @zeitung_kurz.
+  ///
+  /// In de, this message translates to:
+  /// **'Kurz gemeldet'**
+  String get zeitung_kurz;
+
+  /// No description provided for @zeitung_detektei.
+  ///
+  /// In de, this message translates to:
+  /// **'Aus der Detektei'**
+  String get zeitung_detektei;
+
+  /// No description provided for @zeitung_rat.
+  ///
+  /// In de, this message translates to:
+  /// **'Fräulein Zwick rät'**
+  String get zeitung_rat;
+
+  /// No description provided for @zeitung_wetter.
+  ///
+  /// In de, this message translates to:
+  /// **'Das Wetter'**
+  String get zeitung_wetter;
+
+  /// No description provided for @zeitung_kw_titel.
+  ///
+  /// In de, this message translates to:
+  /// **'Kreuzworträtsel'**
+  String get zeitung_kw_titel;
+
+  /// No description provided for @zeitung_kw_text.
+  ///
+  /// In de, this message translates to:
+  /// **'{n} Wörter und ein Lösungswort'**
+  String zeitung_kw_text(int n);
+
+  /// No description provided for @zeitung_kw_weiter.
+  ///
+  /// In de, this message translates to:
+  /// **'Angefangen. Der Stift liegt noch da.'**
+  String get zeitung_kw_weiter;
+
+  /// No description provided for @zeitung_bild_titel.
+  ///
+  /// In de, this message translates to:
+  /// **'Original und Fälschung'**
+  String get zeitung_bild_titel;
+
+  /// No description provided for @zeitung_bild_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Im zweiten Bild stimmen {n} Dinge nicht.'**
+  String zeitung_bild_text(int n);
+
+  /// No description provided for @zeitung_bild_gefunden.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle {n} Unterschiede gefunden. Dir macht so schnell keiner etwas vor.'**
+  String zeitung_bild_gefunden(int n);
+
+  /// No description provided for @zeitung_scheine.
+  ///
+  /// In de, this message translates to:
+  /// **'Heute auch noch'**
+  String get zeitung_scheine;
+
+  /// No description provided for @zeitung_schein_fall.
+  ///
+  /// In de, this message translates to:
+  /// **'Ein kleiner Fall, in zehn Minuten gelöst'**
+  String get zeitung_schein_fall;
+
+  /// No description provided for @zeitung_schein_nacht.
+  ///
+  /// In de, this message translates to:
+  /// **'Ein Haus, eine Uhr, eine Frage: Wer war wo?'**
+  String get zeitung_schein_nacht;
+
+  /// No description provided for @zeitung_schein_runde.
+  ///
+  /// In de, this message translates to:
+  /// **'Fünf Aufgaben, für alle dieselben'**
+  String get zeitung_schein_runde;
+
+  /// No description provided for @zeitung_schein_da.
+  ///
+  /// In de, this message translates to:
+  /// **'Für heute eingelöst'**
+  String get zeitung_schein_da;
+
+  /// No description provided for @zeitung_anzeigen.
+  ///
+  /// In de, this message translates to:
+  /// **'Kleinanzeigen'**
+  String get zeitung_anzeigen;
+
+  /// No description provided for @zeitung_anzeigen_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Gefällt dir eine? Antippen schneidet sie aus.'**
+  String get zeitung_anzeigen_text;
+
+  /// No description provided for @zeitung_ausschneiden.
+  ///
+  /// In de, this message translates to:
+  /// **'Ausschneiden'**
+  String get zeitung_ausschneiden;
+
+  /// No description provided for @zeitung_loch.
+  ///
+  /// In de, this message translates to:
+  /// **'Hier hast du eine Anzeige ausgeschnitten.'**
+  String get zeitung_loch;
+
+  /// No description provided for @zeitung_mappe.
+  ///
+  /// In de, this message translates to:
+  /// **'Schnipselmappe'**
+  String get zeitung_mappe;
+
+  /// No description provided for @zeitung_mappe_stand.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =0{Schnipselmappe, noch leer} =1{Schnipselmappe, 1 Anzeige} other{Schnipselmappe, {n} Anzeigen}}'**
+  String zeitung_mappe_stand(int n);
+
+  /// No description provided for @zeitung_mappe_text.
+  ///
+  /// In de, this message translates to:
+  /// **'{n} von {m} Anzeigen aus dem Laternenboten, alle selbst ausgeschnitten.'**
+  String zeitung_mappe_text(int n, int m);
+
+  /// No description provided for @zeitung_gestern.
+  ///
+  /// In de, this message translates to:
+  /// **'Auflösung von gestern'**
+  String get zeitung_gestern;
+
+  /// No description provided for @zeitung_gestern_dreh.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Auflösung von gestern steht auf dem Kopf. Antippen dreht sie um.'**
+  String get zeitung_gestern_dreh;
+
+  /// No description provided for @zeitung_stapel.
+  ///
+  /// In de, this message translates to:
+  /// **'Was noch herumliegt'**
+  String get zeitung_stapel;
+
+  /// No description provided for @zeitung_heute.
+  ///
+  /// In de, this message translates to:
+  /// **'Heute'**
+  String get zeitung_heute;
+
+  /// No description provided for @zeitung_stapel_stand.
+  ///
+  /// In de, this message translates to:
+  /// **'{n} von 2 Rätseln gelöst'**
+  String zeitung_stapel_stand(int n);
+
+  /// No description provided for @zeitung_zur_titelseite.
+  ///
+  /// In de, this message translates to:
+  /// **'Zur Titelseite'**
+  String get zeitung_zur_titelseite;
+
+  /// No description provided for @zeitung_serie.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =1{1 Tag} other{{n} Tage}} in Folge gelesen'**
+  String zeitung_serie(int n);
+
+  /// No description provided for @zeitung_teilen.
+  ///
+  /// In de, this message translates to:
+  /// **'Mordakte, Der Laternenbote vom {datum}:'**
+  String zeitung_teilen(String datum);
+
+  /// No description provided for @zeitung_unter.
+  ///
+  /// In de, this message translates to:
+  /// **'Jeden Tag frisch: Kreuzworträtsel, Suchbild und alles, was in der Altstadt schiefgegangen ist.'**
+  String get zeitung_unter;
+
+  /// No description provided for @zeitung_marke.
+  ///
+  /// In de, this message translates to:
+  /// **'Täglich'**
+  String get zeitung_marke;
+
+  /// No description provided for @zeitung_lesen.
+  ///
+  /// In de, this message translates to:
+  /// **'Zeitung lesen'**
+  String get zeitung_lesen;
+
+  /// No description provided for @zeitung_gelesen.
+  ///
+  /// In de, this message translates to:
+  /// **'Heute gelesen'**
+  String get zeitung_gelesen;
+
+  /// No description provided for @abzeichen_abonnent.
+  ///
+  /// In de, this message translates to:
+  /// **'Stammabo'**
+  String get abzeichen_abonnent;
+
+  /// No description provided for @abzeichen_abonnent_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Löse an zehn Tagen beide Rätsel im Laternenboten.'**
+  String get abzeichen_abonnent_text;
+
+  /// No description provided for @abzeichen_schnipsel.
+  ///
+  /// In de, this message translates to:
+  /// **'Spitze Schere'**
+  String get abzeichen_schnipsel;
+
+  /// No description provided for @abzeichen_schnipsel_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Schneide fünfundzwanzig Kleinanzeigen aus dem Laternenboten aus.'**
+  String get abzeichen_schnipsel_text;
+
+  /// No description provided for @zeitung_bote_kanal.
+  ///
+  /// In de, this message translates to:
+  /// **'Die tägliche Zeitung'**
+  String get zeitung_bote_kanal;
+
+  /// No description provided for @zeitung_bote_leer.
+  ///
+  /// In de, this message translates to:
+  /// **'Eine frische Ausgabe liegt vor der Tür.'**
+  String get zeitung_bote_leer;
+
+  /// No description provided for @zeitung_bote_dazu.
+  ///
+  /// In de, this message translates to:
+  /// **'Kreuzworträtsel und Suchbild liegen bereit.'**
+  String get zeitung_bote_dazu;
+
+  /// No description provided for @zeitung_bote_titel.
+  ///
+  /// In de, this message translates to:
+  /// **'Soll die Zeitung anklopfen?'**
+  String get zeitung_bote_titel;
+
+  /// No description provided for @zeitung_bote_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Einmal am Tag eine Meldung mit der Schlagzeile, sonst nie.'**
+  String get zeitung_bote_text;
+
+  /// No description provided for @zeitung_bote_um.
+  ///
+  /// In de, this message translates to:
+  /// **'{n} Uhr'**
+  String zeitung_bote_um(int n);
+
+  /// No description provided for @zeitung_bote_nie.
+  ///
+  /// In de, this message translates to:
+  /// **'Gar nicht'**
+  String get zeitung_bote_nie;
+
+  /// No description provided for @zeitung_bote_verboten.
+  ///
+  /// In de, this message translates to:
+  /// **'Meldungen sind für Mordakte abgeschaltet. In den Einstellungen des Geräts lassen sie sich erlauben.'**
+  String get zeitung_bote_verboten;
+
+  /// No description provided for @zeitung_bote_widget.
+  ///
+  /// In de, this message translates to:
+  /// **'Auf den Startbildschirm legen'**
+  String get zeitung_bote_widget;
+
+  /// No description provided for @zeitung_krimi.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Wochenkrimi'**
+  String get zeitung_krimi;
+
+  /// No description provided for @zeitung_krimi_reihe.
+  ///
+  /// In de, this message translates to:
+  /// **'Frau Kiebitz sieht nach'**
+  String get zeitung_krimi_reihe;
+
+  /// No description provided for @zeitung_krimi_teil.
+  ///
+  /// In de, this message translates to:
+  /// **'Teil {n} von 7'**
+  String zeitung_krimi_teil(int n);
+
+  /// No description provided for @zeitung_krimi_weiter.
+  ///
+  /// In de, this message translates to:
+  /// **'Fortsetzung am {tag}'**
+  String zeitung_krimi_weiter(String tag);
+
+  /// No description provided for @zeitung_krimi_ende_heute.
+  ///
+  /// In de, this message translates to:
+  /// **'Heute steht die Auflösung drin.'**
+  String get zeitung_krimi_ende_heute;
+
+  /// No description provided for @zeitung_krimi_tipp.
+  ///
+  /// In de, this message translates to:
+  /// **'Mein Tipp'**
+  String get zeitung_krimi_tipp;
+
+  /// No description provided for @zeitung_krimi_streichen.
+  ///
+  /// In de, this message translates to:
+  /// **'Durchstreichen'**
+  String get zeitung_krimi_streichen;
+
+  /// No description provided for @zeitung_krimi_zurueck.
+  ///
+  /// In de, this message translates to:
+  /// **'Wieder verdächtig'**
+  String get zeitung_krimi_zurueck;
+
+  /// No description provided for @zeitung_krimi_hilfe.
+  ///
+  /// In de, this message translates to:
+  /// **'Streich durch, wer es nicht gewesen sein kann. Wer früh richtig tippt, bekommt mehr Sterne.'**
+  String get zeitung_krimi_hilfe;
+
+  /// No description provided for @zeitung_krimi_getippt.
+  ///
+  /// In de, this message translates to:
+  /// **'Dein Tipp steht seit {tag}. Bis Sonntag darfst du ihn ändern.'**
+  String zeitung_krimi_getippt(String tag);
+
+  /// No description provided for @zeitung_krimi_aufloesen.
+  ///
+  /// In de, this message translates to:
+  /// **'Auflösung lesen'**
+  String get zeitung_krimi_aufloesen;
+
+  /// No description provided for @zeitung_krimi_erst.
+  ///
+  /// In de, this message translates to:
+  /// **'Erst tippen, dann nachsehen.'**
+  String get zeitung_krimi_erst;
+
+  /// No description provided for @zeitung_krimi_so_war_es.
+  ///
+  /// In de, this message translates to:
+  /// **'So war es'**
+  String get zeitung_krimi_so_war_es;
+
+  /// No description provided for @zeitung_krimi_richtig.
+  ///
+  /// In de, this message translates to:
+  /// **'Richtig getippt'**
+  String get zeitung_krimi_richtig;
+
+  /// No description provided for @zeitung_krimi_falsch.
+  ///
+  /// In de, this message translates to:
+  /// **'Knapp daneben'**
+  String get zeitung_krimi_falsch;
+
+  /// No description provided for @zeitung_krimi_lohn.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =1{Ein Stern} other{{n} Sterne}} für dein Büro, getippt am {tag}'**
+  String zeitung_krimi_lohn(int n, String tag);
+
+  /// No description provided for @zeitung_krimi_neu.
+  ///
+  /// In de, this message translates to:
+  /// **'Am Montag beginnt ein neuer Fall.'**
+  String get zeitung_krimi_neu;
+
+  /// No description provided for @zeitung_krimi_entlastet.
+  ///
+  /// In de, this message translates to:
+  /// **'Seit {tag} außer Verdacht'**
+  String zeitung_krimi_entlastet(String tag);
+
+  /// No description provided for @zeitung_krimi_wars.
+  ///
+  /// In de, this message translates to:
+  /// **'Hier war es'**
+  String get zeitung_krimi_wars;
+
+  /// No description provided for @zeitung_krimi_stand_gestrichen.
+  ///
+  /// In de, this message translates to:
+  /// **'durchgestrichen'**
+  String get zeitung_krimi_stand_gestrichen;
+
+  /// No description provided for @zeitung_krimi_stand_tipp.
+  ///
+  /// In de, this message translates to:
+  /// **'dein Tipp'**
+  String get zeitung_krimi_stand_tipp;
+
+  /// No description provided for @zeitung_krimi_teilen.
+  ///
+  /// In de, this message translates to:
+  /// **'Mordakte, Wochenkrimi „{titel}“: am {tag} richtig getippt.'**
+  String zeitung_krimi_teilen(String titel, String tag);
+
+  /// No description provided for @zeitung_bote_krimi_neu.
+  ///
+  /// In de, this message translates to:
+  /// **'Heute beginnt ein neuer Wochenkrimi.'**
+  String get zeitung_bote_krimi_neu;
+
+  /// No description provided for @zeitung_bote_krimi_ende.
+  ///
+  /// In de, this message translates to:
+  /// **'Heute steht drin, wer es war.'**
+  String get zeitung_bote_krimi_ende;
+
+  /// No description provided for @abzeichen_kiebitz.
+  ///
+  /// In de, this message translates to:
+  /// **'Kiebitz'**
+  String get abzeichen_kiebitz;
+
+  /// No description provided for @abzeichen_kiebitz_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Bei fünf Wochenkrimis richtig getippt.'**
+  String get abzeichen_kiebitz_text;
+
   /// No description provided for @ohr_tag.
   ///
   /// In de, this message translates to:
@@ -20128,6 +20692,18 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Fund {nr}'**
   String ohr_fund(int nr);
+
+  /// No description provided for @zeitung_schein_band.
+  ///
+  /// In de, this message translates to:
+  /// **'Im Dunkeln lauschen: Wer geht da?'**
+  String get zeitung_schein_band;
+
+  /// No description provided for @ermittlung_zurueck_nochmal.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch einmal zurück, dann verlässt du das Kapitel. Dein Stand bleibt.'**
+  String get ermittlung_zurueck_nochmal;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

@@ -36,23 +36,27 @@ String tagesfallAlsText(L l, Kurzfall f, int ergebnis) => [
 /// „Fall des Tages“ (Route `/tagesfall`, mit `?tag=2027-01-31` ein verpasster Tag): lesen, eine
 /// Person beschuldigen, bei einem Irrtum gibt es einen Hinweis und einen zweiten Versuch.
 class TagesfallSeite extends StatelessWidget {
-  const TagesfallSeite({super.key, this.tag});
+  const TagesfallSeite({super.key, this.tag, this.zurueck = Routes.detektei});
 
   /// Kennung des Tages; ohne Angabe heute.
   final String? tag;
+
+  /// Wohin „Zurück“ führt.
+  final String zurueck;
 
   @override
   Widget build(BuildContext context) {
     final t = Tagesfall.ausKennung(tag) ?? Tagesfall.heute;
     final (akte, bild) = Tagesfall.raum(t);
-    return AkteThema(akte: akte, child: MKulisse(akte: akte, bild: bild, offen: 0.42, child: _Fall(key: ValueKey(t), tag: t)));
+    return AkteThema(akte: akte, child: MKulisse(akte: akte, bild: bild, offen: 0.42, child: _Fall(key: ValueKey(t), tag: t, zurueck: zurueck)));
   }
 }
 
 class _Fall extends StatefulWidget {
-  const _Fall({super.key, required this.tag});
+  const _Fall({super.key, required this.tag, required this.zurueck});
 
   final DateTime tag;
+  final String zurueck;
 
   @override
   State<_Fall> createState() => _FallState();
@@ -113,7 +117,7 @@ class _FallState extends State<_Fall> {
   Widget build(BuildContext context) {
     final l = L.of(context);
     final meta = context.watch<MetaStore>();
-    final zurueck = MKnopf(text: l.common_back, art: MKnopfArt.zweit, icon: Icons.arrow_back_rounded, onPressed: () => context.go(Routes.detektei));
+    final zurueck = MKnopf(text: l.common_back, art: MKnopfArt.zweit, icon: Icons.arrow_back_rounded, onPressed: () => context.go(widget.zurueck));
     return Scaffold(
       backgroundColor: MFarben.von(context).grund,
       body: FutureBuilder(

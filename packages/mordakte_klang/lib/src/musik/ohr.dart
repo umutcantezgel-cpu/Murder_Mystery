@@ -27,7 +27,7 @@ final Map<String, (Bus Function(int v), double)> _ohr = {
   'eigen_schluessel': (_eigenSchluessel, -24),
   'eigen_reif': (_eigenReif, -26),
   'eigen_raeusper': (_eigenRaeusper, -23),
-  'eigen_pfiff': (_eigenPfiff, -25),
+  'eigen_pfiff': (_eigenPfiff, -24),
   'eigen_schnief': (_eigenSchnief, -26),
   'eigen_summt': (_eigenSummt, -26),
   'eigen_kicher': (_eigenKicher, -25),

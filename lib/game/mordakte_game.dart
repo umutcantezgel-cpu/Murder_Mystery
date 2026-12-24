@@ -1042,7 +1042,8 @@ class MordakteGame extends Game with KeyboardEvents {
     if (begleitet) return KeyEventResult.ignored;
     final k = event.logicalKey;
     if (k == LogicalKeyboardKey.keyE || k == LogicalKeyboardKey.space || k == LogicalKeyboardKey.enter) {
-      if (event is KeyDownEvent) triggerAction();
+      // Solange die Welt noch hinter dem Vorhang entsteht, greift niemand blind nach etwas.
+      if (event is KeyDownEvent && bereit.value) triggerAction();
       return KeyEventResult.handled;
     }
     if (_moveKeys.contains(k)) {
@@ -3552,13 +3553,16 @@ class MordakteGame extends Game with KeyboardEvents {
     final sicht = ext.sichtbareRaeume(_px, _py);
     _sichtbar = sicht;
     if (sicht == null) return;
+    // Zeigt die Kamera einen Ort, den man aus der Liste gewählt hat, brennt dort so lange Licht.
+    final blick = session is SzenenKamera ? (session as SzenenKamera).kameraBlick : null;
     for (final r in scene.scenario.map.rooms) {
       final n = _nebel.putIfAbsent(r.id, () => _Nebel(sicht.contains(r.id) ? 1 : 0));
-      final soll = sicht.contains(r.id);
-      if (soll) n.erinnert = true;
+      final gezeigt = blick != null && blick.dx >= r.x && blick.dx < r.x + r.w && blick.dy >= r.y && blick.dy < r.y + r.h;
+      final soll = gezeigt || sicht.contains(r.id);
+      if (sicht.contains(r.id)) n.erinnert = true;
       if (soll && !n.offen) {
         n.offen = true;
-        n.ursprung = Offset(_px, _py);
+        n.ursprung = gezeigt ? blick : Offset(_px, _py);
       } else if (!soll && n.offen) {
         n.offen = false;
         n.ursprung = null;

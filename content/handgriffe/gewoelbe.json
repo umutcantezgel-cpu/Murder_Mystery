@@ -5,7 +5,7 @@
         "handgriff": "nahaufnahme",
         "titel": "Unter dem Regal",
         "auftrag": "Da blinkt etwas. Hol es hervor.",
-        "grund": "stein",
+        "grund": "untermregal",
         "licht": "dunkel",
         "streu": ["kiesel"],
         "menge": 8,
@@ -14,7 +14,7 @@
         ],
         "dinge": [
           {"was": "zeitung", "lose": true, "ueber": "lampe", "dreh": 12},
-          {"was": "spinnwebe", "x": 20, "y": 20},
+          {"was": "spinnwebe", "x": 15, "y": 24},
           {"was": "knopf", "x": 26, "y": 78}
         ]
       }
@@ -43,7 +43,7 @@
         "handgriff": "nahaufnahme",
         "titel": "Die Geburtstagstorte",
         "auftrag": "Nur gucken, nicht naschen.",
-        "grund": "dielen",
+        "grund": "leinen", "grundfarbe": "6E2733",
         "funde": [
           {"id": "torte", "was": "torte", "x": 50, "y": 50, "gross": 1.35, "dreh": 0, "name": "Die Torte", "text": "Unversehrt. Obendrauf sitzt ein Marzipan-Kunibert."}
         ],
@@ -59,14 +59,14 @@
         "handgriff": "nahaufnahme",
         "titel": "Kuniberts Handschuh",
         "auftrag": "Der Panzerhandschuh ist verbogen. Leuchte ihn ab.",
-        "grund": "metall",
+        "grund": "stein",
         "licht": "dunkel",
-        "grundfarbe": "656C75",
+        "grundfarbe": "7C7870",
         "funde": [
           {"id": "leinen", "was": "stofffetzen", "x": 64, "y": 42, "gross": 1.7, "farbe": "F1ECE0", "name": "Ein Streifen Leinen", "text": "Weiß, mit rotem Wäschezeichen: „Schartenfels 7“."}
         ],
         "dinge": [
-          {"was": "handschuh", "x": 46, "y": 56, "gross": 2.2, "farbe": "8E959E", "dreh": 12, "text": "Nach vorn verbogen. Jemand ist dagegen geprallt."},
+          {"was": "panzerhandschuh", "x": 48, "y": 54, "gross": 1.25, "farbe": "8E959E", "dreh": 14, "text": "Nach vorn verbogen. Jemand ist dagegen geprallt."},
           {"was": "schraube", "x": 20, "y": 20},
           {"was": "spinnwebe", "x": 82, "y": 82, "gross": 0.8}
         ]
@@ -116,7 +116,7 @@
         "rahmen": "schublade",
         "grundfarbe": "1E2F52",
         "funde": [
-          {"id": "rand", "was": "staubrand", "x": 50, "y": 50, "sicht": "lampe", "gross": 1.5, "name": "Ein Staubrand", "text": "Er liegt um eine leere Mulde. Der Taler fehlt."}
+          {"id": "rand", "was": "staubkreis", "x": 50, "y": 50, "sicht": "lampe", "gross": 1.5, "name": "Ein Staubrand", "text": "Er liegt um eine leere Mulde. Der Taler fehlt."}
         ],
         "dinge": [
           {"was": "zettel", "x": 50, "y": 84, "dreh": 0, "text": "Silberhauer Ausbeutetaler. Bitte nicht berühren."}
@@ -148,13 +148,11 @@
         "handgriff": "nahaufnahme",
         "titel": "Der Punschkessel",
         "auftrag": "Heb den Deckel an.",
-        "grund": "metall",
-        "grundfarbe": "A9622F",
+        "grund": "kessel",
         "funde": [
           {"id": "zimt", "was": "zimtstange", "x": 52, "y": 50, "gross": 1.3, "name": "Eine Zimtstange", "text": "Der Punsch ist noch warm und duftet nach Apfel."}
         ],
         "dinge": [
-          {"was": "fleck", "x": 50, "y": 50, "gross": 5, "farbe": "C98A3E", "dreh": 0},
           {"was": "topfdeckel", "lose": true, "ueber": "zimt", "gross": 1.2},
           {"was": "loeffel", "x": 16, "y": 86, "dreh": -20}
         ]
@@ -165,14 +163,14 @@
         "handgriff": "nahaufnahme",
         "titel": "Die Nische neben der Eichentür",
         "auftrag": "Da steht eine kleine Box. Was liegt dabei?",
-        "grund": "stein",
+        "grund": "nische",
         "funde": [
-          {"id": "karte", "was": "zettel", "x": 54, "y": 54, "gross": 1.5, "farbe": "EBC98A", "name": "Eine Karte: „Geisterstunde“", "text": "Wind, dann Ketten, dann ein langer, hoher Schrei."}
+          {"id": "karte", "was": "zettel", "x": 56, "y": 86, "gross": 1.5, "farbe": "EBC98A", "name": "Eine Karte: „Geisterstunde“", "text": "Wind, dann Ketten, dann ein langer, hoher Schrei."}
         ],
         "dinge": [
           {"was": "taschentuch", "lose": true, "ueber": "karte", "gross": 1.7},
-          {"was": "draht", "x": 22, "y": 26, "gross": 1.4},
-          {"was": "mikrofon", "x": 82, "y": 28, "farbe": "2B2C31"}
+          {"was": "draht", "x": 78, "y": 90, "gross": 1.2},
+          {"was": "lautsprecher", "x": 30, "y": 86, "dreh": 0}
         ]
       }
     ],
@@ -207,7 +205,7 @@
           {"was": "papiere", "lose": true, "ueber": "liste", "gross": 1.05},
           {"was": "taschentuch", "lose": true, "x": 70, "y": 68},
           {"was": "draht", "x": 20, "y": 80, "gross": 1.3},
-          {"was": "mikrofon", "x": 84, "y": 24, "farbe": "2B2C31"}
+          {"was": "lautsprecher", "x": 84, "y": 34, "dreh": 4}
         ]
       }
     ],
@@ -217,7 +215,7 @@
         "titel": "Die Blechdose",
         "auftrag": "Sie klimpert, wenn man daran stößt.",
         "grund": "metall",
-        "rahmen": "kiste",
+        "rahmen": "dose",
         "grundfarbe": "8A7A5A",
         "funde": [
           {"id": "taler", "was": "muenze", "x": 52, "y": 54, "gross": 2.6, "farbe": "C9CDD2", "name": "Der Ausbeutetaler", "text": "Blankes Silber. Genau dieses Klimpern war zu hören."}
@@ -269,6 +267,7 @@
         "person": "adnan",
         "titel": "Alles locker",
         "auftrag": "Adnan repariert alles. Nur diese Stelle lässt er offen.",
+        "schlussmiene": "ruhig",
         "satz": "Er legt den Zettel flach auf den Tisch und streicht ihn glatt. „Ich sage dir, was davon meins ist“, sagt er. „Namen sage ich keine.“",
         "schritte": [
           {"art": "ton", "text": "Adnan dreht den Zettel um, dann sich selbst, dann den Zettel wieder zurück. „Locker“, sagt er. „Alles locker.“ Ein Kabelbinder fällt ihm aus der Tasche.", "miene": "misstrauisch", "antworten": [{"text": "Kennst du den Zettel?", "gut": 1, "antwort": "„Ich kenne viele Zettel“, sagt er und prüft sein Multitool.", "miene": "ruhig"}, {"text": "Heute hält alles nur noch mit Kabelbindern, oder?", "gut": 2, "antwort": "Er lacht einmal kurz auf und setzt sich auf eine Kiste. „Mich eingeschlossen“, sagt er.", "miene": "freundlich"}, {"text": "Raus damit, von wem ist das?", "gut": 0, "antwort": "„Das ist Papier“, sagt er. „Mehr sehe ich da nicht.“", "miene": "aergerlich"}]},
@@ -295,6 +294,7 @@
         "person": "rojda",
         "titel": "Ton ab",
         "auftrag": "Rojda hört alles. Jetzt soll sie etwas sagen.",
+        "schlussmiene": "ruhig",
         "satz": "Sie nimmt den Kopfhörer ganz ab und hängt ihn über die Stuhllehne. Der Wind darin pfeift leise weiter. „Gut“, sagt sie. „Ton ab.“",
         "schritte": [
           {"art": "ton", "text": "Rojda hebt die Hand. „Psst. Hörst du das?“ Du hörst nichts. „Eben“, flüstert sie. „So still war es hier noch nie.“", "miene": "traurig", "antworten": [{"text": "Wie würdest du diese Stille aufnehmen?", "gut": 2, "antwort": "Sie schiebt den Kopfhörer von einem Ohr. „Gar nicht“, sagt sie. „Die wird man nie wieder los.“", "miene": "traurig"}, {"text": "Für Geräusche haben wir keine Zeit.", "gut": 0, "antwort": "Der Kopfhörer rutscht wieder auf beide Ohren. Sehr deutlich.", "miene": "aergerlich"}, {"text": "Ich höre nur uns zwei.", "gut": 1, "antwort": "„Dann hörst du nicht richtig hin“, sagt sie, aber nicht unfreundlich.", "miene": "ruhig"}]},
@@ -321,6 +321,7 @@
         "person": "jonas",
         "titel": "Ein Punkt fehlt",
         "auftrag": "Jonas zählt seine Punkte auf. Einer stimmt nicht.",
+        "schlussmiene": "traurig",
         "satz": "Er nimmt die Uhr ab und steckt sie in die Tasche. „Ohne Punkte diesmal“, sagt er. „Es ist nämlich nicht schön.“",
         "schritte": [
           {"art": "gesicht", "saetze": [{"text": "„Punkt eins: Ich habe jeden an der Tür begrüßt.“", "miene": "freundlich"}, {"text": "„Punkt zwei: Ich war den ganzen Abend mittendrin.“", "miene": "freundlich", "verrat": "erschrocken"}, {"text": "„Punkt drei: Die Torte kommt noch.“", "miene": "freundlich"}], "antwort": "Der zweite Finger knickt wieder ein. „Fast den ganzen Abend“, sagt er. „Es gab eine kleine Unterbrechung.“"},
@@ -334,6 +335,7 @@
         "person": "merle",
         "titel": "Wusstest du schon?",
         "auftrag": "Merle weiß zu allem etwas. Auch zu dieser Karte?",
+        "schlussmiene": "ruhig",
         "satz": "Sie sieht erst die Karte an und dann dich. „Gut“, sagt sie. „Der Reihe nach.“",
         "schritte": [
           {"art": "ton", "text": "„Wusstest du, dass Burghöfe früher nie leer waren?“, fragt Merle. „Hühner, Schmiede, Misthaufen, alles auf einmal.“ Sie lächelt sehr schnell.", "miene": "freundlich", "antworten": [{"text": "Das hilft uns nicht weiter.", "gut": 0, "antwort": "Sie klappt das Heft zu. „Wissen hilft immer“, sagt sie. „Manchmal nur später.“", "miene": "aergerlich"}, {"text": "Und was davon hättest du am liebsten gesehen?", "gut": 2, "antwort": "„Die Schmiede“, sagt sie, ohne nachzudenken. Dann sieht sie dich überrascht an. „Das fragt mich sonst nie jemand.“", "miene": "freundlich"}, {"text": "Nein, das wusste ich nicht.", "gut": 1, "antwort": "„Es steht auf der Tafel am Eingang“, sagt sie. „Die liest nur keiner.“", "miene": "ruhig"}]},
@@ -399,6 +401,7 @@
         "person": "adnan",
         "titel": "Handgriff für Handgriff",
         "auftrag": "Adnan soll erzählen, was er alles getan hat.",
+        "schlussmiene": "ruhig",
         "satz": "„Frag ruhig die anderen, wo ich war“, sagt er. „Aber hör es dir erst von mir an.“",
         "schritte": [
           {"art": "ton", "text": "„Minute für Minute?“, fragt Adnan. „Ich lebe nicht in Minuten. Ich lebe in Handgriffen.“", "miene": "ruhig", "antworten": [{"text": "Dann eben ungefähr.", "gut": 1, "antwort": "„Ungefähr ist, wenn hinterher noch Schrauben übrig sind“, sagt er.", "miene": "misstrauisch"}, {"text": "Dann Handgriff für Handgriff.", "gut": 2, "antwort": "„Das kann ich“, sagt er, holt tief Luft und fängt bei einer einzelnen Schraube an.", "miene": "freundlich"}, {"text": "Stell dich nicht so an.", "gut": 0, "antwort": "Er steckt sein Multitool ein. Das tut er sonst nur beim Essen.", "miene": "aergerlich"}]},

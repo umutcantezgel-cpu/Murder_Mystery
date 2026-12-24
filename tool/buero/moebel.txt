@@ -2,7 +2,7 @@
 # kennung | gruppe | art[:gestalt] | preis | farben | merkmale | Name // Name | Text // Text
 # art aus `propCatalog`, gestalt aus `gestaltHoehen`. Farben: Name einer Reihe (unten) oder `-`.
 # Merkmale: hof (nur draußen), beide, x3 (so oft zu haben, sonst einmal), nach=<Kapitel> (Andenken, kostet nichts),
-#           tut=<platten|ablage|phantom|sterne|sitzen|puppenhaus|kabinett>, klang=<Geräusch>.
+#           tut=<platten|ablage|phantom|sterne|sitzen|puppenhaus|kabinett|zeitung>, klang=<Geräusch>.
 @polster 8E2F3C 2F5A45 2E4A6B B8862F 6B4A7A 4A4A50 C9B79A
 @holz 6B4A2E 3B2A20 A67C45 8A3B2A D8CDB8 2F4A5A
 @bunt B3263A 2F6B4F 2E5C8A D9A92C 6B4A7A E8E0D0
@@ -93,7 +93,7 @@ modellbahn | kurios | table:buero_eisenbahn | 8 | - | klang=rad | Modelleisenbah
 schneekugel | kurios | statue:buero_schneekugel | 6 | - | klang=regung_glas | Große Schneekugel // Big snow globe | Vier Häuser, und in einem brennt noch Licht. Schütteln hilft bei schweren Fällen. // Four houses, and in one of them a light is still on. Shaking it helps with difficult cases.
 vogel | klang | statue:buero_vogel | 5 | - | klang=spieluhr | Vogel aus Blech // Tin bird | Aufziehen, dann singt er. Fatma summt mit, noch bevor er anfängt. // Wind him up and he sings. Fatma hums along before he has even started.
 hundekorb | kurios | crate:buero_hundekorb | 2 | B3404A 2E5C8A 2F6B4F | - | Hundekorb // Dog basket | Für Paragraf, falls er vorbeikommt. Er kommt immer vorbei. // For Paragraf, in case he drops by. He always drops by.
-zeitungen | kurios | crate:zeitungen | 1 | - | x3 beide klang=zettel | Zeitungsstapel // Piles of newspapers | Marlies hebt nur die auf, in denen jemand ganz zitiert wird. Es ist ein kleiner Stapel. // Marlies only keeps the ones in which someone is quoted in full. It is a small pile.
+zeitungen | kurios | crate:zeitungen | 1 | - | x3 beide klang=zettel tut=zeitung | Zeitungsstapel // Piles of newspapers | Marlies hebt nur die auf, in denen jemand ganz zitiert wird. Es ist ein kleiner Stapel. // Marlies only keeps the ones in which someone is quoted in full. It is a small pile.
 imker | kurios | crate:kartenroehren | 2 | - | klang=blatt | Korb mit Plänen // Basket of plans | Grundrisse, Fahrpläne und ein Geschenkpapier, das sich hineingeschlichen hat. // Floor plans, timetables and a roll of wrapping paper that sneaked in.
 tischtennis | kurios | table:schul_platte | 7 | - | beide klang=stock | Tischtennisplatte // Table tennis table | Can führt elf zu null. Er spielt gegen die Wand, aber die Wand ist gut. // Can is leading eleven nil. He is playing against the wall, but the wall is good.
 

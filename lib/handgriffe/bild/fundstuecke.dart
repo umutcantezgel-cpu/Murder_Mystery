@@ -18,7 +18,7 @@ part 'fundstuecke_winkel.dart';
 /// Ein gezeichneter Gegenstand von oben: wie groß er ungefähr ist (Breite und
 /// Höhe in Einheiten der Szene) und wie er gemalt wird.
 class Fundstueck {
-  const Fundstueck(this.breite, this.hoehe, this.male, {this.deckt = false, this.spur = false});
+  const Fundstueck(this.breite, this.hoehe, this.male, {this.deckt = false, this.spur = false, this.eben = false});
 
   final double breite, hoehe;
   final void Function(Stift s) male;
@@ -28,6 +28,10 @@ class Fundstueck {
 
   /// Liegt im Untergrund statt darauf (Abdruck, Fleck, Kratzer).
   final bool spur;
+
+  /// Eine Spur mit eigener Farbe (Fleck, Pulver, Eis): Auch im Streiflicht bleibt sie, wie sie ist,
+  /// und wird keine Vertiefung.
+  final bool eben;
 }
 
 /// Alle Gegenstände der Nahaufnahme nach ihrem Wort im Feld `was`.

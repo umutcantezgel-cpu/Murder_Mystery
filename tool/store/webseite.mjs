@@ -17,6 +17,7 @@ const adresse = (betreiber.webadresse ?? '').trim().replace(/\/+$/, '');
 const seiten = { de: 'spiel.html', en: 'game.html' };
 
 // Handybilder der Seite: Szenen aus tool/bild/store_bild_test.dart. Kein Ende und keine Auflösung: Sie zeigen den Täter.
+const blatt = { links: 60, oben: 26, breite: 1320, hoehe: { de: 1546, en: 1512 } }; // Der Bogen Papier auf der Aufnahme `blatt`.
 const handys = ['verhoer', 'wand', 'geschichte', 'kartei', 'altstadt', 'buero', 'puppenhaus', 'rollen', 'burg', 'anklage'];
 
 // Umfang der langen Geschichte, abgerundet: Die Zahlen bleiben wahr, wenn Kapitel dazukommen.
@@ -48,6 +49,19 @@ async function bilder() {
       }, await bild(`build/store-bilder/roh/handy-${id}-${sprache}.png`));
       await fs.writeFile(path.join(web, 'bilder', `handy-${id}-${sprache}.webp`), Buffer.from(webp, 'base64'));
     }
+    const titelseite = await leinwand.evaluate(async ([quelle, b]) => {
+      const bild = new Image();
+      bild.src = quelle;
+      await bild.decode();
+      const c = document.createElement('canvas');
+      c.width = 1080;
+      c.height = Math.round((1080 * b.hoehe) / b.breite);
+      const stift = c.getContext('2d');
+      stift.imageSmoothingQuality = 'high';
+      stift.drawImage(bild, b.links, b.oben, b.breite, b.hoehe, 0, 0, c.width, c.height);
+      return c.toDataURL('image/webp', 0.8).split(',')[1];
+    }, [await bild(`build/store-bilder/roh/handy-blatt-${sprache}.png`), { ...blatt, hoehe: blatt.hoehe[sprache] }]);
+    await fs.writeFile(path.join(web, 'bilder', `blatt-${sprache}.webp`), Buffer.from(titelseite, 'base64'));
     await breitbild(browser, { breite: 1024, hoehe: 500, zeile: texte[sprache].vorschau, ziel: path.join(web, 'bilder', `vorschau-${sprache}.jpg`), typ: 'jpeg' });
   }
   await browser.close();
@@ -164,6 +178,17 @@ function seite(sprache) {
         <a class="knopf" href="./#/${z.id}">${z.knopf}</a>
       </div>
     </div>`).join('')}
+  </section>
+  <section class="taeglich">
+    <img class="blatt" src="bilder/blatt-${sprache}.webp" width="1080" height="${Math.round((1080 * blatt.hoehe[sprache]) / blatt.breite)}" alt="${t.taeglich.alt}" loading="lazy">
+    <div>
+      <h2>${t.taeglich.titel}</h2>
+      <p class="vorspann">${t.taeglich.text}</p>
+      <ul>${t.taeglich.scheine.map(([ziel, w, x]) => `
+        <li><a href="./#/${ziel}"><b>${w}</b> ${x}</a></li>`).join('')}
+      </ul>
+      <a class="knopf" href="./#/zeitung">${t.taeglich.knopf}</a>
+    </div>
   </section>
   <section class="ablauf">
     <h2>${t.ablaufTitel}</h2>

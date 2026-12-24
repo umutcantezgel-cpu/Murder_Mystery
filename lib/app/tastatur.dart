@@ -51,7 +51,7 @@ class _SeiteIntent extends Intent {
   final double anteil;
 }
 
-class _TastaturState extends State<Tastatur> {
+class _TastaturState extends State<Tastatur> with WidgetsBindingObserver {
   static const _tasten = <ShortcutActivator, Intent>{
     SingleActivator(LogicalKeyboardKey.arrowUp): _PfeilIntent(TraversalDirection.up),
     SingleActivator(LogicalKeyboardKey.arrowDown): _PfeilIntent(TraversalDirection.down),
@@ -73,12 +73,27 @@ class _TastaturState extends State<Tastatur> {
   void initState() {
     super.initState();
     HardwareKeyboard.instance.addHandler(_vollbildTaste);
+    WidgetsBinding.instance.addObserver(this);
   }
 
   @override
   void dispose() {
     HardwareKeyboard.instance.removeHandler(_vollbildTaste);
+    WidgetsBinding.instance.removeObserver(this);
     super.dispose();
+  }
+
+  late final _zurueckAction = CallbackAction<MZurueckIntent>(onInvoke: (_) => _zurueck());
+
+  /// Die Zurück-Geste von Android tut dasselbe wie Escape: Erst schließt sich das Fenster, das obenauf liegt. Nur wenn
+  /// keins offen ist, entscheidet die Seite (`MZurueck`) oder der Router.
+  @override
+  Future<bool> didPopRoute() async {
+    final ort = primaryFocus?.context;
+    if (ort == null || !ort.mounted) return false;
+    final fenster = Actions.maybeFind<MZurueckIntent>(ort);
+    if (fenster == null || identical(fenster, _zurueckAction)) return false;
+    return Actions.of(ort).invokeActionIfEnabled(fenster, const MZurueckIntent(), ort).$1;
   }
 
   bool _vollbildTaste(KeyEvent e) {
@@ -192,7 +207,7 @@ class _TastaturState extends State<Tastatur> {
           actions: {
             _PfeilIntent: _Pfeil(_gehe),
             _DrueckenIntent: _Druecken(_druecke),
-            MZurueckIntent: CallbackAction<MZurueckIntent>(onInvoke: (_) => _zurueck()),
+            MZurueckIntent: _zurueckAction,
             MPauseIntent: CallbackAction<MPauseIntent>(onInvoke: (_) => _zurueck()),
             _SeiteIntent: CallbackAction<_SeiteIntent>(
               onInvoke: (i) {

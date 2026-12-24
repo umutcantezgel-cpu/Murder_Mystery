@@ -329,9 +329,12 @@ class _GameViewState extends State<GameView> {
                 _onUp(e.pointer);
               },
               onPointerSignal: _onSignal,
-              child: CustomPaint(
-                painter: JoystickPainter(_joy, rest, _game.palette.accent, ruhend: !amPc),
-                size: size,
+              child: _ErstWennDa(
+                bereit: _game.bereit,
+                child: CustomPaint(
+                  painter: JoystickPainter(_joy, rest, _game.palette.accent, ruhend: !amPc),
+                  size: size,
+                ),
               ),
             ),
             if (widget.steuerung)
@@ -340,9 +343,12 @@ class _GameViewState extends State<GameView> {
                 bottom: _buttonMargin + pad.bottom,
                 width: amPc ? null : _buttonSize,
                 height: amPc ? null : _buttonSize,
-                child: amPc
-                    ? ConstrainedBox(constraints: const BoxConstraints(maxWidth: 440), child: Aktionsleiste(game: _game))
-                    : ActionButton(game: _game, size: _buttonSize),
+                child: _ErstWennDa(
+                  bereit: _game.bereit,
+                  child: amPc
+                      ? ConstrainedBox(constraints: const BoxConstraints(maxWidth: 440), child: Aktionsleiste(game: _game))
+                      : ActionButton(game: _game, size: _buttonSize),
+                ),
               ),
             // Am PC unten in der Mitte, am Handy oben: Unten liegen dort beide Daumen.
             if (widget.steuerung && widget.ersteSchritte)
@@ -384,5 +390,20 @@ class _Vorhang extends StatelessWidget {
     builder: (_, da, vorhang) => IgnorePointer(
       child: AnimatedOpacity(opacity: da ? 0 : 1, duration: Duration(milliseconds: da ? 450 : 0), child: vorhang),
     ),
+  );
+}
+
+/// Joystick und Knopf der Spielwelt: Vor dem Vorhang böten sie an, was noch niemand sieht.
+class _ErstWennDa extends StatelessWidget {
+  const _ErstWennDa({required this.bereit, required this.child});
+
+  final ValueListenable<bool> bereit;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => ValueListenableBuilder(
+    valueListenable: bereit,
+    child: child,
+    builder: (_, da, knopf) => Visibility(visible: da, maintainState: true, maintainSize: true, maintainAnimation: true, child: knopf!),
   );
 }

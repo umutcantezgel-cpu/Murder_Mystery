@@ -279,7 +279,12 @@ class _Spieler {
       ('pause', () => _knopf(_l.abend_abbrechen_nein), null),
       ('pause-oeffnen', () => pausiert || _knopf(_l.party_zug_werfen).evaluate().isEmpty ? _nichts : _pauseKnopf(), () async => pausiert = true),
       ('befragung', () => _kennung('befragung-frage-', '-0'), null),
-      ('befragung-antwort', () => find.byType(VerhoerSzene).evaluate().isEmpty ? _nichts : _knopf(_text('ui.allgemein.zurueck')), null),
+      // Ist noch jemand zu wählen, heißt der Knopf nach der Antwort „Nächste Person wählen“, sonst „Zurück“.
+      ('befragung-antwort', () => switch (find.byKey(const ValueKey('befragung-naechste'))) {
+        _ when find.byType(VerhoerSzene).evaluate().isEmpty => _nichts,
+        final f when f.evaluate().isNotEmpty => f,
+        _ => _knopf(_text('ui.allgemein.zurueck')),
+      }, null),
       // Im Gespräch: antworten, eine Lüge im Gesicht lesen, schweigen.
       ('gespraech-zuhoeren', () => find.byKey(const Key('befragen-zuhoeren')), null),
       ('gespraech-weiter', () => find.byKey(const Key('befragen-weiter')), null),
@@ -291,7 +296,7 @@ class _Spieler {
       ('wurf', () => _knopf(_l.party_zug_auftakt_weiter), null),
       ('umweg', () => _knopf(_l.party_zug_umweg_knopf), null),
       ('fund', () => _knopf(_text('ui.karte.gelesen')), null),
-      ('karte-frage', () => _knopf(_text('ui.karte.ja')), null),
+      ('karte-frage', () => _knopf(_l.party_solo_karte_ja), null),
       ('karte-liste', () => find.byWidgetPredicate((w) => w is Text && _antworten.contains(w.data)), null),
       // Auf niedrigen Handys steht statt der Beschriftung nur das Symbol da.
       ('karte', () => find.text(_text('ui.karte.liste')).evaluate().isEmpty ? find.byTooltip(_text('ui.karte.liste')) : find.text(_text('ui.karte.liste')), null),
@@ -307,6 +312,7 @@ class _Spieler {
       ('verdaechtige', () => find.text(_text('ui.anklage.hinweis')).evaluate().isEmpty ? _nichts : _kachel('anklage-', (k) => !k.gewaehlt), null),
     ];
     var ruhe = Stopwatch()..start();
+    var zuletzt = '', gleiche = 0;
     while (!fertig || find.byType(MKnopf).evaluate().isEmpty) {
       var getan = false;
       for (final (name, finder, vorher) in schritte) {
@@ -318,6 +324,10 @@ class _Spieler {
         await vorher?.call();
         getan = await _tippen(f, name);
         if (getan) {
+          // Ein Tipp, der nichts bewirkt, soll nicht die ganze Stunde füllen.
+          gleiche = name == zuletzt ? gleiche + 1 : 0;
+          zuletzt = name;
+          if (gleiche > 40) throw StateError('„$name“ führt nicht weiter');
           // Erst weiter, wenn der alte Knopf weg ist: Sonst träfe ein zweiter Tipp noch den ausblendenden Dialog.
           for (var i = 0; i < 60 && nurEinmal.contains(name) && f.evaluate().isNotEmpty; i++) {
             await _warten(250);
