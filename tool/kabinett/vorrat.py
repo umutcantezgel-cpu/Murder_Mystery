@@ -83,6 +83,7 @@ FAECHER = {
     'kurve': (['Messkurven', 'Readings'], ['Spul zurück, bis die Linie sich verrät.', 'Wind back until the line gives itself away.'], 'papiere', None),
     'sicherungen': (['Sicherungen', 'Fuses'], ['Schalte, bis es hält. Oder bis es knallt.', 'Flip switches until it holds. Or until it bangs.'], 'sicherung', None),
     'taschenuhr': (['Taschenuhren', 'Pocket watches'], ['Deckel auf, und dann noch einen Deckel.', 'Open the lid, and then another lid.'], 'uhr', None),
+    'tasten': (['Uhren im Dunkeln', 'Watches in the dark'], ['Augen zu. Dein Daumen weiß, wie spät es ist.', 'Close your eyes. Your thumb knows what time it is.'], 'uhr', '4A5A78'),
     'kochen': (['Am Herd', 'At the stove'], ['Erst rühren, dann reden.', 'Stir first, talk later.'], 'zwiebel', None),
     'maschine': (['Alte Maschinen', 'Old machines'], ['Hahn, Klappe, Kurbel, Hebel. Aber in welcher Reihenfolge?', 'Tap, flap, crank, lever. But in which order?'], 'schraube', None),
     'handwerk': (['Handwerk', 'Handiwork'], ['Dreiundvierzig Teile. Danach sollten keine übrig sein.', 'Forty-three parts. There should be none left over afterwards.'], 'zahnrad', None),
@@ -134,6 +135,14 @@ AUFGABEN = {
         auftrag=['Heb immer nur den Stift, der klemmt.', 'Only lift the pin that sticks.'],
         ende=[['Klick. Das Schloss tut so, als hätte es sowieso gerade aufgehen wollen.', 'Click. The lock pretends it was about to open anyway.'], ['Offen. Auf der Innenseite klebt ein Zettel: „Bitte wieder abschließen.“', 'Open. A note sticks to the inside: “Please lock up again.”'], ['Der letzte Stift springt, und die Tür kommt dir einen Fingerbreit entgegen.', 'The last pin jumps, and the door comes a finger’s breadth towards you.']],
         hilfen=[],
+    ),
+    'tasten': dict(
+        titel=[['Augen zu', 'Eyes shut'], ['Der Daumen sieht', 'The thumb can see'], ['Drei Uhren im Dunkeln', 'Three watches in the dark']],
+        auftrag=['Lies die Uhren mit dem Daumen.', 'Read the watches with your thumb.'],
+        ende=[['Drei Uhren, drei Zeiten. Jede ist überzeugt, dass die anderen falsch gehen.', 'Three watches, three times. Each is convinced that the others are wrong.'], ['Du machst die Augen auf und siehst auf die Wanduhr. Sie kommt dir plötzlich sehr laut vor.', 'You open your eyes and look at the clock on the wall. It suddenly seems very loud to you.'], ['Dein Daumen möchte ab jetzt gefragt werden, bevor jemand das Licht anmacht.', 'From now on your thumb would like to be asked before anybody turns on the light.']],
+        hilfen=[],
+        vor=[['Die nächste liegt anders herum in deiner Hand.', 'The next one is lying the other way round in your hand.'], ['Diese ist kälter. Sie hat am Fenster gelegen.', 'This one is colder. It has been lying by the window.'], ['Noch eine. Sie tickt ein wenig beleidigt.', 'One more. Its tick sounds slightly offended.']],
+        gut=[['Stimmt. Das Licht geht kurz an, und die Uhr sieht genauso aus wie in deinem Kopf.', 'Right. The light comes on for a moment, and the watch looks just as it did in your head.'], ['Stimmt auf den Strich.', 'Right to the mark.'], ['Genau. Der Daumen nickt.', 'Exactly. The thumb nods.']],
     ),
     'klavier': dict(
         titel=[['Aus dem Kopf', 'From memory'], ['Das Lied ohne Namen', 'The song without a name'], ['Noch einmal von vorn', 'Once more from the top']],

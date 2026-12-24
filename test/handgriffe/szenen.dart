@@ -633,6 +633,18 @@ const taschenuhrSzene = <String, Object?>{
   'zufrueh': {'deckel': 'Sie tickt noch.', 'schrauben': 'Die Feder ist wach.', 'werk': 'Es hängt fest.', 'eile': 'Langsam.'},
 };
 
+/// Zwei Uhren im Dunkeln, die zweite liegt schief in der Hand.
+const tastenSzene = <String, Object?>{
+  'handgriff': 'tasten',
+  'id': 'tasten',
+  'titel': 'Wie spät ist es?',
+  'auftrag': 'Lies die Uhr mit dem Daumen.',
+  'uhren': [
+    {'um': '9:30', 'dreh': 0, 'text': 'Halb zehn.'},
+    {'um': '9:45', 'dreh': 130, 'vor': 'Noch einmal.', 'text': 'Viertel vor zehn.'},
+  ],
+};
+
 /// Sechs Dinge wollen Strom, vier dürfen.
 const sicherungsSzene = <String, Object?>{
   'handgriff': 'sicherungen',

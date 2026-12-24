@@ -10894,6 +10894,47 @@ class LDe extends L {
   String get handgriff_chemie_eile => 'Zu schnell. Zähl langsamer.';
 
   @override
+  String get handgriff_tasten_hilfe =>
+      'Leg den Daumen auf die Uhr und fahr langsam darüber. Dann stell die Uhr im Kopf danach.';
+
+  @override
+  String get handgriff_tasten_hastig =>
+      'Vorsicht, die Zeiger liegen offen! Langsam tasten, nicht wischen.';
+
+  @override
+  String get handgriff_tasten_falsch =>
+      'Das passt noch nicht. Fühl noch einmal nach.';
+
+  @override
+  String get handgriff_tasten_falsch_kurz =>
+      'Der lange Zeiger stimmt. Fühl den kurzen, dicken noch einmal.';
+
+  @override
+  String get handgriff_tasten_falsch_lang =>
+      'Der kurze Zeiger stimmt fast. Fühl den langen, dünnen noch einmal.';
+
+  @override
+  String get handgriff_tasten_tipp_oben =>
+      'Zwei Punkte nebeneinander: Dort ist die Zwölf.';
+
+  @override
+  String get handgriff_tasten_tipp_lang =>
+      'Der lange, dünne Zeiger zeigt die Minuten.';
+
+  @override
+  String get handgriff_tasten_tipp_kurz =>
+      'Der kurze, dicke Zeiger zeigt die Stunde. Liegt er zwischen zweien, gilt die frühere.';
+
+  @override
+  String get handgriff_tasten_frueher => 'Früher';
+
+  @override
+  String get handgriff_tasten_spaeter => 'Später';
+
+  @override
+  String get handgriff_tasten_pruefen => 'So spät ist es';
+
+  @override
   String get handgriff_handwerk_hilfe =>
       'Nimm ein Stück und bring es dorthin, wo es hingehört. Antippen geht auch.';
 

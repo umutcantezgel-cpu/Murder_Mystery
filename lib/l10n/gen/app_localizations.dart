@@ -17753,6 +17753,72 @@ abstract class L {
   /// **'Zu schnell. Zähl langsamer.'**
   String get handgriff_chemie_eile;
 
+  /// Handgriff Tasten (im Dunkeln eine Uhr fühlen)
+  ///
+  /// In de, this message translates to:
+  /// **'Leg den Daumen auf die Uhr und fahr langsam darüber. Dann stell die Uhr im Kopf danach.'**
+  String get handgriff_tasten_hilfe;
+
+  /// Handgriff Tasten (im Dunkeln eine Uhr fühlen)
+  ///
+  /// In de, this message translates to:
+  /// **'Vorsicht, die Zeiger liegen offen! Langsam tasten, nicht wischen.'**
+  String get handgriff_tasten_hastig;
+
+  /// Handgriff Tasten (im Dunkeln eine Uhr fühlen)
+  ///
+  /// In de, this message translates to:
+  /// **'Das passt noch nicht. Fühl noch einmal nach.'**
+  String get handgriff_tasten_falsch;
+
+  /// Handgriff Tasten (im Dunkeln eine Uhr fühlen)
+  ///
+  /// In de, this message translates to:
+  /// **'Der lange Zeiger stimmt. Fühl den kurzen, dicken noch einmal.'**
+  String get handgriff_tasten_falsch_kurz;
+
+  /// Handgriff Tasten (im Dunkeln eine Uhr fühlen)
+  ///
+  /// In de, this message translates to:
+  /// **'Der kurze Zeiger stimmt fast. Fühl den langen, dünnen noch einmal.'**
+  String get handgriff_tasten_falsch_lang;
+
+  /// Handgriff Tasten (im Dunkeln eine Uhr fühlen)
+  ///
+  /// In de, this message translates to:
+  /// **'Zwei Punkte nebeneinander: Dort ist die Zwölf.'**
+  String get handgriff_tasten_tipp_oben;
+
+  /// Handgriff Tasten (im Dunkeln eine Uhr fühlen)
+  ///
+  /// In de, this message translates to:
+  /// **'Der lange, dünne Zeiger zeigt die Minuten.'**
+  String get handgriff_tasten_tipp_lang;
+
+  /// Handgriff Tasten (im Dunkeln eine Uhr fühlen)
+  ///
+  /// In de, this message translates to:
+  /// **'Der kurze, dicke Zeiger zeigt die Stunde. Liegt er zwischen zweien, gilt die frühere.'**
+  String get handgriff_tasten_tipp_kurz;
+
+  /// Handgriff Tasten (im Dunkeln eine Uhr fühlen)
+  ///
+  /// In de, this message translates to:
+  /// **'Früher'**
+  String get handgriff_tasten_frueher;
+
+  /// Handgriff Tasten (im Dunkeln eine Uhr fühlen)
+  ///
+  /// In de, this message translates to:
+  /// **'Später'**
+  String get handgriff_tasten_spaeter;
+
+  /// Handgriff Tasten (im Dunkeln eine Uhr fühlen)
+  ///
+  /// In de, this message translates to:
+  /// **'So spät ist es'**
+  String get handgriff_tasten_pruefen;
+
   /// Handgriff Maschine
   ///
   /// In de, this message translates to:

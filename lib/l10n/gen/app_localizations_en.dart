@@ -10852,6 +10852,46 @@ class LEn extends L {
   String get handgriff_chemie_eile => 'Too fast. Count more slowly.';
 
   @override
+  String get handgriff_tasten_hilfe =>
+      'Put your thumb on the watch and move it slowly. Then set the clock in your head to match.';
+
+  @override
+  String get handgriff_tasten_hastig =>
+      'Careful, the hands are uncovered! Feel slowly, don’t swipe.';
+
+  @override
+  String get handgriff_tasten_falsch => 'That isn’t it yet. Feel it once more.';
+
+  @override
+  String get handgriff_tasten_falsch_kurz =>
+      'The long hand is right. Feel the short, thick one again.';
+
+  @override
+  String get handgriff_tasten_falsch_lang =>
+      'The short hand is nearly right. Feel the long, thin one again.';
+
+  @override
+  String get handgriff_tasten_tipp_oben =>
+      'Two dots side by side: that is where the twelve is.';
+
+  @override
+  String get handgriff_tasten_tipp_lang =>
+      'The long, thin hand shows the minutes.';
+
+  @override
+  String get handgriff_tasten_tipp_kurz =>
+      'The short, thick hand shows the hour. If it lies between two, the earlier one counts.';
+
+  @override
+  String get handgriff_tasten_frueher => 'Earlier';
+
+  @override
+  String get handgriff_tasten_spaeter => 'Later';
+
+  @override
+  String get handgriff_tasten_pruefen => 'That’s the time';
+
+  @override
   String get handgriff_handwerk_hilfe =>
       'Take a piece and put it where it belongs. Tapping works too.';
 

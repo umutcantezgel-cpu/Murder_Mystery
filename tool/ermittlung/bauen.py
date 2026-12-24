@@ -443,6 +443,15 @@ def handgriff(d, b, felder, kapitel):
         if t.typ == 'anfang' and szene['handgriff'] == 'taschenuhr':
             szene['anfang'] = zusammen(d, zeilen)
             continue
+        if t.typ == 'uhr' and szene['handgriff'] == 'tasten':
+            # `+uhr erste um=9:30 dreh=0`, darunter, was man denkt, bevor man sie fühlt, mit `! `, was man denkt, wenn es stimmt
+            szene.setdefault('uhren', []).append(
+                {'id': t.id} | {k: v if k == 'um' else wert(v) for k, v in t.werte.items()}
+                | ({'vor': zusammen(d, zeilen)} if zeilen else {}) | ({'text': zusammen(d, t.worte_text('!'))} if t.worte_text('!') else {}))
+            continue
+        if t.typ == 'hastig' and szene['handgriff'] == 'tasten':
+            szene['hastig'] = zusammen(d, zeilen)
+            continue
         if t.typ == 'verbraucher' and szene['handgriff'] == 'sicherungen':
             # `+verbraucher kessel braucht=7` mit `# Punschkessel`, darunter, was geschieht, wenn er zum ersten Mal läuft
             szene.setdefault('verbraucher', []).append({'id': t.id, 'name': titel(t)} | {k: wert(v) for k, v in t.werte.items()} | {'text': zusammen(d, zeilen) if zeilen else ''})

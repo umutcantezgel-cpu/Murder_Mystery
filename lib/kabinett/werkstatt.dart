@@ -84,6 +84,7 @@ class Werkstatt {
         'rohrpost' => _rohrpost(r, s, v),
         'tresor' => _tresor(r, s, v),
         'dietrich' => _dietrich(r, s),
+        'tasten' => _tasten(r, s, v),
         'klavier' => _klavier(r, s),
         'schloss' => _schloss(r, s, v),
         'scheibe' => _scheibe(r, s, v),
@@ -135,6 +136,29 @@ class Werkstatt {
     'schloss': r.pick(const ['messing', 'eisen', 'silber']),
     'grund': r.pick(const ['dielen', 'metall', 'parkett', 'leinen']),
   };
+
+  /// Drei Uhren. Erst nur Viertelstunden, später fünf Minuten genau, und sie liegen immer schiefer in der Hand.
+  Json _tasten(Rng r, int s, Json v) {
+    final raster = s < 2 ? 15 : 5, zeiten = <int>[], vor = [...v['vor']! as List]..shuffleMit(r), gut = [...v['gut']! as List]..shuffleMit(r);
+    while (zeiten.length < 3) {
+      final m = r.nextInt(720 ~/ raster) * raster, winkel = ((m / 2 - m % 60 * 6) % 360 + 360) % 360;
+      // Liegen die Zeiger übereinander, fühlt man nur einen.
+      if (winkel > 20 && winkel < 340 && !zeiten.contains(m)) zeiten.add(m);
+    }
+    return {
+      'raster': raster,
+      'merken': const [12, 10, 9, 7, 5][s],
+      'uhren': [
+        for (final (i, m) in zeiten.indexed)
+          {
+            'um': '${m ~/ 60 == 0 ? 12 : m ~/ 60}:${'${m % 60}'.padLeft(2, '0')}',
+            'dreh': i == 0 && s < 3 ? 0 : (r.nextInt(2) == 0 ? -1 : 1) * (20 + r.nextInt(const [30, 60, 100, 140, 160][s])),
+            if (i > 0) 'vor': _t(vor[i]),
+            'text': _t(gut[i]),
+          },
+      ],
+    };
+  }
 
   /// Ein Motiv, seine Antwort, das Motiv noch einmal und ein Schluss auf dem Grundton.
   Json _klavier(Rng r, int s) {
