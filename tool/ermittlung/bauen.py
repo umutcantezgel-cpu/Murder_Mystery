@@ -300,8 +300,8 @@ def handgriff(d, b, felder, kapitel):
             szene.setdefault('schritte', []).append(gespraechsschritt(d, t))
             continue
         if t.typ == 'moment' and szene['handgriff'] == 'stille':
-            # `+moment wespe`, `# Wegwedeln` steht auf dem Knopf, den man nicht drücken soll, darunter, was geschieht
-            szene.setdefault('momente', []).append({'text': zeilen[0], 'knopf': titel(t)})
+            # `+moment wespe klang=szene_wespe`, `# Wegwedeln` steht auf dem Knopf, den man nicht drücken soll, darunter, was geschieht
+            szene.setdefault('momente', []).append({'text': zeilen[0], 'knopf': titel(t)} | {k: t.werte[k] for k in ('klang',) if k in t.werte})
             continue
         if t.typ == 'ziel' and szene['handgriff'] == 'fernrohr':
             # `+ziel vier ort=zehner gibt=`, `# Name`, Text. Die Plätze stehen in lib/handgriffe/bild/zehner.dart.
