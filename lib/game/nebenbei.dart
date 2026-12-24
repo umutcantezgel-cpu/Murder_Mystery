@@ -25,6 +25,12 @@ class Nebenbei {
 
   static const klavier = '*klavier', spieluhr = '*spieluhr', allerlei = '*allerlei';
 
+  /// Das hört auch, wer in der Nähe steht.
+  bool get laut => switch (regung) { Regungsart.schall || Regungsart.noten || Regungsart.spritzer || Regungsart.funken => true, _ => false };
+
+  /// Mit diesem Ton ist das Lied zu Ende.
+  bool istSchluss(int mal) => klang == klavier && mal % _lied.length == _lied.length - 1;
+
   /// `null`: Das Ding ist nur da.
   static Nebenbei? von(PropDef p, {bool schnee = false}) {
     if (Sitzplatz.auf(p, east: false, rueck: false) != null) return hinsetzen;
@@ -236,6 +242,9 @@ mixin NebenbeiSzene on WeltSzene implements SzenenRegungen {
   /// Sitzt dort schon jemand?
   bool besetzt(int x, int y);
 
+  /// Es war zu hören. [schluss]: der letzte Ton eines Liedes.
+  void hoert(Nebenbei n, int x, int y, {required bool schluss}) {}
+
   Nebenbei? nebenbei(PropDef p) => Nebenbei.von(p, schnee: daten.szenario.theme.verschneit);
 
   /// Der Detektiv sitzt auf dem Möbel dieser Kachel.
@@ -255,6 +264,7 @@ mixin NebenbeiSzene on WeltSzene implements SzenenRegungen {
     n.klingt(mal);
     _regungen.add((nr: ++_nr, art: n.regung, x: x, y: y, ruck: n.ruck));
     if (_regungen.length > 5) _regungen.removeAt(0);
+    if (n.laut) hoert(n, x, y, schluss: n.istSchluss(mal));
   }
 
   void _setze(int x, int y) {

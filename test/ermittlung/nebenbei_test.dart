@@ -43,4 +43,31 @@ void main() {
     print('$antworten Dinge antworten, darunter $stuehle Sitzplätze');
     expect(antworten, greaterThan(1500));
   });
+
+  test('Wer am Klavier steht, hört zu, und am Ende des Liedes wird gejubelt', () async {
+    final alle = await Ermittlungen.verzeichnis();
+    for (final kapitel in alle.kapitel) {
+      final g = await alle.lade(kapitel, mitgenommen: const {});
+      final karte = ErmittlungsKarte(g.daten, ErmittlungsStand(g.kapitel, mitgebracht: g.mitgebracht), onZiel: ({stelle, person}) {});
+      List<String> tun(String was) => [for (final n in karte.figurenAnsicht().npcs) if (karte.spieltGerade(n.id) == was) n.id];
+      try {
+        final klavier = g.daten.szenario.map.props.where((p) => karte.dingAktion(p.x, p.y)?.aktion == Nebenbei.klimpern.wort(oberflaeche)).firstOrNull;
+        if (klavier == null) continue;
+        karte.benutzeDing(klavier.x, klavier.y);
+        final hoeren = tun('zuhoeren');
+        if (hoeren.isEmpty) continue;
+        expect(karte.blickVon(hoeren.first), isNotNull);
+        for (var i = 1; !Nebenbei.klimpern.istSchluss(i - 1); i++) {
+          karte.benutzeDing(klavier.x, klavier.y);
+        }
+        expect(tun('hurra'), hoeren);
+        karte.szenenSchritt(5);
+        expect(tun('hurra'), isEmpty);
+        return;
+      } finally {
+        karte.dispose();
+      }
+    }
+    fail('In keinem Kapitel steht jemand am Klavier');
+  });
 }
