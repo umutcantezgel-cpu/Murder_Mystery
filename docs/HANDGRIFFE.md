@@ -637,6 +637,22 @@ zeigt, wie lange es noch dauert, die Filmbilder unten, was schon im Kasten ist.
 | `einstellungen` | `sek` (bis 6.5), `stoert` (`staub`, `fliege` oder nichts), `text` zu Beginn, `gut` danach |
 | `schnitt` | was jemand sagt, wenn die Leiche geblinzelt hat, der Reihe nach |
 
+## `bilderschrift`: mit der Laterne vor der Grabwand
+
+Eine Wand voller Bilderschrift im Dunkeln. Der Finger führt eine Sturmlaterne, ihr Licht streift über die Wand, und je
+nachdem, wo sie hängt, liegt eine andere Kante im Schatten. Antippen heißt: Das ist es. Manche Zeichen liegen unter
+Staub, den wischt man weg. Ein Fund bekommt einen Kringel aus Kreide.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `titel`, `auftrag`, `ende`, `id`, `hilfen` | wie oben |
+| `wand` | die Zeichen der Reihe nach, durch Leerzeichen getrennt, `*` dahinter: unter Staub; 48 passen auf Handy und PC |
+| `gesucht` | welches Zeichen man sucht |
+| `zeichen` | `id` und `text`: was einem einfällt, wenn man ein falsches antippt |
+| `funde` | was man beim ersten, zweiten, dritten Fund denkt |
+
+Welche Zeichen es gibt, steht in `Bilderschrift.arten` (`lib/handgriffe/bild/bilderschrift.dart`).
+
 ## `regler`: ein schwerer Regler am Mischpult
 
 Schwarzes Blech, weiße Griffe, ein beleuchtetes Zeigerinstrument und eine Uhr. Man schiebt den Regler ganz rechts

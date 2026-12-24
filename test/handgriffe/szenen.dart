@@ -485,6 +485,23 @@ const waehlSzene = <String, Object?>{
   'falsch': ['Der Zahnarzt.', 'Die Zeitansage.'],
 };
 
+/// Dreimal dasselbe Zeichen, einmal davon unter Staub.
+const bilderschriftSzene = <String, Object?>{
+  'handgriff': 'bilderschrift',
+  'id': 'bilderschrift',
+  'titel': 'Die Wand mit dem Fluch',
+  'auftrag': 'Such das runde Zeichen mit dem Büschel.',
+  'gesucht': 'zwiebel',
+  'wand':
+      'vogel schilf welle tuer auge mund eule zwiebel korb arm schilf sonne brot welle knospe schlange bein topf feder kaefer mund welle* schleife vogel '
+      'topf arm sonne schilf zwiebel* tuer auge eule welle korb knospe brot schlange mund topf* feder bein schilf sonne vogel zwiebel tuer welle kaefer',
+  'zeichen': [
+    {'id': 'vogel', 'text': 'Ein Vogel.'},
+    {'id': 'topf', 'text': 'Ein Topf.'},
+  ],
+  'funde': ['Das erste.', 'Das zweite.', 'Das dritte.'],
+};
+
 /// Lord Ashcombe ist tot. Er darf nur nicht blinzeln.
 const zwinkerSzene = <String, Object?>{
   'handgriff': 'zwinkern',

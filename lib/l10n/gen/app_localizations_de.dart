@@ -10656,6 +10656,26 @@ class LDe extends L {
       'Blinzle ganz zum Schluss, beim dritten Lämpchen.';
 
   @override
+  String get handgriff_wandschrift_hilfe =>
+      'Zieh die Laterne über die Wand. Tipp an, was du suchst.';
+
+  @override
+  String get handgriff_wandschrift_staub =>
+      'Da liegt Staub darüber. Wisch ihn mit dem Finger weg.';
+
+  @override
+  String get handgriff_wandschrift_falsch =>
+      'Das ist es nicht. Sieh genau hin.';
+
+  @override
+  String get handgriff_wandschrift_tipp => 'Hier ungefähr. Sieh genau hin.';
+
+  @override
+  String handgriff_wandschrift_stand(int n, int alle) {
+    return '$n von $alle';
+  }
+
+  @override
   String get handgriff_schere_hilfe =>
       'Nimm die Schere, setz sie an und führ sie langsam an der Linie entlang.';
 

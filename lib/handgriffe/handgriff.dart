@@ -149,6 +149,9 @@ enum HandgriffArt {
   /// Mit offenen Augen die Leiche spielen und nur blinzeln, wenn das rote Licht aus ist.
   zwinkern,
 
+  /// Mit der Laterne eine Wand voller Bilderschrift absuchen.
+  bilderschrift,
+
   /// Eine Nummer vom Zettel erraten und auf einer Wählscheibe wählen.
   waehlscheibe,
 

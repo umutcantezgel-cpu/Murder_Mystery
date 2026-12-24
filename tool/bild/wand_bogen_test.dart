@@ -11,6 +11,8 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mordakte/handgriffe/bilderschrift.dart';
+import 'package:mordakte/handgriffe/bilderschrift_spiel.dart';
 import 'package:mordakte/handgriffe/handgriff_szene.dart';
 import 'package:mordakte/handgriffe/nahaufnahme.dart';
 import 'package:mordakte/handgriffe/raetsel_szene.dart';
@@ -39,6 +41,12 @@ Future<void> _ruhe(WidgetTester t, [int n = 14]) async {
   for (var i = 0; i < n; i++) {
     await t.pump(const Duration(milliseconds: 40));
   }
+}
+
+/// Wo auf dem Schirm die gesuchten Zeichen einer Grabwand liegen.
+List<Offset> bilderschriftZiele(WidgetTester t) {
+  final zustand = t.state(find.byType(Bilderwand)) as dynamic, spiel = zustand.spiel as BilderschriftSpiel;
+  return [for (final z in spiel.zeichen) if (z.gesucht) z.ort.center * (zustand.einheit as double)];
 }
 
 List<Map<String, Object?>> _szenen() {
@@ -345,6 +353,32 @@ void main() {
         }
         await _ruhe(t, 30);
         await _bild(t, '${id}_3');
+        await t.pumpWidget(const SizedBox());
+        return;
+      }
+      if (s['handgriff'] == 'bilderschrift') {
+        final f = find.byKey(const Key('bilderschrift-flaeche')), g = await t.startGesture(t.getCenter(f));
+        for (var i = 0; i < 6; i++) {
+          await g.moveBy(const Offset(9, 12));
+          await _ruhe(t, 3);
+        }
+        await _bild(t, '${id}_2');
+        await g.up();
+        await t.tap(find.byKey(const Key('handgriff-tipp')), warnIfMissed: false);
+        await _ruhe(t, 40);
+        await _bild(t, '${id}_3');
+        for (final o in bilderschriftZiele(t)) {
+          final w = await t.startGesture(o - const Offset(24, 0));
+          for (var i = 0; i < 14; i++) {
+            await w.moveBy(Offset(i.isEven ? 48 : -48, 4 - (i % 3) * 4));
+            await t.pump(const Duration(milliseconds: 40));
+          }
+          await w.up();
+          await t.tapAt(o);
+          await _ruhe(t, 20);
+        }
+        await _bild(t, '${id}_4');
+        await _ruhe(t, 30);
         await t.pumpWidget(const SizedBox());
         return;
       }

@@ -348,11 +348,86 @@ Dreitausend Jahre soll das rote Siegel alt sein. Es glänzt, und kein Körnchen 
 = The wall with the curse
 Zeile um Zeile Vögel, Augen, Schilfrohr. Daneben klebt ein Schild mit der Übersetzung, in Claras sauberer Schrift.
 = Line upon line of birds, eyes and reeds. Beside it is a label with the translation in Clara's neat handwriting.
-+griff zeichen gibt=si_zwiebel
++griff zeichen raetsel=r_wand1 gibt=si_zwiebel
 # Die Zeichen genauer ansehen
 = Look at the signs more closely
 Ein Zeichen kommt dreimal vor: rund, mit einem Büschel oben. Du hättest geschworen, es sei eine Zwiebel. Aber du verstehst auch nichts davon.
 = One sign appears three times: round, with a tuft on top. You would have sworn it was an onion. But then you know nothing about it.
+@raetsel r_wand1 art=handgriff
+# Rund, mit einem Büschel
+= Round, with a tuft
+Such das runde Zeichen mit dem Büschel. Es ist dreimal da.
+= Find the round sign with the tuft. It is there three times.
+$ handgriff: "bilderschrift"
+$ gesucht: "zwiebel"
+$ wand: "vogel schilf welle tuer auge mund eule korb arm schilf sonne brot welle knospe schlange bein topf feder zwiebel kaefer mund welle* schleife vogel topf arm sonne schilf tuer auge eule welle korb knospe brot zwiebel* schlange mund topf* feder bein schilf sonne vogel zwiebel tuer welle kaefer"
++fund
+Rund, mit einem Büschel oben. Es kommt dir bekannt vor, aber nicht aus dem Museum.
+= Round, with a tuft on top. It looks familiar, but not from a museum.
++fund
+Noch einmal dasselbe. Wer das gemeißelt hat, hatte Übung.
+= The same one again. Whoever carved this had practice.
++fund
+Und das dritte. In der Übersetzung daneben kommt nichts Rundes vor.
+= And the third. There is nothing round in the translation beside it.
++zeichen vogel
+Ein Vogel. Er sieht aus, als wüsste er das Ende schon.
+= A bird. It looks as if it already knew how this ends.
++zeichen eule
+Eine Eule. Sie sieht zurück.
+= An owl. It is looking back.
++zeichen auge
+Ein Auge. Es hat seit dreitausend Jahren nicht geblinzelt.
+= An eye. It hasn't blinked for three thousand years.
++zeichen schilf
+Schilfrohr. Davon gibt es an dieser Wand mehr als am Nil.
+= A reed. There are more of them on this wall than along the Nile.
++zeichen welle
+Wasser. Mitten in der Wüste ist das fast ein wenig angeberisch.
+= Water. In the middle of the desert that is almost showing off.
++zeichen tuer
+Etwas mit einer Tür. Clara hat „Tür“ geschrieben, also ist es wohl eine.
+= Something with a door. Clara has written “door”, so presumably it is one.
++zeichen brot
+Ein kleiner Hügel. Oder ein Brot. Du hast heute noch nicht viel gegessen.
+= A small hill. Or a loaf. You haven't eaten much today.
++zeichen korb
+Ein Korb. Leer, soweit man das sehen kann.
+= A basket. Empty, as far as one can tell.
++zeichen topf
+Ein Topf, mit Deckel. Rund ist er, aber ohne Büschel.
+= A pot with a lid. It is round, but there is no tuft.
++zeichen knospe
+Eine Blüte, die noch zu ist. Sie hat einen Stiel, und das gesuchte Zeichen hat keinen.
+= A flower, still closed. It has a stem, and the sign you want hasn't.
++zeichen sonne
+Die Sonne. Von der hattest du für heute genug.
+= The sun. You have had enough of that for one day.
++zeichen schlange
+Eine Schlange mit Hörnern. Du gehst trotzdem einen Schritt zurück.
+= A snake with horns. You take a step back all the same.
++zeichen kaefer
+Ein Käfer. Dieser hier bewegt sich nicht. Du hast gewartet.
+= A beetle. This one doesn't move. You waited.
++zeichen mund
+Ein Mund. Er sagt nichts dazu.
+= A mouth. It has no comment.
++zeichen bein
+Ein Bein, sehr ordentlich, mit Fuß.
+= A leg, very neat, with a foot.
++zeichen arm
+Ein Arm. Er zeigt nach links. Dort ist auch nur Wand.
+= An arm. It points to the left. There is only more wall there.
++zeichen feder
+Eine Feder. Man möchte pusten.
+= A feather. You feel like blowing on it.
++zeichen schleife
+Eine Schleife mit einem Stiel. So etwas trägt Adelheid am Hut.
+= A loop with a handle. Adelheid wears something like it on her hat.
+? Zwei der drei sind leicht zu sehen. Über dem dritten liegt Staub.
+= Two of the three are easy to see. The third is covered in dust.
+? Töpfe haben einen Deckel, Blüten einen Stiel. Such das Büschel.
+= Pots have a lid, flowers have a stem. Look for the tuft.
 @fakt f_fluch schrift
 # Der Fluch der Königin
 = The curse of the queen

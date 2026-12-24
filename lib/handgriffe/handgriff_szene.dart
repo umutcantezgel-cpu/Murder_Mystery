@@ -6,6 +6,7 @@ import '../party/daten.dart';
 import 'abdruck.dart';
 import 'aufschneiden.dart';
 import 'befragen.dart';
+import 'bilderschrift.dart';
 import 'blicke.dart';
 import 'blindekuh.dart';
 import 'blinken.dart';
@@ -138,6 +139,7 @@ class HandgriffSzene extends StatelessWidget {
         HandgriffArt.regler => Reglerfahrt(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.einschenken => Einschenken(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.zwinkern => Zwinkern(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.bilderschrift => Bilderwand(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.waehlscheibe => Waehlscheibe(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.takt => TaktGeben(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.wunderkerzen => Wunderkerzen(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),

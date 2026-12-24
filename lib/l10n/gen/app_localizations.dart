@@ -17375,6 +17375,36 @@ abstract class L {
   /// **'Blinzle ganz zum Schluss, beim dritten Lämpchen.'**
   String get handgriff_zwinkern_tipp;
 
+  /// Handgriff Bilderschrift (mit einer Laterne eine Grabwand absuchen)
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh die Laterne über die Wand. Tipp an, was du suchst.'**
+  String get handgriff_wandschrift_hilfe;
+
+  /// Handgriff Bilderschrift (mit einer Laterne eine Grabwand absuchen)
+  ///
+  /// In de, this message translates to:
+  /// **'Da liegt Staub darüber. Wisch ihn mit dem Finger weg.'**
+  String get handgriff_wandschrift_staub;
+
+  /// Handgriff Bilderschrift (mit einer Laterne eine Grabwand absuchen)
+  ///
+  /// In de, this message translates to:
+  /// **'Das ist es nicht. Sieh genau hin.'**
+  String get handgriff_wandschrift_falsch;
+
+  /// Handgriff Bilderschrift (mit einer Laterne eine Grabwand absuchen)
+  ///
+  /// In de, this message translates to:
+  /// **'Hier ungefähr. Sieh genau hin.'**
+  String get handgriff_wandschrift_tipp;
+
+  /// Handgriff Bilderschrift (mit einer Laterne eine Grabwand absuchen)
+  ///
+  /// In de, this message translates to:
+  /// **'{n} von {alle}'**
+  String handgriff_wandschrift_stand(int n, int alle);
+
   /// Handgriff Aufschneiden (mit der Schere an einer Kante entlang)
   ///
   /// In de, this message translates to:

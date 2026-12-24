@@ -356,7 +356,8 @@
      ],
      "gibt": [
       "si_zwiebel"
-     ]
+     ],
+     "raetsel": "r_wand1"
     }
    ]
   },
@@ -2543,6 +2544,104 @@
     "In die glatte Masse einen Löffel Öl, damit sie bis zum Abend weich bleibt.",
     "Eimer vom Herd, nasses Tuch darüber, Tür zu."
    ]
+  },
+  {
+   "id": "r_wand1",
+   "art": "handgriff",
+   "titel": "Rund, mit einem Büschel",
+   "text": [],
+   "hilfen": [
+    "Zwei der drei sind leicht zu sehen. Über dem dritten liegt Staub.",
+    "Töpfe haben einen Deckel, Blüten einen Stiel. Such das Büschel."
+   ],
+   "geloest": [],
+   "szene": {
+    "titel": "Rund, mit einem Büschel",
+    "auftrag": "Such das runde Zeichen mit dem Büschel. Es ist dreimal da.",
+    "handgriff": "bilderschrift",
+    "gesucht": "zwiebel",
+    "wand": "vogel schilf welle tuer auge mund eule korb arm schilf sonne brot welle knospe schlange bein topf feder zwiebel kaefer mund welle* schleife vogel topf arm sonne schilf tuer auge eule welle korb knospe brot zwiebel* schlange mund topf* feder bein schilf sonne vogel zwiebel tuer welle kaefer",
+    "funde": [
+     "Rund, mit einem Büschel oben. Es kommt dir bekannt vor, aber nicht aus dem Museum.",
+     "Noch einmal dasselbe. Wer das gemeißelt hat, hatte Übung.",
+     "Und das dritte. In der Übersetzung daneben kommt nichts Rundes vor."
+    ],
+    "zeichen": [
+     {
+      "id": "vogel",
+      "text": "Ein Vogel. Er sieht aus, als wüsste er das Ende schon."
+     },
+     {
+      "id": "eule",
+      "text": "Eine Eule. Sie sieht zurück."
+     },
+     {
+      "id": "auge",
+      "text": "Ein Auge. Es hat seit dreitausend Jahren nicht geblinzelt."
+     },
+     {
+      "id": "schilf",
+      "text": "Schilfrohr. Davon gibt es an dieser Wand mehr als am Nil."
+     },
+     {
+      "id": "welle",
+      "text": "Wasser. Mitten in der Wüste ist das fast ein wenig angeberisch."
+     },
+     {
+      "id": "tuer",
+      "text": "Etwas mit einer Tür. Clara hat „Tür“ geschrieben, also ist es wohl eine."
+     },
+     {
+      "id": "brot",
+      "text": "Ein kleiner Hügel. Oder ein Brot. Du hast heute noch nicht viel gegessen."
+     },
+     {
+      "id": "korb",
+      "text": "Ein Korb. Leer, soweit man das sehen kann."
+     },
+     {
+      "id": "topf",
+      "text": "Ein Topf, mit Deckel. Rund ist er, aber ohne Büschel."
+     },
+     {
+      "id": "knospe",
+      "text": "Eine Blüte, die noch zu ist. Sie hat einen Stiel, und das gesuchte Zeichen hat keinen."
+     },
+     {
+      "id": "sonne",
+      "text": "Die Sonne. Von der hattest du für heute genug."
+     },
+     {
+      "id": "schlange",
+      "text": "Eine Schlange mit Hörnern. Du gehst trotzdem einen Schritt zurück."
+     },
+     {
+      "id": "kaefer",
+      "text": "Ein Käfer. Dieser hier bewegt sich nicht. Du hast gewartet."
+     },
+     {
+      "id": "mund",
+      "text": "Ein Mund. Er sagt nichts dazu."
+     },
+     {
+      "id": "bein",
+      "text": "Ein Bein, sehr ordentlich, mit Fuß."
+     },
+     {
+      "id": "arm",
+      "text": "Ein Arm. Er zeigt nach links. Dort ist auch nur Wand."
+     },
+     {
+      "id": "feder",
+      "text": "Eine Feder. Man möchte pusten."
+     },
+     {
+      "id": "schleife",
+      "text": "Eine Schleife mit einem Stiel. So etwas trägt Adelheid am Hut."
+     }
+    ]
+   },
+   "funde": {}
   },
   {
    "id": "r_daumen",

@@ -10614,6 +10614,26 @@ class LEn extends L {
       'Blink at the very last moment, on the third little lamp.';
 
   @override
+  String get handgriff_wandschrift_hilfe =>
+      'Drag the lantern across the wall. Tap what you are looking for.';
+
+  @override
+  String get handgriff_wandschrift_staub =>
+      'There is dust on it. Wipe it off with your finger.';
+
+  @override
+  String get handgriff_wandschrift_falsch => 'That isn’t it. Look closely.';
+
+  @override
+  String get handgriff_wandschrift_tipp =>
+      'Somewhere around here. Look closely.';
+
+  @override
+  String handgriff_wandschrift_stand(int n, int alle) {
+    return '$n of $alle';
+  }
+
+  @override
   String get handgriff_schere_hilfe =>
       'Pick up the scissors, set them down at the start and guide them slowly along the line.';
 

@@ -405,6 +405,14 @@ def handgriff(d, b, felder, kapitel):
             # `regler`: was man hört, sobald er offen ist, was bei zu viel geschieht und was jemand sagt, wenn der Zeiger oben ist und die Nadel nicht im Grünen
             szene[t.typ] = zusammen(d, zeilen)
             continue
+        if t.typ == 'zeichen' and szene['handgriff'] == 'bilderschrift':
+            # `+zeichen vogel`, darunter, was einem dazu einfällt, wenn man das falsche antippt
+            szene.setdefault('zeichen', []).append({'id': t.id, 'text': zusammen(d, zeilen)})
+            continue
+        if t.typ == 'fund' and szene['handgriff'] == 'bilderschrift':
+            # was man beim ersten, zweiten, dritten Fund denkt, der Reihe nach
+            szene.setdefault('funde', []).append(zusammen(d, zeilen))
+            continue
         if t.typ == 'einstellung' and szene['handgriff'] == 'zwinkern':
             # `+einstellung sek=4.5 stoert=staub` (auch `fliege` oder nichts), darunter, was gerade geschieht, und mit `! `, was danach jemand sagt
             szene.setdefault('einstellungen', []).append(
