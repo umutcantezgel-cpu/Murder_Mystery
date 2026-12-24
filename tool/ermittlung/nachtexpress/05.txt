@@ -15,7 +15,7 @@ Vor ihrer Tür sitzt Dessert und niest. Er weiß etwas, das du nicht weißt. Er 
 Du kratzt einen Wachstropfen vom Läufer und wickelst ihn in dein letztes sauberes Taschentuch. Wenn deine Nase nicht arbeitet, leihst du dir eben noch ein paar andere.
 = You scrape a drop of wax off the carpet and wrap it in your last clean handkerchief. If your nose isn't working, you'll just have to borrow a few more.
 
-@personen countess=beim_sessel singer=neben_dem_klavier doctor=am_salonende waiter=bordkueche secretary=neben_der_schreibmaschine conductor=im_gepaeckwagen student=24.5/3.5 watchmaker=am_wagenende
+@personen countess=15.5/12.5 singer=neben_dem_klavier doctor=am_salonende waiter=bordkueche secretary=22.5/12.5 conductor=im_gepaeckwagen student=24.5/3.5 watchmaker=am_wagenende
 @neu nagl coat=#3E5A46 skin=#eac0a0 hair=#c9a25a hat=cap build=tall outfit=suit gender=m
 # Nagl
 = Nagl

@@ -2179,7 +2179,10 @@
    "titel": "Acht Uhr",
    "personen": {
     "pfoertner": null,
-    "quast": "beim_toten",
+    "quast": [
+     18.5,
+     14.5
+    ],
     "vera": [
      16.5,
      12.5

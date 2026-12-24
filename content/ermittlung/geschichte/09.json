@@ -90,9 +90,15 @@
  ],
  "personen": {
   "marlies": "eingang_mitte",
-  "wachsmuth": "hinter_der_pforte",
+  "wachsmuth": [
+   20.5,
+   13.5
+  ],
   "brenner": "am_dienstplan",
-  "habicht": "am_klavier",
+  "habicht": [
+   20.5,
+   4.5
+  ],
   "nothnagel": "am_fernrohr",
   "wenk": "an_den_karten"
  },
@@ -4377,7 +4383,10 @@
    "zu": "am_fenster_hedda",
    "personen": {
     "hedda": "am_sessel",
-    "marlies": "an_der_schreibmaschine"
+    "marlies": [
+     6.5,
+     5.5
+    ]
    }
   },
   {
@@ -4654,10 +4663,16 @@
    "personen": {
     "hedda": "vor_der_pforte",
     "marlies": "am_gaestebuch",
-    "wachsmuth": "hinter_der_pforte",
+    "wachsmuth": [
+     20.5,
+     13.5
+    ],
     "brenner": "eingang_mitte",
     "wenk": "an_der_rohrpost",
-    "habicht": "am_besuchersofa",
+    "habicht": [
+     19.5,
+     17.5
+    ],
     "nothnagel": "am_christbaum"
    }
   },
@@ -4777,7 +4792,10 @@
     "hedda": "am_gaestebuch",
     "marlies": "eingang_mitte",
     "wachsmuth": "vor_der_pforte",
-    "habicht": "am_besuchersofa",
+    "habicht": [
+     19.5,
+     17.5
+    ],
     "nothnagel": "am_christbaum",
     "wenk": "an_den_briefkaesten",
     "brenner": "vor_der_pforte"
@@ -4915,7 +4933,10 @@
    "zeit": "tag",
    "zu": "an_der_bank",
    "personen": {
-    "hedda": "bank_aussicht",
+    "hedda": [
+     36.5,
+     13.5
+    ],
     "marlies": "an_der_bank",
     "wenk": "terrasse_mitte",
     "wachsmuth": "vor_dem_haus"

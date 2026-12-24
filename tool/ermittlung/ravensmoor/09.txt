@@ -15,7 +15,7 @@ In deiner Manteltasche liegt ein gefaltetes Blatt. „Für Ambrose. Er soll es z
 Auf der Bank vor dem Tor sitzt schon jemand. Sie hat einen kleinen Koffer auf den Knien und sieht aus, als wäre sie gar nicht da.
 = Somebody is already sitting on the bench outside the gate. She has a small suitcase on her knees and looks as if she weren't there at all.
 
-@personen gaertner=an_der_torlaterne zofe=an_der_torbank bodkin=hinter_dem_pult neffe=an_der_wartebank konstabler=im_gang_links nib=in_elf butler=in_23
+@personen gaertner=an_der_torlaterne zofe=an_der_torbank bodkin=hinter_dem_pult neffe=16.5/14.5 konstabler=im_gang_links nib=in_elf butler=in_23
 @neu butler coat=#7c7f83 skin=#d9b08c hair=#9c9c9c hat=none build=tall outfit=suit gender=m
 # Pell
 = Pell
@@ -366,7 +366,7 @@ ich: Dieser Brief ist schon einmal beschnitten worden.
 = This letter has been cut once already.
 Pell sagt nichts. Aber er sieht auf deine Tasche, so wie er dreißig Jahre lang auf eine Tür gesehen hat.
 = Pell says nothing. But he looks at your pocket the way he looked at a door for thirty years.
-+personen butler=besuch_innen bodkin=an_der_aufsicht konstabler=am_pult
++personen butler=22.5/12.5 bodkin=an_der_aufsicht konstabler=am_pult
 
 @gespraech butler wenn=ereignis:e_schere,!ereignis:e_ganz
 Er steht gerade, die Hände an der Naht. Die Fingerspitzen der linken sind noch ein wenig blau.
@@ -987,7 +987,7 @@ butler: Man nimmt weniger Schuhcreme, Mr Julian. Und erst zum Schluss die Schlei
 = One uses less polish, Mr Julian. And leaves the bow until last.
 Mr Bodkin räuspert sich. Dann findet er etwas sehr Interessantes an der Decke.
 = Mr Bodkin clears his throat. Then he finds something very interesting on the ceiling.
-+personen neffe=besuch_innen butler=20.5/12.5
++personen neffe=22.5/12.5 butler=20.5/12.5
 
 @gespraech neffe wenn=ereignis:e_vetter9
 neffe: Es war das siebte. Das gute Ei. Wir haben es geteilt.
@@ -1203,7 +1203,7 @@ Der Nebel hebt sich. Im Hof sitzen zwei Männer auf einer Bank, mit einer Rose d
 = The fog is lifting. In the yard two men are sitting on a bench with a rose between them. They aren't saying a word. It looks like a very good conversation.
 Die Bank vor dem Tor ist noch besetzt. Von der Straße her hört man Hufe.
 = The bench outside the gate is still occupied. From the road comes the sound of hooves.
-+personen gaertner=18.5/20.5 butler=an_der_hofbank zofe=an_der_torbank neffe=an_der_wartebank
++personen gaertner=18.5/20.5 butler=18.5/21.5 zofe=an_der_torbank neffe=16.5/14.5
 
 @gespraech zofe wenn=ereignis:e_hinaus
 Tilly ist aufgestanden. Sie hält dir den Schlüsselbund hin, mit beiden Händen.

@@ -4,6 +4,8 @@
 // Mit UMGEBUNG=1 samt der Kulisse ringsum, mit SKALA=1.2 größer. Orte außerhalb der Geschichte: BASIS=content/beschattung.
 // OFFEN=1 zeigt die Häuser einer Stadtkarte aufgeschnitten.
 // OHNE=garten,steg lässt Räume weg, wie `verborgen=` im Kapitel.
+// KAPITEL=geschichte/17 stellt die Leute dazu, mit EREIGNIS=abend17 so, wie sie danach stehen. UM=21/6 zeigt nur
+// die Gegend um diese Stelle.
 // LEBEN=<Sekunde> zeichnet dazu, was sich in der Kulisse bewegt (Brandung, Möwen).
 import 'dart:convert';
 import 'dart:io';
@@ -11,6 +13,8 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mordakte/game/iso_math.dart';
+import 'package:mordakte/game/scene/figure_painter.dart';
 import 'package:mordakte/game/scene/static_scene.dart';
 import 'package:mordakte/game/scene/wall_painter.dart';
 import 'package:mordakte_core/mordakte_core.dart';
@@ -52,9 +56,40 @@ void main() {
       if (g.weg(g.orte.keys.first, o) == null) fail('Kein Weg zu $o');
     }
     final scene = StaticScene.build(ScenarioDef.fromJson(j).ohneRaeume({...?Platform.environment['OHNE']?.split(',')}));
+    // Wer wo steht oder sitzt, bis zu dem Ereignis.
+    final leute = <String, (double, double)>{};
+    if (Platform.environment['KAPITEL'] case final k?) {
+      final kapitel = lies('content/ermittlung/$k.json');
+      void stelle(Object? wer) {
+        for (final MapEntry(:key, :value) in ((wer as Map?) ?? const {}).entries) {
+          final o = g.orte[value];
+          if (o != null) {
+            leute['$key'] = (o.x, o.y);
+          } else if (value case [final num x, final num y]) {
+            leute['$key'] = (x.toDouble(), y.toDouble());
+          } else {
+            leute.remove(key);
+          }
+        }
+      }
+
+      stelle(kapitel['personen']);
+      final bis = Platform.environment['EREIGNIS'];
+      for (final e in bis == null || bis.isEmpty ? const <Object?>[] : kapitel['ereignisse'] as List) {
+        stelle((e as Map)['personen']);
+        if (e['id'] == bis) break;
+      }
+    }
+    final looks = {
+      if (leute.isNotEmpty)
+        for (final f in (lies('$basis/figuren.json')['figuren'] as List).cast<Map<String, dynamic>>()) f['id']: FigureLook.fromLook(LookDef.fromJson(renderLook(f.cast<String, Object?>()))),
+    };
     var feld = scene.worldBounds;
     for (final s in scene.kulisse?.stuecke ?? const []) {
       feld = feld.expandToInclude(s.dst);
+    }
+    if (Platform.environment['UM']?.split('/').map(double.parse).toList() case [final x, final y]) {
+      feld = Rect.fromCenter(center: Iso.toScreen(x, y, 0.4), width: 420, height: 280);
     }
     final skala = double.tryParse(Platform.environment['SKALA'] ?? '') ?? (umgebung ? 0.4 : 0.6);
     final rec = ui.PictureRecorder();
@@ -71,11 +106,35 @@ void main() {
         c.drawPicture(f.picture!);
       }
     }
-    for (final dr in [...scene.drawables]..sort((a, b) => a.depth.compareTo(b.depth))) {
-      final bild = offen && dr.haus != null ? dr.lowPicture : dr.picture;
+    void male(StaticDrawable dr) {
+      final bild = offen && dr.haus != null ? dr.lowPicture : leute.isNotEmpty ? dr.lowPicture ?? dr.picture : dr.picture;
       if (bild != null) c.drawPicture(bild);
       final t = dr.door;
       if (t != null && !t.locked) scene.wallPainter.paintDoorLeaf(c, t, 0.32, t.tall ? kDoorTop : 0.6);
+    }
+
+    final fig = FigurePainter();
+    void figur(String id, double x, double y) {
+      final look = looks[id] ?? FigureLook.fromLook(const LookDef()), wo = Iso.toScreen(x, y), platz = scene.sitzplatz(x, y), sitz = platz?.sitz;
+      if (sitz == null) return fig.standing(c, wo, look, facing: 0.8);
+      void teil(SitzTeil t) => fig.standing(c, wo + sitz.versatz, look, facing: sitz.blick, sitz: sitz.hoehe, teil: t, shadow: false);
+      if (!sitz.davor) return teil(SitzTeil.ganz);
+      teil(SitzTeil.beine);
+      male(platz!);
+      teil(SitzTeil.rumpf);
+      c.save();
+      c.clipPath(sitz.lehne(platz.x, platz.y));
+      male(platz);
+      c.restore();
+    }
+
+    final schichten = <(double, void Function())>[
+      for (final dr in scene.drawables) (dr.depth, () => male(dr)),
+      for (final MapEntry(key: id, value: (x, y)) in leute.entries) ((scene.sitzplatz(x, y)?.depth ?? x + y) + 0.01, () => figur(id, x, y)),
+    ];
+    schichten.sort((a, b) => a.$1.compareTo(b.$1));
+    for (final (_, malen) in schichten) {
+      malen();
     }
     if (double.tryParse(Platform.environment['LEBEN'] ?? '') case final t?) {
       scene.kulisse?.meer?.brandung(c, feld, t);

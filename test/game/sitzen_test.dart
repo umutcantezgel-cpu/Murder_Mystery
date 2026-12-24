@@ -38,4 +38,53 @@ void main() {
     final wo = {for (final n in karte.figurenAnsicht().npcs) n.id: (n.x, n.y)};
     expect(wo.values, containsAll([(35.5, 5.5), (36.5, 5.5), (41.5, 7.5)]));
   });
+
+  test('Auf dem Hocker dreht man sich in jede Richtung, im Theater schauen alle zur Bühne', () {
+    final hocker = auf('chair', gestalt: 'schemel', east: true, rueck: true)!;
+    expect(hocker.blick, math.pi);
+    // Er hat keine Lehne, die vor der Figur stehen könnte.
+    expect(hocker.davor, isFalse);
+    final reihe = auf('seat', gestalt: 'theatersitze')!;
+    expect(reihe.blick, -math.pi / 2);
+    expect(reihe.versatz.dx, lessThan(0));
+  });
+
+  test('In jedem Kapitel kommt man an alle heran, die sitzen, und auf jedem Platz sitzt nur einer', () async {
+    final alle = await Ermittlungen.verzeichnis();
+    var plaetze = 0;
+    for (final id in alle.kapitel) {
+      final g = await alle.lade(id, mitgenommen: const {});
+      final karte = ErmittlungsKarte(g.daten, ErmittlungsStand(g.kapitel, mitgebracht: g.mitgebracht), onZiel: ({stelle, person}) {});
+      final sitze = {
+        for (final m in g.daten.szenario.map.props)
+          if (Sitzplatz.auf(m, east: false, rueck: false) != null) (m.x, m.y),
+      };
+      final graph = g.daten.kanon.graph;
+      final leute = {...g.kapitel.personen};
+      void pruefe(String wann) {
+        final besetzt = <(int, int)>{};
+        for (final MapEntry(key: wer, value: wo) in leute.entries) {
+          if (wo == null || wo.ort != null) continue;
+          final platz = (wo.x.floor(), wo.y.floor());
+          if (!sitze.contains(platz)) continue;
+          plaetze++;
+          expect(besetzt.add(platz), isTrue, reason: '$id, $wann: $wer sitzt auf einem besetzten Platz');
+          final raum = graph.raumAn(wo.x, wo.y)?.id;
+          final daneben = [
+            for (var dy = -1; dy <= 1; dy++)
+              for (var dx = -1; dx <= 1; dx++) (platz.$1 + dx + 0.5, platz.$2 + dy + 0.5),
+          ];
+          expect(daneben.any((p) => graph.raumAn(p.$1, p.$2)?.id == raum && karte.raster.canStand(p.$1, p.$2, Tuning.playerRadius)), isTrue, reason: '$id, $wann: An $wer kommt man nicht heran');
+        }
+      }
+
+      pruefe('am Anfang');
+      for (final e in g.kapitel.ereignisse) {
+        leute.addAll(e.personen);
+        pruefe(e.id);
+      }
+      karte.dispose();
+    }
+    expect(plaetze, greaterThan(200));
+  });
 }

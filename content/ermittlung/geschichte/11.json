@@ -109,20 +109,47 @@
  ],
  "personen": {
   "marcy": "hinter_dem_mikrofon",
-  "hedda": "am_regiepult",
-  "milo": "an_den_leitungen",
+  "hedda": [
+   3.5,
+   4.5
+  ],
+  "milo": [
+   6.5,
+   4.5
+  ],
   "can": "an_der_tonbandmaschine",
   "marlies": "an_den_baendern",
-  "schneider": "hinter_stuhl_zwei",
-  "fatma": "hinter_stuhl_drei",
-  "burgwart": "hinter_stuhl_vier",
-  "merle": "hinter_stuhl_fuenf",
+  "schneider": [
+   5.5,
+   10.5
+  ],
+  "fatma": [
+   7.5,
+   10.5
+  ],
+  "burgwart": [
+   9.5,
+   10.5
+  ],
+  "merle": [
+   11.5,
+   10.5
+  ],
   "frank": "hinter_stuhl_sechs",
-  "swantje": "hinter_stuhl_sieben",
+  "swantje": [
+   10.5,
+   12.5
+  ],
   "enzo": "an_der_hebelbank",
   "walter": "studiotuer",
-  "rosi": "in_reihe_eins",
-  "petersen": "in_reihe_zwei_foyer",
+  "rosi": [
+   23.5,
+   19.5
+  ],
+  "petersen": [
+   16.5,
+   19.5
+  ],
   "brenner": "am_kuchen_foyer",
   "kubin": "an_der_foyeruhr",
   "nothnagel": "im_gang",
@@ -133,7 +160,10 @@
    8.5
   ],
   "wachsmuth": "am_empfang_foyer",
-  "wenk": "ganz_hinten"
+  "wenk": [
+   21.5,
+   21.5
+  ]
  },
  "fakten": [
   {
@@ -3159,7 +3189,10 @@
    ],
    "titel": "Mittwoch, Freitag",
    "personen": {
-    "milo": "an_den_leitungen"
+    "milo": [
+     6.5,
+     4.5
+    ]
    }
   },
   {
@@ -3458,8 +3491,14 @@
    "titel": "Sechs ganze Sätze",
    "zu": "foyermitte_oben",
    "personen": {
-    "fatma": "hinter_stuhl_drei",
-    "merle": "hinter_stuhl_fuenf",
+    "fatma": [
+     7.5,
+     10.5
+    ],
+    "merle": [
+     11.5,
+     10.5
+    ],
     "wenk": "an_den_buegeln",
     "frank": "hinter_stuhl_sechs"
    }
@@ -4066,11 +4105,23 @@
    ],
    "titel": "Leitung sechs",
    "personen": {
-    "milo": "an_den_leitungen",
-    "fatma": "hinter_stuhl_drei",
-    "petersen": "in_reihe_zwei_foyer",
+    "milo": [
+     6.5,
+     4.5
+    ],
+    "fatma": [
+     7.5,
+     10.5
+    ],
+    "petersen": [
+     16.5,
+     19.5
+    ],
     "kubin": "an_der_foyeruhr",
-    "schneider": "hinter_stuhl_zwei"
+    "schneider": [
+     5.5,
+     10.5
+    ]
    }
   },
   {
@@ -4699,14 +4750,38 @@
      4.5,
      9.5
     ],
-    "hedda": "am_tischende",
-    "fatma": "hinter_stuhl_drei",
-    "schneider": "hinter_stuhl_zwei",
-    "burgwart": "hinter_stuhl_vier",
-    "merle": "hinter_stuhl_fuenf",
-    "frank": "hinter_stuhl_sechs",
-    "swantje": "hinter_stuhl_sieben",
-    "enzo": "hinter_stuhl_acht",
+    "hedda": [
+     3.5,
+     11.5
+    ],
+    "fatma": [
+     7.5,
+     10.5
+    ],
+    "schneider": [
+     5.5,
+     10.5
+    ],
+    "burgwart": [
+     9.5,
+     10.5
+    ],
+    "merle": [
+     11.5,
+     10.5
+    ],
+    "frank": [
+     12.5,
+     12.5
+    ],
+    "swantje": [
+     10.5,
+     12.5
+    ],
+    "enzo": [
+     8.5,
+     12.5
+    ],
     "milo": [
      2.5,
      10.5

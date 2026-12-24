@@ -4821,7 +4821,10 @@
     "enzo": "an_den_frachtscheinen",
     "milo": "auf_der_rampe",
     "marlies": "am_regiepult",
-    "rosi": "an_maschine_sechs"
+    "rosi": [
+     19.5,
+     14.5
+    ]
    }
   },
   {
@@ -4851,7 +4854,10 @@
     "walter": "an_den_stapeln",
     "can": "an_der_tonbandmaschine",
     "brenner": "am_kuchen_foyer",
-    "milo": "an_den_leitungen",
+    "milo": [
+     6.5,
+     4.5
+    ],
     "schneider": "im_gang",
     "enzo": "am_pappkamin"
    }
@@ -4891,8 +4897,14 @@
    ],
    "titel": "Nummer sechs",
    "personen": {
-    "rosi": "an_maschine_sechs",
-    "hedda": "am_regiepult",
+    "rosi": [
+     19.5,
+     14.5
+    ],
+    "hedda": [
+     3.5,
+     4.5
+    ],
     "schneider": "am_tischende",
     "burgwart": "hinter_stuhl_drei",
     "merle": "hinter_stuhl_vier",
@@ -4975,13 +4987,22 @@
     ]
    },
    "personen": {
-    "hedda": "am_regiepult",
+    "hedda": [
+     3.5,
+     4.5
+    ],
     "schneider": "an_der_deckentruhe",
     "fatma": "an_maschine_drei",
     "burgwart": "am_ofen",
-    "merle": "am_lesetisch_archiv",
+    "merle": [
+     26.5,
+     5.5
+    ],
     "frank": "am_gelaender",
-    "swantje": "am_sofa_neun",
+    "swantje": [
+     25.5,
+     12.5
+    ],
     "enzo": "am_pappkamin",
     "marlies": "hinter_stuhl_zwei"
    }
@@ -5128,14 +5149,38 @@
    "titel": "Alle auf ihre Plätze",
    "zu": "hinter_stuhl_neun",
    "personen": {
-    "hedda": "am_tischende",
-    "schneider": "hinter_stuhl_zwei",
-    "fatma": "hinter_stuhl_drei",
-    "burgwart": "hinter_stuhl_vier",
-    "merle": "hinter_stuhl_fuenf",
-    "frank": "hinter_stuhl_sechs",
-    "swantje": "hinter_stuhl_sieben",
-    "enzo": "hinter_stuhl_acht",
+    "hedda": [
+     3.5,
+     11.5
+    ],
+    "schneider": [
+     5.5,
+     10.5
+    ],
+    "fatma": [
+     7.5,
+     10.5
+    ],
+    "burgwart": [
+     9.5,
+     10.5
+    ],
+    "merle": [
+     11.5,
+     10.5
+    ],
+    "frank": [
+     12.5,
+     12.5
+    ],
+    "swantje": [
+     10.5,
+     12.5
+    ],
+    "enzo": [
+     8.5,
+     12.5
+    ],
     "marlies": "am_pappkamin"
    }
   },
@@ -5354,13 +5399,22 @@
    "titel": "Einer fehlt",
    "zu": "foyermitte_oben",
    "personen": {
-    "petersen": "in_reihe_zwei_foyer",
-    "sommerfeld": "in_reihe_zwei_foyer",
+    "petersen": [
+     16.5,
+     19.5
+    ],
+    "sommerfeld": [
+     17.5,
+     19.5
+    ],
     "walter": "an_der_waage",
     "nothnagel": "im_gang",
     "yilmaz": "hinten_links",
     "habicht": "am_klavier_studio",
-    "hedda": "am_regiepult"
+    "hedda": [
+     3.5,
+     4.5
+    ]
    }
   },
   {
@@ -5423,15 +5477,33 @@
    "titel": "Eine Minute vor elf",
    "zu": "hinter_stuhl_neun",
    "personen": {
-    "hedda": "am_regiepult",
-    "milo": "an_den_leitungen",
+    "hedda": [
+     3.5,
+     4.5
+    ],
+    "milo": [
+     6.5,
+     4.5
+    ],
     "can": "an_der_tonbandmaschine",
     "walter": "studiotuer",
     "marlies": "am_pappkamin",
-    "rosi": "in_reihe_eins",
-    "brenner": "in_reihe_eins",
-    "wenk": "ganz_hinten",
-    "kubin": "ganz_hinten"
+    "rosi": [
+     23.5,
+     19.5
+    ],
+    "brenner": [
+     24.5,
+     19.5
+    ],
+    "wenk": [
+     21.5,
+     21.5
+    ],
+    "kubin": [
+     22.5,
+     21.5
+    ]
    }
   }
  ]

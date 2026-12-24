@@ -106,18 +106,42 @@
    3.5,
    10.5
   ],
-  "hedda": "am_tischende",
+  "hedda": [
+   3.5,
+   11.5
+  ],
   "milo": [
    2.5,
    10.5
   ],
-  "schneider": "hinter_stuhl_zwei",
-  "fatma": "hinter_stuhl_drei",
-  "burgwart": "hinter_stuhl_vier",
-  "merle": "hinter_stuhl_fuenf",
-  "frank": "hinter_stuhl_sechs",
-  "swantje": "hinter_stuhl_sieben",
-  "enzo": "hinter_stuhl_acht",
+  "schneider": [
+   5.5,
+   10.5
+  ],
+  "fatma": [
+   7.5,
+   10.5
+  ],
+  "burgwart": [
+   9.5,
+   10.5
+  ],
+  "merle": [
+   11.5,
+   10.5
+  ],
+  "frank": [
+   12.5,
+   12.5
+  ],
+  "swantje": [
+   10.5,
+   12.5
+  ],
+  "enzo": [
+   8.5,
+   12.5
+  ],
   "petersen": "an_den_schwarzen_bildern",
   "marlies": [
    4.5,
@@ -130,7 +154,10 @@
    8.5
   ],
   "walter": "studiotuer",
-  "rosi": "in_reihe_eins",
+  "rosi": [
+   23.5,
+   19.5
+  ],
   "brenner": "am_kuchen_foyer",
   "kubin": "an_der_foyeruhr",
   "nothnagel": "am_foyerpult",
@@ -1366,7 +1393,7 @@
      "zeilen": [
       {
        "wer": "brenner",
-       "text": "Vor zehn Jahren. Da war Milo noch nicht da. Seitdem hatte ich Dienst. Es ist eine gute Nacht dafür, wissen Sie. Da wollen alle woanders sein."
+       "text": "Vor dreizehn Jahren. Da war Milo noch nicht da. Seitdem hatte ich Dienst. Es ist eine gute Nacht dafür, wissen Sie. Da wollen alle woanders sein."
       },
       "Sie bleibt stehen. Zum ersten Mal an diesem Abend.",
       {
@@ -3514,7 +3541,10 @@
      29.5,
      20.5
     ],
-    "walter": "an_der_stationsbank"
+    "walter": [
+     6.5,
+     22.5
+    ]
    }
   },
   {
@@ -3788,13 +3818,19 @@
      23.5,
      9.5
     ],
-    "rosi": "an_maschine_sechs",
+    "rosi": [
+     19.5,
+     14.5
+    ],
     "hedda": [
      18.5,
      9.5
     ],
     "marcy": "an_schrank_eins",
-    "milo": "an_maschine_drei"
+    "milo": [
+     19.5,
+     11.5
+    ]
    }
   },
   {
@@ -3928,10 +3964,19 @@
     12.5
    ],
    "personen": {
-    "marcy": "am_regiepult",
+    "marcy": [
+     3.5,
+     4.5
+    ],
     "can": "an_der_tonbandmaschine",
-    "milo": "ganz_hinten",
-    "marlies": "in_reihe_eins"
+    "milo": [
+     21.5,
+     21.5
+    ],
+    "marlies": [
+     23.5,
+     19.5
+    ]
    }
   },
   {
@@ -3953,7 +3998,7 @@
     ],
     "yilmaz": [
      18.5,
-     22.5
+     21.5
     ],
     "gast11": [
      11.5,
@@ -3966,10 +4011,22 @@
      8.5,
      21.5
     ],
-    "swantje": "hinter_stuhl_sieben",
-    "schneider": "hinter_stuhl_zwei",
-    "burgwart": "hinter_stuhl_vier",
-    "merle": "hinter_stuhl_fuenf",
+    "swantje": [
+     10.5,
+     12.5
+    ],
+    "schneider": [
+     5.5,
+     10.5
+    ],
+    "burgwart": [
+     9.5,
+     10.5
+    ],
+    "merle": [
+     11.5,
+     10.5
+    ],
     "enzo": "an_der_gondel"
    }
   },
@@ -4045,8 +4102,14 @@
    "personen": {
     "enzo": "an_der_hebelbank",
     "walter": "an_den_frachtscheinen",
-    "fatma": "in_reihe_zwei_foyer",
-    "hedda": "an_den_leitungen"
+    "fatma": [
+     16.5,
+     19.5
+    ],
+    "hedda": [
+     6.5,
+     4.5
+    ]
    }
   },
   {
@@ -4312,7 +4375,7 @@
      5.5
     ],
     "hedda": [
-     27.5,
+     26.5,
      5.5
     ],
     "walter": [
@@ -4357,8 +4420,14 @@
      5.5
     ],
     "can": "am_regiepult",
-    "milo": "in_reihe_eins",
-    "marlies": "ganz_hinten",
+    "milo": [
+     23.5,
+     19.5
+    ],
+    "marlies": [
+     21.5,
+     21.5
+    ],
     "frank": "am_kuchen_foyer",
     "rosi": "hinten_links",
     "enzo": "an_der_gondel",
@@ -4587,21 +4656,33 @@
      27.5,
      5.5
     ],
-    "hedda": "am_tischende",
+    "hedda": [
+     3.5,
+     11.5
+    ],
     "marlies": [
      2.5,
      12.5
     ],
     "burgwart": "am_ofen",
     "marcy": "an_den_scheren",
-    "walter": "ganz_hinten",
+    "walter": [
+     21.5,
+     21.5
+    ],
     "brenner": "am_kuchen_foyer",
     "merle": [
      19.5,
      22.5
     ],
-    "fatma": "in_reihe_eins",
-    "schneider": "in_reihe_zwei_foyer",
+    "fatma": [
+     23.5,
+     19.5
+    ],
+    "schneider": [
+     16.5,
+     19.5
+    ],
     "frank": "vor_dem_gummibaum",
     "swantje": "im_gang",
     "nothnagel": "an_den_stapeln",
@@ -4683,7 +4764,7 @@
    "personen": {
     "hedda": [
      36.5,
-     14.5
+     13.5
     ],
     "marcy": [
      35.5,

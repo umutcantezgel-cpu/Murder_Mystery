@@ -511,16 +511,16 @@ class StaticScene {
   }
 
   static const _tische = {'table', 'desk', 'counter', 'pool_table', 'piano', 'party_tafel', 'party_buffet', 'party_theke'};
-  static const _sitze = {'chair', 'armchair', 'sofa', 'seat'};
+  static const _sitze = {'chair', 'armchair', 'sofa', 'seat', 'bar_stool'};
 
   /// Wohin ein Sitzmöbel zeigt: zum Tisch daneben, sonst zu Kamin, Fernseher,
   /// Tisch oder Teppich in der Nähe. `null` = wie die Wand es vorgibt.
   Offset? _sitzBlick(PropDef p) {
     if (!_sitze.contains(p.type)) return null;
-    // Vor dem großen Bild sitzt das Publikum: Alle Stühle im Saal schauen dorthin.
+    // Vor dem großen Bild oder dem Rednerpult sitzt das Publikum: Alle Stühle im Saal schauen dorthin.
     if (p.gestalt == 'klappstuhl') {
       final saal = map.roomAt(p.x, p.y)?.id;
-      if (map.props.any((d) => d.gestalt == 'mus_hochzeitsbild' && d.y < p.y && map.roomAt(d.x, d.y)?.id == saal)) return const Offset(0, -1);
+      if (map.props.any((d) => const {'mus_hochzeitsbild', 'lesepult', 'mikrofonpult'}.contains(d.gestalt) && d.y < p.y && map.roomAt(d.x, d.y)?.id == saal)) return const Offset(0, -1);
     }
     const richtungen = [Offset(0, 1), Offset(1, 0), Offset(0, -1), Offset(-1, 0)];
     String? art(Offset r, int n) => _dinge[Pt(p.x + r.dx.toInt() * n, p.y + r.dy.toInt() * n)]?.type;
@@ -534,6 +534,13 @@ class StaticScene {
     if (!reihe && !spalte) {
       for (final r in frei) {
         if (_tische.contains(art(r, 1))) return r;
+      }
+      // Auf einem Hocker dreht man sich zu dem, woran man gerade arbeitet.
+      if (Sitzplatz.hocker.contains(p.gestalt ?? p.type)) {
+        for (final r in frei) {
+          final d = _dinge[Pt(p.x + r.dx.toInt(), p.y + r.dy.toInt())];
+          if (d != null && d.spec.blocks && !_sitze.contains(d.type)) return r;
+        }
       }
     }
     // Reihen entscheiden gemeinsam: das nächste Ziel vor irgendeinem Teil.

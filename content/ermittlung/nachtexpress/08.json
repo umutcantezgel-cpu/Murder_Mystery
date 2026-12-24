@@ -60,7 +60,10 @@
    12.5
   ],
   "doctor": "vor_abteil_8",
-  "countess": "beim_sessel",
+  "countess": [
+   15.5,
+   12.5
+  ],
   "waiter": "bordkueche",
   "conductor": "im_gepaeckwagen",
   "student": [
@@ -68,7 +71,10 @@
    3.5
   ],
   "watchmaker": "am_wagenende",
-  "secretary": "neben_der_schreibmaschine",
+  "secretary": [
+   22.5,
+   12.5
+  ],
   "nagl": "im_postwagen"
  },
  "fakten": [
@@ -1867,11 +1873,11 @@
     "secretary": null,
     "countess": [
      24.5,
-     10.5
+     9.5
     ],
     "doctor": [
      25.5,
-     11.5
+     12.5
     ],
     "waiter": [
      26.5,
