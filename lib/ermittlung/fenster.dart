@@ -680,10 +680,11 @@ class _NotizbuchFensterState extends State<NotizbuchFenster> {
     return Semantics(
       button: pruefbar,
       selected: angestrichen,
-      child: MouseRegion(
-        cursor: pruefbar ? SystemMouseCursors.click : MouseCursor.defer,
-        child: GestureDetector(
-          behavior: HitTestBehavior.opaque,
+      child: Material(
+        type: MaterialType.transparency,
+        // Auch mit den Pfeilen zu wählen, wie jeder Knopf.
+        child: InkWell(
+          mouseCursor: pruefbar ? SystemMouseCursors.click : MouseCursor.defer,
           onTap: pruefbar ? () => setState(() => _zeilen.contains(i) ? _zeilen.remove(i) : _zeilen.add(i)) : null,
           child: ConstrainedBox(
             constraints: BoxConstraints(minHeight: pruefbar ? 40 : 0),
