@@ -11701,6 +11701,81 @@ class LDe extends L {
   String get buero_spielen => 'Anspielen';
 
   @override
+  String get nebenbei_schuetteln => 'Schütteln';
+
+  @override
+  String get nebenbei_rascheln => 'Rascheln';
+
+  @override
+  String get nebenbei_riechen => 'Daran riechen';
+
+  @override
+  String get nebenbei_klopfen => 'Daran klopfen';
+
+  @override
+  String get nebenbei_hupen => 'Hupen';
+
+  @override
+  String get nebenbei_aufdrehen => 'Aufdrehen';
+
+  @override
+  String get nebenbei_planschen => 'Hineinfassen';
+
+  @override
+  String get nebenbei_springen => 'Hineinspringen';
+
+  @override
+  String get nebenbei_spuelen => 'Spülen';
+
+  @override
+  String get nebenbei_spielen => 'Spielen';
+
+  @override
+  String get nebenbei_klingeln => 'Klingeln';
+
+  @override
+  String get nebenbei_stoebern => 'Stöbern';
+
+  @override
+  String get nebenbei_naschen => 'Naschen';
+
+  @override
+  String get nebenbei_abstauben => 'Abstauben';
+
+  @override
+  String get nebenbei_lauschen => 'Lauschen';
+
+  @override
+  String get nebenbei_umlegen => 'Umlegen';
+
+  @override
+  String get nebenbei_ausprobieren => 'Ausprobieren';
+
+  @override
+  String get nebenbei_zug => 'Einen Zug machen';
+
+  @override
+  String get nebenbei_drehen => 'Daran drehen';
+
+  @override
+  String get nebenbei_sprechen => 'Hineinsprechen';
+
+  @override
+  String get nebenbei_druecken => 'Drücken';
+
+  @override
+  String get nebenbei_spiegeln => 'In den Spiegel sehen';
+
+  @override
+  String get nebenbei_anstossen => 'Anstupsen';
+
+  @override
+  String get nebenbei_aufschuetteln => 'Aufschütteln';
+
+  @override
+  String get nebenbei_schneeball => 'Schneeball werfen';
+
+  @override
   String get buero_zeichnen => 'Zeichnen';
 
   @override

@@ -7,6 +7,7 @@ import 'package:mordakte_core/mordakte_core.dart' hide Abschnitt;
 import '../beschattung/auftrag.dart' show Strassenperson;
 import '../beschattung/passanten.dart';
 import '../beschattung/strassenszene.dart';
+import '../game/nebenbei.dart';
 import '../game/scene/palette.dart' show parseHex;
 import '../game/schleichen.dart';
 import '../game/szenen_erweiterung.dart';
@@ -69,7 +70,7 @@ class Heimgehen extends Stadttat {
 
 /// Die Altstadt ohne Auftrag, zu einer Zeit an einem Tag. Wechselt das Licht,
 /// baut die Seite eine neue Karte.
-class StadtKarte extends Strassenszene implements SzenenKleines {
+class StadtKarte extends Strassenszene with NebenbeiSzene implements SzenenKleines {
   StadtKarte(super.daten, this.leben, {required this.onTat, Object? bei, double? blick}) : zeit = leben.zeit, regen = leben.wetter == 'rain' {
     welt = bevoelkere([
       for (final m in leben.stadt.leute.values) if (m.plaene.isNotEmpty) m.plaene.first.gang,
@@ -501,9 +502,21 @@ class StadtKarte extends Strassenszene implements SzenenKleines {
         if (s.dinge.any((d) => d.endsWith('*') ? e.id.startsWith(d.substring(0, d.length - 1)) : e.id == d)) (e.x, e.y): s,
   };
 
+  /// Kachel → alles andere, was antwortet, wenn man es anfasst.
+  late final Map<(int, int), ({String name, Nebenbei tut})> _nebenbei = {
+    for (final e in daten.kanon.graph.einrichtung.values)
+      if (!_sehenswert.containsKey((e.x, e.y)))
+        if (_moebel[(e.x, e.y)] case final p?)
+          if (nebenbei(p) case final n?) (e.x, e.y): (name: e.name, tut: n),
+  };
+  late final _moebel = {for (final p in daten.szenario.map.props) (p.x, p.y): p};
+
+  @override
+  bool besetzt(int x, int y) => leute.values.any((l) => l.zuSehen && l.x.floor() == x && l.y.floor() == y);
+
   @override
   ({String name, String aktion})? dingAktion(int x, int y) => still || sucher ? null : switch (_sehenswert[(x, y)]) {
-    null => null,
+    null => switch (_nebenbei[(x, y)]) { null => null, final d => nebenbeiAktion(d.tut, d.name, x, y) },
     final s => (name: s.name, aktion: s.aktion ?? oberflaeche.altstadt_ansehen),
   };
 
@@ -513,6 +526,8 @@ class StadtKarte extends Strassenszene implements SzenenKleines {
     if (_sehenswert[(x, y)] case final s?) {
       if (s.sitz) tarne('zeitung');
       onTat(Ansehen(s));
+    } else if (_nebenbei[(x, y)] case final d?) {
+      tueNebenbei(d.tut, x, y);
     }
   }
 

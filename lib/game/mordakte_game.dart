@@ -42,6 +42,7 @@ import 'scene/party_props.dart';
 import 'scene/prop_painter.dart';
 import 'scene/schatten.dart';
 import 'scene/regie_zeichen.dart';
+import 'scene/regungen.dart';
 import 'scene/ruhestatt.dart';
 import 'scene/schleich_zeichen.dart';
 import 'scene/ding_oeffnung.dart';
@@ -660,6 +661,21 @@ class MordakteGame extends Game with KeyboardEvents {
   Pt? _ruettelOrt;
   double _ruettelT = 0;
 
+  /// Wann eine Antwort der Welt begonnen hat ([SzenenRegungen]).
+  final Map<int, double> _regungAb = {};
+
+  void _updateRegungen() {
+    final s = session;
+    if (s is! SzenenRegungen) return;
+    for (final r in (s as SzenenRegungen).regungen) {
+      if (_regungAb.containsKey(r.nr)) continue;
+      _regungAb[r.nr] = _time;
+      if (!r.ruck || _ruhigeZeichen) continue;
+      _ruettelOrt = Pt(r.x, r.y);
+      _ruettelT = 0.45;
+    }
+  }
+
   void _ruettle(Pt ort) {
     _ruettelOrt = ort;
     _ruettelT = 0.45;
@@ -696,6 +712,7 @@ class MordakteGame extends Game with KeyboardEvents {
   void _updateDinge(double dt) {
     final scene = _scene, stand = _dingSzene?.dinge;
     if (_ruettelT > 0) _ruettelT -= dt;
+    _updateRegungen();
     _dingStand = stand ?? const {};
     if (scene != null) _updateTuerStand(scene);
     if (scene == null || stand == null || (stand.isEmpty && _dingGaenge.isEmpty)) {
@@ -4318,6 +4335,14 @@ class MordakteGame extends Game with KeyboardEvents {
         final p = Iso.toScreen(k.x, k.y, k.z + 0.5);
         items.add((tiefe: k.x + k.y + 0.02, rang: 1, feld: zeichen(p), malen: () => _markers!.hotspot(c, p, 'fresh', 'lab', _time, k.id.hashCode % 13)));
       }
+    }
+    // Was nach einer Berührung durch die Luft fliegt
+    for (final r in session is SzenenRegungen && !_ruhigeZeichen ? (session as SzenenRegungen).regungen : const <Regung>[]) {
+      final t = _time - (_regungAb[r.nr] ?? _time), prop = scene.propAt[Pt(r.x, r.y)]?.prop;
+      if (t >= r.art.dauer) continue;
+      final o = Iso.toScreen(r.x + 0.5, r.y + 0.5), hoch = prop == null ? 0.0 : math.min(PropPainter.topZ(prop), 2.2) * Iso.unitZ;
+      final feld = RegungsMaler.feld(o, hoch);
+      if (cull.overlaps(feld)) items.add((tiefe: r.x + r.y + 1.6, rang: 2, feld: feld, malen: () => RegungsMaler.male(c, o, hoch, r.art, t, r.nr * 31 + r.x)));
     }
     // Schatten
     final sh = w?.shadow;
