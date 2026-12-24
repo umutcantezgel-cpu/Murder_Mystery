@@ -268,7 +268,10 @@ GoRouter buildRouter(AppState app, {String initialLocation = Routes.start, Abend
     GoRoute(path: Routes.puppenrunde, pageBuilder: (c, s) => _fade(c, s, _zurueckNach(Routes.gemeinsam, const PuppenrundeSeite()))),
     GoRoute(
       path: Routes.ohrenzeuge,
-      pageBuilder: (c, s) => _fade(c, s, _zurueckNach(Routes.detektei, OhrenzeugeSeite(los: s.uri.queryParameters['los'] == '1', zurueck: Routes.detektei))),
+      pageBuilder: (c, s) {
+        final q = s.uri.queryParameters, zurueck = _woher(s);
+        return _fade(c, s, _zurueckNach(zurueck, OhrenzeugeSeite(los: q['los'] == '1', heute: q['tag'] == 'heute', zurueck: zurueck)));
+      },
     ),
     GoRoute(
       path: Routes.puppenhaus,

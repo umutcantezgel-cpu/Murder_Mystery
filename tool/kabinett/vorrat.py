@@ -72,6 +72,18 @@ FAECHER = {
     'wunderkerzen': (['Wunderkerzen', 'Sparklers'], ['Ein Streichholz, und dann von Hand zu Hand.', 'One match, and then from hand to hand.'], 'streichholzschachtel', None),
     'aufschneiden': (['Scherenarbeit', 'Scissor work'], ['Langsam an der Kante entlang.', 'Slowly along the edge.'], 'schere', None),
     'schleifen': (['Schleifstein', 'Grindstone'], ['Tritt das Pedal und halt die Klinge an den Stein.', 'Work the pedal and hold the blade to the stone.'], 'saege', None),
+    'einschenken': (['Einschenken', 'Pouring'], ['Kanne kippen und rechtzeitig aufhören.', 'Tip the pot and stop in time.'], 'teetasse', None),
+    'waehlscheibe': (['Wählscheibe', 'Rotary dial'], ['Finger ins Loch, bis zum Anschlag, loslassen.', 'Finger in the hole, round to the stop, let go.'], 'telegramm', None),
+    'sicherungen': (['Sicherungskasten', 'Fuse box'], ['Schalte ein, was geht. Mehr nicht.', 'Switch on what it can take. No more.'], 'sicherung', None),
+    'regler': (['Mischpult', 'Mixing desk'], ['Schieb, bis die Nadel im Grünen steht.', 'Slide until the needle sits in the green.'], 'lautsprecher', None),
+    'kurve': (['Messkurven', 'Chart recorder'], ['Eine Nadel hat die ganze Nacht mitgeschrieben.', 'A needle has been taking notes all night.'], 'kartenrolle', None),
+    'taschenuhr': (['Uhrwerke', 'Clockwork'], ['Öffnen, nachsehen, nichts verlieren.', 'Open it, look inside, lose nothing.'], 'uhr', None),
+    'kochen': (['Am Herd', 'At the stove'], ['Umrühren, bevor es anbrennt.', 'Stir before it burns.'], 'topfdeckel', None),
+    'trocknen': (['Vor dem Ofen', 'By the stove'], ['Drehen, damit nichts anbrennt und alles trocknet.', 'Keep turning, so that it dries and nothing scorches.'], 'pelz', None),
+    'tragen': (['Tragehilfe', 'Careful carrying'], ['Drei Stockwerke, und nichts darf kippen.', 'Three floors, and nothing may tip.'], 'torte', None),
+    'zwinkern': (['Stillhalten', 'Playing dead'], ['Du bist tot. Benimm dich so.', 'You are dead. Act like it.'], 'brille', '2B2B33'),
+    'zwerge': (['Zwergenschilder', 'Gnome signs'], ['Zwölf Zwerge, zwölf Schilder, alle vertauscht.', 'Twelve gnomes, twelve signs, all mixed up.'], 'gartenzwerg', None),
+    'bilderschrift': (['Bilderschrift', 'Picture writing'], ['Führ die Laterne an der Wand entlang.', 'Move the lantern along the wall.'], 'inschrift', None),
 }
 
 # --- Frische Aufgaben -------------------------------------------------------------

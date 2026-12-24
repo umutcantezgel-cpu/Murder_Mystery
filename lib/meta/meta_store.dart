@@ -635,7 +635,7 @@ class MetaStore extends ChangeNotifier {
     notifyListeners();
   });
 
-  /// Alle Sterne aus Kapiteln, Nachteinsätzen, Beschattungen, Puppenhaus, Ohrenzeuge, Rätselkabinett und Zeitung. Jeder richtig
+  /// Alle Sterne aus Kapiteln, Nachteinsätzen, Beschattungen, dem Puppenhaus, dem Ohrenzeugen, dem Rätselkabinett und der Zeitung. Jeder richtig
   /// gelöste Fall des Tages, jeder überzeugte Stuhl vor Gericht und jeder Gefallen in der Altstadt zählt einen dazu.
   int get sterneGesamt {
     return [

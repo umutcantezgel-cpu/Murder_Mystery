@@ -244,21 +244,6 @@ class _DetekteiSeiteState extends State<DetekteiSeite> {
     );
   }
 
-  Filmtitel _ohrenzeuge(L l, MetaStore meta) {
-    final beschriftet = meta.baender.length;
-    return Filmtitel(
-      id: 'ohrenzeuge',
-      titel: l.ohr_titel,
-      zeile: l.ohr_unter,
-      marke: l.ohr_marke,
-      spielen: () => context.go('${Routes.ohrenzeuge}?los=1'),
-      spielenText: l.ohr_beginnen,
-      ansehen: () => context.go(Routes.ohrenzeuge),
-      ansehenText: l.ohr_alle,
-      vermerk: beschriftet == 0 ? null : l.ohr_stand(beschriftet),
-    );
-  }
-
   /// Der Laternenbote: die Zeitung von heute und, solange es offen ist, gleich das Kreuzworträtsel.
   Filmtitel _zeitung(L l, MetaStore meta) {
     final heute = Nachtkalender.schreibe(Nachtkalender.heute), offen = meta.zeitung.kreuzwort(heute) == 0;
@@ -272,6 +257,21 @@ class _DetekteiSeiteState extends State<DetekteiSeite> {
       ansehen: () => context.go(offen ? '${Routes.zeitung}?raetsel=kreuzwort' : Routes.zeitung),
       ansehenText: l.zeitung_kw_titel,
       vermerk: meta.zeitung.gelesen(heute) ? l.zeitung_gelesen : null,
+    );
+  }
+
+  Filmtitel _ohrenzeuge(L l, MetaStore meta) {
+    final beschriftet = meta.baender.length;
+    return Filmtitel(
+      id: 'ohrenzeuge',
+      titel: l.ohr_titel,
+      zeile: l.ohr_unter,
+      marke: l.ohr_marke,
+      spielen: () => context.go('${Routes.ohrenzeuge}?los=1'),
+      spielenText: l.ohr_beginnen,
+      ansehen: () => context.go(Routes.ohrenzeuge),
+      ansehenText: l.ohr_alle,
+      vermerk: beschriftet == 0 ? null : l.ohr_stand(beschriftet),
     );
   }
 

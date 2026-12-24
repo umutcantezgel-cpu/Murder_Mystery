@@ -760,6 +760,139 @@
     "Work the pedal and hold the blade to the stone."
    ],
    "was": "saege"
+  },
+  "einschenken": {
+   "name": [
+    "Einschenken",
+    "Pouring"
+   ],
+   "text": [
+    "Kanne kippen und rechtzeitig aufhören.",
+    "Tip the pot and stop in time."
+   ],
+   "was": "teetasse"
+  },
+  "waehlscheibe": {
+   "name": [
+    "Wählscheibe",
+    "Rotary dial"
+   ],
+   "text": [
+    "Finger ins Loch, bis zum Anschlag, loslassen.",
+    "Finger in the hole, round to the stop, let go."
+   ],
+   "was": "telegramm"
+  },
+  "sicherungen": {
+   "name": [
+    "Sicherungskasten",
+    "Fuse box"
+   ],
+   "text": [
+    "Schalte ein, was geht. Mehr nicht.",
+    "Switch on what it can take. No more."
+   ],
+   "was": "sicherung"
+  },
+  "regler": {
+   "name": [
+    "Mischpult",
+    "Mixing desk"
+   ],
+   "text": [
+    "Schieb, bis die Nadel im Grünen steht.",
+    "Slide until the needle sits in the green."
+   ],
+   "was": "lautsprecher"
+  },
+  "kurve": {
+   "name": [
+    "Messkurven",
+    "Chart recorder"
+   ],
+   "text": [
+    "Eine Nadel hat die ganze Nacht mitgeschrieben.",
+    "A needle has been taking notes all night."
+   ],
+   "was": "kartenrolle"
+  },
+  "taschenuhr": {
+   "name": [
+    "Uhrwerke",
+    "Clockwork"
+   ],
+   "text": [
+    "Öffnen, nachsehen, nichts verlieren.",
+    "Open it, look inside, lose nothing."
+   ],
+   "was": "uhr"
+  },
+  "kochen": {
+   "name": [
+    "Am Herd",
+    "At the stove"
+   ],
+   "text": [
+    "Umrühren, bevor es anbrennt.",
+    "Stir before it burns."
+   ],
+   "was": "topfdeckel"
+  },
+  "trocknen": {
+   "name": [
+    "Vor dem Ofen",
+    "By the stove"
+   ],
+   "text": [
+    "Drehen, damit nichts anbrennt und alles trocknet.",
+    "Keep turning, so that it dries and nothing scorches."
+   ],
+   "was": "pelz"
+  },
+  "tragen": {
+   "name": [
+    "Tragehilfe",
+    "Careful carrying"
+   ],
+   "text": [
+    "Drei Stockwerke, und nichts darf kippen.",
+    "Three floors, and nothing may tip."
+   ],
+   "was": "torte"
+  },
+  "zwinkern": {
+   "name": [
+    "Stillhalten",
+    "Playing dead"
+   ],
+   "text": [
+    "Du bist tot. Benimm dich so.",
+    "You are dead. Act like it."
+   ],
+   "was": "brille",
+   "farbe": "2B2B33"
+  },
+  "zwerge": {
+   "name": [
+    "Zwergenschilder",
+    "Gnome signs"
+   ],
+   "text": [
+    "Zwölf Zwerge, zwölf Schilder, alle vertauscht.",
+    "Twelve gnomes, twelve signs, all mixed up."
+   ],
+   "was": "gartenzwerg"
+  },
+  "bilderschrift": {
+   "name": [
+    "Bilderschrift",
+    "Picture writing"
+   ],
+   "text": [
+    "Führ die Laterne an der Wand entlang.",
+    "Move the lantern along the wall."
+   ],
+   "was": "inschrift"
   }
  },
  "aufgaben": {

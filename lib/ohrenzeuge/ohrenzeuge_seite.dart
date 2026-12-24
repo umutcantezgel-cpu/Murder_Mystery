@@ -21,10 +21,13 @@ import 'wuerfel.dart';
 
 /// Der Ohrenzeuge (Route `/ohrenzeuge`): acht Kisten mit je sechs Bändern.
 class OhrenzeugeSeite extends StatefulWidget {
-  const OhrenzeugeSeite({super.key, this.los = false, required this.zurueck});
+  const OhrenzeugeSeite({super.key, this.los = false, this.heute = false, required this.zurueck});
 
   /// Gleich ins nächste Band ohne Zettel.
   final bool los;
+
+  /// Gleich ins Band des Tages.
+  final bool heute;
   final String zurueck;
 
   /// So viele Bänder einer Kiste öffnen die nächste.
@@ -61,6 +64,7 @@ class _OhrenzeugeSeiteState extends State<OhrenzeugeSeite> {
       _kisten = k;
       if (widget.los) _offen = _naechstes(k, context.read<MetaStore>().baender);
     });
+    if (widget.heute) _oeffneTag();
   }
 
   static (int, int)? _naechstes(List<Kiste> k, Map<String, int> da) {

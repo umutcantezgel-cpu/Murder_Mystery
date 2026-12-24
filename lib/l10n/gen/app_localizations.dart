@@ -19949,72 +19949,6 @@ abstract class L {
   /// **'Weitere Karten ({n})'**
   String kab_mehr(int n);
 
-  /// No description provided for @ohr_tag.
-  ///
-  /// In de, this message translates to:
-  /// **'Band des Tages'**
-  String get ohr_tag;
-
-  /// No description provided for @ohr_tag_text.
-  ///
-  /// In de, this message translates to:
-  /// **'Für alle dasselbe, montags leicht, sonntags schwer.'**
-  String get ohr_tag_text;
-
-  /// No description provided for @ohr_tag_fertig.
-  ///
-  /// In de, this message translates to:
-  /// **'Für heute beschriftet. Morgen liegt ein neues da.'**
-  String get ohr_tag_fertig;
-
-  /// No description provided for @ohr_serie.
-  ///
-  /// In de, this message translates to:
-  /// **'{n, plural, =1{Ein Tag am Stück} other{{n} Tage am Stück}}'**
-  String ohr_serie(int n);
-
-  /// No description provided for @ohr_lose.
-  ///
-  /// In de, this message translates to:
-  /// **'Lose Bänder'**
-  String get ohr_lose;
-
-  /// No description provided for @ohr_lose_text.
-  ///
-  /// In de, this message translates to:
-  /// **'Ein ganzer Karton ohne Reihenfolge. Er wird nie leer.'**
-  String get ohr_lose_text;
-
-  /// No description provided for @ohr_leicht.
-  ///
-  /// In de, this message translates to:
-  /// **'Leicht'**
-  String get ohr_leicht;
-
-  /// No description provided for @ohr_mittel.
-  ///
-  /// In de, this message translates to:
-  /// **'Mittel'**
-  String get ohr_mittel;
-
-  /// No description provided for @ohr_schwer.
-  ///
-  /// In de, this message translates to:
-  /// **'Schwer'**
-  String get ohr_schwer;
-
-  /// No description provided for @ohr_lose_stand.
-  ///
-  /// In de, this message translates to:
-  /// **'{n, plural, =1{Ein loses Band beschriftet} other{{n} lose Bänder beschriftet}}'**
-  String ohr_lose_stand(int n);
-
-  /// No description provided for @ohr_fund.
-  ///
-  /// In de, this message translates to:
-  /// **'Fund {nr}'**
-  String ohr_fund(int nr);
-
   /// No description provided for @zeitung_kw_richtig.
   ///
   /// In de, this message translates to:
@@ -20578,6 +20512,78 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Bei fünf Wochenkrimis richtig getippt.'**
   String get abzeichen_kiebitz_text;
+
+  /// No description provided for @ohr_tag.
+  ///
+  /// In de, this message translates to:
+  /// **'Band des Tages'**
+  String get ohr_tag;
+
+  /// No description provided for @ohr_tag_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Für alle dasselbe, montags leicht, sonntags schwer.'**
+  String get ohr_tag_text;
+
+  /// No description provided for @ohr_tag_fertig.
+  ///
+  /// In de, this message translates to:
+  /// **'Für heute beschriftet. Morgen liegt ein neues da.'**
+  String get ohr_tag_fertig;
+
+  /// No description provided for @ohr_serie.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =1{Ein Tag am Stück} other{{n} Tage am Stück}}'**
+  String ohr_serie(int n);
+
+  /// No description provided for @ohr_lose.
+  ///
+  /// In de, this message translates to:
+  /// **'Lose Bänder'**
+  String get ohr_lose;
+
+  /// No description provided for @ohr_lose_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Ein ganzer Karton ohne Reihenfolge. Er wird nie leer.'**
+  String get ohr_lose_text;
+
+  /// No description provided for @ohr_leicht.
+  ///
+  /// In de, this message translates to:
+  /// **'Leicht'**
+  String get ohr_leicht;
+
+  /// No description provided for @ohr_mittel.
+  ///
+  /// In de, this message translates to:
+  /// **'Mittel'**
+  String get ohr_mittel;
+
+  /// No description provided for @ohr_schwer.
+  ///
+  /// In de, this message translates to:
+  /// **'Schwer'**
+  String get ohr_schwer;
+
+  /// No description provided for @ohr_lose_stand.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =1{Ein loses Band beschriftet} other{{n} lose Bänder beschriftet}}'**
+  String ohr_lose_stand(int n);
+
+  /// No description provided for @ohr_fund.
+  ///
+  /// In de, this message translates to:
+  /// **'Fund {nr}'**
+  String ohr_fund(int nr);
+
+  /// No description provided for @zeitung_schein_band.
+  ///
+  /// In de, this message translates to:
+  /// **'Im Dunkeln lauschen: Wer geht da?'**
+  String get zeitung_schein_band;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

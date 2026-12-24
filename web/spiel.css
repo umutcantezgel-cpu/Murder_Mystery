@@ -1,6 +1,7 @@
 /* Webseite zum Spiel (spiel.html, game.html). Schriften und Bilder der Plakate liegen im Web-Build der App. */
 @font-face { font-family: Plakat; src: url("assets/assets/fonts/Plakat.ttf"); font-weight: 100 900; font-display: swap; }
 @font-face { font-family: Alegreya; src: url("assets/assets/fonts/Alegreya.ttf"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: Lora; src: url("assets/assets/fonts/Lora-Variabel.ttf"); font-weight: 400 700; font-display: swap; }
 @font-face { font-family: schlosskeller; src: url("assets/assets/fonts/titel/schlosskeller.ttf"); font-weight: 400 900; font-display: swap; }
 @font-face { font-family: gewoelbe; src: url("assets/assets/fonts/titel/gewoelbe.ttf"); font-display: swap; }
 @font-face { font-family: ravensmoor; src: url("assets/assets/fonts/titel/ravensmoor.ttf"); font-display: swap; }
@@ -94,6 +95,14 @@ h1 b { display: table; margin-top: .06em; padding: .06em .3em .03em .22em; font-
 .zwischendurch p { max-width: 34rem; font-size: 1.2rem; }
 .zwischendurch .knopf { margin-top: auto; }
 
+/* Die Zeitung auf dem Schreibtisch, daneben die Gutscheine zum Ausschneiden. */
+.taeglich { --akzent: #F2C14E; --signal: #C64A2B; background: radial-gradient(90% 80% at 28% 40%, #2C4A45, #13231F 70%, #0C1614); display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; overflow: hidden; }
+.taeglich .blatt { width: 100%; transform: rotate(-2.2deg); box-shadow: 0 2px 4px rgba(0, 0, 0, .5), 0 34px 80px rgba(0, 0, 0, .6); }
+.taeglich ul { list-style: none; padding: 0; margin: 2rem 0 2.2rem; display: grid; gap: .9rem; }
+.taeglich li a { display: block; padding: .85rem 1.2rem .95rem; border: 2px dashed #7A6C55; background: #EDE4D0; color: #3A3226; font-size: 1.1rem; line-height: 1.35; text-decoration: none; }
+.taeglich li b { display: block; font: 600 1.45rem/1.25 Lora, Georgia, serif; color: #1D1812; }
+.taeglich li a:hover { background: #FBF5E6; }
+
 /* Der Hintergrund läuft durch die Nacht: Abendrot, tiefes Blau, Morgengrauen. */
 .ablauf { background: linear-gradient(100deg, #6B1C2C, #1A1230 42%, #14234F 64%, #96502F 100%); }
 .ablauf ol { list-style: none; padding: 0; margin-top: 3rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.4rem, 4vw, 4rem); }
@@ -126,7 +135,8 @@ footer a { display: inline-block; padding: .4rem 0; margin-right: 1.5rem; }
 
 @media (max-width: 1000px) {
   .akten ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1rem; }
-  .haelfte { grid-template-columns: minmax(0, 1fr); }
+  .haelfte, .taeglich { grid-template-columns: minmax(0, 1fr); }
+  .taeglich .blatt { max-width: 40rem; margin-inline: auto; }
   .paar { max-width: 34rem; margin-inline: auto; }
   .paar .handy:first-child { margin-top: 3rem; margin-bottom: 0; }
   /* Untereinander steht der Text vor seinen Bildern. */

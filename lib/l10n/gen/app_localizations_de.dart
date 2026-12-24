@@ -12322,60 +12322,6 @@ class LDe extends L {
   }
 
   @override
-  String get ohr_tag => 'Band des Tages';
-
-  @override
-  String get ohr_tag_text =>
-      'Für alle dasselbe, montags leicht, sonntags schwer.';
-
-  @override
-  String get ohr_tag_fertig =>
-      'Für heute beschriftet. Morgen liegt ein neues da.';
-
-  @override
-  String ohr_serie(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n Tage am Stück',
-      one: 'Ein Tag am Stück',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get ohr_lose => 'Lose Bänder';
-
-  @override
-  String get ohr_lose_text =>
-      'Ein ganzer Karton ohne Reihenfolge. Er wird nie leer.';
-
-  @override
-  String get ohr_leicht => 'Leicht';
-
-  @override
-  String get ohr_mittel => 'Mittel';
-
-  @override
-  String get ohr_schwer => 'Schwer';
-
-  @override
-  String ohr_lose_stand(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n lose Bänder beschriftet',
-      one: 'Ein loses Band beschriftet',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String ohr_fund(int nr) {
-    return 'Fund $nr';
-  }
-
-  @override
   String get zeitung_kw_richtig => 'Alles, was dasteht, stimmt.';
 
   @override
@@ -12732,4 +12678,61 @@ class LDe extends L {
 
   @override
   String get abzeichen_kiebitz_text => 'Bei fünf Wochenkrimis richtig getippt.';
+
+  @override
+  String get ohr_tag => 'Band des Tages';
+
+  @override
+  String get ohr_tag_text =>
+      'Für alle dasselbe, montags leicht, sonntags schwer.';
+
+  @override
+  String get ohr_tag_fertig =>
+      'Für heute beschriftet. Morgen liegt ein neues da.';
+
+  @override
+  String ohr_serie(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Tage am Stück',
+      one: 'Ein Tag am Stück',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ohr_lose => 'Lose Bänder';
+
+  @override
+  String get ohr_lose_text =>
+      'Ein ganzer Karton ohne Reihenfolge. Er wird nie leer.';
+
+  @override
+  String get ohr_leicht => 'Leicht';
+
+  @override
+  String get ohr_mittel => 'Mittel';
+
+  @override
+  String get ohr_schwer => 'Schwer';
+
+  @override
+  String ohr_lose_stand(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n lose Bänder beschriftet',
+      one: 'Ein loses Band beschriftet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ohr_fund(int nr) {
+    return 'Fund $nr';
+  }
+
+  @override
+  String get zeitung_schein_band => 'Im Dunkeln lauschen: Wer geht da?';
 }
