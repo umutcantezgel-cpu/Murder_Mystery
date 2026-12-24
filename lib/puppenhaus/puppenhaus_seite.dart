@@ -4,26 +4,35 @@ import 'dart:math' as math;
 import 'package:flutter/foundation.dart' show compute;
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart' show DateFormat;
 import 'package:provider/provider.dart';
 
+import '../app/router.dart';
 import '../ermittlung/bausteine.dart' show ZuKnopf;
 import '../l10n/lookup.dart';
+import '../l10n/sprache.dart';
 import '../meta/meta_store.dart';
 import '../stil/stil.dart';
 import 'bauer.dart';
 import 'haeuser.dart';
 import 'haus_bild.dart';
+import 'kalenderhaus.dart';
+import 'knobel_seite.dart';
 import 'nacht.dart';
-import 'nacht_seite.dart';
 import 'planer_seite.dart';
+import 'tage.dart';
+import 'verschicken.dart';
 
 /// Das Puppenhaus (Route `/puppenhaus`): sechs Häuser mit je sechzehn Nächten, gewürfelte Nächte, selbst geplante
-/// und solche, die jemand geschickt hat (`?nacht=…`).
+/// und solche, die jemand geschickt hat (`?nacht=…`). Dazu jeden Tag eine, für alle dieselbe (`?tag=2026-12-24`).
 class PuppenhausSeite extends StatefulWidget {
-  const PuppenhausSeite({super.key, this.code, this.los = false, required this.zurueck});
+  const PuppenhausSeite({super.key, this.code, this.tag, this.los = false, required this.zurueck});
 
   /// Eine geschickte Nacht.
   final String? code;
+
+  /// Die Nacht eines Tages, `heute` oder ein Datum.
+  final String? tag;
 
   /// Gleich in die nächste ungelöste Nacht.
   final bool los;
@@ -38,7 +47,7 @@ class _PuppenhausSeiteState extends State<PuppenhausSeite> {
   bool _kaputt = false;
 
   /// Was gerade offen ist: eine Nacht, die Planung oder nichts.
-  ({Nacht nacht, Puppenhaus? haus, int nr})? _offen;
+  ({Nacht nacht, Puppenhaus? haus, int nr, DateTime? tag})? _offen;
   bool _plant = false, _wuerfelt = false;
 
   @override
@@ -57,14 +66,16 @@ class _PuppenhausSeiteState extends State<PuppenhausSeite> {
         if (n == null) {
           _kaputt = true;
         } else {
-          _offen = (nacht: n, haus: null, nr: 0);
+          _offen = (nacht: n, haus: null, nr: 0, tag: null);
         }
+      } else if (widget.tag case final t?) {
+        if (Nachtkalender.lies(t) case final tag?) _nimmTag(tag);
       } else if (widget.los) {
         final geloest = context.read<MetaStore>().naechte;
         for (final h in w.haeuser) {
           final i = [for (var i = 0; i < h.naechte.length; i++) i].where((i) => !geloest.containsKey(h.kennung(i))).firstOrNull;
           if (i == null) continue;
-          if (w.nacht(h.naechte[i]) case final n?) _offen = (nacht: n, haus: h, nr: i);
+          if (w.nacht(h.naechte[i]) case final n?) _offen = (nacht: n, haus: h, nr: i, tag: null);
           break;
         }
       }
@@ -72,7 +83,11 @@ class _PuppenhausSeiteState extends State<PuppenhausSeite> {
   }
 
   void _oeffne(Puppenhaus h, int i) {
-    if (_welt!.nacht(h.naechte[i]) case final n?) setState(() => _offen = (nacht: n, haus: h, nr: i));
+    if (_welt!.nacht(h.naechte[i]) case final n?) setState(() => _offen = (nacht: n, haus: h, nr: i, tag: null));
+  }
+
+  void _nimmTag(DateTime tag) {
+    if (_welt!.nachtVom(tag) case final n?) _offen = (nacht: n, haus: null, nr: 0, tag: tag);
   }
 
   /// Die nächste Nacht im selben Haus, danach die erste im nächsten.
@@ -93,7 +108,7 @@ class _PuppenhausSeiteState extends State<PuppenhausSeite> {
     if (!mounted) return;
     setState(() {
       _wuerfelt = false;
-      _offen = (nacht: n, haus: null, nr: -1);
+      _offen = (nacht: n, haus: null, nr: -1, tag: null);
     });
   }
 
@@ -103,16 +118,17 @@ class _PuppenhausSeiteState extends State<PuppenhausSeite> {
   Widget _inhalt(BuildContext context) {
     final l = L.of(context), w = _welt;
     if (w == null) return Scaffold(backgroundColor: MFarben.von(context).grund, body: const SizedBox.expand());
-    if (_plant && _offen == null) return PlanerSeite(welt: w, onProbe: (n) => setState(() => _offen = (nacht: n, haus: null, nr: -2)), onZu: () => setState(() => _plant = false));
+    if (_plant && _offen == null) return PlanerSeite(welt: w, onProbe: (n) => setState(() => _offen = (nacht: n, haus: null, nr: -2, tag: null)), onZu: () => setState(() => _plant = false));
     if (_offen case final o?) {
-      return NachtSeite(
+      return KnobelSeite(
         key: ObjectKey(o.nacht),
         welt: w,
         nacht: o.nacht,
-        titel: switch (o.nr) { _ when o.haus != null => l.phaus_nacht(o.nr + 1), -1 => l.phaus_gewuerfelt, -2 => l.phaus_planen, _ => l.phaus_geschickt },
-        kennung: o.haus?.kennung(o.nr),
+        titel: switch (o.nr) { _ when o.tag != null => DateFormat.MMMMd(sprache.value).format(o.tag!), _ when o.haus != null => l.phaus_nacht(o.nr + 1), -1 => l.phaus_gewuerfelt, -2 => l.phaus_planen, _ => l.phaus_geschickt },
+        kennung: o.tag == null ? o.haus?.kennung(o.nr) : Nachtkalender.kennung(o.tag!),
         lernen: o.haus?.nr == 0 && o.nr == 0,
         onWeiter: o.haus != null ? _danach(o.haus!, o.nr) : (o.nr == -1 ? () => unawaited(_wuerfle()) : null),
+        fuss: o.tag == null ? null : _Tagesfuss(tag: o.tag!, onZu: () => setState(() => _offen = null)),
         onZu: () => setState(() => _offen = null),
       );
     }
@@ -123,6 +139,34 @@ class _PuppenhausSeiteState extends State<PuppenhausSeite> {
     final l = L.of(context), s = MSchrift.von(context), f = MFarben.von(context);
     final breit = MRahmen.doppelseite(context), rand = MediaQuery.paddingOf(context);
     final sterne = context.watch<MetaStore>().naechte;
+    final kopf = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Semantics(header: true, child: Text(l.phaus_titel, style: s.titel.copyWith(fontSize: breit ? 58 : 36, height: 1.05))),
+        const SizedBox(height: 4),
+        ConstrainedBox(constraints: const BoxConstraints(maxWidth: 760), child: Text(l.phaus_unter, style: s.text.copyWith(fontSize: breit ? 21 : 17, height: 1.3))),
+        if (_kaputt) Padding(padding: const EdgeInsets.only(top: 8), child: Text(l.phaus_kaputt, style: s.text.copyWith(color: f.akzentHell, fontSize: breit ? 19 : 16))),
+      ],
+    );
+    final knoepfe = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Wrap(
+          spacing: MMass.s8,
+          runSpacing: MMass.s8,
+          children: [
+            MKnopf(key: const ValueKey('phaus-planen'), text: l.phaus_planen, icon: Icons.theater_comedy_rounded, onPressed: () => setState(() => _plant = true)),
+            MKnopf(key: const ValueKey('phaus-runde'), text: l.phaus_zu_mehreren, art: MKnopfArt.zweit, icon: Icons.groups_rounded, onPressed: () => context.go(Routes.puppenrundeTreffen)),
+            MKnopf(key: const ValueKey('phaus-endlos'), text: l.phaus_endlos, art: MKnopfArt.zweit, icon: Icons.casino_rounded, onPressed: _wuerfelt ? null : () => unawaited(_wuerfle())),
+          ],
+        ),
+        const SizedBox(height: 5),
+        Text(l.phaus_planen_text, style: s.leise.copyWith(fontSize: breit ? 17 : 15)),
+      ],
+    );
+    final tag = _heute(context, w, sterne, breit);
+    final kalender = Kalenderhaus(key: const ValueKey('kalender'), sterne: sterne, onTag: (t) => setState(() => _nimmTag(t)));
+    final zu = ZuKnopf(onZu: () => context.go(widget.zurueck));
     int geloest(Puppenhaus h) => [for (var i = 0; i < h.naechte.length; i++) if (sterne.containsKey(h.kennung(i))) i].length;
     return Scaffold(
       backgroundColor: f.grund,
@@ -136,27 +180,23 @@ class _PuppenhausSeiteState extends State<PuppenhausSeite> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Expanded(child: Semantics(header: true, child: Text(l.phaus_titel, style: s.titel.copyWith(fontSize: breit ? 58 : 36, height: 1.05)))),
-                        ZuKnopf(onZu: () => context.go(widget.zurueck)),
-                      ],
-                    ),
-                    const SizedBox(height: 4),
-                    ConstrainedBox(constraints: const BoxConstraints(maxWidth: 760), child: Text(l.phaus_unter, style: s.text.copyWith(fontSize: breit ? 21 : 17, height: 1.3))),
-                    if (_kaputt) Padding(padding: const EdgeInsets.only(top: 8), child: Text(l.phaus_kaputt, style: s.text.copyWith(color: f.akzentHell, fontSize: breit ? 19 : 16))),
-                    const SizedBox(height: MMass.s16),
-                    Wrap(
-                      spacing: MMass.s8,
-                      runSpacing: MMass.s8,
-                      children: [
-                        MKnopf(key: const ValueKey('phaus-planen'), text: l.phaus_planen, icon: Icons.theater_comedy_rounded, onPressed: () => setState(() => _plant = true)),
-                        MKnopf(key: const ValueKey('phaus-endlos'), text: l.phaus_endlos, art: MKnopfArt.zweit, icon: Icons.casino_rounded, onPressed: _wuerfelt ? null : () => unawaited(_wuerfle())),
-                      ],
-                    ),
-                    const SizedBox(height: 5),
-                    Text(l.phaus_planen_text, style: s.leise.copyWith(fontSize: breit ? 17 : 15)),
+                    if (breit)
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [kopf, const SizedBox(height: MMass.s16), knoepfe, const SizedBox(height: MMass.s32), tag])),
+                          const SizedBox(width: 48),
+                          SizedBox(width: math.min(560, MediaQuery.sizeOf(context).width * 0.4), child: kalender),
+                          const SizedBox(width: MMass.s8),
+                          zu,
+                        ],
+                      )
+                    else ...[
+                      Row(crossAxisAlignment: CrossAxisAlignment.start, children: [Expanded(child: kopf), zu]),
+                      const SizedBox(height: MMass.s16),
+                      if (sterne.isNotEmpty) ...[tag, const SizedBox(height: MMass.s16), kalender, const SizedBox(height: MMass.s24)],
+                      knoepfe,
+                    ],
                     const SizedBox(height: MMass.s24),
                     LayoutBuilder(
                       builder: (context, box) {
@@ -180,6 +220,8 @@ class _PuppenhausSeiteState extends State<PuppenhausSeite> {
                         );
                       },
                     ),
+                    // Wer zum ersten Mal hier ist, fängt in der Villa an; der Kalender wartet am Ende.
+                    if (!breit && sterne.isEmpty) ...[const SizedBox(height: MMass.s32), tag, const SizedBox(height: MMass.s16), kalender],
                   ],
                 ),
               ),
@@ -187,6 +229,62 @@ class _PuppenhausSeiteState extends State<PuppenhausSeite> {
           ),
         ),
       ),
+    );
+  }
+
+  /// Die Nacht von heute: worum es geht und wie es steht.
+  Widget _heute(BuildContext context, Puppenwelt w, Map<String, int> sterne, bool breit) {
+    final l = L.of(context), s = MSchrift.von(context), f = MFarben.von(context);
+    final heute = Nachtkalender.heute, geloest = sterne[Nachtkalender.kennung(heute)], serie = Nachtkalender.serie(sterne);
+    void oeffne() => setState(() => _nimmTag(heute));
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(l.phaus_tag_titel, style: s.marke.copyWith(fontSize: breit ? 19 : 15.5)),
+        Wrap(
+          crossAxisAlignment: WrapCrossAlignment.center,
+          spacing: MMass.s12,
+          children: [
+            Text(DateFormat.MMMMEEEEd(sprache.value).format(heute), style: s.ueberschrift.copyWith(fontSize: breit ? 38 : 27, height: 1.1)),
+            if (geloest != null) Sterne(geloest, groesse: breit ? 32 : 25),
+          ],
+        ),
+        const SizedBox(height: 3),
+        ConstrainedBox(constraints: const BoxConstraints(maxWidth: 560), child: Text(geloest == null ? l.phaus_tag_text : l.phaus_tag_fertig, style: s.text.copyWith(fontSize: breit ? 19 : 16, height: 1.3))),
+        if (serie > 1) Padding(padding: const EdgeInsets.only(top: 3), child: Text(l.phaus_tag_serie(serie), style: s.text.copyWith(fontSize: breit ? 19 : 16, color: f.akzentHell))),
+        const SizedBox(height: MMass.s12),
+        if (geloest == null)
+          MKnopf(key: const ValueKey('tag-los'), text: l.phaus_tag_los, icon: Icons.nightlight_round, onPressed: oeffne)
+        else
+          Builder(builder: (knopf) => MKnopf(key: const ValueKey('tag-teilen'), text: l.phaus_tag_teilen, art: MKnopfArt.zweit, icon: Icons.ios_share_rounded, onPressed: () => unawaited(verschickeTag(knopf, heute, geloest)))),
+      ],
+    );
+  }
+}
+
+/// Unter der Auflösung, wenn es die Nacht eines Tages war.
+class _Tagesfuss extends StatelessWidget {
+  const _Tagesfuss({required this.tag, required this.onZu});
+  final DateTime tag;
+  final VoidCallback onZu;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = L.of(context), s = MSchrift.von(context), breit = MRahmen.doppelseite(context);
+    final alle = context.watch<MetaStore>().naechte, sterne = alle[Nachtkalender.kennung(tag)] ?? 1, serie = Nachtkalender.serie(alle);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        if (serie > 1) Padding(padding: const EdgeInsets.only(bottom: MMass.s12), child: Text(l.phaus_tag_serie(serie), style: s.text.copyWith(fontSize: breit ? 20 : 17, color: MFarben.von(context).akzentHell))),
+        Wrap(
+          spacing: MMass.s8,
+          runSpacing: MMass.s8,
+          children: [
+            Builder(builder: (knopf) => MKnopf(key: const ValueKey('tag-teilen'), text: l.phaus_tag_teilen, icon: Icons.ios_share_rounded, onPressed: () => unawaited(verschickeTag(knopf, tag, sterne)))),
+            MKnopf(key: const ValueKey('tag-kalender'), text: l.phaus_tag_kalender, art: MKnopfArt.zweit, onPressed: onZu),
+          ],
+        ),
+      ],
     );
   }
 }

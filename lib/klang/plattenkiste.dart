@@ -118,6 +118,7 @@ const platten = [
   Platte('unterwegs', 'Unterwegs', Color(0xFF7FA05A), kapitel: 'geschichte_17', rueckseite: 'Siebenundzwanzig Haltestellen', rueckstueck: 'haltestellen'),
   Platte('glueck_auf', 'Glück auf', Color(0xFFD8B25E), kapitel: 'geschichte_18', rueckseite: 'Geleucht', rueckstueck: 'geleucht', zugabe: 'Dreimal heißt: Ich bin da', zugabestueck: 'dreimal'),
   Platte('freibad', 'Fünfundsiebzig Sommer', Color(0xFF3FA7D6), kapitel: 'geschichte_19', rueckseite: 'Waldmeister und Zitrone', rueckstueck: 'waldmeister', zugabe: 'Von hier', zugabestueck: 'von_hier'),
+  Platte('windstille', 'Windstille', Color(0xFF5B7FA6), kapitel: 'geschichte_20', rueckseite: 'Nur eine Decke', rueckstueck: 'nur_eine_decke', zugabe: 'Letzter Halt', zugabestueck: 'letzter_halt'),
   // Aus der Altstadt.
   Platte('beschattung', 'Dreißig Schritte Abstand', Color(0xFF8C8FA8), kapitel: 'beschattung:mittwoch'),
   Platte('altstadt', 'Linie drei', Color(0xFFD9A441), kapitel: 'altstadt', rueckseite: 'Zweiundzwanzig Laternen', rueck: 'abend', zugabe: 'Ein Schirm zu viel', zugabestueck: 'altstadt_regen'),

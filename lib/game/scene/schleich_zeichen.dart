@@ -55,11 +55,23 @@ abstract final class SchleichZeichen {
     }
     p.close();
     if (!nurRand) {
+      // Wer vom Betrachter wegsieht, steht im Bild mitten in seinem eigenen Blickfeld: Dort bleibt
+      // es dunkler, sonst brennen Mantel und Haare aus.
+      final weg = math.max(0.0, -(math.cos(blick) + math.sin(blick)) / math.sqrt2);
+      double hell(double k) => k < 0.55 ? 0.36 - 0.16 * k / 0.55 : 0.2 - 0.15 * (k - 0.55) / 0.45;
+      // Bis zum Scheitel sind es im Bild drei Kacheln.
+      final scheitel = math.min(0.5, 3 / weit), frei = math.min(0.8, 4.2 / weit);
+      double nah(double k) => hell(k) + (0.06 - hell(k)) * weg;
       c.drawPath(
         p,
         Paint()
           ..blendMode = BlendMode.plus
-          ..shader = Gradient.radial(Offset(f.x, f.y), weit, [withAlpha(farbe, 0.36 * deckung), withAlpha(farbe, 0.2 * deckung), withAlpha(farbe, 0.05 * deckung)], const [0, 0.55, 1]),
+          ..shader = Gradient.radial(
+            Offset(f.x, f.y),
+            weit,
+            [for (final k in [nah(0), nah(scheitel), hell(frei), hell(1)]) withAlpha(farbe, k * deckung)],
+            [0, scheitel, frei, 1],
+          ),
       );
     }
     c.drawPath(

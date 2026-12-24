@@ -21,6 +21,7 @@ part 'szenen_hang.dart';
 part 'szenen_haus.dart';
 part 'szenen_motel.dart';
 part 'szenen_reise.dart';
+part 'szenen_see.dart';
 part 'szenen_sendung.dart';
 part 'szenen_studio.dart';
 part 'szenen_theater.dart';
@@ -527,6 +528,51 @@ final Map<String, (Bus Function(KlangZufall z), double)> _katalog = {
   'szene_falkenruf': (_falkenruf, -28),
   'szene_kassenstempel': (_kassenstempel, -27),
   'szene_ruischreibt': (_ruischreibt, -29),
+  // Eine Augustnacht auf dem See
+  'szene_maschineaus': (_maschineaus, -26),
+  'szene_ohchor': (_ohchor, -31),
+  'szene_lampions': (_lampions, -31),
+  'szene_schluesseldrei': (_schluesseldrei, -29),
+  'szene_glasauf': (_glasauf, -28),
+  'szene_glashinab': (_glashinab, -29),
+  'szene_bootwasser': (_bootwasser, -26),
+  'szene_schwanquietscht': (_schwanquietscht, -28),
+  'szene_riemen': (_riemen, -29),
+  'szene_bootlegtan': (_bootlegtan, -28),
+  'szene_deckelab': (_deckelab, -28),
+  'szene_muellerlaeuft': (_muellerlaeuft, -25),
+  'szene_tock': (_tock, -30),
+  'szene_glockeeinmal': (_glockeeinmal, -26),
+  'szene_eiklopft': (_eiklopft, -29),
+  'szene_klebeband': (_klebeband, -27),
+  'szene_tascheschnappt': (_tascheschnappt, -29),
+  'szene_lachtfern': (_lachtfern, -33),
+  'szene_dreitoene': (_dreitoene, -30),
+  'szene_musterkoffer': (_musterkoffer, -29),
+  'szene_massband': (_massband, -29),
+  'szene_massbandlang': (_massbandlang, -29),
+  'szene_uhrohr': (_uhrohr, -31),
+  'szene_zweitassen': (_zweitassen, -30),
+  'szene_amselzweite': (_amselzweite, -26),
+  'szene_sternfaellt': (_sternfaellt, -35),
+  'szene_herrensingen': (_herrensingen, -32),
+  'szene_laternefern': (_laternefern, -33),
+  'szene_hakenschluessel': (_hakenschluessel, -30),
+  'szene_eierdeckel': (_eierdeckel, -29),
+  'szene_tischeruecken': (_tischeruecken, -28),
+  'szene_amselpiep': (_amselpiep, -32),
+  'szene_entequakt': (_entequakt, -28),
+  'szene_pfannehaelften': (_pfannehaelften, -28),
+  'szene_zeitungauf': (_zeitungauf, -29),
+  'szene_linealstrich': (_linealstrich, -31),
+  'szene_deckeaus': (_deckeaus, -28),
+  'szene_magnetklack': (_magnetklack, -27),
+  'szene_ausdemwasser': (_ausdemwasser, -28),
+  'szene_liedkoenigskinder': (_liedkoenigskinder, -27),
+  'szene_lieduebernsee': (_lieduebernsee, -27),
+  'szene_liedsternlein': (_liedsternlein, -27),
+  'szene_liedlaterne': (_liedlaterne, -27),
+  'szene_liedgedanken': (_liedgedanken, -27),
 };
 
 int _n(double s) => (s * musikRate).round();

@@ -25,17 +25,20 @@ import 'ablage.dart';
 import 'runde.dart';
 import 'teile.dart';
 
-/// Was die Runde aufschlagen kann: ein Kapitel oder eine Verhandlung.
+/// Was die Runde aufschlagen kann: ein Kapitel, eine Verhandlung oder das Puppenhaus.
 typedef _Ziel = ({String id, String titel, String unter, IconData icon});
 
 /// „Gemeinsam ermitteln“ (Route `/gemeinsam`): eine Runde eröffnen oder mit Code
 /// dazukommen, danach ein Kapitel aufschlagen. Die Runde läuft weiter, auch wenn
 /// man die Seite verlässt; hierher kommt man aus dem Kapitel zurück.
 class GemeinsamSeite extends StatefulWidget {
-  const GemeinsamSeite({super.key, this.raum});
+  const GemeinsamSeite({super.key, this.raum, this.ziel});
 
   /// Raumcode aus der Einladung.
   final String? raum;
+
+  /// Was zuerst zur Wahl steht ([RundenKapitel.id]), wenn man nicht aus der Geschichte kommt.
+  final String? ziel;
 
   @override
   State<GemeinsamSeite> createState() => _GemeinsamSeiteState();
@@ -53,7 +56,7 @@ class _GemeinsamSeiteState extends State<GemeinsamSeite> with WachBleiben {
   String? _fehler;
 
   /// Das Kapitel, das der Gastgeber aufschlagen will, und ob die ganze Liste offen ist.
-  String? _wahl;
+  late String? _wahl = widget.ziel;
   bool _alle = false;
 
   Ermittlungsrunde? get _runde => Ermittlungsrunde.laufend.value;
@@ -120,6 +123,7 @@ class _GemeinsamSeiteState extends State<GemeinsamSeite> with WachBleiben {
   /// Schlägt [id] für alle auf: Hat die Runde das Kapitel schon begonnen, geht es dort
   /// weiter, sonst mit dem, was der Gastgeber allein schon gefunden hat.
   void _aufschlagen(String id) {
+    if (id == RundenKapitel.puppenhaus) return _puppenhaus();
     final alt = _runde!.kapitel ?? _ablage?.zuletzt;
     if (alt != null && alt.id == id && _meta.ermittlungsStand(rundenPlatz(id)) != null) return _runde!.beginne(alt);
     final k = RundenKapitel(id: id, lauf: Ermittlungsrunde.neuerLauf(), mitgenommen: _meta.mitgenommen, merker: _meta.merker);
@@ -127,6 +131,11 @@ class _GemeinsamSeiteState extends State<GemeinsamSeite> with WachBleiben {
     // Eine Verhandlung fängt zusammen immer von vorn an.
     _meta.merkeErmittlung(rundenPlatz(id), allein == null ? null : {...allein, 'runde': {'lauf': k.lauf}});
     _runde!.beginne(k);
+  }
+
+  void _puppenhaus() {
+    final alt = _runde!.kapitel ?? _ablage?.zuletzt;
+    _runde!.beginne(alt?.id == RundenKapitel.puppenhaus && _meta.ermittlungsStand(rundenPlatz(alt!.id)) != null ? alt : RundenKapitel.puppen());
   }
 
   Future<void> _verlassen() async {
@@ -177,7 +186,7 @@ class _GemeinsamSeiteState extends State<GemeinsamSeite> with WachBleiben {
       titel: l.gemeinsam_titel,
       untertitel: l.gemeinsam_text,
       aktionen: [
-        MKnopf(text: l.common_back, art: MKnopfArt.leise, onPressed: () => context.go(Routes.geschichte)),
+        MKnopf(text: l.common_back, art: MKnopfArt.leise, onPressed: () => context.go(widget.ziel == RundenKapitel.puppenhaus ? Routes.puppenhaus : Routes.geschichte)),
         eingeladen ? beitreten : oeffnen,
       ],
       child: Column(
@@ -262,7 +271,8 @@ class _GemeinsamSeiteState extends State<GemeinsamSeite> with WachBleiben {
     final zuletzt = r.kapitel ?? _ablage?.zuletzt;
     final vor = zuletzt != null && _meta.ermittlungsStand(rundenPlatz(zuletzt.id)) != null ? zuletzt.id : null;
     final id = _wahl ?? vor ?? g?.naechstes(_meta)?.id ?? offen.lastOrNull?.id;
-    final k = [...offen, ...saele].where((k) => k.id == id).firstOrNull ?? g?.kapitel.where((k) => k.id == id).map(_kapitel).firstOrNull;
+    final puppen = (id: RundenKapitel.puppenhaus, titel: l.phaus_runde_titel, unter: l.phaus_runde_text, icon: Icons.other_houses_rounded);
+    final k = [...offen, ...saele, puppen].where((k) => k.id == id).firstOrNull ?? g?.kapitel.where((k) => k.id == id).map(_kapitel).firstOrNull;
     return NachtSeite(
       figurAmPc: false,
       marke: l.gemeinsam_titel,
@@ -293,7 +303,10 @@ class _GemeinsamSeiteState extends State<GemeinsamSeite> with WachBleiben {
       ),
       aktionen: [
         MKnopf(text: l.gemeinsam_verlassen, art: MKnopfArt.leise, onPressed: _verlassen),
-        RundenKapitel.gerichtAus(k?.id) != null
+        if (k?.id == RundenKapitel.puppenhaus)
+          MKnopf(key: const ValueKey('ins-puppenhaus'), text: l.phaus_runde_los, icon: Icons.other_houses_rounded, onPressed: _puppenhaus)
+        else
+          RundenKapitel.gerichtAus(k?.id) != null
             ? MKnopf(text: l.gericht_betreten, icon: Icons.balance_rounded, onPressed: () => _aufschlagen(k!.id))
             : MKnopf(text: l.gemeinsam_aufschlagen, icon: Icons.auto_stories_rounded, onPressed: k == null ? null : () => _aufschlagen(k.id)),
       ],
@@ -320,6 +333,10 @@ class _GemeinsamSeiteState extends State<GemeinsamSeite> with WachBleiben {
               const SizedBox(height: MMass.s12),
               for (final x in saele) _zeile(x, x.id == id, onTap: () => _nimm(x)),
             ],
+            const SizedBox(height: MMass.s24),
+            Text(l.phaus_titel, style: s.marke),
+            const SizedBox(height: MMass.s8),
+            _zeile(puppen, puppen.id == id, onTap: () => _nimm(puppen)),
           ],
         ],
       ),
@@ -357,7 +374,7 @@ class _GemeinsamSeiteState extends State<GemeinsamSeite> with WachBleiben {
       GruppenPlatz.voll => (l.gemeinsam_titel, l.gemeinsam_voll),
       GruppenPlatz.drin => (l.gemeinsam_runde, k != null ? l.gemeinsam_wieder : l.gemeinsam_warte_kapitel(r.gastgeberName.isEmpty ? r.mitspieler.firstOrNull?.name ?? '' : r.gastgeberName)),
     };
-    final wohin = _geschichte?.kapitel.where((x) => x.id == k?.id).firstOrNull?.titel ?? _vorladungen.where((v) => v.akte == k?.gericht).firstOrNull?.titel ?? '';
+    final wohin = _geschichte?.kapitel.where((x) => x.id == k?.id).firstOrNull?.titel ?? _vorladungen.where((v) => v.akte == k?.gericht).firstOrNull?.titel ?? (k?.id == RundenKapitel.puppenhaus ? l.phaus_runde_titel : '');
     return NachtSeite(
       figur: Buesten([if (drin) for (final m in r.anwesend.take(1)) m.look, r.ichLook, if (drin) for (final m in r.anwesend.skip(1).take(1)) m.look], tiefe: true),
       marke: r.codeSchoen,

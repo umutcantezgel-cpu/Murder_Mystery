@@ -9,6 +9,7 @@ import '../ermittlung/laden.dart';
 import '../klang/geschichte.dart';
 import '../l10n/lookup.dart';
 import '../meta/meta_store.dart';
+import '../puppenhaus/tage.dart';
 import '../stil/stil.dart';
 import 'asservate.dart';
 import 'geschichte.dart';
@@ -18,7 +19,7 @@ import 'zustellung.dart';
 /// Unter diesem Namen steht im Spielstand, dass [kapitel] mit heilem Siegel gelöst ist.
 String siegelTat(String kapitel) => 'siegel_$kapitel';
 
-/// Die Abzeichen der langen Geschichte. Fast alle ergeben sich aus dem, was gespielt ist; nur wie etwas
+/// Die Abzeichen der langen Geschichte und des Puppenhauses. Fast alle ergeben sich aus dem, was gespielt ist; nur wie etwas
 /// gelungen ist, merkt sich das Kapitel als Tat.
 enum Abzeichen {
   schrank(Icons.lock_open_rounded),
@@ -40,7 +41,11 @@ enum Abzeichen {
   ablage(Icons.all_inbox_rounded),
   kreuzung(Icons.alt_route_rounded),
   phantom(Icons.face_retouching_natural_rounded),
-  gericht(Icons.balance_rounded);
+  gericht(Icons.balance_rounded),
+  puppen(Icons.other_houses_rounded),
+  zimmer(Icons.light_rounded),
+  lichter(Icons.nightlight_round),
+  reihum(Icons.theater_comedy_rounded);
 
   const Abzeichen(this.zeichen);
 
@@ -70,6 +75,10 @@ enum Abzeichen {
         kreuzung => l.abzeichen_kreuzung,
         phantom => l.abzeichen_phantom,
         gericht => l.abzeichen_gericht,
+        puppen => l.abzeichen_puppen,
+        zimmer => l.abzeichen_zimmer,
+        lichter => l.abzeichen_lichter,
+        reihum => l.abzeichen_reihum,
       };
 
   String text(L l) => switch (this) {
@@ -93,6 +102,10 @@ enum Abzeichen {
         kreuzung => l.abzeichen_kreuzung_text,
         phantom => l.abzeichen_phantom_text,
         gericht => l.abzeichen_gericht_text,
+        puppen => l.abzeichen_puppen_text,
+        zimmer => l.abzeichen_zimmer_text,
+        lichter => l.abzeichen_lichter_text,
+        reihum => l.abzeichen_reihum_text,
       };
 }
 
@@ -130,6 +143,10 @@ Map<Abzeichen, ({int da, int von})> abzeichenStand(MetaStore m, {required List<S
         Abzeichen.siegelkranz => zahl(gesiegelt, 20),
         Abzeichen.kammer => zahl(Asservate.gefunden(m), 300),
         Abzeichen.kreuzung => zahl(m.doppelteWege, 10),
+        Abzeichen.puppen => zahl(m.naechte.length, 10),
+        // Sechs Häuser zu sechzehn Nächten; die Nächte der Tage zählen hier nicht mit.
+        Abzeichen.zimmer => zahl(m.naechte.keys.where((k) => !k.startsWith('tag.')).length, 96),
+        Abzeichen.lichter => m.geschichteGetan(a.tat) ? (da: 7, von: 7) : zahl(Nachtkalender.serie(m.naechte), 7),
         _ => tat(a),
       },
   };
@@ -140,6 +157,48 @@ Set<Abzeichen> verlieheneAbzeichen(MetaStore m, List<String> kapitel) => {
       for (final MapEntry(:key, :value) in abzeichenStand(m, kapitel: kapitel).entries)
         if (value.da >= value.von) key,
     };
+
+/// Was [tun] an Abzeichen bringt, die von keinem Kapitel abhängen.
+Set<Abzeichen> neueAbzeichen(MetaStore m, VoidCallback tun) {
+  final vorher = verlieheneAbzeichen(m, const []);
+  tun();
+  return verlieheneAbzeichen(m, const []).difference(vorher);
+}
+
+/// Eine Zeile je Abzeichen, das gerade dazugekommen ist.
+class AbzeichenZeilen extends StatelessWidget {
+  const AbzeichenZeilen(this.neu, {super.key});
+  final Set<Abzeichen> neu;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = L.of(context), s = MSchrift.von(context), breit = MRahmen.doppelseite(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        for (final a in neu)
+          Padding(
+            padding: const EdgeInsets.only(bottom: MMass.s16),
+            child: Row(
+              children: [
+                Dienstmarke(a, da: true, groesse: breit ? 84 : 66),
+                const SizedBox(width: MMass.s12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(l.abzeichen_neu, style: s.marke.copyWith(fontSize: breit ? 17 : 14)),
+                      Text(a.titel(l), style: s.ueberschrift.copyWith(fontSize: breit ? 28 : 22, height: 1.1)),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+      ],
+    );
+  }
+}
 
 /// Die Marke selbst: ein zehnzackiger Stern aus Messing, matt und dunkel, solange er fehlt.
 class Dienstmarke extends StatelessWidget {

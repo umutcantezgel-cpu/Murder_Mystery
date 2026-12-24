@@ -22,7 +22,7 @@ class Zugfolge extends ChangeNotifier {
   /// Führt dieses Gerät gerade die Liste?
   final bool Function() leitet;
 
-  /// Passt der Zug hinter alle, die schon in der Liste stehen? Fragt nur das führende Gerät.
+  /// Passt der Zug hinter alle, die schon in der Liste stehen? Das letzte Wort hat das führende Gerät.
   final bool Function(Zug z) darf;
   final Duration nachfrage;
 
@@ -54,6 +54,26 @@ class Zugfolge extends ChangeNotifier {
     return true;
   }
 
+  final List<List<Object?>> _vorhaben = [];
+
+  /// Meldet einen Zug an, der auch dann gelten soll, wenn gerade jemand schneller war: Er kommt so oft wieder,
+  /// bis er in der Liste steht oder nicht mehr passt. Dafür muss [darf] jeden Zug nur einmal erlauben.
+  void bestehe(List<Object?> was) {
+    _vorhaben.add(was);
+    _weiter();
+  }
+
+  void _weiter() {
+    while (_vorhaben.isNotEmpty && !wartet) {
+      final was = _vorhaben.first;
+      if (!darf((von: ich, was: was))) {
+        _vorhaben.remove(was);
+      } else if (!ziehe(was)) {
+        return;
+      }
+    }
+  }
+
   void _frage() {
     final w = _wunsch!;
     sende({'will': [w.stelle, ...w.was]});
@@ -71,6 +91,7 @@ class Zugfolge extends ChangeNotifier {
       }
       _wunsch = null;
       notifyListeners();
+      _weiter();
     });
   }
 
@@ -86,6 +107,7 @@ class Zugfolge extends ChangeNotifier {
       _uhr?.cancel();
     }
     notifyListeners();
+    _weiter();
   }
 
   static List<Object?> _flach(Zug z) => [z.von, ...z.was];

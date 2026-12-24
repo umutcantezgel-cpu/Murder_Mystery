@@ -206,7 +206,7 @@ Partitur vonHier() {
     ..begleite('Bb3+D4+F4 Bb3+C4+E4 A3+C4+F4 A3+C4+F4', const ['0:3.9@.34'], takt: 31, v: 0.34)
     ..spiele('A3+C4+F4:4 | A3+C4+G4:4 | r:4 |', takt: 38, v: 0.26);
   p.stimme('bass', klang: kontrabass, pegel: -22.5, hall: 0.18, lage: 0.05, locker: 0.01)
-    ..spiele('F2:4 | D2:4 | Bb1:4 | C2:4 | F2:4 | G2:4 | C2:4 | F2:4 | F2:4 | Bb1:4 | Bb1:4 | F2:4 | G2:4 | C2:4 | Bb1:4 | A1:4 | G1:4 | C2:4 | F2:4 | C2:4 | F2:4 | D2:4 | Bb1:4 | C2:4 | F2:4 | G2:4 | C2:4 | F2:4 | Bb1:4 | C2:4 | F2:4 |', takt: 3, v: 0.5);
+      .spiele('F2:4 | D2:4 | Bb1:4 | C2:4 | F2:4 | G2:4 | C2:4 | F2:4 | F2:4 | Bb1:4 | Bb1:4 | F2:4 | G2:4 | C2:4 | Bb1:4 | A1:4 | G1:4 | C2:4 | F2:4 | C2:4 | F2:4 | D2:4 | Bb1:4 | C2:4 | F2:4 | G2:4 | C2:4 | F2:4 | Bb1:4 | C2:4 | F2:4 |', takt: 3, v: 0.5);
   // Zuletzt noch einmal die Leiter, eine Sprosse je Schlag. Bis an die Kante.
   p.stimme('sprossen', klang: celesta, pegel: -25, hall: 0.5, lage: 0.1, locker: 0.02)
     ..spiele('F4:.5 G4:.5 A4:.5 Bb4:.5 C5:.5 D5:.5 E5:.5 F5:.5 |', takt: 11, v: 0.34)

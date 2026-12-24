@@ -81,6 +81,18 @@ h1 b { display: table; margin-top: .06em; padding: .06em .3em .03em .22em; font-
 .paar .handy:last-child { position: relative; }
 .haelfte .links { margin-top: 5rem; }
 
+/* Zwei Bühnen nebeneinander, jede in ihrem Licht. Das Handy steht im Boden. */
+.zwischendurch { padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.zwischendurch > div { --akzent: #F2C14E; --signal: #C64A2B; --f: #0B1A22; position: relative; overflow: hidden; display: flex; flex-direction: column; background: var(--f); }
+.zwischendurch > .puppenhaus { --akzent: #F5B95C; --signal: #D8472F; --f: #140A12; }
+.zwischendurch .raum { position: absolute; inset: 0; width: 100%; height: 72%; object-fit: cover; }
+.zwischendurch > div::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(0deg, var(--f) 34%, color-mix(in srgb, var(--f) 45%, transparent) 62%, color-mix(in srgb, var(--f) 25%, transparent)); }
+.zwischendurch .handy { position: relative; z-index: 2; width: min(66%, 20rem); height: auto; aspect-ratio: 540 / 940; object-fit: cover; object-position: top; margin: clamp(2.5rem, 6vw, 5rem) auto 0; border-bottom: 0; border-radius: 40px 40px 0 0; }
+.zwischendurch > div > div { position: relative; z-index: 3; flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 1.2rem; padding: 2.4rem var(--rand) clamp(3rem, 6vw, 5rem); background: var(--f); }
+.zwischendurch h2 { font-size: clamp(2.4rem, 4.4vw, 3.8rem); }
+.zwischendurch p { max-width: 34rem; font-size: 1.2rem; }
+.zwischendurch .knopf { margin-top: auto; }
+
 /* Der Hintergrund läuft durch die Nacht: Abendrot, tiefes Blau, Morgengrauen. */
 .ablauf { background: linear-gradient(100deg, #6B1C2C, #1A1230 42%, #14234F 64%, #96502F 100%); }
 .ablauf ol { list-style: none; padding: 0; margin-top: 3rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.4rem, 4vw, 4rem); }
@@ -120,6 +132,7 @@ footer a { display: inline-block; padding: .4rem 0; margin-right: 1.5rem; }
   .haelfte .links { order: 1; margin-top: 0; }
 }
 @media (max-width: 760px) {
+  .zwischendurch { grid-template-columns: minmax(0, 1fr); }
   .held { min-height: 0; }
   .held::before { background: linear-gradient(0deg, var(--nacht) 40%, transparent 72%), linear-gradient(180deg, color-mix(in srgb, var(--nacht) 70%, transparent), transparent 20%); }
   .held .raum { height: 34rem; }

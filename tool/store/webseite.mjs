@@ -17,7 +17,7 @@ const adresse = (betreiber.webadresse ?? '').trim().replace(/\/+$/, '');
 const seiten = { de: 'spiel.html', en: 'game.html' };
 
 // Handybilder der Seite: Szenen aus tool/bild/store_bild_test.dart. Kein Ende und keine Auflösung: Sie zeigen den Täter.
-const handys = ['verhoer', 'wand', 'geschichte', 'kartei', 'rollen', 'burg', 'anklage'];
+const handys = ['verhoer', 'wand', 'geschichte', 'kartei', 'altstadt', 'puppenhaus', 'rollen', 'burg', 'anklage'];
 
 // Umfang der langen Geschichte, abgerundet: Die Zahlen bleiben wahr, wenn Kapitel dazukommen.
 const verzeichnis = JSON.parse(await fs.readFile(path.join(repo, 'content/ermittlung/index.json'), 'utf8'));
@@ -153,6 +153,17 @@ function seite(sprache) {
         <div><dt>${w}</dt><dd>${x}</dd></div>`).join('')}
       </dl>
     </div>
+  </section>
+  <section class="zwischendurch">${t.zwischendurch.map((z) => `
+    <div class="${z.id}">
+      <img class="raum" src="assets/assets/kulissen/${z.id}_1.webp" width="1600" height="1000" alt="" loading="lazy">
+      ${handy(z.id, sprache, z.alt)}
+      <div>
+        <h2>${z.titel}</h2>
+        <p>${z.text}</p>
+        <a class="knopf" href="./#/${z.id}">${z.knopf}</a>
+      </div>
+    </div>`).join('')}
   </section>
   <section class="ablauf">
     <h2>${t.ablaufTitel}</h2>

@@ -56,13 +56,20 @@ class _FadenSpannenState extends PinnwandZustand<FadenSpannen> {
 
   @override
   void dispose() {
+    if (_klaenge.isNotEmpty) Klang.instanz.einmalStopp();
     _stimme
       ?..stopp()
       ..dispose();
     super.dispose();
   }
 
-  void _rede(int i) => i < _n ? unawaited(_stimme?.sprich(null, _links[i]) ?? Future.value()) : null;
+  /// Was eine rechte Karte beim Berühren hören lässt, etwa ein gesummtes Lied.
+  late final _klaenge = szene.worte('klaenge');
+
+  void _rede(int i) {
+    if (i < _n) return unawaited(_stimme?.sprich(null, _links[i]) ?? Future.value());
+    if (_klaenge.elementAtOrNull(i - _n) case final k?) Klang.instanz.einmal(k, laut: 0.9);
+  }
 
   List<int>? _vorher() {
     final v = widget.vorher;
