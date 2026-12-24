@@ -124,7 +124,6 @@ abstract class Strassenszene extends WeltSzene implements GefuehrteSzene, Szenen
     return z == null || von == null ? null : math.atan2(z.$2 - von.$2, z.$1 - von.$1);
   }
 
-
   // --- Kamera --------------------------------------------------------------------
 
   Offset Function(double x, double y, [double z])? _zumBild;
@@ -156,6 +155,31 @@ abstract class Strassenszene extends WeltSzene implements GefuehrteSzene, Szenen
 
   /// Wie gut ein Bild mit diesem Ausschnitt gerade würde (0 bis 3).
   int vorschau(ui.Rect rahmen) => imRahmen(rahmen).values.fold(0, math.max);
+
+  /// Woran es liegt, wenn das Bild gerade nur mäßig würde. Zählt, wer dem
+  /// Detektiv am nächsten steht.
+  Bildmangel? mangel(ui.Rect rahmen) {
+    final wer = [for (final id in imRahmen(rahmen).keys) ?leute[id]];
+    if (wer.isEmpty) return null;
+    wer.sort((a, b) => dist(a.x, a.y, detektivX, detektivY).compareTo(dist(b.x, b.y, detektivX, detektivY)));
+    return gang.mangel(wer.first, detektivX, detektivY);
+  }
+
+  /// Rückt einen Ausschnitt um [mitte] so, dass auch die Bekannten daneben ganz
+  /// hineinpassen: Wer jemandem Blumen gibt, soll nicht allein im Bild stehen.
+  Offset mitNachbarn(Offset mitte, ui.Size rahmen) {
+    final nah = [
+      for (final l in gang.alle)
+        if (l.zuSehen && nameVon(l.id) != null && gang.guete(l, detektivX, detektivY) > 0)
+          if (imBild(l) case final o? when (o - mitte).dx.abs() < rahmen.width * 0.72 && (o - mitte).dy.abs() < rahmen.height * 0.45) o,
+    ]..sort((a, b) => (a - mitte).distance.compareTo((b - mitte).distance));
+    var kasten = ui.Rect.fromCircle(center: mitte, radius: 0);
+    for (final o in nah) {
+      final k = kasten.expandToInclude(ui.Rect.fromCircle(center: o, radius: 0));
+      if (k.width <= rahmen.width * 0.72 && k.height <= rahmen.height * 0.45) kasten = k;
+    }
+    return kasten.center;
+  }
 
   /// Wer mit Namen ganz im Ausschnitt ist, und wie gut man ihn sieht.
   @protected
@@ -207,7 +231,10 @@ abstract class Strassenszene extends WeltSzene implements GefuehrteSzene, Szenen
     if (p is List) return ((p[0] as num).toDouble(), (p[1] as num).toDouble());
     final g = daten.kanon.graph;
     if (g.orte[p] case final o?) return (o.x, o.y);
-    return switch (g.einrichtung[p]) { null => null, final e => (e.x + 0.5, e.y + 0.5) };
+    return switch (g.einrichtung[p]) {
+      null => null,
+      final e => (e.x + 0.5, e.y + 0.5),
+    };
   }
 
   /// Freie Stelle an einem Ort; `null`, wenn es ihn nicht gibt.
@@ -238,7 +265,6 @@ abstract class Strassenszene extends WeltSzene implements GefuehrteSzene, Szenen
             if ((x < r.x || x >= r.x + r.w || y < r.y || y >= r.y + r.h) && raster.blocksSight(x, y)) Pt(x, y),
   };
 
-
   static LText _fest(String s) => LText.fromJson({'de': s, 'en': s});
 
   /// Die Karte mit diesen Leuten.
@@ -260,10 +286,12 @@ abstract class Strassenszene extends WeltSzene implements GefuehrteSzene, Szenen
   @override
   ScenarioDef? get scenario => welt;
 
-
   @override
   ({List<NpcView> npcs, Set<String> gehend}) figurenAnsicht() => (
-    npcs: [for (final l in leute.values) if (l.zuSehen) NpcView(id: l.id, x: l.x, y: l.y, alive: true)],
+    npcs: [
+      for (final l in leute.values)
+        if (l.zuSehen) NpcView(id: l.id, x: l.x, y: l.y, alive: true),
+    ],
     gehend: leute.keys.toSet(),
   );
 

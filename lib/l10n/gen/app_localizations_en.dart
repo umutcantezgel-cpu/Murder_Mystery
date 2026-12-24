@@ -9699,4 +9699,21 @@ class LEn extends L {
   @override
   String get beschattung_jetzt_bild =>
       'Something is going on. Raise the camera!';
+
+  @override
+  String get beschattung_mangel_weit => 'Too far away, move closer';
+
+  @override
+  String get beschattung_mangel_verdeckt => 'Something is in the way';
+
+  @override
+  String get beschattung_mangel_zeitung => 'The newspaper hides the face';
+
+  @override
+  String get beschattung_mangel_warten => 'Wait for the moment';
+
+  @override
+  String beschattung_beweis_anderes(String was) {
+    return 'This one shows: $was. It does not prove this answer.';
+  }
 }

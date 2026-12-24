@@ -2883,5 +2883,10 @@
   "welt_hilfe_tun_handy": "Tap a person or a round marker to deal with it.",
   "welt_hilfe_folgen_pc": "Click on {name} to follow at a safe distance.",
   "welt_hilfe_folgen_handy": "Tap {name} to follow at a safe distance.",
-  "beschattung_jetzt_bild": "Something is going on. Raise the camera!"
+  "beschattung_jetzt_bild": "Something is going on. Raise the camera!",
+  "beschattung_mangel_weit": "Too far away, move closer",
+  "beschattung_mangel_verdeckt": "Something is in the way",
+  "beschattung_mangel_zeitung": "The newspaper hides the face",
+  "beschattung_mangel_warten": "Wait for the moment",
+  "beschattung_beweis_anderes": "This one shows: {was}. It does not prove this answer."
 }

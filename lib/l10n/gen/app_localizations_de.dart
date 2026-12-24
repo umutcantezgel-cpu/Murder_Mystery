@@ -9735,4 +9735,21 @@ class LDe extends L {
 
   @override
   String get beschattung_jetzt_bild => 'Da geschieht etwas. Heb die Kamera!';
+
+  @override
+  String get beschattung_mangel_weit => 'Zu weit weg, geh näher';
+
+  @override
+  String get beschattung_mangel_verdeckt => 'Etwas ist im Weg';
+
+  @override
+  String get beschattung_mangel_zeitung => 'Die Zeitung verdeckt das Gesicht';
+
+  @override
+  String get beschattung_mangel_warten => 'Warte auf den Augenblick';
+
+  @override
+  String beschattung_beweis_anderes(String was) {
+    return 'Darauf sieht man: $was. Für diese Antwort reicht das nicht.';
+  }
 }

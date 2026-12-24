@@ -3,7 +3,22 @@ part of 'schleichen.dart';
 /// Eine Station im Tagesablauf einer Person auf der Straße: hingehen, stehen
 /// bleiben, etwas tun, in einem Haus verschwinden und woanders herauskommen.
 class Station {
-  const Station({this.ort, this.pause = 0, this.umdrehen = false, this.blick, this.tut, this.traegt, this.moment, this.drin = 0, this.raus, this.ruft, this.wartet, this.tempo, this.merke = false, this.sagt});
+  const Station({
+    this.ort,
+    this.pause = 0,
+    this.umdrehen = false,
+    this.blick,
+    this.tut,
+    this.traegt,
+    this.moment,
+    this.drin = 0,
+    this.raus,
+    this.ruft,
+    this.wartet,
+    this.tempo,
+    this.merke = false,
+    this.sagt,
+  });
 
   /// Wohin (Kachelkoordinaten); `null`: Sie bleibt, wo sie ist.
   final (double, double)? ort;
@@ -40,7 +55,7 @@ class Station {
 /// Jemand auf der Straße, der seinen Stationen folgt.
 class Laeufer extends SchleichFigur {
   Laeufer(String id, (double, double) start, this.stationen, {this.kreis = false, this.tempo = 1.35, double blick = math.pi / 4, this.erst, this.folgtBis, this.begleitet = false})
-      : super(id, start.$1, start.$2, blick);
+    : super(id, start.$1, start.$2, blick);
 
   final List<Station> stationen;
 
@@ -91,6 +106,9 @@ class Tarnplatz {
 /// Was auf der Straße zu tun ist: jemandem folgen, herausfinden, wer einem
 /// selbst folgt, oder jemanden unbemerkt irgendwohin führen.
 enum AbschnittArt { folgen, entdecken, fuehren }
+
+/// Warum ein Bild nicht gut wird.
+enum Bildmangel { weit, verdeckt, zeitung, warten }
 
 /// Jemandem am hellen Tag durch die Stadt folgen.
 ///
@@ -221,7 +239,8 @@ class Beschattung extends Schleichen {
   bool get nahGenug => imBlick;
 
   @override
-  int get anzeigeSchritt => (kalt * 10).round() * 100000 + (gemerkt * 10).round() * 1000 + (tarnung == null ? 0 : 500) + film * 8 + (ziel.moment == null ? 0 : 4) + (imBlick ? 2 : 0) + (spurZeit > 0 ? 1 : 0);
+  int get anzeigeSchritt =>
+      (kalt * 10).round() * 100000 + (gemerkt * 10).round() * 1000 + (tarnung == null ? 0 : 500) + film * 8 + (ziel.moment == null ? 0 : 4) + (imBlick ? 2 : 0) + (spurZeit > 0 ? 1 : 0);
 
   @override
   void _bewege(double dt, double x, double y) {
@@ -470,7 +489,17 @@ class Beschattung extends Schleichen {
       kalt = 0;
       return;
     }
-    kalt = (kalt + (imBlick && (art != AbschnittArt.fuehren || d < 9) ? -dt * 0.5 : dt / (d < 6 ? 18 : d < 12 ? 12 : 8))).clamp(0.0, 1.0);
+    kalt =
+        (kalt +
+                (imBlick && (art != AbschnittArt.fuehren || d < 9)
+                    ? -dt * 0.5
+                    : dt /
+                          (d < 6
+                              ? 18
+                              : d < 12
+                              ? 12
+                              : 8)))
+            .clamp(0.0, 1.0);
     if (kalt >= 1) _beende(SchleichEnde.verloren);
   }
 
@@ -506,14 +535,28 @@ class Beschattung extends Schleichen {
 
   /// Wie gut ein Bild von [wer] von ([x], [y]) aus wird: 0 gar nicht, 1 man
   /// erkennt jemanden, 2 gut, 3 nah, frei und im richtigen Augenblick.
-  int guete(Laeufer wer, double x, double y) {
+  int guete(Laeufer wer, double x, double y) => _bild(wer, x, y).$1;
+
+  /// Woran es liegt, wenn man auf dem Bild nur etwas erkennt; `null`: Es ist gut.
+  Bildmangel? mangel(Laeufer wer, double x, double y) => _bild(wer, x, y).$2;
+
+  (int, Bildmangel?) _bild(Laeufer wer, double x, double y) {
     final d = dist(wer.x, wer.y, x, y);
-    if (!wer.zuSehen || d > 10.5 || _strahl(wer.x, wer.y, x, y, moebel: false) < d - 0.05) return 0;
+    if (!wer.zuSehen || d > 10.5 || _strahl(wer.x, wer.y, x, y, moebel: false) < d - 0.05) return (0, null);
     final frei = _strahl(x, y, wer.x, wer.y) >= d - 0.6;
     // Hinter einer Zeitung erkennt man niemanden.
-    if (wer.folgt && wer.tut == 'zeitung') return 1;
+    if (wer.folgt && wer.tut == 'zeitung') return (1, Bildmangel.zeitung);
     final jetzt = wer.moment == null || (wer.momentGrad > 0.22 && wer.momentGrad < 0.92);
-    return 1 + (d < 7 && frei ? 1 : 0) + (jetzt && d < 8.5 ? 1 : 0);
+    final g = 1 + (d < 7 && frei ? 1 : 0) + (jetzt && d < 8.5 ? 1 : 0);
+    if (g > 1) return (g, null);
+    return (
+      1,
+      d >= 8.5
+          ? Bildmangel.weit
+          : !frei
+          ? Bildmangel.verdeckt
+          : Bildmangel.warten,
+    );
   }
 
   bool belichte() {
