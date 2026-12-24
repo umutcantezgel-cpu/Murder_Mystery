@@ -10697,6 +10697,55 @@
    "klang": "stille",
    "laut": 1,
    "halt": 1500
+  },
+  {
+   "de": "und darunter klappert es.",
+   "en": "The lid is tin, and something is rattling underneath it.",
+   "klang": "szene_schluessel",
+   "laut": 0.6,
+   "halt": 1800
+  },
+  {
+   "de": "Tilda legt ihn zu dem anderen.",
+   "en": "Tilda puts it with the other one.",
+   "klang": "regung_geschirr",
+   "laut": 0.7,
+   "halt": 900
+  },
+  {
+   "de": "Dann holt sie die halbe Pfanne aus dem Eimer.",
+   "en": "Then she takes the half frying pan out of the bucket.",
+   "klang": "szene_pfannehaelften",
+   "laut": 0.9,
+   "halt": 2800
+  },
+  {
+   "de": "Und trotzdem geht jemand mitten hindurch.",
+   "en": "And yet somebody walks right through the middle.",
+   "klang": "szene_parkettleise",
+   "laut": 0.7,
+   "halt": 2600
+  },
+  {
+   "de": "Ich hab das gesehen.",
+   "en": "I saw it.",
+   "klang": "stille",
+   "laut": 1,
+   "halt": 1200
+  },
+  {
+   "de": "Es ging um den Stuhl.",
+   "en": "It was about the chair.",
+   "klang": "stille",
+   "laut": 1,
+   "halt": 1300
+  },
+  {
+   "de": "Nur dass der da oben nicht quietscht.",
+   "en": "“Except that the one up there doesn’t squeak.”",
+   "klang": "szene_schwanquietscht",
+   "laut": 0.35,
+   "halt": 3000
   }
  ]
 }

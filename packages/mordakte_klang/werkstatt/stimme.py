@@ -161,7 +161,7 @@ def kapitelzeilen(k):
 
 
 # So fängt an, was beim Befragen erzählt und nicht gesagt wird. Steht eine Anführung darin, ist es auch erzählt.
-ERZAEHLT = re.compile(r'„|(Er|Hedda|Marlies|Du) (?!sagst ja)|Sie (nickt|zuckt|zählt|macht|sieht) |Ihre Lippen |Eine Münze |Hinter d|Der Wind |In der ersten |Jemand |Über dir |Im Teich |Weit hinten |Ein Papierboot |Drüben |An dieser Stelle ')
+ERZAEHLT = re.compile(r'„|(Er|Hedda|Marlies|Du) (?!sagst ja)|Sie (nickt|zuckt|zählt|macht|sieht) |Ihre Lippen |Eine Münze |Hinter d|Der Wind |In der ersten |Jemand |Über dir |Im Teich |Weit hinten |Ein Papierboot |Drüben |An dieser Stelle |Ole tritt |Im Eimer |Tilda prüft |Maike klebt |Über euch |Hinten auf der Bank ')
 
 
 def griffzeilen(k):
