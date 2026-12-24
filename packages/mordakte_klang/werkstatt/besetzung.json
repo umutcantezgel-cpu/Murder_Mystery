@@ -172,6 +172,14 @@
    "papagei_wiebke": ["jane", 2.5, "papagei"], "papagei_adomako": ["vera", 4, "papagei"], "papagei_ohlsen": ["eve", 3.5, "papagei"], "papagei_arne": ["michael", 5, "papagei"], "papagei_hein": ["charles", 7, "papagei"],
    "enzo@stuhl_a16": ["george", -1.5, "alt", "leise"], "enzo@wahl16": ["george", -1.5, "alt", "leise"], "arne@knoten16": ["michael", -1.5, "leise"], "tjark@niedrig16": ["paul", 3.5, "leise"]
   },
+  "geschichte_21": {
+   "kessler": ["michael", -1, "alt"], "kessler@tuer21": ["michael", -1, "alt", "nah"], "kessler@gong21": ["michael", -1, "alt", "nah"], "kessler@saetze21": ["michael", -1, "alt", "nah"], "kessler@milo21": ["michael", -1, "alt", "nah"], "kessler@schluss21": ["michael", -1, "alt", "nah"], "kessler@kessler#3": ["michael", -1, "alt", "leise"], "kessler@kessler#4": ["michael", -1, "alt", "leise"],
+   "sandig": ["mary", -1], "sandig_telefon": ["mary", -1, "telefon"], "sandig@brett21": ["mary", -1, "nah"], "yildiz": ["anna", 0.5], "yildiz@yildiz#2": ["anna", 0.5, "leise"], "olejnik": ["vera", -2.5, "alt"], "olejnik@olejnik#2": ["vera", -2.5, "alt", "nah"],
+   "prange": ["george", -1], "prange@prange#2": ["george", -1, "leise"], "prange@brett21": ["george", -1, "nah"], "holger": ["charles", -1.5], "holger@gong21": ["charles", -1.5, "nah", "langsam"], "holger@saetze21": ["charles", -1.5, "nah"], "holger@walter21": ["charles", -1.5, "nah"], "holger@holger#4": ["charles", -1.5, "leise"], "holger@v_holger21": ["charles", -1.5], "holger@v_holger21:ende": ["charles", -1.5, "nah", "langsam"],
+   "nuri": ["jane", 3], "nuri@r_lauschen21": ["jane", 3, "leise"], "nuri_ruft": ["jane", 3, "ruft"], "carla": ["eponine", 3], "carla@r_lauschen21": ["eponine", 3, "leise"], "bo": ["anna", 4], "bo@r_lauschen21": ["anna", 4, "leise"], "bo@tuer21": ["anna", 4, "leise"], "fritzi": ["fantine", 4], "kasimir": ["mary", 3.5], "mailin": ["vera", 4], "oskar": ["azelma", 4], "jette": ["eve", 2.5],
+   "milo@milo": ["azelma", 1.5, "fluestert"], "milo@turnen21": ["azelma", 1.5, "leise"], "milo@milo21": ["azelma", 1.5, "nah"], "milo@milo#3": ["azelma", 1.5, "nah"], "milo@schluss21": ["azelma", 1.5, "leise"], "walter@walter#3": ["paul", -2.5, "nah"],
+   "kind_a21": ["george", 5], "kind_b21": ["eponine", 4.5], "kind_c21": ["paul", 6], "kind_d21": ["jane", 4.5], "kind_e21": ["azelma", 5.5], "kind_f21": ["eve", 4], "kind_g21": ["fantine", 3], "kind_h21": ["vera", 3], "kind_i21": ["mary", 4.5]
+  },
   "geschichte_20": {
    "lorenz": ["charles", -2.5, "langsam"], "lorenz@rudern20": ["charles", -2.5, "nah", "langsam"], "lorenz@lorenz#4": ["charles", -2.5, "leise"], "lorenz@hedwig#7": ["charles", -2.5, "nah", "langsam"],
    "hedwig": ["mary", -0.5], "hedwig@gestehen20": ["mary", -0.5, "nah"], "hedwig@rudern20": ["mary", -0.5, "nah"], "hedwig@hedwig#3": ["mary", -0.5, "leise"], "hedwig@hedwig#4": ["mary", -0.5, "leise"], "hedwig@hedwig#7": ["mary", -0.5, "nah"], "hedwig_ruft": ["mary", -0.5, "ruft"],

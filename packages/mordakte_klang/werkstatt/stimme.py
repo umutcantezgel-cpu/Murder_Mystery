@@ -161,7 +161,7 @@ def kapitelzeilen(k):
 
 
 # So fängt an, was beim Befragen erzählt und nicht gesagt wird. Steht eine Anführung darin, ist es auch erzählt.
-ERZAEHLT = re.compile(r'„|(Er|Hedda|Marlies|Du) (?!sagst ja)|Sie (nickt|zuckt|zählt|macht|sieht) |Ihre Lippen |Eine Münze |Hinter d|Der Wind |In der ersten |Jemand |Über dir |Im Teich |Weit hinten |Ein Papierboot |Drüben |An dieser Stelle ')
+ERZAEHLT = re.compile(r'„|(Er|Hedda|Marlies|Du) (?!sagst ja)|Sie (nickt|zuckt|zählt|macht|sieht) |Ihre Lippen |Eine Münze |Hinter d|Der Wind |In der ersten |Jemand |Über dir |Im Teich |Weit hinten |Ein Papierboot |Drüben |An dieser Stelle |Ole tritt |Im Eimer |Tilda prüft |Maike klebt |Über euch |Hinten auf der Bank ')
 
 
 def griffzeilen(k):
@@ -195,7 +195,7 @@ def griffzeilen(k):
                 if x.get('antwort'):
                     yield rede(x['antwort'])
                 if x.get('satz'):
-                    yield rede(x['satz'], True)
+                    yield rede(x['satz'], '“, sagt' not in x['satz'])
             if h.get('satz'):
                 yield rede(h['satz'])
         elif h.get('handgriff') in ('klopfen', 'sterne'):
@@ -950,6 +950,7 @@ def atemzug(dauer=0.4, samen=3):
 
 def atem(arbeit):
     """Setzt in alle Sätze mit [ATEM] die Pause samt Atemzug, nach `pruefen` und vor dem Packen. Wo das letzte Wort beginnt, hört das Ohr."""
+    import librosa
     import numpy as np
     import soundfile as sf
     from faster_whisper import WhisperModel
@@ -965,7 +966,7 @@ def atem(arbeit):
             continue
         ohr = ohr or WhisperModel('small', device='cpu', compute_type='int8', cpu_threads=2)
         x, _ = sf.read(roh / f'{k}_{beste[-1]}.wav')
-        worte = [w for a in ohr.transcribe(str(roh / f'{k}_{beste[-1]}.wav'), language=KURZ, word_timestamps=True, condition_on_previous_text=False)[0] for w in a.words]
+        worte = [w for a in ohr.transcribe(librosa.resample(x.astype('f4'), orig_sr=RATE, target_sr=16000), language=KURZ, word_timestamps=True, condition_on_previous_text=False)[0] for w in a.words]
         ab = worte[-len(s.split(ATEM)[-1].split())].start
         # Der leiseste Augenblick in der Nähe: Dort schneidet es, ohne dass es knackt.
         fenster = [(np.mean(x[i - 120:i + 120] ** 2), i) for i in range(max(240, int((ab - 0.11) * RATE)), min(len(x) - 240, int((ab + 0.07) * RATE)), 60)]
