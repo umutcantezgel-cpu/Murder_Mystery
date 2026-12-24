@@ -11,6 +11,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/app/router.dart';
+import 'package:mordakte/buero/seite.dart';
 import 'package:mordakte/detektei/akten.dart';
 import 'package:mordakte/detektei/detektei_seite.dart';
 import 'package:mordakte/ermittlung/kapitel.dart';
@@ -33,6 +34,13 @@ const _geraete = {
   'handy': (Size(440, 956), 2.5, 44.0, 22.0),
   'tablet': (Size(834, 1112), 2.1, 24.0, 20.0),
 };
+
+/// Das eingerichtete Büro: Möbel, Kachel, Farbe.
+const _buero = <(String, int, int, int)>[
+  ('laeufer', 5, 4, 2), ('laeufer', 6, 4, 2), ('laeufer', 5, 5, 2), ('laeufer', 6, 5, 2), //
+  ('klavier', 9, 1, 0), ('christbaum', 10, 6, 0), ('aquarium', 1, 5, 0), ('kamin', 1, 3, 0), ('sofa', 5, 4, 1), ('ohrensessel', 7, 5, 3), ('ruestung', 10, 3, 0),
+  ('stehlampe', 3, 6, 3), ('hundekorb', 8, 5, 0), ('fernrohr', 10, 5, 0), ('palme', 1, 6, 0), //
+];
 
 void main() {
   final nur = Platform.environment['NUR']?.split(',');
@@ -147,6 +155,32 @@ void main() {
       }
       k.setzeDetektiv(x, y, facing: 1.2);
       await w.laufe(const Duration(milliseconds: 800));
+    });
+    // Dein Büro am Abend: selbst eingerichtet, und es ist Besuch da.
+    motiv('buero', (w) async {
+      final kapitel = (await w.t.runAsync(Geschichte.laden))!.kapitel;
+      for (final k in kapitel) {
+        w.meta.schliesseErmittlung(k.id, sterne: 3, minuten: 60);
+      }
+      Future<BueroSeiteState> oeffne() async {
+        await w.t.pumpWidget(const SizedBox());
+        rootBundle.clear();
+        MordakteGame.debugInitialZoom = zoom * 1.3;
+        await w.zeige(BueroSeite(jetzt: DateTime(2027, 1, 14, 19)), dauer: 30);
+        return w.t.state(find.byType(BueroSeite));
+      }
+
+      final b = (await oeffne()).leben!.buero;
+      for (final id in const ['teppich_1', 'sofa_buero', 'dein_stuhl', 'dein_schreibtisch', 'sessel_buero', 'gummibaum']) {
+        final s = b.steht.where((s) => s.moebel.id == id).firstOrNull;
+        if (s != null) b.raeumeWeg(s);
+      }
+      for (final (id, x, y, farbe) in _buero) {
+        if (!b.stelle(b.katalog[id]!, x, y, farbe: farbe)) debugPrint('$id passt nicht auf $x/$y: ${b.einwand(b.katalog[id]!, x, y)}');
+      }
+      final seite = await oeffne();
+      seite.karte!.setzeDich(seite.leben!.buero.steht.firstWhere((s) => s.moebel.id == 'sofa'));
+      await w.laufe(const Duration(milliseconds: 1500));
     });
     motiv('rollen', (w) => w.abend(const PartyDev(fall: 'schlosskeller', rollen: 6, bis: PartyPhase.rollen, salz: 'store')));
     motiv('anklage', (w) => w.abend(const PartyDev(fall: 'nachtexpress', rollen: 6, bis: PartyPhase.anklage, salz: 'store')));
