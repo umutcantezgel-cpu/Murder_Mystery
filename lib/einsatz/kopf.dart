@@ -23,25 +23,35 @@ class Weltkopf extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final f = MFarben.von(context), breit = MRahmen.doppelseite(context);
+    // Neben den Knöpfen gehört jeder Klick der Welt: Der dunkle Streifen fängt nichts ab, und die
+    // Zeile ist nur so hoch wie ihr Inhalt.
     return Align(
       alignment: Alignment.topCenter,
-      child: DecoratedBox(
-        decoration: BoxDecoration(gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [f.grund.withValues(alpha: 0.72), f.grund.withValues(alpha: 0)])),
-        child: SafeArea(
-          bottom: false,
-          child: Padding(
-            padding: EdgeInsets.fromLTRB(breit ? 28 : MMass.s8, breit ? MMass.s20 : MMass.s8, breit ? 28 : MMass.s8, MMass.s24),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                KopfKnopf(icon: Icons.arrow_back_rounded, text: hinaus, onTap: onHinaus),
-                const SizedBox(width: MMass.s8),
-                Expanded(child: Align(alignment: Alignment.topLeft, child: zettel ?? const SizedBox.shrink())),
-                for (final w in rechts) Padding(padding: const EdgeInsets.only(left: MMass.s8), child: w),
-              ],
+      child: Stack(
+        children: [
+          Positioned.fill(
+            child: IgnorePointer(
+              child: DecoratedBox(
+                decoration: BoxDecoration(gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [f.grund.withValues(alpha: 0.72), f.grund.withValues(alpha: 0)])),
+              ),
             ),
           ),
-        ),
+          SafeArea(
+            bottom: false,
+            child: Padding(
+              padding: EdgeInsets.fromLTRB(breit ? 28 : MMass.s8, breit ? MMass.s20 : MMass.s8, breit ? 28 : MMass.s8, MMass.s24),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  KopfKnopf(icon: Icons.arrow_back_rounded, text: hinaus, onTap: onHinaus),
+                  const SizedBox(width: MMass.s8),
+                  Expanded(child: Align(alignment: Alignment.topLeft, heightFactor: 1, child: zettel ?? const SizedBox.shrink())),
+                  for (final w in rechts) Padding(padding: const EdgeInsets.only(left: MMass.s8), child: w),
+                ],
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }
