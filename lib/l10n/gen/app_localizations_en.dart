@@ -5655,7 +5655,7 @@ class LEn extends L {
 
   @override
   String get tipp_zuhoeren =>
-      'Everyone here tells their own version of the night. Not all of it is true. You can read every statement again later in your notebook.';
+      'Everyone here tells their own version of the night. Not all of it is true. If something sounds fishy, say: I don\'t believe that. In the end you\'ll find out if you were right.';
 
   @override
   String get tipp_fragen_titel => 'You ask the questions';
@@ -6368,6 +6368,42 @@ class LEn extends L {
 
   @override
   String get solo_notiert => 'For the notebook';
+
+  @override
+  String get solo_zweifeln => 'I don\'t believe that';
+
+  @override
+  String get solo_glauben => 'I do believe it after all';
+
+  @override
+  String get solo_zweifel_stempel => 'A fib?';
+
+  @override
+  String get flunkern_titel => 'Who was fibbing?';
+
+  @override
+  String flunkern_zahl(int n, int alle) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'You saw through $n of $alle fibs.',
+      zero: 'You didn\'t doubt any of the $alle fibs.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get flunkern_geheimnis =>
+      'Whoever got away with it keeps their secret. Next time you\'ll say: I don\'t believe that.';
+
+  @override
+  String get flunkern_durchschaut => 'caught out';
+
+  @override
+  String get flunkern_davongekommen => 'got away with it';
+
+  @override
+  String get flunkern_gestimmt => 'That was true';
 
   @override
   String get start_spielen => 'Play';

@@ -8,6 +8,7 @@ import '../../stil/stil.dart';
 import '../aufloesungsblatt.dart';
 import '../erzaehler_ausgabe.dart';
 import '../erzaehler_szene.dart';
+import '../flunkerprobe.dart';
 import '../gespraechsbuehne.dart';
 import '../gruppenfoto.dart';
 import '../party_stil.dart';
@@ -123,6 +124,7 @@ class _AufloesungBildschirmState extends State<AufloesungBildschirm> {
           if (s.nachspiel.isNotEmpty) _Nachspiel(sitzung: s, saetze: s.nachspiel),
           // Mit „Dein Moment“ steht das Protokoll der Nacht da.
           if (s.einflussAufloesung == null) ...[if (s.nachspiel.isNotEmpty) const SizedBox(height: MMass.s12), Spurenweg(key: const ValueKey('spurenweg'), sitzung: s)],
+          if (Flunkerprobe.gibtEs(s)) ...[const SizedBox(height: MMass.s12), Flunkerprobe(key: const ValueKey('flunkerprobe'), sitzung: s)],
           // „Dein Moment“ (Finale §3.10): Protokoll der Nacht, Sterne, Tipps, Tischbonus und Endwert.
           if (s.einflussAufloesung case final a?) ...[
             const SizedBox(height: MMass.s12),

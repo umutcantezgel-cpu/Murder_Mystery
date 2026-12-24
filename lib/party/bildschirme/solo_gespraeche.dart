@@ -4,6 +4,7 @@ import 'package:mordakte_core/runden.dart';
 import '../../stil/mappe/abend1_bausteine.dart';
 import '../../l10n/sprache.dart';
 import '../../stil/stil.dart';
+import '../../ui/widgets/portrait.dart';
 import '../aussage_stimme.dart';
 import '../ersthinweis.dart';
 import '../erzaehler_szene.dart';
@@ -88,6 +89,14 @@ class _SoloGespraecheBildschirmState extends State<SoloGespraecheBildschirm> {
       onTippen: gehoert,
       aktionen: [
         if (_nummer > 0) PartyKnopf(text: s.ui('ui.solo.vorheriges'), haupt: false, onPressed: () => setState(() => _nummer--)),
+        if (s.zweifelhaft(g))
+          PartyKnopf(
+            key: const ValueKey('solo-zweifeln'),
+            text: s.zweifelt(g.id) ? oberflaeche.solo_glauben : oberflaeche.solo_zweifeln,
+            haupt: false,
+            icon: s.zweifelt(g.id) ? Icons.undo_rounded : Icons.psychology_alt_rounded,
+            onPressed: () => s.zweifeln(g.id, an: !s.zweifelt(g.id)),
+          ),
         PartyKnopf(text: s.ui(_nummer + 1 < liste.length ? 'ui.solo.gehoert' : 'ui.allgemein.weiter'), onPressed: gehoert),
       ],
     );
@@ -178,8 +187,10 @@ class _GespraechsAnsichtState extends State<GespraechsAnsicht> {
         farbe: s.figurFarbe(g.rolle),
         partner: s.kanon.figur(g.anrede) == null ? null : s.figurAussehen(g.anrede),
         partnerFarbe: s.kanon.figur(g.anrede) == null ? null : s.figurFarbe(g.anrede),
-        stimmung: stimmungZu(g.text),
+        // Wer nicht geglaubt wird, zieht dasselbe Gesicht, ob es stimmt oder nicht.
+        stimmung: s.zweifelt(g.id) ? PortraitStimmung.aergerlich : stimmungZu(g.text),
         spricht: _spricht,
+        stempel: s.zweifelt(g.id) ? oberflaeche.solo_zweifel_stempel : null,
       ),
       text: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -265,6 +276,16 @@ class BotSprechblase extends StatelessWidget {
           MGanzeWorte(g.text, stil: MPapierSchrift.kursiv),
           for (final z in g.preisgaben)
             if (!schonGesagt(g.text, z.text)) Merksatz(z.text),
+          if (s.zweifelhaft(g)) ...[
+            const SizedBox(height: 4),
+            MSchalterZeile(
+              key: ValueKey('zweifel-${g.id}'),
+              text: oberflaeche.solo_zweifeln,
+              semantik: '${s.figurName(g.rolle)}, ${g.thema}: ${oberflaeche.solo_zweifeln}',
+              wert: s.zweifelt(g.id),
+              onChanged: (an) => s.zweifeln(g.id, an: an),
+            ),
+          ],
         ],
       ),
     );
