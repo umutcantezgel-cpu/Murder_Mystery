@@ -121,7 +121,7 @@ def mischen(arbeit, *nur):
     stimmen, folgen = lade()
     fertig = stimme.stand(arbeit)
     alle = json.loads(ZEITEN.read_text()) if ZEITEN.exists() else {}
-    klang = lambda name: lies(next(p for p in (KLANG / f'musik/{name}.ogg', KLANG / f'{name}.ogg') if p.exists()))
+    klang = lambda name: lies(next(p for o in ('musik', '.', 'nacht', 'stimme/schauplatz') if (p := KLANG / o / f'{name}.ogg').exists()))
     for f in folgen:
         if nur and str(f['nr']) not in nur:
             continue

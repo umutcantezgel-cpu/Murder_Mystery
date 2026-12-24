@@ -299,10 +299,6 @@ class _SendungSeiteState extends State<SendungSeite> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          if (jetzt != null) ...[
-            _Sagt(rede: jetzt, name: widget.programm.ensemble.stimmen[_f.stimme(jetzt.rolle)]!.name.text, groesse: breit ? 19 : 16.5, farbe: _tinte),
-            const SizedBox(height: 10),
-          ],
           Semantics(header: true, child: Text(_f.frage.text, style: s.ueberschrift.copyWith(fontSize: breit ? 32 : 24, height: 1.1, color: _rot))),
           const SizedBox(height: 10),
           Wrap(
@@ -310,6 +306,11 @@ class _SendungSeiteState extends State<SendungSeite> {
             runSpacing: 8,
             children: [for (final (id, name) in _f.verdacht) MKnopf(key: ValueKey('wer-$id'), text: name.text, onPressed: () => _r.waehle(id))],
           ),
+          // Unter den Namen, damit sie nicht wegrutschen, während jemand spricht.
+          if (jetzt != null) ...[
+            const SizedBox(height: 14),
+            _Sagt(rede: jetzt, name: widget.programm.ensemble.stimmen[_f.stimme(jetzt.rolle)]!.name.text, groesse: breit ? 19 : 16.5, farbe: _tinte),
+          ],
           const SizedBox(height: 16),
           _gehoert(context, breit, text),
         ],

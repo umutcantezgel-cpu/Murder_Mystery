@@ -194,7 +194,7 @@ class Regie extends ChangeNotifier {
   /// Vor der Sendung: Alle reden durcheinander, und man probiert die Dinge aus.
   Future<void> beginne() async {
     final l = ++_lauf;
-    _takt ??= Timer.periodic(const Duration(milliseconds: 60), (_) => _tick());
+    _uhrwerk();
     await _pause(700, l);
     if (await _spiele(folge.teil('vor'), l)) {
       bereit = true;
@@ -202,9 +202,12 @@ class Regie extends ChangeNotifier {
     }
   }
 
+  void _uhrwerk() => _takt ??= Timer.periodic(const Duration(milliseconds: 60), (_) => _tick());
+
   /// Das rote Licht geht an.
   Future<void> aufSendung() async {
     if (akt != Akt.vor) return;
+    _uhrwerk();
     final l = ++_lauf;
     sprecher.stopp();
     tisch.allesStill();
