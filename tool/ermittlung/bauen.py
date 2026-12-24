@@ -412,6 +412,10 @@ def lies(d, id_):
     if 'trocken' in k.worte:
         aus['wetter'] = False
     k.nimm(aus, 'braucht', 'nimmt', 'ende', 'tot')
+    if 'verborgen' in k.werte:
+        # `verborgen=barkasse:ereignis:zurueck`: Der Raum fehlt auf der Karte, bis das gilt.
+        raum, wenn = k.werte['verborgen'].split(':', 1)
+        aus['verborgen'] = {raum: liste(wenn)}
     for teil in ('vorspann', 'abspann'):
         if b := d.eins(teil):
             aus[teil] = b.zeilen()
@@ -777,6 +781,7 @@ def main():
         figuren = json.loads((ort / 'figuren.json').read_text(encoding='utf-8'))
         kennungen = {x['id'] for x in alle_figuren(figuren)}
         f = pruefe(k, orte, [x['rechteck'] for x in r['rooms']], dinge, kennungen, bleibende, id_ == nur)
+        f += [f'Raum „{x}“ gibt es nicht' for x in k.get('verborgen', {}) if x not in {y['id'] for y in r['rooms']}]
         ids = {x for x in texte(k) if re.fullmatch(r'[a-z0-9_:.=|!]+', x)}
         f += [f'Text „{t}“ sieht aus wie eine Kennung' for t in d.en if t in ids]
         for x in k.get('fakten', []):

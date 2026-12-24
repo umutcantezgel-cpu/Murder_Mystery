@@ -1,0 +1,4432 @@
+{
+ "format": "ermittlung/1",
+ "id": "geschichte_16",
+ "akte": "hafen",
+ "nr": 16,
+ "titel": "Der Frühzug",
+ "untertitel": "Bestellt ist ein Frühstück auf dem Wasser. Das Wasser ist da.",
+ "minuten": 100,
+ "start": "hallenmitte",
+ "zeit": "tag",
+ "wetter": false,
+ "braucht": [
+  "f_vierte13",
+  "b1_streifen"
+ ],
+ "nimmt": [
+  "f_frieda14",
+  "f_karte15"
+ ],
+ "ende": [
+  "ereignis:schluss16"
+ ],
+ "verborgen": {
+  "barkasse": [
+   "ereignis:zurueck16"
+  ]
+ },
+ "vorspann": [
+  "Um zwei Minuten vor sieben steht der Frühzug auf Gleis zwei, mit offenen Türen. So stand er schon einmal da, vor sechsundsechzig Jahren. Damals ist Marlies nicht eingestiegen.",
+  "Enzo steigt zuerst ein. Dann hält er ihr die Tür auf und sagt nichts. Marlies sieht die Stufe an, ziemlich lange. „Nun mach schon Platz“, sagt sie.",
+  "Der Schaffner locht eine Fahrkarte von neunzehnhunderteinundsechzig. Er macht es sehr langsam. So eine hatte er noch nie.",
+  "Ihr seid zu viert. Milo hat Ferien und darf mit. Seine Mutter hat ihm die Mütze gerade gerückt und nur einen Satz gesagt: „Nur nicht aufs Wasser.“",
+  "In deiner Tasche steckt ein grauer Umschlag. Walter hat ihn noch durchs Zugfenster gereicht. Buch fünfunddreißig, erste Zeile. Er ist für Marlies, und sie weiß es. „Erst am Wasser“, hat sie gesagt.",
+  "Jetzt ist es halb elf, und ihr seid am Hafen. Es riecht nach Fisch, nach Tee und nach nassem Seil. Bestellt ist ein Frühstück für zwei, auf einer Barkasse. Sie ist nur nicht da."
+ ],
+ "abspann": [
+  "Am Montag um acht kommt ein Frachter aus Valparaíso den Strom herauf. „Guten Morgen“, sagt eine Stimme über dem Wasser. „Schön, dass Sie da sind.“ Der Frachter tutet. Seit Samstag tun sie das alle.",
+  "Hein Kröger fährt jetzt jeden Samstag, wenn Arne nicht kann. Arne kann samstags nie. Es steht im Buch, und es ist unterschrieben.",
+  "Auf dem Drehstuhl am Fenster liegt ein Kissen. In einer Handtasche stecken zwei Fahrkarten. Rückfahrt, beide.",
+  "Und spät am Samstagabend steht Frau Brenner am Bahnsteig. Sie nimmt Milo die Mütze ab und riecht daran. Fisch, Tee und nasses Seil. „Warst du auf dem Wasser?“, fragt sie.",
+  "„Nein“, sagt Milo. „Ich hab’s doch versprochen. Aber die gibt es wirklich, Mama. Die ‚Frieda‘.“ Sie setzt ihm die Mütze wieder auf. Es dauert länger, als es müsste."
+ ],
+ "personen": {
+  "enzo": "am_fenster_halle",
+  "marlies": "auf_der_gruenen_bank",
+  "milo": "an_der_anzeige",
+  "arne": "am_wegweiser",
+  "tjark": "am_losen_tau",
+  "ohlsen": "an_der_pegeluhr",
+  "wiebke": "hinter_der_theke",
+  "rahimi": "am_teppichtisch",
+  "zoellner": "hinter_dem_zoll",
+  "kapitaenin": "am_grusspult"
+ },
+ "fakten": [
+  {
+   "id": "f_bestellt16",
+   "titel": "Ein Frühstück für zwei",
+   "text": "Enzo hat im Februar ein Frühstück auf der Barkasse „Frieda“ bestellt, heute um halb elf. Die Barkasse ist fort, und der gedeckte Tisch mit ihr. Enzo fragt vor allem nach dem linken Teller.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_zimmer16",
+   "titel": "„Blick aufs Wasser“",
+   "text": "Enzo sagt, Marlies hätte hinter dem Fenster mit den Fahnen gearbeitet und mit Blick aufs Wasser gewohnt. Dann hat er sehr schnell den Mund zugemacht. Er war noch nie in Hamburg.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_oben16",
+   "titel": "Marlies’ obere Hälfte",
+   "text": "Mit der Maschine geschrieben, unten glatt abgeschnitten. Mitten auf dem Blatt ist ein blasser brauner Ring, als hätte dort einmal etwas Heißes gestanden.",
+   "art": "schrift",
+   "zeilen": [
+    "An Fräulein M. Engel, Studio Tannenhöhe. Im März neunzehnhundertzweiundsechzig",
+    "Haben Sie Dank für Ihr Band.",
+    "Die Stelle als Ansagerin im Funkhaus ist leider schon vergeben.",
+    "Das tut uns leid."
+   ]
+  },
+  {
+   "id": "f_vonwem16",
+   "titel": "Buch fünfunddreißig, erste Zeile",
+   "text": "Marlies nimmt die untere Hälfte nicht an, bevor sie weiß, wer sie damals weggelassen haben wollte. Der Umschlag bleibt in deiner Tasche. Die vierte Spalte fehlt.",
+   "art": "schrift",
+   "zeilen": [
+    "Was: vier Zeilen, alle schön",
+    "Wem: Fräulein Engel",
+    "Wo: Tannenhöhe, Regal eins"
+   ]
+  },
+  {
+   "id": "f_winken16",
+   "titel": "Der Mann vor dem gedeckten Tisch",
+   "text": "Milo stand kurz nach zehn am Fenster der Wartehalle und hat dem Mann vor der „Frieda“ gewunken. Der hob die Hand. Dann nahm er sie wieder herunter und ging sehr schnell weg.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_arne_a16",
+   "titel": "„Nicht gestohlen. Nur weg.“",
+   "text": "Arne Harms fährt die „Frieda“. Um zehn stand er vor der Planke. Als sie ablegte, stand er beim Wegweiser. Gemeldet hat er es nicht.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_tjark16",
+   "titel": "„Die ganze Zeit bei meiner Leine“",
+   "text": "Tjark Ohlsen lernt auf der „Frieda“. Er blieb die ganze Zeit an derselben Stelle auf dem Ponton, beim Tau. Wer ihm gesagt hat, dass er loswerfen soll, sagt er nicht.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_ohlsen16",
+   "titel": "„Nur auf meine Füße“",
+   "text": "Gesche Ohlsen von der Hafenaufsicht stand um zehn beim Wegweiser. Dann ging sie die Brücke hinunter, und um halb elf las sie den Wasserstand ab. Was man ihr sagt, muss sie aufschreiben. Darum sagt ihr keiner etwas.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_pegel16",
+   "titel": "Die Pegeluhr",
+   "text": "Das Wasser kommt und geht zweimal am Tag und fällt dabei um fast vier Meter. Heute war Hochwasser um acht. Niedrigwasser ist um drei. Danach steigt es wieder.",
+   "art": "ding"
+  },
+  {
+   "id": "f_sechster16",
+   "titel": "Sechs am Tresen, fünf haben bezahlt",
+   "text": "Frau Tams hatte heute früh sechs Gäste. Dann waren es auf einmal nur noch fünf. Wer der sechste war, sagt sie nicht.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_teller16",
+   "titel": "Unter dem linken Teller",
+   "text": "Zum Frühstück gehört ein Umschlag. Enzo hat ihn mit der Post vorausgeschickt. Frau Tams hat ihn unter den linken Teller gelegt, wie es auf dem Zettel stand.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_tee16",
+   "titel": "Drei Gläser. Zwei.",
+   "text": "Herr Rahimi hat um zehn den Tee an Bord der „Frieda“ gebracht. Zehn Minuten später war er wieder auf dem Speicher. Er kann sich nicht entscheiden, ob es zwei oder drei Gläser waren.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_zoll16",
+   "titel": "Nummer vierhundertzwölf und Herr Pfennigsdorf",
+   "text": "Der Zöllner saß von zehn bis halb elf auf der Bank am Kai, zusammen mit einem Papagei. Die „Frieda“ fuhr „bis hinter die Speicher“. Der Papagei weiß angeblich zu viel.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_efua16",
+   "titel": "Ein Rücken am Steuer",
+   "text": "Frau Adomako hat die „Frieda“ kurz nach zehn verabschiedet. Am Steuer stand jemand, den sie kennt. „Rücken sage ich nicht durch“, sagt sie.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_tau16",
+   "titel": "Ablegen in Pantoffeln",
+   "text": "Das Tau ist fachgerecht losgeworfen. Daneben stehen eine halb volle Tasse mit einem blauen H und der Abdruck eines Pantoffels.",
+   "art": "ding"
+  },
+  {
+   "id": "f_fehlt16",
+   "titel": "In jeder Aussage fehlt derselbe",
+   "text": "Alle waren an Land, und trotzdem fuhr die „Frieda“. Den, der gefahren ist, hat dir niemand genannt. Es gibt ein H unter einer Tasse, ein drittes Glas Tee und den Abdruck von einem Pantoffel.",
+   "art": "gedanke"
+  },
+  {
+   "id": "f_koje16",
+   "titel": "Die mittlere Koje",
+   "text": "Hier wohnt Heinrich Kröger, genannt Hein. Er war vierzig Jahre lang Lotse. Seit elf Jahren darf er nicht mehr ans Steuer. Seine Schuhe stehen noch da.",
+   "art": "ding"
+  },
+  {
+   "id": "f_abend16",
+   "titel": "„Heute Abend um sechs“",
+   "text": "Eine Karte von Arne Harms. Der ganze Hafen war eingeweiht. Geplant war es für den Abend.",
+   "art": "schrift",
+   "zeilen": [
+    "Heute Abend um sechs, wenn Gesche ihr Buch zuklappt.",
+    "Einmal rundherum, und du fährst."
+   ]
+  },
+  {
+   "id": "f_papagei16",
+   "titel": "„Jetzt gleich, Hein. Frag nicht.“",
+   "text": "Der Papagei saß um zehn auf der Bank am Kai. Er hat gehört, wie Arne Harms einen Mann namens Hein losschickte. Und dass es eilig war.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_hein16",
+   "titel": "Hein Kröger ist gefahren",
+   "text": "Sein Patent ist erloschen. Wenn Frau Ohlsen davon hört, muss sie es aufschreiben. Dann verliert Arne sein Schiff und Hein seine Koje. Darum hat ihn jeder weggelassen.",
+   "art": "gedanke"
+  },
+  {
+   "id": "f_funk16",
+   "titel": "„Das war hier früher tiefer“",
+   "text": "Hein Kröger sitzt mit der „Frieda“ auf Grund. Er hört Krähen und riecht Kaffee. Bevor die Flut kommt, geht es nicht vor und nicht zurück.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_fleet16",
+   "titel": "Im Stillen Fleet",
+   "text": "Kaffee gibt es nur im Stillen Fleet. Es liegt gleich hinter dem Speicher. Früher war es dort tief, heute liegt dort Schlick.",
+   "art": "gedanke"
+  },
+  {
+   "id": "f_gefunden16",
+   "titel": "Das Frühstück im Stillen Fleet",
+   "text": "Die „Frieda“ sitzt ganz gerade im Schlick, zwischen zwei Speichern. Der Tisch steht noch. Hein Kröger bewacht ihn und hat nichts angerührt.",
+   "art": "ding"
+  },
+  {
+   "id": "f_karte16",
+   "titel": "Dieselbe Karte",
+   "text": "Die leere Karte an „Brenner“ kam von hier, aus diesem Ständer auf dem Kai. Frau Tams aus der Fischbude verkauft sie.",
+   "art": "ding",
+   "amRand": true
+  },
+  {
+   "id": "f_november16",
+   "titel": "Eine im Jahr, im November",
+   "text": "Frau Tams verkauft jedes Jahr eine von diesen Karten, immer an denselben Mann. Er steht dann eine halbe Stunde vor dem Briefkasten. Wer es ist, sagt sie nicht. Sie hat nur auf den Kai hinausgesehen.",
+   "art": "aussage",
+   "amRand": true
+  },
+  {
+   "id": "f_band16",
+   "titel": "Zweiundvierzig Jahre lang",
+   "text": "Fräulein Engel hat nie geantwortet. Also nahm man ihr Probeband. Es hat zweiundvierzig Jahre lang jedes Schiff begrüßt, bis Frau Adomako kam. Sie hat das Sprechen davon gelernt.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_schiffsbuch16",
+   "titel": "Schiffsbuch, März neunzehnhundertzweiundsechzig",
+   "text": "Eine Eintragung in blauer Tinte, zwischen einem Bananenschiff und einem Eisbrecher.",
+   "art": "schrift",
+   "zeilen": [
+    "Band von Fräulein Engel, Tannenhöhe. Zweimal gehört, dann noch einmal. Die wollen wir.",
+    "Angebot ist hinaus: die Stelle ab April, dazu das Zimmer mit Blick aufs Wasser.",
+    "Fräulein Engel antwortet nicht.",
+    "Wir nehmen so lange das Band. Der Stuhl bleibt frei."
+   ]
+  },
+  {
+   "id": "f_enzo16",
+   "titel": "Enzo kennt die untere Hälfte",
+   "text": "Von dem Zimmer konnte nur wissen, wer den ganzen Brief gelesen hat, bevor er geschnitten wurde. Das war im März vor fünfundsechzig Jahren. Damals fuhr Enzo die Post zur Tannenhöhe hinauf.",
+   "art": "gedanke"
+  },
+  {
+   "id": "f_arne16",
+   "titel": "„Das sage ich nicht“",
+   "text": "Arne Harms hat Hein Kröger losgeschickt, weil er auf einmal selbst nicht mehr fahren konnte. Kurz davor hatte er am Fenster der Halle einen Jungen mit einer Mütze gesehen. Den Grund sagt er nicht. Er sagt aber, dass er ihn nicht sagt.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "f_gestand16",
+   "titel": "„Alles, was schön ist“",
+   "text": "Enzo hat den Brief aus Hamburg vor seine Lampe gehalten und gelesen. Dann bat er Hedda, alles Schöne wegzulassen. Marlies sollte nicht fortgehen, und er wollte sie trösten. Sie kam danach nie wieder zur Tannenhöhe hinauf. Der abgetrennte Streifen liegt unter dem linken Teller.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_zeichen16",
+   "titel": "Erst Licht, dann Ansage",
+   "text": "Brennt im Fenster der Begrüßungsstation ein Licht, dann weiß der Lotse, dass die nächste Ansage ihm gilt. Die Lampe dort ist seit elf Jahren kaputt. Antworten kann Hein nur mit der Bordlampe.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_tafel16",
+   "titel": "Kurz und lang",
+   "text": "Lichtzeichen für Lotsen. Die häufigsten Buchstaben.",
+   "art": "schrift",
+   "zeilen": [
+    "E: kurz. I: kurz, kurz. S: kurz, kurz, kurz.",
+    "T: lang. M: lang, lang. O: lang, lang, lang.",
+    "N: lang, kurz. A: kurz, lang. D: lang, kurz, kurz.",
+    "G: lang, lang, kurz. K: lang, kurz, lang. R: kurz, lang, kurz."
+   ]
+  },
+  {
+   "id": "f_fahrkarte16",
+   "titel": "Eine Fahrkarte, spät gelocht",
+   "text": "Aus fester brauner Pappe. Das Loch darin ist von heute.",
+   "art": "schrift",
+   "zeilen": [
+    "Frühzug, Gleis zwei. Einfache Fahrt nach Hamburg",
+    "Gültig am sechsundzwanzigsten Januar neunzehnhunderteinundsechzig",
+    "Umtausch ausgeschlossen"
+   ]
+  },
+  {
+   "id": "f_lampe16",
+   "titel": "Enzos Nummer vier",
+   "text": "Ein kleiner Scheinwerfer aus schwarzem Blech mit einer weißen Vier. Vorn sitzt ein Ring aus Messing. Er ist genauso groß wie der braune Ring auf Marlies’ oberer Hälfte.",
+   "art": "ding"
+  },
+  {
+   "id": "f_moin16",
+   "titel": "Die erste Antwort",
+   "text": "Hein Kröger hat Marlies geantwortet, mit der Bordlampe der „Frieda“. Es ist die erste Antwort, seit es die Station gibt. Sie besteht aus vier Buchstaben.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_streifen16",
+   "titel": "Der Streifen unter dem linken Teller",
+   "text": "Die vierte Spalte aus Buch fünfunddreißig, erste Zeile. Enzo hatte sie fünfundsechzig Jahre lang in seiner Werkzeugkiste.",
+   "art": "schrift",
+   "bleibt": true,
+   "zeilen": [
+    "Von wem: Enzo Rinaldi, Beleuchter. Er fährt die Post und hat sehr kalte Hände.",
+    "Was soll weg: „Alles, was schön ist.“"
+   ]
+  },
+  {
+   "id": "f_brief16",
+   "titel": "Der ganze Brief",
+   "text": "Zwei Hälften aus demselben Bogen, zum ersten Mal nebeneinander. März neunzehnhundertzweiundsechzig, an Fräulein M. Engel.",
+   "art": "schrift",
+   "bleibt": true,
+   "zeilen": [
+    "Die Stelle als Ansagerin im Funkhaus ist leider schon vergeben. Das tut uns leid.",
+    "Aber am Hafen suchen wir eine Stimme, die jedes Schiff begrüßt. Jeden Tag und jedes.",
+    "Wir haben Ihr Band zweimal gehört, dann noch einmal. Wir wollen Sie.",
+    "Im April können Sie anfangen. Dazu gehört ein Zimmer mit Blick aufs Wasser.",
+    "Sagen Sie nur Ja."
+   ]
+  },
+  {
+   "id": "f_post16",
+   "titel": "„Auf Post“",
+   "text": "Vor zwölf Jahren saß Arne Harms auf der Bank am Kai und wartete auf einen Brief. Er kam nicht. Hein hat ihm dann das Fahren beigebracht.",
+   "art": "aussage",
+   "amRand": true
+  },
+  {
+   "id": "f_muetze16",
+   "titel": "Eine geliehene Mütze",
+   "text": "Arne Harms hat Milos Mütze einmal jemandem geliehen, als es windig war. Er will sie nicht zurück. Er wollte nur wissen, ob sie warm genug ist.",
+   "art": "aussage",
+   "bleibt": true
+  }
+ ],
+ "stellen": [
+  {
+   "id": "tau16",
+   "ort": "poller_6",
+   "titel": "Der Poller mit dem losen Tau",
+   "text": [
+    "Hier lag sie. Das Wasser ist an dieser Stelle noch ein bisschen glatter als sonst."
+   ],
+   "wenn": [
+    "f_bestellt16"
+   ],
+   "handgriffe": [
+    {
+     "id": "ansehen16",
+     "text": "Dich hinhocken und genau hinsehen",
+     "zeilen": [],
+     "raetsel": "r_tau16"
+    }
+   ]
+  },
+  {
+   "id": "planke16",
+   "ort": "an_der_laufplanke",
+   "titel": "Wo die Planke aufhört",
+   "text": [
+    "Von hier sieht man alles: den Wegweiser, die Bank, die Brücke. Und viel Wasser, wo eigentlich ein Frühstück sein sollte."
+   ],
+   "wenn": [
+    "f_arne_a16",
+    "f_tjark16",
+    "f_ohlsen16",
+    "f_zoll16",
+    "f_tee16"
+   ],
+   "handgriffe": [
+    {
+     "id": "nachstellen16",
+     "text": "Nachstellen, wer wann wo war",
+     "zeilen": [],
+     "raetsel": "r_zehn16"
+    }
+   ]
+  },
+  {
+   "id": "koje16",
+   "ort": "koje_2",
+   "titel": "Die Koje in der Mitte",
+   "text": [
+    "Die beiden anderen sind glatt wie Papier. In dieser hier hat heute Nacht jemand geschlafen. Die Decke ist gehäkelt, aus lauter blauen Resten."
+   ],
+   "wenn": [
+    "ereignis:sechs16"
+   ],
+   "handgriffe": [
+    {
+     "id": "nachsehen16",
+     "text": "Unter die Decke sehen",
+     "zeilen": [],
+     "raetsel": "r_koje16"
+    }
+   ]
+  },
+  {
+   "id": "papagei16",
+   "ort": "beschlagnahmt",
+   "titel": "Nummer vierhundertzwölf",
+   "text": [
+    "Er sitzt zwischen einer Kuckucksuhr und einem Koffer voll Lakritz. An seinem Fuß hängt ein Schild: „Papagei, ohne Papiere. Bitte nicht zitieren.“"
+   ],
+   "wenn": [
+    "ereignis:sechs16",
+    "f_zoll16"
+   ],
+   "handgriffe": [
+    {
+     "id": "zucker16",
+     "text": "Ihm ein Stück Zucker hinhalten",
+     "zeilen": [],
+     "raetsel": "r_papagei16"
+    }
+   ]
+  },
+  {
+   "id": "funk16",
+   "ort": "lotsenfunk",
+   "titel": "Das Funkgerät der Lotsen",
+   "text": [
+    "Es ist älter als Tjark und größer als sein Seesack. Darüber hängt ein Schild: „Hier hört Gesche nicht mit. Glauben wir.“"
+   ],
+   "wenn": [
+    "f_hein16"
+   ],
+   "handgriffe": [
+    {
+     "id": "drehen16",
+     "text": "Am großen Knopf drehen",
+     "zeilen": [],
+     "raetsel": "r_funk16"
+    }
+   ]
+  },
+  {
+   "id": "karte16",
+   "ort": "flusskarte",
+   "titel": "Der Fluss aus Papier",
+   "text": [
+    "Hinter den Speichern gehen vier schmale Wasserwege ab. Man nennt sie Fleete. Vier Generationen von Lotsen haben etwas an den Rand geschrieben."
+   ],
+   "wenn": [
+    "f_funk16"
+   ],
+   "handgriffe": [
+    {
+     "id": "suchen16",
+     "text": "Die Randbemerkungen vergleichen",
+     "zeilen": [],
+     "raetsel": "r_fleet16"
+    }
+   ]
+  },
+  {
+   "id": "luke16",
+   "ort": "luke",
+   "titel": "Die große Klappe im Giebel",
+   "text": [
+    "Herr Rahimi sieht dich kommen. Er stellt die Kanne ab, schiebt den Riegel zurück und reicht dir ein Fernrohr. Du hast noch kein Wort gesagt."
+   ],
+   "wenn": [
+    "f_fleet16"
+   ],
+   "handgriffe": [
+    {
+     "id": "schauen16",
+     "text": "Durch das Fernrohr sehen",
+     "zeilen": [],
+     "raetsel": "r_rohr16"
+    }
+   ]
+  },
+  {
+   "id": "karten16",
+   "ort": "an_den_postkarten",
+   "titel": "Der Ständer mit den Postkarten",
+   "text": [
+    "Er quietscht beim Drehen. Dreißigmal der Hafen. Auf einer Karte steht schon alles vorgedruckt: „Mir geht es gut. Hier ist es windig.“ Die ist für Leute, die nicht gern schreiben."
+   ],
+   "wenn": [
+    "ereignis:sechs16"
+   ],
+   "handgriffe": [
+    {
+     "id": "morgen16",
+     "text": "Eine Karte kennst du. Nimm sie heraus.",
+     "zeilen": [
+      "Kräne, Möwen, ein Hafen am Morgen. Genau diese lag im März in einer Zelle in der Brückenstraße, ohne ein einziges Wort. Es steckt nur noch eine davon im Ständer. Sie ist ein wenig ausgeblichen."
+     ],
+     "gibt": [
+      "f_karte16"
+     ],
+     "wenn": [
+      "f_karte15"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bandgeraet16",
+   "ort": "bandgeraet",
+   "titel": "Das Tonbandgerät",
+   "text": [
+    "Auf der Schachtel steht mit Tinte: „Probe. Zweimal gehört. Dann noch einmal.“ Das Band ist so oft gelaufen, dass es an den Rändern hell geworden ist."
+   ],
+   "wenn": [
+    "ereignis:stimme16"
+   ],
+   "handgriffe": [
+    {
+     "id": "abspielen16",
+     "text": "Das Band einlegen",
+     "zeilen": [],
+     "raetsel": "r_band16"
+    }
+   ]
+  },
+  {
+   "id": "schiffsbuch16",
+   "ort": "schiffsbuch",
+   "titel": "Das alte Schiffsbuch",
+   "text": [
+    "Neunzehnhundertzweiundsechzig. Vorn steht jedes Schiff, das den Strom heraufkam. Ganz rechts ist eine schmale Spalte. „Antwort.“ Sie ist leer."
+   ],
+   "wenn": [
+    "raetsel:r_band16"
+   ],
+   "handgriffe": [
+    {
+     "id": "blaettern16",
+     "text": "Den März aufschlagen",
+     "zeilen": [
+      "Du liest es allein. Marlies hört sich noch einmal das Band an. Dann klappst du das Buch wieder zu. Das hier steht in ihrem Umschlag, und dort soll sie es lesen."
+     ],
+     "gibt": [
+      "f_schiffsbuch16"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bank16",
+   "ort": "hallenbank_4",
+   "titel": "Die Bank am Fenster",
+   "text": [
+    "Enzo hat die Mütze neben sich gelegt. Da, wo sie liegt, ist noch Platz."
+   ],
+   "wenn": [
+    "ereignis:niedrig16"
+   ],
+   "handgriffe": [
+    {
+     "id": "setzen16",
+     "text": "Dich neben ihn setzen",
+     "zeilen": [],
+     "raetsel": "r_enzo16"
+    }
+   ]
+  },
+  {
+   "id": "tafel16",
+   "ort": "kartenrohre",
+   "titel": "Eine Tafel an der Wand",
+   "text": [
+    "Sie hängt schief über den Kartenrollen. Unten hat Tjark mit Bleistift dazugeschrieben: „Kann ich. Fast.“"
+   ],
+   "wenn": [
+    "ereignis:niedrig16"
+   ],
+   "handgriffe": [
+    {
+     "id": "abschreiben16",
+     "text": "Die Zeichen abschreiben",
+     "zeilen": [
+      "Du schreibst die häufigsten ab. Mehr passen nicht auf die Rückseite der Fahrkarte."
+     ],
+     "gibt": [
+      "f_tafel16"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "koffer16",
+   "ort": "hallenkoffer",
+   "titel": "Marlies’ Schrankkoffer",
+   "text": [
+    "Er ist so groß wie eine Telefonzelle und liegt auf der Seite. „Oben“ steht an drei verschiedenen Stellen."
+   ],
+   "wenn": [
+    "m_lampe16"
+   ],
+   "handgriffe": [
+    {
+     "id": "zahl16",
+     "text": "Das Zahlenschloss",
+     "zeilen": [],
+     "raetsel": "r_koffer16"
+    }
+   ]
+  },
+  {
+   "id": "blinker16",
+   "ort": "blinker",
+   "titel": "Der Scheinwerfer für Lichtsignale",
+   "text": [
+    "Die Birne ist schwarz. Eine Spinne hat darin eine sehr ordentliche Wohnung. Daneben ist noch ein Haken frei."
+   ],
+   "wenn": [
+    "f_zeichen16",
+    "!ereignis:licht16"
+   ],
+   "handgriffe": [
+    {
+     "id": "aufhaengen16",
+     "text": "Die Nummer vier an den Haken hängen",
+     "zeilen": [
+      "Sie passt, als hätte der Haken auf sie gewartet. Du steckst den Stecker ein. Es wird so hell, dass die Spinne umzieht."
+     ],
+     "gibt": [
+      "m_licht16"
+     ],
+     "wenn": [
+      "f_lampe16"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pult16",
+   "ort": "grusspult",
+   "titel": "Papier und Bleistift",
+   "text": [
+    "„Sagen Sie mir, was er wissen muss“, sagt Marlies. „Ich sage es dann so, dass es keiner merkt. Das kann ich. Ich habe dreißig Jahre lang das Wetter vorgelesen, und niemand hat gemerkt, wie es mir ging.“"
+   ],
+   "wenn": [
+    "m_stuhl16",
+    "!ereignis:ansage16"
+   ],
+   "handgriffe": [
+    {
+     "id": "schreiben16",
+     "text": "Die Ansage aufschreiben",
+     "zeilen": [],
+     "raetsel": "r_gruss16"
+    }
+   ]
+  },
+  {
+   "id": "fenster16",
+   "ort": "blinker",
+   "titel": "Das Licht zwischen den Speichern",
+   "text": [
+    "Es ist klein und gelb und sehr aufgeregt."
+   ],
+   "wenn": [
+    "ereignis:ansage16"
+   ],
+   "handgriffe": [
+    {
+     "id": "lesen16",
+     "text": "Mitlesen",
+     "zeilen": [],
+     "raetsel": "r_moin16"
+    }
+   ]
+  },
+  {
+   "id": "warten16",
+   "ort": "an_der_pegeluhr",
+   "titel": "Die Pegeluhr",
+   "text": [
+    "Der Zeiger steht ganz unten. Wenn man sehr genau hinsieht, zittert er."
+   ],
+   "wenn": [
+    "ereignis:antwort16"
+   ],
+   "handgriffe": [
+    {
+     "id": "flut16",
+     "text": "Auf die Flut warten",
+     "zeilen": [
+      "Du setzt dich auf die Bank. Tjark setzt sich dazu, dann Herr Rahimi mit der Kanne, dann Frau Tams mit etwas Warmem in Papier. Keiner sagt, worauf er wartet. Der Ponton hebt sich, einen Finger breit, dann noch einen."
+     ],
+     "gibt": [
+      "m_flut16"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tisch16",
+   "ort": "fruehstueck",
+   "titel": "Der gedeckte Tisch",
+   "text": [
+    "Weiße Decke, zwei Teller, drei Gläser. In der Mitte steht ein einzelnes Ei. Marlies sitzt links."
+   ],
+   "wenn": [
+    "ereignis:buch16"
+   ],
+   "handgriffe": [
+    {
+     "id": "geben16",
+     "text": "Ihr den Umschlag geben",
+     "zeilen": [
+      "„Von wem?“, fragt Marlies. Diesmal nimmt sie ihn trotzdem."
+     ],
+     "gibt": [
+      "m_geben16"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kaibank16",
+   "ort": "kaibank_2",
+   "titel": "Die Bank am Kai",
+   "text": [
+    "Zwei sitzen darauf und haben einen Platz zwischen sich frei gelassen. In der Mitte liegen ein dickes Tau und eine dünne Schnur."
+   ],
+   "wenn": [
+    "ereignis:brief16"
+   ],
+   "handgriffe": [
+    {
+     "id": "leise16",
+     "text": "Stehen bleiben und nichts sagen",
+     "zeilen": [
+      "Sie haben dich nicht gehört. Du bleibst hinter den Kisten stehen."
+     ],
+     "gibt": [
+      "m_leise16"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "weg16",
+   "ort": "kaibriefkasten",
+   "titel": "Der Briefkasten am Kai",
+   "text": [
+    "Hier geht es zum Bahnhof. Auf dem Kasten steht: „Leerung täglich. Auch bei Wind.“ Davor ist das Pflaster ein wenig ausgetreten, als hätte da oft jemand gestanden."
+   ],
+   "wenn": [
+    "ereignis:knoten16"
+   ],
+   "handgriffe": [
+    {
+     "id": "gehen16",
+     "text": "Zum Bahnhof gehen",
+     "zeilen": [
+      "Du drehst dich noch einmal um. Alle sind mitgekommen."
+     ],
+     "gibt": [
+      "m_gehen16"
+     ]
+    }
+   ]
+  }
+ ],
+ "gespraeche": [
+  {
+   "person": "enzo",
+   "gruss": [
+    "Enzo hat die Nase fast an der Scheibe. In der einen Hand hält er seine Mütze, in der anderen eine Quittung.",
+    {
+     "wer": "enzo",
+     "text": "„Frieda“, steht hier. Halb elf, Frühstück für zwei, auf dem Wasser. Bezahlt hab ich im Februar. Und jetzt guck."
+    }
+   ],
+   "themen": [
+    {
+     "id": "enzo_weg_e16",
+     "frage": "Was soll ich sehen?",
+     "zeilen": [
+      {
+       "wer": "enzo",
+       "text": "Nichts. Das ist es ja. Da ist der Ponton, da ist das Tau, und dann kommt Wasser. Die ganze Barkasse ist weg. Mitsamt dem Frühstück."
+      },
+      {
+       "wer": "enzo",
+       "text": "Siehst du vielleicht irgendwo den Tisch? Oder die Teller? Es sind zwei. Auf den linken kommt es an."
+      },
+      {
+       "wer": "ich",
+       "text": "Warum auf den linken?"
+      },
+      {
+       "wer": "enzo",
+       "text": "Nur so. Da sitzt sie."
+      }
+     ],
+     "gibt": [
+      "f_bestellt16"
+     ]
+    },
+    {
+     "id": "enzo_hamburg_e16",
+     "frage": "Warst du schon einmal in Hamburg?",
+     "zeilen": [
+      {
+       "wer": "enzo",
+       "text": "Nie. Ich bin ja nie weiter gekommen als bis zur Talstation. Aber vorgestellt hab ich es mir. Da drüben hätte sie gesessen, hinter dem Fenster mit den Fahnen. Und gewohnt hätte sie mit Blick aufs Wasser."
+      },
+      "Er macht den Mund zu. Er sieht aus wie jemand, dem eine Glühbirne heruntergefallen ist.",
+      {
+       "wer": "enzo",
+       "text": "Sagt man doch so. Blick aufs Wasser."
+      }
+     ],
+     "gibt": [
+      "f_zimmer16"
+     ]
+    },
+    {
+     "id": "enzo_wahl_e16",
+     "frage": "Warum gerade die „Frieda“?",
+     "zeilen": [
+      {
+       "wer": "enzo",
+       "text": "Auf dem Zettel standen zwölf. Milo hat gesagt: Nimm die. Mehr war da nicht."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "enzo",
+     "text": "Im Theater wusste man wenigstens, wer das Licht ausgemacht hat."
+    },
+    {
+     "wer": "enzo",
+     "text": "Sag Marlies, es verspätet sich. Das ist nicht gelogen. Hoffe ich."
+    }
+   ],
+   "wenn": [
+    "!ereignis:sechs16"
+   ]
+  },
+  {
+   "person": "marlies",
+   "gruss": [
+    "Marlies sitzt sehr gerade auf der grünen Bank. Neben ihr steht die Handtasche, hinter ihr der Schrankkoffer. Sie sieht aus, als warte sie auf ein Stichwort.",
+    {
+     "wer": "marlies",
+     "text": "Sagen Sie mir nicht, wie spät es ist. Ich bin sechsundsechzig Jahre zu spät. Da kommt es auf zehn Minuten nicht an."
+    }
+   ],
+   "themen": [
+    {
+     "id": "marlies_umschlag_m16",
+     "frage": "Ich habe etwas für Sie. Aus Buch fünfunddreißig.",
+     "zeilen": [
+      {
+       "wer": "marlies",
+       "text": "Ich weiß. Ich habe die Liste ja geschrieben. Erste Zeile: Engel. Ich habe es ganz klein geschrieben, damit niemand fragt. Es hat auch niemand gefragt. Das hat mich dann geärgert."
+      },
+      "Sie macht die Handtasche auf und holt ein Blatt heraus. Es ist vom vielen Falten weich geworden. Unten ist es sehr gerade abgeschnitten.",
+      {
+       "wer": "marlies",
+       "text": "Das ist die obere Hälfte. Ich habe immer gedacht, es ist der ganze Brief. Ich habe mich nur gewundert, dass keiner unterschrieben hat. Ich fand das unhöflich. Fünfundsechzig Jahre lang."
+      }
+     ],
+     "gibt": [
+      "f_oben16"
+     ]
+    },
+    {
+     "id": "marlies_wem_m16",
+     "frage": "Hier ist die untere Hälfte.",
+     "zeilen": [
+      "Marlies streckt die Hand aus. Dann legt sie die Hand wieder auf die Handtasche.",
+      {
+       "wer": "marlies",
+       "text": "Erst will ich wissen, von wem."
+      },
+      {
+       "wer": "ich",
+       "text": "Von der Stelle in Hamburg, nehme ich an."
+      },
+      {
+       "wer": "marlies",
+       "text": "Ich meine nicht, wer geschrieben hat. Ich meine, wer gestrichen hat. Jemand wollte einmal, dass ich nur das hier lese. Den möchte ich kennen. Sonst lese ich den ganzen Brief und denke dabei nur an ihn."
+      }
+     ],
+     "gibt": [
+      "f_vonwem16"
+     ],
+     "wenn": [
+      "f_oben16"
+     ]
+    },
+    {
+     "id": "marlies_band_m16",
+     "frage": "Was für ein Band haben Sie damals geschickt?",
+     "zeilen": [
+      {
+       "wer": "marlies",
+       "text": "Ein Probeband. Das war im Winter, nachdem der Zug ohne mich gefahren war. Ich dachte: Ich selbst traue mich nicht hin, also schicke ich meine Stimme voraus. Eine Stimme braucht keinen Koffer."
+      },
+      {
+       "wer": "marlies",
+       "text": "Und dann kam das da. Leider schon vergeben. Ich habe noch dreißig Jahre gesendet, immer von zu Hause aus. Aber gefragt habe ich nie wieder irgendwo."
+      }
+     ],
+     "wenn": [
+      "f_oben16"
+     ]
+    },
+    {
+     "id": "marlies_koffer_m16",
+     "frage": "Was ist in dem großen Koffer?",
+     "zeilen": [
+      {
+       "wer": "marlies",
+       "text": "Alles von Liste drei. „Auf keinen Fall ohne.“ Wir haben ihn gestern vorausgeschickt. Und einiges von Liste eins. Falls ich mich irre."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "marlies",
+     "text": "Das Frühstück verspätet sich, sagt Enzo. Enzo sagt so etwas sonst nie so leise."
+    },
+    {
+     "wer": "marlies",
+     "text": "Fragen Sie, wer hier zuständig ist. Und dann fragen Sie den daneben."
+    }
+   ],
+   "wenn": [
+    "!ereignis:stimme16"
+   ]
+  },
+  {
+   "person": "milo",
+   "gruss": [
+    "Milo steht unter der Anzeigetafel. Immer wenn sie umblättert, klappert sie, und er duckt sich. Er trägt die alte Mütze.",
+    {
+     "wer": "milo",
+     "text": "Buenos Aires! Die haben hier ein Schiff nach Buenos Aires! Um halb zwei! Ich geh nur gucken. Ich hab’s Mama versprochen. Nur nicht aufs Wasser."
+    }
+   ],
+   "themen": [
+    {
+     "id": "milo_winken16",
+     "frage": "Hast du die Barkasse noch gesehen?",
+     "zeilen": [
+      {
+       "wer": "milo",
+       "text": "Klar! Gleich als wir ankamen. Ich stand da am Fenster, und du hast die Fahrkarten gesucht. Auf dem Schiff war ein Tisch mit einer weißen Decke. Und davor stand ein Mann und hat gewartet. Dem hab ich gewunken."
+      },
+      {
+       "wer": "ich",
+       "text": "Und dann?"
+      },
+      {
+       "wer": "milo",
+       "text": "Er hat die Hand gehoben. So. Und dann hat er sie wieder runtergenommen und ist weggegangen. Ganz schnell. Und dann musste ich Koffer zählen."
+      }
+     ],
+     "gibt": [
+      "f_winken16"
+     ]
+    },
+    {
+     "id": "milo_muetze_m16",
+     "frage": "Und warum sollte Enzo gerade die „Frieda“ nehmen?",
+     "zeilen": [
+      {
+       "wer": "milo",
+       "text": "Weil das in meiner Mütze steht! Innen! Ich wollte gucken, ob es die in echt gibt."
+      },
+      {
+       "wer": "milo",
+       "text": "Mama hab ich nur gesagt: irgendeine Barkasse. Wie sie heißt, hab ich weggelassen. Sie hat so geguckt."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "milo",
+     "text": "Das weiß ich nicht. Aber in Buenos Aires ist es jetzt noch früh."
+    }
+   ],
+   "wenn": [
+    "!ereignis:sechs16"
+   ]
+  },
+  {
+   "person": "arne",
+   "gruss": [
+    "Ein Mann in einer blauen Jacke steht beim Wegweiser und rollt eine Schnur auf, die schon aufgerollt ist. Auf der Jacke steht „Frieda“. Eine Mütze trägt er nicht.",
+    {
+     "wer": "arne",
+     "text": "Moin."
+    }
+   ],
+   "themen": [
+    {
+     "id": "arne_wo_a16",
+     "frage": "Wo ist Ihre Barkasse, Herr Harms?",
+     "zeilen": [
+      {
+       "wer": "arne",
+       "text": "Weg."
+      },
+      {
+       "wer": "ich",
+       "text": "Das haben wir gesehen."
+      },
+      {
+       "wer": "arne",
+       "text": "Gestohlen ist sie nicht. Nur weg. Um zehn stand ich noch vor der Planke. Als sie ablegte, stand ich hier beim Wegweiser. Mehr kann ich Ihnen nicht sagen."
+      },
+      {
+       "wer": "ich",
+       "text": "Können Sie nicht, oder wollen Sie nicht?"
+      },
+      "Er rollt die Schnur wieder ab.",
+      {
+       "wer": "arne",
+       "text": "Das Geld kriegen die Herrschaften zurück. Heute noch."
+      }
+     ],
+     "gibt": [
+      "f_arne_a16"
+     ]
+    },
+    {
+     "id": "arne_melden_a16",
+     "frage": "Haben Sie es gemeldet?",
+     "zeilen": [
+      {
+       "wer": "arne",
+       "text": "Nein."
+      },
+      {
+       "wer": "ich",
+       "text": "Ihr ganzes Schiff ist fort, und Sie melden es nicht?"
+      },
+      {
+       "wer": "arne",
+       "text": "So was findet sich wieder an. Ist ja kein Regenschirm."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "arne",
+     "text": "Dazu kann ich nichts sagen."
+    },
+    {
+     "wer": "arne",
+     "text": "Zieht es drinnen in der Halle? Am Fenster zieht es nämlich. Da sollte keiner so lange stehen."
+    }
+   ],
+   "wenn": [
+    "!ereignis:sechs16"
+   ]
+  },
+  {
+   "person": "tjark",
+   "gruss": [
+    "Ein Junge mit zu langen Ärmeln hockt neben dem Poller. Vor ihm liegt ein Tau. Es liegt sehr ordentlich.",
+    {
+     "wer": "tjark",
+     "text": "Moin."
+    },
+    {
+     "wer": "ich",
+     "text": "Guten Morgen."
+    },
+    {
+     "wer": "tjark",
+     "text": "Nee. Moin. Das sagt man den ganzen Tag. Das reicht hier für alles."
+    }
+   ],
+   "themen": [
+    {
+     "id": "tjark_tau_t16",
+     "frage": "Hast du die „Frieda“ losgemacht?",
+     "zeilen": [
+      {
+       "wer": "tjark",
+       "text": "Ich war die ganze Zeit bei meiner Leine. Ich lerne das hier. Elf Knoten kann ich schon."
+      },
+      {
+       "wer": "ich",
+       "text": "Und wer hat gesagt, dass du loswerfen sollst?"
+      },
+      "Er macht einen Knoten in seinen Ärmel.",
+      {
+       "wer": "tjark",
+       "text": "Das sag ich nicht. Also, ich sag nicht, dass ich es nicht sag. Ich sag nur nichts."
+      }
+     ],
+     "gibt": [
+      "f_tjark16"
+     ]
+    },
+    {
+     "id": "tjark_knoten_t16",
+     "frage": "Und welchen Knoten kannst du noch nicht?",
+     "zeilen": [
+      {
+       "wer": "tjark",
+       "text": "Den zwölften. Den kann hier nur Arne. Damit kriegt man zwei Enden zusammen, die nicht zusammenpassen. Ein dickes und ein dünnes. Er sagt, er zeigt ihn mir, wenn er ihn selber wieder kann."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "tjark",
+     "text": "Fragen Sie lieber Oma. Nee. Fragen Sie Oma lieber nicht."
+    },
+    {
+     "wer": "tjark",
+     "text": "Moin."
+    }
+   ],
+   "wenn": [
+    "!ereignis:sechs16"
+   ]
+  },
+  {
+   "person": "ohlsen",
+   "gruss": [
+    "Eine Frau in einem Mantel mit blanken Knöpfen hält ein dickes Buch unter dem Arm. Darauf steht: „Vorkommnisse“.",
+    {
+     "wer": "ohlsen",
+     "text": "Hafenaufsicht. Bevor Sie etwas sagen: Überlegen Sie es sich gut."
+    }
+   ],
+   "themen": [
+    {
+     "id": "ohlsen_buch_o16",
+     "frage": "Warum soll ich es mir überlegen?",
+     "zeilen": [
+      {
+       "wer": "ohlsen",
+       "text": "Weil ich alles aufschreiben muss, was man mir sagt. Und was im Buch steht, das hat Folgen. Also sagt mir keiner etwas. Ich bin die am schlechtesten unterrichtete Frau im ganzen Hafen."
+      },
+      {
+       "wer": "ich",
+       "text": "Stört Sie das?"
+      },
+      {
+       "wer": "ohlsen",
+       "text": "Ich habe sehr nette Kollegen."
+      }
+     ]
+    },
+    {
+     "id": "ohlsen_zehn_o16",
+     "frage": "Wo waren Sie, als die „Frieda“ ablegte?",
+     "zeilen": [
+      {
+       "wer": "ohlsen",
+       "text": "Um zehn bin ich oben beim Wegweiser losgegangen. Dann die Brücke hinunter zum Ponton, Schritt für Schritt. Um halb elf lese ich den Wasserstand ab. Ich habe dabei immer nur auf meine Füße gesehen."
+      },
+      {
+       "wer": "ich",
+       "text": "Sie haben nichts gehört?"
+      },
+      {
+       "wer": "ohlsen",
+       "text": "Ich habe gehört, dass ich nichts gesehen habe."
+      }
+     ],
+     "gibt": [
+      "f_ohlsen16"
+     ]
+    },
+    {
+     "id": "ohlsen_wasser_o16",
+     "frage": "Was zeigt die Uhr da?",
+     "zeilen": [
+      {
+       "wer": "ohlsen",
+       "text": "Das Wasser. Zweimal am Tag kommt es, zweimal geht es. Fast vier Meter! Um acht war es am höchsten. Um drei ist es am niedrigsten. Dann überlegt es sich das wieder."
+      }
+     ],
+     "gibt": [
+      "f_pegel16"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "ohlsen",
+     "text": "Sagen Sie mir das nicht. Bitte. Die Seite von heute ist noch so schön leer."
+    }
+   ],
+   "wenn": [
+    "!ereignis:sechs16"
+   ]
+  },
+  {
+   "person": "wiebke",
+   "gruss": [
+    "Über der Theke hängt ein Schild: „Fragen Sie nicht. Es ist Hering.“ Dahinter wendet eine große Frau neun Fische auf einmal.",
+    {
+     "wer": "wiebke",
+     "text": "Erst essen, dann fragen."
+    }
+   ],
+   "themen": [
+    {
+     "id": "wiebke_tresen16",
+     "frage": "Wer war heute früh schon hier?",
+     "zeilen": [
+      {
+       "wer": "wiebke",
+       "text": "Alle. Um vier mach ich auf. Sechs saßen am Tresen, fünf haben bezahlt."
+      },
+      {
+       "wer": "ich",
+       "text": "Und der sechste?"
+      },
+      "Sie dreht einen Fisch um, den sie gerade erst umgedreht hat.",
+      {
+       "wer": "wiebke",
+       "text": "Hab ich sechs gesagt? Dann waren es fünf."
+      }
+     ],
+     "gibt": [
+      "f_sechster16"
+     ]
+    },
+    {
+     "id": "wiebke_korb16",
+     "frage": "Haben Sie das Frühstück für die „Frieda“ gemacht?",
+     "zeilen": [
+      {
+       "wer": "wiebke",
+       "text": "Zwei Eier, weich. Brötchen, Butter, Erdbeermarmelade. Um Viertel vor zehn hab ich es an Bord getragen. Und unter den linken Teller kam der Umschlag. Der war mit der Post gekommen, mit einem Zettel dran. „Bitte unter den linken. Nicht verwechseln.“"
+      }
+     ],
+     "gibt": [
+      "f_teller16"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "wiebke",
+     "text": "Das weiß ich nicht. Und wenn ich es wüsste, wär es Hering."
+    }
+   ],
+   "wenn": [
+    "!ereignis:sechs16"
+   ]
+  },
+  {
+   "person": "rahimi",
+   "gruss": [
+    "Zwischen zwei Teppichstapeln steht ein kleiner Tisch mit einer Kanne. Der Mann dahinter schenkt dir ein, bevor du etwas gesagt hast.",
+    {
+     "wer": "rahimi",
+     "text": "Setzen Sie sich. Nicht auf den da, der ist verkauft. Auf den anderen. Er fliegt nicht, aber er ist warm."
+    }
+   ],
+   "themen": [
+    {
+     "id": "rahimi_tee_r16",
+     "frage": "Waren Sie heute auch an Bord der „Frieda“?",
+     "zeilen": [
+      {
+       "wer": "rahimi",
+       "text": "Um zehn habe ich den Tee gebracht. Und einen Teppich unter den Tisch, damit die Dame keine kalten Füße bekommt. Zehn Minuten später war ich wieder hier oben."
+      },
+      {
+       "wer": "ich",
+       "text": "Tee für zwei."
+      },
+      {
+       "wer": "rahimi",
+       "text": "Drei Gläser. Zwei! Zwei Gläser."
+      },
+      {
+       "wer": "ich",
+       "text": "Drei oder zwei?"
+      },
+      {
+       "wer": "rahimi",
+       "text": "Ich verkaufe Teppiche. Zählen ist etwas anderes."
+      }
+     ],
+     "gibt": [
+      "f_tee16"
+     ]
+    },
+    {
+     "id": "rahimi_alte16",
+     "frage": "Wie lange sind Sie schon hier oben?",
+     "zeilen": [
+      {
+       "wer": "rahimi",
+       "text": "Neunzehn Jahre. Am ersten Tag hatte ich vierzig Teppiche und keinen Stuhl. Da kam ein alter Mann die Stiege herauf und brachte mir seinen. Er hat gesagt: „Auf dem Wasser sagt man du.“ Dabei waren wir auf dem Dachboden."
+      },
+      {
+       "wer": "ich",
+       "text": "Wer war der Mann?"
+      },
+      {
+       "wer": "rahimi",
+       "text": "Trinken Sie. Er wird kalt."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "rahimi",
+     "text": "Trinken Sie erst. Danach schmeckt die Antwort besser."
+    }
+   ],
+   "wenn": [
+    "!ereignis:sechs16"
+   ]
+  },
+  {
+   "person": "zoellner",
+   "gruss": [
+    "Neun Stempel, ein Schalter und ein Mann, der so gerade sitzt, als hätte er sich selbst gestempelt. Auf dem Regal hinter ihm steht ein ausgestopfter Papagei.",
+    {
+     "wer": "zoellner",
+     "text": "Haben Sie etwas zu verzollen?"
+    },
+    {
+     "wer": "ich",
+     "text": "Eine Frage."
+    },
+    {
+     "wer": "zoellner",
+     "text": "Fragen sind frei."
+    }
+   ],
+   "themen": [
+    {
+     "id": "zoellner_bank_z16",
+     "frage": "Wo waren Sie heute um zehn?",
+     "zeilen": [
+      {
+       "wer": "zoellner",
+       "text": "Von zehn bis halb elf sitzen wir auf der Bank am Kai. Nummer vierhundertzwölf und ich. Frische Luft, täglich. So steht es in der Verordnung für lebende Waren."
+      },
+      {
+       "wer": "ich",
+       "text": "Wer ist Nummer vierhundertzwölf?"
+      },
+      "Auf dem Regal macht der ausgestopfte Papagei ein Auge auf.",
+      {
+       "wer": "zoellner",
+       "text": "Er ist nicht ausgestopft. Er tut nur so. Er weiß zu viel."
+      }
+     ],
+     "gibt": [
+      "f_zoll16"
+     ]
+    },
+    {
+     "id": "zoellner_gesehen_z16",
+     "frage": "Und was haben Sie von der Bank aus gesehen?",
+     "zeilen": [
+      {
+       "wer": "zoellner",
+       "text": "Ich bin für Waren zuständig. Eine Barkasse ist erst eine Ware, wenn man sie ausführt."
+      },
+      {
+       "wer": "ich",
+       "text": "Sie ist ausgeführt worden."
+      },
+      {
+       "wer": "zoellner",
+       "text": "Bis hinter die Speicher. Das gilt nicht als Ausland."
+      },
+      "Er merkt, was er gesagt hat, und stempelt vorsichtshalber ein leeres Blatt."
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "zoellner",
+     "text": "Dafür brauche ich ein Formular. Und das Formular habe ich beschlagnahmt."
+    }
+   ],
+   "wenn": [
+    "!ereignis:sechs16"
+   ]
+  },
+  {
+   "person": "kapitaenin",
+   "gruss": [
+    "Am Fenster steht eine Frau in einer Kapitänsjacke und spricht in ein Mikrofon. Hinter ihr steht ein Drehstuhl. Sie benutzt ihn nicht.",
+    {
+     "wer": "kapitaenin",
+     "text": "Wir begrüßen die „Esperanza“ aus Montevideo. Schön, dass Sie da sind. Kommen Sie gut hinein."
+    },
+    "Draußen zieht ein Frachter vorbei, so lang wie eine Straße. Er antwortet nicht."
+   ],
+   "themen": [
+    {
+     "id": "kapitaenin_fahrt_k16",
+     "frage": "Haben Sie die „Frieda“ auslaufen sehen?",
+     "zeilen": [
+      {
+       "wer": "kapitaenin",
+       "text": "Kurz nach zehn. Ich verabschiede jedes Schiff, auch die kleinen. „Auf Wiedersehen, ‚Frieda‘, und gute Reise.“"
+      },
+      {
+       "wer": "ich",
+       "text": "Wer stand am Steuer?"
+      },
+      {
+       "wer": "kapitaenin",
+       "text": "Ich habe einen Rücken gesehen. Ich kenne ihn. Aber Rücken sage ich nicht durch."
+      }
+     ],
+     "gibt": [
+      "f_efua16"
+     ]
+    },
+    {
+     "id": "kapitaenin_antwort_k16",
+     "frage": "Antwortet Ihnen nie jemand?",
+     "zeilen": [
+      {
+       "wer": "kapitaenin",
+       "text": "In dreiundzwanzig Jahren kein einziges Schiff. Die haben es eilig, und wir sind nur ein Fenster. Im Buch gibt es eine Spalte dafür. „Antwort.“ Sie ist leer, von der ersten Seite an."
+      },
+      {
+       "wer": "ich",
+       "text": "Und Sie begrüßen sie trotzdem."
+      },
+      {
+       "wer": "kapitaenin",
+       "text": "Man sagt ja nicht Guten Morgen, damit jemand Danke sagt."
+      }
+     ]
+    },
+    {
+     "id": "kapitaenin_stuhl_k16",
+     "frage": "Warum setzen Sie sich nicht?",
+     "zeilen": [
+      {
+       "wer": "kapitaenin",
+       "text": "Der Stuhl bleibt frei. Das hat mir mein Vorgänger gesagt, und dem hat es seiner gesagt. Für wen, steht im alten Buch. Ich habe nie nachgesehen. Es ist ja nicht mein Name."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "kapitaenin",
+     "text": "Einen Augenblick. Da kommt ein Schlepper. Auch Schlepper haben Gefühle."
+    }
+   ],
+   "wenn": [
+    "!ereignis:stimme16"
+   ]
+  },
+  {
+   "person": "wiebke",
+   "gruss": [
+    "Frau Tams hat einen Kuchen aus dem Ofen geholt. Auf dem Kuchen steht eine Acht. Als sie dich sieht, stellt sie einen Topfdeckel darüber."
+   ],
+   "themen": [
+    {
+     "id": "wiebke_kuchen_w16",
+     "frage": "Für wen ist der Kuchen?",
+     "zeilen": [
+      {
+       "wer": "wiebke",
+       "text": "Hering."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_hein16"
+     ],
+     "zeilen": [
+      {
+       "wer": "wiebke",
+       "text": "Den Namen haben Sie nicht von mir. Schreiben Sie das auf. Nein. Schreiben Sie das nicht auf."
+      },
+      {
+       "wer": "wiebke",
+       "text": "Seit elf Jahren trinkt er morgens seinen Kaffee und sieht den Schiffen nach. Er sagt nie etwas. Er nickt nur, wenn eins gut anlegt."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "f_gefunden16"
+     ],
+     "zeilen": [
+      {
+       "wer": "wiebke",
+       "text": "Er hat nicht mal ein Ei gegessen? Der Mann hat seit vier Uhr nichts im Magen als Kaffee!"
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "f_karte16"
+     ],
+     "zeilen": [
+      "Sie putzt sich die Hände ab, bevor sie die Karte nimmt.",
+      {
+       "wer": "wiebke",
+       "text": "Von der hier verkauf ich eine im Jahr. Im November. Immer demselben. Dann steht er eine halbe Stunde vor dem Briefkasten und guckt wie einer, der ins kalte Wasser soll."
+      },
+      {
+       "wer": "ich",
+       "text": "Wer?"
+      },
+      "Sie sieht durch die halbe Tür auf den Kai hinaus. Dann gibt sie dir die Karte zurück.",
+      {
+       "wer": "wiebke",
+       "text": "Hering."
+      }
+     ],
+     "gibt": [
+      "f_november16"
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "wiebke",
+     "text": "Fragen Sie den Hering."
+    }
+   ],
+   "wenn": [
+    "ereignis:sechs16",
+    "!ereignis:zurueck16"
+   ],
+   "id": "wiebke#2"
+  },
+  {
+   "person": "rahimi",
+   "gruss": [
+    "Herr Rahimi hat ein drittes Glas auf den Tisch gestellt. Es ist leer. Er tut so, als wäre es für dich."
+   ],
+   "themen": [],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_hein16"
+     ],
+     "zeilen": [
+      {
+       "wer": "rahimi",
+       "text": "Ja. Das ist der Mann mit dem Stuhl. Ich sitze immer noch darauf. Wollen Sie wissen, warum ich Ihnen nichts gesagt habe?"
+      },
+      {
+       "wer": "ich",
+       "text": "Ich glaube, ich weiß es."
+      },
+      {
+       "wer": "rahimi",
+       "text": "Dann trinken wir darauf. Mit Tee kann man das."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "f_oben16"
+     ],
+     "zeilen": [
+      "Er hält das Blatt gegen das Licht der Klappe, wie einen Teppich.",
+      {
+       "wer": "rahimi",
+       "text": "Dieser Ring ist nicht von einer Tasse. Eine Tasse macht den Rand dunkel und die Mitte hell. Hier ist die Mitte am dunkelsten. Das war etwas sehr Helles, und es war sehr nah."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "rahimi",
+     "text": "Schön. Aber es ist kein Teppich."
+    }
+   ],
+   "wenn": [
+    "ereignis:sechs16",
+    "!ereignis:zurueck16"
+   ],
+   "id": "rahimi#2"
+  },
+  {
+   "person": "zoellner",
+   "gruss": [
+    {
+     "wer": "zoellner",
+     "text": "Falls der Papagei etwas gesagt haben sollte: Er ist keine zulässige Quelle."
+    }
+   ],
+   "themen": [
+    {
+     "id": "zoellner_papagei_z16",
+     "frage": "Warum haben Sie ihn beschlagnahmt?",
+     "zeilen": [
+      {
+       "wer": "zoellner",
+       "text": "Er kam vor sechs Jahren auf einem Bananenschiff und hatte keine Papiere. Ich schreibe jeden Monat, dass man ihn abholen soll. Ich vergesse nur jeden Monat, den Brief einzuwerfen."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_hein16"
+     ],
+     "zeilen": [
+      {
+       "wer": "zoellner",
+       "text": "Diesen Namen kann ich nicht bestätigen. Dafür gibt es kein Feld."
+      },
+      "Der Papagei beugt sich vor. „Von mir aus“, sagt er."
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "zoellner",
+     "text": "Zollfrei."
+    }
+   ],
+   "wenn": [
+    "ereignis:sechs16",
+    "!ereignis:zurueck16"
+   ],
+   "id": "zoellner#2"
+  },
+  {
+   "person": "tjark",
+   "gruss": [
+    "Tjark hat inzwischen sieben Knoten in seinem linken Ärmel."
+   ],
+   "themen": [],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_hein16"
+     ],
+     "zeilen": [
+      {
+       "wer": "tjark",
+       "text": "Ich hab nichts gesagt! Das müssen Sie Oma sagen. Nee! Bloß nicht!"
+      },
+      {
+       "wer": "tjark",
+       "text": "Der hat gestrahlt. In Pantoffeln! Er hat gesagt: „Leinen los, mein Junge.“ Das hat er seit elf Jahren nicht mehr gesagt. Da konnte ich doch nicht fragen, ob er darf."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "f_abend16"
+     ],
+     "zeilen": [
+      {
+       "wer": "tjark",
+       "text": "Ja, um sechs! So war das abgemacht. Und dann kam Arne auf einmal angerannt. Arne rennt nie."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "tjark",
+     "text": "Moin."
+    }
+   ],
+   "wenn": [
+    "ereignis:sechs16",
+    "!ereignis:niedrig16"
+   ],
+   "id": "tjark#2"
+  },
+  {
+   "person": "ohlsen",
+   "gruss": [
+    "Frau Ohlsen sieht dich an. Sie sieht, dass du etwas weißt. Sie hält sich vorsorglich das Buch vors Gesicht."
+   ],
+   "themen": [
+    {
+     "id": "ohlsen_alles_o16",
+     "frage": "Sie wissen längst Bescheid, oder?",
+     "zeilen": [
+      {
+       "wer": "ohlsen",
+       "text": "Ich weiß, was in meinem Buch steht. Und da steht heute: „Schönes Wetter.“"
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_hein16"
+     ],
+     "zeilen": [
+      {
+       "wer": "ohlsen",
+       "text": "Halt! Nicht vorlesen. Ich bin gerade gar nicht da."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "ohlsen",
+     "text": "Schönes Wetter."
+    }
+   ],
+   "wenn": [
+    "ereignis:sechs16",
+    "!ereignis:niedrig16"
+   ],
+   "id": "ohlsen#2"
+  },
+  {
+   "person": "milo",
+   "gruss": [
+    "Milo hat auf dem Kai mit Kreide einen Strich gezogen. Er steht genau dahinter.",
+    {
+     "wer": "milo",
+     "text": "Ab hier ist Hamburg fest. Ich hab’s getestet."
+    }
+   ],
+   "themen": [
+    {
+     "id": "milo_guckt_m16",
+     "frage": "Ist dir sonst noch etwas aufgefallen?",
+     "zeilen": [
+      {
+       "wer": "milo",
+       "text": "Der Mann mit der Jacke guckt immer weg, wenn ich gucke. Und wenn ich weggucke, guckt er. Hab ich was im Gesicht?"
+      },
+      {
+       "wer": "ich",
+       "text": "Nein. Alles in Ordnung mit deinem Gesicht."
+      },
+      {
+       "wer": "milo",
+       "text": "Vielleicht ist er schüchtern. Bei uns in der Klasse ist auch so einer."
+      }
+     ],
+     "gibt": [
+      "m_guckt16"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_hein16"
+     ],
+     "zeilen": [
+      {
+       "wer": "milo",
+       "text": "Achtundachtzig, und dann in Pantoffeln! Wenn ich mal so alt bin, mach ich das auch."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "f_gefunden16"
+     ],
+     "zeilen": [
+      {
+       "wer": "milo",
+       "text": "Der sitzt da im Matsch und passt auf fremde Eier auf? Den müssen wir da rausholen!"
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "milo",
+     "text": "Moin. Tjark sagt, das reicht hier für alles."
+    }
+   ],
+   "wenn": [
+    "ereignis:sechs16",
+    "!ereignis:brief16"
+   ],
+   "id": "milo#2"
+  },
+  {
+   "person": "enzo",
+   "gruss": [
+    "Enzo steht immer noch am Fenster. Er hat die Quittung so oft gefaltet, dass sie nicht mehr kleiner wird."
+   ],
+   "themen": [],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_gefunden16"
+     ],
+     "zeilen": [
+      {
+       "wer": "enzo",
+       "text": "Und die Teller? Beide? Und da hat keiner was angefasst?"
+      },
+      "Er atmet auf. Dann sieht er aus, als hätte er lieber nicht aufgeatmet."
+     ]
+    },
+    {
+     "fakt": [
+      "f_teller16"
+     ],
+     "zeilen": [
+      {
+       "wer": "enzo",
+       "text": "Das ist nur ein Gruß. Ein kleiner. Der hat Zeit."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "enzo",
+     "text": "Frag mich lieber was mit Licht."
+    }
+   ],
+   "wenn": [
+    "ereignis:sechs16",
+    "!ereignis:niedrig16"
+   ],
+   "id": "enzo#2"
+  },
+  {
+   "person": "kapitaenin",
+   "gruss": [
+    "Frau Adomako sieht Marlies an, wie man ein Schiff ansieht, auf das man lange gewartet hat."
+   ],
+   "themen": [
+    {
+     "id": "kapitaenin_lehrerin16",
+     "frage": "Seit wann lief dieses Band?",
+     "zeilen": [
+      {
+       "wer": "kapitaenin",
+       "text": "Seit neunzehnhundertzweiundsechzig. Jeden Tag, bei jedem Schiff. Als ich anfing, war es die einzige Kollegin. Ich habe nachts damit geübt. Ich habe sogar das Luftholen gelernt."
+      },
+      {
+       "wer": "marlies",
+       "text": "Ich habe zweiundvierzig Jahre lang Schiffe begrüßt?"
+      },
+      {
+       "wer": "kapitaenin",
+       "text": "Ungefähr vierhunderttausend."
+      },
+      "Marlies setzt die Brille ab, putzt sie und setzt sie wieder auf. Dann putzt sie sie noch einmal.",
+      {
+       "wer": "marlies",
+       "text": "Das hätte man mir sagen können."
+      }
+     ],
+     "wenn": [
+      "raetsel:r_band16"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_hein16"
+     ],
+     "zeilen": [
+      {
+       "wer": "kapitaenin",
+       "text": "Jetzt haben Sie es gesagt. Ich habe nur einen Rücken gesehen."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "kapitaenin",
+     "text": "Entschuldigen Sie. Ich höre gerade noch dem Band nach."
+    }
+   ],
+   "wenn": [
+    "ereignis:stimme16",
+    "!ereignis:niedrig16"
+   ],
+   "id": "kapitaenin#2"
+  },
+  {
+   "person": "marlies",
+   "gruss": [
+    "Marlies steht am Fenster mit den Fahnen. Sie sieht auf den Strom hinaus und bewegt die Lippen."
+   ],
+   "themen": [
+    {
+     "id": "marlies_seltsam_m16",
+     "frage": "Woran denken Sie?",
+     "zeilen": [
+      {
+       "wer": "marlies",
+       "text": "„Leider schon vergeben“, hat man mir geschrieben. Und dann nehmen sie das Band und spielen es zweiundvierzig Jahre lang. Das passt nicht zusammen. Da fehlt doch etwas."
+      },
+      {
+       "wer": "ich",
+       "text": "Es steckt in meiner Tasche."
+      },
+      {
+       "wer": "marlies",
+       "text": "Ich weiß. Finden Sie mir den Namen dazu."
+      }
+     ],
+     "wenn": [
+      "raetsel:r_band16"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_hein16"
+     ],
+     "zeilen": [
+      {
+       "wer": "marlies",
+       "text": "Wenn ihn alle weglassen, dann heben wir ihn jedenfalls auf."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "marlies",
+     "text": "Später. Ich höre mich gerade."
+    }
+   ],
+   "wenn": [
+    "ereignis:stimme16",
+    "!ereignis:niedrig16"
+   ],
+   "id": "marlies#2"
+  },
+  {
+   "person": "arne",
+   "gruss": [
+    "Arne Harms sieht auf das Wasser, obwohl dort nichts mehr ist. Die Schnur in seiner Hand hat inzwischen einen Knoten, der nicht wieder aufgeht."
+   ],
+   "themen": [
+    {
+     "id": "arne_knoten_a16",
+     "frage": "Tjark sagt, Sie können einen zwölften Knoten.",
+     "zeilen": [
+      {
+       "wer": "arne",
+       "text": "Konnte ich mal. Man braucht zwei Enden dafür. Ein Ende allein, das ist nur Schnur."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_gefunden16"
+     ],
+     "zeilen": [
+      {
+       "wer": "arne",
+       "text": "Sitzt er gerade?"
+      },
+      {
+       "wer": "ich",
+       "text": "Ganz gerade. Es ist nicht einmal eine Tasse umgefallen."
+      },
+      {
+       "wer": "arne",
+       "text": "Das kann keiner außer ihm. Auf Grund laufen und nichts verschütten."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "arne",
+     "text": "Weiß ich nicht. Und das stimmt sogar."
+    }
+   ],
+   "wenn": [
+    "ereignis:sechs16",
+    "!ereignis:niedrig16"
+   ],
+   "id": "arne#2"
+  },
+  {
+   "person": "arne",
+   "gruss": [
+    "Arne Harms hat gehört, was am Ponton gesprochen wurde. Auf dem Wasser hört man alles."
+   ],
+   "themen": [
+    {
+     "id": "arne_zeichen_a16",
+     "frage": "Wie bekommt man Hein dazu, dass er hinhört?",
+     "zeilen": [
+      {
+       "wer": "arne",
+       "text": "Licht. Früher war das so: Erst Licht im Fenster der Station, dann die Ansage. Dann wusste der Lotse, das gilt ihm. Da guckt er heute noch hin. Jeden Tag. Er denkt, das merkt keiner."
+      },
+      {
+       "wer": "ich",
+       "text": "Und die Lampe?"
+      },
+      {
+       "wer": "arne",
+       "text": "Durchgebrannt. In dem Jahr, als sein Patent ablief. Es hat keiner eine neue Birne gekauft. Wozu auch."
+      },
+      {
+       "wer": "ich",
+       "text": "Und wie antwortet er?"
+      },
+      {
+       "wer": "arne",
+       "text": "Mit der Bordlampe. Kurz und lang. Die Tafel dazu hängt bei uns in der Lotsenstube, für Tjark."
+      }
+     ],
+     "gibt": [
+      "f_zeichen16"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_arne16"
+     ],
+     "zeilen": [
+      {
+       "wer": "arne",
+       "text": "Dass ich es nicht sage, steht jetzt in Ihrem Notizbuch? Das ist mehr, als ich in zwölf Jahren zustande gebracht hab."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "arne",
+     "text": "Um halb sechs. Wenn er dann nicht kommt, fahr ich mit dem Ruderboot."
+    }
+   ],
+   "wenn": [
+    "ereignis:niedrig16",
+    "!ereignis:zurueck16"
+   ],
+   "id": "arne#3"
+  },
+  {
+   "person": "enzo",
+   "gruss": [
+    "Enzo sieht aus wie jemand, der etwas Schweres abgestellt hat und jetzt nicht weiß, wohin mit den Armen."
+   ],
+   "themen": [
+    {
+     "id": "enzo_lampe_e16",
+     "frage": "Ich brauche ein Licht, das man bis ins Stille Fleet sieht.",
+     "zeilen": [
+      "Enzo steht auf. Er ist auf einmal zwanzig Jahre jünger.",
+      {
+       "wer": "enzo",
+       "text": "Licht? Ich hab Licht! Es ist im Schrankkoffer, zwischen ihren Winterkleidern. Meine Nummer vier. Ich hab sie gestern hineingeschmuggelt. Ich wollte ihr zeigen, womit ich es gemacht hab. Damit sie es nicht glauben muss, sondern sehen kann."
+      },
+      {
+       "wer": "ich",
+       "text": "Und die Zahl am Schloss?"
+      },
+      {
+       "wer": "enzo",
+       "text": "Die weiß nur Marlies. Frag du. Ich kann ihr gerade nicht in die Brille gucken."
+      }
+     ],
+     "gibt": [
+      "m_lampe16"
+     ],
+     "wenn": [
+      "f_zeichen16",
+      "raetsel:r_enzo16"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "enzo",
+     "text": "Mach du. Ich halte solange die Bank fest."
+    }
+   ],
+   "wenn": [
+    "ereignis:niedrig16",
+    "!ereignis:licht16"
+   ],
+   "id": "enzo#3"
+  },
+  {
+   "person": "marlies",
+   "gruss": [
+    "Marlies steht bei den Schallplatten und liest die Namen der Länder. Sie liest sie leise vor, mit Atempausen."
+   ],
+   "themen": [
+    {
+     "id": "marlies_schloss_m16",
+     "frage": "Ich muss an Ihren Schrankkoffer. Wie heißt die Zahl?",
+     "zeilen": [
+      {
+       "wer": "marlies",
+       "text": "Die habe ich aufgeschrieben, damit ich sie nicht vergesse. Der Zettel ist im Koffer."
+      },
+      "Ihr seht euch an. Sie macht die Handtasche auf und legt die gelochte Fahrkarte auf den Tisch.",
+      {
+       "wer": "marlies",
+       "text": "Es ist ein Datum. Erst der Tag, dann der Monat. Ich dachte, den Tag vergesse ich nie. Und dann habe ich ihn vorsichtshalber eingeschlossen."
+      }
+     ],
+     "gibt": [
+      "f_fahrkarte16"
+     ],
+     "wenn": [
+      "m_lampe16"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "marlies",
+     "text": "Haben Sie den Namen? Nein. Sagen Sie nichts. Sie haben ihn. Ich sehe es an Ihrem Kragen."
+    }
+   ],
+   "wenn": [
+    "ereignis:niedrig16",
+    "!ereignis:licht16"
+   ],
+   "id": "marlies#3"
+  },
+  {
+   "person": "marlies",
+   "gruss": [
+    "Marlies hat Eigelb am Kinn und bemerkt es nicht. Enzo hat es bemerkt und sagt nichts."
+   ],
+   "themen": [
+    {
+     "id": "marlies_und_m16",
+     "frage": "Sind Sie ihm böse?",
+     "zeilen": [
+      {
+       "wer": "marlies",
+       "text": "Sehr. Ich habe mir vorgenommen, bis zum Marmeladenbrot böse zu sein. Dann muss ich neu überlegen."
+      }
+     ]
+    },
+    {
+     "id": "marlies_bleiben_m16",
+     "frage": "Und was machen Sie jetzt mit dem Ja?",
+     "zeilen": [
+      {
+       "wer": "marlies",
+       "text": "Ich habe eine Stelle ab April. Heute ist der dritte. Ich bin also beinahe pünktlich."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "marlies",
+     "text": "Essen Sie ein Brötchen. Sie haben den ganzen Tag gefragt, da wird man hungrig."
+    }
+   ],
+   "wenn": [
+    "ereignis:brief16",
+    "!ereignis:schluss16"
+   ],
+   "id": "marlies#4"
+  },
+  {
+   "person": "enzo",
+   "gruss": [
+    "Enzo sieht seine Hälfte vom Ei an, als wäre sie aus Glas.",
+    {
+     "wer": "enzo",
+     "text": "Jeden Tag. Weißt du, wie viele Briefe das gewesen wären?"
+    }
+   ],
+   "themen": [
+    {
+     "id": "enzo_viele_e16",
+     "frage": "Fang doch jetzt damit an.",
+     "zeilen": [
+      {
+       "wer": "enzo",
+       "text": "Womit denn?"
+      },
+      {
+       "wer": "ich",
+       "text": "Mit den Briefen."
+      },
+      {
+       "wer": "enzo",
+       "text": "Sie sitzt mir doch gegenüber!"
+      },
+      "Er überlegt. Dann holt er die Quittung aus der Tasche, faltet sie auf und dreht sie um. Die Rückseite ist leer."
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "enzo",
+     "text": "Guck mal, wie das Licht auf dem Wasser liegt. Und keiner hat’s aufgehängt."
+    }
+   ],
+   "wenn": [
+    "ereignis:brief16",
+    "!ereignis:schluss16"
+   ],
+   "id": "enzo#4"
+  },
+  {
+   "person": "hein",
+   "gruss": [
+    "Hein Kröger steht am Steuer, obwohl die „Frieda“ fest vertäut ist. Er trägt immer noch die Serviette.",
+    {
+     "wer": "hein",
+     "text": "Moin. Auf dem Wasser sagt man du. Ich bin Hein. Du warst das Fernrohr."
+    }
+   ],
+   "themen": [
+    {
+     "id": "hein_tag_h16",
+     "frage": "Was hast du den ganzen Tag gemacht?",
+     "zeilen": [
+      {
+       "wer": "hein",
+       "text": "Aufgepasst. Erst auf das Frühstück, dann auf die Krähen. Eine war nett. Und dann hab ich auf einmal diese Stimme gehört. Der hab ich vierzig Jahre lang zugehört, beim Reinfahren und beim Rausfahren. Ich hab gedacht: Jetzt ist es so weit, Hein."
+      },
+      {
+       "wer": "ich",
+       "text": "Und?"
+      },
+      {
+       "wer": "hein",
+       "text": "Dann hat sie gesagt, das Büfett ist eröffnet. Da wusste ich, es geht noch weiter."
+      }
+     ]
+    },
+    {
+     "id": "hein_arne_h16",
+     "frage": "Wie lange kennst du Arne schon?",
+     "zeilen": [
+      {
+       "wer": "hein",
+       "text": "Zwölf Jahre. Da saß er eines Abends auf der Bank am Kai, bei dem Wetter, und wollte nicht weg. Ich hab gefragt: Worauf wartest du? Er hat gesagt: Auf Post."
+      },
+      {
+       "wer": "ich",
+       "text": "Ist sie gekommen?"
+      },
+      {
+       "wer": "hein",
+       "text": "Nein. Ich hab ihm dann das Fahren beigebracht. Ein Mensch, der wartet, muss was in der Hand haben."
+      }
+     ],
+     "gibt": [
+      "f_post16"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "hein",
+     "text": "Frag das Wasser. Das war den ganzen Tag weg, das hat was zu erzählen."
+    }
+   ],
+   "wenn": [
+    "ereignis:buch16",
+    "!ereignis:schluss16"
+   ]
+  },
+  {
+   "person": "milo",
+   "gruss": [
+    "Milo hält die beiden Enden so vorsichtig, als wäre etwas Lebendiges dazwischen.",
+    {
+     "wer": "milo",
+     "text": "Den kann noch nicht mal Tjark! Ich zeig ihn Mama. Die mag Knoten nicht so. Aber den mag sie bestimmt."
+    }
+   ],
+   "themen": [
+    {
+     "id": "milo_nett_m16",
+     "frage": "Wie findest du ihn?",
+     "zeilen": [
+      {
+       "wer": "milo",
+       "text": "Nett. Der redet nicht so viel. Aber wenn man ihn was fragt, dann überlegt er erst. Das macht sonst keiner."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "milo",
+     "text": "Das überleg ich mir. Aber erst mal muss ich üben."
+    }
+   ],
+   "wenn": [
+    "ereignis:knoten16",
+    "!ereignis:schluss16"
+   ],
+   "id": "milo#3"
+  },
+  {
+   "person": "arne",
+   "gruss": [
+    "Arne Harms sitzt auf der Bank und sieht geradeaus. Er sieht aus, als wäre er heute weit gefahren."
+   ],
+   "themen": [
+    {
+     "id": "arne_bank_a16",
+     "frage": "Es war gut, dass Sie sich zu ihm gesetzt haben.",
+     "zeilen": [
+      {
+       "wer": "arne",
+       "text": "Er hat sich zu mir gesetzt."
+      }
+     ],
+     "wenn": [
+      "ereignis:knoten16"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "arne",
+     "text": "Lassen Sie mal. Heute hab ich schon mehr geredet als sonst bis Pfingsten."
+    }
+   ],
+   "wenn": [
+    "ereignis:brief16",
+    "!ereignis:schluss16"
+   ],
+   "id": "arne#4"
+  }
+ ],
+ "verhoere": [
+  {
+   "id": "v_arne16",
+   "person": "arne",
+   "titel": "Jetzt gleich, Hein",
+   "geduld": 5,
+   "runden": [
+    {
+     "auftakt": [
+      {
+       "wer": "arne",
+       "text": "Ich hab Ihnen gesagt, wo ich stand. Was wollen Sie noch?"
+      }
+     ],
+     "hilfe": "Hat er wirklich mit niemandem gesprochen?",
+     "behauptungen": [
+      {
+       "text": "Gestohlen ist sie nicht.",
+       "mehr": [
+        {
+         "wer": "arne",
+         "text": "Nein. Dabei bleib ich."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Ich stand beim Wegweiser und hab mit keinem geredet.",
+       "mehr": [
+        {
+         "wer": "arne",
+         "text": "Kein Wort. Fragen Sie rum."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "arne",
+         "text": "Der Vogel. Der ist beschlagnahmt, der darf gar nichts aussagen. … Ja. Ich hab Hein losgeschickt."
+        }
+       ],
+       "bricht": [
+        "f_papagei16"
+       ]
+      },
+      {
+       "text": "Wer am Steuer stand, hab ich nicht gesehen.",
+       "mehr": [
+        {
+         "wer": "arne",
+         "text": "Ich hab weggeguckt. Das ist die Wahrheit."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    },
+    {
+     "auftakt": [
+      {
+       "wer": "arne",
+       "text": "Er hat heute Geburtstag. Er wollte noch einmal fahren. Da ist doch nichts dabei."
+      }
+     ],
+     "hilfe": "Wann sollte Hein fahren?",
+     "behauptungen": [
+      {
+       "text": "Zehn Uhr, das war von Anfang an so abgemacht.",
+       "mehr": [
+        {
+         "wer": "arne",
+         "text": "Mit allen. Ja. Zehn."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "arne",
+         "text": "Um sechs. Ja. Steht ja da, in meiner Schrift. Um sechs, nach Feierabend. Nicht mit den Gästen ihrem Frühstück."
+        }
+       ],
+       "bricht": [
+        "f_abend16"
+       ]
+      },
+      {
+       "text": "Hein fährt besser als ich.",
+       "mehr": [
+        {
+         "wer": "arne",
+         "text": "Besser als alle. In Pantoffeln und ohne Brille."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Wenn einer schuld ist, dann ich.",
+       "mehr": [
+        {
+         "wer": "arne",
+         "text": "Das können Sie aufschreiben. Den Rest lassen Sie weg."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    },
+    {
+     "auftakt": [
+      {
+       "wer": "arne",
+       "text": "Es ging eben nicht anders. Fragen Sie mich nicht, warum."
+      }
+     ],
+     "hilfe": "Um zehn hat er noch auf seine Gäste gewartet. Was hat er dann gesehen?",
+     "behauptungen": [
+      {
+       "text": "Mir war nicht gut.",
+       "mehr": [
+        {
+         "wer": "arne",
+         "text": "So was kommt vor. Auch auf dem Trockenen."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Von Ihnen hatte ich bis dahin noch keinen gesehen.",
+       "mehr": [
+        {
+         "wer": "arne",
+         "text": "Bestellt waren zwei. Mehr wusste ich nicht."
+        }
+       ],
+       "bruch": [
+        "Er sieht hinüber zum Fenster der Halle. Dort steht jetzt niemand mehr. „Doch“, sagt er. „Da stand einer und hat gewunken. Mit einer Mütze.“"
+       ],
+       "bricht": [
+        "f_winken16"
+       ]
+      },
+      {
+       "text": "Ein Frühstück kann auch ein anderer fahren.",
+       "mehr": [
+        {
+         "wer": "arne",
+         "text": "Eier sind Eier. Da braucht es mich nicht."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    }
+   ],
+   "wenn": [
+    "f_hein16",
+    "f_abend16",
+    "f_winken16"
+   ],
+   "gibt": [
+    "f_arne16"
+   ],
+   "falsch": [
+    {
+     "wer": "arne",
+     "text": "Das ist Ihr Beruf. Meiner ist das Wasser."
+    },
+    {
+     "wer": "arne",
+     "text": "Kann sein. Kann auch nicht sein."
+    }
+   ],
+   "abbruch": [
+    {
+     "wer": "arne",
+     "text": "Ich muss nach der Leine sehen. Kommen Sie nachher noch mal."
+    }
+   ],
+   "ende": [
+    "Er steckt die Schnur in die Tasche und holt sie gleich wieder heraus.",
+    {
+     "wer": "arne",
+     "text": "Ich hab da oben den Jungen gesehen. Und auf einmal konnte ich nicht mehr fahren. Mehr sag ich nicht. Ich sag Ihnen sonst alles. Das nicht."
+    },
+    {
+     "wer": "ich",
+     "text": "Dann schreibe ich auf, dass Sie es nicht sagen."
+    },
+    "Er sieht dich zum ersten Mal richtig an.",
+    {
+     "wer": "arne",
+     "text": "Das ist anständig. Die meisten schreiben dann einfach nichts."
+    }
+   ]
+  }
+ ],
+ "raetsel": [
+  {
+   "id": "r_tau16",
+   "art": "handgriff",
+   "titel": "Wo die „Frieda“ lag",
+   "text": [],
+   "hilfen": [
+    "Einen Abdruck sieht man erst durch die Lupe."
+   ],
+   "geloest": [
+    "Ein ordentliches Tau, ein kalter Kaffee und ein Pantoffel. So sieht es aus, wenn einer mitten im Frühstück aufgesprungen ist und sich gefreut hat."
+   ],
+   "gibt": [
+    "f_tau16"
+   ],
+   "szene": {
+    "titel": "Wo die „Frieda“ lag",
+    "auftrag": "Sieh nach, wie jemand hier abgelegt hat.",
+    "handgriff": "nahaufnahme",
+    "grund": "dielen",
+    "funde": [
+     {
+      "was": "seil",
+      "x": 30,
+      "y": 34,
+      "gross": 1.6,
+      "sicht": "offen",
+      "id": "achten",
+      "name": "Ein Tau, sauber aufgerollt",
+      "text": "Niemand hat es hingeworfen. Es liegt da wie in einem Lehrbuch. Wer so loswirft, hatte einen guten Lehrer und keine Angst."
+     },
+     {
+      "was": "tasse",
+      "x": 70,
+      "y": 30,
+      "gross": 1.1,
+      "sicht": "offen",
+      "id": "tasse",
+      "name": "Eine Tasse, halb voll",
+      "text": "Der Kaffee ist kalt. Unter der Tasse steht mit blauer Farbe ein H."
+     },
+     {
+      "was": "schuhabdruck",
+      "x": 60,
+      "y": 68,
+      "gross": 1.3,
+      "dreh": 24,
+      "sicht": "lupe",
+      "id": "sohle",
+      "name": "Ein weicher Abdruck",
+      "text": "Breit, flach und ganz ohne scharfe Kante. So geht niemand an Bord, der sich das vorher überlegt hat. Das war ein Pantoffel."
+     }
+    ],
+    "dinge": [
+     {
+      "was": "muschel",
+      "x": 24,
+      "y": 76,
+      "gross": 0.7,
+      "text": "Eine Muschel. Sie ist von allein hier."
+     }
+    ]
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_zehn16",
+   "art": "handgriff",
+   "titel": "Zehn nach zehn",
+   "text": [],
+   "hilfen": [
+    "Lies nach, was jeder gesagt hat. Wer nicht am Wasser war, ist nicht im Bild."
+   ],
+   "geloest": [],
+   "szene": {
+    "titel": "Zehn nach zehn",
+    "auftrag": "Stell alle dorthin, wo sie waren. Einer von ihnen muss ja gefahren sein.",
+    "handgriff": "tathergang",
+    "figuren": [
+     "arne",
+     "tjark",
+     "ohlsen",
+     "zoellner",
+     "rahimi"
+    ],
+    "tuer": "auf_der_bruecke_hafen",
+    "plaetze": [
+     {
+      "ort": "an_der_laufplanke",
+      "id": "planke",
+      "name": "Laufplanke"
+     },
+     {
+      "ort": "am_losen_tau",
+      "id": "tau",
+      "name": "Loses Tau"
+     },
+     {
+      "x": 13.5,
+      "y": 22.5,
+      "id": "pegel",
+      "name": "Pegeluhr"
+     },
+     {
+      "ort": "am_wegweiser",
+      "id": "wegweiser",
+      "name": "Wegweiser"
+     },
+     {
+      "ort": "an_der_kaibank",
+      "id": "bank",
+      "name": "Bank am Kai"
+     }
+    ],
+    "aussagen": [
+     "Arne Harms: „Um zehn stand ich noch vor der Planke. Als sie ablegte, stand ich beim Wegweiser.“",
+     "Tjark: „Ich war die ganze Zeit bei meiner Leine.“",
+     "Frau Ohlsen: „Um zehn beim Wegweiser, dann auf der Brücke, um halb elf an der Pegeluhr.“",
+     "Herr Pfennigsdorf: „Von zehn bis halb elf auf der Bank. Zu zweit.“",
+     "Herr Rahimi: „Um zehn habe ich den Tee zur Planke gebracht. Zehn Minuten später war ich wieder auf dem Speicher.“"
+    ],
+    "momente": [
+     {
+      "zeit": "10:00",
+      "text": "Der Tee kommt an Bord.",
+      "loesung": {
+       "arne": "planke",
+       "tjark": "tau",
+       "ohlsen": "wegweiser",
+       "zoellner": "bank",
+       "rahimi": "planke"
+      },
+      "einwaende": {
+       "arne": "Um zehn hat er noch auf seine Gäste gewartet, dort, wo man einsteigt.",
+       "tjark": "Der Junge hat sich nicht vom Fleck gerührt.",
+       "ohlsen": "Sie ist oben auf dem Kai losgegangen.",
+       "zoellner": "Frische Luft ist um zehn. Das steht in der Verordnung.",
+       "rahimi": "Er hatte die Kanne in der Hand und einen Teppich unter dem Arm."
+      }
+     },
+     {
+      "zeit": "10:10",
+      "text": "Die „Frieda“ legt ab.",
+      "loesung": {
+       "arne": "wegweiser",
+       "tjark": "tau",
+       "ohlsen": "-",
+       "zoellner": "bank",
+       "rahimi": "-"
+      },
+      "einwaende": {
+       "arne": "Er sagt, da stand er nicht mehr an der Planke.",
+       "tjark": "Irgendjemand musste das Tau loswerfen.",
+       "ohlsen": "Da war sie auf der Brücke und sah auf ihre Füße.",
+       "zoellner": "Er sitzt immer noch. Der Papagei auch.",
+       "rahimi": "Da war er längst wieder oben bei seinen Teppichen."
+      }
+     },
+     {
+      "zeit": "10:30",
+      "text": "Enzo kommt mit seiner Quittung aus der Halle.",
+      "loesung": {
+       "arne": "wegweiser",
+       "tjark": "tau",
+       "ohlsen": "pegel",
+       "zoellner": "bank",
+       "rahimi": "-"
+      },
+      "einwaende": {
+       "arne": "Er ist beim Wegweiser geblieben. Dort steht er ja jetzt noch.",
+       "ohlsen": "Um halb elf wird der Wasserstand abgelesen."
+      }
+     }
+    ],
+    "ende": "Fünf Leute, drei Uhrzeiten, und alles passt. Nur eines nicht: Um zehn nach zehn war keiner von ihnen an Bord.",
+    "id": "r_zehn16"
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_koje16",
+   "art": "handgriff",
+   "titel": "Wer schläft hier?",
+   "text": [],
+   "hilfen": [
+    "Unter den Socken liegt auch noch etwas."
+   ],
+   "geloest": [
+    "Er sollte heute fahren. Alle haben sich darauf gefreut. Aber abends um sechs und nicht morgens um zehn."
+   ],
+   "gibt": [
+    "f_koje16",
+    "f_abend16"
+   ],
+   "szene": {
+    "titel": "Wer schläft hier?",
+    "auftrag": "Schieb beiseite, was obenauf liegt.",
+    "handgriff": "nahaufnahme",
+    "grund": "leinen",
+    "grundfarbe": "7f96a8",
+    "funde": [
+     {
+      "was": "papiere",
+      "x": 28,
+      "y": 30,
+      "gross": 1.3,
+      "dreh": -5,
+      "sicht": "offen",
+      "id": "patent",
+      "name": "Ein Lotsenpatent",
+      "text": "„Heinrich Kröger, genannt Hein. Vierzig Jahre auf diesem Strom.“ Darüber ein Stempel: „Erloschen.“ Er ist elf Jahre alt. Jemand hat mit Bleistift „Quatsch“ danebengeschrieben."
+     },
+     {
+      "was": "brille",
+      "x": 72,
+      "y": 28,
+      "gross": 1.1,
+      "dreh": 8,
+      "sicht": "offen",
+      "id": "brille",
+      "name": "Eine sehr starke Brille",
+      "text": "Damit liest er seine Karten. Heute hat er sie hiergelassen."
+     },
+     {
+      "was": "brief",
+      "x": 52,
+      "y": 66,
+      "gross": 1.3,
+      "dreh": 4,
+      "sicht": "offen",
+      "id": "gruss",
+      "name": "Eine Geburtstagskarte",
+      "text": "„Achtundachtzig! Heute Abend um sechs, wenn Gesche ihr Buch zuklappt. Einmal rundherum, und du fährst. Alle wissen Bescheid. Arne.“"
+     }
+    ],
+    "dinge": [
+     {
+      "was": "socken",
+      "x": 52,
+      "y": 62,
+      "gross": 1.1,
+      "dreh": 10,
+      "lose": true,
+      "ueber": "gruss",
+      "text": "Zwei blaue Wollsocken, noch warm vom Ofen. Die Schuhe stehen unter der Koje. Beide."
+     },
+     {
+      "was": "uhr",
+      "x": 80,
+      "y": 78,
+      "gross": 0.9,
+      "text": "Seine Taschenuhr. Sie geht zehn Minuten vor. Er wollte heute auf keinen Fall zu spät kommen."
+     }
+    ]
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_papagei16",
+   "art": "zuordnen",
+   "titel": "Fünf Stimmen in einem Vogel",
+   "text": [
+    "Er redet, wie er es gehört hat, mit jeder Stimme einzeln. Wen macht er nach?"
+   ],
+   "hilfen": [
+    "Drei von ihnen hast du heute schon genau so gehört.",
+    "Wer trägt hier Pantoffeln? Und wer hat ihm Bescheid gesagt?"
+   ],
+   "geloest": [
+    "Bei „Jetzt gleich“ macht der Papagei etwas mit der Stimme, das du ihm nicht zugetraut hättest. Er klingt wie jemand, der Angst hat."
+   ],
+   "gibt": [
+    "f_papagei16"
+   ],
+   "links": [
+    "„Erst essen, dann fragen.“",
+    "„Auf Wiedersehen und gute Reise.“",
+    "„Mir hat keiner was gesagt.“",
+    "„Jetzt gleich, Hein. Frag nicht.“",
+    "„In Pantoffeln? Von mir aus.“"
+   ],
+   "rechts": [
+    "Frau Tams aus der Fischbude",
+    "Frau Adomako am Mikrofon",
+    "Frau Ohlsen mit dem Buch",
+    "Arne Harms von der „Frieda“",
+    "Einer, den dir keiner genannt hat"
+   ]
+  },
+  {
+   "id": "r_funk16",
+   "art": "handgriff",
+   "titel": "Zwischen den Schleppern",
+   "text": [],
+   "hilfen": [
+    "Er redet leise, und der Sender wandert. Dreh langsam mit."
+   ],
+   "geloest": [],
+   "gibt": [
+    "f_funk16"
+   ],
+   "szene": {
+    "titel": "Zwischen den Schleppern",
+    "auftrag": "Such im Rauschen nach jemandem, der mit sich selbst redet.",
+    "handgriff": "funk",
+    "sender": [
+     {
+      "bei": 15,
+      "name": "Hafenaufsicht",
+      "text": "Der Wasserstand. Hochwasser war um acht. Niedrigwasser ist um drei. Es fällt noch.",
+      "wer": "ohlsen"
+     },
+     {
+      "bei": 43,
+      "wandert": 2.5,
+      "name": "Eine alte Stimme",
+      "text": "Drei Handbreit Wasser, das reicht. Hat immer gereicht. Ach. Das war hier früher tiefer. Na, macht nichts. Krähen hab ich, und nach Kaffee riecht es auch.",
+      "wer": "hein"
+     },
+     {
+      "bei": 64,
+      "pflicht": false,
+      "name": "Begrüßungsstation",
+      "text": "Wir verabschieden die „Luise“ nach Bergen. Ziehen Sie sich warm an.",
+      "wer": "kapitaenin"
+     },
+     {
+      "bei": 85,
+      "morse": "AHOI",
+      "pflicht": false,
+      "name": "Ein Schlepper, sehr vergnügt"
+     }
+    ],
+    "frage": "Warum kommt die „Frieda“ nicht zurück?",
+    "antworten": [
+     {
+      "richtig": true,
+      "text": "Das Wasser fällt, und sie sitzt auf Grund."
+     },
+     {
+      "text": "Der Motor ist kaputt.",
+      "warum": "Davon sagt er nichts. Er sagt nur, dass es früher tiefer war."
+     },
+     {
+      "text": "Er hat sich verfahren.",
+      "warum": "Er weiß genau, wo er ist. Nur der Fluss ist nicht mehr so, wie er ihn in Erinnerung hat."
+     }
+    ],
+    "id": "r_funk16",
+    "kapitel": "geschichte_16"
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_fleet16",
+   "art": "gitter",
+   "titel": "Vier Fleete",
+   "text": [
+    "Was steht an welchem Fleet? Eines riecht nach Kaffee."
+   ],
+   "hilfen": [
+    "Fang mit dem Teer an. Der ist leicht.",
+    "Bleiben Kirche und Kaffee. Im Mehlfleet wird nicht geröstet."
+   ],
+   "geloest": [
+    "Das Stille Fleet. Auf der alten Karte ist es tiefblau. Auf der neuen ist es braun. Hein hat seit elf Jahren keine neue mehr gelesen."
+   ],
+   "gibt": [
+    "f_fleet16"
+   ],
+   "links": [
+    "Mehlfleet",
+    "Teerfleet",
+    "Zollfleet",
+    "Stilles Fleet"
+   ],
+   "rechts": [
+    "Kirche mit Glocke",
+    "Seilerei",
+    "Mühle",
+    "Kaffeerösterei"
+   ],
+   "hinweise": [
+    "Im Mehlfleet wird nichts gemahlen und nichts geröstet. Das verwirrt jeden, der neu ist.",
+    "Die Seilerei liegt dort, wo man am meisten Teer erwartet.",
+    "Wer zur Mühle will, muss am Zoll vorbei.",
+    "Wo die Krähen sitzen, war es früher tief. Heute steht hier: „Schlick, Vorsicht.“"
+   ]
+  },
+  {
+   "id": "r_rohr16",
+   "art": "handgriff",
+   "titel": "Ganz unten im Fleet",
+   "text": [],
+   "hilfen": [
+    "Man sieht immer nur einen runden Ausschnitt. Beweg das Fernrohr langsam."
+   ],
+   "geloest": [
+    "„Er isst nicht?“, fragt Herr Rahimi. Du schüttelst den Kopf. „Dann bewacht er es“, sagt er und schenkt dir nach."
+   ],
+   "gibt": [
+    "f_gefunden16"
+   ],
+   "szene": {
+    "titel": "Ganz unten im Fleet",
+    "auftrag": "Such das Fleet mit dem Fernrohr ab.",
+    "handgriff": "nahaufnahme",
+    "grund": "erde",
+    "grundfarbe": "5b5347",
+    "licht": "dunkel",
+    "funde": [
+     {
+      "was": "tuch",
+      "farbe": "2f5f96",
+      "x": 24,
+      "y": 20,
+      "gross": 1.1,
+      "dreh": -12,
+      "id": "flagge",
+      "name": "Eine blaue Flagge",
+      "text": "Darauf ist ein weißes F. Sie hängt viel tiefer zwischen den Mauern, als eine Flagge hängen sollte."
+     },
+     {
+      "was": "feder",
+      "farbe": "24242a",
+      "x": 74,
+      "y": 22,
+      "gross": 1.1,
+      "dreh": 30,
+      "id": "kraehen",
+      "name": "Krähen",
+      "text": "Neun Stück, der Reihe nach auf der Reling. Sie warten höflich."
+     },
+     {
+      "was": "teller",
+      "x": 48,
+      "y": 52,
+      "gross": 1.4,
+      "id": "tisch",
+      "name": "Ein gedeckter Tisch",
+      "text": "Weiße Decke, zwei Teller, zwei Eier, drei Gläser. Nichts ist umgefallen. Nichts ist angerührt."
+     },
+     {
+      "was": "taschentuch",
+      "x": 72,
+      "y": 70,
+      "gross": 1.3,
+      "dreh": 14,
+      "id": "hein",
+      "name": "Eine Serviette",
+      "text": "Sie ist einem alten Mann um den Hals gebunden. Er sitzt sehr gerade und hat rote Pantoffeln an den Füßen. Die Hände liegen neben dem Teller. Ab und zu sagt er etwas zu den Krähen."
+     }
+    ],
+    "dinge": [
+     {
+      "was": "erdklumpen",
+      "x": 22,
+      "y": 74,
+      "gross": 1.3,
+      "text": "Schlick, so weit man sieht. Wer hier aussteigt, steckt bis zum Bauch darin."
+     }
+    ]
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_band16",
+   "art": "handgriff",
+   "titel": "Probe, zweimal gehört",
+   "text": [],
+   "hilfen": [
+    "Dreh zuerst am Tempo.",
+    "Achte auf das letzte Wort. Und auf das, was davor kommt."
+   ],
+   "geloest": [],
+   "gibt": [
+    "f_band16"
+   ],
+   "szene": {
+    "titel": "Probe, zweimal gehört",
+    "auftrag": "Das Gerät läuft zu langsam. Hol die Stimme zurück.",
+    "handgriff": "stimmprobe",
+    "tempo": 0.7,
+    "anruf": {
+     "name": "Das alte Band",
+     "text": "Guten Morgen. Schön, dass Sie da sind. Kommen Sie gut hinein, und kommen Sie gut nach … Hause.",
+     "wer": "marlies"
+    },
+    "personen": [
+     {
+      "name": "Efua Adomako",
+      "text": "Schön, dass Sie da sind. Kommen Sie gut hinein.",
+      "id": "kapitaenin",
+      "warum": "Dieselben Worte. Aber Frau Adomako hat sie von diesem Band gelernt und nicht umgekehrt."
+     },
+     {
+      "name": "Gesche Ohlsen",
+      "text": "Schönes Wetter. Mehr sage ich dazu nicht.",
+      "id": "ohlsen",
+      "warum": "Diese Stimme sagt gern mehr."
+     },
+     {
+      "name": "Wiebke Tams",
+      "text": "Fragen Sie nicht. Es ist Hering.",
+      "id": "wiebke",
+      "warum": "Kein Fisch weit und breit."
+     },
+     {
+      "name": "Marlies Engel",
+      "text": "Ich packe nie zu viel ein. Nur für alle … Fälle.",
+      "id": "marlies"
+     }
+    ],
+    "frage": "Wer spricht da auf dem Band?",
+    "ende": "Das Band ist zu Ende. Die Spule dreht sich weiter und klopft leise. Marlies hat sich an der Tischkante festgehalten.",
+    "id": "r_band16",
+    "kapitel": "geschichte_16"
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_enzo16",
+   "art": "handgriff",
+   "titel": "Blick aufs Wasser",
+   "text": [],
+   "hilfen": [],
+   "geloest": [],
+   "gibt": [
+    "f_gestand16"
+   ],
+   "szene": {
+    "titel": "Blick aufs Wasser",
+    "auftrag": "Hör ihm zu. Er hat das noch nie jemandem erzählt.",
+    "handgriff": "befragen",
+    "person": "enzo",
+    "schritte": [
+     {
+      "art": "ton",
+      "miene": "misstrauisch",
+      "text": "Von hier sieht man nur Schlick. Schön ist das nicht.",
+      "antworten": [
+       {
+        "gut": 2,
+        "miene": "erschrocken",
+        "text": "„Und von dem Zimmer aus? Was hätte sie da gesehen?“",
+        "antwort": "„Alles“, sagt er. Dann merkt er, was du gefragt hast. Er sieht auf seine Hände."
+       },
+       {
+        "gut": 1,
+        "miene": "traurig",
+        "text": "„Es kommt ja wieder.“",
+        "antwort": "„Das Wasser schon“, sagt er."
+       },
+       {
+        "gut": 0,
+        "miene": "aergerlich",
+        "text": "„Du hast fremde Post gelesen.“",
+        "antwort": "Er setzt die Mütze auf. „Ich hab sie gefahren“, sagt er. „Gefahren!“ Du hast recht, und es hilft dir gar nichts."
+       }
+      ]
+     },
+     {
+      "art": "gesicht",
+      "saetze": [
+       {
+        "miene": "ruhig",
+        "text": "Ich hab damals die Post hochgefahren. Dienstags und freitags."
+       },
+       {
+        "miene": "ruhig",
+        "text": "Da war einer aus Hamburg dabei. Dünnes Papier."
+       },
+       {
+        "miene": "freundlich",
+        "text": "Ich hatte ja immer eine Lampe dabei. Berufskrankheit."
+       },
+       {
+        "miene": "ruhig",
+        "verrat": "traurig",
+        "text": "Ich hab gedacht, es ist besser für sie."
+       }
+      ],
+      "antwort": "„Nein“, sagt er. „Das hab ich nicht gedacht. Das hab ich mir später so zurechtgelegt.“"
+     },
+     {
+      "art": "schweigen",
+      "miene": "traurig",
+      "sekunden": 8,
+      "text": "Hedda hat gefragt, was wegsoll. Und ich hab gesagt …",
+      "zeilen": [
+       "Guck mal, eine Möwe.",
+       "Die Bank ist übrigens frisch gestrichen. Seit neunzehn Jahren.",
+       "Du sagst ja gar nichts."
+      ],
+      "antwort": "„Genau, die Möwe“, sagt er und beschreibt sie dir. Es ist eine sehr lange Beschreibung. Dann fängt er noch einmal von vorn an.",
+      "satz": "Ich hab gesagt: alles, was schön ist."
+     }
+    ],
+    "satz": "Er nimmt die Mütze ab und legt sie auf sein Knie. „Ich wollte sie trösten“, sagt er. „Aber dafür musste sie ja erst traurig sein. So dumm war ich. Und dann ist sie nie wieder heraufgekommen. Kein einziges Mal. Ich hab da oben gestanden mit meinem ganzen Trost.“"
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_koffer16",
+   "art": "schloss",
+   "titel": "Der Tag, an dem der Zug ohne sie fuhr",
+   "text": [
+    "Vier Rädchen. Erst der Tag, dann der Monat."
+   ],
+   "hilfen": [
+    "Marlies hat dir ihre alte Fahrkarte gezeigt. Dort steht der Tag.",
+    "Januar ist der erste Monat. Davor kommt eine Null."
+   ],
+   "geloest": [
+    "Der Deckel springt auf. Ganz oben liegt ein Zettel: „Zahl nicht vergessen.“ Darunter kommen drei Wintermäntel, ein Abendkleid und etwas, das in ein Handtuch von der Seilbahn gewickelt ist."
+   ],
+   "gibt": [
+    "f_lampe16"
+   ],
+   "loesung": "2601"
+  },
+  {
+   "id": "r_gruss16",
+   "art": "zuordnen",
+   "titel": "Was man sagt und was man meint",
+   "text": [
+    "Links steht, was Hein wissen muss. Rechts steht, was der Hafen hören darf."
+   ],
+   "hilfen": [
+    "Hoher Besuch kommt zweimal am Tag. Er ist nass.",
+    "Die Dame mit dem Buch kennst du."
+   ],
+   "geloest": [
+    "Marlies liest es einmal durch und bewegt dabei nur die Lippen. „Das ist die schönste Ansage, die ich je hatte“, sagt sie. „Und die erste, bei der ich weiß, wer zuhört.“"
+   ],
+   "gibt": [
+    "m_gruss16"
+   ],
+   "links": [
+    "Um halb sechs reicht das Wasser.",
+    "Fahr rückwärts heraus.",
+    "Sei vor sechs wieder hier.",
+    "Keiner ist dir böse.",
+    "Iss endlich etwas."
+   ],
+   "rechts": [
+    "„Wir erwarten hohen Besuch um halb sechs. Bleiben Sie bis dahin bitte sitzen.“",
+    "„Dieser Hafen ist von hinten am schönsten.“",
+    "„Um sechs macht eine Dame mit einem Buch ihren Spaziergang.“",
+    "„Es liegen ausschließlich Glückwünsche vor.“",
+    "„Das Büfett ist eröffnet.“"
+   ]
+  },
+  {
+   "id": "r_moin16",
+   "art": "schloss",
+   "titel": "Vier Buchstaben",
+   "text": [
+    "Lang, lang. Pause. Lang, lang, lang. Pause. Kurz, kurz. Pause. Lang, kurz."
+   ],
+   "hilfen": [
+    "Die Zeichen stehen auf der Rückseite deiner Fahrkarte.",
+    "Tjark sagt, es reicht hier für alles."
+   ],
+   "geloest": [
+    "„Moin“, liest du laut. Es ist sehr still in der Station. Man hört nur den Stuhl, der jetzt doch ein bisschen quietscht."
+   ],
+   "gibt": [
+    "f_moin16"
+   ],
+   "loesung": "MOIN",
+   "zeichen": "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+  }
+ ],
+ "schluesse": [
+  {
+   "aus": [
+    "f_koje16",
+    "f_papagei16"
+   ],
+   "zeilen": [
+    "Heinrich Kröger, Lotse, seit heute achtundachtzig, fährt in Pantoffeln und ohne Erlaubnis die „Frieda“. Und der ganze Hafen hält dicht, weil er ihn mag."
+   ],
+   "gibt": [
+    "f_hein16"
+   ]
+  },
+  {
+   "aus": [
+    "f_schiffsbuch16",
+    "f_zimmer16"
+   ],
+   "zeilen": [
+    "Das Zimmer mit Blick aufs Wasser steht nur im Angebot. Also in der unteren Hälfte, die Marlies nie gesehen hat. Aber Enzo hat heute Morgen davon gesprochen."
+   ],
+   "gibt": [
+    "f_enzo16"
+   ]
+  }
+ ],
+ "ziele": [
+  {
+   "id": "z_enzo16",
+   "text": "Enzo steht am Fenster und sieht aufs Wasser. Frag ihn, was los ist.",
+   "hilfen": [
+    "Das Fenster zum Kai ist gleich neben dir."
+   ],
+   "fertig": [
+    "f_bestellt16",
+    "f_zimmer16"
+   ]
+  },
+  {
+   "id": "z_marlies16",
+   "text": "In deiner Tasche steckt ein Umschlag für Marlies. Gib ihn ihr.",
+   "hilfen": [
+    "Sie sitzt auf der grünen Bank in der Wartehalle.",
+    "Lass dir erst zeigen, was sie selbst mitgebracht hat."
+   ],
+   "fertig": [
+    "f_vonwem16"
+   ]
+  },
+  {
+   "id": "z_fragen16",
+   "text": "Eine Barkasse verschwindet nicht von allein. Frag am Hafen herum, wer was gesehen hat.",
+   "hilfen": [
+    "Auf dem Kai, auf dem Ponton und in der Fischbude stehen Leute, die alles sehen.",
+    "Über dem Kai sitzt jemand am Mikrofon. Hinter dem Barkassenbüro geht es hinauf zum Speicher und zum Zoll."
+   ],
+   "wenn": [
+    "f_bestellt16"
+   ],
+   "fertig": [
+    "f_arne_a16",
+    "f_tjark16",
+    "f_ohlsen16",
+    "f_zoll16",
+    "f_tee16",
+    "f_efua16",
+    "f_sechster16"
+   ]
+  },
+  {
+   "id": "z_tau16",
+   "text": "Sieh dir auf dem Ponton die Stelle an, wo die „Frieda“ lag.",
+   "hilfen": [
+    "Der Poller mit dem losen Tau ist neben dem Jungen."
+   ],
+   "wenn": [
+    "f_bestellt16"
+   ],
+   "fertig": [
+    "raetsel:r_tau16"
+   ]
+  },
+  {
+   "id": "z_nach16",
+   "text": "Jeder hat dir gesagt, wo er war. Stell es am Ende des Pontons nach.",
+   "hilfen": [
+    "Dort, wo sonst die Laufplanke liegt, sieht man den ganzen Kai."
+   ],
+   "wenn": [
+    "f_arne_a16",
+    "f_tjark16",
+    "f_ohlsen16",
+    "f_zoll16",
+    "f_tee16"
+   ],
+   "fertig": [
+    "raetsel:r_zehn16"
+   ]
+  },
+  {
+   "id": "z_wer16",
+   "text": "Wen hat dir keiner genannt? Such jemanden, der hier wohnt und in Pantoffeln geht.",
+   "hilfen": [
+    "Hinter der Fischbude ist die Lotsenstube. Dort gibt es drei Kojen.",
+    "Beim Zoll sitzt einer, der zu viel weiß. Er mag Zucker."
+   ],
+   "wenn": [
+    "ereignis:sechs16"
+   ],
+   "fertig": [
+    "f_hein16"
+   ]
+  },
+  {
+   "id": "z_funk16",
+   "text": "Einmal rundherum dauert eine Stunde. Er ist schon viel länger fort. Hör nach, wo er bleibt.",
+   "hilfen": [
+    "In der Lotsenstube steht ein Funkgerät. Es ist noch warm."
+   ],
+   "wenn": [
+    "f_hein16"
+   ],
+   "fertig": [
+    "raetsel:r_funk16"
+   ]
+  },
+  {
+   "id": "z_fleet16",
+   "text": "Krähen und Kaffee. Finde auf der Flusskarte heraus, wo das ist.",
+   "hilfen": [
+    "Die Karte liegt in der Lotsenstube auf dem Tisch."
+   ],
+   "wenn": [
+    "f_funk16"
+   ],
+   "fertig": [
+    "raetsel:r_fleet16"
+   ]
+  },
+  {
+   "id": "z_rohr16",
+   "text": "Das Stille Fleet liegt hinter dem Speicher. Sieh von oben nach.",
+   "hilfen": [
+    "Auf dem Speicherboden gibt es eine große Klappe im Giebel."
+   ],
+   "wenn": [
+    "f_fleet16"
+   ],
+   "fertig": [
+    "raetsel:r_rohr16"
+   ]
+  },
+  {
+   "id": "z_band16",
+   "text": "Frau Adomako hat ein altes Band. Hör es dir mit den beiden an.",
+   "hilfen": [
+    "Das Tonbandgerät steht neben dem Grammophon."
+   ],
+   "wenn": [
+    "ereignis:stimme16"
+   ],
+   "fertig": [
+    "raetsel:r_band16"
+   ]
+  },
+  {
+   "id": "z_buch16",
+   "text": "Für wen bleibt der Drehstuhl frei? Sieh im alten Schiffsbuch nach.",
+   "hilfen": [
+    "Das Buch liegt in der Begrüßungsstation, auf dem kleinen Schreibtisch.",
+    "Lies genau, was man Fräulein Engel angeboten hat. Hat das heute schon jemand erwähnt?"
+   ],
+   "wenn": [
+    "raetsel:r_band16"
+   ],
+   "fertig": [
+    "f_enzo16"
+   ]
+  },
+  {
+   "id": "z_arne16",
+   "text": "Hein sollte abends um sechs fahren, nicht morgens um zehn. Frag Arne Harms, was dazwischenkam.",
+   "hilfen": [
+    "Er steht immer noch beim Wegweiser.",
+    "Milo hat ihn vor zehn am Tisch stehen sehen. Und gewunken."
+   ],
+   "wenn": [
+    "f_hein16"
+   ],
+   "fertig": [
+    "f_arne16"
+   ]
+  },
+  {
+   "id": "z_gestand16",
+   "text": "Enzo weiß, was in der unteren Hälfte steht. Setz dich zu ihm auf die Bank am Fenster.",
+   "hilfen": [
+    "Die grüne Bank am Fenster der Wartehalle. Er rückt schon ein Stück."
+   ],
+   "wenn": [
+    "ereignis:niedrig16"
+   ],
+   "fertig": [
+    "ereignis:wahl16"
+   ]
+  },
+  {
+   "id": "z_zeichen16",
+   "text": "Hein muss erfahren, wann er losfahren soll, und Frau Ohlsen darf es nicht merken. Frag jemanden, der ihn gut kennt.",
+   "hilfen": [
+    "Arne Harms steht jetzt weiter hinten auf dem Kai.",
+    "Für die Antwort braucht man eine Tafel. Bei den Lotsen hängt eine."
+   ],
+   "wenn": [
+    "ereignis:niedrig16"
+   ],
+   "fertig": [
+    "f_zeichen16",
+    "f_tafel16"
+   ]
+  },
+  {
+   "id": "z_lampe16",
+   "text": "Im Fenster der Station muss ein Licht brennen. Frag den einzigen Beleuchter weit und breit.",
+   "hilfen": [
+    "Er sitzt noch in der Wartehalle.",
+    "Der Schrankkoffer hat ein Zahlenschloss. Marlies kennt die Zahl. Sie hat etwas mit einem Zug zu tun."
+   ],
+   "wenn": [
+    "f_zeichen16",
+    "ereignis:wahl16"
+   ],
+   "fertig": [
+    "ereignis:licht16"
+   ]
+  },
+  {
+   "id": "z_gruss16",
+   "text": "Der ganze Hafen hört gleich zu, und nur einer soll es verstehen. Schreib Marlies die Ansage.",
+   "hilfen": [
+    "Auf dem Pult mit dem Mikrofon liegen Papier und Bleistift."
+   ],
+   "wenn": [
+    "m_stuhl16"
+   ],
+   "fertig": [
+    "ereignis:ansage16"
+   ]
+  },
+  {
+   "id": "z_moin16",
+   "text": "Im Stillen Fleet blinkt eine Lampe. Lies, was sie sagt.",
+   "hilfen": [
+    "Vom Fenster der Station sieht man sie am besten, neben dem Scheinwerfer."
+   ],
+   "wenn": [
+    "ereignis:ansage16"
+   ],
+   "fertig": [
+    "ereignis:antwort16"
+   ]
+  },
+  {
+   "id": "z_warten16",
+   "text": "Jetzt hilft nur noch das Wasser. Warte an der Pegeluhr.",
+   "hilfen": [
+    "Die Pegeluhr steht auf dem Ponton."
+   ],
+   "wenn": [
+    "ereignis:antwort16"
+   ],
+   "fertig": [
+    "ereignis:zurueck16"
+   ]
+  },
+  {
+   "id": "z_bericht16",
+   "text": "Frau Ohlsen muss es aufschreiben, und ihre Hand zittert. Schreib du für sie. Es darf nichts fehlen.",
+   "hilfen": [
+    "Der Bericht liegt in deinem Notizbuch bereit."
+   ],
+   "wenn": [
+    "ereignis:zurueck16"
+   ],
+   "fertig": [
+    "bericht"
+   ]
+  },
+  {
+   "id": "z_brief16",
+   "text": "Es gibt Frühstück, mit sieben Stunden Verspätung. Marlies ist am Wasser. Bring ihr den Umschlag.",
+   "hilfen": [
+    "Der Tisch steht auf der „Frieda“. Du musst über die Laufplanke."
+   ],
+   "wenn": [
+    "ereignis:buch16"
+   ],
+   "fertig": [
+    "ereignis:brief16"
+   ]
+  },
+  {
+   "id": "z_bank16",
+   "text": "Milo sitzt auf der Bank am Kai. Er ist nicht allein. Geh hinüber, aber leise.",
+   "hilfen": [
+    "Die Bank steht ganz hinten auf dem Kai, neben den Fischkisten."
+   ],
+   "wenn": [
+    "ereignis:brief16"
+   ],
+   "fertig": [
+    "ereignis:knoten16"
+   ]
+  },
+  {
+   "id": "z_ende16",
+   "text": "Der letzte Zug geht um acht. Verabschiede dich, wenn du so weit bist. Der Kaibriefkasten steht am Weg zum Bahnhof.",
+   "hilfen": [
+    "Der Briefkasten ist ganz links auf dem Kai."
+   ],
+   "wenn": [
+    "ereignis:knoten16"
+   ],
+   "fertig": [
+    "ereignis:schluss16"
+   ]
+  }
+ ],
+ "dinge": [
+  {
+   "id": "laufplanke",
+   "fehlt": [
+    "Hier hört der Ponton auf. Eine Laufplanke liegt bereit. An ihrem Ende ist nichts als Wasser."
+   ],
+   "zu": [
+    "ereignis:zurueck16"
+   ]
+  },
+  {
+   "id": "budeneis",
+   "zeilen": [
+    "An der Tür kleben siebenunddreißig Zettel. „Herr Rahimi: Tee gegen Fisch, passt.“ „Tjark: noch zwei Brötchen gut.“ „Gesche: hat nichts gesehen, hat aber gegessen.“"
+   ]
+  },
+  {
+   "id": "hymnen_1",
+   "zeilen": [
+    "Hundertfünfzig Hymnen, nach Himmelsrichtungen geordnet. Eine Platte ist noch verschweißt. Es ist die von der Schweiz. „Man weiß ja nie“, steht darauf."
+   ]
+  },
+  {
+   "id": "farbregal",
+   "zeilen": [
+    "Vierzehn Töpfe. Auf dreizehn steht „Blau“. Auf dem letzten steht „Blau, aber richtig“."
+   ]
+  },
+  {
+   "id": "stiefelregal",
+   "zeilen": [
+    "Zwölf Paar Gummistiefel. In einem Stiefel wohnt ein Butterbrot. Es ist noch gut."
+   ]
+  },
+  {
+   "id": "hallentelefon",
+   "zeilen": [
+    "In der Zelle hängt ein Schild: „Bitte kurz fassen. Draußen warten Schiffe.“"
+   ]
+  },
+  {
+   "id": "pfeffer",
+   "zeilen": [
+    "Du hebst den Deckel nur ein bisschen. Dann musst du elfmal niesen. Hinter den Teppichen sagt jemand: „Gesundheit. Das war der gute.“"
+   ]
+  },
+  {
+   "id": "zolltresor",
+   "zeilen": [
+    "Am Tresor klebt ein Zettel: „Leer. Bitte nicht noch einmal aufbrechen.“"
+   ]
+  },
+  {
+   "id": "schliess_1",
+   "zeilen": [
+    "In Fach neun liegt ein einzelner Rollschuh. Jemand hat die Gebühr bis Weihnachten im Voraus bezahlt."
+   ]
+  }
+ ],
+ "ereignisse": [
+  {
+   "id": "sechs16",
+   "zeilen": [
+    "Du gehst alle noch einmal durch. Arne Harms war an Land. Tjark war an Land. Frau Ohlsen, Herr Pfennigsdorf, Herr Rahimi: alle an Land. Und die „Frieda“ fuhr.",
+    "Belogen hat dich keiner. Jeder hat dir genau gesagt, wo er war. Und dann hat jeder an derselben Stelle aufgehört zu reden.",
+    "Oben am Geländer winkt Milo. Er hält sich mit der anderen Hand an einer Laterne fest.",
+    {
+     "wer": "milo",
+     "text": "Zählt der Ponton als Wasser?"
+    },
+    {
+     "wer": "ich",
+     "text": "Er schwimmt."
+    },
+    {
+     "wer": "milo",
+     "text": "Dann bleib ich hier oben! Aber ich hab nachgedacht! Wenn einer fehlt, und alle sagen nichts, dann mögen sie den!"
+    }
+   ],
+   "wenn": [
+    "raetsel:r_zehn16",
+    "raetsel:r_tau16",
+    "f_sechster16",
+    "f_efua16",
+    "f_winken16",
+    "f_vonwem16",
+    "f_zimmer16"
+   ],
+   "gibt": [
+    "f_fehlt16"
+   ],
+   "titel": "Einer, den keiner nennt",
+   "zu": "an_der_pegeluhr",
+   "personen": {
+    "milo": [
+     11.5,
+     18.5
+    ]
+   }
+  },
+  {
+   "id": "stimme16",
+   "zeilen": [
+    "Über dem Kai begrüßt Frau Adomako gerade einen Frachter. „Schön, dass Sie da“, sagt der Lautsprecher. Dann knackt es, und man hört nichts mehr.",
+    "Du läufst die Treppe hinauf. In der Begrüßungsstation steht Marlies in der Tür, mit der Handtasche vor dem Bauch. Sie wollte nur fragen, ob man hier irgendwo Kaffee bekommt.",
+    {
+     "wer": "kapitaenin",
+     "text": "Sagen Sie das noch einmal."
+    },
+    {
+     "wer": "marlies",
+     "text": "Guten Tag. Störe ich?"
+    },
+    {
+     "wer": "kapitaenin",
+     "text": "Und jetzt sagen Sie: Schön, dass Sie da sind."
+    },
+    {
+     "wer": "marlies",
+     "text": "Schön, dass Sie da … sind."
+    },
+    "Frau Adomako setzt die Kapitänsmütze ab. Sie hält sie mit beiden Händen fest.",
+    {
+     "wer": "kapitaenin",
+     "text": "Sie holen Luft vor dem letzten Wort."
+    },
+    {
+     "wer": "marlies",
+     "text": "Das ist eine Unart. Das hat man mir immer gesagt."
+    },
+    {
+     "wer": "kapitaenin",
+     "text": "Bitte gehen Sie nicht weg. Ich muss Ihnen ein Band vorspielen. Und ich möchte dabei nicht allein sein."
+    }
+   ],
+   "wenn": [
+    "raetsel:r_funk16"
+   ],
+   "titel": "Mitten im Satz",
+   "zu": "stationsmitte_hafen",
+   "personen": {
+    "marlies": "am_schiffsbuch",
+    "kapitaenin": "am_grusspult"
+   }
+  },
+  {
+   "id": "niedrig16",
+   "zeilen": [
+    "Um drei ist die Brücke zum Ponton steil wie eine Leiter. Das Wasser ist so weit fort, dass man Pfähle sieht, die sonst keiner kennt.",
+    "Frau Ohlsen steht neben dir. Sie sieht geradeaus.",
+    {
+     "wer": "ohlsen",
+     "text": "Ich sage jetzt etwas, und Sie sagen bitte nichts. Um sechs mache ich meinen Rundgang. Was um sechs an seinem Platz liegt, das war für mich nie weg. Was um sechs nicht da ist, das muss ich aufschreiben."
+    },
+    "Du nickst. Sie sieht vorsichtshalber nicht hin.",
+    {
+     "wer": "ohlsen",
+     "text": "Dann verliert jemand sein Schiff. Und jemand anderes seine Koje. Ich habe die Vorschrift nicht gemacht. Ich habe sie nur sehr ordentlich abgeheftet."
+    },
+    "Sie geht. Tjark sieht ihr nach. Dann flüstert er sehr schnell.",
+    {
+     "wer": "tjark",
+     "text": "Ab halb sechs ist im Fleet wieder genug Wasser. Er muss gleich los, rückwärts, sonst schafft er es nicht bis sechs. Aber das weiß er nicht! Hingehen kann keiner, bei dem Schlick. Und am Funk hört Oma mit."
+    },
+    {
+     "wer": "ich",
+     "text": "Und wenn man es ihm vom Fenster aus zuruft?"
+    },
+    {
+     "wer": "tjark",
+     "text": "Dann hört es der ganze Hafen. Und Oma auch."
+    },
+    "Oben knackt der Lautsprecher. „Schön, dass Sie da … sind“, sagt eine Stimme. Der ganze Hafen hört sie. Das tut er seit fünfundsechzig Jahren, und niemand hat je etwas dabei gefunden."
+   ],
+   "wenn": [
+    "verhoer:v_arne16",
+    "raetsel:r_rohr16",
+    "f_enzo16"
+   ],
+   "titel": "Niedrigwasser",
+   "zu": "an_der_pegeluhr",
+   "personen": {
+    "marlies": "an_den_hymnen",
+    "kapitaenin": "am_grusspult",
+    "ohlsen": "kaimitte",
+    "arne": "kai_ost"
+   }
+  },
+  {
+   "id": "wahl16",
+   "zeilen": [
+    "Draußen kreischt etwas, das vielleicht eine Möwe ist. Enzo sieht zum leeren Ponton hinüber.",
+    {
+     "wer": "enzo",
+     "text": "Der Streifen liegt unter ihrem Teller. „Von wem.“ Hedda hat ihn mir aufgehoben. Ich hab gedacht, sie hebt den Teller hoch, sie liest, und ich guck solange aufs Wasser. Feige, was? Fünfundsechzig Jahre, und dann auch noch feige."
+    },
+    {
+     "wer": "enzo",
+     "text": "Und jetzt fragt sie dich, von wem. Was mach ich?"
+    }
+   ],
+   "wenn": [
+    "raetsel:r_enzo16"
+   ],
+   "titel": "Unter dem linken Teller",
+   "wahl": {
+    "frage": "Was rätst du ihm?",
+    "optionen": [
+     {
+      "id": "sagen",
+      "text": "„Sag es ihr selbst. Heute noch, bevor sie es liest.“",
+      "zeilen": [
+       {
+        "wer": "enzo",
+        "text": "Mit Worten? Ich bin Beleuchter!"
+       },
+       {
+        "wer": "ich",
+        "text": "Dann mach vorher Licht."
+       }
+      ],
+      "gibt": [
+       "g_zb_enzo_sagt"
+      ]
+     },
+     {
+      "id": "teller",
+      "text": "„Lass ihn liegen. Aber guck nicht aufs Wasser, wenn sie liest.“",
+      "zeilen": [
+       {
+        "wer": "enzo",
+        "text": "Wohin denn sonst?"
+       },
+       {
+        "wer": "ich",
+        "text": "Zu ihr."
+       }
+      ],
+      "gibt": [
+       "g_zb_enzo_teller"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "licht16",
+   "zeilen": [
+    "Enzo ist hinter dir die Treppe heraufgekommen. Er sieht die Lampe an. Dann stellt er sie um eine Handbreit nach links, wie im Schlaf.",
+    "Marlies dreht sich um. Das Licht fällt ihr genau auf die richtige Wange.",
+    {
+     "wer": "marlies",
+     "text": "Von links. So hat mich seit der Tannenhöhe keiner mehr beleuchtet."
+    },
+    {
+     "wer": "kapitaenin",
+     "text": "Setzen Sie sich, bitte. Ich habe hier dreiundzwanzig Jahre lang gestanden, weil der Stuhl jemandem gehört."
+    },
+    {
+     "wer": "marlies",
+     "text": "Wem denn?"
+    },
+    {
+     "wer": "ich",
+     "text": "Das steht in Ihrem Umschlag."
+    }
+   ],
+   "wenn": [
+    "m_licht16",
+    "f_tafel16"
+   ],
+   "titel": "Von links",
+   "zu": "stationsmitte_hafen",
+   "personen": {
+    "enzo": "am_blinker",
+    "marlies": "am_schiffsbuch",
+    "kapitaenin": [
+     4.5,
+     4.5
+    ]
+   }
+  },
+  {
+   "id": "stuhl_a16",
+   "zeilen": [
+    "Marlies sieht den Drehstuhl an. Sie setzt sich nicht.",
+    {
+     "wer": "enzo",
+     "text": "Marlies. Von mir."
+    },
+    {
+     "wer": "marlies",
+     "text": "Was ist von dir?"
+    },
+    {
+     "wer": "enzo",
+     "text": "Dass du nur die Hälfte hast. Ich hab den Brief gelesen. Mit der da, durch den Umschlag. Und dann hab ich zu Hedda gesagt, sie soll das Schöne weglassen. Ich war das."
+    },
+    "Man hört die Lampe summen. Marlies sieht lange auf den runden Rand aus Messing. Dann holt sie ihr altes Blatt heraus und hält es daneben. Der Ring passt.",
+    {
+     "wer": "marlies",
+     "text": "Fünfundsechzig Jahre lang habe ich gedacht, da hätte jemand seine Tasse abgestellt."
+    },
+    {
+     "wer": "enzo",
+     "text": "Schrei mich an."
+    },
+    {
+     "wer": "marlies",
+     "text": "Nachher. Jetzt sitzt da unten ein Mann und bewacht mein Ei. Du bleibst genau da stehen, Enzo. Und halt die Lampe ruhig."
+    },
+    "Sie setzt sich auf den Drehstuhl. Er quietscht kein bisschen. Jemand hat ihn all die Jahre geölt."
+   ],
+   "wenn": [
+    "ereignis:licht16",
+    "g_zb_enzo_sagt"
+   ],
+   "gibt": [
+    "m_stuhl16"
+   ],
+   "titel": "Das vierte Wort"
+  },
+  {
+   "id": "stuhl_b16",
+   "zeilen": [
+    "Marlies legt die Hand auf die Lehne. Dann setzt sie sich, sehr vorsichtig, wie man sich auf den Platz von jemand anderem setzt. Der Stuhl quietscht kein bisschen. Jemand hat ihn all die Jahre geölt.",
+    {
+     "wer": "marlies",
+     "text": "Enzo, warum siehst du mich so an?"
+    },
+    {
+     "wer": "enzo",
+     "text": "Hat mir jemand geraten."
+    },
+    {
+     "wer": "marlies",
+     "text": "Du hast mich noch nie so lange angesehen, ohne dabei an einer Lampe zu drehen."
+    },
+    {
+     "wer": "enzo",
+     "text": "Ich dreh ja gleich wieder."
+    },
+    "Er dreht aber nicht. Er hält sie nur fest."
+   ],
+   "wenn": [
+    "ereignis:licht16",
+    "g_zb_enzo_teller"
+   ],
+   "gibt": [
+    "m_stuhl16"
+   ],
+   "titel": "Der Stuhl am Fenster"
+  },
+  {
+   "id": "ansage16",
+   "zeilen": [
+    "Enzo macht das Licht aus und wieder an. Zweimal. Weit hinten, zwischen den Speichern, fliegen Krähen auf.",
+    "Marlies rückt das Mikrofon eine Handbreit näher. Sie sieht nicht auf das Blatt. Sie sieht auf das Wasser.",
+    {
+     "wer": "marlies",
+     "text": "Guten Tag. Schön, dass Sie da … sind. Wir erwarten hohen Besuch um halb sechs. Bleiben Sie bis dahin bitte sitzen. Dieser Hafen ist von hinten am schönsten. Um sechs macht eine Dame mit einem Buch ihren Spaziergang. Es liegen ausschließlich Glückwünsche vor. Und das Büfett ist … eröffnet."
+    },
+    "Auf dem Kai bleiben die Leute stehen. In der Fischbude wird es still, bis auf den Hering. Frau Ohlsen steht vor dem Wegweiser und hält sich beide Ohren zu. Sie lächelt dabei.",
+    {
+     "wer": "kapitaenin",
+     "text": "Und jetzt?"
+    },
+    {
+     "wer": "marlies",
+     "text": "Jetzt warten wir auf Antwort. Darin haben Sie ja Übung."
+    },
+    "Zwischen den Speichern geht ein Licht an. Und aus. Und wieder an."
+   ],
+   "wenn": [
+    "raetsel:r_gruss16"
+   ],
+   "titel": "Schön, dass Sie da sind"
+  },
+  {
+   "id": "antwort16",
+   "zeilen": [
+    "Frau Adomako holt das Schiffsbuch und schlägt die Seite von heute auf. Sie schreibt den Namen des Schiffes, die Uhrzeit und den Wind. Dann hält sie die Feder über die letzte Spalte.",
+    {
+     "wer": "kapitaenin",
+     "text": "Ich weiß gar nicht, ob man das groß schreibt."
+    },
+    {
+     "wer": "marlies",
+     "text": "Heute ja."
+    },
+    "„Moin“, schreibt Frau Adomako. Sie pustet, bis die Tinte trocken ist. Dann liest sie es sich noch einmal vor.",
+    {
+     "wer": "enzo",
+     "text": "Er blinkt schon wieder!"
+    },
+    "Kurz. Pause. Kurz, kurz. Du siehst auf der Rückseite deiner Fahrkarte nach.",
+    {
+     "wer": "ich",
+     "text": "„Ei.“"
+    },
+    {
+     "wer": "marlies",
+     "text": "Na endlich."
+    }
+   ],
+   "wenn": [
+    "raetsel:r_moin16"
+   ],
+   "titel": "Die leere Spalte",
+   "personen": {
+    "marlies": "am_grusspult",
+    "ohlsen": "an_der_pegeluhr",
+    "arne": "am_wegweiser"
+   }
+  },
+  {
+   "id": "zurueck16",
+   "zeilen": [
+    "Um zehn vor sechs tutet es zwischen den Speichern. Dann kommt die „Frieda“ um die Ecke, mit dem Heck zuerst. Sie fährt rückwärts wie andere Leute vorwärts.",
+    "Der Tisch steht noch. Die Decke liegt glatt. Am Steuer steht ein alter Mann mit einer Serviette um den Hals und legt an, dass man es nicht einmal hört.",
+    {
+     "wer": "hein",
+     "text": "Moin!"
+    },
+    "Tjark fängt die Leine, legt sie um den Poller und steckt den Knoten beim ersten Mal. Herr Pfennigsdorf salutiert. Der Papagei auf seiner Schulter sagt: „In Pantoffeln?“",
+    "Dann kommt Frau Ohlsen die Brücke herunter. Sie hat das Buch dabei. Alle sehen auf einmal sehr genau das Wasser an.",
+    {
+     "wer": "ohlsen",
+     "text": "Die „Frieda“ liegt an ihrem Platz. Es ist fünf vor sechs. Ich nehme an, da lag sie den ganzen Tag?"
+    },
+    "Es ist so still, dass man die Kanne von Herrn Rahimi hört. Alle warten darauf, dass Hein Ja sagt.",
+    {
+     "wer": "hein",
+     "text": "Nein, Gesche. Ich bin gefahren."
+    },
+    "Frau Ohlsen macht die Augen zu. Dann schlägt sie das Buch auf."
+   ],
+   "wenn": [
+    "m_flut16"
+   ],
+   "titel": "Von hinten am schönsten",
+   "zeit": "abend",
+   "zu": "an_der_laufplanke",
+   "personen": {
+    "hein": "am_steuerrad",
+    "ohlsen": [
+     17.5,
+     23.5
+    ],
+    "arne": [
+     16.5,
+     22.5
+    ],
+    "tjark": "am_losen_tau",
+    "zoellner": [
+     15.5,
+     24.5
+    ],
+    "rahimi": "an_der_fruehbank",
+    "wiebke": [
+     13.5,
+     24.5
+    ]
+   }
+  },
+  {
+   "id": "buch16",
+   "zeilen": [
+    "Frau Ohlsen liest, was du geschrieben hast. Sie liest es zweimal. Dann blättert sie nach hinten, dorthin, wo die Vorschriften eingeklebt sind.",
+    {
+     "wer": "ohlsen",
+     "text": "Paragraf elf. „Kann der Schiffer nicht selbst fahren, so darf ein Lotse einspringen, der den Strom kennt.“ Kennst du den Strom, Hein?"
+    },
+    {
+     "wer": "hein",
+     "text": "Ich hab ihm gerade eben noch etwas beigebracht."
+    },
+    {
+     "wer": "ohlsen",
+     "text": "Vom Patent steht hier nichts. Ich habe das elf Jahre lang gewusst. Aber es hat mir ja nie jemand gesagt, dass er gern einspringen würde."
+    },
+    "Sie sieht über den Rand des Buches zu Arne Harms hinüber.",
+    {
+     "wer": "ohlsen",
+     "text": "Herr Harms. Wie geht es Ihnen eigentlich samstags?"
+    },
+    {
+     "wer": "arne",
+     "text": "Samstags? Gut."
+    },
+    "Sie wartet. Tjark tritt ihm auf den Fuß.",
+    {
+     "wer": "arne",
+     "text": "Ganz schlimm. Samstags ist es immer ganz schlimm."
+    },
+    {
+     "wer": "ohlsen",
+     "text": "Dann trage ich das so ein. Jeden Samstag bei Hochwasser. Mit Schuhen, Hein."
+    },
+    {
+     "wer": "hein",
+     "text": "Mit Schuhen."
+    },
+    "Oben geht die Tür der Station auf. Marlies kommt die Treppe herunter, an Enzos Arm. Sie bleibt vor der Laufplanke stehen und sieht sie an, ziemlich lange. Dann geht sie hinüber."
+   ],
+   "wenn": [
+    "bericht"
+   ],
+   "titel": "Paragraf elf",
+   "personen": {
+    "marlies": [
+     26.5,
+     24.5
+    ],
+    "enzo": [
+     28.5,
+     24.5
+    ],
+    "kapitaenin": "am_grusspult",
+    "milo": [
+     28.5,
+     18.5
+    ],
+    "arne": "am_wegweiser",
+    "ohlsen": "an_der_pegeluhr",
+    "wiebke": "hinter_der_theke",
+    "rahimi": "an_der_reling",
+    "zoellner": "an_der_kaikante"
+   }
+  },
+  {
+   "id": "brief_a16",
+   "zeilen": [
+    "Marlies hebt den linken Teller hoch und legt alles nebeneinander auf die Decke. Oben, unten und den schmalen Streifen. Zum ersten Mal passt es zusammen.",
+    "Dann liest sie. Enzo sieht nicht aufs Wasser. Er sieht sie an, und man merkt, wie schwer das ist.",
+    {
+     "wer": "marlies",
+     "text": "„Er fährt die Post und hat sehr kalte Hände“, hat Hedda dazugeschrieben. Sie schreibt sonst nie etwas dazu."
+    },
+    {
+     "wer": "enzo",
+     "text": "Es war März."
+    },
+    {
+     "wer": "marlies",
+     "text": "Es war nicht der März."
+    }
+   ],
+   "wenn": [
+    "m_geben16",
+    "g_zb_enzo_sagt"
+   ],
+   "gibt": [
+    "f_streifen16",
+    "f_brief16"
+   ],
+   "titel": "Alles, was schön ist"
+  },
+  {
+   "id": "brief_b16",
+   "zeilen": [
+    "Marlies liest die untere Hälfte. Sie liest sie noch einmal, und dabei bewegen sich ihre Lippen. Dann will sie das Blatt unter den Teller schieben, damit es nicht wegfliegt. Darunter liegt schon etwas.",
+    "Sie liest auch den Streifen. Enzo sieht nicht aufs Wasser. Er sieht sie an, wie du es ihm gesagt hast.",
+    {
+     "wer": "marlies",
+     "text": "Du."
+    },
+    {
+     "wer": "enzo",
+     "text": "Ich war das."
+    },
+    {
+     "wer": "marlies",
+     "text": "Fünfundsechzig Jahre lang habe ich überlegt, wer so etwas tut. Es waren immer sehr große Männer mit Schnurrbart."
+    },
+    {
+     "wer": "enzo",
+     "text": "Schnurrbart hatte ich nie. Kratzt am Kabel."
+    }
+   ],
+   "wenn": [
+    "m_geben16",
+    "g_zb_enzo_teller"
+   ],
+   "gibt": [
+    "f_streifen16",
+    "f_brief16"
+   ],
+   "titel": "Alles, was schön ist"
+  },
+  {
+   "id": "brief16",
+   "zeilen": [
+    "Marlies faltet die Serviette. Dann faltet sie sie wieder auseinander.",
+    {
+     "wer": "marlies",
+     "text": "Mach bitte das Licht aus, Enzo. Eine Minute."
+    },
+    "Enzo zieht den Stecker der Lampe über dem Tisch. Es ist ganz dunkel auf der „Frieda“. Man hört das Wasser und jemanden, der sich die Nase putzt. Es könnten auch zwei sein.",
+    {
+     "wer": "marlies",
+     "text": "So. Wieder an."
+    },
+    "Sie hat die Brille wieder auf. Sie sitzt sehr gerade.",
+    {
+     "wer": "marlies",
+     "text": "Ich wäre gefahren, Enzo."
+    },
+    {
+     "wer": "enzo",
+     "text": "Ich weiß."
+    },
+    {
+     "wer": "marlies",
+     "text": "Und ich hätte dir geschrieben. Jeden Tag."
+    },
+    "Enzo macht den Mund auf. Es kommt nichts heraus. Damit hatte er in fünfundsechzig Jahren nicht gerechnet.",
+    "Marlies nimmt das Ei. Es ist das letzte. Sie schneidet es genau in der Mitte durch, von oben bis unten, sehr gerade. Dann legt sie ihm die eine Hälfte auf den Teller.",
+    {
+     "wer": "marlies",
+     "text": "Hier. Damit kennst du dich ja aus."
+    },
+    "Dann steht sie auf. Sie geht zur Reling und legt die Hände an den Mund.",
+    {
+     "wer": "marlies",
+     "text": "Ja!"
+    },
+    "Oben am Fenster fährt Frau Adomako herum. Der Lautsprecher knackt. Es dauert ein wenig, denn sie muss erst Luft holen.",
+    {
+     "wer": "kapitaenin",
+     "text": "Schön, dass Sie da … sind."
+    }
+   ],
+   "wenn": [
+    "f_brief16",
+    "f_streifen16"
+   ],
+   "titel": "Eine Minute dunkel",
+   "personen": {
+    "arne": "an_der_kaibank",
+    "milo": [
+     29.5,
+     19.5
+    ],
+    "marlies": [
+     26.5,
+     24.5
+    ],
+    "enzo": [
+     28.5,
+     24.5
+    ]
+   }
+  },
+  {
+   "id": "knoten16",
+   "zeilen": [
+    {
+     "wer": "arne",
+     "text": "Das dicke hält still. Das dünne geht einmal außen herum. Und dann unter sich selber durch. Das ist der ganze Trick."
+    },
+    {
+     "wer": "milo",
+     "text": "Das dünne macht ja die ganze Arbeit!"
+    },
+    {
+     "wer": "arne",
+     "text": "Ja. Das ist eigentlich nicht in Ordnung."
+    },
+    "Milo zieht fest. Es hält. Er dreht sich halb zu ihm hin und tippt an seine Mütze.",
+    {
+     "wer": "milo",
+     "text": "Da drin steht „Frieda“. Ist das Ihre?"
+    },
+    {
+     "wer": "arne",
+     "text": "Die hab ich mal verliehen. Da war es windig."
+    },
+    {
+     "wer": "milo",
+     "text": "Wollen Sie sie wiederhaben?"
+    },
+    {
+     "wer": "arne",
+     "text": "Nein. Ist sie warm genug?"
+    },
+    {
+     "wer": "milo",
+     "text": "Im Winter zieh ich die Kapuze drüber."
+    },
+    {
+     "wer": "arne",
+     "text": "Das ist gut. Das mach man."
+    },
+    "Auf der „Frieda“ läutet jemand die Glocke. Arne Harms sieht hinüber, und dann sieht er auf seine Hände.",
+    {
+     "wer": "arne",
+     "text": "Willst du mal rauf? Nur kurz. Sie ist ja festgemacht."
+    },
+    "Milo will. Man sieht es ihm bis in die Schuhe an.",
+    {
+     "wer": "milo",
+     "text": "Ich hab’s Mama versprochen. Nur nicht aufs Wasser."
+    },
+    "Eine Weile sagt keiner etwas.",
+    {
+     "wer": "arne",
+     "text": "Dann bleibst du hier. Versprochen ist versprochen."
+    },
+    "Er sagt es sehr leise. Dann gibt er Milo die beiden Enden, mit dem Knoten in der Mitte. „Nimm mit“, sagt er. „Zum Üben.“"
+   ],
+   "wenn": [
+    "m_leise16"
+   ],
+   "gibt": [
+    "f_muetze16"
+   ],
+   "titel": "Der zwölfte Knoten",
+   "personen": {
+    "milo": [
+     29.5,
+     19.5
+    ],
+    "arne": "an_der_kaibank"
+   }
+  },
+  {
+   "id": "schluss16",
+   "zeilen": [
+    "Marlies trägt eine Kapitänsmütze, die ihr zu groß ist. Sie steigt nicht mit ein.",
+    {
+     "wer": "marlies",
+     "text": "Bis Mittwoch in vierzehn Tagen. Dann muss ich nachsehen, was Sie mit meinem Büro gemacht haben. Und Enzo bleibt auch. Er muss mir noch etwas erklären, und er erklärt langsam."
+    },
+    {
+     "wer": "enzo",
+     "text": "Zwei Rückfahrkarten. Hab ich eben gekauft. Um die Gondel kümmert sich Herr Wenk."
+    },
+    {
+     "wer": "marlies",
+     "text": "Er hat mich vorher gefragt."
+    },
+    "Sie sagt es so, dass Enzo rot wird bis unter die Mütze.",
+    "Als der Zug anfährt, hört ihr es über dem ganzen Hafen. „Kommen Sie gut nach“, sagt die Stimme. Dann holt sie Luft. „Hause.“",
+    "Milo hängt am Fenster. Unten auf dem Kai, neben dem Briefkasten, steht ein Mann ohne Mütze. Milo winkt.",
+    "Der Mann hebt die Hand. Diesmal nimmt er sie nicht wieder herunter, bis der Zug um die Kurve ist."
+   ],
+   "wenn": [
+    "m_gehen16"
+   ],
+   "titel": "Kommen Sie gut nach Hause"
+  }
+ ],
+ "bericht": {
+  "titel": "Vorkommnisse",
+  "saetze": [
+   "Um zehn nach zehn legte die „Frieda“ ab. Am Steuer stand ein Lotse, weil {wer} {grund}.",
+   "Den Anlass dafür sagt der Schiffer nicht. Dass er ihn nicht sagt, steht hiermit da.",
+   "Der Lotse {tat}, bis das Wasser wiederkam.",
+   "Es fehlt {schaden}.",
+   "Gemeldet hat es {melder}."
+  ],
+  "hilfen": [
+   "Wer sollte heute am Steuer stehen und konnte nicht?",
+   "Was hat Hein den ganzen Tag über getan? Und was hat er am Ende doch gegessen?",
+   "Eben hat es jemand laut gesagt, obwohl alle auf das Wasser sahen."
+  ],
+  "luecken": {
+   "wer": {
+    "liste": "schiffer",
+    "wort": 1
+   },
+   "grund": {
+    "liste": "gruende",
+    "wort": 2
+   },
+   "tat": {
+    "liste": "taten",
+    "wort": 0
+   },
+   "schaden": {
+    "liste": "schaeden",
+    "wort": 1
+   },
+   "melder": {
+    "liste": "zeugen",
+    "wort": 2
+   }
+  },
+  "listen": {
+   "schiffer": [
+    {
+     "text": "Tjark Ohlsen"
+    },
+    {
+     "text": "Arne Harms"
+    },
+    {
+     "text": "Herr Pfennigsdorf"
+    }
+   ],
+   "gruende": [
+    {
+     "text": "verschlafen hatte"
+    },
+    {
+     "text": "seekrank war"
+    },
+    {
+     "text": "heute nicht selbst fahren konnte"
+    }
+   ],
+   "taten": [
+    {
+     "text": "bewachte das Frühstück"
+    },
+    {
+     "text": "zählte die Krähen"
+    },
+    {
+     "text": "suchte den Weg nach Montevideo"
+    }
+   ],
+   "schaeden": [
+    {
+     "text": "ein Rettungsring"
+    },
+    {
+     "text": "ein Ei"
+    },
+    {
+     "text": "eine Barkasse"
+    }
+   ],
+   "zeugen": [
+    {
+     "text": "der Papagei"
+    },
+    {
+     "text": "kein Mensch"
+    },
+    {
+     "text": "der Lotse selbst"
+    }
+   ]
+  },
+  "wenn": [
+   "ereignis:zurueck16"
+  ],
+  "gibt": [
+   "a16_bericht"
+  ]
+ }
+}

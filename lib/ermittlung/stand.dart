@@ -210,6 +210,9 @@ class ErmittlungsStand extends ChangeNotifier {
 
   bool umgelegt(String ding) => _umgelegt.contains(ding);
 
+  /// Räume, die es auf der Karte noch nicht gibt.
+  Set<String> get verborgen => {for (final MapEntry(:key, :value) in kapitel.verborgen.entries) if (!_gilt(value)) key};
+
   bool verschlossen(String ding) => switch (kapitel.dinge[ding]) { null => false, final d => !_gilt(d.schluessel) };
 
   /// Öffnet oder schließt, löscht oder zündet an. Verschlossenes gibt nicht nach.

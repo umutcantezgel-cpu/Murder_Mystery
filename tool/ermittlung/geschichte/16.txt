@@ -1,0 +1,2252 @@
+// Zweites Buch, vierter Monat. Marlies und Enzo fahren nach Hamburg. Am Hafen fehlt eine Barkasse mitsamt dem Frühstück, und alle lassen in ihrer Aussage denselben Mann weg.
+@kapitel minuten=100 start=hallenmitte zeit=tag trocken akte=hafen ende=ereignis:schluss16 braucht=f_vierte13,b1_streifen nimmt=f_frieda14,f_karte15 verborgen=barkasse:ereignis:zurueck16
+# Der Frühzug
+= The early train
+* Bestellt ist ein Frühstück auf dem Wasser. Das Wasser ist da.
+= Breakfast on the water has been ordered. The water is here.
+
+@vorspann
+Um zwei Minuten vor sieben steht der Frühzug auf Gleis zwei, mit offenen Türen. So stand er schon einmal da, vor sechsundsechzig Jahren. Damals ist Marlies nicht eingestiegen.
+= At two minutes to seven the early train is standing at platform two with its doors open. It stood there like that once before, sixty-six years ago. That time Marlies didn’t get on.
+Enzo steigt zuerst ein. Dann hält er ihr die Tür auf und sagt nichts. Marlies sieht die Stufe an, ziemlich lange. „Nun mach schon Platz“, sagt sie.
+= Enzo gets on first. Then he holds the door open for her and says nothing. Marlies looks at the step for quite a while. “Well, budge up, then,” she says.
+Der Schaffner locht eine Fahrkarte von neunzehnhunderteinundsechzig. Er macht es sehr langsam. So eine hatte er noch nie.
+= The guard punches a ticket from nineteen sixty-one. He does it very slowly. He has never had one like it.
+Ihr seid zu viert. Milo hat Ferien und darf mit. Seine Mutter hat ihm die Mütze gerade gerückt und nur einen Satz gesagt: „Nur nicht aufs Wasser.“
+= There are four of you. Milo is on holiday and is allowed to come. His mother straightened his cap and said only one thing: “Just not on the water.”
+In deiner Tasche steckt ein grauer Umschlag. Walter hat ihn noch durchs Zugfenster gereicht. Buch fünfunddreißig, erste Zeile. Er ist für Marlies, und sie weiß es. „Erst am Wasser“, hat sie gesagt.
+= In your bag is a grey envelope. Walter passed it up through the train window. Book thirty-five, first line. It is for Marlies, and she knows it. “Not until we’re by the water,” she said.
+Jetzt ist es halb elf, und ihr seid am Hafen. Es riecht nach Fisch, nach Tee und nach nassem Seil. Bestellt ist ein Frühstück für zwei, auf einer Barkasse. Sie ist nur nicht da.
+= Now it is half past ten, and you are at the harbour. It smells of fish, of tea and of wet rope. Breakfast for two has been ordered, on a launch. Only the launch isn’t there.
+
+@abspann
+Am Montag um acht kommt ein Frachter aus Valparaíso den Strom herauf. „Guten Morgen“, sagt eine Stimme über dem Wasser. „Schön, dass Sie da sind.“ Der Frachter tutet. Seit Samstag tun sie das alle.
+= At eight on Monday a freighter from Valparaíso comes up the river. “Good morning,” says a voice above the water. “How nice that you are here.” The freighter sounds its horn. They have all been doing that since Saturday.
+Hein Kröger fährt jetzt jeden Samstag, wenn Arne nicht kann. Arne kann samstags nie. Es steht im Buch, und es ist unterschrieben.
+= Hein Kröger now takes the wheel every Saturday when Arne can’t. On Saturdays Arne never can. It is in the book, and it has been signed.
+Auf dem Drehstuhl am Fenster liegt ein Kissen. In einer Handtasche stecken zwei Fahrkarten. Rückfahrt, beide.
+= There is a cushion on the swivel chair by the window. In a handbag there are two tickets. Both of them are returns.
+Und spät am Samstagabend steht Frau Brenner am Bahnsteig. Sie nimmt Milo die Mütze ab und riecht daran. Fisch, Tee und nasses Seil. „Warst du auf dem Wasser?“, fragt sie.
+= And late on Saturday evening Mrs. Brenner is standing on the platform. She takes Milo’s cap off and smells it. Fish, tea and wet rope. “Were you on the water?” she asks.
+„Nein“, sagt Milo. „Ich hab’s doch versprochen. Aber die gibt es wirklich, Mama. Die ‚Frieda‘.“ Sie setzt ihm die Mütze wieder auf. Es dauert länger, als es müsste.
+= “No,” says Milo. “I promised, didn’t I? But she’s real, Mum. The ‘Frieda’.” She puts the cap back on his head. It takes longer than it needs to.
+
+// ------------------------------------------------------------- Personen
+@personen enzo=am_fenster_halle marlies=auf_der_gruenen_bank milo=an_der_anzeige arne=am_wegweiser tjark=am_losen_tau ohlsen=an_der_pegeluhr wiebke=hinter_der_theke rahimi=am_teppichtisch zoellner=hinter_dem_zoll kapitaenin=am_grusspult
+
+// ------------------------------------------------------------- Türen und Möbel
+@ding laufplanke zu=ereignis:zurueck16
+! Hier hört der Ponton auf. Eine Laufplanke liegt bereit. An ihrem Ende ist nichts als Wasser.
+= This is where the pontoon ends. A gangplank is lying ready. At the end of it there is nothing but water.
+@ding budeneis
+An der Tür kleben siebenunddreißig Zettel. „Herr Rahimi: Tee gegen Fisch, passt.“ „Tjark: noch zwei Brötchen gut.“ „Gesche: hat nichts gesehen, hat aber gegessen.“
+= There are thirty-seven notes stuck to the door. “Mr. Rahimi: tea for fish, we’re even.” “Tjark: two more rolls to come.” “Gesche: saw nothing, but did eat.”
+@ding hymnen_1
+Hundertfünfzig Hymnen, nach Himmelsrichtungen geordnet. Eine Platte ist noch verschweißt. Es ist die von der Schweiz. „Man weiß ja nie“, steht darauf.
+= A hundred and fifty anthems, arranged by points of the compass. One record is still sealed. It is the Swiss one. “You never know,” it says on it.
+@ding farbregal
+Vierzehn Töpfe. Auf dreizehn steht „Blau“. Auf dem letzten steht „Blau, aber richtig“.
+= Fourteen tins. On thirteen of them it says “Blue”. On the last one it says “Blue, but properly”.
+@ding stiefelregal
+Zwölf Paar Gummistiefel. In einem Stiefel wohnt ein Butterbrot. Es ist noch gut.
+= Twelve pairs of rubber boots. A sandwich lives in one of them. It is still good.
+@ding hallentelefon
+In der Zelle hängt ein Schild: „Bitte kurz fassen. Draußen warten Schiffe.“
+= There is a sign in the booth: “Please keep it short. There are ships waiting outside.”
+@ding pfeffer
+Du hebst den Deckel nur ein bisschen. Dann musst du elfmal niesen. Hinter den Teppichen sagt jemand: „Gesundheit. Das war der gute.“
+= You lift the lid only a little. Then you have to sneeze eleven times. Behind the carpets somebody says, “Bless you. That was the good one.”
+@ding zolltresor
+Am Tresor klebt ein Zettel: „Leer. Bitte nicht noch einmal aufbrechen.“
+= There is a note stuck to the safe: “Empty. Please do not break in again.”
+@ding schliess_1
+In Fach neun liegt ein einzelner Rollschuh. Jemand hat die Gebühr bis Weihnachten im Voraus bezahlt.
+= In locker nine lies a single roller skate. Somebody has paid the fee in advance until Christmas.
+
+// ============================================================= Erster Akt: Nicht gestohlen, nur weg
+@ziel z_enzo16 fertig=f_bestellt16,f_zimmer16
+# Enzo steht am Fenster und sieht aufs Wasser. Frag ihn, was los ist.
+= Enzo is standing at the window, looking at the water. Ask him what is going on.
+? Das Fenster zum Kai ist gleich neben dir.
+= The window to the quay is right beside you.
+@gespraech enzo wenn=!ereignis:sechs16
+Enzo hat die Nase fast an der Scheibe. In der einen Hand hält er seine Mütze, in der anderen eine Quittung.
+= Enzo’s nose is almost touching the glass. In one hand he is holding his cap, in the other a receipt.
+enzo: „Frieda“, steht hier. Halb elf, Frühstück für zwei, auf dem Wasser. Bezahlt hab ich im Februar. Und jetzt guck.
+= “Frieda”, it says here. Half past ten, breakfast for two, on the water. I paid in February. And now look.
++thema weg_e16 gibt=f_bestellt16
+# Was soll ich sehen?
+= What am I supposed to see?
+enzo: Nichts. Das ist es ja. Da ist der Ponton, da ist das Tau, und dann kommt Wasser. Die ganze Barkasse ist weg. Mitsamt dem Frühstück.
+= Nothing. That’s just it. There’s the pontoon, there’s the rope, and then there’s water. The whole launch is gone. And the breakfast with it.
+enzo: Siehst du vielleicht irgendwo den Tisch? Oder die Teller? Es sind zwei. Auf den linken kommt es an.
+= Can you see the table anywhere, maybe? Or the plates? There are two. It’s the left one that matters.
+ich: Warum auf den linken?
+= Why the left one?
+enzo: Nur so. Da sitzt sie.
+= No reason. That’s where she’s sitting.
++thema hamburg_e16 gibt=f_zimmer16
+# Warst du schon einmal in Hamburg?
+= Have you ever been to Hamburg before?
+enzo: Nie. Ich bin ja nie weiter gekommen als bis zur Talstation. Aber vorgestellt hab ich es mir. Da drüben hätte sie gesessen, hinter dem Fenster mit den Fahnen. Und gewohnt hätte sie mit Blick aufs Wasser.
+= Never. I never got further than the valley station, did I? But I’ve pictured it. She’d have sat over there, behind the window with the flags. And she’d have had a room with a view of the water.
+Er macht den Mund zu. Er sieht aus wie jemand, dem eine Glühbirne heruntergefallen ist.
+= He shuts his mouth. He looks like somebody who has just dropped a light bulb.
+enzo: Sagt man doch so. Blick aufs Wasser.
+= That’s just something people say. View of the water.
++thema wahl_e16
+# Warum gerade die „Frieda“?
+= Why the “Frieda” of all launches?
+enzo: Auf dem Zettel standen zwölf. Milo hat gesagt: Nimm die. Mehr war da nicht.
+= There were twelve on the list. Milo said, take that one. That’s all there was to it.
++nichts
+enzo: Im Theater wusste man wenigstens, wer das Licht ausgemacht hat.
+= At the theatre at least you knew who’d turned the light off.
+enzo: Sag Marlies, es verspätet sich. Das ist nicht gelogen. Hoffe ich.
+= Tell Marlies it’s running late. That isn’t a lie. I hope.
+@fakt f_bestellt16 aussage
+# Ein Frühstück für zwei
+= Breakfast for two
+Enzo hat im Februar ein Frühstück auf der Barkasse „Frieda“ bestellt, heute um halb elf. Die Barkasse ist fort, und der gedeckte Tisch mit ihr. Enzo fragt vor allem nach dem linken Teller.
+= In February Enzo ordered breakfast on the launch “Frieda”, for half past ten today. The launch is gone, and so is the table that was laid on it. What Enzo asks about most is the left plate.
+@fakt f_zimmer16 aussage
+# „Blick aufs Wasser“
+= “A view of the water”
+Enzo sagt, Marlies hätte hinter dem Fenster mit den Fahnen gearbeitet und mit Blick aufs Wasser gewohnt. Dann hat er sehr schnell den Mund zugemacht. Er war noch nie in Hamburg.
+= Enzo says Marlies would have worked behind the window with the flags and lived in a room with a view of the water. Then he shut his mouth very quickly. He has never been to Hamburg before.
+
+@ziel z_marlies16 fertig=f_vonwem16
+# In deiner Tasche steckt ein Umschlag für Marlies. Gib ihn ihr.
+= There is an envelope for Marlies in your bag. Give it to her.
+? Sie sitzt auf der grünen Bank in der Wartehalle.
+= She is sitting on the green bench in the waiting hall.
+? Lass dir erst zeigen, was sie selbst mitgebracht hat.
+= First let her show you what she has brought herself.
+@gespraech marlies wenn=!ereignis:stimme16
+Marlies sitzt sehr gerade auf der grünen Bank. Neben ihr steht die Handtasche, hinter ihr der Schrankkoffer. Sie sieht aus, als warte sie auf ein Stichwort.
+= Marlies is sitting very upright on the green bench. Her handbag is beside her, the wardrobe trunk behind her. She looks as if she were waiting for her cue.
+marlies: Sagen Sie mir nicht, wie spät es ist. Ich bin sechsundsechzig Jahre zu spät. Da kommt es auf zehn Minuten nicht an.
+= Don’t tell me what time it is. I’m sixty-six years late. Ten minutes won’t make any difference.
++thema umschlag_m16 gibt=f_oben16
+# Ich habe etwas für Sie. Aus Buch fünfunddreißig.
+= I have something for you. From book thirty-five.
+marlies: Ich weiß. Ich habe die Liste ja geschrieben. Erste Zeile: Engel. Ich habe es ganz klein geschrieben, damit niemand fragt. Es hat auch niemand gefragt. Das hat mich dann geärgert.
+= I know. I wrote the list, didn’t I? First line: Engel. I wrote it very small, so that nobody would ask. And nobody did ask. Then I was cross about it.
+Sie macht die Handtasche auf und holt ein Blatt heraus. Es ist vom vielen Falten weich geworden. Unten ist es sehr gerade abgeschnitten.
+= She opens her handbag and takes out a sheet of paper. It has gone soft from being folded so often. At the bottom it has been cut off very straight.
+marlies: Das ist die obere Hälfte. Ich habe immer gedacht, es ist der ganze Brief. Ich habe mich nur gewundert, dass keiner unterschrieben hat. Ich fand das unhöflich. Fünfundsechzig Jahre lang.
+= This is the top half. I always thought it was the whole letter. I only wondered why nobody had signed it. I thought that was rude. For sixty-five years.
++thema wem_m16 wenn=f_oben16 gibt=f_vonwem16
+# Hier ist die untere Hälfte.
+= Here is the bottom half.
+Marlies streckt die Hand aus. Dann legt sie die Hand wieder auf die Handtasche.
+= Marlies holds out her hand. Then she puts it back on the handbag.
+marlies: Erst will ich wissen, von wem.
+= First I want to know who from.
+ich: Von der Stelle in Hamburg, nehme ich an.
+= From the people in Hamburg, I imagine.
+marlies: Ich meine nicht, wer geschrieben hat. Ich meine, wer gestrichen hat. Jemand wollte einmal, dass ich nur das hier lese. Den möchte ich kennen. Sonst lese ich den ganzen Brief und denke dabei nur an ihn.
+= I don’t mean who wrote it. I mean who cut it. Somebody once wanted me to read only this. I’d like to know who. Otherwise I’ll read the whole letter and think of nobody but them.
++thema band_m16 wenn=f_oben16
+# Was für ein Band haben Sie damals geschickt?
+= What sort of tape did you send them back then?
+marlies: Ein Probeband. Das war im Winter, nachdem der Zug ohne mich gefahren war. Ich dachte: Ich selbst traue mich nicht hin, also schicke ich meine Stimme voraus. Eine Stimme braucht keinen Koffer.
+= An audition tape. It was the winter after the train had left without me. I thought: I don’t dare to go myself, so I’ll send my voice on ahead. A voice doesn’t need a suitcase.
+marlies: Und dann kam das da. Leider schon vergeben. Ich habe noch dreißig Jahre gesendet, immer von zu Hause aus. Aber gefragt habe ich nie wieder irgendwo.
+= And then that came. Unfortunately already filled. I broadcast for another thirty years, always from home. But I never asked anywhere again.
++thema koffer_m16
+# Was ist in dem großen Koffer?
+= What is in the big trunk?
+marlies: Alles von Liste drei. „Auf keinen Fall ohne.“ Wir haben ihn gestern vorausgeschickt. Und einiges von Liste eins. Falls ich mich irre.
+= Everything from list three. “On no account without.” We sent it on ahead yesterday. And a few things from list one. In case I’m wrong.
++nichts
+marlies: Das Frühstück verspätet sich, sagt Enzo. Enzo sagt so etwas sonst nie so leise.
+= Breakfast is running late, says Enzo. Enzo never says that sort of thing so quietly.
+marlies: Fragen Sie, wer hier zuständig ist. Und dann fragen Sie den daneben.
+= Ask who is in charge here. And then ask the person next to them.
+@fakt f_oben16 schrift
+# Marlies’ obere Hälfte
+= Marlies’s top half
+Mit der Maschine geschrieben, unten glatt abgeschnitten. Mitten auf dem Blatt ist ein blasser brauner Ring, als hätte dort einmal etwas Heißes gestanden.
+= Typewritten, cut off cleanly at the bottom. In the middle of the sheet there is a faint brown ring, as if something hot had once stood there.
+- An Fräulein M. Engel, Studio Tannenhöhe. Im März neunzehnhundertzweiundsechzig
+= To Miss M. Engel, Fir Hill Studio. March nineteen sixty-two
+- Haben Sie Dank für Ihr Band.
+= Thank you for your tape.
+- Die Stelle als Ansagerin im Funkhaus ist leider schon vergeben.
+= The post of announcer at the broadcasting house has unfortunately already been filled.
+- Das tut uns leid.
+= We are sorry about that.
+@fakt f_vonwem16 schrift
+# Buch fünfunddreißig, erste Zeile
+= Book thirty-five, first line
+Marlies nimmt die untere Hälfte nicht an, bevor sie weiß, wer sie damals weggelassen haben wollte. Der Umschlag bleibt in deiner Tasche. Die vierte Spalte fehlt.
+= Marlies won’t take the bottom half until she knows who wanted it left out back then. The envelope stays in your bag. The fourth column is missing.
+- Was: vier Zeilen, alle schön
+= What: four lines, all of them lovely
+- Wem: Fräulein Engel
+= Whose: Miss Engel
+- Wo: Tannenhöhe, Regal eins
+= Where: Fir Hill, shelf one
+
+@gespraech milo wenn=!ereignis:sechs16
+Milo steht unter der Anzeigetafel. Immer wenn sie umblättert, klappert sie, und er duckt sich. Er trägt die alte Mütze.
+= Milo is standing under the departure board. Whenever it flips over it rattles, and he ducks. He is wearing the old cap.
+milo: Buenos Aires! Die haben hier ein Schiff nach Buenos Aires! Um halb zwei! Ich geh nur gucken. Ich hab’s Mama versprochen. Nur nicht aufs Wasser.
+= Buenos Aires! They’ve got a ship to Buenos Aires here! At half past one! I’m only going to look. I promised Mum. Just not on the water.
++thema winken16 gibt=f_winken16
+# Hast du die Barkasse noch gesehen?
+= Did you see the launch while it was still here?
+milo: Klar! Gleich als wir ankamen. Ich stand da am Fenster, und du hast die Fahrkarten gesucht. Auf dem Schiff war ein Tisch mit einer weißen Decke. Und davor stand ein Mann und hat gewartet. Dem hab ich gewunken.
+= Sure! Right when we got here. I was at the window, and you were looking for the tickets. There was a table on the boat, with a white cloth. And a man was standing in front of it, waiting. I waved to him.
+ich: Und dann?
+= And then?
+milo: Er hat die Hand gehoben. So. Und dann hat er sie wieder runtergenommen und ist weggegangen. Ganz schnell. Und dann musste ich Koffer zählen.
+= He put his hand up. Like this. And then he took it down again and walked off. Really fast. And then I had to count suitcases.
++thema muetze_m16
+# Und warum sollte Enzo gerade die „Frieda“ nehmen?
+= And why did you want Enzo to take the “Frieda”?
+milo: Weil das in meiner Mütze steht! Innen! Ich wollte gucken, ob es die in echt gibt.
+= Because it says so in my cap! On the inside! I wanted to see whether she’s real.
+milo: Mama hab ich nur gesagt: irgendeine Barkasse. Wie sie heißt, hab ich weggelassen. Sie hat so geguckt.
+= I only told Mum it was some launch or other. I left out what she’s called. She had that look.
++nichts
+milo: Das weiß ich nicht. Aber in Buenos Aires ist es jetzt noch früh.
+= I don’t know. But it’s still early in Buenos Aires.
+@fakt f_winken16 aussage
+# Der Mann vor dem gedeckten Tisch
+= The man in front of the laid table
+Milo stand kurz nach zehn am Fenster der Wartehalle und hat dem Mann vor der „Frieda“ gewunken. Der hob die Hand. Dann nahm er sie wieder herunter und ging sehr schnell weg.
+= Shortly after ten Milo was at the window of the waiting hall and waved to the man in front of the “Frieda”. The man raised his hand. Then he took it down again and walked away very fast.
+
+@ziel z_fragen16 wenn=f_bestellt16 fertig=f_arne_a16,f_tjark16,f_ohlsen16,f_zoll16,f_tee16,f_efua16,f_sechster16
+# Eine Barkasse verschwindet nicht von allein. Frag am Hafen herum, wer was gesehen hat.
+= A launch doesn’t disappear by itself. Ask around the harbour who saw what.
+? Auf dem Kai, auf dem Ponton und in der Fischbude stehen Leute, die alles sehen.
+= On the quay, on the pontoon and in the fish stall there are people who see everything.
+? Über dem Kai sitzt jemand am Mikrofon. Hinter dem Barkassenbüro geht es hinauf zum Speicher und zum Zoll.
+= Above the quay somebody is at a microphone. Behind the launch office a stair leads up to the warehouse loft and the customs room.
+@gespraech arne wenn=!ereignis:sechs16
+Ein Mann in einer blauen Jacke steht beim Wegweiser und rollt eine Schnur auf, die schon aufgerollt ist. Auf der Jacke steht „Frieda“. Eine Mütze trägt er nicht.
+= A man in a blue jacket is standing by the signpost, winding up a piece of string that is already wound up. On the jacket it says “Frieda”. He isn’t wearing a cap.
+arne: Moin.
+= Moin.
++thema wo_a16 gibt=f_arne_a16
+# Wo ist Ihre Barkasse, Herr Harms?
+= Where is your launch, Mr. Harms?
+arne: Weg.
+= Gone.
+ich: Das haben wir gesehen.
+= So we saw.
+arne: Gestohlen ist sie nicht. Nur weg. Um zehn stand ich noch vor der Planke. Als sie ablegte, stand ich hier beim Wegweiser. Mehr kann ich Ihnen nicht sagen.
+= She hasn’t been stolen. She’s just gone. At ten I was still standing by the gangplank. When she cast off I was here by the signpost. That’s all I can tell you.
+ich: Können Sie nicht, oder wollen Sie nicht?
+= Can’t you, or won’t you?
+Er rollt die Schnur wieder ab.
+= He unwinds the string again.
+arne: Das Geld kriegen die Herrschaften zurück. Heute noch.
+= The lady and gentleman will get their money back. Today.
++thema melden_a16
+# Haben Sie es gemeldet?
+= Have you reported it?
+arne: Nein.
+= No.
+ich: Ihr ganzes Schiff ist fort, und Sie melden es nicht?
+= Your whole boat is gone, and you haven’t reported it?
+arne: So was findet sich wieder an. Ist ja kein Regenschirm.
+= That sort of thing turns up again. It’s not an umbrella.
++nichts
+arne: Dazu kann ich nichts sagen.
+= I can’t say anything about that.
+arne: Zieht es drinnen in der Halle? Am Fenster zieht es nämlich. Da sollte keiner so lange stehen.
+= Is it draughty in the hall? It is by the window, you know. Nobody should stand there too long.
+@fakt f_arne_a16 aussage
+# „Nicht gestohlen. Nur weg.“
+= “Not stolen. Just gone.”
+Arne Harms fährt die „Frieda“. Um zehn stand er vor der Planke. Als sie ablegte, stand er beim Wegweiser. Gemeldet hat er es nicht.
+= Arne Harms is the skipper of the “Frieda”. At ten he was standing by the gangplank. When she cast off he was by the signpost. He hasn’t reported it.
+
+@gespraech tjark wenn=!ereignis:sechs16
+Ein Junge mit zu langen Ärmeln hockt neben dem Poller. Vor ihm liegt ein Tau. Es liegt sehr ordentlich.
+= A boy whose sleeves are too long is crouching beside the bollard. In front of him lies a rope. It is lying very neatly.
+tjark: Moin.
+= Moin.
+ich: Guten Morgen.
+= Good morning.
+tjark: Nee. Moin. Das sagt man den ganzen Tag. Das reicht hier für alles.
+= Nope. Moin. You say it all day long. Round here it does for everything.
++thema tau_t16 gibt=f_tjark16
+# Hast du die „Frieda“ losgemacht?
+= Did you cast off the “Frieda”?
+tjark: Ich war die ganze Zeit bei meiner Leine. Ich lerne das hier. Elf Knoten kann ich schon.
+= I was with my line the whole time. I’m learning the job. I can do eleven knots already.
+ich: Und wer hat gesagt, dass du loswerfen sollst?
+= And who told you to let go?
+Er macht einen Knoten in seinen Ärmel.
+= He ties a knot in his sleeve.
+tjark: Das sag ich nicht. Also, ich sag nicht, dass ich es nicht sag. Ich sag nur nichts.
+= I’m not saying. I mean, I’m not saying that I’m not saying. I’m just not saying anything.
++thema knoten_t16
+# Und welchen Knoten kannst du noch nicht?
+= And which knot can’t you do yet?
+tjark: Den zwölften. Den kann hier nur Arne. Damit kriegt man zwei Enden zusammen, die nicht zusammenpassen. Ein dickes und ein dünnes. Er sagt, er zeigt ihn mir, wenn er ihn selber wieder kann.
+= The twelfth. Arne’s the only one here who can. It’s for joining two ends that don’t go together. A thick one and a thin one. He says he’ll show me when he’s got the hang of it again himself.
++nichts
+tjark: Fragen Sie lieber Oma. Nee. Fragen Sie Oma lieber nicht.
+= Better ask Gran. No. Better not ask Gran.
+tjark: Moin.
+= Moin.
+@fakt f_tjark16 aussage
+# „Die ganze Zeit bei meiner Leine“
+= “With my line the whole time”
+Tjark Ohlsen lernt auf der „Frieda“. Er blieb die ganze Zeit an derselben Stelle auf dem Ponton, beim Tau. Wer ihm gesagt hat, dass er loswerfen soll, sagt er nicht.
+= Tjark Ohlsen is an apprentice on the “Frieda”. He stayed in the same spot on the pontoon the whole time, by the rope. He won’t say who told him to let go.
+
+@gespraech ohlsen wenn=!ereignis:sechs16
+Eine Frau in einem Mantel mit blanken Knöpfen hält ein dickes Buch unter dem Arm. Darauf steht: „Vorkommnisse“.
+= A woman in a coat with shiny buttons is holding a thick book under her arm. On it is written: “Incidents”.
+ohlsen: Hafenaufsicht. Bevor Sie etwas sagen: Überlegen Sie es sich gut.
+= Harbour office. Before you say anything: think it over carefully.
++thema buch_o16
+# Warum soll ich es mir überlegen?
+= Why should I think it over?
+ohlsen: Weil ich alles aufschreiben muss, was man mir sagt. Und was im Buch steht, das hat Folgen. Also sagt mir keiner etwas. Ich bin die am schlechtesten unterrichtete Frau im ganzen Hafen.
+= Because I have to write down everything I’m told. And whatever is in the book has consequences. So nobody tells me anything. I am the worst informed woman in the entire harbour.
+ich: Stört Sie das?
+= Does that bother you?
+ohlsen: Ich habe sehr nette Kollegen.
+= I have very nice colleagues.
++thema zehn_o16 gibt=f_ohlsen16
+# Wo waren Sie, als die „Frieda“ ablegte?
+= Where were you when the “Frieda” cast off?
+ohlsen: Um zehn bin ich oben beim Wegweiser losgegangen. Dann die Brücke hinunter zum Ponton, Schritt für Schritt. Um halb elf lese ich den Wasserstand ab. Ich habe dabei immer nur auf meine Füße gesehen.
+= At ten I set off from the signpost up there. Then down the bridge to the pontoon, step by step. At half past ten I read the tide clock. The whole time I looked at nothing but my feet.
+ich: Sie haben nichts gehört?
+= You didn’t hear anything?
+ohlsen: Ich habe gehört, dass ich nichts gesehen habe.
+= I heard that I hadn’t seen anything.
++thema wasser_o16 gibt=f_pegel16
+# Was zeigt die Uhr da?
+= What does that clock show?
+ohlsen: Das Wasser. Zweimal am Tag kommt es, zweimal geht es. Fast vier Meter! Um acht war es am höchsten. Um drei ist es am niedrigsten. Dann überlegt es sich das wieder.
+= The water. Twice a day it comes, twice a day it goes. Almost four metres! At eight it was at its highest. At three it will be at its lowest. Then it changes its mind again.
++nichts
+ohlsen: Sagen Sie mir das nicht. Bitte. Die Seite von heute ist noch so schön leer.
+= Don’t tell me that. Please. Today’s page is still so nice and empty.
+@fakt f_ohlsen16 aussage
+# „Nur auf meine Füße“
+= “Nothing but my feet”
+Gesche Ohlsen von der Hafenaufsicht stand um zehn beim Wegweiser. Dann ging sie die Brücke hinunter, und um halb elf las sie den Wasserstand ab. Was man ihr sagt, muss sie aufschreiben. Darum sagt ihr keiner etwas.
+= Gesche Ohlsen of the harbour office was by the signpost at ten. Then she went down the bridge, and at half past ten she read the tide clock. She has to write down whatever she is told. That is why nobody tells her anything.
+@fakt f_pegel16 ding
+# Die Pegeluhr
+= The tide clock
+Das Wasser kommt und geht zweimal am Tag und fällt dabei um fast vier Meter. Heute war Hochwasser um acht. Niedrigwasser ist um drei. Danach steigt es wieder.
+= The water comes and goes twice a day and drops by almost four metres. Today high water was at eight. Low water is at three. After that it rises again.
+
+@gespraech wiebke wenn=!ereignis:sechs16
+Über der Theke hängt ein Schild: „Fragen Sie nicht. Es ist Hering.“ Dahinter wendet eine große Frau neun Fische auf einmal.
+= Above the counter hangs a sign: “Don’t ask. It’s herring.” Behind it a tall woman is turning nine fish at once.
+wiebke: Erst essen, dann fragen.
+= Eat first, ask later.
++thema tresen16 gibt=f_sechster16
+# Wer war heute früh schon hier?
+= Who has been in this morning?
+wiebke: Alle. Um vier mach ich auf. Sechs saßen am Tresen, fünf haben bezahlt.
+= Everybody. I open at four. Six sat at the counter, five paid.
+ich: Und der sechste?
+= And the sixth?
+Sie dreht einen Fisch um, den sie gerade erst umgedreht hat.
+= She turns over a fish she has only just turned.
+wiebke: Hab ich sechs gesagt? Dann waren es fünf.
+= Did I say six? Then it was five.
++thema korb16 gibt=f_teller16
+# Haben Sie das Frühstück für die „Frieda“ gemacht?
+= Did you make the breakfast for the “Frieda”?
+wiebke: Zwei Eier, weich. Brötchen, Butter, Erdbeermarmelade. Um Viertel vor zehn hab ich es an Bord getragen. Und unter den linken Teller kam der Umschlag. Der war mit der Post gekommen, mit einem Zettel dran. „Bitte unter den linken. Nicht verwechseln.“
+= Two eggs, soft. Rolls, butter, strawberry jam. I carried it on board at a quarter to ten. And the envelope went under the left plate. It had come in the post with a note attached. “Under the left one, please. Don’t mix them up.”
++nichts
+wiebke: Das weiß ich nicht. Und wenn ich es wüsste, wär es Hering.
+= I don’t know that. And if I did know, it’d be herring.
+@fakt f_sechster16 aussage
+# Sechs am Tresen, fünf haben bezahlt
+= Six at the counter, five paid
+Frau Tams hatte heute früh sechs Gäste. Dann waren es auf einmal nur noch fünf. Wer der sechste war, sagt sie nicht.
+= Mrs. Tams had six customers this morning. Then all of a sudden there were only five. She won’t say who the sixth was.
+@fakt f_teller16 aussage
+# Unter dem linken Teller
+= Under the left plate
+Zum Frühstück gehört ein Umschlag. Enzo hat ihn mit der Post vorausgeschickt. Frau Tams hat ihn unter den linken Teller gelegt, wie es auf dem Zettel stand.
+= An envelope goes with the breakfast. Enzo sent it on ahead by post. Mrs. Tams put it under the left plate, just as it said on the note.
+
+@gespraech rahimi wenn=!ereignis:sechs16
+Zwischen zwei Teppichstapeln steht ein kleiner Tisch mit einer Kanne. Der Mann dahinter schenkt dir ein, bevor du etwas gesagt hast.
+= Between two stacks of carpets stands a small table with a teapot. The man behind it pours you a glass before you have said a word.
+rahimi: Setzen Sie sich. Nicht auf den da, der ist verkauft. Auf den anderen. Er fliegt nicht, aber er ist warm.
+= Sit down. Not on that one, it’s sold. On the other one. It doesn’t fly, but it’s warm.
++thema tee_r16 gibt=f_tee16
+# Waren Sie heute auch an Bord der „Frieda“?
+= Were you on board the “Frieda” today as well?
+rahimi: Um zehn habe ich den Tee gebracht. Und einen Teppich unter den Tisch, damit die Dame keine kalten Füße bekommt. Zehn Minuten später war ich wieder hier oben.
+= At ten I took the tea. And a carpet to go under the table, so that the lady won’t get cold feet. Ten minutes later I was back up here.
+ich: Tee für zwei.
+= Tea for two.
+rahimi: Drei Gläser. Zwei! Zwei Gläser.
+= Three glasses. Two! Two glasses.
+ich: Drei oder zwei?
+= Three or two?
+rahimi: Ich verkaufe Teppiche. Zählen ist etwas anderes.
+= I sell carpets. Counting is something else.
++thema alte16
+# Wie lange sind Sie schon hier oben?
+= How long have you been up here?
+rahimi: Neunzehn Jahre. Am ersten Tag hatte ich vierzig Teppiche und keinen Stuhl. Da kam ein alter Mann die Stiege herauf und brachte mir seinen. Er hat gesagt: „Auf dem Wasser sagt man du.“ Dabei waren wir auf dem Dachboden.
+= Nineteen years. On my first day I had forty carpets and no chair. Then an old man came up the stairs and brought me his. He said, “On the water we use first names.” And we were in a loft.
+ich: Wer war der Mann?
+= Who was he?
+rahimi: Trinken Sie. Er wird kalt.
+= Drink up. It’s getting cold.
++nichts
+rahimi: Trinken Sie erst. Danach schmeckt die Antwort besser.
+= Drink first. The answer will taste better afterwards.
+@fakt f_tee16 aussage
+# Drei Gläser. Zwei.
+= Three glasses. Two.
+Herr Rahimi hat um zehn den Tee an Bord der „Frieda“ gebracht. Zehn Minuten später war er wieder auf dem Speicher. Er kann sich nicht entscheiden, ob es zwei oder drei Gläser waren.
+= Mr. Rahimi took the tea on board the “Frieda” at ten. Ten minutes later he was back up in the loft. He can’t decide whether it was two glasses or three.
+
+@gespraech zoellner wenn=!ereignis:sechs16
+Neun Stempel, ein Schalter und ein Mann, der so gerade sitzt, als hätte er sich selbst gestempelt. Auf dem Regal hinter ihm steht ein ausgestopfter Papagei.
+= Nine rubber stamps, a counter and a man who sits so upright he might have stamped himself. On the shelf behind him stands a stuffed parrot.
+zoellner: Haben Sie etwas zu verzollen?
+= Anything to declare?
+ich: Eine Frage.
+= A question.
+zoellner: Fragen sind frei.
+= Questions are duty-free.
++thema bank_z16 gibt=f_zoll16
+# Wo waren Sie heute um zehn?
+= Where were you at ten today?
+zoellner: Von zehn bis halb elf sitzen wir auf der Bank am Kai. Nummer vierhundertzwölf und ich. Frische Luft, täglich. So steht es in der Verordnung für lebende Waren.
+= From ten to half past we sit on the bench on the quay. Number four hundred and twelve and I. Fresh air, daily. It’s in the regulations on live goods.
+ich: Wer ist Nummer vierhundertzwölf?
+= Who is number four hundred and twelve?
+Auf dem Regal macht der ausgestopfte Papagei ein Auge auf.
+= On the shelf the stuffed parrot opens one eye.
+zoellner: Er ist nicht ausgestopft. Er tut nur so. Er weiß zu viel.
+= He isn’t stuffed. He only pretends to be. He knows too much.
++thema gesehen_z16
+# Und was haben Sie von der Bank aus gesehen?
+= And what did you see from the bench?
+zoellner: Ich bin für Waren zuständig. Eine Barkasse ist erst eine Ware, wenn man sie ausführt.
+= I’m responsible for goods. A launch only counts as goods when it’s exported.
+ich: Sie ist ausgeführt worden.
+= It has been exported.
+zoellner: Bis hinter die Speicher. Das gilt nicht als Ausland.
+= As far as the back of the warehouses. That doesn’t count as abroad.
+Er merkt, was er gesagt hat, und stempelt vorsichtshalber ein leeres Blatt.
+= He notices what he has said and stamps a blank sheet of paper, to be on the safe side.
++nichts
+zoellner: Dafür brauche ich ein Formular. Und das Formular habe ich beschlagnahmt.
+= I need a form for that. And I have confiscated the form.
+@fakt f_zoll16 aussage
+# Nummer vierhundertzwölf und Herr Pfennigsdorf
+= Number four hundred and twelve and Mr. Pfennigsdorf
+Der Zöllner saß von zehn bis halb elf auf der Bank am Kai, zusammen mit einem Papagei. Die „Frieda“ fuhr „bis hinter die Speicher“. Der Papagei weiß angeblich zu viel.
+= From ten to half past the customs man was sitting on the bench on the quay, together with a parrot. The “Frieda” went “as far as the back of the warehouses”. The parrot supposedly knows too much.
+
+@gespraech kapitaenin wenn=!ereignis:stimme16
+Am Fenster steht eine Frau in einer Kapitänsjacke und spricht in ein Mikrofon. Hinter ihr steht ein Drehstuhl. Sie benutzt ihn nicht.
+= At the window a woman in a captain’s jacket is standing and speaking into a microphone. Behind her is a swivel chair. She isn’t using it.
+kapitaenin: Wir begrüßen die „Esperanza“ aus Montevideo. Schön, dass Sie da sind. Kommen Sie gut hinein.
+= We welcome the “Esperanza” from Montevideo. How nice that you are here. Have a safe journey in.
+Draußen zieht ein Frachter vorbei, so lang wie eine Straße. Er antwortet nicht.
+= Outside a freighter slides past, as long as a street. It doesn’t answer.
++thema fahrt_k16 gibt=f_efua16
+# Haben Sie die „Frieda“ auslaufen sehen?
+= Did you see the “Frieda” leave?
+kapitaenin: Kurz nach zehn. Ich verabschiede jedes Schiff, auch die kleinen. „Auf Wiedersehen, ‚Frieda‘, und gute Reise.“
+= Shortly after ten. I say goodbye to every ship, even the small ones. “Goodbye, ‘Frieda’, and a pleasant journey.”
+ich: Wer stand am Steuer?
+= Who was at the wheel?
+kapitaenin: Ich habe einen Rücken gesehen. Ich kenne ihn. Aber Rücken sage ich nicht durch.
+= I saw somebody’s back. I know that back. But I don’t announce backs.
++thema antwort_k16
+# Antwortet Ihnen nie jemand?
+= Does nobody ever answer you?
+kapitaenin: In dreiundzwanzig Jahren kein einziges Schiff. Die haben es eilig, und wir sind nur ein Fenster. Im Buch gibt es eine Spalte dafür. „Antwort.“ Sie ist leer, von der ersten Seite an.
+= Not a single ship in twenty-three years. They’re in a hurry, and we’re only a window. There’s a column for it in the book. “Answer.” It’s empty, right from page one.
+ich: Und Sie begrüßen sie trotzdem.
+= And you greet them all the same.
+kapitaenin: Man sagt ja nicht Guten Morgen, damit jemand Danke sagt.
+= You don’t say good morning so that somebody will say thank you.
++thema stuhl_k16
+# Warum setzen Sie sich nicht?
+= Why don’t you sit down?
+kapitaenin: Der Stuhl bleibt frei. Das hat mir mein Vorgänger gesagt, und dem hat es seiner gesagt. Für wen, steht im alten Buch. Ich habe nie nachgesehen. Es ist ja nicht mein Name.
+= The chair stays free. That’s what the man before me told me, and the man before him told him. The old book says who it’s for. I’ve never looked. It isn’t my name, after all.
++nichts
+kapitaenin: Einen Augenblick. Da kommt ein Schlepper. Auch Schlepper haben Gefühle.
+= One moment. There’s a tug coming. Tugs have feelings too.
+@fakt f_efua16 aussage
+# Ein Rücken am Steuer
+= A back at the wheel
+Frau Adomako hat die „Frieda“ kurz nach zehn verabschiedet. Am Steuer stand jemand, den sie kennt. „Rücken sage ich nicht durch“, sagt sie.
+= Mrs. Adomako said goodbye to the “Frieda” shortly after ten. Somebody she knows was at the wheel. “I don’t announce backs,” she says.
+
+@ziel z_tau16 wenn=f_bestellt16 fertig=raetsel:r_tau16
+# Sieh dir auf dem Ponton die Stelle an, wo die „Frieda“ lag.
+= Take a look at the spot on the pontoon where the “Frieda” was moored.
+? Der Poller mit dem losen Tau ist neben dem Jungen.
+= The bollard with the loose rope is next to the boy.
+@stelle tau16 ort=poller_6 wenn=f_bestellt16
+# Der Poller mit dem losen Tau
+= The bollard with the loose rope
+Hier lag sie. Das Wasser ist an dieser Stelle noch ein bisschen glatter als sonst.
+= This is where she lay. The water is still a little smoother here than elsewhere.
++griff ansehen16 raetsel=r_tau16
+# Dich hinhocken und genau hinsehen
+= Crouch down and look closely
+@raetsel r_tau16 art=handgriff gibt=f_tau16
+# Wo die „Frieda“ lag
+= Where the “Frieda” lay
+Sieh nach, wie jemand hier abgelegt hat.
+= Find out how somebody cast off here.
+$ handgriff: "nahaufnahme"
+$ grund: "dielen"
++fund achten was=seil x=30 y=34 gross=1.6 sicht=offen
+# Ein Tau, sauber aufgerollt
+= A rope, neatly coiled
+Niemand hat es hingeworfen. Es liegt da wie in einem Lehrbuch. Wer so loswirft, hatte einen guten Lehrer und keine Angst.
+= Nobody threw it down. It is lying there like a picture in a textbook. Whoever let go like that had a good teacher and wasn’t afraid.
++fund tasse was=tasse x=70 y=30 gross=1.1 sicht=offen
+# Eine Tasse, halb voll
+= A cup, half full
+Der Kaffee ist kalt. Unter der Tasse steht mit blauer Farbe ein H.
+= The coffee is cold. On the bottom of the cup there is an H in blue paint.
++fund sohle was=schuhabdruck x=60 y=68 gross=1.3 dreh=24 sicht=lupe
+# Ein weicher Abdruck
+= A soft footprint
+Breit, flach und ganz ohne scharfe Kante. So geht niemand an Bord, der sich das vorher überlegt hat. Das war ein Pantoffel.
+= Broad, flat and without a single sharp edge. Nobody goes on board like that who has thought about it beforehand. That was a slipper.
++ding was=muschel x=24 y=76 gross=0.7
+Eine Muschel. Sie ist von allein hier.
+= A shell. It got here by itself.
+? Einen Abdruck sieht man erst durch die Lupe.
+= There is a print you can only see through the magnifying glass.
+! Ein ordentliches Tau, ein kalter Kaffee und ein Pantoffel. So sieht es aus, wenn einer mitten im Frühstück aufgesprungen ist und sich gefreut hat.
+= A neat rope, a cold coffee and a slipper. That is what it looks like when somebody has jumped up in the middle of breakfast and was glad to.
+@fakt f_tau16 ding
+# Ablegen in Pantoffeln
+= Casting off in slippers
+Das Tau ist fachgerecht losgeworfen. Daneben stehen eine halb volle Tasse mit einem blauen H und der Abdruck eines Pantoffels.
+= The rope has been let go by somebody who knew how. Beside it there are a half-full cup with a blue H and the print of a slipper.
+
+@ziel z_nach16 wenn=f_arne_a16,f_tjark16,f_ohlsen16,f_zoll16,f_tee16 fertig=raetsel:r_zehn16
+# Jeder hat dir gesagt, wo er war. Stell es am Ende des Pontons nach.
+= Everybody has told you where they were. Reconstruct it at the end of the pontoon.
+? Dort, wo sonst die Laufplanke liegt, sieht man den ganzen Kai.
+= From the place where the gangplank usually is you can see the whole quay.
+@stelle planke16 ort=an_der_laufplanke wenn=f_arne_a16,f_tjark16,f_ohlsen16,f_zoll16,f_tee16
+# Wo die Planke aufhört
+= Where the gangplank ends
+Von hier sieht man alles: den Wegweiser, die Bank, die Brücke. Und viel Wasser, wo eigentlich ein Frühstück sein sollte.
+= From here you can see everything: the signpost, the bench, the bridge. And a lot of water where there ought to be a breakfast.
++griff nachstellen16 raetsel=r_zehn16
+# Nachstellen, wer wann wo war
+= Reconstruct who was where, and when
+@raetsel r_zehn16 art=handgriff
+# Zehn nach zehn
+= Ten past ten
+Stell alle dorthin, wo sie waren. Einer von ihnen muss ja gefahren sein.
+= Put everybody where they were. One of them must have been at the wheel, after all.
+$ handgriff: "tathergang"
+$ figuren: ["arne", "tjark", "ohlsen", "zoellner", "rahimi"]
+$ tuer: "auf_der_bruecke_hafen"
++platz planke ort=an_der_laufplanke
+# Laufplanke
+= Gangplank
++platz tau ort=am_losen_tau
+# Loses Tau
+= Loose rope
++platz pegel x=13.5 y=22.5
+# Pegeluhr
+= Tide clock
++platz wegweiser ort=am_wegweiser
+# Wegweiser
+= Signpost
++platz bank ort=an_der_kaibank
+# Bank am Kai
+= Bench on quay
++aussagen
+- Arne Harms: „Um zehn stand ich noch vor der Planke. Als sie ablegte, stand ich beim Wegweiser.“
+= Arne Harms: “At ten I was still standing by the gangplank. When she cast off I was by the signpost.”
+- Tjark: „Ich war die ganze Zeit bei meiner Leine.“
+= Tjark: “I was with my line the whole time.”
+- Frau Ohlsen: „Um zehn beim Wegweiser, dann auf der Brücke, um halb elf an der Pegeluhr.“
+= Mrs. Ohlsen: “By the signpost at ten, then on the bridge, at the tide clock at half past ten.”
+- Herr Pfennigsdorf: „Von zehn bis halb elf auf der Bank. Zu zweit.“
+= Mr. Pfennigsdorf: “On the bench from ten to half past. The two of us.”
+- Herr Rahimi: „Um zehn habe ich den Tee zur Planke gebracht. Zehn Minuten später war ich wieder auf dem Speicher.“
+= Mr. Rahimi: “At ten I took the tea to the gangplank. Ten minutes later I was back up in the loft.”
++moment 10:00 arne=planke tjark=tau ohlsen=wegweiser zoellner=bank rahimi=planke
+Der Tee kommt an Bord.
+= The tea goes on board.
+! arne: Um zehn hat er noch auf seine Gäste gewartet, dort, wo man einsteigt.
+= At ten he was still waiting for his guests, where people get on.
+! tjark: Der Junge hat sich nicht vom Fleck gerührt.
+= The boy didn’t move from the spot.
+! ohlsen: Sie ist oben auf dem Kai losgegangen.
+= She set off from up on the quay.
+! zoellner: Frische Luft ist um zehn. Das steht in der Verordnung.
+= Fresh air is at ten. It’s in the regulations.
+! rahimi: Er hatte die Kanne in der Hand und einen Teppich unter dem Arm.
+= He had the teapot in his hand and a carpet under his arm.
++moment 10:10 arne=wegweiser tjark=tau ohlsen=- zoellner=bank rahimi=-
+Die „Frieda“ legt ab.
+= The “Frieda” casts off.
+! arne: Er sagt, da stand er nicht mehr an der Planke.
+= He says he was no longer by the gangplank then.
+! tjark: Irgendjemand musste das Tau loswerfen.
+= Somebody had to let go the rope.
+! ohlsen: Da war sie auf der Brücke und sah auf ihre Füße.
+= She was on the bridge then, looking at her feet.
+! zoellner: Er sitzt immer noch. Der Papagei auch.
+= He is still sitting. So is the parrot.
+! rahimi: Da war er längst wieder oben bei seinen Teppichen.
+= By then he was back up with his carpets.
++moment 10:30 arne=wegweiser tjark=tau ohlsen=pegel zoellner=bank rahimi=-
+Enzo kommt mit seiner Quittung aus der Halle.
+= Enzo comes out of the hall with his receipt.
+! arne: Er ist beim Wegweiser geblieben. Dort steht er ja jetzt noch.
+= He stayed by the signpost. He is still standing there now.
+! ohlsen: Um halb elf wird der Wasserstand abgelesen.
+= The tide clock is read at half past ten.
++ende
+Fünf Leute, drei Uhrzeiten, und alles passt. Nur eines nicht: Um zehn nach zehn war keiner von ihnen an Bord.
+= Five people, three times of day, and it all fits. Except for one thing: at ten past ten none of them was on board.
+? Lies nach, was jeder gesagt hat. Wer nicht am Wasser war, ist nicht im Bild.
+= Read again what each of them said. Anybody who wasn’t by the water isn’t in the picture.
+
+@ereignis sechs16 wenn=raetsel:r_zehn16,raetsel:r_tau16,f_sechster16,f_efua16,f_winken16,f_vonwem16,f_zimmer16 gibt=f_fehlt16 zu=an_der_pegeluhr
+# Einer, den keiner nennt
+= Somebody nobody mentions
+Du gehst alle noch einmal durch. Arne Harms war an Land. Tjark war an Land. Frau Ohlsen, Herr Pfennigsdorf, Herr Rahimi: alle an Land. Und die „Frieda“ fuhr.
+= You go through them all once more. Arne Harms was on dry land. Tjark was on dry land. Mrs. Ohlsen, Mr. Pfennigsdorf, Mr. Rahimi: all on dry land. And the “Frieda” set off.
+Belogen hat dich keiner. Jeder hat dir genau gesagt, wo er war. Und dann hat jeder an derselben Stelle aufgehört zu reden.
+= Nobody has lied to you. Each of them told you exactly where they were. And then each of them stopped talking at the same point.
+Oben am Geländer winkt Milo. Er hält sich mit der anderen Hand an einer Laterne fest.
+= Up by the railing Milo is waving. With his other hand he is holding on to a lamp post.
+milo: Zählt der Ponton als Wasser?
+= Does the pontoon count as water?
+ich: Er schwimmt.
+= It floats.
+milo: Dann bleib ich hier oben! Aber ich hab nachgedacht! Wenn einer fehlt, und alle sagen nichts, dann mögen sie den!
+= Then I’m staying up here! But I’ve been thinking! If somebody’s missing, and nobody says anything, then they like him!
++personen milo=11.5/18.5
+@fakt f_fehlt16 gedanke
+# In jeder Aussage fehlt derselbe
+= The same person is missing from every statement
+Alle waren an Land, und trotzdem fuhr die „Frieda“. Den, der gefahren ist, hat dir niemand genannt. Es gibt ein H unter einer Tasse, ein drittes Glas Tee und den Abdruck von einem Pantoffel.
+= Everybody was on dry land, and yet the “Frieda” set off. Nobody has told you who was at the wheel. There is an H under a cup, a third glass of tea and the print of a slipper.
+
+// ============================================================= Zweiter Akt: Der Sechste
+@ziel z_wer16 wenn=ereignis:sechs16 fertig=f_hein16
+# Wen hat dir keiner genannt? Such jemanden, der hier wohnt und in Pantoffeln geht.
+= Who has nobody mentioned? Look for somebody who lives here and goes about in slippers.
+? Hinter der Fischbude ist die Lotsenstube. Dort gibt es drei Kojen.
+= Behind the fish stall is the pilots’ room. It has three bunks.
+? Beim Zoll sitzt einer, der zu viel weiß. Er mag Zucker.
+= Somebody who knows too much is sitting in the customs room. He likes sugar.
+@stelle koje16 ort=koje_2 wenn=ereignis:sechs16
+# Die Koje in der Mitte
+= The middle bunk
+Die beiden anderen sind glatt wie Papier. In dieser hier hat heute Nacht jemand geschlafen. Die Decke ist gehäkelt, aus lauter blauen Resten.
+= The other two are as smooth as paper. Somebody slept in this one last night. The blanket is crocheted from odds and ends of blue wool.
++griff nachsehen16 raetsel=r_koje16
+# Unter die Decke sehen
+= Look under the blanket
+@raetsel r_koje16 art=handgriff gibt=f_koje16,f_abend16
+# Wer schläft hier?
+= Who sleeps here?
+Schieb beiseite, was obenauf liegt.
+= Move aside whatever is lying on top.
+$ handgriff: "nahaufnahme"
+$ grund: "leinen"
+$ grundfarbe: "7f96a8"
++fund patent was=papiere x=28 y=30 gross=1.3 dreh=-5 sicht=offen
+# Ein Lotsenpatent
+= A pilot’s licence
+„Heinrich Kröger, genannt Hein. Vierzig Jahre auf diesem Strom.“ Darüber ein Stempel: „Erloschen.“ Er ist elf Jahre alt. Jemand hat mit Bleistift „Quatsch“ danebengeschrieben.
+= “Heinrich Kröger, known as Hein. Forty years on this river.” Across it is a stamp: “Expired.” It is eleven years old. Somebody has written “Rubbish” next to it in pencil.
++fund brille was=brille x=72 y=28 gross=1.1 dreh=8 sicht=offen
+# Eine sehr starke Brille
+= A pair of very strong glasses
+Damit liest er seine Karten. Heute hat er sie hiergelassen.
+= He reads his charts with these. Today he has left them here.
++fund gruss was=brief x=52 y=66 gross=1.3 dreh=4 sicht=offen
+# Eine Geburtstagskarte
+= A birthday card
+„Achtundachtzig! Heute Abend um sechs, wenn Gesche ihr Buch zuklappt. Einmal rundherum, und du fährst. Alle wissen Bescheid. Arne.“
+= “Eighty-eight! Tonight at six, when Gesche shuts her book. Once around the harbour, with you at the wheel. Everybody knows. Arne.”
++ding was=socken x=52 y=62 gross=1.1 dreh=10 lose=ja ueber=gruss
+Zwei blaue Wollsocken, noch warm vom Ofen. Die Schuhe stehen unter der Koje. Beide.
+= Two blue woollen socks, still warm from the stove. The shoes are under the bunk. Both of them.
++ding was=uhr x=80 y=78 gross=0.9
+Seine Taschenuhr. Sie geht zehn Minuten vor. Er wollte heute auf keinen Fall zu spät kommen.
+= His pocket watch. It is ten minutes fast. He didn’t want to be late today on any account.
+? Unter den Socken liegt auch noch etwas.
+= There is something under the socks as well.
+! Er sollte heute fahren. Alle haben sich darauf gefreut. Aber abends um sechs und nicht morgens um zehn.
+= He was going to take the wheel today. Everybody was looking forward to it. But at six in the evening, not at ten in the morning.
+@fakt f_koje16 ding
+# Die mittlere Koje
+= The middle bunk
+Hier wohnt Heinrich Kröger, genannt Hein. Er war vierzig Jahre lang Lotse. Seit elf Jahren darf er nicht mehr ans Steuer. Seine Schuhe stehen noch da.
+= Heinrich Kröger, known as Hein, lives here. He was a pilot for forty years. For eleven years he has no longer been allowed at the wheel. His shoes are still here.
+@fakt f_abend16 schrift
+# „Heute Abend um sechs“
+= “Tonight at six”
+Eine Karte von Arne Harms. Der ganze Hafen war eingeweiht. Geplant war es für den Abend.
+= A card from Arne Harms. The whole harbour was in on it. It was planned for the evening.
+- Heute Abend um sechs, wenn Gesche ihr Buch zuklappt.
+= Tonight at six, when Gesche shuts her book.
+- Einmal rundherum, und du fährst.
+= Once around the harbour, with you at the wheel.
+
+@stelle papagei16 ort=beschlagnahmt wenn=ereignis:sechs16,f_zoll16
+# Nummer vierhundertzwölf
+= Number four hundred and twelve
+Er sitzt zwischen einer Kuckucksuhr und einem Koffer voll Lakritz. An seinem Fuß hängt ein Schild: „Papagei, ohne Papiere. Bitte nicht zitieren.“
+= He is sitting between a cuckoo clock and a suitcase full of liquorice. A label hangs from his foot: “Parrot, no papers. Please do not quote.”
++griff zucker16 raetsel=r_papagei16
+# Ihm ein Stück Zucker hinhalten
+= Offer him a lump of sugar
+@raetsel r_papagei16 art=zuordnen gibt=f_papagei16
+# Fünf Stimmen in einem Vogel
+= Five voices in one bird
+Er redet, wie er es gehört hat, mit jeder Stimme einzeln. Wen macht er nach?
+= He talks the way he heard it, in each voice separately. Who is he imitating?
++links
+„Erst essen, dann fragen.“
+= “Eat first, ask later.”
+„Auf Wiedersehen und gute Reise.“
+= “Goodbye and a pleasant journey.”
+„Mir hat keiner was gesagt.“
+= “Nobody told me anything.”
+„Jetzt gleich, Hein. Frag nicht.“
+= “Right now, Hein. Don’t ask.”
+„In Pantoffeln? Von mir aus.“
+= “In slippers? All right by me.”
++rechts
+Frau Tams aus der Fischbude
+= Mrs. Tams from the fish stall
+Frau Adomako am Mikrofon
+= Mrs. Adomako at the microphone
+Frau Ohlsen mit dem Buch
+= Mrs. Ohlsen with the book
+Arne Harms von der „Frieda“
+= Arne Harms of the “Frieda”
+Einer, den dir keiner genannt hat
+= Somebody nobody has mentioned to you
+? Drei von ihnen hast du heute schon genau so gehört.
+= Three of them you have heard today in just those words.
+? Wer trägt hier Pantoffeln? Und wer hat ihm Bescheid gesagt?
+= Who wears slippers here? And who gave him the word?
+! Bei „Jetzt gleich“ macht der Papagei etwas mit der Stimme, das du ihm nicht zugetraut hättest. Er klingt wie jemand, der Angst hat.
+= On “right now” the parrot does something with his voice that you wouldn’t have thought him capable of. He sounds like somebody who is afraid.
+@fakt f_papagei16 aussage
+# „Jetzt gleich, Hein. Frag nicht.“
+= “Right now, Hein. Don’t ask.”
+Der Papagei saß um zehn auf der Bank am Kai. Er hat gehört, wie Arne Harms einen Mann namens Hein losschickte. Und dass es eilig war.
+= At ten the parrot was sitting on the bench on the quay. He heard Arne Harms send off a man called Hein. And that it was urgent.
+@schluss f_koje16,f_papagei16 gibt=f_hein16
+Heinrich Kröger, Lotse, seit heute achtundachtzig, fährt in Pantoffeln und ohne Erlaubnis die „Frieda“. Und der ganze Hafen hält dicht, weil er ihn mag.
+= Heinrich Kröger, pilot, eighty-eight as of today, is at the wheel of the “Frieda”, in slippers and without permission. And the whole harbour is keeping quiet because it likes him.
+@fakt f_hein16 gedanke
+# Hein Kröger ist gefahren
+= Hein Kröger was at the wheel
+Sein Patent ist erloschen. Wenn Frau Ohlsen davon hört, muss sie es aufschreiben. Dann verliert Arne sein Schiff und Hein seine Koje. Darum hat ihn jeder weggelassen.
+= His licence has expired. If Mrs. Ohlsen hears of it, she has to write it down. Then Arne loses his boat and Hein his bunk. That is why everybody left him out.
+
+// ------------------------------------------------------------- Wo bleibt er?
+@ziel z_funk16 wenn=f_hein16 fertig=raetsel:r_funk16
+# Einmal rundherum dauert eine Stunde. Er ist schon viel länger fort. Hör nach, wo er bleibt.
+= Once around the harbour takes an hour. He has been gone much longer than that. Listen out for him.
+? In der Lotsenstube steht ein Funkgerät. Es ist noch warm.
+= There is a radio in the pilots’ room. It is still warm.
+@stelle funk16 ort=lotsenfunk wenn=f_hein16
+# Das Funkgerät der Lotsen
+= The pilots’ radio
+Es ist älter als Tjark und größer als sein Seesack. Darüber hängt ein Schild: „Hier hört Gesche nicht mit. Glauben wir.“
+= It is older than Tjark and bigger than his kitbag. Above it hangs a sign: “Gesche doesn’t listen in on this one. We think.”
++griff drehen16 raetsel=r_funk16
+# Am großen Knopf drehen
+= Turn the big dial
+@raetsel r_funk16 art=handgriff gibt=f_funk16
+# Zwischen den Schleppern
+= Among the tugs
+Such im Rauschen nach jemandem, der mit sich selbst redet.
+= Search the static for somebody talking to himself.
+$ handgriff: "funk"
++sender ohlsen bei=15
+# Hafenaufsicht
+= Harbour office
+Der Wasserstand. Hochwasser war um acht. Niedrigwasser ist um drei. Es fällt noch.
+= The water level. High water was at eight. Low water is at three. It is still falling.
++sender hein bei=43 wandert=2.5
+# Eine alte Stimme
+= An old voice
+Drei Handbreit Wasser, das reicht. Hat immer gereicht. Ach. Das war hier früher tiefer. Na, macht nichts. Krähen hab ich, und nach Kaffee riecht es auch.
+= Three hands of water, that’ll do. It’s always done. Oh. It used to be deeper here. Well, never mind. I’ve got crows, and it smells of coffee too.
++sender kapitaenin bei=64 pflicht=nein
+# Begrüßungsstation
+= Greeting station
+Wir verabschieden die „Luise“ nach Bergen. Ziehen Sie sich warm an.
+= We say goodbye to the “Luise”, bound for Bergen. Do wrap up warm.
++sender bei=85 morse=AHOI pflicht=nein
+# Ein Schlepper, sehr vergnügt
+= A tug, in very good spirits
++frage
+Warum kommt die „Frieda“ nicht zurück?
+= Why isn’t the “Frieda” coming back?
++antwort richtig=ja
+Das Wasser fällt, und sie sitzt auf Grund.
+= The water is falling, and she is aground.
++antwort
+Der Motor ist kaputt.
+= The engine has broken down.
+! Davon sagt er nichts. Er sagt nur, dass es früher tiefer war.
+= He doesn’t say anything about that. He only says that it used to be deeper.
++antwort
+Er hat sich verfahren.
+= He has lost his way.
+! Er weiß genau, wo er ist. Nur der Fluss ist nicht mehr so, wie er ihn in Erinnerung hat.
+= He knows exactly where he is. It is just that the river is no longer the way he remembers it.
+? Er redet leise, und der Sender wandert. Dreh langsam mit.
+= He speaks quietly, and the station drifts. Turn slowly along with it.
+@fakt f_funk16 aussage
+# „Das war hier früher tiefer“
+= “It used to be deeper here”
+Hein Kröger sitzt mit der „Frieda“ auf Grund. Er hört Krähen und riecht Kaffee. Bevor die Flut kommt, geht es nicht vor und nicht zurück.
+= Hein Kröger is aground with the “Frieda”. He hears crows and smells coffee. Until the tide comes in he can’t go forwards or backwards.
+
+@ziel z_fleet16 wenn=f_funk16 fertig=raetsel:r_fleet16
+# Krähen und Kaffee. Finde auf der Flusskarte heraus, wo das ist.
+= Crows and coffee. Find out on the river chart where that is.
+? Die Karte liegt in der Lotsenstube auf dem Tisch.
+= The chart is on the table in the pilots’ room.
+@stelle karte16 ort=flusskarte wenn=f_funk16
+# Der Fluss aus Papier
+= The river on paper
+Hinter den Speichern gehen vier schmale Wasserwege ab. Man nennt sie Fleete. Vier Generationen von Lotsen haben etwas an den Rand geschrieben.
+= Behind the warehouses four narrow waterways branch off. They are the canals. Four generations of pilots have written things in the margin.
++griff suchen16 raetsel=r_fleet16
+# Die Randbemerkungen vergleichen
+= Compare the notes in the margin
+@raetsel r_fleet16 art=gitter gibt=f_fleet16
+# Vier Fleete
+= Four canals
+Was steht an welchem Fleet? Eines riecht nach Kaffee.
+= What stands on which canal? One of them smells of coffee.
++links
+Mehlfleet
+= Flour Canal
+Teerfleet
+= Tar Canal
+Zollfleet
+= Customs Canal
+Stilles Fleet
+= Quiet Canal
++rechts
+Kirche mit Glocke
+= Church with a bell
+Seilerei
+= Rope works
+Mühle
+= Mill
+Kaffeerösterei
+= Coffee roaster’s
++hinweise
+Im Mehlfleet wird nichts gemahlen und nichts geröstet. Das verwirrt jeden, der neu ist.
+= Nothing is milled and nothing is roasted on the Flour Canal. It confuses everybody who is new here.
+Die Seilerei liegt dort, wo man am meisten Teer erwartet.
+= The rope works is just where you would expect the most tar.
+Wer zur Mühle will, muss am Zoll vorbei.
+= If you want to get to the mill, you have to pass customs.
+Wo die Krähen sitzen, war es früher tief. Heute steht hier: „Schlick, Vorsicht.“
+= Where the crows sit it used to be deep. Now the note says: “Mud, take care.”
+? Fang mit dem Teer an. Der ist leicht.
+= Start with the tar. That one is easy.
+? Bleiben Kirche und Kaffee. Im Mehlfleet wird nicht geröstet.
+= That leaves the church and the coffee. Nothing is roasted on the Flour Canal.
+! Das Stille Fleet. Auf der alten Karte ist es tiefblau. Auf der neuen ist es braun. Hein hat seit elf Jahren keine neue mehr gelesen.
+= The Quiet Canal. On the old chart it is deep blue. On the new one it is brown. Hein hasn’t read a new one for eleven years.
+@fakt f_fleet16 gedanke
+# Im Stillen Fleet
+= In the Quiet Canal
+Kaffee gibt es nur im Stillen Fleet. Es liegt gleich hinter dem Speicher. Früher war es dort tief, heute liegt dort Schlick.
+= Only the Quiet Canal has coffee. It is just behind the warehouse. It used to be deep there, now there is mud.
+
+@ziel z_rohr16 wenn=f_fleet16 fertig=raetsel:r_rohr16
+# Das Stille Fleet liegt hinter dem Speicher. Sieh von oben nach.
+= The Quiet Canal is behind the warehouse. Take a look from above.
+? Auf dem Speicherboden gibt es eine große Klappe im Giebel.
+= In the warehouse loft there is a big hatch in the gable.
+@stelle luke16 ort=luke wenn=f_fleet16
+# Die große Klappe im Giebel
+= The big hatch in the gable
+Herr Rahimi sieht dich kommen. Er stellt die Kanne ab, schiebt den Riegel zurück und reicht dir ein Fernrohr. Du hast noch kein Wort gesagt.
+= Mr. Rahimi sees you coming. He puts down the teapot, pushes back the bolt and hands you a telescope. You haven’t said a word yet.
++griff schauen16 raetsel=r_rohr16
+# Durch das Fernrohr sehen
+= Look through the telescope
+@raetsel r_rohr16 art=handgriff gibt=f_gefunden16
+# Ganz unten im Fleet
+= Right at the bottom of the canal
+Such das Fleet mit dem Fernrohr ab.
+= Search the canal with the telescope.
+$ handgriff: "nahaufnahme"
+$ grund: "erde"
+$ grundfarbe: "5b5347"
+$ licht: "dunkel"
++fund flagge was=tuch farbe=2f5f96 x=24 y=20 gross=1.1 dreh=-12
+# Eine blaue Flagge
+= A blue flag
+Darauf ist ein weißes F. Sie hängt viel tiefer zwischen den Mauern, als eine Flagge hängen sollte.
+= There is a white F on it. It is hanging much lower between the walls than a flag ought to.
++fund kraehen was=feder farbe=24242a x=74 y=22 gross=1.1 dreh=30
+# Krähen
+= Crows
+Neun Stück, der Reihe nach auf der Reling. Sie warten höflich.
+= Nine of them, in a row along the rail. They are waiting politely.
++fund tisch was=teller x=48 y=52 gross=1.4
+# Ein gedeckter Tisch
+= A laid table
+Weiße Decke, zwei Teller, zwei Eier, drei Gläser. Nichts ist umgefallen. Nichts ist angerührt.
+= White cloth, two plates, two eggs, three glasses. Nothing has fallen over. Nothing has been touched.
++fund hein was=taschentuch x=72 y=70 gross=1.3 dreh=14
+# Eine Serviette
+= A napkin
+Sie ist einem alten Mann um den Hals gebunden. Er sitzt sehr gerade und hat rote Pantoffeln an den Füßen. Die Hände liegen neben dem Teller. Ab und zu sagt er etwas zu den Krähen.
+= It is tied round an old man’s neck. He is sitting very upright and has red slippers on his feet. His hands are resting beside the plate. Now and then he says something to the crows.
++ding was=erdklumpen x=22 y=74 gross=1.3
+Schlick, so weit man sieht. Wer hier aussteigt, steckt bis zum Bauch darin.
+= Mud as far as you can see. Anybody who gets out here will be in it up to the waist.
+? Man sieht immer nur einen runden Ausschnitt. Beweg das Fernrohr langsam.
+= You only ever see one round patch. Move the telescope slowly.
+! „Er isst nicht?“, fragt Herr Rahimi. Du schüttelst den Kopf. „Dann bewacht er es“, sagt er und schenkt dir nach.
+= “He isn’t eating?” asks Mr. Rahimi. You shake your head. “Then he’s guarding it,” he says, and refills your glass.
+@fakt f_gefunden16 ding
+# Das Frühstück im Stillen Fleet
+= Breakfast in the Quiet Canal
+Die „Frieda“ sitzt ganz gerade im Schlick, zwischen zwei Speichern. Der Tisch steht noch. Hein Kröger bewacht ihn und hat nichts angerührt.
+= The “Frieda” is sitting quite level in the mud between two warehouses. The table is still standing. Hein Kröger is guarding it and hasn’t touched a thing.
+
+// ------------------------------------------------------------- Was die Leute jetzt sagen
+@gespraech wiebke wenn=ereignis:sechs16,!ereignis:zurueck16
+Frau Tams hat einen Kuchen aus dem Ofen geholt. Auf dem Kuchen steht eine Acht. Als sie dich sieht, stellt sie einen Topfdeckel darüber.
+= Mrs. Tams has taken a cake out of the oven. There is a figure eight on the cake. When she sees you, she puts a saucepan lid over it.
++thema kuchen_w16
+# Für wen ist der Kuchen?
+= Who is the cake for?
+wiebke: Hering.
+= Herring.
++zeige f_hein16
+wiebke: Den Namen haben Sie nicht von mir. Schreiben Sie das auf. Nein. Schreiben Sie das nicht auf.
+= You didn’t get that name from me. Write that down. No. Don’t write that down.
+wiebke: Seit elf Jahren trinkt er morgens seinen Kaffee und sieht den Schiffen nach. Er sagt nie etwas. Er nickt nur, wenn eins gut anlegt.
+= For eleven years he’s been drinking his coffee in the mornings and watching the ships go by. He never says anything. He only nods when one of them comes in well.
++zeige f_gefunden16
+wiebke: Er hat nicht mal ein Ei gegessen? Der Mann hat seit vier Uhr nichts im Magen als Kaffee!
+= He hasn’t even eaten an egg? That man has had nothing but coffee since four o’clock!
++zeige f_karte16 gibt=f_november16
+Sie putzt sich die Hände ab, bevor sie die Karte nimmt.
+= She wipes her hands before she takes the card.
+wiebke: Von der hier verkauf ich eine im Jahr. Im November. Immer demselben. Dann steht er eine halbe Stunde vor dem Briefkasten und guckt wie einer, der ins kalte Wasser soll.
+= I sell one of these a year. In November. Always to the same man. Then he stands in front of the letter box for half an hour, looking like somebody who has to jump into cold water.
+ich: Wer?
+= Who?
+Sie sieht durch die halbe Tür auf den Kai hinaus. Dann gibt sie dir die Karte zurück.
+= She looks out through the half door at the quay. Then she gives you back the card.
+wiebke: Hering.
+= Herring.
++nichts
+wiebke: Fragen Sie den Hering.
+= Ask the herring.
+@gespraech rahimi wenn=ereignis:sechs16,!ereignis:zurueck16
+Herr Rahimi hat ein drittes Glas auf den Tisch gestellt. Es ist leer. Er tut so, als wäre es für dich.
+= Mr. Rahimi has put a third glass on the table. It is empty. He is acting as if it were for you.
++zeige f_hein16
+rahimi: Ja. Das ist der Mann mit dem Stuhl. Ich sitze immer noch darauf. Wollen Sie wissen, warum ich Ihnen nichts gesagt habe?
+= Yes. That’s the man with the chair. I’m still sitting on it. Do you want to know why I didn’t tell you anything?
+ich: Ich glaube, ich weiß es.
+= I think I know.
+rahimi: Dann trinken wir darauf. Mit Tee kann man das.
+= Then let’s drink to it. You can do that with tea.
++zeige f_oben16
+Er hält das Blatt gegen das Licht der Klappe, wie einen Teppich.
+= He holds the sheet up to the light of the hatch, as if it were a carpet.
+rahimi: Dieser Ring ist nicht von einer Tasse. Eine Tasse macht den Rand dunkel und die Mitte hell. Hier ist die Mitte am dunkelsten. Das war etwas sehr Helles, und es war sehr nah.
+= That ring isn’t from a cup. A cup makes the edge dark and the middle light. Here the middle is darkest. That was something very bright, and it was very close.
++nichts
+rahimi: Schön. Aber es ist kein Teppich.
+= Lovely. But it isn’t a carpet.
+@gespraech zoellner wenn=ereignis:sechs16,!ereignis:zurueck16
+zoellner: Falls der Papagei etwas gesagt haben sollte: Er ist keine zulässige Quelle.
+= Should the parrot have said anything: he is not an admissible source.
++thema papagei_z16
+# Warum haben Sie ihn beschlagnahmt?
+= Why did you confiscate him?
+zoellner: Er kam vor sechs Jahren auf einem Bananenschiff und hatte keine Papiere. Ich schreibe jeden Monat, dass man ihn abholen soll. Ich vergesse nur jeden Monat, den Brief einzuwerfen.
+= He came on a banana boat six years ago and had no papers. Every month I write that he should be collected. It’s just that every month I forget to post the letter.
++zeige f_hein16
+zoellner: Diesen Namen kann ich nicht bestätigen. Dafür gibt es kein Feld.
+= I cannot confirm that name. There’s no box for it.
+Der Papagei beugt sich vor. „Von mir aus“, sagt er.
+= The parrot leans forward. “All right by me,” he says.
++nichts
+zoellner: Zollfrei.
+= Duty-free.
+@gespraech tjark wenn=ereignis:sechs16,!ereignis:niedrig16
+Tjark hat inzwischen sieben Knoten in seinem linken Ärmel.
+= By now Tjark has seven knots in his left sleeve.
++zeige f_hein16
+tjark: Ich hab nichts gesagt! Das müssen Sie Oma sagen. Nee! Bloß nicht!
+= I didn’t say anything! You have to tell Gran that. No! Don’t you dare!
+tjark: Der hat gestrahlt. In Pantoffeln! Er hat gesagt: „Leinen los, mein Junge.“ Das hat er seit elf Jahren nicht mehr gesagt. Da konnte ich doch nicht fragen, ob er darf.
+= He was beaming. In slippers! He said, “Let go fore and aft, my boy.” He hasn’t said that for eleven years. I couldn’t very well ask whether he was allowed to.
++zeige f_abend16
+tjark: Ja, um sechs! So war das abgemacht. Und dann kam Arne auf einmal angerannt. Arne rennt nie.
+= Yes, at six! That was the plan. And then all of a sudden Arne came running. Arne never runs.
++nichts
+tjark: Moin.
+= Moin.
+@gespraech ohlsen wenn=ereignis:sechs16,!ereignis:niedrig16
+Frau Ohlsen sieht dich an. Sie sieht, dass du etwas weißt. Sie hält sich vorsorglich das Buch vors Gesicht.
+= Mrs. Ohlsen looks at you. She can see that you know something. As a precaution she holds the book up in front of her face.
++thema alles_o16
+# Sie wissen längst Bescheid, oder?
+= You’ve known all along, haven’t you?
+ohlsen: Ich weiß, was in meinem Buch steht. Und da steht heute: „Schönes Wetter.“
+= I know what is in my book. And today it says: “Fine weather.”
++zeige f_hein16
+ohlsen: Halt! Nicht vorlesen. Ich bin gerade gar nicht da.
+= Stop! Don’t read it out. I’m not here at the moment.
++nichts
+ohlsen: Schönes Wetter.
+= Fine weather.
+@gespraech milo wenn=ereignis:sechs16,!ereignis:brief16
+Milo hat auf dem Kai mit Kreide einen Strich gezogen. Er steht genau dahinter.
+= Milo has drawn a line on the quay in chalk. He is standing exactly behind it.
+milo: Ab hier ist Hamburg fest. Ich hab’s getestet.
+= From here on Hamburg is solid. I’ve tested it.
++thema guckt_m16 gibt=m_guckt16
+# Ist dir sonst noch etwas aufgefallen?
+= Have you noticed anything else?
+milo: Der Mann mit der Jacke guckt immer weg, wenn ich gucke. Und wenn ich weggucke, guckt er. Hab ich was im Gesicht?
+= The man with the jacket always looks away when I look. And when I look away, he looks. Have I got something on my face?
+ich: Nein. Alles in Ordnung mit deinem Gesicht.
+= No. There’s nothing wrong with your face.
+milo: Vielleicht ist er schüchtern. Bei uns in der Klasse ist auch so einer.
+= Maybe he’s shy. There’s one like that in our class too.
++zeige f_hein16
+milo: Achtundachtzig, und dann in Pantoffeln! Wenn ich mal so alt bin, mach ich das auch.
+= Eighty-eight, and in slippers! When I’m that old, I’m going to do that too.
++zeige f_gefunden16
+milo: Der sitzt da im Matsch und passt auf fremde Eier auf? Den müssen wir da rausholen!
+= He’s sitting there in the mud looking after somebody else’s eggs? We’ve got to get him out!
++nichts
+milo: Moin. Tjark sagt, das reicht hier für alles.
+= Moin. Tjark says it does for everything here.
+@gespraech enzo wenn=ereignis:sechs16,!ereignis:niedrig16
+Enzo steht immer noch am Fenster. Er hat die Quittung so oft gefaltet, dass sie nicht mehr kleiner wird.
+= Enzo is still at the window. He has folded the receipt so often that it won’t go any smaller.
++zeige f_gefunden16
+enzo: Und die Teller? Beide? Und da hat keiner was angefasst?
+= And the plates? Both of them? And nobody’s touched anything?
+Er atmet auf. Dann sieht er aus, als hätte er lieber nicht aufgeatmet.
+= He breathes a sigh of relief. Then he looks as if he wished he hadn’t.
++zeige f_teller16
+enzo: Das ist nur ein Gruß. Ein kleiner. Der hat Zeit.
+= It’s only a note. A little one. It can wait.
++nichts
+enzo: Frag mich lieber was mit Licht.
+= Ask me something about lights instead.
+
+// ------------------------------------------------------------- Postkarten
+@stelle karten16 ort=an_den_postkarten wenn=ereignis:sechs16
+# Der Ständer mit den Postkarten
+= The postcard stand
+Er quietscht beim Drehen. Dreißigmal der Hafen. Auf einer Karte steht schon alles vorgedruckt: „Mir geht es gut. Hier ist es windig.“ Die ist für Leute, die nicht gern schreiben.
+= It squeaks when you turn it. Thirty views of the harbour. One card has it all printed on it already: “I am fine. It is windy here.” That one is for people who don’t like writing.
++griff morgen16 wenn=f_karte15 gibt=f_karte16
+# Eine Karte kennst du. Nimm sie heraus.
+= You know one of these cards. Take it out.
+Kräne, Möwen, ein Hafen am Morgen. Genau diese lag im März in einer Zelle in der Brückenstraße, ohne ein einziges Wort. Es steckt nur noch eine davon im Ständer. Sie ist ein wenig ausgeblichen.
+= Cranes, gulls, a harbour in the morning. This very card was lying in a cell in Bridge Street in March, without a single word on it. There is only one of them left in the stand. It has faded a little.
+@fakt f_karte16 ding amRand
+# Dieselbe Karte
+= The same card
+Die leere Karte an „Brenner“ kam von hier, aus diesem Ständer auf dem Kai. Frau Tams aus der Fischbude verkauft sie.
+= The blank card addressed to “Brenner” came from here, from this stand on the quay. Mrs. Tams from the fish stall sells them.
+@fakt f_november16 aussage amRand
+# Eine im Jahr, im November
+= One a year, in November
+Frau Tams verkauft jedes Jahr eine von diesen Karten, immer an denselben Mann. Er steht dann eine halbe Stunde vor dem Briefkasten. Wer es ist, sagt sie nicht. Sie hat nur auf den Kai hinausgesehen.
+= Mrs. Tams sells one of these cards every year, always to the same man. Afterwards he stands in front of the letter box for half an hour. She won’t say who he is. She only looked out at the quay.
+
+// ------------------------------------------------------------- Die Stimme
+@ereignis stimme16 wenn=raetsel:r_funk16 zu=stationsmitte_hafen
+# Mitten im Satz
+= In the middle of a sentence
+Über dem Kai begrüßt Frau Adomako gerade einen Frachter. „Schön, dass Sie da“, sagt der Lautsprecher. Dann knackt es, und man hört nichts mehr.
+= Above the quay Mrs. Adomako is just greeting a freighter. “How nice that you are,” says the loudspeaker. Then there is a crackle, and nothing more is heard.
+Du läufst die Treppe hinauf. In der Begrüßungsstation steht Marlies in der Tür, mit der Handtasche vor dem Bauch. Sie wollte nur fragen, ob man hier irgendwo Kaffee bekommt.
+= You run up the stairs. At the greeting station Marlies is standing in the doorway, her handbag held in front of her. She only wanted to ask whether there was any coffee to be had.
+kapitaenin: Sagen Sie das noch einmal.
+= Say that again.
+marlies: Guten Tag. Störe ich?
+= Good afternoon. Am I disturbing you?
+kapitaenin: Und jetzt sagen Sie: Schön, dass Sie da sind.
+= And now say: How nice that you are here.
+marlies: Schön, dass Sie da … sind.
+= How nice that you are … here.
+Frau Adomako setzt die Kapitänsmütze ab. Sie hält sie mit beiden Händen fest.
+= Mrs. Adomako takes off her captain’s cap. She holds on to it with both hands.
+kapitaenin: Sie holen Luft vor dem letzten Wort.
+= You take a breath before the last word.
+marlies: Das ist eine Unart. Das hat man mir immer gesagt.
+= It’s a bad habit. People have always told me so.
+kapitaenin: Bitte gehen Sie nicht weg. Ich muss Ihnen ein Band vorspielen. Und ich möchte dabei nicht allein sein.
+= Please don’t go. I have to play you a tape. And I don’t want to be on my own when I do.
++personen marlies=am_schiffsbuch kapitaenin=am_grusspult
+
+@ziel z_band16 wenn=ereignis:stimme16 fertig=raetsel:r_band16
+# Frau Adomako hat ein altes Band. Hör es dir mit den beiden an.
+= Mrs. Adomako has an old tape. Listen to it with the two of them.
+? Das Tonbandgerät steht neben dem Grammophon.
+= The tape recorder is next to the gramophone.
+@stelle bandgeraet16 ort=bandgeraet wenn=ereignis:stimme16
+# Das Tonbandgerät
+= The tape recorder
+Auf der Schachtel steht mit Tinte: „Probe. Zweimal gehört. Dann noch einmal.“ Das Band ist so oft gelaufen, dass es an den Rändern hell geworden ist.
+= On the box it says in ink: “Audition. Heard twice. Then once more.” The tape has been played so often that it has gone pale at the edges.
++griff abspielen16 raetsel=r_band16
+# Das Band einlegen
+= Put the tape on
+@raetsel r_band16 art=handgriff gibt=f_band16
+# Probe, zweimal gehört
+= Audition, heard twice
+Das Gerät läuft zu langsam. Hol die Stimme zurück.
+= The machine runs too slowly. Bring the voice back.
+$ handgriff: "stimmprobe"
+$ tempo: 0.7
++anruf marlies
+# Das alte Band
+= The old tape
+Guten Morgen. Schön, dass Sie da sind. Kommen Sie gut hinein, und kommen Sie gut nach … Hause.
+= Good morning. How nice that you are here. Have a safe journey in, and a safe journey back … home.
++person kapitaenin
+# Efua Adomako
+= Efua Adomako
+Schön, dass Sie da sind. Kommen Sie gut hinein.
+= How nice that you are here. Have a safe journey in.
+! Dieselben Worte. Aber Frau Adomako hat sie von diesem Band gelernt und nicht umgekehrt.
+= The same words. But Mrs. Adomako learned them from this tape, not the other way round.
++person ohlsen
+# Gesche Ohlsen
+= Gesche Ohlsen
+Schönes Wetter. Mehr sage ich dazu nicht.
+= Fine weather. That’s all I’m saying.
+! Diese Stimme sagt gern mehr.
+= This voice likes to say more.
++person wiebke
+# Wiebke Tams
+= Wiebke Tams
+Fragen Sie nicht. Es ist Hering.
+= Don’t ask. It’s herring.
+! Kein Fisch weit und breit.
+= Not a fish in sight.
++person marlies
+# Marlies Engel
+= Marlies Engel
+Ich packe nie zu viel ein. Nur für alle … Fälle.
+= I never pack too much. Only just in … case.
++frage
+Wer spricht da auf dem Band?
+= Who is speaking on the tape?
++ende
+Das Band ist zu Ende. Die Spule dreht sich weiter und klopft leise. Marlies hat sich an der Tischkante festgehalten.
+= The tape has come to an end. The reel goes on turning, tapping softly. Marlies has been holding on to the edge of the table.
+? Dreh zuerst am Tempo.
+= Turn the speed up first.
+? Achte auf das letzte Wort. Und auf das, was davor kommt.
+= Listen to the last word. And to what comes before it.
+@fakt f_band16 aussage
+# Zweiundvierzig Jahre lang
+= For forty-two years
+Fräulein Engel hat nie geantwortet. Also nahm man ihr Probeband. Es hat zweiundvierzig Jahre lang jedes Schiff begrüßt, bis Frau Adomako kam. Sie hat das Sprechen davon gelernt.
+= Miss Engel never answered. So they used her audition tape. For forty-two years it greeted every ship, until Mrs. Adomako came. She learned how to speak from it.
+@gespraech kapitaenin wenn=ereignis:stimme16,!ereignis:niedrig16
+Frau Adomako sieht Marlies an, wie man ein Schiff ansieht, auf das man lange gewartet hat.
+= Mrs. Adomako looks at Marlies the way you look at a ship you have been waiting for a long time.
++thema lehrerin16 wenn=raetsel:r_band16
+# Seit wann lief dieses Band?
+= Since when was this tape in use?
+kapitaenin: Seit neunzehnhundertzweiundsechzig. Jeden Tag, bei jedem Schiff. Als ich anfing, war es die einzige Kollegin. Ich habe nachts damit geübt. Ich habe sogar das Luftholen gelernt.
+= Since nineteen sixty-two. Every day, for every ship. When I started, it was my only colleague. I practised with it at night. I even learned to take that breath.
+marlies: Ich habe zweiundvierzig Jahre lang Schiffe begrüßt?
+= I greeted ships for forty-two years?
+kapitaenin: Ungefähr vierhunderttausend.
+= About four hundred thousand of them.
+Marlies setzt die Brille ab, putzt sie und setzt sie wieder auf. Dann putzt sie sie noch einmal.
+= Marlies takes off her glasses, cleans them and puts them back on. Then she cleans them again.
+marlies: Das hätte man mir sagen können.
+= Somebody might have told me.
++zeige f_hein16
+kapitaenin: Jetzt haben Sie es gesagt. Ich habe nur einen Rücken gesehen.
+= Now it’s you who said it. All I saw was a back.
++nichts
+kapitaenin: Entschuldigen Sie. Ich höre gerade noch dem Band nach.
+= Forgive me. I’m still listening to the tape in my head.
+@gespraech marlies wenn=ereignis:stimme16,!ereignis:niedrig16
+Marlies steht am Fenster mit den Fahnen. Sie sieht auf den Strom hinaus und bewegt die Lippen.
+= Marlies is standing at the window with the flags. She is looking out over the river and moving her lips.
++thema seltsam_m16 wenn=raetsel:r_band16
+# Woran denken Sie?
+= What are you thinking about?
+marlies: „Leider schon vergeben“, hat man mir geschrieben. Und dann nehmen sie das Band und spielen es zweiundvierzig Jahre lang. Das passt nicht zusammen. Da fehlt doch etwas.
+= “Unfortunately already been filled,” they wrote to me. And then they take the tape and play it for forty-two years. That doesn’t fit together. There’s something missing.
+ich: Es steckt in meiner Tasche.
+= It’s in my bag.
+marlies: Ich weiß. Finden Sie mir den Namen dazu.
+= I know. Find me the name that goes with it.
++zeige f_hein16
+marlies: Wenn ihn alle weglassen, dann heben wir ihn jedenfalls auf.
+= If everybody is leaving him out, then let us at least keep him.
++nichts
+marlies: Später. Ich höre mich gerade.
+= Later. I’m listening to myself.
+
+@ziel z_buch16 wenn=raetsel:r_band16 fertig=f_enzo16
+# Für wen bleibt der Drehstuhl frei? Sieh im alten Schiffsbuch nach.
+= Who is the swivel chair being kept for? Look in the old ship’s book.
+? Das Buch liegt in der Begrüßungsstation, auf dem kleinen Schreibtisch.
+= The book is on the small desk at the greeting station.
+? Lies genau, was man Fräulein Engel angeboten hat. Hat das heute schon jemand erwähnt?
+= Read carefully what Miss Engel was offered. Has anybody mentioned that today?
+@stelle schiffsbuch16 ort=schiffsbuch wenn=raetsel:r_band16
+# Das alte Schiffsbuch
+= The old ship’s book
+Neunzehnhundertzweiundsechzig. Vorn steht jedes Schiff, das den Strom heraufkam. Ganz rechts ist eine schmale Spalte. „Antwort.“ Sie ist leer.
+= Nineteen sixty-two. At the front is every ship that came up the river. On the far right there is a narrow column. “Answer.” It is empty.
++griff blaettern16 gibt=f_schiffsbuch16
+# Den März aufschlagen
+= Turn to March
+Du liest es allein. Marlies hört sich noch einmal das Band an. Dann klappst du das Buch wieder zu. Das hier steht in ihrem Umschlag, und dort soll sie es lesen.
+= You read it alone. Marlies is listening to the tape once more. Then you shut the book again. This is what is in her envelope, and that is where she should read it.
+@fakt f_schiffsbuch16 schrift
+# Schiffsbuch, März neunzehnhundertzweiundsechzig
+= Ship’s book, March nineteen sixty-two
+Eine Eintragung in blauer Tinte, zwischen einem Bananenschiff und einem Eisbrecher.
+= An entry in blue ink, between a banana boat and an icebreaker.
+- Band von Fräulein Engel, Tannenhöhe. Zweimal gehört, dann noch einmal. Die wollen wir.
+= Tape from Miss Engel, Fir Hill. Heard twice, then once more. She’s the one we want.
+- Angebot ist hinaus: die Stelle ab April, dazu das Zimmer mit Blick aufs Wasser.
+= Offer has gone out: the post from April, with the room that has a view of the water.
+- Fräulein Engel antwortet nicht.
+= Miss Engel does not answer.
+- Wir nehmen so lange das Band. Der Stuhl bleibt frei.
+= We’ll use the tape in the meantime. The chair stays free.
+@schluss f_schiffsbuch16,f_zimmer16 gibt=f_enzo16
+Das Zimmer mit Blick aufs Wasser steht nur im Angebot. Also in der unteren Hälfte, die Marlies nie gesehen hat. Aber Enzo hat heute Morgen davon gesprochen.
+= The room with a view of the water is only mentioned in the offer. So it is in the bottom half, which Marlies has never seen. But this morning Enzo talked about it.
+@fakt f_enzo16 gedanke
+# Enzo kennt die untere Hälfte
+= Enzo knows the bottom half
+Von dem Zimmer konnte nur wissen, wer den ganzen Brief gelesen hat, bevor er geschnitten wurde. Das war im März vor fünfundsechzig Jahren. Damals fuhr Enzo die Post zur Tannenhöhe hinauf.
+= Only somebody who had read the whole letter before it was cut could know about the room. That was in March, sixty-five years ago. Back then Enzo took the post up to Fir Hill.
+
+// ------------------------------------------------------------- Arne Harms
+@ziel z_arne16 wenn=f_hein16 fertig=f_arne16
+# Hein sollte abends um sechs fahren, nicht morgens um zehn. Frag Arne Harms, was dazwischenkam.
+= Hein was meant to take the wheel at six in the evening, not at ten in the morning. Ask Arne Harms what got in the way.
+? Er steht immer noch beim Wegweiser.
+= He is still standing by the signpost.
+? Milo hat ihn vor zehn am Tisch stehen sehen. Und gewunken.
+= Milo saw him standing at the table around ten. And waved.
+@gespraech arne wenn=ereignis:sechs16,!ereignis:niedrig16
+Arne Harms sieht auf das Wasser, obwohl dort nichts mehr ist. Die Schnur in seiner Hand hat inzwischen einen Knoten, der nicht wieder aufgeht.
+= Arne Harms is looking at the water, although there is nothing there any more. By now the string in his hand has a knot in it that won’t come undone.
++thema knoten_a16
+# Tjark sagt, Sie können einen zwölften Knoten.
+= Tjark says you can do a twelfth knot.
+arne: Konnte ich mal. Man braucht zwei Enden dafür. Ein Ende allein, das ist nur Schnur.
+= I used to be able to. You need two ends for it. One end on its own is just string.
++zeige f_gefunden16
+arne: Sitzt er gerade?
+= Is he sitting level?
+ich: Ganz gerade. Es ist nicht einmal eine Tasse umgefallen.
+= Quite level. Not even a cup has fallen over.
+arne: Das kann keiner außer ihm. Auf Grund laufen und nichts verschütten.
+= Nobody but him can do that. Run aground and not spill a drop.
++nichts
+arne: Weiß ich nicht. Und das stimmt sogar.
+= I don’t know. And that’s actually true.
+@verhoer v_arne16 person=arne wenn=f_hein16,f_abend16,f_winken16 gibt=f_arne16 geduld=5
+# Jetzt gleich, Hein
+= Right now, Hein
++runde
+? Hat er wirklich mit niemandem gesprochen?
+= Did he really not speak to anybody?
+arne: Ich hab Ihnen gesagt, wo ich stand. Was wollen Sie noch?
+= I’ve told you where I was standing. What more do you want?
+++satz
+# Gestohlen ist sie nicht.
+= She hasn’t been stolen.
+> arne: Nein. Dabei bleib ich.
+= No. I’m sticking to that.
+++satz bricht=f_papagei16
+# Ich stand beim Wegweiser und hab mit keinem geredet.
+= I was standing by the signpost and didn’t talk to anybody.
+> arne: Kein Wort. Fragen Sie rum.
+= Not a word. Ask around.
+! arne: Der Vogel. Der ist beschlagnahmt, der darf gar nichts aussagen. … Ja. Ich hab Hein losgeschickt.
+= The bird. He’s been confiscated, he isn’t allowed to testify. … Yes. I sent Hein off.
+++satz
+# Wer am Steuer stand, hab ich nicht gesehen.
+= I didn’t see who was at the wheel.
+> arne: Ich hab weggeguckt. Das ist die Wahrheit.
+= I looked away. That’s the truth.
++runde
+? Wann sollte Hein fahren?
+= When was Hein supposed to take the wheel?
+arne: Er hat heute Geburtstag. Er wollte noch einmal fahren. Da ist doch nichts dabei.
+= It’s his birthday today. He wanted to take her out one more time. Where’s the harm in that?
+++satz bricht=f_abend16
+# Zehn Uhr, das war von Anfang an so abgemacht.
+= Ten o’clock, that was the plan from the start.
+> arne: Mit allen. Ja. Zehn.
+= With everybody. Yes. Ten.
+! arne: Um sechs. Ja. Steht ja da, in meiner Schrift. Um sechs, nach Feierabend. Nicht mit den Gästen ihrem Frühstück.
+= At six. Yes. Well, there it is, in my own writing. At six, after hours. Not with the guests’ breakfast on board.
+++satz
+# Hein fährt besser als ich.
+= Hein is better at the wheel than I am.
+> arne: Besser als alle. In Pantoffeln und ohne Brille.
+= Better than anybody. In slippers and without his glasses.
+++satz
+# Wenn einer schuld ist, dann ich.
+= If anybody’s to blame, it’s me.
+> arne: Das können Sie aufschreiben. Den Rest lassen Sie weg.
+= You can write that down. Leave out the rest.
++runde
+? Um zehn hat er noch auf seine Gäste gewartet. Was hat er dann gesehen?
+= At ten he was still waiting for his guests. What did he see then?
+arne: Es ging eben nicht anders. Fragen Sie mich nicht, warum.
+= There was just no other way. Don’t ask me why.
+++satz
+# Mir war nicht gut.
+= I wasn’t feeling well.
+> arne: So was kommt vor. Auch auf dem Trockenen.
+= It happens. Even on dry land.
+++satz bricht=f_winken16
+# Von Ihnen hatte ich bis dahin noch keinen gesehen.
+= I hadn’t seen any of you until then.
+> arne: Bestellt waren zwei. Mehr wusste ich nicht.
+= Two were booked. That’s all I knew.
+! Er sieht hinüber zum Fenster der Halle. Dort steht jetzt niemand mehr. „Doch“, sagt er. „Da stand einer und hat gewunken. Mit einer Mütze.“
+= He looks across at the window of the hall. Nobody is standing there now. “Yes, I had,” he says. “There was somebody there, waving. With a cap on.”
+++satz
+# Ein Frühstück kann auch ein anderer fahren.
+= Somebody else can take out a breakfast.
+> arne: Eier sind Eier. Da braucht es mich nicht.
+= Eggs are eggs. They don’t need me for that.
++falsch
+arne: Das ist Ihr Beruf. Meiner ist das Wasser.
+= That’s your job. Mine is the water.
+arne: Kann sein. Kann auch nicht sein.
+= Could be. Could be not.
++abbruch
+arne: Ich muss nach der Leine sehen. Kommen Sie nachher noch mal.
+= I’ve got to see to the line. Come back later.
++ende
+Er steckt die Schnur in die Tasche und holt sie gleich wieder heraus.
+= He puts the string in his pocket and takes it straight out again.
+arne: Ich hab da oben den Jungen gesehen. Und auf einmal konnte ich nicht mehr fahren. Mehr sag ich nicht. Ich sag Ihnen sonst alles. Das nicht.
+= I saw the boy up there. And all at once I couldn’t take her out. I’m not saying any more. I’ll tell you everything else. Not that.
+ich: Dann schreibe ich auf, dass Sie es nicht sagen.
+= Then I’ll write down that you’re not saying.
+Er sieht dich zum ersten Mal richtig an.
+= For the first time he really looks at you.
+arne: Das ist anständig. Die meisten schreiben dann einfach nichts.
+= That’s decent of you. Most people just write nothing.
+@fakt f_arne16 aussage bleibt
+# „Das sage ich nicht“
+= “I’m not saying that”
+Arne Harms hat Hein Kröger losgeschickt, weil er auf einmal selbst nicht mehr fahren konnte. Kurz davor hatte er am Fenster der Halle einen Jungen mit einer Mütze gesehen. Den Grund sagt er nicht. Er sagt aber, dass er ihn nicht sagt.
+= Arne Harms sent Hein Kröger off because all at once he could no longer take her out himself. Just before that he had seen a boy with a cap at the window of the hall. He won’t tell you the reason. But he does tell you that he won’t.
+
+@ereignis niedrig16 wenn=verhoer:v_arne16,raetsel:r_rohr16,f_enzo16 zu=an_der_pegeluhr
+# Niedrigwasser
+= Low water
+Um drei ist die Brücke zum Ponton steil wie eine Leiter. Das Wasser ist so weit fort, dass man Pfähle sieht, die sonst keiner kennt.
+= At three the bridge to the pontoon is as steep as a ladder. The water has gone so far out that you can see posts nobody usually knows about.
+Frau Ohlsen steht neben dir. Sie sieht geradeaus.
+= Mrs. Ohlsen is standing next to you. She is looking straight ahead.
+ohlsen: Ich sage jetzt etwas, und Sie sagen bitte nichts. Um sechs mache ich meinen Rundgang. Was um sechs an seinem Platz liegt, das war für mich nie weg. Was um sechs nicht da ist, das muss ich aufschreiben.
+= I’m going to say something now, and you will please say nothing. At six I do my round. Whatever is in its place at six was never gone, as far as I’m concerned. Whatever isn’t there at six I have to write down.
+Du nickst. Sie sieht vorsichtshalber nicht hin.
+= You nod. To be on the safe side she doesn’t look.
+ohlsen: Dann verliert jemand sein Schiff. Und jemand anderes seine Koje. Ich habe die Vorschrift nicht gemacht. Ich habe sie nur sehr ordentlich abgeheftet.
+= Then somebody will lose his boat. And somebody else his bunk. I didn’t make the regulations. I only filed them very neatly.
+Sie geht. Tjark sieht ihr nach. Dann flüstert er sehr schnell.
+= She leaves. Tjark watches her go. Then he whispers very fast.
+tjark: Ab halb sechs ist im Fleet wieder genug Wasser. Er muss gleich los, rückwärts, sonst schafft er es nicht bis sechs. Aber das weiß er nicht! Hingehen kann keiner, bei dem Schlick. Und am Funk hört Oma mit.
+= From half past five there’ll be enough water in the canal again. He has to leave right away, backwards, or he won’t make it by six. But he doesn’t know that! Nobody can go there, not in that mud. And Gran listens in on the radio.
+ich: Und wenn man es ihm vom Fenster aus zuruft?
+= What if somebody called it out to him from the window?
+tjark: Dann hört es der ganze Hafen. Und Oma auch.
+= Then the whole harbour would hear. And so would Gran.
+Oben knackt der Lautsprecher. „Schön, dass Sie da … sind“, sagt eine Stimme. Der ganze Hafen hört sie. Das tut er seit fünfundsechzig Jahren, und niemand hat je etwas dabei gefunden.
+= Up above the loudspeaker crackles. “How nice that you are … here,” says a voice. The whole harbour hears it. It has done so for sixty-five years, and nobody has ever thought anything of it.
++personen marlies=an_den_hymnen kapitaenin=am_grusspult ohlsen=kaimitte arne=kai_ost
+
+// ============================================================= Dritter Akt: Licht, dann Ansage
+@ziel z_gestand16 wenn=ereignis:niedrig16 fertig=ereignis:wahl16
+# Enzo weiß, was in der unteren Hälfte steht. Setz dich zu ihm auf die Bank am Fenster.
+= Enzo knows what is in the bottom half. Sit down next to him on the bench by the window.
+? Die grüne Bank am Fenster der Wartehalle. Er rückt schon ein Stück.
+= The green bench by the window of the waiting hall. He is already moving over.
+@stelle bank16 ort=hallenbank_4 wenn=ereignis:niedrig16
+# Die Bank am Fenster
+= The bench by the window
+Enzo hat die Mütze neben sich gelegt. Da, wo sie liegt, ist noch Platz.
+= Enzo has put his cap down beside him. There is still room where it is lying.
++griff setzen16 raetsel=r_enzo16
+# Dich neben ihn setzen
+= Sit down next to him
+@raetsel r_enzo16 art=handgriff gibt=f_gestand16
+# Blick aufs Wasser
+= A view of the water
+Hör ihm zu. Er hat das noch nie jemandem erzählt.
+= Listen to him. He has never told anybody this.
+$ handgriff: "befragen"
+$ person: "enzo"
++ton miene=misstrauisch
+Von hier sieht man nur Schlick. Schön ist das nicht.
+= All you can see from here is mud. It’s not pretty.
+++antwort gut=2 miene=erschrocken
+# „Und von dem Zimmer aus? Was hätte sie da gesehen?“
+= “And from the room? What would she have seen from there?”
+„Alles“, sagt er. Dann merkt er, was du gefragt hast. Er sieht auf seine Hände.
+= “Everything,” he says. Then he realises what you asked. He looks at his hands.
+++antwort gut=1 miene=traurig
+# „Es kommt ja wieder.“
+= “It’ll come back.”
+„Das Wasser schon“, sagt er.
+= “The water will,” he says.
+++antwort gut=0 miene=aergerlich
+# „Du hast fremde Post gelesen.“
+= “You read somebody else’s post.”
+Er setzt die Mütze auf. „Ich hab sie gefahren“, sagt er. „Gefahren!“ Du hast recht, und es hilft dir gar nichts.
+= He puts his cap on. “I drove it,” he says. “Drove it!” You are right, and it does you no good at all.
++gesicht
+++satz miene=ruhig
+Ich hab damals die Post hochgefahren. Dienstags und freitags.
+= I used to take the post up back then. Tuesdays and Fridays.
+++satz miene=ruhig
+Da war einer aus Hamburg dabei. Dünnes Papier.
+= There was one from Hamburg. Thin paper.
+++satz miene=freundlich
+Ich hatte ja immer eine Lampe dabei. Berufskrankheit.
+= I always had a lamp with me. Goes with the job.
+++satz miene=ruhig verrat=traurig
+Ich hab gedacht, es ist besser für sie.
+= I thought it was better for her.
+! „Nein“, sagt er. „Das hab ich nicht gedacht. Das hab ich mir später so zurechtgelegt.“
+= “No,” he says. “That’s not what I thought. That’s how I explained it to myself later.”
++schweigen miene=traurig sekunden=8
+Hedda hat gefragt, was wegsoll. Und ich hab gesagt …
+= Hedda asked what was to go. And I said …
+- Guck mal, eine Möwe.
+= Look, a seagull.
+- Die Bank ist übrigens frisch gestrichen. Seit neunzehn Jahren.
+= By the way, this bench has just been painted. Nineteen years ago.
+- Du sagst ja gar nichts.
+= You’re not saying anything.
+! „Genau, die Möwe“, sagt er und beschreibt sie dir. Es ist eine sehr lange Beschreibung. Dann fängt er noch einmal von vorn an.
+= “That’s right, the seagull,” he says and describes it to you. It is a very long description. Then he starts again from the beginning.
+> Ich hab gesagt: alles, was schön ist.
+= I said: everything that’s lovely.
++ende
+Er nimmt die Mütze ab und legt sie auf sein Knie. „Ich wollte sie trösten“, sagt er. „Aber dafür musste sie ja erst traurig sein. So dumm war ich. Und dann ist sie nie wieder heraufgekommen. Kein einziges Mal. Ich hab da oben gestanden mit meinem ganzen Trost.“
+= He takes off his cap and puts it on his knee. “I wanted to comfort her,” he says. “But for that she had to be sad first. That’s how stupid I was. And then she never came up again. Not once. I stood up there with all my comfort.”
+@fakt f_gestand16 aussage
+# „Alles, was schön ist“
+= “Everything that’s lovely”
+Enzo hat den Brief aus Hamburg vor seine Lampe gehalten und gelesen. Dann bat er Hedda, alles Schöne wegzulassen. Marlies sollte nicht fortgehen, und er wollte sie trösten. Sie kam danach nie wieder zur Tannenhöhe hinauf. Der abgetrennte Streifen liegt unter dem linken Teller.
+= Enzo held the letter from Hamburg up to his lamp and read it. Then he asked Hedda to leave out everything that was lovely. He didn’t want Marlies to go away, and he wanted to be the one to comfort her. After that she never came up to Fir Hill again. The strip that was torn off is under the left plate.
+
+@ereignis wahl16 wenn=raetsel:r_enzo16
+# Unter dem linken Teller
+= Under the left plate
+Draußen kreischt etwas, das vielleicht eine Möwe ist. Enzo sieht zum leeren Ponton hinüber.
+= Outside something screeches that might be a seagull. Enzo looks across at the empty pontoon.
+enzo: Der Streifen liegt unter ihrem Teller. „Von wem.“ Hedda hat ihn mir aufgehoben. Ich hab gedacht, sie hebt den Teller hoch, sie liest, und ich guck solange aufs Wasser. Feige, was? Fünfundsechzig Jahre, und dann auch noch feige.
+= The strip’s under her plate. “Who from.” Hedda kept it for me. I thought she’d lift the plate and read it, and I’d look at the water while she did. Cowardly, isn’t it? Sixty-five years, and then a coward on top of it.
+enzo: Und jetzt fragt sie dich, von wem. Was mach ich?
+= And now she’s asking you who from. What do I do?
++wahl
+# Was rätst du ihm?
+= What do you advise him?
+++option sagen gibt=g_zb_enzo_sagt
+# „Sag es ihr selbst. Heute noch, bevor sie es liest.“
+= “Tell her yourself. Today, before she reads it.”
+enzo: Mit Worten? Ich bin Beleuchter!
+= In words? I’m a lighting man!
+ich: Dann mach vorher Licht.
+= Then put a light on first.
+++option teller gibt=g_zb_enzo_teller
+# „Lass ihn liegen. Aber guck nicht aufs Wasser, wenn sie liest.“
+= “Leave it there. But don’t look at the water while she’s reading.”
+enzo: Wohin denn sonst?
+= Where else?
+ich: Zu ihr.
+= At her.
+
+// ------------------------------------------------------------- Wie sagt man es Hein?
+@ziel z_zeichen16 wenn=ereignis:niedrig16 fertig=f_zeichen16,f_tafel16
+# Hein muss erfahren, wann er losfahren soll, und Frau Ohlsen darf es nicht merken. Frag jemanden, der ihn gut kennt.
+= Hein has to be told when to set off, and Mrs. Ohlsen mustn’t notice. Ask somebody who knows him well.
+? Arne Harms steht jetzt weiter hinten auf dem Kai.
+= Arne Harms is now standing further along the quay.
+? Für die Antwort braucht man eine Tafel. Bei den Lotsen hängt eine.
+= You need a chart to read the answer. There is one hanging in the pilots’ room.
+@gespraech arne wenn=ereignis:niedrig16,!ereignis:zurueck16
+Arne Harms hat gehört, was am Ponton gesprochen wurde. Auf dem Wasser hört man alles.
+= Arne Harms has heard what was said on the pontoon. On the water you hear everything.
++thema zeichen_a16 gibt=f_zeichen16
+# Wie bekommt man Hein dazu, dass er hinhört?
+= How do you get Hein to listen?
+arne: Licht. Früher war das so: Erst Licht im Fenster der Station, dann die Ansage. Dann wusste der Lotse, das gilt ihm. Da guckt er heute noch hin. Jeden Tag. Er denkt, das merkt keiner.
+= Light. It used to go like this: first a light in the window of the station, then the announcement. That’s how a pilot knew it was meant for him. He still looks over there today. Every day. He thinks nobody notices.
+ich: Und die Lampe?
+= And the lamp?
+arne: Durchgebrannt. In dem Jahr, als sein Patent ablief. Es hat keiner eine neue Birne gekauft. Wozu auch.
+= Burnt out. The same year his licence expired. Nobody bought a new bulb. What for?
+ich: Und wie antwortet er?
+= And how does he answer?
+arne: Mit der Bordlampe. Kurz und lang. Die Tafel dazu hängt bei uns in der Lotsenstube, für Tjark.
+= With the ship’s lamp. Short and long. The chart for it is up in our pilots’ room, for Tjark.
++zeige f_arne16
+arne: Dass ich es nicht sage, steht jetzt in Ihrem Notizbuch? Das ist mehr, als ich in zwölf Jahren zustande gebracht hab.
+= So it says in your notebook now that I’m not saying? That’s more than I’ve managed in twelve years.
++nichts
+arne: Um halb sechs. Wenn er dann nicht kommt, fahr ich mit dem Ruderboot.
+= Half past five. If he doesn’t come then, I’ll take the rowing boat.
+@fakt f_zeichen16 aussage
+# Erst Licht, dann Ansage
+= Light first, then the announcement
+Brennt im Fenster der Begrüßungsstation ein Licht, dann weiß der Lotse, dass die nächste Ansage ihm gilt. Die Lampe dort ist seit elf Jahren kaputt. Antworten kann Hein nur mit der Bordlampe.
+= If there is a light in the window of the greeting station, the pilot knows that the next announcement is meant for him. The lamp there has been broken for eleven years. Hein can only answer with the ship’s lamp.
+@stelle tafel16 ort=kartenrohre wenn=ereignis:niedrig16
+# Eine Tafel an der Wand
+= A chart on the wall
+Sie hängt schief über den Kartenrollen. Unten hat Tjark mit Bleistift dazugeschrieben: „Kann ich. Fast.“
+= It is hanging crooked above the rolled-up charts. At the bottom Tjark has added in pencil: “Know it. Almost.”
++griff abschreiben16 gibt=f_tafel16
+# Die Zeichen abschreiben
+= Copy down the signals
+Du schreibst die häufigsten ab. Mehr passen nicht auf die Rückseite der Fahrkarte.
+= You copy down the most common ones. There isn’t room for more on the back of your ticket.
+@fakt f_tafel16 schrift
+# Kurz und lang
+= Short and long
+Lichtzeichen für Lotsen. Die häufigsten Buchstaben.
+= Light signals for pilots. The most common letters.
+- E: kurz. I: kurz, kurz. S: kurz, kurz, kurz.
+= E: short. I: short, short. S: short, short, short.
+- T: lang. M: lang, lang. O: lang, lang, lang.
+= T: long. M: long, long. O: long, long, long.
+- N: lang, kurz. A: kurz, lang. D: lang, kurz, kurz.
+= N: long, short. A: short, long. D: long, short, short.
+- G: lang, lang, kurz. K: lang, kurz, lang. R: kurz, lang, kurz.
+= G: long, long, short. K: long, short, long. R: short, long, short.
+
+@ziel z_lampe16 wenn=f_zeichen16,ereignis:wahl16 fertig=ereignis:licht16
+# Im Fenster der Station muss ein Licht brennen. Frag den einzigen Beleuchter weit und breit.
+= There has to be a light in the window of the station. Ask the only lighting man for miles around.
+? Er sitzt noch in der Wartehalle.
+= He is still sitting in the waiting hall.
+? Der Schrankkoffer hat ein Zahlenschloss. Marlies kennt die Zahl. Sie hat etwas mit einem Zug zu tun.
+= The wardrobe trunk has a combination lock. Marlies knows the number. It has something to do with a train.
+@gespraech enzo wenn=ereignis:niedrig16,!ereignis:licht16
+Enzo sieht aus wie jemand, der etwas Schweres abgestellt hat und jetzt nicht weiß, wohin mit den Armen.
+= Enzo looks like somebody who has put down something heavy and doesn’t know what to do with his arms.
++thema lampe_e16 wenn=f_zeichen16,raetsel:r_enzo16 gibt=m_lampe16
+# Ich brauche ein Licht, das man bis ins Stille Fleet sieht.
+= I need a light that can be seen all the way into the Quiet Canal.
+Enzo steht auf. Er ist auf einmal zwanzig Jahre jünger.
+= Enzo stands up. All of a sudden he is twenty years younger.
+enzo: Licht? Ich hab Licht! Es ist im Schrankkoffer, zwischen ihren Winterkleidern. Meine Nummer vier. Ich hab sie gestern hineingeschmuggelt. Ich wollte ihr zeigen, womit ich es gemacht hab. Damit sie es nicht glauben muss, sondern sehen kann.
+= Light? I’ve got light! It’s in the wardrobe trunk, in among her winter clothes. My number four. I smuggled it in yesterday. I wanted to show her what I did it with. So she wouldn’t have to believe it, she could see it.
+ich: Und die Zahl am Schloss?
+= And the number on the lock?
+enzo: Die weiß nur Marlies. Frag du. Ich kann ihr gerade nicht in die Brille gucken.
+= Only Marlies knows. You ask. I can’t look her in the glasses just now.
++nichts
+enzo: Mach du. Ich halte solange die Bank fest.
+= You do it. I’ll hold on to the bench in the meantime.
+@gespraech marlies wenn=ereignis:niedrig16,!ereignis:licht16
+Marlies steht bei den Schallplatten und liest die Namen der Länder. Sie liest sie leise vor, mit Atempausen.
+= Marlies is standing by the records, reading the names of the countries. She is reading them out quietly, with pauses for breath.
++thema schloss_m16 wenn=m_lampe16 gibt=f_fahrkarte16
+# Ich muss an Ihren Schrankkoffer. Wie heißt die Zahl?
+= I need to get into your wardrobe trunk. What’s the number?
+marlies: Die habe ich aufgeschrieben, damit ich sie nicht vergesse. Der Zettel ist im Koffer.
+= I wrote it down so that I wouldn’t forget it. The note is in the trunk.
+Ihr seht euch an. Sie macht die Handtasche auf und legt die gelochte Fahrkarte auf den Tisch.
+= You look at each other. She opens her handbag and puts the punched ticket on the table.
+marlies: Es ist ein Datum. Erst der Tag, dann der Monat. Ich dachte, den Tag vergesse ich nie. Und dann habe ich ihn vorsichtshalber eingeschlossen.
+= It’s a date. First the day, then the month. I thought I’d never forget that day. And then, to be on the safe side, I locked it away.
++nichts
+marlies: Haben Sie den Namen? Nein. Sagen Sie nichts. Sie haben ihn. Ich sehe es an Ihrem Kragen.
+= Have you got the name? No. Don’t say anything. You’ve got it. I can tell from your collar.
+@fakt f_fahrkarte16 schrift
+# Eine Fahrkarte, spät gelocht
+= A ticket, punched late
+Aus fester brauner Pappe. Das Loch darin ist von heute.
+= Made of stiff brown card. The hole in it is from today.
+- Frühzug, Gleis zwei. Einfache Fahrt nach Hamburg
+= Early train, platform two. Single to Hamburg
+- Gültig am sechsundzwanzigsten Januar neunzehnhunderteinundsechzig
+= Valid on the twenty-sixth of January nineteen sixty-one
+- Umtausch ausgeschlossen
+= No exchanges
+@stelle koffer16 ort=hallenkoffer wenn=m_lampe16
+# Marlies’ Schrankkoffer
+= Marlies’s wardrobe trunk
+Er ist so groß wie eine Telefonzelle und liegt auf der Seite. „Oben“ steht an drei verschiedenen Stellen.
+= It is as big as a telephone booth and is lying on its side. “This way up” is written in three different places.
++griff zahl16 raetsel=r_koffer16
+# Das Zahlenschloss
+= The combination lock
+@raetsel r_koffer16 art=schloss gibt=f_lampe16
+# Der Tag, an dem der Zug ohne sie fuhr
+= The day the train left without her
+Vier Rädchen. Erst der Tag, dann der Monat.
+= Four little wheels. First the day, then the month.
+$ loesung: "2601"
+? Marlies hat dir ihre alte Fahrkarte gezeigt. Dort steht der Tag.
+= Marlies showed you her old ticket. The day is on it.
+? Januar ist der erste Monat. Davor kommt eine Null.
+= January is the first month. Put a nought in front of it.
+! Der Deckel springt auf. Ganz oben liegt ein Zettel: „Zahl nicht vergessen.“ Darunter kommen drei Wintermäntel, ein Abendkleid und etwas, das in ein Handtuch von der Seilbahn gewickelt ist.
+= The lid springs open. Right on top lies a note: “Don’t forget number.” Beneath it are three winter coats, an evening dress and something wrapped in a towel from the cable car.
+@fakt f_lampe16 ding
+# Enzos Nummer vier
+= Enzo’s number four
+Ein kleiner Scheinwerfer aus schwarzem Blech mit einer weißen Vier. Vorn sitzt ein Ring aus Messing. Er ist genauso groß wie der braune Ring auf Marlies’ oberer Hälfte.
+= A small spotlight made of black metal, with a white four on it. At the front there is a brass ring. It is exactly the same size as the brown ring on Marlies’s top half.
+@stelle blinker16 ort=blinker wenn=f_zeichen16,!ereignis:licht16
+# Der Scheinwerfer für Lichtsignale
+= The lamp for light signals
+Die Birne ist schwarz. Eine Spinne hat darin eine sehr ordentliche Wohnung. Daneben ist noch ein Haken frei.
+= The bulb is black. A spider has a very tidy home inside. Next to it there is a hook that isn’t being used.
++griff aufhaengen16 wenn=f_lampe16 gibt=m_licht16
+# Die Nummer vier an den Haken hängen
+= Hang number four on the hook
+Sie passt, als hätte der Haken auf sie gewartet. Du steckst den Stecker ein. Es wird so hell, dass die Spinne umzieht.
+= It fits as if the hook had been waiting for it. You plug it in. It gets so bright that the spider moves out.
+
+@ereignis licht16 wenn=m_licht16,f_tafel16 zu=stationsmitte_hafen
+# Von links
+= From the left
+Enzo ist hinter dir die Treppe heraufgekommen. Er sieht die Lampe an. Dann stellt er sie um eine Handbreit nach links, wie im Schlaf.
+= Enzo has come up the stairs behind you. He looks at the lamp. Then he shifts it a hand’s width to the left, as if in his sleep.
+Marlies dreht sich um. Das Licht fällt ihr genau auf die richtige Wange.
+= Marlies turns round. The light falls on exactly the right cheek.
+marlies: Von links. So hat mich seit der Tannenhöhe keiner mehr beleuchtet.
+= From the left. Nobody has lit me like that since Fir Hill.
+kapitaenin: Setzen Sie sich, bitte. Ich habe hier dreiundzwanzig Jahre lang gestanden, weil der Stuhl jemandem gehört.
+= Sit down, please. I’ve been standing here for twenty-three years because that chair belongs to somebody.
+marlies: Wem denn?
+= Who does it belong to?
+ich: Das steht in Ihrem Umschlag.
+= It says so in your envelope.
++personen enzo=am_blinker marlies=am_schiffsbuch kapitaenin=4.5/4.5
+@ereignis stuhl_a16 wenn=ereignis:licht16,g_zb_enzo_sagt gibt=m_stuhl16
+# Das vierte Wort
+= The fourth word
+Marlies sieht den Drehstuhl an. Sie setzt sich nicht.
+= Marlies looks at the swivel chair. She doesn’t sit down.
+enzo: Marlies. Von mir.
+= Marlies. From me.
+marlies: Was ist von dir?
+= What’s from you?
+enzo: Dass du nur die Hälfte hast. Ich hab den Brief gelesen. Mit der da, durch den Umschlag. Und dann hab ich zu Hedda gesagt, sie soll das Schöne weglassen. Ich war das.
+= That you’ve only got half. I read the letter. With that thing there, through the envelope. And then I told Hedda to leave out the lovely part. It was me.
+Man hört die Lampe summen. Marlies sieht lange auf den runden Rand aus Messing. Dann holt sie ihr altes Blatt heraus und hält es daneben. Der Ring passt.
+= You can hear the lamp humming. Marlies looks at the round brass rim for a long time. Then she takes out her old sheet of paper and holds it up beside it. The ring fits.
+marlies: Fünfundsechzig Jahre lang habe ich gedacht, da hätte jemand seine Tasse abgestellt.
+= For sixty-five years I thought somebody had put their cup down there.
+enzo: Schrei mich an.
+= Shout at me.
+marlies: Nachher. Jetzt sitzt da unten ein Mann und bewacht mein Ei. Du bleibst genau da stehen, Enzo. Und halt die Lampe ruhig.
+= Later. Right now there’s a man sitting down there guarding my egg. You stay exactly where you are, Enzo. And hold that lamp still.
+Sie setzt sich auf den Drehstuhl. Er quietscht kein bisschen. Jemand hat ihn all die Jahre geölt.
+= She sits down on the swivel chair. It doesn’t squeak at all. Somebody has oiled it all these years.
+@ereignis stuhl_b16 wenn=ereignis:licht16,g_zb_enzo_teller gibt=m_stuhl16
+# Der Stuhl am Fenster
+= The chair by the window
+Marlies legt die Hand auf die Lehne. Dann setzt sie sich, sehr vorsichtig, wie man sich auf den Platz von jemand anderem setzt. Der Stuhl quietscht kein bisschen. Jemand hat ihn all die Jahre geölt.
+= Marlies puts her hand on the back of the chair. Then she sits down, very carefully, the way you sit in somebody else’s place. The chair doesn’t squeak at all. Somebody has oiled it all these years.
+marlies: Enzo, warum siehst du mich so an?
+= Enzo, why are you looking at me like that?
+enzo: Hat mir jemand geraten.
+= Somebody told me to.
+marlies: Du hast mich noch nie so lange angesehen, ohne dabei an einer Lampe zu drehen.
+= You’ve never looked at me for so long without fiddling with a lamp.
+enzo: Ich dreh ja gleich wieder.
+= I’ll get back to fiddling in a minute.
+Er dreht aber nicht. Er hält sie nur fest.
+= But he doesn’t. He only holds on to it.
+
+@ziel z_gruss16 wenn=m_stuhl16 fertig=ereignis:ansage16
+# Der ganze Hafen hört gleich zu, und nur einer soll es verstehen. Schreib Marlies die Ansage.
+= The whole harbour is about to listen, and only one person is supposed to understand. Write the announcement for Marlies.
+? Auf dem Pult mit dem Mikrofon liegen Papier und Bleistift.
+= There are paper and pencil on the desk with the microphone.
+@stelle pult16 ort=grusspult wenn=m_stuhl16,!ereignis:ansage16
+# Papier und Bleistift
+= Paper and pencil
+„Sagen Sie mir, was er wissen muss“, sagt Marlies. „Ich sage es dann so, dass es keiner merkt. Das kann ich. Ich habe dreißig Jahre lang das Wetter vorgelesen, und niemand hat gemerkt, wie es mir ging.“
+= “Tell me what he needs to know,” says Marlies. “Then I’ll say it in such a way that nobody notices. I can do that. I read out the weather for thirty years, and nobody ever noticed how I was.”
++griff schreiben16 raetsel=r_gruss16
+# Die Ansage aufschreiben
+= Write down the announcement
+@raetsel r_gruss16 art=zuordnen gibt=m_gruss16
+# Was man sagt und was man meint
+= What you say and what you mean
+Links steht, was Hein wissen muss. Rechts steht, was der Hafen hören darf.
+= On the left is what Hein needs to know. On the right is what the harbour may hear.
++links
+Um halb sechs reicht das Wasser.
+= There will be enough water at half past five.
+Fahr rückwärts heraus.
+= Go out backwards.
+Sei vor sechs wieder hier.
+= Be back here before six.
+Keiner ist dir böse.
+= Nobody is cross with you.
+Iss endlich etwas.
+= Do eat something at last.
++rechts
+„Wir erwarten hohen Besuch um halb sechs. Bleiben Sie bis dahin bitte sitzen.“
+= “We are expecting a guest of high standing at half past five. Please remain seated until then.”
+„Dieser Hafen ist von hinten am schönsten.“
+= “This harbour is at its loveliest from behind.”
+„Um sechs macht eine Dame mit einem Buch ihren Spaziergang.“
+= “At six a lady with a book will be taking her walk.”
+„Es liegen ausschließlich Glückwünsche vor.“
+= “We have received nothing but congratulations.”
+„Das Büfett ist eröffnet.“
+= “The buffet is now open.”
+? Hoher Besuch kommt zweimal am Tag. Er ist nass.
+= The guest of high standing comes twice a day. It is wet.
+? Die Dame mit dem Buch kennst du.
+= You know the lady with the book.
+! Marlies liest es einmal durch und bewegt dabei nur die Lippen. „Das ist die schönste Ansage, die ich je hatte“, sagt sie. „Und die erste, bei der ich weiß, wer zuhört.“
+= Marlies reads it through once, moving only her lips. “That is the loveliest announcement I have ever had,” she says. “And the first where I know who is listening.”
+
+@ereignis ansage16 wenn=raetsel:r_gruss16
+# Schön, dass Sie da sind
+= How nice that you are here
+Enzo macht das Licht aus und wieder an. Zweimal. Weit hinten, zwischen den Speichern, fliegen Krähen auf.
+= Enzo switches the light off and on again. Twice. Far off, between the warehouses, crows fly up.
+Marlies rückt das Mikrofon eine Handbreit näher. Sie sieht nicht auf das Blatt. Sie sieht auf das Wasser.
+= Marlies moves the microphone a hand’s width closer. She doesn’t look at the sheet of paper. She looks at the water.
+marlies: Guten Tag. Schön, dass Sie da … sind. Wir erwarten hohen Besuch um halb sechs. Bleiben Sie bis dahin bitte sitzen. Dieser Hafen ist von hinten am schönsten. Um sechs macht eine Dame mit einem Buch ihren Spaziergang. Es liegen ausschließlich Glückwünsche vor. Und das Büfett ist … eröffnet.
+= Good afternoon. How nice that you are … here. We are expecting a guest of high standing at half past five. Please remain seated until then. This harbour is at its loveliest from behind. At six a lady with a book will be taking her walk. We have received nothing but congratulations. And the buffet is now … open.
+Auf dem Kai bleiben die Leute stehen. In der Fischbude wird es still, bis auf den Hering. Frau Ohlsen steht vor dem Wegweiser und hält sich beide Ohren zu. Sie lächelt dabei.
+= On the quay people stop in their tracks. In the fish stall it goes quiet, except for the herring. Mrs. Ohlsen is standing by the signpost with both hands over her ears. She is smiling.
+kapitaenin: Und jetzt?
+= And now?
+marlies: Jetzt warten wir auf Antwort. Darin haben Sie ja Übung.
+= Now we wait for an answer. You’ve had plenty of practice at that.
+Zwischen den Speichern geht ein Licht an. Und aus. Und wieder an.
+= Between the warehouses a light comes on. And goes off. And comes on again.
+
+@ziel z_moin16 wenn=ereignis:ansage16 fertig=ereignis:antwort16
+# Im Stillen Fleet blinkt eine Lampe. Lies, was sie sagt.
+= A lamp is flashing in the Quiet Canal. Read what it says.
+? Vom Fenster der Station sieht man sie am besten, neben dem Scheinwerfer.
+= You can see it best from the window of the station, beside the spotlight.
+@stelle fenster16 ort=blinker wenn=ereignis:ansage16
+# Das Licht zwischen den Speichern
+= The light between the warehouses
+Es ist klein und gelb und sehr aufgeregt.
+= It is small and yellow and very excited.
++griff lesen16 raetsel=r_moin16
+# Mitlesen
+= Read along
+@raetsel r_moin16 art=schloss gibt=f_moin16
+# Vier Buchstaben
+= Four letters
+Lang, lang. Pause. Lang, lang, lang. Pause. Kurz, kurz. Pause. Lang, kurz.
+= Long, long. Pause. Long, long, long. Pause. Short, short. Pause. Long, short.
+$ loesung: "MOIN"
+$ zeichen: "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+? Die Zeichen stehen auf der Rückseite deiner Fahrkarte.
+= The signals are on the back of your ticket.
+? Tjark sagt, es reicht hier für alles.
+= Tjark says that round here it does for everything.
+! „Moin“, liest du laut. Es ist sehr still in der Station. Man hört nur den Stuhl, der jetzt doch ein bisschen quietscht.
+= “Moin,” you read out loud. It is very quiet in the station. All you can hear is the chair, which does squeak a little now after all.
+@fakt f_moin16 aussage
+# Die erste Antwort
+= The first answer
+Hein Kröger hat Marlies geantwortet, mit der Bordlampe der „Frieda“. Es ist die erste Antwort, seit es die Station gibt. Sie besteht aus vier Buchstaben.
+= Hein Kröger has answered Marlies with the ship’s lamp of the “Frieda”. It is the first answer since the station was opened. It is four letters long.
+
+@ereignis antwort16 wenn=raetsel:r_moin16
+# Die leere Spalte
+= The empty column
+Frau Adomako holt das Schiffsbuch und schlägt die Seite von heute auf. Sie schreibt den Namen des Schiffes, die Uhrzeit und den Wind. Dann hält sie die Feder über die letzte Spalte.
+= Mrs. Adomako fetches the ship’s book and opens it at today’s page. She writes the name of the ship, the time and the wind. Then she holds her pen above the last column.
+kapitaenin: Ich weiß gar nicht, ob man das groß schreibt.
+= I don’t even know whether that has a capital letter.
+marlies: Heute ja.
+= Today it does.
+„Moin“, schreibt Frau Adomako. Sie pustet, bis die Tinte trocken ist. Dann liest sie es sich noch einmal vor.
+= “Moin,” writes Mrs. Adomako. She blows on it until the ink is dry. Then she reads it out to herself once more.
+enzo: Er blinkt schon wieder!
+= He’s flashing again!
+Kurz. Pause. Kurz, kurz. Du siehst auf der Rückseite deiner Fahrkarte nach.
+= He has more to say. You look it up on the back of your ticket.
+ich: „Ei.“
+= “Egg.”
+marlies: Na endlich.
+= At long last.
++personen marlies=am_grusspult ohlsen=an_der_pegeluhr arne=am_wegweiser
+
+@ziel z_warten16 wenn=ereignis:antwort16 fertig=ereignis:zurueck16
+# Jetzt hilft nur noch das Wasser. Warte an der Pegeluhr.
+= Now only the water can help. Wait by the tide clock.
+? Die Pegeluhr steht auf dem Ponton.
+= The tide clock is on the pontoon.
+@stelle warten16 ort=an_der_pegeluhr wenn=ereignis:antwort16
+# Die Pegeluhr
+= The tide clock
+Der Zeiger steht ganz unten. Wenn man sehr genau hinsieht, zittert er.
+= The hand is right at the bottom. If you look very closely, it is trembling.
++griff flut16 gibt=m_flut16
+# Auf die Flut warten
+= Wait for the tide
+Du setzt dich auf die Bank. Tjark setzt sich dazu, dann Herr Rahimi mit der Kanne, dann Frau Tams mit etwas Warmem in Papier. Keiner sagt, worauf er wartet. Der Ponton hebt sich, einen Finger breit, dann noch einen.
+= You sit down on the bench. Tjark joins you, then Mr. Rahimi with the teapot, then Mrs. Tams with something warm in paper. Nobody says what they are waiting for. The pontoon rises by a finger’s width, then by another.
+
+@ereignis zurueck16 wenn=m_flut16 zeit=abend zu=an_der_laufplanke
+# Von hinten am schönsten
+= At its loveliest from behind
+Um zehn vor sechs tutet es zwischen den Speichern. Dann kommt die „Frieda“ um die Ecke, mit dem Heck zuerst. Sie fährt rückwärts wie andere Leute vorwärts.
+= At ten to six there is a hoot between the warehouses. Then the “Frieda” comes round the corner, stern first. She goes backwards the way other people go forwards.
+Der Tisch steht noch. Die Decke liegt glatt. Am Steuer steht ein alter Mann mit einer Serviette um den Hals und legt an, dass man es nicht einmal hört.
+= The table is still standing. The cloth is smooth. At the wheel stands an old man with a napkin round his neck, and he brings her in so gently that you can’t even hear it.
+hein: Moin!
+= Moin!
+Tjark fängt die Leine, legt sie um den Poller und steckt den Knoten beim ersten Mal. Herr Pfennigsdorf salutiert. Der Papagei auf seiner Schulter sagt: „In Pantoffeln?“
+= Tjark catches the line, puts it round the bollard and gets the knot right first time. Mr. Pfennigsdorf salutes. The parrot on his shoulder says, “In slippers?”
+Dann kommt Frau Ohlsen die Brücke herunter. Sie hat das Buch dabei. Alle sehen auf einmal sehr genau das Wasser an.
+= Then Mrs. Ohlsen comes down the bridge. She has the book with her. All of a sudden everybody is studying the water very closely.
+ohlsen: Die „Frieda“ liegt an ihrem Platz. Es ist fünf vor sechs. Ich nehme an, da lag sie den ganzen Tag?
+= The “Frieda” is in her place. It is five to six. I take it she has been here all day?
+Es ist so still, dass man die Kanne von Herrn Rahimi hört. Alle warten darauf, dass Hein Ja sagt.
+= It is so quiet that you can hear Mr. Rahimi’s teapot. Everybody is waiting for Hein to say yes.
+hein: Nein, Gesche. Ich bin gefahren.
+= No, Gesche. I took her out.
+Frau Ohlsen macht die Augen zu. Dann schlägt sie das Buch auf.
+= Mrs. Ohlsen closes her eyes. Then she opens the book.
++personen hein=am_steuerrad ohlsen=17.5/23.5 arne=16.5/22.5 tjark=am_losen_tau zoellner=15.5/24.5 rahimi=an_der_fruehbank wiebke=13.5/24.5
+
+// ------------------------------------------------------------- Vorkommnisse
+@ziel z_bericht16 wenn=ereignis:zurueck16 fertig=bericht
+# Frau Ohlsen muss es aufschreiben, und ihre Hand zittert. Schreib du für sie. Es darf nichts fehlen.
+= Mrs. Ohlsen has to write it down, and her hand is shaking. You write it for her. Nothing may be missing.
+? Der Bericht liegt in deinem Notizbuch bereit.
+= The report is ready in your notebook.
+@bericht wenn=ereignis:zurueck16 gibt=a16_bericht
+# Vorkommnisse
+= Incidents
+Um zehn nach zehn legte die „Frieda“ ab. Am Steuer stand ein Lotse, weil {wer} {grund}.
+= At ten past ten the “Frieda” cast off. A pilot was at the wheel because {wer} {grund}.
+Den Anlass dafür sagt der Schiffer nicht. Dass er ihn nicht sagt, steht hiermit da.
+= The skipper will not say what brought this about. That he will not say is hereby recorded.
+Der Lotse {tat}, bis das Wasser wiederkam.
+= The pilot {tat} until the water came back.
+Es fehlt {schaden}.
+= What is missing is {schaden}.
+Gemeldet hat es {melder}.
+= It was reported by {melder}.
+? Wer sollte heute am Steuer stehen und konnte nicht?
+= Who was supposed to be at the wheel today and couldn’t be?
+? Was hat Hein den ganzen Tag über getan? Und was hat er am Ende doch gegessen?
+= What did Hein do all day long? And what did he eat in the end after all?
+? Eben hat es jemand laut gesagt, obwohl alle auf das Wasser sahen.
+= Somebody has just said it out loud, although everybody was looking at the water.
++liste schiffer wer=2
+- Tjark Ohlsen
+= Tjark Ohlsen
+- Arne Harms
+= Arne Harms
+- Herr Pfennigsdorf
+= Mr. Pfennigsdorf
++liste gruende grund=3
+- verschlafen hatte
+= had overslept
+- seekrank war
+= was seasick
+- heute nicht selbst fahren konnte
+= was unable to take her out himself today
++liste taten tat=1
+- bewachte das Frühstück
+= guarded the breakfast
+- zählte die Krähen
+= counted the crows
+- suchte den Weg nach Montevideo
+= looked for the way to Montevideo
++liste schaeden schaden=2
+- ein Rettungsring
+= one lifebelt
+- ein Ei
+= one egg
+- eine Barkasse
+= one launch
++liste zeugen melder=3
+- der Papagei
+= the parrot
+- kein Mensch
+= not a soul
+- der Lotse selbst
+= the pilot himself
+
+@ereignis buch16 wenn=bericht
+# Paragraf elf
+= Section eleven
+Frau Ohlsen liest, was du geschrieben hast. Sie liest es zweimal. Dann blättert sie nach hinten, dorthin, wo die Vorschriften eingeklebt sind.
+= Mrs. Ohlsen reads what you have written. She reads it twice. Then she turns to the back, where the regulations have been pasted in.
+ohlsen: Paragraf elf. „Kann der Schiffer nicht selbst fahren, so darf ein Lotse einspringen, der den Strom kennt.“ Kennst du den Strom, Hein?
+= Section eleven. “If the skipper is unable to take the wheel, a pilot who knows the river may stand in.” Do you know the river, Hein?
+hein: Ich hab ihm gerade eben noch etwas beigebracht.
+= I’ve only just taught it a thing or two.
+ohlsen: Vom Patent steht hier nichts. Ich habe das elf Jahre lang gewusst. Aber es hat mir ja nie jemand gesagt, dass er gern einspringen würde.
+= It doesn’t say anything here about a licence. I’ve known that for eleven years. But nobody ever told me that he would like to stand in.
+Sie sieht über den Rand des Buches zu Arne Harms hinüber.
+= She looks over the top of the book at Arne Harms.
+ohlsen: Herr Harms. Wie geht es Ihnen eigentlich samstags?
+= Mr. Harms. How are you generally on Saturdays?
+arne: Samstags? Gut.
+= On Saturdays? Fine.
+Sie wartet. Tjark tritt ihm auf den Fuß.
+= She waits. Tjark treads on his foot.
+arne: Ganz schlimm. Samstags ist es immer ganz schlimm.
+= Terrible. On Saturdays it’s always terrible.
+ohlsen: Dann trage ich das so ein. Jeden Samstag bei Hochwasser. Mit Schuhen, Hein.
+= Then I’ll enter it like that. Every Saturday at high tide. In shoes, Hein.
+hein: Mit Schuhen.
+= In shoes.
+Oben geht die Tür der Station auf. Marlies kommt die Treppe herunter, an Enzos Arm. Sie bleibt vor der Laufplanke stehen und sieht sie an, ziemlich lange. Dann geht sie hinüber.
+= Up above the door of the station opens. Marlies comes down the stairs on Enzo’s arm. She stops at the gangplank and looks at it for quite a while. Then she walks across.
++personen marlies=26.5/24.5 enzo=28.5/24.5 kapitaenin=am_grusspult milo=28.5/18.5 arne=am_wegweiser ohlsen=an_der_pegeluhr wiebke=hinter_der_theke rahimi=an_der_reling zoellner=an_der_kaikante
+
+// ------------------------------------------------------------- Frühstück
+@ziel z_brief16 wenn=ereignis:buch16 fertig=ereignis:brief16
+# Es gibt Frühstück, mit sieben Stunden Verspätung. Marlies ist am Wasser. Bring ihr den Umschlag.
+= Breakfast is served, seven hours late. Marlies is by the water. Take her the envelope.
+? Der Tisch steht auf der „Frieda“. Du musst über die Laufplanke.
+= The table is on the “Frieda”. You have to cross the gangplank.
+@stelle tisch16 ort=fruehstueck wenn=ereignis:buch16
+# Der gedeckte Tisch
+= The laid table
+Weiße Decke, zwei Teller, drei Gläser. In der Mitte steht ein einzelnes Ei. Marlies sitzt links.
+= White cloth, two plates, three glasses. In the middle stands a single egg. Marlies is sitting on the left.
++griff geben16 gibt=m_geben16
+# Ihr den Umschlag geben
+= Give her the envelope
+„Von wem?“, fragt Marlies. Diesmal nimmt sie ihn trotzdem.
+= “Who from?” asks Marlies. This time she takes it all the same.
+@ereignis brief_a16 wenn=m_geben16,g_zb_enzo_sagt gibt=f_streifen16,f_brief16
+# Alles, was schön ist
+= Everything that’s lovely
+Marlies hebt den linken Teller hoch und legt alles nebeneinander auf die Decke. Oben, unten und den schmalen Streifen. Zum ersten Mal passt es zusammen.
+= Marlies lifts the left plate and lays everything out on the cloth. Top half, bottom half and the narrow strip. For the first time it all fits together.
+Dann liest sie. Enzo sieht nicht aufs Wasser. Er sieht sie an, und man merkt, wie schwer das ist.
+= Then she reads. Enzo doesn’t look at the water. He looks at her, and you can tell how hard that is.
+marlies: „Er fährt die Post und hat sehr kalte Hände“, hat Hedda dazugeschrieben. Sie schreibt sonst nie etwas dazu.
+= “He drives the post and has very cold hands,” Hedda has added. She never adds anything as a rule.
+enzo: Es war März.
+= It was March.
+marlies: Es war nicht der März.
+= It wasn’t because of March.
+@ereignis brief_b16 wenn=m_geben16,g_zb_enzo_teller gibt=f_streifen16,f_brief16
+# Alles, was schön ist
+= Everything that’s lovely
+Marlies liest die untere Hälfte. Sie liest sie noch einmal, und dabei bewegen sich ihre Lippen. Dann will sie das Blatt unter den Teller schieben, damit es nicht wegfliegt. Darunter liegt schon etwas.
+= Marlies reads the bottom half. She reads it again, and this time her lips move. Then she wants to slide the sheet under the plate so that it won’t blow away. There is something there already.
+Sie liest auch den Streifen. Enzo sieht nicht aufs Wasser. Er sieht sie an, wie du es ihm gesagt hast.
+= She reads the strip as well. Enzo doesn’t look at the water. He looks at her, just as you told him to.
+marlies: Du.
+= You.
+enzo: Ich war das.
+= It was me.
+marlies: Fünfundsechzig Jahre lang habe ich überlegt, wer so etwas tut. Es waren immer sehr große Männer mit Schnurrbart.
+= For sixty-five years I’ve wondered who would do a thing like that. They were always very tall men with moustaches.
+enzo: Schnurrbart hatte ich nie. Kratzt am Kabel.
+= I never had a moustache. Catches on the cables.
+@fakt f_streifen16 schrift bleibt
+# Der Streifen unter dem linken Teller
+= The strip under the left plate
+Die vierte Spalte aus Buch fünfunddreißig, erste Zeile. Enzo hatte sie fünfundsechzig Jahre lang in seiner Werkzeugkiste.
+= The fourth column from book thirty-five, first line. Enzo kept it in his toolbox for sixty-five years.
+- Von wem: Enzo Rinaldi, Beleuchter. Er fährt die Post und hat sehr kalte Hände.
+= Who from: Enzo Rinaldi, lighting man. He drives the post and has very cold hands.
+- Was soll weg: „Alles, was schön ist.“
+= What is to go: “Everything that’s lovely.”
+@fakt f_brief16 schrift bleibt
+# Der ganze Brief
+= The whole letter
+Zwei Hälften aus demselben Bogen, zum ersten Mal nebeneinander. März neunzehnhundertzweiundsechzig, an Fräulein M. Engel.
+= Two halves of the same sheet, side by side for the first time. March nineteen sixty-two, to Miss M. Engel.
+- Die Stelle als Ansagerin im Funkhaus ist leider schon vergeben. Das tut uns leid.
+= The post of announcer at the broadcasting house has unfortunately already been filled. We are sorry about that.
+- Aber am Hafen suchen wir eine Stimme, die jedes Schiff begrüßt. Jeden Tag und jedes.
+= But at the harbour we are looking for a voice to greet every ship. Every day, and every one.
+- Wir haben Ihr Band zweimal gehört, dann noch einmal. Wir wollen Sie.
+= We have listened to your tape twice, then once more. You are the one we want.
+- Im April können Sie anfangen. Dazu gehört ein Zimmer mit Blick aufs Wasser.
+= You can start in April. A room with a view of the water goes with it.
+- Sagen Sie nur Ja.
+= Just say yes.
+@ereignis brief16 wenn=f_brief16,f_streifen16
+# Eine Minute dunkel
+= One minute of darkness
+Marlies faltet die Serviette. Dann faltet sie sie wieder auseinander.
+= Marlies folds her napkin. Then she unfolds it again.
+marlies: Mach bitte das Licht aus, Enzo. Eine Minute.
+= Turn off the light, please, Enzo. For one minute.
+Enzo zieht den Stecker der Lampe über dem Tisch. Es ist ganz dunkel auf der „Frieda“. Man hört das Wasser und jemanden, der sich die Nase putzt. Es könnten auch zwei sein.
+= Enzo unplugs the lamp above the table. It is quite dark on the “Frieda”. You can hear the water, and somebody blowing their nose. It might even be two people.
+marlies: So. Wieder an.
+= There. On again.
+Sie hat die Brille wieder auf. Sie sitzt sehr gerade.
+= She has her glasses back on. She is sitting very upright.
+marlies: Ich wäre gefahren, Enzo.
+= I would have gone, Enzo.
+enzo: Ich weiß.
+= I know.
+marlies: Und ich hätte dir geschrieben. Jeden Tag.
+= And I’d have written to you. Every day.
+Enzo macht den Mund auf. Es kommt nichts heraus. Damit hatte er in fünfundsechzig Jahren nicht gerechnet.
+= Enzo opens his mouth. Nothing comes out. In sixty-five years he had never reckoned with that.
+Marlies nimmt das Ei. Es ist das letzte. Sie schneidet es genau in der Mitte durch, von oben bis unten, sehr gerade. Dann legt sie ihm die eine Hälfte auf den Teller.
+= Marlies takes the egg. It is the last one. She cuts it exactly down the middle, from top to bottom, very straight. Then she puts one half on his plate.
+marlies: Hier. Damit kennst du dich ja aus.
+= Here. You know all about halves.
+Dann steht sie auf. Sie geht zur Reling und legt die Hände an den Mund.
+= Then she stands up. She goes to the rail and cups her hands round her mouth.
+marlies: Ja!
+= Yes!
+Oben am Fenster fährt Frau Adomako herum. Der Lautsprecher knackt. Es dauert ein wenig, denn sie muss erst Luft holen.
+= Up at the window Mrs. Adomako spins round. The loudspeaker crackles. It takes a moment, because she has to catch her breath first.
+kapitaenin: Schön, dass Sie da … sind.
+= How nice that you are … here.
++personen arne=an_der_kaibank milo=29.5/19.5 marlies=26.5/24.5 enzo=28.5/24.5
+
+@gespraech marlies wenn=ereignis:brief16,!ereignis:schluss16
+Marlies hat Eigelb am Kinn und bemerkt es nicht. Enzo hat es bemerkt und sagt nichts.
+= Marlies has egg yolk on her chin and hasn’t noticed. Enzo has noticed and isn’t saying anything.
++thema und_m16
+# Sind Sie ihm böse?
+= Are you angry with him?
+marlies: Sehr. Ich habe mir vorgenommen, bis zum Marmeladenbrot böse zu sein. Dann muss ich neu überlegen.
+= Very. I’ve decided to be angry until the bread and jam. Then I’ll have to think again.
++thema bleiben_m16
+# Und was machen Sie jetzt mit dem Ja?
+= And what will you do about that yes?
+marlies: Ich habe eine Stelle ab April. Heute ist der dritte. Ich bin also beinahe pünktlich.
+= I have a post from April. Today is the third. So I’m very nearly on time.
++nichts
+marlies: Essen Sie ein Brötchen. Sie haben den ganzen Tag gefragt, da wird man hungrig.
+= Have a roll. You’ve been asking questions all day, that makes you hungry.
+@gespraech enzo wenn=ereignis:brief16,!ereignis:schluss16
+Enzo sieht seine Hälfte vom Ei an, als wäre sie aus Glas.
+= Enzo is looking at his half of the egg as if it were made of glass.
+enzo: Jeden Tag. Weißt du, wie viele Briefe das gewesen wären?
+= Every day. Do you know how many letters that would have been?
++thema viele_e16
+# Fang doch jetzt damit an.
+= Why don’t you start now?
+enzo: Womit denn?
+= Start what?
+ich: Mit den Briefen.
+= The letters.
+enzo: Sie sitzt mir doch gegenüber!
+= But she’s sitting right opposite me!
+Er überlegt. Dann holt er die Quittung aus der Tasche, faltet sie auf und dreht sie um. Die Rückseite ist leer.
+= He thinks about it. Then he takes the receipt out of his pocket, unfolds it and turns it over. The back is blank.
++nichts
+enzo: Guck mal, wie das Licht auf dem Wasser liegt. Und keiner hat’s aufgehängt.
+= Look how the light lies on the water. And nobody hung it up there.
+@gespraech hein wenn=ereignis:buch16,!ereignis:schluss16
+Hein Kröger steht am Steuer, obwohl die „Frieda“ fest vertäut ist. Er trägt immer noch die Serviette.
+= Hein Kröger is standing at the wheel, although the “Frieda” is firmly tied up. He is still wearing his napkin.
+hein: Moin. Auf dem Wasser sagt man du. Ich bin Hein. Du warst das Fernrohr.
+= Moin. On the water we use first names. I’m Hein. You were the telescope.
++thema tag_h16
+# Was hast du den ganzen Tag gemacht?
+= What did you do all day?
+hein: Aufgepasst. Erst auf das Frühstück, dann auf die Krähen. Eine war nett. Und dann hab ich auf einmal diese Stimme gehört. Der hab ich vierzig Jahre lang zugehört, beim Reinfahren und beim Rausfahren. Ich hab gedacht: Jetzt ist es so weit, Hein.
+= Kept watch. First over the breakfast, then over the crows. One of them was nice. And then all of a sudden I heard that voice. I listened to her for forty years, on the way in and on the way out. I thought: this is it, Hein.
+ich: Und?
+= And?
+hein: Dann hat sie gesagt, das Büfett ist eröffnet. Da wusste ich, es geht noch weiter.
+= Then she said the buffet was open. So I knew there was more to come.
++thema arne_h16 gibt=f_post16
+# Wie lange kennst du Arne schon?
+= How long have you known Arne?
+hein: Zwölf Jahre. Da saß er eines Abends auf der Bank am Kai, bei dem Wetter, und wollte nicht weg. Ich hab gefragt: Worauf wartest du? Er hat gesagt: Auf Post.
+= Twelve years. One evening he was sitting on the bench on the quay, in filthy weather, and wouldn’t leave. I asked, what are you waiting for? He said, for a letter.
+ich: Ist sie gekommen?
+= Did it come?
+hein: Nein. Ich hab ihm dann das Fahren beigebracht. Ein Mensch, der wartet, muss was in der Hand haben.
+= No. So I taught him to handle a boat. A person who’s waiting needs something to hold on to.
++nichts
+hein: Frag das Wasser. Das war den ganzen Tag weg, das hat was zu erzählen.
+= Ask the water. It’s been away all day, it’ll have something to tell.
+@fakt f_post16 aussage amRand
+# „Auf Post“
+= “For a letter”
+Vor zwölf Jahren saß Arne Harms auf der Bank am Kai und wartete auf einen Brief. Er kam nicht. Hein hat ihm dann das Fahren beigebracht.
+= Twelve years ago Arne Harms sat on the bench on the quay, waiting for a letter. It didn’t come. So Hein taught him to handle a boat.
+
+// ------------------------------------------------------------- Zwei Enden
+@ziel z_bank16 wenn=ereignis:brief16 fertig=ereignis:knoten16
+# Milo sitzt auf der Bank am Kai. Er ist nicht allein. Geh hinüber, aber leise.
+= Milo is sitting on the bench on the quay. He isn’t alone. Go over, but quietly.
+? Die Bank steht ganz hinten auf dem Kai, neben den Fischkisten.
+= The bench is right at the far end of the quay, next to the fish crates.
+@stelle kaibank16 ort=kaibank_2 wenn=ereignis:brief16
+# Die Bank am Kai
+= The bench on the quay
+Zwei sitzen darauf und haben einen Platz zwischen sich frei gelassen. In der Mitte liegen ein dickes Tau und eine dünne Schnur.
+= Two people are sitting on it and have left a space between them. In the middle lie a thick rope and a thin piece of string.
++griff leise16 gibt=m_leise16
+# Stehen bleiben und nichts sagen
+= Stop where you are and say nothing
+Sie haben dich nicht gehört. Du bleibst hinter den Kisten stehen.
+= They haven’t heard you. You stay behind the crates.
+@ereignis knoten16 wenn=m_leise16 gibt=f_muetze16
+# Der zwölfte Knoten
+= The twelfth knot
+arne: Das dicke hält still. Das dünne geht einmal außen herum. Und dann unter sich selber durch. Das ist der ganze Trick.
+= The thick one keeps still. The thin one goes once round the outside. And then through under itself. That’s the whole trick.
+milo: Das dünne macht ja die ganze Arbeit!
+= But the thin one does all the work!
+arne: Ja. Das ist eigentlich nicht in Ordnung.
+= Yes. That isn’t right, really.
+Milo zieht fest. Es hält. Er dreht sich halb zu ihm hin und tippt an seine Mütze.
+= Milo pulls it tight. It holds. He half turns towards him and taps his cap.
+milo: Da drin steht „Frieda“. Ist das Ihre?
+= It says “Frieda” in here. Is it yours?
+arne: Die hab ich mal verliehen. Da war es windig.
+= I lent it to somebody once. It was windy.
+milo: Wollen Sie sie wiederhaben?
+= Do you want it back?
+arne: Nein. Ist sie warm genug?
+= No. Is it warm enough?
+milo: Im Winter zieh ich die Kapuze drüber.
+= In winter I put my hood up over it.
+arne: Das ist gut. Das mach man.
+= That’s good. You do that.
+Auf der „Frieda“ läutet jemand die Glocke. Arne Harms sieht hinüber, und dann sieht er auf seine Hände.
+= On the “Frieda” somebody rings the bell. Arne Harms looks across, and then he looks at his hands.
+arne: Willst du mal rauf? Nur kurz. Sie ist ja festgemacht.
+= Would you like to go on board? Just for a moment. She’s tied up, after all.
+Milo will. Man sieht es ihm bis in die Schuhe an.
+= Milo would. You can see it all the way down to his shoes.
+milo: Ich hab’s Mama versprochen. Nur nicht aufs Wasser.
+= I promised Mum. Just not on the water.
+Eine Weile sagt keiner etwas.
+= For a while nobody says anything.
+arne: Dann bleibst du hier. Versprochen ist versprochen.
+= Then you stay here. A promise is a promise.
+Er sagt es sehr leise. Dann gibt er Milo die beiden Enden, mit dem Knoten in der Mitte. „Nimm mit“, sagt er. „Zum Üben.“
+= He says it very quietly. Then he gives Milo the two ends with the knot in the middle. “Take it with you,” he says. “For practice.”
++personen milo=29.5/19.5 arne=an_der_kaibank
+@fakt f_muetze16 aussage bleibt
+# Eine geliehene Mütze
+= A borrowed cap
+Arne Harms hat Milos Mütze einmal jemandem geliehen, als es windig war. Er will sie nicht zurück. Er wollte nur wissen, ob sie warm genug ist.
+= Arne Harms once lent Milo’s cap to somebody when it was windy. He doesn’t want it back. He only wanted to know whether it is warm enough.
+
+@gespraech milo wenn=ereignis:knoten16,!ereignis:schluss16
+Milo hält die beiden Enden so vorsichtig, als wäre etwas Lebendiges dazwischen.
+= Milo is holding the two ends as carefully as if there were something alive between them.
+milo: Den kann noch nicht mal Tjark! Ich zeig ihn Mama. Die mag Knoten nicht so. Aber den mag sie bestimmt.
+= Not even Tjark can do this one! I’m going to show Mum. She doesn’t really like knots. But I bet she’ll like this one.
++thema nett_m16
+# Wie findest du ihn?
+= What do you think of him?
+milo: Nett. Der redet nicht so viel. Aber wenn man ihn was fragt, dann überlegt er erst. Das macht sonst keiner.
+= Nice. He doesn’t talk much. But when you ask him something, he thinks about it first. Nobody else does that.
++nichts
+milo: Das überleg ich mir. Aber erst mal muss ich üben.
+= I’ll think about that. But first I’ve got to practise.
+@gespraech arne wenn=ereignis:brief16,!ereignis:schluss16
+Arne Harms sitzt auf der Bank und sieht geradeaus. Er sieht aus, als wäre er heute weit gefahren.
+= Arne Harms is sitting on the bench, looking straight ahead. He looks as if he had travelled a long way today.
++thema bank_a16 wenn=ereignis:knoten16
+# Es war gut, dass Sie sich zu ihm gesetzt haben.
+= It was good that you went and sat with him.
+arne: Er hat sich zu mir gesetzt.
+= He came and sat with me.
++nichts
+arne: Lassen Sie mal. Heute hab ich schon mehr geredet als sonst bis Pfingsten.
+= Leave it. I’ve already talked more today than I usually do by Whitsun.
+
+@ziel z_ende16 wenn=ereignis:knoten16 fertig=ereignis:schluss16
+# Der letzte Zug geht um acht. Verabschiede dich, wenn du so weit bist. Der Kaibriefkasten steht am Weg zum Bahnhof.
+= The last train leaves at eight. Say your goodbyes when you are ready. The letter box on the quay is on the way to the station.
+? Der Briefkasten ist ganz links auf dem Kai.
+= The letter box is at the far left of the quay.
+@stelle weg16 ort=kaibriefkasten wenn=ereignis:knoten16
+# Der Briefkasten am Kai
+= The letter box on the quay
+Hier geht es zum Bahnhof. Auf dem Kasten steht: „Leerung täglich. Auch bei Wind.“ Davor ist das Pflaster ein wenig ausgetreten, als hätte da oft jemand gestanden.
+= This is the way to the station. On the box it says: “Collected daily. Even when it’s windy.” In front of it the paving is slightly worn, as if somebody had often stood there.
++griff gehen16 gibt=m_gehen16
+# Zum Bahnhof gehen
+= Walk to the station
+Du drehst dich noch einmal um. Alle sind mitgekommen.
+= You turn round once more. They have all come along.
+@ereignis schluss16 wenn=m_gehen16
+# Kommen Sie gut nach Hause
+= Have a safe journey home
+Marlies trägt eine Kapitänsmütze, die ihr zu groß ist. Sie steigt nicht mit ein.
+= Marlies is wearing a captain’s cap that is too big for her. She isn’t coming with you.
+marlies: Bis Mittwoch in vierzehn Tagen. Dann muss ich nachsehen, was Sie mit meinem Büro gemacht haben. Und Enzo bleibt auch. Er muss mir noch etwas erklären, und er erklärt langsam.
+= Until Wednesday fortnight. After that I must come and see what you have done to my office. And Enzo is staying as well. He still has something to explain to me, and he explains things slowly.
+enzo: Zwei Rückfahrkarten. Hab ich eben gekauft. Um die Gondel kümmert sich Herr Wenk.
+= Two return tickets. I’ve just bought them. Mr. Wenk is looking after the cable car.
+marlies: Er hat mich vorher gefragt.
+= He asked me first.
+Sie sagt es so, dass Enzo rot wird bis unter die Mütze.
+= She says it in such a way that Enzo goes red right up to his cap.
+Als der Zug anfährt, hört ihr es über dem ganzen Hafen. „Kommen Sie gut nach“, sagt die Stimme. Dann holt sie Luft. „Hause.“
+= As the train pulls out, you hear it across the whole harbour. “Have a safe journey back,” says the voice. Then it takes a breath. “Home.”
+Milo hängt am Fenster. Unten auf dem Kai, neben dem Briefkasten, steht ein Mann ohne Mütze. Milo winkt.
+= Milo is hanging out of the window. Down on the quay, next to the letter box, stands a man without a cap. Milo waves.
+Der Mann hebt die Hand. Diesmal nimmt er sie nicht wieder herunter, bis der Zug um die Kurve ist.
+= The man raises his hand. This time he doesn’t take it down again until the train has gone round the bend.
