@@ -143,7 +143,7 @@ Knopf, der dazu einlädt, erschreckt ihn: ein Schritt zurück, und die Weile beg
 | `weile` | Sekunden je Moment, sonst 5.5 |
 | `schreck` | Satz, wenn er zurückgeht |
 
-Im Drehbuch: `+moment wespe`, `# Wegwedeln`, darunter, was geschieht.
+Im Drehbuch: `+moment wespe klang=szene_wespe` (der Klang ist freiwillig), `# Wegwedeln`, darunter, was geschieht.
 
 ## `dietrich`: ein Schloss knacken
 

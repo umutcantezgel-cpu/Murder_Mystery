@@ -58,7 +58,7 @@ class Klangquellen {
 
   /// Schleifen, die selbst Musik sind. Wer davorsteht, hört sie statt der
   /// Filmmusik, siehe [Klang.ortsklaenge].
-  static const musik = {'quelle_jukebox', 'quelle_grammophon', 'quelle_klavier', 'quelle_klaviertief', 'quelle_klavierdunkel', 'quelle_geige', 'quelle_viertakt', 'quelle_hauskonzert'};
+  static const musik = {'quelle_jukebox', 'quelle_grammophon', 'quelle_klavier', 'quelle_klaviertief', 'quelle_klavierdunkel', 'quelle_geige', 'quelle_viertakt', 'quelle_hauskonzert', 'quelle_verstaerker'};
 
   /// Räume, in denen selbst etwas läuft, auch wenn kein Gegenstand dafür auf
   /// der Karte steht. Es klingt aus ihrer Mitte.
@@ -79,6 +79,11 @@ class Klangquellen {
     // Der Bach kommt unter der Burg hervor und läuft durch den Zwinger.
     'zwinger': 'quelle_bach',
     'wasserstollen': 'quelle_bach',
+    // Das Freibad: drei Pumpen in einem Ton, ein Trockner für zwei Schwestern, sieben Größen Pommes und ein Pilz, aus dem es regnet.
+    'pumpenkeller': 'quelle_pumpen',
+    'umkleiden': 'quelle_haartrockner',
+    'kiosk': 'quelle_fritteuse',
+    'planschbecken': 'quelle_wasserpilz',
   };
 
   /// Was gerade anders läuft als sonst: Gestalt oder Raum → Schleife, `null`
@@ -166,6 +171,7 @@ class Klangquellen {
     'kammer': 'atmo_stollen',
     'wasserstollen': 'atmo_stollen',
     'speicherboden': 'atmo_depot',
+    'pumpenkeller': 'atmo_keller',
   };
 
   /// Ab dieser Entfernung (Kacheln) ist nichts mehr zu hören.

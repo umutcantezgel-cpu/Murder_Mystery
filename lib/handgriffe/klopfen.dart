@@ -14,6 +14,7 @@ import 'bild/untergrund.dart';
 import 'handgriff.dart';
 import 'klopfen_spiel.dart';
 import 'rahmen.dart';
+import 'vorleser.dart';
 
 /// Durch den Fels klopfen ([KlopfenSpiel]). Von drüben kommen Schläge, man sucht
 /// die Buchstaben auf der Schiefertafel. Dann klopft man selbst: tippen, kurz
@@ -192,7 +193,8 @@ class _KlopfenState extends AufgabeZustand<Klopfen> {
     merke();
     if (_spiel.phase == KlopfPhase.fertig) return pruefe();
     if (text.isNotEmpty) melde(text, sekunden: 9);
-    _pause = text.isEmpty ? 0.6 : 1.6;
+    // Erst wird zu Ende gelesen, dann klopft es wieder.
+    _pause = text.isEmpty ? 0.6 : math.max(1.6, (Vorleser.dauer(context, text)?.inMilliseconds ?? 0) / 1000 + 0.5);
     _hoere();
     lebe();
   }

@@ -169,7 +169,7 @@ def griffzeilen(k):
     war, und die geführten Gespräche. `lib/handgriffe/vorleser.dart` spricht davon, was im Band liegt."""
     for r in k.get('raetsel', ()):
         h = r.get('szene') or {}
-        for x in [*h.get('funde', ()), *h.get('dinge', ()), *h.get('stellen', ()), *h.get('abdruecke', ()), *([h['versteck']] if isinstance(h.get('versteck'), dict) else ())]:
+        for x in [*h.get('funde', ()), *h.get('dinge', ()), *h.get('stellen', ()), *h.get('ziele', ()), *h.get('abdruecke', ()), *([h['versteck']] if isinstance(h.get('versteck'), dict) else ())]:
             if isinstance(x, dict) and x.get('text'):
                 yield 'fund', '', x['text']
         for x in [*h.get('dinge', ()), *h.get('schnipsel', ()), *h.get('personen', ()), *h.get('antworten', ())]:
@@ -458,6 +458,9 @@ def pruefsumme(text):
 # die Pause mit dem Atemzug setzt [atem] erst danach hinein: So klingt das letzte Wort, als gehörte es dazu.
 ATEM = '¦'
 
+# Wer schreibt, statt zu reden: Man liest es auf dem Schirm und hört dazu den Bleistift.
+STIFT = 'stift'
+
 
 def teile(akte, kennung, text):
     """Ein Text als Folge von (Abschnitt, Stimme, Halbtöne)."""
@@ -475,6 +478,10 @@ def teile(akte, kennung, text):
         for stueck, klang in klangstellen(KAPITELKLANG.get(akte.split('/')[1], ()), text):
             hier, reden = reden[:(n := len(ZITAT.findall(stueck)))], reden[n:]
             for satz, (wer, *wie) in zitate(akte.split('/')[1], stueck, [stimme, *lage], hier):
+                if wer == STIFT:
+                    # So lange, wie man zum Mitlesen braucht.
+                    folge += [({'klang': f'stift:{min(9, max(1.4, 0.06 * len(satz))):.2f}', 'laut': 1, 'halt': 0}, None, 0)]
+                    continue
                 if 'atem' in wie:
                     satz = re.sub(r'\s*…\s+(?=\w)', ATEM, satz)
                 folge += [(s, wer, wie[0] if len(wie) == 1 else tuple(wie)) for s in abschnitte(satz)]
@@ -742,6 +749,7 @@ HERKUNFT = {
     'telefon': 'highpass=f=330,lowpass=f=3300,equalizer=f=1900:t=q:w=1:g=3,acompressor=threshold=-24dB:ratio=4:attack=4:release=90:makeup=2,asoftclip=type=tanh',
     'band': 'highpass=f=150,lowpass=f=5600,equalizer=f=900:t=q:w=1:g=2,acompressor=threshold=-22dB:ratio=3:attack=6:release=120:makeup=2,asoftclip=type=tanh',
     'sender': 'highpass=f=60,equalizer=f=150:t=q:w=1:g=3,equalizer=f=4800:t=q:w=1:g=2,acompressor=threshold=-24dB:ratio=3:attack=5:release=140:makeup=2',
+    'fluestert': 'highpass=f=260,equalizer=f=2400:t=q:w=1:g=1.5,highshelf=f=6500:g=-4',
     'nah': 'highpass=f=60,equalizer=f=170:t=q:w=1:g=2.5,equalizer=f=5200:t=q:w=1:g=1.5',
     'wand': 'highpass=f=130,lowpass=f=1250:p=1,lowpass=f=2100,equalizer=f=430:t=q:w=1.1:g=4,aecho=0.8:0.7:19|31|47:0.24|0.17|0.1',
     # Eine Wache nachts im Haus: Die Rufe werfen die Wände zurück, das Brummen bleibt bei ihr.
@@ -761,7 +769,7 @@ def klangbild(x, halbtoene=None):
     """Ein Abschnitt, beschnitten und auf gleiche Lautheit gebracht: der Erzähler
     ohne [halbtoene], eine Figur mit ihrer eigenen Tonlage. Dahinter kann stehen,
     woher sie kommt: `(Halbtöne, 'funk')` aus dem Radio, 'telefon', 'band' (altes
-    Tonband), 'wand' (nebenan, mit einem Glas belauscht), 'sender' (dicht am Mikrofon im Studio), 'ruft' und 'brummt' (eine Wache nachts im Haus), 'hafen' (aus dem Lautsprecher über dem ganzen Kai), 'fels' (durch einen Spalt im Berg), 'papagei' (nachgemacht), 'nah' (steht leise direkt
+    Tonband), 'wand' (nebenan, mit einem Glas belauscht), 'sender' (dicht am Mikrofon im Studio), 'ruft' und 'brummt' (eine Wache nachts im Haus), 'hafen' (aus dem Lautsprecher über dem ganzen Kai), 'fels' (durch einen Spalt im Berg), 'papagei' (nachgemacht), 'fluestert' (ohne Stimme, nur mit Luft), 'nah' (steht leise direkt
     neben einem), 'leise' (gefasst, langsam und so leise, dass man sich vorbeugt). 'langsam' lässt sich Zeit, 'alt' spricht langsamer und mit einem leichten Zittern. 'geklebt' ist ein
     Satz aus Stücken: zu langsam, und niemand holt Luft; 'teppich' ist das Stück aus dem kleineren Zimmer."""
     import numpy as np
@@ -773,6 +781,8 @@ def klangbild(x, halbtoene=None):
     x = x[max(0, laut[0] - 480):laut[-1] + 1900].copy()
     x[:240] *= np.linspace(0, 1, 240)
     x[-1200:] *= np.linspace(1, 0, 1200)
+    if 'fluestert' in art:
+        x = fluestern(x)
     gleichlaut(x)
     if halbtoene is None:
         # Trittschall weg, etwas Wärme und Klarheit.
@@ -789,11 +799,50 @@ def klangbild(x, halbtoene=None):
         # Beides vor der Tonlage: Hinter rubberband läuft vibrato aus dem Ruder.
         if 'band' in art:
             kette = 'vibrato=f=0.8:d=0.04,' + kette
-        if 'alt' in art:
+        if 'alt' in art and 'fluestert' not in art:
             kette = 'vibrato=f=5.2:d=0.05,tremolo=f=5.2:d=0.08,' + kette
     roh = ['-f', 'f32le', '-ar', str(RATE), '-ac', '1']
     fertig = gleichlaut(np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', *roh, '-i', '-', '-af', kette, *roh, '-'], input=x.astype('f4').tobytes(), capture_output=True, check=True).stdout, 'f4').copy())
-    return fertig * (0.8 if 'nah' in art else 0.7 if 'leise' in art else 1)
+    return fertig * (0.8 if 'nah' in art else 0.7 if {'leise', 'fluestert'} & {*art} else 1)
+
+
+def fluestern(x):
+    """Dieselben Worte ohne Stimmlippen: WORLD lässt die Tonhöhe weg, nur Luft und Mund bleiben. Unten fehlt dann fast alles, und die Resonanzen rutschen etwas hinauf."""
+    import numpy as np
+    import pyworld
+
+    x = np.ascontiguousarray(x, dtype='f8')
+    f0, t = pyworld.dio(x, RATE)
+    f0 = pyworld.stonemask(x, f0, t, RATE)
+    farbe = pyworld.cheaptrick(x, f0, t, RATE)
+    f = np.linspace(0, RATE / 2, farbe.shape[1])
+    neigung = np.clip((f / 900) ** 1.1, 0.004, 3.2) ** 2
+    for i in np.where(f0 > 50)[0]:
+        farbe[i] = np.interp(f / 1.06, f, farbe[i]) * neigung
+    return pyworld.synthesize(np.zeros_like(f0), farbe, np.ones_like(farbe), RATE)[:len(x)]
+
+
+def bleistift(dauer, samen=0):
+    """Jemand schreibt auf einen Block: Wörter aus Strichen, dazwischen kleine Lücken, am Ende ein Punkt."""
+    import numpy as np
+
+    wurf, n = np.random.default_rng(1900 + samen), int(dauer * RATE)
+    f = np.fft.rfftfreq(n, 1 / RATE)
+    farbe = np.exp(-((f - 3500) / 1500) ** 2) + 0.55 * np.exp(-((f - 1300) / 500) ** 2) + 0.5 * np.exp(-((f - 420) / 160) ** 2)
+    x, huelle, t = np.fft.irfft(np.fft.rfft(wurf.standard_normal(n)) * farbe, n), np.zeros(n), 0.02
+    while t < dauer - 0.35:
+        for _ in range(wurf.integers(3, 9)):
+            a, l = int(t * RATE), int(wurf.uniform(0.045, 0.12) * RATE)
+            b = min(n, a + l)
+            huelle[a:b] = wurf.uniform(0.45, 1) * np.sin(np.pi * np.arange(b - a) / l) ** 0.7
+            t += l / RATE + 0.012
+            if t > dauer - 0.35:
+                break
+        t += wurf.uniform(0.07, 0.17)
+    a, l = int((dauer - 0.2) * RATE), int(0.016 * RATE)
+    huelle[a:a + l] = 2.4 * np.linspace(1, 0, l) ** 2
+    x *= huelle
+    return x * 0.045 / np.sqrt(np.mean(x[huelle > 0.2] ** 2))
 
 
 def gleichlaut(x):
@@ -830,6 +879,10 @@ def aufnahme(arbeit, fertig, folge, ziel, knapp=False, stellen=None):
             x, _ = sf.read(arbeit / 'roh' / f"{s['klang'].replace(':', '_')}.wav")
             ton += [np.zeros(int(0.35 * RATE)), x * s['laut'], np.zeros(int(0.45 * RATE))]
             zuvor, gesungen = None, True
+            continue
+        if isinstance(s, dict) and s['klang'].startswith('stift:'):
+            ton += [np.zeros(int(0.3 * RATE)), bleistift(float(s['klang'].split(':')[1]), len(ton)), np.zeros(int(0.35 * RATE))]
+            zuvor = None
             continue
         if isinstance(s, dict):
             stellen.append([round(1000 * (sum(map(len, ton)) / RATE + 0.12)), s['klang'], s['laut'], s['halt'], s.get('mal', 1)])

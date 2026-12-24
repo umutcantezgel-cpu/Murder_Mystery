@@ -30,6 +30,7 @@ const Map<String, Map<String, int>> stimmlagen = {
   'geschichte_14': {'brenner': 207, 'eule': 188, 'krall': 83, 'mond': 95, 'overall': 109, 'pfannstiel': 118, 'quitt': 95, 'sacht': 188, 'scheitel': 72, 'schneemann': 83, 'umschlag': 161, 'wetter': 185},
   'geschichte_15': {'brenner': 207, 'dombrowsky': 126, 'grabowski': 78, 'jette': 202, 'konstantin': 99, 'mandel': 190, 'noack': 118, 'rieke': 210, 'tietjen': 76, 'walter_telefon': 96, 'zumbusch': 156},
   'geschichte_16': {'arne': 85, 'brenner': 207, 'hein': 74, 'kapitaenin': 175, 'kapitaenin_hafen': 175, 'marlies': 172, 'marlies_hafen': 172, 'ohlsen': 160, 'papagei_adomako': 227, 'papagei_arne': 124, 'papagei_hein': 111, 'papagei_ohlsen': 214, 'papagei_wiebke': 239, 'rahimi': 111, 'tjark': 136, 'wiebke': 179, 'zoellner': 130},
+  'geschichte_19': {'bibi': 166, 'bibi_leise': 166, 'bock_a': 147, 'bock_b': 194, 'brenner': 207, 'dorle': 151, 'emil': 268, 'goran': 109, 'ilse': 172, 'ilse_telefon': 172, 'jette': 202, 'mutter19': 190, 'schlosser19': 74, 'stolze': 180, 'theo': 83, 'theo_leise': 83},
   'geschichte_18': {'adnan': 116, 'burgwart': 80, 'burgwart_fels': 80, 'gast18': 121, 'kamil': 99, 'kind18': 253, 'marcy_funk': 170, 'milo': 239, 'moser': 64, 'stiefel': 98, 'thekla': 207, 'thekla_fels': 207, 'thekla_leise': 207},
   'geschichte_17': {'gisela': 160, 'hannes': 93, 'hilde': 190, 'jutta': 152, 'marlies': 172, 'ottilie': 156, 'ottilie_telefon': 156, 'ruediger': 74, 'swantje': 207, 'tarek': 126, 'taxi': 121},
   'abendfrieden_02': {'chefin': 158},
