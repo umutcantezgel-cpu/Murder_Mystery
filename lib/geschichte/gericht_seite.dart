@@ -301,7 +301,8 @@ class _GerichtSeiteState extends State<GerichtSeite> {
               if (_weg case final w?) TextSpan(text: l.gericht_verloren(w.name), style: TextStyle(color: f.papierLeise)),
             ],
           ]),
-          style: stil,
+          // Im Saal wird es mit jedem Stuhl heller; der Satz muss trotzdem lesbar bleiben.
+          style: stil.copyWith(shadows: const [Shadow(color: Color(0xE6000000), blurRadius: 3), Shadow(color: Color(0xCC000000), blurRadius: 12)]),
         ),
       ),
     );

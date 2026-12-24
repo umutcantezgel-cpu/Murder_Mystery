@@ -307,10 +307,31 @@ enum Saalart {
 
   /// Die Heizung ist aus. Hohe Fenster voller Eisblumen, die mit jedem überzeugten Stuhl weiter abtauen,
   /// bis man den Baum im Hof sieht.
-  eisblumen(Color(0xFF2A3A4A), Color(0xFF18232E), Color(0xFF0B1015), Color(0xFFB9D9F2));
+  eisblumen(Color(0xFF2A3A4A), Color(0xFF18232E), Color(0xFF0B1015), Color(0xFFB9D9F2)),
+
+  /// Ein Gewölbekeller aus Ziegeln. Darin hängt eine Lichterkette mit zwölf Lampen, eine für jeden Stuhl.
+  lichter(Color(0xFF50301F), Color(0xFF2C1A11), Color(0xFF110A07), Color(0xFFFFC46B)),
+
+  /// Dicke Burgmauern und in der Mitte eine alte Eichentür. Für jeden überzeugten Stuhl geht sie eine
+  /// Handbreit weiter auf, und dahinter liegt der Hof in der Sonne.
+  eichentuer(Color(0xFF46424A), Color(0xFF28252C), Color(0xFF100E13), Color(0xFFFFE3B0));
 
   const Saalart(this.oben, this.mitte, this.unten, this.licht);
   final Color oben, mitte, unten, licht;
+}
+
+/// Drückt einen runden Verlauf flach, bis er seinen Kasten in beide Richtungen ausfüllt.
+class _Flach extends GradientTransform {
+  const _Flach();
+
+  @override
+  Matrix4 transform(Rect bounds, {TextDirection? textDirection}) {
+    final m = bounds.center;
+    return Matrix4.identity()
+      ..translateByDouble(m.dx, m.dy, 0, 1)
+      ..scaleByDouble(bounds.width / bounds.shortestSide, bounds.height / bounds.shortestSide, 1, 1)
+      ..translateByDouble(-m.dx, -m.dy, 0, 1);
+  }
 }
 
 /// Der Saal hinter allem. [stand] zählt die überzeugten Stühle: Damit wandert das Licht.
@@ -343,6 +364,12 @@ class Gerichtssaal extends CustomPainter {
       case Saalart.eisblumen:
         _winterfenster(canvas, size);
         _sockel(canvas, size);
+      case Saalart.lichter:
+        _gewoelbe(canvas, size);
+        _lichterkette(canvas, size);
+      case Saalart.eichentuer:
+        _burgmauer(canvas, size);
+        _eichentuer(canvas, size);
     }
   }
 
@@ -569,6 +596,265 @@ class Gerichtssaal extends CustomPainter {
           ..style = PaintingStyle.stroke
           ..strokeWidth = math.max(2, lang * 0.016),
       );
+  }
+
+  /// Bögen auf breiten Pfeilern: auf dem Handy einer, am großen Bildschirm mehrere nebeneinander.
+  void _gewoelbe(Canvas canvas, Size size) {
+    final w = size.width, h = size.height, boden = h * 0.7, reihe = h * 0.032, stein = reihe * 2.7;
+    final anzahl = math.max(1, (w / (h * 0.55)).round()), feld = w / anzahl, weite = feld * 0.8, radius = weite / 2, oben = h * 0.06;
+    final fuge = Paint()
+      ..color = const Color(0xFF120A07).withValues(alpha: 0.32)
+      ..strokeWidth = 1.4;
+    for (var z = 0; z * reihe < boden; z++) {
+      final y = z * reihe;
+      canvas.drawLine(Offset(0, y), Offset(w, y), fuge);
+      for (var x = z.isEven ? 0.0 : stein / 2; x < w; x += stein) {
+        canvas.drawLine(Offset(x, y), Offset(x, math.min(boden, y + reihe)), fuge);
+      }
+    }
+    final kante = Paint()
+      ..color = const Color(0xFF6B432C)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = reihe * 0.95;
+    for (var i = 0; i < anzahl; i++) {
+      final mitte = feld * (i + 0.5), kaempfer = oben + radius;
+      final nische = Path()
+        ..moveTo(mitte - radius, boden)
+        ..lineTo(mitte - radius, kaempfer)
+        ..arcTo(Rect.fromCircle(center: Offset(mitte, kaempfer), radius: radius), math.pi, math.pi, false)
+        ..lineTo(mitte + radius, boden);
+      canvas
+        ..drawPath(nische, Paint()..shader = LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [const Color(0xFF1E120C), Color.lerp(const Color(0xFF1E120C), art.mitte, 0.7)!]).createShader(Rect.fromLTRB(mitte - radius, oben, mitte + radius, boden)))
+        ..drawPath(nische, kante);
+      // Die Steine des Bogens stehen quer zur Rundung.
+      final aussen = radius + reihe * 0.48, innen = radius - reihe * 0.48, steine = (math.pi * radius / (reihe * 0.62)).round();
+      for (var n = 0; n <= steine; n++) {
+        final r = Offset.fromDirection(math.pi + math.pi * n / steine);
+        canvas.drawLine(Offset(mitte, kaempfer) + r * innen, Offset(mitte, kaempfer) + r * aussen, fuge);
+      }
+      for (var y = kaempfer; y < boden; y += reihe) {
+        for (final x in [mitte - radius, mitte + radius]) {
+          canvas.drawLine(Offset(x - reihe * 0.48, y), Offset(x + reihe * 0.48, y), fuge);
+        }
+      }
+    }
+    canvas.drawRect(Rect.fromLTRB(0, boden, w, h), Paint()..shader = LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [const Color(0xFF26170F), art.unten]).createShader(Rect.fromLTRB(0, boden, w, h)));
+  }
+
+  void _burgmauer(Canvas canvas, Size size) {
+    final w = size.width, h = size.height, boden = h * 0.7, reihe = h * 0.075, zufall = math.Random(9);
+    final fuge = Paint()
+      ..color = const Color(0xFF0B090D).withValues(alpha: 0.4)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 2;
+    for (var y = -reihe * 0.3; y < boden; y += reihe) {
+      for (var x = -zufall.nextDouble() * reihe; x < w;) {
+        final breit = reihe * (1.2 + zufall.nextDouble() * 1.3), stein = Rect.fromLTRB(x, y, x + breit, math.min(boden, y + reihe));
+        canvas
+          ..drawRect(stein, Paint()..color = (zufall.nextBool() ? Colors.white : Colors.black).withValues(alpha: zufall.nextDouble() * 0.045))
+          ..drawRect(stein, fuge);
+        x += breit;
+      }
+    }
+    canvas.drawRect(Rect.fromLTRB(0, boden, w, h), Paint()..shader = LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [const Color(0xFF231F26), art.unten]).createShader(Rect.fromLTRB(0, boden, w, h)));
+    // Links brennt der Kamin. Man sieht nur seinen Schein.
+    final kamin = Rect.fromCircle(center: Offset(0, h * 0.62), radius: h * 0.42);
+    canvas.drawRect(kamin, Paint()..shader = RadialGradient(colors: [const Color(0xFFFF8A3C).withValues(alpha: 0.2), const Color(0x00FF8A3C)]).createShader(kamin));
+  }
+
+  void _eichentuer(Canvas canvas, Size size) {
+    final w = size.width, h = size.height, auf = (stand / 12).clamp(0.0, 1.0), boden = h * 0.7;
+    final breit = math.min(w * 0.7, h * 0.4), links = (w - breit) / 2, rechts = links + breit, oben = h * 0.07;
+    final tor = Path()
+      ..moveTo(links, boden)
+      ..lineTo(links, oben + breit * 0.42)
+      ..quadraticBezierTo(links + breit * 0.06, oben + breit * 0.04, w / 2, oben)
+      ..quadraticBezierTo(rechts - breit * 0.06, oben + breit * 0.04, rechts, oben + breit * 0.42)
+      ..lineTo(rechts, boden)
+      ..close();
+    canvas
+      ..drawPath(
+        tor,
+        Paint()
+          ..color = const Color(0xFF5B555C)
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = breit * 0.13,
+      )
+      ..drawPath(
+        tor,
+        Paint()
+          ..color = const Color(0xFF141116)
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = breit * 0.035,
+      )
+      ..save()
+      ..clipPath(tor);
+    _burghof(canvas, Rect.fromLTRB(links, oben, rechts, boden));
+    canvas.drawPath(tor, Paint()..color = Colors.black.withValues(alpha: 0.24));
+    // Die Tür hängt links in den Angeln und schwingt nach draußen.
+    final winkel = 0.05 + 1.22 * auf, mitte = (oben + boden) / 2;
+    canvas
+      ..save()
+      ..translate(links, mitte)
+      ..transform((Matrix4.identity()
+            ..setEntry(3, 2, 0.55 / h)
+            ..rotateY(-winkel))
+          .storage)
+      ..translate(-links, -mitte)
+      ..clipPath(tor);
+    _bretter(canvas, Rect.fromLTRB(links, oben, rechts, boden), 0.42 * auf);
+    canvas
+      ..restore()
+      ..restore();
+    if (auf <= 0) return;
+    // Durch den Spalt fällt Sonne auf die Steine.
+    final spalt = links + breit * math.cos(winkel), schein = Rect.fromLTRB(0, boden, w, h);
+    canvas.drawPath(
+      Path()..addPolygon([Offset(spalt, boden), Offset(rechts, boden), Offset(rechts + breit * 0.55 * auf, h), Offset(spalt - breit * 0.35 * auf, h)], true),
+      Paint()..shader = LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [art.licht.withValues(alpha: 0.1 + 0.16 * auf), art.licht.withValues(alpha: 0)]).createShader(schein),
+    );
+    final hof = Rect.fromCircle(center: Offset((spalt + rechts) / 2, h * 0.4), radius: h * (0.2 + 0.3 * auf));
+    canvas.drawRect(
+      hof,
+      Paint()
+        ..blendMode = BlendMode.plus
+        ..shader = RadialGradient(colors: [art.licht.withValues(alpha: 0.06 + 0.1 * auf), art.licht.withValues(alpha: 0)]).createShader(hof),
+    );
+  }
+
+  /// Eichenbretter mit eisernen Bändern. Eine helle Naht zeigt, wo sie geflickt ist.
+  void _bretter(Canvas canvas, Rect r, double schatten) {
+    canvas.drawRect(r, Paint()..shader = const LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [Color(0xFF7A4E2C), Color(0xFF4E2F1A)]).createShader(r));
+    final zufall = math.Random(5), brett = r.width / 6;
+    final faser = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1;
+    for (var i = 0; i < 6; i++) {
+      final x = r.left + i * brett;
+      canvas.drawRect(Rect.fromLTWH(x, r.top, brett, r.height), Paint()..color = (i.isEven ? Colors.black : Colors.white).withValues(alpha: 0.05 + zufall.nextDouble() * 0.05));
+      for (var n = 0; n < 5; n++) {
+        final fx = x + zufall.nextDouble() * brett, biegung = (zufall.nextDouble() - 0.5) * brett * 0.5;
+        canvas.drawPath(
+          Path()
+            ..moveTo(fx, r.top)
+            ..quadraticBezierTo(fx + biegung, r.center.dy, fx, r.bottom),
+          faser..color = const Color(0xFF24140A).withValues(alpha: 0.25),
+        );
+      }
+      canvas.drawLine(
+        Offset(x, r.top),
+        Offset(x, r.bottom),
+        Paint()
+          ..color = const Color(0xFF1B0E07)
+          ..strokeWidth = 2.6,
+      );
+    }
+    final eisen = Paint()..color = const Color(0xFF1E1B20), glanz = Paint()..color = const Color(0xFF6A646C);
+    for (final y in [0.3, 0.56, 0.82]) {
+      final band = Rect.fromLTWH(r.left, r.top + r.height * y, r.width * 0.86, r.height * 0.035);
+      canvas
+        ..drawRRect(RRect.fromRectAndCorners(band, topRight: Radius.circular(band.height), bottomRight: Radius.circular(band.height)), eisen)
+        ..drawRect(Rect.fromLTWH(band.left, band.top, band.width * 0.97, 1.4), glanz);
+      for (var n = 0; n < 6; n++) {
+        canvas.drawCircle(Offset(band.left + band.width * (0.08 + n * 0.165), band.center.dy), band.height * 0.2, glanz);
+      }
+    }
+    final naht = r.topLeft + Offset(r.width * 0.55, r.height * 0.62);
+    canvas
+      ..drawPath(
+        Path()..addPolygon([naht, naht + Offset(r.width * 0.08, r.height * 0.05), naht + Offset(r.width * 0.05, r.height * 0.09), naht + Offset(r.width * 0.12, r.height * 0.15), naht + Offset(r.width * 0.02, r.height * 0.17), naht + Offset(-r.width * 0.05, r.height * 0.1)], true),
+        Paint()
+          ..color = const Color(0xFFC89A62)
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 1.8,
+      )
+      ..drawCircle(
+        Offset(r.right - r.width * 0.1, r.top + r.height * 0.52),
+        r.width * 0.045,
+        Paint()
+          ..color = const Color(0xFF2A262C)
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = r.width * 0.018,
+      )
+      ..drawRect(r, Paint()..color = Colors.black.withValues(alpha: schatten));
+  }
+
+  /// Der Hof im Winter: Berge, eine Zinnenmauer, drei Tannen und der Brunnen.
+  void _burghof(Canvas canvas, Rect r) {
+    final b = r.width, hoch = r.height, zinne = r.top + hoch * 0.5, schnee = r.top + hoch * 0.66;
+    Offset p(double x, double y) => Offset(r.left + b * x, r.top + hoch * y);
+    canvas.drawRect(r, Paint()..shader = const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xFF5E7C90), Color(0xFFD9B98C), Color(0xFFB98F6C)], stops: [0, 0.52, 1]).createShader(r));
+    final sonne = Rect.fromCircle(center: p(0.7, 0.34), radius: b * 0.34);
+    canvas
+      ..drawRect(sonne, Paint()..shader = RadialGradient(colors: [const Color(0xFFFFF3D2), const Color(0xFFFFE3B0).withValues(alpha: 0.35), const Color(0x00FFE3B0)], stops: const [0.12, 0.3, 1]).createShader(sonne))
+      ..drawPath(Path()..addPolygon([p(0, 0.5), p(0.18, 0.38), p(0.34, 0.47), p(0.55, 0.36), p(0.78, 0.46), p(1, 0.4), p(1, 0.7), p(0, 0.7)], true), Paint()..color = const Color(0xFF71808C));
+    final mauer = Path()..moveTo(r.left, schnee);
+    for (var n = 0; n < 7; n++) {
+      final x = r.left + b * n / 7;
+      mauer
+        ..lineTo(x, zinne)
+        ..lineTo(x + b / 14, zinne)
+        ..lineTo(x + b / 14, zinne + hoch * 0.035)
+        ..lineTo(x + b / 7, zinne + hoch * 0.035);
+    }
+    mauer.lineTo(r.right, schnee);
+    canvas
+      ..drawPath(mauer, Paint()..color = const Color(0xFF4F505A))
+      ..drawRect(Rect.fromLTRB(r.left, schnee, r.right, r.bottom), Paint()..shader = const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xFFA9A7AA), Color(0xFF4E5059)]).createShader(Rect.fromLTRB(r.left, schnee, r.right, r.bottom)));
+    for (final (x, g) in [(0.4, 0.2), (0.93, 0.27), (0.55, 0.15)]) {
+      final fuss = p(x, 0.68);
+      for (var s = 0; s < 3; s++) {
+        final y = fuss.dy - hoch * g * s * 0.27, weite = b * g * (0.5 - s * 0.12);
+        canvas.drawPath(Path()..addPolygon([Offset(fuss.dx - weite, y), Offset(fuss.dx, y - hoch * g * 0.46), Offset(fuss.dx + weite, y)], true), Paint()..color = const Color(0xFF2C3F3B));
+      }
+    }
+    final brunnen = p(0.72, 0.78);
+    canvas
+      ..drawRect(Rect.fromCenter(center: brunnen, width: b * 0.2, height: hoch * 0.07), Paint()..color = const Color(0xFF3C3B43))
+      ..drawOval(Rect.fromCenter(center: brunnen - Offset(0, hoch * 0.035), width: b * 0.2, height: hoch * 0.025), Paint()..color = const Color(0xFFC9C6C6))
+      ..drawPath(Path()..addPolygon([brunnen + Offset(-b * 0.13, -hoch * 0.13), brunnen + Offset(0, -hoch * 0.19), brunnen + Offset(b * 0.13, -hoch * 0.13)], true), Paint()..color = const Color(0xFFD8D3CF));
+    for (final x in [-0.085, 0.085]) {
+      canvas.drawRect(Rect.fromLTWH(brunnen.dx + b * x - b * 0.008, brunnen.dy - hoch * 0.14, b * 0.016, hoch * 0.12), Paint()..color = const Color(0xFF2E2A2E));
+    }
+  }
+
+  void _lichterkette(Canvas canvas, Size size) {
+    const farben = [Color(0xFFFFC46B), Color(0xFFFF8A5C), Color(0xFF8FD9C4), Color(0xFFFFE0A3), Color(0xFFFF9FAE), Color(0xFF9CC4FF)];
+    final w = size.width, h = size.height, schwuenge = w > h ? 3 : 2, je = 12 ~/ schwuenge, breit = w / schwuenge, hoch = h * 0.285, tief = h * 0.075;
+    final gross = math.min(w * 0.021, h * 0.013), weit = math.min(h * 0.17, w * 0.2);
+    // Je enger die Lampen hängen, desto schwächer scheint jede einzelne.
+    final kraft = 0.16 + 0.18 * (w / 12 / weit).clamp(0.0, 0.87) / 0.87;
+    final kabel = Path()..moveTo(0, hoch);
+    for (var s = 0; s < schwuenge; s++) {
+      kabel.quadraticBezierTo(breit * (s + 0.5), hoch + tief * 2, breit * (s + 1), hoch);
+    }
+    canvas.drawPath(
+      kabel,
+      Paint()
+        ..color = const Color(0xFF0C0705)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 2.4,
+    );
+    for (var i = 0; i < 12; i++) {
+      final t = (i % je + 0.5) / je, an = (stand - i).clamp(0.0, 1.0), farbe = farben[i % farben.length];
+      final haken = Offset(breit * (i ~/ je + t), hoch + tief * 4 * t * (1 - t)), birne = haken + Offset(0, gross * 2.1);
+      if (an > 0) {
+        final schein = Rect.fromCircle(center: birne, radius: weit), pfuetze = Rect.fromCenter(center: Offset(haken.dx, h * 0.79), width: weit * 2.2, height: h * 0.1);
+        canvas
+          ..drawOval(
+            schein,
+            Paint()
+              ..blendMode = BlendMode.plus
+              ..shader = RadialGradient(colors: [farbe.withValues(alpha: kraft * an), farbe.withValues(alpha: kraft * 0.3 * an), farbe.withValues(alpha: 0)], stops: const [0, 0.42, 1]).createShader(schein),
+          )
+          // Unten auf den Steinen liegt derselbe Schein noch einmal, flacher.
+          ..drawRect(pfuetze, Paint()..shader = RadialGradient(colors: [farbe.withValues(alpha: 0.11 * an), farbe.withValues(alpha: 0)], transform: const _Flach()).createShader(pfuetze));
+      }
+      canvas
+        ..drawRect(Rect.fromCenter(center: haken + Offset(0, gross * 0.5), width: gross * 0.9, height: gross * 1.2), Paint()..color = const Color(0xFF0C0705))
+        ..drawOval(Rect.fromCenter(center: birne, width: gross * 1.7, height: gross * 2.4), Paint()..color = Color.lerp(Color.lerp(farbe, const Color(0xFF2A1A12), 0.72)!, farbe, an)!)
+        ..drawOval(Rect.fromCenter(center: birne + Offset(-gross * 0.3, -gross * 0.35), width: gross * 0.45, height: gross * 0.8), Paint()..color = Colors.white.withValues(alpha: 0.18 + 0.55 * an));
+    }
   }
 
   void _winterfenster(Canvas canvas, Size size) {

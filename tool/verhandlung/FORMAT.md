@@ -18,6 +18,7 @@ ein. Eine Zeile Text ist Erzählung, `koechin: …` spricht die Köchin, `ich: �
     @verhandlung akte=ravensmoor nach=ravensmoor_09 zeugen=3 angeklagt=butler saal=fenster
     # Titel          * Untertitel          ~ wann es geschieht, ohne Jahreszahl
     @aus ravensmoor_09 butler neffe          Leute aus einem Kapitel, mit Name und Aussehen von dort
+    @aus schlosskeller_09 richter=ebert      jemand aus dem Kapitel übernimmt hier eine Rolle
     @person richter coat=#7b1f24 … gender=m  neue Leute: # Name, * Rolle
     @stuhl baecker traut=ding coat=… gender=m  zwölf davon, je drei für ding, aussage, schrift, gedanke
     @mappe rm_ring rm_tuch …                 die Beweise, die man dabeihat (Fakten mit `bleibt`)
