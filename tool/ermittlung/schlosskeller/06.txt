@@ -107,7 +107,7 @@ Serkan fährt niemanden, bevor gestreut ist. Um sechs kommt der Streuwagen. Empf
 = The empty display case
 Auf dem blauen Samt ist ein Abdruck geblieben, viereckig und tief. Fünfundzwanzig Jahre Gewicht. Das Brot hat ihn nicht gefüllt.
 = There is still an imprint on the blue velvet, square and deep. Twenty-five years of weight. The loaf did not fill it.
-+griff kante gibt=f_kante
++griff kante raetsel=r_kante6 gibt=f_kante
 # Die gesprungene Kante untersuchen
 = Examine the cracked edge
 Drei Wollfäden, fein wie Spinnenbeine. Du legst sie zwischen zwei Seiten deines Notizbuchs.
@@ -128,7 +128,7 @@ Der Samt ist an den Rändern hart und in der Mitte weich. Du nimmst die Hand sch
 = The bread bag
 Weißes Leinen, so groß wie ein Kopfkissen. Elf Brote stecken darin, Schulter an Schulter. Lejla steht daneben wie eine Wächterin.
 = White linen, as big as a pillowcase. Eleven loaves are packed inside, shoulder to shoulder. Lejla is standing next to it like a guard.
-+griff grund braucht=m_brote_erlaubt gibt=f_bund
++griff grund braucht=m_brote_erlaubt raetsel=r_brot6 gibt=f_bund
 # Bis ganz nach unten greifen
 = Reach right down to the bottom
 ! Lejla hebt den Kochlöffel. Ohne ihre Erlaubnis kommst du hier nicht weiter. Frag sie nach den Broten.
@@ -215,6 +215,84 @@ Hana hat noch einmal Feuer gemacht. Diesmal mit offener Klappe. Es knistert, wie
 = Hana has lit the fire again. This time with the damper open. It is crackling the way it should, and three people are asleep in front of it on a pile of coats.
 
 // ------------------------------------------------------------- Rätsel
+@raetsel r_kante6 art=handgriff
+# Die gesprungene Kante
+= The cracked edge
+Etwas ist am Glas hängen geblieben. Such mit der Lupe.
+= Something got caught on the glass. Search with the magnifying glass.
+$ handgriff: "nahaufnahme"
+$ grund: "samt"
+$ grundfarbe: "2C3F66"
++fund f1 was=faden x=30 y=36 dreh=18 gross=0.7 farbe=8E3355 sicht=lupe
+# Ein Wollfaden
+= A strand of wool
+Beerenrot und weich. Er hängt genau an der schärfsten Stelle.
+= Berry red and soft. It is caught on the very sharpest point.
++fund f2 was=faden x=56 y=50 dreh=-35 gross=0.6 farbe=8E3355 sicht=lupe
+# Noch einer
+= Another one
+Dieselbe Farbe. Hier wurde ein Ärmel sehr langsam und sehr vorsichtig herausgezogen.
+= The same colour. A sleeve was pulled out here, very slowly and very carefully.
++fund f3 was=faden x=74 y=72 dreh=70 gross=0.55 farbe=8E3355 sicht=lupe
+# Der dritte
+= The third
+Er ist lang. Irgendwo in diesem Keller ribbelt sich gerade ein Mantel auf.
+= It is a long one. Somewhere in this cellar a coat is quietly coming unravelled.
++ding g1 was=glassplitter x=42 y=30 dreh=25
+Vom Rand der Scheibe. Hier hat sie Sibel erwischt, und Sibel sie.
+= From the edge of the pane. This is where it caught Sibel, and where Sibel caught it.
++ding g2 was=glassplitter x=66 y=60 dreh=-60 gross=0.8
++ding g3 was=glassplitter x=24 y=66 dreh=110 gross=0.7
+Ein leerer Fleck daneben. Das fehlende Stück liegt seit eins in deinem Notizbuch.
+= A gap next to it. The missing piece has been in your notebook since one o’clock.
++ding schild was=zettel x=80 y=26 dreh=8
+„Bitte nicht berühren.“ Es ist umgefallen. Aus Scham, vermutlich.
+= “Please do not touch.” It has fallen over. Out of shame, presumably.
++ding kruemel was=kruemel x=48 y=82
+Roggen mit Kümmel.
+= Rye with caraway.
+? Drei Fäden sind es, fein wie Spinnenbeine. Ohne Lupe siehst du nur Samt.
+= There are three strands, as fine as spiders’ legs. Without the magnifying glass you only see velvet.
+? Links oben, in der Mitte und rechts unten.
+= Top left, in the middle and bottom right.
+
+@raetsel r_brot6 art=handgriff
+# Elf Brote
+= Eleven loaves
+Schieb die Brote vorsichtig beiseite. Lejla sieht zu.
+= Push the loaves aside carefully. Lejla is watching.
+$ handgriff: "nahaufnahme"
+$ grund: "leinen"
+$ rahmen: "kiste"
++fund bund was=schluesselbund x=54 y=62 dreh=-20 gross=1.2
+# Neun Schlüssel
+= Nine keys
+Ganz unten, unter Roggen und Kümmel. Der Messingring ist noch warm vom Brot. Lejla lässt den Kochlöffel sinken.
+= Right at the bottom, under rye and caraway. The brass ring is still warm from the bread. Lejla lowers her wooden spoon.
++ding b1 was=brot x=52 y=60 dreh=12 gross=1.5 lose=ja ueber=bund
+„Das ist für Tisch eins“, sagt Lejla.
+= “That one’s for table one,” says Lejla.
++ding b2 was=brot x=60 y=66 dreh=-40 gross=1.45 lose=ja ueber=bund
+„Vorsicht. Das hat einen Namen“, sagt Lejla.
+= “Careful. That one has a name,” says Lejla.
++ding b3 was=brot x=48 y=55 dreh=70 gross=1.4 lose=ja ueber=bund
+Noch lauwarm. Du beherrschst dich.
+= Still lukewarm. You control yourself.
++ding b4 was=brot x=26 y=26 dreh=-15 gross=1.45 lose=ja
++ding b5 was=brot x=70 y=26 dreh=22 gross=1.4 lose=ja
+„Nicht drücken!“, sagt Lejla.
+= “Don’t squeeze it!” says Lejla.
++ding b6 was=brot x=24 y=52 dreh=80 gross=1.35 lose=ja
++ding b7 was=brot x=82 y=48 dreh=-75 gross=1.4 lose=ja
++ding b8 was=brot x=28 y=80 dreh=8 gross=1.45 lose=ja
+Hier fehlt eine Ecke. Damir pfeift und sieht an die Decke.
+= There is a corner missing here. Damir whistles and looks at the ceiling.
++ding b9 was=brot x=78 y=82 dreh=-18 gross=1.4 lose=ja
+? Jedes Brot lässt sich mit dem Finger wegschieben.
+= You can push every loaf aside with a finger.
+? Unter den dreien in der Mitte klimpert es.
+= There is a jingle under the three in the middle.
+
 @raetsel r_taschen art=auswahl gibt=m_taschen
 # Fünf Taschen und eine, die fehlt
 = Five bags and one that is missing

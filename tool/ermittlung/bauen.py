@@ -130,7 +130,7 @@ class Drehbuch:
         if zeichen == '!' and teil.typ == 'karte' and any(w == 'handgriff' and 'wenden' in t for _, w, t in b.texte):
             return teil  # die Rückseite einer Karte, auch mehrere Zeilen
         if zeichen == '!' and not teil.worte_text('!') and (
-                teil.typ in ('schnipsel', 'person', 'antwort', 'schweigen') or teil.typ == 'moment' and wer
+                teil.typ in ('schnipsel', 'person', 'antwort', 'schweigen', 'gast') or teil.typ == 'moment' and wer
                 or teil.typ == 'ding' and any(w == 'handgriff' and 'geraeusche' in t for _, w, t in b.texte)):
             return teil
         return teil if teil.typ == 'moment' and wer else b
@@ -264,6 +264,12 @@ def handgriff(d, b, felder, kapitel):
                     karte[feld] = '\n'.join(z)
                     d.en[karte[feld]] = '\n'.join(d.en[x] for x in z)
             szene.setdefault('karten', []).append(karte)
+            continue
+        if t.typ == 'gast' and szene['handgriff'] == 'blindekuh':
+            # `+gast baran klang=regung_summen`, `# Bumm, tss` (was man hört), drei `- `-Zeilen (Horchen, Hand, Ärmel), `! ` falsch geraten, `> ` erkannt
+            if len(t.worte_text('-')) != 3:
+                raise Fehler(f'Zeile {t.nr}: `+gast {t.id}` braucht drei `- `-Zeilen: Horchen, Hand, Ärmel')
+            szene.setdefault('gaeste', []).append({'id': t.id, 'text': titel(t), 'klang': t.werte['klang'], 'zeilen': t.worte_text('-'), 'pech': zusammen(d, t.worte_text('!')), 'antwort': zusammen(d, t.worte_text('>'))})
             continue
         if t.typ in ('gast', 'marke'):
             # `tischordnung`: `+gast petersen` (unbekannte mit `# Name`), `+marke tuer bei=0,1` mit `# Tür`

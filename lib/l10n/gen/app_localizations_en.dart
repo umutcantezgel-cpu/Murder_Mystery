@@ -10413,6 +10413,71 @@ class LEn extends L {
       '“That’s not me,” says someone, very politely.';
 
   @override
+  String get handgriff_kuh_hilfe =>
+      'Walk towards the sounds and grab whoever is there.';
+
+  @override
+  String get handgriff_kuh_wer =>
+      'Whose sleeve is this? Listen, feel, then say the name.';
+
+  @override
+  String get handgriff_kuh_horchen => 'Listen';
+
+  @override
+  String get handgriff_kuh_hand => 'Hand';
+
+  @override
+  String get handgriff_kuh_aermel => 'Sleeve';
+
+  @override
+  String get handgriff_kuh_stoss =>
+      'Cold, solid and very patient. That was a pillar or a wall.';
+
+  @override
+  String get handgriff_kuh_huch => 'Whoops!';
+
+  @override
+  String get handgriff_kuh_falsch =>
+      '“Wrong!” calls somebody, already gone again.';
+
+  @override
+  String get handgriff_kuh_tipp =>
+      'Quite close to you, somebody is holding their breath and has stopped moving.';
+
+  @override
+  String get handgriff_kuh_tipp_tasten =>
+      'You listen and feel once more, taking your time.';
+
+  @override
+  String handgriff_kuh_tipp_name(String name) {
+    return 'It can’t be $name.';
+  }
+
+  @override
+  String handgriff_kuh_tipp_nur(String name) {
+    return 'Only one name is left: $name.';
+  }
+
+  @override
+  String handgriff_kuh_ansage(String ruf, String wo) {
+    String _temp0 = intl.Intl.selectLogic(wo, {
+      'links': 'To your left.',
+      'rechts': 'To your right.',
+      'vorn': 'In front of you.',
+      'other': 'Behind you.',
+    });
+    return 'You hear: $ruf. $_temp0';
+  }
+
+  @override
+  String get handgriff_schraffur_hilfe =>
+      'Rub the pencil across the sheet. The grooves stay white.';
+
+  @override
+  String get handgriff_schraffur_tipp =>
+      'This line is showing already. Keep rubbing.';
+
+  @override
   String get handgriff_beet_hilfe =>
       'Drag each plant to a spot. Or tap the plant first, then the spot.';
 

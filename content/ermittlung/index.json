@@ -116,7 +116,7 @@
     "de": "Ein Fest im Keller, und niemand sagt dir, warum du eingeladen bist.",
     "en": "A party in the cellar, and nobody will tell you why you were invited."
    },
-   "minuten": 40
+   "minuten": 50
   },
   "schlosskeller_02": {
    "titel": {
@@ -127,7 +127,7 @@
     "de": "Neunzehn Gäste, ein Schlag, und alle haben nichts gesehen.",
     "en": "Nineteen guests, one blow, and nobody saw a thing."
    },
-   "minuten": 45
+   "minuten": 50
   },
   "schlosskeller_03": {
    "titel": {
@@ -138,7 +138,7 @@
     "de": "Zwei Geheimnisse, vier Freunde und ein Gespenst in Turnschuhen.",
     "en": "Two secrets, four friends and a ghost in trainers."
    },
-   "minuten": 45
+   "minuten": 55
   },
   "schlosskeller_04": {
    "titel": {
@@ -149,7 +149,7 @@
     "de": "Eine Vier zu viel, eine Null auf dem Zettel und ein Umschlag in der Asche.",
     "en": "One four too many, one zero on a receipt and an envelope in the ashes."
    },
-   "minuten": 40
+   "minuten": 55
   },
   "schlosskeller_05": {
    "titel": {
@@ -160,7 +160,7 @@
     "de": "Alle sind sich einig. Das ist selten ein gutes Zeichen.",
     "en": "Everyone agrees. That is rarely a good sign."
    },
-   "minuten": 45
+   "minuten": 50
   },
   "schlosskeller_06": {
    "titel": {
@@ -171,7 +171,7 @@
     "de": "Wer etwas wegnimmt und etwas hinlegt, hat ein Gewissen. Und Brot.",
     "en": "Anyone who takes something away and puts something in its place has a conscience. And some bread."
    },
-   "minuten": 40
+   "minuten": 45
   },
   "schlosskeller_07": {
    "titel": {
@@ -182,7 +182,7 @@
     "de": "Jemand wollte etwas zurückgeben und kam zwei Minuten zu spät.",
     "en": "Somebody wanted to give something back and was two minutes too late."
    },
-   "minuten": 30
+   "minuten": 45
   },
   "schlosskeller_08": {
    "titel": {
@@ -193,7 +193,7 @@
     "de": "Wer hat geschnitten, und wohin gehört der Rest?",
     "en": "Who did the cutting, and where does the rest belong?"
    },
-   "minuten": 40
+   "minuten": 45
   },
   "schlosskeller_09": {
    "titel": {
@@ -204,7 +204,7 @@
     "de": "Eine Nachricht kommt an, sieben Stunden zu spät und doch noch rechtzeitig.",
     "en": "A message arrives, seven hours too late and yet just in time."
    },
-   "minuten": 40
+   "minuten": 45
   },
   "geschichte_02": {
    "titel": {

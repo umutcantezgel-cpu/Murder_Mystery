@@ -6,6 +6,7 @@ import '../party/daten.dart';
 import 'abdruck.dart';
 import 'befragen.dart';
 import 'blicke.dart';
+import 'blindekuh.dart';
 import 'brief.dart';
 import 'daneben.dart';
 import 'dietrich.dart';
@@ -23,6 +24,7 @@ import 'magnet.dart';
 import 'nahaufnahme.dart';
 import 'reihe.dart';
 import 'scheibe.dart';
+import 'schraffur.dart';
 import 'schritte.dart';
 import 'stempel.dart';
 import 'sterne.dart';
@@ -56,13 +58,13 @@ class HandgriffSzene extends StatelessWidget {
   /// Mit wem man beim Befragen spricht, wenn die Person nicht im Kanon steht.
   final Sprecher? wer;
 
-  /// Name und Aussehen aller, die bei der Tischordnung oder den Geboten vorkommen.
+  /// Name und Aussehen aller, die bei der Tischordnung, den Geboten oder der Blinden Kuh vorkommen.
   final Sprecher? Function(String id)? leute;
 
   /// Ein früher gemeldeter Zwischenstand, mit dem es weitergeht, und wohin ein
   /// neuer kommt. Das kennen die Aufgaben an der Pinnwand,
   /// das Zahlenschloss, die Scheibe, die Tischordnung, die Karten, das Locken, die Lampen, das Klopfen, die Sterne,
-  /// der Magnet, die Blicke, die Gebote, das Fernrohr und das Vorbeisehen.
+  /// der Magnet, die Blicke, die Gebote, das Fernrohr, das Vorbeisehen und die Blinde Kuh.
   final Object? stand;
   final ValueChanged<Object>? onStand;
 
@@ -114,6 +116,8 @@ class HandgriffSzene extends StatelessWidget {
         HandgriffArt.fernrohr => Fernrohr(szene: szene, onFertig: onFertig, onZurueck: zurueck, vorher: stand, onStand: onStand),
         HandgriffArt.stille => Stille(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.daneben => Daneben(szene: szene, onFertig: onFertig, onZurueck: zurueck, vorher: stand, onStand: onStand),
+        HandgriffArt.schraffur => Schraffur(szene: szene, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.blindekuh => BlindeKuh(szene: szene, onFertig: onFertig, onZurueck: zurueck, leute: leute, vorher: stand, onStand: onStand),
         _ => Nahaufnahme(szene: szene, onFertig: onFertig, onZurueck: zurueck),
       },
     );

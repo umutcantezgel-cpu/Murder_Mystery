@@ -133,11 +133,12 @@ abstract class AufgabeZustand<T extends StatefulWidget> extends State<T> with Si
     _ticker.start();
   }
 
-  void melde(String? t, {int sekunden = 6}) {
+  /// [wer]: Das sagt jemand, der eine Stimme hat.
+  void melde(String? t, {int sekunden = 6, String? wer}) {
     _meldungAus?.cancel();
     setState(() => meldung = t);
     if (t == null) return;
-    final ms = math.max(sekunden * 1000, (Vorleser.lies(context, t)?.inMilliseconds ?? 0) + 900);
+    final ms = math.max(sekunden * 1000, (Vorleser.lies(context, t, wer: wer)?.inMilliseconds ?? 0) + 900);
     _meldungAus = Timer(Duration(milliseconds: ms), () => mounted ? setState(() => meldung = null) : null);
   }
 

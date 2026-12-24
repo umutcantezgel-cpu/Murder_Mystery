@@ -208,7 +208,19 @@
      ],
      "gibt": [
       "f_brief"
-     ]
+     ],
+     "raetsel": "r_skizze7"
+    },
+    {
+     "id": "setzen7",
+     "text": "Dich neben sie auf den Boden setzen",
+     "zeilen": [
+      "Ihr sitzt nebeneinander und seht in eine Vitrine mit einem Brot. Es ist sehr still. Es ist gar nicht schlimm."
+     ],
+     "gibt": [
+      "m_neben7"
+     ],
+     "raetsel": "r_neben7"
     },
     {
      "id": "letzte",
@@ -241,7 +253,8 @@
      ],
      "gibt": [
       "f_schatulle_rot"
-     ]
+     ],
+     "raetsel": "r_schatulle7"
     },
     {
      "id": "naht",
@@ -296,6 +309,20 @@
       "f_fatma_wahr"
      ],
      "raetsel": "r_zehn"
+    },
+    {
+     "id": "zwei_minuten",
+     "text": "Die zwei Minuten nachstellen, mit allen",
+     "zeilen": [
+      "Du lässt es noch einmal ablaufen, von vorn bis hinten. Vier Leute, zwei Minuten. Keiner von ihnen wollte, dass jemand fällt."
+     ],
+     "gibt": [
+      "m_zwei7"
+     ],
+     "wenn": [
+      "m_zehn"
+     ],
+     "raetsel": "r_zwei7"
     }
    ]
   },
@@ -1040,6 +1067,367 @@
  ],
  "raetsel": [
   {
+   "id": "r_neben7",
+   "art": "handgriff",
+   "titel": "Auf dem kalten Boden",
+   "text": [],
+   "hilfen": [],
+   "geloest": [],
+   "szene": {
+    "titel": "Auf dem kalten Boden",
+    "auftrag": "Setz dich zu ihr. Sie fängt an, wenn sie so weit ist.",
+    "handgriff": "befragen",
+    "person": "fatma",
+    "schritte": [
+     {
+      "art": "schweigen",
+      "miene": "traurig",
+      "sekunden": 9,
+      "text": "Du kannst dich hinsetzen, wenn du willst. Der Boden ist kalt.",
+      "zeilen": [
+       "Ich habe gar nichts zu sagen.",
+       "Willst du nicht wieder zu den anderen?",
+       "Der Vogel an der Tür hat übrigens fünf Zehen. Das ist falsch."
+      ],
+      "antwort": "„Alle sagen sofort etwas“, sagt sie und dreht das Gesicht zur Scheibe. Dann bleibt sie doch sitzen, und ihr fangt noch einmal an.",
+      "satz": "Danke. Sonst kann das nur Emine. Nichts sagen, meine ich."
+     },
+     {
+      "art": "ton",
+      "miene": "misstrauisch",
+      "text": "Und jetzt? Kommt jetzt der Satz, dass alle enttäuscht sind?",
+      "antworten": [
+       {
+        "gut": 2,
+        "miene": "freundlich",
+        "text": "„Zeig mir, was du gerade zeichnest.“",
+        "antwort": "Sie sieht auf das Blatt, als hätte sie vergessen, dass es da ist. Dann schiebt sie es dir ein Stück hin."
+       },
+       {
+        "gut": 1,
+        "miene": "ruhig",
+        "text": "„Nein. Jetzt kommt Tee. Damir ist unterwegs.“",
+        "antwort": "„Damir ist immer unterwegs“, sagt sie. Es klingt fast wie ein Lob."
+       },
+       {
+        "gut": 0,
+        "miene": "traurig",
+        "text": "„Du hättest doch nur fragen müssen.“",
+        "antwort": "„Ja“, sagt sie. Es ist das kürzeste Ja, das du je gehört hast."
+       }
+      ]
+     }
+    ],
+    "satz": "Frag mich ruhig alles. Aber der Reihe nach. Erst die Zeichnung, dann den Rest."
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_skizze7",
+   "art": "handgriff",
+   "titel": "Lose Blätter",
+   "text": [],
+   "hilfen": [
+    "Nimm ein Blatt in die Hand und dreh es um."
+   ],
+   "geloest": [],
+   "szene": {
+    "titel": "Lose Blätter",
+    "auftrag": "Dreh jedes Blatt um. Auf der Rückseite schreibt sie mit sich selbst.",
+    "handgriff": "wenden",
+    "grund": "stein",
+    "karten": [
+     {
+      "farbe": "f2ecdf",
+      "tinte": "4a4a52",
+      "hand": -1,
+      "name": "Olli",
+      "vorn": "Olli, schlafend.\nHält auch im Schlaf\nnoch etwas fest.",
+      "hinten": "Alle haben ihn\nangesehen.\nIch auch.\nDabei wusste ich es."
+     },
+     {
+      "farbe": "f2ecdf",
+      "tinte": "4a4a52",
+      "hand": -1,
+      "name": "Herr Schneider",
+      "vorn": "Herr Schneider\nbeim Polieren.\nNeun Uhr abends.",
+      "hinten": "Er lächelt,\nwenn er denkt,\nes sieht keiner."
+     },
+     {
+      "farbe": "f2ecdf",
+      "tinte": "4a4a52",
+      "hand": -1,
+      "name": "Die Waage",
+      "vorn": "Links die Münze.\nRechts?\nRechts?",
+      "hinten": "Ein DAUMEN!\nVierhundert Jahre,\nund keiner lacht."
+     },
+     {
+      "farbe": "e6e9ef",
+      "tinte": "2f3f6a",
+      "hand": -1,
+      "name": "Ein gefaltetes Blatt",
+      "vorn": "Donnerstag.\nGuten Abend,\nHerr Schneider,\ndürfte ich vielleicht",
+      "hinten": "Nur einmal\nin die Hand nehmen.\nFünf Minuten.\nFreitag frage ich.",
+      "dazu": "Dreimal steht derselbe Anfang da und ist durchgestrichen. Dieser hier nicht."
+     }
+    ]
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_schatulle7",
+   "art": "handgriff",
+   "titel": "Zweimal eingewickelt",
+   "text": [],
+   "hilfen": [
+    "Zieh den Schal mit dem Finger weg. Er ist zweimal herumgewickelt.",
+    "Nimm dann die Lupe. Sieh neben dem Schlüssel nach und in der rechten Waagschale."
+   ],
+   "geloest": [],
+   "szene": {
+    "titel": "Zweimal eingewickelt",
+    "auftrag": "Wickle die Schatulle aus und sieh dir den Deckel an.",
+    "handgriff": "nahaufnahme",
+    "grund": "stein",
+    "dinge": [
+     {
+      "was": "muenzschatulle",
+      "x": 50,
+      "y": 53,
+      "gross": 1.8,
+      "dreh": -4,
+      "id": "schatulle",
+      "text": "Schwer, kalt, unversehrt. Fünfundzwanzig Jahre lang hat sie niemand in der Hand gehabt, außer mit einem Poliertuch."
+     },
+     {
+      "was": "schal",
+      "x": 50,
+      "y": 53,
+      "gross": 1.6,
+      "dreh": 8,
+      "lose": true,
+      "ueber": "tropfen",
+      "id": "schal1",
+      "text": "Ein Wollschal, beerenrot wie der Mantel. Sie wollte, dass es die Schatulle warm hat."
+     },
+     {
+      "was": "schal",
+      "x": 50,
+      "y": 53,
+      "gross": 1.5,
+      "dreh": -34,
+      "lose": true,
+      "ueber": "daumen",
+      "id": "schal2",
+      "text": "Noch einmal herum. Der Schal riecht nach Mandelgebäck."
+     },
+     {
+      "was": "bleistift",
+      "x": 24,
+      "y": 22,
+      "dreh": 50,
+      "id": "stift",
+      "text": "Ein Bleistift, sehr kurz und sehr spitz."
+     },
+     {
+      "was": "radiergummi",
+      "x": 80,
+      "y": 82,
+      "dreh": -20,
+      "id": "gummi"
+     }
+    ],
+    "funde": [
+     {
+      "was": "wachs",
+      "auf": "schatulle",
+      "x": -0.6,
+      "y": -2,
+      "gross": 0.5,
+      "farbe": "9E2B2F",
+      "sicht": "lupe",
+      "id": "tropfen",
+      "name": "Kerzenwachs",
+      "text": "Drei winzige Perlen, gleich neben dem Schlüssel der Schlosser. Sie sind von oben gefallen. Die Tasche stand offen."
+     },
+     {
+      "was": "messingdaumen",
+      "auf": "schatulle",
+      "x": 6.35,
+      "y": -2.95,
+      "gross": 0.45,
+      "sicht": "lupe",
+      "id": "daumen",
+      "name": "Der Daumen",
+      "text": "Er liegt in der rechten Schale und drückt. Sogar einen Nagel hat er. Du lachst. Fatma sieht zum ersten Mal auf."
+     }
+    ]
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_zwei7",
+   "art": "handgriff",
+   "titel": "Vier Leute im Dunkeln",
+   "text": [],
+   "hilfen": [
+    "Beim Knall waren alle vier an verschiedenen Orten.",
+    "Can läuft vom Vorrat zur Klappe und weiter zum Bogen. Fatma geht erst danach los."
+   ],
+   "geloest": [],
+   "szene": {
+    "titel": "Vier Leute im Dunkeln",
+    "auftrag": "Stell nach, wer wann wo war.",
+    "handgriff": "tathergang",
+    "figuren": [
+     "schneider",
+     "fatma",
+     "can",
+     "ahmet"
+    ],
+    "tuer": "vor_bogentuer",
+    "plaetze": [
+     {
+      "ort": "west_bogen",
+      "id": "bogen",
+      "name": "Bogen"
+     },
+     {
+      "x": 11.5,
+      "y": 10.5,
+      "id": "klappe",
+      "name": "Klappe"
+     },
+     {
+      "x": 14.5,
+      "y": 8.5,
+      "id": "kerzen",
+      "name": "Kerzen"
+     },
+     {
+      "x": 13.6,
+      "y": 3.6,
+      "id": "vorrat",
+      "name": "Vorrat"
+     },
+     {
+      "x": 17.5,
+      "y": 8.5,
+      "id": "tee",
+      "name": "Teekocher"
+     },
+     {
+      "x": 13.5,
+      "y": 14.5,
+      "id": "buffet",
+      "name": "Buffet"
+     }
+    ],
+    "aussagen": [
+     "Schneider: „Beim Knall war ich im Kaminsaal, am Bogen. Dann hat hinter der Vorratstür etwas geraschelt.“",
+     "Can: „Ich hab im Vorrat gewartet. Er hat mich gepackt. Ich bin losgerannt und an der Klappe voll in jemanden rein.“",
+     "Damir: „Ahmet saß neben mir am Teekocher. Vom Knall bis zum Licht. Mein Arm ist Zeuge.“",
+     "Fatma: „An der Klappe wurde es dunkel. Ich bin erst auf die Kerzen zugegangen, als Can vorbei war.“",
+     "Joanna: „Beim Scheppern war das leuchtende Gesicht schon hinter der Bogentür.“",
+     "Emine: „Erst hat es geklimpert. Dann saß Fatma wieder neben mir am Buffet.“"
+    ],
+    "momente": [
+     {
+      "zeit": "23:58",
+      "text": "Ein Knall. Überall geht das Licht aus.",
+      "loesung": {
+       "schneider": "bogen",
+       "fatma": "klappe",
+       "can": "vorrat",
+       "ahmet": "tee"
+      },
+      "einwaende": {
+       "schneider": "Er kam erst danach, mit der Hand an der Wand.",
+       "fatma": "Emine hatte „Jetzt“ gesagt. Weiter als bis zur Klappe kam sie nicht.",
+       "can": "Er wartete schon seit vier Minuten auf dich.",
+       "ahmet": "Damirs Arm weiß es besser."
+      }
+     },
+     {
+      "zeit": "23:58:15",
+      "text": "„Hab ich dich!“",
+      "loesung": {
+       "schneider": "vorrat",
+       "fatma": "klappe",
+       "can": "vorrat",
+       "ahmet": "tee"
+      },
+      "einwaende": {
+       "schneider": "Er hatte die Kapuze in der Hand. So lang ist kein Arm.",
+       "can": "Man packt nur, wer da ist.",
+       "fatma": "Sie stand noch immer still und hielt ihre Tasche fest.",
+       "ahmet": "Er hielt Damirs Arm fest, die ganze Zeit."
+      }
+     },
+     {
+      "zeit": "23:58:25",
+      "text": "Jemand rennt. Jemand sagt „Entschuldigung“.",
+      "loesung": {
+       "schneider": [
+        "vorrat",
+        "kerzen"
+       ],
+       "fatma": "klappe",
+       "can": "klappe",
+       "ahmet": "tee"
+      },
+      "einwaende": {
+       "can": "Er stieß mit jemandem zusammen, der etwas Schweres trug.",
+       "fatma": "Sie ging erst los, als Can vorbei war.",
+       "schneider": "Er suchte noch, wo das Gesicht geblieben war.",
+       "ahmet": "Er ist nirgends hingerannt."
+      }
+     },
+     {
+      "zeit": "23:58:35",
+      "text": "„Stehen bleiben!“",
+      "loesung": {
+       "schneider": "kerzen",
+       "fatma": "kerzen",
+       "can": [
+        "bogen",
+        "-"
+       ],
+       "ahmet": "tee"
+      },
+      "einwaende": {
+       "schneider": "Er packte den Gurt, mitten im Kerzenlicht.",
+       "fatma": "Sie hatte nur die Kerzen gesehen und ging darauf zu.",
+       "can": "Can war schon durch den Durchgang.",
+       "ahmet": "Fünf Finger auf Damirs Arm. Bis zum Licht."
+      }
+     },
+     {
+      "zeit": "23:58:45",
+      "text": "Es scheppert. Dann klimpert es.",
+      "loesung": {
+       "schneider": "kerzen",
+       "fatma": "buffet",
+       "can": "-",
+       "ahmet": "tee"
+      },
+      "haltung": {
+       "schneider": "liegt"
+      },
+      "einwaende": {
+       "schneider": "Er liegt vor der Anrichte, auf dem kalten Boden.",
+       "fatma": "Emine hielt danach ihre Hand.",
+       "can": "Er war schon hinter der Bogentür. Ihr habt es ausprobiert.",
+       "ahmet": "Da war er immer noch die Theke."
+      }
+     }
+    ],
+    "ende": "Fünfundvierzig Sekunden hat es gedauert. Den Rest der zwei Minuten hat niemand etwas getan. Das war das Schlimmste daran.",
+    "id": "r_zwei7"
+   },
+   "funde": {}
+  },
+  {
    "id": "r_zehn",
    "art": "reihe",
    "titel": "Was zwischen Stuhl und Anrichte geschah",
@@ -1135,6 +1523,7 @@
    "hilfen": [
     "Lies das Bild auf Fatmas Handy. Lies es bis ganz unten.",
     "Geh an der Theken-Klappe die zehn Schritte nach.",
+    "Stell danach am selben Ort die ganzen zwei Minuten nach, mit allen vier Leuten.",
     "Verbinde im Notizbuch Fatmas Geständnis mit der Dunkelheit, die ein Zufall war. Schreib danach deinen Bericht."
    ],
    "wenn": [
@@ -1143,7 +1532,8 @@
    "fertig": [
     "f_grauer_rand",
     "f_keine_absicht",
-    "m_zehn"
+    "m_zehn",
+    "m_zwei7"
    ]
   }
  ],
@@ -1343,6 +1733,7 @@
    "f_grauer_rand",
    "f_keine_absicht",
    "m_zehn",
+   "m_zwei7",
    "ereignis:sagen7"
   ],
   "gibt": [
