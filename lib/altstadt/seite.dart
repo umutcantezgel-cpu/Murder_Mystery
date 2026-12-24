@@ -434,7 +434,7 @@ class AltstadtSeiteState extends State<AltstadtSeite> with WidgetsBindingObserve
             TagSchild(b),
             if (amPc) ...[
               KopfKnopf(key: const ValueKey('kamera'), icon: Icons.photo_camera_rounded, text: l.beschattung_kamera, taste: 'C', pad: 'X', onTap: kamera),
-              KopfKnopf(key: const ValueKey('notizbuch'), icon: Icons.menu_book_rounded, text: l.altstadt_notizbuch, zahl: zahl, taste: 'M', pad: 'Y', onTap: notizbuch),
+              KopfKnopf(key: const ValueKey('notizbuch'), icon: Icons.menu_book_rounded, text: l.altstadt_notizbuch, zahl: zahl, taste: 'N', pad: 'Y', onTap: notizbuch),
             ],
           ],
         ),
