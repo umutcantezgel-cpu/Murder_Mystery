@@ -59,13 +59,19 @@ class _NahaufnahmeState extends HandgriffZustand<Nahaufnahme> {
     };
   }
 
+  /// Wo die Hand ansetzte, ohne etwas Loses zu greifen.
+  Offset? _angesetzt;
+
   @override
   void druecke(Offset p) {
     final w = _spiel.werkzeug;
+    _angesetzt = null;
     if (w == Suchwerkzeug.hand) {
       if (_spiel.druecke(p, rand: rand * 0.6)) {
         Haptics.selection();
         Klang.instanz.spiele('blatt', laut: 0.35);
+      } else {
+        _angesetzt = p;
       }
     } else if (w == Suchwerkzeug.pinsel) {
       _spiel.druecke(p);
@@ -91,6 +97,9 @@ class _NahaufnahmeState extends HandgriffZustand<Nahaufnahme> {
     _spiel.lasse();
     if (kurz) {
       _tippe(p);
+    } else if (_angesetzt case final von? when !(_spiel.dunkel && gezogen)) {
+      // Im Dunkeln führt Ziehen nur die Lampe. Sonst gilt: Auch wer an einem Fund zieht oder ihn lange drückt, nimmt ihn auf. Was fest liegt, sagt es.
+      _tippe(von);
     } else if (_spiel.werkzeug == Suchwerkzeug.lupe) {
       // Lupe über der Spur losgelassen: gefunden.
       for (final f in _spiel.funde) {
