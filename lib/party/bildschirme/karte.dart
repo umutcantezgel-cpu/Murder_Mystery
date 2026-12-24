@@ -490,6 +490,9 @@ class _KartenBildschirmState extends State<KartenBildschirm> {
     final e = s.spiel.ermittlung.entscheidung(z.entscheidung);
     final o = e.option(z.option);
     final suche = istSuche(e);
+    // Steht an der Stelle etwas zum Selbermachen bereit, verspricht der Text nicht nur den Wurf.
+    final szenen = suche ? s.handszenenBei(o.id) : const <Map<String, Object?>>[];
+    final gespraech = szenen.any((x) => x['handgriff'] == 'befragen');
     final t = context.schrift;
     final breit = MRahmen.doppelseite(context);
     final gruendlichKarten = kartenDerArt(s.vorrat, const {KartenArt.gruendlich});
@@ -538,11 +541,11 @@ class _KartenBildschirmState extends State<KartenBildschirm> {
           Text(s.ui('ui.karte.endgueltig'), style: t.text),
           if (s.mitWuerfel && suche) ...[
             const SizedBox(height: MMass.s4),
-            Text(s.ui('ui.zug.wahl_bindung'), style: t.leise),
+            Text(s.ui(szenen.isEmpty ? 'ui.zug.wahl_bindung' : 'ui.zug.wahl_selbst'), style: t.leise),
           ],
           if (s.mitWuerfel && suche) MHaken(
             wert: _gruendlich,
-            text: s.ui('ui.zug.gruendlich'),
+            text: s.ui(szenen.isEmpty || gespraech ? 'ui.zug.gruendlich' : 'ui.zug.gruendlich_selbst'),
             onChanged: (wert) => setState(() {
               _gruendlich = wert;
               if (!_gruendlich) _gruendlichKarte = null;

@@ -28,7 +28,7 @@
         "handgriff": "nahaufnahme",
         "titel": "Julians Westentasche",
         "auftrag": "Eng und voller Kram.",
-        "grund": "samt",
+        "grund": "jacke",
         "grundfarbe": "3E3348",
         "werkzeuge": ["lupe"],
         "funde": [
@@ -49,7 +49,7 @@
         "handgriff": "nahaufnahme",
         "titel": "Der Kartentisch",
         "auftrag": "Jemand hat mitten im Spiel aufgehört.",
-        "grund": "samt",
+        "grund": "spieltisch",
         "licht": "dunkel",
         "grundfarbe": "1F4A33",
         "funde": [

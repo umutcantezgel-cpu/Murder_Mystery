@@ -1856,6 +1856,10 @@ class LEn extends L {
       'Search thoroughly · +2 to the roll · 2 more night minutes';
 
   @override
+  String get party_zug_gruendlich_selbst =>
+      'Search thoroughly · one free hint or +2 to the roll · 2 more night minutes';
+
+  @override
   String get party_zug_wuerfel => 'The dice';
 
   @override
@@ -1947,6 +1951,10 @@ class LEn extends L {
   @override
   String get party_zug_wahl_bindung =>
       'If the roll goes wrong, you try again here.';
+
+  @override
+  String get party_zug_wahl_selbst =>
+      'Next you try it yourself or let the dice decide.';
 
   @override
   String get logo_stamp => 'Unsolved';
