@@ -41,6 +41,7 @@ import 'scene/party_props.dart';
 import 'scene/prop_painter.dart';
 import 'scene/schatten.dart';
 import 'scene/regie_zeichen.dart';
+import 'scene/ruhestatt.dart';
 import 'scene/schleich_zeichen.dart';
 import 'scene/ding_oeffnung.dart';
 import 'scene/standbild.dart';
@@ -2630,8 +2631,8 @@ class MordakteGame extends Game with KeyboardEvents {
       final r = balkenGrad.clamp(0.0, 1.0);
       final h = frei.height * 0.085 * (1 - (1 - r) * (1 - r));
       const dunkel = Color(0xFF050407);
-      if (size.x < size.y) {
-        // Im Hochformat stehen Überschrift und Text dort: Die Balken laufen weich aus.
+      if (size.x < size.y || size.y - frei.bottom > size.y * 0.25) {
+        // Im Hochformat und während eines Gesprächs stehen Überschrift und Text dort: Die Balken laufen weich aus.
         final oben = frei.top + 2.2 * h, unten = frei.bottom - 2.2 * h;
         Paint verlauf(double von, double nach) => Paint()
           ..shader = Gradient.linear(Offset(0, von), Offset(0, nach), [withAlpha(dunkel, 0.94 * r), withAlpha(dunkel, 0.7 * r), withAlpha(dunkel, 0)], const [0, 0.45, 1]);
@@ -2998,6 +2999,13 @@ class MordakteGame extends Game with KeyboardEvents {
   SzenenKlasse? get _klasse {
     final s = session;
     return s is SzenenKlasse ? s as SzenenKlasse : null;
+  }
+
+  /// Wo ein Toter dieser Szene ruht; `null` in Szenen, die es nicht sagen.
+  Ruhestatt? _ruhestatt(NpcView n) {
+    final s = session;
+    if (n.alive || s is! SzenenFundort) return null;
+    return (s as SzenenFundort).ruhende[n.id];
   }
 
   SzenenRegie? get _vorfuehrung {
@@ -3716,7 +3724,7 @@ class MordakteGame extends Game with KeyboardEvents {
     // Tote NPCs
     final deadIds = <String>{...?cv?.deadNpcs};
     for (final n in w?.npcs ?? const <NpcView>[]) {
-      if (!n.alive) deadIds.add(n.id);
+      if (!n.alive && _ruhestatt(n) == null) deadIds.add(n.id);
     }
     final npcPos = {for (final n in w?.npcs ?? const <NpcView>[]) n.id: n};
     for (final id in deadIds) {
@@ -4143,6 +4151,20 @@ class MordakteGame extends Game with KeyboardEvents {
               hocke: hocke, facing: blick, walk: tr.walk, moveAmt: tat == Taetigkeit.tanz ? math.min(0.28, tr.move) : tr.move, ruhe: ruhe, taetigkeit: tat, taetigkeitsGrad: grad, taetigkeitsZeit: tz, rede: rede, traegt: traegt)));
           if (deutlich < 1) c.restore();
         },
+      ));
+    }
+    // Wer nicht mehr aufsteht. In der Rückblende geht das Opfer noch umher.
+    for (final n in w?.npcs ?? const <NpcView>[]) {
+      final r = _ruhestatt(n);
+      final sus = r == null ? null : s.suspectById[n.id];
+      if (r == null || sus == null || _nebelSicht(r.x, r.y) < 0.02) continue;
+      final (:feld, :tiefe) = RuhestattMaler.lage(scene, r);
+      if (!cull.overlaps(feld)) continue;
+      items.add((
+        tiefe: tiefe,
+        rang: 2,
+        feld: feld,
+        malen: () => RuhestattMaler.male(c, _fig, scene, r, FigureLook.fromLook(sus.look), moebel: (d) => _drawStatic(c, d, scene)),
       ));
     }
     // Detektive

@@ -53,6 +53,20 @@ zum Betrachter, liegt sie im Bild vor der Figur.
 - Bilder: `flutter test --no-pub tool/bild/sitzen_bogen_test.dart`, und wie die Leute in einem Kapitel sitzen:
   `ORT=museum_herbst KAPITEL=geschichte/22 EREIGNIS=<id> UM=38/5 flutter test --no-pub tool/bild/ort_bogen_test.dart`.
 
+## Das Opfer (`lib/game/scene/ruhestatt.dart`)
+
+Wer den Schlag nicht überlebt hat, steht nicht bei den anderen herum. `opfer` in
+`content/welt/<akte>/welt.json` sagt, wo man es fand:
+
+- `lage` ist `liegt` oder `sitzt`, dazu `x` und `y` in Kacheln. Wer sitzt, braucht dort ein Sitzmöbel.
+- `hoehe` hebt eine liegende Person auf ein Sofa oder Bett (in Kachelhöhen).
+- `decke` (Farbe) legt ein Tuch über die liegende Person oder eine Decke über die Knie, `muster`
+  `gaensebluemchen` bestickt sie. `hut` (Farbe) legt einen Hut aufs Knie.
+- `zuerst` nennt den Platz, an dem es saß, bevor man es umbettete. Ihn zeigen die Bilder der Einleitung.
+
+Einleitung, Abend und Kapitel lesen dieselbe Angabe. Fehlt sie, lebt das Opfer. `test/game/fundort_test.dart`
+prüft, dass jeder neue Fall mit einem toten Opfer sie hat.
+
 ## Belauschen und Folgen (`Schleichen`)
 
 Jemand redet, und der Detektiv hört heimlich zu. Oder jemand geht fort, und er

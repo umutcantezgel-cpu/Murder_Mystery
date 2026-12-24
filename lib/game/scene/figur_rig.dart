@@ -54,14 +54,15 @@ class FigurRig {
     SitzTeil teil = SitzTeil.ganz,
     ({double x, double y})? kopf,
     Last? traegt,
+    bool schlaeft = false,
   }) {
     final p = _Pose(a, sx, sy, walk, moveAmt, ruhe, suchen, befragen, handlungsZeit,
-        taetigkeit: taetigkeit, grad: taetigkeitsGrad, tz: taetigkeitsZeit, rede: rede, hocke: hocke, sitzt: sitz != null, traegt: traegt);
+        taetigkeit: taetigkeit, grad: taetigkeitsGrad, tz: taetigkeitsZeit, rede: rede, hocke: hocke, sitzt: sitz != null, traegt: traegt, schlaeft: schlaeft);
     if (sitz != null && !ghost) {
       // Wer sitzt, dreht nur den Kopf.
       final k = kopf == null
           ? p
-          : _Pose(a, kopf.x, kopf.y, 0, 0, ruhe, suchen, befragen, handlungsZeit, taetigkeit: taetigkeit, grad: taetigkeitsGrad, tz: taetigkeitsZeit, rede: rede, sitzt: true);
+          : _Pose(a, kopf.x, kopf.y, 0, 0, ruhe, suchen, befragen, handlungsZeit, taetigkeit: taetigkeit, grad: taetigkeitsGrad, tz: taetigkeitsZeit, rede: rede, sitzt: true, schlaeft: schlaeft);
       return _sitzend(c, p, k, sitz, teil);
     }
 
@@ -240,7 +241,7 @@ enum Frisur { kurz, seitenscheitel, zurueck, locken, lang, zopf, glatze }
 /// Abgeleitete Pose eines Bildes: Drehung, Proportionen, Gang, Ruhe.
 class _Pose {
   _Pose(this.a, double sx, double sy, this.walk, double moveAmt, this.ruhe, this.suchen, this.befragen, this.handlungsZeit,
-      {this.taetigkeit = Taetigkeit.keine, double grad = 0, this.tz = 0, double rede = 0, this.hocke = 0, this.sitzt = false, this.traegt})
+      {this.taetigkeit = Taetigkeit.keine, double grad = 0, this.tz = 0, double rede = 0, this.hocke = 0, this.sitzt = false, this.traegt, bool schlaeft = false})
       : move = moveAmt.clamp(0.0, 1.0),
         grad = (suchen || befragen || moveAmt > 0.3) ? 0.0 : grad.clamp(0.0, 1.0) {
     // Gierwinkel: 0 = zum Betrachter, ±π/2 = seitlich, π = abgewandt.
@@ -308,7 +309,7 @@ class _Pose {
     wiegen = -math.cos(walk) * 0.8 * frontAbs * move;
     // Blinzeln: kurz alle paar Sekunden, je Figur versetzt.
     final takt = ((ruhe == 0 ? handlungsZeit + walk * 0.1 : ruhe) * 0.7 + a.variante % 97 * 0.13) % 4.3;
-    blinzeln = takt < 0.11;
+    blinzeln = schlaeft || takt < 0.11;
   }
 
   final FigurAussehen a;

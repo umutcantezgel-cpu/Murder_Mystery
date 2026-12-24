@@ -166,7 +166,7 @@ class _AufloesungBildschirmState extends State<AufloesungBildschirm> {
             runSpacing: MMass.s8,
             children: [
               Urteilsbalken(text: ende.richtig ? oberflaeche.verdict_stamp_solid : oberflaeche.verdict_stamp_wrong, gut: ende.richtig, groesse: breit ? 30 : 20),
-              Text(s.ui('ui.aufloesung.dank'), style: MRohSchrift.handschrift.copyWith(fontSize: breit ? 26 : 20, color: context.farben.akzent)),
+              Text(s.ui(s.solo ? 'ui.solo.dank' : 'ui.aufloesung.dank'), style: MRohSchrift.handschrift.copyWith(fontSize: breit ? 26 : 20, color: context.farben.akzent)),
             ],
           ),
           const SizedBox(height: MMass.s16),

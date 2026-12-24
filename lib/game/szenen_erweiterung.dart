@@ -145,6 +145,42 @@ typedef SzenenAusgang = ({int nummer, Offset ort, bool person, bool gelungen});
 /// Haltung einer Figur in einer Vorführung.
 enum Koerperhaltung { steht, geduckt, liegt }
 
+/// Optional: Personen, die nicht mehr aufstehen, je Kennung im Renderer. Ein Fall
+/// zeigt sein Opfer dort, wo es gefunden wurde; ansprechen kann man es nicht.
+abstract interface class SzenenFundort {
+  Map<String, Ruhestatt> get ruhende;
+}
+
+/// Wo und wie jemand ruht: in Kachelkoordinaten, liegend oder auf dem Möbel an dieser
+/// Stelle sitzend. [hoehe] hebt eine liegende Person auf ein Möbel (in Kachelhöhen).
+class Ruhestatt {
+  const Ruhestatt(this.x, this.y, {this.hoehe = 0, this.sitzt = false, this.decke, this.blumen = false, this.hut});
+
+  /// Aus `opfer` in `content/welt/<akte>/welt.json`.
+  factory Ruhestatt.ausJson(Map<String, Object?> j) {
+    Color? farbe(Object? hex) => hex == null ? null : Color(0xFF000000 | int.parse((hex as String).substring(1), radix: 16));
+    return Ruhestatt(
+      (j['x'] as num).toDouble(),
+      (j['y'] as num).toDouble(),
+      hoehe: (j['hoehe'] as num?)?.toDouble() ?? 0,
+      sitzt: j['lage'] == 'sitzt',
+      decke: farbe(j['decke']),
+      blumen: j['muster'] == 'gaensebluemchen',
+      hut: farbe(j['hut']),
+    );
+  }
+
+  final double x, y, hoehe;
+  final bool sitzt;
+
+  /// Tuch über der liegenden Person oder Decke über den Knien; mit [blumen] gemustert.
+  final Color? decke;
+  final bool blumen;
+
+  /// Hut auf dem Knie.
+  final Color? hut;
+}
+
 /// Optional: Regie einer Vorführung (Rückblende im Finale). Die Kamera rückt
 /// nach [naehe] heran, Figuren ducken sich oder liegen, wer spricht, trägt
 /// eine Sprechblase, und Knall oder Schlag sind zu sehen. Nur Darstellung.

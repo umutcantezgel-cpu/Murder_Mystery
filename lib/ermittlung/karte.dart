@@ -275,6 +275,14 @@ class ErmittlungsKarte extends WeltSzene implements GefuehrteSzene, SzenenEbenen
         gehend: const {},
       );
 
+  /// Wer in diesem Kapitel nicht mehr lebt, am Platz, den das Kapitel ihm gibt.
+  @override
+  Map<String, Ruhestatt> get ruhende => {
+        for (final p in stand.kapitel.tot)
+          if (stand.personen[p] case final platz?)
+            if (_personPlatz(platz) case (final x, final y)) _kennung(p): ruhestattBei(_kennung(p), x, y),
+      };
+
   @override
   bool get mitKellerFall => false;
 

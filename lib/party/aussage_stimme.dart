@@ -85,19 +85,22 @@ class _AussageStimmeState extends State<AussageStimme> {
       builder: (context, amWort, _) {
         // Liegen mehrere Aussagen auf dem Tisch, warten die übrigen, bis sie an der Reihe sind.
         final wartet = _spricht && _stimme is Erzaehlerstimme && amWort != _stimme;
-        return IconButton(
-          onPressed: _spricht ? _halt : () => unawaited(_sprich()),
-          tooltip: _spricht ? oberflaeche.aussage_halt : oberflaeche.aussage_hoeren,
-          icon: Icon(wartet
-              ? Icons.more_horiz_rounded
-              : _spricht
-                  ? Icons.stop_rounded
-                  : Icons.volume_up_rounded),
-          color: wartet
-              ? MRoh.tinteLeise
-              : _spricht
-                  ? MRoh.stempelRot
-                  : MRoh.tinte,
+        // Die Eingabetaste springt zur ersten Antwort, nicht hierher.
+        return MNebensache(
+          child: IconButton(
+            onPressed: _spricht ? _halt : () => unawaited(_sprich()),
+            tooltip: _spricht ? oberflaeche.aussage_halt : oberflaeche.aussage_hoeren,
+            icon: Icon(wartet
+                ? Icons.more_horiz_rounded
+                : _spricht
+                    ? Icons.stop_rounded
+                    : Icons.volume_up_rounded),
+            color: wartet
+                ? MRoh.tinteLeise
+                : _spricht
+                    ? MRoh.stempelRot
+                    : MRoh.tinte,
+          ),
         );
       },
     );
