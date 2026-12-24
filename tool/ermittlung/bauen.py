@@ -169,8 +169,11 @@ def wert(v):
     return {'ja': True, 'nein': False}[v] if v in ('ja', 'nein') else float(v) if re.fullmatch(r'-?\d*\.\d+', v) else int(v) if re.fullmatch(r'-?\d+', v) else v
 
 
+# Was jemand bei `gebote` mit den Händen machen kann, siehe `lib/handgriffe/gebote_spiel.dart`.
+GESTEN = ('karte', 'nase', 'winken', 'faecher', 'buch', 'strecken', 'niesen', 'finger')
+
 # Wer in `lib/handgriffe/bild/hochzeitsbild.dart` am Tisch sitzt.
-HOCHZEITSGAESTE = ('vater', 'edda', 'siebenhaar', 'oma', 'renate', 'gisbert', 'schorsch', 'kind', 'tante')
+HOCHZEITSGAESTE = ('vater', 'edda', 'vetter', 'oma', 'renate', 'gisbert', 'schorsch', 'kind', 'tante')
 
 # Was `lib/handgriffe/sterne_spiel.dart` am Himmel kennt.
 STERNBILDER = ('wagen', 'kassiopeia', 'schwan', 'leier', 'kepheus', 'kleiner_wagen')
@@ -305,6 +308,19 @@ def handgriff(d, b, felder, kapitel):
                 raise Fehler(f'Zeile {t.nr}: „{t.id}“ sitzt nicht auf dem Bild (nur {", ".join(HOCHZEITSGAESTE)})')
             szene.setdefault('blicke', []).append({'id': t.id, 'name': titel(t)} | ({'text': zusammen(d, zeilen)} if zeilen else {}))
             continue
+        if t.typ == 'gebot':
+            # `gebote`: `+gebot zobel geste=karte preis=450 nebenbei=edda:faecher,milo:winken schauen=renate`, darunter, was der Auktionator danach sagt
+            w = t.werte
+            neben = [dict(zip(('wer', 'geste'), n.split(':'))) for n in liste(w.get('nebenbei', ''))]
+            for g in [w['geste'], *(n['geste'] for n in neben)]:
+                if g not in GESTEN:
+                    raise Fehler(f'Zeile {t.nr}: die Geste „{g}“ gibt es nicht (nur {", ".join(GESTEN)})')
+            szene.setdefault('gebote', []).append({'wer': t.id, 'geste': w['geste'], 'preis': int(w['preis']), 'nebenbei': neben, 'schauen': liste(w.get('schauen', ''))} | ({'text': zusammen(d, zeilen)} if zeilen else {}))
+            continue
+        if t.typ == 'protest':
+            # `gebote`: `+protest edda`, darunter, was jemand sagt, der gar nicht geboten hat. `bild` ist der Rahmen.
+            szene.setdefault('proteste', []).append({'wer': t.id, 'text': zusammen(d, zeilen)})
+            continue
         if t.typ in ('tafel', 'ausgerollt'):
             # `blicke`: `+tafel` mit dem halben Titel und darunter dem Rest, `+ausgerollt` mit dem Gedanken, wenn der Streifen offen liegt
             if t.typ == 'tafel':
@@ -409,6 +425,18 @@ def handgriff(d, b, felder, kapitel):
         if len(loesungen) != 1:
             raise Fehler(f'Zeile {b.nr}: die Sitzordnung hat {"keine" if not loesungen else "mehr als eine"} Lösung')
         szene['loesung'] = loesungen[0]
+    if szene['handgriff'] == 'gebote':
+        szene['leute'] = liste(szene['leute'])
+        da = {*szene['leute'], 'bild'}
+        for g in szene['gebote']:
+            if fremd := {g['wer'], *g['schauen'], *(n['wer'] for n in g['nebenbei'])} - da:
+                raise Fehler(f'Zeile {b.nr}: {", ".join(sorted(fremd))} sitzt nicht im Saal')
+            if g['wer'] in g['schauen'] or any(n['wer'] == g['wer'] for n in g['nebenbei']):
+                raise Fehler(f'Zeile {b.nr}: „{g["wer"]}“ bietet und tut zugleich etwas anderes')
+            if (g['geste'] == 'finger') != (g['wer'] == 'bild'):
+                raise Fehler(f'Zeile {b.nr}: den Finger gibt es nur am Bild')
+        if ohne := da - {p['wer'] for p in szene.get('proteste', [])}:
+            raise Fehler(f'Zeile {b.nr}: `+protest` fehlt für {", ".join(sorted(ohne))}')
     if szene['handgriff'] == 'befragen':
         # Womit die Person zu erzählen anfängt.
         szene['satz'] = szene.pop('ende')

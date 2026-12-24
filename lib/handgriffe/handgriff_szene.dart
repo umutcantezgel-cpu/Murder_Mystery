@@ -10,6 +10,7 @@ import 'dietrich.dart';
 import 'faeden.dart';
 import 'fernrohr.dart';
 import 'funk.dart';
+import 'gebote.dart';
 import 'geraeusche.dart';
 import 'handgriff.dart';
 import 'klavier.dart';
@@ -52,13 +53,13 @@ class HandgriffSzene extends StatelessWidget {
   /// Mit wem man beim Befragen spricht, wenn die Person nicht im Kanon steht.
   final Sprecher? wer;
 
-  /// Name und Aussehen aller, die bei der Tischordnung vorkommen.
+  /// Name und Aussehen aller, die bei der Tischordnung oder den Geboten vorkommen.
   final Sprecher? Function(String id)? leute;
 
   /// Ein früher gemeldeter Zwischenstand, mit dem es weitergeht, und wohin ein
   /// neuer kommt. Das kennen die Aufgaben an der Pinnwand,
   /// das Zahlenschloss, die Scheibe, die Tischordnung, die Karten, das Locken, die Lampen, das Klopfen, die Sterne,
-  /// der Magnet, die Blicke und das Fernrohr.
+  /// der Magnet, die Blicke, die Gebote und das Fernrohr.
   final Object? stand;
   final ValueChanged<Object>? onStand;
 
@@ -94,6 +95,7 @@ class HandgriffSzene extends StatelessWidget {
         HandgriffArt.sterne => Sterne(szene: szene, onFertig: onFertig, onZurueck: zurueck, vorher: stand, onStand: onStand),
         HandgriffArt.magnet => Magnet(szene: szene, onFertig: onFertig, onZurueck: zurueck, vorher: stand, onStand: onStand),
         HandgriffArt.blicke => Blicke(szene: szene, onFertig: onFertig, onZurueck: zurueck, vorher: stand, onStand: onStand),
+        HandgriffArt.gebote => Gebote(szene: szene, onFertig: onFertig, onZurueck: zurueck, leute: leute, vorher: stand, onStand: onStand),
         HandgriffArt.fernrohr => Fernrohr(szene: szene, onFertig: onFertig, onZurueck: zurueck, vorher: stand, onStand: onStand),
         HandgriffArt.stille => Stille(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         _ => Nahaufnahme(szene: szene, onFertig: onFertig, onZurueck: zurueck),

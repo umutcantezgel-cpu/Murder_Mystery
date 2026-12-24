@@ -10024,6 +10024,64 @@ class LEn extends L {
   }
 
   @override
+  String get handgriff_gebote_hilfe =>
+      'A real bidder raises something and looks at the hammer while doing it. Tap that person.';
+
+  @override
+  String get handgriff_gebote_ruf_eins => 'Going once!';
+
+  @override
+  String get handgriff_gebote_ruf_zwei => 'Going twice!';
+
+  @override
+  String get handgriff_gebote_ruf_drei => 'Gone?';
+
+  @override
+  String get handgriff_gebote_niemand =>
+      'That was too quick. Once more from the top.';
+
+  @override
+  String handgriff_gebote_falsch(String name) {
+    return 'That was no bid. $name was doing something else.';
+  }
+
+  @override
+  String get handgriff_gebote_rahmen => 'The frame of the picture';
+
+  @override
+  String get handgriff_gebote_tipp_blick =>
+      'Those in the shade are not looking this way. Watch the eyes while the hand is up.';
+
+  @override
+  String get handgriff_gebote_tipp_bild =>
+      'Nobody in the hall is looking this way. Look where nobody is sitting.';
+
+  @override
+  String handgriff_gebote_stand(int n, int alle) {
+    return '$n of $alle';
+  }
+
+  @override
+  String handgriff_gebote_ansage(String name, String geste, String blick) {
+    String _temp0 = intl.Intl.selectLogic(geste, {
+      'karte': 'raises a card',
+      'nase': 'rubs their nose',
+      'winken': 'waves',
+      'faecher': 'is fanning',
+      'buch': 'raises a book',
+      'strecken': 'stretches',
+      'niesen': 'sneezes',
+      'finger': 'a white finger goes up',
+      'other': 'sits still',
+    });
+    String _temp1 = intl.Intl.selectLogic(blick, {
+      'ja': 'looking at the hammer',
+      'other': 'looking away',
+    });
+    return '$name: $_temp0, $_temp1.';
+  }
+
+  @override
   String get handgriff_magnet_hilfe =>
       'Let the magnet down and pull it up again slowly.';
 

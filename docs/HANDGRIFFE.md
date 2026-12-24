@@ -439,11 +439,29 @@ abgeschnittene Streifen liegt aufgerollt davor. Man zieht ihn auf und schiebt ih
 | --- | --- |
 | `titel`, `auftrag`, `ende`, `id`, `hilfen` | wie oben |
 | `tafel`, `tafel_rest` | der Titel auf der Messingplatte, bis zum Schnitt und danach |
-| `blicke` | wem man folgt: `id` (`vater`, `edda`, `siebenhaar`, `oma`, `renate`, `gisbert`, `schorsch`, `kind`, `tante`), `name` und `text` (was man dazu denkt) |
+| `blicke` | wem man folgt: `id` (`vater`, `edda`, `vetter`, `oma`, `renate`, `gisbert`, `schorsch`, `kind`, `tante`), `name` und `text` (was man dazu denkt) |
 | `rand`, `ausgerollt` | die zweite Aufgabe, und der Gedanke, wenn der Streifen offen liegt |
 
 Im Drehbuch: `+blick edda` mit `# Edda` und dem Gedanken darunter, `+tafel` mit den beiden Hälften
 des Titels, `$ rand: true` und `+ausgerollt`. Gemalt ist das Bild in `lib/handgriffe/bild/hochzeitsbild.dart`.
+
+## `gebote`: wer bietet wirklich
+
+Man steht neben dem Hammer und sieht in den Saal. Alle tun etwas: fächeln, winken, niesen, Karten
+heben. Ein Gebot ist es nur, wenn jemand dabei den Hammer ansieht. Man tippt auf diese Person, der
+Preis auf der Tafel steigt. Rechts steht das Bild von hinten, zwei weiße Handschuhe halten es fest,
+und auch ein Finger kann bieten. Zeitdruck gibt es keinen: Nach „Zum Dritten“ fängt der Ruf von vorn
+an. Wer Bewegung abgeschaltet hat, sieht alle Gesten auf einmal.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `titel`, `auftrag`, `ende`, `id`, `hilfen` | wie oben |
+| `start` | womit es losgeht |
+| `leute` | wer im Saal sitzt, von hinten links nach vorn rechts, am besten acht |
+| `gebote` | der Reihe nach: `wer` (oder `bild`), `geste`, `preis`, `text` (was der Auktionator danach sagt), `nebenbei` (`wer`, `geste`) und `schauen` (sehen nur zu) |
+| `proteste` | `wer`, `text`: was jemand sagt, den man zu Unrecht antippt, auch für `bild` |
+
+Gesten: `karte`, `nase`, `winken`, `faecher`, `buch`, `strecken`, `niesen`, dazu `finger` nur am Bild.
 
 ## `funk`: am Funkgerät suchen und mitschreiben
 

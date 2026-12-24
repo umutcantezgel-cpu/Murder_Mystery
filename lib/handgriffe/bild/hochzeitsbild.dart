@@ -46,7 +46,7 @@ abstract final class Hochzeitsbild {
   static const gaeste = <String, Hochzeitsgast>{
     'vater': Hochzeitsgast(LookDef(coat: '#4b4136', skin: '#e6b696', hair: '#a9a29a', build: 'broad', gender: 'm', clothing: 'Brauner Anzug, helles Hemd', feature: 'Schnurrbart, gescheitelt'), x: 25, auge: 39, neigt: -0.09, iris: Color(0xFF6E7F8C)),
     'edda': Hochzeitsgast(LookDef(coat: '#3f7d58', skin: '#f0cbae', hair: '#7a4a24', outfit: 'dress', gender: 'w', clothing: 'Grünes Kleid', feature: 'langer Zopf, glatt rasiert'), x: 56, auge: 43, neigt: 0.07, iris: Color(0xFF5D7B3E)),
-    'siebenhaar': Hochzeitsgast(LookDef(coat: '#6d6a86', skin: '#ecc6a6', hair: '#2b2220', build: 'slim', gender: 'm', clothing: 'Graublauer Anzug', feature: 'runde Brille, glatt rasiert, lockig'), x: 86, auge: 40.5, neigt: -0.06, iris: Color(0xFF4A3526)),
+    'vetter': Hochzeitsgast(LookDef(coat: '#6d6a86', skin: '#ecc6a6', hair: '#2b2220', build: 'slim', gender: 'm', clothing: 'Graublauer Anzug', feature: 'runde Brille, glatt rasiert, lockig'), x: 86, auge: 40.5, neigt: -0.06, iris: Color(0xFF4A3526)),
     'oma': Hochzeitsgast(LookDef(coat: '#7a5a78', skin: '#e9c3a8', hair: '#d9d4cc', hat: 'bun', build: 'small', outfit: 'dress', gender: 'w', clothing: 'Fliederfarbenes Kleid', feature: 'Brosche, ohne Brille'), x: 113, auge: 46, gross: 43, neigt: 0.1, iris: Color(0xFF7C94A6)),
     'renate': Hochzeitsgast(LookDef(coat: '#f2ece0', skin: '#f3d0b4', hair: '#a8622c', outfit: 'dress', gender: 'w', clothing: 'Weißes Kleid', feature: 'lange Haare'), x: 150, auge: 43, neigt: 0.05, iris: Color(0xFF3F6E8C)),
     'gisbert': Hochzeitsgast(LookDef(coat: '#26262e', skin: '#ecc4a2', hair: '#4a3020', build: 'tall', gender: 'm', clothing: 'Schwarzer Anzug, weißes Hemd, Fliege', feature: 'Einstecktuch, glatt rasiert, gescheitelt'), x: 180, auge: 40, nach: 'renate', neigt: -0.07, iris: Color(0xFF50602F), links: true),
@@ -71,7 +71,7 @@ abstract final class Hochzeitsbild {
     _girlande(s);
     _tor(s);
     _stuhl(s);
-    for (final id in const ['vater', 'siebenhaar', 'schorsch', 'edda', 'oma', 'gisbert', 'tante', 'renate', 'kind']) {
+    for (final id in const ['vater', 'vetter', 'schorsch', 'edda', 'oma', 'gisbert', 'tante', 'renate', 'kind']) {
       _gast(c, gaeste[id]!, winkel(id));
     }
     _ansgar(s);

@@ -10062,6 +10062,64 @@ class LDe extends L {
   }
 
   @override
+  String get handgriff_gebote_hilfe =>
+      'Wer bietet, hebt etwas und schaut dabei den Hammer an. Tipp auf diese Person.';
+
+  @override
+  String get handgriff_gebote_ruf_eins => 'Zum Ersten!';
+
+  @override
+  String get handgriff_gebote_ruf_zwei => 'Zum Zweiten!';
+
+  @override
+  String get handgriff_gebote_ruf_drei => 'Zum Dritten?';
+
+  @override
+  String get handgriff_gebote_niemand =>
+      'Das ging zu schnell. Noch einmal von vorn.';
+
+  @override
+  String handgriff_gebote_falsch(String name) {
+    return 'Das war kein Gebot. $name hat etwas anderes gemacht.';
+  }
+
+  @override
+  String get handgriff_gebote_rahmen => 'Der Rahmen des Bildes';
+
+  @override
+  String get handgriff_gebote_tipp_blick =>
+      'Wer im Schatten sitzt, schaut nicht her. Achte auf die Augen, während die Hand oben ist.';
+
+  @override
+  String get handgriff_gebote_tipp_bild =>
+      'Im Saal schaut niemand her. Sieh dich dort um, wo keiner sitzt.';
+
+  @override
+  String handgriff_gebote_stand(int n, int alle) {
+    return '$n von $alle';
+  }
+
+  @override
+  String handgriff_gebote_ansage(String name, String geste, String blick) {
+    String _temp0 = intl.Intl.selectLogic(geste, {
+      'karte': 'hebt eine Karte',
+      'nase': 'reibt sich die Nase',
+      'winken': 'winkt',
+      'faecher': 'fächelt',
+      'buch': 'hebt ein Buch',
+      'strecken': 'streckt sich',
+      'niesen': 'niest',
+      'finger': 'ein weißer Finger hebt sich',
+      'other': 'sitzt still',
+    });
+    String _temp1 = intl.Intl.selectLogic(blick, {
+      'ja': 'Blick zum Hammer',
+      'other': 'Blick zur Seite',
+    });
+    return '$name: $_temp0, $_temp1.';
+  }
+
+  @override
   String get handgriff_magnet_hilfe =>
       'Lass den Magneten hinunter und zieh langsam wieder hoch.';
 
