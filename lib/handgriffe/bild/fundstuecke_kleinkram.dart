@@ -67,6 +67,29 @@ final Map<String, Fundstueck> _kleinkram = {
       s.c.restore();
     }
   }),
+  'zahlenschloss': Fundstueck(8, 10.4, (s) {
+    final f = s.wahl(_messing);
+    final buegel = Path()..moveTo(-2.3, 0)..lineTo(-2.3, -2.4)..arcToPoint(const Offset(2.3, -2.4), radius: const Radius.circular(2.3))..lineTo(2.3, 0);
+    s
+      ..linie(buegel.shift(const Offset(0.25, 0.3)), const Color(0x55000000), 1.1)
+      ..linie(buegel, const Color(0xFF6F767E), 1.05)
+      ..linie(buegel.shift(const Offset(-0.12, -0.14)), const Color(0xFFDDE2E6), 0.34)
+      ..metall(Path()..addRRect(RRect.fromLTRBR(-3.9, -0.4, 3.9, 5.1, const Radius.circular(0.8))), f, h: 0.4)
+      ..linie(Path()..addRRect(RRect.fromLTRBR(-3.5, 0, 3.5, 4.7, const Radius.circular(0.5))), ton(f, -0.4), 0.1);
+    // Vier Rädchen, auf jedem eine Ziffer aus geraden Strichen.
+    const ziffern = [
+      [Offset(-0.4, -0.7), Offset(0.4, -0.7), Offset(-0.1, 0.8)],
+      [Offset(-0.1, -0.5), Offset(0.15, -0.8), Offset(0.15, 0.8)],
+      [Offset(0.25, 0.8), Offset(0.25, -0.8), Offset(-0.45, 0.25), Offset(0.45, 0.25)],
+      [Offset(-0.4, -0.7), Offset(0.4, -0.7), Offset(0, -0.05), Offset(0.4, 0.35), Offset(0.1, 0.8), Offset(-0.4, 0.7)],
+    ];
+    for (final (i, z) in ziffern.indexed) {
+      final m = Offset(-2.4 + 1.6 * i, 2.35);
+      s
+        ..koerper(Path()..addRRect(RRect.fromRectAndRadius(Rect.fromCenter(center: m, width: 1.36, height: 3.3), const Radius.circular(0.25))), const Color(0xFF2B2A2E), h: 0, kante: 0.12, glanz: 0.5)
+        ..linie(Path()..addPolygon([for (final p in z) p + m], false), _weiss, 0.24);
+    }
+  }),
   'muenze': Fundstueck(3.6, 3.6, (s) {
     final f = s.wahl(_silber);
     s.metall(kreisPfad(Offset.zero, 1.8), f, h: 0.25);

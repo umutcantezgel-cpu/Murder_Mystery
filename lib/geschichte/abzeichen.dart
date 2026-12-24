@@ -48,7 +48,9 @@ enum Abzeichen {
   lichter(Icons.nightlight_round),
   reihum(Icons.theater_comedy_rounded),
   gaeste(Icons.menu_book_rounded),
-  wunschlos(Icons.chair_rounded);
+  wunschlos(Icons.chair_rounded),
+  stempler(Icons.approval_rounded),
+  tablett(Icons.extension_rounded);
 
   const Abzeichen(this.zeichen);
 
@@ -84,6 +86,8 @@ enum Abzeichen {
         reihum => l.abzeichen_reihum,
         gaeste => l.abzeichen_gaeste,
         wunschlos => l.abzeichen_wunschlos,
+        stempler => l.abzeichen_stempler,
+        tablett => l.abzeichen_tablett,
       };
 
   String text(L l) => switch (this) {
@@ -113,6 +117,8 @@ enum Abzeichen {
         reihum => l.abzeichen_reihum_text,
         gaeste => l.abzeichen_gaeste_text,
         wunschlos => l.abzeichen_wunschlos_text,
+        stempler => l.abzeichen_stempler_text,
+        tablett => l.abzeichen_tablett_text,
       };
 }
 
@@ -156,6 +162,8 @@ Map<Abzeichen, ({int da, int von})> abzeichenStand(MetaStore m, {required List<S
         Abzeichen.lichter => m.geschichteGetan(a.tat) ? (da: 7, von: 7) : zahl(Nachtkalender.serie(m.naechte), 7),
         Abzeichen.gaeste => zahl((m.buero['besucht'] as Map?)?.length ?? 0, 25),
         Abzeichen.wunschlos => zahl((m.buero['wuensche'] as List?)?.length ?? 0, 12),
+        Abzeichen.stempler => zahl(m.kabinett.stempel.values.where((g) => g == 3).length, 50),
+        Abzeichen.tablett => zahl(m.kabinett.tageFertig, 10),
         _ => tat(a),
       },
   };

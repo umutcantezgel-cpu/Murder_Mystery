@@ -11367,4 +11367,238 @@ class LDe extends L {
 
   @override
   String get buero_boden_snow => 'Schnee';
+
+  @override
+  String get kab_titel => 'Rätselkabinett';
+
+  @override
+  String get kab_unter =>
+      'Ein alter Schrank mit vielen Schubladen. In jeder liegt etwas, das man mit den Händen löst.';
+
+  @override
+  String get kab_marke => 'Knobeln';
+
+  @override
+  String kab_stand(int n, int m) {
+    return '$n von $m Rätseln der Geschichte gestempelt';
+  }
+
+  @override
+  String get kab_tag_titel => 'Runde des Tages';
+
+  @override
+  String get kab_tag_text =>
+      'Fünf Aufgaben, für alle dieselben. Montags leicht, sonntags knifflig.';
+
+  @override
+  String get kab_tag_fertig =>
+      'Für heute geschafft. Um Mitternacht liegen fünf neue auf dem Tablett.';
+
+  @override
+  String get kab_tag_los => 'Runde beginnen';
+
+  @override
+  String kab_tag_weiter(int n) {
+    return 'Weiter mit Aufgabe $n';
+  }
+
+  @override
+  String kab_tag_serie(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Tage',
+      one: '1 Tag',
+    );
+    return '$_temp0 in Folge';
+  }
+
+  @override
+  String kab_tag_nr(int n, int m) {
+    return 'Aufgabe $n von $m';
+  }
+
+  @override
+  String get kab_tag_ende => 'Runde geschafft';
+
+  @override
+  String get kab_tag_sauber =>
+      'Alle fünf ohne einen einzigen Tipp. Davon erzählt man sich im Treppenhaus.';
+
+  @override
+  String get kab_tag_gut =>
+      'Fünf Aufgaben, fünf Stempel. Morgen liegen neue bereit.';
+
+  @override
+  String get kab_tag_teilen => 'Ergebnis verschicken';
+
+  @override
+  String kab_tag_teilen_text(String datum, String stempel, String zeit) {
+    return 'Mordakte, die Knobelrunde vom $datum: $stempel in $zeit. Schaffst du sie auch?';
+  }
+
+  @override
+  String kab_zeit(String zeit) {
+    return 'Zeit $zeit';
+  }
+
+  @override
+  String get kab_frisch => 'Frische Aufgabe';
+
+  @override
+  String get kab_frisch_text =>
+      'Jedes Mal eine neue. Wer eine Stufe löst, darf an die nächste.';
+
+  @override
+  String kab_stufe(int n) {
+    return 'Stufe $n';
+  }
+
+  @override
+  String kab_stufe_zu(int n) {
+    return 'Stufe $n, noch verschlossen';
+  }
+
+  @override
+  String get kab_geschichte => 'Aus der Geschichte';
+
+  @override
+  String kab_verschlossen(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other:
+          '$n Karten sind noch verschlossen. Sie kommen mit späteren Kapiteln.',
+      one: 'Eine Karte ist noch verschlossen. Sie kommt mit einem späteren Kapitel.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get kab_alle_da => 'Alle Karten dieser Schublade liegen offen.';
+
+  @override
+  String kab_fach_stand(int n, int m) {
+    return '$n von $m';
+  }
+
+  @override
+  String get kab_fach_neu => 'immer neu';
+
+  @override
+  String kab_geloest_mal(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n frische Aufgaben gelöst',
+      one: '1 frische Aufgabe gelöst',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get kab_rang_0 => 'Neuling';
+
+  @override
+  String get kab_rang_1 => 'Lehrling';
+
+  @override
+  String get kab_rang_2 => 'Geselle';
+
+  @override
+  String get kab_rang_3 => 'Meister';
+
+  @override
+  String kab_rang_neu(String rang) {
+    return 'Neuer Rang in dieser Schublade: $rang';
+  }
+
+  @override
+  String get kab_sauber => 'Ohne Hilfe';
+
+  @override
+  String get kab_gut => 'Gelöst';
+
+  @override
+  String get kab_hilfe => 'Mit Hilfe';
+
+  @override
+  String get kab_ungestempelt => 'noch ohne Stempel';
+
+  @override
+  String get kab_noch_einmal => 'Noch einmal';
+
+  @override
+  String get kab_naechste => 'Nächste Aufgabe';
+
+  @override
+  String get kab_stempel_besser =>
+      'Löse sie ohne Tipp und ohne Fehler, dann wird der Stempel golden.';
+
+  @override
+  String get kab_verschicken => 'Diese Aufgabe verschicken';
+
+  @override
+  String kab_verschicken_text(String titel) {
+    return 'Mordakte, eine Aufgabe aus dem Rätselkabinett: „$titel“. Kommst du ohne Tipp aus?';
+  }
+
+  @override
+  String get kab_kopiert => 'Kopiert. Du kannst es jetzt einfügen.';
+
+  @override
+  String get kab_zur_lade => 'Zur Schublade';
+
+  @override
+  String get kab_zum_schrank => 'Zum Schrank';
+
+  @override
+  String get kab_ueberraschung => 'Überrasch mich';
+
+  @override
+  String get kab_ueberraschung_text =>
+      'Irgendetwas, das du lange nicht hattest';
+
+  @override
+  String get kab_kaputt =>
+      'Diese Aufgabe gibt es nicht. Vielleicht fehlt am Ende der Adresse etwas.';
+
+  @override
+  String get kab_stimmt => 'Stimmt.';
+
+  @override
+  String get kab_alle => 'Schrank öffnen';
+
+  @override
+  String kab_plakat_stand(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Runden geschafft',
+      one: '1 Runde geschafft',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get buero_zu_kabinett => 'Rätselkabinett öffnen';
+
+  @override
+  String get abzeichen_stempler => 'Gut gestempelt';
+
+  @override
+  String get abzeichen_stempler_text =>
+      'Löse fünfzig Rätsel der Geschichte im Kabinett oder im Kapitel ohne Hilfe.';
+
+  @override
+  String get abzeichen_tablett => 'Leeres Tablett';
+
+  @override
+  String get abzeichen_tablett_text =>
+      'Schaffe zehn Runden des Tages im Rätselkabinett.';
+
+  @override
+  String kab_mehr(int n) {
+    return 'Weitere Karten ($n)';
+  }
 }
