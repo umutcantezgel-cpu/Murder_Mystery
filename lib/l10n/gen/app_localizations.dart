@@ -20891,6 +20891,156 @@ abstract class L {
   /// **'Sende alle zehn Folgen von „Auf Sendung“.'**
   String get abzeichen_sendeschluss_text;
 
+  /// No description provided for @send_leute.
+  ///
+  /// In de, this message translates to:
+  /// **'Wer steht am Tisch?'**
+  String get send_leute;
+
+  /// No description provided for @send_leute_zahl.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =1{Eine Person} other{{n} Leute}}'**
+  String send_leute_zahl(int n);
+
+  /// No description provided for @send_leute_allein.
+  ///
+  /// In de, this message translates to:
+  /// **'Du hast den ganzen Tisch für dich.'**
+  String get send_leute_allein;
+
+  /// No description provided for @send_leute_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Jeder bekommt eigene Dinge und eine Farbe. Im Manuskript steht, wer dran ist.'**
+  String get send_leute_text;
+
+  /// No description provided for @send_geraete.
+  ///
+  /// In de, this message translates to:
+  /// **'Jeder am eigenen Gerät'**
+  String get send_geraete;
+
+  /// No description provided for @send_geraete_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Jedes Handy wird ein Stück vom Geräuschtisch. Im selben Zimmer oder jeder bei sich zu Hause.'**
+  String get send_geraete_text;
+
+  /// No description provided for @send_blau.
+  ///
+  /// In de, this message translates to:
+  /// **'Blau'**
+  String get send_blau;
+
+  /// No description provided for @send_gelb.
+  ///
+  /// In de, this message translates to:
+  /// **'Gelb'**
+  String get send_gelb;
+
+  /// No description provided for @send_gruen.
+  ///
+  /// In de, this message translates to:
+  /// **'Grün'**
+  String get send_gruen;
+
+  /// No description provided for @send_rosa.
+  ///
+  /// In de, this message translates to:
+  /// **'Rosa'**
+  String get send_rosa;
+
+  /// No description provided for @send_plan_titel.
+  ///
+  /// In de, this message translates to:
+  /// **'Wer macht was?'**
+  String get send_plan_titel;
+
+  /// No description provided for @send_plan_text.
+  ///
+  /// In de, this message translates to:
+  /// **'So liegt der Tisch heute. Geht jemand mitten in der Sendung, springt das Studio ein.'**
+  String get send_plan_text;
+
+  /// No description provided for @send_plan_fern.
+  ///
+  /// In de, this message translates to:
+  /// **'Wir sitzen nicht im selben Zimmer'**
+  String get send_plan_fern;
+
+  /// No description provided for @send_plan_fern_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Jedes Gerät spielt die ganze Sendung. Am besten telefoniert ihr nebenbei.'**
+  String get send_plan_fern_text;
+
+  /// No description provided for @send_plan_nah_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Nur dieses Gerät macht Ton. Stell es laut und in die Mitte.'**
+  String get send_plan_nah_text;
+
+  /// No description provided for @send_plan_ich.
+  ///
+  /// In de, this message translates to:
+  /// **'Ich mache auch Geräusche'**
+  String get send_plan_ich;
+
+  /// No description provided for @send_plan_ich_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Sonst ist dieses Gerät nur das Studio, etwa am Fernseher.'**
+  String get send_plan_ich_text;
+
+  /// No description provided for @send_plan_deins.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} schaltet gleich das rote Licht ein. Das hier ist dein Teil vom Tisch, probier ihn aus.'**
+  String send_plan_deins(String name);
+
+  /// No description provided for @send_plan_zu.
+  ///
+  /// In de, this message translates to:
+  /// **'Du hast diesmal nichts am Tisch. Hör zu und rate mit, wer es war.'**
+  String get send_plan_zu;
+
+  /// No description provided for @gemeinsam_warte_studio.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} teilt gerade den Tisch auf.'**
+  String gemeinsam_warte_studio(String name);
+
+  /// No description provided for @send_wahl_runde.
+  ///
+  /// In de, this message translates to:
+  /// **'Beratet euch. Wen du antippst, der steht im Schluss.'**
+  String get send_wahl_runde;
+
+  /// No description provided for @send_wahl_gast.
+  ///
+  /// In de, this message translates to:
+  /// **'Tipp an, wen du verdächtigst. Die anderen sehen es, und das Studio entscheidet.'**
+  String get send_wahl_gast;
+
+  /// No description provided for @send_punktgenau.
+  ///
+  /// In de, this message translates to:
+  /// **'{gut} von {von} auf den Punkt.'**
+  String send_punktgenau(int gut, int von);
+
+  /// No description provided for @send_daneben.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =1{Einmal danebengegriffen.} other{{n}-mal danebengegriffen.}}'**
+  String send_daneben(int n);
+
+  /// No description provided for @send_runde_unter.
+  ///
+  /// In de, this message translates to:
+  /// **'Folge {nr}. Alle machen zusammen die Geräusche.'**
+  String send_runde_unter(int nr);
+
   /// No description provided for @send_uebung.
   ///
   /// In de, this message translates to:

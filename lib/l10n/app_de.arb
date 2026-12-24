@@ -10382,6 +10382,76 @@
   "abzeichen_mikrofon_text": "Sende drei Folgen, in denen jeder Einsatz auf den Punkt kommt.",
   "abzeichen_sendeschluss": "Und der Nebel lichtet sich",
   "abzeichen_sendeschluss_text": "Sende alle zehn Folgen von „Auf Sendung“.",
+  "send_leute": "Wer steht am Tisch?",
+  "send_leute_zahl": "{n, plural, =1{Eine Person} other{{n} Leute}}",
+  "@send_leute_zahl": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "send_leute_allein": "Du hast den ganzen Tisch für dich.",
+  "send_leute_text": "Jeder bekommt eigene Dinge und eine Farbe. Im Manuskript steht, wer dran ist.",
+  "send_geraete": "Jeder am eigenen Gerät",
+  "send_geraete_text": "Jedes Handy wird ein Stück vom Geräuschtisch. Im selben Zimmer oder jeder bei sich zu Hause.",
+  "send_blau": "Blau",
+  "send_gelb": "Gelb",
+  "send_gruen": "Grün",
+  "send_rosa": "Rosa",
+  "send_plan_titel": "Wer macht was?",
+  "send_plan_text": "So liegt der Tisch heute. Geht jemand mitten in der Sendung, springt das Studio ein.",
+  "send_plan_fern": "Wir sitzen nicht im selben Zimmer",
+  "send_plan_fern_text": "Jedes Gerät spielt die ganze Sendung. Am besten telefoniert ihr nebenbei.",
+  "send_plan_nah_text": "Nur dieses Gerät macht Ton. Stell es laut und in die Mitte.",
+  "send_plan_ich": "Ich mache auch Geräusche",
+  "send_plan_ich_text": "Sonst ist dieses Gerät nur das Studio, etwa am Fernseher.",
+  "send_plan_deins": "{name} schaltet gleich das rote Licht ein. Das hier ist dein Teil vom Tisch, probier ihn aus.",
+  "@send_plan_deins": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "send_plan_zu": "Du hast diesmal nichts am Tisch. Hör zu und rate mit, wer es war.",
+  "gemeinsam_warte_studio": "{name} teilt gerade den Tisch auf.",
+  "@gemeinsam_warte_studio": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "send_wahl_runde": "Beratet euch. Wen du antippst, der steht im Schluss.",
+  "send_wahl_gast": "Tipp an, wen du verdächtigst. Die anderen sehen es, und das Studio entscheidet.",
+  "send_punktgenau": "{gut} von {von} auf den Punkt.",
+  "@send_punktgenau": {
+    "placeholders": {
+      "gut": {
+        "type": "int"
+      },
+      "von": {
+        "type": "int"
+      }
+    }
+  },
+  "send_daneben": "{n, plural, =1{Einmal danebengegriffen.} other{{n}-mal danebengegriffen.}}",
+  "@send_daneben": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "send_runde_unter": "Folge {nr}. Alle machen zusammen die Geräusche.",
+  "@send_runde_unter": {
+    "placeholders": {
+      "nr": {
+        "type": "int"
+      }
+    }
+  },
   "send_uebung": "Fingerübung",
   "send_uebung_text": "Ferdl liest alte Zettel vor, und am Tisch muss es sofort klingen. Es wird immer schneller, und es kommt immer mehr auf den Tisch. Drei Tassen Kaffee, dann ist Schluss.",
   "send_uebung_los": "Los",

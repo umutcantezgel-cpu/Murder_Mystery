@@ -78,7 +78,7 @@ abstract final class Dinge {
 
 /// Der Tisch: Was man anfasst, klingt sofort. Er weiß nichts vom Manuskript und meldet nur, was geschah.
 class Tisch {
-  Tisch(this.dinge, {required this.jetzt}) {
+  Tisch(this.dinge, {required this.jetzt, this.stumm = false}) {
     for (final d in dinge) {
       kraft[d] = ValueNotifier(0);
       griffe[d] = ValueNotifier(0);
@@ -91,6 +91,12 @@ class Tisch {
   final int Function() jetzt;
 
   void Function(Griff)? melde;
+
+  /// Der Tisch steht bei jemand anderem im Zimmer: Hier rührt sich nur das Bild.
+  final bool stumm;
+
+  /// Hört jede Hand mit, für die Geräte der anderen: 0 hinunter, 1 hinauf, 2 still, 3 geklopft, 4 gezogen auf `y`.
+  void Function(String id, int was, double y)? zeuge;
 
   /// Schreibt mit, was klingt, für den Mitschnitt.
   void Function(void Function())? schreibe;
@@ -111,7 +117,7 @@ class Tisch {
   static const laeuftAus = 7.5;
   static const _halten = 340;
 
-  Future<void> laden() => Klang.instanz.bandLaden([for (final d in dinge) ...Dinge.dateien(d), 'eigen_kicher1', 'eigen_kicher2', 'tisch_licht', 'tisch_tasche']);
+  Future<void> laden() async => stumm ? null : Klang.instanz.bandLaden([for (final d in dinge) ...Dinge.dateien(d), 'eigen_kicher1', 'eigen_kicher2', 'tisch_licht', 'tisch_tasche']);
 
   bool laeuft(String id) => (kraft[id]?.value ?? 0) > 0.02;
 
@@ -119,6 +125,7 @@ class Tisch {
   double lage(String id) => dinge.length < 2 ? 0 : 0.7 * (2 * dinge.indexOf(id) / (dinge.length - 1) - 1);
 
   void _spiel(void Function() was) {
+    if (stumm) return;
     was();
     schreibe?.call(was);
   }
@@ -129,9 +136,10 @@ class Tisch {
     if (k == null || _unten.containsKey(id)) return;
     _unten[id] = jetzt();
     griffe[id]!.value++;
+    zeuge?.call(id, 0, 0);
     switch (Dinge.art(id)) {
       case Dingart.tipp:
-        klopf(id);
+        _klopf(id);
         melde?.call((ding: id, art: Griffart.griff, ms: jetzt()));
       case Dingart.lauf:
         k.value = math.min(1, math.max(0.35, k.value + 0.45));
@@ -147,9 +155,14 @@ class Tisch {
   }
 
   /// Ein einzelner Klang, ohne dass es als Griff zählt.
-  void klopf(String id, {double laut = 1}) {
+  void klopf(String id) {
+    zeuge?.call(id, 3, 0);
+    _klopf(id);
+  }
+
+  void _klopf(String id) {
     final d = Dinge.dateien(id), n = _fassung[id] = ((_fassung[id] ?? -1) + 1) % d.length, l = lage(id);
-    _spiel(() => Klang.instanz.bandKlang(d[n], laut: laut * Dinge.laut(id), lage: l));
+    _spiel(() => Klang.instanz.bandKlang(d[n], laut: Dinge.laut(id), lage: l));
     fuehle('knopf');
   }
 
@@ -157,6 +170,7 @@ class Tisch {
   void auf(String id) {
     final ab = _unten.remove(id);
     if (ab == null) return;
+    zeuge?.call(id, 1, 0);
     if (Dinge.art(id) == Dingart.druck) {
       kraft[id]!.value = 0;
       _stelle();
@@ -167,6 +181,7 @@ class Tisch {
   /// Die Hand wandert, solange sie drückt: Bei der Säge ist oben hoch. [y] in Dinghöhen.
   void zieh(String id, double y) {
     if (!_unten.containsKey(id) || id != 'saege') return;
+    zeuge?.call(id, 4, y);
     _hoehe = math.pow(2, (-y).clamp(-0.6, 0.8)).toDouble();
     _stelle();
   }
@@ -178,18 +193,23 @@ class Tisch {
     if (Dinge.art(id) == Dingart.druck) {
       Timer(Duration(milliseconds: ms), () => auf(id));
     } else {
-      _unten.remove(id);
+      auf(id);
     }
   }
 
   void still(String id) {
     if (!laeuft(id)) return;
+    zeuge?.call(id, 2, 0);
     kraft[id]!.value = 0;
     _stelle();
     melde?.call((ding: id, art: Griffart.still, ms: jetzt()));
   }
 
+  /// Wie oft der ganze Tisch schon zur Ruhe kam; an anderen Geräten soll es genauso oft geschehen.
+  int ruhe = 0;
+
   void allesStill() {
+    ruhe++;
     _unten.clear();
     for (final k in kraft.values) {
       k.value = 0;
@@ -252,8 +272,9 @@ class Tisch {
   void dispose({bool klang = true}) {
     melde = null;
     schreibe = null;
+    zeuge = null;
     allesStill();
-    if (klang) Klang.instanz.bandWeg();
+    if (klang && !stumm) Klang.instanz.bandWeg();
     for (final n in [...kraft.values, ...griffe.values]) {
       n.dispose();
     }

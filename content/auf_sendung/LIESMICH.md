@@ -34,6 +34,10 @@ In `> frage`: `frage …`, `wer Kennung | … | …`, `richtig Kennung`.
 - Wer es war, muss allein aus dem folgen, was am Tisch zu hören war (oder nicht).
 - Nach jeder Textänderung neu aufnehmen: `werkstatt/stimme.py sendung <repo> <arbeit>`, dann sprechen, prüfen, `baender`.
 
+## Zu mehreren
+
+`lib/auf_sendung/runde.dart` teilt den Tisch auf (`Sitzplan`), jede Folge ein wenig anders. An einem Gerät tragen die Dinge Farbe und Zeichen. An eigenen Geräten führt eines Regie (`Studioleitung`) und schickt nach jeder Änderung den ganzen Stand; die anderen (`Nebenstelle`) zeigen ihn und melden ihre Griffe. Geht eine Nachricht verloren, holt die nächste alles nach. Im selben Zimmer klingt nur das Studio, sonst jedes Gerät. Der Weg dahin ist die Runde aus `lib/ermittlung/gemeinsam`. Neue Folgen brauchen nichts weiter, aber genug Einsätze: Zu viert muss jeder mindestens zwei haben, `runde_test.dart` zählt nach.
+
 ## Was dahintersteckt
 
 Poldis Hand war nie verbrannt. Dreißig Jahre stand er am Tisch, wenn das Licht rot war, und Leni saß neben der Tür. Jetzt sitzt er neben ihr. Jede Woche verschwindet die letzte Seite des Manuskripts: Leni nimmt sie mit, ohne sie zu lesen. „Solange ich es nicht weiß, geht es weiter.“ Sie stirbt im März 1959. In Folge zehn lacht niemand mehr, auch nicht, wenn etwas danebengeht. Ihr zweites Lachen aus Folge neun liegt auf Ferdls Band; wohin es kommt, erzählt der Ohrenzeuge.

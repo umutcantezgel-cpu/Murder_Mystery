@@ -23,7 +23,7 @@ void main() {
     unawaited(r.beginne());
     for (var i = 0; i < 60 * 1000 && r.akt != Akt.fertig; i++) {
       await t.pump(const Duration(milliseconds: 60));
-      if (r.bereit && r.akt == Akt.vor) unawaited(r.aufSendung());
+      if (r.bereit && r.akt == Akt.vor) r.aufSendung();
       if (r.akt == Akt.frage) r.waehle(wer ?? f.richtig);
       hand.schritt();
     }

@@ -12906,6 +12906,114 @@ class LEn extends L {
       'Air all ten episodes of On the Air.';
 
   @override
+  String get send_leute => 'Who’s at the table?';
+
+  @override
+  String send_leute_zahl(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n people',
+      one: 'One person',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get send_leute_allein => 'You have the whole table to yourself.';
+
+  @override
+  String get send_leute_text =>
+      'Everyone gets their own things and a colour. The script shows whose turn it is.';
+
+  @override
+  String get send_geraete => 'Everyone on their own device';
+
+  @override
+  String get send_geraete_text =>
+      'Every phone becomes part of the sound table. In the same room, or everyone at home.';
+
+  @override
+  String get send_blau => 'Blue';
+
+  @override
+  String get send_gelb => 'Yellow';
+
+  @override
+  String get send_gruen => 'Green';
+
+  @override
+  String get send_rosa => 'Pink';
+
+  @override
+  String get send_plan_titel => 'Who does what?';
+
+  @override
+  String get send_plan_text =>
+      'This is today’s table. If someone leaves in the middle of the show, the studio steps in.';
+
+  @override
+  String get send_plan_fern => 'We’re not in the same room';
+
+  @override
+  String get send_plan_fern_text =>
+      'Every device plays the whole show. It’s best to be on a call at the same time.';
+
+  @override
+  String get send_plan_nah_text =>
+      'Only this device makes any sound. Turn it up and put it in the middle.';
+
+  @override
+  String get send_plan_ich => 'I’m making sounds too';
+
+  @override
+  String get send_plan_ich_text =>
+      'Otherwise this device is just the studio, on a TV for example.';
+
+  @override
+  String send_plan_deins(String name) {
+    return '$name is about to turn on the red light. This is your part of the table, try it out.';
+  }
+
+  @override
+  String get send_plan_zu =>
+      'You have nothing on the table this time. Listen, and help work out who did it.';
+
+  @override
+  String gemeinsam_warte_studio(String name) {
+    return '$name is dividing up the table.';
+  }
+
+  @override
+  String get send_wahl_runde =>
+      'Talk it over. Whoever you tap goes into the ending.';
+
+  @override
+  String get send_wahl_gast =>
+      'Tap the person you suspect. The others will see it, and the studio decides.';
+
+  @override
+  String send_punktgenau(int gut, int von) {
+    return '$gut out of $von right on cue.';
+  }
+
+  @override
+  String send_daneben(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Grabbed the wrong thing $n times.',
+      one: 'Grabbed the wrong thing once.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String send_runde_unter(int nr) {
+    return 'Episode $nr. Everyone makes the sounds together.';
+  }
+
+  @override
   String get send_uebung => 'Finger Exercise';
 
   @override

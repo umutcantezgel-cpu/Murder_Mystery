@@ -5,13 +5,16 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
+import '../app/router.dart';
 import '../ermittlung/bausteine.dart' show ZuKnopf;
 import '../klang/klang.dart';
 import '../l10n/lookup.dart';
 import '../meta/meta_store.dart';
 import '../puppenhaus/knobel_seite.dart' show Sterne;
 import '../stil/stil.dart';
+import 'bausteine.dart';
 import 'ding_bild.dart';
+import 'runde.dart';
 import 'sendung_seite.dart';
 import 'stueck.dart';
 import 'uebung.dart';
@@ -34,6 +37,9 @@ class _AufSendungSeiteState extends State<AufSendungSeite> {
   Zettel? _zettel;
   int? _offen;
   bool _uebt = false;
+
+  /// Wie viele an diesem Gerät am Tisch stehen.
+  int _leute = 1;
 
   @override
   void initState() {
@@ -73,12 +79,19 @@ class _AufSendungSeiteState extends State<AufSendungSeite> {
         programm: p,
         folge: p.folgen[i],
         geduld: context.read<MetaStore>().sendungGeduldig,
+        plan: _leute == 1 ? null : _plan(context, p.folgen[i]),
         onWeiter: i + 1 < p.folgen.length ? () => _oeffne(i + 1) : null,
         onZu: () => setState(() => _offen = null),
       );
     }
     if (_uebt) return UebungSeite(programm: p, zettel: _zettel!, onZu: () => setState(() => _uebt = false));
     return _uebersicht(context, p);
+  }
+
+  /// Jede Woche rückt man einen Platz weiter.
+  Sitzplan _plan(BuildContext context, Folge f) {
+    final l = L.of(context), namen = [l.send_blau, l.send_gelb, l.send_gruen, l.send_rosa];
+    return Sitzplan.fuer(f, [for (var i = 0; i < _leute; i++) (id: '$i', name: namen[i])], ab: f.nr - 1);
   }
 
   Widget _uebersicht(BuildContext context, Programm p) {
@@ -95,7 +108,7 @@ class _AufSendungSeiteState extends State<AufSendungSeite> {
         const SizedBox(height: 14),
         if (naechste != null) MKnopf(key: const ValueKey('send-beginnen'), text: l.send_beginnen, icon: Icons.mic_rounded, onPressed: () => _oeffne(naechste)),
         const SizedBox(height: 10),
-        _Geduld(breit: breit, wert: meta.sendungGeduldig, onChanged: (v) => meta.sendungGeduldig = v),
+        SendeSchalter(key: const ValueKey('send-geduld'), titel: l.send_geduld, text: l.send_geduld_text, breit: breit, wert: meta.sendungGeduldig, onChanged: (v) => meta.sendungGeduldig = v),
       ],
     );
     return Scaffold(
@@ -119,6 +132,16 @@ class _AufSendungSeiteState extends State<AufSendungSeite> {
                       ],
                     ),
                     SizedBox(height: breit ? 26 : 16),
+                    _Leute(
+                      breit: breit,
+                      leute: _leute,
+                      onLeute: (n) {
+                        Klang.instanz.spiele('bandtaste');
+                        setState(() => _leute = n);
+                      },
+                      onGeraete: () => context.go(Routes.sendungsrundeTreffen(naechste == null ? 1 : naechste + 1)),
+                    ),
+                    SizedBox(height: breit ? 20 : 12),
                     _Uebungskarte(
                       breit: breit,
                       rekord: meta.uebungRekord,
@@ -157,43 +180,57 @@ class _AufSendungSeiteState extends State<AufSendungSeite> {
   }
 }
 
-/// Der Schalter für die geduldige Regie, mit seiner Erklärung.
-class _Geduld extends StatelessWidget {
-  const _Geduld({required this.breit, required this.wert, required this.onChanged});
-  final bool breit, wert;
-  final ValueChanged<bool> onChanged;
+/// Wie viele Leute an diesem Gerät am Tisch stehen, und der Weg zu eigenen Geräten.
+class _Leute extends StatelessWidget {
+  const _Leute({required this.breit, required this.leute, required this.onLeute, required this.onGeraete});
+  final bool breit;
+  final int leute;
+  final ValueChanged<int> onLeute;
+  final VoidCallback onGeraete;
 
   @override
   Widget build(BuildContext context) {
-    final l = L.of(context), s = MSchrift.von(context);
-    return ConstrainedBox(
-      constraints: const BoxConstraints(maxWidth: 560),
-      child: Semantics(
-        toggled: wert,
-        label: '${l.send_geduld}. ${l.send_geduld_text}',
-        onTap: () => onChanged(!wert),
-        excludeSemantics: true,
-        child: MTipp(
-          key: const ValueKey('send-geduld'),
-          onTap: () => onChanged(!wert),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: 6),
-            child: Row(
+    final l = L.of(context), s = MSchrift.von(context), f = MFarben.von(context);
+    return MTafelGrund(
+      child: Padding(
+        padding: EdgeInsets.all(breit ? 20 : 13),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Semantics(header: true, child: Text(l.send_leute, style: s.ueberschrift.copyWith(fontSize: breit ? 31 : 24, height: 1.1))),
+            const SizedBox(height: 10),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              crossAxisAlignment: WrapCrossAlignment.center,
               children: [
-                ExcludeFocus(child: MSchalter(wert: wert, onChanged: onChanged)),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(l.send_geduld, style: s.text.copyWith(fontSize: breit ? 20 : 17, height: 1.2, fontWeight: FontWeight.w700)),
-                      Text(l.send_geduld_text, style: s.leise.copyWith(fontSize: breit ? 17 : 15, height: 1.25)),
-                    ],
+                for (var n = 1; n <= 4; n++)
+                  Semantics(
+                    button: true,
+                    selected: n == leute,
+                    label: l.send_leute_zahl(n),
+                    excludeSemantics: true,
+                    onTap: () => onLeute(n),
+                    child: MTipp(
+                      key: ValueKey('send-leute-$n'),
+                      onTap: () => onLeute(n),
+                      child: Container(
+                        constraints: const BoxConstraints(minHeight: MMass.tippflaeche),
+                        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                        decoration: BoxDecoration(color: n == leute ? f.akzent.withValues(alpha: 0.3) : f.grund.withValues(alpha: 0.35), borderRadius: const BorderRadius.all(Radius.circular(MMass.r6)), border: Border.all(color: n == leute ? f.akzentHell : f.linieStark, width: n == leute ? 2 : 1)),
+                        child: Row(mainAxisSize: MainAxisSize.min, spacing: 4, children: [for (var i = 0; i < n; i++) SitzZeichen(i, groesse: breit ? 26 : 22)]),
+                      ),
+                    ),
                   ),
-                ),
               ],
             ),
-          ),
+            const SizedBox(height: 8),
+            Text(leute == 1 ? l.send_leute_allein : l.send_leute_text, style: s.text.copyWith(fontSize: breit ? 18.5 : 16, height: 1.28)),
+            const SizedBox(height: 14),
+            MKnopf(key: const ValueKey('send-geraete'), text: l.send_geraete, art: MKnopfArt.zweit, icon: Icons.phonelink_ring_rounded, onPressed: onGeraete),
+            const SizedBox(height: 6),
+            Text(l.send_geraete_text, style: s.leise.copyWith(fontSize: breit ? 17 : 15, height: 1.28)),
+          ],
         ),
       ),
     );
