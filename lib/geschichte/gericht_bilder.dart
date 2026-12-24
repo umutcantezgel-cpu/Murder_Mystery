@@ -292,7 +292,10 @@ enum Saalart {
   fenster(Color(0xFF2B1E17), Color(0xFF1A110D), Color(0xFF0E0908), Color(0xFFBFD6EC)),
 
   /// Verputzte Wand, Fensterläden und der Schatten eines Deckenventilators.
-  ventilator(Color(0xFF5A3D22), Color(0xFF38230F), Color(0xFF160D06), Color(0xFFFFD08A));
+  ventilator(Color(0xFF5A3D22), Color(0xFF38230F), Color(0xFF160D06), Color(0xFFFFD08A)),
+
+  /// Ein Glasdach auf eisernen Rippen. Es regnet, und mit jedem überzeugten Stuhl ein wenig weniger.
+  regen(Color(0xFF3F5358), Color(0xFF1D292D), Color(0xFF0A1013), Color(0xFFC9ECEE));
 
   const Saalart(this.oben, this.mitte, this.unten, this.licht);
   final Color oben, mitte, unten, licht;
@@ -316,6 +319,9 @@ class Gerichtssaal extends CustomPainter {
         _laeden(canvas, size);
         _ventilator(canvas, size);
         _sockel(canvas, size);
+      case Saalart.regen:
+        _glasdach(canvas, size);
+        _regen(canvas, size);
     }
   }
 
@@ -388,6 +394,63 @@ class Gerichtssaal extends CustomPainter {
     canvas
       ..drawRect(Rect.fromLTRB(0, y, w, h), Paint()..color = const Color(0x59101E1B))
       ..drawRect(Rect.fromLTWH(0, y, w, 3), Paint()..color = art.licht.withValues(alpha: 0.16));
+  }
+
+  void _glasdach(Canvas canvas, Size size) {
+    final w = size.width, h = size.height, traufe = h * 0.5, mitte = Offset(w / 2, -h * 0.5);
+    canvas.drawRect(Rect.fromLTWH(0, 0, w, traufe), _schein(Size(w, traufe), 0.16 + 0.012 * stand));
+    final rippe = Paint()
+      ..color = const Color(0x4D0A1013)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 5;
+    canvas
+      ..save()
+      ..clipRect(Rect.fromLTWH(0, 0, w, traufe));
+    for (var i = -7; i <= 7; i++) {
+      canvas.drawLine(mitte, Offset(w / 2 + i * math.max(w, h) * 0.17, traufe), rippe);
+    }
+    for (var i = 0; i < 3; i++) {
+      canvas.drawOval(Rect.fromCenter(center: mitte, width: w * (1.6 + i * 0.5), height: h * (1.42 + i * 0.26)), rippe);
+    }
+    canvas
+      ..restore()
+      ..drawRect(Rect.fromLTWH(0, traufe, w, 6), Paint()..color = const Color(0x66070B0D))
+      ..drawRect(Rect.fromLTWH(0, traufe + 6, w, 1.5), Paint()..color = art.licht.withValues(alpha: 0.16));
+  }
+
+  /// Oben Striche auf dem Glas, unten die Schatten der Rinnsale an der Wand.
+  void _regen(Canvas canvas, Size size) {
+    final w = size.width, h = size.height, zufall = math.Random(7);
+    final nass = 1 - 0.8 * (stand / 12).clamp(0.0, 1.0);
+    final strich = Paint()
+      ..color = art.licht.withValues(alpha: 0.2)
+      ..strokeWidth = 1.4
+      ..strokeCap = StrokeCap.round;
+    final striche = w * h ~/ 5200;
+    for (var i = 0; i < striche; i++) {
+      final x = zufall.nextDouble() * w, y = zufall.nextDouble() * h * 0.48, lang = 9 + zufall.nextDouble() * 16;
+      if (i < striche * nass) canvas.drawLine(Offset(x, y), Offset(x - lang * 0.28, y + lang), strich);
+    }
+    final bahnen = math.max(9, w ~/ 60);
+    for (var i = 0; i < bahnen; i++) {
+      var x = (i + zufall.nextDouble()) * w / bahnen, y = h * 0.51;
+      final weg = Path()..moveTo(x, y), breit = 3 + zufall.nextDouble() * 6, ende = h * (0.62 + zufall.nextDouble() * 0.36);
+      while (y < ende) {
+        final nx = x + (zufall.nextDouble() - 0.5) * 22;
+        weg.quadraticBezierTo(x, y + 18, nx, y += 36);
+        x = nx;
+      }
+      if (i.isEven || i < bahnen * nass) {
+        canvas.drawPath(
+          weg,
+          Paint()
+            ..color = art.licht.withValues(alpha: 0.055)
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = breit
+            ..strokeCap = StrokeCap.round,
+        );
+      }
+    }
   }
 
   @override

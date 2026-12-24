@@ -1,0 +1,655 @@
+// Vor Gericht: Nachtexpress. Paris im Frühjahr danach.
+// Das Ministerium bezahlt dem Staatsanwalt zehn Wörter je Satz. Jeder halbe Satz hat darum auf
+// Deutsch und auf Englisch genau zehn Wörter, und danach hört er auf, ganz gleich, wo er gerade ist.
+// Das Telegramm hat bis „vernichtet“ auch genau zehn.
+@verhandlung akte=nachtexpress nach=nachtexpress_09 zeugen=3 angeklagt=singer saal=regen
+# Paris gegen Ruth Kowalski
+= Paris against Ruth Kowalski
+* Zwölf Stühle, zehn Wörter je Satz und eine Richterin mit Schnupfen.
+= Twelve chairs, ten words per sentence and a judge with a cold.
+~ Im Frühjahr danach
+= The following spring
+
+@aus nachtexpress_09 singer doctor conductor countess student waiter watchmaker aljoscha odile
+
+@person richterin coat=#7a2230 skin=#f0d0b8 hair=#b9b2a8 hat=none build=small outfit=suit gender=w
+# Präsidentin Delorme
+= Presiding Judge Delorme
+* Hat Schnupfen und zwölf Taschentücher
+= Has a cold and twelve handkerchiefs
+@person anklage coat=#2f3b46 skin=#e8c3a4 hair=#3b2f28 hat=none build=slim outfit=suit gender=m
+# Staatsanwalt Picard
+= Prosecutor Picard
+* Bekommt zehn Wörter je Satz bezahlt
+= Is paid for ten words per sentence
+
+// ---------------------------------------------------------------- Die zwölf Stühle
+
+@stuhl kaese traut=ding coat=#d9b25a skin=#efcdb2 hair=#8a4b2e hat=bun build=broad gender=w
+# Madame Colombe
+= Madame Colombe
+* Käsehändlerin. Drückt alles erst einmal mit dem Daumen.
+= Cheesemonger. Gives everything a squeeze with her thumb first.
+@stuhl schlosser traut=ding coat=#56616b skin=#cf9f7e hair=#262019 hat=cap build=small gender=m
+# Monsieur Petit
+= Monsieur Petit
+* Schlosser. Sieht jedem Schlüssel an, wohin er möchte.
+= Locksmith. Can tell from any key where it wants to go.
+@stuhl handschuh traut=ding coat=#7d4f74 skin=#8d5f43 hair=#1c1513 hat=beret build=slim gender=w
+# Mademoiselle Suzette
+= Mademoiselle Suzette
+* Handschuhmacherin. Weiß, was eine Hand vorhatte.
+= Glove maker. Knows what a hand was meaning to do.
+@stuhl concierge traut=aussage coat=#4c6b62 skin=#ecc7ab hair=#d5cfc4 hat=none build=normal gender=w
+# Madame Bouvier
+= Madame Bouvier
+* Concierge. Hört im Haus jeden, auch die Leisen.
+= Concierge. Hears everybody in the building, even the quiet ones.
+@stuhl souffleur traut=aussage coat=#23202b skin=#e3b896 hair=#5a4a3c hat=none build=tall gender=m
+# Monsieur Achille
+= Monsieur Achille
+* Souffleur an der Oper. Weiß immer, wie es weitergeht, und darf es nur flüstern.
+= Prompter at the opera. Always knows what comes next, and may only whisper it.
+@stuhl ballons traut=aussage coat=#c4553b skin=#9b6a49 hair=#e2dccf hat=bowler build=broad gender=m
+# Monsieur Zéphyr
+= Monsieur Zéphyr
+* Verkauft Luftballons. Hört am liebsten Kindern zu, die lügen kürzer.
+= Sells balloons. Prefers listening to children, their lies are shorter.
+@stuhl telegrafist traut=schrift coat=#35506e skin=#e9c0a0 hair=#a9632f hat=cap build=slim gender=m
+# Monsieur Lambert
+= Monsieur Lambert
+* Telegrafist. Zählt Wörter, auch beim Frühstück.
+= Telegraph clerk. Counts words, even at breakfast.
+@stuhl bibliothek traut=schrift coat=#6e5a3b skin=#dcae8b hair=#2d2520 hat=bun build=tall gender=w
+# Madame Renard
+= Madame Renard
+* Bibliothekarin. Liest zuerst die letzte Seite und sagt dann nichts.
+= Librarian. Reads the last page first and then keeps quiet about it.
+@stuhl brieftraeger traut=schrift coat=#2b4a7a skin=#c88f69 hair=#1e1916 hat=none build=normal gender=m
+# Monsieur Dubois
+= Monsieur Dubois
+* Briefträger. Merkt am Gewicht, ob in einem Brief etwas fehlt.
+= Postman. Can tell by the weight if there is something missing from a letter.
+@stuhl seil traut=gedanke coat=#b8a4c9 skin=#f1d2ba hair=#c7462f hat=none build=slim gender=w
+# Mademoiselle Claire
+= Mademoiselle Claire
+* Seiltänzerin. Traut keinem Satz, der in der Luft aufhört.
+= Tightrope walker. Trusts no sentence that stops in mid-air.
+@stuhl karten traut=gedanke coat=#8c8f76 skin=#b57c57 hair=#3a3029 hat=fedora build=normal gender=m
+# Monsieur Moreau
+= Monsieur Moreau
+* Zeichnet Landkarten. Fragt bei jedem weißen Fleck, wer da wohnt.
+= Draws maps. At every blank spot he asks who lives there.
+@stuhl schach traut=gedanke coat=#3d3f45 skin=#f0ccb0 hair=#eeeae0 hat=none build=small gender=w
+# Madame Perrin
+= Madame Perrin
+* Spielt Schach im Park. Denkt vier Züge weiter und vergisst ihren Tee.
+= Plays chess in the park. Thinks four moves ahead and forgets her tea.
+
+// ---------------------------------------------------------------- Was in der Mappe liegt
+
+@mappe ne_leihe ne_im_takt ne_leuchter ne_leuchter_wachs blatt_nachtexpress_ganz ne_g_l ne_greta_schachtel ne_zacken ne_schluessel ne_liste
+@mappe ne_gast ne_ja ne_gute_nachricht ne_handschuh ne_gestaendnis ne_strophe ne_zweite_strophe ne_buendel ne_adler ne_montag
+@mappe ne_greta ne_wren ne_still ne_lippen ne_gute_briefe ne_halbe_zeile ne_aufgezogen
+@mappe ne_mittel ne_halsband ne_ofen ne_fraese
+
+// ---------------------------------------------------------------- Auftakt
+
+@szene auftakt
+Ein Dienstag im April. Es regnet auf das Glasdach, und im Gerichtssaal stehen vier Eimer. Zum ersten Mal seit Monaten riechst du etwas. Es ist Bohnerwachs.
+= A Tuesday in April. Rain is falling on the glass roof, and there are four buckets standing in the courtroom. For the first time in months you can smell something. It is floor polish.
+In der zweiten Reihe sitzt ein halber Zug: eine Gräfin, ihr Sohn, eine Ärztin, ein Uhrmacher, ein Student, ein Schaffner und ein Kellner mit einem Hund.
+= In the second row sits half a train: a countess, her son, a doctor, a watchmaker, a student, a conductor and a waiter with a dog.
+Ruth hat den grünen Mantel an und den gelben Schal. Neben ihr strickt Schwester Odile. Vor ihr steht ein Glas Wasser, das niemand austrinken wird.
+= Ruth is wearing the green coat and the yellow scarf. Next to her Sister Odile is knitting. In front of her is a glass of water that nobody will finish.
+singer: Ich rechne mit zwanzig Jahren, Honey. Dann kann es nur besser werden.
+= I figure on twenty years, honey. Then it can only get better.
+richterin: Ich eröffne die … Hatschi.
+= I declare this court … Achoo.
+„Heiße Ziegel!“, ruft die zweite Reihe. „Zwiebelsaft!“ „Kopf in den Schnee!“ Ganz hinten sagt jemand leise: „Gesundheit.“ Als du dich umdrehst, ist der Platz leer.
+= “Hot bricks!” calls the second row. “Onion juice!” “Head in the snow!” Right at the back somebody says quietly: “Bless you.” When you turn round, the seat is empty.
+Vor den zwölf Stühlen hängen schwarze Bilder. Sie kamen heute mit der Post, sagt der Gerichtsdiener. Auf dem Paket stand: „Muster ohne Wert.“
+= Black pictures are hanging in front of the twelve chairs. They came by post today, says the usher. On the parcel it said: “Samples of no value.”
+Im Nebenzimmer tippt jemand das Protokoll. Die Schreiberin ist krank, es ist eine Aushilfe. Sie tippt sehr gleichmäßig, mit zehn Fingern. Ohne einen einzigen Fehler.
+= In the next room somebody is typing the record. The clerk is ill, this is a temp. She types very evenly, with ten fingers. Without a single mistake.
+richterin: Möchte jemand für die Angeklagte … Hatschi. Sprechen?
+= Does anybody wish to … Achoo. Speak for the accused?
+ich: Ja. Ich habe Urlaub. Es ist der dritte Versuch.
+= Yes. I'm on holiday. It's my third attempt.
+
+@szene regeln
+anklage: Das Ministerium spart. Es bezahlt mir zehn Wörter je Satz. Danach höre ich auf.
+= The Ministry is economising. It pays me for ten words per sentence. After that I stop.
+richterin: Auch mitten im Satz?
+= Even in mid-sentence?
+anklage: Der Satz weiß ja nicht, was er kostet.
+= The sentence has no idea what it costs.
+
+// ---------------------------------------------------------------- Sechs halbe Sätze
+
+@halb leuchter
+anklage: Erstens. Zählen Sie ruhig mit.
+= First. Do count along.
+# Sie ging im Dunkeln mit einem schweren Leuchter nach hinten,
+= In the dark she went back with a heavy candlestick,
+? Warum nimmt man im Dunkeln einen Leuchter mit? Und wie geht jemand, der sich nicht anschleicht?
+= Why do people take a candlestick with them in the dark? And how do they walk if they aren't creeping up on anyone?
+! Das sind nur weitere Wörter. Ich hatte zehn.
+= Those are just more words. I had ten.
++antwort ne_leihe stark
+~ in dem eine geliehene Kerze steckte, weil Ruth beim Spielen gern ihre Hände sieht.
+= which held a borrowed candle, because Ruth likes to see her hands when she plays.
+countess: Von mir! Mit Veilchen! Sie hat Bitte gesagt und Danke, beides!
+= From me! With violets! She said please and thank you, both!
+richterin: Ich rieche nichts.
+= I can't smell a thing.
+ich: Ich weiß. Das vergeht.
+= I know. It passes.
++antwort ne_im_takt stark
+~ im Takt, so laut wie immer, sodass man ihre Schritte durch drei Wagen spürte.
+= in time, as loudly as ever, so that you could feel her footsteps through three cars.
+Huber hat die Schuhe ausgezogen. Er stellt beide Füße auf den Boden und nickt.
+= Huber has taken his shoes off. He puts both feet on the floor and nods.
+conductor: Wer schleichen will, singt nicht mit den Füßen.
+= If you want to creep up on somebody, you don't sing with your feet.
++antwort ne_leuchter
+~ der sonst links auf dem Klavier steht, wo er für alle leuchtet.
+= which usually stands on the left of the piano, giving light to everyone.
+waiter: Ich habe ihn jeden Abend poliert. Er war nie eine Waffe. Er war ein Stück vom Abend.
+= I polished it every evening. It was never a weapon. It was part of the evening.
++antwort ne_leuchter_wachs
+~ und hielt sich so fest daran, dass man im Wachs noch eine Perle sieht.
+= and held on to it so tightly that you can still see a bead in the wax.
+singer: Man hält sich im Dunkeln an allem fest, was man hat.
+= In the dark you hold on to whatever you've got.
+
+@halb telegramm
+anklage: Zweitens, das Motiv. Es lag bei ihr. Ich zitiere.
+= Second, the motive. She had it with her. I quote.
+# In ihrer Schachtel lag: Ruth Kowalski gefunden, reist nach Paris.
+= Her hatbox contained this: Ruth Kowalski found, travelling to Paris.
+? Du weißt, wie es weitergeht. Du hast es ihr selbst gebracht.
+= You know how it goes on. You brought it to her yourself.
+! Und wo steht das in dem Telegramm?
+= And where in the telegram does it say that?
++antwort blatt_nachtexpress_ganz stark
+~ Vertrag gekauft und vernichtet. Sie ist frei. Lindqvist.
+= Contract bought and destroyed. She is free. Lindqvist.
+Der Regen macht eine Pause. Vielleicht kommt es dir nur so vor.
+= The rain pauses. Perhaps it only seems that way to you.
+Monsieur Lambert zählt an den Fingern. Bei „vernichtet“ sind alle zehn verbraucht.
+= Monsieur Lambert is counting on his fingers. At “destroyed” he has used up all ten.
+ich: Bis dahin kostet es immer dasselbe. „Sie ist frei“ hat er extra bezahlt.
+= Up to there it always costs the same. He paid extra for “She is free”.
++antwort ne_g_l stark
+~ aber das ist nur die Hälfte. Vollständig hat es jemand noch einmal für sie abgetippt.
+= but that is only half of it. Somebody typed it out for her once more, complete.
+Im Nebenzimmer hört das Tippen auf. Eine halbe Zeile lang. Dann geht es weiter.
+= In the next room the typing stops. For half a line. Then it goes on.
+singer: G. L. Ich hätt ihr aufgemacht.
+= G. L. I would have opened the door to her.
++antwort ne_greta_schachtel
+~ und hineingelegt hat das jemand, während alle über einen Hut lachten.
+= and somebody put it there while everyone was laughing about a hat.
+student: Er flog genau in die Teekanne! Theoretisch unmöglich!
+= It flew straight into the teapot! In theory that's impossible!
++antwort ne_zacken
+~ und darunter hat dieselbe Schere geschnitten wie vier Jahre zuvor in der Wüste.
+= and below that it was cut by the same scissors as four years before in the desert.
+Madame Bouvier will wissen, wem die Schere gehört. Du sagst, man hätte die Dame nur fragen müssen.
+= Madame Bouvier would like to know whose scissors they are. You say that all anyone had to do was ask the lady.
+
+@halb hand
+anklage: Drittens. Das hat sie selbst gestanden.
+= Third. She confessed this herself.
+# Der Tote streckte ihr die Hand hin und lächelte dabei,
+= The dead man held out his hand to her, smiling,
+? Was hatte er in dieser Hand? Und für wen stand die zweite Tasse da?
+= What did he have in that hand? And who was the second cup for?
+! Er war ein Erpresser. Da hält man die Hand eben auf.
+= He was a blackmailer. Holding out a hand is what they do.
++antwort ne_schluessel stark
+~ denn darin lag ein kleiner Schlüssel, und den wollte er ihr geben.
+= because there was a little key in it, and he wanted to give it to her.
+Der Schlosser lässt ihn sich reichen. Er dreht ihn einmal um, dann gibt er ihn vorsichtig an Ruth weiter.
+= The locksmith asks to have it handed to him. He turns it over once, then carefully passes it on to Ruth.
+ich: Er gehört zu einem Koffer mit Durchschlägen. Oben lag ihr Vertrag, mit einem Stempel: „Vernichtet.“ Damit sie es ihm auch glaubt.
+= It belongs to a trunk full of carbon copies. On top was her contract, with a stamp on it: “Destroyed.” So that she would believe him, too.
++antwort ne_liste stark
+~ weil hinter „Chicago“ auf seiner Liste schon ein Haken war, und sie wusste es noch nicht.
+= because “Chicago” was already ticked off on his list, and she didn't know it yet.
+aljoscha: Hinter „Riga“ war auch einer. Darum sitze ich hier.
+= There was a tick after “Riga”, too. That is why I'm sitting here.
+Die Gräfin hält seinen Ärmel fest. Sie glaubt, dass es niemand sieht.
+= The Countess is holding on to his sleeve. She thinks nobody can see it.
++antwort ne_gast
+~ denn er hatte Besuch erwartet, den Tisch für zwei gedeckt und Schokolade bestellt.
+= because he had been expecting a guest, had laid the table for two and ordered chocolate.
+waiter: Mit extra Schokolade! Um zwanzig nach zwölf! Er hat gepfiffen!
+= With extra chocolate! At twenty past twelve! He was whistling!
++antwort ne_ja
+~ und durch die Wand klang er dabei fast fröhlich.
+= and through the wall he sounded almost cheerful.
+countess: Ich habe es gehört! Und ich habe mich geärgert! Über die gute Laune!
+= I heard it! And I was annoyed! About the good mood!
++antwort ne_gute_nachricht
+~ denn er hatte ihr eine gute Nachricht versprochen, schriftlich, schon am Bahnhof.
+= because he had promised her good news, in writing, back at the station.
+singer: Ich hab gesagt, die kann er behalten. Hat er ja dann auch.
+= I told him he could keep it. And in the end he did.
+
+@halb klavier
+anklage: Viertens. Hier wird es kaltblütig, Madame la Présidente.
+= Fourth. This is where it becomes cold-blooded, Madame la Présidente.
+# Danach setzte sie sich ans Klavier und spielte einfach weiter,
+= Afterwards she sat down at the piano and played on,
+? Was hatte sie vorher noch getan? Es steckte in ihrem Handschuh. Und wie ging das Lied zu Ende?
+= What had she done just before that? It was stuck in her glove. And how did the song end?
+! Spielen ist spielen.
+= Playing is playing.
++antwort ne_handschuh stark
+~ mit einem Splitter in der Hand, weil sie ihm noch das Fenster geöffnet hatte.
+= with a splinter in her hand, because she had opened the window for him.
+singer: Ich dachte, vielleicht braucht er nur Luft. Blöd, was?
+= I thought maybe he just needed some air. Dumb, huh?
+Mademoiselle Suzette zieht ihre eigenen Handschuhe aus und legt sie nebeneinander auf die Knie.
+= Mademoiselle Suzette takes off her own gloves and lays them side by side on her knees.
++antwort ne_zweite_strophe stark
+~ aber zu Ende singen konnte sie das Lied erst, als jemand sie bei ihrem Namen rief.
+= but she couldn't finish the song until somebody called her by her name.
+Irgendwo summt jemand. Es ist der Gerichtsdiener. Er hört auf, als alle ihn ansehen. Dann nickt die Präsidentin ihm zu, und er summt zu Ende.
+= Somebody is humming. It is the usher. He stops when everybody looks at him. Then the judge nods to him, and he hums it to the end.
++antwort ne_gestaendnis
+~ weil sie sonst geschrien hätte, und das hat sie mir selbst gesagt.
+= because otherwise she would have screamed, and she told me that herself.
+singer: Nur oben ging nichts mehr. Ich hab gedacht, das Klavier weiß es.
+= Only nothing would play up high any more. I thought: the piano knows.
++antwort ne_strophe
+~ ein Lied mit einer einzigen Strophe, weil ihr seit drei Jahren das Ende fehlte.
+= a song with one single verse, because for three years she had been missing the ending.
+doctor: Ich habe sie an dem Abend siebenmal gehört. Ich dachte, es gehört so.
+= I heard it seven times that evening. I thought it was meant to be like that.
+
+@halb papiere
+anklage: Fünftens. Ich glaube, das genügt dann auch.
+= Fifth. I think that will do, too.
+# Sie nahm Papiere im Wert von vier Millionen an sich,
+= She took papers worth four million from the dead man,
+? Hat sie das Bündel je aufgemacht? Und was hatte er am Montag damit vor?
+= Did she ever open the bundle? And what was he going to do with it on Monday?
+! Vier Millionen bleiben vier Millionen.
+= Four million is still four million.
++antwort ne_buendel stark
+~ und hat das Band darum nie gelöst. Sie dachte, es sei ihr Vertrag.
+= and never undid the band around them. She thought it was her contract.
+Du legst das Bündel auf den Tisch. Die Käsehändlerin prüft das Band mit dem Daumen. Es ist noch fest.
+= You put the bundle on the table. The cheesemonger tests the band with her thumb. It is still tight.
+singer: Ich hab mich nicht getraut nachzusehen.
+= I didn't dare to look.
++antwort ne_montag stark
+~ mit denen er sich am Montag um neun selbst anzeigen wollte.
+= with which he meant to turn himself in at nine on Monday.
+ich: Er wollte, dass jemand neben ihm geht. Ich hatte es versprochen. Am Montag sind wir dann alle gegangen.
+= He wanted somebody to walk beside him. I had promised. On the Monday we all went.
+Die zweite Reihe sieht nach vorn, sehr gerade. Achthundert Meter waren es damals. Keiner hat ein Wort gesagt.
+= The second row is looking straight ahead, very upright. It was eight hundred metres that day. Nobody said a word.
++antwort ne_adler
+~ die kein Stück Käse wert waren, und das Bankhaus Adler wusste es.
+= which weren't worth a piece of cheese, and the Adler Bank knew it.
+anklage: Das Bankhaus Adler ist heute nicht angeklagt.
+= The Adler Bank is not on trial today.
+ich: Nein. Das fiel mir auch auf.
+= No. I noticed that, too.
+
+@halb schuld
+anklage: Letztens. Danach habe ich noch vier Wörter übrig.
+= Last. After that I have four words left over.
+# Niemand außer ihr selbst trägt eine Schuld an diesem Todesfall,
+= Nobody except the accused bears any blame for this death,
+? Zehn Minuten lang war es still. Wer hat es gemerkt? Und wer hat an dem halben Blatt verdient?
+= It was quiet for ten minutes. Who noticed? And who made money from half a page?
+! Das trifft auf jeden zu. Und auf keinen.
+= That could be anybody. Or nobody.
++antwort ne_greta stark
+~ aber jemand hatte das Blatt zerschnitten und blieb sitzen, als das Klavier aufhörte.
+= but somebody had cut the page in two, and stayed in their seat when the piano stopped.
+Im Nebenzimmer wird es still. Du zählst mit. Du kommst bis zehn.
+= It goes quiet in the next room. You count. You get as far as ten.
+Dann tippt die Aushilfe weiter. Sie hat auch das aufgeschrieben.
+= Then the temp goes on typing. She has written that down as well.
++antwort ne_wren stark
+~ aber eine sehr höfliche Dame hat für den Schnitt eine Rechnung geschrieben.
+= but a very polite lady sent somebody a bill for the cut.
+ich: Ich habe sie gefragt. Jeder Satz hat gestimmt. Weglassen ist nicht verboten, sagt sie.
+= I asked her. Every sentence was true. Leaving things out is not against the law, she says.
+richterin: Leider hat sie recht. Hat… Nein. Doch nicht.
+= Unfortunately she is right. Ah… No. False alarm.
++antwort ne_still
+~ aber eine Ärztin hörte, wie es still wurde, und hat niemanden gefragt, warum.
+= but a doctor heard it go quiet, and didn't ask anybody why.
+doctor: Ich hatte versprochen, über einen Pass zu schweigen. Über das Klavier hat mich keiner schweigen lassen. Das habe ich selbst getan.
+= I had promised to keep quiet about a passport. Nobody made me keep quiet about the piano. I did that all by myself.
++antwort ne_lippen
+~ aber als er in Wien etwas Gutes sagen wollte, schrie jemand so laut, dass es keiner hörte.
+= but when he tried to say something good in Vienna, somebody screamed so loudly that nobody heard it.
+countess: Das war ich! Schreiben Sie es auf! Ich buchstabiere!
+= That was me! Write it down! I shall spell it!
++antwort ne_gute_briefe
+~ aber vier gute Briefe lagen fertig getippt im Zug, und niemand hat ein Wort davon gesagt.
+= but four good letters were lying on that train, all typed, and nobody said a word about it.
+watchmaker: Einer war für mich. Moment, bitte.
+= One was for me. One moment, please.
+Er putzt seine Lupe. Es dauert länger als sonst.
+= He polishes his magnifying glass. It takes longer than usual.
++antwort ne_halbe_zeile
+~ aber beim Geständnis hörte eine Schreibmaschine auf, genau eine halbe Zeile lang.
+= but during the confession a typewriter stopped, for exactly half a line.
+singer: Hab ich gehört. Ich hab gedacht, sie weint. War wohl falsch.
+= I heard that. I thought she was crying. Guess I was wrong.
+ich: Ich bin nicht sicher.
+= I'm not so sure.
++antwort ne_aufgezogen
+~ aber eine nette Dame hat ihm zum Abschied noch die Uhr aufgezogen.
+= but a nice lady wound his watch for him before she said goodbye.
+Herr Brändli holt sie aus der Weste und hält sie hoch. Sie geht richtig. Heute geht sie richtig.
+= Mr Brändli takes it out of his waistcoat and holds it up. It is right. Today it is right.
+
+// ---------------------------------------------------------------- Zeugen
+
+@szene zeugen
+richterin: Drei Zeugen. Jeder eine Frage. Und bitte leise, ich habe Ohren wie … Hatschi.
+= Three witnesses. One question each. And quietly, please, my ears are … Achoo.
+anklage: Meine Fragen haben auch zehn Wörter.
+= My questions have ten words, too.
+
+@zeuge doctor
+* Ärztin, liest Romane von hinten
+= Doctor, reads novels from the back
+anklage: Hat die Angeklagte in dieser Nacht den Salonwagen einmal verlassen?
+= Did the accused leave the lounge car once that night?
+doctor: Ja.
+= Yes.
+anklage: Danke. Das war zu billig.
+= Thank you. That was too cheap.
+Doktor Szabó behält die Hände in den Taschen. Du weißt inzwischen, was das heißt.
+= Doctor Szabó keeps her hands in her pockets. By now you know what that means.
++frage versprochen gewinnt=bibliothek
+# Was hatten Sie ihr versprochen?
+= What had you promised her?
+doctor: Dass ich niemandem von ihrem Pass erzähle. Von dem Namen darin. Sie hatte solche Angst vor diesem Namen, dass sie ihn mir zeigte, damit wenigstens einer ihn kennt.
+= Not to tell anyone about her passport. About the name in it. She was so frightened of that name that she showed it to me, so that at least one person would know it.
+doctor: Ich lese immer die letzte Seite zuerst. Diesmal kannte ich sie und habe geschwiegen. Alle haben nach dem Mörder gesucht. Keiner hat gefragt, warum sie nicht mehr hoch spielt.
+= I always read the last page first. This time I knew it, and I kept quiet. Everybody was looking for the murderer. Nobody asked why she had stopped playing the high notes.
+In der ersten Reihe klappt Madame Renard ein Buch zu, das sie gar nicht dabeihat.
+= In the front row Madame Renard closes a book that she doesn't have with her.
++frage roman
+# Und wie geht Ihr Roman aus?
+= And how does your novel end?
+doctor: Es war der Gärtner. Ich bin entsetzt. Ich mochte ihn.
+= It was the gardener. I'm appalled. I liked him.
++frage schweigen verliert
+# Haben Sie der Polizei etwas verschwiegen?
+= Did you keep something from the police?
+doctor: Sie haben gefragt, ob das Klavier gespielt hat. Ich habe Ja gesagt. Es hat ja auch gespielt.
+= You asked whether the piano was playing. I said yes. And it was.
+anklage: Eine Ärztin, die lügt!
+= A doctor who tells lies!
+Sie hat nicht gelogen. Aber auf der Bank hört man jetzt nur noch dieses eine Wort.
+= She didn't tell a lie. But that one word is all they can hear on the bench now.
+
+@zeuge conductor
+* Schaffner, hört mit den Füßen
+= Conductor, listens with his feet
+anklage: Haben Sie in der Tatnacht irgendeinen verdächtigen Laut gehört, Monsieur?
+= Did you hear any suspicious noise that night at all?
+Der Staatsanwalt steht im Schatten. Huber lächelt höflich und antwortet nicht.
+= The prosecutor is standing in the shade. Huber smiles politely and does not answer.
+conductor: Ins Licht, bitte. Ja, so.
+= Into the light, please. Yes, like that.
+conductor: Nein. Gehört habe ich nichts.
+= No. I didn't hear anything.
++frage gespuert gewinnt=seil
+# Was haben Sie gespürt?
+= What did you feel?
+conductor: Sechzehn Schritte nach hinten, im Takt. Dann lange nichts. Dann sechzehn Schritte nach vorn. Aber nicht mehr im Takt.
+= Sixteen steps towards the back, in time. Then nothing for a long while. Then sixteen steps to the front. But no longer in time.
+conductor: Vor der Tür vom Salonwagen ist jemand stehen geblieben. Ganz lange. Ich dachte: Da möchte einer, dass man ihn fragt. Aber ich saß hinter sechs Kisten.
+= Outside the door of the lounge car somebody stopped. For a very long time. I thought: there is somebody who would like to be asked. But I was stuck behind six crates.
+Mademoiselle Claire schiebt ihre Füße dicht nebeneinander, wie auf dem Seil. Sie weiß, wie lang so ein Stehenbleiben ist.
+= Mademoiselle Claire puts her feet close together, as if on the rope. She knows how long standing still like that can be.
++frage urlaub
+# Wie war Ihr Urlaub?
+= How was your holiday?
+conductor: Schön. Ich bin mit der Bahn gefahren. Als Gast! Ich habe meine eigene Fahrkarte gelocht.
+= Lovely. I went by train. As a passenger! I punched my own ticket.
++frage taub verliert
+# Weiß die Bahn, dass Sie fast nichts hören?
+= Does the railway know that you can hardly hear?
+Huber sieht dich an. Er hat es von deinen Lippen gelesen, und er hatte gehofft, sich zu irren.
+= Huber looks at you. He has read it from your lips, and had been hoping he was wrong.
+conductor: Jetzt schon.
+= It does now.
+Auf der Bank schüttelt jemand den Kopf. Er meint nicht Huber.
+= Somebody on the bench shakes their head. It isn't meant for Huber.
+
+@zeuge countess
+* Aus Abteil acht
+= From Compartment Eight
+anklage: Sie haben den Toten in Wien laut angeschrien, warum eigentlich?
+= You screamed loudly at the dead man in Vienna, why?
+countess: Weil ich dumm war! Weiter!
+= Because I was stupid! Next!
+anklage: Das … hilft mir jetzt nicht.
+= That … is no help to me.
++frage wand gewinnt=souffleur
+# Was haben Sie durch die Wand gehört?
+= What did you hear through the wall?
+countess: „Sie haben es also gelesen.“ Und sie sagte: „Ja.“ Ein einziges Wort, junger Mensch! Ich hätte vier Sprachen gebraucht!
+= “So you have read it.” And she said: “Yes.” One single word, young person! I would have needed four languages!
+countess: Beide haben dasselbe Blatt gemeint. Nur war seines länger. Ich lag daneben, mit einer Wand am Ohr, und dachte: Wie schön, die verstehen sich.
+= They both meant the same page. Only his was longer. I was lying next door with my ear to the wall and thought: how nice, those two understand each other.
+Monsieur Achille bewegt die Lippen. Er flüstert die Zeile, die damals gefehlt hat. Er kann nicht anders, es ist sein Beruf.
+= Monsieur Achille's lips are moving. He is whispering the line that was missing that night. He can't help it, it's his job.
++frage rosinen
+# Mag Ihr Sohn inzwischen Rosinen?
+= Does your son like raisins now?
+countess: Nein! Es ist wunderbar! Wir streiten jeden Sonntag!
+= No! It is wonderful! We argue every Sunday!
++frage briefe verliert
+# Hundert Briefe, und Sie haben nie jemanden gefragt, was auf dem Stempel steht?
+= A hundred letters, and you never asked anyone what the stamp said?
+Sie öffnet den Mund und schreit nicht. Das ist viel schlimmer.
+= She opens her mouth and doesn't scream. That is much worse.
+Ihr Sohn legt den Arm um den Pelz. Von der Bank kommt ein Blick, den du nicht vergessen wirst.
+= Her son puts an arm round the fur coat. From the bench comes a look that you won't forget.
+
+@zeuge student
+* Student, sitzt gern
+= Student, enjoys sitting down
+anklage: Sie reisten also ohne gültige Fahrkarte in einem fremden Bett?
+= So you travelled without a proper ticket in somebody's bed?
+student: Theoretisch ja.
+= In theory, yes.
+anklage: Und so etwas ist Zeuge.
+= And that is supposed to be a witness.
++frage bezahlt gewinnt=karten
+# Und praktisch?
+= And in practice?
+student: Praktisch war das Bett bezahlt. Von ihm. Schon seit Freitag. Er wollte nicht, dass ich es weiß. Es stand nur auf einem Zettel in Herrn Hubers Tasche.
+= In practice the berth was paid for. By him. Since the Friday. He didn't want me to know. It was only on a slip of paper in Mr Huber's pocket.
+student: Ich habe zwei Nächte vor Angst kein Auge zugemacht, in einem Bett, das mir gehörte. Wenn mir einer etwas gesagt hätte! Ihr ging es doch genauso. Nur dass ich nichts in der Hand hatte.
+= I didn't sleep a wink for two nights, in a berth that was mine. If only somebody had told me! It was just the same for her. Except that I had nothing in my hand.
+Monsieur Moreau zeichnet etwas auf seinen Handrücken. Dort war bisher ein weißer Fleck.
+= Monsieur Moreau draws something on the back of his hand. Up to now there was a blank spot there.
++frage curie
+# Haben Sie den Bleistift zurückgegeben?
+= Did you give the pencil back?
+student: Ich habe es versucht! Sie hat gesagt, ich soll erst etwas damit ausrechnen!
+= I tried! She said I should work something out with it first!
++frage umgang verliert
+# Haben Sie ihr je etwas zugetraut?
+= Did you ever think she was capable of it?
+student: Nein! Niemals! Sie war doch so nett! Also … sie ist es ja gewesen. Theoretisch kann man dann jedem …
+= No! Never! She was so nice! Well … it was her, of course. So in theory anybody could …
+Er setzt sich. Er hat zu Ende gedacht, und es hat ihm nicht gefallen. Der Bank auch nicht.
+= He sits down. He has thought it through to the end, and he didn't like it. Nor did the bench.
+
+@zeuge waiter
+* Kellner, mit Hund
+= Waiter, with dog
+anklage: Hunde sind im Gerichtssaal verboten, das steht draußen an der …
+= Dogs are not allowed in court, it says so on the …
+waiter: Er ist kein Hund. Er ist ein Zeuge.
+= He isn't a dog. He is a witness.
+Dessert sitzt neben dem Stuhl und wedelt. Die Präsidentin schreibt: „Anwesend, zwei.“
+= Dessert is sitting next to the chair, wagging. The judge writes: “Present, two.”
++frage tassen gewinnt=kaese
+# Was hat Herr Lindqvist in seiner letzten Stunde bestellt?
+= What did Mr Lindqvist order in his last hour?
+waiter: Eine zweite Tasse. Und Schokolade, nicht für sich, er vertrug keine. Ich habe gefragt: Erwarten Sie Besuch? Und er hat gesagt: „Ich hoffe es sehr.“
+= A second cup. And chocolate, not for himself, it didn't agree with him. I asked: are you expecting a visitor? And he said: “I very much hope so.”
+waiter: Ich serviere seit zwanzig Jahren. Für jemanden, dem man Geld abnehmen will, bestellt man keine Schokolade. Man bestellt die Rechnung.
+= I have been waiting at table for twenty years. If you want to take somebody's money, you don't order chocolate for them. You order the bill.
+Madame Colombe nickt schwer. Sie kennt das. Wer Käse verschenkt, nimmt den guten.
+= Madame Colombe nods heavily. She knows about this. When you give cheese away, you choose the good one.
++frage hund
+# Was sagt Dessert dazu?
+= What does Dessert have to say?
+Dessert niest. Die Präsidentin sagt „Gesundheit“ und sieht zum ersten Mal zufrieden aus.
+= Dessert sneezes. The judge says “Bless you” and for the first time looks pleased.
++frage tee verliert
+# Haben Sie den Nachttee wirklich nie aus den Augen gelassen?
+= Did you really never let the bedtime tea out of your sight?
+waiter: Einmal. Zehn Minuten. Wegen ihm.
+= Once. For ten minutes. Because of him.
+Dessert hört auf zu wedeln. Der Tee hatte mit alldem nichts zu tun, das weißt du doch. Die Bank findet das auch.
+= Dessert stops wagging. The tea had nothing to do with any of this, and you know it. The bench thinks so, too.
+
+@zeuge lundin gewinnt=telegrafist
+# Miss Lundin
+= Miss Lundin
+* Unbekannt verzogen
+= Moved, address unknown
+Der Gerichtsdiener ruft den Namen in den Flur. Einmal, zweimal, dreimal. Es kommt nur der Regen.
+= The usher calls the name out into the corridor. Once, twice, three times. All that comes is the rain.
+Im Nebenzimmer hat das Tippen aufgehört.
+= In the next room the typing has stopped.
+anklage: Diese Zeugin ist nicht da. Ich spare elf Wörter. Weiter!
+= This witness is not here. I am saving eleven words. Next!
+ich: Warten Sie bitte.
+= Wait, please.
+Ruth steht auf. Sie sieht nicht zur Bank. Sie sieht zu der Tür, unter der ein Streifen Licht liegt.
+= Ruth stands up. She isn't looking at the bench. She is looking at the door, with a strip of light beneath it.
+singer: Es war vollständig. Ich wollt nur sagen, dass es angekommen ist.
+= It was complete. I just wanted to say that it got here.
+Lange nichts. Dann eine einzige Taste, ganz leise. Ein Punkt vielleicht.
+= Nothing for a long time. Then a single key, very quietly. A full stop, perhaps.
+Monsieur Lambert hat den Kopf gehoben. Er hört seit dreißig Jahren auf Pausen. Er weiß, wann eine etwas bedeutet.
+= Monsieur Lambert has raised his head. He has been listening to pauses for thirty years. He knows when one of them means something.
+Als der Gerichtsdiener nachsieht, ist das Zimmer leer. Das Protokoll liegt fertig da, gerade Kanten, kein Fehler. Nur in der Mitte fehlt eine halbe Zeile.
+= When the usher goes to look, the room is empty. The record is lying there, straight edges, no mistakes. Only in the middle half a line is missing.
+
+// ---------------------------------------------------------------- Schlusswort
+
+@szene schluss
+richterin: Ihr Schlusswort. Drei Sätze. So lang Sie wollen, das Ministerium bezahlt Sie ja nicht.
+= Your closing words. Three sentences. As long as you like, the Ministry isn't paying you.
+In die Eimer tropft es im Takt. Huber hat die Füße daneben gestellt.
+= The buckets are dripping in time. Huber has put his feet next to them.
+
+@satz ding
+# Sehen Sie sich den Schlüssel an. So hält man etwas, das man verschenkt.
+= Look at the key. That is how you hold something you are giving away.
+@satz aussage
+# „Sie haben es also gelesen.“ „Ja.“ Beide sagten die Wahrheit, und keiner sagte, welche.
+= “So you have read it.” “Yes.” Both of them told the truth, and neither said which.
+@satz schrift
+# Lesen Sie das Telegramm bis zum letzten Wort. Für das hat er extra bezahlt.
+= Read the telegram to the very last word. That is the one he paid extra for.
+@satz gedanke
+# Das Licht war zehn Minuten fort. Eine einzige Frage hätte in eine davon gepasst.
+= The light was gone for ten minutes. One single question would have fitted into any of them.
+@satz falsch
+# Er war ein Erpresser. Er hat es verdient.
+= He was a blackmailer. He deserved it.
+singer: Nein, Honey. Damit war er gerade fertig.
+= No, honey. He had only just finished with all that.
+Der Regen ist auf einmal sehr laut. Auf der Bank sieht jemand weg.
+= The rain is suddenly very loud. On the bench somebody looks away.
+@satz falsch
+# Wer so schön singt, kann niemandem etwas tun.
+= Nobody who sings so beautifully could hurt anyone.
+countess: Unsinn! Ich singe auch!
+= Nonsense! I sing, too!
+singer: Doch. Kann man. Ich hab beides in einer Nacht gemacht.
+= Yes, you can. I did both in one night.
+Sie sagt es zu ihren Händen. Auf der Bank sieht jemand weg.
+= She says it to her hands. On the bench somebody looks away.
+
+@szene letztes
+richterin: Bevor Sie hinausgehen, lese ich Ihnen das Blatt vor. Laut. Und bis unten.
+= Before you go out, I am going to read you this page. Aloud. And right to the bottom.
+Sie putzt sich gründlich die Nase. Dann liest sie. Bei „frei“ ist ihre Stimme ganz klar.
+= She blows her nose thoroughly. Then she reads. At “free” her voice is perfectly clear.
+richterin: Und jetzt noch einmal. Für alle, die beim ersten Mal nur mitgezählt haben.
+= And now once more. For those who were only counting the first time.
+Der Staatsanwalt nimmt die Finger vom Tisch.
+= The prosecutor takes his fingers off the table.
+singer: Ich hab ihn nicht gefragt. Er stand da und wollte mir was schenken, und ich hab nicht gefragt. Mehr weiß ich nicht. Es reicht aber.
+= I didn't ask him. He was standing there wanting to give me something, and I didn't ask. That's all I know. It's enough, though.
+Die zwölf gehen hinaus. Es tropft jetzt nur noch in einen Eimer.
+= The twelve go out. By now only one bucket is catching drips.
+
+// ---------------------------------------------------------------- Urteil
+
+@urteil ab=12
+# Das elfte Wort
+= The eleventh word
+Die Tür zum Beratungszimmer geht zu und gleich wieder auf. Madame Perrin hat ihren Tee nicht einmal vergessen können.
+= The door to the jury room closes and opens again at once. Madame Perrin hasn't even had time to forget her tea.
+richterin: Haben Sie alles gelesen?
+= Have you read everything?
+Monsieur Lambert steht auf. „Ja“, sagt er. „Dreizehn Wörter und ein Name. Wir haben auch die gezählt, die sonst keiner bezahlt.“
+= Monsieur Lambert stands up. “Yes,” he says. “Thirteen words and a name. We counted the ones that nobody usually pays for as well.”
+richterin: Schuldig. Und nicht allein. Drei Jahre. An der Tür steht ihr Name, und in die Kapelle kommt ein Klavier.
+= Guilty. And not alone in it. Three years. Her name goes on the door, and a piano goes into the chapel.
+Ruth rechnet an den Fingern. Von zwanzig bis drei. Sie braucht beide Hände und Schwester Odile.
+= Ruth is counting on her fingers. From twenty down to three. She needs both hands and Sister Odile.
+anklage: Darf ich noch etwas sagen, Madame, auch wenn es mich ein elftes … Alles Gute.
+= May I say one more thing, Madame, even if it costs me … All the best.
+Er zählt nach. Dann holt er sein Portemonnaie heraus und legt eine Münze auf den Tisch.
+= He counts again. Then he takes out his purse and puts a coin on the table.
+
+@urteil ab=8
+# Zwischen zwei Schauern
+= Between two showers
+Es dauert eine Stunde. Einmal hört man durch die Tür, wie jemand das Lied summt und ein anderer sagt: „Weiter.“
+= It takes an hour. Once, through the door, you can hear somebody humming the song and somebody else saying: “Go on.”
+richterin: Haben Sie alles gelesen?
+= Have you read everything?
+Madame Renard steht auf. „Bis zur letzten Seite“, sagt sie. „Nicht jeder hatte seine Brille dabei.“
+= Madame Renard stands up. “To the last page,” she says. “Not everybody had brought their glasses.”
+richterin: Schuldig, aber nicht allein. Fünf Jahre. An der Tür steht ihr Name.
+= Guilty, but not alone in it. Five years. Her name goes on the door.
+singer: Fünf. Das ist weniger als zwölf in Chicago.
+= Five. That's less than twelve in Chicago.
+Auf der Treppe draußen stehen sie alle und singen, bis der Wagen um die Ecke ist. Der Hund auch.
+= They all stand on the steps outside and sing until the van has turned the corner. So does the dog.
+
+@urteil ab=0
+# Als der Regen aufhört
+= When the rain stops
+Es wird dunkel über dem Glasdach. Hinter der Tür zählt jemand Wörter. Er kommt immer nur bis zehn.
+= It is getting dark above the glass roof. Behind the door somebody is counting words. They never get further than ten.
+richterin: Haben Sie alles gelesen?
+= Have you read everything?
+„Das meiste“, sagt eine Stimme. „Es war sehr lang.“
+= “Most of it,” says a voice. “It was very long.”
+richterin: Schuldig. Acht Jahre. Mir war, als hätte noch jemand etwas sagen wollen. Hatschi.
+= Guilty. Eight years. I had the feeling somebody else was about to say something. Achoo.
+Niemand ruft etwas. Es fällt keinem ein Mittel ein.
+= Nobody calls out. Nobody can think of a cure.
+singer: Acht ist nicht zwanzig, Honey. Sehen Sie nicht so.
+= Eight isn't twenty, honey. Don't look like that.
+Du kannst wiederkommen. In der Mappe steckt noch mehr, als du heute vorgelesen hast.
+= You can come back. There is more in the folder than you read out today.
