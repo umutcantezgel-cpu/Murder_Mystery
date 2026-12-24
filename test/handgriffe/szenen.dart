@@ -717,6 +717,26 @@ const pantomimeSzene = <String, Object?>{
   ],
 };
 
+/// Zwei Häufchen, im zweiten fehlt ein Zwei-Cent-Stück, und zwei Leute gehen vorbei.
+const kasseSzene = <String, Object?>{
+  'handgriff': 'kasse',
+  'id': 'kasse',
+  'titel': 'Kassensturz',
+  'auftrag': 'Zähl nach.',
+  'ende': 'Alles wieder da.',
+  'falsch': ['Nein, nein.'],
+  'gang': 'Hör auf die Schritte.',
+  'klebt': 'Da klebt sie.',
+  'haufen': [
+    {'id': 'eintritt', 'name': 'Eintritt', 'worin': 'korb', 'soll': [2, 1, 0, 3, 0, 0, 0, 1], 'fremd': ['knopf'], 'text': 'Das Körbchen.', 'fund': 'Ein Knopf.', 'gut': 'Stimmt.'},
+    {'id': 'hilde', 'name': 'Hilde', 'worin': 'teller', 'soll': [0, 1, 0, 2, 0, 0, 4, 1], 'ist': [0, 1, 0, 2, 0, 0, 3, 1], 'schein': 10, 'gut': 'Hier fehlt eins.'},
+  ],
+  'gaenger': [
+    {'wer': 'hannes', 'gang': 'stiefel', 'klang': 'regung_geschirr', 'wo': 'guertel', 'wort': 'Klapper!', 'sohle': 'stiefel', 'klebt': 'blatt', 'text': 'Nur ein Blatt.'},
+    {'wer': 'hilde', 'gang': 'schlappen', 'klang': 'muenze', 'wo': 'links', 'wort': 'Klick!', 'sohle': 'pantoffel', 'hat': true, 'text': 'Da ist sie.'},
+  ],
+};
+
 /// Vier Streifen, die an drei Kanten zusammenpassen.
 const streifenSzene = <String, Object?>{
   'handgriff': 'streifen',

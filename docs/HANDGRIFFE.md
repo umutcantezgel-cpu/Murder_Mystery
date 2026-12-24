@@ -836,6 +836,24 @@ Zu allen Gesten einer Runde darf nur eine Karte passen, das prüft `test/handgri
 (`pantomime_spiel.dart`) und als Bewegung in `lib/handgriffe/bild/mime.dart`: wo die Hände sind, wie die Finger stehen und wie
 das Gesicht schaut, zu jedem Zeitpunkt. `Mime` bewegt jede Person des Spiels so.
 
+## `kasse`: zählen, bis es stimmt
+
+Kasse machen an einem Zählbrett mit acht Rinnen. Ein Häufchen antippen kippt es auf das Tuch, ein Wisch mit dem Finger schickt
+jede Münze in ihre Rinne, und was kein Geld ist, auf die Untertasse. Darunter liegt der Zettel: So viele müssten es sein. Passt
+alles, drückt man „Alles stimmt“, sonst tippt man die falsche Rinne an. Gibt es `gaenger`, ist die fehlende Münze mit jemandem
+davongegangen: Man lässt alle ein paar Schritte gehen und hört (und liest), woher das Klicken kommt. Zum Schluss zieht man sie
+aus einem Kaugummi unter der Sohle.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `titel`, `auftrag`, `ende`, `id` | wie oben |
+| `haufen` | zwei bis vier: `id`, `name`, `worin` (`korb`, `kasse`, `teller`, `umschlag`, `glas`, `schwein`, `dose`, `hut`), `soll` und `ist`, je acht Zahlen bis acht (2 €, 1 €, 50, 20, 10, 5, 2, 1 Cent; ohne `ist` stimmt alles), `fremd` (Gegenstände der Nahaufnahme) mit `fund`, was man dazu liest, `schein` in Euro, `text` beim Ausleeren, `gut`, wenn es gezählt ist |
+| `gaenger` | zwei bis vier, oder keine: `wer`, `gang` (`leder`, `gummi`, `holz`, …, wie `gang_…` in `assets/klang`), `klang` dazu, `wo` er herkommt (`links`, `rechts`, `beide`, `guertel`, `hand`), `wort` zum Lesen, `sohle` (`leder`, `stiefel`, `holz`, `pantoffel`), `klebt`, was darunter klebt, `text` dazu; bei genau einem `hat: true` |
+| `gang`, `klebt` | was man liest, wenn es zu den Schuhen geht, und wenn die Münze zu sehen ist |
+| `anfang`, `falsch` | was zuerst dasteht, und was jemand sagt, wenn doch nicht alles stimmt |
+
+In jedem Häufchen passt höchstens eine Rinne nicht. Der zweite Tipp schreibt an jede Rinne, wie viele es sind.
+
 ## `streifen`: Papier zusammenfügen
 
 Ein Text in Streifen. Zwei, die aufeinanderfolgen, haben dieselbe Risskante: Schiebt man sie aneinander, rasten sie ein und

@@ -559,27 +559,84 @@ An jedem Haken hängt ein Umriss aus Kreide. Unter dem Umriss der Heckenschere s
 = Every hook has a chalk outline. Under the outline of the hedge trimmer it says: “Borrowed by Walter. What for?”
 
 // ------------------------------------------------------------- Rätsel
-@raetsel r_kasse art=auswahl
+@raetsel r_kasse art=handgriff
 # Wo sind die zwei Cent?
 = Where are the two cents?
-Jutta hat alle Wege aufgeschrieben, die das Geld heute genommen hat. An einer Stelle ging etwas verloren.
-= Jutta has written down every route the money has taken today. Somewhere along the way something got lost.
-$ loesung: [3]
-+optionen
-Das Eintrittsgeld lag im Körbchen und wurde zweimal gezählt.
-= The entrance money was in the little basket and was counted twice.
-Die Lampions hat Jutta aus der Handkasse bezahlt, passend.
-= Jutta paid for the lanterns out of petty cash, with the exact money.
-Hilde kam zum Bezahlen, ließ ihr Kleingeld fallen und stand beim Aufsammeln darauf. Seitdem klickt ihr linker Schuh.
-= Hilde came to pay, dropped her small change and stood on it while it was being picked up. Her left shoe has been clicking ever since.
-Hannes hat mit einem Schein bezahlt und auf das Wechselgeld verzichtet.
-= Hannes paid with a note and didn’t want any change.
+Zähl nach, wo die zwei Cent fehlen.
+= Count again and find out where the two cents are missing.
 ? Zwei Cent sind klein und aus Metall. Wer hat heute ein neues Geräusch?
 = Two cents are small and made of metal. Who has a new sound today?
 ? Hildes linker Schuh klickt. Aber erst, seit sie ihr Kleingeld fallen ließ.
 = Hilde’s left shoe clicks. But only since she dropped her small change.
 ! Jutta sieht dich an, als hättest du einen Drachen besiegt. „Drei Nächte“, sagt sie. „Letztes Mal habe ich drei Nächte gebraucht.“
 = Jutta looks at you as if you had slain a dragon. “Three nights,” she says. “Last time it took me three nights.”
+$ handgriff: "kasse"
++anfang
+Vier Häufchen, und zu jedem hat Jutta einen Zettel. Tippe eins an und wisch die Münzen in ihre Rinnen.
+= Four piles, and Jutta has a list for each of them. Tap one and swipe the coins into their slots.
++haufen eintritt worin=korb soll=4/5/3/2/2/0/0/0 fremd=knopf
+# Eintritt
+= Admission
+Das Eintrittsgeld lag im Körbchen und wurde zweimal gezählt.
+= The entrance money was in the little basket and was counted twice.
+! Der Eintritt stimmt. Jutta macht einen Haken, so gerade wie ein Grashalm.
+= The admission is right. Jutta makes a tick as straight as a blade of grass.
++fremdes eintritt
+Ein Hosenknopf. Jutta schreibt ihn auf. Für Knöpfe hat sie ein eigenes Heft.
+= A trouser button. Jutta writes it down. She keeps a separate book for buttons.
++haufen lampions worin=kasse soll=2/3/1/4/0/3/2/1
+# Lampions
+= Lanterns
+Die Lampions hat Jutta aus der Handkasse bezahlt, passend.
+= Jutta paid for the lanterns out of petty cash, with the exact money.
+! Die Handkasse stimmt auch. Der rote Fleck an Juttas Hals wird ein bisschen blasser.
+= Petty cash is right, too. The red blotch on Jutta’s neck fades a little.
++haufen hannes worin=umschlag schein=20 soll=1/2/0/1/1/1/0/0
+# Hannes
+= Hannes
+Hannes hat mit einem Schein bezahlt und auf das Wechselgeld verzichtet.
+= Hannes paid with a note and didn’t want any change.
+! Hier ist alles da. Auf dem Umschlag steht: Für neue Kellen. Er hat es selbst nicht gemerkt.
+= Everything’s here. The envelope says: For new ladles. He hasn’t even noticed.
++haufen hilde worin=teller soll=1/0/2/1/3/4/6/5 ist=1/0/2/1/3/4/5/5
+# Hilde
+= Hilde
+Hildes Kleingeld. Beim Bezahlen ist es ihr heruntergefallen, und alle haben beim Aufsammeln geholfen.
+= Hilde’s small change. She dropped it when she came to pay, and everybody helped to pick it up.
+! Hier fehlen sie! Jutta hört auf zu atmen. Zwei Cent gehen nicht von allein weg. Sie sind mit jemandem weggegangen.
+= This is where they’re missing! Jutta stops breathing. Two cents don’t walk off by themselves. They walked off with somebody.
++gang
+Diese vier haben beim Aufsammeln geholfen. Tippe jemanden an und hör auf die Schritte.
+= These four helped to pick up the coins. Tap somebody and listen to their steps.
++gaenger hannes gang=stiefel klang=regung_geschirr wo=guertel sohle=stiefel klebt=basilikum
+# Klapper!
+= Clatter!
+Es waren die zwei Kellen an seiner Schürze. Unter dem Stiefel klebt nur Basilikum. Hannes riecht daran und nickt.
+= It was the two ladles on his apron. There is only basil under the boot. Hannes sniffs it and nods.
++gaenger gisela gang=holz wo=beide sohle=holz klebt=feder
+# Klock!
+= Clop!
+Holzschuhe klingen eben so, und zwar beide. Unter diesem klebt eine Feder. Gisela gibt sie der Amsel zurück.
+= Wooden clogs just sound like that, and both of them do. There is a feather under this one. Gisela gives it back to the blackbird.
++gaenger hilde gang=schlappen klang=muenze wo=links sohle=pantoffel hat=ja
+# Klick!
+= Click!
+Hilde kam zum Bezahlen, ließ ihr Kleingeld fallen und stand beim Aufsammeln darauf. Seitdem klickt ihr linker Schuh.
+= Hilde came to pay, dropped her small change and stood on it while it was being picked up. Her left shoe has been clicking ever since.
++gaenger tarek gang=gummi klang=regung_glas wo=hand sohle=stiefel klebt=bluete
+# Klirr!
+= Clink!
+Das war das Honigglas in seiner Hand. Unter dem Stiefel klebt eine Blüte. Die Bienen hätten sie gern wieder.
+= That was the honey jar in his hand. There is a blossom under the boot. The bees would like it back.
++klebt
+Da klebt sie, mitten in einem alten Kaugummi! Zieh fest daran.
+= There it is, right in the middle of an old piece of chewing gum! Pull hard.
++daneben
+„Nein, nein, nein“, sagt Jutta. „Eine Rinne passt nicht. Ich fühle das im Fingerhut.“
+= “No, no, no,” says Jutta. “One slot doesn’t match. I can feel it in my thimble.”
++daneben
+Jutta schiebt dir die Brille hin. Deine hast du doch auf. Oder?
+= Jutta pushes a pair of glasses across to you. You are wearing yours. Aren’t you?
 
 @raetsel r_ring art=handgriff
 # Alfreds Ring

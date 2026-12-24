@@ -10997,6 +10997,94 @@ class LEn extends L {
       'Look through them once more. Everything is right.';
 
   @override
+  String get handgriff_kasse_auftrag => 'Check every slot against the list.';
+
+  @override
+  String get handgriff_kasse_hilfe =>
+      'Tap one of the piles and swipe the coins into their slots.';
+
+  @override
+  String handgriff_kasse_stand(int nummer, int von) {
+    return '$nummer of $von counted';
+  }
+
+  @override
+  String get handgriff_kasse_vergleiche =>
+      'Does every slot match the number on the list? If not, tap the wrong slot.';
+
+  @override
+  String get handgriff_kasse_stimmt => 'All correct';
+
+  @override
+  String get handgriff_kasse_gut => 'Correct to the cent.';
+
+  @override
+  String handgriff_kasse_zuwenig(String wert) {
+    return 'Something is missing here: $wert.';
+  }
+
+  @override
+  String handgriff_kasse_zuviel(String wert) {
+    return 'There is one too many here: $wert.';
+  }
+
+  @override
+  String handgriff_kasse_cent(String menge) {
+    return '$menge cents';
+  }
+
+  @override
+  String get handgriff_kasse_falsch =>
+      'One of the slots doesn’t match the list. Better count again.';
+
+  @override
+  String handgriff_kasse_rinne_stimmt(String wert) {
+    return 'This slot is fine: $wert. Count again.';
+  }
+
+  @override
+  String get handgriff_kasse_gang => 'Tap somebody and listen to their steps.';
+
+  @override
+  String get handgriff_kasse_schuh => 'Show the shoe';
+
+  @override
+  String get handgriff_kasse_sauber => 'There is no money stuck to this shoe.';
+
+  @override
+  String get handgriff_kasse_klebt => 'There it is! Pull hard.';
+
+  @override
+  String get handgriff_kasse_tipp_haufen =>
+      'This pile hasn’t been counted yet.';
+
+  @override
+  String get handgriff_kasse_tipp_wische =>
+      'Drag your finger across the coins and they jump into their slots.';
+
+  @override
+  String get handgriff_kasse_tipp_vergleiche =>
+      'Now every slot shows how many there are. Compare them with the list.';
+
+  @override
+  String get handgriff_kasse_tipp_rinne => 'Look at this slot. Tap it.';
+
+  @override
+  String get handgriff_kasse_tipp_stimmt => 'Here every slot matches the list.';
+
+  @override
+  String get handgriff_kasse_tipp_hoer =>
+      'Have everybody take a few steps first.';
+
+  @override
+  String get handgriff_kasse_tipp_person =>
+      'This sound comes from the shoe. With the others it comes from somewhere else.';
+
+  @override
+  String get handgriff_kasse_tipp_zieh =>
+      'Hold on to the coin and pull it far away.';
+
+  @override
   String get handgriff_pantomime_auftrag =>
       'Guess what somebody here is showing you without words.';
 

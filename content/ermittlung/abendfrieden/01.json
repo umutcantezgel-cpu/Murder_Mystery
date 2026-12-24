@@ -1986,11 +1986,9 @@
   },
   {
    "id": "r_kasse",
-   "art": "auswahl",
+   "art": "handgriff",
    "titel": "Wo sind die zwei Cent?",
-   "text": [
-    "Jutta hat alle Wege aufgeschrieben, die das Geld heute genommen hat. An einer Stelle ging etwas verloren."
-   ],
+   "text": [],
    "hilfen": [
     "Zwei Cent sind klein und aus Metall. Wer hat heute ein neues Geräusch?",
     "Hildes linker Schuh klickt. Aber erst, seit sie ihr Kleingeld fallen ließ."
@@ -1998,15 +1996,145 @@
    "geloest": [
     "Jutta sieht dich an, als hättest du einen Drachen besiegt. „Drei Nächte“, sagt sie. „Letztes Mal habe ich drei Nächte gebraucht.“"
    ],
-   "loesung": [
-    2
-   ],
-   "optionen": [
-    "Das Eintrittsgeld lag im Körbchen und wurde zweimal gezählt.",
-    "Die Lampions hat Jutta aus der Handkasse bezahlt, passend.",
-    "Hilde kam zum Bezahlen, ließ ihr Kleingeld fallen und stand beim Aufsammeln darauf. Seitdem klickt ihr linker Schuh.",
-    "Hannes hat mit einem Schein bezahlt und auf das Wechselgeld verzichtet."
-   ]
+   "szene": {
+    "titel": "Wo sind die zwei Cent?",
+    "auftrag": "Zähl nach, wo die zwei Cent fehlen.",
+    "handgriff": "kasse",
+    "anfang": "Vier Häufchen, und zu jedem hat Jutta einen Zettel. Tippe eins an und wisch die Münzen in ihre Rinnen.",
+    "haufen": [
+     {
+      "id": "eintritt",
+      "worin": "korb",
+      "soll": [
+       4,
+       5,
+       3,
+       2,
+       2,
+       0,
+       0,
+       0
+      ],
+      "fremd": [
+       "knopf"
+      ],
+      "name": "Eintritt",
+      "text": "Das Eintrittsgeld lag im Körbchen und wurde zweimal gezählt.",
+      "gut": "Der Eintritt stimmt. Jutta macht einen Haken, so gerade wie ein Grashalm.",
+      "fund": "Ein Hosenknopf. Jutta schreibt ihn auf. Für Knöpfe hat sie ein eigenes Heft."
+     },
+     {
+      "id": "lampions",
+      "worin": "kasse",
+      "soll": [
+       2,
+       3,
+       1,
+       4,
+       0,
+       3,
+       2,
+       1
+      ],
+      "name": "Lampions",
+      "text": "Die Lampions hat Jutta aus der Handkasse bezahlt, passend.",
+      "gut": "Die Handkasse stimmt auch. Der rote Fleck an Juttas Hals wird ein bisschen blasser."
+     },
+     {
+      "id": "hannes",
+      "worin": "umschlag",
+      "schein": 20,
+      "soll": [
+       1,
+       2,
+       0,
+       1,
+       1,
+       1,
+       0,
+       0
+      ],
+      "name": "Hannes",
+      "text": "Hannes hat mit einem Schein bezahlt und auf das Wechselgeld verzichtet.",
+      "gut": "Hier ist alles da. Auf dem Umschlag steht: Für neue Kellen. Er hat es selbst nicht gemerkt."
+     },
+     {
+      "id": "hilde",
+      "worin": "teller",
+      "soll": [
+       1,
+       0,
+       2,
+       1,
+       3,
+       4,
+       6,
+       5
+      ],
+      "ist": [
+       1,
+       0,
+       2,
+       1,
+       3,
+       4,
+       5,
+       5
+      ],
+      "name": "Hilde",
+      "text": "Hildes Kleingeld. Beim Bezahlen ist es ihr heruntergefallen, und alle haben beim Aufsammeln geholfen.",
+      "gut": "Hier fehlen sie! Jutta hört auf zu atmen. Zwei Cent gehen nicht von allein weg. Sie sind mit jemandem weggegangen."
+     }
+    ],
+    "gang": "Diese vier haben beim Aufsammeln geholfen. Tippe jemanden an und hör auf die Schritte.",
+    "gaenger": [
+     {
+      "wer": "hannes",
+      "gang": "stiefel",
+      "klang": "regung_geschirr",
+      "wo": "guertel",
+      "sohle": "stiefel",
+      "klebt": "basilikum",
+      "wort": "Klapper!",
+      "text": "Es waren die zwei Kellen an seiner Schürze. Unter dem Stiefel klebt nur Basilikum. Hannes riecht daran und nickt."
+     },
+     {
+      "wer": "gisela",
+      "gang": "holz",
+      "wo": "beide",
+      "sohle": "holz",
+      "klebt": "feder",
+      "wort": "Klock!",
+      "text": "Holzschuhe klingen eben so, und zwar beide. Unter diesem klebt eine Feder. Gisela gibt sie der Amsel zurück."
+     },
+     {
+      "wer": "hilde",
+      "gang": "schlappen",
+      "klang": "muenze",
+      "wo": "links",
+      "sohle": "pantoffel",
+      "hat": true,
+      "wort": "Klick!",
+      "text": "Hilde kam zum Bezahlen, ließ ihr Kleingeld fallen und stand beim Aufsammeln darauf. Seitdem klickt ihr linker Schuh."
+     },
+     {
+      "wer": "tarek",
+      "gang": "gummi",
+      "klang": "regung_glas",
+      "wo": "hand",
+      "sohle": "stiefel",
+      "klebt": "bluete",
+      "wort": "Klirr!",
+      "text": "Das war das Honigglas in seiner Hand. Unter dem Stiefel klebt eine Blüte. Die Bienen hätten sie gern wieder."
+     }
+    ],
+    "klebt": "Da klebt sie, mitten in einem alten Kaugummi! Zieh fest daran.",
+    "falsch": [
+     "„Nein, nein, nein“, sagt Jutta. „Eine Rinne passt nicht. Ich fühle das im Fingerhut.“",
+     "Jutta schiebt dir die Brille hin. Deine hast du doch auf. Oder?"
+    ]
+   },
+   "funde": {}
   },
   {
    "id": "r_ring",

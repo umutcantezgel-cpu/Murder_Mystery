@@ -185,6 +185,9 @@ enum HandgriffArt {
   /// Erraten, was jemand ohne Worte vormacht, und die passende Karte hochhalten.
   pantomime,
 
+  /// Kasse machen: Münzen in ihre Rinnen wischen, mit dem Zettel vergleichen und hören, wer eine mitgenommen hat.
+  kasse,
+
   /// Papierstreifen aneinanderlegen, bis die Risskanten passen, auch verkohlte und solche in Spiegelschrift.
   streifen,
 

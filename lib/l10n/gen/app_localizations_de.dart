@@ -11040,6 +11040,96 @@ class LDe extends L {
       'Schau sie noch einmal in Ruhe durch. Es stimmt alles.';
 
   @override
+  String get handgriff_kasse_auftrag => 'Vergleiche jede Rinne mit dem Zettel.';
+
+  @override
+  String get handgriff_kasse_hilfe =>
+      'Tippe ein Häufchen an und wisch die Münzen in ihre Rinnen.';
+
+  @override
+  String handgriff_kasse_stand(int nummer, int von) {
+    return '$nummer von $von gezählt';
+  }
+
+  @override
+  String get handgriff_kasse_vergleiche =>
+      'Passt jede Rinne zur Zahl auf dem Zettel? Wenn nicht, tippe die falsche Rinne an.';
+
+  @override
+  String get handgriff_kasse_stimmt => 'Alles stimmt';
+
+  @override
+  String get handgriff_kasse_gut => 'Auf den Cent genau.';
+
+  @override
+  String handgriff_kasse_zuwenig(String wert) {
+    return 'Hier fehlt etwas: $wert.';
+  }
+
+  @override
+  String handgriff_kasse_zuviel(String wert) {
+    return 'Hier ist etwas zu viel: $wert.';
+  }
+
+  @override
+  String handgriff_kasse_cent(String menge) {
+    return '$menge Cent';
+  }
+
+  @override
+  String get handgriff_kasse_falsch =>
+      'Eine Rinne passt nicht zum Zettel. Zähl lieber noch einmal.';
+
+  @override
+  String handgriff_kasse_rinne_stimmt(String wert) {
+    return 'Diese Rinne stimmt: $wert. Zähl noch einmal nach.';
+  }
+
+  @override
+  String get handgriff_kasse_gang =>
+      'Tippe jemanden an und hör auf die Schritte.';
+
+  @override
+  String get handgriff_kasse_schuh => 'Schuh zeigen';
+
+  @override
+  String get handgriff_kasse_sauber => 'Unter diesem Schuh klebt kein Geld.';
+
+  @override
+  String get handgriff_kasse_klebt => 'Da klebt sie! Zieh fest daran.';
+
+  @override
+  String get handgriff_kasse_tipp_haufen =>
+      'Dieses Häufchen ist noch nicht gezählt.';
+
+  @override
+  String get handgriff_kasse_tipp_wische =>
+      'Zieh den Finger quer über die Münzen, dann springen sie in ihre Rinnen.';
+
+  @override
+  String get handgriff_kasse_tipp_vergleiche =>
+      'Jetzt steht an jeder Rinne, wie viele es sind. Vergleiche sie mit dem Zettel.';
+
+  @override
+  String get handgriff_kasse_tipp_rinne =>
+      'Sieh dir diese Rinne an. Tippe sie an.';
+
+  @override
+  String get handgriff_kasse_tipp_stimmt => 'Hier passt jede Rinne zum Zettel.';
+
+  @override
+  String get handgriff_kasse_tipp_hoer =>
+      'Lass erst einmal alle ein paar Schritte gehen.';
+
+  @override
+  String get handgriff_kasse_tipp_person =>
+      'Dieses Geräusch kommt vom Schuh. Bei den anderen kommt es woandersher.';
+
+  @override
+  String get handgriff_kasse_tipp_zieh =>
+      'Halte die Münze fest und zieh sie weit weg.';
+
+  @override
   String get handgriff_pantomime_auftrag =>
       'Errate, was hier jemand ohne Worte zeigt.';
 
