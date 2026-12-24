@@ -204,6 +204,17 @@ class AkteStil {
     sigel: 'FA',
   );
 
+  /// Das Puppenhaus: Tapete auf einem Dachboden, Lampenlicht aus sechsunddreißig kleinen Zimmern.
+  static const puppenhaus = AkteStil(
+    id: 'puppenhaus',
+    akzent: Color(0xFFF5B95C),
+    akzentHell: Color(0xFFFFDDA0),
+    hintergrund: Color(0xFF6B3358),
+    nacht: Color(0xFF140A12),
+    signal: Color(0xFFD8472F),
+    sigel: 'PH',
+  );
+
   /// Nachteinsätze: Mondblau, und irgendwo brennt noch Licht.
   static const nachteinsatz = AkteStil(
     id: 'nacht',
@@ -326,6 +337,7 @@ class AkteStil {
         'nacht' => nachteinsatz,
         'strasse' => strasse,
         'altstadt' => altstadt,
+        'puppenhaus' => puppenhaus,
         _ => kerzenmessing,
       };
 

@@ -49,7 +49,7 @@ class DetekteiSeite extends StatefulWidget {
   static Future<void> vorladen() async {
     try {
       final (akten, _, _, _) = await _DetekteiSeiteState._laden();
-      final ids = ['haelfte', 'nacht', 'strasse', 'altstadt', for (final a in akten) a.id];
+      final ids = ['haelfte', 'nacht', 'strasse', 'altstadt', 'puppenhaus', for (final a in akten) a.id];
       void hole(String pfad) => AssetImage(pfad)
           .resolve(ImageConfiguration.empty)
           .addListener(ImageStreamListener((bild, _) => bild.dispose(), onError: (_, _) {}));
@@ -205,11 +205,28 @@ class _DetekteiSeiteState extends State<DetekteiSeite> {
     );
   }
 
+  /// Das Puppenhaus: gleich in die nächste offene Nacht, alle Häuser auf ihrer Seite.
+  Filmtitel _puppenhaus(L l, MetaStore meta) {
+    final geloest = meta.naechte.length;
+    return Filmtitel(
+      id: 'puppenhaus',
+      titel: l.phaus_titel,
+      zeile: l.phaus_unter,
+      marke: l.phaus_marke,
+      spielen: () => context.go('${Routes.puppenhaus}?los=1'),
+      spielenText: l.phaus_beginnen,
+      ansehen: () => context.go(Routes.puppenhaus),
+      ansehenText: l.phaus_alle,
+      vermerk: geloest == 0 ? null : l.phaus_stand(geloest),
+    );
+  }
+
   List<Filmtitel> _filme(L l, List<AkteInfo> akten, Geschichte? g, List<String> naechte, List<String> auftraege, MetaStore meta) => [
     if (g != null && g.kapitel.isNotEmpty) _geschichte(l, g, meta),
     if (naechte.isNotEmpty) _einsaetze(l, naechte, meta),
     if (auftraege.isNotEmpty) _beschattungen(l, auftraege, meta),
     if (auftraege.isNotEmpty) _altstadt(l, meta),
+    _puppenhaus(l, meta),
     for (final (i, a) in akten.indexed)
       Filmtitel(
         id: a.id,
@@ -307,7 +324,7 @@ class _Leinwand extends StatelessWidget {
     final f = MFarben.von(context);
     final rand = (g.width * 0.035).clamp(28.0, 72.0);
     final zahl = math.max(s.filme.length, 1);
-    final plakat = math.min((g.width - 2 * rand - (zahl - 1) * 14) / zahl, g.height * 0.17).clamp(104.0, 200.0);
+    final plakat = math.min((g.width - 2 * rand - (zahl - 1) * 14) / zahl, g.height * 0.17).clamp(96.0, 200.0);
     final streifen = Plakatreihe.hoehe(plakat);
     final titel = math.min(g.width * 0.082, g.height * (g.height < 860 ? 0.12 : 0.145)).clamp(54.0, 170.0);
     // Text und Knöpfe links, das Bild rechts daneben und unter der Leiste: Helle Schrift auf dem hellen Blatt wäre nicht zu lesen.

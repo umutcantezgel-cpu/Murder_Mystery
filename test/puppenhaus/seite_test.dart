@@ -1,0 +1,93 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:mordakte/l10n/lookup.dart';
+import 'package:mordakte/meta/meta_store.dart';
+import 'package:mordakte/puppenhaus/code.dart';
+import 'package:mordakte/puppenhaus/haeuser.dart';
+import 'package:mordakte/puppenhaus/nacht.dart';
+import 'package:mordakte/puppenhaus/planer_seite.dart';
+import 'package:mordakte/puppenhaus/puppenhaus_seite.dart';
+import 'package:mordakte/stil/stil.dart';
+import 'package:provider/provider.dart';
+
+import '../schriften.dart';
+
+void main() {
+  late Puppenwelt welt;
+  setUpAll(ladeSchriften);
+
+  Future<MetaStore> zeige(WidgetTester t, Widget seite) async {
+    t.view.physicalSize = const Size(390, 844);
+    t.view.devicePixelRatio = 1;
+    addTearDown(t.view.reset);
+    final meta = MetaStore.memory();
+    welt = (await t.runAsync(Puppenwelt.laden))!;
+    await t.pumpWidget(ChangeNotifierProvider.value(
+      value: meta,
+      child: MaterialApp(theme: buildMordakteTheme(), locale: const Locale('de'), supportedLocales: L.supportedLocales, localizationsDelegates: L.localizationsDelegates, home: seite),
+    ));
+    await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
+    await t.pump(const Duration(seconds: 1));
+    return meta;
+  }
+
+  Future<void> tippe(WidgetTester t, String key) async {
+    final f = find.byKey(ValueKey(key));
+    await t.ensureVisible(f);
+    await t.pump(const Duration(milliseconds: 400));
+    await t.tap(f, warnIfMissed: false);
+    await t.pump(const Duration(milliseconds: 400));
+  }
+
+  testWidgets('Erste Nacht lösen: falsch zeigen, Beweis sehen, richtig zeigen, Sterne behalten', (t) async {
+    final meta = await zeige(t, const PuppenhausSeite(zurueck: '/'));
+    final n = welt.nacht(welt.haeuser.first.naechte.first)!, falsch = n.dieb == 0 ? 1 : 0;
+    await tippe(t, 'nacht-0');
+    // Alle Puppen an ihren Platz: Tippt man mit einer Puppe in der Hand auf eine andere, geht sie in deren Zimmer.
+    for (var z = 0; z < Haus.zeiten; z++) {
+      await tippe(t, 'uhr-$z');
+      for (var p = 0; p < n.puppen; p++) {
+        await tippe(t, 'puppe-$p');
+        await tippe(t, 'zimmer-${n.wege[p][z]}');
+      }
+    }
+    // Wer alles richtig hinstellt, sieht genau einen Satz rot: die Lüge.
+    expect(find.byIcon(Icons.cancel_rounded), findsOneWidget);
+    await tippe(t, 'phaus-wer');
+    await tippe(t, 'dieb-$falsch');
+    expect(find.textContaining('kann es nicht gewesen sein'), findsOneWidget);
+    expect(meta.naechte, isEmpty);
+    await tippe(t, 'phaus-weiter');
+    await tippe(t, 'phaus-wer');
+    await tippe(t, 'dieb-${n.dieb}');
+    await t.pump(const Duration(seconds: 6));
+    expect(meta.naechte, {'villa.0': 2});
+    await tippe(t, 'phaus-naechste');
+    expect(find.text('Nacht 2'), findsOneWidget);
+  });
+
+  testWidgets('Eine geschickte Nacht öffnet sich gleich, eine kaputte sagt es', (t) async {
+    await zeige(t, const PuppenhausSeite(code: 'kaputt', zurueck: '/'));
+    expect(find.byKey(const ValueKey('phaus-planen')), findsOneWidget);
+    expect(find.text(L.of(t.element(find.byType(RollFlaeche).first)).phaus_kaputt), findsOneWidget);
+    await zeige(t, PuppenhausSeite(key: UniqueKey(), code: welt.haeuser[3].naechte[2], zurueck: '/'));
+    expect(find.byKey(const ValueKey('phaus-wer')), findsOneWidget);
+  });
+
+  testWidgets('Selbst planen: durchs Haus gehen, Ausrede wählen, Nacht mit genau einer Lösung', (t) async {
+    Nacht? probe;
+    late Widget seite;
+    await zeige(t, const SizedBox());
+    seite = PlanerSeite(welt: welt, saat: 4, onProbe: (n) => probe = n, onZu: () {});
+    await zeige(t, seite);
+    await tippe(t, 'haus-theater');
+    for (final r in [3, 5, 4]) {
+      await tippe(t, 'zimmer-$r');
+    }
+    await tippe(t, 'zimmer-1');
+    await tippe(t, 'plan-probe');
+    expect(probe, isNotNull);
+    final n = welt.nacht(Nachtcode.schreibe(probe!));
+    expect(n?.wege[n.dieb].sublist(1), [3, 5, 4]);
+  });
+}

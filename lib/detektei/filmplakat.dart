@@ -80,6 +80,8 @@ class MAktentitel extends StatelessWidget {
     'Night jobs': 'NIGHT\nJOBS',
     'Freie Altstadt': 'FREIE\nALTSTADT',
     'Old town stroll': 'OLD TOWN\nSTROLL',
+    'Das Puppenhaus': 'DAS\nPUPPENHAUS',
+    'The Dollhouse': 'THE\nDOLLHOUSE',
   };
 
   @override
