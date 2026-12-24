@@ -10195,6 +10195,7 @@
   "@zeitung_kw_laenge": {"placeholders": {"n": {"type": "int"}}},
   "zeitung_kw_loesung": "Lösungswort",
   "zeitung_kw_loeschen": "Buchstabe löschen",
+  "zeitung_kw_schreiben": "Buchstaben wählen",
   "zeitung_bild_original": "Original",
   "zeitung_bild_faelschung": "Fälschung",
   "zeitung_bild_stand": "{g} von {n} Unterschieden",

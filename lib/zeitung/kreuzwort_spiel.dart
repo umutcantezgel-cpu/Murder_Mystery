@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 
 import '../klang/klang.dart';
 import '../l10n/lookup.dart';
+import '../stil/fokus_rahmen.dart';
 import '../stil/stil.dart';
 import 'kreuzwort.dart';
 import 'papier.dart';
@@ -13,7 +14,7 @@ import 'papier.dart';
 /// Das Kreuzworträtsel zum Ausfüllen: Bleistift, bis ein Wort stimmt, dann Tinte.
 ///
 /// Am Handy liegt unter dem Gitter der Hinweis und darunter eine eigene Tastatur, am PC stehen alle Hinweise
-/// daneben, und man schreibt einfach los.
+/// daneben, und man schreibt einfach los. Am Controller führt A vom Gitter zu gezeichneten Buchstaben, B wieder zurück.
 class KreuzwortSpiel extends StatefulWidget {
   const KreuzwortSpiel({super.key, required this.raetsel, required this.titel, this.buchstaben = '', this.hilfen = 0, required this.onStand, required this.onFertig, required this.onZu});
 
@@ -49,6 +50,10 @@ class KreuzwortSpielState extends State<KreuzwortSpiel> with SingleTickerProvide
   /// Falsche Buchstaben, rot unterstrichen, bis man sie ändert.
   final _falsch = <int>{};
   final _fokus = FocusNode(debugLabel: 'kreuzwort');
+
+  /// Die gezeichneten Buchstaben, und welcher zuletzt gedrückt wurde. Den Anfang macht die Mitte.
+  final _tastenFokus = <String, FocusNode>{};
+  var _zuletzt = 'G';
   final _rollen = {true: ScrollController(), false: ScrollController()};
   final _zeilen = <int, GlobalKey>{};
   bool _fertig = false;
@@ -64,13 +69,29 @@ class KreuzwortSpielState extends State<KreuzwortSpiel> with SingleTickerProvide
   }
 
   @override
+  void initState() {
+    super.initState();
+    Eingabe.pad.addListener(_padGewechselt);
+  }
+
+  @override
   void dispose() {
+    Eingabe.pad.removeListener(_padGewechselt);
     _tinte.dispose();
     _fokus.dispose();
+    for (final k in _tastenFokus.values) {
+      k.dispose();
+    }
     for (final r in _rollen.values) {
       r.dispose();
     }
     super.dispose();
+  }
+
+  /// Wer wieder zu Maus oder Tastatur greift, schreibt gleich ins Gitter.
+  void _padGewechselt() {
+    setState(() {});
+    if (!Eingabe.pad.value) _fokus.requestFocus();
   }
 
   void _waehle(int wort, [int? feld]) {
@@ -129,6 +150,9 @@ class KreuzwortSpielState extends State<KreuzwortSpiel> with SingleTickerProvide
       if (felder.skip(i + 1).any((f) => !_fest(f))) setState(() => _feld = felder[i + 1]);
     }
   }
+
+  /// Für Tests: was gerade dasteht, ein Zeichen je Kästchen.
+  String get stand => _da.join();
 
   /// Für Tests und Bilder: wählt das Wort [wort] und schreibt [text] an die nächste freie Stelle.
   void probiere(int wort, String text) {
@@ -210,6 +234,18 @@ class KreuzwortSpielState extends State<KreuzwortSpiel> with SingleTickerProvide
     if (e is KeyUpEvent) return KeyEventResult.ignored;
     final k = e.logicalKey;
     if (HardwareKeyboard.instance.isControlPressed || HardwareKeyboard.instance.isMetaPressed || HardwareKeyboard.instance.isAltPressed) return KeyEventResult.ignored;
+    final pad = Eingabe.pad.value;
+    // Steht die Wahl auf einem Knopf oder einem gezeichneten Buchstaben, gehören ihm Pfeile und Eingabe.
+    if (!node.hasPrimaryFocus) {
+      switch (k) {
+        case LogicalKeyboardKey.arrowLeft || LogicalKeyboardKey.arrowRight || LogicalKeyboardKey.arrowUp || LogicalKeyboardKey.arrowDown:
+        case LogicalKeyboardKey.enter || LogicalKeyboardKey.numpadEnter || LogicalKeyboardKey.space:
+          return KeyEventResult.ignored;
+        case LogicalKeyboardKey.escape:
+          _fokus.requestFocus();
+          return KeyEventResult.handled;
+      }
+    }
     void gehe(int dx, int dy) {
       var x = _feld % _r.breite + dx, y = _feld ~/ _r.breite + dy;
       while (x >= 0 && x < _r.breite && y >= 0 && y < _r.hoehe) {
@@ -237,6 +273,16 @@ class KreuzwortSpielState extends State<KreuzwortSpiel> with SingleTickerProvide
         _loesche();
       case LogicalKeyboardKey.space:
         _tippeFeld(_feld);
+      case LogicalKeyboardKey.enter when pad:
+        if (_tastenFokus[_zuletzt] case final ziel?) FokusRahmen.waehle(ziel);
+      case LogicalKeyboardKey.pageUp:
+        _springe(-1);
+      case LogicalKeyboardKey.pageDown:
+        _springe(1);
+      case LogicalKeyboardKey.keyL when pad:
+        _loesche();
+      case LogicalKeyboardKey.keyN when pad:
+        if (e is KeyDownEvent) _hilf();
       case LogicalKeyboardKey.enter || LogicalKeyboardKey.numpadEnter:
         _springe(1);
       case LogicalKeyboardKey.escape:
@@ -249,8 +295,8 @@ class KreuzwortSpielState extends State<KreuzwortSpiel> with SingleTickerProvide
     return KeyEventResult.handled;
   }
 
-  /// Ohne echte Tastatur braucht es die gezeichnete.
-  bool get _mitTasten => switch (defaultTargetPlatform) { TargetPlatform.android || TargetPlatform.iOS => true, _ => !MRahmen.doppelseite(context) || !kIsWeb && MediaQuery.sizeOf(context).height > 820 };
+  /// Ohne echte Tastatur braucht es die gezeichnete, auch am Controller.
+  bool get _mitTasten => Eingabe.pad.value || switch (defaultTargetPlatform) { TargetPlatform.android || TargetPlatform.iOS => true, _ => !MRahmen.doppelseite(context) || !kIsWeb && MediaQuery.sizeOf(context).height > 820 };
 
   @override
   Widget build(BuildContext context) {
@@ -302,7 +348,15 @@ class KreuzwortSpielState extends State<KreuzwortSpiel> with SingleTickerProvide
       onDanach: () => _springe(1),
       onDrehen: _r.woerterVon[_feld]!.length > 1 ? () => _tippeFeld(_feld) : null,
     );
-    final tasten = _mitTasten ? _Tasten(onBuchstabe: _schreibe, onWeg: _loesche) : null;
+    final tasten = _mitTasten ? _Tasten(
+            onBuchstabe: (c) {
+              _zuletzt = c;
+              _schreibe(c);
+            },
+            onWeg: _loesche,
+            fokus: (c) => _tastenFokus.putIfAbsent(c, () => FocusNode(debugLabel: 'Buchstabe $c')),
+          )
+        : null;
     return Focus(
       focusNode: _fokus,
       autofocus: true,
@@ -312,6 +366,7 @@ class KreuzwortSpielState extends State<KreuzwortSpiel> with SingleTickerProvide
         unter: l.zeitung_kw_stand(geloest, _r.felder.length),
         onZu: widget.onZu,
         knoepfe: knoepfe,
+        pad: const {'kw-hilfe': 'Y'},
         child: breit
             ? Row(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -505,9 +560,12 @@ class _Schlusswort extends StatelessWidget {
 
 /// Eine kleine Schreibmaschinentastatur. Umlaute schreibt man im Gitter als zwei Buchstaben, darum fehlen sie.
 class _Tasten extends StatelessWidget {
-  const _Tasten({required this.onBuchstabe, required this.onWeg});
+  const _Tasten({required this.onBuchstabe, required this.onWeg, required this.fokus});
   final void Function(String) onBuchstabe;
   final VoidCallback onWeg;
+
+  /// Der Fokus zu einem Buchstaben; das Löschen heißt `weg`.
+  final FocusNode Function(String) fokus;
 
   @override
   Widget build(BuildContext context) {
@@ -515,29 +573,35 @@ class _Tasten extends StatelessWidget {
     return LayoutBuilder(
       builder: (context, box) {
         final b = math.min(box.maxWidth / 10, 58.0), h = MediaQuery.sizeOf(context).height < 700 ? 42.0 : 50.0;
-        Widget taste(Widget kind, String key, String text, double breite, VoidCallback onTap) => Semantics(
+        Widget taste(Widget kind, String id, String text, double breite, VoidCallback onTap) => Semantics(
           button: true,
           label: text,
           excludeSemantics: true,
           onTap: onTap,
           child: GestureDetector(
-            key: ValueKey(key),
+            key: ValueKey('taste-$id'),
             behavior: HitTestBehavior.opaque,
             // Auf den Finger reagieren, nicht erst auf das Loslassen: Sonst verschluckt schnelles Tippen Buchstaben.
             onTapDown: (_) => onTap(),
-            child: SizedBox(
-              width: breite,
-              height: h,
-              child: Padding(
-                padding: const EdgeInsets.all(2.5),
-                child: DecoratedBox(
-                  decoration: BoxDecoration(
-                    color: const Color(0xFFFBF6EA),
-                    borderRadius: BorderRadius.circular(5),
-                    border: Border.all(color: const Color(0xFFB9AC92)),
-                    boxShadow: const [BoxShadow(color: Color(0xFF8D7F68), offset: Offset(0, 2))],
+            child: Actions(
+              actions: {ActivateIntent: CallbackAction<ActivateIntent>(onInvoke: (_) => onTap())},
+              child: Focus(
+                focusNode: fokus(id),
+                child: SizedBox(
+                  width: breite,
+                  height: h,
+                  child: Padding(
+                    padding: const EdgeInsets.all(2.5),
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        color: const Color(0xFFFBF6EA),
+                        borderRadius: BorderRadius.circular(5),
+                        border: Border.all(color: const Color(0xFFB9AC92)),
+                        boxShadow: const [BoxShadow(color: Color(0xFF8D7F68), offset: Offset(0, 2))],
+                      ),
+                      child: Center(child: kind),
+                    ),
                   ),
-                  child: Center(child: kind),
                 ),
               ),
             ),
@@ -549,9 +613,21 @@ class _Tasten extends StatelessWidget {
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  for (final c in r.split('')) taste(Text(c, style: MDruckSchrift.text.copyWith(fontSize: 21, height: 1, fontWeight: FontWeight.w700)), 'taste-$c', c, b, () => onBuchstabe(c)),
-                  if (i == 2) taste(const Icon(Icons.backspace_outlined, size: 22, color: MDruck.tinte), 'taste-weg', L.of(context).zeitung_kw_loeschen, b * 1.5, onWeg),
+                  for (final c in r.split('')) taste(Text(c, style: MDruckSchrift.text.copyWith(fontSize: 21, height: 1, fontWeight: FontWeight.w700)), c, c, b, () => onBuchstabe(c)),
+                  if (i == 2) taste(const Icon(Icons.backspace_outlined, size: 22, color: MDruck.tinte), 'weg', L.of(context).zeitung_kw_loeschen, b * 1.5, onWeg),
                 ],
+              ),
+            if (Eingabe.pad.value)
+              Padding(
+                padding: const EdgeInsets.only(top: 8),
+                child: Wrap(
+                  spacing: 16,
+                  runSpacing: 4,
+                  children: [
+                    for (final (knopf, text) in [('A', L.of(context).zeitung_kw_schreiben), ('X', L.of(context).zeitung_kw_loeschen), ('RB', L.of(context).zeitung_kw_danach)])
+                      Row(mainAxisSize: MainAxisSize.min, children: [MTaste(knopf, farbe: MDruck.tinte), const SizedBox(width: 6), Text(text, style: MDruckSchrift.text.copyWith(fontSize: 15, height: 1.2))]),
+                  ],
+                ),
               ),
           ],
         );

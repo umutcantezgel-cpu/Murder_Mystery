@@ -198,6 +198,57 @@ void main() {
     expect(_gewaehlt(), 'unten');
   });
 
+  testWidgets('Ein Regler hält das Steuerkreuz nicht fest: links und rechts stellen, hoch und runter gehen weiter', (t) async {
+    var wert = 0.5;
+    await _zeigen(
+      t,
+      // Wie am Rechner: Dort nimmt ein Slider sonst alle vier Pfeile.
+      MediaQuery(
+        data: const MediaQueryData(size: Size(800, 600)),
+        child: StatefulBuilder(
+          builder: (_, neu) => Column(children: [
+            MKnopf(text: 'oben', onPressed: () {}),
+            MReglerZeile(text: 'Lautstärke', wert: wert, stufen: 10, onChanged: (v) => neu(() => wert = v)),
+            MKnopf(text: 'unten', art: MKnopfArt.zweit, onPressed: () {}),
+          ]),
+        ),
+      ),
+    );
+    await _taste(t, LogicalKeyboardKey.arrowDown);
+    expect(_gewaehlt(), 'oben');
+    await _taste(t, LogicalKeyboardKey.arrowDown);
+    await _taste(t, LogicalKeyboardKey.arrowRight);
+    expect(wert, closeTo(0.6, 0.001));
+    await _taste(t, LogicalKeyboardKey.arrowDown);
+    expect(_gewaehlt(), 'unten');
+    expect(wert, closeTo(0.6, 0.001));
+  });
+
+  testWidgets('Aus einer Fläche, die selbst auf Tasten hört, geht es hinein und innen weiter, nicht auf sie zurück', (t) async {
+    final flaeche = FocusNode();
+    addTearDown(flaeche.dispose);
+    await _zeigen(
+      t,
+      Focus(
+        focusNode: flaeche,
+        autofocus: true,
+        child: SizedBox.expand(
+          child: Column(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+            MTipp(onTap: () {}, child: const SizedBox(height: 60, child: Text('oben'))),
+            MTipp(onTap: () {}, child: const SizedBox(height: 60, child: Text('unten'))),
+          ]),
+        ),
+      ),
+    );
+    expect(primaryFocus, flaeche);
+    await _taste(t, LogicalKeyboardKey.arrowDown);
+    expect(_gewaehlt(), 'oben');
+    await _taste(t, LogicalKeyboardKey.arrowDown);
+    expect(_gewaehlt(), 'unten');
+    await _taste(t, LogicalKeyboardKey.arrowUp);
+    expect(_gewaehlt(), 'oben');
+  });
+
   testWidgets('Aus der Leiste zurück in die Spalte verpufft kein Pfeil', (t) async {
     Widget knopf(String text) => MKnopf(text: text, art: MKnopfArt.zweit, onPressed: () {});
     await _zeigen(

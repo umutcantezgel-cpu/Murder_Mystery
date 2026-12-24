@@ -12474,6 +12474,9 @@ class LEn extends L {
   String get zeitung_kw_loeschen => 'Delete letter';
 
   @override
+  String get zeitung_kw_schreiben => 'Choose letters';
+
+  @override
   String get zeitung_bild_original => 'Original';
 
   @override

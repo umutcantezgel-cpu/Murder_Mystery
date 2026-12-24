@@ -270,15 +270,17 @@ class _BandSeiteState extends State<BandSeite> with SingleTickerProviderStateMix
                 children: [
                   ExcludeSemantics(child: Text('${(_g.regler * 100).round()} %', style: s.marke.copyWith(fontSize: breit ? 17 : 15))),
                   Expanded(
-                    child: Slider(
-                      key: const ValueKey('ohr-tempo'),
-                      value: _g.regler,
-                      min: 0.5,
-                      max: 1.5,
-                      divisions: 20,
-                      label: l.ohr_tempo,
-                      semanticFormatterCallback: (v) => '${l.ohr_tempo} ${(v * 100).round()} %',
-                      onChanged: _g.setzeRegler,
+                    child: MQuerRegler(
+                      child: Slider(
+                        key: const ValueKey('ohr-tempo'),
+                        value: _g.regler,
+                        min: 0.5,
+                        max: 1.5,
+                        divisions: 20,
+                        label: l.ohr_tempo,
+                        semanticFormatterCallback: (v) => '${l.ohr_tempo} ${(v * 100).round()} %',
+                        onChanged: _g.setzeRegler,
+                      ),
                     ),
                   ),
                 ],

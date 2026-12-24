@@ -3,7 +3,8 @@
 //   GERAET=quer,klein SPRACHE=en flutter test --no-pub tool/ermittlung/griffe_test.dart
 // KAP nennt Kapitel, NUR eine Art (`tonband`), BILD=1 legt zu jedem Fund ein Bild nach build/bild/griffe/, BILD=alle zu
 // jeder Aufgabe, SCHRIFT vergrößert die Schrift. TIPP=1 drückt nur auf „Tipp“ und „Fertig“ und nennt Aufgaben, die sich so
-// nicht lösen lassen: Wer gar nicht weiterweiß, bliebe dort stecken.
+// nicht lösen lassen: Wer gar nicht weiterweiß, bliebe dort stecken. TASTEN=1 tut dasselbe mit den Knöpfen des Controllers
+// (Y, X, A) und nennt Aufgaben, in denen das Kreuz nichts bewegt.
 import 'dart:convert';
 import 'dart:io';
 import 'dart:ui' as ui;
@@ -37,7 +38,7 @@ class _Platte extends AssetBundle {
 
 void main() {
   final umgebung = Platform.environment;
-  final geraete = (umgebung['GERAET'] ?? 'handy').split(','), sprache = umgebung['SPRACHE'] ?? 'de', nur = umgebung['NUR'], bild = umgebung['BILD'], tipp = umgebung['TIPP'] != null;
+  final geraete = (umgebung['GERAET'] ?? 'handy').split(','), sprache = umgebung['SPRACHE'] ?? 'de', nur = umgebung['NUR']?.split(','), bild = umgebung['BILD'], tasten = umgebung['TASTEN'] != null, tipp = tasten || umgebung['TIPP'] != null;
   final schrift = double.parse(umgebung['SCHRIFT'] ?? '1');
   final kapitel = umgebung['KAP']?.split(',') ?? ((jsonDecode(File('content/ermittlung/index.json').readAsStringSync()) as Map)['kapitel'] as List).cast<String>();
   final platte = _Platte();
@@ -64,7 +65,7 @@ void main() {
         if (r.art == RaetselArt.schleichen) continue;
         final szene = raetselSzene(r.art.name, r.daten) ?? r.daten['szene'] as Json;
         final art = szene['handgriff'] as String?;
-        if (nur != null && nur != art && nur != r.id) continue;
+        if (nur != null && !nur.contains(art) && !nur.contains(r.id)) continue;
         for (final geraet in geraete) {
           t.view.physicalSize = geraeteMasse[geraet]!;
           var fertig = false;
@@ -111,13 +112,31 @@ void main() {
               b.dispose();
             });
           }
+          if (tasten) {
+            // Ohne `Tastatur` darüber sagt der Rückgabewert, ob die Szene selbst mit dem Kreuz etwas anfängt.
+            final geruehrt = <LogicalKeyboardKey>[];
+            for (final p in const [LogicalKeyboardKey.arrowRight, LogicalKeyboardKey.arrowDown, LogicalKeyboardKey.arrowLeft, LogicalKeyboardKey.arrowUp]) {
+              if (await t.sendKeyDownEvent(p)) geruehrt.add(p);
+              await t.pump(const Duration(milliseconds: 40));
+              await t.sendKeyUpEvent(p);
+              await t.pump(const Duration(milliseconds: 40));
+            }
+            if (geruehrt.isEmpty) {
+              funde.add('[$geraet $sprache] ${r.id} ($art): das Kreuz bewirkt nichts');
+              stdout.writeln(funde.last);
+            }
+          }
           if (tipp) {
             var mal = 0;
             for (var n = 0; n < 700 && !fertig; n++) {
               await t.pump(const Duration(milliseconds: 100));
               final knopf = find.byKey(const Key('handgriff-tipp')).hitTestable();
               final weiter = find.byWidgetPredicate((w) => w is MKnopf && w.art == MKnopfArt.haupt && w.onPressed != null).hitTestable();
-              if (n % 5 == 4 && weiter.evaluate().isNotEmpty) {
+              if (tasten) {
+                if (n % 5 == 0) mal++;
+                final k = switch (n % 5) { 0 => LogicalKeyboardKey.keyN, 2 => LogicalKeyboardKey.keyL, 4 when weiter.evaluate().isNotEmpty => LogicalKeyboardKey.enter, _ => null };
+                if (k != null) await t.sendKeyEvent(k);
+              } else if (n % 5 == 4 && weiter.evaluate().isNotEmpty) {
                 await t.tap(weiter.last, warnIfMissed: false);
               } else if (n % 5 == 0 && knopf.evaluate().isNotEmpty) {
                 mal++;
