@@ -4,6 +4,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/handgriffe/befragen.dart';
 import 'package:mordakte/handgriffe/befragen_spiel.dart';
@@ -228,9 +229,17 @@ void main() {
       await _zeige(t, s, karte: true);
       expect(find.byType(FundKarte), findsNothing);
       final spiel = t.state<BefragenState>(find.byType(Befragen)).spiel;
-      await _tippe(t, (spiel.jetzt! as Tontreffen).antworten.firstWhere((a) => a.gut == (daneben ? 0 : 2)).text);
-      await warte(t);
-      await t.tap(find.byKey(const Key('befragen-weiter')));
+      final antworten = (spiel.jetzt! as Tontreffen).antworten;
+      if (daneben) {
+        // Am Rechner geht es auch ganz ohne Maus: Ziffer für die Antwort, Eingabetaste für weiter.
+        await t.sendKeyEvent(LogicalKeyboardKey(LogicalKeyboardKey.digit1.keyId + antworten.indexWhere((a) => a.gut == 0)));
+        await warte(t);
+        await t.sendKeyEvent(LogicalKeyboardKey.enter);
+      } else {
+        await _tippe(t, antworten.firstWhere((a) => a.gut == 2).text);
+        await warte(t);
+        await t.tap(find.byKey(const Key('befragen-weiter')));
+      }
       // Drei Sätze lang nur zuhören, dann den falschen antippen.
       await warte(t, 180);
       await _tippe(t, (spiel.jetzt! as Gesichtlesen).saetze.firstWhere((s) => s.falsch).text);
