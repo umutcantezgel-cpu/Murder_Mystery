@@ -1,4 +1,9 @@
 import '../handgriffe/handgriff.dart';
+import '../ui/widgets/portrait.dart' show PortraitStimmung;
+
+/// Was jemand sofort auf eine Frage der Befragung erwidert, und mit welcher Miene. Nur Ton, nie
+/// eine Tatsache: Was zählt, steht in den Karten der Antwort.
+typedef Erwiderung = ({String text, PortraitStimmung miene});
 
 /// Die Stellen einer Akte, die man selbst absuchen kann, statt zu würfeln
 /// (`content/handgriffe/<akte>.json`). Je Suche der Entscheidungen und je
@@ -8,14 +13,24 @@ import '../handgriffe/handgriff.dart';
 /// nur, wenn dieser Fakt im gespielten Verlauf entsteht, eines mit `ohne` (ein
 /// Fakt oder eine Liste) nur, wenn keiner davon entsteht. So zeigt die Szene nie etwas anderes als die Fundkarte.
 class Handarbeit {
-  const Handarbeit(this._stellen);
+  const Handarbeit(this._stellen, [this._erwiderungen = const {}]);
 
-  factory Handarbeit.ausJson(Map<String, Object?> json) => Handarbeit({
-    for (final MapEntry(:key, :value) in (json['stellen']! as Map).cast<String, Object?>().entries)
-      key: [for (final s in value! as List) (s as Map).cast<String, Object?>()],
+  factory Handarbeit.ausJson(Map<String, Object?> json) => Handarbeit(_listen(json['stellen']), {
+    for (final MapEntry(:key, :value) in _listen(json['nachfragen']).entries)
+      key: [for (final e in value) (text: e.text('text'), miene: PortraitStimmung.values.byName(e.text('miene')))],
   });
 
+  static Map<String, List<Map<String, Object?>>> _listen(Object? json) => {
+    if (json is Map)
+      for (final MapEntry(:key, :value) in json.cast<String, Object?>().entries) key: [for (final s in value! as List) (s as Map).cast<String, Object?>()],
+  };
+
   final Map<String, List<Map<String, Object?>>> _stellen;
+  final Map<String, List<Erwiderung>> _erwiderungen;
+
+  /// Je Frage der Befragung [befragung] (`bf_<rolle>_<runde>`) die Erwiderung, in der Reihenfolge
+  /// der Fragen; leer, wenn die Akte keine hat.
+  List<Erwiderung> erwiderungen(String befragung) => _erwiderungen[befragung] ?? const [];
 
   /// Kennungen aller Stellen: Optionen und Abstecher.
   Iterable<String> get stellen => _stellen.keys;
