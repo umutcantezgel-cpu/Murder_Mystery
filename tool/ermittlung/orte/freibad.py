@@ -283,7 +283,7 @@ NEUE = [
            'Macht die lauteste Musik im ganzen Tal. Seit Mittwoch macht sie keine und sagt nicht, warum.')
     | kleidung('Gelbe Schürze, Kopftuch, große Ohrringe'),
     person('emil', 'Emil', 'Emil Sauer', 7, 'm', 'Steht am Zaun', 'am_zaun',
-           {'haut': '#f3cdae', 'haar': '#c9873d', 'kopf': 'none', 'statur': 'small', 'schnitt': 'suit'}, '#4C9A5B', 'Froschgrün',
+           {'haut': '#f3cdae', 'haar': '#c9873d', 'kopf': 'none', 'statur': 'child', 'schnitt': 'suit'}, '#4C9A5B', 'Froschgrün',
            'Hat ein Handtuch, eine Badehose und vierzig Cent zu wenig.')
     | kleidung('Grüne Badehose, Handtuch mit Fröschen um den Hals'),
     person('rui', 'Rui', 'Rui Santos', 29, 'm', 'Stoppt die Zeiten beim Schwimmverein', 'an_den_klappstuehlen',
@@ -292,7 +292,7 @@ NEUE = [
     | kleidung('Grünes Vereinshemd, kurze Hose, Stoppuhr um den Hals', 'Notizblock'),
     # Sie sieht aus wie im März; dort steht sie nur im Kapitel und nicht auf der Karte.
     person('jette', 'Jette', 'Jette Tietjen', 12, 'w', 'Hat keine Angst vor Brettern', 'am_sprungbecken',
-           {'haut': '#efc8a8', 'haar': '#4a3626', 'kopf': 'none', 'statur': 'small', 'schnitt': 'suit'}, '#C2572B', 'Rostrot',
+           {'haut': '#efc8a8', 'haar': '#4a3626', 'kopf': 'none', 'statur': 'child', 'schnitt': 'suit'}, '#C2572B', 'Rostrot',
            'Springt zuerst und denkt danach. Bisher ging das immer gut aus.')
     | kleidung('Roter Badeanzug, darüber ein Hemd ihres Vaters'),
 ]
