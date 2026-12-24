@@ -218,6 +218,12 @@ abstract interface class SzenenDinge {
   void benutzeDing(int x, int y);
 }
 
+/// Optional: Orte liegen oft auf dem freien Boden vor einem Möbel. Wer das Möbel antippt, meint den Ort.
+abstract interface class SzenenMoebelorte {
+  /// Kennung des Orts, um den es am Möbel auf ([x], [y]) geht und der noch etwas zeigt.
+  String? ortAmMoebel(int x, int y);
+}
+
 /// Optional: Der Detektiv belauscht ein Gespräch oder folgt jemandem. Der
 /// Renderer führt den Gang ([Schleichen.schritt]), stellt die Beteiligten hin
 /// und zeigt Blickfelder und Verdacht. Wie es ausging, erfährt die Szene über
