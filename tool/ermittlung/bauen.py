@@ -136,6 +136,8 @@ class Drehbuch:
             return teil  # was jemand sagt, wenn das Häufchen gezählt ist
         if zeichen == '!' and teil.typ == 'ding' and any(w == 'handgriff' and 'faust' in t for _, w, t in b.texte):
             return teil  # was jemand sagt, wenn er das falsche noch einmal bekommt
+        if zeichen in '!?' and teil.typ == 'steht' and any(w == 'handgriff' and 'kette' in t for _, w, t in b.texte):
+            return teil  # was jemand sagt, wenn er falsch steht oder schon zugepackt hat
         if zeichen == '!' and teil.typ == 'runde' and any(w == 'handgriff' and 'pantomime' in t for _, w, t in b.texte):
             return teil  # was geschieht, wenn richtig geraten ist
         if zeichen == '!' and not teil.worte_text('!') and (
@@ -489,6 +491,16 @@ def handgriff(d, b, felder, kapitel):
                 szene.setdefault('dinge', []).append({'id': t.id} | dict(t.werte) | {'name': titel(t)} | ({'text': zusammen(d, zeilen)} if zeilen else {}) | ({'falsch': zusammen(d, t.worte_text('!'))} if t.worte_text('!') else {}))
             else:
                 szene[t.typ] = zusammen(d, zeilen)
+            continue
+        if t.typ in ('steht', 'anfang', 'daneben') and szene['handgriff'] == 'kette':
+            if t.typ == 'steht':
+                # `+steht frank` mit `# Frank`, darunter, wo er stehen will, mit `! `, was er sagt, wenn er falsch steht, und mit
+                # `? `, was man sieht, wenn er schon zugepackt hat. Von vorn nach hinten, so wie es am Ende richtig ist
+                szene.setdefault('leute', []).append({'id': t.id} | {k: wert(v) for k, v in t.werte.items()} | {'name': titel(t), 'wunsch': zusammen(d, zeilen)} | {w: zusammen(d, t.worte_text(z)) for z, w in (('!', 'falsch'), ('?', 'text')) if t.worte_text(z)})
+            elif t.typ == 'anfang':
+                szene['anfang'] = zusammen(d, zeilen)
+            else:
+                szene.setdefault('falsch', []).append(zusammen(d, zeilen))
             continue
         if t.typ in ('haufen', 'fremdes', 'gaenger', 'anfang', 'gang', 'klebt', 'daneben') and szene['handgriff'] == 'kasse':
             if t.typ == 'haufen':

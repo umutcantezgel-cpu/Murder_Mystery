@@ -942,6 +942,18 @@
    "was": "seil",
    "farbe": "7A4F5E"
   },
+  "kette": {
+   "name": [
+    "Menschenkette",
+    "Human chain"
+   ],
+   "text": [
+    "Jeder will woanders stehen, und alle haben recht.",
+    "Everybody wants to stand somewhere else, and they are all right."
+   ],
+   "was": "schachfigur",
+   "farbe": "7E5A3A"
+  },
   "kasse": {
    "name": [
     "Kassensturz",
@@ -2327,6 +2339,188 @@
      [
       "Danach musste ich niesen.",
       "It made me sneeze afterwards."
+     ]
+    ]
+   }
+  },
+  "kette": {
+   "titel": [
+    [
+     "Alle an ein Kabel",
+     "Everybody on one cable"
+    ],
+    [
+     "Bitte aufstellen",
+     "Line up, please"
+    ],
+    [
+     "Wer steht neben wem?",
+     "Who stands next to whom?"
+    ],
+    [
+     "Hau ruck",
+     "Heave"
+    ],
+    [
+     "Einer nach dem anderen",
+     "One after another"
+    ]
+   ],
+   "auftrag": [
+    "Frag alle, wo sie stehen wollen.",
+    "Ask everybody where they want to stand."
+   ],
+   "ende": [
+    [
+     "Alle haben zugepackt, und niemand wollte noch einmal tauschen. Das hat es hier noch nie gegeben.",
+     "Everybody has hold of it, and nobody wanted to swap again. That has never happened here before."
+    ],
+    [
+     "Das Kabel ist straff. Wohin es führt, fragt erst jetzt jemand.",
+     "The cable is taut. Only now does somebody ask where it goes."
+    ],
+    [
+     "Es passt. Draußen ist etwas ein Stück näher gekommen.",
+     "It works. Outside, something has come a little closer."
+    ]
+   ],
+   "hilfen": [
+    [
+     "Fang mit jemandem an, der genau sagt, wo er steht.",
+     "Start with somebody who says exactly where they stand."
+    ],
+    [
+     "Beim Anpacken hält alles bis zum Ersten, der falsch steht. Davor stimmt es schon.",
+     "When they grab hold, everything holds up to the first one in the wrong place. Everything before that is right."
+    ]
+   ],
+   "anfang": [
+    [
+     "Noch steht jeder da, wo gerade Platz war. Tippe alle einmal an.",
+     "For now, everybody is standing wherever there was room. Tap each of them once."
+    ],
+    [
+     "Alle wollen helfen, und alle wollen woanders stehen. Frag sie der Reihe nach.",
+     "Everybody wants to help, and everybody wants to stand somewhere else. Ask them one by one."
+    ]
+   ],
+   "falsch": [
+    [
+     "{A} greift ins Leere und tut, als wäre das Absicht gewesen.",
+     "{A} grabs at thin air and pretends it was on purpose."
+    ],
+    [
+     "„Hier stehe ich falsch“, sagt {A}. „Das spürt man im Arm.“",
+     "“I’m in the wrong place,” says {A}. “You can feel it in your arm.”"
+    ],
+    [
+     "{A} rutscht ab. Das Kabel kann nichts dafür.",
+     "{A} loses hold. It isn’t the cable’s fault."
+    ],
+    [
+     "{A} lässt los und sieht sich nach einem besseren Platz um.",
+     "{A} lets go and looks round for a better place."
+    ],
+    [
+     "Bei {A} ist Schluss. Bis hierher hat es gehalten.",
+     "It stops at {A}. It held up to here."
+    ],
+    [
+     "„Ich hatte etwas anderes gesagt“, sagt {A}.",
+     "“That isn’t what I said,” says {A}."
+    ],
+    [
+     "{A} zieht, und nichts zieht mit.",
+     "{A} pulls, and nothing pulls along."
+    ]
+   ],
+   "wuensche": {
+    "vorn": [
+     [
+      "„Ich bin ganz vorn“, sagt {A}. „Einer muss ja anfangen.“",
+      "“I’m right at the front,” says {A}. “Somebody has to start.”"
+     ],
+     [
+      "„Vor mir steht niemand“, sagt {A}. „Das ist mir wichtig.“",
+      "“Nobody stands in front of me,” says {A}. “That matters to me.”"
+     ]
+    ],
+    "hinten": [
+     [
+      "„Ich komme ans Ende“, sagt {A}. „Da hat man alle im Blick.“",
+      "“I go at the end,” says {A}. “You can keep an eye on everybody from there.”"
+     ],
+     [
+      "„Hinter mir ist Schluss“, sagt {A}.",
+      "“It ends behind me,” says {A}."
+     ]
+    ],
+    "hinter": [
+     [
+      "„Ich stehe direkt hinter {B}“, sagt {A}.",
+      "“I’m directly behind {B},” says {A}."
+     ],
+     [
+      "„Gleich nach {B} komme ich“, sagt {A}. „So machen wir das immer.“",
+      "“I come straight after {B},” says {A}. “That’s how we always do it.”"
+     ]
+    ],
+    "vor": [
+     [
+      "„Ich stehe direkt vor {B}“, sagt {A}.",
+      "“I’m directly in front of {B},” says {A}."
+     ],
+     [
+      "„Gleich nach mir kommt {B}“, sagt {A}. „Das ist abgesprochen.“",
+      "“{B} comes straight after me,” says {A}. “We’ve agreed on it.”"
+     ]
+    ],
+    "davor": [
+     [
+      "„Vor mir stehen genau {Z} Leute“, sagt {A}. „Ich habe nachgezählt.“",
+      "“There are exactly {Z} people in front of me,” says {A}. “I counted.”"
+     ],
+     [
+      "{A} überlegt. „Vor mir stehen {Z}. Nicht mehr und nicht weniger.“",
+      "{A} thinks about it. “There are {Z} in front of me. No more and no less.”"
+     ]
+    ],
+    "neben": [
+     [
+      "„Neben {B}“, sagt {A}. „Auf welcher Seite, ist mir egal.“",
+      "“Next to {B},” says {A}. “I don’t mind which side.”"
+     ],
+     [
+      "„Ich möchte neben {B} stehen“, sagt {A}. „Wir haben noch etwas zu besprechen.“",
+      "“I’d like to stand next to {B},” says {A}. “We still have something to discuss.”"
+     ]
+    ],
+    "zwischen": [
+     [
+      "„Ich stehe zwischen {B} und {C}“, sagt {A}. „Sonst reden die beiden nur.“",
+      "“I’m between {B} and {C},” says {A}. “Otherwise the two of them just talk.”"
+     ],
+     [
+      "„Zwischen {B} und {C}“, sagt {A}. „Da ist es am wärmsten.“",
+      "“Between {B} and {C},” says {A}. “It’s warmest there.”"
+     ]
+    ],
+    "spaeter": [
+     [
+      "„Irgendwo hinter {B}“, sagt {A}. „Es muss nicht gleich dahinter sein.“",
+      "“Somewhere behind {B},” says {A}. “It doesn’t have to be right behind.”"
+     ]
+    ],
+    "frueher": [
+     [
+      "„Irgendwo vor {B}“, sagt {A}. „Wie weit davor, ist mir egal.“",
+      "“Somewhere in front of {B},” says {A}. “I don’t mind how far.”"
+     ]
+    ],
+    "nichtvorn": [
+     [
+      "„Nur nicht ganz vorn“, sagt {A}. „Da zieht es.“",
+      "“Just not right at the front,” says {A}. “There’s a draught.”"
      ]
     ]
    }

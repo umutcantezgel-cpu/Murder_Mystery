@@ -1160,26 +1160,11 @@ Stiefel hat sie aus der Tasche geholt und in die Gänge gestellt. Sie liegen sch
 +griff aufstellen18 raetsel=r_reihe18
 # Ihm beim Aufstellen helfen
 = Help him line them up
-@raetsel r_reihe18 art=reihe gibt=f_reihe18
+@raetsel r_reihe18 art=handgriff gibt=f_reihe18
 # Wer ging hinter wem?
 = Who walked behind whom?
-„Ganz vorn ich“, sagt Stiefel. „Der Steiger geht als Letzter, immer. Der Kurze hat mich am Kittel gehalten. Bruno zwei lief hinter Bruno, aber der Lange war dazwischen, sonst zanken die. Und der Meister hat dem Wenzel auf die Füße getreten. Rückwärts.“
-= “Me at the front,” says Boots. “The foreman always goes last. Shorty was holding on to my tunic. Bruno Two was behind Bruno, but with the Long One in between, or else they squabble. And the Master trod on Wenzel’s feet. Backwards.”
-+teile
-Stiefel
-= Boots
-Kurzer
-= Shorty
-Bruno
-= Bruno
-Der Lange
-= The Long One
-Bruno zwei
-= Bruno Two
-Meister
-= Master
-Wenzel, der Steiger
-= Wenzel, the foreman
+Stiefel weiß es noch. Er weiß nur nicht, dass er es weiß.
+= Boots still knows. He just doesn’t know that he knows.
 ? Fang mit den beiden Enden an. Vorn steht Stiefel, hinten der Steiger.
 = Start with the two ends. Boots is at the front, the foreman at the back.
 ? Der Meister steht direkt vor Wenzel. Dann bleibt für die zwei Brunos und den Langen nur noch die Mitte.
@@ -1188,6 +1173,58 @@ Wenzel, der Steiger
 = Boots closes his eyes and stretches out his hand. He reaches into empty air, to where number eight would have to be. Then he stops short. “Funny,” he says. “I have to bend down.”
 ! Er nimmt das Gummibärchen aus dem tiefsten Schacht und stellt es ganz nach vorn. „So groß“, sagt er leise. „Mir bis zum Gürtel. Warm war die Hand. Und kein bisschen Geist.“
 = He takes the jelly bear out of the deepest shaft and puts it right at the front. “That tall,” he says quietly. “Up to my belt. It was a warm hand. And not a bit of a ghost.”
+$ handgriff: "kette"
+$ bild: "schacht"
++anfang
+Stiefel zeigt auf die umgefallenen Figuren. „Tippe eine an“, sagt er. „Dann fällt mir wieder ein, wer das war.“
+= Boots points at the pieces that have fallen over. “Tap one,” he says. “Then I’ll remember who it was.”
++steht stiefel figur=turm
+# Stiefel
+= Boots
+„Das bin ich“, sagt Stiefel. „Ganz vorn. Irgendwer muss ja als Erster gegen die Wand laufen.“
+= “That’s me,” says Boots. “Right at the front. Somebody has to be the first to walk into the wall.”
++steht kurzer figur=bauer
+# Kurzer
+= Shorty
+„Der Kurze“, sagt Stiefel. „Der hat mich die ganze Zeit hinten am Kittel gehalten.“
+= “Shorty,” says Boots. “He was holding on to the back of my tunic the whole time.”
+! Der Bauer kippt um. Stiefel fasst sich hinten an den Kittel und schüttelt den Kopf.
+= The pawn falls over. Boots feels the back of his tunic and shakes his head.
++steht bruno figur=springer
+# Bruno
+= Bruno
+„Bruno“, sagt Stiefel. „Der zankt sich mit Bruno zwei, wenn keiner dazwischen ist.“
+= “Bruno,” says Boots. “He squabbles with Bruno Two if there’s nobody in between.”
+! Das helle Pferd kippt um. „Bruno merkt so etwas sofort“, sagt Stiefel.
+= The light knight falls over. “Bruno notices that sort of thing straight away,” says Boots.
++steht langer figur=laeufer
+# Der Lange
+= The Long One
+„Der Lange“, sagt Stiefel. „Den haben wir zwischen die beiden Brunos gestellt. Wegen der Ruhe.“
+= “The Long One,” says Boots. “We put him between the two Brunos. For the sake of peace and quiet.”
+! Der Läufer kippt um, und zwar der Länge nach.
+= The bishop falls over, all of his length.
++steht bruno_zwei figur=springer-dunkel
+# Bruno zwei
+= Bruno Two
+„Bruno zwei“, sagt Stiefel. „Er lief hinter dem anderen Bruno. Darüber hat er sich auch beschwert.“
+= “Bruno Two,” says Boots. “He walked behind the other Bruno. He complained about that as well.”
+! Das dunkle Pferd kippt um. Stiefel sagt, das sieht ihm ähnlich.
+= The dark knight falls over. Boots says that’s just like him.
++steht meister figur=turm-dunkel
+# Meister
+= Master
+„Der Meister“, sagt Stiefel. „Der hat dem Wenzel auf die Füße getreten. Rückwärts.“
+= “The Master,” says Boots. “He trod on Wenzel’s feet. Backwards.”
+! Der dunkle Turm kippt um. „Da waren keine Füße“, sagt Stiefel.
+= The dark rook falls over. “There were no feet there,” says Boots.
++steht wenzel figur=koenig
+# Wenzel
+= Wenzel
+„Wenzel, der Steiger“, sagt Stiefel. „Der Steiger geht als Letzter. Immer.“
+= “Wenzel, the foreman,” says Boots. “The foreman goes last. Always.”
+! Der König kippt um. „Der Wenzel ist nie vorgegangen“, sagt Stiefel. „Nicht einmal zum Kuchen.“
+= The king falls over. “Wenzel never went ahead,” says Boots. “Not even for cake.”
 @fakt f_reihe18 aussage
 # „Ich muss mich bücken“
 = “I have to bend down”

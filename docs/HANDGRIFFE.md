@@ -873,6 +873,21 @@ aus einem Kaugummi unter der Sohle.
 
 In jedem Häufchen passt höchstens eine Rinne nicht. Der zweite Tipp schreibt an jede Rinne, wie viele es sind.
 
+## `kette`: jeder an seinen Platz
+
+Vier bis acht Leute an einem Kabel, oder hintereinander im Dunkeln. Antippen: Jemand sagt, wo er stehen will. Ziehen: Er geht
+dorthin, und die anderen rücken nach. „Anpacken“ geht von vorn nach hinten durch, bis zum Ersten, der falsch steht. Wer davor
+steht, hält ab da fest und bleibt. Am Anfang steht niemand richtig. Regeln: `kette_spiel.dart`, Bilder: `bild/kette.dart`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `titel`, `auftrag`, `ende`, `id` | wie oben |
+| `bild` | `kabel` (Vorraum bei Schnee, vorn die Rolle, hinten die Studiotür) oder `schacht` (Schachfiguren in einem Modell, vorn ist ein Platz frei, und am Ende fasst dort jemand hin) |
+| `leute` | in der richtigen Reihenfolge: `id` (wer es ist), `name`, `wunsch` (was er beim Antippen sagt), `falsch` (was geschieht, wenn er der Erste am falschen Platz ist; der Vorderste ist das nie), `text`, wenn er hält; `gruppe: true` für ein paar Leute auf Klappstühlen; im Schacht `figur`: `turm`, `bauer`, `springer`, `laeufer`, `dame`, `koenig`, mit `-dunkel` in dunklem Holz |
+| `anfang`, `falsch` | was zuerst dasteht, und was jemand sagt, wenn einer kein eigenes `falsch` hat |
+
+Die Wünsche zusammen dürfen nur eine Reihenfolge zulassen. Im Rätselkabinett zählt das `kettenReihen` in `lib/kabinett/logik.dart` nach.
+
 ## `streifen`: Papier zusammenfügen
 
 Ein Text in Streifen. Zwei, die aufeinanderfolgen, haben dieselbe Risskante: Schiebt man sie aneinander, rasten sie ein und

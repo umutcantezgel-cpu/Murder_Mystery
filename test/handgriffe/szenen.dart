@@ -734,6 +734,21 @@ const faustSzene = <String, Object?>{
   ],
 };
 
+const kettenSzene = <String, Object?>{
+  'handgriff': 'kette',
+  'id': 'kette',
+  'titel': 'Alle an ein Kabel',
+  'auftrag': 'Frag sie, wo sie stehen wollen.',
+  'leute': [
+    {'id': 'enzo', 'name': 'Enzo', 'wunsch': 'Ganz vorn.', 'text': 'Enzo hält.'},
+    {'id': 'frank', 'name': 'Frank', 'wunsch': 'Hinter Enzo.', 'falsch': 'Frank greift daneben.'},
+    {'id': 'station', 'name': 'Station drei', 'gruppe': true, 'wunsch': 'In die Mitte.'},
+    {'id': 'merle', 'name': 'Merle', 'wunsch': 'Neben den Burgwart.'},
+    {'id': 'burgwart', 'name': 'Burgwart', 'wunsch': 'Ganz hinten.'},
+  ],
+  'falsch': ['Da reißt es.'],
+};
+
 const kasseSzene = <String, Object?>{
   'handgriff': 'kasse',
   'id': 'kasse',

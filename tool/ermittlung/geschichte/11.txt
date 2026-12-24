@@ -2382,34 +2382,92 @@ wachsmuth: Station drei zieht im Sitzen! Eingetragen!
 # Die Leute aufstellen
 = Line people up
 
-@raetsel r_reihe11 art=reihe
+@raetsel r_reihe11 art=handgriff
 # Von der Rolle bis zur Studiotür
 = From the pulley to the studio door
-Enzo muss an die Rolle. Frank will gleich danach an der Klappe stehen. Fatma passt von hinten auf, dass Herr Schneider ordentlich zieht. Station drei sitzt mitten im Foyer. Der Burgwart ist der Schwerste und kommt ans Ende. Direkt vor ihm steht Swantje, weil sie alles überblicken will. Merle möchte neben ihr stehen.
-= Enzo has to be at the pulley. Frank wants to stand at the hatch, right after him. Fatma keeps an eye from behind to make sure that Mr. Schneider is pulling properly. Ward three is sitting in the middle of the foyer. The warden is the heaviest and goes at the end. Directly in front of him is Swantje, because she wants to see everything. Merle would like to be next to her.
-+teile
-Enzo, eine Hand an der Rolle
-= Enzo, one hand on the pulley
-Frank, mit dem Blick in den Schnee
-= Frank, with his eyes on the snow
-Herr Schneider, in Handschuhen
-= Mr. Schneider, in gloves
-Fatma, die ihm sagt, wie man zieht
-= Fatma, telling him how to pull
-Siebenundzwanzig Leute auf Klappstühlen
-= Twenty-seven people on folding chairs
-Merle, die das Kabel vorher datiert hat
-= Merle, who has dated the cable first
-Swantje, mit einem Stift hinter dem Ohr
-= Swantje, with a pen behind her ear
-Der Burgwart, einmal herumgewickelt
-= The warden, with the cable wrapped round him once
+Hundert Leute, ein Kabel. Frag sie, wo sie stehen wollen.
+= A hundred people, one cable. Ask them where they want to stand.
 ? Vorn stehen Enzo und Frank. Fatma steht hinter Herrn Schneider.
 = Enzo and Frank are at the front. Fatma is behind Mr. Schneider.
 ? Die Klappstühle kommen in die Mitte. Hinten stehen Merle, Swantje und der Burgwart.
 = The folding chairs go in the middle. At the back are Merle, Swantje and the warden.
 ! Alle stehen. Oder sitzen. Jeder hat das Kabel in der Hand, und niemand muss einen anderen dafür loslassen. „Wie rum?“, fragt jemand. „Zu uns“, sagt Frau Nothnagel.
 = Everyone is standing. Or sitting. Everybody has hold of the cable, and nobody has to let go of anyone else to do it. “Which way?” somebody asks. “Towards us,” says Mrs. Nothnagel.
+$ handgriff: "kette"
+$ bild: "kabel"
++anfang
+Vorn ist die Rolle, hinten die Studiotür. Noch steht jeder da, wo gerade Platz war. Tippe sie an, dann sagen sie, wo sie hinwollen.
+= The pulley is at the front, the studio door at the back. For now, everybody is standing wherever there was room. Tap them and they will tell you where they want to be.
++steht enzo
+# Enzo
+= Enzo
+„Ich bin ganz vorn“, sagt Enzo. „Die Rolle hört nur auf mich.“
+= “I’m right at the front,” says Enzo. “The pulley only listens to me.”
+? Enzo, eine Hand an der Rolle
+= Enzo, one hand on the pulley
++steht frank
+# Frank
+= Frank
+„Gleich hinter Enzo ist die Klappe“, sagt Frank. „Da will ich hin. Ich möchte sehen, was da kommt.“
+= “The hatch is right behind Enzo,” says Frank. “That’s where I want to be. I’d like to see what’s coming.”
+! Frank dreht sich nach der Klappe um und vergisst dabei das Kabel.
+= Frank turns round to look for the hatch and forgets all about the cable.
+? Frank, mit dem Blick in den Schnee
+= Frank, with his eyes on the snow
++steht schneider
+# Herr Schneider
+= Mr. Schneider
+Herr Schneider zieht seine Handschuhe glatt. „Mir ist jeder Platz recht“, sagt er. „Nur ganz vorn zieht es.“
+= Mr. Schneider smooths his gloves. “Any place will suit me,” he says. “It’s just that there’s a draught right at the front.”
+! Herr Schneider greift daneben, in Handschuhen. „Das lag am Platz“, sagt er.
+= Mr. Schneider misses, gloves and all. “It was the place that did it,” he says.
+? Herr Schneider, in Handschuhen
+= Mr. Schneider, in gloves
++steht fatma
+# Fatma
+= Fatma
+„Ich stehe direkt hinter Herrn Schneider“, sagt Fatma. „Sonst zieht er in die falsche Richtung.“
+= “I’ll be directly behind Mr. Schneider,” says Fatma. “Otherwise he’ll pull the wrong way.”
+! Fatma lässt los. „Und wer passt jetzt auf Herrn Schneider auf?“
+= Fatma lets go. “And who’s keeping an eye on Mr. Schneider now?”
+? Fatma, die ihm sagt, wie man zieht
+= Fatma, telling him how to pull
++steht station_drei gruppe=ja
+# Station drei
+= Ward three
+„Wir bleiben sitzen“, sagt jemand von Station drei. „Vier Leute vor uns, drei hinter uns. Darüber haben wir abgestimmt.“
+= “We’re staying in our seats,” says somebody from ward three. “Four people in front of us, three behind. We took a vote on it.”
+! Siebenundzwanzig Stühle rücken. „Abgestimmt war etwas anderes“, sagt jemand.
+= Twenty-seven chairs scrape. “That’s not what we voted for,” says somebody.
+? Siebenundzwanzig Leute auf Klappstühlen
+= Twenty-seven people on folding chairs
++steht merle
+# Merle
+= Merle
+„Neben Swantje“, sagt Merle. „Wir haben noch etwas zu besprechen. Leise.“
+= “Next to Swantje,” says Merle. “We still have something to discuss. Quietly.”
+! Merle rutscht das Kabel durch die Finger. „Hier bin ich falsch“, sagt sie. „Das merkt sogar das Kabel.“
+= The cable slips through Merle’s fingers. “I’m in the wrong place,” she says. “Even the cable can tell.”
+? Merle, die das Kabel vorher datiert hat
+= Merle, who has dated the cable first
++steht swantje
+# Swantje
+= Swantje
+„Ich will alles überblicken“, sagt Swantje. „Hinter mir darf nur noch einer stehen, und zwar der Schwerste.“
+= “I want to see everything,” says Swantje. “There can only be one person behind me, and that’s the heaviest.”
+! Swantje lässt los und schreibt etwas auf. Vermutlich, dass sie hier falsch steht.
+= Swantje lets go and writes something down. Probably that she is standing in the wrong place.
+? Swantje, mit einem Stift hinter dem Ohr
+= Swantje, with a pen behind her ear
++steht burgwart
+# Burgwart
+= The warden
+„Ich bin der Schwerste“, sagt der Burgwart. „Ich komme ans Ende. Das ist keine Schande, das ist Physik.“
+= “I’m the heaviest,” says the warden. “I go at the end. It’s nothing to be ashamed of. It’s physics.”
+! Der Burgwart zieht einmal zur Probe. Es knackt in der Rolle. „Ich gehöre nach hinten“, sagt er.
+= The warden gives it a trial pull. The pulley creaks. “I belong at the back,” he says.
+? Der Burgwart, einmal herumgewickelt
+= The warden, with the cable wrapped round him once
 
 @ereignis hauruck11 wenn=raetsel:r_reihe11
 # Hau ruck

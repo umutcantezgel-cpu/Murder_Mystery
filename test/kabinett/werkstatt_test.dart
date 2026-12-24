@@ -154,6 +154,23 @@ void main() {
     }
   });
 
+  test('In der Kette passt genau eine Reihe, und wer erwähnt wird, wird beim Namen genannt', () {
+    for (final (stufe, saat, szene) in alle('kette', 12)) {
+      final leute = (szene['leute']! as List).cast<Map<String, Object?>>(), n = leute.length;
+      final regeln = [for (final g in leute) ((g['regel']! as List).first as String, (g['regel']! as List).skip(1).cast<int>().toList())];
+      expect({for (final g in leute) g['id']}, hasLength(n));
+      expect(kettenReihen(n, regeln), 1, reason: '$stufe $saat');
+      for (final (i, (_, mit)) in regeln.indexed) {
+        for (final k in mit) {
+          expect(leute[i]['wunsch'], contains(leute[k]['name']), reason: '$stufe $saat');
+        }
+      }
+    }
+    expect(kettenReihen(3, [('vorn', []), ('hinter', [0]), ('neben', [1])]), 1);
+    expect(kettenReihen(3, [('nichtvorn', []), ('nichtvorn', []), ('nichtvorn', [])]), 0);
+    expect(kettenReihen(3, [('vorn', []), ('neben', [2]), ('neben', [1])]), 2);
+  });
+
   test('Wer die Wahrheit sagt, lässt sich ausrechnen', () {
     // Liest die Sätze noch einmal, ohne die Werkstatt zu fragen.
     for (final (stufe, saat, szene) in alle('auswahl')) {

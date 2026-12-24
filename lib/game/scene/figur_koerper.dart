@@ -318,6 +318,12 @@ extension _Koerper on FigurRig {
         return Offset(p.profil ? p.vorX * (9.5 - (seite == gestenSeite ? 0 : 1.5)) : seite * 6.0 + p.vorX * 5, p.schulterY + (seite == gestenSeite ? 2.2 : 5.6));
       case Taetigkeit.foto:
         return Offset(p.profil ? p.vorX * 8.0 : seite * 3.6 + p.vorX * 3.5, p.kopfY + 3.4);
+      case Taetigkeit.seil:
+        // Beide Hände vor dem Bauch, dazwischen läuft das Seil durch.
+        return Offset(p.profil ? p.vorX * (seite == gestenSeite ? 10.0 : 6.0) : seite * 6.2 + p.vorX * 3, brust + 4.0);
+      case Taetigkeit.kette:
+        // Die Arme weit zur Seite, für die Hände der Nachbarn.
+        return Offset(p.profil ? p.vorX * (seite == gestenSeite ? 12.0 : -9.0) : seite * (p.schulterBreite + 6.5), brust + 5.0);
       case Taetigkeit.verschraenkt:
         // Unterarme kreuzen vor der Brust; im Profil liegen beide Hände vorn.
         return p.profil
