@@ -1221,11 +1221,9 @@
   },
   {
    "id": "r_schild9",
-   "art": "reihe",
+   "art": "handgriff",
    "titel": "Theodora geht nach Hause",
-   "text": [
-    "Gus hält die Taschenlampe. In welcher Reihenfolge?"
-   ],
+   "text": [],
    "hilfen": [
     "Wer in einen Kasten voller Wasser und Strom fasst, zählt danach nicht mehr bis drei.",
     "Der Draht kommt unter die Klemme, dann erst die Schraube. Sonst hält sie nichts."
@@ -1234,14 +1232,99 @@
     "Es summt. Es flackert. Dann steht es da, zum ersten Mal seit sieben Jahren, rosa und blau und vollkommen überflüssig bei dem Sonnenschein: „Blue Palm Motel.“ Bis zum letzten Buchstaben.",
     "Gus sagt nichts. Er nimmt nur den Strohhut ab."
    ],
-   "teile": [
-    "Den Hauptschalter auf Aus stellen",
-    "Das Meerwasser auskippen und alles trocken wischen",
-    "Den losen Draht unter die leere Klemme legen",
-    "Theodora hineindrehen, bis der Draht hält",
-    "Den Kasten schließen und sich etwas wünschen",
-    "Den Hauptschalter auf An stellen"
-   ]
+   "szene": {
+    "titel": "Theodora geht nach Hause",
+    "auftrag": "Mach Gus’ Schild wieder ganz, bis zum letzten Buchstaben.",
+    "handgriff": "handwerk",
+    "bild": "neonschild",
+    "anfang": "Der Kasten brummt. Oben steht „Blue Pa“, rosa und unvollständig.",
+    "tipps": [
+     {
+      "text": "Wer am Strom arbeitet, macht ihn zuerst aus. Der Hebel sitzt links."
+     },
+     {
+      "text": "Der Draht kommt unter die Klemme, dann erst die Schraube. Sonst hält sie nichts."
+     }
+    ],
+    "schritte": [
+     {
+      "id": "aus",
+      "art": "ziehen",
+      "text": "Den Hauptschalter auf Aus stellen",
+      "gut": "Das Brummen hört auf. Zum ersten Mal sieht „Blue Pa“ richtig friedlich aus."
+     },
+     {
+      "id": "wasser",
+      "art": "wischen",
+      "text": "Das Meerwasser auskippen und alles trocken wischen",
+      "gut": "Noch ein halber Liter Meer, eine Muschel und ein sehr kleiner Krebs. Der Krebs geht zu Fuß nach Hause.",
+      "frueh": "Wer in einen Kasten voller Wasser und Strom fasst, zählt danach nicht mehr bis drei."
+     },
+     {
+      "id": "draht",
+      "art": "tragen",
+      "text": "Den losen Draht unter die leere Klemme legen",
+      "gut": "Da lag er schon einmal, vor sieben Jahren. Er hat sich kaum verändert.",
+      "frueh": "Hier unten steht noch das Meer. Draht und Meer, das wird nie eine gute Ehe."
+     },
+     {
+      "id": "theodora",
+      "art": "tragen",
+      "text": "Theodora an die leere Klemme setzen",
+      "gut": "Achtzehn Zentimeter, verzinkt, und sie passt auf Anhieb. Gus schluckt.",
+      "frueh": "Unter der Klemme liegt noch kein Draht. Theodora hält viel, aber nicht nichts."
+     },
+     {
+      "id": "drehen",
+      "teil": "schraube",
+      "art": "drehen",
+      "mal": 4,
+      "text": "Theodora hineindrehen, bis der Draht hält",
+      "gut": "Beim letzten Mal quietscht sie. Gus sagt, das ist Freude."
+     },
+     {
+      "id": "deckel",
+      "art": "ziehen",
+      "text": "Den Kasten schließen und sich etwas wünschen",
+      "gut": "Zu. Jetzt wünschen, ganz still, und nichts anfassen.",
+      "frueh": "Zumachen kannst du ihn, wenn drinnen alles hält."
+     },
+     {
+      "id": "wunsch",
+      "teil": "deckel",
+      "art": "warten",
+      "sek": 4,
+      "text": "Sich etwas wünschen und dabei nichts anfassen",
+      "gut": "Gus hat beide Augen zu. Er wünscht sich etwas, das sieben Jahre Anlauf hatte."
+     },
+     {
+      "id": "an",
+      "art": "ziehen",
+      "text": "Den Hauptschalter auf An stellen",
+      "gut": "Gus hält die Luft an. Das Schild auch.",
+      "frueh": "Noch nicht. Erst wenn der Kasten zu ist, darf wieder Strom hinein."
+     }
+    ],
+    "rufe": [
+     {
+      "id": "ungeduld",
+      "text": "Erst wünschen. Das steht in keiner Vorschrift, aber Gus besteht darauf."
+     },
+     {
+      "id": "eidechse",
+      "text": "Die Eidechse wohnt hier zur Miete. Sie hat nichts angefasst."
+     },
+     {
+      "id": "eidechse",
+      "text": "Sie macht ein Auge auf und wieder zu. Das heißt wohl: weiter so."
+     },
+     {
+      "id": "klemme1",
+      "text": "Diese beiden halten seit zwölf Jahren. Lieber nicht einmal ansehen."
+     }
+    ]
+   },
+   "funde": {}
   },
   {
    "id": "r_zweite",

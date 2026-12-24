@@ -895,6 +895,9 @@ sonst „Das gehört nicht dazu“.
 | `handtuchschwan` | `tuch` (wischen), `oben`, `unten`, `hals`, `kopf` (alle ziehen), `schwan` (tragen; beim `warten` danach kommen drei andere dazu) |
 | `bechertablett` | `zettel` (tragen), `links`, `rechts` (klopfen), `heben` (ziehen), `tablett` (tragen); `wackler`, `stein` |
 | `kistenstapel` | `glocken`, `porzellan`, `kaese`, `buecher`, `naehmaschine`, `amboss`; `koffer` |
+| `sturmlaken` | `du`, `laken`, `alle`, `riegel` (alle ziehen), `arm` (druecken); `deck` |
+| `erstehilfe` | `schulter`, `helfer` (klopfen), `brust` (druecken), `seite` (ziehen), `decke`, `erbsen`, `wickel` (tragen), Gesichter aus `wer` und `gaeste`; `lampe`, `pfleger`, `muetze` |
+| `neonschild` | `aus`, `an` (ziehen), `wasser` (wischen), `draht`, `theodora` (tragen), `schraube` (drehen), `deckel` (ziehen); `klemme1`, `eidechse` |
 
 Neues Bild: wie bei `maschine`. In `Maschinenteil` stehen `weg` (wohin), `naehe` (wie genau man trifft) und `flecken` (was
 wegmuss). Dazu gibt es `da` (gibt es das Teil schon oder noch), `statt` (Wer den Pinsel nimmt, meint die Platte), `klang`,
