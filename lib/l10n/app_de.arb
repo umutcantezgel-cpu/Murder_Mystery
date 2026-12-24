@@ -9309,7 +9309,7 @@
   "@handgriff_sicherungen_knall": {"description": "Handgriff Sicherungen (am Sicherungskasten schalten)"},
   "handgriff_sicherungen_drehen": "Zieh im Kreis um die Sicherung. Erst die alte hinaus, dann die neue hinein.",
   "@handgriff_sicherungen_drehen": {"description": "Handgriff Sicherungen (am Sicherungskasten schalten)"},
-  "handgriff_taschenuhr_hilfe": "Fass an, was zuerst drankommt. Dann ziehen, hebeln oder im Kreis drehen, immer gegen den Uhrzeiger.",
+  "handgriff_taschenuhr_hilfe": "Greif nach dem, was zuerst drankommt. Dann ziehen, hebeln oder im Kreis drehen, immer gegen den Uhrzeiger.",
   "@handgriff_taschenuhr_hilfe": {"description": "Handgriff Taschenuhr (eine Uhr öffnen)"},
   "handgriff_taschenuhr_zufrueh": "Noch nicht. Etwas anderes kommt vorher.",
   "@handgriff_taschenuhr_zufrueh": {"description": "Handgriff Taschenuhr (eine Uhr öffnen)"},

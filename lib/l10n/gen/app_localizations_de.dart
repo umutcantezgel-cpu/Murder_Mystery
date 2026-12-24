@@ -10782,7 +10782,7 @@ class LDe extends L {
 
   @override
   String get handgriff_taschenuhr_hilfe =>
-      'Fass an, was zuerst drankommt. Dann ziehen, hebeln oder im Kreis drehen, immer gegen den Uhrzeiger.';
+      'Greif nach dem, was zuerst drankommt. Dann ziehen, hebeln oder im Kreis drehen, immer gegen den Uhrzeiger.';
 
   @override
   String get handgriff_taschenuhr_zufrueh =>

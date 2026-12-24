@@ -17564,7 +17564,7 @@ abstract class L {
   /// Handgriff Taschenuhr (eine Uhr öffnen)
   ///
   /// In de, this message translates to:
-  /// **'Fass an, was zuerst drankommt. Dann ziehen, hebeln oder im Kreis drehen, immer gegen den Uhrzeiger.'**
+  /// **'Greif nach dem, was zuerst drankommt. Dann ziehen, hebeln oder im Kreis drehen, immer gegen den Uhrzeiger.'**
   String get handgriff_taschenuhr_hilfe;
 
   /// Handgriff Taschenuhr (eine Uhr öffnen)
