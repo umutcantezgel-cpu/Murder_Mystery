@@ -1,0 +1,26 @@
+{
+ "settingId": "hafen",
+ "schauplatz": "Die Landungsbrücken in Hamburg",
+ "datum": "heute",
+ "darstellung": {
+  "palette": {
+   "background": "#0a1016",
+   "floor": "#6a5a48",
+   "floorAlt": "#5d4f40",
+   "wall": "#33474f",
+   "wallTop": "#4d646d",
+   "trim": "#b98f5a",
+   "accent": "#e0a44c",
+   "light": "#ffdcab",
+   "danger": "#b3263a",
+   "text": "#f3ecdf",
+   "fog": "#16212a"
+  },
+  "wetter": "rain",
+  "blitze": false,
+  "tagLicht": 0.82,
+  "nachtLicht": 0.12,
+  "ratsraum": "wartehalle",
+  "vorlage": "content/scenarios/ravensmoor.json"
+ }
+}

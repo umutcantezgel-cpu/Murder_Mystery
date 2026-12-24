@@ -1,0 +1,297 @@
+{
+ "settingId": "hafen",
+ "detektiv": {
+  "id": "detective",
+  "title": "Der Detektiv / Die Detektivin",
+  "selectableGenders": [
+   "m",
+   "w"
+  ],
+  "colorCode": "#B8A48A",
+  "farbname": "Sandbeige",
+  "startRoom": "wartehalle",
+  "ermittlungsOrt": "hallenmitte",
+  "coordinates": {
+   "x": 7.5,
+   "y": 11.5
+  },
+  "visualSpecs": {
+   "silhouette": "Mittelgroß, aufmerksame Haltung, Kopf leicht schief beim Zuhören",
+   "baseOutfit": "Heller sandbeiger Trenchcoat über Alltagskleidung, schwarze Jeans, dunkle Turnschuhe",
+   "accessories": [
+    "Markante Brille",
+    "Braun karierter Detektivhut",
+    "Unangezündete Pfeife, aus der Seifenblasen steigen"
+   ],
+   "interactiveTool": "Handy in der Hand mit Taschenlampen-Lichtkegel",
+   "idleAnimation": "Bläst mit der Pfeife ein paar Seifenblasen und tippt aufs Handy"
+  },
+  "tatnacht": "",
+  "auftrag": "",
+  "nieVerdaechtig": true,
+  "look": {
+   "haut": "#d9a983",
+   "haar": "#4a3222",
+   "kopf": "detektivhut",
+   "statur": "normal",
+   "schnitt": "suit"
+  }
+ },
+ "figuren": [
+  {
+   "id": "arne",
+   "name": "Arne",
+   "vollerName": "Arne Harms",
+   "age": 44,
+   "geschlecht": "m",
+   "roleTitle": "Fährt die Frieda",
+   "isPotentialKiller": false,
+   "colorCode": "#2F5D7C",
+   "farbname": "Hafenblau",
+   "ermittlungsOrt": "an_der_laufplanke",
+   "motiveAndConflict": "Kommt nie zu spät zu einem Schiff. Zu allem anderen schon.",
+   "look": {
+    "haut": "#e8b98f",
+    "haar": "#5b3a22",
+    "kopf": "cap",
+    "statur": "tall",
+    "schnitt": "suit"
+   },
+   "visualSpecs": {
+    "outfit": "Dunkelblauer Pullover, Ölzeugjacke, Schiffermütze"
+   }
+  },
+  {
+   "id": "wiebke",
+   "name": "Wiebke",
+   "vollerName": "Wiebke Tams",
+   "age": 58,
+   "geschlecht": "w",
+   "roleTitle": "Macht um vier auf",
+   "isPotentialKiller": false,
+   "colorCode": "#C2572B",
+   "farbname": "Bratfischorange",
+   "ermittlungsOrt": "hinter_der_theke",
+   "motiveAndConflict": "Weiß von jedem, was er isst. Den Rest denkt sie sich, und meistens stimmt es.",
+   "look": {
+    "haut": "#f1c9a5",
+    "haar": "#c98b3a",
+    "kopf": "bun",
+    "statur": "broad",
+    "schnitt": "dress"
+   },
+   "visualSpecs": {
+    "outfit": "Gestreifte Bluse, lange Schürze"
+   }
+  },
+  {
+   "id": "tjark",
+   "name": "Tjark",
+   "vollerName": "Tjark Ohlsen",
+   "age": 17,
+   "geschlecht": "m",
+   "roleTitle": "Lernt noch",
+   "isPotentialKiller": false,
+   "colorCode": "#E0B341",
+   "farbname": "Ölzeuggelb",
+   "ermittlungsOrt": "am_losen_tau",
+   "motiveAndConflict": "Kann elf Knoten. Den zwölften hat er sich selbst ausgedacht.",
+   "look": {
+    "haut": "#f0c8a8",
+    "haar": "#d9b36a",
+    "kopf": "none",
+    "statur": "slim",
+    "schnitt": "suit"
+   },
+   "visualSpecs": {
+    "outfit": "Gelbe Regenjacke über Kapuzenpulli"
+   }
+  },
+  {
+   "id": "ohlsen",
+   "name": "Frau Ohlsen",
+   "vollerName": "Gesche Ohlsen",
+   "age": 61,
+   "geschlecht": "w",
+   "roleTitle": "Hafenaufsicht",
+   "isPotentialKiller": false,
+   "colorCode": "#3E4C59",
+   "farbname": "Schiefergrau",
+   "ermittlungsOrt": "an_der_pegeluhr",
+   "motiveAndConflict": "Schreibt alles auf, was schwimmt. Und seit Neuestem auch, was nicht mehr da ist.",
+   "look": {
+    "haut": "#eec3a0",
+    "haar": "#8d8a84",
+    "kopf": "cap",
+    "statur": "normal",
+    "schnitt": "suit"
+   },
+   "visualSpecs": {
+    "outfit": "Graue Uniformjacke, Schirmmütze",
+    "accessories": [
+     "Klemmbrett"
+    ]
+   }
+  },
+  {
+   "id": "hein",
+   "name": "Hein",
+   "vollerName": "Heinrich Kröger",
+   "age": 87,
+   "geschlecht": "m",
+   "roleTitle": "War vierzig Jahre Lotse",
+   "isPotentialKiller": false,
+   "colorCode": "#6B4F3A",
+   "farbname": "Teerbraun",
+   "ermittlungsOrt": "am_lotsenofen",
+   "motiveAndConflict": "Schläft seit zwanzig Jahren in der mittleren Koje. Niemand hat ihm gesagt, dass er in Rente ist.",
+   "look": {
+    "haut": "#d9a27c",
+    "haar": "#f2efe8",
+    "kopf": "beret",
+    "statur": "small",
+    "schnitt": "suit"
+   },
+   "visualSpecs": {
+    "outfit": "Alter Rollkragenpullover, Hosenträger"
+   }
+  },
+  {
+   "id": "rahimi",
+   "name": "Herr Rahimi",
+   "vollerName": "Dariusch Rahimi",
+   "age": 52,
+   "geschlecht": "m",
+   "roleTitle": "Teppiche und Tee",
+   "isPotentialKiller": false,
+   "colorCode": "#8E2F3C",
+   "farbname": "Granatrot",
+   "ermittlungsOrt": "am_teppichtisch",
+   "motiveAndConflict": "Verkauft keinen Teppich, bevor er nicht weiß, wer darauf stehen wird.",
+   "look": {
+    "haut": "#c98f63",
+    "haar": "#2b2320",
+    "kopf": "none",
+    "statur": "broad",
+    "schnitt": "suit"
+   },
+   "visualSpecs": {
+    "outfit": "Granatrote Weste, weißes Hemd, aufgekrempelte Ärmel"
+   }
+  },
+  {
+   "id": "kapitaenin",
+   "name": "Frau Adomako",
+   "vollerName": "Efua Adomako",
+   "age": 49,
+   "geschlecht": "w",
+   "roleTitle": "Begrüßt die Schiffe",
+   "isPotentialKiller": false,
+   "colorCode": "#2E7D6B",
+   "farbname": "Flaggengrün",
+   "ermittlungsOrt": "am_grusspult",
+   "motiveAndConflict": "Kennt hundertfünfzig Hymnen auswendig und summt sie im Bus. Dreiundzwanzig Jahre lang hat nie ein Schiff geantwortet.",
+   "look": {
+    "haut": "#6b4329",
+    "haar": "#1f1713",
+    "kopf": "none",
+    "statur": "normal",
+    "schnitt": "suit"
+   },
+   "visualSpecs": {
+    "outfit": "Flaggengrüner Blazer, helles Tuch",
+    "accessories": [
+     "Kopfhörer"
+    ]
+   }
+  },
+  {
+   "id": "zoellner",
+   "name": "Herr Pfennigsdorf",
+   "vollerName": "Bernd Pfennigsdorf",
+   "age": 55,
+   "geschlecht": "m",
+   "roleTitle": "Zoll",
+   "isPotentialKiller": false,
+   "colorCode": "#4B6B3C",
+   "farbname": "Zollgrün",
+   "ermittlungsOrt": "hinter_dem_zoll",
+   "motiveAndConflict": "Stempelt gern. Hat einen Papagei beschlagnahmt, der seitdem niemandem mehr geantwortet hat.",
+   "look": {
+    "haut": "#efc4a2",
+    "haar": "#6f6a63",
+    "kopf": "none",
+    "statur": "slim",
+    "schnitt": "suit",
+    "glatze": true
+   },
+   "visualSpecs": {
+    "outfit": "Grüne Uniformjacke, schmale Krawatte",
+    "accessories": [
+     "Brille"
+    ]
+   }
+  },
+  {
+   "id": "marlies",
+   "name": "Marlies",
+   "vollerName": "Marlies Engel",
+   "age": 91,
+   "geschlecht": "w",
+   "roleTitle": "Fünfundsechzig Jahre zu spät",
+   "isPotentialKiller": false,
+   "colorCode": "#8EC3DC",
+   "farbname": "Himmelblau",
+   "ermittlungsOrt": "auf_der_gruenen_bank",
+   "look": {
+    "haut": "#f2d2bd",
+    "haar": "#e9e4dc",
+    "kopf": "bun",
+    "statur": "small",
+    "schnitt": "dress"
+   }
+  },
+  {
+   "id": "enzo",
+   "name": "Enzo",
+   "vollerName": "Enzo Rinaldi",
+   "age": 89,
+   "geschlecht": "m",
+   "roleTitle": "Fünfundsechzig Jahre zu früh",
+   "isPotentialKiller": false,
+   "colorCode": "#2F6DA3",
+   "farbname": "Arbeitsblau",
+   "ermittlungsOrt": "unter_der_hallenuhr",
+   "look": {
+    "haut": "#cf9a6c",
+    "haar": "#ece8e1",
+    "kopf": "none",
+    "statur": "slim",
+    "schnitt": "suit"
+   }
+  },
+  {
+   "id": "milo",
+   "name": "Milo",
+   "vollerName": "Milo Brenner",
+   "age": 12,
+   "geschlecht": "m",
+   "roleTitle": "Hat Ferien",
+   "isPotentialKiller": false,
+   "colorCode": "#C8782E",
+   "farbname": "Kürbisorange",
+   "ermittlungsOrt": "an_der_anzeige",
+   "look": {
+    "haut": "#efc9a6",
+    "haar": "#5b3a22",
+    "kopf": "none",
+    "statur": "small",
+    "schnitt": "suit"
+   },
+   "visualSpecs": {
+    "outfit": "Kapuzenpulli",
+    "distinguishingFeature": "bartlos"
+   }
+  }
+ ]
+}

@@ -83,7 +83,10 @@
   "geschichte_09",
   "geschichte_10",
   "geschichte_11",
-  "geschichte_12"
+  "geschichte_12",
+  "geschichte_13",
+  "geschichte_14",
+  "geschichte_15"
  ],
  "uebersicht": {
   "geschichte_01": {
@@ -1009,6 +1012,39 @@
     "en": "New Year’s Day, nine seconds before. Nobody knows what comes next. That is new."
    },
    "minuten": 105
+  },
+  "geschichte_13": {
+   "titel": {
+    "de": "Von wem?",
+    "en": "Who from?"
+   },
+   "untertitel": {
+    "de": "Die erste andere Hälfte wird zugestellt. Sie geht über einen Flur und kommt nicht an.",
+    "en": "The first other half is delivered. It only has to cross a landing, and it doesn’t arrive."
+   },
+   "minuten": 85
+  },
+  "geschichte_14": {
+   "titel": {
+    "de": "Die Maske bleibt auf",
+    "en": "The mask stays on"
+   },
+   "untertitel": {
+    "de": "Um zehn will der Mond zeigen, wer er ist. Um zehn fehlt jemand.",
+    "en": "At ten the Moon will show who he is. At ten somebody is missing."
+   },
+   "minuten": 90
+  },
+  "geschichte_15": {
+   "titel": {
+    "de": "Was der Schnee zugedeckt hat",
+    "en": "What the snow covered up"
+   },
+   "untertitel": {
+    "de": "Es taut in der Brückenstraße. Unter dem Schnee liegen elf Briefe, und niemand will sie öffnen.",
+    "en": "It is thawing in Bridge Street. Under the snow lie eleven letters, and nobody wants to open them."
+   },
+   "minuten": 100
   }
  },
  "bleibende": {
@@ -1973,7 +2009,15 @@
   "a12_hundert": "geschichte_12",
   "a12_scheren": "geschichte_12",
   "a12_bank": "geschichte_12",
-  "a12_bericht": "geschichte_12"
+  "a12_bericht": "geschichte_12",
+  "f_vierte13": "geschichte_13",
+  "f_buch87_13": "geschichte_13",
+  "f_streifen13": "geschichte_13",
+  "b1_streifen": "geschichte_13",
+  "f_streifen14": "geschichte_14",
+  "f_frieda14": "geschichte_14",
+  "f_streifen15": "geschichte_15",
+  "f_karte15": "geschichte_15"
  },
  "folgen": {
   "g_af_jutta_hilft": [
@@ -2020,6 +2064,9 @@
   ],
   "g_frage_wie": [
    "geschichte_06"
+  ],
+  "g_handschuh_behalten": [
+   "geschichte_11"
   ],
   "g_julian_verraten": [
    "ravensmoor_02"
@@ -2162,13 +2209,16 @@
  },
  "orte": [
   "bahnhof",
+  "brueckenstrasse",
   "detektei",
   "garten_winter",
   "gefaengnis",
   "gefaengnis_heute",
   "gefaengnis_kairo",
+  "hafen",
   "hanghaus",
   "haus",
+  "kleingarten",
   "museum",
   "paris",
   "silvester",

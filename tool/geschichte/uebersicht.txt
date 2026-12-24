@@ -98,7 +98,7 @@ Ein Motel, ein Sturm und ein Tonband, auf dem vier Minuten fehlen.
 Du hast diesen Fall längst gelöst. Jetzt liest du deine eigene Akte und merkst: Auch dir fehlt eine Hälfte.
 = You solved this case long ago. Now you read your own file and realise that you are missing a half as well.
 
-@teil finale bild=marcy kapitel=geschichte
+@teil finale bild=marcy kapitel=geschichte_10,geschichte_11,geschichte_12
 # Live auf der Tannenhöhe
 = Live from Fir Hill
 * Das Finale
@@ -107,3 +107,13 @@ Du hast diesen Fall längst gelöst. Jetzt liest du deine eigene Akte und merkst
 = Today, New Year’s Eve
 Eis auf der Straße, Kameras im Haus und acht halbe Blätter auf acht Stühlen. Um Mitternacht geht das Rotlicht an.
 = Ice on the road, cameras in the house and eight half sheets on eight chairs. At midnight the red light comes on.
+
+@teil zweites_buch bild=brandt kapitel=geschichte
+# Von wem?
+= Who from?
+* Das zweite Buch
+= The second book
+- Heute, jeden Monat ein Fall
+= Today, one case every month
+Die Schere liegt still. Aber in jeder Straße gibt es noch halbe Blätter, und jedes hat jemand bestellt.
+= The scissors are at rest. But there are still half sheets in every street, and somebody ordered each one of them.

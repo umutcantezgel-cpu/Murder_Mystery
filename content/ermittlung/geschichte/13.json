@@ -1,0 +1,4105 @@
+{
+ "format": "ermittlung/1",
+ "id": "geschichte_13",
+ "akte": "haus",
+ "nr": 13,
+ "titel": "Von wem?",
+ "untertitel": "Die erste andere Hälfte wird zugestellt. Sie geht über einen Flur und kommt nicht an.",
+ "minuten": 80,
+ "start": "matte_detektei",
+ "zeit": "tag",
+ "braucht": [
+  "a9_buecher",
+  "a8_umgedreht"
+ ],
+ "nimmt": [
+  "a9_vierzig"
+ ],
+ "ende": [
+  "ereignis:schluss13"
+ ],
+ "vorspann": [
+  "Es ist Januar. Das neue Jahr ist eine Woche alt und benimmt sich schon wie das alte. Es ist kalt, es ist Donnerstag, und im Treppenhaus fehlt eine Glühbirne.",
+  "In der Detektei steht der Christbaum noch. Gestern hätte er hinausgemusst. Marlies hat gesagt, das entscheide sie morgen, und das sagt sie seit gestern.",
+  "Auf der langen Tafel stehen keine Teller mehr. Da stehen neunundneunzig Kontobücher, Rücken an Rücken, vom Kopfende bis zum Kachelofen. Jede Zeile darin ist ein halber Satz, der jemandem fehlt.",
+  "Es wird Zeit, dass sie jemand austrägt."
+ ],
+ "abspann": [
+  "Am nächsten Abend um acht klopft nichts. Es muss ja auch nicht mehr. Du gehst früh ins Bett und schläfst schlecht, weil es im Haus so still ist.",
+  "Dann hörst du es doch. Ganz unten, sehr leise und viel zu früh im Jahr, singen alle Vögel.",
+  "Auf der langen Tafel stehen neunundneunzig Bücher. Eines davon hat keinen Rand mehr. Alle anderen hatten schon keinen, als sie kamen.",
+  "Und das Buch Nummer siebenundachtzig steht einen Fingerbreit vor."
+ ],
+ "neue": [
+  {
+   "id": "hedda",
+   "name": "Hedda",
+   "titel": "Hundert Jahre und sieben Tage, am Telefon",
+   "look": {
+    "coat": "#D09A2C",
+    "hair": "#f1ede6",
+    "hat": "bun",
+    "build": "slim",
+    "outfit": "dress",
+    "gender": "w"
+   }
+  }
+ ],
+ "personen": {
+  "marlies": "an_marlies_tisch",
+  "walter": "vor_der_tafel",
+  "fatma": "am_sofa",
+  "petersen": "am_fenster_petersen",
+  "sommerfeld": "am_klavier",
+  "yilmaz": "an_yilmaz_tisch",
+  "kubin": "am_heizkessel"
+ },
+ "fakten": [
+  {
+   "id": "f_vier13",
+   "titel": "Vier halbe Blätter, vier Leute",
+   "text": "Ein Dachdecker, ein Straßenbauamt, ein Hundesalon und Herr Petersen von gegenüber. Sein Blatt lag dreißig Jahre im Archiv. Er wohnt seit dreißig Jahren hier.",
+   "art": "gedanke"
+  },
+  {
+   "id": "f_unten13",
+   "titel": "Die untere Hälfte",
+   "text": "Mit der Maschine geschrieben. Oben sauber abgeschnitten, unten auch. Nach „Ihr“ kommt nichts mehr.",
+   "art": "schrift",
+   "zeilen": [
+    "… bei mir stört es keinen.",
+    "Es ist warm, und ich habe zwei Stühle.",
+    "Ich bin jeden Abend um acht da. Man muss auch nicht reden.",
+    "Ihr"
+   ]
+  },
+  {
+   "id": "f_ganz13",
+   "titel": "Der Brief an Herrn Petersen",
+   "text": "Dreißig Jahre alt, mit der Maschine geschrieben, ohne Namen darunter.",
+   "art": "schrift",
+   "zeilen": [
+    "Lieber Herr Petersen, bitte spielen Sie abends nicht mehr Akkordeon. Es stört die Nachbarn.",
+    "Aber bei mir stört es keinen. Es ist warm, und ich habe zwei Stühle.",
+    "Ich bin jeden Abend um acht da. Man muss auch nicht reden.",
+    "Ihr"
+   ]
+  },
+  {
+   "id": "f_damals13",
+   "titel": "Wer vor dreißig Jahren hier wohnte",
+   "text": "Marlies, Frau Sommerfeld, Herr Kubin und eine Familie mit einem Papagei. Alle anderen kamen später.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_lied13",
+   "titel": "Alle Vögel sind schon da",
+   "text": "Herr Petersen konnte nur ein einziges Lied, ein Frühlingslied. Er spielte es im November, jeden Abend um acht.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_maschine13",
+   "titel": "Die Schreibmaschine im Waschkeller",
+   "text": "Sie stand für alle da. Wer sich nicht traute, tippte. An der Schrift erkennt man also niemanden.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_zwei_schnitte13",
+   "titel": "Zwei Schnitte",
+   "text": "Einer trennt die gute Hälfte von der schlechten. Der andere trennt nur den Namen ab.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_eintrag13",
+   "titel": "Buch neunundsechzig, November",
+   "text": "Der fünfte Eintrag. Drei Spalten, mit dem Lineal gezogen.",
+   "art": "schrift",
+   "zeilen": [
+    "Was: vier Zeilen, ein Name",
+    "Wem: J. Petersen, erster Stock links",
+    "Wo: Tannenhöhe, Regal neunzehn, ganz unten"
+   ]
+  },
+  {
+   "id": "f_loecher13",
+   "titel": "Löcher am rechten Rand",
+   "text": "Alle Bücher ab Nummer vierunddreißig haben sie. Dahinter fehlt überall der Rand, Streifen für Streifen abgetrennt. Dort war einmal eine vierte Spalte.",
+   "art": "ding"
+  },
+  {
+   "id": "f_rand13",
+   "titel": "Ein versiegelter Rand",
+   "text": "Nur in Buch neunundsechzig ist der Rand noch da, zugeklappt und versiegelt: „Nur mit Erlaubnis des Empfängers.“",
+   "art": "ding"
+  },
+  {
+   "id": "f_vierte13",
+   "titel": "Die vierte Spalte: Von wem",
+   "text": "Fast jeden Schnitt hat jemand bestellt. Es waren keine Feinde. Es waren Leute, die sich eine Zeile nicht getraut haben. Hedda hat sie alle dasselbe gefragt: „Welche Zeile macht Ihnen Angst?“",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "f_hand_sommerfeld13",
+   "titel": "Frau Sommerfelds Finger",
+   "text": "Sie hat sich „nie beschwert“. Und sie will wissen, ob man Getipptes noch jemandem zuordnen kann.",
+   "art": "gedanke"
+  },
+  {
+   "id": "f_hand_kubin13",
+   "titel": "Herrn Kubins Gabel",
+   "text": "Er sagt Nein, bevor die Frage zu Ende ist. Um acht muss er immer zum Kessel.",
+   "art": "gedanke"
+  },
+  {
+   "id": "f_hand_yilmaz13",
+   "titel": "Frau Doktor kam später",
+   "text": "Sie wohnt erst zehn Jahre hier. Den Brief kann sie nicht geschrieben haben.",
+   "art": "gedanke"
+  },
+  {
+   "id": "f_hand_brenner13",
+   "titel": "Frau Brenners Frage",
+   "text": "Sie wollte wissen, ob es die vierte Spalte in jedem Jahr gab. Milo hat jetzt zwei Stück Kuchen.",
+   "art": "gedanke"
+  },
+  {
+   "id": "f_gerissen13",
+   "titel": "Abgerissen, nicht abgeschnitten",
+   "text": "Loch für Loch, sehr vorsichtig, von einer großen Hand, die gezittert hat.",
+   "art": "ding"
+  },
+  {
+   "id": "f_gefegt13",
+   "titel": "Jemand hat sauber gemacht",
+   "text": "Rund um das Buch fehlen alle Krümel. Das Tuch ist feucht und duftet nach Zitrone.",
+   "art": "ding"
+  },
+  {
+   "id": "f_stueck13",
+   "titel": "Ein Stück Kuchen fehlt",
+   "text": "Schief abgeschnitten, im Dunkeln.",
+   "art": "ding"
+  },
+  {
+   "id": "f_schluessel13",
+   "titel": "Wer hineinkam",
+   "text": "Alle. Drei haben einen Schlüssel, und die anderen wissen, wo man an der Küchenklappe drückt.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_buch87_13",
+   "titel": "Buch siebenundachtzig steht vor",
+   "text": "Jemand hat es in der Nacht halb herausgezogen und nicht aufgeschlagen. Es ist das Buch von vor zwölf Jahren.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "f_nass13",
+   "titel": "Frischer Wetterbericht",
+   "text": "Um elf hat jemand den Gummibaum gegossen und ihm vorgelesen. In lila Tinte.",
+   "art": "ding"
+  },
+  {
+   "id": "f_kalt13",
+   "titel": "Um drei wurde es kalt",
+   "text": "Der Temperaturschreiber zeigt es: Um drei Uhr nachts gingen zwanzig Minuten lang alle Heizkörper aus. Das ist noch nie vorgekommen.",
+   "art": "ding"
+  },
+  {
+   "id": "f_um_elf13",
+   "titel": "Frau Sommerfeld, elf Uhr",
+   "text": "Sie hat gegossen und vorgelesen. Das Siegel war ganz, und es gab noch vier Stück Kuchen.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_um_zwoelf13",
+   "titel": "Milo, Mitternacht",
+   "text": "Er hat ein Stück Kuchen gegessen und den Rand von unten angeleuchtet. Der war noch dran.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_um_eins13",
+   "titel": "Frau Brenner, ein Uhr",
+   "text": "Sie konnte nicht schlafen und hat die Bücherrücken gezählt. Der Streifen war noch da.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_um_zwei13",
+   "titel": "Frau Doktor Yilmaz, zwei Uhr",
+   "text": "Um zehn nach zwei war die umgeklappte Ecke noch da. Sie hätte beinahe ihre Tasse daraufgestellt.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_um_drei13",
+   "titel": "Drei Uhr",
+   "text": "Der Rand verschwand um drei. Und um fünf kam noch jemand, mit Lappen und Zitrone, und hat die Spuren beseitigt. Das waren zwei verschiedene Leute.",
+   "art": "gedanke"
+  },
+  {
+   "id": "f_oel13",
+   "titel": "Ein Daumen aus Maschinenöl",
+   "text": "Herr Petersen war erst um fünf da. Er hat einen großen schwarzen Daumen weggewischt, um jemanden zu schützen. Er sagt nicht, wen. Er weiß es wohl.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_kubin_war13",
+   "titel": "Herr Kubin war es",
+   "text": "Er hat den Rand geholt. Aber einen Streifen holt man nur, wenn der eigene Name daraufsteht.",
+   "art": "gedanke"
+  },
+  {
+   "id": "f_akkordeon13",
+   "titel": "Herrn Petersens Akkordeon",
+   "text": "Es steht seit zehn Jahren zwölf Schritte von seiner Tür entfernt. Innen sind seine Anfangsbuchstaben eingeritzt.",
+   "art": "ding"
+  },
+  {
+   "id": "f_quittung13",
+   "titel": "Neunzig Mark in sechs Raten",
+   "text": "Herr Kubin hat das Akkordeon am Tag nach dem Verkauf zurückgekauft, für mehr als das Doppelte. Zwanzig Jahre lang hat er es aufgehoben, in drei Wolldecken.",
+   "art": "schrift",
+   "zeilen": [
+    "Gebrauchtwaren Behrens",
+    "Ein Akkordeon, gebraucht: neunzig Mark, in sechs Raten",
+    "Käufer: der Herr mit dem Schraubenschlüssel"
+   ]
+  },
+  {
+   "id": "f_unterricht13",
+   "titel": "Das war Unterricht",
+   "text": "Niemand hat sich beschwert. Frau Sommerfeld fand nur, dass er zu schnell spielt. Herr Kubin war neu und hat daraus einen Aushang gemacht.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_dreissig13",
+   "titel": "Jeden Abend um acht",
+   "text": "Es war nie Luft in den Rohren. Seit dreißig Jahren klopft Herr Kubin jeden Abend um acht Herrn Petersens Lied, mit dem Schraubenschlüssel. Als Antwort. Oder als Frage.",
+   "art": "gedanke"
+  },
+  {
+   "id": "f_streifen13",
+   "titel": "Der Streifen aus Buch neunundsechzig",
+   "text": "Herr Kubin hat ihn nicht verbrannt. Er lag auf dem Kessel, unter dem Druckmesser, damit er sich nicht aufrollt.",
+   "art": "schrift",
+   "bleibt": true,
+   "zeilen": [
+    "Von wem: Alfons Kubin, Hausmeister, neu",
+    "Welche Zeile macht ihm Angst: alles ab Zeile drei",
+    "Hat danach auf dem Flur gestanden und gefragt, ob man es wieder ankleben kann."
+   ]
+  },
+  {
+   "id": "f_kubin_neu13",
+   "titel": "Elf Aushänge in einer Woche",
+   "text": "Als Herr Kubin neu war, hatte er solche Angst vor Fehlern, dass er alles verbot. Eine Einladung zum Kaffee hat er abgelehnt und dann eine Stunde vor der Tür gestanden.",
+   "art": "aussage"
+  },
+  {
+   "id": "b1_streifen",
+   "titel": "Jeder Streifen liegt in einer Schublade",
+   "text": "Hedda hat jeden abgetrennten Streifen an den geschickt, der den Schnitt bestellt hatte. Wer eine zweite Hälfte zustellt, findet auch den Streifen dazu. „Eine davon ist näher, als Ihnen lieb ist.“",
+   "art": "aussage",
+   "bleibt": true
+  }
+ ],
+ "stellen": [
+  {
+   "id": "umschlaege13",
+   "ort": "vor_der_tafel",
+   "titel": "Vier Umschläge ohne Marke",
+   "text": [
+    "Vier graue Umschläge aus dem Archiv, vier halbe Blätter und eine Liste mit vier Namen. Marlies hat sie ins Reine geschrieben, in Himmelblau."
+   ],
+   "wenn": [
+    "!raetsel:r_vier13"
+   ],
+   "handgriffe": [
+    {
+     "id": "sortieren13",
+     "text": "Die Briefe sortieren",
+     "zeilen": [],
+     "wenn": [
+      "gruss:walter"
+     ],
+     "raetsel": "r_vier13"
+    }
+   ]
+  },
+  {
+   "id": "klingel13",
+   "ort": "matte_petersen",
+   "titel": "Herrn Petersens Fußmatte",
+   "text": [
+    "„Willkommen“, steht auf der Matte. Sie ist neu. Er hat sie verkehrt herum hingelegt, damit er es liest, wenn er hinausgeht."
+   ],
+   "wenn": [
+    "ereignis:geht13",
+    "!m_offen13"
+   ],
+   "handgriffe": [
+    {
+     "id": "laeuten13",
+     "text": "Klingeln",
+     "zeilen": [
+      "Drinnen steht jemand auf. Dann ist es kurz still, und du weißt, dass er gerade seinen Scheitel nachzieht. „Guten Tag“, sagt Herr Petersen. Er sagt es sehr laut, weil er sich vorgenommen hat, damit anzufangen."
+     ],
+     "gibt": [
+      "m_offen13"
+     ],
+     "wenn": [
+      "thema:walter_klopfen13"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dose13",
+   "ort": "petersen_tisch",
+   "titel": "Eine Blechdose hinter Portugal",
+   "text": [
+    "Die Schnipsel sind nach Größe sortiert. Er hat sie also nicht nur aufgehoben. Er hat sie besucht."
+   ],
+   "wenn": [
+    "m_dose13",
+    "!raetsel:r_brief13"
+   ],
+   "handgriffe": [
+    {
+     "id": "legen13",
+     "text": "Die Schnipsel zusammenlegen",
+     "zeilen": [],
+     "raetsel": "r_brief13"
+    }
+   ]
+  },
+  {
+   "id": "buecher13",
+   "ort": "hinter_der_tafel",
+   "titel": "Neunundneunzig Kontobücher",
+   "text": [
+    "Heddas ganzes Leben, eine Armlänge pro Jahrzehnt. Die ersten dreiunddreißig sind leer. Da hatte sie noch nichts weggelassen."
+   ],
+   "wenn": [
+    "ereignis:vonwem13",
+    "!ereignis:kuchen13"
+   ],
+   "handgriffe": [
+    {
+     "id": "neunundsechzig13",
+     "text": "Buch neunundsechzig herausziehen",
+     "zeilen": [
+      "Der November hat neun Einträge. Der fünfte ist deiner. Hedda schreibt klein und gerade, als hätte sie Angst, dass die Buchstaben zu laut werden."
+     ],
+     "gibt": [
+      "f_eintrag13"
+     ]
+    },
+    {
+     "id": "rand13",
+     "text": "Mit dem Finger am rechten Rand entlangfahren",
+     "zeilen": [
+      "Er ist rau. Alle anderen Ränder sind glatt."
+     ],
+     "wenn": [
+      "f_eintrag13"
+     ],
+     "raetsel": "r_rand13"
+    }
+   ]
+  },
+  {
+   "id": "anruf13",
+   "ort": "am_telefon",
+   "titel": "Das Telefon",
+   "text": [
+    "Haus am Hang, Station drei. Die Nummer hängt über dem Apparat, in Himmelblau, mit einem Herz, das Marlies für einen Klecks ausgibt."
+   ],
+   "wenn": [
+    "f_loecher13",
+    "f_rand13",
+    "!ereignis:hedda13"
+   ],
+   "handgriffe": [
+    {
+     "id": "waehlen13",
+     "text": "Hedda anrufen",
+     "zeilen": [
+      "Du lässt es klingeln. Fünfmal, sechsmal. Nach dem neunten Mal hebt jemand ab."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "haube13",
+   "ort": "marlies_schreibtisch",
+   "titel": "Buch neunundsechzig, etwas leichter",
+   "text": [
+    "Marlies hat es auf ihren Schreibtisch gelegt, mitsamt dem weißen Tuch, auf dem es lag. Nichts ist verrutscht. Sie hat den Tisch vorher gemessen."
+   ],
+   "wenn": [
+    "ereignis:frueh13"
+   ],
+   "handgriffe": [
+    {
+     "id": "kante13",
+     "text": "Die Kante ansehen",
+     "zeilen": [
+      "Lauter kleine Zähne, einer neben dem anderen. Der Streifen wurde abgerissen, sehr langsam, Loch für Loch. An einer Stelle fehlt ein Zahn. Da hat eine große Hand gezittert."
+     ],
+     "gibt": [
+      "f_gerissen13"
+     ]
+    },
+    {
+     "id": "tuch13",
+     "text": "Das weiße Tuch ansehen",
+     "zeilen": [
+      "Vom Kuchen gestern lagen überall Krümel. Rund um das Buch liegt kein einziger. Das Tuch ist dort sogar feucht, und es duftet nach Zitrone."
+     ],
+     "gibt": [
+      "f_gefegt13"
+     ]
+    },
+    {
+     "id": "kuchen_weg13",
+     "text": "Den Kuchen zählen",
+     "zeilen": [
+      "Gestern waren es noch vier Stück. Jetzt sind es drei. Der Schnitt ist schief, wie von jemandem, der im Dunkeln isst."
+     ],
+     "gibt": [
+      "f_stueck13"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "buecher_frueh13",
+   "ort": "hinter_der_tafel",
+   "titel": "Die anderen achtundneunzig",
+   "text": [
+    "Marlies hat sie gestern mit dem Lineal ausgerichtet. Die Rücken bilden eine Linie, so gerade wie ein Horizont."
+   ],
+   "wenn": [
+    "ereignis:frueh13"
+   ],
+   "handgriffe": [
+    {
+     "id": "linie13",
+     "text": "An der Linie entlangsehen",
+     "zeilen": [
+      "Eines steht einen Fingerbreit vor. Nummer siebenundachtzig. Auf dem Staub davor ist der Abdruck einer Hand, die sich abgestützt hat. Innen fehlt nichts. Es war nur fast so weit."
+     ],
+     "gibt": [
+      "f_buch87_13"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kommissar13",
+   "ort": "gummibaum",
+   "titel": "Der Kommissar",
+   "text": [
+    "So heißt der Gummibaum. Sein Untersetzer ist voll Wasser, und zwischen den Blättern klemmt der Wetterbericht, von Hand abgeschrieben."
+   ],
+   "wenn": [
+    "ereignis:frueh13"
+   ],
+   "handgriffe": [
+    {
+     "id": "bericht13",
+     "text": "Den Wetterbericht lesen",
+     "zeilen": [
+      "„Morgen heiter, mein Lieber, aber bleib vom Fenster weg.“ Lila Tinte, elf Uhr abends. Hier hat jemand vorgelesen."
+     ],
+     "gibt": [
+      "f_nass13"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tasse13",
+   "ort": "an_den_tassen",
+   "titel": "Eine Tasse zu viel in der Spüle",
+   "text": [
+    "Halb voll, Kamille, eiskalt. Daneben liegt ein Stethoskop. Jemand hatte eine lange Nacht und zwei linke Hände."
+   ],
+   "wenn": [
+    "ereignis:frueh13"
+   ],
+   "handgriffe": []
+  },
+  {
+   "id": "schreiber13",
+   "ort": "an_den_briefkaesten",
+   "titel": "Der Temperaturschreiber",
+   "text": [
+    "Über dem Heizkörper im Treppenhaus hängt ein Kästchen mit einer Papierrolle. Eine Nadel zeichnet Tag und Nacht auf, wie warm es ist. Herr Kubin hängt die Kurve jeden Freitag aus. Niemand hat sie je gelesen."
+   ],
+   "wenn": [
+    "ereignis:frueh13"
+   ],
+   "handgriffe": [
+    {
+     "id": "kurve13",
+     "text": "Die Kurve von heute Nacht ansehen",
+     "zeilen": [
+      "Elf, zwölf, eins, zwei: eine Linie wie mit dem Lineal. Um drei fällt sie. Zwanzig Minuten lang wird es im ganzen Haus kalt. Dann steigt sie wieder, sehr steil, wie jemand, der die Treppe hinunterrennt."
+     ],
+     "gibt": [
+      "f_kalt13"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ordnen13",
+   "ort": "an_deinem_tisch",
+   "titel": "Dein Schreibtisch",
+   "text": [
+    "Sechs Uhrzeiten auf sechs Zetteln. Und eine Nacht, in der im Büro mehr los war als an manchem Vormittag."
+   ],
+   "wenn": [
+    "f_um_elf13",
+    "f_um_zwoelf13",
+    "f_um_eins13",
+    "f_um_zwei13",
+    "f_kalt13",
+    "!raetsel:r_nacht13"
+   ],
+   "handgriffe": [
+    {
+     "id": "zetteln13",
+     "text": "Die Nacht ordnen",
+     "zeilen": [],
+     "raetsel": "r_nacht13"
+    }
+   ]
+  },
+  {
+   "id": "kiste13",
+   "ort": "am_akkordeon",
+   "titel": "Die Kiste mit dem Akkordeon",
+   "text": [
+    "Es sieht dich vorwurfsvoll an. Das tut es immer. Nur hast du bis heute nicht gefragt, was es dir vorwirft."
+   ],
+   "wenn": [
+    "ereignis:weg13",
+    "m_kiste13",
+    "!raetsel:r_kasten13"
+   ],
+   "handgriffe": [
+    {
+     "id": "hinein13",
+     "text": "In die Kiste sehen",
+     "zeilen": [],
+     "raetsel": "r_kasten13"
+    }
+   ]
+  },
+  {
+   "id": "klavier13",
+   "ort": "am_klavier",
+   "titel": "Das Klavier von Frau Sommerfeld",
+   "text": [
+    "Unten klopft es noch. Milo hat das Ohr am Heizkörper und zeigt mit den Fingern, welches Rohr gerade dran ist."
+   ],
+   "wenn": [
+    "ereignis:acht13",
+    "!raetsel:r_lied13"
+   ],
+   "handgriffe": [
+    {
+     "id": "nachspielen13",
+     "text": "Nachspielen, was die Rohre klopfen",
+     "zeilen": [],
+     "raetsel": "r_lied13"
+    }
+   ]
+  },
+  {
+   "id": "rohre13",
+   "ort": "heizkessel",
+   "titel": "Fünf Rohre",
+   "text": [
+    "Auf jedem Rohr ist ein Kreidestrich, und neben jedem Strich steht ein Buchstabe. C, E, G, A und noch einmal C. Die Kreide ist oft nachgezogen worden. Der Lack darunter ist bis aufs Metall abgeklopft."
+   ],
+   "wenn": [
+    "m_keller13"
+   ],
+   "handgriffe": []
+  },
+  {
+   "id": "zwei_stuehle13",
+   "ort": "kubin_tisch",
+   "titel": "Es ist warm, und es gibt zwei Stühle",
+   "text": [
+    "Der eine ist blank gesessen. Über dem anderen liegt ein weißes Laken, wie in Häusern, in denen lange niemand war."
+   ],
+   "wenn": [
+    "m_keller13",
+    "!ereignis:neun13"
+   ],
+   "handgriffe": [
+    {
+     "id": "laken13",
+     "text": "Unter das Laken sehen",
+     "zeilen": [
+      "Ein Küchenstuhl mit einem Kissen. Das Kissen ist rot, und das Preisschild ist noch daran. Zwei Mark fünfzig."
+     ],
+     "gibt": [
+      "m_laken13"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bei_kubin13",
+   "ort": "kubin_mitte",
+   "titel": "Zwischen den beiden Stühlen",
+   "text": [
+    "Es ist sehr warm hier. Man könnte sich setzen. Es ist nur nicht klar, wohin."
+   ],
+   "wenn": [
+    "m_keller13",
+    "!raetsel:r_kubin13"
+   ],
+   "handgriffe": [
+    {
+     "id": "fragen13",
+     "text": "Herrn Kubin fragen",
+     "zeilen": [],
+     "wenn": [
+      "thema:kubin_schoen13"
+     ],
+     "raetsel": "r_kubin13"
+    }
+   ]
+  },
+  {
+   "id": "stuhl13",
+   "ort": "kubin_tisch",
+   "titel": "Der zweite Stuhl",
+   "text": [
+    "Herr Petersen steht davor und wartet, dass ihm jemand sagt, ob er darf. Herr Kubin steht dahinter und wartet, dass er sich setzt. So könnten sie noch einmal dreißig Jahre stehen."
+   ],
+   "wenn": [
+    "ereignis:neun13",
+    "!ereignis:lied_zu_zweit13"
+   ],
+   "handgriffe": [
+    {
+     "id": "wegziehen13",
+     "text": "Das Laken wegziehen",
+     "zeilen": [
+      "Es staubt ein bisschen. Darunter ist das Kissen so rot wie am ersten Tag."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "anruf_zwei13",
+   "ort": "am_telefon",
+   "titel": "Das Telefon",
+   "text": [
+    "Es ist nach neun. Auf Station drei fängt jetzt der Abend erst an."
+   ],
+   "wenn": [
+    "ereignis:lied_zu_zweit13"
+   ],
+   "handgriffe": [
+    {
+     "id": "waehlen_zwei13",
+     "text": "Hedda noch einmal anrufen",
+     "zeilen": [
+      "Diesmal hebt sie beim ersten Klingeln ab."
+     ]
+    }
+   ]
+  }
+ ],
+ "gespraeche": [
+  {
+   "person": "walter",
+   "gruss": [
+    "Walter trägt seine alte Dienstmütze. Er hat sie gebügelt. Man sieht es an der Stirn.",
+    {
+     "wer": "walter",
+     "text": "Guten Morgen. Vier Stück für heute. Mehr trau ich mir nicht zu. Ich war vierzig Jahre Briefträger, aber so etwas habe ich noch nie ausgetragen."
+    }
+   ],
+   "themen": [
+    {
+     "id": "walter_aufgeregt13",
+     "frage": "Bist du aufgeregt?",
+     "zeilen": [
+      {
+       "wer": "walter",
+       "text": "Früher war die Post einen Tag alt. Oder zwei. Der Jüngste hier ist neun Jahre alt. Da steht man anders vor der Tür."
+      },
+      {
+       "wer": "walter",
+       "text": "Ich habe geübt. Vor dem Spiegel. „Guten Tag, ich bringe Ihnen den Rest.“ Meine Schwester hat geweint, und die war nur zu Besuch."
+      }
+     ]
+    },
+    {
+     "id": "walter_mischen13",
+     "frage": "Warum liegen sie durcheinander?",
+     "zeilen": [
+      {
+       "wer": "walter",
+       "text": "Ich hatte sie sortiert. Dann hat Marlies sie abgestaubt."
+      },
+      {
+       "wer": "marlies",
+       "text": "Man bringt nichts Staubiges zu Leuten."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "a8_umgedreht"
+     ],
+     "zeilen": [
+      {
+       "wer": "walter",
+       "text": "Ja. Seitdem lese ich alles von hinten. Sogar den Fahrplan."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "walter",
+     "text": "Damit gehe ich lieber nicht auf die Straße. Es ist windig."
+    },
+    {
+     "wer": "walter",
+     "text": "Frag Marlies. Ich trage nur."
+    }
+   ],
+   "wenn": [
+    "!raetsel:r_vier13"
+   ]
+  },
+  {
+   "person": "walter",
+   "gruss": [
+    {
+     "wer": "walter",
+     "text": "Klingel du. Ich habe früher immer geklingelt. Heute habe ich vergessen, wie es geht."
+    }
+   ],
+   "themen": [
+    {
+     "id": "walter_klopfen13",
+     "frage": "Du könntest auch klopfen.",
+     "zeilen": [
+      {
+       "wer": "walter",
+       "text": "Klopfen tut man bei Leuten, die man kennt. Oder bei der Heizung."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [],
+   "wenn": [
+    "ereignis:geht13",
+    "!m_offen13"
+   ],
+   "id": "walter#2"
+  },
+  {
+   "person": "petersen",
+   "gruss": [
+    "Herr Petersen steht am Fenster, mit dem grauen Umschlag in beiden Händen. Er hat ihn nicht aufgemacht. Er hat ihn nur gewogen."
+   ],
+   "themen": [
+    {
+     "id": "petersen_brief13",
+     "frage": "Machen Sie ihn auf. Er gehört Ihnen.",
+     "zeilen": [
+      {
+       "wer": "petersen",
+       "text": "„… bei mir stört es keinen. Es ist warm, und ich habe zwei Stühle. Ich bin jeden Abend um acht da. Man muss auch nicht reden. Ihr“."
+      },
+      "Er dreht das Blatt um. Er dreht es wieder zurück.",
+      {
+       "wer": "petersen",
+       "text": "„Ihr“. Und dann hört es auf."
+      }
+     ],
+     "gibt": [
+      "f_unten13"
+     ]
+    },
+    {
+     "id": "petersen_obere13",
+     "frage": "Haben Sie die obere Hälfte noch?",
+     "zeilen": [
+      {
+       "wer": "petersen",
+       "text": "Ich habe sie zerrissen. Damals. Ich war einundvierzig, da macht man so etwas."
+      },
+      "Er geht zum Regal und nimmt ein Buch über Portugal heraus. Dahinter steht eine kleine Blechdose für Filme.",
+      {
+       "wer": "petersen",
+       "text": "Und dann habe ich sie wieder aufgehoben. Das macht man mit einundvierzig leider auch."
+      }
+     ],
+     "gibt": [
+      "m_dose13"
+     ],
+     "wenn": [
+      "f_unten13"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "a8_umgedreht"
+     ],
+     "zeilen": [
+      {
+       "wer": "petersen",
+       "text": "Ich habe nachgesehen. Hinten steht diesmal nichts."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "petersen",
+     "text": "Verzeihung. Ich kann gerade nur eine Sache auf einmal."
+    },
+    {
+     "wer": "petersen",
+     "text": "Möchten Sie sich setzen? Ich habe jetzt drei Stühle. Zwei davon sind noch ganz neu."
+    }
+   ],
+   "wenn": [
+    "ereignis:drin13",
+    "!ereignis:vonwem13"
+   ]
+  },
+  {
+   "person": "petersen",
+   "gruss": [
+    "Er sitzt auf dem alten Stuhl. Die beiden neuen stehen davor, als hätten sie einen Termin."
+   ],
+   "themen": [
+    {
+     "id": "petersen_wer_wohnte13",
+     "frage": "Wer hat damals im Haus gewohnt?",
+     "zeilen": [
+      {
+       "wer": "petersen",
+       "text": "Frau Engel. Frau Sommerfeld über mir. Herr Kubin, der war gerade erst neu. Und eine Familie mit einem Papagei, aber die hatte nur einen Stuhl."
+      },
+      {
+       "wer": "petersen",
+       "text": "Frau Doktor kam erst später. Und Milo war noch nicht einmal eine Idee."
+      }
+     ],
+     "gibt": [
+      "f_damals13"
+     ]
+    },
+    {
+     "id": "petersen_lied13",
+     "frage": "Was haben Sie damals gespielt?",
+     "zeilen": [
+      {
+       "wer": "petersen",
+       "text": "Ich konnte nur ein Lied. „Alle Vögel sind schon da.“ Es war November. Ich hatte kein anderes."
+      },
+      {
+       "wer": "petersen",
+       "text": "Um acht habe ich angefangen. Danach war der Abend nicht mehr so lang."
+      }
+     ],
+     "gibt": [
+      "f_lied13"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_rand13"
+     ],
+     "zeilen": [
+      "Er sieht das blaue Siegel an. Er legt die Hände auf den Rücken, damit sie nicht aus Versehen etwas tun.",
+      {
+       "wer": "petersen",
+       "text": "Darf ich eine Nacht darüber schlafen?"
+      },
+      {
+       "wer": "ich",
+       "text": "Sie müssen gar nichts. Es ist Ihr Brief."
+      },
+      {
+       "wer": "petersen",
+       "text": "Vielleicht möchte derjenige es ja gar nicht mehr. Vielleicht hat er inzwischen nur noch einen Stuhl."
+      }
+     ],
+     "gibt": [
+      "m_eine_nacht13"
+     ],
+     "wenn": [
+      "ereignis:hedda13"
+     ]
+    },
+    {
+     "fakt": [
+      "f_loecher13"
+     ],
+     "zeilen": [
+      {
+       "wer": "petersen",
+       "text": "Das sieht aus wie bei Briefmarken. Man reißt daran, und hinterher fehlt immer ein Zahn."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "petersen",
+     "text": "Das hilft mir nicht. Aber danke, dass Sie es mir zeigen."
+    },
+    {
+     "wer": "petersen",
+     "text": "Ich möchte dazu nichts sagen, was ich später zurücknehmen muss."
+    }
+   ],
+   "wenn": [
+    "ereignis:vonwem13",
+    "!ereignis:kuchen13"
+   ],
+   "id": "petersen#2"
+  },
+  {
+   "person": "walter",
+   "gruss": [
+    "Der zurückgegebene Brief liegt vor ihm auf dem Tisch. Er hat ihn mit der Schrift nach unten hingelegt und dann wieder umgedreht."
+   ],
+   "themen": [
+    {
+     "id": "walter_retour13",
+     "frage": "Ist Ihnen das schon einmal passiert?",
+     "zeilen": [
+      {
+       "wer": "walter",
+       "text": "Unbekannt verzogen, das kenne ich. Annahme verweigert, weil Rechnung, kenne ich auch. Aber dass einer das Richtige zurückgibt, weil er ein Gewissen hat? Dafür haben wir gar keinen Stempel."
+      }
+     ]
+    },
+    {
+     "id": "walter_frage13",
+     "frage": "Hat früher nie jemand gefragt, von wem ein Brief ist?",
+     "zeilen": [
+      {
+       "wer": "walter",
+       "text": "Jeder. Jeden Tag. Sie sehen den Umschlag an, sie halten ihn gegen das Licht, und dann fragen sie mich. Es ist immer die erste Frage. Wir hätten draufkommen können."
+      }
+     ]
+    },
+    {
+     "id": "walter_drei13",
+     "frage": "Und die anderen einundvierzig Tonnen?",
+     "zeilen": [
+      {
+       "wer": "walter",
+       "text": "Bei vier am Tag bin ich in etwa elftausend Jahren fertig. Ich habe mir schon mal ein zweites Paar Schuhe gekauft."
+      }
+     ],
+     "wenn": [
+      "g_ende_post"
+     ]
+    },
+    {
+     "id": "walter_oben13",
+     "frage": "Kommen denn Leute auf die Tannenhöhe?",
+     "zeilen": [
+      {
+       "wer": "walter",
+       "text": "Am Sonntag waren es sechzig. Enzo hat Decken gekauft. Die meisten finden ihr Blatt und bleiben dann einfach sitzen. Und was oben niemand abholt, das bringt mir Tamme."
+      }
+     ],
+     "wenn": [
+      "g_ende_haus"
+     ]
+    },
+    {
+     "id": "walter_sendung13",
+     "frage": "Hat Marcy ihn gefragt, ob er den Rest haben will?",
+     "zeilen": [
+      {
+       "wer": "walter",
+       "text": "Es gibt eine Liste. Er steht darauf mit einem winzigen Haken. Er hat angerufen und aufgelegt, und das zählt bei ihr als Ja."
+      }
+     ],
+     "wenn": [
+      "g_ende_radio"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "walter",
+     "text": "Das kommt nicht in die Tasche. Das ist ja schon ganz."
+    }
+   ],
+   "wenn": [
+    "ereignis:vonwem13",
+    "!ereignis:morgen13"
+   ],
+   "id": "walter#3"
+  },
+  {
+   "person": "marlies",
+   "gruss": [
+    {
+     "wer": "marlies",
+     "text": "Guten Morgen. Atmen Sie. Heute wird zugestellt."
+    },
+    "Vor ihr liegen vier leere Zeilen auf himmelblauem Papier. Darüber steht: „Angekommen“."
+   ],
+   "themen": [
+    {
+     "id": "marlies_baum13",
+     "frage": "Der Baum steht ja noch.",
+     "zeilen": [
+      {
+       "wer": "marlies",
+       "text": "Ich habe ihn gefragt. Er hat nicht Nein gesagt."
+      }
+     ]
+    },
+    {
+     "id": "marlies_tafel13",
+     "frage": "Und die lange Tafel auch.",
+     "zeilen": [
+      {
+       "wer": "marlies",
+       "text": "Wenn man sie abbaut, sieht man, wie groß das Zimmer ist. Das hatten wir zweiundsechzig Jahre lang. Das reicht."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "marlies",
+     "text": "Erst die Briefe. Dann alles andere, und dazu Kaffee."
+    }
+   ],
+   "wenn": [
+    "!ereignis:vonwem13"
+   ]
+  },
+  {
+   "person": "marlies",
+   "gruss": [
+    "Sie hat die erste Zeile unter „Angekommen“ schon begonnen. „Petersen“ steht da. Dahinter ist ein Punkt, aus dem sie jetzt ein Fragezeichen macht."
+   ],
+   "themen": [
+    {
+     "id": "marlies_damals_marlies13",
+     "frage": "Wer hat hier vor dreißig Jahren mit der Maschine geschrieben?",
+     "zeilen": [
+      {
+       "wer": "marlies",
+       "text": "Alle. Im Waschkeller stand eine, für die Hausgemeinschaft. Wer etwas aushängen wollte, ging hinunter und tippte. Damit man nicht sieht, wer es war. Das war höflich gemeint."
+      }
+     ],
+     "gibt": [
+      "f_maschine13"
+     ]
+    },
+    {
+     "id": "marlies_gewusst13",
+     "frage": "Wussten Sie von dem Brief?",
+     "zeilen": [
+      {
+       "wer": "marlies",
+       "text": "Nein. Ich habe nur gemerkt, dass es um acht auf einmal still war. Ich habe es auf meine Liste geschrieben. „Herrn Petersen fragen, warum er nicht mehr spielt.“ Es steht da noch."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_eintrag13"
+     ],
+     "zeilen": [
+      {
+       "wer": "marlies",
+       "text": "Was, Wem, Wo. Mehr steht da nirgends. Ich habe alle neunundneunzig durchgesehen. Sie schreibt sehr leserlich, wenn sie einem nichts sagt."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "f_loecher13",
+      "f_rand13"
+     ],
+     "zeilen": [
+      {
+       "wer": "marlies",
+       "text": "Ach, Hedda. Rufen Sie sie an. Lassen Sie es lange klingeln. Sie hört es sofort, aber sie zählt gern mit."
+      }
+     ],
+     "wenn": [
+      "!ereignis:hedda13"
+     ]
+    },
+    {
+     "fakt": [
+      "f_rand13"
+     ],
+     "zeilen": [
+      {
+       "wer": "marlies",
+       "text": "Ich weiß, was Sie denken. Man müsste nur mit einem warmen Messer. Nein. Es ist seine Post. Erst fragen."
+      }
+     ],
+     "wenn": [
+      "ereignis:hedda13"
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "marlies",
+     "text": "Das schreibe ich mir auf. Dann muss ich jetzt nichts dazu sagen."
+    }
+   ],
+   "wenn": [
+    "ereignis:vonwem13",
+    "!ereignis:kuchen13"
+   ],
+   "id": "marlies#2"
+  },
+  {
+   "person": "fatma",
+   "gruss": [
+    "Fatma sitzt auf dem grünen Sofa und bügelt Umschläge glatt, mit einem Löffel. Neben ihr liegt eine Lupe, die schon beschlagen ist.",
+    {
+     "wer": "fatma",
+     "text": "Pst. Der hier war dreizehn Mal gefaltet. Den hat jemand in einer Uhr aufbewahrt."
+    }
+   ],
+   "themen": [
+    {
+     "id": "fatma_schnitt13",
+     "frage": "Sieh dir den Brief von Herrn Petersen an.",
+     "zeilen": [
+      {
+       "wer": "fatma",
+       "text": "Zwei Schnitte! Einer in der Mitte und einer ganz unten. Den in der Mitte kennen wir. Der ist zum Verstecken. Aber wer schneidet denn noch einmal nach dem „Ihr“?"
+      },
+      {
+       "wer": "fatma",
+       "text": "Da war ein Name. Der wurde extra abgeschnitten. Ganz schmal, wie ein Fingernagel."
+      }
+     ],
+     "gibt": [
+      "f_zwei_schnitte13"
+     ],
+     "wenn": [
+      "f_ganz13"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_loecher13"
+     ],
+     "zeilen": [
+      {
+       "wer": "fatma",
+       "text": "Das ist perforiert! Mit so einem kleinen Rad, wie für Kuchenteig. Das macht man nicht, wenn man etwas vernichten will. Das macht man, wenn man es später ordentlich abtrennen möchte."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "f_rand13"
+     ],
+     "zeilen": [
+      {
+       "wer": "fatma",
+       "text": "Nicht anfassen. Wenn der Siegellack einmal bricht, sieht man es immer. Das ist ja der Sinn."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "fatma",
+     "text": "Papier ist es jedenfalls. Mehr sage ich ohne Handschuhe nicht."
+    }
+   ],
+   "wenn": [
+    "!ereignis:morgen13"
+   ]
+  },
+  {
+   "person": "sommerfeld",
+   "gruss": [
+    "Frau Sommerfeld wärmt sich die Finger an der Kaffeekanne. Sie sieht Herrn Petersen an und dann schnell den Kuchen."
+   ],
+   "themen": [
+    {
+     "id": "sommerfeld_akkordeon13",
+     "frage": "Hat Sie das Akkordeon damals gestört?",
+     "zeilen": [
+      {
+       "wer": "sommerfeld",
+       "text": "Mich? Ich habe mich nie beschwert. Nicht ein einziges Mal."
+      },
+      "Ihre Finger spielen auf der Tischdecke etwas mit sehr vielen Noten.",
+      {
+       "wer": "sommerfeld",
+       "text": "Kann man nach so langer Zeit eigentlich noch feststellen, wer etwas getippt hat?"
+      }
+     ],
+     "gibt": [
+      "f_hand_sommerfeld13"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "sommerfeld",
+     "text": "Bitte nicht beim Kuchen."
+    }
+   ],
+   "wenn": [
+    "ereignis:kuchen13",
+    "!ereignis:morgen13"
+   ]
+  },
+  {
+   "person": "kubin",
+   "gruss": [
+    "Herr Kubin sitzt nicht. Er steht am Kachelofen und klopft ihn ab, als wäre er krank."
+   ],
+   "themen": [
+    {
+     "id": "kubin_petersen_kubin13",
+     "frage": "Erinnern Sie sich an das Akkordeon?",
+     "zeilen": [
+      {
+       "wer": "kubin",
+       "text": "Nein."
+      },
+      "Er hat noch nicht fertig gehört, da hat er es schon gesagt. Seine Gabel ist vom Teller gerutscht. Er hebt sie nicht auf. Er sieht sie nur an.",
+      {
+       "wer": "kubin",
+       "text": "Ich muss zum Kessel. Um acht muss ich immer zum Kessel."
+      },
+      {
+       "wer": "ich",
+       "text": "Es ist zwanzig nach fünf."
+      },
+      {
+       "wer": "kubin",
+       "text": "Eben."
+      }
+     ],
+     "gibt": [
+      "f_hand_kubin13"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "kubin",
+     "text": "Aushänge bitte ans Schwarze Brett."
+    }
+   ],
+   "wenn": [
+    "ereignis:kuchen13",
+    "!ereignis:morgen13"
+   ]
+  },
+  {
+   "person": "yilmaz",
+   "gruss": [
+    "Frau Doktor Yilmaz isst im Stehen, mit dem Mantel über dem Arm. Sie hat Bereitschaft."
+   ],
+   "themen": [
+    {
+     "id": "yilmaz_neu13",
+     "frage": "Sie wohnen erst zehn Jahre hier.",
+     "zeilen": [
+      {
+       "wer": "yilmaz",
+       "text": "Unschuldig durch späte Ankunft. Das ist mir noch nie passiert."
+      },
+      {
+       "wer": "yilmaz",
+       "text": "Aber fragen Sie mal, warum Herr Kubin seine Gabel nicht aufhebt. Puls, schätze ich, hundertzehn."
+      }
+     ],
+     "gibt": [
+      "f_hand_yilmaz13"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "yilmaz",
+     "text": "Kein Befund."
+    }
+   ],
+   "wenn": [
+    "ereignis:kuchen13",
+    "!ereignis:morgen13"
+   ]
+  },
+  {
+   "person": "brenner",
+   "gruss": [
+    "Frau Brenner hat heute frei. Sie hat Milo ein Stück Kuchen aufgetan und das Messer noch in der Hand."
+   ],
+   "themen": [
+    {
+     "id": "brenner_spalte13",
+     "frage": "Sie sehen müde aus.",
+     "zeilen": [
+      {
+       "wer": "brenner",
+       "text": "Nein, nein. Ich habe nur überlegt. Diese vierte Spalte. Gab es die in jedem Buch? In jedem Jahr?"
+      },
+      {
+       "wer": "ich",
+       "text": "In jedem ab vierunddreißig."
+      },
+      {
+       "wer": "brenner",
+       "text": "Aha."
+      },
+      "Sie schneidet Milo noch ein Stück ab. Er hat das erste noch gar nicht angefangen."
+     ],
+     "gibt": [
+      "f_hand_brenner13"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "brenner",
+     "text": "Zeigen Sie mir das morgen. Wenn ich geschlafen habe."
+    }
+   ],
+   "wenn": [
+    "ereignis:kuchen13",
+    "!ereignis:morgen13"
+   ]
+  },
+  {
+   "person": "milo",
+   "gruss": [
+    {
+     "wer": "milo",
+     "text": "Haben Sie es gegen das Licht gehalten? Ich hätte es gegen das Licht gehalten."
+    }
+   ],
+   "themen": [
+    {
+     "id": "milo_verraten13",
+     "frage": "Hast du?",
+     "zeilen": [
+      {
+       "wer": "milo",
+       "text": "Marlies hat mir auf die Finger gesehen. Man wird da ganz automatisch anständig."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "milo",
+     "text": "Ich zeichne gerade. Moment."
+    }
+   ],
+   "wenn": [
+    "ereignis:kuchen13",
+    "!ereignis:morgen13"
+   ]
+  },
+  {
+   "person": "petersen",
+   "gruss": [
+    "Er sitzt auf seinem Platz und sieht der Reihe nach alle an. Er macht es sehr unauffällig. Er tut, als zähle er die Kerzen."
+   ],
+   "themen": [
+    {
+     "id": "petersen_wer13",
+     "frage": "Haben Sie jemanden in Verdacht?",
+     "zeilen": [
+      {
+       "wer": "petersen",
+       "text": "Das ist ein sehr schönes Gefühl, wissen Sie. Dass es jeder von ihnen gewesen sein könnte."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "petersen",
+     "text": "Morgen. Morgen sage ich Ihnen, ob ich es wissen will."
+    }
+   ],
+   "wenn": [
+    "ereignis:kuchen13",
+    "!ereignis:morgen13"
+   ],
+   "id": "petersen#3"
+  },
+  {
+   "person": "marlies",
+   "gruss": [
+    {
+     "wer": "marlies",
+     "text": "Das dritte Stück ist für den, der nichts sagt. Sehen Sie sich um, dann wissen Sie, wer es bekommt."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "marlies",
+     "text": "Nach dem Kuchen."
+    }
+   ],
+   "wenn": [
+    "ereignis:kuchen13",
+    "!ereignis:morgen13"
+   ],
+   "id": "marlies#3"
+  },
+  {
+   "person": "marlies",
+   "gruss": [
+    "Sie hat zwei Tassen hingestellt. Beide sind für sie.",
+    {
+     "wer": "marlies",
+     "text": "Ich habe um zehn abgeschlossen. Um sieben habe ich aufgeschlossen. Dazwischen war dieser Raum anscheinend ein Bahnhof."
+    }
+   ],
+   "themen": [
+    {
+     "id": "marlies_schluessel13",
+     "frage": "Wer hat einen Schlüssel?",
+     "zeilen": [
+      {
+       "wer": "marlies",
+       "text": "Ich. Sie. Frau Sommerfeld, für den Gummibaum. Und Herr Kubin hat für alles einen. Und bei den Übrigen geht die Klappe zur Küche auf, wenn man weiß, wo man drückt."
+      },
+      {
+       "wer": "marlies",
+       "text": "Alle wissen, wo man drückt."
+      }
+     ],
+     "gibt": [
+      "f_schluessel13"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_gerissen13"
+     ],
+     "zeilen": [
+      {
+       "wer": "marlies",
+       "text": "Also keine Schere. Gott sei Dank. Ich hätte sonst schon wieder Hedda verdächtigt."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "f_gefegt13"
+     ],
+     "zeilen": [
+      {
+       "wer": "marlies",
+       "text": "Ein Einbrecher, der hinterher wischt? So jemanden würde ich einstellen."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "f_buch87_13"
+     ],
+     "zeilen": [
+      {
+       "wer": "marlies",
+       "text": "Das steht vor? Gestern habe ich sie alle gerade gerückt. Mit dem Lineal. Siebenundachtzig. Das ist zwölf Jahre her. Was war denn da?"
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "marlies",
+     "text": "Trinken Sie erst einen Schluck. Sie sehen aus wie das Buch."
+    }
+   ],
+   "wenn": [
+    "ereignis:frueh13",
+    "!ereignis:gesteht13"
+   ],
+   "id": "marlies#4"
+  },
+  {
+   "person": "sommerfeld",
+   "gruss": [
+    "Frau Sommerfeld spielt eine Tonleiter, ohne die Tasten herunterzudrücken. Man hört nur ihre Fingernägel.",
+    {
+     "wer": "sommerfeld",
+     "text": "Ich weiß, warum Sie da sind. Im November war es auch ich."
+    }
+   ],
+   "themen": [
+    {
+     "id": "sommerfeld_elf13",
+     "frage": "Um elf Uhr nachts haben Sie den Gummibaum gegossen.",
+     "zeilen": [
+      {
+       "wer": "sommerfeld",
+       "text": "Und ihm das Wetter vorgelesen. Er kommt ja nicht hinaus. Da lag Ihr Buch, das Siegel war ganz, und es waren noch vier Stück Kuchen da. Ich habe sie gezählt. Man will ja nicht schuld sein."
+      }
+     ],
+     "gibt": [
+      "f_um_elf13"
+     ],
+     "wenn": [
+      "f_nass13"
+     ]
+    },
+    {
+     "id": "sommerfeld_kalt_s13",
+     "frage": "Haben Sie gemerkt, dass es um drei kalt wurde?",
+     "zeilen": [
+      {
+       "wer": "sommerfeld",
+       "text": "Mit meinen Händen? Ich habe es gemerkt, bevor es passiert ist. Das hat es seit dreißig Jahren nicht gegeben. Dieser Kessel wird ja bewacht wie ein Kronprinz."
+      }
+     ],
+     "wenn": [
+      "f_kalt13"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_gerissen13"
+     ],
+     "zeilen": [
+      {
+       "wer": "sommerfeld",
+       "text": "Ich habe kleine Hände. Eine Oktave, mehr schaffe ich nicht."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "sommerfeld",
+     "text": "Das ist mir zu modern."
+    }
+   ],
+   "wenn": [
+    "ereignis:frueh13",
+    "!f_quittung13"
+   ],
+   "id": "sommerfeld#2"
+  },
+  {
+   "person": "milo",
+   "gruss": [
+    "Milo hat zur dritten Stunde. Er sitzt am Küchentisch und hat Zucker am Kinn."
+   ],
+   "themen": [
+    {
+     "id": "milo_zucker13",
+     "frage": "Du hast Zucker am Kinn.",
+     "zeilen": [
+      {
+       "wer": "milo",
+       "text": "Okay. Um zwölf. Aber nur den Kuchen! Der Rand war noch dran. Ich habe ihn mit der Taschenlampe von unten angeleuchtet. Der Lack ist total dicht."
+      },
+      {
+       "wer": "milo",
+       "text": "Und dann ist jemand die Treppe runtergekommen, und ich bin durch die Klappe raus."
+      }
+     ],
+     "gibt": [
+      "f_um_zwoelf13"
+     ]
+    },
+    {
+     "id": "milo_treppe13",
+     "frage": "Wer kam die Treppe herunter?",
+     "zeilen": [
+      {
+       "wer": "milo",
+       "text": "Weiß ich nicht. Socken. Ganz langsam. Um eins ungefähr, ich hab nämlich noch die Glasur abgekratzt."
+      },
+      "Er wird leiser. Seine Mutter klappert nebenan sehr laut mit einem Topf, in dem nichts ist."
+     ],
+     "wenn": [
+      "f_um_zwoelf13"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_buch87_13"
+     ],
+     "zeilen": [
+      {
+       "wer": "milo",
+       "text": "Siebenundachtzig? Da bin ich geboren. Also, nicht siebenundachtzig. In dem Jahr, das da drinsteht. Cool."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "milo",
+     "text": "Kann ich das nachher abzeichnen?"
+    }
+   ],
+   "wenn": [
+    "ereignis:frueh13",
+    "!ereignis:acht13"
+   ],
+   "id": "milo#2"
+  },
+  {
+   "person": "brenner",
+   "gruss": [
+    "Frau Brenner spült einen sauberen Topf. Sie trägt dicke graue Socken."
+   ],
+   "themen": [
+    {
+     "id": "brenner_socken13",
+     "frage": "Sie waren um eins unten.",
+     "zeilen": [
+      {
+       "wer": "brenner",
+       "text": "Wenn man sonst nachts arbeitet, liegt man in der freien Nacht wach. Ich bin ein bisschen herumgegangen."
+      },
+      {
+       "wer": "brenner",
+       "text": "Der Streifen war da. Ich habe ihn nicht angefasst. Ich habe nur die Bücherrücken gezählt."
+      }
+     ],
+     "gibt": [
+      "f_um_eins13"
+     ],
+     "wenn": [
+      "f_um_zwoelf13"
+     ]
+    },
+    {
+     "id": "brenner_bis_wohin13",
+     "frage": "Bis wohin haben Sie gezählt?",
+     "zeilen": [
+      "Der Topf ist jetzt so sauber, dass man sich darin sehen kann. Sie sieht hinein.",
+      {
+       "wer": "brenner",
+       "text": "Nicht bis zum Ende."
+      },
+      "Das ist keine Lüge. Du weißt inzwischen, wie so etwas klingt."
+     ],
+     "gibt": [
+      "m_brenner_fragt13"
+     ],
+     "wenn": [
+      "f_um_eins13",
+      "f_buch87_13"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_gerissen13"
+     ],
+     "zeilen": [
+      {
+       "wer": "brenner",
+       "text": "Nein. Ich war das nicht. Ich hätte auch gar nicht den Mut."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "brenner",
+     "text": "Entschuldigung. Ich höre gerade nur das Wasser."
+    }
+   ],
+   "wenn": [
+    "ereignis:frueh13",
+    "!ereignis:schluss13"
+   ],
+   "id": "brenner#2"
+  },
+  {
+   "person": "yilmaz",
+   "gruss": [
+    "Frau Doktor Yilmaz schläft im Sitzen, mit offenen Augen. Bei Ärzten zählt das als wach."
+   ],
+   "themen": [
+    {
+     "id": "yilmaz_kamille13",
+     "frage": "In der Spüle steht Ihre Kamille.",
+     "zeilen": [
+      {
+       "wer": "yilmaz",
+       "text": "Um zwei kam ich vom Notfall. Eine Gräte. Bei Ihnen im Büro ist es warm, da habe ich zehn Minuten gesessen."
+      },
+      {
+       "wer": "yilmaz",
+       "text": "Beinahe hätte ich die Tasse auf dieses Buch gestellt. Auf die umgeklappte Ecke. Die war also da. Punkt zwei Uhr zehn."
+      }
+     ],
+     "gibt": [
+      "f_um_zwei13"
+     ],
+     "wenn": [
+      "stelle:tasse13"
+     ]
+    },
+    {
+     "id": "yilmaz_akk13",
+     "frage": "Woher haben Sie eigentlich Ihr Akkordeon?",
+     "zeilen": [
+      {
+       "wer": "yilmaz",
+       "text": "Von Herrn Kubin. Zum Einzug, vor zehn Jahren. Er hat gesagt, es steht im Weg."
+      },
+      {
+       "wer": "yilmaz",
+       "text": "Es war in drei Wolldecken gewickelt. Was einem im Weg steht, wickelt man nicht in drei Wolldecken."
+      }
+     ],
+     "gibt": [
+      "m_kiste13"
+     ],
+     "wenn": [
+      "f_lied13|m_petersen_weg13"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_kalt13"
+     ],
+     "zeilen": [
+      {
+       "wer": "yilmaz",
+       "text": "Um drei? Da habe ich geträumt, ich sei am Nordpol. Medizinisch ein Volltreffer."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "yilmaz",
+     "text": "Nicht vor dem Frühstück."
+    }
+   ],
+   "wenn": [
+    "ereignis:frueh13",
+    "!ereignis:acht13"
+   ],
+   "id": "yilmaz#2"
+  },
+  {
+   "person": "kubin",
+   "gruss": [
+    "Am Heizkessel hängt ein Schild: „Wartung. Bitte nicht ansprechen.“ Herr Kubin sitzt darunter und wartet nichts."
+   ],
+   "themen": [
+    {
+     "id": "kubin_wo13",
+     "frage": "Wo waren Sie heute Nacht um drei?",
+     "zeilen": [
+      {
+       "wer": "kubin",
+       "text": "Um drei schläft der Mensch."
+      },
+      {
+       "wer": "ich",
+       "text": "Und der Kessel?"
+      },
+      {
+       "wer": "kubin",
+       "text": "Der auch."
+      },
+      "Der Kessel gluckert. Es klingt, als wolle er etwas richtigstellen."
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_kalt13"
+     ],
+     "zeilen": [
+      {
+       "wer": "kubin",
+       "text": "Das ist die Nadel. Die spinnt manchmal."
+      },
+      "Er hat diesen Schreiber vor dreißig Jahren selbst gebaut. In dreißig Jahren hat er nie gesagt, dass etwas spinnt, was er gebaut hat."
+     ],
+     "gibt": [
+      "m_kubin_rot13"
+     ]
+    },
+    {
+     "fakt": [
+      "f_gerissen13"
+     ],
+     "zeilen": [
+      "Er schiebt die Hände unter die Schürze. Es sind sehr große Hände.",
+      {
+       "wer": "kubin",
+       "text": "Papier ist Sache der Mieter."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "kubin",
+     "text": "Dafür haben wir ein Formular."
+    }
+   ],
+   "wenn": [
+    "ereignis:frueh13",
+    "!f_kubin_war13"
+   ],
+   "id": "kubin#2"
+  },
+  {
+   "person": "petersen",
+   "gruss": [
+    {
+     "wer": "petersen",
+     "text": "Ich habe alles aufgeschrieben. Es ist leider sehr kurz geworden."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "petersen",
+     "text": "Sie dürfen mich ruhig richtig befragen. Ich habe gefrühstückt."
+    }
+   ],
+   "wenn": [
+    "ereignis:gesteht13",
+    "!verhoer:v_petersen13"
+   ],
+   "id": "petersen#4"
+  },
+  {
+   "person": "sommerfeld",
+   "gruss": [
+    "Frau Sommerfeld hat Handschuhe an, solche ohne Finger. Sie macht dir Platz auf dem Klavierhocker, obwohl da nur einer draufpasst."
+   ],
+   "themen": [
+    {
+     "id": "sommerfeld_lied_s13",
+     "frage": "Welches Lied war das?",
+     "zeilen": [
+      {
+       "wer": "sommerfeld",
+       "text": "„Alle Vögel sind schon da.“ Im November! Man hat aus dem Fenster gesehen und sich beinahe entschuldigt."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_quittung13",
+      "f_ganz13"
+     ],
+     "zeilen": [
+      "Sie liest es zweimal. Dann legt sie beide Hände auf den Deckel, damit das Klavier nichts sagt.",
+      {
+       "wer": "sommerfeld",
+       "text": "Ich habe mich nie beschwert. Ich habe im Treppenhaus zu Herrn Kubin gesagt: „Er spielt das viel zu schnell, das tut ja weh.“ Das ist keine Beschwerde! Das ist Unterricht!"
+      },
+      {
+       "wer": "sommerfeld",
+       "text": "Ich wollte ihm ein Metronom leihen. Und am nächsten Abend war es still. Da dachte ich: Jetzt ist er beleidigt. Und dann bin ich auch beleidigt gewesen. Dreißig Jahre."
+      },
+      {
+       "wer": "ich",
+       "text": "Herr Kubin war damals erst drei Monate hier."
+      },
+      {
+       "wer": "sommerfeld",
+       "text": "Und er hat gemacht, was man ihm sagt. Der arme Mann. Er macht ja immer, was man ihm sagt. Deshalb sagt er immer gleich Nein."
+      }
+     ],
+     "gibt": [
+      "f_unterricht13"
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "sommerfeld",
+     "text": "Legen Sie es auf das Klavier. Nein. Da ist auch kein Platz mehr."
+    }
+   ],
+   "wenn": [
+    "f_quittung13",
+    "!ereignis:acht13"
+   ],
+   "id": "sommerfeld#3"
+  },
+  {
+   "person": "milo",
+   "gruss": [
+    {
+     "wer": "milo",
+     "text": "Ich hab’s immer gehört. Ich dachte, das hören alle."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "milo",
+     "text": "Erst das Klavier. Sonst vergesse ich den Rhythmus."
+    }
+   ],
+   "wenn": [
+    "ereignis:acht13",
+    "!ereignis:schluss13"
+   ],
+   "id": "milo#3"
+  },
+  {
+   "person": "sommerfeld",
+   "gruss": [
+    {
+     "wer": "sommerfeld",
+     "text": "Setzen Sie sich. Rechte Hand. Und bitte nicht zu schnell."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "sommerfeld",
+     "text": "Pst."
+    }
+   ],
+   "wenn": [
+    "ereignis:acht13",
+    "!ereignis:schluss13"
+   ],
+   "id": "sommerfeld#4"
+  },
+  {
+   "person": "kubin",
+   "gruss": [
+    {
+     "wer": "kubin",
+     "text": "Nein."
+    },
+    {
+     "wer": "ich",
+     "text": "Ich habe noch gar nichts gefragt."
+    },
+    {
+     "wer": "kubin",
+     "text": "Trotzdem."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_oel13"
+     ],
+     "zeilen": [
+      {
+       "wer": "kubin",
+       "text": "Öl hat jeder."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "f_quittung13"
+     ],
+     "zeilen": [
+      "Er liest die Quittung. Er liest sie sehr lange, dafür, dass drei Zeilen daraufstehen.",
+      {
+       "wer": "kubin",
+       "text": "Es stand im Weg."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "kubin",
+     "text": "Ich habe zu tun. Um acht habe ich immer zu tun."
+    }
+   ],
+   "wenn": [
+    "f_kubin_war13",
+    "!m_keller13"
+   ],
+   "id": "kubin#3"
+  },
+  {
+   "person": "kubin",
+   "gruss": [
+    "Herr Kubin sitzt auf dem blanken Stuhl. Er hat die Schürze abgenommen. Ohne Schürze sieht er aus wie jemand, der zu Besuch ist.",
+    {
+     "wer": "kubin",
+     "text": "Luft in den Rohren."
+    }
+   ],
+   "themen": [
+    {
+     "id": "kubin_schoen13",
+     "frage": "Es war sehr schön.",
+     "zeilen": [
+      {
+       "wer": "kubin",
+       "text": "Zu schnell. Ich weiß. Ich komme mit dem Schlüssel so schlecht vom G zum C."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "kubin",
+     "text": "Fragen Sie den Kessel."
+    }
+   ],
+   "wenn": [
+    "m_keller13",
+    "!raetsel:r_kubin13"
+   ],
+   "id": "kubin#4"
+  },
+  {
+   "person": "petersen",
+   "gruss": [
+    {
+     "wer": "petersen",
+     "text": "Ist das der Stuhl?"
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "petersen",
+     "text": "Verzeihung. Ich bin gerade verabredet."
+    }
+   ],
+   "wenn": [
+    "ereignis:neun13",
+    "!ereignis:lied_zu_zweit13"
+   ],
+   "id": "petersen#5"
+  },
+  {
+   "person": "kubin",
+   "gruss": [
+    {
+     "wer": "kubin",
+     "text": "Ich habe hier noch einen Stuhl. Der ist zufällig übrig."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "kubin",
+     "text": "Nicht jetzt. Ich habe Besuch."
+    }
+   ],
+   "wenn": [
+    "ereignis:neun13",
+    "!ereignis:lied_zu_zweit13"
+   ],
+   "id": "kubin#5"
+  },
+  {
+   "person": "walter",
+   "gruss": [
+    "Walter sitzt neben dem Telefon und bewacht seine Tasche. Er hat sie sich auf den Schoß gestellt wie ein Kind im Bus.",
+    {
+     "wer": "walter",
+     "text": "Ein halber Brief wird mir zurückgegeben, und dann wird mir auch noch der Absender gestohlen. In einer Woche. Früher war dafür ein ganzes Berufsleben nötig."
+    }
+   ],
+   "themen": [
+    {
+     "id": "walter_drei_andere13",
+     "frage": "Wie waren die drei anderen Zustellungen?",
+     "zeilen": [
+      {
+       "wer": "walter",
+       "text": "Der Dachdecker hat gelacht, und dann hat er geweint, und dann hat er seinen Bruder angerufen. Der hat neun Jahre auf die Leiter gewartet. Er war gar nicht böse, er war oben."
+      },
+      {
+       "wer": "walter",
+       "text": "Der Hundesalon ist jetzt ein Blumenladen. Aber sie wusste noch, welcher Pudel. Und bei Frau Amsel durfte ich mit zu den Kröten."
+      }
+     ]
+    },
+    {
+     "id": "walter_von_wem_alle13",
+     "frage": "Haben die auch gefragt, von wem?",
+     "zeilen": [
+      {
+       "wer": "walter",
+       "text": "Alle drei. In der Tür, noch mit dem Finger auf der Klingel. Nein, der Finger war meiner."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_kalt13"
+     ],
+     "zeilen": [
+      {
+       "wer": "walter",
+       "text": "Mir ist auch kalt geworden. Aber mir wird immer kalt, wenn ich an Post denke, die nicht ankommt."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "walter",
+     "text": "Ist das zuzustellen? Nein? Dann lieber nicht."
+    }
+   ],
+   "wenn": [
+    "ereignis:frueh13",
+    "!ereignis:acht13"
+   ],
+   "id": "walter#4"
+  },
+  {
+   "person": "fatma",
+   "gruss": [
+    "Fatma hat ein Blatt gegen die Lampe geklebt und sieht hindurch. Es ist die Speisekarte vom Imbiss. Sie wärmt sich auf."
+   ],
+   "themen": [
+    {
+     "id": "fatma_kleben13",
+     "frage": "Könnte man den Streifen wieder ankleben?",
+     "zeilen": [
+      {
+       "wer": "fatma",
+       "text": "Klar. Loch auf Loch, ein bisschen Kleister, zwei Stunden unter ein schweres Buch. Es sieht dann aus wie vorher. Aber jeder, der darüberstreicht, merkt es."
+      },
+      {
+       "wer": "fatma",
+       "text": "Ich finde das nicht schlimm. Ich mag Sachen, bei denen man merkt, dass sie wieder zusammen sind."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_gerissen13"
+     ],
+     "zeilen": [
+      {
+       "wer": "fatma",
+       "text": "So langsam reißt keiner, dem es egal ist. Schau, hier hat er Pause gemacht. Hier auch. Der hat dreimal überlegt, ob er wieder geht."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "f_gefegt13"
+     ],
+     "zeilen": [
+      {
+       "wer": "fatma",
+       "text": "Zitrone auf Leinen ist gut. Zitrone auf Papier ist schlecht. Der hat gewusst, was er tut, er hat genau am Buch vorbeigeputzt."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "fatma",
+     "text": "Da ist nichts drunter. Ich habe sogar gerochen."
+    }
+   ],
+   "wenn": [
+    "ereignis:frueh13",
+    "!ereignis:acht13"
+   ],
+   "id": "fatma#2"
+  },
+  {
+   "person": "petersen",
+   "gruss": [
+    "Herr Petersen öffnet, bevor du geklopft hast. Er trägt den guten Anzug, um diese Zeit. Es duftet frisch bei ihm, ein bisschen nach Zitrone.",
+    {
+     "wer": "petersen",
+     "text": "Ist er weg? Der Rand?"
+    },
+    {
+     "wer": "ich",
+     "text": "Woher wissen Sie das?"
+    },
+    {
+     "wer": "petersen",
+     "text": "Ich wohne gegenüber. Man hört Marlies schweigen."
+    }
+   ],
+   "themen": [
+    {
+     "id": "petersen_wollen13",
+     "frage": "Wollten Sie es denn wissen?",
+     "zeilen": [
+      {
+       "wer": "petersen",
+       "text": "Um Mitternacht nicht. Um eins ein wenig. Um fünf sehr."
+      },
+      "Er merkt, dass das drei Uhrzeiten waren, und sieht auf seine Schuhe."
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "petersen",
+     "text": "Darüber muss ich erst nachdenken. Ich komme nachher hinüber. Ganz bestimmt."
+    }
+   ],
+   "wenn": [
+    "ereignis:frueh13",
+    "!ereignis:gesteht13"
+   ],
+   "id": "petersen#6"
+  },
+  {
+   "person": "marlies",
+   "gruss": [
+    "Marlies hat „Petersen, Geständnis“ auf einen Zettel geschrieben, durchgestrichen und den Zettel aufgehoben. Man wirft nichts weg, was gut gemeint war."
+   ],
+   "themen": [
+    {
+     "id": "marlies_kubin_neu13",
+     "frage": "Wie war Herr Kubin, als er neu war?",
+     "zeilen": [
+      {
+       "wer": "marlies",
+       "text": "Er hat in der ersten Woche elf Aushänge geschrieben. Türen leise. Schuhe aus. Ball verboten. Er hatte solche Angst, etwas falsch zu machen, dass er vorsichtshalber alles verboten hat."
+      },
+      {
+       "wer": "marlies",
+       "text": "Ich habe ihn zum Kaffee eingeladen. Er hat Nein gesagt und ist dann eine Stunde vor der Tür stehen geblieben. Ich habe seinen Schatten unter dem Spalt gesehen. Ich hätte noch einmal fragen sollen."
+      }
+     ],
+     "gibt": [
+      "f_kubin_neu13"
+     ]
+    },
+    {
+     "id": "marlies_besuch13",
+     "frage": "Hat er je Besuch gehabt?",
+     "zeilen": [
+      {
+       "wer": "marlies",
+       "text": "Nein. Aber er kauft seit dreißig Jahren jeden Dezember zwei Christstollen. Einen verschenkt er im Januar. Angeblich ist er übrig."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_quittung13"
+     ],
+     "zeilen": [
+      "Sie rechnet mit dem Stift in der Luft.",
+      {
+       "wer": "marlies",
+       "text": "Neunzig Mark. Er hat damals siebenhundert im Monat bekommen. Ach, Herr Kubin."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "f_oel13"
+     ],
+     "zeilen": [
+      {
+       "wer": "marlies",
+       "text": "Ein schwarzer Daumen auf meinem weißen Tuch. Und Herr Petersen macht ihn weg. Das ist ja beinahe ein Briefwechsel."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "marlies",
+     "text": "Das hat Zeit. Das andere hat keine."
+    }
+   ],
+   "wenn": [
+    "ereignis:gesteht13",
+    "!ereignis:acht13"
+   ],
+   "id": "marlies#5"
+  },
+  {
+   "person": "petersen",
+   "gruss": [
+    "Er hat die beiden neuen Stühle ans Fenster gestellt und dann wieder zurück. Dem Teppich sieht man es an."
+   ],
+   "themen": [
+    {
+     "id": "petersen_weiss13",
+     "frage": "Sie wissen doch, wer es war.",
+     "zeilen": [
+      {
+       "wer": "petersen",
+       "text": "Ich weiß, wer es sein könnte. Das ist etwas ganz anderes. Wenn ich es ausspreche, und es stimmt nicht, dann hat wieder einer dreißig Jahre lang recht gehabt mit seiner Angst."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_quittung13"
+     ],
+     "zeilen": [
+      "Er liest „neunzig“. Er sieht auf seine Hände, in denen einmal vierzig waren.",
+      {
+       "wer": "petersen",
+       "text": "Es war gar nicht weg? Es war oben?"
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "f_streifen13"
+     ],
+     "zeilen": [
+      {
+       "wer": "petersen",
+       "text": "Bitte nicht von Ihnen. Entschuldigen Sie. Es ist nicht wegen Ihnen."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "petersen",
+     "text": "Ich höre gerade zu. Man soll ja nicht beides gleichzeitig."
+    }
+   ],
+   "wenn": [
+    "ereignis:weg13",
+    "!ereignis:neun13"
+   ],
+   "id": "petersen#7"
+  },
+  {
+   "person": "marlies",
+   "gruss": [
+    {
+     "wer": "marlies",
+     "text": "Pst. Ich höre mir gerade dreißig Jahre an."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "marlies",
+     "text": "Morgen. Heute wird nichts abgeheftet."
+    }
+   ],
+   "wenn": [
+    "ereignis:acht13",
+    "!ereignis:schluss13"
+   ],
+   "id": "marlies#6"
+  },
+  {
+   "person": "walter",
+   "gruss": [
+    {
+     "wer": "walter",
+     "text": "Ich habe die Tasche dabei. Falls noch etwas zuzustellen ist."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "walter",
+     "text": "Ich stehe hier nur. Ich bin im Dienst."
+    }
+   ],
+   "wenn": [
+    "ereignis:acht13",
+    "!ereignis:schluss13"
+   ],
+   "id": "walter#5"
+  },
+  {
+   "person": "fatma",
+   "gruss": [
+    {
+     "wer": "fatma",
+     "text": "Ich habe Gänsehaut. Dabei stehe ich direkt neben dem Heizkörper."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "fatma",
+     "text": "Später. Sonst verpassen wir den Refrain."
+    }
+   ],
+   "wenn": [
+    "ereignis:acht13",
+    "!ereignis:schluss13"
+   ],
+   "id": "fatma#3"
+  },
+  {
+   "person": "yilmaz",
+   "gruss": [
+    {
+     "wer": "yilmaz",
+     "text": "Ich wohne darüber. Ich habe zehn Jahre lang gedacht, es ist mein Puls."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "yilmaz",
+     "text": "Jetzt nicht. Ich diagnostiziere gerade etwas Schönes."
+    }
+   ],
+   "wenn": [
+    "ereignis:acht13",
+    "!ereignis:schluss13"
+   ],
+   "id": "yilmaz#3"
+  },
+  {
+   "person": "petersen",
+   "gruss": [
+    "Er nickt dir zu, im Takt. Mehr geht gerade nicht."
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    "Er schüttelt den Kopf, auch im Takt."
+   ],
+   "wenn": [
+    "ereignis:lied_zu_zweit13",
+    "!ereignis:schluss13"
+   ],
+   "id": "petersen#8"
+  },
+  {
+   "person": "kubin",
+   "gruss": [
+    {
+     "wer": "kubin",
+     "text": "Er ist gekommen."
+    },
+    "Er sagt es, als wäre es eine Störungsmeldung, die sich gerade von selbst erledigt hat."
+   ],
+   "themen": [
+    {
+     "id": "kubin_acht_morgen13",
+     "frage": "Und morgen um acht?",
+     "zeilen": [
+      {
+       "wer": "kubin",
+       "text": "Morgen um acht ist hier besetzt."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "kubin",
+     "text": "Morgen. Heute ist geschlossen. Wegen Besuch."
+    }
+   ],
+   "wenn": [
+    "ereignis:lied_zu_zweit13",
+    "!ereignis:schluss13"
+   ],
+   "id": "kubin#6"
+  },
+  {
+   "person": "brenner",
+   "gruss": [
+    "Frau Brenner steht bei den Briefkästen und hört dem Lied zu, das von unten kommt. Sie lächelt. Es ist ein Lächeln, das ein bisschen Mühe macht."
+   ],
+   "themen": [
+    {
+     "id": "brenner_dreissig13",
+     "frage": "Dreißig Jahre für zwei Stühle.",
+     "zeilen": [
+      {
+       "wer": "brenner",
+       "text": "Ja. Man denkt immer, man sagt es nächstes Jahr. Und dann hat das Kind schon Schuhgröße vierzig."
+      },
+      "Sie hört sich selbst zu und wird rot.",
+      {
+       "wer": "brenner",
+       "text": "Der Kessel, meine ich. Gute Nacht."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "brenner",
+     "text": "Hören Sie nur. Das ist schön."
+    }
+   ],
+   "wenn": [
+    "ereignis:lied_zu_zweit13",
+    "!ereignis:schluss13"
+   ],
+   "id": "brenner#3"
+  }
+ ],
+ "verhoere": [
+  {
+   "id": "v_petersen13",
+   "person": "petersen",
+   "titel": "Herrn Petersens Geständnis",
+   "geduld": 5,
+   "runden": [
+    {
+     "auftakt": [
+      {
+       "wer": "petersen",
+       "text": "Fangen Sie an. Ich sitze gut."
+      }
+     ],
+     "hilfe": "Wie sah die Kante aus?",
+     "behauptungen": [
+      {
+       "text": "Ich habe den Rand mit der Schere abgeschnitten.",
+       "mehr": [
+        {
+         "wer": "petersen",
+         "text": "Mit der guten Schere. Ganz gerade."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "petersen",
+         "text": "Gerissen? Ach. Dann habe ich ihn gerissen. Die Schere hatte ich nur dabei, falls es nicht gerade wird."
+        }
+       ],
+       "bricht": [
+        "f_gerissen13"
+       ]
+      },
+      {
+       "text": "Ich wollte niemanden in Verlegenheit bringen.",
+       "mehr": [
+        {
+         "wer": "petersen",
+         "text": "Das ist der einzige Satz, den ich nicht üben musste."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Ich war sehr leise.",
+       "mehr": [
+        {
+         "wer": "petersen",
+         "text": "Das glaubt mir hoffentlich jeder."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    },
+    {
+     "auftakt": [
+      {
+       "wer": "petersen",
+       "text": "Gut. Gerissen. Notieren Sie das bitte so."
+      }
+     ],
+     "hilfe": "Wann hat jemand den Rand zuletzt gesehen?",
+     "behauptungen": [
+      {
+       "text": "Es war gleich nach Mitternacht.",
+       "mehr": [
+        {
+         "wer": "petersen",
+         "text": "Die Standuhr hat geschlagen. Zwölfmal. Es war sehr stimmungsvoll."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "petersen",
+         "text": "Um zehn nach zwei war er noch da? Frau Doktor stellt aber auch überall ihre Tassen hin."
+        }
+       ],
+       "bricht": [
+        "f_um_zwei13"
+       ]
+      },
+      {
+       "text": "Ich habe auch das Stück Kuchen gegessen.",
+       "mehr": [
+        {
+         "wer": "petersen",
+         "text": "Es war sehr gut. Er hatte. Es war doch der mit den Äpfeln?"
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Ich war ganz allein.",
+       "mehr": [
+        {
+         "wer": "petersen",
+         "text": "Das bin ich meistens. War ich. Früher."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    },
+    {
+     "auftakt": [
+      {
+       "wer": "petersen",
+       "text": "Dann eben um drei. Um drei passt es Ihnen doch auch besser."
+      }
+     ],
+     "hilfe": "Was weißt du über den Heizkessel in dieser Nacht?",
+     "behauptungen": [
+      {
+       "text": "Um drei habe ich ihn in den Heizkessel geworfen. Der hat so schön gebullert.",
+       "mehr": [
+        {
+         "wer": "petersen",
+         "text": "Ganz rot hat er geleuchtet. Man hat es bis auf die Treppe gesehen."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "petersen",
+         "text": "Er war aus? Um drei? Aber er ist doch nie aus. Herr Kubin lässt ihn doch nie."
+        }
+       ],
+       "bricht": [
+        "f_kalt13"
+       ]
+      },
+      {
+       "text": "Mehr gibt es da nicht zu wissen.",
+       "mehr": [
+        {
+         "wer": "petersen",
+         "text": "Bitte. Es ist doch niemand zu Schaden gekommen."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Herr Kubin hat nichts damit zu tun.",
+       "mehr": [
+        "Nach ihm hatte noch gar niemand gefragt."
+       ],
+       "bruch": []
+      }
+     ]
+    }
+   ],
+   "wenn": [
+    "ereignis:gesteht13"
+   ],
+   "gibt": [
+    "f_oel13"
+   ],
+   "falsch": [
+    {
+     "wer": "petersen",
+     "text": "Das haben Sie sehr schön gesagt. Aber es ändert nichts daran, dass ich es war."
+    },
+    {
+     "wer": "petersen",
+     "text": "Bitte schreiben Sie einfach „Petersen“. Es ist ein kurzer Name."
+    }
+   ],
+   "abbruch": [
+    {
+     "wer": "petersen",
+     "text": "Darf ich ein Glas Wasser? Dann fangen wir gern noch einmal von vorn an. Ich habe Zeit. Ich habe sogar eine Zahnbürste."
+    }
+   ],
+   "ende": [
+    "Er macht den Mund auf, und es kommt nichts. Dann nimmt er den Hut ab, den er gar nicht aufhat.",
+    {
+     "wer": "petersen",
+     "text": "Ich konnte nicht schlafen. Um fünf bin ich hinübergegangen. Ich wollte es nun doch wissen. Da war der Rand schon fort."
+    },
+    {
+     "wer": "petersen",
+     "text": "Auf dem weißen Tuch war ein Daumen. Ein schwarzer, sehr großer. Den habe ich weggemacht. Mit Zitrone. Bei Maschinenöl hilft nur Zitrone."
+    },
+    {
+     "wer": "ich",
+     "text": "Warum?"
+    },
+    {
+     "wer": "petersen",
+     "text": "Weil da jemand dreißig Jahre lang um acht auf mich gewartet hat. Und dann hat er Angst bekommen, dass ich es erfahre. Dann muss ich es doch nicht erfahren."
+    }
+   ]
+  }
+ ],
+ "raetsel": [
+  {
+   "id": "r_vier13",
+   "art": "zuordnen",
+   "titel": "Wem fehlt das?",
+   "text": [
+    "Zu jedem halben Blatt gehört jemand, der die obere Hälfte schon hat."
+   ],
+   "hilfen": [
+    "Fang mit den Tieren an.",
+    "Wer steht oben? Jemand, der auf Dächern arbeitet."
+   ],
+   "geloest": [
+    "Drei Umschläge kommen in Walters Tasche. Den vierten hält er in der Hand und sieht zur Tür. Auf der anderen Seite des Flurs steht ein Name auf einem kleinen Schild."
+   ],
+   "gibt": [
+    "f_vier13"
+   ],
+   "links": [
+    "… aber bring die Leiter mit, ich stehe noch oben.",
+    "… erst wenn die Kröten alle drüben sind.",
+    "… bis auf den Pudel. Der Pudel darf bleiben.",
+    "… bei mir stört es keinen. Es ist warm, und ich habe zwei Stühle."
+   ],
+   "rechts": [
+    "Dachdecker Wolters, seit neun Jahren böse auf seinen Bruder",
+    "Frau Amsel vom Straßenbauamt, die nie bauen durfte",
+    "Hundesalon Fein, am Tag danach geschlossen",
+    "Herr Petersen, erster Stock links"
+   ]
+  },
+  {
+   "id": "r_brief13",
+   "art": "handgriff",
+   "titel": "Ein Brief aus einem November",
+   "text": [],
+   "hilfen": [],
+   "geloest": [],
+   "gibt": [
+    "f_ganz13"
+   ],
+   "szene": {
+    "titel": "Ein Brief aus einem November",
+    "auftrag": "Leg die obere Hälfte zusammen.",
+    "handgriff": "brief",
+    "teile": 9,
+    "schrift": "maschine",
+    "format": "quer",
+    "text": "Lieber Herr Petersen,\nbitte spielen Sie abends nicht mehr Akkordeon.\nEs stört die Nachbarn. Aber …",
+    "stellen": [
+     {
+      "id": "aber13",
+      "name": "Das letzte Wort",
+      "text": "Es steht ganz am Rand, halb unter der Schere. Man liest es nur, wenn man weiß, dass es da ist.",
+      "worte": "Aber …"
+     }
+    ],
+    "ende": "„Aber“, liest Herr Petersen. Er hat eine Stimme, als hätte ihm jemand auf die Schulter getippt. „Das habe ich immer für einen Fleck gehalten.“"
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_rand13",
+   "art": "handgriff",
+   "titel": "Der rechte Rand",
+   "text": [],
+   "hilfen": [],
+   "geloest": [
+    "Auf dem umgeklappten Rand steht eine Zeile in Heddas Schrift: „Nur mit Erlaubnis des Empfängers.“"
+   ],
+   "szene": {
+    "titel": "Der rechte Rand",
+    "auftrag": "Such die Seite ab, bis an den Rand.",
+    "handgriff": "nahaufnahme",
+    "grund": "papier",
+    "licht": "dunkel",
+    "funde": [
+     {
+      "was": "nadel",
+      "x": 84,
+      "y": 30,
+      "id": "loecher",
+      "name": "Lauter winzige Löcher",
+      "text": "Eine gerade Reihe, von oben bis unten. Wie bei einer Briefmarke."
+     },
+     {
+      "was": "zettel",
+      "x": 88,
+      "y": 66,
+      "id": "falz",
+      "name": "Ein gefalteter Streifen",
+      "text": "Der Rand ist nicht fort. In diesem einen Buch ist er nur nach innen geklappt und zugeklebt."
+     },
+     {
+      "was": "siegel",
+      "x": 70,
+      "y": 52,
+      "id": "siegel",
+      "name": "Blauer Siegellack",
+      "text": "Darin ist eine Eule abgedrückt. Sie hat ein Auge zu."
+     }
+    ],
+    "dinge": [
+     {
+      "was": "lineal",
+      "x": 30,
+      "y": 78,
+      "text": "Hedda hat ihr Lineal im Buch vergessen. Oder sie hat es liegen lassen, damit man etwas findet."
+     },
+     {
+      "was": "brille",
+      "x": 22,
+      "y": 30,
+      "text": "Eine alte Lesebrille. Im Dezember steht unter „Was“ ein Eintrag, der nicht hineingehört: „Meine Brille. Wo?“"
+     }
+    ]
+   },
+   "funde": {
+    "loecher": [
+     "f_loecher13"
+    ],
+    "falz": [
+     "f_rand13"
+    ]
+   }
+  },
+  {
+   "id": "r_nacht13",
+   "art": "gitter",
+   "titel": "Eine Nacht im Büro",
+   "text": [
+    "Wer war wann da?"
+   ],
+   "hilfen": [
+    "Der Temperaturschreiber sagt, wann es kalt wurde.",
+    "Die Zitrone kam zuletzt."
+   ],
+   "geloest": [
+    "Um zwei war der Rand noch da, um fünf hat jemand geputzt. Dazwischen liegt eine Stunde, in der es im ganzen Haus kalt war und keiner etwas gesagt hat."
+   ],
+   "gibt": [
+    "f_um_drei13"
+   ],
+   "links": [
+    "Elf Uhr",
+    "Mitternacht",
+    "Ein Uhr",
+    "Zwei Uhr",
+    "Drei Uhr",
+    "Fünf Uhr"
+   ],
+   "rechts": [
+    "Frau Sommerfeld mit der Gießkanne",
+    "Milo mit der Taschenlampe",
+    "Frau Brenner in Socken",
+    "Frau Doktor Yilmaz mit Kamille",
+    "Jemand, der nichts sagt",
+    "Jemand mit einem Lappen und einer Zitrone"
+   ],
+   "hinweise": [
+    "Als gegossen wurde, war der Kuchen noch ganz.",
+    "Milo hörte jemanden in Socken, eine Stunde nach seinem Kuchen.",
+    "Frau Doktor Yilmaz sah den Rand noch. Nach ihr hat ihn niemand mehr gesehen.",
+    "Wer den Rand nahm, war da, als es im Haus kalt wurde.",
+    "Geputzt wird erst, wenn alles vorbei ist."
+   ]
+  },
+  {
+   "id": "r_kasten13",
+   "art": "handgriff",
+   "titel": "Unter dem Akkordeon",
+   "text": [],
+   "hilfen": [],
+   "geloest": [
+    "Neunzig Mark in sechs Raten. Er hat es am nächsten Morgen zurückgekauft. Und dann hatte er etwas, das er niemandem erklären konnte."
+   ],
+   "gibt": [
+    "f_quittung13"
+   ],
+   "szene": {
+    "titel": "Unter dem Akkordeon",
+    "auftrag": "Heb die Decken an. Irgendwo muss stehen, wem es gehört hat.",
+    "handgriff": "nahaufnahme",
+    "grund": "samt",
+    "rahmen": "kiste",
+    "funde": [
+     {
+      "was": "knopf",
+      "x": 28,
+      "y": 62,
+      "id": "knopf",
+      "name": "Ein Bassknopf, wieder angeklebt",
+      "text": "Er war einmal ab. Jemand hat ihn mit sehr viel Geduld wieder festgemacht. Mit einem Leim, der auch Heizungsrohre hält."
+     },
+     {
+      "was": "anhaenger",
+      "x": 66,
+      "y": 30,
+      "id": "schild",
+      "name": "Ein Schildchen aus Messing",
+      "text": "„J. P.“, so klein eingeritzt, als wollte er das Akkordeon damit nicht belästigen."
+     },
+     {
+      "was": "zettel",
+      "x": 70,
+      "y": 70,
+      "dreh": 8,
+      "id": "quittung",
+      "name": "Eine gefaltete Quittung",
+      "text": "„Gebrauchtwaren Behrens. Ein Akkordeon, neunzig Mark, in sechs Raten.“ Käufer: „der Herr mit dem Schraubenschlüssel“."
+     }
+    ],
+    "dinge": [
+     {
+      "was": "tuch",
+      "x": 62,
+      "y": 26,
+      "gross": 1.7,
+      "lose": true,
+      "ueber": "schild",
+      "farbe": "8a5a4a",
+      "text": "Die erste Wolldecke. Es riecht nach Heizungskeller."
+     },
+     {
+      "was": "tuch",
+      "x": 66,
+      "y": 68,
+      "gross": 1.8,
+      "lose": true,
+      "ueber": "quittung",
+      "farbe": "5a6a7a",
+      "text": "Die zweite. An einer Ecke ist sie gestopft, mit Draht."
+     }
+    ]
+   },
+   "funde": {
+    "schild": [
+     "f_akkordeon13"
+    ]
+   }
+  },
+  {
+   "id": "r_lied13",
+   "art": "handgriff",
+   "titel": "Luft in den Rohren",
+   "text": [],
+   "hilfen": [],
+   "geloest": [],
+   "szene": {
+    "titel": "Luft in den Rohren",
+    "auftrag": "Fünf Rohre, fünf Töne. Spiel sie nach.",
+    "handgriff": "klavier",
+    "melodie": [
+     "C5",
+     "E5",
+     "G5",
+     "C6",
+     "A5",
+     "C6",
+     "A5",
+     "G5:2"
+    ],
+    "tempo": 92,
+    "ende": "Beim letzten Ton nimmt Frau Sommerfeld die Hände vor den Mund. „Alle Vögel sind schon da“, sagt sie. „Und immer noch viel zu schnell.“",
+    "id": "r_lied13"
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_kubin13",
+   "art": "handgriff",
+   "titel": "Alles ab Zeile drei",
+   "text": [],
+   "hilfen": [],
+   "geloest": [],
+   "gibt": [
+    "f_streifen13"
+   ],
+   "szene": {
+    "titel": "Alles ab Zeile drei",
+    "auftrag": "Er sagt gleich Nein. Lass ihm Zeit, bis das Nein vorbei ist.",
+    "handgriff": "befragen",
+    "person": "kubin",
+    "schritte": [
+     {
+      "art": "ton",
+      "miene": "misstrauisch",
+      "text": "Wenn es wegen der Heizung ist: Es gibt ein Formular.",
+      "antworten": [
+       {
+        "gut": 2,
+        "miene": "erschrocken",
+        "text": "„Ich wollte nur fragen, ob der zweite Stuhl noch frei ist.“",
+        "antwort": "Er sieht das Laken an, als läge da jemand darunter. „Der ist reserviert“, sagt er. Sehr leise."
+       },
+       {
+        "gut": 1,
+        "miene": "ruhig",
+        "text": "„Der Kessel ist in Ordnung. Und Sie?“",
+        "antwort": "„Betriebsbereit“, sagt er. Dann merkt er, dass das keine Antwort war, und kratzt an einem Rostfleck."
+       },
+       {
+        "gut": 0,
+        "miene": "aergerlich",
+        "text": "„Sie haben ein Buch beschädigt.“",
+        "antwort": "„Entlang der dafür vorgesehenen Löcher“, sagt er. Er verschränkt die Arme. So warm es hier ist, du frierst ein bisschen."
+       }
+      ]
+     },
+     {
+      "art": "gesicht",
+      "saetze": [
+       {
+        "miene": "ruhig",
+        "text": "Ein Hausmeister muss manchmal etwas aushängen."
+       },
+       {
+        "miene": "ruhig",
+        "text": "Ich war neu. Man will ja nichts falsch machen."
+       },
+       {
+        "miene": "ruhig",
+        "verrat": "traurig",
+        "text": "Und ich sitze hier unten sehr gern allein."
+       },
+       {
+        "miene": "freundlich",
+        "text": "Der Kessel ist auch jemand."
+       }
+      ],
+      "antwort": "Er schweigt so lange, dass der Kessel zweimal gluckert. „Das habe ich ihm auch immer gesagt“, sagt er dann und zeigt mit dem Daumen auf den Kessel. „Er hat es nie geglaubt.“"
+     },
+     {
+      "art": "schweigen",
+      "miene": "traurig",
+      "sekunden": 8,
+      "text": "Die ersten beiden Zeilen waren dienstlich. Und dann habe ich noch etwas daruntergeschrieben. Und das …",
+      "zeilen": [
+       "Haben Sie die Fenster zu?",
+       "Das ist auch schon sehr lange her.",
+       "Man vergisst ja auch viel."
+      ],
+      "antwort": "„Genau, die Fenster!“, sagt er und steht auf. Er prüft ein Fenster, das er selbst zugemauert hat. Dann setzt er sich wieder.",
+      "satz": "… das hat mir eine solche Angst gemacht, dass ich drei Nächte nicht geschlafen habe. Dabei stand da nur: zwei Stühle."
+     }
+    ],
+    "satz": "Im Haus am Hang steht der Bruder von meinem Kessel. Da war ich jeden Oktober. Da saß eine Dame auf dem Flur, die hat gehört, welches Ventil es ist."
+   },
+   "funde": {}
+  }
+ ],
+ "schluesse": [
+  {
+   "aus": [
+    "f_kalt13",
+    "f_oel13"
+   ],
+   "zeilen": [
+    "Maschinenöl auf dem Tuch, und unten ein Kessel, der zum ersten Mal seit dreißig Jahren allein war. Um drei war Herr Kubin nicht bei seinem Kessel. Er war hier oben."
+   ],
+   "gibt": [
+    "f_kubin_war13"
+   ]
+  }
+ ],
+ "ziele": [
+  {
+   "id": "z_tasche13",
+   "text": "Vier Briefe für die erste Runde. Hilf Walter beim Sortieren.",
+   "hilfen": [
+    "Walter steht vor der langen Tafel. Die Umschläge liegen vor ihm.",
+    "Lies, was auf jedem halben Blatt steht, und überleg, wer damit etwas anfangen kann."
+   ],
+   "fertig": [
+    "raetsel:r_vier13"
+   ]
+  },
+  {
+   "id": "z_klingeln13",
+   "text": "Der vierte Brief geht über den Flur. Klingle bei Herrn Petersen.",
+   "hilfen": [
+    "Seine Tür ist im Treppenhaus ganz links. Walter steht schon davor und traut sich nicht. Sprich mit ihm."
+   ],
+   "wenn": [
+    "ereignis:geht13"
+   ],
+   "fertig": [
+    "m_offen13"
+   ]
+  },
+  {
+   "id": "z_dose13",
+   "text": "Herr Petersen hat die obere Hälfte aufgehoben, in vielen kleinen Teilen. Setz sie zusammen.",
+   "hilfen": [
+    "Frag ihn, ob er sie noch hat.",
+    "Die Dose steht auf seinem kleinen Tisch."
+   ],
+   "wenn": [
+    "f_unten13"
+   ],
+   "fertig": [
+    "raetsel:r_brief13"
+   ]
+  },
+  {
+   "id": "z_buecher13",
+   "text": "Von wem ist der Brief? Sieh in Heddas Büchern nach.",
+   "hilfen": [
+    "Die neunundneunzig Kontobücher stehen auf der langen Tafel in der Detektei.",
+    "Hedda hat ihre Bücher nach ihrem Alter nummeriert. Vor dreißig Jahren war sie neunundsechzig."
+   ],
+   "wenn": [
+    "ereignis:vonwem13"
+   ],
+   "fertig": [
+    "f_eintrag13"
+   ]
+  },
+  {
+   "id": "z_rand13",
+   "text": "„Vier Zeilen, ein Name.“ Aber wessen Name? Untersuche die Seite.",
+   "hilfen": [
+    "Fatma hat in der Neujahrsnacht etwas am rechten Rand gespürt. Danach war sie zu glücklich, um nachzusehen."
+   ],
+   "wenn": [
+    "f_eintrag13"
+   ],
+   "fertig": [
+    "raetsel:r_rand13"
+   ]
+  },
+  {
+   "id": "z_hedda13",
+   "text": "Es gab eine vierte Spalte. Ruf Hedda an und frag sie danach.",
+   "hilfen": [
+    "Das Telefon steht im Büro, gegenüber der Tafel."
+   ],
+   "wenn": [
+    "f_loecher13",
+    "f_rand13"
+   ],
+   "fertig": [
+    "ereignis:hedda13"
+   ]
+  },
+  {
+   "id": "z_erlaubnis13",
+   "text": "Unter dem Siegel steht ein Name. Aber nur Herr Petersen darf es öffnen lassen. Frag ihn.",
+   "hilfen": [
+    "Er sitzt in seiner Wohnung, im ersten Stock links. Zeig ihm den versiegelten Rand."
+   ],
+   "wenn": [
+    "ereignis:hedda13"
+   ],
+   "fertig": [
+    "m_eine_nacht13"
+   ]
+  },
+  {
+   "id": "z_haende13",
+   "text": "Jemand hier hat den Brief geschrieben. Sprich beim Kuchen mit allen.",
+   "hilfen": [
+    "Frau Sommerfeld, Herr Kubin, Frau Doktor Yilmaz und Frau Brenner. Achte auf die Hände."
+   ],
+   "wenn": [
+    "ereignis:kuchen13"
+   ],
+   "fertig": [
+    "f_hand_sommerfeld13",
+    "f_hand_kubin13",
+    "f_hand_yilmaz13",
+    "f_hand_brenner13"
+   ]
+  },
+  {
+   "id": "z_tatort13",
+   "text": "Jemand hat den Rand geholt. Sieh dir den Tatort an.",
+   "hilfen": [
+    "Das Buch liegt am Kopfende der langen Tafel."
+   ],
+   "wenn": [
+    "ereignis:frueh13"
+   ],
+   "fertig": [
+    "f_gerissen13",
+    "f_gefegt13"
+   ]
+  },
+  {
+   "id": "z_nacht13",
+   "text": "In der Nacht war hier viel Betrieb. Finde heraus, wer wann im Büro war.",
+   "hilfen": [
+    "Klingle bei allen. Diesmal sind sie auskunftsfreudig, jeder nur nicht über sich selbst.",
+    "Frau Sommerfeld, Milo, Frau Brenner und Frau Doktor Yilmaz waren alle dort. Sieh dir auch den Temperaturschreiber bei den Briefkästen an.",
+    "Wenn du alle fünf Zeiten kennst, ordne sie an deinem Schreibtisch."
+   ],
+   "wenn": [
+    "ereignis:frueh13"
+   ],
+   "fertig": [
+    "raetsel:r_nacht13"
+   ]
+  },
+  {
+   "id": "z_gestaendnis13",
+   "text": "Herr Petersen sagt, er war es. Glaub ihm nicht zu schnell.",
+   "hilfen": [
+    "Frag ihn nach Einzelheiten. Er kennt sie nicht."
+   ],
+   "wenn": [
+    "ereignis:gesteht13"
+   ],
+   "fertig": [
+    "verhoer:v_petersen13"
+   ]
+  },
+  {
+   "id": "z_schluss13",
+   "text": "Maschinenöl. Und eine kalte Stunde. Verbinde das im Notizbuch.",
+   "hilfen": [
+    "Wer lässt den Heizkessel nie allein?",
+    "Leg den kalten Kessel und den Daumen nebeneinander."
+   ],
+   "wenn": [
+    "f_oel13"
+   ],
+   "fertig": [
+    "f_kubin_war13"
+   ]
+  },
+  {
+   "id": "z_kasten13",
+   "text": "Wo ist Herrn Petersens Akkordeon geblieben?",
+   "hilfen": [
+    "Im ganzen Haus gibt es nur ein Akkordeon. Frag seine Besitzerin, woher sie es hat.",
+    "Es liegt in einer Kiste in der Wohnung von Frau Doktor Yilmaz. Sieh hinein."
+   ],
+   "wenn": [
+    "ereignis:weg13"
+   ],
+   "fertig": [
+    "f_quittung13"
+   ]
+  },
+  {
+   "id": "z_neu13",
+   "text": "Er kauft ein Akkordeon zurück und versteckt es zwanzig Jahre lang. Was war Herr Kubin damals für ein Mensch?",
+   "hilfen": [
+    "Marlies hat schon hier gewohnt, als er seinen ersten Tag hatte."
+   ],
+   "wenn": [
+    "f_quittung13"
+   ],
+   "fertig": [
+    "f_kubin_neu13"
+   ]
+  },
+  {
+   "id": "z_beschwerde13",
+   "text": "„Es stört die Nachbarn.“ Aber wen hat es gestört? Frag Frau Sommerfeld.",
+   "hilfen": [
+    "Sie hat sich nie beschwert, sagt sie. Zeig ihr die Quittung oder den ganzen Brief."
+   ],
+   "wenn": [
+    "f_quittung13"
+   ],
+   "fertig": [
+    "f_unterricht13"
+   ]
+  },
+  {
+   "id": "z_klopfen13",
+   "text": "Die Heizung klopft jeden Abend um acht. Hör genau hin und spiel es nach.",
+   "hilfen": [
+    "Dafür brauchst du ein Klavier. Es gibt eines im zweiten Stock."
+   ],
+   "wenn": [
+    "ereignis:acht13"
+   ],
+   "fertig": [
+    "raetsel:r_lied13"
+   ]
+  },
+  {
+   "id": "z_keller13",
+   "text": "Geh hinunter zu Herrn Kubin. Und bring Zeit mit.",
+   "hilfen": [
+    "Er sitzt am Heizkessel. Sieh dich zuerst um, dann frag ihn."
+   ],
+   "wenn": [
+    "m_keller13"
+   ],
+   "fertig": [
+    "raetsel:r_kubin13"
+   ]
+  },
+  {
+   "id": "z_stuhl13",
+   "text": "Im Keller steht noch ein Laken über einem Stuhl.",
+   "hilfen": [
+    "Er steht an Herrn Kubins Tisch. Nimm das Laken weg."
+   ],
+   "wenn": [
+    "ereignis:neun13"
+   ],
+   "fertig": [
+    "ereignis:lied_zu_zweit13"
+   ]
+  },
+  {
+   "id": "z_schluss_anruf13",
+   "text": "Hedda wird wissen wollen, wie es ausgegangen ist. Ruf sie an.",
+   "hilfen": [
+    "Das Telefon steht im Büro."
+   ],
+   "wenn": [
+    "ereignis:lied_zu_zweit13"
+   ],
+   "fertig": [
+    "griff:anruf_zwei13.waehlen_zwei13"
+   ]
+  }
+ ],
+ "dinge": [
+  {
+   "id": "tuer_petersen",
+   "zeilen": [
+    "Die Tür geht auf, ohne zu quietschen. Herr Petersen ölt sie jeden Sonntag, damit sie niemanden stört."
+   ],
+   "fehlt": [
+    "„Petersen“, steht auf dem Schild. Es ist ein neues Schild. Der Name ist um fast einen Millimeter größer als im Dezember."
+   ],
+   "zu": [
+    "m_offen13"
+   ]
+  },
+  {
+   "id": "tuer_milo",
+   "fehlt": [
+    "Oben ist es still. Milo ist in der Schule, und seine Mutter schläft. An der Tür klebt ein Zettel: „Ich habe Nachtdienst. Bitte leise existieren.“"
+   ],
+   "zu": [
+    "ereignis:morgen13"
+   ]
+  },
+  {
+   "id": "kuehlschrank",
+   "zeilen": [
+    "Zwischen den Zetteln hängt noch die Einkaufsliste von Heiligabend. Jemand hat darunter geschrieben: „Nächstes Jahr zwei Töpfe.“"
+   ]
+  },
+  {
+   "id": "bueste",
+   "zeilen": [
+    "Vale trägt eine Papierkrone von Silvester. Sie steht der Büste besser als der Hut. Man sagt es dem Hut aber nicht."
+   ]
+  },
+  {
+   "id": "schirmstaender",
+   "zeilen": [
+    "Sechs Schirme, ein Regenbogen aus Pappe und eine Fliegenklatsche. Im Januar."
+   ]
+  },
+  {
+   "id": "fahrstuhl",
+   "zeilen": [
+    "Er fährt. Innen leuchten Sterne aus Silberpapier. An der Wand hängt ein Schild: „Bitte nicht aus Langeweile fahren.“ Darunter eine Strichliste mit vierundsechzig Strichen."
+   ]
+  },
+  {
+   "id": "skelett",
+   "zeilen": [
+    "Das Skelett trägt jetzt Schal und Mütze. In seiner Hand steckt ein Rezept: „Dreimal täglich an die Sonne.“"
+   ]
+  },
+  {
+   "id": "milo_pinnwand",
+   "zeilen": [
+    "Neunundneunzig sehr kleine Bücher, mit Bleistift gezeichnet. Bei einem ist der Rücken schwarz ausgemalt, so fest, dass das Papier glänzt."
+   ]
+  },
+  {
+   "id": "notenschrank",
+   "zeilen": [
+    "Vierzig Jahre Noten, nach Schülern sortiert und nicht nach Komponisten. Bei Milo liegt schon das nächste Heft."
+   ]
+  },
+  {
+   "id": "werkzeugkiste",
+   "zeilen": [
+    "Jedes Werkzeug hat seinen Umriss aufgemalt. Nur ein Umriss ist leer, ein langer. Es ist der vom großen Schraubenschlüssel."
+   ]
+  }
+ ],
+ "ereignisse": [
+  {
+   "id": "geht13",
+   "zeilen": [
+    {
+     "wer": "walter",
+     "text": "Drei fahr ich mit dem Rad. Den hier gehen wir zu Fuß. Zusammen, bitte."
+    },
+    {
+     "wer": "marlies",
+     "text": "Gehen Sie langsam. Es sind nur zwölf Schritte, und er hat dreißig Jahre gewartet. Man soll niemanden überfallen."
+    },
+    {
+     "wer": "ich",
+     "text": "Weiß er denn, dass er wartet?"
+    },
+    {
+     "wer": "marlies",
+     "text": "Nein. Das ist ja das Schlimme daran."
+    }
+   ],
+   "wenn": [
+    "raetsel:r_vier13"
+   ],
+   "titel": "Zwölf Schritte",
+   "zu": "matte_detektei",
+   "personen": {
+    "walter": "matte_petersen"
+   }
+  },
+  {
+   "id": "drin13",
+   "zeilen": [
+    {
+     "wer": "walter",
+     "text": "Guten Tag. Ich bringe Ihnen den Rest."
+    },
+    {
+     "wer": "petersen",
+     "text": "Den Rest wovon?"
+    },
+    "Walter sieht dich an. Bis hierher hat er geübt."
+   ],
+   "wenn": [
+    "m_offen13"
+   ],
+   "titel": "Der Rest",
+   "zu": "petersen_mitte",
+   "personen": {
+    "walter": "petersen_mitte"
+   }
+  },
+  {
+   "id": "vonwem13",
+   "zeilen": [
+    "Er legt die beiden Hälften aneinander, so gerade, wie nur er das kann. Dann liest er alles, einmal, zweimal, dreimal. Beim dritten Mal bewegt er die Finger, als säßen da Knöpfe.",
+    {
+     "wer": "petersen",
+     "text": "Ich habe es in derselben Woche verkauft. Das Akkordeon. Für vierzig Mark."
+    },
+    "Es ist sehr still. Auch die Uhr hält sich zurück.",
+    {
+     "wer": "petersen",
+     "text": "Von wem?"
+    },
+    {
+     "wer": "walter",
+     "text": "Das steht nicht dabei."
+    },
+    {
+     "wer": "petersen",
+     "text": "Da wollte jemand, dass ich komme. Und ich bin nicht gekommen. Dreißig Jahre lang bin ich jeden Abend um acht nicht gekommen."
+    },
+    "Er schiebt beide Hälften in den Umschlag zurück und hält ihn Walter hin.",
+    {
+     "wer": "petersen",
+     "text": "Ich kann das nicht annehmen. Entschuldigen Sie. Nicht, solange ich nicht weiß, bei wem ich mich entschuldigen muss."
+    },
+    "Walter nimmt den Brief. Vierzig Jahre Dienst, und ihm ist noch nie einer zurückgegeben worden, der richtig adressiert war."
+   ],
+   "wenn": [
+    "raetsel:r_brief13"
+   ],
+   "gibt": [
+    "m_abgelehnt13"
+   ],
+   "titel": "Annahme verweigert",
+   "personen": {
+    "walter": "vor_der_tafel"
+   }
+  },
+  {
+   "id": "hedda13",
+   "zeilen": [
+    {
+     "wer": "hedda",
+     "text": "Neunmal. Geduldig sind Sie. Wer hat den Rand gefunden?"
+    },
+    {
+     "wer": "ich",
+     "text": "Fatmas Daumen. Und dann mein Zeigefinger."
+    },
+    {
+     "wer": "hedda",
+     "text": "Gut. Mit den Augen sieht man ihn nicht. Im Nebenzimmer hat jemand gewettet, dass Sie bis Februar brauchen."
+    },
+    "Im Hintergrund lacht eine Frau. Du kennst dieses Lachen aus dem Radio, aber da war es immer leiser.",
+    {
+     "wer": "ich",
+     "text": "Es gab eine vierte Spalte. Was stand darin?"
+    },
+    {
+     "wer": "hedda",
+     "text": "„Von wem.“"
+    },
+    "Sie lässt es stehen, bis du verstanden hast, dass das die Antwort ist.",
+    {
+     "wer": "ich",
+     "text": "Von wem der Brief war?"
+    },
+    {
+     "wer": "hedda",
+     "text": "Nein. Von wem der Schnitt war. Glauben Sie, wir hätten uns das alles selbst ausgesucht? Einundvierzig Tonnen? Die meisten sind zu uns gekommen."
+    },
+    {
+     "wer": "hedda",
+     "text": "Sie hatten einen Brief geschrieben. Einen guten, meistens. Und dann haben sie sich nicht getraut, ihn abzuschicken. Und nicht getraut, ihn wegzuwerfen."
+    },
+    {
+     "wer": "hedda",
+     "text": "Ich habe immer dasselbe gefragt. „Welche Zeile macht Ihnen Angst?“ Die habe ich mit Bleistift angestrichen, und dann ging das Blatt mit der Rohrpost hinauf."
+    },
+    {
+     "wer": "ich",
+     "text": "Sie haben gesagt, dass Sie seit vierzig Jahren nichts mehr schneiden."
+    },
+    {
+     "wer": "hedda",
+     "text": "Das stimmt auch. Ich habe nur gefragt. Und nach dem Fragen hat mich niemand gefragt."
+    },
+    "Auf der Leitung rauscht es. Oder es schneit bei ihr.",
+    {
+     "wer": "ich",
+     "text": "Und warum haben Sie die Spalte abgetrennt?"
+    },
+    {
+     "wer": "hedda",
+     "text": "Weil Sie sonst zu denen gegangen wären, die bestellt haben. Und nicht zu denen, denen etwas fehlt. Die Reihenfolge ist wichtig, junger Mensch."
+    },
+    {
+     "wer": "ich",
+     "text": "Wo sind die anderen Streifen?"
+    },
+    {
+     "wer": "hedda",
+     "text": "Das sage ich Ihnen nicht."
+    },
+    "Es klingt beinahe stolz. Früher hätte sie an dieser Stelle einfach von etwas anderem gesprochen.",
+    {
+     "wer": "hedda",
+     "text": "Einen habe ich Ihnen drangelassen. Damit Sie wissen, wie so etwas aussieht. Aber fragen Sie ihn vorher. Es gehört ihm. Und jetzt gibt es Grießbrei."
+    }
+   ],
+   "wenn": [
+    "griff:anruf13.waehlen13"
+   ],
+   "gibt": [
+    "f_vierte13"
+   ],
+   "titel": "Von wem"
+  },
+  {
+   "id": "kuchen13",
+   "zeilen": [
+    "Seit Heiligabend kommen donnerstags alle. Niemand hat es beschlossen. Um fünf geht eine Tür auf und dann noch eine, und Marlies hat rein zufällig für neun gedeckt.",
+    "Buch neunundsechzig liegt am Kopfende, aufgeschlagen, unter der gläsernen Kuchenhaube. Es ist der sicherste Ort im Haus. An diese Haube geht niemand ohne Marlies’ Erlaubnis.",
+    {
+     "wer": "walter",
+     "text": "Und da steht dann drin, von wem es war."
+    },
+    {
+     "wer": "milo",
+     "text": "Von jemandem aus dem Haus? Krass."
+    },
+    "Danach ist es einen Moment lang still. Nicht lange. Aber du sitzt am richtigen Platz, und du siehst alle Hände."
+   ],
+   "wenn": [
+    "m_eine_nacht13"
+   ],
+   "titel": "Donnerstag, fünf Uhr, Kuchen",
+   "zeit": "abend",
+   "zu": "vor_der_tafel",
+   "personen": {
+    "walter": "am_christbaum",
+    "petersen": "am_kopfende",
+    "sommerfeld": "am_anderen_ende",
+    "kubin": "am_kachelofen",
+    "yilmaz": "hinter_der_tafel",
+    "milo": "am_radio",
+    "brenner": "an_deinem_tisch"
+   }
+  },
+  {
+   "id": "morgen13",
+   "zeilen": [
+    "Das Buch bleibt unter der Haube. Der Kuchen auch, der Rest davon, damit das Buch nicht so allein ist. Marlies dreht den Schlüssel zweimal um und hängt ihn an seinen Haken.",
+    {
+     "wer": "marlies",
+     "text": "Morgen um sieben. Und Sie schlafen bitte auch. Das Siegel läuft nicht weg."
+    },
+    "Damit hat sie recht. Das Siegel ist am nächsten Morgen noch da."
+   ],
+   "wenn": [
+    "f_hand_sommerfeld13",
+    "f_hand_kubin13",
+    "f_hand_yilmaz13",
+    "f_hand_brenner13"
+   ],
+   "titel": "Um zehn schließt Marlies ab",
+   "zeit": "nacht",
+   "personen": {
+    "petersen": null,
+    "sommerfeld": null,
+    "kubin": null,
+    "yilmaz": null,
+    "milo": null,
+    "brenner": null,
+    "walter": null,
+    "fatma": null
+   }
+  },
+  {
+   "id": "frueh13",
+   "zeilen": [
+    "Marlies steht am Kopfende und hält die Glashaube in den Händen wie eine Suppenschüssel. Sie sagt nichts. Sie zeigt nur mit dem Kinn.",
+    "Buch neunundsechzig liegt genau da, wo es gestern lag. Aufgeschlagen, November, gerade. Nur ist die Seite jetzt schmaler als alle anderen.",
+    "Der Rand ist fort. Das Siegel klebt noch am Papier und hat ein Auge zu.",
+    {
+     "wer": "marlies",
+     "text": "In diesem Haus. In meinem Haus. Unter meiner Kuchenhaube."
+    }
+   ],
+   "wenn": [
+    "ereignis:morgen13"
+   ],
+   "gibt": [
+    "m_frueh13"
+   ],
+   "titel": "Freitag, sieben Uhr",
+   "zeit": "tag",
+   "zu": "vor_der_tafel",
+   "personen": {
+    "marlies": "am_kopfende",
+    "fatma": "am_sofa",
+    "petersen": "am_fenster_petersen",
+    "sommerfeld": "am_klavier",
+    "kubin": "am_heizkessel",
+    "yilmaz": "an_yilmaz_tisch",
+    "milo": "am_milo_tisch",
+    "brenner": "milo_mitte",
+    "walter": "am_telefon"
+   }
+  },
+  {
+   "id": "gesteht13",
+   "zeilen": [
+    "Es klopft, einmal, sehr deutlich. Herr Petersen trägt den Anzug von Heiligabend und hat eine Aktentasche dabei. Darin ist, wie du später erfährst, eine Zahnbürste.",
+    {
+     "wer": "petersen",
+     "text": "Guten Morgen. Ich war es. Ich habe den Rand genommen. Ich möchte das bitte gleich hinter mich bringen."
+    },
+    "Marlies legt den Stift hin. Fatma nimmt den Löffel aus dem Umschlag. In einem Punkt sind sich alle einig: Dieser Mann hat in seinem Leben noch nicht einmal bei Gelb die Straße überquert."
+   ],
+   "wenn": [
+    "raetsel:r_nacht13"
+   ],
+   "titel": "Ein Geständnis im guten Anzug",
+   "zu": "vor_der_tafel",
+   "personen": {
+    "petersen": "vor_der_tafel"
+   }
+  },
+  {
+   "id": "weg13",
+   "zeilen": [
+    {
+     "wer": "fatma",
+     "text": "Aber wieso? Er grüßt nicht mal den Postboten. Warum sollte der jemanden einladen?"
+    },
+    {
+     "wer": "marlies",
+     "text": "Fragen Sie ihn nicht. Er sagt sonst Nein, und dann muss er dabei bleiben. Gehen Sie mit etwas in der Hand hinunter."
+    },
+    {
+     "wer": "petersen",
+     "text": "Vierzig Mark. Ich weiß nicht, warum mir das gerade einfällt. Am nächsten Tag war es aus dem Schaufenster verschwunden. Ich habe damals gedacht: So schnell geht das."
+    }
+   ],
+   "wenn": [
+    "f_kubin_war13"
+   ],
+   "gibt": [
+    "m_petersen_weg13"
+   ],
+   "titel": "Und warum?",
+   "personen": {
+    "petersen": "petersen_mitte"
+   }
+  },
+  {
+   "id": "acht13",
+   "zeilen": [
+    "Du stehst im Treppenhaus und überlegst, wie man einem Mann etwas zeigt, der gleich Nein sagt. Da klopft die Heizung.",
+    "Sie klopft jeden Abend um acht. Das hat sie schon getan, als du eingezogen bist. „Luft in den Rohren“, sagt Marlies dann immer, und alle nicken.",
+    "Heute hörst du zum ersten Mal zu.",
+    "Es sind fünf Rohre, eines je Stockwerk und eines zum Hof. Jedes klingt anders. Und sie klopfen nicht durcheinander. Sie klopfen der Reihe nach.",
+    "Im dritten Stock geht eine Tür auf. Milo hängt über dem Geländer.",
+    {
+     "wer": "milo",
+     "text": "Das ist gar keine Luft! Das sind Töne! C, E, G!"
+    }
+   ],
+   "wenn": [
+    "f_quittung13",
+    "f_unterricht13",
+    "f_kubin_neu13"
+   ],
+   "titel": "Acht Uhr",
+   "zeit": "abend",
+   "zu": "an_der_bueste",
+   "personen": {
+    "milo": "am_notenschrank",
+    "sommerfeld": "am_klavier",
+    "petersen": "petersen_mitte",
+    "marlies": "matte_detektei",
+    "kubin": "am_heizkessel",
+    "yilmaz": "yilmaz_mitte",
+    "walter": "an_den_briefkaesten",
+    "brenner": "milo_mitte",
+    "fatma": "am_aushang"
+   }
+  },
+  {
+   "id": "hoeren13",
+   "zeilen": [
+    "Im Treppenhaus stehen sie alle. Keiner hat sie gerufen. Marlies hat ihren Stift in der Hand und schreibt nichts auf.",
+    {
+     "wer": "marlies",
+     "text": "Dreißig Jahre. Und ich habe es jeden Abend „Luft“ genannt."
+    },
+    "Eine Tür steht offen, einen Spalt. Dahinter steht Herr Petersen im Dunkeln und bewegt die Finger.",
+    "Unten hört das Klopfen auf. Dann ist da nur noch der Kessel, und jemand, der einen Schraubenschlüssel weglegt, sehr vorsichtig, an seinen Umriss."
+   ],
+   "wenn": [
+    "raetsel:r_lied13"
+   ],
+   "gibt": [
+    "f_dreissig13",
+    "m_keller13"
+   ],
+   "titel": "Das Haus hört zu",
+   "zu": "matte_kubin"
+  },
+  {
+   "id": "wahl13",
+   "zeilen": [
+    "Er greift hinter sich, ohne hinzusehen. Der Streifen ist schmaler als ein Finger und dreißig Jahre alt. An einer Stelle fehlt ein Zahn.",
+    {
+     "wer": "kubin",
+     "text": "Ich wollte ihn verbrennen. Dafür bin ich hinaufgegangen. Und dann stand ich vor dem Feuer, und es ging nicht. Da war er mir schon ausgegangen, der Kessel. Vor Schreck."
+    },
+    {
+     "wer": "kubin",
+     "text": "Jeden Oktober hat sie mich gefragt: „Haben Sie es ihm gesagt?“ Und ich habe gesagt: „Nächstes Jahr.“"
+    },
+    "Oben auf der Treppe knarrt eine Stufe. Dann knarrt sie nicht mehr. Da steht jemand und überlegt.",
+    {
+     "wer": "kubin",
+     "text": "Und wenn er sagt, es ist zu spät?"
+    }
+   ],
+   "wenn": [
+    "raetsel:r_kubin13"
+   ],
+   "titel": "Unter dem Druckmesser",
+   "wahl": {
+    "frage": "Was sagst du ihm?",
+    "optionen": [
+     {
+      "id": "selbst13",
+      "text": "„Er hat gefragt, von wem. Sagen Sie es ihm.“",
+      "zeilen": [
+       {
+        "wer": "kubin",
+        "text": "Mit dem Mund?"
+       },
+       {
+        "wer": "ich",
+        "text": "Es sind zwei Wörter."
+       },
+       {
+        "wer": "kubin",
+        "text": "Zwei Wörter. Das ist weniger als auf einem Aushang."
+       }
+      ],
+      "gibt": [
+       "g_zb_kubin_selbst"
+      ]
+     },
+     {
+      "id": "bringen13",
+      "text": "„Geben Sie mir den Streifen. Dann ist der Brief vollständig.“",
+      "zeilen": [
+       "Er hält ihn dir hin und lässt ihn noch nicht los. Ihr haltet ihn beide eine Weile fest.",
+       {
+        "wer": "kubin",
+        "text": "Aber sagen Sie ihm, dass mit dem Kissen, das war ein Sonderangebot. Nicht dass er denkt."
+       }
+      ],
+      "gibt": [
+       "g_zb_brief_gebracht"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "bringt13",
+   "zeilen": [
+    "Diesmal klingelt Walter. Er hat die Mütze gerade gerückt.",
+    {
+     "wer": "walter",
+     "text": "Guten Tag. Ich bringe Ihnen den Rest vom Rest."
+    },
+    "Herr Petersen legt den Streifen unter das „Ihr“. Er passt. Er liest den Namen, und dann sieht er auf den Fußboden, durch den Fußboden hindurch, zwei Stockwerke tief.",
+    {
+     "wer": "petersen",
+     "text": "Der schwarze Daumen. Ich wusste es doch. Ich habe nur gedacht, ich darf es nicht wissen."
+    }
+   ],
+   "wenn": [
+    "g_zb_brief_gebracht",
+    "ereignis:wahl13"
+   ],
+   "titel": "Drei Stücke",
+   "zu": "matte_petersen",
+   "personen": {
+    "petersen": "matte_petersen",
+    "walter": "matte_sommerfeld"
+   }
+  },
+  {
+   "id": "klopft13",
+   "zeilen": [
+    "Er steht auf. Er geht zur Treppe. Er kommt zurück und nimmt den Schraubenschlüssel.",
+    {
+     "wer": "kubin",
+     "text": "Ich sage es ihm so, wie er es kennt."
+    },
+    "Um zehn vor neun klopft die Heizung. Das hat sie noch nie getan. Fünf Rohre, der Reihe nach, sehr langsam. Und dann, durch das ganze Treppenhaus, eine Stimme, die man sonst nur von Aushängen kennt.",
+    {
+     "wer": "kubin",
+     "text": "Von mir!"
+    }
+   ],
+   "wenn": [
+    "g_zb_kubin_selbst",
+    "ereignis:wahl13"
+   ],
+   "titel": "Es klopft noch einmal",
+   "zu": "matte_kubin",
+   "personen": {
+    "petersen": "matte_petersen"
+   }
+  },
+  {
+   "id": "neun13",
+   "zeilen": [
+    "Frau Doktor Yilmaz steht schon da, mit der Kiste auf dem Arm. Sie gibt sie Herrn Petersen, als wäre es ein Neugeborenes.",
+    {
+     "wer": "yilmaz",
+     "text": "Ich habe es zehn Jahre in Pflege gehabt. Es hat bei mir nie etwas gesagt."
+    },
+    {
+     "wer": "petersen",
+     "text": "Entschuldigung. Darf ich da einmal vorbei?"
+    },
+    "Alle machen Platz. Es ist das erste Mal, dass Herr Petersen in diesem Treppenhaus jemanden gebeten hat, zur Seite zu gehen."
+   ],
+   "wenn": [
+    "ereignis:bringt13|ereignis:klopft13"
+   ],
+   "titel": "Zwölf Schritte und eine Treppe",
+   "personen": {
+    "petersen": "an_der_werkbank",
+    "kubin": "kubin_mitte",
+    "walter": "an_den_sicherungen",
+    "marlies": "matte_kubin",
+    "sommerfeld": "an_der_bueste",
+    "yilmaz": "matte_yilmaz",
+    "milo": "matte_milo",
+    "fatma": "am_fahrstuhl",
+    "brenner": "an_den_briefkaesten"
+   }
+  },
+  {
+   "id": "lied_zu_zweit13",
+   "zeilen": [
+    {
+     "wer": "petersen",
+     "text": "Ich bin etwas spät."
+    },
+    {
+     "wer": "kubin",
+     "text": "Es ist noch warm."
+    },
+    "Herr Petersen setzt sich. Er macht die Kiste auf und sieht den Bassknopf an, der wieder da ist, wo er hingehört. Er sagt nichts dazu. Er drückt ihn nur einmal.",
+    "Dann spielt er. C, E, G. Viel zu schnell. Beim hohen C kommt vom Rohr daneben ein Schlag, genau richtig.",
+    "Auf der Treppe zählt jemand leise mit. „Langsamer“, flüstert Frau Sommerfeld. Und dann: „Ach, lassen Sie ihn.“",
+    {
+     "wer": "walter",
+     "text": "Entschuldigung, wenn ich störe. Annahme?"
+    },
+    "Herr Petersen nickt, ohne aufzuhören. Er unterschreibt mit dem Kinn. Walter lässt es gelten."
+   ],
+   "wenn": [
+    "griff:stuhl13.wegziehen13"
+   ],
+   "titel": "Dreißig Jahre nach acht"
+  },
+  {
+   "id": "schluss13",
+   "zeilen": [
+    {
+     "wer": "hedda",
+     "text": "Ich höre ihn bis hierher. Zu schnell."
+    },
+    {
+     "wer": "ich",
+     "text": "Warum haben Sie seinen Streifen drangelassen?"
+    },
+    {
+     "wer": "hedda",
+     "text": "Weil er jeden Oktober da war und jeden Oktober „nächstes Jahr“ gesagt hat. Da dachte ich: Den hole ich nicht ab. Den soll er sich selbst holen."
+    },
+    {
+     "wer": "ich",
+     "text": "Sie wussten, dass er ihn stiehlt?"
+    },
+    {
+     "wer": "hedda",
+     "text": "Ich wollte wissen, ob er ihn behält."
+    },
+    "Eine zweite Stimme sagt etwas im Hintergrund. Hedda hält den Hörer zu, aber nicht sehr gut.",
+    {
+     "wer": "hedda",
+     "text": "Das Kind meint, ich soll Ihnen auch den Rest sagen. Früher hätte ich aufgelegt."
+    },
+    {
+     "wer": "hedda",
+     "text": "Die anderen habe ich verschickt. Jedem seinen eigenen, ohne Absender. So etwas wirft man nicht weg. Sie liegen alle noch irgendwo in einer Schublade."
+    },
+    {
+     "wer": "ich",
+     "text": "Und wie finde ich die Schubladen?"
+    },
+    {
+     "wer": "hedda",
+     "text": "Wie heute. Sie bringen den Rest. Und dann fragt jemand: „Von wem?“ Mehr brauchen Sie nicht."
+    },
+    "Sie wartet. Es ist eine von den Pausen, in denen man die Stille hören soll.",
+    {
+     "wer": "hedda",
+     "text": "Eine davon ist übrigens näher, als Ihnen lieb ist. Gute Nacht, junger Mensch."
+    }
+   ],
+   "wenn": [
+    "griff:anruf_zwei13.waehlen_zwei13"
+   ],
+   "gibt": [
+    "b1_streifen"
+   ],
+   "titel": "Lauter Schubladen",
+   "zu": "hinter_der_tafel"
+  }
+ ]
+}
