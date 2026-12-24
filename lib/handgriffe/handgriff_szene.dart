@@ -24,6 +24,7 @@ import 'handgriff.dart';
 import 'klavier.dart';
 import 'klopfen.dart';
 import 'knoten.dart';
+import 'kurve.dart';
 import 'lampen.dart';
 import 'locken.dart';
 import 'magnet.dart';
@@ -146,6 +147,7 @@ class HandgriffSzene extends StatelessWidget {
         HandgriffArt.zwerge => Zwergenregal(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.trocknen => HutTrocknen(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.tragen => TorteTragen(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.kurve => KurveLesen(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.waehlscheibe => Waehlscheibe(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.takt => TaktGeben(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.wunderkerzen => Wunderkerzen(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),

@@ -694,6 +694,20 @@ jedes Mal ein wenig langsamer.
 | `weg` | je Stück `art` (`gerade`, `links`, `rechts`, `stufe`, `tuer`, `beine`), `sek` und `text` |
 | `rutscht` | was jemand sagt, wenn sie an den Rand gerutscht ist, der Reihe nach |
 
+## `kurve`: ein Temperaturschreiber
+
+Ein Kästchen mit einer Papierrolle, auf der eine Nadel Tag und Nacht aufzeichnet, wie warm es ist. Man zieht das Papier
+nach oben (oder dreht am Rad), dann läuft die Zeit zurück. Auf Zetteln steht, was an diesem Tag geschah, einer nach dem
+anderen. Man sucht die Stelle, an der die Kurve so aussieht, und tippt darauf: Dort steckt dann ein Fähnchen.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `titel`, `auftrag`, `ende`, `id`, `hilfen` | wie oben |
+| `von`, `bis` | Anfang und Ende des Streifens in Stunden seit der ersten Mitternacht (31 ist sieben Uhr früh am zweiten Tag) |
+| `ruhig` | von wann an die Linie wie am Lineal läuft (sonst 22.5) |
+| `merkmale` | `id`, `art` (`dellen`, `tal`, `krakel`, `stufe`, `absturz`), `um`, `lang`, `tief` (bis etwa 0.5), `n` für die Zahl der Dellen, `name` für das Fähnchen, `text` für den Zettel, `gut` für den Fund. Ohne `text` wird die Stelle nicht gesucht, `gut` steht dann da, wenn jemand darauf tippt |
+| `falsch` | was man denkt, wenn an der Stelle nichts ist, der Reihe nach |
+
 ## `regler`: ein schwerer Regler am Mischpult
 
 Schwarzes Blech, weiße Griffe, ein beleuchtetes Zeigerinstrument und eine Uhr. Man schiebt den Regler ganz rechts

@@ -936,11 +936,66 @@ Halb voll, Kamille, eiskalt. Daneben liegt ein Stethoskop. Jemand hatte eine lan
 = The temperature recorder
 Über dem Heizkörper im Treppenhaus hängt ein Kästchen mit einer Papierrolle. Eine Nadel zeichnet Tag und Nacht auf, wie warm es ist. Herr Kubin hängt die Kurve jeden Freitag aus. Niemand hat sie je gelesen.
 = Above the radiator on the landing hangs a little box with a roll of paper. Day and night a needle draws how warm it is. Mr. Kubin puts up the curve every Friday. Nobody has ever read it.
-+griff kurve13 gibt=f_kalt13
++griff kurve13 raetsel=r_kurve13 gibt=f_kalt13
 # Die Kurve von heute Nacht ansehen
 = Look at last night’s curve
 Elf, zwölf, eins, zwei: eine Linie wie mit dem Lineal. Um drei fällt sie. Zwanzig Minuten lang wird es im ganzen Haus kalt. Dann steigt sie wieder, sehr steil, wie jemand, der die Treppe hinunterrennt.
 = Eleven, twelve, one, two: a line as if ruled. At three it drops. For twenty minutes the whole building goes cold. Then it climbs again, very steeply, like somebody running down the stairs.
+@raetsel r_kurve13 art=handgriff
+# Was die Nadel weiß
+= What the needle knows
+Lies die Kurve und steck die Fähnchen an die richtigen Stellen.
+= Read the curve and stick the flags in the right places.
+$ handgriff: "kurve"
+$ von: 14
+$ bis: 31
++merkmal handschuhe art=dellen um=15.4 lang=1.6 tief=0.19 n=3
+# Handschuhe
+= Gloves
+Drei nasse Handschuhe auf dem Heizkörper, einer nach dem anderen. Der dritte gehört niemandem.
+= Three wet gloves on the radiator, one after the other. The third one belongs to nobody.
+! Drei kleine Dellen, für jeden Handschuh eine. Von wem der dritte ist, weiß die Nadel auch nicht.
+= Three little dips, one for each glove. The needle doesn’t know whose the third one is, either.
++merkmal haustuer art=tal um=18.7 lang=0.9 tief=0.2
+# Haustür
+= Front door
+Die Haustür stand offen. Jemand hat sich verabschiedet, eine Dreiviertelstunde lang.
+= The front door was open. Somebody was saying goodbye, for three quarters of an hour.
+! Breit und flach, wie ein langer Abschied. Und am Ende geht dann doch keiner.
+= Wide and shallow, like a long goodbye. And then nobody leaves after all.
++merkmal staubtuch art=krakel um=20.5 lang=0.5 tief=0.17
+# Staubtuch
+= Duster
+Kästchen abgestaubt. Bitte nicht wundern. Kubin.
+= Dusted the box. Please don’t be alarmed. Kubin.
+! So sieht es aus, wenn eine Nadel kitzlig ist.
+= So that is what it looks like when a needle is ticklish.
++merkmal zurueck art=stufe um=22 lang=0.3 tief=0.13
+! Abends um zehn dreht Herr Kubin die Heizung zurück, auf die Minute. Danach ist Ruhe.
+= At ten in the evening Mr. Kubin turns the heating down, on the dot. After that all is quiet.
++merkmal hinauf art=stufe um=30 lang=0.4 tief=-0.13
+! Morgens um sechs dreht er sie wieder auf. Dann knackt es im ganzen Haus.
+= At six in the morning he turns it up again. Then the whole building creaks.
++merkmal kalt art=absturz um=27 lang=0.34 tief=0.42
+# Kalt!
+= Cold!
+Und jetzt ohne Zettel. In dieser Nacht wurde es im ganzen Haus kalt. Wann?
+= And now without a note. Last night the whole building went cold. When?
+! Da. So steil fällt keine Heizung, die nur müde ist.
+= There. No radiator falls that steeply just because it is tired.
++daneben
+Da war es einfach nur warm.
+= It was simply warm there.
++daneben
+Die Nadel hat an dieser Stelle an nichts gedacht.
+= The needle wasn’t thinking about anything at this point.
++daneben
+Glatt wie frisch gebügelt. Hier war nichts.
+= As smooth as if it had been ironed. Nothing happened here.
+? Oben steht der Morgen. Je weiter du das Papier ziehst, desto früher wird es.
+= The morning is at the top. The further you pull the paper, the earlier it gets.
+? Links ist kalt, rechts ist warm. Drei Handschuhe machen drei kleine Dellen nach links.
+= Left is cold, right is warm. Three gloves make three little dips to the left.
 @fakt f_kalt13 ding
 # Um drei wurde es kalt
 = At three it got cold

@@ -10666,6 +10666,14 @@ class LEn extends L {
       'You get some help for a moment. Small movements, and early.';
 
   @override
+  String get handgriff_kurve_hilfe =>
+      'Drag the paper up and the night runs backwards. Tap the place the note is talking about.';
+
+  @override
+  String get handgriff_kurve_anders =>
+      'Something happened here, too. But not that.';
+
+  @override
   String get handgriff_schere_hilfe =>
       'Pick up the scissors, set them down at the start and guide them slowly along the line.';
 

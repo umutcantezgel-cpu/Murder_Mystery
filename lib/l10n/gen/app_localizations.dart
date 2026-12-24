@@ -17453,6 +17453,18 @@ abstract class L {
   /// **'Einen Augenblick hält der andere mit. Kleine Bewegungen, und früh.'**
   String get handgriff_tragen_tipp;
 
+  /// Handgriff Kurve (Temperaturschreiber lesen)
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh das Papier nach oben, dann läuft die Nacht zurück. Tippe auf die Stelle, die auf dem Zettel steht.'**
+  String get handgriff_kurve_hilfe;
+
+  /// Handgriff Kurve (Temperaturschreiber lesen)
+  ///
+  /// In de, this message translates to:
+  /// **'Hier ist auch etwas passiert. Aber nicht das.'**
+  String get handgriff_kurve_anders;
+
   /// Handgriff Aufschneiden (mit der Schere an einer Kante entlang)
   ///
   /// In de, this message translates to:

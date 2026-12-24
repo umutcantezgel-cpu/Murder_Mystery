@@ -131,7 +131,7 @@ class Drehbuch:
         if zeichen == '!' and teil.typ == 'karte' and any(w == 'handgriff' and 'wenden' in t for _, w, t in b.texte):
             return teil  # die Rückseite einer Karte, auch mehrere Zeilen
         if zeichen == '!' and not teil.worte_text('!') and (
-                teil.typ in ('schnipsel', 'person', 'antwort', 'schweigen', 'gast', 'zaehler', 'leitung', 'einstellung', 'zwerg') or teil.typ == 'moment' and wer
+                teil.typ in ('schnipsel', 'person', 'antwort', 'schweigen', 'gast', 'zaehler', 'leitung', 'einstellung', 'zwerg', 'merkmal') or teil.typ == 'moment' and wer
                 or teil.typ == 'ding' and any(w == 'handgriff' and 'geraeusche' in t for _, w, t in b.texte)):
             return teil
         return teil if teil.typ == 'moment' and wer else b
@@ -404,6 +404,17 @@ def handgriff(d, b, felder, kapitel):
         if t.typ in ('hoert', 'pfeift', 'nochmal') and szene['handgriff'] == 'regler':
             # `regler`: was man hört, sobald er offen ist, was bei zu viel geschieht und was jemand sagt, wenn der Zeiger oben ist und die Nadel nicht im Grünen
             szene[t.typ] = zusammen(d, zeilen)
+            continue
+        if t.typ == 'merkmal' and szene['handgriff'] == 'kurve':
+            # `+merkmal tuer art=tal um=19 lang=0.75 tief=0.2` mit `# Haustür` für das Fähnchen, darunter der Zettel,
+            # und mit `! `, was man denkt, wenn man es gefunden hat. Ohne Zettel sucht es niemand.
+            szene.setdefault('merkmale', []).append(
+                {'id': t.id} | {k: wert(v) for k, v in t.werte.items()} | ({'name': titel(t)} if t.worte_text('#') else {})
+                | ({'text': zusammen(d, zeilen)} if zeilen else {}) | ({'gut': zusammen(d, t.worte_text('!'))} if t.worte_text('!') else {}))
+            continue
+        if t.typ == 'daneben' and szene['handgriff'] == 'kurve':
+            # was man denkt, wenn an der Stelle nichts ist, der Reihe nach
+            szene.setdefault('falsch', []).append(zusammen(d, zeilen))
             continue
         if t.typ == 'etappe' and szene['handgriff'] == 'tragen':
             # `+etappe links sek=4.5` (gerade, links, rechts, stufe, tuer, beine), darunter, was der andere dabei sagt

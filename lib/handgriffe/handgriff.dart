@@ -161,6 +161,9 @@ enum HandgriffArt {
   /// Zu zweit eine Torte auf einem Brett tragen, ohne dass sie rutscht.
   tragen,
 
+  /// Den Streifen eines Temperaturschreibers zurückwickeln und Stellen darauf finden.
+  kurve,
+
   /// Eine Nummer vom Zettel erraten und auf einer Wählscheibe wählen.
   waehlscheibe,
 

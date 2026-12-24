@@ -10708,6 +10708,14 @@ class LDe extends L {
       'Einen Augenblick hält der andere mit. Kleine Bewegungen, und früh.';
 
   @override
+  String get handgriff_kurve_hilfe =>
+      'Zieh das Papier nach oben, dann läuft die Nacht zurück. Tippe auf die Stelle, die auf dem Zettel steht.';
+
+  @override
+  String get handgriff_kurve_anders =>
+      'Hier ist auch etwas passiert. Aber nicht das.';
+
+  @override
   String get handgriff_schere_hilfe =>
       'Nimm die Schere, setz sie an und führ sie langsam an der Linie entlang.';
 

@@ -16,6 +16,9 @@ import 'package:mordakte/handgriffe/bilderschrift_spiel.dart';
 import 'package:mordakte/handgriffe/handgriff_szene.dart';
 import 'package:mordakte/handgriffe/nahaufnahme.dart';
 import 'package:mordakte/handgriffe/raetsel_szene.dart';
+import 'package:mordakte/handgriffe/bild/schreiber.dart';
+import 'package:mordakte/handgriffe/kurve.dart';
+import 'package:mordakte/handgriffe/kurve_spiel.dart';
 import 'package:mordakte/handgriffe/tragen.dart';
 import 'package:mordakte/handgriffe/tragen_spiel.dart';
 import 'package:mordakte/handgriffe/zwerge.dart';
@@ -357,6 +360,21 @@ void main() {
         }
         await _ruhe(t, 30);
         await _bild(t, '${id}_3');
+        await t.pumpWidget(const SizedBox());
+        return;
+      }
+      if (s['handgriff'] == 'kurve') {
+        final zustand = t.state(find.byType(KurveLesen)) as dynamic, spiel = zustand.spiel as KurvenSpiel, plan = zustand.plan as Schreiberplan, u = zustand.einheit as double;
+        var n = 2;
+        for (final m in spiel.gesucht) {
+          spiel.ziehe(spiel.bis - m.mitte - (plan.papier.center.dy - plan.nadel) / plan.stunde - spiel.rolle);
+          await _ruhe(t, 1);
+          await t.tapAt(Offset(plan.x(spiel.wert(m.mitte)), plan.y(m.mitte, spiel)) * u);
+          await _ruhe(t, 6);
+          await _bild(t, '${id}_${n++}');
+        }
+        await _ruhe(t, 20);
+        await _bild(t, '${id}_${n++}');
         await t.pumpWidget(const SizedBox());
         return;
       }

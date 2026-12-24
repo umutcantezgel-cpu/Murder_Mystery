@@ -485,6 +485,23 @@ const waehlSzene = <String, Object?>{
   'falsch': ['Der Zahnarzt.', 'Die Zeitansage.'],
 };
 
+/// Ein Tag und eine Nacht auf der Rolle eines Temperaturschreibers.
+const kurvenSzene = <String, Object?>{
+  'handgriff': 'kurve',
+  'id': 'kurve',
+  'titel': 'Was die Nadel weiß',
+  'auftrag': 'Steck die Fähnchen an die richtigen Stellen.',
+  'von': 14,
+  'bis': 31,
+  'falsch': ['Da war es einfach nur warm.'],
+  'merkmale': [
+    {'id': 'handschuhe', 'art': 'dellen', 'um': 15.5, 'lang': 1.5, 'tief': 0.18, 'n': 3, 'name': 'Handschuhe', 'text': 'Drei nasse Handschuhe, einer nach dem anderen.', 'gut': 'Für jeden eine Delle.'},
+    {'id': 'staub', 'art': 'krakel', 'um': 20.5, 'lang': 0.5, 'tief': 0.16, 'name': 'Staubtuch', 'text': 'Jemand hat das Kästchen abgestaubt.', 'gut': 'Sie ist kitzlig.'},
+    {'id': 'nacht', 'art': 'stufe', 'um': 22, 'lang': 0.3, 'tief': 0.14, 'gut': 'Hier wurde zurückgedreht.'},
+    {'id': 'kalt', 'art': 'absturz', 'um': 27, 'lang': 0.34, 'tief': 0.42, 'name': 'Kalt!', 'text': 'Wo wurde es im ganzen Haus kalt?', 'gut': 'Um drei.'},
+  ],
+};
+
 /// Eine Torte mit Zinnen, zu zweit durch die ganze Burg.
 const trageSzene = <String, Object?>{
   'handgriff': 'tragen',
