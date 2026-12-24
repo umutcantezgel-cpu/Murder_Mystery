@@ -25,6 +25,21 @@ const ravensmoor1 = (stelle, merkmale = []) => ({
   },
 });
 
+// Alle Kapitel gelöst und das Büro eingerichtet, wie man es nach einem Winter hat: Möbel, Kachel, Farbe.
+const kapitel = JSON.parse(await fs.readFile(path.join(repo, 'content/ermittlung/index.json'), 'utf8')).kapitel;
+const fertig = { ermittlungen: { fertig: Object.fromEntries(kapitel.map((k) => [k, [3, 60]])), merker: [], mitgenommen: [] } };
+const buero = {
+  ...fertig,
+  buero: {
+    lager: ['teppich_1', 'sofa_buero', 'dein_stuhl', 'dein_schreibtisch', 'sessel_buero', 'gummibaum'],
+    steht: [
+      ['laeufer', 5, 4, 2], ['laeufer', 6, 4, 2], ['laeufer', 5, 5, 2], ['laeufer', 6, 5, 2],
+      ['klavier', 9, 1], ['christbaum', 10, 6], ['aquarium', 1, 5], ['kamin', 1, 3], ['sofa', 5, 4, 1], ['ohrensessel', 7, 5, 3],
+      ['ruestung', 10, 3], ['stehlampe', 3, 6, 3], ['hundekorb', 8, 5], ['fernrohr', 10, 5], ['palme', 1, 6],
+    ],
+  },
+};
+
 /// [name, Adresse, Wartezeit, Tasten, Pausen und Klicks [x, y], gespeicherter Stand]
 const ansichten = [
   ['01-karte-ravensmoor', abend('ravensmoor', 'entscheidungen'), 22000, karte],
@@ -52,6 +67,10 @@ const ansichten = [
   ['21-nachteinsatz', '#/einsatz/ravensmoor_1', 9000, [[337, 939], 20000]],
   // Die Fallwand mitten im Kapitel: viele Zettel, aber noch kein Schluss, wer es war.
   ['22-fallwand', '#/ermittlung/ravensmoor/01', 26000, ['n', 12000], ravensmoor1([13.6, 11.4], ['f_kopfweh', 'f_tilly_nachmittag', 'rm_loeschblatt', 'f_soldaten', 'f_sockel', 'f_rosenjahr', 'f_wagen', 'f_senftoepfe', 'f_noten', 'rm_schere', 'f_crane_mappe', 'f_buch', 'f_sitzordnung'])],
+  ['23-buero', '#/buero', 26000, ['ArrowUp', 'ArrowLeft', 4000], buero],
+  ['24-altstadt', '#/altstadt', 26000, ['ArrowUp', 'ArrowLeft', 4000], fertig],
+  ['25-puppenhaus', '#/puppenhaus', 12000, [], fertig],
+  ['26-hafen', '#/ermittlung/geschichte/24', 26000, [], fertig],
 ];
 
 const nur = process.argv.slice(2);
