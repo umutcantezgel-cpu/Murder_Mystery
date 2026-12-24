@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../ermittlung/bausteine.dart' show Sprecher;
+import '../klang/kapitelstimme.dart';
 import '../party/daten.dart';
 import 'abdruck.dart';
 import 'befragen.dart';
@@ -22,6 +23,7 @@ import 'tathergang.dart';
 import 'tischordnung.dart';
 import 'tonband.dart';
 import 'tresor.dart';
+import 'vorleser.dart';
 import 'wand.dart';
 import 'wenden.dart';
 import 'zahlenschloss.dart';
@@ -33,7 +35,7 @@ export 'handgriff.dart';
 /// die Szene gelöst ist, [onZurueck], wenn man sie verlässt (sonst schließt
 /// sich die Seite).
 class HandgriffSzene extends StatelessWidget {
-  const HandgriffSzene({super.key, required this.szene, required this.onFertig, this.onZurueck, this.daten, this.wer, this.leute, this.stand, this.onStand});
+  const HandgriffSzene({super.key, required this.szene, required this.onFertig, this.onZurueck, this.daten, this.wer, this.leute, this.stand, this.onStand, this.stimme});
 
   final Map<String, Object?> szene;
   final ValueChanged<HandgriffErgebnis> onFertig;
@@ -54,10 +56,22 @@ class HandgriffSzene extends StatelessWidget {
   final Object? stand;
   final ValueChanged<Object>? onStand;
 
+  /// Liest vor, was auf den Funden steht, und spricht für die Befragten.
+  final Kapitelstimme? stimme;
+
   @override
   Widget build(BuildContext context) {
-    void zurueck() => onZurueck != null ? onZurueck!() : Navigator.maybeOf(context)?.maybePop();
-    return Material(
+    void zurueck() {
+      stimme?.stopp();
+      onZurueck != null ? onZurueck!() : Navigator.maybeOf(context)?.maybePop();
+    }
+
+    void onFertig(HandgriffErgebnis e) {
+      stimme?.stopp();
+      this.onFertig(e);
+    }
+
+    final spiel = Material(
       type: MaterialType.transparency,
       child: switch (HandgriffArt.von(szene['handgriff'])) {
         HandgriffArt.brief => ZerrissenerBrief(szene: szene, onFertig: onFertig, onZurueck: zurueck),
@@ -84,5 +98,6 @@ class HandgriffSzene extends StatelessWidget {
         _ => Nahaufnahme(szene: szene, onFertig: onFertig, onZurueck: zurueck),
       },
     );
+    return Vorleser(stimme: stimme, child: spiel);
   }
 }

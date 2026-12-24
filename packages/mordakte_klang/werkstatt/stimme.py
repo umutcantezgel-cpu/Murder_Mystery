@@ -160,14 +160,57 @@ def kapitelzeilen(k):
     yield from zeilen('abspann', k.get('abspann'))
 
 
-def mit_umfeld(k):
+# So fängt an, was beim Befragen erzählt und nicht gesagt wird. Steht eine Anführung darin, ist es auch erzählt.
+ERZAEHLT = re.compile(r'„|(Er|Hedda|Marlies|Du) (?!sagst ja)|Sie (nickt|zuckt|zählt|macht|sieht) |Ihre Lippen |Eine Münze |Hinter d|Der Wind |In der ersten |Jemand |Über dir |Im Teich |Weit hinten |Ein Papierboot |Drüben |An dieser Stelle ')
+
+
+def griffzeilen(k):
+    """Was in den Handgriffen eines Kapitels vorgelesen oder gesagt wird, wie `kapitelzeilen`: Funde, Schlusssätze, was daneben
+    war, und die geführten Gespräche. `lib/handgriffe/vorleser.dart` spricht davon, was im Band liegt."""
+    for r in k.get('raetsel', ()):
+        h = r.get('szene') or {}
+        for x in [*h.get('funde', ()), *h.get('dinge', ()), *h.get('stellen', ()), *h.get('abdruecke', ()), *([h['versteck']] if isinstance(h.get('versteck'), dict) else ())]:
+            if isinstance(x, dict) and x.get('text'):
+                yield 'fund', '', x['text']
+        for x in [*h.get('dinge', ()), *h.get('schnipsel', ()), *h.get('personen', ()), *h.get('antworten', ())]:
+            if isinstance(x, dict) and x.get('warum'):
+                yield 'warum', '', x['warum']
+        if h.get('handgriff') == 'befragen':
+            wer = h['person']
+
+            def rede(text, sicher=False):
+                return ('rede', wer if sicher or not ERZAEHLT.match(text) and '„' not in text else '', text)
+
+            for x in h['schritte']:
+                if x.get('text'):
+                    yield rede(x['text'], True)
+                yield from (rede(y['antwort']) for y in x.get('antworten', ()))
+                yield from (rede(y['text'], True) for y in x.get('saetze', ()))
+                # Was währenddessen im Raum geschieht, bleibt still: Es soll ja ein Schweigen sein.
+                yield from (z for z in map(rede, x.get('zeilen', ())) if z[1])
+                if x.get('antwort'):
+                    yield rede(x['antwort'])
+                if x.get('satz'):
+                    yield rede(x['satz'], True)
+            if h.get('satz'):
+                yield rede(h['satz'])
+        elif h.get('handgriff') == 'klopfen':
+            for x in h['schritte']:
+                yield from (('klopft', '', y['text']) for y in [x, *x.get('worte', ())] if y.get('text'))
+        if h.get('ende'):
+            yield 'geschafft', '', h['ende']
+
+
+def mit_umfeld(k, lesen=kapitelzeilen):
     """Wie `kapitelzeilen`, dazu wer zuletzt geredet hat und was in derselben Szene davor stand: (…, Partner, davor)."""
     szenen = [(x.get('person'), {art: [x]}) for art in ('gespraeche', 'verhoere') for x in k.get(art, ())]
     szenen += [(None, {'ereignisse': [x]}) for x in k.get('ereignisse', ())]
     szenen += [(None, {a: v}) for a, v in k.items() if a in ('vorspann', 'stellen', 'raetsel', 'schluesse', 'abspann')]
+    if lesen is griffzeilen:
+        szenen = [((r.get('szene') or {}).get('person'), {'raetsel': [r]}) for r in k.get('raetsel', ())]
     for partner, szene in szenen:
         davor = []
-        for wo, wer, text in kapitelzeilen(szene):
+        for wo, wer, text in lesen(szene):
             yield wo, wer, text, partner, davor[-6:]
             davor.append((wer, text))
 
@@ -218,7 +261,12 @@ def rollen_der_reden(k, text, wer, partner, davor):
     return [besetzt(k['id'], k['akte'], p) if p else None for p in personen]
 
 
-def kapitel(repo, arbeit, *nur):
+def griffe(repo, arbeit, *nur):
+    """Textliste nur für die Handgriffe; `baender` legt sie zu dem, was im Band schon steht."""
+    kapitel(repo, arbeit, *nur, lesen=griffzeilen)
+
+
+def kapitel(repo, arbeit, *nur, lesen=kapitelzeilen):
     alle, fehlt, personen = {}, {}, leute(repo)
     for f in sorted((repo / 'content/ermittlung').glob('*/*.json')):
         k = json.loads(f.read_text())
@@ -227,12 +275,15 @@ def kapitel(repo, arbeit, *nur):
         tafel = json.loads((repo / f'content/sprachen/{KURZ}/ermittlung_{f.parent.name}.json').read_text())['texte'] if KURZ != 'de' else {}
         # `butler@v_gestaendnis` besetzt eine Person nur in diesem Verhör, Ereignis, Gespräch, Rätsel oder an dieser Stelle anders, `marlies@r_band16:anruf` nur in dieser Art von Zeile.
         besonders = {(wer, text): rolle for name, rolle in BESETZUNG['kapitel'].get(k['id'], {}).items() if '@' in name for art in ('verhoere', 'ereignisse', 'stellen', 'gespraeche', 'raetsel') for x in k.get(art, ()) if x.get('id') == name.split('@')[1].split(':')[0]
-                     for wo, wer, text in kapitelzeilen({art: [x]}) if wer == name.split('@')[0] and wo in (name.partition(':')[2] or wo)}
+                     for wo, wer, text in lesen({art: [x]}) if wer == name.split('@')[0] and wo in (name.partition(':')[2] or wo)}
         t = {}
-        for wo, wer, text, partner, davor in mit_umfeld(k):
+        for wo, wer, text, partner, davor in mit_umfeld(k, lesen):
             if wer == 'ich' or not re.search(r'\w', text):
                 continue
             reden = rollen_der_reden(k, text, personen[f.parent.name], partner, davor) if not wer else []
+            if wo == 'rede' and reden:
+                # Beim Befragen redet nur einer.
+                reden = [r or besetzt(k['id'], k['akte'], partner) for r in reden]
             eigens = besonders.get((wer, text))
             rolle = eigens or besetzt(k['id'], k['akte'], wer) if wer else [STIMME, 0]
             if not rolle:
@@ -247,7 +298,8 @@ def kapitel(repo, arbeit, *nur):
                     reden = []
                 # Kennung: Stelle, Person, Nummer und die Rolle, damit `teile` sie nicht noch einmal suchen muss. Dahinter, falls im Erzähltext jemand redet, je Anführung die Rolle.
                 t['|'.join([wo, wer or '', str(len(t)), json.dumps(rolle), *(map(json.dumps, reden) if any(reden) else ())])] = text
-        alle[f"kapitel/{k['id']}"] = t
+        if t:
+            alle[f"kapitel/{k['id']}"] = t
     arbeit.mkdir(parents=True, exist_ok=True)
     (arbeit / 'texte.json').write_text(json.dumps(alle, ensure_ascii=False, indent=1))
     for k, wen in fehlt.items():
@@ -897,9 +949,27 @@ def packen(repo, arbeit):
     verzeichnis.write_text(json.dumps(alle, ensure_ascii=False, indent=0, sort_keys=True) + '\n')
 
 
+def bandinhalt(datei):
+    """Was in einem Band schon liegt: Prüfsumme → (Eintrag, Aufnahme)."""
+    if not datei.exists():
+        return {}
+    roh = datei.read_bytes()
+    ab = 4 + int.from_bytes(roh[:4], 'little')
+    return {p: (e, roh[ab + e[0]:ab + e[0] + e[1]]) for p, e in json.loads(roh[4:ab]).items()}
+
+
+def gueltig(repo, kennung):
+    """Prüfsummen aller Zeilen, die das Kapitel heute hat, in der Sprache dieses Laufs."""
+    reihe, nr = kennung.rsplit('_', 1)
+    k = json.loads((repo / f'content/ermittlung/{reihe}/{nr}.json').read_text())
+    tafel = json.loads((repo / f'content/sprachen/{KURZ}/ermittlung_{reihe}.json').read_text())['texte'] if KURZ != 'de' else {}
+    return {str(pruefsumme(f'{wer}: {tafel.get(t, t)}')) for lesen in (kapitelzeilen, griffzeilen) for _, wer, t in lesen(k)}
+
+
 def baender(repo, arbeit):
     """Je Kapitel und Sprache eine Datei `<kapitel>/zeilen.band` mit allen Zeilen: vier Byte Länge des Verzeichnisses,
-    das Verzeichnis `{Prüfsumme von "person: text": [Anfang, Länge, ms, Geräusche]}` und dahinter die Aufnahmen."""
+    das Verzeichnis `{Prüfsumme von "person: text": [Anfang, Länge, ms, Geräusche]}` und dahinter die Aufnahmen.
+    Was schon im Band liegt, noch gilt und in [arbeit] nicht vorkommt, bleibt darin."""
     import tempfile
     from concurrent.futures import ThreadPoolExecutor
 
@@ -912,14 +982,20 @@ def baender(repo, arbeit):
         with tempfile.TemporaryDirectory() as tmp, ThreadPoolExecutor(4) as werkbank:
             dauern = dict(zip(zeilen, werkbank.map(lambda p: aufnahme(arbeit, fertig, teile(platz, *zeilen[p]), Path(tmp) / f'{p}.ogg', knapp=True, stellen=stellen[p]), zeilen)))
             verzeichnis, blob = {}, b''
+            alt, noch = bandinhalt(ordner / 'zeilen.band'), gueltig(repo, platz.split('/')[1])
             for p, d in dauern.items():
                 if d:
                     roh = (Path(tmp) / f'{p}.ogg').read_bytes()
                     verzeichnis[str(p)] = [len(blob), len(roh), round(d * 1000), *([stellen[p]] if stellen[p] else [])]
                     blob += roh
+            neu = len(verzeichnis)
+            for p, (e, roh) in alt.items():
+                if p in noch and p not in verzeichnis:
+                    verzeichnis[p] = [len(blob), *e[1:]]
+                    blob += roh
         kopf = json.dumps(verzeichnis, separators=(',', ':')).encode()
         (ordner / 'zeilen.band').write_bytes(len(kopf).to_bytes(4, 'little') + kopf + blob)
-        print(platz, KURZ, len(verzeichnis), 'von', len(zeilen), 'Zeilen,', round(sum(d or 0 for d in dauern.values()) / 60, 1), 'Minuten,', round(len(blob) / 1e6, 2), 'MB; ohne Aufnahme:', *(repr(zeilen[p][1][:40]) for p, d in dauern.items() if not d))
+        print(platz, KURZ, neu, 'von', len(zeilen), 'Zeilen,', *([len(verzeichnis) - neu, 'behalten,'] if len(verzeichnis) > neu else ()), round(sum(d or 0 for d in dauern.values()) / 60, 1), 'Minuten,', round(len(blob) / 1e6, 2), 'MB; ohne Aufnahme:', *(repr(zeilen[p][1][:40]) for p, d in dauern.items() if not d))
 
 
 # Mittlere Stimmlage der Sprecherinnen und Sprecher in Hertz, gemessen an ihren Aufnahmen.
@@ -950,4 +1026,4 @@ if __name__ == '__main__':
     if rest and rest[-1].startswith('--sprache='):
         KURZ = rest.pop().split('=')[1]
         STIMME, SPRACHE = SPRACHEN[KURZ]
-    {f.__name__: f for f in (texte, kapitel, wachen, post, sprechen, pruefen, atem, packen, baender, hoehen)}[befehl](*[Path(r) if '/' in r and not re.fullmatch(r'\d+/\d+', r) else r for r in rest])
+    {f.__name__: f for f in (texte, kapitel, griffe, wachen, post, sprechen, pruefen, atem, packen, baender, hoehen)}[befehl](*[Path(r) if '/' in r and not re.fullmatch(r'\d+/\d+', r) else r for r in rest])
