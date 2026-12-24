@@ -375,3 +375,15 @@ Ton ab und bekommt ihn erst in `angekommen`. `musik/martin.dart`: die Orte `atmo
 Geräusche von `szene_busfort` bis `szene_sonjastopp`. In `szene_einunddreissig` summt der Tagesraum die Melodie von „Happy Birthday
 to You“ (Mildred und Patty Hill, 1893; Patty Hill starb 1946, die Melodie ist in der EU seit 2017 und in den USA gemeinfrei), ohne
 Worte und in eigenem Satz. Zwölf Stimmen, Schnarchen und Gelächter sind gerechnet, niemand wurde dafür aufgenommen.
+
+`stuecke/winter.dart`: `ohne_absender` (Ohne Absender), `laengste_nacht` (Die längste Nacht), `verhoer_moin` (Moin),
+`verhoer_hering` (Es ist Hering), `achtundzwanzig` (Achtundzwanzig Lampen), `laengsseits` (Längsseits), `ein_wort` (Ein Wort) und
+`zwoelf_karten` (Zwölf Karten), nur auf PC und Web, alle acht für dieses Spiel geschrieben. Milos Wort hat zwei Töne, A und Fis: Es
+sind die ersten beiden aus `fruehstueck`, andersherum. Arne antwortet mit D und A. `achtundzwanzig` ist das Wort POST in
+Lichtzeichen, zwölfmal, und die Antwort ist ein K. `zwoelf_karten` spielt je vier Takte aus den Stücken der zwölf Monate, zum
+November eine Zeile aus „Ich geh mit meiner Laterne“ (Volksweise, gemeinfrei). `musik/winter.dart`: die Orte `atmo_hafenwinter`,
+`atmo_hafennacht`, `atmo_speichernacht` und `atmo_laengsseits`, dazu `quelle_eisketten`, `quelle_schlaflager` und
+`quelle_frachter`. `szenen_winter.dart`: siebenundfünfzig Geräusche von `szene_stiegehinauf` bis `szene_einwortklapp`. In
+`szene_kinderlieder` singt die Klasse durch eine Tür hindurch „O Tannenbaum“ (Volksweise), „Alle Jahre wieder“ (Friedrich Silcher,
+1842) und „Kling, Glöckchen“ (Volksweise, 19. Jahrhundert), nur auf Selbstlauten; alle drei sind gemeinfrei. Kinder, Gelächter,
+Schnarchen und der Hund sind gerechnet, niemand wurde dafür aufgenommen.
