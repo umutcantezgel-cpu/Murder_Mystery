@@ -352,6 +352,22 @@ flutter:
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/en/post_siegel/
       platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/wachen_abendfrieden/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/wachen_blue_palm/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/wachen_gewoelbe/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/wachen_nachtexpress/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/wachen_ravensmoor/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/wachen_schlosskeller/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/wachen_sendeschluss/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/wachen_siegel/
+      platforms: [web, windows, linux, macos]
     - content/scenarios/
     - krimidinner/spuk-im-gewoelbe/10_kanon/
     - content/party/akten.json

@@ -1092,9 +1092,9 @@ def gueltig(repo, kennung):
     """Prüfsummen aller Zeilen, die das Kapitel heute hat, in der Sprache dieses Laufs."""
     if kennung == 'ohrenzeuge':
         return {str(pruefsumme(f'poldi: {t}')) for _, t in ohrzeilen(repo)}
-    reihe, nr = kennung.rsplit('_', 1)
-    if reihe == 'wachen':
+    if kennung.startswith('wachen_'):
         return set()  # Die Wachen eines Hauses kommen immer alle auf einmal.
+    reihe, nr = kennung.rsplit('_', 1)
     k = json.loads((repo / f'content/ermittlung/{reihe}/{nr}.json').read_text())
     tafel = json.loads((repo / f'content/sprachen/{KURZ}/ermittlung_{reihe}.json').read_text())['texte'] if KURZ != 'de' else {}
     return {str(pruefsumme(f'{wer}: {tafel.get(t, t)}')) for lesen in (kapitelzeilen, griffzeilen) for _, wer, t in lesen(k)}

@@ -142,5 +142,13 @@
 "en/post_ravensmoor":{"zeilen.band":[594328,3918872671]},
 "en/post_schlosskeller":{"zeilen.band":[478871,2169457683]},
 "en/post_sendeschluss":{"zeilen.band":[684019,2754284237]},
-"en/post_siegel":{"zeilen.band":[596751,1239309227]}
+"en/post_siegel":{"zeilen.band":[596751,1239309227]},
+"en/wachen_abendfrieden":{"zeilen.band":[308555,2245058453]},
+"en/wachen_blue_palm":{"zeilen.band":[294852,94113964]},
+"en/wachen_gewoelbe":{"zeilen.band":[341009,673391842]},
+"en/wachen_nachtexpress":{"zeilen.band":[328319,1103170059]},
+"en/wachen_ravensmoor":{"zeilen.band":[277789,904742801]},
+"en/wachen_schlosskeller":{"zeilen.band":[255201,3076042573]},
+"en/wachen_sendeschluss":{"zeilen.band":[323514,2409955518]},
+"en/wachen_siegel":{"zeilen.band":[353107,2772861090]}
 }
