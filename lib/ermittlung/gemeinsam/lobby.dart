@@ -11,6 +11,8 @@ import '../../abend/online/nacht_seite.dart';
 import '../../abend/online/online_teile.dart' show CodeFeld, raumCodeSchoen;
 import '../../abend/online/qr_bild.dart';
 import '../../app/router.dart';
+import '../../auf_sendung/kurzkrimi.dart';
+import '../../auf_sendung/stueck.dart' show Folge, Programm;
 import '../../detektei/dienstausweis.dart' show detektivAussehen;
 import '../../geraet/wach_bleiben.dart';
 import '../../geschichte/geschichte.dart';
@@ -19,6 +21,7 @@ import '../../l10n/lookup.dart';
 import '../../meta/meta_store.dart';
 import '../../netz/relay_einstellung.dart';
 import '../../party/kopieren.dart';
+import '../../puppenhaus/tage.dart';
 import '../../stil/stil.dart';
 import '../bausteine.dart' show WahlZeile;
 import 'ablage.dart';
@@ -26,7 +29,7 @@ import 'partyspiel.dart';
 import 'runde.dart';
 import 'teile.dart';
 
-/// Was die Runde aufschlagen kann: ein Kapitel, eine Verhandlung oder ein [Partyspiel].
+/// Was die Runde aufschlagen kann: ein Kapitel, eine Verhandlung, eine Folge aus dem Funkhaus oder ein [Partyspiel].
 typedef _Ziel = ({String id, String titel, String unter, IconData icon});
 
 /// „Gemeinsam ermitteln“ (Route `/gemeinsam`): eine Runde eröffnen oder mit Code
@@ -42,7 +45,7 @@ class GemeinsamSeite extends StatefulWidget {
   final String? ziel;
 
   /// Dorthin geht es zurück, wenn man es sich anders überlegt.
-  static String woher(String? ziel) => Partyspiel.von(ziel)?.woher ?? Routes.geschichte;
+  static String woher(String? ziel) => Partyspiel.von(ziel)?.woher ?? (RundenKapitel.sendungAus(ziel) != null ? Routes.aufSendung : Routes.geschichte);
 
   @override
   State<GemeinsamSeite> createState() => _GemeinsamSeiteState();
@@ -56,6 +59,10 @@ class _GemeinsamSeiteState extends State<GemeinsamSeite> with WachBleiben {
   RundenAblage? _ablage;
   Geschichte? _geschichte;
   List<Vorladung> _vorladungen = const [];
+  List<Folge> _folgen = const [];
+
+  /// Der Kurzkrimi von heute.
+  Folge? _kurz;
   bool _verbindet = false;
   String? _fehler;
 
@@ -70,12 +77,14 @@ class _GemeinsamSeiteState extends State<GemeinsamSeite> with WachBleiben {
   void initState() {
     super.initState();
     unawaited(() async {
-      final (a, g, v) = await (RundenAblage.laden(), Geschichte.laden(), Verhandlung.vorladungen()).wait;
+      final (a, g, v, p, b) = await (RundenAblage.laden(), Geschichte.laden(), Verhandlung.vorladungen(), Programm.laden(), Kurzbuch.laden()).wait;
       if (!mounted) return;
       setState(() {
         _ablage = a;
         _geschichte = g;
         _vorladungen = v;
+        _folgen = p.folgen;
+        _kurz = b.folge(Kurzbuch.desTages(Nachtkalender.heute));
         if (_code.text.isEmpty) _code.text = raumCodeSchoen(a.code ?? '');
       });
       // Wer über eine Einladung kommt und schon einen Namen hat, klopft gleich an.
@@ -128,6 +137,7 @@ class _GemeinsamSeiteState extends State<GemeinsamSeite> with WachBleiben {
   /// weiter, sonst mit dem, was der Gastgeber allein schon gefunden hat.
   void _aufschlagen(String id) {
     if (Partyspiel.von(id) != null) return _spiel(id);
+    if (RundenKapitel.sendungAus(id) case final nr?) return _runde!.beginne(RundenKapitel.sendung(nr));
     final alt = _runde!.kapitel ?? _ablage?.zuletzt;
     if (alt != null && alt.id == id && _meta.ermittlungsStand(rundenPlatz(id)) != null) return _runde!.beginne(alt);
     final k = RundenKapitel(id: id, lauf: Ermittlungsrunde.neuerLauf(), mitgenommen: _meta.mitgenommen, merker: _meta.merker);
@@ -189,7 +199,7 @@ class _GemeinsamSeiteState extends State<GemeinsamSeite> with WachBleiben {
     );
     return NachtSeite(
       figur: Buesten([_look, for (final p in frueher.take(2)) Mitspieler.profil(p).$2], tiefe: true),
-      marke: spiel != null ? l.alibi_jeder : _geschichte?.titel,
+      marke: spiel != null ? l.alibi_jeder : (RundenKapitel.sendungAus(widget.ziel) != null ? l.send_titel : _geschichte?.titel),
       titel: spiel?.$1 ?? l.gemeinsam_titel,
       untertitel: spiel?.$2 ?? l.gemeinsam_text,
       aktionen: [
@@ -278,8 +288,10 @@ class _GemeinsamSeiteState extends State<GemeinsamSeite> with WachBleiben {
     final zuletzt = r.kapitel ?? _ablage?.zuletzt;
     final vor = zuletzt != null && _meta.ermittlungsStand(rundenPlatz(zuletzt.id)) != null ? zuletzt.id : null;
     final id = _wahl ?? vor ?? g?.naechstes(_meta)?.id ?? offen.lastOrNull?.id;
+    final gesendet = _meta.sendungen;
+    final funk = [for (final (i, f) in _folgen.indexed) if (i == 0 || gesendet.containsKey(f.id) || gesendet.containsKey(_folgen[i - 1].id)) _folge(f), if (_kurz case final f? when gesendet.isNotEmpty) _folge(f)];
     final spiele = [for (final p in Partyspiel.values) (id: p.id, titel: p.titel(l), unter: p.unter(l), icon: p.zeichen)];
-    final k = [...offen, ...saele, ...spiele].where((k) => k.id == id).firstOrNull ?? g?.kapitel.where((k) => k.id == id).map(_kapitel).firstOrNull;
+    final k = [...offen, ...saele, ...funk, ...spiele].where((k) => k.id == id).firstOrNull ?? g?.kapitel.where((k) => k.id == id).map(_kapitel).firstOrNull;
     // So viele dürfen noch anklopfen. Wer schon da ist, bleibt, auch wenn dann nur noch der Tisch passt.
     final plaetze = r.gruppe.maxLeute = RundenKapitel.plaetze(k?.id), zuViele = r.anwesend.length + 1 > plaetze;
     return NachtSeite(
@@ -317,6 +329,7 @@ class _GemeinsamSeiteState extends State<GemeinsamSeite> with WachBleiben {
             final p = Partyspiel.von(id)!;
             return MKnopf(key: ValueKey(p.knopf), text: p.hin(l), icon: p.zeichen, onPressed: () => _aufschlagen(id));
           }(),
+          final id? when RundenKapitel.sendungAus(id) != null => MKnopf(key: const ValueKey('ins-studio'), text: l.send_beginnen, icon: Icons.mic_rounded, onPressed: () => _aufschlagen(id)),
           final id? when RundenKapitel.gerichtAus(id) != null => MKnopf(text: l.gericht_betreten, icon: Icons.balance_rounded, onPressed: () => _aufschlagen(id)),
           final id => MKnopf(text: l.gemeinsam_aufschlagen, icon: Icons.auto_stories_rounded, onPressed: id == null ? null : () => _aufschlagen(id)),
         },
@@ -351,6 +364,10 @@ class _GemeinsamSeiteState extends State<GemeinsamSeite> with WachBleiben {
               const SizedBox(height: MMass.s8),
               for (final x in spiele.sublist(von, bis)) _zeile(x, x.id == id, onTap: () => _nimm(x)),
             ],
+            const SizedBox(height: MMass.s24),
+            Text(l.send_titel, style: s.marke),
+            const SizedBox(height: MMass.s8),
+            for (final x in funk) _zeile(x, x.id == id, onTap: () => _nimm(x)),
           ],
         ],
       ),
@@ -362,6 +379,12 @@ class _GemeinsamSeiteState extends State<GemeinsamSeite> with WachBleiben {
         titel: k.titel,
         unter: '${k.untertitel} ${L.of(context).geschichte_minuten(k.minuten)}',
         icon: _meta.ermittlungFertig(k.id) != null ? Icons.check_rounded : Icons.auto_stories_rounded,
+      );
+  _Ziel _folge(Folge f) => (
+        id: RundenKapitel.sendungId(f.nr),
+        titel: f.titel.text,
+        unter: f.kurz ? L.of(context).send_kurz_runde : L.of(context).send_runde_unter(f.nr),
+        icon: (f.kurz ? _meta.kurzkrimis.containsKey(Kurzbuch.tag(f.nr)) : _meta.sendungen.containsKey(f.id)) ? Icons.check_rounded : Icons.mic_rounded,
       );
   _Ziel _saal(Vorladung v) => (id: RundenKapitel.gerichtId(v.akte), titel: v.titel, unter: v.untertitel, icon: Icons.balance_rounded);
 
@@ -388,7 +411,11 @@ class _GemeinsamSeiteState extends State<GemeinsamSeite> with WachBleiben {
       GruppenPlatz.voll => (l.gemeinsam_titel, l.gemeinsam_voll),
       GruppenPlatz.drin => (l.gemeinsam_runde, k != null ? l.gemeinsam_wieder : l.gemeinsam_warte_kapitel(r.gastgeberName.isEmpty ? r.mitspieler.firstOrNull?.name ?? '' : r.gastgeberName)),
     };
-    final wohin = _geschichte?.kapitel.where((x) => x.id == k?.id).firstOrNull?.titel ?? _vorladungen.where((v) => v.akte == k?.gericht).firstOrNull?.titel ?? Partyspiel.von(k?.id)?.titel(l) ?? '';
+    final wohin = _geschichte?.kapitel.where((x) => x.id == k?.id).firstOrNull?.titel ??
+        _vorladungen.where((v) => v.akte == k?.gericht).firstOrNull?.titel ??
+        [..._folgen, ?_kurz].where((f) => RundenKapitel.sendungId(f.nr) == k?.id).firstOrNull?.titel.text ??
+        Partyspiel.von(k?.id)?.titel(l) ??
+        '';
     return NachtSeite(
       figur: Buesten([if (drin) for (final m in r.anwesend.take(1)) m.look, r.ichLook, if (drin) for (final m in r.anwesend.skip(1).take(1)) m.look], tiefe: true),
       marke: r.codeSchoen,

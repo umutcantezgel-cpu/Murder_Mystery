@@ -42,6 +42,9 @@ class Seilbahn extends Maschinenbild {
   Offset get _mast => _seil(1) + Offset(_fenster.width * 0.15, 0.6);
 
   @override
+  String klang(String teil) => teil == 'bremse' ? 'hand_bremse' : 'riegel';
+
+  @override
   Map<String, ({double laut, double tonhoehe})> dauer(MaschinenSpiel s) => s.faehrt && s.wert('bremse') > 0.1 ? {'quelle_seilrad': (laut: 0.5, tonhoehe: 0.8 + 0.25 * s.wert('bremse'))} : const {};
 
   @override

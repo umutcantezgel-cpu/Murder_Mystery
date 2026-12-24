@@ -2708,11 +2708,9 @@
   },
   {
    "id": "r_daumen",
-   "art": "reihe",
+   "art": "handgriff",
    "titel": "Fünf Daumen",
-   "text": [
-    "Mit jedem Griff wird Konrads Daumen sauberer. Wo war er zuerst, wo zuletzt?"
-   ],
+   "text": [],
    "hilfen": [
     "Öl nutzt sich ab. Am Anfang steht der Motor.",
     "Von schwarz nach hell. Das Teeglas ist das Letzte."
@@ -2720,13 +2718,39 @@
    "geloest": [
     "Pip schreibt sich die Methode auf. „Daumenkunde“, sagt er ehrfürchtig."
    ],
-   "teile": [
-    "Am Tankdeckel: pechschwarz und noch nass.",
-    "Am Laternenmast: dunkelgrau, am Rand schon blass.",
-    "Auf der Wassertonne: mittelgrau, daneben der Ring von einem Teeglas.",
-    "Auf Pips Wecker: hellgrau, fast nicht zu sehen.",
-    "Am Teeglas: nur noch ein Schatten."
-   ]
+   "szene": {
+    "titel": "Fünf Daumen",
+    "auftrag": "Mit jedem Griff wird Konrads Daumen sauberer. Wo war er zuerst, wo zuletzt?",
+    "handgriff": "bilderreihe",
+    "bild": "daumen",
+    "anfang": "Pip hat jeden Daumen auf eine Karte gebracht. Sieh dir an, wie viel Öl noch daran ist.",
+    "bilder": [
+     {
+      "id": "tank",
+      "text": "Am Tankdeckel: pechschwarz und noch nass."
+     },
+     {
+      "id": "mast",
+      "text": "Am Laternenmast: dunkelgrau, am Rand schon blass."
+     },
+     {
+      "id": "tonne",
+      "text": "Auf der Wassertonne: mittelgrau, daneben der Ring von einem Teeglas."
+     },
+     {
+      "id": "wecker",
+      "text": "Auf Pips Wecker: hellgrau, fast nicht zu sehen."
+     },
+     {
+      "id": "teeglas",
+      "text": "Am Teeglas: nur noch ein Schatten."
+     }
+    ],
+    "falsch": [
+     "Pip schüttelt den Kopf. So herum müsste Konrad unterwegs Öl nachgefüllt haben."
+    ]
+   },
+   "funde": {}
   },
   {
    "id": "l_funk",

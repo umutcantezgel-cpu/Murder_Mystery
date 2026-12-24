@@ -134,7 +134,7 @@ class AlibiSeiteState extends State<AlibiSeite> with WachBleiben {
   }
 
   void los() {
-    FocusManager.instance.primaryFocus?.unfocus();
+    MFokus.loslassen();
     final leute = [for (final p in _stuehle) (p.gast, p.name.text.trim().isEmpty ? _name(p.gast) : p.name.text.trim())], stand = context.read<MetaStore>().alibi;
     stand.merkeTisch(leute, _runden, _arten);
     Klang.instanz.spiele('vorhang', laut: 0.6);

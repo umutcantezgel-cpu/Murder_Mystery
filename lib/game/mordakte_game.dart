@@ -1875,7 +1875,7 @@ class MordakteGame extends Game with KeyboardEvents {
         final d = dist(t.x, t.y, _px, _py);
         final nah = belebt && _gruppen.inRunde(id) ? 2.0 : 4.0;
         final sitz = _scene?.sitzplatz(t.x, t.y)?.sitz;
-        var want = d < nah && _hasPos && _foto == null ? math.atan2(_py - t.y, _px - t.x) : sitz != null && !(belebt && _gruppen.inRunde(id)) ? sitz.blick : _foto == null && belebt ? _gruppen.blick(id, _time) : Gruppen.kamera;
+        var want = _spiel?.blickVon(id) ?? (d < nah && _hasPos && _foto == null ? math.atan2(_py - t.y, _px - t.x) : sitz != null && !(belebt && _gruppen.inRunde(id)) ? sitz.blick : _foto == null && belebt ? _gruppen.blick(id, _time) : Gruppen.kamera);
         // Im Sitzen dreht sich nur der Kopf, und der nicht ganz herum.
         if (sitz != null) want = sitz.blick + (_lerpAngle(sitz.blick, want, 1) - sitz.blick).clamp(-1.3, 1.3);
         t.facing = _lerpAngle(t.facing, want, math.min(1.0, dt * 4));
@@ -3029,11 +3029,13 @@ class MordakteGame extends Game with KeyboardEvents {
   /// Jubel auf dem Gruppenfoto: Jede Figur setzt etwas versetzt ein, holt nach
   /// ein paar Sprüngen Luft und strahlt in die Kamera.
   (Taetigkeit, double, double) _fotoPose(String id, SzenenFoto f, Taetigkeit jubel) {
-    if (_ruhigeZeichen) return f.jubel ? (jubel, 1, fnv32(id) % 7 * 0.13) : (Taetigkeit.zuhoeren, 1, 1);
+    final war = id == f.taeter, jubelt = f.jubel != war;
+    if (war && !jubelt) return (Taetigkeit.verschraenkt, 1, _time);
+    if (_ruhigeZeichen) return jubelt ? (jubel, 1, fnv32(id) % 7 * 0.13) : (Taetigkeit.zuhoeren, 1, 1);
     final s = fnv32('foto:$id'), lang = 5.4 + s % 5 * 0.4, t = (_time + s % 11 * 0.21) % lang, an = 3.4 + s % 3 * 0.5;
     final grad = t > an ? 0.0 : math.min(1.0, math.min(t, an - t) / 0.22);
     if (grad <= 0) return (Taetigkeit.zuhoeren, 1, 1);
-    return (f.jubel ? jubel : Taetigkeit.lachen, grad, t);
+    return (jubelt ? jubel : Taetigkeit.lachen, grad, t);
   }
 
   /// Wie weit die Kamera in der Totale ist (0 bis 1), und deren Ausschnitt.
@@ -3048,12 +3050,13 @@ class MordakteGame extends Game with KeyboardEvents {
 
   void _updateHaltungen(double dt) {
     final r = _vorfuehrung, nacht = switch (_schleichen) { final Nachtwache n => n, _ => null };
-    if (r == null && nacht == null) return;
+    final spiel = _spiel;
+    if (r == null && nacht == null && spiel == null) return;
     // Wer nachts auf seinem Posten schläft, sitzt in der Hocke.
     final schlafend = {for (final w in nacht?.waechter ?? const <Waechter>[]) if (!w.wach) w.id};
     double zu(double ist, bool soll, double tempo) => soll ? math.min(1, ist + dt * tempo) : math.max(0, ist - dt * tempo);
     for (final n in _world?.npcs ?? const <NpcView>[]) {
-      final h = r?.haltungVon(n.id) ?? (schlafend.contains(n.id) ? Koerperhaltung.geduckt : Koerperhaltung.steht), alt = _haltungen[n.id] ?? (geduckt: 0.0, liegt: 0.0);
+      final h = r?.haltungVon(n.id) ?? (schlafend.contains(n.id) || (spiel?.buecktSich(n.id) ?? false) ? Koerperhaltung.geduckt : Koerperhaltung.steht), alt = _haltungen[n.id] ?? (geduckt: 0.0, liegt: 0.0);
       _haltungen[n.id] = (geduckt: zu(alt.geduckt, h == Koerperhaltung.geduckt, 4), liegt: zu(alt.liegt, h == Koerperhaltung.liegt, 3.2));
     }
   }
@@ -3096,6 +3099,7 @@ class MordakteGame extends Game with KeyboardEvents {
   /// Straßenszene: Leute mit Tätigkeiten, und der Weg von der Karte ins Bild.
   List<Kleines> get _kleines => session is SzenenKleines ? (session as SzenenKleines).kleines : const [];
   SzenenStrasse? get _strasse => session is SzenenStrasse ? session as SzenenStrasse : null;
+  SzenenSpiel? get _spiel => session is SzenenSpiel ? session as SzenenSpiel : null;
 
   /// Seit wann (Spielzeit) jemand auf der Straße etwas Bestimmtes tut.
   final Map<String, (String, double)> _tutSeit = {};
@@ -3479,6 +3483,7 @@ class MordakteGame extends Game with KeyboardEvents {
       final (tat, grad, tz) = _fotoPose(id, f, Taetigkeit.hurra);
       return (tat, grad, tz, 0);
     }
+    if (_spiel?.spieltGerade(id) case final tut?) return _strassenTaetigkeit(id, move > 0.3 || tut.isEmpty ? null : tut) ?? (Taetigkeit.keine, 0, 0, 0);
     if (_strasse case final s?) return _strassenTaetigkeit(id, move > 0.3 && s.tutGerade(id) != 'tanz' ? null : s.tutGerade(id)) ?? (Taetigkeit.keine, 0, 0, 0);
     if (move > 0.1) return (Taetigkeit.keine, 0, 0, 0);
     final gespraech = session is SzenenGespraech ? (session as SzenenGespraech).gespraechsGeste : null;
@@ -4123,7 +4128,7 @@ class MordakteGame extends Game with KeyboardEvents {
       if (_nebelSicht(tr.x, tr.y) < 0.02 && !(zurWahl?.containsKey(n.id) ?? false)) continue;
       final deutlich = _strasse?.sichtbarkeit(n.id) ?? 1;
       if (deutlich < 0.03) continue;
-      final traegt = Last.values.asNameMap()[_strasse?.traegt(n.id)];
+      final traegt = Last.values.asNameMap()[_strasse?.traegt(n.id) ?? _spiel?.haelt(n.id)];
       final look = sus != null ? FigureLook.fromLook(sus.look) : FigureLook.fromLook(const LookDef());
       final ruhe = _ext?.ruheAnimation == true && (tr.move < 0.3 || _strasse?.tutGerade(n.id) == 'tanz') ? _time * (1.1 + (n.id.hashCode % 7) * 0.08) + n.id.hashCode % 13 : 0.0;
       final (tat, grad, tz, rede) = ruhe == 0 ? (Taetigkeit.keine, 0.0, 0.0, 0.0) : _npcTaetigkeit(n.id, tr.x, tr.y, tr.move);

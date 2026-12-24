@@ -1158,10 +1158,13 @@ class PartySitzung extends ChangeNotifier {
   /// Szenen, mit denen man die gewählte Stelle selbst absucht, statt zu würfeln;
   /// leer, wenn es dort keine gibt. Online würfelt der Raum, nicht das Gerät.
   List<Map<String, Object?>> get handszenen {
-    final z = zug, h = daten.handarbeit, stelle = z?.option ?? z?.abstecher;
-    if (online || h == null || z == null || stelle == null || z.phase != RundenZugPhase.wurf) return const [];
-    return h.szenen(stelle, (f) => spiel.ermittlung.gibtEs(f, spiel.pfad));
+    final z = zug, stelle = z?.option ?? z?.abstecher;
+    return z == null || stelle == null || z.phase != RundenZugPhase.wurf ? const [] : handszenenBei(stelle);
   }
+
+  /// Dasselbe für eine [stelle], die noch nicht fest gewählt ist.
+  List<Map<String, Object?>> handszenenBei(String stelle) =>
+      online ? const [] : daten.handarbeit?.szenen(stelle, (f) => spiel.ermittlung.gibtEs(f, spiel.pfad)) ?? const [];
 
   /// Ist der eigene Zug an der gewählten Stelle ein Gespräch und keine Suche?
   bool get selbstFragen => _istGespraech(zug?.option ?? zug?.abstecher);

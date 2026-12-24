@@ -10,6 +10,7 @@ import '../abend/online/gast_seite.dart';
 import '../abend/online/gastgeber_lobby.dart';
 import '../abend/online/online_halter.dart';
 import '../auf_sendung/auf_sendung_seite.dart';
+import '../auf_sendung/runde_seite.dart';
 import '../buero/rueckweg.dart';
 import '../buero/seite.dart';
 import '../bunterabend/seite.dart';
@@ -55,7 +56,7 @@ import '../geschichte/nachtradio.dart';
 import '../geschichte/zustellung.dart';
 import '../ermittlung/gemeinsam/lobby.dart';
 import '../ermittlung/gemeinsam/partyspiel.dart';
-import '../ermittlung/gemeinsam/runde.dart' show RundenKapitel;
+import '../ermittlung/gemeinsam/runde.dart' show Ermittlungsrunde, RundenKapitel;
 import '../ermittlung/seite.dart';
 import '../tagesfall/tagesfall_seite.dart';
 import '../ui/screens/cases_screen.dart';
@@ -140,6 +141,8 @@ abstract final class Routes {
   static const alibirundeTreffen = '/gemeinsam?ziel=${RundenKapitel.alibi}';
   static const zeitung = '/zeitung';
   static const puppenrunde = '/puppenhaus/runde';
+  static const sendungsrunde = '/auf-sendung/runde';
+  static String sendungsrundeTreffen(int nr) => '/gemeinsam?ziel=${RundenKapitel.sendungId(nr)}';
   static const puppenrundeTreffen = '/gemeinsam?ziel=${RundenKapitel.puppenhaus}';
   static const beschattungen = '/beschattungen';
   static const beschattung = '/beschattung/:id';
@@ -160,7 +163,11 @@ abstract final class Routes {
   static String gemeinsamMit(String code) => '/gemeinsam?raum=$code';
 
   /// Wohin es geht, wenn die Runde [id] aufschlägt: in ein Kapitel oder in eine Verhandlung.
-  static String rundeIn(String id) => switch (RundenKapitel.gerichtAus(id)) { final akte? => gerichtVon(akte), _ => Partyspiel.von(id)?.weg ?? ermittlungVon(id) };
+  static String rundeIn(String id) => switch (id) {
+    _ when RundenKapitel.gerichtAus(id) != null => gerichtVon(RundenKapitel.gerichtAus(id)!),
+    _ when RundenKapitel.sendungAus(id) != null => '$sendungsrunde?folge=${RundenKapitel.sendungAus(id)}',
+    _ => Partyspiel.von(id)?.weg ?? ermittlungVon(id),
+  };
   static String geschichteTeil(String id) => '/geschichte?teil=$id';
   static String geschichteRadio(int nr) => '/geschichte/radio/$nr';
   static String geschichtePost(String id) => '/geschichte/post/$id';
@@ -287,8 +294,12 @@ GoRouter buildRouter(AppState app, {String initialLocation = Routes.start, Abend
     GoRoute(path: Routes.puppenrunde, pageBuilder: (c, s) => _fade(c, s, _zurueckNach(Routes.gemeinsam, const PuppenrundeSeite()))),
     GoRoute(
       path: Routes.aufSendung,
-      pageBuilder: (c, s) => _fade(c, s, _zurueckNach(Routes.detektei, AufSendungSeite(los: s.uri.queryParameters['los'] == '1', zurueck: Routes.detektei))),
+      pageBuilder: (c, s) {
+        final q = s.uri.queryParameters;
+        return _fade(c, s, _zurueckNach(Routes.detektei, AufSendungSeite(key: ValueKey(q['fall']), los: q['los'] == '1', fall: q['fall'], von: q['von'], zurueck: Routes.detektei)));
+      },
     ),
+    GoRoute(path: Routes.sendungsrunde, pageBuilder: (c, s) => _fade(c, s, _zurueckNach(Routes.gemeinsam, SendungsrundeSeite(key: ValueKey(Ermittlungsrunde.laufend.value?.kapitel?.lauf))))),
     GoRoute(
       path: Routes.ohrenzeuge,
       pageBuilder: (c, s) {

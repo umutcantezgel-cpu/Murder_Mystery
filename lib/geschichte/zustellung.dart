@@ -235,6 +235,7 @@ class _ZustellungSeiteState extends State<ZustellungSeite> {
             stand: _staende[i],
             onStand: (w) => _staende[i] = w,
             onFertig: (_) => Navigator.of(seite).pop(true),
+            onAbgeben: () => Navigator.of(seite).pop(true),
             onZurueck: () => Navigator.of(seite).pop(false),
           ),
         ),

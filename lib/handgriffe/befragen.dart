@@ -310,7 +310,8 @@ class BefragenState extends State<Befragen> with SingleTickerProviderStateMixin 
       if (e is KeyDownEvent) widget.onZurueck();
       return KeyEventResult.handled;
     }
-    if (spiel.jetzt is Schweigen && _antwort == null && handgriffDruck.contains(e.logicalKey)) {
+    // Steht die Wahl auf einem Knopf („Überspringen“), gilt der Druck ihm.
+    if (spiel.jetzt is Schweigen && _antwort == null && (_fokus.hasPrimaryFocus || _haelt) && handgriffDruck.contains(e.logicalKey)) {
       if (e is KeyDownEvent) {
         if (_von) {
           _lasse();

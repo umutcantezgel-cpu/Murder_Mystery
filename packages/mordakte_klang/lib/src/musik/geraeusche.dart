@@ -11,6 +11,7 @@ import 'pult.dart';
 import 'szenen.dart' show gansRegung, heddaRegung, vossRegung;
 
 part 'griffe.dart';
+part 'hand.dart';
 part 'ohr.dart';
 part 'tisch.dart';
 
@@ -64,6 +65,7 @@ final Map<String, (Bus Function(int v), double)> _katalog = {
   ..._griffe,
   ..._ohr,
   ..._tisch,
+  ..._hand,
 };
 
 typedef _Moden = List<(double f, double a, double t60)>;

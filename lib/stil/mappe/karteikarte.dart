@@ -8,6 +8,7 @@ import '../kino.dart';
 import '../tokens.dart';
 import '../widgets/m_ganze_worte.dart';
 import '../widgets/m_knopf.dart';
+import '../widgets/roll_flaeche.dart';
 import 'zeichen.dart';
 
 /// Rückfrage als Tafel über der abgedunkelten Seite. Knöpfe unten rechts.
@@ -85,7 +86,7 @@ class MDialogTafel extends StatelessWidget {
             hoechstens: box.maxHeight,
             children: [
               Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: kopf),
-              child == null ? const SizedBox.shrink() : SingleChildScrollView(child: child),
+              child == null ? const SizedBox.shrink() : RollFlaeche(child: SizedBox(width: double.infinity, child: child)),
               if (aktionen.isNotEmpty)
                 Padding(
                   padding: const EdgeInsets.only(top: 22),

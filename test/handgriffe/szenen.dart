@@ -678,6 +678,45 @@ const bilderreiheSzene = <String, Object?>{
   ],
 };
 
+/// Fünf Geräusche in der Nacht, und eines davon ruft.
+const hoerfolgeSzene = <String, Object?>{
+  'handgriff': 'hoerfolge',
+  'id': 'hoerfolge',
+  'titel': 'Eine Minute im Dunkeln',
+  'auftrag': 'Leg die Geräusche in die richtige Reihenfolge.',
+  'bild': 'dunkel',
+  'falsch': ['So herum erschrickt keiner.'],
+  'bilder': [
+    {'id': 'knall', 'text': 'Ein Knall.'},
+    {'id': 'tuer', 'text': 'Eine Tür.'},
+    {'id': 'ruf', 'ruf': 'Hab ich dich!', 'wer': 'burgwart', 'text': 'Eine Stimme.'},
+    {'id': 'dosen', 'text': 'Dosen.'},
+    {'id': 'ketten', 'text': 'Ketten.'},
+  ],
+};
+
+/// Zweimal raten, fünf Karten.
+const pantomimeSzene = <String, Object?>{
+  'handgriff': 'pantomime',
+  'id': 'pantomime',
+  'titel': 'Poldi ohne Ton',
+  'auftrag': 'Errate, was Poldi zeigt.',
+  'wer': 'poldi',
+  'ende': 'Er verbeugt sich.',
+  'falsch': ['Nein.'],
+  'runden': [
+    {'id': 'tasse', 'gesten': 'trinken,ruehren,heiss', 'text': 'Er hat Durst.', 'gut': 'Eine Tasse.'},
+    {'id': 'uhr', 'gesten': 'uhr,ohr,drehen', 'text': 'Er hat es eilig.', 'gut': 'Eine Uhr.'},
+  ],
+  'karten': [
+    {'id': 'kerze', 'name': 'Kerze', 'falsch': 'Er pustet. Aber nur aus Höflichkeit.'},
+    {'id': 'tasse', 'was': 'teetasse', 'name': 'Teetasse'},
+    {'id': 'glocke', 'name': 'Glocke'},
+    {'id': 'uhr', 'was': 'armbanduhr', 'name': 'Armbanduhr'},
+    {'id': 'pinsel', 'name': 'Pinsel'},
+  ],
+};
+
 /// Vier Streifen, die an drei Kanten zusammenpassen.
 const streifenSzene = <String, Object?>{
   'handgriff': 'streifen',

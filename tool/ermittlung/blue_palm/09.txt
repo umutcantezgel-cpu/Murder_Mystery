@@ -307,24 +307,84 @@ Oben fehlen das l und das m. Unten fehlt eine Schraube. Auf Gus’ Handfläche l
 +griff schrauben raetsel=r_schild9
 # Theodora nach Hause bringen
 = Take Theodora home
-@raetsel r_schild9 art=reihe
+@raetsel r_schild9 art=handgriff
 # Theodora geht nach Hause
 = Theodora goes home
-Gus hält die Taschenlampe. In welcher Reihenfolge?
-= Gus is holding the flashlight. In what order?
-+teile
+Mach Gus’ Schild wieder ganz, bis zum letzten Buchstaben.
+= Make Gus’s sign whole again, right to the last letter.
+$ handgriff: "handwerk"
+$ bild: "neonschild"
++anfang
+Der Kasten brummt. Oben steht „Blue Pa“, rosa und unvollständig.
+= The box is humming. Up above it says “Blue Pa,” pink and incomplete.
++rat
+Wer am Strom arbeitet, macht ihn zuerst aus. Der Hebel sitzt links.
+= Anybody working on electricity turns it off first. The lever is on the left.
++rat
+Der Draht kommt unter die Klemme, dann erst die Schraube. Sonst hält sie nichts.
+= The wire goes under the terminal first, then the screw. Otherwise she has nothing to hold.
++schritt aus art=ziehen
 Den Hauptschalter auf Aus stellen
 = Turn the main switch to off
+! Das Brummen hört auf. Zum ersten Mal sieht „Blue Pa“ richtig friedlich aus.
+= The humming stops. For once, “Blue Pa” looks truly peaceful.
++schritt wasser art=wischen
 Das Meerwasser auskippen und alles trocken wischen
 = Tip out the sea water and wipe everything dry
+! Noch ein halber Liter Meer, eine Muschel und ein sehr kleiner Krebs. Der Krebs geht zu Fuß nach Hause.
+= Another pint of sea, a shell and a very small crab. The crab walks home.
+> Wer in einen Kasten voller Wasser und Strom fasst, zählt danach nicht mehr bis drei.
+= Anybody who reaches into a box full of water and electricity won’t be counting to three afterwards.
++schritt draht art=tragen
 Den losen Draht unter die leere Klemme legen
 = Put the loose wire under the empty terminal
+! Da lag er schon einmal, vor sieben Jahren. Er hat sich kaum verändert.
+= It was lying there once before, seven years ago. It has hardly changed.
+> Hier unten steht noch das Meer. Draht und Meer, das wird nie eine gute Ehe.
+= The sea is still standing in there. Wire and sea will never make a good marriage.
++schritt theodora art=tragen
+Theodora an die leere Klemme setzen
+= Set Theodora on the empty terminal
+! Achtzehn Zentimeter, verzinkt, und sie passt auf Anhieb. Gus schluckt.
+= Seven inches, galvanised, and she fits right away. Gus swallows.
+> Unter der Klemme liegt noch kein Draht. Theodora hält viel, aber nicht nichts.
+= There’s no wire under the terminal yet. Theodora can hold a lot, but she can’t hold nothing.
++schritt drehen teil=schraube art=drehen mal=4
 Theodora hineindrehen, bis der Draht hält
 = Screw Theodora in until the wire holds
+! Beim letzten Mal quietscht sie. Gus sagt, das ist Freude.
+= On the last turn she squeaks. Gus says that’s joy.
++schritt deckel art=ziehen
 Den Kasten schließen und sich etwas wünschen
 = Close the box and make a wish
+! Zu. Jetzt wünschen, ganz still, und nichts anfassen.
+= Closed. Now make a wish, very quietly, and don’t touch anything.
+> Zumachen kannst du ihn, wenn drinnen alles hält.
+= You can close it when everything inside is holding.
++schritt wunsch teil=deckel art=warten sek=4
+Sich etwas wünschen und dabei nichts anfassen
+= Make a wish and don’t touch anything
+! Gus hat beide Augen zu. Er wünscht sich etwas, das sieben Jahre Anlauf hatte.
+= Gus has both eyes shut. He is wishing for something that has had seven years to warm up.
++schritt an art=ziehen
 Den Hauptschalter auf An stellen
 = Turn the main switch to on
+! Gus hält die Luft an. Das Schild auch.
+= Gus holds his breath. So does the sign.
+> Noch nicht. Erst wenn der Kasten zu ist, darf wieder Strom hinein.
+= Not yet. No power goes back in until the box is closed.
++ruf ungeduld
+Erst wünschen. Das steht in keiner Vorschrift, aber Gus besteht darauf.
+= Wish first. It isn’t in any regulation, but Gus insists.
++ruf eidechse
+Die Eidechse wohnt hier zur Miete. Sie hat nichts angefasst.
+= The lizard rents here. It hasn’t touched a thing.
++ruf eidechse
+Sie macht ein Auge auf und wieder zu. Das heißt wohl: weiter so.
+= It opens one eye and shuts it again. That probably means: carry on.
++ruf klemme1
+Diese beiden halten seit zwölf Jahren. Lieber nicht einmal ansehen.
+= Those two have been holding for twelve years. Better not even look at them.
 ? Wer in einen Kasten voller Wasser und Strom fasst, zählt danach nicht mehr bis drei.
 = Anybody who reaches into a box full of water and electricity won’t be counting to three afterwards.
 ? Der Draht kommt unter die Klemme, dann erst die Schraube. Sonst hält sie nichts.

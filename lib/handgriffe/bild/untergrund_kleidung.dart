@@ -314,6 +314,52 @@ extension _Kleidung on Untergrund {
     }
   }
 
+  /// Ein Spieltisch von oben: Tuch in der Farbe [f], breiter Holzrand mit Einlage, in den Ecken
+  /// die Mulden für das Spielgeld.
+  void _spieltisch(Color f) {
+    _teppich(const Color(0xFF3A2226));
+    c.drawRect(alles, Paint()..color = const Color(0x59080406));
+    const holz = Color(0xFF5E3520);
+    final k = math.min(b, h), r = alles.deflate(k * 0.035), rund = k * 0.1, rand = k * 0.085;
+    s.schatten(_eck(r, rund), h: 4, staerke: 0.8);
+    c.save();
+    c.clipPath(_eck(r, rund));
+    _brett(r, holz, dichte: 1.3);
+    c.restore();
+    s.linie(_eck(r.deflate(0.4), rund), ton(holz, 0.45).withValues(alpha: 0.8), 0.7);
+    s.linie(_eck(r.deflate(rand * 0.46), rund * 0.8), const Color(0xCCD9B06A), 0.45);
+    final innen = r.deflate(rand), tuch = _eck(innen, rund * 0.55);
+    c.save();
+    c.clipPath(tuch);
+    c.drawRect(innen, Paint()..color = f);
+    // Kurzer Flor, an manchen Stellen blank gespielt.
+    for (var i = 0; i < 1500; i++) {
+      final o = Offset(z.zwischen(innen.left, innen.right), z.zwischen(innen.top, innen.bottom));
+      s.strich(o, o + Offset(z.zwischen(-0.5, 0.5), z.zwischen(0.2, 0.8)), ton(f, z.zwischen(-0.3, 0.26)).withValues(alpha: 0.5), 0.16);
+    }
+    s.hauch(innen.center, k * 0.5, const Color(0x1FFFF3D0));
+    s.hauch(Offset(innen.left + innen.width * 0.26, innen.bottom), k * 0.2, const Color(0x1AFFF3D0));
+    s.linie(tuch, const Color(0x99060A06), 2.6);
+    c.restore();
+    s.linie(tuch, ton(holz, -0.6), 0.5);
+    final mulde = k * 0.062;
+    for (final (x, y) in const <(double, double)>[(0, 0), (1, 0), (0, 1), (1, 1)]) {
+      final m = Offset(x == 0 ? innen.left + mulde * 1.5 : innen.right - mulde * 1.5, y == 0 ? innen.top + mulde * 1.5 : innen.bottom - mulde * 1.5);
+      _einlass(kreisPfad(m, mulde), ton(holz, -0.25));
+    }
+  }
+
+  /// Eine ausgedrehte Mulde im Holz: oben Schatten, unten fängt der Rand Licht.
+  void _einlass(Path p, Color f) {
+    s.koerper(p, f, h: 0, glanz: 0, tief: 0.3);
+    c.save();
+    c.clipPath(p);
+    final r = p.getBounds();
+    c.drawRect(r, Paint()..shader = _senkrecht(r, const [Color(0x99000000), Color(0x22000000), Color(0x22FFE6C0)]));
+    c.restore();
+    s.linie(p, ton(f, 0.5).withValues(alpha: 0.7), 0.35);
+  }
+
   /// Ein kleiner Tisch aus poliertem Holz, von oben: gedrechselter Rand, eingelegtes Band.
   void _tischchen(Color f) {
     _teppich(const Color(0xFF35252A));

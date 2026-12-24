@@ -55,6 +55,10 @@ class _KabinettSeiteState extends State<KabinettSeite> {
   late bool _turnier = widget.turnier;
   final _turnierSeite = GlobalKey<TurnierSeiteState>();
 
+  /// Steht der Schrank schon da? Dann bleibt er hinter dem Tisch stehen, und auf dem Rückweg malt der Browser nur neu, was
+  /// sich geändert hat.
+  bool _schrank = false;
+
   /// Zählt die Aufgaben, damit jede einen frischen Tisch bekommt.
   int _nr = 0;
   final _zufall = math.Random();
@@ -168,24 +172,44 @@ class _KabinettSeiteState extends State<KabinettSeite> {
   Widget _inhalt(BuildContext context) {
     final da = _da;
     if (da == null) return Scaffold(backgroundColor: MFarben.von(context).grund, body: const SizedBox.expand());
-    if (_turnier) return TurnierSeite(key: _turnierSeite, werkstatt: da.werkstatt, onZu: () => setState(() => _turnier = false));
+    final vorn = _vorn(da.werkstatt, da.buch);
+    if (vorn == null) _schrank = true;
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        if (_schrank)
+          Offstage(
+            offstage: vorn != null,
+            child: ExcludeFocus(
+              excluding: vorn != null,
+              child: TickerMode(enabled: vorn == null, child: _uebersicht(context, da.werkstatt, da.buch)),
+            ),
+          ),
+        ?vorn,
+      ],
+    );
+  }
+
+  /// Was vor dem Schrank liegt: das Turnier, eine Aufgabe oder eine offene Schublade.
+  Widget? _vorn(Werkstatt werkstatt, Raetselbuch buch) {
+    if (_turnier) return TurnierSeite(key: _turnierSeite, werkstatt: werkstatt, onZu: () => setState(() => _turnier = false));
     if (_karte case final k?) {
-      return Spieltisch(key: ValueKey(_nr), karte: k, werkstatt: da.werkstatt, buch: da.buch, onZu: _zu, onNochmal: () => _spiele(k), onWeiter: _danach(k));
+      return Spieltisch(key: ValueKey(_nr), karte: k, werkstatt: werkstatt, buch: buch, onZu: _zu, onNochmal: () => _spiele(k), onWeiter: _danach(k));
     }
     if (_fach case final art?) {
       return _Lade(
         key: ValueKey(art),
-        fach: da.werkstatt.fach(art),
-        samen: da.werkstatt.faecher.indexWhere((f) => f.art == art) + 3,
-        frisch: da.werkstatt.frische.contains(art),
+        fach: werkstatt.fach(art),
+        samen: werkstatt.faecher.indexWhere((f) => f.art == art) + 3,
+        frisch: werkstatt.frische.contains(art),
         karten: _offen(art),
-        buch: da.buch,
+        buch: buch,
         onKarte: _spiele,
         onFrisch: (stufe) => _frisch(art, stufe),
         onZu: () => _oeffne(null),
       );
     }
-    return _uebersicht(context, da.werkstatt, da.buch);
+    return null;
   }
 
   /// Eine Schublade braucht frische Aufgaben oder Karten aus der Geschichte.

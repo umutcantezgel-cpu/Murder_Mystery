@@ -42,6 +42,13 @@ class Aufzug extends Maschinenbild {
   String get rundenklang => 'szene_quietschen';
 
   @override
+  String klang(String teil) => switch (teil) {
+    'bremse' => 'hand_bremse',
+    'tuer' => 'gitter',
+    _ => 'riegel',
+  };
+
+  @override
   void hinten(Canvas c, Rect alles) {
     final s = Stift(c, 91), z = s.z;
     // Treppenhaus: unten Ölfarbe, oben Putz, dazwischen ein Strich.

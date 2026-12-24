@@ -6,6 +6,8 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/stil/schonung.dart';
 import 'package:mordakte/ui/als_bild.dart';
+import 'package:mordakte/ui/widgets/portrait.dart';
+import 'package:mordakte_core/mordakte_core.dart' show LookDef;
 
 void main() {
   tearDown(() => Schonung.an = false);
@@ -61,5 +63,16 @@ void main() {
     await t.pumpWidget(flaeche(const Offset(45, 0), const Color(0xFF0000FF)));
     expect(karte().gemalt, 2);
     expect(await punkt(t, 60, 20), 0x0000FFFF);
+  });
+
+  // „Der Augenzeuge“: Beim Nachbauen blieb am PC das alte Gesicht stehen, weil große Porträts eine eigene Malebene hatten.
+  testWidgets('Auch ein großes Porträt wechselt im Bild sofort sein Gesicht', (t) async {
+    Schonung.an = true;
+    Widget foto(String hut) => Center(child: AlsBild(child: Portrait(look: LookDef(hat: hut), size: 300, background: false)));
+    await t.pumpWidget(MediaQuery(data: const MediaQueryData(), child: foto('fedora')));
+    final karte = t.renderObject<RenderAlsBild>(find.byType(AlsBild));
+    expect(karte.gemalt, 1);
+    await t.pumpWidget(MediaQuery(data: const MediaQueryData(), child: foto('none')));
+    expect(karte.gemalt, 2);
   });
 }

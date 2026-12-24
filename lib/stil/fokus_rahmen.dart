@@ -120,7 +120,7 @@ class _FokusRahmenState extends State<FokusRahmen> {
     _gewaehlt = jetzt;
     _bereich = jetzt.enclosingScope;
     _frueher[jetzt] = true;
-    _mitte = jetzt.rect.center;
+    if (jetzt.rect.isFinite) _mitte = jetzt.rect.center;
     // Beim Drücken kann der Knopf schon gesperrt sein; dann gilt, was er vorher war.
     _warHaupt = MFokus.istHaupt(jetzt) || (jetzt == vorher && _warHaupt);
     _warNebensache = MFokus.nebensache(jetzt);
@@ -139,7 +139,8 @@ class _FokusRahmenState extends State<FokusRahmen> {
     // Die Szene und ganze Seiten brauchen keinen Rahmen.
     if (MFokus.inSzene(knoten)) return null;
     if (r.width > eigen.size.width * 0.9 && r.height > eigen.size.height * 0.6) return null;
-    if (r.isEmpty || !r.overlaps(Offset.zero & eigen.size)) return null;
+    // Weit aus dem Bild gerollt, hat ein Knopf einer langen Liste keinen Platz mehr.
+    if (!r.isFinite || r.isEmpty || !r.overlaps(Offset.zero & eigen.size)) return null;
     return Rect.fromLTRB(r.left.roundToDouble(), r.top.roundToDouble(), r.right.roundToDouble(), r.bottom.roundToDouble()).inflate(5);
   }
 

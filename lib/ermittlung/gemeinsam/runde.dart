@@ -83,6 +83,12 @@ class RundenKapitel {
   static const puppenhaus = 'puppenhaus', bunterabend = 'bunterabend', alibi = 'alibi', augenzeuge = 'augenzeuge', kabinett = 'kabinett';
   factory RundenKapitel.spiel(String id) => RundenKapitel(id: id, lauf: Ermittlungsrunde.neuerLauf(), mitgenommen: const {}, merker: const {});
 
+  /// Eine Folge von „Auf Sendung“, an der alle zusammen die Geräusche machen.
+  static const _funk = 'sendung:';
+  static String sendungId(int nr) => '$_funk$nr';
+  static int? sendungAus(String? id) => id != null && id.startsWith(_funk) ? int.tryParse(id.substring(_funk.length)) : null;
+  factory RundenKapitel.sendung(int nr) => RundenKapitel(id: sendungId(nr), lauf: Ermittlungsrunde.neuerLauf(), mitgenommen: const {}, merker: const {});
+
   /// So viele passen hinein.
   static int plaetze(String? id) => const {bunterabend, alibi, augenzeuge, kabinett}.contains(id) ? 8 : 4;
 
@@ -278,6 +284,10 @@ class Ermittlungsrunde extends ChangeNotifier {
 
   Json? get abgleichStand => _abgleich?.alsJson();
   bool verbundenMit(ErmittlungsStand stand) => _abgleich?.stand == stand;
+
+  /// Was im Funkhaus geschieht (`lib/auf_sendung/runde.dart`); nur für Geräte im selben Lauf.
+  void Function(String von, Json m)? beiFunk;
+  void funke(Json m) => _sende({'l': kapitel?.lauf, 'f': m});
 
   // --- Wo und was ----------------------------------------------------------------
 
@@ -517,6 +527,7 @@ class Ermittlungsrunde extends ChangeNotifier {
       _zuege!.empfange(von, z.cast<String, Object?>());
       if (neu) notifyListeners();
     }
+    if (p['f'] case final Map<Object?, Object?> f when p['l'] == kapitel?.lauf) beiFunk?.call(von, f.cast<String, Object?>());
     if (p.containsKey('wink') && p['l'] == kapitel?.lauf) beiWink?.call(von, p['wink']);
     if (p['wuerfle'] case final String e when _leitet && _frage?.id == e) _wuerfle(_frage!);
     if (p['wurf'] case {'e': final String e, 'w': final Map<Object?, Object?> w, 'o': final String o}) {
