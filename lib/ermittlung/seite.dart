@@ -84,6 +84,11 @@ class _LadenState extends State<_Laden> {
     return (await Ermittlungen.verzeichnis()).lade(widget.kapitel, mitgenommen: mitgenommen);
   }();
 
+  static Widget _kulisse(Kapitel k, Widget child) {
+    final (:akte, :bild) = titelkulisse(k);
+    return MKulisse(akte: akte, bild: bild, child: child);
+  }
+
   /// Bilder, Farben und Titelschrift: Ein Kapitel auf einer eigenen Karte (Paris, Tauwetter) gehört weiter zu seiner Akte.
   @override
   Widget build(BuildContext context) {
@@ -93,7 +98,7 @@ class _LadenState extends State<_Laden> {
       body: FutureBuilder(
         future: _geladen,
         builder: (context, snap) => switch (snap.data) {
-          final g? => AkteThema(akte: kulisseZu(g.kapitel), child: MKulisse(bild: 1 + g.kapitel.nr % 4, child: _Spiel(g, runde: widget.runde))),
+          final g? => AkteThema(akte: kulisseZu(g.kapitel), child: _kulisse(g.kapitel, _Spiel(g, runde: widget.runde))),
           // Erst dunkel wie im Kino. Nur wer wirklich wartet, liest etwas und kann zurück.
           null => Center(
             child: TweenAnimationBuilder(
@@ -1086,7 +1091,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
             sichtRand: _rand(context),
             umgebung: SzenenUmgebung(mitte: Color.lerp(f.nachtOben, f.schein, 0.1)!, rand: f.grund),
             ersteSchritte: true,
-            vorhang: MLadevorhang(akte: kulisseZu(_k), bild: 1 + _k.nr % 4, text: frei ? l.abend_laedt : null),
+            vorhang: MLadevorhang(akte: titelkulisse(_k).akte, bild: titelkulisse(_k).bild, text: frei ? l.abend_laedt : null),
           ),
           if (_gang case final g? when frei) LauschTafel(g, nameVon: (id) => _sprecher(_daten.kanonKennung[id] ?? id)?.name ?? id),
           if (frei) _kopf(context, breit: breit, ruhig: ruhig),
