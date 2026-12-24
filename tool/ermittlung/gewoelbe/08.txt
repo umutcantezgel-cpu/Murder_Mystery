@@ -232,24 +232,11 @@ Zwischen den Zeilen steht noch etwas, ganz ohne Bleistift, nur eingedrückt. „
 Er hat den zweiten auf dem ersten geschrieben. Sie gehören zusammen. Sie haben immer zusammengehört.
 = He wrote the second one right under the first. They belong together. They always did.
 
-@raetsel r_band8 art=reihe gibt=gw_ritsch
+@raetsel r_band8 art=handgriff gibt=gw_ritsch
 # Fünfzehn Minuten Kellerhals
 = Fifteen minutes by the cellar steps
 Rojda spielt dir Schnipsel vor. In welcher Reihenfolge hat ihr Mikrofon sie gehört?
 = Rojda plays you some snippets. In what order did her microphone hear them?
-+teile
-Schlurfende Schritte, ein Seufzer. Jemand leckt an einem Bleistift.
-= Shuffling footsteps, a sigh. Somebody licks a pencil.
-Der Bleistift kratzt, stößt am Rand an und hört auf, ohne zu klopfen.
-= The pencil scratches, bumps into the edge and stops without a tap.
-Ein neues Blatt. Er kratzt weiter. Am Ende klopft es einmal, laut wie ein Specht.
-= A new sheet. It goes on scratching. At the end there is one tap, as loud as a woodpecker.
-Zweimal macht Papier auf einem Nagel leise Plopp. Der Burgwart summt und geht.
-= Twice there is the soft pop of paper going onto a nail. The warden hums and leaves.
-Leichte Schritte. Ein Kichern.
-= Light footsteps. A giggle.
-Ritsch. Dann läuft jemand schnell davon.
-= Rip. Then somebody runs off quickly.
 ? Erst wird geschrieben, dann aufgespießt. Und erst dann kann jemand etwas abreißen.
 = First comes the writing, then the spiking. And only then can somebody tear something off.
 ? Ein Satz, der nicht passt, hat auf dem ersten Zettel keinen Punkt.
@@ -258,6 +245,32 @@ Ritsch. Dann läuft jemand schnell davon.
 = Shuffling, scratching without a tap, new sheet with a tap, pop, giggle, rip.
 ! Zwei Zettel, ein Klopfen. Man kann den Punkt sogar hören. Und das Kichern kennst du. Du hast es heute Abend bestimmt zwanzigmal gehört.
 = Two slips, one tap. You can even hear the full stop. And you know that giggle. You must have heard it twenty times this evening.
+$ handgriff: "hoerfolge"
+$ bild: "spur"
++anfang
+Sechs Schnipsel, und auf keinem steht eine Uhrzeit. Tippe sie an und hör hinein.
+= Six snippets, and none of them has a time on it. Tap them and listen in.
++ton schlurf
+Schlurfende Schritte, ein Seufzer. Jemand leckt an einem Bleistift.
+= Shuffling footsteps, a sigh. Somebody licks a pencil.
++ton kratzen
+Der Bleistift kratzt, stößt am Rand an und hört auf, ohne zu klopfen.
+= The pencil scratches, bumps into the edge and stops without a tap.
++ton blatt
+Ein neues Blatt. Er kratzt weiter. Am Ende klopft es einmal, laut wie ein Specht.
+= A new sheet. It goes on scratching. At the end there is one tap, as loud as a woodpecker.
++ton nagel
+Zweimal macht Papier auf einem Nagel leise Plopp. Der Burgwart summt und geht.
+= Twice there is the soft pop of paper going onto a nail. The warden hums and leaves.
++ton kichern
+Leichte Schritte. Ein Kichern.
+= Light footsteps. A giggle.
++ton ritsch
+Ritsch. Dann läuft jemand schnell davon.
+= Rip. Then somebody runs off quickly.
++daneben
+Rojda zieht die Nase kraus. So hört man die Klebestellen.
+= Rojda wrinkles her nose. Like that you can hear the joins.
 
 @raetsel r_samt8 art=handgriff
 # Wo der Taler wohnt

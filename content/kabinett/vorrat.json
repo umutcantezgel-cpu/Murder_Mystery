@@ -918,6 +918,18 @@
    "was": "foto",
    "farbe": "3F7A6C"
   },
+  "hoerfolge": {
+   "name": [
+    "Was war das?",
+    "What was that?"
+   ],
+   "text": [
+    "Erst hören, dann sortieren.",
+    "Listen first, sort later."
+   ],
+   "was": "glocke",
+   "farbe": "4A5E7D"
+  },
   "streifen": {
    "name": [
     "Papierstreifen",
@@ -1520,6 +1532,276 @@
     [
      "{A} wischt schon einmal vorsorglich.",
      "{A} is mopping, just in case."
+    ]
+   ]
+  },
+  "hoerfolge": {
+   "titel": [
+    [
+     "Eine Nacht im Treppenhaus",
+     "A night in the stairwell"
+    ],
+    [
+     "Es war nicht der Wind",
+     "It wasn’t the wind"
+    ],
+    [
+     "Ohren auf",
+     "Ears open"
+    ],
+    [
+     "Was der Hausmeister hörte",
+     "What the caretaker heard"
+    ],
+    [
+     "Zwei Minuten Lärm",
+     "Two minutes of noise"
+    ]
+   ],
+   "auftrag": [
+    "Hör gut zu und ordne danach die Geräusche.",
+    "Listen closely, then put the sounds in order."
+   ],
+   "ende": [
+    [
+     "Genau so war es. Die Nachbarin von unten bestätigt jedes Geräusch, ungefragt.",
+     "That’s exactly how it was. The neighbour downstairs confirms every sound, unasked."
+    ],
+    [
+     "Lückenlos. Fehlt nur noch jemand, der es gewesen sein will.",
+     "Not a gap in it. All that’s missing is somebody who admits to it."
+    ],
+    [
+     "Du könntest als Tonbandgerät arbeiten. Die Bezahlung ist allerdings schlecht.",
+     "You could work as a tape recorder. The pay is poor, though."
+    ],
+    [
+     "Alles an seinem Platz, sogar der Lärm.",
+     "Everything in its place, even the noise."
+    ]
+   ],
+   "hilfen": [
+    [
+     "Tippe jedes Geräusch noch einmal an. Welches hast du ganz am Anfang gehört?",
+     "Tap each sound once more. Which one did you hear right at the start?"
+    ],
+    [
+     "Erzähl dir eine kleine Geschichte dazu: Erst knallt es, dann rennt jemand. So bleibt es im Kopf.",
+     "Tell yourself a little story to go with it: first a bang, then somebody runs. That way it sticks."
+    ],
+    [
+     "Spiel es ab. Das Band läuft so weit, wie es stimmt.",
+     "Play it. The tape runs for as long as it is right."
+    ]
+   ],
+   "anfang": [
+    [
+     "Jetzt liegt alles durcheinander. Tippe an, was du noch einmal hören willst.",
+     "Now it is all jumbled up. Tap whatever you want to hear again."
+    ],
+    [
+     "So war es bestimmt nicht. Hör noch einmal hinein und räum auf.",
+     "It certainly wasn’t like that. Have another listen and tidy up."
+    ]
+   ],
+   "knall": [
+    [
+     "Es knallt. Hoffentlich nur eine Tüte.",
+     "A bang. Hopefully only a paper bag."
+    ],
+    [
+     "Ein Knall, und oben fällt jemandem das Buch aus der Hand.",
+     "A bang, and upstairs somebody drops their book."
+    ]
+   ],
+   "tuer": [
+    [
+     "Eine Tür quietscht, langsam und mit Genuss.",
+     "A door squeaks, slowly and with relish."
+    ],
+    [
+     "Die Tür. Geölt wurde sie zuletzt im vorigen Jahrhundert.",
+     "The door. It was last oiled in the previous century."
+    ]
+   ],
+   "klimpern": [
+    [
+     "Münzen fallen in eine Dose.",
+     "Coins drop into a tin."
+    ],
+    [
+     "Es klimpert. Jemand spart oder jemand plündert.",
+     "A clink. Somebody is saving, or somebody is raiding."
+    ]
+   ],
+   "dosen": [
+    [
+     "Dosen rollen über den Boden, eine kommt nicht zur Ruhe.",
+     "Tins roll across the floor, and one won’t settle down."
+    ],
+    [
+     "Das war das Regal mit den Erbsen.",
+     "That was the shelf with the peas."
+    ]
+   ],
+   "ketten": [
+    [
+     "Ketten rasseln. Es ist nur das Fahrradschloss.",
+     "Chains rattle. It’s only the bicycle lock."
+    ],
+    [
+     "Es rasselt. Ein Gespenst würde sich mehr Mühe geben.",
+     "A rattle. A ghost would make more of an effort."
+    ]
+   ],
+   "fuesse": [
+    [
+     "Viele schnelle Füße auf Stein.",
+     "Many quick feet on stone."
+    ],
+    [
+     "Jemand rennt. Und jemand rennt hinterher.",
+     "Somebody is running. And somebody is running after them."
+    ]
+   ],
+   "leuchter": [
+    [
+     "Es scheppert, als hätte ein Kerzenständer keine Lust mehr.",
+     "A clatter, as if a candlestick had had enough."
+    ],
+    [
+     "Blech auf Stein. Das gibt eine Beule.",
+     "Metal on stone. That will leave a dent."
+    ]
+   ],
+   "schluessel": [
+    [
+     "Ein Schlüsselbund klimpert. Der richtige ist wie immer der letzte.",
+     "A bunch of keys jingles. The right one is the last one, as always."
+    ],
+    [
+     "Schlüssel. Jemand darf hier hinein, oder jemand tut so.",
+     "Keys. Somebody is allowed in here, or acts like it."
+    ]
+   ],
+   "schlurf": [
+    [
+     "Pantoffeln schlurfen vorbei, ein Seufzer hinterher.",
+     "Slippers shuffle past, with a sigh in tow."
+    ],
+    [
+     "So geht nur, wer den Wecker schon einmal ausgemacht hat.",
+     "Only somebody who has already turned off the alarm once walks like that."
+    ]
+   ],
+   "kratzen": [
+    [
+     "Ein Bleistift kratzt über Papier, sehr empört.",
+     "A pencil scratches across paper, most indignantly."
+    ],
+    [
+     "Jemand schreibt eine Beschwerde. Man hört die Ausrufezeichen.",
+     "Somebody is writing a complaint. You can hear the exclamation marks."
+    ]
+   ],
+   "blatt": [
+    [
+     "Ein neues Blatt, ein paar Worte, und der Punkt sitzt.",
+     "A new sheet, a few words, and the full stop lands."
+    ],
+    [
+     "Umblättern, schreiben, klopfen. Da ist jemand fertig geworden.",
+     "Turn the page, write, tap. Somebody has just finished."
+    ]
+   ],
+   "nagel": [
+    [
+     "Zwei Zettel landen auf dem Nagel, und jemand summt dazu.",
+     "Two slips land on the nail, and somebody hums along."
+    ],
+    [
+     "Plopp und Plopp. So klingt Ordnung.",
+     "Pop and pop. That is the sound of order."
+    ]
+   ],
+   "kichern": [
+    [
+     "Jemand schleicht auf Socken und kann das Kichern nicht halten.",
+     "Somebody sneaks along in socks and can’t hold back a giggle."
+    ],
+    [
+     "Ein Kichern. Als Alibi taugt es nicht.",
+     "A giggle. It’s no good as an alibi."
+    ]
+   ],
+   "ritsch": [
+    [
+     "Ein Zettel reißt, dann laufen Socken davon.",
+     "A slip of paper tears, then socks run off."
+    ],
+    [
+     "Ritsch. Und schon ist niemand hier gewesen.",
+     "Rip. And at once nobody was ever here."
+    ]
+   ],
+   "glocke": [
+    [
+     "Die Turmuhr schlägt. Sie geht vor, sagen alle.",
+     "The tower clock strikes. It runs fast, everybody says."
+    ],
+    [
+     "Eine Glocke. Irgendwo ist es genau jetzt spät.",
+     "A bell. Somewhere it is late right now."
+    ]
+   ],
+   "hund": [
+    [
+     "Ein Hund bellt. Er war es nicht.",
+     "A dog barks. It wasn’t him."
+    ],
+    [
+     "Gebell. Der Hund hat etwas gesehen und wird nie befragt.",
+     "Barking. The dog has seen something, and nobody ever questions him."
+    ]
+   ],
+   "kuckuck": [
+    [
+     "Der Kuckuck meldet sich, wie immer ungefragt.",
+     "The cuckoo speaks up, unasked as always."
+    ],
+    [
+     "Eine Kuckucksuhr. Der Vogel hat keine Zweifel.",
+     "A cuckoo clock. The bird has no doubts."
+    ]
+   ],
+   "kauz": [
+    [
+     "Ein Kauz ruft, und niemand geht ans Fenster.",
+     "An owl calls, and nobody goes to the window."
+    ],
+    [
+     "Der Kauz. Er wohnt hier länger als alle anderen.",
+     "The owl. It has lived here longer than anybody else."
+    ]
+   ],
+   "niesen": [
+    [
+     "Jemand niest. Damit ist das Versteck verraten.",
+     "Somebody sneezes. So much for the hiding place."
+    ],
+    [
+     "Ein Niesen. Gesundheit, wer immer du bist.",
+     "A sneeze. Bless you, whoever you are."
+    ]
+   ],
+   "streichholz": [
+    [
+     "Ein Streichholz. Jetzt wird es kurz hell.",
+     "A match. It will be bright for a moment."
+    ],
+    [
+     "Ein Zischen, dann riecht es nach Kerze.",
+     "A fizz, then it smells of candles."
     ]
    ]
   },

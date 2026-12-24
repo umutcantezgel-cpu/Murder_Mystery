@@ -10941,6 +10941,37 @@ class LEn extends L {
       'Look through them once more. Everything is right.';
 
   @override
+  String get handgriff_toene_hilfe =>
+      'Tap a sound to hear it. Then drag it to its place.';
+
+  @override
+  String get handgriff_toene_vorspiel =>
+      'Listen closely. In a moment it will all be jumbled up.';
+
+  @override
+  String get handgriff_toene_abspielen => 'Play it';
+
+  @override
+  String handgriff_toene_falsch(int zahl) {
+    String _temp0 = intl.Intl.pluralLogic(
+      zahl,
+      locale: localeName,
+      other: 'The first $zahl are right. After that it stumbles.',
+      one: 'The first sound is right. After that it stumbles.',
+      zero: 'Even the first sound is wrong.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String handgriff_toene_tipp(int platz) {
+    return 'This sound comes in place $platz.';
+  }
+
+  @override
+  String get handgriff_toene_tipp_fertig => 'Everything is right. Play it.';
+
+  @override
   String get handgriff_streifen_hilfe =>
       'Slide the strips under one another. When two edges fit, you’ll hear it.';
 
