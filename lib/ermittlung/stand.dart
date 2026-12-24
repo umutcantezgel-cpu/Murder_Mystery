@@ -31,6 +31,12 @@ class ErmittlungsStand extends ChangeNotifier {
   int fehler = 0;
   int sekunden = 0;
 
+  /// Ändert sich mit jedem Schritt: zeigt, ob seit dem letzten Blick etwas geschah.
+  int get abdruck => Object.hash(_merkmale.length, _gemeinsam.length, _umgelegt.length, _hilfen.length, Object.hashAllUnordered([for (final v in _verhoer.values) (v.runde, v.gehoert.length)]));
+
+  /// Derselbe Stand noch einmal, zum Ausprobieren.
+  ErmittlungsStand doppel() => ErmittlungsStand(kapitel, gemeinsam: _gemeinsam, mitgebracht: _mitgebracht, stand: alsJson());
+
   /// Letzte Stelle des Detektivs auf der Karte.
   (double, double)? stelle;
 
@@ -389,6 +395,13 @@ class ErmittlungsStand extends ChangeNotifier {
   void hilf(Ziel z) {
     if (!mehrHilfe(z)) return;
     _hilfen[z.id] = (_hilfen[z.id] ?? 0) + 1;
+    notifyListeners();
+  }
+
+  /// Alle Hilfen gelesen und noch einmal gefragt: Dann steht der nächste Schritt da, bis das Ziel erreicht ist.
+  bool gefuehrt(Ziel z) => (_hilfen[z.id] ?? 0) > z.hilfen.length;
+  void fuehre(Ziel z) {
+    _hilfen[z.id] = z.hilfen.length + 1;
     notifyListeners();
   }
 

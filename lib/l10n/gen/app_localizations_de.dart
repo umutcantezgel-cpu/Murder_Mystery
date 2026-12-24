@@ -7572,6 +7572,46 @@ class LDe extends L {
   }
 
   @override
+  String get ermittlung_schritt => 'Zeig mir den nächsten Schritt';
+
+  @override
+  String get ermittlung_weiter_verbinden =>
+      'Im Notizbuch gehört etwas zusammen';
+
+  @override
+  String ermittlung_weiter_pruefen(String was) {
+    return 'Genau lesen: $was';
+  }
+
+  @override
+  String ermittlung_weiter_fragen(String wer) {
+    return 'Noch zu fragen: $wer';
+  }
+
+  @override
+  String ermittlung_weiter_verhoeren(String wer) {
+    return 'Zur Rede stellen: $wer';
+  }
+
+  @override
+  String ermittlung_weiter_zeigen(String wer, String was) {
+    return '$wer noch etwas zeigen: $was';
+  }
+
+  @override
+  String ermittlung_weiter_ansehen(String was) {
+    return 'Noch anzusehen: $was';
+  }
+
+  @override
+  String ermittlung_weiter_ausprobieren(String was) {
+    return 'Noch auszuprobieren: $was';
+  }
+
+  @override
+  String get ermittlung_weiter_umsehen => 'Sieh dich noch einmal um';
+
+  @override
   String ermittlung_am_rand(int da, int alle) {
     return 'Am Rand gefunden: $da von $alle';
   }

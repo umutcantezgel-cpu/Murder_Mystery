@@ -684,6 +684,10 @@ def lies(d, id_):
     aus['raetsel'] = []
     for b in d.alle('raetsel'):
         aus['raetsel'].append(raetsel(d, b, id_))
+    for b in d.alle('schluss'):
+        # Im Notizbuch lässt sich erst ab zwei Karten etwas verbinden.
+        if len(set(liste(b.id))) < 2:
+            raise Fehler(f'Zeile {b.nr}: @schluss braucht mindestens zwei Fakten')
     aus['schluesse'] = [b.nimm({'aus': liste(b.id), 'zeilen': b.zeilen()}, 'gibt') for b in d.alle('schluss')]
     aus['ziele'] = [b.nimm({'id': b.id, 'text': titel(b), 'hilfen': b.worte_text('?')}, 'wenn', 'fertig') for b in d.alle('ziel')]
     aus['dinge'] = []
@@ -889,7 +893,9 @@ def pruefe(k, orte, raeume, dinge, figuren, bleibende, ausfuehrlich):
     f += [f'Thema „{x}“ gibt es zweimal' for x in sorted(set(doppelt)) if doppelt.count(x) > 1]
     for g in k.get('gespraeche', []):
         for t in g['themen']:
-            if f'thema:{t["id"]}' not in getan:
+            # Wer es vorher versäumt hat, kann es hier nachholen: `wenn=!f_x gibt=f_x`.
+            nachgeholt = any(f'!{x}' in t.get('wenn', []) for x in t.get('gibt', []))
+            if not nachgeholt and f'thema:{t["id"]}' not in getan:
                 f.append(f'Thema „{t["id"]}“ kommt nie dran')
     for z in k.get('ziele', []):
         if not gilt(z.get('fertig'), da):

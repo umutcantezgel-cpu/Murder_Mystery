@@ -598,9 +598,9 @@ class _NotizbuchFensterState extends State<NotizbuchFenster> {
               ),
               child: Text(
                 i < voll.length ? stand.fakt(voll[i])?.titel ?? '' : l.ermittlung_leerer_platz,
-                maxLines: 3,
+                maxLines: breit ? 3 : 4,
                 overflow: TextOverflow.ellipsis,
-                style: i < voll.length ? s.text.copyWith(height: 1.2, fontSize: breit ? null : 15) : s.leise,
+                style: i < voll.length ? s.text.copyWith(height: 1.2, fontSize: breit ? null : 14) : s.leise,
               ),
             ),
           ),

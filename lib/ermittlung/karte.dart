@@ -377,15 +377,29 @@ class ErmittlungsKarte extends WeltSzene implements GefuehrteSzene, SzenenEbenen
   @override
   WahlZiele get wahlZiele => _zeichenJetzt.ziele;
 
+  /// Lampen und Möbel, die das Ziel braucht. Antippen heißt hingehen und benutzen.
+  @override
+  List<Wegzeichen> get wegzeichen => _still || schleichen != null ? const [] : _zeichenJetzt.dinge;
+
+  /// Kachel eines Möbels oder einer Tür, an der man es benutzt.
+  (int, int)? dingKachel(String id) => _dinge.entries.where((e) => e.value.id == id).firstOrNull?.key;
+
+  /// Wie es heißt und wo es steht: Vier Gaslampen unterscheidet nur ihr Zimmer.
+  String dingName(String id) {
+    final k = dingKachel(id);
+    if (k == null) return '';
+    return [_dinge[k]!.name, ?daten.kanon.graph.raumAn(k.$1 + 0.5, k.$2 + 0.5)?.anzeigename].join(', ');
+  }
+
   /// Der Renderer fragt in jedem Bild danach; neu gerechnet wird nur im nächsten Raum oder wenn etwas geschah.
-  ({Map<String, ZielArt> wahl, WahlZiele ziele})? _zeichen;
+  ({Map<String, ZielArt> wahl, WahlZiele ziele, List<Wegzeichen> dinge})? _zeichen;
   String? _zeichenRaum;
-  ({Map<String, ZielArt> wahl, WahlZiele ziele}) get _zeichenJetzt {
+  ({Map<String, ZielArt> wahl, WahlZiele ziele, List<Wegzeichen> dinge}) get _zeichenJetzt {
     final hier = raumHier;
     if (_zeichen case final z? when hier == _zeichenRaum) return z;
     _zeichenRaum = hier;
     final sicht = sichtbareRaeume(detektivX, detektivY);
-    final (:stellen, :personen) = wohin(stand, (p) => _welt.suspectById[_kennung(p)]?.name.resolve() ?? '');
+    final (:stellen, :personen, dinge: noetig) = wohin(stand, (p) => _welt.suspectById[_kennung(p)]?.name.resolve() ?? '');
     final wahl = <String, ZielArt>{}, genannt = <String>{}, nah = <String>{};
     void setze(String id, ZielArt art, Platz platz, bool istGenannt) {
       final raum = raumVon(platz);
@@ -401,8 +415,15 @@ class ErmittlungsKarte extends WeltSzene implements GefuehrteSzene, SzenenEbenen
     for (final MapEntry(key: p, value: platz) in stand.personen.entries) {
       if (stand.hatNeues(p) || personen.contains(p)) setze(_kennung(p), ZielArt.person, platz, personen.contains(p));
     }
+    final zeichen = [
+      for (final d in noetig)
+        if (dingKachel(d) case (final x, final y)?)
+          // Die Kennung ist die, unter der der Renderer das Möbel selbst kennt: Wer das Zeichen antippt, geht hin und benutzt es.
+          if (daten.kanon.graph.raumAn(x + 0.5, y + 0.5)?.id case final r? when betretbar(r)) Wegzeichen('ding:$x,$y', x + 0.5, y + 0.5, Handlungsbild.suchen, laufen: true),
+    ];
     // Nennt das Ziel nichts beim Namen, leuchtet, was im selben Raum zu tun ist.
-    return _zeichen = (wahl: wahl, ziele: (gold: genannt.isEmpty ? nah : genannt, genannt: genannt.isNotEmpty));
+    final sonst = genannt.isEmpty && zeichen.isEmpty;
+    return _zeichen = (wahl: wahl, ziele: (gold: sonst ? nah : genannt, genannt: !sonst), dinge: zeichen);
   }
 
   @override
@@ -443,7 +464,7 @@ class ErmittlungsKarte extends WeltSzene implements GefuehrteSzene, SzenenEbenen
     final moebel = {for (final p in _welt.map.props) (p.x, p.y): p};
     return {
       for (final e in g.einrichtung.values)
-        if (moebel[(e.x, e.y)] case final p? when DingOeffnung.kann(p) || _lichter.contains(p.type)) (e.x, e.y): (id: e.id, name: e.name, moebel: p),
+        if (moebel[(e.x, e.y)] case final p? when DingOeffnung.kann(p) || _lichter.contains(p.type) || stand.kapitel.dinge.containsKey(e.id)) (e.x, e.y): (id: e.id, name: e.name, moebel: p),
       for (final t in g.tueren.values)
         if (stand.kapitel.dinge.containsKey(t.id) && !_fort.contains(t.von) && !_fort.contains(t.nach))
           for (final k in t.kacheln) (k.x, k.y): (id: t.id, name: t.name, moebel: null),
@@ -457,10 +478,14 @@ class ErmittlungsKarte extends WeltSzene implements GefuehrteSzene, SzenenEbenen
 
   bool _bleibtOffen(({String id, String name, PropDef? moebel}) d) => d.moebel == null && !stand.verschlossen(d.id) && _imPlanZu(d.id);
 
+  /// Geht weder auf noch an: Man sieht es sich einmal an und weiß dann, was damit ist.
+  static bool _nurAnzusehen(PropDef? p) => p != null && !DingOeffnung.kann(p) && !_lichter.contains(p.type);
+
   DingStand? _dingStand(({String id, String name, PropDef? moebel}) d) {
     if (stand.verschlossen(d.id)) return DingStand.verschlossen;
     final anders = stand.umgelegt(d.id);
     final p = d.moebel;
+    if (_nurAnzusehen(p)) return null;
     // Eine Tür, die der Plan verschlossen zeichnet und das Kapitel aufschließt, bleibt offen: Sonst käme niemand hindurch.
     if (p == null && _imPlanZu(d.id)) return DingStand.offen;
     if (p == null) return (stand.kapitel.dinge[d.id]?.stand == 'offen') != anders ? DingStand.offen : null;
@@ -476,10 +501,12 @@ class ErmittlungsKarte extends WeltSzene implements GefuehrteSzene, SzenenEbenen
     final d = _still ? null : _dinge[(x, y)];
     if (d == null || _bleibtOffen(d)) return null;
     final s = _dingStand(d), l = oberflaeche, p = d.moebel;
+    if (_nurAnzusehen(p) && stand.weiss('ding:${d.id}')) return null;
     return (
       name: d.name,
       aktion: switch (s) {
         DingStand.verschlossen => l.ermittlung_ding_probieren,
+        _ when _nurAnzusehen(p) => l.altstadt_ansehen,
         _ when p != null && !DingOeffnung.kann(p) => s == DingStand.aus ? l.ermittlung_ding_licht_an : l.ermittlung_ding_licht_aus,
         DingStand.offen => p != null && _weich.contains(p.type) ? l.ermittlung_ding_aufraeumen : l.ermittlung_ding_schliessen,
         _ => p != null && _weich.contains(p.type) ? l.ermittlung_ding_nachsehen : l.ermittlung_ding_oeffnen,

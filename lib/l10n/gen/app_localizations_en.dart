@@ -7547,6 +7547,46 @@ class LEn extends L {
   }
 
   @override
+  String get ermittlung_schritt => 'Show me the next step';
+
+  @override
+  String get ermittlung_weiter_verbinden =>
+      'Something in the notebook belongs together';
+
+  @override
+  String ermittlung_weiter_pruefen(String was) {
+    return 'Read closely: $was';
+  }
+
+  @override
+  String ermittlung_weiter_fragen(String wer) {
+    return 'Still to ask: $wer';
+  }
+
+  @override
+  String ermittlung_weiter_verhoeren(String wer) {
+    return 'To confront: $wer';
+  }
+
+  @override
+  String ermittlung_weiter_zeigen(String wer, String was) {
+    return 'Still to show $wer: $was';
+  }
+
+  @override
+  String ermittlung_weiter_ansehen(String was) {
+    return 'Still to look at: $was';
+  }
+
+  @override
+  String ermittlung_weiter_ausprobieren(String was) {
+    return 'Still to try: $was';
+  }
+
+  @override
+  String get ermittlung_weiter_umsehen => 'Take another look around';
+
+  @override
   String ermittlung_am_rand(int da, int alle) {
     return 'Found along the way: $da of $alle';
   }
