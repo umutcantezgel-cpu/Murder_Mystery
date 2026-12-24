@@ -280,6 +280,11 @@ class BefragenState extends State<Befragen> with SingleTickerProviderStateMixin 
       return KeyEventResult.handled;
     }
     if (e is! KeyDownEvent) return KeyEventResult.ignored;
+    // Steht kein Knopf im Fokus, geht es mit der Eingabetaste einfach weiter.
+    if (_fokus.hasPrimaryFocus && (_antwort != null || spiel.fertig) && handgriffDruck.contains(e.logicalKey)) {
+      _weiter();
+      return KeyEventResult.handled;
+    }
     final n = e.logicalKey.keyId - LogicalKeyboardKey.digit1.keyId;
     if (n < 0 || n > 8 || _antwort != null) return KeyEventResult.ignored;
     switch (spiel.jetzt) {
@@ -463,16 +468,16 @@ class BefragenState extends State<Befragen> with SingleTickerProviderStateMixin 
   List<Widget> _ton(Tontreffen t) => [
     _rede(t.text),
     const SizedBox(height: MMass.s16),
-    for (final w in t.antworten)
+    for (final (i, w) in t.antworten.indexed)
       Padding(
         padding: const EdgeInsets.only(bottom: MMass.s8),
-        child: Antwortbalken(text: w.text, onTap: () => _sage(w)),
+        child: Antwortbalken(text: w.text, nummer: i + 1, onTap: () => _sage(w)),
       ),
   ];
 
   /// Erst redet sie, ein Satz nach dem anderen, damit der Blick beim Gesicht bleibt. Dann stehen alle da.
   List<Widget> _gesicht(L l, Gesichtlesen g) {
-    Widget zeile(int i, {VoidCallback? onTap}) => Antwortbalken(text: g.saetze[i].text, icon: Icons.format_quote_rounded, onTap: onTap ?? () {});
+    Widget zeile(int i, {VoidCallback? onTap}) => Antwortbalken(text: g.saetze[i].text, nummer: onTap == null ? null : i + 1, icon: Icons.format_quote_rounded, onTap: onTap ?? () {});
     return [
       Text(_bemerkung ?? (_wahl ? l.befragen_gesicht_wahl : l.befragen_gesicht), style: context.schrift.text.copyWith(color: context.farben.akzentHell)),
       const SizedBox(height: MMass.s12),

@@ -391,9 +391,12 @@ class GeraetAn extends StatelessWidget {
 /// Was du sagen kannst: ein schräger Balken mit dem ganzen Satz, auf Wunsch mit Zeichen und
 /// kleiner Zeile darüber ([haltung]).
 class Antwortbalken extends StatefulWidget {
-  const Antwortbalken({super.key, required this.text, this.haltung, this.icon, required this.onTap});
+  const Antwortbalken({super.key, required this.text, this.haltung, this.icon, this.nummer, required this.onTap});
 
   final String text;
+
+  /// Zifferntaste, mit der sich diese Antwort auch wählen lässt. Am Rechner steht sie statt des Bildchens da.
+  final int? nummer;
   final String? haltung;
   final IconData? icon;
   final VoidCallback onTap;
@@ -436,7 +439,10 @@ class _AntwortbalkenState extends State<Antwortbalken> {
             padding: const EdgeInsets.fromLTRB(16, 9, 30, 10),
             child: Row(
               children: [
-                Icon(widget.icon ?? Icons.chat_bubble_outline_rounded, size: 21, color: _nah ? f.signalAuf : f.akzent),
+                if (widget.nummer case final n? when Eingabe.tastatur && !Eingabe.pad.value)
+                  SizedBox(width: 24, child: MTaste('$n', hell: true))
+                else
+                  Icon(widget.icon ?? Icons.chat_bubble_outline_rounded, size: 21, color: _nah ? f.signalAuf : f.akzent),
                 const SizedBox(width: MMass.s12),
                 Expanded(
                   child: Column(
