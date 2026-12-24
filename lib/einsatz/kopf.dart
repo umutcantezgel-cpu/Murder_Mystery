@@ -115,10 +115,7 @@ class KopfKnopf extends StatelessWidget {
                                 ),
                               ],
                               const SizedBox(width: 10),
-                              ValueListenableBuilder<bool>(
-                                valueListenable: Eingabe.pad,
-                                builder: (context, amPad, _) => Text(amPad ? pad ?? taste! : taste!, style: s.marke.copyWith(color: an ? vorn : f.akzent, fontSize: 18)),
-                              ),
+                              MTaste(taste!, pad: pad, hell: true),
                             ],
                           ),
                         ),
