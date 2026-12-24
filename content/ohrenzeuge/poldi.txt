@@ -1,0 +1,195 @@
+kiste poldi | Der Sechziger | The Sixtieth
+unter Dieses Band hat nicht der Poldi aufgenommen. | Poldi didn't record this one.
+jahr 1960
+atmo atmo_regie 0.25
+vor Die Kiste ist nicht von mir. Die ist an meinem sechzigsten Geburtstag vor der Tür gestanden, mit einer Schleife. „Für den Poldi, zum Beschriften“, ist draufgestanden. Ich kenn die Schrift. Der Ferdl macht das F immer verkehrt. | This box isn't mine. It was standing outside my door on my sixtieth birthday, with a bow on it. “For Poldi, to be labelled,” it said. I know the handwriting. Ferdl always gets his F the wrong way round.
+schluss Beschriften Sie das bitte nicht mehr. Das weiß ich auswendig. Aber wenn einmal jemand zu Ihnen kommt, mit einer Kiste voller Bänder und ohne Zettel, dann hören Sie zu. Sie können das jetzt. | Please don't label this one. I know it by heart. But if somebody ever comes to you with a box full of tapes and no labels, then listen. You can do that now.
+tuer gang -0.95,0.45 tuer_eisen | Studiotür | Studio door
+tuer lager 0.95,0.5 tuer_quietsch | Requisite | Prop room
+ding vorhang -0.6,0.95 vorhang bild=kleider | Vorhang | Curtain
+ding klavier 0.55,0.93 regung_taste bild=klavier | Klavier | Piano
+ding tisch 0.05,0.32 regung_geschirr bild=torte | Tisch mit der Torte | Table with the cake
+ding licht -0.45,0.2 schalter bild=lampe | Lichtschalter | Light switch
+person ferdl | Ferdl | Ferdl | Zweiundzwanzig, jetzt Tonmeister. Gummisohlen, noch immer im Laufschritt. Pfeift. | Twenty-two, a sound engineer now. Rubber soles, still at a trot. Whistles.
+gang gummi 290 #d8a13a eigen=pfiff
+person nagl | Herr Nagl | Mr Nagl | Der Briefträger aus dem Schuhhaus. Ein Stiefel, ein Holzbein. | The postman from the shoe shop. One boot, one wooden leg.
+gang stiefel 700 #3f4f7a zweiter=holz eigen=schluessel
+person pokorny | Frau Pokorny | Mrs Pokorny | Die Hausbesorgerin von der Stiege. Schlappen. Seufzt über alles. | The caretaker from the staircase. Slippers. Sighs about everything.
+gang schlappen 460 #8c5f8a eigen=seufzt figur=frau
+person hruschka | Frau Hruschka | Mrs Hruschka | Der König aus dem Theater. Sporen, hinkt. Summt. | The king from the theatre. Spurs, limps. Hums.
+gang sporn 540 #a3372f eigen=summt hinkt=0.3 figur=frau
+person auguste | Auguste | Auguste | Aus dem Nachtzug. Watschelt. | From the night train. Waddles.
+gang barfuss 210 #e8dcc0 eigen=regung_gans figur=gans laut=0.75 hoehe=1.35
+person poldi | Poldi | Poldi | Links Herr, rechts Dame. Sie kennen den Gang. | Left foot gentleman, right foot lady. You know the walk.
+gang leder 560 #4d7a4a zweiter=absatz eigen=raeusper
+
+band Sie kommen | They Are Coming
+vor Studio zwei, halb sieben am Abend. Ich war angeblich um sieben bestellt, wegen einer kaputten Türklinke. Hören Sie, wer da alles hereinschleicht. | Studio two, half past six in the evening. Supposedly I was expected at seven, because of a broken door handle. Listen to all the people sneaking in.
+  ferdl da tisch
+  ferdl eigen 0.7
+  nagl leise 0.8
+  nagl kommt gang mitte
+  pokorny kommt gang klavier
+  pokorny eigen
+  hruschka kommt lager vorhang
+  ferdl macht tisch
+  still 0.5
+  auguste kommt lager mitte
+  auguste eigen
+? In welcher Reihenfolge sind sie gekommen? | In which order did they arrive?
+> nagl
+> pokorny
+> hruschka
+> auguste
+! kommt
+? Wer hat das alles ausgeheckt und war schon da? | Who cooked all this up and was already there?
+- poldi
+= ferdl
+- nagl
+tipp Sie kennen die alle. Stiefel und Holz. Schlappen. Sporen, die hinken. Und wer patscht da? | You know them all. Boot and wood. Slippers. Spurs with a limp. And who is slapping along there?
+nach Sie waren extra aus Opicina da. Mit der Gans. Mit dem Nachtzug. Der Hollerer hat nichts kontrolliert. | They had come all the way from Opicina. With the goose. On the night train. Hollerer didn't check anything.
+
+band Alle verstecken sich | Everybody Hides
+vor Der Ferdl hat „Verstecken!“ gerufen. Das Wort hat er herausgeschnitten, damit es nicht zu leicht wird. Er hat bei mir gelernt. | Ferdl shouted “Hide!” He cut the word out so it wouldn't be too easy. He learned from me.
+  ferdl da tisch
+  nagl da tisch
+  pokorny da mitte
+  hruschka da klavier
+  ferdl eigen
+  hruschka zu vorhang
+  hruschka macht vorhang
+  +0.3 pokorny geht lager
+  nagl zu klavier
+  nagl macht klavier
+  still 0.4
+  ferdl zu licht
+  ferdl macht licht
+? Wer steht hinter dem Vorhang? | Who is standing behind the curtain?
+- nagl
+- pokorny
+= hruschka
+? Wer hat sich ans Klavier gestellt und eine Taste erwischt? | Who hid by the piano and hit a key?
+= nagl
+- ferdl
+- hruschka
+? Wer ist in der Requisite? | Who is in the prop room?
+- hruschka
+= pokorny
+- nagl
+! hinter lager
+tipp Vorhang links hinten, Klavier rechts hinten, Requisite ganz rechts. | Curtain at the back left, piano at the back right, prop room far right.
+nach Ein Holzbein hinter einem Klavier. Der Nagl hat gesagt, das ist Tarnung. | A wooden leg behind a piano. Nagl said it was camouflage.
+
+band Der falsche Poldi | The Wrong Poldi
+vor Sie haben geübt. Einer hat mich gespielt, mit zwei verschiedenen Schuhen. Beinahe wäre ich selbst darauf hereingefallen. | They rehearsed. Somebody played me, in two different shoes. I almost fell for it myself.
+  hruschka da vorhang
+  pokorny da klavier
+  ferdl traegt poldi
+  ferdl kommt gang mitte
+  still 0.6
+  hruschka eigen 0.6
+  ferdl zu tisch
+  ferdl eigen
+  pokorny eigen 1.2
+  ferdl geht gang
+? Wer hat den Poldi gespielt? | Who played Poldi?
+- poldi
+= ferdl
+- nagl
+? Woran merkt man es? | How can you tell?
+- An den Schuhen | By the shoes
+= Am Tempo und am Pfeifen | By the pace and the whistling
+- Am Räuspern | By the throat clearing
+tipp Links Herr, rechts Dame, das stimmt. Aber so schnell war ich mit zwanzig nicht. | Left gentleman, right lady, that's correct. But I wasn't that fast when I was twenty.
+nach Er hat den Damenschuh in der Requisite nachmachen lassen. Meinen hat er nicht angerührt. Das rechne ich ihm an. | He had the lady's shoe copied by the prop room. He never touched mine. I give him credit for that.
+
+band Fünf halten die Luft an | Five People Hold Their Breath
+vor Sieben Uhr. Ich komme. Von da an kann ich Ihnen nichts erzählen, da hab ich nur meine eigenen Füße gehört. | Seven o'clock. Here I come. From here on I can't tell you anything, all I heard was my own feet.
+  hruschka da vorhang
+  nagl da klavier
+  pokorny da 0.6,0.5
+  auguste da tisch
+  ferdl da licht
+  still 0.5
+  poldi kommt gang mitte
+  marke stehtda
+  poldi eigen
+  still 1.4
+  auguste eigen 0.8
+  still 1.2
+  ferdl macht licht
+? Wie viele sind im Raum, als der Poldi sich räuspert? Er selbst und die Gans zählen mit. | How many are in the room when Poldi clears his throat? Count him and the goose.
+# 6
+? Wer hat sich verraten? | Who gave the game away?
+- nagl
+- ferdl
+= auguste
+? Was war das Letzte, was man hört? | What is the very last thing you hear?
+- Eine Tür | A door
+= Der Lichtschalter | The light switch
+- Ein Räuspern | A throat being cleared
+tipp Vorhang, Klavier, Schalter, Torte: Das sind die Verstecke von vorhin. Und die Frau Pokorny hat es in der Requisite nicht ausgehalten. | Curtain, piano, switch, cake: those are the hiding places from before. And Mrs Pokorny couldn't stand it in the prop room.
+nach Ich hab mir gedacht: Da atmet wer. Dann hat die Gans etwas gesagt. Und dann ist das Licht angegangen. | I thought: somebody is breathing in here. Then the goose said something. And then the light went on.
+
+band Walzer mit Holzbein | Waltz with a Wooden Leg
+vor Um neun haben wir den Tisch weggeschoben. Zwei tanzen, einer schenkt ein. Und einer hört nur zu. | At nine we pushed the table aside. Two of us are dancing, one is pouring. And one of us only listens.
+  poldi da klavier
+  ferdl kommt lager tisch
+  ferdl macht ding_korken
+  hruschka da vorhang
+  nagl da mitte
+  nagl zu -0.4,0.6
+  +0 hruschka zu 0.1,0.6
+  nagl zu 0.4,0.35
+  +0.1 hruschka zu -0.3,0.35
+  nagl eigen
+  hruschka eigen
+  poldi zu mitte
+  poldi eigen
+? Wer hat getanzt? | Who was dancing?
+- Poldi und Frau Hruschka | Poldi and Mrs Hruschka
+= Herr Nagl und Frau Hruschka | Mr Nagl and Mrs Hruschka
+- Ferdl und Herr Nagl | Ferdl and Mr Nagl
+? Wer hat die Flasche aufgemacht? | Who opened the bottle?
+- poldi
+- nagl
+= ferdl
+tipp Ein Holzbein und ein Paar Sporen, zur selben Zeit am selben Fleck. | A wooden leg and a pair of spurs, at the same time on the same spot.
+nach „Darf ich bitten, Majestät“, hat er gesagt. Drei Beine, zwei Sporen, kein einziger Fehler. | “May I have this dance, Your Majesty,” he said. Three legs, two spurs, not a single mistake.
+
+band Das letzte Stück Band | The Last Piece of Tape
+vor Das hab ich erst zu Hause gehört, um zwei in der Nacht. Zählen Sie, wer da ist. Und dann zählen Sie, wie oft gelacht wird. | I only heard this at home, at two in the morning. Count who is there. And then count the laughs.
+ohnespuren
+  ferdl da tisch
+  nagl da klavier
+  pokorny da 0.6,0.5
+  hruschka da vorhang
+  poldi da mitte
+  poldi eigen
+  still 0.8
+  klang szene_glas tisch 0.7
+  +1.1 ferdl macht eigen_kicher 0.8 0.72
+  +0.7 pokorny macht eigen_kicher 0.9 1.06
+  +0.8 nagl macht eigen_kicher 0.8 0.64
+  +0.7 hruschka macht eigen_kicher 0.9 0.98
+  still 0.5
+  +0.9 poldi macht eigen_kicher 0.8 0.68
+  still 1.5
+  schnitt
+  still 0.4
+  klang eigen_kicher 0,0.3 1.1 0.9
+  marke sie
+  still 1.6
+  poldi macht eigen_seufzt 0.8
+? Wie viele Leute sind im Studio? | How many people are in the studio?
+# 5
+? Wie oft wird gelacht? | How many laughs are there?
+# 6
+! zaehl eigen_kicher
+? Wer lacht zuletzt? | Who laughs last?
+- pokorny
+- hruschka
+= Leni | Leni
+tipp Fünf Leute, und einer mehr, der lacht. Nach dem Knacken. | Five people, and one more laugh than that. After the click.
+nach Der Ferdl hat sie wieder hineingeklebt. Er hat die Dose gefunden, natürlich hat er sie gefunden, er war Lehrbub in einem Laden, in dem immer etwas gefehlt hat. | Ferdl glued her back in. He found the tin, of course he did, he was an apprentice in a shop where something was always missing.
+nach Eine Sekunde. Die Naht ist schief, das F ist verkehrt, und es ist das schönste Band, das ich hab. | One second. The seam is crooked, the F is the wrong way round, and it is the most beautiful tape I own.

@@ -51,7 +51,7 @@ class DetekteiSeite extends StatefulWidget {
   static Future<void> vorladen() async {
     try {
       final (akten, _, _, _) = await _DetekteiSeiteState._laden();
-      final ids = ['haelfte', 'nacht', 'strasse', 'altstadt', 'buero', 'zeitung', 'puppenhaus', 'kabinett', for (final a in akten) a.id];
+      final ids = ['haelfte', 'nacht', 'strasse', 'altstadt', 'buero', 'zeitung', 'ohrenzeuge', 'puppenhaus', 'kabinett', for (final a in akten) a.id];
       void hole(String pfad) => AssetImage(pfad)
           .resolve(ImageConfiguration.empty)
           .addListener(ImageStreamListener((bild, _) => bild.dispose(), onError: (_, _) {}));
@@ -260,6 +260,21 @@ class _DetekteiSeiteState extends State<DetekteiSeite> {
     );
   }
 
+  Filmtitel _ohrenzeuge(L l, MetaStore meta) {
+    final beschriftet = meta.baender.length;
+    return Filmtitel(
+      id: 'ohrenzeuge',
+      titel: l.ohr_titel,
+      zeile: l.ohr_unter,
+      marke: l.ohr_marke,
+      spielen: () => context.go('${Routes.ohrenzeuge}?los=1'),
+      spielenText: l.ohr_beginnen,
+      ansehen: () => context.go(Routes.ohrenzeuge),
+      ansehenText: l.ohr_alle,
+      vermerk: beschriftet == 0 ? null : l.ohr_stand(beschriftet),
+    );
+  }
+
   /// Das Rätselkabinett: die Runde von heute, daneben der ganze Schrank.
   Filmtitel _kabinett(L l, MetaStore meta) {
     final stand = meta.kabinett, runden = stand.tageFertig;
@@ -283,6 +298,7 @@ class _DetekteiSeiteState extends State<DetekteiSeite> {
     if (auftraege.isNotEmpty) _altstadt(l, meta),
     if (g != null && g.kapitel.isNotEmpty) _buero(l, meta),
     _zeitung(l, meta),
+    _ohrenzeuge(l, meta),
     _puppenhaus(l, meta),
     _kabinett(l, meta),
     for (final (i, a) in akten.indexed)
@@ -316,6 +332,11 @@ class _DetekteiSeiteState extends State<DetekteiSeite> {
       final katalog = _katalog;
       final sicht = _Sicht(
         filme: filme,
+        abschnitte: {
+          if (filme.firstOrNull?.id == 'haelfte') 0: l.detektei_reihe_geschichte,
+          (filme.firstOrNull?.id == 'haelfte' ? 1 : 0): l.detektei_reihe_zwischendurch,
+          if (akten.isNotEmpty) filme.length - akten.length: l.detektei_reihe_abende,
+        },
         wahl: wahl,
         onWahl: (i) => setState(() => DetekteiSeite.zuletzt = filme[i].id),
         druck: switch (akten.where((a) => a.druckbar).firstOrNull) {
@@ -344,9 +365,10 @@ class _DetekteiSeiteState extends State<DetekteiSeite> {
 
 /// Was beide Fassungen der Startseite zeigen.
 class _Sicht {
-  const _Sicht({required this.filme, required this.wahl, required this.onWahl, this.druck, this.karten, this.neueste, this.beenden, this.fehler});
+  const _Sicht({required this.filme, required this.abschnitte, required this.wahl, required this.onWahl, this.druck, this.karten, this.neueste, this.beenden, this.fehler});
 
   final List<Filmtitel> filme;
+  final Map<int, String> abschnitte;
   final int wahl;
   final ValueChanged<int> onWahl;
 
@@ -382,7 +404,7 @@ class _Leinwand extends StatelessWidget {
     final f = MFarben.von(context);
     final rand = (g.width * 0.035).clamp(28.0, 72.0);
     final zahl = math.max(s.filme.length, 1);
-    final plakat = math.min((g.width - 2 * rand - (zahl - 1) * Plakatreihe.luecke) / zahl, g.height * 0.17).clamp(88.0, 200.0);
+    final plakat = math.min((g.width - 2 * rand - Plakatreihe.zwischenraum(zahl, s.abschnitte)) / zahl, g.height * 0.17).clamp(88.0, 200.0);
     final streifen = Plakatreihe.hoehe(plakat);
     final titel = math.min(g.width * 0.082, g.height * (g.height < 860 ? 0.12 : 0.145)).clamp(54.0, 170.0);
     // Text und Knöpfe links, das Bild rechts daneben und unter der Leiste: Helle Schrift auf dem hellen Blatt wäre nicht zu lesen.
@@ -478,7 +500,7 @@ class _Leinwand extends StatelessWidget {
                 if (s.filme.isNotEmpty)
                   Padding(
                     padding: const EdgeInsets.only(bottom: 22),
-                    child: Plakatreihe(titel: s.filme, gewaehlt: s.wahl, onWahl: s.onWahl, breite: plakat, rand: rand),
+                    child: Plakatreihe(titel: s.filme, abschnitte: s.abschnitte, gewaehlt: s.wahl, onWahl: s.onWahl, breite: plakat, rand: rand),
                   ),
               ],
             ),
@@ -624,7 +646,7 @@ class _Handzettel extends StatelessWidget {
             ),
             if (s.filme.isNotEmpty) ...[
               const SizedBox(height: MMass.s24),
-              Plakatreihe(titel: s.filme, gewaehlt: s.wahl, onWahl: s.onWahl, breite: g.width >= 600 ? 150 : 112, rand: rand),
+              Plakatreihe(titel: s.filme, abschnitte: s.abschnitte, gewaehlt: s.wahl, onWahl: s.onWahl, breite: g.width >= 600 ? 150 : 112, rand: rand),
             ],
             Align(
               alignment: Alignment.centerLeft,

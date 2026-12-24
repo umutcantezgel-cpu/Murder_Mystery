@@ -111,6 +111,21 @@ class PartyKartenSession extends WeltSzene implements GefuehrteSzene, SzenenGesp
   @override
   String? get vorgemerkteOption => sitzung.zug == null ? sitzung.vorschlag?.option : null;
 
+  /// Vor dem Losgehen zeigt die Kamera schon, wohin es geht, auch wenn man die
+  /// Möglichkeit aus der Liste gewählt hat.
+  @override
+  Offset? get kameraBlick {
+    final ziel = rueckblendeModus ? null : sitzung.karte.ziele[vorgemerkteOption];
+    if (ziel == null) return null;
+    if (ziel.person case final person?) {
+      for (final f in sitzung.karte.figuren) {
+        if (f.id == person) return Offset(f.x, f.y);
+      }
+      return null;
+    }
+    return Offset(ziel.x! + 0.5, ziel.y! + 0.5);
+  }
+
   /// Position der Figur im laufenden Randgespräch (Kachelkoordinaten).
   Offset? get _gespraechsOrt {
     final g = sitzung.gespraech;

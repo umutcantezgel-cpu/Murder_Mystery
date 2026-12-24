@@ -1,0 +1,207 @@
+kiste zug | Der Nachtzug | The Night Train
+unter Ein Koffer wandert von Abteil zu Abteil. Er atmet. | A suitcase travels from compartment to compartment. It breathes.
+jahr 1956
+atmo atmo_zug 0.4
+vor Wien Süd ab 21.05, Triest an, wann es Gott gefällt. Schlafwagen drei. Ich hab das Gerät in der Reisetasche gehabt und die Tasche im Gang. Wer schläft, versäumt das Beste. | Vienna South, departure 21:05, Trieste, arrival whenever God pleases. Sleeping car three. I had the machine in my travel bag and the bag in the corridor. Whoever sleeps misses the best part.
+schluss Der Schaffner hat es von Meidling an gewusst. Er hat gesagt, man muss nicht alles kontrollieren, was man weiß. Den Satz hab ich mir auf die Spule geschrieben. | The conductor had known since Meidling. He said you don't have to check everything you know. I wrote that sentence on the reel.
+tuer eins -0.66,0.96 tuer_schieb | Abteil eins | Compartment one
+tuer zwei 0,0.96 tuer_schieb | Abteil zwei | Compartment two
+tuer drei 0.66,0.96 tuer_schieb | Abteil drei | Compartment three
+tuer speise -0.95,0.4 tuer_pendel | Speisewagen | Dining car
+tuer ende 0.95,0.4 tuer_pendel | Zugende | End of the train
+ding fenster -0.35,0.14 ding_fenster bild=fenster | Gangfenster | Corridor window
+ding klapp 0.42,0.14 regung_stuhl bild=stuhl | Klappsitz | Folding seat
+person hollerer | Herr Hollerer | Mr Hollerer | Schaffner seit 1921. Lederschuhe, im Takt der Schienen. Die Zange klimpert am Gürtel. | Conductor since 1921. Leather shoes, in time with the rails. His punch jingles on his belt.
+gang leder 600 #38508a eigen=schluessel
+person baronin | Die Baronin | The Baroness | Abteil zwei. Absätze, langsam. Seufzt, als wäre es ihr Beruf. | Compartment two. Heels, slow. Sighs as if it were her job.
+gang absatz 640 #8c3f5e eigen=seufzt
+person pichler | Herr Pichler | Mr Pichler | Vertreter für Knöpfe. Gummisohlen, hastig, immer Kleingeld in der Tasche. | Travels in buttons. Rubber soles, hasty, always small change in his pocket.
+gang gummi 380 #b98a2e eigen=kleingeld
+person ilse | Fräulein Ilse | Miss Ilse | Geht im Schlaf. Barfuß, langsam, ganz gleichmäßig. Summt. | Walks in her sleep. Barefoot, slow, perfectly even. Hums.
+gang barfuss 820 #6f9fb8 eigen=summt figur=frau
+person dragan | Dragan | Dragan | Koch im Speisewagen. Schlappen, flott. Lutscht Zuckerl. | Cook in the dining car. Slippers, brisk. Sucks on sweets.
+gang schlappen 400 #d0683a eigen=bonbon
+person auguste | Auguste | Auguste | Reist ohne Fahrkarte. Patscht. Sagt, was sie denkt. | Travels without a ticket. Slaps along. Says what she thinks.
+gang barfuss 210 #e8dcc0 eigen=regung_gans figur=gans laut=0.75 hoehe=1.35
+
+band Wer schläft wo? | Who Sleeps Where?
+vor Einsteigen, bitte. Drei Reisende, drei Türen. Sie müssen nur hören, welche. | All aboard. Three travellers, three doors. You only have to hear which one.
+  hollerer da klapp
+  baronin kommt ende mitte
+  baronin eigen
+  baronin geht zwei
+  pichler kommt ende mitte
+  pichler eigen
+  pichler geht drei
+  hollerer eigen
+  ilse kommt ende mitte
+  ilse geht eins
+  hollerer geht speise
+? Wer schläft in Abteil eins? | Who sleeps in compartment one?
+- baronin
+- pichler
+= ilse
+! hinter eins
+? Und wer in Abteil drei? | And who sleeps in compartment three?
+- baronin
+= pichler
+- ilse
+! hinter drei
+tipp Links, Mitte, rechts. Mit einem Ohr allein geht es leichter: Was nur links zu hören ist, ist Abteil eins. | Left, middle, right. It is easier with one ear: whatever you only hear on the left is compartment one.
+nach Die Baronin war keine Baronin. Sie hat Berger geheißen und in der Volksschule gekocht. Aber geseufzt hat sie wie ein ganzes Schloss. | The Baroness wasn't a baroness. Her name was Berger, and she cooked at a primary school. But she sighed like an entire castle.
+
+band Der Koffer | The Suitcase
+vor Kurz vor dem Semmering stellt jemand einen Koffer in den Gang. Und jemand anderer nimmt ihn mit. | Just before the Semmering somebody puts a suitcase in the corridor. And somebody else takes it.
+  baronin leise 0.8
+  baronin kommt zwei klapp
+  baronin macht ding_koffer
+  baronin eigen
+  baronin geht zwei
+  still 0.8
+  pichler kommt drei klapp
+  pichler eigen
+  pichler macht ding_koffer 0.8
+  pichler geht drei
+  still 0.6
+  dragan kommt speise mitte
+  dragan eigen
+  dragan geht speise
+? Wer hat den Koffer hingestellt? | Who put the suitcase down?
+= baronin
+- pichler
+- dragan
+? In welchem Abteil ist der Koffer jetzt? | Which compartment is the suitcase in now?
+- eins
+- zwei
+= drei
+? Wer hat den Koffer gar nicht angefasst? | Who never touched the suitcase?
+- baronin
+- pichler
+= dragan
+tipp Zweimal rumpelt der Koffer. Wer steht jedes Mal daneben, und wohin geht er danach? | The suitcase thumps twice. Who is standing next to it each time, and where do they go afterwards?
+nach Der Pichler hat gedacht, es sind Knöpfe drin. Bei Knöpfen verliert er den Verstand. Er hat ihn aufgemacht und ganz schnell wieder zu. | Pichler thought there were buttons inside. Buttons make him lose his mind. He opened it and closed it again very quickly.
+
+band Barfuß durch Kärnten | Barefoot Through Carinthia
+vor Drei Uhr früh. Eine geht im Schlaf. Sie trägt etwas und weiß es nicht. | Three in the morning. Somebody is walking in her sleep. She is carrying something and doesn't know it.
+  pichler leise 0.8
+  pichler kommt drei klapp
+  pichler macht ding_koffer 0.7
+  pichler geht drei
+  still 0.8
+  ilse kommt eins fenster
+  ilse eigen
+  ilse zu klapp
+  ilse macht ding_koffer 0.7
+  ilse eigen
+  ilse geht zwei
+  still 1
+  baronin kommt zwei mitte
+  baronin eigen 1.2
+? Aus welchem Abteil ist die Schlafwandlerin gekommen? | Which compartment did the sleepwalker come from?
+= eins
+- zwei
+- drei
+? Bei wem steht der Koffer am Ende? | Whose compartment does the suitcase end up in?
+- Beim Pichler | Pichler's
+= Bei der Baronin | The Baroness's
+- Bei der Ilse | Ilse's
+tipp Barfuß, langsam und so gleichmäßig wie ein Metronom: So geht nur jemand, der träumt. | Barefoot, slow and as even as a metronome: only somebody dreaming walks like that.
+nach Sie hat ihn genau dorthin zurückgetragen, wo er hergekommen ist. Im Schlaf. Wach hätte sie sich nicht getraut. | She carried it back to exactly where it had come from. In her sleep. Awake she wouldn't have dared.
+
+band Etwas atmet | Something Is Breathing
+vor Vor Villach hat der Koffer etwas gesagt. Und dann haben alle auf einmal gehustet, geseufzt und geklimpert. Zählen Sie, was übrig bleibt. | Before Villach the suitcase said something. And then everyone coughed, sighed and jingled at once. Count what is left.
+  baronin da mitte
+  pichler da klapp
+  baronin macht ding_koffer 0.6
+  klang regung_gans mitte 0.7
+  +0.3 baronin eigen 1.2
+  hollerer kommt speise fenster
+  klang regung_gans mitte 0.7
+  +0.2 pichler eigen 1.3
+  +0.4 baronin eigen 1.2
+  hollerer eigen
+  still 0.7
+  klang regung_gans mitte 0.8
+  still 0.8
+  hollerer geht speise
+? Wie oft hat der Koffer etwas gesagt? | How many times did the suitcase say something?
+# 3
+! zaehl regung_gans
+? Wer ist gekommen, um nachzusehen? | Who came to check?
+- dragan
+= hollerer
+- ilse
+? Wie oft hat ihn jemand übertönt? | How many times did somebody drown it out?
+- Gar nicht | Never
+- Einmal | Once
+= Zweimal | Twice
+- Jedes Mal | Every time
+tipp Drehen Sie das Tempo auf die Hälfte. Seufzen und Schnattern liegen dicht übereinander. | Turn the speed down to half. The sighing and the cackling lie right on top of each other.
+nach Eine Gans. Sie war für den Martinitag bestimmt, fürs Rohr. Die Frau Berger hat sie zwei Wochen gefüttert, und dann hat sie ihr einen Namen gegeben. Das war der Fehler. Jetzt waren sie auf der Flucht. | A goose. She was meant for St Martin's Day, for the oven. Mrs Berger had fed her for two weeks, and then she gave her a name. That was the mistake. Now they were on the run.
+
+band Auguste geht spazieren | Auguste Takes a Walk
+vor Jemand hat den Koffer nicht richtig zugemacht. Und der Koch ist munter geworden. | Somebody didn't close the suitcase properly. And the cook woke up.
+  auguste da klapp
+  auguste zu fenster
+  auguste eigen
+  dragan kommt speise mitte
+  dragan eigen
+  auguste zu 0.7,0.4
+  marke riss
+  schnitt
+  still 0.8
+  pichler kommt drei mitte
+  dragan geht speise
+  +0.8 pichler eigen
+  pichler geht drei
+  +0.3 auguste geht drei
+  still 0.8
+  klang regung_gans drei 0.35
+? In welches Abteil ist die Gans verschwunden? | Which compartment did the goose vanish into?
+- eins
+- zwei
+= drei
+? Wer hat sie mitgenommen? | Who took her along?
+= pichler
+- dragan
+- baronin
+? Auch hier ist geklebt. Zeigen Sie mir die Stelle. | This one is spliced too. Show me the spot.
+@ schnitt 1500
+tipp Kleine nasse Schritte, sehr schnell. Am Ende gehen zwei zugleich durch dieselbe Tür. | Small wet steps, very fast. At the end two of them go through the same door at the same time.
+nach Der Dragan hat eine Gans gesehen, eine Gans, um halb fünf, in seinem Gang. Er hat ein Zuckerl hingelegt und ist schlafen gegangen. | Dragan saw a goose, a goose, at half past four, in his corridor. He put down a sweet and went to bed.
+nach Und bevor Sie fragen: Der Zug hat geruckt. Davon reißt ein Band. | And before you ask: the train jolted. That tears a tape.
+
+band Die Fahrkarten, bitte | Tickets, Please
+vor Tarvis, sechs Uhr früh. Der Schaffner kommt. Drei Türen, drei Fahrkarten. Zählen Sie, wie oft er stempelt. | Tarvisio, six in the morning. The conductor is coming. Three doors, three tickets. Count how often he stamps.
+  hollerer kommt speise mitte
+  hollerer eigen
+  ilse kommt eins fenster
+  hollerer macht stempel
+  baronin kommt zwei mitte
+  baronin eigen
+  hollerer macht stempel
+  pichler kommt drei klapp
+  pichler eigen
+  hollerer macht stempel
+  still 0.6
+  auguste kommt zwei klapp
+  auguste eigen
+  still 1.6
+  hollerer macht stempel
+  still 0.6
+  hollerer eigen
+  hollerer geht ende
+? Wie oft hat er gestempelt? | How many times did he stamp?
+# 4
+! zaehl stempel
+? Für wen war der letzte Stempel? | Who was the last stamp for?
+- ilse
+- pichler
+= auguste
+- baronin
+? Aus welchem Abteil ist die Gans gekommen? | Which compartment did the goose come out of?
+- eins
+= zwei
+- drei
+tipp Drei Reisende, drei Stempel. Und dann ist es lange still, und er stempelt noch einmal. | Three travellers, three stamps. Then it is quiet for a long time, and he stamps once more.
+nach „Kind unter vier Jahren“, hat er auf die Karte geschrieben. „In Begleitung.“ In Triest sind sie zu fünft ausgestiegen. Die Auguste hat noch elf Jahre gelebt, in einem Garten in Opicina, und jeden Schaffner gebissen außer einen. | “Child under four,” he wrote on the ticket. “Accompanied.” In Trieste five of them got off. Auguste lived for another eleven years, in a garden in Opicina, and bit every conductor except one.

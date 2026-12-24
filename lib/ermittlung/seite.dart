@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
-import 'package:mordakte_core/mordakte_core.dart' hide Fakt;
+import 'package:mordakte_core/mordakte_core.dart' hide Fakt, Ziel;
 import 'package:provider/provider.dart';
 
 import '../app/router.dart';
@@ -48,6 +48,7 @@ import 'rueckblick.dart';
 import 'siegel.dart';
 import 'stand.dart';
 import 'verhoer.dart';
+import 'weiter.dart';
 import 'wand.dart';
 
 /// Ein langes Ermittlungskapitel (Route `/ermittlung/<akte>/<nr>`).
@@ -274,7 +275,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
           titel: _k.titel,
           bilder: bilder,
           kulisse: kulisseZu(_k),
-          ziel: _stand.ziele.where((z) => !_stand.erreicht(z)).firstOrNull?.text,
+          ziel: _zielJetzt?.text,
           ich: _ich,
           onFertig: danach,
         ));
@@ -969,7 +970,18 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
 
   final _wandMerk = WandMerk();
   final _zielMerk = ZielMerk();
-  void _ziele() => _oeffne(() => ZieleFenster(stand: _stand, merk: _zielMerk, onZu: _zu, onNotizbuch: _notizbuch, onRueckblick: _stand.notizbuch.length < 3 ? null : () => _rueckblick(danach: _ziele, vonSelbst: false)));
+  /// Das Ziel oben; steht gerade keines im Drehbuch, der nächste Schritt.
+  Ziel? get _zielJetzt {
+    if (_stand.berichtOffen || _stand.zuEnde || _stand.offeneWahl != null) return null;
+    final offen = _stand.ziele.where((z) => !_stand.erreicht(z)).firstOrNull;
+    // Solange noch erzählt wird, kommt das nächste Ziel vielleicht von selbst.
+    return offen ?? (_stand.anstehend != null ? null : schrittZiel(L.of(context), _stand, _wieHeisst));
+  }
+
+  /// Name einer Person oder, unter `ding:…`, eines Möbels mit seinem Zimmer.
+  String _wieHeisst(String id) => id.startsWith('ding:') ? _karte.dingName(id.substring(5)) : _sprecher(id)?.name ?? '';
+
+  void _ziele() => _oeffne(() => ZieleFenster(stand: _stand, name: _wieHeisst, merk: _zielMerk, onZu: _zu, onNotizbuch: _notizbuch, onRueckblick: _stand.notizbuch.length < 3 ? null : () => _rueckblick(danach: _ziele, vonSelbst: false)));
   void _bericht() => _oeffne(tut: 'bericht', () => BerichtFenster(stand: _stand, onZu: _zu, onRichtig: _zu));
 
   void _orte() => _oeffne(() {
@@ -1177,7 +1189,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
   Widget _kopf(BuildContext context, {required bool breit, required bool ruhig}) {
     final l = L.of(context);
     final f = MFarben.von(context);
-    final ziel = _stand.ziele.where((z) => !_stand.erreicht(z)).firstOrNull;
+    final ziel = _zielJetzt;
     final r = _runde;
     return Align(
       alignment: Alignment.topCenter,
@@ -1204,7 +1216,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
                             : ConstrainedBox(
                                 constraints: const BoxConstraints(maxWidth: 560),
                                 child: ZielZettel(
-                                  ziel: _stand.berichtOffen ? null : ziel,
+                                  ziel: ziel,
                                   stand: _stand,
                                   merk: _zielMerk,
                                   onTap: _ziele,

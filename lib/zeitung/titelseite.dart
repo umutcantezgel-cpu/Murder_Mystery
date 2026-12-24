@@ -713,7 +713,7 @@ class _Gittervorschau extends CustomPainter {
   bool shouldRepaint(_Gittervorschau alt) => alt.k != k || alt.buchstaben != buchstaben || alt.geloest != geloest;
 }
 
-/// Gutscheine zum Einlösen: Fall, Nacht und Runde des Tages.
+/// Gutscheine zum Einlösen: Fall, Nacht, Runde und Band des Tages.
 class _Gutscheine extends StatelessWidget {
   const _Gutscheine({required this.breit});
   final bool breit;
@@ -725,6 +725,7 @@ class _Gutscheine extends StatelessWidget {
       (l.tagesfall_titel, l.zeitung_schein_fall, Icons.gavel_rounded, m.tagesfall(Tagesfall.kennung(h)) != null, '${Routes.tagesfall}?aus=zeitung'),
       (l.phaus_tag_titel, l.zeitung_schein_nacht, Icons.cottage_rounded, m.naechte.containsKey(Nachtkalender.kennung(h)), '${Routes.puppenhaus}?tag=heute&aus=zeitung'),
       (l.kab_tag_titel, l.zeitung_schein_runde, Icons.extension_rounded, m.kabinett.tagFertig(Nachtkalender.schreibe(h)), '${Routes.kabinett}?tag=heute&aus=zeitung'),
+      (l.ohr_tag, l.zeitung_schein_band, Icons.hearing_rounded, m.baender.containsKey(Nachtkalender.kennung(h)), '${Routes.ohrenzeuge}?tag=heute&aus=zeitung'),
     ];
     return _Kasten(
       titel: l.zeitung_scheine,

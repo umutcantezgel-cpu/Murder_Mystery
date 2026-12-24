@@ -281,6 +281,7 @@
   "abendfrieden": {"w_wart": ["michael", -2], "w_igel": ["fantine", 0.5], "w_jung": ["charles", 3], "w_giesser": ["george", -1.5]},
   "siegel": {"w_waechter": ["michael", -3.5], "w_prof": ["george", -2], "w_koch": ["charles", -0.5], "w_reporterin": ["mary", 0]}
  },
+ "ohrenzeuge": {"poldi": ["michael", -2, "nah"]},
  "post": {
   "aufgabe": [["charles", 1.5, "nah"], ["jane", -2, "nah"], ["michael", 2, "nah"], ["vera", -2, "nah"], ["paul", 2.5, "nah"], ["eve", -1.5, "nah"], ["george", 1, "nah"]],
   "schluckauf": [["fantine", 0], ["paul", 0]],

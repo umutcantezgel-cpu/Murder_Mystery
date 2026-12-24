@@ -5546,15 +5546,18 @@
      },
      {
       "text": "Er liest es noch einmal. Dann dreht er die Karte um, sieht das Bild an und dreht sie wieder zurück.",
-      "knopf": "Winken"
+      "knopf": "Winken",
+      "klang": "szene_kartezittert"
      },
      {
       "text": "Eine Flocke fällt auf die Karte. Er pustet sie weg, sehr vorsichtig, wie von etwas, das schläft.",
-      "knopf": "„Haben Sie es?“ fragen"
+      "knopf": "„Haben Sie es?“ fragen",
+      "klang": "szene_flockefort"
      },
      {
       "text": "Er wischt sich mit dem Hemdsärmel übers Gesicht. Erst links. Dann beide Seiten.",
-      "knopf": "Husten"
+      "knopf": "Husten",
+      "klang": "szene_schniefen"
      },
      {
       "text": "Er beugt sich über die Reling. Zum ersten Mal sieht er herunter. Er sieht eine kleine orange Weste.",

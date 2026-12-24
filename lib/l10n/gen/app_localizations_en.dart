@@ -1926,7 +1926,7 @@ class LEn extends L {
 
   @override
   String get party_zug_pech_szene =>
-      'The trail goes cold for a moment. The source stays the same. Luck in bad luck: a token!';
+      'This attempt fails. The trail is still there, and you get a token as a consolation.';
 
   @override
   String get party_zug_nochmal => 'Second try · 3 night minutes';
@@ -1946,7 +1946,7 @@ class LEn extends L {
 
   @override
   String get party_zug_wahl_bindung =>
-      'If the roll goes wrong, you try again in the same spot.';
+      'If the roll goes wrong, you try again here.';
 
   @override
   String get logo_stamp => 'Unsolved';
@@ -2222,6 +2222,15 @@ class LEn extends L {
 
   @override
   String get detektei_ton_abenteuer => 'Adventure';
+
+  @override
+  String get detektei_reihe_geschichte => 'The story';
+
+  @override
+  String get detektei_reihe_zwischendurch => 'Side jobs and puzzles';
+
+  @override
+  String get detektei_reihe_abende => 'Mystery nights, solo or together';
 
   @override
   String get detektei_sammlung => 'Collection';
@@ -6831,6 +6840,10 @@ class LEn extends L {
       'That one is still loose. Another pin is binding.';
 
   @override
+  String get handgriff_dietrich_klemmt =>
+      'This one is binding. Keep pushing until it clicks.';
+
+  @override
   String get handgriff_dietrich_klick => 'Click. Let go now.';
 
   @override
@@ -7541,6 +7554,46 @@ class LEn extends L {
     );
     return '$_temp0';
   }
+
+  @override
+  String get ermittlung_schritt => 'Show me the next step';
+
+  @override
+  String get ermittlung_weiter_verbinden =>
+      'Something in the notebook belongs together';
+
+  @override
+  String ermittlung_weiter_pruefen(String was) {
+    return 'Read closely: $was';
+  }
+
+  @override
+  String ermittlung_weiter_fragen(String wer) {
+    return 'Still to ask: $wer';
+  }
+
+  @override
+  String ermittlung_weiter_verhoeren(String wer) {
+    return 'To confront: $wer';
+  }
+
+  @override
+  String ermittlung_weiter_zeigen(String wer, String was) {
+    return 'Still to show $wer: $was';
+  }
+
+  @override
+  String ermittlung_weiter_ansehen(String was) {
+    return 'Still to look at: $was';
+  }
+
+  @override
+  String ermittlung_weiter_ausprobieren(String was) {
+    return 'Still to try: $was';
+  }
+
+  @override
+  String get ermittlung_weiter_umsehen => 'Take another look around';
 
   @override
   String ermittlung_am_rand(int da, int alle) {
@@ -10487,6 +10540,104 @@ class LEn extends L {
   }
 
   @override
+  String get handgriff_kerze_hilfe =>
+      'Take the match and draw it quickly across the box.';
+
+  @override
+  String get handgriff_kerze_holz =>
+      'Now over to a sparkler. Hold the flame to it until it catches.';
+
+  @override
+  String get handgriff_kerze_weiter =>
+      'Take a burning sparkler and hold it to the one next to it.';
+
+  @override
+  String get handgriff_kerze_weit =>
+      'Nobody next to them has a light yet. Start with the neighbours.';
+
+  @override
+  String get handgriff_kerze_wind => 'A gust. Wait until it has passed.';
+
+  @override
+  String handgriff_kerze_stand(int n, int alle) {
+    return '$n of $alle';
+  }
+
+  @override
+  String get handgriff_takt_hilfe =>
+      'Knock on the table when the ring reaches the bell. Once every second.';
+
+  @override
+  String get handgriff_takt_frueh => 'A little too early. Listen to the clock.';
+
+  @override
+  String get handgriff_takt_spaet => 'A little too late. Listen to the clock.';
+
+  @override
+  String get handgriff_takt_tipp =>
+      'The next tick will take care of itself. After that it is your turn again.';
+
+  @override
+  String handgriff_takt_stand(int n, int alle) {
+    return '$n of $alle';
+  }
+
+  @override
+  String get handgriff_schleifen_hilfe =>
+      'Press the pedal a few times until the stone is turning.';
+
+  @override
+  String get handgriff_schleifen_schere =>
+      'Now press the scissors onto the stone and draw them across it lengthwise.';
+
+  @override
+  String get handgriff_schleifen_langsam =>
+      'The stone is getting tired. Press the pedal again.';
+
+  @override
+  String get handgriff_schleifen_tipp =>
+      'Wherever it flashes, they are still sharp.';
+
+  @override
+  String get handgriff_vermittlung_hilfe =>
+      'Tap a lamp that is blinking and listen in.';
+
+  @override
+  String get handgriff_vermittlung_stecken =>
+      'Now take the cord and plug it into the right socket below.';
+
+  @override
+  String get handgriff_vermittlung_kurbel =>
+      'Turn the crank, always clockwise.';
+
+  @override
+  String get handgriff_schere_hilfe =>
+      'Pick up the scissors, set them down at the start and guide them slowly along the line.';
+
+  @override
+  String get handgriff_schere_schnell => 'Slowly. Nothing is supposed to tear.';
+
+  @override
+  String get handgriff_schere_daneben =>
+      'Stay on the edge. All we are doing is opening.';
+
+  @override
+  String get handgriff_schere_tipp =>
+      'Just a little at a time, then a little more.';
+
+  @override
+  String get handgriff_birne_hilfe =>
+      'Take hold of a bulb and turn it anticlockwise.';
+
+  @override
+  String get handgriff_birne_tipp =>
+      'Anticlockwise. Tapping works too, a few times in a row.';
+
+  @override
+  String get handgriff_birne_falsch =>
+      'The other way round. You are only screwing it in tighter.';
+
+  @override
   String get handgriff_schraffur_hilfe =>
       'Rub the pencil across the sheet. The grooves stay white.';
 
@@ -10860,6 +11011,9 @@ class LEn extends L {
 
   @override
   String get party_solo_karte_ja => 'Yes, I’ll do that';
+
+  @override
+  String get party_solo_nach_pech => 'What happens next?';
 
   @override
   String get party_solo_dank =>
@@ -11323,6 +11477,220 @@ class LEn extends L {
 
   @override
   String get buero_boden_snow => 'Snow';
+
+  @override
+  String get abzeichen_ohren => 'A Keen Ear';
+
+  @override
+  String get abzeichen_ohren_text => 'Label ten tapes in Earwitness.';
+
+  @override
+  String get abzeichen_goldohr => 'Golden Ear';
+
+  @override
+  String get abzeichen_goldohr_text =>
+      'Label ten tapes without rings and without a mistake.';
+
+  @override
+  String get abzeichen_zettel => 'Everything Labelled';
+
+  @override
+  String get abzeichen_zettel_text =>
+      'Label every tape in Poldi’s eight boxes.';
+
+  @override
+  String get ohr_titel => 'Earwitness';
+
+  @override
+  String get ohr_unter => 'You see nothing. You hear everything.';
+
+  @override
+  String get ohr_marke => 'Eight boxes of tape';
+
+  @override
+  String get ohr_beginnen => 'Thread a tape';
+
+  @override
+  String get ohr_alle => 'All boxes';
+
+  @override
+  String get ohr_vorwort =>
+      'Poldi Navratil, sound effects artist from Vienna, left behind eight boxes full of tapes. None of them says who can be heard on it. Put on your headphones, recognise people by the way they walk, and write the labels he never wrote.';
+
+  @override
+  String get ohr_los => 'Play';
+
+  @override
+  String get ohr_halt => 'Stop';
+
+  @override
+  String get ohr_zurueck => 'Back five seconds';
+
+  @override
+  String get ohr_anfang => 'To the beginning';
+
+  @override
+  String get ohr_tempo => 'Speed';
+
+  @override
+  String get ohr_links => 'Left ear only';
+
+  @override
+  String get ohr_rechts => 'Right ear only';
+
+  @override
+  String get ohr_beide => 'Both ears';
+
+  @override
+  String get ohr_regal => 'Poldi\'s shoe rack';
+
+  @override
+  String get ohr_regal_text =>
+      'Tap a pair of shoes: they take a few steps. Then tap the trail they belong to.';
+
+  @override
+  String ohr_hand(String name) {
+    return '$name in your hand. Which trail?';
+  }
+
+  @override
+  String get ohr_wer => 'Who is walking here?';
+
+  @override
+  String ohr_spur(int nr) {
+    return 'Trail $nr';
+  }
+
+  @override
+  String get ohr_spur_leer => 'still empty';
+
+  @override
+  String get ohr_pruefen => 'Check the label';
+
+  @override
+  String get ohr_fehlt => 'There is still a gap on the label.';
+
+  @override
+  String ohr_falsch(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n entries are wrong.',
+      one: 'One entry is wrong.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ohr_welche => 'Which? (one star)';
+
+  @override
+  String get ohr_nochmal => 'Hear it again';
+
+  @override
+  String get ohr_rat => 'Poldi\'s advice';
+
+  @override
+  String get ohr_licht => 'Lights on!';
+
+  @override
+  String get ohr_weiter => 'Next tape';
+
+  @override
+  String get ohr_bei_licht => 'Listen with the lights on';
+
+  @override
+  String get ohr_kisten => 'To the boxes';
+
+  @override
+  String get ohr_hier => 'This is it';
+
+  @override
+  String get ohr_hier_leer => 'Stop the tape at the spot and tap “This is it”.';
+
+  @override
+  String ohr_hier_bei(String zeit) {
+    return 'Marked at $zeit';
+  }
+
+  @override
+  String get ohr_ringe => 'Show rings';
+
+  @override
+  String get ohr_ringe_text =>
+      'Without rings only your hearing counts. That earns you a golden ear.';
+
+  @override
+  String get ohr_gold => 'Heard everything, saw nothing: a golden ear.';
+
+  @override
+  String ohr_zu(int n, String kiste) {
+    return 'Opens after $n tapes in “$kiste”';
+  }
+
+  @override
+  String ohr_band(int nr) {
+    return 'Tape $nr';
+  }
+
+  @override
+  String ohr_stand(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n tapes labelled',
+      one: 'One tape labelled',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ohr_kein_ton =>
+      'The sound is off. That is why the line below the room says what you would be hearing.';
+
+  @override
+  String get ohr_kopfhoerer =>
+      'Best with headphones: you can hear whether someone walks on the left or on the right. It works for two as well: one of you has the headphones, the other has the label, and you will have to talk.';
+
+  @override
+  String get ohr_reihe => 'Tap them in order.';
+
+  @override
+  String get ohr_weniger => 'One less';
+
+  @override
+  String get ohr_mehr => 'One more';
+
+  @override
+  String get ohr_laedt => 'Threading the tape …';
+
+  @override
+  String ohr_klang(String name) {
+    String _temp0 = intl.Intl.selectLogic(name, {
+      'absatz': 'High heels',
+      'stiefel': 'Heavy boots',
+      'schlappen': 'Slippers',
+      'gummi': 'Squeaking rubber soles',
+      'holz': 'Hollow wood',
+      'schlurf': 'Dragging soles',
+      'nagel': 'Hobnailed shoes',
+      'barfuss': 'Bare feet',
+      'pfote': 'Paws with claws',
+      'sandale': 'Light sandals',
+      'leder': 'Creaking leather',
+      'sporn': 'Boots with buckles',
+      'rad': 'A squeaking wheel',
+      'socke': 'Socks',
+      'stock': 'A cane',
+      'tuer': 'A door',
+      'other': 'A sound',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get party_karte_endgueltig =>
+      'This is final. The other options are then gone for this decision.';
 
   @override
   String get kab_titel => 'Puzzle Cabinet';
@@ -12077,4 +12445,61 @@ class LEn extends L {
 
   @override
   String get abzeichen_kiebitz_text => 'Guessed five weekly mysteries right.';
+
+  @override
+  String get ohr_tag => 'Tape of the Day';
+
+  @override
+  String get ohr_tag_text =>
+      'The same one for everybody, easy on Mondays, hard on Sundays.';
+
+  @override
+  String get ohr_tag_fertig =>
+      'Labelled for today. There will be a new one tomorrow.';
+
+  @override
+  String ohr_serie(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n days in a row',
+      one: 'One day in a row',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ohr_lose => 'Loose Tapes';
+
+  @override
+  String get ohr_lose_text =>
+      'A whole box in no particular order. It never runs out.';
+
+  @override
+  String get ohr_leicht => 'Easy';
+
+  @override
+  String get ohr_mittel => 'Medium';
+
+  @override
+  String get ohr_schwer => 'Hard';
+
+  @override
+  String ohr_lose_stand(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n loose tapes labelled',
+      one: 'One loose tape labelled',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ohr_fund(int nr) {
+    return 'Find $nr';
+  }
+
+  @override
+  String get zeitung_schein_band => 'Listen in the dark: who is walking there?';
 }

@@ -215,6 +215,18 @@ class AkteStil {
     sigel: 'PH',
   );
 
+  /// Der Ohrenzeuge: dunkles Studio, das Licht der Aussteuerung.
+  static const ohrenzeuge = AkteStil(
+    id: 'ohrenzeuge',
+    akzent: Color(0xFFE8A24A),
+    akzentHell: Color(0xFFFFD79A),
+    hintergrund: Color(0xFF173A3C),
+    nacht: Color(0xFF070F11),
+    signal: Color(0xFFC8502E),
+    akzent2: Color(0xFFE77F8E),
+    sigel: 'OZ',
+  );
+
   /// Dein Büro: grüne Tapete, Messing und der Kachelofen.
   static const buero = AkteStil(
     id: 'buero',
@@ -371,6 +383,7 @@ class AkteStil {
         'strasse' => strasse,
         'altstadt' => altstadt,
         'puppenhaus' => puppenhaus,
+        'ohrenzeuge' => ohrenzeuge,
         'buero' => buero,
         'kabinett' => kabinett,
         'zeitung' => zeitung,

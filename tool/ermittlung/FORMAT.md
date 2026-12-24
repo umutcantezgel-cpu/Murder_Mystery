@@ -95,6 +95,7 @@ butler: Dazu fällt mir nichts ein.
 ```
 
 Verhält sich jemand nach einem Ereignis ganz anders, bekommt die Person ein zweites Gespräch mit eigener Begrüßung: `@gespraech butler wenn=!ereignis:knall` und `@gespraech butler wenn=ereignis:fund`. Es gilt das letzte, dessen Bedingung passt. Passt keines, lässt sich die Person nicht ansprechen. Die Themen heißen in beiden verschieden.
+Braucht das Kapitel später etwas, das man nur im ersten Gespräch erfährt, muss es sich nachholen lassen: dieselbe Frage im zweiten Gespräch mit `wenn=!f_y gibt=f_y`. `tool/ermittlung/meiden_test.dart` findet solche Stellen.
 Zuerst der Gruß, dann Fragen, dann Antworten auf vorgelegte Fakten. `nichts` geht reihum.
 
 ```
@@ -211,6 +212,8 @@ Zwischen den Tischdecken liegt eine einzelne Socke. Sie sieht aus, als hätte si
 = Among the tablecloths lies a single sock. It looks as if it has plans.
 @ding lamp_8_1 aus
 ```
+- Auch was nicht aufgeht (Pflanze, Bank, Auto, Rüstung), bekommt so seinen Text: Man sieht es sich einmal an. Nur flache Dinge am Boden (Papiere, Läufer) gehen nicht, dafür nimmt man eine Stelle.
+- Braucht ein Ziel ein `@ding` (über `gibt=`, auch auf dem Weg über ein Ereignis), trägt es in der Welt ein goldenes Zeichen.
 - Der Text steht da, wenn man es zum ersten Mal benutzt; `! ` sagt, was man merkt, solange es verschlossen ist (`zu=` nennt, was gelten muss, damit es aufgeht).
 - Zustand zu Beginn: `offen` oder `aus`. In Räume, deren Türen alle verschlossen sind, führt auch „Wohin?“ nicht; Stellen darin brauchen dasselbe `wenn=`.
 - Eine Stelle an einem Möbel oder an einer Tür (`ort=tuer_…`) geht vor: Dann öffnet man über die Stelle, und das Möbel bleibt danach offen stehen.
@@ -295,6 +298,12 @@ Was man daran versteht.
 - Gebote: `$ handgriff: "gebote"`, `$ start: 400`, `$ leute: "nachtweih,zobel,edda"` (von hinten links nach vorn rechts), je Gebot `+gebot zobel geste=karte preis=450 nebenbei=edda:faecher,milo:winken schauen=renate` und darunter der Satz des Auktionators, für alle und für `bild` ein `+protest edda`.
 - Blinde Kuh: `$ handgriff: "blindekuh"`, `$ auch: ["tim","selin"]` (stehen zur Wahl, spielen aber nicht mit), je Gast `+gast baran klang=regung_summen` mit `# Summ, summ` (das Geräusch als Wort), drei Zeilen (Horchen, Hand, Ärmel), `! ` (falsch geraten) und `> ` (richtig geraten).
 - Schraffur: `$ handgriff: "schraffur"`, `$ format: "quer"`, `+text`, `+gruss` und `+stelle id` wie beim Brief, kurze Zeilen, höchstens sechs.
+- Glühbirnen: `$ handgriff: "gluehbirnen"`, `$ person: "vera"`, `$ seite: "links"`, `$ dunkel: ["oben"]`, dazu `$ miene:` und `$ nachher:`.
+- Aufschneiden: `$ handgriff: "aufschneiden"`, `$ was: "lavendel"` (oder `"kranich"`, `"folie"`), dazu `$ grund:` und bei Bedarf `+text` für die Aufschrift.
+- Wunderkerzen: `$ handgriff: "wunderkerzen"`, dann je Paar `+paar wenk mit=enzo`, darunter, was geschieht, wenn ihre angeht.
+- Takt: `$ handgriff: "takt"`, `$ von: 9`, dann je Gruppe `+zaehler tuer zahl=9` (oder `fenster`, `lautsprecher`), darunter, was geschieht, wenn sie mitzählt, und mit `! `, wenn sie herausfällt.
+- Telefonvermittlung: `$ handgriff: "vermittlung"`, je Anrufer `+leitung crane nach=foyer` mit `# Schild`, darunter, was man hört, und mit `! `, was geschieht, wenn es stimmt (ohne `nach=` will er nur, dass jemand zuhört). Unten `+anschluss foyer` mit `# Schild` (oder ohne) und darunter, was dort ein falscher Anrufer auslöst. `+kurbel`, wenn man danach selbst anruft.
+- Schleifen: `$ handgriff: "schleifen"`, dazu `+wechsel` mit dem, was jemand sagt, wenn die erste Klinge stumpf ist.
 - Etwas, das an einem Ding sitzt (Wachs auf einem Deckel, ein Zettel im Stiefel): `+ding dose was=blechdose …` und `+fund tropfen was=wachs auf=dose x=2 y=-1`; `x` und `y` zählen dann in den Einheiten des Dings, von seiner Mitte aus.
 - Ruhig bleiben gibt es auch vor einem Pudding: `$ handgriff: "stille"`, `$ bild: "pudding"`.
 - Eine Sitzordnung als Liste (`art=gitter`) wird als `tischordnung` viel schöner: Die Hinweise werden zu `+regel`-Sätzen, Plätze mit Namen zu `+marke`. Marken lieber oben und an den Seiten, unten stehen die Gäste. Höchstens sechs kurze Regeln, sonst wird der Tisch auf dem Handy klein.

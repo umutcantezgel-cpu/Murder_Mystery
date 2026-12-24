@@ -66,6 +66,12 @@ FAECHER = {
     'blindekuh': (['Blinde Kuh', 'Blind man’s buff'], ['Augen zu, Hände vor, Ohren auf.', 'Eyes shut, hands out, ears open.'], 'taschentuch', '34507E'),
     'schraffur': (['Durchgedrücktes', 'Rubbings'], ['Reib den Bleistift flach über das leere Blatt.', 'Rub the pencil flat across the blank page.'], 'bleistift', None),
     'knoten': (['Knoten', 'Knots'], ['Ein Seil, zwei Hände, viel Geduld.', 'One rope, two hands, much patience.'], 'seil', None),
+    'vermittlung': (['Vermittlung', 'Switchboard'], ['Wer will wen sprechen? Steck die Schnur.', 'Who wants to talk to whom? Plug in the cord.'], 'stecker', None),
+    'takt': (['Im Takt', 'On the beat'], ['Klopf genau auf den Schlag, bis alle mitzählen.', 'Knock right on the beat until everyone counts along.'], 'glocke', None),
+    'gluehbirnen': (['Schminkspiegel', 'Dressing mirror'], ['Dreh das Licht heraus, eine Birne nach der anderen.', 'Take out the light, one bulb at a time.'], 'lippenstift', None),
+    'wunderkerzen': (['Wunderkerzen', 'Sparklers'], ['Ein Streichholz, und dann von Hand zu Hand.', 'One match, and then from hand to hand.'], 'streichholzschachtel', None),
+    'aufschneiden': (['Scherenarbeit', 'Scissor work'], ['Langsam an der Kante entlang.', 'Slowly along the edge.'], 'schere', None),
+    'schleifen': (['Schleifstein', 'Grindstone'], ['Tritt das Pedal und halt die Klinge an den Stein.', 'Work the pedal and hold the blade to the stone.'], 'saege', None),
 }
 
 # --- Frische Aufgaben -------------------------------------------------------------
@@ -360,7 +366,7 @@ AUFGABEN = {
         ],
     ),
     'abdruck': dict(
-        titel=[['Wessen Finger war das?', 'Whose finger was that?'], ['Spuren am Glas', 'Marks on the glass'], ['Bitte nicht abwischen', 'Please do not wipe']],
+        titel=[['Wessen Finger war das?', 'Whose finger was that?'], ['Da hat jemand hingefasst', 'Somebody touched this'], ['Bitte nicht abwischen', 'Please do not wipe']],
         auftrag=['Sichere die Abdrücke und vergleiche sie.', 'Lift the prints and compare them.'],
         frage=['Zu wem gehört dieser Abdruck?', 'Whose print is this?'],
         ende=[['Rillen lügen nicht. Sie erzählen nur nicht, warum jemand da war.', 'Ridges do not lie. They just do not say why someone was there.'], ['Alle Abdrücke sind zugeordnet. Jetzt darf Alwine endlich putzen.', 'All prints are matched. Now Alwine may finally clean.'], ['Deine eigenen sind auch dabei. Das passiert den Besten.', 'Your own are among them, too. It happens to the best.']],

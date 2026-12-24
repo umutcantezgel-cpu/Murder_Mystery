@@ -352,7 +352,7 @@ class _KartenWendenState extends AufgabeZustand<KartenWenden> {
                                   ),
                                   child: Padding(
                                     padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-                                    child: Text(k.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: MSchrift.von(context).leise.copyWith(fontSize: 13, color: const Color(0xFFF3EAD6))),
+                                    child: FittedBox(fit: BoxFit.scaleDown, child: Text(k.name, maxLines: 1, style: MSchrift.von(context).leise.copyWith(fontSize: 13, color: const Color(0xFFF3EAD6)))),
                                   ),
                                 ),
                             ],

@@ -599,6 +599,23 @@ class MetaStore extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Beschriftete Bänder im Ohrenzeugen (`lib/ohrenzeuge/`): Kennung wie `laden.3` und die Sterne dafür;
+  /// 4 heißt drei Sterne nur nach Gehör (goldenes Ohr).
+  Map<String, int> get baender => switch (_get('ohrenzeuge')) { null || '' => const {}, final v => (jsonDecode(v) as Map).cast() };
+  void merkeBand(String kennung, int sterne, {bool gold = false}) {
+    final da = baender, neu = gold ? 4 : sterne;
+    if ((da[kennung] ?? 0) >= neu) return;
+    _put('ohrenzeuge', jsonEncode({...da, kennung: neu}));
+    notifyListeners();
+  }
+
+  /// Wie viele gewürfelte Bänder schon beschriftet sind.
+  int get loseBaender => int.tryParse(_get('ohrenzeuge_lose') ?? '') ?? 0;
+  void zaehleLosesBand() {
+    _put('ohrenzeuge_lose', '${loseBaender + 1}');
+    notifyListeners();
+  }
+
   /// „Dein Büro“ (`lib/buero/stand.dart`): was wo steht, Farben, Besuche.
   Map<String, Object?> get buero => switch (_get('buero')) { null || '' => const {}, final v => (jsonDecode(v) as Map).cast() };
   void sichereBuero(Map<String, Object?> stand) {
@@ -618,7 +635,7 @@ class MetaStore extends ChangeNotifier {
     notifyListeners();
   });
 
-  /// Alle Sterne aus Kapiteln, Nachteinsätzen, Beschattungen, Puppenhaus, Rätselkabinett und Zeitung. Jeder richtig
+  /// Alle Sterne aus Kapiteln, Nachteinsätzen, Beschattungen, dem Puppenhaus, dem Ohrenzeugen, dem Rätselkabinett und der Zeitung. Jeder richtig
   /// gelöste Fall des Tages, jeder überzeugte Stuhl vor Gericht und jeder Gefallen in der Altstadt zählt einen dazu.
   int get sterneGesamt {
     return [
@@ -626,6 +643,7 @@ class MetaStore extends ChangeNotifier {
       for (final e in _einsaetze.values) e.anzahl,
       for (final b in _beschattungen.values) [1, 2, 4].where((s) => b & s != 0).length,
       ...naechte.values,
+      for (final s in baender.values) s.clamp(0, 3),
       for (final t in _tagesfaelle.values) if (t.ergebnis > 0) 1,
       for (final akte in _kennungen('gericht.')) stuehle(akte) ?? 0,
       (altstadt?['erledigt'] as List? ?? const []).length,

@@ -120,7 +120,7 @@ class LockenSpiel {
 
   /// Der kürzeste Weg ans Ziel von [von] aus: die Felder, auf die man nacheinander etwas legt.
   List<int>? weg([int? von]) {
-    final a = von ?? platz, vorher = <int, int>{a: a}, reihe = [a];
+    final a = von ?? platz, vorher = <int, int>{a: a}, reihe = [a], erdbeere = <int, bool>{};
     for (var i = 0; i < reihe.length; i++) {
       final f = reihe[i];
       if (ziel(f)) {
@@ -131,12 +131,14 @@ class LockenSpiel {
         return aus;
       }
       for (var r = 0; r < 4; r++) {
+        // Sieht es unterwegs eine Erdbeere, kommt es in dieser Richtung nicht weiter.
         for (final n in blick(f, r)) {
-          if (!frei(n) || vorher.containsKey(n)) continue;
-          final (_, e) = lauf(f, n);
-          if (e != null) continue;
-          vorher[n] = f;
-          reihe.add(n);
+          if (!frei(n) || !ziel(n) && (erdbeere[n] ??= beere(n) != null)) break;
+          if (!vorher.containsKey(n)) {
+            vorher[n] = f;
+            reihe.add(n);
+          }
+          if (ziel(n)) break;
         }
       }
     }

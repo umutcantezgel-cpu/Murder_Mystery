@@ -4,6 +4,7 @@ import '../ermittlung/bausteine.dart' show Sprecher;
 import '../klang/kapitelstimme.dart';
 import '../party/daten.dart';
 import 'abdruck.dart';
+import 'aufschneiden.dart';
 import 'befragen.dart';
 import 'blicke.dart';
 import 'blindekuh.dart';
@@ -16,6 +17,7 @@ import 'fernrohr.dart';
 import 'funk.dart';
 import 'gebote.dart';
 import 'geraeusche.dart';
+import 'gluehbirnen.dart';
 import 'handgriff.dart';
 import 'klavier.dart';
 import 'klopfen.dart';
@@ -27,19 +29,23 @@ import 'nahaufnahme.dart';
 import 'reihe.dart';
 import 'rohrpost.dart';
 import 'scheibe.dart';
+import 'schleifen.dart';
 import 'schraffur.dart';
 import 'schritte.dart';
 import 'stempel.dart';
 import 'sterne.dart';
 import 'stille.dart';
 import 'stimmprobe.dart';
+import 'takt.dart';
 import 'tathergang.dart';
 import 'tischordnung.dart';
 import 'tonband.dart';
 import 'tresor.dart';
+import 'vermittlung.dart';
 import 'vorleser.dart';
 import 'wand.dart';
 import 'wenden.dart';
+import 'wunderkerzen.dart';
 import 'zahlenschloss.dart';
 
 export 'handgriff.dart';
@@ -61,7 +67,7 @@ class HandgriffSzene extends StatelessWidget {
   /// Mit wem man beim Befragen spricht, wenn die Person nicht im Kanon steht.
   final Sprecher? wer;
 
-  /// Name und Aussehen aller, die bei der Tischordnung, den Geboten oder der Blinden Kuh vorkommen.
+  /// Name und Aussehen aller, die bei der Tischordnung, den Geboten, der Blinden Kuh oder den Wunderkerzen vorkommen.
   final Sprecher? Function(String id)? leute;
 
   /// Ein früher gemeldeter Zwischenstand, mit dem es weitergeht, und wohin ein
@@ -121,6 +127,12 @@ class HandgriffSzene extends StatelessWidget {
         HandgriffArt.stille => Stille(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.daneben => Daneben(szene: szene, onFertig: onFertig, onZurueck: zurueck, vorher: stand, onStand: onStand),
         HandgriffArt.schraffur => Schraffur(szene: szene, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.aufschneiden => Aufschneiden(szene: szene, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.gluehbirnen => Gluehbirnen(szene: szene, wer: wer, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.schleifen => Schleifstein(szene: szene, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.vermittlung => Vermittlung(szene: szene, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.takt => TaktGeben(szene: szene, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.wunderkerzen => Wunderkerzen(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.blindekuh => BlindeKuh(szene: szene, onFertig: onFertig, onZurueck: zurueck, leute: leute, vorher: stand, onStand: onStand),
         HandgriffArt.blinken => Blinken(szene: szene, onFertig: onFertig, onZurueck: zurueck, vorher: stand, onStand: onStand),
         HandgriffArt.knoten => Knoten(szene: szene, onFertig: onFertig, onZurueck: zurueck, vorher: stand, onStand: onStand),

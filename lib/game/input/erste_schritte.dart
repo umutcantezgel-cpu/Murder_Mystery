@@ -110,6 +110,7 @@ class _ErsteSchritteState extends State<ErsteSchritte> {
         return IgnorePointer(
           child: AnimatedSwitcher(
             duration: const Duration(milliseconds: 260),
+            layoutBuilder: mBlendstapel,
             child: text == null ? const SizedBox.shrink() : _Tafel(key: ValueKey(text), text: text, zeichen: zeichen, handy: !tasten),
           ),
         );

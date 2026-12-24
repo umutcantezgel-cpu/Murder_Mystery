@@ -165,7 +165,7 @@ def kapitelzeilen(k):
 
 
 # So fängt an, was beim Befragen erzählt und nicht gesagt wird. Steht eine Anführung darin, ist es auch erzählt.
-ERZAEHLT = re.compile(r'„|(Er|Hedda|Marlies|Du) (?!sagst ja)|Sie (nickt|zuckt|zählt|macht|sieht|reibt) |Ihre Lippen |Eine Münze |Hinter d|Der Wind |In der ersten |Jemand |Über dir |Im Teich |Weit hinten |Ein Papierboot |Drüben |An dieser Stelle |Ole tritt |Im Eimer |Tilda prüft |Maike klebt |Über euch |Hinten auf der Bank ')
+ERZAEHLT = re.compile(r'„|(Er|Hedda|Marlies|Du) (?!sagst ja)|Sie (nickt|zuckt|zählt|macht|sieht|reibt|legt|steht auf|greift) |Ihr geht |Im zweiten Stock |Das Handtuch liegt jetzt |Oben knarrt |Draußen legt Ihre Lippen |Eine Münze |Hinter d|Der Wind |In der ersten |Jemand |Über dir |Im Teich |Weit hinten |Ein Papierboot |Drüben |An dieser Stelle |Ole tritt |Im Eimer |Tilda prüft |Maike klebt |Über euch |Hinten auf der Bank ')
 
 
 def griffzeilen(k):
@@ -180,7 +180,8 @@ def griffzeilen(k):
         for x in [*h.get('funde', ()), *h.get('dinge', ()), *h.get('stellen', ()), *h.get('ziele', ()), *h.get('abdruecke', ()), *([h['versteck']] if isinstance(h.get('versteck'), dict) else ())]:
             if isinstance(x, dict) and x.get('text'):
                 yield 'fund', '', x['text']
-        for x in [*h.get('blicke', ()), *h.get('buechsen', ()), {'text': h.get('ausgerollt')}]:
+        for x in [*h.get('blicke', ()), *h.get('paare', ()), *h.get('zaehler', ()), *({'text': x.get('raus')} for x in h.get('zaehler', ())), *h.get('buechsen', ()), {'text': h.get('ausgerollt')}, {'text': h.get('wechsel')}, {'text': h.get('kurbel')},
+                  *({'text': x.get(w)} for x in h.get('leitungen', ()) for w in ('ruf', 'gut')), *({'text': x.get('falsch')} for x in h.get('anschluesse', ()))]:
             if isinstance(x, dict) and x.get('text'):
                 yield 'fund', '', x['text']
         for x in h.get('kinder', ()):
@@ -371,6 +372,28 @@ def wachen(repo, arbeit, *nur):
     arbeit.mkdir(parents=True, exist_ok=True)
     (arbeit / 'texte.json').write_text(json.dumps(alle, ensure_ascii=False, indent=1))
     print({a.split('/')[1]: len(t) for a, t in alle.items()}, len(liste(arbeit)), 'Abschnitte')
+
+
+def ohrzeilen(repo):
+    """Was Poldi zu seinen Tonbändern sagt: aus den acht Kisten und aus dem Würfel für die losen Bänder."""
+    paare = []
+    for f in sorted((repo / 'content/ohrenzeuge').glob('*.txt')):
+        for z in f.read_text().splitlines():
+            if m := re.match(r'(vor|tipp|nach|schluss) (.+?) \| (.+)', z):
+                paare.append(m.groups())
+    wuerfel = (repo / 'lib/ohrenzeuge/wuerfel.dart').read_text()
+    for wo, block in re.findall(r'const _(vor|tipp|nach) = \[(.*?)\n  \];', wuerfel, re.S):
+        paare += [(wo, *m) for m in re.findall(r"Satz\('((?:[^'\\]|\\.)*)', '((?:[^'\\]|\\.)*)'\)", block)]
+    paare += [('tipp', *m) for m in re.findall(r"tipp: .*?Satz\('((?:[^'\\]|\\.)*)', '((?:[^'\\]|\\.)*)'\)", wuerfel)]
+    return [(wo, (de if KURZ == 'de' else en).replace("\\'", "'").strip()) for wo, de, en in paare]
+
+
+def ohrenzeuge(repo, arbeit):
+    """Poldi erzählt zu seinen Bändern, ein Band `ohrenzeuge` wie bei den Kapiteln."""
+    t = {f"{wo}|poldi|{i}|{json.dumps(BESETZUNG['ohrenzeuge']['poldi'])}": text for i, (wo, text) in enumerate(ohrzeilen(repo))}
+    arbeit.mkdir(parents=True, exist_ok=True)
+    (arbeit / 'texte.json').write_text(json.dumps({'kapitel/ohrenzeuge': t}, ensure_ascii=False, indent=1))
+    print(len(t), 'Zeilen,', sum(len(x.split()) for x in t.values()), 'Wörter,', len(liste(arbeit)), 'Abschnitte')
 
 
 def am_stueck(zeilen):
@@ -1068,7 +1091,11 @@ def bandinhalt(datei):
 
 def gueltig(repo, kennung):
     """Prüfsummen aller Zeilen, die das Kapitel heute hat, in der Sprache dieses Laufs."""
+    if kennung == 'ohrenzeuge':
+        return {str(pruefsumme(f'poldi: {t}')) for _, t in ohrzeilen(repo)}
     reihe, nr = kennung.rsplit('_', 1)
+    if reihe == 'wachen':
+        return set()  # Die Wachen eines Hauses kommen immer alle auf einmal.
     k = json.loads((repo / f'content/ermittlung/{reihe}/{nr}.json').read_text())
     tafel = json.loads((repo / f'content/sprachen/{KURZ}/ermittlung_{reihe}.json').read_text())['texte'] if KURZ != 'de' else {}
     return {str(pruefsumme(f'{wer}: {tafel.get(t, t)}')) for lesen in (kapitelzeilen, griffzeilen) for _, wer, t in lesen(k)}
@@ -1115,7 +1142,7 @@ def hoehen(repo):
     def hz(rollen):
         return ', '.join(f"'{wer}': {round(STIMMLAGE[r[0]] * 2 ** (r[1] / 12))}" for wer, r in sorted(rollen.items()) if '@' not in wer and isinstance(r[0], str) and r[0] in STIMMLAGE)
 
-    kapitel, akten = BESETZUNG['kapitel'], {a: r for a, r in BESETZUNG.items() if a not in ('kapitel', 'tagesfall', 'wachen', 'post')}
+    kapitel, akten = BESETZUNG['kapitel'], {a: r for a, r in BESETZUNG.items() if a not in ('kapitel', 'tagesfall', 'wachen', 'ohrenzeuge', 'post')}
     zeilen = [f"  '{a}': {{{hz({**akten.get(a, {}), **kapitel.get(a, {})})}}}," for a in [*akten, *(k for k in kapitel if k not in akten)]]
     (repo / 'lib/klang/stimmlage.dart').write_text('''// Erzeugt mit `werkstatt/stimme.py hoehen <repo>` aus der Besetzung. Nicht von Hand ändern.
 
@@ -1134,4 +1161,4 @@ if __name__ == '__main__':
     if rest and rest[-1].startswith('--sprache='):
         KURZ = rest.pop().split('=')[1]
         STIMME, SPRACHE = SPRACHEN[KURZ]
-    {f.__name__: f for f in (texte, kapitel, griffe, luecken, wachen, post, sprechen, pruefen, atem, packen, baender, hoehen)}[befehl](*[Path(r) if '/' in r and not re.fullmatch(r'\d+/\d+', r) else r for r in rest])
+    {f.__name__: f for f in (texte, kapitel, griffe, luecken, wachen, ohrenzeuge, post, sprechen, pruefen, atem, packen, baender, hoehen)}[befehl](*[Path(r) if '/' in r and not re.fullmatch(r'\d+/\d+', r) else r for r in rest])

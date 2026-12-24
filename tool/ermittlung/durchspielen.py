@@ -1,0 +1,55 @@
+#!/usr/bin/env python3
+"""Lässt viele Kapitel über die echten Knöpfe durchspielen, mehrere zugleich.
+
+  python3 tool/ermittlung/durchspielen.py                alle Kapitel, Gerät und Sprache wechseln reihum
+  python3 tool/ermittlung/durchspielen.py 3              dieselben mit anderer Zuteilung
+  python3 tool/ermittlung/durchspielen.py 0 siegel       nur eine Akte (oder ein Kapitel, mehrere mit Komma)
+
+Nennt am Ende jeden Fund einmal. Bilder dazu liegen in build/bild/durchspiel/. ZUGLEICH=2 schont kleine Rechner.
+"""
+import json
+import os
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+WURZEL = Path(__file__).resolve().parents[2]
+REIHUM = [("handy", "de"), ("quer", "en"), ("klein", "de"), ("laptop", "en"), ("klein", "en"), ("quer", "de"), ("handy", "en"), ("pc", "de")]
+
+
+def main() -> int:
+    runde = int(sys.argv[1]) if len(sys.argv) > 1 else 0
+    nur = sys.argv[2].split(",") if len(sys.argv) > 2 else [""]
+    kapitel = json.loads((WURZEL / "content/ermittlung/index.json").read_text())["kapitel"]
+    ordner = WURZEL / "build/durchspiel"
+    ordner.mkdir(parents=True, exist_ok=True)
+    for alt in ordner.glob("*_test.dart"):
+        alt.unlink()
+    # Jedes Kapitel bekommt seine eigene Datei und damit seinen eigenen Lauf.
+    for i, k in enumerate(kapitel):
+        if not any(k == n or k.startswith(n.rstrip("_") + "_") or not n for n in nur):
+            continue
+        geraet, sprache = REIHUM[(i + runde) % len(REIHUM)]
+        (ordner / f"{k}_test.dart").write_text(
+            "import '../../tool/ermittlung/durchspiel_test.dart';\n\n" f"void main() => durchspiele('{k}', '{geraet}', '{sprache}');\n"
+        )
+    lauf = subprocess.Popen(
+        ["flutter", "test", "--no-pub", f"--concurrency={os.environ.get('ZUGLEICH', '3')}", *sorted(str(d.relative_to(WURZEL)) for d in ordner.glob("*_test.dart"))],
+        cwd=WURZEL, env={**os.environ, "BILD": "1"}, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
+    )
+    funde = []
+    protokoll = (ordner / "protokoll.txt").open("w")
+    for zeile in lauf.stdout:
+        protokoll.write(zeile)
+        protokoll.flush()
+        if fund := re.match(r"(?:Shell: )?(\[\w+ (?:handy|klein|quer|laptop|pc) \w\w\] .*)", zeile):
+            funde.append(fund[1])
+            print(fund[1], flush=True)
+    lauf.wait()
+    print(f"{len(funde)} Funde, Protokoll: {ordner / 'protokoll.txt'}")
+    return 1 if funde or lauf.returncode else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -464,10 +464,12 @@ class _Geraetebild {
       tasten = [for (var i = 0; i < 3; i++) Rect.fromLTWH(frei.left + 1.5 + i * (tb + 1.5), frei.top + h * 0.86, tb, th)];
     } else {
       final h = frei.height - 5, mitte = frei.left + frei.width * 0.47;
-      r = math.min(h * 0.33, (mitte - frei.left - 8) * 0.25);
-      spulen = [Offset(frei.left + r + 3, frei.top + r + 2), Offset(mitte - r - 3, frei.top + r + 2)];
-      weg = spulen[0].dy + r + 4;
-      final th = math.min(h * 0.2, frei.top + h - weg - 5), tb = (mitte - frei.left - 6 - 3) / 3;
+      // Am quer gehaltenen Handy ist es knapp: Erst bekommen die Tasten ihre Höhe, dann die Spulen den Rest.
+      final knapp = h < 40, th = knapp ? math.max(5.6, h * 0.2) : h * 0.2, luft = knapp ? 1.0 : 2.0;
+      r = math.min(math.min(h * 0.33, (h - th - 7 - 2 * luft) / 2), (mitte - frei.left - 8) * 0.25);
+      spulen = [Offset(frei.left + r + 3, frei.top + r + luft), Offset(mitte - r - 3, frei.top + r + luft)];
+      weg = spulen[0].dy + r + 1 + luft;
+      final tb = (mitte - frei.left - 6 - 3) / 3;
       tasten = [for (var i = 0; i < 3; i++) Rect.fromLTWH(frei.left + 3 + i * (tb + 1.5), frei.top + h - th - 1, tb, th)];
       streifen = Rect.fromLTRB(mitte + 3, frei.top + 3, frei.right - 2, frei.top + h * 0.46);
       zettel = Rect.fromLTRB(mitte + 3, streifen.bottom + 3, frei.right - 2, frei.top + h - 1);

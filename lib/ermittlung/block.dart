@@ -10,6 +10,7 @@ import '../ui/haptics.dart';
 import 'bausteine.dart';
 import 'kapitel.dart';
 import 'stand.dart';
+import 'weiter.dart';
 
 /// Was man an Zielen schon gesehen hat: Der Strich durch ein erledigtes Ziel wird nur einmal gezogen.
 class ZielMerk {
@@ -119,6 +120,8 @@ class _Zettel extends StatelessWidget {
   Widget build(BuildContext context) {
     final f = MFarben.von(context);
     final breit = MRahmen.doppelseite(context);
+    // Neben den Knöpfen bleibt am kleinen Handy wenig Platz: Lange Sätze schreibt die Hand enger.
+    final eng = !breit && text.length > 54 && MediaQuery.sizeOf(context).width < 520;
     return Semantics(
       button: true,
       child: DecoratedBox(
@@ -138,7 +141,7 @@ class _Zettel extends StatelessWidget {
                       constraints: const BoxConstraints(minHeight: 52),
                       child: Padding(
                         padding: EdgeInsets.fromLTRB(12, 5, breit ? 20 : 14, 7),
-                        child: Center(widthFactor: 1, child: Tintenzeile(text, stil: MDruckSchrift.hand.copyWith(fontSize: _hand(breit ? 25 : 20), height: 1.02), strich: strich, zeilen: 3)),
+                        child: Center(widthFactor: 1, child: Tintenzeile(text, stil: MDruckSchrift.hand.copyWith(fontSize: _hand(breit ? 25 : (eng ? 17 : 20)), height: 1.02), strich: strich, zeilen: eng ? 5 : 3)),
                       ),
                     ),
                   ),
@@ -216,9 +219,12 @@ class _Strich extends CustomPainter {
 /// Alle Ziele auf dem Notizblock: Erledigtes ist durchgestrichen, Hilfen stecken in Umschlägen,
 /// die man selbst aufreißt.
 class ZieleFenster extends StatefulWidget {
-  const ZieleFenster({super.key, required this.stand, required this.onZu, this.merk, this.onRueckblick, this.onNotizbuch});
+  const ZieleFenster({super.key, required this.stand, required this.onZu, this.name, this.merk, this.onRueckblick, this.onNotizbuch});
   final ErmittlungsStand stand;
   final VoidCallback onZu;
+
+  /// Wie jemand heißt, für den nächsten Schritt.
+  final String Function(String id)? name;
   final ZielMerk? merk;
 
   /// „Was bisher geschah“ noch einmal ansehen.
@@ -345,6 +351,8 @@ class _ZieleFensterState extends State<ZieleFenster> with TickerProviderStateMix
                       Text(stand.kapitel.titel, style: MDruckSchrift.leise.copyWith(fontSize: breit ? 18 : 16, fontWeight: FontWeight.w700)),
                       Semantics(header: true, child: MGanzeWorte(l.ermittlung_ziele, minimum: 20, stil: MDruckSchrift.titel.copyWith(fontSize: breit ? 42 : 30, height: 1.08))),
                       for (final z in offen) _offen(context, z, breit),
+                      if (offen.isEmpty && !stand.berichtOffen && !stand.zuEnde)
+                        if (schrittZiel(l, stand, widget.name ?? (_) => '') case final z?) _offen(context, z, breit, schritt: true),
                       if (stand.offeneSchluesse > 0) _faden(context, l.ermittlung_offene_schluesse(stand.offeneSchluesse), breit),
                       if (fertig.isNotEmpty) const SizedBox(height: MMass.s20),
                       for (final (i, z) in fertig.indexed) _fertig(context, z, breit, i, fertig.length),
@@ -360,7 +368,7 @@ class _ZieleFensterState extends State<ZieleFenster> with TickerProviderStateMix
     );
   }
 
-  Widget _offen(BuildContext context, Ziel z, bool breit) {
+  Widget _offen(BuildContext context, Ziel z, bool breit, {bool schritt = false}) {
     final l = L.of(context), stand = widget.stand;
     final hilfen = stand.hilfen(z);
     return Padding(
@@ -380,6 +388,13 @@ class _ZieleFensterState extends State<ZieleFenster> with TickerProviderStateMix
                   Padding(
                     padding: const EdgeInsets.only(top: MMass.s12),
                     child: Umschlag(key: ValueKey('umschlag-${z.id}-${hilfen.length}'), text: stand.siegelHeil ? l.siegel_hilfe : (hilfen.isEmpty ? l.ermittlung_hilfe : l.ermittlung_mehr_hilfe), onAuf: () => stand.hilf(z)),
+                  )
+                else if (stand.gefuehrt(z)) ...[
+                  if (weiter(stand) case final w?) _Streifen(key: ValueKey('schritt-${w.id}'), text: schrittSatz(l, w, widget.name ?? (_) => ''), nr: hilfen.length, breit: breit),
+                ] else if (!schritt && weiter(stand) != null)
+                  Padding(
+                    padding: const EdgeInsets.only(top: MMass.s12),
+                    child: Umschlag(key: ValueKey('schritt-${z.id}'), text: stand.siegelHeil ? l.siegel_hilfe : l.ermittlung_schritt, onAuf: () => stand.fuehre(z)),
                   ),
               ],
             ),

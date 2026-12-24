@@ -1128,13 +1128,13 @@
     }
   },
   "party_zug_tischruf": "Tischruf: Wie geht es weiter?",
-  "party_zug_pech_szene": "Die Spur verläuft sich kurz. Die Quelle bleibt dieselbe. Glück im Unglück: eine Marke!",
+  "party_zug_pech_szene": "Dieser Versuch geht schief. Die Spur bleibt aber da, und zum Trost gibt es eine Marke.",
   "party_zug_nochmal": "Nochmal · 3 Nachtminuten",
   "party_zug_umweg_knopf": "Umweg · 3 Nachtminuten",
   "party_zug_fund_zeigen": "Fund ansehen",
   "party_zug_protokoll": "Würfelprotokoll",
   "party_zug_kein_wurf": "Noch kein Wurf. Befragungen bleiben würfelfrei.",
-  "party_zug_wahl_bindung": "Geht der Wurf schief, versuchst du es an derselben Stelle noch einmal.",
+  "party_zug_wahl_bindung": "Geht der Wurf schief, versuchst du es hier noch einmal.",
   "logo_stamp": "Ungelöst",
   "lobby_bot_slot": "KI-Partner {n}",
   "@lobby_bot_slot": {
@@ -1314,6 +1314,9 @@
   "detektei_ton_noir": "Noir",
   "detektei_ton_humor": "Humor",
   "detektei_ton_abenteuer": "Abenteuer",
+  "detektei_reihe_geschichte": "Die Geschichte",
+  "detektei_reihe_zwischendurch": "Für zwischendurch",
+  "detektei_reihe_abende": "Krimiabende, allein oder zusammen",
   "detektei_sammlung": "Sammlung",
   "detektei_sammlung_hinweis": "Die Karten der Figuren",
   "detektei_profil": "Profil",
@@ -6262,6 +6265,10 @@
   "@handgriff_dietrich_locker": {
     "description": "Schlossknacken: dieser Stift ist noch nicht dran"
   },
+  "handgriff_dietrich_klemmt": "Dieser klemmt. Schieb ihn weiter, bis es klickt.",
+  "@handgriff_dietrich_klemmt": {
+    "description": "Schlossknacken: dieser Stift ist dran"
+  },
   "handgriff_dietrich_klick": "Klick. Jetzt loslassen.",
   "@handgriff_dietrich_klick": {
     "description": "Schlossknacken: der Stift ist hoch genug"
@@ -6903,6 +6910,60 @@
       }
     }
   },
+  "ermittlung_schritt": "Zeig mir den nächsten Schritt",
+  "ermittlung_weiter_verbinden": "Im Notizbuch gehört etwas zusammen",
+  "ermittlung_weiter_pruefen": "Genau lesen: {was}",
+  "@ermittlung_weiter_pruefen": {
+    "placeholders": {
+      "was": {
+        "type": "String"
+      }
+    }
+  },
+  "ermittlung_weiter_fragen": "Noch zu fragen: {wer}",
+  "@ermittlung_weiter_fragen": {
+    "placeholders": {
+      "wer": {
+        "type": "String"
+      }
+    }
+  },
+  "ermittlung_weiter_verhoeren": "Zur Rede stellen: {wer}",
+  "@ermittlung_weiter_verhoeren": {
+    "placeholders": {
+      "wer": {
+        "type": "String"
+      }
+    }
+  },
+  "ermittlung_weiter_zeigen": "{wer} noch etwas zeigen: {was}",
+  "@ermittlung_weiter_zeigen": {
+    "placeholders": {
+      "wer": {
+        "type": "String"
+      },
+      "was": {
+        "type": "String"
+      }
+    }
+  },
+  "ermittlung_weiter_ansehen": "Noch anzusehen: {was}",
+  "@ermittlung_weiter_ansehen": {
+    "placeholders": {
+      "was": {
+        "type": "String"
+      }
+    }
+  },
+  "ermittlung_weiter_ausprobieren": "Noch auszuprobieren: {was}",
+  "@ermittlung_weiter_ausprobieren": {
+    "placeholders": {
+      "was": {
+        "type": "String"
+      }
+    }
+  },
+  "ermittlung_weiter_umsehen": "Sieh dich noch einmal um",
   "ermittlung_am_rand": "Am Rand gefunden: {da} von {alle}",
   "@ermittlung_am_rand": {
     "placeholders": {
@@ -9148,6 +9209,56 @@
   "@handgriff_kuh_tipp_nur": {"description": "Handgriff Blinde Kuh (mit verbundenen Augen fangen und erraten)", "placeholders": {"name": {"type": "String"}}},
   "handgriff_kuh_ansage": "Du hörst: {ruf}. {wo, select, links{Links von dir.} rechts{Rechts von dir.} vorn{Vor dir.} other{Hinter dir.}}",
   "@handgriff_kuh_ansage": {"description": "Handgriff Blinde Kuh (mit verbundenen Augen fangen und erraten)", "placeholders": {"ruf": {"type": "String"}, "wo": {"type": "String"}}},
+  "handgriff_kerze_hilfe": "Nimm das Streichholz und zieh es schnell über die Schachtel.",
+  "@handgriff_kerze_hilfe": {"description": "Handgriff Wunderkerzen (Licht von Paar zu Paar weitergeben)"},
+  "handgriff_kerze_holz": "Jetzt hinüber zu einer Wunderkerze. Halt die Flamme daran, bis sie sprüht.",
+  "@handgriff_kerze_holz": {"description": "Handgriff Wunderkerzen (Licht von Paar zu Paar weitergeben)"},
+  "handgriff_kerze_weiter": "Nimm eine brennende Wunderkerze und halt sie an die daneben.",
+  "@handgriff_kerze_weiter": {"description": "Handgriff Wunderkerzen (Licht von Paar zu Paar weitergeben)"},
+  "handgriff_kerze_weit": "Da steht noch niemand mit Licht daneben. Fang bei den Nachbarn an.",
+  "@handgriff_kerze_weit": {"description": "Handgriff Wunderkerzen (Licht von Paar zu Paar weitergeben)"},
+  "handgriff_kerze_wind": "Eine Böe. Warte, bis sie vorbei ist.",
+  "@handgriff_kerze_wind": {"description": "Handgriff Wunderkerzen (Licht von Paar zu Paar weitergeben)"},
+  "handgriff_kerze_stand": "{n} von {alle}",
+  "@handgriff_kerze_stand": {"description": "Handgriff Wunderkerzen (Licht von Paar zu Paar weitergeben)", "placeholders": {"n": {"type": "int"}, "alle": {"type": "int"}}},
+  "handgriff_takt_hilfe": "Klopf auf den Tisch, wenn der Ring die Glocke erreicht. Einmal je Sekunde.",
+  "@handgriff_takt_hilfe": {"description": "Handgriff Takt (klopfen, bis alle zusammen zählen)"},
+  "handgriff_takt_frueh": "Ein bisschen zu früh. Hör auf die Uhr.",
+  "@handgriff_takt_frueh": {"description": "Handgriff Takt (klopfen, bis alle zusammen zählen)"},
+  "handgriff_takt_spaet": "Ein bisschen zu spät. Hör auf die Uhr.",
+  "@handgriff_takt_spaet": {"description": "Handgriff Takt (klopfen, bis alle zusammen zählen)"},
+  "handgriff_takt_tipp": "Beim nächsten Tick geht es von allein. Danach wieder du.",
+  "@handgriff_takt_tipp": {"description": "Handgriff Takt (klopfen, bis alle zusammen zählen)"},
+  "handgriff_takt_stand": "{n} von {alle}",
+  "@handgriff_takt_stand": {"description": "Handgriff Takt (klopfen, bis alle zusammen zählen)", "placeholders": {"n": {"type": "int"}, "alle": {"type": "int"}}},
+  "handgriff_schleifen_hilfe": "Tritt ein paarmal auf das Pedal, bis der Stein läuft.",
+  "@handgriff_schleifen_hilfe": {"description": "Handgriff Schleifen (eine Schere am Schleifstein stumpf machen)"},
+  "handgriff_schleifen_schere": "Jetzt drück die Schere auf den Stein und zieh sie der Länge nach darüber.",
+  "@handgriff_schleifen_schere": {"description": "Handgriff Schleifen (eine Schere am Schleifstein stumpf machen)"},
+  "handgriff_schleifen_langsam": "Der Stein ist müde. Tritt noch einmal auf das Pedal.",
+  "@handgriff_schleifen_langsam": {"description": "Handgriff Schleifen (eine Schere am Schleifstein stumpf machen)"},
+  "handgriff_schleifen_tipp": "Dort, wo es blitzt, ist sie noch scharf.",
+  "@handgriff_schleifen_tipp": {"description": "Handgriff Schleifen (eine Schere am Schleifstein stumpf machen)"},
+  "handgriff_vermittlung_hilfe": "Tippe auf ein Lämpchen, das blinkt, und hör hinein.",
+  "@handgriff_vermittlung_hilfe": {"description": "Handgriff Vermittlung (alte Telefonvermittlung mit Schnüren und Kurbel)"},
+  "handgriff_vermittlung_stecken": "Jetzt nimm die Schnur und steck sie unten in den richtigen Anschluss.",
+  "@handgriff_vermittlung_stecken": {"description": "Handgriff Vermittlung (alte Telefonvermittlung mit Schnüren und Kurbel)"},
+  "handgriff_vermittlung_kurbel": "Dreh die Kurbel, immer rechtsherum.",
+  "@handgriff_vermittlung_kurbel": {"description": "Handgriff Vermittlung (alte Telefonvermittlung mit Schnüren und Kurbel)"},
+  "handgriff_schere_hilfe": "Nimm die Schere, setz sie an und führ sie langsam an der Linie entlang.",
+  "@handgriff_schere_hilfe": {"description": "Handgriff Aufschneiden (mit der Schere an einer Kante entlang)"},
+  "handgriff_schere_schnell": "Langsam. Es soll nichts zerreißen.",
+  "@handgriff_schere_schnell": {"description": "Handgriff Aufschneiden (mit der Schere an einer Kante entlang)"},
+  "handgriff_schere_daneben": "Bleib an der Kante. Hier wird nur aufgemacht.",
+  "@handgriff_schere_daneben": {"description": "Handgriff Aufschneiden (mit der Schere an einer Kante entlang)"},
+  "handgriff_schere_tipp": "Immer nur ein kleines Stück, dann das nächste.",
+  "@handgriff_schere_tipp": {"description": "Handgriff Aufschneiden (mit der Schere an einer Kante entlang)"},
+  "handgriff_birne_hilfe": "Nimm eine Birne und dreh sie links herum.",
+  "@handgriff_birne_hilfe": {"description": "Handgriff Glühbirnen (am Schminkspiegel herausdrehen)"},
+  "handgriff_birne_tipp": "Links herum. Antippen geht auch, ein paarmal hintereinander.",
+  "@handgriff_birne_tipp": {"description": "Handgriff Glühbirnen (am Schminkspiegel herausdrehen)"},
+  "handgriff_birne_falsch": "Andersherum. So sitzt sie nur noch fester.",
+  "@handgriff_birne_falsch": {"description": "Handgriff Glühbirnen (am Schminkspiegel herausdrehen)"},
   "handgriff_schraffur_hilfe": "Reib mit dem Stift über das Blatt. Die Rillen bleiben weiß.",
   "@handgriff_schraffur_hilfe": {"description": "Handgriff Schraffur (durchgedrückte Schrift mit dem Bleistift freireiben)"},
   "handgriff_schraffur_tipp": "Diese Zeile kommt schon durch. Reib weiter.",
@@ -9374,6 +9485,10 @@
   "@party_solo_karte_ja": {
     "description": "Abend allein: die gewählte Tat auf der Karte bestätigen"
   },
+  "party_solo_nach_pech": "Wie geht es weiter?",
+  "@party_solo_nach_pech": {
+    "description": "Abend allein: Überschrift nach einem Wurf mit Pech (am Tisch „Tischruf“)"
+  },
   "party_solo_dank": "Danke fürs Ermitteln und Mitgruseln.",
   "@party_solo_dank": {
     "description": "Abend allein: letzter Satz unter dem Schlussbild"
@@ -9599,6 +9714,139 @@
   "buero_boden_grass": "Gras",
   "buero_boden_gasse": "Kopfstein",
   "buero_boden_snow": "Schnee",
+  "abzeichen_ohren": "Feines Gehör",
+  "@abzeichen_ohren": {
+    "description": "Abzeichen für den Ohrenzeugen"
+  },
+  "abzeichen_ohren_text": "Beschrifte im Ohrenzeugen zehn Bänder.",
+  "@abzeichen_ohren_text": {
+    "description": "Abzeichen für den Ohrenzeugen"
+  },
+  "abzeichen_goldohr": "Goldenes Ohr",
+  "@abzeichen_goldohr": {
+    "description": "Abzeichen für den Ohrenzeugen"
+  },
+  "abzeichen_goldohr_text": "Beschrifte zehn Bänder ohne Ringe und ohne Fehler.",
+  "@abzeichen_goldohr_text": {
+    "description": "Abzeichen für den Ohrenzeugen"
+  },
+  "abzeichen_zettel": "Nichts mehr ohne Zettel",
+  "@abzeichen_zettel": {
+    "description": "Abzeichen für den Ohrenzeugen"
+  },
+  "abzeichen_zettel_text": "Beschrifte alle Bänder in Poldis acht Kisten.",
+  "@abzeichen_zettel_text": {
+    "description": "Abzeichen für den Ohrenzeugen"
+  },
+  "ohr_titel": "Ohrenzeuge",
+  "ohr_unter": "Du siehst nichts. Du hörst alles.",
+  "ohr_marke": "Acht Kisten Tonband",
+  "ohr_beginnen": "Band einlegen",
+  "ohr_alle": "Alle Kisten",
+  "ohr_vorwort": "Poldi Navratil, Geräuschemacher aus Wien, hat acht Kisten voller Tonbänder hinterlassen. Auf keinem steht, wer darauf zu hören ist. Setz den Kopfhörer auf, erkenne die Leute am Gang und schreib die Zettel, die er nie geschrieben hat.",
+  "ohr_los": "Abspielen",
+  "ohr_halt": "Anhalten",
+  "ohr_zurueck": "Fünf Sekunden zurück",
+  "ohr_anfang": "Zum Anfang",
+  "ohr_tempo": "Tempo",
+  "ohr_links": "Nur linkes Ohr",
+  "ohr_rechts": "Nur rechtes Ohr",
+  "ohr_beide": "Beide Ohren",
+  "ohr_regal": "Poldis Schuhregal",
+  "ohr_regal_text": "Tippe auf Schuhe: Sie gehen ein paar Schritte. Dann tippe auf die Spur, zu der sie gehören.",
+  "ohr_hand": "{name} in der Hand. Zu welcher Spur?",
+  "@ohr_hand": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ohr_wer": "Wer geht hier?",
+  "ohr_spur": "Spur {nr}",
+  "@ohr_spur": {
+    "placeholders": {
+      "nr": {
+        "type": "int"
+      }
+    }
+  },
+  "ohr_spur_leer": "noch leer",
+  "ohr_pruefen": "Zettel prüfen",
+  "ohr_fehlt": "Auf dem Zettel ist noch etwas frei.",
+  "ohr_falsch": "{n, plural, =1{Eine Angabe stimmt nicht.} other{{n} Angaben stimmen nicht.}}",
+  "@ohr_falsch": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "ohr_welche": "Welche? (ein Stern)",
+  "ohr_nochmal": "Noch einmal hören",
+  "ohr_rat": "Poldis Rat",
+  "ohr_licht": "Licht an!",
+  "ohr_weiter": "Nächstes Band",
+  "ohr_bei_licht": "Bei Licht anhören",
+  "ohr_kisten": "Zu den Kisten",
+  "ohr_hier": "Hier ist es",
+  "ohr_hier_leer": "Halte das Band an der Stelle an und tippe auf „Hier ist es“.",
+  "ohr_hier_bei": "Markiert bei {zeit}",
+  "@ohr_hier_bei": {
+    "placeholders": {
+      "zeit": {
+        "type": "String"
+      }
+    }
+  },
+  "ohr_ringe": "Ringe zeigen",
+  "ohr_ringe_text": "Ohne Ringe zählt nur dein Gehör. Dafür gibt es ein goldenes Ohr.",
+  "ohr_gold": "Nur gehört, nichts gesehen: ein goldenes Ohr.",
+  "ohr_zu": "Öffnet nach {n} Bändern in „{kiste}“",
+  "@ohr_zu": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "kiste": {
+        "type": "String"
+      }
+    }
+  },
+  "ohr_band": "Band {nr}",
+  "@ohr_band": {
+    "placeholders": {
+      "nr": {
+        "type": "int"
+      }
+    }
+  },
+  "ohr_stand": "{n, plural, =1{Ein Band beschriftet} other{{n} Bänder beschriftet}}",
+  "@ohr_stand": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "ohr_kein_ton": "Der Ton ist aus. Darum steht unter dem Raum, was gerade zu hören wäre.",
+  "ohr_kopfhoerer": "Am besten mit Kopfhörern: Dann hörst du, ob jemand links oder rechts geht. Zu zweit geht es auch: Eine Person hat die Kopfhörer, die andere den Zettel, und ihr müsst reden.",
+  "ohr_reihe": "Tippe sie der Reihe nach an.",
+  "ohr_weniger": "Eins weniger",
+  "ohr_mehr": "Eins mehr",
+  "ohr_laedt": "Das Band wird eingelegt …",
+  "ohr_klang": "{name, select, absatz{Spitze Absätze} stiefel{Schwere Stiefel} schlappen{Pantoffeln} gummi{Quietschende Gummisohlen} holz{Hohles Holz} schlurf{Schleifende Sohlen} nagel{Genagelte Schuhe} barfuss{Nackte Füße} pfote{Pfoten mit Krallen} sandale{Leichte Sandalen} leder{Knarzendes Leder} sporn{Stiefel mit Schnallen} rad{Ein quietschendes Rad} socke{Socken} stock{Ein Stock} tuer{Eine Tür} other{Ein Geräusch}}",
+  "@ohr_klang": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "party_karte_endgueltig": "Das ist endgültig. Die anderen Möglichkeiten fallen in dieser Entscheidung dann weg.",
+  "@party_karte_endgueltig": {
+    "description": "Bestätigen einer Entscheidung: was danach nicht mehr geht"
+  },
   "kab_titel": "Rätselkabinett",
   "kab_unter": "Ein alter Schrank mit vielen Schubladen. In jeder liegt etwas, das man mit den Händen löst.",
   "kab_marke": "Knobeln",
@@ -9840,5 +10088,38 @@
   "zeitung_bote_krimi_neu": "Heute beginnt ein neuer Wochenkrimi.",
   "zeitung_bote_krimi_ende": "Heute steht drin, wer es war.",
   "abzeichen_kiebitz": "Kiebitz",
-  "abzeichen_kiebitz_text": "Bei fünf Wochenkrimis richtig getippt."
+  "abzeichen_kiebitz_text": "Bei fünf Wochenkrimis richtig getippt.",
+  "ohr_tag": "Band des Tages",
+  "ohr_tag_text": "Für alle dasselbe, montags leicht, sonntags schwer.",
+  "ohr_tag_fertig": "Für heute beschriftet. Morgen liegt ein neues da.",
+  "ohr_serie": "{n, plural, =1{Ein Tag am Stück} other{{n} Tage am Stück}}",
+  "ohr_lose": "Lose Bänder",
+  "ohr_lose_text": "Ein ganzer Karton ohne Reihenfolge. Er wird nie leer.",
+  "ohr_leicht": "Leicht",
+  "ohr_mittel": "Mittel",
+  "ohr_schwer": "Schwer",
+  "ohr_lose_stand": "{n, plural, =1{Ein loses Band beschriftet} other{{n} lose Bänder beschriftet}}",
+  "ohr_fund": "Fund {nr}",
+  "@ohr_serie": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@ohr_lose_stand": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@ohr_fund": {
+    "placeholders": {
+      "nr": {
+        "type": "int"
+      }
+    }
+  },
+  "zeitung_schein_band": "Im Dunkeln lauschen: Wer geht da?"
 }

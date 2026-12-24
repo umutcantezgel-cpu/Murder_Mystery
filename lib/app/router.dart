@@ -32,6 +32,7 @@ import '../beschattung/uebersicht.dart';
 import '../einsatz/einsatz_seite.dart';
 import '../einsatz/uebersicht.dart';
 import '../party/skript.dart';
+import '../ohrenzeuge/ohrenzeuge_seite.dart';
 import '../kabinett/kabinett_seite.dart';
 import '../zeitung/zeitung_seite.dart';
 import '../puppenhaus/gemeinsam/seite.dart';
@@ -114,6 +115,7 @@ abstract final class Routes {
 
   /// Beschattungen: Auswahl und ein einzelner Auftrag.
   static const altstadt = '/altstadt';
+  static const ohrenzeuge = '/ohrenzeuge';
   static const buero = '/buero';
   static const puppenhaus = '/puppenhaus';
   static const kabinett = '/kabinett';
@@ -264,6 +266,13 @@ GoRouter buildRouter(AppState app, {String initialLocation = Routes.start, Abend
     GoRoute(path: Routes.buero, pageBuilder: (c, s) => _fade(c, s, const BueroSeite())),
     GoRoute(path: Routes.altstadt, pageBuilder: (c, s) => _fade(c, s, const AltstadtSeite())),
     GoRoute(path: Routes.puppenrunde, pageBuilder: (c, s) => _fade(c, s, _zurueckNach(Routes.gemeinsam, const PuppenrundeSeite()))),
+    GoRoute(
+      path: Routes.ohrenzeuge,
+      pageBuilder: (c, s) {
+        final q = s.uri.queryParameters, zurueck = _woher(s);
+        return _fade(c, s, _zurueckNach(zurueck, OhrenzeugeSeite(los: q['los'] == '1', heute: q['tag'] == 'heute', zurueck: zurueck)));
+      },
+    ),
     GoRoute(
       path: Routes.puppenhaus,
       pageBuilder: (c, s) {

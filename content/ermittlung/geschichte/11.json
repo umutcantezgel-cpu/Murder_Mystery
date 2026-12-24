@@ -499,7 +499,8 @@
      "text": "Jutta durchstellen",
      "zeilen": [
       "Milo schreibt sorgfältig: „Ein Gespräch, neun Cent.“ Er unterschreibt und macht einen Durchschlag."
-     ]
+     ],
+     "raetsel": "r_jutta11"
     }
    ]
   },
@@ -760,7 +761,8 @@
      "text": "Die Kurbel drehen",
      "zeilen": [
       "Milo bittet fünfmal um ein wenig Geduld. Dann steckt er um, und du drehst."
-     ]
+     ],
+     "raetsel": "r_sechs11"
     }
    ]
   },
@@ -1965,6 +1967,63 @@
    "funde": {}
   },
   {
+   "id": "r_jutta11",
+   "art": "handgriff",
+   "titel": "Drei auf einmal",
+   "text": [],
+   "hilfen": [
+    "Tippe auf ein Lämpchen, das blinkt. Dann hörst du, wer dran ist.",
+    "Jutta gehört auf Sendung, also ins Studio. Das Seil läuft oben in der Bergstation."
+   ],
+   "geloest": [],
+   "szene": {
+    "titel": "Drei auf einmal",
+    "auftrag": "Hör hinein und steck jeden dorthin, wo er hinwill.",
+    "handgriff": "vermittlung",
+    "leitungen": [
+     {
+      "id": "crane",
+      "name": "Crane",
+      "ruf": "„Hallo? Bin ich zu spät? Meine Frau sitzt bei Ihnen auf Stuhl siebzehn. Sagen Sie ihr, der Ofen ist aus. Ich habe zweimal nachgesehen.“",
+      "nach": "foyer",
+      "gut": "Im Foyer atmet auf Stuhl siebzehn jemand sehr laut aus."
+     },
+     {
+      "id": "seidel",
+      "name": "Seidel",
+      "ruf": "„Guten Abend, hier ist Jutta. Ich müsste zu Frau Ellison. Es geht um eine Buchung. Haben Sie schon an meinen Beleg gedacht?“",
+      "nach": "studio",
+      "gut": "Der Stecker sinkt in die Watte. Man hört nichts. Genau so soll es sein."
+     },
+     {
+      "id": "falk",
+      "name": "Falk",
+      "ruf": "„Ich wohne unten am Hang und sehe Ihr Seil. Da sitzt seit einer Stunde eine Eule drauf. Hat das seine Ordnung?“",
+      "nach": "berg",
+      "gut": "„Eulen wiegen wir nicht“, sagt Enzo in der Bergstation. „Die dürfen so.“"
+     }
+    ],
+    "anschluesse": [
+     {
+      "id": "studio",
+      "name": "Studio",
+      "falsch": "„Halt!“, flüstert Milo. „Da drin ist alles auf Sendung!“"
+     },
+     {
+      "id": "berg",
+      "name": "Bergstation",
+      "falsch": "„Hier ist nur die Waage“, sagt Enzo. „Wen suchen Sie denn?“"
+     },
+     {
+      "id": "foyer",
+      "name": "Foyer",
+      "falsch": "Im Foyer sehen sich hundert Leute an. Gemeint ist keiner von ihnen."
+     }
+    ]
+   },
+   "funde": {}
+  },
+  {
    "id": "r_haelften11",
    "art": "zuordnen",
    "titel": "Sechs halbe Sätze",
@@ -2205,6 +2264,80 @@
      }
     ],
     "ende": "Du liest die Vorderseite noch einmal, dann die Rückseite. Zwei Tage lang hast du gewusst, was in diesem Umschlag steht. Du hast es sogar geglaubt. Du hättest nur aufmachen müssen."
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_sechs11",
+   "art": "handgriff",
+   "titel": "Fünfmal dieselbe Frage",
+   "text": [],
+   "hilfen": [
+    "Tippe die Lämpchen an, die blinken. Es reicht, dass jemand zuhört.",
+    "Deine Schnur ist die ganz rechte. Sie gehört in die Buchse ohne Schild."
+   ],
+   "geloest": [],
+   "szene": {
+    "titel": "Fünfmal dieselbe Frage",
+    "auftrag": "Hör allen zu. Dann ruf auf der Buchse ohne Schild an.",
+    "handgriff": "vermittlung",
+    "leitungen": [
+     {
+      "id": "crane",
+      "name": "Crane",
+      "ruf": "„Bei uns ist es auf einmal so still. Ist ihr etwas passiert? Gut, ich warte. Zu spät bin ich sowieso.“"
+     },
+     {
+      "id": "falk",
+      "name": "Falk",
+      "ruf": "„Ich muss um drei in die Backstube. Aber ich schlafe erst, wenn ich weiß, wie es ihr geht. Ich warte.“"
+     },
+     {
+      "id": "seidel",
+      "name": "Seidel",
+      "ruf": "„Hier ist Jutta. Das ist jetzt mein zweites Gespräch. Das bezahle ich auch. Geht es ihr gut?“"
+     },
+     {
+      "id": "wren",
+      "name": "Wren",
+      "ruf": "„Guten Abend, Telefon. Ich bin es noch einmal, diesmal ohne Vorhang. Geht es ihr gut?“"
+     },
+     {
+      "id": "ellison",
+      "name": "Ellison",
+      "ruf": "„Hier ist Rojda. Bitte sag mir, dass das an der Leitung liegt. Geht es ihr gut?“"
+     },
+     {
+      "id": "regie",
+      "name": "Regie",
+      "ruf": "Hier ist niemand dran. Das ist deine eigene Schnur.",
+      "nach": "gondel",
+      "gut": "Der Stecker passt. Als hätte jemand diese Buchse all die Jahre sauber gehalten."
+     }
+    ],
+    "anschluesse": [
+     {
+      "id": "studio",
+      "name": "Studio",
+      "falsch": "Im Studio klingelt es vor einem leeren Stuhl."
+     },
+     {
+      "id": "gondel",
+      "name": "",
+      "falsch": ""
+     },
+     {
+      "id": "foyer",
+      "name": "Foyer",
+      "falsch": "Im Foyer sehen hundert Leute auf. Sie ist nicht dabei."
+     },
+     {
+      "id": "berg",
+      "name": "Bergstation",
+      "falsch": "„Bei mir ist sie nicht“, sagt Enzo. „Sie ist dazwischen.“"
+     }
+    ],
+    "kurbel": "Jetzt dreh die Kurbel. Dreimal herum, und nicht aufhören."
    },
    "funde": {}
   },

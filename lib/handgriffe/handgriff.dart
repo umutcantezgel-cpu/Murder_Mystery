@@ -122,6 +122,24 @@ enum HandgriffArt {
   /// Mit dem Bleistift über ein leeres Blatt reiben, bis die durchgedrückte Schrift zu lesen ist.
   schraffur,
 
+  /// Die Glühbirnen an einem Schminkspiegel herausdrehen, bis es jemandem nicht mehr zu hell ist.
+  gluehbirnen,
+
+  /// Mit der Schere an einer Kante entlang, bis ein Brief oder ein Buch aufgeht.
+  aufschneiden,
+
+  /// Ein Streichholz anreißen und das Licht mit Wunderkerzen von Paar zu Paar weitergeben.
+  wunderkerzen,
+
+  /// Im Takt einer Uhr klopfen, bis alle, die mitzählen, dasselbe rufen.
+  takt,
+
+  /// Einen Schleifstein treten und eine Schere daran stumpf machen.
+  schleifen,
+
+  /// An einer alten Telefonvermittlung hineinhorchen, verbinden und kurbeln.
+  vermittlung,
+
   /// Weichen stellen und Büchsen durch eine alte Rohrpost schicken.
   rohrpost,
 

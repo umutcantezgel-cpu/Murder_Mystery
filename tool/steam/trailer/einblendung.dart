@@ -179,11 +179,14 @@ class Einblendung extends StatelessWidget {
 
 /// Letztes Bild: das Titelbild der Steam-Bibliothek, langsam näher, davor der Name.
 class Schlussbild extends StatelessWidget {
-  const Schlussbild({super.key, required this.zeit, required this.held, required this.sprache});
+  const Schlussbild({super.key, required this.zeit, required this.held, required this.sprache, this.unter});
 
   final ValueNotifier<double> zeit;
   final ImageProvider held;
   final String sprache;
+
+  /// Was unter dem Namen steht, wenn es nicht der Satz des Trailers ist.
+  final Zeile? unter;
 
   @override
   Widget build(BuildContext context) {
@@ -254,7 +257,10 @@ class Schlussbild extends StatelessWidget {
                             padding: const EdgeInsets.fromLTRB(38, 12, 46, 9),
                             decoration: ShapeDecoration(color: f.signal, shape: const MSchraege(schraege: 18, links: true)),
                             child: Text(
-                              sprache == 'en' ? 'A MURDER MYSTERY NIGHT FOR 1 TO 20' : 'DER KRIMI-ABEND FÜR 1 BIS 20 LEUTE',
+                              switch (this.unter) {
+                                null => sprache == 'en' ? 'A MURDER MYSTERY NIGHT FOR 1 TO 20' : 'DER KRIMI-ABEND FÜR 1 BIS 20 LEUTE',
+                                final u => (sprache == 'en' ? u.en : u.de).toUpperCase(),
+                              },
                               maxLines: 1,
                               softWrap: false,
                               style: TextStyle(
