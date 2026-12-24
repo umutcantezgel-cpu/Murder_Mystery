@@ -6,6 +6,7 @@ import 'package:mordakte_core/mordakte_core.dart' show LookDef, Rng;
 import '../handgriffe/bild/reihe_toene.dart' show Reihentoene;
 import '../handgriffe/lampen_spiel.dart';
 import '../handgriffe/locken_spiel.dart';
+import '../handgriffe/pantomime_spiel.dart' show pantomimenKartei;
 import '../handgriffe/rohrpost_spiel.dart';
 import '../handgriffe/schritte_spiel.dart';
 
@@ -89,6 +90,7 @@ class Werkstatt {
         'waage' => _waage(r, s, v),
         'bilderreihe' => _bilderreihe(r, s, v),
         'hoerfolge' => _hoerfolge(r, s, v),
+        'pantomime' => _pantomime(r, s, v),
         'streifen' => _streifen(r, s, v),
         'klavier' => _klavier(r, s),
         'schloss' => _schloss(r, s, v),
@@ -196,6 +198,29 @@ class Werkstatt {
       'anfang': _t(r.pick(v['anfang']! as List)),
       'bilder': [
         for (final m in motive.take(s + 4)) {'id': m, 'text': _t(r.pick(v[m]! as List))},
+      ],
+    };
+  }
+
+  /// Zwei bis vier Dinge raten. Je höher die Stufe, desto mehr Karten liegen aus, und desto ähnlicher sind sie sich.
+  Json _pantomime(Rng r, int s, Json v) {
+    final namen = v['dinge']! as Map, wer = leute.keys.elementAt(r.nextInt(leute.length)), ein = {'A': leute[wer]!.name}, alle = [...namen.keys.cast<String>()]..shuffleMit(r);
+    final runden = alle.take(const [2, 2, 3, 3, 4][s]).toList(), karten = {...runden};
+    int gleich(String x) => [for (final g in runden) pantomimenKartei[g]!.where(pantomimenKartei[x]!.contains).length].fold(0, (a, b) => a > b ? a : b);
+    final uebrig = alle.skip(runden.length).toList(), nah = [for (final x in uebrig) if (gleich(x) > 0) x], fern = [for (final x in uebrig) if (gleich(x) == 0) x];
+    final n = const [5, 6, 8, 9, 10][s], aehnlich = const [1, 2, 4, 6, 9][s];
+    karten
+      ..addAll(nah.take(aehnlich.clamp(0, n - runden.length)))
+      ..addAll([...fern, ...nah].where((x) => !karten.contains(x)).take(n - karten.length));
+    return {
+      'wer': wer,
+      'anfang': _satz(r.pick(v['anfang']! as List), ein),
+      'falsch': [for (final f in v['falsch']! as List) _satz(f, ein)],
+      'runden': [
+        for (final (i, x) in runden.indexed) {'id': x, 'gut': _satz((v['gut']! as List)[(i + s) % (v['gut']! as List).length], ein)},
+      ],
+      'karten': [
+        for (final x in [...karten]..shuffleMit(r)) {'id': x, 'name': _t(namen[x])},
       ],
     };
   }

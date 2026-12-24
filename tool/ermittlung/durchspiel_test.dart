@@ -5,8 +5,8 @@
 // GERAET: handy, klein, quer, laptop, pc. SAAT ändert die Reihenfolge, SCHRIFT vergrößert die Schrift, BILD=1 legt zu
 // jedem Fund ein Bild nach build/bild/durchspiel/, NEUSTART=1 beendet die App mitten in Szenen, TASTEN=1 nimmt nur die
 // Tasten, die auch der Controller hat, und schreibt nach build/durchspiel/wege/, wie viele es bis zu jedem Knopf waren.
-// ABGEBEN=1 löst keine Aufgabe, sondern drückt auf „Tipp“, bis jemand anders übernimmt. Viele Kapitel auf einmal:
-// tool/ermittlung/durchspielen.py
+// ABGEBEN=1 löst keine Aufgabe, sondern drückt auf „Tipp“, bis jemand anders übernimmt.
+// Viele Kapitel auf einmal: tool/ermittlung/durchspielen.py
 // ignore_for_file: invalid_use_of_visible_for_testing_member
 import 'dart:convert';
 import 'dart:io';
@@ -512,6 +512,8 @@ class _Spieler {
     for (final MapEntry(key: luecke, value: x) in b.luecken.entries) {
       if (stand.eingesetzt(luecke) == x.wort) continue;
       final wort = b.listen[x.liste]![x.wort].text;
+      // Das Blatt rollt noch zur nächsten freien Lücke; erst danach zählt das eigene Rollen.
+      await warte(2);
       await t.ensureVisible(find.byKey(ValueKey('luecke-$luecke')));
       // Die erste freie Lücke ist schon offen; noch einmal getippt ginge sie zu.
       if (find.widgetWithText(Wortkarte, wort).evaluate().isEmpty || !_offen(b, luecke)) await tippe(find.byKey(ValueKey('luecke-$luecke')), 'Lücke $luecke');

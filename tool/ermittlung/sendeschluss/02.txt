@@ -89,21 +89,68 @@ Er hat noch vier Minuten, bis Besuch kommt. Du auch.
 = Guess what he needs
 Poldi nickt so heftig, dass seine Fliege aufgeht.
 = Poldi nods so hard that his bow tie comes undone.
-@raetsel r_pantomime art=auswahl
+@raetsel r_pantomime art=handgriff
 # Was fehlt ihm?
 = What is he missing?
+Errate, was Poldi ohne ein Wort zeigt.
+= Guess what Poldi is showing you without a word.
+$ handgriff: "pantomime"
+$ wer: "poldi"
++anfang
+Im Deckel seiner Kiste steckt zu jedem Geräusch eine Karte. Schau ihm zu, dann halte die richtige hoch.
+= In the lid of his box there is a card for every sound. Watch him, then hold up the right one.
++runde tasse gesten=trinken,ruehren,heiss klang=szene_ruehren:0.8
+Drinnen rührt Lord Ashcombe in einer leeren Tasse. Man hört nichts. Vierzehn Millionen Menschen hören nichts.
+= In the drawing room Lord Ashcombe is stirring an empty cup. There is no sound. Fourteen million people are hearing no sound.
+! Er zieht eine Tasse unter dem Tisch hervor und rührt. Drinnen lächelt Lord Ashcombe, als wäre es seine.
+= He pulls a cup from under the table and stirs. In the drawing room Lord Ashcombe smiles as if it were his.
++runde blech gesten=gross,laut,ohr klang=szene_donnerblech:0.8
+Im Drehbuch steht jetzt ein Gewitter. Vor dem Fenster steht ein Mann mit einer Taschenlampe und blinkt.
+= Now the script says thunderstorm. Outside the window stands a man with a torch, flashing it.
+! Einmal kräftig am Blech gewackelt. Hinter dir duckt sich ein Kabelträger, und der war bei der Probe dabei.
+= One good shake of the metal sheet. Behind you a cable man ducks, and he was at the rehearsal.
++runde glocke gesten=ohr,schuetteln,karpfen
 Ohr. Etwas Kleines am Griff, das man schüttelt. Und gleich kommt Besuch.
 = Ear. Something small with a handle that you shake. And a visitor is about to arrive.
-$ loesung: [2]
-+optionen
-Ein Salzstreuer
-= A salt cellar
-Eine Glocke
-= A bell
-Ein Thermometer
-= A thermometer
-Ein Hustensaft
-= Some cough syrup
+! Die Glocke. Er zeigt unter den Tisch. Dort ist eine leere Stelle im Staub, genau so groß wie eine Glocke.
+= The bell. He points under the table. There is an empty patch in the dust there, exactly the size of a bell.
++karte tasse was=teetasse
+# Teetasse
+= Teacup
++karte blech was=donnerblech
+# Donnerblech
+= Thunder sheet
++karte glocke was=glocke passt=ohr,schuetteln,karpfen,klopfen
+# Glocke
+= Bell
++karte salz was=salzstreuer passt=schuetteln
+# Salzstreuer
+= Salt cellar
+Er sieht das Salz an, dann dich. So schlecht kocht hier niemand.
+= He looks at the salt, then at you. Nobody here cooks as badly as that.
++karte saft was=flaeschchen passt=trinken,schuetteln
+# Hustensaft
+= Cough syrup
+Er ist nicht heiser. Er darf nur nicht. Das ist ein großer Unterschied, zeigt er mit beiden Händen.
+= He isn't hoarse. He just isn't allowed to speak. That is a big difference, he shows with both hands.
++karte schluessel was=schluesselbund passt=drehen,schuetteln,ohr
+# Schlüsselbund
+= Bunch of keys
+Er überlegt kurz. Nein. Wer zu Besuch kommt, hat eben keinen Schlüssel.
+= He thinks for a moment. No. Visitors are exactly the people who have no key.
++karte nuss was=kokosnuss
+# Kokosnuss
+= Coconut
+Damit kommen die Pferde. Er zeigt auf den Kalender. Die Pferde kommen am Freitag.
+= That one is for the horses. He points at the calendar. The horses come on Friday.
++karte wind was=windmaschine passt=kurbeln,gross,laut
+# Windmaschine
+= Wind machine
+Er pustet dir ins Gesicht und schüttelt den Kopf. Wind kann er selbst.
+= He blows in your face and shakes his head. Wind he can do himself.
++daneben
+Er schließt die Augen und zählt stumm bis drei. Dann fängt er freundlich von vorn an.
+= He closes his eyes and counts silently to three. Then he kindly starts again.
 ? Was hört man, wenn jemand an der Haustür steht?
 = What do you hear when somebody is at the front door?
 @stelle trommel ort=kabeltrommel wenn=raetsel:r_pantomime

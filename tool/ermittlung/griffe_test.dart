@@ -38,7 +38,8 @@ class _Platte extends AssetBundle {
 
 void main() {
   final umgebung = Platform.environment;
-  final geraete = (umgebung['GERAET'] ?? 'handy').split(','), sprache = umgebung['SPRACHE'] ?? 'de', nur = umgebung['NUR']?.split(','), bild = umgebung['BILD'], tasten = umgebung['TASTEN'] != null, tipp = tasten || umgebung['TIPP'] != null, abgeben = umgebung['TIPP'] != 'allein';
+  final geraete = (umgebung['GERAET'] ?? 'handy').split(','), sprache = umgebung['SPRACHE'] ?? 'de', nur = umgebung['NUR']?.split(','), bild = umgebung['BILD'];
+  final tasten = umgebung['TASTEN'] != null, tipp = tasten || umgebung['TIPP'] != null, abgeben = umgebung['TIPP'] != 'allein' && !tasten;
   final schrift = double.parse(umgebung['SCHRIFT'] ?? '1');
   final kapitel = umgebung['KAP']?.split(',') ?? ((jsonDecode(File('content/ermittlung/index.json').readAsStringSync()) as Map)['kapitel'] as List).cast<String>();
   final platte = _Platte();

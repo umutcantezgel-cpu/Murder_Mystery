@@ -11005,6 +11005,41 @@ class LEn extends L {
       'Look through them once more. Everything is right.';
 
   @override
+  String get handgriff_pantomime_auftrag =>
+      'Guess what somebody here is showing you without words.';
+
+  @override
+  String get handgriff_pantomime_hilfe =>
+      'Watch closely, then hold up the card that fits. The badges on the table show a gesture once more.';
+
+  @override
+  String get handgriff_pantomime_ruhe => 'Quiet please';
+
+  @override
+  String handgriff_pantomime_stand(int nummer, int von) {
+    return '$nummer of $von';
+  }
+
+  @override
+  String get handgriff_pantomime_falsch =>
+      'A firm shake of the head. That isn’t it at all.';
+
+  @override
+  String get handgriff_pantomime_knapp =>
+      'A flat hand wobbles. Part of it is right, just not all of it.';
+
+  @override
+  String get handgriff_pantomime_tipp_geste =>
+      'Pay special attention to this gesture.';
+
+  @override
+  String get handgriff_pantomime_tipp_weniger =>
+      'These cards fit least of all. Put them aside.';
+
+  @override
+  String get handgriff_pantomime_tipp_karte => 'Hold up this card.';
+
+  @override
   String get handgriff_toene_hilfe =>
       'Tap a sound to hear it. Then drag it to its place.';
 
