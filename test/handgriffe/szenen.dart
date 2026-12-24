@@ -554,6 +554,64 @@ const aufzugSzene = <String, Object?>{
   ],
 };
 
+/// Handwerk: wischen, tragen, schrauben, klopfen, festhalten.
+const uhrwerkSzene = <String, Object?>{
+  'handgriff': 'handwerk',
+  'bild': 'uhrwerk',
+  'id': 'uhrwerk',
+  'titel': 'Uhrwerk',
+  'auftrag': 'Setz die Uhr zusammen.',
+  'schritte': [
+    {'id': 'mohn', 'teil': 'platte', 'art': 'wischen', 'text': 'Ausbürsten.'},
+    {'id': 'federhaus', 'art': 'tragen', 'text': 'Federhaus.', 'frueh': 'Erst der Mohn.'},
+    {'id': 'raeder', 'teil': 'rad1,rad2,rad3', 'art': 'tragen', 'langsam': true, 'text': 'Räder.'},
+    {'id': 'unruh', 'art': 'tragen'},
+    {'id': 'blatt', 'art': 'tragen', 'frueh': 'Das ist noch das Tablett.'},
+    {'id': 'schrauben', 'teil': 'schraube1,schraube2', 'art': 'drehen', 'mal': 1},
+    {'id': 'kurz', 'art': 'tragen'},
+    {'id': 'lang', 'art': 'tragen'},
+  ],
+  'rufe': [
+    {'id': 'uebrig', 'text': 'Keiner weiß, wohin.'},
+    {'id': 'eile', 'text': 'Ruhige Hände.'},
+  ],
+};
+const kaminSzene = <String, Object?>{
+  'handgriff': 'handwerk',
+  'bild': 'kaminfeuer',
+  'id': 'kamin',
+  'titel': 'Kamin',
+  'auftrag': 'Mach Feuer.',
+  'schritte': [
+    {'id': 'klappe', 'text': 'Klappe.'},
+    {'id': 'scheite', 'teil': 'scheit1,scheit2,scheit3', 'art': 'tragen', 'text': 'Scheite.'},
+    {'id': 'spaene', 'art': 'tragen'},
+    {'id': 'schachtel'},
+    {'id': 'streichholz', 'art': 'tragen'},
+    {'id': 'foen', 'art': 'tragen', 'frueh': 'Noch nicht.'},
+    {'id': 'pusten', 'teil': 'abzug', 'art': 'druecken', 'sek': 3},
+  ],
+  'rufe': [
+    {'id': 'los', 'text': 'Dranbleiben!'},
+  ],
+};
+const abfahrtSzene = <String, Object?>{
+  'handgriff': 'maschine',
+  'bild': 'abfahrt',
+  'id': 'abfahrt',
+  'titel': 'Abfahrt',
+  'auftrag': 'Lass den Zug abfahren.',
+  'gaeste': ['a', 'b', 'c', 'd', 'e', 'f', 'g'],
+  'schritte': [
+    {'id': 'leute', 'teil': 'gast1,gast2,gast3,gast4,gast5,gast6,gast7,gast8', 'art': 'klopfen', 'mal': 1},
+    {'id': 'gurt'},
+    {'id': 'bremse', 'art': 'drehen', 'mal': 2},
+    {'id': 'laterne', 'art': 'drehen', 'mal': 0.5},
+    {'id': 'pfeife', 'art': 'druecken', 'sek': 2.4},
+    {'id': 'boden', 'art': 'druecken', 'sek': 3},
+  ],
+};
+
 /// Zwiebelbrot: schneiden, streuen, gießen, kneten, formen, zudecken.
 const kochenSzene = <String, Object?>{
   'handgriff': 'kochen',

@@ -17753,6 +17753,24 @@ abstract class L {
   /// **'Zu schnell. Zähl langsamer.'**
   String get handgriff_chemie_eile;
 
+  /// Handgriff Maschine
+  ///
+  /// In de, this message translates to:
+  /// **'Nimm ein Stück und bring es dorthin, wo es hingehört. Antippen geht auch.'**
+  String get handgriff_handwerk_hilfe;
+
+  /// Handgriff Maschine
+  ///
+  /// In de, this message translates to:
+  /// **'Dranbleiben. Nicht loslassen, bis es reicht.'**
+  String get handgriff_maschine_los;
+
+  /// Handgriff Maschine
+  ///
+  /// In de, this message translates to:
+  /// **'Das gehört nicht dazu.'**
+  String get handgriff_maschine_fremd;
+
   /// Handgriff Aufschneiden (mit der Schere an einer Kante entlang)
   ///
   /// In de, this message translates to:

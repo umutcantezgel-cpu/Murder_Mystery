@@ -5,17 +5,25 @@ import 'package:flutter/widgets.dart';
 import 'package:mordakte_core/mordakte_core.dart' show LookDef;
 
 import '../maschine_spiel.dart';
+import 'abfahrt.dart';
 import 'aufzug.dart';
+import 'kaminfeuer.dart';
 import 'notstrom.dart';
 import 'seilbahn.dart';
 import 'stift.dart';
+import 'uhrwerk.dart';
 
 /// Ein Teil, das man anfassen kann: wo der Griff sitzt, wohin er sich schieben lässt und wie nah man heranmuss.
 class Maschinenteil {
-  const Maschinenteil(this.ort, {this.weg = Offset.zero, this.griff = 5.5});
+  const Maschinenteil(this.ort, {this.weg = Offset.zero, this.griff = 5.5, this.naehe = 7, this.flecken = const []});
 
   final Offset ort, weg;
-  final double griff;
+
+  /// Wie nah man zum Anfassen heranmuss, und wie genau man beim Ablegen treffen muss.
+  final double griff, naehe;
+
+  /// Was beim Wischen wegmuss, in Einheiten der Maschine.
+  final List<Offset> flecken;
 }
 
 /// Was sich an der Maschine gerade bewegt, unabhängig von den Regeln.
@@ -31,7 +39,14 @@ class Maschinenlage {
 
   /// Wo die Taschenlampe hinleuchtet, in Einheiten der Szene.
   Offset lampe = Offset.zero;
+
+  /// Wie weit ein getragenes Stück von seinem Ausgangsplatz weg ist, und welches gerade in der Hand liegt.
+  final frei = <String, Offset>{};
+  String? hand;
   LookDef? wer;
+
+  /// Wer sonst noch zu sehen ist, der Reihe nach.
+  List<LookDef> gaeste = const [];
 }
 
 /// Eine Maschine, von vorn gesehen. Die Teile sitzen hochkant woanders als quer.
@@ -45,6 +60,9 @@ abstract class Maschinenbild {
   static Maschinenbild von(String was, Rect frei, Size g) => switch (was) {
     'seilbahn' => Seilbahn(frei, g),
     'aufzug' => Aufzug(frei, g),
+    'uhrwerk' => Uhrwerk(frei, g),
+    'kaminfeuer' => Kaminfeuer(frei, g),
+    'abfahrt' => Abfahrt(frei, g),
     _ => Notstrom(frei, g),
   };
 
@@ -62,6 +80,19 @@ abstract class Maschinenbild {
   /// Wo der Griff von [teil] gerade ist.
   Offset ort(String teil, double wert) => ecke + (teile[teil]!.ort + teile[teil]!.weg * wert) * m;
 
+  /// Wo [teil] gerade liegt, in Einheiten der Maschine: an seinem Platz, unterwegs oder am Ziel.
+  Offset wo(String teil, MaschinenSpiel s, Maschinenlage l) => teile[teil]!.ort + (l.frei[teil] ?? teile[teil]!.weg * s.wert(teil));
+
+  /// Ein Werkzeug, das für ein anderes Teil steht: Wer den Pinsel nimmt, meint die Platte.
+  Map<String, String> get statt => const {};
+
+  /// Gibt es [teil] schon oder noch?
+  bool da(String teil, MaschinenSpiel s) => true;
+
+  /// Wie es klingt, wenn [teil] sitzt oder darauf geklopft wird, und wie weit der Lappen reicht.
+  String klang(String teil) => 'stufe';
+  double get lappen => 5;
+
   /// Alles, was sich nicht bewegt. Gezeichnet in m, der Nullpunkt ist die Ecke; die Fläche reicht darüber hinaus.
   void hinten(Canvas c, Rect alles);
 
@@ -70,6 +101,9 @@ abstract class Maschinenbild {
 
   /// Licht und Dunkel über allem, in Einheiten der Szene.
   void licht(Canvas c, MaschinenSpiel spiel, Maschinenlage l) {}
+
+  /// Gibt Bilder frei, die das Bild sich gemerkt hat.
+  void dispose() {}
 
   Rect get alles => Rect.fromLTWH(-ecke.dx / m, -ecke.dy / m, g.width / m, g.height / m);
 }

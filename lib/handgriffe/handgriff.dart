@@ -179,6 +179,9 @@ enum HandgriffArt {
   /// Eine Probe im Reagenzglas: wärmen, tropfen, zählen, Papier eintauchen.
   chemie,
 
+  /// Etwas zusammensetzen, putzen, anzünden, festhalten: Stück für Stück mit der Hand, wie [maschine].
+  handwerk,
+
   /// Eine Nummer vom Zettel erraten und auf einer Wählscheibe wählen.
   waehlscheibe,
 

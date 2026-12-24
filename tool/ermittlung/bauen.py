@@ -407,7 +407,7 @@ def handgriff(d, b, felder, kapitel):
             # `regler`: was man hört, sobald er offen ist, was bei zu viel geschieht und was jemand sagt, wenn der Zeiger oben ist und die Nadel nicht im Grünen
             szene[t.typ] = zusammen(d, zeilen)
             continue
-        if t.typ == 'schritt' and szene['handgriff'] in ('maschine', 'chemie'):
+        if t.typ == 'schritt' and szene['handgriff'] in ('maschine', 'handwerk', 'chemie'):
             # `+schritt auf teil=bremse art=ziehen langsam=ja`, darunter die Zeile der Anleitung (kommt auch als Tipp), mit `! `,
             # was geschieht, wenn es getan ist, und mit `> `, was jemand sagt, wenn man das Teil zu früh anfasst
             szene.setdefault('schritte', []).append(
@@ -421,14 +421,14 @@ def handgriff(d, b, felder, kapitel):
                 {'id': t.id} | {k: wert(v) for k, v in t.werte.items()} | ({'name': titel(t)} if t.worte_text('#') else {}) | ({'text': zusammen(d, zeilen)} if zeilen else {})
                 | ({'gut': zusammen(d, t.worte_text('!'))} if t.worte_text('!') else {}) | ({'frueh': zusammen(d, t.worte_text('>'))} if t.worte_text('>') else {}))
             continue
-        if t.typ == 'ruf' and szene['handgriff'] in ('kochen', 'maschine', 'chemie'):
+        if t.typ == 'ruf' and szene['handgriff'] in ('kochen', 'maschine', 'handwerk', 'chemie'):
             # `+ruf eile` (kochen: eile, erst, brennt, weint, nachsehen, spaeter; maschine: eile, laeuten, lahm, ungeduld, zukurz, zuweit, spaeter; chemie: warm, einer, nass, brodelt, zuviel, eile, spaeter), mehrere derselben Art der Reihe nach
             szene.setdefault('rufe', []).append({'id': t.id, 'text': zusammen(d, zeilen)})
             continue
-        if t.typ == 'rat' and szene['handgriff'] in ('kochen', 'maschine', 'chemie'):
+        if t.typ == 'rat' and szene['handgriff'] in ('kochen', 'maschine', 'handwerk', 'chemie'):
             szene.setdefault('tipps', []).append({'text': zusammen(d, zeilen)})
             continue
-        if t.typ == 'anfang' and szene['handgriff'] in ('kochen', 'maschine', 'chemie'):
+        if t.typ == 'anfang' and szene['handgriff'] in ('kochen', 'maschine', 'handwerk', 'chemie'):
             szene['anfang'] = zusammen(d, zeilen)
             continue
         if t.typ == 'schritt' and szene['handgriff'] == 'taschenuhr':

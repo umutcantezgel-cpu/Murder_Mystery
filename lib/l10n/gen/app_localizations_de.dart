@@ -10894,6 +10894,17 @@ class LDe extends L {
   String get handgriff_chemie_eile => 'Zu schnell. Zähl langsamer.';
 
   @override
+  String get handgriff_handwerk_hilfe =>
+      'Nimm ein Stück und bring es dorthin, wo es hingehört. Antippen geht auch.';
+
+  @override
+  String get handgriff_maschine_los =>
+      'Dranbleiben. Nicht loslassen, bis es reicht.';
+
+  @override
+  String get handgriff_maschine_fremd => 'Das gehört nicht dazu.';
+
+  @override
   String get handgriff_schere_hilfe =>
       'Nimm die Schere, setz sie an und führ sie langsam an der Linie entlang.';
 

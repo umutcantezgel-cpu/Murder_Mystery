@@ -156,7 +156,7 @@ class HandgriffSzene extends StatelessWidget {
         HandgriffArt.sicherungen => Sicherungskasten(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.taschenuhr => UhrOeffnen(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.kochen => Kochen(szene: szene, onFertig: onFertig, onZurueck: zurueck),
-        HandgriffArt.maschine => Maschine(szene: szene, onFertig: onFertig, onZurueck: zurueck, leute: leute),
+        HandgriffArt.maschine || HandgriffArt.handwerk => Maschine(szene: szene, onFertig: onFertig, onZurueck: zurueck, leute: leute),
         HandgriffArt.chemie => Chemie(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.waehlscheibe => Waehlscheibe(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.takt => TaktGeben(szene: szene, onFertig: onFertig, onZurueck: zurueck),

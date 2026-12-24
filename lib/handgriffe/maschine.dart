@@ -14,7 +14,8 @@ import 'maschine_spiel.dart';
 import 'rahmen.dart';
 import 'zustand.dart';
 
-/// Eine Maschine von Hand in Gang setzen: Hahn, Klappe, Kurbel, Hebel, Klingel, Bremse ([MaschinenSpiel]).
+/// Eine Maschine von Hand in Gang setzen: Hahn, Klappe, Kurbel, Hebel, Klingel, Bremse ([MaschinenSpiel]). Als `handwerk`
+/// auch: etwas zusammensetzen, putzen, anzünden, festhalten.
 class Maschine extends StatefulWidget {
   const Maschine({super.key, required this.szene, required this.onFertig, required this.onZurueck, this.leute});
 
@@ -34,6 +35,7 @@ class _MaschineState extends HandgriffZustand<Maschine> {
   MaschinenSpiel get spiel => _spiel;
   Maschinenbild get bild => _bild;
   final _lage = Maschinenlage();
+  Maschinenbild? _altes;
   late Maschinenbild _bild;
   ui.Image? _wand;
   Size? _groesse;
@@ -49,12 +51,14 @@ class _MaschineState extends HandgriffZustand<Maschine> {
   void initState() {
     super.initState();
     if (widget.szene.text('wer') case final w when w.isNotEmpty) _lage.wer = widget.leute?.call(w)?.look;
+    _lage.gaeste = [for (final w in widget.szene['gaeste'] as List? ?? const []) ?widget.leute?.call('$w')?.look];
   }
 
   @override
   void dispose() {
     Klang.instanz.dauertoene();
     _wand?.dispose();
+    _altes?.dispose();
     _spiel.dispose();
     super.dispose();
   }
@@ -66,7 +70,8 @@ class _MaschineState extends HandgriffZustand<Maschine> {
   void vermessen(Rect frei, Size pixel, double dichte) {
     if (_groesse == pixel) return;
     _groesse = pixel;
-    _bild = Maschinenbild.von(widget.szene.text('bild'), frei, flaeche);
+    _altes?.dispose();
+    _bild = _altes = Maschinenbild.von(widget.szene.text('bild'), frei, flaeche);
     _maus = _lage.lampe = frei.center;
     final d = math.min(dichte, 2.0);
     _wand?.dispose();
@@ -97,21 +102,23 @@ class _MaschineState extends HandgriffZustand<Maschine> {
     melde(l[n % l.length]);
   }
 
+  /// Wo [teil] gerade ist, in Einheiten der Szene.
+  Offset _ort(String teil) => _bild.ecke + _bild.wo(teil, _spiel, _lage) * _bild.m;
+
   /// Das Teil unter dem Finger. Was gerade dran ist, geht vor, wenn zwei übereinander sitzen.
   String? _bei(Offset p) {
-    final jetzt = _spiel.jetzt?.teil;
+    final jetzt = _spiel.jetzt?.teile ?? const <String>[];
     String? nah;
     var weit = double.infinity;
     for (final e in _bild.teile.entries) {
-      // Was erst noch hingehört, gibt es noch nicht: die Welle hat ohne Kurbel keinen Griff.
-      if (e.key == 'welle' && _spiel.wert('kurbel') < 1) continue;
-      if (e.key == 'kurbel' && _bild.teile.containsKey('welle') && _spiel.wert('kurbel') >= 1) continue;
-      final d = (p - _bild.ort(e.key, _spiel.wert(e.key))).distance - math.max(e.value.griff * _bild.m, rand);
-      if (d > 0) continue;
-      if (e.key == jetzt) return jetzt;
-      if (d < weit) {
+      final k = _bild.statt[e.key] ?? e.key;
+      if (!_bild.da(e.key, _spiel) || _spiel.erledigt.contains(k)) continue;
+      // Kleines liegt oft auf Großem: Wer näher an der Mitte ist, gewinnt.
+      final d = (p - _ort(e.key)).distance / math.max(e.value.griff * _bild.m, rand), dran = jetzt.contains(k);
+      if (d > 1 || nah != null && jetzt.contains(nah) && !dran) continue;
+      if (d < weit || dran && !jetzt.contains(nah)) {
         weit = d;
-        nah = e.key;
+        nah = k;
       }
     }
     return nah;
@@ -126,6 +133,12 @@ class _MaschineState extends HandgriffZustand<Maschine> {
     final wartet = _spiel.jetzt?.art == Bedienung.warten, teil = _bei(p);
     if (teil == null) return;
     _beginne();
+    // Was hier nichts zu suchen hat, sagt es selbst.
+    if (_spiel.schritte.every((s) => !s.teile.contains(teil))) {
+      _lage.wackelt[teil] = 1;
+      Haptics.medium();
+      return _sage(teil, L.of(context).handgriff_maschine_fremd);
+    }
     final (:was, :schritt) = _spiel.fasse(teil);
     if (was != Maschinenereignis.nichts) {
       if (!wartet) _lage.wackelt[teil] = 1;
@@ -134,8 +147,28 @@ class _MaschineState extends HandgriffZustand<Maschine> {
     }
     if (schritt == null) return;
     _teil = teil;
+    _um = zeit.value;
     _winkel = (p - _bild.ort(teil, 0)).direction;
     Haptics.light();
+    switch (schritt.art) {
+      case Bedienung.tragen:
+        _lage
+          ..hand = teil
+          ..frei[teil] = _lage.frei[teil] ?? Offset.zero;
+        Klang.instanz.spiele('karte', laut: 0.3);
+      case Bedienung.wischen:
+        _lage.hand = teil;
+        _wische(p, schritt, teil);
+      case Bedienung.druecken:
+        _spiel.druecke();
+      case Bedienung.klopfen:
+        _lage.runde = 0;
+        Klang.instanz.spiele(_bild.klang(teil), laut: 0.7);
+        _melde(_spiel.klopfe(), schritt, teil);
+        _teil = null;
+      default:
+        break;
+    }
   }
 
   @override
@@ -143,7 +176,7 @@ class _MaschineState extends HandgriffZustand<Maschine> {
     final d = p - _letzte, dt = math.max(zeit.value - _um, 1 / 60);
     _maus = p;
     final teil = _teil, s = _spiel.jetzt;
-    if (!gedrueckt || teil == null || s == null || s.teil != teil) {
+    if (!gedrueckt || teil == null || s == null || !s.teile.contains(teil)) {
       _letzte = p;
       return;
     }
@@ -168,21 +201,43 @@ class _MaschineState extends HandgriffZustand<Maschine> {
         _zug = (_zug + d.dy / w.dy).clamp(0.0, 1.0);
         _lage.seil = _zug;
         if (vorher < 0.7 && _zug >= 0.7) _melde(_spiel.laeute(), s, teil);
-      case Bedienung.warten:
+      case Bedienung.tragen:
+        _lage.frei[teil] = (_lage.frei[teil] ?? Offset.zero) + d / _bild.m;
+        final e = _spiel.trage(d.distance / _bild.m, dt);
+        if (e == Maschinenereignis.nichts) break;
+        _lasseFallen();
+        _melde(e, s, teil);
+      case Bedienung.wischen:
+        _wische(p, s, teil);
+      case Bedienung.warten || Bedienung.druecken || Bedienung.klopfen:
         break;
     }
-    if (_spiel.jetzt != s) _teil = null;
+    if (_spiel.jetzt != s || _spiel.erledigt.contains(teil)) _lasseFallen();
+  }
+
+  void _lasseFallen() => _teil = _lage.hand = null;
+
+  /// Alles unter dem Lappen ist weg.
+  void _wische(Offset p, Maschinenschritt s, String teil) {
+    final o = (p - _bild.ecke) / _bild.m, f = _bild.teile[teil]!.flecken;
+    streicht();
+    _melde(_spiel.wische([for (final (i, x) in f.indexed) if ((x - o).distance < _bild.lappen) i], f.length), s, teil);
   }
 
   @override
   void lasse(Offset p, {required bool kurz}) {
     final teil = _teil, s = _spiel.jetzt;
-    _teil = null;
+    _teil = _lage.hand = null;
     _zug = 0;
     lebe();
-    if (teil == null || s == null || s.teil != teil) return;
-    if (!kurz) {
-      final e = _spiel.lasse();
+    if (teil == null || s == null || !s.teile.contains(teil)) return;
+    if (s.art == Bedienung.tragen) {
+      // Wer nur antippt, schickt es von selbst an seinen Platz.
+      final t = _bild.teile[teil]!, trifft = kurz || ((_lage.frei[teil] ?? Offset.zero) - t.weg).distance <= t.naehe;
+      return _melde(_spiel.lege(trifft: trifft), s, teil);
+    }
+    if (!kurz || s.art == Bedienung.druecken) {
+      final e = _spiel.lasse(kurz: kurz);
       if (e != Maschinenereignis.nichts) _melde(e, s, teil);
       return;
     }
@@ -197,13 +252,16 @@ class _MaschineState extends HandgriffZustand<Maschine> {
       case Bedienung.laeuten:
         _lage.seil = 1;
         _melde(_spiel.laeute(), s, teil);
-      case Bedienung.warten:
+      default:
         break;
     }
   }
 
   @override
-  void verwerfe() => _teil = null;
+  void verwerfe() {
+    _spiel.lasse(kurz: true);
+    _lasseFallen();
+  }
 
   void _melde(Maschinenereignis e, Maschinenschritt? s, String teil) {
     final l = L.of(context);
@@ -212,13 +270,23 @@ class _MaschineState extends HandgriffZustand<Maschine> {
         break;
       case Maschinenereignis.raste:
         Haptics.light();
-        Klang.instanz.spiele(_spiel.faehrt ? 'ticken' : 'rasten', laut: 0.35);
+        if (s?.art != Bedienung.wischen) Klang.instanz.spiele(_spiel.faehrt ? 'ticken' : 'rasten', laut: 0.35);
       case Maschinenereignis.runde:
         _lage.runde = 0;
         Haptics.medium();
         _spieleRunde();
       case Maschinenereignis.schlag:
-        _laeute();
+        s?.art == Bedienung.klopfen ? Haptics.medium() : _laeute();
+      case Maschinenereignis.stueck:
+        Haptics.medium();
+        if (s?.art != Bedienung.klopfen) Klang.instanz.spiele(_bild.klang(teil), laut: 0.7);
+        zeigeEffekt(_bild.ort(teil, _spiel.wert(teil)), funkeln: true);
+      case Maschinenereignis.daneben:
+        Haptics.light();
+        Klang.instanz.spiele('karte', laut: 0.4);
+      case Maschinenereignis.los:
+        Haptics.medium();
+        _sage('los', l.handgriff_maschine_los);
       case Maschinenereignis.zufrueh:
         Haptics.medium();
         Klang.instanz.spiele('ruettel', laut: 0.5);
@@ -253,10 +321,10 @@ class _MaschineState extends HandgriffZustand<Maschine> {
           case Bedienung.kurbeln:
             _lage.runde = 0;
             _spieleRunde();
-          case Bedienung.warten:
+          case Bedienung.warten || Bedienung.klopfen:
             break;
           default:
-            Klang.instanz.spiele('stufe', laut: 0.7);
+            Klang.instanz.spiele(_bild.klang(teil), laut: 0.7);
         }
         if (s.art != Bedienung.warten) zeigeEffekt(_bild.ort(teil, _spiel.wert(teil)), funkeln: true);
         if (_spiel.geschafft) ruheTasten();
@@ -285,6 +353,12 @@ class _MaschineState extends HandgriffZustand<Maschine> {
       ..runde += dt
       ..stoss += dt
       ..lampe += (_maus - l.lampe) * math.min(1, dt * 12);
+    // Was niemand hält, rutscht an seinen Platz.
+    for (final k in l.frei.keys.toList()) {
+      if (k == l.hand) continue;
+      final ziel = _bild.teile[k]!.weg * _spiel.wert(k), d = ziel - l.frei[k]!;
+      d.distance < 0.05 ? l.frei.remove(k) : l.frei[k] = l.frei[k]! + d * math.min(1, dt * 11);
+    }
     for (final k in l.wackelt.keys.toList()) {
       l.wackelt[k] = math.max(0, l.wackelt[k]! - dt * 2.2);
     }
@@ -321,9 +395,11 @@ class _MaschineState extends HandgriffZustand<Maschine> {
         ? t[i].text('text')
         : s.text.isNotEmpty
         ? s.text
-        : l.handgriff_maschine_hilfe);
+        : _hilfe(l));
     lebe();
   }
+
+  String _hilfe(L l) => widget.szene.text('handgriff') == 'handwerk' ? l.handgriff_handwerk_hilfe : l.handgriff_maschine_hilfe;
 
   void _fertig() => widget.szene.text('ende').isEmpty ? widget.onFertig(_spiel.ergebnis) : setState(() => _ende = true);
 
@@ -337,7 +413,7 @@ class _MaschineState extends HandgriffZustand<Maschine> {
       onTipp: _spiel.geschafft ? null : _tipp,
       onTaste: verarbeiteTaste,
       stand: '${_spiel.stand}/${_spiel.schritte.length}',
-      meldung: meldung ?? (_begonnen ? null : l.handgriff_maschine_hilfe),
+      meldung: meldung ?? (_begonnen ? null : _hilfe(l)),
       fertig: _spiel.fertig ? HandgriffFertig(l.handgriff_weiter, _fertig, schluessel: const Key('maschine-fertig')) : null,
       auflage: _ende ? HandgriffAuflage(titel: widget.szene.text('titel'), text: widget.szene.text('ende'), knopf: l.handgriff_weiter, onKnopf: () => widget.onFertig(_spiel.ergebnis)) : null,
       szene: spielflaeche(
@@ -371,7 +447,10 @@ class _Maler extends CustomPainter {
     b.vorn(c, spiel, z._lage);
     c.restore();
     b.licht(c, spiel, z._lage);
-    if (spiel.jetzt case final s? when spiel.gezeigt && s.art != Bedienung.warten) maleTippRing(c, b.ort(s.teil, spiel.wert(s.teil)), t, r: 8 * b.m);
+    if (spiel.jetzt case final s? when spiel.gezeigt && s.art != Bedienung.warten) {
+      final teil = s.teile.firstWhere((x) => !spiel.erledigt.contains(x)), traegt = z._lage.hand == teil;
+      maleTippRing(c, traegt ? b.ort(teil, 1) : z._ort(teil), t, r: 8 * b.m);
+    }
     if (z.zeigerSichtbar && !spiel.geschafft) maleZeiger(c, z._maus);
     maleEffekte(c, z.effekte, t);
     c.restore();

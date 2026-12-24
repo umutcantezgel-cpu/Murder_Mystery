@@ -904,6 +904,17 @@
    ],
    "was": "schraube"
   },
+  "handwerk": {
+   "name": [
+    "Handwerk",
+    "Handiwork"
+   ],
+   "text": [
+    "Dreiundvierzig Teile. Danach sollten keine übrig sein.",
+    "Forty-three parts. There should be none left over afterwards."
+   ],
+   "was": "zahnrad"
+  },
   "chemie": {
    "name": [
     "Chemie",

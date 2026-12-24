@@ -10852,6 +10852,17 @@ class LEn extends L {
   String get handgriff_chemie_eile => 'Too fast. Count more slowly.';
 
   @override
+  String get handgriff_handwerk_hilfe =>
+      'Take a piece and put it where it belongs. Tapping works too.';
+
+  @override
+  String get handgriff_maschine_los =>
+      'Stay on it. Don’t let go until it’s enough.';
+
+  @override
+  String get handgriff_maschine_fremd => 'That isn’t part of it.';
+
+  @override
   String get handgriff_schere_hilfe =>
       'Pick up the scissors, set them down at the start and guide them slowly along the line.';
 
