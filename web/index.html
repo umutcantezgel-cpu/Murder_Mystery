@@ -108,16 +108,16 @@
         var alt = JSON.parse(localStorage.getItem(platz) || 'null');
         if (alt && stufen[alt.stufe] && Date.now() - alt.seit < 3 * 864e5) stufe = alt.stufe;
       } catch (e) {}
-      Object.defineProperty(window, 'devicePixelRatio', {
-        configurable: true,
-        get: function () {
-          var echt = eigen.get.call(window) || 1, flaeche = Math.max(1, window.innerWidth * window.innerHeight), s = stufen[stufe];
-          return Math.min(echt, Math.max(s[1], Math.sqrt(s[0] * 1e6 / flaeche)));
-        }
-      });
-      // Beim Wechsel sind noch Bilder in der alten Auflösung unterwegs. Flutter rechnet sie schon mit dem neuen Verhältnis um
-      // und zeigte sie einen Moment lang zu groß. Bis das erste neue Bild da ist, behalten sie die Größe des Fensters.
-      var unterwegs = 0, breit = 0, flaeche = window.ImageBitmapRenderingContext && ImageBitmapRenderingContext.prototype;
+      function verhaeltnis(st) {
+        var echt = eigen.get.call(window) || 1, flaeche = Math.max(1, window.innerWidth * window.innerHeight), s = stufen[st];
+        return Math.min(echt, Math.max(s[1], Math.sqrt(s[0] * 1e6 / flaeche)));
+      }
+      Object.defineProperty(window, 'devicePixelRatio', { configurable: true, get: function () { return verhaeltnis(stufe); } });
+      // Beim Wechsel sind noch Bilder in der alten Auflösung unterwegs, höchstens zwei: Eins wird gerade gemalt, eins wartet.
+      // Das wartende malte Flutter schon in der neuen Größe, einen Moment lang stand alles zu groß da. Darum gilt die neue
+      // Stufe erst, wenn das nächste Bild fertig ist und das wartende begonnen hat (ein paar Schritte später, noch vor allem
+      // anderen). Das begonnene behält unten die Größe des Fensters.
+      var unterwegs = 0, breit = 0, naechste = -1, uhr = 0, flaeche = window.ImageBitmapRenderingContext && ImageBitmapRenderingContext.prototype;
       var malt = flaeche && flaeche.transferFromImageBitmap;
       if (malt) flaeche.transferFromImageBitmap = function (bild) {
         if (unterwegs) {
@@ -126,19 +126,29 @@
             this.canvas.style.height = window.innerHeight + 'px';
           } else unterwegs = 0;
         }
+        if (naechste >= 0) nachher(12);
         return malt.apply(this, arguments);
       };
+      function nachher(schritte) { schritte ? Promise.resolve().then(function () { nachher(schritte - 1); }) : wechsle(); }
+      function wechsle() {
+        clearTimeout(uhr);
+        if (naechste < 0) return;
+        breit = window.innerWidth;
+        unterwegs = breit * window.devicePixelRatio;
+        stufe = naechste;
+        naechste = -1;
+        (window.visualViewport || window).dispatchEvent(new Event('resize'));
+      }
       window.mordakteStufe = stufe;
       window.mordakteSchaerfe = function (neu) {
         if (!stufen[neu]) return false;
-        var vorher = window.devicePixelRatio, davor = stufe;
-        stufe = neu;
-        if (Math.abs(window.devicePixelRatio - vorher) < 0.02) { stufe = davor; return false; }
-        window.mordakteStufe = stufe;
-        breit = window.innerWidth;
-        unterwegs = breit * vorher;
-        try { localStorage.setItem(platz, JSON.stringify({ stufe: stufe, seit: Date.now() })); } catch (e) {}
-        (window.visualViewport || window).dispatchEvent(new Event('resize'));
+        var bisher = naechste < 0 ? stufe : naechste;
+        if (Math.abs(verhaeltnis(neu) - verhaeltnis(bisher)) < 0.02) return false;
+        window.mordakteStufe = naechste = neu;
+        try { localStorage.setItem(platz, JSON.stringify({ stufe: neu, seit: Date.now() })); } catch (e) {}
+        // Kommt kein Bild mehr, wartet auch keins.
+        clearTimeout(uhr);
+        uhr = setTimeout(wechsle, 800);
         return true;
       };
     })();

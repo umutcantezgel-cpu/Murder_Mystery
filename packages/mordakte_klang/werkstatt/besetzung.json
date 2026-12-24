@@ -172,6 +172,26 @@
    "papagei_wiebke": ["jane", 2.5, "papagei"], "papagei_adomako": ["vera", 4, "papagei"], "papagei_ohlsen": ["eve", 3.5, "papagei"], "papagei_arne": ["michael", 5, "papagei"], "papagei_hein": ["charles", 7, "papagei"],
    "enzo@stuhl_a16": ["george", -1.5, "alt", "leise"], "enzo@wahl16": ["george", -1.5, "alt", "leise"], "arne@knoten16": ["michael", -1.5, "leise"], "tjark@niedrig16": ["paul", 3.5, "leise"]
   },
+  "geschichte_23": {
+   "wachsmuth": ["michael", -1], "wachsmuth@v_wachsmuth23": ["michael", -1, "nah"], "wachsmuth@wachsmuth#2": ["michael", -1, "leise"], "wachsmuth_ruft": ["michael", -1, "ruft"], "brenner": ["jane", 0], "brenner@brenner": ["jane", 0, "leise"],
+   "brenner@brenner#2": ["jane", 0, "nah"], "brenner@brenner#5": ["jane", 0, "nah"], "brenner@wie23": ["jane", 0, "leise"], "brenner@antwort23": ["jane", 0, "leise"], "brenner@karte23": ["jane", 0, "nah"], "brenner@drei23": ["jane", 0, "nah"],
+   "habicht": ["paul", -2, "alt"], "habicht@l_rat23": ["paul", -2, "alt", "leise"], "habicht_leise": ["paul", -2, "alt", "fluestert"], "habicht@habicht#4": ["paul", -2, "alt", "leise"],
+   "nothnagel": ["eponine", -2.5, "alt"], "nothnagel@l_rat23": ["eponine", -2.5, "alt", "leise"], "nothnagel@nothnagel#2": ["eponine", -2.5, "alt", "leise"], "wenk": ["charles", 0.5, "alt"], "wenk@l_rat23": ["charles", 0.5, "alt", "leise"],
+   "wenk_ruft": ["charles", 0.5, "alt", "ruft"], "wenk_leise": ["charles", 0.5, "alt", "leise"], "wenk@wenk#2": ["charles", 0.5, "alt", "leise"], "stolze": ["vera", 0], "stolze@sieben23": ["vera", 0, "nah"], "stolze_funk": ["vera", 0, "funk"], "fahrer": ["michael", 2],
+   "hedda@antwort23": ["anna", -3, "alt", "nah"], "hedda@drei23": ["anna", -3, "alt", "nah"], "hedda@hedda#3": ["anna", -3, "alt", "leise"], "hedda@schluss23": ["anna", -3, "alt", "ruft"], "marcy@elf23": ["vera", -1, "sender"], "marcy_leise": ["vera", -1, "fluestert"],
+   "marcy@marcy#3": ["vera", -1, "leise"], "milo@milo#2": ["azelma", 1.5, "fluestert"], "milo@milo#3": ["azelma", 1.5, "fluestert"], "milo@milo#6": ["azelma", 1.5, "leise"], "milo@karte23": ["azelma", 1.5, "nah"], "walter@raus23": ["paul", -2.5, "ruft"],
+   "kubin_telefon": ["charles", -0.5, "telefon"], "ilse_telefon": ["mary", -1.5, "telefon"], "enzo_telefon": ["george", -1.5, "alt", "telefon"], "burgwart_telefon": ["michael", -2.5, "telefon"]
+  },
+  "geschichte_22": {
+   "konstantin": ["michael", 1], "konstantin_telefon": ["michael", 1, "telefon"], "konstantin@auktion22": ["michael", 1, "nah"], "konstantin@weg22": ["michael", 1, "nah"], "nachtweih": ["paul", -1], "nachtweih@uhr22": ["paul", -1, "nah"], "nachtweih_ruft": ["paul", -1, "ruft"],
+   "kamp": ["charles", -2, "langsam"], "kamp@roehre22": ["charles", -2, "nah"], "kamp@kamp#4": ["charles", -2, "leise", "langsam"], "kamp@kamp#4:zeige": ["charles", -2, "nah", "langsam"],
+   "ansgar": ["charles", -2], "ansgar@ansgar": ["charles", -2, "leise"], "ansgar@rede22": ["charles", -2, "leise"], "ansgar@ansgar#2": ["charles", -2, "nah", "langsam"],
+   "renate": ["mary", -0.5], "renate@renate": ["mary", -0.5, "leise"], "renate@beide22": ["mary", -0.5, "nah"], "renate@rede22": ["mary", -0.5, "leise"], "renate@ansgar#2": ["mary", -0.5, "nah"], "renate@renate#4": ["mary", -0.5, "leise"],
+   "gisbert": ["george", -1, "alt"], "gisbert@hund22": ["george", -1, "alt", "nah"], "gisbert@rede22": ["george", -1, "alt", "nah"], "edda": ["eve", -2, "alt"], "edda@edda#3": ["eve", -2, "alt", "leise"],
+   "siebenhaar": ["michael", -2], "siebenhaar_leise": ["michael", -2, "leise"], "siebenhaar@siebenhaar#2": ["michael", -2, "leise"], "cosima": ["jane", -1, "alt"], "cosima@beide22": ["jane", -1, "alt", "nah"], "cosima@r_cosima22": ["jane", -1, "alt", "nah"],
+   "zobel": ["anna", -0.5], "zobel_leise": ["anna", -0.5, "leise"], "zobel@zobel#3": ["anna", -0.5, "leise"], "blank": ["vera", 0], "blank@blank#2": ["vera", 0, "nah"], "fatma@fatma#2": ["eponine", 0, "nah"],
+   "milo@schluss22": ["azelma", 1.5, "nah"], "milo@milo22": ["azelma", 1.5, "leise"], "milo@milo#4": ["azelma", 1.5, "leise"]
+  },
   "geschichte_21": {
    "kessler": ["michael", -1, "alt"], "kessler@tuer21": ["michael", -1, "alt", "nah"], "kessler@gong21": ["michael", -1, "alt", "nah"], "kessler@saetze21": ["michael", -1, "alt", "nah"], "kessler@milo21": ["michael", -1, "alt", "nah"], "kessler@schluss21": ["michael", -1, "alt", "nah"], "kessler@kessler#3": ["michael", -1, "alt", "leise"], "kessler@kessler#4": ["michael", -1, "alt", "leise"],
    "sandig": ["mary", -1], "sandig_telefon": ["mary", -1, "telefon"], "sandig@brett21": ["mary", -1, "nah"], "yildiz": ["anna", 0.5], "yildiz@yildiz#2": ["anna", 0.5, "leise"], "olejnik": ["vera", -2.5, "alt"], "olejnik@olejnik#2": ["vera", -2.5, "alt", "nah"],

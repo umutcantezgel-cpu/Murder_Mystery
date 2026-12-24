@@ -123,7 +123,7 @@ class _RohrpostState extends AufgabeZustand<Rohrpost> {
       _weg = _bild!.fahrt(_spiel.fahrt());
     });
     Haptics.medium();
-    Klang.instanz.spiele('szene_rohrpost', laut: 0.8, tonhoehe: 1.32);
+    Klang.instanz.einmal('szene_rohrpost', laut: 0.8, tonhoehe: 1.32);
     lebe();
   }
 
@@ -134,6 +134,8 @@ class _RohrpostState extends AufgabeZustand<Rohrpost> {
     if (!gut) {
       fehler++;
       _zurueck = 1.5;
+      // Hinter dem Klavier klackt es zweimal, und keiner macht auf.
+      Klang.instanz.einmal(wo.still ? 'szene_zweiklack' : 'szene_buechserutscht', laut: 0.8);
       Haptics.heavy();
       return melde(wo.still ? l.handgriff_rohrpost_stumm : l.handgriff_rohrpost_falsch(wo.name), sekunden: 7);
     }
