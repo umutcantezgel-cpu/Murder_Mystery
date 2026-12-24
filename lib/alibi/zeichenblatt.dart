@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:flutter/material.dart';
 
 import '../klang/klang.dart';
@@ -7,7 +8,7 @@ import 'stand.dart';
 
 /// Das gemeinsame Blatt. Mit [onStrich] nimmt es genau einen Strich entgegen: Wer absetzt oder keine Tinte mehr hat, ist fertig.
 class Zeichenblatt extends StatefulWidget {
-  const Zeichenblatt({super.key, required this.striche, required this.farben, required this.breite, this.stift, this.onStrich, this.hervor});
+  const Zeichenblatt({super.key, required this.striche, required this.farben, required this.breite, this.stift, this.onStrich, this.onZug, this.fremd, this.hervor});
 
   final List<Strich> striche;
 
@@ -18,6 +19,12 @@ class Zeichenblatt extends StatefulWidget {
   /// Wer jetzt zeichnet. Ohne [onStrich] ist das Blatt nur zum Ansehen.
   final Color? stift;
   final ValueChanged<List<Offset>>? onStrich;
+
+  /// Der Strich, während er entsteht.
+  final ValueChanged<List<Offset>>? onZug;
+
+  /// Der Strich, den gerade jemand an einem anderen Gerät zieht, in der Farbe von [stift].
+  final ValueListenable<List<Offset>>? fremd;
 
   /// Nur die Striche dieser Person kräftig, alle anderen blass.
   final int? hervor;
@@ -61,6 +68,7 @@ class _ZeichenblattState extends State<Zeichenblatt> {
     if (d < 0.004) return;
     _laenge += d;
     _punkte.value = [..._punkte.value, p];
+    widget.onZug?.call(_punkte.value);
     if (_laenge >= Skizze.tinte) _setzeAb(e.pointer);
   }
 
@@ -92,6 +100,7 @@ class _ZeichenblattState extends State<Zeichenblatt> {
               children: [
                 RepaintBoundary(child: CustomPaint(painter: Blattmaler(widget.striche, widget.farben, hervor: widget.hervor))),
                 if (stift != null && widget.onStrich != null) RepaintBoundary(child: CustomPaint(painter: _Zugmaler(_punkte, stift))),
+                if (widget.fremd case final f? when stift != null) RepaintBoundary(child: CustomPaint(painter: _Zugmaler(f, stift, tinte: false))),
               ],
             ),
           ),
@@ -168,16 +177,18 @@ class Blattmaler extends CustomPainter {
   bool shouldRepaint(Blattmaler alt) => alt._zahl != _zahl || alt.hervor != hervor || !identical(alt.striche, striche);
 }
 
-/// Der Strich, der gerade entsteht, und am Rand die Tinte, die noch übrig ist.
+/// Der Strich, der gerade entsteht, und, wer selbst zeichnet, am Rand die Tinte, die noch übrig ist.
 class _Zugmaler extends CustomPainter {
-  _Zugmaler(this.punkte, this.farbe) : super(repaint: punkte);
-  final ValueNotifier<List<Offset>> punkte;
+  _Zugmaler(this.punkte, this.farbe, {this.tinte = true}) : super(repaint: punkte);
+  final ValueListenable<List<Offset>> punkte;
   final Color farbe;
+  final bool tinte;
 
   @override
   void paint(Canvas canvas, Size size) {
     final p = punkte.value, rest = (1 - Skizze.laenge(p) / Skizze.tinte).clamp(0.0, 1.0), h = size.height * 0.5;
     maleStrich(canvas, p, farbe, size.width);
+    if (!tinte) return;
     final rohr = RRect.fromRectAndRadius(Rect.fromLTWH(size.width - 12, size.height - h - 10, 5, h), const Radius.circular(3));
     canvas
       ..drawRRect(rohr, Paint()..color = const Color(0x24000000))
@@ -185,5 +196,5 @@ class _Zugmaler extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_Zugmaler alt) => alt.farbe != farbe;
+  bool shouldRepaint(_Zugmaler alt) => alt.farbe != farbe || alt.punkte != punkte;
 }

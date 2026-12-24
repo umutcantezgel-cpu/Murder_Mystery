@@ -9221,7 +9221,7 @@ class LDe extends L {
 
   @override
   String get gemeinsam_voll =>
-      'Die Runde ist voll. Mehr als vier Leute passen nicht in ein Kapitel.';
+      'Die Runde ist voll. In ein Kapitel passen vier Leute, an den Tisch mit dem falschen Alibi acht.';
 
   @override
   String gemeinsam_warte_kapitel(String name) {
@@ -13670,4 +13670,147 @@ class LDe extends L {
 
   @override
   String get alibi_karte_teilen => 'Skizze verschicken';
+
+  @override
+  String get alibi_jeder => 'Jeder am eigenen Handy';
+
+  @override
+  String get alibi_jeder_text =>
+      'Bis zu acht Leute. Jeder bekommt seine geheime Karte aufs eigene Gerät, gezeichnet wird auf einem gemeinsamen Blatt. Sitzt ihr nicht im selben Zimmer, ruft euch dazu an.';
+
+  @override
+  String alibi_noch(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Noch $n Leute, dann geht es los.',
+      one: 'Noch eine Person, dann geht es los.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String alibi_stellt_auf(String name) {
+    return '$name sucht gerade die Runden aus.';
+  }
+
+  @override
+  String get alibi_du_dran => 'Du bist dran';
+
+  @override
+  String get alibi_du_mach => 'Mach es vor';
+
+  @override
+  String get alibi_du_antworte => 'Antworte laut, aber nicht zu genau.';
+
+  @override
+  String get alibi_du_vormachen => 'Alle schauen zu. Ohne ein Wort dazu.';
+
+  @override
+  String get alibi_hoer_zu => 'Hör gut hin. Passt das zu deiner Karte?';
+
+  @override
+  String get alibi_schau_zu => 'Schau gut hin. Weiß da jemand, was es wird?';
+
+  @override
+  String get alibi_geantwortet => 'Geantwortet';
+
+  @override
+  String get alibi_vorgemacht => 'Vorgemacht';
+
+  @override
+  String get alibi_meine_karte => 'Meine Karte';
+
+  @override
+  String get alibi_karte_weg => 'Karte einstecken';
+
+  @override
+  String get alibi_deine_karte => 'Deine Karte';
+
+  @override
+  String get alibi_deine_karte_text =>
+      'Halte dein Gerät so, dass niemand mitliest.';
+
+  @override
+  String get alibi_du_gemerkt => 'Gemerkt';
+
+  @override
+  String get alibi_du_zeichnest => 'Du zeichnest';
+
+  @override
+  String get alibi_strich_ab => 'Strich abgeben';
+
+  @override
+  String get alibi_gleich_du => 'Danach bist du dran.';
+
+  @override
+  String get alibi_urne => 'Dein Zettel ist in der Urne';
+
+  @override
+  String get alibi_ruht => 'Zu wenige am Tisch';
+
+  @override
+  String get alibi_ruht_text =>
+      'Ab drei Leuten geht es weiter, genau dort, wo ihr wart.';
+
+  @override
+  String alibi_neu_gemischt(String name) {
+    return '$name ist gegangen und hat das falsche Alibi mitgenommen. Es gibt neue Karten.';
+  }
+
+  @override
+  String get alibi_zuschauen =>
+      'Du bist ab der nächsten Runde dabei. Bis dahin darfst du zuhören.';
+
+  @override
+  String get alibi_du_raetst => 'Du darfst noch raten';
+
+  @override
+  String alibi_raet_noch(String name) {
+    return '$name überlegt noch.';
+  }
+
+  @override
+  String get alibi_fassung =>
+      'Auf deinem Gerät ist eine andere Fassung des Spiels. Bringt alle Geräte auf den neuesten Stand, dann passen die Karten zusammen.';
+
+  @override
+  String get alibi_andere_runden => 'Andere Runden';
+
+  @override
+  String get alibi_ruf_aha => 'Aha!';
+
+  @override
+  String get alibi_ruf_nie => 'Das glaube ich dir nicht.';
+
+  @override
+  String get alibi_ruf_gut => 'Gute Antwort.';
+
+  @override
+  String get alibi_ruf_ich => 'Ich war das nicht!';
+
+  @override
+  String get alibi_ruf_was => 'Warte, was?';
+
+  @override
+  String get alibi_ruf_verdacht => 'Sehr verdächtig.';
+
+  @override
+  String get alibi_ruf_genau => 'Genau so war es.';
+
+  @override
+  String get alibi_ruf_schnell => 'Beeil dich!';
+
+  @override
+  String alibi_ruft(String name, String text) {
+    return '$name: $text';
+  }
+
+  @override
+  String get gemeinsam_zu_viele =>
+      'In ein Kapitel passen höchstens vier Leute. Zu mehreren spielt ihr am besten „Das falsche Alibi“.';
+
+  @override
+  String get alibi_unter_jeder =>
+      'Drei bis acht Leute, jeder am eigenen Handy.';
 }

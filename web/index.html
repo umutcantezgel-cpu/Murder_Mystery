@@ -74,6 +74,8 @@
     @font-face { font-family: Plakat; src: url(assets/assets/fonts/Plakat.ttf); font-weight: 100 900; font-display: swap; }
     @font-face { font-family: Alegreya; src: url(assets/assets/fonts/Alegreya.ttf); font-display: swap; }
     body { margin: 0; background: #140806; }
+    /* Netlify legt über Vorschauen eine eigene Leiste, genau auf die Knöpfe am unteren Rand. */
+    [data-netlify-deploy-id] { display: none; }
     #laden { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; padding: 0 max(24px, 4vw) max(48px, 9vh); color: #E6D9CC; font: 20px/1.45 Alegreya, Georgia, serif;
       background: radial-gradient(ellipse 70% 60% at 72% 30%, #4A1D0E, transparent), linear-gradient(180deg, #210E08, #140806); }
     #laden strong { font: 800 clamp(64px, 13vw, 168px)/.95 Plakat, "Arial Narrow", Impact, sans-serif; color: #FFF; }

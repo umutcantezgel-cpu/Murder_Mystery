@@ -28,13 +28,8 @@ class Skizzenkarte extends StatefulWidget {
     final aus = <Strich>[];
     for (final s in striche) {
       if (rest <= 0) break;
-      final punkte = <Offset>[s.punkte.first];
-      for (var i = 1; i < s.punkte.length && rest > 0; i++) {
-        final weg = s.punkte[i] - s.punkte[i - 1], d = weg.distance;
-        punkte.add(d <= rest ? s.punkte[i] : s.punkte[i - 1] + weg * (rest / d));
-        rest -= d;
-      }
-      aus.add((wer: s.wer, punkte: punkte));
+      aus.add((wer: s.wer, punkte: Skizze.anfang(s.punkte, rest)));
+      rest -= Skizze.laenge(s.punkte);
     }
     return aus;
   }

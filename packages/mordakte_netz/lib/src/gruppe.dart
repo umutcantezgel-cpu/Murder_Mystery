@@ -132,7 +132,9 @@ class Gruppe {
   /// Eigene Kennung.
   final String ich;
   final bool _gastgeber;
-  final int maxLeute;
+
+  /// So viele passen in die Runde, der Gastgeber eingeschlossen. Wird die Zahl kleiner, muss niemand gehen.
+  int maxLeute;
   final String _geheim;
   Map<String, Object?> _profil;
   final PhoenixSocket _socket;

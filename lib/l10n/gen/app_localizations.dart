@@ -15220,7 +15220,7 @@ abstract class L {
   /// No description provided for @gemeinsam_voll.
   ///
   /// In de, this message translates to:
-  /// **'Die Runde ist voll. Mehr als vier Leute passen nicht in ein Kapitel.'**
+  /// **'Die Runde ist voll. In ein Kapitel passen vier Leute, an den Tisch mit dem falschen Alibi acht.'**
   String get gemeinsam_voll;
 
   /// No description provided for @gemeinsam_warte_kapitel.
@@ -21976,6 +21976,246 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Skizze verschicken'**
   String get alibi_karte_teilen;
+
+  /// No description provided for @alibi_jeder.
+  ///
+  /// In de, this message translates to:
+  /// **'Jeder am eigenen Handy'**
+  String get alibi_jeder;
+
+  /// No description provided for @alibi_jeder_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Bis zu acht Leute. Jeder bekommt seine geheime Karte aufs eigene Gerät, gezeichnet wird auf einem gemeinsamen Blatt. Sitzt ihr nicht im selben Zimmer, ruft euch dazu an.'**
+  String get alibi_jeder_text;
+
+  /// No description provided for @alibi_noch.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =1{Noch eine Person, dann geht es los.} other{Noch {n} Leute, dann geht es los.}}'**
+  String alibi_noch(int n);
+
+  /// No description provided for @alibi_stellt_auf.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} sucht gerade die Runden aus.'**
+  String alibi_stellt_auf(String name);
+
+  /// No description provided for @alibi_du_dran.
+  ///
+  /// In de, this message translates to:
+  /// **'Du bist dran'**
+  String get alibi_du_dran;
+
+  /// No description provided for @alibi_du_mach.
+  ///
+  /// In de, this message translates to:
+  /// **'Mach es vor'**
+  String get alibi_du_mach;
+
+  /// No description provided for @alibi_du_antworte.
+  ///
+  /// In de, this message translates to:
+  /// **'Antworte laut, aber nicht zu genau.'**
+  String get alibi_du_antworte;
+
+  /// No description provided for @alibi_du_vormachen.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle schauen zu. Ohne ein Wort dazu.'**
+  String get alibi_du_vormachen;
+
+  /// No description provided for @alibi_hoer_zu.
+  ///
+  /// In de, this message translates to:
+  /// **'Hör gut hin. Passt das zu deiner Karte?'**
+  String get alibi_hoer_zu;
+
+  /// No description provided for @alibi_schau_zu.
+  ///
+  /// In de, this message translates to:
+  /// **'Schau gut hin. Weiß da jemand, was es wird?'**
+  String get alibi_schau_zu;
+
+  /// No description provided for @alibi_geantwortet.
+  ///
+  /// In de, this message translates to:
+  /// **'Geantwortet'**
+  String get alibi_geantwortet;
+
+  /// No description provided for @alibi_vorgemacht.
+  ///
+  /// In de, this message translates to:
+  /// **'Vorgemacht'**
+  String get alibi_vorgemacht;
+
+  /// No description provided for @alibi_meine_karte.
+  ///
+  /// In de, this message translates to:
+  /// **'Meine Karte'**
+  String get alibi_meine_karte;
+
+  /// No description provided for @alibi_karte_weg.
+  ///
+  /// In de, this message translates to:
+  /// **'Karte einstecken'**
+  String get alibi_karte_weg;
+
+  /// No description provided for @alibi_deine_karte.
+  ///
+  /// In de, this message translates to:
+  /// **'Deine Karte'**
+  String get alibi_deine_karte;
+
+  /// No description provided for @alibi_deine_karte_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Halte dein Gerät so, dass niemand mitliest.'**
+  String get alibi_deine_karte_text;
+
+  /// No description provided for @alibi_du_gemerkt.
+  ///
+  /// In de, this message translates to:
+  /// **'Gemerkt'**
+  String get alibi_du_gemerkt;
+
+  /// No description provided for @alibi_du_zeichnest.
+  ///
+  /// In de, this message translates to:
+  /// **'Du zeichnest'**
+  String get alibi_du_zeichnest;
+
+  /// No description provided for @alibi_strich_ab.
+  ///
+  /// In de, this message translates to:
+  /// **'Strich abgeben'**
+  String get alibi_strich_ab;
+
+  /// No description provided for @alibi_gleich_du.
+  ///
+  /// In de, this message translates to:
+  /// **'Danach bist du dran.'**
+  String get alibi_gleich_du;
+
+  /// No description provided for @alibi_urne.
+  ///
+  /// In de, this message translates to:
+  /// **'Dein Zettel ist in der Urne'**
+  String get alibi_urne;
+
+  /// No description provided for @alibi_ruht.
+  ///
+  /// In de, this message translates to:
+  /// **'Zu wenige am Tisch'**
+  String get alibi_ruht;
+
+  /// No description provided for @alibi_ruht_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Ab drei Leuten geht es weiter, genau dort, wo ihr wart.'**
+  String get alibi_ruht_text;
+
+  /// No description provided for @alibi_neu_gemischt.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} ist gegangen und hat das falsche Alibi mitgenommen. Es gibt neue Karten.'**
+  String alibi_neu_gemischt(String name);
+
+  /// No description provided for @alibi_zuschauen.
+  ///
+  /// In de, this message translates to:
+  /// **'Du bist ab der nächsten Runde dabei. Bis dahin darfst du zuhören.'**
+  String get alibi_zuschauen;
+
+  /// No description provided for @alibi_du_raetst.
+  ///
+  /// In de, this message translates to:
+  /// **'Du darfst noch raten'**
+  String get alibi_du_raetst;
+
+  /// No description provided for @alibi_raet_noch.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} überlegt noch.'**
+  String alibi_raet_noch(String name);
+
+  /// No description provided for @alibi_fassung.
+  ///
+  /// In de, this message translates to:
+  /// **'Auf deinem Gerät ist eine andere Fassung des Spiels. Bringt alle Geräte auf den neuesten Stand, dann passen die Karten zusammen.'**
+  String get alibi_fassung;
+
+  /// No description provided for @alibi_andere_runden.
+  ///
+  /// In de, this message translates to:
+  /// **'Andere Runden'**
+  String get alibi_andere_runden;
+
+  /// No description provided for @alibi_ruf_aha.
+  ///
+  /// In de, this message translates to:
+  /// **'Aha!'**
+  String get alibi_ruf_aha;
+
+  /// No description provided for @alibi_ruf_nie.
+  ///
+  /// In de, this message translates to:
+  /// **'Das glaube ich dir nicht.'**
+  String get alibi_ruf_nie;
+
+  /// No description provided for @alibi_ruf_gut.
+  ///
+  /// In de, this message translates to:
+  /// **'Gute Antwort.'**
+  String get alibi_ruf_gut;
+
+  /// No description provided for @alibi_ruf_ich.
+  ///
+  /// In de, this message translates to:
+  /// **'Ich war das nicht!'**
+  String get alibi_ruf_ich;
+
+  /// No description provided for @alibi_ruf_was.
+  ///
+  /// In de, this message translates to:
+  /// **'Warte, was?'**
+  String get alibi_ruf_was;
+
+  /// No description provided for @alibi_ruf_verdacht.
+  ///
+  /// In de, this message translates to:
+  /// **'Sehr verdächtig.'**
+  String get alibi_ruf_verdacht;
+
+  /// No description provided for @alibi_ruf_genau.
+  ///
+  /// In de, this message translates to:
+  /// **'Genau so war es.'**
+  String get alibi_ruf_genau;
+
+  /// No description provided for @alibi_ruf_schnell.
+  ///
+  /// In de, this message translates to:
+  /// **'Beeil dich!'**
+  String get alibi_ruf_schnell;
+
+  /// No description provided for @alibi_ruft.
+  ///
+  /// In de, this message translates to:
+  /// **'{name}: {text}'**
+  String alibi_ruft(String name, String text);
+
+  /// No description provided for @gemeinsam_zu_viele.
+  ///
+  /// In de, this message translates to:
+  /// **'In ein Kapitel passen höchstens vier Leute. Zu mehreren spielt ihr am besten „Das falsche Alibi“.'**
+  String get gemeinsam_zu_viele;
+
+  /// No description provided for @alibi_unter_jeder.
+  ///
+  /// In de, this message translates to:
+  /// **'Drei bis acht Leute, jeder am eigenen Handy.'**
+  String get alibi_unter_jeder;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

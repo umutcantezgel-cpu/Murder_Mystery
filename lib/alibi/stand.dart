@@ -60,7 +60,7 @@ class Skizzenblattstand {
     'motiv': motiv,
     'leute': [for (final (g, n) in leute) [g, n]],
     'falsch': falsch,
-    'striche': [for (final s in striche) [s.wer, _packe(s.punkte)]],
+    'striche': [for (final s in striche) [s.wer, packe(s.punkte)]],
   };
 
   static Skizzenblattstand? _lies(Object? j) {
@@ -69,22 +69,22 @@ class Skizzenblattstand {
         motiv: motiv,
         leute: [for (final p in leute) if (p case [final String g, final String n]) (g, n)],
         falsch: falsch,
-        striche: [for (final s in striche) if (s case [final int wer, final String p]) (wer: wer, punkte: _entpacke(p))],
+        striche: [for (final s in striche) if (s case [final int wer, final String p]) (wer: wer, punkte: entpacke(p))],
       );
     }
     return null;
   }
-
-  /// Vier Zeichen je Punkt: Tausendstel des Blatts, zur Basis sechsunddreißig.
-  static String _packe(List<Offset> punkte) {
-    String zahl(double x) => (x * 1000).round().clamp(0, 1295).toRadixString(36).padLeft(2, '0');
-    return [for (final p in punkte) '${zahl(p.dx)}${zahl(p.dy)}'].join();
-  }
-
-  static List<Offset> _entpacke(String s) => [
-    for (var i = 0; i + 4 <= s.length; i += 4) Offset(int.parse(s.substring(i, i + 2), radix: 36) / 1000, int.parse(s.substring(i + 2, i + 4), radix: 36) / 1000),
-  ];
 }
+
+/// Vier Zeichen je Punkt: Tausendstel des Blatts, zur Basis sechsunddreißig.
+String packe(List<Offset> punkte) {
+  String zahl(double x) => (x * 1000).round().clamp(0, 1295).toRadixString(36).padLeft(2, '0');
+  return [for (final p in punkte) '${zahl(p.dx)}${zahl(p.dy)}'].join();
+}
+
+List<Offset> entpacke(String s) => [
+  for (var i = 0; i + 4 <= s.length; i += 4) Offset(int.parse(s.substring(i, i + 2), radix: 36) / 1000, int.parse(s.substring(i + 2, i + 4), radix: 36) / 1000),
+];
 
 /// Das Skizzenbuch: die letzten gemeinsamen Bilder. Es bleibt auf diesem Gerät.
 abstract final class Skizzenbuch {
