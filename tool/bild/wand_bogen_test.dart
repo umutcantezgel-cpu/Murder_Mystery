@@ -30,6 +30,9 @@ import 'package:mordakte/handgriffe/kochen_spiel.dart';
 import 'package:mordakte/handgriffe/bild/taschenuhr.dart';
 import 'package:mordakte/handgriffe/taschenuhr.dart';
 import 'package:mordakte/handgriffe/tasten.dart';
+import 'package:mordakte/handgriffe/waage.dart';
+import 'package:mordakte/handgriffe/waage_spiel.dart';
+import 'package:mordakte/handgriffe/bild/laufwaage.dart';
 import 'package:mordakte/handgriffe/tasten_spiel.dart';
 import 'package:mordakte/handgriffe/bild/tastuhr.dart';
 import 'package:mordakte/handgriffe/taschenuhr_spiel.dart';
@@ -551,6 +554,36 @@ void main() {
         await _ruhe(t, 40);
         expect(spiel.fertig, isTrue);
         await _bild(t, '${id}_7');
+        await t.pumpWidget(const SizedBox());
+        return;
+      }
+      if (s['handgriff'] == 'waage') {
+        final zustand = t.state(find.byType(Teppichwaage)) as dynamic, spiel = zustand.spiel as WaageSpiel, plan = zustand.plan as Waageplan, u = zustand.einheit as double;
+        await _ruhe(t, 12);
+        await _bild(t, '${id}_1');
+        var n = 2;
+        final g = await t.startGesture(plan.her(plan.wartet(0)) * u);
+        for (var k = 0.1; k < 0.8; k += 0.1) {
+          await g.moveTo(plan.her(Offset.lerp(plan.wartet(0), plan.platz, k)!) * u);
+          await _ruhe(t, 1);
+        }
+        await _bild(t, '${id}_${n++}');
+        await g.moveTo(plan.her(plan.platz) * u);
+        await g.up();
+        await _ruhe(t, 14);
+        await _bild(t, '${id}_${n++}');
+        for (final i in [0, spiel.luegt]) {
+          if (spiel.auf != i) await t.tapAt(plan.her(plan.wartet(i)) * u);
+          await _ruhe(t, 6);
+          spiel
+            ..stelleZehner(spiel.last ~/ 10)
+            ..stelleEiner(spiel.last % 10);
+          await _ruhe(t, 50);
+          await _bild(t, '${id}_${n++}');
+        }
+        await t.tap(find.byKey(const Key('waage-urteil')));
+        await _ruhe(t, 6);
+        await _bild(t, '${id}_${n++}');
         await t.pumpWidget(const SizedBox());
         return;
       }

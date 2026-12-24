@@ -84,6 +84,7 @@ FAECHER = {
     'sicherungen': (['Sicherungen', 'Fuses'], ['Schalte, bis es hält. Oder bis es knallt.', 'Flip switches until it holds. Or until it bangs.'], 'sicherung', None),
     'taschenuhr': (['Taschenuhren', 'Pocket watches'], ['Deckel auf, und dann noch einen Deckel.', 'Open the lid, and then another lid.'], 'uhr', None),
     'tasten': (['Uhren im Dunkeln', 'Watches in the dark'], ['Augen zu. Dein Daumen weiß, wie spät es ist.', 'Close your eyes. Your thumb knows what time it is.'], 'uhr', '4A5A78'),
+    'waage': (['Auf der Waage', 'On the scales'], ['Jemand ist immer mit drauf.', 'There is always somebody on it, too.'], 'muenze', '7A5A3A'),
     'kochen': (['Am Herd', 'At the stove'], ['Erst rühren, dann reden.', 'Stir first, talk later.'], 'zwiebel', None),
     'maschine': (['Alte Maschinen', 'Old machines'], ['Hahn, Klappe, Kurbel, Hebel. Aber in welcher Reihenfolge?', 'Tap, flap, crank, lever. But in which order?'], 'schraube', None),
     'handwerk': (['Handwerk', 'Handiwork'], ['Dreiundvierzig Teile. Danach sollten keine übrig sein.', 'Forty-three parts. There should be none left over afterwards.'], 'zahnrad', None),
@@ -143,6 +144,14 @@ AUFGABEN = {
         hilfen=[],
         vor=[['Die nächste liegt anders herum in deiner Hand.', 'The next one is lying the other way round in your hand.'], ['Diese ist kälter. Sie hat am Fenster gelegen.', 'This one is colder. It has been lying by the window.'], ['Noch eine. Sie tickt ein wenig beleidigt.', 'One more. Its tick sounds slightly offended.']],
         gut=[['Stimmt. Das Licht geht kurz an, und die Uhr sieht genauso aus wie in deinem Kopf.', 'Right. The light comes on for a moment, and the watch looks just as it did in your head.'], ['Stimmt auf den Strich.', 'Right to the mark.'], ['Genau. Der Daumen nickt.', 'Exactly. The thumb nods.']],
+    ),
+    'waage': dict(
+        titel=[['Eine wiegt zu viel', 'One weighs too much'], ['Das Buch und die Waage', 'The book and the scales'], ['Schwerer als Wolle', 'Heavier than wool']],
+        auftrag=['Wieg nach: Welche Rolle lügt?', 'Check the weights: which roll is lying?'],
+        ende=[['In der Rolle steckt noch eine Rolle. In der steckt eine dritte. Man hört auf zu fragen.', 'There is another roll inside the roll. There is a third inside that one. People stop asking.'], ['Beim Aufrollen fällt ein Bügeleisen heraus. Es wird seit dem Frühjahr gesucht.', 'When it is unrolled a flat iron falls out. People have been looking for it since spring.'], ['Der Teppich war ehrlich. Der Zettel hatte die Zahlen vertauscht und schämt sich.', 'The carpet was honest. The label had swapped its numbers and is ashamed of itself.']],
+        hilfen=[],
+        allein=[['So viel wiegt {A} allein. Das bleibt bitte unter uns.', 'That is what {A} weighs alone. Please keep it between us.'], ['Nur {A} und die Waage. Jetzt weißt du, was du jedes Mal abziehen musst.', 'Just {A} and the scales. Now you know what to subtract every time.']],
+        ruf=[['{A} winkt und bleibt, wo es am schönsten ist.', '{A} waves and stays in the best spot.'], ['„Ich störe doch nicht“, sagt {A}. Der Zeiger zittert.', '“I’m not in the way, am I?” says {A}. The pointer trembles.']],
     ),
     'klavier': dict(
         titel=[['Aus dem Kopf', 'From memory'], ['Das Lied ohne Namen', 'The song without a name'], ['Noch einmal von vorn', 'Once more from the top']],

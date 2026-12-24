@@ -17819,6 +17819,54 @@ abstract class L {
   /// **'So spät ist es'**
   String get handgriff_tasten_pruefen;
 
+  /// Handgriff Waage (Rollen wiegen)
+  ///
+  /// In de, this message translates to:
+  /// **'Leg eine Rolle auf die Waage. Dann schieb die beiden Gewichte, bis der Balken gerade steht.'**
+  String get handgriff_waage_hilfe;
+
+  /// Handgriff Waage (Rollen wiegen)
+  ///
+  /// In de, this message translates to:
+  /// **'Die ist ehrlich. Rechne ab, wer noch auf der Waage ist.'**
+  String get handgriff_waage_falsch;
+
+  /// Handgriff Waage (Rollen wiegen)
+  ///
+  /// In de, this message translates to:
+  /// **'Die hier lügt'**
+  String get handgriff_waage_urteil;
+
+  /// Handgriff Waage (Rollen wiegen)
+  ///
+  /// In de, this message translates to:
+  /// **'Buch'**
+  String get handgriff_waage_buch;
+
+  /// Handgriff Waage (Rollen wiegen)
+  ///
+  /// In de, this message translates to:
+  /// **'Waage'**
+  String get handgriff_waage_waage;
+
+  /// Handgriff Waage (Rollen wiegen)
+  ///
+  /// In de, this message translates to:
+  /// **'Leg diese Rolle auf die Waage.'**
+  String get handgriff_waage_tipp_rolle;
+
+  /// Handgriff Waage (Rollen wiegen)
+  ///
+  /// In de, this message translates to:
+  /// **'So steht der Balken gerade. Oben sind die Zehner, unten die Einer.'**
+  String get handgriff_waage_tipp_gewicht;
+
+  /// Handgriff Waage (Rollen wiegen)
+  ///
+  /// In de, this message translates to:
+  /// **'Bei dieser Rolle ist der Unterschied größer als bei allen anderen.'**
+  String get handgriff_waage_tipp_luegt;
+
   /// Handgriff Maschine
   ///
   /// In de, this message translates to:

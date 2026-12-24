@@ -1624,29 +1624,50 @@ Walter hat jede Rolle gewogen, und Oskar hat mitgemacht. Er wollte nicht von der
 +griff wiegen24 raetsel=r_waage24
 # Lagerbuch und Waage vergleichen
 = Compare the stock book and the scales
-@raetsel r_waage24 art=auswahl gibt=f_schwer24
+@raetsel r_waage24 art=handgriff gibt=f_schwer24
 # Oskar steht immer mit drauf
 = Oskar is always on it, too
-Fünf Rollen. Links steht, was im Lagerbuch steht. Rechts steht, was die Waage sagt, mit Oskar. Welche Rolle lügt?
-= Five rolls. First comes what the stock book says. Then what the scales say, with Oskar. Which roll is lying?
-$ loesung: [3]
-+optionen
-Nummer eins: zwölf im Buch, sechzig auf der Waage.
-= Number one: twelve in the book, sixty on the scales.
-Nummer zwei: neun im Buch, siebenundfünfzig auf der Waage.
-= Number two: nine in the book, fifty-seven on the scales.
-Nummer drei: einundzwanzig im Buch, hundertelf auf der Waage.
-= Number three: twenty-one in the book, a hundred and eleven on the scales.
-Nummer vier: fünfunddreißig im Buch, dreiundachtzig auf der Waage.
-= Number four: thirty-five in the book, eighty-three on the scales.
-Nummer fünf: sechzig im Buch, hundertacht auf der Waage.
-= Number five: sixty in the book, a hundred and eight on the scales.
+Wieg nach: Welche Rolle lügt?
+= Check the weights: which roll is lying?
 ? Zieh Oskar ab. Achtundvierzig Kilo.
 = Take Oskar off. Forty-eight kilos.
 ? Bei vier Rollen kommt genau das heraus, was im Buch steht.
 = With four of the rolls you get exactly what it says in the book.
-! Nummer drei müsste mit Oskar neunundsechzig wiegen. Da sind zweiundvierzig Kilo zu viel. So viel wiegt kein Fluss aus Wolle. So viel wiegt Eisen. Du siehst dich nach der Drei um. Sie liegt am Giebel. Es ist noch die Delle von Milos Kopf darin.
-= With Oskar on it, number three ought to weigh sixty-nine. That is forty-two kilos too much. No river made of wool weighs that much. Iron does. You look round for the three. It is lying by the gable. It still has the dent from Milo’s head in it.
+! Nummer drei müsste mit Oskar neunundsechzig wiegen. Da sind zweiundvierzig Kilo zu viel. So viel wiegt kein Fluss aus Wolle. So viel wiegt Eisen. Walter und du, ihr tragt sie zurück an den Giebel. Es ist noch die Delle von Milos Kopf darin.
+= With Oskar on it, number three ought to weigh sixty-nine. That is forty-two kilos too much. No river made of wool weighs that much. Iron does. You and Walter carry it back to the gable. It still has the dent from Milo’s head in it.
+$ handgriff: "waage"
+$ mit: "oskar"
+$ mit_wiegt: 48
++anfang
+Walter sagt, keine einzige Zahl passt zum Buch. Oskar steht auf der Waage und winkt.
+= Walter says not a single number matches the book. Oskar is standing on the scales, waving.
++rolle eins buch=12 wiegt=12 farbe=3f5f8a
+Nummer eins: zwölf im Buch, sechzig auf der Waage.
+= Number one: twelve in the book, sixty on the scales.
++rolle zwei buch=9 wiegt=9 farbe=5a7a52
+Nummer zwei: neun im Buch, siebenundfünfzig auf der Waage.
+= Number two: nine in the book, fifty-seven on the scales.
++rolle drei buch=21 wiegt=63 farbe=a8483e
+Nummer drei: einundzwanzig im Buch, hundertelf auf der Waage.
+= Number three: twenty-one in the book, a hundred and eleven on the scales.
++rolle vier buch=35 wiegt=35 farbe=b8843a
+Nummer vier: fünfunddreißig im Buch, dreiundachtzig auf der Waage.
+= Number four: thirty-five in the book, eighty-three on the scales.
++rolle fuenf buch=60 wiegt=60 farbe=6e4a6e
+Nummer fünf: sechzig im Buch, hundertacht auf der Waage.
+= Number five: sixty in the book, a hundred and eight on the scales.
++allein
+Achtundvierzig Kilo, und die Waage ist leer. Bis auf Oskar.
+= Forty-eight kilos, and there is nothing on the scales. Apart from Oskar.
++ruf
+Oskar winkt. „Von hier sieht man alles! Sogar, wer schummelt!“
+= Oskar waves. “You can see everything from up here! Even who’s cheating!”
++daneben
+„Die ist brav“, sagt Oskar. „Du hast mich vergessen.“
+= “That one’s good,” says Oskar. “You’ve forgotten about me.”
++daneben
+Walter kratzt sich am Kopf. „Zieh mal den Jungen ab. Dann stimmt die.“
+= Walter scratches his head. “Take the boy off. Then that one’s right.”
 @fakt f_schwer24 gedanke
 # Zweiundvierzig Kilo zu viel
 = Forty-two kilos too much

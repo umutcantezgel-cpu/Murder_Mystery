@@ -10892,6 +10892,34 @@ class LEn extends L {
   String get handgriff_tasten_pruefen => 'That’s the time';
 
   @override
+  String get handgriff_waage_hilfe =>
+      'Put a roll on the scales. Then slide the two weights until the beam is level.';
+
+  @override
+  String get handgriff_waage_falsch =>
+      'That one is honest. Subtract whoever else is on the scales.';
+
+  @override
+  String get handgriff_waage_urteil => 'This one’s lying';
+
+  @override
+  String get handgriff_waage_buch => 'Book';
+
+  @override
+  String get handgriff_waage_waage => 'Scales';
+
+  @override
+  String get handgriff_waage_tipp_rolle => 'Put this roll on the scales.';
+
+  @override
+  String get handgriff_waage_tipp_gewicht =>
+      'Now the beam is level. Tens at the top, ones at the bottom.';
+
+  @override
+  String get handgriff_waage_tipp_luegt =>
+      'With this roll the difference is bigger than with all the others.';
+
+  @override
   String get handgriff_handwerk_hilfe =>
       'Take a piece and put it where it belongs. Tapping works too.';
 

@@ -894,6 +894,18 @@
    "was": "uhr",
    "farbe": "4A5A78"
   },
+  "waage": {
+   "name": [
+    "Auf der Waage",
+    "On the scales"
+   ],
+   "text": [
+    "Jemand ist immer mit drauf.",
+    "There is always somebody on it, too."
+   ],
+   "was": "muenze",
+   "farbe": "7A5A3A"
+  },
   "kochen": {
    "name": [
     "Am Herd",
@@ -1352,6 +1364,61 @@
     [
      "Genau. Der Daumen nickt.",
      "Exactly. The thumb nods."
+    ]
+   ]
+  },
+  "waage": {
+   "titel": [
+    [
+     "Eine wiegt zu viel",
+     "One weighs too much"
+    ],
+    [
+     "Das Buch und die Waage",
+     "The book and the scales"
+    ],
+    [
+     "Schwerer als Wolle",
+     "Heavier than wool"
+    ]
+   ],
+   "auftrag": [
+    "Wieg nach: Welche Rolle lügt?",
+    "Check the weights: which roll is lying?"
+   ],
+   "ende": [
+    [
+     "In der Rolle steckt noch eine Rolle. In der steckt eine dritte. Man hört auf zu fragen.",
+     "There is another roll inside the roll. There is a third inside that one. People stop asking."
+    ],
+    [
+     "Beim Aufrollen fällt ein Bügeleisen heraus. Es wird seit dem Frühjahr gesucht.",
+     "When it is unrolled a flat iron falls out. People have been looking for it since spring."
+    ],
+    [
+     "Der Teppich war ehrlich. Der Zettel hatte die Zahlen vertauscht und schämt sich.",
+     "The carpet was honest. The label had swapped its numbers and is ashamed of itself."
+    ]
+   ],
+   "hilfen": [],
+   "allein": [
+    [
+     "So viel wiegt {A} allein. Das bleibt bitte unter uns.",
+     "That is what {A} weighs alone. Please keep it between us."
+    ],
+    [
+     "Nur {A} und die Waage. Jetzt weißt du, was du jedes Mal abziehen musst.",
+     "Just {A} and the scales. Now you know what to subtract every time."
+    ]
+   ],
+   "ruf": [
+    [
+     "{A} winkt und bleibt, wo es am schönsten ist.",
+     "{A} waves and stays in the best spot."
+    ],
+    [
+     "„Ich störe doch nicht“, sagt {A}. Der Zeiger zittert.",
+     "“I’m not in the way, am I?” says {A}. The pointer trembles."
     ]
    ]
   },

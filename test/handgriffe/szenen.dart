@@ -645,6 +645,21 @@ const tastenSzene = <String, Object?>{
   ],
 };
 
+/// Drei Rollen, und wer nicht herunterwill, wiegt achtundvierzig.
+const waageSzene = <String, Object?>{
+  'handgriff': 'waage',
+  'id': 'waage',
+  'titel': 'Eine wiegt zu viel',
+  'auftrag': 'Wieg nach: Welche Rolle lügt?',
+  'mit_wiegt': 48,
+  'allein': 'Achtundvierzig.',
+  'rollen': [
+    {'id': 'eins', 'buch': 12, 'wiegt': 12, 'text': 'Eins.'},
+    {'id': 'zwei', 'buch': 9, 'wiegt': 9, 'text': 'Zwei.'},
+    {'id': 'drei', 'buch': 21, 'wiegt': 63, 'text': 'Drei.'},
+  ],
+};
+
 /// Sechs Dinge wollen Strom, vier dürfen.
 const sicherungsSzene = <String, Object?>{
   'handgriff': 'sicherungen',

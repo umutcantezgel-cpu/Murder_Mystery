@@ -173,6 +173,9 @@ enum HandgriffArt {
   /// Im Dunkeln eine Uhr ohne Glas mit dem Daumen lesen.
   tasten,
 
+  /// Rollen auf eine große Waage legen, auf der schon jemand sitzt, und die finden, die nicht zum Buch passt.
+  waage,
+
   /// Kochen von Hand, nach einem Rezept, das jemand nur ungefähr verrät.
   kochen,
 

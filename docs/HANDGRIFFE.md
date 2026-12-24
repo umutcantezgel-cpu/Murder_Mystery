@@ -755,6 +755,21 @@ Hand, muss man erst die zwei Punkte finden.
 | `merken` | wie viele Sekunden die Erinnerung hält (sonst 9) |
 | `hastig` | was geschieht, wenn man wischt |
 
+## `waage`: wer wiegt zu viel?
+
+Eine große Waage mit zwei Laufgewichten, oben die Zehner, unten die Einer. Man zieht eine Rolle auf das Brett (schwere kommen
+schwerer hinterher), schiebt die Gewichte, bis der Balken gerade steht, und das Gewicht steht mit Bleistift auf dem Anhänger.
+Nur ist noch jemand auf der Waage, der nicht heruntergeht, also muss man rechnen. Genau eine Rolle wiegt nicht, was im Buch
+steht. Ist sie gewogen und liegt noch auf, sagt man: „Die hier lügt.“
+
+| Feld | Bedeutung |
+| --- | --- |
+| `titel`, `auftrag`, `ende`, `id` | wie oben |
+| `rollen` | drei bis sechs: `buch` und `wiegt` in Kilo (ohne `wiegt` stimmt das Buch), `farbe`, `text`, wenn sie gewogen ist. Mit dem Mitfahrer zusammen höchstens 129 |
+| `mit`, `mit_wiegt` | wer mitfährt und was er wiegt |
+| `anfang`, `allein`, `ruf` | was zuerst dasteht, was man denkt, wenn nur der Mitfahrer gewogen ist, und was er sagt, wenn man ihn antippt |
+| `falsch` | was jemand sagt, wenn die Rolle ehrlich ist, der Reihe nach |
+
 ## `taschenuhr`: eine Uhr aufmachen
 
 Eine silberne Taschenuhr von hinten und ein Taschentuch daneben. Krone herausziehen, Deckel an der Kerbe aufhebeln, die

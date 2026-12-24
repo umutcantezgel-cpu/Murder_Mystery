@@ -56,6 +56,7 @@ import 'trocknen.dart';
 import 'vermittlung.dart';
 import 'vorleser.dart';
 import 'waehlscheibe.dart';
+import 'waage.dart';
 import 'wand.dart';
 import 'wenden.dart';
 import 'wunderkerzen.dart';
@@ -154,6 +155,7 @@ class HandgriffSzene extends StatelessWidget {
         HandgriffArt.trocknen => HutTrocknen(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.tragen => TorteTragen(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.kurve => KurveLesen(szene: szene, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.waage => Teppichwaage(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.tasten => UhrErtasten(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.sicherungen => Sicherungskasten(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.taschenuhr => UhrOeffnen(szene: szene, onFertig: onFertig, onZurueck: zurueck),

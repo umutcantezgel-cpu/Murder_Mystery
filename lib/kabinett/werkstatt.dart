@@ -85,6 +85,7 @@ class Werkstatt {
         'tresor' => _tresor(r, s, v),
         'dietrich' => _dietrich(r, s),
         'tasten' => _tasten(r, s, v),
+        'waage' => _waage(r, s, v),
         'klavier' => _klavier(r, s),
         'schloss' => _schloss(r, s, v),
         'scheibe' => _scheibe(r, s, v),
@@ -156,6 +157,25 @@ class Werkstatt {
             if (i > 0) 'vor': _t(vor[i]),
             'text': _t(gut[i]),
           },
+      ],
+    };
+  }
+
+  /// Drei bis sechs Rollen, und jemand aus dem Kabinett fährt mit. Der Schwindel wird mit jeder Stufe kleiner.
+  Json _waage(Rng r, int s, Json v) {
+    final wer = leute.keys.elementAt(r.nextInt(leute.length)), name = {'A': leute[wer]!.name}, mit = 42 + r.nextInt(24), n = const [3, 4, 5, 5, 6][s];
+    final farben = ['3f5f8a', '5a7a52', 'a8483e', 'b8843a', '6e4a6e', '3e7a78']..shuffleMit(r), buch = <int>{}, luegt = r.nextInt(n);
+    while (buch.length < n) {
+      buch.add(8 + r.nextInt(28));
+    }
+    final zuviel = const [27, 18, 11, 6, 3][s] + r.nextInt(3);
+    return {
+      'mit': wer,
+      'mit_wiegt': mit,
+      'allein': _satz(r.pick(v['allein']! as List), name),
+      'ruf': _satz(r.pick(v['ruf']! as List), name),
+      'rollen': [
+        for (final (i, b) in buch.indexed) {'buch': b, 'wiegt': i == luegt ? b + zuviel : b, 'farbe': farben[i]},
       ],
     };
   }
