@@ -1,0 +1,5 @@
+# Was der Papagei sagt und was im Käfig hängt: je Sprache 28 Wörter, die sich am Telefon verwechseln lassen.
+== de
+ja, jaja, na ja, ach ja, ach, ach so, ach was, was, wie bitte, wo, woher, nein, nee, Moment, warte, gleich, seid, seit, mehr, Meer, leer, Lehrer, Wal, Wahl, Rad, Rat, viel, fiel
+== en
+yes, yeah, yep, oh, ah, what, what?, wait, weight, no, know, nope, there, their, they're, your, you're, to, two, too, right, write, sea, see, hold on, hang on, read, red
