@@ -42,7 +42,10 @@ class _RollFlaecheState extends State<RollFlaeche> implements RollGriff {
   final _rolle = ScrollController();
   bool _mehr = false;
 
-  bool get _bereit => mounted && _rolle.hasClients && (ModalRoute.of(context)?.isCurrent ?? true);
+  /// Steht die Fläche gerade hinter einer anderen? Dann gehören ihr die Tasten nicht.
+  bool _ruht = false;
+
+  bool get _bereit => mounted && !_ruht && _rolle.hasClients && (ModalRoute.of(context)?.isCurrent ?? true);
 
   @override
   double rest({required bool unten}) => unten ? _rolle.position.extentAfter : _rolle.position.extentBefore;
@@ -78,6 +81,12 @@ class _RollFlaecheState extends State<RollFlaeche> implements RollGriff {
     super.initState();
     _rolle.addListener(_pruefe);
     RollFlaeche._offene.add(this);
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _ruht = !TickerMode.valuesOf(context).enabled;
   }
 
   @override

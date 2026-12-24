@@ -8,12 +8,13 @@ import '../handgriffe/bild/geraet.dart';
 import '../handgriffe/bild/stift.dart';
 import '../stil/stil.dart';
 import '../ui/als_bild.dart';
+import '../ui/nachgereicht.dart';
 import 'werkstatt.dart';
 
 /// Eine herausgezogene Schublade von schräg oben: hinten das Fach mit dem, was obenauf liegt, vorn die
 /// Blende mit Schild und Knauf.
 class Lade extends StatelessWidget {
-  const Lade({super.key, required this.name, required this.stand, required this.dinge, required this.rang, required this.breite, this.hoehe, this.samen = 1, this.schrift = 1});
+  const Lade({super.key, required this.name, required this.stand, required this.dinge, required this.rang, required this.breite, this.hoehe, this.samen = 1, this.schrift = 1, this.nach = 0});
 
   final String name, stand;
 
@@ -29,6 +30,9 @@ class Lade extends StatelessWidget {
   final int samen;
   final double schrift;
 
+  /// So viele Bilder später im Browser, siehe [Nachgereicht].
+  final int nach;
+
   static double hoeheFuer(double breite) => breite * 1.18;
 
   @override
@@ -39,21 +43,24 @@ class Lade extends StatelessWidget {
     return SizedBox(
       width: breite,
       height: h,
-      child: AlsBild(
-        rand: 4,
-        child: CustomPaint(
-          painter: _LadenMaler(dinge, rang, samen, e),
-          child: Padding(
-            padding: EdgeInsets.only(top: 65 * e, bottom: 21 * e, left: 9 * e, right: 9 * e),
-            child: Center(
-              child: FittedBox(
-                fit: BoxFit.scaleDown,
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(name, maxLines: 1, style: MDruckSchrift.hand.copyWith(fontSize: 14.5 * e * schrift, height: 1.05, color: MDruck.tinte)),
-                    if (stand.isNotEmpty) Text(stand, maxLines: 1, style: MDruckSchrift.leise.copyWith(fontSize: 9 * e * schrift, height: 1.15)),
-                  ],
+      child: Nachgereicht(
+        nach: nach,
+        child: AlsBild(
+          rand: 4,
+          child: CustomPaint(
+            painter: _LadenMaler(dinge, rang, samen, e),
+            child: Padding(
+              padding: EdgeInsets.only(top: 65 * e, bottom: 21 * e, left: 9 * e, right: 9 * e),
+              child: Center(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(name, maxLines: 1, style: MDruckSchrift.hand.copyWith(fontSize: 14.5 * e * schrift, height: 1.05, color: MDruck.tinte)),
+                      if (stand.isNotEmpty) Text(stand, maxLines: 1, style: MDruckSchrift.leise.copyWith(fontSize: 9 * e * schrift, height: 1.15)),
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -159,7 +166,7 @@ class Schrank extends StatelessWidget {
       final rest = switch (laden.length % spalten) { 0 => spalten, final n => spalten - n };
       return Stack(
         children: [
-          Positioned.fill(child: AlsBild(rand: 12, child: CustomPaint(painter: _Korpus(sims: sims, eng: eng)))),
+          Positioned.fill(child: Nachgereicht(nach: 2, child: AlsBild(rand: 12, child: CustomPaint(size: Size.infinite, painter: _Korpus(sims: sims, eng: eng))))),
           Padding(
             padding: EdgeInsets.fromLTRB(wange, sims + luft, wange - 1, sims * 0.7 + luft),
             child: Wrap(
@@ -175,7 +182,7 @@ class Schrank extends StatelessWidget {
                     onTap: () => onLade(l.fach),
                     child: MTipp(
                       onTap: () => onLade(l.fach),
-                      child: Lade(name: name(l), stand: schild(l), dinge: [(l.fach.was, hexFarbe(l.fach.farbe))], rang: l.rang, breite: b, samen: i + 3),
+                      child: Lade(name: name(l), stand: schild(l), dinge: [(l.fach.was, hexFarbe(l.fach.farbe))], rang: l.rang, breite: b, samen: i + 3, nach: 3 + i ~/ 2),
                     ),
                   ),
                 Semantics(
@@ -194,6 +201,7 @@ class Schrank extends StatelessWidget {
                       breite: b * rest + luft * (rest - 1),
                       hoehe: Lade.hoeheFuer(b),
                       samen: 77,
+                      nach: 4 + laden.length ~/ 2,
                     ),
                   ),
                 ),

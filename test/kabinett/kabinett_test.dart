@@ -8,13 +8,16 @@ import 'package:mordakte/geschichte/abzeichen.dart';
 import 'package:mordakte/handgriffe/handgriff_szene.dart';
 import 'package:mordakte/kabinett/kabinett_seite.dart';
 import 'package:mordakte/kabinett/runde.dart';
+import 'package:mordakte/kabinett/schrank.dart';
 import 'package:mordakte/kabinett/stand.dart';
 import 'package:mordakte/kabinett/verschicken.dart';
 import 'package:mordakte/kabinett/werkstatt.dart';
 import 'package:mordakte/l10n/lookup.dart';
 import 'package:mordakte/meta/meta_store.dart';
 import 'package:mordakte/puppenhaus/tage.dart';
+import 'package:mordakte/stil/schonung.dart';
 import 'package:mordakte/stil/stil.dart';
+import 'package:mordakte/ui/als_bild.dart';
 import 'package:mordakte/ermittlung/bausteine.dart';
 import 'package:provider/provider.dart';
 
@@ -173,6 +176,33 @@ void main() {
       await tippe(t, find.byType(ZuKnopf));
       expect(lade, findsOneWidget);
       expect(hoehe(), vorher);
+    });
+
+    testWidgets('Im Browser füllt sich der Schrank Lade für Lade, und auf dem Rückweg steht er fertig da', (t) async {
+      Schonung.an = true;
+      addTearDown(() => Schonung.an = false);
+      await zeige(t, const KabinettSeite(zurueck: '/'));
+      await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 60)));
+      await t.pump();
+      final laden = find.byType(Lade), bilder = find.descendant(of: laden, matching: find.byType(AlsBild));
+      expect(laden.evaluate().length, greaterThan(60));
+      expect(bilder, findsNothing, reason: 'Zuerst steht die Seite');
+      await t.pump(const Duration(milliseconds: 16));
+      while (bilder.evaluate().isEmpty) {
+        await t.pump(const Duration(milliseconds: 16));
+      }
+      expect(bilder.evaluate().length, lessThan(5));
+      for (var i = 0; i < 60; i++) {
+        await t.pump(const Duration(milliseconds: 16));
+      }
+      expect(bilder.evaluate().length, laden.evaluate().length);
+      int gemalt() => t.renderObjectList<RenderAlsBild>(bilder).fold(0, (n, b) => n + b.gemalt);
+      final vorher = gemalt();
+      expect(vorher, laden.evaluate().length);
+      await tippe(t, find.byKey(const ValueKey('lade-lampen')));
+      expect(find.byKey(const ValueKey('lade-lampen')), findsNothing);
+      await tippe(t, find.byType(ZuKnopf));
+      expect(gemalt(), vorher);
     });
 
     testWidgets('Eine gelöste Stufe öffnet die nächste', (t) async {
