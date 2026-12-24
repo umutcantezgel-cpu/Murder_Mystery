@@ -47,3 +47,14 @@ ergänzen sein. `bauen.py` rechnet beides vor: mit allen Funden und ohne die vom
 - Beide Hälften sind wahr. Die Anklage lügt nicht, sie hört nur zu früh auf.
 - Die beste Frage ist fast immer die, die niemand gestellt hat. Harte Fragen kosten einen Stuhl.
 - Das Urteil passt immer zur Akte: Zwölf Stühle machen niemanden unschuldig, sie machen den Satz ganz.
+
+## Zu zweit bis viert
+
+Dieselbe Verhandlung geht auch gemeinsam (Gastgeber schlägt sie in der Runde auf). Dafür ist nichts extra zu schreiben:
+- Die Mappe wird reihum ausgeteilt. Jeder sieht nur seine Karten, zusammen haben alle dieselben wie allein.
+- Beweise legt vor, wer den richtigen hat. Zeugen, Fragen und das Schlusswort gehen der Reihe nach.
+- Texte an die Spielfigur gelten dann für alle. „Du“ passt, „allein“ oder „nur du“ nicht.
+- Jeder Zug steht in einer gemeinsamen Liste (`lib/ermittlung/gemeinsam/zugfolge.dart`), aus der jedes Gerät denselben Stand
+  errechnet (`lib/geschichte/gericht_lage.dart`). Darum darf in `Prozess` kein Zufall stecken.
+
+Ansehen: `GERICHT=ravensmoor GERAET=handy|klein|laptop|pc flutter test --no-pub tool/bild/gemeinsam_bogen_test.dart`.

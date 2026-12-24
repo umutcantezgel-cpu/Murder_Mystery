@@ -8116,6 +8116,93 @@ class LDe extends L {
   String get abzeichen_gericht_text => 'Überzeuge vor Gericht alle zwölf.';
 
   @override
+  String get gericht_verteilt =>
+      'Heute sitzt ihr zusammen auf der Bank, und jeder hat andere Beweise in der Hand. Redet miteinander. Vielleicht hält jemand anderes genau die Hälfte, die dir fehlt.';
+
+  @override
+  String get gericht_verraet =>
+      'Hier kommt heraus, wer es war. Diese Akte hast du selbst noch nicht gelöst.';
+
+  @override
+  String get gericht_trotzdem => 'Trotzdem hinein';
+
+  @override
+  String get gericht_draussen => 'Draußen warten';
+
+  @override
+  String gericht_hoert_zu(int n, String namen) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$namen hören noch zu.',
+      one: '$namen hört noch zu.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get gericht_du_dran => 'Du bist dran.';
+
+  @override
+  String gericht_dran(String name) {
+    return '$name ist dran. Tipp an, was du nehmen würdest.';
+  }
+
+  @override
+  String gericht_zeigt(String name) {
+    return '$name zeigt dir etwas';
+  }
+
+  @override
+  String get gericht_passt => 'Passt';
+
+  @override
+  String get gericht_passt_nicht => 'Passt nicht';
+
+  @override
+  String get gericht_aufgabe_runde =>
+      'Wer von euch hat den Beweis, der die andere Hälfte zurückbringt? Tipp eine Karte an, dann sehen sie alle.';
+
+  @override
+  String gericht_legt(String name, String text) {
+    return '$name legt vor: $text';
+  }
+
+  @override
+  String gericht_ruft(String name, String text) {
+    return '$name ruft auf: $text';
+  }
+
+  @override
+  String get gericht_zur_runde => 'Zurück zur Runde';
+
+  @override
+  String gericht_haelt(String name, String text) {
+    return '$name hält hoch: $text';
+  }
+
+  @override
+  String get gemeinsam_gericht => 'Oder zusammen vor Gericht';
+
+  @override
+  String get gemeinsam_gericht_text =>
+      'Die Akte ist gelöst, jetzt müssen zwölf Geschworene überzeugt werden. Jeder von euch hält einen Teil der Beweise in der Hand.';
+
+  @override
+  String gericht_zeugen_runde(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Ihr dürft noch $n Zeugen aufrufen.',
+      one: 'Einen Zeugen dürft ihr noch aufrufen.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get gericht_frage_runde => 'Ihr habt eine Frage.';
+
+  @override
   String abzeichen_zahl(int n, int alle) {
     return '$n von $alle verliehen';
   }
