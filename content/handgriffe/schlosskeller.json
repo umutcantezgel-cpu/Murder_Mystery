@@ -6,7 +6,7 @@
         "titel": "Der Ascheneimer",
         "auftrag": "Kalte Asche. Pinsle frei, was darunter liegt.",
         "grund": "metall",
-        "rahmen": "ofen",
+        "rahmen": "eimer",
         "belag": "asche",
         "grundfarbe": "4A4C50",
         "streu": ["kiesel", "kohle"],
@@ -177,6 +177,7 @@
         "titel": "Der Eiskübel",
         "auftrag": "Kalte Finger! Räum das Eis beiseite.",
         "grund": "metall",
+        "rahmen": "eimer",
         "grundfarbe": "9FB4C2",
         "funde": [
           {"id": "bund", "was": "schluesselbund", "x": 52, "y": 52, "fakt": "f_fundort_olli", "gross": 1.4, "name": "Ein Schlüsselbund", "text": "Eiskalt. Er lag ganz unten."},

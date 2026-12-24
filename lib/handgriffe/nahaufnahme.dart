@@ -59,13 +59,19 @@ class _NahaufnahmeState extends HandgriffZustand<Nahaufnahme> {
     };
   }
 
+  /// Wo die Hand ansetzte, ohne etwas Loses zu greifen.
+  Offset? _angesetzt;
+
   @override
   void druecke(Offset p) {
     final w = _spiel.werkzeug;
+    _angesetzt = null;
     if (w == Suchwerkzeug.hand) {
       if (_spiel.druecke(p, rand: rand * 0.6)) {
         Haptics.selection();
         Klang.instanz.spiele('blatt', laut: 0.35);
+      } else {
+        _angesetzt = p;
       }
     } else if (w == Suchwerkzeug.pinsel) {
       _spiel.druecke(p);
@@ -91,6 +97,9 @@ class _NahaufnahmeState extends HandgriffZustand<Nahaufnahme> {
     _spiel.lasse();
     if (kurz) {
       _tippe(p);
+    } else if (_angesetzt case final von? when !(_spiel.dunkel && gezogen)) {
+      // Im Dunkeln führt Ziehen nur die Lampe. Sonst gilt: Auch wer an einem Fund zieht oder ihn lange drückt, nimmt ihn auf. Was fest liegt, sagt es.
+      _tippe(von);
     } else if (_spiel.werkzeug == Suchwerkzeug.lupe) {
       // Lupe über der Spur losgelassen: gefunden.
       for (final f in _spiel.funde) {
@@ -288,9 +297,9 @@ class _Bilder {
           final g = Untergrund(c, spiel.flaeche, samen + 5);
           // Was in einer Kiste liegt, bedeckt ihre Wände nicht.
           final rahmen = spiel.szene.text('rahmen'), inKiste = rahmen.isNotEmpty && rahmen != 'grube';
-          if (inKiste) c.clipRect(g.innen);
+          if (inKiste) c.clipPath(g.oeffnung(rahmen));
           g.male(belag);
-          if (inKiste) g.wandschatten();
+          if (inKiste) g.wandschatten(rahmen);
         }
       }, u);
     }
@@ -428,10 +437,13 @@ class _NahMaler extends CustomPainter {
   }
 
   /// Eine Vertiefung im Streiflicht: Licht auf der abgewandten Kante, Schatten auf der nahen.
+  /// Was wirklich daliegt oder eigene Farbe hat, sieht im Licht aus wie es selbst.
   void _relief(Canvas c, SuchDing f) {
+    if (spiel.dunkel && (!f.bild.spur || f.bild.eben)) return _ding(c, f);
     if (!spiel.dunkel && spiel.werkzeug != Suchwerkzeug.lampe) return;
     final s = f.gefunden ? 0.7 : spiel.streiflicht(f);
     if (s <= 0) return;
+    if (f.bild.eben) return _ding(c, f, p: Paint()..filterQuality = FilterQuality.medium..color = Color.fromRGBO(255, 255, 255, s));
     final d = f.ort - spiel.lampe, r = d.distance < 0.1 ? const Offset(0, 1) : d / d.distance;
     void lage(Offset o, Color farbe) {
       c

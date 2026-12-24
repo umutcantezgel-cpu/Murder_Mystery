@@ -369,4 +369,58 @@ extension _Buehne on Untergrund {
     c.drawRect(Rect.fromLTRB(0, kante - 0.5, b, kante), Paint()..color = const Color(0x77FFDDB0));
     s.strich(Offset(0, kante * 0.24), Offset(b, kante * 0.24), const Color(0x88140A05), 0.4);
   }
+
+  /// Von oben in einen Kübel geschaut: ein Rand aus Blech, die Wand fällt nach innen ab.
+  void _eimer({required bool henkel}) {
+    final d = _wandstaerke, f = farbe ?? const Color(0xFF8C949B), mass = innen.shortestSide, loch = oeffnung('eimer');
+    Path oval(double raus) => _eck(innen.inflate(raus), mass * 0.46 + raus);
+    c
+      ..save()
+      ..clipPath(loch);
+    for (final (breit, dunkel) in const [(0.42, 0x38000000), (0.24, 0x4A000000), (0.1, 0x66000000)]) {
+      c.drawPath(
+        loch,
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = mass * breit
+          ..color = Color(dunkel)
+          ..maskFilter = MaskFilter.blur(BlurStyle.normal, mass * 0.03),
+      );
+    }
+    for (var i = 1; i <= 3; i++) {
+      s.linie(oval(-d * 0.62 * i), Color.fromRGBO(255, 255, 255, 0.2 / i), 0.22);
+      s.linie(oval(-d * 0.62 * i - 0.3), Color.fromRGBO(0, 0, 0, 0.34 / i), 0.22);
+    }
+    c.restore();
+
+    // Ringsum der Tisch, auf dem er steht.
+    final aussen = oval(d * 0.62);
+    c
+      ..save()
+      ..clipPath(Path()..fillType = PathFillType.evenOdd..addRect(alles)..addPath(aussen, Offset.zero));
+    _dielen(const Color(0xFF3E2718), breite: 15);
+    c
+      ..drawPath(
+        aussen.shift(const Offset(0.8, 1.2)),
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = d * 0.9
+          ..color = const Color(0xA6040302)
+          ..maskFilter = MaskFilter.blur(BlurStyle.normal, d * 0.3),
+      )
+      ..restore();
+
+    if (henkel) {
+      for (final m in [Offset(innen.left - d * 0.42, h / 2), Offset(innen.right + d * 0.42, h / 2)]) {
+        s.metall(eckPfad(m, d * 0.9, mass * 0.3, d * 0.42), ton(f, -0.12), h: 0.5);
+      }
+    }
+    c.drawPath(
+      Path()..fillType = PathFillType.evenOdd..addPath(aussen, Offset.zero)..addPath(loch, Offset.zero),
+      Paint()..shader = SweepGradient(colors: [for (final t in const [0.3, -0.25, 0.42, -0.3, 0.22, -0.2, 0.3]) ton(f, t)]).createShader(alles),
+    );
+    s.linie(loch, const Color(0xCC05060A), 0.5);
+    s.linie(aussen, const Color(0x99000000), 0.25);
+    s.linie(oval(d * 0.46), const Color(0x70FFFFFF), 0.2);
+  }
 }

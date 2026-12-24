@@ -450,6 +450,7 @@ class _FundMaler extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final m = size.center(Offset.zero), r = size.height * 0.62;
+    if (fundstuecke[was] case final f? when f.spur) return _foto(canvas, m, math.min(size.height, size.width) * 0.92, f);
     canvas.drawCircle(
       m,
       r,
@@ -465,6 +466,37 @@ class _FundMaler extends CustomPainter {
       ..scale(math.min(k, 46));
     maleFundstueck(canvas, was, samen, farbe: farbe);
     canvas.restore();
+  }
+
+  /// Eine Spur lässt sich nicht mitnehmen: Die Detektei fotografiert sie.
+  void _foto(Canvas c, Offset m, double h, Fundstueck f) {
+    final karte = Rect.fromCenter(center: Offset.zero, width: h * 0.9, height: h);
+    final bild = Rect.fromLTRB(karte.left + h * 0.05, karte.top + h * 0.05, karte.right - h * 0.05, karte.bottom - h * 0.15);
+    RRect rund(Rect r) => RRect.fromRectAndRadius(r, Radius.circular(h * 0.012));
+    c
+      ..save()
+      ..translate(m.dx, m.dy)
+      ..rotate(-0.05)
+      ..drawRRect(rund(karte.shift(Offset(h * 0.02, h * 0.03))), Paint()..color = const Color(0x73000000))
+      ..drawRRect(rund(karte), Paint()..shader = const LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [Color(0xFFF7F3E9), Color(0xFFE2DACA)]).createShader(karte))
+      ..drawRect(bild, Paint()..shader = const RadialGradient(center: Alignment(-0.3, -0.35), radius: 1.1, colors: [Color(0xFFC9B797), Color(0xFF8E7B60), Color(0xFF4E4233)], stops: [0, 0.6, 1]).createShader(bild))
+      ..clipRect(bild)
+      ..translate(bild.center.dx, bild.center.dy)
+      ..rotate(-0.09)
+      ..scale(math.min(math.min(bild.width * 0.86 / f.breite, bild.height * 0.88 / f.hoehe), 46));
+    if (!f.eben) {
+      // Das Blitzlicht kam von links oben: eine helle Kante auf der anderen Seite.
+      c
+        ..save()
+        ..translate(0.22, 0.26)
+        ..saveLayer(Rect.fromCenter(center: Offset.zero, width: f.breite * 2, height: f.hoehe * 2), Paint()..colorFilter = const ColorFilter.mode(Color(0x99FFF1D2), BlendMode.srcIn));
+      maleFundstueck(c, was, samen, farbe: farbe);
+      c
+        ..restore()
+        ..restore();
+    }
+    maleFundstueck(c, was, samen, farbe: farbe);
+    c.restore();
   }
 
   @override

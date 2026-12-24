@@ -101,7 +101,7 @@
         "grund": "schreibtisch",
         "licht": "dunkel",
         "funde": [
-          {"id": "platz", "was": "staubrand", "x": 58, "y": 46, "sicht": "lampe", "gross": 1.5, "dreh": -12, "name": "Eine Lücke im Staub", "text": "Schmal und lang, wie der Brieföffner."}
+          {"id": "platz", "was": "staubklinge", "x": 58, "y": 46, "sicht": "lampe", "gross": 1.6, "dreh": -12, "name": "Eine Lücke im Staub", "text": "Schmal und lang, wie der Brieföffner."}
         ],
         "dinge": [
           {"was": "papiere", "x": 26, "y": 28, "dreh": -8},

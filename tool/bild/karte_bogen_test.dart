@@ -30,6 +30,14 @@ const _geraete = {
   'pc': Size(1440, 810),
 };
 
+/// Mit `KLASSE=forensic` (oder profiler, excop, journalist, medic) sieht man ihre Zeichen auf der Karte.
+class _Sitzung extends PartySitzung {
+  _Sitzung(super.daten, {super.wuerfel});
+
+  @override
+  String? get detektivKlasse => Platform.environment['KLASSE'];
+}
+
 void main() {
   setUpAll(() async {
     await echteSchriften();
@@ -50,7 +58,7 @@ void main() {
       t.view.devicePixelRatio = 2;
       addTearDown(t.view.reset);
       final daten = klassenDaten(fall);
-      final s = PartySitzung(daten, wuerfel: const FesterWuerfel.neutral());
+      final s = _Sitzung(daten, wuerfel: const FesterWuerfel.neutral());
       s.kartenAnlegen(abstecher: abstecherVon(fall));
       s.einrichten(rollen: 6, detektiv: 'w', code: FallCode.fuerPfad(daten.kanon.pfade.first, daten.kanon.pfade).code);
       spieleBis(s, PartyPhase.entscheidungen, runde: runde);

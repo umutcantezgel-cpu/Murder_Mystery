@@ -355,7 +355,7 @@ final Map<String, Fundstueck> _schauplatz = {
     }
     s.c.restore();
     s.linie(p, const Color(0x99FFFFFF), 0.18);
-  }, spur: true),
+  }, spur: true, eben: true),
   // Kleingarten
   'socken': Fundstueck(14, 11, (s) {
     final f = s.wahl(const Color(0xFF55708A));
