@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 
 import '../stil/stil.dart';
+import '../ui/als_bild.dart';
 
 /// Ein geschnittenes Profil: der Umriss von Gesicht, Haar und Schultern in einem Feld von
 /// 100 × 125, der Blick geht nach rechts. Alle Maße sind Abweichungen vom mittleren Kopf.
@@ -137,7 +138,8 @@ class Schattenriss extends StatelessWidget {
       image: true,
       label: semantik,
       excludeSemantics: true,
-      child: RepaintBoundary(
+      child: AlsBild(
+        feinheit: neigung == 0 ? 1 : 1.5,
         child: SizedBox(
           width: breite,
           height: breite * 1.32,

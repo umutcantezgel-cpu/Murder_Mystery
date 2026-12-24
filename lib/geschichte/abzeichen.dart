@@ -11,6 +11,7 @@ import '../l10n/lookup.dart';
 import '../meta/meta_store.dart';
 import '../puppenhaus/tage.dart';
 import '../stil/stil.dart';
+import '../ui/als_bild.dart';
 import 'asservate.dart';
 import 'geschichte.dart';
 import 'nachtradio.dart';
@@ -211,9 +212,12 @@ class Dienstmarke extends StatelessWidget {
   @override
   Widget build(BuildContext context) => SizedBox.square(
         dimension: groesse,
-        child: CustomPaint(
-          painter: _Marke(da: da, signal: MFarben.von(context).signal),
-          child: Icon(abzeichen.zeichen, size: groesse * 0.34, color: da ? const Color(0xFFFFF3D0) : const Color(0x66F1E9D6)),
+        child: AlsBild(
+          rand: groesse * 0.12,
+          child: CustomPaint(
+            painter: _Marke(da: da, signal: MFarben.von(context).signal),
+            child: Icon(abzeichen.zeichen, size: groesse * 0.34, color: da ? const Color(0xFFFFF3D0) : const Color(0x66F1E9D6)),
+          ),
         ),
       );
 }
