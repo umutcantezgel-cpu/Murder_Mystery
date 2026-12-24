@@ -14,17 +14,15 @@ void main() {
       final g = await alle.lade(id, mitgenommen: const {});
       final s = ErmittlungsStand(g.kapitel, mitgebracht: g.mitgebracht);
       final karte = ErmittlungsKarte(g.daten, s, onZiel: ({stelle, person}) {});
-      for (final MapEntry(key: wer, value: wo) in s.personen.entries) {
-        final p = karte.platz(wo);
-        if (p == null) continue;
-        final dx = karte.wo.dx - p.$1, dy = karte.wo.dy - p.$2;
-        if (dx.abs() < 0.6 && dy.abs() < 0.6) drauf.add('$id: $wer');
-        if (dx > 0.4 && dy > 0.4 && dx < 1.9 && dy < 1.9 && (dx - dy).abs() < 0.5) verdeckt.add('$id: $wer');
+      for (final p in karte.figurenAnsicht().npcs) {
+        final dx = karte.wo.dx - p.x, dy = karte.wo.dy - p.y;
+        if (dx.abs() < 0.6 && dy.abs() < 0.6) drauf.add('$id: ${p.id}');
+        if (dx > 0.4 && dy > 0.4 && dx < 1.9 && dy < 1.9 && (dx - dy).abs() < 0.5) verdeckt.add('$id: ${p.id}');
       }
       await karte.dispose();
       s.dispose();
     }
-    expect(drauf + verdeckt, isEmpty);
+    expect(drauf, isEmpty);
     expect(verdeckt, isEmpty);
   });
 }
