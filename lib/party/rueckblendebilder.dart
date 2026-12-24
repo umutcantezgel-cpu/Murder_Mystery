@@ -7,6 +7,7 @@ import 'package:mordakte_core/mordakte_core.dart';
 import '../stil/schonung.dart';
 import '../stil/stil.dart';
 import 'daten.dart';
+import 'dia_spiel.dart';
 import 'diashow_ansicht.dart';
 import 'runden_texte.dart';
 
@@ -20,220 +21,221 @@ import 'runden_texte.dart';
 /// Wächter: `test/party_widgets/rueckblendebilder_test.dart`.
 
 /// Was früher geschah, sepiagetönt wie eine Erinnerung.
-Dia _frueher(String ort, List<String> wer, [double zoom = 1.9]) => _dia(ort, wer, zoom, DiaStimmung.rueckblick);
+Dia _frueher(String ort, List<String> wer, {double zoom = 1.9, Map<String, DiaRolle> spiel = const {}}) => _dia(ort, wer, zoom, DiaStimmung.rueckblick, spiel);
 
 /// Mit Licht: am selben Abend, vor oder nach der Tat.
-Dia _hell(String ort, List<String> wer, [double zoom = 1.9]) => _dia(ort, wer, zoom, DiaStimmung.feier);
+Dia _hell(String ort, List<String> wer, {double zoom = 1.9, Map<String, DiaRolle> spiel = const {}}) => _dia(ort, wer, zoom, DiaStimmung.feier, spiel);
 
 /// Draußen in der Nacht oder in einem dunklen Raum, die Figuren gut zu sehen.
-Dia _nacht(String ort, List<String> wer, [double zoom = 1.9]) => _dia(ort, wer, zoom, DiaStimmung.notlicht);
+Dia _nacht(String ort, List<String> wer, {double zoom = 1.9, Map<String, DiaRolle> spiel = const {}}) => _dia(ort, wer, zoom, DiaStimmung.notlicht, spiel);
 
 /// Unterwegs im Dunkeln.
-Dia _dunkel(String ort, List<String> wer, [double zoom = 1.9]) => _dia(ort, wer, zoom, DiaStimmung.stromausfall);
+Dia _dunkel(String ort, List<String> wer, {double zoom = 1.9, Map<String, DiaRolle> spiel = const {}}) => _dia(ort, wer, zoom, DiaStimmung.stromausfall, spiel);
 
-/// Danach: [opfer] liegt still, [wer] steht daneben.
-Dia _still(String ort, String opfer, String wer) => Dia(
+/// Danach: [opfer] liegt still, [wer] steht daneben und geht.
+Dia _still(String ort, String opfer, String wer, {Map<String, DiaRolle> spiel = const {}}) => SpielDia(
       baustein: 'rueckblende',
       kamera: DiaKamera(ort: ort, zoom: 1.75, fahrt: DiaFahrt.zurueck),
       figuren: [opfer, wer],
       liegt: [opfer],
       stimmung: DiaStimmung.notlicht,
+      spiel: spiel,
     );
 
-Dia _dia(String ort, List<String> wer, double zoom, DiaStimmung stimmung) =>
-    Dia(baustein: 'rueckblende', kamera: DiaKamera(ort: ort, zoom: zoom, fahrt: DiaFahrt.heran), figuren: wer, stimmung: stimmung);
+Dia _dia(String ort, List<String> wer, double zoom, DiaStimmung stimmung, Map<String, DiaRolle> spiel) =>
+    SpielDia(baustein: 'rueckblende', kamera: DiaKamera(ort: ort, zoom: zoom, fahrt: DiaFahrt.heran), figuren: wer, stimmung: stimmung, spiel: spiel);
 
 /// Je Akte und Täter die Bilder.
 final Map<String, Map<String, List<Dia>>> _akten = {
   'gewoelbe': {
     'merle': [
-      _frueher('an_der_vitrine', ['merle', 'burgwart']),
-      _dunkel('am_sicherungskasten', ['rojda', 'merle']),
-      _nacht('an_der_dose', ['merle', 'burgwart']),
+      _frueher('an_der_vitrine', ['merle', 'burgwart'], spiel: {'merle': DiaRolle.steht(['geben', 'umsehen', 'verschraenkt'], zu: DiaRolle.moebel), 'burgwart': DiaRolle.steht(['reden'], zu: '')}),
+      _dunkel('am_sicherungskasten', ['rojda', 'merle'], spiel: {'rojda': DiaRolle.kommt(['geben'], zu: DiaRolle.moebel), 'merle': DiaRolle.steht(['umsehen'])}),
+      _nacht('an_der_dose', ['merle', 'burgwart'], spiel: {'merle': DiaRolle.kommt(['geben'], tempo: 1.3), 'burgwart': DiaRolle.kommt(['geben', 'reden'], ab: 4.5, tempo: 2.8)}),
       _still('am_kerzenstaender', 'burgwart', 'merle'),
-      _dunkel('an_kunibert', ['merle']),
-      _dunkel('am_kamin', ['merle', 'adnan']),
+      _dunkel('an_kunibert', ['merle'], spiel: {'merle': DiaRolle.kommt(['geben', 'bueckt'])}),
+      _dunkel('am_kamin', ['merle', 'adnan'], spiel: {'merle': DiaRolle.kommt(['reden', 'umsehen'], tempo: 1.2), 'adnan': DiaRolle.steht(['bueckt'])}),
     ],
   },
   'ravensmoor': {
     'aerztin': [
-      _hell('am_schreibtisch', ['aerztin', 'edmund']),
+      _hell('am_schreibtisch', ['aerztin', 'edmund'], spiel: {'aerztin': DiaRolle.kommt(['reden']), 'edmund': DiaRolle.steht(['zuhoeren', 'verschraenkt'])}),
       _still('bei_edmund', 'edmund', 'aerztin'),
-      _nacht('an_der_geraetekiste', ['aerztin']),
-      _dunkel('am_lesesessel', ['aerztin']),
+      _nacht('an_der_geraetekiste', ['aerztin'], spiel: {'aerztin': DiaRolle.kommt(['bueckt', 'umsehen'], tempo: 2.6)}),
+      _dunkel('am_lesesessel', ['aerztin'], spiel: {'aerztin': DiaRolle.kommt(['umsehen', ''])}),
     ],
     'butler': [
-      _frueher('am_sekretaer', ['butler']),
-      _still('bei_edmund', 'edmund', 'butler'),
-      _dunkel('am_geschirrschrank', ['butler']),
-      _dunkel('am_treppenaufgang', ['butler']),
+      _frueher('am_sekretaer', ['butler'], spiel: {'butler': DiaRolle.steht(['geben', 'notiz', 'notiz'])}),
+      _still('bei_edmund', 'edmund', 'butler', spiel: {'butler': DiaRolle.steht(['bueckt', 'geben'], geht: 7)}),
+      _dunkel('am_geschirrschrank', ['butler'], spiel: {'butler': DiaRolle.kommt(['geben', 'bueckt'], tempo: 1.3)}),
+      _dunkel('am_treppenaufgang', ['butler'], spiel: {'butler': DiaRolle.kommt(['winken', 'reden'], tempo: 2.4)}),
     ],
     'neffe': [
-      _frueher('an_der_anrichte', ['edmund', 'neffe']),
-      _hell('am_kartentisch', ['neffe']),
-      _dunkel('an_den_leuchtern', ['neffe']),
+      _frueher('an_der_anrichte', ['edmund', 'neffe'], spiel: {'edmund': DiaRolle.steht(['reden', 'verschraenkt']), 'neffe': DiaRolle.steht(['zuhoeren', 'reden'])}),
+      _hell('am_kartentisch', ['neffe'], spiel: {'neffe': DiaRolle.steht(['geben', ''])}),
+      _dunkel('an_den_leuchtern', ['neffe'], spiel: {'neffe': DiaRolle.kommt(['geben'], tempo: 1.1, geht: 8)}),
       _still('bei_edmund', 'edmund', 'neffe'),
-      _nacht('an_der_hecke', ['neffe']),
+      _nacht('an_der_hecke', ['neffe'], spiel: {'neffe': DiaRolle.kommt(['bueckt', 'umsehen'], tempo: 2.6)}),
     ],
     'witwe': [
-      _hell('am_treppenaufgang', ['witwe']),
-      _hell('am_arbeitskamin', ['edmund', 'witwe']),
+      _hell('am_treppenaufgang', ['witwe'], spiel: {'witwe': DiaRolle.steht([''], geht: 2, tempo: 1)}),
+      _hell('am_arbeitskamin', ['edmund', 'witwe'], spiel: {'edmund': DiaRolle.steht(['zuhoeren', 'tasse']), 'witwe': DiaRolle.kommt(['geben', 'umsehen'], tempo: 1.3)}),
       _still('bei_edmund', 'edmund', 'witwe'),
-      _dunkel('an_der_standuhr', ['witwe']),
+      _dunkel('an_der_standuhr', ['witwe'], spiel: {'witwe': DiaRolle.kommt(['geben', 'umsehen'], tempo: 1.1, geht: 11)}),
     ],
   },
   'nachtexpress': {
     'countess': [
       _hell('am_salonofen', ['countess']),
-      _hell('vor_abteil_8', ['countess', 'singer']),
-      _dunkel('vor_abteil_7', ['countess']),
-      _still('beim_toten', 'lindqvist', 'countess'),
+      _hell('vor_abteil_8', ['countess', 'singer'], spiel: {'countess': DiaRolle.steht(['zuhoeren', 'geben']), 'singer': DiaRolle.kommt(['winken', 'reden'])}),
+      _dunkel('vor_abteil_7', ['countess'], spiel: {'countess': DiaRolle.kommt(['umsehen'], tempo: 1)}),
+      _still('beim_toten', 'lindqvist', 'countess', spiel: {'countess': DiaRolle.steht(['geben', 'umsehen'], geht: 8)}),
       _dunkel('am_kleiderschrank_8', ['countess']),
     ],
     'secretary': [
-      _hell('an_der_schreibmaschine', ['secretary']),
+      _hell('an_der_schreibmaschine', ['secretary'], spiel: {'secretary': DiaRolle.steht(['geben', 'notiz'])}),
       _hell('bordkueche', ['secretary']),
-      _dunkel('vor_abteil_7', ['secretary']),
+      _dunkel('vor_abteil_7', ['secretary'], spiel: {'secretary': DiaRolle.kommt(['umsehen'], tempo: 1.1)}),
       _still('beim_toten', 'lindqvist', 'secretary'),
       _dunkel('neben_der_schreibmaschine', ['secretary']),
     ],
     'singer': [
-      _hell('am_klavier', ['singer']),
+      _hell('am_klavier', ['singer'], spiel: {'singer': DiaRolle.steht(['geben'])}),
       _hell('vor_abteil_8', ['singer', 'countess']),
-      _dunkel('im_gang', ['singer']),
-      _still('beim_toten', 'lindqvist', 'singer'),
-      _hell('neben_dem_klavier', ['singer']),
+      _dunkel('im_gang', ['singer'], spiel: {'singer': DiaRolle.kommt(['umsehen'], tempo: 1.1)}),
+      _still('beim_toten', 'lindqvist', 'singer', spiel: {'singer': DiaRolle.steht(['umsehen', 'geben'], geht: 7)}),
+      _hell('neben_dem_klavier', ['singer'], spiel: {'singer': DiaRolle.kommt(['geben'])}),
     ],
     'watchmaker': [
-      _hell('am_klapptisch_brandli', ['watchmaker']),
-      _hell('bordkueche', ['watchmaker']),
-      _dunkel('im_uebergang', ['watchmaker']),
+      _hell('am_klapptisch_brandli', ['watchmaker'], spiel: {'watchmaker': DiaRolle.steht(['geben', 'uhr'])}),
+      _hell('bordkueche', ['watchmaker'], spiel: {'watchmaker': DiaRolle.kommt(['geben', 'umsehen'], tempo: 1)}),
+      _dunkel('im_uebergang', ['watchmaker'], spiel: {'watchmaker': DiaRolle.kommt(['umsehen'], tempo: 1.2)}),
       _still('beim_toten', 'lindqvist', 'watchmaker'),
-      _dunkel('am_kuechenherd', ['watchmaker']),
+      _dunkel('am_kuechenherd', ['watchmaker'], spiel: {'watchmaker': DiaRolle.kommt(['bueckt', 'umsehen'])}),
     ],
   },
   'blue_palm': {
     'dale': [
-      _nacht('unter_fenster_7', ['dale']),
-      _hell('am_fenster_7', ['lucky', 'dale']),
-      _still('am_toten', 'lucky', 'dale'),
-      _nacht('an_der_telefonzelle', ['dale']),
+      _nacht('unter_fenster_7', ['dale'], spiel: {'dale': DiaRolle.kommt(['umsehen', 'uhr'], tempo: 2.2)}),
+      _hell('am_fenster_7', ['lucky', 'dale'], spiel: {'lucky': DiaRolle.steht(['lachen', 'reden']), 'dale': DiaRolle.kommt(['reden', 'bueckt'])}),
+      _still('am_toten', 'lucky', 'dale', spiel: {'dale': DiaRolle.steht(['geben', 'umsehen'], geht: 7)}),
+      _nacht('an_der_telefonzelle', ['dale'], spiel: {'dale': DiaRolle.kommt(['geben', 'reden'])}),
     ],
     'frank': [
-      _nacht('am_franks_wagen', ['frank']),
-      _hell('am_fenster_7', ['lucky', 'frank']),
+      _nacht('am_franks_wagen', ['frank'], spiel: {'frank': DiaRolle.steht(['umsehen'], geht: 3)}),
+      _hell('am_fenster_7', ['lucky', 'frank'], spiel: {'lucky': DiaRolle.steht(['reden', 'verschraenkt']), 'frank': DiaRolle.kommt(['reden', 'geben'])}),
       _still('am_toten', 'lucky', 'frank'),
-      _nacht('am_beckenrand', ['frank']),
+      _nacht('am_beckenrand', ['frank'], spiel: {'frank': DiaRolle.kommt(['bueckt', 'umsehen'], tempo: 2.2)}),
       _dunkel('am_kleiderschrank_6', ['frank']),
     ],
     'sol': [
-      _hell('am_lounge_tisch', ['sol', 'gus']),
-      _hell('hinter_der_theke', ['sol']),
-      _hell('am_fenster_7', ['lucky', 'sol']),
+      _hell('am_lounge_tisch', ['sol', 'gus'], spiel: {'sol': DiaRolle.steht(['geben', 'geben', 'reden'], geht: 8), 'gus': DiaRolle.steht(['geben'], zu: DiaRolle.moebel)}),
+      _hell('hinter_der_theke', ['sol'], spiel: {'sol': DiaRolle.steht(['geben'])}),
+      _hell('am_fenster_7', ['lucky', 'sol'], spiel: {'lucky': DiaRolle.steht(['zuhoeren', 'tasse']), 'sol': DiaRolle.kommt(['geben', 'reden'])}),
       _still('am_toten', 'lucky', 'sol'),
       _dunkel('am_waescheschrank', ['sol']),
     ],
     'viv': [
-      _hell('an_der_buehne', ['viv']),
-      _nacht('unter_fenster_7', ['viv']),
-      _hell('am_fenster_7', ['lucky', 'viv']),
+      _hell('an_der_buehne', ['viv'], spiel: {'viv': DiaRolle.steht([''], zu: '', geht: 2)}),
+      _nacht('unter_fenster_7', ['viv'], spiel: {'viv': DiaRolle.kommt(['umsehen', 'verschraenkt'])}),
+      _hell('am_fenster_7', ['lucky', 'viv'], spiel: {'lucky': DiaRolle.steht(['reden', 'lachen']), 'viv': DiaRolle.kommt(['verschraenkt', 'bueckt'])}),
       _still('am_toten', 'lucky', 'viv'),
-      _nacht('am_muellcontainer', ['viv']),
-      _hell('an_der_buehne', ['viv'], 1.35),
+      _nacht('am_muellcontainer', ['viv'], spiel: {'viv': DiaRolle.kommt(['geben', 'umsehen'], traegt: 'paket')}),
+      _hell('an_der_buehne', ['viv'], zoom: 1.35, spiel: {'viv': DiaRolle.steht(['reden'], zu: '')}),
     ],
   },
   'sendeschluss': {
     'bruno': [
-      _frueher('am_schreibtisch_quast', ['bruno']),
-      _dunkel('an_kamera_2', ['bruno']),
+      _frueher('am_schreibtisch_quast', ['bruno'], spiel: {'bruno': DiaRolle.kommt(['geben', 'notiz'])}),
+      _dunkel('an_kamera_2', ['bruno'], spiel: {'bruno': DiaRolle.steht(['geben', 'umsehen'], geht: 9)}),
       _still('am_ohrensessel', 'quast', 'bruno'),
-      _hell('an_kamera_2', ['bruno']),
-      _hell('im_archiv_mitte', ['bruno']),
+      _hell('an_kamera_2', ['bruno'], spiel: {'bruno': DiaRolle.steht(['geben'])}),
+      _hell('im_archiv_mitte', ['bruno'], spiel: {'bruno': DiaRolle.kommt(['umsehen', 'geben'], traegt: 'umschlag')}),
     ],
     'thea': [
-      _frueher('am_schreibtisch_quast', ['thea']),
-      _dunkel('am_schminktisch', ['thea']),
+      _frueher('am_schreibtisch_quast', ['thea'], spiel: {'thea': DiaRolle.kommt(['geben', 'notiz'])}),
+      _dunkel('am_schminktisch', ['thea'], spiel: {'thea': DiaRolle.kommt(['geben', 'umsehen', 'reden'], geht: 12)}),
       _still('am_ohrensessel', 'quast', 'thea'),
-      _hell('am_frisierstuhl', ['thea']),
-      _hell('am_perueckenregal', ['thea']),
+      _hell('am_frisierstuhl', ['thea'], spiel: {'thea': DiaRolle.steht(['geben'])}),
+      _hell('am_perueckenregal', ['thea'], spiel: {'thea': DiaRolle.kommt(['geben'])}),
     ],
     'vera': [
-      _frueher('am_schreibtisch_quast', ['quast', 'vera']),
-      _hell('am_sesseltischchen', ['vera']),
-      _still('am_ohrensessel', 'quast', 'vera'),
-      _hell('am_geraeuschetisch', ['vera']),
+      _frueher('am_schreibtisch_quast', ['quast', 'vera'], spiel: {'quast': DiaRolle.steht(['zuhoeren', 'verschraenkt']), 'vera': DiaRolle.kommt(['reden'])}),
+      _hell('am_sesseltischchen', ['vera'], spiel: {'vera': DiaRolle.kommt(['geben', 'umsehen'], tempo: 1.3)}),
+      _still('am_ohrensessel', 'quast', 'vera', spiel: {'vera': DiaRolle.steht(['bueckt', 'umsehen'], traegt: 'umschlag', geht: 7)}),
+      _hell('am_geraeuschetisch', ['vera'], spiel: {'vera': DiaRolle.kommt(['umsehen', 'reden'])}),
     ],
     'voss': [
-      _frueher('am_schreibtisch_quast', ['voss']),
-      _dunkel('am_regiepult', ['voss']),
-      _dunkel('studio_mitte', ['voss']),
+      _frueher('am_schreibtisch_quast', ['voss'], spiel: {'voss': DiaRolle.kommt(['geben', 'notiz'])}),
+      _dunkel('am_regiepult', ['voss'], spiel: {'voss': DiaRolle.kommt(['geben', 'reden'])}),
+      _dunkel('studio_mitte', ['voss'], spiel: {'voss': DiaRolle.kommt(['uhr'], tempo: 1, geht: 6)}),
       _still('am_ohrensessel', 'quast', 'voss'),
-      _hell('am_regiepult', ['voss']),
-      _hell('im_archiv_mitte', ['voss']),
+      _hell('am_regiepult', ['voss'], spiel: {'voss': DiaRolle.steht(['reden', 'winken'])}),
+      _hell('im_archiv_mitte', ['voss'], spiel: {'voss': DiaRolle.kommt(['geben', 'umsehen'], traegt: 'buecher')}),
     ],
   },
   'abendfrieden': {
     'gisela': [
-      _frueher('am_birnbaum', ['gisela']),
+      _frueher('am_birnbaum', ['gisela'], spiel: {'gisela': DiaRolle.kommt(['bueckt', 'notiz'])}),
       _hell('am_pokalschrank', ['gisela']),
-      _hell('auf_der_rosenbank', ['gisela']),
+      _hell('auf_der_rosenbank', ['gisela'], spiel: {'gisela': DiaRolle.steht(['geben'], geht: 7)}),
       _still('bei_halm', 'halm', 'gisela'),
-      _nacht('vor_dem_gewaechshaus', ['gisela']),
+      _nacht('vor_dem_gewaechshaus', ['gisela'], spiel: {'gisela': DiaRolle.kommt(['geben', 'reden'])}),
     ],
     'hannes': [
-      _frueher('am_lehmofen', ['hannes']),
-      _hell('am_pokalschrank', ['hannes']),
-      _still('bei_halm', 'halm', 'hannes'),
-      _hell('am_suppentopf', ['hannes']),
-      _nacht('am_lehmofen', ['hannes']),
+      _frueher('am_lehmofen', ['hannes'], spiel: {'hannes': DiaRolle.steht(['notiz', 'umsehen'])}),
+      _hell('am_pokalschrank', ['hannes'], spiel: {'hannes': DiaRolle.kommt(['geben', 'reden'], geht: 10)}),
+      _still('bei_halm', 'halm', 'hannes', spiel: {'hannes': DiaRolle.steht(['geben', 'bueckt'], geht: 8)}),
+      _hell('am_suppentopf', ['hannes'], spiel: {'hannes': DiaRolle.kommt(['geben'])}),
+      _nacht('am_lehmofen', ['hannes'], spiel: {'hannes': DiaRolle.kommt(['bueckt', 'geben'], tempo: 2.4)}),
     ],
     'jutta': [
-      _frueher('am_zaehltisch', ['jutta']),
-      _hell('am_zaehltisch', ['jutta', 'swantje']),
+      _frueher('am_zaehltisch', ['jutta'], spiel: {'jutta': DiaRolle.steht(['notiz', 'verschraenkt'])}),
+      _hell('am_zaehltisch', ['jutta', 'swantje'], spiel: {'jutta': DiaRolle.steht(['geben'], zu: '', geht: 10), 'swantje': DiaRolle.steht(['notiz'], zu: '')}),
       _still('bei_halm', 'halm', 'jutta'),
-      _nacht('auf_der_festwiese', ['jutta']),
-      _dunkel('an_der_belegkiste', ['jutta']),
+      _nacht('auf_der_festwiese', ['jutta'], spiel: {'jutta': DiaRolle.kommt(['bueckt', 'umsehen'], tempo: 2.4)}),
+      _dunkel('an_der_belegkiste', ['jutta'], spiel: {'jutta': DiaRolle.kommt(['bueckt', 'umsehen'])}),
     ],
     'ruediger': [
       _hell('am_pokalschrank', ['ruediger']),
-      _hell('an_den_bienenkaesten', ['ruediger']),
+      _hell('an_den_bienenkaesten', ['ruediger'], spiel: {'ruediger': DiaRolle.steht(['umsehen', ''], geht: 6, tempo: 1.1)}),
       _still('bei_halm', 'halm', 'ruediger'),
-      _nacht('an_der_haengematte', ['ruediger']),
+      _nacht('an_der_haengematte', ['ruediger'], spiel: {'ruediger': DiaRolle.kommt(['bueckt', 'umsehen'], tempo: 1.3)}),
       _dunkel('am_zwergenregal', ['ruediger']),
     ],
   },
   'siegel': {
     'adelheid': [
-      _frueher('am_teetisch', ['adelheid']),
-      _dunkel('auf_der_zeltgasse', ['adelheid']),
-      _frueher('am_siegel', ['morgenroth']),
+      _frueher('am_teetisch', ['adelheid'], spiel: {'adelheid': DiaRolle.steht(['notiz', 'verschraenkt'])}),
+      _dunkel('auf_der_zeltgasse', ['adelheid'], spiel: {'adelheid': DiaRolle.kommt(['umsehen'], tempo: 1.2, geht: 6)}),
+      _frueher('am_siegel', ['morgenroth'], spiel: {'morgenroth': DiaRolle.steht(['geben', 'verschraenkt', 'umsehen'])}),
       _still('bei_morgenroth', 'morgenroth', 'adelheid'),
-      _nacht('am_siegel', ['adelheid']),
-      _hell('an_den_koffern', ['adelheid']),
+      _nacht('am_siegel', ['adelheid'], spiel: {'adelheid': DiaRolle.steht(['geben', 'umsehen'])}),
+      _hell('an_den_koffern', ['adelheid'], spiel: {'adelheid': DiaRolle.kommt(['geben', ''])}),
     ],
     'clara': [
-      _frueher('an_claras_heften', ['clara']),
-      _dunkel('auf_der_zeltgasse', ['clara']),
-      _frueher('am_siegel', ['morgenroth']),
+      _frueher('an_claras_heften', ['clara'], spiel: {'clara': DiaRolle.kommt(['geben', 'notiz'])}),
+      _dunkel('auf_der_zeltgasse', ['clara'], spiel: {'clara': DiaRolle.kommt(['umsehen'], tempo: 1.2, geht: 5)}),
+      _frueher('am_siegel', ['morgenroth'], spiel: {'morgenroth': DiaRolle.steht(['geben', 'verschraenkt', 'umsehen'])}),
       _still('bei_morgenroth', 'morgenroth', 'clara'),
-      _nacht('am_siegel', ['clara']),
-      _hell('am_grammophon', ['clara']),
+      _nacht('am_siegel', ['clara'], spiel: {'clara': DiaRolle.steht(['geben'])}),
+      _hell('am_grammophon', ['clara'], spiel: {'clara': DiaRolle.kommt(['geben', ''])}),
     ],
     'idris': [
-      _frueher('am_sieb', ['idris']),
-      _dunkel('vor_dem_grab', ['idris']),
-      _frueher('am_siegel', ['morgenroth']),
+      _frueher('am_sieb', ['idris'], spiel: {'idris': DiaRolle.kommt(['geben', 'notiz'])}),
+      _dunkel('vor_dem_grab', ['idris'], spiel: {'idris': DiaRolle.kommt([''], tempo: 1.6, geht: 4)}),
+      _frueher('am_siegel', ['morgenroth'], spiel: {'morgenroth': DiaRolle.steht(['geben', 'verschraenkt', 'umsehen'])}),
       _still('bei_morgenroth', 'morgenroth', 'idris'),
-      _nacht('am_siegel', ['idris']),
-      _hell('am_schachbrett', ['idris']),
+      _nacht('am_siegel', ['idris'], spiel: {'idris': DiaRolle.steht(['geben', 'umsehen'])}),
+      _hell('am_schachbrett', ['idris'], spiel: {'idris': DiaRolle.kommt(['umsehen', ''])}),
     ],
     'konrad': [
-      _frueher('am_werkzeugkorb', ['konrad']),
-      _dunkel('an_der_kurbel', ['konrad']),
-      _frueher('am_siegel', ['morgenroth']),
+      _frueher('am_werkzeugkorb', ['konrad'], spiel: {'konrad': DiaRolle.kommt(['notiz', 'geben'])}),
+      _dunkel('an_der_kurbel', ['konrad'], spiel: {'konrad': DiaRolle.steht(['geben'], geht: 6)}),
+      _frueher('am_siegel', ['morgenroth'], spiel: {'morgenroth': DiaRolle.steht(['geben', 'verschraenkt', 'umsehen'])}),
       _still('bei_morgenroth', 'morgenroth', 'konrad'),
-      _nacht('am_siegel', ['konrad']),
-      _hell('am_grauen_kasten', ['konrad']),
+      _nacht('am_siegel', ['konrad'], spiel: {'konrad': DiaRolle.steht(['geben', 'umsehen'])}),
+      _hell('am_grauen_kasten', ['konrad'], spiel: {'konrad': DiaRolle.kommt(['geben', ''])}),
     ],
   },
 };
