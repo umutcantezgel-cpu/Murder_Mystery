@@ -587,7 +587,9 @@ class MordakteGame extends Game with KeyboardEvents {
       }
     }
     if (best != null) return best;
-    return _dingUnter(local);
+    if (_dingUnter(local) case final d?) return d;
+    // Knapp neben einem Zeichen der Wahl ist das Zeichen gemeint, nicht der Boden dahinter.
+    return _wahlUnter(local);
   }
 
   /// Freie Möbel und Türen: nur, wer den Körper trifft, meint das Ding und
@@ -717,10 +719,12 @@ class MordakteGame extends Game with KeyboardEvents {
 
   /// Kennung des Ziels der laufenden Wahl unter dem Finger (Anstecker, Figur
   /// oder Ort), für Ansichten ohne Steuerung.
-  String? wahlBei(Offset local) {
+  String? wahlBei(Offset local) => _wahlUnter(local)?.$1;
+
+  (String, Offset)? _wahlUnter(Offset local) {
     final scene = _scene;
     if (scene == null) return null;
-    String? best;
+    (String, Offset)? best;
     var bestD = 34.0;
     for (final w in _wahlOrte(scene)) {
       final fuss = worldToScreen(w.ort.dx, w.ort.dy);
@@ -730,7 +734,7 @@ class MordakteGame extends Game with KeyboardEvents {
       final d = (local - Offset.lerp(oben, fuss, t)!).distance;
       if (d < bestD) {
         bestD = d;
-        best = w.id;
+        best = (w.id, w.ort);
       }
     }
     return best;
@@ -952,6 +956,13 @@ class MordakteGame extends Game with KeyboardEvents {
   /// Restliche Wegpunkte des Tippwegs; `null` ohne Tippweg (Tests).
   @visibleForTesting
   List<Offset>? get tippWeg => _tippWeg == null ? null : List.unmodifiable(_tippWeg!);
+
+  /// Alles, was zur Wahl steht, mit der Mitte seines Zeichens auf dem Bildschirm (Tests).
+  @visibleForTesting
+  List<({String id, Offset mitte})> get wahlZeichen => [
+        if (_scene case final scene?)
+          for (final w in _wahlOrte(scene)) (id: w.id, mitte: _ansteckerMitte(w.spitze)),
+      ];
 
   /// Kennung der Person, Stelle oder des Möbels unter einem Klick (Tests).
   @visibleForTesting
@@ -1443,17 +1454,21 @@ class MordakteGame extends Game with KeyboardEvents {
     final puls = 0.6 + 0.4 * math.sin(_time * 3);
     final fuss = Iso.toScreen(z.dx, z.dy);
     final hoehe = 150.0;
-    final strahl = Rect.fromLTRB(fuss.dx - 9, fuss.dy - hoehe, fuss.dx + 9, fuss.dy);
-    c.drawRect(
-      strahl,
-      Paint()
-        ..blendMode = BlendMode.plus
-        ..shader = Gradient.linear(
-          strahl.bottomCenter,
-          strahl.topCenter,
-          [withAlpha(_pal.light, 0.42 * ein * puls), withAlpha(_pal.light, 0)],
-        ),
-    );
+    // Sechs schmaler werdende Streifen übereinander: Der Strahl hat keine Kante, auch nicht über der Person.
+    for (var i = 1; i <= 6; i++) {
+      final strahl = Rect.fromLTRB(fuss.dx - 2.2 * i, fuss.dy - hoehe, fuss.dx + 2.2 * i, fuss.dy + 2);
+      c.drawRect(
+        strahl,
+        Paint()
+          ..blendMode = BlendMode.plus
+          ..shader = Gradient.linear(
+            strahl.bottomCenter,
+            strahl.topCenter,
+            [withAlpha(_pal.light, 0), withAlpha(_pal.light, 0.07 * ein * puls), withAlpha(_pal.light, 0)],
+            const [0, 0.12, 1],
+          ),
+      );
+    }
     c.save();
     c.translate(fuss.dx, fuss.dy);
     Iso.applyGround(c);
