@@ -414,8 +414,11 @@ class ErmittlungsStand extends ChangeNotifier {
 
   // --- Ereignisse, Bericht, Ende -----------------------------------------------
 
-  /// Was als Nächstes geschieht.
-  Ereignis? get anstehend =>
+  /// Was als Nächstes geschieht. Eine offene Wahl geht vor: Sie gehört zu dem, was eben erzählt wurde.
+  Ereignis? get anstehend => offeneWahl == null ? folgendes : null;
+
+  /// Wie [anstehend], auch wenn noch eine Wahl offen ist.
+  Ereignis? get folgendes =>
       _angekuendigt.isNotEmpty ? kapitel.ereignisse.where((e) => e.id == _angekuendigt.first).first : kapitel.ereignisse.where((e) => !weiss('ereignis:${e.id}') && _gilt(e.wenn)).firstOrNull;
 
   Ertrag geschieht(Ereignis e) {

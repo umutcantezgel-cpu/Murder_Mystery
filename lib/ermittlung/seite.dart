@@ -84,6 +84,11 @@ class _LadenState extends State<_Laden> {
     return (await Ermittlungen.verzeichnis()).lade(widget.kapitel, mitgenommen: mitgenommen);
   }();
 
+  static Widget _kulisse(Kapitel k, Widget child) {
+    final (:akte, :bild) = titelkulisse(k);
+    return MKulisse(akte: akte, bild: bild, child: child);
+  }
+
   /// Bilder, Farben und Titelschrift: Ein Kapitel auf einer eigenen Karte (Paris, Tauwetter) gehört weiter zu seiner Akte.
   @override
   Widget build(BuildContext context) {
@@ -93,7 +98,7 @@ class _LadenState extends State<_Laden> {
       body: FutureBuilder(
         future: _geladen,
         builder: (context, snap) => switch (snap.data) {
-          final g? => AkteThema(akte: kulisseZu(g.kapitel), child: MKulisse(bild: 1 + g.kapitel.nr % 4, child: _Spiel(g, runde: widget.runde))),
+          final g? => AkteThema(akte: kulisseZu(g.kapitel), child: _kulisse(g.kapitel, _Spiel(g, runde: widget.runde))),
           // Erst dunkel wie im Kino. Nur wer wirklich wartet, liest etwas und kann zurück.
           null => Center(
             child: TweenAnimationBuilder(
@@ -374,6 +379,11 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
   /// Nach jedem Schritt: Geschieht etwas, steht eine Wahl an, ist das Kapitel zu Ende?
   void _weiter() {
     if (_mitgehoert.isNotEmpty && (_fenster == null || _passt(_mitgehoert.first))) return _hoere();
+    if (_stand.entschieden case (final e, final o)?) {
+      _schliesse();
+      return _zeige(_stand.waehle(e, o), marke: _runde == null ? null : L.of(context).gemeinsam_entschieden(o.text));
+    }
+    if (_stand.offeneWahl case final e?) return _waehle(e);
     if (_stand.anstehend case final e?) {
       final umzug = e.personen.isNotEmpty || e.zu != null || e.zeit != null || e.wahl != null;
       if (umzug) {
@@ -389,11 +399,6 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
         },
       );
     }
-    if (_stand.entschieden case (final e, final o)?) {
-      _schliesse();
-      return _zeige(_stand.waehle(e, o), marke: _runde == null ? null : L.of(context).gemeinsam_entschieden(o.text));
-    }
-    if (_stand.offeneWahl case final e?) return _waehle(e);
     if (_stand.zuEnde && !_fertig) {
       _schliesse();
       return _beende();
@@ -404,8 +409,9 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
 
   /// Eine Entscheidung im Kapitel. Allein zählt der erste Tipp, in der Runde stimmen alle ab.
   void _waehle(Ereignis e) {
-    final wartet = e.zeilen.reversed.map((z) => z.wer).nonNulls.where((w) => _sprecher(w) != null).firstOrNull ?? _zuletzt;
+    final wartet = [e.gefragtVon, _zuletzt].nonNulls.where((w) => _sprecher(w) != null).firstOrNull;
     final look = wartet == null ? null : _sprecher(wartet)?.look;
+    final nurStimme = wartet == 'nachtradio';
     final r = _runde;
     r?.frage(e);
     Kapitelton.wahl(e.id);
@@ -414,6 +420,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
         return WahlFenster(
           wahl: e.wahl!,
           look: look,
+          nurStimme: nurStimme,
           onWahl: (o) {
             _schliesse();
             _zeige(_stand.waehle(e, o), marke: Wege.spaeter(o, widget.geladen.folgen).isEmpty ? null : L.of(context).wege_wirkt);
@@ -427,6 +434,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
       return WahlFenster(
         wahl: e.wahl!,
         look: look,
+        nurStimme: nurStimme,
         marke: l.gemeinsam_wahl,
         gewaehlt: meine,
         onWahl: wurf ? (_) {} : (o) => r.stimme(e, o),
@@ -454,7 +462,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
     // Was sich nach der Lösung noch ereignet hätte, bringt trotzdem seine Merker mit.
     if (!_nochImBild) {
       for (var i = 0; i < 20; i++) {
-        if (_stand.anstehend case final e?) _stand.geschieht(e);
+        if (_stand.folgendes case final e?) _stand.geschieht(e);
       }
     }
     final schonGeloest = _meta.ermittlungFertig(_k.id) != null;
@@ -1087,7 +1095,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
             sichtRand: _rand(context),
             umgebung: SzenenUmgebung(mitte: Color.lerp(f.nachtOben, f.schein, 0.1)!, rand: f.grund),
             ersteSchritte: true,
-            vorhang: MLadevorhang(akte: kulisseZu(_k), bild: 1 + _k.nr % 4, text: frei ? l.abend_laedt : null),
+            vorhang: MLadevorhang(akte: titelkulisse(_k).akte, bild: titelkulisse(_k).bild, text: frei ? l.abend_laedt : null),
           ),
           if (_gang case final g? when frei) LauschTafel(g, nameVon: (id) => _sprecher(_daten.kanonKennung[id] ?? id)?.name ?? id),
           if (frei) _kopf(context, breit: breit, ruhig: ruhig),

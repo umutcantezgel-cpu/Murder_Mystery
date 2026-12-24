@@ -104,11 +104,14 @@ class StrassenKarte extends Strassenszene implements SzenenVerfolgung {
     );
     gang.umgezogen = _umgezogen;
     enttarne();
-    final (x, y) = bei ?? platz(abschnitt.start) ?? (detektivX, detektivY);
+    var (x, y) = bei ?? platz(abschnitt.start) ?? (detektivX, detektivY);
     if (ab > 0) {
       _spult = true;
       gang.spuleVor(ab);
       _spult = false;
+      // Wer die Person verloren hat, war oft schon an der letzten Ecke zu weit weg. Dann fängt
+      // man gleich hinter ihr an, sonst wäre sie sofort wieder fort.
+      if (gang.hinterIhr case final h? when gang.guete(ziel, x, y) < 2) (x, y) = h;
     }
     _abZeit = gang.zeit;
     final hin = math.atan2(ziel.y - y, ziel.x - x);
@@ -145,6 +148,7 @@ class StrassenKarte extends Strassenszene implements SzenenVerfolgung {
       gang.dispose();
       still = false;
       _beginne(ab: ab, bei: ab > 0 ? bei : null);
+      if (gang.ziel.da) warteAufSpieler();
     } else {
       // Wer einem folgt, taucht einfach wieder auf, wo man eben noch war.
       final bei = (detektivX, detektivY), hinten = gang.hinterIhm;

@@ -1,3 +1,4 @@
+// ignore_for_file: invalid_use_of_protected_member
 // Ein Klick auf die Person heißt dranbleiben: Der Detektiv geht ihr von selbst
 // nach, mit Abstand, und hört damit auf, sobald man etwas anderes tut.
 import 'dart:ui';
@@ -68,6 +69,24 @@ void main() {
     final dort = g.eigenePosition;
     lauf(k, g, 2);
     expect((g.eigenePosition - dort).distance, lessThan(0.05));
+  });
+
+  test('Nach verlorener Spur geht es gleich hinter der Person weiter, und sie wartet', () {
+    final (k, g) = spiel();
+    // Stehen bleiben, bis die Spur kalt ist. Die letzte Ecke lag da schon weit weg.
+    lauf(k, g, 120);
+    expect(k.gang.ende, SchleichEnde.verloren);
+    k.nochmal();
+    lauf(k, g, 2);
+    final z = k.gang.ziel, da = Offset(z.x, z.y);
+    expect(k.gang.guete(z, k.detektivX, k.detektivY), greaterThanOrEqualTo(2), reason: 'Man sieht sie gut');
+    expect(abstand(k, g), greaterThan(2.4));
+    lauf(k, g, 5);
+    expect(Offset(z.x, z.y), da, reason: 'Sie wartet, bis man sich rührt');
+    expect(g.tippen(g.worldToScreen(z.x, z.y, 0.8)), isTrue);
+    lauf(k, g, 25);
+    expect(k.gang.ende, isNot(SchleichEnde.verloren));
+    expect((Offset(z.x, z.y) - da).distance, greaterThan(3));
   });
 
   test('Verliert man sie, zeigt ein Zeichen, wo sie steckt', () {
