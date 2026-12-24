@@ -382,6 +382,7 @@ class Klang {
   /// gleich: für Rätsel, in denen man Geräusche vergleicht. Was vorher so klang,
   /// hört auf.
   void einmal(String datei, {double laut = 1, double tonhoehe = 1, double lage = 0}) {
+    assert(!datei.contains('.'), '$datei: ohne Endung, sonst ist die Datei nicht zu finden.');
     einmalStopp();
     if (!_bereit || !an.value) return;
     final nr = _einmalNr, uhr = Stopwatch()..start();

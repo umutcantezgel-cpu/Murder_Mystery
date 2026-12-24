@@ -80,7 +80,7 @@ class RundenKapitel {
   static String? gerichtAus(String? id) => id != null && id.startsWith(_gericht) ? id.substring(_gericht.length) : null;
 
   /// Statt eines Kapitels: „Reihum der Dieb“ im Puppenhaus und die Partyspiele, siehe `Partyspiel`.
-  static const puppenhaus = 'puppenhaus', bunterabend = 'bunterabend', alibi = 'alibi', augenzeuge = 'augenzeuge', kabinett = 'kabinett';
+  static const puppenhaus = 'puppenhaus', bunterabend = 'bunterabend', alibi = 'alibi', augenzeuge = 'augenzeuge', kabinett = 'kabinett', fuchsjagd = 'fuchsjagd';
   factory RundenKapitel.spiel(String id) => RundenKapitel(id: id, lauf: Ermittlungsrunde.neuerLauf(), mitgenommen: const {}, merker: const {});
 
   /// Eine Folge von „Auf Sendung“, an der alle zusammen die Geräusche machen.
@@ -90,7 +90,7 @@ class RundenKapitel {
   factory RundenKapitel.sendung(int nr) => RundenKapitel(id: sendungId(nr), lauf: Ermittlungsrunde.neuerLauf(), mitgenommen: const {}, merker: const {});
 
   /// So viele passen hinein.
-  static int plaetze(String? id) => const {bunterabend, alibi, augenzeuge, kabinett}.contains(id) ? 8 : 4;
+  static int plaetze(String? id) => switch (id) { bunterabend || alibi || augenzeuge || kabinett => 8, fuchsjagd => 5, _ => 4 };
 
   /// Die Akte, die verhandelt wird, sonst `null`.
   String? get gericht => gerichtAus(id);

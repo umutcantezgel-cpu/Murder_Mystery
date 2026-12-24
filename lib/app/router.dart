@@ -27,6 +27,8 @@ import '../geraet/weiter_seite.dart';
 import '../krimidinner/gewoelbe_seite.dart';
 import '../karten/deck_seite.dart';
 import '../klang/regie.dart';
+import '../peilwagen/jagd_haus.dart';
+import '../peilwagen/jagd_runde.dart';
 import '../peilwagen/peilwagen_seite.dart';
 import '../party/ebenen_vorschau.dart';
 import '../party/party_seite.dart';
@@ -141,6 +143,9 @@ abstract final class Routes {
   static const zeugenrunde = '/augenzeuge/runde';
   static const zeugenrundeTreffen = '/gemeinsam?ziel=${RundenKapitel.augenzeuge}';
   static const alibirundeTreffen = '/gemeinsam?ziel=${RundenKapitel.alibi}';
+  static const fuchsjagd = '/peilwagen/jagd';
+  static const jagdrunde = '/peilwagen/jagd/runde';
+  static const jagdrundeTreffen = '/gemeinsam?ziel=${RundenKapitel.fuchsjagd}';
   static const zeitung = '/zeitung';
   static const puppenrunde = '/puppenhaus/runde';
   static const sendungsrunde = '/auf-sendung/runde';
@@ -316,6 +321,8 @@ GoRouter buildRouter(AppState app, {String initialLocation = Routes.start, Abend
         return _fade(c, s, PeilwagenSeite(key: ValueKey(q['fund']), los: q['los'] == '1', heute: q['tag'] == 'heute', fund: q['fund'], von: q['von'], zurueck: zurueck));
       },
     ),
+    GoRoute(path: Routes.fuchsjagd, pageBuilder: (c, s) => _fade(c, s, JagdHaus(los: s.uri.queryParameters['los'] == '1', zurueck: Routes.peilwagen))),
+    GoRoute(path: Routes.jagdrunde, pageBuilder: (c, s) => _fade(c, s, _zurueckNach(Routes.gemeinsam, JagdrundeSeite(key: ValueKey(Ermittlungsrunde.laufend.value?.kapitel?.lauf))))),
     GoRoute(
       path: Routes.puppenhaus,
       pageBuilder: (c, s) {

@@ -405,4 +405,18 @@ Niemand wurde dafür aufgenommen, und kein Klang stammt aus einer Geräuschsamml
 Abspann der Hörspiele um Kommissar Nebel (`stich_nebelauf`, `stich_nebelbruecke`, `stich_nebelschluss`), für dieses Spiel
 geschrieben; die fünf Töne des Kommissars (G As B D Des) sind eine eigene Erfindung. Die neun Leute im Studio sprechen mit Stimmen,
 die auch sonst im Spiel zu hören sind (siehe „Die Erzählerstimme“); wer spricht, steht in `content/auf_sendung/besetzung.txt`.
-Ihre Bänder liegen in `assets/klang/stimme/sendung_01/` bis `sendung_10/` und `sendung_stegreif/`.
+Ihre Bänder liegen in `assets/klang/stimme/sendung_01/` bis `sendung_20/` und `sendung_stegreif/`.
+
+## Der Peilwagen
+
+`musik/szenen_peilwagen.dart`: vierzehn Klänge für die geheimen Sender (`peil_walzer` bis `peil_mehlsack`), alle gerechnet. Sie liegen
+dem Spiel nicht einzeln bei: `werkstatt/peil.py` mischt sie mit den gesprochenen Zeilen und mit Klängen, die es schon gab, zu
+neunundzwanzig Sendungen je Sprache (`assets/klang/stimme/peilwagen/funk_<sender>.ogg`, englisch unter `en/peilwagen/`). Zwei Melodien
+sind fremd und gemeinfrei, beide in eigenem Satz: „Stille Nacht“ (Franz Xaver Gruber, 1818) summt das ganze Fernamt an Heiligabend,
+„Guten Abend, gut Nacht“ (Johannes Brahms, 1868) bricht vor dem letzten Ton ab. Walzer, Harmonium, Reklame und die fünf Töne des
+Zahlensenders sind für dieses Spiel geschrieben. Rinder, Papagei, Schiffshorn, Rettungswagen und Mehlsack sind gerechnet, niemand hat
+sie aufgenommen. Die Leute sprechen mit Stimmen, die auch sonst im Spiel zu hören sind (siehe „Die Erzählerstimme“); wer welche hat,
+steht in `content/peilwagen/besetzung.txt`.
+
+„Die Fuchsjagd“ bringt zehn weitere Schleifen (`funk_fuchs_<wer>.ogg`), gemischt aus denselben Klängen. Neu ist nur Bertls Bruder
+Franzi (VCTK, `charles`, zweieinhalb Halbtöne höher).
