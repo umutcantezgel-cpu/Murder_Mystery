@@ -17660,7 +17660,7 @@ abstract class L {
   /// Handgriff Maschine
   ///
   /// In de, this message translates to:
-  /// **'Fass ein Teil an und bewege es, wie es sich bewegen lässt. Antippen geht auch.'**
+  /// **'Greif ein Teil und bewege es, wie es sich bewegen lässt. Antippen geht auch.'**
   String get handgriff_maschine_hilfe;
 
   /// Handgriff Maschine

@@ -9341,7 +9341,7 @@
   "@handgriff_kochen_nachsehen": {"description": "Handgriff Kochen"},
   "handgriff_kochen_naechstes": "Als Nächstes: {was}.",
   "@handgriff_kochen_naechstes": {"description": "Handgriff Kochen, Tipp", "placeholders": {"was": {"type": "String"}}},
-  "handgriff_maschine_hilfe": "Fass ein Teil an und bewege es, wie es sich bewegen lässt. Antippen geht auch.",
+  "handgriff_maschine_hilfe": "Greif ein Teil und bewege es, wie es sich bewegen lässt. Antippen geht auch.",
   "@handgriff_maschine_hilfe": {"description": "Handgriff Maschine"},
   "handgriff_maschine_spaeter": "Noch nicht. Etwas anderes kommt vorher.",
   "@handgriff_maschine_spaeter": {"description": "Handgriff Maschine"},

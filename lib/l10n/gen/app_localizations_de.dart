@@ -10839,7 +10839,7 @@ class LDe extends L {
 
   @override
   String get handgriff_maschine_hilfe =>
-      'Fass ein Teil an und bewege es, wie es sich bewegen lässt. Antippen geht auch.';
+      'Greif ein Teil und bewege es, wie es sich bewegen lässt. Antippen geht auch.';
 
   @override
   String get handgriff_maschine_spaeter =>
