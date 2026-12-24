@@ -14315,4 +14315,170 @@ class LEn extends L {
 
   @override
   String get zeitung_schein_zug => 'Eyes open: who was at the window?';
+
+  @override
+  String get wette_titel => 'Puzzle Race';
+
+  @override
+  String get wette_text =>
+      'Two to eight people, everyone on their own phone. You all get the same task from the Puzzle Cabinet, and the clock is running.';
+
+  @override
+  String get wette_unter =>
+      'Two to eight people, the same task, who is faster?';
+
+  @override
+  String get wette_hin => 'To the cabinet';
+
+  @override
+  String get wette_1 =>
+      'Whoever is behind opens one of three drawers. The others may make a wish.';
+
+  @override
+  String get wette_2 =>
+      'Then everyone solves the same task. Once somebody has it, time starts running out for the rest.';
+
+  @override
+  String get wette_3 =>
+      'If you are done, you play a prank on the others. Or two.';
+
+  @override
+  String get wette_streiche => 'Pranks';
+
+  @override
+  String get wette_mit => 'Allowed';
+
+  @override
+  String get wette_ohne => 'Not today';
+
+  @override
+  String get wette_los => 'Unlock the cabinet';
+
+  @override
+  String get wette_du => 'You choose';
+
+  @override
+  String get wette_du_text =>
+      'Which drawer will it be? The faces show what the others are hoping for.';
+
+  @override
+  String wette_wunsch(String name) {
+    return 'Tap the drawer you are hoping for. $name decides.';
+  }
+
+  @override
+  String get wette_gleich => 'About to start. Everyone gets the same task.';
+
+  @override
+  String wette_hat(String name) {
+    return '$name has it!';
+  }
+
+  @override
+  String wette_passt(String name) {
+    return '$name gives up.';
+  }
+
+  @override
+  String wette_noch(String zeit) {
+    return '$zeit left';
+  }
+
+  @override
+  String wette_geschafft(String zeit) {
+    return 'Solved in $zeit';
+  }
+
+  @override
+  String get wette_vorbei => 'Not this time';
+
+  @override
+  String get wette_vorbei_text =>
+      'The task goes back into its drawer, feeling a little guilty.';
+
+  @override
+  String get wette_knobelt => 'still at it';
+
+  @override
+  String get wette_schick => 'Play a prank on them';
+
+  @override
+  String wette_uebrig(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'You have $n.',
+      one: 'One left.',
+      zero: 'That was it for pranks.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get wette_streich_tier => 'Animal';
+
+  @override
+  String get wette_streich_licht => 'Lights out';
+
+  @override
+  String get wette_streich_fleck => 'Coffee';
+
+  @override
+  String get wette_streich_flieger => 'Planes';
+
+  @override
+  String wette_streich_tier_satz(String name) {
+    return '$name left the door open.';
+  }
+
+  @override
+  String wette_streich_licht_satz(String name) {
+    return '$name switches off the light.';
+  }
+
+  @override
+  String wette_streich_fleck_satz(String name) {
+    return '$name brought coffee. Oops.';
+  }
+
+  @override
+  String wette_streich_flieger_satz(String name) {
+    return '$name is folding paper planes.';
+  }
+
+  @override
+  String get wette_regel =>
+      'Three points without help, two if solved, one with help. The fastest get two extra, second place gets one.';
+
+  @override
+  String get wette_ehre_hand => 'The fastest hands';
+
+  @override
+  String get wette_ehre_sauber => 'The cleanest work';
+
+  @override
+  String get wette_ruht_text =>
+      'Alone you always win. As soon as two of you are back, you carry on.';
+
+  @override
+  String get wette_ruf_gleich => 'Almost got it!';
+
+  @override
+  String get wette_ruf_hae => 'What is this supposed to be?';
+
+  @override
+  String get wette_ruf_gemein => 'That was mean!';
+
+  @override
+  String get wette_ruf_stark => 'Well done!';
+
+  @override
+  String get wette_ruf_leicht => 'Far too easy!';
+
+  @override
+  String get wette_ruf_nochmal => 'I will get you back for that!';
+
+  @override
+  String get wette_kurz =>
+      'Everyone on their own phone. You all get the same task, and the clock is running.';
 }

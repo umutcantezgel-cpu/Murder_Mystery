@@ -91,8 +91,12 @@ class RundenKapitel {
   static const augenzeuge = 'augenzeuge';
   factory RundenKapitel.amBahnuebergang() => RundenKapitel(id: augenzeuge, lauf: Ermittlungsrunde.neuerLauf(), mitgenommen: const {}, merker: const {});
 
+  /// Das Rätselkabinett um die Wette, jeder am eigenen Gerät.
+  static const kabinett = 'kabinett';
+  factory RundenKapitel.amSchrank() => RundenKapitel(id: kabinett, lauf: Ermittlungsrunde.neuerLauf(), mitgenommen: const {}, merker: const {});
+
   /// So viele passen hinein.
-  static int plaetze(String? id) => id == alibi || id == augenzeuge ? 8 : 4;
+  static int plaetze(String? id) => id == alibi || id == augenzeuge || id == kabinett ? 8 : 4;
 
   /// Die Akte, die verhandelt wird, sonst `null`.
   String? get gericht => gerichtAus(id);

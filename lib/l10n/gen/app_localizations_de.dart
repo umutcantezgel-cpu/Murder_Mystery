@@ -14359,4 +14359,171 @@ class LDe extends L {
 
   @override
   String get zeitung_schein_zug => 'Augen auf: Wer saß am Fenster?';
+
+  @override
+  String get wette_titel => 'Um die Wette';
+
+  @override
+  String get wette_text =>
+      'Zwei bis acht Leute, jeder am eigenen Handy. Alle bekommen dieselbe Aufgabe aus dem Rätselkabinett, und die Uhr läuft.';
+
+  @override
+  String get wette_unter =>
+      'Zwei bis acht Leute, dieselbe Aufgabe, wer ist schneller?';
+
+  @override
+  String get wette_hin => 'Zum Schrank';
+
+  @override
+  String get wette_1 =>
+      'Wer hinten liegt, öffnet eine von drei Schubladen. Die anderen dürfen sich etwas wünschen.';
+
+  @override
+  String get wette_2 =>
+      'Dann lösen alle dieselbe Aufgabe. Hat es jemand geschafft, läuft für die anderen die Zeit.';
+
+  @override
+  String get wette_3 =>
+      'Wer fertig ist, spielt den anderen einen Streich. Oder zwei.';
+
+  @override
+  String get wette_streiche => 'Streiche';
+
+  @override
+  String get wette_mit => 'Erlaubt';
+
+  @override
+  String get wette_ohne => 'Heute nicht';
+
+  @override
+  String get wette_los => 'Schrank aufschließen';
+
+  @override
+  String get wette_du => 'Du suchst aus';
+
+  @override
+  String get wette_du_text =>
+      'Welche Schublade soll es sein? Die Gesichter zeigen, was sich die anderen wünschen.';
+
+  @override
+  String wette_wunsch(String name) {
+    return 'Tippe auf die Schublade, die du dir wünschst. $name entscheidet.';
+  }
+
+  @override
+  String get wette_gleich =>
+      'Gleich geht es los. Alle bekommen dieselbe Aufgabe.';
+
+  @override
+  String wette_hat(String name) {
+    return '$name hat es!';
+  }
+
+  @override
+  String wette_passt(String name) {
+    return '$name gibt auf.';
+  }
+
+  @override
+  String wette_noch(String zeit) {
+    return 'Noch $zeit';
+  }
+
+  @override
+  String wette_geschafft(String zeit) {
+    return 'Geschafft in $zeit';
+  }
+
+  @override
+  String get wette_vorbei => 'Diesmal nicht';
+
+  @override
+  String get wette_vorbei_text =>
+      'Die Aufgabe kommt zurück in die Schublade und schämt sich ein bisschen.';
+
+  @override
+  String get wette_knobelt => 'knobelt noch';
+
+  @override
+  String get wette_schick => 'Spiel ihnen einen Streich';
+
+  @override
+  String wette_uebrig(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Du hast $n.',
+      one: 'Einer geht noch.',
+      zero: 'Das war es mit den Streichen.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get wette_streich_tier => 'Tier';
+
+  @override
+  String get wette_streich_licht => 'Licht aus';
+
+  @override
+  String get wette_streich_fleck => 'Kaffee';
+
+  @override
+  String get wette_streich_flieger => 'Flieger';
+
+  @override
+  String wette_streich_tier_satz(String name) {
+    return '$name hat die Tür offen gelassen.';
+  }
+
+  @override
+  String wette_streich_licht_satz(String name) {
+    return '$name macht das Licht aus.';
+  }
+
+  @override
+  String wette_streich_fleck_satz(String name) {
+    return '$name hat Kaffee mitgebracht. Hoppla.';
+  }
+
+  @override
+  String wette_streich_flieger_satz(String name) {
+    return '$name faltet Papierflieger.';
+  }
+
+  @override
+  String get wette_regel =>
+      'Ohne Hilfe drei Punkte, gelöst zwei, mit Hilfe einen. Die Schnellsten bekommen zwei dazu, die Zweiten einen.';
+
+  @override
+  String get wette_ehre_hand => 'Die schnellsten Hände';
+
+  @override
+  String get wette_ehre_sauber => 'Die sauberste Arbeit';
+
+  @override
+  String get wette_ruht_text =>
+      'Allein gewinnt man immer. Sobald wieder zwei da sind, geht es weiter.';
+
+  @override
+  String get wette_ruf_gleich => 'Gleich hab ich es!';
+
+  @override
+  String get wette_ruf_hae => 'Was soll das sein?';
+
+  @override
+  String get wette_ruf_gemein => 'Das war gemein!';
+
+  @override
+  String get wette_ruf_stark => 'Stark!';
+
+  @override
+  String get wette_ruf_leicht => 'Viel zu leicht!';
+
+  @override
+  String get wette_ruf_nochmal => 'Das zahl ich dir heim!';
+
+  @override
+  String get wette_kurz =>
+      'Jeder am eigenen Handy. Alle bekommen dieselbe Aufgabe, und die Uhr läuft.';
 }

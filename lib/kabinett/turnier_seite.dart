@@ -2,12 +2,15 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
+import '../app/router.dart';
 import '../ermittlung/bausteine.dart' show ZuKnopf;
 import '../handgriffe/handgriff_szene.dart';
 import '../klang/klang.dart';
 import '../l10n/lookup.dart';
 import '../stil/stil.dart';
+import 'ladenwahl.dart';
 import 'schrank.dart';
 import 'siegerehrung.dart';
 import 'spieltisch.dart' show stempelTinte, stempelWort;
@@ -185,7 +188,10 @@ class TurnierSeiteState extends State<TurnierSeite> {
     return _seite(
       titel: l.kab_turnier,
       text: l.kab_turnier_text,
-      knoepfe: [MKnopf(key: const ValueKey('turnier-los'), text: l.kab_turnier_los, icon: Icons.flag_rounded, onPressed: _los)],
+      knoepfe: [
+        MKnopf(key: const ValueKey('turnier-los'), text: l.kab_turnier_los, icon: Icons.flag_rounded, onPressed: _los),
+        MKnopf(key: const ValueKey('turnier-jeder'), text: l.alibi_jeder, art: MKnopfArt.zweit, icon: Icons.phonelink_ring_rounded, onPressed: () => context.go(Routes.wettrundeTreffen)),
+      ],
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -301,57 +307,20 @@ class TurnierSeiteState extends State<TurnierSeite> {
   }
 
   Widget _aussuchen(BuildContext context, Turnier t) {
-    final l = L.of(context), s = MSchrift.von(context), wer = t.leute[t.waehlt], breit = MRahmen.doppelseite(context);
+    final l = L.of(context), wer = t.leute[t.waehlt], breit = MRahmen.doppelseite(context);
     final erst = t.leute.every((x) => x.punkte == t.leute.first.punkte);
     return _seite(
       marke: l.kab_turnier_runde(t.runde + 1, t.runden),
       titel: l.kab_turnier_sucht(wer.name),
       text: erst ? l.kab_turnier_warum_erst(wer.name) : l.kab_turnier_warum,
       knoepfe: const [],
-      child: LayoutBuilder(
-        builder: (context, box) {
-          final neben = box.maxWidth > 560, b = neben ? (box.maxWidth - 2 * 20) / 3 : math.min(box.maxWidth * 0.6, 230.0);
-          final laden = [
-            for (final (i, art) in t.auswahl.indexed)
-              if (_w.fach(art) case final fach)
-                Semantics(
-                  key: ValueKey('turnier-lade-$i'),
-                  button: true,
-                  label: '${fach.name}. ${fach.text}',
-                  excludeSemantics: true,
-                  onTap: () => _waehle(art),
-                  child: SizedBox(
-                    width: neben ? b : box.maxWidth,
-                    child: MTipp(
-                      onTap: () => _waehle(art),
-                      child: neben
-                          ? Column(
-                              children: [
-                                Lade(name: fach.name, stand: '', dinge: [(fach.was, hexFarbe(fach.farbe))], rang: i + 1, breite: b, samen: i + 9),
-                                const SizedBox(height: 10),
-                                Text(fach.text, textAlign: TextAlign.center, style: s.text.copyWith(fontSize: breit ? 19 : 16, height: 1.25)),
-                              ],
-                            )
-                          : Row(
-                              children: [
-                                Lade(name: fach.name, stand: '', dinge: [(fach.was, hexFarbe(fach.farbe))], rang: i + 1, breite: box.maxWidth * 0.4, samen: i + 9),
-                                const SizedBox(width: 14),
-                                Expanded(child: Text(fach.text, style: s.text.copyWith(fontSize: 18, height: 1.3))),
-                              ],
-                            ),
-                    ),
-                  ),
-                ),
-          ];
-          return Column(
-            children: [
-              if (!breit) Padding(padding: const EdgeInsets.only(bottom: 16), child: Brustbild(_w.leute[wer.gast]!.look, breite: 108, hoehe: 100)),
-              Wrap(spacing: 20, runSpacing: 14, children: laden),
-              const SizedBox(height: MMass.s24),
-              if (breit) Brustbild(_w.leute[wer.gast]!.look, breite: 240, hoehe: 220),
-            ],
-          );
-        },
+      child: Column(
+        children: [
+          if (!breit) Padding(padding: const EdgeInsets.only(bottom: 16), child: Brustbild(_w.leute[wer.gast]!.look, breite: 108, hoehe: 100)),
+          Ladenwahl(werkstatt: _w, auswahl: t.auswahl, kennung: 'turnier-lade', onWahl: (i) => _waehle(t.auswahl[i])),
+          const SizedBox(height: MMass.s24),
+          if (breit) Brustbild(_w.leute[wer.gast]!.look, breite: 240, hoehe: 220),
+        ],
       ),
     );
   }

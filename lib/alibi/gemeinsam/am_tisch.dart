@@ -184,7 +184,7 @@ mixin AmTisch<W extends StatefulWidget, T extends Tischregeln> on State<W> {
   }
 
   /// Mehrere ziehen zugleich, darum bleibt die Liste an jedem Zug dran, bis er steht oder zu spät kommt.
-  void zieh(String was, [Object? mit]) => _folge!.bestehe([was, tisch.schritt, ?mit]);
+  void zieh(String was, [Object? mit, Object? dazu]) => _folge!.bestehe([was, tisch.schritt, ?mit, ?dazu]);
 
   /// Ein Zug, der zu keinem Schritt gehört, etwa der erste.
   void ziehFrei(List<Object?> was) => _folge!.bestehe(was);
