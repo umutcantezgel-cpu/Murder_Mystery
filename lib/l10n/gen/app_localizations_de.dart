@@ -11686,6 +11686,10 @@ class LDe extends L {
       'Klicke auf ein Möbel und ziehe es an seinen neuen Platz. Neues ziehst du aus der Schublade ins Zimmer.';
 
   @override
+  String get buero_hilfe_pad =>
+      'A nimmt ein Möbel und stellt es ab, Y färbt es um. X führt in die Schublade, B zurück ins Zimmer.';
+
+  @override
   String get buero_woher =>
       'Sterne gibt es überall: für Kapitel, Nachteinsätze, Beschattungen, das Puppenhaus, den Fall des Tages, das Gericht und Gefallen in der Altstadt.';
 
