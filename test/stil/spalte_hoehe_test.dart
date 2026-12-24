@@ -35,12 +35,13 @@ void main() {
 
     await zeige('Kurz');
     final viel = platz;
-    expect(t.getRect(find.text('Zurück')).bottom, lessThan(746));
+    expect(t.getRect(find.text('Weiter')).bottom, lessThan(746));
     await zeige('Ein langer Titel, der über mehrere Zeilen läuft und Platz braucht');
     await t.pump();
     expect(platz, lessThan(viel));
     expect(platz, greaterThanOrEqualTo(MRahmenBeilage.mindestens));
-    expect(t.getRect(find.text('Zurück')).bottom, lessThan(746));
-    expect(t.getRect(find.text('Weiter')).bottom, lessThan(t.getRect(find.text('Zurück')).top));
+    expect(t.getRect(find.text('Weiter')).bottom, lessThan(746));
+    // Die Hauptaktion steht zuunterst, damit sie von Seite zu Seite an derselben Stelle bleibt.
+    expect(t.getRect(find.text('Zurück')).bottom, lessThan(t.getRect(find.text('Weiter')).top));
   });
 }

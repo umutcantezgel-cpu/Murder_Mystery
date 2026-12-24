@@ -180,7 +180,8 @@ def griffzeilen(k):
         for x in [*h.get('funde', ()), *h.get('dinge', ()), *h.get('stellen', ()), *h.get('ziele', ()), *h.get('abdruecke', ()), *([h['versteck']] if isinstance(h.get('versteck'), dict) else ())]:
             if isinstance(x, dict) and x.get('text'):
                 yield 'fund', '', x['text']
-        for x in [*h.get('blicke', ()), *h.get('paare', ()), *h.get('zaehler', ()), *({'text': x.get('raus')} for x in h.get('zaehler', ())), *h.get('buechsen', ()), {'text': h.get('ausgerollt')}, {'text': h.get('wechsel')}]:
+        for x in [*h.get('blicke', ()), *h.get('paare', ()), *h.get('zaehler', ()), *({'text': x.get('raus')} for x in h.get('zaehler', ())), *h.get('buechsen', ()), {'text': h.get('ausgerollt')}, {'text': h.get('wechsel')}, {'text': h.get('kurbel')},
+                  *({'text': x.get(w)} for x in h.get('leitungen', ()) for w in ('ruf', 'gut')), *({'text': x.get('falsch')} for x in h.get('anschluesse', ()))]:
             if isinstance(x, dict) and x.get('text'):
                 yield 'fund', '', x['text']
         for x in h.get('kinder', ()):
@@ -219,11 +220,15 @@ def griffzeilen(k):
             for x in h['gaeste']:
                 yield from (('tasten', '', z) for z in x['zeilen'])
                 yield from (('rede', x['id'], x[f]) for f in ('pech', 'antwort') if x.get(f))
-        elif h.get('handgriff') in ('klopfen', 'sterne'):
+        elif h.get('handgriff') in ('klopfen', 'sterne', 'blinken'):
             for x in h['schritte']:
                 yield from (('klopft', '', y['text']) for y in [x, *x.get('worte', ())] if y.get('text'))
                 if x.get('warum'):
                     yield 'warum', '', x['warum']
+        elif h.get('handgriff') == 'knoten':
+            # Wer den Merkspruch aufsagt, steht in der Aufgabe; was daneben war, sagt er auch.
+            yield from (('rede', h.get('sagt', 'milo'), x) for x in h.get('spruch', ()))
+            yield from (('fehler', '', x['text']) for x in h.get('fehler', ()))
         if h.get('ende'):
             yield 'geschafft', '', h['ende']
 

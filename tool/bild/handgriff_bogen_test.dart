@@ -75,6 +75,79 @@ void main() {
     if (nur == null || nur == name) testWidgets(name, lauf);
   }
 
+  szene('reling', (t) async {
+    await zeige(t, relingSzene);
+    await ruhe(t);
+    await bild(t, 'reling_1');
+    await ruhe(t, 380);
+    await bild(t, 'reling_2');
+    await ruhe(t, 180);
+    await bild(t, 'reling_3');
+    await ruhe(t, 42);
+    await bild(t, 'reling_4');
+    await ruhe(t, 200);
+  });
+
+  szene('blinken', (t) async {
+    await zeige(t, blinkenSzene);
+    await ruhe(t);
+    await bild(t, 'blinken_1');
+    final m = t.view.physicalSize.center(Offset.zero) / t.view.devicePixelRatio;
+    Future<void> licht(bool lang) async {
+      final g = await t.startGesture(m);
+      await ruhe(t, lang ? 12 : 4);
+      await g.up();
+      await ruhe(t, 3);
+    }
+
+    await licht(false);
+    await licht(true);
+    final g = await t.startGesture(m);
+    await ruhe(t, 7);
+    await bild(t, 'blinken_2');
+    await ruhe(t, 6);
+    await g.up();
+    await ruhe(t, 3);
+    for (final z in '.---...-'.split('')) {
+      await licht(z == '-');
+    }
+    for (var i = 0; i < 200 && find.byKey(const ValueKey('blinken-K')).evaluate().isEmpty; i++) {
+      await ruhe(t, 1);
+      if (i == 60) await bild(t, 'blinken_3');
+    }
+    await ruhe(t);
+    await bild(t, 'blinken_4');
+  });
+
+  szene('knoten', (t) async {
+    await zeige(t, knotenSzene);
+    await ruhe(t);
+    await bild(t, 'knoten_1');
+    for (var i = 0; i < 22; i++) {
+      await t.sendKeyEvent(LogicalKeyboardKey.arrowRight);
+    }
+    await ruhe(t, 2);
+    await bild(t, 'knoten_2');
+    for (var i = 0; i < 12; i++) {
+      await t.sendKeyEvent(LogicalKeyboardKey.arrowRight);
+    }
+    await ruhe(t, 4);
+    await bild(t, 'knoten_3');
+    for (final i in const [0, 2, 3, 5]) {
+      await t.tapAt(t.getCenter(find.byKey(ValueKey('kreuzung-$i'))));
+      await ruhe(t, 1);
+    }
+    await bild(t, 'knoten_4');
+    for (var i = 0; i < 120; i++) {
+      final k = find.byKey(const Key('knoten-ziehen'));
+      if (k.evaluate().isEmpty) break;
+      await t.tap(k);
+      await ruhe(t, 3);
+    }
+    await bild(t, 'knoten_5');
+    await ruhe(t, 40);
+  });
+
   szene('sessel', (t) async {
     await zeige(t, sesselSzene);
     await bild(t, 'sessel_1');

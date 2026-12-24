@@ -10,7 +10,7 @@ import 'm_hintergrund.dart';
 import 'roll_flaeche.dart';
 
 /// Ein Knopf im Fuß eines [MRahmen], der sagt, ob er die Hauptaktion ist. Auf
-/// der Doppelseite stehen Hauptaktionen über den übrigen Knöpfen.
+/// der Doppelseite stehen Hauptaktionen unter den übrigen Knöpfen, so auf jeder Seite gleich.
 abstract interface class RahmenKnopf {
   bool get hauptaktion;
 
@@ -187,11 +187,12 @@ class MRahmen extends StatelessWidget {
   /// Links stehen Titel, eigene Spalte und Knöpfe fest, rechts rollt der Inhalt.
   Widget _doppelseite(BuildContext context) {
     final s = MSchrift.von(context);
-    // Die Hauptaktion steht zuoberst; ein Satz, der die Knöpfe erklärt, bleibt über ihnen.
+    // Die Hauptaktion steht zuunterst, auf jeder Seite an derselben Stelle. Ein Satz, der die
+    // Knöpfe erklärt, bleibt über ihnen.
     final saetze = [for (final a in aktionen) if (a.key != null && a.key == hinweisSchluessel) a];
     bool haupt(Widget a) => a is RahmenKnopf && (a as RahmenKnopf).hauptaktion;
     final uebrige = [for (final a in aktionen) if (!saetze.contains(a)) a];
-    final knoepfe = [...uebrige.where(haupt), ...uebrige.where((a) => !haupt(a))];
+    final knoepfe = [...uebrige.where((a) => !haupt(a)), ...uebrige.where(haupt)];
     final beilage = linkeSpalte ?? MRahmenBeilage.von(context);
     final links = LayoutBuilder(
       builder: (context, box) => Column(

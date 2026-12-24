@@ -38,9 +38,24 @@ class _AbstecherBestaetigungState extends State<AbstecherBestaetigung> {
     final eingesetzt = karten.contains(_karte) ? _karte : null;
     final def = karten.isEmpty ? null : s.vorrat.karte(karten.first);
     final t = context.schrift;
+    final breit = MRahmen.doppelseite(context);
+    final hand = !s.hatKarten
+        ? null
+        : KartenHand(
+            vorrat: s.vorrat,
+            aktiv: karten,
+            gewaehlt: {?eingesetzt},
+            hinweis: def == null ? null : KartenTexte.erkundenKarte(def.titel),
+            figurVon: s.kartenFigur,
+            onTipp: (k) {
+              if (k.art != KartenArt.abstecher || !s.vorrat.verfuegbar(k.id)) return;
+              setState(() => _karte = _karte == k.id ? null : k.id);
+            },
+          );
     return MFilmszene(
       durchsichtig: true,
       marke: KartenTexte.erkundenMarke,
+      ueberKnoepfen: breit ? hand : null,
       aktionen: [
         MKnopf(text: KartenTexte.erkundenLos, icon: Icons.explore_rounded, onPressed: () => widget.onLos(eingesetzt)),
         MKnopf(text: KartenTexte.erkundenNein, art: MKnopfArt.zweit, onPressed: widget.onAbbruch),
@@ -54,20 +69,7 @@ class _AbstecherBestaetigungState extends State<AbstecherBestaetigung> {
           Text(KartenTexte.erkundenText, style: t.text),
           const SizedBox(height: MMass.s8),
           Text(KartenTexte.erkundenKosten(p.abstecher, p.abstecherPechZeit), style: t.maschine.copyWith(color: context.farben.akzentHell)),
-          if (s.hatKarten) ...[
-            const SizedBox(height: MMass.s16),
-            KartenHand(
-              vorrat: s.vorrat,
-              aktiv: karten,
-              gewaehlt: {?eingesetzt},
-              hinweis: def == null ? null : KartenTexte.erkundenKarte(def.titel),
-              figurVon: s.kartenFigur,
-              onTipp: (k) {
-                if (k.art != KartenArt.abstecher || !s.vorrat.verfuegbar(k.id)) return;
-                setState(() => _karte = _karte == k.id ? null : k.id);
-              },
-            ),
-          ],
+          if (hand != null && !breit) ...[const SizedBox(height: MMass.s16), hand],
         ],
       ),
     );

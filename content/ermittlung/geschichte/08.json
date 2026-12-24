@@ -77,7 +77,10 @@
   "marlies": "am_herd",
   "petersen": "an_petersens_herd",
   "sommerfeld": "am_klavier",
-  "yilmaz": "yilmaz_mitte",
+  "yilmaz": [
+   34.5,
+   3.5
+  ],
   "brenner": "am_milo_tisch",
   "milo": "am_milo_radio"
  },
@@ -3937,7 +3940,7 @@
    "personen": {
     "kubin": [
      27.5,
-     9.5
+     10.5
     ]
    }
   },

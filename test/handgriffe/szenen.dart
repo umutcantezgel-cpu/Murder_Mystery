@@ -491,3 +491,43 @@ const schrankSzene = <String, Object?>{
   ],
   'kurbel': 'Jetzt die Kurbel.',
 };
+
+/// Achtundzwanzig Lampen am Kai, ein Wort für ein Schiff, und eine Antwort.
+const blinkenSzene = <String, Object?>{
+  'handgriff': 'blinken',
+  'titel': 'Vier Buchstaben aus Licht',
+  'auftrag': 'Alle Lampen gleichzeitig. Kurz oder lang.',
+  'schritte': [
+    {'sende': 'POST', 'text': 'Alle halten den Atem an.'},
+    {'lies': 'K', 'text': '„Kommen“, sagt Herr Kessler.'},
+  ],
+};
+
+/// Ein dünnes Tau, ein dickes, und ein Aal.
+const knotenSzene = <String, Object?>{
+  'handgriff': 'knoten',
+  'titel': 'Der zwölfte Knoten',
+  'auftrag': 'Das dünne Ende macht die ganze Arbeit.',
+  'spruch': ['Der Aal kommt unten aus dem Teich,', 'schwimmt hinten um die Pfähle gleich', 'und schlüpft noch unter sich, ganz weich.'],
+  'fehler': [
+    {'id': 'teich', 'text': 'Von oben in den Teich, das ist kein Aal, das ist ein Stein.'},
+    {'id': 'baeume', 'text': 'Hinten um beide Pfähle, sonst fährt das Boot allein.'},
+    {'id': 'selbst', 'text': 'Unter sich, aber über die Pfähle. Nur unter sich.'},
+  ],
+};
+
+/// Er liest ein Wort. Dabei stört man nicht.
+const relingSzene = <String, Object?>{
+  'handgriff': 'stille',
+  'bild': 'reling',
+  'titel': 'Er liest',
+  'auftrag': 'Es ist nur ein Wort. Lass ihm Zeit.',
+  'schreck': 'Er sieht auf und hält die Karte fest.',
+  'momente': [
+    {'text': 'Er liest.', 'knopf': 'Rufen'},
+    {'text': 'Er liest noch einmal von vorn.', 'knopf': 'Winken'},
+    {'text': 'Schnee fällt auf die Karte. Er wischt ihn weg.', 'knopf': 'Fragen, ob er fertig ist'},
+    {'text': 'Er wischt sich über das Gesicht.', 'knopf': 'Etwas Nettes sagen'},
+    {'text': 'Er sieht herunter.', 'knopf': 'Zuerst reden'},
+  ],
+};

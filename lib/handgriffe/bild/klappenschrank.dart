@@ -16,7 +16,7 @@ class Schrankplan {
       oben = _reihe(leitungen, brett.top + 15 * m, brett.left + 2 * m, brett.right - 2 * m);
       final reihen = ziele > 3 ? 2 : 1, je = (ziele / reihen).ceil();
       unten = [
-        for (var r = 0; r < reihen; r++) ..._reihe(math.min(je, ziele - r * je), brett.top + (reihen == 1 ? 45 : 39 + r * 13.5) * m, brett.left + 3 * m, brett.right - 3 * m),
+        for (var r = 0; r < reihen; r++) ..._reihe(math.min(je, ziele - r * je), brett.top + (reihen == 1 ? 45 : 37.5 + r * 14) * m, brett.left + 3 * m, brett.right - 3 * m),
       ];
       achse = Offset(frei.center.dx + 15 * m, brett.bottom + 13 * m);
     } else {
@@ -82,7 +82,7 @@ abstract final class Klappenschrank {
     }
     c.restore();
     // Zwischen beiden Reihen läuft eine Leiste.
-    final mitte = (p.oben.first.dy + p.unten.first.dy) / 2 + 0.6 * m;
+    final mitte = (p.oben.first.dy + p.unten.first.dy) / 2 - 0.4 * m;
     s.metall(Path()..addRRect(RRect.fromRectAndRadius(Rect.fromLTRB(r.left + 2.5 * m, mitte - 0.35 * m, r.right - 2.5 * m, mitte + 0.35 * m), Radius.circular(0.3 * m))), _messing, h: 0.25 * m);
     for (final e in [r.topLeft + Offset(2, 2) * m, r.topRight + Offset(-2, 2) * m, r.bottomLeft + Offset(2, -2) * m, r.bottomRight + Offset(-2, -2) * m]) {
       s
@@ -92,11 +92,11 @@ abstract final class Klappenschrank {
     final breitOben = (r.width - 4 * m) / leitungen.length, breitUnten = p.unten.length > 1 ? (p.unten[1].dx - p.unten[0].dx).abs() : r.width * 0.5;
     for (final (i, o) in p.oben.indexed) {
       _buchse(s, o, m);
-      _schild(c, s, o + Offset(0, 5.4 * m), math.min(breitOben - 0.8 * m, 13 * m), m, leitungen[i], const Color(0xFFF0E6CE));
+      _schild(c, s, o - Offset(0, 9.7 * m), math.min(breitOben - 1.4 * m, 13 * m), m, leitungen[i], const Color(0xFFF0E6CE));
     }
     for (final (i, o) in p.unten.indexed) {
       _buchse(s, o, m * 1.18);
-      _schild(c, s, o + Offset(0, 6 * m), math.min(breitUnten - 1 * m, 17 * m), m, ziele[i], const Color(0xFFDCE4DC));
+      _schild(c, s, o + Offset(0, 7.2 * m), math.min(breitUnten - 1.4 * m, 17 * m), m, ziele[i], const Color(0xFFDCE4DC));
     }
     if (kurbel) {
       final a = p.achse, f = Rect.fromCenter(center: a, width: 19 * m, height: 20 * m);
@@ -143,7 +143,7 @@ abstract final class Klappenschrank {
 
   /// Eine Schnur mit Stoffmantel von [a] nach [b]; sie hängt durch. Stecker sitzen an beiden Enden.
   static void schnur(Canvas c, Offset a, Offset b, double m, Color f, {double hoch = 0, double schwung = 0}) {
-    final s = Stift(c, 5), d = (b - a).distance, tief = math.max(5 * m, 15 * m - d * 0.12) + schwung * m;
+    final s = Stift(c, 5), d = (b - a).distance, tief = math.max(3.2 * m, 12 * m - d * 0.2) + schwung * m;
     final weg = Path()
       ..moveTo(a.dx, a.dy)
       ..cubicTo(a.dx + (b.dx - a.dx) * 0.12, a.dy + tief * 0.8, b.dx - (b.dx - a.dx) * 0.1, b.dy + tief, b.dx, b.dy + 2.6 * m);

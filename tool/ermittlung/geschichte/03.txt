@@ -1452,7 +1452,7 @@ marlies: Vale hat das zugemacht und nie wieder aufgemacht. Brandt nicht, Lenz ni
 = Vale closed that and never opened it again. Nor did Brandt, nor Lenz, nor I. Perhaps we all hoped that the next one would be braver.
 Du nimmst das Buttermesser. Das Siegel bricht in zwei saubere Hälften.
 = You take the butter knife. The seal breaks into two clean halves.
-+personen marlies=an_marlies_tisch kubin=am_ofen merle=8.5/4.5 fatma=am_sofa can=4.5/4.5 walter=am_radio
++personen marlies=an_marlies_tisch kubin=am_ofen merle=8.5/4.5 fatma=am_sofa can=5.5/4.5 walter=am_radio
 +wahl
 # Wie liest du Vales Dienstbuch?
 = How do you read Vale’s logbook?

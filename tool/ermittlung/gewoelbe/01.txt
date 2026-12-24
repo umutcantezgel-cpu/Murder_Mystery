@@ -906,7 +906,7 @@ burgwart: Der beißt nicht! Der ist seit neunzehnhundertelf tot!
 = He doesn’t bite! He’s been dead since nineteen eleven!
 Es dauert Minuten, bis ihr euch beruhigt habt. Dann geht ihr weiter, zum Wehrgang, zur Vitrine, zurück zum Punsch. Niemand denkt mehr an den Taler. Das fällt dir erst später auf.
 = It takes you minutes to calm down. Then you move on, to the battlements, to the display case, back to the punch. Nobody is thinking about the thaler any more. You only notice that later.
-+personen burgwart=am_kamin merle=platz_merle lejla=platz_lejla jonas=platz_jonas rojda=platz_rojda diyar=platz_diyar azad=platz_azad adnan=platz_adnan tomasz=platz_tomasz kamil=platz_kamil
++personen burgwart=3.5/16.5 merle=platz_merle lejla=platz_lejla jonas=platz_jonas rojda=platz_rojda diyar=platz_diyar azad=platz_azad adnan=platz_adnan tomasz=platz_tomasz kamil=platz_kamil
 
 @ereignis ultimatum wenn=gw_kunibert,gw_gruen,gw_einziger_weg zu=an_der_festtafel gibt=gw_ultimatum
 # Viertel vor elf

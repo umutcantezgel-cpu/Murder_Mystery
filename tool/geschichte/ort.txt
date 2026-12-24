@@ -7452,3 +7452,199 @@ am Waschbecken
 = at the washbasin
 am Schneehaufen
 = at the pile of snow
+
+@ort hafen_winter
+Hat die „Frieda“ abgegeben
+= Has handed over the “Frieda”
+Hat bis Mitternacht offen
+= Open until midnight
+Wartet auf ein Ergebnis
+= Waiting for a result
+Fährt samstags
+= Takes the wheel on Saturdays
+Teppiche, Tee und achtundzwanzig Gäste
+= Carpets, tea and twenty-eight guests
+Frau Behn
+= Ms. Behn
+Inken Behn
+= Inken Behn
+Leert elf Kästen am Tag
+= Empties eleven boxes a day
+Hat noch nie einen Brief zu spät geleert. Sie hat auch noch nie einen Kasten verloren.
+= Has never yet collected a letter late. She has never lost a box either.
+Dreizehn, auf Klassenfahrt
+= Thirteen, on a class trip
+Klassensprecher und Protokoll
+= Form captain and minute-taker
+Sieben b
+= Seven b
+Klassenlehrer der sieben b
+= Form teacher of seven b
+Zweite Aufsicht
+= Second chaperone
+Milos Mutter
+= Milo’s mother
+Zum zweiten Mal in Hamburg
+= In Hamburg for the second time
+Hat ein Licht dabei
+= Has brought a light
+Liste für morgen
+= List for tomorrow
+Jedes Schiff wird begrüßt, auch im Schneetreiben. Seit April antworten alle. Man hört es bis in die Wartehalle.
+= Every ship is greeted, even in driving snow. Since April they have all been answering. You can hear it as far as the waiting hall.
+Der wärmste Raum im Hafen. Auf dem Ofen trocknen Handschuhe, und keiner gehört zu einem anderen.
+= The warmest room in the harbour. Gloves are drying on the stove, and no two of them belong together.
+Teppichrollen
+= Carpet rolls
+Achtundzwanzig Schlafsäcke auf neun Teppichen. Es riecht nach Pfeffer, Tee und Socken.
+= Twenty-eight sleeping bags on nine carpets. It smells of pepper, tea and socks.
+Papagei
+= Parrot
+Neun Stempel und ein Papagei mit einer sehr kleinen Weihnachtsmütze. Er hat sie nicht selbst gewählt.
+= Nine stamps and a parrot in a very small Christmas hat. He did not choose it himself.
+Palme mit Lichterkette
+= Palm with fairy lights
+Die Tafel klappert, die Heizung auch. Jemand hat der Palme eine Lichterkette umgehängt, und sie trägt es mit Fassung.
+= The board rattles, and so do the radiators. Somebody has hung fairy lights on the palm, and it is bearing up well.
+Topf mit Suppe
+= Pot of soup
+Offen ab vier Uhr früh, im Dezember auch bis Mitternacht. Über der Theke steht: „Fragen Sie nicht. Es ist Hering.“
+= Open from four in the morning, and in December until midnight as well. Above the counter it says: “Don’t ask. It’s herring.”
+Haken für die Jacke
+= Hook for the jacket
+Am Schlüsselbrett hängen zwölf Schlüssel an zwölf Haken. So ordentlich war es hier noch nie.
+= On the key board there are twelve keys on twelve hooks. It has never been this tidy in here before.
+Werkzeugwand
+= Wall of tools
+Es riecht nach Farbe und kaltem Eisen. An der Wand hat jedes Werkzeug seinen Umriss, damit man merkt, was fehlt.
+= It smells of paint and cold iron. On the wall every tool has its own outline, so that you notice what is missing.
+Weihnachtsbaum
+= Christmas tree
+Poller mit Schnee
+= Bollards with snow on them
+Schnee auf den Pollern, Lichter in den Pfützen. Die Möwen sehen aus, als hätten sie sich das anders vorgestellt.
+= Snow on the bollards, lights in the puddles. The gulls look as if they had imagined this differently.
+Eis an den Ketten
+= Ice on the chains
+Der Boden hebt und senkt sich, und das Eis an den Ketten klingelt dazu. Es ist sehr leise und hört nicht auf.
+= The floor rises and sinks, and the ice on the chains tinkles along with it. It is very quiet and it doesn’t stop.
+Plane über den Bänken
+= Tarpaulin over the benches
+Die „Frieda“ ist winterfest. Alles ist aufgeräumt, geölt und zugedeckt, wie bei jemandem, der verreist.
+= The “Frieda” is ready for winter. Everything has been tidied, oiled and covered up, as people do before they go away.
+Deck der „Esperanza“
+= Deck of the “Esperanza”
+Reling
+= Rail
+Ladeluken
+= Cargo hatches
+Lotsenleiter
+= Pilot ladder
+Ein Deck so lang wie eine Straße. Von hier oben sieht der Hafen aus wie etwas, das man in die Tasche stecken könnte.
+= A deck as long as a street. From up here the harbour looks like something you could put in your pocket.
+Poller mit Möwe und Schnee
+= Bollard with a gull and snow
+Teekiste mit Kakao
+= Tea chest full of cocoa
+Teppichrolle Nummer eins
+= Carpet roll number one
+Teppichrolle Nummer zwei
+= Carpet roll number two
+Teppichrolle Nummer drei
+= Carpet roll number three
+Klapptisch unter einer Plane
+= Folding table under a tarpaulin
+Berg aus Rucksäcken
+= Mountain of rucksacks
+Werkbank mit Schraubenschlüsseln
+= Workbench with spanners
+Große Waage für Teppiche
+= Large scales for carpets
+Schlaflager am Giebel
+= Bed under the gable
+Schlaflager neben den Teekisten
+= Bed beside the tea chests
+Schlaflager in der Mitte
+= Bed in the middle
+Schlaflager an der Winde
+= Bed beside the winch
+Schlaflager am Pfeffer
+= Bed beside the pepper
+Schlaflager unter der Lampe
+= Bed under the lamp
+Kleiner Tisch mit Rahimis Kanne
+= Small table with Rahimi’s teapot
+Heins alter Stuhl
+= Hein’s old chair
+Christbaum auf dem Kai
+= Christmas tree on the quay
+Vier Löcher im Pflaster
+= Four holes in the paving
+Schneehaufen mit Möwenspuren
+= Pile of snow with gull tracks
+Sackkarre
+= Sack truck
+Schneehaufen am Geländer
+= Pile of snow by the railing
+Werkzeugschrank mit lauter Umrissen
+= Tool cupboard full of outlines
+Ladeluke
+= Cargo hatch
+Zweite Ladeluke
+= Second cargo hatch
+Kabeltrommel mit Trosse
+= Drum with a hawser
+Kisten nach Valparaíso
+= Crates for Valparaíso
+Deckslampe
+= Deck lamp
+Leiter aus Holz und Tau
+= Ladder made of wood and rope
+an Rahimis Teetisch
+= at Rahimi’s tea table
+an Milos Schlafplatz
+= where Milo sleeps
+an Jettes Schlafplatz
+= where Jette sleeps
+mitten im Schlaflager
+= in the middle of the beds
+an den Teppichrollen
+= at the carpet rolls
+an den vier Löchern
+= at the four holes
+am Weihnachtsbaum
+= by the Christmas tree
+an der Sackkarre
+= at the sack truck
+vorn am Kai, links
+= at the front of the quay, left
+vorn am Kai
+= at the front of the quay
+vorn am Kai, rechts
+= at the front of the quay, right
+an der Werkzeugwand
+= at the wall of tools
+an der Plane
+= at the tarpaulin
+unten an der Lotsenleiter
+= at the foot of the pilot ladder
+oben an der Reling
+= up at the rail
+an der Winde auf dem Deck
+= at the winch on the deck
+vor dem Steuerhaus
+= in front of the wheelhouse
+mitten auf dem Deck
+= in the middle of the deck
+Landungsbrücken in Hamburg, in der längsten Nacht des Jahres.
+= Landing stages in Hamburg, on the longest night of the year.
+Die Landungsbrücken im Schnee
+= The landing stages in the snow
+Hafen im Winter
+= Harbour in winter
+Umhängetasche
+= Shoulder bag
+Postgelb
+= Post yellow
+Gelbe Postjacke, dicker Schal
+= Yellow post jacket, thick scarf

@@ -285,6 +285,8 @@ class Plakatreihe extends StatefulWidget {
   /// Abstand zum Bildrand; die Reihe rollt bis an die Kante.
   final double rand;
 
+  static const luecke = 12.0;
+
   static double hoehe(double breite) => breite * Filmplakat.verhaeltnis * 1.1 + 12;
 
   @override
@@ -293,7 +295,6 @@ class Plakatreihe extends StatefulWidget {
 
 class _PlakatreiheState extends State<Plakatreihe> {
   final _rolle = ScrollController();
-  static const _luecke = 14.0;
 
   @override
   void initState() {
@@ -316,7 +317,7 @@ class _PlakatreiheState extends State<Plakatreihe> {
   void _zeigen({bool sofort = false}) {
     if (!mounted || !_rolle.hasClients) return;
     final p = _rolle.position;
-    final mitte = widget.gewaehlt * (widget.breite + _luecke) + widget.breite / 2 + widget.rand - p.viewportDimension / 2;
+    final mitte = widget.gewaehlt * (widget.breite + Plakatreihe.luecke) + widget.breite / 2 + widget.rand - p.viewportDimension / 2;
     final ziel = mitte.clamp(0.0, p.maxScrollExtent);
     sofort || MBewegung.ruhig(context) ? _rolle.jumpTo(ziel) : _rolle.animateTo(ziel, duration: MBewegung.normal(context), curve: Curves.easeOutCubic);
   }
@@ -332,7 +333,7 @@ class _PlakatreiheState extends State<Plakatreihe> {
         clipBehavior: Clip.none,
         padding: EdgeInsets.symmetric(horizontal: widget.rand),
         itemCount: widget.titel.length,
-        separatorBuilder: (_, _) => const SizedBox(width: _luecke),
+        separatorBuilder: (_, _) => const SizedBox(width: Plakatreihe.luecke),
         itemBuilder: (context, i) {
           final f = widget.titel[i];
           final an = i == widget.gewaehlt;

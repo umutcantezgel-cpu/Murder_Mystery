@@ -70,7 +70,7 @@ void main() {
       await t.tapAt(p.unten[1] * u);
       await t.pump(const Duration(milliseconds: 40));
       expect(find.text('Im Foyer atmet jemand auf.'), findsOneWidget);
-      await warte(t, 14);
+      await warte(t, 22);
       await t.dragFrom(p.oben[2] * u, (p.unten[2] - p.oben[2]) * u);
       await warte(t, 2);
       expect(find.text('Jetzt die Kurbel.'), findsOneWidget);
@@ -80,7 +80,7 @@ void main() {
         await t.pump(const Duration(milliseconds: 16));
       }
       await g.up();
-      await warte(t, 12);
+      await warte(t, 20);
       await t.tap(find.byKey(const Key('vermittlung-fertig')));
       await t.pump();
       expect(fertig.single.geschafft, isTrue);

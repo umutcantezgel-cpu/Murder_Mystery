@@ -1,0 +1,501 @@
+{
+ "settingId": "hafen_winter",
+ "detektiv": {
+  "id": "detective",
+  "title": "Der Detektiv / Die Detektivin",
+  "selectableGenders": [
+   "m",
+   "w"
+  ],
+  "colorCode": "#B8A48A",
+  "farbname": "Sandbeige",
+  "startRoom": "wartehalle",
+  "ermittlungsOrt": "hallenmitte",
+  "coordinates": {
+   "x": 7.5,
+   "y": 11.5
+  },
+  "visualSpecs": {
+   "silhouette": "Mittelgroß, aufmerksame Haltung, Kopf leicht schief beim Zuhören",
+   "baseOutfit": "Heller sandbeiger Trenchcoat über Alltagskleidung, schwarze Jeans, dunkle Turnschuhe",
+   "accessories": [
+    "Markante Brille",
+    "Braun karierter Detektivhut",
+    "Unangezündete Pfeife, aus der Seifenblasen steigen"
+   ],
+   "interactiveTool": "Handy in der Hand mit Taschenlampen-Lichtkegel",
+   "idleAnimation": "Bläst mit der Pfeife ein paar Seifenblasen und tippt aufs Handy"
+  },
+  "tatnacht": "",
+  "auftrag": "",
+  "nieVerdaechtig": true,
+  "look": {
+   "haut": "#d9a983",
+   "haar": "#4a3222",
+   "kopf": "detektivhut",
+   "statur": "normal",
+   "schnitt": "suit"
+  }
+ },
+ "figuren": [
+  {
+   "id": "arne",
+   "name": "Arne",
+   "vollerName": "Arne Harms",
+   "age": 44,
+   "geschlecht": "m",
+   "roleTitle": "Hat die „Frieda“ abgegeben",
+   "isPotentialKiller": false,
+   "colorCode": "#2F5D7C",
+   "farbname": "Hafenblau",
+   "ermittlungsOrt": "an_der_reling_schiff",
+   "look": {
+    "haut": "#e8b98f",
+    "haar": "#5b3a22",
+    "kopf": "none",
+    "statur": "tall",
+    "schnitt": "suit"
+   },
+   "visualSpecs": {
+    "outfit": "Dunkelblauer Pullover, Ölzeugjacke"
+   }
+  },
+  {
+   "id": "wiebke",
+   "name": "Wiebke",
+   "vollerName": "Wiebke Tams",
+   "age": 58,
+   "geschlecht": "w",
+   "roleTitle": "Hat bis Mitternacht offen",
+   "isPotentialKiller": false,
+   "colorCode": "#C2572B",
+   "farbname": "Bratfischorange",
+   "ermittlungsOrt": "hinter_der_theke",
+   "look": {
+    "haut": "#f1c9a5",
+    "haar": "#c98b3a",
+    "kopf": "bun",
+    "statur": "broad",
+    "schnitt": "dress"
+   },
+   "visualSpecs": {
+    "outfit": "Gestreifte Bluse, lange Schürze"
+   }
+  },
+  {
+   "id": "tjark",
+   "name": "Tjark",
+   "vollerName": "Tjark Ohlsen",
+   "age": 17,
+   "geschlecht": "m",
+   "roleTitle": "Wartet auf ein Ergebnis",
+   "isPotentialKiller": false,
+   "colorCode": "#E0B341",
+   "farbname": "Ölzeuggelb",
+   "ermittlungsOrt": "am_farbregal",
+   "look": {
+    "haut": "#f0c8a8",
+    "haar": "#d9b36a",
+    "kopf": "none",
+    "statur": "slim",
+    "schnitt": "suit"
+   },
+   "visualSpecs": {
+    "outfit": "Gelbe Regenjacke über Kapuzenpulli"
+   }
+  },
+  {
+   "id": "ohlsen",
+   "name": "Frau Ohlsen",
+   "vollerName": "Gesche Ohlsen",
+   "age": 61,
+   "geschlecht": "w",
+   "roleTitle": "Hafenaufsicht",
+   "isPotentialKiller": false,
+   "colorCode": "#3E4C59",
+   "farbname": "Schiefergrau",
+   "ermittlungsOrt": "an_der_pegeluhr",
+   "look": {
+    "haut": "#eec3a0",
+    "haar": "#8d8a84",
+    "kopf": "cap",
+    "statur": "normal",
+    "schnitt": "suit"
+   },
+   "visualSpecs": {
+    "outfit": "Graue Uniformjacke, Schirmmütze",
+    "accessories": [
+     "Klemmbrett"
+    ]
+   }
+  },
+  {
+   "id": "hein",
+   "name": "Hein",
+   "vollerName": "Heinrich Kröger",
+   "age": 88,
+   "geschlecht": "m",
+   "roleTitle": "Fährt samstags",
+   "isPotentialKiller": false,
+   "colorCode": "#6B4F3A",
+   "farbname": "Teerbraun",
+   "ermittlungsOrt": "am_lotsenofen",
+   "look": {
+    "haut": "#d9a27c",
+    "haar": "#f2efe8",
+    "kopf": "beret",
+    "statur": "small",
+    "schnitt": "suit"
+   },
+   "visualSpecs": {
+    "outfit": "Alter Rollkragenpullover, Hosenträger"
+   }
+  },
+  {
+   "id": "rahimi",
+   "name": "Herr Rahimi",
+   "vollerName": "Dariusch Rahimi",
+   "age": 52,
+   "geschlecht": "m",
+   "roleTitle": "Teppiche, Tee und achtundzwanzig Gäste",
+   "isPotentialKiller": false,
+   "colorCode": "#8E2F3C",
+   "farbname": "Granatrot",
+   "ermittlungsOrt": "am_teetisch",
+   "look": {
+    "haut": "#c98f63",
+    "haar": "#2b2320",
+    "kopf": "none",
+    "statur": "broad",
+    "schnitt": "suit"
+   },
+   "visualSpecs": {
+    "outfit": "Granatrote Weste, weißes Hemd, aufgekrempelte Ärmel"
+   }
+  },
+  {
+   "id": "kapitaenin",
+   "name": "Frau Adomako",
+   "vollerName": "Efua Adomako",
+   "age": 49,
+   "geschlecht": "w",
+   "roleTitle": "Begrüßt die Schiffe",
+   "isPotentialKiller": false,
+   "colorCode": "#2E7D6B",
+   "farbname": "Flaggengrün",
+   "ermittlungsOrt": "am_grusspult",
+   "look": {
+    "haut": "#6b4329",
+    "haar": "#1f1713",
+    "kopf": "none",
+    "statur": "normal",
+    "schnitt": "suit"
+   },
+   "visualSpecs": {
+    "outfit": "Flaggengrüner Blazer, helles Tuch",
+    "accessories": [
+     "Kopfhörer"
+    ]
+   }
+  },
+  {
+   "id": "zoellner",
+   "name": "Herr Pfennigsdorf",
+   "vollerName": "Bernd Pfennigsdorf",
+   "age": 55,
+   "geschlecht": "m",
+   "roleTitle": "Zoll",
+   "isPotentialKiller": false,
+   "colorCode": "#4B6B3C",
+   "farbname": "Zollgrün",
+   "ermittlungsOrt": "hinter_dem_zoll",
+   "look": {
+    "haut": "#efc4a2",
+    "haar": "#6f6a63",
+    "kopf": "none",
+    "statur": "slim",
+    "schnitt": "suit",
+    "glatze": true
+   },
+   "visualSpecs": {
+    "outfit": "Grüne Uniformjacke, schmale Krawatte",
+    "accessories": [
+     "Brille"
+    ]
+   }
+  },
+  {
+   "id": "behn",
+   "name": "Frau Behn",
+   "vollerName": "Inken Behn",
+   "age": 34,
+   "geschlecht": "w",
+   "roleTitle": "Leert elf Kästen am Tag",
+   "isPotentialKiller": false,
+   "colorCode": "#E3B21C",
+   "farbname": "Postgelb",
+   "ermittlungsOrt": "am_wegweiser",
+   "motiveAndConflict": "Hat noch nie einen Brief zu spät geleert. Sie hat auch noch nie einen Kasten verloren.",
+   "look": {
+    "haut": "#f0c9ab",
+    "haar": "#a5522d",
+    "kopf": "cap",
+    "statur": "normal",
+    "schnitt": "suit"
+   },
+   "visualSpecs": {
+    "outfit": "Gelbe Postjacke, dicker Schal",
+    "accessories": [
+     "Umhängetasche"
+    ]
+   }
+  },
+  {
+   "id": "milo",
+   "name": "Milo",
+   "vollerName": "Milo Brenner",
+   "age": 12,
+   "geschlecht": "m",
+   "roleTitle": "Dreizehn, auf Klassenfahrt",
+   "isPotentialKiller": false,
+   "colorCode": "#C8782E",
+   "farbname": "Kürbisorange",
+   "ermittlungsOrt": "hallenmitte",
+   "look": {
+    "haut": "#efc9a6",
+    "haar": "#5e3c23",
+    "kopf": "cap",
+    "statur": "child",
+    "schnitt": "suit"
+   },
+   "visualSpecs": {
+    "outfit": "Kapuzenpulli",
+    "distinguishingFeature": "bartlos"
+   }
+  },
+  {
+   "id": "jette",
+   "name": "Jette",
+   "vollerName": "Jette Tietjen",
+   "age": 12,
+   "geschlecht": "w",
+   "roleTitle": "Sieben b",
+   "isPotentialKiller": false,
+   "colorCode": "#C2572B",
+   "farbname": "Rostrot",
+   "ermittlungsOrt": "an_der_anzeige",
+   "look": {
+    "haut": "#efc8a8",
+    "haar": "#4a3626",
+    "kopf": "none",
+    "statur": "child",
+    "schnitt": "suit"
+   },
+   "visualSpecs": {
+    "outfit": "Orangefarbene Regenjacke, Brille",
+    "accessories": [
+     "Brille"
+    ]
+   }
+  },
+  {
+   "id": "nuri",
+   "name": "Nuri",
+   "vollerName": "Nuri Haddad",
+   "age": 13,
+   "geschlecht": "m",
+   "roleTitle": "Klassensprecher und Protokoll",
+   "isPotentialKiller": false,
+   "colorCode": "#3D6FB4",
+   "farbname": "Montagsblau",
+   "ermittlungsOrt": "am_fenster_halle",
+   "look": {
+    "haut": "#b67c55",
+    "haar": "#17110f",
+    "kopf": "none",
+    "statur": "child",
+    "schnitt": "suit"
+   },
+   "visualSpecs": {
+    "outfit": "Blaues Hemd, jeden Tag dasselbe Blau, dickes Heft unter dem Arm",
+    "accessories": [
+     "Protokollheft"
+    ]
+   }
+  },
+  {
+   "id": "carla",
+   "name": "Carla",
+   "vollerName": "Carla Wintermantel",
+   "age": 12,
+   "geschlecht": "w",
+   "roleTitle": "Sieben b",
+   "isPotentialKiller": false,
+   "colorCode": "#D2482F",
+   "farbname": "Signalrot",
+   "ermittlungsOrt": "unter_der_hallenuhr",
+   "look": {
+    "haut": "#f4d3b8",
+    "haar": "#d9a63f",
+    "kopf": "none",
+    "statur": "child",
+    "schnitt": "dress"
+   },
+   "visualSpecs": {
+    "outfit": "Roter Pullover, jeden Tag derselbe, zwei Zöpfe"
+   }
+  },
+  {
+   "id": "bo",
+   "name": "Bo",
+   "vollerName": "Bo Lindqvist",
+   "age": 12,
+   "geschlecht": "m",
+   "roleTitle": "Sieben b",
+   "isPotentialKiller": false,
+   "colorCode": "#3C9A5F",
+   "farbname": "Ampelgrün",
+   "ermittlungsOrt": "am_fahrschein",
+   "look": {
+    "haut": "#f1cdb2",
+    "haar": "#efe3c2",
+    "kopf": "cap",
+    "statur": "child",
+    "schnitt": "suit"
+   },
+   "visualSpecs": {
+    "outfit": "Grüne Mütze, grüne Jacke, grüne Schuhe"
+   }
+  },
+  {
+   "id": "oskar",
+   "name": "Oskar",
+   "vollerName": "Oskar Pohlmann",
+   "age": 12,
+   "geschlecht": "m",
+   "roleTitle": "Sieben b",
+   "isPotentialKiller": false,
+   "colorCode": "#E08A3C",
+   "farbname": "Orange",
+   "ermittlungsOrt": "an_der_telefonzelle",
+   "look": {
+    "haut": "#f3cfb4",
+    "haar": "#c0562b",
+    "kopf": "none",
+    "statur": "child",
+    "schnitt": "suit"
+   },
+   "visualSpecs": {
+    "outfit": "Orangefarbenes Hemd, Brotdose"
+   }
+  },
+  {
+   "id": "kessler",
+   "name": "Herr Kessler",
+   "vollerName": "Ambros Kessler",
+   "age": 64,
+   "geschlecht": "m",
+   "roleTitle": "Klassenlehrer der sieben b",
+   "isPotentialKiller": false,
+   "colorCode": "#4A5F86",
+   "farbname": "Tintenblau",
+   "ermittlungsOrt": "auf_der_gruenen_bank",
+   "look": {
+    "haut": "#e4b997",
+    "haar": "#cfcac0",
+    "kopf": "none",
+    "statur": "tall",
+    "schnitt": "suit"
+   },
+   "visualSpecs": {
+    "outfit": "Graue Strickjacke, blaues Hemd, Kreide am Ärmel",
+    "accessories": [
+     "Brille"
+    ]
+   }
+  },
+  {
+   "id": "walter",
+   "name": "Walter",
+   "vollerName": "Walter Linde",
+   "aussprache": "WAL-ter",
+   "age": 74,
+   "geschlecht": "m",
+   "colorCode": "#3E7352",
+   "farbname": "Heckengrün",
+   "look": {
+    "haut": "#eac3a6",
+    "haar": "#9d9a94",
+    "kopf": "beret",
+    "statur": "normal",
+    "schnitt": "suit"
+   },
+   "roleTitle": "Zweite Aufsicht",
+   "isPotentialKiller": false,
+   "ermittlungsOrt": "an_den_schliessfaechern"
+  },
+  {
+   "id": "brenner",
+   "name": "Frau Brenner",
+   "vollerName": "Sonja Brenner",
+   "age": 41,
+   "geschlecht": "w",
+   "roleTitle": "Milos Mutter",
+   "isPotentialKiller": false,
+   "colorCode": "#3F7D5A",
+   "farbname": "Klinikgrün",
+   "ermittlungsOrt": "am_heck",
+   "look": {
+    "haut": "#e8bd9a",
+    "haar": "#6b3f26",
+    "kopf": "bun",
+    "statur": "normal",
+    "schnitt": "dress"
+   },
+   "visualSpecs": {
+    "outfit": "Grüner Kittel, weiße Turnschuhe",
+    "accessories": [
+     "Stift in der Brusttasche"
+    ]
+   }
+  },
+  {
+   "id": "marlies",
+   "name": "Marlies",
+   "vollerName": "Marlies Engel",
+   "age": 91,
+   "geschlecht": "w",
+   "roleTitle": "Zum zweiten Mal in Hamburg",
+   "isPotentialKiller": false,
+   "colorCode": "#8EC3DC",
+   "farbname": "Himmelblau",
+   "ermittlungsOrt": "am_schiffsbuch",
+   "look": {
+    "haut": "#f2d2bd",
+    "haar": "#e9e4dc",
+    "kopf": "bun",
+    "statur": "small",
+    "schnitt": "dress"
+   }
+  },
+  {
+   "id": "enzo",
+   "name": "Enzo",
+   "vollerName": "Enzo Rinaldi",
+   "age": 89,
+   "geschlecht": "m",
+   "roleTitle": "Hat ein Licht dabei",
+   "isPotentialKiller": false,
+   "colorCode": "#2F6DA3",
+   "farbname": "Arbeitsblau",
+   "ermittlungsOrt": "am_blinker",
+   "look": {
+    "haut": "#cf9a6c",
+    "haar": "#ece8e1",
+    "kopf": "none",
+    "statur": "slim",
+    "schnitt": "suit"
+   }
+  }
+ ]
+}

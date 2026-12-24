@@ -66,13 +66,19 @@ class VermittlungSpiel extends ChangeNotifier {
     }
   }
 
+  /// Der Nächste ruft gleich an; wer schon unterwegs war, sofort.
+  void _gleich(double sekunden) {
+    if (_nach > 0) _naechste(1);
+    _nach = sekunden;
+  }
+
   /// Hineinhorchen. Null, wenn dort niemand ist.
   String? horche(int l) {
     final x = leitungen[l];
     if (!x.blinkt || x.ziel != null) return null;
     if (x.wartet && !x.gehoert) {
       x.seit = 0;
-      _nach = 0.5;
+      _gleich(0.5);
     }
     x.gehoert = true;
     notifyListeners();
@@ -94,7 +100,7 @@ class VermittlungSpiel extends ChangeNotifier {
       ..ziel = z
       ..seit = 0;
     // Kaum ist einer versorgt, blinkt es schon woanders.
-    _nach = 0.9;
+    _gleich(0.9);
     notifyListeners();
     return true;
   }

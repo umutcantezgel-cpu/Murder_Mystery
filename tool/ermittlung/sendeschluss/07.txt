@@ -13,7 +13,7 @@ Vera Sandow sitzt davor. Thea hat ihr die Haare gekämmt und ist gegangen, als s
 Du kennst die Methode aus dem Lehrgang. Hinstellen, hinsetzen, Mund halten. In zwanzig Jahren hat sie bei dir noch kein einziges Mal funktioniert. Die Leute haben den Kaffee getrunken und sind gegangen.
 = You know the method from your training course. Put it down, sit down, shut up. In twenty years it has never worked for you, not once. People drank the coffee and left.
 
-@personen vera=am_frisierstuhl thea=22.5/16.5 voss=am_regiepult hedda=am_mischpult enzo=am_lichtpult bruno=an_kamera_2 poldi=am_geraeuschetisch marlies=am_schwarzen_brett karl=am_kuehlschrank
+@personen vera=25.5/11.5 thea=22.5/16.5 voss=am_regiepult hedda=am_mischpult enzo=am_lichtpult bruno=an_kamera_2 poldi=am_geraeuschetisch marlies=am_schwarzen_brett karl=am_kuehlschrank
 @neu karl coat=#2f4a6b skin=#e0b999 hair=#6b5a48 hat=none build=broad outfit=suit gender=m
 # Karl Kessel
 = Karl Kessel
@@ -778,7 +778,7 @@ Dann ist das Bild weg. Auf allen Dächern, in allen Städten, an der ganzen Küs
 = Then the picture is gone. On all the rooftops, in all the towns, all along the coast.
 Keiner sagt etwas. Aus der Regie kommt ein Geräusch, das du nicht gleich erkennst. Voss hat die Stoppuhr angehalten.
 = Nobody says anything. From the control room comes a sound that you don't recognise at first. Voss has stopped the stopwatch.
-+personen vera=am_frisierstuhl thea=24.5/11.5 voss=8.5/12.5 hedda=am_mischpult enzo=am_lichtpult bruno=17.5/17.5 karl=18.5/17.5 poldi=am_geraeuschetisch marlies=am_schwarzen_brett
++personen vera=25.5/11.5 thea=24.5/11.5 voss=8.5/12.5 hedda=am_mischpult enzo=am_lichtpult bruno=17.5/17.5 karl=18.5/17.5 poldi=am_geraeuschetisch marlies=am_schwarzen_brett
 
 // ---------------------------------------------------------------- Danach
 

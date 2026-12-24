@@ -7,5 +7,10 @@
     "parking"
   ],
   "kulisse": "motel",
-  "geruechte": "geruechte.json"
+  "geruechte": "geruechte.json",
+  "opfer": {
+    "lage": "liegt",
+    "x": 18.0,
+    "y": 4.1
+  }
 }

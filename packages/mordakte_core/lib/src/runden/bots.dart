@@ -19,11 +19,15 @@ bool botKooperativ({required String salz, required String rolle, required int ru
 /// Eine Lüge enthält ausschließlich die Behauptung, niemals ihre Wahrheit.
 class BotGespraech {
   final String id, rolle, partner, thema, text;
+
+  /// Wen der Satz anspricht („Doktor Marsh, beim Donnerschlag …“). Am Tisch kann ein anderer
+  /// Partner einspringen ([partner]), allein mit Bots sind alle Figuren da und es bleibt dabei.
+  final String anrede;
   final int runde;
   final List<({String quelle, String text})> preisgaben;
 
   BotGespraech._(Gespraech g, this.partner, List<({String quelle, String text})> zeilen)
-      : id = g.id, rolle = g.rolle, thema = g.thema, text = g.text,
+      : id = g.id, rolle = g.rolle, thema = g.thema, text = g.text, anrede = g.partner,
         runde = g.runde, preisgaben = List.unmodifiable(zeilen);
 }
 

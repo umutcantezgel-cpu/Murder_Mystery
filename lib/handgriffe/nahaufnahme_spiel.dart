@@ -109,7 +109,7 @@ class SuchDing {
 }
 
 /// Was ein Antippen ergeben hat.
-enum Tippfolge { nichts, bemerkung, fund }
+enum Tippfolge { nichts, ding, bemerkung, fund }
 
 /// Regeln und Zustand der Nahaufnahme, ohne Bild. Alle Orte in Einheiten.
 class NahaufnahmeSpiel extends ChangeNotifier {
@@ -382,7 +382,10 @@ class NahaufnahmeSpiel extends ChangeNotifier {
     }
     if (best != null) return (folge: Tippfolge.fund, ding: best);
     for (final d in [...decken.reversed, ...beiwerk.reversed]) {
-      if (d.text.isNotEmpty && d.trifft(p, rand: 1.2)) return (folge: Tippfolge.bemerkung, ding: d);
+      if (!d.trifft(p, rand: 1.2)) continue;
+      if (d.text.isNotEmpty) return (folge: Tippfolge.bemerkung, ding: d);
+      fehlgriffe++;
+      return (folge: Tippfolge.ding, ding: d);
     }
     fehlgriffe++;
     return (folge: Tippfolge.nichts, ding: null);

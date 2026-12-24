@@ -53,7 +53,7 @@ Sie bleibt wirklich sitzen. Sie hat sogar die Schuhe ausgezogen.
 * Polizei Unterschartental, ganz allein
 = The Unterschartental police, all of it
 
-@personen achleitner=dienstmitte enzo=am_ofen zirngibl=auf_der_bank moser=am_schalter merle=am_streckenplan fatma=an_der_waage can=am_rolltor fahrer=an_der_rollenbahn
+@personen achleitner=dienstmitte enzo=am_ofen zirngibl=15.5/11.5 moser=am_schalter merle=am_streckenplan fatma=an_der_waage can=am_rolltor fahrer=an_der_rollenbahn
 
 // ------------------------------------------------------------- Möbel
 @ding strom_tuer zu=m_kammer
@@ -1859,4 +1859,4 @@ Aus dem Lautsprecher kommt der Gong. Dann eine Stimme, die sich räuspert, bevor
 = The chime comes from the loudspeaker. Then a voice that gives a little cough before being on time.
 achleitner: Der Zug fährt ab. Am Bahnhof verbleiben: der Herr Moser, der Herr Zirngibl, der Herr Rinaldi und ich. Das sind vier. Auf Wiedersehen.
 = The train is leaving. Remaining at the station: Mr. Moser, Mr. Zirngibl, Mr. Rinaldi, and I. That makes four. Goodbye.
-+personen achleitner=am_fahrplan zirngibl=12.5/17.5 enzo=17.5/18.5 moser=20.5/17.5 merle=15.5/18.5 fatma=14.5/18.5 can=18.5/18.5 fahrer=19.5/18.5
++personen achleitner=am_fahrplan zirngibl=12.5/18.5 enzo=17.5/18.5 moser=20.5/17.5 merle=15.5/18.5 fatma=14.5/18.5 can=18.5/18.5 fahrer=19.5/18.5

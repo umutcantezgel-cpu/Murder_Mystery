@@ -4102,7 +4102,10 @@
      1.5
     ],
     "theo": "hinter_dem_drehkreuz",
-    "emil": "am_wasserpilz"
+    "emil": [
+     14.5,
+     22.5
+    ]
    }
   },
   {
@@ -4137,7 +4140,10 @@
      30.5,
      26.5
     ],
-    "walter": "am_sprungbecken",
+    "walter": [
+     24.5,
+     22.5
+    ],
     "goran": "am_hochstuhl",
     "stolze": "am_rednerpult",
     "theo": [
@@ -4340,7 +4346,10 @@
     ]
    },
    "personen": {
-    "milo": "an_den_startbloecken",
+    "milo": [
+     24.5,
+     12.5
+    ],
     "jette": "an_den_startbloecken"
    }
   },
@@ -4384,7 +4393,10 @@
    "zeit": "abend",
    "zu": "kassenmitte",
    "personen": {
-    "brenner": "an_der_turmbank",
+    "brenner": [
+     30.5,
+     26.5
+    ],
     "theo": "am_sprungbecken",
     "emil": "am_turmschild",
     "ilse": "am_beckenrand",
@@ -4437,7 +4449,7 @@
    "personen": {
     "milo": [
      29.5,
-     24.5
+     26.5
     ]
    }
   },

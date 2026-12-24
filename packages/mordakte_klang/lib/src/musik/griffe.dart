@@ -24,6 +24,9 @@ final Map<String, (Bus Function(int v), double)> _griffe = {
   'spule': (_spule, -25),
   'morse_kurz': ((v) => _morse(0.09), -22),
   'morse_lang': ((v) => _morse(0.27), -22),
+  'lampen_an': ((v) => _lampen(v, an: true), -23),
+  'lampen_aus': ((v) => _lampen(v, an: false), -25),
+  'tau': (_tau, -23),
   for (final m in tastenMitte) ...{
     'taste_klavier_$m': ((v) => _taste(barklavier, m, 1.9), -21),
     'taste_spieluhr_$m': ((v) => _taste(spieluhr, m, 1.7), -23),
@@ -414,6 +417,30 @@ Bus _morse(double dauer) {
     p[i] = eng.schritt((math.sin(w) + 0.12 * math.sin(3 * w) + 0.03 * z.rauschen()) * weich(s / 0.006) * weich((dauer - s) / 0.008));
   }
   return _raum(p, raum: _kammer, hall: 0.06, nach: 0.06, ziel: 0.5);
+}
+
+/// Achtundzwanzig Kinder schieben achtundzwanzig Lampen auf, alle zugleich, beinahe.
+Bus _lampen(int v, {required bool an}) {
+  final z = KlangZufall(5940 + v + (an ? 0 : 7));
+  final p = Float64List(_n(0.34)), f = an ? 1.0 : 0.82;
+  for (var k = 0; k < 28; k++) {
+    // Einer ist immer ein bisschen später dran.
+    final t = 0.004 + 0.05 * z.naechste() + (k == 9 + v ? 0.07 : 0), a = 0.4 + 0.6 * z.naechste(), h = f * (0.9 + 0.2 * z.naechste());
+    _stoss(p, z, t, 0.16 * a, 0.002, [Filter.band(3300 * h, q: 0.8)], an: 0.0006);
+    _koerper(p, z, t + 0.001, 0.13 * a, [(760 * h, 1, 0.012), (1840 * h, 0.7, 0.009), (3150 * h, 0.35, 0.006)]);
+  }
+  return _raum(p, raum: _kammer, hall: 0.08, nach: 0.16, ziel: 0.5);
+}
+
+/// Nasses Tau, das sich festzieht: Es knarzt, und dann hält es.
+Bus _tau(int v) {
+  final z = KlangZufall(5960 + v);
+  final dauer = 0.5 + 0.12 * v, f = 236.0 - 24 * v;
+  final p = Float64List(_n(dauer + 0.4));
+  _stoss(p, z, 0.0, 0.09, 0.2, [Filter.band(1700, q: 0.5)], an: 0.12, rosa: true);
+  _angel(p, z, 0.05, dauer, 0.2, 58, 22, [(f, 1, 0.02), (f * 2.3, 0.6, 0.014), (f * 4.1, 0.3, 0.009), (f * 7.7, 0.12, 0.005)]);
+  _stoss(p, z, dauer + 0.05, 0.3, 0.02, [Filter.tief(420)], an: 0.004);
+  return _raum(p, raum: _kammer, hall: 0.1, nach: 0.2, ziel: 0.5);
 }
 
 // --- Regungen im Verhör: Womit sich jemand verrät. Leise, aber jede für sich zu erkennen. ---

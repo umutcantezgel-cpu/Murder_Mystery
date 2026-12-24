@@ -956,7 +956,7 @@ Schwarze Flocken segeln auf Teller, Haare und Gebäck. Herr Schneider kommt gela
 = Black flakes drift onto plates, hair and pastries. Mr. Schneider comes running. You can see that in his mind he is already buying paint.
 schneider: Die Klappe! Wer macht denn Feuer ohne Klappe!
 = The damper! Who lights a fire without opening the damper!
-+personen schneider=3.5/13.5 meryem=am_kamin
++personen schneider=2.5/12.5 meryem=am_kamin
 
 @ereignis kurz_vor wenn=m_klappe zu=ost_eingang
 # Fünf vor zwölf

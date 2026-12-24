@@ -66,7 +66,10 @@
   }
  ],
  "personen": {
-  "vera": "am_frisierstuhl",
+  "vera": [
+   25.5,
+   11.5
+  ],
   "thea": [
    22.5,
    16.5
@@ -1901,7 +1904,10 @@
    ],
    "titel": "Eine Minute vor zwölf",
    "personen": {
-    "vera": "am_frisierstuhl",
+    "vera": [
+     25.5,
+     11.5
+    ],
     "thea": [
      24.5,
      11.5

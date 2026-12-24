@@ -1,0 +1,12 @@
+{
+ "format": "welt/1",
+ "akte": "hafen_winter",
+ "hinweis": "Landungsbrücken in Hamburg, in der längsten Nacht des Jahres.",
+ "aussen": [
+  "kai",
+  "ponton",
+  "barkasse",
+  "frachtschiff"
+ ],
+ "kulisse": "hafen"
+}

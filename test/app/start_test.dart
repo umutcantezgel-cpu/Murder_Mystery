@@ -187,7 +187,7 @@ void main() {
     final auftraege = (await tester.runAsync(Beschattungen.kennungen))!;
     String pfad() => GoRouter.of(tester.element(find.byType(Navigator).first)).state.uri.toString();
     final state = await starte(tester, vorher: (m) => m.bucheBeschattung(auftraege.first, sterne: 5));
-    expect([for (final p in tester.widgetList<Filmplakat>(find.byType(Filmplakat))) p.akte].take(2), ['nacht', 'strasse']);
+    expect([for (final p in tester.widgetList<Filmplakat>(find.byType(Filmplakat))) p.akte], containsAllInOrder(['nacht', 'strasse']));
     expect(find.text('2 von 30 Sternen'), findsOneWidget);
     await tester.tap(find.text('Auftrag annehmen'));
     await warten(tester);
@@ -212,9 +212,13 @@ void main() {
   testWidgets('Jedes Plakat stellt seine Akte groß ins Bild, ein zweiter Tipp öffnet sie', (tester) async {
     handy(tester, 1600, 1, hoehe: 1000);
     final state = await starte(tester);
-    for (final (i, titel) in akten.indexed.skip(1)) {
-      await tester.tap(find.byType(Filmplakat).at(i + 5));
+    // Über den Schlüssel: Gerollt baut die Reihe nur noch die Plakate im Bild.
+    const ids = ['gewoelbe', 'ravensmoor', 'nachtexpress', 'blue_palm', 'sendeschluss', 'abendfrieden', 'siegel'];
+    for (final (i, titel) in akten.skip(1).indexed) {
+      await tester.tap(find.byKey(ValueKey('plakat-${ids[i]}')));
       await warten(tester);
+      // Solange die Reihe rollt, nimmt sie keinen Tipp an.
+      await tester.pump(const Duration(seconds: 1));
       final held = find.byWidgetPredicate((w) => w is MAktentitel && w.titel == titel && w.groesse > 50);
       expect(held, findsOneWidget, reason: titel);
       expect(find.text('Spielen'), findsOneWidget);

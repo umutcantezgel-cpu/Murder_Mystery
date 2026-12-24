@@ -2098,7 +2098,7 @@ Fatma nimmt die Karte aus dem November und streicht „Unbekannt“ durch. Darun
 = They leave you alone
 Enzo sieht zur Bühne, dann zu den anderen. „Im Foyer steht noch Geschirr“, sagt er. Es sind zwei Teller. Sechs Leute gehen sie abwaschen.
 = Enzo looks at the stage, then at the others. “There are still dishes in the foyer,” he says. There are two plates. Six people go off to wash them.
-+personen marlies=am_ofen enzo=am_kuchen can=am_stehtisch fatma=am_telefon merle=an_der_garderobe walter=11.5/22.5 kubin=20.5/20.5 sacht=foyermitte pfannstiel=an_der_kasse
++personen marlies=am_ofen enzo=am_kuchen can=am_stehtisch fatma=am_telefon merle=an_der_garderobe walter=11.5/22.5 kubin=21.5/20.5 sacht=foyermitte pfannstiel=an_der_kasse
 
 @stelle kanne7 ort=backofen wenn=ereignis:allein7
 # Die zweite Kanne

@@ -58,6 +58,9 @@ class Hafen {
   bool _treibt(RoomDef r) => schwimmt(r);
   late final List<RoomDef> _land = [for (final r in map.rooms) if (!_treibt(r)) r];
 
+  /// Draußen auf dem Strom: Alles, was es gerade gibt, schwimmt. Dann ist ringsum nur Wasser.
+  bool get offen => _land.isEmpty;
+
   late final int _landOst = _land.isEmpty ? w : _land.map((r) => r.x + r.w).reduce(math.max) + 1;
   late final int _landSued = _land.isEmpty ? h : _land.map((r) => r.y + r.h).reduce(math.max) + 1;
 
@@ -65,7 +68,10 @@ class Hafen {
   late final bool streifenOst = !_schwimmend.any((r) => r.x >= _landOst), streifenSued = !_schwimmend.any((r) => r.y >= _landSued);
 
   /// Kante der Kaimauer im Osten und im Süden.
-  late final int kaiOst = _landOst + (streifenOst ? 1 : 0), kaiSued = _landSued + (streifenSued ? 1 : 0);
+  late final int kaiOst = offen ? -400 : _landOst + (streifenOst ? 1 : 0), kaiSued = offen ? -400 : _landSued + (streifenSued ? 1 : 0);
+
+  /// Der Kasten um alles, was schwimmt.
+  Rect get flotte => _schwimmend.map(_deck).reduce((a, b) => a.expandToInclude(b));
 
   /// Bis hierhin reicht die Zeile der Speicher am Fleet.
   late final int zeileBis = kaiSued + 3;
@@ -213,10 +219,10 @@ class Hafen {
   }
 
   /// Spalte (x − y), in der sich die tiefe Sonne spiegelt.
-  late final double _bahn = kaiOst - kaiSued * 0.2;
+  late final double _bahn = offen ? flotte.right - flotte.top * 0.35 : kaiOst - kaiSued * 0.2;
 
   double _sonne(double x, double y) {
-    final d = (x - y - _bahn) / (1.5 + 0.10 * math.max(0, x + y - kaiOst));
+    final d = (x - y - _bahn) / (1.5 + 0.10 * math.max(0, x + y - (offen ? flotte.right + flotte.top : kaiOst)));
     return _weg(x, y) < 0.4 ? 0 : math.exp(-d * d);
   }
 
@@ -311,6 +317,7 @@ class Hafen {
   }
 
   void _mauern(Canvas c) {
+    if (offen) return;
     final r = reichweite.toDouble();
     // Nordende des Fleets unter der Straße, dann die beiden Kaimauern.
     _bruecke(c);
@@ -587,7 +594,7 @@ class Hafen {
       // Hinter der Karte und unter Bordwänden glitzert nichts.
       if (map.charAt(x.floor(), y.floor()) != TileChar.void_ || _schwimmend.any((r) => _deck(r).inflate(2.6).contains(Offset(x, y)))) continue;
       if (x > schiffX - 1 && x < schiffX + 6.5 && y < schiffY + 20) continue;
-      if (x < fleetWest + 1) continue;
+      if (!offen && x < fleetWest + 1) continue;
       liste.add((Iso.toScreen(x, y), k, rng.nextDouble() * 6.28, sonne > 0.35));
     }
     return liste;
@@ -595,11 +602,16 @@ class Hafen {
 
   /// Möwen: Mitte und Radius der Runde im Bild, in Kacheln, dazu Umlaufzeit und Phase.
   late final List<(double, double, double, double, double)> _moewen = [
+    if (offen) ...[
+      (flotte.right + 3.6, flotte.center.dy, 2.4, 19, 0.0),
+      (flotte.center.dx, flotte.bottom + 4.4, 3.4, 23, 4.0),
+    ] else ...[
     (math.max(kaiOst, w) + 3.6, kaiSued * 0.55, 2.4, 19, 0.0),
     (math.max(kaiOst, w) + 6.5, kaiSued * 0.8, 3.2, -26, 2.1),
     (kaiOst * 0.3, math.max(kaiSued, h) + 5.0, 3.4, 23, 4.0),
     (kaiOst * 0.75, math.max(kaiSued, h) + 4.4, 2.4, -17, 5.2),
     ((fleetWest + fleetOst) / 2, kaiSued * 0.5, 1.5, 15, 1.0),
+    ],
   ];
 
   /// Sonne auf dem Wasser, leises Schwappen an der Mauer und Möwen darüber.

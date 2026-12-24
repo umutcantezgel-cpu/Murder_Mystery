@@ -7,6 +7,7 @@ import '../klang/klang.dart';
 import '../l10n/gen/app_localizations.dart';
 import '../stil/stil.dart';
 import '../ui/haptics.dart';
+import 'bemerkungen.dart';
 import 'bild/fundstuecke.dart';
 import 'bild/stift.dart';
 import 'bild/untergrund.dart';
@@ -101,6 +102,10 @@ class _NahaufnahmeState extends HandgriffZustand<Nahaufnahme> {
     }
   }
 
+  /// Wie oft eine Art Ding schon angetippt wurde: Beim zweiten Mal klingt es anders.
+  final Map<String, int> _angetippt = {};
+  bool _geschoben = false;
+
   void _tippe(Offset p) {
     final r = _spiel.tippe(p, rand: rand);
     switch (r.folge) {
@@ -109,6 +114,16 @@ class _NahaufnahmeState extends HandgriffZustand<Nahaufnahme> {
       case Tippfolge.bemerkung:
         Klang.instanz.spiele('tippen', varianten: 3, laut: 0.4);
         melde(r.ding!.text);
+      case Tippfolge.ding:
+        final d = r.ding!, l = L.of(context);
+        Klang.instanz.spiele('tippen', varianten: 3, laut: 0.3);
+        zeigeEffekt(p);
+        // Was sich schieben lässt, sagt es beim ersten Mal.
+        if (d.lose && !_geschoben) {
+          _geschoben = true;
+          return melde(l.handgriff_ding_lose);
+        }
+        melde(bemerkungZu(d.was, _angetippt.update(d.was, (n) => n + 1, ifAbsent: () => 0)) ?? l.handgriff_ding_nichts);
       case Tippfolge.nichts:
         zeigeEffekt(p);
     }
@@ -143,6 +158,9 @@ class _NahaufnahmeState extends HandgriffZustand<Nahaufnahme> {
     melde(
       _spiel.verdeckt(f)
           ? l.handgriff_tipp_unter
+          // Schon freigelegt oder beleuchtet: Dann fehlt nur noch der Tipp darauf.
+          : _spiel.sichtbar(f)
+          ? l.handgriff_tipp_offen
           : switch (f.sicht) {
               Sicht.offen => l.handgriff_tipp_offen,
               Sicht.lupe => l.handgriff_tipp_lupe,

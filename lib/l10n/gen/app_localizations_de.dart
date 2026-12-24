@@ -171,12 +171,6 @@ class LDe extends L {
       'Die Gäste haben heimlich entschieden, ob sie dir helfen. Nur wer es war, kann dir dabei schaden. Wer was gewählt hat, erfährst du nicht.';
 
   @override
-  String get party_solo_gast => 'Diese Figur wird vom Spiel übernommen.';
-
-  @override
-  String get party_solo_npc => 'Gast ohne Stimmrolle';
-
-  @override
   String get party_solo_notizen => 'Gehörte Gespräche';
 
   @override
@@ -1914,19 +1908,19 @@ class LDe extends L {
 
   @override
   String get party_zug_erfolg_folge =>
-      'Der Fund wird frei. Du gewinnst 7 Nachtminuten.';
+      'Du bekommst den Fund und gewinnst 7 Nachtminuten.';
 
   @override
   String get party_zug_teilerfolg_folge =>
-      'Der Fund wird frei. Die Auswahl bleibt unverändert.';
+      'Du bekommst den Fund. Zeit gewinnst du dabei nicht.';
 
   @override
   String get party_zug_pech_folge =>
-      'Noch kein Fund. Eine Marke dazu; danach Nochmal oder Umweg.';
+      'Bei Pech gibt es noch keinen Fund, aber eine Marke. Dann versuchst du es noch einmal oder nimmst einen Umweg.';
 
   @override
   String get party_zug_auftakt_folge =>
-      'Probewurf ohne Fund oder Zeitkosten. Pech schenkt eine Marke.';
+      'Das ist nur ein Probewurf: Er bringt keinen Fund und kostet keine Zeit. Bei Pech bekommst du eine Marke.';
 
   @override
   String party_zug_rechnung(
@@ -1936,7 +1930,7 @@ class LDe extends L {
     String summe,
     String anlauf,
   ) {
-    return '2W6: $a + $b + $mod = $summe · Anlauf $anlauf';
+    return 'Gewürfelt: $a und $b, Bonus $mod, zusammen $summe · Anlauf $anlauf';
   }
 
   @override
@@ -8363,6 +8357,20 @@ class LDe extends L {
       'Spiel „Reihum der Dieb“ mit anderen bis zum Ende.';
 
   @override
+  String get abzeichen_gaeste => 'Volles Haus';
+
+  @override
+  String get abzeichen_gaeste_text =>
+      'Empfang fünfundzwanzig Besuche in deinem Büro.';
+
+  @override
+  String get abzeichen_wunschlos => 'Wunschlos glücklich';
+
+  @override
+  String get abzeichen_wunschlos_text =>
+      'Erfüll den Leuten in deinem Büro zwölf Wünsche.';
+
+  @override
   String get phaus_tag_titel => 'Nacht des Tages';
 
   @override
@@ -10580,6 +10588,18 @@ class LDe extends L {
       'Dort, wo es blitzt, ist sie noch scharf.';
 
   @override
+  String get handgriff_vermittlung_hilfe =>
+      'Tippe auf ein Lämpchen, das blinkt, und hör hinein.';
+
+  @override
+  String get handgriff_vermittlung_stecken =>
+      'Jetzt nimm die Schnur und steck sie unten in den richtigen Anschluss.';
+
+  @override
+  String get handgriff_vermittlung_kurbel =>
+      'Dreh die Kurbel, immer rechtsherum.';
+
+  @override
   String get handgriff_schere_hilfe =>
       'Nimm die Schere, setz sie an und führ sie langsam an der Linie entlang.';
 
@@ -10968,4 +10988,481 @@ class LDe extends L {
 
   @override
   String get befragung_naechste => 'Nächste Person wählen';
+
+  @override
+  String get solo_fluestern => 'Was man dir zuflüstert';
+
+  @override
+  String get handgriff_ding_lose =>
+      'Das lässt sich beiseiteschieben. Zieh daran.';
+
+  @override
+  String get handgriff_ding_nichts => 'Daran ist nichts Besonderes.';
+
+  @override
+  String get party_solo_karte_ja => 'Ja, das mache ich';
+
+  @override
+  String get party_solo_dank => 'Danke fürs Ermitteln und Mitgruseln.';
+
+  @override
+  String get handgriff_blinken_hilfe =>
+      'Halte irgendwo gedrückt, dann sind alle Lampen an. Kurz für einen Punkt, länger für einen Strich.';
+
+  @override
+  String get handgriff_blinken_hilfe_sehen =>
+      'Drüben blinkt es. Du schreibst jedes Licht auf.';
+
+  @override
+  String get handgriff_blinken_hilfe_lesen =>
+      'Welcher Buchstabe ist das? Tippe ihn an.';
+
+  @override
+  String get handgriff_blinken_kurz => 'Kurz';
+
+  @override
+  String get handgriff_blinken_lang => 'Lang';
+
+  @override
+  String get handgriff_blinken_nochmal => 'Noch einmal zusehen';
+
+  @override
+  String handgriff_blinken_zulang(String b) {
+    return 'Das war zu lang. Achtundzwanzig Lampen gehen aus, und das $b fängt von vorn an.';
+  }
+
+  @override
+  String handgriff_blinken_zukurz(String b) {
+    return 'Das war zu kurz. Halte das Licht länger. Das $b fängt von vorn an.';
+  }
+
+  @override
+  String get handgriff_blinken_falsch =>
+      'Das sieht nur ähnlich aus. Vergleiche Punkt für Punkt.';
+
+  @override
+  String get handgriff_blinken_tipp_kurz => 'Alle zählen bis eins. Kurz.';
+
+  @override
+  String get handgriff_blinken_tipp_lang => 'Alle zählen bis drei. Lang.';
+
+  @override
+  String get handgriff_blinken_ansage =>
+      'Der Kai bei Nacht. Halten macht alle Lampen an.';
+
+  @override
+  String get handgriff_knoten_hilfe =>
+      'Zieh das leuchtende Ende die Punkte entlang.';
+
+  @override
+  String get handgriff_knoten_hilfe_kreuzung =>
+      'Tippe eine Kreuzung an: Mal liegt das dünne Tau oben, mal unten. Dann zieh fest.';
+
+  @override
+  String get handgriff_knoten_hilfe_ziehen =>
+      'Zieh immer dann, wenn das lange Tau durchhängt.';
+
+  @override
+  String get handgriff_knoten_ziehen => 'Festziehen';
+
+  @override
+  String get handgriff_knoten_warte =>
+      'Jetzt zieht das Meer. Warte, bis das Tau durchhängt.';
+
+  @override
+  String get handgriff_knoten_tipp =>
+      'Diese Kreuzung lag falsch herum. Jetzt stimmt sie.';
+
+  @override
+  String get handgriff_knoten_stimmt =>
+      'Der Knoten stimmt. Zieh fest, wenn das Tau durchhängt.';
+
+  @override
+  String handgriff_knoten_ansage(int nr, String lage) {
+    String _temp0 = intl.Intl.selectLogic(lage, {
+      'unten': 'unten',
+      'other': 'oben',
+    });
+    return 'Kreuzung $nr: Das dünne Tau liegt $_temp0.';
+  }
+
+  @override
+  String get buero_titel => 'Dein Büro';
+
+  @override
+  String get buero_unter =>
+      'Richte die Detektei ein, wie sie dir gefällt. Jeder gelöste Fall bringt Sterne für Möbel, Andenken und Besuch.';
+
+  @override
+  String get buero_marke => 'Zuhause';
+
+  @override
+  String get buero_ab => 'Offen nach dem ersten Kapitel der langen Geschichte';
+
+  @override
+  String get buero_eintreten => 'Hineingehen';
+
+  @override
+  String get buero_verlassen => 'Büro verlassen';
+
+  @override
+  String get buero_laedt => 'Marlies schließt auf …';
+
+  @override
+  String get buero_einrichten => 'Einrichten';
+
+  @override
+  String get buero_fertig => 'Fertig';
+
+  @override
+  String buero_sterne(int n) {
+    return '$n Sterne übrig';
+  }
+
+  @override
+  String get buero_ansehen => 'Ansehen';
+
+  @override
+  String get buero_hinsetzen => 'Hinsetzen';
+
+  @override
+  String get buero_aufstehen => 'Aufstehen';
+
+  @override
+  String get buero_abheben => 'Abheben';
+
+  @override
+  String get buero_oeffnen => 'Öffnen';
+
+  @override
+  String get buero_lauschen => 'Einschalten';
+
+  @override
+  String get buero_blaettern => 'Blättern';
+
+  @override
+  String get buero_auflegen => 'Musik auflegen';
+
+  @override
+  String get buero_hinausgehen => 'Hinausgehen';
+
+  @override
+  String get buero_spielen => 'Anspielen';
+
+  @override
+  String get buero_zeichnen => 'Zeichnen';
+
+  @override
+  String get buero_hindurchsehen => 'Hindurchsehen';
+
+  @override
+  String get buero_zu_tagesfall => 'Fall des Tages';
+
+  @override
+  String get buero_zu_geschichte => 'Alle Fälle';
+
+  @override
+  String get buero_zu_radio => 'Nachtradio';
+
+  @override
+  String get buero_zu_kartei => 'Personenkartei';
+
+  @override
+  String get buero_zu_akte => 'Akte aufschlagen';
+
+  @override
+  String get buero_zu_asservate => 'Asservatenkammer';
+
+  @override
+  String get buero_zu_wege => 'Weggabelungen';
+
+  @override
+  String get buero_zu_profil => 'Dein Ausweis';
+
+  @override
+  String get buero_zu_post => 'Zustellungen';
+
+  @override
+  String get buero_zu_abzeichen => 'Abzeichen';
+
+  @override
+  String get buero_zu_gemeinsam => 'Gemeinsam ermitteln';
+
+  @override
+  String get buero_zu_sammlung => 'Sammlung';
+
+  @override
+  String get buero_zu_ablage => 'Ablage sortieren';
+
+  @override
+  String get buero_zu_puppenhaus => 'Puppenhaus';
+
+  @override
+  String get buero_zu_altstadt => 'In die Altstadt';
+
+  @override
+  String get buero_zu_beschattung => 'Jemanden beschatten';
+
+  @override
+  String get buero_zu_einsatz => 'Nachteinsatz';
+
+  @override
+  String buero_weiter_mit(String titel) {
+    return 'Weiter mit $titel';
+  }
+
+  @override
+  String get buero_alles_geloest =>
+      'Kein offener Fall. Der Schreibtisch ist leer, und das ist ein seltsames Gefühl.';
+
+  @override
+  String get buero_telefon_klingelt => 'Das Telefon klingelt.';
+
+  @override
+  String buero_es_klopft(String wer) {
+    return 'Es klopft. $wer ist da.';
+  }
+
+  @override
+  String get buero_gruppe_andenken => 'Andenken';
+
+  @override
+  String get buero_gruppe_sitzen => 'Sitzen';
+
+  @override
+  String get buero_gruppe_tische => 'Tische';
+
+  @override
+  String get buero_gruppe_schraenke => 'Schränke';
+
+  @override
+  String get buero_gruppe_licht => 'Licht';
+
+  @override
+  String get buero_gruppe_gruen => 'Pflanzen';
+
+  @override
+  String get buero_gruppe_boden => 'Teppiche';
+
+  @override
+  String get buero_gruppe_klang => 'Klang';
+
+  @override
+  String get buero_gruppe_kurios => 'Kurioses';
+
+  @override
+  String get buero_gruppe_hof => 'Hof';
+
+  @override
+  String get buero_gruppe_haus => 'Lager';
+
+  @override
+  String get buero_gruppe_farbe => 'Wände und Böden';
+
+  @override
+  String get buero_einwand_boden => 'Hier ist kein Boden.';
+
+  @override
+  String get buero_einwand_besetzt => 'Hier steht schon etwas.';
+
+  @override
+  String get buero_einwand_draussen => 'Das gehört in den Hof.';
+
+  @override
+  String get buero_einwand_drinnen => 'Das gehört ins Haus.';
+
+  @override
+  String get buero_einwand_tuer => 'Vor der Tür muss es frei bleiben.';
+
+  @override
+  String get buero_einwand_weg => 'So käme niemand mehr vorbei.';
+
+  @override
+  String get buero_fest => 'Das ist eingebaut und bleibt hier.';
+
+  @override
+  String get buero_farbe => 'Farbe';
+
+  @override
+  String get buero_zurueckgeben => 'Zurückgeben';
+
+  @override
+  String get buero_ins_lager => 'Ins Lager';
+
+  @override
+  String buero_kostet(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Sterne',
+      one: '1 Stern',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get buero_umsonst => 'geschenkt';
+
+  @override
+  String get buero_steht_schon => 'steht schon';
+
+  @override
+  String buero_zu_teuer(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Dafür fehlen noch $n Sterne.',
+      one: 'Dafür fehlt noch ein Stern.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String buero_nach_kapitel(String titel) {
+    return 'Kommt nach $titel';
+  }
+
+  @override
+  String get buero_lager_leer =>
+      'Das Lager ist leer. Hierher kommt, was du aus dem Haus wegräumst.';
+
+  @override
+  String get buero_zuruecksetzen => 'Alles wie am ersten Tag';
+
+  @override
+  String get buero_zuruecksetzen_frage =>
+      'Alles wieder so hinstellen wie am ersten Tag? Deine Sterne bekommst du zurück.';
+
+  @override
+  String get buero_hilfe_tippen =>
+      'Möbel antippen, dann ziehen. Neues aus der Schublade ins Zimmer ziehen oder antippen.';
+
+  @override
+  String get buero_hilfe_tasten =>
+      'Klicke auf ein Möbel und ziehe es an seinen neuen Platz. Neues ziehst du aus der Schublade ins Zimmer.';
+
+  @override
+  String get buero_woher =>
+      'Sterne gibt es überall: für Kapitel, Nachteinsätze, Beschattungen, das Puppenhaus, den Fall des Tages, das Gericht und Gefallen in der Altstadt.';
+
+  @override
+  String get buero_wuensche => 'Wünsche';
+
+  @override
+  String get buero_wunsch_erfuellt => 'Wunsch erfüllt';
+
+  @override
+  String buero_wunsch_lohn(int n) {
+    return '$n Sterne dazu';
+  }
+
+  @override
+  String get buero_gaestebuch => 'Gästebuch';
+
+  @override
+  String get buero_gaestebuch_leer =>
+      'Noch war niemand da. Nach jedem gelösten Fall kommt früher oder später Besuch.';
+
+  @override
+  String get buero_gaestebuch_vorn =>
+      'Wer hier war, steht drin. Wer fehlt, kommt noch.';
+
+  @override
+  String get buero_blatt_zurueck => 'Zurückblättern';
+
+  @override
+  String get buero_blatt_vor => 'Weiterblättern';
+
+  @override
+  String buero_will_reden(String wer) {
+    return '$wer möchte dir etwas sagen.';
+  }
+
+  @override
+  String buero_stand(int besuche, int moebel) {
+    String _temp0 = intl.Intl.pluralLogic(
+      besuche,
+      locale: localeName,
+      other: '$besuche Besuche',
+      one: 'Ein Besuch',
+      zero: 'Noch kein Besuch',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      moebel,
+      locale: localeName,
+      other: '$moebel eigene Möbel',
+      one: 'ein eigenes Möbel',
+      zero: 'keine eigenen Möbel',
+    );
+    return '$_temp0, $_temp1';
+  }
+
+  @override
+  String get buero_gesperrt =>
+      'Öffnet, wenn der verschlossene Schrank offen ist: erstes Kapitel der Geschichte.';
+
+  @override
+  String get buero_wand => 'Wandfarbe';
+
+  @override
+  String buero_boden_in(String raum) {
+    return 'Boden: $raum';
+  }
+
+  @override
+  String get buero_wand_gruen => 'Tannengrün';
+
+  @override
+  String get buero_wand_nachtblau => 'Nachtblau';
+
+  @override
+  String get buero_wand_kirschrot => 'Kirschrot';
+
+  @override
+  String get buero_wand_senf => 'Senfgelb';
+
+  @override
+  String get buero_wand_petrol => 'Petrol';
+
+  @override
+  String get buero_wand_altrosa => 'Altrosa';
+
+  @override
+  String get buero_wand_grau => 'Grau';
+
+  @override
+  String get buero_wand_hell => 'Sandhell';
+
+  @override
+  String get buero_boden_parquet => 'Parkett';
+
+  @override
+  String get buero_boden_planks => 'Dielen';
+
+  @override
+  String get buero_boden_carpet => 'Teppichboden';
+
+  @override
+  String get buero_boden_checker => 'Schachbrett';
+
+  @override
+  String get buero_boden_tiles => 'Fliesen';
+
+  @override
+  String get buero_boden_linoleum => 'Linoleum';
+
+  @override
+  String get buero_boden_stone => 'Stein';
+
+  @override
+  String get buero_boden_gravel => 'Kies';
+
+  @override
+  String get buero_boden_grass => 'Gras';
+
+  @override
+  String get buero_boden_gasse => 'Kopfstein';
+
+  @override
+  String get buero_boden_snow => 'Schnee';
 }

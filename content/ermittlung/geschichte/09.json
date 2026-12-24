@@ -4798,7 +4798,10 @@
     ],
     "nothnagel": "am_christbaum",
     "wenk": "an_den_briefkaesten",
-    "brenner": "vor_der_pforte"
+    "brenner": [
+     22.5,
+     15.5
+    ]
    }
   },
   {

@@ -956,6 +956,7 @@ class _Plan {
   /// Kai mit Kränen und Frachter hinter der Karte, Speicher im Norden und am
   /// Fleet; im Becken davor liegt nur, was niedrig ist.
   void _hafen(Rng rng) {
+    if (hafen!.offen) return _strom(rng);
     final f = hafen!, r = reichweite, ost = f.kaiOst, sued = f.kaiSued;
     _flaeche('platten', Hafen.fleetOst, -2, ost - 1, -1);
     _flaeche('platten', Hafen.fleetOst, h, ost - 1, sued - 1);
@@ -1009,6 +1010,25 @@ class _Plan {
       if (boden[t] == 'becken' || t.y > -2 && t.x > -2 || t.y < -7 || t.y == -5 || t.x < Hafen.fleetOst && t.y > Hafen.fleetNord - 2) continue;
       if (rng.chance(0.07)) setze('ladung', t.x, t.y, rng, groesse: 0.9 + rng.nextDouble() * 0.2);
     }
+  }
+
+  /// Mitten auf dem Strom: hinten am anderen Ufer eine Zeile Speicher mit Licht, sonst nur Tonnen und ein Schlepper.
+  void _strom(Rng rng) {
+    final f = hafen!.flotte;
+    final x0 = f.left.floor(), y0 = f.top.floor(), x1 = f.right.ceil(), y1 = f.bottom.ceil();
+    const breiten = [6, 5, 7, 5, 6, 7];
+    for (var x = x0 - 8, i = 0; x < x1 - 2; i++) {
+      final b = breiten[i % 6];
+      setze('speicher', x, y0 - 10, rng, farbe: 's$b');
+      x += b;
+    }
+    for (final (x, y) in [(x0 - 4, y0 - 2), (x1 + 3, y0 + 3), (x1 + 6, y1 - 1), (x0 + 5, y1 + 6), (x0 - 7, y1 - 3)]) {
+      setze('boje', x, y, rng, rand: 1);
+    }
+    for (final (x, y) in [(x0 + 1, y0 - 4), (x0 + 3, y0 - 4), (x1 + 3, y0 - 3)]) {
+      setze('dalben', x, y, rng, rand: 1);
+    }
+    setze('schlepper', x0 + 9, y1 + 5, rng, rand: 1);
   }
 
   /// Bäume und Schilf am Ufer, auf dem Wasser Seerosen, Schwäne, Bojen und Jollen.

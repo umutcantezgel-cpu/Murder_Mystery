@@ -137,8 +137,17 @@ enum HandgriffArt {
   /// Einen Schleifstein treten und eine Schere daran stumpf machen.
   schleifen,
 
+  /// An einer alten Telefonvermittlung hineinhorchen, verbinden und kurbeln.
+  vermittlung,
+
   /// Weichen stellen und Büchsen durch eine alte Rohrpost schicken.
-  rohrpost;
+  rohrpost,
+
+  /// Einem Schiff mit Lampen etwas zublinken und lesen, was es antwortet.
+  blinken,
+
+  /// Zwei Taue verbinden: das Ende führen und an jeder Kreuzung drüber oder drunter wählen.
+  knoten;
 
   static HandgriffArt? von(Object? wort) {
     for (final a in values) {

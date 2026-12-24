@@ -1,0 +1,50 @@
+# Was in der Detektei schon steht (Kennungen aus content/ermittlung/orte/detektei/raeume.json).
+# kennung | tut | merkmale | Text // Text
+# farben=<Reihe aus moebel.txt>: lässt sich umfärben. fest: bleibt, wo es ist. klang=<Geräusch>, wenn man es benutzt. tut: wohin es führt (lib/buero/taten.dart).
+kachelofen | - | fest | Er wärmt genau eine Seite. Marlies weiß, welche, und sitzt dort. // It warms exactly one side. Marlies knows which one, and that is where she sits.
+aktenschrank | kartei | klang=schublade | Zu jedem Menschen eine Karte. Darauf steht, was er gesagt hat, und nicht, was andere über ihn sagen. // One card for every person. It holds what they said, not what others say about them.
+vales_schrank | geschichte | klang=tuer | Früher war er versiegelt. Heute hängen darin alle Fälle, einer neben dem anderen. // It used to be sealed. Today every case hangs inside it, side by side.
+radio | radio | klang=schalter | Um Mitternacht meldet sich das Nachtradio. Man muss nur still genug sein. // At midnight the night radio comes on. You only have to be quiet enough.
+buecherregal | sammlung | klang=blatt | Zwischen den Lexika stecken die Karten, die du gesammelt hast. // The cards you have collected are tucked in between the encyclopedias.
+standuhr | - | klang=ticken | Sie geht vier Minuten vor. Marlies hat sich vor sechzig Jahren daran gewöhnt und möchte jetzt nicht umlernen. // It is four minutes fast. Marlies got used to it sixty years ago and does not want to relearn now.
+dein_schreibtisch | weiter | klang=blatt | Obenauf liegt der Fall, bei dem du gerade bist. // The case you are working on is on top.
+dein_stuhl | sitzen | farben=polster | Er dreht sich eine halbe Umdrehung und bleibt dann hängen. Zum Nachdenken reicht das. // It turns half a turn and then gets stuck. For thinking, that is enough.
+marlies_schreibtisch | - | klang=zettel | Zettel, Zettel, Zettel. Auf dem obersten steht: „Zettel sortieren.“ // Notes, notes, notes. The top one says: “Sort notes.”
+sessel_buero | sitzen | farben=polster | Gleich neben dem Ofen. Wer hier sitzt, schläft ein und nennt es Nachdenken. // Right by the stove. Whoever sits here falls asleep and calls it thinking.
+sofa_buero | sitzen | farben=polster | Grün, alt und gerecht: Es ist für alle gleich unbequem. // Green, old and fair: it is equally uncomfortable for everyone.
+gummibaum | - | - | Er war hier vor allen anderen. Bei Besprechungen hat er zwei Stimmen. // It was here before everybody else. In meetings it has two votes.
+teppich_1 | - | farben=teppich | Unter diesem Teppich liegt nichts. Drei Leute haben nachgesehen. // There is nothing under this rug. Three people have checked.
+garderobe | profil | klang=regung_stoff | Dein Mantel, dein Hut, dein Ausweis. // Your coat, your hat, your badge.
+empfang | tagesfall | klang=telefon | Einmal am Tag ruft jemand an, der sofort Hilfe braucht. // Once a day somebody calls who needs help right away.
+wartebank | sitzen | farben=polster | Die Bank ist hart. So überlegt man vorher, ob es wichtig ist. // The bench is hard. That way people think first about whether it matters.
+farn | - | - | Er hört den Wartenden zu. Seither weiß er mehr als die Zeitung. // It listens to people waiting. By now it knows more than the newspaper.
+spuele | - | fest klang=regung_geschirr | Wer zuletzt trinkt, spült. Darum trinkt hier keiner zuletzt. // Whoever drinks last washes up. That is why nobody here ever drinks last.
+herd | - | fest klang=streichholz | Zwei Platten gehen. Auf der dritten steht seit Jahren eine Schüssel mit Knöpfen. // Two rings work. A bowl of buttons has been standing on the third for years.
+tassenregal | - | klang=regung_geschirr | Siebzehn Tassen, keine passt zur anderen. Jede weiß, wem sie gehört. // Seventeen cups, no two alike. Each one knows whose it is.
+kuehlschrank | - | klang=zettel | „Der Pudding gehört Can.“ Darunter, in anderer Schrift: „Gehörte.“ // “The pudding belongs to Can.” Below, in different handwriting: “Belonged.”
+kuechentisch | gemeinsam | klang=regung_stuhl | Hier wird zusammen ermittelt. Vier passen an den Tisch, wenn einer die Beine einzieht. // This is where cases are solved together. Four fit around the table if one of them tucks in their legs.
+kuechenstuhl_1 | sitzen | farben=polster | Der Stuhl mit der besten Sicht auf die Kekse. // The chair with the best view of the biscuits.
+kuechenstuhl_2 | sitzen | farben=polster | Er kippelt. Unter dem Bein liegt ein gefalteter Zettel: „Danke.“ // It wobbles. Under the leg there is a folded note: “Thank you.”
+briefkaesten | post | fest klang=zettel | Messing, sechs Fächer. Manche Post war siebzig Jahre unterwegs und braucht noch jemanden, der sie austrägt. // Brass, six boxes. Some of the mail has been under way for seventy years and still needs someone to deliver it.
+bueste | abzeichen | fest | Vales Büste. Wer ihr über die Nase streicht, hat Glück. Die Abzeichen hängen darunter. // The bust of Vale. Rub her nose and you will be lucky. The badges hang below.
+fahrstuhl | - | fest klang=riegel | Außer Betrieb seit 1974. Kubin nennt es eine Pause. // Out of order since 1974. Kubin calls it a break.
+regal_1891 | akte:ravensmoor | klang=blatt | Ravensmoor, 1891. Das Papier knistert, als wäre noch Nebel darin. // Ravensmoor, 1891. The paper rustles as if there were still fog in it.
+regal_1927 | akte:siegel | klang=blatt | Das Tal des Mondes, 1927. Zwischen den Seiten liegt Sand. // The Valley of the Moon, 1927. There is sand between the pages.
+regal_1931 | akte:nachtexpress | klang=blatt | Der Nachtexpress, 1931. Jede Seite trägt einen Stempel. // The Night Express, 1931. Every page is stamped.
+regal_1961 | akte:sendeschluss | klang=blatt | Sendeschluss, 1961. Obenauf liegt ein Programmheft. // Closedown, 1961. A programme guide lies on top.
+regal_1986 | akte:blue_palm | klang=blatt | Blue Palm, 1986. Die Akte riecht nach Sonnenmilch. // Blue Palm, 1986. The file smells of sun cream.
+lesetisch | wege | klang=blatt | Hier liegt, wie es auch hätte kommen können: jede Entscheidung und ihre andere Seite. // This is where it says how things might have gone: every decision and its other side.
+lesesessel | sitzen | farben=polster | Wer hier liest, liest zu Ende. // Whoever reads here reads to the end.
+leselampe | licht | - | Sie leuchtet genau eine Seite weit. // It shines exactly one page far.
+tonbandgeraet | platten | klang=bandtaste | Alle Musik, die du bisher gefunden hast. // All the music you have found so far.
+heizkessel | - | fest | Er seufzt, wenn es draußen kälter wird. Also seit September. // It sighs when it gets colder outside. Since September, that is.
+kisten_1 | - | klang=rasten | „Verschiedenes.“ // “Miscellaneous.”
+kisten_2 | - | klang=rasten | „Verschiedenes, wichtig.“ // “Miscellaneous, important.”
+seekiste | asservate | klang=schlossauf | Alles, was bei den Fällen übrig blieb und niemand abgeholt hat. // Everything that was left over from the cases and never collected.
+kastanie | - | fest | Im Herbst wirft sie nach Kubin. Sie trifft oft. // In autumn it throws things at Kubin. It often hits.
+laterne | licht | fest | Sie geht an, wenn jemand spät nach Hause kommt. // It comes on when somebody gets home late.
+hofbank | sitzen | - | Eingeritzt ist ein Herz und darin zweimal derselbe Buchstabe. // Someone carved a heart with the same letter in it twice.
+regentonne | - | fest | Voll bis zum Rand. Walter gießt damit und nennt es „die gute Leitung“. // Full to the brim. Walter waters the plants from it and calls it “the good tap”.
+altpapier | - | fest klang=zettel | Nichts davon wird abgeholt, bevor Marlies es gelesen hat. // None of it is collected before Marlies has read it.
+hoftor | hinaus | fest klang=tuer | Dahinter liegt die Altstadt. Am Tor klebt ein Zettel: „Bitte leise schließen.“ // Beyond it lies the old town. There is a note on the gate: “Please close quietly.”
+busch_hof | - | fest | Ein Busch. Verdächtig ist nur, dass er immer da ist. // A bush. The only suspicious thing is that it is always there.

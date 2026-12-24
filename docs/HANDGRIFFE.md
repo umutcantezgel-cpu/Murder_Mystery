@@ -144,10 +144,42 @@ Knopf, der dazu einlädt, erschreckt ihn: ein Schritt zurück, und die Weile beg
 | `weile` | Sekunden je Moment, sonst 5.5 |
 | `schreck` | Satz, wenn er zurückgeht |
 | `bild` | `bank`: statt des Falken ein Mann auf einer Bank unter dem Ahorn, nachts vor einem erleuchteten Fenster, hinter dem versteigert wird. Er rückt mit jeder Weile näher, am Ende dreht er sich um und redet. Beim dritten Moment kommt ein Igel aus dem Laub, beim fünften steht eine Papprolle zwischen den beiden; die Texte sollten dazu passen |
+| `bild` | `sessel`: Statt des Falken sitzt Hedda am Fenster (`lib/handgriffe/bild/sessel.dart`). Sie dreht sich mit jeder ruhigen Weile weiter herein und hält einem am Ende einen Streifen hin. `reling`: Arne steht an Deck der „Esperanza“ und liest (`lib/handgriffe/bild/reling.dart`), am Ende antwortet er mit der Lampe |
 | `bild` | `pudding`: Statt des Falken wackelt ein Pudding in einer Schüssel aus Kristall (`lib/handgriffe/bild/pudding.dart`), dahinter steht der Schatten der Köchin. Je länger man ihn in Ruhe lässt, desto stiller wird er, und zuletzt rollt die Kirsche von selbst auf den Löffel |
-| `bild` | `sessel`: Statt des Falken sitzt Hedda am Fenster (`lib/handgriffe/bild/sessel.dart`). Sie dreht sich mit jeder ruhigen Weile weiter herein und hält einem am Ende einen Streifen hin |
 
 Im Drehbuch: `+moment wespe klang=szene_wespe` (der Klang ist freiwillig), `# Wegwedeln`, darunter, was geschieht.
+
+## `blinken`: einem Schiff etwas zublinken
+
+Achtundzwanzig Kinder stehen nachts am Kai, jedes mit einer Lampe. Solange man irgendwo
+hält (Finger, Maus, Leertaste, A), sind alle an: kurz für einen Punkt, ab knapp einer
+halben Sekunde ein Strich. Ein falsches Licht beginnt den Buchstaben neu. Dann blinkt das
+Schiff, die Zeichen schreiben sich von selbst auf, und man sucht den Buchstaben unter zwölf
+ähnlichen. Wer Bewegung abgeschaltet hat, einen Vorleser nutzt oder sich dreimal vertut,
+bekommt zwei Knöpfe für kurz und lang.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `titel`, `auftrag`, `hilfen` | wie oben |
+| `schritte` | je Schritt `sende` oder `lies`: ein Wort aus Großbuchstaben, höchstens sechs; `text`: was danach geschieht |
+
+Im Drehbuch: `+sende` oder `+lies`, `# POST`, Text.
+
+## `knoten`: zwei Taue verbinden
+
+Ein Schotstek. Erst zieht man das dünne Ende die Punkte entlang, dann tippt man jede der
+sieben Kreuzungen an, bis sie richtig liegt (drüber oder drunter), dann zieht man fest, und
+zwar immer, wenn die Welle das lange Tau durchhängen lässt. Das Spiegelbild des Knotens
+hält auch. Der Merkspruch steht darunter und reicht als Anleitung.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `titel`, `auftrag`, `hilfen` | wie oben |
+| `spruch` | drei Zeilen: von unten durch die Bucht, hinten um beide Teile, unter sich selbst |
+| `fehler` | `id` (`teich`, `baeume`, `selbst`) und `text`: was man hört, wenn dieser Teil nicht stimmt |
+| `zuege` | wie oft man festzieht, sonst 3 |
+
+Im Drehbuch: `+spruch` mit drei Zeilen `- `, dazu `+fehler teich`, `+fehler baeume`, `+fehler selbst`.
 
 ## `rohrpost`: Weichen stellen, bevor es losgeht
 
@@ -555,6 +587,20 @@ zählt die nächste Gruppe mit, und der Zeiger rückt vor. Danebengeklopft fäll
 | `titel`, `auftrag`, `ende`, `id`, `hilfen` | wie oben |
 | `von` | bei welcher Zahl es losgeht; sie sinkt mit jedem richtigen Schlag um eins |
 | `zaehler` | je Gruppe `bild` (`tuer`, `fenster` oder `lautsprecher`), `zahl` (was sie am Anfang ruft), `text` (wenn sie mitzählt) und `raus` (wenn sie herausfällt) |
+
+## `vermittlung`: eine alte Telefonvermittlung
+
+Ein Klappenschrank aus Nussbaum und Messing. Oben blinken Lämpchen: Antippen heißt hineinhorchen, dann hört man,
+wer dran ist und wohin er will. Die Schnur zieht man nach unten in den richtigen Anschluss (oder tippt erst oben,
+dann unten). Zwei blinken gleichzeitig; ist einer versorgt, kommt der nächste. Mit `kurbel` ruft man zum Schluss
+selbst an und dreht die Kurbel dreimal herum.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `titel`, `auftrag`, `ende`, `id`, `hilfen` | wie oben |
+| `leitungen` | je `id`, `name` (Schild), `ruf` (was man hört), `nach` (Anschluss; ohne: wartet, sobald jemand zugehört hat), `gut` |
+| `anschluesse` | je `id`, `name` (leer: kein Schild), `falsch` (was dort ein falscher Anrufer auslöst) |
+| `kurbel` | was jemand sagt, bevor man kurbelt; ohne gibt es keine Kurbel |
 
 ## `schleifen`: eine Schere stumpf machen
 

@@ -570,7 +570,7 @@ Er nimmt ihn mit beiden Händen. „Mama“, sagt er. „Ich muss dir etwas sage
 = “He shakes everybody’s hand twice,” you say.
 „Das hat er von mir“, sagt sie. „Einmal zur Begrüßung.“ Es knackt. Die Leitung ist wieder tot. Dale sagt leise: „Einmal zur Sicherheit.“
 = “He gets that from me,” she says. “Once to say hello.” There is a click. The line is dead again. Dale says softly: “Once to be on the safe side.”
-+personen dale=im_foyer
++personen dale=1.5/12.5
 
 @gespraech dale wenn=ereignis:e_aufgelegt
 Dale sitzt in der Rezeption auf dem Sofa. Die Badekappe hat er sich auf das Knie gelegt.

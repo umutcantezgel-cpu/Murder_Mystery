@@ -712,11 +712,6 @@ $ handgriff: "vermittlung"
 = “I live at the foot of the slope and I can see your rope. There’s been an owl sitting on it for an hour. Is that in order?”
 ! „Eulen wiegen wir nicht“, sagt Enzo in der Bergstation. „Die dürfen so.“
 = “We don’t weigh owls,” says Enzo in the top station. “They’re free to go as they are.”
-+anschluss foyer
-# Foyer
-= Foyer
-Im Foyer sehen sich hundert Leute an. Gemeint ist keiner von ihnen.
-= In the foyer a hundred people look at each other. None of them is the one.
 +anschluss studio
 # Studio
 = Studio
@@ -727,6 +722,11 @@ Im Foyer sehen sich hundert Leute an. Gemeint ist keiner von ihnen.
 = Top station
 „Hier ist nur die Waage“, sagt Enzo. „Wen suchen Sie denn?“
 = “There’s only the scales here,” says Enzo. “Who are you looking for?”
++anschluss foyer
+# Foyer
+= Foyer
+Im Foyer sehen sich hundert Leute an. Gemeint ist keiner von ihnen.
+= In the foyer a hundred people look at each other. None of them is the one.
 ? Tippe auf ein Lämpchen, das blinkt. Dann hörst du, wer dran ist.
 = Tap a lamp that is blinking. Then you can hear who it is.
 ? Jutta gehört auf Sendung, also ins Studio. Das Seil läuft oben in der Bergstation.
@@ -1836,22 +1836,22 @@ Hier ist niemand dran. Das ist deine eigene Schnur.
 = There is nobody on this one. It is your own cord.
 ! Der Stecker passt. Als hätte jemand diese Buchse all die Jahre sauber gehalten.
 = The plug fits. As if somebody had kept this socket clean all these years.
-+anschluss foyer
-# Foyer
-= Foyer
-Im Foyer sehen hundert Leute auf. Sie ist nicht dabei.
-= In the foyer a hundred people look up. She isn’t among them.
 +anschluss studio
 # Studio
 = Studio
 Im Studio klingelt es vor einem leeren Stuhl.
 = In the studio it rings in front of an empty chair.
++anschluss gondel
++anschluss foyer
+# Foyer
+= Foyer
+Im Foyer sehen hundert Leute auf. Sie ist nicht dabei.
+= In the foyer a hundred people look up. She isn’t among them.
 +anschluss berg
 # Bergstation
 = Top station
 „Bei mir ist sie nicht“, sagt Enzo. „Sie ist dazwischen.“
 = “She isn’t with me,” says Enzo. “She’s in between.”
-+anschluss gondel
 +kurbel
 Jetzt dreh die Kurbel. Dreimal herum, und nicht aufhören.
 = Now turn the crank. Three times round, and don’t stop.

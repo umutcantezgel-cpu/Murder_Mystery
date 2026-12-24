@@ -15,5 +15,12 @@
   ],
   "wetter": "rain",
   "kulisse": "kleingarten",
-  "geruechte": "geruechte.json"
+  "geruechte": "geruechte.json",
+  "opfer": {
+    "lage": "sitzt",
+    "x": 26.5,
+    "y": 13.5,
+    "decke": "#7f9a63",
+    "muster": "gaensebluemchen"
+  }
 }

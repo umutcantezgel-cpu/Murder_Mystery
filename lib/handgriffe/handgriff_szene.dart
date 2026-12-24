@@ -8,6 +8,7 @@ import 'aufschneiden.dart';
 import 'befragen.dart';
 import 'blicke.dart';
 import 'blindekuh.dart';
+import 'blinken.dart';
 import 'brief.dart';
 import 'daneben.dart';
 import 'dietrich.dart';
@@ -20,6 +21,7 @@ import 'gluehbirnen.dart';
 import 'handgriff.dart';
 import 'klavier.dart';
 import 'klopfen.dart';
+import 'knoten.dart';
 import 'lampen.dart';
 import 'locken.dart';
 import 'magnet.dart';
@@ -39,6 +41,7 @@ import 'tathergang.dart';
 import 'tischordnung.dart';
 import 'tonband.dart';
 import 'tresor.dart';
+import 'vermittlung.dart';
 import 'vorleser.dart';
 import 'wand.dart';
 import 'wenden.dart';
@@ -70,7 +73,8 @@ class HandgriffSzene extends StatelessWidget {
   /// Ein früher gemeldeter Zwischenstand, mit dem es weitergeht, und wohin ein
   /// neuer kommt. Das kennen die Aufgaben an der Pinnwand,
   /// das Zahlenschloss, die Scheibe, die Tischordnung, die Karten, das Locken, die Lampen, das Klopfen, die Sterne,
-  /// der Magnet, die Blicke, die Gebote, das Fernrohr, das Vorbeisehen, die Blinde Kuh und die Rohrpost.
+  /// der Magnet, die Blicke, die Gebote, das Fernrohr, das Vorbeisehen, die Blinde Kuh, die Rohrpost, das Blinken
+  /// und der Knoten.
   final Object? stand;
   final ValueChanged<Object>? onStand;
 
@@ -126,9 +130,12 @@ class HandgriffSzene extends StatelessWidget {
         HandgriffArt.aufschneiden => Aufschneiden(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.gluehbirnen => Gluehbirnen(szene: szene, wer: wer, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.schleifen => Schleifstein(szene: szene, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.vermittlung => Vermittlung(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.takt => TaktGeben(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.wunderkerzen => Wunderkerzen(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.blindekuh => BlindeKuh(szene: szene, onFertig: onFertig, onZurueck: zurueck, leute: leute, vorher: stand, onStand: onStand),
+        HandgriffArt.blinken => Blinken(szene: szene, onFertig: onFertig, onZurueck: zurueck, vorher: stand, onStand: onStand),
+        HandgriffArt.knoten => Knoten(szene: szene, onFertig: onFertig, onZurueck: zurueck, vorher: stand, onStand: onStand),
         HandgriffArt.rohrpost => Rohrpost(szene: szene, onFertig: onFertig, onZurueck: zurueck, vorher: stand, onStand: onStand),
         _ => Nahaufnahme(szene: szene, onFertig: onFertig, onZurueck: zurueck),
       },

@@ -61,8 +61,8 @@
    12.5
   ],
   "doctor": [
-   19.5,
-   9.5
+   20.5,
+   10.5
   ],
   "countess": [
    26.5,
@@ -72,7 +72,7 @@
   "secretary": "neben_der_schreibmaschine",
   "conductor": [
    24.5,
-   9.5
+   10.5
   ],
   "student": [
    25.5,
@@ -1944,7 +1944,7 @@
     ],
     "watchmaker": [
      19.5,
-     9.5
+     11.5
     ],
     "conductor": [
      20.5,
@@ -1952,7 +1952,7 @@
     ],
     "secretary": [
      14.5,
-     11.5
+     10.5
     ]
    }
   },
@@ -1989,7 +1989,7 @@
     "conductor": "am_speisetisch",
     "secretary": [
      14.5,
-     11.5
+     10.5
     ],
     "doctor": [
      20.5,
@@ -2068,10 +2068,10 @@
     ],
     "countess": [
      23.5,
-     9.5
+     10.5
     ],
     "waiter": [
-     26.5,
+     27.5,
      9.5
     ],
     "student": [
@@ -2083,8 +2083,8 @@
      11.5
     ],
     "conductor": [
-     22.5,
-     9.5
+     23.5,
+     11.5
     ],
     "secretary": "neben_der_schreibmaschine"
    }

@@ -12874,5 +12874,721 @@
    "laut": 0.9,
    "halt": 13200
   }
+ ],
+ "geschichte_24": [
+  {
+   "de": "In der Straßenbahn, in Mathe und unter der Dusche.",
+   "en": "On the tram, in maths and in the shower.",
+   "klang": "szene_tram",
+   "laut": 0.6,
+   "halt": 2200
+  },
+  {
+   "de": "Es schneit.",
+   "en": "It is snowing.",
+   "klang": "szene_schneetuer",
+   "laut": 0.5,
+   "halt": 1800
+  },
+  {
+   "de": "Es dauert.",
+   "en": "It takes a while.",
+   "klang": "szene_stiegehinauf",
+   "laut": 0.9,
+   "halt": 4600
+  },
+  {
+   "de": "schiebt mit dem Fuß eine Rolle hinter die anderen.",
+   "en": "Mr. Rahimi pushes a roll behind the others with his foot.",
+   "klang": "szene_kastenrollt",
+   "laut": 0.6,
+   "halt": 2200
+  },
+  {
+   "de": "Es macht siebenundzwanzigmal Klapp.",
+   "en": "Twenty-seven times the flap goes clack.",
+   "klang": "szene_siebenundzwanzig",
+   "laut": 1,
+   "halt": 8500
+  },
+  {
+   "de": "Er braucht zwei Anläufe.",
+   "en": "It takes him two attempts.",
+   "klang": "szene_uhrraeuspert",
+   "laut": 0.7,
+   "halt": 1700
+  },
+  {
+   "de": "Dann macht er die Finger auf.",
+   "en": "Then he opens his fingers.",
+   "klang": "szene_klappeinmal",
+   "laut": 1,
+   "halt": 4300
+  },
+  {
+   "de": "Um zehn löscht Herr Rahimi die Lampen im Speicher.",
+   "en": "At ten Mr. Rahimi puts out the lamps in the loft.",
+   "klang": "szene_lichtaus",
+   "laut": 0.7,
+   "halt": 1300
+  },
+  {
+   "de": "Und ein Sägewerk. Das ist Herr Immel.“",
+   "en": "That is Mr. Immel.”",
+   "klang": "szene_saegewerk",
+   "laut": 1,
+   "halt": 6200
+  },
+  {
+   "de": "und dort ist nichts.",
+   "en": "She is holding it out in front of her at chest height, and there is nothing there.",
+   "klang": "szene_leerersack",
+   "laut": 0.9,
+   "halt": 2900
+  },
+  {
+   "de": "Dann poltert es auf der Stiege.",
+   "en": "Then there is a clatter on the stairs.",
+   "klang": "szene_stiegepoltert",
+   "laut": 1,
+   "halt": 4600
+  },
+  {
+   "de": "Es bleiben vier.",
+   "en": "It stays at four.",
+   "klang": "stille",
+   "laut": 1,
+   "halt": 1300
+  },
+  {
+   "de": "vor Rahimis Kakao.",
+   "en": "Up in the loft, seven b is sitting over Rahimi’s cocoa.",
+   "klang": "szene_indenkaffee",
+   "laut": 0.6,
+   "halt": 2200
+  },
+  {
+   "de": "Er sieht in seinen Becher.",
+   "en": "He looks into his mug.",
+   "klang": "stille",
+   "laut": 1,
+   "halt": 900
+  },
+  {
+   "de": "Man hört Stoff rascheln.",
+   "en": "There is a rustle of cloth.",
+   "klang": "szene_aermelhoch",
+   "laut": 1,
+   "halt": 2600
+  },
+  {
+   "de": "ihr rollt den Teppich aus.",
+   "en": "You and Walter unroll the carpet.",
+   "klang": "szene_kastenrollt",
+   "laut": 1,
+   "halt": 4700
+  },
+  {
+   "de": "Dann klappt er den Kragen um.",
+   "en": "Then he turns the collar inside out.",
+   "klang": "szene_uniformjacke",
+   "laut": 0.7,
+   "halt": 2200
+  },
+  {
+   "de": "Ein ganzer Berg rutscht auf den Teppich.",
+   "en": "A whole mountain slides onto the carpet.",
+   "klang": "szene_leerung",
+   "laut": 1,
+   "halt": 5000
+  },
+  {
+   "de": "hebt ihn auf und liest vor.",
+   "en": "Ms. Behn picks it up and reads it aloud.",
+   "klang": "szene_papierfalten",
+   "laut": 0.7,
+   "halt": 1600
+  },
+  {
+   "de": "und dann lacht der ganze Speicher.",
+   "en": "Then Carla laughs, and then the whole loft laughs.",
+   "klang": "szene_speicherlacht",
+   "laut": 1,
+   "halt": 5600
+  },
+  {
+   "de": "Sie zieht sogar die Handschuhe aus.",
+   "en": "She even takes off her gloves.",
+   "klang": "szene_handschuhe",
+   "laut": 0.7,
+   "halt": 1800
+  },
+  {
+   "de": "Dann nimmt Frau Tams ihre Schürze ab.",
+   "en": "Then Mrs. Tams takes off her apron.",
+   "klang": "stille",
+   "laut": 1,
+   "halt": 900
+  },
+  {
+   "de": "Bei der vierten Zeile hört sie auf zu kauen.",
+   "en": "At the fourth line she stops chewing.",
+   "klang": "stille",
+   "laut": 1,
+   "halt": 900
+  },
+  {
+   "de": "Sie stempelt.",
+   "en": "She stamps it.",
+   "klang": "szene_stempelab",
+   "laut": 0.9,
+   "halt": 1500
+  },
+  {
+   "de": "setzt sich auf einen Farbtopf.",
+   "en": "Mrs. Ohlsen sits down on a tin of paint.",
+   "klang": "szene_farbtopf",
+   "laut": 1,
+   "halt": 3000
+  },
+  {
+   "de": "und schreibt es auf die Rückseite vom Umschlag.",
+   "en": "Then she takes a pencil out of her hair and writes it on the back of the envelope.",
+   "klang": "szene_schriftkratzen",
+   "laut": 0.8,
+   "halt": 2300
+  },
+  {
+   "de": "Die Anzeigetafel klappert.",
+   "en": "The departure board clatters.",
+   "klang": "szene_tafelblaettert",
+   "laut": 0.8,
+   "halt": 2500
+  },
+  {
+   "de": "und mit dem Schnee kommen drei Leute herein.",
+   "en": "Then the door of the hall opens, and three people come in with the snow.",
+   "klang": "szene_schneetuer",
+   "laut": 0.9,
+   "halt": 2300
+  },
+  {
+   "de": "macht jemand das grüne Licht im Fenster an.",
+   "en": "Behind you, up in the greeting station, somebody switches on the green light in the window.",
+   "klang": "szene_lichtan",
+   "laut": 0.7,
+   "halt": 1200
+  },
+  {
+   "de": "Dann eine Wand.",
+   "en": "Then a wall.",
+   "klang": "szene_esperanza",
+   "laut": 0.9,
+   "halt": 8500
+  },
+  {
+   "de": "springt sofort an, als hätte sie die ganze Zeit mitgehört.",
+   "en": "The “Frieda” starts at once, as if she had been listening all along.",
+   "klang": "szene_friedaspringt",
+   "laut": 1,
+   "halt": 6400
+  },
+  {
+   "de": "zieht die Flagge auf, weiß und rot.",
+   "en": "Hein is standing at the front, hoisting the flag, white and red.",
+   "klang": "szene_flaggehoch",
+   "laut": 0.9,
+   "halt": 4600
+  },
+  {
+   "de": "dreimal so hoch wie ein Haus.",
+   "en": "And all of a sudden there is no sky any more, only a wall of iron, three times as high as a house.",
+   "klang": "szene_eisenwand",
+   "laut": 0.9,
+   "halt": 7200
+  },
+  {
+   "de": "so sanft, als wollte er niemanden wecken.",
+   "en": "Tjark brings the “Frieda” alongside, as gently as if he didn’t want to wake anybody.",
+   "klang": "szene_pontonhebt",
+   "laut": 0.6,
+   "halt": 2600
+  },
+  {
+   "de": "immer an der Wand entlang.",
+   "en": "The bucket goes up, jerk by jerk, along the wall.",
+   "klang": "szene_eimerhinauf",
+   "laut": 1,
+   "halt": 6600
+  },
+  {
+   "de": "den Deckel auf und riecht daran.",
+   "en": "Up on deck the sailor opens the lid and sniffs.",
+   "klang": "szene_deckelriecht",
+   "laut": 1,
+   "halt": 3900
+  },
+  {
+   "de": "dahin, wo eben noch achtundzwanzig Lichter waren.",
+   "en": "He is looking at the city, to where a moment ago there were twenty-eight lights.",
+   "klang": "stille",
+   "laut": 1,
+   "halt": 1200
+  },
+  {
+   "de": "Aus dem Funkgerät neben dem Steuerrad",
+   "en": "From the radio beside the wheel comes a tired, friendly voice.",
+   "klang": "szene_funk",
+   "laut": 0.6,
+   "halt": 1500
+  },
+  {
+   "de": "sehr amtlich und ein wenig zittrig.",
+   "en": "From the quay a voice comes booming across through a megaphone, very official and a little shaky.",
+   "klang": "szene_megafon",
+   "laut": 0.9,
+   "halt": 3400
+  },
+  {
+   "de": "rückwärts, Sprosse für Sprosse.",
+   "en": "He comes down the ladder backwards, rung by rung.",
+   "klang": "szene_leiterherunter",
+   "laut": 1,
+   "halt": 7400
+  },
+  {
+   "de": "wickelt ihn dem Mann ohne Jacke um den Hals.",
+   "en": "She takes off her scarf and winds it round the neck of the man without a jacket.",
+   "klang": "szene_schal",
+   "laut": 1,
+   "halt": 3000
+  },
+  {
+   "de": "auf einmal sieht man wieder die Stadt.",
+   "en": "Then the wall comes to an end, and all at once you can see the city again.",
+   "klang": "szene_wandvorbei",
+   "laut": 0.9,
+   "halt": 9000
+  },
+  {
+   "de": "Über dem Wasser räuspert sich ein Lautsprecher.",
+   "en": "Above the water a loudspeaker clears its throat.",
+   "klang": "szene_lautsprecherknackt",
+   "laut": 0.8,
+   "halt": 1700
+  },
+  {
+   "de": "Arne Harms gibt ihm die Leine.",
+   "en": "Arne Harms hands him the line.",
+   "klang": "szene_leinefest",
+   "laut": 0.9,
+   "halt": 2600
+  },
+  {
+   "de": "Walter und Oskar haben ihn heruntergelassen, mit der Winde",
+   "en": "Walter and Oskar lowered it down with the winch, and this time they put nothing underneath.",
+   "klang": "szene_deckswinde",
+   "laut": 0.6,
+   "halt": 2600
+  },
+  {
+   "de": "Unter dem Gummiband ist noch eine zwölfte.",
+   "en": "There is a twelfth one under the rubber band.",
+   "klang": "szene_gummiband",
+   "laut": 0.9,
+   "halt": 2800
+  },
+  {
+   "de": "Er kann gar nicht pfeifen.",
+   "en": "He can’t whistle.",
+   "klang": "szene_walterpfeift",
+   "laut": 1,
+   "halt": 3900
+  },
+  {
+   "de": "Er lacht so laut",
+   "en": "He laughs so loudly that Mrs. Tams puts a plate in front of him to make him stop.",
+   "klang": "szene_tellerhoch",
+   "laut": 0.7,
+   "halt": 1900
+  },
+  {
+   "de": "und zwar mindestens drei verschiedene Lieder.",
+   "en": "From the fish stall you can hear twenty-eight children singing at least three different songs.",
+   "klang": "szene_kinderlieder",
+   "laut": 0.9,
+   "halt": 8200
+  },
+  {
+   "de": "Hinten ist sie leer.",
+   "en": "The back is empty.",
+   "klang": "stille",
+   "laut": 1,
+   "halt": 900
+  },
+  {
+   "de": "Dann schreibst du ein Wort.",
+   "en": "Then you write one word.",
+   "klang": "szene_bleistift",
+   "laut": 0.8,
+   "halt": 1900
+  },
+  {
+   "de": "Es macht Klapp.",
+   "en": "The flap goes clack.",
+   "klang": "szene_einwortklapp",
+   "laut": 1,
+   "halt": 5800
+  },
+  {
+   "de": "Vielleicht ist es nur eine Tonne.",
+   "en": "Maybe it’s only a buoy.",
+   "klang": "szene_tonneblinkt",
+   "laut": 0.9,
+   "halt": 8200
+  },
+  {
+   "de": "Milo hebt trotzdem die Hand.",
+   "en": "Milo raises his hand anyway.",
+   "klang": "stille",
+   "laut": 1,
+   "halt": 1400
+  },
+  {
+   "de": "Frau Tams rührt in einem Topf, in dem man baden könnte.",
+   "en": "Mrs. Tams is stirring a pot you could take a bath in.",
+   "klang": "szene_ruehren",
+   "laut": 0.7,
+   "halt": 2000
+  },
+  {
+   "de": "Draußen tutet es, tief und freundlich.",
+   "en": "Outside a horn sounds, deep and friendly.",
+   "klang": "szene_tutet",
+   "laut": 0.8,
+   "halt": 3300
+  },
+  {
+   "de": "Es klingt, als hätte er dort auch etwas Süßes.",
+   "en": "It sounds as if he also keeps something sweet in there.",
+   "klang": "szene_brotpapier",
+   "laut": 0.6,
+   "halt": 1500
+  },
+  {
+   "de": "Jemand kaut.",
+   "en": "Somebody is chewing.",
+   "klang": "szene_schlafreden",
+   "laut": 1,
+   "halt": 5200
+  },
+  {
+   "de": "Nur bis zum nächsten Schnarcher.",
+   "en": "Only until the next snore.",
+   "klang": "szene_schnarchen",
+   "laut": 0.9,
+   "halt": 3000
+  },
+  {
+   "de": "gießt Tee in ein Glas, das schon voll ist.",
+   "en": "Mr. Rahimi pours tea into a glass that is already full.",
+   "klang": "szene_einschenken",
+   "laut": 0.8,
+   "halt": 2300
+  },
+  {
+   "de": "Er legt sie auf den Klapptisch, mit dem Bild nach oben.",
+   "en": "He puts it on the folding table, picture side up.",
+   "klang": "szene_kartezittert",
+   "laut": 0.6,
+   "halt": 1700
+  },
+  {
+   "de": "Ein Umriss ist leer.",
+   "en": "One outline is empty.",
+   "klang": "szene_schraubenschluessel",
+   "laut": 0.7,
+   "halt": 1900
+  },
+  {
+   "de": "Man hört das Eis an den Ketten klingeln.",
+   "en": "You can hear the ice tinkling on the chains.",
+   "klang": "szene_eisketten",
+   "laut": 1,
+   "halt": 5400
+  },
+  {
+   "de": "damit es nicht quietscht.",
+   "en": "It has been freshly greased so that it won’t squeak.",
+   "klang": "szene_seil",
+   "laut": 0.6,
+   "halt": 2000
+  },
+  {
+   "de": "und der Fuß steht auf vier Schrauben.",
+   "en": "It stands on an iron foot, and the foot stands on four screws.",
+   "klang": "szene_schraubt",
+   "laut": 0.6,
+   "halt": 1800
+  },
+  {
+   "de": "als könnte innen einer schlafen.",
+   "en": "He has opened it with his thumb, very carefully, as if there might be somebody asleep inside.",
+   "klang": "szene_briefauf",
+   "laut": 0.7,
+   "halt": 1700
+  },
+  {
+   "de": "Ein Keks fährt darauf.",
+   "en": "A biscuit is sailing down it.",
+   "klang": "szene_keksfaehrt",
+   "laut": 1,
+   "halt": 3000
+  },
+  {
+   "de": "liegt eine kleine, noch in Folie.",
+   "en": "Right at the bottom there is a small one, still in its wrapping.",
+   "klang": "szene_westefolie",
+   "laut": 0.9,
+   "halt": 2600
+  },
+  {
+   "de": "beim ersten Mal.",
+   "en": "Hein has thrown the thin line up, at the first go.",
+   "klang": "szene_leinewurf",
+   "laut": 1,
+   "halt": 4700
+  },
+  {
+   "de": "Links und rechts von dir halten vierzehn Kinder die Luft an.",
+   "en": "To the left and right of you fourteen children are holding their breath.",
+   "klang": "stille",
+   "laut": 1,
+   "halt": 1500
+  },
+  {
+   "de": "Jede einzelne ist an.",
+   "en": "Every single one is lit.",
+   "klang": "szene_lampenan28",
+   "laut": 0.7,
+   "halt": 1500
+  },
+  {
+   "de": "Es wird eng.",
+   "en": "It’s a squeeze.",
+   "klang": "szene_bankdrei",
+   "laut": 1,
+   "halt": 3600
+  },
+  {
+   "de": "Es ist noch die Delle von Milos Kopf darin.",
+   "en": "It still has the dent from Milo’s head in it.",
+   "klang": "stille",
+   "laut": 1,
+   "halt": 1200
+  },
+  {
+   "de": "Der letzte hatte einen Karren.",
+   "en": "The last one had a cart.",
+   "klang": "szene_truheraeder",
+   "laut": 0.8,
+   "halt": 3000
+  },
+  {
+   "de": "„Paragraf eins: Er schnarcht. Rüdiger.“",
+   "en": "Rüdiger.”",
+   "klang": "szene_igelschlaf",
+   "laut": 0.7,
+   "halt": 2800
+  },
+  {
+   "de": "„Er kann keinen Kaffee kochen. Ich trinke ihn trotzdem. Uwe Krall, Schnürboden.“",
+   "en": "Uwe Krall, fly loft.”",
+   "klang": "szene_seileins",
+   "laut": 0.6,
+   "halt": 1900
+  },
+  {
+   "de": "„Er pfeift. Thekla Harnisch, Bürgermeisterin.“",
+   "en": "Thekla Harnisch, mayor.”",
+   "klang": "szene_dohle",
+   "laut": 0.6,
+   "halt": 1500
+  },
+  {
+   "de": "„Er lacht zu früh. Renate.“",
+   "en": "Renate.”",
+   "klang": "szene_ansgarlacht",
+   "laut": 0.7,
+   "halt": 2300
+  },
+  {
+   "de": "Es sind jetzt vier Falken.",
+   "en": "There are four falcons now.",
+   "klang": "szene_falkenruf",
+   "laut": 0.6,
+   "halt": 1800
+  },
+  {
+   "de": "Sie hat ein neues Blatt. Sie heißt jetzt Gisela.“",
+   "en": "Its name is Gisela now.”",
+   "klang": "szene_giselawaechst",
+   "laut": 0.7,
+   "halt": 1900
+  },
+  {
+   "de": "Einer davon ist eine Serviette.",
+   "en": "One of them is a napkin.",
+   "klang": "szene_neunfische",
+   "laut": 0.9,
+   "halt": 3000
+  },
+  {
+   "de": "und zwar sehr gründlich.",
+   "en": "He is ironing something white and red, and he is doing it very thoroughly.",
+   "klang": "szene_buegelt",
+   "laut": 0.9,
+   "halt": 3600
+  },
+  {
+   "de": "so schwer wie ein sehr freundlicher Hund.",
+   "en": "It is as heavy as a very friendly dog.",
+   "klang": "szene_seilschwer",
+   "laut": 0.9,
+   "halt": 3200
+  },
+  {
+   "de": "Dann wischt sie noch einmal.",
+   "en": "Then she wipes it again.",
+   "klang": "szene_heringseimer",
+   "laut": 0.9,
+   "halt": 3400
+  },
+  {
+   "de": "in vier Reihen, blank geputzt.",
+   "en": "In the crate there are hand lamps from the cable car, in four rows, polished until they shine.",
+   "klang": "szene_lampenkiste",
+   "laut": 0.9,
+   "halt": 3000
+  },
+  {
+   "de": "Er stempelt etwas.",
+   "en": "He stamps something.",
+   "klang": "szene_stempelab",
+   "laut": 0.9,
+   "halt": 1500
+  },
+  {
+   "de": "mit dem Daumen tiefer zwischen die Seiten.",
+   "en": "With her thumb she pushes it deeper between the pages.",
+   "klang": "szene_lesezeichen",
+   "laut": 0.8,
+   "halt": 1900
+  },
+  {
+   "de": "rollt Teppiche zusammen und zählt dabei.",
+   "en": "Mr. Rahimi is rolling up carpets, counting as he goes.",
+   "klang": "szene_teppich",
+   "laut": 0.7,
+   "halt": 2000
+  },
+  {
+   "de": "Man hört das Eis an den Ketten. ",
+   "en": "Mrs. Ohlsen opens her mouth and closes it again.",
+   "klang": "szene_eisketten",
+   "laut": 0.8,
+   "halt": 4200
+  },
+  {
+   "de": "Er macht alle drei Schnallen zu.",
+   "en": "He does up all three buckles.",
+   "klang": "szene_schnallendrei",
+   "laut": 1,
+   "halt": 2800
+  },
+  {
+   "de": "zieht die vierte Schraube an.",
+   "en": "Ms. Behn is sitting in the snow in front of the yellow box, tightening the fourth screw.",
+   "klang": "szene_schraubt",
+   "laut": 0.9,
+   "halt": 2400
+  },
+  {
+   "de": "Er taucht den trockenen Pinsel in einen geschlossenen Topf.",
+   "en": "He dips the dry brush into a closed tin.",
+   "klang": "szene_tock",
+   "laut": 0.6,
+   "halt": 900
+  },
+  {
+   "de": "dass drüben am anderen Ufer ein Hund bellt.",
+   "en": "Seven b cheers so loudly that a dog starts barking on the far bank.",
+   "klang": "szene_hundantwortet",
+   "laut": 0.9,
+   "halt": 5600
+  },
+  {
+   "de": "Der Knoten sitzt.",
+   "en": "The knot holds.",
+   "klang": "szene_knotenhaelt",
+   "laut": 0.9,
+   "halt": 2300
+  },
+  {
+   "de": "Milo faltet den Brief genau so zusammen, wie er war.",
+   "en": "Milo folds the letter up exactly the way it was.",
+   "klang": "szene_papierfalten",
+   "laut": 0.7,
+   "halt": 1700
+  },
+  {
+   "de": "Diesmal stimmt es.",
+   "en": "This time she gets it right.",
+   "klang": "szene_knoepfe",
+   "laut": 0.7,
+   "halt": 1600
+  },
+  {
+   "de": "Achtundzwanzig Lampen gehen aus.",
+   "en": "Twenty-eight lamps go out.",
+   "klang": "szene_lampenaus28",
+   "laut": 1,
+   "halt": 2400
+  },
+  {
+   "de": "Man hört, wie sie sich setzt.",
+   "en": "You can hear her sit down.",
+   "klang": "szene_setztsich",
+   "laut": 0.8,
+   "halt": 1500
+  },
+  {
+   "de": "Dann ist es lange still.",
+   "en": "Then there is a long silence.",
+   "klang": "stille",
+   "laut": 1,
+   "halt": 2200
+  },
+  {
+   "de": "Hinter ihr raschelt etwas.",
+   "en": "Something rustles behind her.",
+   "klang": "szene_zeitungauf",
+   "laut": 0.6,
+   "halt": 1600
+  },
+  {
+   "de": "Sie holt noch einmal Luft.",
+   "en": "She takes another breath.",
+   "klang": "szene_leitungatem",
+   "laut": 0.8,
+   "halt": 1800
+  },
+  {
+   "de": "Darunter liegen drei Münzen.",
+   "en": "Beneath it lie three coins.",
+   "klang": "szene_muenze",
+   "laut": 0.7,
+   "halt": 1500
+  }
  ]
 }

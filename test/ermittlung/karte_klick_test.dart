@@ -24,7 +24,8 @@ void main() {
     karte.stelleDetektiv(zx - 1.2, zy);
     final game = MordakteGame(session: karte);
     await t.pumpWidget(Directionality(textDirection: TextDirection.ltr, child: GameWidget(game: game)));
-    for (var i = 0; i < 200; i++) {
+    // Erst fliegt die Kamera 4,6 Sekunden lang über das Haus. Auf einem schnellen Rechner ist sie vorher noch weit weg.
+    for (var i = 0; i < 320; i++) {
       await t.pump(const Duration(milliseconds: 16));
     }
     // Herr Kubin steht genau da, wo der Zettel gelesen wird, und nah bei den Kästen.
@@ -51,6 +52,31 @@ void main() {
       await t.pump(const Duration(milliseconds: 16));
     }
     expect(ziele, ['kubin']);
+    await t.pumpWidget(const SizedBox());
+    await karte.dispose();
+    s.dispose();
+  });
+
+  testWidgets('Der Gong hängt in der Ecke der Küche: Ein Klick führt auf die Kachel schräg davor', (t) async {
+    final g = (await t.runAsync(() async => (await Ermittlungen.verzeichnis()).lade('nachtexpress_02', mitgenommen: const {})))!;
+    final s = ErmittlungsStand(g.kapitel, gemeinsam: const {}, mitgebracht: g.mitgebracht);
+    s.geschieht(g.kapitel.ereignisse.firstWhere((e) => e.id == 'e_salon'));
+    final gong = s.stellen.firstWhere((x) => x.id == 'counter_28_12');
+    final ziele = <String>[];
+    final karte = ErmittlungsKarte(g.daten, s, onZiel: ({stelle, person}) => ziele.add(stelle?.id ?? person!));
+    final (x, y) = karte.platz(gong.platz)!;
+    karte.stelleDetektiv(x - 3, y - 1);
+    final game = MordakteGame(session: karte);
+    await t.pumpWidget(Directionality(textDirection: TextDirection.ltr, child: GameWidget(game: game)));
+    for (var i = 0; i < 200; i++) {
+      await t.pump(const Duration(milliseconds: 16));
+    }
+    final ort = g.daten.kanon.graph.einrichtung['counter_28_12']!;
+    expect(game.tippen(game.worldToScreen(ort.x + 0.5, ort.y + 0.5, 0.4)), isTrue);
+    for (var i = 0; i < 400 && ziele.isEmpty; i++) {
+      await t.pump(const Duration(milliseconds: 16));
+    }
+    expect(ziele, ['counter_28_12']);
     await t.pumpWidget(const SizedBox());
     await karte.dispose();
     s.dispose();

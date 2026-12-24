@@ -24,7 +24,7 @@ Du hast den Stollen selbst aufgehoben. Gestern, im letzten Licht, auf dem Eis. D
 In deiner Tasche knistert ein Zettel. Heute nicht arbeiten.
 = A slip of paper rustles in your pocket. No work today.
 
-@personen burgwart=3.5/16.5 diyar=4.5/15.5 jonas=16.5/14.5 paulina=11.5/14.5 selin=10.5/15.5 amar=9.5/14.5 elif=an_der_festtafel derya=platz_derya kamil=14.5/18.5 adnan=am_punschkessel tomasz=12.5/14.5 annika=14.5/13.5 rojda=an_der_nische emre=12.5/18.5 merle=5.5/18.5 lejla=4.5/18.5 henrik=6.5/13.5 zofia=5.5/14.5 berfin=10.5/12.5 dino=platz_dino azad=an_der_fotowand
+@personen burgwart=3.5/16.5 diyar=4.5/14.5 jonas=16.5/14.5 paulina=11.5/14.5 selin=10.5/14.5 amar=9.5/14.5 elif=an_der_festtafel derya=platz_derya kamil=13.5/18.5 adnan=am_punschkessel tomasz=12.5/14.5 annika=14.5/13.5 rojda=an_der_nische emre=12.5/18.5 merle=5.5/18.5 lejla=4.5/18.5 henrik=6.5/13.5 zofia=5.5/14.5 berfin=10.5/12.5 dino=platz_dino azad=an_der_fotowand
 
 // ------------------------------------------------------------- Fakten
 @fakt gw_verdacht schrift bleibt
@@ -706,7 +706,7 @@ emre: Weil du drangehst, du Idiot.
 = Because you pick up, you idiot.
 Dann lacht einer, und dann weint einer, und bei Jonas ist es beides zugleich. Rojda nimmt nichts davon auf. Manches gehört nur in den Raum, in dem es passiert.
 = Then somebody laughs, and then somebody cries, and with Jonas it is both at once. Rojda doesn’t record any of it. Some things belong only in the room where they happen.
-+personen jonas=11.5/14.5 merle=4.5/18.5 lejla=3.5/18.5
++personen jonas=11.5/13.5 merle=4.5/18.5 lejla=3.5/18.5
 
 @ereignis stiefel_am_feuer wenn=gw_merles_stiefel gibt=m_ende5
 # Das letzte Paar
