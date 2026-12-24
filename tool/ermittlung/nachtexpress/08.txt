@@ -920,7 +920,7 @@ Lindqvist wollte Ruby sagen, dass sie {frei} ist. Zu lesen bekam sie nur {teil}.
 
 // ---------------------------------------------------------------- Paris
 
-@ding papers_7_11
+@ding klapptisch_abteil_7
 Der Schreibblock liegt noch da. Du legst ein weißes Tuch darüber. Es ist ein komischer Gedanke, dass ein Block frieren könnte.
 = The writing pad is still there. You lay a white cloth over it. It is a funny idea that a writing pad might be cold.
 @ding herd_bordkueche

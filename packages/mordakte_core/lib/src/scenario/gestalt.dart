@@ -278,6 +278,7 @@ const gestaltHoehen = <String, double>{
   'buero_schneekugel': 1.2,
   'buero_teewagen': 0.92,
   'buero_vogel': 1.55,
+  'buero_kabinett': 1.72,
   'buero_kakteen': 0.95,
   'buero_schneemann': 1.36,
   // Schule

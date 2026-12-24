@@ -1168,6 +1168,31 @@ final Map<String, Fundstueck> _schauplatz = {
     }
     s.linie(Path()..moveTo(1.8, 1.9)..lineTo(1.1, 1.3)..lineTo(0.2, 2.2)..lineTo(-0.8, 1.5)..lineTo(-1.7, 2.3), const Color(0x88C9CED6), 0.18);
   }),
+  'hammerdruck': Fundstueck(20, 9, (s) {
+    // Wo lange ein Hammer lag, ist der Samt flach gedrückt.
+    final f = s.wahl(const Color(0xFF14070C));
+    final form = verschneide(
+      PathOperation.union,
+      eckPfad(const Offset(1.8, 0), 14.6, 1.7, 0.8),
+      Path()..moveTo(-7.8, -4.3)..lineTo(-4.2, -4.3)..lineTo(-4.6, -1.4)..lineTo(-4.6, 1.4)..lineTo(-5.2, 4.1)..lineTo(-6.8, 4.1)..lineTo(-7.4, 1.4)..lineTo(-7.4, -1.4)..close(),
+    );
+    s.linie(form.shift(const Offset(0.22, 0.28)), const Color(0x55FFFFFF), 0.3);
+    s.c.drawPath(form, Paint()..color = f.withValues(alpha: 0.55)..maskFilter = const MaskFilter.blur(BlurStyle.normal, 0.35));
+    s.linie(form.shift(const Offset(-0.12, -0.16)), f.withValues(alpha: 0.7), 0.28);
+  }, spur: true),
+  'rotpinsel': Fundstueck(30, 7, (s) {
+    // Ein Malerquast: dicke Borsten, rot getränkt, und am Stiel drei alte Ränder.
+    final rot = s.wahl(const Color(0xFF9E3428));
+    s.koerper(Path()..moveTo(-14.4, -0.8)..quadraticBezierTo(-8, -1.5, 3.4, -1.1)..lineTo(3.4, 1.1)..quadraticBezierTo(-8, 1.5, -14.4, 0.8)..quadraticBezierTo(-15.2, 0, -14.4, -0.8)..close(), const Color(0xFFB98A54), h: 0.9, glanz: 0.35);
+    s.koerper(eckPfad(const Offset(4.8, 0), 3.4, 4.6, 0.4), const Color(0xFF8B8F92), h: 0.6, glanz: 0.5);
+    s.koerper(Path()..moveTo(6.4, -2.3)..quadraticBezierTo(11, -3.3, 14.2, -2.2)..quadraticBezierTo(15, 0, 14, 2.3)..quadraticBezierTo(11, 3.2, 6.4, 2.3)..close(), rot, h: 0.6, kante: 0);
+    for (var i = 0; i < 16; i++) {
+      s.strich(Offset(6.6, -2.1 + i * 0.28), Offset(13.6 + (i % 3) * 0.3, -2.4 + i * 0.32), ton(rot, i.isEven ? -0.45 : 0.3).withValues(alpha: 0.55), 0.12);
+    }
+    for (final (x, a) in const [(2.4, 0.95), (0.4, 0.75), (-1.8, 0.55)]) {
+      s.linie(Path()..moveTo(x, -1.2)..quadraticBezierTo(x + 0.35, 0, x, 1.2), rot.withValues(alpha: a), 0.55);
+    }
+  }),
 };
 
 /// Umriss eines Mantels auf dem Bügel. Oben sitzt der Haken, unten der Saum.

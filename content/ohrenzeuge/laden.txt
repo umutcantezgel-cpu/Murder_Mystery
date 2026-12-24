@@ -1,0 +1,169 @@
+kiste laden | Das Schuhhaus | The Shoe Shop
+unter Jeden Abend fehlt ein Schuh. Immer der linke. | Every evening a shoe is missing. Always the left one.
+jahr 1952
+atmo atmo_buero 0.4
+vor Neubaugasse, Wien. Im Schuhhaus Krautwurst hab ich das Gehen gelernt. Nicht mit den Füßen. Mit den Ohren. | Neubaugasse, Vienna. Krautwurst's shoe shop is where I learned to walk. Not with my feet. With my ears.
+schluss Ein Briefträger mit einem Bein braucht nur einen Schuh. Und ein Laden, in dem der linke fehlt, braucht einen Chef, der nichts merkt. Der Herr Krautwurst hat elf Jahre lang nichts gemerkt. Er war sehr gut darin. | A postman with one leg only needs one shoe. And a shop where the left one is missing needs an owner who doesn't notice. Mr Krautwurst didn't notice for eleven years. He was very good at it.
+tuer strasse -0.95,0.5 tuer_glocke | Ladentür | Shop door
+tuer lager 0.8,0.96 tuer_quietsch | Lager | Stockroom
+ding kasse 0.45,0.3 ding_lade bild=kasse | Kasse | Till
+ding leiter -0.2,0.92 ding_leiter bild=leiter | Leiter am Regal | Ladder by the shelves
+ding hocker -0.45,0.3 regung_stuhl bild=stuhl | Anprobe | Fitting stool
+person wimmer | Frau Wimmer | Mrs Wimmer | Verkäuferin. Absätze, kurzer Schritt, drei Armreifen. | Shop assistant. High heels, short steps, three bangles.
+gang absatz 400 #c2415a eigen=reif
+person krautwurst | Herr Krautwurst | Mr Krautwurst | Der Chef. Neue Lederschuhe, die knarzen. Räuspert sich, bevor er etwas nicht sagt. | The owner. New leather shoes that creak. Clears his throat before not saying something.
+gang leder 640 #8a5a34 eigen=raeusper
+person ferdl | Ferdl | Ferdl | Lehrbub, vierzehn. Sandalen, immer im Laufschritt. Pfeift. | Apprentice, fourteen. Sandals, always at a trot. Whistles.
+gang sandale 270 #d8a13a eigen=pfiff laut=0.9 figur=kind
+person nagl | Herr Nagl | Mr Nagl | Briefträger. Ein Stiefel, ein Holzbein. Schlüsselbund am Gürtel. | Postman. One boot, one wooden leg. Keys on his belt.
+gang stiefel 700 #3f4f7a zweiter=holz eigen=schluessel
+person hofrat | Die Frau Hofrat | The Frau Hofrat | Kundin seit immer. Schleift die Sohlen und geht am Stock. | A customer since for ever. Drags her soles and walks with a cane.
+gang schlurf 820 #6d5a86 zweiter=stock eigen=seufzt figur=frau
+
+band Drei Paar Füße | Three Pairs of Feet
+vor Fangen wir leicht an. Drei Leute kommen in den Laden, einer nach dem anderen. Schauen Sie nicht hin, da ist nichts. Hören Sie. | Let's start easy. Three people come into the shop, one after the other. Don't look, there is nothing there. Listen.
+  wimmer kommt strasse kasse
+  still 0.6
+  ferdl kommt strasse leiter
+  still 0.6
+  krautwurst kommt strasse mitte
+  krautwurst eigen
+? Wer hat sich am Ende geräuspert? | Who cleared their throat at the end?
+- wimmer
+- ferdl
+= krautwurst
+! spur 3
+tipp Tippen Sie auf einen Schuh im Regal, dann geht er ein paar Schritte für Sie. | Tap a shoe on the shelf and it will take a few steps for you.
+nach Sehen Sie. Absatz, Sandale, neues Leder. Die Leute glauben, man erkennt sie am Gesicht. Das Gesicht können Sie waschen. Der Gang bleibt. | You see. Heel, sandal, new leather. People think you recognise them by their face. A face you can wash. The walk stays.
+
+band Der mit der Post | The One with the Mail
+vor Halb neun, der Laden macht auf. Es kommt Kundschaft, und es kommt die Post. Achten Sie auf den, der zwei verschiedene Schritte hat. | Half past eight, the shop opens. Customers come, and the mail comes. Listen for the one with two different steps.
+  wimmer da kasse
+  krautwurst da lager
+  nagl kommt strasse kasse
+  nagl macht zettel1
+  nagl eigen
+  krautwurst zu leiter
+  hofrat kommt strasse hocker
+  nagl geht strasse
+  krautwurst eigen
+? Wie oft hat die Ladenglocke geklingelt? | How often did the shop bell ring?
+# 3
+! zaehl tuer_glocke
+? Wer hat keinen einzigen Schritt gemacht? Alle Armreifen waren still. | Who didn't take a single step? All bangles were silent.
+= wimmer
+- krautwurst
+- hofrat
+tipp Ein Stiefel und ein Holzbein, das sind zwei Töne: dumpf, hohl, dumpf, hohl. Ein Stock klopft dagegen zusätzlich. | A boot and a wooden leg make two sounds: dull, hollow, dull, hollow. A cane, on the other hand, knocks in between.
+nach Der Nagl hat sein rechtes Bein irgendwo gelassen, wo er nicht mehr hinwill. Er sagt, das Holz ist besser, es bekommt keine nassen Socken. Und die Frau Wimmer steht den ganzen Vormittag an der Kasse. Merken Sie sich das. | Nagl left his right leg somewhere he doesn't want to go back to. He says wood is better, it never gets wet socks. And Mrs Wimmer stands at the till all morning. Remember that.
+
+band Wer war auf der Leiter? | Who Was on the Ladder?
+vor Am Dienstag stand ein Karton falsch im Regal, ganz oben. Jemand war auf der Leiter. Drei sagen: „Ich nicht.“ | On Tuesday a box was in the wrong place, right at the top. Somebody was on the ladder. Three of them say: “Not me.”
+  krautwurst da kasse
+  krautwurst eigen
+  ferdl kommt lager mitte
+  wimmer kommt strasse hocker
+  krautwurst geht lager
+  wimmer zu kasse
+  +0.2 ferdl zu leiter
+  ferdl macht leiter
+  ferdl macht stufe 0.8
+  ferdl macht stufe 0.8
+  ferdl macht karte
+  wimmer eigen
+? Wer hat die Leiter angelehnt? | Who put up the ladder?
+- wimmer
+- krautwurst
+= ferdl
+? Wer war da schon nicht mehr im Raum? | Who had already left the room by then?
+- wimmer
+= krautwurst
+- ferdl
+tipp Zwei gehen zugleich, in verschiedene Richtungen. Hören Sie erst nur links, dann nur rechts. | Two people walk at the same time, in different directions. Listen only to the left first, then only to the right.
+nach Der Ferdl. Er hat gesagt: „Ich hab abgestaubt.“ Um acht in der Früh, freiwillig. Mit vierzehn. Da hätte ich es schon wissen müssen. | Ferdl. He said: “I was dusting.” At eight in the morning, of his own free will. At fourteen. I should have known then.
+
+band Mittagspause | Lunch Break
+vor Von zwölf bis eins ist zugesperrt. Ich hab das Gerät laufen lassen, weil ich es vergessen hab. Und dann war wer da. | From twelve to one the shop is closed. I left the machine running because I forgot it. And then somebody was there.
+  still 1.2
+  wimmer traegt ferdl
+  wimmer kommt lager leiter
+  marke regal
+  wimmer eigen
+  wimmer macht karte
+  still 0.8
+  wimmer zu hocker
+  wimmer macht hocker
+  still 0.6
+  wimmer geht lager
+? Es waren Sandalen. Aber wer hat darin gesteckt? | They were sandals. But who was in them?
+- ferdl
+= wimmer
+- hofrat
+! allein regal
+tipp Schuhe kann man sich ausborgen. Das Tempo nicht. Und Armreifen zieht keiner aus, der es eilig hat. | Shoes can be borrowed. The pace can't. And nobody in a hurry takes off their bangles.
+nach Die Frau Wimmer, in den Sandalen vom Ferdl. Auf Absätzen hört man sie bis zum Naschmarkt, das weiß sie. Sie hat im Regal etwas gesucht. Sie hat es auch gefunden: neun Kartons, in denen nur ein rechter Schuh lag. Sie hat sie zugemacht und nichts gesagt. | Mrs Wimmer, in Ferdl's sandals. In heels you can hear her all the way to the market, and she knows it. She was looking for something on the shelves. She found it, too: nine boxes with only a right shoe inside. She closed them and said nothing.
+
+band Einer bleibt | One Stays Behind
+vor Sechs Uhr, Ladenschluss. Alle gehen heim. Zählen Sie mit. Mir ist einer übrig geblieben. | Six o'clock, closing time. Everybody goes home. Count along. I had one left over.
+  krautwurst da kasse
+  wimmer da hocker
+  ferdl da leiter
+  hofrat kommt strasse mitte
+  hofrat eigen
+  wimmer geht strasse
+  +0.8 ferdl zu lager
+  hofrat geht strasse
+  krautwurst eigen
+  krautwurst zu mitte
+  marke licht
+  krautwurst macht licht
+  krautwurst geht strasse
+  still 1.4
+  ferdl eigen 0.6
+? Wie viele Leute sind zur Ladentür hinausgegangen? | How many people went out through the shop door?
+# 3
+? Wer ist noch im Laden? | Who is still in the shop?
+- wimmer
+- hofrat
+= ferdl
+- krautwurst
+! drin ende
+tipp Wer hinausgeht, nimmt die Tür mit. Einer geht nur bis zur Lagertür, und die sagt kein Wort. | Whoever leaves takes the door along. One of them only walks as far as the stockroom door, and it doesn't say a word.
+nach Der Ferdl steht vor der Lagertür und hält die Luft an. Der Chef räuspert sich, dreht das Licht ab und sperrt zu. Und dann, ich schwöre, bleibt er draußen noch kurz stehen. Man hört es nicht. Aber man hört, dass er nicht weggeht. | Ferdl is standing by the stockroom door holding his breath. The owner clears his throat, turns off the light and locks up. And then, I swear, he stands outside for a moment. You can't hear it. But you can hear him not walking away.
+
+band Der linke Schuh | The Left Shoe
+vor Halb sieben, das Licht ist aus. Jetzt passiert es. Drei Leute hören Sie, und zwei davon wollen nicht gehört werden. | Half past six, the light is off. Now it happens. You will hear three people, and two of them don't want to be heard.
+  ferdl da lager
+  still 0.8
+  ferdl zu leiter
+  ferdl macht leiter 0.7
+  ferdl macht karte
+  nagl leise 0.8
+  nagl kommt strasse mitte
+  nagl eigen 0.7
+  ferdl zu nagl
+  still 0.5
+  marke geklebt
+  schnitt
+  still 0.7
+  krautwurst leise 0.7
+  krautwurst kommt lager kasse
+  marke raeuspert
+  krautwurst eigen
+  still 1.2
+  krautwurst geht lager
+  nagl geht strasse
+  still 0.5
+  ferdl eigen
+? Wem hat der Ferdl den Schuh gebracht? | Who did Ferdl bring the shoe to?
+= nagl
+- hofrat
+- wimmer
+- krautwurst
+? Wie viele Leute waren im Laden, als sich der Chef geräuspert hat? | How many people were in the shop when the owner cleared his throat?
+# 3
+? Einmal knackt es: Da ist das Band geklebt. Zeigen Sie mir die Stelle. | There is one click: that's where the tape was spliced. Show me the spot.
+@ schnitt 1500
+tipp Der Chef kommt aus dem Lager, sieht die beiden und geht wieder. Was hätten Sie gemacht? | The owner comes out of the stockroom, sees the two of them and leaves again. What would you have done?
+nach Der linke Schuh war für den Nagl. Ein Paar kostet ihn eine Woche, und den rechten müsst er wegwerfen, da ist er stolz. Der Krautwurst ist hereingekommen, hat sich geräuspert und ist gegangen. Am nächsten Tag stand auf den neun Kartons: „Rechts, einzeln, zum halben Preis.“ Sie haben sich verkauft. Es gibt mehr Leute mit einem Bein, als man hört. | The left shoe was for Nagl. A pair costs him a week's pay, and he would have to throw the right one away, he is proud that way. Krautwurst came in, cleared his throat and left. The next day the nine boxes said: “Right shoe, single, half price.” They all sold. There are more people with one leg than you hear.
+nach Was da geklebt ist? Nichts. Ein Riss. Bänder reißen. | What was spliced there? Nothing. A tear. Tapes tear.

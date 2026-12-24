@@ -50,6 +50,7 @@ class ErmittlungsFenster extends StatelessWidget {
     this.zucken = 0,
     this.breite = 620,
     this.oben,
+    this.meldung,
     this.unten,
     required this.kinder,
     this.knoepfe = const [],
@@ -70,8 +71,11 @@ class ErmittlungsFenster extends StatelessWidget {
   /// So breit wird der Inhalt am PC.
   final double breite;
 
-  /// Steht fest zwischen Titel und Inhalt.
+  /// Steht fest zwischen Titel und Inhalt; bei wenig Höhe rollt es mit.
   final Widget? oben;
+
+  /// Bleibt immer im Blick: ein Satz zu dem, was man gerade versucht hat.
+  final Widget? meldung;
 
   /// Steht fest zwischen Inhalt und Knöpfen.
   final Widget? unten;
@@ -169,7 +173,7 @@ class ErmittlungsFenster extends StatelessWidget {
               ),
               child: SafeArea(
                 top: !mitFigur,
-                child: Padding(padding: EdgeInsets.fromLTRB(MMass.s20, mitFigur ? saum - MMass.s24 : MMass.s32, MMass.s20, MMass.s16), child: _inhalt(context, false)),
+                child: Padding(padding: EdgeInsets.fromLTRB(MMass.s20, mitFigur ? saum - MMass.s24 : (_flach(context) ? MMass.s12 : MMass.s32), MMass.s20, MMass.s16), child: _inhalt(context, false)),
               ),
             ),
           ),
@@ -178,32 +182,42 @@ class ErmittlungsFenster extends StatelessWidget {
     ];
   }
 
+  /// Das quer gehaltene Handy, oder sehr große Schrift: Bliebe alles Feste stehen, wäre von der Liste nichts mehr zu sehen.
+  static bool _flach(BuildContext context) => MediaQuery.sizeOf(context).height / math.max(1, MediaQuery.textScalerOf(context).scale(1)) < 480;
+
   Widget _inhalt(BuildContext context, bool breit) {
     final s = MSchrift.von(context);
     final lang = titel.length > 44;
+    final flach = _flach(context);
+    final zuerst = [
+      if (unter case final u?) Padding(padding: const EdgeInsets.only(top: MMass.s4), child: Text(u, style: s.leise.copyWith(fontSize: breit ? 18 : 16))),
+      ?oben,
+    ];
     return Column(
       mainAxisSize: MainAxisSize.min,
       mainAxisAlignment: MainAxisAlignment.center,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const Align(alignment: Alignment.centerLeft, child: MSignalstrich()),
-        const SizedBox(height: 10),
+        if (!flach) ...const [
+          Align(alignment: Alignment.centerLeft, child: MSignalstrich()),
+          SizedBox(height: 10),
+        ],
         Padding(
           padding: EdgeInsets.only(right: onZu != null && (breit || look == null) ? 44 : 0),
           child: Semantics(
             header: true,
-            child: MGanzeWorte(titel, stil: s.titel.copyWith(fontSize: breit ? (lang ? 34 : 48) : (lang ? 25 : 34), height: 1.04), minimum: 20),
+            child: MGanzeWorte(titel, stil: s.titel.copyWith(fontSize: breit ? (lang ? 34 : 48) : (lang ? 25 : (flach ? 28 : 34)), height: 1.04), minimum: 20),
           ),
         ),
-        if (unter case final u?) Padding(padding: const EdgeInsets.only(top: MMass.s4), child: Text(u, style: s.leise.copyWith(fontSize: breit ? 18 : 16))),
-        ?oben,
+        if (!flach) ...zuerst,
         const SizedBox(height: MMass.s8),
         Flexible(
           child: RollFlaeche(
             padding: const EdgeInsets.only(bottom: MMass.s16),
-            child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: kinder),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [if (flach) ...[...zuerst, const SizedBox(height: MMass.s8)], ...kinder]),
           ),
         ),
+        ?meldung,
         ?unten,
         if (knoepfe.isNotEmpty) MFussleiste(children: knoepfe),
       ],
@@ -616,6 +630,8 @@ class _Buehne extends StatelessWidget {
                   ),
                   child: AnimatedSwitcher(
                     duration: MBewegung.normal(context),
+                    // Wer schnell weitertippt, holt jemanden zurück, der noch ausblendet.
+                    layoutBuilder: mBlendstapel,
                     child: p.look == null || p.wer == 'nachtradio'
                         // Das Nachtradio ist nur eine Stimme: Es zeigt sein Zeichen.
                         ? Padding(key: const ValueKey('nachtradio'), padding: EdgeInsets.all(gross * 0.16), child: EulenZeichen(groesse: gross * 0.68))

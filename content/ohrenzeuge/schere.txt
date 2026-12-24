@@ -1,0 +1,195 @@
+kiste schere | Der Schneideraum | The Cutting Room
+unter Jemand schneidet aus jedem Band dieselbe Sekunde. | Somebody is cutting the same second out of every tape.
+jahr 1959
+atmo atmo_regie 0.35
+vor Funkhaus, Keller, Archiv. Seit dem Sommer fehlt in meinen Bändern etwas. In jedem eine Sekunde, sauber geschnitten. Der Direktor will einen Schuldigen. Ich hab gesagt, das wird schwer. | Broadcasting House, basement, archive. Something has been missing from my tapes since the summer. One second from each, cleanly cut. The director wants a culprit. I said that will be difficult.
+schluss Sie hat Leni geheißen. Sie ist überall mitgegangen, und auf jedem Band hat sie einmal gelacht, weil sie den Mund nicht halten hat können. Im März ist sie gestorben. Ich hab es nicht hören können. Also hab ich es herausgeschnitten. Und dann hab ich es nicht wegwerfen können. | Her name was Leni. She came along everywhere, and on every tape she laughed once, because she couldn't keep quiet. She died in March. I couldn't bear to hear it. So I cut it out. And then I couldn't bear to throw it away.
+tuer gang -0.95,0.45 tuer_eisen | Kellergang | Basement corridor
+tuer studio 0.95,0.45 tuer_pendel | Studio drei | Studio three
+ding regal -0.45,0.95 ding_kiste bild=truhe | Bandregal | Tape shelves
+ding tisch 0.35,0.3 regung_schere bild=schere | Schneidetisch | Cutting table
+ding dose 0.62,0.9 eigen_deckel bild=spule | Blechdose | Tin
+person beran | Frau Beran | Mrs Beran | Cutterin. Absätze, zackig. Räuspert sich, bevor sie schneidet. | Tape editor. Heels, brisk. Clears her throat before she cuts.
+gang absatz 400 #3f8c7d eigen=raeusper
+person lederer | Herr Lederer | Mr Lederer | Archivar. Schlappen, langsam. Bandstaub in der Nase. | Archivist. Slippers, slow. Tape dust in his nose.
+gang schlappen 620 #8a6a3c eigen=schnief
+person huber | Nachtwächter Huber | Huber, night watchman | Stiefel, schwer. Schlüsselbund. Kommt jede Stunde. | Boots, heavy. A bunch of keys. Comes round every hour.
+gang stiefel 720 #46506e eigen=schluessel
+person direktor | Der Direktor | The Director | Lederschuhe, bestellt in London. Zieht dauernd die Uhr. | Leather shoes, ordered from London. Keeps winding his watch.
+gang leder 520 #a24a3a eigen=regung_uhr
+person dieb | Der mit zwei Schuhen | The One with Two Shoes | Links ein Herr, rechts eine Dame. Das gibt es nicht. Da müssen Sie sich verhört haben. | Left foot a gentleman, right foot a lady. There is no such thing. You must have misheard.
+gang leder 560 #4d7a4a zweiter=absatz eigen=summt
+
+band Zu schnell | Too Fast
+vor Das Band da ist auf der falschen Maschine gelaufen. Alles zu hoch, alles zu eilig. Bremsen Sie es, dann erkennen Sie die Leute. | This tape ran on the wrong machine. Everything too high, everything too hurried. Slow it down and you will recognise the people.
+laeuft 1.4
+pendel 1
+  lederer kommt gang regal
+  lederer eigen
+  lederer macht regal
+  beran kommt studio tisch
+  beran eigen
+  beran macht tisch x2/0.8
+  huber kommt gang mitte
+  huber eigen
+  huber geht gang
+? Wer war am Schneidetisch? | Who was at the cutting table?
+- lederer
+= beran
+- huber
+? Wie oft hat sie geschnitten? | How many times did she cut?
+# 2
+! zaehl regung_schere
+tipp Die Wanduhr schlägt einmal je Sekunde. Drehen Sie am Tempo, bis sie das wieder tut. Ungefähr siebzig Prozent. | The wall clock ticks once a second. Turn the speed until it does so again. About seventy per cent.
+nach Zwei Schnitte, beide für die Nachrichten. Die Frau Beran schneidet nur, was sie muss. Sie hat dem Direktor gesagt: „Fragen Sie den, der die Bänder macht.“ Der Direktor hat gelacht. | Two cuts, both for the news. Mrs Beran only cuts what she has to. She told the director: “Ask the man who makes the tapes.” The director laughed.
+
+band Zu langsam | Too Slow
+vor Und das hier schleicht. Drei Leute, die klingen wie drei Bären. Geben Sie Gas. | And this one crawls. Three people who sound like three bears. Step on it.
+laeuft 0.65
+pendel 1
+  direktor kommt studio tisch
+  direktor eigen
+  lederer kommt gang mitte
+  lederer eigen
+  +0.4 huber kommt gang regal
+  direktor geht studio
+  huber eigen
+  lederer zu regal
+  lederer macht regal
+? Wer hat etwas aus dem Regal geholt? | Who took something from the shelves?
+- direktor
+= lederer
+- huber
+? Wer ist zugleich mit dem Archivar gekommen? | Who arrived together with the archivist?
+- direktor
+- beran
+= huber
+tipp Hundertfünfzig Prozent. Achten Sie wieder auf die Uhr, und auf das Räuspern, das keines ist. | A hundred and fifty per cent. Watch the clock again, and listen for keys that sound like chains.
+nach Der Lederer sucht seit Wochen in den Regalen nach der fehlenden Sekunde. Er hat vierhundert Bänder angehört. Er sagt, danach träumt man in Mono. | Lederer has been searching the shelves for the missing second for weeks. He has listened to four hundred tapes. He says it makes you dream in mono.
+
+band Drei Nähte | Three Seams
+vor In dem Band ist gleich dreimal geschnitten worden. Das kann nicht jeder. Man hört es kaum. Aber Sie sind schon gut. | This tape was cut three times over. Not everybody can do that. You can hardly hear it. But you are getting good.
+pendel 1
+  beran da tisch
+  beran eigen
+  still 0.8
+  schnitt
+  lederer kommt gang regal
+  still 0.5
+  schnitt
+  lederer eigen
+  direktor kommt studio mitte
+  still 0.6
+  marke dritter
+  schnitt
+  direktor eigen
+? Wie oft ist das Band geklebt? | How many splices are there?
+# 3
+! zaehl ding_schnitt
+? Wer war schon im Raum, bevor die erste Naht kommt? | Who was already in the room before the first seam?
+= beran
+- lederer
+- direktor
+tipp Jeder Schnitt knackt, und danach kommt die Uhr aus dem Tritt. | Every cut clicks, and after it the clock is out of step.
+nach „Das ist kein Dieb“, hat die Frau Beran gesagt. „Schauen Sie sich die Nähte an. Schräg, fünfundvierzig Grad, mit der Hand poliert. Der hat das Band gern.“ | “This is no thief,” Mrs Beran said. “Look at the seams. Slanted, forty-five degrees, polished by hand. This person is fond of the tape.”
+
+band Vier Verdächtige | Four Suspects
+vor Der Direktor hat ein Mikrofon ins Archiv stellen lassen. Ohne mein Wissen. Hat er geglaubt. Hier, die Nacht zum Ersten. | The director had a microphone put in the archive. Without my knowledge. So he thought. Here is the night to the first of the month.
+  huber kommt gang regal
+  huber eigen
+  huber geht gang
+  still 1
+  beran kommt studio tisch
+  beran eigen 0.6
+  beran macht tisch
+  beran geht studio
+  still 1
+  dieb leise 0.6
+  dieb kommt gang regal
+  dieb macht regal 0.6
+  dieb zu tisch
+  dieb macht tisch 0.7
+  dieb zu dose
+  dieb macht dose 0.7
+  dieb geht gang
+? Wer hat ein Band aus dem Regal genommen und geschnitten? | Who took a tape from the shelves and cut it?
+- huber
+- beran
+= dieb
+? Was ist danach in die Blechdose gekommen? | What went into the tin afterwards?
+= Das Stück Band | The snippet of tape
+- Die Schere | The scissors
+- Ein Schlüssel | A key
+tipp Hören Sie auf den linken und den rechten Fuß. Ich weiß, das klingt unmöglich. | Listen to the left foot and the right foot. I know it sounds impossible.
+nach Zwei verschiedene Schuhe. Das ist lächerlich. Wer geht denn mit zwei verschiedenen Schuhen herum? Kommen Sie, nehmen wir das nächste Band. | Two different shoes. That is ridiculous. Who walks around in two different shoes? Come on, let's take the next tape.
+
+band Einer für den Herrn, einer für die Dame | One for the Gentleman, One for the Lady
+vor Na gut. Die Nacht zum Zweiten. Der Huber hat jemanden getroffen. Er hat es dem Direktor nie gemeldet. | All right. The night to the second. Huber met somebody. He never reported it to the director.
+  dieb da tisch
+  dieb macht tisch 0.7
+  still 0.6
+  dieb eigen
+  huber kommt gang mitte
+  huber eigen
+  still 1.4
+  dieb zu huber
+  still 0.8
+  dieb zu dose
+  dieb macht dose
+  klang eigen_bonbon dose 0.9
+  still 0.8
+  huber geht gang
+  still 0.8
+  dieb macht tisch 0.7
+? Was tut der mit den zwei Schuhen, wenn er sich allein glaubt? | What does the one with two shoes do when he thinks he is alone?
+- Er pfeift | He whistles
+= Er summt | He hums
+- Er schnieft | He sniffles
+? Was macht der Nachtwächter? | What does the night watchman do?
+- Er ruft den Direktor | He calls the director
+- Er sperrt den Schneidetisch ab | He locks the cutting table
+= Er geht wieder und sagt nichts | He leaves again and says nothing
+tipp Lassen Sie sich Zeit. Ich hab sie mir auch gelassen. | Take your time. I took mine.
+nach Einen für den Herrn und einen für die Dame. Das sag ich immer, wenn jemand auf meine Füße schaut. Die Leute glauben, es ist für die Geräusche. | One for the gentleman and one for the lady. That is what I always say when somebody looks at my feet. People think it's for the sound effects.
+nach Der Damenschuh hat der Leni gehört. | The lady's shoe was Leni's.
+
+band Sechsmal Leni | Six Times Leni
+vor Die Dose. Sechs Stück Band, jedes eine Sekunde, aneinandergeklebt. Ich sag Ihnen nicht mehr, woher sie sind. Sie waren ja überall dabei. | The tin. Six snippets of tape, one second each, spliced together. I won't tell you where they are from. You were there for all of them.
+ohnespuren
+  klang tuer_glocke 0,0.4 0.8
+  +0.7 klang eigen_kicher 0,0.3 1.1 0.9
+  schnitt
+  still 0.5
+  melodie dose 0.55 0.4 60 62 64
+  +1.2 klang eigen_kicher 0,0.3 1.1 0.9
+  schnitt
+  still 0.5
+  klang gang_sporn1 0,0.4
+  +0.7 klang gang_sporn2 0,0.4
+  +0.7 klang eigen_kicher 0,0.3 1.1 0.9
+  schnitt
+  still 0.5
+  klang regung_gans 0,0.4 0.9
+  +0.8 klang eigen_kicher 0,0.3 1.1 0.9
+  schnitt
+  still 0.5
+  klang szene_tischglocke 0,0.4 0.6
+  +1.1 klang eigen_kicher 0,0.3 1.1 0.9
+  schnitt
+  still 0.5
+  klang ding_pendel1 0,0.4
+  +1 klang ding_pendel2 0,0.4
+  +1 klang ding_pendel1 0,0.4
+  +0.5 klang eigen_kicher 0,0.3 1.1 0.9
+? Wo hat sie gelacht? Der Reihe nach. | Where did she laugh? In order.
+> Im Schuhhaus | In the shoe shop
+> Auf der Stiege | On the staircase
+> Im Theater | In the theatre
+> Im Nachtzug | On the night train
+> Im Hotel | In the hotel
+> Beim Uhrmacher | At the clockmaker's
+? Wie oft lacht sie auf dem Band? | How many times does she laugh on the tape?
+# 6
+! zaehl eigen_kicher
+tipp Ladenglocke, Klavier, Sporen, Gans, Tischglocke, Pendel. Mehr sag ich nicht, sonst fang ich an. | Shop bell, piano, spurs, goose, desk bell, pendulum. I won't say more, or I'll start.
+nach Jetzt wissen Sie, warum auf keinem Band ein Zettel klebt. Ich hätt dazuschreiben müssen, was fehlt. | Now you know why none of the tapes has a label. I would have had to write down what is missing.

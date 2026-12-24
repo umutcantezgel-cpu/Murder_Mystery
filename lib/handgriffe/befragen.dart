@@ -539,6 +539,7 @@ class BefragenState extends State<Befragen> with SingleTickerProviderStateMixin 
     final daneben = _flach || MRahmen.doppelseite(context);
     final hinweis = AnimatedSwitcher(
       duration: MBewegung.schnell(context),
+      layoutBuilder: mBlendstapel,
       child: Text(
         _haelt ? l.befragen_haelt : (_bemerkung ?? l.befragen_schweigen),
         key: ValueKey((_haelt, _bemerkung)),

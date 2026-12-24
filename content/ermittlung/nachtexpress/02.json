@@ -1468,6 +1468,13 @@
     "handgriff": "nahaufnahme",
     "grund": "eisfenster",
     "grundfarbe": "7A5234",
+    "dinge": [
+     {
+      "was": "sprung",
+      "x": 71,
+      "y": 26
+     }
+    ],
     "funde": [
      {
       "was": "glassplitter",
@@ -1500,13 +1507,6 @@
       "id": "schnee",
       "name": "Der Schnee draußen",
       "text": "Kein Abdruck. Nicht einmal ein Spatz war hier."
-     }
-    ],
-    "dinge": [
-     {
-      "was": "sprung",
-      "x": 71,
-      "y": 26
      }
     ]
    },

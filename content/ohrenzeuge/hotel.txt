@@ -1,0 +1,196 @@
+kiste hotel | Das Hotel | The Hotel
+unter Zimmer zwölf ist immer belegt. Gesehen hat dort noch nie jemand jemanden. | Room twelve is always taken. Nobody has ever seen anybody there.
+jahr 1957
+atmo atmo_salon 0.25
+vor Hotel Sonnleitner, erster Stock, Teppich an der Wand entlang. Auf Teppich klingen alle Schuhe gleich, da hilft Ihnen kein Regal. Da müssen Sie hören, was die Leute tun, wenn sie glauben, sie tun nichts. | Hotel Sonnleitner, first floor, carpet from wall to wall. On carpet all shoes sound the same, so no shelf will help you. You have to hear what people do when they think they are doing nothing.
+schluss Sie hat drei Stunden geschlafen, und keiner hat geklopft. Zimmer zwölf war auch im nächsten Jahr jede Nacht belegt. In der Buchhaltung stand: „Hausgebrauch.“ | She slept for three hours, and nobody knocked. Room twelve was taken every night the following year, too. In the books it said: “For the house.”
+tuer treppe -0.95,0.45 stufe | Treppe | Stairs
+tuer elf -0.55,0.96 tuer | Zimmer elf | Room eleven
+tuer zwoelf 0.12,0.96 tuer | Zimmer zwölf | Room twelve
+tuer lift 0.95,0.45 tuer_schieb | Lift | Lift
+ding wagen -0.35,0.2 regung_geschirr bild=besen | Wäschewagen | Linen cart
+ding tisch 0.45,0.2 szene_tischglocke 0.6 bild=glocke | Tischglocke | Bell
+person alois | Herr Alois | Mr Alois | Nachtportier. Der große Schlüsselring geht mit ihm. Ruhiger Schritt. | Night porter. The big key ring goes where he goes. Calm step.
+gang schritt_teppich 640 #6a4b8a eigen=schluessel
+person marie | Marie | Marie | Zimmermädchen. Schnell, und wenn sie etwas anstellt, kichert sie. | Chambermaid. Quick, and when she is up to something she giggles.
+gang schritt_teppich 330 #c6574f eigen=kicher figur=frau hoehe=1.08
+person pepi | Pepi | Pepi | Liftbub, fünfzehn. Trinkgeld in der Hosentasche, es klimpert. | Lift boy, fifteen. Tips in his trouser pocket, they jingle.
+gang schritt_teppich 270 #d79a35 eigen=kleingeld figur=kind hoehe=1.12
+person koch | Herr Navratek | Mr Navratek | Koch, hundertzehn Kilo. Langsam, und das Knie knackt. | Cook, a hundred and ten kilos. Slow, and his knee cracks.
+gang schritt_teppich 800 #4f7f8c eigen=knie hoehe=0.86 laut=1.1
+person sonnleitner | Frau Sonnleitner | Mrs Sonnleitner | Die Chefin. Drei Armreifen von drei Männern. Geht, wie andere marschieren. | The owner. Three bangles from three husbands. Walks the way others march.
+gang schritt_teppich 480 #a88a3a eigen=reif figur=frau
+
+band Auf Teppich | On Carpet
+vor Vier Leute auf demselben Teppich. Vergessen Sie die Schuhe. Warten Sie, bis sich jeder verrät. | Four people on the same carpet. Forget the shoes. Wait until each of them gives themselves away.
+  alois kommt treppe tisch
+  alois eigen
+  marie kommt lift wagen
+  marie macht wagen
+  marie eigen
+  koch kommt treppe mitte
+  koch eigen
+  pepi kommt lift tisch
+  pepi eigen
+  koch geht lift
+? Wer steht am Wäschewagen? | Who is standing by the linen cart?
+- alois
+= marie
+- pepi
+? Wer ist gleich wieder gegangen? | Who left again straight away?
+- alois
+- pepi
+= koch
+! geht 1
+tipp Schlüssel, Kichern, Knie, Kleingeld. Das ist das ganze Regal. | Keys, giggle, knee, change. That is the whole shelf.
+nach Der Koch heißt Navratek und ich heiß Navratil. Drei Jahre lang haben wir einander die Post nachgetragen. In seiner waren die besseren Rezepte. | The cook's name is Navratek and mine is Navratil. For three years we carried each other's mail around. His had the better recipes.
+
+band Bitte nicht stören | Do Not Disturb
+vor Zimmer zwölf, zwei Uhr nachmittags. Laut Buch wohnt dort ein Herr Zwölfer aus Linz. Zählen Sie, wer hineingeht und wer wieder herauskommt. | Room twelve, two in the afternoon. According to the book a Mr Twelver from Linz is staying there. Count who goes in and who comes out again.
+  marie kommt treppe mitte
+  marie eigen
+  marie geht zwoelf
+  koch kommt lift mitte
+  koch eigen
+  koch geht zwoelf
+  still 1
+  marie kommt zwoelf wagen
+  marie macht wagen
+  marie geht lift
+  pepi kommt treppe mitte
+  pepi eigen
+  pepi geht elf
+? Wer ist noch in Zimmer zwölf? | Who is still in room twelve?
+- marie
+= koch
+- pepi
+! hinter zwoelf
+? Wie oft ist die Tür von Zimmer zwölf gegangen? | How many times did the door of room twelve open?
+# 3
+tipp Zwölf ist die Tür in der Mitte, elf die links. Horchen Sie dem Knie nach. | Twelve is the door in the middle, eleven is on the left. Follow the knee.
+nach Er hat vierzig Minuten geschlafen. Um halb sechs in der Früh steht er auf, um elf in der Nacht spült er den letzten Topf. Sein Bett steht in Ottakring. Das ist zu Fuß mehr als eine Stunde, und um die Zeit fährt keine Tram. | He slept for forty minutes. He gets up at half past five in the morning, and at eleven at night he washes the last pot. His bed is in Ottakring. That is more than an hour on foot, and there are no trams at that time of night.
+
+band Schichtplan | The Rota
+vor Kein Mensch hat es je aufgeschrieben, aber es gab einen Plan. Drei Leute, ein Bett, der Reihe nach. | Nobody ever wrote it down, but there was a rota. Three people, one bed, in turns.
+  alois kommt treppe mitte
+  alois geht zwoelf
+  still 0.8
+  pepi kommt lift tisch
+  pepi macht tisch
+  still 0.5
+  alois kommt zwoelf mitte
+  alois eigen
+  +0.4 pepi geht zwoelf
+  alois geht lift
+  still 0.8
+  marie kommt treppe tisch
+  marie macht tisch
+  still 0.5
+  pepi kommt zwoelf mitte
+  pepi eigen
+  +0.4 marie geht zwoelf
+  pepi geht lift
+? In welcher Reihenfolge haben sie geschlafen? | In which order did they sleep?
+> alois
+> pepi
+> marie
+? Was war das Zeichen zum Aufstehen? | What was the signal to get up?
+- Ein Klopfen an der Tür | A knock on the door
+= Die Tischglocke | The bell on the table
+- Ein Pfiff | A whistle
+tipp Wer die Glocke schlägt, will als Nächster hinein. | Whoever rings the bell wants to go in next.
+nach Einmal die Glocke, das heißt: Zeit. Die Gäste haben geglaubt, das Haus hat besonders aufmerksames Personal. Hatte es auch. | One ring means: time. The guests thought the hotel had particularly attentive staff. It did.
+
+band Sie kommt! | She's Coming!
+vor Mittwoch hat die Chefin kontrolliert. Jemand hat gewarnt. Ein Dritter hat sie aufgehalten. Und in Zimmer zwölf hat jemand sehr schnell ein Bett gemacht. | On Wednesday the owner did her rounds. Somebody gave a warning. Somebody else held her up. And in room twelve somebody made a bed very quickly.
+  marie kommt treppe mitte
+  marie geht zwoelf
+  still 0.6
+  pepi kommt lift tisch
+  pepi macht tisch x3/0.4
+  sonnleitner kommt lift mitte
+  sonnleitner eigen
+  +0.3 koch kommt treppe mitte
+  koch eigen
+  koch macht wagen
+  sonnleitner eigen
+  still 0.5
+  marie kommt zwoelf wagen
+  marie eigen
+  sonnleitner geht zwoelf
+? Wer hat gewarnt? | Who gave the warning?
+- koch
+= pepi
+- marie
+? Wie oft hat die Glocke geläutet? | How many times did the bell ring?
+# 3
+! zaehl szene_tischglocke
+? Wer hat die Chefin aufgehalten? | Who held the owner up?
+= koch
+- pepi
+- alois
+tipp Der eine läutet. Der andere stößt an den Wäschewagen, mitten auf ihrem Weg. | One rings. The other bumps into the linen cart, right in her way.
+nach Das Bett war glatt, das Kissen war kalt, die Marie ist beim Wäschewagen gestanden und hat gezählt. Handtücher. Dabei hat sie gekichert. Die Chefin hat sich umgedreht, hat sie lange angeschaut und nichts gesagt. | The bed was smooth, the pillow was cold, and Marie was standing by the linen cart, counting. Towels. And giggling. The owner turned round, gave her a long look and said nothing.
+
+band Eine geht zurück | One Goes Back
+vor Dieselbe Nacht, halb drei. Das Haus schläft. Nur eine ist noch auf den Beinen, und die ist seit fünf auf. | The same night, half past two. The house is asleep. Only one person is still on her feet, and she has been since five.
+  sonnleitner tempo 0.75
+  sonnleitner kommt treppe elf
+  sonnleitner macht riegel
+  still 0.5
+  sonnleitner zu tisch
+  sonnleitner eigen 0.7
+  sonnleitner zu zwoelf
+  still 1.2
+  marke riss
+  schnitt
+  still 0.7
+  sonnleitner macht eigen_seufzt
+  still 1
+  sonnleitner geht treppe
+? Wo ist sie am längsten stehen geblieben? | Where did she stand the longest?
+- Vor Zimmer elf | Outside room eleven
+- Am Tisch | At the table
+= Vor Zimmer zwölf | Outside room twelve
+? Was ist heute anders an ihr? | What is different about her tonight?
+- Sie hat die Armreifen abgelegt | She took off her bangles
+= Sie geht langsamer | She walks more slowly
+- Sie hat andere Schuhe an | She is wearing other shoes
+? Wo ist das Band geklebt? | Where is the tape spliced?
+@ schnitt 1500
+tipp Die Armreifen sind dieselben. Vergleichen Sie den Schritt mit dem auf dem Regal. | The bangles are the same. Compare her step with the one on the shelf.
+nach Sie hat das Haus mit drei Männern geführt und jeden überlebt. Ein eigenes Bett hat sie dort nie gehabt. Sie hat im Büro geschlafen, auf zwei Sesseln. | She ran the place with three husbands and outlived them all. She never had a bed of her own there. She slept in the office, on two chairs.
+nach Das Klebeband ist auf Teppich besonders laut. Es war nur ein Riss, wie oft soll ich das noch sagen. | Splicing tape is especially loud on carpet. It was only a tear, how many times do I have to say it.
+
+band Zimmer zwölf | Room Twelve
+vor Der Mittwoch darauf. Alle gehen an Zimmer zwölf vorbei, und alle gehen auf Zehenspitzen. Wer schläft da? | The Wednesday after that. Everybody walks past room twelve, and everybody walks on tiptoe. Who is asleep in there?
+  sonnleitner kommt treppe mitte
+  sonnleitner eigen
+  sonnleitner geht zwoelf
+  still 1.4
+  marie leise 0.5
+  marie kommt treppe zwoelf
+  marie macht zettel
+  marie eigen 0.5
+  marie geht lift
+  koch leise 0.55
+  koch kommt lift mitte
+  koch eigen 0.6
+  koch geht treppe
+  pepi leise 0.5
+  pepi kommt lift mitte
+  pepi eigen 0.5
+  pepi geht treppe
+? Wer schläft in Zimmer zwölf? | Who is asleep in room twelve?
+- alois
+- marie
+= sonnleitner
+! hinter zwoelf
+? Wie viele Leute sind auf Zehenspitzen vorbeigegangen? | How many people tiptoed past?
+# 3
+? Wer hat das Schild an die Tür gehängt? | Who hung the sign on the door?
+= marie
+- pepi
+- koch
+tipp Papier raschelt an der Tür. Und wer kichert da so leise? | Paper rustles at the door. And who is giggling so quietly?
+nach Auf dem Schild stand nicht „Bitte nicht stören“. Darauf stand, in vier Handschriften: „Bis sieben haben wir alles im Griff.“ | The sign didn't say “Do not disturb”. It said, in four different hands: “We have everything under control until seven.”

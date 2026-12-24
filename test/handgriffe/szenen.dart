@@ -307,6 +307,64 @@ const schraffurSzene = <String, Object?>{
   ],
 };
 
+/// Links am Schminkspiegel, oben ist es schon dunkel.
+const birnenSzene = <String, Object?>{
+  'handgriff': 'gluehbirnen',
+  'id': 'birnen',
+  'titel': 'Sechs Birnen links',
+  'auftrag': 'Links herum. Lass dir Zeit.',
+  'seite': 'links',
+  'dunkel': ['oben'],
+};
+
+const kerzenSzene = <String, Object?>{
+  'handgriff': 'wunderkerzen',
+  'id': 'kerzen',
+  'titel': 'Von Hand zu Hand',
+  'auftrag': 'Ein einziges Streichholz.',
+  'paare': [
+    {'a': 'wenk', 'b': 'enzo', 'text': 'Null.'},
+    {'a': 'nothnagel', 'b': 'burgwart', 'text': 'Eins.'},
+    {'a': 'habicht', 'b': 'sommerfeld', 'text': 'Zwei.'},
+    {'a': 'rosi', 'b': 'can', 'text': 'Drei.'},
+    {'a': 'yilmaz', 'b': 'kubin', 'text': 'Vier.'},
+    {'a': 'tine', 'b': 'petersen', 'text': 'Fünf.'},
+    {'a': 'swantje', 'b': 'frank', 'text': 'Sechs.'},
+    {'a': 'marlies', 'b': 'hedda', 'text': ''},
+  ],
+};
+
+const taktSzene = <String, Object?>{
+  'handgriff': 'takt',
+  'id': 'takt',
+  'titel': 'Alle zusammen',
+  'auftrag': 'Klopf im Takt der Uhr.',
+  'von': 9,
+  'zaehler': [
+    {'bild': 'tuer', 'zahl': 9, 'text': 'Das Foyer hört auf dich.', 'raus': 'Das Foyer ist sich nicht mehr sicher.'},
+    {'bild': 'fenster', 'zahl': 8, 'text': 'Die Stadt auch.'},
+    {'bild': 'lautsprecher', 'zahl': 6, 'text': 'Station drei auch.'},
+  ],
+};
+
+const schleifSzene = <String, Object?>{
+  'handgriff': 'schleifen',
+  'id': 'schleifen',
+  'titel': 'Falsch herum',
+  'auftrag': 'Quer an den Stein.',
+  'wechsel': 'Jetzt die andere.',
+};
+
+const schnittSzene = <String, Object?>{
+  'handgriff': 'aufschneiden',
+  'id': 'schnitt',
+  'titel': 'Aufmachen',
+  'auftrag': 'Ganz langsam, an der Kante.',
+  'was': 'lavendel',
+  'text': 'Für Walter.',
+  'ende': 'Es riecht nach Lavendel.',
+};
+
 /// Drei Gäste im Kreis, einer steht nur auf der Liste.
 const kuhSzene = <String, Object?>{
   'handgriff': 'blindekuh',
@@ -413,6 +471,25 @@ const sesselSzene = <String, Object?>{
     {'text': 'Im Heizkörper tickt es.', 'knopf': 'Die Frage erklären'},
     {'text': 'Sie atmet ein.', 'knopf': 'Ihren Satz beenden'},
   ],
+};
+
+/// Zwei wollen verbunden werden, einer will nur, dass jemand zuhört. Danach ruft man selbst an.
+const schrankSzene = <String, Object?>{
+  'handgriff': 'vermittlung',
+  'id': 'vermittlung',
+  'titel': 'Drei auf einmal',
+  'auftrag': 'Steck jeden dorthin, wo er hinwill.',
+  'leitungen': [
+    {'id': 'crane', 'name': 'Crane', 'ruf': 'Ist der Ofen aus?', 'nach': 'foyer', 'gut': 'Im Foyer atmet jemand auf.'},
+    {'id': 'wren', 'name': 'Wren', 'ruf': 'Geht es ihr gut? Ich warte.'},
+    {'id': 'regie', 'name': 'Regie', 'ruf': 'Deine eigene Schnur.', 'nach': 'gondel'},
+  ],
+  'anschluesse': [
+    {'id': 'studio', 'name': 'Studio', 'falsch': 'Da drin ist alles auf Sendung!'},
+    {'id': 'foyer', 'name': 'Foyer', 'falsch': 'Im Foyer ist sie nicht.'},
+    {'id': 'gondel', 'name': '', 'falsch': ''},
+  ],
+  'kurbel': 'Jetzt die Kurbel.',
 };
 
 /// Achtundzwanzig Lampen am Kai, ein Wort für ein Schiff, und eine Antwort.

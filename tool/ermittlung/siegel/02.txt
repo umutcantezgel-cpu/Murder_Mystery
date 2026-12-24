@@ -92,7 +92,7 @@ Dann hörst du Idris rufen, ruhig, wie man Kinder zum Essen ruft: „Zählen!“
 = The long table
 Vor einer halben Stunde standen hier Pfirsiche. Jetzt steht hier eine Düne. Aus ihrer Mitte ragt eine Gabel, wie eine Fahne.
 = Half an hour ago there were peaches here. Now there is a dune. A fork is sticking out of the middle of it, like a flag.
-+griff unten
++griff unten raetsel=r_duene2
 # Unter den Tisch sehen
 = Look under the table
 Dein Versteck. Man sieht noch, wo du gelegen hast. Daneben ist ein zweiter, sehr kleiner Abdruck. Der Käfer von heute Nachmittag hat sich dazugelegt.
@@ -105,16 +105,69 @@ Dein Versteck. Man sieht noch, wo du gelegen hast. Daneben ist ein zweiter, sehr
 Acht Leute, acht Zelte, zwanzig Minuten. Auf dem Papier ist alles sehr ordentlich. Einer von ihnen hat das Papier nur nicht gelesen.
 = Eight people, eight tents, twenty minutes. On paper it is all very neat. It's just that one of them hasn't read the paper.
 
+@raetsel r_duene2 art=handgriff
+# Unter der Düne
+= Under the dune
+Hier hast du gelegen. Feg den Sand weg und sieh, wer noch da war.
+= This is where you lay. Sweep the sand away and see who else was here.
+$ handgriff: "nahaufnahme"
+$ grund: "teppich"
+$ belag: "sand"
++fund kaefer2 was=skarabaeus x=68 y=36 gross=1.6 dreh=-24 sicht=pinsel
+# Der Käfer
+= The beetle
+Er hat den ganzen Sturm verschlafen. Jetzt sieht er dich an, als hättest du die Decke weggezogen. Das hast du auch.
+= He slept through the whole storm. Now he looks at you as if you had pulled off the blankets. Which you have.
++fund knopf2 was=knopf x=30 y=66 gross=1.3 farbe=6B4A2E sicht=pinsel
+# Ein Knopf
+= A button
+Braun, vier Löcher. Du siehst an dir hinunter. Er ist von dir. Du nimmst ihn wieder mit, bevor ihn jemand als Beweis einträgt.
+= Brown, four holes. You look down at yourself. It is yours. You take it back before somebody enters it as evidence.
++ding knie2 was=knieabdruck x=34 y=34 gross=1.5 dreh=8
+Deine Knie. Sie waren beide dabei und haben sich tapfer gehalten.
+= Your knees. They were both present and held up bravely.
++ding kern2 was=samen x=60 y=74 gross=2 dreh=30
+Ein Pfirsichkern. Vom ganzen Nachtisch ist er als Einziger geblieben.
+= A peach stone. Of the whole dessert, it is the only one who stayed.
+? Nimm den Pinsel. Fang dort an, wo dein Kopf lag, also rechts oben.
+= Take the brush. Start where your head was, at the top right.
+? Links unten liegt noch etwas Rundes.
+= There is something round at the bottom left.
+
 @stelle samtkissen ort=am_samtkissen gibt=si_hammer_weg
 # Das Samtkissen
 = The velvet cushion
 Es liegt noch da. Darauf ein kleiner Sandhaufen, wo der Silberhammer sein sollte. Um Viertel nach acht lag er noch hier, das weißt du.
 = It is still there. On it is a little heap of sand where the silver hammer ought to be. At a quarter past eight it was still here, you know that.
-+griff abdruck
++griff abdruck raetsel=r_kissen2
 # Den Sand vom Kissen wischen
 = Wipe the sand off the cushion
 Im Samt ist noch die Form des Hammers zu sehen. Sie ist voller Sand. Er war also schon weg, als der Sturm kam.
 = You can still see the shape of the hammer in the velvet. It is full of sand. So it was already gone when the storm came.
+@raetsel r_kissen2 art=handgriff
+# Der leere Samt
+= The empty velvet
+Feg den Sand vorsichtig vom Kissen. Die Reihenfolge ist wichtig.
+= Sweep the sand gently off the cushion. The order matters.
+$ handgriff: "nahaufnahme"
+$ grund: "samt"
+$ grundfarbe: "5A1F3C"
+$ belag: "sand"
++fund form2 was=hammerdruck x=46 y=45 gross=1.9 dreh=-14 sicht=pinsel
+# Die Form des Hammers
+= The shape of the hammer
+Kopf, Stiel, sogar die kleine Kante vorn. Alles ist noch da, nur der Hammer nicht.
+= Head, handle, even the small edge at the front. It is all still there, except for the hammer.
++fund koerner2 was=kruemel x=62 y=41 gross=0.7 farbe=D9B36A sicht=lupe
+# Sand ganz unten
+= Sand right at the bottom
+Die Körner stecken tief im gedrückten Samt. Hätte der Hammer noch dort gelegen, wäre es darunter sauber.
+= The grains are deep in the flattened velvet. If the hammer had still been lying there, it would be clean underneath.
+? Erst der Pinsel, in der Mitte des Kissens.
+= The brush first, in the middle of the cushion.
+? Dann die Lupe, dorthin, wo der Stiel lag.
+= Then the magnifying glass, where the handle used to be.
+
 @fakt si_hammer_weg ding bleibt
 # Der Silberhammer fehlt
 = The silver hammer is missing
@@ -410,7 +463,7 @@ Heil, glatt und mit gleichmäßigen Strichen aufgetragen. Eine Borste steckt dar
 = The bucket of sealing paste
 Das nasse Tuch liegt daneben. Heute Nachmittag war der Eimer bis zum Rand voll, du hast ihn selbst gerührt. Jetzt fehlt eine Handbreit.
 = The wet cloth is lying next to it. This afternoon the bucket was full to the brim, you stirred it yourself. Now it is a hand's breadth lower.
-+griff pinsel gibt=f_pinsel
++griff pinsel raetsel=r_pinsel2 gibt=f_pinsel
 # Den Pinsel im Korb ansehen
 = Look at the brush in the basket
 Er ist nass und rot. Um den Stiel ziehen sich ältere rote Ringe, einer über dem anderen, wie bei einem Baum. Drei Stück.
@@ -420,6 +473,36 @@ Er ist nass und rot. Um den Stiel ziehen sich ältere rote Ringe, einer über de
 = Some of the paste is missing
 Jemand hat heute Abend rote Masse genommen, eine Handbreit. Genug für eine Tür.
 = Somebody took some red paste this evening, a hand's breadth. Enough for one door.
+@raetsel r_pinsel2 art=handgriff
+# Drei Ringe
+= Three rings
+Wie oft stand dieser Pinsel im Eimer? Der Stiel weiß es.
+= How many times has this brush stood in the bucket? The handle knows.
+$ handgriff: "nahaufnahme"
+$ grund: "dielen"
+$ grundfarbe: "7A5636"
+$ rahmen: "kiste"
++ding quast2 was=rotpinsel x=50 y=47 gross=1.75 dreh=-32
+Ein dicker Malerpinsel. Die Borsten sind noch nass. Wer sie auswaschen wollte, kam nicht dazu.
+= A thick painter's brush. The bristles are still wet. Whoever meant to wash them out never got round to it.
++fund ring_a was=farbstrich auf=quast2 x=2.4 y=0 gross=0.12 dreh=90 farbe=9E3428 sicht=lupe
+# Der frischeste Ring
+= The freshest ring
+Noch feucht, gleich hinter dem Blech. Der ist von heute Abend.
+= Still damp, just behind the metal band. That one is from this evening.
++fund ring_b was=farbstrich auf=quast2 x=-1.8 y=0 gross=0.12 dreh=90 farbe=9E3428 sicht=lupe
+# Der älteste Ring
+= The oldest ring
+Trocken und rissig wie ein altes Flussbett. Dazwischen sitzt noch einer. Das macht drei.
+= Dry and cracked like an old river bed. There is another one in between. That makes three.
++ding spachtel2 was=spachtel x=24 y=80 gross=1.2 dreh=14
+Ein Spachtel, sauber abgewischt. Der gehört Konrad. Das sieht man.
+= A putty knife, wiped clean. It's Konrad's. You can tell.
+? Nimm die Lupe und fahr den Stiel entlang.
+= Take the magnifying glass and follow the handle.
+? Der frische ist gleich hinter dem Blech, der älteste am weitesten davon weg.
+= The fresh one is just behind the metal band, the oldest one furthest away from it.
+
 @fakt f_pinsel ding
 # Drei rote Ringe am Pinsel
 = Three red rings on the brush
@@ -748,6 +831,70 @@ Um sechs nach halb zehn rief der Professor an. Als Yusuf abhob, sprach niemand m
 = At nine thirty-six the Professor rang. By the time Yusuf picked up, nobody was talking any more. All you could hear was a brush on stone.
 
 // ---------------------------------------------------------------- An der Tafel: Wo waren Sie?
+
+@stelle glas2 ort=14.5/14.5 wenn=thema:idris_er
+# Das zehnte Glas
+= The tenth glass
+Es steht umgedreht am Rand des Tabletts. Idris hat die anderen neun ausgeteilt. An diesem räumt er herum, ohne es wegzuräumen.
+= It stands upside down on the edge of the tray. Idris has handed round the other nine. He keeps tidying around this one without tidying it away.
++griff reden2 raetsel=r_idris2 gibt=m_glas2
+# Dich zu Idris setzen
+= Sit down with Idris
+Das zehnte Glas steht jetzt richtig herum. Es ist voll. Niemand trinkt daraus, und niemand sagt etwas dazu.
+= The tenth glass is the right way up now. It is full. Nobody drinks from it, and nobody says anything about it.
+
+@raetsel r_idris2 art=handgriff
+# Zehn Gläser
+= Ten glasses
+Idris sagt wenig. Lass dir Zeit mit ihm.
+= Idris doesn't say much. Take your time with him.
+$ handgriff: "befragen"
+$ person: "idris"
++ton miene=ruhig
+Der Tee ist noch heiß. Warten Sie einen Augenblick, dann verbrennt er niemanden.
+= The tea is still hot. Wait a moment, then it won't burn anybody.
+++antwort gut=2 miene=freundlich
+# „Dann warten wir. Ich habe Zeit.“
+= “Then we'll wait. I have time.”
+Er rückt ein Stück. Auf einem Teppich in der Wüste ist das eine Einladung mit Unterschrift.
+= He moves over a little. On a carpet in the desert, that is an invitation with a signature.
+++antwort gut=1 miene=ruhig
+# „Ich puste einfach.“
+= “I'll just blow on it.”
+„Das hat er auch immer gesagt“, sagt Idris. Er sagt nicht, wer.
+= “He always said that too,” says Idris. He doesn't say who.
+++antwort gut=0 miene=misstrauisch
+# „Für Tee habe ich jetzt keine Zeit.“
+= “I've no time for tea just now.”
+„Dann hat er auch keine für Sie“, sagt er und meint den Tee.
+= “Then it has none for you either,” he says, meaning the tea.
++gesicht
+++satz miene=ruhig
+Zum Frühstück fragte er mich jeden Morgen: Wo graben wir heute nicht?
+= Every morning at breakfast he asked me: Where shall we not dig today?
+++satz miene=freundlich
+Einmal hat er ein Zelt über einem Ameisenhaufen aufgebaut. Er fand, sie seien zuerst da gewesen. Dann ist er umgezogen.
+= Once he put up a tent on top of an ants' nest. He decided they had been there first. Then he moved out.
+++satz miene=freundlich verrat=traurig
+Zehn Gläser. Ich habe mich verzählt. Das passiert.
+= Ten glasses. I miscounted. It happens.
+++satz miene=ruhig
+Ein Kamel trinkt hundert Liter und sagt nicht Danke. Der Professor trank ein Glas und sagte es dreimal.
+= A camel drinks a hundred litres and doesn't say thank you. The Professor drank one glass and said it three times.
+! „Nein“, sagt er. „Ich verzähle mich nie. Das ist sein Glas. Ich wollte es wegstellen. Die Hand wollte nicht.“
+= “No,” he says. “I never miscount. That is his glass. I meant to put it away. The hand wouldn't.”
++schweigen miene=traurig sekunden=6
+- Draußen legt sich der letzte Sand hin. Man hört es fast.
+= Outside, the last of the sand is lying down. You can almost hear it.
+- Er dreht das umgedrehte Glas ein Stück. Es macht ein Geräusch wie eine sehr kleine Glocke.
+= He turns the upturned glass a little. It makes a sound like a very small bell.
+! Er greift schnell nach der Kanne und schenkt dir nach, obwohl dein Glas voll ist.
+= He reaches quickly for the pot and tops you up, though your glass is full.
+> Elf Jahre lang hat er den Tee zu heiß getrunken. Jeden Abend. Und jeden Abend war er überrascht.
+= For eleven years he drank his tea too hot. Every evening. And every evening he was surprised.
++ende
+Dreht er es eben um. Ein Glas, das auf dem Kopf steht, wartet auf niemanden. Und dieses hier wartet.
+= So he turns it over. A glass standing on its head is waiting for nobody. And this one is waiting.
 
 @gespraech idris wenn=ereignis:e_tuer
 Er gießt Tee ein. Neun Gläser. Dann sieht er auf das zehnte und stellt es umgedreht hin.
