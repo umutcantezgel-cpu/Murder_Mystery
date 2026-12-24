@@ -438,7 +438,8 @@
      "text": "Den Regler hochschieben",
      "zeilen": [
       "Er geht schwer, wie eine Tür, die lange niemand aufgemacht hat."
-     ]
+     ],
+     "raetsel": "r_schieben11"
     }
    ]
   },
@@ -1884,6 +1885,33 @@
     "Ein Gespenst bringt etwas zurück. Fatma kennt dich schon.",
     "Mein altes Band. Ein Motel, ein Sturm und eine Reporterin."
    ]
+  },
+  {
+   "id": "r_schieben11",
+   "art": "handgriff",
+   "titel": "Bis die Nadel im Grünen steht",
+   "text": [],
+   "hilfen": [
+    "Er geht schwer. Drück einfach weiter, er kommt schon nach.",
+    "Atmet sie lauter, zieh ein wenig zurück. Wird sie leiser, schieb ein wenig nach."
+   ],
+   "geloest": [],
+   "szene": {
+    "titel": "Bis die Nadel im Grünen steht",
+    "auftrag": "Schieb Regler zwölf hoch und halt ihn, bis der Zeiger oben ist.",
+    "handgriff": "regler",
+    "schilder": [
+     "3",
+     "5",
+     "8",
+     "9",
+     "12"
+    ],
+    "hoert": "Da ist sie. Man hört sie atmen, viel zu hoch. Mal lauter, mal leiser, und die Nadel atmet mit.",
+    "pfeift": "Es pfeift im ganzen Haus. „Hören“, sagt Hedda. „Und dann schieben.“",
+    "nochmal": "„Die Uhr geht vor“, sagt Hedda, ohne hinzusehen. „Mit Absicht. Also noch einmal, in aller Ruhe.“"
+   },
+   "funde": {}
   },
   {
    "id": "r_stimmen11",

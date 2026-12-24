@@ -572,12 +572,38 @@ Nur in Buch neunundsechzig ist der Rand noch da, zugeklappt und versiegelt: „N
 = The telephone
 Haus am Hang, Station drei. Die Nummer hängt über dem Apparat, in Himmelblau, mit einem Herz, das Marlies für einen Klecks ausgibt.
 = Hillside House, ward three. The number is on the wall above the telephone, in sky blue, with a heart that Marlies claims is a blot.
-+griff waehlen13
++griff waehlen13 raetsel=r_waehlen13
 # Hedda anrufen
 = Ring Hedda
 Du lässt es klingeln. Fünfmal, sechsmal. Nach dem neunten Mal hebt jemand ab.
 = You let it ring. Five times, six times. After the ninth ring somebody picks up.
 
+@raetsel r_waehlen13 art=handgriff
+# Station drei
+= Ward three
+Marlies schreibt Nummern nie als Ziffern auf. Lies und wähl.
+= Marlies never writes numbers down as digits. Read and dial.
+$ handgriff: "waehlscheibe"
+$ nummer: "3427"
+$ farbe: "elfenbein"
+$ herz: 4
++zettel
+Haus am Hang: Station drei,
+= Hillside House: ward three,
+Kaffee um vier, Kuchen zweimal.
+= coffee at four, cake twice.
+Unter dem Herz: drei und vier zusammen.
+= Under the heart: three and four together.
++falsch
+„Angelverein“, flüstert jemand. „Bitte leise. Es beißt gerade.“
+= “Angling club,” somebody whispers. “Quietly, please. We’ve got a bite.”
++falsch
+Ein Kind hebt ab und sagt lange nichts. Dann sagt es: „Oma schläft.“
+= A child picks up and says nothing for a long time. Then it says: “Granny’s asleep.”
+? Die ersten drei Ziffern stehen da, wenn man sie laut liest.
+= The first three digits are there if you read them aloud.
+? Unter dem Herz steht eine Aufgabe. Drei und vier sind sieben.
+= Under the heart there is a sum. Three and four make seven.
 @ereignis hedda13 wenn=griff:anruf13.waehlen13 gibt=f_vierte13
 # Von wem
 = Who from

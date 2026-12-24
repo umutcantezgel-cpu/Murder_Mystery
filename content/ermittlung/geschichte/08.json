@@ -644,7 +644,8 @@
      "text": "Die Nummer vom Nachtradio wählen",
      "zeilen": [
       "Es klingelt einmal. Es klingelt zweimal."
-     ]
+     ],
+     "raetsel": "r_waehlen8"
     }
    ]
   },
@@ -2901,6 +2902,34 @@
     "Die Bremse wieder schließen",
     "Die Fahrstuhltür öffnen"
    ]
+  },
+  {
+   "id": "r_waehlen8",
+   "art": "handgriff",
+   "titel": "Die Nummer, die jeder kennt",
+   "text": [],
+   "hilfen": [
+    "Elf und zwölf, einfach hintereinander.",
+    "Das sind vier Ziffern. Dreimal die eins, dann die zwei."
+   ],
+   "geloest": [],
+   "szene": {
+    "titel": "Die Nummer, die jeder kennt",
+    "auftrag": "Sie sagt sie jede Nacht an. Mitgeschrieben hat Milo.",
+    "handgriff": "waehlscheibe",
+    "nummer": "1112",
+    "farbe": "grau",
+    "zettel": [
+     "Um elf fangen wir an.",
+     "Zwölf Monate im Jahr.",
+     "Mehr müsst ihr nicht wissen."
+    ],
+    "falsch": [
+     "„Backstube“, sagt eine sehr wache Stimme. „Um diese Zeit ruft hier nur meine Mutter an. Mama?“",
+     "„Falsch“, sagt jemand. „Aber Sie klingen nett. Viel Glück noch.“"
+    ]
+   },
+   "funde": {}
   },
   {
    "id": "r_wenden8",

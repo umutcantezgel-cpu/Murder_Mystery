@@ -473,6 +473,30 @@ const sesselSzene = <String, Object?>{
   ],
 };
 
+/// Eine Nummer, die jemand lieber umschrieben hat.
+const waehlSzene = <String, Object?>{
+  'handgriff': 'waehlscheibe',
+  'id': 'waehlscheibe',
+  'titel': 'Die Nummer vom Schloss',
+  'auftrag': 'Lies den Zettel und wähl.',
+  'nummer': '2410',
+  'farbe': 'grau',
+  'zettel': ['Zwei Türme, vier Ecken,', 'ein Herr, null Geduld.'],
+  'falsch': ['Der Zahnarzt.', 'Die Zeitansage.'],
+};
+
+/// Kurz vor elf. Der letzte Regler ist ein Mikrofon.
+const reglerSzene = <String, Object?>{
+  'handgriff': 'regler',
+  'id': 'regler',
+  'titel': 'Regler zwölf',
+  'auftrag': 'Hören und dann schieben.',
+  'schilder': ['3', '5', '8', '9', '12'],
+  'hoert': 'Da ist sie.',
+  'pfeift': 'Es pfeift im ganzen Haus.',
+  'nochmal': 'Die Uhr geht vor.',
+};
+
 /// Zwei wollen verbunden werden, einer will nur, dass jemand zuhört. Danach ruft man selbst an.
 const schrankSzene = <String, Object?>{
   'handgriff': 'vermittlung',

@@ -588,6 +588,36 @@ zählt die nächste Gruppe mit, und der Zeiger rückt vor. Danebengeklopft fäll
 | `von` | bei welcher Zahl es losgeht; sie sinkt mit jedem richtigen Schlag um eins |
 | `zaehler` | je Gruppe `bild` (`tuer`, `fenster` oder `lautsprecher`), `zahl` (was sie am Anfang ruft), `text` (wenn sie mitzählt) und `raus` (wenn sie herausfällt) |
 
+## `waehlscheibe`: eine Nummer erraten und wählen
+
+Ein altes Telefon und ein Zettel, auf dem die Nummer umschrieben ist („Zwei Türme, vier Ecken, ein Herr, null
+Geduld“). Finger ins Loch, drehen bis zum Anschlag, loslassen; die Scheibe schnurrt zurück. Antippen und die
+Zifferntasten gehen auch. Ein Druck auf die Gabel oder die Rücktaste fängt von vorn an. Wer sich verwählt, hat
+jemand anderen am Apparat.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `titel`, `auftrag`, `ende`, `id`, `hilfen` | wie oben |
+| `nummer` | die Ziffern als Text, drei bis sechs |
+| `zettel` | Zeilen auf dem Zettel; aus ihnen muss die Nummer in beiden Sprachen hervorgehen |
+| `falsch` | wer abhebt, wenn die Nummer nicht stimmt, der Reihe nach |
+| `farbe` | `grau`, `schwarz`, `gruen`, `rot`, `elfenbein` |
+| `herz` | in das wievielte Kästchen jemand ein Herz gemalt hat (0: keines) |
+
+## `regler`: ein schwerer Regler am Mischpult
+
+Schwarzes Blech, weiße Griffe, ein beleuchtetes Zeigerinstrument und eine Uhr. Man schiebt den Regler ganz rechts
+hoch. Er geht schwer und kommt nur langsam nach. Am anderen Ende atmet jemand, mal lauter, mal leiser, und die Nadel
+atmet mit. Steht sie im Grünen, wenn der Sekundenzeiger oben ankommt, ist es geschafft; sonst läuft er noch einmal an.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `titel`, `auftrag`, `ende`, `id`, `hilfen` | wie oben |
+| `schilder` | Beschriftung der Regler, kurz (Zahlen); der letzte ist der richtige |
+| `hoert` | was man hört, sobald er offen ist |
+| `pfeift` | was bei zu viel geschieht |
+| `nochmal` | was jemand sagt, wenn der Zeiger oben ist und die Nadel nicht im Grünen steht |
+
 ## `vermittlung`: eine alte Telefonvermittlung
 
 Ein Klappenschrank aus Nussbaum und Messing. Oben blinken Lämpchen: Antippen heißt hineinhorchen, dann hört man,

@@ -140,6 +140,12 @@ enum HandgriffArt {
   /// An einer alten Telefonvermittlung hineinhorchen, verbinden und kurbeln.
   vermittlung,
 
+  /// Einen schweren Regler am Mischpult hochschieben und die Nadel im Grünen halten.
+  regler,
+
+  /// Eine Nummer vom Zettel erraten und auf einer Wählscheibe wählen.
+  waehlscheibe,
+
   /// Weichen stellen und Büchsen durch eine alte Rohrpost schicken.
   rohrpost,
 

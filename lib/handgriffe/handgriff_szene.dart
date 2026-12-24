@@ -26,6 +26,7 @@ import 'lampen.dart';
 import 'locken.dart';
 import 'magnet.dart';
 import 'nahaufnahme.dart';
+import 'regler.dart';
 import 'reihe.dart';
 import 'rohrpost.dart';
 import 'scheibe.dart';
@@ -43,6 +44,7 @@ import 'tonband.dart';
 import 'tresor.dart';
 import 'vermittlung.dart';
 import 'vorleser.dart';
+import 'waehlscheibe.dart';
 import 'wand.dart';
 import 'wenden.dart';
 import 'wunderkerzen.dart';
@@ -131,6 +133,8 @@ class HandgriffSzene extends StatelessWidget {
         HandgriffArt.gluehbirnen => Gluehbirnen(szene: szene, wer: wer, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.schleifen => Schleifstein(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.vermittlung => Vermittlung(szene: szene, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.regler => Reglerfahrt(szene: szene, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.waehlscheibe => Waehlscheibe(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.takt => TaktGeben(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.wunderkerzen => Wunderkerzen(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.blindekuh => BlindeKuh(szene: szene, onFertig: onFertig, onZurueck: zurueck, leute: leute, vorher: stand, onStand: onStand),

@@ -17291,6 +17291,48 @@ abstract class L {
   /// **'Dreh die Kurbel, immer rechtsherum.'**
   String get handgriff_vermittlung_kurbel;
 
+  /// Handgriff Regler (Mischpult, Zeigerinstrument und Uhr)
+  ///
+  /// In de, this message translates to:
+  /// **'Schieb den Regler ganz rechts langsam nach oben.'**
+  String get handgriff_regler_hilfe;
+
+  /// Handgriff Regler (Mischpult, Zeigerinstrument und Uhr)
+  ///
+  /// In de, this message translates to:
+  /// **'Zu weit! Es pfeift. Zieh ein Stück zurück.'**
+  String get handgriff_regler_pfeift;
+
+  /// Handgriff Regler (Mischpult, Zeigerinstrument und Uhr)
+  ///
+  /// In de, this message translates to:
+  /// **'Die Nadel stand nicht im Grünen. Noch einmal, in aller Ruhe.'**
+  String get handgriff_regler_nochmal;
+
+  /// Handgriff Regler (Mischpult, Zeigerinstrument und Uhr)
+  ///
+  /// In de, this message translates to:
+  /// **'Bis zur Mitte, und dann ruhig halten. Die Nadel soll im Grünen bleiben.'**
+  String get handgriff_regler_tipp;
+
+  /// Handgriff Wählscheibe (Telefon, dessen Nummer auf einem Zettel umschrieben ist)
+  ///
+  /// In de, this message translates to:
+  /// **'Finger ins Loch, drehen bis zum Anschlag, loslassen.'**
+  String get handgriff_waehlen_hilfe;
+
+  /// Handgriff Wählscheibe (Telefon, dessen Nummer auf einem Zettel umschrieben ist)
+  ///
+  /// In de, this message translates to:
+  /// **'Ganz bis zum Anschlag drehen, sonst zählt es nicht.'**
+  String get handgriff_waehlen_anschlag;
+
+  /// Handgriff Wählscheibe (Telefon, dessen Nummer auf einem Zettel umschrieben ist)
+  ///
+  /// In de, this message translates to:
+  /// **'Falsch verbunden. Lies den Zettel noch einmal.'**
+  String get handgriff_waehlen_falsch;
+
   /// Handgriff Aufschneiden (mit der Schere an einer Kante entlang)
   ///
   /// In de, this message translates to:

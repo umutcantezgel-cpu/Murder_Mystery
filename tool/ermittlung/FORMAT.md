@@ -299,6 +299,8 @@ Was man daran versteht.
 - Aufschneiden: `$ handgriff: "aufschneiden"`, `$ was: "lavendel"` (oder `"kranich"`, `"folie"`), dazu `$ grund:` und bei Bedarf `+text` für die Aufschrift.
 - Wunderkerzen: `$ handgriff: "wunderkerzen"`, dann je Paar `+paar wenk mit=enzo`, darunter, was geschieht, wenn ihre angeht.
 - Takt: `$ handgriff: "takt"`, `$ von: 9`, dann je Gruppe `+zaehler tuer zahl=9` (oder `fenster`, `lautsprecher`), darunter, was geschieht, wenn sie mitzählt, und mit `! `, wenn sie herausfällt.
+- Telefon: `$ handgriff: "waehlscheibe"`, `$ nummer: "3427"`, `$ farbe: "grau"` (auch schwarz, gruen, rot, elfenbein). `+zettel` mit höchstens vier kurzen Zeilen, aus denen man die Nummer errät (in beiden Sprachen dieselbe!), dazu `+falsch`, gern mehrmals: wer abhebt, wenn man sich verwählt.
+- Mischpult: `$ handgriff: "regler"`, `$ schilder: ["3", "5", "12"]` (der letzte ist der, um den es geht), dazu `+hoert`, `+pfeift` und `+nochmal` mit je einem Satz.
 - Telefonvermittlung: `$ handgriff: "vermittlung"`, je Anrufer `+leitung crane nach=foyer` mit `# Schild`, darunter, was man hört, und mit `! `, was geschieht, wenn es stimmt (ohne `nach=` will er nur, dass jemand zuhört). Unten `+anschluss foyer` mit `# Schild` (oder ohne) und darunter, was dort ein falscher Anrufer auslöst. `+kurbel`, wenn man danach selbst anruft.
 - Schleifen: `$ handgriff: "schleifen"`, dazu `+wechsel` mit dem, was jemand sagt, wenn die erste Klinge stumpf ist.
 - Etwas, das an einem Ding sitzt (Wachs auf einem Deckel, ein Zettel im Stiefel): `+ding dose was=blechdose …` und `+fund tropfen was=wachs auf=dose x=2 y=-1`; `x` und `y` zählen dann in den Einheiten des Dings, von seiner Mitte aus.

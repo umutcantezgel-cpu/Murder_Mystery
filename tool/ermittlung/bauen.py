@@ -401,6 +401,18 @@ def handgriff(d, b, felder, kapitel):
             # `vermittlung`: Danach ruft man selbst an. Darunter, was jemand dazu sagt.
             szene['kurbel'] = zusammen(d, zeilen)
             continue
+        if t.typ in ('hoert', 'pfeift', 'nochmal') and szene['handgriff'] == 'regler':
+            # `regler`: was man hört, sobald er offen ist, was bei zu viel geschieht und was jemand sagt, wenn der Zeiger oben ist und die Nadel nicht im Grünen
+            szene[t.typ] = zusammen(d, zeilen)
+            continue
+        if t.typ == 'zettel' and szene['handgriff'] == 'waehlscheibe':
+            # `waehlscheibe`: was auf dem Zettel mit der Nummer steht, Zeile für Zeile
+            szene['zettel'] = zeilen
+            continue
+        if t.typ == 'falsch' and szene['handgriff'] == 'waehlscheibe':
+            # `+falsch`, darunter, wer abhebt, wenn man sich verwählt hat; mehrere der Reihe nach
+            szene.setdefault('falsch', []).append(zusammen(d, zeilen))
+            continue
         if t.typ == 'wechsel':
             # `schleifen`: was jemand sagt, wenn die erste Klinge stumpf ist
             szene['wechsel'] = zusammen(d, zeilen)

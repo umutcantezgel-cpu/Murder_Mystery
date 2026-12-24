@@ -10600,6 +10600,34 @@ class LDe extends L {
       'Dreh die Kurbel, immer rechtsherum.';
 
   @override
+  String get handgriff_regler_hilfe =>
+      'Schieb den Regler ganz rechts langsam nach oben.';
+
+  @override
+  String get handgriff_regler_pfeift =>
+      'Zu weit! Es pfeift. Zieh ein Stück zurück.';
+
+  @override
+  String get handgriff_regler_nochmal =>
+      'Die Nadel stand nicht im Grünen. Noch einmal, in aller Ruhe.';
+
+  @override
+  String get handgriff_regler_tipp =>
+      'Bis zur Mitte, und dann ruhig halten. Die Nadel soll im Grünen bleiben.';
+
+  @override
+  String get handgriff_waehlen_hilfe =>
+      'Finger ins Loch, drehen bis zum Anschlag, loslassen.';
+
+  @override
+  String get handgriff_waehlen_anschlag =>
+      'Ganz bis zum Anschlag drehen, sonst zählt es nicht.';
+
+  @override
+  String get handgriff_waehlen_falsch =>
+      'Falsch verbunden. Lies den Zettel noch einmal.';
+
+  @override
   String get handgriff_schere_hilfe =>
       'Nimm die Schere, setz sie an und führ sie langsam an der Linie entlang.';
 

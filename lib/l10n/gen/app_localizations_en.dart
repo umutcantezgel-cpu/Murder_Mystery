@@ -10558,6 +10558,34 @@ class LEn extends L {
       'Turn the crank, always clockwise.';
 
   @override
+  String get handgriff_regler_hilfe =>
+      'Push the fader on the far right up slowly.';
+
+  @override
+  String get handgriff_regler_pfeift =>
+      'Too far! It’s whistling. Pull back a little.';
+
+  @override
+  String get handgriff_regler_nochmal =>
+      'The needle wasn’t in the green. Once more, nice and calmly.';
+
+  @override
+  String get handgriff_regler_tipp =>
+      'Up to the middle, then hold it steady. The needle should stay in the green.';
+
+  @override
+  String get handgriff_waehlen_hilfe =>
+      'Finger in the hole, turn it to the stop, let go.';
+
+  @override
+  String get handgriff_waehlen_anschlag =>
+      'Turn it right to the stop, or it doesn’t count.';
+
+  @override
+  String get handgriff_waehlen_falsch =>
+      'Wrong number. Read the note once more.';
+
+  @override
   String get handgriff_schere_hilfe =>
       'Pick up the scissors, set them down at the start and guide them slowly along the line.';
 

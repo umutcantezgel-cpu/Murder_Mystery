@@ -438,7 +438,8 @@
      "text": "Hedda anrufen",
      "zeilen": [
       "Du lässt es klingeln. Fünfmal, sechsmal. Nach dem neunten Mal hebt jemand ab."
-     ]
+     ],
+     "raetsel": "r_waehlen13"
     }
    ]
   },
@@ -2959,6 +2960,35 @@
      "f_rand13"
     ]
    }
+  },
+  {
+   "id": "r_waehlen13",
+   "art": "handgriff",
+   "titel": "Station drei",
+   "text": [],
+   "hilfen": [
+    "Die ersten drei Ziffern stehen da, wenn man sie laut liest.",
+    "Unter dem Herz steht eine Aufgabe. Drei und vier sind sieben."
+   ],
+   "geloest": [],
+   "szene": {
+    "titel": "Station drei",
+    "auftrag": "Marlies schreibt Nummern nie als Ziffern auf. Lies und wähl.",
+    "handgriff": "waehlscheibe",
+    "nummer": "3427",
+    "farbe": "elfenbein",
+    "herz": 4,
+    "zettel": [
+     "Haus am Hang: Station drei,",
+     "Kaffee um vier, Kuchen zweimal.",
+     "Unter dem Herz: drei und vier zusammen."
+    ],
+    "falsch": [
+     "„Angelverein“, flüstert jemand. „Bitte leise. Es beißt gerade.“",
+     "Ein Kind hebt ab und sagt lange nichts. Dann sagt es: „Oma schläft.“"
+    ]
+   },
+   "funde": {}
   },
   {
    "id": "r_nacht13",
