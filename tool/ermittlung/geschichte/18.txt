@@ -1949,12 +1949,23 @@ Sieben Zettel, dicker Bleistift. Fatma hat sie im ganzen Hof eingesammelt. Einer
 +griff ordnen18 raetsel=r_rede18
 # Die Zettel ordnen
 = Put the slips in order
-@raetsel r_rede18 art=reihe gibt=m_rede18
+@raetsel r_rede18 art=handgriff gibt=m_rede18
 # Die Rede des Burgwarts
 = The warden’s speech
+Leg die sieben Zettel aneinander.
+= Put the seven notes together.
+? Nur ein Zettel fängt mit einem großen Buchstaben an.
+= Only one slip introduces somebody.
+? Nach „ganz allein“ kommt, was dreißig Jahre lang gefehlt hat.
+= After “all on my own” comes the part that was missing for thirty years.
+! Er liest alle sieben noch einmal. Seine Lippen bewegen sich. „Das stimmt so“, sagt er dann.
+= The warden reads all seven once more. His lips move. “That’s how it was,” he says then.
+$ handgriff: "streifen"
+$ bild: "zettel"
++anfang
 Er schreibt immer weiter, wo der letzte Zettel voll war.
 = He always carries on where the last slip was full.
-+teile
++zeilen
 Ich bin der Burgwart. Ich soll hier
 = I’m the warden. I’m supposed to
 was sagen. Also: Das stimmt so nicht,
@@ -1969,12 +1980,6 @@ nur einen Stiefel und Kellerverbot. Es sitzt
 = one boot and a cellar ban. That child is
 da drüben. Steh mal auf, Funke.
 = over there. Stand up, Firefly.
-? Nur ein Zettel fängt mit einem großen Buchstaben an.
-= Only one slip introduces somebody.
-? Nach „ganz allein“ kommt, was dreißig Jahre lang gefehlt hat.
-= After “all on my own” comes the part that was missing for thirty years.
-! Er liest alle sieben noch einmal. Seine Lippen bewegen sich. „Das stimmt so“, sagt er dann.
-= The warden reads all seven once more. His lips move. “That’s how it was,” he says then.
 
 @gespraech rojda wenn=ereignis:morgen18,!ereignis:fest18
 rojda: Psst. Leitung steht. Marcy ist dran. Sie sagt, sie hat Zeit, sie sitzt.

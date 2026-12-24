@@ -5481,6 +5481,9 @@ class LEn extends L {
   String get rechner_vollbild_aus => 'Full screen is off';
 
   @override
+  String get rechner_vollbild_verlassen => 'Leave full screen';
+
+  @override
   String get rechner_ruhig => 'Less motion';
 
   @override
@@ -10896,6 +10899,118 @@ class LEn extends L {
   String get handgriff_chemie_eile => 'Too fast. Count more slowly.';
 
   @override
+  String get handgriff_tasten_hilfe =>
+      'Put your thumb on the watch and move it slowly. Then set the clock in your head to match.';
+
+  @override
+  String get handgriff_tasten_hastig =>
+      'Careful, the hands are uncovered! Feel slowly, don’t swipe.';
+
+  @override
+  String get handgriff_tasten_falsch => 'That isn’t it yet. Feel it once more.';
+
+  @override
+  String get handgriff_tasten_falsch_kurz =>
+      'The long hand is right. Feel the short, thick one again.';
+
+  @override
+  String get handgriff_tasten_falsch_lang =>
+      'The short hand is nearly right. Feel the long, thin one again.';
+
+  @override
+  String get handgriff_tasten_tipp_oben =>
+      'Two dots side by side: that is where the twelve is.';
+
+  @override
+  String get handgriff_tasten_tipp_lang =>
+      'The long, thin hand shows the minutes.';
+
+  @override
+  String get handgriff_tasten_tipp_kurz =>
+      'The short, thick hand shows the hour. If it lies between two, the earlier one counts.';
+
+  @override
+  String get handgriff_tasten_frueher => 'Earlier';
+
+  @override
+  String get handgriff_tasten_spaeter => 'Later';
+
+  @override
+  String get handgriff_tasten_pruefen => 'That’s the time';
+
+  @override
+  String get handgriff_waage_hilfe =>
+      'Put a roll on the scales. Then slide the two weights until the beam is level.';
+
+  @override
+  String get handgriff_waage_falsch =>
+      'That one is honest. Subtract whoever else is on the scales.';
+
+  @override
+  String get handgriff_waage_urteil => 'This one’s lying';
+
+  @override
+  String get handgriff_waage_buch => 'Book';
+
+  @override
+  String get handgriff_waage_waage => 'Scales';
+
+  @override
+  String get handgriff_waage_tipp_rolle => 'Put this roll on the scales.';
+
+  @override
+  String get handgriff_waage_tipp_gewicht =>
+      'Now the beam is level. Tens at the top, ones at the bottom.';
+
+  @override
+  String get handgriff_waage_tipp_luegt =>
+      'With this roll the difference is bigger than with all the others.';
+
+  @override
+  String get handgriff_bilder_hilfe =>
+      'Tap a picture to look at it closely. Then drag it to its place.';
+
+  @override
+  String get handgriff_bilder_pruefen => 'That’s how it was';
+
+  @override
+  String handgriff_bilder_falsch(int zahl) {
+    return 'Not yet. Already in the right place: $zahl.';
+  }
+
+  @override
+  String handgriff_bilder_tipp(int platz) {
+    return 'This picture belongs in place $platz.';
+  }
+
+  @override
+  String get handgriff_bilder_tipp_fertig =>
+      'Look through them once more. Everything is right.';
+
+  @override
+  String get handgriff_streifen_hilfe =>
+      'Slide the strips under one another. When two edges fit, you’ll hear it.';
+
+  @override
+  String get handgriff_streifen_hilfe_spiegel =>
+      'Tap a strip to turn it over. Then put together what belongs together.';
+
+  @override
+  String get handgriff_streifen_falsch =>
+      'Read the end of one out loud, and then the beginning of the other.';
+
+  @override
+  String get handgriff_streifen_bricht =>
+      'Slower. This paper can’t stand being hurried.';
+
+  @override
+  String get handgriff_streifen_tipp => 'These two belong together.';
+
+  @override
+  String get handgriff_streifen_tipp_drehen =>
+      'Now everything is the right way round.';
+
+  @override
   String get handgriff_handwerk_hilfe =>
       'Take a piece and put it where it belongs. Tapping works too.';
 
@@ -12439,6 +12554,9 @@ class LEn extends L {
   String get zeitung_kw_loeschen => 'Delete letter';
 
   @override
+  String get zeitung_kw_schreiben => 'Choose letters';
+
+  @override
   String get zeitung_bild_original => 'Original';
 
   @override
@@ -12850,6 +12968,87 @@ class LEn extends L {
 
   @override
   String get zeitung_sammel_neu => 'Open';
+
+  @override
+  String get zeitung_roman => 'The Serial Novel';
+
+  @override
+  String zeitung_roman_teil(int n, int m) {
+    return 'Part $n of $m';
+  }
+
+  @override
+  String zeitung_roman_von(String name) {
+    return 'by $name';
+  }
+
+  @override
+  String get zeitung_roman_briefe =>
+      'Three letters are waiting. You decide which one gets printed.';
+
+  @override
+  String get zeitung_roman_post => 'Letters to the Author';
+
+  @override
+  String get zeitung_roman_post_text =>
+      'One of them gets printed. The novel then follows it.';
+
+  @override
+  String get zeitung_roman_drucken => 'Print this one';
+
+  @override
+  String get zeitung_roman_gedruckt => 'Printed';
+
+  @override
+  String get zeitung_roman_wort =>
+      'The typesetter has dropped a word. Which one was it?';
+
+  @override
+  String get zeitung_roman_wort_erst =>
+      'The text is still missing a word. Put it in, then you can deal with the letters.';
+
+  @override
+  String get zeitung_roman_notiz => 'Author’s note';
+
+  @override
+  String get zeitung_roman_redaktion => 'From the editor';
+
+  @override
+  String get zeitung_roman_zurueck => 'Previous part';
+
+  @override
+  String get zeitung_roman_vor => 'Next part';
+
+  @override
+  String zeitung_roman_schluesse(int n, int m) {
+    return '$n of $m endings found';
+  }
+
+  @override
+  String get zeitung_roman_offen => 'Not found yet';
+
+  @override
+  String get zeitung_roman_neu => 'Start again';
+
+  @override
+  String get zeitung_roman_neu_text =>
+      'Different letters, different ending. It depends on whose letters you print most often.';
+
+  @override
+  String zeitung_roman_lohn(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n stars for your office',
+      one: '$n star for your office',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String zeitung_roman_teilen(String titel, String schluss) {
+    return '“$titel”, the novel in The Lantern, ended like this for me: $schluss. How does yours end?';
+  }
 
   @override
   String get abzeichen_donner => 'Thunder by Hand';

@@ -3491,11 +3491,9 @@
   },
   {
    "id": "r_rede18",
-   "art": "reihe",
+   "art": "handgriff",
    "titel": "Die Rede des Burgwarts",
-   "text": [
-    "Er schreibt immer weiter, wo der letzte Zettel voll war."
-   ],
+   "text": [],
    "hilfen": [
     "Nur ein Zettel fängt mit einem großen Buchstaben an.",
     "Nach „ganz allein“ kommt, was dreißig Jahre lang gefehlt hat."
@@ -3506,15 +3504,23 @@
    "gibt": [
     "m_rede18"
    ],
-   "teile": [
-    "Ich bin der Burgwart. Ich soll hier",
-    "was sagen. Also: Das stimmt so nicht,",
-    "was in der Zeitung steht. Ganz allein",
-    "hätt ich das nie geschafft. Da war noch",
-    "ein Kind. Das war neun und hatte",
-    "nur einen Stiefel und Kellerverbot. Es sitzt",
-    "da drüben. Steh mal auf, Funke."
-   ]
+   "szene": {
+    "titel": "Die Rede des Burgwarts",
+    "auftrag": "Leg die sieben Zettel aneinander.",
+    "handgriff": "streifen",
+    "bild": "zettel",
+    "anfang": "Er schreibt immer weiter, wo der letzte Zettel voll war.",
+    "zeilen": [
+     "Ich bin der Burgwart. Ich soll hier",
+     "was sagen. Also: Das stimmt so nicht,",
+     "was in der Zeitung steht. Ganz allein",
+     "hätt ich das nie geschafft. Da war noch",
+     "ein Kind. Das war neun und hatte",
+     "nur einen Stiefel und Kellerverbot. Es sitzt",
+     "da drüben. Steh mal auf, Funke."
+    ]
+   },
+   "funde": {}
   }
  ],
  "schluesse": [

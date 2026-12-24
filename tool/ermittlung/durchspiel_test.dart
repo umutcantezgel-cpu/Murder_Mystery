@@ -4,7 +4,8 @@
 //   KAP=geschichte_24 GERAET=handy SPRACHE=en flutter test --no-pub tool/ermittlung/durchspiel_test.dart
 // GERAET: handy, klein, quer, laptop, pc. SAAT ändert die Reihenfolge, SCHRIFT vergrößert die Schrift, BILD=1 legt zu
 // jedem Fund ein Bild nach build/bild/durchspiel/, NEUSTART=1 beendet die App mitten in Szenen, TASTEN=1 nimmt nur die
-// Tasten, die auch der Controller hat. Viele Kapitel auf einmal: tool/ermittlung/durchspielen.py
+// Tasten, die auch der Controller hat, und schreibt nach build/durchspiel/wege/, wie viele es bis zu jedem Knopf waren.
+// Viele Kapitel auf einmal: tool/ermittlung/durchspielen.py
 // ignore_for_file: invalid_use_of_visible_for_testing_member
 import 'dart:convert';
 import 'dart:io';
@@ -88,6 +89,9 @@ class _Spieler {
   /// Woran gerade gespielt wird, für die Meldungen.
   String wo = 'Titel';
 
+  /// Je Knopf: wie viele Tasten bis dorthin.
+  final _wege = <String>[];
+
   L get l => L.of(t.element(find.byType(ErmittlungSeite)));
   ErmittlungsKarte get karte => t.widget<GameView>(find.byType(GameView)).session as ErmittlungsKarte;
   ErmittlungsStand get stand => karte.stand;
@@ -145,6 +149,7 @@ class _Spieler {
     }
     if (tasten) {
       if (await geheZu(t, f)) {
+        _wege.add('$gedrueckt\t$wo\t$was');
         await taste(t, LogicalKeyboardKey.enter);
         await warte(1);
         return true;
@@ -613,6 +618,7 @@ class _Spieler {
     }
     await t.pumpWidget(const SizedBox());
     await t.pump(const Duration(seconds: 6));
+    if (tasten) File('build/durchspiel/wege/${kapitel}_$geraet.txt')..createSync(recursive: true)..writeAsStringSync(_wege.join('\n'));
     expect(funde.keys, isEmpty, reason: '${funde.length} Funde');
   }
 }

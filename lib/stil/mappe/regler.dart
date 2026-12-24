@@ -122,9 +122,20 @@ class MPapierRegler extends StatelessWidget {
         overlayShape: const RoundSliderOverlayShape(overlayRadius: 24),
         padding: const EdgeInsets.symmetric(horizontal: 10),
       ),
-      child: child,
+      child: MQuerRegler(child: child),
     );
   }
+}
+
+/// Einen [Slider] stellen nur links und rechts. Sonst nimmt er am Rechner auch hoch und runter, und vom Steuerkreuz
+/// aus kommt niemand mehr von ihm weg. [MPapierRegler] bringt das schon mit.
+class MQuerRegler extends StatelessWidget {
+  const MQuerRegler({super.key, required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => MediaQuery(data: MediaQuery.of(context).copyWith(navigationMode: NavigationMode.directional), child: child);
 }
 
 /// Eine Zeile mit Regler: Name links, der Wert groß rechts, darunter der Pegel.

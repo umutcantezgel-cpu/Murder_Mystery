@@ -9,6 +9,7 @@ import '../l10n/sprache.dart';
 import '../abend/abend_halter.dart';
 import '../abend/online/online_halter.dart';
 import '../meta/meta_store.dart';
+import '../stil/rollen.dart';
 import '../stil/schriften.dart';
 import '../stil/thema.dart';
 import 'anzeige_skala.dart';
@@ -67,6 +68,7 @@ class _MordakteAppState extends State<MordakteApp> {
         builder: (context, kuerzel, _) => MaterialApp.router(
           onGenerateTitle: (c) => L.of(c).appTitle,
           debugShowCheckedModeBanner: false,
+          scrollBehavior: const MRollen(),
           theme: _theme,
           darkTheme: _theme,
           themeMode: ThemeMode.dark,

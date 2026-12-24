@@ -1805,11 +1805,9 @@
   },
   {
    "id": "r_seiten",
-   "art": "reihe",
+   "art": "handgriff",
    "titel": "Ein Bericht in Stücken",
-   "text": [
-    "Jemand hat die Bögen durcheinandergebracht. Ordne die Absätze nach der Zeit."
-   ],
+   "text": [],
    "hilfen": [
     "Sie hat jede Zeile mit der Uhrzeit begonnen. Sie ist sehr gründlich.",
     "Zehn vor elf kommt vor elf."
@@ -1817,12 +1815,20 @@
    "geloest": [
     "Vor allem ein. Ein was? Der Satz geht auf einer Seite weiter, die nicht mehr da ist."
    ],
-   "teile": [
-    "Zehn vor elf. Beginn. Mr Crane sitzt am Fenster und seufzt.",
-    "Elf Uhr. Vier neue Fälle von Keuchhusten im Dorf. Alle unter sechs Jahren.",
-    "Zwei Minuten nach elf. Wind. Mr Crane seufzt immer noch.",
-    "Fünf nach elf. Wir brauchen mehr Betten und vor allem ein"
-   ]
+   "szene": {
+    "titel": "Ein Bericht in Stücken",
+    "auftrag": "Leg die Absätze nach der Zeit aneinander.",
+    "handgriff": "streifen",
+    "bild": "hand",
+    "anfang": "Jemand hat die Bögen durcheinandergebracht. Ordne die Absätze nach der Zeit.",
+    "zeilen": [
+     "Zehn vor elf. Beginn. Mr Crane sitzt am Fenster und seufzt.",
+     "Elf Uhr. Vier neue Fälle von Keuchhusten im Dorf. Alle unter sechs Jahren.",
+     "Zwei Minuten nach elf. Wind. Mr Crane seufzt immer noch.",
+     "Fünf nach elf. Wir brauchen mehr Betten und vor allem ein"
+    ]
+   },
+   "funde": {}
   },
   {
    "id": "r_knoepfe",

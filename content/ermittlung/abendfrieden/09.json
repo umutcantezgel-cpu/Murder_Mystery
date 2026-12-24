@@ -1012,11 +1012,9 @@
   },
   {
    "id": "r_urkunde",
-   "art": "reihe",
+   "art": "handgriff",
    "titel": "Neun Stücke, ein Satz",
-   "text": [
-    "Acht Rückseiten hast du abgeschrieben, die neunte liegt vor dir. Bring sie in die richtige Reihenfolge."
-   ],
+   "text": [],
    "hilfen": [
     "Es sind drei Sätze. Der erste beginnt mit einem Wort auf Brandts eigenem Bild.",
     "Wir lügen nie. Wir schneiden nur. Was wir weglassen, ist …",
@@ -1025,17 +1023,25 @@
    "geloest": [
     "Jutta liest mit dem Finger mit. Beim letzten Punkt klopft sie zweimal auf den Tisch. „Aufgegangen“, sagt sie. „Leider.“"
    ],
-   "teile": [
-    "Brandts Bild: „Wir …“",
-    "Schlosskeller: „… lügen nie. Wir …“",
-    "Gewölbe: „… schneiden nur. Was …“",
-    "Ravensmoor: „… wir weglassen, ist …“",
-    "Das rote Siegel: „… allein die Schuld derer …“",
-    "Nachtexpress: „… die nicht fragen. Jede …“",
-    "Sendeschluss: „… Leitung wählt die nächste …“",
-    "Blue Palm: „… unter denen, die es sahen …“",
-    "Abendfrieden: „… und schwiegen.“"
-   ]
+   "szene": {
+    "titel": "Neun Stücke, ein Satz",
+    "auftrag": "Füge die neun Stücke zusammen.",
+    "handgriff": "streifen",
+    "bild": "urkunde",
+    "anfang": "Acht Rückseiten hast du abgeschrieben, die neunte liegt vor dir. Bring sie in die richtige Reihenfolge.",
+    "zeilen": [
+     "Brandts Bild: „Wir …“",
+     "Schlosskeller: „… lügen nie. Wir …“",
+     "Gewölbe: „… schneiden nur. Was …“",
+     "Ravensmoor: „… wir weglassen, ist …“",
+     "Das rote Siegel: „… allein die Schuld derer …“",
+     "Nachtexpress: „… die nicht fragen. Jede …“",
+     "Sendeschluss: „… Leitung wählt die nächste …“",
+     "Blue Palm: „… unter denen, die es sahen …“",
+     "Abendfrieden: „… und schwiegen.“"
+    ]
+   },
+   "funde": {}
   },
   {
    "id": "r_ganz",

@@ -14,6 +14,8 @@ const textmarker = Color(0xFFFBE7A1);
 /// Zeitungspapier: grauer als das Papier der Akten.
 const zeitungspapier = Color(0xFFEDE6D6);
 
+const rotstift = Color(0xFFB3261E);
+
 /// Zwei Linien, eine dick, eine dünn, wie zwischen den Spalten einer Zeitung.
 class Druckstrich extends StatelessWidget {
   const Druckstrich({super.key, this.doppelt = false, this.luft = 5});
@@ -32,10 +34,13 @@ class Druckstrich extends StatelessWidget {
 
 /// Eine aufgeschlagene Zeitungsseite, die fast den ganzen Bildschirm füllt: oben Zurück, Titel und zwei Hilfen.
 class Zeitungsrahmen extends StatelessWidget {
-  const Zeitungsrahmen({super.key, required this.titel, required this.unter, required this.onZu, required this.knoepfe, required this.child});
+  const Zeitungsrahmen({super.key, required this.titel, required this.unter, required this.onZu, required this.knoepfe, this.pad = const {}, required this.child});
   final String titel, unter;
   final VoidCallback onZu;
   final List<(IconData, String, VoidCallback, String key)> knoepfe;
+
+  /// Welcher Knopf am Controller dasselbe tut, je `key` aus [knoepfe].
+  final Map<String, String> pad;
   final Widget child;
 
   @override
@@ -77,7 +82,13 @@ class Zeitungsrahmen extends StatelessWidget {
                                 key: ValueKey(key),
                                 onPressed: tu,
                                 icon: Icon(icon, size: 22),
-                                label: Text(text),
+                                label: switch (pad[key]) {
+                                  final taste? => ValueListenableBuilder(
+                                    valueListenable: Eingabe.pad,
+                                    builder: (context, amPad, _) => Row(mainAxisSize: MainAxisSize.min, spacing: 8, children: [Text(text), if (amPad) MTaste(taste, farbe: MDruck.tinte)]),
+                                  ),
+                                  _ => Text(text),
+                                },
                                 style: OutlinedButton.styleFrom(
                                   foregroundColor: MDruck.tinte,
                                   side: const BorderSide(color: MDruck.tinte, width: 1.5),
@@ -106,6 +117,32 @@ class Zeitungsrahmen extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Ein Knopf auf Zeitungspapier; rot, wenn er gewählt ist oder der nächste Schritt wäre.
+class Papierknopf extends StatelessWidget {
+  const Papierknopf({super.key, required this.text, required this.icon, required this.onTap, this.gewaehlt = false});
+  final String text;
+  final IconData icon;
+  final VoidCallback? onTap;
+  final bool gewaehlt;
+
+  @override
+  Widget build(BuildContext context) => OutlinedButton.icon(
+    onPressed: onTap,
+    icon: Icon(icon, size: 21),
+    label: Text(text),
+    style: OutlinedButton.styleFrom(
+      foregroundColor: gewaehlt ? const Color(0xFFFDF8EE) : MDruck.tinte,
+      disabledForegroundColor: MDruck.tinteLeiseKlar,
+      backgroundColor: gewaehlt ? rotstift : null,
+      side: BorderSide(color: gewaehlt ? rotstift : MDruck.tinte, width: 1.4),
+      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(4))),
+      textStyle: MDruckSchrift.leise.copyWith(fontSize: 17, fontWeight: FontWeight.w600),
+      padding: const EdgeInsets.symmetric(horizontal: 14),
+      minimumSize: const Size(48, 48),
+    ),
+  );
 }
 
 /// Malt sein Kind im Browser erst einige Bilder später. So steht die Seite sofort da, und das Aufwendige kommt eins nach dem

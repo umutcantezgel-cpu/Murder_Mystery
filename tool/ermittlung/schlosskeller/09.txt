@@ -281,20 +281,11 @@ $ auch: ["emine","olli","serkan"]
 ! Vier von vier. Es wird geklatscht, vorsichtig, wegen der Beule. Herr Schneider lacht. Es klingt, als hätte er es lange nicht benutzt.
 = Four out of four. There is applause, gentle applause because of the bump. Mr. Schneider laughs. It sounds as if he hasn’t used it for a while.
 
-@raetsel r_haelften art=reihe gibt=blatt_schlosskeller_ganz
+@raetsel r_haelften art=handgriff gibt=blatt_schlosskeller_ganz
 # Zwei Hälften
 = Two halves
-Oben liegt Fatmas Satz vom Freitag. Bring alle vier Zeilen in die Reihenfolge, in der Herr Schneider sie geschrieben hat.
-= At the top is Fatma’s sentence from Friday. Put all four lines in the order in which Mr. Schneider wrote them.
-+teile
-Die Studentin fasst mir die Schatulle nicht an.
-= The student is not to touch my box.
-Nicht ohne Handschuhe.
-= Not without gloves.
-Gebt ihr welche und lasst sie zeichnen, so lange sie will.
-= Give her a pair and let her draw for as long as she likes.
-Endlich mal eine, die hinsieht.
-= At last, somebody who really looks.
+Füge alle vier Zeilen zusammen.
+= Put all four lines together.
 ? Der Satz, den Fatma kennt, kommt zuerst. Er geht weiter.
 = The sentence Fatma knows comes first. It continues.
 ? „Gebt ihr welche.“ Welche was? Das muss davor stehen.
@@ -303,6 +294,20 @@ Endlich mal eine, die hinsieht.
 = Not to touch. Not without gloves. Give her a pair. At last, somebody.
 ! Es ist dieselbe Nachricht. Kein Wort ist anders. Es sind nur alle da.
 = It is the same message. Not a word is different. They are just all there.
+$ handgriff: "streifen"
+$ bild: "hand"
++anfang
+Oben liegt Fatmas Satz vom Freitag. Bring alle vier Zeilen in die Reihenfolge, in der Herr Schneider sie geschrieben hat.
+= At the top is Fatma’s sentence from Friday. Put all four lines in the order in which Mr. Schneider wrote them.
++zeilen
+Die Studentin fasst mir die Schatulle nicht an.
+= The student is not to touch my box.
+Nicht ohne Handschuhe.
+= Not without gloves.
+Gebt ihr welche und lasst sie zeichnen, so lange sie will.
+= Give her a pair and let her draw for as long as she likes.
+Endlich mal eine, die hinsieht.
+= At last, somebody who really looks.
 
 @raetsel r_schluessel art=zuordnen
 # Neun Schlüssel, vier Schlösser

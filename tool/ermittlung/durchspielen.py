@@ -49,6 +49,10 @@ def main() -> int:
         if fund := re.match(r"(?:Shell: )?(\[\w+ (?:handy|klein|quer|laptop|pc) \w\w\] .*)", zeile):
             funde.append(fund[1])
             print(fund[1], flush=True)
+        # Ein Absturz außerhalb des Spielers nennt keinen Fund.
+        elif (tot := re.search(r": (\w+ (?:handy|klein|quer|laptop|pc) \w\w) \[E\]", zeile)) and not any(f.startswith(f"[{tot[1]}]") for f in funde):
+            funde.append(f"[{tot[1]}] bricht ab, siehe Protokoll")
+            print(funde[-1], flush=True)
     lauf.wait()
     print(f"{len(funde)} Funde, Protokoll: {ordner / 'protokoll.txt'}")
     return 1 if funde or lauf.returncode else 0

@@ -52,7 +52,7 @@ export const texte = {
     ],
     taeglich: {
       titel: 'Jeden Tag etwas Neues',
-      text: 'Der Laternenbote bringt jeden Morgen ein Kreuzworträtsel, ein Suchbild und das Neueste aus der Altstadt. Im Wochenkrimi steht bis Samstag täglich eine Spur, am Sonntag die Auflösung.',
+      text: 'Der Laternenbote bringt jeden Morgen ein Kreuzworträtsel, ein Suchbild und das Neueste aus der Altstadt. Im Wochenkrimi steht bis Samstag täglich eine Spur, am Sonntag die Auflösung. Und im Roman entscheidest du, wessen Leserbrief gedruckt wird und wie es weitergeht.',
       scheine: [
         ['tagesfall', 'Fall des Tages', 'In zehn Minuten gelöst.'],
         ['puppenhaus?tag=heute', 'Nacht des Tages', 'Sechs Zimmer, vier Uhrzeiten: Welche Puppe lügt?'],
@@ -128,7 +128,7 @@ export const texte = {
     ],
     taeglich: {
       titel: 'Something new every day',
-      text: 'Every morning The Lantern brings a crossword, a picture puzzle and the latest from the old town. The weekly mystery gives you one clue a day until Saturday, and the solution on Sunday.',
+      text: 'Every morning The Lantern brings a crossword, a picture puzzle and the latest from the old town. The weekly mystery gives you one clue a day until Saturday, and the solution on Sunday. And in the serial novel you decide whose letter gets printed and what happens next.',
       scheine: [
         ['tagesfall', 'Case of the day', 'Solved in ten minutes.'],
         ['puppenhaus?tag=heute', 'Night of the day', 'Six rooms, four hours: which doll is lying?'],

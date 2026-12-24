@@ -90,7 +90,8 @@ class FaelschungSpielState extends State<FaelschungSpiel> with TickerProviderSta
   }
 
   KeyEventResult _taste(FocusNode node, KeyEvent e) {
-    if (e is KeyUpEvent) return KeyEventResult.ignored;
+    // Steht die Wahl auf einem Knopf, gehören ihm die Tasten.
+    if (e is KeyUpEvent || !node.hasPrimaryFocus && e.logicalKey != LogicalKeyboardKey.escape) return KeyEventResult.ignored;
     const f = Faelschung.flaeche, schritt = 3.5;
     final (dx, dy) = switch (e.logicalKey) {
       LogicalKeyboardKey.arrowLeft => (-schritt, 0.0),
@@ -107,7 +108,7 @@ class FaelschungSpielState extends State<FaelschungSpiel> with TickerProviderSta
     switch (e.logicalKey) {
       case LogicalKeyboardKey.enter || LogicalKeyboardKey.space || LogicalKeyboardKey.gameButtonA when _zeiger != null:
         if (e is KeyDownEvent) tippe(_zeiger!);
-      case LogicalKeyboardKey.keyH:
+      case LogicalKeyboardKey.keyH || LogicalKeyboardKey.keyN:
         _hilf();
       case LogicalKeyboardKey.escape:
         widget.onZu();
@@ -129,6 +130,7 @@ class FaelschungSpielState extends State<FaelschungSpiel> with TickerProviderSta
         unter: l.zeitung_bild_stand(_gefunden.length, n),
         onZu: widget.onZu,
         knoepfe: [(Icons.lightbulb_outline_rounded, l.zeitung_bild_hilfe, _hilf, 'bild-hilfe')],
+        pad: const {'bild-hilfe': 'Y'},
         child: LayoutBuilder(
           builder: (context, box) {
             const f = Faelschung.flaeche;

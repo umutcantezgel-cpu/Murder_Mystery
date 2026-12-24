@@ -1320,30 +1320,43 @@ Auf dem fünften Blatt ist der Rand leer.
 = On the fifth sheet the edge is empty.
 Auf dem sechsten ist sie wieder da und hält einen Putzlappen.
 = On the sixth it is back, holding a floor cloth.
-@raetsel r_blaetter22 art=reihe
+@raetsel r_blaetter22 art=handgriff
 # Sechs Blätter und ein Eimer
 = Six sheets and a bucket
-Es hat den ganzen Nachmittag in denselben Eimer getropft. Leg die Blätter so, wie sie entstanden sind.
-= It dripped into the same bucket all afternoon. Put the sheets in the order in which they were drawn.
-+teile
-Herr Zumbusch misst. Im Eimer ist gar nichts.
-= Mr. Zumbusch is measuring. There is nothing in the bucket at all.
-Tante Edda fächelt. Im Eimer ist gerade der Boden nass.
-= Aunt Edda is fanning herself. The bottom of the bucket is just about wet.
-Frau Zobel telefoniert. Der Eimer ist halb voll.
-= Ms. Zobel is on the telephone. The bucket is half full.
-Herr Oswald rückt die Fliege gerade. Es fehlt noch eine Handbreit.
-= Mr. Oswald is straightening his bow tie. There is still a hand’s breadth to go.
-Der Professor liest. Das Wasser steht genau am Rand.
-= The professor is reading. The water is exactly level with the rim.
-Frau Oswald wischt auf. Der Eimer hat aufgegeben.
-= Mrs. Oswald is mopping up. The bucket has given in.
+Leg die Blätter so, wie sie entstanden sind.
+= Put the sheets in the order they were drawn.
 ? Fang mit dem leeren Eimer an.
 = Start with the empty bucket.
 ? Eine Handbreit unter dem Rand kommt vor ganz voll.
 = A hand’s breadth below the rim comes before completely full.
 ! Von drei Uhr bis sechs, ein Eimer lang. Auf dem Blatt mit dem Professor hat Milo klein an den Rand geschrieben: „Komisch still. Viertel nach fünf?“
 = From three o’clock till six, one bucket long. On the sheet with the professor Milo has written in the margin, very small: “Funny quiet. Quarter past five?”
+$ handgriff: "bilderreihe"
+$ bild: "blaetter"
++anfang
+Es hat den ganzen Nachmittag in denselben Eimer getropft. Leg die Blätter so, wie sie entstanden sind.
+= It dripped into the same bucket all afternoon. Put the sheets in the order in which they were drawn.
++bild zollstock wer=konstantin wasser=0 hand=ja
+Herr Zumbusch misst. Im Eimer ist gar nichts.
+= Mr. Zumbusch is measuring. There is nothing in the bucket at all.
++bild faecher wer=edda wasser=0.05 hand=ja fleck=ja
+Tante Edda fächelt. Im Eimer ist gerade der Boden nass.
+= Aunt Edda is fanning herself. The bottom of the bucket is just about wet.
++bild telefon wer=zobel wasser=0.5 hand=ja
+Frau Zobel telefoniert. Der Eimer ist halb voll.
+= Ms. Zobel is on the telephone. The bucket is half full.
++bild fliege wer=gisbert wasser=0.78 hand=ja
+Herr Oswald rückt die Fliege gerade. Es fehlt noch eine Handbreit.
+= Mr. Oswald is straightening his bow tie. There is still a hand’s breadth to go.
++bild buch wer=siebenhaar wasser=1 rand=ja
+Der Professor liest. Das Wasser steht genau am Rand.
+= The professor is reading. The water is exactly level with the rim.
++bild wischer wer=renate wasser=1.2
+Frau Oswald wischt auf. Der Eimer hat aufgegeben.
+= Mrs. Oswald is mopping up. The bucket has given in.
++daneben
+So müsste jemand zwischendurch heimlich ausgeleert haben.
+= That way somebody would have had to empty it on the quiet.
 @fakt f_hand22 ding
 # Die Hand am Rand
 = The hand at the edge

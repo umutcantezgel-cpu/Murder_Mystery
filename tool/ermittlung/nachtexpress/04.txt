@@ -402,27 +402,29 @@ Du nimmst eine heraus. Sie ist glatt und warm wie ein Kieselstein. Lesen kann ma
 = Put out the light and close your eyes
 Du stehst im Dunkeln und weißt auf die Minute genau, wie spät es ist. Du hast es mit dem Daumen gesehen.
 = You are standing in the dark, and you know what time it is to the minute. You saw it with your thumb.
-@raetsel r_fuehlen art=auswahl
+@raetsel r_fuehlen art=handgriff
 # Wie spät ist es?
 = What time is it?
-Du fühlst: Oben sind zwei Punkte, das ist die Zwölf. Rechts, unten und links ist je einer. Der kurze Zeiger liegt zwischen der Neun und der Zehn, genau in der Mitte. Der lange zeigt ganz nach unten.
-= You feel: two dots at the top, that is the twelve. There is one each on the right, at the bottom and on the left. The short hand is between the nine and the ten, exactly halfway. The long one points straight down.
-$ loesung: [3]
-+optionen
-Viertel vor neun
-= Quarter to nine
-Neun Uhr
-= Nine o'clock
-Halb zehn
-= Half past nine
-Halb elf
-= Half past ten
+Augen zu. Lies die Uhr mit dem Daumen.
+= Close your eyes. Read the watch with your thumb.
 ? Der lange Zeiger zeigt nach unten. Dann ist es immer halb.
 = The long hand is pointing down. Then it is always half past.
 ? Die Neun ist links. Der kurze Zeiger ist schon ein Stück darüber hinaus.
 = The nine is on the left. The short hand has already gone a little way past it.
 ! Eine Uhr für Leute, die nichts sehen. Man fragt niemanden mehr. Man greift in die Tasche und weiß es selbst.
 = A watch for people who can't see. You don't have to ask anybody any more. You reach into your pocket and know for yourself.
+$ handgriff: "tasten"
++uhr erste um=9:30
+! Halb zehn. Du hast nichts gesehen und weißt es trotzdem.
+= Half past nine. You saw nothing, and you know it all the same.
++uhr zweite um=9:45 dreh=130
+Eine Viertelstunde später, noch einmal. In deiner Tasche hat sie sich gedreht.
+= A quarter of an hour later, once more. It has turned round in your pocket.
+! Viertel vor zehn. Diesmal hat dein Daumen von allein nach den zwei Punkten gesucht.
+= Quarter to ten. This time your thumb went looking for the two dots all by itself.
++hastig
+Die Zeiger zittern unter deinem Daumen. Kein Glas, kein Schutz. Langsamer.
+= The hands tremble under your thumb. No glass, no cover. Slower.
 @stelle schreibpult_post
 # Nagls Postbuch
 = Nagl's post book
