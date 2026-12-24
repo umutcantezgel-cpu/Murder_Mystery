@@ -88,6 +88,41 @@ extension _Denkaufgaben on Werkstatt {
     };
   }
 
+  /// Ein Brief aus drei bis fünf zerknüllten Anläufen. Mit der Stufe stehen auf jedem Blatt mehr Sätze, und einmal hat jemand nur
+  /// gezeichnet.
+  Json _knuell(Rng r, int s, Json v) {
+    final wer = leute.keys.toList()..shuffleMit(r), namen = {'A': leute[wer[0]]!.name, 'B': leute[wer[1]]!.name}, frueh = v['frueh']! as List;
+    final teile = [r.pick(v['gruss']! as List), ...r.pick(v['briefe']! as List) as List].cast<Map<String, Object?>>(), n = const [3, 4, 4, 5, 5][s];
+    final papier = ['karo', 'linie', 'serviette', 'skizze', 'quittung']..shuffleMit(r);
+    // Die Frage am Schluss bleibt immer, der Rest bricht nie mitten in der Geschichte ab.
+    final wahl = [for (var i = 0; i < n - 1; i++) i, teile.length - 1];
+    // Hinter einem Komma geht der Brief klein weiter.
+    final klein = _t(teile.first['satz']).endsWith(',');
+    String zeile(Object? paar, int i) => i == 1 && klein ? _t(paar) : _satz(paar, namen);
+    return {
+      'ende': _satz(r.pick(v['ende']! as List), namen),
+      'anfang': _satz(r.pick(v['anfang']! as List), namen),
+      'reisst': _satz(r.pick(v['reisst']! as List), namen),
+      'unterschrift': namen['A'],
+      'blaetter': [
+        for (final (k, i) in wahl.indexed)
+          {
+            'id': 'blatt$i',
+            'papier': papier[k],
+            'text': zeile(teile[i]['satz'], i),
+            'gut': _satz(teile[i]['gut'], namen),
+            if (i > 0) 'frueh': _satz(frueh[i - 1], namen),
+            'falsch': [
+              for (final f in ([...teile[i]['falsch']! as List]..shuffleMit(r)).take(s < 2 ? 1 : 2)) {'text': zeile((f as List)[0], i), 'sagt': _satz(f[1], namen)},
+            ],
+          },
+      ],
+      if (s > 1) 'fremde': [
+        {'id': 'drache', 'papier': 'tuete', 'text': _satz(r.pick(v['fremd']! as List), namen)},
+      ],
+    };
+  }
+
   /// Vier bis sieben Leute an einem Kabel. Jeder hat einen Wunsch, und zusammen lassen sie genau eine Reihe zu. Mit der Stufe
   /// sagt immer seltener jemand geradeheraus, wo er stehen will.
   Json _kette(Rng r, int s, Json v) {

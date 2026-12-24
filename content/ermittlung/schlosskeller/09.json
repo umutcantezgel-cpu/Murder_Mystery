@@ -1302,11 +1302,9 @@
   },
   {
    "id": "r_frage",
-   "art": "reihe",
+   "art": "handgriff",
    "titel": "Dürfte ich vielleicht",
-   "text": [
-    "Der Satz liegt in Stücken da. Hilf Fatma, ihn zu Ende zu schreiben."
-   ],
+   "text": [],
    "hilfen": [
     "Man grüßt zuerst. Und man fragt zuletzt.",
     "Vor der Frage kommt die Entschuldigung. Davor kommt die Schatulle.",
@@ -1315,13 +1313,108 @@
    "geloest": [
     "Sie liest es dreimal leise. Beim vierten Mal stockt sie nicht mehr."
    ],
-   "teile": [
-    "Guten Morgen, Herr Schneider.",
-    "Ich habe etwas, das Ihnen gehört,",
-    "und ich habe Ihnen wehgetan. Es tut mir leid.",
-    "Und dann habe ich noch eine Frage:",
-    "Dürfte ich vielleicht einmal Ihre Schatulle zeichnen?"
-   ]
+   "szene": {
+    "titel": "Dürfte ich vielleicht",
+    "auftrag": "Streich die Blätter glatt und such den Satz, der stimmt.",
+    "handgriff": "knuell",
+    "unterschrift": "Fatma",
+    "anfang": "Sechsmal hat Fatma heute früh angefangen und alles wieder zerknüllt. In fünf Blättern steckt ein Satz, der stimmt.",
+    "reisst": "Ratsch. Emine schiebt dir wortlos das Klebeband hin. „Langsam“, sagt Fatma. „Da steckt eine halbe Stunde drin.“",
+    "blaetter": [
+     {
+      "id": "gruss",
+      "papier": "karo",
+      "text": "Guten Morgen, Herr Schneider.",
+      "gut": "„Damit fängt es an“, sagt Emine. „Mit seinem Namen. Das hat er gern.“",
+      "falsch": [
+       {
+        "text": "Hallo, Sie da mit der Beule!",
+        "sagt": "Fatma wird rot. „Das war um halb sieben“, sagt sie. „Vor dem ersten Tee.“"
+       },
+       {
+        "text": "Sehr geehrte Schatulle,",
+        "sagt": "„Höflich ist es“, sagt Emine. „Aber sie antwortet nicht.“"
+       }
+      ]
+     },
+     {
+      "id": "etwas",
+      "papier": "quittung",
+      "text": "Ich habe etwas, das Ihnen gehört,",
+      "gut": "Kein Umweg und keine Ausrede. Fatma sieht selbst ein bisschen überrascht aus.",
+      "frueh": "„Ohne Guten Morgen?“, fragt Emine. „Dann hört er gar nicht erst zu.“",
+      "falsch": [
+       {
+        "text": "Mir ist da etwas zugelaufen,",
+        "sagt": "„Wie eine Katze?“, fragt Emine. Fatma greift sofort zum Bleistift."
+       },
+       {
+        "text": "Raten Sie mal, was in meiner Tasche ist,",
+        "sagt": "„Er rät nicht gern“, ruft Enes von der Theke. „Er schlägt lieber im Ordner nach.“"
+       }
+      ]
+     },
+     {
+      "id": "leid",
+      "papier": "serviette",
+      "text": "und ich habe Ihnen wehgetan. Es tut mir leid.",
+      "gut": "An dieser Stelle hat der Bleistift fast ein Loch in die Serviette gedrückt. Der Satz ist es.",
+      "frueh": "„Halt“, sagt Emine. „Erst muss er wissen, worum es geht. Und dann, was dir leidtut.“",
+      "falsch": [
+       {
+        "text": "und Ihr Kerzenständer ist mir ausgerutscht.",
+        "sagt": "Der Kerzenständer steht auf der Anrichte und sieht unschuldig aus. Das ist er auch."
+       },
+       {
+        "text": "und Sie haben mich aber auch erschreckt.",
+        "sagt": "„Das stimmt sogar“, sagt Emine. „Aber dann ist es auf einmal seine Schuld.“"
+       }
+      ]
+     },
+     {
+      "id": "frage",
+      "papier": "linie",
+      "text": "Und dann habe ich noch eine Frage:",
+      "gut": "„Noch eine Frage“, liest Emine. „Nach einem Kerzenständer. Das ist mutig.“",
+      "frueh": "Eine Frage, bevor alles andere gesagt ist? Fatma schüttelt selbst den Kopf.",
+      "falsch": [
+       {
+        "text": "Und jetzt reden wir nie wieder davon.",
+        "sagt": "„Dann bekommst du auch nie eine Antwort“, sagt Emine."
+       },
+       {
+        "text": "Und haben Sie vielleicht noch Fragen?",
+        "sagt": "Herr Schneider hat immer Fragen. Er schreibt sie auf einen Block. Lieber nicht."
+       }
+      ]
+     },
+     {
+      "id": "duerfte",
+      "papier": "skizze",
+      "text": "Dürfte ich vielleicht einmal Ihre Schatulle zeichnen?",
+      "gut": "Zum ersten Mal steht hinter dem „vielleicht“ noch etwas. Sogar ein Fragezeichen.",
+      "frueh": "„Dürfte ich“ kommt ganz zum Schluss. Sonst erschrickt er und hört den Rest nicht.",
+      "falsch": [
+       {
+        "text": "Dürfte ich vielleicht",
+        "sagt": "Da hört der Satz auf. An genau dieser Stelle ist Fatma jedes Mal stehen geblieben."
+       },
+       {
+        "text": "Ich zeichne jetzt einfach Ihre Schatulle.",
+        "sagt": "„Das ist keine Frage“, sagt Emine. Der rote Stift zuckt, aber sie legt ihn wieder hin."
+       }
+      ]
+     }
+    ],
+    "fremde": [
+     {
+      "id": "drache",
+      "papier": "tuete",
+      "text": "Kein Satz, sondern ein Drache mit Brille, der eine Schatulle bewacht. „Das hat niemand gesehen“, sagt Fatma. Die Augenbrauen sind sehr gut getroffen."
+     }
+    ]
+   },
+   "funde": {}
   },
   {
    "id": "r_wahlspruch",

@@ -11056,6 +11056,48 @@ class LEn extends L {
       'When the other side leans back, pull harder. When it goes slack, ease off.';
 
   @override
+  String get handgriff_knuell_hilfe =>
+      'Take one of the paper balls and pull it open slowly.';
+
+  @override
+  String get handgriff_knuell_riss =>
+      'Rip. Luckily there is sticky tape. Pull more slowly.';
+
+  @override
+  String get handgriff_knuell_gegen =>
+      'That only pushes the creases together. Smooth from the middle to the edge.';
+
+  @override
+  String get handgriff_knuell_lies => 'Which sentence is the true one? Tap it.';
+
+  @override
+  String get handgriff_knuell_ordne =>
+      'All the sentences are here. Drag them into an order you could say out loud.';
+
+  @override
+  String get handgriff_knuell_vorlesen => 'Read aloud';
+
+  @override
+  String get handgriff_knuell_stockt =>
+      'It falters here. This sentence comes too early.';
+
+  @override
+  String get handgriff_knuell_tipp_ziehen =>
+      'Pull the paper from the middle outwards, and do it slowly.';
+
+  @override
+  String get handgriff_knuell_tipp_glaetten =>
+      'Smooth it with your hand from the middle to the edge until you can read everything.';
+
+  @override
+  String get handgriff_knuell_tipp_lesen =>
+      'The right sentence leaves nothing out and doesn’t blame anybody.';
+
+  @override
+  String get handgriff_knuell_tipp_ordnen =>
+      'One sentence is in the right place now. Try reading it out loud.';
+
+  @override
   String get handgriff_blitz_hilfe =>
       'In the dark you only see what the flash shows you. Tap as soon as the door opens.';
 

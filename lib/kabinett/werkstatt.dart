@@ -94,6 +94,7 @@ class Werkstatt {
         'kasse' => _kasse(r, s, v),
         'kette' => _kette(r, s, v),
         'blitz' => _blitz(r, s, v),
+        'knuell' => _knuell(r, s, v),
         'pantomime' => _pantomime(r, s, v),
         'streifen' => _streifen(r, s, v),
         'klavier' => _klavier(r, s),

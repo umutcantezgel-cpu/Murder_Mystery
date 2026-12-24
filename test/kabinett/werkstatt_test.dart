@@ -154,6 +154,22 @@ void main() {
     }
   });
 
+  test('Ein zerknüllter Brief fängt mit dem Gruß an, hört mit einer Frage auf und nennt beide beim Namen', () {
+    for (final (stufe, saat, szene) in alle('knuell', 12)) {
+      final blaetter = (szene['blaetter']! as List).cast<Map<String, Object?>>(), texte = [for (final b in blaetter) b['text']! as String];
+      expect(blaetter.length, const [3, 4, 4, 5, 5][stufe - 1]);
+      expect(texte.last, endsWith('?'), reason: '$stufe $saat');
+      expect({for (final b in blaetter) b['papier']}, hasLength(blaetter.length));
+      expect(texte.first.endsWith(','), texte[1][0] == texte[1][0].toLowerCase(), reason: texte.join(' '));
+      for (final (i, b) in blaetter.indexed) {
+        expect(b.containsKey('frueh'), i > 0);
+        expect((b['falsch']! as List).length, stufe < 3 ? 1 : 2);
+      }
+      expect('$szene', isNot(contains('{A}')));
+      expect(texte.first, isNot(contains(szene['unterschrift']! as String)));
+    }
+  });
+
   test('In der Kette passt genau eine Reihe, und wer erwähnt wird, wird beim Namen genannt', () {
     for (final (stufe, saat, szene) in alle('kette', 12)) {
       final leute = (szene['leute']! as List).cast<Map<String, Object?>>(), n = leute.length;

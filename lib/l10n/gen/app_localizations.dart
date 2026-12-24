@@ -18083,6 +18083,72 @@ abstract class L {
   /// **'Lehnt sich da jemand zurück, dann zieh fester. Wird es locker, gib nach.'**
   String get handgriff_faust_tipp_halte;
 
+  /// Handgriff Knüll (zerknüllte Briefanfänge aufziehen, glatt streichen, den richtigen Satz finden und ordnen)
+  ///
+  /// In de, this message translates to:
+  /// **'Nimm eins der Knäuel und zieh es langsam auseinander.'**
+  String get handgriff_knuell_hilfe;
+
+  /// Handgriff Knüll (zerknüllte Briefanfänge aufziehen, glatt streichen, den richtigen Satz finden und ordnen)
+  ///
+  /// In de, this message translates to:
+  /// **'Ratsch. Zum Glück gibt es Klebeband. Zieh langsamer.'**
+  String get handgriff_knuell_riss;
+
+  /// Handgriff Knüll (zerknüllte Briefanfänge aufziehen, glatt streichen, den richtigen Satz finden und ordnen)
+  ///
+  /// In de, this message translates to:
+  /// **'So schiebst du die Falten nur zusammen. Streich von der Mitte zum Rand.'**
+  String get handgriff_knuell_gegen;
+
+  /// Handgriff Knüll (zerknüllte Briefanfänge aufziehen, glatt streichen, den richtigen Satz finden und ordnen)
+  ///
+  /// In de, this message translates to:
+  /// **'Welcher Satz stimmt? Tipp ihn an.'**
+  String get handgriff_knuell_lies;
+
+  /// Handgriff Knüll (zerknüllte Briefanfänge aufziehen, glatt streichen, den richtigen Satz finden und ordnen)
+  ///
+  /// In de, this message translates to:
+  /// **'Alle Sätze sind da. Zieh sie in die Reihenfolge, in der man sie sagen kann.'**
+  String get handgriff_knuell_ordne;
+
+  /// Handgriff Knüll (zerknüllte Briefanfänge aufziehen, glatt streichen, den richtigen Satz finden und ordnen)
+  ///
+  /// In de, this message translates to:
+  /// **'Vorlesen'**
+  String get handgriff_knuell_vorlesen;
+
+  /// Handgriff Knüll (zerknüllte Briefanfänge aufziehen, glatt streichen, den richtigen Satz finden und ordnen)
+  ///
+  /// In de, this message translates to:
+  /// **'Hier stockt es. Dieser Satz kommt zu früh.'**
+  String get handgriff_knuell_stockt;
+
+  /// Handgriff Knüll (zerknüllte Briefanfänge aufziehen, glatt streichen, den richtigen Satz finden und ordnen)
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh das Papier von der Mitte nach außen, und zwar langsam.'**
+  String get handgriff_knuell_tipp_ziehen;
+
+  /// Handgriff Knüll (zerknüllte Briefanfänge aufziehen, glatt streichen, den richtigen Satz finden und ordnen)
+  ///
+  /// In de, this message translates to:
+  /// **'Streich mit der Hand von der Mitte zum Rand, bis man alles lesen kann.'**
+  String get handgriff_knuell_tipp_glaetten;
+
+  /// Handgriff Knüll (zerknüllte Briefanfänge aufziehen, glatt streichen, den richtigen Satz finden und ordnen)
+  ///
+  /// In de, this message translates to:
+  /// **'Der richtige Satz lässt nichts weg und schiebt es auf niemanden.'**
+  String get handgriff_knuell_tipp_lesen;
+
+  /// Handgriff Knüll (zerknüllte Briefanfänge aufziehen, glatt streichen, den richtigen Satz finden und ordnen)
+  ///
+  /// In de, this message translates to:
+  /// **'Ein Satz liegt jetzt richtig. Lies es dir einmal laut vor.'**
+  String get handgriff_knuell_tipp_ordnen;
+
   /// Handgriff Blitz (im Dunkeln mit einem Fotoblitz festhalten, wer durch eine Tür geht)
   ///
   /// In de, this message translates to:

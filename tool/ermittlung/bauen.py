@@ -138,6 +138,8 @@ class Drehbuch:
             return teil  # was jemand sagt, wenn er das falsche noch einmal bekommt
         if zeichen in '!?' and teil.typ == 'steht' and any(w == 'handgriff' and 'kette' in t for _, w, t in b.texte):
             return teil  # was jemand sagt, wenn er falsch steht oder schon zugepackt hat
+        if zeichen == '!' and teil.typ == 'blatt' and any(w == 'handgriff' and 'knuell' in t for _, w, t in b.texte):
+            return teil  # was jemand sagt, wenn der Satz im Brief zu früh kommt
         if zeichen == '!' and teil.typ == 'gang' and any(w == 'handgriff' and 'blitz' in t for _, w, t in b.texte):
             return teil  # was gerufen wird, bevor jemand losgeht
         if zeichen == '!' and teil.typ == 'runde' and any(w == 'handgriff' and 'pantomime' in t for _, w, t in b.texte):
@@ -503,6 +505,17 @@ def handgriff(d, b, felder, kapitel):
                 szene['anfang'] = zusammen(d, zeilen)
             else:
                 szene.setdefault('falsch', []).append(zusammen(d, zeilen))
+            continue
+        if t.typ in ('blatt', 'fremd', 'anfang', 'reisst', 'gegen') and szene['handgriff'] == 'knuell':
+            if t.typ == 'blatt':
+                # `+blatt gruss papier=karo` mit `# ` und dem Satz, der stimmt, darunter, was jemand dazu sagt, mit `! `, was jemand sagt,
+                # wenn er im Brief zu früh kommt. Darunter je Satz, der nicht stimmt, `++statt` mit `# ` und dem, was jemand dazu sagt
+                szene.setdefault('blaetter', []).append({'id': t.id} | t.werte | {'text': titel(t), 'gut': zusammen(d, zeilen)} | ({'frueh': zusammen(d, t.worte_text('!'))} if t.worte_text('!') else {})
+                    | {'falsch': [{'text': titel(w), 'sagt': zusammen(d, w.worte_text(''))} for w in t.kinder]})
+            elif t.typ == 'fremd':
+                szene.setdefault('fremde', []).append({'id': t.id} | t.werte | {'text': zusammen(d, zeilen)})
+            else:
+                szene[t.typ] = zusammen(d, zeilen)
             continue
         if t.typ in ('gang', 'anfang', 'suppe', 'nochmal', 'daneben') and szene['handgriff'] == 'blitz':
             if t.typ == 'gang':

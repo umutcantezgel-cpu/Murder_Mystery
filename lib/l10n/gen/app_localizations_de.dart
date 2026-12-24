@@ -11100,6 +11100,48 @@ class LDe extends L {
       'Lehnt sich da jemand zurück, dann zieh fester. Wird es locker, gib nach.';
 
   @override
+  String get handgriff_knuell_hilfe =>
+      'Nimm eins der Knäuel und zieh es langsam auseinander.';
+
+  @override
+  String get handgriff_knuell_riss =>
+      'Ratsch. Zum Glück gibt es Klebeband. Zieh langsamer.';
+
+  @override
+  String get handgriff_knuell_gegen =>
+      'So schiebst du die Falten nur zusammen. Streich von der Mitte zum Rand.';
+
+  @override
+  String get handgriff_knuell_lies => 'Welcher Satz stimmt? Tipp ihn an.';
+
+  @override
+  String get handgriff_knuell_ordne =>
+      'Alle Sätze sind da. Zieh sie in die Reihenfolge, in der man sie sagen kann.';
+
+  @override
+  String get handgriff_knuell_vorlesen => 'Vorlesen';
+
+  @override
+  String get handgriff_knuell_stockt =>
+      'Hier stockt es. Dieser Satz kommt zu früh.';
+
+  @override
+  String get handgriff_knuell_tipp_ziehen =>
+      'Zieh das Papier von der Mitte nach außen, und zwar langsam.';
+
+  @override
+  String get handgriff_knuell_tipp_glaetten =>
+      'Streich mit der Hand von der Mitte zum Rand, bis man alles lesen kann.';
+
+  @override
+  String get handgriff_knuell_tipp_lesen =>
+      'Der richtige Satz lässt nichts weg und schiebt es auf niemanden.';
+
+  @override
+  String get handgriff_knuell_tipp_ordnen =>
+      'Ein Satz liegt jetzt richtig. Lies es dir einmal laut vor.';
+
+  @override
   String get handgriff_blitz_hilfe =>
       'Im Dunkeln siehst du nur, was der Blitz zeigt. Tippe, sobald die Tür aufgeht.';
 

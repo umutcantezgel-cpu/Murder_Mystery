@@ -890,6 +890,28 @@ Bilder: `bild/blitz.dart`.
 
 Der erste Tipp zeigt ab da einen Ring, der sich schließt, wenn die Tür aufgeht. Der zweite drückt bei der nächsten Tür selbst ab.
 
+## `knuell`: zerknüllte Briefe
+
+Drei bis sechs Papierknäuel, darin die Anläufe zu einem Brief. Antippen holt eins in die Mitte. Dann zieht man es von der Mitte nach
+außen auseinander (zu schnell, und es reißt), und streicht die Falten zum Rand hin glatt. Zur Mitte hin schiebt man sie nur
+zusammen. Auf jedem Blatt steht ein Satz, der stimmt, und einer oder zwei, die etwas weglassen oder es auf andere schieben. Der
+richtige löst sich und kommt in den Brief. Zum Schluss bringt man die Sätze in die richtige Reihenfolge und lässt vorlesen: Es
+stockt am ersten, der zu früh kommt, und was davor liegt, bleibt. Regeln: `knuell_spiel.dart`, Bilder: `bild/knuell.dart`.
+
+Das Papier ist ein Netz aus Dreiecken mit dem fertigen Blatt als Bild darauf. Schrift und Falten verziehen sich deshalb von selbst
+mit. Ein neues Papier braucht nur eine Zeile in `Knuellpapier` und einen Fall in `Knuellmaler._grund`.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `titel`, `auftrag`, `ende`, `id` | wie oben |
+| `blaetter` | in der Reihenfolge des Briefs: `id`, `papier` (`karo`, `linie`, `serviette`, `skizze`, `tuete`, `quittung`), `text`: der Satz, der stimmt, `gut`: was jemand dazu sagt, `frueh`: was jemand sagt, wenn er im Brief zu früh kommt (beim ersten nicht nötig), `falsch`: Liste mit `text` und `sagt` |
+| `fremde` | Blätter ohne Satz, mit einem Drachen darauf: `id`, `papier`, `text`: was jemand dazu sagt |
+| `unterschrift` | wer am Ende unterschreibt |
+| `anfang`, `reisst`, `gegen` | was zuerst dasteht, was beim ersten Riss gesagt wird, und was, wenn man die Falten zusammenschiebt |
+
+Jeder Tipp tut den nächsten Schritt gleich mit: aufziehen, glatt streichen, einen falschen Satz durchstreichen, einen Satz an
+seinen Platz legen.
+
 ## `kette`: jeder an seinen Platz
 
 Vier bis acht Leute an einem Kabel, oder hintereinander im Dunkeln. Antippen: Jemand sagt, wo er stehen will. Ziehen: Er geht

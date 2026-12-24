@@ -734,6 +734,21 @@ const faustSzene = <String, Object?>{
   ],
 };
 
+const knuellSzene = <String, Object?>{
+  'handgriff': 'knuell',
+  'id': 'knuell',
+  'titel': 'Dürfte ich',
+  'auftrag': 'Streich die Blätter glatt.',
+  'blaetter': [
+    {'id': 'gruss', 'papier': 'karo', 'text': 'Guten Morgen, Herr Schneider.', 'gut': 'Damit fängt es an.', 'falsch': [{'text': 'Hallo, Sie da!', 'sagt': 'Lieber nicht.'}, {'text': 'Sehr geehrte Schatulle,', 'sagt': 'Sie antwortet nicht.'}]},
+    {'id': 'leid', 'papier': 'serviette', 'text': 'Es tut mir leid.', 'gut': 'Der ist es.', 'frueh': 'Erst der Gruß.', 'falsch': [{'text': 'Es war der Kerzenständer.', 'sagt': 'Der war es nicht.'}]},
+    {'id': 'frage', 'papier': 'skizze', 'text': 'Dürfte ich vielleicht einmal Ihre Schatulle zeichnen?', 'gut': 'Ein Fragezeichen.', 'frueh': 'Die Frage kommt zum Schluss.', 'falsch': [{'text': 'Dürfte ich vielleicht', 'sagt': 'Da hört es auf.'}, {'text': 'Ich zeichne jetzt.', 'sagt': 'Das ist keine Frage.'}]},
+  ],
+  'fremde': [{'id': 'drache', 'papier': 'tuete', 'text': 'Ein Drache.'}],
+  'reisst': 'Ratsch.',
+  'unterschrift': 'Fatma',
+};
+
 const blitzSzene = <String, Object?>{
   'handgriff': 'blitz',
   'id': 'blitz',

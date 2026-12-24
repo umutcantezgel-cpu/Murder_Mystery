@@ -197,6 +197,9 @@ enum HandgriffArt {
   /// Im Dunkeln mit einem Blitz festhalten, wer durch eine Tür geht (`BlitzSpiel`).
   blitz,
 
+  /// Zerknüllte Briefanfänge aufziehen, glatt streichen und den Satz darin finden, der stimmt (`KnuellSpiel`).
+  knuell,
+
   /// Papierstreifen aneinanderlegen, bis die Risskanten passen, auch verkohlte und solche in Spiegelschrift.
   streifen,
 
