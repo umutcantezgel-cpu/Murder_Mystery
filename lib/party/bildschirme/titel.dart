@@ -146,13 +146,13 @@ class _Lichtschein extends StatefulWidget {
   State<_Lichtschein> createState() => _LichtscheinState();
 }
 
-class _LichtscheinState extends State<_Lichtschein> with SingleTickerProviderStateMixin {
+class _LichtscheinState extends State<_Lichtschein> with RuhigerTakt {
   late final AnimationController _takt;
 
   @override
   void initState() {
     super.initState();
-    _takt = AnimationController(vsync: this, duration: const Duration(seconds: 4))..repeat();
+    _takt = AnimationController(vsync: ruhig, duration: const Duration(seconds: 4))..repeat();
   }
 
   @override

@@ -45,7 +45,7 @@ typedef _Regung = ({Miene miene, double lid, double mund});
 class _LebendesPortraitState extends State<LebendesPortrait> with SingleTickerProviderStateMixin {
   late final _uhr = createTicker(_lebe);
 
-  /// Der Takt im Browser. Ein laufender `Ticker` ließe dort jedes Bild des Monitors die ganze Seite neu zeichnen.
+  /// Der Takt im Browser ([Ruhetakt]). Ein laufender `Ticker` ließe dort jedes Bild des Monitors die ganze Seite neu zeichnen.
   Timer? _takt;
   late ValueListenable<TickerModeData> _sichtbar;
   late final _z = math.Random(widget.look.hashCode ^ identityHashCode(this));
@@ -74,12 +74,7 @@ class _LebendesPortraitState extends State<LebendesPortrait> with SingleTickerPr
       _regung.value = (miene: _nach, lid: 0, mund: 0);
       _atem.value = 0;
     } else if (Schonung.an) {
-      var schlaege = 0;
-      _takt ??= Timer.periodic(const Duration(milliseconds: 50), (uhr) {
-        final vergangen = (uhr.tick - schlaege) * 50000;
-        schlaege = uhr.tick;
-        if (_sichtbar.value.enabled) _lebe(Duration(microseconds: (_zeit * 1e6).round() + vergangen));
-      });
+      if (_takt == null) _schlage();
     } else if (!_uhr.isActive) {
       _uhr.start();
     }
@@ -104,6 +99,14 @@ class _LebendesPortraitState extends State<LebendesPortrait> with SingleTickerPr
     _atem.dispose();
     _tafel?.dispose();
     super.dispose();
+  }
+
+  void _schlage() {
+    final von = Ruhetakt.uhr();
+    _takt = Timer(Ruhetakt.bis, () {
+      if (_sichtbar.value.enabled) _lebe(Duration(microseconds: (_zeit * 1e6).round() + Ruhetakt.uhr() - von));
+      _schlage();
+    });
   }
 
   void _lebe(Duration seit) {

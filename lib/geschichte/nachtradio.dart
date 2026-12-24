@@ -251,8 +251,8 @@ class _Sender extends StatefulWidget {
   State<_Sender> createState() => _SenderState();
 }
 
-class _SenderState extends State<_Sender> with SingleTickerProviderStateMixin {
-  late final AnimationController _c = AnimationController(vsync: this, duration: const Duration(seconds: 5));
+class _SenderState extends State<_Sender> with RuhigerTakt {
+  late final AnimationController _c = AnimationController(vsync: ruhig, duration: const Duration(seconds: 5));
 
   void _stelle() {
     final an = widget.laeuft && !MBewegung.ruhig(context);
@@ -391,8 +391,8 @@ class _Pegel extends StatefulWidget {
   State<_Pegel> createState() => _PegelState();
 }
 
-class _PegelState extends State<_Pegel> with SingleTickerProviderStateMixin {
-  late final AnimationController _c = AnimationController(vsync: this, duration: const Duration(seconds: 3));
+class _PegelState extends State<_Pegel> with RuhigerTakt {
+  late final AnimationController _c = AnimationController(vsync: ruhig, duration: const Duration(seconds: 3));
 
   @override
   void didChangeDependencies() {

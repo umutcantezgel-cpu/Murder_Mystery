@@ -16,6 +16,7 @@ import '../l10n/lookup.dart';
 import '../l10n/sprache.dart';
 import '../party/karten_aktion.dart';
 import '../session/game_session.dart';
+import '../stil/ruhiger_takt.dart';
 import '../stil/schonung.dart';
 import '../ui/pfade.dart';
 import 'iso_math.dart';
@@ -1056,6 +1057,12 @@ class MordakteGame extends Game with KeyboardEvents {
     if (!v) _wecke();
   }
 
+  /// Hinter dem Fenster hat sich etwas geändert: Die Welt lebt noch einmal kurz auf.
+  void ruehre() {
+    _verdecktSeit = 0;
+    _wecke();
+  }
+
   /// Nur Bühne hinter einem Text: Dafür reicht ein ruhigerer Takt.
   bool begleitet = false;
 
@@ -1081,7 +1088,9 @@ class MordakteGame extends Game with KeyboardEvents {
     if (!Schonung.an) return;
     pauseEngine();
     _letztesBild = null;
-    _anlauf.lausche(true);
+    _anlauf
+      ..weiter = _wecke
+      ..lausche(true);
     _wecke();
   }
 
@@ -1116,13 +1125,19 @@ class MordakteGame extends Game with KeyboardEvents {
     }
     if (_verdeckt) _verdecktSeit += math.min(dt, 0.25);
     stepEngine(stepTime: dt);
-    if (!bereit.value) return _wecke();
+    if (!bereit.value) {
+      if (!_anlauf.offen) return _wecke();
+      // Bis der Schritt gemeldet ist, wäre jedes weitere Bild vergeudet. Nur ab und zu eines:
+      // Der Browser sammelt seine Meldungen und gibt sie erst mit einem späteren Bild heraus.
+      _naechstes = Timer(const Duration(milliseconds: 100), _wecke);
+      return;
+    }
     if (_steht) {
       _letztesBild = null;
       return;
     }
     if (!_stillstand) return _wecke();
-    _naechstes = Timer(Duration(milliseconds: begleitet ? 66 : 40), _wecke);
+    _naechstes = Timer(begleitet ? Ruhetakt.bis : const Duration(milliseconds: 40), _wecke);
   }
 
   /// Zeichnet die verdeckte Welt als ein einziges Bild; `false`, wenn sie lebt.

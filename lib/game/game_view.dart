@@ -33,6 +33,7 @@ class GameView extends StatefulWidget {
     required this.session,
     this.steuerung = true,
     this.verdeckt = false,
+    this.regung,
     this.kameraPassend = false,
     this.sichtRand = SzenenRand.keiner,
     this.umgebung,
@@ -63,6 +64,9 @@ class GameView extends StatefulWidget {
 
   /// Liegt ein Fenster darüber, bleibt die Welt im Browser stehen ([MordakteGame.verdeckt]).
   final bool verdeckt;
+
+  /// Ändert sich dieser Wert, regt sich auch die verdeckte Welt noch einmal ([MordakteGame.ruehre]).
+  final Object? regung;
 
   /// Was im Browser zu sehen ist, solange der Ort noch entsteht ([MordakteGame.bereit]).
   /// Ohne Angabe die Farbe der Umgebung.
@@ -137,6 +141,7 @@ class _GameViewState extends State<GameView> {
       ..kameraPassend = widget.kameraPassend
       ..sichtRand = widget.sichtRand
       ..umgebung = widget.umgebung;
+    if (old.regung != widget.regung) _game.ruehre();
     if (!identical(old.session, widget.session)) {
       final prev = _game;
       _game = _createGame(widget.session);
