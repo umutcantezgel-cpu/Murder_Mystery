@@ -93,6 +93,15 @@ class _HandgriffRahmenState extends State<HandgriffRahmen> {
   final _fokus = FocusNode(debugLabel: 'handgriff');
 
   @override
+  void initState() {
+    super.initState();
+    // Löst die Szene ein Fenster ab, hat das im selben Bild noch den Fokus, und `autofocus` ginge leer aus.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted && widget.auflage == null && !_fokus.hasFocus) _fokus.requestFocus();
+    });
+  }
+
+  @override
   void didUpdateWidget(HandgriffRahmen alt) {
     super.didUpdateWidget(alt);
     if (alt.auflage != null && widget.auflage == null) _fokus.requestFocus();

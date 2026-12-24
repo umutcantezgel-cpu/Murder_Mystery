@@ -3,6 +3,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/handgriffe/handgriff_szene.dart';
 import 'package:mordakte/handgriffe/scheibe.dart';
+import 'package:mordakte/l10n/gen/app_localizations.dart';
+import 'package:mordakte/stil/stil.dart';
 
 import '../party_widgets/hilfe.dart';
 import 'probe.dart';
@@ -40,6 +42,38 @@ void main() {
       await t.tap(find.byKey(_pruefen));
       await warte(t, 45);
       expect(fertig.single.guete, 2);
+    });
+
+    testWidgets('Löst es ein Fenster ab, gehören ihm die Tasten sofort', (t) async {
+      final staende = <Object>[], offen = ValueNotifier(0);
+      await t.pumpWidget(MaterialApp(
+        theme: buildMordakteTheme(),
+        locale: const Locale('de'),
+        localizationsDelegates: L.localizationsDelegates,
+        supportedLocales: L.supportedLocales,
+        home: Scaffold(
+          body: ValueListenableBuilder(
+            valueListenable: offen,
+            builder: (_, stufe, _) => Stack(
+              children: [
+                // Die Spielwelt dahinter hatte die Tasten zuerst.
+                const Focus(autofocus: true, child: SizedBox.expand()),
+                if (stufe == 1) MFokusFang(child: TextButton(onPressed: () {}, child: const Text('öffnen'))),
+                if (stufe == 2) HandgriffSzene(szene: zahlenschlossSzene, onStand: staende.add, onFertig: (_) {}, onZurueck: () {}),
+              ],
+            ),
+          ),
+        ),
+      ));
+      await t.pump();
+      for (final stufe in [1, 2]) {
+        offen.value = stufe;
+        await t.pump();
+        await t.pump(const Duration(milliseconds: 50));
+      }
+      await t.sendKeyEvent(LogicalKeyboardKey.digit3, character: '3');
+      await warte(t);
+      expect(staende.last, [3, 0, 0, 0]);
     });
 
     testWidgets('Ziffern tippen, Eingabe öffnet', (t) async {

@@ -174,6 +174,8 @@ class _GameViewState extends State<GameView> {
 
   void _onDown(PointerDownEvent e, Size size) {
     if (!_focus.hasFocus) _focus.requestFocus();
+    // Solange die Welt noch hinter dem Vorhang entsteht, führt kein Klick irgendwohin.
+    if (!_game.bereit.value) return;
     final p = e.localPosition;
     _downZeit[e.pointer] = DateTime.now();
     _weiteste[e.pointer] = 0;
