@@ -24,6 +24,8 @@ RAETSEL = {'schloss', 'reihe', 'zuordnen', 'scheibe', 'gitter', 'auswahl', 'hand
 BILDER = set(re.findall(r'`([^`]+)`', next(z for z in (WURZEL / 'docs/HANDGRIFFE.md').read_text(encoding='utf-8').splitlines() if z.startswith('`was` ist eins von')))) - {'was'}
 
 FALKENPLAETZE = set(re.findall(r"^    '(\w+)': \(ort:", (WURZEL / 'lib/handgriffe/bild/zehner.dart').read_text(encoding='utf-8'), re.M))
+# Wer beim Danebensehen einen Namen hat (lib/handgriffe/bild/klasse.dart)
+KLASSENKINDER = {'nuri', 'carla', 'bo', 'jette', 'milo', 'fritzi', 'kasimir', 'mailin', 'oskar'}
 GERAEUSCHE = {'kokosnuss', 'donnerblech', 'erbsensieb', 'windmaschine', 'zellophan', 'handschuh', 'staerkebeutel', 'tuerchen', 'kieskiste', 'lineal', 'wasserschuessel'}
 
 
@@ -309,6 +311,14 @@ def handgriff(d, b, felder, kapitel):
                 raise Fehler(f'Zeile {t.nr}: Platz „{t.werte["ort"]}“ gibt es im Fernrohr nicht')
             szene.setdefault('ziele', []).append({'id': t.id, 'ort': t.werte['ort'], 'name': titel(t), 'text': '\n'.join(zeilen)})
             d.en.setdefault('\n'.join(zeilen), '\n'.join(d.en[z] for z in zeilen))
+            if 'gibt' in t.werte:
+                funde[t.id] = liste(t.werte['gibt'])
+            continue
+        if t.typ == 'kind' and szene['handgriff'] == 'daneben':
+            # `+kind carla gibt=`, `# Carla`, erste Zeile: wen man sucht, zweite: was das Kind dann sagt.
+            if t.id not in KLASSENKINDER:
+                raise Fehler(f'Zeile {t.nr}: Kind „{t.id}“ sitzt nicht in lib/handgriffe/bild/klasse.dart')
+            szene.setdefault('kinder', []).append({'id': t.id, 'name': titel(t), 'text': zeilen[0], 'antwort': zeilen[1]})
             if 'gibt' in t.werte:
                 funde[t.id] = liste(t.werte['gibt'])
             continue

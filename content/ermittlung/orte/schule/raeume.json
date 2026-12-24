@@ -1,0 +1,2090 @@
+{
+ "settingId": "schule",
+ "massstab": "1 Kachel = 1 Meter; x nach Osten, y nach Süden.",
+ "raster": {
+  "breite": 53,
+  "hoehe": 29
+ },
+ "rooms": [
+  {
+   "id": "schulhof",
+   "name": "Schulhof",
+   "anzeigename": "Schulhof",
+   "widthMeters": 11,
+   "rechteck": {
+    "x": 1,
+    "y": 1,
+    "b": 11,
+    "l": 17
+   },
+   "boden": "asphalt",
+   "features": [
+    "Linde",
+    "Tischtennisplatte",
+    "Fahrradständer"
+   ],
+   "beschreibung": "Eine Linde, eine Tischtennisplatte und ein aufgemaltes Hüpfspiel, das bei neun aufhört. Bei zehn war die Farbe alle."
+  },
+  {
+   "id": "direktorat",
+   "name": "Direktorat",
+   "anzeigename": "Direktorat",
+   "widthMeters": 6,
+   "rechteck": {
+    "x": 13,
+    "y": 1,
+    "b": 6,
+    "l": 8
+   },
+   "boden": "carpet",
+   "features": [
+    "Schreibtisch",
+    "Stuhl für Besuch",
+    "Zimmerpflanze"
+   ],
+   "beschreibung": "Vor dem Schreibtisch steht ein Stuhl, auf dem jeder sofort wieder zwölf ist."
+  },
+  {
+   "id": "lehrerzimmer",
+   "name": "Lehrerzimmer",
+   "anzeigename": "Lehrerzimmer",
+   "widthMeters": 11,
+   "rechteck": {
+    "x": 20,
+    "y": 1,
+    "b": 11,
+    "l": 8
+   },
+   "boden": "linoleum",
+   "features": [
+    "Postfächer",
+    "Kopierer",
+    "ein Stuhl je Meinung"
+   ],
+   "beschreibung": "Hier riecht es nach Pfefferminztee, Kreide und Montag. Es ist Dienstag."
+  },
+  {
+   "id": "physiksaal",
+   "name": "Physiksaal",
+   "anzeigename": "Physiksaal",
+   "widthMeters": 11,
+   "rechteck": {
+    "x": 32,
+    "y": 1,
+    "b": 11,
+    "l": 8
+   },
+   "boden": "planks",
+   "features": [
+    "Versuchstisch",
+    "Skelett aus Bio",
+    "Luke in der Decke"
+   ],
+   "beschreibung": "Steile Bänke, ein langer Versuchstisch und eine Luke in der Decke. Darunter klebt ein Schild: Undicht."
+  },
+  {
+   "id": "sternwarte",
+   "name": "Sternwarte",
+   "anzeigename": "Sternwarte",
+   "widthMeters": 8,
+   "rechteck": {
+    "x": 44,
+    "y": 1,
+    "b": 8,
+    "l": 8
+   },
+   "boden": "planks",
+   "features": [
+    "Fernrohr",
+    "Kuppel",
+    "Sternkarte an der Wand"
+   ],
+   "beschreibung": "Acht Meter über dem Schulhof, unter einer Kuppel aus Blech. Hier oben ist es achtunddreißig Jahre lang derselbe Abend geblieben."
+  },
+  {
+   "id": "halle",
+   "name": "Eingangshalle",
+   "anzeigename": "Eingangshalle",
+   "widthMeters": 14,
+   "rechteck": {
+    "x": 13,
+    "y": 10,
+    "b": 14,
+    "l": 8
+   },
+   "boden": "checker",
+   "features": [
+    "Schwarzes Brett",
+    "Pokale",
+    "Treppe mit gelben Stufen"
+   ],
+   "beschreibung": "Schachbrettfliesen, ein Schwarzes Brett und ein Gong, der immer drei Minuten zu spät kommt."
+  },
+  {
+   "id": "klasse",
+   "name": "Klasse sieben b",
+   "anzeigename": "Klasse sieben b",
+   "widthMeters": 15,
+   "rechteck": {
+    "x": 28,
+    "y": 10,
+    "b": 15,
+    "l": 8
+   },
+   "boden": "planks",
+   "features": [
+    "Tafel",
+    "achtundzwanzig Tische",
+    "Tür zum Kartenraum"
+   ],
+   "beschreibung": "Achtundzwanzig Tische, achtundzwanzig Stühle und eine Tafel, die so sauber ist, dass es auffällt."
+  },
+  {
+   "id": "kartenraum",
+   "name": "Kartenraum",
+   "anzeigename": "Kartenraum",
+   "widthMeters": 8,
+   "rechteck": {
+    "x": 44,
+    "y": 10,
+    "b": 8,
+    "l": 8
+   },
+   "boden": "planks",
+   "features": [
+    "Landkarten",
+    "Globus",
+    "Klassenfotos"
+   ],
+   "beschreibung": "Aufgerollte Länder, die es zum Teil nicht mehr gibt, und Klassenfotos bis unter die Decke."
+  },
+  {
+   "id": "mensa",
+   "name": "Mensa",
+   "anzeigename": "Mensa",
+   "widthMeters": 14,
+   "rechteck": {
+    "x": 1,
+    "y": 19,
+    "b": 14,
+    "l": 9
+   },
+   "boden": "tiles",
+   "features": [
+    "Essensausgabe",
+    "lange Tische",
+    "Tafel mit Fragezeichen"
+   ],
+   "beschreibung": "Auf der Tafel steht, was es gibt. Heute steht da nur ein Fragezeichen. Es ist nicht das erste."
+  },
+  {
+   "id": "werkstatt",
+   "name": "Werkstatt",
+   "anzeigename": "Werkstatt",
+   "widthMeters": 8,
+   "rechteck": {
+    "x": 16,
+    "y": 19,
+    "b": 8,
+    "l": 9
+   },
+   "boden": "stone",
+   "features": [
+    "Werkbank",
+    "gelbe Farbe",
+    "Reparaturzettel"
+   ],
+   "beschreibung": "Hier kommt alles an, was in der Schule kaputtgeht, und geht wieder weg, wenn es heil ist. Dazwischen brennt immer Licht."
+  },
+  {
+   "id": "turnhalle",
+   "name": "Turnhalle",
+   "anzeigename": "Turnhalle",
+   "widthMeters": 18,
+   "rechteck": {
+    "x": 25,
+    "y": 19,
+    "b": 18,
+    "l": 9
+   },
+   "boden": "parquet",
+   "features": [
+    "Sprungkasten",
+    "Sprossenwand",
+    "Matten"
+   ],
+   "beschreibung": "Es quietscht bei jedem Schritt. Wer hier ein Geheimnis hat, zieht die Schuhe aus."
+  }
+ ],
+ "tueren": [
+  {
+   "id": "schultor",
+   "name": "Eingang vom Schulhof",
+   "von": "schulhof",
+   "nach": "halle",
+   "kacheln": [
+    [
+     12,
+     13
+    ]
+   ],
+   "art": "gläserne Schwingtür",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "direktor_tuer",
+   "name": "Tür zum Direktorat",
+   "von": "halle",
+   "nach": "direktorat",
+   "kacheln": [
+    [
+     15,
+     9
+    ]
+   ],
+   "art": "gepolsterte Tür",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "lehrer_tuer",
+   "name": "Tür zum Lehrerzimmer",
+   "von": "halle",
+   "nach": "lehrerzimmer",
+   "kacheln": [
+    [
+     23,
+     9
+    ]
+   ],
+   "art": "Tür mit einem Schild: Bitte klopfen",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "durchgang",
+   "name": "Tür für den kurzen Weg",
+   "von": "direktorat",
+   "nach": "lehrerzimmer",
+   "kacheln": [
+    [
+     19,
+     5
+    ]
+   ],
+   "art": "schmale Tür",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "physik_tuer",
+   "name": "Tür zum Physiksaal",
+   "von": "lehrerzimmer",
+   "nach": "physiksaal",
+   "kacheln": [
+    [
+     31,
+     5
+    ]
+   ],
+   "art": "Doppeltür",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "klassen_tuer",
+   "name": "Tür der sieben b",
+   "von": "halle",
+   "nach": "klasse",
+   "kacheln": [
+    [
+     27,
+     13
+    ]
+   ],
+   "art": "blaue Klassentür",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "hintertuer",
+   "name": "Hintertür zum Physiksaal",
+   "von": "physiksaal",
+   "nach": "klasse",
+   "kacheln": [
+    [
+     40,
+     9
+    ]
+   ],
+   "art": "Tür mit Treppe",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "luke",
+   "name": "Luke zur Sternwarte",
+   "von": "physiksaal",
+   "nach": "sternwarte",
+   "kacheln": [
+    [
+     43,
+     4
+    ]
+   ],
+   "art": "Luke mit Leiter",
+   "zustand": "offen",
+   "quietscht": true
+  },
+  {
+   "id": "karten_tuer",
+   "name": "Tür zum Kartenraum",
+   "von": "klasse",
+   "nach": "kartenraum",
+   "kacheln": [
+    [
+     43,
+     13
+    ]
+   ],
+   "art": "schmale Holztür",
+   "zustand": "offen",
+   "quietscht": true
+  },
+  {
+   "id": "mensa_tuer",
+   "name": "Tür zur Mensa",
+   "von": "halle",
+   "nach": "mensa",
+   "kacheln": [
+    [
+     14,
+     18
+    ]
+   ],
+   "art": "Pendeltür",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "hof_mensa",
+   "name": "Hoftür der Mensa",
+   "von": "schulhof",
+   "nach": "mensa",
+   "kacheln": [
+    [
+     5,
+     18
+    ]
+   ],
+   "art": "Tür mit einem Keil",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "werkstatt_tuer",
+   "name": "Tür zur Werkstatt",
+   "von": "halle",
+   "nach": "werkstatt",
+   "kacheln": [
+    [
+     19,
+     18
+    ]
+   ],
+   "art": "Stahltür",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "hallen_tuer",
+   "name": "Tür zur Turnhalle",
+   "von": "halle",
+   "nach": "turnhalle",
+   "kacheln": [
+    [
+     26,
+     18
+    ]
+   ],
+   "art": "Schwingtür",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "geraete_tuer",
+   "name": "Tor zum Geräteraum",
+   "von": "werkstatt",
+   "nach": "turnhalle",
+   "kacheln": [
+    [
+     24,
+     24
+    ]
+   ],
+   "art": "Rolltor",
+   "zustand": "offen",
+   "quietscht": false
+  }
+ ],
+ "einrichtung": [
+  {
+   "id": "linde",
+   "name": "Alte Linde",
+   "typ": "tree",
+   "x": 5,
+   "y": 5,
+   "blockiert": true
+  },
+  {
+   "id": "lindenbank",
+   "name": "Bank um die Linde",
+   "typ": "party_bank",
+   "x": 6,
+   "y": 6,
+   "blockiert": true
+  },
+  {
+   "id": "platte",
+   "name": "Tischtennisplatte aus Beton",
+   "typ": "table",
+   "x": 8,
+   "y": 9,
+   "blockiert": true
+  },
+  {
+   "id": "raeder_a",
+   "name": "Fahrrad mit Korb",
+   "typ": "crate",
+   "x": 2,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "raeder_b",
+   "name": "Fahrrad, sehr klein",
+   "typ": "crate",
+   "x": 3,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "raeder_c",
+   "name": "Fahrrad ohne Sattel",
+   "typ": "crate",
+   "x": 4,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "raeder_d",
+   "name": "Fahrrad, frisch geputzt",
+   "typ": "crate",
+   "x": 5,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "hofkorb",
+   "name": "Basketballkorb",
+   "typ": "statue",
+   "x": 9,
+   "y": 3,
+   "blockiert": true
+  },
+  {
+   "id": "hofbank",
+   "name": "Bank mit Schnitzereien",
+   "typ": "party_bank",
+   "x": 2,
+   "y": 9,
+   "blockiert": true
+  },
+  {
+   "id": "hofbank_2",
+   "name": "Bank für die Großen",
+   "typ": "party_bank",
+   "x": 2,
+   "y": 13,
+   "blockiert": true
+  },
+  {
+   "id": "hofmuell",
+   "name": "Mülltonne voller Apfelkerne",
+   "typ": "barrel",
+   "x": 1,
+   "y": 16,
+   "blockiert": true
+  },
+  {
+   "id": "hoflaterne",
+   "name": "Laterne am Tor",
+   "typ": "party_laterne",
+   "x": 10,
+   "y": 15,
+   "blockiert": true
+  },
+  {
+   "id": "hofhecke_1",
+   "name": "Buchsbaum",
+   "typ": "bush",
+   "x": 8,
+   "y": 17,
+   "blockiert": true
+  },
+  {
+   "id": "hofhecke_2",
+   "name": "Buchsbaum",
+   "typ": "bush",
+   "x": 9,
+   "y": 17,
+   "blockiert": true
+  },
+  {
+   "id": "hofhecke_3",
+   "name": "Buchsbaum",
+   "typ": "bush",
+   "x": 10,
+   "y": 17,
+   "blockiert": true
+  },
+  {
+   "id": "papiertonne",
+   "name": "Tonne für Altpapier",
+   "typ": "barrel",
+   "x": 1,
+   "y": 5,
+   "blockiert": true
+  },
+  {
+   "id": "direktorpult",
+   "name": "Schreibtisch der Direktorin",
+   "typ": "desk",
+   "x": 16,
+   "y": 3,
+   "blockiert": true
+  },
+  {
+   "id": "direktorstuhl",
+   "name": "Drehstuhl",
+   "typ": "chair",
+   "x": 16,
+   "y": 2,
+   "blockiert": true
+  },
+  {
+   "id": "suenderstuhl",
+   "name": "Stuhl für Besuch",
+   "typ": "chair",
+   "x": 16,
+   "y": 5,
+   "blockiert": true
+  },
+  {
+   "id": "schuelerkartei",
+   "name": "Karteischrank mit Fotos",
+   "typ": "cabinet",
+   "x": 13,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "direktorregal",
+   "name": "Regal mit Jahrbüchern",
+   "typ": "bookshelf",
+   "x": 14,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "direktorpflanze",
+   "name": "Gummibaum mit Namensschild",
+   "typ": "plant",
+   "x": 18,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "direktorlampe",
+   "name": "Stehlampe",
+   "typ": "lamp",
+   "x": 13,
+   "y": 7,
+   "blockiert": true
+  },
+  {
+   "id": "lehrertisch_1",
+   "name": "Langer Tisch im Lehrerzimmer",
+   "typ": "table",
+   "x": 24,
+   "y": 4,
+   "blockiert": true
+  },
+  {
+   "id": "lehrertisch_2",
+   "name": "Langer Tisch mit Heftstapeln",
+   "typ": "table",
+   "x": 25,
+   "y": 4,
+   "blockiert": true
+  },
+  {
+   "id": "lehrertisch_3",
+   "name": "Langer Tisch mit Tassen",
+   "typ": "table",
+   "x": 26,
+   "y": 4,
+   "blockiert": true
+  },
+  {
+   "id": "lehrerstuhl_1",
+   "name": "Stuhl von Herrn Prange",
+   "typ": "chair",
+   "x": 24,
+   "y": 6,
+   "blockiert": true
+  },
+  {
+   "id": "lehrerstuhl_2",
+   "name": "Stuhl von Herrn Kessler",
+   "typ": "chair",
+   "x": 26,
+   "y": 6,
+   "blockiert": true
+  },
+  {
+   "id": "lehrerstuhl_3",
+   "name": "Stuhl für Referendare",
+   "typ": "chair",
+   "x": 25,
+   "y": 2,
+   "blockiert": true
+  },
+  {
+   "id": "postfaecher",
+   "name": "Postfächer der Lehrer",
+   "typ": "cabinet",
+   "x": 21,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "postfaecher_2",
+   "name": "Postfächer von K bis Z",
+   "typ": "cabinet",
+   "x": 22,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "kopierer",
+   "name": "Kopierer",
+   "typ": "cabinet",
+   "x": 28,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "loesungsschrank",
+   "name": "Schrank mit den Arbeiten",
+   "typ": "cabinet",
+   "x": 30,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "teetisch",
+   "name": "Teetisch",
+   "typ": "table",
+   "x": 29,
+   "y": 7,
+   "blockiert": true
+  },
+  {
+   "id": "garderobe",
+   "name": "Garderobe mit einem Mantel",
+   "typ": "party_jackenstaender",
+   "x": 20,
+   "y": 7,
+   "blockiert": true
+  },
+  {
+   "id": "lehrerlampe",
+   "name": "Stehlampe im Lehrerzimmer",
+   "typ": "lamp",
+   "x": 30,
+   "y": 8,
+   "blockiert": true
+  },
+  {
+   "id": "lehrersofa",
+   "name": "Sofa, durchgesessen",
+   "typ": "sofa",
+   "x": 24,
+   "y": 8,
+   "blockiert": true
+  },
+  {
+   "id": "versuch_1",
+   "name": "Versuchstisch mit Pendel",
+   "typ": "counter",
+   "x": 35,
+   "y": 3,
+   "blockiert": true
+  },
+  {
+   "id": "versuch_2",
+   "name": "Versuchstisch mit Magneten",
+   "typ": "counter",
+   "x": 36,
+   "y": 3,
+   "blockiert": true
+  },
+  {
+   "id": "versuch_3",
+   "name": "Versuchstisch mit Waage",
+   "typ": "counter",
+   "x": 37,
+   "y": 3,
+   "blockiert": true
+  },
+  {
+   "id": "physikbank_1",
+   "name": "Physikbank",
+   "typ": "party_bank",
+   "x": 34,
+   "y": 6,
+   "blockiert": true
+  },
+  {
+   "id": "physikbank_2",
+   "name": "Physikbank",
+   "typ": "party_bank",
+   "x": 36,
+   "y": 6,
+   "blockiert": true
+  },
+  {
+   "id": "physikbank_3",
+   "name": "Physikbank",
+   "typ": "party_bank",
+   "x": 38,
+   "y": 6,
+   "blockiert": true
+  },
+  {
+   "id": "skelett",
+   "name": "Skelett mit einem Turnbeutel",
+   "typ": "statue",
+   "x": 32,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "physikschrank",
+   "name": "Vitrine mit Linsen",
+   "typ": "cabinet",
+   "x": 33,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "physikschrank_2",
+   "name": "Schrank mit Kabeln",
+   "typ": "cabinet",
+   "x": 39,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "luftpumpe",
+   "name": "Schrank mit der Brille vom Augenarzt",
+   "typ": "cabinet",
+   "x": 41,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "physiklampe",
+   "name": "Stehlampe im Physiksaal",
+   "typ": "lamp",
+   "x": 32,
+   "y": 8,
+   "blockiert": true
+  },
+  {
+   "id": "teleskop",
+   "name": "Großes Fernrohr auf einem Sockel",
+   "typ": "statue",
+   "x": 47,
+   "y": 4,
+   "blockiert": true
+  },
+  {
+   "id": "sternkarte",
+   "name": "Sternkarte aus Farbe",
+   "typ": "cabinet",
+   "x": 46,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "sternkarte_2",
+   "name": "Sternkarte mit achtundzwanzig Namen",
+   "typ": "cabinet",
+   "x": 47,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "kurbel",
+   "name": "Kurbel der Kuppel",
+   "typ": "crate",
+   "x": 50,
+   "y": 2,
+   "blockiert": true
+  },
+  {
+   "id": "sternkiste",
+   "name": "Kiste mit Decken",
+   "typ": "crate",
+   "x": 51,
+   "y": 7,
+   "blockiert": true
+  },
+  {
+   "id": "sternhocker",
+   "name": "Hocker",
+   "typ": "seat",
+   "x": 45,
+   "y": 6,
+   "blockiert": true
+  },
+  {
+   "id": "sternlampe",
+   "name": "Lampe mit rotem Schirm",
+   "typ": "lamp",
+   "x": 44,
+   "y": 8,
+   "blockiert": true
+  },
+  {
+   "id": "brett",
+   "name": "Schwarzes Brett",
+   "typ": "cabinet",
+   "x": 17,
+   "y": 10,
+   "blockiert": true
+  },
+  {
+   "id": "brett_2",
+   "name": "Schwarzes Brett mit dem Stundenplan",
+   "typ": "cabinet",
+   "x": 18,
+   "y": 10,
+   "blockiert": true
+  },
+  {
+   "id": "pokale",
+   "name": "Vitrine mit Pokalen",
+   "typ": "cabinet",
+   "x": 20,
+   "y": 10,
+   "blockiert": true
+  },
+  {
+   "id": "gong",
+   "name": "Pausengong",
+   "typ": "cabinet",
+   "x": 25,
+   "y": 10,
+   "blockiert": true
+  },
+  {
+   "id": "hallenbank_1",
+   "name": "Bank mit Turnbeuteln",
+   "typ": "party_bank",
+   "x": 16,
+   "y": 15,
+   "blockiert": true
+  },
+  {
+   "id": "hallenbank_2",
+   "name": "Bank mit einer Jacke",
+   "typ": "party_bank",
+   "x": 23,
+   "y": 15,
+   "blockiert": true
+  },
+  {
+   "id": "halleuhr",
+   "name": "Große Schuluhr",
+   "typ": "clock",
+   "x": 21,
+   "y": 10,
+   "blockiert": true
+  },
+  {
+   "id": "hallenpalme",
+   "name": "Palme aus der Verlosung",
+   "typ": "plant",
+   "x": 13,
+   "y": 17,
+   "blockiert": true
+  },
+  {
+   "id": "stufen",
+   "name": "Treppe mit gelben Stufen",
+   "typ": "crate",
+   "x": 24,
+   "y": 17,
+   "blockiert": true
+  },
+  {
+   "id": "haustelefon",
+   "name": "Tisch mit dem Haustelefon",
+   "typ": "table",
+   "x": 13,
+   "y": 10,
+   "blockiert": true
+  },
+  {
+   "id": "hallenlampe",
+   "name": "Stehlampe in der Halle",
+   "typ": "lamp",
+   "x": 26,
+   "y": 10,
+   "blockiert": true
+  },
+  {
+   "id": "tafel_1",
+   "name": "Tafel, linker Flügel",
+   "typ": "cabinet",
+   "x": 34,
+   "y": 10,
+   "blockiert": true
+  },
+  {
+   "id": "tafel_2",
+   "name": "Tafel",
+   "typ": "cabinet",
+   "x": 35,
+   "y": 10,
+   "blockiert": true
+  },
+  {
+   "id": "tafel_3",
+   "name": "Tafel, rechter Flügel",
+   "typ": "cabinet",
+   "x": 36,
+   "y": 10,
+   "blockiert": true
+  },
+  {
+   "id": "lehrerpult",
+   "name": "Lehrerpult",
+   "typ": "desk",
+   "x": 32,
+   "y": 10,
+   "blockiert": true
+  },
+  {
+   "id": "klassenschrank",
+   "name": "Klassenschrank",
+   "typ": "wardrobe",
+   "x": 28,
+   "y": 10,
+   "blockiert": true
+  },
+  {
+   "id": "papierkorb",
+   "name": "Papierkorb",
+   "typ": "crate",
+   "x": 38,
+   "y": 10,
+   "blockiert": true
+  },
+  {
+   "id": "klassenlandkarte",
+   "name": "Landkarte von Hamburg",
+   "typ": "cabinet",
+   "x": 42,
+   "y": 10,
+   "blockiert": true
+  },
+  {
+   "id": "klassenpflanze",
+   "name": "Klassenpflanze, sie heißt Gisela",
+   "typ": "plant",
+   "x": 28,
+   "y": 17,
+   "blockiert": true
+  },
+  {
+   "id": "tisch_29_12",
+   "name": "Schultisch von Jette",
+   "typ": "desk",
+   "x": 29,
+   "y": 12,
+   "blockiert": true
+  },
+  {
+   "id": "tisch_30_12",
+   "name": "Schultisch von Milo",
+   "typ": "desk",
+   "x": 30,
+   "y": 12,
+   "blockiert": true
+  },
+  {
+   "id": "tisch_32_12",
+   "name": "Schultisch",
+   "typ": "desk",
+   "x": 32,
+   "y": 12,
+   "blockiert": true
+  },
+  {
+   "id": "tisch_33_12",
+   "name": "Schultisch",
+   "typ": "desk",
+   "x": 33,
+   "y": 12,
+   "blockiert": true
+  },
+  {
+   "id": "tisch_35_12",
+   "name": "Schultisch von Nuri",
+   "typ": "desk",
+   "x": 35,
+   "y": 12,
+   "blockiert": true
+  },
+  {
+   "id": "tisch_36_12",
+   "name": "Schultisch",
+   "typ": "desk",
+   "x": 36,
+   "y": 12,
+   "blockiert": true
+  },
+  {
+   "id": "tisch_38_12",
+   "name": "Schultisch",
+   "typ": "desk",
+   "x": 38,
+   "y": 12,
+   "blockiert": true
+  },
+  {
+   "id": "tisch_39_12",
+   "name": "Schultisch",
+   "typ": "desk",
+   "x": 39,
+   "y": 12,
+   "blockiert": true
+  },
+  {
+   "id": "tisch_29_14",
+   "name": "Schultisch",
+   "typ": "desk",
+   "x": 29,
+   "y": 14,
+   "blockiert": true
+  },
+  {
+   "id": "tisch_30_14",
+   "name": "Schultisch",
+   "typ": "desk",
+   "x": 30,
+   "y": 14,
+   "blockiert": true
+  },
+  {
+   "id": "tisch_32_14",
+   "name": "Schultisch",
+   "typ": "desk",
+   "x": 32,
+   "y": 14,
+   "blockiert": true
+  },
+  {
+   "id": "tisch_33_14",
+   "name": "Schultisch",
+   "typ": "desk",
+   "x": 33,
+   "y": 14,
+   "blockiert": true
+  },
+  {
+   "id": "tisch_35_14",
+   "name": "Schultisch",
+   "typ": "desk",
+   "x": 35,
+   "y": 14,
+   "blockiert": true
+  },
+  {
+   "id": "tisch_36_14",
+   "name": "Schultisch",
+   "typ": "desk",
+   "x": 36,
+   "y": 14,
+   "blockiert": true
+  },
+  {
+   "id": "tisch_38_14",
+   "name": "Schultisch von Carla",
+   "typ": "desk",
+   "x": 38,
+   "y": 14,
+   "blockiert": true
+  },
+  {
+   "id": "tisch_39_14",
+   "name": "Schultisch",
+   "typ": "desk",
+   "x": 39,
+   "y": 14,
+   "blockiert": true
+  },
+  {
+   "id": "tisch_29_16",
+   "name": "Schultisch",
+   "typ": "desk",
+   "x": 29,
+   "y": 16,
+   "blockiert": true
+  },
+  {
+   "id": "tisch_30_16",
+   "name": "Schultisch",
+   "typ": "desk",
+   "x": 30,
+   "y": 16,
+   "blockiert": true
+  },
+  {
+   "id": "tisch_32_16",
+   "name": "Schultisch",
+   "typ": "desk",
+   "x": 32,
+   "y": 16,
+   "blockiert": true
+  },
+  {
+   "id": "tisch_33_16",
+   "name": "Schultisch",
+   "typ": "desk",
+   "x": 33,
+   "y": 16,
+   "blockiert": true
+  },
+  {
+   "id": "tisch_35_16",
+   "name": "Schultisch",
+   "typ": "desk",
+   "x": 35,
+   "y": 16,
+   "blockiert": true
+  },
+  {
+   "id": "tisch_36_16",
+   "name": "Schultisch",
+   "typ": "desk",
+   "x": 36,
+   "y": 16,
+   "blockiert": true
+  },
+  {
+   "id": "tisch_38_16",
+   "name": "Schultisch",
+   "typ": "desk",
+   "x": 38,
+   "y": 16,
+   "blockiert": true
+  },
+  {
+   "id": "tisch_39_16",
+   "name": "Schultisch",
+   "typ": "desk",
+   "x": 39,
+   "y": 16,
+   "blockiert": true
+  },
+  {
+   "id": "tisch_41_14",
+   "name": "Schultisch",
+   "typ": "desk",
+   "x": 41,
+   "y": 14,
+   "blockiert": true
+  },
+  {
+   "id": "tisch_42_14",
+   "name": "Schultisch",
+   "typ": "desk",
+   "x": 42,
+   "y": 14,
+   "blockiert": true
+  },
+  {
+   "id": "tisch_41_16",
+   "name": "Schultisch von Bo",
+   "typ": "desk",
+   "x": 41,
+   "y": 16,
+   "blockiert": true
+  },
+  {
+   "id": "tisch_42_16",
+   "name": "Schultisch",
+   "typ": "desk",
+   "x": 42,
+   "y": 16,
+   "blockiert": true
+  },
+  {
+   "id": "kartenstaender",
+   "name": "Ständer mit Landkarten",
+   "typ": "cabinet",
+   "x": 44,
+   "y": 10,
+   "blockiert": true
+  },
+  {
+   "id": "landkarte",
+   "name": "Landkarte von einem Land, das es nicht mehr gibt",
+   "typ": "cabinet",
+   "x": 46,
+   "y": 10,
+   "blockiert": true
+  },
+  {
+   "id": "fotowand",
+   "name": "Wand mit Klassenfotos",
+   "typ": "cabinet",
+   "x": 48,
+   "y": 10,
+   "blockiert": true
+  },
+  {
+   "id": "fotowand_2",
+   "name": "Wand mit alten Klassenfotos",
+   "typ": "cabinet",
+   "x": 49,
+   "y": 10,
+   "blockiert": true
+  },
+  {
+   "id": "globus",
+   "name": "Globus auf einem Hocker",
+   "typ": "crate",
+   "x": 51,
+   "y": 12,
+   "blockiert": true
+  },
+  {
+   "id": "kartentisch_s",
+   "name": "Tisch voller Rollen",
+   "typ": "table",
+   "x": 47,
+   "y": 14,
+   "blockiert": true
+  },
+  {
+   "id": "jahrbuecher",
+   "name": "Regal mit Klassenbüchern",
+   "typ": "bookshelf",
+   "x": 51,
+   "y": 10,
+   "blockiert": true
+  },
+  {
+   "id": "kartenlampe",
+   "name": "Lampe im Kartenraum",
+   "typ": "lamp",
+   "x": 44,
+   "y": 17,
+   "blockiert": true
+  },
+  {
+   "id": "ausgabe_1",
+   "name": "Essensausgabe",
+   "typ": "counter",
+   "x": 4,
+   "y": 21,
+   "blockiert": true
+  },
+  {
+   "id": "ausgabe_2",
+   "name": "Essensausgabe mit Suppe",
+   "typ": "counter",
+   "x": 5,
+   "y": 21,
+   "blockiert": true
+  },
+  {
+   "id": "ausgabe_3",
+   "name": "Essensausgabe mit Nachtisch",
+   "typ": "counter",
+   "x": 6,
+   "y": 21,
+   "blockiert": true
+  },
+  {
+   "id": "mensaherd",
+   "name": "Herd mit einem sehr großen Topf",
+   "typ": "stove",
+   "x": 3,
+   "y": 19,
+   "blockiert": true
+  },
+  {
+   "id": "mensakuehl",
+   "name": "Kühlschrank der Mensa",
+   "typ": "fridge",
+   "x": 1,
+   "y": 19,
+   "blockiert": true
+  },
+  {
+   "id": "mensaregal",
+   "name": "Regal mit Gewürzen",
+   "typ": "bookshelf",
+   "x": 7,
+   "y": 19,
+   "blockiert": true
+  },
+  {
+   "id": "menuetafel",
+   "name": "Menütafel mit einem Fragezeichen",
+   "typ": "cabinet",
+   "x": 10,
+   "y": 19,
+   "blockiert": true
+  },
+  {
+   "id": "mensatisch_1",
+   "name": "Mensatisch",
+   "typ": "table",
+   "x": 4,
+   "y": 24,
+   "blockiert": true
+  },
+  {
+   "id": "mensatisch_2",
+   "name": "Mensatisch",
+   "typ": "table",
+   "x": 5,
+   "y": 24,
+   "blockiert": true
+  },
+  {
+   "id": "mensatisch_3",
+   "name": "Mensatisch am Fenster",
+   "typ": "table",
+   "x": 9,
+   "y": 24,
+   "blockiert": true
+  },
+  {
+   "id": "mensatisch_4",
+   "name": "Mensatisch am Fenster",
+   "typ": "table",
+   "x": 10,
+   "y": 24,
+   "blockiert": true
+  },
+  {
+   "id": "mensastuhl_1",
+   "name": "Klappstuhl",
+   "typ": "chair",
+   "x": 4,
+   "y": 26,
+   "blockiert": true
+  },
+  {
+   "id": "mensastuhl_2",
+   "name": "Klappstuhl",
+   "typ": "chair",
+   "x": 10,
+   "y": 26,
+   "blockiert": true
+  },
+  {
+   "id": "mensalampe",
+   "name": "Stehlampe in der Mensa",
+   "typ": "lamp",
+   "x": 13,
+   "y": 27,
+   "blockiert": true
+  },
+  {
+   "id": "werkbank_1",
+   "name": "Werkbank",
+   "typ": "table",
+   "x": 18,
+   "y": 19,
+   "blockiert": true
+  },
+  {
+   "id": "werkbank_2",
+   "name": "Werkbank mit einem halben Stuhl",
+   "typ": "table",
+   "x": 19,
+   "y": 19,
+   "blockiert": true
+  },
+  {
+   "id": "werkzeug",
+   "name": "Werkzeugschrank",
+   "typ": "cabinet",
+   "x": 21,
+   "y": 19,
+   "blockiert": true
+  },
+  {
+   "id": "schluesselbrett_s",
+   "name": "Schlüsselbrett",
+   "typ": "cabinet",
+   "x": 23,
+   "y": 19,
+   "blockiert": true
+  },
+  {
+   "id": "farbtoepfe",
+   "name": "Kiste mit gelber Farbe",
+   "typ": "crate",
+   "x": 16,
+   "y": 23,
+   "blockiert": true
+  },
+  {
+   "id": "zettelwand",
+   "name": "Pinnwand mit Reparaturzetteln",
+   "typ": "cabinet",
+   "x": 16,
+   "y": 19,
+   "blockiert": true
+  },
+  {
+   "id": "hausmeisterstuhl",
+   "name": "Sessel aus drei anderen Sesseln",
+   "typ": "armchair",
+   "x": 22,
+   "y": 23,
+   "blockiert": true
+  },
+  {
+   "id": "hausmeistertisch",
+   "name": "Tisch mit Vorleseheften",
+   "typ": "table",
+   "x": 21,
+   "y": 25,
+   "blockiert": true
+  },
+  {
+   "id": "werkstattlampe",
+   "name": "Lampe, die nie ausgeht",
+   "typ": "lamp",
+   "x": 23,
+   "y": 27,
+   "blockiert": true
+  },
+  {
+   "id": "kasten_1",
+   "name": "Sprungkasten",
+   "typ": "crate",
+   "x": 31,
+   "y": 23,
+   "blockiert": true
+  },
+  {
+   "id": "kasten_2",
+   "name": "Kleiner Sprungkasten",
+   "typ": "crate",
+   "x": 34,
+   "y": 25,
+   "blockiert": true
+  },
+  {
+   "id": "sprossen_1",
+   "name": "Sprossenwand",
+   "typ": "cabinet",
+   "x": 29,
+   "y": 19,
+   "blockiert": true
+  },
+  {
+   "id": "sprossen_2",
+   "name": "Sprossenwand",
+   "typ": "cabinet",
+   "x": 30,
+   "y": 19,
+   "blockiert": true
+  },
+  {
+   "id": "sprossen_3",
+   "name": "Sprossenwand",
+   "typ": "cabinet",
+   "x": 32,
+   "y": 19,
+   "blockiert": true
+  },
+  {
+   "id": "sprossen_4",
+   "name": "Sprossenwand",
+   "typ": "cabinet",
+   "x": 33,
+   "y": 19,
+   "blockiert": true
+  },
+  {
+   "id": "matten_1",
+   "name": "Mattenwagen",
+   "typ": "crate",
+   "x": 38,
+   "y": 20,
+   "blockiert": true
+  },
+  {
+   "id": "matten_2",
+   "name": "Mattenwagen mit einer Delle",
+   "typ": "crate",
+   "x": 39,
+   "y": 22,
+   "blockiert": true
+  },
+  {
+   "id": "hallenkorb",
+   "name": "Basketballkorb",
+   "typ": "statue",
+   "x": 42,
+   "y": 23,
+   "blockiert": true
+  },
+  {
+   "id": "turnbank",
+   "name": "Turnbank",
+   "typ": "party_bank",
+   "x": 28,
+   "y": 26,
+   "blockiert": true
+  },
+  {
+   "id": "ballwagen",
+   "name": "Wagen mit Bällen",
+   "typ": "crate",
+   "x": 26,
+   "y": 20,
+   "blockiert": true
+  },
+  {
+   "id": "turnlampe",
+   "name": "Stehlampe in der Turnhalle",
+   "typ": "lamp",
+   "x": 42,
+   "y": 27,
+   "blockiert": true
+  }
+ ],
+ "orte": [
+  {
+   "id": "unter_der_linde",
+   "raum": "schulhof",
+   "x": 5.5,
+   "y": 7.5,
+   "name": "unter der Linde"
+  },
+  {
+   "id": "an_der_platte",
+   "raum": "schulhof",
+   "x": 7.5,
+   "y": 10.5,
+   "name": "an der Tischtennisplatte"
+  },
+  {
+   "id": "an_den_raedern",
+   "raum": "schulhof",
+   "x": 3.5,
+   "y": 2.5,
+   "name": "am Fahrradständer"
+  },
+  {
+   "id": "am_schultor",
+   "raum": "schulhof",
+   "x": 10.5,
+   "y": 13.5,
+   "name": "am Eingang"
+  },
+  {
+   "id": "an_der_papiertonne",
+   "raum": "schulhof",
+   "x": 2.5,
+   "y": 5.5,
+   "name": "an der Tonne für Altpapier"
+  },
+  {
+   "id": "auf_dem_huepfspiel",
+   "raum": "schulhof",
+   "x": 6.5,
+   "y": 14.5,
+   "name": "auf dem Hüpfspiel"
+  },
+  {
+   "id": "am_hofkorb",
+   "raum": "schulhof",
+   "x": 9.5,
+   "y": 4.5,
+   "name": "unter dem Basketballkorb"
+  },
+  {
+   "id": "vor_dem_direktorpult",
+   "raum": "direktorat",
+   "x": 15.5,
+   "y": 5.5,
+   "name": "vor dem Schreibtisch der Direktorin"
+  },
+  {
+   "id": "hinter_dem_direktorpult",
+   "raum": "direktorat",
+   "x": 15.5,
+   "y": 2.5,
+   "name": "hinter dem Schreibtisch der Direktorin"
+  },
+  {
+   "id": "an_der_kartei",
+   "raum": "direktorat",
+   "x": 13.5,
+   "y": 2.5,
+   "name": "am Karteischrank"
+  },
+  {
+   "id": "am_lehrertisch",
+   "raum": "lehrerzimmer",
+   "x": 25.5,
+   "y": 5.5,
+   "name": "am langen Tisch im Lehrerzimmer"
+  },
+  {
+   "id": "an_den_postfaechern",
+   "raum": "lehrerzimmer",
+   "x": 21.5,
+   "y": 2.5,
+   "name": "an den Postfächern"
+  },
+  {
+   "id": "am_kopierer",
+   "raum": "lehrerzimmer",
+   "x": 28.5,
+   "y": 2.5,
+   "name": "am Kopierer"
+  },
+  {
+   "id": "am_loesungsschrank",
+   "raum": "lehrerzimmer",
+   "x": 30.5,
+   "y": 2.5,
+   "name": "am Schrank mit den Arbeiten"
+  },
+  {
+   "id": "am_teetisch",
+   "raum": "lehrerzimmer",
+   "x": 28.5,
+   "y": 7.5,
+   "name": "am Teetisch"
+  },
+  {
+   "id": "an_der_garderobe",
+   "raum": "lehrerzimmer",
+   "x": 21.5,
+   "y": 7.5,
+   "name": "an der Garderobe"
+  },
+  {
+   "id": "am_versuchstisch",
+   "raum": "physiksaal",
+   "x": 36.5,
+   "y": 2.5,
+   "name": "hinter dem Versuchstisch"
+  },
+  {
+   "id": "an_der_physikbank",
+   "raum": "physiksaal",
+   "x": 36.5,
+   "y": 5.5,
+   "name": "an den Physikbänken"
+  },
+  {
+   "id": "am_skelett",
+   "raum": "physiksaal",
+   "x": 32.5,
+   "y": 2.5,
+   "name": "beim Skelett"
+  },
+  {
+   "id": "unter_der_luke",
+   "raum": "physiksaal",
+   "x": 41.5,
+   "y": 4.5,
+   "name": "unter der Luke"
+  },
+  {
+   "id": "am_brillenschrank",
+   "raum": "physiksaal",
+   "x": 41.5,
+   "y": 2.5,
+   "name": "am Schrank mit der Brille"
+  },
+  {
+   "id": "am_teleskop",
+   "raum": "sternwarte",
+   "x": 46.5,
+   "y": 5.5,
+   "name": "am großen Fernrohr"
+  },
+  {
+   "id": "an_der_sternkarte",
+   "raum": "sternwarte",
+   "x": 46.5,
+   "y": 2.5,
+   "name": "an der Sternkarte"
+  },
+  {
+   "id": "an_der_kurbel",
+   "raum": "sternwarte",
+   "x": 49.5,
+   "y": 2.5,
+   "name": "an der Kurbel"
+  },
+  {
+   "id": "auf_der_deckenkiste",
+   "raum": "sternwarte",
+   "x": 50.5,
+   "y": 6.5,
+   "name": "bei der Kiste mit den Decken"
+  },
+  {
+   "id": "mitte_der_halle",
+   "raum": "halle",
+   "x": 19.5,
+   "y": 14.5,
+   "name": "mitten in der Eingangshalle"
+  },
+  {
+   "id": "am_schwarzen_brett",
+   "raum": "halle",
+   "x": 17.5,
+   "y": 11.5,
+   "name": "am Schwarzen Brett"
+  },
+  {
+   "id": "am_pokalschrank",
+   "raum": "halle",
+   "x": 20.5,
+   "y": 11.5,
+   "name": "an den Pokalen"
+  },
+  {
+   "id": "am_gong",
+   "raum": "halle",
+   "x": 25.5,
+   "y": 11.5,
+   "name": "am Gong"
+  },
+  {
+   "id": "an_den_stufen",
+   "raum": "halle",
+   "x": 24.5,
+   "y": 16.5,
+   "name": "an der gelben Treppe"
+  },
+  {
+   "id": "am_haustelefon",
+   "raum": "halle",
+   "x": 13.5,
+   "y": 11.5,
+   "name": "am Haustelefon"
+  },
+  {
+   "id": "an_der_tafel",
+   "raum": "klasse",
+   "x": 35.5,
+   "y": 11.5,
+   "name": "an der Tafel"
+  },
+  {
+   "id": "am_lehrerpult",
+   "raum": "klasse",
+   "x": 32.5,
+   "y": 11.5,
+   "name": "am Lehrerpult"
+  },
+  {
+   "id": "an_milos_platz",
+   "raum": "klasse",
+   "x": 30.5,
+   "y": 13.5,
+   "name": "an Milos Platz"
+  },
+  {
+   "id": "an_jettes_platz",
+   "raum": "klasse",
+   "x": 29.5,
+   "y": 13.5,
+   "name": "an Jettes Platz"
+  },
+  {
+   "id": "an_nuris_platz",
+   "raum": "klasse",
+   "x": 35.5,
+   "y": 13.5,
+   "name": "an Nuris Platz"
+  },
+  {
+   "id": "an_carlas_platz",
+   "raum": "klasse",
+   "x": 38.5,
+   "y": 15.5,
+   "name": "an Carlas Platz"
+  },
+  {
+   "id": "an_bos_platz",
+   "raum": "klasse",
+   "x": 41.5,
+   "y": 17.5,
+   "name": "an Bos Platz"
+  },
+  {
+   "id": "am_papierkorb",
+   "raum": "klasse",
+   "x": 38.5,
+   "y": 11.5,
+   "name": "am Papierkorb"
+  },
+  {
+   "id": "am_klassenschrank",
+   "raum": "klasse",
+   "x": 28.5,
+   "y": 11.5,
+   "name": "am Klassenschrank"
+  },
+  {
+   "id": "an_der_landkarte",
+   "raum": "klasse",
+   "x": 41.5,
+   "y": 11.5,
+   "name": "an der Karte von Hamburg"
+  },
+  {
+   "id": "hinten_in_der_klasse",
+   "raum": "klasse",
+   "x": 34.5,
+   "y": 17.5,
+   "name": "ganz hinten in der Klasse"
+  },
+  {
+   "id": "an_der_fotowand",
+   "raum": "kartenraum",
+   "x": 48.5,
+   "y": 11.5,
+   "name": "an den Klassenfotos"
+  },
+  {
+   "id": "am_rollentisch",
+   "raum": "kartenraum",
+   "x": 47.5,
+   "y": 15.5,
+   "name": "am Tisch voller Rollen"
+  },
+  {
+   "id": "am_globus",
+   "raum": "kartenraum",
+   "x": 50.5,
+   "y": 13.5,
+   "name": "am Globus"
+  },
+  {
+   "id": "an_der_ausgabe",
+   "raum": "mensa",
+   "x": 5.5,
+   "y": 22.5,
+   "name": "an der Essensausgabe"
+  },
+  {
+   "id": "hinter_der_ausgabe",
+   "raum": "mensa",
+   "x": 5.5,
+   "y": 20.5,
+   "name": "hinter der Essensausgabe"
+  },
+  {
+   "id": "am_mensatisch",
+   "raum": "mensa",
+   "x": 9.5,
+   "y": 25.5,
+   "name": "am Mensatisch"
+  },
+  {
+   "id": "an_der_menuetafel",
+   "raum": "mensa",
+   "x": 10.5,
+   "y": 20.5,
+   "name": "an der Tafel mit dem Fragezeichen"
+  },
+  {
+   "id": "an_der_werkbank_s",
+   "raum": "werkstatt",
+   "x": 18.5,
+   "y": 20.5,
+   "name": "an der Werkbank"
+  },
+  {
+   "id": "an_der_zettelwand",
+   "raum": "werkstatt",
+   "x": 16.5,
+   "y": 20.5,
+   "name": "an den Reparaturzetteln"
+  },
+  {
+   "id": "am_leseheft",
+   "raum": "werkstatt",
+   "x": 20.5,
+   "y": 25.5,
+   "name": "am Tisch mit den Heften"
+  },
+  {
+   "id": "an_den_farbtoepfen",
+   "raum": "werkstatt",
+   "x": 17.5,
+   "y": 23.5,
+   "name": "an der gelben Farbe"
+  },
+  {
+   "id": "hinter_dem_kasten",
+   "raum": "turnhalle",
+   "x": 31.5,
+   "y": 25.5,
+   "name": "hinter dem Sprungkasten"
+  },
+  {
+   "id": "mitte_der_turnhalle",
+   "raum": "turnhalle",
+   "x": 35.5,
+   "y": 22.5,
+   "name": "mitten in der Turnhalle"
+  },
+  {
+   "id": "an_der_sprossenwand",
+   "raum": "turnhalle",
+   "x": 31.5,
+   "y": 20.5,
+   "name": "an der Sprossenwand"
+  },
+  {
+   "id": "an_den_matten",
+   "raum": "turnhalle",
+   "x": 40.5,
+   "y": 21.5,
+   "name": "an den Matten"
+  },
+  {
+   "id": "auf_der_turnbank",
+   "raum": "turnhalle",
+   "x": 28.5,
+   "y": 25.5,
+   "name": "an der Turnbank"
+  }
+ ],
+ "lichtquellen": [
+  {
+   "id": "licht_schule",
+   "art": "elektrisch",
+   "name": "Deckenlampen in allen Klassen",
+   "raeume": [
+    "schulhof",
+    "direktorat",
+    "lehrerzimmer",
+    "physiksaal",
+    "sternwarte",
+    "halle",
+    "klasse",
+    "kartenraum",
+    "mensa",
+    "werkstatt",
+    "turnhalle"
+   ],
+   "an": [
+    [
+     "00:00",
+     "23:59:59"
+    ]
+   ]
+  }
+ ],
+ "luftzug": [],
+ "geraeusch": {
+  "regel": "Durch offene Türen hört man sich.",
+  "nachbarn": [
+   [
+    "schulhof",
+    "halle"
+   ],
+   [
+    "halle",
+    "direktorat"
+   ],
+   [
+    "halle",
+    "lehrerzimmer"
+   ],
+   [
+    "direktorat",
+    "lehrerzimmer"
+   ],
+   [
+    "lehrerzimmer",
+    "physiksaal"
+   ],
+   [
+    "halle",
+    "klasse"
+   ],
+   [
+    "physiksaal",
+    "klasse"
+   ],
+   [
+    "physiksaal",
+    "sternwarte"
+   ],
+   [
+    "klasse",
+    "kartenraum"
+   ],
+   [
+    "halle",
+    "mensa"
+   ],
+   [
+    "schulhof",
+    "mensa"
+   ],
+   [
+    "halle",
+    "werkstatt"
+   ],
+   [
+    "halle",
+    "turnhalle"
+   ],
+   [
+    "werkstatt",
+    "turnhalle"
+   ]
+  ],
+  "geschlossen": []
+ }
+}

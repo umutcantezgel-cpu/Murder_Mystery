@@ -16661,6 +16661,24 @@ abstract class L {
   /// **'Er macht sich klein und geht einen Schritt zurück.'**
   String get handgriff_stille_schreck;
 
+  /// Handgriff Danebensehen
+  ///
+  /// In de, this message translates to:
+  /// **'Wo du hinsiehst, ist nichts. Sieh an den Kindern vorbei und tippe dann das richtige an.'**
+  String get handgriff_daneben_hilfe;
+
+  /// Handgriff Danebensehen
+  ///
+  /// In de, this message translates to:
+  /// **'Dort sitzt es. Sieh nicht hin, sieh daneben.'**
+  String get handgriff_daneben_tipp;
+
+  /// Handgriff Danebensehen
+  ///
+  /// In de, this message translates to:
+  /// **'„Ich bin das nicht“, sagt jemand sehr höflich.'**
+  String get handgriff_daneben_falsch;
+
   /// Beet bepflanzen (Handgriff Tischordnung mit bild beet)
   ///
   /// In de, this message translates to:
