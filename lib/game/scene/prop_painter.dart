@@ -272,7 +272,7 @@ class PropPainter {
     'frisierstuhl', 'rasenmaeher', 'bueste', 'bueste_schal', 'bueste_nasenlos', 'kachelofen', 'heizkessel', 'fahrstuhl', 'umzugskisten', 'zettelkuehlschrank', //
     'hebelbank', 'rollenbahn', 'frachtwaage', 'basskasten', 'seilrad', 'gondel', //
     'theatersitze', 'theatervorhang', 'himmelwand', 'pausengong', 'hollebett', 'christbaum', 'skelett', 'werkzeugschrank', 'schliessfaecher', //
-    'rettungsring', 'hafenpoller', 'fischkiste', 'teppichstapel', 'schneehaufen', 'fahrrad_montage', 'muenzfernrohr',
+    'rettungsring', 'hafenpoller', 'fischkiste', 'teppichstapel', 'schneehaufen', 'fahrrad_montage', 'muenzfernrohr', 'schiffsdiesel', 'schwanenhals',
   };
 
   // --- Möbel ---------------------------------------------------------------

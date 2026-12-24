@@ -790,7 +790,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
     }
 
     if (raetsel.art == RaetselArt.schleichen) return _schleiche(raetsel, geloest);
-    final szene = raetselSzene(raetsel.art.name, raetsel.daten) ?? raetsel.daten['szene'] as Json;
+    final szene = {...raetselSzene(raetsel.art.name, raetsel.daten) ?? raetsel.daten['szene'] as Json, if (_stand.verborgen.isNotEmpty) 'ohne': [..._stand.verborgen]};
     _oeffne(
       klang: Kapitelszene.raetsel,
       tut: 'raetsel:$r',

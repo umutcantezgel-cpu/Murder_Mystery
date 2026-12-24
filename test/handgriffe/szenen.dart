@@ -234,3 +234,31 @@ const scheibeSzene = <String, Object?>{
   'schluessel': 5,
   'klartext': 'DER SCHLUESSEL LIEGT UNTER DER DRITTEN STUFE',
 };
+
+const sterneSzene = <String, Object?>{
+  'handgriff': 'sterne',
+  'id': 'wo_ist_sueden',
+  'titel': 'Wo ist Süden?',
+  'auftrag': 'Das Schiff treibt. Der Himmel nicht.',
+  'nord': 135,
+  'schritte': [
+    {'bild': 'wagen', 'name': 'Großer Wagen', 'text': 'Vier Räder, eine Deichsel, kein Fahrer.'},
+    {'pol': true, 'name': 'Polarstern', 'text': 'Da ist er. Kleiner, als alle sagen.'},
+    {'richtung': 'sued', 'name': 'Süden', 'text': 'Süden liegt hinten links.', 'warum': 'Dort liegt es nicht.'},
+    {'bild': 'schwan', 'name': 'Schwan', 'text': ''},
+    {'bild': 'kassiopeia', 'name': 'Kassiopeia', 'text': ''},
+  ],
+};
+
+const magnetSzene = <String, Object?>{
+  'handgriff': 'magnet',
+  'id': 'im_see_angeln',
+  'titel': 'Was hängt da unten?',
+  'auftrag': 'Tilda leiht dir ihren Magneten.',
+  'funde': [
+    {'id': 'glas', 'was': 'einmachglas', 'x': 68, 'tief': 58, 'schwer': 2, 'muss': true, 'text': 'Kein Kompott. Etwas aus Messing.'},
+    {'id': 'loeffel', 'was': 'loeffel', 'x': 24, 'tief': 95, 'schwer': 1, 'text': 'Ein Löffel. Er vermisst seit Jahren eine Suppe.'},
+    {'id': 'glocke', 'was': 'glocke', 'x': 45, 'tief': 95, 'schwer': 3, 'text': 'Eine Glocke.'},
+    {'id': 'bund', 'was': 'schluesselbund', 'x': 84, 'tief': 95, 'schwer': 1, 'muss': true, 'text': 'Drei Schlüssel für drei fremde Türen.'},
+  ],
+};

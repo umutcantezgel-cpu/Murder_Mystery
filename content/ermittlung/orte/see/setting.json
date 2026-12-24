@@ -1,0 +1,26 @@
+{
+ "settingId": "see",
+ "schauplatz": "Auf dem See, vor der Pension Sommer",
+ "datum": "heute",
+ "darstellung": {
+  "palette": {
+   "background": "#070d18",
+   "floor": "#7a5f43",
+   "floorAlt": "#6b5239",
+   "wall": "#e7e0cf",
+   "wallTop": "#f6f1e4",
+   "trim": "#c9a25c",
+   "accent": "#f0b95a",
+   "light": "#ffd99a",
+   "danger": "#b3263a",
+   "text": "#f3ecdf",
+   "fog": "#101c2e"
+  },
+  "wetter": "none",
+  "blitze": false,
+  "tagLicht": 0.94,
+  "nachtLicht": 0.12,
+  "ratsraum": "schiff_sonnendeck",
+  "vorlage": "content/scenarios/ravensmoor.json"
+ }
+}

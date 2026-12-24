@@ -76,7 +76,7 @@ class _TathergangState extends HandgriffZustand<Tathergang> {
       final Map<Object?, Object?> m => lies(m.cast()) ?? plaetze.values.first,
       _ => plaetze.values.last,
     };
-    _buehne = TathergangBuehne(widget.daten, plaetze: plaetze, tuer: stelle('tuer'), tag: widget.szene['licht'] == 'tag');
+    _buehne = TathergangBuehne(widget.daten, plaetze: plaetze, tuer: stelle('tuer'), tag: widget.szene['licht'] == 'tag', ohne: {...widget.szene.worte('ohne')});
     _game = MordakteGame(session: _buehne)..umgebung = SzenenUmgebung.nacht;
     for (final id in _spiel.figuren) {
       final f = widget.daten.kanon.figur(id);

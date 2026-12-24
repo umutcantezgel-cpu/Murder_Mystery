@@ -1,0 +1,16 @@
+{
+ "format": "welt/1",
+ "akte": "see",
+ "hinweis": "Ein Ausflugsschiff auf dem See, in einer Nacht im August.",
+ "kulisse": "see",
+ "aussen": [
+  "garten_see",
+  "steg",
+  "schiff_achterdeck",
+  "schiff_sonnendeck",
+  "schiff_vordeck",
+  "ruderboot",
+  "badeinsel",
+  "tretschwan"
+ ]
+}
