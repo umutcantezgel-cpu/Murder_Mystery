@@ -14,8 +14,10 @@ import '../klang/geschichte.dart';
 import '../l10n/lookup.dart';
 import '../meta/meta_store.dart';
 import '../party/daten.dart';
+import '../stil/schonung.dart';
 import '../stil/stil.dart';
 import 'bausteine.dart';
+import 'dahinter.dart';
 import 'einsatz.dart';
 import 'karte.dart';
 import 'kopf.dart';
@@ -89,23 +91,27 @@ class _EinsatzSeiteState extends State<EinsatzSeite> {
                 ),
               );
             }
-            if (_teil == 1) {
-              return EinsatzSpiel(
-                key: ValueKey(_versuch),
-                einsatz: e,
-                daten: snap.data!.$2,
-                merker: _merker(context.read<MetaStore>(), e),
-                onFertig: (r) => _fertig(e, r),
-                onRaus: () => setState(() => _teil = 0),
-              );
-            }
+            Widget spiel({required bool wartet}) => EinsatzSpiel(
+              key: ValueKey(_versuch),
+              einsatz: e,
+              daten: snap.data!.$2,
+              merker: _merker(context.read<MetaStore>(), e),
+              wartet: wartet,
+              onFertig: (r) => _fertig(e, r),
+              onRaus: () => setState(() {
+                _versuch++;
+                _teil = 0;
+              }),
+            );
+            if (_teil == 1) return Dahinter(welt: spiel(wartet: false));
             final naechster = snap.data!.$1.where((x) => x.akte == e.akte && x.nr == e.nr + 1).firstOrNull;
-            return MKulisse(
+            final seite = MKulisse(
               akte: _akte,
               bild: (e.nr - 1) % 4 + 1,
               offen: 0.5,
               child: Scaffold(backgroundColor: MFarben.von(context).grund, body: _teil == 0 ? _auftrag(context, e) : _danach(context, e, naechster)),
             );
+            return Schonung.an && _teil == 0 ? Dahinter(welt: spiel(wartet: true), davor: seite) : seite;
           },
         ),
       ),
@@ -118,7 +124,8 @@ class _EinsatzSeiteState extends State<EinsatzSeite> {
   };
 
   void _los() => setState(() {
-    _versuch++;
+    // Das Haus hinter dem Auftrag ist schon der neue Versuch.
+    if (_teil != 0) _versuch++;
     _teil = 1;
   });
 
@@ -232,10 +239,13 @@ class _Sterne extends StatelessWidget {
 
 /// Das Spiel im Haus.
 class EinsatzSpiel extends StatefulWidget {
-  const EinsatzSpiel({super.key, required this.einsatz, required this.daten, required this.merker, required this.onFertig, required this.onRaus});
+  const EinsatzSpiel({super.key, required this.einsatz, required this.daten, required this.merker, required this.onFertig, required this.onRaus, this.wartet = false});
   final Einsatz einsatz;
   final PartyDaten daten;
   final Set<String> merker;
+
+  /// Davor liegt noch der Auftrag: Das Haus entsteht schon, aber nichts darin rührt sich.
+  final bool wartet;
   final void Function(EinsatzErgebnis? ergebnis) onFertig;
   final VoidCallback onRaus;
 
@@ -270,7 +280,7 @@ class EinsatzSpielState extends State<EinsatzSpiel> with WidgetsBindingObserver 
   int? _versuche;
   bool _abbruch = false, _erstemuenze = true;
 
-  bool get _frei => _aufgabe == null && _schloss == null && _meldung == null && _wahl == null && _folge == null && _versuche == null && !_abbruch;
+  bool get _frei => !widget.wartet && _aufgabe == null && _schloss == null && _meldung == null && _wahl == null && _folge == null && _versuche == null && !_abbruch;
 
   void _auf(VoidCallback was) {
     if (!mounted) return;
@@ -282,6 +292,15 @@ class EinsatzSpielState extends State<EinsatzSpiel> with WidgetsBindingObserver 
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    if (widget.wartet) karte.halte(true);
+  }
+
+  @override
+  void didUpdateWidget(EinsatzSpiel oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.wartet == widget.wartet) return;
+    karte.halte(!_frei);
+    if (_frei) _fokus.requestFocus();
   }
 
   @override
@@ -373,7 +392,7 @@ class EinsatzSpielState extends State<EinsatzSpiel> with WidgetsBindingObserver 
               Positioned.fill(
                 child: ValueListenableBuilder(valueListenable: karte.anzeige, builder: (context, _, _) => _frei ? _leiste(context) : const SizedBox.shrink()),
               ),
-              if (!_frei) Positioned.fill(child: _auflage(context)),
+              if (!_frei && !widget.wartet) Positioned.fill(child: _auflage(context)),
             ],
           ),
         ),
