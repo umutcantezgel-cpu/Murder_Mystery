@@ -10696,6 +10696,18 @@ class LDe extends L {
       'Die nasseste Seite zum Feuer. Nicht zu lange warten, und nicht kreiseln.';
 
   @override
+  String get handgriff_tragen_hilfe =>
+      'Zieh nach links oder rechts, um das Brett zu kippen. Die Torte rutscht dorthin.';
+
+  @override
+  String get handgriff_tragen_rutscht =>
+      'Halt! Sie rutscht. Alle bleiben stehen.';
+
+  @override
+  String get handgriff_tragen_tipp =>
+      'Einen Augenblick hält der andere mit. Kleine Bewegungen, und früh.';
+
+  @override
   String get handgriff_schere_hilfe =>
       'Nimm die Schere, setz sie an und führ sie langsam an der Linie entlang.';
 

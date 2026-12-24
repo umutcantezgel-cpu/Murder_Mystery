@@ -405,6 +405,14 @@ def handgriff(d, b, felder, kapitel):
             # `regler`: was man hört, sobald er offen ist, was bei zu viel geschieht und was jemand sagt, wenn der Zeiger oben ist und die Nadel nicht im Grünen
             szene[t.typ] = zusammen(d, zeilen)
             continue
+        if t.typ == 'etappe' and szene['handgriff'] == 'tragen':
+            # `+etappe links sek=4.5` (gerade, links, rechts, stufe, tuer, beine), darunter, was der andere dabei sagt
+            szene.setdefault('weg', []).append({'art': t.id} | {k: wert(v) for k, v in t.werte.items()} | {'text': zusammen(d, zeilen) if zeilen else ''})
+            continue
+        if t.typ == 'rutscht' and szene['handgriff'] == 'tragen':
+            # was jemand sagt, wenn die Torte an den Rand gerutscht ist, der Reihe nach
+            szene.setdefault('rutscht', []).append(zusammen(d, zeilen))
+            continue
         if t.typ in ('brenzlig', 'kleiner') and szene['handgriff'] == 'trocknen':
             # was jemand sagt, wenn es brenzlig riecht, und wem der Hut noch passt, je dreimal der Reihe nach
             szene.setdefault(t.typ, []).append(zusammen(d, zeilen))

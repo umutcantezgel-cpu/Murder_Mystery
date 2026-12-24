@@ -680,6 +680,20 @@ Bord stehen eine Dame aus Holz, eine Puppe, eine Katze und ein Ei, und er sitzt 
 | `brenzlig` | was jemand sagt, wenn es angebrannt riecht, der Reihe nach |
 | `kleiner` | wenn er der Dame, der Puppe, der Katze nicht mehr passt |
 
+## `tragen`: zu zweit eine Torte tragen
+
+Man hat das eine Ende des Bretts in den Händen, am anderen geht jemand rückwärts und sagt an, was kommt. Dazwischen
+steht eine Torte mit drei Stockwerken. In Kurven rutscht sie nach außen, auf Stufen hin und her, in der Tür ist wenig
+Platz. Man kippt das Brett und hält dagegen. Kommt sie an den Rand, bleiben alle stehen, und das Stück beginnt von vorn,
+jedes Mal ein wenig langsamer.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `titel`, `auftrag`, `ende`, `id`, `hilfen` | wie oben |
+| `mit` | wer das andere Ende hält |
+| `weg` | je Stück `art` (`gerade`, `links`, `rechts`, `stufe`, `tuer`, `beine`), `sek` und `text` |
+| `rutscht` | was jemand sagt, wenn sie an den Rand gerutscht ist, der Reihe nach |
+
 ## `regler`: ein schwerer Regler am Mischpult
 
 Schwarzes Blech, weiße Griffe, ein beleuchtetes Zeigerinstrument und eine Uhr. Man schiebt den Regler ganz rechts

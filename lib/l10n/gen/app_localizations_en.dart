@@ -10654,6 +10654,18 @@ class LEn extends L {
       'Wettest side to the fire. Don’t wait too long, and don’t spin it.';
 
   @override
+  String get handgriff_tragen_hilfe =>
+      'Drag left or right to tilt the board. The cake slides that way.';
+
+  @override
+  String get handgriff_tragen_rutscht =>
+      'Stop! It’s slipping. Everybody stand still.';
+
+  @override
+  String get handgriff_tragen_tipp =>
+      'You get some help for a moment. Small movements, and early.';
+
+  @override
   String get handgriff_schere_hilfe =>
       'Pick up the scissors, set them down at the start and guide them slowly along the line.';
 

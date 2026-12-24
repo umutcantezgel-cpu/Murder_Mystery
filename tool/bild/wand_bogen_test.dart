@@ -16,6 +16,8 @@ import 'package:mordakte/handgriffe/bilderschrift_spiel.dart';
 import 'package:mordakte/handgriffe/handgriff_szene.dart';
 import 'package:mordakte/handgriffe/nahaufnahme.dart';
 import 'package:mordakte/handgriffe/raetsel_szene.dart';
+import 'package:mordakte/handgriffe/tragen.dart';
+import 'package:mordakte/handgriffe/tragen_spiel.dart';
 import 'package:mordakte/handgriffe/zwerge.dart';
 import 'package:mordakte/handgriffe/zwerge_spiel.dart';
 import 'package:mordakte/handgriffe/zustand.dart';
@@ -355,6 +357,25 @@ void main() {
         }
         await _ruhe(t, 30);
         await _bild(t, '${id}_3');
+        await t.pumpWidget(const SizedBox());
+        return;
+      }
+      if (s['handgriff'] == 'tragen') {
+        final zustand = t.state(find.byType(TorteTragen)) as dynamic, spiel = zustand.spiel as TragenSpiel;
+        await t.tapAt(t.getCenter(find.byKey(const Key('tragen-flaeche'))));
+        var n = 2, nummer = -1;
+        for (var i = 0; i < 1500 && !spiel.fertig; i++) {
+          // Einmal darf sie rutschen, damit man auch das sieht.
+          spiel.kippe(spiel.nummer == 4 && spiel.gerutscht == 0 ? 0.6 : -spiel.x * 1.5 - spiel.tempo * 0.5);
+          await t.pump(const Duration(milliseconds: 40));
+          if (spiel.halt > 1.0 && spiel.halt < 1.05) await _bild(t, '${id}_rutscht');
+          if (spiel.nummer != nummer && spiel.lauf > (spiel.jetzt?.art == Wegstueck.tuer || spiel.jetzt?.art == Wegstueck.beine ? 0.3 : 0.42)) {
+            nummer = spiel.nummer;
+            await _bild(t, '${id}_${n++}');
+          }
+        }
+        await _ruhe(t, 5);
+        await _bild(t, '${id}_${n++}');
         await t.pumpWidget(const SizedBox());
         return;
       }

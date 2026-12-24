@@ -43,6 +43,7 @@ import 'takt.dart';
 import 'tathergang.dart';
 import 'tischordnung.dart';
 import 'tonband.dart';
+import 'tragen.dart';
 import 'tresor.dart';
 import 'trocknen.dart';
 import 'vermittlung.dart';
@@ -144,6 +145,7 @@ class HandgriffSzene extends StatelessWidget {
         HandgriffArt.bilderschrift => Bilderwand(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.zwerge => Zwergenregal(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.trocknen => HutTrocknen(szene: szene, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.tragen => TorteTragen(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.waehlscheibe => Waehlscheibe(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.takt => TaktGeben(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.wunderkerzen => Wunderkerzen(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),

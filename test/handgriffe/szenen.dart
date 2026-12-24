@@ -485,6 +485,25 @@ const waehlSzene = <String, Object?>{
   'falsch': ['Der Zahnarzt.', 'Die Zeitansage.'],
 };
 
+/// Eine Torte mit Zinnen, zu zweit durch die ganze Burg.
+const trageSzene = <String, Object?>{
+  'handgriff': 'tragen',
+  'id': 'tragen',
+  'titel': 'Drei Stockwerke',
+  'auftrag': 'Trag die Torte hinüber, ohne dass sie rutscht.',
+  'mit': 'enzo',
+  'rutscht': ['Halt!', 'Noch einmal halt!'],
+  'weg': [
+    {'art': 'gerade', 'sek': 3, 'text': 'Hoch.'},
+    {'art': 'links', 'sek': 4.5, 'text': 'Links herum.'},
+    {'art': 'stufe', 'sek': 4, 'text': 'Stufen.'},
+    {'art': 'tuer', 'sek': 5, 'text': 'Nicht atmen.'},
+    {'art': 'rechts', 'sek': 4.5, 'text': 'Rechts herum.'},
+    {'art': 'beine', 'sek': 5, 'text': 'Beine!'},
+    {'art': 'gerade', 'sek': 3},
+  ],
+};
+
 /// Ein Hut, der in einer Teekanne gelandet ist.
 const trockenSzene = <String, Object?>{
   'handgriff': 'trocknen',

@@ -158,6 +158,9 @@ enum HandgriffArt {
   /// Einen nassen Hut vor dem Ofen drehen, bis er überall trocken ist.
   trocknen,
 
+  /// Zu zweit eine Torte auf einem Brett tragen, ohne dass sie rutscht.
+  tragen,
+
   /// Eine Nummer vom Zettel erraten und auf einer Wählscheibe wählen.
   waehlscheibe,
 

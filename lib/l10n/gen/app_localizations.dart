@@ -17435,6 +17435,24 @@ abstract class L {
   /// **'Die nasseste Seite zum Feuer. Nicht zu lange warten, und nicht kreiseln.'**
   String get handgriff_trocknen_tipp;
 
+  /// Handgriff Tragen (zu zweit eine Torte tragen)
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh nach links oder rechts, um das Brett zu kippen. Die Torte rutscht dorthin.'**
+  String get handgriff_tragen_hilfe;
+
+  /// Handgriff Tragen (zu zweit eine Torte tragen)
+  ///
+  /// In de, this message translates to:
+  /// **'Halt! Sie rutscht. Alle bleiben stehen.'**
+  String get handgriff_tragen_rutscht;
+
+  /// Handgriff Tragen (zu zweit eine Torte tragen)
+  ///
+  /// In de, this message translates to:
+  /// **'Einen Augenblick hält der andere mit. Kleine Bewegungen, und früh.'**
+  String get handgriff_tragen_tipp;
+
   /// Handgriff Aufschneiden (mit der Schere an einer Kante entlang)
   ///
   /// In de, this message translates to:
