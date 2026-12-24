@@ -4,6 +4,7 @@ import '../einsatz/nacht_bild.dart';
 import '../geschichte/haelfte_bild.dart';
 import '../l10n/lookup.dart';
 import '../stil/stil.dart';
+import '../ui/als_bild.dart';
 import 'akte_bausteine.dart' show akteTonText;
 import 'akten.dart';
 
@@ -105,18 +106,21 @@ class MAktentitel extends StatelessWidget {
       header: true,
       label: titel,
       excludeSemantics: true,
-      child: MGanzeWorte(
-        text,
-        textAlign: zentriert ? TextAlign.center : TextAlign.start,
-        minimum: 12,
-        stil: TextStyle(
-          fontFamily: MKlareSchrift.an || !_mass.containsKey(akte) ? MSchriftFamilie.titel : MSchriftFamilie.aktentitel(akte),
-          fontWeight: akte == 'schlosskeller' ? FontWeight.w700 : FontWeight.w400,
-          fontVariations: akte == 'schlosskeller' ? const [FontVariation('wght', 700)] : null,
-          fontSize: groesse * mass,
-          height: zeile,
-          color: farbe ?? Colors.white,
-          shadows: schatten ? [Shadow(color: Colors.black.withValues(alpha: 0.6), blurRadius: groesse * 0.22, offset: Offset(0, groesse * 0.03))] : null,
+      child: AlsBild(
+        rand: schatten ? groesse * 0.5 : groesse * 0.2,
+        child: MGanzeWorte(
+          text,
+          textAlign: zentriert ? TextAlign.center : TextAlign.start,
+          minimum: 12,
+          stil: TextStyle(
+            fontFamily: MKlareSchrift.an || !_mass.containsKey(akte) ? MSchriftFamilie.titel : MSchriftFamilie.aktentitel(akte),
+            fontWeight: akte == 'schlosskeller' ? FontWeight.w700 : FontWeight.w400,
+            fontVariations: akte == 'schlosskeller' ? const [FontVariation('wght', 700)] : null,
+            fontSize: groesse * mass,
+            height: zeile,
+            color: farbe ?? Colors.white,
+            shadows: schatten ? [Shadow(color: Colors.black.withValues(alpha: 0.6), blurRadius: groesse * 0.22, offset: Offset(0, groesse * 0.03))] : null,
+          ),
         ),
       ),
     );
