@@ -1,5 +1,9 @@
 import 'dart:math' as math;
 
+/// Wie weit jemand mit dem Krimi einer Woche ist: der Tipp (`-1` für keinen), an welchem Tag er fiel, wer durchgestrichen ist
+/// und ob die Auflösung gelesen ist.
+typedef Krimistand = ({int tipp, int tag, Set<int> gestrichen, bool gelesen, bool richtig});
+
 /// Was jemand in der Zeitung gelöst hat. Liegt als eine Angabe im Spielstand (`MetaStore.zeitung`).
 class Zeitungsstand {
   Zeitungsstand(Map<String, Object?> j, [this._sichern]) : _j = {...j};
@@ -21,6 +25,50 @@ class Zeitungsstand {
         if (e.value case [final String b, final num h, final num s]) '${e.key}': (b, h.toInt(), s.toInt()),
   };
 
+  /// Je Woche: Tipp, Tag des Tipps, Durchgestrichene als Bitmuster, 0 offen, 1 daneben, 2 richtig.
+  late final Map<String, List<int>> _krimis = {
+    if (_j['krimi'] case final Map m)
+      for (final e in m.entries)
+        if (e.value case final List l when l.length == 4 && l.every((x) => x is num)) '${e.key}': [for (final x in l) (x as num).toInt()],
+  };
+
+  Krimistand krimi(String woche) {
+    final l = _krimis[woche] ?? const [-1, 0, 0, 0];
+    return (tipp: l[0], tag: l[1], gestrichen: {for (var i = 0; i < 5; i++) if (l[2] >> i & 1 == 1) i}, gelesen: l[3] > 0, richtig: l[3] == 2);
+  }
+
+  List<int> _krimi(String woche) => _krimis.putIfAbsent(woche, () => [-1, 0, 0, 0]);
+
+  void streicheVerdacht(String woche, int person) {
+    final l = _krimi(woche);
+    if (l[3] > 0) return;
+    l[2] ^= 1 << person;
+    if (l[2] >> person & 1 == 1 && l[0] == person) l[0] = -1;
+    _merke();
+  }
+
+  /// Der Tipp zählt ab dem Tag, an dem er zuletzt geändert wurde. Noch einmal derselbe nimmt ihn zurück.
+  void tippe(String woche, int person, int tag) {
+    final l = _krimi(woche);
+    if (l[3] > 0) return;
+    l[0] = l[0] == person ? -1 : person;
+    l[1] = tag;
+    l[2] &= ~(1 << person);
+    _merke();
+  }
+
+  void loeseKrimi(String woche, {required bool richtig}) {
+    final l = _krimi(woche);
+    if (l[3] > 0) return;
+    l[3] = richtig ? 2 : 1;
+    _merke();
+  }
+
+  /// Wer früh richtig liegt, bekommt mehr: bis Mittwoch drei Sterne, bis Freitag zwei, danach einen.
+  static int krimisterne(int tag) => tag <= 3 ? 3 : (tag <= 5 ? 2 : 1);
+
+  int get krimisRichtig => _krimis.values.where((l) => l[3] == 2).length;
+
   /// Ausgeschnittene Kleinanzeigen, die jüngste zuletzt.
   late final List<int> schnipsel = [if (_j['schnipsel'] case final List l) for (final n in l) if (n is num) n.toInt()];
 
@@ -41,6 +89,7 @@ class Zeitungsstand {
     'klopft': ?klopftUm,
     'tage': _tage,
     'schnipsel': schnipsel,
+    if (_krimis.isNotEmpty) 'krimi': _krimis,
     'entwurf': {for (final e in _entwurf.entries) e.key: [e.value.$1, e.value.$2, e.value.$3]},
   });
 
@@ -72,6 +121,8 @@ class Zeitungsstand {
     _merke();
   }
 
-  /// Für das Büro: ein Stern je gelöstem Rätsel, noch einer, wenn an einem Tag beide ohne Hilfe gelangen.
-  int get sterne => _tage.values.fold(0, (n, l) => n + (l[0] > 0 ? 1 : 0) + (l[2] > 0 ? 1 : 0) + (l[0] == 3 && l[2] == 3 ? 1 : 0));
+  /// Für das Büro: ein Stern je gelöstem Rätsel, noch einer, wenn an einem Tag beide ohne Hilfe gelangen, dazu die aus den
+  /// Wochenkrimis.
+  int get sterne =>
+      _tage.values.fold(0, (n, l) => n + (l[0] > 0 ? 1 : 0) + (l[2] > 0 ? 1 : 0) + (l[0] == 3 && l[2] == 3 ? 1 : 0)) + _krimis.values.where((l) => l[3] == 2).fold(0, (n, l) => n + krimisterne(l[1]));
 }

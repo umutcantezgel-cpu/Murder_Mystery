@@ -11951,7 +11951,7 @@ class LEn extends L {
       'Cut twenty five small ads out of The Lantern.';
 
   @override
-  String get zeitung_bote_kanal => 'Morning paper';
+  String get zeitung_bote_kanal => 'The daily paper';
 
   @override
   String get zeitung_bote_leer => 'A fresh edition is waiting at the door.';
@@ -11980,4 +11980,101 @@ class LEn extends L {
 
   @override
   String get zeitung_bote_widget => 'Put it on the home screen';
+
+  @override
+  String get zeitung_krimi => 'The Weekly Mystery';
+
+  @override
+  String get zeitung_krimi_reihe => 'Frau Kiebitz takes a look';
+
+  @override
+  String zeitung_krimi_teil(int n) {
+    return 'Part $n of 7';
+  }
+
+  @override
+  String zeitung_krimi_weiter(String tag) {
+    return 'To be continued on $tag';
+  }
+
+  @override
+  String get zeitung_krimi_ende_heute => 'Today: the solution.';
+
+  @override
+  String get zeitung_krimi_tipp => 'My guess';
+
+  @override
+  String get zeitung_krimi_streichen => 'Cross out';
+
+  @override
+  String get zeitung_krimi_zurueck => 'Suspect again';
+
+  @override
+  String get zeitung_krimi_hilfe =>
+      'Cross out who cannot have done it. The sooner you guess right, the more stars you get.';
+
+  @override
+  String zeitung_krimi_getippt(String tag) {
+    return 'Your guess has stood since $tag. You can change it until Sunday.';
+  }
+
+  @override
+  String get zeitung_krimi_aufloesen => 'Read the solution';
+
+  @override
+  String get zeitung_krimi_erst => 'Make your guess first, then look.';
+
+  @override
+  String get zeitung_krimi_so_war_es => 'What really happened';
+
+  @override
+  String get zeitung_krimi_richtig => 'You were right';
+
+  @override
+  String get zeitung_krimi_falsch => 'Not quite';
+
+  @override
+  String zeitung_krimi_lohn(int n, String tag) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n stars',
+      one: 'One star',
+    );
+    return '$_temp0 for your office, guessed on $tag';
+  }
+
+  @override
+  String get zeitung_krimi_neu => 'A new case begins on Monday.';
+
+  @override
+  String zeitung_krimi_entlastet(String tag) {
+    return 'In the clear since $tag';
+  }
+
+  @override
+  String get zeitung_krimi_wars => 'This was the one';
+
+  @override
+  String get zeitung_krimi_stand_gestrichen => 'crossed out';
+
+  @override
+  String get zeitung_krimi_stand_tipp => 'your guess';
+
+  @override
+  String zeitung_krimi_teilen(String titel, String tag) {
+    return 'Mordakte, weekly mystery “$titel”: guessed right on $tag.';
+  }
+
+  @override
+  String get zeitung_bote_krimi_neu => 'A new weekly mystery begins today.';
+
+  @override
+  String get zeitung_bote_krimi_ende => 'Today you find out who did it.';
+
+  @override
+  String get abzeichen_kiebitz => 'Lapwing';
+
+  @override
+  String get abzeichen_kiebitz_text => 'Guessed five weekly mysteries right.';
 }

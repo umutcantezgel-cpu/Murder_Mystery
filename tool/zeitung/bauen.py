@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Baut content/zeitung/blatt.json aus blatt.txt und den beiden Wortlisten und prüft dabei die Texte.
+"""Baut content/zeitung/blatt.json aus blatt.txt und den beiden Wortlisten, krimi.json aus krimi.txt, und prüft die Texte.
 
     python3 tool/zeitung/bauen.py
 """
@@ -120,15 +120,100 @@ def lies_woerter(sprache):
     return aus
 
 
+TAGE = ('mo', 'di', 'mi', 'do', 'fr', 'sa', 'so')
+MANTEL = {'dunkel': '#2f3340', 'mittel': '#6d6a66', 'hell': '#b9ad98'}
+HAUT = {'1': '#f0cfb4', '2': '#e0b08c', '3': '#c68f66', '4': '#9a6540', '5': '#6b432b'}
+HAAR = {'schwarz': '#1c1815', 'braun': '#4d3322', 'blond': '#c9a15c', 'grau': '#8d8a88', 'weiss': '#e4e0da', 'rot': '#a04a24'}
+
+
+def aussehen(text, wo):
+    """`w dunkel 2 grau hut=bun, Brille` wird ein LookDef."""
+    kurz, _, merkmal = text.partition(',')
+    g, mantel, haut, haar, *rest = kurz.split()
+    if g not in 'wm' or mantel not in MANTEL or haut not in HAUT or haar not in HAAR:
+        fehler.append(f'{wo}: Aussehen „{text}“')
+        return {}
+    look = {'gender': g, 'coat': MANTEL[mantel], 'skin': HAUT[haut], 'hair': HAAR[haar], 'clothing': '', 'feature': merkmal.strip()}
+    if g == 'w':
+        look['outfit'] = 'dress'
+    for teil in rest:
+        name, wert = teil.split('=')
+        look[{'hut': 'hat', 'statur': 'build'}[name]] = wert
+    return look
+
+
+def lies_krimis():
+    aus = []
+
+    def zwei(text, wo, teile=1, laenge=400):
+        haelften = [[s.strip() for s in h.split('|')] for h in text.split('||')]
+        if len(haelften) != 2 or any(len(h) != teile for h in haelften):
+            fehler.append(f'{wo}: braucht zwei Sprachen mit je {teile} Teilen')
+            return [''] * teile, [''] * teile
+        for h in haelften:
+            for s in h:
+                pruefe(s, wo)
+                if len(s) > laenge:
+                    fehler.append(f'{wo}: zu lang ({len(s)}, höchstens {laenge})')
+        return haelften
+
+    for nr, zeile in enumerate((HIER / 'krimi.txt').read_text('utf8').splitlines(), 1):
+        zeile, wo = zeile.strip(), f'krimi.txt:{nr}'
+        if not zeile or zeile.startswith('#'):
+            continue
+        if zeile.startswith('= '):
+            zeile, krimi = zeile[2:], {'wer': [], 'teile': []}
+            if m := re.match(r'\[tag=(\d+)\.(\d+)\]\s*', zeile):
+                krimi['tag'] = [int(m[1]), int(m[2])]
+                zeile = zeile[m.end():]
+            (de,), (en,) = zwei(zeile, wo, laenge=40)
+            krimi['titel'] = {'de': de, 'en': en}
+            aus.append(krimi)
+            continue
+        art, _, rest = zeile.partition(': ')
+        m = re.fullmatch(r'(\w+)(?: \[(frei|wars)=([\d,]+)\])?', art)
+        zahlen = [int(x) for x in m[3].split(',')] if m and m[3] else []
+        if art == 'frage':
+            (de,), (en,) = zwei(rest, wo, laenge=60)
+            krimi['frage'] = {'de': de, 'en': en}
+        elif art == 'wer':
+            text, _, look = rest.rstrip('>').rpartition('<')
+            (nd, sd), (ne, se) = zwei(text, wo, 2, 95)
+            krimi['wer'].append({'look': aussehen(look, wo), 'de': [nd, sd], 'en': [ne, se]})
+        elif m and m[1] in TAGE:
+            if TAGE.index(m[1]) != len(krimi['teile']):
+                fehler.append(f'{wo}: {m[1]} steht an der falschen Stelle')
+            (de,), (en,) = zwei(rest, wo, laenge=560)
+            krimi['teile'].append({'de': de, 'en': en, **({'frei': zahlen} if m[2] == 'frei' else {})})
+            if m[2] == 'wars':
+                krimi['wars'] = zahlen[0]
+        else:
+            fehler.append(f'{wo}: „{art}“ kenne ich nicht')
+    for k in aus:
+        name = k['titel']['de']
+        if len(k['wer']) != 5 or len(k['teile']) != 7:
+            fehler.append(f'{name}: {len(k["wer"])} Verdächtige, {len(k["teile"])} Teile')
+        frei = [n for t in k['teile'] for n in t.get('frei', [])]
+        if sorted([*frei, k.get('wars')]) != [1, 2, 3, 4, 5]:
+            fehler.append(f'{name}: Am Ende bleibt nicht genau eine Person übrig (entlastet {frei}, war es {k.get("wars")})')
+    return aus
+
+
+def schreibe(name, inhalt):
+    ziel = WURZEL / 'content/zeitung' / name
+    ziel.parent.mkdir(exist_ok=True)
+    ziel.write_text(json.dumps(inhalt, ensure_ascii=False, separators=(',', ':')) + '\n', 'utf8')
+    return f'{ziel.relative_to(WURZEL)} {ziel.stat().st_size // 1024} KB'
+
+
 def main():
     kapitel = json.loads((WURZEL / 'content/ermittlung/index.json').read_text('utf8'))['kapitel']
     aus = {**lies_blatt(set(kapitel)), 'woerter': {s: lies_woerter(s) for s in ('de', 'en')}}
+    krimis = lies_krimis()
     if fehler:
         sys.exit('\n'.join(fehler))
-    ziel = WURZEL / 'content/zeitung/blatt.json'
-    ziel.parent.mkdir(exist_ok=True)
-    ziel.write_text(json.dumps(aus, ensure_ascii=False, separators=(',', ':')) + '\n', 'utf8')
-    print(ziel.relative_to(WURZEL), f'{ziel.stat().st_size // 1024} KB,', ', '.join(f'{len(v)} {k}' for k, v in aus.items() if k != 'woerter'), ', '.join(f"{len(v)} Wörter {k}" for k, v in aus['woerter'].items()))
+    print(schreibe('krimi.json', krimis) + ',', len(krimis), 'Krimis')
+    print(schreibe('blatt.json', aus) + ',', ', '.join(f'{len(v)} {k}' for k, v in aus.items() if k != 'woerter'), ', '.join(f"{len(v)} Wörter {k}" for k, v in aus['woerter'].items()))
 
 
 if __name__ == '__main__':

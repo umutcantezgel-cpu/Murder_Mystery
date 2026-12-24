@@ -11998,7 +11998,7 @@ class LDe extends L {
       'Schneide fünfundzwanzig Kleinanzeigen aus dem Laternenboten aus.';
 
   @override
-  String get zeitung_bote_kanal => 'Zeitung am Morgen';
+  String get zeitung_bote_kanal => 'Die tägliche Zeitung';
 
   @override
   String get zeitung_bote_leer => 'Eine frische Ausgabe liegt vor der Tür.';
@@ -12027,4 +12027,101 @@ class LDe extends L {
 
   @override
   String get zeitung_bote_widget => 'Auf den Startbildschirm legen';
+
+  @override
+  String get zeitung_krimi => 'Der Wochenkrimi';
+
+  @override
+  String get zeitung_krimi_reihe => 'Frau Kiebitz sieht nach';
+
+  @override
+  String zeitung_krimi_teil(int n) {
+    return 'Teil $n von 7';
+  }
+
+  @override
+  String zeitung_krimi_weiter(String tag) {
+    return 'Fortsetzung am $tag';
+  }
+
+  @override
+  String get zeitung_krimi_ende_heute => 'Heute steht die Auflösung drin.';
+
+  @override
+  String get zeitung_krimi_tipp => 'Mein Tipp';
+
+  @override
+  String get zeitung_krimi_streichen => 'Durchstreichen';
+
+  @override
+  String get zeitung_krimi_zurueck => 'Wieder verdächtig';
+
+  @override
+  String get zeitung_krimi_hilfe =>
+      'Streich durch, wer es nicht gewesen sein kann. Wer früh richtig tippt, bekommt mehr Sterne.';
+
+  @override
+  String zeitung_krimi_getippt(String tag) {
+    return 'Dein Tipp steht seit $tag. Bis Sonntag darfst du ihn ändern.';
+  }
+
+  @override
+  String get zeitung_krimi_aufloesen => 'Auflösung lesen';
+
+  @override
+  String get zeitung_krimi_erst => 'Erst tippen, dann nachsehen.';
+
+  @override
+  String get zeitung_krimi_so_war_es => 'So war es';
+
+  @override
+  String get zeitung_krimi_richtig => 'Richtig getippt';
+
+  @override
+  String get zeitung_krimi_falsch => 'Knapp daneben';
+
+  @override
+  String zeitung_krimi_lohn(int n, String tag) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Sterne',
+      one: 'Ein Stern',
+    );
+    return '$_temp0 für dein Büro, getippt am $tag';
+  }
+
+  @override
+  String get zeitung_krimi_neu => 'Am Montag beginnt ein neuer Fall.';
+
+  @override
+  String zeitung_krimi_entlastet(String tag) {
+    return 'Seit $tag außer Verdacht';
+  }
+
+  @override
+  String get zeitung_krimi_wars => 'Hier war es';
+
+  @override
+  String get zeitung_krimi_stand_gestrichen => 'durchgestrichen';
+
+  @override
+  String get zeitung_krimi_stand_tipp => 'dein Tipp';
+
+  @override
+  String zeitung_krimi_teilen(String titel, String tag) {
+    return 'Mordakte, Wochenkrimi „$titel“: am $tag richtig getippt.';
+  }
+
+  @override
+  String get zeitung_bote_krimi_neu => 'Heute beginnt ein neuer Wochenkrimi.';
+
+  @override
+  String get zeitung_bote_krimi_ende => 'Heute steht drin, wer es war.';
+
+  @override
+  String get abzeichen_kiebitz => 'Kiebitz';
+
+  @override
+  String get abzeichen_kiebitz_text => 'Bei fünf Wochenkrimis richtig getippt.';
 }

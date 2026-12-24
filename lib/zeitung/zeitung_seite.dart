@@ -23,6 +23,8 @@ import 'ausgabe.dart';
 import 'bote.dart';
 import 'faelschung.dart';
 import 'faelschung_spiel.dart';
+import 'krimi.dart';
+import 'krimi_seite.dart';
 import 'kreuzwort.dart';
 import 'kreuzwort_spiel.dart';
 import 'papier.dart';
@@ -30,7 +32,7 @@ import 'stand.dart';
 
 part 'titelseite.dart';
 
-enum _Offen { titel, kreuzwort, bild, fertigKreuzwort, fertigBild, mappe }
+enum _Offen { titel, kreuzwort, bild, fertigKreuzwort, fertigBild, mappe, krimi }
 
 /// Der Laternenbote (Route `/zeitung`): jeden Tag eine frische Zeitung mit Kreuzworträtsel, „Original und Fälschung“,
 /// Neuigkeiten aus der Altstadt und allem, was es sonst täglich gibt.
@@ -52,6 +54,8 @@ class _ZeitungSeiteState extends State<ZeitungSeite> {
   Blattvorrat? _vorrat;
   Ausgabe? _da;
   Loesungswort? _gestern;
+  Krimivorrat? _krimis;
+  late Wochenkrimi _krimi;
   late DateTime _tag;
   var _offen = _Offen.titel;
   int _nr = 0;
@@ -77,18 +81,21 @@ class _ZeitungSeiteState extends State<ZeitungSeite> {
   }
 
   Future<void> _lade() async {
-    final v = await Blattvorrat.laden(sprache.value);
+    final (v, k) = await (Blattvorrat.laden(sprache.value), Krimivorrat.laden(sprache.value)).wait;
     if (!mounted) return;
     _vorrat = v;
+    _krimis = k;
     _schlageAuf(_tag);
     if (widget.spiel == 'kreuzwort') _oeffneKreuzwort();
     if (widget.spiel == 'bild') _spiele(_Offen.bild);
+    if (widget.spiel == 'krimi') _spiele(_Offen.krimi);
   }
 
   void _schlageAuf(DateTime tag) => setState(() {
     _tag = tag;
     _da = Ausgabe.vom(tag, _vorrat!, geloest: context.read<MetaStore>().geloesteKapitel);
     _gestern = tag.isAfter(Nachtkalender.erster) ? Ausgabe.gestern(tag, _vorrat!) : null;
+    _krimi = _krimis!.woche(tag);
     _offen = _Offen.titel;
     _nr++;
   });
@@ -168,12 +175,14 @@ class _ZeitungSeiteState extends State<ZeitungSeite> {
         key: ValueKey(_kennung),
         ausgabe: da,
         gestern: _gestern,
+        krimi: _krimi,
         stand: stand,
         aelteste: _aelteste,
         onKreuzwort: _oeffneKreuzwort,
         onBild: () => _spiele(_Offen.bild),
         onTag: _blaettere,
         onMappe: () => _spiele(_Offen.mappe),
+        onKrimi: () => _spiele(_Offen.krimi),
         onZu: () => context.go(widget.zurueck),
       );
     }
@@ -214,6 +223,7 @@ class _ZeitungSeiteState extends State<ZeitungSeite> {
         onZu: _zurTitelseite,
       ),
       _Offen.mappe => _Mappe(vorrat: _vorrat!, stand: stand, onZu: _zurTitelseite),
+      _Offen.krimi => KrimiSpiel(key: ValueKey(_nr), krimi: _krimi, stand: stand, heute: Nachtkalender.heute, onZu: _zurTitelseite),
       _Offen.titel => null,
   };
 }

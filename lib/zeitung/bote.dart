@@ -43,7 +43,9 @@ abstract final class Zeitungsbote {
               'tag': Nachtkalender.schreibe(tag),
               'datum': DateFormat.MMMMEEEEd(v.sprache).format(tag),
               'titel': Ausgabe.titelseite(tag, v).$1.titel,
-              'dazu': s.gelesen(Nachtkalender.schreibe(tag)) ? l.zeitung_gelesen : l.zeitung_bote_dazu,
+              'dazu': s.gelesen(Nachtkalender.schreibe(tag))
+                  ? l.zeitung_gelesen
+                  : switch (tag.weekday) { DateTime.monday => l.zeitung_bote_krimi_neu, DateTime.sunday => l.zeitung_bote_krimi_ende, _ => l.zeitung_bote_dazu },
               // Was schon gelöst ist, muss nicht mehr anklopfen.
               if (stunde != null && !s.gelesen(Nachtkalender.schreibe(tag))) 'zeit': DateTime(tag.year, tag.month, tag.day, stunde).millisecondsSinceEpoch,
             },

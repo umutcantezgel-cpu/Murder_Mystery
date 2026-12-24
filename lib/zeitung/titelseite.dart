@@ -3,12 +3,13 @@ part of 'zeitung_seite.dart';
 /// Die Titelseite: Kopf mit zwei Laternen, Aufmacher, Rätsel, Meldungen, Kleinanzeigen zum Ausschneiden und Gutscheine
 /// für alles, was es sonst noch täglich gibt.
 class _Titelseite extends StatelessWidget {
-  const _Titelseite({super.key, required this.ausgabe, required this.gestern, required this.stand, required this.aelteste, required this.onKreuzwort, required this.onBild, required this.onTag, required this.onMappe, required this.onZu});
+  const _Titelseite({super.key, required this.ausgabe, required this.gestern, required this.krimi, required this.stand, required this.aelteste, required this.onKreuzwort, required this.onBild, required this.onTag, required this.onMappe, required this.onKrimi, required this.onZu});
   final Ausgabe ausgabe;
   final Loesungswort? gestern;
+  final Wochenkrimi krimi;
   final Zeitungsstand stand;
   final DateTime aelteste;
-  final VoidCallback onKreuzwort, onBild, onMappe, onZu;
+  final VoidCallback onKreuzwort, onBild, onMappe, onKrimi, onZu;
   final ValueChanged<DateTime> onTag;
 
   @override
@@ -50,6 +51,7 @@ class _Titelseite extends StatelessWidget {
         ],
       ),
     );
+    final krimikasten = _Krimikasten(krimi: krimi, teil: a.tag.weekday, stand: stand.krimi(krimi.kennung), breit: breit, onTap: onKrimi);
     final wetter = AlsBild(rand: 4, child: _Wetter(text: a.wetter, monat: a.tag.month, breit: breit));
     final gutscheine = _Gutscheine(breit: breit);
     final aufloesung = gestern == null ? null : _Aufloesung(wort: gestern!, breit: breit);
@@ -70,7 +72,7 @@ class _Titelseite extends StatelessWidget {
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Expanded(flex: 38, child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [aufmacher, luecke, const Druckstrich(), luecke, zweite])),
+                Expanded(flex: 38, child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [aufmacher, luecke, krimikasten, luecke, zweite])),
                 spalt,
                 Expanded(flex: 34, child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [raetsel, luecke, gutscheine])),
                 spalt,
@@ -94,6 +96,8 @@ class _Titelseite extends StatelessWidget {
           aufmacher,
           luecke,
           raetsel,
+          luecke,
+          krimikasten,
           luecke,
           wetter,
           luecke,
@@ -606,6 +610,72 @@ class _Raetselecke extends StatelessWidget {
       child: Padding(
         padding: EdgeInsets.all(breit ? 16 : 13),
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [gitter, const SizedBox(height: 14), const Druckstrich(luft: 0), const SizedBox(height: 12), bilder]),
+      ),
+    );
+  }
+}
+
+/// Der Wochenkrimi auf der Titelseite: Titel, der Anfang der Spur von heute und die fünf Gesichter mit dem, was schon
+/// angestrichen ist.
+class _Krimikasten extends StatelessWidget {
+  const _Krimikasten({required this.krimi, required this.teil, required this.stand, required this.breit, required this.onTap});
+  final Wochenkrimi krimi;
+  final int teil;
+  final Krimistand stand;
+  final bool breit;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = L.of(context), s = stand;
+    final anriss = s.gelesen ? (s.richtig ? l.zeitung_krimi_richtig : l.zeitung_krimi_falsch) : (teil == Wochenkrimi.sonntag ? l.zeitung_krimi_ende_heute : krimi.anriss(teil));
+    return Semantics(
+      button: true,
+      label: '${l.zeitung_krimi}, ${l.zeitung_krimi_teil(teil)}. ${krimi.titel}. $anriss',
+      excludeSemantics: true,
+      child: MTipp(
+        key: const ValueKey('zeitung-krimi'),
+        onTap: onTap,
+        child: AlsBild(
+          rand: 6,
+          child: DecoratedBox(
+            decoration: BoxDecoration(color: const Color(0x44FFFFFF), border: Border.all(color: MDruck.tinte, width: 2.4)),
+            child: Padding(
+              padding: EdgeInsets.all(breit ? 16 : 13),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      Expanded(child: Text(l.zeitung_krimi, style: MDruckSchrift.ueberschrift.copyWith(fontSize: breit ? 24 : 21, height: 1.15))),
+                      Text(l.zeitung_krimi_teil(teil), style: MDruckSchrift.leise.copyWith(fontSize: breit ? 16.5 : 15, fontWeight: FontWeight.w600, color: MDruck.tinteLeiseKlar)),
+                    ],
+                  ),
+                  const Druckstrich(luft: 6),
+                  const SizedBox(height: 4),
+                  Text(krimi.titel, style: _schlagzeile(breit ? 29 : 25)),
+                  const SizedBox(height: 6),
+                  Text(anriss, style: _lesetext(breit)),
+                  const SizedBox(height: 12),
+                  Row(
+                    children: [
+                      for (final (i, v) in krimi.verdaechtige.indexed) ...[
+                        if (i > 0) SizedBox(width: breit ? 11 : 9),
+                        Expanded(
+                          child: AspectRatio(
+                            aspectRatio: 1 / Personenfoto.hoehe,
+                            child: LayoutBuilder(builder: (context, g) => MarkiertesFoto(look: v.look, breite: g.maxWidth, gestrichen: s.gestrichen.contains(i), tipp: s.tipp == i, alsBild: false)),
+                          ),
+                        ),
+                      ],
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
       ),
     );
   }

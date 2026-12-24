@@ -19466,7 +19466,7 @@ abstract class L {
   /// No description provided for @zeitung_bote_kanal.
   ///
   /// In de, this message translates to:
-  /// **'Zeitung am Morgen'**
+  /// **'Die tägliche Zeitung'**
   String get zeitung_bote_kanal;
 
   /// No description provided for @zeitung_bote_leer.
@@ -19516,6 +19516,162 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Auf den Startbildschirm legen'**
   String get zeitung_bote_widget;
+
+  /// No description provided for @zeitung_krimi.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Wochenkrimi'**
+  String get zeitung_krimi;
+
+  /// No description provided for @zeitung_krimi_reihe.
+  ///
+  /// In de, this message translates to:
+  /// **'Frau Kiebitz sieht nach'**
+  String get zeitung_krimi_reihe;
+
+  /// No description provided for @zeitung_krimi_teil.
+  ///
+  /// In de, this message translates to:
+  /// **'Teil {n} von 7'**
+  String zeitung_krimi_teil(int n);
+
+  /// No description provided for @zeitung_krimi_weiter.
+  ///
+  /// In de, this message translates to:
+  /// **'Fortsetzung am {tag}'**
+  String zeitung_krimi_weiter(String tag);
+
+  /// No description provided for @zeitung_krimi_ende_heute.
+  ///
+  /// In de, this message translates to:
+  /// **'Heute steht die Auflösung drin.'**
+  String get zeitung_krimi_ende_heute;
+
+  /// No description provided for @zeitung_krimi_tipp.
+  ///
+  /// In de, this message translates to:
+  /// **'Mein Tipp'**
+  String get zeitung_krimi_tipp;
+
+  /// No description provided for @zeitung_krimi_streichen.
+  ///
+  /// In de, this message translates to:
+  /// **'Durchstreichen'**
+  String get zeitung_krimi_streichen;
+
+  /// No description provided for @zeitung_krimi_zurueck.
+  ///
+  /// In de, this message translates to:
+  /// **'Wieder verdächtig'**
+  String get zeitung_krimi_zurueck;
+
+  /// No description provided for @zeitung_krimi_hilfe.
+  ///
+  /// In de, this message translates to:
+  /// **'Streich durch, wer es nicht gewesen sein kann. Wer früh richtig tippt, bekommt mehr Sterne.'**
+  String get zeitung_krimi_hilfe;
+
+  /// No description provided for @zeitung_krimi_getippt.
+  ///
+  /// In de, this message translates to:
+  /// **'Dein Tipp steht seit {tag}. Bis Sonntag darfst du ihn ändern.'**
+  String zeitung_krimi_getippt(String tag);
+
+  /// No description provided for @zeitung_krimi_aufloesen.
+  ///
+  /// In de, this message translates to:
+  /// **'Auflösung lesen'**
+  String get zeitung_krimi_aufloesen;
+
+  /// No description provided for @zeitung_krimi_erst.
+  ///
+  /// In de, this message translates to:
+  /// **'Erst tippen, dann nachsehen.'**
+  String get zeitung_krimi_erst;
+
+  /// No description provided for @zeitung_krimi_so_war_es.
+  ///
+  /// In de, this message translates to:
+  /// **'So war es'**
+  String get zeitung_krimi_so_war_es;
+
+  /// No description provided for @zeitung_krimi_richtig.
+  ///
+  /// In de, this message translates to:
+  /// **'Richtig getippt'**
+  String get zeitung_krimi_richtig;
+
+  /// No description provided for @zeitung_krimi_falsch.
+  ///
+  /// In de, this message translates to:
+  /// **'Knapp daneben'**
+  String get zeitung_krimi_falsch;
+
+  /// No description provided for @zeitung_krimi_lohn.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =1{Ein Stern} other{{n} Sterne}} für dein Büro, getippt am {tag}'**
+  String zeitung_krimi_lohn(int n, String tag);
+
+  /// No description provided for @zeitung_krimi_neu.
+  ///
+  /// In de, this message translates to:
+  /// **'Am Montag beginnt ein neuer Fall.'**
+  String get zeitung_krimi_neu;
+
+  /// No description provided for @zeitung_krimi_entlastet.
+  ///
+  /// In de, this message translates to:
+  /// **'Seit {tag} außer Verdacht'**
+  String zeitung_krimi_entlastet(String tag);
+
+  /// No description provided for @zeitung_krimi_wars.
+  ///
+  /// In de, this message translates to:
+  /// **'Hier war es'**
+  String get zeitung_krimi_wars;
+
+  /// No description provided for @zeitung_krimi_stand_gestrichen.
+  ///
+  /// In de, this message translates to:
+  /// **'durchgestrichen'**
+  String get zeitung_krimi_stand_gestrichen;
+
+  /// No description provided for @zeitung_krimi_stand_tipp.
+  ///
+  /// In de, this message translates to:
+  /// **'dein Tipp'**
+  String get zeitung_krimi_stand_tipp;
+
+  /// No description provided for @zeitung_krimi_teilen.
+  ///
+  /// In de, this message translates to:
+  /// **'Mordakte, Wochenkrimi „{titel}“: am {tag} richtig getippt.'**
+  String zeitung_krimi_teilen(String titel, String tag);
+
+  /// No description provided for @zeitung_bote_krimi_neu.
+  ///
+  /// In de, this message translates to:
+  /// **'Heute beginnt ein neuer Wochenkrimi.'**
+  String get zeitung_bote_krimi_neu;
+
+  /// No description provided for @zeitung_bote_krimi_ende.
+  ///
+  /// In de, this message translates to:
+  /// **'Heute steht drin, wer es war.'**
+  String get zeitung_bote_krimi_ende;
+
+  /// No description provided for @abzeichen_kiebitz.
+  ///
+  /// In de, this message translates to:
+  /// **'Kiebitz'**
+  String get abzeichen_kiebitz;
+
+  /// No description provided for @abzeichen_kiebitz_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Bei fünf Wochenkrimis richtig getippt.'**
+  String get abzeichen_kiebitz_text;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

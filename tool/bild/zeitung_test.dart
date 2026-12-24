@@ -18,6 +18,7 @@ import 'package:mordakte/zeitung/faelschung.dart';
 import 'package:mordakte/zeitung/faelschung_spiel.dart';
 import 'package:mordakte/zeitung/kreuzwort.dart';
 import 'package:mordakte/zeitung/kreuzwort_spiel.dart';
+import 'package:mordakte/zeitung/krimi.dart';
 import 'package:mordakte/zeitung/zeitung_seite.dart';
 import 'package:provider/provider.dart';
 
@@ -42,12 +43,12 @@ void main() {
     }
   }
 
-  for (final was in _umgebung['NUR']?.split(',') ?? ['titel', 'gelesen', 'fertig', 'mappe', 'kreuzwort', 'bild']) {
+  for (final was in _umgebung['NUR']?.split(',') ?? ['titel', 'gelesen', 'fertig', 'mappe', 'krimi', 'kreuzwort', 'bild']) {
     testWidgets(was, (t) async {
       rootBundle.clear();
       sprache.value = spr;
       final ganz = was == 'titel' || was == 'gelesen';
-      t.view.physicalSize = (_pc ? Size(1440, ganz ? 1750 : 810) : Size(390, ganz ? 4100 : 844)) * 2;
+      t.view.physicalSize = (_pc ? Size(1440, ganz ? 1750 : 810) : Size(390, ganz ? 4500 : (was == 'krimi' ? 2700 : 844))) * 2;
       t.view.devicePixelRatio = 2;
       addTearDown(t.view.reset);
       final woerter = <Wortkarte>[
@@ -55,7 +56,7 @@ void main() {
           if (!z.startsWith('#')) if (z.split('|') case [final a, final b]) (gitter: Kreuzwort.gitterform(a.trim()), wort: a.trim(), hinweis: b.trim()),
       ];
       final r = Kreuzwort.baue(woerter, [(gitter: 'LATERNE', wort: 'Laterne', satz: 'x')], int.parse(_umgebung['SAAT'] ?? '3'));
-      final seite = ganz || was == 'fertig' || was == 'mappe';
+      final seite = ganz || was == 'fertig' || was == 'mappe' || was == 'krimi';
       if (_umgebung['TAG'] case final tag?) Nachtkalender.uhr = () => DateTime.parse(tag);
       final meta = MetaStore.memory(), h = Nachtkalender.heute;
       if (was == 'gelesen' || was == 'mappe') {
@@ -73,6 +74,14 @@ void main() {
         meta.merkeNacht(Nachtkalender.kennung(h), 3);
         meta.setzeTagesfall(Tagesfall.kennung(h), 'x', 2);
       }
+      if (was == 'gelesen' || was == 'krimi') {
+        final woche = Nachtkalender.schreibe(Wochenkrimi.montagVon(h));
+        meta.zeitung
+          ..streicheVerdacht(woche, 1)
+          ..streicheVerdacht(woche, 0)
+          ..tippe(woche, 3, 3);
+        if (_umgebung['LOESUNG'] != null) meta.zeitung.loeseKrimi(woche, richtig: true);
+      }
       await t.pumpWidget(RepaintBoundary(
         key: _rahmen,
         child: ChangeNotifierProvider.value(value: meta, child: MaterialApp(
@@ -82,7 +91,7 @@ void main() {
           localizationsDelegates: L.localizationsDelegates,
           supportedLocales: L.supportedLocales,
           home: seite
-              ? const ZeitungSeite(zurueck: '/')
+              ? ZeitungSeite(spiel: was == 'krimi' ? was : null, zurueck: '/')
               : was == 'bild'
               ? FaelschungSpiel(bild: Faelschung.baue(int.parse(_umgebung['SAAT'] ?? '3')), titel: 'Original und Fälschung', text: 'Unser Fotograf war auf dem Flohmarkt.', onFertig: (_, _) {}, onZu: () {})
               : KreuzwortSpiel(raetsel: r, titel: 'Kreuzworträtsel', onStand: (_, _) {}, onFertig: (_) {}, onZu: () {}),

@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:mordakte/geraet/schnellstart.dart';
@@ -45,6 +46,7 @@ void main() {
   });
 
   testWidgets('Auf dem Gerät lässt sich das Anklopfen einstellen', (t) async {
+    rootBundle.clear();
     final rufe = <String>[];
     var erlaubt = false;
     t.binding.defaultBinaryMessenger.setMockMethodCallHandler(Schnellstart.kanal, (ruf) async {
