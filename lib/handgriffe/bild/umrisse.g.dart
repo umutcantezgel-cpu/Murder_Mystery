@@ -78,6 +78,7 @@ const Map<String, String> umrisse = {
   'rose': '000001f80ff87ff87ffc3ffc3ffe3ffe7ffc7ffc3ffc3ffe1ffe1ff01f800000',
   'rotpinsel': '00000000003e007f007f7fffffffffffffffffff7fff007f007f003e00000000',
   'saege': '0008001e001e00ff07ff7ffafffafffafffafffafffb7fff03ff001f000e0000',
+  'salzstreuer': '07e00ff01ff81ff81ff81ff800000000003c3ffc3ffc3ffc7ffc7ffe7ffe0000',
   'samen': '00000180058007800680060000407ef07ff0063c013c033c0318030000000000',
   'schachfigur': '03800fc01ff03ffc3ffe3ffe3ffe3fc01fe01fe01ff01ff01ff87ffeffff7ffe',
   'scherbe': '00000fe01ff81ffc3ffc3ffe7ffe7ffffffffffe7ff83fe01f800f0006000000',
