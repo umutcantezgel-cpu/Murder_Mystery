@@ -347,7 +347,7 @@ class _Leinwand extends StatelessWidget {
     final f = MFarben.von(context);
     final rand = (g.width * 0.035).clamp(28.0, 72.0);
     final zahl = math.max(s.filme.length, 1);
-    final plakat = math.min((g.width - 2 * rand - (zahl - 1) * 14) / zahl, g.height * 0.17).clamp(96.0, 200.0);
+    final plakat = math.min((g.width - 2 * rand - (zahl - 1) * Plakatreihe.luecke) / zahl, g.height * 0.17).clamp(88.0, 200.0);
     final streifen = Plakatreihe.hoehe(plakat);
     final titel = math.min(g.width * 0.082, g.height * (g.height < 860 ? 0.12 : 0.145)).clamp(54.0, 170.0);
     // Text und Knöpfe links, das Bild rechts daneben und unter der Leiste: Helle Schrift auf dem hellen Blatt wäre nicht zu lesen.

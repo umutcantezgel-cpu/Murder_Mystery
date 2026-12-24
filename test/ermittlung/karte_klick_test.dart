@@ -24,7 +24,8 @@ void main() {
     karte.stelleDetektiv(zx - 1.2, zy);
     final game = MordakteGame(session: karte);
     await t.pumpWidget(Directionality(textDirection: TextDirection.ltr, child: GameWidget(game: game)));
-    for (var i = 0; i < 200; i++) {
+    // Erst fliegt die Kamera 4,6 Sekunden lang über das Haus. Auf einem schnellen Rechner ist sie vorher noch weit weg.
+    for (var i = 0; i < 320; i++) {
       await t.pump(const Duration(milliseconds: 16));
     }
     // Herr Kubin steht genau da, wo der Zettel gelesen wird, und nah bei den Kästen.
