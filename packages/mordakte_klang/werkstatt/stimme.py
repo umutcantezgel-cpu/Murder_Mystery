@@ -152,6 +152,8 @@ def kapitelzeilen(k):
         yield from zeilen('probe', [{'wer': x['id'], 'text': x['text']} for x in h.get('personen', ()) if h.get('anruf')])
         yield from zeilen('funkruf', [x for x in h.get('sender', ()) if x.get('text')])
         yield from zeilen('wand', h.get('gespraech'))
+        # Karten, die selbst reden, wenn man sie antippt (`stimme` nennt das Kapitel, aus dem sie es haben).
+        yield from zeilen('karte', r.get('links') if r.get('stimme') else ())
         yield from zeilen('raetsel', r.get('geloest'))
     for x in k.get('schluesse', ()):
         yield from zeilen('schluss', x.get('zeilen'))
@@ -223,19 +225,20 @@ def kapitel(repo, arbeit, *nur):
         if nur and k['id'] not in nur:
             continue
         tafel = json.loads((repo / f'content/sprachen/{KURZ}/ermittlung_{f.parent.name}.json').read_text())['texte'] if KURZ != 'de' else {}
-        # `butler@v_gestaendnis` besetzt eine Person nur in diesem Verhör, Ereignis, Gespräch, Rätsel oder an dieser Stelle anders.
-        besonders = {(wer, text): rolle for name, rolle in BESETZUNG['kapitel'].get(k['id'], {}).items() if '@' in name for art in ('verhoere', 'ereignisse', 'stellen', 'gespraeche', 'raetsel') for x in k.get(art, ()) if x.get('id') == name.split('@')[1]
-                     for _, wer, text in kapitelzeilen({art: [x]}) if wer == name.split('@')[0]}
+        # `butler@v_gestaendnis` besetzt eine Person nur in diesem Verhör, Ereignis, Gespräch, Rätsel oder an dieser Stelle anders, `marlies@r_band16:anruf` nur in dieser Art von Zeile.
+        besonders = {(wer, text): rolle for name, rolle in BESETZUNG['kapitel'].get(k['id'], {}).items() if '@' in name for art in ('verhoere', 'ereignisse', 'stellen', 'gespraeche', 'raetsel') for x in k.get(art, ()) if x.get('id') == name.split('@')[1].split(':')[0]
+                     for wo, wer, text in kapitelzeilen({art: [x]}) if wer == name.split('@')[0] and wo in (name.partition(':')[2] or wo)}
         t = {}
         for wo, wer, text, partner, davor in mit_umfeld(k):
             if wer == 'ich' or not re.search(r'\w', text):
                 continue
             reden = rollen_der_reden(k, text, personen[f.parent.name], partner, davor) if not wer else []
-            rolle = besonders.get((wer, text)) or besetzt(k['id'], k['akte'], wer) if wer else [STIMME, 0]
+            eigens = besonders.get((wer, text))
+            rolle = eigens or besetzt(k['id'], k['akte'], wer) if wer else [STIMME, 0]
             if not rolle:
                 fehlt.setdefault(k['id'], set()).add(wer)
                 continue
-            if wo in TECHNIK:
+            if wo in TECHNIK and not eigens:
                 rolle = [*rolle[:2], TECHNIK[wo], *(['geklebt'] if wo == 'anruf' and 'geklebt' in rolle else [])]
             text = tafel.get(text) if tafel else text
             if text:
@@ -351,7 +354,7 @@ def zahl(n):
 
 def gesprochen(text):
     """Der Text, wie ihn die Stimme bekommt."""
-    t = re.sub(r'[„“‚‘"]', '', text).replace(' – ', ', ').replace('–', ', ').replace('…', '.').replace(' €', ' Euro')
+    t = re.sub(r'[„“‚‘"]', '', text).replace(ATEM, ' ').replace(' – ', ', ').replace('–', ', ').replace('…', '.').replace(' €', ' Euro')
     if KURZ == 'de':
         t = re.sub(r'\b(\d\d?):(\d\d)\b', lambda m: zahl(int(m[1])) + ' Uhr' + (' ' + zahl(int(m[2])) if int(m[2]) else ''), t)
         t = re.sub(r'\b\d{1,4}\b', lambda m: zahl(int(m[0])), t)
@@ -399,6 +402,11 @@ def pruefsumme(text):
     return h
 
 
+# Wer mit dem Zusatz `atem` spricht, holt vor dem Wort nach einem „…“ mitten im Satz Luft. Gesprochen wird der Satz am Stück,
+# die Pause mit dem Atemzug setzt [atem] erst danach hinein: So klingt das letzte Wort, als gehörte es dazu.
+ATEM = '¦'
+
+
 def teile(akte, kennung, text):
     """Ein Text als Folge von (Abschnitt, Stimme, Halbtöne)."""
     erzaehler = (STIMME, 0)
@@ -415,6 +423,8 @@ def teile(akte, kennung, text):
         for stueck, klang in klangstellen(KAPITELKLANG.get(akte.split('/')[1], ()), text):
             hier, reden = reden[:(n := len(ZITAT.findall(stueck)))], reden[n:]
             for satz, (wer, *wie) in zitate(akte.split('/')[1], stueck, [stimme, *lage], hier):
+                if 'atem' in wie:
+                    satz = re.sub(r'\s*…\s+(?=\w)', ATEM, satz)
                 folge += [(s, wer, wie[0] if len(wie) == 1 else tuple(wie)) for s in abschnitte(satz)]
             folge += [(klang, None, 0)] if klang else []
         return folge
@@ -444,7 +454,7 @@ def teile(akte, kennung, text):
 
 
 def kennzahl(s, stimme=None):
-    return hashlib.sha1(f'{stimme or STIMME}|{SPRACHE}|{gesprochen(s)}'.encode()).hexdigest()[:16]
+    return hashlib.sha1(f'{stimme or STIMME}|{SPRACHE}|{gesprochen(s)}{ATEM if ATEM in s else ""}'.encode()).hexdigest()[:16]
 
 
 def lade(arbeit):
@@ -686,6 +696,10 @@ HERKUNFT = {
     'ruft': 'highpass=f=110,equalizer=f=2300:t=q:w=1:g=3,acompressor=threshold=-20dB:ratio=3:attack=4:release=90:makeup=2,aecho=0.85:0.75:29|47|83|131:0.2|0.15|0.1|0.06',
     'brummt': 'highpass=f=80,highshelf=f=3000:g=-4,aecho=0.9:0.6:23|41|67:0.14|0.1|0.06',
     'leise': 'highpass=f=60,equalizer=f=170:t=q:w=1:g=3,highshelf=f=2600:g=-5',
+    # Ein Lautsprecher über dem Wasser: Die Speicher drüben sagen es noch einmal, und dann der Strom.
+    'hafen': 'highpass=f=300,lowpass=f=3500,equalizer=f=1250:t=q:w=0.9:g=4,acompressor=threshold=-26dB:ratio=4:attack=4:release=110:makeup=3,asoftclip=type=tanh,aecho=0.85:0.8:190|410|730:0.26|0.15|0.07',
+    # Ein Papagei, der jemanden nachmacht: Man erkennt, wen, und man erkennt, dass er es nicht ist.
+    'papagei': 'tremolo=f=34:d=0.4,highpass=f=480,equalizer=f=1900:t=q:w=1:g=7,equalizer=f=3500:t=q:w=1.4:g=6,acompressor=threshold=-24dB:ratio=5:attack=3:release=70:makeup=3,asoftclip=type=tanh',
 }
 
 
@@ -693,7 +707,7 @@ def klangbild(x, halbtoene=None):
     """Ein Abschnitt, beschnitten und auf gleiche Lautheit gebracht: der Erzähler
     ohne [halbtoene], eine Figur mit ihrer eigenen Tonlage. Dahinter kann stehen,
     woher sie kommt: `(Halbtöne, 'funk')` aus dem Radio, 'telefon', 'band' (altes
-    Tonband), 'wand' (nebenan, mit einem Glas belauscht), 'sender' (dicht am Mikrofon im Studio), 'ruft' und 'brummt' (eine Wache nachts im Haus), 'nah' (steht leise direkt
+    Tonband), 'wand' (nebenan, mit einem Glas belauscht), 'sender' (dicht am Mikrofon im Studio), 'ruft' und 'brummt' (eine Wache nachts im Haus), 'hafen' (aus dem Lautsprecher über dem ganzen Kai), 'papagei' (nachgemacht), 'nah' (steht leise direkt
     neben einem), 'leise' (gefasst, langsam und so leise, dass man sich vorbeugt). 'langsam' lässt sich Zeit, 'alt' spricht langsamer und mit einem leichten Zittern. 'geklebt' ist ein
     Satz aus Stücken: zu langsam, und niemand holt Luft; 'teppich' ist das Stück aus dem kleineren Zimmer."""
     import numpy as np
@@ -809,6 +823,51 @@ def hoerspiel(ton, effekte, ziel):
     return len(aus) / 48000
 
 
+def atemzug(dauer=0.4, samen=3):
+    """Jemand holt Luft: durch den Mund, erst langsam, dann entschlossen."""
+    import numpy as np
+
+    n, wurf = int(dauer * RATE), np.random.default_rng(samen)
+    f = np.fft.rfftfreq(n, 1 / RATE)
+    farbe = np.exp(-((f - 950) / 420) ** 2) + 0.75 * np.exp(-((f - 1900) / 600) ** 2) + 0.4 * np.exp(-((f - 3700) / 1300) ** 2)
+    x, u = np.fft.irfft(np.fft.rfft(wurf.standard_normal(n)) * farbe, n), np.linspace(0, 1, n)
+    x *= np.sin(np.pi * u ** 1.5) ** 1.3
+    return x / np.sqrt(np.mean(x ** 2))
+
+
+def atem(arbeit):
+    """Setzt in alle Sätze mit [ATEM] die Pause samt Atemzug, nach `pruefen` und vor dem Packen. Wo das letzte Wort beginnt, hört das Ohr."""
+    import numpy as np
+    import soundfile as sf
+    from faster_whisper import WhisperModel
+
+    fertig, ohr, neu = stand(arbeit), None, {}
+    for k, s in liste(arbeit).items():
+        if ATEM not in s:
+            continue
+        roh, e = arbeit / 'roh', fertig.get(k, {})
+        beste = [t for t in range(98) if (roh / f'{k}_{t}.wav').exists()] if e.get('bester') in (None, 98) else [e['bester']]
+        if not beste:
+            print('fehlt noch:', s)
+            continue
+        ohr = ohr or WhisperModel('small', device='cpu', compute_type='int8', cpu_threads=2)
+        x, _ = sf.read(roh / f'{k}_{beste[-1]}.wav')
+        worte = [w for a in ohr.transcribe(str(roh / f'{k}_{beste[-1]}.wav'), language=KURZ, word_timestamps=True, condition_on_previous_text=False)[0] for w in a.words]
+        ab = worte[-len(s.split(ATEM)[-1].split())].start
+        # Der leiseste Augenblick in der Nähe: Dort schneidet es, ohne dass es knackt.
+        fenster = [(np.mean(x[i - 120:i + 120] ** 2), i) for i in range(max(240, int((ab - 0.11) * RATE)), min(len(x) - 240, int((ab + 0.07) * RATE)), 60)]
+        i = min(fenster)[1]
+        vorn, hinten = x[:i].copy(), x[i:].copy()
+        vorn[-480:] *= np.linspace(1, 0, 480)
+        hinten[:180] *= np.linspace(0, 1, 180)
+        laut = np.sqrt(np.mean(x[np.abs(x) > 0.05 * np.abs(x).max()] ** 2))
+        luft = atemzug(samen=len(neu)) * 0.2 * laut
+        sf.write(roh / f'{k}_98.wav', np.concatenate([vorn, np.zeros(int(0.09 * RATE)), luft, np.zeros(int(0.07 * RATE)), hinten]), RATE)
+        neu[k] = {'versuche': 999, 'bester': 98, 'wert': 1.0, 'gut': True}
+        print(f'{i / RATE:.2f} s', s, '|', ' '.join(f'{w.word.strip()}@{w.start:.2f}' for w in worte[-4:]))
+    (arbeit / 'stand_atem.json').write_text(json.dumps(neu, ensure_ascii=False, indent=0))
+
+
 def packen(repo, arbeit):
     """Packt nur, was neu ist oder einen neuen Text hat; mit `--neu` alles, etwa nach besseren Aufnahmen."""
     from concurrent.futures import ThreadPoolExecutor
@@ -889,4 +948,4 @@ if __name__ == '__main__':
     if rest and rest[-1].startswith('--sprache='):
         KURZ = rest.pop().split('=')[1]
         STIMME, SPRACHE = SPRACHEN[KURZ]
-    {f.__name__: f for f in (texte, kapitel, wachen, post, sprechen, pruefen, packen, baender, hoehen)}[befehl](*[Path(r) if '/' in r and not re.fullmatch(r'\d+/\d+', r) else r for r in rest])
+    {f.__name__: f for f in (texte, kapitel, wachen, post, sprechen, pruefen, atem, packen, baender, hoehen)}[befehl](*[Path(r) if '/' in r and not re.fullmatch(r'\d+/\d+', r) else r for r in rest])

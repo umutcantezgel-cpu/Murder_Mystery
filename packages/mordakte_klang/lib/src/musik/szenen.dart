@@ -14,6 +14,7 @@ part 'szenen_bahnhof.dart';
 part 'szenen_fruehling.dart';
 part 'szenen_garten.dart';
 part 'szenen_gipfel.dart';
+part 'szenen_hafen.dart';
 part 'szenen_hang.dart';
 part 'szenen_haus.dart';
 part 'szenen_motel.dart';
@@ -435,6 +436,30 @@ final Map<String, (Bus Function(KlangZufall z), double)> _katalog = {
   'szene_strohkiste': (_strohkiste, -29),
   'szene_punktloch': (_punktloch, -29),
   'szene_tassefern': (_tassefern, -31),
+  'szene_lochzange': (_lochzange, -29),
+  'szene_tafelblaettert': (_tafelblaettert, -28),
+  'szene_neunfische': (_neunfische, -29),
+  'szene_pfeffer': (_pfeffer, -26),
+  'szene_kartenstaender': (_kartenstaender, -31),
+  'szene_lautsprecherknackt': (_lautsprecherknackt, -27),
+  'szene_lautsprecheran': (_lautsprecheran, -29),
+  'szene_giebelklappe': (_giebelklappe, -26),
+  'szene_kofferspringt': (_kofferspringt, -27),
+  'szene_spinnezieht': (_spinnezieht, -32),
+  'szene_lichtzweimal': (_lichtzweimal, -28),
+  'szene_kraehenhoch': (_kraehenhoch, -29),
+  'szene_drehstuhl': (_drehstuhl, -32),
+  'szene_tintetrocken': (_tintetrocken, -31),
+  'szene_pontonhebt': (_pontonhebt, -29),
+  'szene_friedakommt': (_friedakommt, -24),
+  'szene_leinefest': (_leinefest, -27),
+  'szene_tellerhoch': (_tellerhoch, -31),
+  'szene_minutedunkel': (_minutedunkel, -29),
+  'szene_eihaelften': (_eihaelften, -31),
+  'szene_schiffsglocke': (_schiffsglocke, -26),
+  'szene_knotenhaelt': (_knotenhaelt, -30),
+  'szene_frachterantwortet': (_frachterantwortet, -21),
+  'szene_schnurrollt': (_schnurrollt, -32),
 };
 
 int _n(double s) => (s * musikRate).round();
