@@ -35,9 +35,9 @@ Eine neue Art braucht außerdem eine Schublade im Rätselkabinett, siehe `docs/K
 | Feld | Bedeutung |
 | --- | --- |
 | `titel`, `auftrag`, `ende` | Überschrift, ein Satz, Text auf der letzten Karte (darf fehlen) |
-| `grund` | `schreibtisch`, `dielen`, `parkett`, `teppich`, `laeufer`, `erde`, `gras`, `stein`, `pflaster`, `fliesen`, `sand`, `schnee`, `asphalt`, `samt`, `leinen`, `metall`, `papier`, `kork`, `wasser`; als Ort: `fenster`, `eisfenster`, `fensterplatz` (Fenster mit Teppich davor), `klavier`, `schreibmaschine`, `schrank`, `regal`, `wand`, `uhrkasten`, `muenztelefon`, `sessel`, `steintuer`, `tor`, `kessel`, `hutschachtel`, `nische`, `liegestuhl`, `untermregal` |
+| `grund` | `schreibtisch`, `dielen`, `parkett`, `teppich`, `laeufer`, `erde`, `gras`, `stein`, `pflaster`, `fliesen`, `sand`, `schnee`, `asphalt`, `samt`, `leinen`, `metall`, `papier`, `kork`, `wasser`; als Ort: `fenster`, `eisfenster`, `fensterplatz` (Fenster mit Teppich davor), `klavier`, `schreibmaschine`, `schrank`, `regal`, `wand`, `uhrkasten`, `muenztelefon`, `sessel`, `steintuer`, `tor`, `kessel`, `hutschachtel`, `nische`, `liegestuhl`, `untermregal`, `jacke` (Innenseite, die Innentasche in der Mitte), `kittel` (auf dem Tisch ausgebreitet, Ärmel links und rechts), `helm` (von unten hineingeschaut), `tischchen` |
 | `grundfarbe` | andere Farbe für den Grund (bei Fenster, Schrank und Regal: das Holz) |
-| `rahmen` | `schublade`, `koffer`, `kiste`, `grube`, `kamin`, `ofen`, `handschuhfach`, `eimer` (oval mit Henkeln, von oben), `dose` (ohne Henkel) |
+| `rahmen` | `schublade`, `koffer`, `kiste`, `grube`, `kamin`, `ofen`, `handschuhfach`, `eimer` (oval mit Henkeln, von oben), `dose` (ohne Henkel), `tasche` (Stofftasche mit Riemen und Schnalle, in der `grundfarbe`) |
 | `licht` | `dunkel`: man sieht nur im Kegel der Lampe |
 | `belag` | `staub`, `sand`, `asche`, `schnee`, `erde`, `gras` (Moos auf Stein): muss weggepinselt werden |
 | `funde` | was man findet, siehe unten |

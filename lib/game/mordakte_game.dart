@@ -427,6 +427,9 @@ class MordakteGame extends Game with KeyboardEvents {
     if (_fuehrung?.eingabeGesperrt == true) return;
     final t = target.value;
     if (t == null) return;
+    // Unterwegs zu einem angetippten Ort gilt die Taste diesem Ort und nicht der Tür, an der der Weg
+    // vorbeiführt: Sonst fällt sie dem Detektiv vor der Nase zu.
+    if (t.kind == 'ding' && _tippAktion != null) return;
     if (t.isCancel) {
       session.send(const CancelAction());
     } else {
