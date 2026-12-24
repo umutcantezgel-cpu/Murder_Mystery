@@ -278,7 +278,7 @@ Was man daran versteht.
 
 - Schloss: `$ handgriff: "dietrich"`, `$ stifte: 5`. Tresor: `$ handgriff: "tresor"`, `$ folge: [72, 18, 45]`, `+notizen` mit `- `-Zeilen, `+inhalt was=brief x=… y=…`.
 - Tonband: `$ handgriff: "tonband"`, je Satz `+satz greta schnitt=ja` (auch `knackt=ja`, `pause=1`) mit `# Name` und dem Satz, je Schnipsel `+schnipsel greta nach=2` (Nummer des Satzes davor, ab 0; ohne `nach` ist er falsch) mit `# Name`, Satz und `! ` (warum es der nicht ist).
-- Klavier: `$ handgriff: "klavier"`, `$ melodie: ["D5","F5:2"]` (6 bis 12 Töne), `$ schwer: "mittel"`, `$ stumm: ["A5"]`, `+versteck brief was=brief gibt=f_x` mit `# Name` und Text.
+- Klavier: `$ handgriff: "klavier"`, `$ melodie: ["D5","F5:2"]` (6 bis 12 Töne), `$ schwer: "mittel"`, `$ stumm: ["A5"]`, `$ vorspiel: "rohr"` (Heizungsrohre spielen vor), `+versteck brief was=brief gibt=f_x` mit `# Name` und Text.
 - Stimmprobe: `$ handgriff: "stimmprobe"`, `$ tempo: 0.72`, `+anruf greta` mit `# Unbekannt` und dem Satz, je Person `+person thea` mit `# Name`, einem Satz und `! ` (warum nicht). Alle drei kommen ohne Ton aus. Wer sprechen soll, braucht im Kapitel eine Stimme.
 - Funkgerät: `$ handgriff: "funk"`, je Sender `+sender nagl bei=22 wandert=2.5` mit `# Name` und dem Satz (ohne Person: `+sender bei=86 morse=SOS`, das Wort muss in beiden Sprachen passen; `pflicht=nein` lenkt nur ab).
 - Wand: `$ handgriff: "wand"`, je Satz `+rede doctor wichtig=ja laut=0.6 wo=0.2/0.4 bis=0.6/0.5 stoerung=scheppern` mit `# Frau` und dem Satz.
