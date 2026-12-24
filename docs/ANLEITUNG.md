@@ -232,7 +232,9 @@ eine Nacht planen und sie Freunden schicken.
 
 **Das Rätselkabinett:** In jeder Schublade liegt eine Art Aufgabe zum Anfassen. Die **Runde des Tages** hat jeden
 Morgen fünf neue. Beim **Rätselturnier** spielen zwei bis sechs Leute an einem Gerät: Jede Runde öffnet ihr eine Schublade,
-und alle lösen daraus eine eigene Aufgabe.
+und alle lösen daraus eine eigene Aufgabe. **Um die Wette** geht es zu zweit bis zu acht, jeder am eigenen Handy: Alle
+bekommen im selben Moment dieselbe Aufgabe. Hat jemand die Lösung, läuft für die anderen die Zeit, und wer fertig ist,
+schickt ihnen eine Gans übers Bild, macht das Licht aus oder verschüttet Kaffee. Wer das nicht mag, stellt Streiche ab.
 
 **Das falsche Alibi:** Ein schnelles Spiel für drei bis acht Leute, an einem Gerät oder jeder am eigenen. Alle waren am selben Ort, nur eine
 Person weiß nicht, an welchem. Ihr fragt reihum, zeichnet zusammen an einem Bild und stimmt ab, wer schwindelt. Halte

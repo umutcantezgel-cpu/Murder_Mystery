@@ -23680,6 +23680,264 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Augen auf: Wer saß am Fenster?'**
   String get zeitung_schein_zug;
+
+  /// No description provided for @wette_titel.
+  ///
+  /// In de, this message translates to:
+  /// **'Um die Wette'**
+  String get wette_titel;
+
+  /// No description provided for @wette_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Zwei bis acht Leute, jeder am eigenen Handy. Alle bekommen dieselbe Aufgabe aus dem Rätselkabinett, und die Uhr läuft.'**
+  String get wette_text;
+
+  /// No description provided for @wette_unter.
+  ///
+  /// In de, this message translates to:
+  /// **'Zwei bis acht Leute, dieselbe Aufgabe, wer ist schneller?'**
+  String get wette_unter;
+
+  /// No description provided for @wette_hin.
+  ///
+  /// In de, this message translates to:
+  /// **'Zum Schrank'**
+  String get wette_hin;
+
+  /// No description provided for @wette_1.
+  ///
+  /// In de, this message translates to:
+  /// **'Wer hinten liegt, öffnet eine von drei Schubladen. Die anderen dürfen sich etwas wünschen.'**
+  String get wette_1;
+
+  /// No description provided for @wette_2.
+  ///
+  /// In de, this message translates to:
+  /// **'Dann lösen alle dieselbe Aufgabe. Hat es jemand geschafft, läuft für die anderen die Zeit.'**
+  String get wette_2;
+
+  /// No description provided for @wette_3.
+  ///
+  /// In de, this message translates to:
+  /// **'Wer fertig ist, spielt den anderen einen Streich. Oder zwei.'**
+  String get wette_3;
+
+  /// No description provided for @wette_streiche.
+  ///
+  /// In de, this message translates to:
+  /// **'Streiche'**
+  String get wette_streiche;
+
+  /// No description provided for @wette_mit.
+  ///
+  /// In de, this message translates to:
+  /// **'Erlaubt'**
+  String get wette_mit;
+
+  /// No description provided for @wette_ohne.
+  ///
+  /// In de, this message translates to:
+  /// **'Heute nicht'**
+  String get wette_ohne;
+
+  /// No description provided for @wette_los.
+  ///
+  /// In de, this message translates to:
+  /// **'Schrank aufschließen'**
+  String get wette_los;
+
+  /// No description provided for @wette_du.
+  ///
+  /// In de, this message translates to:
+  /// **'Du suchst aus'**
+  String get wette_du;
+
+  /// No description provided for @wette_du_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Welche Schublade soll es sein? Die Gesichter zeigen, was sich die anderen wünschen.'**
+  String get wette_du_text;
+
+  /// No description provided for @wette_wunsch.
+  ///
+  /// In de, this message translates to:
+  /// **'Tippe auf die Schublade, die du dir wünschst. {name} entscheidet.'**
+  String wette_wunsch(String name);
+
+  /// No description provided for @wette_gleich.
+  ///
+  /// In de, this message translates to:
+  /// **'Gleich geht es los. Alle bekommen dieselbe Aufgabe.'**
+  String get wette_gleich;
+
+  /// No description provided for @wette_hat.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} hat es!'**
+  String wette_hat(String name);
+
+  /// No description provided for @wette_passt.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} gibt auf.'**
+  String wette_passt(String name);
+
+  /// No description provided for @wette_noch.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch {zeit}'**
+  String wette_noch(String zeit);
+
+  /// No description provided for @wette_geschafft.
+  ///
+  /// In de, this message translates to:
+  /// **'Geschafft in {zeit}'**
+  String wette_geschafft(String zeit);
+
+  /// No description provided for @wette_vorbei.
+  ///
+  /// In de, this message translates to:
+  /// **'Diesmal nicht'**
+  String get wette_vorbei;
+
+  /// No description provided for @wette_vorbei_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Aufgabe kommt zurück in die Schublade und schämt sich ein bisschen.'**
+  String get wette_vorbei_text;
+
+  /// No description provided for @wette_knobelt.
+  ///
+  /// In de, this message translates to:
+  /// **'knobelt noch'**
+  String get wette_knobelt;
+
+  /// No description provided for @wette_schick.
+  ///
+  /// In de, this message translates to:
+  /// **'Spiel ihnen einen Streich'**
+  String get wette_schick;
+
+  /// No description provided for @wette_uebrig.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =0{Das war es mit den Streichen.} =1{Einer geht noch.} other{Du hast {n}.}}'**
+  String wette_uebrig(int n);
+
+  /// No description provided for @wette_streich_tier.
+  ///
+  /// In de, this message translates to:
+  /// **'Tier'**
+  String get wette_streich_tier;
+
+  /// No description provided for @wette_streich_licht.
+  ///
+  /// In de, this message translates to:
+  /// **'Licht aus'**
+  String get wette_streich_licht;
+
+  /// No description provided for @wette_streich_fleck.
+  ///
+  /// In de, this message translates to:
+  /// **'Kaffee'**
+  String get wette_streich_fleck;
+
+  /// No description provided for @wette_streich_flieger.
+  ///
+  /// In de, this message translates to:
+  /// **'Flieger'**
+  String get wette_streich_flieger;
+
+  /// No description provided for @wette_streich_tier_satz.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} hat die Tür offen gelassen.'**
+  String wette_streich_tier_satz(String name);
+
+  /// No description provided for @wette_streich_licht_satz.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} macht das Licht aus.'**
+  String wette_streich_licht_satz(String name);
+
+  /// No description provided for @wette_streich_fleck_satz.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} hat Kaffee mitgebracht. Hoppla.'**
+  String wette_streich_fleck_satz(String name);
+
+  /// No description provided for @wette_streich_flieger_satz.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} faltet Papierflieger.'**
+  String wette_streich_flieger_satz(String name);
+
+  /// No description provided for @wette_regel.
+  ///
+  /// In de, this message translates to:
+  /// **'Ohne Hilfe drei Punkte, gelöst zwei, mit Hilfe einen. Die Schnellsten bekommen zwei dazu, die Zweiten einen.'**
+  String get wette_regel;
+
+  /// No description provided for @wette_ehre_hand.
+  ///
+  /// In de, this message translates to:
+  /// **'Die schnellsten Hände'**
+  String get wette_ehre_hand;
+
+  /// No description provided for @wette_ehre_sauber.
+  ///
+  /// In de, this message translates to:
+  /// **'Die sauberste Arbeit'**
+  String get wette_ehre_sauber;
+
+  /// No description provided for @wette_ruht_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Allein gewinnt man immer. Sobald wieder zwei da sind, geht es weiter.'**
+  String get wette_ruht_text;
+
+  /// No description provided for @wette_ruf_gleich.
+  ///
+  /// In de, this message translates to:
+  /// **'Gleich hab ich es!'**
+  String get wette_ruf_gleich;
+
+  /// No description provided for @wette_ruf_hae.
+  ///
+  /// In de, this message translates to:
+  /// **'Was soll das sein?'**
+  String get wette_ruf_hae;
+
+  /// No description provided for @wette_ruf_gemein.
+  ///
+  /// In de, this message translates to:
+  /// **'Das war gemein!'**
+  String get wette_ruf_gemein;
+
+  /// No description provided for @wette_ruf_stark.
+  ///
+  /// In de, this message translates to:
+  /// **'Stark!'**
+  String get wette_ruf_stark;
+
+  /// No description provided for @wette_ruf_leicht.
+  ///
+  /// In de, this message translates to:
+  /// **'Viel zu leicht!'**
+  String get wette_ruf_leicht;
+
+  /// No description provided for @wette_ruf_nochmal.
+  ///
+  /// In de, this message translates to:
+  /// **'Das zahl ich dir heim!'**
+  String get wette_ruf_nochmal;
+
+  /// No description provided for @wette_kurz.
+  ///
+  /// In de, this message translates to:
+  /// **'Jeder am eigenen Handy. Alle bekommen dieselbe Aufgabe, und die Uhr läuft.'**
+  String get wette_kurz;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

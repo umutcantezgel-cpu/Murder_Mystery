@@ -4,8 +4,10 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart' show DateFormat;
+import 'package:mordakte_core/mordakte_core.dart' show LookDef;
 import 'package:provider/provider.dart';
 
+import '../app/router.dart';
 import '../ermittlung/bausteine.dart' show ZuKnopf;
 import '../klang/klang.dart';
 import '../l10n/lookup.dart';
@@ -229,7 +231,15 @@ class _KabinettSeiteState extends State<KabinettSeite> {
         if (_kaputt) Padding(padding: const EdgeInsets.only(top: 8), child: Text(l.kab_kaputt, style: s.text.copyWith(color: f.signal, fontSize: breit ? 19 : 16))),
       ],
     );
-    final turnier = _TurnierSchild(werkstatt: w, breit: breit, onTap: () => setState(() => _turnier = true));
+    final gaeste = [for (final p in w.leute.values) p.look];
+    final zusammen = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _Einladung(key: const ValueKey('kab-turnier'), titel: l.kab_turnier, text: l.kab_turnier_text, leute: [gaeste[3], gaeste[4], gaeste[2]], breit: breit, onTap: () => setState(() => _turnier = true)),
+        const SizedBox(height: MMass.s8),
+        _Einladung(key: const ValueKey('kab-wette'), titel: l.wette_titel, text: l.wette_kurz, leute: [gaeste[0], gaeste[5], gaeste[1]], handys: true, breit: breit, onTap: () => context.go(Routes.wettrundeTreffen)),
+      ],
+    );
     final heute = _heute(context, w, stand, breit), zu = ZuKnopf(onZu: () => context.go(widget.zurueck));
     return Scaffold(
       backgroundColor: f.grund,
@@ -249,7 +259,7 @@ class _KabinettSeiteState extends State<KabinettSeite> {
                       Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [kopf, const SizedBox(height: MMass.s20), turnier])),
+                          Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [kopf, const SizedBox(height: MMass.s20), zusammen])),
                           const SizedBox(width: 40),
                           Expanded(child: heute),
                           const SizedBox(width: 8),
@@ -261,7 +271,7 @@ class _KabinettSeiteState extends State<KabinettSeite> {
                       const SizedBox(height: MMass.s24),
                       heute,
                       const SizedBox(height: MMass.s20),
-                      turnier,
+                      zusammen,
                     ],
                     const SizedBox(height: MMass.s32),
                     Schrank(
@@ -335,21 +345,20 @@ class _KabinettSeiteState extends State<KabinettSeite> {
   }
 }
 
-/// Der Weg zum Turnier: drei Stammgäste, die schon warten.
-class _TurnierSchild extends StatelessWidget {
-  const _TurnierSchild({required this.werkstatt, required this.breit, required this.onTap});
-  final Werkstatt werkstatt;
-  final bool breit;
+/// Der Weg zum Spielen mit anderen: drei Stammgäste, die schon warten, reihum an einem Gerät oder jeder am eigenen.
+class _Einladung extends StatelessWidget {
+  const _Einladung({super.key, required this.titel, required this.text, required this.leute, this.handys = false, required this.breit, required this.onTap});
+  final String titel, text;
+  final List<LookDef> leute;
+  final bool handys, breit;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    final l = L.of(context), s = MSchrift.von(context), f = MFarben.von(context), d = breit ? 68.0 : 54.0;
-    final gaeste = werkstatt.leute.values.toList();
+    final s = MSchrift.von(context), f = MFarben.von(context), d = breit ? 68.0 : 54.0, b = handys ? d * 0.62 : d;
     return Semantics(
-      key: const ValueKey('kab-turnier'),
       button: true,
-      label: '${l.kab_turnier}. ${l.kab_turnier_text}',
+      label: '$titel. $text',
       excludeSemantics: true,
       onTap: onTap,
       child: MTipp(
@@ -367,16 +376,22 @@ class _TurnierSchild extends StatelessWidget {
                   height: d,
                   child: Stack(
                     children: [
-                      for (final (i, g) in const [3, 4, 2].indexed)
+                      for (final (i, look) in leute.indexed)
                         Positioned(
-                          left: i * d * 0.55,
-                          child: Container(
-                            width: d,
-                            height: d,
-                            clipBehavior: Clip.antiAlias,
-                            decoration: BoxDecoration(shape: BoxShape.circle, color: f.grund),
-                            foregroundDecoration: BoxDecoration(shape: BoxShape.circle, border: Border.all(color: knaufFarben[3 - i], width: 2.5)),
-                            child: MPortrait(look: gaeste[g].look, groesse: d, rahmen: false, kreis: true),
+                          left: handys ? d * 0.07 + i * d * 0.67 : i * d * 0.55,
+                          child: Transform.rotate(
+                            angle: handys ? (i - 1) * 0.12 : 0,
+                            child: Container(
+                              width: b,
+                              height: d,
+                              clipBehavior: Clip.antiAlias,
+                              alignment: Alignment.center,
+                              decoration: handys ? BoxDecoration(color: f.grund, borderRadius: BorderRadius.circular(7)) : BoxDecoration(shape: BoxShape.circle, color: f.grund),
+                              foregroundDecoration: handys
+                                  ? BoxDecoration(borderRadius: BorderRadius.circular(7), border: Border.all(color: knaufFarben[3 - i], width: 3))
+                                  : BoxDecoration(shape: BoxShape.circle, border: Border.all(color: knaufFarben[3 - i], width: 2.5)),
+                              child: OverflowBox(maxWidth: d, maxHeight: d, child: MPortrait(look: look, groesse: d, rahmen: false, kreis: !handys)),
+                            ),
                           ),
                         ),
                     ],
@@ -388,9 +403,9 @@ class _TurnierSchild extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(l.kab_turnier, style: s.ueberschrift.copyWith(fontSize: breit ? 28 : 22, height: 1.1)),
+                    Text(titel, style: s.ueberschrift.copyWith(fontSize: breit ? 28 : 22, height: 1.1)),
                     const SizedBox(height: 2),
-                    Text(l.kab_turnier_text, style: s.text.copyWith(fontSize: breit ? 18 : 15.5, height: 1.25)),
+                    Text(text, style: s.text.copyWith(fontSize: breit ? 18 : 15.5, height: 1.25)),
                   ],
                 ),
               ),
