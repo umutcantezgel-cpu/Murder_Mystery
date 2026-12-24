@@ -5368,6 +5368,18 @@ class LEn extends L {
       'All interviews for this round are done.';
 
   @override
+  String get streifzug_moment_fehlt =>
+      'All interviews are done. Some secret moves are still missing.';
+
+  @override
+  String streifzug_moment_offen(String namen) {
+    return 'Still to go: $namen';
+  }
+
+  @override
+  String get streifzug_zu_momenten => 'To the secret moves';
+
+  @override
   String streifzug_triff(String name, String ort) {
     return 'Meet $name $ort';
   }

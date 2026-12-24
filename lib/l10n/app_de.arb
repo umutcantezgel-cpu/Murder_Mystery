@@ -4454,6 +4454,23 @@
   "@streifzug_befragungen_fertig": {
     "description": "Streifzug (M7b): Hinweis, wenn kein Treffpunkt mehr offen ist"
   },
+  "streifzug_moment_fehlt": "Alle Befragungen sind geführt. Jetzt fehlen noch geheime Züge.",
+  "@streifzug_moment_fehlt": {
+    "description": "Streifzug (M7b): Hinweis, wenn die Runde nur noch auf „Dein Moment“ einzelner Personen wartet"
+  },
+  "streifzug_moment_offen": "Noch offen: {namen}",
+  "@streifzug_moment_offen": {
+    "description": "Streifzug (M7b): Zeile unter „Dein Moment“ mit den Namen derer, die noch keinen geheimen Zug gemacht haben",
+    "placeholders": {
+      "namen": {
+        "type": "String"
+      }
+    }
+  },
+  "streifzug_zu_momenten": "Zu den geheimen Zügen",
+  "@streifzug_zu_momenten": {
+    "description": "Streifzug (M7b): Knopf im Fuß, solange die Runde nur noch auf „Dein Moment“ wartet"
+  },
   "streifzug_triff": "Triff {name} {ort}",
   "@streifzug_triff": {
     "description": "Streifzug (M7b): Karte eines Treffpunkts, etwa „Triff Ahmet am Brunnen“",

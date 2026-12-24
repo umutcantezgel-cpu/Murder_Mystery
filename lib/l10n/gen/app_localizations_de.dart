@@ -5378,6 +5378,18 @@ class LDe extends L {
       'Alle Befragungen dieser Runde sind geführt.';
 
   @override
+  String get streifzug_moment_fehlt =>
+      'Alle Befragungen sind geführt. Jetzt fehlen noch geheime Züge.';
+
+  @override
+  String streifzug_moment_offen(String namen) {
+    return 'Noch offen: $namen';
+  }
+
+  @override
+  String get streifzug_zu_momenten => 'Zu den geheimen Zügen';
+
+  @override
   String streifzug_triff(String name, String ort) {
     return 'Triff $name $ort';
   }
