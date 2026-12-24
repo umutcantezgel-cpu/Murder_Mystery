@@ -1,5 +1,8 @@
 // Auf der Karte gehören die Pfeile den Füßen. Am Controller kommt man trotzdem an alles, was darüberliegt: X führt zu
 // den Knöpfen, B zurück. Ganze Kapitel ohne Maus spielt `TASTEN=1 python3 tool/ermittlung/durchspielen.py`.
+import 'dart:convert';
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -19,8 +22,12 @@ import 'package:mordakte_core/mordakte_core.dart' show LookDef;
 import 'package:provider/provider.dart';
 
 import '../abend/online_hilfe.dart' show zeigeImThema;
+import '../schriften.dart';
 
 void main() {
+  // Mit den echten Breiten stehen die Wörter im Bericht in einer Reihe.
+  setUpAll(ladeSchriften);
+
   testWidgets('X führt von der Karte zu Zettel, Notizbuch und Wohin, B zurück', (t) async {
     addTearDown(() {
       Eingabe.pad.value = false;
@@ -96,5 +103,31 @@ void main() {
     expect(alte('Erst dies.'), findsOneWidget);
     expect(find.text('Und nun hier.'), findsOneWidget);
     await t.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('Im Bericht springt die Auswahl von Lücke zu Lücke, am Ende auf „Abschließen“', (t) async {
+    addTearDown(FokusRahmen.verbergen);
+    final kapitel = Kapitel(jsonDecode(File('content/ermittlung/ravensmoor/07.json').readAsStringSync()) as Map<String, dynamic>);
+    final stand = ErmittlungsStand(kapitel, gemeinsam: const {}, mitgebracht: const {});
+    var fertig = 0;
+    FokusRahmen.zeigen();
+    await zeigeImThema(t, (_) => Tastatur(zurueck: () async => false, child: Scaffold(body: BerichtFenster(stand: stand, onRichtig: () => fertig++, onZu: () {}))), groesse: const Size(1280, 720));
+    await t.pump(const Duration(milliseconds: 300));
+    final bericht = kapitel.bericht!;
+    while (!stand.berichtVoll) {
+      // Welche Lücke offen ist, zeigt die Farbe; ihre Wörter stehen da, das erste ist gewählt.
+      final offen = bericht.luecken.keys.firstWhere((k) => t.widget<Material>(find.ancestor(of: find.byKey(ValueKey('luecke-$k')), matching: find.byType(Material)).first).color == const Color(0x73FFC531));
+      final x = bericht.luecken[offen]!, wort = find.widgetWithText(Wortkarte, bericht.listen[x.liste]![x.wort].text);
+      for (var n = 0; n < 4 && find.ancestor(of: find.byWidget(primaryFocus!.context!.widget), matching: wort).evaluate().isEmpty; n++) {
+        await t.sendKeyEvent(LogicalKeyboardKey.arrowRight);
+        await t.pump(const Duration(milliseconds: 200));
+      }
+      await t.sendKeyEvent(LogicalKeyboardKey.enter);
+      await t.pump(const Duration(milliseconds: 200));
+      expect(stand.eingesetzt(offen), x.wort, reason: offen);
+    }
+    await t.sendKeyEvent(LogicalKeyboardKey.enter);
+    await t.pump(const Duration(seconds: 2));
+    expect(fertig, 1);
   });
 }

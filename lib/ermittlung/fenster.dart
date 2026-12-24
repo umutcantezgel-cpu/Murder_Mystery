@@ -8,6 +8,7 @@ import '../geschichte/schattenriss.dart';
 import '../klang/geschichte.dart' show Kapitelton;
 import '../klang/klang.dart';
 import '../l10n/lookup.dart';
+import '../stil/fokus_rahmen.dart' show FokusRahmen;
 import '../stil/stil.dart';
 import '../ui/haptics.dart';
 import '../ui/widgets/portrait.dart' show PortraitStimmung;
@@ -813,6 +814,9 @@ class _BerichtFensterState extends State<BerichtFenster> with SingleTickerProvid
   late String? _luecke = _ersteFreie;
   String? _meldung;
 
+  final _felder = <String, GlobalKey>{};
+  final _woerterFokus = FocusNode(debugLabel: 'Wörter', canRequestFocus: false, skipTraversal: true);
+
   /// Falsch ausgefüllt: Das Blatt schüttelt den Kopf.
   late final _nein = AnimationController(vsync: this, duration: const Duration(milliseconds: 420));
 
@@ -820,9 +824,17 @@ class _BerichtFensterState extends State<BerichtFenster> with SingleTickerProvid
   Timer? _gestempelt;
 
   @override
+  void initState() {
+    super.initState();
+    // Erst nimmt das Fenster den Fokus, dann geht er zu den Wörtern.
+    WidgetsBinding.instance.addPostFrameCallback((_) => scheduleMicrotask(_springe));
+  }
+
+  @override
   void dispose() {
     _gestempelt?.cancel();
     _nein.dispose();
+    _woerterFokus.dispose();
     super.dispose();
   }
 
@@ -850,11 +862,40 @@ class _BerichtFensterState extends State<BerichtFenster> with SingleTickerProvid
         for (final satz in widget.stand.kapitel.bericht!.saetze) ..._marke.allMatches(satz).map((m) => m.group(1)!),
       ].where((k) => widget.stand.eingesetzt(k) == null).firstOrNull;
 
-  void _setze(String luecke, int wort) => setState(() {
-        widget.stand.setzeEin(luecke, wort);
-        _meldung = null;
-        _luecke = _ersteFreie;
-      });
+  void _setze(String luecke, int wort) {
+    setState(() {
+      widget.stand.setzeEin(luecke, wort);
+      _meldung = null;
+      _luecke = _ersteFreie;
+    });
+    _zurLuecke();
+  }
+
+  void _waehle(String luecke) {
+    setState(() => _luecke = _luecke == luecke ? null : luecke);
+    if (_luecke != null) _zurLuecke();
+  }
+
+  void _zurLuecke() => WidgetsBinding.instance.addPostFrameCallback((_) => _springe());
+
+  /// Rollt die offene Lücke ins Bild. Am Controller springt die Auswahl zu ihren Wörtern, sonst führen die Pfeile
+  /// erst durch alle Lücken darunter; ist das Blatt voll, zum Abschließen.
+  void _springe() {
+    if (!mounted) return;
+    final feld = _felder[_luecke]?.currentContext;
+    if (feld != null) {
+      for (final art in const [ScrollPositionAlignmentPolicy.keepVisibleAtEnd, ScrollPositionAlignmentPolicy.keepVisibleAtStart]) {
+        Scrollable.ensureVisible(feld, alignmentPolicy: art, duration: MBewegung.schnell(context), curve: Curves.easeOut);
+      }
+    }
+    if (!FokusRahmen.sichtbar) return;
+    final blatt = _felder.values.firstOrNull?.currentContext;
+    if (_luecke != null) {
+      FokusRahmen.waehle(_woerterFokus.traversalDescendants.firstOrNull);
+    } else if (blatt != null) {
+      FokusRahmen.waehle(MFokus.hauptknopf(FocusScope.of(blatt, createDependency: false), szene: false));
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -921,14 +962,17 @@ class _BerichtFensterState extends State<BerichtFenster> with SingleTickerProvid
       constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * 0.26),
       child: SingleChildScrollView(
         padding: const EdgeInsets.symmetric(vertical: MMass.s12),
-        child: Wrap(spacing: MMass.s8, runSpacing: MMass.s8, children: [
-          for (final (i, w) in widget.stand.woerter(liste))
-            Ziehbar(
-              data: (liste: liste, wort: i),
-              schild: w.text,
-              child: Wortkarte(w.text, gewaehlt: widget.stand.eingesetzt(offen) == i, onTap: () => _setze(offen, i)),
-            ),
-        ]),
+        child: Focus(
+          focusNode: _woerterFokus,
+          child: Wrap(spacing: MMass.s8, runSpacing: MMass.s8, children: [
+            for (final (i, w) in widget.stand.woerter(liste))
+              Ziehbar(
+                data: (liste: liste, wort: i),
+                schild: w.text,
+                child: Wortkarte(w.text, gewaehlt: widget.stand.eingesetzt(offen) == i, onTap: () => _setze(offen, i)),
+              ),
+          ]),
+        ),
       ),
     );
   }
@@ -951,6 +995,7 @@ class _BerichtFensterState extends State<BerichtFenster> with SingleTickerProvid
     final wort = i == null ? null : b.listen[liste]![i].text;
     final offen = _luecke == luecke;
     return Padding(
+      key: _felder.putIfAbsent(luecke, GlobalKey.new),
       padding: const EdgeInsets.symmetric(horizontal: 3, vertical: 2),
       child: Ablage<({String liste, int wort})>(
         nimmt: (d) => d.liste == liste,
@@ -961,7 +1006,7 @@ class _BerichtFensterState extends State<BerichtFenster> with SingleTickerProvid
           clipBehavior: Clip.antiAlias,
           child: InkWell(
             key: ValueKey('luecke-$luecke'),
-            onTap: () => setState(() => _luecke = offen ? null : luecke),
+            onTap: () => _waehle(luecke),
             child: ConstrainedBox(
               constraints: const BoxConstraints(minHeight: 40, minWidth: 92),
               child: Padding(

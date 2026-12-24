@@ -38,7 +38,7 @@ bool _gewaehlt(WidgetTester t, Element ziel) {
 
 /// Geht mit den Pfeilen zu [ziel]. Falsch, wenn man dort nicht hinkommt.
 Future<bool> geheZu(WidgetTester t, Finder ziel) async {
-  final versucht = <(FocusNode?, int, LogicalKeyboardKey)>{};
+  final versucht = <(FocusNode?, int, LogicalKeyboardKey), int>{};
   for (var n = 0; n < 90; n++) {
     final e = ziel.evaluate().lastOrNull;
     if (e == null) return false;
@@ -52,11 +52,10 @@ Future<bool> geheZu(WidgetTester t, Finder ziel) async {
     final box = e.renderObject! as RenderBox, weg = box.localToGlobal(box.size.center(Offset.zero)) - (k is FocusScopeNode || k == null ? Offset.zero : k.rect.center);
     // Erst in die Richtung, in der das Ziel liegt; was von hier schon versucht ist, kommt zuletzt.
     final ort = Scrollable.maybeOf(k?.context ?? e)?.position.pixels.round() ?? 0;
-    int oft(LogicalKeyboardKey p) => versucht.contains((k, ort, p)) ? 1 : 0;
+    int oft(LogicalKeyboardKey p) => versucht[(k, ort, p)] ?? 0;
     double nutzen(LogicalKeyboardKey p) => weg.dx * _pfeile[p]!.dx + weg.dy * _pfeile[p]!.dy;
     final p = _pfeile.keys.reduce((a, b) => oft(a) != oft(b) ? (oft(a) < oft(b) ? a : b) : (nutzen(a) >= nutzen(b) ? a : b));
-    if (oft(p) == 1) versucht.clear();
-    versucht.add((k, ort, p));
+    versucht[(k, ort, p)] = oft(p) + 1;
     await taste(t, p);
   }
   return false;

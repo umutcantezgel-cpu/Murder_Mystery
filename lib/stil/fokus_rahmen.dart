@@ -25,6 +25,12 @@ class FokusRahmen extends StatefulWidget {
   /// Bedient gerade jemand mit Tastatur oder Controller?
   static bool get sichtbar => _an.value;
 
+  static FocusNode? _gewollt;
+
+  /// Wählt [k] mit Absicht. Ohne das hält der Rahmen einen Wechsel für Flutters Rückfall, wenn der vorige Knopf im
+  /// selben Zug verschwindet, und rückt weiter zu dem, was dessen Platz am nächsten liegt.
+  static void waehle(FocusNode? k) => (_gewollt = k)?.requestFocus();
+
   @override
   State<FokusRahmen> createState() => _FokusRahmenState();
 }
@@ -93,7 +99,7 @@ class _FokusRahmenState extends State<FokusRahmen> {
     final alt = _gewaehlt, bereich = _bereich;
     if (jetzt != null && bereich != null && alt != null && alt != jetzt && FokusRahmen._an.value && !(alt.canRequestFocus && (alt.context?.mounted ?? false))) {
       _gewaehlt = null;
-      final zurueckgefallen = jetzt == bereich || (jetzt.enclosingScope == bereich && (_frueher[jetzt] ?? false) && !MFokus.inSzene(jetzt));
+      final zurueckgefallen = FokusRahmen._gewollt == null && (jetzt == bereich || (jetzt.enclosingScope == bereich && (_frueher[jetzt] ?? false) && !MFokus.inSzene(jetzt)));
       final haupt = zurueckgefallen && _warHaupt ? MFokus.hauptknopf(bereich, szene: false) : null;
       final naechster = !zurueckgefallen
           ? null
@@ -106,6 +112,7 @@ class _FokusRahmenState extends State<FokusRahmen> {
       }
     }
     if (jetzt == null || jetzt is FocusScopeNode || !(jetzt.context?.mounted ?? false)) return;
+    FokusRahmen._gewollt = null;
     final vorher = _gewaehlt;
     _gewaehlt = jetzt;
     _bereich = jetzt.enclosingScope;
