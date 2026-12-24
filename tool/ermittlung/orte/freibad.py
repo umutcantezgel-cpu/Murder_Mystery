@@ -82,7 +82,7 @@ EINRICHTUNG = [
     ding('kassentresor', 'Kleiner Geldschrank', 'cabinet', 14, 1),
     ding('kassenbuecher', 'Regal mit dreiunddreißig Kassenbüchern', 'bookshelf', 18, 1),
     ding('preistafel_neu', 'Schwarzes Brett mit den Preisen', 'cabinet', 20, 1),
-    ding('kassenventilator', 'Ventilator, sehr bemüht', 'lamp', 14, 6),
+    ding('kassenventilator', 'Stehlampe, sehr bemüht', 'lamp', 14, 6),
     ding('kassenpalme', 'Palme aus Plastik', 'plant', 20, 6),
     # Umkleiden
     ding('kabine_1', 'Badekabine eins', 'wardrobe', 22, 1),
