@@ -39,6 +39,9 @@ class _FokusRahmenState extends State<FokusRahmen> {
   FocusScopeNode? _bereich;
   Offset _mitte = Offset.zero;
   bool _warHaupt = false;
+
+  /// War es etwas, womit niemand anfängt? Dann darf die Wahl auch dort bleiben (Lautsprecher, Schalter).
+  bool _warNebensache = false;
   final _frueher = Expando<bool>('schon gewählt');
 
   @override
@@ -99,7 +102,7 @@ class _FokusRahmenState extends State<FokusRahmen> {
           ? null
           : haupt != null && MFokus.istHaupt(haupt)
               ? haupt
-              : MFokus.naechster(bereich, _mitte);
+              : (_warNebensache ? null : MFokus.naechster(bereich, _mitte, nebensachen: false)) ?? MFokus.naechster(bereich, _mitte);
       if (naechster != null) {
         naechster.requestFocus();
         return;
@@ -113,6 +116,7 @@ class _FokusRahmenState extends State<FokusRahmen> {
     _mitte = jetzt.rect.center;
     // Beim Drücken kann der Knopf schon gesperrt sein; dann gilt, was er vorher war.
     _warHaupt = MFokus.istHaupt(jetzt) || (jetzt == vorher && _warHaupt);
+    _warNebensache = MFokus.nebensache(jetzt);
   }
 
   Rect? _messen() {

@@ -137,6 +137,31 @@ void main() {
     expect(_gewaehlt(), 'Frage 3');
   });
 
+  testWidgets('Nach der Antwort steht die Wahl auf „Beenden“, nicht auf dem Vorleseknopf dazwischen', (t) async {
+    final fertig = ValueNotifier(false);
+    await _zeigen(
+      t,
+      ValueListenableBuilder(
+        valueListenable: fertig,
+        builder: (_, f, _) => Column(
+          children: [
+            MNebensache(child: InkWell(onTap: () {}, child: const Text('Vorlesen'))),
+            const SizedBox(height: 40),
+            if (!f) MKnopf(text: 'Antwort 1', art: MKnopfArt.zweit, onPressed: () => fertig.value = true),
+            const SizedBox(height: 300),
+            if (f) MKnopf(text: 'Beenden', onPressed: () {}),
+          ],
+        ),
+      ),
+    );
+    await _taste(t, LogicalKeyboardKey.enter);
+    expect(_gewaehlt(), 'Antwort 1');
+    await _taste(t, LogicalKeyboardKey.enter);
+    await t.pump();
+    expect(fertig.value, isTrue);
+    expect(_gewaehlt(), 'Beenden');
+  });
+
   testWidgets('Löst ein Fenster das andere ab, behält das neue die Tasten; danach geht es zurück zur Seite', (t) async {
     final fenster = ValueNotifier<String?>(null);
     await _zeigen(

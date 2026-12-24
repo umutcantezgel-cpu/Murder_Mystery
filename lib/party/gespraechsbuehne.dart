@@ -8,14 +8,36 @@ import 'aussage_stimme.dart';
 import 'party_stil.dart';
 import 'sitzung.dart';
 
+/// Was zwischen den Anführungszeichen steht: gesprochen wird es, gezeigt wird das Drumherum.
+final _gesprochen = RegExp('„[^“]*“|“[^”]*”');
+
+/// Mienen, die im Drumherum stehen („Sie lächelt.“), der Reihe nach geprüft.
+final _regie = [
+  (RegExp(r'ohne (zu |ein |jedes )?lächeln|lächelt nicht|lächeln (verschwindet|geht aus)|without (a )?smil'), PortraitStimmung.ruhig),
+  (RegExp(r'lächel|\blach(t|en|end)\b|grins|strahlt|zwinker|kichert|schmunzel|freut sich|smil|laugh|\bgrin|beam|wink(s|ing)?\b|chuckl|giggl'), PortraitStimmung.freundlich),
+  (RegExp(r'zuckt zusammen|\berschr|erstarrt|\bblass\b|schluckt|reißt die augen|fährt herum|flinch|startl|freez|turns pale|gulp|swallow'), PortraitStimmung.erschrocken),
+  (RegExp(r'seufz|\bträne|lässt die schultern|schultern sinken|\btraurig|stimme bricht|sigh|\btear(s|ful)?\b|shoulders (drop|sink|sag)'), PortraitStimmung.traurig),
+  (RegExp(r'schnaubt|knurrt|funkelt|verschränkt die arme|faucht|presst die lippen|haut auf|snort|growl|glare|(folds|crosses) (his|her|their) arms|snap(s|ped) '), PortraitStimmung.aergerlich),
+  (RegExp(r'mustert|zieht eine augenbraue|kneift|runzelt|verengt|sizes you up|raises an eyebrow|narrow|frown|squint'), PortraitStimmung.misstrauisch),
+];
+
 /// Wie jemand aussieht, der [text] sagt. Liest nur, was alle hören; verrät nie mehr als der Satz.
+/// Steht die Miene schon im Satz, gilt sie vor allem, was gesprochen wird.
 PortraitStimmung stimmungZu(String text) {
   final t = text.toLowerCase();
-  if (RegExp('angst|erschr|schrei|plötzlich|scared|afraid|scream|suddenly').hasMatch(t)) return PortraitStimmung.erschrocken;
+  if (_gesprochen.hasMatch(t)) {
+    final drumherum = t.replaceAll(_gesprochen, ' ');
+    for (final (worte, miene) in _regie) {
+      if (worte.hasMatch(drumherum)) return miene;
+    }
+  }
+  if (RegExp(r'\bangst|\berschr|\bschrei(e|t|en|st)?\b|geschrien|plötzlich|scared|afraid|scream|suddenly').hasMatch(t)) return PortraitStimmung.erschrocken;
   if (RegExp('leider|traurig|vermiss|schade|tut mir leid|sadly|sorry|miss him').hasMatch(t)) return PortraitStimmung.traurig;
-  if (t.trimRight().endsWith('!') || RegExp('unverschämt|frechheit|wütend|streit|angry|nonsense|how dare').hasMatch(t)) return PortraitStimmung.aergerlich;
-  if (t.trimRight().endsWith('?')) return PortraitStimmung.misstrauisch;
-  if (RegExp('gern|natürlich|lach|freu|danke|of course|glad|laugh|thank').hasMatch(t)) return PortraitStimmung.freundlich;
+  // Steht der Satz in Anführungszeichen, zählt sein letztes Zeichen davor.
+  final ende = t.trimRight().replaceFirst(RegExp('[“”"]+\$'), '');
+  if (ende.endsWith('!') || RegExp(r'unverschämt|frechheit|wütend|\bstreit|\bangry|nonsense|how dare').hasMatch(t)) return PortraitStimmung.aergerlich;
+  if (ende.endsWith('?')) return PortraitStimmung.misstrauisch;
+  if (RegExp(r'\bgern|natürlich|\blach(e|t|en)?\b|freu|\bdanke|of course|\bglad|\blaugh|\bthank').hasMatch(t)) return PortraitStimmung.freundlich;
   return PortraitStimmung.ruhig;
 }
 
