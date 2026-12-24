@@ -1,0 +1,6638 @@
+{
+ "leute": [
+  {
+   "id": "alwine",
+   "name": [
+    "Alwine",
+    "Alwine"
+   ],
+   "text": [
+    "Bäckt für die ganze Straße",
+    "Bakes for the whole street"
+   ],
+   "look": {
+    "coat": "#C98A3C",
+    "skin": "#efc9ab",
+    "hair": "#d9d3c8",
+    "hat": "bun",
+    "build": "small",
+    "outfit": "dress",
+    "gender": "w",
+    "clothing": "Gelbe Schürze über hellem Kleid"
+   }
+  },
+  {
+   "id": "balduin",
+   "name": [
+    "Balduin",
+    "Balduin"
+   ],
+   "text": [
+    "Repariert Uhren, die niemand abholt",
+    "Mends clocks nobody collects"
+   ],
+   "look": {
+    "coat": "#4B5D52",
+    "skin": "#e6bd9c",
+    "hair": "#6b5442",
+    "hat": "none",
+    "build": "tall",
+    "outfit": "suit",
+    "gender": "m",
+    "clothing": "Grüne Weste, weißes Hemd",
+    "feature": "Brille"
+   }
+  },
+  {
+   "id": "carlotta",
+   "name": [
+    "Carlotta",
+    "Carlotta"
+   ],
+   "text": [
+    "Singt auf jeder Treppe",
+    "Sings on every staircase"
+   ],
+   "look": {
+    "coat": "#A23B4A",
+    "skin": "#c98f6b",
+    "hair": "#2a1a14",
+    "hat": "none",
+    "build": "broad",
+    "outfit": "dress",
+    "gender": "w",
+    "clothing": "Rotes Kleid, heller Schal"
+   }
+  },
+  {
+   "id": "didi",
+   "name": [
+    "Didi",
+    "Didi"
+   ],
+   "text": [
+    "Führt sieben Hunde aus",
+    "Walks seven dogs"
+   ],
+   "look": {
+    "coat": "#D9763A",
+    "skin": "#8a5a3c",
+    "hair": "#1d1512",
+    "hat": "cap",
+    "build": "slim",
+    "outfit": "suit",
+    "gender": "m",
+    "clothing": "Orange Regenjacke, kurze Hose"
+   }
+  },
+  {
+   "id": "elfi",
+   "name": [
+    "Elfi",
+    "Elfi"
+   ],
+   "text": [
+    "Strickt auch im Stehen",
+    "Knits standing up"
+   ],
+   "look": {
+    "coat": "#7A6BB0",
+    "skin": "#f0cdb4",
+    "hair": "#a9552f",
+    "hat": "beret",
+    "build": "normal",
+    "outfit": "dress",
+    "gender": "w",
+    "clothing": "Violette Strickjacke über hellem Kleid"
+   }
+  },
+  {
+   "id": "fridolin",
+   "name": [
+    "Fridolin",
+    "Fridolin"
+   ],
+   "text": [
+    "Sammelt Schlüssel ohne Schloss",
+    "Collects keys without a lock"
+   ],
+   "look": {
+    "coat": "#2F4A6B",
+    "skin": "#e3b493",
+    "hair": "#c9a65a",
+    "hat": "fedora",
+    "build": "broad",
+    "outfit": "suit",
+    "gender": "m",
+    "clothing": "Dunkelblaue Jacke, helles Hemd"
+   }
+  },
+  {
+   "id": "gundula",
+   "name": [
+    "Gundula",
+    "Gundula"
+   ],
+   "text": [
+    "Steigt aufs Dach, wenn es sein muss",
+    "Climbs the roof when she has to"
+   ],
+   "look": {
+    "coat": "#5E7F45",
+    "skin": "#d9a47e",
+    "hair": "#4a3526",
+    "hat": "kopftuch",
+    "build": "tall",
+    "outfit": "suit",
+    "gender": "w",
+    "clothing": "Grüner Pullover, Latzhose"
+   }
+  },
+  {
+   "id": "hugo",
+   "name": [
+    "Hugo",
+    "Hugo"
+   ],
+   "text": [
+    "Schläft überall ein",
+    "Falls asleep anywhere"
+   ],
+   "look": {
+    "coat": "#8C8478",
+    "skin": "#f0c7a8",
+    "hair": "#8b8b8b",
+    "hat": "bowler",
+    "build": "small",
+    "outfit": "suit",
+    "gender": "m",
+    "clothing": "Grauer Anzug, gestreifte Krawatte"
+   }
+  }
+ ],
+ "zahlen": [
+  [
+   "null",
+   "zero"
+  ],
+  [
+   "eins",
+   "one"
+  ],
+  [
+   "zwei",
+   "two"
+  ],
+  [
+   "drei",
+   "three"
+  ],
+  [
+   "vier",
+   "four"
+  ],
+  [
+   "fünf",
+   "five"
+  ],
+  [
+   "sechs",
+   "six"
+  ],
+  [
+   "sieben",
+   "seven"
+  ],
+  [
+   "acht",
+   "eight"
+  ],
+  [
+   "neun",
+   "nine"
+  ],
+  [
+   "zehn",
+   "ten"
+  ],
+  [
+   "elf",
+   "eleven"
+  ],
+  [
+   "zwölf",
+   "twelve"
+  ]
+ ],
+ "stellen": [
+  [
+   "erste",
+   "first"
+  ],
+  [
+   "zweite",
+   "second"
+  ],
+  [
+   "dritte",
+   "third"
+  ],
+  [
+   "vierte",
+   "fourth"
+  ],
+  [
+   "fünfte",
+   "fifth"
+  ],
+  [
+   "sechste",
+   "sixth"
+  ],
+  [
+   "siebte",
+   "seventh"
+  ]
+ ],
+ "an": [
+  [
+   "erster",
+   "first"
+  ],
+  [
+   "zweiter",
+   "second"
+  ],
+  [
+   "dritter",
+   "third"
+  ],
+  [
+   "vierter",
+   "fourth"
+  ],
+  [
+   "fünfter",
+   "fifth"
+  ],
+  [
+   "sechster",
+   "sixth"
+  ],
+  [
+   "siebter",
+   "seventh"
+  ]
+ ],
+ "faecher": {
+  "nahaufnahme": {
+   "name": [
+    "Spurensuche",
+    "Close search"
+   ],
+   "text": [
+    "Such eine Stelle aus der Nähe ab.",
+    "Search a spot up close."
+   ],
+   "was": "brille"
+  },
+  "abdruck": {
+   "name": [
+    "Fingerabdrücke",
+    "Fingerprints"
+   ],
+   "text": [
+    "Sichere Abdrücke und vergleiche sie.",
+    "Lift prints and compare them."
+   ],
+   "was": "fingerabdruck"
+  },
+  "brief": {
+   "name": [
+    "Zerrissenes",
+    "Torn paper"
+   ],
+   "text": [
+    "Leg zusammen, was jemand zerrissen hat.",
+    "Piece together what someone tore up."
+   ],
+   "was": "brief"
+  },
+  "wenden": {
+   "name": [
+    "Rückseiten",
+    "Flip sides"
+   ],
+   "text": [
+    "Jede Karte hat zwei Seiten.",
+    "Every card has two sides."
+   ],
+   "was": "foto"
+  },
+  "tathergang": {
+   "name": [
+    "Nachstellen",
+    "Re-enactments"
+   ],
+   "text": [
+    "Stell alle dorthin, wo sie waren.",
+    "Put everyone where they were."
+   ],
+   "was": "schachfigur"
+  },
+  "magnet": {
+   "name": [
+    "Magnetangeln",
+    "Magnet fishing"
+   ],
+   "text": [
+    "Hol nach oben, was unten liegt.",
+    "Bring up what lies below."
+   ],
+   "was": "angelfliege"
+  },
+  "reihe": {
+   "name": [
+    "Reihenfolgen",
+    "In order"
+   ],
+   "text": [
+    "Was kam zuerst, was zuletzt?",
+    "What came first, what came last?"
+   ],
+   "was": "garnrolle",
+   "farbe": "A83232"
+  },
+  "zuordnen": {
+   "name": [
+    "Paare",
+    "Pairs"
+   ],
+   "text": [
+    "Spann Fäden zwischen allem, was zusammengehört.",
+    "String threads between things that belong together."
+   ],
+   "was": "handschuh",
+   "farbe": "7A4B3A"
+  },
+  "gitter": {
+   "name": [
+    "Wer mit was?",
+    "Who has what?"
+   ],
+   "text": [
+    "Wenige Hinweise, genau eine Lösung.",
+    "Few clues, exactly one answer."
+   ],
+   "was": "tasse"
+  },
+  "auswahl": {
+   "name": [
+    "Stempelfragen",
+    "Stamp it"
+   ],
+   "text": [
+    "Drück den Stempel auf das, was stimmt.",
+    "Stamp whatever is true."
+   ],
+   "was": "stempel"
+  },
+  "tischordnung": {
+   "name": [
+    "Tischordnung",
+    "Seating plan"
+   ],
+   "text": [
+    "Jeder hat einen Wunsch.",
+    "Everyone has a wish."
+   ],
+   "was": "teller"
+  },
+  "scheibe": {
+   "name": [
+    "Geheimschrift",
+    "Secret writing"
+   ],
+   "text": [
+    "Dreh die Scheibe, bis der Satz lesbar wird.",
+    "Turn the disc until the sentence is readable."
+   ],
+   "was": "zahnrad"
+  },
+  "lampen": {
+   "name": [
+    "Grubenlampen",
+    "Mine lamps"
+   ],
+   "text": [
+    "Kein Winkel darf dunkel bleiben.",
+    "No corner may stay dark."
+   ],
+   "was": "lampe"
+  },
+  "rohrpost": {
+   "name": [
+    "Rohrpost",
+    "Pneumatic post"
+   ],
+   "text": [
+    "Erst alle Weichen stellen, dann abschicken.",
+    "Set every switch first, then send."
+   ],
+   "was": "filmdose"
+  },
+  "schloss": {
+   "name": [
+    "Zahlenschlösser",
+    "Number locks"
+   ],
+   "text": [
+    "Die Zahl steht nirgends, aber sie steckt überall drin.",
+    "The number is written nowhere and hidden everywhere."
+   ],
+   "was": "zahlenschloss"
+  },
+  "dietrich": {
+   "name": [
+    "Dietriche",
+    "Lock picks"
+   ],
+   "text": [
+    "Heb immer nur den Stift, der klemmt.",
+    "Only lift the pin that sticks."
+   ],
+   "was": "schluesselbund"
+  },
+  "tresor": {
+   "name": [
+    "Tresore",
+    "Safes"
+   ],
+   "text": [
+    "Langsam drehen und gut zuhören.",
+    "Turn slowly and listen well."
+   ],
+   "was": "schatulle"
+  },
+  "tonband": {
+   "name": [
+    "Tonbänder",
+    "Tapes"
+   ],
+   "text": [
+    "Wo stolpert die Uhr im Hintergrund?",
+    "Where does the clock in the background stumble?"
+   ],
+   "was": "tonband"
+  },
+  "klavier": {
+   "name": [
+    "Melodien",
+    "Melodies"
+   ],
+   "text": [
+    "Hör zu und spiel es nach.",
+    "Listen and play it back."
+   ],
+   "was": "stimmgabel"
+  },
+  "stimmprobe": {
+   "name": [
+    "Stimmen",
+    "Voices"
+   ],
+   "text": [
+    "Wer spricht da mit verstellter Stimme?",
+    "Who is speaking in a disguised voice?"
+   ],
+   "was": "mikrofon"
+  },
+  "geraeusche": {
+   "name": [
+    "Geräusche",
+    "Sounds"
+   ],
+   "text": [
+    "Womit ist das Geräusch gemacht?",
+    "What was used to make that sound?"
+   ],
+   "was": "tonkassette"
+  },
+  "wand": {
+   "name": [
+    "Durch die Wand",
+    "Through the wall"
+   ],
+   "text": [
+    "Ein Glas, eine Wand, ein Gespräch.",
+    "A glass, a wall, a conversation."
+   ],
+   "was": "einmachglas"
+  },
+  "schritte": {
+   "name": [
+    "Schritte",
+    "Footsteps"
+   ],
+   "text": [
+    "Wo geht da jemand durch die Nacht?",
+    "Where is someone walking through the night?"
+   ],
+   "was": "schuhabdruck"
+  },
+  "klopfen": {
+   "name": [
+    "Klopfzeichen",
+    "Knocks"
+   ],
+   "text": [
+    "Zähl mit, dann kannst du antworten.",
+    "Keep count, then you can answer."
+   ],
+   "was": "silberhammer"
+  },
+  "funk": {
+   "name": [
+    "Funkgerät",
+    "Radio set"
+   ],
+   "text": [
+    "Dreh den Regler, bis jemand spricht.",
+    "Turn the dial until someone speaks."
+   ],
+   "was": "draht"
+  },
+  "befragen": {
+   "name": [
+    "Gespräche",
+    "Conversations"
+   ],
+   "text": [
+    "Triff den Ton, dann erzählen sie.",
+    "Strike the right tone and they will talk."
+   ],
+   "was": "notizbuch"
+  },
+  "blicke": {
+   "name": [
+    "Blicke",
+    "Glances"
+   ],
+   "text": [
+    "Wohin schauen alle, und wer schaut weg?",
+    "Where does everyone look, and who looks away?"
+   ],
+   "was": "spiegel"
+  },
+  "gebote": {
+   "name": [
+    "Gebote",
+    "Bids"
+   ],
+   "text": [
+    "Wer bietet hier wirklich?",
+    "Who is really bidding here?"
+   ],
+   "was": "muenze"
+  },
+  "locken": {
+   "name": [
+    "Leckereien",
+    "Treats"
+   ],
+   "text": [
+    "Manche Zeugen folgen nur ihrer Nase.",
+    "Some witnesses only follow their nose."
+   ],
+   "was": "pfotenabdruck"
+  },
+  "daneben": {
+   "name": [
+    "Vorbeisehen",
+    "Looking past"
+   ],
+   "text": [
+    "Wer genau hinsieht, sieht hier nichts.",
+    "Look straight at it and you see nothing."
+   ],
+   "was": "feder"
+  },
+  "stille": {
+   "name": [
+    "Stille",
+    "Silence"
+   ],
+   "text": [
+    "Tu nichts. Das ist schwerer, als es klingt.",
+    "Do nothing. It is harder than it sounds."
+   ],
+   "was": "kerze"
+  },
+  "sterne": {
+   "name": [
+    "Sternbilder",
+    "Constellations"
+   ],
+   "text": [
+    "Zieh Linien am Nachthimmel.",
+    "Draw lines across the night sky."
+   ],
+   "was": "perle"
+  },
+  "fernrohr": {
+   "name": [
+    "Fernrohr",
+    "Telescope"
+   ],
+   "text": [
+    "Schwenken, scharf stellen, finden.",
+    "Pan, focus, find."
+   ],
+   "was": "filmkamera"
+  },
+  "blinken": {
+   "name": [
+    "Blinkzeichen",
+    "Signal lamps"
+   ],
+   "text": [
+    "Lang, kurz, und jemand versteht es.",
+    "Long, short, and someone understands."
+   ],
+   "was": "gluehbirne"
+  },
+  "blindekuh": {
+   "name": [
+    "Blinde Kuh",
+    "Blind man’s buff"
+   ],
+   "text": [
+    "Augen zu, Hände vor, Ohren auf.",
+    "Eyes shut, hands out, ears open."
+   ],
+   "was": "taschentuch",
+   "farbe": "34507E"
+  },
+  "schraffur": {
+   "name": [
+    "Durchgedrücktes",
+    "Rubbings"
+   ],
+   "text": [
+    "Reib den Bleistift flach über das leere Blatt.",
+    "Rub the pencil flat across the blank page."
+   ],
+   "was": "bleistift"
+  },
+  "knoten": {
+   "name": [
+    "Knoten",
+    "Knots"
+   ],
+   "text": [
+    "Ein Seil, zwei Hände, viel Geduld.",
+    "One rope, two hands, much patience."
+   ],
+   "was": "seil"
+  },
+  "vermittlung": {
+   "name": [
+    "Vermittlung",
+    "Switchboard"
+   ],
+   "text": [
+    "Wer will wen sprechen? Steck die Schnur.",
+    "Who wants to talk to whom? Plug in the cord."
+   ],
+   "was": "stecker"
+  },
+  "takt": {
+   "name": [
+    "Im Takt",
+    "On the beat"
+   ],
+   "text": [
+    "Klopf genau auf den Schlag, bis alle mitzählen.",
+    "Knock right on the beat until everyone counts along."
+   ],
+   "was": "glocke"
+  },
+  "gluehbirnen": {
+   "name": [
+    "Schminkspiegel",
+    "Dressing mirror"
+   ],
+   "text": [
+    "Dreh das Licht heraus, eine Birne nach der anderen.",
+    "Take out the light, one bulb at a time."
+   ],
+   "was": "lippenstift"
+  },
+  "wunderkerzen": {
+   "name": [
+    "Wunderkerzen",
+    "Sparklers"
+   ],
+   "text": [
+    "Ein Streichholz, und dann von Hand zu Hand.",
+    "One match, and then from hand to hand."
+   ],
+   "was": "streichholzschachtel"
+  },
+  "aufschneiden": {
+   "name": [
+    "Scherenarbeit",
+    "Scissor work"
+   ],
+   "text": [
+    "Langsam an der Kante entlang.",
+    "Slowly along the edge."
+   ],
+   "was": "schere"
+  },
+  "schleifen": {
+   "name": [
+    "Schleifstein",
+    "Grindstone"
+   ],
+   "text": [
+    "Tritt das Pedal und halt die Klinge an den Stein.",
+    "Work the pedal and hold the blade to the stone."
+   ],
+   "was": "saege"
+  },
+  "regler": {
+   "name": [
+    "Mischpult",
+    "Mixing desk"
+   ],
+   "text": [
+    "Zieh Regler herunter, bis nur noch eine Stimme übrig ist.",
+    "Pull down the faders until only one voice is left."
+   ],
+   "was": "jukebox"
+  },
+  "waehlscheibe": {
+   "name": [
+    "Wählscheibe",
+    "Rotary dial"
+   ],
+   "text": [
+    "Finger hinein, drehen, loslassen. Früher hatte man Zeit.",
+    "Finger in, turn, let go. People used to have time."
+   ],
+   "was": "zettel"
+  },
+  "einschenken": {
+   "name": [
+    "Einschenken",
+    "Pouring"
+   ],
+   "text": [
+    "Genau bis zum Strich und keinen Tropfen mehr.",
+    "Exactly up to the line and not a drop more."
+   ],
+   "was": "teetasse"
+  },
+  "zwinkern": {
+   "name": [
+    "Nicht zwinkern",
+    "Don’t blink"
+   ],
+   "text": [
+    "Lieg still, solange die Kamera hinsieht.",
+    "Lie still while the camera is watching."
+   ],
+   "was": "filmrolle"
+  },
+  "bilderschrift": {
+   "name": [
+    "Bilderschrift",
+    "Picture writing"
+   ],
+   "text": [
+    "Such mit der Laterne, was an der Wand steht.",
+    "Use the lantern to find what the wall says."
+   ],
+   "was": "skarabaeus"
+  },
+  "zwerge": {
+   "name": [
+    "Zwölf Zwerge",
+    "Twelve gnomes"
+   ],
+   "text": [
+    "Jeder bekommt sein Schild, und jeder hat eine Meinung.",
+    "Everyone gets a sign, and everyone has an opinion."
+   ],
+   "was": "gartenzwerg"
+  },
+  "trocknen": {
+   "name": [
+    "Zum Trocknen",
+    "Drying off"
+   ],
+   "text": [
+    "Drehen, bevor es einläuft.",
+    "Turn it before it shrinks."
+   ],
+   "was": "scheit"
+  },
+  "tragen": {
+   "name": [
+    "Vorsichtig tragen",
+    "Handle with care"
+   ],
+   "text": [
+    "Zu zweit, im gleichen Schritt, und nichts darf kippen.",
+    "Two of you, in step, and nothing may tip over."
+   ],
+   "was": "torte"
+  },
+  "kurve": {
+   "name": [
+    "Messkurven",
+    "Readings"
+   ],
+   "text": [
+    "Spul zurück, bis die Linie sich verrät.",
+    "Wind back until the line gives itself away."
+   ],
+   "was": "papiere"
+  },
+  "sicherungen": {
+   "name": [
+    "Sicherungen",
+    "Fuses"
+   ],
+   "text": [
+    "Schalte, bis es hält. Oder bis es knallt.",
+    "Flip switches until it holds. Or until it bangs."
+   ],
+   "was": "sicherung"
+  },
+  "taschenuhr": {
+   "name": [
+    "Taschenuhren",
+    "Pocket watches"
+   ],
+   "text": [
+    "Deckel auf, und dann noch einen Deckel.",
+    "Open the lid, and then another lid."
+   ],
+   "was": "uhr"
+  },
+  "kochen": {
+   "name": [
+    "Am Herd",
+    "At the stove"
+   ],
+   "text": [
+    "Erst rühren, dann reden.",
+    "Stir first, talk later."
+   ],
+   "was": "zwiebel"
+  },
+  "maschine": {
+   "name": [
+    "Alte Maschinen",
+    "Old machines"
+   ],
+   "text": [
+    "Hahn, Klappe, Kurbel, Hebel. Aber in welcher Reihenfolge?",
+    "Tap, flap, crank, lever. But in which order?"
+   ],
+   "was": "schraube"
+  }
+ },
+ "aufgaben": {
+  "lampen": {
+   "titel": [
+    [
+     "Alle Winkel hell",
+     "Every corner lit"
+    ],
+    [
+     "Licht im Stollen",
+     "Light in the tunnel"
+    ],
+    [
+     "Wo hängt die Lampe?",
+     "Where does the lamp hang?"
+    ]
+   ],
+   "auftrag": [
+    "Häng Lampen auf, bis nichts mehr dunkel ist.",
+    "Hang lamps until nothing is dark."
+   ],
+   "ende": [
+    [
+     "Es ist so hell, dass sogar der Staub sich umsieht.",
+     "It is so bright that even the dust looks around."
+    ],
+    [
+     "Kein Schatten mehr. Wer hier etwas verstecken will, braucht jetzt einen besseren Plan.",
+     "Not a shadow left. Anyone who wants to hide something here needs a better plan now."
+    ],
+    [
+     "Am Ausgang steht ein Paar Stiefel. Sie sind trocken, und niemand vermisst sie.",
+     "A pair of boots stands by the exit. They are dry, and nobody misses them."
+    ]
+   ],
+   "hilfen": [
+    [
+     "Fang bei einem Fels mit vielen Strichen an. Dort gibt es kaum eine Wahl.",
+     "Start at a rock with many marks. There is hardly any choice there."
+    ],
+    [
+     "Eine Lampe leuchtet die ganze Reihe entlang bis zum nächsten Fels. Dort darf keine zweite hängen.",
+     "A lamp lights the whole row up to the next rock. No second lamp may hang there."
+    ]
+   ]
+  },
+  "rohrpost": {
+   "titel": [
+    [
+     "Klack und weg",
+     "Click and gone"
+    ],
+    [
+     "Post im Rohr",
+     "Mail in the pipe"
+    ],
+    [
+     "Falsch abgebogen?",
+     "Wrong turn?"
+    ]
+   ],
+   "auftrag": [
+    "Stell die Weichen, dann schick alles los.",
+    "Set the switches, then send it all."
+   ],
+   "ende": [
+    [
+     "Es pfeift, es klackt, und irgendwo sagt jemand: „Endlich.“",
+     "It whistles, it clicks, and somewhere someone says: “At last.”"
+    ],
+    [
+     "Alles ist angekommen. Nur der Wind im Rohr sucht noch nach seiner Adresse.",
+     "Everything has arrived. Only the wind in the pipe is still looking for its address."
+    ],
+    [
+     "Vier Etagen, kein einziger Schritt. So muss Post sein.",
+     "Four floors and not a single step. That is how mail should be."
+    ]
+   ],
+   "hilfen": [
+    [
+     "Geh vom Ziel aus rückwärts. Und vergiss nicht, dass jede Büchse die Weichen hinter sich umstößt.",
+     "Work backwards from the target. And remember that every canister flips the switches behind it."
+    ]
+   ],
+   "orte": [
+    [
+     "Küche",
+     "Kitchen"
+    ],
+    [
+     "Dachboden",
+     "Attic"
+    ],
+    [
+     "Bibliothek",
+     "Library"
+    ],
+    [
+     "Waschküche",
+     "Laundry"
+    ],
+    [
+     "Werkstatt",
+     "Workshop"
+    ],
+    [
+     "Pforte",
+     "Front desk"
+    ],
+    [
+     "Keller",
+     "Cellar"
+    ],
+    [
+     "Gartenhaus",
+     "Garden shed"
+    ],
+    [
+     "Musikzimmer",
+     "Music room"
+    ],
+    [
+     "Wintergarten",
+     "Winter garden"
+    ]
+   ],
+   "post": [
+    [
+     [
+      "Ein warmes Brötchen",
+      "A warm roll"
+     ],
+     [
+      "Es dampft noch, als die Klappe aufgeht.",
+      "It is still steaming when the flap opens."
+     ]
+    ],
+    [
+     [
+      "Ein Knopf",
+      "A button"
+     ],
+     [
+      "Jemand hat ihn drei Tage lang gesucht.",
+      "Someone has been looking for it for three days."
+     ]
+    ],
+    [
+     [
+      "Eine Entschuldigung",
+      "An apology"
+     ],
+     [
+      "Sie ist kurz, und sie stimmt.",
+      "It is short, and it is meant."
+     ]
+    ],
+    [
+     [
+      "Zwei Kinokarten",
+      "Two cinema tickets"
+     ],
+     [
+      "Reihe sieben, Mitte. Da hat jemand Mut gefasst.",
+      "Row seven, centre. Someone has plucked up courage."
+     ]
+    ],
+    [
+     [
+      "Ein Teebeutel",
+      "A tea bag"
+     ],
+     [
+      "Dazu ein Zettel: „Pause!“",
+      "With a note: “Take a break!”"
+     ]
+    ],
+    [
+     [
+      "Ein Schnürsenkel",
+      "A shoelace"
+     ],
+     [
+      "Der andere kommt morgen.",
+      "The other one comes tomorrow."
+     ]
+    ],
+    [
+     [
+      "Eine Büroklammer",
+      "A paper clip"
+     ],
+     [
+      "Leihgabe. So steht es auf dem Anhänger.",
+      "On loan. So it says on the tag."
+     ]
+    ],
+    [
+     [
+      "Ein Radieschen",
+      "A radish"
+     ],
+     [
+      "Gruß aus dem Garten, ganz ohne Worte.",
+      "Greetings from the garden, without a word."
+     ]
+    ],
+    [
+     [
+      "Ein Fragezeichen",
+      "A question mark"
+     ],
+     [
+      "Nur das Zeichen. Die Frage kennt jeder.",
+      "Just the mark. Everyone knows the question."
+     ]
+    ],
+    [
+     [
+      "Ein Pflaster",
+      "A plaster"
+     ],
+     [
+      "Und die Bitte, beim nächsten Mal die Schere zu nehmen.",
+      "And a plea to use the scissors next time."
+     ]
+    ],
+    [
+     [
+      "Ein Notenblatt",
+      "A sheet of music"
+     ],
+     [
+      "Drei Takte. Der Rest wird gepfiffen.",
+      "Three bars. The rest gets whistled."
+     ]
+    ],
+    [
+     [
+      "Ein halber Keks",
+      "Half a biscuit"
+     ],
+     [
+      "Die andere Hälfte war die Gebühr.",
+      "The other half was the fee."
+     ]
+    ],
+    [
+     [
+      "Ein Wollfaden",
+      "A strand of wool"
+     ],
+     [
+      "Genau die richtige Farbe. Endlich.",
+      "Exactly the right colour. At last."
+     ]
+    ],
+    [
+     [
+      "Ein Wetterbericht",
+      "A weather report"
+     ],
+     [
+      "Er besteht aus einem Wort: „Schirm.“",
+      "It consists of one word: “Umbrella.”"
+     ]
+    ]
+   ]
+  },
+  "tresor": {
+   "titel": [
+    [
+     "Ganz Ohr",
+     "All ears"
+    ],
+    [
+     "Der alte Panzerschrank",
+     "The old strongbox"
+    ],
+    [
+     "Rechts, links, rechts",
+     "Right, left, right"
+    ]
+   ],
+   "auftrag": [
+    "Lausch, bis der Streifen laut ausschlägt.",
+    "Listen until the strip jumps."
+   ],
+   "ende": [
+    [
+     "Die Tür seufzt, als hätte sie lange auf jemanden mit Geduld gewartet.",
+     "The door sighs as if it had waited a long time for someone patient."
+    ],
+    [
+     "Drinnen liegt nichts von Wert. Außer für den, der es hineingelegt hat.",
+     "There is nothing of value inside. Except to whoever put it there."
+    ],
+    [
+     "Es klickt so leise, dass man es fast für einen Gedanken hält.",
+     "It clicks so softly that you almost take it for a thought."
+    ]
+   ],
+   "hilfen": [],
+   "inhalt": [
+    "papiere",
+    "kuvert",
+    "schachtel",
+    "kette",
+    "uhr",
+    "muenze",
+    "notizbuch",
+    "foto",
+    "brief",
+    "schluessel",
+    "ring",
+    "spiegel"
+   ]
+  },
+  "dietrich": {
+   "titel": [
+    [
+     "Ohne Schlüssel",
+     "Without a key"
+    ],
+    [
+     "Ein störrisches Schloss",
+     "A stubborn lock"
+    ],
+    [
+     "Stift für Stift",
+     "Pin by pin"
+    ]
+   ],
+   "auftrag": [
+    "Heb immer nur den Stift, der klemmt.",
+    "Only lift the pin that sticks."
+   ],
+   "ende": [
+    [
+     "Klick. Das Schloss tut so, als hätte es sowieso gerade aufgehen wollen.",
+     "Click. The lock pretends it was about to open anyway."
+    ],
+    [
+     "Offen. Auf der Innenseite klebt ein Zettel: „Bitte wieder abschließen.“",
+     "Open. A note sticks to the inside: “Please lock up again.”"
+    ],
+    [
+     "Der letzte Stift springt, und die Tür kommt dir einen Fingerbreit entgegen.",
+     "The last pin jumps, and the door comes a finger’s breadth towards you."
+    ]
+   ],
+   "hilfen": []
+  },
+  "klavier": {
+   "titel": [
+    [
+     "Aus dem Kopf",
+     "From memory"
+    ],
+    [
+     "Das Lied ohne Namen",
+     "The song without a name"
+    ],
+    [
+     "Noch einmal von vorn",
+     "Once more from the top"
+    ]
+   ],
+   "auftrag": [
+    "Hör zu und spiel es nach.",
+    "Listen and play it back."
+   ],
+   "ende": [
+    [
+     "Du summst es noch, als du längst wieder auf der Treppe bist.",
+     "You are still humming it when you are back on the stairs."
+    ],
+    [
+     "Der letzte Ton bleibt eine Weile stehen und sieht sich um.",
+     "The last note lingers for a while and looks around."
+    ],
+    [
+     "Nebenan klatscht jemand, zweimal, und tut dann so, als wäre nichts gewesen.",
+     "Next door someone claps, twice, and then pretends nothing happened."
+    ]
+   ],
+   "hilfen": []
+  },
+  "schloss": {
+   "titel": [
+    [
+     "Die Zahl am Zettel",
+     "The number on the note"
+    ],
+    [
+     "Gut gemerkt, schlecht geschrieben",
+     "Well remembered, badly written"
+    ],
+    [
+     "Rechnen mit Rädchen",
+     "Counting with dials"
+    ]
+   ],
+   "auftrag": [
+    "Dreh die Rädchen, bis alles stimmt.",
+    "Turn the dials until everything fits."
+   ],
+   "text": [
+    [
+     "Fridolin vergisst jede Zahl. Darum schreibt er sich Hinweise auf, und dann vergisst er, was sie bedeuten.",
+     "Fridolin forgets every number. So he writes himself clues, and then forgets what they mean."
+    ],
+    [
+     "Unter dem Schloss klemmt ein Zettel in Elfis Schrift. Sie traut Zahlen nicht, aber Sätzen.",
+     "A note in Elfi’s hand is wedged under the lock. She does not trust numbers, but she trusts sentences."
+    ],
+    [
+     "Balduin hat das Schloss gebaut. Die Gebrauchsanweisung hat er auch geschrieben, leider.",
+     "Balduin built the lock. He also wrote the instructions, unfortunately."
+    ]
+   ],
+   "ende": [
+    [
+     "Der Bügel springt auf. Dahinter liegt der Zettel mit der Zahl, ordentlich gefaltet.",
+     "The shackle springs open. Behind it lies the note with the number, neatly folded."
+    ],
+    [
+     "Es war gar nicht schwer. Das sagt man immer erst danach.",
+     "It was not hard at all. One only ever says that afterwards."
+    ],
+    [
+     "Das Schloss ist offen, und du könntest jetzt jeden Kassenzettel prüfen.",
+     "The lock is open, and you could now check any receipt."
+    ]
+   ],
+   "hilfen": [
+    [
+     "Such den Satz, der am wenigsten erlaubt, und fang dort an.",
+     "Find the sentence that allows the least, and start there."
+    ]
+   ],
+   "summe": [
+    "Alle Zahlen zusammen ergeben {n}.",
+    "All the numbers add up to {n}."
+   ],
+   "paar": [
+    "Die {a} und die {b} Zahl ergeben zusammen {n}.",
+    "The {a} and the {b} number add up to {n}."
+   ],
+   "doppelt": [
+    "Die {a} Zahl ist doppelt so groß wie die {b}.",
+    "The {a} number is twice the {b}."
+   ],
+   "groesser": [
+    "Die {a} Zahl ist um {n} größer als die {b}.",
+    "The {a} number is {n} more than the {b}."
+   ],
+   "gerade": [
+    "Die {a} Zahl ist gerade.",
+    "The {a} number is even."
+   ],
+   "ungerade": [
+    "Die {a} Zahl ist ungerade.",
+    "The {a} number is odd."
+   ],
+   "gleich": [
+    "Die {a} und die {b} Zahl sind gleich.",
+    "The {a} and the {b} number are the same."
+   ],
+   "verschieden": [
+    "Keine Zahl kommt zweimal vor.",
+    "No number appears twice."
+   ],
+   "groesste": [
+    "Die größte Zahl steht an {an} Stelle.",
+    "The largest number comes {an}."
+   ],
+   "kleinste": [
+    "Die kleinste Zahl steht an {an} Stelle.",
+    "The smallest number comes {an}."
+   ],
+   "unter": [
+    "Die {a} Zahl ist kleiner als {n}.",
+    "The {a} number is less than {n}."
+   ],
+   "ueber": [
+    "Die {a} Zahl ist größer als {n}.",
+    "The {a} number is more than {n}."
+   ]
+  },
+  "scheibe": {
+   "titel": [
+    [
+     "Nur für dich",
+     "For your eyes only"
+    ],
+    [
+     "Buchstabensalat",
+     "Alphabet soup"
+    ],
+    [
+     "Ein Zettel in der Tasche",
+     "A note in a pocket"
+    ]
+   ],
+   "auftrag": [
+    "Dreh die Scheibe, bis der Satz lesbar wird.",
+    "Turn the disc until the sentence reads."
+   ],
+   "text": [
+    [
+     "Der Zettel lag im Futter eines Mantels, den niemand vermisst.",
+     "The note was in the lining of a coat nobody misses."
+    ],
+    [
+     "Jemand hat sich große Mühe gegeben, damit du dir ein wenig Mühe geben musst.",
+     "Someone went to great trouble so that you have to go to a little."
+    ],
+    [
+     "Die Schrift ist ordentlich, der Sinn versteckt sich noch.",
+     "The writing is neat, the meaning is still hiding."
+    ]
+   ],
+   "ende": [
+    [
+     "Jetzt weißt du es. Und du bist die einzige Person, die weiß, dass du es weißt.",
+     "Now you know. And you are the only one who knows that you know."
+    ],
+    [
+     "Du liest den Satz noch einmal, ganz langsam. Er bleibt, wie er ist.",
+     "You read the sentence once more, very slowly. It stays as it is."
+    ],
+    [
+     "Der Zettel wandert zurück in die Schublade. Der Satz bleibt bei dir.",
+     "The note goes back in the drawer. The sentence stays with you."
+    ]
+   ],
+   "hilfen": [
+    [
+     "Kurze Wörter verraten am meisten. Welche drei Buchstaben könnten ein Wort sein, das ständig vorkommt?",
+     "Short words give the most away. Which three letters could be a word that turns up all the time?"
+    ]
+   ],
+   "klartext": [
+    [
+     "MORGEN GIBT ES SCHNEE",
+     "SNOW TOMORROW BRING SOCKS"
+    ],
+    [
+     "WER SUCHT DER FINDET",
+     "SEEK AND YOU SHALL FIND"
+    ],
+    [
+     "HEUTE GIBT ES APFELKUCHEN",
+     "THERE IS APPLE PIE TODAY"
+    ],
+    [
+     "DEIN HUT STEHT MIR BESSER",
+     "YOUR HAT SUITS ME BETTER"
+    ],
+    [
+     "TREFFEN UM ACHT AM BRUNNEN",
+     "MEET AT EIGHT BY THE FOUNTAIN"
+    ],
+    [
+     "WER LEISE GEHT KOMMT AUCH AN",
+     "WALK SOFTLY AND YOU STILL ARRIVE"
+    ],
+    [
+     "BITTE NACH DEM LESEN GIESSEN",
+     "PLEASE WATER AFTER READING"
+    ],
+    [
+     "OBEN LINKS HINTER DEM ATLAS",
+     "TOP LEFT BEHIND THE ATLAS"
+    ],
+    [
+     "DANKE DASS DU NACHGESEHEN HAST",
+     "THANK YOU FOR LOOKING IT UP"
+    ],
+    [
+     "NICHT DIE DRITTE STUFE BETRETEN",
+     "DO NOT STEP ON THE THIRD STAIR"
+    ],
+    [
+     "DER REGENSCHIRM WAR NUR GELIEHEN",
+     "THE UMBRELLA WAS ONLY BORROWED"
+    ],
+    [
+     "DIE WAHRHEIT BRAUCHT KEINE EILE",
+     "THE TRUTH IS IN NO HURRY"
+    ],
+    [
+     "ALLES GUTE STECKT IN SCHUBLADEN",
+     "ALL GOOD THINGS HIDE IN DRAWERS"
+    ],
+    [
+     "KEINE ANGST ES WAR NUR DER WIND",
+     "DO NOT WORRY IT WAS ONLY THE WIND"
+    ],
+    [
+     "WER FRAGT HAT SCHON HALB GEWONNEN",
+     "ASKING IS HALF THE ANSWER"
+    ],
+    [
+     "ICH HABE DIR EIN STUECK AUFGEHOBEN",
+     "I SAVED YOU THE LAST SLICE"
+    ],
+    [
+     "DAS BESTE VERSTECK IST DER ALLTAG",
+     "THE BEST HIDING PLACE IS EVERY DAY"
+    ],
+    [
+     "DER SCHLUESSEL LIEGT UNTER DER MATTE",
+     "THE KEY IS UNDER THE OTHER MAT"
+    ],
+    [
+     "DIE KATZE WEISS ALLES UND SAGT NICHTS",
+     "THE CAT KNOWS EVERYTHING AND SAYS NOTHING"
+    ],
+    [
+     "DIE UHR GEHT VOR ABER SIE MEINT ES GUT",
+     "THE CLOCK IS FAST BUT IT MEANS WELL"
+    ],
+    [
+     "WENN DU DAS LIEST BIST DU SCHON ZU KLUG",
+     "IF YOU CAN READ THIS YOU ARE TOO CLEVER"
+    ],
+    [
+     "HINTER DER UHR WOHNT EINE KLEINE SPINNE",
+     "A SMALL SPIDER LIVES BEHIND THE CLOCK"
+    ]
+   ]
+  },
+  "reihe": {
+   "titel": [
+    [
+     "Einer nach dem anderen",
+     "One after another"
+    ],
+    [
+     "Wer war zuerst da?",
+     "Who was first?"
+    ],
+    [
+     "Schön der Reihe nach",
+     "All in good order"
+    ]
+   ],
+   "auftrag": [
+    "Zieh die Zettel in die richtige Folge.",
+    "Drag the notes into the right order."
+   ],
+   "ende": [
+    [
+     "Stimmt genau. Und niemand hat sich vorgedrängelt, nicht einmal Hugo.",
+     "Exactly right. And nobody jumped the queue, not even Hugo."
+    ],
+    [
+     "Die Reihe steht. Man könnte sie fotografieren und an die Wand hängen.",
+     "The order stands. You could photograph it and hang it on the wall."
+    ],
+    [
+     "Alles an seinem Platz. Es ist ein gutes Gefühl, auch wenn es nur Zettel sind.",
+     "Everything in its place. It is a good feeling, even if they are only notes."
+    ]
+   ],
+   "hilfen": [
+    [
+     "Such zwei, die sicher nebeneinander gehören. Dann schieb die beiden als Paar.",
+     "Find two that surely belong side by side. Then move them as a pair."
+    ]
+   ],
+   "spiele": [
+    {
+     "wer": "leute",
+     "text": [
+      "Samstag, halb acht, Schlange beim Bäcker. Der rote Faden fängt vorn an der Theke an.",
+      "Saturday, half past seven, a queue at the baker’s. The red thread starts at the counter."
+     ],
+     "direkt": [
+      "{A} steht direkt hinter {B}.",
+      "{A} stands directly behind {B}."
+     ],
+     "vor": [
+      "{A} steht weiter vorn als {B}.",
+      "{A} stands further ahead than {B}."
+     ],
+     "eins": [
+      "Zwischen {A} und {B} steht genau eine Person.",
+      "Exactly one person stands between {A} and {B}."
+     ],
+     "zwei": [
+      "Zwischen {A} und {B} stehen genau zwei Personen.",
+      "Exactly two people stand between {A} and {B}."
+     ],
+     "neben": [
+      "{A} und {B} stehen nebeneinander und reden.",
+      "{A} and {B} stand next to each other, talking."
+     ],
+     "rand": [
+      "{A} steht weder ganz vorn noch ganz hinten.",
+      "{A} is neither at the very front nor at the very back."
+     ],
+     "stelle": [
+      "{A} steht an {an} Stelle.",
+      "{A} is {an} in line."
+     ]
+    },
+    {
+     "wer": "leute",
+     "text": [
+      "Alle kamen zum Abendessen, aber nicht zugleich. Der rote Faden beginnt bei dem, der zuerst da war.",
+      "Everyone came to dinner, but not at once. The red thread starts with whoever arrived first."
+     ],
+     "direkt": [
+      "{A} kam gleich nach {B}.",
+      "{A} came right after {B}."
+     ],
+     "vor": [
+      "{A} war früher da als {B}.",
+      "{A} was there earlier than {B}."
+     ],
+     "eins": [
+      "Zwischen {A} und {B} klingelte genau eine Person.",
+      "Exactly one person rang between {A} and {B}."
+     ],
+     "zwei": [
+      "Zwischen {A} und {B} klingelten genau zwei Personen.",
+      "Exactly two people rang between {A} and {B}."
+     ],
+     "neben": [
+      "{A} und {B} kamen unmittelbar nacheinander.",
+      "{A} and {B} came one right after the other."
+     ],
+     "rand": [
+      "{A} kam weder als Erstes noch als Letztes.",
+      "{A} came neither first nor last."
+     ],
+     "stelle": [
+      "{A} klingelte an {an} Stelle.",
+      "{A} was the {an} to ring."
+     ]
+    },
+    {
+     "wer": [
+      [
+       "Blitz",
+       "Flash"
+      ],
+      [
+       "Donner",
+       "Thunder"
+      ],
+      [
+       "Rakete",
+       "Rocket"
+      ],
+      [
+       "Komet",
+       "Comet"
+      ],
+      [
+       "Pfeil",
+       "Arrow"
+      ],
+      [
+       "Orkan",
+       "Hurricane"
+      ],
+      [
+       "Eilpost",
+       "Express"
+      ]
+     ],
+     "text": [
+      "Schneckenrennen im Hinterhof, es dauerte bis zum Abend. Der rote Faden beginnt beim Sieger.",
+      "Snail race in the back yard, and it took until evening. The red thread starts with the winner."
+     ],
+     "direkt": [
+      "{A} kam gleich nach {B} ins Ziel.",
+      "{A} finished right after {B}."
+     ],
+     "vor": [
+      "{A} war schneller als {B}.",
+      "{A} was faster than {B}."
+     ],
+     "eins": [
+      "Zwischen {A} und {B} kam genau eine Schnecke ins Ziel.",
+      "Exactly one snail finished between {A} and {B}."
+     ],
+     "zwei": [
+      "Zwischen {A} und {B} kamen genau zwei Schnecken ins Ziel.",
+      "Exactly two snails finished between {A} and {B}."
+     ],
+     "neben": [
+      "{A} und {B} kamen Haus an Haus ins Ziel.",
+      "{A} and {B} finished shell to shell."
+     ],
+     "rand": [
+      "{A} wurde weder Erster noch Letzter.",
+      "{A} came neither first nor last."
+     ],
+     "stelle": [
+      "{A} kam an {an} Stelle ins Ziel.",
+      "{A} finished {an}."
+     ]
+    },
+    {
+     "wer": [
+      [
+       "Möwe",
+       "Seagull"
+      ],
+      [
+       "Seestern",
+       "Starfish"
+      ],
+      [
+       "Albatros",
+       "Albatross"
+      ],
+      [
+       "Krabbe",
+       "Crab"
+      ],
+      [
+       "Leuchtfeuer",
+       "Beacon"
+      ],
+      [
+       "Wellenreiter",
+       "Wave Rider"
+      ],
+      [
+       "Backfisch",
+       "Fried Fish"
+      ]
+     ],
+     "text": [
+      "Sieben Uhr früh, die Boote kommen herein. Der rote Faden beginnt beim ersten am Kai.",
+      "Seven in the morning, the boats come in. The red thread starts with the first at the quay."
+     ],
+     "direkt": [
+      "Die „{A}“ legte gleich nach der „{B}“ an.",
+      "The “{A}” docked right after the “{B}”."
+     ],
+     "vor": [
+      "Die „{A}“ war früher am Kai als die „{B}“.",
+      "The “{A}” was at the quay before the “{B}”."
+     ],
+     "eins": [
+      "Zwischen der „{A}“ und der „{B}“ legte genau ein Boot an.",
+      "Exactly one boat docked between the “{A}” and the “{B}”."
+     ],
+     "zwei": [
+      "Zwischen der „{A}“ und der „{B}“ legten genau zwei Boote an.",
+      "Exactly two boats docked between the “{A}” and the “{B}”."
+     ],
+     "neben": [
+      "Die „{A}“ und die „{B}“ kamen unmittelbar nacheinander.",
+      "The “{A}” and the “{B}” came one right after the other."
+     ],
+     "rand": [
+      "Die „{A}“ kam weder als erstes noch als letztes Boot.",
+      "The “{A}” was neither the first boat nor the last."
+     ],
+     "stelle": [
+      "Die „{A}“ legte an {an} Stelle an.",
+      "The “{A}” was the {an} to dock."
+     ]
+    }
+   ]
+  },
+  "gitter": {
+   "titel": [
+    [
+     "Wem gehört das?",
+     "Whose is this?"
+    ],
+    [
+     "Verwechslung ausgeschlossen",
+     "No mix-ups"
+    ],
+    [
+     "Jedem das Seine",
+     "To each their own"
+    ]
+   ],
+   "auftrag": [
+    "Spann einen Faden zu jedem Besitzer.",
+    "String a thread to every owner."
+   ],
+   "ende": [
+    [
+     "Alles wieder bei den Richtigen. Elfi prüft es noch einmal und nickt.",
+     "Everything is back with the right people. Elfi checks it again and nods."
+    ],
+    [
+     "So einfach ist das, wenn einem endlich jemand zuhört.",
+     "It is that simple once somebody finally listens."
+    ],
+    [
+     "Nur ein einzelner Handschuh bleibt übrig. Aber das ist eine andere Schublade.",
+     "Only a single glove is left over. But that is another drawer."
+    ]
+   ],
+   "hilfen": [
+    [
+     "Streich durch, was du schon verwendet hast. Was übrig bleibt, wiegt am meisten.",
+     "Cross out what you have already used. What is left weighs the most."
+    ]
+   ],
+   "dinge": [
+    {
+     "text": [
+      "Regen, ein Schirmständer und lauter ähnliche Schirme.",
+      "Rain, an umbrella stand and a lot of similar umbrellas."
+     ],
+     "farben": [
+      [
+       [
+        "Roter Schirm",
+        "Red umbrella"
+       ],
+       [
+        "Der rote Schirm",
+        "The red umbrella"
+       ],
+       [
+        "rot",
+        "red"
+       ]
+      ],
+      [
+       [
+        "Blauer Schirm",
+        "Blue umbrella"
+       ],
+       [
+        "Der blaue Schirm",
+        "The blue umbrella"
+       ],
+       [
+        "blau",
+        "blue"
+       ]
+      ],
+      [
+       [
+        "Gelber Schirm",
+        "Yellow umbrella"
+       ],
+       [
+        "Der gelbe Schirm",
+        "The yellow umbrella"
+       ],
+       [
+        "gelb",
+        "yellow"
+       ]
+      ]
+     ],
+     "arten": [
+      [
+       [
+        "Holzgriff",
+        "wooden handle"
+       ],
+       [
+        "mit Holzgriff",
+        "with the wooden handle"
+       ],
+       [
+        "einen Holzgriff",
+        "a wooden handle"
+       ],
+       [
+        "keinen Holzgriff",
+        "no wooden handle"
+       ]
+      ],
+      [
+       [
+        "Entenkopf am Griff",
+        "duck’s head handle"
+       ],
+       [
+        "mit Entenkopf",
+        "with the duck’s head"
+       ],
+       [
+        "einen Entenkopf am Griff",
+        "a duck’s head handle"
+       ],
+       [
+        "keinen Entenkopf am Griff",
+        "no duck’s head handle"
+       ]
+      ]
+     ],
+     "ist": [
+      "{A}s Schirm ist {f}.",
+      "{A}’s umbrella is {f}."
+     ],
+     "nicht": [
+      "{A}s Schirm ist nicht {f}.",
+      "{A}’s umbrella is not {f}."
+     ],
+     "hat": [
+      "{A}s Schirm hat {a}.",
+      "{A}’s umbrella has {a}."
+     ],
+     "farbgleich": [
+      "{A} und {B} haben Schirme in derselben Farbe.",
+      "{A} and {B} have umbrellas of the same colour."
+     ],
+     "artgleich": [
+      "{A} und {B} haben den gleichen Griff.",
+      "{A} and {B} have the same kind of handle."
+     ]
+    },
+    {
+     "text": [
+      "Teezeit. Alle Tassen stehen auf dem Tablett, und jemand hat sie vertauscht.",
+      "Tea time. All the cups are on the tray, and someone has mixed them up."
+     ],
+     "farben": [
+      [
+       [
+        "Weiße Tasse",
+        "White cup"
+       ],
+       [
+        "Die weiße Tasse",
+        "The white cup"
+       ],
+       [
+        "weiß",
+        "white"
+       ]
+      ],
+      [
+       [
+        "Grüne Tasse",
+        "Green cup"
+       ],
+       [
+        "Die grüne Tasse",
+        "The green cup"
+       ],
+       [
+        "grün",
+        "green"
+       ]
+      ],
+      [
+       [
+        "Rosa Tasse",
+        "Pink cup"
+       ],
+       [
+        "Die rosa Tasse",
+        "The pink cup"
+       ],
+       [
+        "rosa",
+        "pink"
+       ]
+      ]
+     ],
+     "arten": [
+      [
+       [
+        "mit Punkten",
+        "with dots"
+       ],
+       [
+        "mit Punkten",
+        "with dots"
+       ],
+       [
+        "Punkte",
+        "dots"
+       ],
+       [
+        "keine Punkte",
+        "no dots"
+       ]
+      ],
+      [
+       [
+        "mit Goldrand",
+        "with a gold rim"
+       ],
+       [
+        "mit Goldrand",
+        "with the gold rim"
+       ],
+       [
+        "einen Goldrand",
+        "a gold rim"
+       ],
+       [
+        "keinen Goldrand",
+        "no gold rim"
+       ]
+      ]
+     ],
+     "ist": [
+      "{A}s Tasse ist {f}.",
+      "{A}’s cup is {f}."
+     ],
+     "nicht": [
+      "{A}s Tasse ist nicht {f}.",
+      "{A}’s cup is not {f}."
+     ],
+     "hat": [
+      "{A}s Tasse hat {a}.",
+      "{A}’s cup has {a}."
+     ],
+     "farbgleich": [
+      "{A} und {B} trinken aus Tassen in derselben Farbe.",
+      "{A} and {B} drink from cups of the same colour."
+     ],
+     "artgleich": [
+      "{A} und {B} haben das gleiche Muster.",
+      "{A} and {B} have the same pattern."
+     ]
+    },
+    {
+     "text": [
+      "Der Gepäckwagen ist umgekippt. Jetzt stehen die Koffer da, und alle rufen durcheinander.",
+      "The luggage trolley has tipped over. Now the suitcases stand there and everyone is shouting."
+     ],
+     "farben": [
+      [
+       [
+        "Brauner Koffer",
+        "Brown suitcase"
+       ],
+       [
+        "Der braune Koffer",
+        "The brown suitcase"
+       ],
+       [
+        "braun",
+        "brown"
+       ]
+      ],
+      [
+       [
+        "Schwarzer Koffer",
+        "Black suitcase"
+       ],
+       [
+        "Der schwarze Koffer",
+        "The black suitcase"
+       ],
+       [
+        "schwarz",
+        "black"
+       ]
+      ],
+      [
+       [
+        "Grüner Koffer",
+        "Green suitcase"
+       ],
+       [
+        "Der grüne Koffer",
+        "The green suitcase"
+       ],
+       [
+        "grün",
+        "green"
+       ]
+      ]
+     ],
+     "arten": [
+      [
+       [
+        "Lederriemen",
+        "leather strap"
+       ],
+       [
+        "mit Lederriemen",
+        "with the leather strap"
+       ],
+       [
+        "einen Lederriemen",
+        "a leather strap"
+       ],
+       [
+        "keinen Lederriemen",
+        "no leather strap"
+       ]
+      ],
+      [
+       [
+        "bunter Aufkleber",
+        "bright sticker"
+       ],
+       [
+        "mit Aufkleber",
+        "with the sticker"
+       ],
+       [
+        "einen Aufkleber",
+        "a sticker"
+       ],
+       [
+        "keinen Aufkleber",
+        "no sticker"
+       ]
+      ]
+     ],
+     "ist": [
+      "{A}s Koffer ist {f}.",
+      "{A}’s suitcase is {f}."
+     ],
+     "nicht": [
+      "{A}s Koffer ist nicht {f}.",
+      "{A}’s suitcase is not {f}."
+     ],
+     "hat": [
+      "{A}s Koffer hat {a}.",
+      "{A}’s suitcase has {a}."
+     ],
+     "farbgleich": [
+      "{A} und {B} haben Koffer in derselben Farbe.",
+      "{A} and {B} have suitcases of the same colour."
+     ],
+     "artgleich": [
+      "{A} und {B} haben beide das gleiche Merkmal am Koffer.",
+      "{A} and {B} have the same feature on their suitcases."
+     ]
+    },
+    {
+     "text": [
+      "Vor der Tür stehen lauter Fahrräder. Eines davon versperrt die Einfahrt.",
+      "A lot of bicycles stand outside the door. One of them blocks the drive."
+     ],
+     "farben": [
+      [
+       [
+        "Rotes Rad",
+        "Red bicycle"
+       ],
+       [
+        "Das rote Rad",
+        "The red bicycle"
+       ],
+       [
+        "rot",
+        "red"
+       ]
+      ],
+      [
+       [
+        "Silbernes Rad",
+        "Silver bicycle"
+       ],
+       [
+        "Das silberne Rad",
+        "The silver bicycle"
+       ],
+       [
+        "silbern",
+        "silver"
+       ]
+      ],
+      [
+       [
+        "Blaues Rad",
+        "Blue bicycle"
+       ],
+       [
+        "Das blaue Rad",
+        "The blue bicycle"
+       ],
+       [
+        "blau",
+        "blue"
+       ]
+      ]
+     ],
+     "arten": [
+      [
+       [
+        "mit Korb",
+        "with a basket"
+       ],
+       [
+        "mit Korb",
+        "with the basket"
+       ],
+       [
+        "einen Korb",
+        "a basket"
+       ],
+       [
+        "keinen Korb",
+        "no basket"
+       ]
+      ],
+      [
+       [
+        "mit Hupe",
+        "with a horn"
+       ],
+       [
+        "mit Hupe",
+        "with the horn"
+       ],
+       [
+        "eine Hupe",
+        "a horn"
+       ],
+       [
+        "keine Hupe",
+        "no horn"
+       ]
+      ]
+     ],
+     "ist": [
+      "{A}s Rad ist {f}.",
+      "{A}’s bicycle is {f}."
+     ],
+     "nicht": [
+      "{A}s Rad ist nicht {f}.",
+      "{A}’s bicycle is not {f}."
+     ],
+     "hat": [
+      "{A}s Rad hat {a}.",
+      "{A}’s bicycle has {a}."
+     ],
+     "farbgleich": [
+      "{A} und {B} fahren Räder in derselben Farbe.",
+      "{A} and {B} ride bicycles of the same colour."
+     ],
+     "artgleich": [
+      "{A} und {B} haben beide das Gleiche am Lenker.",
+      "{A} and {B} have the same thing on the handlebars."
+     ]
+    }
+   ],
+   "weder": [
+    "{ding} gehört weder {A} noch {B}.",
+    "{ding} belongs to neither {A} nor {B}."
+   ],
+   "oder": [
+    "{ding} gehört {A} oder {B}.",
+    "{ding} belongs to {A} or {B}."
+   ]
+  },
+  "zuordnen": {
+   "titel": [
+    [
+     "Was gehört zusammen?",
+     "What belongs together?"
+    ],
+    [
+     "Zwei Hälften",
+     "Two halves"
+    ],
+    [
+     "Rote Fäden",
+     "Red threads"
+    ]
+   ],
+   "auftrag": [
+    "Spann Fäden zwischen allem, was zusammenpasst.",
+    "String threads between what belongs together."
+   ],
+   "ende": [
+    [
+     "Jeder Faden sitzt. Carlotta zupft einmal daran, und es klingt sogar.",
+     "Every thread sits right. Carlotta plucks one, and it even makes a sound."
+    ],
+    [
+     "Nichts bleibt allein auf dieser Wand. So sollte es öfter sein.",
+     "Nothing is left alone on this wall. It should be like that more often."
+    ],
+    [
+     "Fertig. Du trittst einen Schritt zurück und bist ein wenig stolz auf das Durcheinander.",
+     "Done. You step back and are a little proud of the tangle."
+    ]
+   ],
+   "hilfen": [],
+   "saetze": [
+    {
+     "text": [
+      "Sprichwörter, sauber in der Mitte durchgeschnitten.",
+      "Proverbs, cut neatly down the middle."
+     ],
+     "paare": [
+      [
+       [
+        "Wer zuletzt lacht,",
+        "lacht am besten."
+       ],
+       [
+        "He who laughs last",
+        "laughs longest."
+       ]
+      ],
+      [
+       [
+        "Morgenstund",
+        "hat Gold im Mund."
+       ],
+       [
+        "The early bird",
+        "catches the worm."
+       ]
+      ],
+      [
+       [
+        "Viele Köche",
+        "verderben den Brei."
+       ],
+       [
+        "Too many cooks",
+        "spoil the broth."
+       ]
+      ],
+      [
+       [
+        "Der Apfel fällt",
+        "nicht weit vom Stamm."
+       ],
+       [
+        "The apple never falls",
+        "far from the tree."
+       ]
+      ],
+      [
+       [
+        "Stille Wasser",
+        "sind tief."
+       ],
+       [
+        "Still waters",
+        "run deep."
+       ]
+      ],
+      [
+       [
+        "Wer im Glashaus sitzt,",
+        "soll nicht mit Steinen werfen."
+       ],
+       [
+        "People in glass houses",
+        "should not throw stones."
+       ]
+      ],
+      [
+       [
+        "Wo ein Wille ist,",
+        "ist auch ein Weg."
+       ],
+       [
+        "Where there is a will,",
+        "there is a way."
+       ]
+      ],
+      [
+       [
+        "Was du heute kannst besorgen,",
+        "das verschiebe nicht auf morgen."
+       ],
+       [
+        "Never put off until tomorrow",
+        "what you can do today."
+       ]
+      ],
+      [
+       [
+        "Reden ist Silber,",
+        "Schweigen ist Gold."
+       ],
+       [
+        "Speech is silver,",
+        "silence is golden."
+       ]
+      ],
+      [
+       [
+        "Übung",
+        "macht den Meister."
+       ],
+       [
+        "Practice",
+        "makes perfect."
+       ]
+      ],
+      [
+       [
+        "Steter Tropfen",
+        "höhlt den Stein."
+       ],
+       [
+        "Constant dripping",
+        "wears away the stone."
+       ]
+      ],
+      [
+       [
+        "Neue Besen",
+        "kehren gut."
+       ],
+       [
+        "New brooms",
+        "sweep clean."
+       ]
+      ],
+      [
+       [
+        "Hunde, die bellen,",
+        "beißen nicht."
+       ],
+       [
+        "Barking dogs",
+        "seldom bite."
+       ]
+      ],
+      [
+       [
+        "Einem geschenkten Gaul",
+        "schaut man nicht ins Maul."
+       ],
+       [
+        "Never look a gift horse",
+        "in the mouth."
+       ]
+      ],
+      [
+       [
+        "Gut Ding",
+        "will Weile haben."
+       ],
+       [
+        "Good things come",
+        "to those who wait."
+       ]
+      ],
+      [
+       [
+        "Alle Wege",
+        "führen nach Rom."
+       ],
+       [
+        "All roads",
+        "lead to Rome."
+       ]
+      ],
+      [
+       [
+        "Nachts sind",
+        "alle Katzen grau."
+       ],
+       [
+        "All cats are grey",
+        "in the dark."
+       ]
+      ],
+      [
+       [
+        "Eine Hand",
+        "wäscht die andere."
+       ],
+       [
+        "One good turn",
+        "deserves another."
+       ]
+      ],
+      [
+       [
+        "Lügen",
+        "haben kurze Beine."
+       ],
+       [
+        "Lies",
+        "have short legs."
+       ]
+      ],
+      [
+       [
+        "Geteiltes Leid",
+        "ist halbes Leid."
+       ],
+       [
+        "A trouble shared",
+        "is a trouble halved."
+       ]
+      ],
+      [
+       [
+        "Wie man in den Wald hineinruft,",
+        "so schallt es heraus."
+       ],
+       [
+        "As you call into the forest,",
+        "so it echoes back."
+       ]
+      ],
+      [
+       [
+        "Eine Schwalbe",
+        "macht noch keinen Sommer."
+       ],
+       [
+        "One swallow",
+        "does not make a summer."
+       ]
+      ],
+      [
+       [
+        "In der Ruhe",
+        "liegt die Kraft."
+       ],
+       [
+        "Slow and steady",
+        "wins the race."
+       ]
+      ],
+      [
+       [
+        "Viele Hände",
+        "machen der Arbeit bald ein Ende."
+       ],
+       [
+        "Many hands",
+        "make light work."
+       ]
+      ],
+      [
+       [
+        "Man soll den Tag",
+        "nicht vor dem Abend loben."
+       ],
+       [
+        "Do not count your chickens",
+        "before they hatch."
+       ]
+      ],
+      [
+       [
+        "Ein gutes Gewissen",
+        "ist ein sanftes Ruhekissen."
+       ],
+       [
+        "A clear conscience",
+        "is a soft pillow."
+       ]
+      ],
+      [
+       [
+        "Wer den Pfennig nicht ehrt,",
+        "ist des Talers nicht wert."
+       ],
+       [
+        "Look after the pennies,",
+        "and the pounds look after themselves."
+       ]
+      ],
+      [
+       [
+        "Der Ton",
+        "macht die Musik."
+       ],
+       [
+        "Fine words",
+        "butter no parsnips."
+       ]
+      ]
+     ]
+    },
+    {
+     "text": [
+      "Lauter Schilder an lauter Haustüren. Wer wohnt wo?",
+      "Plenty of signs on plenty of front doors. Who lives where?"
+     ],
+     "paare": [
+      [
+       [
+        "Die Biene",
+        "im Stock"
+       ],
+       [
+        "The bee",
+        "in a hive"
+       ]
+      ],
+      [
+       [
+        "Der Adler",
+        "im Horst"
+       ],
+       [
+        "The eagle",
+        "in an eyrie"
+       ]
+      ],
+      [
+       [
+        "Der Biber",
+        "in der Burg am Bach"
+       ],
+       [
+        "The beaver",
+        "in a lodge by the stream"
+       ]
+      ],
+      [
+       [
+        "Die Spinne",
+        "im Netz"
+       ],
+       [
+        "The spider",
+        "in a web"
+       ]
+      ],
+      [
+       [
+        "Das Pferd",
+        "im Stall"
+       ],
+       [
+        "The horse",
+        "in a stable"
+       ]
+      ],
+      [
+       [
+        "Die Schnecke",
+        "in ihrem eigenen Haus"
+       ],
+       [
+        "The snail",
+        "in its own shell"
+       ]
+      ],
+      [
+       [
+        "Die Ameise",
+        "im Hügel"
+       ],
+       [
+        "The ant",
+        "in a hill"
+       ]
+      ],
+      [
+       [
+        "Der Bär",
+        "in der Höhle"
+       ],
+       [
+        "The bear",
+        "in a cave"
+       ]
+      ],
+      [
+       [
+        "Der Hund",
+        "in der Hütte"
+       ],
+       [
+        "The dog",
+        "in a kennel"
+       ]
+      ],
+      [
+       [
+        "Der Storch",
+        "auf dem Schornstein"
+       ],
+       [
+        "The stork",
+        "on a chimney"
+       ]
+      ],
+      [
+       [
+        "Der Maulwurf",
+        "unter dem Rasen"
+       ],
+       [
+        "The mole",
+        "under the lawn"
+       ]
+      ],
+      [
+       [
+        "Der Holzwurm",
+        "im Schrank"
+       ],
+       [
+        "The woodworm",
+        "in the wardrobe"
+       ]
+      ]
+     ]
+    },
+    {
+     "text": [
+      "Im Fundbüro liegt Werkzeug. Es gehört Leuten, die ohne es nicht arbeiten können.",
+      "There are tools at the lost property office. They belong to people who cannot work without them."
+     ],
+     "paare": [
+      [
+       [
+        "Schneiderin",
+        "Maßband"
+       ],
+       [
+        "Dressmaker",
+        "Tape measure"
+       ]
+      ],
+      [
+       [
+        "Zimmermann",
+        "Hobel"
+       ],
+       [
+        "Carpenter",
+        "Plane"
+       ]
+      ],
+      [
+       [
+        "Malerin",
+        "Palette"
+       ],
+       [
+        "Painter",
+        "Palette"
+       ]
+      ],
+      [
+       [
+        "Gärtner",
+        "Heckenschere"
+       ],
+       [
+        "Gardener",
+        "Hedge shears"
+       ]
+      ],
+      [
+       [
+        "Dirigentin",
+        "Taktstock"
+       ],
+       [
+        "Conductor",
+        "Baton"
+       ]
+      ],
+      [
+       [
+        "Briefträger",
+        "Umhängetasche"
+       ],
+       [
+        "Postman",
+        "Shoulder bag"
+       ]
+      ],
+      [
+       [
+        "Kapitänin",
+        "Kompass"
+       ],
+       [
+        "Ship’s captain",
+        "Compass"
+       ]
+      ],
+      [
+       [
+        "Friseur",
+        "Lockenwickler"
+       ],
+       [
+        "Hairdresser",
+        "Curlers"
+       ]
+      ],
+      [
+       [
+        "Fotografin",
+        "Stativ"
+       ],
+       [
+        "Photographer",
+        "Tripod"
+       ]
+      ],
+      [
+       [
+        "Maurer",
+        "Kelle"
+       ],
+       [
+        "Bricklayer",
+        "Trowel"
+       ]
+      ],
+      [
+       [
+        "Ärztin",
+        "Stethoskop"
+       ],
+       [
+        "Doctor",
+        "Stethoscope"
+       ]
+      ],
+      [
+       [
+        "Lehrer",
+        "Rote Tinte"
+       ],
+       [
+        "Teacher",
+        "Red ink"
+       ]
+      ],
+      [
+       [
+        "Schuster",
+        "Holzfuß in Größe vierzig"
+       ],
+       [
+        "Shoemaker",
+        "Wooden foot in one size"
+       ]
+      ],
+      [
+       [
+        "Uhrmacher",
+        "Winzige Pinzette"
+       ],
+       [
+        "Watchmaker",
+        "Tiny tweezers"
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  "auswahl": {
+   "titel": [
+    [
+     "Wer flunkert?",
+     "Who is fibbing?"
+    ],
+    [
+     "Ehrensache",
+     "Word of honour"
+    ],
+    [
+     "Alle reden zugleich",
+     "All talking at once"
+    ]
+   ],
+   "auftrag": [
+    "Stempel alle, die die Wahrheit sagen.",
+    "Stamp everyone who tells the truth."
+   ],
+   "text": [
+    [
+     "Jemand hat den letzten Keks gegessen. Wer lügt, lügt mit jedem Wort. Wer ehrlich ist, ist es ganz.",
+     "Someone ate the last biscuit. Those who lie, lie with every word. Those who are honest are honest throughout."
+    ],
+    [
+     "Der Hausschlüssel ist weg. Manche hier sagen immer die Wahrheit, die anderen nie.",
+     "The house key is gone. Some people here always tell the truth, the others never do."
+    ],
+    [
+     "Auf dem Dach steht ein Klavier. Alle haben etwas dazu zu sagen, aber nicht alles davon stimmt.",
+     "There is a piano on the roof. Everyone has something to say about it, but not all of it is true."
+    ],
+    [
+     "Gestern Nacht hat jemand gesungen. Wer heute lügt, lügt ganz. Wer nicht, der nicht.",
+     "Someone was singing last night. Whoever lies today lies completely. Whoever does not, does not."
+    ]
+   ],
+   "ende": [
+    [
+     "Die Lügner werden rot, die Ehrlichen auch. Aber aus verschiedenen Gründen.",
+     "The liars blush, and so do the honest ones. But for different reasons."
+    ],
+    [
+     "Es war übrigens niemand von ihnen. Aber das ist eine andere Geschichte.",
+     "It was none of them, by the way. But that is another story."
+    ],
+    [
+     "Hugo hat die ganze Zeit geschlafen. Auch das ist eine Aussage.",
+     "Hugo slept the whole time. That is a statement, too."
+    ]
+   ],
+   "hilfen": [
+    [
+     "Nimm an, die erste Person sagt die Wahrheit, und geh von dort weiter. Passt es nicht, dann lügt sie.",
+     "Assume the first person tells the truth and go on from there. If it does not fit, they are lying."
+    ]
+   ],
+   "sagt": [
+    "{A}: „{x}“",
+    "{A}: “{x}”"
+   ],
+   "luegt": [
+    "{A} lügt.",
+    "{A} is lying."
+   ],
+   "ehrlich": [
+    "{A} sagt die Wahrheit.",
+    "{A} is telling the truth."
+   ],
+   "einer": [
+    "Genau eine Person hier lügt.",
+    "Exactly one person here is lying."
+   ],
+   "zahl": [
+    "Genau {n} von uns lügen.",
+    "Exactly {n} of us are lying."
+   ],
+   "entweder": [
+    "Von {A} und {B} lügt genau eine Person.",
+    "Exactly one of {A} and {B} is lying."
+   ],
+   "beide": [
+    "{A} und {B} sind beide ehrlich.",
+    "{A} and {B} are both honest."
+   ],
+   "keiner": [
+    "Weder {A} noch {B} ist zu trauen.",
+    "Neither {A} nor {B} can be trusted."
+   ]
+  },
+  "tischordnung": {
+   "titel": [
+    [
+     "Bitte Platz nehmen",
+     "Please take your seats"
+    ],
+    [
+     "Neben wem denn?",
+     "Next to whom?"
+    ],
+    [
+     "Alle an einen Tisch",
+     "Everyone round one table"
+    ]
+   ],
+   "auftrag": [
+    "Setz alle so, dass jeder Wunsch stimmt.",
+    "Seat everyone so that every wish fits."
+   ],
+   "ende": [
+    [
+     "Alle sitzen. Dann steht Hugo noch einmal auf, weil er die Servietten vergessen hat.",
+     "Everyone is seated. Then Hugo gets up again because he forgot the napkins."
+    ],
+    [
+     "Es wird gegessen, gelacht und einmal gestritten, aber nur über den Nachtisch.",
+     "There is eating, laughter and one argument, but only about pudding."
+    ],
+    [
+     "Niemand sitzt falsch. Das gibt es auf keiner Hochzeit.",
+     "Nobody sits in the wrong place. No wedding has ever managed that."
+    ]
+   ],
+   "hilfen": [],
+   "neben": [
+    "{A} möchte neben {B} sitzen.",
+    "{A} would like to sit next to {B}."
+   ],
+   "nicht": [
+    "{A} und {B} bitte nicht nebeneinander.",
+    "{A} and {B} not side by side, please."
+   ],
+   "gegenueber": [
+    "{A} möchte {B} gegenübersitzen.",
+    "{A} would like to sit opposite {B}."
+   ],
+   "zwischen": [
+    "{A} sitzt zwischen {B} und {C}.",
+    "{A} sits between {B} and {C}."
+   ],
+   "bei": [
+    "{A} möchte {wo} sitzen.",
+    "{A} would like to sit {wo}."
+   ],
+   "nichtbei": [
+    "{A} will auf keinen Fall {wo} sitzen.",
+    "{A} will not sit {wo} on any account."
+   ],
+   "marken": [
+    [
+     "tuer",
+     [
+      "Tür",
+      "Door"
+     ],
+     [
+      "an der Tür",
+      "by the door"
+     ]
+    ],
+    [
+     "ofen",
+     [
+      "Ofen",
+      "Stove"
+     ],
+     [
+      "am Ofen",
+      "by the stove"
+     ]
+    ],
+    [
+     "fenster",
+     [
+      "Fenster",
+      "Window"
+     ],
+     [
+      "am Fenster",
+      "by the window"
+     ]
+    ],
+    [
+     "radio",
+     [
+      "Radio",
+      "Radio"
+     ],
+     [
+      "am Radio",
+      "by the radio"
+     ]
+    ]
+   ]
+  },
+  "klopfen": {
+   "titel": [
+    [
+     "Es klopft",
+     "A knock"
+    ],
+    [
+     "Hinter der Mauer",
+     "Behind the wall"
+    ],
+    [
+     "Zwei lang, drei kurz",
+     "Count along"
+    ]
+   ],
+   "auftrag": [
+    "Zähl mit, lies das Wort und klopf zurück.",
+    "Count, read the word and knock back."
+   ],
+   "ende": [
+    [
+     "Dann ist es still. Nur einmal klopft es noch, ganz sacht. Das heißt danke.",
+     "Then it is quiet. Just one more knock, very gently. That means thank you."
+    ],
+    [
+     "Man muss sich nicht sehen, um sich zu verstehen.",
+     "You do not have to see each other to understand each other."
+    ],
+    [
+     "Drüben lacht jemand. Durch einen halben Meter Mauer klingt das wie ein Husten.",
+     "Someone laughs over there. Through half a metre of wall it sounds like a cough."
+    ]
+   ],
+   "hilfen": [],
+   "gespraeche": [
+    [
+     [
+      [
+       "HUNGER",
+       "HUNGRY"
+      ],
+      [
+       "Drüben knurrt etwas. Es ist kein Hund.",
+       "Something growls over there. It is not a dog."
+      ]
+     ],
+     [
+      [
+       [
+        "BROT",
+        "BREAD"
+       ],
+       [
+        "Durch den Spalt unter der Tür passt genau eine Scheibe.",
+        "Exactly one slice fits through the gap under the door."
+       ]
+      ],
+      [
+       [
+        "SEIFE",
+        "SOAP"
+       ],
+       [
+        "Lange kommt nichts. Dann sehr langsam: nein.",
+        "Nothing comes for a long time. Then, very slowly: no."
+       ]
+      ],
+      [
+       [
+        "SAND",
+        "SAND"
+       ],
+       [
+        "Das hilft nur Hühnern.",
+        "That only helps hens."
+       ]
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       "KALT",
+       "COLD"
+      ],
+      [
+       "Es zieht durch alle Ritzen, auch durch die Buchstaben.",
+       "There is a draught through every crack, even through the letters."
+      ]
+     ],
+     [
+      [
+       [
+        "DECKE",
+        "BLANKET"
+       ],
+       [
+        "Du schiebst sie Stück für Stück hinüber.",
+        "You push it across bit by bit."
+       ]
+      ],
+      [
+       [
+        "EIS",
+        "ICE"
+       ],
+       [
+        "Drüben klopft es einmal, sehr beleidigt.",
+        "One knock comes back, deeply offended."
+       ]
+      ],
+      [
+       [
+        "FENSTER",
+        "WINDOW"
+       ],
+       [
+        "Noch weiter auf? Lieber nicht.",
+        "Open it even wider? Better not."
+       ]
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       "DUNKEL",
+       "DARK"
+      ],
+      [
+       "Man sieht drüben also die Hand vor Augen nicht. Zum Klopfen reicht es.",
+       "So they cannot see a hand in front of their face. It is enough for knocking."
+      ]
+     ],
+     [
+      [
+       [
+        "KERZE",
+        "CANDLE"
+       ],
+       [
+        "Kurz darauf schimmert es gelb durch die Fuge.",
+        "Soon a yellow glow shows through the joint."
+       ]
+      ],
+      [
+       [
+        "VORHANG",
+        "CURTAIN"
+       ],
+       [
+        "Das macht es nicht besser.",
+        "That does not make it better."
+       ]
+      ],
+      [
+       [
+        "KISSEN",
+        "PILLOW"
+       ],
+       [
+        "Für später vielleicht.",
+        "For later, perhaps."
+       ]
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       "REGEN",
+       "RAIN"
+      ],
+      [
+       "Jetzt hörst du es auch. Es tropft im Takt.",
+       "Now you hear it too. It drips in time."
+      ]
+     ],
+     [
+      [
+       [
+        "SCHIRM",
+        "UMBRELLA"
+       ],
+       [
+        "Er klemmt im Spalt, aber er kommt durch.",
+        "It gets stuck in the gap, but it makes it through."
+       ]
+      ],
+      [
+       [
+        "SCHWAMM",
+        "SPONGE"
+       ],
+       [
+        "Der wäre in einer Minute voll.",
+        "It would be full in a minute."
+       ]
+      ],
+      [
+       [
+        "BESEN",
+        "BROOM"
+       ],
+       [
+        "Gegen Regen? Drüben wird überlegt, ob das ein Witz war.",
+        "Against rain? Over there they wonder whether that was a joke."
+       ]
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       "MUEDE",
+       "TIRED"
+      ],
+      [
+       "Die Schläge werden immer langsamer.",
+       "The knocks get slower and slower."
+      ]
+     ],
+     [
+      [
+       [
+        "BETT",
+        "BED"
+       ],
+       [
+        "Ein zufriedenes Klopfen, dann ein Gähnen.",
+        "A contented knock, then a yawn."
+       ]
+      ],
+      [
+       [
+        "TROMPETE",
+        "TRUMPET"
+       ],
+       [
+        "Bitte nicht.",
+        "Please do not."
+       ]
+      ],
+      [
+       [
+        "TREPPE",
+        "STAIRS"
+       ],
+       [
+        "Vier Stockwerke? Heute nicht mehr.",
+        "Four floors? Not today."
+       ]
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       "VERLAUFEN",
+       "LOST"
+      ],
+      [
+       "Es klingt, als käme es jedes Mal aus einer anderen Ecke.",
+       "It sounds as if it came from a different corner each time."
+      ]
+     ],
+     [
+      [
+       [
+        "KARTE",
+        "MAP"
+       ],
+       [
+        "Du beschreibst den Weg. Links, links, dann der Nase nach.",
+        "You describe the way. Left, left, then follow your nose."
+       ]
+      ],
+      [
+       [
+        "KUCHEN",
+        "CAKE"
+       ],
+       [
+        "Tröstet, hilft aber nicht beim Abbiegen.",
+        "It comforts, but it does not help with turnings."
+       ]
+      ],
+      [
+       [
+        "SPIEGEL",
+        "MIRROR"
+       ],
+       [
+        "Dann hätten sich dort drüben schon zwei verlaufen.",
+        "Then two would be lost over there."
+       ]
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       "MAUS",
+       "MOUSE"
+      ],
+      [
+       "Und dahinter ein sehr kleiner Schreck.",
+       "And behind it a very small fright."
+      ]
+     ],
+     [
+      [
+       [
+        "KAESE",
+        "CHEESE"
+       ],
+       [
+        "Damit ist sie abgelenkt und alle sind zufrieden.",
+        "That distracts it, and everyone is happy."
+       ]
+      ],
+      [
+       [
+        "KATZE",
+        "CAT"
+       ],
+       [
+        "Dann hätten sie zwei Gäste und keinen Schlaf.",
+        "Then they would have two guests and no sleep."
+       ]
+      ],
+      [
+       [
+        "KLAVIER",
+        "PIANO"
+       ],
+       [
+        "Die Maus kann nur Flöte.",
+        "The mouse only plays the flute."
+       ]
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       "FEST",
+       "PARTY"
+      ],
+      [
+       "Heute? Dir hat wieder keiner etwas gesagt.",
+       "Today? Nobody told you anything, as usual."
+      ]
+     ],
+     [
+      [
+       [
+        "KUCHEN",
+        "CAKE"
+       ],
+       [
+        "Drüben klatscht jemand. Es klingt, als würden alle Zeichen auf einmal kommen.",
+        "Someone claps over there. It sounds like all the signals at once."
+       ]
+      ],
+      [
+       [
+        "BESEN",
+        "BROOM"
+       ],
+       [
+        "Der kommt erst morgen dran.",
+        "That one is for tomorrow."
+       ]
+      ],
+      [
+       [
+        "REGEN",
+        "RAIN"
+       ],
+       [
+        "Der war nicht eingeladen.",
+        "It was not invited."
+       ]
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       "WER",
+       "WHO"
+      ],
+      [
+       "Eine gute Frage. Die beste, wenn man eine Wand vor sich hat.",
+       "A good question. The best one, with a wall in front of you."
+      ]
+     ],
+     [
+      [
+       [
+        "ICH",
+        "ME"
+       ],
+       [
+        "Das genügt. Drüben atmet jemand auf.",
+        "That is enough. Someone breathes out over there."
+       ]
+      ],
+      [
+       [
+        "NIEMAND",
+        "NOBODY"
+       ],
+       [
+        "Dafür klopft niemand aber sehr ordentlich.",
+        "For a nobody, they knock very neatly."
+       ]
+      ],
+      [
+       [
+        "WIND",
+        "WIND"
+       ],
+       [
+        "Der Wind kann nicht buchstabieren.",
+        "The wind cannot spell."
+       ]
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       "DURST",
+       "THIRSTY"
+      ],
+      [
+       "Trocken genug klingt es.",
+       "It sounds dry enough."
+      ]
+     ],
+     [
+      [
+       [
+        "TEE",
+        "TEA"
+       ],
+       [
+        "Durch das Schlüsselloch, mit einem Strohhalm. Es geht.",
+        "Through the keyhole, with a straw. It works."
+       ]
+      ],
+      [
+       [
+        "SALZ",
+        "SALT"
+       ],
+       [
+        "Das wäre gemein.",
+        "That would be mean."
+       ]
+      ],
+      [
+       [
+        "SOCKEN",
+        "SOCKS"
+       ],
+       [
+        "Warm, aber am Thema vorbei.",
+        "Warm, but beside the point."
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  "sterne": {
+   "titel": [
+    [
+     "Auf dem Rücken liegen",
+     "Lying on your back"
+    ],
+    [
+     "Klare Nacht",
+     "A clear night"
+    ],
+    [
+     "Wo steht was?",
+     "What is where?"
+    ]
+   ],
+   "auftrag": [
+    "Zieh die Linien von Stern zu Stern.",
+    "Draw the lines from star to star."
+   ],
+   "ende": [
+    [
+     "Eine Sternschnuppe fällt genau dorthin, wo du gerade nicht hinsiehst.",
+     "A shooting star falls exactly where you are not looking."
+    ],
+    [
+     "Man kann den Himmel nicht behalten. Aber man kann ihn wiedererkennen.",
+     "You cannot keep the sky. But you can recognise it."
+    ],
+    [
+     "Der Nacken tut weh, und es war jede Minute wert.",
+     "Your neck hurts, and it was worth every minute."
+    ]
+   ],
+   "hilfen": [
+    [
+     "Fang mit den hellsten Sternen an. Das Bild auf dem Blatt ist gedreht, aber die Abstände stimmen.",
+     "Start with the brightest stars. The picture on the sheet is turned, but the distances are right."
+    ]
+   ],
+   "bilder": {
+    "wagen": [
+     [
+      "Der Große Wagen",
+      "The Big Dipper"
+     ],
+     [
+      "Vier Räder und eine Deichsel. Er fährt seit Ewigkeiten und kommt nie an.",
+      "Four wheels and a shaft. It has been driving for ages and never arrives."
+     ]
+    ],
+    "kassiopeia": [
+     [
+      "Kassiopeia",
+      "Cassiopeia"
+     ],
+     [
+      "Eine Königin, geschrieben mit fünf Sternen. Von hier sieht sie aus wie ein W.",
+      "A queen written in five stars. From here she looks like a W."
+     ]
+    ],
+    "schwan": [
+     [
+      "Der Schwan",
+      "The Swan"
+     ],
+     [
+      "Er fliegt die Milchstraße entlang und lässt sich Zeit.",
+      "It flies along the Milky Way and takes its time."
+     ]
+    ],
+    "leier": [
+     [
+      "Die Leier",
+      "The Lyre"
+     ],
+     [
+      "Klein, aber mit einem der hellsten Sterne des Sommers.",
+      "Small, but with one of the brightest stars of summer."
+     ]
+    ],
+    "kepheus": [
+     [
+      "Kepheus",
+      "Cepheus"
+     ],
+     [
+      "Er sieht aus wie ein Haus, das ein Kind gezeichnet hat.",
+      "It looks like a house drawn by a child."
+     ]
+    ],
+    "kleiner_wagen": [
+     [
+      "Der Kleine Wagen",
+      "The Little Dipper"
+     ],
+     [
+      "Der kleine Bruder. Am Ende seiner Deichsel hängt der Polarstern.",
+      "The little brother. The Pole Star hangs from the end of its shaft."
+     ]
+    ]
+   },
+   "pol": [
+    [
+     "Der Polarstern",
+     "The Pole Star"
+    ],
+    [
+     "Alle anderen drehen sich um ihn. Er bleibt und tut so, als wäre das nichts.",
+     "All the others turn around it. It stays put and acts as if that were nothing."
+    ]
+   ],
+   "richtungen": {
+    "nord": [
+     "Norden",
+     "North"
+    ],
+    "ost": [
+     "Osten",
+     "East"
+    ],
+    "sued": [
+     "Süden",
+     "South"
+    ],
+    "west": [
+     "Westen",
+     "West"
+    ]
+   },
+   "richtung": [
+    "Gefunden. Jetzt könntest du nach Hause laufen, wenn du wolltest.",
+    "Found it. Now you could walk home if you wanted to."
+   ],
+   "warum": [
+    "Unter dem Polarstern liegt Norden. Von unten gesehen ist Osten links davon und Westen rechts.",
+    "North lies below the Pole Star. Seen from below, east is to its left and west to its right."
+   ]
+  },
+  "schritte": {
+   "titel": [
+    [
+     "Da geht doch jemand",
+     "Someone is walking"
+    ],
+    [
+     "Nachts im Haus",
+     "The house at night"
+    ],
+    [
+     "Mit offenen Ohren",
+     "With open ears"
+    ]
+   ],
+   "auftrag": [
+    "Hör zu und zeichne den Weg ein.",
+    "Listen and trace the way."
+   ],
+   "ende": [
+    [
+     "Es war nur Didi, der nach dem Hund gesehen hat. Der Hund hat geschlafen.",
+     "It was only Didi, looking in on the dog. The dog was asleep."
+    ],
+    [
+     "Eine Tür, ein Lichtstreifen, dann Ruhe. Jemand hatte Hunger.",
+     "A door, a strip of light, then silence. Someone was hungry."
+    ],
+    [
+     "Jetzt kennst du das Haus auch im Dunkeln. Es kennt dich auch.",
+     "Now you know the house in the dark, too. It knows you as well."
+    ]
+   ],
+   "hilfen": [
+    [
+     "Achte auf den Boden. Teppich schluckt fast alles, Stein nichts.",
+     "Mind the floor. Carpet swallows almost everything, stone nothing."
+    ]
+   ],
+   "haeuser": [
+    {
+     "raeume": [
+      [
+       "zimmer",
+       [
+        "Dein Zimmer",
+        "Your room"
+       ],
+       "teppich",
+       0,
+       0,
+       6,
+       5
+      ],
+      [
+       "flur",
+       [
+        "Flur",
+        "Hall"
+       ],
+       "holz",
+       0,
+       5,
+       16,
+       3
+      ],
+      [
+       "bad",
+       [
+        "Bad",
+        "Bathroom"
+       ],
+       "stein",
+       6,
+       0,
+       4,
+       5
+      ],
+      [
+       "kueche",
+       [
+        "Küche",
+        "Kitchen"
+       ],
+       "stein",
+       10,
+       0,
+       6,
+       5
+      ],
+      [
+       "stube",
+       [
+        "Stube",
+        "Parlour"
+       ],
+       "teppich",
+       0,
+       8,
+       8,
+       6
+      ],
+      [
+       "hof",
+       [
+        "Hof",
+        "Yard"
+       ],
+       "kies",
+       16,
+       0,
+       6,
+       8
+      ],
+      [
+       "garten",
+       [
+        "Garten",
+        "Garden"
+       ],
+       "gras",
+       8,
+       8,
+       14,
+       6
+      ]
+     ],
+     "tueren": [
+      [
+       "zimmer",
+       "flur",
+       "tuer"
+      ],
+      [
+       "bad",
+       "flur",
+       "tuer"
+      ],
+      [
+       "kueche",
+       "flur",
+       "vorhang"
+      ],
+      [
+       "kueche",
+       "hof",
+       "tuer"
+      ],
+      [
+       "stube",
+       "flur",
+       "offen"
+      ],
+      [
+       "stube",
+       "garten",
+       "glas"
+      ],
+      [
+       "hof",
+       "garten",
+       "gitter"
+      ]
+     ],
+     "hoerer": "zimmer"
+    },
+    {
+     "raeume": [
+      [
+       "koje",
+       [
+        "Dachkammer",
+        "Garret"
+       ],
+       "holz",
+       8,
+       0,
+       6,
+       5
+      ],
+      [
+       "laden",
+       [
+        "Laden",
+        "Shop"
+       ],
+       "holz",
+       0,
+       5,
+       8,
+       7
+      ],
+      [
+       "lager",
+       [
+        "Lager",
+        "Storeroom"
+       ],
+       "stein",
+       0,
+       0,
+       8,
+       5
+      ],
+      [
+       "gang",
+       [
+        "Gang",
+        "Corridor"
+       ],
+       "teppich",
+       8,
+       5,
+       6,
+       3
+      ],
+      [
+       "stube",
+       [
+        "Nähstube",
+        "Sewing room"
+       ],
+       "teppich",
+       14,
+       0,
+       7,
+       8
+      ],
+      [
+       "strasse",
+       [
+        "Straße",
+        "Street"
+       ],
+       "stein",
+       0,
+       12,
+       14,
+       4
+      ],
+      [
+       "garten",
+       [
+        "Kiesweg",
+        "Gravel path"
+       ],
+       "kies",
+       14,
+       8,
+       7,
+       8
+      ],
+      [
+       "waschhaus",
+       [
+        "Waschhaus",
+        "Wash house"
+       ],
+       "sand",
+       8,
+       8,
+       6,
+       4
+      ]
+     ],
+     "tueren": [
+      [
+       "koje",
+       "gang",
+       "schwelle"
+      ],
+      [
+       "lager",
+       "laden",
+       "vorhang"
+      ],
+      [
+       "laden",
+       "gang",
+       "tuer"
+      ],
+      [
+       "gang",
+       "stube",
+       "offen"
+      ],
+      [
+       "laden",
+       "strasse",
+       "glas"
+      ],
+      [
+       "strasse",
+       "garten",
+       "gitter"
+      ],
+      [
+       "stube",
+       "garten",
+       "tuer"
+      ],
+      [
+       "gang",
+       "waschhaus",
+       "tuer"
+      ],
+      [
+       "waschhaus",
+       "garten",
+       "gitter"
+      ]
+     ],
+     "hoerer": "koje"
+    },
+    {
+     "raeume": [
+      [
+       "kabine",
+       [
+        "Gastzimmer",
+        "Guest room"
+       ],
+       "teppich",
+       0,
+       0,
+       5,
+       5
+      ],
+      [
+       "saal",
+       [
+        "Saal",
+        "Ballroom"
+       ],
+       "holz",
+       5,
+       0,
+       9,
+       7
+      ],
+      [
+       "buehne",
+       [
+        "Bühne",
+        "Stage"
+       ],
+       "holz",
+       14,
+       0,
+       5,
+       7
+      ],
+      [
+       "keller",
+       [
+        "Vorraum",
+        "Lobby"
+       ],
+       "stein",
+       0,
+       5,
+       5,
+       7
+      ],
+      [
+       "terrasse",
+       [
+        "Terrasse",
+        "Terrace"
+       ],
+       "stein",
+       5,
+       7,
+       9,
+       5
+      ],
+      [
+       "park",
+       [
+        "Park",
+        "Park"
+       ],
+       "schnee",
+       14,
+       7,
+       7,
+       8
+      ],
+      [
+       "allee",
+       [
+        "Allee",
+        "Avenue"
+       ],
+       "kies",
+       0,
+       12,
+       14,
+       3
+      ]
+     ],
+     "tueren": [
+      [
+       "kabine",
+       "saal",
+       "tuer"
+      ],
+      [
+       "kabine",
+       "keller",
+       "vorhang"
+      ],
+      [
+       "saal",
+       "buehne",
+       "vorhang"
+      ],
+      [
+       "saal",
+       "terrasse",
+       "glas"
+      ],
+      [
+       "keller",
+       "terrasse",
+       "tuer"
+      ],
+      [
+       "terrasse",
+       "park",
+       "offen"
+      ],
+      [
+       "buehne",
+       "park",
+       "tuer"
+      ],
+      [
+       "keller",
+       "allee",
+       "tuer"
+      ],
+      [
+       "allee",
+       "park",
+       "gitter"
+      ]
+     ],
+     "hoerer": "kabine"
+    }
+   ]
+  },
+  "abdruck": {
+   "titel": [
+    [
+     "Wessen Finger war das?",
+     "Whose finger was that?"
+    ],
+    [
+     "Da hat jemand hingefasst",
+     "Somebody touched this"
+    ],
+    [
+     "Bitte nicht abwischen",
+     "Please do not wipe"
+    ]
+   ],
+   "auftrag": [
+    "Sichere die Abdrücke und vergleiche sie.",
+    "Lift the prints and compare them."
+   ],
+   "frage": [
+    "Zu wem gehört dieser Abdruck?",
+    "Whose print is this?"
+   ],
+   "ende": [
+    [
+     "Rillen lügen nicht. Sie erzählen nur nicht, warum jemand da war.",
+     "Ridges do not lie. They just do not say why someone was there."
+    ],
+    [
+     "Alle Abdrücke sind zugeordnet. Jetzt darf Alwine endlich putzen.",
+     "All prints are matched. Now Alwine may finally clean."
+    ],
+    [
+     "Deine eigenen sind auch dabei. Das passiert den Besten.",
+     "Your own are among them, too. It happens to the best."
+    ]
+   ],
+   "hilfen": [],
+   "finger": [
+    [
+     "Daumen",
+     "Thumb"
+    ],
+    [
+     "Zeigefinger",
+     "Index finger"
+    ],
+    [
+     "Mittelfinger",
+     "Middle finger"
+    ],
+    [
+     "Kleiner Finger",
+     "Little finger"
+    ]
+   ],
+   "passt": [
+    "{A}, ganz ohne Zweifel.",
+    "{A}, without any doubt."
+   ],
+   "fremd": [
+    "Diese Rillen stehen in keiner Kartei. Jemand war hier, den niemand kennt.",
+    "These ridges are in no file. Someone was here whom nobody knows."
+   ],
+   "dinge": [
+    "trinkglas",
+    "tuerklinke",
+    "telefon",
+    "fenster",
+    "kassette",
+    "flasche"
+   ]
+  },
+  "brief": {
+   "titel": [
+    [
+     "Aus dem Papierkorb",
+     "From the waste basket"
+    ],
+    [
+     "Wieder ganz",
+     "Whole again"
+    ],
+    [
+     "Wütend zerrissen",
+     "Torn in anger"
+    ]
+   ],
+   "auftrag": [
+    "Leg die Stücke wieder zusammen.",
+    "Put the pieces back together."
+   ],
+   "ende": [
+    [
+     "Manche Zettel zerreißt man, damit sie jemand wieder zusammensetzt.",
+     "Some notes are torn so that someone will piece them together."
+    ],
+    [
+     "Ein Stück Klebeband, und niemand sieht mehr, wie wütend es war.",
+     "A bit of tape, and nobody can see how angry it was."
+    ],
+    [
+     "Es fehlt nichts. Nur die Unterschrift ist ein wenig schief geworden.",
+     "Nothing is missing. Only the signature ended up a little crooked."
+    ]
+   ],
+   "hilfen": [],
+   "text": [
+    [
+     "Liebe Elfi,\nder Pullover passt.\nEr hat drei Ärmel,\naber zwei davon passen.\nIch trage ihn gern.\nDein Balduin",
+     "Dear Elfi,\nthe jumper fits.\nIt has three sleeves,\nbut two of them fit.\nI like wearing it.\nYours, Balduin"
+    ],
+    [
+     "An alle im Haus:\nWer singt nachts\nauf der Treppe?\nBitte lauter.\nMan versteht\nden Text nicht.",
+     "To everyone here:\nWho sings at night\non the stairs?\nLouder, please.\nWe cannot make out\nthe words."
+    ],
+    [
+     "Einkaufen:\nMehl, Zucker, Eier,\nein neuer Schirm,\nnoch ein Schirm,\nund diesmal\nbeide mitnehmen.",
+     "Shopping:\nflour, sugar, eggs,\na new umbrella,\nanother umbrella,\nand this time\nbring both home."
+    ],
+    [
+     "Lieber Hugo,\ndu bist wieder\nim Wartezimmer\neingeschlafen.\nDer Zahnarzt sagt,\nes war ihm recht.",
+     "Dear Hugo,\nyou fell asleep\nin the waiting room\nagain.\nThe dentist says\nhe did not mind."
+    ],
+    [
+     "Apfelkuchen:\nÄpfel schälen,\nTeig kneten,\nNachbarn fernhalten,\nbacken,\nNachbarn einladen.",
+     "Apple pie:\npeel the apples,\nknead the dough,\nkeep neighbours out,\nbake,\ninvite neighbours."
+    ],
+    [
+     "Gundula,\ndie Leiter steht\nnoch am Dach.\nDu standest\ngestern auch noch da.\nGeht es dir gut?",
+     "Gundula,\nthe ladder is still\nagainst the roof.\nSo were you\nyesterday.\nAre you all right?"
+    ],
+    [
+     "Quittung über\neinen Schlüssel,\nder nirgends passt.\nWert: hoch.\nNutzen: keiner.\nFridolin",
+     "Receipt for\none key\nthat fits nowhere.\nValue: high.\nUse: none.\nFridolin"
+    ],
+    [
+     "Gesucht:\nein Hund, braun,\nhört auf nichts.\nGefunden:\nein Hund, braun.\nEr sucht Didi.",
+     "Lost:\none dog, brown,\nanswers to nothing.\nFound:\none dog, brown.\nHe is looking for Didi."
+    ],
+    [
+     "Carlotta,\ndas hohe C\nhat unser Fenster\nnicht überlebt.\nEs war trotzdem\nsehr schön.",
+     "Carlotta,\nour window\ndid not survive\nthe high C.\nIt was lovely\nall the same."
+    ],
+    [
+     "Merkzettel:\nSchlüssel links,\nBrille oben,\nTee kalt,\nZettel suchen,\nauf dem das steht.",
+     "Reminder:\nkeys on the left,\nglasses on top,\ntea cold,\nfind the note\nthat says so."
+    ]
+   ]
+  },
+  "nahaufnahme": {
+   "titel": [
+    [
+     "Alles durcheinander",
+     "All in a muddle"
+    ],
+    [
+     "Die Kramschublade",
+     "The junk drawer"
+    ],
+    [
+     "Fundsachen",
+     "Lost property"
+    ]
+   ],
+   "ende": [
+    [
+     "Alles gefunden. Die Schublade sieht jetzt schlimmer aus als vorher.",
+     "Everything found. The drawer looks worse than before."
+    ],
+    [
+     "Du machst die Lade zu. Sie geht nicht mehr zu. So war es schon immer.",
+     "You close the drawer. It no longer closes. It has always been that way."
+    ],
+    [
+     "Ordnung ist, wenn man weiß, in welchem Durcheinander etwas liegt.",
+     "Order means knowing which muddle a thing is in."
+    ]
+   ],
+   "hilfen": [],
+   "daneben": [
+    [
+     "Hübsch, aber das gehört in eine andere Schublade.",
+     "Pretty, but that belongs in another drawer."
+    ],
+    [
+     "Das ist es nicht. Du legst es zurück, ein bisschen ordentlicher.",
+     "That is not it. You put it back a little more tidily."
+    ],
+    [
+     "Wer das vermisst, sucht wahrscheinlich seit Jahren.",
+     "Whoever misses this has probably been looking for years."
+    ],
+    [
+     "Nein. Aber jetzt weißt du, wo es ist.",
+     "No. But now you know where it is."
+    ],
+    [
+     "Dafür ist heute niemand zuständig.",
+     "Nobody is in charge of that today."
+    ]
+   ],
+   "laden": [
+    [
+     "naehen",
+     [
+      "Such alles, was in den Nähkorb gehört.",
+      "Find everything for the sewing basket."
+     ],
+     [
+      [
+       "garnrolle",
+       [
+        "Garnrolle",
+        "Reel of thread"
+       ],
+       [
+        "Halb leer. Oder halb voll, sagt Elfi.",
+        "Half empty. Or half full, says Elfi."
+       ]
+      ],
+      [
+       "fingerhut",
+       [
+        "Fingerhut",
+        "Thimble"
+       ],
+       [
+        "Passt nur auf den Daumen, und nur auf Elfis.",
+        "It fits only the thumb, and only Elfi’s."
+       ]
+      ],
+      [
+       "nadel",
+       [
+        "Nadel",
+        "Needle"
+       ],
+       [
+        "Gefunden mit den Augen. Das ist die bessere Art.",
+        "Found with the eyes. That is the better way."
+       ]
+      ],
+      [
+       "knopf",
+       [
+        "Knopf",
+        "Button"
+       ],
+       [
+        "Vier Löcher, kein Mantel.",
+        "Four holes, no coat."
+       ]
+      ],
+      [
+       "stofffetzen",
+       [
+        "Stoffrest",
+        "Scrap of cloth"
+       ],
+       [
+        "Aus dem wird noch etwas. Ein sehr kleiner Vorhang.",
+        "It will become something yet. A very small curtain."
+       ]
+      ],
+      [
+       "quaste",
+       [
+        "Quaste",
+        "Tassel"
+       ],
+       [
+        "Das Kissen dazu ist vor Jahren ausgewandert.",
+        "The cushion it belonged to emigrated years ago."
+       ]
+      ]
+     ]
+    ],
+    [
+     "garten",
+     [
+      "Such alles, was in den Garten gehört.",
+      "Find everything that belongs in the garden."
+     ],
+     [
+      [
+       "gartenzwerg",
+       [
+        "Gartenzwerg",
+        "Garden gnome"
+       ],
+       [
+        "Er sieht dich an, als hättest du ihn geweckt.",
+        "He looks at you as if you had woken him."
+       ]
+      ],
+      [
+       "spaten",
+       [
+        "Spaten",
+        "Spade"
+       ],
+       [
+        "Noch Erde daran. Gegraben wurde nach Kartoffeln.",
+        "Still earth on it. Somebody dug for potatoes."
+       ]
+      ],
+      [
+       "giesskanne",
+       [
+        "Gießkanne",
+        "Watering can"
+       ],
+       [
+        "Leer. Die Blumen haben das auch schon bemerkt.",
+        "Empty. The flowers have noticed, too."
+       ]
+      ],
+      [
+       "blumentopf",
+       [
+        "Blumentopf",
+        "Flowerpot"
+       ],
+       [
+        "Darin wohnt nichts, aber es wäre Platz.",
+        "Nobody lives in it, but there is room."
+       ]
+      ],
+      [
+       "pflanzschild",
+       [
+        "Pflanzschild",
+        "Plant label"
+       ],
+       [
+        "„Tomaten?“ steht darauf. Mit Fragezeichen.",
+        "It says “Tomatoes?” With a question mark."
+       ]
+      ],
+      [
+       "tomate",
+       [
+        "Tomate",
+        "Tomato"
+       ],
+       [
+        "Reif. Man sollte sich beeilen.",
+        "Ripe. Better hurry."
+       ]
+      ]
+     ]
+    ],
+    [
+     "kueche",
+     [
+      "Such alles, was in die Küche gehört.",
+      "Find everything that belongs in the kitchen."
+     ],
+     [
+      [
+       "loeffel",
+       [
+        "Löffel",
+        "Spoon"
+       ],
+       [
+        "Er hat schon viele Suppen gesehen.",
+        "It has seen many soups."
+       ]
+      ],
+      [
+       "topfdeckel",
+       [
+        "Topfdeckel",
+        "Pan lid"
+       ],
+       [
+        "Der Topf dazu sucht ihn seit dem Umzug.",
+        "The pan has been looking for it since the move."
+       ]
+      ],
+      [
+       "zimtstange",
+       [
+        "Zimtstange",
+        "Cinnamon stick"
+       ],
+       [
+        "Es riecht sofort nach Dezember.",
+        "It smells of December at once."
+       ]
+      ],
+      [
+       "einmachglas",
+       [
+        "Einmachglas",
+        "Preserving jar"
+       ],
+       [
+        "Birnen. Oder etwas, das sich für Birnen hält.",
+        "Pears. Or something that thinks it is pears."
+       ]
+      ],
+      [
+       "teller",
+       [
+        "Teller",
+        "Plate"
+       ],
+       [
+        "Ohne Sprung. In dieser Schublade ist das selten.",
+        "Not a crack in it. That is rare in this drawer."
+       ]
+      ],
+      [
+       "teedose",
+       [
+        "Teedose",
+        "Tea caddy"
+       ],
+       [
+        "Drin sind Büroklammern. Trotzdem Küche.",
+        "There are paper clips inside. Still kitchen."
+       ]
+      ]
+     ]
+    ],
+    [
+     "schreiben",
+     [
+      "Such alles, womit man Briefe schreibt.",
+      "Find everything you need to write letters."
+     ],
+     [
+      [
+       "fuellfeder",
+       [
+        "Füllfeder",
+        "Fountain pen"
+       ],
+       [
+        "Sie kleckst nur bei wichtigen Briefen.",
+        "It only blots on important letters."
+       ]
+      ],
+      [
+       "tintenfass",
+       [
+        "Tintenfass",
+        "Inkwell"
+       ],
+       [
+        "Blau, und dein Finger jetzt auch.",
+        "Blue, and now so is your finger."
+       ]
+      ],
+      [
+       "kuvert",
+       [
+        "Briefumschlag",
+        "Envelope"
+       ],
+       [
+        "Leer. Der Brief dazu wartet noch auf Mut.",
+        "Empty. The letter is still waiting for courage."
+       ]
+      ],
+      [
+       "siegellack",
+       [
+        "Siegellack",
+        "Sealing wax"
+       ],
+       [
+        "Für Leute, die es feierlich mögen.",
+        "For people who like things solemn."
+       ]
+      ],
+      [
+       "radiergummi",
+       [
+        "Radiergummi",
+        "Rubber"
+       ],
+       [
+        "Rundherum abgerieben. Hier hat jemand lange nachgedacht.",
+        "Worn down all round. Someone did a lot of thinking here."
+       ]
+      ],
+      [
+       "bleistift",
+       [
+        "Bleistift",
+        "Pencil"
+       ],
+       [
+        "Angekaut. Die Rechnung war schwer.",
+        "Chewed. The sum was hard."
+       ]
+      ]
+     ]
+    ],
+    [
+     "buehne",
+     [
+      "Such alles, was auf die Bühne gehört.",
+      "Find everything that belongs on stage."
+     ],
+     [
+      [
+       "maske",
+       [
+        "Maske",
+        "Mask"
+       ],
+       [
+        "Sie lächelt, auch wenn man sie falsch herum hält.",
+        "It smiles even when you hold it upside down."
+       ]
+      ],
+      [
+       "peruecke",
+       [
+        "Perücke",
+        "Wig"
+       ],
+       [
+        "Locken für drei Personen.",
+        "Curls for three people."
+       ]
+      ],
+      [
+       "theaterdolch",
+       [
+        "Theaterdolch",
+        "Stage dagger"
+       ],
+       [
+        "Die Klinge federt zurück. Beruhigend.",
+        "The blade springs back. Reassuring."
+       ]
+      ],
+      [
+       "pailletten",
+       [
+        "Pailletten",
+        "Sequins"
+       ],
+       [
+        "Die findet man noch nach Jahren.",
+        "You will still be finding these years from now."
+       ]
+      ],
+      [
+       "lippenstift",
+       [
+        "Lippenstift",
+        "Lipstick"
+       ],
+       [
+        "Die Farbe heißt „Letzter Vorhang“.",
+        "The shade is called “Final Curtain”."
+       ]
+      ],
+      [
+       "holzkopf",
+       [
+        "Perückenkopf",
+        "Wig stand"
+       ],
+       [
+        "Er hört gut zu und widerspricht nie.",
+        "It listens well and never contradicts."
+       ]
+      ]
+     ]
+    ],
+    [
+     "reise",
+     [
+      "Such alles, was man auf Reisen braucht.",
+      "Find everything you need for a journey."
+     ],
+     [
+      [
+       "fahrkarte",
+       [
+        "Fahrkarte",
+        "Ticket"
+       ],
+       [
+        "Einfache Fahrt. Das Ziel ist verwischt.",
+        "One way. The destination is smudged."
+       ]
+      ],
+      [
+       "kartenrolle",
+       [
+        "Landkarte",
+        "Map"
+       ],
+       [
+        "Falsch zusammengerollt, wie alle Karten der Welt.",
+        "Rolled up wrongly, like every map in the world."
+       ]
+      ],
+      [
+       "anhaenger",
+       [
+        "Kofferanhänger",
+        "Luggage tag"
+       ],
+       [
+        "Adresse: „Ich bin gleich wieder da.“",
+        "Address: “I will be right back.”"
+       ]
+      ],
+      [
+       "kamelbild",
+       [
+        "Ansichtskarte",
+        "Picture postcard"
+       ],
+       [
+        "Ein Kamel. Auf der Rückseite steht: „Es ist nett zu mir.“",
+        "A camel. On the back it says: “He is nice to me.”"
+       ]
+      ],
+      [
+       "filmkamera",
+       [
+        "Kamera",
+        "Camera"
+       ],
+       [
+        "Darin steckt noch ein Film. Niemand weiß, von wem.",
+        "There is still a film inside. Nobody knows whose."
+       ]
+      ],
+      [
+       "armbanduhr",
+       [
+        "Armbanduhr",
+        "Wristwatch"
+       ],
+       [
+        "Sie zeigt die Zeit von anderswo.",
+        "It shows the time somewhere else."
+       ]
+      ]
+     ]
+    ],
+    [
+     "werkstatt",
+     [
+      "Such alles, was in die Werkstatt gehört.",
+      "Find everything that belongs in the workshop."
+     ],
+     [
+      [
+       "schraube",
+       [
+        "Schraube",
+        "Screw"
+       ],
+       [
+        "Die eine, die am Ende immer übrig bleibt.",
+        "The one that is always left over in the end."
+       ]
+      ],
+      [
+       "zahnrad",
+       [
+        "Zahnrad",
+        "Cogwheel"
+       ],
+       [
+        "Balduin hat es gesucht. Die Uhr geht seitdem anders.",
+        "Balduin was looking for it. The clock has been different since."
+       ]
+      ],
+      [
+       "draht",
+       [
+        "Draht",
+        "Wire"
+       ],
+       [
+        "Hält alles zusammen, sogar diese Schublade.",
+        "It holds everything together, even this drawer."
+       ]
+      ],
+      [
+       "gluehbirne",
+       [
+        "Glühbirne",
+        "Light bulb"
+       ],
+       [
+        "Sie klingelt nicht. Also ist sie heil.",
+        "It does not rattle. So it still works."
+       ]
+      ],
+      [
+       "klebeband",
+       [
+        "Klebeband",
+        "Sticky tape"
+       ],
+       [
+        "Den Anfang findet niemand.",
+        "Nobody ever finds the end."
+       ]
+      ],
+      [
+       "sicherung",
+       [
+        "Sicherung",
+        "Fuse"
+       ],
+       [
+        "Für den Tag, an dem alle zugleich bügeln.",
+        "For the day when everyone irons at once."
+       ]
+      ]
+     ]
+    ],
+    [
+     "schmuck",
+     [
+      "Such alles, was ins Schmuckkästchen gehört.",
+      "Find everything for the jewellery box."
+     ],
+     [
+      [
+       "ring",
+       [
+        "Ring",
+        "Ring"
+       ],
+       [
+        "Innen steht: „Bis bald.“",
+        "Inside it says: “See you soon.”"
+       ]
+      ],
+      [
+       "ohrring",
+       [
+        "Ohrring",
+        "Earring"
+       ],
+       [
+        "Der zweite ist sicher auch in einer Schublade. Nur in welcher?",
+        "The second one is surely in a drawer, too. But in which?"
+       ]
+      ],
+      [
+       "perle",
+       [
+        "Perle",
+        "Pearl"
+       ],
+       [
+        "Sie rollt dir fast davon.",
+        "It almost rolls away from you."
+       ]
+      ],
+      [
+       "kette",
+       [
+        "Kette",
+        "Necklace"
+       ],
+       [
+        "Mit einem Knoten, den nur Geduld öffnet.",
+        "With a knot that only patience can undo."
+       ]
+      ],
+      [
+       "siegelring",
+       [
+        "Siegelring",
+        "Signet ring"
+       ],
+       [
+        "Der Buchstabe steht auf dem Kopf. So gehört das.",
+        "The letter is upside down. That is how it should be."
+       ]
+      ],
+      [
+       "krawattennadel",
+       [
+        "Krawattennadel",
+        "Tie pin"
+       ],
+       [
+        "Hugo trägt sie nur im Schlaf.",
+        "Hugo only wears it in his sleep."
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  "blindekuh": {
+   "titel": [
+    [
+     "Blinde Kuh",
+     "Blind man’s buff"
+    ],
+    [
+     "Wer steht da?",
+     "Who is that?"
+    ],
+    [
+     "Augen zu",
+     "Eyes shut"
+    ]
+   ],
+   "auftrag": [
+    "Fang alle und errate, wen du am Ärmel hast.",
+    "Catch everyone and guess whose sleeve you hold."
+   ],
+   "ende": [
+    [
+     "Du nimmst das Tuch ab. Alle stehen ganz woanders, als du dachtest.",
+     "You take off the blindfold. Everyone is standing somewhere else entirely."
+    ],
+    [
+     "Mit offenen Augen wäre es schneller gegangen. Aber nicht halb so lustig.",
+     "It would have been quicker with your eyes open. But not half as much fun."
+    ],
+    [
+     "Hugo ist als Einziger stehen geblieben. Er ist eingenickt.",
+     "Hugo is the only one who stayed put. He has nodded off."
+    ]
+   ],
+   "hilfen": [
+    [
+     "Such dir ein einziges Geräusch aus und geh geradewegs darauf zu.",
+     "Pick one sound and walk straight towards it."
+    ],
+    [
+     "Wer zweimal entwischt ist, bleibt beim dritten Mal stehen.",
+     "Anyone who has slipped away twice stands still the third time."
+    ],
+    [
+     "Denk an die Karteikarte: Wer macht was den ganzen Tag?",
+     "Think of the index card: who does what all day long?"
+    ]
+   ],
+   "gaeste": {
+    "alwine": {
+     "text": [
+      "Rühr, rühr",
+      "Stir, stir"
+     ],
+     "klang": "szene_ruehren",
+     "horchen": [
+      [
+       "Ein Löffel kreist in einer Schüssel. Sogar beim Spielen wird hier gerührt.",
+       "A spoon goes round in a bowl. Somebody is stirring even during a game."
+      ],
+      [
+       "Jemand flüstert: „Noch zehn Minuten, dann muss er raus.“",
+       "Somebody whispers: “Ten more minutes, then it has to come out.”"
+      ]
+     ],
+     "hand": [
+      [
+       "Die Hand ist warm und ein wenig klebrig.",
+       "The hand is warm and slightly sticky."
+      ],
+      [
+       "Zwischen den Fingern rieselt Mehl.",
+       "Flour trickles from between the fingers."
+      ]
+     ],
+     "aermel": [
+      [
+       "Der Ärmel riecht nach Zimt.",
+       "The sleeve smells of cinnamon."
+      ],
+      [
+       "Ein Schürzenband, zweimal herumgebunden.",
+       "An apron string, tied round twice."
+      ]
+     ],
+     "pech": [
+      "„Leider nein. Aber ein Stück Kuchen bekommst du trotzdem.“",
+      "“I’m afraid not. But you still get a slice of cake.”"
+     ],
+     "antwort": [
+      "Erwischt! Halt mal kurz die Schüssel.",
+      "Got me! Hold the bowl a moment."
+     ]
+    },
+    "balduin": {
+     "text": [
+      "Tick, tack",
+      "Tick, tock"
+     ],
+     "klang": "szene_taschenuhren",
+     "horchen": [
+      [
+       "Es tickt. Es tickt sogar an mehreren Stellen, und jede ist sich sicher.",
+       "Something is ticking. In several places, in fact, and each one is certain."
+      ],
+      [
+       "Ein leises Surren, dann schlägt es in einer Westentasche Viertel nach.",
+       "A soft whirr, then a waistcoat pocket strikes quarter past."
+      ]
+     ],
+     "hand": [
+      [
+       "Dünne, ruhige Finger. Sie halten eine winzige Pinzette.",
+       "Thin, steady fingers. They are holding a tiny pair of tweezers."
+      ],
+      [
+       "Die Hand stellt sich im Dunkeln deine Armbanduhr richtig.",
+       "In the dark, the hand sets your watch to the right time."
+      ]
+     ],
+     "aermel": [
+      [
+       "Kein Ärmel. Eine Weste, und in jeder Tasche klopft etwas.",
+       "No sleeve. A waistcoat, and something is tapping in every pocket."
+      ],
+      [
+       "Glatter Hemdstoff, darüber ein Ärmelhalter aus Gummi.",
+       "Smooth shirt cotton with an elastic sleeve holder."
+      ]
+     ],
+     "pech": [
+      "„Falsch. Aber auf die Minute pünktlich falsch.“",
+      "“Wrong. But wrong exactly on time.”"
+     ],
+     "antwort": [
+      "Richtig. Hat es an der Taschenuhr gelegen? Es liegt immer an der Taschenuhr.",
+      "Correct. Was it the pocket watch? It is always the pocket watch."
+     ]
+    },
+    "carlotta": {
+     "text": [
+      "Hm, hm, hm",
+      "Hum, hum"
+     ],
+     "klang": "szene_summt",
+     "horchen": [
+      [
+       "Jemand summt. Leise, aber mit sehr viel Bühne darin.",
+       "Somebody is humming. Quietly, but with a great deal of stage in it."
+      ],
+      [
+       "Ein tiefer Atemzug, wie vor dem ganz hohen Ton.",
+       "A deep breath, as if before the very highest note."
+      ]
+     ],
+     "hand": [
+      [
+       "Die Hand dirigiert. Du gehst automatisch im Takt mit.",
+       "The hand is conducting. You fall into step without meaning to."
+      ],
+      [
+       "Eine Hand mit Schwung. Sie verbeugt sich, falls Hände das können.",
+       "A hand with a flourish. It takes a bow, if hands can do that."
+      ]
+     ],
+     "aermel": [
+      [
+       "Ein sehr langer Schal. Er hört und hört nicht auf.",
+       "A very long scarf. It goes on and on."
+      ],
+      [
+       "Seide, und darunter ein Arm, der gleich weit ausholt.",
+       "Silk, and beneath it an arm about to make a grand gesture."
+      ]
+     ],
+     "pech": [
+      "„Falsch, Schatz. Falsch und eine Terz zu tief.“",
+      "“Wrong, darling. Wrong and a third too low.”"
+     ],
+     "antwort": [
+      "Bravo! Zugabe! Noch einmal von vorn!",
+      "Bravo! Encore! Once more from the top!"
+     ]
+    },
+    "didi": {
+     "text": [
+      "Klirr",
+      "Clink"
+     ],
+     "klang": "szene_hundkette",
+     "horchen": [
+      [
+       "Karabinerhaken klirren. Es klingt nach mehr als einem Hund.",
+       "Snap hooks are clinking. It sounds like more than one dog."
+      ],
+      [
+       "Jemand zischt: „Sitz! Alle! Auch du!“",
+       "Somebody hisses: “Sit! All of you! You too!”"
+      ]
+     ],
+     "hand": [
+      [
+       "Quer über den Handballen laufen Rillen, wie von vielen Leinen.",
+       "Grooves run across the palm, as if from many leads."
+      ],
+      [
+       "Die Hand riecht nach Hundekeksen. Du überlegst kurz, ob du einen willst.",
+       "The hand smells of dog biscuits. You briefly wonder whether you want one."
+      ]
+     ],
+     "aermel": [
+      [
+       "Eine Regenjacke, voller kurzer Haare in sieben Farben.",
+       "A raincoat covered in short hairs of seven colours."
+      ],
+      [
+       "Am Ärmel ist etwas feucht. Das war eine Nase.",
+       "Something on the sleeve is damp. That was a nose."
+      ]
+     ],
+     "pech": [
+      "„Nö! Aber der Dackel mag dich.“",
+      "“Nope! But the dachshund likes you.”"
+     ],
+     "antwort": [
+      "Ja! Und jetzt alle zusammen nach Hause. Zählt mal jemand mit?",
+      "Yes! And now everyone home together. Is anybody counting?"
+     ]
+    },
+    "elfi": {
+     "text": [
+      "Klick, klick",
+      "Click, click"
+     ],
+     "klang": "szene_nadeln",
+     "horchen": [
+      [
+       "Zwei Nadeln klicken aneinander. Kein einziges Mal aus dem Takt.",
+       "Two needles click together. Not once out of rhythm."
+      ],
+      [
+       "Jemand murmelt: „Zwei rechts, zwei links, eine fallen lassen.“",
+       "Somebody mutters: “Knit two, purl two, drop one.”"
+      ]
+     ],
+     "hand": [
+      [
+       "Die Hand ist beschäftigt. Sie lässt dich warten, bis die Reihe fertig ist.",
+       "The hand is busy. It makes you wait until the row is finished."
+      ],
+      [
+       "Um den Zeigefinger ist ein Faden gewickelt. Er führt weit weg.",
+       "A thread is wound round the index finger. It leads a long way off."
+      ]
+     ],
+     "aermel": [
+      [
+       "Weiche Wolle. Der Ärmel ist noch nicht fertig, er hört am Ellenbogen auf.",
+       "Soft wool. The sleeve is unfinished and stops at the elbow."
+      ],
+      [
+       "Ein dickes Zopfmuster, und darin steckt noch eine Nadel.",
+       "A thick cable pattern, and there is still a needle in it."
+      ]
+     ],
+     "pech": [
+      "„Falsch. Jetzt habe ich mich verzählt.“",
+      "“Wrong. Now I have lost count.”"
+     ],
+     "antwort": [
+      "Stimmt. Bleib so stehen, ich messe gleich deine Schultern.",
+      "Right. Stay like that while I measure your shoulders."
+     ]
+    },
+    "fridolin": {
+     "text": [
+      "Klimper",
+      "Jingle"
+     ],
+     "klang": "szene_schluessel",
+     "horchen": [
+      [
+       "Es klimpert bei jedem Schritt, schwer und in vielen Tonlagen.",
+       "Something jingles with every step, heavily and in many keys."
+      ],
+      [
+       "Jemand hält etwas mit beiden Händen fest, damit es nicht klirrt. Es klirrt.",
+       "Somebody is holding something still with both hands. It rattles anyway."
+      ]
+     ],
+     "hand": [
+      [
+       "Die Finger riechen nach Messing.",
+       "The fingers smell of brass."
+      ],
+      [
+       "Etwas Kaltes, Gezacktes liegt in der Hand. Es passt nirgends.",
+       "Something cold and jagged lies in the hand. It fits nowhere."
+      ]
+     ],
+     "aermel": [
+      [
+       "Eine schwere Jacke. Sie hängt auf einer Seite viel tiefer als auf der anderen.",
+       "A heavy jacket. It hangs much lower on one side than the other."
+      ],
+      [
+       "Am Gürtel hängt ein Ring, so groß wie ein Teller.",
+       "From the belt hangs a ring the size of a plate."
+      ]
+     ],
+     "pech": [
+      "„Nein. Nicht einmal der Schlüssel dazu.“",
+      "“No. Not even the key to it.”"
+     ],
+     "antwort": [
+      "Volltreffer. Du hast nicht zufällig ein Schloss übrig?",
+      "Spot on. You wouldn’t have a spare lock, would you?"
+     ]
+    },
+    "gundula": {
+     "text": [
+      "Ratsch",
+      "Ratchet"
+     ],
+     "klang": "szene_schraubenschluessel",
+     "horchen": [
+      [
+       "Metall greift in Metall. Da zieht jemand nebenbei etwas fest.",
+       "Metal grips metal. Somebody is tightening something on the side."
+      ],
+      [
+       "Eine Stimme, ziemlich weit oben: „Hält!“",
+       "A voice from fairly high up: “That’ll hold!”"
+      ]
+     ],
+     "hand": [
+      [
+       "Eine feste, raue Hand. Sie zieht dich fast eine Leiter hinauf.",
+       "A firm, rough hand. It very nearly pulls you up a ladder."
+      ],
+      [
+       "Ein Pflaster am Daumen und Schwielen darunter.",
+       "A plaster on the thumb and calluses beneath."
+      ]
+     ],
+     "aermel": [
+      [
+       "Ein breiter Träger mit Metallschnalle, wie von einer Latzhose.",
+       "A wide strap with a metal buckle, as on a pair of dungarees."
+      ],
+      [
+       "Der Pullover ist hochgeschoben. In der Brusttasche steckt ein Zollstock.",
+       "The jumper is pushed up. A folding rule sticks out of the chest pocket."
+      ]
+     ],
+     "pech": [
+      "„Daneben. Aber fall nicht über die Leiter.“",
+      "“Missed. But don’t trip over the ladder.”"
+     ],
+     "antwort": [
+      "Erkannt! Und wo du gerade hier stehst: Halt das mal.",
+      "You’ve got me! And while you’re standing there, hold this."
+     ]
+    },
+    "hugo": {
+     "text": [
+      "Chrrr",
+      "Zzzz"
+     ],
+     "klang": "szene_schnarchen",
+     "horchen": [
+      [
+       "Es schnarcht. Im Stehen.",
+       "Somebody is snoring. Standing up."
+      ],
+      [
+       "Ein langer Atemzug, eine Pause und dann ein ganz kleines Pfeifen.",
+       "A long breath, a pause, and then a very small whistle."
+      ]
+     ],
+     "hand": [
+      [
+       "Die Hand liegt schwer in deiner und rührt sich nicht.",
+       "The hand lies heavy in yours and does not stir."
+      ],
+      [
+       "Ganz weiche Finger. Sie halten sich an dir fest, als wärst du ein Kissen.",
+       "Very soft fingers. They hold on to you as if you were a pillow."
+      ]
+     ],
+     "aermel": [
+      [
+       "Ein zerknitterter Anzug, auf einer Seite platt gelegen.",
+       "A crumpled suit, slept flat on one side."
+      ],
+      [
+       "Der Kopf sinkt auf deine Schulter. Der Hut rutscht hinterher.",
+       "A head sinks onto your shoulder. The hat slides after it."
+      ]
+     ],
+     "pech": [
+      "„Hm? Nein. Fünf Minuten noch.“",
+      "“Hm? No. Five more minutes.”"
+     ],
+     "antwort": [
+      "Was? Ja. Ich habe nur kurz nachgedacht.",
+      "What? Yes. I was only thinking for a moment."
+     ]
+    }
+   }
+  },
+  "schraffur": {
+   "titel": [
+    [
+     "Das leere Blatt",
+     "The blank page"
+    ],
+    [
+     "Was darüber lag",
+     "What lay on top"
+    ],
+    [
+     "Fest aufgedrückt",
+     "Pressed down hard"
+    ]
+   ],
+   "auftrag": [
+    "Reib den Bleistift flach über das Blatt.",
+    "Rub the pencil flat across the page."
+   ],
+   "ende": [
+    [
+     "Ein Blatt vergisst nichts. Es sagt es nur sehr leise.",
+     "A page forgets nothing. It just says so very quietly."
+    ],
+    [
+     "Oben auf dem Block ist wieder ein leeres Blatt. Bis zum nächsten Brief.",
+     "The top page of the pad is blank again. Until the next letter."
+    ]
+   ],
+   "hilfen": [
+    [
+     "Reib in ruhigen Bahnen, von einem Rand zum anderen.",
+     "Rub in steady strokes from one edge to the other."
+    ],
+    [
+     "Tipp danach auf die Wörter, die etwas verraten.",
+     "Then tap the words that give something away."
+    ]
+   ],
+   "zettel": [
+    {
+     "text": [
+      "Hugo,\nder Zug fährt\nohne dich.\nWach auf!",
+      "Hugo,\nthe train leaves\nwithout you.\nWake up!"
+     ],
+     "gruss": "Didi",
+     "wort": [
+      "ohne dich",
+      "without you"
+     ],
+     "fund": [
+      [
+       "Der verpasste Zug",
+       "The missed train"
+      ],
+      [
+       "Hugo hat die Nachricht gefunden. Am nächsten Morgen, unter seiner Wange.",
+       "Hugo did find the message. The next morning, under his cheek."
+      ]
+     ]
+    },
+    {
+     "text": [
+      "Bitte nicht\naufs Dach steigen.\nDie Leiter\nist verliehen.",
+      "Please do not\nclimb the roof.\nThe ladder\nis on loan."
+     ],
+     "gruss": "Balduin",
+     "wort": [
+      "ist verliehen",
+      "is on loan"
+     ],
+     "fund": [
+      [
+       "Die Leiter",
+       "The ladder"
+      ],
+      [
+       "Gundula war da schon oben. Sie hat zwei Tage lang gewunken.",
+       "Gundula was already up there. She waved for two days."
+      ]
+     ]
+    },
+    {
+     "text": [
+      "Rezept geheim.\nEs ist Honig.\nSag es\nkeinem.",
+      "Secret recipe.\nIt is honey.\nTell\nno one."
+     ],
+     "gruss": "Alwine",
+     "wort": [
+      "Es ist Honig",
+      "It is honey"
+     ],
+     "fund": [
+      [
+       "Die Zutat",
+       "The ingredient"
+      ],
+      [
+       "Die ganze Straße rätselt seit Jahren. Und es stand auf dem Einkaufsblock.",
+       "The whole street has been guessing for years. And it was on the shopping pad."
+      ]
+     ]
+    },
+    {
+     "text": [
+      "Probe heute\nim Treppenhaus.\nOhrstöpsel\nliegen bereit.",
+      "Rehearsal today\non the stairs.\nEarplugs\nprovided."
+     ],
+     "gruss": "Carlotta",
+     "wort": [
+      "Ohrstöpsel",
+      "Earplugs"
+     ],
+     "fund": [
+      [
+       "Die Warnung",
+       "The warning"
+      ],
+      [
+       "Carlotta kennt ihre Stimme. Sie nimmt Rücksicht, auf ihre Art.",
+       "Carlotta knows her own voice. She is considerate, in her way."
+      ]
+     ]
+    },
+    {
+     "text": [
+      "Sieben Hunde\nabgeholt,\nacht gebracht.\nBitte melden!",
+      "Seven dogs\ncollected,\neight returned.\nPlease call!"
+     ],
+     "gruss": "Didi",
+     "wort": [
+      "acht gebracht",
+      "eight returned"
+     ],
+     "fund": [
+      [
+       "Der achte Hund",
+       "The eighth dog"
+      ],
+      [
+       "Der achte war ein Dachs. Er hat sich sehr gut benommen.",
+       "The eighth was a badger. It behaved very well."
+      ]
+     ]
+    },
+    {
+     "text": [
+      "Die Mütze\nist fertig.\nEs ist jetzt\nein Teppich.",
+      "The hat\nis finished.\nIt is now\na rug."
+     ],
+     "gruss": "Elfi",
+     "wort": [
+      "ein Teppich",
+      "a rug"
+     ],
+     "fund": [
+      [
+       "Die Mütze",
+       "The hat"
+      ],
+      [
+       "Elfi hatte einen guten Nachmittag. Und dann noch einen.",
+       "Elfi had a good afternoon. And then another one."
+      ]
+     ]
+    },
+    {
+     "text": [
+      "Tausche\nneun Schlüssel\ngegen ein\nSchloss.",
+      "Will swap\nnine keys\nfor one\nlock."
+     ],
+     "gruss": "Fridolin",
+     "wort": [
+      "Schloss",
+      "lock"
+     ],
+     "fund": [
+      [
+       "Das Angebot",
+       "The offer"
+      ],
+      [
+       "Fridolin hat eine Antwort bekommen. Es war ein weiterer Schlüssel.",
+       "Fridolin got a reply. It was another key."
+      ]
+     ]
+    },
+    {
+     "text": [
+      "Die Uhr geht\nwieder.\nRückwärts,\naber genau.",
+      "The clock runs\nagain.\nBackwards,\nbut precisely."
+     ],
+     "gruss": "Balduin",
+     "wort": [
+      "Rückwärts",
+      "Backwards"
+     ],
+     "fund": [
+      [
+       "Die Reparatur",
+       "The repair"
+      ],
+      [
+       "Niemand hat sie abgeholt. Balduin wird dadurch jeden Tag jünger, sagt er.",
+       "Nobody has collected it. It makes Balduin younger every day, he says."
+      ]
+     ]
+    },
+    {
+     "text": [
+      "Regal hängt.\nBitte nichts\ndaraufstellen.\nNie.",
+      "Shelf is up.\nPlease put\nnothing on it.\nEver."
+     ],
+     "gruss": "Gundula",
+     "wort": [
+      "Nie",
+      "Ever"
+     ],
+     "fund": [
+      [
+       "Das Regal",
+       "The shelf"
+      ],
+      [
+       "Es hängt bis heute. Leer und wunderschön.",
+       "It is still up today. Empty and beautiful."
+      ]
+     ]
+    },
+    {
+     "text": [
+      "Treffen um acht.\nBring Kuchen.\nUnd niemand\nweckt Hugo.",
+      "Meet at eight.\nBring cake.\nAnd nobody\nwakes Hugo."
+     ],
+     "gruss": "Alwine",
+     "wort": [
+      "Bring Kuchen",
+      "Bring cake"
+     ],
+     "fund": [
+      [
+       "Der Plan",
+       "The plan"
+      ],
+      [
+       "Es war sein Geburtstag. Er hat ihn vollständig verschlafen und fand ihn schön.",
+       "It was his birthday. He slept right through it and thought it was lovely."
+      ]
+     ]
+    }
+   ]
+  },
+  "locken": {
+   "titel": [
+    [
+     "Der Nase nach",
+     "Following her nose"
+    ],
+    [
+     "Langsam, aber sicher",
+     "Slow but sure"
+    ],
+    [
+     "Quer durchs Beet",
+     "Straight through the garden"
+    ]
+   ],
+   "auftrag": [
+    "Lock die Schildkröte mit Löwenzahn ins Ziel.",
+    "Lure the tortoise home with dandelions."
+   ],
+   "ende": [
+    [
+     "Angekommen. Sie sieht zurück, als wäre das alles ihre Idee gewesen.",
+     "Home at last. She looks back as if it had all been her idea."
+    ],
+    [
+     "Das Band reißt. Irgendwo klatscht eine Schnecke, sehr langsam.",
+     "The tape breaks. Somewhere a snail is clapping, very slowly."
+    ],
+    [
+     "Im Ziel frisst sie zuerst das Band und dann die Urkunde.",
+     "At the finish she eats first the tape and then the certificate."
+    ]
+   ],
+   "hilfen": [
+    [
+     "Denk vom Ziel aus rückwärts. Von wo aus sieht man es geradeaus?",
+     "Work backwards from the finish. Where can it be seen in a straight line?"
+    ],
+    [
+     "Sobald sie eine Erdbeere sieht, ist der Löwenzahn vergessen. Lock sie nie an einer vorbei.",
+     "As soon as she sees a strawberry, the dandelion is forgotten. Never lure her past one."
+    ]
+   ],
+   "namen": [
+    [
+     "Hermine",
+     "Hermione"
+    ],
+    [
+     "Tempo",
+     "Turbo"
+    ],
+    [
+     "Frau Doktor Panzer",
+     "Doctor Shell"
+    ],
+    [
+     "Ottilie",
+     "Ottilie"
+    ],
+    [
+     "Blitz",
+     "Lightning"
+    ],
+    [
+     "Gräfin Kraut",
+     "Countess Cabbage"
+    ],
+    [
+     "Sieglinde",
+     "Sieglinde"
+    ],
+    [
+     "Kieselchen",
+     "Pebble"
+    ]
+   ]
+  },
+  "blinken": {
+   "titel": [
+    [
+     "Licht an, Licht aus",
+     "Light on, light off"
+    ],
+    [
+     "Post ohne Papier",
+     "Mail without paper"
+    ],
+    [
+     "Drüben ist noch jemand wach",
+     "Someone over there is still awake"
+    ]
+   ],
+   "auftrag": [
+    "Blink hinüber und lies, was zurückkommt.",
+    "Signal across and read what comes back."
+   ],
+   "ende": [
+    [
+     "Drüben geht das Licht aus. Es war kein langes Gespräch, aber ein helles.",
+     "Over there the light goes out. It was not a long conversation, but it was a bright one."
+    ],
+    [
+     "Gute Nacht, einmal lang und einmal kurz. Dann ist wieder nur noch Wasser da.",
+     "Good night, one long and one short. Then there is only water again."
+    ]
+   ],
+   "hilfen": [
+    [
+     "Ein Strich dauert so lange wie das Wort „Leuchtturm“. Ein Punkt so lange wie „Hui“.",
+     "A dash lasts as long as the word “lighthouse”. A dot lasts as long as “oh”."
+    ],
+    [
+     "Zähl beim Lesen erst die Lichter. Dann bleiben nur noch wenige Buchstaben übrig.",
+     "When reading, count the lights first. That leaves only a few letters."
+    ]
+   ],
+   "gespraeche": [
+    {
+     "sende": [
+      "WER",
+      "WHO"
+     ],
+     "dann": [
+      "Drüben geht eine Luke auf. Jemand kratzt sich am Kopf.",
+      "Over there a hatch opens. Somebody scratches their head."
+     ],
+     "lies": [
+      "ICH",
+      "ME"
+     ],
+     "antwort": [
+      "Das hilft nicht weiter. Aber es stimmt bestimmt.",
+      "That is no help. But it is bound to be true."
+     ]
+    },
+    {
+     "sende": [
+      "TEE",
+      "TEA"
+     ],
+     "dann": [
+      "Ein Licht wandert eilig in die Kombüse.",
+      "A light hurries off to the galley."
+     ],
+     "lies": [
+      "JA",
+      "YES"
+     ],
+     "antwort": [
+      "Kurz darauf riecht es bis hierher nach Pfefferminze.",
+      "Soon you can smell peppermint all the way over here."
+     ]
+    },
+    {
+     "sende": [
+      "WO",
+      "WHERE"
+     ],
+     "dann": [
+      "Drüben dreht sich jemand einmal ganz im Kreis.",
+      "Over there somebody turns round in a full circle."
+     ],
+     "lies": [
+      "HIER",
+      "HERE"
+     ],
+     "antwort": [
+      "Von dort aus gesehen ist das völlig richtig.",
+      "Seen from there, that is perfectly correct."
+     ]
+    },
+    {
+     "sende": [
+      "NAME",
+      "NAME"
+     ],
+     "dann": [
+      "Es dauert. Da muss erst jemand eine Masche zu Ende stricken.",
+      "It takes a while. Somebody has to finish a stitch first."
+     ],
+     "lies": [
+      "ELFI",
+      "ELFI"
+     ],
+     "antwort": [
+      "Elfi strickt also auch auf dem Wasser.",
+      "So Elfi knits on the water as well."
+     ]
+    },
+    {
+     "sende": [
+      "MOIN",
+      "HELLO"
+     ],
+     "dann": [
+      "Drüben wird eine Mütze gelüftet. Man sieht es am Schatten.",
+      "Over there a cap is raised. You can tell by the shadow."
+     ],
+     "lies": [
+      "MOIN",
+      "HELLO"
+     ],
+     "antwort": [
+      "Mehr gibt es um diese Zeit auch nicht zu sagen.",
+      "There is nothing more to say at this hour."
+     ]
+    },
+    {
+     "sende": [
+      "HUNGER",
+      "HUNGRY"
+     ],
+     "dann": [
+      "Drüben klappert ein Deckel.",
+      "Over there a lid clatters."
+     ],
+     "lies": [
+      "SUPPE",
+      "SOUP"
+     ],
+     "antwort": [
+      "Man müsste jetzt nur noch einen sehr langen Löffel haben.",
+      "All you need now is a very long spoon."
+     ]
+    },
+    {
+     "sende": [
+      "POST",
+      "MAIL"
+     ],
+     "dann": [
+      "Jemand blättert. Das Licht wackelt dabei.",
+      "Somebody is leafing through something. The light wobbles."
+     ],
+     "lies": [
+      "ZWEI",
+      "TWO"
+     ],
+     "antwort": [
+      "Zwei Briefe. Einer davon ist für den Leuchtturm.",
+      "Two letters. One of them is for the lighthouse."
+     ]
+    },
+    {
+     "sende": [
+      "KALT",
+      "COLD"
+     ],
+     "dann": [
+      "Drüben wird genickt. Sehr weit unten im Kragen.",
+      "Over there somebody nods, deep down in a collar."
+     ],
+     "lies": [
+      "SCHAL",
+      "SCARF"
+     ],
+     "antwort": [
+      "Ein guter Rat. Er kommt nur eine Jacke zu spät.",
+      "Good advice. It is just one coat too late."
+     ]
+    },
+    {
+     "sende": [
+      "HUGO",
+      "HUGO"
+     ],
+     "dann": [
+      "Drüben wird das Licht sofort kleiner.",
+      "Over there the light is dimmed at once."
+     ],
+     "lies": [
+      "PST",
+      "SHH"
+     ],
+     "antwort": [
+      "Hugo schläft also. Auf Wache. Im Stehen.",
+      "So Hugo is asleep. On watch. Standing up."
+     ]
+    },
+    {
+     "sende": [
+      "WANN",
+      "WHEN"
+     ],
+     "dann": [
+      "Balduin ist an Bord. Man hört ihn bis hierher Uhren vergleichen.",
+      "Balduin is on board. You can hear him comparing watches from here."
+     ],
+     "lies": [
+      "BALD",
+      "SOON"
+     ],
+     "antwort": [
+      "Sieben Uhren, und mehr ist nicht herausgekommen.",
+      "Seven watches, and that is all they could agree on."
+     ]
+    },
+    {
+     "sende": [
+      "KATZE",
+      "CAT"
+     ],
+     "dann": [
+      "Drüben wird gezählt. Dann wird noch einmal gezählt.",
+      "Over there somebody counts. Then they count again."
+     ],
+     "lies": [
+      "DREI",
+      "THREE"
+     ],
+     "antwort": [
+      "Gestern war es noch eine.",
+      "Yesterday there was only one."
+     ]
+    },
+    {
+     "sende": [
+      "FISCH",
+      "FISH"
+     ],
+     "dann": [
+      "Jemand hebt ein Netz ins Licht und dreht es um.",
+      "Somebody holds a net up to the light and turns it over."
+     ],
+     "lies": [
+      "NEIN",
+      "NO"
+     ],
+     "antwort": [
+      "Nur ein Stiefel. Der andere kommt morgen.",
+      "Only a boot. The other one is due tomorrow."
+     ]
+    },
+    {
+     "sende": [
+      "KURS",
+      "COURSE"
+     ],
+     "dann": [
+      "Eine Karte wird ausgebreitet. Sie ist größer als das Boot.",
+      "A chart is unfolded. It is bigger than the boat."
+     ],
+     "lies": [
+      "HEIM",
+      "HOME"
+     ],
+     "antwort": [
+      "Das ist der einzige Kurs, den man nicht nachschlagen muss.",
+      "That is the only course nobody has to look up."
+     ]
+    },
+    {
+     "sende": [
+      "MUSIK",
+      "MUSIC"
+     ],
+     "dann": [
+      "Erst ist es still. Dann holt drüben jemand sehr tief Luft.",
+      "At first it is quiet. Then somebody over there takes a very deep breath."
+     ],
+     "lies": [
+      "LAUT",
+      "LOUD"
+     ],
+     "antwort": [
+      "Carlotta ist an Bord. Das hätte man sich denken können.",
+      "Carlotta is on board. One might have guessed."
+     ]
+    },
+    {
+     "sende": [
+      "HUND",
+      "DOG"
+     ],
+     "dann": [
+      "Sieben Schatten setzen sich nebeneinander. Einer wedelt.",
+      "Seven shadows sit down side by side. One is wagging its tail."
+     ],
+     "lies": [
+      "BRAV",
+      "GOOD"
+     ],
+     "antwort": [
+      "Alle sieben. Didi ist sehr stolz und ein wenig nass.",
+      "All seven. Didi is very proud and slightly wet."
+     ]
+    },
+    {
+     "sende": [
+      "KUCHEN",
+      "CAKE"
+     ],
+     "dann": [
+      "Drüben gehen auf einmal alle Lichter an.",
+      "All of a sudden every light over there comes on."
+     ],
+     "lies": [
+      "SOFORT",
+      "NOW"
+     ],
+     "antwort": [
+      "Der Anker ist noch gar nicht oben, da wird schon gerudert.",
+      "The anchor is not even up, and they are rowing already."
+     ]
+    }
+   ]
+  },
+  "magnet": {
+   "titel": [
+    [
+     "Metall ist scheu",
+     "Metal is shy"
+    ],
+    [
+     "Petri Heil",
+     "Tight lines"
+    ],
+    [
+     "Was unten liegt",
+     "What lies below"
+    ]
+   ],
+   "gesucht": [
+    "Gesucht: {dinge}.",
+    "Wanted: {dinge}."
+   ],
+   "ende": [
+    [
+     "Alles liegt auf dem Steg und tropft. Es sieht ein wenig überrascht aus.",
+     "It all lies dripping on the jetty. It looks a little surprised."
+    ],
+    [
+     "Der Magnet darf sich ausruhen. Er hängt schon wieder an deinem Schlüsselbund.",
+     "The magnet can have a rest. It is already stuck to your keys again."
+    ]
+   ],
+   "hilfen": [
+    [
+     "Je schwerer, desto langsamer. Wird die Leine rot, bleib einen Augenblick stehen.",
+     "The heavier it is, the slower you go. If the line turns red, stop for a moment."
+    ]
+   ],
+   "dinge": [
+    [
+     "loeffel",
+     1,
+     [
+      "Löffel",
+      "spoon"
+     ],
+     [
+      "Ein Löffel. Er hat lange nichts mehr umgerührt außer Schlamm.",
+      "A spoon. It has stirred nothing but mud for a long time."
+     ]
+    ],
+    [
+     "schluesselbund",
+     1,
+     [
+      "Schlüssel",
+      "keys"
+     ],
+     [
+      "Fridolin wird sich freuen. Kein einziger davon passt irgendwo.",
+      "Fridolin will be delighted. Not one of them fits anything."
+     ]
+    ],
+    [
+     "glocke",
+     3,
+     [
+      "Glocke",
+      "bell"
+     ],
+     [
+      "Eine Glocke. Sie macht einmal „Blubb“ und dann „Bim“.",
+      "A bell. It goes “blub” once and then “ding”."
+     ]
+    ],
+    [
+     "armbanduhr",
+     1,
+     [
+      "Uhr",
+      "watch"
+     ],
+     [
+      "Sie geht noch. Balduin behauptet, das sei seine Schuld.",
+      "It is still ticking. Balduin claims that is his doing."
+     ]
+    ],
+    [
+     "pokal",
+     2,
+     [
+      "Pokal",
+      "trophy"
+     ],
+     [
+      "„Zweiter Platz im Tauchen.“ Es war wohl knapp.",
+      "“Second place, diving.” It must have been close."
+     ]
+    ],
+    [
+     "topfdeckel",
+     2,
+     [
+      "Deckel",
+      "lid"
+     ],
+     [
+      "Ein Deckel ohne Topf. Irgendwo kocht jetzt etwas über.",
+      "A lid without a pot. Somewhere, something is boiling over."
+     ]
+    ],
+    [
+     "zahnrad",
+     2,
+     [
+      "Zahnrad",
+      "cogwheel"
+     ],
+     [
+      "Ein Zahnrad. Seitdem es fehlt, läuft irgendetwas viel ruhiger.",
+      "A cogwheel. Something has been running much more smoothly without it."
+     ]
+    ],
+    [
+     "schatulle",
+     2,
+     [
+      "Schatulle",
+      "casket"
+     ],
+     [
+      "Sie ist abgeschlossen. Im Schloss wohnt ein Krebs und sagt nichts.",
+      "It is locked. A crab lives in the lock and is saying nothing."
+     ]
+    ],
+    [
+     "silberhammer",
+     2,
+     [
+      "Hammer",
+      "hammer"
+     ],
+     [
+      "Ein kleiner Hammer. Der dazugehörige Nagel meldet sich bestimmt noch.",
+      "A small hammer. The nail that goes with it will surely be in touch."
+     ]
+    ],
+    [
+     "spaten",
+     3,
+     [
+      "Spaten",
+      "spade"
+     ],
+     [
+      "Wer hier unten umgraben wollte, hatte einen sehr großen Plan.",
+      "Whoever wanted to dig down here had a very big plan."
+     ]
+    ],
+    [
+     "saege",
+     2,
+     [
+      "Säge",
+      "saw"
+     ],
+     [
+      "Eine Säge, und daneben hing ein halber Steg. Das erklärt einiges.",
+      "A saw, and next to it hung half a jetty. That explains a few things."
+     ]
+    ],
+    [
+     "teedose",
+     1,
+     [
+      "Teedose",
+      "tea caddy"
+     ],
+     [
+      "Der Tee ist ausgezeichnet durchgezogen.",
+      "The tea has brewed extremely well."
+     ]
+    ],
+    [
+     "schere",
+     1,
+     [
+      "Schere",
+      "scissors"
+     ],
+     [
+      "Eine Schere. Gundula sucht sie, seit sie die Leine durchgeschnitten hat.",
+      "A pair of scissors. Gundula has been looking for them since she cut the line."
+     ]
+    ],
+    [
+     "stimmgabel",
+     1,
+     [
+      "Stimmgabel",
+      "tuning fork"
+     ],
+     [
+      "Sie gibt noch ein A. Es klingt ein bisschen nach Fisch.",
+      "It still gives an A. It sounds slightly of fish."
+     ]
+    ],
+    [
+     "zinnsoldat",
+     1,
+     [
+      "Zinnsoldat",
+      "tin soldier"
+     ],
+     [
+      "Er salutiert. Er hat hier unten die Stellung gehalten.",
+      "He salutes. He has been holding the fort down here."
+     ]
+    ],
+    [
+     "leuchter",
+     3,
+     [
+      "Leuchter",
+      "candlestick"
+     ],
+     [
+      "Ein Leuchter. Hier unten hatte er kaum eine Chance.",
+      "A candlestick. It hardly stood a chance down here."
+     ]
+    ],
+    [
+     "buegel",
+     1,
+     [
+      "Bügel",
+      "coat hanger"
+     ],
+     [
+      "Ein Kleiderbügel. Irgendein Aal hängt jetzt seine Sachen auf den Boden.",
+      "A coat hanger. Some eel is now dropping its clothes on the floor."
+     ]
+    ],
+    [
+     "halbe_pfanne",
+     3,
+     [
+      "Pfanne",
+      "frying pan"
+     ],
+     [
+      "Eine halbe Pfanne. Das Spiegelei war vermutlich auch halb.",
+      "Half a frying pan. The egg was probably half as well."
+     ]
+    ]
+   ]
+  },
+  "gebote": {
+   "titel": [
+    [
+     "Zum Ersten",
+     "Going once"
+    ],
+    [
+     "Unter dem Hammer",
+     "Under the hammer"
+    ],
+    [
+     "Wer bietet mehr?",
+     "Any more bids?"
+    ]
+   ],
+   "auftrag": [
+    "Wer wirklich bietet, schaut den Hammer an.",
+    "A real bidder looks at the hammer."
+   ],
+   "ende": [
+    [
+     "Zum Dritten! Der Hammer fällt, und Hugo wacht auf und fragt, was er gekauft hat.",
+     "Gone! The hammer falls, and Hugo wakes up and asks what he has bought."
+    ],
+    [
+     "Verkauft! Alle klatschen. Zwei Leute haben dadurch noch etwas ersteigert.",
+     "Sold! Everybody claps. Two people accidentally buy something else that way."
+    ]
+   ],
+   "hilfen": [
+    [
+     "Achte nicht auf die Hände, sondern auf die Augen.",
+     "Never mind the hands. Watch the eyes."
+    ]
+   ],
+   "sprueche": {
+    "karte": [
+     [
+      "{A} hebt die Karte. So macht man das. So machen es leider die wenigsten.",
+      "{A} raises the card. That is how it is done. Sadly, hardly anyone does it."
+     ],
+     [
+      "Eine Karte, ein Blick, ein Gebot. Danke, {A}.",
+      "One card, one look, one bid. Thank you, {A}."
+     ]
+    ],
+    "nase": [
+     [
+      "{A} bietet mit der Nase. Das Haus erkennt das an.",
+      "{A} is bidding with a nose. The house accepts that."
+     ],
+     [
+      "Ein Tippen an die Nase, sehr vornehm. {A} führt.",
+      "A tap on the nose, very refined. {A} is in the lead."
+     ]
+    ],
+    "winken": [
+     [
+      "Das war kein Gruß, das war {A} mit einem Gebot.",
+      "That was not a greeting, that was {A} with a bid."
+     ],
+     [
+      "{A} winkt. Der Hammer winkt zurück.",
+      "{A} waves. The hammer waves back."
+     ]
+    ],
+    "faecher": [
+     [
+      "Der Fächer von {A} hat gesprochen.",
+      "The fan belonging to {A} has spoken."
+     ],
+     [
+      "{A} fächelt genau einmal. Das kostet.",
+      "{A} flutters the fan exactly once. That will cost."
+     ]
+    ],
+    "buch": [
+     [
+      "{A} hält ein Buch hoch. Auch Lesen kann teuer werden.",
+      "{A} holds up a book. Reading can be expensive too."
+     ],
+     [
+      "Mit Lesezeichen geboten! Sehr ordentlich, {A}.",
+      "A bid with a bookmark in it! Very tidy, {A}."
+     ]
+    ],
+    "strecken": [
+     [
+      "{A} streckt sich und schaut dabei her. Zählt!",
+      "{A} stretches and looks this way. That counts!"
+     ],
+     [
+      "Das sah nach Gähnen aus, aber die Augen waren hellwach. {A} bietet mit.",
+      "It looked like a yawn, but the eyes were wide awake. {A} is bidding."
+     ]
+    ],
+    "niesen": [
+     [
+      "Gesundheit, {A}! Und vielen Dank für das Gebot.",
+      "Bless you, {A}! And thank you for the bid."
+     ],
+     [
+      "{A} niest entschlossen. So niest nur, wer etwas haben will.",
+      "{A} sneezes with determination. Only someone who wants something sneezes like that."
+     ]
+    ],
+    "finger": [
+     [
+      "Ein Finger am Rahmen. Wer das Bild hält, möchte es wohl behalten.",
+      "A finger on the frame. Whoever is holding the picture seems to want to keep it."
+     ],
+     [
+      "Das Gebot kommt von rechts, von ganz dicht am Bild.",
+      "That bid came from the right, from very close to the picture."
+     ]
+    ]
+   },
+   "proteste": {
+    "alwine": [
+     "Ich hab nur Mehl an der Hand.",
+     "I only have flour on my hand."
+    ],
+    "balduin": [
+     "Ich habe lediglich die Uhrzeit verglichen.",
+     "I was merely checking the time."
+    ],
+    "carlotta": [
+     "Schatz, wenn ich biete, hört man das.",
+     "Darling, when I bid, you will hear it."
+    ],
+    "didi": [
+     "Das war der Dackel!",
+     "That was the dachshund!"
+    ],
+    "elfi": [
+     "Ich zähle Maschen, nicht Münzen.",
+     "I am counting stitches, not coins."
+    ],
+    "fridolin": [
+     "Gibt es einen Schlüssel dazu? Nein? Dann nicht.",
+     "Does it come with a key? No? Then no."
+    ],
+    "gundula": [
+     "Ich hab nur nach dem Dach gesehen.",
+     "I was only checking the roof."
+    ],
+    "hugo": [
+     "Wie? Was? Ich habe geträumt.",
+     "What? Who? I was dreaming."
+    ],
+    "bild": [
+     "Hier wird nur festgehalten.",
+     "We are only holding it."
+    ]
+   }
+  },
+  "stille": {
+   "titel": [
+    [
+     "Nichts tun",
+     "Doing nothing"
+    ],
+    [
+     "Ganz still",
+     "Perfectly still"
+    ],
+    [
+     "Nur schauen",
+     "Only looking"
+    ]
+   ],
+   "auftrag": [
+    "Er geht nur nach vorn, wenn du gar nichts tust.",
+    "He only steps forward if you do nothing at all."
+   ],
+   "ende": [
+    [
+     "Er springt, er fällt, er fliegt. Du darfst jetzt wieder atmen.",
+     "He jumps, he falls, he flies. You may breathe again."
+    ],
+    [
+     "Da fliegt er. Du hast nichts getan, und genau das hat geholfen.",
+     "There he goes. You did nothing, and that was exactly what helped."
+    ]
+   ],
+   "hilfen": [],
+   "momente": [
+    {
+     "text": [
+      "Dein Schnürsenkel geht auf. Ganz langsam und mit Absicht.",
+      "Your shoelace is coming undone. Slowly, and on purpose."
+     ],
+     "knopf": [
+      "Zubinden",
+      "Tie it"
+     ]
+    },
+    {
+     "text": [
+      "Eine Feder schwebt herunter und landet genau auf deinem Ohr.",
+      "A feather floats down and lands right on your ear."
+     ],
+     "knopf": [
+      "Wegpusten",
+      "Blow it away"
+     ]
+    },
+    {
+     "text": [
+      "Hinter dir flüstert jemand: „Was gibt es denn da oben?“",
+      "Behind you somebody whispers: “What is going on up there?”"
+     ],
+     "knopf": [
+      "Antworten",
+      "Answer"
+     ]
+    },
+    {
+     "text": [
+      "Dir fällt ein, dass du den Herd angelassen hast. Du hast gar nicht gekocht. Trotzdem.",
+      "It occurs to you that you left the stove on. You did not even cook. Still."
+     ],
+     "knopf": [
+      "Heimlaufen",
+      "Run home"
+     ]
+    },
+    {
+     "text": [
+      "Eine Ameise beginnt an deinem Knöchel eine längere Reise.",
+      "At your ankle an ant sets out on a longer journey."
+     ],
+     "knopf": [
+      "Abschütteln",
+      "Shake it off"
+     ]
+    },
+    {
+     "text": [
+      "Jemand hält dir eine Tüte Kirschen hin. Es sind die guten.",
+      "Somebody holds out a bag of cherries. They are the good ones."
+     ],
+     "knopf": [
+      "Zugreifen",
+      "Take one"
+     ]
+    },
+    {
+     "text": [
+      "Du kennst einen sehr guten Witz über Vögel. Jetzt wäre der Moment.",
+      "You know a very good joke about birds. Now would be the moment."
+     ],
+     "knopf": [
+      "Erzählen",
+      "Tell it"
+     ]
+    },
+    {
+     "text": [
+      "Der Hut rutscht dir vor die Augen. Erst ein Auge. Dann das andere.",
+      "Your hat slides down over your eyes. First one eye. Then the other."
+     ],
+     "knopf": [
+      "Zurechtrücken",
+      "Straighten it"
+     ]
+    },
+    {
+     "text": [
+      "Didi hat sieben Hunde dabei. Sechs sitzen. Der siebte überlegt noch.",
+      "Didi has brought seven dogs. Six are sitting. The seventh is thinking about it."
+     ],
+     "knopf": [
+      "„Sitz!“ rufen",
+      "Call “Sit!”"
+     ]
+    },
+    {
+     "text": [
+      "Hugo ist neben dir eingeschlafen. Sein Kopf sucht eine Schulter und findet deine.",
+      "Hugo has fallen asleep beside you. His head is looking for a shoulder and finds yours."
+     ],
+     "knopf": [
+      "Wegrücken",
+      "Move away"
+     ]
+    },
+    {
+     "text": [
+      "Elfi misst mit einem Faden deinen Rücken aus. Das wird ein Pullover. Es kitzelt.",
+      "Elfi is measuring your back with a thread. It will be a jumper. It tickles."
+     ],
+     "knopf": [
+      "Kichern",
+      "Giggle"
+     ]
+    },
+    {
+     "text": [
+      "Balduins Westentasche schlägt die volle Stunde. Dann schlägt die andere.",
+      "Balduin’s waistcoat pocket strikes the hour. Then the other pocket does."
+     ],
+     "knopf": [
+      "Nachzählen",
+      "Count along"
+     ]
+    },
+    {
+     "text": [
+      "Carlotta holt Luft. Sie hat noch nichts gesungen. Sie hat nur Luft geholt.",
+      "Carlotta takes a breath. She has not sung a note. She has only taken a breath."
+     ],
+     "knopf": [
+      "Hand heben",
+      "Raise a hand"
+     ]
+    },
+    {
+     "text": [
+      "Es nieselt. Ein einziger Tropfen sitzt auf deiner Nasenspitze und bleibt.",
+      "It is drizzling. A single drop sits on the tip of your nose and stays there."
+     ],
+     "knopf": [
+      "Abwischen",
+      "Wipe it off"
+     ]
+    },
+    {
+     "text": [
+      "Alwine hat Kuchen ausgepackt. Du siehst es nicht, aber du weißt es.",
+      "Alwine has unwrapped a cake. You cannot see it, but you know."
+     ],
+     "knopf": [
+      "Umdrehen",
+      "Turn round"
+     ]
+    },
+    {
+     "text": [
+      "Fridolin lässt seinen Schlüsselbund fallen. Er liegt jetzt genau vor deinen Füßen.",
+      "Fridolin drops his bunch of keys. It is lying right at your feet."
+     ],
+     "knopf": [
+      "Aufheben",
+      "Pick it up"
+     ]
+    }
+   ],
+   "zuletzt": [
+    {
+     "text": [
+      "Jetzt steht er ganz vorn. Er schüttelt erst einen Flügel aus und dann den anderen.",
+      "Now he is right at the edge. He shakes out one wing and then the other."
+     ],
+     "knopf": [
+      "„Los!“ rufen",
+      "Shout “Go!”"
+     ]
+    },
+    {
+     "text": [
+      "Er sieht hinunter. Dann sieht er dich an. Er möchte wissen, was du davon hältst.",
+      "He looks down. Then he looks at you. He would like to know what you think."
+     ],
+     "knopf": [
+      "Nicken",
+      "Nod"
+     ]
+    },
+    {
+     "text": [
+      "Der Wind dreht. Er merkt es. Du merkst es auch. Keiner sagt etwas.",
+      "The wind shifts. He notices. You notice too. Nobody says a word."
+     ],
+     "knopf": [
+      "Luft anhalten",
+      "Hold your breath"
+     ]
+    }
+   ]
+  }
+ }
+}

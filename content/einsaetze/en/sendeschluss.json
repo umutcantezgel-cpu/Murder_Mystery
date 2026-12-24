@@ -153,7 +153,7 @@
        "handgriff": "nahaufnahme",
        "titel": "Among the cans",
        "auftrag": "Twelve is not where twelve should be. Find the hare.",
-       "grund": "metall",
+       "grund": "regal",
        "funde": [
         {
          "id": "dose",
@@ -162,14 +162,14 @@
          "y": 62,
          "name": "Reel twelve",
          "text": "Someone has scratched two ears into the tin.",
-         "gross": 1.4,
-         "dreh": 8
+         "gross": 1.15,
+         "dreh": 2
         },
         {
          "id": "karotte",
          "was": "zettel",
          "x": 26,
-         "y": 34,
+         "y": 30,
          "name": "An old running order",
          "text": "“Hare sneezes. Man jumps. Children laugh.” The last one was written there every time, and every time it was true.",
          "gross": 1.1
@@ -182,21 +182,21 @@
          "y": 58,
          "lose": true,
          "ueber": "dose",
-         "gross": 1.6,
+         "gross": 1.25,
          "dreh": -18
         },
         {
          "was": "filmdose",
          "x": 24,
-         "y": 74,
-         "gross": 1.3,
+         "y": 84,
+         "gross": 1.1,
          "text": "“Chess, game 40.” A draw."
         },
         {
          "was": "filmdose",
          "x": 84,
-         "y": 26,
-         "gross": 1.2,
+         "y": 30,
+         "gross": 1.05,
          "text": "“Weather, 3 May.” It rained."
         },
         {
@@ -206,9 +206,21 @@
         },
         {
          "was": "spinnwebe",
-         "x": 88,
-         "y": 84,
+         "x": 90,
+         "y": 58,
          "gross": 1.3
+        },
+        {
+         "was": "filmdose",
+         "x": 44,
+         "y": 86,
+         "gross": 1.1
+        },
+        {
+         "was": "filmdose",
+         "x": 30,
+         "y": 60,
+         "gross": 1.1
         }
        ],
        "grundfarbe": "4E565C"

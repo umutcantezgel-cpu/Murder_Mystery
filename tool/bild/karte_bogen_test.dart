@@ -4,6 +4,7 @@
 //   →  build/bild/karte_<akte>_<gerät>_<schritt>.png
 // RUNDE=<n> wählt die Ermittlungsrunde, GERAET=<name> nur eines der Geräte,
 // WAHL=<id> die Wahl der ersten Entscheidung (etwa eine Person zum Befragen).
+// LISTE=1 wählt stattdessen jede Möglichkeit aus der Liste, von weitem.
 import 'dart:io';
 import 'dart:ui' as ui;
 
@@ -84,6 +85,18 @@ void main() {
 
       await lauf(12);
       await bild('0wahl');
+      if (Platform.environment['LISTE'] == '1') {
+        for (final o in s.laufendeEntscheidung!.optionen) {
+          s.schlageVor(o.id);
+          await lauf(1.5);
+          await bild('liste_${o.id}');
+          s.verwerfen();
+          await lauf(1);
+        }
+        await t.pumpWidget(const SizedBox());
+        s.dispose();
+        return;
+      }
       // Mit dem Joystick los, dann neben dem ersten Ziel stehen.
       final finger = await t.startGesture(Offset(90, g.value.height - 90));
       await finger.moveBy(const Offset(34, -18));

@@ -196,7 +196,7 @@ Es klemmte unter einer Klaviertaste. Jemand hat es von einer Schachtel gerissen.
 Such, was auf den Saiten liegt.
 = Find out what is lying on the strings.
 $ handgriff: "nahaufnahme"
-$ grund: "dielen"
+$ grund: "klavier"
 $ grundfarbe: "3a2a20"
 $ licht: "dunkel"
 +fund eins was=schachtel x=34 y=40 gross=1.5 dreh=-7 farbe=c9b48a sicht=lampe

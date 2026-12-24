@@ -1,0 +1,189 @@
+kiste stiege | Die Stiege | The Staircase
+unter Jede Nacht geht jemand in den Keller. | Every night somebody goes down to the cellar.
+jahr 1954
+atmo atmo_regen 0.35
+vor Zieglergasse 14. Ich hab im dritten Stock gewohnt, und das Mikrofon hat im Stiegenhaus gewohnt. Ein Haus lernt man nicht im Zimmer kennen, sondern auf der Stiege. | Zieglergasse 14. I lived on the third floor, and my microphone lived in the stairwell. You don't get to know a house in a room. You get to know it on the stairs.
+schluss Er hat gebeten, die stumme Taste stumm zu lassen. „Den Ton“, hat er gesagt, „denken wir uns dazu.“ Seither hab ich in Häusern immer zuerst gehorcht, was fehlt. | He asked us to leave the silent key silent. “That note,” he said, “we will imagine.” Ever since then, in any house, the first thing I listen for is what is missing.
+tuer haustor -0.95,0.45 tuer_eisen | Haustor | Front gate
+tuer keller -0.35,0.96 tuer_quietsch | Kellertür | Cellar door
+tuer doktor 0.95,0.5 tuer | Wohnung Dr. Blau | Dr Blau's flat
+tuer oben 0.62,0.96 - | Stiege hinauf | Stairs up
+ding post -0.6,0.2 rasten bild=post | Briefkästen | Letter boxes
+ding kiste 0.4,0.22 ding_kiste bild=kohle | Kohlenkiste | Coal box
+person pokorny | Frau Pokorny | Mrs Pokorny | Hausbesorgerin. Schlappen, und am Bund hat sie jeden Schlüssel. | Caretaker. Slippers, and every key there is on her ring.
+gang schlappen 460 #8c5f8a eigen=schluessel figur=frau
+person blau | Doktor Blau | Doctor Blau | Erster Stock. Leise Lederschuhe, sehr gleichmäßig. Zieht jeden Abend dieselbe Taschenuhr auf. | First floor. Quiet leather shoes, very even. Winds the same pocket watch every evening.
+gang leder 700 #41608c eigen=regung_uhr laut=0.8
+person mizzi | Fräulein Mizzi | Miss Mizzi | Zweiter Stock. Absätze, eilig. Kichert, wenn sie nicht soll. | Second floor. Heels, in a hurry. Giggles when she shouldn't.
+gang absatz 340 #d0557a eigen=kicher
+person strobl | Herr Strobl | Mr Strobl | Kohlenmann. Nagelschuhe, schwer, das linke Bein zieht nach. Schnieft. | Coal man. Hobnail boots, heavy, the left leg drags. Sniffles.
+gang nagel 660 #6b5a4c eigen=schnief hinkt=0.28
+person resi | Resi | Resi | Sieben Jahre. Sandalen, meistens rennt sie. | Seven years old. Sandals, usually running.
+gang sandale 230 #e0a83c eigen=pfiff figur=kind laut=0.8
+person waldi | Waldi | Waldi | Der Dackel von der Resi. Pfoten. Er hat vier davon. | Resi's dachshund. Paws. He has four of them.
+gang pfote 130 #a5683a eigen=schnief laut=0.9
+
+band Vormittag im Haus | Morning in the House
+vor So klingt das Haus an einem gewöhnlichen Dienstag. Vier Leute, vier Paar Schuhe. Beschriften Sie mir das, ich komm immer durcheinander. | This is what the house sounds like on an ordinary Tuesday. Four people, four pairs of shoes. Label it for me, I always get it mixed up.
+  pokorny da post
+  pokorny eigen
+  mizzi kommt oben mitte
+  mizzi geht haustor
+  strobl kommt haustor kiste
+  strobl macht kiste
+  strobl eigen
+  blau kommt doktor post
+  blau macht post
+  pokorny geht oben
+  blau eigen
+? In welcher Reihenfolge sind die drei gekommen? | In which order did the three arrive?
+> mizzi
+> strobl
+> blau
+! kommt
+? Wer ist am Ende nicht mehr auf der Stiege? | Who is no longer on the stairs at the end?
+= mizzi
+- strobl
+- blau
+tipp Nagelschuhe klicken. Und wenn einer hinkt, dann ist jeder zweite Schritt zu spät. | Hobnails click. And if somebody limps, every other step comes late.
+nach Der Doktor Blau ist im Frühjahr zurückgekommen. Er war lang fort, sechzehn Jahre. Wo, hat er nicht gesagt, und keiner hat gefragt. Das war der Fehler. | Doctor Blau came back in the spring. He had been away a long time, sixteen years. He didn't say where, and nobody asked. That was the mistake.
+
+band Der Dackel weiß was | The Dachshund Knows Something
+vor Der Waldi ist nicht gescheit, aber er hat eine Nase. Und an dem Tag hat er an einer Tür gekratzt, an der es nichts zu fressen gibt. | Waldi isn't clever, but he has a nose. And that day he scratched at a door with nothing to eat behind it.
+  resi kommt oben mitte
+  +0.3 waldi kommt oben post
+  resi eigen
+  waldi zu keller
+  waldi macht regung_finger x4/0.35
+  waldi eigen
+  resi zu keller
+  pokorny kommt oben mitte
+  pokorny eigen 1.3
+  resi geht oben
+  +0.4 waldi geht oben
+? An welcher Tür hat der Waldi gekratzt? | Which door did Waldi scratch at?
+- haustor
+= keller
+- doktor
+? Wie oft hat er gekratzt? | How many times did he scratch?
+# 4
+! zaehl regung_finger
+tipp Vier Pfoten trippeln, zwei Sandalen rennen. Sie laufen fast zugleich los, aber nicht am selben Ort. | Four paws patter, two sandals run. They set off almost together, but not from the same place.
+nach „Da unten sind nur Kohlen“, hat die Frau Pokorny gesagt und mit den Schlüsseln geklimpert. Sie klimpert nur, wenn sie lügt. | “There's only coal down there,” Mrs Pokorny said and jingled her keys. She only jingles when she lies.
+
+band Kohlen im Juni | Coal in June
+vor Der Strobl hat Kohlen gebracht. Im Juni. Bei achtundzwanzig Grad. Hören Sie nach, wohin er sie trägt. Und vor allem: woher. | Strobl delivered coal. In June. At twenty-eight degrees. Listen to where he carries it. And above all: where from.
+  pokorny da post
+  strobl kommt keller kiste
+  strobl macht kiste
+  strobl geht keller
+  still 0.4
+  strobl kommt keller kiste
+  strobl macht kiste
+  pokorny eigen
+  strobl geht keller
+  still 0.4
+  strobl kommt keller kiste
+  strobl macht kiste
+  strobl eigen
+? Wie viele Säcke hat er abgestellt? | How many sacks did he put down?
+# 3
+! zaehl ding_kiste
+? Was hat er also gemacht? | So what was he doing?
+- Kohlen in den Keller gebracht | Bringing coal down to the cellar
+= Kohlen aus dem Keller geholt | Fetching coal up from the cellar
+- Kohlen von der Straße geholt | Fetching coal in from the street
+tipp Mit jedem Sack kommt er aus derselben Tür. Rumpelt es vor dem Quietschen oder danach? | He comes through the same door with every sack. Is the thump before the squeak or after it?
+nach Er hat die Kohlen heraufgeholt. Da unten hat jemand Platz gebraucht. Und jemand hat etwas ausgegraben, das sechzehn Jahre darunter gelegen ist. | He was fetching the coal up. Somebody needed room down there. And somebody was digging out something that had been lying underneath for sixteen years.
+
+band Mit den Schuhen in der Hand | Shoes in Her Hand
+vor Halb eins in der Nacht. Drei gehen, und alle drei wollen, dass man sie nicht hört. Eine hat sogar die Schuhe ausgezogen. Und zwar die, die sonst am lautesten ist. | Half past twelve at night. Three people are walking, and all three want not to be heard. One of them even took off her shoes. The one who is usually the loudest.
+  mizzi traegt barfuss
+  mizzi leise 0.9
+  mizzi kommt haustor mitte
+  mizzi eigen 0.6
+  pokorny leise 0.7
+  pokorny kommt oben keller
+  mizzi zu keller
+  mizzi geht keller
+  +0.8 pokorny geht keller
+  still 0.6
+  strobl leise 0.6
+  strobl kommt haustor mitte
+  strobl geht keller
+  still 0.8
+  klang taste_klavier_69 keller 0.4
+? Wer ist barfuß gegangen? | Who walked barefoot?
+= mizzi
+- pokorny
+- resi
+? Wie viele Leute sind jetzt im Keller? | How many people are in the cellar now?
+# 3
+? Was war ganz am Ende zu hören? | What could be heard at the very end?
+- Eine Glocke | A bell
+= Ein Klavier | A piano
+- Eine Taschenuhr | A pocket watch
+tipp Barfuß patscht es. Aber der Takt bleibt, und eilig hat sie es immer. | Bare feet slap. But the beat stays, and she is always in a hurry.
+nach Ein Klavier. Unter den Kohlen. Es hat dem Doktor Blau gehört. 1938 hat er fortmüssen, über Nacht. Am nächsten Morgen wollten sie seine Sachen holen, und da war das Klavier schon weg. Die Frau Pokorny hat gesagt: „Welches Klavier?“ Sechzehn Jahre lang hat sie das gesagt. | A piano. Underneath the coal. It belonged to Doctor Blau. In 1938 he had to leave, overnight. The next morning they came for his things, and the piano was already gone. Mrs Pokorny said: “What piano?” She said it for sixteen years.
+
+band Der vierte Ton | The Fourth Note
+vor Die Mizzi hat ein Buch gehabt, „Klavierstimmen leicht gemacht“. Es war nicht leicht. Hören Sie die Tonleiter an. Ein Ton will nicht. | Mizzi had a book, “Piano Tuning Made Easy”. It wasn't easy. Listen to the scale. One note refuses.
+  strobl da keller
+  strobl eigen
+  strobl geht keller
+  still 0.6
+  melodie keller 0.55 0.62 60 62 64 x 67 69 71 72
+  still 0.4
+  blau leise 0.8
+  blau kommt doktor mitte
+  still 0.5
+  melodie keller 0.55 0.62 60 62 64 x
+  marke riss
+  schnitt
+  still 0.8
+  blau eigen
+  blau geht doktor
+? Der wievielte Ton der Leiter bleibt stumm? | Which note of the scale stays silent?
+# 4
+? Wer hat auf der Stiege gestanden und zugehört? | Who stood on the stairs and listened?
+- strobl
+= blau
+- pokorny
+? Da knackt es einmal. Wo ist das Band geklebt? | There is a click. Where was the tape spliced?
+@ schnitt 1500
+tipp Zählen Sie mit: do, re, mi. Statt eines Tons kommt nur ein dumpfes Klopfen. | Count along: do, re, mi. Instead of a note there is only a dull knock.
+nach Jetzt hat er es gewusst. Und sie haben nicht gewusst, dass er es weiß. Er hat die Uhr aufgezogen und ist wieder hinein. | Now he knew. And they didn't know that he knew. He wound his watch and went back inside.
+nach Das Geklebte? Da hat der Regen geknackst. Ein Riss, nicht der Rede wert. | The splice? That was the rain crackling. A tear, not worth mentioning.
+
+band Am Brunnen vor dem Tore | By the Well Before the Gate
+vor Sonntag. Alle sind im Keller, und keiner traut sich, ihn zu holen. Da geht im ersten Stock die Tür. | Sunday. Everybody is in the cellar, and nobody dares to fetch him. Then a door opens on the first floor.
+  pokorny da keller
+  mizzi da keller
+  pokorny eigen
+  pokorny geht keller
+  +0.3 mizzi geht keller
+  still 1
+  blau kommt doktor mitte
+  still 0.8
+  blau eigen
+  blau geht keller
+  still 1.6
+  melodie keller 0.7 0.5 72 72 . 69 69 69 . 69 65 . 65 67 . 69 x 67 65
+  still 0.8
+  resi kommt oben keller
+  +0.4 waldi kommt oben mitte
+  still 0.8
+  resi eigen 0.5
+? Wer spielt? | Who is playing?
+- mizzi
+= blau
+- pokorny
+? Wie viele Leute sind im Keller, während gespielt wird? | How many people are in the cellar during the music?
+# 3
+? Wer bleibt auf der Stiege und horcht? | Who stays on the stairs and listens?
+- Frau Pokorny und Fräulein Mizzi | Mrs Pokorny and Miss Mizzi
+= Resi und der Waldi | Resi and Waldi
+- Niemand | Nobody
+tipp Drei Leute verschwinden hinter derselben Tür, zwei davon vor ihm. | Three people disappear behind the same door, two of them before him.
+nach „Am Brunnen vor dem Tore, da steht ein …“ Und dann dieses Klopfen, wo das Wort sein müsst. Er hat es dreimal gespielt und jedes Mal an der Stelle gelacht. Ich glaub, es war gelacht. | “By the well before the gate there stands a …” And then that knock, where the word should be. He played it three times and laughed at that spot every time. I think it was a laugh.
+nach Die Frau Pokorny hat gesagt: „Die Kohlen sind schuld.“ Und er hat gesagt: „Welche Kohlen?“ | Mrs Pokorny said: “It's the coal's fault.” And he said: “What coal?”

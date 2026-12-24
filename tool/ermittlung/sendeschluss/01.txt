@@ -578,7 +578,7 @@ Sie lag unter dem Kuchenteller. Auf dem Teller lagen zwei Gabeln. Er hatte heute
 = The letter opener was still on the desk in the afternoon
 Schwer, mit verziertem Griff. Der Theaterdolch der Serie ist nach ihm gebaut. Man kann die beiden leicht verwechseln.
 = Heavy, with an ornate handle. The stage dagger in the series is modelled on it. The two are easy to mix up.
-@schluss sd_brille gibt=sd_oeffner
+@schluss sd_brille,sd_dolch gibt=sd_oeffner
 Neben der Brille lag der Brieföffner. Du hast ihn einmal in die Hand genommen und wieder hingelegt. Er war kalt und viel zu schwer für Briefe.
 = The letter opener was lying next to the glasses. You picked it up once and put it down again. It was cold and far too heavy for letters.
 

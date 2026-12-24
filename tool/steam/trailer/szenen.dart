@@ -33,17 +33,17 @@ class Szene {
   /// Baut die Szene auf, ohne aufzunehmen. Ohne [tun] ist es das Schlussbild.
   final Future<Ablauf> Function(Werkbank w)? tun;
 
-  /// Texte über dem Bild.
+  /// Texte über dem Bild; beim Schlussbild der Satz unter dem Namen.
   final List<Zeile> zeilen;
 
   /// Kamerafahrt; leer zeigt das ganze Bild.
   final List<Blick> fahrt;
 }
 
-const _links = LogicalKeyboardKey.arrowLeft, _rechts = LogicalKeyboardKey.arrowRight, _rauf = LogicalKeyboardKey.arrowUp, _runter = LogicalKeyboardKey.arrowDown;
+const links = LogicalKeyboardKey.arrowLeft, rechts = LogicalKeyboardKey.arrowRight, rauf = LogicalKeyboardKey.arrowUp, runter = LogicalKeyboardKey.arrowDown;
 
 /// Ruft jede Sache einmal auf, sobald ihre Sekunde erreicht ist.
-Ablauf _dann(List<(double, Future<void> Function())> sachen) {
+Ablauf dann(List<(double, Future<void> Function())> sachen) {
   final offen = [...sachen];
   return (s) async {
     while (offen.isNotEmpty && offen.first.$1 <= s) {
@@ -53,9 +53,9 @@ Ablauf _dann(List<(double, Future<void> Function())> sachen) {
 }
 
 /// Läuft auf der Karte: In jeder Strecke hält man die Tasten, bis die nächste beginnt.
-Ablauf _laufe(WidgetTester t, List<(double, List<LogicalKeyboardKey>)> strecken) {
+Ablauf laufe(WidgetTester t, List<(double, List<LogicalKeyboardKey>)> strecken) {
   var gehalten = <LogicalKeyboardKey>[];
-  return _dann([
+  return dann([
     for (final (ab, tasten) in strecken)
       (
         ab,
@@ -79,7 +79,7 @@ Ablauf _zugleich(List<Ablauf> alle) => (s) async {
 };
 
 /// Gibt der Karte die Tasten, wie ein Klick in die Szene.
-Future<void> _karteFassen(WidgetTester t) async {
+Future<void> karteFassen(WidgetTester t) async {
   for (final k in FocusManager.instance.rootScope.descendants) {
     if (k.debugLabel == 'MordakteScene') k.requestFocus();
   }
@@ -87,16 +87,16 @@ Future<void> _karteFassen(WidgetTester t) async {
 }
 
 /// Die Karte eines Kapitels nach dem Vorspann; der Detektiv steht an [stelle] oder am Anfang.
-Future<Ablauf> _karte(Werkbank w, String kapitel, List<(double, List<LogicalKeyboardKey>)> strecken, {double zoom = 1.3, (double, double)? stelle}) async {
+Future<Ablauf> karte(Werkbank w, String kapitel, List<(double, List<LogicalKeyboardKey>)> strecken, {double zoom = 1.3, (double, double)? stelle}) async {
   MordakteGame.debugInitialZoom = zoom;
   await w.seite(Routes.ermittlungVon(kapitel), vorher: (meta) async {
     if (stelle case (final x, final y)) meta.merkeErmittlung(kapitel, {'merkmale': ['m_vorspann'], 'fehler': 0, 'sekunden': 60, 'stelle': [x, y]});
   });
   await w.weiter();
-  await _karteFassen(w.t);
+  await karteFassen(w.t);
   // Bis die Kamera beim Detektiv angekommen ist.
   await w.laufe(const Duration(seconds: 3));
-  return _laufe(w.t, strecken);
+  return laufe(w.t, strecken);
 }
 
 /// Satz anhören, die Karte mit den Stiefeln darauf ziehen, und die Lüge kippt.
@@ -106,7 +106,7 @@ Future<Ablauf> _ueberfuehren(Werkbank w) async {
   final karte = t.getCenter(find.byKey(const ValueKey('karte-f_stiefel')));
   final satz = t.getCenter(w.gelogen);
   TestGesture? hand;
-  final tippen = _dann([(0.7, () => t.tap(w.gelogen, warnIfMissed: false))]);
+  final tippen = dann([(0.7, () => t.tap(w.gelogen, warnIfMissed: false))]);
   return (s) async {
     await tippen(s);
     if (s >= 1.9 && s < 3.2) {
@@ -141,13 +141,13 @@ Future<Ablauf> _pinseln(Werkbank w) async {
 final szenen = {
   for (final s in [
     Szene('01_gewitter', akte: 'ravensmoor', dauer: 2.8,
-        zeilen: const [Zeile('Ein|Gewitter.', 'A|thunderstorm.', von: 0.5)], tun: (w) => _karte(w, 'ravensmoor_02', [(0, [_rechts, _runter])], stelle: (6.5, 17.5), zoom: 1.15)),
+        zeilen: const [Zeile('Ein|Gewitter.', 'A|thunderstorm.', von: 0.5)], tun: (w) => karte(w, 'ravensmoor_02', [(0, [rechts, runter])], stelle: (6.5, 17.5), zoom: 1.15)),
     Szene('02_herrenhaus', akte: 'ravensmoor', dauer: 2.7,
-        zeilen: const [Zeile('Ein|Herrenhaus.', 'A|manor house.', von: 0.15)], tun: (w) => _karte(w, 'ravensmoor_01', [(0, [_rauf, _rechts])], stelle: (14.5, 15.5))),
+        zeilen: const [Zeile('Ein|Herrenhaus.', 'A|manor house.', von: 0.15)], tun: (w) => karte(w, 'ravensmoor_01', [(0, [rauf, rechts])], stelle: (14.5, 15.5))),
     Szene('03_toter', akte: 'ravensmoor', dauer: 2.5,
         zeilen: const [Zeile('Ein|Toter.', 'A|dead man.', von: 0.1)],
         fahrt: const [Blick(0, 1060, 620, 1.18), Blick(2.9, 1130, 690, 1.4)],
-        tun: (w) => _karte(w, 'ravensmoor_02', [(0.3, [_rechts]), (0.42, [])], stelle: (10.9, 6.9), zoom: 1.6)),
+        tun: (w) => karte(w, 'ravensmoor_02', [(0.3, [rechts]), (0.42, [])], stelle: (10.9, 6.9), zoom: 1.6)),
     Szene('04_verhoer', akte: 'ravensmoor', dauer: 6, faktor: 1.5,
         zeilen: const [Zeile('Finde|die Lüge.', 'Find|the lie.', von: 0.4, bis: 3.35, rechts: true)],
         tun: _ueberfuehren),
@@ -157,12 +157,12 @@ final szenen = {
         zeilen: const [Zeile('Zieh die Fäden|zusammen.', 'Pull the threads|together.', von: 0.9)],
         tun: (w) async {
           await w.wand('nachtexpress_02', 'f_bett', 'f_holz', mitte: 'f_bett', blick: 1.05, ohne: const {'ne_leuchter', 'f_laterne', 'f_gong', 'f_gewicht', 'f_passt_nicht', 'f_mappe', 'f_strom'});
-          return _dann([(1.4, () => w.faden!.up())]);
+          return dann([(1.4, () => w.faden!.up())]);
         }),
     Szene('07_nachtexpress', akte: 'nachtexpress', dauer: 4,
         zeilen: const [Zeile('Ein Nachtzug|im Schnee.', 'A night train|in the snow.', von: 0.3)], 
         fahrt: const [Blick(0, 960, 540, 1), Blick(4.4, 960, 500, 1.1)],
-        tun: (w) => _karte(w, 'nachtexpress_01', [(0.1, [_links, _rauf])], stelle: (7.5, 9.5))),
+        tun: (w) => karte(w, 'nachtexpress_01', [(0.1, [links, rauf])], stelle: (7.5, 9.5))),
     Szene('08_blue_palm', akte: 'blue_palm', dauer: 4,
         zeilen: const [Zeile('Ein Motel|im Neonlicht.', 'A motel|in neon light.', von: 0.3)],
         tun: (w) async {
@@ -172,20 +172,20 @@ final szenen = {
             await w.t.sendKeyEvent(LogicalKeyboardKey.enter);
             await w.warte(6);
           }
-          await _karteFassen(w.t);
+          await karteFassen(w.t);
           await w.laufe(const Duration(seconds: 3));
-          return _laufe(w.t, [(0.1, [_links, _runter]), (1.1, [_rechts, _runter])]);
+          return laufe(w.t, [(0.1, [links, runter]), (1.1, [rechts, runter])]);
         }),
     Szene('09_sendeschluss', akte: 'sendeschluss', dauer: 4,
-        zeilen: const [Zeile('Ein Fernsehstudio|nach Sendeschluss.', 'A television studio|after sign-off.', von: 0.3)], tun: (w) => _karte(w, 'sendeschluss_01', [(0.1, [_rechts, _runter])])),
+        zeilen: const [Zeile('Ein Fernsehstudio|nach Sendeschluss.', 'A television studio|after sign-off.', von: 0.3)], tun: (w) => karte(w, 'sendeschluss_01', [(0.1, [rechts, runter])])),
     Szene('10_gemeinsam', akte: 'haelfte', dauer: 4,
         zeilen: const [Zeile('Allein, reihum|oder online.', 'Alone, in turns|or online.', von: 0.4)],
         tun: (w) async {
           MordakteGame.debugInitialZoom = 1.3;
           final r = await zuDritt(w, 'geschichte_03');
-          await _karteFassen(w.t);
+          await karteFassen(w.t);
           return _zugleich([
-            _laufe(w.t, [(0.4, [_links]), (1.4, [_links, _runter]), (2.6, [])]),
+            laufe(w.t, [(0.4, [links]), (1.4, [links, runter]), (2.6, [])]),
             (s) async {
               r.mira.bewegt(r.x - 1.8 + s * 0.3, r.y + 1.2 - s * 0.5, 3, r.raum);
               r.ole.bewegt(r.x + 1.6 - s * 0.3, r.y + 0.4 + s * 0.5, 2, r.raum);
@@ -208,7 +208,7 @@ final szenen = {
           Future<void> waehle(int i) async => w.t.widget<Plakatreihe>(find.byType(Plakatreihe)).onWahl(i);
           final titel = w.t.widget<Plakatreihe>(find.byType(Plakatreihe)).titel;
           int wo(String akte) => titel.indexWhere((f) => f.id == akte);
-          return _dann([
+          return dann([
             for (final (i, akte) in ['siegel', 'abendfrieden', 'gewoelbe'].indexed) (0.4 + i * 0.5, () => waehle(wo(akte))),
             (1.95, () => waehle(0)),
           ]);

@@ -530,6 +530,9 @@ abstract class WeltSzene implements GameSession, SzenenErweiterung, SzenenMitspi
   @override
   List<Offset> get kameraZiele => _kameraZiele;
 
+  @override
+  Offset? get kameraBlick => null;
+
   // ---------------------------------------------------------------------------
   // SzenenGlanz: offene Abstecher funkeln an ihrem Ort
 

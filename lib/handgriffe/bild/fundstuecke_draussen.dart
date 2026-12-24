@@ -15,17 +15,27 @@ final Map<String, Fundstueck> _draussen = {
   }),
   'ahornblatt': Fundstueck(6, 6, (s) {
     final f = s.wahl(const Color(0xFFC4522A));
-    final o = <Offset>[];
-    const r = <double>[2.9, 1.3, 2.5, 1.1, 2.1, 0.7, 2.1, 1.1, 2.5, 1.3];
-    for (var i = 0; i < 10; i++) {
-      final w = -math.pi / 2 + i / 10 * math.pi * 2;
-      o.add(Offset(math.cos(w) * r[i], math.sin(w) * r[i]));
+    // Die rechte Hälfte von der Spitze bis zum Stiel, die linke spiegelt sie.
+    const halb = [
+      (0.0, -3.1), (0.42, -2.1), (0.95, -2.3), (0.78, -1.05), (1.5, -1.95), (1.72, -1.5), (2.55, -1.72), (2.3, -0.95), (2.95, -0.62), //
+      (1.72, 0.22), (1.92, 0.78), (0.95, 0.66), (0.1, 0.9),
+    ];
+    final o = [for (final (x, y) in halb) Offset(x, y), for (final (x, y) in halb.reversed) Offset(-x, y)];
+    final p = vieleck([for (final e in o) e + Offset(s.z.zwischen(-0.07, 0.07), s.z.zwischen(-0.07, 0.07))]);
+    s.strang(Path()..moveTo(0, 0.7)..quadraticBezierTo(0.1, 2, 0.7, 3), ton(f, -0.25), 0.17, h: 0.2);
+    s.koerper(p, f, h: 0.3, kante: 0.09, glanz: 0.24, tief: 0.32);
+    s.c.save();
+    s.c.clipPath(p);
+    s.hauch(const Offset(0, 0.4), 1.9, const Color(0x44F2C04A));
+    for (final (x, y) in const [(0.0, -2.8), (1.75, -1.65), (-1.75, -1.65), (2.6, -0.6), (-2.6, -0.6), (1.6, 0.5), (-1.6, 0.5)]) {
+      final ende = Offset(x, y), n = Offset(-y, x) / ende.distance;
+      s.strich(const Offset(0, 0.7), ende, ton(f, -0.4).withValues(alpha: 0.8), 0.09);
+      for (final (weit, seite) in const [(0.4, 1.0), (0.55, -1.0), (0.72, 1.0)]) {
+        final a = Offset.lerp(const Offset(0, 0.7), ende, weit)!;
+        s.strich(a, a + ende * 0.14 + n * 0.32 * seite, ton(f, -0.35).withValues(alpha: 0.5), 0.05);
+      }
     }
-    s.koerper(vieleck(o), f, h: 0.28, kante: 0.1);
-    for (final i in const [0, 2, 4, 6, 8]) {
-      s.strich(const Offset(0, 0.6), o[i] * 0.85, ton(f, -0.35), 0.08);
-    }
-    s.strich(const Offset(0, 0.6), const Offset(0.4, 3.2), ton(f, -0.4), 0.16);
+    s.c.restore();
   }),
   'laub': Fundstueck(20, 17, (s) {
     const farben = [Color(0xFFB06A2A), Color(0xFF8A4A20), Color(0xFFC98A34), Color(0xFF6E3A1C), Color(0xFFA8842E), Color(0xFF7C5A2A)];

@@ -28,14 +28,16 @@ Beispiele zum Abschreiben: `test/handgriffe/szenen.dart`. Ansehen:
 `flutter test tool/bild/handgriff_bogen_test.dart` (Bilder in `build/bild/`,
 `GERAET=pc` für quer).
 
+Eine neue Art braucht außerdem eine Schublade im Rätselkabinett, siehe `docs/KABINETT.md`.
+
 ## `nahaufnahme`: eine Stelle absuchen
 
 | Feld | Bedeutung |
 | --- | --- |
 | `titel`, `auftrag`, `ende` | Überschrift, ein Satz, Text auf der letzten Karte (darf fehlen) |
-| `grund` | `schreibtisch`, `dielen`, `parkett`, `teppich`, `laeufer`, `erde`, `gras`, `stein`, `pflaster`, `fliesen`, `sand`, `schnee`, `asphalt`, `samt`, `leinen`, `metall`, `papier`, `kork`, `wasser` |
-| `grundfarbe` | andere Farbe für den Grund |
-| `rahmen` | `schublade`, `koffer`, `kiste`, `grube` |
+| `grund` | `schreibtisch`, `dielen`, `parkett`, `teppich`, `laeufer`, `erde`, `gras`, `stein`, `pflaster`, `fliesen`, `sand`, `schnee`, `asphalt`, `samt`, `leinen`, `metall`, `papier`, `kork`, `wasser`; als Ort: `fenster`, `eisfenster`, `fensterplatz` (Fenster mit Teppich davor), `klavier`, `schreibmaschine`, `schrank`, `regal`, `wand`, `uhrkasten`, `muenztelefon` |
+| `grundfarbe` | andere Farbe für den Grund (bei Fenster, Schrank und Regal: das Holz) |
+| `rahmen` | `schublade`, `koffer`, `kiste`, `grube`, `kamin`, `ofen`, `handschuhfach` |
 | `licht` | `dunkel`: man sieht nur im Kegel der Lampe |
 | `belag` | `staub`, `sand`, `asche`, `schnee`, `erde`, `gras` (Moos auf Stein): muss weggepinselt werden |
 | `funde` | was man findet, siehe unten |
@@ -49,7 +51,15 @@ Einheiten von der Mitte aus, etwa ein Tropfen auf einem Deckel) und `sicht`: `of
 Streiflicht), `uv` (nur unter UV-Licht), `pinsel` (unter dem Belag). Die Werkzeuge
 in der Leiste ergeben sich daraus.
 
-`was` ist eins von: `blatt`, `ahornblatt`, `laub`, `zweig`, `bluete`, `feder`, `kiesel`, `erdklumpen`, `samen`, `muschel`, `skarabaeus`, `tonscherbe`, `papyrus`, `pinsel`, `spachtel`, `tasse`, `tasse_leer`, `teller`, `loeffel`, `brieföffner`, `schere`, `garnrolle`, `kerze`, `wachs`, `glassplitter`, `scherbe`, `schraube`, `zahnrad`, `draht`, `gluehbirne`, `filmrolle`, `tonband`, `mikrofon`, `lampe`, `seil`, `tuch`, `kissen`, `schachtel`, `knopf`, `haar`, `faden`, `stofffetzen`, `schluessel`, `schluesselbund`, `muenze`, `ring`, `ohrring`, `perle`, `kette`, `uhr`, `armbanduhr`, `brille`, `handschuh`, `taschentuch`, `streichholz`, `streichholzschachtel`, `lippenstift`, `spiegel`, `kamm`, `flaeschchen`, `pille`, `nadel`, `krawattennadel`, `geldschein`, `zettel`, `halbblatt`, `brief`, `umschlag`, `telegramm`, `zeitung`, `papiere`, `foto`, `karte`, `fahrkarte`, `buch`, `notizbuch`, `fuellfeder`, `bleistift`, `tintenfass`, `stempel`, `siegel`, `schattenriss`, `schuhabdruck`, `absatzabdruck`, `pfotenabdruck`, `fingerabdruck`, `handabdruck`, `fleck`, `tassenrand`, `kratzer`, `staubrand`, `schleifspur`, `reifenspur`, `durchdruck`, `pulver`, `maske`, `buendel`, `tonkassette`, `stimmgabel`, `spinnwebe`, `schatulle`, `brot`, `eis`, `kohle`, `brandrest`, `leuchter`, `torte`, `sicherung`, `sicherung_durch`, `heissluftpistole`, `kuvert`, `siegelring`, `schnupftuch`, `zimtstange`, `scheit`, `splitter`, `topfdeckel`, `halbe_pfanne`, `sonnenanhaenger`, `stecker`, `farbband`, `pelz`, `sack`, `muellsack`, `buegel`, `karton`, `filmdose`, `filmkamera`, `brautstrauss`, `stiftstummel`, `perueckennadel`, `klebeband`, `fliege`, `pailletten`, `theaterdolch`, `peruecke`, `holzkopf`, `anhaenger`, `kruemel`, `plan`, `eisflaeche`, `socken`, `drahtbaum`, `preisschild`, `einmachglas`, `gartenzwerg`, `wurzel`, `spaten`, `fingerhut`, `angelfliege`, `glocke`, `pflanzschild`, `tomate`, `blumentopf`, `rose`, `giesskanne`, `pokal`, `siegellack`, `siegelmasse`, `farbstrich`, `mondsiegel`, `teedose`, `kamelbild`, `ladenschild`, `stulle`, `schachfigur`, `stroh`, `glasstein`, `quaste`, `radiergummi`, `silberhammer`, `blechdose`, `kartenrolle`, `hutschleife`, `tonkrug`, `dattel`, `eisbecher`, `teeblaetter`, `seidenpapier`, `handy`, `eulenhandy`, `beschlag`, `schokolade`, `knieabdruck`, `cordabdruck`, `muenzschatulle`, `messingdaumen`, `schal`, `saege`, `notentuch`, `aushang`, `scherenstufe`, `zinnsoldat`, `stiefel`, `pendel`, `motte`, `inschrift`, `stollen`, `hammerdruck`, `rotpinsel`.
+Im `regal`, im `schrank` und auf der Bank am Fenster stehen die Dinge von selbst
+richtig: Jedes rutscht auf das nächste Brett unter seinem Punkt, auch nach dem
+Wegschieben. Im `schrank` hängen `mantel` und `pelzmantel` an der Stange und gleiten
+beim Schieben zur Seite; Flaches (Fleck, Pulver, Spur) liegt auf dem Brett. Was am
+Fensterglas klebt (`sprung`, `eisriegel`), bleibt, wo es ist. Eine Szene ansehen:
+`SZENEN='content/handgriffe/nachtexpress.json|Im Klavier' flutter test tool/bild/nahaufnahme_bogen_test.dart`
+(`HOCH=1` für das Handy).
+
+`was` ist eins von: `blatt`, `ahornblatt`, `laub`, `zweig`, `bluete`, `feder`, `kiesel`, `erdklumpen`, `samen`, `muschel`, `skarabaeus`, `tonscherbe`, `papyrus`, `pinsel`, `spachtel`, `tasse`, `tasse_leer`, `teller`, `loeffel`, `brieföffner`, `schere`, `garnrolle`, `kerze`, `wachs`, `glassplitter`, `scherbe`, `schraube`, `zahnrad`, `draht`, `gluehbirne`, `filmrolle`, `tonband`, `mikrofon`, `lampe`, `seil`, `tuch`, `kissen`, `schachtel`, `knopf`, `haar`, `faden`, `stofffetzen`, `schluessel`, `schluesselbund`, `muenze`, `ring`, `ohrring`, `perle`, `kette`, `uhr`, `armbanduhr`, `brille`, `handschuh`, `taschentuch`, `streichholz`, `streichholzschachtel`, `lippenstift`, `spiegel`, `kamm`, `flaeschchen`, `pille`, `nadel`, `krawattennadel`, `geldschein`, `zettel`, `halbblatt`, `brief`, `umschlag`, `telegramm`, `zeitung`, `papiere`, `foto`, `karte`, `fahrkarte`, `buch`, `notizbuch`, `fuellfeder`, `bleistift`, `tintenfass`, `stempel`, `siegel`, `schattenriss`, `schuhabdruck`, `absatzabdruck`, `pfotenabdruck`, `fingerabdruck`, `handabdruck`, `fleck`, `tassenrand`, `kratzer`, `staubrand`, `schleifspur`, `reifenspur`, `durchdruck`, `pulver`, `maske`, `buendel`, `tonkassette`, `stimmgabel`, `spinnwebe`, `schatulle`, `brot`, `eis`, `kohle`, `brandrest`, `leuchter`, `torte`, `sicherung`, `sicherung_durch`, `heissluftpistole`, `kuvert`, `siegelring`, `schnupftuch`, `zimtstange`, `scheit`, `splitter`, `topfdeckel`, `halbe_pfanne`, `sonnenanhaenger`, `stecker`, `farbband`, `pelz`, `sack`, `muellsack`, `buegel`, `karton`, `filmdose`, `filmkamera`, `brautstrauss`, `stiftstummel`, `perueckennadel`, `klebeband`, `fliege`, `pailletten`, `theaterdolch`, `peruecke`, `holzkopf`, `anhaenger`, `kruemel`, `plan`, `eisflaeche`, `socken`, `drahtbaum`, `preisschild`, `einmachglas`, `gartenzwerg`, `wurzel`, `spaten`, `fingerhut`, `angelfliege`, `glocke`, `pflanzschild`, `tomate`, `blumentopf`, `rose`, `giesskanne`, `pokal`, `siegellack`, `siegelmasse`, `farbstrich`, `mondsiegel`, `teedose`, `kamelbild`, `ladenschild`, `stulle`, `schachfigur`, `stroh`, `glasstein`, `quaste`, `radiergummi`, `silberhammer`, `blechdose`, `kartenrolle`, `hutschleife`, `tonkrug`, `dattel`, `eisbecher`, `teeblaetter`, `seidenpapier`, `handy`, `eulenhandy`, `beschlag`, `schokolade`, `knieabdruck`, `cordabdruck`, `muenzschatulle`, `messingdaumen`, `schal`, `saege`, `notentuch`, `aushang`, `scherenstufe`, `zinnsoldat`, `stiefel`, `pendel`, `motte`, `inschrift`, `stollen`, `basilikum`, `bohne`, `donnerblech`, `eisriegel`, `erbsensieb`, `erdbeere`, `herzbube`, `kieskiste`, `kokosnuss`, `lineal`, `loewenzahn`, `mantel`, `moehre`, `pelzmantel`, `salat`, `schildkroete`, `silberkasten`, `sprung`, `staerkebeutel`, `staubstreifen`, `teetasse`, `tuerchen`, `waesche`, `wasserschuessel`, `windmaschine`, `zellophan`, `zwiebel`, `zahlenschloss`, `hammerdruck`, `rotpinsel`, `wollmaus`, `koffergriff`, `reissverschluss`, `schlossblech`, `steckdose`, `jukebox`, `weste`, `schuerze`.
 
 ## `abdruck`: Fingerabdruck sichern und zuordnen
 
@@ -252,7 +262,8 @@ Gemischt wird nach der `id`, also immer gleich und nie in die Lösung.
 
 Alle kennen `titel`, `auftrag` (darf fehlen), `text` (Liste, die Aufgabe auf dem
 Blatt) und `hilfen` (Liste, der Tipp zeigt sie der Reihe nach). Sind die Hilfen
-aufgebraucht, legt der Tipp selbst Hand an. Falsch geprüft und jeder Tipp zählen als
+aufgebraucht, legt der Tipp selbst Hand an. `reihe`, `faeden`, `stempel` und `zahlenschloss`
+kennen dazu `hinweise`: Sätze unter der Aufgabe, die man durchstreichen kann. Falsch geprüft und jeder Tipp zählen als
 Patzer: ohne Patzer Güte 3, bis zwei Güte 2, sonst 1. `HandgriffSzene` nimmt hier
 einen Zwischenstand (`stand`) und meldet jeden neuen an `onStand`; er lässt sich
 als JSON speichern. Kommt später ein anderer `stand`, weil jemand mitspielt, stellt
@@ -262,7 +273,7 @@ sich die offene Aufgabe darauf ein, sobald hier niemand zieht. Ansehen: `flutter
 | `handgriff` | Was man tut | Felder |
 | --- | --- | --- |
 | `reihe` | Zettel an der Wand in die richtige Reihenfolge ziehen, ein roter Faden läuft durch alle | `teile`, schon richtig geordnet. 3 bis 8, bis etwa 85 Zeichen |
-| `faeden` | Wollfäden von Karte zu Karte spannen, umhängen, abziehen | `links`, `rechts` (gleiche Stelle gehört zusammen, gleiche Texte rechts sind austauschbar), 3 bis 8. `hinweise`: Sätze zum Durchstreichen |
+| `faeden` | Wollfäden von Karte zu Karte spannen, umhängen, abziehen | `links`, `rechts` (gleiche Stelle gehört zusammen, gleiche Texte rechts sind austauschbar), 3 bis 8 |
 | `stempel` | den Stempel auf die richtigen Antworten drücken | `optionen`, 3 bis 6. `loesung`: ihre Stellen, von 0 gezählt |
 | `zahlenschloss` | Rädchen drehen, dann den Bügel drücken | `loesung`, 2 bis 6 Zeichen. `zeichen`: was auf jedem Rädchen steht, sonst die Ziffern. `grund`, `grundfarbe`: die Kiste, sonst `dielen` |
 | `scheibe` | zwei Pappscheiben drehen, bis der Satz lesbar wird | `klartext` in Großbuchstaben ohne Umlaute, bis etwa 50 Zeichen. `schluessel`: um wie viele Buchstaben, 1 bis 25. `grund`, `grundfarbe` |
@@ -278,6 +289,7 @@ groß im Bild und lebt, ihr Gesicht gehört zum Rätsel. Die Szene steht wie die
 | `person` | Kennung aus dem Kanon, dieselbe wie im Ziel der Wahl |
 | `titel`, `auftrag` | wie oben; `auftrag` steht am Würfel, wo es einen gibt |
 | `schritte` | 2 oder 3, siehe unten |
+| `fund`, `fundfarbe` | was sie herzeigt, falls die Wahl eine Suche ist (ein Wort aus der Liste oben): steht nachher auf dem Ergebnisblatt, sonst das Notizbuch |
 | `satz` | womit sie am Ende zu erzählen anfängt. Die Aussage selbst steht erst auf der Karte danach |
 
 | `art` | Was man tut | Felder |

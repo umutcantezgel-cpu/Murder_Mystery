@@ -1128,13 +1128,13 @@
     }
   },
   "party_zug_tischruf": "Tischruf: Wie geht es weiter?",
-  "party_zug_pech_szene": "Die Spur verläuft sich kurz. Die Quelle bleibt dieselbe. Glück im Unglück: eine Marke!",
+  "party_zug_pech_szene": "Dieser Versuch geht schief. Die Spur bleibt aber da, und zum Trost gibt es eine Marke.",
   "party_zug_nochmal": "Nochmal · 3 Nachtminuten",
   "party_zug_umweg_knopf": "Umweg · 3 Nachtminuten",
   "party_zug_fund_zeigen": "Fund ansehen",
   "party_zug_protokoll": "Würfelprotokoll",
   "party_zug_kein_wurf": "Noch kein Wurf. Befragungen bleiben würfelfrei.",
-  "party_zug_wahl_bindung": "Geht der Wurf schief, versuchst du es an derselben Stelle noch einmal.",
+  "party_zug_wahl_bindung": "Geht der Wurf schief, versuchst du es hier noch einmal.",
   "logo_stamp": "Ungelöst",
   "lobby_bot_slot": "KI-Partner {n}",
   "@lobby_bot_slot": {
@@ -1314,6 +1314,9 @@
   "detektei_ton_noir": "Noir",
   "detektei_ton_humor": "Humor",
   "detektei_ton_abenteuer": "Abenteuer",
+  "detektei_reihe_geschichte": "Die Geschichte",
+  "detektei_reihe_zwischendurch": "Für zwischendurch",
+  "detektei_reihe_abende": "Krimiabende, allein oder zusammen",
   "detektei_sammlung": "Sammlung",
   "detektei_sammlung_hinweis": "Die Karten der Figuren",
   "detektei_profil": "Profil",
@@ -6262,6 +6265,10 @@
   "@handgriff_dietrich_locker": {
     "description": "Schlossknacken: dieser Stift ist noch nicht dran"
   },
+  "handgriff_dietrich_klemmt": "Dieser klemmt. Schieb ihn weiter, bis es klickt.",
+  "@handgriff_dietrich_klemmt": {
+    "description": "Schlossknacken: dieser Stift ist dran"
+  },
   "handgriff_dietrich_klick": "Klick. Jetzt loslassen.",
   "@handgriff_dietrich_klick": {
     "description": "Schlossknacken: der Stift ist hoch genug"
@@ -6903,6 +6910,60 @@
       }
     }
   },
+  "ermittlung_schritt": "Zeig mir den nächsten Schritt",
+  "ermittlung_weiter_verbinden": "Im Notizbuch gehört etwas zusammen",
+  "ermittlung_weiter_pruefen": "Genau lesen: {was}",
+  "@ermittlung_weiter_pruefen": {
+    "placeholders": {
+      "was": {
+        "type": "String"
+      }
+    }
+  },
+  "ermittlung_weiter_fragen": "Noch zu fragen: {wer}",
+  "@ermittlung_weiter_fragen": {
+    "placeholders": {
+      "wer": {
+        "type": "String"
+      }
+    }
+  },
+  "ermittlung_weiter_verhoeren": "Zur Rede stellen: {wer}",
+  "@ermittlung_weiter_verhoeren": {
+    "placeholders": {
+      "wer": {
+        "type": "String"
+      }
+    }
+  },
+  "ermittlung_weiter_zeigen": "{wer} noch etwas zeigen: {was}",
+  "@ermittlung_weiter_zeigen": {
+    "placeholders": {
+      "wer": {
+        "type": "String"
+      },
+      "was": {
+        "type": "String"
+      }
+    }
+  },
+  "ermittlung_weiter_ansehen": "Noch anzusehen: {was}",
+  "@ermittlung_weiter_ansehen": {
+    "placeholders": {
+      "was": {
+        "type": "String"
+      }
+    }
+  },
+  "ermittlung_weiter_ausprobieren": "Noch auszuprobieren: {was}",
+  "@ermittlung_weiter_ausprobieren": {
+    "placeholders": {
+      "was": {
+        "type": "String"
+      }
+    }
+  },
+  "ermittlung_weiter_umsehen": "Sieh dich noch einmal um",
   "ermittlung_am_rand": "Am Rand gefunden: {da} von {alle}",
   "@ermittlung_am_rand": {
     "placeholders": {
@@ -9536,6 +9597,10 @@
   "@party_solo_karte_ja": {
     "description": "Abend allein: die gewählte Tat auf der Karte bestätigen"
   },
+  "party_solo_nach_pech": "Wie geht es weiter?",
+  "@party_solo_nach_pech": {
+    "description": "Abend allein: Überschrift nach einem Wurf mit Pech (am Tisch „Tischruf“)"
+  },
   "party_solo_dank": "Danke fürs Ermitteln und Mitgruseln.",
   "@party_solo_dank": {
     "description": "Abend allein: letzter Satz unter dem Schlussbild"
@@ -9760,5 +9825,297 @@
   "buero_boden_gravel": "Kies",
   "buero_boden_grass": "Gras",
   "buero_boden_gasse": "Kopfstein",
-  "buero_boden_snow": "Schnee"
+  "buero_boden_snow": "Schnee",
+  "abzeichen_ohren": "Feines Gehör",
+  "@abzeichen_ohren": {
+    "description": "Abzeichen für den Ohrenzeugen"
+  },
+  "abzeichen_ohren_text": "Beschrifte im Ohrenzeugen zehn Bänder.",
+  "@abzeichen_ohren_text": {
+    "description": "Abzeichen für den Ohrenzeugen"
+  },
+  "abzeichen_goldohr": "Goldenes Ohr",
+  "@abzeichen_goldohr": {
+    "description": "Abzeichen für den Ohrenzeugen"
+  },
+  "abzeichen_goldohr_text": "Beschrifte zehn Bänder ohne Ringe und ohne Fehler.",
+  "@abzeichen_goldohr_text": {
+    "description": "Abzeichen für den Ohrenzeugen"
+  },
+  "abzeichen_zettel": "Nichts mehr ohne Zettel",
+  "@abzeichen_zettel": {
+    "description": "Abzeichen für den Ohrenzeugen"
+  },
+  "abzeichen_zettel_text": "Beschrifte alle Bänder in Poldis acht Kisten.",
+  "@abzeichen_zettel_text": {
+    "description": "Abzeichen für den Ohrenzeugen"
+  },
+  "ohr_titel": "Ohrenzeuge",
+  "ohr_unter": "Du siehst nichts. Du hörst alles.",
+  "ohr_marke": "Acht Kisten Tonband",
+  "ohr_beginnen": "Band einlegen",
+  "ohr_alle": "Alle Kisten",
+  "ohr_vorwort": "Poldi Navratil, Geräuschemacher aus Wien, hat acht Kisten voller Tonbänder hinterlassen. Auf keinem steht, wer darauf zu hören ist. Setz den Kopfhörer auf, erkenne die Leute am Gang und schreib die Zettel, die er nie geschrieben hat.",
+  "ohr_los": "Abspielen",
+  "ohr_halt": "Anhalten",
+  "ohr_zurueck": "Fünf Sekunden zurück",
+  "ohr_anfang": "Zum Anfang",
+  "ohr_tempo": "Tempo",
+  "ohr_links": "Nur linkes Ohr",
+  "ohr_rechts": "Nur rechtes Ohr",
+  "ohr_beide": "Beide Ohren",
+  "ohr_regal": "Poldis Schuhregal",
+  "ohr_regal_text": "Tippe auf Schuhe: Sie gehen ein paar Schritte. Dann tippe auf die Spur, zu der sie gehören.",
+  "ohr_hand": "{name} in der Hand. Zu welcher Spur?",
+  "@ohr_hand": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ohr_wer": "Wer geht hier?",
+  "ohr_spur": "Spur {nr}",
+  "@ohr_spur": {
+    "placeholders": {
+      "nr": {
+        "type": "int"
+      }
+    }
+  },
+  "ohr_spur_leer": "noch leer",
+  "ohr_pruefen": "Zettel prüfen",
+  "ohr_fehlt": "Auf dem Zettel ist noch etwas frei.",
+  "ohr_falsch": "{n, plural, =1{Eine Angabe stimmt nicht.} other{{n} Angaben stimmen nicht.}}",
+  "@ohr_falsch": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "ohr_welche": "Welche? (ein Stern)",
+  "ohr_nochmal": "Noch einmal hören",
+  "ohr_rat": "Poldis Rat",
+  "ohr_licht": "Licht an!",
+  "ohr_weiter": "Nächstes Band",
+  "ohr_bei_licht": "Bei Licht anhören",
+  "ohr_kisten": "Zu den Kisten",
+  "ohr_hier": "Hier ist es",
+  "ohr_hier_leer": "Halte das Band an der Stelle an und tippe auf „Hier ist es“.",
+  "ohr_hier_bei": "Markiert bei {zeit}",
+  "@ohr_hier_bei": {
+    "placeholders": {
+      "zeit": {
+        "type": "String"
+      }
+    }
+  },
+  "ohr_ringe": "Ringe zeigen",
+  "ohr_ringe_text": "Ohne Ringe zählt nur dein Gehör. Dafür gibt es ein goldenes Ohr.",
+  "ohr_gold": "Nur gehört, nichts gesehen: ein goldenes Ohr.",
+  "ohr_zu": "Öffnet nach {n} Bändern in „{kiste}“",
+  "@ohr_zu": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "kiste": {
+        "type": "String"
+      }
+    }
+  },
+  "ohr_band": "Band {nr}",
+  "@ohr_band": {
+    "placeholders": {
+      "nr": {
+        "type": "int"
+      }
+    }
+  },
+  "ohr_stand": "{n, plural, =1{Ein Band beschriftet} other{{n} Bänder beschriftet}}",
+  "@ohr_stand": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "ohr_kein_ton": "Der Ton ist aus. Darum steht unter dem Raum, was gerade zu hören wäre.",
+  "ohr_kopfhoerer": "Am besten mit Kopfhörern: Dann hörst du, ob jemand links oder rechts geht. Zu zweit geht es auch: Eine Person hat die Kopfhörer, die andere den Zettel, und ihr müsst reden.",
+  "ohr_reihe": "Tippe sie der Reihe nach an.",
+  "ohr_weniger": "Eins weniger",
+  "ohr_mehr": "Eins mehr",
+  "ohr_laedt": "Das Band wird eingelegt …",
+  "ohr_klang": "{name, select, absatz{Spitze Absätze} stiefel{Schwere Stiefel} schlappen{Pantoffeln} gummi{Quietschende Gummisohlen} holz{Hohles Holz} schlurf{Schleifende Sohlen} nagel{Genagelte Schuhe} barfuss{Nackte Füße} pfote{Pfoten mit Krallen} sandale{Leichte Sandalen} leder{Knarzendes Leder} sporn{Stiefel mit Schnallen} rad{Ein quietschendes Rad} socke{Socken} stock{Ein Stock} tuer{Eine Tür} other{Ein Geräusch}}",
+  "@ohr_klang": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "party_karte_endgueltig": "Das ist endgültig. Die anderen Möglichkeiten fallen in dieser Entscheidung dann weg.",
+  "@party_karte_endgueltig": {
+    "description": "Bestätigen einer Entscheidung: was danach nicht mehr geht"
+  },
+  "kab_titel": "Rätselkabinett",
+  "kab_unter": "Ein alter Schrank mit vielen Schubladen. In jeder liegt etwas, das man mit den Händen löst.",
+  "kab_marke": "Knobeln",
+  "kab_stand": "{n} von {m} Rätseln der Geschichte gestempelt",
+  "@kab_stand": {"placeholders": {"n": {"type": "int"}, "m": {"type": "int"}}},
+  "kab_tag_titel": "Runde des Tages",
+  "kab_tag_text": "Fünf Aufgaben, für alle dieselben. Montags leicht, sonntags knifflig.",
+  "kab_tag_fertig": "Für heute geschafft. Um Mitternacht liegen fünf neue auf dem Tablett.",
+  "kab_tag_los": "Runde beginnen",
+  "kab_tag_weiter": "Weiter mit Aufgabe {n}",
+  "@kab_tag_weiter": {"placeholders": {"n": {"type": "int"}}},
+  "kab_tag_serie": "{n, plural, =1{1 Tag} other{{n} Tage}} in Folge",
+  "@kab_tag_serie": {"placeholders": {"n": {"type": "int"}}},
+  "kab_tag_nr": "Aufgabe {n} von {m}",
+  "@kab_tag_nr": {"placeholders": {"n": {"type": "int"}, "m": {"type": "int"}}},
+  "kab_tag_ende": "Runde geschafft",
+  "kab_tag_sauber": "Alle fünf ohne einen einzigen Tipp. Davon erzählt man sich im Treppenhaus.",
+  "kab_tag_gut": "Fünf Aufgaben, fünf Stempel. Morgen liegen neue bereit.",
+  "kab_tag_teilen": "Ergebnis verschicken",
+  "kab_tag_teilen_text": "Mordakte, die Knobelrunde vom {datum}: {stempel} in {zeit}. Schaffst du sie auch?",
+  "@kab_tag_teilen_text": {"placeholders": {"datum": {"type": "String"}, "stempel": {"type": "String"}, "zeit": {"type": "String"}}},
+  "kab_zeit": "Zeit {zeit}",
+  "@kab_zeit": {"placeholders": {"zeit": {"type": "String"}}},
+  "kab_frisch": "Frische Aufgabe",
+  "kab_frisch_text": "Jedes Mal eine neue. Wer eine Stufe löst, darf an die nächste.",
+  "kab_stufe": "Stufe {n}",
+  "@kab_stufe": {"placeholders": {"n": {"type": "int"}}},
+  "kab_stufe_zu": "Stufe {n}, noch verschlossen",
+  "@kab_stufe_zu": {"placeholders": {"n": {"type": "int"}}},
+  "kab_geschichte": "Aus der Geschichte",
+  "kab_verschlossen": "{n, plural, =1{Eine Karte ist noch verschlossen. Sie kommt mit einem späteren Kapitel.} other{{n} Karten sind noch verschlossen. Sie kommen mit späteren Kapiteln.}}",
+  "@kab_verschlossen": {"placeholders": {"n": {"type": "int"}}},
+  "kab_alle_da": "Alle Karten dieser Schublade liegen offen.",
+  "kab_fach_stand": "{n} von {m}",
+  "@kab_fach_stand": {"placeholders": {"n": {"type": "int"}, "m": {"type": "int"}}},
+  "kab_fach_neu": "immer neu",
+  "kab_geloest_mal": "{n, plural, =1{1 frische Aufgabe gelöst} other{{n} frische Aufgaben gelöst}}",
+  "@kab_geloest_mal": {"placeholders": {"n": {"type": "int"}}},
+  "kab_rang_0": "Neuling",
+  "kab_rang_1": "Lehrling",
+  "kab_rang_2": "Geselle",
+  "kab_rang_3": "Meister",
+  "kab_rang_neu": "Neuer Rang in dieser Schublade: {rang}",
+  "@kab_rang_neu": {"placeholders": {"rang": {"type": "String"}}},
+  "kab_sauber": "Ohne Hilfe",
+  "kab_gut": "Gelöst",
+  "kab_hilfe": "Mit Hilfe",
+  "kab_ungestempelt": "noch ohne Stempel",
+  "kab_noch_einmal": "Noch einmal",
+  "kab_naechste": "Nächste Aufgabe",
+  "kab_stempel_besser": "Löse sie ohne Tipp und ohne Fehler, dann wird der Stempel golden.",
+  "kab_verschicken": "Diese Aufgabe verschicken",
+  "kab_verschicken_text": "Mordakte, eine Aufgabe aus dem Rätselkabinett: „{titel}“. Kommst du ohne Tipp aus?",
+  "@kab_verschicken_text": {"placeholders": {"titel": {"type": "String"}}},
+  "kab_kopiert": "Kopiert. Du kannst es jetzt einfügen.",
+  "kab_zur_lade": "Zur Schublade",
+  "kab_zum_schrank": "Zum Schrank",
+  "kab_ueberraschung": "Überrasch mich",
+  "kab_ueberraschung_text": "Irgendetwas, das du lange nicht hattest",
+  "kab_kaputt": "Diese Aufgabe gibt es nicht. Vielleicht fehlt am Ende der Adresse etwas.",
+  "kab_stimmt": "Stimmt.",
+  "kab_alle": "Schrank öffnen",
+  "kab_plakat_stand": "{n, plural, =1{1 Runde geschafft} other{{n} Runden geschafft}}",
+  "@kab_plakat_stand": {"placeholders": {"n": {"type": "int"}}},
+  "buero_zu_kabinett": "Rätselkabinett öffnen",
+  "abzeichen_stempler": "Gut gestempelt",
+  "abzeichen_stempler_text": "Löse fünfzig Rätsel der Geschichte im Kabinett oder im Kapitel ohne Hilfe.",
+  "abzeichen_tablett": "Leeres Tablett",
+  "abzeichen_tablett_text": "Schaffe zehn Runden des Tages im Rätselkabinett.",
+  "kab_turnier": "Rätselturnier",
+  "kab_turnier_text": "Zwei bis sechs Leute, ein Gerät. Jede Runde öffnet ihr eine Schublade, und alle lösen daraus eine eigene Aufgabe.",
+  "kab_turnier_los": "Turnier beginnen",
+  "kab_turnier_auf": "Turnier aufstellen",
+  "kab_turnier_wer": "Wer spielt mit?",
+  "kab_turnier_name": "Name",
+  "kab_turnier_gesicht": "Anderes Gesicht für {name}",
+  "@kab_turnier_gesicht": {"placeholders": {"name": {"type": "String"}}},
+  "kab_turnier_dazu": "Noch jemand",
+  "kab_turnier_weg": "{name} spielt nicht mit",
+  "@kab_turnier_weg": {"placeholders": {"name": {"type": "String"}}},
+  "kab_turnier_runden": "Runden",
+  "kab_turnier_schwer": "Wie knifflig?",
+  "kab_turnier_leicht": "Gemütlich",
+  "kab_turnier_mittel": "Ordentlich",
+  "kab_turnier_hart": "Knifflig",
+  "kab_turnier_dauer": "Dauert etwa {n} Minuten.",
+  "@kab_turnier_dauer": {"placeholders": {"n": {"type": "int"}}},
+  "kab_turnier_runde": "Runde {n} von {m}",
+  "@kab_turnier_runde": {"placeholders": {"n": {"type": "int"}, "m": {"type": "int"}}},
+  "kab_turnier_sucht": "{name} sucht aus",
+  "@kab_turnier_sucht": {"placeholders": {"name": {"type": "String"}}},
+  "kab_turnier_warum": "Wer hinten liegt, darf die Schublade wählen. Und wer wählt, fängt an.",
+  "kab_turnier_warum_erst": "Noch liegt niemand hinten. Darum fängt {name} einfach an.",
+  "@kab_turnier_warum_erst": {"placeholders": {"name": {"type": "String"}}},
+  "kab_turnier_dran": "{name} ist dran",
+  "@kab_turnier_dran": {"placeholders": {"name": {"type": "String"}}},
+  "kab_turnier_gib": "Gib das Gerät an {name}. Die Uhr läuft erst, wenn die Aufgabe daliegt.",
+  "@kab_turnier_gib": {"placeholders": {"name": {"type": "String"}}},
+  "kab_turnier_zusehen": "Zusehen ist erlaubt. Jeder bekommt eine andere Aufgabe.",
+  "kab_turnier_bereit": "Ich bin so weit",
+  "kab_turnier_davor": "{name}: {stempel}, {zeit}",
+  "@kab_turnier_davor": {"placeholders": {"name": {"type": "String"}, "stempel": {"type": "String"}, "zeit": {"type": "String"}}},
+  "kab_turnier_auf_wort": "Aufgegeben",
+  "kab_turnier_aufgeben": "Aufgeben?",
+  "kab_turnier_aufgeben_text": "Dann gibt es in dieser Runde keine Punkte für {name}.",
+  "@kab_turnier_aufgeben_text": {"placeholders": {"name": {"type": "String"}}},
+  "kab_turnier_doch": "Weiterspielen",
+  "kab_turnier_ja": "Aufgeben",
+  "kab_turnier_stand": "So steht es",
+  "kab_turnier_punkte": "{n, plural, =1{1 Punkt} other{{n} Punkte}}",
+  "@kab_turnier_punkte": {"placeholders": {"n": {"type": "int"}}},
+  "kab_turnier_regel": "Ohne Hilfe gibt es drei Punkte, gelöst zwei, mit Hilfe einen. Wer am schnellsten war, bekommt zwei dazu.",
+  "kab_turnier_naechste": "Nächste Runde",
+  "kab_turnier_zum_ende": "Zur Siegerehrung",
+  "kab_turnier_sieg": "{name} gewinnt",
+  "@kab_turnier_sieg": {"placeholders": {"name": {"type": "String"}}},
+  "kab_turnier_gleich": "Gleich viele Punkte. {name} war nur schneller.",
+  "@kab_turnier_gleich": {"placeholders": {"name": {"type": "String"}}},
+  "kab_turnier_sieg_text": "Der Schrank verbeugt sich. Es klemmt kurz, dann geht es wieder.",
+  "kab_turnier_revanche": "Revanche",
+  "kab_turnier_teilen_text": "Mordakte, Rätselturnier: {liste}. Wer traut sich beim nächsten Mal?",
+  "@kab_turnier_teilen_text": {"placeholders": {"liste": {"type": "String"}}},
+  "kab_turnier_abbruch": "Turnier beenden?",
+  "kab_turnier_abbruch_text": "Der Punktestand geht dabei verloren.",
+  "kab_turnier_abbruch_ja": "Beenden",
+  "kab_mehr": "Weitere Karten ({n})",
+  "@kab_mehr": {"placeholders": {"n": {"type": "int"}}},
+  "ohr_tag": "Band des Tages",
+  "ohr_tag_text": "Für alle dasselbe, montags leicht, sonntags schwer.",
+  "ohr_tag_fertig": "Für heute beschriftet. Morgen liegt ein neues da.",
+  "ohr_serie": "{n, plural, =1{Ein Tag am Stück} other{{n} Tage am Stück}}",
+  "ohr_lose": "Lose Bänder",
+  "ohr_lose_text": "Ein ganzer Karton ohne Reihenfolge. Er wird nie leer.",
+  "ohr_leicht": "Leicht",
+  "ohr_mittel": "Mittel",
+  "ohr_schwer": "Schwer",
+  "ohr_lose_stand": "{n, plural, =1{Ein loses Band beschriftet} other{{n} lose Bänder beschriftet}}",
+  "ohr_fund": "Fund {nr}",
+  "@ohr_serie": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@ohr_lose_stand": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@ohr_fund": {
+    "placeholders": {
+      "nr": {
+        "type": "int"
+      }
+    }
+  }
 }

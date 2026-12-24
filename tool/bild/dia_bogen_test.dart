@@ -19,6 +19,7 @@ import 'package:mordakte/game/game_view.dart';
 import 'package:mordakte/party/daten.dart';
 import 'package:mordakte/party/dia_session.dart';
 import 'package:mordakte/party/diashow_ansicht.dart';
+import 'package:mordakte/party/einleitungsbilder.dart';
 import 'package:mordakte_core/mordakte_core.dart';
 
 import '../../test/party_widgets/hilfe.dart' show echteSchriften;
@@ -30,11 +31,11 @@ void main() {
   testWidgets('Kontaktbogen der Diashow', (t) async {
     final fall = Platform.environment['AKTE'] ?? 'schlosskeller';
     final d = (await t.runAsync(() => PartyDaten.laden(rootBundle, fall: fall)))!;
-    final show = d.diashow;
+    final show = d.diashow ?? einleitungsbilder(fall);
     expect(show, isNotNull, reason: '$fall hat keine Diashow');
-    expect(pruefeDiashow(show!, d.kanon, (k) => d.texte.sammlung.bausteine[k]), isEmpty);
+    if (d.diashow != null) expect(pruefeDiashow(show!, d.kanon, (k) => d.texte.sammlung.bausteine[k]), isEmpty);
     const breite = 380.0, spalten = 3;
-    final zeilen = (show.dias.length / spalten).ceil();
+    final zeilen = (show!.dias.length / spalten).ceil();
     t.view.physicalSize = Size(breite * spalten + 40, zeilen * 300 + 40);
     t.view.devicePixelRatio = 1;
     addTearDown(t.view.resetPhysicalSize);
@@ -55,7 +56,7 @@ void main() {
                   SizedBox(
                     width: breite,
                     // Mitten in der Fahrt: Schwenk und Zoom sind zu sehen.
-                    child: DiashowAnsicht(daten: d, nr: i, beschriftung: '${i + 1}', testUhr: () => DiaSession.fahrtSekunden / 2),
+                    child: DiashowAnsicht(daten: d, show: show, nr: i, beschriftung: '${i + 1}', testUhr: () => DiaSession.fahrtSekunden / 2),
                   ),
               ],
             ),
@@ -119,7 +120,7 @@ void main() {
           body: Center(
             child: RepaintBoundary(
               key: gross,
-              child: SizedBox(width: 900, child: DiashowAnsicht(daten: d, nr: 1, beschriftung: '2', testUhr: () => DiaSession.fahrtSekunden / 2)),
+              child: SizedBox(width: 900, child: DiashowAnsicht(daten: d, show: show, nr: 1, beschriftung: '2', testUhr: () => DiaSession.fahrtSekunden / 2)),
             ),
           ),
         ),

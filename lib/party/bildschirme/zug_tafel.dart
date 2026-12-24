@@ -24,8 +24,11 @@ import 'selbst_suchen.dart';
 /// (oder antippt), darunter die Chancen als Balken. Weder Bild noch Animation ermitteln das
 /// Ergebnis; allein der Zugkern würfelt.
 class WuerfelTafel extends StatefulWidget {
-  const WuerfelTafel({super.key, required this.sitzung});
+  const WuerfelTafel({super.key, required this.sitzung, this.onFragen});
   final PartySitzung sitzung;
+
+  /// Steht hier eine Person, fragt man sie gleich an Ort und Stelle über der Karte.
+  final VoidCallback? onFragen;
 
   @override
   State<WuerfelTafel> createState() => _WuerfelTafelState();
@@ -87,7 +90,7 @@ class _WuerfelTafelState extends State<WuerfelTafel> {
         if (darf) ...[
           // Gibt es hier etwas zum Anfassen, geht es auch ganz ohne Würfel.
           if (handarbeit)
-            MKnopf(key: const Key('selbst-suchen'), text: s.selbstFragen ? oberflaeche.befragen_knopf : oberflaeche.selbst_knopf, icon: s.selbstFragen ? Icons.forum_rounded : Icons.search_rounded, gross: true, onPressed: () => selbstSuchen(context, s)),
+            MKnopf(key: const Key('selbst-suchen'), text: s.selbstFragen ? oberflaeche.befragen_knopf : oberflaeche.selbst_knopf, icon: s.selbstFragen ? Icons.forum_rounded : Icons.search_rounded, gross: true, onPressed: s.selbstFragen && widget.onFragen != null ? widget.onFragen : () => selbstSuchen(context, s)),
           MKnopf(text: s.ui('ui.zug.werfen'), gross: !handarbeit, art: handarbeit ? MKnopfArt.zweit : MKnopfArt.haupt, onPressed: wirf),
         ] else
           Text(oberflaeche.online_wuerfelt(s.wuerfelPate), key: const ValueKey('wuerfelt-gerade'), style: t.ueberschrift),
@@ -521,7 +524,7 @@ class TischrufTafel extends StatelessWidget {
             // „Eine Marke dazu; danach Nochmal oder Umweg“ sagt sonst die Frage darunter noch einmal.
             Wurfwort(sitzung: s, wurf: wurf, gross: true, folge: verwischt || s.zug!.istAbstecher),
             const SizedBox(height: MMass.s16),
-            MGanzwortText(s.ui('ui.zug.tischruf'), style: t.ueberschrift.copyWith(fontSize: breit ? 32 : 23)),
+            MGanzwortText(s.ui(s.solo ? 'ui.solo.nach_pech' : 'ui.zug.tischruf'), style: t.ueberschrift.copyWith(fontSize: breit ? 32 : 23)),
             const SizedBox(height: MMass.s8),
             // „Dein Moment“ (Finale §3.4): Die Spur verwischt; der Tisch ruft nochmal oder einen Umweg.
             Text(s.ui(verwischt ? 'einfluss.verwischt' : 'ui.zug.pech_szene'), style: t.text),

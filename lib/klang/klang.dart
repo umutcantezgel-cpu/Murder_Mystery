@@ -3,7 +3,8 @@ import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
-import 'package:flutter/services.dart' show MethodChannel, rootBundle;
+import 'package:flutter/semantics.dart';
+import 'package:flutter/services.dart' show HardwareKeyboard, KeyEvent, MethodChannel, rootBundle;
 import 'package:flutter/widgets.dart' show AppLifecycleListener;
 import 'package:mordakte_klang/mordakte_klang.dart' show geraeuschDateien, geraeuschNamen, liederMitWorten, musikDatei, tastenMitte;
 import 'package:shared_preferences/shared_preferences.dart';
@@ -92,13 +93,24 @@ class Klang {
     // Liegt die App im Hintergrund, schweigt sie; danach geht es weiter, wo sie war.
     AppLifecycleListener(onHide: () => _ruhen(true), onShow: () => _ruhen(false));
     if (kIsWeb) {
-      void beiBeruehrung(PointerEvent e) {
-        if (e is! PointerDownEvent) return;
-        GestureBinding.instance.pointerRouter.removeGlobalRoute(beiBeruehrung);
-        unawaited(_hochfahren());
+      // Wer nur mit Tasten spielt oder sich die Seite vorlesen lässt, berührt nie etwas.
+      late final void Function() los;
+      void beiBeruehrung(PointerEvent e) => e is PointerDownEvent ? los() : null;
+      void beiVorgelesenem(SemanticsActionEvent e) => los();
+      bool beiTaste(KeyEvent e) {
+        los();
+        return false;
       }
 
+      los = () {
+        GestureBinding.instance.pointerRouter.removeGlobalRoute(beiBeruehrung);
+        SemanticsBinding.instance.removeSemanticsActionListener(beiVorgelesenem);
+        HardwareKeyboard.instance.removeHandler(beiTaste);
+        unawaited(_hochfahren());
+      };
       GestureBinding.instance.pointerRouter.addGlobalRoute(beiBeruehrung);
+      SemanticsBinding.instance.addSemanticsActionListener(beiVorgelesenem);
+      HardwareKeyboard.instance.addHandler(beiTaste);
     } else {
       unawaited(_hochfahren());
     }
@@ -395,6 +407,59 @@ class Klang {
     _einmalNr++;
     if (_einmalGriff case final h?) _ausblenden(h, const Duration(milliseconds: 90));
     _einmalGriff = null;
+  }
+
+  // --- Bänder aus einzelnen Klängen ---------------------------------------------------------------
+
+  final Map<String, AudioSource> _band = {};
+  final List<SoundHandle> _bandGriffe = [];
+
+  /// Holt alle [dateien] eines Bandes (`gang_absatz2`, `szene_husten`, `atmo_regen`), damit
+  /// danach jeder Klang auf die Hundertstel kommt. Was fehlt, bleibt stumm.
+  Future<void> bandLaden(Iterable<String> dateien) async {
+    if (!_bereit) return;
+    await Future.wait([
+      for (final d in dateien.toSet())
+        if (!_band.containsKey(d))
+          () async {
+            if (RegExp('^(szene|fern|atmo)_').hasMatch(d)) {
+              if (await _hole(d) case final q?) _band[d] = q;
+              return;
+            }
+            final (name, nr) = geraeuschNamen.containsKey(d) ? (d, 1) : (d.replaceFirst(RegExp(r'\d+$'), ''), int.parse(RegExp(r'\d+$').stringMatch(d) ?? '1'));
+            if (!geraeuschNamen.containsKey(name)) return;
+            final fassungen = await _geraeusch(name);
+            if (nr <= fassungen.length) _band[d] = fassungen[nr - 1];
+          }(),
+    ]);
+  }
+
+  /// Spielt einen geladenen Klang des Bandes: [lage] links bis rechts, [tempo] wie schnell die
+  /// Spulen laufen, [ab] mittendrin. Mit [schleife] läuft er, bis [bandHalt] kommt.
+  void bandKlang(String datei, {double laut = 1, double lage = 0, double tempo = 1, Duration ab = Duration.zero, bool schleife = false}) {
+    final q = _band[datei];
+    if (q == null || !_bereit || !an.value || _verborgen) return;
+    _versuche((s) {
+      final h = s.play(q, volume: (laut * (schleife ? math.max(atmosphaere, 0.2) : effekte)).clamp(0.0, 1.4), pan: lage.clamp(-1.0, 1.0), looping: schleife);
+      if ((tempo - 1).abs() > 0.001) s.setRelativePlaySpeed(h, tempo);
+      if (ab > Duration.zero) s.seek(h, ab);
+      _bandGriffe.add(h);
+      if (_bandGriffe.length > 48) _bandGriffe.removeRange(schleife ? 0 : 1, 16);
+    });
+  }
+
+  /// Hält das Band an: Alles darauf hört auf.
+  void bandHalt() {
+    for (final h in _bandGriffe) {
+      _ausblenden(h, const Duration(milliseconds: 60));
+    }
+    _bandGriffe.clear();
+  }
+
+  /// Vergisst die Klänge des letzten Bandes.
+  void bandWeg() {
+    bandHalt();
+    _band.clear();
   }
 
   // --- Atmosphäre --------------------------------------------------------------------

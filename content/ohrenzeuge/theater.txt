@@ -1,0 +1,188 @@
+kiste theater | Das Theater | The Theatre
+unter Nach der Vorstellung trägt jeder die Schuhe eines anderen. | After the show, everybody wears somebody else's shoes.
+jahr 1955
+atmo atmo_studio 0.3
+vor Das Theater am Alsergrund, achtundneunzig Plätze, davon zwölf mit Feder. Der Requisiteur war krank, also hab ich die Schuhe verwaltet. Dreiundvierzig Paar. In der Früh ist kein einziges gestanden, wo ich es hingestellt hab. | The theatre at Alsergrund, ninety-eight seats, twelve of them with a loose spring. The props man was ill, so I looked after the shoes. Forty-three pairs. In the morning not one of them stood where I had left it.
+schluss Am Schuh hör ich, wen einer spielt. Am Takt hör ich, wer es ist. Die Schuhe kann man wechseln, so oft man will. | From the shoe I hear who somebody is playing. From the beat I hear who it is. You can change the shoes as often as you like.
+tuer gang -0.95,0.45 tuer_pendel | Garderobengang | Dressing rooms
+tuer tor 0.72,0.96 tuer_eisen | Bühnentor | Stage door
+tuer seite 0.95,0.4 vorhang | Seitenbühne | Wings
+ding thron -0.05,0.72 regung_stuhl bild=sessel | Thron | Throne
+ding krone -0.5,0.22 regung_glas bild=krone | Kronentisch | Crown table
+ding kasten 0.42,0.2 diele bild=lampe | Lichtpult | Lighting desk
+person wondra | Direktor Wondra | Mr Wondra | Direktor, spielt alle Könige. Stiefel mit Sporen, schwerer Schritt. Schraubt gern am Flachmann. | Director, plays all the kings. Spurred boots, heavy step. Likes to unscrew his hip flask.
+gang sporn 740 #a3372f eigen=deckel
+person hruschka | Frau Hruschka | Mrs Hruschka | Putzfrau. Schlappen, das rechte Knie will nicht. Summt immer. | Cleaner. Slippers, her right knee is bad. Always hums.
+gang schlappen 520 #5f8a72 eigen=summt hinkt=0.3 figur=frau
+person adele | Fräulein Adele | Miss Adele | Souffleuse. Absätze, zierlich und genau. Immer verschnupft. | Prompter. Heels, dainty and precise. Always has a cold.
+gang absatz 440 #7a4d92 eigen=schnief
+person toni | Toni | Toni | Beleuchter. Gummisohlen, schnell. Er pfeift, und das bringt am Theater Unglück. | Lighting man. Rubber soles, quick. He whistles, which is bad luck in a theatre.
+gang gummi 330 #3d6fa0 eigen=pfiff
+person lilli | Lilli | Lilli | Elevin, neunzehn. Barfuß, trippelt. Kichert. | Drama student, nineteen. Barefoot, tripping along. Giggles.
+gang barfuss 260 #d98a3d eigen=kicher figur=frau
+
+band Der König geht heim | The King Goes Home
+vor Dreiundzwanzig Uhr, der Applaus ist vorbei. Noch trägt jeder, was ihm gehört. Merken Sie sich die Takte, Sie werden sie brauchen. | Eleven at night, the applause is over. Everybody is still wearing their own. Remember the beats, you are going to need them.
+  wondra da thron
+  hruschka kommt gang krone
+  hruschka eigen
+  wondra eigen
+  wondra geht gang
+  adele kommt seite mitte
+  adele eigen
+  toni kommt tor kasten
+  toni eigen 0.8
+  adele geht gang
+? Wer ist am Ende noch auf der Bühne? | Who is still on stage at the end?
+= Frau Hruschka und der Toni | Mrs Hruschka and Toni
+- Fräulein Adele und der Toni | Miss Adele and Toni
+- Nur Frau Hruschka | Only Mrs Hruschka
+tipp Sporen klirren nach jedem Schritt ein bisschen nach. | Spurs jingle a little after every step.
+nach So gehört es sich. Der König in den Königsstiefeln, die Putzfrau in den Schlappen. Das war der letzte Abend, an dem das gestimmt hat. | That is how it should be. The king in the king's boots, the cleaner in her slippers. That was the last evening when it was true.
+
+band Falsche Füße | The Wrong Feet
+vor Eine Stunde später. Jetzt ist kein Schuh mehr dort, wo er hingehört. Glauben Sie nicht dem Klang, glauben Sie dem Takt. | An hour later. Now no shoe is where it belongs. Don't trust the sound, trust the beat.
+  toni traegt adele
+  hruschka traegt toni
+  adele traegt barfuss
+  toni kommt gang thron
+  toni macht thron
+  hruschka kommt gang krone
+  adele kommt seite kasten
+  adele eigen
+  toni geht seite
+  hruschka eigen
+? Wer hatte die Absätze an? | Who was wearing the heels?
+- adele
+= toni
+- lilli
+? Und wer die Gummisohlen? | And who was wearing the rubber soles?
+- toni
+- wondra
+= hruschka
+tipp Eine von den dreien hinkt. Das kann sie nicht ausziehen. | One of the three limps. She can't take that off.
+nach Der Toni in den Absätzen von der Adele. Er hat gesagt, er muss wissen, wie man darin zu einem Scheinwerfer hinaufkommt. Man kommt nicht hinauf. | Toni in Adele's heels. He said he needed to know how you climb up to a spotlight in them. You don't.
+
+band Drei Könige | Three Kings
+vor Um Mitternacht haben sie Könige gespielt. Einer nach dem anderen, in denselben Stiefeln. Jeder durfte einmal sitzen. | At midnight they played kings. One after the other, in the same boots. Everyone was allowed to sit once.
+  toni traegt wondra
+  lilli traegt wondra
+  hruschka traegt wondra
+  lilli kommt gang thron
+  lilli macht thron
+  lilli geht seite
+  still 0.6
+  hruschka kommt gang thron
+  hruschka macht thron
+  hruschka geht seite
+  still 0.6
+  toni kommt gang thron
+  toni macht thron
+  toni geht seite
+? In welcher Reihenfolge haben sie auf dem Thron gesessen? | In which order did they sit on the throne?
+> lilli
+> hruschka
+> toni
+! geht
+? Wer hat gar nicht mitgespielt, obwohl es seine Stiefel sind? | Who didn't play at all, although the boots are his?
+= wondra
+- toni
+- lilli
+tipp Dreimal dieselben Sporen. Einmal trippeln sie, einmal hinken sie, einmal rennen sie. | The same spurs three times. Once they trip along, once they limp, once they hurry.
+nach Die Lilli hat als König gekichert. Der Toni hat als König gepfiffen. Die Frau Hruschka hat sich hingesetzt und nichts getan. Zehn Sekunden lang. Es war der beste König, den ich je gehört hab. | As king, Lilli giggled. As king, Toni whistled. Mrs Hruschka sat down and did nothing. For ten seconds. It was the best king I ever heard.
+
+band Wo ist die Krone? | Where Is the Crown?
+vor Am Donnerstag war die Krone weg. Sie klirrt, wenn man sie hochnimmt, und sie klirrt, wenn man sie hinstellt. Gehen Sie ihr nach. | On Thursday the crown was gone. It clinks when you pick it up, and it clinks when you put it down. Follow it.
+  adele da krone
+  adele macht krone
+  adele zu thron
+  adele macht krone
+  adele eigen
+  lilli kommt seite thron
+  +0.6 adele geht gang
+  lilli macht krone
+  lilli eigen
+  lilli zu kasten
+  lilli macht krone
+  hruschka kommt gang kasten
+  hruschka macht krone
+  hruschka eigen
+  lilli geht seite
+  hruschka geht tor
+? Wer hat die Krone zuletzt genommen? | Who took the crown last?
+- adele
+- lilli
+= hruschka
+? Durch welche Tür ist sie verschwunden? | Through which door did it disappear?
+- gang
+- seite
+= tor
+? Wie oft hat die Krone geklirrt? | How many times did the crown clink?
+# 5
+! zaehl regung_glas
+tipp Die Krone steht nie auf zwei Plätzen zugleich. Vom Tisch zum Thron, vom Thron zum Lichtpult, und dann? | The crown is never in two places at once. From the table to the throne, from the throne to the lighting desk, and then?
+nach Sie hat sie nicht gestohlen. Sie hat sie geputzt. Mit Zahnpasta, zwei Stunden lang. Am Abend hat der Direktor gesagt: „Was ist das für ein Licht heute?“ Und der Toni hat gesagt: „Ich hab nichts gemacht.“ | She didn't steal it. She polished it. With toothpaste, for two hours. That evening the director said: “What is it with the light today?” And Toni said: “I didn't do anything.”
+
+band Keiner atmet | Nobody Breathes
+vor Freitag, halb zwei in der Nacht. Alle da, alle verkehrt angezogen. Und dann geht das Bühnentor. | Friday, half past one in the morning. Everyone is there, everyone is in the wrong costume. And then the stage door opens.
+  toni da kasten
+  lilli da krone
+  hruschka traegt wondra
+  hruschka kommt gang thron
+  hruschka macht thron
+  lilli eigen 0.7
+  still 0.6
+  wondra traegt gummi
+  wondra kommt tor mitte
+  marke steht
+  still 1.6
+  wondra eigen
+  marke riss
+  schnitt
+  still 1
+  wondra geht tor
+  still 1.4
+  toni eigen 0.7
+? Wer ist durch das Bühnentor hereingekommen? | Who came in through the stage door?
+- toni
+= wondra
+- adele
+? Wie viele Leute waren da auf der Bühne, er selbst mitgezählt? | How many people were on stage then, counting him?
+# 4
+? Das Band ist wieder geklebt. An welcher Stelle? | The tape is spliced again. At which spot?
+@ schnitt 1500
+tipp In Gummisohlen klingt er wie der Toni. Aber der Toni ist schneller, und der Toni schraubt nicht. | In rubber soles he sounds like Toni. But Toni is quicker, and Toni doesn't unscrew anything.
+nach Er ist hereingekommen, hat seine eigenen Stiefel auf dem Thron sitzen sehen und hat einen Schluck genommen. Dann ist er rückwärts wieder hinaus. Ich hab ihn draußen gefragt, was er gesehen hat. „Den König“, hat er gesagt. | He came in, saw his own boots sitting on the throne, and took a sip. Then he walked out again backwards. I asked him outside what he had seen. “The king,” he said.
+nach Geklebt? Ja mei. Da hat wer gelacht. Also ein Riss, wollte ich sagen. Ein Riss. | Spliced? Oh well. Somebody laughed there. A tear, I meant to say. A tear.
+
+band Frau Hruschka ist König | Mrs Hruschka Is King
+vor Die letzte Vorstellung im März. Der Direktor war heiser. Sagt er. Der Vorhang geht auf, und in den Stiefeln kommt jemand, der nicht der Direktor ist. | The last performance in March. The director had lost his voice. So he said. The curtain goes up, and somebody comes on in the boots who isn't the director.
+  adele da kasten
+  adele eigen 0.6
+  hruschka traegt wondra
+  hruschka kommt seite thron
+  hruschka macht thron
+  still 1.5
+  hruschka eigen
+  still 0.5
+  wondra traegt socke
+  wondra leise 0.7
+  wondra kommt gang krone
+  klang szene_beifall mitte 0.8
+  wondra eigen
+  hruschka zu mitte
+? Wer steht in Socken am Kronentisch und schaut zu? | Who stands at the crown table in his socks and watches?
+- toni
+= wondra
+- adele
+? Was tut der König, als er auf dem Thron sitzt? | What does the king do once he sits on the throne?
+- Er pfeift | He whistles
+= Er summt | He hums
+- Er kichert | He giggles
+? Wann kommt der Applaus? | When does the applause come?
+- Bevor der König sich setzt | Before the king sits down
+= Nachdem der König gesummt hat | After the king has hummed
+- Nachdem der König gegangen ist | After the king has left
+tipp Socken hört man kaum. Aber er schraubt schon wieder. | You can hardly hear socks. But he is unscrewing again.
+nach Sie hat nur einen Satz gesagt, und der stand nicht im Stück. „Jetzt wird aufgeräumt“, hat sie gesagt. Achtundneunzig Leute sind aufgestanden, und zwölf Federn haben gequietscht. | She said just one line, and it wasn't in the play. “Now we clean up,” she said. Ninety-eight people stood up, and twelve springs squeaked.
+nach Der Direktor hat danach nie wieder abgesperrt. Die Stiefel sind jede Nacht auf dem Thron gestanden, geputzt. | After that the director never locked up again. Every night the boots stood on the throne, polished.
