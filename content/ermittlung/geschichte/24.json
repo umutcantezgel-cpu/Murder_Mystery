@@ -5117,10 +5117,10 @@
       "text": "Eine ganze Flocke davon. Sie riecht nach Ofen."
      },
      {
-      "was": "absatzabdruck",
+      "was": "pantoffelspur",
       "x": 22,
       "y": 76,
-      "gross": 1.2,
+      "gross": 1.1,
       "sicht": "lampe",
       "id": "sohle",
       "name": "Ein Abdruck ohne Absatz",

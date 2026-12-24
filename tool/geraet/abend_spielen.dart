@@ -20,6 +20,7 @@ import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:mordakte/detektei/filmplakat.dart' show Filmplakat;
 import 'package:mordakte/ermittlung/bausteine.dart' show ZuKnopf;
 import 'package:mordakte/ermittlung/beweishand.dart';
 import 'package:mordakte/ermittlung/kapitel.dart';
@@ -242,10 +243,14 @@ class _Spieler {
   /// Kacheln mit Personen, deren Schlüssel mit [praefix] beginnt.
   Finder _kachel(String praefix, bool Function(PersonenKachel k) wenn) => find.byWidgetPredicate((w) => w is PersonenKachel && w.key.toString().contains("'$praefix") && wenn(w));
 
-  /// Das Plakat ganz rechts, das die Reihe auf der Startseite schon aufgebaut hat.
+  /// Das Plakat ganz rechts, das die Reihe auf der Startseite schon aufgebaut hat. Auf langsamen Geräten rollt
+  /// die Reihe nach einem Tipp noch: Dann ist es das gewählte, und ein zweiter Tipp schlüge die falsche Akte auf.
   Finder _letztesPlakat() {
-    final alle = find.byWidgetPredicate((w) => w.key is ValueKey<String> && (w.key! as ValueKey<String>).value.startsWith('plakat-'));
-    return alle.evaluate().isEmpty ? _nichts : alle.last;
+    final alle = find.byWidgetPredicate((w) => w.key is ValueKey<String> && (w.key! as ValueKey<String>).value.startsWith('plakat-')).evaluate().toList();
+    if (alle.isEmpty) return _nichts;
+    final letztes = find.byElementPredicate((e) => identical(e, alle.last));
+    final gewaehlt = find.descendant(of: letztes, matching: find.byWidgetPredicate((w) => w is Filmplakat && w.gewaehlt));
+    return gewaehlt.evaluate().isEmpty ? letztes : _nichts;
   }
 
   /// Schaut immer wieder, was gerade zu tun ist, und nimmt den ersten passenden Schritt, bis der Abend vorbei ist.

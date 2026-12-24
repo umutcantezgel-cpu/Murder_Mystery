@@ -815,7 +815,7 @@ Eine Fischschuppe. Eine Möwe hätte sie nicht liegen lassen.
 = Blue wool
 Eine ganze Flocke davon. Sie riecht nach Ofen.
 = A whole tuft of it. It smells of stove.
-+fund sohle was=absatzabdruck x=22 y=76 gross=1.2 sicht=lampe
++fund sohle was=pantoffelspur x=22 y=76 gross=1.1 sicht=lampe
 # Ein Abdruck ohne Absatz
 = A footprint without a heel
 Ganz glatt, vorn rund. Wer geht denn bei Schnee in Pantoffeln vor die Tür?

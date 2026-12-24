@@ -3,7 +3,6 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:share_plus/share_plus.dart';
 
@@ -11,6 +10,7 @@ import '../detektei/filmplakat.dart';
 import '../l10n/gen/app_localizations.dart';
 import '../l10n/sprache.dart';
 import '../stil/stil.dart';
+import '../ui/abseits.dart';
 import 'druck_speichern.dart';
 import 'kopieren.dart';
 import 'rechner_datei_web.dart' if (dart.library.io) 'rechner_datei.dart';
@@ -220,53 +220,20 @@ class TeilBlatt extends StatelessWidget {
 Future<Uint8List?> widgetAlsPng(BuildContext context, Widget kind, {required Size groesse, double pixel = 3, List<ImageProvider> bilder = const []}) async {
   await Future.wait([for (final b in bilder) precacheImage(b, context, onError: (_, _) {})]);
   if (!context.mounted) return null;
-  final grenze = RenderRepaintBoundary();
-  final ansicht = RenderView(
-    view: View.of(context),
-    child: RenderPositionedBox(child: grenze),
-    configuration: ViewConfiguration(logicalConstraints: BoxConstraints.tight(groesse), physicalConstraints: BoxConstraints.tight(groesse * pixel), devicePixelRatio: pixel),
+  return abseitsGezeichnet(
+    context,
+    kind,
+    groesse: groesse,
+    pixel: pixel,
+    nimm: (flaeche) async {
+      final bild = await flaeche.toImage(pixelRatio: pixel);
+      try {
+        return (await bild.toByteData(format: ui.ImageByteFormat.png))?.buffer.asUint8List();
+      } finally {
+        bild.dispose();
+      }
+    },
   );
-  final pipeline = PipelineOwner()..rootNode = ansicht;
-  ansicht.prepareInitialFrame();
-  final fokus = FocusManager();
-  final bau = BuildOwner(focusManager: fokus);
-  final wurzel = RenderObjectToWidgetAdapter<RenderBox>(
-    container: grenze,
-    child: InheritedTheme.captureAll(
-      context,
-      MediaQuery(
-        data: MediaQueryData(size: groesse, devicePixelRatio: pixel),
-        child: Directionality(
-          textDirection: TextDirection.ltr,
-          child: Material(type: MaterialType.transparency, child: kind),
-        ),
-      ),
-    ),
-  ).attachToRenderTree(bau);
-  bau.buildScope(wurzel);
-  bau.finalizeTree();
-  pipeline
-    ..flushLayout()
-    ..flushCompositingBits()
-    ..flushPaint();
-  try {
-    final bild = await grenze.toImage(pixelRatio: pixel);
-    try {
-      final daten = await bild.toByteData(format: ui.ImageByteFormat.png);
-      return daten?.buffer.asUint8List();
-    } finally {
-      bild.dispose();
-    }
-  } finally {
-    // Den Baum abseits des Bildschirms wieder abbauen: ohne Kind neu anhängen,
-    // dann räumt finalizeTree die Elemente ab; der FocusManager meldet sich ab.
-    RenderObjectToWidgetAdapter<RenderBox>(container: grenze).attachToRenderTree(bau, wurzel);
-    bau.finalizeTree();
-    fokus.dispose();
-    pipeline
-      ..rootNode = null
-      ..dispose();
-  }
 }
 
 /// Das Teilen des Systems; Tests setzen hier einen Zeugen ein.

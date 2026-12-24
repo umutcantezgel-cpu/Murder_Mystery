@@ -1868,6 +1868,10 @@ class LDe extends L {
       'Gründlich suchen · +2 auf den Wurf · 2 Nachtminuten mehr';
 
   @override
+  String get party_zug_gruendlich_selbst =>
+      'Gründlich suchen · ein Tipp frei oder +2 auf den Wurf · 2 Nachtminuten mehr';
+
+  @override
   String get party_zug_wuerfel => 'Der Würfel';
 
   @override
@@ -1959,6 +1963,10 @@ class LDe extends L {
   @override
   String get party_zug_wahl_bindung =>
       'Geht der Wurf schief, versuchst du es hier noch einmal.';
+
+  @override
+  String get party_zug_wahl_selbst =>
+      'Gleich versuchst du es selbst oder lässt die Würfel entscheiden.';
 
   @override
   String get logo_stamp => 'Ungelöst';
@@ -9241,7 +9249,7 @@ class LDe extends L {
 
   @override
   String get gemeinsam_voll =>
-      'Die Runde ist voll. Mehr als vier Leute passen nicht in ein Kapitel.';
+      'Die Runde ist voll. In ein Kapitel passen vier Leute, an den Tisch mit dem falschen Alibi acht.';
 
   @override
   String gemeinsam_warte_kapitel(String name) {
@@ -12027,6 +12035,10 @@ class LDe extends L {
       'Klicke auf ein Möbel und ziehe es an seinen neuen Platz. Neues ziehst du aus der Schublade ins Zimmer.';
 
   @override
+  String get buero_hilfe_pad =>
+      'A nimmt ein Möbel und stellt es ab, Y färbt es um. X führt in die Schublade, B zurück ins Zimmer.';
+
+  @override
   String get buero_woher =>
       'Sterne gibt es überall: für Kapitel, Nachteinsätze, Beschattungen, das Puppenhaus, den Fall des Tages, das Gericht und Gefallen in der Altstadt.';
 
@@ -13317,6 +13329,381 @@ class LDe extends L {
   }
 
   @override
+  String get alibi_titel => 'Das falsche Alibi';
+
+  @override
+  String get alibi_unter =>
+      'Alle waren dabei, bis auf eine Person. Drei bis acht Leute, ein Gerät, zehn Minuten.';
+
+  @override
+  String get alibi_marke => 'Schnelles Spiel für die Runde';
+
+  @override
+  String get alibi_spielen => 'An den Tisch';
+
+  @override
+  String alibi_plakat_stand(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Mal gespielt',
+      one: '1 Mal gespielt',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get alibi_wer => 'Wer sitzt am Tisch?';
+
+  @override
+  String get alibi_was => 'Was wollt ihr spielen?';
+
+  @override
+  String get alibi_verhoer => 'Das Verhör';
+
+  @override
+  String get alibi_verhoer_text =>
+      'Fragen, antworten, schwindeln. Eine Person weiß nicht, wo ihr wart.';
+
+  @override
+  String get alibi_geschichten => 'Zwei Geschichten';
+
+  @override
+  String get alibi_geschichten_text =>
+      'Eine Person war woanders. Sie weiß es selbst nicht.';
+
+  @override
+  String get alibi_skizze => 'Die Skizze';
+
+  @override
+  String get alibi_skizze_text =>
+      'Alle zeichnen an einem Bild. Eine Person rät, was es wird.';
+
+  @override
+  String get alibi_los => 'Los geht es';
+
+  @override
+  String get alibi_austeilen => 'Karten austeilen';
+
+  @override
+  String get alibi_verhoer_1 =>
+      'Alle bekommen heimlich eine Eintrittskarte. Darauf steht, wo ihr wart und was du dort gemacht hast. Eine Karte ist leer.';
+
+  @override
+  String get alibi_verhoer_2 =>
+      'Dann fragt das Spiel reihum. Antwortet so, dass man euch glaubt, aber nicht zu genau. Die leere Karte hört mit.';
+
+  @override
+  String get alibi_verhoer_3 =>
+      'Am Schluss stimmt ihr ab. Wer erwischt wird, darf noch raten, wo ihr wart.';
+
+  @override
+  String get alibi_geschichten_1 =>
+      'Alle bekommen einen Ort. Nur eine Person bekommt einen anderen, und die beiden sind sich sehr ähnlich.';
+
+  @override
+  String get alibi_geschichten_2 =>
+      'Niemand weiß, wer das ist. Achtet darauf, wessen Antworten nicht zu euren passen.';
+
+  @override
+  String get alibi_geschichten_3 =>
+      'Vielleicht bist du es selbst. Dann hilft nur noch Schwindeln.';
+
+  @override
+  String get alibi_skizze_1 =>
+      'Alle sehen heimlich, was gezeichnet wird. Eine Person kennt nur das Thema.';
+
+  @override
+  String get alibi_skizze_2 =>
+      'Ihr zeichnet reihum auf einem Blatt, immer nur einen Strich.';
+
+  @override
+  String get alibi_skizze_3 =>
+      'Deutlich genug, dass man dir glaubt. Undeutlich genug, dass man es nicht errät.';
+
+  @override
+  String alibi_nur_fuer(String name) {
+    return 'Nur für $name';
+  }
+
+  @override
+  String alibi_weg(String name) {
+    return 'Gib das Gerät an $name. Alle anderen schauen weg.';
+  }
+
+  @override
+  String get alibi_finger =>
+      'Leg den Finger auf die Karte. Sie liegt nur offen, solange er dort bleibt.';
+
+  @override
+  String get alibi_druecken =>
+      'Halte die Karte gedrückt. Sie liegt nur offen, solange du drückst.';
+
+  @override
+  String get alibi_karte_zeigen => 'Karte aufdecken';
+
+  @override
+  String get alibi_karte_zu => 'Karte zudecken';
+
+  @override
+  String alibi_gemerkt(String name) {
+    return 'Gemerkt, weiter an $name';
+  }
+
+  @override
+  String get alibi_gemerkt_letzte => 'Gemerkt, es geht los';
+
+  @override
+  String get alibi_erst_ansehen => 'Erst die Karte ansehen';
+
+  @override
+  String alibi_du_warst(String wo) {
+    return 'Du warst $wo.';
+  }
+
+  @override
+  String get alibi_leer_titel => 'Nicht dabei';
+
+  @override
+  String get alibi_leer =>
+      'Alle anderen waren am selben Ort. Finde heraus, wo, und lass dir nichts anmerken.';
+
+  @override
+  String get alibi_zwei_fuss => 'Eine Person war woanders. Vielleicht du.';
+
+  @override
+  String get alibi_motiv_text =>
+      'Daran zeichnet ihr alle, immer nur einen Strich.';
+
+  @override
+  String get alibi_skizze_leer =>
+      'Alle anderen kennen das Motiv. Zeichne mit und schau überzeugt.';
+
+  @override
+  String alibi_frage_an(String name) {
+    return 'Frage an $name';
+  }
+
+  @override
+  String alibi_mach_an(String name) {
+    return '$name macht es vor';
+  }
+
+  @override
+  String get alibi_alle => 'Alle zugleich';
+
+  @override
+  String get alibi_laut => 'Laut vorlesen, dann antworten.';
+
+  @override
+  String get alibi_alle_text =>
+      'Lest die Karte vor. Auf drei machen es alle gleichzeitig.';
+
+  @override
+  String get alibi_weiter => 'Weiter';
+
+  @override
+  String get alibi_andere => 'Andere Karte';
+
+  @override
+  String get alibi_genug => 'Genug gehört';
+
+  @override
+  String get alibi_auf_drei => 'Eins, zwei, drei';
+
+  @override
+  String get alibi_jetzt => 'Jetzt!';
+
+  @override
+  String alibi_zeichnet(String name) {
+    return '$name zeichnet';
+  }
+
+  @override
+  String get alibi_ein_strich =>
+      'Ein einziger Strich. Wenn du absetzt, ist er fertig.';
+
+  @override
+  String alibi_strich_nr(int n, int m) {
+    return 'Strich $n von $m';
+  }
+
+  @override
+  String get alibi_radieren => 'Noch einmal';
+
+  @override
+  String alibi_strich_weiter(String name) {
+    return 'Weiter an $name';
+  }
+
+  @override
+  String get alibi_bild_fertig => 'Das Bild ist fertig';
+
+  @override
+  String alibi_blatt(int n) {
+    return 'Das gemeinsame Blatt mit $n Strichen';
+  }
+
+  @override
+  String get alibi_beraten => 'Wer schwindelt?';
+
+  @override
+  String get alibi_beraten_text =>
+      'Redet, beschuldigt, streitet alles ab. Sagt nur nicht laut, wo ihr wart.';
+
+  @override
+  String get alibi_beraten_skizze =>
+      'Wessen Strich passt nicht ins Bild? Sagt nur nicht laut, was es werden sollte.';
+
+  @override
+  String get alibi_zeit_um => 'Die Zeit ist um';
+
+  @override
+  String get alibi_abstimmen => 'Geheim abstimmen';
+
+  @override
+  String get alibi_zeigen => 'Auf drei zeigen alle';
+
+  @override
+  String get alibi_zeigen_text =>
+      'Finger bereit? Auf drei zeigt ihr alle auf eine Person.';
+
+  @override
+  String alibi_stimmt_ab(String name) {
+    return '$name stimmt ab';
+  }
+
+  @override
+  String get alibi_stimme_text => 'Wer hat das falsche Alibi?';
+
+  @override
+  String alibi_bin_ich(String name) {
+    return 'Ich bin $name';
+  }
+
+  @override
+  String get alibi_einwerfen => 'Zettel einwerfen';
+
+  @override
+  String alibi_zeigt_auf(String name) {
+    return 'Auf wen zeigt $name?';
+  }
+
+  @override
+  String get alibi_zaehlen => 'Die Zettel werden ausgezählt';
+
+  @override
+  String get alibi_echt => 'Echt';
+
+  @override
+  String get alibi_falsch => 'Falsch';
+
+  @override
+  String alibi_erwischt(String name) {
+    return '$name ist enttarnt';
+  }
+
+  @override
+  String alibi_entkommen(String name) {
+    return '$name ist entkommen';
+  }
+
+  @override
+  String alibi_stimmen(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Stimmen',
+      one: '1 Stimme',
+      zero: 'keine Stimme',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String alibi_raet(String name) {
+    return '$name darf noch raten';
+  }
+
+  @override
+  String get alibi_raet_ort => 'Wo waren die anderen?';
+
+  @override
+  String get alibi_raet_motiv => 'Was sollte das Bild werden?';
+
+  @override
+  String alibi_regel(int a, int b) {
+    return 'Richtig verdächtigt: $a Punkte. Unentdeckt geblieben: $b. Enttarnt und trotzdem richtig geraten: $a.';
+  }
+
+  @override
+  String alibi_ihr_wart(String wo) {
+    return 'Ihr wart $wo.';
+  }
+
+  @override
+  String alibi_ihr_und(String wo, String name, String anders) {
+    return 'Ihr wart $wo. $name war $anders.';
+  }
+
+  @override
+  String alibi_motiv_war(String motiv) {
+    return 'Das Motiv: $motiv';
+  }
+
+  @override
+  String get alibi_schild => 'Falsches Alibi';
+
+  @override
+  String get alibi_ende_text =>
+      'Das Protokoll ist geschlossen. Der Tee ist kalt geworden.';
+
+  @override
+  String get alibi_neuer_tisch => 'Tisch ändern';
+
+  @override
+  String get alibi_buch => 'Skizzenbuch';
+
+  @override
+  String get alibi_buch_text =>
+      'Eure letzten gemeinsamen Bilder. Sie bleiben auf diesem Gerät.';
+
+  @override
+  String alibi_buch_falsch(String name) {
+    return '$name hatte keine Ahnung, was das wird.';
+  }
+
+  @override
+  String get alibi_buch_zu => 'Zurück an den Tisch';
+
+  @override
+  String get alibi_abbruch => 'Spiel beenden?';
+
+  @override
+  String get alibi_abbruch_text => 'Dann geht der Punktestand verloren.';
+
+  @override
+  String get alibi_abbruch_ja => 'Beenden';
+
+  @override
+  String get alibi_abbruch_nein => 'Weiterspielen';
+
+  @override
+  String get alibi_teilen => 'Ergebnis teilen';
+
+  @override
+  String alibi_teilen_text(String liste) {
+    return 'Mordakte, Das falsche Alibi: $liste. Wem glaubt man beim nächsten Mal?';
+  }
+
+  @override
+  String get alibi_unbekannt => 'Unbekannt';
+
+  @override
+  String get alibi_laut_mach =>
+      'Laut vorlesen, dann vormachen. Ohne ein Wort dazu.';
+
+  @override
   String get abzeichen_donner => 'Donner mit der Hand';
 
   @override
@@ -13336,6 +13723,114 @@ class LDe extends L {
   @override
   String get abzeichen_sendeschluss_text =>
       'Sende alle zehn Folgen von „Auf Sendung“.';
+
+  @override
+  String get send_leute => 'Wer steht am Tisch?';
+
+  @override
+  String send_leute_zahl(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Leute',
+      one: 'Eine Person',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get send_leute_allein => 'Du hast den ganzen Tisch für dich.';
+
+  @override
+  String get send_leute_text =>
+      'Jeder bekommt eigene Dinge und eine Farbe. Im Manuskript steht, wer dran ist.';
+
+  @override
+  String get send_geraete => 'Jeder am eigenen Gerät';
+
+  @override
+  String get send_geraete_text =>
+      'Jedes Handy wird ein Stück vom Geräuschtisch. Im selben Zimmer oder jeder bei sich zu Hause.';
+
+  @override
+  String get send_blau => 'Blau';
+
+  @override
+  String get send_gelb => 'Gelb';
+
+  @override
+  String get send_gruen => 'Grün';
+
+  @override
+  String get send_rosa => 'Rosa';
+
+  @override
+  String get send_plan_titel => 'Wer macht was?';
+
+  @override
+  String get send_plan_text =>
+      'So liegt der Tisch heute. Geht jemand mitten in der Sendung, springt das Studio ein.';
+
+  @override
+  String get send_plan_fern => 'Wir sitzen nicht im selben Zimmer';
+
+  @override
+  String get send_plan_fern_text =>
+      'Jedes Gerät spielt die ganze Sendung. Am besten telefoniert ihr nebenbei.';
+
+  @override
+  String get send_plan_nah_text =>
+      'Nur dieses Gerät macht Ton. Stell es laut und in die Mitte.';
+
+  @override
+  String get send_plan_ich => 'Ich mache auch Geräusche';
+
+  @override
+  String get send_plan_ich_text =>
+      'Sonst ist dieses Gerät nur das Studio, etwa am Fernseher.';
+
+  @override
+  String send_plan_deins(String name) {
+    return '$name schaltet gleich das rote Licht ein. Das hier ist dein Teil vom Tisch, probier ihn aus.';
+  }
+
+  @override
+  String get send_plan_zu =>
+      'Du hast diesmal nichts am Tisch. Hör zu und rate mit, wer es war.';
+
+  @override
+  String gemeinsam_warte_studio(String name) {
+    return '$name teilt gerade den Tisch auf.';
+  }
+
+  @override
+  String get send_wahl_runde =>
+      'Beratet euch. Wen du antippst, der steht im Schluss.';
+
+  @override
+  String get send_wahl_gast =>
+      'Tipp an, wen du verdächtigst. Die anderen sehen es, und das Studio entscheidet.';
+
+  @override
+  String send_punktgenau(int gut, int von) {
+    return '$gut von $von auf den Punkt.';
+  }
+
+  @override
+  String send_daneben(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n-mal danebengegriffen.',
+      one: 'Einmal danebengegriffen.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String send_runde_unter(int nr) {
+    return 'Folge $nr. Alle machen zusammen die Geräusche.';
+  }
 
   @override
   String get send_uebung => 'Fingerübung';
@@ -13401,6 +13896,176 @@ class LDe extends L {
   @override
   String get send_uebung_bereit =>
       'Vier Dinge für den Anfang. Hör zu, greif zu.';
+
+  @override
+  String get send_schreib => 'Dein eigener Fall';
+
+  @override
+  String get send_schreib_vorwort =>
+      'Frau Brandl hat Urlaub, das Blatt in der Maschine ist leer. Such dir aus, was fehlt, wer in der Nähe war und wie jeder klingt. Dann schick den Fall jemandem, der ihn lösen soll. Alle Stimmen und Geräusche sind schon da.';
+
+  @override
+  String get send_schreib_karte =>
+      'Denk dir selbst einen Kurzkrimi aus und schick ihn Freunden. Sie machen die Geräusche und müssen herausfinden, wer es war.';
+
+  @override
+  String get send_schreib_los => 'Selbst schreiben';
+
+  @override
+  String get send_schreib_was => 'Was fehlt am Morgen?';
+
+  @override
+  String get send_schreib_worauf => 'Woran erkennt man den Täter?';
+
+  @override
+  String get send_schreib_stufe1 => 'Am Gang und an dem, was er bei sich hat';
+
+  @override
+  String get send_schreib_stufe2 => 'Dazu, womit er kommt';
+
+  @override
+  String get send_schreib_stufe3 => 'Dazu, wie er sich meldet';
+
+  @override
+  String get send_schreib_wetter => 'Und das Wetter?';
+
+  @override
+  String get send_schreib_gang => 'Geht so';
+
+  @override
+  String get send_schreib_mit => 'Hat bei sich';
+
+  @override
+  String get send_schreib_fort => 'Kommt mit';
+
+  @override
+  String get send_schreib_rein => 'Meldet sich';
+
+  @override
+  String get send_schreib_anders => 'anders als der Täter';
+
+  @override
+  String send_schreib_sagt(String satz) {
+    return '„$satz“';
+  }
+
+  @override
+  String get send_schreib_vorige => 'Zurückblättern';
+
+  @override
+  String get send_schreib_naechste => 'Weiterblättern';
+
+  @override
+  String get send_schreib_war => 'Hat es getan';
+
+  @override
+  String get send_schreib_war_nicht => 'War es nicht';
+
+  @override
+  String get send_schreib_leicht => 'Geht auf. Wer zuhört, hat es bald.';
+
+  @override
+  String get send_schreib_mittel => 'Geht auf. Da muss man gut hinhören.';
+
+  @override
+  String get send_schreib_schwer =>
+      'Geht auf, und es ist gemein: Jeder weicht nur in einer Sache ab.';
+
+  @override
+  String send_schreib_gleich(String wer, String taeter) {
+    return '$wer klingt genau wie $taeter. Ändere etwas an einem von beiden.';
+  }
+
+  @override
+  String get send_schreib_stimme =>
+      'Alle drei werden von derselben Person gesprochen, und im Studio steht sie nur einmal. Tausch jemanden aus.';
+
+  @override
+  String get send_schreib_schicken => 'Verschicken';
+
+  @override
+  String send_schreib_gruss(String titel) {
+    return 'Mordakte, ein Kurzkrimi von mir: „$titel“. Mach die Geräusche und finde heraus, wer es war.';
+  }
+
+  @override
+  String get send_schreib_probe => 'Selbst senden';
+
+  @override
+  String get send_schreib_runde => 'Zusammen spielen';
+
+  @override
+  String get send_schreib_wuerfeln => 'Anderer Fall';
+
+  @override
+  String get send_schreib_code => 'Am PC geht es auch mit dem Code:';
+
+  @override
+  String get send_schreib_weiter => 'Weiterschreiben';
+
+  @override
+  String get send_fall_oeffnen => 'Code eingeben';
+
+  @override
+  String get send_fall_frage =>
+      'Hat dir jemand einen Fall geschrieben? Tippe hier den Code ein oder füge den ganzen Link ein.';
+
+  @override
+  String get send_fall_feld => 'Code oder Link';
+
+  @override
+  String get send_fall_los => 'Auf Sendung';
+
+  @override
+  String get send_fall_falsch =>
+      'Zu diesem Code gibt es keinen Fall. Fehlt ein Zeichen?';
+
+  @override
+  String send_fall_von(String name) {
+    return 'Ein Fall von $name';
+  }
+
+  @override
+  String get send_fall_selbst => 'Zurückschreiben';
+
+  @override
+  String get send_kurz => 'Nebel in drei Minuten';
+
+  @override
+  String get send_kurz_text =>
+      'Jeden Tag ein frischer Fall, für alle derselbe. Nachts kommt jemand und nimmt etwas mit, und du machst, wie es klingt. Danach kommen drei Verdächtige herein. Nur bei einem klingt alles genauso.';
+
+  @override
+  String get send_kurz_zu =>
+      'Nach der ersten Folge darf der Kommissar täglich ins Programm.';
+
+  @override
+  String get send_kurz_heute => 'Der Fall von heute';
+
+  @override
+  String get send_kurz_noch => 'Noch ein Fall';
+
+  @override
+  String send_kurz_stand(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Kurzkrimis gelöst',
+      one: 'Ein Kurzkrimi gelöst',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get send_kurz_runde =>
+      'Nebel in drei Minuten. Der Fall von heute, alle machen zusammen die Geräusche.';
+
+  @override
+  String get abzeichen_stammhoerer => 'Stammhörer';
+
+  @override
+  String get abzeichen_stammhoerer_text =>
+      'Löse zwanzig Kurzkrimis mit Kommissar Nebel.';
 
   @override
   String get abzeichen_finger => 'Flinke Finger';
@@ -13592,6 +14257,156 @@ class LDe extends L {
       'Der Ton ist aus. Du kannst trotzdem senden: Alles, was gesagt wird, steht hier.';
 
   @override
+  String get alibi_karte_frage =>
+      'Eine Person hatte keine Ahnung, was es wird. Wer?';
+
+  @override
+  String get alibi_karte_teilen => 'Skizze verschicken';
+
+  @override
+  String get alibi_jeder => 'Jeder am eigenen Handy';
+
+  @override
+  String get alibi_jeder_text =>
+      'Bis zu acht Leute. Jeder bekommt seine geheime Karte aufs eigene Gerät, gezeichnet wird auf einem gemeinsamen Blatt. Sitzt ihr nicht im selben Zimmer, ruft euch dazu an.';
+
+  @override
+  String alibi_noch(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Noch $n Leute, dann geht es los.',
+      one: 'Noch eine Person, dann geht es los.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String alibi_stellt_auf(String name) {
+    return '$name sucht gerade die Runden aus.';
+  }
+
+  @override
+  String get alibi_du_dran => 'Du bist dran';
+
+  @override
+  String get alibi_du_mach => 'Mach es vor';
+
+  @override
+  String get alibi_du_antworte => 'Antworte laut, aber nicht zu genau.';
+
+  @override
+  String get alibi_du_vormachen => 'Alle schauen zu. Ohne ein Wort dazu.';
+
+  @override
+  String get alibi_hoer_zu => 'Hör gut hin. Passt das zu deiner Karte?';
+
+  @override
+  String get alibi_schau_zu => 'Schau gut hin. Weiß da jemand, was es wird?';
+
+  @override
+  String get alibi_geantwortet => 'Geantwortet';
+
+  @override
+  String get alibi_vorgemacht => 'Vorgemacht';
+
+  @override
+  String get alibi_meine_karte => 'Meine Karte';
+
+  @override
+  String get alibi_karte_weg => 'Karte einstecken';
+
+  @override
+  String get alibi_deine_karte => 'Deine Karte';
+
+  @override
+  String get alibi_deine_karte_text =>
+      'Halte dein Gerät so, dass niemand mitliest.';
+
+  @override
+  String get alibi_du_gemerkt => 'Gemerkt';
+
+  @override
+  String get alibi_du_zeichnest => 'Du zeichnest';
+
+  @override
+  String get alibi_strich_ab => 'Strich abgeben';
+
+  @override
+  String get alibi_gleich_du => 'Danach bist du dran.';
+
+  @override
+  String get alibi_urne => 'Dein Zettel ist in der Urne';
+
+  @override
+  String get alibi_ruht => 'Zu wenige am Tisch';
+
+  @override
+  String get alibi_ruht_text =>
+      'Ab drei Leuten geht es weiter, genau dort, wo ihr wart.';
+
+  @override
+  String alibi_neu_gemischt(String name) {
+    return '$name ist gegangen und hat das falsche Alibi mitgenommen. Es gibt neue Karten.';
+  }
+
+  @override
+  String get alibi_zuschauen =>
+      'Du bist ab der nächsten Runde dabei. Bis dahin darfst du zuhören.';
+
+  @override
+  String get alibi_du_raetst => 'Du darfst noch raten';
+
+  @override
+  String alibi_raet_noch(String name) {
+    return '$name überlegt noch.';
+  }
+
+  @override
+  String get alibi_fassung =>
+      'Auf deinem Gerät ist eine andere Fassung des Spiels. Bringt alle Geräte auf den neuesten Stand, dann passen die Karten zusammen.';
+
+  @override
+  String get alibi_andere_runden => 'Andere Runden';
+
+  @override
+  String get alibi_ruf_aha => 'Aha!';
+
+  @override
+  String get alibi_ruf_nie => 'Das glaube ich dir nicht.';
+
+  @override
+  String get alibi_ruf_gut => 'Gute Antwort.';
+
+  @override
+  String get alibi_ruf_ich => 'Ich war das nicht!';
+
+  @override
+  String get alibi_ruf_was => 'Warte, was?';
+
+  @override
+  String get alibi_ruf_verdacht => 'Sehr verdächtig.';
+
+  @override
+  String get alibi_ruf_genau => 'Genau so war es.';
+
+  @override
+  String get alibi_ruf_schnell => 'Beeil dich!';
+
+  @override
+  String alibi_ruft(String name, String text) {
+    return '$name: $text';
+  }
+
+  @override
+  String get gemeinsam_zu_viele =>
+      'In ein Kapitel passen höchstens vier Leute. Zu mehreren spielt ihr am besten „Das falsche Alibi“.';
+
+  @override
+  String get alibi_unter_jeder =>
+      'Drei bis acht Leute, jeder am eigenen Handy.';
+
+  @override
   String spurenweg_titel(String solo) {
     String _temp0 = intl.Intl.selectLogic(solo, {
       'ja': 'Deine Spuren',
@@ -13632,4 +14447,431 @@ class LDe extends L {
     });
     return '$_temp0';
   }
+
+  @override
+  String get zeuge_titel => 'Der Augenzeuge';
+
+  @override
+  String get zeuge_echt => 'So war es';
+
+  @override
+  String get zeuge_deins => 'Dein Bild';
+
+  @override
+  String get zeuge_gesucht => 'Gesucht';
+
+  @override
+  String get zeuge_stimmt => 'stimmt';
+
+  @override
+  String get zeuge_falsch => 'stimmt nicht';
+
+  @override
+  String get zeuge_unter =>
+      'Ein Zug fährt vorbei. Hinter den hellen Fenstern sitzt jemand, und gleich danach wirst du gefragt.';
+
+  @override
+  String get zeuge_allein => 'Allein am Bahnübergang';
+
+  @override
+  String get zeuge_zusammen => 'Zusammen';
+
+  @override
+  String get zeuge_tag => 'Der Zug des Tages';
+
+  @override
+  String get zeuge_tag_text => 'Für alle derselbe. Dein erstes Ergebnis gilt.';
+
+  @override
+  String zeuge_tag_punkte(int n, int m) {
+    return 'Heute $n von $m Punkten';
+  }
+
+  @override
+  String get zeuge_bummel => 'Der Bummelzug';
+
+  @override
+  String get zeuge_bummel_text => 'Hält an jedem Fenster kurz an.';
+
+  @override
+  String get zeuge_eil => 'Der Eilzug';
+
+  @override
+  String get zeuge_eil_text =>
+      'Wird vor den Fenstern nur langsamer. Bis zu drei sind hell.';
+
+  @override
+  String get zeuge_nacht => 'Der Nachtexpress';
+
+  @override
+  String get zeuge_nacht_text => 'Fährt durch. Bis zu vier Fenster sind hell.';
+
+  @override
+  String zeuge_beste(int n, int m) {
+    return 'Bestes Ergebnis: $n von $m';
+  }
+
+  @override
+  String get zeuge_tisch => 'Alle an einem Gerät';
+
+  @override
+  String get zeuge_tisch_text =>
+      'Eine Person sieht den Zug und beschreibt, die anderen bauen. Jedes Mal nach einer neuen Regel.';
+
+  @override
+  String get zeuge_jeder_text =>
+      'Zwei bis acht Leute. Alle bauen zugleich, danach hängen die Bilder nebeneinander.';
+
+  @override
+  String zeuge_fahrt_nr(int n, int m) {
+    return 'Vorbeifahrt $n von $m';
+  }
+
+  @override
+  String get zeuge_warte => 'Die Schranke ist zu';
+
+  @override
+  String zeuge_warte_text(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other:
+          'Gleich kommt der Zug. Merk dir die Leute in allen $n hellen Fenstern.',
+      one: 'Gleich kommt der Zug. Ein Fenster ist hell. Merk dir das Gesicht.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get zeuge_los => 'Zug ab';
+
+  @override
+  String get zeuge_schau => 'Schau genau hin';
+
+  @override
+  String get zeuge_kommt => 'Der Zug fährt vorbei';
+
+  @override
+  String get zeuge_bau => 'Wen hast du gesehen?';
+
+  @override
+  String get zeuge_bau_text => 'Bau das Gesicht aus dem Fenster nach.';
+
+  @override
+  String zeuge_bau_fenster(String i) {
+    String _temp0 = intl.Intl.selectLogic(i, {
+      '0': 'Bau die Person aus dem ersten Fenster nach.',
+      '1': 'Bau die Person aus dem zweiten Fenster nach.',
+      '2': 'Bau die Person aus dem dritten Fenster nach.',
+      'other': 'Bau die Person aus dem vierten Fenster nach.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get zeuge_so => 'So sah die Person aus';
+
+  @override
+  String get zeuge_erkennen => 'Wer saß im Zug?';
+
+  @override
+  String get zeuge_erkennen_text =>
+      'Tipp auf die richtige Person. Die anderen sehen ihr nur ähnlich.';
+
+  @override
+  String get zeuge_fremd => 'Wer saß nicht im Zug?';
+
+  @override
+  String get zeuge_fremd_text =>
+      'Alle bis auf eine Person sind eben vorbeigefahren.';
+
+  @override
+  String get zeuge_noch_einer => 'Nein. Einen Versuch hast du noch.';
+
+  @override
+  String zeuge_treffer(int n, int m) {
+    return '$n von $m Teilen stimmen';
+  }
+
+  @override
+  String get zeuge_erkannt => 'Richtig erkannt';
+
+  @override
+  String get zeuge_verwechselt => 'Verwechselt';
+
+  @override
+  String zeuge_unterschied(String was) {
+    return 'Der Unterschied: $was.';
+  }
+
+  @override
+  String get zeuge_ende => 'Die Schranke geht hoch';
+
+  @override
+  String zeuge_punkte(int n, int m) {
+    return '$n von $m Punkten';
+  }
+
+  @override
+  String get zeuge_ende_0 =>
+      'Der Schaffner glaubt dir, dass ein Zug vorbeigefahren ist.';
+
+  @override
+  String get zeuge_ende_1 => 'Das hilft weiter. Jedenfalls ein bisschen.';
+
+  @override
+  String get zeuge_ende_2 =>
+      'Gute Augen. Die Wache hätte dich gern öfter am Bahnübergang.';
+
+  @override
+  String get zeuge_ende_3 =>
+      'Dir entgeht nichts. Im Zug sind jetzt alle ein wenig nervös.';
+
+  @override
+  String get zeuge_nochmal => 'Noch ein Zug';
+
+  @override
+  String get zeuge_fahrplan => 'Zum Fahrplan';
+
+  @override
+  String get zeuge_teilen => 'Ergebnis verschicken';
+
+  @override
+  String zeuge_teilen_text(int n, int m, String reihe) {
+    return 'Der Augenzeuge, Zug des Tages: $n von $m Punkten $reihe';
+  }
+
+  @override
+  String get zeuge_weg => 'Den Bahnübergang verlassen?';
+
+  @override
+  String get zeuge_weg_text => 'Diese Fahrt zählt dann nicht.';
+
+  @override
+  String get zeuge_weg_ja => 'Weggehen';
+
+  @override
+  String get zeuge_weg_nein => 'Bleiben';
+
+  @override
+  String get zeuge_wie_1 =>
+      'Eine Person nimmt das Gerät und sieht den Zug allein.';
+
+  @override
+  String get zeuge_wie_2 =>
+      'Sie gibt das Gerät weiter und beschreibt das Gesicht, nach einer Regel, die alle kennen.';
+
+  @override
+  String get zeuge_wie_3 =>
+      'Die anderen bauen, bis die Zeit um ist. Dann hängen beide Bilder nebeneinander.';
+
+  @override
+  String get zeuge_reihum => 'Reihum ist jedes Mal jemand anderes dran.';
+
+  @override
+  String get zeuge_zeit => 'Zeit zum Bauen';
+
+  @override
+  String zeuge_sekunden(int n) {
+    return '$n Sekunden';
+  }
+
+  @override
+  String get zeuge_t_los => 'Los geht es';
+
+  @override
+  String get zeuge_t_fenster => 'Wer setzt sich ans Fenster?';
+
+  @override
+  String get zeuge_t_fenster_text =>
+      'Diese Person nimmt das Gerät. Alle anderen schauen weg.';
+
+  @override
+  String get zeuge_t_allein => 'Niemand schaut mit';
+
+  @override
+  String get zeuge_t_regel => 'Gib das Gerät weiter';
+
+  @override
+  String get zeuge_t_regel_text =>
+      'Lies vorher deine Regel laut vor. Auf das Gerät schaust du erst wieder, wenn die Zeit um ist.';
+
+  @override
+  String get zeuge_t_andere => 'Andere Regel';
+
+  @override
+  String get zeuge_t_weiter => 'Weitergegeben, Zeit läuft';
+
+  @override
+  String get zeuge_t_bau => 'Baut, was ihr hört';
+
+  @override
+  String get zeuge_t_fertig => 'Fertig';
+
+  @override
+  String get zeuge_t_euer => 'Euer Bild';
+
+  @override
+  String get zeuge_t_naechste => 'Nächster Zug';
+
+  @override
+  String get zeuge_t_ende => 'Das Album ist voll';
+
+  @override
+  String get zeuge_t_ende_0 =>
+      'Beschrieben wurde viel. Erkannt hätte niemand jemanden.';
+
+  @override
+  String get zeuge_t_ende_1 => 'Einzelne Hüte stimmen. Das ist ein Anfang.';
+
+  @override
+  String get zeuge_t_ende_2 =>
+      'Mit euren Bildern findet die Wache die meisten. Die anderen melden sich beleidigt von selbst.';
+
+  @override
+  String get zeuge_t_ende_3 => 'So genau hat noch nie jemand hingehört.';
+
+  @override
+  String get zeuge_zeile =>
+      'Ein Zug fährt vorbei, und du bist der einzige Mensch, der hingeschaut hat. Wer saß am Fenster?';
+
+  @override
+  String get zeuge_marke => 'Gesichter merken und nachbauen';
+
+  @override
+  String get zeuge_alle => 'Zum Fahrplan';
+
+  @override
+  String zeuge_plakat_stand(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Züge des Tages gesehen',
+      one: '1 Zug des Tages gesehen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get zeuge_unter_jeder =>
+      'Zwei bis acht Leute, jeder am eigenen Handy.';
+
+  @override
+  String get zeuge_hin => 'Zum Bahnübergang';
+
+  @override
+  String get zeuge_entwickelt => 'Das echte Foto kommt';
+
+  @override
+  String get zeuge_ruht_text =>
+      'Zum Beschreiben braucht es noch jemanden, der baut. Sobald wieder zwei da sind, geht es weiter.';
+
+  @override
+  String get zeuge_j_1 =>
+      'Reihum sieht eine Person den Zug, nur auf dem eigenen Handy.';
+
+  @override
+  String get zeuge_j_2 =>
+      'Sie beschreibt das Gesicht nach einer verrückten Regel. Alle anderen bauen zugleich, jeder für sich.';
+
+  @override
+  String get zeuge_j_3 =>
+      'Dann hängen alle Bilder nebeneinander. Punkte gibt es für jedes richtige Teil, auch für die Beschreibung.';
+
+  @override
+  String get zeuge_j_male => 'So oft sieht jede Person den Zug';
+
+  @override
+  String zeuge_j_mal(int n) {
+    return '$n Mal';
+  }
+
+  @override
+  String zeuge_j_gegangen(String name) {
+    return '$name ist gegangen und hat das Gesicht mitgenommen. Hier kommt ein neues.';
+  }
+
+  @override
+  String zeuge_j_sieht(String name) {
+    return '$name sieht gerade den Zug';
+  }
+
+  @override
+  String get zeuge_j_sieht_text =>
+      'Gleich hörst du, wer am Fenster saß. Dann baust du.';
+
+  @override
+  String get zeuge_j_du => 'Du sitzt am Bahnübergang';
+
+  @override
+  String get zeuge_j_du_text =>
+      'Nur du siehst den Zug. Gleich beschreibst du den anderen, wer am Fenster saß.';
+
+  @override
+  String get zeuge_j_regel => 'Deine Regel';
+
+  @override
+  String get zeuge_j_regel_text =>
+      'So musst du die Person beschreiben. Das Foto behältst nur du.';
+
+  @override
+  String get zeuge_j_anfangen => 'Ich fange an';
+
+  @override
+  String get zeuge_j_beschreib => 'Beschreib das Gesicht';
+
+  @override
+  String get zeuge_j_beschreib_text =>
+      'Alle bauen gerade. Wer fertig ist, hat oben einen Haken.';
+
+  @override
+  String zeuge_j_beschreibt(String name) {
+    return '$name beschreibt';
+  }
+
+  @override
+  String get zeuge_j_abgegeben => 'Dein Bild ist abgegeben';
+
+  @override
+  String get zeuge_j_galerie => 'Wer hat gut zugehört?';
+
+  @override
+  String zeuge_j_beschrieb(String name, String regel) {
+    return '$name hatte die Regel: $regel';
+  }
+
+  @override
+  String get zeuge_j_wertung =>
+      'Ein Punkt je richtigem Teil. Wer beschreibt, bekommt so viel wie die anderen im Schnitt.';
+
+  @override
+  String get zeuge_ende_j =>
+      'Alle Züge sind durch. Die Bilder darfst du behalten, die Gesichter nicht.';
+
+  @override
+  String get zeuge_ehre_auge => 'Hört am genauesten hin';
+
+  @override
+  String get zeuge_ehre_zunge => 'Beschreibt am besten';
+
+  @override
+  String get zeuge_ruf_langsam => 'Langsamer, bitte!';
+
+  @override
+  String get zeuge_ruf_farbe => 'Welche Farbe?';
+
+  @override
+  String get zeuge_ruf_hut => 'Hut oder kein Hut?';
+
+  @override
+  String get zeuge_ruf_haare => 'Und die Haare?';
+
+  @override
+  String get zeuge_ruf_nochmal => 'Noch mal von vorn.';
+
+  @override
+  String get zeuge_ruf_klar => 'Ich sehe es genau vor mir.';
+
+  @override
+  String get zeitung_schein_zug => 'Augen auf: Wer saß am Fenster?';
 }

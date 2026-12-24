@@ -7,6 +7,7 @@ import 'package:flutter/services.dart';
 import '../l10n/lookup.dart';
 import '../stil/stil.dart';
 import 'ding_bild.dart';
+import 'runde.dart' show SitzZeichen, Sitzplan;
 import 'stueck.dart';
 import 'tisch.dart';
 
@@ -32,10 +33,11 @@ const _ziffern = [
 ];
 
 /// Die Tasten 1 bis 9 greifen von links nach rechts; so lange gedrückt, so lange liegt die Hand darauf.
-bool tischTaste(KeyEvent e, Tisch tisch) {
-  final i = _ziffern.indexOf(e.logicalKey);
-  if (i < 0 || i % 9 >= tisch.dinge.length) return false;
-  if (e is! KeyRepeatEvent) e is KeyUpEvent ? tisch.auf(tisch.dinge[i % 9]) : tisch.nieder(tisch.dinge[i % 9]);
+/// Liegt nur ein Teil des Tisches hier, zählt [nur].
+bool tischTaste(KeyEvent e, Tisch tisch, [List<String>? nur]) {
+  final i = _ziffern.indexOf(e.logicalKey), dinge = nur ?? tisch.dinge;
+  if (i < 0 || i % 9 >= dinge.length) return false;
+  if (e is! KeyRepeatEvent) e is KeyUpEvent ? tisch.auf(dinge[i % 9]) : tisch.nieder(dinge[i % 9]);
   return true;
 }
 
@@ -44,8 +46,12 @@ bool get mitTastatur => kIsWeb && defaultTargetPlatform != TargetPlatform.androi
 
 /// Der Tisch mit allen Dingen darauf. Jedes klingt in dem Augenblick, in dem man es berührt.
 class TischBild extends StatelessWidget {
-  const TischBild({super.key, required this.tisch, required this.namen, this.zeige, this.daempfe, this.ziffern = false, this.erklaere = false});
+  const TischBild({super.key, required this.tisch, required this.namen, this.zeige, this.daempfe, this.ziffern = false, this.erklaere = false, this.plan, this.nur});
   final Tisch tisch;
+
+  /// Wem was gehört, wenn mehrere am Tisch stehen, und welcher Teil davon hier liegt.
+  final Sitzplan? plan;
+  final List<String>? nur;
   final Map<String, Dingname> namen;
 
   /// Dieses Ding leuchtet: Es ist dran.
@@ -67,7 +73,7 @@ class TischBild extends StatelessWidget {
         ),
         child: LayoutBuilder(
           builder: (context, box) {
-            final n = tisch.dinge.length, gross = box.maxWidth > 900 ? 1.25 : 1.0, schrift = MediaQuery.textScalerOf(context).scale(gross * (erklaere ? 13.5 : 14.5));
+            final dinge = nur ?? tisch.dinge, n = dinge.length, gross = box.maxWidth > 900 ? 1.25 : 1.0, schrift = MediaQuery.textScalerOf(context).scale(gross * (erklaere ? 13.5 : 14.5));
             final wort = schrift * (erklaere ? 4.1 : 1.35) + 6;
             // Die Aufteilung, bei der die Dinge am größten werden, ohne dass sich die Namen drängen.
             var spalten = n, beste = 0.0;
@@ -84,10 +90,10 @@ class TischBild extends StatelessWidget {
                   alignment: WrapAlignment.center,
                   runSpacing: 4,
                   children: [
-                    for (final (i, d) in tisch.dinge.indexed)
+                    for (final (i, d) in dinge.indexed)
                       SizedBox(
                         width: b,
-                        child: _Griffstelle(key: ValueKey('ding-$d'), tisch: tisch, id: d, name: namen[d]!, groesse: g, ziffer: ziffern && i < 9 ? i + 1 : null, leuchtet: zeige == d, daempft: daempfe == d, erklaere: erklaere, wortHoehe: wort, schrift: gross),
+                        child: _Griffstelle(key: ValueKey('ding-$d'), tisch: tisch, id: d, name: namen[d]!, groesse: g, ziffer: ziffern && i < 9 ? i + 1 : null, leuchtet: zeige == d, daempft: daempfe == d, erklaere: erklaere, wortHoehe: wort, schrift: gross, platz: plan?.wem(d)),
                       ),
                   ],
                 ),
@@ -99,7 +105,10 @@ class TischBild extends StatelessWidget {
 }
 
 class _Griffstelle extends StatefulWidget {
-  const _Griffstelle({super.key, required this.tisch, required this.id, required this.name, required this.groesse, required this.ziffer, required this.leuchtet, required this.daempft, required this.erklaere, required this.wortHoehe, required this.schrift});
+  const _Griffstelle({super.key, required this.tisch, required this.id, required this.name, required this.groesse, required this.ziffer, required this.leuchtet, required this.daempft, required this.erklaere, required this.wortHoehe, required this.schrift, this.platz});
+
+  /// Wem es gehört, wenn mehrere am Tisch stehen.
+  final int? platz;
   final Tisch tisch;
   final String id;
   final Dingname name;
@@ -208,6 +217,7 @@ class _GriffstelleState extends State<_Griffstelle> with SingleTickerProviderSta
                                 ),
                         ),
                       ),
+                    if (widget.platz case final p?) Positioned(right: -2, top: 0, child: SitzZeichen(p, groesse: (g * 0.24).clamp(23, 36))),
                     if (widget.ziffer case final z?)
                       Positioned(
                         left: -2,

@@ -48,6 +48,7 @@ Map<String, String> _baueRundenTexte() => {
   'ui.zug.nachtzeit': _de.party_zug_nachtzeit('{min}'),
   'ui.zug.marken': _de.party_zug_marken('{zahl}'),
   'ui.zug.gruendlich': _de.party_zug_gruendlich,
+  'ui.zug.gruendlich_selbst': _de.party_zug_gruendlich_selbst,
   'ui.zug.wuerfel': _de.party_zug_wuerfel,
   'ui.zug.pate': _de.party_zug_pate('{name}'),
   'ui.zug.werfen': _de.party_zug_werfen,
@@ -73,6 +74,7 @@ Map<String, String> _baueRundenTexte() => {
   'ui.zug.protokoll': _de.party_zug_protokoll,
   'ui.zug.kein_wurf': _de.party_zug_kein_wurf,
   'ui.zug.wahl_bindung': _de.party_zug_wahl_bindung,
+  'ui.zug.wahl_selbst': _de.party_zug_wahl_selbst,
   // Befragungen des Detektivs (A-051, Modell befragung).
   'ui.befragung.titel': _de.party_befragung_titel,
   'ui.befragung.hinweis': _de.party_befragung_hinweis,

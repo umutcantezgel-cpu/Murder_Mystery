@@ -10,6 +10,7 @@ import '../abend/online/gast_seite.dart';
 import '../abend/online/gastgeber_lobby.dart';
 import '../abend/online/online_halter.dart';
 import '../auf_sendung/auf_sendung_seite.dart';
+import '../auf_sendung/runde_seite.dart';
 import '../buero/rueckweg.dart';
 import '../buero/seite.dart';
 import '../detektei/akte_seite.dart';
@@ -27,6 +28,10 @@ import '../karten/deck_seite.dart';
 import '../klang/regie.dart';
 import '../party/ebenen_vorschau.dart';
 import '../party/party_seite.dart';
+import '../alibi/alibi_seite.dart';
+import '../alibi/gemeinsam/seite.dart';
+import '../augenzeuge/augenzeuge_seite.dart';
+import '../augenzeuge/gemeinsam/seite.dart';
 import '../altstadt/seite.dart';
 import '../beschattung/beschattung_seite.dart';
 import '../beschattung/uebersicht.dart';
@@ -48,7 +53,7 @@ import '../geschichte/kartei.dart';
 import '../geschichte/nachtradio.dart';
 import '../geschichte/zustellung.dart';
 import '../ermittlung/gemeinsam/lobby.dart';
-import '../ermittlung/gemeinsam/runde.dart' show RundenKapitel;
+import '../ermittlung/gemeinsam/runde.dart' show Ermittlungsrunde, RundenKapitel;
 import '../ermittlung/seite.dart';
 import '../tagesfall/tagesfall_seite.dart';
 import '../ui/screens/cases_screen.dart';
@@ -121,8 +126,16 @@ abstract final class Routes {
   static const buero = '/buero';
   static const puppenhaus = '/puppenhaus';
   static const kabinett = '/kabinett';
+  static const alibi = '/alibi';
+  static const alibirunde = '/alibi/runde';
+  static const augenzeuge = '/augenzeuge';
+  static const zeugenrunde = '/augenzeuge/runde';
+  static const zeugenrundeTreffen = '/gemeinsam?ziel=${RundenKapitel.augenzeuge}';
+  static const alibirundeTreffen = '/gemeinsam?ziel=${RundenKapitel.alibi}';
   static const zeitung = '/zeitung';
   static const puppenrunde = '/puppenhaus/runde';
+  static const sendungsrunde = '/auf-sendung/runde';
+  static String sendungsrundeTreffen(int nr) => '/gemeinsam?ziel=${RundenKapitel.sendungId(nr)}';
   static const puppenrundeTreffen = '/gemeinsam?ziel=${RundenKapitel.puppenhaus}';
   static const beschattungen = '/beschattungen';
   static const beschattung = '/beschattung/:id';
@@ -143,7 +156,7 @@ abstract final class Routes {
   static String gemeinsamMit(String code) => '/gemeinsam?raum=$code';
 
   /// Wohin es geht, wenn die Runde [id] aufschlägt: in ein Kapitel oder in eine Verhandlung.
-  static String rundeIn(String id) => switch (RundenKapitel.gerichtAus(id)) { final akte? => gerichtVon(akte), _ when id == RundenKapitel.puppenhaus => puppenrunde, _ => ermittlungVon(id) };
+  static String rundeIn(String id) => switch (RundenKapitel.gerichtAus(id)) { final akte? => gerichtVon(akte), _ when id == RundenKapitel.puppenhaus => puppenrunde, _ when id == RundenKapitel.alibi => alibirunde, _ when id == RundenKapitel.augenzeuge => zeugenrunde, _ when RundenKapitel.sendungAus(id) != null => '$sendungsrunde?folge=${RundenKapitel.sendungAus(id)}', _ => ermittlungVon(id) };
   static String geschichteTeil(String id) => '/geschichte?teil=$id';
   static String geschichteRadio(int nr) => '/geschichte/radio/$nr';
   static String geschichtePost(String id) => '/geschichte/post/$id';
@@ -270,8 +283,12 @@ GoRouter buildRouter(AppState app, {String initialLocation = Routes.start, Abend
     GoRoute(path: Routes.puppenrunde, pageBuilder: (c, s) => _fade(c, s, _zurueckNach(Routes.gemeinsam, const PuppenrundeSeite()))),
     GoRoute(
       path: Routes.aufSendung,
-      pageBuilder: (c, s) => _fade(c, s, _zurueckNach(Routes.detektei, AufSendungSeite(los: s.uri.queryParameters['los'] == '1', zurueck: Routes.detektei))),
+      pageBuilder: (c, s) {
+        final q = s.uri.queryParameters;
+        return _fade(c, s, _zurueckNach(Routes.detektei, AufSendungSeite(key: ValueKey(q['fall']), los: q['los'] == '1', fall: q['fall'], von: q['von'], zurueck: Routes.detektei)));
+      },
     ),
+    GoRoute(path: Routes.sendungsrunde, pageBuilder: (c, s) => _fade(c, s, _zurueckNach(Routes.gemeinsam, SendungsrundeSeite(key: ValueKey(Ermittlungsrunde.laufend.value?.kapitel?.lauf))))),
     GoRoute(
       path: Routes.ohrenzeuge,
       pageBuilder: (c, s) {
@@ -294,6 +311,10 @@ GoRouter buildRouter(AppState app, {String initialLocation = Routes.start, Abend
         return _fade(c, s, KabinettSeite(key: ValueKey((q['fach'], q['aufgabe'], q['tag'], q['turnier'])), fach: q['fach'], aufgabe: q['aufgabe'], tag: q['tag'], turnier: q['turnier'] == '1', zurueck: _woher(s)));
       },
     ),
+    GoRoute(path: Routes.alibi, pageBuilder: (c, s) => _fade(c, s, AlibiSeite(zurueck: _woher(s)))),
+    GoRoute(path: Routes.augenzeuge, pageBuilder: (c, s) => _fade(c, s, AugenzeugeSeite(key: ValueKey(s.uri.queryParameters['tag']), zurueck: _woher(s), heute: s.uri.queryParameters['tag'] == 'heute'))),
+    GoRoute(path: Routes.zeugenrunde, pageBuilder: (c, s) => _fade(c, s, const ZeugenrundeSeite())),
+    GoRoute(path: Routes.alibirunde, pageBuilder: (c, s) => _fade(c, s, const AlibirundeSeite())),
     GoRoute(
       path: Routes.zeitung,
       pageBuilder: (c, s) {
@@ -388,7 +409,7 @@ GoRouter buildRouter(AppState app, {String initialLocation = Routes.start, Abend
       path: Routes.gemeinsam,
       pageBuilder: (c, s) {
         final raum = s.uri.queryParameters['raum'], ziel = s.uri.queryParameters['ziel'];
-        return _fade(c, s, _zurueckNach(ziel == RundenKapitel.puppenhaus ? Routes.puppenhaus : Routes.geschichte, GemeinsamSeite(key: ValueKey(raum), raum: raum, ziel: ziel)));
+        return _fade(c, s, _zurueckNach(GemeinsamSeite.woher(ziel), GemeinsamSeite(key: ValueKey(raum), raum: raum, ziel: ziel)));
       },
     ),
     GoRoute(

@@ -1588,6 +1588,7 @@ Widget? _gruppenfoto(GastKontext c, {required bool jubel}) {
       rollen: besetzung.besetzt(jZahl(c.v['rollen']).clamp(besetzung.minRollen, besetzung.maxRollen)),
       name: (r) => namen[r] ?? c.figurName(r),
       jubel: jubel,
+      taeter: jText(jMap(c.v['aufloesung'])['pfad']),
     ),
   );
 }

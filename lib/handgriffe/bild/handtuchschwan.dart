@@ -64,7 +64,10 @@ class Handtuchschwan extends Maschinenbild {
   };
 
   @override
-  String klang(String teil) => teil == 'schwan' ? 'ding_tasse' : 'karte';
+  String klang(String teil) => 'hand_tuch';
+
+  @override
+  String wischklang(String teil) => 'hand_streichen';
 
   @override
   double get lappen => 4.6 * _k;

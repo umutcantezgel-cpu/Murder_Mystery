@@ -72,6 +72,9 @@ class Streifenplan {
   final List<String> zeilen;
   final Streifenart art;
   late final Rect raum;
+
+  /// So hoch liegt alles übereinander. Auf einem quer gehaltenen Handy ist das mehr als [raum].
+  double get voll => math.max(raum.height, hoehen.fold(0.0, (a, x) => a + x) + luecke * (hoehen.length - 1) + 1);
   late final double breite;
   late double grad;
   late List<double> hoehen;
@@ -288,25 +291,25 @@ abstract final class Streifenmaler {
         maleHolz(s, Path()..addRect(r), const Color(0xFF6A4A30), h: 0.1);
         // Der offene Aktendeckel, aus dem sie kommen.
         s
-          ..koerper(eckPfad(p.raum.center, p.breite + 9, p.raum.height + 3, 0.8), const Color(0xFFB79A68), h: 0.8)
-          ..koerper(eckPfad(p.raum.center + const Offset(0.8, 0.6), p.breite + 6.4, p.raum.height + 0.4, 0.5), const Color(0xFFCDB486), h: 0.3);
+          ..koerper(eckPfad(p.raum.center, p.breite + 9, p.voll + 3, 0.8), const Color(0xFFB79A68), h: 0.8)
+          ..koerper(eckPfad(p.raum.center + const Offset(0.8, 0.6), p.breite + 6.4, p.voll + 0.4, 0.5), const Color(0xFFCDB486), h: 0.3);
       case Streifenart.zettel:
         // Das Rednerpult, und darüber Lampions.
         maleHolz(s, Path()..addRect(r), const Color(0xFF7A5234), h: 0.1);
         for (var k = 0; k < 7; k++) {
           s.hauch(Offset(r.width * (k + 0.5) / 7, 2), 9, [const Color(0x55FFB45A), const Color(0x55F0785A), const Color(0x5580C080)][k % 3]);
         }
-        s.koerper(eckPfad(p.raum.center, p.breite + 8, p.raum.height + 2.6, 1), const Color(0xFF8E6340), h: 0.8);
+        s.koerper(eckPfad(p.raum.center, p.breite + 8, p.voll + 2.6, 1), const Color(0xFF8E6340), h: 0.8);
         for (final e in [const Offset(-1, -1), const Offset(1, -1), const Offset(-1, 1), const Offset(1, 1)]) {
-          maleSchraube(s, p.raum.center + Offset(e.dx * (p.breite / 2 + 2.8), e.dy * p.raum.height / 2), 0.6);
+          maleSchraube(s, p.raum.center + Offset(e.dx * (p.breite / 2 + 2.8), e.dy * p.voll / 2), 0.6);
         }
       case Streifenart.loesch:
         _trockner(c, s, r, p);
       case Streifenart.urkunde:
         maleHolz(s, Path()..addRect(r), const Color(0xFF3E2A22), h: 0.1);
         s
-          ..koerper(eckPfad(p.raum.center, p.breite + 8, p.raum.height + 3, 0.6), const Color(0xFF6A2F2C), h: 0.8)
-          ..linie(eckPfad(p.raum.center, p.breite + 6, p.raum.height + 1, 0.4), const Color(0xAAD9AE5C), 0.3)
+          ..koerper(eckPfad(p.raum.center, p.breite + 8, p.voll + 3, 0.6), const Color(0xFF6A2F2C), h: 0.8)
+          ..linie(eckPfad(p.raum.center, p.breite + 6, p.voll + 1, 0.4), const Color(0xAAD9AE5C), 0.3)
           ..hauch(p.raum.center, 40, const Color(0x33FFD79A));
       case Streifenart.rolle:
         _vermittlung(c, s, r, p);
@@ -410,7 +413,7 @@ abstract final class Streifenmaler {
         ..strich(Offset(x, 0), Offset(x, r.height), const Color(0x66181C1E), 0.3)
         ..strich(Offset(x + 0.3, 0), Offset(x + 0.3, r.height), const Color(0x33FFFFFF), 0.14);
     }
-    final frei = eckPfad(p.raum.center, p.breite + 7, p.raum.height + 2.6, 1);
+    final frei = eckPfad(p.raum.center, p.breite + 7, p.voll + 2.6, 1);
     s.koerper(frei, const Color(0xFF2E3538), h: 0.2, glanz: 0.05);
     final hoch = r.height > r.width, y = r.height * (hoch ? 0.88 : 0.94);
     for (final (k, f) in const [Color(0xFFE8503C), Color(0xFFF2B84B), Color(0xFF6FC07A), Color(0xFFF2B84B), Color(0xFFE8503C)].indexed) {
@@ -451,8 +454,8 @@ abstract final class Streifenmaler {
     c.drawRect(r, Paint()..shader = const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xCC0E0A08), Color(0x440E0A08)]).createShader(r));
     // Ein Backblech aus der Küche: Darauf kann man sie auslegen.
     s
-      ..koerper(eckPfad(p.raum.center, p.breite + 7, p.raum.height + 3, 1.2), const Color(0xFF6A6E72), h: 1)
-      ..koerper(eckPfad(p.raum.center, p.breite + 4.6, p.raum.height + 0.6, 0.8), const Color(0xFF9AA0A2), h: 0.1, glanz: 0.22);
+      ..koerper(eckPfad(p.raum.center, p.breite + 7, p.voll + 3, 1.2), const Color(0xFF6A6E72), h: 1)
+      ..koerper(eckPfad(p.raum.center, p.breite + 4.6, p.voll + 0.6, 0.8), const Color(0xFF9AA0A2), h: 0.1, glanz: 0.22);
     for (var k = 0; k < 150; k++) {
       final o = Offset(s.z.naechste() * r.width, s.z.naechste() * r.height);
       c.drawPath(s.klecks(o, s.z.zwischen(0.1, 0.6), s.z.zwischen(0.1, 0.4)), Paint()..color = [const Color(0x99B8B0A8), const Color(0x99302822), const Color(0x99706860)][k % 3]);
@@ -463,7 +466,7 @@ abstract final class Streifenmaler {
   static void _trockner(Canvas c, Stift s, Rect r, Streifenplan p) {
     c.drawRect(r, Paint()..color = const Color(0xFFD8DCD8));
     s.koerper(Path()..addRect(r), const Color(0xFFD4DAD6), h: 0);
-    final m = p.raum.center, q = math.max(p.breite, p.raum.height) * 0.62;
+    final m = p.raum.center, q = math.max(p.breite, p.voll) * 0.62;
     s
       ..metall(kreisPfad(m, q + 3.4), const Color(0xFFB8C0C4), h: 1)
       ..kreis(m, q, const Color(0xFF2A3036));

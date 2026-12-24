@@ -7,6 +7,7 @@ import '../l10n/lookup.dart';
 import '../l10n/sprache.dart';
 import '../stil/stil.dart';
 import '../ui/als_bild.dart';
+import '../ui/nachgereicht.dart';
 import 'krimi.dart';
 import 'krimi_seite.dart';
 import 'papier.dart';

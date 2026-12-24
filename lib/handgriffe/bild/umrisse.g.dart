@@ -124,6 +124,7 @@ const Map<String, String> umrisse = {
   'tuch': '000000000ff01ff83ffc3ffc3ffc3ffc3ffc3ffc3ffc1ffc1ff80fe000000000',
   'uhr': '03c00240018007e01ff83ffc7ffeffffffffffffffff7ffe7ffe3ffc0ff00000',
   'wachs': '000000001f803fcc7ffc7ff87ff07ff07ff47ffe7fff3fff1fdf0f8e02000000',
+  'wachslache': '000007c05ff03ffb7ffc7ffc7ffe7ffe7ffe3ffc3ffc1ff85ff8cff007e40000',
   'wollmaus': '00000000000003e00bd037003e002c002c0027480fe801b803b0018001800000',
   'wurzel': '00000040e04030001f801ffe1ffe1ff81ff03fc07f40c4408420082008200000',
   'zahnrad': '02a00ff83ffc7fbc7f9ff7fe67fffe7e7e7fffe67feff9fe3dfe3ffc1ff00550',

@@ -5,13 +5,21 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
+import '../app/router.dart';
 import '../ermittlung/bausteine.dart' show ZuKnopf;
 import '../klang/klang.dart';
 import '../l10n/lookup.dart';
 import '../meta/meta_store.dart';
+import '../ohrenzeuge/band.dart' show Satz;
 import '../puppenhaus/knobel_seite.dart' show Sterne;
+import '../puppenhaus/tage.dart';
 import '../stil/stil.dart';
+import 'bausteine.dart';
 import 'ding_bild.dart';
+import 'kurzkrimi.dart';
+import 'kurzplan.dart';
+import 'runde.dart';
+import 'schreib_seite.dart';
 import 'sendung_seite.dart';
 import 'stueck.dart';
 import 'uebung.dart';
@@ -19,10 +27,13 @@ import 'uebung_seite.dart';
 
 /// Auf Sendung (Route `/auf-sendung`): zehn Live-Hörspiele, eines nach dem anderen.
 class AufSendungSeite extends StatefulWidget {
-  const AufSendungSeite({super.key, this.los = false, required this.zurueck});
+  const AufSendungSeite({super.key, this.los = false, this.fall, this.von, required this.zurueck});
 
   /// Gleich in die nächste Folge, die noch nicht gelaufen ist.
   final bool los;
+
+  /// Ein Fall, den jemand geschrieben und geschickt hat ([Kurzplan.code]), und wer.
+  final String? fall, von;
   final String zurueck;
 
   @override
@@ -32,8 +43,15 @@ class AufSendungSeite extends StatefulWidget {
 class _AufSendungSeiteState extends State<AufSendungSeite> {
   Programm? _programm;
   Zettel? _zettel;
+  Kurzbuch? _kurzbuch;
+
+  /// Die kurze Folge, die gerade läuft.
+  Folge? _kurz;
   int? _offen;
-  bool _uebt = false;
+  bool _uebt = false, _schreibt = false;
+
+  /// Wie viele an diesem Gerät am Tisch stehen.
+  int _leute = 1;
 
   @override
   void initState() {
@@ -42,12 +60,38 @@ class _AufSendungSeiteState extends State<AufSendungSeite> {
   }
 
   Future<void> _lade() async {
-    final p = await Programm.laden(), z = await Zettel.laden();
+    final (p, z, k) = await (Programm.laden(), Zettel.laden(), Kurzbuch.laden()).wait;
     if (!mounted) return;
     setState(() {
       _programm = p;
       _zettel = z;
+      _kurzbuch = k;
       if (widget.los) _offen = _naechste(p, context.read<MetaStore>().sendungen);
+      if (widget.fall case final code?) _spieleFall(Kurzplan.ausText(code, k), von: widget.von);
+    });
+    if (widget.fall != null && _kurz == null) WidgetsBinding.instance.addPostFrameCallback((_) => mounted ? unawaited(_frageCode(widget.fall)) : null);
+  }
+
+  void _spieleFall(Kurzplan? p, {String? von}) {
+    if (p == null) return;
+    // Der Name kommt aus einem Link: kurz und in einer Zeile.
+    final wer = (von ?? '').replaceAll(RegExp(r'\s+'), ' ').trim().characters.take(20).toString();
+    _kurz = _kurzbuch!.folge(p.nummer, unter: wer.isEmpty ? Satz.leer : Satz(lookupL(const Locale('de')).send_fall_von(wer), lookupL(const Locale('en')).send_fall_von(wer)));
+  }
+
+  /// Fragt nach dem Code eines geschickten Falls; [schon] war keiner.
+  Future<void> _frageCode([String? schon]) async {
+    final p = await showDialog<Kurzplan>(context: context, builder: (_) => _CodeDialog(buch: _kurzbuch!, schon: schon));
+    if (p == null || !mounted) return;
+    Klang.instanz.spiele('bandtaste');
+    setState(() => _spieleFall(p));
+  }
+
+  void _schreibe(bool an) {
+    Klang.instanz.spiele('bandtaste');
+    setState(() {
+      _kurz = null;
+      _schreibt = an;
     });
   }
 
@@ -59,6 +103,11 @@ class _AufSendungSeiteState extends State<AufSendungSeite> {
   void _oeffne(int i) {
     Klang.instanz.spiele('bandtaste');
     setState(() => _offen = i);
+  }
+
+  void _oeffneKurz([int? nr]) {
+    Klang.instanz.spiele('bandtaste');
+    setState(() => _kurz = _kurzbuch!.folge(nr ?? Kurzbuch.lose(math.Random().nextInt(900000))));
   }
 
   @override
@@ -73,12 +122,33 @@ class _AufSendungSeiteState extends State<AufSendungSeite> {
         programm: p,
         folge: p.folgen[i],
         geduld: context.read<MetaStore>().sendungGeduldig,
+        plan: _leute == 1 ? null : _plan(context, p.folgen[i]),
         onWeiter: i + 1 < p.folgen.length ? () => _oeffne(i + 1) : null,
         onZu: () => setState(() => _offen = null),
       );
     }
+    if (_kurz case final f?) {
+      return SendungSeite(
+        key: ValueKey(f.id),
+        programm: p,
+        folge: f,
+        geduld: context.read<MetaStore>().sendungGeduldig,
+        plan: _leute == 1 ? null : _plan(context, f),
+        // Wer einen Fall geschickt bekam, schreibt am besten gleich zurück.
+        weiter: !Kurzbuch.istEigen(f.nr) ? null : (_schreibt ? L.of(context).send_schreib_weiter : L.of(context).send_fall_selbst),
+        onWeiter: Kurzbuch.istEigen(f.nr) ? () => _schreibe(true) : _oeffneKurz,
+        onZu: () => setState(() => _kurz = null),
+      );
+    }
+    if (_schreibt) return SchreibSeite(programm: p, buch: _kurzbuch!, onProbe: (plan) => setState(() => _spieleFall(plan)), onZu: () => _schreibe(false));
     if (_uebt) return UebungSeite(programm: p, zettel: _zettel!, onZu: () => setState(() => _uebt = false));
     return _uebersicht(context, p);
+  }
+
+  /// Jede Woche rückt man einen Platz weiter.
+  Sitzplan _plan(BuildContext context, Folge f) {
+    final l = L.of(context), namen = [l.send_blau, l.send_gelb, l.send_gruen, l.send_rosa];
+    return Sitzplan.fuer(f, [for (var i = 0; i < _leute; i++) (id: '$i', name: namen[i])], ab: f.nr - 1);
   }
 
   Widget _uebersicht(BuildContext context, Programm p) {
@@ -95,7 +165,52 @@ class _AufSendungSeiteState extends State<AufSendungSeite> {
         const SizedBox(height: 14),
         if (naechste != null) MKnopf(key: const ValueKey('send-beginnen'), text: l.send_beginnen, icon: Icons.mic_rounded, onPressed: () => _oeffne(naechste)),
         const SizedBox(height: 10),
-        _Geduld(breit: breit, wert: meta.sendungGeduldig, onChanged: (v) => meta.sendungGeduldig = v),
+        SendeSchalter(key: const ValueKey('send-geduld'), titel: l.send_geduld, text: l.send_geduld_text, breit: breit, wert: meta.sendungGeduldig, onChanged: (v) => meta.sendungGeduldig = v),
+      ],
+    );
+    final leute = _Leute(
+      breit: breit,
+      leute: _leute,
+      onLeute: (n) {
+        Klang.instanz.spiele('bandtaste');
+        setState(() => _leute = n);
+      },
+      onGeraete: () => context.go(Routes.sendungsrundeTreffen(naechste == null ? 1 : naechste + 1)),
+    );
+    final kurz = _Kurzkarte(
+      breit: breit,
+      heute: meta.kurzkrimis[Nachtkalender.kennung(Nachtkalender.heute)],
+      serie: Nachtkalender.serie(meta.kurzkrimis),
+      geloest: meta.kurzkrimisGeloest,
+      onHeute: da.isEmpty ? null : () => _oeffneKurz(Kurzbuch.desTages(Nachtkalender.heute)),
+      onNoch: _oeffneKurz,
+    );
+    final uebung = _Karte(
+      breit: breit,
+      marke: meta.uebungRekord > 0 ? l.send_uebung_rekord(meta.uebungRekord) : '',
+      titel: l.send_uebung,
+      text: da.isEmpty ? l.send_uebung_zu : l.send_uebung_text,
+      zu: da.isEmpty,
+      knoepfe: [
+        MKnopf(
+          key: const ValueKey('send-uebung'),
+          text: l.send_uebung_los,
+          art: MKnopfArt.zweit,
+          icon: Icons.back_hand_rounded,
+          onPressed: () {
+            Klang.instanz.spiele('bandtaste');
+            setState(() => _uebt = true);
+          },
+        ),
+      ],
+    );
+    final schreiben = _Karte(
+      breit: breit,
+      titel: l.send_schreib,
+      text: l.send_schreib_karte,
+      knoepfe: [
+        MKnopf(key: const ValueKey('send-schreiben'), text: l.send_schreib_los, art: MKnopfArt.zweit, icon: Icons.edit_note_rounded, onPressed: () => _schreibe(true)),
+        MKnopf(key: const ValueKey('send-code'), text: l.send_fall_oeffnen, art: MKnopfArt.leise, icon: Icons.password_rounded, onPressed: () => unawaited(_frageCode())),
       ],
     );
     return Scaffold(
@@ -119,16 +234,13 @@ class _AufSendungSeiteState extends State<AufSendungSeite> {
                       ],
                     ),
                     SizedBox(height: breit ? 26 : 16),
-                    _Uebungskarte(
-                      breit: breit,
-                      rekord: meta.uebungRekord,
-                      onTap: da.isEmpty
-                          ? null
-                          : () {
-                              Klang.instanz.spiele('bandtaste');
-                              setState(() => _uebt = true);
-                            },
-                    ),
+                    if (breit)
+                      IntrinsicHeight(child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, spacing: 24, children: [Expanded(child: kurz), Expanded(child: leute)]))
+                    else ...[leute, const SizedBox(height: 12), kurz],
+                    SizedBox(height: breit ? 20 : 12),
+                    if (breit)
+                      IntrinsicHeight(child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, spacing: 24, children: [Expanded(child: uebung), Expanded(child: schreiben)]))
+                    else ...[schreiben, const SizedBox(height: 12), uebung],
                     SizedBox(height: breit ? 20 : 12),
                     LayoutBuilder(
                       builder: (context, box) {
@@ -157,81 +269,190 @@ class _AufSendungSeiteState extends State<AufSendungSeite> {
   }
 }
 
-/// Der Schalter für die geduldige Regie, mit seiner Erklärung.
-class _Geduld extends StatelessWidget {
-  const _Geduld({required this.breit, required this.wert, required this.onChanged});
-  final bool breit, wert;
-  final ValueChanged<bool> onChanged;
+/// Wie viele Leute an diesem Gerät am Tisch stehen, und der Weg zu eigenen Geräten.
+class _Leute extends StatelessWidget {
+  const _Leute({required this.breit, required this.leute, required this.onLeute, required this.onGeraete});
+  final bool breit;
+  final int leute;
+  final ValueChanged<int> onLeute;
+  final VoidCallback onGeraete;
 
   @override
   Widget build(BuildContext context) {
-    final l = L.of(context), s = MSchrift.von(context);
-    return ConstrainedBox(
-      constraints: const BoxConstraints(maxWidth: 560),
-      child: Semantics(
-        toggled: wert,
-        label: '${l.send_geduld}. ${l.send_geduld_text}',
-        onTap: () => onChanged(!wert),
-        excludeSemantics: true,
-        child: MTipp(
-          key: const ValueKey('send-geduld'),
-          onTap: () => onChanged(!wert),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: 6),
-            child: Row(
+    final l = L.of(context), s = MSchrift.von(context), f = MFarben.von(context);
+    return MTafelGrund(
+      child: Padding(
+        padding: EdgeInsets.all(breit ? 20 : 13),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Semantics(header: true, child: Text(l.send_leute, style: s.ueberschrift.copyWith(fontSize: breit ? 31 : 24, height: 1.1))),
+            const SizedBox(height: 10),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              crossAxisAlignment: WrapCrossAlignment.center,
               children: [
-                ExcludeFocus(child: MSchalter(wert: wert, onChanged: onChanged)),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(l.send_geduld, style: s.text.copyWith(fontSize: breit ? 20 : 17, height: 1.2, fontWeight: FontWeight.w700)),
-                      Text(l.send_geduld_text, style: s.leise.copyWith(fontSize: breit ? 17 : 15, height: 1.25)),
-                    ],
+                for (var n = 1; n <= 4; n++)
+                  Semantics(
+                    button: true,
+                    selected: n == leute,
+                    label: l.send_leute_zahl(n),
+                    excludeSemantics: true,
+                    onTap: () => onLeute(n),
+                    child: MTipp(
+                      key: ValueKey('send-leute-$n'),
+                      onTap: () => onLeute(n),
+                      child: Container(
+                        constraints: const BoxConstraints(minHeight: MMass.tippflaeche),
+                        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                        decoration: BoxDecoration(color: n == leute ? f.akzent.withValues(alpha: 0.3) : f.grund.withValues(alpha: 0.35), borderRadius: const BorderRadius.all(Radius.circular(MMass.r6)), border: Border.all(color: n == leute ? f.akzentHell : f.linieStark, width: n == leute ? 2 : 1)),
+                        child: Row(mainAxisSize: MainAxisSize.min, spacing: 4, children: [for (var i = 0; i < n; i++) SitzZeichen(i, groesse: breit ? 26 : 22)]),
+                      ),
+                    ),
                   ),
-                ),
               ],
             ),
-          ),
+            const SizedBox(height: 8),
+            Text(leute == 1 ? l.send_leute_allein : l.send_leute_text, style: s.text.copyWith(fontSize: breit ? 18.5 : 16, height: 1.28)),
+            const SizedBox(height: 14),
+            MKnopf(key: const ValueKey('send-geraete'), text: l.send_geraete, art: MKnopfArt.zweit, icon: Icons.phonelink_ring_rounded, onPressed: onGeraete),
+            const SizedBox(height: 6),
+            Text(l.send_geraete_text, style: s.leise.copyWith(fontSize: breit ? 17 : 15, height: 1.28)),
+          ],
         ),
       ),
     );
   }
 }
 
-/// Die Fingerübung, zwischen den Sendungen.
-class _Uebungskarte extends StatelessWidget {
-  const _Uebungskarte({required this.breit, required this.rekord, required this.onTap});
+/// „Nebel in drei Minuten“: der Fall von heute, und danach so viele, wie man will.
+class _Kurzkarte extends StatelessWidget {
+  const _Kurzkarte({required this.breit, required this.heute, required this.serie, required this.geloest, required this.onHeute, required this.onNoch});
   final bool breit;
-  final int rekord;
-  final VoidCallback? onTap;
+
+  /// Die Sterne von heute.
+  final int? heute;
+  final int serie, geloest;
+  final VoidCallback? onHeute;
+  final VoidCallback onNoch;
 
   @override
   Widget build(BuildContext context) {
-    final l = L.of(context), s = MSchrift.von(context), f = MFarben.von(context), zu = onTap == null;
-    final knopf = zu ? null : MKnopf(key: const ValueKey('send-uebung'), text: l.send_uebung_los, art: MKnopfArt.zweit, icon: Icons.back_hand_rounded, onPressed: onTap);
+    final l = L.of(context), s = MSchrift.von(context), f = MFarben.von(context), zu = onHeute == null;
+    final stand = [if (geloest > 0) l.send_kurz_stand(geloest), if (serie > 1) l.ohr_serie(serie)].join(', ');
     return MTafelGrund(
       child: Padding(
         padding: EdgeInsets.all(breit ? 20 : 13),
-        child: Row(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+            if (stand.isNotEmpty) Text(stand, style: s.marke.copyWith(fontSize: breit ? 17.5 : 15)),
+            Row(
+              children: [
+                Expanded(child: Semantics(header: true, child: Text(l.send_kurz, style: s.ueberschrift.copyWith(fontSize: breit ? 31 : 24, height: 1.1, color: zu ? f.papierLeise : null)))),
+                if (heute == 4) Icon(Icons.mic_rounded, color: const Color(0xFFF0C24B), size: breit ? 26 : 22),
+                if (heute case final n?) Sterne(math.min(3, n), groesse: breit ? 26 : 22),
+              ],
+            ),
+            const SizedBox(height: 3),
+            Text(zu ? l.send_kurz_zu : l.send_kurz_text, style: s.text.copyWith(fontSize: breit ? 18.5 : 16, height: 1.28, color: zu ? f.papierLeise : null)),
+            if (!zu) ...[
+              const SizedBox(height: 12),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
                 children: [
-                  if (rekord > 0) Text(l.send_uebung_rekord(rekord), style: s.marke.copyWith(fontSize: breit ? 17.5 : 15)),
-                  Semantics(header: true, child: Text(l.send_uebung, style: s.ueberschrift.copyWith(fontSize: breit ? 31 : 24, height: 1.1, color: zu ? f.papierLeise : null))),
-                  const SizedBox(height: 3),
-                  Text(zu ? l.send_uebung_zu : l.send_uebung_text, style: s.text.copyWith(fontSize: breit ? 18.5 : 16, height: 1.28, color: zu ? f.papierLeise : null)),
-                  if (!breit && knopf != null) Padding(padding: const EdgeInsets.only(top: 10), child: knopf),
+                  MKnopf(key: const ValueKey('send-kurz-heute'), text: l.send_kurz_heute, art: heute == null ? MKnopfArt.haupt : MKnopfArt.zweit, icon: Icons.today_rounded, onPressed: onHeute),
+                  MKnopf(key: const ValueKey('send-kurz-noch'), text: l.send_kurz_noch, art: heute == null ? MKnopfArt.zweit : MKnopfArt.haupt, icon: Icons.shuffle_rounded, onPressed: onNoch),
                 ],
               ),
-            ),
-            if (breit && knopf != null) Padding(padding: const EdgeInsets.only(left: 24), child: knopf),
+            ],
           ],
         ),
       ),
+    );
+  }
+}
+
+/// Was es zwischen den Sendungen zu tun gibt: die Fingerübung, der eigene Fall.
+class _Karte extends StatelessWidget {
+  const _Karte({required this.breit, this.marke = '', required this.titel, required this.text, this.zu = false, required this.knoepfe});
+  final bool breit, zu;
+  final String marke, titel, text;
+  final List<Widget> knoepfe;
+
+  @override
+  Widget build(BuildContext context) {
+    final s = MSchrift.von(context), f = MFarben.von(context);
+    return MTafelGrund(
+      child: Padding(
+        padding: EdgeInsets.all(breit ? 20 : 13),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            if (marke.isNotEmpty) Text(marke, style: s.marke.copyWith(fontSize: breit ? 17.5 : 15)),
+            Semantics(header: true, child: Text(titel, style: s.ueberschrift.copyWith(fontSize: breit ? 31 : 24, height: 1.1, color: zu ? f.papierLeise : null))),
+            const SizedBox(height: 3),
+            Text(text, style: s.text.copyWith(fontSize: breit ? 18.5 : 16, height: 1.28, color: zu ? f.papierLeise : null)),
+            if (!zu) Padding(padding: const EdgeInsets.only(top: 12), child: Wrap(spacing: 8, runSpacing: 8, children: knoepfe)),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Nimmt den Code eines geschickten Falls oder gleich den ganzen Link.
+class _CodeDialog extends StatefulWidget {
+  const _CodeDialog({required this.buch, this.schon});
+  final Kurzbuch buch;
+  final String? schon;
+
+  @override
+  State<_CodeDialog> createState() => _CodeDialogState();
+}
+
+class _CodeDialogState extends State<_CodeDialog> {
+  late final _feld = TextEditingController(text: widget.schon);
+  late bool _falsch = widget.schon != null;
+
+  @override
+  void dispose() {
+    _feld.dispose();
+    super.dispose();
+  }
+
+  void _los() {
+    final p = Kurzplan.ausText(_feld.text, widget.buch);
+    p == null ? setState(() => _falsch = true) : Navigator.of(context).pop(p);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = L.of(context), s = MSchrift.von(context), f = MFarben.von(context);
+    return MKarteikartenDialog(
+      titel: l.send_fall_oeffnen,
+      text: _falsch ? l.send_fall_falsch : l.send_fall_frage,
+      inhalt: Semantics(
+        label: l.send_fall_feld,
+        child: TextField(
+          key: const ValueKey('fall-code'),
+          controller: _feld,
+          autofocus: true,
+          autocorrect: false,
+          enableSuggestions: false,
+          textInputAction: TextInputAction.done,
+          style: s.text.copyWith(fontSize: 21, letterSpacing: 1.5),
+          cursorColor: f.akzent,
+          decoration: InputDecoration(hintText: l.send_fall_feld, hintStyle: s.text.copyWith(fontSize: 19, color: f.papierLeise.withValues(alpha: 0.7)), filled: true, fillColor: f.flaeche.withValues(alpha: 0.8), contentPadding: const EdgeInsets.fromLTRB(16, 14, 16, 12)),
+          onSubmitted: (_) => _los(),
+        ),
+      ),
+      aktionen: [
+        MKnopf(text: l.common_back, art: MKnopfArt.leise, onPressed: () => Navigator.of(context).pop()),
+        MKnopf(key: const ValueKey('fall-los'), text: l.send_fall_los, icon: Icons.mic_rounded, onPressed: _los),
+      ],
     );
   }
 }

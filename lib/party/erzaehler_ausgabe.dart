@@ -38,7 +38,7 @@ bool erzaehltextOffen(PartySitzung s) => s.istVorleser && (!s.erzaehlerAmPult ||
 /// die Stimme liest ab ihm weiter und meldet jeden Baustein über
 /// [onBaustein], damit Bild und Text zusammen weiterschalten.
 class ErzaehlerFeld extends StatefulWidget {
-  const ErzaehlerFeld({super.key, required this.sitzung, required this.kennungen, this.verborgen = const {}, this.zudecken = true, this.nur, this.onBaustein, this.vorher, this.kopfImBlatt, this.film = false, this.spalte = false, this.nebeneinander = false});
+  const ErzaehlerFeld({super.key, required this.sitzung, required this.kennungen, this.verborgen = const {}, this.zudecken = true, this.nur, this.onBaustein, this.vorher, this.kopfImBlatt, this.film = false, this.spalte = false, this.nebeneinander = false, this.absaetze, this.absatz});
 
   final PartySitzung sitzung;
 
@@ -63,6 +63,11 @@ class ErzaehlerFeld extends StatefulWidget {
   /// Auf dem PC liegen ab drei Tafeln alle nach der ersten in zwei oder drei Spalten. Für Runden mit
   /// mehreren kurzen Berichten: So stehen die Fragen und Gespräche darunter gleich mit im Bild.
   final bool nebeneinander;
+
+  /// Der gezeigte Text in Absätzen, einer je Bild. Der Absatz [absatz] steht hell, die anderen treten
+  /// zurück; er rollt von selbst ins Bild.
+  final List<String>? absaetze;
+  final ValueListenable<int>? absatz;
 
   /// Nur dieser Baustein (Index in [kennungen]) bekommt eine Tafel; vorgelesen
   /// wird ab ihm. `null`: alle.
@@ -277,6 +282,13 @@ class _ErzaehlerFeldState extends State<ErzaehlerFeld> with SingleTickerProvider
     final berichte = kennungen.length - 1;
     final kurz = inSpalten && kennungen.skip(1).every((k) => s.text(k).length < 320);
     final spalten = kurz && (berichte == 3 || berichte > 4) ? 3 : 2;
+    if (einzeln != null && _Absaetze.untertitel(context) && widget.absaetze != null) {
+      // Im Querformat zählt jede Zeile: Die Tasten der Stimme stehen neben dem Text, nicht darüber.
+      return Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [Expanded(child: _mitVorher(0, einzeln)), const SizedBox(width: MMass.s12), ..._stimmTasten()],
+      );
+    }
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -323,18 +335,25 @@ class _ErzaehlerFeldState extends State<ErzaehlerFeld> with SingleTickerProvider
         if (marke) _marke() else const MSignalstrich(breite: 30, hoehe: 5),
         const SizedBox(width: MMass.s12),
         Expanded(child: an && !da ? Text(s.ui('ui.erzaehler.keine_stimme'), style: context.schrift.leise, textAlign: TextAlign.end) : const SizedBox.shrink()),
-        if (an && da)
-          _StimmTaste(key: const ValueKey('stimme-nochmal'), text: s.ui('ui.erzaehler.nochmal'), icon: Icons.replay_rounded, onTap: () => unawaited(_vorlesen())),
-        _StimmTaste(
-          key: const ValueKey('stimme-schalter'),
-          text: s.ui('ui.erzaehler.stimme'),
-          tipp: s.ui('ui.erzaehler.stimme_tipp'),
-          icon: an ? Icons.volume_up_rounded : Icons.volume_off_rounded,
-          an: an,
-          onTap: () => _schalte(!an),
-        ),
+        ..._stimmTasten(),
       ],
     );
+  }
+
+  List<Widget> _stimmTasten() {
+    final an = s.stimmeAn;
+    return [
+      if (an && _stimme.verfuegbarFuer(s.daten.fall))
+        _StimmTaste(key: const ValueKey('stimme-nochmal'), text: s.ui('ui.erzaehler.nochmal'), icon: Icons.replay_rounded, onTap: () => unawaited(_vorlesen())),
+      _StimmTaste(
+        key: const ValueKey('stimme-schalter'),
+        text: s.ui('ui.erzaehler.stimme'),
+        tipp: s.ui('ui.erzaehler.stimme_tipp'),
+        icon: an ? Icons.volume_up_rounded : Icons.volume_off_rounded,
+        an: an,
+        onTap: () => _schalte(!an),
+      ),
+    ];
   }
 
   Widget _marke() => Text(s.ui('ui.erzaehler.rueckblick').toUpperCase(), style: context.schrift.marke);
@@ -359,7 +378,10 @@ class _ErzaehlerFeldState extends State<ErzaehlerFeld> with SingleTickerProvider
       children: [
         if (kopf != null) ...[kopf, const SizedBox(height: 14)],
         if (!widget.film && _rueckblick(k)) ...[_marke(), const SizedBox(height: 4)],
-        MGanzeWorte(s.text(k), stil: stil, minimum: 14),
+        if ((widget.absaetze, widget.absatz) case (final texte?, final jetzt?))
+          _Absaetze(texte: texte, jetzt: jetzt, stil: stil)
+        else
+          MGanzeWorte(s.text(k), stil: stil, minimum: 14),
       ],
     );
     return FadeTransition(
@@ -373,6 +395,78 @@ class _ErzaehlerFeldState extends State<ErzaehlerFeld> with SingleTickerProvider
               child: inhalt,
             )
           : inhalt,
+    );
+  }
+}
+
+/// Ein Text in Absätzen, von denen einer gerade dran ist.
+class _Absaetze extends StatefulWidget {
+  const _Absaetze({required this.texte, required this.jetzt, required this.stil});
+
+  final List<String> texte;
+  final ValueListenable<int> jetzt;
+  final TextStyle stil;
+
+  /// Auf dem quer gehaltenen Handy bliebe neben dem ganzen Text nichts vom Bild: Dort steht nur der
+  /// laufende Absatz, wie ein Untertitel.
+  static bool untertitel(BuildContext context) => MediaQuery.sizeOf(context).height < 500;
+
+  @override
+  State<_Absaetze> createState() => _AbsaetzeState();
+}
+
+class _AbsaetzeState extends State<_Absaetze> {
+  late final _orte = [for (final _ in widget.texte) GlobalKey()];
+
+  @override
+  void initState() {
+    super.initState();
+    widget.jetzt.addListener(_zeigen);
+  }
+
+  @override
+  void didUpdateWidget(covariant _Absaetze alt) {
+    super.didUpdateWidget(alt);
+    if (alt.jetzt == widget.jetzt) return;
+    alt.jetzt.removeListener(_zeigen);
+    widget.jetzt.addListener(_zeigen);
+  }
+
+  @override
+  void dispose() {
+    widget.jetzt.removeListener(_zeigen);
+    super.dispose();
+  }
+
+  void _zeigen() {
+    final ort = _orte.elementAtOrNull(widget.jetzt.value)?.currentContext;
+    if (ort == null) return;
+    // Der Absatz davor bleibt ein Stück zu sehen, damit man den Anschluss findet.
+    Scrollable.ensureVisible(ort, alignment: 0.25, duration: MBewegung.langsam(context), curve: Curves.easeInOut);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final untertitel = _Absaetze.untertitel(context);
+    return ValueListenableBuilder(
+      valueListenable: widget.jetzt,
+      builder: (context, jetzt, _) => Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          for (final (i, text) in widget.texte.indexed)
+            if (!untertitel || i == jetzt)
+              Padding(
+                key: _orte[i],
+                padding: EdgeInsets.only(top: i == 0 || untertitel ? 0 : MMass.s8),
+                child: AnimatedOpacity(
+                  opacity: i == jetzt ? 1 : 0.52,
+                  duration: MBewegung.langsam(context),
+                  child: MGanzeWorte(text, stil: widget.stil, minimum: 14),
+                ),
+              ),
+        ],
+      ),
     );
   }
 }

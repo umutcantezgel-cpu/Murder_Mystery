@@ -1287,10 +1287,10 @@
     "licht": "dunkel",
     "funde": [
      {
-      "was": "absatzabdruck",
+      "was": "cowboyabsatz",
       "x": 44,
       "y": 58,
-      "gross": 1.4,
+      "gross": 1.8,
       "dreh": -12,
       "sicht": "lampe",
       "id": "absatz",

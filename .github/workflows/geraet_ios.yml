@@ -5,6 +5,10 @@ name: Abend auf iPhone und iPad
 # einem echten Handy.
 on:
   workflow_dispatch:
+  # Tagsüber ist bei GitHub oft stundenlang kein ARM-Mac frei, dann endet der Lauf ohne einen einzigen Schritt. Nachts
+  # klappt es: Der Lauf holt nach, was tagsüber keinen Rechner bekam (immer der Stand von main).
+  schedule:
+    - cron: '23 3 * * *'
   push:
     branches: [main, 'claude/project-thread-rb3tgt']
     paths:

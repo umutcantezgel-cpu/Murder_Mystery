@@ -226,12 +226,12 @@ Such die Lücke. Hoffentlich findest du keine.
 $ handgriff: "nahaufnahme"
 $ grund: "stein"
 $ belag: "asche"
-+fund links was=absatzabdruck x=30 y=48 gross=1.6 sicht=pinsel
++fund links was=stollenabsatz x=30 y=48 gross=2.2 sicht=pinsel
 # Der linke Absatz
 = The left heel
 Alle Stollen da. Dazwischen klebt ein Rest Eis und ein Stück Konfetti.
 = All studs present. A bit of ice and a piece of confetti are stuck in between.
-+fund rechts was=absatzabdruck x=68 y=48 gross=1.6 dreh=8 sicht=pinsel
++fund rechts was=stollenabsatz x=68 y=48 gross=2.2 dreh=8 sicht=pinsel
 # Der rechte Absatz
 = The right heel
 Auch alle da. Außen ein wenig abgelaufen. Jonas geht viel. Seit Juni besonders.

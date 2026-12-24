@@ -16,7 +16,7 @@ const untergruende = [
   'asphalt', 'samt', 'leinen', 'metall', 'papier', 'kork', 'wasser', //
   'fenster', 'eisfenster', 'fensterplatz', 'klavier', 'schreibmaschine', 'schrank', 'regal', 'wand', 'uhrkasten', 'muenztelefon', //
   'sessel', 'steintuer', 'tor', 'kessel', 'hutschachtel', 'nische', 'liegestuhl', 'untermregal', //
-  'jacke', 'kittel', 'helm', 'tischchen',
+  'jacke', 'kittel', 'helm', 'tischchen', 'spieltisch',
 ];
 
 /// Wände um die Fläche (Feld `rahmen`): eine Schublade, ein Koffer, ein Kamin, eine Grube, ein Handschuhfach, eine Tasche.
@@ -139,6 +139,8 @@ class Untergrund {
         _kittel(farbe ?? const Color(0xFFC9C2B0));
       case 'helm':
         _helm(farbe ?? const Color(0xFF7C838A));
+      case 'spieltisch':
+        _spieltisch(farbe ?? const Color(0xFF1F4A33));
       case 'tischchen':
         _tischchen(farbe ?? const Color(0xFF7A4A28));
       default:

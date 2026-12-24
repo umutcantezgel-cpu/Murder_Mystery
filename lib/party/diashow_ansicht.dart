@@ -123,7 +123,8 @@ class _DiashowAnsichtState extends State<DiashowAnsicht> with TickerProviderStat
     }
     _fahrt.value = 0;
     _fahre();
-    await _blende.animateTo(0, duration: const Duration(milliseconds: 380), curve: Curves.easeOut).orCancel.catchError((Object _) {});
+    // Kurz schwarz bleiben, bis die Kamera am neuen Ort ist.
+    await _blende.animateTo(0, duration: const Duration(milliseconds: 540), curve: const Interval(0.3, 1, curve: Curves.easeOut)).orCancel.catchError((Object _) {});
   }
 
   @override

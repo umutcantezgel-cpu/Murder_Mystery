@@ -1,0 +1,607 @@
+# Die Orte für „Das falsche Alibi“. Immer zwei hintereinander sind ein Paar: In der Runde „Zwei Geschichten“ bekommt
+# eine Person den anderen Ort. Sie müssen sich also so ähnlich sein, dass man lange aneinander vorbeireden kann.
+#   == kennung | Zeichen (lib/alibi/zeichen.dart) | Farbe der Eintrittskarte
+#   wo auf Deutsch | wo auf Englisch        so, wie es in „Du warst …“ passt
+#   Name auf Deutsch | Name auf Englisch    so, wie er auf der Karte steht
+#   - acht Aufgaben, deutsch | englisch
+# Keine Ziffern, keine Gedankenstriche, höchstens 25 Wörter, kein Jahr, nichts mit Alkohol.
+
+== zirkus | zelt | b5382c
+im Zirkus | at the circus
+Der Zirkus | The circus
+- Du hast am Eingang die Karten abgerissen. | You tore the tickets at the entrance.
+- Du hast die ganze Vorstellung lang die Trommel geschlagen. | You beat the drum for the whole show.
+- Du hast in der Pause die Sägespäne geharkt. | You raked the sawdust during the interval.
+- Du saßt in der ersten Reihe und hast eine Torte abbekommen. | You sat in the front row and got a cream pie in the face.
+- Du hast das Seil gehalten und nicht nach oben geschaut. | You held the rope and did not look up.
+- Du hast Zuckerwatte verkauft und klebst noch immer. | You sold candyfloss and are still sticky.
+- Du bist für den Clown eingesprungen. Gelacht hat kaum jemand. | You stood in for the clown. Hardly anyone laughed.
+- Du hast den Scheinwerfer bedient und einmal daneben geleuchtet. | You worked the spotlight and missed once.
+
+== jahrmarkt | riesenrad | c2612a
+auf dem Jahrmarkt | at the funfair
+Der Jahrmarkt | The funfair
+- Du hast am Riesenrad die Bügel geschlossen. | You closed the safety bars on the big wheel.
+- Du hast Lose verkauft. Gewonnen hat immer dieselbe Dame. | You sold raffle tickets. The same lady kept winning.
+- Du hast gebrannte Mandeln gerührt und den Arm nicht mehr gespürt. | You stirred roasted almonds until your arm went numb.
+- Du hast beim Dosenwerfen die Dosen wieder aufgestellt. | You put the tins back up at the tin can alley.
+- Du bist dreimal hintereinander Karussell gefahren und hast es bereut. | You rode the carousel three times running and regretted it.
+- Du hast einen Teddy gewonnen, der größer war als du. | You won a teddy bear bigger than you are.
+- Du hast den verlorenen Kindern die Durchsagen gemacht. | You made the announcements for lost children.
+- Du hast beim Autoscooter die Chips eingesammelt. | You collected the tokens at the dodgems.
+
+== schwimmbad | welle | 2b7a9b
+im Schwimmbad | at the swimming pool
+Das Schwimmbad | The swimming pool
+- Du hattest Aufsicht am Beckenrand und eine Pfeife um den Hals. | You were on duty at the poolside with a whistle round your neck.
+- Du standest auf dem Sprungbrett und bist wieder heruntergeklettert. | You stood on the diving board and climbed back down.
+- Du hast an der Kasse die Schlüssel für die Schränke ausgegeben. | You handed out the locker keys at the till.
+- Du hast Pommes verkauft, immer mit nassen Münzen bezahlt. | You sold chips and were always paid in wet coins.
+- Du hast den Kindern gezeigt, wie man nach Ringen taucht. | You showed the children how to dive for rings.
+- Du hast deine Badekappe gesucht. Sie saß auf deinem Kopf. | You looked for your swimming cap. It was on your head.
+- Du hast das Wasser geprüft und wichtig auf ein Klemmbrett geschrieben. | You tested the water and wrote on a clipboard, looking important.
+- Du bist ausgerutscht und hast so getan, als wäre es Absicht. | You slipped and pretended you meant to.
+
+== strand | sonne | c9912d
+am Strand | at the beach
+Der Strand | The beach
+- Du hast Liegestühle vermietet und beim Aufklappen geholfen. | You rented out deckchairs and helped unfold them.
+- Du hast eine Burg gebaut. Die Flut war schneller. | You built a castle. The tide was faster.
+- Du hast Eis verkauft und bist dafür kilometerweit gelaufen. | You sold ice cream and walked for miles to do it.
+- Du hast im Turm gesessen und durchs Fernglas geschaut. | You sat in the lookout tower with the binoculars.
+- Du hast Muscheln gesammelt, die jetzt in deiner Tasche riechen. | You collected shells that now smell in your bag.
+- Du bist eingeschlafen und hast einen Abdruck vom Buch im Gesicht. | You fell asleep and have the print of a book on your face.
+- Du hast einen Drachen steigen lassen, bis die Schnur riss. | You flew a kite until the string snapped.
+- Du hast eine Möwe verfolgt, die dein Brötchen hatte. | You chased a gull that had your sandwich.
+
+== nachtzug | zug | 3b4f8a
+im Nachtzug | on the night train
+Der Nachtzug | The night train
+- Du hast die Fahrkarten geknipst und leise an die Türen geklopft. | You punched the tickets and tapped gently on the doors.
+- Du lagst im obersten Bett und hast dir zweimal den Kopf gestoßen. | You were in the top bunk and hit your head twice.
+- Du hast im Speisewagen den Tee serviert, bei jeder Kurve ein Abenteuer. | You served tea in the dining car, an adventure on every bend.
+- Du hast die Betten bezogen und kennst jedes Kissen. | You made the beds and know every pillow.
+- Du hast geschnarcht. Alle wissen es, nur du nicht. | You snored. Everyone knows it but you.
+- Du hast am Fenster gestanden und Lichter gezählt. | You stood at the window counting lights.
+- Du hast deinen Koffer mit einem fremden verwechselt. | You mixed up your suitcase with someone else's.
+- Du saßt vorn beim Lokführer und durftest einmal pfeifen. | You sat up front with the driver and got to blow the whistle once.
+
+== reisebus | bus | 5a7a3a
+im Reisebus | on the coach
+Der Reisebus | The coach
+- Du bist gefahren und hast dich nur einmal verfahren. | You drove and only got lost once.
+- Du hast vorn ins Mikrofon gesprochen und Berge erklärt. | You talked into the microphone up front and explained mountains.
+- Du saßt ganz hinten und hast Lieder angestimmt. | You sat at the very back and started the songs.
+- Du hast an der Raststätte alle durchgezählt. Es fehlte immer jemand. | You counted heads at the services. Someone was always missing.
+- Du hast belegte Brote verteilt, die nach Käse rochen. | You handed out sandwiches that smelled of cheese.
+- Dir wurde schlecht, und du durftest nach vorn. | You felt sick and were allowed to sit up front.
+- Du hast an der Schulter eines Fremden geschlafen. | You slept on a stranger's shoulder.
+- Du hast die Koffer eingeladen, und der letzte passte nicht. | You loaded the suitcases and the last one did not fit.
+
+== zahnarzt | zahn | 4e8f8a
+beim Zahnarzt | at the dentist's
+Die Zahnarztpraxis | The dentist's surgery
+- Du hast am Empfang gesagt, es dauere nur einen Moment. | You sat at reception and said it would only be a moment.
+- Du hast den Absauger gehalten und dabei vom Urlaub erzählt. | You held the suction tube and talked about your holiday.
+- Du saßt im Wartezimmer und hast dieselbe Zeitschrift dreimal gelesen. | You sat in the waiting room and read the same magazine three times.
+- Du hast gebohrt und Fragen gestellt, auf die niemand antworten konnte. | You did the drilling and asked questions no one could answer.
+- Du hast ein Kind begleitet und hattest selbst mehr Angst. | You brought a child along and were the more frightened one.
+- Du hast den Stuhl repariert, der immer von allein nach hinten fuhr. | You repaired the chair that kept tipping back by itself.
+- Du hast behauptet, du benutzt jeden Tag Zahnseide. | You claimed that you floss every day.
+- Du hast die kleinen Spielsachen aus der Schublade verteilt. | You handed out the little toys from the drawer.
+
+== tierarzt | pfote | 7a5c9a
+beim Tierarzt | at the vet's
+Die Tierarztpraxis | The vet's surgery
+- Du hast am Empfang nach dem Namen gefragt und den vom Hund gemeint. | You sat at reception, asked for the name, and meant the dog's.
+- Du hast einen Kater festgehalten. Man sieht es an deinen Händen. | You held a tomcat still. Your hands show it.
+- Du saßt im Wartezimmer zwischen einem Papagei und einer Dogge. | You sat in the waiting room between a parrot and a Great Dane.
+- Du hast ein Meerschweinchen gewogen, das nicht stillhielt. | You weighed a guinea pig that would not keep still.
+- Du hast deinen Hund getragen, weil er nicht durch die Tür wollte. | You carried your dog because he refused to go through the door.
+- Du hast eine Schildkröte untersucht und Geduld gelernt. | You examined a tortoise and learned patience.
+- Du hast Leckerlis verteilt und eines versehentlich selbst gegessen. | You handed out treats and ate one yourself by mistake.
+- Du hast den Boden gewischt, und zwar ziemlich oft. | You mopped the floor, and rather often.
+
+== theater | masken | 8c2f45
+im Theater | at the theatre
+Das Theater | The theatre
+- Du hast souffliert, und zwar lauter als die Hauptrolle. | You were the prompter, and louder than the lead.
+- Du hast den Vorhang gezogen, einmal zu früh. | You pulled the curtain, once too early.
+- Du hattest einen einzigen Satz und hast ihn vergessen. | You had one single line and forgot it.
+- Du hast an der Garderobe Mäntel gegen Nummern getauscht. | You swapped coats for numbers in the cloakroom.
+- Du hast den Donner gemacht, mit einem großen Blech. | You made the thunder with a large sheet of metal.
+- Du saßt hinter einer Säule und hast nur gehört, wer stirbt. | You sat behind a pillar and only heard who died.
+- Du hast die Perücken gekämmt und eine davon angezogen. | You combed the wigs and tried one on.
+- Du hast in der stillsten Stelle gehustet. | You coughed in the quietest moment.
+
+== kino | filmklappe | 4a3a7a
+im Kino | at the cinema
+Das Kino | The cinema
+- Du hast den Film eingelegt, zuerst verkehrt herum. | You put the film in, upside down at first.
+- Du hast Popcorn verkauft und die Hälfte verschüttet. | You sold popcorn and spilled half of it.
+- Du hast mit der Taschenlampe die Plätze gezeigt. | You showed people to their seats with a torch.
+- Du saßt hinter dem größten Hut der Stadt. | You sat behind the biggest hat in town.
+- Du hast den ganzen Film lang geflüstert, wer es war. | You whispered who did it all the way through.
+- Du hast geweint und gesagt, es sei der Schnupfen. | You cried and said it was a cold.
+- Du hast nach der Vorstellung unter den Sitzen gefegt und viel gefunden. | You swept under the seats afterwards and found a lot.
+- Du bist in der falschen Vorstellung gelandet und geblieben. | You ended up in the wrong film and stayed.
+
+== hochzeit | ringe | b8678c
+auf einer Hochzeit | at a wedding
+Die Hochzeit | The wedding
+- Du hast die Ringe getragen und kurz verloren. | You carried the rings and briefly lost them.
+- Du hast eine Rede gehalten, die niemand bestellt hatte. | You gave a speech nobody had asked for.
+- Du hast die Torte gebracht, sie hatte unterwegs eine Etage weniger. | You brought the cake. It lost a tier on the way.
+- Du hast fotografiert und alle dreimal neu aufgestellt. | You took the photographs and rearranged everyone three times.
+- Du hast den Strauß gefangen, obwohl du ausweichen wolltest. | You caught the bouquet although you tried to dodge it.
+- Du hast Musik gemacht und immer dasselbe Lied gespielt. | You played the music and it was always the same song.
+- Du saßt am Tisch mit den Verwandten, die sonst niemand wollte. | You sat at the table with the relatives nobody else wanted.
+- Du hast vor Rührung ein ganzes Tischtuch gebraucht. | You were so moved that you needed a whole tablecloth.
+
+== geburtstag | torte | d07a3c
+auf einem Kindergeburtstag | at a children's birthday party
+Der Kindergeburtstag | The children's birthday party
+- Du hast Luftballons aufgeblasen, bis dir schwindlig war. | You blew up balloons until you were dizzy.
+- Du hast den Topf versteckt und dann vergessen, wo. | You hid the prize and then forgot where.
+- Du hast gezaubert. Das Kaninchen ist noch immer unterwegs. | You did the magic show. The rabbit is still at large.
+- Du hast die Kerzen angezündet und das Lied zu hoch angestimmt. | You lit the candles and started the song far too high.
+- Du hast den Kuchen gebacken und Salz mit Zucker verwechselt. | You baked the cake and mistook the salt for sugar.
+- Du hast das Zelt aus Decken gebaut und darin geschlafen. | You built the blanket fort and fell asleep in it.
+- Du hast beim Sackhüpfen gewonnen, gegen lauter Kleine. | You won the sack race, against very small opponents.
+- Du hast alle Jacken den falschen Eltern gegeben. | You gave all the coats to the wrong parents.
+
+== kueche | kochmuetze | a5472f
+in einer Restaurantküche | in a restaurant kitchen
+Die Restaurantküche | The restaurant kitchen
+- Du hast Zwiebeln geschnitten und über nichts Trauriges geweint. | You chopped onions and cried about nothing sad.
+- Du hast die Teller abgewaschen, und es wurden nie weniger. | You washed plates and there were never fewer of them.
+- Du hast die Bestellungen gerufen, und niemand hat geantwortet. | You called out the orders and nobody answered.
+- Du hast die Soße gerührt und durftest nicht aufhören. | You stirred the sauce and were not allowed to stop.
+- Du hast einen Fisch entgegengenommen, der dich ansah. | You took delivery of a fish that looked at you.
+- Du hast alles probiert und dann keinen Hunger mehr gehabt. | You tasted everything and then had no appetite left.
+- Du hast den Nachtisch verziert und dabei die Zunge herausgestreckt. | You decorated the desserts with your tongue sticking out.
+- Du hast das Rezept laut vorgelesen, leider das falsche. | You read out the recipe, unfortunately the wrong one.
+
+== baeckerei | brezel | b9813f
+in einer Backstube | in a bakery
+Die Backstube | The bakery
+- Du bist mitten in der Nacht aufgestanden und hast es allen erzählt. | You got up in the middle of the night and told everyone.
+- Du hast Brezeln geschlungen, eine sieht aus wie ein Knoten. | You twisted pretzels, and one looks like a knot.
+- Du hast den Ofen bewacht und eine Uhr danebengestellt. | You guarded the oven with a clock beside it.
+- Du hast Mehl geschleppt und siehst aus wie ein Gespenst. | You carried flour and look like a ghost.
+- Du hast vorn verkauft und immer das letzte Hörnchen zurückgelegt. | You sold at the front and always kept back the last croissant.
+- Du hast den Teig geknetet und dabei jemanden im Sinn gehabt. | You kneaded the dough with somebody in mind.
+- Du hast eine Torte beschriftet und einen Buchstaben vergessen. | You iced the lettering on a cake and left one letter out.
+- Du hast die Lieferung ausgefahren, und der Wagen roch himmlisch. | You drove the deliveries, and the van smelled heavenly.
+
+== museum | saeule | 6a6f52
+im Museum | at the museum
+Das Museum | The museum
+- Du hast auf einem Stuhl gesessen und auf ein Bild aufgepasst. | You sat on a chair and guarded a painting.
+- Du hast eine Führung gemacht und unterwegs Leute verloren. | You gave a tour and lost people on the way.
+- Du hast den Staub von einem Saurier gewischt. | You dusted a dinosaur.
+- Du hast lange vor einem Feuerlöscher gestanden und genickt. | You stood in front of a fire extinguisher for ages, nodding.
+- Du hast die Schilder geschrieben, eines mit Fehler. | You wrote the labels, one of them with a mistake.
+- Du hast im Laden Postkarten verkauft, immer dieselbe. | You sold postcards in the shop, always the same one.
+- Du hast etwas berührt, und dann ging der Alarm. | You touched something, and then the alarm went off.
+- Du hast ein Bild aufgehängt und gefragt, ob es gerade ist. | You hung a picture and asked whether it was straight.
+
+== schloss | schloss | 7c6a9c
+bei einer Schlossführung | on a castle tour
+Die Schlossführung | The castle tour
+- Du hast allen Filzpantoffeln gegeben, zwei linke waren dabei. | You handed out the felt slippers, including two left ones.
+- Du hast die Führung gemacht und einen Geist erfunden. | You led the tour and invented a ghost.
+- Du hast dich auf einen Stuhl gesetzt, auf den man sich nicht setzt. | You sat on a chair that is not for sitting on.
+- Du bist im Turm hängen geblieben, da oben ist es eng. | You got stuck in the tower. It is narrow up there.
+- Du hast die Kerzen im großen Saal gelöscht. | You snuffed the candles in the great hall.
+- Du hast gefragt, ob man hier auch wohnen kann. | You asked whether one could live there.
+- Du hast die Ritterrüstung geölt, damit sie nicht quietscht. | You oiled the suit of armour so that it would not squeak.
+- Du hast den Garten gemacht und eine Hecke schief geschnitten. | You did the garden and cut one hedge crooked.
+
+== bibliothek | buch | 4f6b48
+in der Bücherei | at the library
+Die Bücherei | The library
+- Du hast Bücher zurückgestellt, manche mit Absicht falsch. | You put books back, some of them wrong on purpose.
+- Du hast an der Ausleihe gestempelt und streng geschaut. | You stamped the loans and looked stern.
+- Du hast Kindern vorgelesen und alle Stimmen gemacht. | You read to the children and did all the voices.
+- Du bist zwischen zwei Regalen eingeschlafen. | You fell asleep between two shelves.
+- Du hast ein Buch zurückgebracht, das sehr lange überfällig war. | You returned a book that was very overdue.
+- Du hast ganz leise Chips gegessen. Es war nicht leise. | You ate crisps very quietly. It was not quiet.
+- Du hast die Leiter gehalten und nach oben gewarnt. | You held the ladder and shouted warnings upwards.
+- Du hast in allen Büchern die letzte Seite gelesen. | You read the last page of every book.
+
+== schule | tafel | 3f7a5a
+im Klassenzimmer | in a classroom
+Das Klassenzimmer | The classroom
+- Du hast an der Tafel gestanden, und die Kreide hat gequietscht. | You stood at the blackboard and the chalk squeaked.
+- Du hast einen Zettel weitergegeben und bist erwischt worden. | You passed a note and were caught.
+- Du hast die Hausaufgaben vergessen und einen Hund erfunden. | You forgot your homework and invented a dog.
+- Du hast aus dem Fenster geschaut, es war sehr interessant. | You looked out of the window. It was very interesting.
+- Du hast vorgesagt, leider das Falsche. | You whispered an answer, sadly the wrong one.
+- Du warst der Hausmeister und hast die Heizung geschlagen, bis sie lief. | You were the caretaker and hit the radiator until it worked.
+- Du hast die Klassenarbeit ausgeteilt und dabei gesummt. | You handed out the test and hummed while you did.
+- Du hast in der letzten Reihe Schiffe versenkt. | You played battleships in the back row.
+
+== zoo | elefant | 7a8a3c
+im Zoo | at the zoo
+Der Zoo | The zoo
+- Du hast die Pinguine gefüttert und einen Fisch in der Tasche behalten. | You fed the penguins and kept a fish in your pocket.
+- Du hast dem Affen eine Mütze geliehen, unfreiwillig. | You lent the monkey a hat, against your will.
+- Du hast Eintrittskarten verkauft und den Tieren zugewinkt. | You sold the tickets and waved to the animals.
+- Du hast das Gehege gefegt, das größte natürlich. | You swept the enclosure, the biggest one of course.
+- Du hast eine Stunde auf ein Tier gewartet, das schlief. | You waited an hour for an animal that was asleep.
+- Du hast erklärt, warum die Giraffe so guckt. | You explained why the giraffe looks like that.
+- Du hast das Nilpferd geduscht und bist auch nass geworden. | You showered the hippo and got wet as well.
+- Du hast den Tierpfleger gesucht und dich dabei verlaufen. | You looked for the keeper and got lost doing it.
+
+== bauernhof | traktor | 8a6a2e
+auf dem Bauernhof | on a farm
+Der Bauernhof | The farm
+- Du hast gemolken, und die Kuh war nicht zufrieden. | You did the milking, and the cow was not satisfied.
+- Du bist Traktor gefahren, sehr langsam und sehr stolz. | You drove the tractor, very slowly and very proudly.
+- Du hast Eier gesucht und eine wütende Henne gefunden. | You looked for eggs and found an angry hen.
+- Du hast im Heu gelegen und etwas pikste. | You lay in the hay and something prickled.
+- Du hast das Tor offen gelassen. Danach war viel los. | You left the gate open. After that there was a lot going on.
+- Du hast ein Schaf geschoren, es erkennt dich jetzt. | You sheared a sheep, and now it recognises you.
+- Du hast Gummistiefel getragen, zwei verschiedene. | You wore wellingtons, two different ones.
+- Du hast Marmelade gekocht und das halbe Dorf eingeladen. | You made jam and invited half the village.
+
+== zeltplatz | camping | 3f8a6a
+auf dem Zeltplatz | at the campsite
+Der Zeltplatz | The campsite
+- Du hast das Zelt aufgebaut, und eine Stange blieb übrig. | You put up the tent and had one pole left over.
+- Du hast am Feuer gesessen und Gruselgeschichten erzählt. | You sat by the fire and told spooky stories.
+- Du hast Stockbrot gemacht, außen schwarz, innen roh. | You baked bread on a stick, black outside, raw inside.
+- Du hast nachts die Taschenlampe gesucht, im Dunkeln. | You looked for the torch at night, in the dark.
+- Du hast Gitarre gespielt, zum Glück nur drei Griffe. | You played the guitar, luckily only a few chords.
+- Du hast bei der Anmeldung die Plätze verteilt, alle neben der Dusche. | You gave out the pitches at reception, all next to the showers.
+- Du bist mit dem Schlafsack umgefallen. | You fell over in your sleeping bag.
+- Du hast die Nudeln gekocht, auf einer winzigen Flamme. | You cooked the pasta on a tiny flame.
+
+== nachtwanderung | baum | 2f5a3f
+auf einer Nachtwanderung | on a night hike
+Die Nachtwanderung | The night hike
+- Du bist vorn gegangen und hast so getan, als kennst du den Weg. | You walked at the front and pretended to know the way.
+- Du bist hinten gegangen und hast dich oft umgedreht. | You walked at the back and turned round a lot.
+- Du hast die Karte gehalten, verkehrt herum. | You held the map, upside down.
+- Du hast hinter einem Baum gewartet und Buh gerufen. | You waited behind a tree and shouted boo.
+- Du hast eine Eule nachgemacht, und eine hat geantwortet. | You imitated an owl, and one answered.
+- Du bist in den einzigen Bach getreten, den es gab. | You stepped into the only stream there was.
+- Du hast den Proviant getragen und unterwegs leichter gemacht. | You carried the provisions and made them lighter on the way.
+- Du hast die Laterne getragen und allen in die Augen geleuchtet. | You carried the lantern and shone it in everyone's eyes.
+
+== skihuette | berg | 5a8aa8
+auf der Skihütte | at the ski lodge
+Die Skihütte | The ski lodge
+- Du hast Kakao verteilt und jeden Stiefel im Weg verflucht. | You handed out cocoa and cursed every boot in the way.
+- Du bist den Hang hinunter, auf dem Hosenboden. | You went down the slope on the seat of your trousers.
+- Du hast den Lift bedient und allen einen Schubs gegeben. | You ran the lift and gave everyone a little push.
+- Du hast den Kamin angemacht, erst kam nur Rauch. | You lit the fireplace. At first there was only smoke.
+- Du hast deine Handschuhe getrocknet und einen davon angesengt. | You dried your gloves and singed one of them.
+- Du hast einen Schneemann gebaut, der dir ähnlich sieht. | You built a snowman that looks like you.
+- Du hast Kindern das Bremsen beigebracht, zu spät. | You taught children how to brake, too late.
+- Du hast den ganzen Tag nur aus dem Fenster geschaut und warst müde. | You only looked out of the window all day and were tired.
+
+== eisbahn | schneeflocke | 3f8fb0
+auf der Eisbahn | at the ice rink
+Die Eisbahn | The ice rink
+- Du hast Schlittschuhe verliehen, immer eine Nummer zu klein. | You rented out skates, always one size too small.
+- Du bist die ganze Zeit an der Bande geblieben. | You stayed at the barrier the whole time.
+- Du hast eine Drehung gemacht und jemanden mitgenommen. | You did a spin and took someone with you.
+- Du bist mit der großen Maschine das Eis abgefahren. | You drove the big machine over the ice.
+- Du hast die Musik ausgesucht, lauter Walzer. | You chose the music, nothing but waltzes.
+- Du hast dich an einen Fremden geklammert und dich vorgestellt. | You clung to a stranger and introduced yourself.
+- Du hast heißen Tee verkauft und dich an der Kanne gewärmt. | You sold hot tea and warmed yourself on the pot.
+- Du hast Kinder an der Hand gehabt, sie haben dich gezogen. | You held children by the hand, and they pulled you along.
+
+== faehre | faehre | 2f6a8f
+auf der Fähre | on the ferry
+Die Fähre | The ferry
+- Du hast die Autos eingewiesen, sehr dicht nebeneinander. | You directed the cars in, very close together.
+- Du hast an der Reling gestanden und tief geatmet. | You stood at the railing and breathed deeply.
+- Du hast oben das Steuer gehalten und das Horn geliebt. | You held the wheel up top and loved the horn.
+- Du hast im Bordladen Schokolade gekauft, für später. | You bought chocolate in the ship's shop, for later.
+- Du hast das Tau geworfen und beim dritten Mal getroffen. | You threw the rope and hit the mark on the third try.
+- Du hast Karten gespielt, und der Wind hat gewonnen. | You played cards, and the wind won.
+- Du hast dein Auto nicht wiedergefunden. | You could not find your car again.
+- Du hast Kaffee ausgeschenkt, bei Seegang. | You served coffee in a swell.
+
+== kutter | anker | 3a5a72
+auf dem Fischkutter | on a fishing boat
+Der Fischkutter | The fishing boat
+- Du hast das Netz eingeholt, und ein Stiefel war drin. | You hauled in the net and there was a boot in it.
+- Du hast den Fang gezählt und dich ständig verzählt. | You counted the catch and kept losing count.
+- Du hast in der Kajüte Suppe gekocht, die nie waagerecht war. | You cooked soup in the cabin that was never level.
+- Du hast den Kurs gehalten, ungefähr. | You held the course, roughly.
+- Du hast die Möwen verscheucht, und sie haben sich gerächt. | You shooed the gulls away, and they took revenge.
+- Du hast Seemannslieder gesungen, ohne den Text zu kennen. | You sang sea shanties without knowing the words.
+- Du hast gelbes Ölzeug getragen und bist trotzdem nass geworden. | You wore yellow oilskins and got wet all the same.
+- Du hast ein Tau geknotet, das niemand mehr aufbekommt. | You tied a knot nobody will ever undo.
+
+== baustelle | helm | c98a2a
+auf der Baustelle | on a building site
+Die Baustelle | The building site
+- Du hast den Kran bedient und von oben gewinkt. | You worked the crane and waved from up there.
+- Du hast den Beton gemischt und einen Schuh darin verloren. | You mixed the concrete and lost a shoe in it.
+- Du hast den Plan gehalten und festgestellt, dass es der falsche war. | You held the plan and noticed it was the wrong one.
+- Du hast eine Mauer gebaut, sie lehnt ein wenig. | You built a wall. It leans a little.
+- Du hast Pause gemacht, genau als der Chef kam. | You took a break exactly when the boss arrived.
+- Du hast ein Loch gegraben und auf eine Leitung gestoßen. | You dug a hole and hit a pipe.
+- Du hast die Helme ausgegeben, einer war viel zu klein. | You handed out the helmets, and one was far too small.
+- Du hast durch den Zaun geschaut und alles besser gewusst. | You looked through the fence and knew better.
+
+== autowerkstatt | schluessel | 56616b
+in der Autowerkstatt | at the garage
+Die Autowerkstatt | The garage
+- Du hast unter dem Wagen gelegen und Werkzeug verlangt. | You lay under the car and demanded tools.
+- Du hast einen Reifen gewechselt und eine Mutter übrig behalten. | You changed a tyre and had one nut left over.
+- Du hast den Kunden gesagt, das werde teuer. | You told the customers it would be expensive.
+- Du hast die Hupe geprüft, sehr gründlich. | You tested the horn, very thoroughly.
+- Du hast ein Geräusch vorgemacht, das dein Auto angeblich macht. | You imitated a noise your car supposedly makes.
+- Du hast Öl gewechselt und trägst es noch an der Nase. | You changed the oil and still have some on your nose.
+- Du hast im Büro gewartet, neben einem alten Kalender. | You waited in the office beside an old calendar.
+- Du hast das Auto gewaschen, danach hat es geregnet. | You washed the car, and then it rained.
+
+== supermarkt | wagen | 3f8a4a
+im Supermarkt | at the supermarket
+Der Supermarkt | The supermarket
+- Du saßt an der Kasse und hast den Preis für Rosenkohl gesucht. | You sat at the till and looked for the price of sprouts.
+- Du hast Regale eingeräumt und eine Pyramide aus Dosen gebaut. | You stacked shelves and built a pyramid of tins.
+- Du hast den Wagen genommen, dessen Rad klemmt. | You took the trolley with the stuck wheel.
+- Du hast eine Dose aus der Pyramide gezogen, ganz unten. | You pulled a tin out of the pyramid, from the very bottom.
+- Du hast Käse probieren lassen und selbst am meisten gegessen. | You offered cheese to taste and ate most of it yourself.
+- Du hast die Durchsage gemacht und dich dabei verschluckt. | You made the announcement and choked on it.
+- Du hast in der längsten Schlange gestanden, wie immer. | You stood in the longest queue, as always.
+- Du hast den Einkaufszettel vergessen und alles aus dem Kopf gekauft. | You forgot the shopping list and bought everything from memory.
+
+== wochenmarkt | korb | 6f8f2f
+auf dem Wochenmarkt | at the farmers' market
+Der Wochenmarkt | The farmers' market
+- Du hast Äpfel verkauft und jeden einzeln poliert. | You sold apples and polished every single one.
+- Du hast am lautesten gerufen und bist jetzt heiser. | You shouted the loudest and are hoarse now.
+- Du hast an jeder Melone geklopft und weise genickt. | You knocked on every melon and nodded wisely.
+- Du hast um einen Kohlkopf gefeilscht und verloren. | You haggled over a cabbage and lost.
+- Du hast den Stand abgebaut, als der Regen kam. | You took down the stall when the rain came.
+- Du hast Blumen gebunden, eine Biene war auch dabei. | You tied bouquets, and there was a bee in one.
+- Du hast Oliven probiert, bis man dich kannte. | You sampled olives until they knew you.
+- Du hast mit deinem Fahrrad mitten im Gedränge gestanden. | You stood in the middle of the crowd with your bicycle.
+
+== bahnhof | gleise | 7a4a3a
+am Bahnhof | at the station
+Der Bahnhof | The station
+- Du hast die Durchsagen gemacht, die niemand versteht. | You made the announcements that nobody understands.
+- Du bist gerannt und hast nur noch die Rücklichter gesehen. | You ran and saw only the tail lights.
+- Du hast jemanden abgeholt, der im falschen Zug saß. | You came to collect someone who was on the wrong train.
+- Du hast Zeitungen verkauft und jede Schlagzeile ausgerufen. | You sold newspapers and shouted every headline.
+- Du hast auf einem Koffer gesessen, es war nicht deiner. | You sat on a suitcase. It was not yours.
+- Du hast mit einem weißen Taschentuch gewinkt. | You waved a white handkerchief.
+- Du hast die große Uhr gestellt und alle nervös gemacht. | You set the big clock and made everyone nervous.
+- Du hast ein Brötchen gegessen, und die Tauben wussten es. | You ate a roll, and the pigeons knew it.
+
+== flughafen | flugzeug | 4a78a8
+am Flughafen | at the airport
+Der Flughafen | The airport
+- Du hast Koffer gewogen und bei jedem die Stirn gerunzelt. | You weighed suitcases and frowned at every one.
+- Du hast deine Taschen ausgeleert und dich gewundert. | You emptied your pockets and were surprised.
+- Du hast am Band gewartet, bis nur noch ein Koffer kreiste. | You waited at the carousel until only one case was circling.
+- Du hast ein Schild mit einem Namen hochgehalten, falsch geschrieben. | You held up a sign with a name on it, misspelled.
+- Du hast in einem Sessel geschlafen, quer über drei Plätze. | You slept across three seats.
+- Du hast mit zwei leuchtenden Stäben gewinkt. | You waved two glowing sticks.
+- Du bist zum falschen Schalter gerannt und zurück. | You ran to the wrong gate and back.
+- Du hast den Kaffee bezahlt und kurz nicht mehr sprechen können. | You paid for the coffee and briefly could not speak.
+
+== friseur | schere | a8557a
+beim Friseur | at the hairdresser's
+Der Friseursalon | The hair salon
+- Du hast geschnitten und gesagt, das wachse ja nach. | You did the cutting and said it would grow back.
+- Du hast Haare gewaschen und zu heiß angefangen. | You washed hair and started off too hot.
+- Du hast unter der Haube gesessen und nichts verstanden. | You sat under the dryer and could not hear a thing.
+- Du hast ein Foto mitgebracht. So sieht es jetzt nicht aus. | You brought a photo. It does not look like that now.
+- Du hast die Haare zusammengefegt, es war genug für ein Kissen. | You swept up the hair. There was enough for a pillow.
+- Du hast allen den Spiegel hinter den Kopf gehalten. | You held the mirror behind everyone's head.
+- Du hast den neuesten Klatsch gehört und weitererzählt. | You heard the latest gossip and passed it on.
+- Du hast gesagt, es gefällt dir, und draußen einen Hut aufgesetzt. | You said you liked it and put on a hat outside.
+
+== schneiderei | nadel | 7f5a8f
+in der Schneiderei | at the tailor's
+Die Schneiderei | The tailor's shop
+- Du hast Maß genommen und die Zahlen diskret gemurmelt. | You took the measurements and mumbled them discreetly.
+- Du hast stillgestanden, während jemand Nadeln in dich steckte. | You stood still while someone put pins in you.
+- Du hast einen Knopf gesucht, der unter die Truhe gerollt war. | You looked for a button that had rolled under the chest.
+- Du hast an der Maschine genäht und deinen Ärmel erwischt. | You sat at the machine and caught your own sleeve.
+- Du hast ein Kleid enger gemacht, ein wenig zu eng. | You took a dress in, a little too much.
+- Du hast den Mantel abgeholt, der jemand anderem gehört. | You collected a coat that belongs to someone else.
+- Du hast gebügelt und kurz nicht aufgepasst. | You did the ironing and stopped paying attention for a moment.
+- Du hast die Schaufensterpuppe für einen Kunden gehalten. | You mistook the mannequin for a customer.
+
+== sternwarte | teleskop | 2f3a72
+in der Sternwarte | at the observatory
+Die Sternwarte | The observatory
+- Du hast durchs Fernrohr geschaut und eine Fliege entdeckt. | You looked through the telescope and discovered a fly.
+- Du hast die Kuppel gedreht, sie hat geknarrt. | You turned the dome. It creaked.
+- Du hast erklärt, was man alles nicht sieht. | You explained all the things one cannot see.
+- Du hast im Dunkeln jemandem auf den Fuß getreten. | You stepped on someone's foot in the dark.
+- Du hast eine Sternschnuppe gesehen und deinen Wunsch verraten. | You saw a shooting star and gave your wish away.
+- Du hast eine Karte vom Himmel verkauft, sie war vom letzten Winter. | You sold a map of the sky. It was for last winter.
+- Du hast den Mond gezeichnet, und er sah aus wie ein Käse. | You drew the moon and it looked like a cheese.
+- Du hast gewartet, bis die Wolken weg waren. Sie blieben. | You waited for the clouds to clear. They stayed.
+
+== leuchtturm | laterne | b03a3a
+im Leuchtturm | in the lighthouse
+Der Leuchtturm | The lighthouse
+- Du hast die Stufen gezählt und oben alles vergessen. | You counted the steps and forgot the number at the top.
+- Du hast die große Lampe geputzt, jede einzelne Linse. | You polished the great lamp, every single lens.
+- Du hast ins Buch geschrieben: Heute wieder nichts. | You wrote in the log: nothing again today.
+- Du hast durchs Fernglas geschaut und einem Schiff gewinkt. | You looked through the binoculars and waved at a ship.
+- Du hast das Nebelhorn ausprobiert, ohne jemanden zu warnen. | You tried the foghorn without warning anyone.
+- Du hast den Proviant hochgetragen, alles auf einmal. | You carried the supplies up, all in one go.
+- Du hast oben im Wind deinen Hut verloren. | You lost your hat to the wind at the top.
+- Du hast in einem runden Zimmer geschlafen und die Ecke gesucht. | You slept in a round room and looked for the corner.
+
+== fernsehstudio | fernseher | 8a3a6a
+im Fernsehstudio | in a television studio
+Das Fernsehstudio | The television studio
+- Du hast das Schild mit dem Wort Applaus hochgehalten. | You held up the sign that says applause.
+- Du hast moderiert und deine Karten fallen lassen. | You presented the show and dropped your cards.
+- Du hast im Publikum gesessen und an der falschen Stelle geklatscht. | You sat in the audience and clapped in the wrong place.
+- Du hast das Wetter angesagt und auf das falsche Land gezeigt. | You did the weather and pointed at the wrong country.
+- Du hast allen die Nase gepudert, auch dem Hund. | You powdered every nose, including the dog's.
+- Du hast das Mikrofon gehalten, und es war aus. | You held the microphone, and it was off.
+- Du hast die Kamera geschoben, über ein Kabel. | You pushed the camera, over a cable.
+- Du hast eine Frage gewonnen und dann nicht gewusst, wie man lächelt. | You won a round and then forgot how to smile.
+
+== filmdreh | kamera | 5f5a3a
+bei einem Filmdreh | on a film set
+Der Filmdreh | The film set
+- Du hast die Klappe geschlagen und einen Finger erwischt. | You clapped the slate and caught a finger.
+- Du bist durchs Bild gelaufen, siebenmal. | You walked through the shot, seven times.
+- Du hast den Regen gemacht, mit einem Gartenschlauch. | You made the rain with a garden hose.
+- Du hast gefallen gespielt und bist wirklich gefallen. | You acted a fall and really did fall.
+- Du hast Regie geführt, vor allem mit den Händen. | You directed, mostly with your hands.
+- Du hast das Essen für alle gebracht, es war das Beste am Tag. | You brought the food for everyone. It was the best part of the day.
+- Du hast den Ton geangelt und warst dauernd im Bild. | You held the boom and kept getting into the shot.
+- Du hast die Hauptrolle gedoubelt, von hinten. | You doubled for the lead, from behind.
+
+== hotel | glocke | 9a6a3a
+im Hotel | at the hotel
+Das Hotel | The hotel
+- Du hast am Empfang die Glocke gehört und noch einmal gehört. | You sat at reception and heard the bell, and heard it again.
+- Du hast Koffer getragen und bei jedem gestöhnt. | You carried suitcases and groaned at every one.
+- Du hast die Betten gemacht und Schokolade aufs Kissen gelegt. | You made the beds and put chocolates on the pillows.
+- Du hast im falschen Zimmer gestanden und dich entschuldigt. | You stood in the wrong room and apologised.
+- Du hast am Frühstück für den ganzen Tag gegessen. | You ate enough at breakfast for the whole day.
+- Du hast den Fahrstuhl bedient und in jedem Stock etwas gesagt. | You ran the lift and had something to say on every floor.
+- Du hast den Schlüssel im Zimmer gelassen, zweimal. | You left the key in the room, twice.
+- Du hast dich über die Nachbarn beschwert. Es war dein Radio. | You complained about the neighbours. It was your radio.
+
+== jugendherberge | bett | 4a7a8f
+in der Jugendherberge | at the youth hostel
+Die Jugendherberge | The youth hostel
+- Du hattest das Bett unten, und oben hat jemand gewippt. | You had the bottom bunk, and someone above kept bouncing.
+- Du hast den Hagebuttentee gekocht, einen ganzen Eimer. | You made the rosehip tea, a whole bucket of it.
+- Du hast um zehn das Licht ausgemacht, für eine Minute. | You switched off the lights at ten, for one minute.
+- Du hast die Hausregeln vorgelesen, alle. | You read out the house rules, all of them.
+- Du hast Zahnpasta auf eine Türklinke geschmiert. | You put toothpaste on a door handle.
+- Du hast beim Spülen gesungen und Teller fallen lassen. | You sang while washing up and dropped plates.
+- Du hast dein Laken falsch herum bezogen und darin festgesteckt. | You put your sheet on the wrong way and got stuck in it.
+- Du hast auf dem Flur Wache gehalten und alles gehört. | You kept watch in the corridor and heard everything.
+
+== stadion | ball | 2f7a3f
+im Fußballstadion | at the football stadium
+Das Fußballstadion | The football stadium
+- Du hast gepfiffen, und die Hälfte der Leute war dagegen. | You blew the whistle, and half the people disagreed.
+- Du hast Würstchen verkauft und das Tor verpasst. | You sold sausages and missed the goal.
+- Du hast die Welle angefangen, erst ganz allein. | You started the wave, all on your own at first.
+- Du hast im falschen Block gejubelt. | You cheered in the wrong stand.
+- Du hast den Rasen gemäht, mit Muster. | You mowed the grass, with a pattern.
+- Du hast auf der Bank gesessen und nur gewartet. | You sat on the bench and only waited.
+- Du hast die Tore angesagt und den Namen falsch gesprochen. | You announced the goals and got the name wrong.
+- Du hast den Ball geholt, jedes Mal. | You fetched the ball, every time.
+
+== turnhalle | hantel | a8622f
+in der Turnhalle | in the gym hall
+Die Turnhalle | The gym hall
+- Du hast die Matten geschleppt, alle nach links, dann nach rechts. | You carried the mats, all to the left, then to the right.
+- Du bist am Seil hinauf und nicht mehr herunter. | You went up the rope and not back down.
+- Du wurdest zuletzt in die Mannschaft gewählt. | You were the last to be picked for the team.
+- Du hast über den Bock springen wollen und bist sitzen geblieben. | You meant to vault the horse and ended up sitting on it.
+- Du hast die Punkte gezählt und dich sehr geirrt. | You kept the score and were very wrong.
+- Du hast deine Sportschuhe vergessen und Socken getragen. | You forgot your trainers and wore socks.
+- Du hast in eine Trillerpfeife gepustet und dich selbst erschreckt. | You blew a whistle and frightened yourself.
+- Du hast einen Ball ins Gesicht bekommen und gelacht. | You got a ball in the face and laughed.
+
+== schrebergarten | blume | 5f8f3a
+im Schrebergarten | at the allotment
+Der Schrebergarten | The allotment
+- Du hast die Hecke geschnitten, auf den Millimeter genau. | You trimmed the hedge to the millimetre.
+- Du hast mit dem Nachbarn über einen Zwerg gestritten. | You argued with the neighbour about a gnome.
+- Du hast Schnecken gezählt und über den Zaun getragen. | You counted slugs and carried them over the fence.
+- Du hast den Grill bewacht wie einen Schatz. | You guarded the barbecue like a treasure.
+- Du hast in der Hängematte gelegen, bis sie riss. | You lay in the hammock until it tore.
+- Du hast eine Gurke geerntet und ihr einen Namen gegeben. | You picked a cucumber and gave it a name.
+- Du hast das Radio leiser gestellt, weil Ruhezeit war. | You turned the radio down because it was quiet time.
+- Du hast den Schlauch gehalten und bist selbst nass geworden. | You held the hose and got wet yourself.
+
+== gaertnerei | topfpflanze | 3f7f52
+in der Gärtnerei | at the garden centre
+Die Gärtnerei | The garden centre
+- Du hast Setzlinge umgetopft und hast noch Erde im Ohr. | You potted seedlings and still have earth in your ear.
+- Du hast mit einer Palme gesprochen, zur Aufmunterung. | You talked to a palm tree to cheer it up.
+- Du hast Kakteen verkauft und bereust es an jedem Finger. | You sold cactuses and regret it in every finger.
+- Du hast im Gewächshaus gegossen und geschwitzt. | You did the watering in the greenhouse and sweated.
+- Du hast gefragt, welche Pflanze auch ohne Wasser lebt. | You asked which plant can live without water.
+- Du hast einen Baum gekauft, der nicht in dein Auto passt. | You bought a tree that does not fit into your car.
+- Du hast die Schilder vertauscht, aus Versehen. | You mixed up the labels by accident.
+- Du hast den Kranz gebunden und dich mit eingebunden. | You tied the wreath and tied yourself into it.
+
+== flohmarkt | lampe | b0702f
+auf dem Flohmarkt | at the flea market
+Der Flohmarkt | The flea market
+- Du hast eine Lampe verkauft, die du selbst geschenkt bekamst. | You sold a lamp someone had given you.
+- Du hast um eine Tasse gehandelt und zwei bekommen. | You haggled over a cup and got two.
+- Du warst als Erste oder Erster da, mit einer Taschenlampe. | You were the first one there, with a torch.
+- Du hast einen Stuhl gekauft und dann den ganzen Tag getragen. | You bought a chair and then carried it all day.
+- Du hast in einer Kiste dein eigenes Buch gefunden. | You found your own book in a box.
+- Du hast behauptet, das sei bestimmt sehr alt. | You claimed it was certainly very old.
+- Du hast den Stand gehütet und alles zu billig hergegeben. | You minded the stall and sold everything too cheaply.
+- Du hast alte Schallplatten durchgesehen, alle. | You looked through old records, all of them.
+
+== versteigerung | hammer | 7a3a3a
+bei einer Versteigerung | at an auction
+Die Versteigerung | The auction
+- Du hast den Hammer geschwungen und zum Dritten gerufen. | You swung the hammer and called going, gone.
+- Du hast dich am Ohr gekratzt und einen Schrank gekauft. | You scratched your ear and bought a wardrobe.
+- Du hast die Vase hereingetragen, sehr langsam. | You carried the vase in, very slowly.
+- Du hast am Telefon geboten, für jemanden mit Husten. | You bid by telephone for someone with a cough.
+- Du hast gegen dich selbst geboten, eine ganze Weile. | You bid against yourself for quite a while.
+- Du hast das Bild geprüft und bedeutungsvoll geschwiegen. | You examined the picture and stayed meaningfully silent.
+- Du hast die Schilder mit den Nummern verteilt. | You handed out the paddles with the numbers.
+- Du wolltest nur gucken und hast jetzt eine Harfe. | You only wanted to look, and now you own a harp.
+
+== geisterbahn | geist | 4f2f6a
+in der Geisterbahn | on the ghost train
+Die Geisterbahn | The ghost train
+- Du warst das Skelett und hattest Rückenschmerzen. | You were the skeleton and had backache.
+- Du hast geschrien, noch bevor es losging. | You screamed before it even started.
+- Du hast die Spinnweben aufgehängt und dich darin verfangen. | You hung the cobwebs and got caught in them.
+- Du hast am Schaltpult das Licht flackern lassen. | You worked the controls and made the lights flicker.
+- Du hast die ganze Fahrt die Augen zugehabt. | You kept your eyes shut for the whole ride.
+- Du hast hinter dem Vorhang gestöhnt, für Geld. | You moaned behind the curtain, for money.
+- Du hast den Wagen angeschoben, als er stehen blieb. | You pushed the car when it got stuck.
+- Du hast das Gespenst gegrüßt, es war ein Bekannter. | You said hello to the ghost. You knew him.
+
+== spiegelkabinett | spiegel | 6a7a9a
+im Spiegelkabinett | in the hall of mirrors
+Das Spiegelkabinett | The hall of mirrors
+- Du hast den Ausgang gesucht und dich selbst gefunden. | You looked for the exit and found yourself.
+- Du hast die Scheiben geputzt, innen und außen und innen. | You cleaned the glass, inside and outside and inside.
+- Du bist gegen eine Scheibe gelaufen und hast dich entschuldigt. | You walked into a pane and apologised to it.
+- Du hast dich endlich einmal groß gesehen. | You finally saw yourself tall.
+- Du hast Verlaufene herausgeholt und dich dabei verlaufen. | You rescued people who were lost and got lost too.
+- Du hast am Eingang gesagt, man solle die Hände vorstrecken. | You stood at the entrance and told people to hold out their hands.
+- Du hast vor dem Zerrspiegel Grimassen geschnitten, lange. | You pulled faces in the distorting mirror, for a long time.
+- Du hast jemandem zugewinkt, es warst wieder du. | You waved at someone. It was you again.
+
+== rathaus | stempel | 6a5a4a
+im Rathaus | at the town hall
+Das Rathaus | The town hall
+- Du hast eine Nummer gezogen und gewartet, bis sie kam. | You took a number and waited until it came up.
+- Du hast gestempelt, dreimal dasselbe Blatt. | You stamped the same sheet three times.
+- Du hast gefragt, wo Zimmer zwölf ist, bei allen. | You asked everyone where room twelve was.
+- Du hast ein Formular ausgefüllt, in der falschen Farbe. | You filled in a form in the wrong colour.
+- Du hast den Bürgermeister vertreten und niemand hat es gemerkt. | You stood in for the mayor and nobody noticed.
+- Du hast auf dem Flur gesessen und die Decke studiert. | You sat in the corridor and studied the ceiling.
+- Du hast die Akten geholt, und es waren die von gestern. | You fetched the files, and they were yesterday's.
+- Du hast um zwölf das Fenster geschlossen, genau um zwölf. | You closed the counter at twelve, exactly at twelve.
+
+== gericht | waage | 5a3a3a
+im Gerichtssaal | in the courtroom
+Der Gerichtssaal | The courtroom
+- Du hast den Vorsitz gehabt und um Ruhe gebeten. | You presided and asked for silence.
+- Du hast mitgeschrieben, und am Ende fehlte eine Seite. | You took the minutes, and in the end a page was missing.
+- Du hast als Zeugin oder Zeuge ausgesagt und viel zu viel erzählt. | You gave evidence as a witness and said far too much.
+- Du hast im Publikum gesessen und Bonbons ausgepackt. | You sat in the gallery and unwrapped sweets.
+- Du hast Einspruch gerufen, es passte gerade. | You shouted objection. It seemed the right moment.
+- Du hast die Tür bewacht und bist im Stehen eingenickt. | You guarded the door and dozed off standing up.
+- Du hast alle gezeichnet und dir eine Nase gespart. | You drew everyone and left out one nose.
+- Du hast die Robe verwechselt, sie war viel zu lang. | You put on the wrong robe. It was far too long.

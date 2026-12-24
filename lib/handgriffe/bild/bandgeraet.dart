@@ -45,7 +45,7 @@ class Bandgeraet extends Maschinenbild {
   @override
   String klang(String teil) => switch (teil) {
     'spule' => 'rad',
-    'anfang' || 'schlitz' => 'folie',
+    'anfang' || 'schlitz' => 'hand_band',
     'wickel' => 'spule',
     _ => 'bandtaste',
   };

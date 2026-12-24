@@ -1,0 +1,119 @@
+# Was im Verhör gefragt wird. Jede Karte muss an jedem Ort aus orte.txt funktionieren und auch dann, wenn man keine
+# Ahnung hat, wo man war. Eine Zeile je Karte, deutsch | englisch. Keine Ziffern, keine Gedankenstriche.
+#   == frage   eine Person antwortet
+#   == mach    eine Person macht etwas vor, ohne zu sprechen oder nur mit einem Geräusch
+#   == drei    alle zugleich, auf drei
+
+== frage
+Was hast du dort als Erstes gerochen? | What was the first thing you smelled there?
+Was hattest du an, und hat es gepasst? | What were you wearing, and was it suitable?
+Wie bist du dort hingekommen? | How did you get there?
+Wer hat dich dort genervt? | Who got on your nerves there?
+Was war das Lauteste, das du gehört hast? | What was the loudest thing you heard?
+Was hast du dort gegessen? | What did you eat there?
+Worüber haben sich die Leute beschwert? | What were people complaining about?
+Was hättest du besser zu Hause gelassen? | What should you have left at home?
+Was hat dort am meisten gekostet? | What was the most expensive thing there?
+Wie war das Licht? | What was the light like?
+Mit wem hast du dich unterhalten? | Who did you talk to?
+Was hattest du die ganze Zeit in der Hand? | What did you have in your hand the whole time?
+Was hing dort an der Wand? | What was hanging on the wall?
+Würdest du dort eine Nacht verbringen? | Would you spend a night there?
+Würdest du ein Kind dorthin mitnehmen? | Would you take a child there?
+Was steht dort auf einem Schild? | What does it say on a sign there?
+Was ist dort streng verboten? | What is strictly forbidden there?
+Was macht man dort, wenn es regnet? | What do people do there when it rains?
+Wie lange hast du es ausgehalten? | How long did you last?
+Woran hast du gemerkt, dass Schluss ist? | How did you know it was over?
+Was ist dir heruntergefallen? | What did you drop?
+Wovor hattest du dort ein bisschen Angst? | What were you a little afraid of there?
+Was würdest du dort sofort ändern? | What would you change there straight away?
+Wer hatte dort das Sagen? | Who was in charge there?
+Was war unter deinen Füßen? | What was under your feet?
+Was hast du von dort mitgenommen? | What did you take home with you?
+Womit hast du dort bezahlt? | What did you pay with there?
+Wie haben sich die Leute dort begrüßt? | How did people greet each other there?
+Was hat dir dort am Abend wehgetan? | What was aching by the evening?
+Welche Tageszeit passt am besten dazu? | Which time of day suits it best?
+Was war kleiner, als du dachtest? | What was smaller than you expected?
+Welches Tier könnte dort auftauchen? | Which animal might turn up there?
+Was hast du dort zum ersten Mal gemacht? | What did you do there for the first time?
+Wen möchtest du dort auf keinen Fall treffen? | Who would you hate to run into there?
+Welche Musik passt dorthin? | Which music suits the place?
+Was hat dort jemand zu dir gesagt? | What did somebody say to you there?
+Worauf hast du dort gesessen? | What did you sit on there?
+Warum bist du nicht früher gegangen? | Why did you not leave earlier?
+Was war dort kaputt? | What was broken there?
+Was hast du dort gesucht? | What were you looking for there?
+Wie viele Leute waren wohl da? | Roughly how many people were there?
+Wo war dort die Toilette? | Where was the toilet?
+Was hast du deiner Familie davon erzählt? | What did you tell your family about it?
+Was macht man dort, wenn man sich langweilt? | What do people do there when they are bored?
+Was würde dort ein Einbrecher stehlen? | What would a burglar steal there?
+Wie sahen deine Schuhe danach aus? | What did your shoes look like afterwards?
+Was hat dort niemand außer dir bemerkt? | What did nobody notice but you?
+Was muss man können, um dort zu arbeiten? | What do you need to be good at to work there?
+Welches Wort hast du dort am häufigsten gehört? | Which word did you hear most often there?
+War es dort eher warm oder eher kalt? | Was it warm there or rather cold?
+Was hättest du dort gern dabeigehabt? | What would you have liked to have with you?
+Worüber hast du dort gelacht? | What made you laugh there?
+Was hat dort geglänzt? | What was shiny there?
+Wo hättest du dort etwas versteckt? | Where would you have hidden something there?
+Was war in deinen Taschen? | What was in your pockets?
+Wie würdest du den Ort in einem Wort beschreiben? | How would you describe the place in one word?
+Wem würdest du diesen Ort empfehlen? | Who would you recommend the place to?
+Was stand dort auf dem Tisch? | What was on the table there?
+Was hast du dort falsch gemacht? | What did you do wrong there?
+Wer hat dort am härtesten gearbeitet? | Who worked the hardest there?
+Was hast du dort angefasst und bereut? | What did you touch there and regret?
+Was passiert dort um Mitternacht? | What happens there at midnight?
+Welche Farbe hatte dort fast alles? | Which colour was nearly everything there?
+Was sieht man dort, wenn man nach oben schaut? | What do you see there when you look up?
+Was hat dich an dem Ort überrascht? | What surprised you about the place?
+Wann warst du davor zuletzt dort? | When were you last there before that?
+Was fehlt dort dringend? | What does the place badly need?
+Mit welcher Ausrede kommst du dort früher weg? | Which excuse gets you out of there early?
+Was hat dort jemand verloren? | What did somebody lose there?
+Wie würdest du dort im Dunkeln den Ausgang finden? | How would you find the way out in the dark?
+
+== mach
+Mach das Geräusch nach, das du dort am häufigsten gehört hast. | Make the sound you heard most often there.
+Zeig, wie du dort die meiste Zeit gestanden oder gesessen hast. | Show how you stood or sat there most of the time.
+Mach vor, wie du dort zur Tür hereingekommen bist. | Show how you came in through the door.
+Zeig das Gesicht, das dort alle machen. | Pull the face everybody pulls there.
+Mach vor, was deine Hände dort getan haben. | Show what your hands were doing there.
+Zeig, wie schwer das war, was du getragen hast. | Show how heavy the thing you carried was.
+Mach vor, wie dort jemand schläft. | Show how someone falls asleep there.
+Zeig, wie man dort jemanden zu sich ruft. | Show how you call someone over there.
+Mach die Person nach, die dort das Sagen hatte. | Imitate the person in charge there.
+Zeig, wie du dort etwas gegessen hast. | Show how you ate something there.
+Mach vor, wie man sich dort besser nicht benimmt. | Show how one had better not behave there.
+Zeig mit den Armen, wie groß der Ort war. | Show how big the place was with your arms.
+Mach vor, wie du von dort weggegangen bist. | Show how you left the place.
+Zeig, wohin dort alle geschaut haben. | Show where everybody was looking.
+Mach vor, wie du dich dort erschreckt hast. | Show how something startled you there.
+Zeig, wie du dort für ein Foto posiert hast. | Show how you posed for a photo there.
+Mach ein Tier nach, das dort hinpasst. | Imitate an animal that would fit in there.
+Zeig, was dort am Boden zu spüren war. | Show what the floor felt like there.
+Summ die Melodie, die dort lief oder laufen könnte. | Hum the tune that played there, or might have.
+Zeig, wie du dort gewartet hast. | Show how you waited there.
+
+== drei
+Zeigt mit den Fingern, wie laut es dort war. Eins ist still, fünf ist ohrenbetäubend. | Show with your fingers how loud it was. One is silent, five is deafening.
+Daumen hoch, wenn man drinnen war. Daumen runter, wenn draußen. | Thumbs up if you were indoors. Thumbs down if you were outdoors.
+Zeigt mit den Händen, wie viel Platz man dort hatte. | Show with your hands how much room there was.
+Zeigt mit den Fingern, wie sauber es dort war. Fünf ist blitzblank. | Show with your fingers how clean it was. Five is spotless.
+Macht alle das Gesicht, das ihr dort beim Hereinkommen gemacht habt. | Everyone pull the face you made when you walked in.
+Hand auf den Kopf, wenn man dort eine Kopfbedeckung braucht. | Hand on your head if you need something on your head there.
+Zeigt mit den Fingern, wie gern ihr wieder hingeht. | Show with your fingers how much you would like to go back.
+Steht auf, wenn man dort meistens steht. Sonst bleibt sitzen. | Stand up if you mostly stand there. Otherwise stay seated.
+Reibt euch die Arme, wenn es kalt war. Fächelt, wenn es warm war. | Rub your arms if it was cold. Fan yourselves if it was warm.
+Zeigt in die Richtung, in die man dort am meisten schaut. | Point in the direction people look most of the time.
+Haltet euch die Nase zu, wenn es roch. Atmet tief ein, wenn es duftete. | Hold your nose if it smelled. Breathe in deeply if it smelled good.
+Zeigt mit den Fingern, wie viele Stunden man dort bleibt. | Show with your fingers how many hours people stay there.
+Finger auf die Lippen, wenn man dort leise sein muss. | Finger on your lips if you have to be quiet there.
+Zeigt auf die Person, die am besten dorthin passt. | Point at the person who would fit in best there.
+Hand aufs Portemonnaie, wenn es dort teuer war. | Hand on your wallet if it was expensive.
+Zeigt mit den Fingern, wie gefährlich es dort ist. | Show with your fingers how dangerous it is there.
+Macht alle zugleich eine Bewegung, die man dort oft sieht. | Everyone at once: make a movement you often see there.
+Sagt alle zugleich ein Wort, das man dort ruft. | Everyone at once: say a word people call out there.

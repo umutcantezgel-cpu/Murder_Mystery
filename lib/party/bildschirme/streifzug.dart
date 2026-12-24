@@ -533,7 +533,7 @@ class _StreifzugAnsichtState extends State<StreifzugAnsicht> implements Streifzu
     if (!FokusRahmen.sichtbar) return;
     // Mit Tasten geht es in der Szene weiter, nicht auf dem Knopf, der zuletzt gewählt war.
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted && _offen == null && _szene.context != null) _szene.requestFocus();
+      if (mounted && _offen == null && _szene.context != null && (ModalRoute.of(context)?.isCurrent ?? true)) _szene.requestFocus();
     });
   }
 

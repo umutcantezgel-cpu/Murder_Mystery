@@ -43,8 +43,8 @@ class Abfahrt extends Maschinenbild {
 
   @override
   String klang(String teil) => switch (teil) {
-    'gurt' => 'ding_koffer',
-    'bremse' => 'stock',
+    'gurt' => 'hand_gurt',
+    'bremse' => 'hand_bremse',
     'laterne' => 'schalter',
     'pfeife' => 'stufe',
     'boden' => 'erfolg',

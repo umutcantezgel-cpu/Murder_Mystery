@@ -6,6 +6,8 @@ import 'package:mordakte_core/mordakte_core.dart';
 import 'package:mordakte_core/runden.dart' show AbendErgebnis, KartenKatalog, TischVorrat, belohnungFuer;
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../alibi/stand.dart';
+import '../augenzeuge/stand.dart';
 import '../kabinett/stand.dart';
 import '../zeitung/stand.dart';
 import 'gaesteliste.dart';
@@ -634,6 +636,29 @@ class MetaStore extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// „Nebel in drei Minuten“: die Sterne für die Folge jedes Tages (`tag.2026-12-24`, 4 wie bei [sendungen]) und wie
+  /// viele Fälle überhaupt gelöst sind. Wer denselben gleich noch einmal sendet, hat ihn deshalb nicht zweimal gelöst, und der
+  /// eigene zählt nicht.
+  Map<String, int> get kurzkrimis => switch (_get('auf_sendung_tage')) { null || '' => const {}, final v => (jsonDecode(v) as Map).cast() };
+  int get kurzkrimisGeloest => int.tryParse(_get('auf_sendung_kurz') ?? '') ?? 0;
+  void merkeKurzkrimi(int nr, String? tag, int sterne, {bool gold = false, required bool geloest}) {
+    final da = kurzkrimis, neu = gold ? 4 : sterne;
+    if (geloest && _get('auf_sendung_kurz_nr') != '$nr' && nr != eigenerKrimi) {
+      _put('auf_sendung_kurz', '${kurzkrimisGeloest + 1}');
+      _put('auf_sendung_kurz_nr', '$nr');
+    }
+    if (tag != null && (da[tag] ?? 0) < neu) _put('auf_sendung_tage', jsonEncode({...da, tag: neu}));
+    notifyListeners();
+  }
+
+  /// Der Fall, an dem man selbst schreibt (`Kurzplan.nummer`), 0 ohne einen.
+  int get eigenerKrimi => int.tryParse(_get('auf_sendung_eigen') ?? '') ?? 0;
+  set eigenerKrimi(int nr) {
+    if (nr == eigenerKrimi) return;
+    _put('auf_sendung_eigen', '$nr');
+    notifyListeners();
+  }
+
   /// Geduldige Regie: Das Stück wartet auf jeden Einsatz.
   bool get sendungGeduldig => _get('auf_sendung_geduld') == '1';
   set sendungGeduldig(bool v) {
@@ -660,7 +685,20 @@ class MetaStore extends ChangeNotifier {
     notifyListeners();
   });
 
-  /// Alle Sterne aus Kapiteln, Nachteinsätzen, Beschattungen, dem Puppenhaus, dem Ohrenzeugen, den Hörspielen, dem Rätselkabinett und der Zeitung. Jeder richtig
+  /// Das falsche Alibi: wer zuletzt am Tisch saß und welche Orte schon dran waren.
+  Alibistand get alibi => Alibistand(switch (_get('alibi')) { null || '' => const {}, final v => (jsonDecode(v) as Map).cast() }, (stand) {
+    _put('alibi', jsonEncode(stand));
+    notifyListeners();
+  });
+
+  /// Der Augenzeuge: Punkte je Zug und je Tag, dazu die Regeln, die am Tisch schon dran waren.
+  Augenzeugenstand get augenzeuge => Augenzeugenstand(switch (_get('augenzeuge')) { null || '' => const {}, final v => (jsonDecode(v) as Map).cast() }, (stand) {
+    _put('augenzeuge', jsonEncode(stand));
+    notifyListeners();
+  });
+
+  /// Alle Sterne aus Kapiteln, Nachteinsätzen, Beschattungen, dem Puppenhaus, dem Ohrenzeugen, den Hörspielen, dem Rätselkabinett, der
+  /// Zeitung, dem falschen Alibi und dem Augenzeugen. Jeder richtig
   /// gelöste Fall des Tages, jeder überzeugte Stuhl vor Gericht und jeder Gefallen in der Altstadt zählt einen dazu.
   int get sterneGesamt {
     return [
@@ -668,12 +706,14 @@ class MetaStore extends ChangeNotifier {
       for (final e in _einsaetze.values) e.anzahl,
       for (final b in _beschattungen.values) [1, 2, 4].where((s) => b & s != 0).length,
       ...naechte.values,
-      for (final s in [...baender.values, ...sendungen.values]) s.clamp(0, 3),
+      for (final s in [...baender.values, ...sendungen.values, ...kurzkrimis.values]) s.clamp(0, 3),
       for (final t in _tagesfaelle.values) if (t.ergebnis > 0) 1,
       for (final akte in _kennungen('gericht.')) stuehle(akte) ?? 0,
       (altstadt?['erledigt'] as List? ?? const []).length,
       kabinett.sterne,
       zeitung.sterne,
+      alibi.sterne,
+      augenzeuge.sterne,
     ].fold(0, (n, s) => n + s);
   }
 

@@ -307,7 +307,7 @@ $ menge: 18
 = A price label
 „Edelrose, drei zum Preis von zwei.“ Daneben hat ein Fingernagel angefangen zu kratzen und nicht mehr aufgehört, bis jemand klopfte.
 = “Hybrid tea rose, three for the price of two.” Next to it a fingernail started scratching and didn’t stop until somebody knocked.
-+fund absatz was=absatzabdruck x=34 y=72 gross=1.1 sicht=lampe
++fund absatz was=posthornabsatz x=34 y=72 gross=1.6 sicht=lampe
 # Ein Absatz
 = A heel
 Mitten im Abdruck sitzt ein kleines Posthorn. Solche Schuhe gab es nur für den Zustelldienst.

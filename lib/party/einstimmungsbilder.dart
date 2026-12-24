@@ -3,6 +3,7 @@ import 'package:mordakte_core/mordakte_core.dart';
 
 import '../stil/stil.dart';
 import 'daten.dart';
+import 'dia_spiel.dart';
 import 'diashow_ansicht.dart';
 
 /// Die Einstimmung als Bilderbuch (PC und Fernseher): Zu jedem Kapitel der
@@ -15,11 +16,11 @@ import 'diashow_ansicht.dart';
 /// ([diaSperren]), und im Kapitel stehen nur Personen, die sein Text nennt.
 /// Wächter: `test/party_widgets/einstimmungsbilder_test.dart`.
 
-/// Ein Kapitelbild: Ort der Kamera, Zoom, Fahrt, Personen. [frueher] tönt es
-/// wie eine Erinnerung.
-typedef _Bild = ({String ort, double zoom, DiaFahrt fahrt, List<String> wer, bool frueher});
+/// Ein Kapitelbild: Ort der Kamera, Zoom, Fahrt, Personen mit dem, was sie tun (die erste steht
+/// am Ort des Bildes). [frueher] tönt es wie eine Erinnerung.
+typedef _Bild = ({String ort, double zoom, DiaFahrt fahrt, Map<String, DiaRolle> wer, bool frueher});
 
-_Bild _b(String ort, double zoom, DiaFahrt fahrt, [List<String> wer = const [], bool frueher = false]) =>
+_Bild _b(String ort, double zoom, DiaFahrt fahrt, [Map<String, DiaRolle> wer = const {}, bool frueher = false]) =>
     (ort: ort, zoom: zoom, fahrt: fahrt, wer: wer, frueher: frueher);
 
 const _heran = DiaFahrt.heran, _zurueck = DiaFahrt.zurueck, _schwenk = DiaFahrt.schwenk;
@@ -31,12 +32,12 @@ final Map<String, ({String runde, double zoom, Map<String, _Bild> kapitel})> _ak
     zoom: 1.6,
     kapitel: {
       'schloss': _b('west_tafel_sued', 1.2, _heran),
-      'schneider': _b('im_windfang', 1.8, _heran, ['schneider']),
-      'clique': _b('ost_tafel_west', 1.8, _heran, ['ahmet', 'fatma', 'olli', 'can'], true),
+      'schneider': _b('im_windfang', 1.8, _heran, {'schneider': DiaRolle.kommt(['bueckt', 'verschraenkt', 'umsehen'])}),
+      'clique': _b('ost_tafel_west', 1.8, _heran, {'ahmet': DiaRolle.steht(['reden', 'lachen']), 'fatma': DiaRolle.steht(['lachen', 'zuhoeren']), 'olli': DiaRolle.kommt(['lachen', 'reden']), 'can': DiaRolle.steht(['foto', 'lachen'])}, true),
       'eigenarten': _b('ost_tafel_kopf', 1.35, _schwenk),
-      'einladung': _b('am_rechten_buffet', 1.9, _heran, ['fatma'], true),
-      'keller': _b('durchgang_mitte', 1.35, _zurueck, ['ahmet']),
-      'heute': _b('ost_eingang', 1.65, _heran, ['olli', 'can']),
+      'einladung': _b('am_rechten_buffet', 1.9, _heran, {'fatma': DiaRolle.kommt(['notiz', 'geben'])}, true),
+      'keller': _b('durchgang_mitte', 1.35, _zurueck, {'ahmet': DiaRolle.kommt(['umsehen', 'winken'])}),
+      'heute': _b('ost_eingang', 1.65, _heran, {'olli': DiaRolle.kommt(['winken', 'reden']), 'can': DiaRolle.steht(['foto', 'lachen'])}),
     },
   ),
   'gewoelbe': (
@@ -44,12 +45,12 @@ final Map<String, ({String runde, double zoom, Map<String, _Bild> kapitel})> _ak
     zoom: 1.6,
     kapitel: {
       'berg': _b('vor_torhaus', 1.2, _heran),
-      'wart': _b('am_brunnen', 1.8, _heran, ['burgwart']),
-      'spuk': _b('am_kellerhals', 1.5, _schwenk, ['burgwart']),
-      'freunde': _b('platz_merle', 1.65, _heran, ['adnan', 'rojda', 'merle', 'jonas'], true),
-      'plan': _b('an_der_bank', 1.8, _zurueck, ['adnan', 'jonas'], true),
-      'liste': _b('platz_adnan', 1.5, _schwenk, ['adnan', 'rojda', 'merle', 'jonas'], true),
-      'heute': _b('an_der_hoftuer', 1.5, _heran, ['jonas', 'adnan', 'merle', 'rojda']),
+      'wart': _b('am_brunnen', 1.8, _heran, {'burgwart': DiaRolle.kommt(['geben', 'umsehen'], zu: DiaRolle.moebel)}),
+      'spuk': _b('am_kellerhals', 1.5, _schwenk, {'burgwart': DiaRolle.steht(['umsehen', 'verschraenkt', 'winken'])}),
+      'freunde': _b('platz_merle', 1.65, _heran, {'adnan': DiaRolle.steht(['geben', 'zuhoeren']), 'rojda': DiaRolle.steht(['lachen', 'zuhoeren']), 'merle': DiaRolle.steht(['reden', 'zuhoeren']), 'jonas': DiaRolle.kommt(['notiz', 'uhr'])}, true),
+      'plan': _b('an_der_bank', 1.8, _zurueck, {'adnan': DiaRolle.steht(['reden', 'verschraenkt']), 'jonas': DiaRolle.kommt(['hurra', 'reden'])}, true),
+      'liste': _b('platz_adnan', 1.5, _schwenk, {'adnan': DiaRolle.kommt(['lachen', 'zuhoeren']), 'rojda': DiaRolle.steht(['reden', 'lachen']), 'merle': DiaRolle.steht(['zuhoeren', 'reden']), 'jonas': DiaRolle.steht(['notiz', 'uhr'])}, true),
+      'heute': _b('an_der_hoftuer', 1.5, _heran, {'jonas': DiaRolle.steht(['uhr', 'winken'], zu: ''), 'adnan': DiaRolle.kommt(['bueckt', 'umsehen']), 'merle': DiaRolle.steht(['umsehen', 'reden']), 'rojda': DiaRolle.steht(['zuhoeren', 'lachen'])}),
     },
   ),
   'ravensmoor': (
@@ -57,12 +58,12 @@ final Map<String, ({String runde, double zoom, Map<String, _Bild> kapitel})> _ak
     zoom: 1.6,
     kapitel: {
       'moor': _b('an_der_statue', 1.2, _heran),
-      'haus': _b('am_treppenaufgang', 1.5, _schwenk, ['butler']),
-      'lord': _b('am_lesesessel', 1.9, _heran, ['edmund']),
-      'tafel': _b('an_der_anrichte', 1.5, _heran, ['witwe', 'neffe', 'aerztin']),
-      'tage': _b('bei_witwe', 1.65, _schwenk, ['witwe', 'neffe', 'butler', 'aerztin']),
-      'dorf': _b('vor_dem_portal', 1.5, _zurueck, ['butler', 'neffe', 'aerztin']),
-      'heute': _b('treffpunkt_salon', 1.5, _heran, ['witwe', 'neffe', 'butler', 'aerztin']),
+      'haus': _b('am_treppenaufgang', 1.5, _schwenk, {'butler': DiaRolle.kommt(['umsehen', 'zuhoeren'], tempo: 1.2)}),
+      'lord': _b('am_lesesessel', 1.9, _heran, {'edmund': DiaRolle.steht(['zeitung', 'zuhoeren'])}),
+      'tafel': _b('an_der_anrichte', 1.5, _heran, {'witwe': DiaRolle.steht(['lachen', 'zuhoeren']), 'neffe': DiaRolle.kommt(['winken', 'reden']), 'aerztin': DiaRolle.steht(['tasse', 'zuhoeren'])}),
+      'tage': _b('bei_witwe', 1.65, _schwenk, {'witwe': DiaRolle.steht(['notiz', 'umsehen']), 'neffe': DiaRolle.steht(['umsehen', 'lachen']), 'butler': DiaRolle.kommt(['geben', 'zuhoeren']), 'aerztin': DiaRolle.steht(['uhr', 'reden'])}),
+      'dorf': _b('vor_dem_portal', 1.5, _zurueck, {'butler': DiaRolle.steht(['verschraenkt', 'umsehen']), 'neffe': DiaRolle.kommt(['lachen', 'reden']), 'aerztin': DiaRolle.steht(['lachen', 'zuhoeren'])}),
+      'heute': _b('treffpunkt_salon', 1.5, _heran, {'witwe': DiaRolle.steht(['winken', 'lachen']), 'neffe': DiaRolle.steht(['reden', 'lachen']), 'butler': DiaRolle.kommt(['geben', 'zuhoeren']), 'aerztin': DiaRolle.steht(['zuhoeren', 'reden'])}),
     },
   ),
   'nachtexpress': (
@@ -71,9 +72,9 @@ final Map<String, ({String runde, double zoom, Map<String, _Bild> kapitel})> _ak
     kapitel: {
       'gleis': _b('am_schrankkoffer', 1.35, _heran),
       'zug': _b('im_gang', 1.35, _schwenk),
-      'leute': _b('beim_sessel', 1.65, _heran, ['countess', 'watchmaker', 'singer', 'secretary']),
-      'stahl': _b('am_speisetisch', 1.8, _heran, ['lindqvist', 'secretary']),
-      'reise': _b('am_salonende', 1.65, _schwenk, ['singer', 'watchmaker', 'countess']),
+      'leute': _b('beim_sessel', 1.65, _heran, {'countess': DiaRolle.steht(['zuhoeren', 'reden']), 'watchmaker': DiaRolle.steht(['uhr', 'uhr', 'zuhoeren']), 'singer': DiaRolle.kommt(['reden', 'lachen']), 'secretary': DiaRolle.steht(['notiz'])}),
+      'stahl': _b('am_speisetisch', 1.8, _heran, {'lindqvist': DiaRolle.steht(['reden', 'zeitung']), 'secretary': DiaRolle.kommt(['notiz'])}),
+      'reise': _b('am_salonende', 1.65, _schwenk, {'singer': DiaRolle.steht(['hurra', 'lachen']), 'watchmaker': DiaRolle.steht(['uhr', 'zuhoeren']), 'countess': DiaRolle.steht(['reden', 'geben'])}),
       'berge': _b('am_gelaender', 1.2, _zurueck),
       'heute': _b('im_uebergang', 1.35, _schwenk),
     },
@@ -84,11 +85,11 @@ final Map<String, ({String runde, double zoom, Map<String, _Bild> kapitel})> _ak
     kapitel: {
       'kueste': _b('beim_wagen', 1.2, _heran),
       'motel': _b('am_pool_west', 1.2, _schwenk),
-      'lucky': _b('an_der_sonnenliege', 1.8, _heran, ['lucky', 'sol']),
-      'theke': _b('hinter_der_theke', 1.65, _heran, ['sol', 'viv', 'dale', 'frank']),
-      'hitze': _b('am_beckenrand_sued', 1.5, _schwenk, ['viv', 'dale', 'lucky']),
-      'delia': _b('an_der_vermittlung', 1.65, _heran, ['sol', 'frank']),
-      'heute': _b('an_der_buehne', 1.5, _heran, ['viv', 'dale', 'sol', 'frank']),
+      'lucky': _b('an_der_sonnenliege', 1.8, _heran, {'lucky': DiaRolle.steht(['reden', 'winken']), 'sol': DiaRolle.kommt(['verschraenkt', 'zuhoeren'])}),
+      'theke': _b('hinter_der_theke', 1.65, _heran, {'sol': DiaRolle.steht(['geben', 'reden']), 'viv': DiaRolle.steht(['reden', 'lachen']), 'dale': DiaRolle.kommt(['geben', 'reden']), 'frank': DiaRolle.steht(['umsehen', 'tasse'])}),
+      'hitze': _b('am_beckenrand_sued', 1.5, _schwenk, {'viv': DiaRolle.steht(['reden', '']), 'dale': DiaRolle.kommt(['geben', 'lachen']), 'lucky': DiaRolle.steht(['zuhoeren', 'lachen'])}),
+      'delia': _b('an_der_vermittlung', 1.65, _heran, {'sol': DiaRolle.steht(['geben', 'reden']), 'frank': DiaRolle.steht(['umsehen', 'verschraenkt'])}),
+      'heute': _b('an_der_buehne', 1.5, _heran, {'viv': DiaRolle.steht(['reden', 'winken'], zu: ''), 'dale': DiaRolle.kommt(['geben', 'reden']), 'sol': DiaRolle.steht(['geben', 'lachen']), 'frank': DiaRolle.steht(['tasse', 'umsehen'])}),
     },
   ),
   'sendeschluss': (
@@ -96,12 +97,12 @@ final Map<String, ({String runde, double zoom, Map<String, _Bild> kapitel})> _ak
     zoom: 1.6,
     kapitel: {
       'haus': _b('an_der_tanne', 1.2, _heran),
-      'serie': _b('am_lichtpult', 1.5, _heran, ['vera']),
-      'quast': _b('am_schreibtisch_quast', 1.8, _heran, ['quast', 'voss']),
-      'truppe': _b('an_kamera_2', 1.5, _schwenk, ['bruno', 'thea', 'voss']),
-      'land': _b('an_der_pforte', 1.5, _zurueck, ['vera', 'thea', 'bruno']),
-      'mittwoch': _b('am_beraterstuhl', 1.5, _schwenk, ['bruno', 'thea', 'vera', 'voss']),
-      'heute': _b('am_kuehlschrank', 1.65, _heran, ['voss', 'thea']),
+      'serie': _b('am_lichtpult', 1.5, _heran, {'vera': DiaRolle.kommt(['reden', 'winken'], zu: '')}),
+      'quast': _b('am_schreibtisch_quast', 1.8, _heran, {'quast': DiaRolle.steht(['notiz', 'umsehen', 'bueckt']), 'voss': DiaRolle.kommt(['reden', 'verschraenkt'])}),
+      'truppe': _b('an_kamera_2', 1.5, _schwenk, {'bruno': DiaRolle.steht(['geben', 'zuhoeren'], zu: DiaRolle.moebel), 'thea': DiaRolle.kommt(['geben', 'lachen']), 'voss': DiaRolle.steht(['uhr', 'reden'])}),
+      'land': _b('an_der_pforte', 1.5, _zurueck, {'vera': DiaRolle.steht(['winken', 'lachen'], zu: ''), 'thea': DiaRolle.steht(['lachen', 'reden']), 'bruno': DiaRolle.kommt(['zuhoeren', ''])}),
+      'mittwoch': _b('am_beraterstuhl', 1.5, _schwenk, {'bruno': DiaRolle.steht(['bueckt', 'umsehen']), 'thea': DiaRolle.steht(['geben', 'lachen']), 'vera': DiaRolle.steht(['reden']), 'voss': DiaRolle.kommt(['uhr', 'reden'])}),
+      'heute': _b('am_kuehlschrank', 1.65, _heran, {'voss': DiaRolle.kommt(['uhr', 'umsehen']), 'thea': DiaRolle.steht(['geben', 'reden'])}),
     },
   ),
   'abendfrieden': (
@@ -109,12 +110,12 @@ final Map<String, ({String runde, double zoom, Map<String, _Bild> kapitel})> _ak
     zoom: 1.6,
     kapitel: {
       'anlage': _b('an_den_briefkaesten', 1.2, _heran),
-      'ordnung': _b('am_schaukasten', 1.65, _heran, ['jutta', 'ruediger']),
-      'halm': _b('auf_der_wegbank', 1.8, _heran, ['halm', 'hannes', 'gisela']),
-      'nachbarn': _b('am_birnbaum', 1.5, _schwenk, ['gisela', 'hannes', 'jutta', 'ruediger']),
-      'stille': _b('auf_der_festwiese', 1.35, _zurueck, ['jutta', 'gisela', 'hannes', 'ruediger']),
-      'zucchini': _b('am_teichbeet', 1.5, _schwenk, ['ruediger', 'gisela']),
-      'heute': _b('an_der_festtafel', 1.5, _heran, ['hannes', 'gisela', 'ruediger', 'jutta']),
+      'ordnung': _b('am_schaukasten', 1.65, _heran, {'jutta': DiaRolle.steht(['reden', 'notiz']), 'ruediger': DiaRolle.kommt(['verschraenkt', 'tasse'])}),
+      'halm': _b('auf_der_wegbank', 1.8, _heran, {'halm': DiaRolle.kommt(['bueckt', 'notiz']), 'hannes': DiaRolle.steht(['verschraenkt', 'lachen']), 'gisela': DiaRolle.steht(['lachen', 'reden'])}),
+      'nachbarn': _b('am_birnbaum', 1.5, _schwenk, {'gisela': DiaRolle.steht(['geben', 'lachen']), 'hannes': DiaRolle.kommt(['winken', 'reden']), 'jutta': DiaRolle.steht(['notiz', 'reden']), 'ruediger': DiaRolle.steht(['umsehen', 'verschraenkt'])}),
+      'stille': _b('auf_der_festwiese', 1.35, _zurueck, {'jutta': DiaRolle.steht(['uhr', '']), 'gisela': DiaRolle.steht(['']), 'hannes': DiaRolle.steht(['umsehen', '']), 'ruediger': DiaRolle.steht(['', 'umsehen'])}),
+      'zucchini': _b('am_teichbeet', 1.5, _schwenk, {'ruediger': DiaRolle.kommt(['bueckt', 'umsehen'], tempo: 1.1, traegt: 'korb'), 'gisela': DiaRolle.steht(['lachen', 'reden'])}),
+      'heute': _b('an_der_festtafel', 1.5, _heran, {'hannes': DiaRolle.steht(['geben', 'winken']), 'gisela': DiaRolle.steht(['lachen', 'reden']), 'ruediger': DiaRolle.kommt(['winken', 'lachen']), 'jutta': DiaRolle.steht(['notiz', 'lachen'])}),
     },
   ),
   'siegel': (
@@ -122,12 +123,12 @@ final Map<String, ({String runde, double zoom, Map<String, _Bild> kapitel})> _ak
     zoom: 1.6,
     kapitel: {
       'tal': _b('am_wegweiser', 1.2, _heran),
-      'suche': _b('am_sieb', 1.65, _heran, ['idris'], true),
-      'morgenroth': _b('vor_dem_grab', 1.8, _heran, ['morgenroth']),
-      'lager': _b('auf_der_zeltgasse', 1.5, _schwenk, ['clara', 'konrad', 'adelheid']),
-      'tag': _b('auf_dem_lagerplatz', 1.5, _schwenk, ['idris', 'clara', 'konrad']),
-      'welt': _b('an_der_schreibmaschine', 1.8, _heran, ['clara', 'adelheid']),
-      'heute': _b('an_der_langen_tafel', 1.5, _heran, ['konrad', 'adelheid', 'idris']),
+      'suche': _b('am_sieb', 1.65, _heran, {'idris': DiaRolle.steht(['geben', 'umsehen'])}, true),
+      'morgenroth': _b('vor_dem_grab', 1.8, _heran, {'morgenroth': DiaRolle.kommt(['bueckt', 'umsehen', 'reden'])}),
+      'lager': _b('auf_der_zeltgasse', 1.5, _schwenk, {'clara': DiaRolle.steht(['notiz', 'zuhoeren']), 'konrad': DiaRolle.steht(['reden', 'geben']), 'adelheid': DiaRolle.kommt(['winken', 'verschraenkt'])}),
+      'tag': _b('auf_dem_lagerplatz', 1.5, _schwenk, {'idris': DiaRolle.steht(['geben', 'umsehen']), 'clara': DiaRolle.steht(['notiz']), 'konrad': DiaRolle.kommt(['bueckt', 'geben'])}),
+      'welt': _b('an_der_schreibmaschine', 1.8, _heran, {'clara': DiaRolle.steht(['geben', 'lachen']), 'adelheid': DiaRolle.kommt(['notiz', 'reden'])}),
+      'heute': _b('an_der_langen_tafel', 1.5, _heran, {'konrad': DiaRolle.steht(['reden', 'geben']), 'adelheid': DiaRolle.kommt(['lachen', 'reden']), 'idris': DiaRolle.steht(['tasse', 'verschraenkt'])}),
     },
   ),
 };
@@ -136,7 +137,7 @@ final Map<String, ({String runde, double zoom, Map<String, _Bild> kapitel})> _ak
 /// `null` bei Akten ohne Einstimmung oder ohne Regie.
 ///
 /// In der Vorstellungsrunde kommen die Personen nacheinander dazu: vorn die
-/// neue, bei ihr die drei vor ihr.
+/// neue, die ins Bild kommt und winkt, bei ihr die drei vor ihr.
 Diashow? einstimmungsbilder(PartyDaten daten) => _fertig[daten] ??= _bauen(daten);
 
 final _fertig = Expando<Diashow>();
@@ -146,23 +147,28 @@ Diashow? _bauen(PartyDaten daten) {
   if (regie == null || einstimmung == null) return null;
   if (einstimmung.teile.any((t) => !regie.kapitel.containsKey(t))) return null;
   final figuren = einstimmung.besetzung.reihenfolge;
-  Dia runde(String baustein, List<String> wer, DiaFahrt fahrt, [double? zoom]) =>
-      Dia(baustein: baustein, kamera: DiaKamera(ort: regie.runde, zoom: zoom ?? regie.zoom, fahrt: fahrt), figuren: wer);
+  Dia runde(String baustein, List<String> wer, DiaFahrt fahrt, {double? zoom, DiaRolle? vorn}) => SpielDia(
+    baustein: baustein,
+    kamera: DiaKamera(ort: regie.runde, zoom: zoom ?? regie.zoom, fahrt: fahrt),
+    figuren: wer,
+    spiel: {for (final (i, f) in wer.indexed) f: i == 0 && vorn != null ? vorn : SpielDia.plausch(i)},
+  );
   return Diashow.ausBildern(daten.fall, [
     for (final teil in einstimmung.teile)
       if (regie.kapitel[teil] case final b?)
-        Dia(
+        SpielDia(
           baustein: Einstimmung.teilKennung(teil),
           kamera: DiaKamera(ort: b.ort, zoom: b.zoom, fahrt: b.fahrt),
-          figuren: b.wer,
+          figuren: [...b.wer.keys],
+          spiel: b.wer,
           stimmung: b.frueher ? DiaStimmung.rueckblick : DiaStimmung.feier,
         ),
     if (einstimmung.vorstellung) ...[
-      runde(Einstimmung.start, const [], DiaFahrt.schwenk, 1.3),
+      runde(Einstimmung.start, const [], DiaFahrt.schwenk, zoom: 1.3),
       for (final (i, f) in figuren.indexed)
-        runde(Einstimmung.figurKennung(f), [for (var k = i; k >= 0 && k > i - diaFigurenMax; k--) figuren[k]], DiaFahrt.heran),
-      runde(Einstimmung.npc, figuren.take(diaFigurenMax).toList(), DiaFahrt.zurueck, 1.3),
-      runde('vorstellung.detektiv', figuren.take(diaFigurenMax).toList(), DiaFahrt.schwenk, 1.3),
+        runde(Einstimmung.figurKennung(f), [for (var k = i; k >= 0 && k > i - diaFigurenMax; k--) figuren[k]], DiaFahrt.heran, vorn: const DiaRolle.kommt(['winken', 'reden'], zu: '')),
+      runde(Einstimmung.npc, figuren.take(diaFigurenMax).toList(), DiaFahrt.zurueck, zoom: 1.3),
+      runde('vorstellung.detektiv', figuren.take(diaFigurenMax).toList(), DiaFahrt.schwenk, zoom: 1.3),
     ],
   ], trocken: true);
 }

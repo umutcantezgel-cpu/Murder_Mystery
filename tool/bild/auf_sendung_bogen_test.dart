@@ -1,5 +1,6 @@
 // Bildwerkstatt: „Auf Sendung“ auf Handy und PC. Keine Behauptungen; nur zum Ansehen. Aufruf:
-//   GERAET=handy SPRACHE=en NUR=uebersicht,folge FOLGE=5 flutter test --no-pub tool/bild/auf_sendung_bogen_test.dart  →  build/bild/auf_sendung/
+//   GERAET=handy SPRACHE=en NUR=uebersicht,folge,uebung,schreiben,sitze,geraete FOLGE=5 (heute: der Kurzkrimi des Tages) flutter test --no-pub tool/bild/auf_sendung_bogen_test.dart  →  build/bild/auf_sendung/
+// ignore_for_file: invalid_use_of_visible_for_testing_member
 import 'dart:async';
 import 'dart:io';
 import 'dart:math' as math;
@@ -10,18 +11,29 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/auf_sendung/auf_sendung_seite.dart';
+import 'package:mordakte/auf_sendung/kurzkrimi.dart';
+import 'package:mordakte/auf_sendung/kurzplan.dart';
 import 'package:mordakte/auf_sendung/regie.dart';
+import 'package:mordakte/auf_sendung/runde.dart';
+import 'package:mordakte/auf_sendung/runde_seite.dart';
+import 'package:mordakte/auf_sendung/schreib_seite.dart';
 import 'package:mordakte/auf_sendung/sendung_seite.dart';
 import 'package:mordakte/auf_sendung/stueck.dart';
 import 'package:mordakte/auf_sendung/uebung.dart';
 import 'package:mordakte/auf_sendung/uebung_seite.dart';
+import 'package:mordakte/ermittlung/gemeinsam/lobby.dart';
+import 'package:mordakte/ermittlung/gemeinsam/runde.dart';
 import 'package:mordakte/l10n/lookup.dart';
 import 'package:mordakte/l10n/sprache.dart' as app;
 import 'package:mordakte/meta/meta_store.dart';
+import 'package:mordakte/puppenhaus/tage.dart';
 import 'package:mordakte/stil/stil.dart';
+import 'package:mordakte_core/mordakte_core.dart' show LookDef;
 import 'package:provider/provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../test/auf_sendung/spieler.dart';
+import '../../test/geschichte/bank_hilfe.dart';
 import '../../test/schriften.dart';
 
 const _geraete = {'handy': Size(390, 844), 'klein': Size(360, 640), 'quer': Size(844, 390), 'pc': Size(1600, 900), 'laptop': Size(1280, 720)};
@@ -29,23 +41,28 @@ const _geraete = {'handy': Size(390, 844), 'klein': Size(360, 640), 'quer': Size
 void main() {
   final geraet = Platform.environment['GERAET']?.split(',') ?? const ['handy', 'pc'];
   final nur = Platform.environment['NUR']?.split(',');
-  final nr = int.parse(Platform.environment['FOLGE'] ?? '1');
+  final nr = switch (Platform.environment['FOLGE']) { 'heute' => Kurzbuch.desTages(Nachtkalender.heute), final n => int.parse(n ?? '1') };
   final sprache = Platform.environment['SPRACHE'] ?? 'de';
   late Programm p;
   late Zettel z;
+  late Folge folge;
+  late Kurzbuch buch;
 
   setUpAll(() async {
     app.sprache.value = sprache;
     await ladeSchriften();
     final symbole = File('${Platform.environment['FLUTTER_ROOT']}/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf');
     await (FontLoader('MaterialIcons')..addFont(Future.value(ByteData.sublistView(symbole.readAsBytesSync())))).load();
+    HttpOverrides.global = null;
     p = await Programm.laden();
     z = await Zettel.laden();
+    buch = await Kurzbuch.laden();
+    folge = Kurzbuch.istKurz(nr) ? buch.folge(nr) : p.folgen[nr - 1];
   });
 
   for (final MapEntry(key: name, value: groesse) in _geraete.entries) {
     if (!geraet.contains(name)) continue;
-    for (final was in const ['uebersicht', 'folge', 'uebung']) {
+    for (final was in const ['uebersicht', 'folge', 'uebung', 'schreiben', 'sitze', 'geraete']) {
       if (nur != null && !nur.contains(was)) continue;
       testWidgets('$name $was', (t) async {
         t.view.physicalSize = groesse;
@@ -66,7 +83,7 @@ void main() {
         Future<void> bild(String wort) async {
           await t.runAsync(() async {
             final b = await (rahmen.currentContext!.findRenderObject()! as RenderRepaintBoundary).toImage(pixelRatio: groesse.width > 1000 ? 1 : 2);
-            File('build/bild/auf_sendung/${name}_${was == 'folge' ? nr : was}_$wort${sprache == 'de' ? '' : '_$sprache'}.png')
+            File('build/bild/auf_sendung/${name}_${was == 'folge' ? nr : '${was}_$nr'}_$wort${sprache == 'de' ? '' : '_$sprache'}.png')
               ..createSync(recursive: true)
               ..writeAsBytesSync((await b.toByteData(format: ui.ImageByteFormat.png))!.buffer.asUint8List());
           });
@@ -83,7 +100,97 @@ void main() {
             await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 60)));
             await t.pump(const Duration(milliseconds: 250));
           }
-          return bild('0');
+          await bild('0');
+          await t.ensureVisible(find.byKey(const ValueKey('send-leute-3')));
+          await t.tap(find.byKey(const ValueKey('send-leute-3')));
+          await t.pump(const Duration(milliseconds: 400));
+          return bild('1leute');
+        }
+        if (was == 'schreiben') {
+          meta.eigenerKrimi = Kurzplan.wuerfle(buch, nr).nummer;
+          await zeige(SchreibSeite(programm: p, buch: buch, onProbe: (_) {}, onZu: () {}, stumm: true));
+          await t.pump(const Duration(milliseconds: 400));
+          await bild('0');
+          for (final (i, taste) in const ['stufe-3', 'vor-1', 'taeter-1', 'schreib-code'].indexed) {
+            await t.ensureVisible(find.byKey(ValueKey(taste)));
+            if (i < 3) await t.tap(find.byKey(ValueKey(taste)));
+            await t.pump(const Duration(milliseconds: 400));
+            await bild('${i + 1}');
+          }
+          await t.pumpWidget(const SizedBox());
+          return t.pump(const Duration(seconds: 5));
+        }
+        if (was == 'geraete') {
+          SharedPreferences.setMockInitialValues({});
+          Future<void> warte([int mal = 6]) async {
+            for (var i = 0; i < mal; i++) {
+              await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
+              await t.pump(const Duration(milliseconds: 200));
+            }
+          }
+
+          final b = (await t.runAsync(() => Bankrunde.starten(gaeste: const [('Mira', LookDef()), ('Ole', LookDef())])))!;
+          final mira = b.gaeste[0].runde;
+          int uhr() => t.binding.clock.now().millisecondsSinceEpoch;
+          await zeige(const GemeinsamSeite());
+          await warte();
+          final auf = find.byIcon(Icons.expand_more_rounded);
+          if (auf.evaluate().isNotEmpty) {
+            await t.ensureVisible(auf.last);
+            await t.tap(auf.last);
+            await warte(3);
+          }
+          await t.ensureVisible(find.byKey(ValueKey('ziel-${RundenKapitel.sendungId(nr)}')));
+          await t.tap(find.byKey(ValueKey('ziel-${RundenKapitel.sendungId(nr)}')));
+          await warte(3);
+          await bild('0lobby');
+          b.ben.beginne(RundenKapitel.sendung(nr));
+          await warte(3);
+          await zeige(SendungsrundeSeite(key: const ValueKey('studio'), onZu: () {}, uhr: uhr));
+          await warte();
+          await t.tap(find.byKey(const ValueKey('runde-fern')));
+          await warte(3);
+          await bild('1studio');
+          // Dasselbe von Miras Platz aus; das Studio führt jetzt eine Regie ohne Seite.
+          await t.pumpWidget(const SizedBox());
+          final plan = Sitzplan.fuer(folge, [(id: b.ben.ich, name: 'Ben'), for (final m in b.ben.anwesend) (id: m.id, name: m.name)], ab: nr - 1);
+          Ermittlungsrunde.laufend.value = mira;
+          await zeige(SendungsrundeSeite(key: const ValueKey('mira'), onZu: () {}, uhr: uhr));
+          await warte();
+          await bild('2warten');
+          b.ben.funke({'plan': plan.alsJson(), 'fern': 0, 'los': 0});
+          await warte(8);
+          await bild('3teil');
+          final r = Regie(folge, p.ensemble, Sprecher.stumm(), dinge: plan.tisch, uhr: uhr, zufall: math.Random(3));
+          final leitung = Studioleitung(r, sende: b.ben.funke, fern: false);
+          b.ben.beiFunk = leitung.hoere;
+          b.ben.funke({'plan': plan.alsJson(), 'fern': 0, 'los': 1});
+          await warte(3);
+          unawaited(r.beginne());
+          for (var i = 0; i < 400 && !r.bereit; i++) {
+            await t.pump(const Duration(milliseconds: 100));
+          }
+          await warte(2);
+          await bild('4bereit');
+          r.aufSendung();
+          final hand = Spieler(r);
+          var gezeigt = 0;
+          for (var i = 0; i < 9000 && gezeigt < 2 && r.akt != Akt.frage; i++) {
+            await t.pump(const Duration(milliseconds: 60));
+            final e = r.einsatz, meins = e != null && plan.wem(e.ding) == plan.sitze.indexWhere((s) => s.id == mira.ich);
+            if (e != null && (meins ? gezeigt == 0 : gezeigt == 1)) {
+              gezeigt++;
+              await warte(2);
+              await bild(meins ? '5meins' : '6anderer');
+            }
+            hand.schritt();
+          }
+          leitung.dispose();
+          r.dispose();
+          await t.pumpWidget(const SizedBox());
+          Ermittlungsrunde.laufend.value = null;
+          await t.runAsync(b.schliessen);
+          return t.pump(const Duration(seconds: 4));
         }
         if (was == 'uebung') {
           final u = Uebung(z, Sprecher.stumm(), uhr: () => t.binding.clock.now().millisecondsSinceEpoch, zufall: math.Random(nr));
@@ -115,11 +222,12 @@ void main() {
           await t.pumpWidget(const SizedBox());
           return t.pump(const Duration(seconds: 2));
         }
-        final f = p.folgen[nr - 1];
-        final r = Regie(f, p.ensemble, Sprecher.stumm(), uhr: () => t.binding.clock.now().millisecondsSinceEpoch, zufall: math.Random(3));
+        final f = folge;
+        final plan = was == 'folge' ? null : Sitzplan.fuer(f, const [(id: '0', name: 'Blau'), (id: '1', name: 'Gelb'), (id: '2', name: 'Grün')], ab: nr - 1);
+        final r = Regie(f, p.ensemble, Sprecher.stumm(), dinge: plan?.tisch, uhr: () => t.binding.clock.now().millisecondsSinceEpoch, zufall: math.Random(3));
         var n = 0;
         final hand = Spieler(r, fehler: (z) => switch (n++) { 1 => f.tisch.last, 4 => '', _ => null });
-        await zeige(SendungSeite(programm: p, folge: f, regie: r, onWeiter: () {}, onZu: () {}));
+        await zeige(SendungSeite(programm: p, folge: f, regie: r, plan: plan, onWeiter: () {}, onZu: () {}));
         unawaited(r.beginne());
         final gezeigt = <String>{};
         Future<void> einmal(String wort, bool jetzt) async {
@@ -131,7 +239,7 @@ void main() {
         for (var i = 0; i < 20000 && r.akt != Akt.fertig; i++) {
           await t.pump(const Duration(milliseconds: 60));
           await einmal('1vor', r.akt == Akt.vor && r.stelle == 2);
-          if (r.bereit && r.akt == Akt.vor) unawaited(r.aufSendung());
+          if (r.bereit && r.akt == Akt.vor) r.aufSendung();
           await einmal('2einsatz', r.einsatz != null && r.zahl > 0 && r.wertungen.length > 2);
           await einmal('3stegreif', r.stegreif != null);
           await einmal('4rede', r.akt == Akt.sendung && r.spricht != null && r.wertungen.length > 5);

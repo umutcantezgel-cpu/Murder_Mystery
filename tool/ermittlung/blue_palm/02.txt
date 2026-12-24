@@ -252,7 +252,7 @@ $ licht: "dunkel"
 = A wet hand
 Groß, flach auf den Stoff gedrückt. Am Ringfinger ist eine Stelle breit und glatt. Ein Ehering, einer von der dicken Sorte.
 = Large, pressed flat against the fabric. There is a broad smooth patch on the ring finger. A wedding ring, one of the thick kind.
-+fund absatz was=absatzabdruck x=62 y=72 gross=1.3 dreh=14 sicht=lampe
++fund absatz was=cowboyabsatz x=62 y=72 gross=1.7 dreh=14 sicht=lampe
 # Ein schräger Absatz
 = A slanted heel
 Im nassen Pulver. Schmal und nach hinten abgeschrägt. So sieht kein Schuh aus. So sieht ein Cowboystiefel aus.

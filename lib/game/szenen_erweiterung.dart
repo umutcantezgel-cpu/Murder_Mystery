@@ -77,6 +77,10 @@ abstract interface class SzenenFoto {
 
   /// Reißen gerade alle die Arme hoch? Sonst stehen sie da und lachen.
   bool get jubel;
+
+  /// Wer es war (Figur der Szene): Überführt steht diese Person mit verschränkten Armen daneben,
+  /// sonst freut sie sich als Einzige.
+  String? get taeter;
 }
 
 /// Optionale, vom Spielablauf geführte Figur. Klassische Sessions implementieren
@@ -196,6 +200,22 @@ abstract interface class SzenenRegie {
   /// Knall ([funken]) oder Schlag, der gerade zu sehen ist: Kachelkoordinaten
   /// und Alter in Sekunden.
   ({Offset ort, double alter, bool funken})? get wucht;
+}
+
+/// Optional: kleine Spielszenen mit Regie für einzelne Figuren (Bilder der Rückblende). `null` heißt
+/// immer: wie sonst.
+abstract interface class SzenenSpiel {
+  /// Wohin die Figur im Stehen schaut (Bogenmaß in Kacheln).
+  double? blickVon(String npcId);
+
+  /// Was sie gerade tut (Name aus `Taetigkeit`), leer für nichts.
+  String? spieltGerade(String npcId);
+
+  /// Was sie in der Hand hat (Name aus `Last`).
+  String? haelt(String npcId);
+
+  /// Bückt sie sich gerade?
+  bool buecktSich(String npcId);
 }
 
 /// Bildzeichen einer Handlung in der Szene: ansprechen, untersuchen, sich
