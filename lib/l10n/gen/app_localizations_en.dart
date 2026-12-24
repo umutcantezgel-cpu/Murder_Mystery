@@ -5655,7 +5655,7 @@ class LEn extends L {
 
   @override
   String get tipp_zuhoeren =>
-      'Everyone here tells their own version of the night. Not all of it is true. You can read every statement again later in your notebook.';
+      'Everyone here tells their own version of the night. Not all of it is true. If something sounds fishy, say: I don\'t believe that. In the end you\'ll find out if you were right.';
 
   @override
   String get tipp_fragen_titel => 'You ask the questions';
@@ -6368,6 +6368,42 @@ class LEn extends L {
 
   @override
   String get solo_notiert => 'For the notebook';
+
+  @override
+  String get solo_zweifeln => 'I don\'t believe that';
+
+  @override
+  String get solo_glauben => 'I do believe it after all';
+
+  @override
+  String get solo_zweifel_stempel => 'A fib?';
+
+  @override
+  String get flunkern_titel => 'Who was fibbing?';
+
+  @override
+  String flunkern_zahl(int n, int alle) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'You saw through $n of $alle fibs.',
+      zero: 'You didn\'t doubt any of the $alle fibs.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get flunkern_geheimnis =>
+      'Whoever got away with it keeps their secret. Next time you\'ll say: I don\'t believe that.';
+
+  @override
+  String get flunkern_durchschaut => 'caught out';
+
+  @override
+  String get flunkern_davongekommen => 'got away with it';
+
+  @override
+  String get flunkern_gestimmt => 'That was true';
 
   @override
   String get start_spielen => 'Play';
@@ -10825,6 +10861,44 @@ class LEn extends L {
       'Too late. It bumps and springs back.';
 
   @override
+  String get handgriff_chemie_hilfe =>
+      'Take something from the table and hold it where it is needed. Tapping works too.';
+
+  @override
+  String get handgriff_chemie_spaeter => 'Not yet. Something else comes first.';
+
+  @override
+  String get handgriff_chemie_warm => 'Warm enough. Put the glass back.';
+
+  @override
+  String get handgriff_chemie_einer =>
+      'One. Away with the bottle before the second one falls.';
+
+  @override
+  String get handgriff_chemie_nass => 'Wet enough. Pull the paper out.';
+
+  @override
+  String get handgriff_chemie_brodelt =>
+      'It is about to boil over. Hold it higher.';
+
+  @override
+  String get handgriff_chemie_zuviel => 'That was one too many. Start again.';
+
+  @override
+  String get handgriff_chemie_eile => 'Too fast. Count more slowly.';
+
+  @override
+  String get handgriff_handwerk_hilfe =>
+      'Take a piece and put it where it belongs. Tapping works too.';
+
+  @override
+  String get handgriff_maschine_los =>
+      'Stay on it. Don’t let go until it’s enough.';
+
+  @override
+  String get handgriff_maschine_fremd => 'That isn’t part of it.';
+
+  @override
   String get handgriff_schere_hilfe =>
       'Pick up the scissors, set them down at the start and guide them slowly along the line.';
 
@@ -12718,9 +12792,371 @@ class LEn extends L {
   }
 
   @override
+  String spurenweg_titel(String solo) {
+    String _temp0 = intl.Intl.selectLogic(solo, {
+      'ja': 'Your leads',
+      'other': 'Your leads',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String spurenweg_zahl(String heiss, String alle) {
+    return '$heiss of $alle were hot.';
+  }
+
+  @override
+  String spurenweg_meister(String solo, String n) {
+    String _temp0 = intl.Intl.selectLogic(solo, {
+      'ja': 'With $n hot leads you can prove it all.',
+      'other': 'With $n hot leads you can prove it all.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String spurenweg_heiss(String option) {
+    return 'Hot lead: $option';
+  }
+
+  @override
+  String spurenweg_besser(String option) {
+    return 'The hotter lead: $option.';
+  }
+
+  @override
+  String aufloesung_punkte_hinweis(String solo) {
+    String _temp0 = intl.Intl.selectLogic(solo, {
+      'ja': 'That is how often you followed the hot lead.',
+      'other': 'That is how often you followed the hot lead.',
+    });
+    return '$_temp0';
+  }
+
+  @override
   String get zeitung_schein_band => 'Listen in the dark: who is walking there?';
 
   @override
   String get ermittlung_zurueck_nochmal =>
       'Go back once more to leave the chapter. Your progress is saved.';
+
+  @override
+  String get zeitung_sammel => 'The Casebook';
+
+  @override
+  String get zeitung_sammel_text =>
+      'Everything Frau Kiebitz has cleared up in recent weeks, for you to solve. You turn the page whenever you like. The earlier your guess is right, the more stars for your office.';
+
+  @override
+  String zeitung_sammel_stand(int n, int m) {
+    return '$n of $m cases solved';
+  }
+
+  @override
+  String zeitung_sammel_link(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'The Casebook: $n more cases to solve',
+      one: 'The Casebook: one more case to solve',
+      zero: 'The Casebook: all solved',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String zeitung_sammel_weiter(String tag) {
+    return 'On to $tag';
+  }
+
+  @override
+  String get zeitung_sammel_ende => 'All the clues are in.';
+
+  @override
+  String get zeitung_sammel_naechster => 'Next case';
+
+  @override
+  String zeitung_sammel_bis(String tag) {
+    return 'Read up to $tag';
+  }
+
+  @override
+  String zeitung_sammel_teilen(String titel, String tag) {
+    return 'Mordakte, Frau Kiebitz and “$titel”: right on $tag.';
+  }
+
+  @override
+  String get zeitung_sammel_neu => 'Open';
+
+  @override
+  String get abzeichen_donner => 'Thunder by Hand';
+
+  @override
+  String get abzeichen_donner_text => 'Finish an episode of On the Air.';
+
+  @override
+  String get abzeichen_mikrofon => 'Golden Microphone';
+
+  @override
+  String get abzeichen_mikrofon_text =>
+      'Air three episodes with every single cue right on the spot.';
+
+  @override
+  String get abzeichen_sendeschluss => 'And the Fog Lifts';
+
+  @override
+  String get abzeichen_sendeschluss_text =>
+      'Air all ten episodes of On the Air.';
+
+  @override
+  String get send_uebung => 'Finger Exercise';
+
+  @override
+  String get send_uebung_text =>
+      'Ferdl reads out old slips of paper, and the table has to answer at once. It keeps getting faster, and more and more lands on the table. Three cups of coffee, then it’s over.';
+
+  @override
+  String get send_uebung_los => 'Go';
+
+  @override
+  String get send_uebung_zu =>
+      'After the first episode Poldi clears the table for this.';
+
+  @override
+  String send_uebung_rekord(int n) {
+    return 'Best result: $n';
+  }
+
+  @override
+  String send_uebung_punkte(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n grabs',
+      one: 'One grab',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String send_uebung_tassen(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n cups left',
+      one: 'One cup left',
+      zero: 'No cups left',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get send_uebung_neu => 'Poldi is rearranging.';
+
+  @override
+  String send_uebung_nichts(String was) {
+    return 'Not a sound. It should have been this: $was.';
+  }
+
+  @override
+  String send_uebung_statt(String recht, String was) {
+    return 'That was: $was. It should have been this: $recht.';
+  }
+
+  @override
+  String get send_uebung_nochmal => 'Once more';
+
+  @override
+  String get send_uebung_bestwert => 'This table has never been so fast.';
+
+  @override
+  String get send_uebung_bereit =>
+      'Four things to begin with. Listen, then grab.';
+
+  @override
+  String get abzeichen_finger => 'Nimble Fingers';
+
+  @override
+  String get abzeichen_finger_text =>
+      'Manage fifty grabs in one finger exercise.';
+
+  @override
+  String get send_titel => 'On the Air';
+
+  @override
+  String get send_unter =>
+      'Broadcasting House, Vienna, 1958. You make the sounds.';
+
+  @override
+  String get send_marke => 'Ten live radio plays';
+
+  @override
+  String get send_vorwort =>
+      'Coconuts are a horse, a sheet of tin is thunder. Whatever is red in the script, you do. If it sounds different, the actors carry on as if it had been meant that way. And every week the same page is missing: the one that says who did it. You can work it out all the same, because every sound was yours.';
+
+  @override
+  String get send_beginnen => 'Into the studio';
+
+  @override
+  String send_folge(int nr) {
+    return 'Episode $nr';
+  }
+
+  @override
+  String get send_geduld => 'Patient director';
+
+  @override
+  String get send_geduld_text =>
+      'The play waits for every cue, for as long as you need.';
+
+  @override
+  String send_zu(int nr) {
+    return 'Episode $nr has to go out first.';
+  }
+
+  @override
+  String send_stand(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n episodes broadcast',
+      one: 'One episode broadcast',
+      zero: 'Nothing broadcast yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get send_probe => 'Try everything. Nobody is listening yet.';
+
+  @override
+  String get send_licht => 'Red light on';
+
+  @override
+  String get send_gerede => 'Straight on the air';
+
+  @override
+  String get send_weiter => 'Continue';
+
+  @override
+  String get send_auf_sendung => 'On the air';
+
+  @override
+  String get send_aus_sendung => 'Off';
+
+  @override
+  String get send_manuskript => 'Script';
+
+  @override
+  String get send_jetzt => 'Now!';
+
+  @override
+  String get send_gleich => 'Next';
+
+  @override
+  String get send_still => 'Hands off';
+
+  @override
+  String get send_halten => 'Press and hold';
+
+  @override
+  String get send_lauf => 'Tapping keeps it going, holding it down stops it.';
+
+  @override
+  String get send_festhalten => 'Hold it until it is quiet';
+
+  @override
+  String get send_frei => 'Anything. You decide.';
+
+  @override
+  String get send_selbst => 'Poldi does this one.';
+
+  @override
+  String get send_tasten => 'Keys 1 to 9 play the table from left to right.';
+
+  @override
+  String send_klingt(String was) {
+    return 'sounds like: $was';
+  }
+
+  @override
+  String get send_gehoert => 'What there was to hear';
+
+  @override
+  String get send_gehoert_text => 'Tap a line to hear it again.';
+
+  @override
+  String send_mal(int n) {
+    return '$n times';
+  }
+
+  @override
+  String get send_nichts => 'nothing';
+
+  @override
+  String send_statt(String was) {
+    return 'Something else could be heard first: $was.';
+  }
+
+  @override
+  String get send_mitschnitt => 'Listen to the recording';
+
+  @override
+  String get send_mitschnitt_text =>
+      'Ferdl secretly recorded it. All of it, even that.';
+
+  @override
+  String get send_mitschnitt_halt => 'Stop';
+
+  @override
+  String get send_naechste => 'Next episode';
+
+  @override
+  String get send_nochmal => 'Broadcast it again';
+
+  @override
+  String get send_alle => 'All episodes';
+
+  @override
+  String get send_post => 'Letters from listeners';
+
+  @override
+  String send_quote(int p) {
+    return '$p% of your cues were right';
+  }
+
+  @override
+  String send_lacher(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Leni laughed out of turn $n times',
+      one: 'Leni laughed out of turn once',
+      zero: 'Nobody laughed out of turn',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get send_pause => 'Pause';
+
+  @override
+  String get send_pause_text => 'The actors are holding their breath.';
+
+  @override
+  String get send_fortsetzen => 'Back on the air';
+
+  @override
+  String get send_gold => 'Every cue right on time: a golden microphone.';
+
+  @override
+  String get send_richtig => 'You knew it.';
+
+  @override
+  String get send_falsch =>
+      'It was somebody else. Next time, listen more closely.';
+
+  @override
+  String get send_kein_ton =>
+      'The sound is off. You can still broadcast: everything that is said appears here.';
 }

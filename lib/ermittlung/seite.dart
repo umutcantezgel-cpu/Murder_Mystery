@@ -591,19 +591,19 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
     _weiter();
   }
 
-  /// L oder X am Controller: von der Karte hinauf zu den Knöpfen. Auf der Karte gehören die Pfeile den Füßen; ohne
-  /// diesen Weg käme am Controller niemand an die Ziele oder zum Bericht.
-  void _zumKopf() {
-    FokusRahmen.zeigen();
-    MFokus.hauptknopf(_kopfFokus, szene: false)?.requestFocus();
-  }
-
   /// Zurück auf der Karte: Beim Lauschen kommt man aus dem Versteck, über Szenen und Fenstern ohne Ausgang geschieht nichts.
   bool _zurueck() {
     if (_fenster != null || _szene != null) return true;
     if (_gang == null) return false;
     _gangAus();
     return true;
+  }
+
+  /// L oder X am Controller: von der Karte hinauf zu den Knöpfen. Auf der Karte gehören die Pfeile den Füßen; ohne
+  /// diesen Weg käme am Controller niemand an die Ziele oder zum Bericht.
+  void _zumKopf() {
+    FokusRahmen.zeigen();
+    MFokus.hauptknopf(_kopfFokus, szene: false)?.requestFocus();
   }
 
   void _raus() => _runde != null ? context.go(Routes.gemeinsam) : (context.canPop() ? context.pop() : context.go(Routes.geschichte));

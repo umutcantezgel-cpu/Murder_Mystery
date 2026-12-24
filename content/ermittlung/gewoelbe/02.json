@@ -1059,11 +1059,9 @@
  "raetsel": [
   {
    "id": "r_feuer",
-   "art": "reihe",
+   "art": "handgriff",
    "titel": "Feuer machen für Anfänger",
-   "text": [
-    "Adnan hat fünf gute Ideen gleichzeitig. Bring sie in eine Reihenfolge, die der Kamin mitmacht."
-   ],
+   "text": [],
    "hilfen": [
     "Nichts anzünden, bevor die Luft irgendwohin kann.",
     "Erst die Klappe, dann bauen, dann anzünden. Die Heißluft kommt ganz zum Schluss.",
@@ -1072,13 +1070,85 @@
    "geloest": [
     "„Locker“, sagt Adnan. Er hält die Heißluftpistole wie ein Cowboy. Du trittst einen Schritt zurück."
    ],
-   "teile": [
-    "Die Klappe im Schornstein öffnen",
-    "Die trockensten Scheite nach unten legen",
-    "Kleine Späne in die Mitte stecken",
-    "Die Späne mit einem Streichholz anzünden",
-    "Mit der Heißluft vorsichtig nachhelfen"
-   ]
+   "szene": {
+    "titel": "Feuer machen für Anfänger",
+    "auftrag": "Adnan hat fünf gute Ideen gleichzeitig. Mach daraus ein Feuer.",
+    "handgriff": "handwerk",
+    "bild": "kaminfeuer",
+    "anfang": "„Pistole drauf, fertig“, sagt Adnan. Der Kamin sagt nichts. Er hat schon viele Adnans gesehen.",
+    "tipps": [
+     {
+      "text": "Nichts anzünden, bevor die Luft irgendwohin kann."
+     },
+     {
+      "text": "Erst die Klappe, dann bauen, dann anzünden. Die Heißluft kommt ganz zum Schluss."
+     }
+    ],
+    "schritte": [
+     {
+      "id": "klappe",
+      "art": "ziehen",
+      "text": "Die Klappe im Schornstein öffnen",
+      "gut": "Oben geht etwas auf. Ein bisschen Ruß fällt herunter, und ein sehr überraschtes Schneckenhaus."
+     },
+     {
+      "id": "scheite",
+      "teil": "scheit1,scheit2,scheit3",
+      "art": "tragen",
+      "text": "Die trockensten Scheite nach unten legen",
+      "gut": "Drei trockene Scheite. Mehr gibt es im ganzen Harz heute Nacht nicht.",
+      "frueh": "Erst muss die Luft irgendwohin. Sonst husten gleich alle."
+     },
+     {
+      "id": "spaene",
+      "art": "tragen",
+      "text": "Kleine Späne in die Mitte stecken",
+      "gut": "Es sieht aus wie ein Nest. Adnan fragt, wer darin wohnen soll.",
+      "frueh": "Die Späne wollen auf etwas liegen. Noch ist da nur Asche."
+     },
+     {
+      "id": "schachtel",
+      "art": "ziehen",
+      "text": "Die Späne mit einem Streichholz anzünden",
+      "gut": "Es zischt. Jetzt hast du ungefähr zehn Sekunden Mut in der Hand.",
+      "frueh": "Du hast noch nichts, was brennen will. Nur Adnan."
+     },
+     {
+      "id": "streichholz",
+      "art": "tragen",
+      "gut": "Ein kleines Knistern. Alle halten den Atem an, damit es genug Luft hat."
+     },
+     {
+      "id": "foen",
+      "art": "tragen",
+      "text": "Mit der Heißluft vorsichtig nachhelfen",
+      "gut": "„Jetzt!“, ruft Adnan. „Abzug drücken und halten!“",
+      "frueh": "„Darf ich schon?“, fragt Adnan. Nein. Die Heißluft kommt ganz zum Schluss."
+     },
+     {
+      "id": "pusten",
+      "teil": "abzug",
+      "art": "druecken",
+      "sek": 3,
+      "text": "Den Abzug drücken und halten, bis es brennt"
+     }
+    ],
+    "rufe": [
+     {
+      "id": "nass1",
+      "text": "Aus dem Scheit läuft Wasser. Damit könnte man höchstens die Blumen gießen."
+     },
+     {
+      "id": "nass2",
+      "text": "Nass wie ein Badeschwamm. Jemand hat den Stapel mit der falschen Seite nach oben gelegt."
+     },
+     {
+      "id": "los",
+      "text": "Das Flämmchen duckt sich. Dranbleiben!"
+     }
+    ]
+   },
+   "funde": {}
   },
   {
    "id": "r_toene2",

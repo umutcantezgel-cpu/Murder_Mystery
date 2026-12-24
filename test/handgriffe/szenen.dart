@@ -485,6 +485,25 @@ const waehlSzene = <String, Object?>{
   'falsch': ['Der Zahnarzt.', 'Die Zeitansage.'],
 };
 
+/// Fünf Schritte einer Probe.
+const chemieSzene = <String, Object?>{
+  'handgriff': 'chemie',
+  'id': 'probe',
+  'titel': 'Die Probe',
+  'auftrag': 'Mach die Probe.',
+  'schritte': [
+    {'id': 'tee', 'text': 'Tee hinein.'},
+    {'id': 'flamme', 'text': 'Wärmen.', 'frueh': 'Leer wird es nur schwarz.'},
+    {'id': 'tropfen', 'text': 'Ein Tropfen.', 'frueh': 'Erst warm.'},
+    {'id': 'zaehlen', 'text': 'Zählen.', 'gut': 'Zwanzig.'},
+    {'id': 'papier', 'text': 'Eintauchen.', 'frueh': 'Zuletzt.'},
+  ],
+  'rufe': [
+    {'id': 'zuviel', 'text': 'Zwei!'},
+    {'id': 'eile', 'text': 'Langsam.'},
+  ],
+};
+
 /// Drei Maschinen, je eine Anleitung.
 const notstromSzene = <String, Object?>{
   'handgriff': 'maschine',
@@ -532,6 +551,45 @@ const aufzugSzene = <String, Object?>{
     {'id': 'welle', 'art': 'kurbeln', 'mal': 10, 'text': 'Kurbeln.', 'gut': 'Halt!', 'frueh': 'Klemmt.'},
     {'id': 'zu', 'teil': 'bremse', 'nach': 0, 'text': 'Bremse zu.'},
     {'id': 'tuer', 'text': 'Tür auf.', 'frueh': 'Finger weg.'},
+  ],
+};
+
+/// Handwerk: wischen, tragen, schrauben, klopfen, festhalten.
+const uhrwerkSzene = <String, Object?>{
+  'handgriff': 'handwerk',
+  'bild': 'uhrwerk',
+  'id': 'uhrwerk',
+  'titel': 'Uhrwerk',
+  'auftrag': 'Setz die Uhr zusammen.',
+  'schritte': [
+    {'id': 'mohn', 'teil': 'platte', 'art': 'wischen', 'text': 'Ausbürsten.'},
+    {'id': 'federhaus', 'art': 'tragen', 'text': 'Federhaus.', 'frueh': 'Erst der Mohn.'},
+    {'id': 'raeder', 'teil': 'rad1,rad2,rad3', 'art': 'tragen', 'langsam': true, 'text': 'Räder.'},
+    {'id': 'unruh', 'art': 'tragen'},
+    {'id': 'blatt', 'art': 'tragen', 'frueh': 'Das ist noch das Tablett.'},
+    {'id': 'schrauben', 'teil': 'schraube1,schraube2', 'art': 'drehen', 'mal': 1},
+    {'id': 'kurz', 'art': 'tragen'},
+    {'id': 'lang', 'art': 'tragen'},
+  ],
+  'rufe': [
+    {'id': 'uebrig', 'text': 'Keiner weiß, wohin.'},
+    {'id': 'eile', 'text': 'Ruhige Hände.'},
+  ],
+};
+const abfahrtSzene = <String, Object?>{
+  'handgriff': 'maschine',
+  'bild': 'abfahrt',
+  'id': 'abfahrt',
+  'titel': 'Abfahrt',
+  'auftrag': 'Lass den Zug abfahren.',
+  'gaeste': ['a', 'b', 'c', 'd', 'e', 'f', 'g'],
+  'schritte': [
+    {'id': 'leute', 'teil': 'gast1,gast2,gast3,gast4,gast5,gast6,gast7,gast8', 'art': 'klopfen', 'mal': 1},
+    {'id': 'gurt'},
+    {'id': 'bremse', 'art': 'drehen', 'mal': 2},
+    {'id': 'laterne', 'art': 'drehen', 'mal': 0.5},
+    {'id': 'pfeife', 'art': 'druecken', 'sek': 2.4},
+    {'id': 'boden', 'art': 'druecken', 'sek': 3},
   ],
 };
 

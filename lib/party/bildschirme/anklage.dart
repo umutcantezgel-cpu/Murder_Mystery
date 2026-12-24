@@ -170,12 +170,15 @@ class _AnklageBildschirmState extends State<AnklageBildschirm> {
     );
   }
 
-  Widget _nebenseite(String titel, Widget child) => PartyRahmen(
-        weit: true,
-        marke: s.ui('ui.anklage.marke'),
-        titel: titel,
-        aktionen: [PartyKnopf(key: const ValueKey('wand-zurueck'), text: oberflaeche.anklage_vortreten, icon: Icons.arrow_back_rounded, onPressed: () => _zeige(_Blick.reihe))],
-        child: child,
+  Widget _nebenseite(String titel, Widget child) => MFokusFang(
+        onZurueck: () => _zeige(_Blick.reihe),
+        child: PartyRahmen(
+          weit: true,
+          marke: s.ui('ui.anklage.marke'),
+          titel: titel,
+          aktionen: [PartyKnopf(key: const ValueKey('wand-zurueck'), text: oberflaeche.anklage_vortreten, icon: Icons.arrow_back_rounded, onPressed: () => _zeige(_Blick.reihe))],
+          child: child,
+        ),
       );
 
   Widget _wand() => _nebenseite(oberflaeche.fallwand_titel, Pinnwand(inhalt: PinnwandInhalt.ausSitzung(s)));

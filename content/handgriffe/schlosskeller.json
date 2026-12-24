@@ -28,7 +28,7 @@
         "titel": "Cans Bauchtasche",
         "auftrag": "Er lässt dich ungern hineinschauen.",
         "grund": "leinen",
-        "rahmen": "koffer",
+        "rahmen": "tasche",
         "grundfarbe": "2B3550",
         "werkzeuge": ["lupe", "uv"],
         "funde": [
@@ -72,6 +72,7 @@
         "titel": "Fatmas Tasche",
         "auftrag": "Skizzen, Stifte, noch mehr Skizzen. Räum sie beiseite.",
         "grund": "leinen",
+        "rahmen": "tasche",
         "grundfarbe": "7A5B42",
         "werkzeuge": ["lupe"],
         "funde": [
@@ -115,7 +116,7 @@
         "handgriff": "nahaufnahme",
         "titel": "Der Helm der Rüstung",
         "auftrag": "Stockdunkel da drin. Leuchte hinein.",
-        "grund": "metall",
+        "grund": "helm",
         "licht": "dunkel",
         "grundfarbe": "5E646C",
         "funde": [
@@ -125,9 +126,8 @@
         "dinge": [
           {"was": "tuch", "lose": true, "ueber": "bund", "farbe": "6A6458", "gross": 0.95, "fakt": "f_fundort_can"},
           {"was": "tuch", "lose": true, "ueber": "netz", "farbe": "6A6458", "gross": 0.95, "ohne": "f_fundort_can"},
-          {"was": "schraube", "x": 24, "y": 22},
-          {"was": "schraube", "x": 80, "y": 24, "dreh": 70},
-          {"was": "spinnwebe", "x": 18, "y": 78, "gross": 0.7}
+          {"was": "spinnwebe", "x": 24, "y": 70, "gross": 0.7},
+          {"was": "feder", "x": 78, "y": 78, "dreh": 40}
         ]
       }
     ],
@@ -136,7 +136,7 @@
         "handgriff": "nahaufnahme",
         "titel": "Die Jacke am Ständer",
         "auftrag": "Such in der Innentasche.",
-        "grund": "leinen",
+        "grund": "jacke",
         "grundfarbe": "34404C",
         "funde": [
           {"id": "bund", "was": "schluesselbund", "x": 46, "y": 56, "fakt": "f_fundort_ahmet", "gross": 1.4, "name": "Ein Schlüsselbund", "text": "Der große von Herrn Schneider."},
@@ -146,9 +146,9 @@
           {"was": "taschentuch", "lose": true, "ueber": "bund", "gross": 2, "fakt": "f_fundort_ahmet"},
           {"was": "taschentuch", "lose": true, "ueber": "papier", "gross": 2, "ohne": "f_fundort_ahmet"},
           {"was": "handschuh", "lose": true, "x": 72, "y": 30, "farbe": "5A3A2C", "gross": 1.1},
-          {"was": "fahrkarte", "x": 28, "y": 22, "dreh": -12, "text": "Eine Busfahrkarte, längst abgestempelt."},
-          {"was": "knopf", "x": 84, "y": 72},
-          {"was": "faden", "x": 20, "y": 80, "farbe": "8A92A0"}
+          {"was": "fahrkarte", "x": 27, "y": 86, "dreh": -12, "text": "Eine Busfahrkarte, längst abgestempelt."},
+          {"was": "knopf", "x": 80, "y": 68},
+          {"was": "faden", "x": 74, "y": 86, "farbe": "8A92A0"}
         ]
       }
     ],
@@ -158,6 +158,7 @@
         "titel": "Die Brottasche",
         "auftrag": "Schau unter das Brot.",
         "grund": "leinen",
+        "rahmen": "tasche",
         "grundfarbe": "B79A6C",
         "streu": ["samen"],
         "menge": 9,

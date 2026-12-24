@@ -31,8 +31,9 @@ void main() {
   test('In jeder Akte hat jeder Streifen genau ein richtiges Bild und genug andere', () async {
     final m = meta((_) => true);
     for (final reihe in {for (final k in alle.kapitel) Kartei.reiheVon(k)}) {
+      final leute = (await Phantombild.bekannte(m, reihe))!;
       for (var samen = 0; samen < 6; samen++) {
-        final runde = (await Phantombild.mische(m, reihe, zufall: math.Random(samen)))!;
+        final runde = Phantombild.rundeAus(leute, math.Random(samen));
         expect(runde.length, Phantombild.gesichter);
         expect({for (final g in runde) g.wer.wer.name}.length, runde.length);
         for (final g in runde) {

@@ -1529,11 +1529,9 @@
   },
   {
    "id": "r_kisten",
-   "art": "reihe",
+   "art": "handgriff",
    "titel": "Welche zuerst?",
-   "text": [
-    "Huber sagt: „Die Glocken stehen ganz oben. Das Porzellan steht unter den Glocken und über dem Käse.“ Lukas sagt: „Die Bücher gehen erst, wenn der Käse weg ist.“ Morel sagt: „Der Amboss ist immer der Letzte. Und auf ihm steht die Nähmaschine.“"
-   ],
+   "text": [],
    "hilfen": [
     "Fang oben an. Was klingelt, kommt zuerst.",
     "Käse vor Büchern, Bücher vor Nähmaschine."
@@ -1541,14 +1539,82 @@
    "geloest": [
     "Brändli hat die Glocken ganz allein getragen, eine nach der anderen. Er ist sehr rot und sehr glücklich."
    ],
-   "teile": [
-    "Die Kiste mit den Glocken",
-    "Die Kiste mit dem Porzellan",
-    "Die Kiste mit dem Käse",
-    "Die Kiste mit den Büchern",
-    "Die Kiste mit der Nähmaschine",
-    "Die Kiste mit dem Amboss"
-   ]
+   "szene": {
+    "titel": "Welche zuerst?",
+    "auftrag": "Räum die Kisten nach hinten, bis der Koffer frei ist.",
+    "handgriff": "handwerk",
+    "bild": "kistenstapel",
+    "anfang": "Huber sagt: „Die Glocken stehen ganz oben.“ Morel sagt: „Der Amboss ist immer der Letzte.“",
+    "tipps": [
+     {
+      "text": "Fang oben an. Was klingelt, kommt zuerst."
+     },
+     {
+      "text": "Käse vor Büchern, Bücher vor Nähmaschine."
+     }
+    ],
+    "schritte": [
+     {
+      "id": "glocken",
+      "art": "tragen",
+      "langsam": true,
+      "text": "Die Kiste mit den Glocken",
+      "gut": "Ein einziges leises Klingeln. Im Schlafwagen dreht sich jemand auf die andere Seite."
+     },
+     {
+      "id": "porzellan",
+      "art": "tragen",
+      "langsam": true,
+      "text": "Die Kiste mit dem Porzellan",
+      "gut": "Morel trägt mit den Augen mit. Kein Klirren, nicht einmal in der Kurve.",
+      "frueh": "Es klirrt leise und sehr teuer. Und obendrauf stehen noch die Glocken."
+     },
+     {
+      "id": "kaese",
+      "art": "tragen",
+      "text": "Die Kiste mit dem Käse",
+      "gut": "Der Hund geht den ganzen Weg nebenher. Er ist noch nie so hilfsbereit gewesen.",
+      "frueh": "Der Käse riecht, als hätte er es eilig. Aber auf ihm steht noch etwas."
+     },
+     {
+      "id": "buecher",
+      "art": "tragen",
+      "text": "Die Kiste mit den Büchern",
+      "gut": "Schwer wie ein Winterabend. Lukas würde am liebsten gleich hineinsehen.",
+      "frueh": "„Die Bücher gehen erst, wenn der Käse weg ist“, sagt Lukas."
+     },
+     {
+      "id": "naehmaschine",
+      "art": "tragen",
+      "text": "Die Kiste mit der Nähmaschine",
+      "gut": "Darin schnurrt etwas nach, als hätte sie gerade noch einen Saum genäht.",
+      "frueh": "Sie klemmt. Von der Seite drückt die Kiste mit den Büchern dagegen."
+     },
+     {
+      "id": "amboss",
+      "art": "druecken",
+      "sek": 3,
+      "text": "Die Kiste mit dem Amboss",
+      "gut": "Alle sechs schieben, der Hund bellt den Takt. Dann rutscht sie.",
+      "frueh": "„Der Amboss ist immer der Letzte“, sagt Morel. „Und auf ihm steht die Nähmaschine.“"
+     }
+    ],
+    "rufe": [
+     {
+      "id": "eile",
+      "text": "Der Wagen ruckt, und die Kiste ruckt mit. Langsamer, sagt Hubers Blick."
+     },
+     {
+      "id": "los",
+      "text": "„Nicht nachlassen!“, ruft Huber. „Der Amboss merkt so etwas.“"
+     },
+     {
+      "id": "koffer",
+      "text": "Der Koffer rührt sich nicht. Davor steht noch zu viel im Weg."
+     }
+    ]
+   },
+   "funde": {}
   },
   {
    "id": "r_reste",

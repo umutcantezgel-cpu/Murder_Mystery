@@ -255,18 +255,18 @@
         "handgriff": "nahaufnahme",
         "titel": "Claras Zeichenkittel",
         "auftrag": "Voller Farbe. Sieh in die Falten der Ärmel.",
-        "grund": "leinen",
+        "grund": "kittel",
         "grundfarbe": "C9C2B0",
         "funde": [
-          {"id": "masse", "was": "siegelmasse", "x": 60, "y": 62, "fakt": "f_k_clara", "gross": 0.9, "name": "Rote Siegelmasse", "text": "Sie ist noch weich."},
-          {"id": "gummi", "was": "radiergummi", "x": 60, "y": 62, "ohne": "f_k_clara", "gross": 1.2, "dreh": -20, "name": "Ein Radiergummi", "text": "Clara hat ihn seit Ostern gesucht."}
+          {"id": "masse", "was": "siegelmasse", "x": 82, "y": 56, "fakt": "f_k_clara", "gross": 0.9, "name": "Rote Siegelmasse", "text": "Sie ist noch weich."},
+          {"id": "gummi", "was": "radiergummi", "x": 82, "y": 56, "ohne": "f_k_clara", "gross": 1.2, "dreh": -20, "name": "Ein Radiergummi", "text": "Clara hat ihn seit Ostern gesucht."}
         ],
         "dinge": [
-          {"was": "tuch", "lose": true, "x": 59, "y": 61, "gross": 1.6, "farbe": "BDB5A2"},
-          {"was": "tuch", "lose": true, "x": 30, "y": 34, "gross": 1.5, "farbe": "BDB5A2"},
-          {"was": "fleck", "x": 78, "y": 24, "farbe": "3F6FA0", "gross": 0.8},
-          {"was": "fleck", "x": 24, "y": 74, "farbe": "C79A3F", "gross": 0.7},
-          {"was": "bleistift", "x": 84, "y": 84, "dreh": 40}
+          {"was": "tuch", "lose": true, "x": 81, "y": 56, "gross": 1.25, "farbe": "BDB5A2"},
+          {"was": "tuch", "lose": true, "x": 18, "y": 52, "gross": 1.25, "farbe": "BDB5A2"},
+          {"was": "fleck", "x": 41, "y": 48, "farbe": "3F6FA0", "gross": 0.8},
+          {"was": "fleck", "x": 58, "y": 30, "farbe": "C79A3F", "gross": 0.7},
+          {"was": "bleistift", "x": 61, "y": 60, "dreh": 78}
         ]
       }
     ],

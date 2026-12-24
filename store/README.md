@@ -83,6 +83,11 @@ Das sieht oder hört man im Emulator und im Simulator nicht:
   „In der App öffnen“ mit demselben Raumcode hinein.
 - **App-Symbol lange drücken:** Mitspielen, Neuer Abend und, wenn einer bereitliegt, Abend fortsetzen.
 - **App im Hintergrund vergessen:** Räumt das Handy sie weg, öffnet sie danach wieder dieselbe Seite.
+- **Zurück-Geste (Android):** Von überall geht es Schritt für Schritt zurück, erst auf der Startseite schließt sie das Spiel.
+  Auf einer Karte schließt sie zuerst das offene Fenster, dann fragt ein Hinweis nach.
+- **Sprache in den Einstellungen des Handys:** Android ab 13 unter „Apps“, Mordakte, „Sprache“; iPhone unter „Apps“,
+  Mordakte, „Bevorzugte Sprache“ (steht dort nur, wenn das iPhone mehr als eine Sprache kennt). Das Spiel wechselt mit, und
+  auf Android steht dort umgekehrt auch, was man im Profil gewählt hat.
 - **Handy kippen:** Räume und Figuren wandern leicht gegeneinander, ohne zu ruckeln.
 - **Zu mehreren vor Gericht** (Startseite, „Gemeinsam ermitteln“): Die Verhandlung ist auf allen Handys gleich weit, auch wenn
   eines kurz gesperrt war oder das WLAN gewechselt hat. Wer eine Karte antippt, hält sie bei den anderen hoch.

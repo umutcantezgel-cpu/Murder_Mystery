@@ -2174,11 +2174,9 @@
   },
   {
    "id": "r_einlegen",
-   "art": "reihe",
+   "art": "handgriff",
    "titel": "Ein Tonband einlegen",
-   "text": [
-    "In der Schachtel liegt eine Karte in Lenz’ Schrift: „Für Anfänger. Also für mich.“ Die Schritte sind leider durcheinandergeraten."
-   ],
+   "text": [],
    "hilfen": [
     "Ein Band läuft von links nach rechts, wie ein Satz.",
     "Erst muss die Spule sitzen. Dann kann man an ihr ziehen.",
@@ -2190,13 +2188,86 @@
    "gibt": [
     "m_band_liegt"
    ],
-   "teile": [
-    "Die volle Spule links aufsetzen",
-    "Den Anfang des Bandes ein Stück herausziehen",
-    "Das Band durch den Schlitz am Tonkopf führen",
-    "Das Ende um die leere Spule rechts wickeln",
-    "Die dritte Taste drücken und still sein"
-   ]
+   "szene": {
+    "titel": "Ein Tonband einlegen",
+    "auftrag": "Leg das Band ein. Lenz’ Karte hilft, so gut sie kann.",
+    "handgriff": "handwerk",
+    "bild": "bandgeraet",
+    "anfang": "In der Schachtel liegt eine Karte in Lenz’ Schrift: „Für Anfänger. Also für mich.“",
+    "tipps": [
+     {
+      "text": "Ein Band läuft von links nach rechts, wie ein Satz."
+     }
+    ],
+    "schritte": [
+     {
+      "id": "spule",
+      "art": "tragen",
+      "text": "Die volle Spule links aufsetzen",
+      "gut": "Sie rastet ein. Auf der Karte steht dazu: „Wenn es nicht klackt, ist es die Keksdose.“"
+     },
+     {
+      "id": "anfang",
+      "art": "ziehen",
+      "text": "Den Anfang des Bandes ein Stück herausziehen",
+      "gut": "Vorn klebt ein rotes Zipfelchen. Jemand wusste, dass Leute wie du kommen."
+     },
+     {
+      "id": "schlitz",
+      "art": "ziehen",
+      "langsam": true,
+      "text": "Das Band durch den Schlitz am Tonkopf führen",
+      "gut": "Kein Knick, keine Falte. Fatma atmet wieder."
+     },
+     {
+      "id": "wickel",
+      "art": "drehen",
+      "mal": 3,
+      "text": "Das Ende um die leere Spule rechts wickeln",
+      "gut": "Drei Runden genügen. Die vierte wäre schon Angeberei.",
+      "frueh": "Die rechte Spule ist noch leer. Es gibt nichts, was sie aufwickeln könnte."
+     },
+     {
+      "id": "taste3",
+      "art": "klopfen",
+      "mal": 1,
+      "text": "Die dritte Taste drücken und still sein",
+      "gut": "Ein grünes Auge geht auf. Jetzt still sein.",
+      "frueh": "Die Spulen drehen sich sehr schön, aber es liegt noch kein Band dazwischen."
+     },
+     {
+      "id": "still",
+      "teil": "taste3",
+      "art": "warten",
+      "sek": 4,
+      "text": "Es rauscht. Es klingt, als würde ein Zimmer tief Luft holen.",
+      "frueh": "Auf der Karte steht: „Still sein“ ist kein Vorschlag."
+     }
+    ],
+    "rufe": [
+     {
+      "id": "taste1",
+      "text": "Die erste Taste macht Licht. Sonst nichts. Aber sehr schönes."
+     },
+     {
+      "id": "taste2",
+      "text": "Die zweite Taste klemmt. Das tut sie seit Jahren mit großer Zuverlässigkeit."
+     },
+     {
+      "id": "taste4",
+      "text": "Die vierte Taste springt sofort wieder heraus. Sie will nicht."
+     },
+     {
+      "id": "taste5",
+      "text": "Unter der fünften Taste quietscht etwas. Du lässt es dabei."
+     },
+     {
+      "id": "taste6",
+      "text": "„Die hier nicht.“ Du ziehst den Finger zurück. Fatma auch."
+     }
+    ]
+   },
+   "funde": {}
   },
   {
    "id": "r_schnitt",

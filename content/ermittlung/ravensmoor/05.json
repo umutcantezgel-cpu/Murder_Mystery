@@ -1641,26 +1641,93 @@
   },
   {
    "id": "r_probe",
-   "art": "reihe",
+   "art": "handgriff",
    "titel": "Die Probe",
-   "text": [
-    "Halte dich an die Reihenfolge. Die Chemie verzeiht nichts."
-   ],
+   "text": [],
    "hilfen": [
     "Lies das Rezept im Notizbuch. Jede Zeile verrät eine Nachbarschaft.",
     "Tee, Flamme, Tropfen, Zählen, Papier."
    ],
    "geloest": [
-    "Du zählst bis zwanzig. Du zählst langsamer als je zuvor in deinem Leben.",
     "Du ziehst das Papier heraus. Es ist blau. Du siehst noch einmal hin. Es bleibt blau."
    ],
-   "teile": [
-    "Tee in das saubere Glas gießen",
-    "Das Glas über die Kerze halten, bis es warm ist",
-    "Einen Tropfen aus dem braunen Fläschchen hineingeben",
-    "Bis zwanzig zählen",
-    "Das blaue Papier eintauchen"
-   ]
+   "szene": {
+    "titel": "Die Probe",
+    "auftrag": "Mach die Probe aus deinem Notizbuch. Ein Tropfen ist einer.",
+    "handgriff": "chemie",
+    "bis": 20,
+    "anfang": "Halte dich an die Reihenfolge. Die Chemie verzeiht nichts.",
+    "tipps": [
+     {
+      "text": "Lies das Rezept im Notizbuch. Jede Zeile verrät eine Nachbarschaft."
+     },
+     {
+      "text": "Tee, Flamme, Tropfen, Zählen, Papier."
+     }
+    ],
+    "schritte": [
+     {
+      "id": "tee",
+      "text": "Tee in das saubere Glas gießen",
+      "gut": "Der Tee kriecht ins Glas. Eilig hatte er es noch nie."
+     },
+     {
+      "id": "flamme",
+      "text": "Das Glas über die Kerze halten, bis es warm ist",
+      "gut": "Die ganze Bibliothek riecht nach warmem Zucker.",
+      "frueh": "Ein leeres Glas wird über der Flamme nur schwarz."
+     },
+     {
+      "id": "tropfen",
+      "text": "Einen Tropfen aus dem braunen Fläschchen hineingeben",
+      "gut": "Ein heller Faden sinkt durch den Tee und dreht sich. Jetzt zählen. Tipp dazu auf das Glas.",
+      "frueh": "„Warm muss er sein“, steht in deinem Notizbuch. Das braune Fläschchen kann warten."
+     },
+     {
+      "id": "zaehlen",
+      "text": "Bis zwanzig zählen",
+      "gut": "Du zählst bis zwanzig. Du zählst langsamer als je zuvor in deinem Leben.",
+      "frueh": "Noch gibt es nichts zu zählen. Im Glas ist nur Tee."
+     },
+     {
+      "id": "papier",
+      "text": "Das blaue Papier eintauchen",
+      "gut": "Das Papier hängt im Kerzenlicht. Du hältst den Atem an.",
+      "frueh": "Das Papier kommt ganz zuletzt. Es hat nur diesen einen Versuch."
+     }
+    ],
+    "rufe": [
+     {
+      "id": "warm",
+      "text": "Jetzt ist er warm genug. Zurück in den Ständer."
+     },
+     {
+      "id": "einer",
+      "text": "Einer. Weg mit der Flasche, bevor der zweite kommt."
+     },
+     {
+      "id": "nass",
+      "text": "Nass bis zur Hälfte. Jetzt zieh es heraus."
+     },
+     {
+      "id": "brodelt",
+      "text": "Es steigt bis zum Rand. Ein Stück höher, sonst trinkt die Kerze mit."
+     },
+     {
+      "id": "zuviel",
+      "text": "Zwei Tropfen. Einer zu viel. Du spülst das Glas aus und fängst von vorn an."
+     },
+     {
+      "id": "zuviel",
+      "text": "Schon wieder zwei. Das Fläschchen hat es eilig. Du nicht."
+     },
+     {
+      "id": "eile",
+      "text": "So zählt Julian. Langsamer."
+     }
+    ]
+   },
+   "funde": {}
   },
   {
    "id": "r_tropfen",

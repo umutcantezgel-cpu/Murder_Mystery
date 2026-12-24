@@ -326,20 +326,11 @@ Hier hat der Stift ein Loch ins Papier gedrückt. Danach kommt nichts mehr, nur 
 An welcher Stelle hört die gute Nachricht auf?
 = Where does the good news end?
 
-@raetsel r_becher art=reihe
+@raetsel r_becher art=handgriff
 # Elf Becher und kein Pling
 = Eleven cups and not one ping
-Alle schlafen, und das soll so bleiben. In welcher Reihenfolge räumst du die Truhe leer?
-= Everybody is asleep, and it had better stay that way. In what order do you clear the chest?
-+teile
-Marlies’ Zettel unter den wackligen Becher falten
-= Fold Marlies’s note under the wobbly cup
-Das Tablett mit beiden Händen fassen
-= Take hold of the tray with both hands
-Es gerade anheben, ohne zu atmen
-= Lift it straight up without breathing
-Es auf den Decken abstellen, nicht auf dem Stein
-= Put it down on the blankets, not on the stone
+Räum die Truhe frei. Alle schlafen, und das soll so bleiben.
+= Clear the chest. Everybody is asleep, and it had better stay that way.
 ? Bevor du etwas anhebst, muss das Wackeln aufhören.
 = The wobbling has to stop before you lift anything.
 ? Zum Schluss brauchst du etwas Weiches.
@@ -348,6 +339,46 @@ Es auf den Decken abstellen, nicht auf dem Stein
 = Note, hands, lift, put down.
 ! „Heute nicht arbeiten“ steckt jetzt unter einem Punschbecher. Du findest, damit ist die Anweisung erfüllt.
 = “No work today” is now tucked under a punch cup. You feel that fulfils the instruction.
+$ handgriff: "handwerk"
+$ bild: "bechertablett"
++anfang
+Elf Becher auf einem Tablett. Zehn stehen still. Der elfte überlegt noch.
+= Eleven cups on a tray. Ten are standing still. The eleventh is still thinking about it.
++rat
+Bevor du etwas anhebst, muss das Wackeln aufhören.
+= The wobbling has to stop before you lift anything.
++rat
+Zum Schluss brauchst du etwas Weiches.
+= At the end you need something soft.
++schritt zettel art=tragen
+Marlies’ Zettel unter den wackligen Becher falten
+= Fold Marlies’s note under the wobbly cup
+! Der Becher seufzt nicht mehr. Der Zettel hat endlich eine Aufgabe.
+= The cup has stopped sighing. The note has a job at last.
++schritt haende teil=links,rechts art=klopfen mal=1
+Das Tablett mit beiden Händen fassen
+= Take hold of the tray with both hands
+> Du fasst zu, und der eine Becher klappert sofort. Erst muss er stehen.
+= You take hold, and that one cup starts rattling at once. It has to stand still first.
++schritt heben art=ziehen langsam=ja
+Es gerade anheben, ohne zu atmen
+= Lift it straight up without breathing
+> Mit welchen Händen? Du hast das Tablett noch gar nicht gefasst.
+= With which hands? You haven’t taken hold of the tray yet.
++schritt absetzen teil=tablett art=tragen langsam=ja
+Es auf den Decken abstellen, nicht auf dem Stein
+= Put it down on the blankets, not on the stone
+! Es sinkt ein wie in Schnee. Kein Klirren. Nur dein Herz.
+= It sinks in as if into snow. Not a clink. Only your heart.
++ruf eile
+Alle elf Becher holen gleichzeitig Luft. Langsamer!
+= All eleven cups draw breath at once. Slower!
++ruf wackler
+Er wackelt nach links. Er wackelt nach rechts. Darunter fehlt etwas Flaches.
+= It wobbles to the left. It wobbles to the right. There is something flat missing underneath.
++ruf stein
+Auf Stein klingt jeder Becher wie eine Kirchenglocke. Lieber nicht.
+= On stone every cup sounds like a church bell. Better not.
 
 @raetsel r_nacht art=handgriff
 # Drei Leute, zwei Minuten
