@@ -379,7 +379,10 @@ abstract interface class SzenenKleines {
 
 /// Etwas wurde angefasst, und die Welt antwortet: Blätter fallen, Noten steigen auf.
 /// [nr] zählt hoch, jede wird einmal gezeigt. Mit [ruck] wackelt das Ding dabei.
-typedef Regung = ({int nr, Regungsart art, int x, int y, bool ruck, Aufsehen? aufsehen});
+typedef Regung = ({int nr, Regungsart art, int x, int y, bool ruck, Zugriff zugriff, Aufsehen? aufsehen});
+
+/// Was der Detektiv dabei mit den Händen macht, oder mit den Füßen.
+enum Zugriff { greifen, ruetteln, musizieren, springen }
 
 /// Was jemand tut, der in der Nähe steht, wenn sich etwas regt.
 enum Aufsehen {

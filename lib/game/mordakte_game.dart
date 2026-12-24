@@ -444,6 +444,7 @@ class MordakteGame extends Game with KeyboardEvents {
         session.send(Interact(t.id));
       } else {
         if (_dingStand[(ding.x, ding.y)] == DingStand.verschlossen) _ruettle(ding);
+        _greifeZu(Zugriff.greifen, ding.x, ding.y);
         _dingSzene?.benutzeDing(ding.x, ding.y);
       }
     }
@@ -664,12 +665,49 @@ class MordakteGame extends Game with KeyboardEvents {
   /// Wann eine Antwort der Welt begonnen hat ([SzenenRegungen]).
   final Map<int, double> _regungAb = {};
 
+  /// Was die eigene Figur gerade anfasst, wo und seit wann.
+  ({Zugriff was, int x, int y, double ab})? _zugriff;
+
+  /// So lange ist man in der Luft, in Sekunden.
+  static const _hopser = 0.36;
+
+  void _greifeZu(Zugriff was, int x, int y) {
+    if (_ruhigeZeichen) return;
+    // Wer weiterspielt, setzt die Hände nicht neu an.
+    final weiter = _zugriff?.was == was && was == Zugriff.musizieren && _time - _zugriff!.ab < 60 && _time < _zugriffBis;
+    _zugriff = (was: was, x: x, y: y, ab: weiter ? _zugriff!.ab : _time);
+    _zugriffBis = _time + switch (was) { Zugriff.greifen => 0.6, Zugriff.ruetteln => 0.55, Zugriff.musizieren => 0.9, Zugriff.springen => _hopser };
+  }
+
+  double _zugriffBis = 0;
+
+  /// Die Haltung dazu: Tätigkeit, Einblendung und Zeit. Wer losläuft, lässt los.
+  (Taetigkeit, double, double)? _zugriffPose(double move) {
+    final z = _zugriff, rest = _zugriffBis - _time;
+    if (z == null || rest <= 0 || move > 0.3) return null;
+    final t = _time - z.ab, grad = math.min(1.0, math.min(t / 0.12, rest / 0.18)) * (1 - move);
+    return switch (z.was) {
+      Zugriff.greifen => (Taetigkeit.greifen, grad, t),
+      Zugriff.ruetteln => (Taetigkeit.ruetteln, grad, t),
+      Zugriff.musizieren => (Taetigkeit.musizieren, grad, t),
+      Zugriff.springen => null,
+    };
+  }
+
+  /// Wie hoch der Sprung gerade ist, in Pixeln.
+  double get _sprungHoehe {
+    final z = _zugriff;
+    return z == null || z.was != Zugriff.springen || _time >= _zugriffBis ? 0 : math.sin((_time - z.ab) / _hopser * math.pi) * 13;
+  }
+
   void _updateRegungen() {
     final s = session;
     if (s is! SzenenRegungen) return;
     for (final r in (s as SzenenRegungen).regungen) {
       if (_regungAb.containsKey(r.nr)) continue;
-      _regungAb[r.nr] = _time;
+      // Nach einem Sprung spritzt es erst, wenn man wieder unten ist.
+      _regungAb[r.nr] = _time + (r.zugriff == Zugriff.springen ? _hopser * 0.8 : 0);
+      _greifeZu(r.zugriff, r.x, r.y);
       if (!r.ruck || _ruhigeZeichen) continue;
       _ruettelOrt = Pt(r.x, r.y);
       _ruettelT = 0.45;
@@ -4358,7 +4396,7 @@ class MordakteGame extends Game with KeyboardEvents {
     // Was nach einer Berührung durch die Luft fliegt
     for (final r in session is SzenenRegungen && !_ruhigeZeichen ? (session as SzenenRegungen).regungen : const <Regung>[]) {
       final t = _time - (_regungAb[r.nr] ?? _time), prop = scene.propAt[Pt(r.x, r.y)]?.prop;
-      if (t >= r.art.dauer) continue;
+      if (t < 0 || t >= r.art.dauer) continue;
       final o = Iso.toScreen(r.x + 0.5, r.y + 0.5), hoch = prop == null ? 0.0 : math.min(PropPainter.topZ(prop), 2.2) * Iso.unitZ;
       final feld = RegungsMaler.feld(o, hoch);
       if (cull.overlaps(feld)) items.add((tiefe: r.x + r.y + 1.6, rang: 2, feld: feld, malen: () => RegungsMaler.male(c, o, hoch, r.art, t, r.nr * 31 + r.x)));
@@ -4612,6 +4650,14 @@ class MordakteGame extends Game with KeyboardEvents {
         _fig.standing(c, o, look, facing: facing, walk: walk, moveAmt: move, ruhe: _ruhigeZeichen ? 0 : _time, taetigkeit: tat, taetigkeitsGrad: grad * (1 - move), taetigkeitsZeit: tz);
         return;
       }
+    }
+    if (isMe && pose == null) {
+      if (_zugriffPose(move) case (final tat, final grad, final tz)) {
+        final z = _zugriff!, hin = math.atan2(z.y + 0.5 - _py, z.x + 0.5 - _px);
+        _fig.standing(c, o, look, facing: _lerpAngle(facing, hin, grad), walk: walk, moveAmt: move, ruhe: _time, taetigkeit: tat, taetigkeitsGrad: grad, taetigkeitsZeit: tz);
+        return;
+      }
+      if (_sprungHoehe case final h when h > 0) return _fig.standing(c, o.translate(0, -h), look, facing: facing, walk: walk, moveAmt: move);
     }
     var blick = facing;
     if (jubel > 0) {

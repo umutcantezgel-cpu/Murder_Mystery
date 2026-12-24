@@ -26,6 +26,14 @@ class Nebenbei {
 
   static const klavier = '*klavier', spieluhr = '*spieluhr', allerlei = '*allerlei';
 
+  Zugriff get zugriff => wort == _springen
+      ? Zugriff.springen
+      : klang == klavier
+          ? Zugriff.musizieren
+          : ruck
+              ? Zugriff.ruetteln
+              : Zugriff.greifen;
+
   /// Was beim [mal]-ten Mal merkt, wer in der Nähe steht. Nach dem letzten Ton des Liedes wird gejubelt.
   Aufsehen? aufsehen(int mal) => klang == klavier
       ? (mal % _lied.length == _lied.length - 1 ? Aufsehen.jubeln : Aufsehen.zuhoeren)
@@ -262,7 +270,7 @@ mixin NebenbeiSzene on WeltSzene implements SzenenRegungen {
     if (n == Nebenbei.hinsetzen) return _setze(x, y);
     final mal = _oft.update((x, y), (m) => m + 1, ifAbsent: () => 0);
     n.klingt(mal);
-    _regungen.add((nr: ++_nr, art: n.regung, x: x, y: y, ruck: n.ruck, aufsehen: n.aufsehen(mal)));
+    _regungen.add((nr: ++_nr, art: n.regung, x: x, y: y, ruck: n.ruck, zugriff: n.zugriff, aufsehen: n.aufsehen(mal)));
     if (_regungen.length > 5) _regungen.removeAt(0);
   }
 
