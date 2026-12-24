@@ -2,6 +2,7 @@
 // Keine Behauptungen; nur zum Ansehen. Aufruf:
 //   flutter test tool/bild/geschichte_bogen_test.dart  →  build/bild/geschichte/<gerät>_<seite>.png
 //   NUR=verhoer,wahl GERAET=handy SPRACHE=en flutter test …
+//   BROWSER=1 zeichnet wie im Browser (lib/stil/schonung.dart)
 // ignore_for_file: invalid_use_of_visible_for_testing_member
 import 'dart:io';
 import 'dart:math' as math;
@@ -46,6 +47,7 @@ import 'package:mordakte/handgriffe/raetsel_szene.dart';
 import 'package:mordakte/klang/kapitelstimme.dart';
 import 'package:mordakte/meta/meta_store.dart';
 import 'package:mordakte/party/erzaehler_szene.dart' show Titelkarte;
+import 'package:mordakte/stil/schonung.dart';
 import 'package:mordakte/stil/stil.dart';
 import 'package:mordakte_core/mordakte_core.dart' show LookDef;
 import 'package:provider/provider.dart';
@@ -63,6 +65,7 @@ void main() {
   bool will(String name) => nur == null || nur.any(name.startsWith);
 
   setUpAll(() async {
+    Schonung.an = Platform.environment['BROWSER'] == '1';
     SharedPreferences.setMockInitialValues({});
     await ladeSchriften();
     final symbole = File('${Platform.environment['FLUTTER_ROOT']}/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf');

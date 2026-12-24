@@ -13,6 +13,7 @@ import '../karten/widgets/karten_schau.dart';
 import '../l10n/lookup.dart';
 import '../meta/meta_store.dart';
 import '../stil/stil.dart';
+import '../ui/als_bild.dart';
 import '../ui/icons.dart';
 import '../ui/widgets/portrait.dart';
 import 'akten.dart';
@@ -433,17 +434,19 @@ class _Kopfbild extends StatelessWidget {
       child: SizedBox(
         width: breite,
         height: hoehe,
-        child: ClipPath(
-          clipper: ShapeBorderClipper(shape: MSchraege(schraege: hoehe * 0.24, links: true)),
-          child: DecoratedBox(
-            decoration: BoxDecoration(
-              gradient: RadialGradient(center: const Alignment(0.1, -0.2), radius: 0.95, colors: [Color.lerp(licht, Colors.white, 0.12)!, Color.lerp(licht, Colors.black, 0.72)!]),
-            ),
-            child: OverflowBox(
-              maxWidth: hoehe * 1.5,
-              maxHeight: hoehe * 1.5,
-              alignment: look == null ? Alignment.center : const Alignment(0, -0.55),
-              child: verdeckt ? ColorFiltered(colorFilter: Buesten.schatten, child: person) : person,
+        child: AlsBild(
+          child: ClipPath(
+            clipper: ShapeBorderClipper(shape: MSchraege(schraege: hoehe * 0.24, links: true)),
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: RadialGradient(center: const Alignment(0.1, -0.2), radius: 0.95, colors: [Color.lerp(licht, Colors.white, 0.12)!, Color.lerp(licht, Colors.black, 0.72)!]),
+              ),
+              child: OverflowBox(
+                maxWidth: hoehe * 1.5,
+                maxHeight: hoehe * 1.5,
+                alignment: look == null ? Alignment.center : const Alignment(0, -0.55),
+                child: verdeckt ? ColorFiltered(colorFilter: Buesten.schatten, child: person) : person,
+              ),
             ),
           ),
         ),

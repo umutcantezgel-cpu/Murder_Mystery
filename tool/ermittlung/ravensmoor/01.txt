@@ -21,7 +21,7 @@ Dann hebt sich der Nebel, und auf dem Hügel steht ein Haus mit vierzehn Schorns
 Hinter dir steigt der Fluss über die Brücke, ganz ohne Eile. Du bist als Letztes hinübergekommen. Zurück geht es heute nicht mehr.
 = Behind you the river climbs over the bridge, in no hurry at all. You were the last to cross. There is no going back tonight.
 
-@personen butler=bei_butler zofe=am_treppenaufgang edmund=am_schreibtisch witwe=bei_witwe neffe=am_kartentisch aerztin=am_chemiekasten anwalt=bei_anwalt koechin=bei_koechin gaertner=an_der_statue
+@personen butler=bei_butler zofe=am_treppenaufgang edmund=13.5/2.5 witwe=bei_witwe neffe=am_kartentisch aerztin=am_chemiekasten anwalt=bei_anwalt koechin=bei_koechin gaertner=an_der_statue
 
 // ---------------------------------------------------------------- Ziele
 

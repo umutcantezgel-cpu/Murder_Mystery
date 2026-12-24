@@ -1,4 +1,6 @@
+import 'dart:async';
 import 'dart:math' as math;
+import 'dart:ui' as ui;
 
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
@@ -6,7 +8,9 @@ import 'package:flutter/scheduler.dart';
 
 import '../klang/wandton.dart';
 import '../l10n/lookup.dart';
+import '../stil/schonung.dart';
 import '../stil/stil.dart';
+import '../ui/als_bild.dart';
 import '../ui/haptics.dart';
 import '../ui/widgets/portrait.dart' show PortraitPainter;
 import 'bausteine.dart';
@@ -127,6 +131,10 @@ class FallwandState extends State<Fallwand> with TickerProviderStateMixin {
   late final AnimationController _auftritt = AnimationController(vsync: this, duration: const Duration(milliseconds: 700));
   late final Ticker _uhr = createTicker(_takt);
   final _bewegt = ValueNotifier(0);
+
+  /// Wie fein die Karten als Bild abgelegt sind. Folgt dem Zoom erst, wenn er steht.
+  final _feinheit = ValueNotifier(_grundfein);
+  static const _grundfein = 1.5;
   Animation<Matrix4>? _weg;
 
   List<_Gruppe> _gruppen = const [];
@@ -151,7 +159,12 @@ class FallwandState extends State<Fallwand> with TickerProviderStateMixin {
   void initState() {
     super.initState();
     _fahrt.addListener(() => _blick.value = _weg!.value);
-    _blick.addListener(() => widget.merk.blick = _blick.value);
+    _blick.addListener(() {
+      widget.merk.blick = _blick.value;
+      if (_feinFuer(_skala) == _feinheit.value) return;
+      _ruhe?.cancel();
+      _ruhe = Timer(const Duration(milliseconds: 180), () => _feinheit.value = _feinFuer(_skala));
+    });
     final da = {for (final f in stand.notizbuch) f.id};
     _frisch = widget.merk.bekannt == null ? {} : da.difference(widget.merk.bekannt!);
     widget.merk.bekannt = da;
@@ -165,6 +178,8 @@ class FallwandState extends State<Fallwand> with TickerProviderStateMixin {
     _auftritt.dispose();
     _blick.dispose();
     _bewegt.dispose();
+    _feinheit.dispose();
+    _ruhe?.cancel();
     super.dispose();
   }
 
@@ -247,6 +262,9 @@ class FallwandState extends State<Fallwand> with TickerProviderStateMixin {
 
   double get _kleinste => math.min(0.9, math.min(_fenster.width / _welt.width, (_fenster.height - widget.oben) / _welt.height)).clamp(0.28, 0.9);
   double get _skala => _blick.value.getMaxScaleOnAxis();
+
+  Timer? _ruhe;
+  double _feinFuer(double skala) => skala < 1.1 ? _grundfein : (skala < 1.5 ? 2 : 2.75);
 
   /// Der Blick, bei dem [ecke] links oben liegt.
   Matrix4 _an(Offset ecke, double s) {
@@ -437,6 +455,13 @@ class FallwandState extends State<Fallwand> with TickerProviderStateMixin {
     );
   }
 
+  /// Karten und Fotos stehen im Browser als Bild bereit, damit sich die Wand leicht schieben lässt.
+  Widget _alsBild(Widget karte) => ValueListenableBuilder(
+        valueListenable: _feinheit,
+        child: karte,
+        builder: (context, fein, kind) => AlsBild(rand: 28, feinheit: fein, child: kind!),
+      );
+
   Iterable<Widget> _kopf(BuildContext context, _Gruppe g) sync* {
     final f = MFarben.von(context);
     final s = MSchrift.von(context);
@@ -446,7 +471,7 @@ class FallwandState extends State<Fallwand> with TickerProviderStateMixin {
         top: g.ort.dy,
         width: _kartenBreite,
         height: _fotoHoehe,
-        child: Transform.rotate(angle: -0.018, child: _Foto(wer)),
+        child: Transform.rotate(angle: -0.018, child: _alsBild(_Foto(wer))),
       );
       return;
     }
@@ -482,7 +507,7 @@ class FallwandState extends State<Fallwand> with TickerProviderStateMixin {
       onFokus: () => _imBlick(id),
       onNadel: (global) => _ziehe(id, global),
     );
-    final bild = Transform.rotate(angle: k.neigung, child: karte);
+    final bild = Transform.rotate(angle: k.neigung, child: _alsBild(karte));
     return Positioned(
       left: k.ort.dx,
       top: k.ort.dy,
@@ -525,31 +550,38 @@ class _Wandflaeche extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final f = MFarben.von(context);
-    return ColoredBox(
-      color: f.grund,
-      child: ClipRect(
-        child: Stack(
-          fit: StackFit.expand,
-          children: [
-            AnimatedBuilder(
-              animation: blick,
-              builder: (context, kind) {
-                final v = blick.value.getTranslation();
-                return Transform.translate(offset: Offset((v.x * 0.04).clamp(-40.0, 0.0), (v.y * 0.04).clamp(-40.0, 0.0)), child: Transform.scale(scale: 1.12, child: kind));
-              },
-              child: Opacity(opacity: 0.2, child: Kulissenbild(akte: akte, bild: 3)),
-            ),
-            DecoratedBox(
-              decoration: BoxDecoration(
-                gradient: RadialGradient(
-                  center: const Alignment(-0.1, -0.75),
-                  radius: 1.25,
-                  colors: [Color.lerp(f.nachtOben, f.schein, 0.22)!.withValues(alpha: 0.72), f.grund.withValues(alpha: 0.55), f.grund.withValues(alpha: 0.9)],
-                  stops: const [0, 0.55, 1],
+    return AlsBild(
+      child: ColoredBox(
+        color: f.grund,
+        child: ClipRect(
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              // Im Browser steht die Wand, sonst wäre sie bei jedem Schritt neu zu malen.
+              if (Schonung.an)
+                Image.asset(Kulissenbild.pfad(akte, 3), fit: BoxFit.cover, gaplessPlayback: true, excludeFromSemantics: true, errorBuilder: (_, _, _) => const SizedBox.expand())
+              else
+                AnimatedBuilder(
+                  animation: blick,
+                  builder: (context, kind) {
+                    final v = blick.value.getTranslation();
+                    return Transform.translate(offset: Offset((v.x * 0.04).clamp(-40.0, 0.0), (v.y * 0.04).clamp(-40.0, 0.0)), child: Transform.scale(scale: 1.12, child: kind));
+                  },
+                  child: Kulissenbild(akte: akte, bild: 3),
+                ),
+              ColoredBox(color: f.grund.withValues(alpha: 0.8)),
+              DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: RadialGradient(
+                    center: const Alignment(-0.1, -0.75),
+                    radius: 1.25,
+                    colors: [Color.lerp(f.nachtOben, f.schein, 0.22)!.withValues(alpha: 0.72), f.grund.withValues(alpha: 0.55), f.grund.withValues(alpha: 0.9)],
+                    stops: const [0, 0.55, 1],
+                  ),
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
@@ -568,48 +600,46 @@ class _Foto extends StatelessWidget {
       header: true,
       label: wer.name,
       excludeSemantics: true,
-      child: RepaintBoundary(
-        child: DecoratedBox(
-          decoration: const BoxDecoration(color: Color(0xFFE9E1D0), boxShadow: [BoxShadow(color: Color(0x88000000), blurRadius: 10, offset: Offset(2, 6))]),
-          child: Stack(
-            children: [
-              Positioned.fill(
-                left: 7,
-                top: 7,
-                right: 7,
-                bottom: 22,
+      child: DecoratedBox(
+        decoration: const BoxDecoration(color: Color(0xFFE9E1D0), boxShadow: [BoxShadow(color: Color(0x88000000), blurRadius: 10, offset: Offset(2, 6))]),
+        child: Stack(
+          children: [
+            Positioned.fill(
+              left: 7,
+              top: 7,
+              right: 7,
+              bottom: 22,
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color.lerp(farbe, const Color(0xFF15120F), 0.55)!, const Color(0xFF15120F)]),
+                ),
+                child: ClipRect(
+                  clipBehavior: Clip.antiAlias,
+                  child: OverflowBox(
+                    maxWidth: 156,
+                    maxHeight: 156,
+                    alignment: const Alignment(0, -0.6),
+                    child: CustomPaint(size: const Size.square(156), painter: PortraitPainter(look: wer.look, background: false)),
+                  ),
+                ),
+              ),
+            ),
+            Positioned(
+              left: -6,
+              right: 10,
+              bottom: 6,
+              child: Align(
+                alignment: Alignment.centerLeft,
                 child: DecoratedBox(
-                  decoration: BoxDecoration(
-                    gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color.lerp(farbe, const Color(0xFF15120F), 0.55)!, const Color(0xFF15120F)]),
-                  ),
-                  child: ClipRect(
-                    clipBehavior: Clip.antiAlias,
-                    child: OverflowBox(
-                      maxWidth: 156,
-                      maxHeight: 156,
-                      alignment: const Alignment(0, -0.6),
-                      child: CustomPaint(size: const Size.square(156), painter: PortraitPainter(look: wer.look, background: false)),
-                    ),
+                  decoration: ShapeDecoration(color: MFarben.von(context).signal, shape: const MSchraege(schraege: 8)),
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(12, 5, 18, 5),
+                    child: Text(wer.name.toUpperCase(), maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontFamily: MSchriftFamilie.titel, fontWeight: FontWeight.w800, fontSize: 18, height: 1.05, color: MFarben.von(context).signalAuf)),
                   ),
                 ),
               ),
-              Positioned(
-                left: -6,
-                right: 10,
-                bottom: 6,
-                child: Align(
-                  alignment: Alignment.centerLeft,
-                  child: DecoratedBox(
-                    decoration: ShapeDecoration(color: MFarben.von(context).signal, shape: const MSchraege(schraege: 8)),
-                    child: Padding(
-                      padding: const EdgeInsets.fromLTRB(12, 5, 18, 5),
-                      child: Text(wer.name.toUpperCase(), maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontFamily: MSchriftFamilie.titel, fontWeight: FontWeight.w800, fontSize: 18, height: 1.05, color: MFarben.von(context).signalAuf)),
-                    ),
-                  ),
-                ),
-              ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );
@@ -659,7 +689,7 @@ class _KartenBildState extends State<_KartenBild> {
                   },
                   focusColor: Colors.transparent,
                   hoverColor: Colors.transparent,
-                  child: RepaintBoundary(child: Beweiskarte(x, unter: k.unter, wer: k.look, nummer: k.nummer)),
+                  child: Beweiskarte(x, unter: k.unter, wer: k.look, nummer: k.nummer),
                 ),
               ),
             ),
@@ -713,11 +743,13 @@ class _Faeden extends CustomPainter {
       final ganz = lose || zittern != null || a.fakt.id == w.widget.offen || b.fakt.id == w.widget.offen;
       if (ganz && !vorn) return;
       if (ganz || !vorn) return _faden(canvas, a.nadel, b.nadel, zittern: zittern, lose: lose);
-      canvas
-        ..save()
-        ..clipPath(Path()..addRect(a.feld.inflate(3))..addRect(b.feld.inflate(3)));
-      _faden(canvas, a.nadel, b.nadel);
-      canvas.restore();
+      for (final k in [a, b]) {
+        canvas
+          ..save()
+          ..clipRect(k.feld.inflate(3));
+        _faden(canvas, a.nadel, b.nadel);
+        canvas.restore();
+      }
     }
 
     void kette(Iterable<String> ids, double? zittern, {bool lose = false}) {
@@ -773,7 +805,7 @@ class _Faeden extends CustomPainter {
   void _stecke(Canvas c, Offset p, Color farbe, bool an) {
     final r = an ? 8.5 : 6.5;
     c
-      ..drawCircle(p + const Offset(3, 5), r, Paint()..color = const Color(0x66000000)..maskFilter = const MaskFilter.blur(BlurStyle.normal, 2))
+      ..drawCircle(p + const Offset(3, 5), r + 4, Paint()..shader = ui.Gradient.radial(p + const Offset(3, 5), r + 4, const [Color(0x66000000), Color(0x60000000), Color(0x00000000)], [0, (r - 3) / (r + 4), 1]))
       ..drawCircle(p, r, Paint()..color = Color.lerp(farbe, Colors.black, 0.12)!)
       ..drawCircle(p - Offset(r * 0.28, r * 0.32), r * 0.42, Paint()..color = Colors.white.withValues(alpha: an ? 0.9 : 0.55));
   }

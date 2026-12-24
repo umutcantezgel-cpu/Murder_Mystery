@@ -15,7 +15,7 @@ Es gibt ein paar Dinge, die du jetzt gern hättest. Ein Tonband dieser Minute. E
 Das Letzte ist vermutlich unwichtig. Aber in deinem Beruf sagt man das immer erst hinterher.
 = The last of those is probably unimportant. But in your profession one only ever says so afterwards.
 
-@personen voss=am_schwarzen_brett hedda=am_mischpult enzo=am_lichtpult bruno=am_kamerakoffer vera=am_papierfarn thea=an_der_kleiderstange marlies=9.5/21.5 poldi=am_kuehlschrank
+@personen voss=am_schwarzen_brett hedda=am_mischpult enzo=am_lichtpult bruno=am_kamerakoffer vera=am_papierfarn thea=an_der_kleiderstange marlies=9.5/22.5 poldi=am_kuehlschrank
 
 // ---------------------------------------------------------------- Ziele
 

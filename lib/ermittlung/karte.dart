@@ -8,6 +8,7 @@ import 'package:mordakte_core/runden.dart' hide KartenQuelle;
 
 import '../game/iso_math.dart';
 import '../game/scene/ding_oeffnung.dart';
+import '../game/scene/sitze.dart';
 import '../game/szenen_erweiterung.dart';
 import '../game/welt_szene.dart';
 import '../klang/geschichte.dart' show dingKlingt;
@@ -87,6 +88,14 @@ class ErmittlungsKarte extends WeltSzene implements GefuehrteSzene, SzenenEbenen
     }
     return best;
   }
+
+  /// Wo eine Person ist: Auf der Kachel eines Stuhls, Sessels oder einer Bank sitzt sie.
+  (double, double)? _personPlatz(Platz p) => p.ort == null && _sitze.contains(Pt(p.x.floor(), p.y.floor())) ? (p.x.floor() + 0.5, p.y.floor() + 0.5) : platz(p);
+
+  late final Set<Pt> _sitze = {
+    for (final m in daten.szenario.map.props)
+      if (Sitzplatz.auf(m, east: false, rueck: false) != null) Pt(m.x, m.y),
+  };
 
   /// Vor einer Tür: auf der Seite, auf der man schon ist, sonst dort, von wo sie aufgeht.
   (double, double)? _vorTuer(Tuer t) {
@@ -192,7 +201,7 @@ class ErmittlungsKarte extends WeltSzene implements GefuehrteSzene, SzenenEbenen
   /// Steht dort schon jemand, stellt man sich davor statt darauf.
   (double, double) _daneben((double, double) z) {
     final leute = [
-      for (final o in stand.personen.values) ?platz(o),
+      for (final o in stand.personen.values) ?_personPlatz(o),
     ];
     bool besetzt(double x, double y) => leute.any((p) => dist(x, y, p.$1, p.$2) < 0.8);
     if (!besetzt(z.$1, z.$2)) return z;
@@ -261,7 +270,7 @@ class ErmittlungsKarte extends WeltSzene implements GefuehrteSzene, SzenenEbenen
   ({List<NpcView> npcs, Set<String> gehend}) figurenAnsicht() => (
         npcs: [
           for (final e in stand.personen.entries)
-            if (platz(e.value) case (final x, final y)) NpcView(id: _kennung(e.key), x: x, y: y, alive: !stand.kapitel.tot.contains(e.key), talkingTo: _spricht == e.key ? 'me' : null),
+            if (_personPlatz(e.value) case (final x, final y)) NpcView(id: _kennung(e.key), x: x, y: y, alive: !stand.kapitel.tot.contains(e.key), talkingTo: _spricht == e.key ? 'me' : null),
         ],
         gehend: const {},
       );
@@ -438,7 +447,7 @@ class ErmittlungsKarte extends WeltSzene implements GefuehrteSzene, SzenenEbenen
         null => switch (_nah) { null => null, final s => _mitteVon(s) },
         final p => switch (stand.personen[p]) {
             null => null,
-            final o => switch (platz(o)) { (final x, final y) => Offset(x, y), null => null },
+            final o => switch (_personPlatz(o)) { (final x, final y) => Offset(x, y), null => null },
           },
       };
 

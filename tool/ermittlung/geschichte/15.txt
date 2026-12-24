@@ -77,7 +77,7 @@ Und eine Postkarte ist angekommen, auf der nichts steht. Das war die einzige an 
 * Milos Mutter, kommt vom Dienst
 = Milo’s mother, on her way home from work
 
-@personen walter=vor_der_werkstatt milo=am_kleinen_bach jette=am_alten_rad tietjen=an_der_radbank fatma=an_den_trocknern noack=vor_nummer_neun grabowski=vor_nummer_sieben mandel=hinter_der_kuchentheke marlies=am_kuchenfenster enzo=am_runden_tisch konstantin=am_ecktisch dombrowsky=hinter_dem_postschalter rieke=in_der_zelle
+@personen walter=vor_der_werkstatt milo=am_kleinen_bach jette=am_alten_rad tietjen=an_der_radbank fatma=an_den_trocknern noack=vor_nummer_neun grabowski=vor_nummer_sieben mandel=hinter_der_kuchentheke marlies=28.5/19.5 enzo=am_runden_tisch konstantin=37.5/19.5 dombrowsky=hinter_dem_postschalter rieke=in_der_zelle
 
 // ------------------------------------------------------------- Türen und Möbel
 @ding milchglas_tuer zu=ereignis:tuer15
@@ -776,7 +776,7 @@ ich: Wissen Sie denn, was drinsteht?
 = But do you know what’s in them?
 rieke: Ich weiß, was im Fenster steht. Mehr lese ich nie. Mehr braucht man auch nicht, wenn es dieses Wort ist.
 = I know what’s in the window. I never read more than that. And you don’t need more than that when it’s that word.
-+personen walter=auf_der_postbank
++personen walter=11.5/6.5
 
 // ============================================================= Zweiter Akt: Ein Wort im Fenster
 @ereignis hinein15 wenn=ereignis:gestanden15,f_konst_vorher15
@@ -867,7 +867,7 @@ Frau Zumbusch hat elf Briefe geschrieben und den ganzen Winter auf eine Antwort 
 = Out in the street again
 Nebenan fällt die Tür ins Schloss. Konstantin Zumbusch geht zurück in die Konditorei. Er sieht auf die Uhr, wie man auf ein Thermometer sieht.
 = Next door the door clicks shut. Konstantin Zumbusch goes back to the cake shop. He looks at his watch the way you look at a thermometer.
-+personen konstantin=am_ecktisch
++personen konstantin=37.5/19.5
 
 @ziel z_loesch15 wenn=f_wand15 fertig=f_frage15
 # Was steht wirklich in den Briefen? Öffnen darf sie nur, wem sie gehören. Aber einer ist nass geworden.
@@ -1842,7 +1842,7 @@ Es wird still in der Stube. Frau Zumbusch sieht den Sekretär an und dann wieder
 = It goes quiet in the room. Mrs. Zumbusch looks at the bureau and then away again.
 zumbusch: Zweite Schublade. Holen Sie ihn. Ich habe da seit Jahren nicht mehr hineingesehen.
 = Second drawer. You fetch it. I haven’t looked in there for years.
-+personen zumbusch=am_alten_sessel rieke=am_neuen_sessel mandel=30.5/3.5 konstantin=am_stubenfenster tietjen=im_flur_fuenf noack=22.5/3.5 grabowski=24.5/5.5 jette=am_kleinen_bach milo=20.5/10.5 walter=hinter_dem_milchglas fatma=28.5/5.5 marlies=bank_fuenf enzo=22.5/9.5 dombrowsky=vor_der_post
++personen zumbusch=29.5/4.5 rieke=31.5/4.5 mandel=30.5/3.5 konstantin=am_stubenfenster tietjen=im_flur_fuenf noack=22.5/3.5 grabowski=24.5/5.5 jette=am_kleinen_bach milo=20.5/10.5 walter=hinter_dem_milchglas fatma=28.5/5.5 marlies=21.5/8.5 enzo=22.5/9.5 dombrowsky=vor_der_post
 
 @ziel z_streifen15 wenn=ereignis:stube15 fertig=f_streifen15
 # Von wem ist der Schnitt? Sieh in den Sekretär von Frau Zumbusch.

@@ -26,7 +26,7 @@ Im neuen Fahrplan hat die Pension wieder eine Zeile. Dahinter steht ein Zeichen,
 = “Also stops at night.”
 
 // ------------------------------------------------------------- Personen
-@personen lorenz=am_steuerrad_see hedwig=auf_der_heckbank maike=am_lichtpult_see taube=am_musterkoffer pohl=am_liegestuhl_pohl alma=am_ersten_liegestuhl justus=13.5/20.5 kraut=am_kombuesenherd tilda=am_angelplatz ole=an_der_heckleine mimi=30.5/27.5 boettcher=an_der_bugbank fatma=19.5/20.5 milo=an_der_schiffsglocke walter=-
+@personen lorenz=am_steuerrad_see hedwig=3.5/22.5 maike=am_lichtpult_see taube=am_musterkoffer pohl=am_liegestuhl_pohl alma=am_ersten_liegestuhl justus=13.5/20.5 kraut=am_kombuesenherd tilda=am_angelplatz ole=an_der_heckleine mimi=29.5/26.5 boettcher=39.5/24.5 fatma=19.5/20.5 milo=an_der_schiffsglocke walter=-
 
 // ------------------------------------------------------------- Kleinkram
 @ding heckring
@@ -550,7 +550,7 @@ Es wird sehr still. Auf einem Schiff mitten auf dem See hört man Stille besonde
 = It goes very quiet. On a ship in the middle of a lake you can hear silence particularly well. Then five gentlemen start humming.
 fatma: Wir haben Urlaub. Hab ich das laut genug gesagt, Schatz?
 = We’re on holiday. Did I say that loud enough, darling?
-+personen lorenz=30.5/20.5 hedwig=auf_der_heckbank maike=an_der_bugbank_oben taube=30.5/25.5 pohl=am_liegestuhl_pohl alma=am_ersten_liegestuhl justus=13.5/20.5 kraut=21.5/24.5 tilda=am_angelplatz ole=6.5/25.5 mimi=30.5/27.5 boettcher=an_der_bugbank fatma=22.5/27.5 milo=24.5/19.5
++personen lorenz=30.5/20.5 hedwig=3.5/22.5 maike=an_der_bugbank_oben taube=30.5/25.5 pohl=am_liegestuhl_pohl alma=am_ersten_liegestuhl justus=13.5/20.5 kraut=21.5/24.5 tilda=am_angelplatz ole=6.5/25.5 mimi=30.5/27.5 boettcher=39.5/24.5 fatma=22.5/27.5 milo=24.5/19.5
 @fakt f_minute20 aussage
 # Der falsche Schlüssel
 = The wrong key
@@ -1973,7 +1973,7 @@ hedwig: Du bist ja ganz kalt, Kind.
 = But you’re freezing, child.
 Sie legt ihrer Tochter die halbe Decke um. Ohne Protest. Dann nimmt sie den Umschlag in die Hand.
 = She puts half the blanket round her daughter. Without protest. Then she picks up the envelope.
-+personen maike=an_der_heckreling hedwig=auf_der_heckbank lorenz=30.5/20.5 milo=an_der_schiffsglocke walter=vordeckmitte fatma=19.5/20.5 taube=an_der_ruderhaustuer kraut=14.5/18.5 mimi=an_der_laufplanke_see tilda=22.5/19.5 ole=22.5/20.5
++personen maike=an_der_heckreling hedwig=3.5/22.5 lorenz=30.5/20.5 milo=an_der_schiffsglocke walter=vordeckmitte fatma=19.5/20.5 taube=an_der_ruderhaustuer kraut=14.5/18.5 mimi=an_der_laufplanke_see tilda=22.5/19.5 ole=22.5/20.5
 
 @ziel z_lesen20 wenn=ereignis:gestehen20 fertig=m_zeit20
 # Frau Sommer hält den Umschlag in der Hand. Bleib bei ihr.
@@ -2061,7 +2061,7 @@ Dann hört man Riemen im Wasser. Sehr gleichmäßig. So rudert einer, der das ac
 = Then you hear oars in the water. Very even. That is how somebody rows who has been practising it in his head for twenty-eight years.
 fatma: So. Und jetzt gucken alle nach oben. Alle! Wer nach hinten guckt, kriegt keinen Kuchen.
 = Right. And now everybody looks up. Everybody! Anyone who looks at the stern gets no cake.
-+personen lorenz=12.5/35.5 hedwig=10.5/35.5 maike=15.5/20.5 fatma=19.5/20.5 walter=21.5/19.5 taube=24.5/19.5 kraut=14.5/18.5 mimi=an_der_laufplanke_see tilda=22.5/19.5 ole=22.5/20.5 milo=16.5/20.5 boettcher=an_der_bugbank
++personen lorenz=12.5/34.5 hedwig=10.5/34.5 maike=15.5/20.5 fatma=19.5/20.5 walter=21.5/19.5 taube=24.5/19.5 kraut=14.5/18.5 mimi=an_der_laufplanke_see tilda=22.5/19.5 ole=22.5/20.5 milo=16.5/20.5 boettcher=39.5/24.5
 
 // ------------------------------------------------------------- Alle sehen nach oben
 @gespraech hedwig wenn=ereignis:rudern20,!ereignis:morgen20
@@ -2246,7 +2246,7 @@ Tilda sieht auf den Sonnenaufgang, dann auf den Deckel vom Marmeladenglas. „Ab
 = Tilda looks at the sunrise, then at the lid of the jam jar. “We’re allowed to now,” she says.
 Der richtige Schlüssel passt sofort. Herr Müller hustet zweimal, schüttelt sich und läuft. Fünf Herren in dunkelroten Jacken klatschen für einen Diesel.
 = The right key fits at once. Mr. Müller coughs twice, shakes himself and starts running. Five gentlemen in dark red jackets applaud a diesel engine.
-+personen lorenz=am_steuerrad_see hedwig=30.5/20.5 maike=an_der_bugbank_oben fatma=an_der_kuchentheke walter=am_ersten_salontisch taube=am_alten_fahrplan kraut=14.5/18.5 mimi=an_der_laufplanke_see tilda=22.5/19.5 ole=22.5/20.5 milo=an_der_schiffsglocke pohl=am_liegestuhl_pohl alma=am_ersten_liegestuhl justus=13.5/20.5 boettcher=an_der_bugbank
++personen lorenz=am_steuerrad_see hedwig=30.5/20.5 maike=an_der_bugbank_oben fatma=an_der_kuchentheke walter=27.5/26.5 taube=am_alten_fahrplan kraut=14.5/18.5 mimi=an_der_laufplanke_see tilda=22.5/19.5 ole=22.5/20.5 milo=an_der_schiffsglocke pohl=am_liegestuhl_pohl alma=am_ersten_liegestuhl justus=13.5/20.5 boettcher=39.5/24.5
 @ziel z_wohin20 wenn=ereignis:morgen20 fertig=ereignis:steg20
 # Die Maschine läuft. Frag Lorenz, wohin die Reise geht.
 = The engine is running. Ask Lorenz where you are heading.
@@ -2321,7 +2321,7 @@ Milo läutet die Glocke. Einmal. Man hört, dass er zwei Wochen lang daran denke
 = Milo rings the bell. Once. You can hear that he will be thinking about it for the next two weeks.
 hedwig: Na also. Zwanzig nach sechs. Frühstück gibt es um sieben. Und wehe, einer sagt, er hat keinen Hunger.
 = There we are, then. Twenty past six. Breakfast is at seven. And don’t anybody dare to say they aren’t hungry.
-+personen lorenz=16.5/14.5 hedwig=am_pensionsherd maike=an_der_waescheleine fatma=am_buffet_see walter=am_gartentisch taube=20.5/4.5 kraut=26.5/11.5 mimi=an_der_uferbank tilda=27.5/9.5 ole=29.5/10.5 milo=unter_dem_apfelbaum pohl=am_gaestebuch alma=am_bett_vier justus=am_fenster_vier boettcher=18.5/10.5
++personen lorenz=16.5/14.5 hedwig=am_pensionsherd maike=an_der_waescheleine fatma=am_buffet_see walter=7.5/9.5 taube=20.5/4.5 kraut=26.5/11.5 mimi=20.5/10.5 tilda=27.5/9.5 ole=29.5/10.5 milo=unter_dem_apfelbaum pohl=am_gaestebuch alma=am_bett_vier justus=28.5/5.5 boettcher=18.5/10.5
 
 // ------------------------------------------------------------- An Land
 @ziel z_land20 wenn=ereignis:steg20 fertig=griff:schild20.lineal20,griff:brett20.haken20,thema:taube_sagen_t20,thema:hedwig_kind20
@@ -2617,7 +2617,7 @@ lorenz: „Wetter. Windstill.“
 = “Weather. Calm.”
 Er liest laut. Damit die anderen auch was davon haben.
 = He reads it out loud. So that the others get something out of it, too.
-+personen lorenz=3.5/4.5 hedwig=7.5/4.5 maike=3.5/5.5 fatma=6.5/4.5 walter=8.5/4.5 taube=9.5/4.5 pohl=6.5/5.5 milo=unter_dem_apfelbaum
++personen lorenz=2.5/3.5 hedwig=6.5/3.5 maike=4.5/3.5 fatma=6.5/4.5 walter=8.5/3.5 taube=9.5/4.5 pohl=6.5/5.5 milo=unter_dem_apfelbaum
 @ziel z_ende20 wenn=ereignis:ei20 fertig=ereignis:schluss20
 # Walter hat noch einen Brief. Er ist nach dem Frühstück wieder zuständig.
 = Walter still has a letter. After breakfast he is in charge again.

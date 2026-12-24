@@ -15,7 +15,7 @@ Auf der langen Tafel stehen vier Lampen. Unter jeder liegt ein Blatt: ein Berich
 Und alle vier hören auf, als hätte jemand mitten im Satz die Tür zugemacht.
 = And all four stop as if somebody had shut the door in the middle of a sentence.
 
-@personen clara=am_siegel idris=9.5/4.5 konrad=15.5/24.5 adelheid=am_teetisch nadia=21.5/5.5 harriet=an_der_schreibmaschine yusuf=am_funkgeraet pip=an_den_scherben
+@personen clara=am_siegel idris=9.5/4.5 konrad=15.5/24.5 adelheid=27.5/13.5 nadia=21.5/5.5 harriet=an_der_schreibmaschine yusuf=am_funkgeraet pip=an_den_scherben
 
 // ---------------------------------------------------------------- Ziele
 

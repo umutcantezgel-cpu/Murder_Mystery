@@ -15,7 +15,7 @@ Auf der einen Seite steht das Untersuchungsgefängnis. Gegenüber ist das Aussch
 Zuerst Vera. Du hast es ihr versprochen.
 = Vera first. You promised her.
 
-@personen vera=in_zelle_vier oschmann=hinter_dem_pult_haft thea=vor_dem_gefaengnis_tau falk=hinter_dem_tresen_falk hedda=an_der_telefonzelle marlies=an_der_bank_tau voss=am_fenstertisch_tau bruno=am_kuchentisch karl=am_stuhl_tau enzo=an_der_kuchentheke poldi=an_der_dachrinne
+@personen vera=in_zelle_vier oschmann=hinter_dem_pult_haft thea=vor_dem_gefaengnis_tau falk=hinter_dem_tresen_falk hedda=an_der_telefonzelle marlies=22.5/7.5 voss=am_fenstertisch_tau bruno=am_kuchentisch karl=am_stuhl_tau enzo=an_der_kuchentheke poldi=an_der_dachrinne
 
 // ---------------------------------------------------------------- Ziele
 
@@ -207,7 +207,7 @@ vera: Später. Erst das andere.
 = Lights Down
 Frau Oschmann bringt sie herein und stellt ihr den Stuhl zurecht. „Eine halbe Stunde“, sagt sie. Dann geht sie hinaus und macht die Tür nicht ganz zu.
 = Mrs Oschmann brings her in and straightens the chair for her. “Half an hour,” she says. Then she goes out and doesn't quite close the door.
-+personen vera=veras_platz
++personen vera=10.5/13.5
 @gespraech vera wenn=ereignis:e_dunkel9,!ereignis:e_lesen
 Du siehst nur noch, wo sie sitzt. Draußen tropft es auf Blech.
 = All you can see is where she is sitting. Outside, water is dripping on tin.

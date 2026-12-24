@@ -23,7 +23,7 @@ Um Mitternacht sitzt du neben Marlies vor dem grünen Auge. Der schwarze Umschla
 Dann knackt es im Lautsprecher, und eine sehr freundliche Stimme sagt Guten Abend zu Parzelle dreizehn.
 = Then the loudspeaker crackles, and a very friendly voice says good evening to plot thirteen.
 
-@personen adeyemi=hinter_dem_pult bruno=an_den_bottichen jutta=besuch_innen swantje=- walter=-
+@personen adeyemi=hinter_dem_pult bruno=an_den_bottichen jutta=22.5/12.5 swantje=- walter=-
 
 // ------------------------------------------------------------- Fakten
 @fakt f9_aushang schrift

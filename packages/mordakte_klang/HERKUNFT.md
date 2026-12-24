@@ -344,6 +344,14 @@ Marlies holt vor dem letzten Wort Luft. Der Satz ist am Stück gesprochen, die P
 hinein, und auch der Atemzug darin ist gerechnet. Der Papagei ist die Stimme der Person, die er nachmacht,
 höher gelegt und rau gemacht (Zusatz `papagei` in `werkstatt/stimme.py`).
 
+`stuecke/schule.dart`: `sieben_b` (Klasse sieben b), `dreizehn_sprossen` (Dreizehn Sprossen), `igel` (Der Igel),
+`achtundzwanzig_saetze` (Achtundzwanzig Sätze), `da_ist_er` (Da ist er), `verhoer_prange` (Eine Runde um das Forum) und
+`verhoer_igel` (Falsches Gewinde), nur auf PC und Web, alle sieben für dieses Spiel geschrieben, aus den vier Tönen des Pausengongs (G, C, A, D). `musik/schule.dart`: die Orte `atmo_schule`,
+`atmo_schulhof`, `atmo_klasse`, `atmo_turnhalle`, `atmo_sternwarte` und `atmo_sternnacht`, dazu `quelle_tischtennis`,
+`quelle_kugelstoss`, `quelle_kopierer`, `quelle_gulasch` und `quelle_werkstatt`. `szenen_schule.dart`: neunundfünfzig
+Geräusche von `szene_schulgong` bis `szene_karteischub`. Kinderlachen, Schluckauf, Stimmengewirr und der falsche Gesang
+von Herrn Prange sind gerechnet, kein Kind wurde dafür aufgenommen.
+
 ## Was Handys nachladen
 
 `assets/klang/stimme/schauplatz/` enthält die Orte, Dinge und Szenengeräusche, die nur in der langen

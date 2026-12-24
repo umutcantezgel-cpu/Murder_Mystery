@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../ui/als_bild.dart' show Blende;
 import 'tokens.dart';
 
 /// Die schräge Kante von „Nachtkino“: Knöpfe, Marken und gewählte Reiter laufen rechts schräg aus.
@@ -133,6 +134,7 @@ class _KulissenbildState extends State<Kulissenbild> with SingleTickerProviderSt
       child: AnimatedSwitcher(
         duration: MBewegung.ruhig(context) ? Duration.zero : const Duration(milliseconds: 700),
         layoutBuilder: (jetzt, frueher) => Stack(fit: StackFit.expand, children: [...mVorher(jetzt, frueher), ?jetzt]),
+        transitionBuilder: (kind, auf) => Blende(deckung: auf, child: kind),
         child: AnimatedBuilder(
           key: ValueKey('${widget.akte}${widget.bild}'),
           animation: _c,

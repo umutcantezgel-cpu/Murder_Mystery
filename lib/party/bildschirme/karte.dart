@@ -517,7 +517,7 @@ class _KartenBildschirmState extends State<KartenBildschirm> {
           ],
           const SizedBox(height: MMass.s12),
           Text(s.ui('ui.karte.endgueltig'), style: t.text),
-          if (s.mitWuerfel) ...[
+          if (s.mitWuerfel && suche) ...[
             const SizedBox(height: MMass.s4),
             Text(s.ui('ui.zug.wahl_bindung'), style: t.leise),
           ],

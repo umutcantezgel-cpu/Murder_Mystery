@@ -3466,7 +3466,7 @@ abstract class L {
   /// No description provided for @party_zug_wahl_bindung.
   ///
   /// In de, this message translates to:
-  /// **'Misslingt dabei etwas, versuchst du es an derselben Stelle noch einmal. Das kostet nur Zeit.'**
+  /// **'Geht der Wurf schief, versuchst du es an derselben Stelle noch einmal.'**
   String get party_zug_wahl_bindung;
 
   /// No description provided for @logo_stamp.
@@ -10135,6 +10135,24 @@ abstract class L {
   /// **'Bild öffnen'**
   String get teilen_rechner_oeffnen;
 
+  /// No description provided for @teilen_bild_speichern.
+  ///
+  /// In de, this message translates to:
+  /// **'Bild speichern'**
+  String get teilen_bild_speichern;
+
+  /// No description provided for @kopieren_selbst_titel.
+  ///
+  /// In de, this message translates to:
+  /// **'Zum Kopieren'**
+  String get kopieren_selbst_titel;
+
+  /// No description provided for @kopieren_selbst.
+  ///
+  /// In de, this message translates to:
+  /// **'Das Kopieren hat hier nicht geklappt. Markiere den Text und kopiere ihn selbst.'**
+  String get kopieren_selbst;
+
   /// No description provided for @fehler_blatt.
   ///
   /// In de, this message translates to:
@@ -16703,6 +16721,138 @@ abstract class L {
   /// **'W'**
   String get handgriff_sterne_west;
 
+  /// Handgriff Blicke (den Blicken in einem Bild folgen)
+  ///
+  /// In de, this message translates to:
+  /// **'Folge jedem Blick mit dem Faden.'**
+  String get handgriff_blicke_hilfe;
+
+  /// Handgriff Blicke (den Blicken in einem Bild folgen)
+  ///
+  /// In de, this message translates to:
+  /// **'{name}: Zieh das Knäuel, bis der Faden durch die Pupille geht.'**
+  String handgriff_blicke_hilfe_faden(String name);
+
+  /// Handgriff Blicke (den Blicken in einem Bild folgen)
+  ///
+  /// In de, this message translates to:
+  /// **'Alle Fäden hängen. Tipp dorthin, wo sie sich treffen.'**
+  String get handgriff_blicke_hilfe_treffen;
+
+  /// Handgriff Blicke (den Blicken in einem Bild folgen)
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh die Leinwand nach unten auf.'**
+  String get handgriff_blicke_hilfe_rolle;
+
+  /// Handgriff Blicke (den Blicken in einem Bild folgen)
+  ///
+  /// In de, this message translates to:
+  /// **'Schieb den Streifen an den rechten Rand des Bildes.'**
+  String get handgriff_blicke_hilfe_anlegen;
+
+  /// Handgriff Blicke (den Blicken in einem Bild folgen)
+  ///
+  /// In de, this message translates to:
+  /// **'Der Faden geht an der Pupille vorbei.'**
+  String get handgriff_blicke_vorbei;
+
+  /// Handgriff Blicke (den Blicken in einem Bild folgen)
+  ///
+  /// In de, this message translates to:
+  /// **'Hier kreuzen sich nur zwei oder drei. Such die Stelle, durch die fast alle laufen.'**
+  String get handgriff_blicke_daneben;
+
+  /// Handgriff Blicke (den Blicken in einem Bild folgen)
+  ///
+  /// In de, this message translates to:
+  /// **'So schaut {name} wirklich.'**
+  String handgriff_blicke_tipp_faden(String name);
+
+  /// Handgriff Blicke (den Blicken in einem Bild folgen)
+  ///
+  /// In de, this message translates to:
+  /// **'Neben dem Rahmen, fast auf Höhe der Wiese.'**
+  String get handgriff_blicke_tipp_treffen;
+
+  /// Handgriff Blicke (den Blicken in einem Bild folgen)
+  ///
+  /// In de, this message translates to:
+  /// **'{n} von {alle}'**
+  String handgriff_blicke_stand(int n, int alle);
+
+  /// Handgriff Blicke (den Blicken in einem Bild folgen)
+  ///
+  /// In de, this message translates to:
+  /// **'Ein Auge aus der Nähe: {name}. Der Faden zeigt auf {grad} Grad.'**
+  String handgriff_blicke_ansage(String name, int grad);
+
+  /// Handgriff Gebote (sehen, wer bei der Auktion wirklich bietet)
+  ///
+  /// In de, this message translates to:
+  /// **'Wer bietet, hebt etwas und schaut dabei den Hammer an. Tipp auf diese Person.'**
+  String get handgriff_gebote_hilfe;
+
+  /// Handgriff Gebote (sehen, wer bei der Auktion wirklich bietet)
+  ///
+  /// In de, this message translates to:
+  /// **'Zum Ersten!'**
+  String get handgriff_gebote_ruf_eins;
+
+  /// Handgriff Gebote (sehen, wer bei der Auktion wirklich bietet)
+  ///
+  /// In de, this message translates to:
+  /// **'Zum Zweiten!'**
+  String get handgriff_gebote_ruf_zwei;
+
+  /// Handgriff Gebote (sehen, wer bei der Auktion wirklich bietet)
+  ///
+  /// In de, this message translates to:
+  /// **'Zum Dritten?'**
+  String get handgriff_gebote_ruf_drei;
+
+  /// Handgriff Gebote (sehen, wer bei der Auktion wirklich bietet)
+  ///
+  /// In de, this message translates to:
+  /// **'Das ging zu schnell. Noch einmal von vorn.'**
+  String get handgriff_gebote_niemand;
+
+  /// Handgriff Gebote (sehen, wer bei der Auktion wirklich bietet)
+  ///
+  /// In de, this message translates to:
+  /// **'Das war kein Gebot. {name} hat etwas anderes gemacht.'**
+  String handgriff_gebote_falsch(String name);
+
+  /// Handgriff Gebote (sehen, wer bei der Auktion wirklich bietet)
+  ///
+  /// In de, this message translates to:
+  /// **'Der Rahmen des Bildes'**
+  String get handgriff_gebote_rahmen;
+
+  /// Handgriff Gebote (sehen, wer bei der Auktion wirklich bietet)
+  ///
+  /// In de, this message translates to:
+  /// **'Wer im Schatten sitzt, schaut nicht her. Achte auf die Augen, während die Hand oben ist.'**
+  String get handgriff_gebote_tipp_blick;
+
+  /// Handgriff Gebote (sehen, wer bei der Auktion wirklich bietet)
+  ///
+  /// In de, this message translates to:
+  /// **'Im Saal schaut niemand her. Sieh dich dort um, wo keiner sitzt.'**
+  String get handgriff_gebote_tipp_bild;
+
+  /// Handgriff Gebote (sehen, wer bei der Auktion wirklich bietet)
+  ///
+  /// In de, this message translates to:
+  /// **'{n} von {alle}'**
+  String handgriff_gebote_stand(int n, int alle);
+
+  /// Handgriff Gebote (sehen, wer bei der Auktion wirklich bietet)
+  ///
+  /// In de, this message translates to:
+  /// **'{name}: {geste, select, karte{hebt eine Karte} nase{reibt sich die Nase} winken{winkt} faecher{fächelt} buch{hebt ein Buch} strecken{streckt sich} niesen{niest} finger{ein weißer Finger hebt sich} other{sitzt still}}, {blick, select, ja{Blick zum Hammer} other{Blick zur Seite}}.'**
+  String handgriff_gebote_ansage(String name, String geste, String blick);
+
   /// Handgriff Magnet (im See angeln)
   ///
   /// In de, this message translates to:
@@ -16907,6 +17057,12 @@ abstract class L {
   /// **'Er macht sich klein und geht einen Schritt zurück.'**
   String get handgriff_stille_schreck;
 
+  /// Handgriff Stillhalten auf der Bank
+  ///
+  /// In de, this message translates to:
+  /// **'Er macht sich klein und rückt wieder ein Stück weg.'**
+  String get handgriff_stille_schreck_bank;
+
   /// Handgriff Danebensehen
   ///
   /// In de, this message translates to:
@@ -16924,6 +17080,66 @@ abstract class L {
   /// In de, this message translates to:
   /// **'„Ich bin das nicht“, sagt jemand sehr höflich.'**
   String get handgriff_daneben_falsch;
+
+  /// Handgriff Rohrpost
+  ///
+  /// In de, this message translates to:
+  /// **'Stell erst alle Weichen. Dann zieh für jede Büchse einmal am Hebel.'**
+  String get handgriff_rohrpost_hilfe;
+
+  /// Handgriff Rohrpost
+  ///
+  /// In de, this message translates to:
+  /// **'Hebel ziehen'**
+  String get handgriff_rohrpost_hebel;
+
+  /// Handgriff Rohrpost
+  ///
+  /// In de, this message translates to:
+  /// **'{n} von {alle}'**
+  String handgriff_rohrpost_stand(int n, int alle);
+
+  /// Handgriff Rohrpost
+  ///
+  /// In de, this message translates to:
+  /// **'Die ist festgerostet. Durch sie geht es immer in dieselbe Richtung.'**
+  String get handgriff_rohrpost_klemmt;
+
+  /// Handgriff Rohrpost
+  ///
+  /// In de, this message translates to:
+  /// **'Unter Druck lässt sich keine Weiche stellen. Erst müssen alle Büchsen durch oder zurück.'**
+  String get handgriff_rohrpost_druck;
+
+  /// Handgriff Rohrpost
+  ///
+  /// In de, this message translates to:
+  /// **'{ort}: „Das ist nicht für uns!“ Alles kommt zurück.'**
+  String handgriff_rohrpost_falsch(String ort);
+
+  /// Handgriff Rohrpost
+  ///
+  /// In de, this message translates to:
+  /// **'Kein Klack. Diese Büchse ist nirgends angekommen. Alles kommt zurück.'**
+  String get handgriff_rohrpost_stumm;
+
+  /// Handgriff Rohrpost
+  ///
+  /// In de, this message translates to:
+  /// **'Diese Weiche muss am Anfang anders herum stehen.'**
+  String get handgriff_rohrpost_tipp;
+
+  /// Handgriff Rohrpost
+  ///
+  /// In de, this message translates to:
+  /// **'Alle Weichen stehen richtig. Zieh am Hebel.'**
+  String get handgriff_rohrpost_stimmt;
+
+  /// Handgriff Rohrpost
+  ///
+  /// In de, this message translates to:
+  /// **'Weiche {nr} steht nach {seite, select, links{links} other{rechts}}.'**
+  String handgriff_rohrpost_ansage(int nr, String seite);
 
   /// Beet bepflanzen (Handgriff Tischordnung mit bild beet)
   ///

@@ -61,8 +61,14 @@
   "milo": "am_vereinstor",
   "swantje": "am_schaukasten",
   "hannes": "hinter_dem_imbiss",
-  "gisela": "auf_der_rosenbank",
-  "hilde": "auf_der_wegbank",
+  "gisela": [
+   4.5,
+   26.5
+  ],
+  "hilde": [
+   21.5,
+   18.5
+  ],
   "tarek": "an_den_bienenkaesten",
   "ruediger": "am_teich"
  },
@@ -4001,11 +4007,20 @@
    "zeit": "abend",
    "zu": "an_der_bank_imbiss",
    "personen": {
-    "milo": "am_heimsofa",
+    "milo": [
+     2.5,
+     16.5
+    ],
     "swantje": "am_schreibtisch_swantje",
     "hannes": "am_lehmofen",
-    "gisela": "auf_der_rosenbank",
-    "hilde": "am_korbstuhl",
+    "gisela": [
+     4.5,
+     26.5
+    ],
+    "hilde": [
+     13.5,
+     34.5
+    ],
     "tarek": "an_den_bienenkaesten",
     "walter": "im_heckengarten",
     "ruediger": "am_teich"
@@ -4179,9 +4194,15 @@
    "zu": "am_bank_13",
    "personen": {
     "swantje": "am_ordnerregal",
-    "milo": "am_heimsofa",
+    "milo": [
+     2.5,
+     16.5
+    ],
     "hannes": "hinter_dem_imbiss",
-    "gisela": "an_der_bank_imbiss",
+    "gisela": [
+     17.5,
+     25.5
+    ],
     "walter": [
      15.5,
      22.5
@@ -4301,7 +4322,10 @@
     ],
     "milo": "am_gartentor_13",
     "hannes": "am_schaukasten",
-    "hilde": "auf_der_wegbank",
+    "hilde": [
+     21.5,
+     18.5
+    ],
     "walter": "an_den_briefkaesten",
     "swantje": "auf_dem_gartenweg"
    }
@@ -4350,7 +4374,10 @@
      19.5,
      8.5
     ],
-    "hilde": "am_bank_13",
+    "hilde": [
+     21.5,
+     6.5
+    ],
     "walter": [
      26.5,
      7.5
@@ -4512,7 +4539,10 @@
    ],
    "titel": "Ein Wiedersehen",
    "personen": {
-    "ottilie": "am_bank_13",
+    "ottilie": [
+     21.5,
+     6.5
+    ],
     "ruediger": "am_teich",
     "gisela": [
      20.5,

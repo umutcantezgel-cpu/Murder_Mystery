@@ -55,7 +55,7 @@
  "personen": {
   "countess": [
    24.5,
-   10.5
+   9.5
   ],
   "singer": [
    22.5,
@@ -63,10 +63,13 @@
   ],
   "doctor": [
    25.5,
-   11.5
+   12.5
   ],
   "waiter": "bordkueche",
-  "secretary": "neben_der_schreibmaschine",
+  "secretary": [
+   22.5,
+   12.5
+  ],
   "conductor": "am_speisetisch",
   "student": [
    22.5,
@@ -1940,13 +1943,19 @@
      11.5
     ],
     "watchmaker": "im_uebergang",
-    "secretary": "neben_der_schreibmaschine",
+    "secretary": [
+     22.5,
+     12.5
+    ],
     "conductor": "im_gepaeckwagen",
     "student": [
      24.5,
      3.5
     ],
-    "doctor": "am_sofa",
+    "doctor": [
+     19.5,
+     12.5
+    ],
     "singer": "am_klavier",
     "waiter": "bordkueche"
    }

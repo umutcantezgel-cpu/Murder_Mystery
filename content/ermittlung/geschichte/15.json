@@ -182,9 +182,15 @@
   "noack": "vor_nummer_neun",
   "grabowski": "vor_nummer_sieben",
   "mandel": "hinter_der_kuchentheke",
-  "marlies": "am_kuchenfenster",
+  "marlies": [
+   28.5,
+   19.5
+  ],
   "enzo": "am_runden_tisch",
-  "konstantin": "am_ecktisch",
+  "konstantin": [
+   37.5,
+   19.5
+  ],
   "dombrowsky": "hinter_dem_postschalter",
   "rieke": "in_der_zelle"
  },
@@ -3933,7 +3939,10 @@
    ],
    "titel": "Zugestellt",
    "personen": {
-    "walter": "auf_der_postbank"
+    "walter": [
+     11.5,
+     6.5
+    ]
    }
   },
   {
@@ -3961,7 +3970,10 @@
    ],
    "titel": "Wieder auf der Straße",
    "personen": {
-    "konstantin": "am_ecktisch"
+    "konstantin": [
+     37.5,
+     19.5
+    ]
    }
   },
   {
@@ -4413,8 +4425,14 @@
    "titel": "Zwölf Tassen",
    "zu": "im_flur_fuenf",
    "personen": {
-    "zumbusch": "am_alten_sessel",
-    "rieke": "am_neuen_sessel",
+    "zumbusch": [
+     29.5,
+     4.5
+    ],
+    "rieke": [
+     31.5,
+     4.5
+    ],
     "mandel": [
      30.5,
      3.5
@@ -4439,7 +4457,10 @@
      28.5,
      5.5
     ],
-    "marlies": "bank_fuenf",
+    "marlies": [
+     21.5,
+     8.5
+    ],
     "enzo": [
      22.5,
      9.5

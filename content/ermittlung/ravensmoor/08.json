@@ -48,7 +48,10 @@
  "personen": {
   "witwe": "bei_edmund",
   "neffe": "treffpunkt_salon",
-  "koechin": "bei_koechin",
+  "koechin": [
+   21.5,
+   4.5
+  ],
   "zofe": "an_der_standuhr",
   "aerztin": "am_chemiekasten",
   "anwalt": "an_der_garderobe"

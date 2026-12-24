@@ -256,6 +256,7 @@ class Personenkarte extends StatelessWidget {
         neigung: const [-0.012, 0.009, 0.004, -0.007, 0.013][nummer % 5],
         padding: const EdgeInsets.fromLTRB(10, 8, 10, 10),
         onTap: onTap,
+        ruht: true,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [

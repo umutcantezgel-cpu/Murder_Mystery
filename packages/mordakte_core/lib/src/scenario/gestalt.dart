@@ -253,6 +253,14 @@ const gestaltHoehen = <String, double>{
   'bad_preistafel': 1.4,
   'bad_stoppuhr': 1.76,
   'bad_picknick': 0.7,
+  // Museum
+  'mus_hochzeitsbild': 1.86,
+  'mus_kordel': 0.54,
+  'mus_apfelbild': 0.92,
+  'mus_bilderregal': 1.45,
+  'mus_stehleiter': 1.47,
+  'mus_regeneimer': 0.4,
+  'mus_laubhaufen': 0.36,
   // Schule
   'schul_tisch': 0.64,
   'schul_tafel': 1.42,
@@ -275,6 +283,12 @@ const gestaltHoehen = <String, double>{
   'schul_fotowand': 1.62,
   'schul_uhr': 1.54,
   'schul_mensatisch': 0.58,
+  'rohr_station': 1.95,
+  'rohr_tafel': 1.95,
+  'rohr_buendel': 1.95,
+  'laternentisch': 1.1,
+  'mantelhaken': 1.72,
+  'regal_zwei_buecher': 1.7,
   'geraeuschtisch': 1.02,
   'frisierstuhl': 1.1,
 };
@@ -293,6 +307,13 @@ const _regeln = <_Regel>[
   (muster: 'notenschrank|schrank mit noten', gestalt: 'notenschrank', arten: {'cabinet', 'wardrobe', 'bookshelf'}),
   (muster: 'schließf[aä]ch', gestalt: 'schliessfaecher', arten: {'cabinet', 'wardrobe', 'bookshelf'}),
   (muster: 'skelett', gestalt: 'skelett', arten: {'statue'}),
+  // Haus am Hang im November
+  (muster: 'rohrpoststation', gestalt: 'rohr_station', arten: null),
+  (muster: 'weichentafel', gestalt: 'rohr_tafel', arten: null),
+  (muster: 'bündel messingrohre', gestalt: 'rohr_buendel', arten: null),
+  (muster: 'tisch mit laternen', gestalt: 'laternentisch', arten: {'table'}),
+  (muster: 'halbe[nr]? martinsmantel', gestalt: 'mantelhaken', arten: null),
+  (muster: 'regal mit zwei', gestalt: 'regal_zwei_buecher', arten: {'cabinet', 'bookshelf'}),
   // Hafen
   (muster: 'rettungsring(?!e)', gestalt: 'rettungsring', arten: null),
   (muster: 'steuerrad', gestalt: 'steuerrad', arten: null),
@@ -331,6 +352,14 @@ const _regeln = <_Regel>[
   (muster: 'preistafel', gestalt: 'bad_preistafel', arten: {'cabinet'}),
   (muster: 'korb mit broten', gestalt: 'bad_picknick', arten: {'crate'}),
   (muster: 'große stoppuhr', gestalt: 'bad_stoppuhr', arten: {'clock'}),
+  // Museum
+  (muster: 'hochzeitsbild', gestalt: 'mus_hochzeitsbild', arten: {'cabinet', 'statue'}),
+  (muster: 'kordel', gestalt: 'mus_kordel', arten: {'crate'}),
+  (muster: 'gerahmte äpfel', gestalt: 'mus_apfelbild', arten: {'cabinet', 'crate', 'statue'}),
+  (muster: 'regal mit bildern', gestalt: 'mus_bilderregal', arten: {'cabinet', 'bookshelf'}),
+  (muster: 'eimer (mit regenwasser|unter|nummer)', gestalt: 'mus_regeneimer', arten: {'crate'}),
+  (muster: 'laubhaufen', gestalt: 'mus_laubhaufen', arten: {'crate'}),
+  (muster: 'stehleiter', gestalt: 'mus_stehleiter', arten: {'cabinet', 'statue', 'crate'}),
   // Schule
   (muster: 'schultisch', gestalt: 'schul_tisch', arten: {'desk'}),
   (muster: '(^| )tafel, |^tafel [0-9]', gestalt: 'schul_tafel', arten: {'cabinet'}),

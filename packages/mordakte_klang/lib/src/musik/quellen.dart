@@ -2,7 +2,7 @@ import 'dart:math' as math;
 import 'dart:typed_data';
 
 import '../zufall.dart';
-import 'atmosphaeren.dart' show RingKurve, quelleAquarium, quelleBach, quelleBarkasse, quelleBleche, quelleBratpfanne, quelleBrummer, quelleDachrinne, quelleFahrstuhl, quelleFegen, quelleFoyer, quelleFritteuse, quelleGeige, quelleHaartrockner, quelleHaltestelle, quelleHoererpendelt, quelleHuestuhr, quelleKanal, quelleKasper, quelleKessel, quelleKinder, quelleEierkocher, quelleMueller, quelleSchwan, quelleKlapptafel, quelleLichtpult, quelleLoeffel, quelleMarktbrunnen, quelleMarktstand, quelleNaehmaschine, quellePumpen, quelleRadiokind, quelleRohrklopfen, quelleSchluesselbein, quelleTeich, quelleWalzerschritte, quelleVermittlung, quelleNotstrom, quelleSchlafradio, quelleRositippt, quelleWasserpilz;
+import 'atmosphaeren.dart' show RingKurve, quelleAquarium, quelleBach, quelleBarkasse, quelleBleche, quelleBratpfanne, quelleBrummer, quelleDachrinne, quelleFahrstuhl, quelleFegen, quelleFoyer, quelleFritteuse, quelleGeige, quelleHaartrockner, quelleHaltestelle, quelleHoererpendelt, quelleHuestuhr, quelleKanal, quelleKasper, quelleKessel, quelleKinder, quelleEierkocher, quelleGulasch, quelleKopierer, quelleKugelstoss, quelleMueller, quelleSchwan, quelleTischtennis, quelleWerkstatt, quelleKlapptafel, quelleLichtpult, quelleLoeffel, quelleMarktbrunnen, quelleMarktstand, quelleNaehmaschine, quellePumpen, quelleRadiokind, quelleRohrklopfen, quelleSchluesselbein, quelleTeich, quelleWalzerschritte, quelleVermittlung, quelleNotstrom, quelleSchlafradio, quelleRositippt, quelleWasserpilz;
 import 'grund.dart';
 import 'instrumente.dart';
 import 'pult.dart';
@@ -102,6 +102,11 @@ final Map<String, Bus Function()> klangQuellen = {
   'quelle_eierkocher': quelleEierkocher,
   'quelle_schwan': quelleSchwan,
   'quelle_herren': herrenSummen,
+  'quelle_tischtennis': quelleTischtennis,
+  'quelle_kugelstoss': quelleKugelstoss,
+  'quelle_kopierer': quelleKopierer,
+  'quelle_gulasch': quelleGulasch,
+  'quelle_werkstatt': quelleWerkstatt,
   'quelle_schnarchen': () => quelleSchnarchen(58, 1),
   'quelle_schlafatem': () => quelleSchnarchen(142, 0.25),
 };

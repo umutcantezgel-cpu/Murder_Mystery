@@ -7,6 +7,7 @@ import '../game/detektiv_look.dart';
 import '../game/game_view.dart';
 import '../game/szenen_erweiterung.dart' show SzenenUmgebung;
 import '../stil/mappe/material.dart' show PapierMaler;
+import '../stil/schonung.dart';
 import '../stil/stil.dart';
 import 'daten.dart';
 import 'dia_session.dart';
@@ -26,7 +27,7 @@ import 'dia_session.dart';
 ///   Fotoabzug am Rand (er hat keine Figur in der Szene).
 /// - Kein Text im Bild; [beschriftung] liest nur der Bildschirmleser.
 class DiashowAnsicht extends StatefulWidget {
-  const DiashowAnsicht({super.key, required this.daten, required this.nr, this.show, this.seiten = 3 / 2, this.abzug = true, this.detektiv, this.beschriftung, this.testUhr});
+  const DiashowAnsicht({super.key, required this.daten, required this.nr, this.show, this.seiten = 3 / 2, this.abzug = true, this.detektiv, this.beschriftung, this.testUhr, this.onBereit});
 
   /// Die Akte; ohne [show] eine mit Diashow ([PartyDaten.diashow] gesetzt).
   final PartyDaten daten;
@@ -52,13 +53,16 @@ class DiashowAnsicht extends StatefulWidget {
   /// Feste Uhr der Fahrt (Kontaktbogen, Tests).
   final double Function()? testUhr;
 
+  /// Der Ort des Bildes ist zu sehen (`true`) oder entsteht noch ([GameView.onBereit]).
+  final ValueChanged<bool>? onBereit;
+
   @override
   State<DiashowAnsicht> createState() => _DiashowAnsichtState();
 }
 
 class _DiashowAnsichtState extends State<DiashowAnsicht> with TickerProviderStateMixin {
   late final Diashow _show = widget.show ?? widget.daten.diashow!;
-  late final DiaSession _session = DiaSession(widget.daten, _show, nr: widget.nr, testUhr: widget.testUhr);
+  late final DiaSession _session = DiaSession(widget.daten, _show, nr: widget.nr, testUhr: widget.testUhr)..wartet = !_da;
 
   /// Blende zwischen zwei Bildern: 0 klar, 1 schwarz.
   late final AnimationController _blende = AnimationController(vsync: this);
@@ -70,6 +74,9 @@ class _DiashowAnsichtState extends State<DiashowAnsicht> with TickerProviderStat
   int _lauf = 0;
   bool _ruhig = false;
 
+  /// Im Browser entsteht der Ort erst nach und nach. Solange er nicht zu sehen ist, steht die Fahrt.
+  bool _da = !Schonung.an;
+
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
@@ -77,9 +84,20 @@ class _DiashowAnsichtState extends State<DiashowAnsicht> with TickerProviderStat
     _session.bewegungReduziert = _ruhig;
     if (_ruhig) {
       _fahrt.value = 0;
-    } else if (!_fahrt.isAnimating && _fahrt.value == 0 && widget.testUhr == null) {
-      unawaited(_fahrt.forward());
+    } else if (!_fahrt.isAnimating && _fahrt.value == 0) {
+      _fahre();
     }
+  }
+
+  void _fahre() {
+    if (_da && !_ruhig && widget.testUhr == null) unawaited(_fahrt.forward());
+  }
+
+  void _bereit(bool da) {
+    _da = da;
+    _session.wartet = !da;
+    da ? _fahre() : _fahrt.stop();
+    widget.onBereit?.call(da);
   }
 
   @override
@@ -104,7 +122,7 @@ class _DiashowAnsichtState extends State<DiashowAnsicht> with TickerProviderStat
       return;
     }
     _fahrt.value = 0;
-    if (widget.testUhr == null) unawaited(_fahrt.forward());
+    _fahre();
     await _blende.animateTo(0, duration: const Duration(milliseconds: 380), curve: Curves.easeOut).orCancel.catchError((Object _) {});
   }
 
@@ -145,7 +163,7 @@ class _DiashowAnsichtState extends State<DiashowAnsicht> with TickerProviderStat
         final t = widget.testUhr != null ? (widget.testUhr!() / DiaSession.fahrtSekunden).clamp(0.0, 1.0) : _fahrt.value;
         return Transform.scale(scale: _skala(dia.kamera, _ruhig ? 0 : t), child: kind);
       },
-      child: GameView(key: const ValueKey('dia-szene'), session: _session, steuerung: false, umgebung: SzenenUmgebung.nacht),
+      child: GameView(key: const ValueKey('dia-szene'), session: _session, steuerung: false, umgebung: SzenenUmgebung.nacht, onBereit: _bereit),
     );
     if (dia.stimmung == DiaStimmung.rueckblick) szene = ColorFiltered(colorFilter: _sepia, child: szene);
     final bild = ClipRect(

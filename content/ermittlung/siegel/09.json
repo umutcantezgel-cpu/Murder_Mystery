@@ -172,7 +172,7 @@
  "personen": {
   "nadia": [
    15.5,
-   20.5
+   19.5
   ],
   "dame": [
    16.5,
@@ -2040,7 +2040,10 @@
    "personen": {
     "clara": "besuch_innen",
     "hosni": "an_der_aufsicht",
-    "nadia": "an_der_besuchstuer",
+    "nadia": [
+     22.5,
+     12.5
+    ],
     "dame": null
    }
   },
@@ -2144,7 +2147,7 @@
    "personen": {
     "nadia": [
      15.5,
-     20.5
+     19.5
     ]
    }
   },

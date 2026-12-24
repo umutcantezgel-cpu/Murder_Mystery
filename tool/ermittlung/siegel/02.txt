@@ -17,7 +17,7 @@ Zehn vor zehn. Zwanzig Minuten hat es gedauert. Die Laternen schaukeln noch. Irg
 Dann hörst du Idris rufen, ruhig, wie man Kinder zum Essen ruft: „Zählen!“
 = Then you hear Idris call out, as calmly as if he were calling children in to supper: “Count!”
 
-@personen idris=im_magazin_mitte konrad=an_der_ersatzteilkiste clara=an_den_kartenroehren adelheid=an_der_hutschachtel nadia=am_amtstisch pip=an_den_scherben yusuf=am_funkgeraet harriet=an_der_schreibmaschine
+@personen idris=im_magazin_mitte konrad=an_der_ersatzteilkiste clara=an_den_kartenroehren adelheid=an_der_hutschachtel nadia=am_amtstisch pip=an_den_scherben yusuf=8.5/24.5 harriet=an_der_schreibmaschine
 
 // ---------------------------------------------------------------- Ziele
 
@@ -453,7 +453,7 @@ Keiner schreit. Idris nimmt den Schal vom Kopf. Clara hält sich beide Hände vo
 = Nobody screams. Idris takes the scarf from his head. Clara holds both hands to her mouth. From somewhere you hear Nadia counting, very softly, as if the number might still be right.
 Und dann, viel später, sagt Harriet, was alle sehen und keiner begreift: „Es ist ja leer. Die ganze Kammer. Da ist nichts.“
 = And then, much later, Harriet says what everyone can see and nobody understands: “But it's empty. The whole chamber. There's nothing here.”
-+personen morgenroth=bei_morgenroth idris=15.5/14.5 konrad=17.5/12.5 clara=14.5/12.5 adelheid=18.5/15.5 nadia=am_siegel pip=17.5/15.5 yusuf=am_funkgeraet harriet=14.5/15.5
++personen morgenroth=bei_morgenroth idris=15.5/14.5 konrad=17.5/12.5 clara=14.5/12.5 adelheid=18.5/15.5 nadia=am_siegel pip=17.5/15.5 yusuf=8.5/24.5 harriet=14.5/15.5
 
 // ---------------------------------------------------------------- Kammer
 

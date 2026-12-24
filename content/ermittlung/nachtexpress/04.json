@@ -33,9 +33,15 @@
   "Er lebt, hat Lindqvist gesagt. In Riga. Er wartet auf jemanden. Hinter der Tür von Abteil acht ist es sehr still. Dessert liegt davor und niest im Schlaf."
  ],
  "personen": {
-  "conductor": "am_speisetisch",
+  "conductor": [
+   25.5,
+   9.5
+  ],
   "waiter": "bordkueche",
-  "secretary": "neben_der_schreibmaschine",
+  "secretary": [
+   22.5,
+   12.5
+  ],
   "watchmaker": "am_wagenende",
   "student": [
    24.5,

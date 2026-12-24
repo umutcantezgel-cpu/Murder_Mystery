@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mordakte_core/mordakte_core.dart' show LookDef;
 import 'package:mordakte_netz/mordakte_netz.dart' show AbendFehler, GruppenPlatz, RaumCode;
@@ -19,6 +18,7 @@ import '../../geschichte/verhandlung.dart' show Verhandlung, Vorladung;
 import '../../l10n/lookup.dart';
 import '../../meta/meta_store.dart';
 import '../../netz/relay_einstellung.dart';
+import '../../party/kopieren.dart';
 import '../../stil/stil.dart';
 import '../bausteine.dart' show WahlZeile;
 import 'ablage.dart';
@@ -293,8 +293,7 @@ class _GemeinsamSeiteState extends State<GemeinsamSeite> with WachBleiben {
               icon: einladungTeilbar ? Icons.ios_share_rounded : Icons.copy_rounded,
               onPressed: () async {
                 if (einladungTeilbar) return unawaited(einladungTeilen(knopf, link ?? '', code, text: text));
-                await Clipboard.setData(ClipboardData(text: text));
-                if (knopf.mounted) ScaffoldMessenger.of(knopf).showSnackBar(SnackBar(content: Text(l.online_kopiert)));
+                await kopiereMitMeldung(knopf, text, l.online_kopiert);
               },
             ),
           ),

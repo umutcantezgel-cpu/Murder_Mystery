@@ -98,7 +98,10 @@
  "personen": {
   "marlies": "an_marlies_tisch",
   "fatma": "am_buecherregal",
-  "can": "an_der_wartebank",
+  "can": [
+   12.5,
+   6.5
+  ],
   "walter": "am_kuechentisch",
   "kubin": "am_hoftor",
   "milo": "unter_der_kastanie",

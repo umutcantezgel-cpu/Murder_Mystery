@@ -24,7 +24,7 @@ Noch neun Sekunden. Es ist genug Zeit. Es war, wenn man es genau nimmt, immer ge
 = Nine seconds left. It is time enough. Strictly speaking, it was always time enough.
 
 // ------------------------------------------------------------- Personen
-@personen marcy=hinter_dem_mikrofon hedda=am_regiepult milo=an_den_leitungen can=an_der_tonbandmaschine marlies=an_den_baendern schneider=hinter_stuhl_zwei fatma=hinter_stuhl_drei burgwart=hinter_stuhl_vier merle=hinter_stuhl_fuenf frank=hinter_stuhl_sechs swantje=hinter_stuhl_sieben enzo=an_der_hebelbank walter=studiotuer rosi=in_reihe_eins petersen=in_reihe_zwei_foyer brenner=am_kuchen_foyer kubin=an_der_foyeruhr nothnagel=im_gang yilmaz=hinten_links habicht=am_klavier_studio sommerfeld=3.5/8.5 wachsmuth=am_empfang_foyer wenk=ganz_hinten
+@personen marcy=hinter_dem_mikrofon hedda=3.5/4.5 milo=6.5/4.5 can=an_der_tonbandmaschine marlies=an_den_baendern schneider=5.5/10.5 fatma=7.5/10.5 burgwart=9.5/10.5 merle=11.5/10.5 frank=hinter_stuhl_sechs swantje=10.5/12.5 enzo=an_der_hebelbank walter=studiotuer rosi=23.5/19.5 petersen=16.5/19.5 brenner=am_kuchen_foyer kubin=an_der_foyeruhr nothnagel=im_gang yilmaz=hinten_links habicht=am_klavier_studio sommerfeld=3.5/8.5 wachsmuth=am_empfang_foyer wenk=21.5/21.5
 @neu nachtradio coat=#2a2540 hair=#6b4a3a hat=none build=slim outfit=dress gender=w
 # Marcys Stimme vom Band
 = Marcy’s voice on tape
@@ -464,7 +464,7 @@ Sie hört auf. Im selben Augenblick leuchtet an der Vermittlung ein Lämpchen, d
 = She stops. At that very moment a little lamp lights up on the switchboard, the one with the small black bird.
 milo: Leitung Wren! Da ist einer dran. Er sagt aber nicht, wer er ist. Er hat ein Taschentuch vor dem Hörer. Glaub ich. Oder einen Vorhang.
 = Line Wren! There’s somebody on it. But he won’t say who he is. He’s got a handkerchief over the receiver. I think. Or a curtain.
-+personen milo=an_den_leitungen
++personen milo=6.5/4.5
 @ziel z_wren11 wenn=ereignis:luecke2 fertig=ereignis:voll2
 # Auf Leitung Wren ruft jemand an und will nicht sagen, wer er ist.
 = Somebody is calling on line Wren and won’t say who he is.
@@ -861,7 +861,7 @@ gast11: Das macht nichts. Das bin ich ja schon.
 = That doesn’t matter. I already am.
 Sie geht telefonieren. Niemand hat das Foyer verlassen. Frank wartet noch einen Augenblick, dann macht er die Tür zu.
 = She goes to make her call. Nobody has left the foyer. Frank waits a moment longer, then he closes the door.
-+personen fatma=hinter_stuhl_drei merle=hinter_stuhl_fuenf wenk=an_den_buegeln frank=hinter_stuhl_sechs
++personen fatma=7.5/10.5 merle=11.5/10.5 wenk=an_den_buegeln frank=hinter_stuhl_sechs
 
 @fakt a11_sechs aussage bleibt
 # Sechs Blätter sind jetzt Post
@@ -1785,7 +1785,7 @@ Es ist lange still. In der Regie liegt ein roter Draht auf dem Boden und tut nic
 = There is a long silence. On the control room floor lies a red wire, doing nothing.
 marcy: Dann haben Sie umgeblättert.
 = Then you turned the page.
-+personen milo=an_den_leitungen fatma=hinter_stuhl_drei petersen=in_reihe_zwei_foyer kubin=an_der_foyeruhr schneider=hinter_stuhl_zwei
++personen milo=6.5/4.5 fatma=7.5/10.5 petersen=16.5/19.5 kubin=an_der_foyeruhr schneider=5.5/10.5
 
 @ziel z_anruf11 wenn=ereignis:dran11 fertig=raetsel:r_anruf11
 # Sie ist dran. Frag, und dann halt es aus.
@@ -2472,7 +2472,7 @@ marcy: Doch. Ich mag Kakao.
 = Yes. I do like cocoa.
 hedda: Drei Minuten.
 = Three minutes.
-+personen marcy=4.5/9.5 hedda=am_tischende fatma=hinter_stuhl_drei schneider=hinter_stuhl_zwei burgwart=hinter_stuhl_vier merle=hinter_stuhl_fuenf frank=hinter_stuhl_sechs swantje=hinter_stuhl_sieben enzo=hinter_stuhl_acht milo=2.5/10.5
++personen marcy=4.5/9.5 hedda=3.5/11.5 fatma=7.5/10.5 schneider=5.5/10.5 burgwart=9.5/10.5 merle=11.5/10.5 frank=12.5/12.5 swantje=10.5/12.5 enzo=8.5/12.5 milo=2.5/10.5
 
 @ziel z_stuhl11 wenn=ereignis:kakao11 fertig=ereignis:zehnter11
 # Am langen Tisch fehlt ein Platz. Herr Petersen hat eine Idee.

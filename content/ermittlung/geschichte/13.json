@@ -48,10 +48,22 @@
  "personen": {
   "marlies": "an_marlies_tisch",
   "walter": "vor_der_tafel",
-  "fatma": "am_sofa",
-  "petersen": "am_fenster_petersen",
-  "sommerfeld": "am_klavier",
-  "yilmaz": "an_yilmaz_tisch",
+  "fatma": [
+   11.5,
+   7.5
+  ],
+  "petersen": [
+   1.5,
+   2.5
+  ],
+  "sommerfeld": [
+   3.5,
+   15.5
+  ],
+  "yilmaz": [
+   34.5,
+   3.5
+  ],
   "kubin": "am_heizkessel"
  },
  "fakten": [
@@ -3711,12 +3723,27 @@
    "zu": "vor_der_tafel",
    "personen": {
     "walter": "am_christbaum",
-    "petersen": "am_kopfende",
-    "sommerfeld": "am_anderen_ende",
+    "petersen": [
+     17.5,
+     3.5
+    ],
+    "sommerfeld": [
+     13.5,
+     3.5
+    ],
     "kubin": "am_kachelofen",
-    "yilmaz": "hinter_der_tafel",
-    "milo": "am_radio",
-    "brenner": "an_deinem_tisch"
+    "yilmaz": [
+     13.5,
+     5.5
+    ],
+    "milo": [
+     15.5,
+     3.5
+    ],
+    "brenner": [
+     15.5,
+     5.5
+    ]
    }
   },
   {
@@ -3770,12 +3797,27 @@
    "zu": "vor_der_tafel",
    "personen": {
     "marlies": "am_kopfende",
-    "fatma": "am_sofa",
-    "petersen": "am_fenster_petersen",
-    "sommerfeld": "am_klavier",
+    "fatma": [
+     11.5,
+     7.5
+    ],
+    "petersen": [
+     1.5,
+     2.5
+    ],
+    "sommerfeld": [
+     3.5,
+     15.5
+    ],
     "kubin": "am_heizkessel",
-    "yilmaz": "an_yilmaz_tisch",
-    "milo": "am_milo_tisch",
+    "yilmaz": [
+     34.5,
+     3.5
+    ],
+    "milo": [
+     15.5,
+     16.5
+    ],
     "brenner": "milo_mitte",
     "walter": "am_telefon"
    }
@@ -3849,8 +3891,14 @@
    "zu": "an_der_bueste",
    "personen": {
     "milo": "am_notenschrank",
-    "sommerfeld": "am_klavier",
-    "petersen": "petersen_mitte",
+    "sommerfeld": [
+     3.5,
+     15.5
+    ],
+    "petersen": [
+     4.5,
+     4.5
+    ],
     "marlies": "matte_detektei",
     "kubin": "am_heizkessel",
     "yilmaz": "yilmaz_mitte",

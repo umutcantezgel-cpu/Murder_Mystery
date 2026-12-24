@@ -35,6 +35,24 @@ Möbels oder der Tür als Schlüssel:
 - Ein ganzes Zimmer vorher und nachher:
   `AKTE=<id> ORT=x,y flutter test tool/bild/dinge_bogen_test.dart`.
 
+## Sitzen (`lib/game/scene/sitze.dart`)
+
+Wer auf der Kachel eines Stuhls, Sessels, Sofas, Hockers oder einer Bank steht,
+sitzt darauf. Mehr ist nicht zu tun: Der Renderer fragt `StaticScene.sitzplatz`
+und malt die Figur mit `sitz:` (Höhe der Fläche). Der Körper schaut, wohin das
+Möbel schaut, nur der Kopf dreht sich zu dem, der näher kommt. Steht die Lehne
+zum Betrachter, liegt sie im Bild vor der Figur.
+
+- Ein neues Sitzmöbel braucht seine Höhe in `Sitzplatz._arten` oder
+  `_gestalten`, eines mit Lehne auch deren Lage in `_lehnen`.
+- Klappstühle in einem Raum mit Rednerpult oder dem Hochzeitsbild schauen alle dorthin.
+- Hocker haben keine Lehne und drehen sich zu dem, was daneben steht: Klavier, Theke, Pult.
+- Auf einer Kachel Theatersitze sitzt man links (`versatz`), alle Reihen schauen zur Bühne.
+- `test/game/sitzen_test.dart` prüft in jedem Kapitel, dass jeder Platz nur einmal besetzt ist und
+  daneben eine Kachel frei bleibt.
+- Bilder: `flutter test --no-pub tool/bild/sitzen_bogen_test.dart`, und wie die Leute in einem Kapitel sitzen:
+  `ORT=museum_herbst KAPITEL=geschichte/22 EREIGNIS=<id> UM=38/5 flutter test --no-pub tool/bild/ort_bogen_test.dart`.
+
 ## Belauschen und Folgen (`Schleichen`)
 
 Jemand redet, und der Detektiv hört heimlich zu. Oder jemand geht fort, und er

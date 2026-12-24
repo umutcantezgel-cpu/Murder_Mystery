@@ -39,7 +39,7 @@ Future<void> _ruhe(WidgetTester t, [int n = 14]) async {
 
 List<Map<String, Object?>> _szenen() {
   final datei = _umgebung['DATEI'];
-  if (datei == null) return const [reiheSzene, faedenSzene, stempelSzene, zahlenschlossSzene, scheibeSzene, sterneSzene, magnetSzene];
+  if (datei == null) return const [reiheSzene, faedenSzene, stempelSzene, zahlenschlossSzene, scheibeSzene, sterneSzene, magnetSzene, blickeSzene, randSzene, geboteSzene];
   final r = (jsonDecode(File(datei).readAsStringSync()) as Map)['raetsel'];
   return [
     for (final e in (r is Map ? r.values : r as List).cast<Map<String, Object?>>())
@@ -50,7 +50,7 @@ List<Map<String, Object?>> _szenen() {
 /// Eine Person aus der Karte des Kapitels, `du` ist die Detektei selbst.
 ({String name, String rolle, LookDef look})? _wer(Object? person) {
   if (person == null) return null;
-  final akte = (jsonDecode(File(_umgebung['DATEI']!).readAsStringSync()) as Map)['akte'];
+  final akte = _umgebung['DATEI'] == null ? 'museum_herbst' : (jsonDecode(File(_umgebung['DATEI']!).readAsStringSync()) as Map)['akte'];
   final j = jsonDecode(File('content/ermittlung/orte/$akte/figuren.json').readAsStringSync()) as Map;
   if (person == 'du') return (name: 'Du', rolle: '', look: LookDef.fromJson(renderLook((j['detektiv'] as Map).cast())));
   final f = (j['figuren'] as List).cast<Map<String, Object?>>().where((f) => f['id'] == person).firstOrNull;
@@ -86,6 +86,17 @@ void main() {
       ));
       await _ruhe(t);
       await _bild(t, '${id}_1');
+      if (s['handgriff'] == 'stille') {
+        // Eine halbe Weile je Bild, bis er ganz nah ist, und zwei vom Ende.
+        final n = (s['momente']! as List).length, weile = ((s['weile'] as num?) ?? 5.5) * 25;
+        for (var i = 0; i < n; i++) {
+          await _ruhe(t, (weile * (i == 0 ? 0.4 : 1)).round());
+          await _bild(t, '${id}_${i + 2}');
+        }
+        await _ruhe(t, 100);
+        await _bild(t, '${id}_${n + 2}');
+        return;
+      }
       if (s['handgriff'] == 'befragen') {
         // Den Knopf halten: das Schweigen auf halbem Weg.
         if (find.byKey(const Key('befragen-halten')).evaluate().isNotEmpty) {
@@ -164,6 +175,35 @@ void main() {
           await _ruhe(t, 20);
         }
         await _bild(t, '${id}_4');
+      }
+      if (s['handgriff'] == 'gebote') {
+        for (final (n, bild) in const [(0, '2'), (1, '3'), (2, '4'), (1, '5'), (2, '6')]) {
+          for (var k = 0; k < n && find.byKey(const Key('handgriff-tipp')).evaluate().isNotEmpty; k++) {
+            await _ruhe(t, 40);
+            await t.tap(find.byKey(const Key('handgriff-tipp')), warnIfMissed: false);
+          }
+          await _ruhe(t, n == 0 ? 18 : 12);
+          await _bild(t, '${id}_$bild');
+        }
+      }
+      if (s['handgriff'] == 'blicke') {
+        final feld = find.byKey(const Key('hochzeitsbild')), rand = s['rand'] == true;
+        if (rand) {
+          final z = await t.startGesture(t.getCenter(feld));
+          await z.moveBy(Offset(0, t.getSize(feld).height * 0.17));
+          await _ruhe(t, 6);
+          await _bild(t, '${id}_2');
+          await z.up();
+        }
+        for (final (n, bild) in rand ? const [(1, '3'), (1, '4')] : const [(1, '2'), (4, '3'), (9, '4'), (1, '5'), (1, '6')]) {
+          for (var k = 0; k < n && find.byKey(const Key('handgriff-tipp')).evaluate().isNotEmpty; k++) {
+            if (!rand && find.byWidgetPredicate((w) => w is Text && (w.data ?? '').startsWith('9 ')).evaluate().isNotEmpty && n == 9) break;
+            await t.tap(find.byKey(const Key('handgriff-tipp')), warnIfMissed: false);
+            await _ruhe(t, 12);
+          }
+          await _ruhe(t, rand ? 66 : 20);
+          await _bild(t, '${id}_$bild');
+        }
       }
       if (s['handgriff'] == 'tischordnung') {
         for (final (n, bild) in const [(4, 2), (12, 3)]) {

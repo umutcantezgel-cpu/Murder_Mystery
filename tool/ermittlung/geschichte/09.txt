@@ -47,7 +47,7 @@ Hinter euch wird das Haus am Hang kleiner. Auf der Terrasse steht jemand in eine
 * Besitzt zwei Telefone
 = Owns two telephones
 
-@personen marlies=eingang_mitte wachsmuth=hinter_der_pforte brenner=am_dienstplan habicht=am_klavier nothnagel=am_fernrohr wenk=an_den_karten
+@personen marlies=eingang_mitte wachsmuth=20.5/13.5 brenner=am_dienstplan habicht=20.5/4.5 nothnagel=am_fernrohr wenk=an_den_karten
 
 // ------------------------------------------------------------- Ziele
 @ziel z_eintrag9 fertig=ereignis:eintrag9
@@ -1476,7 +1476,7 @@ hedda: Das glaube ich nicht.
 = I don’t think so.
 Frau Brenner schreibt etwas in den Bericht. Unter „Schnee“ steht jetzt: „Alle da.“
 = Mrs. Brenner writes something in the report. Below “Snow” it now says: “All present.”
-+personen hedda=am_sessel marlies=an_der_schreibmaschine
++personen hedda=am_sessel marlies=6.5/5.5
 
 // ============================================================= Donnerstag
 @ziel z_reden9 wenn=ereignis:mitternacht9 fertig=thema:hedda_buecher9,thema:hedda_mittwoch9,f_abschied9
@@ -2068,7 +2068,7 @@ Herr Wenk trägt die Büchse hinunter wie ein rohes Ei. Ihr hört, wie sie hinau
 = Mr. Wenk carries the canister down as if it were a raw egg. You hear it going up, eleven hundred metres, until there is nothing left to hear. Hedda goes on listening for a while longer.
 hedda: Angekommen. Und jetzt die andere. Die wartet schon länger.
 = It has arrived. And now for the other one. She has been waiting longer.
-+personen hedda=vor_der_pforte marlies=am_gaestebuch wachsmuth=hinter_der_pforte brenner=eingang_mitte wenk=an_der_rohrpost habicht=am_besuchersofa nothnagel=am_christbaum
++personen hedda=vor_der_pforte marlies=am_gaestebuch wachsmuth=20.5/13.5 brenner=eingang_mitte wenk=an_der_rohrpost habicht=19.5/17.5 nothnagel=am_christbaum
 
 // ============================================================= Der Anruf
 @ziel z_anruf9 wenn=ereignis:abschied9 fertig=ereignis:rosi9
@@ -2181,7 +2181,7 @@ hedda: Und die da? Ohne sie findet da oben niemand etwas wieder. Mit ihnen auch 
 = “Those are yours. You take them yourself.”
 Hedda denkt nach. Dann ruft sie auf den Flur: „Herr Wenk! Ist im Wäschewagen noch Platz?“ Das Quietschen kommt so schnell, als hätte es schon hinter der Tür gestanden.
 = Hedda thinks about it. Then she calls out into the corridor: “Mr. Wenk! Is there any room left in the laundry cart?” The squeak comes so quickly that it might have been waiting outside the door.
-+personen hedda=am_gaestebuch marlies=eingang_mitte wachsmuth=vor_der_pforte habicht=am_besuchersofa nothnagel=am_christbaum wenk=an_den_briefkaesten brenner=vor_der_pforte
++personen hedda=am_gaestebuch marlies=eingang_mitte wachsmuth=vor_der_pforte habicht=19.5/17.5 nothnagel=am_christbaum wenk=an_den_briefkaesten brenner=vor_der_pforte
 
 // ============================================================= Hinaus
 @ziel z_hinaus9 wenn=wahl:mantel9e=ich9b|wahl:mantel9e=hedda9b fertig=ereignis:hinaus9
@@ -2352,7 +2352,7 @@ marlies: Seit acht Stunden. Und noch sechzehn.
 = For eight hours now. And sixteen to go.
 hedda: Dann bin ich ja da.
 = Then I am here.
-+personen hedda=bank_aussicht marlies=an_der_bank wenk=terrasse_mitte wachsmuth=vor_dem_haus
++personen hedda=36.5/13.5 marlies=an_der_bank wenk=terrasse_mitte wachsmuth=vor_dem_haus
 
 @fakt a9_muenzen ding bleibt
 # Zwei Cent, echte

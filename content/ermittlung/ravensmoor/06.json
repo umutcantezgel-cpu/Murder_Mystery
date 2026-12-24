@@ -51,7 +51,10 @@
   "zofe": "bei_zofe",
   "witwe": "bei_witwe",
   "neffe": "am_kartentisch",
-  "anwalt": "am_lesesessel",
+  "anwalt": [
+   1.5,
+   5.5
+  ],
   "aerztin": "bei_aerztin",
   "koechin": "bei_koechin",
   "butler": "an_der_anrichte",
@@ -2643,7 +2646,10 @@
     "zofe": null,
     "neffe": "am_kartentisch",
     "aerztin": "bei_aerztin",
-    "anwalt": "am_lesesessel",
+    "anwalt": [
+     1.5,
+     5.5
+    ],
     "koechin": "am_speiseschrank",
     "gaertner": "an_der_geraetekiste",
     "butler": null
@@ -2678,7 +2684,10 @@
     "koechin": "an_der_garderobe",
     "gaertner": "vor_dem_portal",
     "aerztin": "bei_aerztin",
-    "anwalt": "am_lesesessel"
+    "anwalt": [
+     1.5,
+     5.5
+    ]
    }
   },
   {

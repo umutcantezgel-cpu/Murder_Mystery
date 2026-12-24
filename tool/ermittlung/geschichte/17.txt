@@ -37,7 +37,7 @@ Zu Hause stellst du die Schuhe vor die Tür. Man sieht genau, wo du gewesen bist
 * Fährt sonst nur Menschen
 = Normally only drives people
 
-@personen walter=an_den_briefkaesten milo=am_vereinstor swantje=am_schaukasten hannes=hinter_dem_imbiss gisela=auf_der_rosenbank hilde=auf_der_wegbank tarek=an_den_bienenkaesten ruediger=am_teich
+@personen walter=an_den_briefkaesten milo=am_vereinstor swantje=am_schaukasten hannes=hinter_dem_imbiss gisela=4.5/26.5 hilde=21.5/18.5 tarek=an_den_bienenkaesten ruediger=am_teich
 
 // ------------------------------------------------------------- Kleinkram
 @ding altes_auto
@@ -882,7 +882,7 @@ Es wird sehr still. Du siehst heimlich auf die Uhr. Es sind keine elf Minuten, a
 = It goes very quiet. You glance at your watch. It isn’t eleven minutes, but you can tell they have had practice.
 Um acht gähnen alle. Um neun ist das Licht aus. So früh ist in diesem Verein noch nie jemand schlafen gegangen.
 = At eight everybody yawns. At nine the lights are out. Nobody in this society has ever gone to bed that early.
-+personen milo=am_heimsofa swantje=am_schreibtisch_swantje hannes=am_lehmofen gisela=auf_der_rosenbank hilde=am_korbstuhl tarek=an_den_bienenkaesten walter=im_heckengarten ruediger=am_teich
++personen milo=2.5/16.5 swantje=am_schreibtisch_swantje hannes=am_lehmofen gisela=4.5/26.5 hilde=13.5/34.5 tarek=an_den_bienenkaesten walter=im_heckengarten ruediger=am_teich
 
 // ============================================================= Zweiter Akt: Fünf Spaten im Mondlicht
 @ziel z_bank17 wenn=ereignis:abend17 fertig=ereignis:nacht17
@@ -1380,7 +1380,7 @@ Durch das weiße Gras läuft eine Spur. Vier kleine Abdrücke und in der Mitte e
 = A track runs through the white grass. Four small prints with a line down the middle, as if somebody had been dragging something heavy behind them. It leads out through the gate.
 Vom Vereinsheim ruft Swantje. „Dreizehn! Telefon! Es ist Jutta! Sie hat fünf Minuten!“
 = Swantje is calling from the clubhouse. “Thirteen! Telephone! It’s Jutta! She’s got five minutes!”
-+personen swantje=am_ordnerregal milo=am_heimsofa hannes=hinter_dem_imbiss gisela=an_der_bank_imbiss walter=15.5/22.5 hilde=18.5/25.5 tarek=bei_kasimir ruediger=am_teich
++personen swantje=am_ordnerregal milo=2.5/16.5 hannes=hinter_dem_imbiss gisela=17.5/25.5 walter=15.5/22.5 hilde=18.5/25.5 tarek=bei_kasimir ruediger=am_teich
 
 @ziel z_jutta17 wenn=ereignis:morgen17 fertig=f_pacht17
 # Jutta ist am Telefon, aus dem Gefängnis. Beeil dich.
@@ -1791,7 +1791,7 @@ ruediger: Du bist dick geworden.
 = You’ve got fat.
 tarek: Wartet mal. Von der Pumpe zum Tor, dreißig Meter. Der ist noch im Rennen!
 = Hang on. From the pump to the gate, thirty metres. He’s still in the race!
-+personen ruediger=7.5/23.5 gisela=6.5/22.5 tarek=7.5/22.5 milo=am_gartentor_13 hannes=am_schaukasten hilde=auf_der_wegbank walter=an_den_briefkaesten swantje=auf_dem_gartenweg
++personen ruediger=7.5/23.5 gisela=6.5/22.5 tarek=7.5/22.5 milo=am_gartentor_13 hannes=am_schaukasten hilde=21.5/18.5 walter=an_den_briefkaesten swantje=auf_dem_gartenweg
 
 @ziel z_locken17 wenn=ereignis:gefunden17 fertig=raetsel:r_locken17
 # Rüdiger trägt ihn zurück zur Pumpe. Bring Albert ins Ziel.
@@ -1836,7 +1836,7 @@ milo: Und seine Zeit?
 = And what’s his time?
 swantje: Zwölf Jahre, neun Monate und elf Minuten. Die elf Minuten ziehe ich ab.
 = Twelve years, nine months and eleven minutes. I’m taking off the eleven minutes.
-+personen ruediger=22.5/8.5 gisela=20.5/8.5 tarek=23.5/7.5 milo=23.5/6.5 hannes=19.5/8.5 hilde=am_bank_13 walter=26.5/7.5 swantje=am_beet_13
++personen ruediger=22.5/8.5 gisela=20.5/8.5 tarek=23.5/7.5 milo=23.5/6.5 hannes=19.5/8.5 hilde=21.5/6.5 walter=26.5/7.5 swantje=am_beet_13
 
 // ------------------------------------------------------------- Der Anruf
 @ziel z_anruf17 wenn=ereignis:ziel17 fertig=ereignis:anruf_o17
@@ -1971,7 +1971,7 @@ ottilie: Er war nie weg, Rüdiger. Ihr habt nur nicht hingesehen.
 = He was never gone, Rüdiger. You lot just didn’t look.
 Sie bückt sich, Rücken hin oder her, und tippt Albert auf den Panzer, zweimal. Er zieht den Kopf nicht ein.
 = She bends down, back or no back, and taps Albert on the shell, twice. He doesn’t pull his head in.
-+personen ottilie=am_bank_13 ruediger=am_teich gisela=20.5/8.5 hilde=19.5/6.5 walter=24.5/6.5 hannes=23.5/6.5 tarek=26.5/6.5 milo=am_gartentor_13 swantje=am_beet_13 taxi=an_den_briefkaesten
++personen ottilie=21.5/6.5 ruediger=am_teich gisela=20.5/8.5 hilde=19.5/6.5 walter=24.5/6.5 hannes=23.5/6.5 tarek=26.5/6.5 milo=am_gartentor_13 swantje=am_beet_13 taxi=an_den_briefkaesten
 
 @ziel z_konrad17 wenn=ereignis:albert_o17 fertig=f_konrad17
 # Ottilie sitzt auf deinem Bänkchen. Frag sie, was zwölf Jahre lang keiner gefragt hat.

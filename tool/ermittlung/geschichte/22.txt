@@ -1,0 +1,2354 @@
+// Zweites Buch, zehnter Monat. Ein Loch im Dach, eine Versteigerung und ein Bild, auf dem neun Leute über etwas lachen, das nicht mehr darauf ist.
+@kapitel minuten=125 start=am_eingang zeit=tag akte=museum_herbst ende=ereignis:schluss22
+# Das Bild ohne Rand
+= The Picture without an Edge
+* Neun Leute lachen seit dreiundvierzig Jahren. Keiner weiß mehr, worüber.
+= Nine people have been laughing for forty-three years. Nobody remembers what about.
+
+@vorspann
+Im Oktober lassen alle etwas fallen. Die Bäume ihr Laub, Walter die halbe Zeitung und das Stadtmuseum einen Teil von seinem Dach.
+= In October everybody lets go of something. The trees their leaves, Walter half the newspaper, and the city museum part of its roof.
+Um zwei klingelt in der Detektei das Telefon. „Guten Tag, zum Ersten“, sagt eine Stimme. Dann kommt lange nichts. Dann, sehr leise: „Dürfte ich Sie etwas fragen? Zum Zweiten?“
+= At two o’clock the telephone rings at the agency. “Good afternoon, going once,” says a voice. Then there is nothing for a long time. Then, very quietly: “Might I ask you something? Going twice?”
+Es ist Konstantin Zumbusch, der Auktionator. Im März hat er gelernt, dass man vorher fragt. Seitdem fragt er. Es fehlt ihm nur noch die Übung.
+= It is Konstantin Zumbusch, the auctioneer. In March he learned that you are supposed to ask first. He has been asking ever since. He just needs more practice.
+„Ich versteigere heute Abend um acht ein Bild“, sagt er. „Ich fürchte, es ist nicht ganz da.“
+= “I am auctioning a picture at eight tonight,” he says. “I’m afraid it isn’t all there.”
+
+@abspann
+Die neuen Ziegel kommen am Dienstag. Bis dahin grüßt Herr Nachtweih auch die Eimer, jeden einzeln und mit Namen.
+= The new tiles are coming on Tuesday. Until then Mr. Nachtweih says good evening to the buckets as well, one at a time and by name.
+Im Protokoll der Versteigerung steht zum ersten Mal der ganze Titel. Unter Bemerkungen hat jemand eingetragen: „Gelacht wurde bis halb elf.“
+= The record of the auction gives the whole title for the first time. Under remarks somebody has entered: “Laughter continued until half past ten.”
+An deinem Schlüsselbund hängt jetzt eine kleine Schraube aus Messing. Sie hat dreiundvierzig Jahre lang einen halben Satz festgehalten. Der ganze Satz braucht eine längere.
+= There is a small brass screw on your key ring now. For forty-three years it held up half a sentence. The whole sentence needs a longer one.
+
+// ------------------------------------------------------------- Personen
+@neu ansgar coat=#6b7076 skin=#e6bb96 hair=#c9c4ba hat=none build=broad outfit=suit gender=m
+# Ansgar Haferkamp
+= Ansgar Haferkamp
+* Trägt die Bilder. Redet. Noch nicht lange
+= Carries the pictures. Talks. Hasn’t been doing it for long
+@personen konstantin=am_hammerpult kamp=rechts_vom_bild renate=35.5/5.5 gisbert=36.5/5.5 edda=35.5/7.5 siebenhaar=41.5/7.5 zobel=ganz_hinten blank=34.5/11.5 nachtweih=an_den_eimern milo=an_der_stehleiter cosima=- fatma=-
+
+// ------------------------------------------------------------- Kleinkram
+@ding eimer_halle_2
+„Plitsch“, sagt der Eimer. Am Henkel hängt ein Schild: „Leihgabe, bitte nicht berühren.“ Herr Nachtweih beschriftet alles, was länger als einen Tag im Haus ist.
+= “Plip,” says the bucket. There is a label on the handle: “On loan, please do not touch.” Mr. Nachtweih labels anything that stays in the building for more than a day.
+@ding garderobe
+Elf Mäntel und ein Regenschirm. Der Regenschirm steht seit dem Frühjahr hier. Er hat inzwischen einen Haken mit seinem Namen.
+= Eleven coats and an umbrella. The umbrella has been here since spring. By now it has a hook with its own name on it.
+@ding halle_bank
+Auf dem Schildchen steht: „Bank für müde Füße. Gestiftet von müden Füßen.“
+= The little plate says: “Bench for tired feet. Donated by tired feet.”
+@ding uhr_5
+Vierzig Uhren, und alle gehen. Es ist kein Ticken, es ist eher ein Teppich. Herr Nachtweih sagt: „Man hört ihn erst, wenn ein Faden fehlt.“
+= Forty clocks, and all of them going. It isn’t so much ticking as a carpet. Mr. Nachtweih says: “You only hear it when there is a thread missing.”
+@ding kissen_stopfpilz
+Der Stopfpilz liegt auf Samt. Daneben steht: „Wofür? Vorschläge bitte in den Kasten.“ Im Kasten liegen vierundsechzig Vorschläge und ein Socken.
+= The darning mushroom lies on velvet. Next to it, it says: “What is it for? Suggestions in the box, please.” In the box there are sixty-four suggestions and one sock.
+@ding schnittchen
+Käse, Gurke, Käse. Auf einem Kärtchen steht: „Bitte erst nach dem dritten Schlag.“ In der Mitte fehlt eins. Dort hat jemand nur zwei Schläge abgewartet.
+= Cheese, cucumber, cheese. A card says: “Please wait for the third blow of the hammer.” One is missing in the middle. Somebody only waited for two.
+@ding eimer_vier_1
+Der Eimer steht unter dem Loch. Eigentlich ist das der beste Platz im Saal. Man sieht von hier das Bild und den Himmel.
+= The bucket is standing under the hole. Actually it’s the best place in the room. From here you can see the picture and the sky.
+@ding direktionsakten
+Drei Ordner: „Unterschrieben“, „Auch unterschrieben“ und „Vermutlich unterschrieben“.
+= Three files: “Signed”, “Also signed” and “Presumably signed”.
+@ding direktionsfarn
+Auf einem der unteren Blätter steht in blauer Tinte: „Genehmigt. Blank.“ Der Farn wächst seitdem ohne jedes Bedenken.
+= On one of the lower fronds it says in blue ink: “Approved. Blank.” Since then the fern has been growing without the slightest hesitation.
+@ding auktionswagen
+„Stemmler trägt alles“, steht auf dem Wagen der Spedition. In den Staub darunter hat jemand mit dem Finger ein Gesicht gemalt. Es hat keinen Mund.
+= “Stemmler carries everything,” it says on the removal firm’s van. Somebody has drawn a face with a finger in the dust below. It has no mouth.
+@ding laubhaufen
+Der Haufen atmet. Ein Schild steckt darin: „Igel. Bitte bis März nicht wecken.“ Die Handschrift kennst du von den Eimern.
+= The pile is breathing. There is a sign stuck in it: “Hedgehog. Please do not wake until March.” You know the handwriting from the buckets.
+@ding kochplatte
+Der Kessel ist noch warm. Herr Nachtweih trinkt seinen Tagtee genau wie seinen Nachttee. Er macht dabei nur die Augen zu.
+= The kettle is still warm. Mr. Nachtweih takes his daytime tea exactly the way he takes his night-time tea. He just closes his eyes for it.
+
+// ============================================================= Erster Akt: Drei Uhr nachmittags
+@ziel z_nacht22 fertig=f_lage22
+# Herr Nachtweih steht zwischen drei Eimern und winkt mit einem Lappen.
+= Mr. Nachtweih is standing between three buckets, waving a cloth.
+? Du bist in der Eingangshalle. Er steht gleich links bei den Eimern.
+= You are in the entrance hall. He is just to the left, by the buckets.
+@gespraech nachtweih wenn=!ereignis:uhr22
+Herr Nachtweih trägt eine Sonnenbrille. Die Sonne scheint gar nicht. Es ist nur Tag, und das ist er nicht gewohnt.
+= Mr. Nachtweih is wearing sunglasses. The sun isn’t even out. It is only daytime, and he isn’t used to that.
+nachtweih: Guten Abend, Besuch. Ach nein. Guten … Wie sagt man um diese Zeit?
+= Good evening, visitor. Oh no. Good … What do people say at this hour?
+ich: Guten Tag.
+= Good afternoon.
+nachtweih: Guten Tag. Richtig. Das übe ich noch.
+= Good afternoon. That’s it. I’m still practising.
++thema tag22 gibt=f_lage22
+# Warum sind Sie am Tag hier?
+= Why are you here in the daytime?
+nachtweih: Wegen dem Dach. Die Eimer brauchen jemanden, den sie kennen. Da habe ich getauscht. Ich komme nur mit dem Licht nicht zurecht. Man sieht alles auf einmal!
+= Because of the roof. The buckets need somebody they know. So I swapped shifts. I just can’t get on with the light. You see everything at once!
+nachtweih: Nachts nehme ich die Taschenlampe und besuche jeden einzeln. Das ist viel höflicher.
+= At night I take my torch and visit them one at a time. It’s much more polite.
+nachtweih: Herr Zumbusch wartet hinten in Saal vier. Er hat mich gefragt, ob er Sie anrufen darf. Und danach, ob er mich das fragen durfte.
+= Mr. Zumbusch is waiting at the back, in Room Four. He asked me if he could ring you up. And afterwards he asked if it had been all right to ask me.
++thema saal_n22
+# Saal vier haben Sie mir im Winter gar nicht gezeigt.
+= You never showed me Room Four last winter.
+nachtweih: Nein. Da lachen sie. Wenn man da nachts um eins mit der Taschenlampe hineinleuchtet, dann lacht es zurück. Ich grüße immer nur von der Tür aus.
+= No. They’re laughing in there. If you shine your torch in there at one in the morning, it laughs back at you. I always say good evening from the door.
+nachtweih: Durch die Uhren, durch Saal fünf und dann rechts. Wenn Sie anfangen zu lächeln, sind Sie da.
+= Through the clocks, through Room Five, then on your right. When you start smiling, you’re there.
++thema dach22
+# Wie schlimm ist es mit dem Dach?
+= How bad is the roof?
+nachtweih: Da ist ein Loch, so groß wie ein Klavier. Genau über dem fröhlichsten Bild im ganzen Haus. Bisher regnet es daneben.
+= There is a hole the size of a piano. Right above the jolliest picture in the building. So far the rain has been missing it.
+nachtweih: Jetzt soll das Bild das Dach bezahlen. Es wurde nicht gefragt. Es hat aber auch nicht aufgehört zu lachen.
+= Now the picture is supposed to pay for the roof. Nobody asked it. But it hasn’t stopped laughing either.
++thema heft_n22 wenn=f_zehn22
+# Wie grüßen Sie das Bild in Saal vier?
+= How do you greet the picture in Room Four?
+nachtweih: „Guten Abend, alle neun.“ So steht es im Heft. Das hat mein Vorgänger angefangen, der war sehr genau. Nur ein einziges Mal hat er sich verzählt.
+= “Good evening, all nine.” That’s what it says in the book. My predecessor started it, and he was very precise. He miscounted just the once.
+nachtweih: Es liegt in meiner Stube, neben dem Tonband. Schauen Sie ruhig hinein. Es sind nur Grüße.
+= It’s in my room, next to the tape recorder. Do have a look. It’s nothing but greetings.
++nichts
+nachtweih: Zeigen Sie es dem Eimer da vorn. Der ist neu, der interessiert sich noch für alles.
+= Show it to that bucket over there. It’s new, it still takes an interest in everything.
+@fakt f_lage22 aussage
+# Ein Bild für ein Dach
+= A picture for a roof
+Das Stadtmuseum hat ein Loch im Dach. Darum versteigert Konstantin Zumbusch heute Abend um acht das große Bild aus Saal vier.
+= The city museum has a hole in its roof. That’s why Konstantin Zumbusch is auctioning the big picture from Room Four at eight tonight.
+
+@ziel z_konst22 wenn=f_lage22 fertig=f_auftrag22
+# Herr Zumbusch wartet in Saal vier. Durch die Uhren, durch Saal fünf und dann rechts.
+= Mr. Zumbusch is waiting in Room Four. Through the clocks, through Room Five, then right.
+? Aus der Halle geht es geradeaus zu den vierzig Uhren. Von dort nach rechts in Saal fünf und weiter in Saal vier.
+= From the hall go straight on to the forty clocks. From there turn right into Room Five and carry on into Room Four.
+@gespraech konstantin wenn=!ereignis:uhr22
+Herr Zumbusch steht hinter seinem Pult und hält ein Maßband von sich weg, als hätte es nach ihm geschnappt.
+= Mr. Zumbusch is standing behind his desk, holding a tape measure at arm’s length as if it had snapped at him.
+konstantin: Guten Tag, zum Ersten. Danke, dass Sie kommen, zum Zweiten. Setzen Sie sich. Falls Sie möchten. Möchten Sie?
+= Good afternoon, going once. Thank you for coming, going twice. Sit down. If you like. Would you like to?
++thema fehlt22 gibt=f_auftrag22
+# Was heißt: nicht ganz da?
+= What do you mean, it isn’t all there?
+konstantin: Im Vertrag steht: drei Meter zwanzig. Ich habe gemessen. Zwei Meter achtzig, zum Ersten. Zwei Meter achtzig, zum Zweiten. Beim dritten Mal habe ich mich hingesetzt.
+= The contract says: three metres twenty. I measured it. Two metres eighty, going once. Two metres eighty, going twice. The third time I sat down.
+konstantin: Früher hätte ich die Zahl geändert. Verkauft ist verkauft. Jetzt frage ich vorher. Das haben Sie mir eingebrockt, Sie und meine Tante.
+= I used to just change the figure. Sold is sold. Now I ask first. I’ve got you to thank for that, you and my aunt.
+konstantin: Stimmt das Maß nicht, gilt der Verkauf nicht. Dann gibt es kein Dach. Finden Sie vierzig Zentimeter, bevor es acht schlägt?
+= If the measurements are wrong, the sale isn’t valid. Then there won’t be a roof. Can you find forty centimetres before the clock strikes eight?
+ich: Zum Dritten.
+= Gone.
+Er sieht aus, als würde er gern lächeln. Hinter ihm tun es neun Leute für ihn.
+= He looks as if he would like to smile. Behind him nine people are doing it for him.
++thema bild_k22 wenn=f_auftrag22
+# Was wissen Sie über das Bild?
+= What do you know about the picture?
+konstantin: „Alle lachen über“. Öl auf Leinwand. Cosima Rehbein hat es gemalt, vor dreiundvierzig Jahren. Eine Hochzeit im Mai. Worüber gelacht wird, steht nicht im Katalog.
+= “Everyone Laughing At”. Oil on canvas. Painted by Cosima Rehbein forty-three years ago. A wedding in May. The catalogue doesn’t say what they are laughing at.
+konstantin: Das Brautpaar sitzt in der ersten Reihe. Die beiden bieten nicht mit. Sie möchten sich nur verabschieden.
+= The bride and groom are sitting in the front row. They aren’t bidding. They only want to say goodbye to it.
++thema tante22
+# Wie geht es Ihrer Tante?
+= How is your aunt?
+konstantin: Sie hat jeden Tag Besuch. Gestern hat sie mich nach meiner Meinung gefragt. Ich hatte gerade keine dabei.
+= She has visitors every day. Yesterday she asked me for my opinion. I didn’t happen to have one on me.
++thema traeger22
+# Wer ist der Herr mit den weißen Handschuhen?
+= Who is the gentleman in the white gloves?
+Er dreht sich um. Er hat offenbar vergessen, dass dort jemand steht.
+= He turns round. He has evidently forgotten that anybody is standing there.
+konstantin: Ach so. Das ist nur der Träger. Von der Spedition. Herr Kamp, glaube ich. Er trägt seit Jahren für mich. Er spricht nicht. Das ist sehr angenehm.
+= Oh, I see. That’s only the porter. From the removal firm. Mr. Kamp, I believe. He’s been carrying things for me for years. He doesn’t speak. It’s very pleasant.
++thema lachen_k22 wenn=f_eingang22
+# Worüber lachen die da, was meinen Sie?
+= What do you think they’re laughing at?
+konstantin: Über mich. Ich habe heute früh den Hammer fallen lassen. Auf meinen Fuß, zum Ersten. Auf den anderen, zum Zweiten.
+= At me. I dropped the hammer this morning. On my foot, going once. On the other one, going twice.
++nichts
+konstantin: Dazu habe ich kein Gebot. Darf man das so sagen? Ich frage nur.
+= I have no bid on that. Is one allowed to put it like that? I’m only asking.
+@fakt f_auftrag22 aussage
+# Vierzig Zentimeter
+= Forty centimetres
+Im Vertrag ist das Bild drei Meter zwanzig breit, an der Wand nur zwei Meter achtzig. Stimmt das Maß bis acht Uhr nicht, gilt der Verkauf nicht, und das Dach bleibt offen.
+= In the contract the picture is three metres twenty wide, on the wall only two metres eighty. If the measurements aren’t right by eight o’clock, the sale isn’t valid and the roof stays open.
+
+@gespraech kamp wenn=!ereignis:uhr22
+Neben dem Bild steht ein breiter Mann in einem grauen Kittel, mit Mütze und weißen Handschuhen. Er steht so still, dass du ihn erst beim zweiten Hinsehen mitzählst.
+= Next to the picture stands a broad man in a grey work coat, with a cap and white gloves. He is standing so still that you only count him in the second time you look.
+Er nickt. Dann holt er einen Block aus der Tasche und schreibt: „Bitte nicht anlehnen.“
+= He nods. Then he takes a pad from his pocket and writes: “Please do not lean on it.”
++thema stumm22
+# Sprechen Sie nicht?
+= Don’t you speak?
+„Selten“, schreibt er. Er überlegt, streicht es durch und schreibt darunter: „Nie.“
+= “Seldom,” he writes. He thinks about it, crosses it out and writes underneath: “Never.”
++thema kennen22
+# Kennen Sie das Bild?
+= Do you know the picture?
+Er schreibt lange. Dann reißt er das Blatt ab, steckt es ein und schreibt ein neues. Darauf steht: „Ich hab es hereingetragen.“
+= He writes for a long time. Then he tears off the sheet, puts it in his pocket and writes a new one. It says: “I carried it in.”
++thema schwer22
+# Ist es schwer?
+= Is it heavy?
+„Rechts zu leicht“, schreibt er. Dann sieht er seinen eigenen Satz an, als hätte ihn jemand anders geschrieben.
+= “Too light on the right,” he writes. Then he looks at his own words as if somebody else had written them.
++zeige f_jemand22
+Er liest sehr langsam. Dann schreibt er: „Bitte nicht anlehnen.“ Du lehnst gar nicht.
+= He reads it very slowly. Then he writes: “Please do not lean on it.” You aren’t leaning.
++nichts
+Er blättert eine Seite zurück und hält sie dir hin. „Bitte nicht anlehnen.“
+= He turns back a page and holds it out to you. “Please do not lean on it.”
+
+// ------------------------------------------------------------- Das Bild
+@ziel z_bild22 wenn=f_auftrag22 fertig=f_rahmen22
+# Sieh dir das Bild genau an. Vor allem die rechte Seite.
+= Take a close look at the picture. The right-hand side in particular.
+? Stell dich in Saal vier vor das Bild und such den Rahmen ab.
+= Stand in front of the picture in Room Four and search the frame.
+@stelle bild22 ort=vor_dem_bild wenn=!ereignis:uhr22
+# „Alle lachen über“
+= “Everyone Laughing At”
+Ein Garten im Mai, ein langer Tisch, neun Leute. Einer hält sich den Bauch. Einer Dame rutscht der Hut. Ein Kind hat Sahne auf der Backe.
+= A garden in May, a long table, nine people. One is holding his sides. One lady’s hat is slipping. A child has cream on her cheek.
+Man lacht schon mit, bevor man weiß, worüber. Dann merkt man, dass man es nicht weiß.
+= You find yourself laughing along before you know what about. Then you realise that you don’t know.
++griff schild22
+# Das Schild am Rahmen lesen
+= Read the plate on the frame
+Messing, in schöner Schreibschrift: „Alle lachen über“. Danach kommt kein Punkt. Danach kommt überhaupt nichts mehr.
+= Brass, in a beautiful script: “Everyone laughing at”. After that there is no full stop. After that there is nothing at all.
++griff kante22 wenn=f_auftrag22 raetsel=r_rahmen22
+# Die rechte Seite vom Rahmen absuchen
+= Search the right-hand side of the frame
+Links ist das Gold dunkel und voller Risse. Rechts glänzt es ein bisschen zu freundlich.
+= On the left the gold is dark and full of cracks. On the right it shines just a little too cheerfully.
++griff teller22 wenn=f_blicke22 gibt=f_zehn22
+# Teller zählen
+= Count the plates
+Neun Leute. Zehn Teller. Der zehnte ist nur noch halb da. Dahinter steht ein Stuhl, den am Tisch keiner braucht.
+= Nine people. Ten plates. Only half of the tenth is still there. Behind it is a chair that nobody at the table needs.
+Und auf dem Tischtuch liegt ein Schatten. Es ist der Schatten von einem Arm. In der Hand hält er etwas Kleines, Eckiges. Er gehört zu niemandem, den du siehst.
+= And there is a shadow on the tablecloth. It is the shadow of an arm. The hand is holding something small and square. It doesn’t belong to anybody you can see.
++griff blicke_g22 wenn=ereignis:milo22 raetsel=r_blicke22
+# Den Blicken folgen
+= Follow their eyes
+Wer lacht, sieht hin. Also wohin?
+= People look at what they are laughing at. So where are they looking?
+@raetsel r_rahmen22 art=handgriff gibt=f_rahmen22
+# Zu freundliches Gold
+= Gold that is too cheerful
+Ein Rahmen altert überall gleich. Dieser nicht.
+= A frame ages the same all over. This one hasn’t.
+$ handgriff: "nahaufnahme"
+$ grund: "leinen"
+$ grundfarbe: "8d9a5c"
+$ menge: 3
+$ streu: ["kruemel"]
++fund schraube22 was=schraube x=26 y=24 gross=1.1
+# Eine Schraube aus Messing
+= A brass screw
+Drei Ecken vom Schild halten Nägel, schwarz vor Alter. In der vierten sitzt eine Schraube. Sie sitzt sehr dicht hinter dem letzten Wort.
+= Three corners of the plate are held by nails, black with age. In the fourth there is a screw. It is very close behind the last word.
++fund faeden22 was=faden x=70 y=34 gross=1.1 sicht=lupe
+# Glatte Fäden
+= Smooth threads
+Links franst die Leinwand aus, wie sie will. Rechts endet jeder Faden genau gleich. Das hat jemand mit sehr viel Ruhe gemacht.
+= On the left the canvas frays as it pleases. On the right every thread ends at exactly the same point. Somebody took their time over that.
++fund blau22 was=farbstrich x=48 y=56 gross=1.1 farbe=3a62a8 sicht=lupe
+# Ein bisschen Blau
+= A bit of blue
+Ganz am Rand, kaum breiter als ein Fingernagel. Himmel ist es nicht. Himmel hat keine Naht.
+= Right at the edge, hardly wider than a fingernail. It isn’t sky. Sky doesn’t have a seam.
++fund braun22 was=farbstrich x=74 y=78 gross=1.2 farbe=8a4326 sicht=lampe
+# Etwas Braunes im Gras
+= Something brown in the grass
+Rund, glänzend, mit einem Zipfel am Ende. Es könnte alles sein. Am ehesten sieht es aus wie Wurst.
+= Round and shiny, with a twist at the end. It could be anything. Mostly it looks like a sausage.
++ende
+Der Rahmen ist rechts viel jünger als links. Und das Bild ist hier nicht zu Ende. Es hört nur auf.
+= The frame is much younger on the right than on the left. And the picture doesn’t end here. It only stops.
+? Nimm die Lupe für die feinen Sachen. Unten im Gras ist es dunkel, da hilft die Lampe.
+= Use the magnifying glass for the fine details. It’s dark down in the grass, so the torch will help.
+@fakt f_rahmen22 ding
+# Rechts hört es nur auf
+= On the right it only stops
+Rechts ist die Leinwand glatt abgeschnitten und der Rahmen neuer. Am Rand sind noch ein bisschen Blau mit einer Naht und etwas Braunes im Gras. Das Schild ist auch kürzer geworden.
+= On the right the canvas has been cut off smoothly and the frame is newer. At the edge there is still a bit of blue with a seam, and something brown in the grass. The plate has been shortened, too.
+
+// ------------------------------------------------------------- Das Eingangsbuch
+@ziel z_buch22 wenn=f_rahmen22 fertig=f_eingang22
+# Wie breit war das Bild, als es ins Haus kam? Frag in der Direktion nach dem Eingangsbuch.
+= How wide was the picture when it arrived? Ask in the director’s office for the register.
+? Die Direktion liegt direkt hinter Saal vier.
+= The director’s office is right behind Room Four.
+? Das Buch liegt auf dem Sekretär. Frau Direktorin Blank unterschreibt dir das bestimmt.
+= The book is on the writing desk. Director Blank will surely sign something to let you see it.
+@gespraech blank wenn=!ereignis:uhr22
+Frau Direktorin Blank unterschreibt etwas. Dann unterschreibt sie etwas anderes. Dann sieht sie dich an und sucht nach der gestrichelten Linie.
+= Director Blank signs something. Then she signs something else. Then she looks at you, searching for the dotted line.
+blank: Ja, genehmigt. Worum geht es?
+= Yes, approved. What is it about?
++thema buch_b22 wenn=f_rahmen22 gibt=m_buch22
+# Dürfte ich ins Eingangsbuch sehen?
+= Might I have a look at the register?
+blank: Selbstverständlich. Es liegt drüben auf dem Sekretär. Mein Vorgänger hat es geführt. Er war sehr sparsam mit Tinte. Und mit Auskünften.
+= Of course. It’s over there on the writing desk. My predecessor kept it. He was very sparing with ink. And with information.
++thema verkauf_b22
+# Fällt es Ihnen schwer, das Bild herzugeben?
+= Is it hard for you to part with the picture?
+blank: Ich habe jeden Mittag davor gegessen. Man ist in Gesellschaft und muss nichts sagen. Ich habe den Vertrag dreimal unterschreiben müssen, bis es ging.
+= I’ve eaten my lunch in front of it every day. You’re in company and don’t have to say anything. I had to sign the contract three times before it worked.
++thema lesen_b22
+# Lesen Sie, was Sie unterschreiben?
+= Do you read what you sign?
+blank: Früher. Da war ich im März noch nicht mit dem Januar fertig. Jetzt lese ich den ersten Satz. Die meisten Leute meinen es gut. Im ersten Satz.
+= I used to. In March I still hadn’t finished January. Now I read the first sentence. Most people mean well. In the first sentence.
++nichts
+blank: Soll ich das unterschreiben?
+= Would you like me to sign that?
+@stelle eingang22 ort=am_eingangsbuch wenn=m_buch22,!ereignis:uhr22
+# Das Eingangsbuch
+= The register
+Ein Buch wie eine Türschwelle. Vor dreiundvierzig Jahren, dritte Woche im Oktober: fünf Zeilen, fünf Stücke. Leider stehen die Stücke links und die Zeilen rechts, und dazwischen war einmal Kaffee.
+= A book the size of a doorstep. Forty-three years ago, third week of October: five lines, five items. Unfortunately the items are on the left and the lines on the right, and in between there was once some coffee.
++griff lesen_e22 raetsel=r_eingang22
+# Die fünf Zeilen zuordnen
+= Match up the five lines
+Der alte Direktor hat keine Namen in die Zeilen geschrieben. Das hätte ja Tinte gekostet.
+= The old director didn’t put any names in the lines. That would have cost ink.
+@raetsel r_eingang22 art=gitter gibt=f_eingang22
+# Dritte Woche im Oktober
+= Third week of October
+Fünf Stücke kamen in einer Woche ins Haus. Welche Zeile gehört zu welchem?
+= Five items arrived in one week. Which line belongs to which?
++links
+die Suppenschüssel
+= the soup tureen
+die Rathausuhr
+= the town hall clock
+der Schlitten
+= the sledge
+das Hochzeitsbild
+= the wedding picture
+das Ruderboot
+= the rowing boat
++rechts
+„Mittwoch. Ein Meter zehn. Kam von selbst, leicht bergab.“
+= “Wednesday. One metre ten. Came by itself, slightly downhill.”
+„Freitag. Vier Meter. Geht nicht durch die Tür.“
+= “Friday. Four metres. Won’t go through the door.”
+„Montag. Dreißig Zentimeter. Klappert beim Tragen.“
+= “Monday. Thirty centimetres. Rattles when carried.”
+„Donnerstag. Drei Meter zwanzig. Zwei Mann. Einer blieb lange davor stehen.“
+= “Thursday. Three metres twenty. Two men. One of them stood in front of it for a long time.”
+„Dienstag. Zwei Meter dreißig. Geht vor.“
+= “Tuesday. Two metres thirty. Fast.”
++hinweise
+Die Suppenschüssel hat einen Deckel, der nie ganz gepasst hat.
+= The soup tureen has a lid that never quite fitted.
+Der Hof hat ein Gefälle. Für alles mit Kufen ist das eine Einladung.
+= The yard is on a slope. For anything with runners that is an invitation.
+Die Rathausuhr war schon immer etwas schneller als das Rathaus.
+= The town hall clock has always been a little quicker than the town hall.
+Ein Ruderboot braucht Wasser, einen See oder wenigstens eine sehr breite Tür.
+= A rowing boat needs water, a lake, or at least a very wide door.
+Das Hochzeitsbild ist kürzer als ein Boot und länger als eine Uhr.
+= The wedding picture is shorter than a boat and longer than a clock.
+? „Geht vor“ sagt man nur von einem einzigen Ding auf dieser Liste.
+= There is only one thing on this list you would call “fast”.
+? Das längste Stück ist das Boot. Danach kommt schon das Bild.
+= The longest item is the boat. After that comes the picture.
+! Donnerstag. Drei Meter zwanzig. Herr Zumbusch hat also richtig gelesen und richtig gemessen. Dazwischen liegen vierzig Zentimeter und dreiundvierzig Jahre.
+= Thursday. Three metres twenty. So Mr. Zumbusch read correctly and measured correctly. In between lie forty centimetres and forty-three years.
+! In der Spalte für den Titel steht: „Siehe Rahmen. Spart Tinte.“
+= In the column for the title it says: “See frame. Saves ink.”
+@fakt f_eingang22 schrift
+# Donnerstag, drei Meter zwanzig
+= Thursday, three metres twenty
+So steht es im Eingangsbuch, dritte Woche im Oktober vor dreiundvierzig Jahren. Als das Bild ins Haus kam, war es noch ganz.
+= That’s what the register says, third week of October forty-three years ago. When the picture arrived, it was still whole.
+- Zwei Mann haben es getragen.
+= Two men carried it.
+- Einer blieb lange davor stehen.
+= One of them stood in front of it for a long time.
+
+// ------------------------------------------------------------- Die Leute im Saal
+@ziel z_leute22 wenn=f_eingang22 fertig=ereignis:milo22
+# Drei Leute auf dem Bild sitzen im Saal davor. Frag herum, worüber gelacht wird.
+= Three of the people in the picture are sitting in the room in front of it. Ask around what they are laughing at.
+? Renate und Gisbert Oswald sitzen vorn, Tante Edda und der Professor dahinter.
+= Renate and Gisbert Oswald are sitting at the front, Aunt Edda and the professor behind them.
+? Ganz hinten telefoniert Frau Zobel. Sie hat auch eine Meinung.
+= Ms. Zobel is at the very back, on the telephone. She has an opinion as well.
+@gespraech renate wenn=!ereignis:uhr22
+Frau Oswald hält ihre Handtasche auf dem Schoß wie eine Fahrkarte. Auf dem Bild trägt sie Weiß und lacht am lautesten.
+= Mrs. Oswald is holding her handbag on her lap like a ticket. In the picture she is wearing white and laughing the loudest.
+renate: Ja, das bin ich. Das glaubt mir immer keiner.
+= Yes, that’s me. Nobody ever believes it.
++thema schleier22 gibt=m_schleier22
+# Worüber lachen Sie da?
+= What are you laughing at there?
+renate: Ich lache nur mit. Die anderen lachen über mich. Sehen Sie den Schleier? Der hängt in der Torte. Gesagt hat es mir keiner. Den ganzen Tag nicht.
+= I’m only joining in. The others are laughing at me. Do you see the veil? It’s hanging in the cake. Nobody told me. Not all day.
+renate: Dreiundvierzig Jahre ist das her. Und wenn irgendwo jemand lacht, fasse ich mir heute noch an den Kopf.
+= That was forty-three years ago. And to this day, whenever somebody laughs, my hand goes to my head.
++thema tag_r22
+# War es ein schöner Tag?
+= Was it a lovely day?
+renate: Bis halb vier.
+= Until half past three.
+Sie sieht zum rechten Ende vom Bild. Nur kurz. Dann sieht sie wieder ihre Handtasche an.
+= She looks at the right-hand end of the picture. Only briefly. Then she looks at her handbag again.
++thema geschenk22
+# Möchten Sie es nicht selbst behalten?
+= Wouldn’t you like to keep it yourselves?
+renate: Es war einmal ein Geschenk für uns. Wir haben es hier zum ersten Mal gesehen, an der Wand, mit einem Schild daran. Da holt man es nicht mehr herunter.
+= It was a present for us once. We saw it here for the first time, on the wall, with a plate on it. You don’t take it down after that.
++thema zehnter22 wenn=f_jemand22 gibt=f_ansgar22
+# Für wen war der zehnte Teller?
+= Who was the tenth plate for?
+Sie macht die Handtasche auf. Sie macht sie wieder zu.
+= She opens her handbag. She closes it again.
+renate: Für meinen Bruder. Ansgar. Er war neunzehn, und er sollte die Rede halten. Sechs Wochen hat er geübt. Er ist aufgestanden, mit seinem Kärtchen, und hat gesagt: „Ich wünsche euch, dass …“
+= For my brother. Ansgar. He was nineteen, and he was going to give the speech. He practised for six weeks. He stood up with his little card and said: “I wish you both …”
+renate: Und da haben alle gelacht. Ich auch. Als ich mich wieder umgedreht habe, war sein Stuhl leer, und das Gartentor stand offen.
+= And then everybody laughed. So did I. When I turned round again, his chair was empty and the garden gate was open.
+ich: Worüber haben Sie gelacht?
+= What did you laugh at?
+renate: Das ist es ja. Ich weiß es nicht mehr. Ich denke seit dreiundvierzig Jahren darüber nach. Ich weiß nur noch: Ich hab gelacht, und dann war er weg.
+= That’s just it. I don’t remember. I’ve been thinking about it for forty-three years. All I know is: I laughed, and then he was gone.
+renate: Ich hab ihn gesucht. In jedem Telefonbuch. Es gibt elf Haferkamps im Land, und keiner davon ist meiner.
+= I looked for him. In every telephone book. There are eleven Haferkamps in the country, and none of them is mine.
+renate: Auf dem Bild war er nie. Cosima hat ihn weggelassen, weil er weggelaufen ist. Seitdem reden wir nicht mehr. Fragen Sie die Malerin, warum. Ich frage sie nicht.
+= He was never in the picture. Cosima left him out because he ran away. We haven’t spoken since. Ask the painter why. I’m not going to.
++nichts
+renate: Das hat bestimmt eine Bedeutung. Ich komme nur gerade nicht darauf.
+= I’m sure that means something. I just can’t think what at the moment.
+@gespraech gisbert wenn=!ereignis:uhr22
+Herr Oswald trägt die Fliege von damals. Man sieht ihr an, dass sie seitdem nicht mehr aufgemacht wurde.
+= Mr. Oswald is wearing the bow tie from back then. You can tell that it hasn’t been undone since.
+gisbert: Guten Tag. Ich bin der Bräutigam. Also, ich war es. Nein. Ich bin es noch.
+= Good afternoon. I’m the groom. Well, I was. No. I still am.
++thema vielleicht22 gibt=m_vielleicht22
+# Worüber lachen alle?
+= What is everybody laughing at?
+gisbert: Über mich. Der Standesbeamte hat gefragt, ob ich will. Und ich hab gesagt: „Vielleicht.“
+= At me. The registrar asked me if I would. And I said: “Perhaps.”
+gisbert: Ich war aufgeregt! Ich wollte höflich sein. Er hat dreimal nachgefragt. Und beim Essen haben sie es dann noch einmal erzählt. Mit verteilten Rollen.
+= I was nervous! I was trying to be polite. He asked three times. And then over lunch they told the whole story again. Each doing a different voice.
++thema kaffee22
+# Und wie ist es ausgegangen?
+= And how did it turn out?
+gisbert: Dreiundvierzig Jahre. Sie fragt mich jeden Morgen, ob ich Kaffee will. Raten Sie, was ich sage.
+= Forty-three years. Every morning she asks if I’d like coffee. Guess what I say.
++thema schwager22 wenn=f_ansgar22
+# Was wissen Sie über Ansgar?
+= What do you know about Ansgar?
+gisbert: Ein feiner Kerl. Er hat mir beim Umzug das Klavier hochgetragen. Allein. Ich hab von dem Ganzen gar nichts mitbekommen. Ich hab gerade woanders hingesehen.
+= A good lad. He carried my piano upstairs when we moved. On his own. I missed the whole thing. I happened to be looking somewhere else.
++nichts
+gisbert: Vielleicht.
+= Perhaps.
+@gespraech edda wenn=!ereignis:uhr22
+Tante Edda fächelt sich Luft zu. Im Saal sind es zwölf Grad, und über der Leiter ist der Himmel offen.
+= Aunt Edda is fanning herself. It is twelve degrees in the room, and above the ladder the sky is open.
+edda: Kindchen, zieht es hier? Ich hätte es gern noch etwas zugiger.
+= Is there a draught in here, dear? I’d like it a bit draughtier still.
++thema lied22 gibt=m_lied22
+# Worüber lachen alle auf dem Bild?
+= What is everybody in the picture laughing at?
+edda: Über mich natürlich. Ich habe gesungen. „Das Reh am Bach“, alle vier Strophen. Bei der dritten haben sie Tränen gelacht. Dabei stirbt es da gar nicht.
+= At me, of course. I sang. “The Deer by the Brook”, all four verses. By the third they were crying with laughter. And it doesn’t even die in that one.
+edda: Seitdem singe ich nur noch beim Kartoffelschälen. Kartoffeln sind ein sehr anständiges Publikum.
+= Since then I only sing when I’m peeling potatoes. Potatoes make a very decent audience.
++thema erinnern22
+# Ist sonst noch etwas passiert an dem Tag?
+= Did anything else happen that day?
+edda: Bestimmt. Auf einer Hochzeit passiert alles Mögliche. Aber man behält ja immer nur das, was einem selbst peinlich war.
+= I’m sure it did. All sorts of things happen at a wedding. But the only ones you remember are the ones you were embarrassed about yourself.
++thema familie22
+# Gehören Sie zur Braut oder zum Bräutigam?
+= Are you with the bride or the groom?
+edda: Zur Braut. Ich bin eine Haferkamp. Davon hatten wir früher einen ganzen Tisch voll. Heute gibt es noch Renate und mich. Und …
+= The bride. I’m a Haferkamp. We used to have a whole table full of those. Today there’s Renate and me. And …
+Der Fächer klappt zu.
+= The fan snaps shut.
+edda: Und mich.
+= And me.
++zeige f_ansgar22
+edda: Er hat im Kohlenkeller geübt, damit es keiner hört. Wir haben ihn alle gehört. Jeden Abend: „Ich wünsche euch, dass.“ Er hatte so eine schöne Stimme. Wie ein Brummkreisel.
+= He practised in the coal cellar so that nobody would hear. We all heard him. Every evening: “I wish you both.” He had such a lovely voice. Like a humming top.
++nichts
+edda: Hübsch. Kann man das falten? Ich bräuchte noch einen Fächer für links.
+= Pretty. Can you fold it? I could do with another fan for the left side.
+@gespraech siebenhaar wenn=!ereignis:uhr22
+Der Professor hat ein dickes Buch auf den Knien. Es ist von ihm. Er liest es offenbar gern.
+= The professor has a thick book on his knees. He wrote it. He evidently enjoys reading it.
+siebenhaar: Sie stehen vor dem offensten Titel der neueren Malerei. Ich habe dreihundertzwölf Seiten darüber geschrieben.
+= You are standing in front of the most open title in recent painting. I have written three hundred and twelve pages about it.
++thema welt22 gibt=m_welt22
+# Und worüber lachen die Leute?
+= And what are the people laughing at?
+siebenhaar: Über nichts! Das ist ja das Großartige. „Alle lachen über“, und dann: der Abgrund. Das offene Ende als Zustand der Welt!
+= At nothing! That’s what is so magnificent. “Everyone laughing at”, and then: the abyss. The open ending as the state of the world!
++thema malerin_s22
+# Haben Sie die Malerin einmal gefragt?
+= Did you ever ask the painter?
+siebenhaar: Selbstverständlich nicht. Man fragt doch nicht den, der es gemalt hat. Der ist ja nicht neutral.
+= Certainly not. One doesn’t ask the person who painted it. They’re hardly neutral.
++thema seite22
+# Was steht auf Seite dreihundertzwölf?
+= What does it say on page three hundred and twelve?
+siebenhaar: „Man müsste einmal nachmessen.“ Das war als kleiner Scherz gedacht.
+= “Somebody ought to measure it some time.” That was intended as a little joke.
++zeige f_rahmen22
+siebenhaar: Abgeschnitten? Dann wäre ja das Offene … Nein. Nein, das fände ich sehr unhöflich von dem Bild.
+= Cut off? But then the openness would be … No. No, I should consider that very rude of the picture.
++nichts
+siebenhaar: Dazu verweise ich auf Kapitel neun. Und auf die Fußnoten. Vor allem auf die Fußnoten.
+= On that subject I refer you to chapter nine. And to the footnotes. Above all to the footnotes.
+@gespraech zobel wenn=!ereignis:uhr22
+Frau Zobel hält eine Hand vor das Telefon. „Schadensabteilung“, flüstert sie. „Eine Badewanne ist durch die Decke gekommen. Zu Besuch.“
+= Ms. Zobel puts one hand over her telephone. “Claims department,” she whispers. “A bathtub has come through the ceiling. For a visit.”
+zobel: Ich soll etwas Heiteres kaufen. Für den Flur, in dem die Leute warten, denen etwas kaputtgegangen ist.
+= I’m supposed to buy something cheerful. For the corridor where people wait when something of theirs has got broken.
++thema versichert22 gibt=m_preis22
+# Worüber lachen die auf dem Bild, was meinen Sie?
+= What do you think they’re laughing at in the picture?
+zobel: Über einen, der nicht versichert war. So sieht das bei uns auch immer aus. Nur sitzt der, über den gelacht wird, sonst mit am Tisch.
+= At somebody who wasn’t insured. It always looks like that with us, too. Only the one they’re laughing at is usually sitting at the table.
++thema bieten22
+# Wie viel wollen Sie bieten?
+= How much are you going to bid?
+zobel: Das sage ich nicht. Wir sind eine Versicherung. Wir zahlen nie gern. Aber heute hätten wir Lust.
+= I’m not telling you that. We’re an insurance company. We never like paying. But today we’re in the mood.
++nichts
+zobel: Ist das ein Schaden? Nein? Dann bin ich nicht zuständig.
+= Is that damage? No? Then it isn’t my department.
+@gespraech milo wenn=!ereignis:milo22
+Milo sitzt auf der untersten Stufe der Leiter und zeichnet. Ab und zu macht es im Eimer neben ihm „Plitsch“. Er malt es jedes Mal dazu.
+= Milo is sitting on the bottom rung of the ladder, drawing. Every now and then the bucket next to him goes “plip”. He draws it in every time.
+milo: Hausaufgabe. „Zeichne Menschen, die warten.“ Hier ist es super. Hier warten alle.
+= Homework. “Draw people waiting.” This place is brilliant. Everybody’s waiting here.
++thema bild_m22
+# Wie findest du das Bild?
+= What do you think of the picture?
+milo: Schön. Aber gemein. Als wenn man in eine Klasse kommt, und alle lachen. Und keiner sagt, warum.
+= Nice. But mean. Like when you walk into a classroom and everybody’s laughing. And nobody says why.
++thema zeichnen22
+# Darf ich mal sehen?
+= Can I have a look?
+milo: Wenn alle fertig sind. Die Leute wackeln so. Nur der Mann mit den Handschuhen nicht. Den hätte ich gern gemalt. Der geht aber immer aus dem Bild.
+= When they’re all finished. People wobble so much. Except the man with the gloves. I’d have liked to draw him. But he always steps out of the picture.
++nichts
+milo: Ich glaub, das müssen Sie einem Großen zeigen.
+= I think you have to show that to a grown-up.
+
+@ereignis milo22 wenn=m_schleier22,m_vielleicht22,m_lied22,m_welt22,m_preis22 gibt=f_lachen22 zu=im_gang
+# Fünf Antworten
+= Five answers
+Du stehst im Gang zwischen den Stühlen und schlägst das Notizbuch auf. Ein Schleier, ein Vielleicht, ein Reh, ein Abgrund und eine Badewanne.
+= You are standing in the aisle between the chairs, opening your notebook. A veil, a perhaps, a deer, an abyss and a bathtub.
+milo: Ich hab mitgehört. Fünf Leute, und jeder glaubt, es geht um ihn.
+= I was listening. Five people, and every one of them thinks it’s about them.
+ich: Der Professor nicht. Der glaubt, es geht um die Welt.
+= Not the professor. He thinks it’s about the world.
+milo: Um seine. Aber irgendwas stimmt nicht. Wenn ich über jemanden lache, dann guck ich den doch an.
+= About his. But there’s something wrong. If I laugh at somebody, I look at them.
+Ihr seht beide zum Bild. Neun Leute sehen überallhin. Nur nicht zur Torte.
+= You both look at the picture. Nine people are looking all over the place. Just not at the cake.
+@fakt f_lachen22 gedanke
+# Jeder glaubt, es geht um ihn
+= Everybody thinks it’s about them
+Renate denkt an ihren Schleier, Gisbert an sein Vielleicht, Edda an ihr Lied. Man behält immer nur das, was einem selbst peinlich war.
+= Renate thinks of her veil, Gisbert of his perhaps, Edda of her song. The only things you remember are the ones you were embarrassed about yourself.
+
+// ------------------------------------------------------------- Die Blicke
+@ziel z_blicke22 wenn=ereignis:milo22 fertig=f_blicke22
+# Wer über etwas lacht, sieht hin. Finde heraus, wohin die neun schauen.
+= If you laugh at something, you look at it. Find out where the nine of them are looking.
+? Stell dich vor das Bild und folge den Blicken.
+= Stand in front of the picture and follow their eyes.
+@gespraech milo wenn=ereignis:milo22,!ereignis:uhr22
+milo: Haben Sie schon geguckt, wohin die gucken?
+= Have you looked where they’re looking yet?
++thema kessler22
+# Wie bist du darauf gekommen?
+= How did you think of that?
+milo: Herr Kessler sagt, man soll nicht immer dahin schauen, wo alle hinschauen. Sondern dahin, wo die hinschauen, die auf dem Bild sind. Oder so. Er sagt das kürzer.
+= Mr. Kessler says you shouldn’t always look where everybody else is looking. You should look where the people in the picture are looking. Something like that. He puts it shorter.
++thema mama22
+# Weiß deine Mutter, dass du hier bist?
+= Does your mother know you’re here?
+milo: Ja. Der Zettel für Hamburg liegt immer noch neben dem Zucker. Wir nehmen beide keinen Zucker mehr.
+= Yes. The form for Hamburg is still lying next to the sugar. Neither of us takes sugar any more.
++zeige f_ansgar22
+milo: Der ist einfach aufgestanden und gegangen? Und keiner ist hinterher?
+= He just got up and left? And nobody went after him?
+Er zeichnet eine Weile gar nichts.
+= For a while he doesn’t draw anything at all.
++nichts
+milo: Das sagt mir nichts. Aber ich male es mal auf.
+= That doesn’t tell me anything. But I’ll draw it.
+@raetsel r_blicke22 art=handgriff gibt=f_blicke22
+# Wohin sie schauen
+= Where they are looking
+Neun Leute, neun Blicke. Worüber lachen sie?
+= Nine people, nine pairs of eyes. What are they laughing at?
+$ handgriff: "blicke"
++tafel
+Alle lachen über
+= Everyone laughing at
+den Hund hinter Ansgar.
+= the dog behind Ansgar.
++blick vater
+# Vater Haferkamp
+= Father Haferkamp
+Er hält sich den Bauch. An der Torte schaut er glatt vorbei.
+= He is holding his sides. He is looking straight past the cake.
++blick edda
+# Edda
+= Edda
+Sie singt gar nicht. Sie lacht selbst am schönsten.
+= She isn’t singing at all. She has the loveliest laugh of them all.
++blick vetter
+# Vetter Kuno
+= Cousin Kuno
+Seine Brille ist beschlagen. Trotzdem weiß er, wohin.
+= His glasses have steamed up. He still knows where to look.
++blick oma
+# Oma Lotte
+= Granny Lotte
+Sie hört schlecht. Trotzdem lacht sie. Also hat sie etwas gesehen.
+= She is hard of hearing. She is laughing all the same. So she must have seen something.
++blick renate
+# Renate
+= Renate
+Von ihrem Schleier weiß sie noch nichts. Sie schaut nach rechts unten.
+= She doesn’t know about her veil yet. She is looking down to the right.
++blick gisbert
+# Gisbert
+= Gisbert
+Er schaut nicht mit. Er schaut Renate an.
+= He isn’t looking with the others. He is looking at Renate.
++blick schorsch
+# Schorsch, der Nachbar
+= Schorsch, the neighbour
+Als Einziger ist er aufgesprungen. Auf seiner Platte liegt nichts mehr.
+= He is the only one who has jumped up. There is nothing left on his platter.
++blick kind
+# Klärchen
+= Little Klara
+Sie ist die Kleinste. Sie muss den Kopf kaum senken.
+= She is the smallest. She hardly has to lower her head.
++blick tante
+# Tante Trude
+= Aunt Trude
+Sie schaut steil nach unten. Es muss ganz nah sein.
+= She is looking steeply down. It must be very close.
+? Jeder Faden läuft vom Auge in die Richtung, in die der Augenstern zeigt.
+= Each thread runs from the eye in the direction in which the pupil is pointing.
+? Die Fäden hören nicht am Rahmen auf. Such den Punkt daneben, auf der Wand.
+= The threads don’t stop at the frame. Look for the point beside it, on the wall.
+! Acht Fäden treffen sich an einer Stelle, an der nur Wand ist. Sie liegt nicht in Kopfhöhe. Sie liegt knapp über dem Gras.
+= Eight threads meet at a point where there is nothing but wall. It isn’t at head height. It is just above the grass.
+! Der neunte Faden geht zur Braut. Der Bräutigam hat als Einziger nichts mitbekommen.
+= The ninth thread goes to the bride. The groom was the only one who missed it.
+@fakt f_blicke22 gedanke
+# Knapp über dem Gras
+= Just above the grass
+Acht Leute sehen auf denselben Punkt, rechts neben dem Bild und sehr weit unten. Höher als bis zum Knie reicht es nicht. Dort steht kein Mensch, über den man lachen könnte.
+= Eight people are looking at the same point, to the right of the picture and very low down. It isn’t any higher than a knee. There is no person standing there for anybody to laugh at.
+
+@ziel z_zehn22 wenn=f_blicke22 fertig=f_jemand22
+# Wer war da noch? Zähl nach, was auf dem gemalten Tisch steht. Und frag Herrn Nachtweih, wie er das Bild grüßt.
+= Who else was there? Count what is on the painted table. And ask Mr. Nachtweih how he greets the picture.
+? Zähl vor dem Bild die Teller.
+= Count the plates in the picture.
+? Das Heft mit den Grüßen liegt in der Wächterstube, neben dem Tonband.
+= The book of greetings is in the guard’s room, next to the tape recorder.
+? Leg beides im Notizbuch zusammen.
+= Put the two together in your notebook.
+@stelle heft22 ort=am_mitschnitt wenn=f_blicke22,!ereignis:uhr22
+# Das Heft mit den Grüßen
+= The book of greetings
+Ein dickes Heft in Wachstuch. Für jeden Saal eine Seite, für jedes Stück ein Gruß. Die ersten zwölf Jahre sind in einer steilen, alten Schrift.
+= A thick book bound in oilcloth. A page for every room, a greeting for every item. The first twelve years are in a steep, old-fashioned hand.
++griff lesen22 gibt=f_heft22
+# Saal vier aufschlagen
+= Turn to Room Four
+„Donnerstag. Neues Bild, noch halb im Papier. Guten Abend, alle zehn.“
+= “Thursday. New picture, still half in its paper. Good evening, all ten.”
+„Freitag. Guten Abend, alle neun. Habe mich gestern wohl verzählt.“
+= “Friday. Good evening, all nine. Must have miscounted yesterday.”
+Danach steht dort jeden Abend: alle neun. Dreiundvierzig Jahre lang.
+= After that it says all nine, every evening. For forty-three years.
++griff igel_h22
+# Weiterblättern
+= Turn the page
+„Lieferhof. Guten Abend, Laub. Guten Abend, Igel. Guten Abend, Mond, falls da.“
+= “Delivery yard. Good evening, leaves. Good evening, hedgehog. Good evening, moon, if present.”
+@fakt f_zehn22 ding
+# Neun Leute, zehn Teller
+= Nine people, ten plates
+Neun Leute, aber zehn Teller, ein leerer Stuhl und der Schatten von einem Arm. In der Hand hält er etwas Kleines, Eckiges.
+= Nine people, but ten plates, an empty chair and the shadow of an arm. Its hand is holding something small and square.
+@fakt f_heft22 schrift
+# „Guten Abend, alle zehn“
+= “Good evening, all ten”
+So grüßte der alte Wächter das Bild am Donnerstag. Am Freitag grüßte er nur noch neun und hielt es für einen Fehler. Es war aber keiner.
+= That’s how the old guard greeted the picture on the Thursday. On the Friday he only greeted nine and thought he had made a mistake. But he hadn’t.
+@schluss f_zehn22,f_heft22 gibt=f_jemand22
+Am Donnerstag waren es zehn. Am Freitag waren es neun. Dazwischen lag eine einzige Nacht.
+= On Thursday there were ten. On Friday there were nine. In between there was a single night.
+@fakt f_jemand22 gedanke
+# Da stand noch jemand
+= Somebody else was standing there
+Am rechten Rand stand ein zehnter Gast. In der ersten Nacht im Museum hat ihn jemand abgeschnitten, vierzig Zentimeter breit.
+= There was a tenth guest at the right-hand edge. During the picture’s first night at the museum somebody cut him off, forty centimetres wide.
+
+@ziel z_renate22 wenn=f_jemand22 fertig=f_ansgar22
+# Zehn Teller, ein leerer Stuhl. Frag die Braut, für wen er war.
+= Ten plates, one empty chair. Ask the bride who it was for.
+? Renate Oswald sitzt in der ersten Reihe, ganz links.
+= Renate Oswald is sitting in the front row, on the far left.
+@fakt f_ansgar22 aussage
+# Ansgar
+= Ansgar
+Renates Bruder, damals neunzehn. Mitten in seiner Rede haben alle gelacht. Danach war er weg, für immer. Renate weiß nicht mehr, worüber sie gelacht hat. Sie glaubt, die Malerin hat ihn weggelassen.
+= Renate’s brother, nineteen at the time. In the middle of his speech everybody laughed. Then he was gone, for good. Renate no longer remembers what she was laughing at. She thinks the painter left him out.
+- Er sagte: „Ich wünsche euch, dass …“
+= He said: “I wish you both …”
+- Dann stand das Gartentor offen.
+= Then the garden gate was open.
+
+// ------------------------------------------------------------- Cosima
+@ereignis cosima22 wenn=f_ansgar22 zu=uhrenmitte
+# Ein Eimer fällt um
+= A bucket falls over
+In der Halle scheppert es. Man hört Herrn Nachtweih rufen: „Guten Abend! Tag! Frau Rehbein!“
+= There is a clatter in the hall. You can hear Mr. Nachtweih calling: “Good evening! Afternoon! Ms. Rehbein!”
+Der Professor nimmt sein Buch vom Schoß und setzt sich gerade hin. „Die Malerin“, flüstert er. „Die lebt?“
+= The professor takes his book off his lap and sits up straight. “The painter,” he whispers. “She’s alive?”
+Renate Oswald sagt nichts. Sie dreht sich nur mit dem Rücken zur Tür. Du gehst los, durch die Uhren.
+= Renate Oswald says nothing. She just turns her back to the door. You set off, through the clocks.
++personen cosima=an_den_aepfeln
+@ziel z_cosima22 wenn=ereignis:cosima22 fertig=f_cosima22
+# Cosima Rehbein steht in der Halle und kommt nicht weiter. Sprich mit ihr.
+= Cosima Rehbein is standing in the hall and won’t come any further. Talk to her.
+? Sie steht vor den gerahmten Äpfeln, rechts vom Eingang.
+= She is in front of the framed apples, to the right of the entrance.
+@gespraech cosima wenn=ereignis:cosima22,!ereignis:uhr22
+Eine kleine Frau mit einem Pinsel hinter dem Ohr und einem Apfel in der Manteltasche. Sie sieht zur Tür mit den Uhren wie zu einer Treppe, auf der sie einmal gefallen ist.
+= A small woman with a paintbrush behind her ear and an apple in her coat pocket. She is looking at the door to the clocks as if it were a staircase she once fell down.
+cosima: Bis hierher und keinen Schritt weiter. Ich will nur wissen, wer es kauft.
+= This far and not one step further. I only want to know who buys it.
++thema aepfel22
+# Sind die Äpfel von Ihnen?
+= Did you paint the apples?
+cosima: Jeden Oktober einen. Dreiundvierzig Stück. Mit Leuten bin ich fertig. Leute gehen weg. Äpfel gehen nicht weg.
+= One every October. Forty-three of them. I’m done with people. People go. Apples never go.
++thema rand_c22 gibt=f_cosima22
+# Ihr Bild war einmal vierzig Zentimeter breiter.
+= Your picture used to be forty centimetres wider.
+cosima: Das müssen Sie mir nicht sagen. Ich hab’s gemalt.
+= You don’t have to tell me that. I painted it.
+cosima: Mein Hochzeitsgeschenk war das. Der alte Direktor hat es sich vorher ausgeliehen. „Nur bis Montag.“ Und bei der Eröffnung stehe ich davor, und Ansgar fehlt. Und das hinter ihm auch.
+= It was my wedding present. The old director borrowed it first. “Only till Monday.” And there I am at the opening, standing in front of it, and Ansgar is missing. And so is what was behind him.
+ich: Haben Sie gefragt, warum?
+= Did you ask why?
+cosima: Wen denn? Renate stand daneben und hat kein Wort gesagt. Da wusste ich Bescheid. Er ist ihr weggelaufen, also hat sie ihn abschneiden lassen.
+= Ask who? Renate was standing right there and didn’t say a word. That told me everything. He’d run out on her, so she had him cut off.
++thema hinter22 wenn=f_cosima22
+# Was war denn hinter ihm?
+= What was behind him?
+cosima: Das, worüber sie lachen. Fragen Sie die Braut. Die war dabei.
+= What they’re laughing at. Ask the bride. She was there.
++zeige f_ansgar22 gibt=f_cosima22
+cosima: Weggelassen? Ich? Das hat sie gesagt? Ich lasse keinen weg. Ich hab den Jungen gemalt, bis auf den letzten Knopf. Vierzig Zentimeter hat er gebraucht, mit Ellbogen. Sie hat ihn abschneiden lassen!
+= Left him out? Me? She said that? I never leave anybody out. I painted that boy down to the last button. He took up forty centimetres, including the elbow. She had him cut off!
++nichts
+cosima: Ist es ein Apfel? Dann interessiert es mich nicht.
+= Is it an apple? Then I’m not interested.
+@fakt f_cosima22 aussage
+# Die Malerin hat ihn gemalt
+= The painter painted him
+Ansgar stand auf dem Bild, und hinter ihm das, worüber alle lachen. Cosima glaubt, Renate hat ihn abschneiden lassen. Renate glaubt, Cosima hat ihn nie gemalt. Gefragt hat keine von beiden.
+= Ansgar was in the picture, and behind him was what everybody is laughing at. Cosima thinks Renate had him cut off. Renate thinks Cosima never painted him. Neither of them ever asked.
+
+@ereignis uhr22 wenn=f_cosima22,f_lachen22 zeit=abend zu=uhrenmitte
+# Ein Faden fehlt
+= A thread is missing
+Erst hörst du gar nichts Besonderes. Dann hörst du genau das.
+= At first you don’t hear anything special. Then you hear exactly that.
+Herr Nachtweih hebt den Finger. Er nimmt sogar die Sonnenbrille ab. Draußen wird es blau.
+= Mr. Nachtweih raises one finger. He even takes off his sunglasses. Outside it is turning blue.
+nachtweih: Neununddreißig.
+= Thirty-nine.
+ich: Was?
+= What?
+nachtweih: Es ticken nur neununddreißig. Die Rathausuhr ist stehen geblieben. Das hat sie noch nie getan!
+= There are only thirty-nine ticking. The town hall clock has stopped. It’s never done that before!
+Sie zeigt Viertel nach fünf. In weniger als drei Stunden fällt der Hammer.
+= It says quarter past five. In less than three hours the hammer will fall.
+Hinter euch geht die Tür. Fatma hat Laub im Haar und ein Buch unter dem Arm. Auf dem Rücken steht eine Siebenundfünfzig.
+= Behind you the door opens. Fatma has leaves in her hair and a book under her arm. On its spine is the number fifty-seven.
+fatma: Herr Zumbusch hat bei mir auch angerufen. Er wollte fragen, ob er noch jemanden fragen darf. Zeig mir mal den Rahmen, Schatz.
+= Mr. Zumbusch rang me up as well. He wanted to ask if he might ask somebody else. Show me that frame, darling.
++personen fatma=am_zeichentisch
+
+// ============================================================= Zweiter Akt: Viertel nach fünf
+@ziel z_fatma22 wenn=ereignis:uhr22 fertig=f_buch57_22
+# Fatma sieht sich den Schnitt in der Werkstatt an. Frag sie, was sie dazu meint.
+= Fatma is studying the cut in the workshop. Ask her what she makes of it.
+? Die Werkstatt liegt links von der Eingangshalle.
+= The workshop is to the left of the entrance hall.
+@gespraech fatma wenn=ereignis:uhr22,!ereignis:auktion22
+Fatma hat die Schraube, zwei Fäden und das Buch vor sich hingelegt, als wollte sie daraus kochen.
+= Fatma has laid out the screw, two threads and the book in front of her as if she were going to cook something with them.
+fatma: Den Schnitt kenn ich. Kein Zittern, kein Haken, und danach noch schön abgeklebt. So arbeitet nur eine Firma.
+= I know that cut. No wobble, no snag, and neatly taped afterwards. There’s only one firm that works like that.
++thema buch22 gibt=f_buch57_22
+# Das Kontor?
+= The Counting House?
+fatma: Buch siebenundfünfzig, dritte Woche im Oktober. Ich hab im Zug schon mal geblättert. Da, lies selbst, Schatz.
+= Book fifty-seven, third week of October. I had a little leaf through it on the train. There, read it for yourself, darling.
+Drei Spalten. Und rechts eine Reihe winziger Löcher, wo einmal die vierte war.
+= Three columns. And on the right a row of tiny holes where the fourth one used to be.
++thema warum_f22 wenn=f_buch57_22
+# Warum schneidet man jemanden aus einem Bild?
+= Why would you cut somebody out of a picture?
+fatma: Weil einer drum bittet. Das Kontor hat nie von selbst angefangen. Das ist ja das Blöde daran. Man kann nicht mal richtig böse sein.
+= Because somebody asks for it. The Counting House never started anything of its own accord. That’s the stupid thing about it. You can’t even be properly angry.
++thema heil22 wenn=f_buch57_22
+# Kannst du es wieder ganz machen?
+= Can you make it whole again?
+fatma: Gib mir den Rand und eine Stunde. Dann siehst du die Naht nur noch, wenn du weißt, dass da eine ist.
+= Give me the edge and an hour. After that you’ll only see the join if you know that there is one.
++zeige f_karte22
+fatma: Das Papier ist weich wie ein Taschentuch. Das hat jemand nicht gelesen, das hat jemand festgehalten.
+= That paper’s as soft as a handkerchief. Nobody was reading that. Somebody was holding on to it.
++zeige f_zettel22
+fatma: Die unterschreibt ja wirklich alles! Leg ihr mal meine Steuer hin.
+= She really does sign everything! Slip my tax return in front of her.
++nichts
+fatma: Schön, Schatz. Und wo kleb ich das hin?
+= Lovely, darling. And where do I stick that?
+@fakt f_buch57_22 schrift
+# Buch siebenundfünfzig
+= Book fifty-seven
+Der Rand liegt also hier im Haus. Seit dreiundvierzig Jahren, zwei Türen weiter.
+= So the edge is here in the building. It has been for forty-three years, two doors further on.
+- Was: ein Rand, vierzig Zentimeter
+= What: an edge, forty centimetres
+- Wem: Renate Oswald
+= Whose: Renate Oswald
+- Wo: Stadtmuseum, Depot, bei den Kartenröhren
+= Where: City Museum, store room, with the map tubes
+
+@ziel z_roehre22 wenn=f_buch57_22 fertig=f_luecke22,f_zettel22
+# Hol den Rand aus dem Depot. Er soll bei den Kartenröhren liegen.
+= Fetch the edge from the store room. It is supposed to be with the map tubes.
+? Ins Depot kommst du durch die Werkstatt.
+= You get to the store room through the workshop.
+? Die Kartenröhren stehen im Depot ganz rechts, neben der Tür zur Rampe.
+= The map tubes are on the far right of the store room, next to the door to the loading ramp.
+@stelle roehren22 ort=an_den_kartenroehren wenn=f_buch57_22,!ereignis:auktion22
+# Die Kartenröhren
+= The map tubes
+Sie stehen in einem Korb wie lange Brote. Auf jedem Deckel klebt eine Zahl. Sechsundfünfzig. Achtundfünfzig.
+= They are standing in a basket like long loaves. There is a number stuck on every lid. Fifty-six. Fifty-eight.
++griff absuchen22 raetsel=r_roehren22
+# Die Lücke dazwischen absuchen
+= Search the gap in between
+Hier hat dreiundvierzig Jahre lang etwas gestanden. Und seit heute steht es nicht mehr hier.
+= Something stood here for forty-three years. And as of today it isn’t standing here any more.
++griff andere22
+# In die Röhre daneben sehen
+= Look into the next tube
+Ein Stadtplan. Am Rand steht: „Alle Wege führen zum Markt.“ Auf der Rückseite: „Bis auf einen.“
+= A map of the town. In the margin it says: “All roads lead to the market square.” On the back: “Except one.”
+@raetsel r_roehren22 art=handgriff gibt=f_luecke22
+# Zwischen sechsundfünfzig und achtundfünfzig
+= Between fifty-six and fifty-eight
+Sieh nach, was die Röhre dagelassen hat.
+= See what the tube has left behind.
+$ handgriff: "nahaufnahme"
+$ grund: "dielen"
+$ belag: "staub"
+$ menge: 5
+$ streu: ["kruemel", "splitter"]
++fund kreis22 was=staubrand x=50 y=34 gross=1.5
+# Ein Kreis ohne Staub
+= A circle with no dust
+So rund wie ein Suppenteller. Ringsum ist der Staub älter als du.
+= As round as a soup plate. All around it the dust is older than you are.
++fund faden22 was=faden x=24 y=58 gross=1.1 farbe=f6f2e8 sicht=lupe
+# Ein weißer Faden
+= A white thread
+Baumwolle, ganz fein gestrickt. Er hängt an einem Splitter vom Korb. Hier trägt niemand Weiß. Das wird ja gleich grau.
+= Cotton, very finely knitted. It is caught on a splinter of the basket. Nobody wears white in here. It would turn grey in no time.
++fund ahorn22 was=ahornblatt x=78 y=26 gross=1.1
+# Ein Ahornblatt
+= A maple leaf
+Noch feucht. Es kam unter einem Schuh herein, der gerade erst im Hof war.
+= Still damp. It came in under a shoe that had only just been out in the yard.
++fund zettel_f22 was=zettel x=74 y=72 gross=1.1 gibt=f_zettel22
+# Ein Zettel
+= A note
+„Röhre siebenundfünfzig wird bewegt.“ Darunter, mit viel Schwung: „Blank.“
+= “Tube fifty-seven is being moved.” Underneath, with a flourish: “Blank.”
++ende
+Die Röhre ist seit heute Nachmittag weg. Jemand hat sie nicht gestohlen. Er hat sich dafür sogar eine Unterschrift geholt.
+= The tube has been gone since this afternoon. Whoever took it didn’t steal it. They even got a signature for it.
+? Pinsel erst den Staub weg. Der Faden ist sehr dünn, nimm die Lupe.
+= Brush the dust away first. The thread is very thin, so use the magnifying glass.
+@fakt f_luecke22 ding
+# Röhre siebenundfünfzig ist weg
+= Tube fifty-seven is gone
+Der Rand war da, bis heute Nachmittag. Geblieben sind ein Kreis im Staub, ein weißer Baumwollfaden und ein feuchtes Ahornblatt aus dem Hof.
+= The edge was here until this afternoon. What is left is a circle in the dust, a white cotton thread and a damp maple leaf from the yard.
+@fakt f_zettel22 schrift
+# „Wird bewegt“
+= “Is being moved”
+„Röhre siebenundfünfzig wird bewegt.“ Unterschrieben von Frau Direktorin Blank. Von wem und wohin, steht nicht da.
+= “Tube fifty-seven is being moved.” Signed by Director Blank. It doesn’t say by whom or where to.
+
+@ziel z_blank22 wenn=f_zettel22 fertig=m_blank22
+# Frau Direktorin Blank hat den Zettel unterschrieben. Zeig ihn ihr.
+= Director Blank signed the note. Show it to her.
+? Sie sitzt in der Direktion, hinter Saal vier. Zeig ihr den Zettel aus dem Notizbuch.
+= She is in her office, behind Room Four. Show her the note from your notebook.
+@gespraech blank wenn=ereignis:uhr22,!ereignis:auktion22
+Frau Direktorin Blank hat eine neue Patrone im Füller. Man merkt es an der Stimmung im Raum.
+= Director Blank has put a new cartridge in her pen. You can tell by the mood in the room.
+blank: Genehmigt. Ach, Sie sind es noch einmal.
+= Approved. Oh, it’s you again.
++zeige f_zettel22 gibt=m_blank22
+blank: Das ist meine Unterschrift. Sie ist sogar besonders gut gelungen.
+= That’s my signature. It has turned out particularly well, too.
+ich: Wer hat Ihnen den Zettel gebracht?
+= Who brought you the note?
+blank: Niemand. Er lag da, und dann war er unterschrieben. Hier war den ganzen Nachmittag kein Mensch. Nur der Träger, wegen einer Decke.
+= Nobody. It was there, and then it was signed. There hasn’t been a soul in here all afternoon. Only the porter, about a blanket.
++thema ganz_b22 wenn=m_blank22
+# Stand auf dem Zettel noch mehr?
+= Did it say anything else on the note?
+blank: Das kann gut sein. Der erste Satz war jedenfalls einwandfrei.
+= Quite possibly. The first sentence was perfectly in order, at any rate.
++thema rahmen_b22 wenn=f_buch57_22
+# Wenn wir den Rand finden: Darf der Rahmen herunter?
+= If we find the edge, may we take the frame off?
+blank: Das möchte ich lesen, bevor ich es unterschreibe.
+= I should like to read that before I sign it.
+Sie sieht selbst ein bisschen erschrocken aus. Dann liest sie, Wort für Wort, und unterschreibt langsam.
+= She looks a little startled herself. Then she reads it, word by word, and signs it slowly.
++nichts
+blank: Ich unterschreibe es gern. Ich weiß nur nicht, wofür.
+= I’m happy to sign it. I just don’t know what for.
+
+// ------------------------------------------------------------- Die Rathausuhr
+@ziel z_uhr22 wenn=ereignis:uhr22 fertig=f_deckel22
+# Die Rathausuhr steht. Finde heraus, was ihr fehlt.
+= The town hall clock has stopped. Find out what is wrong with it.
+? Sie steht im Saal der Uhren, ganz links.
+= It is in the room of the clocks, on the far left.
+@stelle rathausuhr22 ort=an_der_rathausuhr wenn=ereignis:uhr22,!ereignis:auktion22
+# Die Rathausuhr
+= The town hall clock
+Zwei Meter dreißig, Eiche, sehr aufrecht. Sie ging ihr Leben lang vor. Jetzt steht sie da wie jemand, dem mitten im Satz etwas eingefallen ist.
+= Two metres thirty, oak, very upright. All its life it was fast. Now it stands there like somebody who has remembered something in mid-sentence.
+Der Schlüssel zum Kasten steckt sonst immer. Heute steckt er nicht.
+= The key to the case is usually in the lock. Today it isn’t.
++griff kasten22 raetsel=r_kasten22
+# Den Kasten vorsichtig öffnen
+= Open the case carefully
+„Entschuldigung“, sagst du, weil Herr Nachtweih von der Tür aus zusieht.
+= “Excuse me,” you say, because Mr. Nachtweih is watching from the door.
++griff pendel22 wenn=raetsel:r_kasten22 gibt=f_deckel22
+# Hinter das Pendel leuchten
+= Shine your torch behind the pendulum
+Zwischen Pendel und Rückwand klemmt ein runder Deckel aus Pappe. Darauf klebt eine Zahl: siebenundfünfzig. Von der Röhre, die dazugehört, ist nur noch eine Spur im Staub zu sehen.
+= A round cardboard lid is wedged between the pendulum and the back of the case. There is a number stuck on it: fifty-seven. Of the tube that goes with it there is only a trace in the dust.
+Du nimmst den Deckel heraus. Die Uhr räuspert sich. Dann tickt sie weiter, als wäre nichts gewesen.
+= You take out the lid. The clock clears its throat. Then it goes on ticking as if nothing had happened.
++griff stellen22 wenn=f_deckel22
+# Die Zeiger nachstellen
+= Set the hands
+„Lassen Sie“, sagt Herr Nachtweih leise. „Sie soll selbst entscheiden, ob sie das aufholt.“
+= “Leave it,” Mr. Nachtweih says quietly. “It should decide for itself whether it wants to catch up.”
+@raetsel r_kasten22 art=handgriff
+# Sie ist sehr stolz
+= It is very proud
+Ein Schloss von achtzehnhundertelf. Drück nur den Stift, der klemmt.
+= A lock from eighteen hundred and eleven. Only push the pin that sticks.
+$ handgriff: "dietrich"
+$ stifte: 4
+$ schloss: "messing"
+? Drück langsam und lass los, sobald es klickt.
+= Push slowly and let go as soon as it clicks.
+@fakt f_deckel22 ding
+# Ein Deckel mit einer Zahl
+= A lid with a number
+Um Viertel nach fünf stand die Röhre im Kasten der Rathausuhr und hat das Pendel angehalten. Danach hat sie jemand wieder herausgeholt. Der Deckel blieb hängen.
+= At quarter past five the tube was in the case of the town hall clock, and it stopped the pendulum. Afterwards somebody took it out again. The lid got left behind.
+@gespraech nachtweih wenn=ereignis:uhr22,!ereignis:auktion22
+Herr Nachtweih steht ein bisschen schief da, damit er in die Halle sehen und zugleich zu den Uhren hören kann.
+= Mr. Nachtweih is standing a little crooked so that he can keep an eye on the hall and an ear on the clocks.
+nachtweih: Ich habe mich bei ihr entschuldigt. Ich weiß nur noch nicht, wofür.
+= I’ve apologised to it. I just don’t know what for yet.
++thema schluessel22
+# Wo ist der Schlüssel zum Uhrenkasten?
+= Where is the key to the clock case?
+nachtweih: Der steckt sonst immer. Ich bin gleich in die Stube gelaufen und wollte den zweiten holen. Als ich wiederkam, war alles wie vorher. Kein Mensch da.
+= It’s always in the lock. I ran straight to my room to fetch the spare one. When I came back, everything was just as before. Not a soul about.
+nachtweih: Doch, der Träger. Mit einer Decke, zusammengerollt. Er hat mir die Tür aufgehalten.
+= Well, the porter. With a blanket, rolled up. He held the door open for me.
++thema band_n22 wenn=f_deckel22 gibt=m_band22
+# Haben Sie um Viertel nach fünf etwas gehört?
+= Did you hear anything at quarter past five?
+nachtweih: Ich? Nein. Aber mein Tonband. Seit dem Winter nehme ich jeden Tag eine Stunde das Haus auf. Für später, falls es einmal ganz still wird.
+= Me? No. But my tape recorder did. Since last winter I’ve recorded the building for an hour every day. For later, in case it ever goes completely quiet.
+nachtweih: Von fünf bis sechs, in der Stube. Hören Sie ruhig hinein. Es sind meistens nur Schritte und ich.
+= From five to six, in my room. Do have a listen. Mostly it’s only footsteps and me.
++thema dunkel22
+# Ist es Ihnen jetzt dunkel genug?
+= Is it dark enough for you now?
+nachtweih: Es wird. Noch eine halbe Stunde, dann bin ich wieder ganz ich.
+= It’s getting there. Another half an hour and I’ll be quite myself again.
++zeige f_buch57_22
+nachtweih: Die ganze Zeit? Bei den Kartenröhren? Ich habe die Nummer siebenundfünfzig jeden Abend gegrüßt. Sie hätte doch etwas sagen können.
+= All this time? With the map tubes? I’ve said good evening to number fifty-seven every night. It could have said something.
++nichts
+nachtweih: Das ist nicht aus diesem Haus. Ich hätte es begrüßt.
+= That isn’t from this building. I would have greeted it.
+
+@ziel z_band22 wenn=m_band22 fertig=f_schritte22
+# In der Wächterstube läuft ein Tonband mit. Hör dir an, wer um Viertel nach fünf unterwegs war.
+= There is a tape running in the guard’s room. Listen to who was about at quarter past five.
+? Das Tonband steht in der Wächterstube, rechts von der Halle.
+= The tape recorder is in the guard’s room, to the right of the hall.
+@stelle band22 ort=am_mitschnitt wenn=m_band22,!ereignis:auktion22
+# Das Tonband
+= The tape recorder
+„Haus, Samstag, fünf bis sechs“, steht auf der Schachtel. Herr Nachtweih hat ein kleines Haus dazugemalt. Es lächelt.
+= “Building, Saturday, five to six,” it says on the box. Mr. Nachtweih has drawn a little house next to it. It is smiling.
++griff hoeren22 raetsel=r_schritte22
+# Viertel nach fünf suchen und zuhören
+= Find quarter past five and listen
+Schritte. Sie fangen weit rechts an, hinten beim Packraum.
+= Footsteps. They start far over on the right, at the back by the packing room.
+@raetsel r_schritte22 art=handgriff gibt=f_schritte22
+# Schritte um Viertel nach fünf
+= Footsteps at quarter past five
+Fang im Packraum an. Wohin ging er?
+= Start in the packing room. Where did he go?
+$ handgriff: "schritte"
+$ hoerer: "wache"
+$ weg: ["packraum", "hof", "depot", "werkstatt", "halle", "uhren"]
+$ gang: {"takt": 0.72, "schrittweite": 0.8}
++raum uhren boden=holz x=10 y=0 b=10 h=6
+# Uhren
+= Clocks
++raum dinge boden=teppich x=20 y=0 b=8 h=6
+# Saal fünf
+= Room Five
++raum werkstatt boden=holz x=0 y=6 b=10 h=6
+# Werkstatt
+= Workshop
++raum halle boden=stein x=10 y=6 b=10 h=6
+# Halle
+= Hall
++raum wache boden=holz x=20 y=6 b=8 h=6
+# Stube
+= Guard
++raum packraum boden=holz x=28 y=6 b=7 h=6
+# Packraum
+= Packing
++raum depot boden=stein x=0 y=12 b=12 h=6
+# Depot
+= Store
++raum hof boden=kies x=12 y=12 b=23 h=6
+# Hof
+= Yard
++tuer packraum nach=hof art=tuer
++tuer hof nach=wache art=glas
++tuer hof nach=depot art=gitter
++tuer depot nach=werkstatt art=treppe stufen=5
++tuer werkstatt nach=halle art=tuer
++tuer halle nach=wache art=vorhang
++tuer halle nach=uhren art=glas
++tuer uhren nach=dinge art=vorhang
++tuer dinge nach=wache art=schwelle
++unterwegs laub22 bei=1
+Laub raschelt
+= leaves rustle
++unterwegs pappe22 bei=2
+Pappe auf Holz
+= cardboard on wood
++unterwegs eimer22 bei=4
+Eimer rückt
+= bucket moves
++notizen
+- Im Hof liegt Kies, darüber Laub.
+= There is gravel in the yard, with leaves on top.
+- Vor der Werkstatt sind fünf Stufen.
+= There are five steps up to the workshop.
+- In der Halle und im Depot ist der Boden aus Stein.
+= The hall and the store room have stone floors.
++frage
+Was weißt du jetzt über diese Schritte?
+= What do you know about these footsteps now?
++antwort richtig=ja
+Schwer und ruhig, wie jeden Tag
+= Heavy and calm, the same as every day
++antwort
+Jemand schleicht
+= Somebody is creeping
+! Wer schleicht, rückt unterwegs keine Eimer gerade.
+= If you are creeping, you don’t stop to straighten buckets.
++antwort
+Jemand rennt
+= Somebody is running
+! Ein Schritt nach dem anderen. Eilig hat es hier keiner.
+= One step after another. Nobody is in a hurry here.
+? Erst Holz, dann Kies mit Laub. Er ist also durch den Hof gegangen.
+= First wood, then gravel with leaves. So he went across the yard.
+? Die Treppe mit fünf Stufen gibt es nur einmal: vom Depot in die Werkstatt.
+= There is only one flight of five steps: from the store room up to the workshop.
+? Zum Schluss geht es über den Stein der Halle und durch die Glastür zu den Uhren.
+= At the end it goes across the stone floor of the hall and through the glass door to the clocks.
+! Mitten durch die Halle! Dort standen Leute. Und in der Halle bleibt er sogar stehen und rückt einen Eimer gerade.
+= Right through the hall! There were people there. And in the hall he even stops to straighten a bucket.
+@fakt f_schritte22 ding
+# Mitten durch die Halle
+= Right through the hall
+Um Viertel nach fünf trug jemand die Röhre vom Depot durch die Werkstatt und quer durch die Halle zu den Uhren. Er ging schwer und ruhig wie jeden Tag. Er hat sich nicht versteckt.
+= At quarter past five somebody carried the tube from the store room through the workshop and right across the hall to the clocks. The steps were heavy and calm, the same as every day. Whoever it was didn’t hide.
+
+// ------------------------------------------------------------- Wer war wo?
+@ziel z_viertel22 wenn=ereignis:uhr22 fertig=f_alibi22
+# Herr Zumbusch hat alle gefragt, wo sie um Viertel nach fünf waren. Sieh dir seine Liste an.
+= Mr. Zumbusch has asked everybody where they were at quarter past five. Have a look at his list.
+? Er steht in Saal vier. Die Liste liegt neben dem Hammer.
+= He is in Room Four. The list is lying next to the hammer.
+@gespraech konstantin wenn=ereignis:uhr22,!ereignis:auktion22
+Herr Zumbusch hat zwölf Leute hintereinander etwas gefragt. Er sieht aus wie nach einem Umzug.
+= Mr. Zumbusch has asked twelve people a question, one after another. He looks as if he had just moved house.
+konstantin: Eine Liste, zum Ersten. Alle haben geantwortet, zum Zweiten. Es hat sogar jemand Bitte gesagt.
+= A list, going once. Everybody answered, going twice. Somebody even said you’re welcome.
++thema zeit22
+# Wie viel Zeit haben wir noch?
+= How much time have we got left?
+konstantin: Bis acht. Ich kann nur bis drei zählen, aber die Uhr zählt weiter.
+= Until eight. I can only count to three, but the clock carries on.
++thema sonst22
+# Was machen Sie, wenn der Rand nicht auftaucht?
+= What will you do if the edge doesn’t turn up?
+konstantin: Dann sage ich, wie es ist. Früher hätte ich den Satz einfach etwas früher aufgehört.
+= Then I’ll say how things are. I used to just stop the sentence a little earlier.
++thema bereit22 wenn=f_kamp22,f_keine22,f_schritte22,f_karte22,f_deckel22,m_blank22 gibt=m_acht22
+# Es kann losgehen.
+= We can start.
+konstantin: Haben Sie die vierzig Zentimeter?
+= Have you got the forty centimetres?
+ich: Ich weiß, wer sie hat. Rufen Sie alle zusammen.
+= I know who’s got them. Call everybody in.
++zeige f_deckel22
+konstantin: In der Uhr! Das ist kein Diebstahl. Das ist eine Zwischenablage.
+= In the clock! That isn’t theft. That’s temporary storage.
++zeige f_zettel22
+konstantin: Meine Verträge hat sie auch so unterschrieben. Ich lese ihr seitdem den zweiten Satz laut vor.
+= She signed my contracts the same way. Since then I’ve been reading the second sentence aloud to her.
++nichts
+konstantin: Dazu habe ich niemanden gefragt. Soll ich?
+= I haven’t asked anybody about that. Should I?
+@stelle liste22 ort=neben_dem_hammer wenn=ereignis:uhr22,!ereignis:auktion22
+# Die Liste
+= The list
+„Wo waren Sie um Viertel nach fünf?“, steht oben. Und darunter, kleiner: „Falls ich das fragen darf.“
+= “Where were you at quarter past five?” it says at the top. And underneath, smaller: “If I may ask.”
++griff stellen_l22 raetsel=r_viertel22
+# Alle an ihre Plätze stellen
+= Put everybody in their places
+Zwischen den Äpfeln und den Uhren muss er vorbeigekommen sein.
+= He must have come past somewhere between the apples and the clocks.
+@raetsel r_viertel22 art=handgriff gibt=f_alibi22
+# Zehn Minuten
+= Ten minutes
+Stell alle dorthin, wo sie sagen, dass sie waren.
+= Put everybody where they say they were.
+$ handgriff: "tathergang"
+$ licht: "tag"
+$ figuren: ["cosima", "nachtweih", "zobel", "edda", "siebenhaar"]
+$ tuer: "am_eingang"
++platz aepfel ort=an_den_aepfeln
+# Äpfel
+= Apples
++platz eimer ort=an_den_eimern
+# Eimer
+= Buckets
++platz eingang ort=am_eingang
+# Eingangstür
+= Front door
++platz sessel ort=am_uhrensessel
+# Sessel
+= Armchair
++platz rathaus ort=an_der_rathausuhr
+# Rathausuhr
+= Town hall clock
++aussagen
+- Cosima Rehbein: „Vor meinen Äpfeln, die ganze Zeit. Es kam niemand vorbei. Nur der Träger, der hat einen Eimer gerade gerückt.“
+= Cosima Rehbein: “In front of my apples the whole time. Nobody came past. Only the porter, he straightened a bucket.”
+- Herr Nachtweih: „Bei den Eimern, bis es still wurde. Dann bin ich sofort zur Rathausuhr.“
+= Mr. Nachtweih: “By the buckets until it went quiet. Then I went straight to the town hall clock.”
+- Frau Zobel: „Im Sessel bei den Uhren, am Telefon. Um Viertel nach bin ich zum Eingang, da ist der Empfang besser. Dort bin ich geblieben. Unterwegs war niemand. Der Träger hat mir die Tür aufgehalten.“
+= Ms. Zobel: “In the armchair by the clocks, on the telephone. At quarter past I went to the entrance, the reception is better there. I stayed there. There was nobody about. The porter held the door open for me.”
+- Tante Edda: „Erst am Eingang. Ich wollte schon gehen. Vor Viertel nach saß ich wieder in Saal vier. Ich gehe nie, bevor es peinlich wird.“
+= Aunt Edda: “At the entrance to begin with. I was about to leave. Before quarter past I was back in my seat in Room Four. I never leave before it gets embarrassing.”
+- Professor Siebenhaar: „In Saal vier, vor dem Abgrund. Den ganzen Nachmittag.“
+= Professor Siebenhaar: “In Room Four, in front of the abyss. All afternoon.”
++moment 17:10 cosima=aepfel nachtweih=eimer zobel=sessel edda=eingang siebenhaar=-
+Vierzig Uhren ticken.
+= Forty clocks are ticking.
+! cosima: Sie hat sich die ganze Zeit nicht von ihren Äpfeln gerührt.
+= She didn’t move away from her apples the whole time.
+! nachtweih: Noch tickt alles. Er bleibt bei den Eimern.
+= Everything is still ticking. He stays by the buckets.
+! zobel: Bis Viertel nach saß sie bei den Uhren.
+= She sat with the clocks until quarter past.
+! edda: Sie wollte gerade gehen.
+= She was just about to leave.
+! siebenhaar: Saal vier ist hier nicht im Bild.
+= Room Four isn’t in this picture.
++moment 17:15 cosima=aepfel nachtweih=eimer zobel=eingang edda=- siebenhaar=-
+Eine Uhr bleibt stehen.
+= One clock stops.
+! cosima: Die ganze Zeit, sagt sie.
+= The whole time, she says.
+! nachtweih: Es wird gerade erst still. Er hebt eben den Finger.
+= It has only just gone quiet. He is just raising his finger.
+! zobel: Um Viertel nach suchte sie besseren Empfang.
+= At quarter past she was looking for better reception.
+! edda: Da saß sie schon wieder in Saal vier.
+= By then she was back in her seat in Room Four.
+! siebenhaar: Den ganzen Nachmittag in Saal vier.
+= In Room Four all afternoon.
++moment 17:20 cosima=aepfel nachtweih=rathaus zobel=eingang edda=- siebenhaar=-
+Neununddreißig Uhren ticken.
+= Thirty-nine clocks are ticking.
+! cosima: Sie steht da noch immer.
+= She is still standing there.
+! nachtweih: Als es still wurde, ging er sofort los.
+= When it went quiet he set off at once.
+! zobel: Sie ist am Eingang geblieben.
+= She stayed at the entrance.
+! edda: Sie saß wieder in Saal vier und fächelte.
+= She was back in Room Four, fanning herself.
+! siebenhaar: Der Abgrund lässt ihn nicht los.
+= The abyss won’t let him go.
++ende
+Alle stehen dort, wo sie sagen. Es passt auf die Minute. Und in den Saal der Uhren ist niemand gegangen. Das sagen alle.
+= Everybody is standing where they say. It all fits to the minute. And nobody went into the room of the clocks. They all say so.
+? Lies nach, wann Frau Zobel und Tante Edda losgegangen sind.
+= Read again when Ms. Zobel and Aunt Edda set off.
+@fakt f_alibi22 aussage
+# „Da war niemand“
+= “There was nobody”
+Um Viertel nach fünf standen drei Leute auf dem Weg vom Depot zu den Uhren. Alle drei sagen: Es kam niemand vorbei. Herr Nachtweih sagt es auch, und Frau Direktorin Blank.
+= At quarter past five three people were standing on the way from the store room to the clocks. All three of them say: nobody came past. Mr. Nachtweih says so as well, and so does Director Blank.
+
+// ------------------------------------------------------------- Milos Zeichnungen
+@ziel z_milo22 wenn=ereignis:uhr22 fertig=f_hand22
+# Milo hat den ganzen Nachmittag im Saal gezeichnet. Vielleicht hat er etwas gesehen.
+= Milo has been drawing in Room Four all afternoon. Perhaps he saw something.
+? Er sitzt an der Leiter in Saal vier.
+= He is sitting by the ladder in Room Four.
+? Seine Blätter liegen auf dem Tisch mit den Schnittchen.
+= His drawings are on the table with the sandwiches.
+@gespraech milo wenn=ereignis:uhr22,!ereignis:auktion22
+milo: Der Eimer war voll. Ich hab ihn mit Frau Oswald ausgeleert. Sie kann super wischen.
+= The bucket was full. I emptied it with Mrs. Oswald. She’s brilliant with a mop.
++thema fertig22 gibt=m_bilder22
+# Sind deine Zeichnungen fertig?
+= Are your drawings finished?
+milo: Alle sechs. Liegen da hinten, bei den Broten. Sie sind nur durcheinander. Und eine ist auf den Käse gefallen.
+= All six. They’re over there by the sandwiches. They’re just in a muddle. And one fell on the cheese.
++thema niemand_m22
+# War um Viertel nach fünf jemand im Saal, der nicht hierhergehört?
+= Was anybody in the room at quarter past five who doesn’t belong here?
+milo: Nö. Bloß einer weniger. Glaub ich. Es war auf einmal so viel Platz.
+= Nope. Just one less. I think. There was suddenly so much space.
++thema foto22 wenn=f_hand22
+# Woran denkst du?
+= What are you thinking about?
+milo: Auf Mamas altem Foto ist am Rand auch so was. Ein Ärmel. Ein blauer. Von vor mir.
+= On Mum’s old photo there’s something like that at the edge, too. A sleeve. A blue one. From before me.
+milo: Ich hab immer gedacht, da ist einer zufällig vorbeigelaufen.
+= I always thought it was somebody who just happened to be walking past.
++zeige f_deckel22
+milo: Im Uhrkasten! Da hätt ich’s auch versteckt. Da guckt man nur aufs Zifferblatt.
+= In the clock case! That’s where I’d have hidden it, too. People only look at the face.
++nichts
+milo: Hm.
+= Hm.
+Er malt es trotzdem ab.
+= He draws it anyway.
+@stelle blaetter22 ort=an_den_schnittchen wenn=m_bilder22,!ereignis:auktion22
+# Sechs Zeichnungen
+= Six drawings
+Sechs Leute, die warten. Und auf jedem Blatt der Eimer. Milo hat ihn sehr genau genommen, jedes Mal neu.
+= Six people waiting. And on every sheet the bucket. Milo has been very exact about it, afresh every time.
++griff ordnen22 raetsel=r_blaetter22
+# In die richtige Reihenfolge legen
+= Put them in the right order
+Uhrzeiten stehen keine dabei. Dafür tropft es.
+= There are no times on them. But there is a drip.
++griff rand22 wenn=raetsel:r_blaetter22 gibt=f_hand22
+# Nur auf die Ränder sehen
+= Look only at the edges
+Du schaust knapp an den Leuten vorbei. Auf dem ersten Blatt ist am Rand eine weiße Hand. Auf dem zweiten auch. Auf dem dritten, auf dem vierten.
+= You look just past the people. On the first sheet there is a white hand at the edge. On the second one, too. On the third, on the fourth.
+Auf dem fünften Blatt ist der Rand leer.
+= On the fifth sheet the edge is empty.
+Auf dem sechsten ist sie wieder da und hält einen Putzlappen.
+= On the sixth it is back, holding a floor cloth.
+@raetsel r_blaetter22 art=reihe
+# Sechs Blätter und ein Eimer
+= Six sheets and a bucket
+Es hat den ganzen Nachmittag in denselben Eimer getropft. Leg die Blätter so, wie sie entstanden sind.
+= It dripped into the same bucket all afternoon. Put the sheets in the order in which they were drawn.
++teile
+Herr Zumbusch misst. Im Eimer ist gar nichts.
+= Mr. Zumbusch is measuring. There is nothing in the bucket at all.
+Tante Edda fächelt. Im Eimer ist gerade der Boden nass.
+= Aunt Edda is fanning herself. The bottom of the bucket is just about wet.
+Frau Zobel telefoniert. Der Eimer ist halb voll.
+= Ms. Zobel is on the telephone. The bucket is half full.
+Herr Oswald rückt die Fliege gerade. Es fehlt noch eine Handbreit.
+= Mr. Oswald is straightening his bow tie. There is still a hand’s breadth to go.
+Der Professor liest. Das Wasser steht genau am Rand.
+= The professor is reading. The water is exactly level with the rim.
+Frau Oswald wischt auf. Der Eimer hat aufgegeben.
+= Mrs. Oswald is mopping up. The bucket has given in.
+? Fang mit dem leeren Eimer an.
+= Start with the empty bucket.
+? Eine Handbreit unter dem Rand kommt vor ganz voll.
+= A hand’s breadth below the rim comes before completely full.
+! Von drei Uhr bis sechs, ein Eimer lang. Auf dem Blatt mit dem Professor hat Milo klein an den Rand geschrieben: „Komisch still. Viertel nach fünf?“
+= From three o’clock till six, one bucket long. On the sheet with the professor Milo has written in the margin, very small: “Funny quiet. Quarter past five?”
+@fakt f_hand22 ding
+# Die Hand am Rand
+= The hand at the edge
+Auf fünf von sechs Zeichnungen ist ganz am Rand ein weißer Handschuh. Nur um Viertel nach fünf fehlt er. Milo hat es nicht gemerkt. Er hat einfach alles gemalt, was da war.
+= On five out of six drawings there is a white glove right at the edge. Only at quarter past five it is missing. Milo didn’t notice. He just drew everything that was there.
+
+// ------------------------------------------------------------- Der Packraum
+@ziel z_pack22 wenn=f_luecke22 fertig=f_karte22
+# Das Ahornblatt kam vom Hof. Zwischen Hof und Saal vier liegt der Packraum. Sieh dich dort um.
+= The maple leaf came from the yard. Between the yard and Room Four is the packing room. Take a look around there.
+? Der Packraum ist hinter Saal vier, neben der Direktion.
+= The packing room is behind Room Four, next to the director’s office.
+? Schau in das Packstroh.
+= Look in the packing straw.
+@stelle stroh22 ort=im_packraum wenn=f_luecke22,!ereignis:auktion22
+# Die Kiste mit dem Packstroh
+= The crate of packing straw
+Decken, Gurte, ein Paar weiße Handschuhe zum Trocknen. Obenauf im Stroh liegen Papierstücke. Das Papier ist sehr alt. Die Risse sind von heute.
+= Blankets, straps, a pair of white gloves hung up to dry. On top of the straw lie pieces of paper. The paper is very old. The tears are from today.
++griff karte_g22 raetsel=r_karte22
+# Die Stücke zusammenlegen
+= Put the pieces together
+Sie sind klein und steif, wie von einer Karte, die man in der Hand hält.
+= They are small and stiff, as if from a card you hold in your hand.
++griff dose22
+# In die Brotdose sehen
+= Look into the lunch box
+Ein Apfel, eine Stulle, ein Zettel: „Danke, schmeckt.“ Er hat die Dose selbst gepackt. Er hat es sich auch selbst geschrieben.
+= An apple, a sandwich, a note: “Thank you, it’s good.” He packed the box himself. He wrote the note to himself as well.
+@raetsel r_karte22 art=handgriff gibt=f_karte22
+# Eine kleine, steife Karte
+= A small, stiff card
+Setz sie wieder zusammen.
+= Put it back together.
+$ handgriff: "brief"
+$ teile: 9
+$ rand: "gerissen"
+$ schrift: "hand"
+$ papier: "e9dcc0"
++text
+Liebe Renate,
+= Dear Renate,
+lieber Gisbert,
+= dear Gisbert,
+ich rede nicht gern.
+= I don’t like speaking.
+Darum sage ich nur
+= So I’ll only say
+einen einzigen Satz.
+= one single sentence.
+Ich wünsche euch, dass
+= I wish you both
++stelle satz22
+# Ein einziger Satz
+= One single sentence
+Dahinter ist noch Platz. Es ist nie etwas dazugekommen.
+= There is space after it. Nothing was ever added.
+- Ich wünsche euch, dass
+= I wish you both
++ende
+Die Ecken sind rund, so oft hat jemand die Karte in der Hand gehabt. Dreiundvierzig Jahre lang. Und heute hat er sie zerrissen.
+= The corners are round, somebody has held this card so often. For forty-three years. And today he tore it up.
+@fakt f_karte22 schrift
+# Die Rede
+= The speech
+Ansgars Kärtchen von der Hochzeit. Er hat es all die Jahre bei sich getragen. Heute lag es zerrissen im Packstroh, hier im Museum.
+= Ansgar’s little card from the wedding. He has carried it with him all these years. Today it was lying torn up in the packing straw, here in the museum.
+- Es hört auf mit: „Ich wünsche euch, dass“
+= It ends with: “I wish you both”
+
+// ------------------------------------------------------------- Cosima und Renate
+@ziel z_titel22 wenn=f_buch57_22 fertig=f_titel22
+# Cosima Rehbein weiß, was auf dem Rand ist. Frag sie noch einmal, aber mit Geduld.
+= Cosima Rehbein knows what is on the edge. Ask her again, but be patient.
+? Sie steht immer noch bei ihren Äpfeln. Stell dich zu ihr, ans Besucherbuch.
+= She is still standing by her apples. Join her, at the visitors’ book.
+@gespraech cosima wenn=ereignis:uhr22,!ereignis:beide22
+cosima: Der Eimer hier hat Talent. Hören Sie? Immer auf die Zwei.
+= This bucket’s got talent. Can you hear it? Always on the second beat.
++thema zurueck22
+# Warum kommen Sie nicht mit in Saal vier?
+= Why don’t you come along to Room Four?
+cosima: Weil ich weiß, was fehlt. Wenn man es weiß, sieht man nur noch das.
+= Because I know what’s missing. Once you know, it’s the only thing you see.
++zeige f_karte22
+Sie liest es und dreht sich zu den Äpfeln um. Es dauert, bis sie sich wieder zurückdreht.
+= She reads it and turns towards the apples. It takes a while before she turns back again.
+cosima: Die hatte er in der Hand. Ich hab sie gemalt. Mit Eselsohr.
+= That’s what he had in his hand. I painted it. Dog-ear and all.
++nichts
+cosima: Hängen Sie es zu den Äpfeln.
+= Hang it with the apples.
+@stelle neben22 ort=am_besucherbuch wenn=f_buch57_22,!f_titel22
+# Neben der Malerin stehen bleiben
+= Stay beside the painter
+Im Besucherbuch steht unter Saal vier fast immer dasselbe: „Schön! Aber worüber?“
+= In the visitors’ book it says much the same thing under Room Four nearly every time: “Lovely! But what about?”
++griff fragen22 raetsel=r_cosima22
+# Noch einmal fragen
+= Ask once more
+Sie nimmt den Apfel aus der Tasche und reibt ihn am Mantel. Weg geht sie nicht.
+= She takes the apple out of her pocket and rubs it on her coat. She doesn’t walk away.
+@raetsel r_cosima22 art=handgriff gibt=f_titel22
+# Lange Titel
+= Long titles
+Sie redet gern. Man muss sie nur lassen.
+= She likes to talk. You just have to let her.
+$ handgriff: "befragen"
+$ person: "cosima"
++ton miene=misstrauisch
+Worüber die lachen? Das steht doch dran.
+= What they’re laughing at? It says so on the plate.
+++antwort gut=2 miene=ruhig
+# Es steht nur noch die Hälfte dran.
+= There’s only half of it left on the plate.
+Das Schild auch? Das haben sie auch gekürzt? Ich war ja seit der Eröffnung nicht mehr drin.
+= The plate as well? They shortened that, too? I haven’t been in there since the opening.
+++antwort gut=1 miene=freundlich
+# Der Professor sagt, über nichts.
+= The professor says at nothing.
+Der hat mir das Buch geschickt. Ich stelle meine Terpentinflasche darauf.
+= He sent me the book. I stand my turpentine on it.
+++antwort gut=0 miene=misstrauisch
+# Dann war es wohl nicht so wichtig.
+= Then I suppose it wasn’t very important.
+Nicht wichtig! Gehen Sie Äpfel ansehen.
+= Not important! Go and look at some apples.
++ton miene=ruhig
+Ich mache lange Titel. Damit mich jeder richtig versteht. Und dann kommt einer und sägt mitten im Satz.
+= I give my pictures long titles. So that everybody understands me properly. And then somebody comes along and saws right through the middle of the sentence.
+++antwort gut=2 miene=freundlich
+# Wie ging der Titel weiter?
+= How did the title go on?
+So, dass keiner sich schämen muss. Vor allem einer nicht.
+= In such a way that nobody needs to feel ashamed. One person in particular.
+++antwort gut=1 miene=ruhig
+# Wer hat gesägt?
+= Who did the sawing?
+Ich hab immer gedacht: Renate. Wer denn sonst?
+= I always thought: Renate. Who else?
+++antwort gut=0 miene=misstrauisch
+# Hätte ein kurzer Titel nicht gereicht?
+= Wouldn’t a short title have done?
+Doch. „Apfel.“ So heißen sie jetzt alle.
+= Oh yes. “Apple.” That’s what they’re all called now.
++schweigen miene=ruhig sekunden=7
+Über den Jungen haben sie nämlich gar nicht gelacht. Kein einziger. Und genau das hat er nie erfahren. Weil …
+= You see, they weren’t laughing at the boy at all. Not one of them. And that’s exactly what he never found out. Because …
+- Sie reibt den Apfel blank.
+= She rubs the apple until it shines.
+- Der Eimer macht „Plitsch“. Auf die Zwei.
+= The bucket goes “plip”. On the second beat.
+- Hinter der Glastür ticken die Uhren.
+= Behind the glass door the clocks are ticking.
+! Du fragst: „Weil was?“ Sie steckt den Apfel ein. „Weil mich immer einer unterbricht“, sagt sie. Dann holt sie ihn wieder heraus.
+= You ask: “Because what?” She puts the apple away. “Because somebody always interrupts me,” she says. Then she takes it out again.
+> Weil ich es ihm malen wollte. Damit er es sieht. Ich hab gewartet, dass er zur Eröffnung kommt. Und dann war er nicht mal mehr auf dem Bild.
+= Because I wanted to paint it for him. So that he could see it. I waited for him to come to the opening. And then he wasn’t even in the picture any more.
++ende
+Mehr sage ich nicht. Wenn man es nur erzählt, glaubt es keiner. Bringen Sie mir den Rand. Dann sehen es alle.
+= I’m not saying any more. If you only tell people, nobody believes it. Bring me the edge. Then everybody can see it.
+? Wer unterbrochen wird, fängt von vorn an. Warte einfach.
+= People who get interrupted start again from the beginning. Just wait.
+@fakt f_titel22 aussage
+# Der Titel ging weiter
+= The title went on
+Auf dem Schild stand einmal mehr als „Alle lachen über“. Über Ansgar lacht auf dem Bild kein Einziger, sagt Cosima. Worüber sie lachen, steht auf dem fehlenden Stück.
+= There used to be more on the plate than “Everyone laughing at”. Not one of them in the picture is laughing at Ansgar, says Cosima. What they are laughing at is on the missing piece.
+
+@ziel z_beide22 wenn=f_titel22 fertig=f_keine22
+# Cosima hat Ansgar gemalt. Das weiß Renate nicht. Sag es ihr.
+= Cosima painted Ansgar. Renate doesn’t know that. Tell her.
+? Renate Oswald sitzt noch in der ersten Reihe.
+= Renate Oswald is still sitting in the front row.
+@gespraech renate wenn=ereignis:uhr22,!ereignis:beide22
+renate: Ich höre sie bis hierher. Sie hat immer noch diese Stimme.
+= I can hear her from here. She’s still got that voice.
++thema gemalt22 wenn=f_titel22 gibt=m_gemalt22
+# Cosima hat Ihren Bruder gemalt.
+= Cosima painted your brother.
+renate: Sie hat was?
+= She did what?
+ich: Bis auf den letzten Knopf. Sie glaubt, Sie haben ihn abschneiden lassen.
+= Down to the last button. She thinks you had him cut off.
+Renate Oswald steht auf. Die Handtasche lässt sie liegen. Das hat ihr Mann in dreiundvierzig Jahren noch nie gesehen.
+= Renate Oswald stands up. She leaves her handbag behind. In forty-three years her husband has never seen that happen.
++zeige f_karte22
+Sie streicht mit dem Finger über das letzte Wort.
+= She runs her finger over the last word.
+renate: Das ist seine Schrift. Woher haben Sie das? Die hatte er doch in der Hand!
+= That’s his writing. Where did you get this? He had it in his hand!
++nichts
+renate: Entschuldigung. Ich höre gerade in die Halle.
+= I’m sorry. I’m listening to the hall just now.
+@gespraech gisbert wenn=ereignis:uhr22,!ereignis:auktion22
+gisbert: Ich hab ihr den Platz freigehalten. Falls sie wiederkommt. Vielleicht bringt sie ja jemanden mit.
+= I’ve kept her seat for her. In case she comes back. Perhaps she’ll bring somebody with her.
++thema gesehen22 wenn=f_blicke22
+# Sie sehen auf dem Bild als Einziger woandershin.
+= You’re the only one in the picture who is looking somewhere else.
+Er rückt die Fliege gerade. Sie war schon gerade.
+= He straightens his bow tie. It was already straight.
+gisbert: Ja. Ich hatte da etwas Besseres.
+= Yes. I had something better.
++nichts
+gisbert: Vielleicht. Vielleicht auch nicht.
+= Perhaps. Perhaps not.
+@gespraech edda wenn=ereignis:uhr22,!ereignis:auktion22
+edda: Ein Gurkenbrot fehlt. Ich sage nicht, wer es war. Ich sage nur, es war sehr gut.
+= There’s a cucumber sandwich missing. I’m not saying who it was. I’m only saying it was very good.
++thema stemmler22 wenn=f_karte22
+# Was hat Ansgar gemacht, bevor er wegging?
+= What did Ansgar do before he went away?
+edda: Getragen hat er. Schon mit sechzehn. Er konnte einen Schrank die Treppe hinauftragen, als wäre der Schrank müde und er nicht.
+= Carrying. From when he was sixteen. He could carry a wardrobe up the stairs as if it were the wardrobe that was tired and not him.
++nichts
+edda: Fragen Sie das Publikum.
+= Ask the audience.
+@gespraech siebenhaar wenn=ereignis:uhr22,!ereignis:auktion22
+siebenhaar: Frau Rehbein ist da draußen. Ich habe eine einzige Frage an sie. Ich habe sie mir vor zwanzig Jahren aufgeschrieben. Und jetzt traue ich mich nicht.
+= Ms. Rehbein is out there. I have one single question for her. I wrote it down twenty years ago. And now I don’t dare.
++thema frage_s22
+# Wie heißt die Frage?
+= What is the question?
+siebenhaar: „Worüber?“
+= “At what?”
++nichts
+siebenhaar: Das gehört in eine Fußnote.
+= That belongs in a footnote.
+@gespraech zobel wenn=ereignis:uhr22,!ereignis:auktion22
+zobel: Die Badewanne ist wieder oben. Jetzt fehlt der Teppich. Der ist mit ihr hinaufgegangen.
+= The bathtub is back upstairs. Now the carpet is missing. It went up with it.
++thema tuer22
+# Wer hat Ihnen um Viertel nach fünf die Tür aufgehalten?
+= Who held the door open for you at quarter past five?
+zobel: Der Träger. Das habe ich doch gesagt. Außer mir war da niemand.
+= The porter. I told you that. There was nobody there apart from me.
+Sie hört sich selbst zu. Dann klingelt das Telefon.
+= She listens to herself. Then the telephone rings.
++nichts
+zobel: Dafür bräuchte ich drei Kostenvoranschläge.
+= I’d need three estimates for that.
+@gespraech kamp wenn=ereignis:uhr22,!ereignis:auktion22
+Herr Kamp steht rechts neben dem Bild, genau wie vorhin. An seinem Ärmel hängt ein bisschen Staub. Er ist älter als du.
+= Mr. Kamp is standing to the right of the picture, exactly as before. There is a little dust on his sleeve. It is older than you are.
++thema handschuh_k22 wenn=f_hand22
+# Darf ich Ihre Handschuhe sehen?
+= May I see your gloves?
+Er hält sie dir hin, beide Hände, wie ein Kind vor dem Essen. Am linken Daumen fehlt eine Masche. Er schreibt nichts dazu.
+= He holds them out to you, both hands, like a child before dinner. There is a stitch missing on the left thumb. He writes nothing about it.
++zeige f_buch57_22
+Er liest die Zeile mit dem Namen. Er liest sie zweimal. Dann schreibt er: „Bitte nicht anlehnen.“ Und darunter, sehr klein: „Bitte.“
+= He reads the line with the name. He reads it twice. Then he writes: “Please do not lean on it.” And underneath, very small: “Please.”
++zeige f_karte22
+Er schüttelt den Kopf. Er schüttelt ihn noch, als du die Karte längst wieder eingesteckt hast.
+= He shakes his head. He is still shaking it long after you have put the card away again.
++nichts
+Er nickt höflich und sieht knapp an dir vorbei. Er hat Übung darin.
+= He nods politely and looks just past you. He is well practised at it.
+
+@ereignis beide22 wenn=m_gemalt22 gibt=f_keine22 zu=hallenmitte
+# Zwei Eimer
+= Two buckets
+Renate Oswald geht durch Saal fünf und durch die Uhren. Sie geht sehr schnell. In der Halle bleibt sie stehen. Zwischen ihr und Cosima Rehbein stehen zwei Eimer.
+= Renate Oswald walks through Room Five and through the clocks. She walks very fast. In the hall she stops. Between her and Cosima Rehbein there are two buckets.
+renate: Du hast ihn gemalt.
+= You painted him.
+cosima: Natürlich hab ich ihn gemalt. Und du hast ihn abschneiden lassen.
+= Of course I painted him. And you had him cut off.
+renate: Ich? Ich hab gedacht, du hast ihn weggelassen!
+= Me? I thought you’d left him out!
+„Plitsch“, sagt der eine Eimer. „Plitsch“, sagt der andere.
+= “Plip,” says one bucket. “Plip,” says the other.
+cosima: Ich lasse keinen weg.
+= I never leave anybody out.
+renate: Ich schneide keinen ab.
+= I never cut anybody off.
+Man sieht, wie sie beide rechnen. Dreiundvierzig Jahre, durch eine einzige Frage.
+= You can see them both doing the sum. Forty-three years, divided by one single question.
+cosima: Ja, aber wer denn dann?
+= Yes, but who was it, then?
++personen renate=hallenmitte
+@fakt f_keine22 aussage
+# Keine von beiden
+= Neither of them
+Weder Renate noch Cosima hat den Rand bestellt. Im Buch steht, wem er fehlt. Wer darum gebeten hat, stand in der vierten Spalte.
+= Neither Renate nor Cosima ordered the edge. The book says who is missing it. Who asked for it was in the fourth column.
+@gespraech renate wenn=ereignis:beide22,!ereignis:auktion22
+renate: Dreiundvierzig Jahre! Und sie malt Äpfel, und ich nehme immer den anderen Bus.
+= Forty-three years! And she’s been painting apples, and I’ve been taking the other bus.
++thema sohn22
+# Und jetzt?
+= And now?
+renate: Jetzt bleibe ich hier stehen, bis mir etwas einfällt. Mir ist noch nie etwas eingefallen, aber ich stehe gern neben ihr.
+= Now I’m going to stand here until I think of something to say. I’ve never yet thought of anything, but I like standing next to her.
+@gespraech cosima wenn=ereignis:beide22,!ereignis:auktion22
+cosima: Sie hat gefragt, ob die Äpfel gut schmecken. Es sind Bilder! … Ich hab ja gesagt.
+= She asked me if the apples taste good. They’re pictures! … I said yes.
+
+// ------------------------------------------------------------- Wer war es?
+@ziel z_wer22 wenn=f_alibi22,f_hand22 fertig=f_niemand22
+# Alle sagen: Da war niemand. Auf Milos Blättern ist am Rand immer dieselbe Hand. Leg beides zusammen.
+= Everybody says there was nobody. On Milo’s drawings there is always the same hand at the edge. Put the two together.
+? Nimm im Notizbuch „Da war niemand“ und „Die Hand am Rand“.
+= In your notebook, take “There was nobody” and “The hand at the edge”.
+@schluss f_alibi22,f_hand22 gibt=f_niemand22
+Da war niemand, sagen sie. Und jedes Mal kommt danach noch ein halber Satz: Nur der Träger.
+= There was nobody, they say. And every time there is half a sentence more: Only the porter.
+@fakt f_niemand22 gedanke
+# Nur der Träger
+= Only the porter
+Er hat Eimer gerückt und Türen aufgehalten, mit der Röhre in einer Decke unter dem Arm. Alle haben ihn gesehen. Keiner hat ihn mitgezählt.
+= He straightened buckets and held doors open, with the tube in a blanket under his arm. Everybody saw him. Nobody counted him.
+@ziel z_kamp22 wenn=f_niemand22 fertig=f_kamp22
+# Er heißt Kamp. Warum nimmt Herr Kamp den Rand? Denk an die Familie der Braut.
+= His name is Kamp. Why would Mr. Kamp take the edge? Think of the bride’s family.
+? Tante Edda heißt mit Nachnamen Haferkamp. Sprich es einmal langsam aus.
+= Aunt Edda’s surname is Haferkamp. Say it out loud, slowly.
+? Leg „Nur der Träger“ und „Ansgar“ zusammen.
+= Put “Only the porter” and “Ansgar” together.
+@schluss f_niemand22,f_ansgar22 gibt=f_kamp22
+Haferkamp. Kamp. Er hat sich gar nicht versteckt. Er hat nur vorne etwas weggelassen.
+= Haferkamp. Kamp. He wasn’t hiding at all. He only left something off at the front.
+@fakt f_kamp22 gedanke
+# Die hintere Hälfte
+= The back half
+Herr Kamp ist Ansgar Haferkamp. Er steht seit heute früh zehn Schritte neben seiner Schwester. Und er war es, der damals am rechten Rand stand.
+= Mr. Kamp is Ansgar Haferkamp. Since this morning he has been standing ten steps away from his sister. And he was the one at the right-hand edge back then.
+@ziel z_acht22 wenn=f_kamp22,f_keine22,f_schritte22,f_karte22,f_deckel22,m_blank22 fertig=ereignis:auktion22
+# Gleich ist es acht. Ansgar läuft dir nicht weg, er hat das Bild zu halten. Sag Herrn Zumbusch, dass es losgehen kann.
+= It is almost eight. Ansgar won’t run away, he has a picture to hold. Tell Mr. Zumbusch that he can start.
+? Herr Zumbusch steht in Saal vier hinter seinem Pult.
+= Mr. Zumbusch is standing behind his desk in Room Four.
+
+// ============================================================= Dritter Akt: Acht Uhr
+@ereignis auktion22 wenn=m_acht22 zeit=nacht zu=im_gang
+# Es schlägt acht
+= The clocks strike eight
+Neununddreißig Uhren schlagen acht. Die Rathausuhr lässt sich Zeit. Man soll ruhig merken, dass sie krank war.
+= Thirty-nine clocks strike eight. The town hall clock takes its time. People may as well notice that it has been ill.
+In Saal vier sitzen alle auf ihren Klappstühlen. Das Bild steht jetzt vorn auf einer Staffelei. Zwei weiße Handschuhe halten es von hinten fest.
+= In Room Four they are all sitting on their folding chairs. The picture is on an easel at the front now. Two white gloves are holding it steady from behind.
+Cosima Rehbein ist bis zur Tür mitgekommen. Mit einem Fuß ist sie im Saal. Der andere ist noch dagegen.
+= Cosima Rehbein has come along as far as the door. One foot is in the room. The other is still against it.
+ich: Fangen Sie an. Aber langsam.
+= Start. But slowly.
+konstantin: Ich kann nur bis drei zählen!
+= I can only count to three!
+ich: Dann zählen Sie in Vierteln.
+= Then count in quarters.
++personen renate=35.5/5.5 gisbert=36.5/5.5 edda=35.5/7.5 siebenhaar=41.5/7.5 zobel=ganz_hinten fatma=40.5/5.5 nachtweih=40.5/7.5 milo=an_der_stehleiter blank=an_den_schnittchen cosima=32.5/4.5 kamp=rechts_vom_bild konstantin=am_hammerpult
+@ziel z_hammer22 wenn=ereignis:auktion22 fertig=raetsel:r_gebote22
+# Herr Zumbusch sieht vor lauter Aufregung nur noch Hände. Stell dich neben den Hammer und hilf ihm.
+= Mr. Zumbusch is so nervous that all he can see is hands. Stand next to the hammer and help him.
+? Der Platz ist gleich neben seinem Pult, vorn rechts.
+= The place is right next to his desk, at the front on the right.
+@gespraech konstantin wenn=ereignis:auktion22,!raetsel:r_gebote22
+konstantin: Wer hat geboten? Die Dame mit dem Fächer? Der Herr mit der Nase? Früher habe ich einfach alle genommen!
+= Who made a bid? The lady with the fan? The gentleman with the nose? I used to just take everybody!
+@gespraech kamp wenn=ereignis:auktion22,!ereignis:weg22
+Er hält das Bild von hinten fest. Oder es hält ihn, das ist von hier aus schwer zu sagen.
+= He is holding the picture steady from behind. Or it is holding him, that is hard to tell from here.
+@gespraech renate wenn=ereignis:auktion22,!ereignis:roehre22
+renate: Ich kann da nicht hinsehen. Ist es schon verkauft? Nein? Und jetzt?
+= I can’t look. Has it been sold yet? No? How about now?
+@gespraech gisbert wenn=ereignis:auktion22,!ereignis:hund22
+gisbert: Ich sitze auf meinen Händen. Falls ich mich wieder verspreche.
+= I’m sitting on my hands. In case I say the wrong thing again.
+@gespraech edda wenn=ereignis:auktion22,!ereignis:hund22
+edda: Kindchen, ist das aufregend! Wie früher beim Singen, nur dass es diesmal ein anderer ist.
+= Isn’t this exciting, dear! Just like when I used to sing, only this time it’s somebody else.
+@gespraech siebenhaar wenn=ereignis:auktion22,!ereignis:hund22
+siebenhaar: Neunhundert Taler! Meine Frau weiß noch nichts davon. Es ist gewissermaßen auch ein offenes Ende.
+= Nine hundred thalers! My wife doesn’t know yet. That is an open ending, too, in a way.
+@gespraech zobel wenn=ereignis:auktion22,!ereignis:hund22
+zobel: Wissen Sie, wie selten ich etwas kaufe, das noch ganz ist? Ach so. Das ist es ja gar nicht.
+= Do you know how seldom I buy anything that’s still in one piece? Oh, I see. It isn’t.
+@gespraech nachtweih wenn=ereignis:auktion22,!ereignis:hund22
+nachtweih: So viele Leute, und alle sitzen. Ich habe vorhin aus Versehen die Stühle gegrüßt.
+= So many people, and all of them sitting down. I said good evening to the chairs just now, by mistake.
+@gespraech blank wenn=ereignis:auktion22,!ereignis:hund22
+blank: Ich habe den Stift zugeschraubt. Es ist ein ganz neues Gefühl.
+= I’ve put the cap back on my pen. It’s quite a new feeling.
+@gespraech milo wenn=ereignis:auktion22,!ereignis:hund22
+milo: Es tropft nicht mehr. Ich glaub, das Dach hört auch zu.
+= It’s stopped dripping. I think the roof’s listening, too.
+@gespraech cosima wenn=ereignis:auktion22,!ereignis:hund22
+cosima: Ein Fuß drin, ein Fuß draußen. Mehr verspreche ich nicht.
+= One foot in, one foot out. I’m not promising any more than that.
+@gespraech fatma wenn=ereignis:auktion22,!ereignis:hund22
+fatma: Leim ist warm. Pinsel ist da. Jetzt fehlt nur noch das, was fehlt.
+= The glue’s warm. I’ve got my brush. All that’s missing now is the missing bit.
+@stelle hammer22 ort=neben_dem_hammer wenn=ereignis:auktion22,!raetsel:r_gebote22
+# Neben dem Hammer
+= Next to the hammer
+Von hier sieht man alle Gesichter und die Rückseite vom Bild. Es ist ein bisschen wie auf einer Bühne. Man merkt, wer sich nur kratzt.
+= From here you can see every face and the back of the picture. It’s a little like being on a stage. You can tell who is only scratching.
++griff bieten_g22 raetsel=r_gebote22
+# „Fangen Sie an.“
+= “You may begin.”
+Herr Zumbusch hebt den Hammer. „Meine Damen und Herren“, sagt er. „Dürfte ich anfangen?“
+= Mr. Zumbusch raises the hammer. “Ladies and gentlemen,” he says. “Might I begin?”
+@raetsel r_gebote22 art=handgriff gibt=m_gebote22
+# Zum Ersten, zum Zweiten
+= Going once, going twice
+Wer wirklich bietet, schaut den Hammer an.
+= Anybody who is really bidding looks at the hammer.
+$ handgriff: "gebote"
+$ start: 400
+$ leute: "nachtweih,zobel,edda,siebenhaar,fatma,renate,gisbert,milo"
++gebot zobel geste=karte preis=450 nebenbei=edda:faecher,milo:winken schauen=renate
+Vierhundertfünfzig, ganz hinten. Für die Schadensabteilung.
+= Four hundred and fifty, right at the back. For the claims department.
++gebot siebenhaar geste=buch preis=600 nebenbei=gisbert:nase,zobel:niesen,nachtweih:strecken
+Sechshundert, mit Buch! Darf man das? Ich frage nur.
+= Six hundred, with a book! Is that allowed? I’m only asking.
++gebot zobel geste=karte preis=700 nebenbei=edda:faecher,fatma:strecken schauen=milo
+Siebenhundert, zum Ersten. Zum Ersten und ein bisschen.
+= Seven hundred, going once. Going once and a bit.
++gebot bild geste=finger preis=750 nebenbei=edda:faecher,milo:winken,siebenhaar:nase
+Siebenhundertfünfzig, von … Moment. Da vorn sitzt doch gar keiner.
+= Seven hundred and fifty, from … Wait. There isn’t anybody sitting there.
++gebot siebenhaar geste=buch preis=900 nebenbei=renate:nase,nachtweih:niesen schauen=gisbert
+Neunhundert, wieder mit Buch. Zum Ersten und ein halbes.
+= Nine hundred, with the book again. Going once and a half.
++gebot bild geste=finger preis=950 nebenbei=zobel:strecken,fatma:faecher schauen=edda
+Neunhundertfünfzig. Von rechts. Von sehr weit rechts.
+= Nine hundred and fifty. From the right. From very far to the right.
++gebot zobel geste=karte preis=1200 nebenbei=milo:niesen,gisbert:nase,edda:winken schauen=siebenhaar
+Tausendzweihundert! Mehr hat die Schadensabteilung nicht genehmigt.
+= One thousand two hundred! The claims department hasn’t approved any more than that.
++gebot bild geste=finger preis=1250 nebenbei=edda:faecher,nachtweih:strecken schauen=zobel,siebenhaar
+Tausendzweihundertfünfzig. Das Bild bietet mit. Das Bild bietet auf sich selbst!
+= One thousand two hundred and fifty. The picture is bidding. The picture is bidding on itself!
++protest nachtweih
+Ich habe nur dem Eimer zugenickt.
+= I was only nodding to the bucket.
++protest zobel
+Das war das Telefon, nicht ich.
+= That was the telephone, not me.
++protest edda
+Kindchen, mir ist nur warm.
+= I’m only warm, dear.
++protest siebenhaar
+Das war eine Fußnote.
+= That was a footnote.
++protest fatma
+Ich kauf doch kein halbes Bild, Schatz.
+= I’m not buying half a picture, darling.
++protest renate
+Ich bin schon drauf.
+= I’m already in it.
++protest gisbert
+Vielleicht. Nein.
+= Perhaps. No.
++protest milo
+Ich hab zwei Taler vierzig.
+= I’ve got two thalers forty.
++protest bild
+Der Handschuh hält nur fest.
+= The glove is only holding on.
+? Viele bewegen sich. Nur einer sieht dabei zum Hammer.
+= Lots of people are moving. Only one of them is looking at the hammer.
+? Wenn im Saal keiner zum Hammer sieht, dann schau nach rechts, auf den Rahmen.
+= If nobody in the room is looking at the hammer, look to the right, at the frame.
+! Drei Gebote kamen von einem weißen Finger auf dem Rahmen. Der Mann dahinter will das Bild kaufen. Er bietet auf sich selbst, und zwar alles, was er hat.
+= Three of the bids came from a white finger on the frame. The man behind it wants to buy the picture. He is bidding on himself, and he is bidding everything he has.
+
+@ereignis weg22 wenn=raetsel:r_gebote22 gibt=f_gebot22 zu=im_gang
+# „Dürfte ich fragen?“
+= “Might I ask?”
+konstantin: Tausendzweihundertfünfzig, zum Ersten. Zum Zweiten. Zum … Dürfte ich fragen, wer da bietet?
+= One thousand two hundred and fifty, going once. Going twice. Going … Might I ask who is bidding there?
+Früher hätte er einfach zugeschlagen. Zwölf Köpfe drehen sich nach rechts. Zwölf Leute sehen genau dorthin, wo er steht.
+= He used to just bring the hammer down. Twelve heads turn to the right. Twelve people are looking exactly at the spot where he is standing.
+Das hat er sich dreiundvierzig Jahre lang erspart.
+= That is what he has spared himself for forty-three years.
+Fatma ist die Schnellste. Sie hat die Staffelei, bevor sie kippt. Dahinter steht niemand mehr. Die Tür zum Packraum geht langsam wieder zu.
+= Fatma is the quickest. She has got hold of the easel before it tips. There is nobody behind it any more. The door to the packing room is slowly swinging shut.
+ich: Zählen Sie weiter. Ich hole den Rest.
+= Keep counting. I’ll fetch the rest.
+konstantin: Zum Zweiten. Zum Zweiten und ein Viertel.
+= Going twice. Going twice and a quarter.
++personen kamp=am_packtor
+@fakt f_gebot22 ding
+# Er bietet auf sich selbst
+= He is bidding on himself
+Das höchste Gebot kam von hinter dem Bild. Als alle hinsahen, lief Ansgar davon, durch den Packraum in den Hof. Zum zweiten Mal.
+= The highest bid came from behind the picture. When everybody looked, Ansgar ran away, through the packing room and out into the yard. For the second time.
+@gespraech konstantin wenn=ereignis:weg22,!ereignis:roehre22
+konstantin: Zum Zweiten und drei Achtel. Meine Tante hat recht. Man soll die Leute vorher fragen. Aber muss es so lange dauern?
+= Going twice and three eighths. My aunt is right. You should ask people first. But does it have to take so long?
+@ziel z_folgen22 wenn=ereignis:weg22 fertig=raetsel:r_folgen22
+# Damals ist ihm keiner nachgegangen. Geh ihm nach. Leise, damit er nicht wieder wegläuft.
+= Back then nobody went after him. Go after him. Quietly, so that he doesn’t run away again.
+? Durch den Packraum kommst du in den Hof.
+= You get to the yard through the packing room.
+@stelle tuer22 ort=am_bilderregal wenn=ereignis:weg22,!raetsel:r_folgen22
+# Die Tür zum Hof
+= The door to the yard
+Sie steht einen Spalt offen. Draußen raschelt es. Ein Lieferwagen geht auf und wieder zu.
+= It is open a crack. Something is rustling outside. A van door opens and shuts again.
++griff hinterher22 raetsel=r_folgen22
+# Warten und leise folgen
+= Wait, then follow quietly
+@raetsel r_folgen22 art=schleichen
+# Laub unter den Schuhen
+= Leaves underfoot
+Er hat die Röhre im Arm wie etwas, das schläft. Bleib hinter ihm, aber nicht zu nah.
+= He is holding the tube in his arms like something asleep. Stay behind him, but not too close.
+$ art: "folgen"
+$ wer: "kamp"
+$ start: "am_auktionswagen"
+$ schwer: "mittel"
+$ ich: "am_packtor"
+$ weg: [{"ort": "unter_dem_ahorn", "pause": 3, "umdrehen": true}, {"ort": "im_laub", "pause": 2, "umdrehen": true}, {"ort": "am_museumswagen", "pause": 3}, {"ort": "hofmitte", "pause": 1, "umdrehen": true}, {"ort": "am_hoftor", "pause": 5}]
++entdeckt
+Er bleibt stehen. Er schreibt etwas auf seinen Block und hält ihn unter die Laterne: „Bitte nicht nachkommen.“ Dann überlegt er und streicht das Nicht durch. Dann streicht er alles durch.
+= He stops. He writes something on his pad and holds it up under the lamp: “Please do not follow.” Then he thinks about it and crosses out the not. Then he crosses out all of it.
+Du gehst zurück zur Tür. Als du wieder hinaussiehst, steht er noch immer beim Wagen.
+= You go back to the door. When you look out again he is still standing by the van.
++verloren
+Nur noch Laub. Dann hörst du ihn doch: Er geht im Kreis. Er ist sehr gut im Weggehen, nur mit dem Ankommen hapert es.
+= Nothing but leaves. Then you do hear him after all: he is walking in circles. He is very good at leaving, it’s just the arriving he has trouble with.
+? Im Laub hört man jeden Schritt. Geh nur, wenn er auch geht.
+= You can hear every step in the leaves. Only walk when he is walking.
+@ereignis tor22 wenn=raetsel:r_folgen22 zu=im_laub
+# Das offene Tor
+= The open gate
+Das Hoftor steht offen. Dahinter sind die Straße, die Laternen und der Rest der Welt. Er bleibt davor stehen, die Röhre im Arm.
+= The yard gate is open. Beyond it are the street, the lamps and the rest of the world. He stops in front of it with the tube in his arms.
+Vor dreiundvierzig Jahren war es ein Gartentor.
+= Forty-three years ago it was a garden gate.
+Er steht lange da. Dann dreht er um. Er geht zu der Bank unter dem Ahorn, setzt sich an das eine Ende und lässt das andere frei.
+= He stands there for a long time. Then he turns round. He walks to the bench under the maple, sits down at one end and leaves the other end free.
++personen kamp=36.5/16.5
+@ziel z_stille22 wenn=ereignis:tor22 fertig=raetsel:r_stille22
+# Auf der Bank unter dem Ahorn ist noch Platz. Setz dich dazu. Und sag nichts.
+= There is room on the bench under the maple. Sit down next to him. And don’t say anything.
+? Die Bank steht im Hof unter dem großen Ahorn.
+= The bench is in the yard, under the big maple.
+@stelle bank22 ort=unter_dem_ahorn wenn=ereignis:tor22,!raetsel:r_stille22
+# Das freie Ende
+= The free end
+Eine Bank für zwei. Auf der anderen Seite sitzt ein Mann, der seit dreiundvierzig Jahren nicht gefragt werden will.
+= A bench for two. On the other side sits a man who hasn’t wanted to be asked anything for forty-three years.
++griff setzen22 raetsel=r_stille22
+# Dich neben ihn setzen
+= Sit down next to him
+@raetsel r_stille22 art=handgriff
+# Nichts sagen
+= Say nothing
+Er redet nur, wenn keiner fragt.
+= He will only talk if nobody asks.
+$ handgriff: "stille"
+$ bild: "bank"
++moment blatt22
+# Wegwischen
+= Brush it off
+Ein Ahornblatt landet auf deinem Knie. Es hat Zeit.
+= A maple leaf lands on your knee. It is in no hurry.
++moment frage22
+# „Geht es Ihnen gut?“
+= “Are you all right?”
+Er seufzt. Es gäbe da eine sehr naheliegende Frage.
+= He sighs. There is a very obvious question to ask.
++moment igel22
+# „Ein Igel!“
+= “A hedgehog!”
+Im Laubhaufen raschelt es. Jemand kommt heraus, sieht euch beide an und geht wieder hinein.
+= Something rustles in the pile of leaves. Somebody comes out, looks at the two of you and goes back in again.
++moment saal22
+# Auf die Uhr sehen
+= Look at your watch
+Drinnen ruft Herr Zumbusch: „Zum Zweiten und ein Drittel!“ Es klingt verzweifelt, aber richtig gerechnet.
+= Inside, Mr. Zumbusch is calling: “Going twice and a third!” It sounds desperate, but the arithmetic is correct.
++moment roehre_s22
+# Danach greifen
+= Reach for it
+Er nimmt die Röhre von den Knien und stellt sie zwischen euch auf die Bank.
+= He takes the tube off his knees and stands it on the bench between you.
++moment luft22
+# „Ja?“
+= “Yes?”
+Er holt Luft. Er lässt sie wieder hinaus. Er holt noch einmal Luft.
+= He takes a breath. He lets it out again. He takes another breath.
+? Leg die Hände in den Schoß. Es geht von allein.
+= Put your hands in your lap. It happens all by itself.
+! „Schön“, sagt jemand. Die Stimme klingt wie ein Scharnier, das man lange nicht gebraucht hat. „Schön, dass mal einer nicht fragt.“
+= “Nice,” says somebody. The voice sounds like a hinge that hasn’t been used for a long time. “Nice that for once somebody doesn’t ask.”
+@ziel z_reden22 wenn=raetsel:r_stille22 fertig=m_nie22
+# Er redet. Hör zu.
+= He is talking. Listen.
+? Sprich mit ihm, auf der Bank.
+= Talk to him, on the bench.
+@gespraech kamp wenn=raetsel:r_stille22,!ereignis:roehre22
+kamp: Haferkamp. Ansgar. Das haben Sie ja schon.
+= Haferkamp. Ansgar. But you’ve got that already.
++thema stimme22
+# Sie können ja reden.
+= So you can talk.
+kamp: Mit einem geht es. Mit zweien wird es eng. Ab drei schreibe ich.
+= With one person it’s all right. With two it gets tight. From three on I write.
++thema bestellt22 gibt=m_bestellt22
+# Haben Sie den Rand abschneiden lassen?
+= Did you have the edge cut off?
+kamp: Ich hab das Bild selbst hereingetragen. Es war noch halb eingepackt. Unten stand „Alle lachen über“, und drüber war ich. Mit offenem Mund. Weiter hab ich es nicht ausgepackt.
+= I carried the picture in myself. It was still half wrapped. At the bottom it said “Everyone laughing at”, and above that was me. With my mouth open. I didn’t unwrap it any further.
+kamp: Am selben Abend hatten wir noch ein Klavier für das Haus am Hang. Da saß eine Dame auf dem Flur. Sie hat gefragt: „Möchten Sie, dass der Rand wegbleibt?“
+= That same evening we had a piano to deliver to the House on the Slope. There was a lady sitting in the corridor. She asked: “Would you like the edge to be left out?”
+kamp: Ich hab gedacht: Dann können sie in Ruhe lachen.
+= I thought: then they can laugh in peace.
++thema kaufen22 wenn=m_bestellt22
+# Und warum haben Sie heute mitgeboten?
+= And why did you bid today?
+kamp: Ich wollte es mit nach Hause nehmen. Und umdrehen. Dann lachen sie die Wand an. Der macht das nichts.
+= I wanted to take it home. And turn it round. Then they’d be laughing at the wall. The wall wouldn’t mind.
++thema nah22 wenn=m_bestellt22
+# Ihre Schwester sitzt da drinnen.
+= Your sister is sitting in there.
+kamp: Weiß ich. Ich hab ihr heute früh den Stuhl hingestellt. Sie hat Danke gesagt. Sie hat mich nicht … Man sieht mich nicht. Darin bin ich gut.
+= I know. I put out her chair for her this morning. She said thank you. She didn’t … People don’t see me. I’m good at that.
++thema offen22 wenn=m_bestellt22 gibt=m_nie22
+# Haben Sie die Röhre je aufgemacht?
+= Have you ever opened the tube?
+kamp: Wozu? Ich weiß ja, wer drauf ist.
+= What for? I know who’s on it.
++zeige f_keine22
+kamp: Sie haben gedacht … eine von ihnen? Die ganze Zeit? Das wollte ich nicht. Ich wollte nur, dass ich fehle. Nicht, dass etwas fehlt.
+= They thought it was … one of them? All this time? I never wanted that. I only wanted me to be missing. Not for something to be missing.
++zeige f_blicke22 wenn=m_nie22 gibt=m_knie22
+ich: Acht Leute sehen auf denselben Punkt. Er liegt knapp über dem Gras. Höher als bis zum Knie reicht es nicht.
+= Eight people are looking at the same point. It’s just above the grass. It isn’t any higher than a knee.
+Er sieht auf sein Knie. Er war damals schon einen Kopf größer als alle anderen am Tisch.
+= He looks at his knee. Even back then he was a head taller than anybody else at the table.
+kamp: Da unten war ich nicht.
+= I wasn’t down there.
++nichts
+kamp: Das verstehe ich nicht. Aber Sie dürfen es noch mal sagen.
+= I don’t understand that. But you may say it again.
+@ziel z_zeigen22 wenn=m_nie22 fertig=ereignis:roehre22
+# Er glaubt, sie lachen über ihn. Du weißt, wohin sie wirklich sehen. Zeig es ihm.
+= He thinks they are laughing at him. You know where they are really looking. Show him.
+? Zeig ihm aus dem Notizbuch „Knapp über dem Gras“.
+= From your notebook, show him “Just above the grass”.
+@ereignis roehre22 wenn=m_knie22 gibt=f_streifen22 zu=unter_dem_ahorn
+# Siebenundfünfzig
+= Fifty-seven
+Er nimmt die Röhre auf den Schoß. Einen Deckel hat sie nicht mehr. Den hast du in der Manteltasche.
+= He takes the tube on his lap. It doesn’t have a lid any more. The lid is in your coat pocket.
+Das Papier kommt heraus wie eine Zunge. Er rollt es auf, eine Handbreit. Er rollt noch eine Handbreit. Du sitzt auf der falschen Seite. Du siehst nicht das Bild. Du siehst nur ihn.
+= The canvas comes out like a tongue. He unrolls a hand’s breadth. He unrolls another hand’s breadth. You are sitting on the wrong side. You can’t see the picture. You can only see him.
+Er sieht oben hin und verzieht das Gesicht. Dann wandern seine Augen nach unten. Sehr weit nach unten.
+= He looks at the top and pulls a face. Then his eyes travel downwards. A very long way down.
+Zuerst klingt es wie ein Husten. Dann klingt es wie ein rostiges Tor. Es dauert, bis du verstehst, was es ist. Er lacht.
+= At first it sounds like a cough. Then it sounds like a rusty gate. It takes you a while to realise what it is. He is laughing.
+kamp: Das müssen Sie … Nein. Das müssen die sehen!
+= You’ve got to see … No. They’ve got to see this!
+Er steht schon. Dann fällt ihm ein, wo er hinwill. Er setzt sich wieder.
+= He is already on his feet. Then he remembers where he is going. He sits down again.
+kamp: Da drinnen sind zwölf.
+= There are twelve of them in there.
+Er holt einen schmalen Streifen aus der Brieftasche und gibt ihn dir. „Den brauche ich dann wohl nicht mehr“, sagt er.
+= He takes a narrow strip from his wallet and gives it to you. “I suppose I won’t be needing that any more,” he says.
++wahl
+# Was rätst du ihm?
+= What do you advise him?
+++option redet22 gibt=g_zb_ansgar_redet
+# „Reden Sie. Es fehlt ja nur ein halber Satz.“
+= “Talk to them. It’s only half a sentence that’s missing.”
+kamp: Ein halber.
+= Half a one.
+Er übt auf dem ganzen Weg über den Hof. „Ich wünsche euch, dass. Ich wünsche euch, dass.“ Der Igel hört zu und lacht nicht.
+= He practises all the way across the yard. “I wish you both. I wish you both.” The hedgehog listens and doesn’t laugh.
+++option schreibt22 gibt=g_zb_ansgar_schreibt
+# „Schreiben Sie es auf. Jemand liest es vor.“
+= “Write it down. Somebody will read it out.”
+Er setzt den Block aufs Knie. Diesmal streicht er nichts durch. Er schreibt eine einzige Zeile, reißt das Blatt ab und faltet es nicht.
+= He rests the pad on his knee. This time he doesn’t cross anything out. He writes one single line, tears off the sheet and doesn’t fold it.
+kamp: So geht es. So habe ich es ja die ganze Zeit gemacht. Nur nie den richtigen Leuten.
+= That’ll do it. It’s what I’ve been doing all along. Just never for the right people.
++personen kamp=- ansgar=rechts_vom_bild
+@fakt f_streifen22 schrift bleibt
+# Der Streifen aus Buch siebenundfünfzig
+= The strip from book fifty-seven
+Er steckte dreiundvierzig Jahre in einer Brieftasche und ist krumm wie eine Hosentasche.
+= It spent forty-three years in a wallet and is as bent as a trouser pocket.
+- Von wem: Ansgar Haferkamp, Träger
+= Who from: Ansgar Haferkamp, porter
+- Welche Zeile macht ihm Angst: „Alle lachen über“
+= Which line frightens him: “Everyone laughing at”
+- Er sagt: „Dann können sie in Ruhe lachen.“
+= He says: “Then they can laugh in peace.”
+
+// ------------------------------------------------------------- Der Rand
+@ziel z_rand22 wenn=ereignis:roehre22 fertig=raetsel:r_rand22
+# Zurück in Saal vier! Herr Zumbusch hält sich gerade noch bei zum Zweiten und drei Viertel.
+= Back to Room Four! Mr. Zumbusch is just about holding out at going twice and three quarters.
+? Das Bild wartet in Saal vier, ohne Rahmen. Geh ganz nah heran.
+= The picture is waiting in Room Four, without its frame. Go right up to it.
+@gespraech konstantin wenn=ereignis:roehre22,!raetsel:r_rand22
+konstantin: Zum Zweiten und drei Viertel. Zum Zweiten und vier Fünftel. Beeilen Sie sich, ich konnte noch nie gut Brüche!
+= Going twice and three quarters. Going twice and four fifths. Do hurry, I was never any good at fractions!
+@gespraech ansgar wenn=ereignis:roehre22,!raetsel:r_rand22
+Er steht rechts neben dem Bild, wie den ganzen Tag. Nur sehen ihn diesmal alle. Er sieht nicht zurück. Aber er bleibt.
+= He is standing to the right of the picture, as he has all day. Only this time everybody can see him. He doesn’t look back. But he stays.
+ansgar: Machen Sie schnell. Bitte.
+= Be quick. Please.
+@gespraech renate wenn=ereignis:roehre22,!raetsel:r_rand22
+Renate Oswald sagt kein Wort. Sie sieht den Träger an. Dann seine Hände. Dann wieder den Träger. Gisbert hält ihre Handtasche.
+= Renate Oswald doesn’t say a word. She is looking at the porter. Then at his hands. Then at the porter again. Gisbert is holding her handbag.
+@stelle rand_s22 ort=vor_dem_bild wenn=ereignis:roehre22,!raetsel:r_rand22
+# Ohne Rahmen
+= Without its frame
+Frau Direktorin Blank hat unterschrieben, dass der Rahmen heruntergenommen werden darf. Diesmal hat sie es zweimal gelesen.
+= Director Blank has signed a form to say that the frame may be taken off. This time she read it twice.
+Fatma steht daneben und hält Leim, Pinsel und den Atem an.
+= Fatma is standing beside it, holding glue, a brush and her breath.
++griff anlegen22 raetsel=r_rand22
+# Den Rand anlegen
+= Put the edge in place
+Es ist so still im Saal, dass man den Eimer hört. Auch der gibt sich Mühe.
+= It is so quiet in the room that you can hear the bucket. Even the bucket is doing its best.
+@raetsel r_rand22 art=handgriff gibt=f_ganz22
+# Vierzig Zentimeter
+= Forty centimetres
+Dreiundvierzig Jahre war das aufgerollt.
+= This was rolled up for forty-three years.
+$ handgriff: "blicke"
+$ rand: true
++tafel
+Alle lachen über
+= Everyone laughing at
+den Hund hinter Ansgar.
+= the dog behind Ansgar.
++ausgerollt
+Ein blauer Anzug, ein offener Mund, ein Kärtchen. Und ganz unten, hinter seinen Schuhen, läuft ein Hund.
+= A blue suit, an open mouth, a little card. And right at the bottom, behind his shoes, a dog is running past.
+? Zieh den Streifen erst ganz auf. Dann schieb ihn an die rechte Kante.
+= Unroll the strip completely first. Then slide it up to the right-hand edge.
+! Der Hund hat eine ganze Kette Würste im Maul. Die letzte hängt noch auf der anderen Seite vom Schnitt, im Gras. Er sieht sehr glücklich aus.
+= The dog has a whole string of sausages in his mouth. The last one is still on the other side of the cut, in the grass. He looks very happy.
+! Drei Meter zwanzig. Und auf dem Schild steht endlich, worüber.
+= Three metres twenty. And at last the plate says what about.
+@fakt f_ganz22 ding
+# Alle lachen über den Hund hinter Ansgar
+= Everyone laughing at the dog behind Ansgar
+Mitten in der Rede lief der Hund vom Nachbarn mit der Wurstkette hinter Ansgar über die Wiese. Alle haben ihn gesehen. Nur einer nicht. Der stand davor.
+= In the middle of the speech the neighbour’s dog ran across the grass behind Ansgar with the string of sausages. Everybody saw him. Except for one. He was standing in front.
+@ereignis hund22 wenn=raetsel:r_rand22 zu=vor_dem_bild
+# Der Hund
+= The dog
+Einen Augenblick lang sagt niemand etwas. Auf dem Bild lachen neun Leute, und davor stehen zwölf und sehen auf eine Stelle knapp über dem Gras.
+= For a moment nobody says anything. In the picture nine people are laughing, and in front of it twelve people are looking at a spot just above the grass.
+renate: Der Hund.
+= The dog.
+Dann, viel lauter:
+= Then, much louder:
+renate: Schorschs Hund! Mit den Würsten! Mit der ganzen Kette! Er ist zweimal um den Flieder gelaufen!
+= Schorsch’s dog! With the sausages! With the whole string! He ran round the lilac twice!
+Sie lacht. Sie lacht genau wie auf dem Bild. Es ist dasselbe Lachen, es ist nur dreiundvierzig Jahre lang nicht benutzt worden.
+= She laughs. She laughs exactly as she does in the picture. It is the same laugh, it just hasn’t been used for forty-three years.
+renate: Das war es! Das habe ich nicht mehr gewusst. Ich hab mich umgedreht, und du warst weg, und von da an wusste ich nur noch, dass du weg warst.
+= That was it! I’d forgotten. I turned round and you were gone, and from then on the only thing I knew was that you were gone.
+Er schaut auf das Bild. Er schaut auf seine Schwester. Hinter ihm geht die Tür ganz auf.
+= He looks at the picture. He looks at his sister. Behind him the door opens all the way.
+cosima: Links herum. Er ist links herum um den Flieder.
+= To the left. He ran round the lilac to the left.
+Cosima Rehbein steht im Saal. Mit beiden Füßen.
+= Cosima Rehbein is standing in the room. With both feet.
+siebenhaar: Dreihundertzwölf Seiten!
+= Three hundred and twelve pages!
+Der Professor ist aufgestanden. Alle rechnen mit dem Schlimmsten.
+= The professor has risen to his feet. Everybody expects the worst.
+siebenhaar: Dreihundertzwölf Seiten, und es ist ein Hund! Das ist ja herrlich! Dann muss ich ja noch einmal ganz von vorn anfangen!
+= Three hundred and twelve pages, and it’s a dog! But that’s wonderful! That means I’ll have to start again right from the beginning!
+gisbert: Was denn für ein Hund?
+= What dog?
+Alle drehen sich zu ihm um.
+= Everybody turns round to him.
+renate: Den hast du nicht gesehen? Der ist doch mitten durch die Wiese gelaufen!
+= You didn’t see it? It ran right across the grass!
+gisbert: Ich hab dich angesehen.
+= I was looking at you.
++personen cosima=im_gang siebenhaar=39.5/4.5 renate=37.5/3.5
+@gespraech renate wenn=ereignis:hund22,!ereignis:apfel22
+renate: Er hat dieselben Ohren. Dass ich die nicht gesehen habe! Er stand den ganzen Tag da.
+= He’s got the same ears. How could I not have seen them! He was standing there all day.
+@gespraech gisbert wenn=ereignis:hund22,!ereignis:apfel22
+gisbert: Ein Hund also. Ich hatte immer Angst, es geht um das Vielleicht.
+= So it was a dog. I was always afraid it was about the perhaps.
+@gespraech edda wenn=ereignis:hund22,!ereignis:apfel22
+edda: Dann hat gar keiner über mein Lied gelacht? Oh. Dann schulde ich den Leuten noch eine vierte Strophe.
+= So nobody was laughing at my song at all? Oh. Then I still owe people a fourth verse.
+@gespraech siebenhaar wenn=ereignis:hund22,!ereignis:apfel22
+siebenhaar: Sehen Sie die Haltung? Das linke Ohr! Das ist kein gewöhnlicher Hund, das ist ein Standpunkt!
+= Do you see the way he holds himself? That left ear! That is no ordinary dog, that is a point of view!
+@gespraech zobel wenn=ereignis:hund22,!ereignis:apfel22
+zobel: Eine ganze Kette Würste. Und der Nachbar war bestimmt nicht versichert.
+= A whole string of sausages. And I bet the neighbour wasn’t insured.
+@gespraech blank wenn=ereignis:hund22,!ereignis:apfel22
+blank: Dreiundvierzig Jahre hing das Schild da. Ich habe immer nur den ersten Satz gelesen. Es war ja auch nur einer. Und der war nicht fertig.
+= That plate hung there for forty-three years. I only ever read the first sentence. Well, there was only the one. And it wasn’t finished.
+@gespraech nachtweih wenn=ereignis:hund22,!ereignis:apfel22
+nachtweih: Zehn. Und ein Hund. Mein Vorgänger hat sich gar nicht verzählt. Das muss ich ihm morgen erzählen. Er wohnt jetzt am Meer.
+= Ten. And a dog. My predecessor hadn’t miscounted at all. I must tell him tomorrow. He lives by the sea now.
+@gespraech milo wenn=ereignis:hund22,!ereignis:apfel22
+milo: Der Hund ist super. Der guckt als Einziger geradeaus.
+= The dog’s brilliant. He’s the only one looking straight ahead.
+@gespraech cosima wenn=ereignis:hund22,!ereignis:apfel22
+cosima: Der Ellbogen ist zu lang. Das sehe ich jetzt erst. Dreiundvierzig Jahre hab ich mich über den falschen Ellbogen geärgert.
+= The elbow’s too long. I’ve only just noticed. For forty-three years I’ve been annoyed about the wrong elbow.
+@gespraech fatma wenn=ereignis:hund22,!ereignis:apfel22
+fatma: Hält. Der Hund hat jetzt eine Naht, aber das macht ihm nichts, der läuft weiter.
+= It’s holding. The dog has got a join in him now, but he doesn’t mind, he just keeps running.
+@ziel z_rede22 wenn=ereignis:hund22 fertig=ereignis:rede22
+# In diesem Saal ist noch ein halber Satz offen. Er steht rechts neben dem Bild.
+= There is still half a sentence missing in this room. It is standing to the right of the picture.
+? Sprich mit Ansgar.
+= Talk to Ansgar.
+@gespraech ansgar wenn=ereignis:hund22,!ereignis:rede22
+Er zieht die weißen Handschuhe aus. Erst den linken, dann den rechten. Er hat sehr rote Ohren.
+= He takes off the white gloves. First the left one, then the right one. His ears are very red.
++thema laut22 wenn=g_zb_ansgar_redet gibt=m_rede22
+# Jetzt.
+= Now.
+ansgar: Liebe Renate. Lieber Gisbert. Ich rede nicht gern. Darum sage ich nur einen einzigen Satz. Ich wünsche euch, dass …
+= Dear Renate. Dear Gisbert. I don’t like speaking. So I’ll only say one single sentence. I wish you both …
+Er hört auf. Diesmal lacht keiner. Er dreht sich trotzdem um. Hinter ihm ist kein Hund.
+= He stops. This time nobody laughs. He turns round all the same. There is no dog behind him.
+ansgar: … dass immer einer fragt, wo der andere ist.
+= … that one of you will always ask where the other one is.
++thema leise22 wenn=g_zb_ansgar_schreibt gibt=m_rede22
+# Darf ich das Blatt weitergeben?
+= May I pass the sheet on?
+Er nickt. Renate nimmt es mit beiden Händen. Sie liest laut, und er steht daneben und bewegt die Lippen mit.
+= He nods. Renate takes it with both hands. She reads it aloud, and he stands beside her and moves his lips along with it.
+renate: „Liebe Renate, lieber Gisbert. Ich wünsche euch, dass immer einer fragt, wo der andere ist.“
+= “Dear Renate, dear Gisbert. I wish you both that one of you will always ask where the other one is.”
+„Punkt“, sagt er dann, laut und deutlich. Es war ihm wichtig, dass einer dasteht.
+= “Full stop,” he says then, loud and clear. It mattered to him that there should be one.
+@ereignis rede22 wenn=m_rede22 zu=vor_dem_bild
+# Der zehnte Stuhl
+= The tenth chair
+renate: Ich hab gefragt. Dreiundvierzig Jahre hab ich gefragt.
+= I did ask. I asked for forty-three years.
+ansgar: Ich hab nur gehört, dass ihr gelacht habt.
+= I only heard you laughing.
+Sie geht zu ihm. Es sind genau zehn Schritte. Sie nimmt ihn am Ärmel, so, wie man jemanden nimmt, der sonst wieder geht.
+= She walks over to him. It is exactly ten steps. She takes him by the sleeve, the way you take hold of somebody who might otherwise leave again.
+Gisbert steht auf und klappt einen Stuhl auf. Er stellt ihn in die erste Reihe, ganz rechts.
+= Gisbert gets up and unfolds a chair. He puts it in the front row, on the far right.
+gisbert: Der war die ganze Zeit frei.
+= That one’s been free all along.
+Es ist so still, dass man den Eimer hört. Dann hört man noch etwas. Es ist Tante Edda. Sie summt „Das Reh am Bach“. Bei der dritten Strophe summen alle mit.
+= It is so quiet that you can hear the bucket. Then you can hear something else. It is Aunt Edda. She is humming “The Deer by the Brook”. By the third verse everybody is humming along.
+konstantin: Zum Zweiten und neun Zehntel. Ich frage ja nur!
+= Going twice and nine tenths. I’m only asking!
++personen ansgar=42.5/5.5 renate=41.5/5.5 gisbert=40.5/5.5 fatma=36.5/3.5 siebenhaar=41.5/7.5
+
+// ------------------------------------------------------------- Der Hammer
+@ziel z_dritten22 wenn=ereignis:rede22 fertig=ereignis:apfel22
+# Herr Zumbusch hält seit einer Stunde den Hammer hoch. Erlöse ihn.
+= Mr. Zumbusch has been holding up his hammer for an hour. Put him out of his misery.
+? Er steht hinter seinem Pult, und sein Arm zittert.
+= He is standing behind his desk, and his arm is trembling.
+@gespraech konstantin wenn=ereignis:rede22,!ereignis:zuschlag22
+konstantin: Drei Meter zwanzig, zum Ersten. Das Maß stimmt, zum Zweiten. Das höchste Gebot hat der Herr auf dem zehnten Stuhl. Darf ich jetzt?
+= Three metres twenty, going once. The measurements are correct, going twice. The highest bid was made by the gentleman on the tenth chair. May I do it now?
++thema dritten22 gibt=m_dritten22
+# Zum Dritten.
+= Gone.
+Der Hammer fällt. Er fällt auf das Pult und auf keinen einzigen Fuß.
+= The hammer falls. It falls on the desk and not on anybody’s foot.
++nichts
+konstantin: Bitte! Ich spüre den Arm nicht mehr. Dürfte ich vorher zuschlagen?
+= Please! I can’t feel my arm any more. Might I bring the hammer down first?
+@ereignis zuschlag22 wenn=m_dritten22 zu=vor_dem_bild
+# Zugeschlagen
+= Sold
+Ansgar Haferkamp gehört jetzt ein Bild, auf dem alle über einen Hund lachen. Umdrehen will er es nicht mehr.
+= Ansgar Haferkamp now owns a picture in which everyone is laughing at a dog. He no longer wants to turn it round.
+ansgar: Und wohin damit? Ich hab ein Zimmer. Das Bild ist länger als das Zimmer.
+= So where do I put it? I’ve got one room. The picture’s longer than the room.
+Er sieht dich an. Renate sieht dich an. Neun Leute auf dem Bild sehen den Hund an.
+= He looks at you. Renate looks at you. Nine people in the picture look at the dog.
++wahl
+# Wohin gehört das Bild?
+= Where does the picture belong?
+++option haengt22 gibt=g_zb_bild_haengt
+# Hierher. Damit es alle zu Ende lesen können.
+= Here. So that everybody can read it to the end.
+ansgar: Als Leihgabe. Nur bis Montag.
+= On loan. Only till Monday.
+Alle lachen, sogar die Direktorin. Von welchem Montag er redet, fragt niemand. Herr Nachtweih schreibt schon ins Heft: „Guten Abend, alle zehn. Guten Abend, Hund.“
+= Everybody laughs, even the director. Nobody asks which Monday he means. Mr. Nachtweih is already writing in his book: “Good evening, all ten. Good evening, dog.”
+++option geht22 gibt=g_zb_bild_geht
+# Zu Renate und Gisbert. Es war ein Hochzeitsgeschenk.
+= To Renate and Gisbert. It was a wedding present.
+renate: So eine lange Wand haben wir gar nicht!
+= We haven’t got a wall that long!
+gisbert: Dann nehmen wir eben den Schrank raus.
+= Then we’ll just take out the wardrobe.
+ansgar: Den trage ich.
+= I’ll carry it.
+Cosima Rehbein sagt nichts. Sie holt nur das alte Kärtchen aus der Manteltasche: „Zur Hochzeit. Mit etwas Verspätung.“ Das letzte Wort schreibt sie eben noch dazu.
+= Cosima Rehbein says nothing. She just takes the old card out of her coat pocket: “On your wedding day.” She adds a few words on the spot: “A little late.”
+@ereignis apfel22 wenn=ereignis:zuschlag22 zu=im_gang
+# Äpfel
+= Apples
+Herr Zumbusch hat schon eingepackt. Dann sieht er zum Loch im Dach und packt den Hammer wieder aus.
+= Mr. Zumbusch has already packed up. Then he looks at the hole in the roof and unpacks his hammer again.
+konstantin: Frau Rehbein, dürfte ich Sie etwas fragen? Dürfte ich Ihre Äpfel versteigern?
+= Ms. Rehbein, might I ask you something? Might I auction your apples?
+cosima: Äpfel gehen nicht weg.
+= Apples never go.
+konstantin: Zum Ersten?
+= Going once?
+Frau Zobel lässt das Telefon sinken. „Heiter und unbeschädigt“, sagt sie andächtig. „Ich nehme zwanzig.“ Die Direktorin nimmt einen und liest vorher das Kleingedruckte. Tante Edda nimmt den mit dem Wurm.
+= Ms. Zobel lowers her telephone. “Cheerful and undamaged,” she says reverently. “I’ll take twenty.” The director takes one and reads the small print first. Aunt Edda takes the one with the worm.
+Eine Viertelstunde später hat das Museum ein Dach. In der Halle hängen dreiundvierzig Nägel und kein einziger Apfel.
+= A quarter of an hour later the museum has a roof. In the hall there are forty-three nails and not a single apple.
+konstantin: Weg.
+= Gone.
+Cosima Rehbein sieht die leere Wand an, lange und mit schiefem Kopf. Dann zieht sie den Pinsel hinter dem Ohr hervor.
+= Cosima Rehbein looks at the empty wall, for a long time and with her head on one side. Then she takes the brush from behind her ear.
+cosima: Dann muss ich jetzt wohl wieder Leute malen.
+= Then I suppose I’ll have to go back to painting people.
++personen milo=20.5/16.5 fatma=hofmitte cosima=an_den_aepfeln nachtweih=an_den_eimern renate=41.5/3.5 gisbert=42.5/4.5
+@ziel z_ende22 wenn=ereignis:apfel22 fertig=ereignis:schluss22
+# Milo sitzt draußen im Hof auf der Bank. Fatma hat etwas für dich. Sag gute Nacht und geh hinaus.
+= Milo is sitting on the bench out in the yard. Fatma has something for you. Say good night and go outside.
+? In den Hof kommst du durch die Wächterstube oder durch den Packraum.
+= You can get to the yard through the guard’s room or the packing room.
+? Fatma steht mitten im Hof.
+= Fatma is standing in the middle of the yard.
+@gespraech renate wenn=ereignis:apfel22
+renate: Er wohnt vier Straßen weiter. Vier! Ich hab in jedem Telefonbuch gesucht, von hier bis ans Meer.
+= He lives four streets away. Four! I looked in every telephone book from here to the sea.
+renate: Haferkamp und Kamp. Ich hätte nur einmal unter K nachsehen müssen.
+= Haferkamp and Kamp. I should have looked under K just once.
+@gespraech gisbert wenn=ereignis:apfel22
+gisbert: Sie haben mich gefragt, ob ich ihn am Donnerstag zum Essen einladen möchte. Ich hab ja gesagt. Einfach so.
+= They asked me if I’d like to invite him to dinner on Thursday. I said yes. Just like that.
+@gespraech ansgar wenn=ereignis:apfel22
+ansgar: Fünf Leute. Ich hab eben mit fünf Leuten geredet. Gleichzeitig.
+= Five people. I’ve just talked to five people. All at once.
++thema hedda22
+# Wissen Sie noch, wie die Dame hieß? Im Haus am Hang?
+= Do you remember what the lady’s name was? At the House on the Slope?
+ansgar: Nein. Ich hab sie nicht gefragt. Aber sie hat mir die Tür aufgehalten, für das Klavier. Und sie hat gesagt: „Der Nächste, der fragt, bekommt Kuchen.“
+= No. I didn’t ask her. But she held the door open for me, for the piano. And she said: “The next person to ask gets cake.”
+@gespraech edda wenn=ereignis:apfel22
+edda: Vier Strophen, und keiner hat gelacht. Ich bin fast ein bisschen enttäuscht.
+= Four verses, and nobody laughed. I’m almost a little disappointed.
+@gespraech siebenhaar wenn=ereignis:apfel22
+siebenhaar: „Der Hund als Zustand der Welt.“ Zwei Bände. Ich habe sie sogar gefragt, zum Ersten: Worüber? Und sie hat geantwortet! Warum macht das eigentlich niemand?
+= “The Dog as the State of the World.” Two volumes. I even asked her at last: at what? And she answered! Why does nobody ever do that?
+@gespraech zobel wenn=ereignis:apfel22
+zobel: Der Teppich ist auch wieder da. Er war in der Badewanne. Man muss die Leute nur ausreden lassen.
+= The carpet has turned up as well. It was in the bathtub. You only have to let people finish.
+@gespraech blank wenn=ereignis:apfel22
+blank: Ich habe heute drei ganze Seiten gelesen. Auf der letzten stand etwas über mich. Es war sehr nett.
+= I read three whole pages today. On the last one there was something about me. It was very kind.
+@gespraech konstantin wenn=ereignis:apfel22
+konstantin: Dreiundzwanzig Fragen an einem Tag. Und niemand hat mich hinausgeworfen. Darf ich mich bedanken?
+= Twenty-three questions in one day. And nobody threw me out. May I say thank you?
+ich: Zum Ersten.
+= Going once.
+@gespraech cosima wenn=ereignis:apfel22
+cosima: Renate sitzt mir am Dienstag. Mit Schleier. Sie will unbedingt den Schleier.
+= Renate’s sitting for me on Tuesday. With the veil. She insists on the veil.
+@gespraech nachtweih wenn=ereignis:apfel22
+nachtweih: Guten Abend. Ach, ist das schön, wenn es wieder stimmt.
+= Good evening. Oh, how lovely when it’s right again.
+@gespraech milo wenn=ereignis:apfel22,!ereignis:schluss22
+Milo hat ein neues Blatt angefangen. Es ist noch leer. Nur am Rand hat er schon etwas gemalt.
+= Milo has started a new sheet. It is still empty. He has only drawn something at the edge.
+milo: Ich fang jetzt immer am Rand an. Zur Sicherheit.
+= I always start at the edge now. To be on the safe side.
+@gespraech fatma wenn=ereignis:apfel22,!ereignis:schluss22
+fatma: Hier, Schatz. Lag heute früh im Kasten. Ich hab’s vor lauter Bild vergessen.
+= Here, darling. It was in the letterbox this morning. What with the picture, I forgot all about it.
++thema post22 gibt=m_post22
+# Von wem?
+= Who from?
+fatma: Lies erst mal, was da steht. Und dann, von wem.
+= Read what it says first. And then who from.
++nichts
+fatma: Erst die Post, Schatz.
+= Post first, darling.
+@ereignis schluss22 wenn=m_post22 zu=an_der_hofbank
+# Am Rand
+= At the edge
+Eine Postkarte. Vorn ist das Haus am Hang, mit Schnee darauf, obwohl noch gar keiner liegt. Hinten stehen drei Zeilen in einer Schrift, die du inzwischen kennst.
+= A postcard. On the front is the House on the Slope with snow on it, although there isn’t any yet. On the back are three lines in a hand you know by now.
+„Kommen Sie im November. Bringen Sie eine Frage mit, die mir noch niemand gestellt hat. Ich habe schon hundert. Hedda Brandt.“
+= “Come in November. Bring a question that nobody has ever asked me. I have a hundred already. Hedda Brandt.”
+Milo liest mit. Dann sieht er wieder auf sein Blatt. Am Rand ist ein Ärmel. Er ist blau.
+= Milo reads it with you. Then he looks at his sheet again. At the edge there is a sleeve. It is blue.
+milo: Ich hab gesagt, da ist einer zufällig vorbeigelaufen.
+= I said it was somebody who just happened to be walking past.
+ich: Und jetzt?
+= And now?
+Über euch lässt der Ahorn ein Blatt los. Es nimmt sich Zeit.
+= Above you the maple lets go of a leaf. It takes its time.
+milo: Jetzt glaub ich, am Rand ist nie einer zufällig.
+= Now I think nobody is ever at the edge just by chance.

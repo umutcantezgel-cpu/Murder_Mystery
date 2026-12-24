@@ -89,16 +89,24 @@ class Klangquellen {
     'schiff_vordeck': 'quelle_herren',
     'tretschwan': 'quelle_schwan',
     'pensionskueche': 'quelle_eierkocher',
+    // Die Schule am Lindenwall: Fritzi spielt gegen sich selbst, fünf Kugeln, ein übermüdeter Kopierer, ein Gulasch, ein Leimtopf.
+    'schulhof': 'quelle_tischtennis',
+    'physiksaal': 'quelle_kugelstoss',
+    'lehrerzimmer': 'quelle_kopierer',
+    'mensa': 'quelle_gulasch',
+    'schulhof/werkstatt': 'quelle_werkstatt',
   };
 
   /// Was gerade anders läuft als sonst: Gestalt oder Raum → Schleife, `null`
   /// steht still. In den Kapiteln fällt der Motor aus, und jemand legt eine
-  /// Platte auf, siehe `kapitelGeraete` in geschichte.dart.
+  /// Platte auf, siehe `kapitelGeraete` in geschichte.dart. `klang/<raum>` gibt
+  /// einem Raum eine andere Atmosphäre als in [raumklang].
   Map<String, String?> get geraete => _geraete;
   Map<String, String?> _geraete = const {};
   set geraete(Map<String, String?> neu) {
     if (mapEquals(neu, _geraete)) return;
     _geraete = neu;
+    _treu = 0;
     if (_karte case final k?) _orte = orte(k, neu);
   }
 
@@ -186,6 +194,13 @@ class Klangquellen {
     'pensionskueche': 'atmo_pension',
     'diele': 'atmo_pension',
     'zimmer_vier': 'atmo_pension',
+    // Achtundzwanzig Kinder atmen anders als eine leere Turnhalle, und unter dem Blech der Kuppel knackt es.
+    'schulhof': 'atmo_schulhof',
+    'klasse': 'atmo_klasse',
+    'physiksaal': 'atmo_klasse',
+    'kartenraum': 'atmo_klasse',
+    'turnhalle': 'atmo_turnhalle',
+    'sternwarte': 'atmo_sternwarte',
   };
 
   /// Ab dieser Entfernung (Kacheln) ist nichts mehr zu hören.
@@ -199,8 +214,9 @@ class Klangquellen {
   /// klopft es unter der Bühne, und im Foyer tutet ein Hörer, der noch schwingt.
   /// Herrn Habichts einzelne Töne hört man auf der ganzen Station, und wer im
   /// Studio steht, hört nebenan zwei Maschinen. Am Hafen wartet Frieda mit
-  /// laufendem Motor, und auf dem See hört man fünf Herren, die nicht singen.
-  static const weit = {'quelle_klavierdunkel': 40.0, 'quelle_tippen': 14.0, 'quelle_seilrad': 18.0, 'quelle_gans': 15.0, 'quelle_geige': 19.0, 'quelle_kasper': 15.0, 'quelle_fegen': 10.0, 'quelle_marktbrunnen': 9.0, 'quelle_hauskonzert': 30.0, 'quelle_viertakt': 11.0, 'quelle_foyer': 15.0, 'quelle_rohrklopfen': 14.0, 'quelle_hoererpendelt': 20.0, 'quelle_einzeltoene': 26.0, 'quelle_rositippt': 16.0, 'quelle_barkasse': 13.0, 'quelle_klapptafel': 12.0, 'quelle_herren': 14.0, 'quelle_mueller': 11.0};
+  /// laufendem Motor, auf dem See hört man fünf Herren, die nicht singen, und auf
+  /// dem Schulhof einen Ball.
+  static const weit = {'quelle_klavierdunkel': 40.0, 'quelle_tippen': 14.0, 'quelle_seilrad': 18.0, 'quelle_gans': 15.0, 'quelle_geige': 19.0, 'quelle_kasper': 15.0, 'quelle_fegen': 10.0, 'quelle_marktbrunnen': 9.0, 'quelle_hauskonzert': 30.0, 'quelle_viertakt': 11.0, 'quelle_foyer': 15.0, 'quelle_rohrklopfen': 14.0, 'quelle_hoererpendelt': 20.0, 'quelle_einzeltoene': 26.0, 'quelle_rositippt': 16.0, 'quelle_barkasse': 13.0, 'quelle_klapptafel': 12.0, 'quelle_herren': 14.0, 'quelle_mueller': 11.0, 'quelle_tischtennis': 12.0};
 
   /// Was im Fahrstuhlschacht zusammenkommt, wenn es irgendwo im Haus klingt, und
   /// auf welcher Seite man es hört. Alle Stockwerke auf einmal, siehe [_imSchacht].
@@ -241,7 +257,7 @@ class Klangquellen {
     if (raum != null) {
       _treu = raum.id == _raum ? _treu + 1 : 0;
       _raum = raum.id;
-      if (_treu == 2) Klang.instanz.raumAtmosphaere(raumklang['${karte.map.rooms.first.id}/$_raum'] ?? raumklang[_raum]);
+      if (_treu == 2) Klang.instanz.raumAtmosphaere(_geraete['klang/$_raum'] ?? raumklang['${karte.map.rooms.first.id}/$_raum'] ?? raumklang[_raum]);
     }
     Klang.instanz.ortsklaenge(anStelle(karte, [..._orte, ...?lebendes?.call()], x, y), draussen: raum?.outdoor ?? true);
   }
@@ -251,7 +267,7 @@ class Klangquellen {
         for (final p in karte.map.props)
           if (_schleife(p, geraete) case final name?) (name, p.x + 0.5, p.y + 0.5),
         for (final r in karte.map.rooms)
-          if (geraete.containsKey(r.id) ? geraete[r.id] : raeume[r.id] case final name?) (name, r.x + r.w / 2, r.y + r.h / 2),
+          if (geraete.containsKey(r.id) ? geraete[r.id] : raeume['${karte.map.rooms.first.id}/${r.id}'] ?? raeume[r.id] case final name?) (name, r.x + r.w / 2, r.y + r.h / 2),
       ];
 
   static String? _schleife(PropDef p, Map<String, String?> geraete) {

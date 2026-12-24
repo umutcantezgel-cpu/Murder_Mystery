@@ -21,6 +21,7 @@ import 'kulisse_moor.dart';
 import 'kulisse_schloss.dart';
 import 'kulisse_sendehoehe.dart';
 import 'kulisse_tal.dart';
+import 'laub.dart';
 import 'lighting.dart';
 import 'palette.dart';
 import 'palme.dart';
@@ -815,6 +816,15 @@ class _Plan {
     for (var y = 1; y < h; y++) {
       if (y % 8 < 5) setze('poller', w + 2, y, rng, farbe: y % 8 == 4 ? null : 'o');
     }
+    if (wetter == 'laub') {
+      // Zwei Baumreihen am Markt, im Oktober das Schönste daran.
+      for (var x = 2; x < w + 6; x += 5) {
+        setze('baum', x, h + 5 + (x ~/ 5) % 2 * 3, rng, groesse: 0.95 + rng.nextDouble() * 0.35, rand: 1);
+      }
+      for (var y = 3; y < h; y += 5) {
+        setze('baum', w + 5, y, rng, groesse: 0.95 + rng.nextDouble() * 0.35, rand: 1);
+      }
+    }
     for (final t in _ringGeordnet) {
       final d = abstand[t]!;
       if (t.x < 0 || t.y < 0 || d < 3 || d > 10) continue;
@@ -823,11 +833,26 @@ class _Plan {
         setze('kuebel', t.x, t.y, rng, rand: 1);
       } else if (wahl < 0.034) {
         setze('raeder', t.x, t.y, rng, rand: 1);
-      } else if (wahl < 0.06 && d > 6) {
+      } else if (wahl < (wetter == 'laub' ? 0.11 : 0.06) && d > (wetter == 'laub' ? 4 : 6)) {
         setze('baum', t.x, t.y, rng, groesse: 0.8 + rng.nextDouble() * 0.2, rand: 1);
       }
     }
     zeichen.add((c) => s.male(c, spiegel, reichweite.toDouble()));
+    if (wetter == 'laub') zeichen.add(_laub);
+  }
+
+  /// Herbst auf dem Markt: Blätter auf dem Pflaster, dicht unter den Bäumen.
+  void _laub(Canvas c) {
+    final rng = Rng(0x6c617562);
+    final baeume = [for (final d in dinge) if (d.art == 'baum') Offset(d.x + 0.5, d.y + 0.5)];
+    for (final t in _ringGeordnet) {
+      final d = deckkraft(abstand[t]!);
+      if (d < 0.15) continue;
+      final m = Offset(t.x + 0.5, t.y + 0.5);
+      final nah = baeume.isEmpty ? 9.0 : baeume.map((b) => (b - m).distance).reduce(math.min);
+      final n = nah < 1.2 ? 22 : nah < 2.4 ? 13 : nah < 3.6 ? 5 : rng.nextInt(3);
+      Laub.streue(c, Rect.fromLTWH(t.x.toDouble(), t.y.toDouble(), 1, 1), n, rng);
+    }
   }
 
   void _tannenhoehe(Rng rng) {

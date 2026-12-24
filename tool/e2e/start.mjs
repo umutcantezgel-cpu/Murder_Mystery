@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { starteBrowser } from './browser.mjs';
+import { plakatInsBild } from './plakat.mjs';
 import { starteServer } from './server.mjs';
 
 const repo = path.resolve(import.meta.dirname, '../..');
@@ -39,7 +40,7 @@ try {
     await semantics.evaluate((element) => element.click());
     await page.getByRole('button', { name: 'Geschichte beginnen', exact: true }).waitFor({ timeout: 30000 });
     const akte = page.getByRole('button', { name: /Spuk im Schlosskeller/ });
-    await akte.waitFor({ state: 'attached', timeout: 30000 });
+    await plakatInsBild(page, akte);
     assert.equal(await akte.count(), 1, 'Die Akte ist genau einmal als Plakat da');
     for (const text of altesMenue) {
       assert.equal(await page.getByRole('button', { name: text }).count(), 0, `Altes Menü sichtbar: ${text}`);
