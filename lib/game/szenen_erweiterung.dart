@@ -202,6 +202,22 @@ abstract interface class SzenenRegie {
   ({Offset ort, double alter, bool funken})? get wucht;
 }
 
+/// Optional: kleine Spielszenen mit Regie für einzelne Figuren (Bilder der Rückblende). `null` heißt
+/// immer: wie sonst.
+abstract interface class SzenenSpiel {
+  /// Wohin die Figur im Stehen schaut (Bogenmaß in Kacheln).
+  double? blickVon(String npcId);
+
+  /// Was sie gerade tut (Name aus `Taetigkeit`), leer für nichts.
+  String? spieltGerade(String npcId);
+
+  /// Was sie in der Hand hat (Name aus `Last`).
+  String? haelt(String npcId);
+
+  /// Bückt sie sich gerade?
+  bool buecktSich(String npcId);
+}
+
 /// Bildzeichen einer Handlung in der Szene: ansprechen, untersuchen, sich
 /// umsehen, die Ebene wechseln oder hinterhergehen.
 enum Handlungsbild { sprechen, suchen, umsehen, treppe, folgen }

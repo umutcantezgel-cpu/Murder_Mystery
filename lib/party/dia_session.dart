@@ -8,6 +8,7 @@ import 'package:mordakte_core/runden.dart' hide KartenQuelle;
 import '../game/szenen_erweiterung.dart';
 import '../game/welt_szene.dart';
 import 'daten.dart';
+import 'dia_spiel.dart';
 import 'karten_quelle.dart';
 
 /// Die Szene der Diashow zur Einleitung (Langer Abend M4): eine Kamerafahrt
@@ -26,7 +27,9 @@ import 'karten_quelle.dart';
 /// schneidet die Wände vor dem Raum des Detektivs auf, also vor dem Raum, auf
 /// den das Bild schaut. Sonst verdeckt etwa die Wand vor dem Vorratsraum Herrn
 /// Schneider in Bild 2.
-class DiaSession extends WeltSzene implements GefuehrteSzene {
+///
+/// Ein [SpielDia] ist eine kleine Szene: Die Figuren kommen gegangen, sehen sich an und tun etwas.
+class DiaSession extends WeltSzene implements GefuehrteSzene, SzenenSpiel {
   DiaSession(PartyDaten daten, this.diashow, {int nr = 0, this.testUhr}) : super(daten, _Einleitung()) {
     _start = Offset(detektivX, detektivY);
     _zeige(nr);
@@ -56,6 +59,10 @@ class DiaSession extends WeltSzene implements GefuehrteSzene {
   final Stopwatch _seit = Stopwatch()..start();
   int _nr = 0;
   List<({String npc, double x, double y, bool liegt})> _stand = const [];
+
+  /// Die Rollen des laufenden Bildes je Figur, leer bei Bildern ohne Regie.
+  final Map<String, _Auftritt> _spiel = {};
+  double _spielzeit = 0;
 
   /// Dauer einer langsamen Fahrt (Schwenk, heran, zurück).
   static const fahrtSekunden = 16.0;
@@ -91,6 +98,7 @@ class DiaSession extends WeltSzene implements GefuehrteSzene {
     _stand = _stellen(dia);
     final z = ziel;
     stelleDetektiv(z.dx, z.dy);
+    _besetzen();
     zeigeFall();
   }
 
@@ -129,7 +137,7 @@ class DiaSession extends WeltSzene implements GefuehrteSzene {
     for (final f in d.figuren) {
       final npc = daten.npcKennung[f];
       if (npc == null) continue;
-      var stelle = frei(z.dx, z.dy) ? z : null;
+      var stelle = frei(z.dx, z.dy) ? z : (d is SpielDia ? _daneben(z, aus, frei) : null);
       for (var r = 1; stelle == null && r <= 4; r++) {
         for (var i = 0; i < 8 && stelle == null; i++) {
           final a = (winkel + i) * math.pi / 4 + 0.4;
@@ -144,6 +152,26 @@ class DiaSession extends WeltSzene implements GefuehrteSzene {
     return aus;
   }
 
+  /// In einer Spielszene stehen die Leute quer im Bild nebeneinander: Dann verdeckt keiner den anderen.
+  /// Der nächste freie Fleck bei [z], links und rechts zuerst; `null`, wenn es eng ist.
+  Offset? _daneben(Offset z, List<({String npc, double x, double y, bool liegt})> andere, bool Function(double, double) frei) {
+    // Wie weit zwei Punkte im Bild nebeneinander liegen, in Kacheln.
+    double quer(Offset a, Offset b) => ((a.dx - b.dx) - (a.dy - b.dy)).abs() / math.sqrt2;
+    Offset? beste;
+    var wert = double.infinity;
+    for (var i = 0; i < 16; i++) {
+      final a = i * math.pi / 8;
+      for (final r in const [1.1, 1.5, 1.9, 2.4]) {
+        final p = z + Offset(math.cos(a), math.sin(a)) * r;
+        if (!frei(p.dx, p.dy) || andere.any((o) => quer(p, Offset(o.x, o.y)) < (o.liegt ? 0.35 : 0.75))) continue;
+        // Nah beieinander, eher etwas hinter als vor der Hauptperson.
+        final tief = ((p.dx - z.dx) + (p.dy - z.dy)) / math.sqrt2, w = r + tief.abs() * 0.8 + (tief > 0 ? tief * 0.6 : 0);
+        if (w < wert - 0.001) (beste, wert) = (p, w);
+      }
+    }
+    return beste;
+  }
+
   @override
   Map<String, Ruhestatt> get ruhende => {for (final s in _stand) if (s.liegt) s.npc: ruhestattBei(s.npc, s.x, s.y)};
 
@@ -155,9 +183,109 @@ class DiaSession extends WeltSzene implements GefuehrteSzene {
 
   @override
   ({List<NpcView> npcs, Set<String> gehend}) figurenAnsicht() => (
-        npcs: [for (final s in _stand) NpcView(id: s.npc, x: s.x, y: s.y, alive: !s.liegt)],
-        gehend: const <String>{},
+        npcs: [for (final s in _stand) if (_wo(s.npc) ?? Offset(s.x, s.y) case final o) NpcView(id: s.npc, x: o.dx, y: o.dy, alive: !s.liegt)],
+        gehend: {for (final a in _spiel.entries) if (a.value.geht) a.key},
       );
+
+  // ---------------------------------------------------------------------------
+  // SzenenSpiel: die Rollen eines Bildes mit Regie
+
+  /// So lange dauert eine Tätigkeit, bevor die nächste an die Reihe kommt.
+  static const _takt = 2.8;
+
+  void _besetzen() {
+    _spiel.clear();
+    _spielzeit = 0;
+    final d = dia;
+    if (d is! SpielDia) return;
+    final personen = {for (final f in d.figuren) ?daten.npcKennung[f]: f};
+    for (final s in _stand) {
+      if (s.liegt) continue;
+      final platz = Offset(s.x, s.y), rolle = d.rolle(personen[s.npc]!);
+      final a = _spiel[s.npc] = _Auftritt(rolle, platz, zu: daten.npcKennung[rolle.zu] ?? rolle.zu);
+      if (!rolle.herein) continue;
+      final weg = _abseits(s.npc, platz);
+      if (weg.isEmpty) continue;
+      a
+        ..ort = weg.last
+        ..weg = [...weg.reversed.skip(1), platz];
+    }
+  }
+
+  /// Ein Weg von [platz] zu einem freien Fleck ein paar Schritte weiter im selben Raum, am liebsten
+  /// quer durchs Bild und nicht an der anderen Person vorbei. Leer, wenn es keinen gibt.
+  List<Offset> _abseits(String npc, Offset platz) {
+    final karte = scenario!.map, start = Pt(platz.dx.floor(), platz.dy.floor());
+    final raum = karte.roomAt(start.x, start.y)?.id;
+    final besetzt = {for (final s in _stand) if (s.npc != npc) Pt(s.x.floor(), s.y.floor())};
+    final andere = [for (final s in _stand) if (s.npc != npc) Offset(s.x, s.y)];
+    var beste = const <Offset>[], wert = 0.0;
+    for (var dy = -5; dy <= 5; dy++) {
+      for (var dx = -5; dx <= 5; dx++) {
+        final p = Pt(start.x + dx, start.y + dy), m = Offset(p.x + 0.5, p.y + 0.5), weit = (m - platz).distance;
+        if (weit < 2 || weit > 5 || besetzt.contains(p) || karte.roomAt(p.x, p.y)?.id != raum || !raster.canStand(m.dx, m.dy, Tuning.playerRadius)) continue;
+        // Quer durchs Bild (x gegen y) sieht man einen Gang am besten.
+        final w = math.min(weit, 4) + 2 * (dx - dy).abs() / weit - 0.5 * andere.fold(0.0, (n, o) => math.max(n, 4.5 - (m - o).distance));
+        if (w <= wert) continue;
+        final kacheln = raster.findPath(start, p, extraBlockiert: besetzt);
+        if (kacheln == null || kacheln.length > weit * 1.6 + 1) continue;
+        beste = [for (final k in kacheln) if (k != start) Offset(k.x + 0.5, k.y + 0.5)];
+        wert = w;
+      }
+    }
+    return beste;
+  }
+
+  /// Wo die Figur gerade steht; `null` ohne Regie.
+  Offset? _wo(String npc) => switch (_spiel[npc]) { final a? => bewegungReduziert ? a.platz : a.ort, _ => null };
+
+  @override
+  double? blickVon(String npcId) {
+    final a = _spiel[npcId];
+    if (a == null) return null;
+    if (a.fort && !a.geht) return a.richtung;
+    final o = _wo(npcId)!;
+    final Offset? ziel;
+    if (a.zu case final zu?) {
+      ziel = zu == DiaRolle.moebel ? _moebelBei(a.platz) : _wo(zu);
+    } else {
+      final andere = _stand.where((s) => s.npc != npcId).firstOrNull;
+      ziel = andere == null ? _moebelBei(a.platz) : _wo(andere.npc) ?? Offset(andere.x, andere.y);
+    }
+    if (ziel == null || (ziel - o).distance < 0.05) return _kamera;
+    // Nie ganz mit dem Rücken zum Bild.
+    final w = (ziel - o).direction - _kamera, zur = math.atan2(math.sin(w), math.cos(w)).clamp(-1.9, 1.9);
+    // Wer sich umsieht, wendet sich dabei dem Bild zu.
+    return _kamera + (_tut(npcId) == 'umsehen' ? zur * 0.3 : zur);
+  }
+
+  static const _kamera = math.pi / 4;
+
+  /// Das Möbelstück gleich neben [o], zuerst eines, das man von der Seite sieht.
+  Offset? _moebelBei(Offset o) {
+    final x = o.dx.floor(), y = o.dy.floor();
+    for (final (dx, dy) in const [(1, 0), (0, 1), (-1, 0), (0, -1), (1, -1), (-1, 1), (-1, -1)]) {
+      if (scenario!.map.props.any((p) => p.x == x + dx && p.y == y + dy)) return Offset(x + dx + 0.5, y + dy + 0.5);
+    }
+    return null;
+  }
+
+  String? _tut(String npc) {
+    final a = _spiel[npc];
+    if (a == null) return null;
+    final seit = _spielzeit - a.da;
+    if (a.geht || a.fort || a.rolle.tut.isEmpty || seit < 0.3) return '';
+    return a.rolle.tut[(seit / _takt).floor() % a.rolle.tut.length];
+  }
+
+  @override
+  String? spieltGerade(String npcId) => switch (_tut(npcId)) { DiaRolle.bueckt => '', final t => t };
+
+  @override
+  bool buecktSich(String npcId) => _tut(npcId) == DiaRolle.bueckt;
+
+  @override
+  String? haelt(String npcId) => _spiel[npcId]?.rolle.traegt;
 
   /// Fester Kamerapunkt (die eigene Figur bleibt unsichtbar). Der Schwenk
   /// gleitet quer durchs Bild; die Engine folgt dem Punkt weich.
@@ -266,7 +394,23 @@ class DiaSession extends WeltSzene implements GefuehrteSzene {
   Offset? get handlungsZiel => null;
 
   @override
-  void szenenSchritt(double sekunden) {}
+  void szenenSchritt(double sekunden) {
+    if (_wartet || bewegungReduziert || _spiel.isEmpty) return;
+    _spielzeit += sekunden;
+    var bewegt = false;
+    for (final MapEntry(key: npc, value: a) in _spiel.entries) {
+      if (a.rolle.geht case final g? when !a.fort && a.weg.isEmpty && _spielzeit >= g) {
+        a
+          ..fort = true
+          ..weg = _abseits(npc, a.ort);
+      }
+      if (!a.geht || !a.fort && _spielzeit < a.rolle.ab) continue;
+      a.gehe(sekunden);
+      if (!a.geht && !a.fort) a.da = _spielzeit;
+      bewegt = true;
+    }
+    if (bewegt) zeigeWelt();
+  }
 
   @override
   Future<void> dispose() async {
@@ -295,4 +439,40 @@ class _Einleitung implements KartenQuelle {
 
   @override
   List<AbstecherOrt> get abstecherOffen => const [];
+}
+
+/// Eine Figur in einem Bild mit Regie: wo sie steht, wohin sie geht und seit wann sie da ist.
+class _Auftritt {
+  _Auftritt(this.rolle, this.platz, {this.zu}) : ort = platz;
+
+  final DiaRolle rolle;
+  final Offset platz;
+
+  /// Wen sie ansieht (Kennung im Renderer), [DiaRolle.moebel] oder leer für die Kamera.
+  final String? zu;
+
+  Offset ort;
+  List<Offset> weg = const [];
+  double da = 0, richtung = math.pi / 4;
+
+  /// Sie verlässt den Ort des Bildes.
+  bool fort = false;
+
+  bool get geht => weg.isNotEmpty;
+
+  void gehe(double sekunden) {
+    var rest = rolle.tempo * sekunden;
+    while (rest > 0 && weg.isNotEmpty) {
+      final d = weg.first - ort;
+      if (d.distance > 0.01) richtung = d.direction;
+      if (d.distance <= rest) {
+        rest -= d.distance;
+        ort = weg.first;
+        weg = weg.sublist(1);
+      } else {
+        ort += d / d.distance * rest;
+        rest = 0;
+      }
+    }
+  }
 }
