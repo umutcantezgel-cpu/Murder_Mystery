@@ -33,11 +33,14 @@ int spielminuten(int leute, int runden, Set<Rundenart> arten) {
 
 /// Der Rahmen jeder Seite am Tisch, oben rechts geht es hinaus.
 class Tischseite extends StatelessWidget {
-  const Tischseite({super.key, this.marke, required this.titel, this.text, required this.knoepfe, this.rollt = true, this.kopf, required this.onZu, required this.child});
+  const Tischseite({super.key, this.marke, required this.titel, this.text, required this.knoepfe, this.rollt = true, this.buehne = false, this.kopf, required this.onZu, required this.child});
   final String? marke, text;
   final String titel;
   final List<Widget> knoepfe;
   final bool rollt;
+
+  /// Füllt am Rechner die rechte Seite bis an den Rand, siehe [MRahmen.buehne].
+  final bool buehne;
 
   /// Zwischen Überschrift und Inhalt.
   final Widget? kopf;
@@ -52,7 +55,7 @@ class Tischseite extends StatelessWidget {
         if (rollt && MRahmen.doppelseite(context))
           MRahmen(marke: marke, titel: titel, untertitel: text, aktionen: knoepfe, child: _Mittig(kopf: kopf, child: child))
         else
-          MRahmen(marke: marke, titel: titel, untertitel: text, aktionen: knoepfe, scroll: rollt, kopf: kopf, child: child),
+          MRahmen(marke: marke, titel: titel, untertitel: text, aktionen: knoepfe, scroll: rollt, buehne: buehne, kopf: kopf, child: child),
         Positioned(top: MediaQuery.paddingOf(context).top + 8, right: 12, child: ZuKnopf(onZu: onZu)),
       ],
     ),

@@ -52,7 +52,7 @@ class DetekteiSeite extends StatefulWidget {
   static Future<void> vorladen() async {
     try {
       final (akten, _, _, _) = await _DetekteiSeiteState._laden();
-      final ids = ['haelfte', 'nacht', 'strasse', 'altstadt', 'buero', 'zeitung', 'auf_sendung', 'ohrenzeuge', 'puppenhaus', 'kabinett', 'alibi', for (final a in akten) a.id];
+      final ids = ['haelfte', 'nacht', 'strasse', 'altstadt', 'buero', 'zeitung', 'auf_sendung', 'ohrenzeuge', 'puppenhaus', 'kabinett', 'alibi', 'augenzeuge', for (final a in akten) a.id];
       void hole(String pfad) => AssetImage(pfad)
           .resolve(ImageConfiguration.empty)
           .addListener(ImageStreamListener((bild, _) => bild.dispose(), onError: (_, _) {}));
@@ -323,6 +323,22 @@ class _DetekteiSeiteState extends State<DetekteiSeite> {
     );
   }
 
+  /// „Der Augenzeuge“: der Zug des Tages, daneben der ganze Fahrplan.
+  Filmtitel _augenzeuge(L l, MetaStore meta) {
+    final stand = meta.augenzeuge, gefahren = stand.tag(Nachtkalender.schreibe(Nachtkalender.heute)) != null;
+    return Filmtitel(
+      id: 'augenzeuge',
+      titel: l.zeuge_titel,
+      zeile: l.zeuge_zeile,
+      marke: l.zeuge_marke,
+      spielen: () => context.go(gefahren ? Routes.augenzeuge : '${Routes.augenzeuge}?tag=heute'),
+      spielenText: gefahren ? l.zeuge_nochmal : l.zeuge_tag,
+      ansehen: () => context.go(Routes.augenzeuge),
+      ansehenText: l.zeuge_alle,
+      vermerk: stand.tage == 0 ? null : l.zeuge_plakat_stand(stand.tage),
+    );
+  }
+
   List<Filmtitel> _filme(L l, List<AkteInfo> akten, Geschichte? g, List<String> naechte, List<String> auftraege, MetaStore meta) => [
     if (g != null && g.kapitel.isNotEmpty) _geschichte(l, g, meta),
     if (naechte.isNotEmpty) _einsaetze(l, naechte, meta),
@@ -335,6 +351,7 @@ class _DetekteiSeiteState extends State<DetekteiSeite> {
     _puppenhaus(l, meta),
     _kabinett(l, meta),
     _alibi(l, meta),
+    _augenzeuge(l, meta),
     for (final (i, a) in akten.indexed)
       Filmtitel(
         id: a.id,

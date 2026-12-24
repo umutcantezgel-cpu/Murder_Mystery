@@ -7,6 +7,7 @@ import 'package:mordakte_core/runden.dart' show AbendErgebnis, KartenKatalog, Ti
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../alibi/stand.dart';
+import '../augenzeuge/stand.dart';
 import '../kabinett/stand.dart';
 import '../zeitung/stand.dart';
 import 'gaesteliste.dart';
@@ -690,8 +691,14 @@ class MetaStore extends ChangeNotifier {
     notifyListeners();
   });
 
+  /// Der Augenzeuge: Punkte je Zug und je Tag, dazu die Regeln, die am Tisch schon dran waren.
+  Augenzeugenstand get augenzeuge => Augenzeugenstand(switch (_get('augenzeuge')) { null || '' => const {}, final v => (jsonDecode(v) as Map).cast() }, (stand) {
+    _put('augenzeuge', jsonEncode(stand));
+    notifyListeners();
+  });
+
   /// Alle Sterne aus Kapiteln, Nachteinsätzen, Beschattungen, dem Puppenhaus, dem Ohrenzeugen, den Hörspielen, dem Rätselkabinett, der
-  /// Zeitung und dem falschen Alibi. Jeder richtig
+  /// Zeitung, dem falschen Alibi und dem Augenzeugen. Jeder richtig
   /// gelöste Fall des Tages, jeder überzeugte Stuhl vor Gericht und jeder Gefallen in der Altstadt zählt einen dazu.
   int get sterneGesamt {
     return [
@@ -706,6 +713,7 @@ class MetaStore extends ChangeNotifier {
       kabinett.sterne,
       zeitung.sterne,
       alibi.sterne,
+      augenzeuge.sterne,
     ].fold(0, (n, s) => n + s);
   }
 

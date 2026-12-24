@@ -1,0 +1,244 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart' show listEquals;
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:mordakte_core/mordakte_core.dart' show LookDef;
+import 'package:provider/provider.dart';
+
+import '../../app/router.dart';
+import '../../ermittlung/gemeinsam/runde.dart';
+import '../../ermittlung/gemeinsam/teile.dart';
+import '../../ermittlung/gemeinsam/zugfolge.dart';
+import '../../geraet/wach_bleiben.dart';
+import '../../klang/klang.dart';
+import '../../l10n/lookup.dart';
+import '../../meta/meta_store.dart';
+import '../../stil/stil.dart';
+import '../teile.dart';
+import '../zeichen.dart';
+import 'leiste.dart';
+
+/// Die Regeln eines Spiels, das sich nur durch Züge ändert: Nach denselben Zügen steht auf jedem Gerät dasselbe.
+abstract interface class Tischregeln {
+  /// Kennung und Name aller am Tisch, in fester Reihenfolge.
+  List<(String, String)> get sitze;
+
+  /// Zählt mit allem, was den Tisch weiterbringt.
+  int get schritt;
+
+  /// Wird gerade gespielt, sodass sich das Merken lohnt?
+  bool get laeuft;
+
+  /// Der Platz im Spiel; `null`, wer nur zusieht.
+  int? platz(String wer);
+  bool darf(Zug z);
+  bool wende(Zug z);
+}
+
+/// Was jede Seite braucht, an der alle mit dem eigenen Gerät am selben Tisch sitzen: Züge holen und schicken, aufschreiben,
+/// wer da ist, Zurufe zeigen und nach einer Weile nicht länger auf jemanden warten.
+mixin AmTisch<W extends StatefulWidget, T extends Tischregeln> on State<W> {
+  Ermittlungsrunde get runde;
+
+  /// Kennung des Spiels in [RundenKapitel].
+  String get spielId;
+
+  /// Ein leerer Tisch, auf dem gleich alle bisherigen Züge ausgeführt werden.
+  T neuerTisch();
+
+  /// Was die Zurufe heißen, je Kennung.
+  List<Tischruf> zurufe(L l);
+
+  /// Merkt sich, wo das Spiel steht, bevor neue Züge kommen; [geaendert] bekommt es danach zurück.
+  Object? stelle();
+  void geaendert(Object? vorher);
+
+  /// Ein neuer Schritt: Was nur dieses Gerät angeht, wird abgeräumt.
+  void neuerSchritt();
+
+  /// Was jemand kurz herüberwinkt, außer Zurufen.
+  void wink(String von, List<Object?> was) {}
+
+  late final MetaStore meta = context.read<MetaStore>();
+  late final RundenKapitel _lauf = runde.kapitel!;
+  late T tisch;
+  Zugfolge? _folge;
+  int _pos = 0, _fassung = 0, _schritt = -1;
+
+  /// So lange wartet man höflich, dann darf man die anderen überspringen.
+  static const geduld = Duration(seconds: 25);
+  Timer? _geduld, _rufUhr;
+  bool ungeduldig = false;
+  ({String von, String ruf})? _ruf;
+
+  String get meineId => runde.ich;
+
+  @override
+  void initState() {
+    super.initState();
+    Wachhalter.instanz.an();
+  }
+
+  @override
+  void dispose() {
+    _geduld?.cancel();
+    _rufUhr?.cancel();
+    Wachhalter.instanz.aus();
+    runde.removeListener(_rundeNeu);
+    if (_folge case final z?) {
+      runde.verlasseSaal(z);
+      z.dispose();
+    }
+    super.dispose();
+  }
+
+  /// Sobald der Vorrat gelesen ist.
+  void setzDich() {
+    tisch = neuerTisch();
+    final alt = meta.ermittlungsStand(rundenPlatz(_lauf.id));
+    final z = _folge = runde.verhandle(
+      darf: (z) {
+        _hole();
+        return tisch.darf(z);
+      },
+      bisher: (alt?['runde'] as Map?)?['lauf'] == _lauf.lauf ? Zugfolge.ausJson(alt!['zuege']) : const [],
+    );
+    _hole();
+    z.addListener(_zuegeNeu);
+    runde
+      ..addListener(_rundeNeu)
+      ..beiWink = _wink
+      ..tut(spielId);
+    _platziere();
+    _raeumeAuf();
+  }
+
+  void _hole() {
+    final z = _folge;
+    if (z == null) return;
+    if (_fassung != z.fassung) {
+      _fassung = z.fassung;
+      tisch = neuerTisch();
+      _pos = 0;
+    }
+    z.zuege.skip(_pos).forEach(tisch.wende);
+    _pos = z.laenge;
+  }
+
+  /// Wer die Liste führt, schreibt auf, wer am Tisch sitzt, auch wenn jemand kommt oder geht.
+  void _platziere() {
+    final z = _folge!;
+    if (!z.leitet()) return;
+    _hole();
+    final wer = [(meineId, runde.ichName), for (final m in runde.imKapitel) (m.id, m.name)]..sort((a, b) => a.$1.compareTo(b.$1));
+    if (!listEquals(wer, tisch.sitze)) z.ziehe(['sitz', for (final (id, name) in wer) [id, name]]);
+  }
+
+  void _rundeNeu() {
+    if (!mounted) return;
+    _platziere();
+    setState(() {});
+  }
+
+  void _zuegeNeu() {
+    if (!mounted) return;
+    final vorher = stelle();
+    _hole();
+    meta.merkeErmittlung(rundenPlatz(_lauf.id), tisch.laeuft ? {'runde': {'lauf': _lauf.lauf}, 'zuege': _folge!.alsJson()} : null);
+    geaendert(vorher);
+    _raeumeAuf();
+    setState(() {});
+  }
+
+  void _raeumeAuf() {
+    if (_schritt == tisch.schritt) return;
+    _schritt = tisch.schritt;
+    ungeduldig = false;
+    neuerSchritt();
+    _geduld?.cancel();
+    _geduld = Timer(geduld, () => setState(() => ungeduldig = true));
+  }
+
+  void _wink(String von, Object? was) {
+    if (!mounted) return;
+    switch (was) {
+      case ['ruf', final String ruf]:
+        _zeigeRuf(von, ruf);
+      case final List<Object?> w:
+        wink(von, w);
+    }
+  }
+
+  void _zeigeRuf(String von, String ruf) {
+    if (!zurufe(L.of(context)).any((r) => r.id == ruf)) return;
+    Klang.instanz.spiele('tippen', varianten: 3, laut: 0.6);
+    setState(() => _ruf = (von: von, ruf: ruf));
+    _rufUhr?.cancel();
+    _rufUhr = Timer(const Duration(milliseconds: 3600), () => setState(() => _ruf = null));
+  }
+
+  void rufe(String ruf) {
+    runde.winke(['ruf', ruf]);
+    _zeigeRuf(meineId, ruf);
+  }
+
+  /// Mehrere ziehen zugleich, darum bleibt die Liste an jedem Zug dran, bis er steht oder zu spät kommt.
+  void zieh(String was, [Object? mit]) => _folge!.bestehe([was, tisch.schritt, ?mit]);
+
+  /// Ein Zug, der zu keinem Schritt gehört, etwa der erste.
+  void ziehFrei(List<Object?> was) => _folge!.bestehe(was);
+
+  bool get fuehrt => runde.gastgeber || _folge!.leitet();
+  void raus() => context.go(Routes.gemeinsam);
+  LookDef lookVon(String id) => id == meineId ? runde.ichLook : runde.wer(id)?.look ?? const LookDef();
+  Color stiftVon(String id) => stiftfarben[(tisch.platz(id) ?? tisch.sitze.indexWhere((s) => s.$1 == id)).clamp(0, stiftfarben.length - 1)];
+
+  /// Wer am Tisch die Runden einstellt, für die anderen zum Lesen.
+  String get wirt => switch (runde.gastgeber ? runde.ichName : runde.gastgeberName) { '' => runde.mitspieler.firstOrNull?.name ?? '', final n => n };
+
+  // --- Rahmen -----------------------------------------------------------------------
+
+  /// Legt den Tischruf von eben über [seite]. Am Rechner steht er in der Leiste, am Handy ist dort kein Platz.
+  Widget mitZuruf(BuildContext context, Widget seite) => Stack(
+    children: [
+      Positioned.fill(child: seite),
+      if (_ruf != null && !MRahmen.doppelseite(context))
+        Positioned(top: MediaQuery.paddingOf(context).top + 12, left: 16, right: 76, child: IgnorePointer(child: Align(alignment: Alignment.topLeft, child: _blase(context)))),
+    ],
+  );
+
+  /// Der Tischruf für die Leiste am Rechner.
+  Widget? leistenruf(BuildContext context) => _ruf != null && MRahmen.doppelseite(context) ? _blase(context, groesse: 40) : null;
+
+  Widget _blase(BuildContext context, {double groesse = 52}) {
+    final l = L.of(context), r = _ruf!;
+    return Zurufblase(
+      key: ObjectKey(r),
+      look: lookVon(r.von),
+      farbe: stiftVon(r.von),
+      groesse: groesse,
+      text: l.alibi_ruft(r.von == meineId ? runde.ichName : runde.nameVon(r.von), zurufe(l).firstWhere((x) => x.id == r.ruf).text),
+    );
+  }
+
+  /// Über jeder Seite: wer anklopft, ob die Verbindung steht, und die Leiste.
+  Widget tischkopf(BuildContext context, [Widget leiste = const SizedBox.shrink()]) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      for (final gast in runde.gastgeber ? runde.gruppe.klopfendeJetzt : const []) Padding(padding: const EdgeInsets.only(bottom: MMass.s12), child: KlopfZettel(runde: runde, gast: gast)),
+      if (!runde.verbunden) Padding(padding: const EdgeInsets.only(bottom: MMass.s12), child: RundenZettel(text: L.of(context).online_fehler_relay, icon: Icons.cloud_off_rounded)),
+      leiste,
+    ],
+  );
+
+  /// Etwas steht dem Spiel im Weg: zu wenige Leute oder verschiedene Fassungen.
+  Widget meldung(BuildContext context, {required String titel, required String text, required IconData zeichen}) => Tischseite(
+    titel: titel,
+    text: text,
+    onZu: raus,
+    kopf: tischkopf(context),
+    knoepfe: [MKnopf(text: L.of(context).gemeinsam_runde, art: MKnopfArt.zweit, icon: Icons.groups_rounded, onPressed: raus)],
+    child: Padding(padding: const EdgeInsets.symmetric(vertical: 40), child: Icon(zeichen, size: 120, color: MFarben.von(context).akzent)),
+  );
+}
