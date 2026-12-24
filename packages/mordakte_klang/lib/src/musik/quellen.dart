@@ -2,12 +2,12 @@ import 'dart:math' as math;
 import 'dart:typed_data';
 
 import '../zufall.dart';
-import 'atmosphaeren.dart' show RingKurve;
+import 'atmosphaeren.dart' show RingKurve, quelleAquarium, quelleBarkasse, quelleBleche, quelleBratpfanne, quelleBrummer, quelleDachrinne, quelleFahrstuhl, quelleFegen, quelleFoyer, quelleGeige, quelleHaltestelle, quelleHoererpendelt, quelleHuestuhr, quelleKanal, quelleKasper, quelleKessel, quelleKinder, quelleKlapptafel, quelleLichtpult, quelleLoeffel, quelleMarktbrunnen, quelleMarktstand, quelleNaehmaschine, quelleRadiokind, quelleRohrklopfen, quelleSchluesselbein, quelleTeich, quelleWalzerschritte, quelleVermittlung, quelleNotstrom, quelleSchlafradio, quelleRositippt;
 import 'grund.dart';
 import 'instrumente.dart';
 import 'pult.dart';
 import 'rubylied.dart';
-import 'szenen.dart' show bahnhofsuhr, gansImKasten, grammophonSeite, seilradSummt;
+import 'szenen.dart' show bahnhofsuhr, einzeltoene, gansImKasten, grammophonSeite, hauskonzert, marcysZimmer, marliesSummt, rohrwand, seilradSummt, viertakt;
 
 /// Klänge mit einem Ort auf der Karte: Kamin, Standuhr, Fernseher … Nahtlose
 /// Schleifen in Mono, ohne Raum und ohne Hintergrund, denn Nähe und Richtung
@@ -48,6 +48,49 @@ final Map<String, Bus Function()> klangQuellen = {
   'quelle_seilrad': seilradSummt,
   'quelle_gans': gansImKasten,
   'quelle_bahnhofsuhr': bahnhofsuhr,
+  // Die freie Altstadt: Orte, und Leute, die man hört, bevor man sie sieht.
+  'quelle_marktbrunnen': quelleMarktbrunnen,
+  'quelle_marktstand': quelleMarktstand,
+  'quelle_teich': quelleTeich,
+  'quelle_kanal': quelleKanal,
+  'quelle_haltestelle': quelleHaltestelle,
+  'quelle_geige': quelleGeige,
+  'quelle_fegen': quelleFegen,
+  'quelle_walzerschritte': quelleWalzerschritte,
+  'quelle_kasper': quelleKasper,
+  'quelle_kinder': quelleKinder,
+  // Das Haus an Heiligabend: fünf Wohnungen und ein Fahrstuhl, dann eine Tafel
+  'quelle_bleche': quelleBleche,
+  'quelle_viertakt': viertakt,
+  'quelle_schluesselbein': quelleSchluesselbein,
+  'quelle_radiokind': quelleRadiokind,
+  'quelle_brummer': quelleBrummer,
+  'quelle_summen': marliesSummt,
+  'quelle_kessel': quelleKessel,
+  'quelle_loeffel': quelleLoeffel,
+  'quelle_hauskonzert': hauskonzert,
+  'quelle_fahrstuhl': quelleFahrstuhl,
+  // Das Haus am Hang
+  'quelle_aquarium': quelleAquarium,
+  'quelle_einzeltoene': einzeltoene,
+  'quelle_marcyszimmer': marcysZimmer,
+  'quelle_rohrwand': rohrwand,
+  // Die Kammerspiele am Markt
+  'quelle_foyer': quelleFoyer,
+  'quelle_huestuhr': quelleHuestuhr,
+  'quelle_naehmaschine': quelleNaehmaschine,
+  'quelle_rohrklopfen': quelleRohrklopfen,
+  'quelle_lichtpult': quelleLichtpult,
+  'quelle_hoererpendelt': quelleHoererpendelt,
+  // Die Tannenhöhe
+  'quelle_vermittlung': quelleVermittlung,
+  'quelle_notstrom': quelleNotstrom,
+  'quelle_schlafradio': quelleSchlafradio,
+  'quelle_rositippt': quelleRositippt,
+  'quelle_dachrinne': quelleDachrinne,
+  'quelle_klapptafel': quelleKlapptafel,
+  'quelle_bratpfanne': quelleBratpfanne,
+  'quelle_barkasse': quelleBarkasse,
   'quelle_schnarchen': () => quelleSchnarchen(58, 1),
   'quelle_schlafatem': () => quelleSchnarchen(142, 0.25),
 };

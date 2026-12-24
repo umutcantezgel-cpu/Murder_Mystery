@@ -1,11 +1,15 @@
 import 'partitur.dart';
 import 'stuecke/abendfrieden.dart';
+import 'stuecke/altstadt.dart';
 import 'stuecke/bahnhof.dart';
 import 'stuecke/blue_palm.dart';
 import 'stuecke/detektei.dart';
 import 'stuecke/finale.dart';
+import 'stuecke/gipfel.dart';
 import 'stuecke/geschichte.dart';
 import 'stuecke/gewoelbe.dart';
+import 'stuecke/hang.dart';
+import 'stuecke/haus.dart';
 import 'stuecke/kapitel.dart';
 import 'stuecke/lied.dart';
 import 'stuecke/motel.dart';
@@ -24,6 +28,7 @@ import 'stuecke/sendung.dart';
 import 'stuecke/spur.dart';
 import 'stuecke/stiche.dart';
 import 'stuecke/studio.dart';
+import 'stuecke/theater.dart';
 import 'stuecke/trailer.dart';
 
 /// Alle Schleifen (Name → Partitur). Die Dateien heißen `musik_<name>.ogg`,
@@ -105,6 +110,27 @@ final Map<String, Partitur Function()> musikKatalog = {
   'finale': finale,
   'aufloesung': aufloesungHell,
   'aufloesung_dunkel': aufloesungDunkel,
+  // Die freie Altstadt und die Beschattungen
+  'altstadt': altstadt,
+  'altstadt_abend': altstadtAbend,
+  'altstadt_regen': altstadtRegen,
+  'lichterfest': lichterfest,
+  'beschattung': beschattung,
+  // Heiligabend im Haus der Detektei
+  'einer_mehr': einerMehr,
+  'verhoer_fahrstuhl': verhoerFahrstuhl,
+  // Ein Donnerstag in den Kammerspielen
+  'kammerspiele': kammerspiele,
+  'verhoer_fluestern': verhoerFluestern,
+  // Mittwochnacht im Haus am Hang
+  'donnerstag': donnerstag,
+  'verhoer_habicht': verhoerHabicht,
+  // Silvester auf der Tannenhöhe
+  'hundert_stuehle': hundertStuehle,
+  'fuenf_leitungen': fuenfLeitungen,
+  'nachdenken': nachdenken,
+  'danach': danach,
+  'ganz': ganz,
   // Die Nachteinsätze
   'schleichen': schleichen,
   'schleichen_haus': schleichenHaus,

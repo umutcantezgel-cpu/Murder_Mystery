@@ -1,0 +1,658 @@
+// Vor Gericht: Sendeschluss. Herbst in der Stadt, live im Fernsehen.
+// Der Staatsanwalt spricht nur, solange das rote Licht brennt. Ausgeschaltet wird es im
+// Übertragungswagen, von einer neuen Cutterin mit sehr ruhiger Hand. Ihr Name fällt nie.
+@verhandlung akte=sendeschluss nach=sendeschluss_09 zeugen=3 angeklagt=vera saal=studio
+# Das Land gegen Vera Sandow
+= The Country against Vera Sandow
+* Zwölf Stühle, ein rotes Licht und ein Richter, der kein Gerät besitzt.
+= Twelve chairs, one red light and a judge who doesn't own a set.
+~ Im Herbst danach
+= The following autumn
+
+@aus sendeschluss_09 vera poldi thea bruno voss karl enzo
+
+@person richter coat=#26262b skin=#edc9ad hair=#d9d3c6 hat=none build=small outfit=suit gender=m
+# Richter Mohn
+= Judge Mohn
+* Hat noch nie ferngesehen
+= Has never watched television
+@person anklage coat=#45506a skin=#f0cbae hair=#1f1b19 hat=none build=tall outfit=suit gender=m
+# Staatsanwalt Prell
+= Prosecutor Prell
+* Spricht nur, wenn das rote Licht brennt
+= Only speaks when the red light is on
+
+// ---------------------------------------------------------------- Die zwölf Stühle
+
+@stuhl mechaniker traut=ding coat=#5f6f7a skin=#e4b793 hair=#4a3a2c hat=none build=broad gender=m
+# Herr Ott
+= Mr Ott
+* Repariert Fernsehgeräte. Klopft oben drauf. Meistens hilft es.
+= Repairs television sets. Gives them a tap on the top. It usually helps.
+@stuhl schneiderin traut=ding coat=#a8486a skin=#efceb4 hair=#6e4b34 hat=bun build=slim gender=w
+# Frau Nolte
+= Mrs Nolte
+* Schneiderin. Sieht an den Fransen, wer woran gezogen hat.
+= Dressmaker. Can tell from a fringe who has been pulling at it.
+@stuhl eis traut=ding coat=#e0c7a0 skin=#c99470 hair=#231c18 hat=cap build=small gender=m
+# Herr Ferrari
+= Mr Ferrari
+* Verkauft Eis. Weiß, was passiert, wenn man zu lange wartet.
+= Sells ice cream. Knows what happens if you wait too long.
+@stuhl taxiruf traut=aussage coat=#3f7a6c skin=#f2d3bc hair=#c9a052 hat=none build=normal gender=w
+# Fräulein Lamprecht
+= Miss Lamprecht
+* Sitzt nachts am Taxiruf. Versteht auch Leute, die flüstern.
+= Answers the taxi line at night. Understands even people who whisper.
+@stuhl hoergeraete traut=aussage coat=#4a4a5e skin=#e8c0a2 hair=#8d8a86 hat=none build=slim gender=m
+# Herr Kuhn
+= Mr Kuhn
+* Verkauft Hörgeräte. Stellt sie erst leise und dann richtig ein.
+= Sells hearing aids. Sets them to quiet first, and then to right.
+@stuhl kinder traut=aussage coat=#d98a3a skin=#eec4a4 hair=#7a3b22 hat=beret build=normal gender=w
+# Fräulein Pape
+= Miss Pape
+* Kindergärtnerin. Hört am Schluchzen, ob es echt ist.
+= Nursery teacher. Can hear from a sob whether it is real.
+@stuhl korrektor traut=schrift coat=#6b5d4a skin=#ecc8ac hair=#3a322b hat=none build=small gender=m
+# Herr Winkler
+= Mr Winkler
+* Korrektor der Programmzeitschrift. Findet immer die Zeile, die fehlt.
+= Proofreader at the TV guide. Always finds the line that is missing.
+@stuhl notarin traut=schrift coat=#2f3e55 skin=#e2b592 hair=#a7a19a hat=bun build=tall gender=w
+# Doktor Stein
+= Doctor Stein
+* Notarin. Liest auch das Kleingedruckte vor, langsam.
+= Notary. Reads out the small print, too, slowly.
+@stuhl steno traut=schrift coat=#8f6fa3 skin=#f3d6c0 hair=#d8b46a hat=none build=slim gender=w
+# Fräulein Hahn
+= Miss Hahn
+* Stenotypistin. Schreibt schneller, als andere denken.
+= Shorthand typist. Writes faster than other people think.
+@stuhl puzzle traut=gedanke coat=#4d7d9a skin=#d9a684 hair=#5b4636 hat=none build=broad gender=m
+# Herr Vogel
+= Mr Vogel
+* Packt Puzzles ein. Zählt immer nach. Es fehlt meistens eins.
+= Packs jigsaw puzzles. Always counts again. There is usually one missing.
+@stuhl raetsel traut=gedanke coat=#7c2f36 skin=#f0cdb2 hair=#e8e2d6 hat=none build=normal gender=w
+# Frau Krüger
+= Mrs Krüger
+* Löst Kreuzworträtsel mit dem Kugelschreiber.
+= Does the crossword in pen.
+@stuhl kino traut=gedanke coat=#7a1f24 skin=#c38a64 hair=#191513 hat=cap build=tall gender=m
+# Herr Matthes
+= Mr Matthes
+* Platzanweiser im Kino. Kennt keinen Anfang, aber jedes Ende.
+= Usher at the cinema. Knows no beginnings, but every ending.
+
+// ---------------------------------------------------------------- Was in der Mappe liegt
+
+@mappe sd_schrei_band sd_keiner_sah sd_fuenf_schreie sd_knistert sd_wort sd_neunzehn blatt_sendeschluss_ganz sd_streifen sd_kante sd_ohne_band
+@mappe sd_haelften sd_einladung sd_entwurf sd_thea_briefe sd_kalender sd_behnke sd_stola sd_dolch_korb sd_gestaendnis sd_gestand
+@mappe sd_sechs sd_dolch sd_zettel_birne sd_tafel sd_weg sd_falk_ja sd_falk sd_tonband sd_ausschnitte
+@mappe sd_anruf sd_marken sd_achter sd_kanaele
+
+// ---------------------------------------------------------------- Auftakt
+
+@szene auftakt
+Dienstag, zehn Uhr. Der Gerichtssaal ist frisch gestrichen, weil das Fernsehen kommt. Grau. Auf dem Bildschirm soll es wie Grün aussehen.
+= Tuesday, ten o'clock. The courtroom has been newly painted, because television is coming. Grey. On the screen it is supposed to look like green.
+Bruno steht hinter der Kamera. Voss hat eine Stoppuhr. Thea hat den Staatsanwalt zweimal gepudert, und er hat ein drittes Mal darum gebeten.
+= Bruno is standing behind the camera. Voss has a stopwatch. Thea has powdered the prosecutor twice, and he has asked for a third time.
+Geschworene darf man im Fernsehen nicht zeigen. Darum hängt vor jedem Stuhl ein schwarzer Umriss. Ein neues Büro in der Brückenstraße hat sie geliefert, sehr sauber, sehr schnell.
+= Jurors must not be shown on television. That is why a black outline is hanging in front of each chair. A new bureau in Bridge Street supplied them, very neat, very fast.
+Vera Sandow kommt herein. Hundert Leute hören auf zu husten. Sie sucht mit dem Fuß den Punkt auf dem Boden, auf dem sie stehen soll. Es gibt keinen.
+= Vera Sandow comes in. A hundred people stop coughing. With one foot she feels for the mark on the floor where she is supposed to stand. There isn't one.
+richter: Sind Sie die Dame aus dem Fernsehen? Verzeihung. Ich habe kein Gerät. Mir hat man gesagt, es ginge um einen Gärtner.
+= Are you the lady from the television? I beg your pardon. I don't have a set. I was told it was about a gardener.
+„Der Gärtner war es nicht!“, rufen alle gleichzeitig. In der dritten Reihe wird Karl ein bisschen rot.
+= “It wasn't the gardener!” everyone calls at once. In the third row Karl turns a little red.
+richter: Schön. Dann haben wir das schon einmal. Spricht jemand für die Angeklagte?
+= Good. That's one thing settled, then. Does anybody speak for the accused?
+ich: Ja. Ich war an dem Abend als Fachberatung da. Ich hatte sieben Punkte.
+= Yes. I was there that evening as the adviser. I had seven points.
+
+@szene regeln
+Über der Kamera geht ein rotes Licht an. Der Staatsanwalt lächelt, spricht, und mitten im Satz geht es wieder aus. Er macht den Mund zu.
+= Above the camera a red light goes on. The prosecutor smiles, speaks, and in mid-sentence it goes off again. He shuts his mouth.
+richter: Und weiter?
+= And then what?
+anklage: Das Licht ist aus, Herr Vorsitzender. Den Rest sieht ja keiner.
+= The light is off, Your Honour. Nobody can see the rest.
+bruno: Ich war's nicht. Das macht die im Wagen. Die Neue.
+= Wasn't me. It's the one in the van. The new one.
+Draußen im Übertragungswagen summt jemand. Es klingt sehr zufrieden.
+= Outside in the broadcast van somebody is humming. It sounds very contented.
+
+// ---------------------------------------------------------------- Sechs halbe Sätze
+
+@halb schrei
+anklage: Meine Damen und Herren an den Bildschirmen. Man hat Sie betrogen.
+= Ladies and gentlemen at home. You have been deceived.
+# In keiner einzigen Folge hat Vera Sandow wirklich geschrien,
+= Not in a single episode did Vera Sandow really scream,
+? Warum nicht? Und wie viele Leute hätten sie danach fragen können?
+= Why not? And how many people could have asked her about it?
+! Das Licht ist aus. Ich höre Sie, aber ich sehe Sie nicht.
+= The light is off. I can hear you, but I can't see you.
++antwort sd_schrei_band stark
+~ weil ihre Stimme es seit Jahren nicht mehr kann, und dafür hat sie sich geschämt.
+= because for years her voice hasn't been able to, and she was ashamed of that.
+vera: Es war ein sehr gutes Band. Ich war jedes Mal ein wenig neidisch.
+= It was a very good tape. I was a little envious every time.
++antwort sd_neunzehn stark
+~ denn das hatte sie nur einmal getan, mit neunzehn, und seitdem lief es vom Band.
+= because she had only done it once, at nineteen, and since then it had come from a tape.
+Du hältst den Filmstreifen gegen das Fenster. Zwölf Leute sehen ein sehr junges Gesicht mit offenem Mund. Es sieht nicht erschrocken aus. Es sieht stolz aus.
+= You hold the strip of film up to the window. Twelve people see a very young face with its mouth open. It doesn't look frightened. It looks proud.
++antwort sd_keiner_sah
+~ und jeder im Haus glaubte, ein anderer hätte es gesehen.
+= and everybody in the building thought somebody else had seen it.
+thea: Ich hab ja nach oben geguckt. Zu der Lampe.
+= Well, I was looking up. At the lamp.
+bruno: Klappe war zu.
+= Cap was on.
++antwort sd_fuenf_schreie
+~ und jeder Schrei knisterte an derselben Stelle, vor vierzehn Millionen Leuten.
+= and every scream crackled in the same place, in front of fourteen million people.
+Herr Ott klopft auf die Lehne vor sich. Er hat zwölfmal deswegen einen Hausbesuch gemacht.
+= Mr Ott taps the back of the chair in front of him. He made twelve house calls because of that.
++antwort sd_knistert
+~ und eine Dame in Kassel hat es immer gehört. Man hätte sie nur anrufen müssen.
+= and a lady in Kassel always heard it. All anyone had to do was ring her.
+Im Flur klingelt leise ein Telefon. Der Gerichtsdiener geht hin. „Kassel“, sagt er. „Sie sagt, es stimmt.“
+= A telephone is ringing softly in the corridor. The usher goes to answer it. “Kassel,” he says. “She says that's right.”
++antwort sd_wort
+~ und der Einzige, der es wusste, hatte ihr sein Wort gegeben.
+= and the only person who knew had given her his word.
+poldi: Aus Wien. Das ist das Dumme daran.
+= From Vienna. That's the stupid thing about it.
+
+@halb blatt
+anklage: Und warum das Ganze? Der Tote hat es selbst geschrieben. Auf seinem letzten Blatt.
+= And why all this? The dead man wrote it down himself. On his last page.
+# Da steht, Zeile vier: „Evelyn schreit nicht.“
+= It says there, line four: “Evelyn doesn't scream.”
+? Du kennst die ganze Zeile. Sie lag in deiner eigenen Schublade.
+= You know the whole line. It was in your own drawer.
+! Zeile vier. Mehr war im Bild nicht zu sehen.
+= Line four. There was nothing else in the picture.
++antwort blatt_sendeschluss_ganz stark
+~ „Sie schweigt, und das ist lauter.“
+= “She is silent, and that is louder.”
+Du liest es vor und setzt dich. Danach ist es im Saal genau so.
+= You read it out and sit down. After that it is just like that in the courtroom.
+vera: Er wollte, dass ich still bin. Vor allen. Weil er dachte, dass ich das kann.
+= He wanted me to be quiet. In front of everyone. Because he thought I could do it.
++antwort sd_streifen stark
+~ Und mehr stand nicht auf dem Streifen, den ihr jemand auf den Schminktisch legte.
+= And there was nothing else on the strip that somebody put on her dressing table.
+Drei Wörter, sauber abgeschnitten. Fräulein Hahn schreibt sie mit und sucht dann sehr lange den Rest.
+= Three words, neatly cut off. Miss Hahn takes them down and then spends a long time looking for the rest.
++antwort sd_kante
+~ Und darunter ist eine Kante, sehr gerade, mit einem winzigen Zacken.
+= And below that is an edge, very straight, with a tiny nick in it.
+ich: Quast besaß keine Schere. Er riss alles. Sogar seine Fahrkarten.
+= Quast didn't own any scissors. He tore everything. Even his tickets.
++antwort sd_ohne_band
+~ Dazu kam ein Zettel: „Heute bitte ohne Band. Sie werden sehen, warum.“
+= And there was a note: “No tape today, please. You will see why.”
+vera: Ich dachte, ich muss. Er meinte, ich darf.
+= I thought I had to. He meant I was allowed to.
+
+@halb angst
+anklage: Leopold Quast war kein netter Mann, meine Damen und Herren.
+= Leopold Quast was not a nice man, ladies and gentlemen.
+# Er hat an diesem Abend vier Menschen Angst gemacht,
+= He frightened four people that evening,
+? Vier Leute, ein Blatt. Wie viel davon hatte jeder gesehen? Und was hatte Quast wirklich vor?
+= Four people, one page. How much of it had each of them seen? And what was Quast really going to do?
+! Vier ist eine gute Zahl. Die merkt man sich zu Hause.
+= Four is a good number. People at home will remember it.
++antwort sd_haelften stark
+~ und jeder kannte nur ein Stück davon und hat sich den Rest selbst ausgedacht.
+= and each of them knew only a part of it and made up the rest.
+voss: Meins war gut ausgedacht. Drei Akte. Am Ende stand ich ohne Namen da.
+= Mine was well made up. Three acts. In the end I was left without a name.
+Herr Vogel hält vier Finger hoch und schiebt sie langsam zusammen.
+= Mr Vogel holds up four fingers and slowly pushes them together.
++antwort sd_einladung stark
+~ und einem fünften wollte er vor dem ganzen Land seinen Namen zurückgeben.
+= and he meant to give a fifth one his name back in front of the whole country.
+karl: Durch die Vordertür. Ich hatte mir schon überlegt, wie ich winke.
+= Through the front door. I had already thought about how I was going to wave.
++antwort sd_entwurf
+~ und den Namen von Herrn Voss hat er gestrichen, weil er ihm zu klein geschrieben war.
+= and he crossed out Mr Voss's name because it was written too small.
+voss: Elf Sekunden Abspann hätte das gekostet. Ich hätte sie ihm gegeben.
+= That would have cost eleven seconds of credits. I would have given them to him.
++antwort sd_thea_briefe
+~ und eine davon hat er auf demselben Blatt um Verzeihung gebeten.
+= and on that very page he asked one of them to forgive him.
+thea: Mit einem T. Das bin ich.
+= With a T. That's me.
+Sie pudert sich die Nase. Niemand sagt, dass das nichts nützt.
+= She powders her nose. Nobody tells her that it isn't helping.
++antwort sd_kalender
+~ und mit dreien wollte er noch am selben Tag reden. Die Kästchen im Kalender sind leer.
+= and he meant to talk to three people that same day. The boxes in his diary are empty.
+richter: Er wollte mit ihnen reden?
+= He was going to talk to them?
+ich: Ja. Und jeder von ihnen hoffte, dass er es vergisst.
+= Yes. And every one of them was hoping he'd forget.
+
+@halb oeffner
+anklage: Es war geplant. Eine Stunde vorher. Bitte näher an mein Gesicht.
+= It was planned. An hour in advance. Closer to my face, please.
+# Um acht Uhr holte sie den echten Brieföffner,
+= At eight o'clock she fetched the real letter opener,
+? Das stimmt. Aber wollte sie davonkommen? Sieh nach, was sie an diesem Abend liegen ließ und aufschrieb.
+= That is true. But was she trying to get away with it? See what she left lying around that evening, and what she wrote down.
+! Das schneiden wir heraus.
+= We'll cut that.
++antwort sd_behnke stark
+~ und nach neun, neben dem Toten, schrieb sie einer Zuschauerin die Wahrheit.
+= and after nine, beside the dead man, she wrote the truth to a viewer.
+Du liest den Brief vor. „Ich antworte Ihnen leider nur auf die Hälfte. Die andere habe ich heute abgerissen.“
+= You read the letter out. “I'm afraid I can only answer half of it. I tore off the other half today.”
+richter: Sie hat sich für das Papier entschuldigt?
+= She apologised for the paper?
+vera: Es war ein sehr freundlicher Brief gewesen.
+= It had been a very friendly letter.
++antwort sd_gestaendnis stark
+~ und als sie gestand, war ihr erster Satz: Poldi hat nichts gewusst.
+= and when she confessed, her first sentence was: Poldi knew nothing.
+vera: Schreiben Sie das zuerst auf, habe ich gesagt. Vor allem anderen.
+= Write that down first, I said. Before anything else.
+Poldi sieht auf seine rechte Hand. Es ist die, mit der er die Taste gedrückt hat.
+= Poldi is looking at his right hand. It is the one he pressed the button with.
++antwort sd_stola
+~ unter einer weißen Stola, an der sie jeder erkannt hätte, der hingesehen hätte.
+= under a white stole that would have given her away to anyone who had looked.
+Frau Nolte lässt sich die Fransen geben. Drei sind ausgerissen. „Da hat jemand sehr gezogen“, sagt sie. „An sich selbst.“
+= Mrs Nolte asks for the fringe. Three strands have been pulled out. “Somebody was tugging hard here,” she says. “At herself.”
++antwort sd_dolch_korb
+~ und den falschen legte sie in den einzigen Korb, an dem den ganzen Tag nur sie saß.
+= and she put the fake one into the only basket that nobody but her had been sitting at all day.
+enzo: So versteckt man nichts. So legt man etwas hin.
+= That isn't how you hide something. It's how you leave something out.
++antwort sd_gestand
+~ und danach hat sie den ganzen Abend gewartet, dass jemand sie fragt.
+= and after that she waited all evening for somebody to ask her.
+vera: Sie waren erst nach zwei Stunden bei mir, Lenz. Ich hatte mir schon einen Text zurechtgelegt.
+= It was two hours before you got to me, Lenz. I had already prepared my lines.
+
+@halb dolch
+anklage: Und dann das Unglaubliche. Kamera zwei, bitte.
+= And then the incredible part. Camera two, please.
+# Der falsche Dolch war fort, und niemand hat es bemerkt,
+= The fake dagger had gone, and nobody noticed,
+? Auf deiner Liste standen sieben Punkte. Zähl nach, wie viele am Brett hingen.
+= There were seven points on your list. Count how many there were on the board.
+! Niemand ist niemand. Das ist ein starkes Wort im Fernsehen.
+= Nobody means nobody. That's a strong word on television.
++antwort sd_sechs stark
+~ weil auf der Liste am Brett ein Punkt fehlte. Es war meiner.
+= because one point was missing from the list on the board. It was mine.
+ich: Siebtens: Den Dolch ganz am Schluss noch einmal andrücken. Jemand hat das abgeschnitten. Und ich habe es nicht nachgelesen. Es war ja meine eigene Liste.
+= Seven: Press the dagger one more time at the very end. Somebody cut that off. And I didn't read it through. It was my own list, after all.
+Vera dreht sich zu dir um. Sie schüttelt den Kopf, ganz leicht. „Nicht Sie auch noch“, heißt das.
+= Vera turns round to you. She shakes her head, very slightly. It means: “Not you as well.”
++antwort sd_dolch
+~ auch ich nicht, und ich hatte ihn um Viertel nach sieben noch selbst angedrückt.
+= not even me, and I had pressed it myself at a quarter past seven.
+ich: Zweimal. Ich war sehr stolz auf das zweite Mal.
+= Twice. I was very proud of the second time.
++antwort sd_zettel_birne
+~ weil es drei Minuten lang dunkel war, für eine Birne, die gar nicht flackerte.
+= because it was dark for three minutes, for a bulb that wasn't flickering at all.
+enzo: Sie war ganz gesund. Ich habe sie noch. Sie brennt bei mir in der Küche.
+= It was perfectly healthy. I still have it. It's burning in my kitchen.
++antwort sd_tafel
+~ nicht einmal vierzehn Millionen Leute. Sie fanden, er spielt großartig.
+= not even fourteen million people. They thought his acting was superb.
+Hundert Köpfe drehen sich weg. Sie haben es alle gesehen. Einer sagt leise: „Ich habe geklatscht.“
+= A hundred heads turn away. They all watched it. One of them says quietly: “I clapped.”
+
+@halb fremd
+anklage: Zum Schluss, meine Damen und Herren. Suchen Sie bitte nicht nach großen Unbekannten.
+= To conclude, ladies and gentlemen. Please don't go looking for mysterious strangers.
+# An diesem Tag war kein Fremder im Haus,
+= There was no stranger in the building that day,
+? Wer hat das letzte Blatt abgetippt? Und wer hielt die Schere?
+= Who typed up the last page? And who was holding the scissors?
+! Dafür haben wir keine Bilder.
+= We have no pictures of that.
++antwort sd_weg stark
+~ außer einer Dame, die von zwei bis halb vier blieb und das letzte Blatt abtippte.
+= except for a lady who stayed from two until half past three and typed up the last page.
+voss: Eingetragen hat sie keiner. Ich dachte, Enzo. Enzo dachte, ich.
+= Nobody signed her in. I thought Enzo had. Enzo thought I had.
+Enzo öffnet den Mund. Er sieht dich an. Dann macht er ihn wieder zu. „Ja dann“, sagt er.
+= Enzo opens his mouth. He looks at you. Then he shuts it again. “Oh well, then,” he says.
+Du denkst noch, du müsstest ihn etwas fragen. Da redet schon der Staatsanwalt.
+= You are just thinking that there is something you ought to ask him. But the prosecutor is already talking.
++antwort sd_falk_ja stark
+~ nur Frau Falk. Sie hat Ja gesagt, sobald ich richtig gefragt habe.
+= only Mrs Falk. She said yes as soon as I asked the right question.
+richter: Und warum sitzt sie nicht hier?
+= And why isn't she sitting here?
+ich: Weil es kein Gesetz dagegen gibt, etwas wegzulassen. Ich habe alle Bände durchgesehen. Zweimal.
+= Because there is no law against leaving something out. I have been through all the volumes. Twice.
+Draußen im Wagen hört das Summen auf.
+= Outside in the van the humming stops.
++antwort sd_falk
+~ aber eine Dame hatte sich angemeldet: „Ich finde den Weg allein.“
+= but a lady had announced herself: “I shall find my own way.”
+ich: Quast hat ihr vorher alles gesagt. Er fand das anständig.
+= Quast told her everything in advance. He thought it was the decent thing to do.
++antwort sd_tonband
+~ aber auf dem Tonband von diesem Nachmittag fehlen vierzig Sekunden.
+= but forty seconds are missing from the tape of that afternoon.
+Herr Kuhn hält eine Hand hinter das Ohr. Auch eine Lücke hat einen Klang, wenn man weiß, wo sie ist.
+= Mr Kuhn puts a hand behind his ear. Even a gap has a sound, if you know where it is.
++antwort sd_ausschnitte
+~ aber in Quasts Mappe lagen vier alte Fälle, und jedem fehlte der letzte Satz.
+= but there were four old cases in Quast's folder, and the last sentence was missing from every one.
+ich: Er hat eine ganze Serie daraus gemacht. Er wollte wissen, ob es jemand merkt.
+= He made a whole series out of it. He wanted to know whether anybody would notice.
+
+// ---------------------------------------------------------------- Zeugen
+
+@szene zeugen
+richter: Drei Zeugen, jeder eine Frage. Und lassen Sie sich Zeit. Ich muss erst übermorgen wieder etwas entscheiden.
+= Three witnesses, one question each. And take your time. I don't have to decide anything else until the day after tomorrow.
+voss: Zeit! Er sagt Zeit!
+= Time! He says time!
+
+@zeuge poldi
+* Geräuschemacher
+= Sound effects man
+anklage: Sie haben den Schrei abgespielt. Ja oder nein?
+= You played the scream. Yes or no?
+poldi: Ja.
+= Yes.
+Das rote Licht geht aus. Der Staatsanwalt setzt sich, bevor der Satz zu Ende sein kann.
+= The red light goes off. The prosecutor sits down before the sentence can have an end.
++frage kalt gewinnt=hoergeraete
+# Was haben Sie gehört, bevor Sie die Taste drückten?
+= What did you hear before you pressed the button?
+poldi: Nix. Das war's ja. Beim ersten Schritt war es noch warm neben mir. Beim vierten war's kalt. Wo die Vera steht, ist es nie kalt.
+= Nothing. That's just it. At my first step it was still warm beside me. At the fourth it was cold. Where Vera stands it is never cold.
+poldi: Ich hab ihr mein Wort gegeben, dass ich über das Band nix sag. Über die Kälte hab ich keins gegeben. Da hab ich halt gratis geschwiegen.
+= I gave her my word I'd say nothing about the tape. I never gave my word about the cold. I kept quiet about that one for free.
+Herr Kuhn dreht an einem Rädchen, das gar nicht da ist. Jetzt ist es richtig eingestellt.
+= Mr Kuhn is turning a little dial that isn't there. Now it is set to right.
++frage regen
+# Wie macht man Regen?
+= How do you make rain?
+poldi: Mit Reis. Auf ein Backblech. Erbsen, das ist Hagel. Und wenn man gar nix hinschüttet, das ist Schnee. Schnee kann ich am besten.
+= With rice. On a baking tray. Peas, that's hail. And if you don't pour anything at all, that's snow. I do snow best.
++frage taste verliert
+# Haben Sie nicht geholfen, einen Menschen zu töten?
+= Didn't you help to kill a man?
+Er hebt die rechte Hand und sieht sie an, als hätte sie ihm jemand geliehen.
+= He raises his right hand and looks at it as if somebody had lent it to him.
+poldi: Jede Nacht um neun.
+= Every night at nine.
+Vera hat dich gebeten, das nicht zu sagen. Die Bank hat es nicht gewusst. Jetzt sieht sie dich an.
+= Vera asked you not to say that. The bench didn't know. Now it is looking at you.
+
+@zeuge thea
+* Maske und Kostüm
+= Make-up and wardrobe
+anklage: Sie hatten Angst vor dem Toten, Frau Zeugin?
+= You were afraid of the dead man, madam?
+thea: Drehen Sie sich mal ins Licht. Sie glänzen.
+= Turn to the light a moment. You're shiny.
++frage antwort gewinnt=schneiderin
+# Was hat er Ihnen auf Ihre Briefe geantwortet?
+= How did he answer your letters?
+thea: Ein Jahr lang nichts. Und dann ein Wort und ein Buchstabe. Verzeihung, T. Da war er sechs Wochen unter der Erde.
+= For a year, nothing. And then one word and one letter. Forgive me, T. By then he'd been six weeks in the ground.
+thea: Ich hatte ihn mittags auf dem Stuhl. Den Pinsel an der Backe. Ich hätt bloß sagen müssen: Chef, komm ich da drin vor? Er hätt Ja gesagt und geheult. Der hat doch bei allem geheult.
+= I had him in my chair at midday. The brush on his cheek. All I had to say was: boss, am I in it? He'd have said yes and bawled. He bawled at everything.
+Frau Nolte zieht einen Faden aus ihrem Ärmel und wickelt ihn um den Finger. Sie hat auch einmal nicht gefragt.
+= Mrs Nolte pulls a thread out of her sleeve and winds it round her finger. There was something she never asked, too.
++frage puder
+# Wie finden Sie den Staatsanwalt?
+= What do you think of the prosecutor?
+thea: Der macht zehn Minuten Arbeit.
+= Ten minutes' work, that's what.
+Es wird gelacht. Sogar der Staatsanwalt lacht, für den Fall, dass das Licht an ist.
+= People laugh. Even the prosecutor laughs, in case the light is on.
++frage kostueme verliert
+# Haben Sie nicht heimlich Kostüme verliehen?
+= Weren't you secretly hiring out costumes?
+thea: Sieben Stück. Die Frohen Pilze hatten was zu feiern.
+= Seven of them. The Merry Mushrooms had something to celebrate.
+anklage: Eine Diebin!
+= A thief!
+Das Licht ist an. Natürlich ist es jetzt an. Auf der Bank wird es wieder dunkler.
+= The light is on. Of course it is on now. It gets darker again on the bench.
+
+@zeuge bruno
+* Kameramann
+= Cameraman
+anklage: Sie haben Ihren Bruder im Haus versteckt. Ja?
+= You hid your brother in the building. Yes?
+bruno: Ja.
+= Yes.
+anklage: Danke. So schnell war noch keiner.
+= Thank you. Nobody has ever been that quick.
++frage nicht_gefragt gewinnt=kino
+# Was haben Sie ihn damals nicht gefragt?
+= What was it that you didn't ask him?
+bruno: Ob er's war.
+= Whether he did it.
+Es ist lange still. Voss sieht auf die Uhr, aber er hält sie nicht an.
+= It is quiet for a long time. Voss looks at his watch, but he doesn't stop it.
+bruno: Beim ersten Mal hab ich gefragt. Da hat er gemerkt, dass ich's nicht weiß. Diesmal hab ich ihm mein Butterbrot gegeben.
+= The first time, I did ask. And he noticed that I didn't know. This time I gave him my sandwich.
+Karl sieht nach vorn. Man sieht, dass er das zum ersten Mal hört. Es waren sehr viele Wörter für Bruno.
+= Karl is looking straight ahead. You can tell that he is hearing this for the first time. For Bruno it was a great many words.
+Herr Matthes nimmt seine Mütze ab. So macht er es sonst nur beim Abspann.
+= Mr Matthes takes off his cap. Usually he only does that for the credits.
++frage licht
+# Ist das rote Licht jetzt an?
+= Is the red light on now?
+Bruno sieht hinauf. „Nein“, sagt er. Dann klopft er einmal gegen die Kamera. „Doch.“
+= Bruno looks up. “No,” he says. Then he taps the camera once. “Yes.”
++frage zweifel verliert
+# Haben Sie nie gedacht, er könnte es gewesen sein?
+= Did you never think it might have been him?
+Bruno antwortet nicht. Er macht die Klappe vor das Objektiv.
+= Bruno doesn't answer. He puts the cap on the lens.
+Karl geht hinaus, durch die Vordertür, und niemand grüßt ihn. Das wolltest du nicht. Die Bank glaubt es dir nicht.
+= Karl walks out, through the front door, and nobody greets him. You didn't mean that to happen. The bench doesn't believe you.
+
+@zeuge voss
+* Regie
+= Director
+anklage: Sie haben den Namen des Mörders verkauft, für Geld?
+= You sold the murderer's name, for money?
+voss: Fünfhundert Mark. Ich habe „der Gärtner“ gesagt. Es war geraten, und es war falsch. Weiter.
+= Five hundred marks. I said “the gardener”. It was a guess, and it was wrong. Next.
++frage sekunden gewinnt=korrektor
+# Wie lange dauert die ganze Zeile vier?
+= How long does the whole of line four take?
+Er drückt auf die Stoppuhr. Er sagt es. „Evelyn schreit nicht. Sie schweigt, und das ist lauter.“ Er drückt noch einmal.
+= He clicks the stopwatch. He says it. “Evelyn doesn't scream. She is silent, and that is louder.” He clicks it again.
+voss: Vier Sekunden. „Das Ende wird ganz still, Voss“, hat er am Nachmittag zu mir gesagt. Ich habe nicht gefragt, warum. Ich habe gefragt, wie lang.
+= Four seconds. “It's going to be a very quiet ending, Voss,” he told me that afternoon. I didn't ask him why. I asked him how long.
+Herr Winkler hat einen Bleistift hinter dem Ohr. Er nimmt ihn heraus und malt dorthin, wo die Zeile fehlte, ein kleines Häkchen.
+= Mr Winkler has a pencil behind his ear. He takes it out and makes a small tick where the line was missing.
++frage zu_lang
+# Bin ich zu langsam?
+= Am I too slow?
+voss: Viel zu langsam. Machen Sie weiter so. Und bitte.
+= Much too slow. Carry on like that. And action.
++frage motiv verliert
+# Hatten Sie nicht einen ebenso guten Grund, ihn zu töten?
+= Didn't you have just as good a reason to kill him?
+voss: Doch.
+= Yes.
+Er sagt es, ohne auf die Uhr zu sehen. Dann setzt er sich hin wie jemand, dem eine ganze Sendung fehlt.
+= He says it without looking at his watch. Then he sits down like somebody with an entire programme missing.
+richter: Das haben Sie nun davon.
+= Now look what you have done.
+
+@zeuge karl
+* War es nie
+= It was never him
+anklage: Sie saßen schon einmal im Gefängnis, Herr Kessel?
+= You have been in prison before, Mr Kessel?
+karl: Ja. Drei Jahre.
+= Yes. Three years.
+Das Licht geht aus. Diesmal hört man es klicken.
+= The light goes out. This time you can hear it click.
++frage und_dann gewinnt=notarin
+# Und dann?
+= And then?
+karl: Und dann war ich es nicht. Das hat hinterher nie einer dazugesagt.
+= And then it wasn't me. Nobody ever added that afterwards.
+karl: Ich hab an dem Abend im Dunkeln gestanden, und etwas Weiches ist mir über die Hand gestrichen. Und jemand hat gesagt: „Verzeihung.“ Zu mir. Das sagt keiner, der nur böse ist. Ich hätt sie festhalten können. Ich sollte mich ja nicht rühren.
+= That evening I was standing in the dark, and something soft brushed over my hand. And somebody said: “I beg your pardon.” To me. Nobody says that who is only wicked. I could have held on to her. But I wasn't supposed to move.
+Vera hat die Hand vor dem Mund. Sie hatte gedacht, es sei der Vorhang.
+= Vera has her hand over her mouth. She had thought it was the curtain.
+Doktor Stein verlangt, dass „Und dann war ich es nicht“ ins Protokoll kommt. Wörtlich. Mit Datum.
+= Doctor Stein demands that “And then it wasn't me” should go into the record. Word for word. With the date.
++frage arbeit
+# Was machen Sie jetzt beruflich?
+= What do you do for a living now?
+karl: Gärtner. Im Stadtpark. Der Bruno hat gesagt, wenn schon, denn schon.
+= I'm a gardener. In the park. Bruno said: in for a penny, in for a pound.
++frage froh verliert
+# Waren Sie nicht auch ein bisschen froh, als er tot war?
+= Weren't you a little glad, too, when he was dead?
+karl: Der hat mir eine Einladung geschrieben. Mit „Lieber Herr“. Wissen Sie, wie lang das her war?
+= He wrote me an invitation. With “Dear Mr” on it. Do you know how long it had been?
+Du weißt es nicht. Du hättest zuerst das fragen sollen. Auf der Bank sieht jemand weg.
+= You don't know. That is what you should have asked first. On the bench somebody looks away.
+
+@zeuge evelyn gewinnt=raetsel
+# Lady Evelyn
+= Lady Evelyn
+* Eine Rolle ohne Text
+= A part without lines
+anklage: Diese Person gibt es überhaupt nicht!
+= That person doesn't even exist!
+ich: Vierzehn Millionen Leute kennen sie. Ich möchte ihr keine Frage stellen. Ich möchte nur, dass Enzo das Licht ausmacht. Eine Minute.
+= Fourteen million people know her. I don't want to ask her a question. I only want Enzo to turn off the light. For one minute.
+Der Richter nickt. Er weiß als Einziger im Saal nicht, was jetzt kommt. Enzo zieht den Hebel herunter, ganz sanft.
+= The judge nods. He is the only person in the room who doesn't know what comes next. Enzo pulls the lever down, very gently.
+Dunkel. Alle warten. Man hört hundert Leute, die Luft holen, damit sie erschrecken können.
+= Darkness. Everyone waits. You can hear a hundred people drawing breath so that they can be startled.
+Es schreit niemand.
+= Nobody screams.
+Man hört die Heizung. Man hört zwölf Stühle. Man hört eine Frau, die ganz ruhig atmet, die ganze lange Minute.
+= You can hear the radiator. You can hear twelve chairs. You can hear a woman breathing quite calmly, for the whole long minute.
+Als das Licht wieder angeht, steht Vera Sandow mitten im Saal, auf keinem Punkt. Der Staatsanwalt hat sein Taschentuch vor den Augen.
+= When the light goes on again, Vera Sandow is standing in the middle of the room, on no mark at all. The prosecutor is holding his handkerchief to his eyes.
+Frau Krüger legt den Kugelschreiber hin. Sie hat das letzte Wort gefunden, und es passt.
+= Mrs Krüger puts down her pen. She has found the last word, and it fits.
+voss: Eine Minute. Ganz ohne Text. Und ich hätte sie herausgeschnitten.
+= One minute. No lines at all. And I would have cut it.
+
+// ---------------------------------------------------------------- Schlusswort
+
+@szene schluss
+richter: Ihr Schlusswort. Drei Sätze. Und sprechen Sie bitte zu den zwölf Leuten da. Nicht zu dem Kasten.
+= Your closing words. Three sentences. And please speak to those twelve people there. Not to the box.
+Bruno dreht die Kamera ein Stück zur Seite. „Passt“, sagt er.
+= Bruno turns the camera a little to one side. “That'll do,” he says.
+
+@satz ding
+# Sehen Sie sich den falschen Dolch an. Er ist harmlos, und genau darum hat ihn keiner vermisst.
+= Look at the fake dagger. It is harmless, and that is exactly why nobody missed it.
+@satz aussage
+# Auf dem Weg zu ihm hat sie im Dunkeln Verzeihung gesagt. Da hätte man sie noch fragen können.
+= On her way to him she said “I beg your pardon” in the dark. At that point somebody could still have asked her.
+@satz schrift
+# „Evelyn schreit nicht.“ Lesen Sie bitte auch die zweite Hälfte. Sie war für sie geschrieben.
+= “Evelyn doesn't scream.” Please read the second half as well. It was written for her.
+@satz gedanke
+# Vier Leute hatten Angst vor einem Blatt. Zusammengelegt war es ein Geschenk.
+= Four people were afraid of a page. Put together, it was a present.
+@satz falsch
+# Quast war selbst schuld. Er hätte deutlicher werden müssen.
+= It was Quast's own fault. He should have made himself clearer.
+vera: Er hat es aufgeschrieben, Lenz. Mit der Maschine. Deutlicher geht es nicht.
+= He wrote it down, Lenz. He had it typed. It doesn't get any clearer than that.
+Im Saal hustet jemand. Auf der Bank sieht jemand weg.
+= Somebody in the room coughs. On the bench somebody looks away.
+@satz falsch
+# Vergessen Sie nicht: Vera Sandow ist eine große Schauspielerin.
+= Don't forget: Vera Sandow is a great actress.
+vera: Danke. Aber das gehört in eine andere Sendung.
+= Thank you. But that belongs in another programme.
+Ein paar Leute klatschen und hören gleich wieder auf. Auf der Bank sieht jemand weg.
+= A few people clap and stop again at once. On the bench somebody looks away.
+
+@szene letztes
+richter: Möchte die Angeklagte noch etwas sagen? Wir haben Zeit. Ich sage das jetzt noch einmal, für den Herrn mit der Uhr.
+= Does the accused wish to say anything? We have time. I am saying that once more for the gentleman with the watch.
+Das rote Licht geht aus. Es geht wieder an. Es geht aus. Bruno hat ein Kabel in der Hand und hält es fest. Jetzt bleibt es an.
+= The red light goes off. It goes on again. It goes off. Bruno has a cable in his hand and is holding on to it. Now it stays on.
+vera: Ich hatte Angst, dass alle hören, wie klein meine Stimme geworden ist. Jetzt hören Sie es ja. Es ist gar nicht schlimm.
+= I was afraid that everyone would hear how small my voice has become. Well, you can hear it now. It isn't bad at all.
+vera: Ich hätte ihn fragen können, ob ich still sein darf. Er hatte es schon aufgeschrieben. Mehr habe ich nicht.
+= I could have asked him whether I might be quiet. He had already written it down. That is all I have.
+Überall in der Stadt drehen Leute den Ton lauter. Bei manchen steht noch die Suppe auf dem Tisch.
+= All over the city people are turning up the sound. In some homes the soup is still on the table.
+Die zwölf gehen hinaus. Keiner von ihnen sieht in die Kamera.
+= The twelve go out. Not one of them looks at the camera.
+
+// ---------------------------------------------------------------- Urteil
+
+@urteil ab=12
+# Noch vor dem Wetter
+= Before the weather
+Voss hat eine Stunde Musik eingeplant. Sie kommen nach dem zweiten Takt wieder heraus.
+= Voss has scheduled an hour of music. They come out again after the second bar.
+richter: Haben Sie alles gelesen?
+= Have you read everything?
+Herr Matthes steht auf. „Bis zum Ende“, sagt er. „Und dann sind wir noch sitzen geblieben, bis das Licht anging. Das macht sonst keiner.“
+= Mr Matthes stands up. “To the end,” he says. “And then we stayed in our seats until the lights went up. Nobody else ever does that.”
+richter: Schuldig. Und nicht allein. Acht Jahre. Donnerstags darf sie weiter vorlesen, und wer möchte, darf zuhören.
+= Guilty. And not alone in it. Eight years. On Thursdays she may go on reading aloud, and anyone who likes may listen.
+Vera hört es sich bis zum Ende an. Dann verbeugt sie sich, aber nur ganz wenig, und nur vor der Bank.
+= Vera hears it through to the end. Then she bows, but only very slightly, and only to the bench.
+richter: Eines noch. Wer war es denn nun, in dem Stück?
+= One more thing. Who was it, then, in the play?
+poldi: Der Tote, Herr Rat. Er steht auf.
+= The dead man, Your Honour. He gets up.
+Der Richter denkt lange darüber nach. Dann schreibt er sich auf: „Gerät kaufen.“
+= The judge thinks about that for a long time. Then he makes a note: “Buy a set.”
+
+@urteil ab=8
+# Im Spätprogramm
+= On the late programme
+Es dauert drei Stunden. Das Fernsehen zeigt so lange die Fische. Zum ersten Mal beschwert sich niemand.
+= It takes three hours. In the meantime television shows the fish. For the first time nobody complains.
+richter: Haben Sie alles gelesen?
+= Have you read everything?
+Doktor Stein steht auf. „Fast alle haben alles gelesen“, sagt sie. „Zwei haben beim Kleingedruckten aufgehört. Das kommt vor.“
+= Doctor Stein stands up. “Nearly all of us read all of it,” she says. “Two stopped at the small print. It happens.”
+richter: Schuldig, aber nicht allein. Zehn Jahre.
+= Guilty, but not alone in it. Ten years.
+Vera hört es sich bis zum Ende an. Poldi hält ihr die Tasche. Sie nimmt sie ihm ab und gibt ihm dafür die Hand. Die rechte.
+= Vera hears it through to the end. Poldi is holding her bag. She takes it from him and gives him her hand instead. The right one.
+
+@urteil ab=0
+# Nach Sendeschluss
+= After sign-off
+Als sie herauskommen, sind die Scheinwerfer aus und die Kabel aufgerollt. Gesendet wurden vierzig Sekunden. Es waren die ersten.
+= When they come out, the spotlights are off and the cables have been coiled up. Forty seconds were broadcast. They were the first ones.
+richter: Haben Sie alles gelesen?
+= Have you read everything?
+„Das meiste“, sagt jemand. „Das meiste kannten wir ja schon. Aus dem Fernsehen.“
+= “Most of it,” somebody says. “Most of it we knew already. From the television.”
+richter: Schuldig. Fünfzehn Jahre.
+= Guilty. Fifteen years.
+Vera hört es sich bis zum Ende an. Es ist ein sehr kurzes Ende.
+= Vera hears it through to the end. It is a very short ending.
+Draußen fährt der Übertragungswagen ab. Jemand summt darin. Es sind vier Töne.
+= Outside the broadcast van is driving off. Somebody inside is humming. It is four notes.
+Du kannst wiederkommen. In der Mappe steckt noch mehr, als du heute vorgelesen hast.
+= You can come back. There is more in the folder than you read out today.

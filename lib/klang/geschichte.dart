@@ -1,9 +1,11 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
+import 'package:mordakte_klang/mordakte_klang.dart' show musikNurGross, musikZweispurig;
 
 import 'klang.dart';
 import 'quellen.dart';
 import 'regie.dart';
+import 'stadtklang.dart';
 
 /// Was in einem Kapitel der großen Geschichte gerade geschieht. Danach richtet
 /// sich die Musik ([kapitelKlang]).
@@ -51,6 +53,9 @@ enum Kapitelszene {
   /// Kontors, zum ersten Mal ohne Schnitte. `druck` wie im Verhör.
   ohneSchnitt,
 
+  /// Das Filmplakat am Ende eines Kapitels: Es ist geschafft, der Regen lässt nach.
+  abspann,
+
   /// Bei Nacht in einem fremden Haus. `druck` steht für die Wachen: 0 ahnungslos,
   /// 0,4 misstrauisch, 1 hinter einem her.
   schleichen,
@@ -89,6 +94,12 @@ const Map<String, String> kapitelVerhoer = {
   'nachtexpress_09': 'verhoer_wren',
   'geschichte_06/v_enzo': 'verhoer_enzo',
   'geschichte_06/v_zirngibl': 'verhoer_zirngibl',
+  // Frau Sacht sagt den letzten Ton, bevor man ihn spielen kann.
+  'geschichte_07': 'verhoer_fluestern',
+  // Herr Kubin ist gar nicht im Fahrstuhl.
+  'geschichte_08': 'verhoer_fahrstuhl',
+  // Herr Habicht klopft das ganze Haus ab, immer mit demselben verstimmten Ton.
+  'geschichte_09': 'verhoer_habicht',
   'sendeschluss_03': 'verhoer_hedda',
   'sendeschluss_04': 'verhoer_voss',
   // Karl war es noch nie, Poldi hat etwas versprochen, Vera sitzt im Dunkeln, und Frau Falk sagt nur wahre Sätze.
@@ -105,8 +116,12 @@ const Map<String, String> kapitelVerhoer = {
 /// Verhöre, die leiser spielen als die anderen. Bei Vera lebt alles davon, dass fast nichts da ist.
 const Map<String, double> verhoerPegel = {'verhoer_vera': 0.4};
 
+/// Szenen, die der Kern als Verhör führt und die keins sind. Wer im
+/// Souffleurkasten sitzt, hört Marlies und hundertelf Leute, sonst nichts.
+const Set<String> verhoerStumm = {'geschichte_07/v_buehne'};
+
 /// Schauplätze mit eigener Musik zum Umsehen, auf Handys mit der ihrer Akte.
-const Map<String, String> ortMusik = {'museum': 'museum', 'paris': 'paris', 'bahnhof': 'bahnhof'};
+const Map<String, String> ortMusik = {'museum': 'museum', 'paris': 'paris', 'bahnhof': 'bahnhof', 'haus': 'einer_mehr', 'theater': 'kammerspiele', 'hanghaus': 'donnerstag'};
 
 /// Handys haben die vierten Stücke, [kapitelVerhoer] und [ortMusik] nicht dabei (`musikNurGross`).
 bool get _handy => !kIsWeb && (defaultTargetPlatform == TargetPlatform.android || defaultTargetPlatform == TargetPlatform.iOS);
@@ -151,6 +166,9 @@ const Map<String, String> kapitelOrt = {
   'blue_palm_07': 'atmo_auge',
   'blue_palm_08': 'atmo_regen',
   'blue_palm_09': 'atmo_nachsturm',
+  // Das rote Licht brennt, und hundert Leute atmen so leise sie können.
+  'geschichte_11': 'atmo_rotlicht',
+  'geschichte_12': 'atmo_neujahr',
 };
 
 /// Was sich mitten im Kapitel ändert: Hat der Spieler das Merkmal erreicht,
@@ -193,6 +211,19 @@ const Map<String, List<(String, String?)>> kapitelWende = {
     ('thema:oschmann_lassen', null),
     ('griff:tuer9.brief9', null),
   ],
+  // Der Saal raschelt, der Vorhang fällt zu früh, im zweiten Teil atmet niemand
+  // laut, und wenn die Stühle leer sind, hört man die Bühne selbst.
+  'geschichte_07': [('ereignis:akt2', 'atmo_saalstill'), ('ereignis:kaffee7', 'atmo_leerbuehne')],
+  // Um sechs saß noch niemand da. Um elf sind alle still, denn das Radio ist live.
+  'geschichte_08': [('ereignis:suppe8', 'atmo_tafel'), ('ereignis:live8', null)],
+  // Sechs Fahrten lang füllt sich das Haus. Dazwischen fällt der Strom aus, und
+  // am Ende geht die rote Lampe an.
+  'geschichte_10': [('ereignis:dunkel10', 'atmo_dunkelmaske'), ('ereignis:licht10', null), ('ereignis:fahrt6', 'atmo_hundert'), ('ereignis:rotlicht10', 'atmo_rotlicht')],
+  // Hundert Leute an einem Kabel, und niemand muss mehr leise sein.
+  'geschichte_11': [('ereignis:tau11', 'atmo_hundert'), ('ereignis:zehnter11', null)],
+  // Erst läuten alle Glocken der Stadt, dann schlafen hundert Leute auf
+  // Klappstühlen, und dann wird es hell.
+  'geschichte_12': [('ereignis:muede12', 'atmo_hundertschlafen'), ('ereignis:morgen12', 'atmo_neujahrsmorgen')],
   // Erst Möwen, dann das summende Schild, dann singt Viv gegen den Wind.
   'blue_palm_01': [('ereignis:e_bruecke', 'atmo_neon'), ('ereignis:e_beifall', 'atmo_hurrikan')],
   // Der Regen kommt zurück, und Frank und die zweite Tasse sitzen im Wagen.
@@ -204,7 +235,60 @@ const Map<String, List<(String, String?)>> kapitelWende = {
 /// Orte, an denen die Filmmusik ganz schweigt, solange man sich umsieht oder
 /// redet. Im dunklen Zug ist wichtig, was man wirklich hört, und vor dem
 /// Spiegel, wer als Erster etwas sagt.
-const Set<String> ohneMusik = {'atmo_zugdunkel', 'atmo_dunkelmaske', 'atmo_lautlos', 'atmo_blech'};
+const Set<String> ohneMusik = {'atmo_zugdunkel', 'atmo_dunkelmaske', 'atmo_lautlos', 'atmo_blech', 'atmo_saalstill'};
+
+/// Kapitel, in denen beim Umsehen eigene Stücke laufen, und ab welchem Merkmal
+/// (`null` von Anfang an, das letzte erreichte gilt): zuerst das erste, nach
+/// einer Pause das nächste. Eine leere Liste ist Stille, und die ist Absicht.
+/// Handys überspringen, was sie nicht dabeihaben (`musikNurGross`); bleibt
+/// nichts übrig, klingt es wie sonst.
+const Map<String, List<(String?, List<String>)>> kapitelMusik = {
+  // Die Stühle werden gezählt. Im Dunkeln hört man nur sich selbst, und wenn
+  // Hedda und Rosi nebeneinander tippen, gehört der Abend ihnen.
+  'geschichte_10': [
+    (null, ['hundert_stuehle', 'detektei_spur', 'bahnhof']),
+    ('ereignis:dunkel10', []),
+    ('ereignis:licht10', ['hundert_stuehle', 'detektei_spur', 'bahnhof']),
+    ('ereignis:begegnung10', ['donnerstag', 'hundert_stuehle', 'einer_mehr']),
+    ('ereignis:zwoelf10', ['fuenf_leitungen', 'donnerstag', 'detektei_abend']),
+    ('ereignis:hundert10', ['hundert_stuehle', 'fuenf_leitungen']),
+    ('ereignis:rotlicht10', []),
+  ],
+  // Auf Sendung. Solange eine Gondel in der Mitte hängt, denkt auch die Musik
+  // nach. Vierzig Sekunden lang sagt eine ganze Stadt nichts, und danach ziehen
+  // hundert Leute zu ihrem eigenen Lied.
+  'geschichte_11': [
+    (null, ['live', 'fuenf_leitungen']),
+    ('ereignis:haelt11', ['nachdenken', 'ohne_schnitt']),
+    ('ereignis:schnitt11', []),
+    ('ereignis:leuchten11', ['fuenf_leitungen', 'nachdenken']),
+    ('ereignis:dran11', ['nachdenken']),
+    ('ereignis:satz11', []),
+    ('ereignis:donnerstag11', ['nachdenken']),
+    ('ereignis:hand11', ['ohne_schnitt']),
+    ('ereignis:ziehen11', []),
+    ('ereignis:ankunft11', ['live', 'hundert_stuehle']),
+  ],
+  // Nach Mitternacht wird es leiser, Seite für Seite.
+  'geschichte_12': [
+    (null, ['hundert_stuehle', 'danach']),
+    ('ereignis:aus12', ['danach', 'hundert_stuehle', 'einer_mehr']),
+    ('ereignis:offen12', ['donnerstag', 'danach']),
+    ('ereignis:muede12', ['danach', 'nachdenken']),
+    ('ereignis:morgen12', ['ganz', 'danach']),
+  ],
+};
+
+/// Die Stücke nach allem, was [weiss] kennt; `null` heißt: wie sonst.
+List<String>? wendeMusik(String? kapitel, bool Function(String merkmal)? weiss) {
+  List<String>? stuecke;
+  for (final (merkmal, wahl) in kapitelMusik[kapitel] ?? const <(String?, List<String>)>[]) {
+    if (merkmal == null || weiss != null && weiss(merkmal)) stuecke = wahl;
+  }
+  if (stuecke == null || stuecke.isEmpty || !_handy) return stuecke;
+  final da = [for (final s in stuecke) if (!musikNurGross.contains(s)) s];
+  return da.isEmpty ? null : da;
+}
 
 /// Der Ort nach der letzten Wende, die [weiss] kennt.
 String? wendeOrt(String? kapitel, bool Function(String merkmal)? weiss) {
@@ -272,6 +356,79 @@ const Map<String, List<(String?, Map<String, String?>)>> kapitelGeraete = {
     ('verhoer:v_zirngibl', {'basskasten': null}),
     ('ereignis:mitternacht6', {'seilrad': null}),
   ],
+  // Das halbe Theater redet im Foyer, Pia näht, und die Standuhr hustet nur noch.
+  // Seit der Vorhang unten ist, klopft unter der Bühne jemand an ein Rohr, bis
+  // man sie gefunden hat. Nach dem Donner tutet irgendwo ein Hörer, der hängt.
+  'geschichte_07': [
+    (null, {'foyer': 'quelle_foyer', 'fundus': 'quelle_naehmaschine', 'lichtraum': 'quelle_lichtpult', 'clock': 'quelle_huestuhr', 'telefonzelle': null, 'stove': null}),
+    ('ereignis:karte7', {'unterbuehne': 'quelle_rohrklopfen'}),
+    ('thema:marlies_weg7', {'unterbuehne': null}),
+    ('thema:marlies_wie7', {'unterbuehne': null}),
+    ('thema:marlies_zwei7', {'unterbuehne': null}),
+    ('thema:marlies_wer7', {'unterbuehne': null}),
+    ('ereignis:akt2', {'foyer': null, 'fundus': null}),
+    ('ereignis:donner7', {'telefonzelle': 'quelle_hoererpendelt'}),
+    ('griff:hoerer7.hoeren8', {'telefonzelle': null}),
+    ('raetsel:r_finger7', {'telefonzelle': null}),
+  ],
+  // Fünf Wohnungen, und jeder redet mit etwas, das nicht antwortet. Wer am
+  // Fahrstuhl horcht, hört sie alle ([Klangquellen.imSchacht]) und einen, der
+  // viel zu nah ist. Wer dazukommt, ist oben nicht mehr zu hören. Am Ende
+  // singt das ganze Haus, und danach fährt der Fahrstuhl, sehr oft hintereinander.
+  'geschichte_08': [
+    (null, {'petersen': 'quelle_bleche', 'sommerfeld': 'quelle_viertakt', 'yilmaz': 'quelle_schluesselbein', 'milo': 'quelle_radiokind', 'fahrstuhl': 'quelle_brummer', 'kueche': 'quelle_summen'}),
+    ('ereignis:sechs8', {'kueche': null}),
+    ('ereignis:muetze8', {'fahrstuhl': null}),
+    ('ereignis:gewendet8', {'kueche': 'quelle_summen'}),
+    ('ereignis:petersen_kommt8', {'petersen': null}),
+    ('ereignis:sommerfeld_kommt8', {'sommerfeld': null}),
+    ('ereignis:hoftor8', {'yilmaz': null}),
+    ('ereignis:milo_kommt8', {'milo': null}),
+    ('ereignis:suppe8', {'kueche': null, 'buero': 'quelle_loeffel'}),
+    ('ereignis:bescherung8', {'buero': 'quelle_hauskonzert'}),
+    ('ereignis:tamme8', {'buero': 'quelle_loeffel'}),
+    ('ereignis:live8', {'buero': null}),
+    ('ereignis:mitternacht8', {'fahrstuhl': 'quelle_fahrstuhl'}),
+  ],
+  // In Heddas Zimmer flüstert das Radio, und niemand hört zu. Im Tagesraum
+  // schlägt Herr Habicht einzelne Töne an, bis man ihn fragt, warum. Im Keller
+  // atmen die vier Rohre: Wer horcht, hört das ganze Haus.
+  'geschichte_09': [
+    (null, {'radiokommode': 'quelle_marcyszimmer', 'piano': 'quelle_einzeltoene', 'keller': 'quelle_rohrwand'}),
+    ('ereignis:kommt9', {'radiokommode': null}),
+    ('verhoer:v_habicht9', {'piano': null}),
+  ],
+  // Das Rad dreht sich weiter, auch wenn die Gondel steht. Dann ist der Strom
+  // weg, und danach hält ein Aggregat das ganze Haus im Gespräch. Am Abend
+  // drückt Herr Habicht Tasten, bis Frau Sommerfeld sich danebensetzt, und im
+  // Schreibzimmer tippen zwei, die es seit fünfundsechzig Jahren nicht mehr getan haben.
+  'geschichte_10': [
+    (null, {'generator': null, 'vermittlung': null, 'tv': null}),
+    ('raetsel:r_leitungen10', {'vermittlung': 'quelle_vermittlung'}),
+    ('ereignis:dunkel10', {'seilrad': null, 'sicherungskasten': null, 'vermittlung': null}),
+    ('ereignis:licht10', {'seilrad': 'quelle_seilrad', 'sicherungskasten': 'quelle_brummen', 'generator': 'quelle_notstrom', 'vermittlung': 'quelle_vermittlung'}),
+    ('ereignis:abend10', {'piano': 'quelle_einzeltoene'}),
+    ('thema:sommerfeld_klavier_s10', {'piano': 'quelle_viertakt'}),
+    ('ereignis:begegnung10', {'schreibzimmer': 'quelle_rositippt'}),
+    ('ereignis:zwoelf10', {'schreibzimmer': null}),
+    ('ereignis:hundert10', {'piano': null}),
+  ],
+  // Das Seil summt genau so lange, bis Marcy nachdenken will.
+  'geschichte_11': [
+    (null, {'generator': 'quelle_notstrom', 'vermittlung': 'quelle_vermittlung', 'tv': null, 'seilrad': null}),
+    ('ereignis:weg11', {'seilrad': 'quelle_seilrad'}),
+    ('ereignis:haelt11', {'seilrad': null}),
+    ('ereignis:hauruck11', {'piano': 'quelle_viertakt'}),
+    ('ereignis:ankunft11', {'piano': null}),
+  ],
+  // In der Kabine läuft das kleine Radio. Es spielt, wie hundert Leute schlafen.
+  'geschichte_12': [
+    (null, {'generator': 'quelle_notstrom', 'vermittlung': 'quelle_vermittlung', 'seilrad': null}),
+    ('ereignis:muede12', {'radiokommode': 'quelle_schlafradio', 'tv': null}),
+    ('griff:hebel12.auf12', {'seilrad': 'quelle_seilrad'}),
+    ('ereignis:rojda_da12', {'seilrad': null}),
+    ('ereignis:morgen12', {'vermittlung': null}),
+  ],
   // In der Eingangshalle tippt eine Dame, bis es halb vier schlägt. Draußen
   // summt die Seilbahn, bis sie vereist.
   'sendeschluss_01': [
@@ -338,7 +495,17 @@ const Map<String, String> schauplatz = {
   'paris': 'atmo_paris',
   'bahnhof': 'atmo_bahnhof',
   'tauwetter': 'atmo_tauwetter',
+  'haus': 'atmo_haus',
+  'hanghaus': 'atmo_hanghaus',
+  'theater': 'atmo_saal',
+  'silvester': 'atmo_tannenhoehe',
+  'brueckenstrasse': 'atmo_brueckenstrasse',
+  'hafen': 'atmo_hafen',
 };
+
+/// Kapitel, zu deren Filmplakat ein eigenes Stück läuft. In Blue Palm singen am Ende
+/// alle das Lied zu Ende, um das es neun Kapitel lang ging.
+const Map<String, String> kapitelAbspann = {'geschichte_06': 'bahnhof', 'geschichte_07': 'kammerspiele', 'geschichte_08': 'einer_mehr', 'geschichte_09': 'donnerstag', 'geschichte_10': 'hundert_stuehle', 'geschichte_11': 'live', 'geschichte_12': 'ganz', 'nachtexpress_09': 'paris', 'blue_palm_09': 'frag_mich_nicht'};
 
 /// Musik und Atmosphäre für die Szene [s] in einem Kapitel der Akte [akte].
 /// [druck] (0..1) zählt im Verhör, im Finale und beim Erkunden, dort steht er
@@ -346,10 +513,16 @@ const Map<String, String> schauplatz = {
 /// [kapitel] (`ravensmoor_03`) nennt den Ort genauer, siehe [kapitelOrt], und
 /// [tag] die Tageszeit, siehe [tagOrt]. [wende] geht allem vor, siehe [kapitelWende].
 /// [verhoer] nennt das Verhör, wenn ein Kapitel mehrere hat.
+/// [stuecke] sind eigene Stücke zum Umsehen, siehe [kapitelMusik].
 ///
 /// Spielt ein Kapitel an einem eigenen Schauplatz (`gefaengnis`), bleibt die
 /// Musik bei der Akte, zu der es gehört.
-Klangbild kapitelKlang(String? akte, Kapitelszene s, {String? kapitel, double druck = 0, bool tag = false, String? wende, String? verhoer}) {
+///
+/// `altstadt` und `beschattung` sind keine Akten: Dort steht in [kapitel] die
+/// Lage der Stadt, siehe [Stadtklang.lage].
+Klangbild kapitelKlang(String? akte, Kapitelszene s, {String? kapitel, double druck = 0, bool tag = false, String? wende, List<String>? stuecke, String? verhoer}) {
+  if (akte == 'altstadt') return Stadtklang.bild(kapitel, s);
+  if (akte == 'beschattung' && s == Kapitelszene.schleichen) return Stadtklang.folgen(kapitel, druck);
   final reihe = kapitel?.replaceFirst(RegExp(r'_\d+$'), '');
   final genau = wende ?? kapitelOrt[kapitel] ?? schauplatz[akte] ?? (tag ? tagOrt[akte] : null) ?? kapitelGrund[akte];
   final hier = _handy ? null : ortMusik[akte];
@@ -361,12 +534,16 @@ Klangbild kapitelKlang(String? akte, Kapitelszene s, {String? kapitel, double dr
   return switch (s) {
     Kapitelszene.erkunden || Kapitelszene.gespraech when ohneMusik.contains(ort) => Klangbild(musik: null, atmosphaere: ort, ortGilt: true),
     Kapitelszene.titel => fest('geschichte', 0.85),
+    Kapitelszene.erkunden when stuecke != null => stuecke.isEmpty
+        ? Klangbild(musik: null, atmosphaere: ort, ortGilt: true)
+        : Klangbild(musik: stuecke.first, zweispurig: musikZweispurig.contains(stuecke.first), pegel: 0.75, spannung: 0.6 * druck, atmosphaere: ort, ortGilt: gilt, pausen: true, wechsel: stuecke.sublist(1)),
     Kapitelszene.erkunden => eigen == null
         ? Klangbild(musik: hier ?? 'detektei', pegel: 0.75, atmosphaere: ort, ortGilt: gilt, pausen: true, wechsel: ['detektei_abend', hier ?? 'detektei_spur', if (hier != null) 'detektei_spur'])
         : hier != null
             ? Klangbild(musik: hier, pegel: 0.75, atmosphaere: ort, ortGilt: gilt, pausen: true, wechsel: ['${akte}_ruhig', hier])
             : Klangbild(musik: akte, zweispurig: true, pegel: 0.75, spannung: 0.6 * druck, atmosphaere: ort, ortGilt: gilt, pausen: true, wechsel: ['${akte}_ruhig', '${akte}_spur', if (!_handy) '${akte}_nacht']),
     Kapitelszene.gespraech => fest(eigen == null ? 'archiv' : '${akte}_ruhig', 0.6),
+    Kapitelszene.verhoer when verhoerStumm.contains('$kapitel/$verhoer') => Klangbild(musik: null, atmosphaere: ort, ortGilt: true),
     Kapitelszene.verhoer => Klangbild(musik: eigenes, zweispurig: true, pegel: verhoerPegel[eigenes] ?? 0.75, spannung: druck, atmosphaere: ort, ortGilt: gilt),
     Kapitelszene.raetsel => Klangbild(musik: 'raetsel', pegel: 0.65, atmosphaere: ort, ortGilt: gilt, pausen: true, wechsel: const ['raetsel_2', 'raetsel_3'], reihum: true),
     Kapitelszene.archiv => fest('archiv', 0.7, atmosphaere: 'atmo_buero'),
@@ -375,6 +552,7 @@ Klangbild kapitelKlang(String? akte, Kapitelszene s, {String? kapitel, double dr
     Kapitelszene.anklage => fest('anklage', 0.9),
     Kapitelszene.tat => fest('finale', 0.8),
     Kapitelszene.gestaendnis => fest('gestaendnis', 0.75),
+    Kapitelszene.abspann => fest((_handy ? null : kapitelAbspann[kapitel]) ?? 'aufloesung', 0.8),
     Kapitelszene.live => Klangbild(musik: 'live', zweispurig: true, pegel: 0.75, spannung: druck, atmosphaere: null),
     Kapitelszene.schleichen => Klangbild(musik: _schleichen(akte), zweispurig: true, pegel: 0.65, spannung: druck, atmosphaere: ort, ortGilt: gilt),
     Kapitelszene.ohneSchnitt => Klangbild(musik: 'ohne_schnitt', zweispurig: true, pegel: 0.75, spannung: druck, atmosphaere: null),
@@ -513,11 +691,12 @@ class _KapitelMusikState extends State<KapitelMusik> {
   static final List<_KapitelMusikState> _offen = [];
 
   late String? _wende = wendeOrt(widget.kapitel, widget.weiss);
+  late List<String>? _stuecke = wendeMusik(widget.kapitel, widget.weiss);
 
   void _geraeteStellen() => Klangquellen.instanz.geraete = geraeteStand(widget.kapitel, widget.weiss);
 
   void _stellen() {
-    Musikregie.instanz.kapitel(_offen, kapitelKlang(widget.akte, widget.szene, kapitel: widget.kapitel, tag: widget.tag, wende: _wende, verhoer: widget.tut?.split(':').last, druck: widget.druck.clamp(0.0, 1.0)));
+    Musikregie.instanz.kapitel(_offen, kapitelKlang(widget.akte, widget.szene, kapitel: widget.kapitel, tag: widget.tag, wende: _wende, stuecke: _stuecke, verhoer: widget.tut?.split(':').last, druck: widget.druck.clamp(0.0, 1.0)));
     _puls(widget.szene == Kapitelszene.verhoer || widget.szene == Kapitelszene.schleichen ? pulsBei(widget.druck) : null);
   }
 
@@ -539,10 +718,11 @@ class _KapitelMusikState extends State<KapitelMusik> {
   @override
   void didUpdateWidget(KapitelMusik alt) {
     super.didUpdateWidget(alt);
-    final vorher = _wende;
+    final vorher = _wende, stuecke = _stuecke;
     _wende = wendeOrt(widget.kapitel, widget.weiss);
+    _stuecke = wendeMusik(widget.kapitel, widget.weiss);
     if (identical(_offen.last, this)) _geraeteStellen();
-    if (vorher == _wende && alt.akte == widget.akte && alt.szene == widget.szene && alt.kapitel == widget.kapitel && alt.tag == widget.tag && alt.druck == widget.druck && alt.tut == widget.tut) return;
+    if (vorher == _wende && listEquals(stuecke, _stuecke) && alt.akte == widget.akte && alt.szene == widget.szene && alt.kapitel == widget.kapitel && alt.tag == widget.tag && alt.druck == widget.druck && alt.tut == widget.tut) return;
     if (identical(_offen.last, this)) _stellen();
   }
 

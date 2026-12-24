@@ -1,0 +1,1842 @@
+{
+ "format": "verhandlung/1",
+ "leute": {
+  "frank": {
+   "aus": [
+    "blue_palm_09",
+    "frank"
+   ]
+  },
+  "sol": {
+   "aus": [
+    "blue_palm_09",
+    "sol"
+   ]
+  },
+  "viv": {
+   "aus": [
+    "blue_palm_09",
+    "viv"
+   ]
+  },
+  "toby": {
+   "aus": [
+    "blue_palm_09",
+    "toby"
+   ]
+  },
+  "gus": {
+   "aus": [
+    "blue_palm_09",
+    "gus"
+   ]
+  },
+  "dottie": {
+   "aus": [
+    "blue_palm_09",
+    "dottie"
+   ]
+  },
+  "dale": {
+   "aus": [
+    "blue_palm_09",
+    "dale"
+   ]
+  },
+  "richter": {
+   "name": [
+    "Richterin Pike",
+    "Judge Pike"
+   ],
+   "rolle": [
+    "Zählt bis drei, bevor sie klopft",
+    "Counts to three before she knocks"
+   ],
+   "look": {
+    "coat": "#1f1d26",
+    "skin": "#8a5a3c",
+    "hair": "#d8d2c8",
+    "hat": "bun",
+    "build": "small",
+    "outfit": "dress",
+    "gender": "w"
+   }
+  },
+  "anklage": {
+   "name": [
+    "Staatsanwalt Harlan",
+    "Prosecutor Harlan"
+   ],
+   "rolle": [
+    "Hat zwei Gründe und um zwölf ein Boot",
+    "Has two reasons, and a boat at noon"
+   ],
+   "look": {
+    "coat": "#e8e0cf",
+    "skin": "#e9b893",
+    "hair": "#c49a52",
+    "hat": "none",
+    "build": "tall",
+    "outfit": "suit",
+    "gender": "m"
+   }
+  }
+ },
+ "stuehle": [
+  {
+   "id": "schulbus",
+   "traut": "ding",
+   "name": [
+    "Mister Tibbs",
+    "Mister Tibbs"
+   ],
+   "text": [
+    "Repariert Schulbusse. Glaubt nur, was Ölflecken hat.",
+    "Repairs school buses. Only believes in things with oil stains."
+   ],
+   "look": {
+    "coat": "#4e6b80",
+    "skin": "#6f4630",
+    "hair": "#1b1614",
+    "hat": "cap",
+    "build": "broad",
+    "gender": "m"
+   }
+  },
+  {
+   "id": "muscheln",
+   "traut": "ding",
+   "name": [
+    "Missis Alvarez",
+    "Missis Alvarez"
+   ],
+   "text": [
+    "Verkauft Muscheln am Straßenrand. Hält jede erst ans Ohr.",
+    "Sells shells by the roadside. Holds every one to her ear first."
+   ],
+   "look": {
+    "coat": "#e08a6a",
+    "skin": "#d9a27c",
+    "hair": "#3a2820",
+    "hat": "none",
+    "build": "normal",
+    "gender": "w"
+   }
+  },
+  {
+   "id": "koeder",
+   "traut": "ding",
+   "name": [
+    "Mister Reed",
+    "Mister Reed"
+   ],
+   "text": [
+    "Hat einen Köderladen. Weiß, dass am Haken meistens etwas fehlt.",
+    "Runs a bait shop. Knows there's usually something missing from the hook."
+   ],
+   "look": {
+    "coat": "#6f7f4a",
+    "skin": "#e6b690",
+    "hair": "#a8a29a",
+    "hat": "fedora",
+    "build": "slim",
+    "gender": "m"
+   }
+  },
+  {
+   "id": "friseurin",
+   "traut": "aussage",
+   "name": [
+    "Miss Banks",
+    "Miss Banks"
+   ],
+   "text": [
+    "Friseurin. Erfährt alles, ohne jemals zu fragen.",
+    "Hairdresser. Gets told everything without ever asking."
+   ],
+   "look": {
+    "coat": "#d65f8f",
+    "skin": "#f1cdb2",
+    "hair": "#c0402c",
+    "hat": "none",
+    "build": "normal",
+    "gender": "w"
+   }
+  },
+  {
+   "id": "busfahrer",
+   "traut": "aussage",
+   "name": [
+    "Mister Ortiz",
+    "Mister Ortiz"
+   ],
+   "text": [
+    "Fährt Touristen. Hört hinten, was vorn keiner sagt.",
+    "Drives tourists around. Hears at the back what nobody says up front."
+   ],
+   "look": {
+    "coat": "#3f6f8c",
+    "skin": "#c48a62",
+    "hair": "#2a201b",
+    "hat": "cap",
+    "build": "normal",
+    "gender": "m"
+   }
+  },
+  {
+   "id": "chor",
+   "traut": "aussage",
+   "name": [
+    "Mister Grant",
+    "Mister Grant"
+   ],
+   "text": [
+    "Singt im Chor den tiefsten Ton. Man hört ihn erst, wenn er fehlt.",
+    "Sings the lowest note in the choir. You only hear it when it's missing."
+   ],
+   "look": {
+    "coat": "#5a3f6e",
+    "skin": "#5e3b28",
+    "hair": "#1a1513",
+    "hat": "none",
+    "build": "broad",
+    "gender": "m"
+   }
+  },
+  {
+   "id": "post",
+   "traut": "schrift",
+   "name": [
+    "Miss Cobb",
+    "Miss Cobb"
+   ],
+   "text": [
+    "Postbotin. Hat noch nie einen fremden Umschlag geöffnet. Es war oft knapp.",
+    "Mail carrier. Has never opened anyone else's envelope. It was often close."
+   ],
+   "look": {
+    "coat": "#5f7fa8",
+    "skin": "#f0cdb0",
+    "hair": "#9a7a52",
+    "hat": "cap",
+    "build": "slim",
+    "gender": "w"
+   }
+  },
+  {
+   "id": "bingo",
+   "traut": "schrift",
+   "name": [
+    "Mister Lutz",
+    "Mister Lutz"
+   ],
+   "text": [
+    "Ruft Bingo aus. Liest jede Zahl zweimal vor.",
+    "Calls the bingo. Reads out every number twice."
+   ],
+   "look": {
+    "coat": "#c9a24a",
+    "skin": "#eec2a0",
+    "hair": "#e4ddd0",
+    "hat": "none",
+    "build": "small",
+    "gender": "m"
+   }
+  },
+  {
+   "id": "buecher",
+   "traut": "schrift",
+   "name": [
+    "Missis Osgood",
+    "Missis Osgood"
+   ],
+   "text": [
+    "Fährt den Bücherbus. Fragt jeden, wie es ausging.",
+    "Drives the library van. Asks everyone how it turned out."
+   ],
+   "look": {
+    "coat": "#3f7a66",
+    "skin": "#e8bd9c",
+    "hair": "#7d5a3a",
+    "hat": "bun",
+    "build": "normal",
+    "gender": "w"
+   }
+  },
+  {
+   "id": "leuchtturm",
+   "traut": "gedanke",
+   "name": [
+    "Miss Abbott",
+    "Miss Abbott"
+   ],
+   "text": [
+    "Hält den Leuchtturm sauber. Zählt zwischen zwei Blitzen.",
+    "Keeps the lighthouse clean. Counts between two flashes."
+   ],
+   "look": {
+    "coat": "#8f3a34",
+    "skin": "#f3d3bb",
+    "hair": "#d9d4ca",
+    "hat": "none",
+    "build": "slim",
+    "gender": "w"
+   }
+  },
+  {
+   "id": "schach",
+   "traut": "gedanke",
+   "name": [
+    "Mister Cruz",
+    "Mister Cruz"
+   ],
+   "text": [
+    "Spielt im Park Schach. Denkt immer drei Züge weit.",
+    "Plays chess in the park. Always thinks three moves ahead."
+   ],
+   "look": {
+    "coat": "#4a4a52",
+    "skin": "#b97f58",
+    "hair": "#231b17",
+    "hat": "fedora",
+    "build": "small",
+    "gender": "m"
+   }
+  },
+  {
+   "id": "orangen",
+   "traut": "gedanke",
+   "name": [
+    "Mister Dell",
+    "Mister Dell"
+   ],
+   "text": [
+    "Züchtet Orangen. Weiß im März, was im Dezember fehlt.",
+    "Grows oranges. Knows in March what will be missing in December."
+   ],
+   "look": {
+    "coat": "#d98a34",
+    "skin": "#dba47c",
+    "hair": "#6b5642",
+    "hat": "none",
+    "build": "tall",
+    "gender": "m"
+   }
+  }
+ ],
+ "mappe": [
+  "blatt_blue_palm_ganz",
+  "bp_jede_seite",
+  "bp_sechs_seiten",
+  "bp_sieben_zu",
+  "bp_liste",
+  "bp_ausreden",
+  "bp_ganze_saetze",
+  "bp_ganz_dottie",
+  "bp_schuldschein",
+  "bp_kalender",
+  "bp_dale_wahr",
+  "bp_drei",
+  "bp_zwei_finger",
+  "bp_gestaendnis",
+  "bp_zwei_finger_oben",
+  "bp_frank_vier",
+  "bp_frank_satz",
+  "bp_buch_nass",
+  "bp_kleb_ihn",
+  "bp_funkbuch",
+  "bp_brandts_brief",
+  "bp_band_eins",
+  "bp_ruths_sohn",
+  "bp_paket",
+  "bp_foto_ruth",
+  "bp_nachtrag",
+  "bp_kleines_e",
+  "bp_schnitt",
+  "bp_vier_minuten",
+  "bp_handtuch",
+  "riss_blue_palm",
+  "bp_flamingo",
+  "bp_ring",
+  "bp_absatz",
+  "bp_wetter_stumm"
+ ],
+ "szenen": {
+  "auftakt": [
+   [
+    null,
+    "Montag, neun Uhr, Bezirksgericht an der Golfküste. Um genau diese Zeit hätte Lucky aussagen sollen, ein paar Monate früher.",
+    "Monday, nine o'clock, a county courthouse on the Gulf Coast. This is the very hour when Lucky was supposed to testify, a few months earlier."
+   ],
+   [
+    null,
+    "Die Klimaanlage ist kaputt. Vor dem Fenster steht eine Palme und hört zu. Dale verteilt Papierhüte und sagt dazu, dass sie nicht wasserdicht sind.",
+    "The air conditioning is broken. Outside the window stands a palm tree, listening. Dale is handing out paper hats and mentioning that they aren't waterproof."
+   ],
+   [
+    null,
+    "Das ganze Blue Palm sitzt in einer Reihe. Toby ist die Nacht durch aus Nashville gekommen. Er hat kein einziges Mal umgedreht.",
+    "The whole Blue Palm is sitting in one row. Toby has driven through the night from Nashville. He didn't turn around once."
+   ],
+   [
+    null,
+    "Vor der Bank hängt Sonnenschutz aus schwarzem Papier, sehr sauber geschnitten. Zwölf Umrisse. Eine Firma aus Tampa hat ihn gespendet. Auf dem Lieferschein fehlt die letzte Zeile.",
+    "In front of the jury box hangs a sunshade of black paper, very neatly cut. Twelve outlines. A firm in Tampa donated it. The last line of the delivery note is missing."
+   ],
+   [
+    null,
+    "Frank kommt herein und gibt jedem Beamten die Hand. Er kennt sie alle. Dann sieht er dich und schiebt den zweiten Stuhl ein Stück heraus.",
+    "Frank comes in and shakes hands with every officer. He knows them all. Then he sees you and pushes the second chair out a little."
+   ],
+   [
+    "richter",
+    "Guten Morgen. In meinem Saal gibt es eine einzige Regel. Bevor ich klopfe, zähle ich bis drei. So lange darf jeder noch etwas sagen.",
+    "Good morning. There is only one rule in my courtroom. Before I knock, I count to three. Until then anybody may still say something."
+   ],
+   [
+    null,
+    "Sie hebt den Hammer. „Eins“, sagt sie. „Zwei.“ Frank sieht auf den Tisch. „Drei.“",
+    "She raises her gavel. “One,” she says. “Two.” Frank looks down at the table. “Three.”"
+   ],
+   [
+    "richter",
+    "Spricht jemand für Mister Kowalski?",
+    "Does anybody speak for Mister Kowalski?"
+   ],
+   [
+    "ich",
+    "Ja. Ich war im Urlaub dort. Ich sollte nicht arbeiten und nichts fragen. An das Zweite habe ich mich gehalten. Leider.",
+    "Yes. I was on holiday there. I wasn't supposed to work or ask any questions. I stuck to the second part. I'm sorry to say."
+   ]
+  ],
+  "regeln": [
+   [
+    null,
+    "Der Staatsanwalt steht auf. Er hebt die rechte Hand und klappt einen Finger ein. Dann den nächsten.",
+    "The prosecutor gets to his feet. He raises his right hand and folds down one finger. Then the next."
+   ],
+   [
+    "anklage",
+    "Eins: Er war in diesem Zimmer. Zwei: Er hat zugeschlagen. Mehr als zwei Gründe merkt sich keine Bank der Welt.",
+    "One: he was in that room. Two: he struck. No jury in the world remembers more than two reasons."
+   ],
+   [
+    "richter",
+    "Und drei?",
+    "And three?"
+   ],
+   [
+    "anklage",
+    "Drei gibt es nicht, Euer Ehren. Um zwölf legt mein Boot ab.",
+    "There is no three, Your Honour. My boat leaves at noon."
+   ],
+   [
+    null,
+    "Er setzt sich. Der dritte Finger steht noch in der Luft. Er merkt es nicht. Frank kann nicht wegsehen.",
+    "He sits down. The third finger is still in the air. He doesn't notice. Frank can't look away."
+   ]
+  ],
+  "zeugen": [
+   [
+    "richter",
+    "Drei Zeugen, jeder eine Frage. Und dann lassen wir sie ausreden. Bis drei.",
+    "Three witnesses, one question each. And then we let them finish. Up to three."
+   ],
+   [
+    "anklage",
+    "Zwei Zeugen wären ein schöner Kompromiss.",
+    "Two witnesses would be a nice compromise."
+   ]
+  ],
+  "schluss": [
+   [
+    "richter",
+    "Ihr Schlusswort, Lenz. Drei Sätze. Ich zähle mit.",
+    "Your closing words, Lenz. Three sentences. I'll be counting."
+   ],
+   [
+    null,
+    "Die Palme hat ihren Schatten quer über den Saal gelegt. Er reicht jetzt fast bis zu Frank.",
+    "The palm tree has laid its shadow right across the courtroom. By now it almost reaches Frank."
+   ]
+  ],
+  "letztes": [
+   [
+    "richter",
+    "Mister Kowalski, das letzte Wort haben Sie. Ich zähle diesmal nicht.",
+    "Mister Kowalski, you have the last word. This time I won't be counting."
+   ],
+   [
+    null,
+    "Frank steht auf. Er knöpft die Jacke zu, sieht die zwölf an und knöpft sie wieder auf.",
+    "Frank gets up. He buttons his jacket, looks at the twelve and unbuttons it again."
+   ],
+   [
+    "frank",
+    "Zwölf Jahre lang habe ich Leute verhört. Ich habe jeden ausreden lassen. Jeden Betrüger. Nur meinen Freund nicht.",
+    "For twelve years I questioned people. I let every one of them finish. Every crook. Everyone but my friend."
+   ],
+   [
+    "frank",
+    "„Und jetzt kommt das Beste“, hat er gesagt. Schreiben Sie das bitte auf. Es soll nicht weg sein, nur weil ich es nicht gehört habe.",
+    "“And here comes the best part,” he said. Please write that down. It shouldn't be gone just because I didn't hear it."
+   ],
+   [
+    null,
+    "Die zwölf gehen hinaus. Unten am Hafen tutet ein Boot. Der Staatsanwalt sieht zum Fenster und bleibt sitzen.",
+    "The twelve file out. Down in the harbour a boat sounds its horn. The prosecutor looks at the window and stays in his seat."
+   ]
+  ]
+ },
+ "halbe": [
+  {
+   "id": "buch",
+   "auftakt": [
+    [
+     "anklage",
+     "Der Tote hat es selbst gesagt, auf einem Band. Ich lese es Ihnen vor.",
+     "The dead man said it himself, on a tape. I'll read it to you."
+    ]
+   ],
+   "satz": [
+    "„Kowalski steht im Buch, von der ersten bis zur letzten Seite,“",
+    "“Kowalski is in the book, from the first page to the last,”"
+   ],
+   "hilfe": [
+    "Hinter diesem Satz stolpert ein Wecker. Da hat jemand geschnitten. Wo steht der Satz ganz?",
+    "After this sentence an alarm clock stumbles. Somebody cut it there. Where is the sentence whole?"
+   ],
+   "falsch": [
+    "Von der ersten bis zur letzten. Da passt nichts mehr dazwischen.",
+    "From the first to the last. There's no room left for anything else."
+   ],
+   "antworten": [
+    {
+     "fakt": "blatt_blue_palm_ganz",
+     "stark": true,
+     "rest": [
+      "„weil er jedes Mal geholfen hat.“",
+      "“because he helped every single time.”"
+     ],
+     "zeilen": [
+      [
+       "ich",
+       "Und darunter: „Der Mann ist sauber.“ Zweimal unterstrichen. Lucky hat sonst nie etwas unterstrichen.",
+       "And below that: “The man is clean.” Underlined twice. Lucky never underlined anything else."
+      ],
+      [
+       null,
+       "Frank bewegt die Lippen mit. Er kann den Satz auswendig. Nur diese Hälfte hat er noch nie laut gehört.",
+       "Frank moves his lips along with it. He knows the sentence by heart. It's only this half that he has never heard aloud."
+      ]
+     ]
+    },
+    {
+     "fakt": "bp_jede_seite",
+     "stark": true,
+     "rest": [
+      "denn immer, wenn Lucky jemandem half, stand einer daneben und hielt die Leiter.",
+      "because whenever Lucky helped somebody, one man stood next to him holding the ladder."
+     ],
+     "zeilen": [
+      [
+       null,
+       "Du schlägst irgendeine Seite auf. „Dach dicht. Kowalski, drei Tage, eine Leiter. Will kein Geld.“ Und noch eine: „Kuh vom Highway geholt. Kowalski singt ihr etwas vor!“",
+       "You open the book at any old page. “Roof's tight. Kowalski, three days, one ladder. Won't take money.” And another one: “Got cow off highway. Kowalski is singing to her!”"
+      ]
+     ]
+    },
+    {
+     "fakt": "bp_sechs_seiten",
+     "stark": false,
+     "rest": [
+      "und die sechs Seiten, die vorn fehlen, hat Lucky ihm geschenkt.",
+      "and the six pages missing at the front were Lucky's present to him."
+     ],
+     "zeilen": [
+      [
+       "ich",
+       "Es waren die schlechten. Er hat sie herausgetrennt, damit sie niemand findet, und jede einzeln in einen Umschlag gesteckt.",
+       "They were the bad ones. He took them out so that nobody would ever find them, and put each one in an envelope of its own."
+      ]
+     ]
+    },
+    {
+     "fakt": "bp_sieben_zu",
+     "stark": false,
+     "rest": [
+      "und warum, das lag in sieben Umschlägen. Er hat keinen davon aufgemacht.",
+      "and the reason why was in seven envelopes. He didn't open a single one."
+     ],
+     "zeilen": [
+      [
+       "frank",
+       "Solange sie zu sind, hat man nichts genommen. Das habe ich für anständig gehalten.",
+       "As long as they're sealed, you haven't taken anything. I thought that was decent."
+      ]
+     ]
+    },
+    {
+     "fakt": "bp_liste",
+     "stark": false,
+     "rest": [
+      "und auf der allerletzten steht hinter seinem Namen: Das Beste zum Schluss.",
+      "and on the very last one, after his name, it says: The best for last."
+     ],
+     "zeilen": [
+      [
+       "sol",
+       "So war Ray. Der hat auch die Torte vom Rand her gegessen.",
+       "That was Ray. He used to eat his cake from the outside in, too."
+      ]
+     ]
+    },
+    {
+     "fakt": "bp_ausreden",
+     "stark": false,
+     "rest": [
+      "und in Sols Heft steht er auch: Seit zwei Jahren zahlt er mit abgezählten Münzen.",
+      "and he's in Sol's notebook too: for two years now he has paid in coins, counted out exactly."
+     ],
+     "zeilen": [
+      [
+       "sol",
+       "Jeden Kaffee. Bis auf den Cent. So zahlt keiner, der etwas im Handschuhfach hat.",
+       "Every coffee. Down to the cent. Nobody pays like that if he's got something in his glove box."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pausen",
+   "auftakt": [
+    [
+     "anklage",
+     "Zugegeben, der Tote war kein Engel. An dem Tag waren ihm fünf Leute sehr böse. Und der sechste hat zugeschlagen.",
+     "I admit the dead man was no angel. Five people were very angry with him that day. And the sixth one struck."
+    ]
+   ],
+   "satz": [
+    "An diesem Freitag klang Lucky, als nähme er allen etwas weg,",
+    "That Friday Lucky sounded as if he were taking something away from everybody,"
+   ],
+   "hilfe": [
+    "Nach jeder Pause kam noch etwas. Es hat nur keiner abgewartet.",
+    "After every pause there was more to come. It's just that nobody waited for it."
+   ],
+   "falsch": [
+    "So klang es. Das reicht mir. Ich bin Jurist.",
+    "That's how it sounded. That's enough for me. I'm a lawyer."
+   ],
+   "antworten": [
+    {
+     "fakt": "bp_ganze_saetze",
+     "stark": true,
+     "rest": [
+      "und hinter jeder Pause steckte ein Geschenk.",
+      "and behind every pause there was a present."
+     ],
+     "zeilen": [
+      [
+       "sol",
+       "„Sol bekommt keinen Cent.“ Da bin ich gegangen. Und dann kam: „Sie bezahlt auch keinen. Sie kriegt das ganze Haus.“",
+       "“Sol won't get a cent.” That's when I walked out. And then came: “She won't pay one, either. She's getting the whole house.”"
+      ],
+      [
+       "toby",
+       "„Den Bus kannst du vergessen. Vorn links steht etwas Besseres.“ Damit bin ich heute hergekommen.",
+       "“You can forget about that bus. There's something better out front on the left.” That's what I drove here in today."
+      ]
+     ]
+    },
+    {
+     "fakt": "bp_ganz_dottie",
+     "stark": true,
+     "rest": [
+      "dabei waren die Schwäne wirklich gezählt. Er hatte achtzehn Jahre lang mitgezählt.",
+      "when in fact the swans really were numbered. He had been counting them for eighteen years."
+     ],
+     "zeilen": [
+      [
+       "dottie",
+       "Und ich habe geheult. In ein Handtuch, das schon gefaltet war!",
+       "And I bawled. Into a towel that was already folded!"
+      ],
+      [
+       null,
+       "Mister Dell überlegt, wie viele Orangen er in seinem Leben gepflückt hat. Es hat nie jemand gefragt.",
+       "Mister Dell is working out how many oranges he has picked in his life. Nobody has ever asked."
+      ]
+     ]
+    },
+    {
+     "fakt": "bp_schuldschein",
+     "stark": false,
+     "rest": [
+      "dabei lag in Sols Kasse ein Zettel: Montag kommt es tausendfach zurück.",
+      "when in fact there was a note in Sol's till: On Monday it comes back a thousandfold."
+     ],
+     "zeilen": [
+      [
+       "sol",
+       "Dreihundert Dollar. „Nicht böse sein.“ Ich war böse.",
+       "Three hundred dollars. “Don't be mad.” I was mad."
+      ]
+     ]
+    },
+    {
+     "fakt": "bp_kalender",
+     "stark": false,
+     "rest": [
+      "und für Montag standen neun Verabredungen in seinem Kalender, jede mit einer kleinen Zeichnung.",
+      "and for Monday there were nine appointments in his diary, each with a little drawing."
+     ],
+     "zeilen": [
+      [
+       null,
+       "Ein Stern, ein Schlüssel, eine Note, ein Auto. Mister Lutz liest die Uhrzeiten vor, jede zweimal.",
+       "A star, a key, a musical note, a car. Mister Lutz reads out the times, each one twice."
+      ]
+     ]
+    },
+    {
+     "fakt": "bp_dale_wahr",
+     "stark": false,
+     "rest": [
+      "und keiner ist stehen geblieben. Einer war schon bei zwei aus der Tür.",
+      "and nobody stayed to listen. One man was out of the door at two."
+     ],
+     "zeilen": [
+      [
+       "dale",
+       "Das war ich. Dale Whitmore, New Jersey. Ich sage jetzt immer gleich die Wahrheit dazu.",
+       "That was me. Dale Whitmore, New Jersey. These days I always throw in the truth right away."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sekunden",
+   "auftakt": [
+    [
+     "anklage",
+     "Kommen wir zur Uhr. Ich mag Uhren. Sie haben zwei Zeiger.",
+     "Let's turn to the clock. I like clocks. They have two hands."
+    ]
+   ],
+   "satz": [
+    "Kowalski hat keine drei Sekunden gewartet,",
+    "Kowalski didn't even wait three seconds,"
+   ],
+   "hilfe": [
+    "Was machte Luckys Hand, bevor das Ende eines Satzes kam?",
+    "What did Lucky's hand do before he got to the end of a sentence?"
+   ],
+   "falsch": [
+    "Drei gibt es nicht. Das hatten wir schon.",
+    "There is no three. We've been through that."
+   ],
+   "antworten": [
+    {
+     "fakt": "bp_drei",
+     "stark": true,
+     "rest": [
+      "und bei Lucky kam das Beste immer erst nach der dritten.",
+      "and with Lucky the best part only ever came after the third."
+     ],
+     "zeilen": [
+      [
+       null,
+       "Miss Abbott zählt unhörbar mit. Im Leuchtturm ist es auch so. Erst dunkel, dann dunkel, dann kommt es.",
+       "Miss Abbott is counting along without a sound. It's the same in the lighthouse. First dark, then dark, and then it comes."
+      ]
+     ]
+    },
+    {
+     "fakt": "bp_zwei_finger",
+     "stark": true,
+     "rest": [
+      "und an Luckys Hand steht der dritte Finger bis heute.",
+      "and on Lucky's hand the third finger is up to this day."
+     ],
+     "zeilen": [
+      [
+       null,
+       "Du legst das Foto auf den Tisch. Zwei Finger sind eingeklappt, einer steht. Mister Tibbs sieht lange hin. Dann sieht er zum Staatsanwalt hinüber, auf dessen Hand.",
+       "You put the photograph on the table. Two fingers folded, one still up. Mister Tibbs takes a long look. Then he looks across at the prosecutor, at his hand."
+      ]
+     ]
+    },
+    {
+     "fakt": "bp_gestaendnis",
+     "stark": false,
+     "rest": [
+      "und genau das hat er gesagt, sobald ihn jemand richtig gefragt hat.",
+      "and that is exactly what he said, as soon as somebody asked him properly."
+     ],
+     "zeilen": [
+      [
+       "frank",
+       "Eins, zwei. Weiter bin ich nicht gekommen. Ich zähle seitdem jede Nacht zu Ende.",
+       "One, two. That's as far as I got. Every night since then I've counted to the end."
+      ]
+     ]
+    },
+    {
+     "fakt": "bp_zwei_finger_oben",
+     "stark": false,
+     "rest": [
+      "und jemand hat das vorher gewusst und mit der Schere ausgeschnitten.",
+      "and somebody knew that beforehand and cut it out with a pair of scissors."
+     ],
+     "zeilen": [
+      [
+       null,
+       "Du hältst den kleinen Schattenriss hoch. Zwei Finger. Hinter dem Sonnenschutz wird es unruhig. Es ist dasselbe Papier.",
+       "You hold up the little silhouette. Two fingers. Behind the sunshade there is a stir. It is the same paper."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "spuren",
+   "auftakt": [
+    [
+     "anklage",
+     "Und danach? Hat er danach die Polizei gerufen? Er war die Polizei!",
+     "And afterwards? Did he call the police afterwards? He was the police!"
+    ]
+   ],
+   "satz": [
+    "Danach hat er seine Spuren verwischt, wie er es gelernt hatte,",
+    "Afterwards he covered his tracks, the way he had been taught to,"
+   ],
+   "hilfe": [
+    "Das stimmt. Aber sieh nach, was er in dieser Nacht gesagt hat. Und für wen.",
+    "That's true. But look at what he said that night. And who he said it for."
+   ],
+   "falsch": [
+    "Verwischt ist verwischt. Zwölf Jahre Sitte. Der wusste, wie das geht.",
+    "Covered is covered. Twelve years in vice. He knew how it's done."
+   ],
+   "antworten": [
+    {
+     "fakt": "bp_frank_vier",
+     "stark": true,
+     "rest": [
+      "und hat mir viermal die Wahrheit hingelegt. Ich habe viermal nicht nachgefragt.",
+      "and four times he laid the truth in front of me. Four times I didn't ask."
+     ],
+     "zeilen": [
+      [
+       "ich",
+       "Beim ersten Mal habe ich genickt. Beim zweiten Mal habe ich Servietten geholt. Ich habe das alles aufgeschrieben, Euer Ehren. Nur nicht gelesen.",
+       "The first time I nodded. The second time I went to get napkins. I wrote it all down, Your Honour. I just didn't read it."
+      ],
+      [
+       null,
+       "Frank sieht dich von der Seite an. Es ist kein böser Blick. Eher wie bei Kollegen.",
+       "Frank gives you a sideways look. It isn't an angry one. More the kind you get between colleagues."
+      ]
+     ]
+    },
+    {
+     "fakt": "bp_frank_satz",
+     "stark": true,
+     "rest": [
+      "und als ein Unschuldiger dafür sitzen sollte, hat er sich selbst verraten.",
+      "and when an innocent man was about to go to jail for it, he gave himself away."
+     ],
+     "zeilen": [
+      [
+       "dale",
+       "Wegen mir! „Wasser bis in die Socken“, hat er gesagt. Das konnte nur einer wissen, der drinsteckte!",
+       "On my account! “Water right down to his socks,” he said. Nobody could know that unless he was standing in them!"
+      ],
+      [
+       null,
+       "Mister Ortiz nickt. Von hinten im Bus klingt ein Geständnis manchmal genau so.",
+       "Mister Ortiz nods. From the back of a bus that's just what a confession sometimes sounds like."
+      ]
+     ]
+    },
+    {
+     "fakt": "bp_buch_nass",
+     "stark": false,
+     "rest": [
+      "nur das Buch, in dem er stand, hat er mit einer Wolldecke zugedeckt.",
+      "except for the book he was in. He tucked that up in a woollen blanket."
+     ],
+     "zeilen": [
+      [
+       "frank",
+       "Da steht doch alles drin. So etwas wirft man nicht weg. Man traut sich nur nicht hinein.",
+       "Everything's in there. You don't throw a thing like that away. You just don't dare look inside."
+      ]
+     ]
+    },
+    {
+     "fakt": "bp_kleb_ihn",
+     "stark": false,
+     "rest": [
+      "und als Toby den Zettel mit seinem Namen zerriss, hat er gesagt: Gib ihn ab.",
+      "and when Toby tore up the note with his name on it, he said: hand it in."
+     ],
+     "zeilen": [
+      [
+       "toby",
+       "„Man reißt keine Zettel durch, Toby.“ Ich hatte es für ihn gemacht. Und er hält mir das Klebeband hin.",
+       "“You don't tear notes in half, Toby.” I'd done it for him. And there he is, holding out the sticky tape."
+      ]
+     ]
+    },
+    {
+     "fakt": "bp_funkbuch",
+     "stark": false,
+     "rest": [
+      "und dann hat er Windstärken erfunden, weil sonst niemand mehr mit ihm sprach.",
+      "and then he made up wind speeds, because nobody else was talking to him any more."
+     ],
+     "zeilen": [
+      [
+       "frank",
+       "Fünfzehn nach zwölf. Südwest, zunehmend. Es war das Schlimmste, was ich je geschrieben habe.",
+       "A quarter past twelve. Southwest, increasing. It was the worst thing I ever wrote."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mutter",
+   "auftakt": [
+    [
+     "anklage",
+     "Gestern lag ein Umschlag auf meinem Tisch. Aus Europa, sehr sauber getippt. Der Absender hat sich leider vergessen.",
+     "Yesterday there was an envelope on my desk. From Europe, very neatly typed. Unfortunately the sender forgot to mention who it was from."
+    ]
+   ],
+   "satz": [
+    "Auch seine Mutter hat schon einmal vor zwölf Stühlen gestanden,",
+    "His mother, too, once stood in front of twelve chairs,"
+   ],
+   "hilfe": [
+    "Franks Mutter hieß Ruth. Was hatte sie gelesen, und was hatte sie nicht gelesen?",
+    "Frank's mother was called Ruth. What had she read, and what hadn't she read?"
+   ],
+   "falsch": [
+    "So etwas liegt in der Familie. Das ist kein Grund, das ist ein Seufzer.",
+    "It runs in the family. That isn't a reason, that's a sigh."
+   ],
+   "antworten": [
+    {
+     "fakt": "bp_brandts_brief",
+     "stark": true,
+     "rest": [
+      "weil man ihr nur ein halbes Telegramm gegeben hatte. Auf der anderen Hälfte stand: Sie ist frei.",
+      "because she had only been given half a telegram. The other half said: She is free."
+     ],
+     "zeilen": [
+      [
+       "ich",
+       "Der Brief war für ihn. Da war er ein kleiner Junge. Jemand hat ihn vierzig Jahre lang zurückgehalten.",
+       "The letter was for him. He was a little boy at the time. Somebody held it back for forty years."
+      ],
+      [
+       null,
+       "Miss Cobb wird blass. Vierzig Jahre. Sie hat einmal eine Karte zwei Tage zu spät gebracht und träumt noch davon.",
+       "Miss Cobb turns pale. Forty years. She once delivered a postcard two days late and still dreams about it."
+      ]
+     ]
+    },
+    {
+     "fakt": "bp_band_eins",
+     "stark": true,
+     "rest": [
+      "und danach hat sie ihrem Jungen beigebracht, bis drei zu zählen.",
+      "and afterwards she taught her boy to count to three."
+     ],
+     "zeilen": [
+      [
+       "viv",
+       "„Zähl bis drei.“ Ich habe zu dieser Stimme elf Wochen lang den Mund bewegt, Schätzchen. Ich hätte zuhören sollen.",
+       "“Count to three.” For eleven weeks I moved my mouth to that voice, darling. I should have been listening."
+      ]
+     ]
+    },
+    {
+     "fakt": "bp_ruths_sohn",
+     "stark": false,
+     "rest": [
+      "und ihr Sohn hat vierzig Jahre lang nicht gewusst, warum sie so gern zu Ende sang.",
+      "and for forty years her son didn't know why she was so fond of singing to the end."
+     ],
+     "zeilen": [
+      [
+       "frank",
+       "„Später“, hat sie gesagt. Das Wort habe ich von ihr.",
+       "“Later,” she said. I got that word from her."
+      ]
+     ]
+    },
+    {
+     "fakt": "bp_paket",
+     "stark": false,
+     "rest": [
+      "und für ihn hat sie eine zweite Strophe aufgenommen. Lucky hatte sie schon eingepackt.",
+      "and for him she recorded a second verse. Lucky already had it wrapped."
+     ],
+     "zeilen": [
+      [
+       null,
+       "Du legst die violette Schleife auf den Tisch. Sie ist nicht zerrissen. Jemand hat sie sehr ordentlich aufgemacht.",
+       "You put the violet bow on the table. It isn't torn. Somebody undid it very carefully."
+      ]
+     ]
+    },
+    {
+     "fakt": "bp_foto_ruth",
+     "stark": false,
+     "rest": [
+      "und auf einem alten Foto steht ihr Junge neben ihr und hält drei Finger hoch.",
+      "and in an old photograph her boy is standing next to her holding up three fingers."
+     ],
+     "zeilen": [
+      [
+       null,
+       "Das Foto geht durch die Reihe. Zwölf Leute sehen auf das Bild und dann auf Frank. Es sind dieselben Ohren.",
+       "The photograph goes along the row. Twelve people look at the picture and then at Frank. The ears are the same."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fremd",
+   "auftakt": [
+    [
+     "anklage",
+     "Letzter Punkt. Eine Insel, eine Brücke, und die Brücke war zu.",
+     "Last point. One island, one bridge, and the bridge was closed."
+    ]
+   ],
+   "satz": [
+    "In dieser Nacht kam niemand Fremdes in das Motel,",
+    "No stranger came into the motel that night,"
+   ],
+   "hilfe": [
+    "Wer hat die Kassette beschriftet? Und wer war kurz vorher abgereist?",
+    "Who labelled the cassette? And who had left shortly before?"
+   ],
+   "falsch": [
+    "Niemand hinein, niemand hinaus. Das sind zwei. Wunderbar.",
+    "Nobody in, nobody out. That makes two. Wonderful."
+   ],
+   "antworten": [
+    {
+     "fakt": "bp_nachtrag",
+     "stark": true,
+     "rest": [
+      "denn die halbe Kassette lag längst in Franks Wagen. Im Bericht steht: T. H.",
+      "because half a cassette had been lying in Frank's car all along. My report says: T. H."
+     ],
+     "zeilen": [
+      [
+       "richter",
+       "Zwei Buchstaben, Lenz?",
+       "Two letters, Lenz?"
+      ],
+      [
+       "ich",
+       "Mehr hatte ich nicht. Das heißt, doch. Aber danach hätte ich fragen müssen.",
+       "That was all I had. Or rather, it wasn't. But for that I would have had to ask."
+      ],
+      [
+       null,
+       "In der letzten Reihe sitzt eine junge Frau aus Tampa mit einer großen Tasche. Darin geht ein kleines rotes Licht aus.",
+       "In the last row sits a young woman from Tampa with a big bag. Inside it a little red light goes out."
+      ]
+     ]
+    },
+    {
+     "fakt": "bp_kleines_e",
+     "stark": true,
+     "rest": [
+      "nur ein Etikett mit drei kleinen e. Luckys Maschine hat kein einziges.",
+      "only a label with three little e's on it. Lucky's typewriter hasn't got a single one."
+     ],
+     "zeilen": [
+      [
+       null,
+       "Du legst beide Zettel nebeneinander. Mister Lutz liest sie zweimal vor. Beim zweiten Mal hört es jeder.",
+       "You put the two slips side by side. Mister Lutz reads them out twice. The second time everybody can hear it."
+      ]
+     ]
+    },
+    {
+     "fakt": "bp_schnitt",
+     "stark": false,
+     "rest": [
+      "und trotzdem fehlt auf dem Band ein halber Satz. Wecker stolpern nicht von allein.",
+      "and yet half a sentence is missing from the tape. Alarm clocks don't stumble by themselves."
+     ],
+     "zeilen": [
+      [
+       null,
+       "Viv spielt die Stelle vor. Tick, tick, dann ein Hüpfer. „Das hat jemand mit guten Ohren gemacht“, sagt sie. Hinten hustet jemand.",
+       "Viv plays that part. Tick, tick, then a little skip. “Somebody with good ears did that,” she says. There is a cough at the back."
+      ]
+     ]
+    },
+    {
+     "fakt": "bp_vier_minuten",
+     "stark": false,
+     "rest": [
+      "aber vom Freitagnachmittag fehlen vier Minuten, und die sind auch nicht über die Brücke gefahren.",
+      "but four minutes are missing from Friday afternoon, and they didn't drive away across the bridge either."
+     ],
+     "zeilen": [
+      [
+       "richter",
+       "Und wo sind sie?",
+       "Then where are they?"
+      ],
+      [
+       null,
+       "Du siehst in die letzte Reihe. Jemand sieht zurück und hält den Atem an. „Ich weiß es“, sagst du. „Gefragt habe ich nicht.“",
+       "You look towards the last row. Somebody looks back, holding her breath. “I know,” you say. “I didn't ask.”"
+      ]
+     ]
+    },
+    {
+     "fakt": "bp_handtuch",
+     "stark": false,
+     "rest": [
+      "nur eine Dame fuhr hinaus, zwanzig Minuten bevor die Brücke zu war. Ihr Handtuch hat sie dagelassen.",
+      "but one lady did drive out, twenty minutes before the bridge closed. She left her towel behind."
+     ],
+     "zeilen": [
+      [
+       "dottie",
+       "Mit blauem Garn! Gebügelt habe ich es auch noch!",
+       "With blue thread! And I even ironed it!"
+      ]
+     ]
+    },
+    {
+     "fakt": "riss_blue_palm",
+     "stark": false,
+     "rest": [
+      "aber Lucky lag schon da, aus schwarzem Papier, mit zwei Fingern in der Luft.",
+      "but Lucky was already lying there, in black paper, with two fingers in the air."
+     ],
+     "zeilen": [
+      [
+       "ich",
+       "Er ist geschnitten worden, bevor es geschah. Man bestellt so etwas nicht hinterher.",
+       "He was cut out before it happened. You don't order a thing like that afterwards."
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "zeugen": [
+  {
+   "person": "sol",
+   "rolle": [
+    "Das Blue Palm gehört ihr",
+    "The Blue Palm belongs to her"
+   ],
+   "auftakt": [
+    [
+     "anklage",
+     "Der Angeklagte war Ihr Stammgast. Der Tote war Ihr Chef. Richtig?",
+     "The accused was your regular. The dead man was your boss. Correct?"
+    ],
+    [
+     "sol",
+     "Zweimal richtig. Und jetzt wissen Sie gar nichts.",
+     "Correct twice. And now you know nothing at all."
+    ]
+   ],
+   "fragen": [
+    {
+     "id": "freitags",
+     "text": [
+      "Wo sind Sie freitags?",
+      "Where are you on Fridays?"
+     ],
+     "zeilen": [
+      [
+       "sol",
+       "Bei ihm. Da ist eine Scheibe. Ich stelle auf meine Seite eine Tasse und er auf seine.",
+       "With him. There's a pane of glass. I put a cup on my side and he puts one on his."
+      ],
+      [
+       "sol",
+       "Und dann sage ich: „Und weiter?“ Zwei Wörter. Zu Ray habe ich die nie gesagt. Zu Ray habe ich gesagt: Behalt es.",
+       "And then I say: “And then?” Two words. I never said them to Ray. What I said to Ray was: keep it."
+      ],
+      [
+       null,
+       "Miss Banks legt die Hände in den Schoß. Ihr erzählen alle alles. Sie hat auch noch nie „und weiter“ gesagt.",
+       "Miss Banks folds her hands in her lap. Everybody tells her everything. She has never said “and then” either."
+      ]
+     ],
+     "gewinnt": "friseurin"
+    },
+    {
+     "id": "essen",
+     "text": [
+      "Haben Sie etwas zu essen dabei?",
+      "Have you brought anything to eat?"
+     ],
+     "zeilen": [
+      [
+       "sol",
+       "Torte. Zwölf Stück. Aber erst hinterher. Vorher wäre es Bestechung, und die kommt mir nicht mehr ins Haus.",
+       "Cake. Twelve slices. But not until afterwards. Before, it would be bribery, and I won't have that in the house any more."
+      ],
+      [
+       null,
+       "Der Staatsanwalt sieht zum ersten Mal nicht auf die Uhr.",
+       "For the first time the prosecutor isn't looking at his watch."
+      ]
+     ]
+    },
+    {
+     "id": "verzeihen",
+     "text": [
+      "Haben Sie ihm verziehen?",
+      "Have you forgiven him?"
+     ],
+     "zeilen": [
+      [
+       null,
+       "Sol nimmt den Löffel aus der Schürze und poliert ihn, obwohl er glänzt.",
+       "Sol takes the spoon out of her apron and polishes it, although it is gleaming already."
+      ],
+      [
+       "sol",
+       "Nein.",
+       "No."
+      ],
+      [
+       null,
+       "Mehr sagt sie nicht. Es war die größte Frage im ganzen Saal, und du hast sie zwischen Tür und Angel gestellt.",
+       "She doesn't say any more. It was the biggest question in the whole courtroom, and you tossed it out in passing."
+      ]
+     ],
+     "verliert": true
+    }
+   ]
+  },
+  {
+   "person": "gus",
+   "rolle": [
+    "Hausmeister und Erfinder",
+    "Janitor and inventor"
+   ],
+   "auftakt": [
+    [
+     "anklage",
+     "Das Tatwerkzeug gehört Ihnen?",
+     "The murder weapon belongs to you?"
+    ],
+    [
+     "gus",
+     "Das ist kein Werkzeug, das ist Perikles! Er sitzt da auf dem Tisch mit einem Zettel am Bein. Sehen Sie nicht so hin, er schämt sich.",
+     "That's no weapon, that's Pericles! He's sitting on that table with a tag on his leg. Don't stare, he's ashamed."
+    ]
+   ],
+   "fragen": [
+    {
+     "id": "ziege",
+     "text": [
+      "Wie geht der Witz mit dem Ziegenhirten aus?",
+      "How does the joke about the goatherd end?"
+     ],
+     "zeilen": [
+      [
+       null,
+       "Gus macht den Mund auf. Er wartet. Niemand sagt: Gus, hör auf.",
+       "Gus opens his mouth. He waits. Nobody says: Gus, stop it."
+      ],
+      [
+       "gus",
+       "Sagt der Zahnarzt: Bitte den Mund auf. Sagt der Hirt: Gern, aber die Ziege war zuerst da. Sagt der Zahnarzt: Gut. Dann halten Sie ihr solange den Huf.",
+       "The dentist says: open wide, please. The goatherd says: gladly, but the goat was here first. The dentist says: fine. Then you hold her hoof."
+      ],
+      [
+       null,
+       "Einen Augenblick ist es still. Dann lacht Mister Tibbs so sehr, dass sein Stuhl quietscht. Als Letzte lacht die Richterin, und am längsten.",
+       "For a moment it is quiet. Then Mister Tibbs laughs so hard that his chair squeaks. The judge is the last to laugh, and she laughs longest."
+      ],
+      [
+       "gus",
+       "Lucky hat nie gewusst, wie er ausgeht. Er wollte ihn sich aufheben.",
+       "Lucky never knew how it ended. He was saving it up."
+      ]
+     ],
+     "gewinnt": "schulbus"
+    },
+    {
+     "id": "schild",
+     "text": [
+      "Leuchtet das Schild noch?",
+      "Is the sign still lit?"
+     ],
+     "zeilen": [
+      [
+       "gus",
+       "Alle dreizehn Buchstaben! Theodora hält das L. Nachts fahren Leute zweimal vorbei, nur um es ganz zu lesen.",
+       "All thirteen letters! Theodora is holding up the L. At night people drive by twice, just to read the whole thing."
+      ]
+     ]
+    },
+    {
+     "id": "lampe",
+     "text": [
+      "Sie haben doch in den leeren Wagen geleuchtet. Warum haben Sie nichts gesagt?",
+      "You shone your lamp into the empty car, didn't you? Why didn't you say anything?"
+     ],
+     "zeilen": [
+      [
+       "gus",
+       "Ich habe gesagt: Alles in Ordnung.",
+       "I said: everything's fine."
+      ],
+      [
+       null,
+       "Er dreht den Hut in den Händen, einmal ganz herum. Dann setzt er sich, ohne etwas zu erfinden. Bei Gus ist das schlimm.",
+       "He turns his hat round in his hands, one full circle. Then he sits down without inventing anything. With Gus that's bad."
+      ]
+     ],
+     "verliert": true
+    }
+   ]
+  },
+  {
+   "person": "toby",
+   "rolle": [
+    "Rezeption, Telefon und Reime",
+    "Front desk, telephone and rhymes"
+   ],
+   "auftakt": [
+    [
+     "anklage",
+     "Sie haben ein Beweisstück zerrissen, junger Mann.",
+     "You tore up a piece of evidence, young man."
+    ],
+    [
+     "toby",
+     "Ja. Und wieder geklebt. Das ist auch schon die zweite Strophe.",
+     "Yes. And stuck it back together. That's the second verse already."
+    ]
+   ],
+   "fragen": [
+    {
+     "id": "strophe",
+     "text": [
+      "Haben Sie das Lied über Ihren Onkel fertig geschrieben?",
+      "Have you finished the song about your uncle?"
+     ],
+     "zeilen": [
+      [
+       "toby",
+       "Ich habe das Ende drei Monate lang gesucht. Es reimt sich nichts auf Montag. Dann habe ich es gelassen, wie es ist.",
+       "I spent three months looking for the ending. Nothing rhymes with Monday. Then I left it the way it is."
+      ],
+      [
+       "toby",
+       "Es hört mit einer Pause auf. Drei Schläge. Und in Nashville bleiben die Leute jedes Mal sitzen und warten.",
+       "It stops on a pause. Three beats. And in Nashville people stay in their seats every time and wait."
+      ],
+      [
+       null,
+       "Missis Osgood wischt sich die Augen. Sonst fragt immer sie, wie es ausging.",
+       "Missis Osgood wipes her eyes. She's usually the one who asks how it turned out."
+      ]
+     ],
+     "gewinnt": "buecher"
+    },
+    {
+     "id": "reim",
+     "text": [
+      "Reimt sich etwas auf Richterin?",
+      "Does anything rhyme with judge?"
+     ],
+     "zeilen": [
+      [
+       "toby",
+       "„Gedichte drin.“ Das ist gut, oder?",
+       "“Won't budge.” That's good, isn't it?"
+      ],
+      [
+       "richter",
+       "Das klingt gut, junger Mann, und es stimmt sogar.",
+       "That sounds good, young man, and it even happens to be true."
+      ]
+     ]
+    },
+    {
+     "id": "zettel",
+     "text": [
+      "Warum haben Sie den Zettel überhaupt zerrissen?",
+      "Why did you tear up that note in the first place?"
+     ],
+     "zeilen": [
+      [
+       "toby",
+       "Weil Franks Name draufstand.",
+       "Because Frank's name was on it."
+      ],
+      [
+       "anklage",
+       "Er hat es also auch gewusst!",
+       "So he knew it, too!"
+      ],
+      [
+       null,
+       "Toby schüttelt den Kopf, erst nein, dann ja, dann nein. Es ist zu spät. Auf der Bank wird es dunkler.",
+       "Toby shakes his head, first no, then yes, then no. It's too late. It gets darker in the jury box."
+      ]
+     ],
+     "verliert": true
+    }
+   ]
+  },
+  {
+   "person": "dottie",
+   "rolle": [
+    "Waschküche und Schwäne",
+    "Laundry and swans"
+   ],
+   "auftakt": [
+    [
+     "anklage",
+     "Sie waren die ganze Nacht im Haus und haben nichts gehört?",
+     "You were in the building all night and heard nothing?"
+    ],
+    [
+     "dottie",
+     "Ich habe gebügelt, Kindchen. Das ist nicht dasselbe wie nichts.",
+     "I was ironing, Kindchen. That isn't the same as nothing."
+    ]
+   ],
+   "fragen": [
+    {
+     "id": "handtuch",
+     "text": [
+      "Was haben Sie Frank in jener Nacht um die Schultern gelegt?",
+      "What did you put around Frank's shoulders that night?"
+     ],
+     "zeilen": [
+      [
+       "dottie",
+       "Ein Handtuch. Das letzte trockene. Da hatte er es gerade gesagt, das mit Mister Ray.",
+       "A towel. The last dry one. He had only just said it, about Mister Ray."
+      ],
+      [
+       "dottie",
+       "Ich habe gedacht: Der Mann hat etwas Furchtbares getan. Und ich habe gedacht: Der Mann ist nass. Nur eins davon konnte ich ändern.",
+       "I thought: that man has done something terrible. And I thought: that man is wet. Only one of those was something I could fix."
+      ],
+      [
+       null,
+       "Missis Alvarez nimmt eine Muschel aus der Tasche und legt sie vor sich auf die Lehne. Sie ist jetzt ganz still.",
+       "Missis Alvarez takes a shell out of her bag and puts it on the rail in front of her. She is very quiet now."
+      ]
+     ],
+     "gewinnt": "muscheln"
+    },
+    {
+     "id": "taschentuch",
+     "text": [
+      "Hätten Sie ein Taschentuch für mich?",
+      "Would you have a handkerchief for me?"
+     ],
+     "zeilen": [
+      [
+       null,
+       "Sie nimmt dir deins aus der Hand. Vier Griffe, und es ist ein Schwan. „Zehntausendeinundvierzig“, sagt sie.",
+       "She takes yours out of your hand. Four moves and it's a swan. “Ten thousand and forty-one,” she says."
+      ]
+     ]
+    },
+    {
+     "id": "klopfen",
+     "text": [
+      "Klopfen Sie eigentlich an, bevor Sie ein Zimmer betreten?",
+      "Do you actually knock before you go into a room?"
+     ],
+     "zeilen": [
+      [
+       null,
+       "Dottie wird rot. Dale wird auch rot. „Seit dem Sommer schon“, sagt sie. Es klingt, als hätte man ihr etwas aus der Schürze gezogen.",
+       "Dottie turns red. Dale turns red, too. “Since this summer I do,” she says. It sounds as if somebody had pulled something out of her apron."
+      ],
+      [
+       null,
+       "Darum ging es heute gar nicht. Die Bank merkt sich, dass du sie gekränkt hast.",
+       "That wasn't what today was about. The jury makes a note that you hurt her feelings."
+      ]
+     ],
+     "verliert": true
+    }
+   ]
+  },
+  {
+   "person": "dale",
+   "rolle": [
+    "Verkauft Papierhüte",
+    "Sells paper hats"
+   ],
+   "auftakt": [
+    [
+     "anklage",
+     "Sie heißen Dale Whitmore und kommen aus Houston?",
+     "Your name is Dale Whitmore and you're from Houston?"
+    ],
+    [
+     "dale",
+     "Ja und nein! In dieser Reihenfolge!",
+     "Yes and no! In that order!"
+    ]
+   ],
+   "fragen": [
+    {
+     "id": "hand",
+     "text": [
+      "Warum haben Sie ihm in jener Nacht die Hand gegeben?",
+      "Why did you shake his hand that night?"
+     ],
+     "zeilen": [
+      [
+       "dale",
+       "Weil er wusste, wer es war, und ich saß schon so gut wie im Gefängnis. Er hätte nur den Mund halten müssen.",
+       "Because he knew who did it, and I was as good as in jail already. All he had to do was keep his mouth shut."
+      ],
+      [
+       "dale",
+       "Das ist die billigste Versicherung der Welt. Er hat sie nicht genommen. Ich habe so einen Kunden noch nie gehabt.",
+       "That's the cheapest insurance in the world. He didn't take it. I've never had a customer like that."
+      ],
+      [
+       null,
+       "Mister Ortiz nimmt den Papierhut ab, damit man sein Gesicht sieht.",
+       "Mister Ortiz takes off his paper hat so that people can see his face."
+      ]
+     ],
+     "gewinnt": "busfahrer"
+    },
+    {
+     "id": "hut",
+     "text": [
+      "Was kostet so ein Papierhut?",
+      "How much is one of those paper hats?"
+     ],
+     "zeilen": [
+      [
+       "dale",
+       "Zwei Dollar. Gegen Sonne. Nicht gegen Regen! Das steht drauf. Außen. Groß!",
+       "Two dollars. Against the sun. Not against rain! It says so on it. On the outside. In big letters!"
+      ]
+     ]
+    },
+    {
+     "id": "erleichtert",
+     "text": [
+      "Waren Sie nicht erleichtert, als Lucky nicht mehr in Houston anrufen konnte?",
+      "Weren't you relieved that Lucky could no longer call Houston?"
+     ],
+     "zeilen": [
+      [
+       "dale",
+       "Eine Sekunde lang. Zwei.",
+       "For one second. Two."
+      ],
+      [
+       null,
+       "Er merkt selbst, was er gesagt hat. Der Staatsanwalt lächelt und hebt die Hand mit den beiden Fingern.",
+       "He notices himself what he has just said. The prosecutor smiles and raises the hand with the two fingers."
+      ]
+     ],
+     "verliert": true
+    }
+   ]
+  },
+  {
+   "person": "kind",
+   "rolle": [
+    "Eine Stimme auf einem Band",
+    "A voice on a tape"
+   ],
+   "auftakt": [
+    [
+     "anklage",
+     "Kinder sagen hier nicht aus!",
+     "Children don't testify here!"
+    ],
+    [
+     "ich",
+     "Der Zeuge ist fünfundvierzig. Er sitzt da vorn. Er war nur damals sieben.",
+     "The witness is forty-five. He's sitting right there. It's just that he was seven at the time."
+    ],
+    [
+     null,
+     "Viv legt die Spule ein. Sie hat das Gerät selbst hereingetragen, vor sich her, wie eine volle Suppenschüssel.",
+     "Viv threads the reel. She carried the machine in herself, out in front of her, like a full bowl of soup."
+    ],
+    [
+     null,
+     "Es knistert. Eine Uhr tickt. Irgendwo ist Winter. Jemand holt Luft, so tief, wie man es mit sieben kann.",
+     "It crackles. A clock is ticking. Somewhere it is winter. Somebody takes a breath, as deep as you can when you're seven."
+    ],
+    [
+     null,
+     "„Drei!“, ruft ein Kind. „Du hast ja wirklich gewartet“, sagt eine Frau, und man hört, dass sie lächelt.",
+     "“Three!” a child calls out. “You really did wait,” says a woman, and you can hear that she's smiling."
+    ],
+    [
+     null,
+     "Viv hält das Band an. „Der Rest gehört ihm“, sagt sie. „Der kommt nicht in die Akten, Schätzchen.“",
+     "Viv stops the tape. “The rest belongs to him,” she says. “That's not going in the files, darling.”"
+    ],
+    [
+     "frank",
+     "Einmal habe ich es gekonnt.",
+     "I managed it once."
+    ],
+    [
+     null,
+     "Der Staatsanwalt sieht auf seine rechte Hand. Der dritte Finger ist eingeklappt. Er weiß nicht, seit wann.",
+     "The prosecutor looks at his right hand. The third finger is folded down. He doesn't know how long it has been like that."
+    ]
+   ],
+   "fragen": [],
+   "name": [
+    "Frankie, sieben Jahre alt",
+    "Frankie, aged seven"
+   ],
+   "gewinnt": "leuchtturm"
+  }
+ ],
+ "saetze": [
+  {
+   "traut": "ding",
+   "text": [
+    "Sehen Sie sich Luckys Hand an. Ein Finger steht noch, und daran hing für jeden hier ein Geschenk.",
+    "Look at Lucky's hand. One finger is still up, and on it hung a present for everybody here."
+   ],
+   "zeilen": []
+  },
+  {
+   "traut": "aussage",
+   "text": [
+    "Er hat viermal kurz vor dem Ende aufgehört. So redet einer, der gefragt werden möchte.",
+    "Four times he stopped just before the end. That's how a man talks when he wants to be asked."
+   ],
+   "zeilen": []
+  },
+  {
+   "traut": "schrift",
+   "text": [
+    "„Kowalski steht im Buch.“ Hören Sie bitte nicht beim Komma auf. Dahinter steht: weil er geholfen hat.",
+    "“Kowalski is in the book.” Please don't stop at the comma. What comes after it is: because he helped."
+   ],
+   "zeilen": []
+  },
+  {
+   "traut": "gedanke",
+   "text": [
+    "Die Mutter bekam ein halbes Telegramm, der Sohn eine halbe Kassette. Es war dieselbe Schere.",
+    "The mother got half a telegram, the son half a cassette. It was the same pair of scissors."
+   ],
+   "zeilen": []
+  },
+  {
+   "traut": null,
+   "text": [
+    "Lucky hätte eben schneller reden müssen.",
+    "Lucky should simply have talked faster."
+   ],
+   "zeilen": [
+    [
+     "frank",
+     "Nein. Ich hätte langsamer sein müssen.",
+     "No. I should have been slower."
+    ],
+    [
+     null,
+     "Es ist das Einzige, was er heute laut sagt. Auf der Bank sieht jemand weg.",
+     "It's the only thing he says out loud today. Somebody in the jury box looks away."
+    ]
+   ]
+  },
+  {
+   "traut": null,
+   "text": [
+    "Vergessen Sie nicht: Ein guter Polizist macht so etwas nicht.",
+    "Don't forget: a good policeman doesn't do a thing like that."
+   ],
+   "zeilen": [
+    [
+     "frank",
+     "Doch, Lenz. Sehen Sie her.",
+     "Yes, he does, Lenz. Look here."
+    ],
+    [
+     null,
+     "Du siehst hin. Alle sehen hin. Auf der Bank wird es dunkler.",
+     "You look. Everybody looks. It gets darker in the jury box."
+    ]
+   ]
+  }
+ ],
+ "urteile": [
+  {
+   "ab": 12,
+   "titel": [
+    "Bis drei",
+    "Up to three"
+   ],
+   "zeilen": [
+    [
+     null,
+     "Um halb eins kommen sie zurück. Die Papierhüte haben sie abgesetzt und ordentlich ineinandergestellt.",
+     "They come back at half past twelve. They have taken off their paper hats and stacked them neatly."
+    ],
+    [
+     "richter",
+     "Haben Sie alles gelesen?",
+     "Have you read everything?"
+    ],
+    [
+     null,
+     "Miss Cobb steht auf. „Alles“, sagt sie. „Auch das aus den Umschlägen. Ich habe zum ersten Mal in meinem Leben einen aufgemacht. Es war nur Gutes drin.“",
+     "Miss Cobb gets up. “Everything,” she says. “What was in the envelopes, too. I opened one for the first time in my life. There was nothing but good in it.”"
+    ],
+    [
+     "richter",
+     "Schuldig. Und nicht allein. Sieben Jahre. Und freitags gibt es Post, das ist eine Anordnung.",
+     "Guilty. And not alone. Seven years. And there'll be mail on Fridays, that's an order."
+    ],
+    [
+     null,
+     "Sie hebt den Hammer. „Eins“, sagt sie. „Zwei.“ Dann hört sie auf und wartet. Der ganze Saal wartet. Die Palme auch.",
+     "She raises her gavel. “One,” she says. “Two.” Then she stops and waits. The whole courtroom waits. So does the palm tree."
+    ],
+    [
+     "frank",
+     "Drei.",
+     "Three."
+    ],
+    [
+     null,
+     "Sie klopft so leise, dass man es kaum hört. Danach gibt es Torte, und Dale verkauft dem Staatsanwalt einen Hut.",
+     "She knocks so softly that you can barely hear it. Afterwards there is cake, and Dale sells the prosecutor a hat."
+    ]
+   ]
+  },
+  {
+   "ab": 8,
+   "titel": [
+    "Nach dem Boot",
+    "After the boat"
+   ],
+   "zeilen": [
+    [
+     null,
+     "Es dauert bis zum Nachmittag. Der Staatsanwalt hat sein Boot verpasst und isst mit Sol ein Stück Torte. Vom Rand her.",
+     "It takes until the afternoon. The prosecutor has missed his boat and is eating a slice of cake with Sol. From the outside in."
+    ],
+    [
+     "richter",
+     "Haben Sie alles gelesen?",
+     "Have you read everything?"
+    ],
+    [
+     null,
+     "Mister Cruz steht auf. „Fast alle“, sagt er. „Ein paar haben nur zwei Züge weit gedacht. Das kommt im Park auch vor.“",
+     "Mister Cruz gets up. “Nearly all of us,” he says. “A few only thought two moves ahead. It happens in the park, too.”"
+    ],
+    [
+     "richter",
+     "Schuldig, aber nicht allein. Neun Jahre.",
+     "Guilty, but not alone. Nine years."
+    ],
+    [
+     null,
+     "„Eins“, sagt sie. „Zwei. Drei.“ Sie klopft. Bei drei macht Frank die Augen auf und sieht zu dir herüber. Er nickt.",
+     "“One,” she says. “Two. Three.” She knocks. On three Frank opens his eyes and looks over at you. He nods."
+    ]
+   ]
+  },
+  {
+   "ab": 0,
+   "titel": [
+    "Kurz vor zwölf",
+    "Just before noon"
+   ],
+   "zeilen": [
+    [
+     null,
+     "Sie sind nach elf Minuten wieder da. Das Boot tutet zum ersten Mal.",
+     "They are back after eleven minutes. The boat sounds its horn for the first time."
+    ],
+    [
+     "richter",
+     "Haben Sie alles gelesen?",
+     "Have you read everything?"
+    ],
+    [
+     null,
+     "„Das meiste“, sagt jemand. „Zwei Gründe haben uns gereicht.“",
+     "“Most of it,” says somebody. “Two reasons were enough for us.”"
+    ],
+    [
+     "richter",
+     "Schuldig. Zwölf Jahre. Eins. Zwei.",
+     "Guilty. Twelve years. One. Two."
+    ],
+    [
+     null,
+     "In diesem Augenblick klappt der Staatsanwalt seine Mappe zu. Es klingt genau wie ein Hammer. Alle stehen auf.",
+     "At that moment the prosecutor snaps his folder shut. It sounds exactly like a gavel. Everybody gets up."
+    ],
+    [
+     null,
+     "Niemand hat drei gesagt. In der letzten Reihe liegt ein Stück schwarzes Papier. Jemand hat es ordentlich zusammengefaltet.",
+     "Nobody said three. In the last row lies a piece of black paper. Somebody has folded it neatly."
+    ],
+    [
+     null,
+     "Du kannst wiederkommen. In der Mappe steckt noch mehr, als du heute vorgelesen hast.",
+     "You can come back. There is more in the folder than you read out today."
+    ]
+   ]
+  }
+ ],
+ "akte": "blue_palm",
+ "nach": "blue_palm_09",
+ "aufrufe": 3,
+ "angeklagt": "frank",
+ "saal": "palme",
+ "titel": [
+  "Florida gegen Frank Kowalski",
+  "Florida against Frank Kowalski"
+ ],
+ "untertitel": [
+  "Zwölf Stühle, zwei Finger und eine Richterin, die bis drei zählt.",
+  "Twelve chairs, two fingers and a judge who counts to three."
+ ],
+ "wann": [
+  "An einem Montag im Herbst",
+  "On a Monday that autumn"
+ ]
+}

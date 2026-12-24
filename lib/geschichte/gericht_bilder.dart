@@ -286,37 +286,370 @@ class _Fehlt extends CustomPainter {
   bool shouldRepaint(_Fehlt alt) => alt.hell != hell || alt.an != an;
 }
 
-/// Der Saal: dunkle Täfelung, kaltes Licht aus hohen Fenstern.
+/// Wo verhandelt wird. Jede Akte hat ihren eigenen Saal (`saal=` im Drehbuch).
+enum Saalart {
+  /// Dunkle Täfelung, hohes Fenster mit kaltem Licht.
+  fenster(Color(0xFF2B1E17), Color(0xFF1A110D), Color(0xFF0E0908), Color(0xFFBFD6EC)),
+
+  /// Verputzte Wand, Fensterläden und der Schatten eines Deckenventilators.
+  ventilator(Color(0xFF5A3D22), Color(0xFF38230F), Color(0xFF160D06), Color(0xFFFFD08A)),
+
+  /// Ein Glasdach auf eisernen Rippen. Es regnet, und mit jedem überzeugten Stuhl ein wenig weniger.
+  regen(Color(0xFF3F5358), Color(0xFF1D292D), Color(0xFF0A1013), Color(0xFFC9ECEE)),
+
+  /// Frisch gestrichen für das Fernsehen: Lamellen an der Wand und zwei Scheinwerfer, die sich treffen,
+  /// sobald alle zuhören.
+  studio(Color(0xFF3A4644), Color(0xFF232B2B), Color(0xFF0D1011), Color(0xFFFFF1D0)),
+
+  /// Türkis und Lachs wie ein altes Motel: Sonne durch ein breites Fenster, davor eine Palme. Ihr Schatten
+  /// wandert über die Wand, je länger zugehört wird.
+  palme(Color(0xFF2F6460), Color(0xFF1C3A3B), Color(0xFF0D1717), Color(0xFFFFB58A)),
+
+  /// Die Heizung ist aus. Hohe Fenster voller Eisblumen, die mit jedem überzeugten Stuhl weiter abtauen,
+  /// bis man den Baum im Hof sieht.
+  eisblumen(Color(0xFF2A3A4A), Color(0xFF18232E), Color(0xFF0B1015), Color(0xFFB9D9F2));
+
+  const Saalart(this.oben, this.mitte, this.unten, this.licht);
+  final Color oben, mitte, unten, licht;
+}
+
+/// Der Saal hinter allem. [stand] zählt die überzeugten Stühle: Damit wandert das Licht.
 class Gerichtssaal extends CustomPainter {
-  const Gerichtssaal();
+  const Gerichtssaal({this.art = Saalart.fenster, this.stand = 0});
+  final Saalart art;
+  final double stand;
 
   @override
   void paint(Canvas canvas, Size size) {
-    final w = size.width, h = size.height, r = Offset.zero & size;
-    canvas.drawRect(r, Paint()..shader = const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xFF2B1E17), Color(0xFF1A110D), Color(0xFF0E0908)]).createShader(r));
-    final feld = math.max(74.0, w / 11);
+    final r = Offset.zero & size;
+    canvas.drawRect(r, Paint()..shader = LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [art.oben, art.mitte, art.unten]).createShader(r));
+    switch (art) {
+      case Saalart.fenster:
+        _taefelung(canvas, size);
+        _bahnen(canvas, size);
+      case Saalart.ventilator:
+        _laeden(canvas, size);
+        _ventilator(canvas, size);
+        _sockel(canvas, size);
+      case Saalart.regen:
+        _glasdach(canvas, size);
+        _regen(canvas, size);
+      case Saalart.studio:
+        _lamellen(canvas, size);
+        _scheinwerfer(canvas, size);
+      case Saalart.palme:
+        _abendfenster(canvas, size);
+        _sockel(canvas, size);
+      case Saalart.eisblumen:
+        _winterfenster(canvas, size);
+        _sockel(canvas, size);
+    }
+  }
+
+  void _taefelung(Canvas canvas, Size size) {
+    final w = size.width, h = size.height, feld = math.max(74.0, w / 11);
     final fuge = Paint()..color = const Color(0x66000000)..strokeWidth = 2;
-    final licht = Paint()..color = const Color(0x14FFDFAE)..strokeWidth = 1;
+    final kante = Paint()..color = const Color(0x14FFDFAE)..strokeWidth = 1;
     for (var x = feld / 2; x < w; x += feld) {
       canvas
         ..drawLine(Offset(x, 0), Offset(x, h), fuge)
-        ..drawLine(Offset(x + 2, 0), Offset(x + 2, h), licht);
+        ..drawLine(Offset(x + 2, 0), Offset(x + 2, h), kante);
     }
     for (final y in [h * 0.36, h * 0.72]) {
       canvas
         ..drawRect(Rect.fromLTWH(0, y, w, 7), Paint()..color = const Color(0x4D000000))
-        ..drawLine(Offset(0, y + 8), Offset(w, y + 8), licht);
+        ..drawLine(Offset(0, y + 8), Offset(w, y + 8), kante);
     }
-    // Drei schräge Bahnen aus dem hohen Fenster links oben.
+  }
+
+  /// Drei schräge Bahnen aus dem hohen Fenster links oben.
+  void _bahnen(Canvas canvas, Size size) {
+    final w = size.width, h = size.height, weiter = w * 0.012 * stand;
     for (var i = 0; i < 3; i++) {
-      final x = w * (0.02 + i * 0.19);
-      final bahn = Path()..addPolygon([Offset(x, 0), Offset(x + w * 0.1, 0), Offset(x + w * 0.46, h), Offset(x + w * 0.24, h)], true);
-      canvas.drawPath(bahn, Paint()..shader = const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0x24BFD6EC), Color(0x00BFD6EC)]).createShader(r));
+      final x = w * (0.02 + i * 0.19) + weiter;
+      final bahn = Path()..addPolygon([Offset(x, 0), Offset(x + w * 0.1, 0), Offset(x + w * 0.46 - weiter, h), Offset(x + w * 0.24 - weiter, h)], true);
+      canvas.drawPath(bahn, _schein(size, 0.14));
+    }
+  }
+
+  Paint _schein(Size size, double staerke) => Paint()
+    ..shader = LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [art.licht.withValues(alpha: staerke), art.licht.withValues(alpha: 0)]).createShader(Offset.zero & size);
+
+  /// Sonne durch Fensterläden: ein schräges Feld aus schmalen Streifen, das langsam die Wand hinunterzieht.
+  void _laeden(Canvas canvas, Size size) {
+    final w = size.width, h = size.height, breit = math.min(w * 0.62, 620.0), hoch = h * 0.03;
+    canvas
+      ..save()
+      ..translate(w * 0.06, h * (0.3 + 0.012 * stand))
+      ..skew(0, 0.2);
+    final farbe = Paint()..shader = LinearGradient(colors: [art.licht.withValues(alpha: 0.2), art.licht.withValues(alpha: 0.05)]).createShader(Rect.fromLTWH(0, 0, breit, h));
+    for (var i = 0; i < 11; i++) {
+      for (final x in [0.0, breit * 0.52]) {
+        canvas.drawRect(Rect.fromLTWH(x, i * hoch * 1.7, breit * 0.48, hoch), farbe);
+      }
+    }
+    canvas.restore();
+  }
+
+  /// Er dreht sich nur, wenn sich im Saal etwas bewegt.
+  void _ventilator(Canvas canvas, Size size) {
+    final w = size.width, h = size.height, lang = math.min(w * 0.5, h * 0.42);
+    final schatten = Paint()..color = const Color(0x38000000);
+    canvas
+      ..save()
+      ..translate(w * 0.62, h * 0.42)
+      ..scale(1, 0.5)
+      ..rotate(0.4 + stand * math.pi / 3)
+      ..drawCircle(Offset.zero, lang * 0.11, schatten);
+    for (var i = 0; i < 4; i++) {
+      canvas
+        ..rotate(math.pi / 2)
+        ..drawPath(Path()..addPolygon([Offset(lang * 0.1, -lang * 0.035), Offset(lang * 0.92, -lang * 0.11), Offset(lang, lang * 0.02), Offset(lang * 0.92, lang * 0.11), Offset(lang * 0.1, lang * 0.05)], true), schatten);
+    }
+    canvas.restore();
+  }
+
+  /// Unten ist die Wand mit dunkler Ölfarbe gestrichen, wie in jedem Amt.
+  void _sockel(Canvas canvas, Size size) {
+    final w = size.width, h = size.height, y = h * 0.7;
+    canvas
+      ..drawRect(Rect.fromLTRB(0, y, w, h), Paint()..color = const Color(0x59101E1B))
+      ..drawRect(Rect.fromLTWH(0, y, w, 3), Paint()..color = art.licht.withValues(alpha: 0.16));
+  }
+
+  void _glasdach(Canvas canvas, Size size) {
+    final w = size.width, h = size.height, traufe = h * 0.5, mitte = Offset(w / 2, -h * 0.5);
+    canvas.drawRect(Rect.fromLTWH(0, 0, w, traufe), _schein(Size(w, traufe), 0.16 + 0.012 * stand));
+    final rippe = Paint()
+      ..color = const Color(0x4D0A1013)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 5;
+    canvas
+      ..save()
+      ..clipRect(Rect.fromLTWH(0, 0, w, traufe));
+    for (var i = -7; i <= 7; i++) {
+      canvas.drawLine(mitte, Offset(w / 2 + i * math.max(w, h) * 0.17, traufe), rippe);
+    }
+    for (var i = 0; i < 3; i++) {
+      canvas.drawOval(Rect.fromCenter(center: mitte, width: w * (1.6 + i * 0.5), height: h * (1.42 + i * 0.26)), rippe);
+    }
+    canvas
+      ..restore()
+      ..drawRect(Rect.fromLTWH(0, traufe, w, 6), Paint()..color = const Color(0x66070B0D))
+      ..drawRect(Rect.fromLTWH(0, traufe + 6, w, 1.5), Paint()..color = art.licht.withValues(alpha: 0.16));
+  }
+
+  /// Oben Striche auf dem Glas, unten die Schatten der Rinnsale an der Wand.
+  void _regen(Canvas canvas, Size size) {
+    final w = size.width, h = size.height, zufall = math.Random(7);
+    final nass = 1 - 0.8 * (stand / 12).clamp(0.0, 1.0);
+    final strich = Paint()
+      ..color = art.licht.withValues(alpha: 0.2)
+      ..strokeWidth = 1.4
+      ..strokeCap = StrokeCap.round;
+    final striche = w * h ~/ 5200;
+    for (var i = 0; i < striche; i++) {
+      final x = zufall.nextDouble() * w, y = zufall.nextDouble() * h * 0.48, lang = 9 + zufall.nextDouble() * 16;
+      if (i < striche * nass) canvas.drawLine(Offset(x, y), Offset(x - lang * 0.28, y + lang), strich);
+    }
+    final bahnen = math.max(9, w ~/ 60);
+    for (var i = 0; i < bahnen; i++) {
+      var x = (i + zufall.nextDouble()) * w / bahnen, y = h * 0.51;
+      final weg = Path()..moveTo(x, y), breit = 3 + zufall.nextDouble() * 6, ende = h * (0.62 + zufall.nextDouble() * 0.36);
+      while (y < ende) {
+        final nx = x + (zufall.nextDouble() - 0.5) * 22;
+        weg.quadraticBezierTo(x, y + 18, nx, y += 36);
+        x = nx;
+      }
+      if (i.isEven || i < bahnen * nass) {
+        canvas.drawPath(
+          weg,
+          Paint()
+            ..color = art.licht.withValues(alpha: 0.055)
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = breit
+            ..strokeCap = StrokeCap.round,
+        );
+      }
+    }
+  }
+
+  void _lamellen(Canvas canvas, Size size) {
+    final w = size.width, h = size.height, unten = h * 0.78;
+    final hell = Paint()..color = const Color(0x12FFFFFF);
+    final dunkel = Paint()..color = const Color(0x26000000);
+    for (var x = 0.0; x < w; x += 22) {
+      canvas
+        ..drawRect(Rect.fromLTWH(x, 0, 2, unten), hell)
+        ..drawRect(Rect.fromLTWH(x + 14, 0, 8, unten), dunkel);
+    }
+    canvas
+      ..drawRect(Rect.fromLTWH(0, unten, w, h - unten), Paint()..color = const Color(0x59000000))
+      ..drawRect(Rect.fromLTWH(0, unten, w, 2), Paint()..color = art.licht.withValues(alpha: 0.14));
+    // Kabel auf dem Boden.
+    final kabel = Paint()
+      ..color = const Color(0x80060808)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 5
+      ..strokeCap = StrokeCap.round;
+    for (final (i, y) in [h * 0.84, h * 0.93].indexed) {
+      canvas.drawPath(Path()..moveTo(-10, y)..cubicTo(w * 0.3, y - 34 + i * 60, w * 0.55, y + 46 - i * 70, w + 10, y - 8), kabel);
+    }
+  }
+
+  void _scheinwerfer(Canvas canvas, Size size) {
+    final w = size.width, h = size.height, treffen = (stand / 12).clamp(0.0, 1.0), fuss = Offset(w / 2, h * 0.86);
+    for (final seite in const [-1, 1]) {
+      final oben = Offset(w / 2 + seite * w * 0.52, -h * 0.06);
+      final unten = Offset(fuss.dx + seite * w * 0.3 * (1 - treffen), fuss.dy), breit = math.min(w * 0.34, h * 0.4);
+      final kegel = Path()..addPolygon([oben.translate(-w * 0.03, 0), oben.translate(w * 0.03, 0), unten.translate(breit / 2, 0), unten.translate(-breit / 2, 0)], true);
+      canvas
+        ..drawPath(kegel, _schein(Size(w, h * 0.9), 0.17))
+        ..drawOval(Rect.fromCenter(center: unten, width: breit, height: breit * 0.22), Paint()..color = art.licht.withValues(alpha: 0.07 + 0.05 * treffen));
+    }
+  }
+
+  /// Das Fenster selbst sieht man nicht, nur sein Licht: ein schräges Feld mit Sprossen und dem Schatten
+  /// der Palme. Es rückt mit jedem überzeugten Stuhl weiter in den Saal.
+  void _abendfenster(Canvas canvas, Size size) {
+    final w = size.width, h = size.height, breit = math.min(w * 0.86, h * 0.95), hoch = math.min(h * 0.6, breit * 0.92);
+    final feld = Rect.fromLTWH(0, 0, breit, hoch);
+    canvas
+      ..save()
+      ..translate(w * 0.5 - breit * 0.62 + w * 0.014 * stand, h * 0.05)
+      ..skew(0.14, 0.1);
+    final licht = Paint()..shader = LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [art.licht.withValues(alpha: 0.52), art.licht.withValues(alpha: 0.2)]).createShader(feld);
+    canvas.drawRect(feld, licht);
+    final schatten = Paint()..color = const Color(0x660B1616);
+    for (var i = 1; i < 3; i++) {
+      canvas.drawRect(Rect.fromLTWH(breit * i / 3 - 4, 0, 8, hoch), schatten);
+    }
+    canvas
+      ..drawRect(Rect.fromLTWH(0, hoch * 0.3 - 3, breit, 6), schatten)
+      ..clipRect(feld);
+    final fuss = Offset(breit * 0.7, hoch * 1.05), krone = Offset(breit * (0.52 + 0.008 * stand), hoch * 0.34), dick = breit * 0.022;
+    canvas.drawPath(
+      Path()
+        ..moveTo(fuss.dx - dick * 1.4, fuss.dy)
+        ..quadraticBezierTo(breit * 0.68, hoch * 0.66, krone.dx - dick * 0.7, krone.dy)
+        ..lineTo(krone.dx + dick * 0.7, krone.dy)
+        ..quadraticBezierTo(breit * 0.72, hoch * 0.66, fuss.dx + dick * 1.4, fuss.dy)
+        ..close(),
+      schatten,
+    );
+    for (final (winkel, lang) in const [(-2.95, 0.36), (-2.35, 0.34), (-1.75, 0.28), (-1.15, 0.31), (-0.5, 0.37), (0.12, 0.34), (2.75, 0.31)]) {
+      _wedel(canvas, krone, winkel + 0.012 * stand, lang * breit, schatten);
+    }
+    canvas.restore();
+  }
+
+  /// Ein Palmwedel: eine hängende Rippe, von der auf beiden Seiten schmale Blätter fallen.
+  void _wedel(Canvas canvas, Offset von, double winkel, double lang, Paint farbe) {
+    final ende = von + Offset(math.cos(winkel), math.sin(winkel)) * lang + Offset(0, lang * 0.42);
+    final bug = von + Offset(math.cos(winkel), math.sin(winkel)) * lang * 0.72 - Offset(0, lang * 0.1);
+    Offset auf(double t) => von * ((1 - t) * (1 - t)) + bug * (2 * t * (1 - t)) + ende * (t * t);
+    final blatt = Path();
+    const teile = 11;
+    for (var i = 1; i <= teile; i++) {
+      final t = i / teile, p = auf(t), q = auf(math.max(0, t - 0.1)), weg = (p - q) / math.max(1, (p - q).distance);
+      final weit = lang * 0.3 * math.sin(math.pi * (0.16 + 0.8 * t)), quer = Offset(-weg.dy, weg.dx);
+      for (final seite in const [-1.0, 1.0]) {
+        final spitze = p + weg * weit * 0.7 + quer * seite * weit * 0.62 + Offset(0, weit * 0.28);
+        blatt.addPolygon([p - weg * lang * 0.035, spitze, p + weg * lang * 0.035], true);
+      }
+    }
+    canvas
+      ..drawPath(blatt, farbe)
+      ..drawPath(
+        Path()
+          ..moveTo(von.dx, von.dy)
+          ..quadraticBezierTo(bug.dx, bug.dy, ende.dx, ende.dy),
+        Paint()
+          ..color = farbe.color
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = math.max(2, lang * 0.016),
+      );
+  }
+
+  void _winterfenster(Canvas canvas, Size size) {
+    final w = size.width, h = size.height, warm = (stand / 12).clamp(0.0, 1.0);
+    final breit = math.min(w * 0.42, h * 0.3), hoch = h * 0.6, anzahl = math.max(2, (w / (breit * 1.25)).floor()), luecke = (w - anzahl * breit) / (anzahl + 1);
+    final licht = Color.lerp(art.licht, const Color(0xFFFFE2B0), warm)!;
+    final rahmen = Paint()..color = const Color(0xFF131A20);
+    final ast = Paint()
+      ..color = const Color(0xFF16202A).withValues(alpha: 0.2 + 0.5 * warm)
+      ..style = PaintingStyle.stroke
+      ..strokeCap = StrokeCap.round;
+    final eis = Paint()
+      ..color = art.licht.withValues(alpha: 0.3)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.5
+      ..strokeCap = StrokeCap.round;
+    for (var i = 0; i < anzahl; i++) {
+      final feld = Rect.fromLTWH(luecke + i * (breit + luecke), h * 0.05, breit, hoch);
+      canvas
+        ..drawRect(feld.inflate(7), rahmen)
+        ..drawRect(feld, Paint()..shader = LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [licht.withValues(alpha: 0.3 + 0.12 * warm), licht.withValues(alpha: 0.12 + 0.08 * warm)]).createShader(feld))
+        ..save()
+        ..clipRect(feld);
+      // Ein einziger Baum steht hinter allen Fenstern.
+      _ast(canvas, Offset(w * 0.5, h * 0.72), -math.pi / 2, h * 0.17, math.min(w, h) * 0.03, 0, ast, math.Random(4));
+      final zufall = math.Random(31 + i), blumen = Path();
+      const zahl = 26;
+      for (var n = 0; n < zahl; n++) {
+        final unten = zufall.nextDouble() < 0.6, seite = zufall.nextBool();
+        final von = unten ? Offset(feld.left + zufall.nextDouble() * breit, feld.bottom) : Offset(seite ? feld.left : feld.right, feld.top + zufall.nextDouble() * hoch);
+        final winkel = (unten ? -math.pi / 2 : (seite ? -0.5 : math.pi + 0.5)) + (zufall.nextDouble() - 0.5) * 1.3;
+        final lang = breit * (0.4 + zufall.nextDouble() * 0.75), biegung = (zufall.nextDouble() - 0.5) * 0.12;
+        // Vom Rand her taut es zuletzt: Jede Blume schrumpft, die letzten verschwinden ganz.
+        final rest = (1.25 - 1.3 * warm - 0.25 * n / zahl).clamp(0.0, 1.0);
+        if (rest > 0.04) _eisblume(blumen, von, winkel, lang * rest, biegung);
+      }
+      canvas
+        ..drawPath(blumen, eis)
+        ..restore()
+        ..drawRect(Rect.fromLTWH(feld.center.dx - 3, feld.top, 6, hoch), rahmen)
+        ..drawRect(Rect.fromLTWH(feld.left, feld.top + hoch * 0.34, breit, 6), rahmen);
+      // Der Schein auf dem Boden davor.
+      final boden = Path()..addPolygon([Offset(feld.left, h * 0.7), Offset(feld.right, h * 0.7), Offset(feld.right + breit * 0.3, h), Offset(feld.left + breit * 0.1, h)], true);
+      canvas.drawPath(boden, Paint()..color = licht.withValues(alpha: 0.03 + 0.05 * warm));
+    }
+  }
+
+  void _ast(Canvas canvas, Offset von, double winkel, double lang, double dick, int tiefe, Paint farbe, math.Random zufall) {
+    final bis = von + Offset(math.cos(winkel), math.sin(winkel)) * lang;
+    canvas.drawLine(von, bis, farbe..strokeWidth = math.max(1.2, dick));
+    if (tiefe == 6) return;
+    for (final seite in const [-1, 1]) {
+      _ast(canvas, bis, winkel + seite * (0.3 + zufall.nextDouble() * 0.32), lang * (0.72 + zufall.nextDouble() * 0.14), dick * 0.62, tiefe + 1, farbe, zufall);
+    }
+  }
+
+  /// Ein Farnwedel aus Eis: ein gebogener Stiel, links und rechts Nadeln, die zur Spitze hin kürzer werden.
+  void _eisblume(Path weg, Offset von, double winkel, double lang, double biegung) {
+    const glieder = 13;
+    var p = von, w = winkel;
+    weg.moveTo(p.dx, p.dy);
+    for (var i = 1; i <= glieder; i++) {
+      w += biegung;
+      p += Offset(math.cos(w), math.sin(w)) * (lang / glieder);
+      weg.lineTo(p.dx, p.dy);
+      final nadel = lang * 0.3 * (1 - i / (glieder + 1));
+      for (final seite in const [-1, 1]) {
+        final q = p + Offset(math.cos(w + seite * 0.95), math.sin(w + seite * 0.95)) * nadel;
+        final mitte = Offset.lerp(p, q, 0.55)!, kurz = nadel * 0.34;
+        weg
+          ..moveTo(p.dx, p.dy)
+          ..lineTo(q.dx, q.dy)
+          ..moveTo(mitte.dx, mitte.dy)
+          ..lineTo(mitte.dx + math.cos(w) * kurz, mitte.dy + math.sin(w) * kurz);
+      }
+      weg.moveTo(p.dx, p.dy);
     }
   }
 
   @override
-  bool shouldRepaint(Gerichtssaal alt) => false;
+  bool shouldRepaint(Gerichtssaal alt) => alt.art != art || alt.stand != stand;
 }
 
 /// Die Vorladung auf dem Tisch der gelösten Akte: amtliches Papier, unten die zwölf Stühle.

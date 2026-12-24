@@ -1,8 +1,6 @@
 // Im Browser malt jedes Bild die ganze Seite neu. Hinter dem Tagesblatt und dem
 // Notizbuch steht die Stadt darum still, und der Sucher bestellt keine Bilder,
 // solange niemand den Rahmen schiebt.
-import 'dart:ui' show FrameTiming;
-
 import 'package:flame/game.dart' show GameWidget;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -35,15 +33,7 @@ void main() {
       return spiel().gezeichnet - vorher;
     }
 
-    // Der Ort entsteht in Schritten, der nächste kommt erst, wenn der Browser ein fertiges Bild meldet.
-    for (var i = 0; i < 400 && !spiel().bereit.value; i++) {
-      final jetzt = t.binding.currentSystemFrameTimeStamp.inMicroseconds;
-      t.binding.platformDispatcher.onReportTimings!([
-        FrameTiming(vsyncStart: jetzt, buildStart: jetzt, buildFinish: jetzt, rasterStart: jetzt, rasterFinish: jetzt + 50000, rasterFinishWallTime: jetzt + 50000),
-      ]);
-      await bilder(1);
-    }
-    expect(spiel().bereit.value, isTrue);
+    await bisDerOrtSteht(t, spiel);
     await bilder(200);
     expect(await bilder(40), 0, reason: 'hinter dem Tagesblatt');
     await p.hinaus();

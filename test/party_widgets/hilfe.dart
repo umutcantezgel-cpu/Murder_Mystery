@@ -2,12 +2,14 @@
 // Rahmen mit MaterialApp. Tests laufen im Repo-Wurzelordner.
 import 'dart:convert';
 import 'dart:io';
+import 'dart:ui' show FrameTiming;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_test/flutter_test.dart' show Finder, WidgetTester, expect, find, findsOneWidget;
+import 'package:flutter_test/flutter_test.dart' show Finder, WidgetTester, expect, find, findsOneWidget, isTrue;
 import 'package:mordakte_core/mordakte_core.dart';
 import 'package:mordakte_core/runden.dart';
+import 'package:mordakte/game/mordakte_game.dart' show MordakteGame;
 import 'package:mordakte/l10n/gen/app_localizations.dart';
 import 'package:mordakte/detektei/akten.dart' show AkteInfo;
 import 'package:mordakte/party/daten.dart';
@@ -252,3 +254,16 @@ Future<void> echteSymbole() async {
 /// Lädt die echten Schriften der App (statt der Testschrift Ahem), damit Breiten
 /// und Bilder wie auf dem Gerät ausfallen. Einmal je Testdatei in `setUpAll`.
 Future<void> echteSchriften() => ladeSchriften();
+
+/// Im Browser ([Schonung.an]) entsteht ein Ort in Schritten, der nächste kommt erst, wenn ein fertiges
+/// Bild gemeldet ist. Meldet so lange welche, bis der Ort steht.
+Future<void> bisDerOrtSteht(WidgetTester t, MordakteGame Function() spiel) async {
+  for (var i = 0; i < 400 && !spiel().bereit.value; i++) {
+    final jetzt = t.binding.currentSystemFrameTimeStamp.inMicroseconds;
+    t.binding.platformDispatcher.onReportTimings!([
+      FrameTiming(vsyncStart: jetzt, buildStart: jetzt, buildFinish: jetzt, rasterStart: jetzt, rasterFinish: jetzt + 50000, rasterFinishWallTime: jetzt + 50000),
+    ]);
+    await t.pump(const Duration(milliseconds: 17));
+  }
+  expect(spiel().bereit.value, isTrue);
+}

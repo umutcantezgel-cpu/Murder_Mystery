@@ -9,6 +9,8 @@ import '../game/scene/figure_painter.dart' show fnv32;
 import '../game/schleichen.dart';
 import '../game/szenen_erweiterung.dart';
 import '../klang/klang.dart';
+import '../klang/quellen.dart';
+import '../klang/stadtklang.dart';
 import '../l10n/sprache.dart';
 import 'auftrag.dart';
 import 'passanten.dart';
@@ -22,6 +24,7 @@ class StrassenKarte extends Strassenszene {
   StrassenKarte(super.daten, this.auftrag, {this.abschnittNr = 0, this._film = 12, this._umgezogen = false, List<Aufnahme>? aufnahmen, this.onEnde, this.onHinweis})
     : aufnahmen = aufnahmen ?? [] {
     welt = bevoelkere([abschnitt.ziel, ...abschnitt.personen, ..._passanten]);
+    Klangquellen.instanz.lebendes = _laute;
     _beginne();
   }
 
@@ -57,6 +60,17 @@ class StrassenKarte extends Strassenszene {
 
   @override
   String get zeit => abschnitt.zeit ?? auftrag.zeit;
+  String get wetter => abschnitt.wetter ?? auftrag.wetter;
+
+  /// Wie die Straße gerade klingt.
+  late final String lage = Stadtklang.lage(zeit: zeit, wetter: wetter);
+  Iterable<(String, double, double)> _laute() => Stadtklang.laute(const [], x: detektivX, lage: lage);
+
+  @override
+  Future<void> dispose() {
+    if (Klangquellen.instanz.lebendes == _laute) Klangquellen.instanz.lebendes = null;
+    return super.dispose();
+  }
 
   // --- Ablauf --------------------------------------------------------------------
 
@@ -75,8 +89,9 @@ class StrassenKarte extends Strassenszene {
       ziel: ziel,
       andere: [for (final l in leute.values) if (!identical(l, ziel)) l],
       glas: glas,
-      verlustweite: abschnitt.verlustweite,
-      nachsicht: abschnitt.nachsicht,
+      // Nach jedem Fehler ein wenig leichter: Hängen bleiben soll niemand.
+      verlustweite: abschnitt.verlustweite + math.min(fehler, 4),
+      nachsicht: abschnitt.nachsicht * (1 + 0.35 * math.min(fehler, 4)),
       film: _film,
       art: abschnitt.art,
       onEnde: _ende,
@@ -213,7 +228,7 @@ class StrassenKarte extends Strassenszene {
   late final List<Strassenperson> _passanten = Passanten.erzeuge(
     '${auftrag.id}/$abschnittNr',
     anzahl: abschnitt.passanten ?? 9,
-    regen: (abschnitt.wetter ?? auftrag.wetter) == 'rain',
+    regen: wetter == 'rain',
     orte: daten.kanon.graph.orte.keys,
   );
 

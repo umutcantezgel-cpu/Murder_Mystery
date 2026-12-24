@@ -1,4 +1,49 @@
 {
+ "abendfrieden": {
+  "nach": "abendfrieden_09",
+  "titel": [
+   "Die Stadt gegen Jutta Pfennig",
+   "The City against Jutta Pfennig"
+  ],
+  "untertitel": [
+   "Zwölf Stühle, ein Komma und ein Staatsanwalt, der abrundet.",
+   "Twelve chairs, one comma and a prosecutor who rounds down."
+  ],
+  "wann": [
+   "Im Februar danach",
+   "The following February"
+  ]
+ },
+ "blue_palm": {
+  "nach": "blue_palm_09",
+  "titel": [
+   "Florida gegen Frank Kowalski",
+   "Florida against Frank Kowalski"
+  ],
+  "untertitel": [
+   "Zwölf Stühle, zwei Finger und eine Richterin, die bis drei zählt.",
+   "Twelve chairs, two fingers and a judge who counts to three."
+  ],
+  "wann": [
+   "An einem Montag im Herbst",
+   "On a Monday that autumn"
+  ]
+ },
+ "nachtexpress": {
+  "nach": "nachtexpress_09",
+  "titel": [
+   "Paris gegen Ruth Kowalski",
+   "Paris against Ruth Kowalski"
+  ],
+  "untertitel": [
+   "Zwölf Stühle, zehn Wörter je Satz und eine Richterin mit Schnupfen.",
+   "Twelve chairs, ten words per sentence and a judge with a cold."
+  ],
+  "wann": [
+   "Im Frühjahr danach",
+   "The following spring"
+  ]
+ },
  "ravensmoor": {
   "nach": "ravensmoor_09",
   "titel": [
@@ -12,6 +57,36 @@
   "wann": [
    "Im Januar danach",
    "The following January"
+  ]
+ },
+ "sendeschluss": {
+  "nach": "sendeschluss_09",
+  "titel": [
+   "Das Land gegen Vera Sandow",
+   "The Country against Vera Sandow"
+  ],
+  "untertitel": [
+   "Zwölf Stühle, ein rotes Licht und ein Richter, der kein Gerät besitzt.",
+   "Twelve chairs, one red light and a judge who doesn't own a set."
+  ],
+  "wann": [
+   "Im Herbst danach",
+   "The following autumn"
+  ]
+ },
+ "siegel": {
+  "nach": "siegel_09",
+  "titel": [
+   "Kairo gegen Clara Winterfeld",
+   "Cairo against Clara Winterfeld"
+  ],
+  "untertitel": [
+   "Zwölf Stühle, ein Komma und ein Konsul, der um vier zum Zug muss.",
+   "Twelve chairs, one comma and a consul who has a train to catch at four."
+  ],
+  "wann": [
+   "Im Mai danach",
+   "The following May"
   ]
  }
 }

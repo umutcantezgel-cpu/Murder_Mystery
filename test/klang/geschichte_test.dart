@@ -10,7 +10,7 @@ import 'package:mordakte/klang/klangtext.dart';
 import 'package:mordakte/klang/quellen.dart';
 import 'package:mordakte/klang/regie.dart';
 import 'package:mordakte_core/mordakte_core.dart' show TileGrid;
-import 'package:mordakte_klang/mordakte_klang.dart' show geraeuschDateien, geraeuschNamen, musikDatei;
+import 'package:mordakte_klang/mordakte_klang.dart' show geraeuschDateien, geraeuschNamen, musikDatei, musikNurGross;
 
 import '../party_widgets/hilfe.dart';
 
@@ -85,6 +85,29 @@ void main() {
     expect(ort(), 'atmo_sandsturm');
     erreicht.add('ereignis:e_ruhe');
     expect(ort(), 'atmo_wueste');
+  });
+
+  test('Musik, die der Handlung folgt: Stücke sind gebacken, Merkmale gibt es, und im Dunkeln ist es still', () {
+    for (final MapEntry(key: kapitel, value: wahl) in kapitelMusik.entries) {
+      final schnitt = kapitel.lastIndexOf('_');
+      final text = File('content/ermittlung/${kapitel.substring(0, schnitt)}/${kapitel.substring(schnitt + 1)}.json').readAsStringSync();
+      for (final (merkmal, stuecke) in wahl) {
+        if (merkmal != null) expect(text, contains('"${merkmal.split(':').last}"'), reason: '$kapitel $merkmal');
+        for (final s in stuecke) {
+          expect(File('assets/klang/${musikNurGross.contains(s) ? 'nacht' : 'musik'}/musik_$s.ogg').existsSync(), isTrue, reason: s);
+        }
+      }
+    }
+    debugDefaultTargetPlatformOverride = TargetPlatform.linux;
+    Klangbild bei(Set<String> weiss) => kapitelKlang('silvester', Kapitelszene.erkunden, kapitel: 'geschichte_10', wende: wendeOrt('geschichte_10', weiss.contains), stuecke: wendeMusik('geschichte_10', weiss.contains));
+    expect(bei({}).musik, 'hundert_stuehle');
+    expect(bei({'ereignis:dunkel10'}).musik, isNull);
+    expect(bei({'ereignis:dunkel10', 'ereignis:licht10'}).atmosphaere, 'atmo_tannenhoehe');
+    // Das Handy hat die großen Stücke nicht. Dann klingt es wie sonst, aber still bleibt still.
+    debugDefaultTargetPlatformOverride = TargetPlatform.android;
+    expect(bei({}).musik, 'detektei_spur');
+    expect(bei({'ereignis:dunkel10'}).musik, isNull);
+    debugDefaultTargetPlatformOverride = null;
   });
 
   test('ein eigener Schauplatz behält die Musik seiner Akte', () {
