@@ -160,6 +160,10 @@ flutter:
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/geschichte_20/
       platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/geschichte_21/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/geschichte_22/
+      platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/gewoelbe_01/
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/gewoelbe_02/
@@ -349,6 +353,7 @@ flutter:
     - content/tagesfall/
     - content/geschichte/
     - content/verhandlung/
+    - content/ohrenzeuge/
     - content/buero/
     - content/puppenhaus/
     - content/ermittlung/

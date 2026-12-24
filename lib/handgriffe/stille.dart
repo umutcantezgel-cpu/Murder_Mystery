@@ -99,7 +99,12 @@ class _StilleState extends AufgabeZustand<Stille> {
     if (ende) {
       final vor = _flug;
       _flug = math.min(1, _flug + (ruhig ? dt * 2 : dt / _flugzeit));
-      if (vor < 0.3 && _flug >= 0.3) Klang.instanz.spiele('blatt', laut: 0.7);
+      if (_wer == 'reling') {
+        // Einmal lang, zweimal kurz. Kurz, lang. Die Lampe klingt im selben Takt, in dem sie leuchtet.
+        if (vor == 0) Klang.instanz.einmal('szene_lampeda', laut: 0.9);
+      } else if (vor < 0.3 && _flug >= 0.3) {
+        Klang.instanz.spiele('blatt', laut: 0.7);
+      }
       if (vor < 1 && _flug == 1) _danach?.call();
       return _flug < 1;
     }

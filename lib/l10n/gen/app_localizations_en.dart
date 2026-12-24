@@ -11323,4 +11323,191 @@ class LEn extends L {
 
   @override
   String get buero_boden_snow => 'Snow';
+
+  @override
+  String get ohr_titel => 'Earwitness';
+
+  @override
+  String get ohr_unter => 'You see nothing. You hear everything.';
+
+  @override
+  String get ohr_marke => 'Eight boxes of tape';
+
+  @override
+  String get ohr_beginnen => 'Thread a tape';
+
+  @override
+  String get ohr_alle => 'All boxes';
+
+  @override
+  String get ohr_vorwort =>
+      'Poldi Navratil, sound effects artist from Vienna, left behind eight boxes full of tapes. None of them says who can be heard on it. Put on your headphones, recognise people by the way they walk, and write the labels he never wrote.';
+
+  @override
+  String get ohr_los => 'Play';
+
+  @override
+  String get ohr_halt => 'Stop';
+
+  @override
+  String get ohr_zurueck => 'Back five seconds';
+
+  @override
+  String get ohr_anfang => 'To the beginning';
+
+  @override
+  String get ohr_tempo => 'Speed';
+
+  @override
+  String get ohr_links => 'Left ear only';
+
+  @override
+  String get ohr_rechts => 'Right ear only';
+
+  @override
+  String get ohr_beide => 'Both ears';
+
+  @override
+  String get ohr_regal => 'Poldi\'s shoe rack';
+
+  @override
+  String get ohr_regal_text =>
+      'Tap a pair of shoes: they take a few steps. Then tap the trail they belong to.';
+
+  @override
+  String ohr_hand(String name) {
+    return '$name in your hand. Which trail?';
+  }
+
+  @override
+  String get ohr_wer => 'Who is walking here?';
+
+  @override
+  String ohr_spur(int nr) {
+    return 'Trail $nr';
+  }
+
+  @override
+  String get ohr_spur_leer => 'still empty';
+
+  @override
+  String get ohr_pruefen => 'Check the label';
+
+  @override
+  String get ohr_fehlt => 'There is still a gap on the label.';
+
+  @override
+  String ohr_falsch(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n entries are wrong.',
+      one: 'One entry is wrong.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ohr_welche => 'Which? (one star)';
+
+  @override
+  String get ohr_rat => 'Poldi\'s advice';
+
+  @override
+  String get ohr_licht => 'Lights on!';
+
+  @override
+  String get ohr_weiter => 'Next tape';
+
+  @override
+  String get ohr_bei_licht => 'Listen with the lights on';
+
+  @override
+  String get ohr_kisten => 'To the boxes';
+
+  @override
+  String get ohr_hier => 'This is it';
+
+  @override
+  String get ohr_hier_leer => 'Stop the tape at the spot and tap “This is it”.';
+
+  @override
+  String ohr_hier_bei(String zeit) {
+    return 'Marked at $zeit';
+  }
+
+  @override
+  String get ohr_ringe => 'Show rings';
+
+  @override
+  String get ohr_ringe_text =>
+      'Without rings only your hearing counts. That earns you a golden ear.';
+
+  @override
+  String get ohr_gold => 'Heard everything, saw nothing: a golden ear.';
+
+  @override
+  String ohr_zu(int n, String kiste) {
+    return 'Opens after $n tapes in “$kiste”';
+  }
+
+  @override
+  String ohr_band(int nr) {
+    return 'Tape $nr';
+  }
+
+  @override
+  String ohr_stand(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n tapes labelled',
+      one: 'One tape labelled',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ohr_kein_ton =>
+      'The sound is off. That is why the line below the room says what you would be hearing.';
+
+  @override
+  String get ohr_kopfhoerer =>
+      'Best with headphones: you can hear whether someone walks on the left or on the right.';
+
+  @override
+  String get ohr_reihe => 'Tap them in order.';
+
+  @override
+  String get ohr_weniger => 'One less';
+
+  @override
+  String get ohr_mehr => 'One more';
+
+  @override
+  String get ohr_laedt => 'Threading the tape …';
+
+  @override
+  String ohr_klang(String name) {
+    String _temp0 = intl.Intl.selectLogic(name, {
+      'absatz': 'High heels',
+      'stiefel': 'Heavy boots',
+      'schlappen': 'Slippers',
+      'gummi': 'Squeaking rubber soles',
+      'holz': 'Hollow wood',
+      'schlurf': 'Dragging soles',
+      'nagel': 'Hobnailed shoes',
+      'barfuss': 'Bare feet',
+      'pfote': 'Paws with claws',
+      'sandale': 'Light sandals',
+      'leder': 'Creaking leather',
+      'sporn': 'Boots with buckles',
+      'rad': 'A squeaking wheel',
+      'socke': 'Socks',
+      'stock': 'A cane',
+      'tuer': 'A door',
+      'other': 'A sound',
+    });
+    return '$_temp0';
+  }
 }

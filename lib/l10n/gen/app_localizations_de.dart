@@ -11367,4 +11367,192 @@ class LDe extends L {
 
   @override
   String get buero_boden_snow => 'Schnee';
+
+  @override
+  String get ohr_titel => 'Ohrenzeuge';
+
+  @override
+  String get ohr_unter => 'Du siehst nichts. Du hörst alles.';
+
+  @override
+  String get ohr_marke => 'Acht Kisten Tonband';
+
+  @override
+  String get ohr_beginnen => 'Band einlegen';
+
+  @override
+  String get ohr_alle => 'Alle Kisten';
+
+  @override
+  String get ohr_vorwort =>
+      'Poldi Navratil, Geräuschemacher aus Wien, hat acht Kisten voller Tonbänder hinterlassen. Auf keinem steht, wer darauf zu hören ist. Setz den Kopfhörer auf, erkenne die Leute am Gang und schreib die Zettel, die er nie geschrieben hat.';
+
+  @override
+  String get ohr_los => 'Abspielen';
+
+  @override
+  String get ohr_halt => 'Anhalten';
+
+  @override
+  String get ohr_zurueck => 'Fünf Sekunden zurück';
+
+  @override
+  String get ohr_anfang => 'Zum Anfang';
+
+  @override
+  String get ohr_tempo => 'Tempo';
+
+  @override
+  String get ohr_links => 'Nur linkes Ohr';
+
+  @override
+  String get ohr_rechts => 'Nur rechtes Ohr';
+
+  @override
+  String get ohr_beide => 'Beide Ohren';
+
+  @override
+  String get ohr_regal => 'Poldis Schuhregal';
+
+  @override
+  String get ohr_regal_text =>
+      'Tippe auf Schuhe: Sie gehen ein paar Schritte. Dann tippe auf die Spur, zu der sie gehören.';
+
+  @override
+  String ohr_hand(String name) {
+    return '$name in der Hand. Zu welcher Spur?';
+  }
+
+  @override
+  String get ohr_wer => 'Wer geht hier?';
+
+  @override
+  String ohr_spur(int nr) {
+    return 'Spur $nr';
+  }
+
+  @override
+  String get ohr_spur_leer => 'noch leer';
+
+  @override
+  String get ohr_pruefen => 'Zettel prüfen';
+
+  @override
+  String get ohr_fehlt => 'Auf dem Zettel ist noch etwas frei.';
+
+  @override
+  String ohr_falsch(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Angaben stimmen nicht.',
+      one: 'Eine Angabe stimmt nicht.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ohr_welche => 'Welche? (ein Stern)';
+
+  @override
+  String get ohr_rat => 'Poldis Rat';
+
+  @override
+  String get ohr_licht => 'Licht an!';
+
+  @override
+  String get ohr_weiter => 'Nächstes Band';
+
+  @override
+  String get ohr_bei_licht => 'Bei Licht anhören';
+
+  @override
+  String get ohr_kisten => 'Zu den Kisten';
+
+  @override
+  String get ohr_hier => 'Hier ist es';
+
+  @override
+  String get ohr_hier_leer =>
+      'Halte das Band an der Stelle an und tippe auf „Hier ist es“.';
+
+  @override
+  String ohr_hier_bei(String zeit) {
+    return 'Markiert bei $zeit';
+  }
+
+  @override
+  String get ohr_ringe => 'Ringe zeigen';
+
+  @override
+  String get ohr_ringe_text =>
+      'Ohne Ringe zählt nur dein Gehör. Dafür gibt es ein goldenes Ohr.';
+
+  @override
+  String get ohr_gold => 'Nur gehört, nichts gesehen: ein goldenes Ohr.';
+
+  @override
+  String ohr_zu(int n, String kiste) {
+    return 'Öffnet nach $n Bändern in „$kiste“';
+  }
+
+  @override
+  String ohr_band(int nr) {
+    return 'Band $nr';
+  }
+
+  @override
+  String ohr_stand(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Bänder beschriftet',
+      one: 'Ein Band beschriftet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ohr_kein_ton =>
+      'Der Ton ist aus. Darum steht unter dem Raum, was gerade zu hören wäre.';
+
+  @override
+  String get ohr_kopfhoerer =>
+      'Am besten mit Kopfhörern: Dann hörst du, ob jemand links oder rechts geht.';
+
+  @override
+  String get ohr_reihe => 'Tippe sie der Reihe nach an.';
+
+  @override
+  String get ohr_weniger => 'Eins weniger';
+
+  @override
+  String get ohr_mehr => 'Eins mehr';
+
+  @override
+  String get ohr_laedt => 'Das Band wird eingelegt …';
+
+  @override
+  String ohr_klang(String name) {
+    String _temp0 = intl.Intl.selectLogic(name, {
+      'absatz': 'Spitze Absätze',
+      'stiefel': 'Schwere Stiefel',
+      'schlappen': 'Pantoffeln',
+      'gummi': 'Quietschende Gummisohlen',
+      'holz': 'Hohles Holz',
+      'schlurf': 'Schleifende Sohlen',
+      'nagel': 'Genagelte Schuhe',
+      'barfuss': 'Nackte Füße',
+      'pfote': 'Pfoten mit Krallen',
+      'sandale': 'Leichte Sandalen',
+      'leder': 'Knarzendes Leder',
+      'sporn': 'Stiefel mit Schnallen',
+      'rad': 'Ein quietschendes Rad',
+      'socke': 'Socken',
+      'stock': 'Ein Stock',
+      'tuer': 'Eine Tür',
+      'other': 'Ein Geräusch',
+    });
+    return '$_temp0';
+  }
 }

@@ -1,0 +1,164 @@
+kiste uhren | Der Uhrmacher | The Clockmaker
+unter Eine Uhr geht auf die Sekunde genau. Zwei Leute betrügen dafür. | One clock is right to the second. Two people cheat to keep it that way.
+jahr 1958
+atmo atmo_neon 0.12
+vor Uhren Zwettler in der Josefstadt. Die große Uhr schlägt jede Sekunde einmal, danach stellt der halbe Bezirk seine Wecker. Zählen Sie die Schläge mit. Dort lernt man, dass Zeit ein Geräusch ist. | Zwettler Clocks in Josefstadt. The big clock ticks once every second, and half the district sets its alarms by it. Count the ticks. That is where you learn that time is a sound.
+schluss Fünf vor, fünf zurück, macht null. Elf Jahre lang war es die genaueste Uhr von Wien. Ich hab nie wieder etwas so Verlogenes gehört, das so richtig war. | Five forward, five back, makes nothing. For eleven years it was the most accurate clock in Vienna. I never again heard anything so dishonest that was so right.
+tuer laden -0.95,0.45 tuer_glocke | Ladentür | Shop door
+tuer werkstatt 0.95,0.5 tuer_pendel | Werkstatt | Workshop
+tuer wohnung 0.6,0.96 stufe | Stiege zur Wohnung | Stairs to the flat
+ding uhr 0,0.95 rasten bild=uhr | Große Uhr | The big clock
+ding pult -0.4,0.25 ding_lade bild=werkzeug | Ladenpult | Counter
+ding kuckuck -0.62,0.95 szene_kuckuck 0.7 bild=kuckuck | Kuckuck | Cuckoo
+person zwettler | Meister Zwettler | Master Zwettler | Uhrmacher. Leder, genau ein Schritt je Sekunde. Zieht im Gehen die Taschenuhr auf. | Clockmaker. Leather, exactly one step per second. Winds his pocket watch as he walks.
+gang leder 1000 #4b6b52 eigen=regung_uhr
+person hermine | Frau Hermine | Mrs Hermine | Seine Frau. Schlappen. Seufzt, bevor sie etwas Verbotenes tut. | His wife. Slippers. Sighs before doing something forbidden.
+gang schlappen 480 #b0603f eigen=seufzt figur=frau
+person kilian | Kilian | Kilian | Lehrling. Gummisohlen, immer auf dem Sprung. Pfeift. | Apprentice. Rubber soles, always on the go. Whistles.
+gang gummi 310 #3f6fa8 eigen=pfiff
+person fanny | Fräulein Fanny | Miss Fanny | Bringt jeden Tag eine Uhr, die nicht kaputt ist. Absätze. Kichert. | Every day she brings in a clock that isn't broken. Heels. Giggles.
+gang absatz 390 #c44a72 eigen=kicher
+person rat | Hofrat Pribil | Councillor Pribil | Stammkunde. Schleift, geht am Stock. Räuspert sich. | A regular. Drags his feet, walks with a cane. Clears his throat.
+gang schlurf 760 #6f6a80 zweiter=stock eigen=raeusper
+
+band Ein Schritt je Sekunde | One Step per Second
+vor Der Meister geht wie seine Uhr. Hören Sie die Schläge? Dann haben Sie schon das ganze Handwerk. | The master walks like his clock. Can you hear the ticks? Then you have learned the entire trade.
+pendel 1
+  zwettler kommt werkstatt uhr
+  zwettler eigen
+  fanny kommt laden pult
+  fanny eigen
+  kilian kommt werkstatt pult
+  kilian eigen
+  zwettler geht werkstatt
+? Wer geht genau im Takt der großen Uhr? | Who walks exactly in time with the big clock?
+= zwettler
+- fanny
+- kilian
+? Wer steht am Ende am Ladenpult? | Who is at the counter at the end?
+- Meister Zwettler und Kilian | Master Zwettler and Kilian
+= Fräulein Fanny und Kilian | Miss Fanny and Kilian
+- Nur Fräulein Fanny | Only Miss Fanny
+tipp Ein Schlag, ein Schritt. Bei den anderen passen zwei oder drei Schritte zwischen die Schläge. | One tick, one step. With the others, two or three steps fit between the ticks.
+nach Die Fanny hat in dem Jahr einunddreißig Uhren gebracht. Der Kilian hat sie alle zerlegt und gesagt, es ist kompliziert. Er hat nicht die Uhren gemeint. | That year Fanny brought in thirty-one clocks. Kilian took them all apart and said it was complicated. He didn't mean the clocks.
+
+band Fünf Minuten vor | Five Minutes Fast
+vor Punkt sechs, der Meister ist hinten. Und jemand steigt zur großen Uhr. Jedes Klicken ist eine Minute. | Six o'clock sharp, the master is in the back. And somebody climbs up to the big clock. Every click is one minute.
+pendel 1
+  zwettler da mitte
+  zwettler eigen
+  zwettler geht werkstatt
+  still 0.4
+  hermine kommt wohnung uhr
+  hermine eigen
+  hermine macht uhr x5/0.6
+  hermine geht wohnung
+? Wer hat an der Uhr gedreht? | Who turned the clock?
+- kilian
+= hermine
+- fanny
+? Um wie viele Minuten? | By how many minutes?
+# 5
+! zaehl rasten
+tipp Die Uhr schlägt ruhig weiter. Das Klicken kommt dazwischen, ein bisschen heller. | The clock keeps ticking calmly. The clicking comes in between, a little brighter.
+nach Sie hat vorgestellt, jeden Abend, elf Jahre lang. Damit er pünktlich zum Essen kommt. Er kommt nie zu spät, hat er immer gesagt. Fünf Minuten zu spät ist er jedes Mal gekommen. | She set it forward, every evening, for eleven years. So that he would be on time for dinner. He was never late, he always said. He was five minutes late every single time.
+
+band Und fünf zurück | And Five Back
+vor Eine Stunde später. Wieder steigt jemand hinauf. Wieder klickt es. Aber jetzt klingt es anders herum. | An hour later. Again somebody climbs up. Again there are clicks. But this time it's the other way round.
+pendel 1
+  fanny da pult
+  fanny eigen
+  kilian kommt werkstatt uhr
+  kilian eigen 0.6
+  kilian macht uhr 1 0.8 x5/0.45
+  kilian zu pult
+  fanny geht laden
+  +0.5 kilian geht laden
+  still 0.8
+  zwettler kommt wohnung mitte
+  zwettler eigen
+? Wer hat diesmal gedreht? | Who turned it this time?
+- fanny
+= kilian
+- hermine
+? Und wohin ist er danach? | And where did he go afterwards?
+- In die Werkstatt | Into the workshop
+- In die Wohnung | Up to the flat
+= Mit der Fanny auf die Straße | Out into the street with Fanny
+? Was zeigt die Uhr jetzt, wenn Frau Hermine sie fünf vorgestellt hat? | What does the clock show now, if Mrs Hermine had set it five forward?
+- Fünf Minuten zu viel | Five minutes fast
+= Die richtige Zeit | The right time
+- Fünf Minuten zu wenig | Five minutes slow
+tipp Fünf vor und dann zählen Sie, wie oft er zurückdreht. | Five forward, and then count how many times he turns it back.
+nach Er hat die Fanny immer um sieben heimgebracht. Fünf Minuten haben ihm gefehlt für den Umweg durch den Park. Also hat er sie sich genommen. Von der Frau Hermine wusste er nichts. Und sie nichts von ihm. | He always walked Fanny home at seven. He was five minutes short for the detour through the park. So he took them. He knew nothing about Mrs Hermine. And she knew nothing about him.
+
+band Wie lange war er weg? | How Long Was He Gone?
+vor Der Hofrat hat sich beschwert, man habe ihn zehn Minuten warten lassen. Zählen Sie. Jeder Schlag eine Sekunde. | The Councillor complained that he had been kept waiting for ten minutes. Count. Every tick is one second.
+pendel 1
+  rat kommt laden pult
+  rat eigen
+  kilian kommt werkstatt pult
+  kilian eigen
+  kilian geht werkstatt
+  still 9
+  kilian kommt werkstatt pult
+  kilian macht pult
+  rat eigen
+? Wie lange hat der Hofrat allein gewartet? | How long did the Councillor wait alone?
+- Ungefähr drei Sekunden | About three seconds
+= Ungefähr zehn Sekunden | About ten seconds
+- Ungefähr dreißig Sekunden | About thirty seconds
+? Wer hat sich beschwert? | Who complained?
+- fanny
+= rat
+- zwettler
+tipp Die Pendeltür zur Werkstatt fällt zu. Ab da zählen Sie, bis sie wieder aufgeht. | The swing door to the workshop closes. Start counting there, until it opens again.
+nach Zehn Sekunden. Er hat sie wirklich für Minuten gehalten. Er war einundachtzig, und keiner hat ihn je irgendwo erwartet. Seither hat ihm der Meister immer einen Sessel hingestellt. | Ten seconds. He really thought they were minutes. He was eighty-one, and nobody ever expected him anywhere. After that the master always put out a chair for him.
+
+band Ein Schlag zu wenig | One Tick Missing
+vor Wenn eine Uhr mitläuft, kann man kein Band heimlich kleben. Einmal stolpert sie. Finden Sie das. | When a clock is running along, you can't splice a tape in secret. Once it stumbles. Find it.
+pendel 1
+  hermine da pult
+  hermine eigen
+  fanny kommt laden pult
+  fanny eigen
+  still 1.6
+  schnitt
+  still 1.4
+  hermine geht wohnung
+  zwettler kommt werkstatt uhr
+  zwettler eigen
+? Wo stolpert die Uhr? | Where does the clock stumble?
+@ schnitt 1300
+? Wer war da im Laden? | Who was in the shop at that moment?
+= Frau Hermine und Fräulein Fanny | Mrs Hermine and Miss Fanny
+- Fräulein Fanny und der Meister | Miss Fanny and the master
+- Nur Frau Hermine | Only Mrs Hermine
+tipp Tippen Sie mit dem Finger mit. Einmal kommt der Schlag, bevor Sie so weit sind, oder danach. | Tap along with your finger. Once the tick comes before you are ready, or after.
+nach Erwischt. Ja, da fehlt etwas. Es war nicht wichtig. Es war nur jemand zu Besuch, der gelacht hat. | You got me. Yes, there is something missing there. It wasn't important. It was only somebody visiting who laughed.
+
+band Der Tag, an dem sie nachging | The Day It Ran Slow
+vor Der dritte November. Zum ersten Mal in elf Jahren geht die Uhr falsch. Der Meister merkt es als Einziger. Und er versteht es sofort. | The third of November. For the first time in eleven years the clock is wrong. The master is the only one to notice. And he understands at once.
+pendel 1
+  kilian kommt werkstatt uhr
+  kilian eigen
+  kilian macht uhr 1 0.8 x5/0.45
+  kilian geht laden
+  still 1.4
+  zwettler kommt werkstatt mitte
+  zwettler eigen
+  still 1.8
+  zwettler tempo 2.2
+  zwettler geht wohnung
+? Wer hat heute nicht an der Uhr gedreht? | Who did not turn the clock today?
+- kilian
+= hermine
+? Um wie viele Minuten geht sie nach? | By how many minutes is it slow?
+# 5
+! zaehl rasten
+? Woran hört man, dass der Meister Angst hat? | How can you hear that the master is afraid?
+- Er seufzt | He sighs
+= Er geht schneller als seine Uhr | He walks faster than his clock
+- Er bleibt vor der Stiege stehen | He stops at the foot of the stairs
+tipp Sonst geht er einen Schritt je Schlag. Und heute? | Usually he takes one step per tick. And today?
+nach Sie ist mit Fieber im Bett gelegen, oben, seit Mittag, und hat nicht rufen wollen. Er hat auf die Uhr geschaut, hat gerechnet und ist gerannt. Er hat es also gewusst. Alle elf Jahre. Von beiden. | She was lying in bed with a fever, upstairs, since noon, and hadn't wanted to call. He looked at the clock, did the sum and ran. So he had known. All eleven years. About both of them.

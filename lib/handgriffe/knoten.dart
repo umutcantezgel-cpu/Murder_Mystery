@@ -14,6 +14,7 @@ import 'bild/untergrund.dart';
 import 'handgriff.dart';
 import 'knoten_spiel.dart';
 import 'rahmen.dart';
+import 'vorleser.dart';
 
 /// Zwei Taue verbinden ([KnotenSpiel]). Erst führt man das dünne Ende um das
 /// dicke Tau herum, dann tippt man jede Kreuzung an, bis sie richtig liegt, und
@@ -101,6 +102,11 @@ class _KnotenState extends AufgabeZustand<Knoten> {
         Haptics.light();
       }
     }
+    // Milo sagt die Zeile, deren Stück das Ende gerade hinter sich hat.
+    for (final (i, g) in KnotenSpiel.gruppen.values.indexed) {
+      final bei = _Weg.kreuzungen[g.last].bei;
+      if (vor < bei && _wie >= bei && i < _spiel.spruch.length) Vorleser.lies(context, _spiel.spruch[i], wer: 'milo');
+    }
     if (_wie >= 0.995) {
       _wie = 1;
       _spiel.gefuehrt = true;
@@ -132,18 +138,18 @@ class _KnotenState extends AufgabeZustand<Knoten> {
       fehler++;
       _probe = 1;
       Haptics.heavy();
-      Klang.instanz.spiele('ruettel', laut: 0.5);
+      Klang.instanz.spiele('tau', laut: 0.7, tonhoehe: 1.3);
       melde(_spiel.fehler[KnotenSpiel.gruppe(f)] ?? l.handgriff_wand_nicht, sekunden: 9);
       return lebe();
     }
     if (_lose < 0.55) {
       Haptics.light();
-      Klang.instanz.spiele('regung_stuhl', laut: 0.6);
+      Klang.instanz.spiele('tau', laut: 0.35, tonhoehe: 1.15);
       return melde(l.handgriff_knoten_warte, sekunden: 5);
     }
     setState(_spiel.zieh);
     Haptics.medium();
-    Klang.instanz.spiele('regung_stuhl', laut: 0.9, tonhoehe: 0.8);
+    Klang.instanz.spiele('tau');
     melde(null);
     merke();
     lebe();

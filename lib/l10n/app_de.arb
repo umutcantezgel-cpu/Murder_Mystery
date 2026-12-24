@@ -9598,5 +9598,109 @@
   "buero_boden_gravel": "Kies",
   "buero_boden_grass": "Gras",
   "buero_boden_gasse": "Kopfstein",
-  "buero_boden_snow": "Schnee"
+  "buero_boden_snow": "Schnee",
+  "ohr_titel": "Ohrenzeuge",
+  "ohr_unter": "Du siehst nichts. Du hörst alles.",
+  "ohr_marke": "Acht Kisten Tonband",
+  "ohr_beginnen": "Band einlegen",
+  "ohr_alle": "Alle Kisten",
+  "ohr_vorwort": "Poldi Navratil, Geräuschemacher aus Wien, hat acht Kisten voller Tonbänder hinterlassen. Auf keinem steht, wer darauf zu hören ist. Setz den Kopfhörer auf, erkenne die Leute am Gang und schreib die Zettel, die er nie geschrieben hat.",
+  "ohr_los": "Abspielen",
+  "ohr_halt": "Anhalten",
+  "ohr_zurueck": "Fünf Sekunden zurück",
+  "ohr_anfang": "Zum Anfang",
+  "ohr_tempo": "Tempo",
+  "ohr_links": "Nur linkes Ohr",
+  "ohr_rechts": "Nur rechtes Ohr",
+  "ohr_beide": "Beide Ohren",
+  "ohr_regal": "Poldis Schuhregal",
+  "ohr_regal_text": "Tippe auf Schuhe: Sie gehen ein paar Schritte. Dann tippe auf die Spur, zu der sie gehören.",
+  "ohr_hand": "{name} in der Hand. Zu welcher Spur?",
+  "@ohr_hand": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ohr_wer": "Wer geht hier?",
+  "ohr_spur": "Spur {nr}",
+  "@ohr_spur": {
+    "placeholders": {
+      "nr": {
+        "type": "int"
+      }
+    }
+  },
+  "ohr_spur_leer": "noch leer",
+  "ohr_pruefen": "Zettel prüfen",
+  "ohr_fehlt": "Auf dem Zettel ist noch etwas frei.",
+  "ohr_falsch": "{n, plural, =1{Eine Angabe stimmt nicht.} other{{n} Angaben stimmen nicht.}}",
+  "@ohr_falsch": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "ohr_welche": "Welche? (ein Stern)",
+  "ohr_rat": "Poldis Rat",
+  "ohr_licht": "Licht an!",
+  "ohr_weiter": "Nächstes Band",
+  "ohr_bei_licht": "Bei Licht anhören",
+  "ohr_kisten": "Zu den Kisten",
+  "ohr_hier": "Hier ist es",
+  "ohr_hier_leer": "Halte das Band an der Stelle an und tippe auf „Hier ist es“.",
+  "ohr_hier_bei": "Markiert bei {zeit}",
+  "@ohr_hier_bei": {
+    "placeholders": {
+      "zeit": {
+        "type": "String"
+      }
+    }
+  },
+  "ohr_ringe": "Ringe zeigen",
+  "ohr_ringe_text": "Ohne Ringe zählt nur dein Gehör. Dafür gibt es ein goldenes Ohr.",
+  "ohr_gold": "Nur gehört, nichts gesehen: ein goldenes Ohr.",
+  "ohr_zu": "Öffnet nach {n} Bändern in „{kiste}“",
+  "@ohr_zu": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "kiste": {
+        "type": "String"
+      }
+    }
+  },
+  "ohr_band": "Band {nr}",
+  "@ohr_band": {
+    "placeholders": {
+      "nr": {
+        "type": "int"
+      }
+    }
+  },
+  "ohr_stand": "{n, plural, =1{Ein Band beschriftet} other{{n} Bänder beschriftet}}",
+  "@ohr_stand": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "ohr_kein_ton": "Der Ton ist aus. Darum steht unter dem Raum, was gerade zu hören wäre.",
+  "ohr_kopfhoerer": "Am besten mit Kopfhörern: Dann hörst du, ob jemand links oder rechts geht.",
+  "ohr_reihe": "Tippe sie der Reihe nach an.",
+  "ohr_weniger": "Eins weniger",
+  "ohr_mehr": "Eins mehr",
+  "ohr_laedt": "Das Band wird eingelegt …",
+  "ohr_klang": "{name, select, absatz{Spitze Absätze} stiefel{Schwere Stiefel} schlappen{Pantoffeln} gummi{Quietschende Gummisohlen} holz{Hohles Holz} schlurf{Schleifende Sohlen} nagel{Genagelte Schuhe} barfuss{Nackte Füße} pfote{Pfoten mit Krallen} sandale{Leichte Sandalen} leder{Knarzendes Leder} sporn{Stiefel mit Schnallen} rad{Ein quietschendes Rad} socke{Socken} stock{Ein Stock} tuer{Eine Tür} other{Ein Geräusch}}",
+  "@ohr_klang": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  }
 }

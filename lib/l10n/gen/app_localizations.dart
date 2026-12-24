@@ -18520,6 +18520,276 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Schnee'**
   String get buero_boden_snow;
+
+  /// No description provided for @ohr_titel.
+  ///
+  /// In de, this message translates to:
+  /// **'Ohrenzeuge'**
+  String get ohr_titel;
+
+  /// No description provided for @ohr_unter.
+  ///
+  /// In de, this message translates to:
+  /// **'Du siehst nichts. Du hörst alles.'**
+  String get ohr_unter;
+
+  /// No description provided for @ohr_marke.
+  ///
+  /// In de, this message translates to:
+  /// **'Acht Kisten Tonband'**
+  String get ohr_marke;
+
+  /// No description provided for @ohr_beginnen.
+  ///
+  /// In de, this message translates to:
+  /// **'Band einlegen'**
+  String get ohr_beginnen;
+
+  /// No description provided for @ohr_alle.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle Kisten'**
+  String get ohr_alle;
+
+  /// No description provided for @ohr_vorwort.
+  ///
+  /// In de, this message translates to:
+  /// **'Poldi Navratil, Geräuschemacher aus Wien, hat acht Kisten voller Tonbänder hinterlassen. Auf keinem steht, wer darauf zu hören ist. Setz den Kopfhörer auf, erkenne die Leute am Gang und schreib die Zettel, die er nie geschrieben hat.'**
+  String get ohr_vorwort;
+
+  /// No description provided for @ohr_los.
+  ///
+  /// In de, this message translates to:
+  /// **'Abspielen'**
+  String get ohr_los;
+
+  /// No description provided for @ohr_halt.
+  ///
+  /// In de, this message translates to:
+  /// **'Anhalten'**
+  String get ohr_halt;
+
+  /// No description provided for @ohr_zurueck.
+  ///
+  /// In de, this message translates to:
+  /// **'Fünf Sekunden zurück'**
+  String get ohr_zurueck;
+
+  /// No description provided for @ohr_anfang.
+  ///
+  /// In de, this message translates to:
+  /// **'Zum Anfang'**
+  String get ohr_anfang;
+
+  /// No description provided for @ohr_tempo.
+  ///
+  /// In de, this message translates to:
+  /// **'Tempo'**
+  String get ohr_tempo;
+
+  /// No description provided for @ohr_links.
+  ///
+  /// In de, this message translates to:
+  /// **'Nur linkes Ohr'**
+  String get ohr_links;
+
+  /// No description provided for @ohr_rechts.
+  ///
+  /// In de, this message translates to:
+  /// **'Nur rechtes Ohr'**
+  String get ohr_rechts;
+
+  /// No description provided for @ohr_beide.
+  ///
+  /// In de, this message translates to:
+  /// **'Beide Ohren'**
+  String get ohr_beide;
+
+  /// No description provided for @ohr_regal.
+  ///
+  /// In de, this message translates to:
+  /// **'Poldis Schuhregal'**
+  String get ohr_regal;
+
+  /// No description provided for @ohr_regal_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Tippe auf Schuhe: Sie gehen ein paar Schritte. Dann tippe auf die Spur, zu der sie gehören.'**
+  String get ohr_regal_text;
+
+  /// No description provided for @ohr_hand.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} in der Hand. Zu welcher Spur?'**
+  String ohr_hand(String name);
+
+  /// No description provided for @ohr_wer.
+  ///
+  /// In de, this message translates to:
+  /// **'Wer geht hier?'**
+  String get ohr_wer;
+
+  /// No description provided for @ohr_spur.
+  ///
+  /// In de, this message translates to:
+  /// **'Spur {nr}'**
+  String ohr_spur(int nr);
+
+  /// No description provided for @ohr_spur_leer.
+  ///
+  /// In de, this message translates to:
+  /// **'noch leer'**
+  String get ohr_spur_leer;
+
+  /// No description provided for @ohr_pruefen.
+  ///
+  /// In de, this message translates to:
+  /// **'Zettel prüfen'**
+  String get ohr_pruefen;
+
+  /// No description provided for @ohr_fehlt.
+  ///
+  /// In de, this message translates to:
+  /// **'Auf dem Zettel ist noch etwas frei.'**
+  String get ohr_fehlt;
+
+  /// No description provided for @ohr_falsch.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =1{Eine Angabe stimmt nicht.} other{{n} Angaben stimmen nicht.}}'**
+  String ohr_falsch(int n);
+
+  /// No description provided for @ohr_welche.
+  ///
+  /// In de, this message translates to:
+  /// **'Welche? (ein Stern)'**
+  String get ohr_welche;
+
+  /// No description provided for @ohr_rat.
+  ///
+  /// In de, this message translates to:
+  /// **'Poldis Rat'**
+  String get ohr_rat;
+
+  /// No description provided for @ohr_licht.
+  ///
+  /// In de, this message translates to:
+  /// **'Licht an!'**
+  String get ohr_licht;
+
+  /// No description provided for @ohr_weiter.
+  ///
+  /// In de, this message translates to:
+  /// **'Nächstes Band'**
+  String get ohr_weiter;
+
+  /// No description provided for @ohr_bei_licht.
+  ///
+  /// In de, this message translates to:
+  /// **'Bei Licht anhören'**
+  String get ohr_bei_licht;
+
+  /// No description provided for @ohr_kisten.
+  ///
+  /// In de, this message translates to:
+  /// **'Zu den Kisten'**
+  String get ohr_kisten;
+
+  /// No description provided for @ohr_hier.
+  ///
+  /// In de, this message translates to:
+  /// **'Hier ist es'**
+  String get ohr_hier;
+
+  /// No description provided for @ohr_hier_leer.
+  ///
+  /// In de, this message translates to:
+  /// **'Halte das Band an der Stelle an und tippe auf „Hier ist es“.'**
+  String get ohr_hier_leer;
+
+  /// No description provided for @ohr_hier_bei.
+  ///
+  /// In de, this message translates to:
+  /// **'Markiert bei {zeit}'**
+  String ohr_hier_bei(String zeit);
+
+  /// No description provided for @ohr_ringe.
+  ///
+  /// In de, this message translates to:
+  /// **'Ringe zeigen'**
+  String get ohr_ringe;
+
+  /// No description provided for @ohr_ringe_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Ohne Ringe zählt nur dein Gehör. Dafür gibt es ein goldenes Ohr.'**
+  String get ohr_ringe_text;
+
+  /// No description provided for @ohr_gold.
+  ///
+  /// In de, this message translates to:
+  /// **'Nur gehört, nichts gesehen: ein goldenes Ohr.'**
+  String get ohr_gold;
+
+  /// No description provided for @ohr_zu.
+  ///
+  /// In de, this message translates to:
+  /// **'Öffnet nach {n} Bändern in „{kiste}“'**
+  String ohr_zu(int n, String kiste);
+
+  /// No description provided for @ohr_band.
+  ///
+  /// In de, this message translates to:
+  /// **'Band {nr}'**
+  String ohr_band(int nr);
+
+  /// No description provided for @ohr_stand.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =1{Ein Band beschriftet} other{{n} Bänder beschriftet}}'**
+  String ohr_stand(int n);
+
+  /// No description provided for @ohr_kein_ton.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Ton ist aus. Darum steht unter dem Raum, was gerade zu hören wäre.'**
+  String get ohr_kein_ton;
+
+  /// No description provided for @ohr_kopfhoerer.
+  ///
+  /// In de, this message translates to:
+  /// **'Am besten mit Kopfhörern: Dann hörst du, ob jemand links oder rechts geht.'**
+  String get ohr_kopfhoerer;
+
+  /// No description provided for @ohr_reihe.
+  ///
+  /// In de, this message translates to:
+  /// **'Tippe sie der Reihe nach an.'**
+  String get ohr_reihe;
+
+  /// No description provided for @ohr_weniger.
+  ///
+  /// In de, this message translates to:
+  /// **'Eins weniger'**
+  String get ohr_weniger;
+
+  /// No description provided for @ohr_mehr.
+  ///
+  /// In de, this message translates to:
+  /// **'Eins mehr'**
+  String get ohr_mehr;
+
+  /// No description provided for @ohr_laedt.
+  ///
+  /// In de, this message translates to:
+  /// **'Das Band wird eingelegt …'**
+  String get ohr_laedt;
+
+  /// No description provided for @ohr_klang.
+  ///
+  /// In de, this message translates to:
+  /// **'{name, select, absatz{Spitze Absätze} stiefel{Schwere Stiefel} schlappen{Pantoffeln} gummi{Quietschende Gummisohlen} holz{Hohles Holz} schlurf{Schleifende Sohlen} nagel{Genagelte Schuhe} barfuss{Nackte Füße} pfote{Pfoten mit Krallen} sandale{Leichte Sandalen} leder{Knarzendes Leder} sporn{Stiefel mit Schnallen} rad{Ein quietschendes Rad} socke{Socken} stock{Ein Stock} tuer{Eine Tür} other{Ein Geräusch}}'**
+  String ohr_klang(String name);
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {
