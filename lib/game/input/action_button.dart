@@ -20,6 +20,17 @@ class ActionButton extends StatefulWidget {
   State<ActionButton> createState() => _ActionButtonState();
 }
 
+/// Teilt eine lange Aufschrift am Leerzeichen, das der Mitte am nächsten liegt: Der Knopf ist rund und schmal.
+String zweizeilig(String text) {
+  if (text.length <= 10) return text;
+  final mitte = text.length / 2;
+  var bei = -1;
+  for (var i = 0; i < text.length; i++) {
+    if (text[i] == ' ' && (bei < 0 || (i - mitte).abs() < (bei - mitte).abs())) bei = i;
+  }
+  return bei < 0 ? text : '${text.substring(0, bei)}\n${text.substring(bei + 1)}';
+}
+
 class _ActionButtonState extends State<ActionButton> {
   bool _pressed = false;
 
@@ -61,18 +72,22 @@ class _ActionButtonState extends State<ActionButton> {
                   child: Center(
                     child: Padding(
                       padding: const EdgeInsets.only(top: 34),
-                      child: Text(
-                        target?.label ?? '',
-                        textAlign: TextAlign.center,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontSize: (target?.label.length ?? 0) > 9 ? 10 : 11.5,
-                          height: 1.05,
-                          fontWeight: FontWeight.w700,
-                          letterSpacing: 0.2,
-                          color: enabled ? const Color(0xFFF3E9DC) : const Color(0x66F3E9DC),
-                          shadows: const [Shadow(color: Color(0xAA000000), blurRadius: 2)],
+                      child: SizedBox(
+                        width: widget.size * 0.7,
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Text(
+                            zweizeilig(target?.label ?? ''),
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                              fontSize: (target?.label.length ?? 0) > 9 ? 10 : 11.5,
+                              height: 1.05,
+                              fontWeight: FontWeight.w700,
+                              letterSpacing: 0.2,
+                              color: enabled ? const Color(0xFFF3E9DC) : const Color(0x66F3E9DC),
+                              shadows: const [Shadow(color: Color(0xAA000000), blurRadius: 2)],
+                            ),
+                          ),
                         ),
                       ),
                     ),

@@ -2026,7 +2026,9 @@ class MordakteGame extends Game with KeyboardEvents {
     mitte = Offset.lerp(mitte, ich.center, folgen)!;
     // Der Detektiv bleibt immer im freien Bildteil.
     final zf = zoom * user;
-    final halbB = frei.width / (2 * zf), halbH = frei.height / (2 * zf);
+    // Im Nachteinsatz mit Abstand zum Rand: Wer von der Wache wegläuft, muss sehen, wohin.
+    final innen = beobachtet != null && beobachtet.every((f) => f is Waechter) ? 0.7 : 1.0;
+    final halbB = innen * frei.width / (2 * zf), halbH = innen * frei.height / (2 * zf);
     final minX = ich.right - halbB, maxX = ich.left + halbB;
     final minY = ich.bottom - halbH, maxY = ich.top + halbH;
     mitte = Offset(
@@ -3932,10 +3934,16 @@ class MordakteGame extends Game with KeyboardEvents {
       for (final h in {for (final d in scene.drawables) ?d.haus})
         if (wichtig.any((p) => h.verdeckt(p.dx, p.dy))) h,
     };
+    // Ein Haus besteht aus Scheiben und senkt sich im Ganzen. Zählte jede Scheibe für sich, stünde
+    // am Bildrand die eine Hälfte noch da, während die andere schon weg ist.
+    final haeuser = {
+      for (final d in scene.drawables)
+        if (d.haus case final h? when d.bounds.overlaps(cull)) h,
+    };
     for (final d in scene.drawables) {
       // Außerhalb des Bildes gleich fertig: Bliebe eine Wand auf halbem Weg stehen, würde das
       // Bildstück, in das sie ragt, nie wieder neu gemalt ([_standVon]).
-      final zuSehen = d.bounds.overlaps(cull);
+      final zuSehen = d.haus != null ? haeuser.contains(d.haus) : d.bounds.overlaps(cull);
       if (d.lowPicture != null) {
         final want = (d.haus != null ? frei.contains(d.haus) : room != null && d.backRooms.contains(room)) ? 1.0 : 0.0;
         d.cut += (want - d.cut) * cutK;
@@ -3952,6 +3960,16 @@ class MordakteGame extends Game with KeyboardEvents {
       d.alpha += (targetAlpha - d.alpha) * fade;
       if ((d.alpha - targetAlpha).abs() < 0.01) d.alpha = targetAlpha;
     }
+  }
+
+  /// Wie weit jede Scheibe der Häuser gesenkt ist, je Haus alle Werte.
+  @visibleForTesting
+  Iterable<Set<double>> get haeuserGesenkt {
+    final je = <Object, Set<double>>{};
+    for (final d in _scene?.drawables ?? const <StaticDrawable>[]) {
+      if (d.haus case final h?) (je[h] ??= {}).add(d.cut);
+    }
+    return je.values;
   }
 
   /// Alles, was sich zwischen den stehenden Objekten bewegt, mit Tiefe und Feld.

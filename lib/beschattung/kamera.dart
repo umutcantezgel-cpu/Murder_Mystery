@@ -455,7 +455,7 @@ class Abzug extends StatelessWidget {
             children: [
               AspectRatio(
                 aspectRatio: 4 / 3,
-                child: aufnahme.bild == null ? const ColoredBox(color: Color(0xFF22262A)) : RawImage(image: aufnahme.bild, fit: BoxFit.cover, filterQuality: FilterQuality.medium),
+                child: aufnahme.bild == null ? const ColoredBox(color: Color(0xFF22262A)) : RawImage(image: aufnahme.bild, fit: BoxFit.cover, filterQuality: FilterQuality.medium, isAntiAlias: true),
               ),
               if (unten case final u?)
                 Padding(

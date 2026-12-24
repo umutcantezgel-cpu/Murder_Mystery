@@ -170,6 +170,14 @@ class StrassenSpielState extends State<StrassenSpiel> with WidgetsBindingObserve
     return KeyEventResult.handled;
   }
 
+  /// So viel nehmen am PC die Worte der Leute und der erste Hinweis unten weg: Die Person, der man
+  /// folgen soll, darf nicht dahinter verschwinden.
+  double _untenBelegt(BuildContext context) {
+    if (!Weltkopf.amPc(context)) return 16;
+    final hinweis = _frei && karte.abschnitt.art == AbschnittArt.folgen && (context.read<MetaStore?>()?.hinweisOffen(ErsteSchritte.folgen) ?? false);
+    return hinweis ? 130 : 64;
+  }
+
   // --- Aufbau --------------------------------------------------------------------
 
   @override
@@ -203,7 +211,7 @@ class StrassenSpielState extends State<StrassenSpiel> with WidgetsBindingObserve
                         steuerung: _frei && !karte.sucher,
                         verdeckt: !_frei,
                         sichtRand: quer
-                            ? SzenenRand(oben: rand.top + Weltkopf.hoehe(context), unten: rand.bottom + 16, links: rand.left + 24, rechts: rand.right + (Weltkopf.amPc(context) ? 24 : 120))
+                            ? SzenenRand(oben: rand.top + Weltkopf.hoehe(context), unten: rand.bottom + _untenBelegt(context), links: rand.left + 24, rechts: rand.right + (Weltkopf.amPc(context) ? 24 : 120))
                             : SzenenRand(oben: rand.top + 72, unten: rand.bottom + 200),
                         umgebung: SzenenUmgebung(mitte: Color.lerp(f.nachtOben, f.schein, 0.1)!, rand: f.grund),
                         ersteSchritte: true,
