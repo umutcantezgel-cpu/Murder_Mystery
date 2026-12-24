@@ -42,7 +42,10 @@
  "personen": {
   "singer": "in_zelle_neun",
   "odile": "hinter_dem_pult",
-  "countess": "am_runden_tisch",
+  "countess": [
+   28.5,
+   13.5
+  ],
   "aljoscha": "am_zeitungsstand",
   "watchmaker": "am_fenstertisch",
   "waiter": [

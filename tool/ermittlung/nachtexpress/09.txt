@@ -15,7 +15,7 @@ Auf der einen Seite der Straße steht das Gefängnis. Auf der anderen ist ein Ca
 Du hast zwei Menschen etwas versprochen. Der eine wartet seit Montag. Die andere weiß nicht, dass sie wartet. Hatschi.
 = You have made two promises. One of the two people has been waiting since Monday. The other doesn't know that she is waiting. Atishoo.
 
-@personen singer=in_zelle_neun odile=hinter_dem_pult countess=am_runden_tisch aljoscha=am_zeitungsstand watchmaker=am_fenstertisch waiter=23.5/13.5 conductor=10.5/17.5 student=vor_dem_cafe doctor=cafemitte wren=7.5/3.5 secretary=am_archivschreibtisch
+@personen singer=in_zelle_neun odile=hinter_dem_pult countess=28.5/13.5 aljoscha=am_zeitungsstand watchmaker=am_fenstertisch waiter=23.5/13.5 conductor=10.5/17.5 student=vor_dem_cafe doctor=cafemitte wren=7.5/3.5 secretary=am_archivschreibtisch
 
 // ---------------------------------------------------------------- Ziele
 
