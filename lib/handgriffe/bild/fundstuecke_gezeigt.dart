@@ -388,6 +388,33 @@ final Map<String, Fundstueck> _gezeigt = {
     s.c.restore();
     s.kreis(const Offset(8.35, 0), 0.24, const Color(0xFF2A2C36));
   }, deckt: true),
+  // Eine Stablampe, um deren Griff jemand beschriftetes Klebeband gewickelt hat. Der Schalter steht vorn, auf AN.
+  'klebebandlampe': Fundstueck(24, 8, (s) {
+    final f = s.wahl(const Color(0xFF3C4A54));
+    s.metall(eckPfad(const Offset(-3.2, 0), 16.8, 5, 0.9), f, h: 1);
+    for (var i = 0; i < 5; i++) {
+      s.strich(Offset(-10.9 + i * 0.6, -2.2), Offset(-10.9 + i * 0.6, 2.2), const Color(0x77000000), 0.2);
+    }
+    s.metall(Path()..moveTo(4.8, -2.6)..lineTo(8.8, -3.8)..lineTo(10.6, -3.8)..lineTo(10.6, 3.8)..lineTo(8.8, 3.8)..lineTo(4.8, 2.6)..close(), f, h: 1);
+    s.koerper(eckPfad(const Offset(10.9, 0), 0.8, 7.2, 0.3), const Color(0xFFB9C4C8), h: 0.2, glanz: 0.5);
+    // Zwei Lagen Kreppband, die obere etwas schief, das Ende leicht abgelöst.
+    s.koerper(eckPfad(const Offset(-3.8, 0), 7.6, 5.3, 0.15), const Color(0xFFD9C48E), h: 0.15, kante: 0.12);
+    s.koerper(vieleck(const [Offset(-7.4, -2.5), Offset(0, -2.75), Offset(0.35, -1.6), Offset(-0.05, -0.4), Offset(0.3, 0.8), Offset(0, 2.45), Offset(-7.4, 2.7)]), const Color(0xFFEAD9A8), h: 0.2, kante: 0.1);
+    for (var i = 0; i < 7; i++) {
+      s.strich(Offset(-7.2 + i * 1.04, -2.4), Offset(-7.24 + i * 1.04, 2.4), const Color(0x18604010), 0.14);
+    }
+    // Mit dem Filzstift beschriftet, wie überall nur als Schriftzug angedeutet.
+    s.linie(
+      Path()
+        ..moveTo(-6.7, 0.1)..quadraticBezierTo(-6.3, -1.7, -6, -0.2)..quadraticBezierTo(-5.7, 0.9, -5.3, -0.5)..quadraticBezierTo(-4.9, -1.4, -4.6, -0.2)..quadraticBezierTo(-4.3, 0.6, -3.7, -0.4)
+        ..moveTo(-3, -0.9)..lineTo(-2.7, 0)..lineTo(-2.2, -1)..moveTo(-1.5, -0.5)..quadraticBezierTo(-0.9, -1, -0.9, -0.2)
+        ..moveTo(-6.3, 1.5)..quadraticBezierTo(-4.6, 1.1, -2.8, 1.5),
+      const Color(0xFF20242E),
+      0.28,
+    );
+    s.koerper(eckPfad(const Offset(2.6, 0), 3.4, 1.9, 0.9), const Color(0xFF14181C), h: 0);
+    s.koerper(eckPfad(const Offset(3.3, 0), 1.6, 1.5, 0.6), const Color(0xFFC2323A), h: 0.35, glanz: 0.5);
+  }),
   // Eine alte Mehrfachsteckdose, ein Platz ist schwarz geworden.
   'mehrfachsteckdose': Fundstueck(24, 9, (s) {
     final f = s.wahl(const Color(0xFFE6DFCC));

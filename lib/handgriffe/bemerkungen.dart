@@ -30,6 +30,7 @@ const _saetze = <String, List<(String, String)>>{
   'draht': [('Ein Stück Draht. Verbogen, sonst nichts.', 'A piece of wire. Bent, nothing more.')],
   'einmachglas': [('Ein Einmachglas. Fest zu.', 'A preserving jar. Shut tight.'), ('Eingemacht und zugedreht. Das bleibt so.', 'Bottled and sealed. It stays that way.')],
   'handyfoto': [('Ein Foto auf einem Handy. Der Akku ist fast leer.', 'A photo on a phone. The battery is almost empty.')],
+  'klebebandlampe': [('Eine Stablampe mit Klebeband. Da hat jemand Angst um sein Werkzeug.', 'A torch wrapped in tape. Someone worries about their tools.')],
   'mehrfachsteckdose': [('Eine Mehrfachsteckdose. Lieber nicht anfassen.', 'A power strip. Better not to touch it.')],
   'namensliste': [('Eine Liste mit Namen. Deiner fehlt.', 'A list of names. Yours is missing.')],
   'puderdose': [('Eine Puderdose. Hatschi.', 'A powder compact. Achoo.')],

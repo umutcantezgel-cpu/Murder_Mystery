@@ -10,7 +10,7 @@
         "streu": ["kiesel"],
         "menge": 8,
         "funde": [
-          {"id": "lampe", "was": "lampe", "x": 60, "y": 58, "gross": 2, "dreh": -24, "name": "Eine Stablampe", "text": "Auf dem Klebeband steht „HODŽIĆ VT · 3“."}
+          {"id": "lampe", "was": "klebebandlampe", "x": 60, "y": 58, "gross": 1.1, "dreh": -24, "name": "Eine Stablampe", "text": "Auf dem Klebeband steht „HODŽIĆ VT · 3“."}
         ],
         "dinge": [
           {"was": "zeitung", "lose": true, "ueber": "lampe", "dreh": 12},
