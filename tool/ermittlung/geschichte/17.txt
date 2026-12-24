@@ -103,7 +103,7 @@ Er sieht auf seine Schuhe. Dann sieht er auf deinen Briefkasten. Er ist noch zu.
 # Post von der Tannenhöhe
 = Post from Fir Hill
 Walter hat am Freitag um sechs die untere Hälfte von einem Brief in Kasten dreizehn geworfen. Eine obere Hälfte hast du nie bekommen.
-= On Friday at six Walter put the lower half of a letter into box thirteen. You have never been given an upper half.
+= On Friday at six Walter put the lower half of a letter into box thirteen. You have never been given an top half.
 - Was: ein Brief, untere Hälfte
 = What: a letter, lower half
 - Wem: der Nachfolge auf Parzelle dreizehn
@@ -572,7 +572,7 @@ Mit dem Lineal abgerissen, wie immer bei ihm.
 = “Whoever finds this tin should do better. S. H.”
 @fakt f_oben17 schrift
 # Die obere Hälfte
-= The upper half
+= The top half
 Runde Schrift, grüne Tinte. Unten ist das Blatt gerade abgeschnitten. An einer Stelle hopst der Schnitt.
 = Round handwriting, green ink. The sheet has been cut off straight at the bottom. In one place the cut gives a little hop.
 - „An die Nachfolge auf Parzelle dreizehn.“
@@ -1922,7 +1922,7 @@ Albert wacht auf, bevor ihn jemand weckt, und geht frühstücken.
 Rüdiger findet ein Loch und bittet darum, dass eine Zeile verschwindet.
 = Rüdiger finds a hole and asks for one line to disappear.
 Halm liest die obere Hälfte vor, und Hilde erklärt den Namen.
-= Halm reads out the upper half, and Hilde explains the name.
+= Halm reads out the top half, and Hilde explains the name.
 Neun Jahre lang bezahlt jemand mit nassen Händen die Pacht.
 = For nine years somebody with wet hands pays the rent.
 Halm vergräbt eine Dose und ruft Nummer eins an.

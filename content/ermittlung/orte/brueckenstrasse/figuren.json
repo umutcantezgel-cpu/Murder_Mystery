@@ -1,0 +1,143 @@
+{
+ "settingId": "brueckenstrasse",
+ "detektiv": {
+  "id": "detective",
+  "title": "Der Detektiv / Die Detektivin",
+  "selectableGenders": [
+   "m",
+   "w"
+  ],
+  "colorCode": "#B8A48A",
+  "farbname": "Sandbeige",
+  "startRoom": "bruecken_strasse",
+  "ermittlungsOrt": "strassenmitte_bruecke",
+  "coordinates": {
+   "x": 17.5,
+   "y": 10.5
+  },
+  "visualSpecs": {
+   "silhouette": "Mittelgroß, aufmerksame Haltung, Kopf leicht schief beim Zuhören",
+   "baseOutfit": "Heller sandbeiger Trenchcoat über Alltagskleidung, schwarze Jeans, dunkle Turnschuhe",
+   "accessories": [
+    "Markante Brille",
+    "Braun karierter Detektivhut",
+    "Unangezündete Pfeife, aus der Seifenblasen steigen"
+   ],
+   "interactiveTool": "Handy in der Hand mit Taschenlampen-Lichtkegel",
+   "idleAnimation": "Bläst mit der Pfeife ein paar Seifenblasen und tippt aufs Handy"
+  },
+  "tatnacht": "",
+  "auftrag": "",
+  "nieVerdaechtig": true,
+  "look": {
+   "haut": "#d9a983",
+   "haar": "#4a3222",
+   "kopf": "detektivhut",
+   "statur": "normal",
+   "schnitt": "suit"
+  }
+ },
+ "figuren": [
+  {
+   "id": "walter",
+   "name": "Walter",
+   "vollerName": "Walter Linde",
+   "aussprache": "WAL-ter",
+   "age": 74,
+   "geschlecht": "m",
+   "colorCode": "#3E7352",
+   "farbname": "Heckengrün",
+   "look": {
+    "haut": "#eac3a6",
+    "haar": "#9d9a94",
+    "kopf": "beret",
+    "statur": "normal",
+    "schnitt": "suit"
+   },
+   "roleTitle": "Stellt zu",
+   "isPotentialKiller": false,
+   "ermittlungsOrt": "vor_der_werkstatt"
+  },
+  {
+   "id": "milo",
+   "name": "Milo",
+   "vollerName": "Milo Brenner",
+   "age": 12,
+   "geschlecht": "m",
+   "roleTitle": "Hat Wochenende",
+   "isPotentialKiller": false,
+   "colorCode": "#C8782E",
+   "farbname": "Kürbisorange",
+   "ermittlungsOrt": "am_kleinen_bach",
+   "look": {
+    "haut": "#efc9a6",
+    "haar": "#5b3a22",
+    "kopf": "none",
+    "statur": "small",
+    "schnitt": "suit"
+   },
+   "visualSpecs": {
+    "outfit": "Kapuzenpulli",
+    "distinguishingFeature": "bartlos"
+   }
+  },
+  {
+   "id": "fatma",
+   "name": "Fatma",
+   "aussprache": "Fatma",
+   "age": 26,
+   "geschlecht": "w",
+   "colorCode": "#6B1D2F",
+   "farbname": "Beerenrot",
+   "look": {
+    "haut": "#e6be9e",
+    "haar": "#2b1d14",
+    "kopf": "kopftuch",
+    "statur": "slim",
+    "schnitt": "dress",
+    "kopftuchFarbe": "#9A8C98"
+   },
+   "roleTitle": "Trocknet, was nass geworden ist",
+   "isPotentialKiller": false,
+   "ermittlungsOrt": "an_den_trocknern"
+  },
+  {
+   "id": "marlies",
+   "name": "Marlies",
+   "vollerName": "Marlies Engel",
+   "age": 91,
+   "geschlecht": "w",
+   "roleTitle": "Packt seit Januar",
+   "isPotentialKiller": false,
+   "colorCode": "#8EC3DC",
+   "farbname": "Himmelblau",
+   "ermittlungsOrt": "am_kuchenfenster",
+   "look": {
+    "haut": "#f2d2bd",
+    "haar": "#e9e4dc",
+    "kopf": "bun",
+    "statur": "small",
+    "schnitt": "dress"
+   }
+  },
+  {
+   "id": "enzo",
+   "name": "Enzo",
+   "vollerName": "Enzo Rinaldi",
+   "age": 89,
+   "geschlecht": "m",
+   "roleTitle": "Liest Fahrpläne",
+   "isPotentialKiller": false,
+   "colorCode": "#2F6DA3",
+   "farbname": "Arbeitsblau",
+   "ermittlungsOrt": "am_runden_tisch",
+   "look": {
+    "haut": "#cf9a6c",
+    "haar": "#ece8e1",
+    "kopf": "none",
+    "statur": "slim",
+    "schnitt": "suit"
+   }
+  }
+ ]
+}

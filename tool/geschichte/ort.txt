@@ -4085,6 +4085,810 @@ hinter der letzten Reihe
 an der Glastür zur Terrasse
 = at the glass door to the terrace
 
+@ort hafen
+Begrüßungsstation
+= Greeting station
+Mikrofon am Fenster
+= Microphone at the window
+Regal mit Hymnen
+= Shelf of anthems
+Fahnenschrank
+= Flag cupboard
+Jedes Schiff, das hier vorbeikommt, wird begrüßt, mit seinem Namen und seiner Hymne. Es antwortet nie. Man macht es trotzdem.
+= Every ship that passes here is greeted by name and with its anthem. It never answers. They do it anyway.
+Lotsenstube
+= Pilots’ room
+drei Kojen
+= three bunks
+Karten vom Fluss
+= Charts of the river
+Teekanne
+= Teapot
+Drei Kojen, eine Kanne und ein Fluss aus Papier, der über den ganzen Tisch reicht. Hier schläft man in Schuhen.
+= Three bunks, one teapot and a paper river that covers the whole table. People sleep in their shoes here.
+Speicherboden
+= Warehouse loft
+Teppiche bis unters Dach
+= Carpets up to the rafters
+Teekisten
+= Tea chests
+Winde im Giebel
+= Winch in the gable
+Teppiche, Tee und Pfeffer. Die Balken riechen nach Ländern, in denen keiner von ihnen je war.
+= Carpets, tea and pepper. The beams smell of countries none of them has ever been to.
+Zollstube
+= Customs office
+Stempel
+= Rubber stamps
+Regal mit Beschlagnahmtem
+= Shelf of confiscated goods
+Neun Stempel, ein Schalter und ein Regal voller Dinge, die niemand abgeholt hat. Ganz oben sitzt ein ausgestopfter Papagei.
+= Nine stamps, one counter and a shelf full of things nobody has collected. At the very top sits a stuffed parrot.
+Wartehalle
+= Waiting hall
+Anzeigetafel
+= Departure board
+Bänke
+= Benches
+Hohe Fenster, grüne Bänke und eine Tafel, die beim Umblättern klappert. Hier ist man entweder zu früh oder zu spät.
+= Tall windows, green benches and a board that clatters when it turns. In here you are either too early or too late.
+Fischbude
+= Fish stall
+Bratpfanne
+= Frying pan
+Offen ab vier Uhr früh, weil dann die hungrigsten Leute kommen. Über der Theke steht: „Fragen Sie nicht. Es ist Hering.“
+= Open from four in the morning, because that is when the hungriest people come. Above the counter it says: “Don’t ask. It’s herring.”
+Barkassenbüro
+= Launch office
+Gummistiefel
+= Rubber boots
+Am Schlüsselbrett hängen elf Schlüssel an zwölf Haken. An der Tür steht „Kontor“. Das steht hier an jeder zweiten Tür.
+= Eleven keys hang on twelve hooks. The door says “Bureau”. Around here every other door says that.
+Bootswerkstatt
+= Boat workshop
+Schiffsschraube
+= Ship’s propeller
+Farbtöpfe
+= Paint tins
+halbes Ruderboot
+= half a rowing boat
+Ein halbes Ruderboot, eine ganze Schiffsschraube und vierzehn Töpfe mit Resten von Blau.
+= Half a rowing boat, a whole ship’s propeller and fourteen tins with a little blue left in each.
+Kai
+= Quay
+Poller
+= Bollards
+Möwen
+= Seagulls
+Nasses Pflaster, dicke Poller und Möwen, die alles gesehen haben und nichts sagen, solange man etwas isst.
+= Wet cobbles, fat bollards and seagulls that have seen everything and will say nothing as long as somebody is eating.
+Ponton
+= Pontoon
+Anlegestellen
+= Berths
+Rettungsringe
+= Lifebuoys
+Pegeluhr
+= Tide clock
+Der Boden hebt und senkt sich, zweimal am Tag um fast vier Meter. Man merkt es nur daran, dass die Brücke steiler wird.
+= The floor rises and falls, twice a day, by almost four metres. You only notice because the bridge gets steeper.
+Barkasse Frieda
+= The launch Frieda
+Steuerstand
+= Helm
+Bänke für vierzig
+= Seats for forty
+Schiffsglocke
+= Ship’s bell
+Vierzig Plätze, eine Glocke und ein Steuerrad mit einem Wollknoten an der obersten Speiche. Wo er oben steht, fährt sie geradeaus.
+= Forty seats, one bell and a wheel with a knot of wool on its top spoke. When the knot is at the top, she is going straight.
+Treppe zur Begrüßungsstation
+= Stairs to the greeting station
+schmale Tür mit Glasscheibe
+= narrow door with a glass pane
+Tür zur Lotsenstube
+= Door to the pilots’ room
+Tür mit einem Anker
+= door with an anchor
+Hintertür der Fischbude
+= Back door of the fish stall
+Stiege zum Speicher
+= Steps to the warehouse
+Klapptür
+= trapdoor
+Gittertür zum Zoll
+= Barred door to customs
+Tür mit der Aufschrift Zoll
+= Door marked Customs
+graue Tür
+= grey door
+Durchgang zur Fischbude
+= Way through to the fish stall
+offener Durchgang
+= open passage
+Hallentür zum Kai
+= Hall door to the quay
+hohe Flügeltür
+= tall double door
+Tür zum Kai
+= Door to the quay
+halbe Tür
+= half door
+Bürotür mit der Aufschrift Kontor
+= Office door marked Bureau
+grüne Tür
+= green door
+Werkstatttor
+= Workshop gate
+breites Schiebetor
+= wide sliding gate
+Brücke zum Ponton
+= Bridge to the pontoon
+bewegliche Brücke
+= movable bridge
+Laufplanke zur Frieda
+= Gangplank to the Frieda
+Laufplanke mit Geländer
+= gangplank with a handrail
+Drehstuhl am Fenster
+= Swivel chair at the window
+Regal mit Konzertplatten und Hymnen
+= Shelf of concert records and anthems
+Grammophon mit Trichter
+= Gramophone with a horn
+Schrank mit hundertfünfzig Fahnen
+= Cupboard with a hundred and fifty flags
+Schreibtisch mit dem Schiffsbuch
+= Desk with the ships’ book
+Sessel mit Kapitänsmütze
+= Armchair with a captain’s cap
+Scheinwerfer für Lichtsignale
+= Lamp for light signals
+Koje oben links
+= Top left bunk
+Koje in der Mitte
+= Middle bunk
+Koje am Fenster
+= Bunk by the window
+Kartentisch mit dem Fluss
+= Chart table with the river
+Ständer mit Kartenröhren
+= Stand with chart tubes
+Kleiner Eisenofen
+= Small iron stove
+Kleiderstange mit Ölzeug
+= Rail of oilskins
+Tisch mit dem Funkgerät
+= Table with the radio set
+Petroleumlampe
+= Paraffin lamp
+Gerollter Teppich aus Buchara
+= Rolled-up carpet from Bukhara
+Gerollter Teppich mit Vögeln
+= Rolled-up carpet with birds
+Gerollter Teppich mit Etikett
+= Rolled-up carpet with a label
+Teppichstapel, sehr alt
+= Stack of carpets, very old
+Teekiste aus Assam
+= Tea chest from Assam
+Teekiste ohne Deckel
+= Tea chest without a lid
+Teekiste mit rotem Siegel
+= Tea chest with a red seal
+Säcke mit Pfeffer
+= Sacks of pepper
+Säcke mit Kakao
+= Sacks of cocoa
+Seilwinde mit Kabeltrommel
+= Winch with a cable drum
+Große Klappe im Giebel
+= Big hatch in the gable
+Langer Tisch für Teppiche
+= Long table for carpets
+Speicherlampe
+= Warehouse lamp
+Schalter mit neun Stempeln
+= Counter with nine stamps
+Schalter mit Formularen
+= Counter with forms
+Regal mit Vergessenem
+= Shelf of forgotten things
+Alter Geldschrank
+= Old safe
+Stuhl für Wartende
+= Chair for people waiting
+Zolllampe
+= Customs lamp
+Schaukasten mit der Anzeigetafel
+= Display case with the departure board
+Schließfächer eins bis zwanzig
+= Lockers one to twenty
+Schließfächer einundzwanzig bis vierzig
+= Lockers twenty-one to forty
+Schalter für Hafenrundfahrten
+= Counter for harbour tours
+Hallenuhr
+= Hall clock
+Grüne Wartebank
+= Green bench
+Grüne Wartebank am Fenster
+= Green bench by the window
+Palme, etwas müde
+= Palm tree, a little tired
+Schrankkoffer, seit gestern hier
+= Wardrobe trunk, here since yesterday
+Hallenlampe
+= Hall lamp
+Theke mit Brötchen
+= Counter with rolls
+Theke mit Heringen
+= Counter with herrings
+Theke mit der Kasse
+= Counter with the till
+Herd mit der großen Pfanne
+= Stove with the big frying pan
+Kühlschrank mit vielen Zetteln
+= Fridge covered in notes
+Stehtisch am Fenster
+= High table at the window
+Lampe über der Theke
+= Lamp above the counter
+Schlüsselbrett mit zwölf Haken
+= Key board with twelve hooks
+Schreibtisch mit dem Fahrtenbuch
+= Desk with the logbook
+Regal mit Gummistiefeln
+= Shelf of rubber boots
+Tisch mit dem kleinen Funkgerät
+= Table with the small radio set
+Seekiste mit Namen
+= Sea chest with names on it
+Bürolampe
+= Office lamp
+Halbes Ruderboot unter einer Plane
+= Half a rowing boat under a tarpaulin
+Das andere Ende vom Ruderboot
+= The other end of the rowing boat
+Schiffsschraube auf einem Bock
+= Ship’s propeller on a stand
+Werkbank mit Schraubstock
+= Workbench with a vice
+Werkbank mit Pinseln
+= Workbench with brushes
+Regal mit vierzehn Töpfen Blau
+= Shelf with fourteen tins of blue
+Kabeltrommel mit Tau
+= Cable drum with rope
+Werkstattlampe
+= Workshop lamp
+Eisenpoller
+= Iron bollard
+Poller mit Tau
+= Bollard with a rope
+Poller mit Möwe
+= Bollard with a seagull
+Poller mit abgewetzter Kante
+= Bollard with a worn edge
+Kailaterne
+= Quay lamp
+Bank mit Blick aufs Wasser
+= Bench with a view of the water
+Wegweiser nach überall
+= Signpost to everywhere
+Stapel Fischkisten
+= Stack of fish crates
+Säcke mit Streusalz
+= Sacks of road salt
+Ständer mit Postkarten
+= Rack of postcards
+Lieferwagen vom Fischmarkt
+= Van from the fish market
+Pontonlaterne
+= Pontoon lamp
+Rettungsring mit langer Leine
+= Lifebuoy on a long line
+Poller mit losem Tau
+= Bollard with a loose rope
+Hafenpoller der Frieda
+= The Frieda’s bollard
+Bank für Frühaufsteher
+= Bench for early risers
+Seekiste mit Schwimmwesten
+= Sea chest of life jackets
+Korb mit Netzen
+= Basket of nets
+Steuerstand mit dem Rad
+= Helm with the wheel
+Klappe zur Maschine
+= Hatch to the engine
+Bank für zehn
+= Bench for ten
+Klapptisch mit dem Frühstück
+= Folding table with the breakfast
+Kleiner Herd mit Kanne
+= Small stove with a pot
+Positionslampe, grün
+= Navigation light, green
+Positionslampe, rot
+= Navigation light, red
+am Pult mit dem Mikrofon
+= at the desk with the microphone
+am Regal mit den Hymnen
+= at the shelf of anthems
+am Fahnenschrank
+= at the flag cupboard
+am Schiffsbuch
+= at the ships’ book
+am Scheinwerfer
+= at the signal lamp
+mitten in der Begrüßungsstation
+= in the middle of the greeting station
+am Kartentisch
+= at the chart table
+an den Kojen
+= at the bunks
+am Funkgerät der Lotsen
+= at the pilots’ radio
+am Ölzeug
+= at the oilskins
+am Ofen der Lotsen
+= at the pilots’ stove
+zwischen den Teppichen
+= among the carpets
+an den Teekisten
+= at the tea chests
+an der Winde
+= at the winch
+am langen Teppichtisch
+= at the long carpet table
+an der großen Waage
+= at the big scales
+am Zollschalter
+= at the customs counter
+hinter dem Zollschalter
+= behind the customs counter
+am Regal mit Beschlagnahmtem
+= at the shelf of confiscated goods
+unter der Anzeigetafel
+= under the departure board
+am Schalter für Rundfahrten
+= at the counter for harbour tours
+unter der Hallenuhr
+= under the hall clock
+an der grünen Bank
+= at the green bench
+am Fenster zum Kai
+= at the window onto the quay
+mitten in der Wartehalle
+= in the middle of the waiting hall
+am Stehtisch
+= at the high table
+am Kühlschrank mit den Zetteln
+= at the fridge with the notes
+am Fahrtenbuch
+= at the logbook
+am kleinen Funkgerät
+= at the small radio set
+an der Seekiste
+= at the sea chest
+am halben Ruderboot
+= at the half rowing boat
+an der Schiffsschraube
+= at the ship’s propeller
+am Regal mit dem Blau
+= at the shelf of blue
+am westlichen Kai
+= on the western quay
+mitten auf dem Kai
+= in the middle of the quay
+an den Fischkisten
+= at the fish crates
+am östlichen Kai
+= on the eastern quay
+an der Bank mit Blick aufs Wasser
+= at the bench with a view of the water
+am Lieferwagen
+= at the van
+am Ständer mit den Postkarten
+= at the rack of postcards
+am gelben Briefkasten
+= at the yellow letterbox
+an der Kaikante
+= at the edge of the quay
+unten an der Brücke
+= at the foot of the bridge
+an der Pegeluhr
+= at the tide clock
+am losen Tau
+= at the loose rope
+an der Bank für Frühaufsteher
+= at the bench for early risers
+an der Kiste mit den Schwimmwesten
+= at the chest of life jackets
+vor der Laufplanke
+= in front of the gangplank
+am Steuerrad
+= at the wheel
+am Frühstückstisch
+= at the breakfast table
+an der Klappe zur Maschine
+= at the hatch to the engine
+an der Schiffsglocke
+= at the ship’s bell
+am Heck
+= in the stern
+an der Reling
+= at the rail
+Landungsbrücken in Hamburg, an einem Morgen im April.
+= Landing stages in Hamburg, on a morning in April.
+Die Landungsbrücken in Hamburg
+= The landing stages in Hamburg
+Arne
+= Arne
+Arne Harms
+= Arne Harms
+Fährt die Frieda
+= Skipper of the Frieda
+Kommt nie zu spät zu einem Schiff. Zu allem anderen schon.
+= Is never late for a boat. For everything else, yes.
+Wiebke
+= Wiebke
+Wiebke Tams
+= Wiebke Tams
+Macht um vier auf
+= Opens at four
+Weiß von jedem, was er isst. Den Rest denkt sie sich, und meistens stimmt es.
+= Knows what everybody eats. She works out the rest for herself, and she is usually right.
+Tjark
+= Tjark
+Tjark Ohlsen
+= Tjark Ohlsen
+Lernt noch
+= Still learning
+Kann elf Knoten. Den zwölften hat er sich selbst ausgedacht.
+= Can tie eleven knots. The twelfth he made up himself.
+Frau Ohlsen
+= Mrs. Ohlsen
+Gesche Ohlsen
+= Gesche Ohlsen
+Hafenaufsicht
+= Harbour office
+Schreibt alles auf, was schwimmt. Und seit Neuestem auch, was nicht mehr da ist.
+= Writes down everything that floats. And, lately, everything that is no longer there.
+Hein
+= Hein
+Heinrich Kröger
+= Heinrich Kröger
+War vierzig Jahre Lotse
+= A pilot for forty years
+Schläft seit zwanzig Jahren in der mittleren Koje. Niemand hat ihm gesagt, dass er in Rente ist.
+= Has been sleeping in the middle bunk for twenty years. Nobody has told him that he is retired.
+Herr Rahimi
+= Mr. Rahimi
+Dariusch Rahimi
+= Dariush Rahimi
+Teppiche und Tee
+= Carpets and tea
+Verkauft keinen Teppich, bevor er nicht weiß, wer darauf stehen wird.
+= Won’t sell a carpet until he knows who is going to stand on it.
+Frau Adomako
+= Mrs. Adomako
+Efua Adomako
+= Efua Adomako
+Begrüßt die Schiffe
+= Greets the ships
+Kennt hundertfünfzig Hymnen auswendig und summt sie im Bus. Dreiundzwanzig Jahre lang hat nie ein Schiff geantwortet.
+= Knows a hundred and fifty anthems by heart and hums them on the bus. In twenty-three years no ship has ever answered.
+Herr Pfennigsdorf
+= Mr. Pfennigsdorf
+Bernd Pfennigsdorf
+= Bernd Pfennigsdorf
+Zoll
+= Customs
+Stempelt gern. Hat einen Papagei beschlagnahmt, der seitdem niemandem mehr geantwortet hat.
+= Likes stamping things. Once confiscated a parrot, which hasn’t answered anybody since.
+Fünfundsechzig Jahre zu spät
+= Sixty-five years late
+Fünfundsechzig Jahre zu früh
+= Sixty-five years early
+Hat Ferien
+= On holiday
+Lampen am ganzen Hafen
+= Lamps all over the harbour
+
+@ort brueckenstrasse
+Eine schmale Straße am ersten Frühlingstag. Es taut.
+= A narrow street on the first day of spring. It is thawing.
+Der Winter ist noch da, aber er geht. Aus jeder Dachrinne tropft es, und in der Mitte läuft ein kleiner Bach.
+= Winter is still here, but it is leaving. Every gutter is dripping, and a little stream is running down the middle.
+Ein Sekretär, ein Ofen und zwei Sessel. In dem einen ist eine Mulde. Der andere sieht aus wie neu.
+= A bureau, a stove and two armchairs. One of them has a hollow in it. The other looks like new.
+Eine kahle Kastanie, eine Regentonne und eine Bank, auf der man bei den ersten Sonnenstrahlen Kuchen isst.
+= A bare chestnut tree, a water butt and a bench where people eat cake in the first rays of sun.
+Elf Räder hängen von der Decke wie Fledermäuse. In einer Kiste liegen vierzig Klingeln, und jede hat einen anderen Ton.
+= Eleven bicycles hang from the ceiling like bats. In a box lie forty bells, and each of them has a different ring.
+Früher ein Gefängnistor, heute die Post. Die Klappe in der Tür gibt es noch. Man reicht jetzt Pakete hindurch.
+= Once a prison gate, now the post office. The hatch in the door is still there. These days parcels are passed through it.
+Hier liegt, was niemand annehmen konnte. „Unzustellbar“, steht über dem Regal. An der Wand hat früher jemand Tage gezählt.
+= This is where things end up that nobody could accept. “Undeliverable”, it says above the shelf. Somebody once counted days on the wall.
+Hinter dem Milchglas war früher eine Detektei. Das Schild ist geblieben: „Bitte klopfen. Bitte laut.“
+= Behind the frosted glass there was once a detective agency. The sign is still there: “Please knock. Please knock loudly.”
+Neun Sorten Kuchen und ein Fernsehgerät, das nicht mehr angeht. Niemand bringt es übers Herz, es wegzuräumen.
+= Nine kinds of cake and a television set that no longer works. Nobody has the heart to clear it away.
+Schachbrettfliesen, sechs Briefkästen und ein Türrahmen, den seit fünfundzwanzig Jahren niemand gestrichen hat.
+= Chequered tiles, six letter boxes and a door frame that nobody has painted for twenty-five years.
+Vier Maschinen, zwei Trockner und eine Leine, an der nur einzelne Socken hängen. Hier wartet man, bis etwas fertig ist.
+= Four machines, two dryers and a line with nothing but odd socks on it. This is where you wait for something to finish.
+Zwei lange Tische und für jede Straße ein Fach. Das Fach der Brückenstraße ist als einziges ausgewischt.
+= Two long tables and a compartment for every street. The one for Bridge Street is the only one that has been wiped clean.
+Alter Türrahmen
+= Old door frame
+Altes Fernsehgerät
+= Old television set
+Bank für Wartende
+= Bench for people waiting
+Bank in der Sonne
+= Bench in the sun
+Bank vor Nummer fünf
+= Bench outside number five
+Bord mit dreißig Tassen
+= Shelf with thirty cups
+Briefkästen von Nummer neun
+= Letter boxes of number nine
+Buchsbaum im Kübel
+= Box tree in a tub
+Bügelbrett
+= Ironing board
+Durchgang ohne Tür
+= Doorway without a door
+Fahrrad auf dem Montageständer
+= Bicycle on the repair stand
+Fahrrad mit Korb, eingeschneit
+= Bicycle with a basket, snowed in
+Fahrrad ohne Sattel
+= Bicycle without a saddle
+Fahrrad, frisch geputzt
+= Bicycle, freshly cleaned
+Fahrradwerkstatt
+= Bicycle workshop
+Flur von Nummer fünf
+= Hall of number five
+Haustür Nummer neun
+= Front door of number nine
+Hintertür der Konditorei
+= Back door of the cake shop
+Hoftür der Post
+= Yard door of the post office
+Kahle Kastanie
+= Bare chestnut tree
+Kasten mit Blumentöpfen
+= Box of flowerpots
+Kieskiste
+= Grit bin
+Kiste mit vierzig Klingeln
+= Box of forty bells
+Kleine Tür im alten Gefängnistor
+= Small door in the old prison gate
+Kleiner Tisch
+= Small table
+Konditorei Mandel
+= Mandel’s Cake Shop
+Korb mit Stiefeln
+= Basket of boots
+Lampen in der ganzen Straße
+= Lamps all along the street
+Langer Tisch zum Falten
+= Long folding table
+Leere Obstkisten
+= Empty fruit crates
+Lieferwagen der Post
+= Post van
+Läufer
+= Runner
+Palme
+= Palm
+Palme, sehr gepflegt
+= Palm, very well cared for
+Postlampe
+= Post office lamp
+Poststelle
+= Post office
+Regal mit Adressbüchern
+= Shelf of address books
+Regal mit Fächern für jede Straße
+= Shelves with a compartment for every street
+Regal mit Schläuchen
+= Shelf of inner tubes
+Regal mit Torten
+= Shelf of cakes
+Regal mit Unzustellbarem
+= Shelf of undeliverables
+Salonlampe
+= Launderette lamp
+Schalter mit Stempeln
+= Counter with rubber stamps
+Schaukasten vom Schachklub
+= Chess club display case
+Schneehaufen im Schatten
+= Heap of snow in the shade
+Schneehaufen vor Nummer sieben
+= Heap of snow outside number seven
+Schneehaufen vor dem Waschsalon
+= Heap of snow outside the launderette
+Schneehaufen vor der Konditorei
+= Heap of snow outside the cake shop
+Schneehaufen vor der Werkstatt
+= Heap of snow outside the workshop
+Schrank mit Uniformen
+= Wardrobe of uniforms
+Schrank mit den Schlüsseln
+= Key cabinet
+Sekretär mit vielen Schubladen
+= Bureau with a great many drawers
+Sessel mit einer Mulde
+= Armchair with a hollow
+Sessel wie neu
+= Armchair like new
+Sortierlampe
+= Sorting lamp
+Sortierraum
+= Sorting room
+Sortiertisch
+= Sorting table
+Stube von Frau Zumbusch
+= Mrs. Zumbusch’s sitting room
+Stubentür
+= Sitting-room door
+Stuhl an der Wand
+= Chair by the wall
+Säcke mit Päckchen
+= Sacks of parcels
+Theke mit Bienenstich
+= Counter with honey almond cake
+Tisch in der Ecke
+= Corner table
+Tisch mit zwei Tassen
+= Table with two cups
+Treppenhaus Nummer neun
+= Stairwell of number nine
+Treppenlampe
+= Stairwell lamp
+Trockner eins
+= Dryer one
+Trockner zwei
+= Dryer two
+Tür zum Sortierraum
+= Door to the sorting room
+Tür zum Waschsalon
+= Door to the launderette
+Waschmaschine drei
+= Washing machine three
+Waschmaschine eins
+= Washing machine one
+Waschmaschine vier
+= Washing machine four
+Waschmaschine zwei
+= Washing machine two
+Waschsalon
+= Launderette
+Werkbank mit Ölkännchen
+= Workbench with an oil can
+Zellenlampe
+= Cell lamp
+am Fahrradständer
+= at the bicycle rack
+am Fenster vom Schachklub
+= at the chess club window
+am Fenster zur Straße
+= at the window onto the street
+am Postwagen
+= by the post van
+am Regal mit dem Unzustellbaren
+= at the shelf of undeliverables
+am Schneehaufen vor Nummer sieben
+= by the heap of snow outside number seven
+am Schneehaufen vor der Konditorei
+= by the heap of snow outside the cake shop
+am Sekretär
+= at the bureau
+am Sessel mit der Mulde
+= by the armchair with the hollow
+am Sessel, der wie neu ist
+= by the armchair that looks like new
+am Tisch in der Ecke
+= at the corner table
+am alten Türrahmen
+= at the old door frame
+am eingeschneiten Fahrrad
+= by the snowed-in bicycle
+am kleinen Bach in der Straßenmitte
+= by the little stream in the middle of the street
+am langen Tisch zum Falten
+= at the long folding table
+an den Fächern der Straßen
+= at the street compartments
+an den Sortiertischen
+= at the sorting tables
+an den Trocknern
+= at the dryers
+an der Bank in der Sonne
+= by the bench in the sun
+an der Kiste mit den Klingeln
+= at the box of bells
+an der Leine mit den Socken
+= by the line of socks
+an der Regentonne
+= by the water butt
+an der Wand zu Nummer fünf
+= by the wall to number five
+auf den Schachbrettfliesen
+= on the chequered tiles
+hinter dem Milchglas
+= behind the frosted glass
+hinter dem Schalter
+= behind the counter
+mitten in Zelle vier
+= in the middle of cell four
+mitten in der Konditorei
+= in the middle of the cake shop
+mitten in der Werkstatt
+= in the middle of the workshop
+vor Nummer fünf
+= outside number five
+vor Nummer neun
+= outside number nine
+vor Nummer sieben
+= outside number seven
+vor dem Kindergarten
+= outside the nursery school
+vor dem Waschsalon
+= outside the launderette
+vor der Poststelle
+= outside the post office
+vor der Theke
+= in front of the counter
+vor der Werkstatt
+= outside the workshop
+Stellt zu
+= Delivers
+Hat Wochenende
+= Off for the weekend
+Trocknet, was nass geworden ist
+= Dries whatever has got wet
+Packt seit Januar
+= Has been packing since January
+Liest Fahrpläne
+= Reads timetables
+Räder unter der Decke
+= Bicycles under the ceiling
+Kiste mit Klingeln
+= Box of bells
+Waschmaschinen
+= Washing machines
+Leine mit einzelnen Socken
+= Line of odd socks
+Sekretär
+= Bureau
+zwei Sessel
+= two armchairs
+alter Türrahmen
+= old door frame
+Treppe nach oben
+= stairs going up
+Schneehaufen
+= Heaps of snow
+elf Klingeln
+= eleven bells
+Schalter
+= Counter
+Sortiertische
+= Sorting tables
+Plan der Straßen
+= Street plan
+altes Fernsehgerät
+= old television set
+
 // Der Kleingarten im Mai (content/ermittlung/orte/kleingarten)
 @ort kleingarten
 Telefon neben der Kaffeemaschine

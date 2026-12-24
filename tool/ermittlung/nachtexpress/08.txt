@@ -79,7 +79,7 @@ Vor dir liegt ein Blatt, das zu früh aufhört. Du hast noch eine Nacht. Und du 
 
 // ---------------------------------------------------------------- Die nette Dame
 
-@gespraech waiter wenn=!raetsel:r_kisten
+@gespraech waiter wenn=!raetsel:r_kisten|!d_waiter
 Morel poliert Gläser. Bei jeder Kurve klingeln sie, und er nickt dazu.
 = Morel is polishing glasses. At every bend they chime, and he nods along.
 +thema dame gibt=d_waiter
@@ -104,7 +104,7 @@ waiter: Darf es noch etwas Schnee sein? Ach nein. Der ist ja aus.
 = Morel on the nice lady
 Grauer Hut, Kamillentee. Sie fragte ihn, ob er Angst habe, dass man etwas findet.
 = Grey hat, camomile tea. She asked him whether he was afraid that somebody would find something.
-@gespraech countess wenn=!raetsel:r_kisten
+@gespraech countess wenn=!raetsel:r_kisten|!d_countess|!m_bild
 Die Gräfin sitzt im Sessel, bis zum Kinn in ihrem Pelz. Sie schläft heute Nacht im Sitzen. Sie sagt, das hätten schon Königinnen getan.
 = The Countess is sitting in the armchair, wrapped in her fur up to the chin. Tonight she is sleeping sitting up. She says queens have done it before her.
 +thema dame gibt=d_countess
@@ -144,7 +144,7 @@ Zwischen Wien und Salzburg hat die nette Dame Lindqvists Taschenuhr aufgezogen u
 = A picture on the mirror
 Die Gräfin hat ein Foto vom Bahnsteig in Wien.
 = The Countess has a photograph of the platform in Vienna.
-@gespraech student wenn=!raetsel:r_kisten
+@gespraech student wenn=!raetsel:r_kisten|!d_student
 Lukas liegt in Bett vier und schläft nicht. Diesmal ohne zu schnarchen.
 = Lukas is lying in berth four, not sleeping. Without snoring, this time.
 +thema dame gibt=d_student
@@ -165,7 +165,7 @@ student: Theoretisch ja.
 = Lukas on the nice lady
 Man wollte, dass sie die eigene Oma wäre. Sie fragte, ob das Bett ihm gehört.
 = You wished she were your own granny. She asked whether the bed was his.
-@gespraech doctor wenn=!ereignis:e_erste_frage
+@gespraech doctor wenn=!ereignis:e_erste_frage|!d_doctor
 Doktor Szabó sitzt auf einem Koffer vor Abteil acht. Sie liest zum ersten Mal von vorn.
 = Doctor Szabó is sitting on a suitcase outside Compartment Eight. For the first time she is reading from the beginning.
 +thema dame gibt=d_doctor
@@ -197,7 +197,7 @@ Sie fragte, was schwerer wiegt, ein Versprechen oder ein Mensch.
 = A floor that keeps still
 Ruby soll das ganze Telegramm erst lesen, wenn jemand bei ihr sitzt. Nicht im Zug.
 = Ruby shouldn't read the whole telegram until there is somebody sitting with her. Not on the train.
-@gespraech conductor wenn=!raetsel:r_kisten
+@gespraech conductor wenn=!raetsel:r_kisten|!d_conductor
 Huber sitzt barfuß auf seiner Kiste. „So höre ich ihn besser“, sagt er und meint den Zug.
 = Huber is sitting barefoot on his crate. “I can hear it better like this,” he says, meaning the train.
 +thema dame gibt=d_conductor
@@ -550,7 +550,7 @@ Lindqvist hat am Freitag vier Briefe diktiert, für Morel, Lukas, Brändli und d
 
 // ---------------------------------------------------------------- Vier Briefe
 
-@gespraech waiter wenn=raetsel:r_kisten
+@gespraech waiter wenn=raetsel:r_kisten,d_waiter
 waiter: Ich habe einen Muskel gefunden. Hier. Er war elf Jahre lang nicht da.
 = I have found a muscle. Here. It hasn't been there for eleven years.
 +thema brief wenn=ne_gute_briefe gibt=m_morel
@@ -570,7 +570,7 @@ waiter: Dessert, sag dem Onkel gute Nacht.
 = A letter for Morel
 Lindqvist wollte Dessert kaufen. Für ihn.
 = Lindqvist wanted to buy Dessert. For him.
-@gespraech student wenn=raetsel:r_kisten
+@gespraech student wenn=raetsel:r_kisten,d_student
 student: Der Amboss! Haben Sie das gesehen? Mit einem Besenstiel! Archimedes hätte geweint!
 = The anvil! Did you see that? With a broomstick! Archimedes would have wept!
 +thema brief wenn=ne_gute_briefe gibt=m_lukas
@@ -606,7 +606,7 @@ watchmaker: Moment, bitte.
 = A letter for Brändli
 Achtundvierzig Uhren, richtig gezählt und verzollt.
 = Forty-eight watches, correctly counted, duty paid.
-@gespraech countess wenn=raetsel:r_kisten
+@gespraech countess wenn=raetsel:r_kisten,d_countess,m_bild
 countess: Man hat Glocken getragen, höre ich. Und mich hat man nicht gefragt. Ich hätte dirigiert.
 = I hear there were bells to be carried. And nobody asked me. I would have conducted.
 +thema brief wenn=ne_gute_briefe gibt=m_graefin
@@ -626,7 +626,7 @@ countess: Später, mein Kind. Ich muss etwas im Auge behalten.
 = A letter for the Countess
 Zwei Betten, ab Mittwoch. Mit Veilchen.
 = Two beds, from Wednesday. With violets.
-@gespraech conductor wenn=raetsel:r_kisten
+@gespraech conductor wenn=raetsel:r_kisten,d_conductor
 conductor: Neun Jahre Papier. Ich wusste, dass der Koffer schwer ist. Ich wusste nicht, wovon.
 = Nine years of paper. I knew the trunk was heavy. I didn't know what with.
 +thema greta
