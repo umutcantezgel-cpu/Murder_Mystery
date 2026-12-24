@@ -7334,22 +7334,8 @@ class LDe extends L {
       'Man setzt dich vor die Tür. Was du in den Taschen hast, hat zum Glück niemand gesehen.';
 
   @override
-  String einsatz_versuche(int anzahl) {
-    String _temp0 = intl.Intl.pluralLogic(
-      anzahl,
-      locale: localeName,
-      other: 'Noch $anzahl Versuche.',
-      one: 'Noch ein Versuch.',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get einsatz_gescheitert => 'Für heute ist Schluss';
-
-  @override
-  String get einsatz_gescheitert_text =>
-      'Jetzt brennt im ganzen Haus Licht, und an jeder Tür steht jemand. Komm in einer anderen Nacht wieder.';
+  String get einsatz_erwischt_muede =>
+      'Nach der Aufregung sind die Wachen müde. Sie sehen jetzt nicht mehr so weit und merken langsamer etwas.';
 
   @override
   String get einsatz_geschafft => 'Geschafft';

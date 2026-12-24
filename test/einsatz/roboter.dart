@@ -25,7 +25,7 @@ class Roboter {
       merker: merker,
       onHandgriff: ({aufgabe, schloss}) => aufgabe != null ? karte.erledige(aufgabe) : karte.schliesseAuf(schloss!),
       onEnde: (e) => ergebnis = e,
-      onErwischt: (_) => protokoll.add('erwischt'),
+      onErwischt: () => protokoll.add('erwischt'),
     );
     x = karte.detektivOrt.$1;
     y = karte.detektivOrt.$2;

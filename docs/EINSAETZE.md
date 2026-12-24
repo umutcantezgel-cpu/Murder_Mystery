@@ -20,7 +20,8 @@ Reihenfolge der Häuser und Zahl der Nächte je Haus: `content/einsaetze/index.j
   macht sie wieder an, wenn sie vorbeikommt.
 - Radio, Fernseher, Uhr, Klavier und geworfene Münzen locken Wachen fort.
 - Wer erkannt wird, kann weglaufen und sich verstecken. Erst wer eingeholt wird, ist
-  erwischt, und nach dem dritten Mal ist der Einsatz vorbei. Erledigtes bleibt erledigt.
+  erwischt und steht wieder vor der Tür. Erledigtes bleibt erledigt, und hinein darf man,
+  so oft man will: Mit jedem Mal sehen die Wachen kürzer und merken langsamer etwas.
 - Drei Sterne: nie erkannt, unter der Zeit, alle drei Kleinigkeiten gefunden. Sterne
   sammeln sich über mehrere Versuche.
 - Wurde man zuletzt erkannt, gilt in der nächsten Nacht der Merker `gewarnt`: Das Haus

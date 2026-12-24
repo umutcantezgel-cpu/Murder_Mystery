@@ -119,7 +119,7 @@ void main() {
       await warte();
       await bild('5_folge');
       await tippe('Weiter');
-      spiel().karte.onErwischt?.call(2);
+      spiel().karte.onErwischt?.call();
       await warte();
       await bild('6_erwischt');
       await t.tap(find.byType(MKnopf).hitTestable().first);

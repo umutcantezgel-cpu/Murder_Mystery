@@ -62,13 +62,11 @@ class EinsatzKarte extends WeltSzene implements GefuehrteSzene {
   final void Function({Aufgabe? aufgabe, Schloss? schloss})? onHandgriff;
   final void Function(EinsatzMeldung m)? onMeldung;
 
-  /// Man wurde gefasst und vor die Tür gesetzt, [versuche] bleiben noch.
-  final void Function(int versuche)? onErwischt;
+  /// Man wurde gefasst und vor die Tür gesetzt. Hinein darf man wieder, so oft man will.
+  final VoidCallback? onErwischt;
 
-  /// Der Einsatz ist vorbei; `null`: dreimal erwischt.
-  final void Function(EinsatzErgebnis? ergebnis)? onEnde;
-
-  static const hoechstensErwischt = 3;
+  /// Der Einsatz ist geschafft.
+  final void Function(EinsatzErgebnis ergebnis)? onEnde;
 
   /// Ändert sich mit allem, was die Seite anzeigt.
   final ValueNotifier<int> anzeige = ValueNotifier(0);
@@ -176,7 +174,9 @@ class EinsatzKarte extends WeltSzene implements GefuehrteSzene {
           if (t.zustand.startsWith('offen'))
             for (final k in t.kacheln) Pt(k.x, k.y),
       },
-      nachsicht: einsatz.nachsicht,
+      // Nach jedem Rauswurf werden die Wachen müder: Hängen bleiben soll niemand.
+      nachsicht: einsatz.nachsicht * (1 + 0.6 * math.min(erwischt, 4)),
+      sichtweite: 5 * (1 - 0.1 * math.min(erwischt, 4)),
       onEntdeckt: () {
         Einsatzton.entdeckt();
         _melde();
@@ -209,8 +209,7 @@ class EinsatzKarte extends WeltSzene implements GefuehrteSzene {
     // Einen Augenblick stehen beide da, dann geht es weiter.
     Timer(const Duration(milliseconds: 1400), () {
       if (entsorgt) return;
-      if (erwischt >= hoechstensErwischt) return onEnde?.call(null);
-      onErwischt?.call(hoechstensErwischt - erwischt);
+      onErwischt?.call();
     });
   }
 
