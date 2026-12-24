@@ -3,14 +3,17 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:provider/provider.dart';
 
 import '../einsatz/bausteine.dart';
 import '../einsatz/kopf.dart';
 import '../game/game_view.dart';
+import '../game/input/erste_schritte.dart';
 import '../game/schleichen.dart';
 import '../game/szenen_erweiterung.dart' show SzenenRand, SzenenUmgebung;
 import '../klang/geschichte.dart';
 import '../l10n/lookup.dart';
+import '../meta/meta_store.dart';
 import '../party/daten.dart';
 import '../stil/stil.dart';
 import 'auftrag.dart';
@@ -138,6 +141,7 @@ class StrassenSpielState extends State<StrassenSpiel> with WidgetsBindingObserve
   void beginne() {
     _auf(() => _einblendung = false);
     _fokus.requestFocus();
+    if (karte.abschnitt.art == AbschnittArt.folgen && (context.read<MetaStore?>()?.hinweisOffen(ErsteSchritte.folgen) ?? false)) karte.warteAufSpieler();
     if (karte.abschnitt.tipp case final tipp?) sage(tipp, sekunden: 9);
   }
 

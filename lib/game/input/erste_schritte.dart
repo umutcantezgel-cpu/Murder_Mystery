@@ -96,14 +96,14 @@ class _ErsteSchritteState extends State<ErsteSchritte> {
         final l = L.of(context), tasten = Eingabe.tastatur, pad = Eingabe.pad.value;
         final (text, zeichen) = !widget.bereit.value
             ? (null, const <Widget>[])
+            : widget.wem != null && !pad && stand.hinweisOffen(ErsteSchritte.folgen)
+            ? (tasten ? l.welt_hilfe_folgen_pc(widget.wem!) : l.welt_hilfe_folgen_handy(widget.wem!), const <Widget>[])
             : stand.hinweisOffen(ErsteSchritte.laufen)
             ? pad
                   ? (l.welt_hilfe_laufen_pad, const <Widget>[])
                   : tasten
                   ? (l.welt_hilfe_laufen_pc, const [MTaste('W', hell: true), MTaste('A', hell: true), MTaste('S', hell: true), MTaste('D', hell: true)])
                   : (l.welt_hilfe_laufen_handy, const <Widget>[])
-            : widget.wem != null && !pad && stand.hinweisOffen(ErsteSchritte.folgen)
-            ? (tasten ? l.welt_hilfe_folgen_pc(widget.wem!) : l.welt_hilfe_folgen_handy(widget.wem!), const <Widget>[])
             : stand.hinweisOffen(ErsteSchritte.tun) && (widget.wem == null || widget.ziel.value != null)
             ? (tasten || pad ? l.welt_hilfe_tun_pc : l.welt_hilfe_tun_handy, tasten || pad ? const [MTaste('E', pad: 'A', hell: true)] : const <Widget>[])
             : (null, const <Widget>[]);

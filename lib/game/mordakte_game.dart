@@ -444,6 +444,7 @@ class MordakteGame extends Game with KeyboardEvents {
       _hinterherSeit = _time;
       _tippAktion = _tippMarke = _tippZielPunkt = null;
       gefolgt.value = true;
+      (session as SzenenVerfolgung).verfolge();
       _planeHinterher(grid, v);
       return true;
     }
@@ -1709,7 +1710,7 @@ class MordakteGame extends Game with KeyboardEvents {
     final r = grid.roomAtPos(_px, _py);
     if (r != null && !_isDoorTile(_px, _py)) _playerRoom = r.id;
     _walk += moved * 7.5;
-    if (!gelaufen.value && !idle && (_strecke += moved) > 1.5) gelaufen.value = true;
+    if (!gelaufen.value && !idle && !_hinterher && (_strecke += moved) > 1.5) gelaufen.value = true;
     _moveAmt += ((moved > 1e-4 ? 1.0 : 0.0) - _moveAmt) * math.min(1.0, dt * 12);
     // Senden: ≤ 15 Hz und nur bei Änderung.
     if (me != null && _time - _lastSendT >= 1 / 15) {

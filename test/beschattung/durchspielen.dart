@@ -89,6 +89,8 @@ Future<MetaStore> spieleDurch(WidgetTester t, Beschattungsauftrag a, {GlobalKey?
     await warte(4);
     if (nr == 0) await bild?.call('4_einblendung');
     spiel.beginne();
+    // Beim ersten Mal wartet die Straße, bis man sich rührt.
+    spiel.karte.verfolge();
     await t.pump(const Duration(milliseconds: 33));
     final k = spiel.karte, probe = Probespieler.auf(k, abstand: 7.4);
     expect(k.abschnittNr, nr);

@@ -278,6 +278,22 @@ class StrassenKarte extends Strassenszene implements SzenenVerfolgung {
     return (id: z.id, x: z.x, y: z.y, abstand: 7, tempo: z.tempo);
   }
 
+  /// Beim allerersten Mal geht es erst los, wenn man sich rührt: Niemand soll die Person
+  /// verlieren, während er noch liest, wie man ihr folgt.
+  void warteAufSpieler() {
+    _wartetBei = (detektivX, detektivY);
+    gang.angehalten = true;
+  }
+
+  (double, double)? _wartetBei;
+
+  @override
+  void verfolge() {
+    if (_wartetBei == null) return;
+    _wartetBei = null;
+    if (!still) gang.angehalten = false;
+  }
+
   /// Zu Beginn zeigt ein Zeichen, um wen es geht, und später, wo sie steckt, sobald man
   /// sie aus den Augen verliert.
   @override
@@ -345,6 +361,7 @@ class StrassenKarte extends Strassenszene implements SzenenVerfolgung {
   void szenenSchritt(double sekunden) {
     if (entsorgt || still) return;
     gang.blickDetektiv = detektivBlick;
+    if (_wartetBei case (final x, final y) when sucher || tarnung != null || dist(x, y, detektivX, detektivY) > 0.3) verfolge();
     _pruefeAugenblick();
     if (abschnitt.art == AbschnittArt.fuehren && gang.ziel.folgt) {
       if (_hin case final h? when gang.imBlick && dist(h.$1, h.$2, detektivX, detektivY) < 1.7 && dist(h.$1, h.$2, gang.ziel.x, gang.ziel.y) < 9) gang.rufe(abschnitt.ziel.folgtBis ?? '');

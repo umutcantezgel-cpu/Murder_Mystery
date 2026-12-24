@@ -194,6 +194,9 @@ typedef Verfolgung = ({String id, double x, double y, double abstand, double tem
 abstract interface class SzenenVerfolgung {
   /// `null`, solange es niemanden zu verfolgen gibt.
   Verfolgung? get verfolgung;
+
+  /// Der Detektiv heftet sich gerade an sie.
+  void verfolge();
 }
 
 /// Zustand eines Möbels, einer Lampe oder einer Zimmertür, wenn er vom

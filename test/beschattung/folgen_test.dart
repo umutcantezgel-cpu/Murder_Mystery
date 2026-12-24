@@ -101,4 +101,23 @@ void main() {
     expect(zettel, hasLength(1));
     expect(k.gang.ziel.moment, a.augenblicke.keys.first);
   });
+
+  test('Beim ersten Mal wartet die Straße, bis man sich rührt', () {
+    final (k, g) = spiel();
+    lauf(k, g, 1);
+    k.warteAufSpieler();
+    final zeit = k.gang.zeit, bei = (k.gang.ziel.x, k.gang.ziel.y);
+    lauf(k, g, 20);
+    expect(k.gang.zeit, zeit);
+    expect((k.gang.ziel.x, k.gang.ziel.y), bei);
+    expect(k.wegzeichen.single.id, k.gang.ziel.id);
+    g.tippen(g.worldToScreen(k.gang.ziel.x, k.gang.ziel.y, 0.8));
+    lauf(k, g, 2);
+    expect(k.gang.zeit, greaterThan(zeit + 1));
+    // Auch wer mit Klick auf den Boden oder den Tasten losläuft, bringt sie in Gang.
+    k.warteAufSpieler();
+    expect(g.tippen(g.worldToScreen(g.eigenePosition.dx + 1.5, g.eigenePosition.dy)), isTrue);
+    lauf(k, g, 2);
+    expect(k.gang.angehalten, isFalse);
+  });
 }
