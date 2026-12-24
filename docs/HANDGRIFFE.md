@@ -776,6 +776,30 @@ Ein Schritt hat `id` (davon hängt das Bild ab: `zwiebeln`, `kurkuma`, `linsen`,
 
 Neue Zutat: Bild in `Kochbild.ding`, Farbe in `Kochstoff.alle` (`lib/handgriffe/bild/kochstelle.dart`).
 
+## `maschine`: etwas Altes in Gang setzen
+
+Eine Maschine von vorn, jedes Teil lässt sich so bewegen, wie es aussieht. Die Reihenfolge verrät ein Schild oder ein
+Zuruf, meistens nicht ganz. Was noch nicht dran ist, klemmt, und jemand sagt etwas dazu. Antippen geht überall auch.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `titel`, `auftrag`, `ende`, `id` | wie oben |
+| `bild` | `notstrom` (nur mit Taschenlampe: `hahn`, `klappe`, `kurbel`, `hebel`), `seilbahn` (`riegel`, `glocke`, `bremse`), `aufzug` (`kurbel`, `welle`, `bremse`, `tuer`) |
+| `wer` | wer im `aufzug` steckt |
+| `schritte` | der Reihe nach: `id`, `teil` (sonst gilt `id`), `art`, `text`, `gut`, `frueh` |
+| `anfang`, `tipps`, `rufe` | was zuerst dasteht, die Tipps der Reihe nach, und was jemand bei `eile`, `laeuten`, `lahm`, `ungeduld`, `zukurz`, `zuweit`, `spaeter` sagt |
+
+| `art` | Was man tut |
+| --- | --- |
+| `ziehen` | bis `nach` (1 oder 0) schieben; mit `langsam: true` rutscht es zurück, wenn man reißt |
+| `drehen`, `kurbeln` | `mal` Umdrehungen; mit `kraeftig: true` zählt nur, was Schwung hat, und Loslassen fängt von vorn an |
+| `laeuten` | `mal` am Seil ziehen, mit Pause dazwischen |
+| `warten` | `sek` Sekunden nichts anfassen; heißt der Schritt `antwort`, läutet es dabei dreimal zurück |
+| `halten` | es fährt und zählt, solange die Bremse offen ist; bei `bei` muss sie zu sein, ein paar Zähler auf oder ab |
+
+Neue Maschine: eine Klasse wie `Notstrom` in `lib/handgriffe/bild/`, mit `teile` für hoch und quer, und eine Zeile in
+`Maschinenbild.von`.
+
 ## `regler`: ein schwerer Regler am Mischpult
 
 Schwarzes Blech, weiße Griffe, ein beleuchtetes Zeigerinstrument und eine Uhr. Man schiebt den Regler ganz rechts

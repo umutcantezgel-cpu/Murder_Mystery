@@ -761,16 +761,16 @@
    ],
    "was": "saege"
   },
-  "einschenken": {
+  "regler": {
    "name": [
-    "Einschenken",
-    "Pouring"
+    "Mischpult",
+    "Mixing desk"
    ],
    "text": [
-    "Kanne kippen und rechtzeitig aufhören.",
-    "Tip the pot and stop in time."
+    "Zieh Regler herunter, bis nur noch eine Stimme übrig ist.",
+    "Pull down the faders until only one voice is left."
    ],
-   "was": "teetasse"
+   "was": "jukebox"
   },
   "waehlscheibe": {
    "name": [
@@ -778,52 +778,107 @@
     "Rotary dial"
    ],
    "text": [
-    "Finger ins Loch, bis zum Anschlag, loslassen.",
-    "Finger in the hole, round to the stop, let go."
+    "Finger hinein, drehen, loslassen. Früher hatte man Zeit.",
+    "Finger in, turn, let go. People used to have time."
    ],
-   "was": "telegramm"
+   "was": "zettel"
   },
-  "sicherungen": {
+  "einschenken": {
    "name": [
-    "Sicherungskasten",
-    "Fuse box"
+    "Einschenken",
+    "Pouring"
    ],
    "text": [
-    "Schalte ein, was geht. Mehr nicht.",
-    "Switch on what it can take. No more."
+    "Genau bis zum Strich und keinen Tropfen mehr.",
+    "Exactly up to the line and not a drop more."
    ],
-   "was": "sicherung"
+   "was": "teetasse"
   },
-  "regler": {
+  "zwinkern": {
    "name": [
-    "Mischpult",
-    "Mixing desk"
+    "Nicht zwinkern",
+    "Don’t blink"
    ],
    "text": [
-    "Schieb, bis die Nadel im Grünen steht.",
-    "Slide until the needle sits in the green."
+    "Lieg still, solange die Kamera hinsieht.",
+    "Lie still while the camera is watching."
    ],
-   "was": "lautsprecher"
+   "was": "filmrolle"
+  },
+  "bilderschrift": {
+   "name": [
+    "Bilderschrift",
+    "Picture writing"
+   ],
+   "text": [
+    "Such mit der Laterne, was an der Wand steht.",
+    "Use the lantern to find what the wall says."
+   ],
+   "was": "skarabaeus"
+  },
+  "zwerge": {
+   "name": [
+    "Zwölf Zwerge",
+    "Twelve gnomes"
+   ],
+   "text": [
+    "Jeder bekommt sein Schild, und jeder hat eine Meinung.",
+    "Everyone gets a sign, and everyone has an opinion."
+   ],
+   "was": "gartenzwerg"
+  },
+  "trocknen": {
+   "name": [
+    "Zum Trocknen",
+    "Drying off"
+   ],
+   "text": [
+    "Drehen, bevor es einläuft.",
+    "Turn it before it shrinks."
+   ],
+   "was": "scheit"
+  },
+  "tragen": {
+   "name": [
+    "Vorsichtig tragen",
+    "Handle with care"
+   ],
+   "text": [
+    "Zu zweit, im gleichen Schritt, und nichts darf kippen.",
+    "Two of you, in step, and nothing may tip over."
+   ],
+   "was": "torte"
   },
   "kurve": {
    "name": [
     "Messkurven",
-    "Chart recorder"
+    "Readings"
    ],
    "text": [
-    "Eine Nadel hat die ganze Nacht mitgeschrieben.",
-    "A needle has been taking notes all night."
+    "Spul zurück, bis die Linie sich verrät.",
+    "Wind back until the line gives itself away."
    ],
-   "was": "kartenrolle"
+   "was": "papiere"
+  },
+  "sicherungen": {
+   "name": [
+    "Sicherungen",
+    "Fuses"
+   ],
+   "text": [
+    "Schalte, bis es hält. Oder bis es knallt.",
+    "Flip switches until it holds. Or until it bangs."
+   ],
+   "was": "sicherung"
   },
   "taschenuhr": {
    "name": [
-    "Uhrwerke",
-    "Clockwork"
+    "Taschenuhren",
+    "Pocket watches"
    ],
    "text": [
-    "Öffnen, nachsehen, nichts verlieren.",
-    "Open it, look inside, lose nothing."
+    "Deckel auf, und dann noch einen Deckel.",
+    "Open the lid, and then another lid."
    ],
    "was": "uhr"
   },
@@ -833,66 +888,21 @@
     "At the stove"
    ],
    "text": [
-    "Umrühren, bevor es anbrennt.",
-    "Stir before it burns."
+    "Erst rühren, dann reden.",
+    "Stir first, talk later."
    ],
-   "was": "topfdeckel"
+   "was": "zwiebel"
   },
-  "trocknen": {
+  "maschine": {
    "name": [
-    "Vor dem Ofen",
-    "By the stove"
+    "Alte Maschinen",
+    "Old machines"
    ],
    "text": [
-    "Drehen, damit nichts anbrennt und alles trocknet.",
-    "Keep turning, so that it dries and nothing scorches."
+    "Hahn, Klappe, Kurbel, Hebel. Aber in welcher Reihenfolge?",
+    "Tap, flap, crank, lever. But in which order?"
    ],
-   "was": "pelz"
-  },
-  "tragen": {
-   "name": [
-    "Tragehilfe",
-    "Careful carrying"
-   ],
-   "text": [
-    "Drei Stockwerke, und nichts darf kippen.",
-    "Three floors, and nothing may tip."
-   ],
-   "was": "torte"
-  },
-  "zwinkern": {
-   "name": [
-    "Stillhalten",
-    "Playing dead"
-   ],
-   "text": [
-    "Du bist tot. Benimm dich so.",
-    "You are dead. Act like it."
-   ],
-   "was": "brille",
-   "farbe": "2B2B33"
-  },
-  "zwerge": {
-   "name": [
-    "Zwergenschilder",
-    "Gnome signs"
-   ],
-   "text": [
-    "Zwölf Zwerge, zwölf Schilder, alle vertauscht.",
-    "Twelve gnomes, twelve signs, all mixed up."
-   ],
-   "was": "gartenzwerg"
-  },
-  "bilderschrift": {
-   "name": [
-    "Bilderschrift",
-    "Picture writing"
-   ],
-   "text": [
-    "Führ die Laterne an der Wand entlang.",
-    "Move the lantern along the wall."
-   ],
-   "was": "inschrift"
+   "was": "schraube"
   }
  },
  "aufgaben": {

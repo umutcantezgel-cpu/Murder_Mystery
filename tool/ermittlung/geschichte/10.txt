@@ -683,28 +683,64 @@ Merle hält sich die Hand vor den Mund. Fatma hat Herrn Schneider im November ei
 # Das Aggregat anwerfen
 = Start the generator
 
-@raetsel r_notstrom10 art=reihe gibt=a10_strom
+@raetsel r_notstrom10 art=handgriff gibt=a10_strom
 # Er ist kein Morgenmensch
 = He is not a morning person
-„Erst will er trinken. Dann muss er Luft holen. Dann hustet er. Erst danach darf man ihm das Haus geben. Und dann warten Sie. Er meint es nicht böse.“
-= “First he wants a drink. Then he has to take a breath. Then he coughs. Only after that may you give him the building. And then you wait. He doesn’t mean any harm.”
-+teile
-Den Hahn am Tank aufdrehen
-= Turn on the tap at the tank
-Die Klappe für die Luft öffnen
-= Open the air flap
-Die Kurbel dreimal kräftig drehen
-= Give the crank three good turns
-Den roten Hebel auf „Haus“ legen
-= Set the red lever to “Building”
-Im Dunkeln stehen und bis fünf zählen
-= Stand in the dark and count to five
+Weck das Aggregat. Du hast nur eine Taschenlampe.
+= Wake the generator. All you have is a torch.
 ? Trinken tut er am Tank.
 = He does his drinking at the tank.
 ? Husten wird er erst, wenn man ihn dreht.
 = He won’t cough until you crank him.
 ! Eins. Du hörst dein Herz. Zwei. Irgendwo tropft etwas. Drei. Vier. Es ist erstaunlich, was alles in fünf Sekunden hineinpasst. Fünf.
 = One. You can hear your heart. Two. Something is dripping somewhere. Three. Four. It is astonishing how much fits into five seconds. Five.
+$ handgriff: "maschine"
+$ bild: "notstrom"
++anfang
+„Erst will er trinken. Dann muss er Luft holen. Dann hustet er. Erst danach darf man ihm das Haus geben. Und dann warten Sie. Er meint es nicht böse.“
+= “First he wants a drink. Then he has to take a breath. Then he coughs. Only after that may you give him the building. And then you wait. He doesn’t mean any harm.”
++rat
+Trinken tut er am Tank.
+= He does his drinking at the tank.
++rat
+Husten wird er erst, wenn man ihn dreht.
+= He won’t cough until you crank him.
++schritt hahn art=drehen mal=2
+Den Hahn am Tank aufdrehen
+= Turn on the tap at the tank
+! Es gluckert. Er trinkt in langen, beleidigten Zügen.
+= There’s a gurgle. He drinks in long, offended gulps.
++schritt klappe art=ziehen
+Die Klappe für die Luft öffnen
+= Open the air flap
+! Kalte Luft zieht durch die Lamellen. Im Schrank seufzt etwas, sehr tief.
+= Cold air streams through the slats. Something in the cabinet sighs, very deeply.
+> „Erst will er trinken“, steht auf der Tür. Das „Erst“ ist zweimal unterstrichen.
+= “First he wants a drink,” it says on the door. The “first” is underlined twice.
++schritt kurbel art=kurbeln mal=3 kraeftig=ja
+Die Kurbel dreimal kräftig drehen
+= Give the crank three good turns
+! Er hustet, er spuckt, er läuft. Es klingt wie ein alter Onkel auf dem Weg zum Kühlschrank.
+= He coughs, he splutters, he’s running. It sounds like an old uncle on his way to the fridge.
+> Die Kurbel gibt nicht nach. Mit trockener Kehle und ohne Luft hustet niemand gern.
+= The crank won’t budge. Nobody likes to cough with a dry throat and no air.
++schritt hebel art=ziehen
+Den roten Hebel auf „Haus“ legen
+= Set the red lever to “Building”
+! Im Dunkeln stehen und bis fünf zählen
+= Stand in the dark and count to five
+> Der Hebel sitzt fest. Wer noch nicht einmal gehustet hat, bekommt kein Haus.
+= The lever is stuck. Anyone who hasn’t even coughed yet doesn’t get a building.
++schritt zaehlen teil=hebel art=warten sek=5
++ruf lahm
+Er hustet einmal, sehr müde, und schläft wieder ein. Dreimal herum, mit Schwung und ohne Pause.
+= He coughs once, very wearily, and falls asleep again. Three times round, with a swing and without a break.
++ruf lahm
+Das war höchstens ein Räuspern.
+= That was a clearing of the throat at best.
++ruf ungeduld
+„Und dann warten Sie“, steht auf der Tür. Du nimmst die Hand wieder weg.
+= “And then you wait,” it says on the door. You take your hand away again.
 
 @ereignis licht10 wenn=raetsel:r_notstrom10 zu=an_der_waage
 # Über Kerzenständer

@@ -17657,6 +17657,54 @@ abstract class L {
   /// **'Als Nächstes: {was}.'**
   String handgriff_kochen_naechstes(String was);
 
+  /// Handgriff Maschine
+  ///
+  /// In de, this message translates to:
+  /// **'Fass ein Teil an und bewege es, wie es sich bewegen lässt. Antippen geht auch.'**
+  String get handgriff_maschine_hilfe;
+
+  /// Handgriff Maschine
+  ///
+  /// In de, this message translates to:
+  /// **'Noch nicht. Etwas anderes kommt vorher.'**
+  String get handgriff_maschine_spaeter;
+
+  /// Handgriff Maschine
+  ///
+  /// In de, this message translates to:
+  /// **'Langsam. Das Ding ist älter als du.'**
+  String get handgriff_maschine_eile;
+
+  /// Handgriff Maschine
+  ///
+  /// In de, this message translates to:
+  /// **'Eins nach dem anderen.'**
+  String get handgriff_maschine_laeuten;
+
+  /// Handgriff Maschine
+  ///
+  /// In de, this message translates to:
+  /// **'Mehr Schwung, und nicht loslassen.'**
+  String get handgriff_maschine_lahm;
+
+  /// Handgriff Maschine
+  ///
+  /// In de, this message translates to:
+  /// **'Finger weg. Jetzt heißt es warten.'**
+  String get handgriff_maschine_ungeduld;
+
+  /// Handgriff Maschine
+  ///
+  /// In de, this message translates to:
+  /// **'Zu früh. Es hängt noch in der Luft.'**
+  String get handgriff_maschine_zukurz;
+
+  /// Handgriff Maschine
+  ///
+  /// In de, this message translates to:
+  /// **'Zu spät. Es stößt an und federt zurück.'**
+  String get handgriff_maschine_zuweit;
+
   /// Handgriff Aufschneiden (mit der Schere an einer Kante entlang)
   ///
   /// In de, this message translates to:

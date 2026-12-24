@@ -10795,6 +10795,36 @@ class LEn extends L {
   }
 
   @override
+  String get handgriff_maschine_hilfe =>
+      'Take hold of a part and move it the way it wants to go. Tapping works too.';
+
+  @override
+  String get handgriff_maschine_spaeter =>
+      'Not yet. Something else comes first.';
+
+  @override
+  String get handgriff_maschine_eile =>
+      'Slowly. This thing is older than you are.';
+
+  @override
+  String get handgriff_maschine_laeuten => 'One at a time.';
+
+  @override
+  String get handgriff_maschine_lahm =>
+      'Put your back into it, and don\'t let go.';
+
+  @override
+  String get handgriff_maschine_ungeduld => 'Hands off. Now you have to wait.';
+
+  @override
+  String get handgriff_maschine_zukurz =>
+      'Too soon. It is still hanging in mid-air.';
+
+  @override
+  String get handgriff_maschine_zuweit =>
+      'Too late. It bumps and springs back.';
+
+  @override
   String get handgriff_schere_hilfe =>
       'Pick up the scissors, set them down at the start and guide them slowly along the line.';
 

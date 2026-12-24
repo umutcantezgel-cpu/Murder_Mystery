@@ -485,6 +485,56 @@ const waehlSzene = <String, Object?>{
   'falsch': ['Der Zahnarzt.', 'Die Zeitansage.'],
 };
 
+/// Drei Maschinen, je eine Anleitung.
+const notstromSzene = <String, Object?>{
+  'handgriff': 'maschine',
+  'bild': 'notstrom',
+  'id': 'notstrom',
+  'titel': 'Notstrom',
+  'auftrag': 'Bring das Aggregat in Gang.',
+  'anfang': 'Es ist dunkel.',
+  'schritte': [
+    {'id': 'hahn', 'art': 'drehen', 'mal': 2, 'text': 'Hahn auf.'},
+    {'id': 'klappe', 'text': 'Klappe auf.', 'frueh': 'Erst trinken.'},
+    {'id': 'kurbel', 'art': 'kurbeln', 'mal': 3, 'kraeftig': true, 'text': 'Dreimal.', 'gut': 'Er läuft.'},
+    {'id': 'hebel', 'text': 'Hebel hoch.', 'frueh': 'Erst husten.'},
+    {'id': 'zaehlen', 'teil': 'hebel', 'art': 'warten', 'sek': 5},
+  ],
+};
+const seilbahnSzene = <String, Object?>{
+  'handgriff': 'maschine',
+  'bild': 'seilbahn',
+  'id': 'seilbahn',
+  'titel': 'Seilbahn',
+  'auftrag': 'Hol die Gondel herunter.',
+  'schritte': [
+    {'id': 'riegel', 'text': 'Riegel lösen.'},
+    {'id': 'glocke', 'art': 'laeuten', 'mal': 3, 'text': 'Dreimal läuten.'},
+    {'id': 'antwort', 'teil': 'glocke', 'art': 'warten', 'sek': 6, 'text': 'Warten.'},
+    {'id': 'auf', 'teil': 'bremse', 'langsam': true, 'text': 'Bremse auf.', 'frueh': 'Noch nicht.'},
+    {'id': 'zu', 'teil': 'bremse', 'art': 'halten', 'nach': 0, 'bei': 112, 'text': 'Bremse zu.'},
+  ],
+  'rufe': [
+    {'id': 'zukurz', 'text': 'Suppe.'},
+    {'id': 'zuweit', 'text': 'Rums.'},
+    {'id': 'ungeduld', 'text': 'Das Kreuzchen.'},
+  ],
+};
+const aufzugSzene = <String, Object?>{
+  'handgriff': 'maschine',
+  'bild': 'aufzug',
+  'id': 'aufzug',
+  'titel': 'Aufzug',
+  'auftrag': 'Kurbel jemanden nach oben.',
+  'schritte': [
+    {'id': 'kurbel', 'text': 'Kurbel einstecken.'},
+    {'id': 'auf', 'teil': 'bremse', 'text': 'Bremse auf.', 'frueh': 'Erst die Kurbel.'},
+    {'id': 'welle', 'art': 'kurbeln', 'mal': 10, 'text': 'Kurbeln.', 'gut': 'Halt!', 'frueh': 'Klemmt.'},
+    {'id': 'zu', 'teil': 'bremse', 'nach': 0, 'text': 'Bremse zu.'},
+    {'id': 'tuer', 'text': 'Tür auf.', 'frueh': 'Finger weg.'},
+  ],
+};
+
 /// Zwiebelbrot: schneiden, streuen, gießen, kneten, formen, zudecken.
 const kochenSzene = <String, Object?>{
   'handgriff': 'kochen',

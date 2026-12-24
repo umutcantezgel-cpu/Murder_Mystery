@@ -407,6 +407,13 @@ def handgriff(d, b, felder, kapitel):
             # `regler`: was man hört, sobald er offen ist, was bei zu viel geschieht und was jemand sagt, wenn der Zeiger oben ist und die Nadel nicht im Grünen
             szene[t.typ] = zusammen(d, zeilen)
             continue
+        if t.typ == 'schritt' and szene['handgriff'] == 'maschine':
+            # `+schritt auf teil=bremse art=ziehen langsam=ja`, darunter die Zeile der Anleitung (kommt auch als Tipp), mit `! `,
+            # was geschieht, wenn es getan ist, und mit `> `, was jemand sagt, wenn man das Teil zu früh anfasst
+            szene.setdefault('schritte', []).append(
+                {'id': t.id} | {k: wert(v) for k, v in t.werte.items()} | ({'text': zusammen(d, zeilen)} if zeilen else {})
+                | ({'gut': zusammen(d, t.worte_text('!'))} if t.worte_text('!') else {}) | ({'frueh': zusammen(d, t.worte_text('>'))} if t.worte_text('>') else {}))
+            continue
         if t.typ == 'zutat' and szene['handgriff'] == 'kochen':
             # `+zutat kurkuma tat=streuen runden=3`, `# Kurkuma` (steht auf dem Zettel), darunter die Zeile des Rezepts, mit `! `,
             # was man danach denkt, und mit `> `, was jemand sagt, wenn sie zu früh kommt. `mit=ja` heißt: zusammen mit der vorigen
@@ -414,14 +421,14 @@ def handgriff(d, b, felder, kapitel):
                 {'id': t.id} | {k: wert(v) for k, v in t.werte.items()} | ({'name': titel(t)} if t.worte_text('#') else {}) | ({'text': zusammen(d, zeilen)} if zeilen else {})
                 | ({'gut': zusammen(d, t.worte_text('!'))} if t.worte_text('!') else {}) | ({'frueh': zusammen(d, t.worte_text('>'))} if t.worte_text('>') else {}))
             continue
-        if t.typ == 'ruf' and szene['handgriff'] == 'kochen':
-            # `+ruf eile` (eile, erst, brennt, weint, nachsehen, spaeter), mehrere derselben Art der Reihe nach
+        if t.typ == 'ruf' and szene['handgriff'] in ('kochen', 'maschine'):
+            # `+ruf eile` (kochen: eile, erst, brennt, weint, nachsehen, spaeter; maschine: eile, laeuten, lahm, ungeduld, zukurz, zuweit, spaeter), mehrere derselben Art der Reihe nach
             szene.setdefault('rufe', []).append({'id': t.id, 'text': zusammen(d, zeilen)})
             continue
-        if t.typ == 'rat' and szene['handgriff'] == 'kochen':
+        if t.typ == 'rat' and szene['handgriff'] in ('kochen', 'maschine'):
             szene.setdefault('tipps', []).append({'text': zusammen(d, zeilen)})
             continue
-        if t.typ == 'anfang' and szene['handgriff'] == 'kochen':
+        if t.typ == 'anfang' and szene['handgriff'] in ('kochen', 'maschine'):
             szene['anfang'] = zusammen(d, zeilen)
             continue
         if t.typ == 'schritt' and szene['handgriff'] == 'taschenuhr':

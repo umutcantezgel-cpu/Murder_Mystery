@@ -18,7 +18,10 @@ import 'package:mordakte/handgriffe/nahaufnahme.dart';
 import 'package:mordakte/handgriffe/raetsel_szene.dart';
 import 'package:mordakte/handgriffe/bild/kasten.dart';
 import 'package:mordakte/handgriffe/bild/kochstelle.dart';
+import 'package:mordakte/handgriffe/bild/maschinen.dart';
 import 'package:mordakte/handgriffe/bild/schreiber.dart';
+import 'package:mordakte/handgriffe/maschine.dart';
+import 'package:mordakte/handgriffe/maschine_spiel.dart';
 import 'package:mordakte/handgriffe/kochen.dart';
 import 'package:mordakte/handgriffe/kochen_spiel.dart';
 import 'package:mordakte/handgriffe/bild/taschenuhr.dart';
@@ -369,6 +372,26 @@ void main() {
         }
         await _ruhe(t, 30);
         await _bild(t, '${id}_3');
+        await t.pumpWidget(const SizedBox());
+        return;
+      }
+      if (s['handgriff'] == 'maschine') {
+        final zustand = t.state(find.byType(Maschine)) as dynamic, spiel = zustand.spiel as MaschinenSpiel, bild = zustand.bild as Maschinenbild, u = zustand.einheit as double;
+        var n = 2;
+        for (var i = 0; i < 300 && !spiel.geschafft; i++) {
+          final j = spiel.jetzt!, vorher = spiel.stand;
+          if (j.art == Bedienung.warten || j.art == Bedienung.halten && spiel.zahl < j.bei - 3) {
+            await _ruhe(t, 5);
+            if (i % 6 == 0) await _bild(t, '${id}_${n++}');
+            continue;
+          }
+          await t.tapAt(bild.ort(j.teil, spiel.wert(j.teil)) * u + (j.art == Bedienung.kurbeln ? const Offset(20, 0) : Offset.zero));
+          await _ruhe(t, j.art == Bedienung.laeuten ? 14 : 6);
+          if (spiel.stand != vorher || j.mal > 5 && spiel.runden == 5) await _bild(t, '${id}_${n++}');
+        }
+        expect(spiel.geschafft, isTrue);
+        await _ruhe(t, 50);
+        await _bild(t, '${id}_${n++}');
         await t.pumpWidget(const SizedBox());
         return;
       }
