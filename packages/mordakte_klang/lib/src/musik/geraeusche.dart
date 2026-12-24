@@ -42,6 +42,8 @@ final Map<String, (Bus Function(int v), double)> _katalog = {
   'schritt_teppich': (_teppich, -24.5),
   'tuer': (_tuer, -19),
   'klopfen': (_klopfen, -20),
+  'felsklopf': (_felsklopf, -20),
+  'felsdrueben': (_felsdrueben, -22),
   'donner': (_donnerschlag, -15.5),
   'knall': (_knall, -18.5),
   'scheppern': (_scheppern, -17),
@@ -107,6 +109,7 @@ Bus _fertig(Bus b, double ziel, {double aus = 0.02}) {
 }
 
 Raum _kammer() => Raum.neu(0.35, vor: 0.004, dumpf: 0.5, samen: 911);
+Raum _fels() => Raum.neu(2.1, vor: 0.02, dumpf: 0.7, samen: 913);
 Raum _gang() => Raum.neu(1.3, vor: 0.01, dumpf: 0.5, samen: 912);
 
 // --- Bedienung -------------------------------------------------------------------
@@ -531,6 +534,23 @@ Bus _klopfen(int v) {
     _koerper(p, z, t, a * 0.7, const [(118, 1, 0.13), (204, 0.9, 0.11), (327, 0.6, 0.08), (486, 0.4, 0.06), (890, 0.2, 0.03)], streu: 0.02);
   }
   return _raum(p, raum: _gang, hall: 0.2, nach: 0.6, ziel: 0.75);
+}
+
+/// Ein einziger Schlag an den Fels, mit der eigenen Hand. Wer in Buchstaben
+/// klopft, muss zählen können.
+Bus _felsklopf(int v) {
+  final z = KlangZufall(3230 + v), p = Float64List(_n(0.4));
+  _stoss(p, z, 0.004, 0.8, 0.0028, [Filter.tief(3400), Filter.hoch(140)]);
+  _koerper(p, z, 0.004, 0.8, const [(132, 1, 0.09), (262, 0.7, 0.07), (540, 0.6, 0.045), (1240, 0.4, 0.028), (2750, 0.2, 0.014)], streu: 0.02);
+  return _raum(p, raum: _fels, hall: 0.22, nach: 0.9, ziel: 0.75);
+}
+
+/// Derselbe Schlag, von drüben: zwei Meter Stein nehmen alles weg, was hell war.
+Bus _felsdrueben(int v) {
+  final z = KlangZufall(3240 + v), p = Float64List(_n(0.5));
+  _stoss(p, z, 0.004, 0.9, 0.006, [Filter.tief(620), Filter.hoch(70)]);
+  _koerper(p, z, 0.004, 0.9, const [(104, 1, 0.14), (196, 0.8, 0.11), (330, 0.5, 0.07), (560, 0.2, 0.04)], streu: 0.02);
+  return _raum(p, raum: _fels, hall: 0.6, nach: 1.3, ziel: 0.75);
 }
 
 /// Donner: 1 schlägt nah ein, 2 rollt, 3 grollt in der Ferne.
