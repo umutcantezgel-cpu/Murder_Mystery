@@ -42,6 +42,7 @@ class GameView extends StatefulWidget {
     this.fokus,
     this.onWahl,
     this.vorhang,
+    this.onBereit,
     this.ersteSchritte = false,
     this.wem,
   });
@@ -75,6 +76,10 @@ class GameView extends StatefulWidget {
   /// Was im Browser zu sehen ist, solange der Ort noch entsteht ([MordakteGame.bereit]).
   /// Ohne Angabe die Kulisse der Akte, zu der die Seite gehört.
   final Widget? vorhang;
+
+  /// Der Ort ist zu sehen (`true`) oder entsteht noch hinter dem [vorhang]. Meldet jeden Wechsel,
+  /// damit ein Film nicht schon läuft, während ihn noch niemand sieht.
+  final ValueChanged<bool>? onBereit;
 
   /// Beim allerersten Mal zeigen, wie man läuft und etwas tut ([ErsteSchritte]).
   final bool ersteSchritte;
@@ -133,7 +138,15 @@ class _GameViewState extends State<GameView> {
 
   void _eingeblendet(AnimationStatus stand) => _game.wartet = stand == AnimationStatus.forward;
 
-  MordakteGame _createGame(GameSession s) => MordakteGame(session: s)
+  MordakteGame _createGame(GameSession s) {
+    final game = _neuesSpiel(s);
+    game.bereit.addListener(() {
+      if (mounted && identical(game, _game)) widget.onBereit?.call(game.bereit.value);
+    });
+    return game;
+  }
+
+  MordakteGame _neuesSpiel(GameSession s) => MordakteGame(session: s)
     ..focusNode = _focus
     ..wartet = _einblendung?.status == AnimationStatus.forward
     ..verdeckt = widget.verdeckt

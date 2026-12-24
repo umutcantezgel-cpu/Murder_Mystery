@@ -3228,5 +3228,6 @@
   "beschattung_mangel_warten": "Wait for the moment",
   "beschattung_beweis_anderes": "This one shows: {was}. It does not prove this answer.",
   "beschattung_stern_fehlt": "Not in a picture yet: {was}",
-  "beschattung_stern_gestutzt": "Noticed: {a}, started over: {b}"
+  "beschattung_stern_gestutzt": "Noticed: {a}, started over: {b}",
+  "befragung_naechste": "Choose the next person"
 }

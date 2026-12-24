@@ -249,12 +249,21 @@ class PartyKartenSession extends WeltSzene implements GefuehrteSzene, SzenenGesp
     _rbAb = anteil.clamp(0.0, 1.0) * gesamt - (testUhr?.call() ?? 0);
     _uhr.reset();
     _haelt = halten;
-    halten ? _uhr.stop() : _uhr.start();
+    halten || _wartet ? _uhr.stop() : _uhr.start();
     if (anteil < 1) fertig.value = false;
     zeigeWelt();
   }
 
   bool _haelt = false;
+
+  /// Solange der Ort noch hinter dem Vorhang entsteht, steht die Vorführung.
+  bool get wartet => _wartet;
+  bool _wartet = false;
+  set wartet(bool wert) {
+    if (wert == _wartet || entsorgt) return;
+    _wartet = wert;
+    wert || _haelt ? _uhr.stop() : _uhr.start();
+  }
 
   // ---------------------------------------------------------------------------
   // WeltSzene: was diese Szene zeigt
@@ -303,7 +312,7 @@ class PartyKartenSession extends WeltSzene implements GefuehrteSzene, SzenenGesp
     final rb = _rb;
     if (rb == null) return super.figurenAnsicht();
     final dauer = rb.schritte.last.minus(rb.schritte.first).toDouble();
-    if (!_uhr.isRunning && !_haelt) _uhr.start();
+    if (!_uhr.isRunning && !_haelt && !_wartet) _uhr.start();
     final echt = _rbAb + (testUhr?.call() ?? _uhr.elapsedMicroseconds / 1e6);
     final r = regie;
     _rbSekunden = math.min(dauer, r == null ? echt * zeitraffer : r.zeitZu(echt));

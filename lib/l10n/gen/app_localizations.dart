@@ -17614,6 +17614,12 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Aufgefallen: {a}, neu angesetzt: {b}'**
   String beschattung_stern_gestutzt(int a, int b);
+
+  /// Knopf nach einer Befragung im Schlosskeller, allein gespielt: zurück zur Auswahl, wen man als Nächstes befragt
+  ///
+  /// In de, this message translates to:
+  /// **'Nächste Person wählen'**
+  String get befragung_naechste;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

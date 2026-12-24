@@ -101,6 +101,7 @@ class PartySzene extends StatelessWidget {
     this.offen = 0.9,
     this.figurenTippbar = false,
     this.durchsichtig = false,
+    this.bildDaneben = false,
   });
 
   final Widget? bild;
@@ -120,6 +121,9 @@ class PartySzene extends StatelessWidget {
   /// Die Szene liegt über einer Karte: Der Ort dort ist das Bild.
   final bool durchsichtig;
 
+  /// Am PC läuft das [bild] groß neben dem Text ([MFilmszene.bildDaneben]).
+  final bool bildDaneben;
+
   @override
   Widget build(BuildContext context) {
     final szene = MFilmszene(
@@ -134,6 +138,7 @@ class PartySzene extends StatelessWidget {
       textBreite: textBreite,
       figurenTippbar: figurenTippbar,
       durchsichtig: durchsichtig,
+      bildDaneben: bildDaneben,
     );
     return durchsichtig ? szene : MKulisse(bild: kulisse, offen: offen, child: szene);
   }

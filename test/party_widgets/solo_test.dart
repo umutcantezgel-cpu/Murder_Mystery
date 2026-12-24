@@ -236,7 +236,9 @@ void main() {
           await antippen(t, find.descendant(of: find.byKey(ValueKey(k.id)), matching: find.text(k.fragen.first)));
           expect(t.takeException(), isNull);
         }
-        Future<void> zurueck() => antippen(t, find.text(s.ui('ui.allgemein.zurueck')));
+        // Solange noch jemand frei zu wählen ist, heißt der Weg zur Übersicht „Nächste Person wählen“.
+        final naechste = find.byKey(const ValueKey('befragung-naechste'));
+        Future<void> zurueck() => antippen(t, naechste.evaluate().isEmpty ? find.text(s.ui('ui.allgemein.zurueck')) : naechste);
         for (final k in karten.where((k) => k.pflicht)) {
           await frage(k);
           final antwort = s.befragungVon(k.rolle)!.antwort!;

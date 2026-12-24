@@ -253,74 +253,73 @@ class _AbendLeiste extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ColoredBox(
-      color: MFarben.von(context).grund,
-      child: SafeArea(
-        bottom: false,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: MMass.s4),
-          child: LayoutBuilder(
-            builder: (context, box) {
-              final l = L.of(context);
-              final karte = _LeistenKnopf(text: l.detektiv_karte_oeffnen, icon: Icons.badge_rounded, onPressed: onDetektivKarte);
-              if (MRahmen.doppelseite(context)) {
-                // Am breiten Bildschirm ist Platz für Worte: „Wer macht was?“ statt nur des Zeichens.
-                return Row(
-                  children: [
-                    karte,
-                    MNebensache(
-                      child: _LeistenKnopf(key: const ValueKey('wer-macht-was'), text: l.rollen_uebersicht_oeffnen, icon: Icons.groups_rounded, onPressed: onUebersicht),
-                    ),
-                    const Spacer(),
-                    _LeistenKnopf(key: const ValueKey('abend-pause'), text: l.abend_pause, icon: Icons.pause_rounded, onPressed: onPressed),
-                  ],
-                );
-              }
-              final uebersicht = MNebensache(
-                child: IconButton(
+    // Die Eingabetaste führt durch den Abend und springt nie von selbst hier herauf.
+    return MNebensache(
+      child: ColoredBox(
+        color: MFarben.von(context).grund,
+        child: SafeArea(
+          bottom: false,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: MMass.s4),
+            child: LayoutBuilder(
+              builder: (context, box) {
+                final l = L.of(context);
+                final karte = _LeistenKnopf(text: l.detektiv_karte_oeffnen, icon: Icons.badge_rounded, onPressed: onDetektivKarte);
+                if (MRahmen.doppelseite(context)) {
+                  // Am breiten Bildschirm ist Platz für Worte: „Wer macht was?“ statt nur des Zeichens.
+                  return Row(
+                    children: [
+                      karte,
+                      _LeistenKnopf(key: const ValueKey('wer-macht-was'), text: l.rollen_uebersicht_oeffnen, icon: Icons.groups_rounded, onPressed: onUebersicht),
+                      const Spacer(),
+                      _LeistenKnopf(key: const ValueKey('abend-pause'), text: l.abend_pause, icon: Icons.pause_rounded, onPressed: onPressed),
+                    ],
+                  );
+                }
+                final uebersicht = IconButton(
                   key: const ValueKey('wer-macht-was'),
                   tooltip: l.rollen_uebersicht_oeffnen,
                   onPressed: onUebersicht,
                   icon: const Icon(Icons.groups_rounded),
                   color: MRoh.papier,
                   constraints: const BoxConstraints(minWidth: MMass.tippflaeche, minHeight: MMass.tippflaeche),
-                ),
-              );
-              final pause = _LeistenKnopf(key: const ValueKey('abend-pause'), text: l.abend_pause, icon: Icons.pause_rounded, onPressed: onPressed);
-              // Passen beide Texte ganz neben das Zeichen, steht alles in einer Zeile.
-              final texte = [l.detektiv_karte_oeffnen, l.abend_pause];
-              final ganz = texte.fold(0.0, (b, t) => b + _breite(context, t) + _knopfRand);
-              if (ganz <= box.maxWidth - MMass.tippflaeche) return Row(children: [karte, const Spacer(), uebersicht, pause]);
-              // Sonst steht die Pause nur als Zeichen da: Eine Zeile lässt dem Abend den Platz.
-              final zeichen = IconButton(
-                key: const ValueKey('abend-pause'),
-                tooltip: l.abend_pause,
-                onPressed: onPressed,
-                icon: const Icon(Icons.pause_rounded),
-                color: MRoh.papier,
-                constraints: const BoxConstraints(minWidth: MMass.tippflaeche, minHeight: MMass.tippflaeche),
-              );
-              final links = Align(alignment: Alignment.centerLeft, child: karte);
-              if (_laengstesWort(context, l.detektiv_karte_oeffnen) + _knopfRand <= box.maxWidth - 2 * MMass.tippflaeche) {
-                return Row(
+                );
+                final pause = _LeistenKnopf(key: const ValueKey('abend-pause'), text: l.abend_pause, icon: Icons.pause_rounded, onPressed: onPressed);
+                // Passen beide Texte ganz neben das Zeichen, steht alles in einer Zeile.
+                final texte = [l.detektiv_karte_oeffnen, l.abend_pause];
+                final ganz = texte.fold(0.0, (b, t) => b + _breite(context, t) + _knopfRand);
+                if (ganz <= box.maxWidth - MMass.tippflaeche) return Row(children: [karte, const Spacer(), uebersicht, pause]);
+                // Sonst steht die Pause nur als Zeichen da: Eine Zeile lässt dem Abend den Platz.
+                final zeichen = IconButton(
+                  key: const ValueKey('abend-pause'),
+                  tooltip: l.abend_pause,
+                  onPressed: onPressed,
+                  icon: const Icon(Icons.pause_rounded),
+                  color: MRoh.papier,
+                  constraints: const BoxConstraints(minWidth: MMass.tippflaeche, minHeight: MMass.tippflaeche),
+                );
+                final links = Align(alignment: Alignment.centerLeft, child: karte);
+                if (_laengstesWort(context, l.detektiv_karte_oeffnen) + _knopfRand <= box.maxWidth - 2 * MMass.tippflaeche) {
+                  return Row(
+                    children: [
+                      Expanded(child: links),
+                      uebersicht,
+                      zeichen,
+                    ],
+                  );
+                }
+                // Sehr schmal und mit großer Schrift bräche ihr langes Wort mitten durch:
+                // Dann steht die Detektivkarte allein in der ersten Zeile.
+                return Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    Expanded(child: links),
-                    uebersicht,
-                    zeichen,
+                    links,
+                    Row(children: [uebersicht, const Spacer(), zeichen]),
                   ],
                 );
-              }
-              // Sehr schmal und mit großer Schrift bräche ihr langes Wort mitten durch:
-              // Dann steht die Detektivkarte allein in der ersten Zeile.
-              return Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  links,
-                  Row(children: [uebersicht, const Spacer(), zeichen]),
-                ],
-              );
-            },
+              },
+            ),
           ),
         ),
       ),
