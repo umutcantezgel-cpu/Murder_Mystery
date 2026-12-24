@@ -1849,11 +1849,36 @@ swantje: Zwölf Jahre, neun Monate und elf Minuten. Die elf Minuten ziehe ich ab
 = “Rabe, terminus, line four”
 Die Nummer stand die ganze Zeit im Telefonbuch. Das Telefonbuch lag die ganze Zeit unter dem Telefon.
 = The number was in the telephone book the whole time. The telephone book was under the telephone the whole time.
-+griff waehlen17
++griff waehlen17 raetsel=r_waehlen17
 # Den Hörer abnehmen
 = Lift the receiver
 Rüdiger ist mitgekommen. Er steht an der Tür, mit Albert unter dem Arm, und beide sehen aus, als wollten sie den Kopf einziehen.
 = Rüdiger has come along. He is standing by the door with Albert under his arm, and they both look as if they would like to pull their heads in.
+@raetsel r_waehlen17 art=handgriff
+# Am anderen Ende der Linie vier
+= At the other end of line four
+Sie steht im Telefonbuch. Jutta hat daneben etwas gezählt.
+= She is in the telephone book. Jutta has counted something beside it.
+$ handgriff: "waehlscheibe"
+$ nummer: "4920"
+$ farbe: "gruen"
++zettel
+Rabe, Ottilie. Linie vier,
+= Rabe, Ottilie. Line four,
+gelbes Haus Nummer neun.
+= yellow house, number nine.
+Zwei Schwestern, null Gartenzwerge.
+= Two sisters, zero garden gnomes.
++falsch
+„Leitstelle Straßenbahn“, sagt jemand. „Nein, hier fährt nichts mehr. Wir auch nicht.“
+= “Tram control,” says somebody. “No, nothing is running any more. Nor are we.”
++falsch
+„Rabe?“, fragt jemand. „Nein. Meise.“ Es ist sein voller Ernst.
+= “Rabe?” somebody asks. “No. Meise. A much smaller bird.” He is quite serious.
+? Vier Angaben, vier Ziffern, der Reihe nach.
+= Four details, four digits, in that order.
+? Linie vier, Haus neun, zwei Schwestern. Und die Gartenzwerge sind null.
+= Line four, house nine, two sisters. And the gnomes are zero.
 @ereignis anruf_o17 wenn=griff:telefon_o17.waehlen17
 # Es klingelt am anderen Ende der Linie vier
 = It is ringing at the other end of line four

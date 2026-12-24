@@ -316,7 +316,7 @@
     "de": "Elf Wörter, sieben Uhr, zwanzig Teller.",
     "en": "Eleven words, seven o’clock, twenty plates."
    },
-   "minuten": 45
+   "minuten": 50
   },
   "geschichte_03": {
    "titel": {
@@ -448,7 +448,7 @@
     "de": "April 1927. Du hast Urlaub und siebst Sand. Dann bittet dich ein Professor, einen Eimer umzurühren.",
     "en": "April 1927. You are on holiday, sifting sand. Then a professor asks you to stir a bucket."
    },
-   "minuten": 75
+   "minuten": 80
   },
   "siegel_02": {
    "titel": {
@@ -668,7 +668,7 @@
     "de": "Lenz berät eine Krimiserie, und niemand hört zu. Heute läuft die letzte Folge, live. Vorher geht noch einmal das Licht aus, nur zur Probe.",
     "en": "Lenz advises a crime series, and nobody listens. Tonight the last episode goes out, live. Before that, the lights go out once more, just to practise."
    },
-   "minuten": 50
+   "minuten": 55
   },
   "sendeschluss_02": {
    "titel": {
@@ -756,7 +756,7 @@
     "de": "„Kommen Sie, wenn es taut“, hat Vera gesagt. Jetzt tropft es von jedem Dach. In deiner Tasche liegt ein ganzes Blatt, und auf der anderen Straßenseite packt jemand seine Scheren ein.",
     "en": "“Come when it thaws,” Vera said. Now every roof is dripping. In your pocket is a whole page, and on the other side of the street somebody is packing up their scissors."
    },
-   "minuten": 50
+   "minuten": 55
   },
   "geschichte_07": {
    "titel": {
@@ -778,7 +778,7 @@
     "de": "Lenz macht Urlaub. Nicht arbeiten, nicht fragen, viel Wasser. Das Wasser kommt heute Abend.",
     "en": "Lenz is on holiday. No work, no questions, plenty of water. The water is due tonight."
    },
-   "minuten": 45
+   "minuten": 55
   },
   "blue_palm_02": {
    "titel": {
@@ -789,7 +789,7 @@
     "de": "Es hat gepoltert, und du hast gewartet. Jetzt wartet jemand auf dich.",
     "en": "There was a thud, and you waited. Now somebody is waiting for you."
    },
-   "minuten": 45
+   "minuten": 50
   },
   "blue_palm_03": {
    "titel": {
@@ -888,7 +888,7 @@
     "de": "Du hast elf Jahre auf einen Garten gewartet. Heute bekommst du ihn. Er besteht aus Brennnesseln.",
     "en": "You have waited eleven years for a garden. Today you get it. It consists of stinging nettles."
    },
-   "minuten": 65
+   "minuten": 70
   },
   "abendfrieden_02": {
    "titel": {
@@ -899,7 +899,7 @@
     "de": "Neun Leute haben zehn Minuten lang geschwiegen. Einer von ihnen hört nicht mehr damit auf.",
     "en": "Nine people kept quiet for ten minutes. One of them isn’t going to stop."
    },
-   "minuten": 45
+   "minuten": 50
   },
   "abendfrieden_03": {
    "titel": {
@@ -987,7 +987,7 @@
     "de": "Mittwoch, der dreißigste Dezember, kurz nach zehn. Im Haus am Hang ist eine alte Dame verschwunden, und alle geben sich große Mühe, erstaunt zu sein.",
     "en": "Wednesday, the thirtieth of December, just after ten. At Hillside House an old lady has disappeared, and everybody is trying very hard to look surprised."
    },
-   "minuten": 130
+   "minuten": 135
   },
   "geschichte_10": {
    "titel": {
@@ -1009,7 +1009,7 @@
     "de": "Silvester, eine Minute vor elf. Hundert Leute sind still, und eine Lampe ist noch aus.",
     "en": "New Year’s Eve, one minute to eleven. A hundred people are quiet, and one lamp is still off."
    },
-   "minuten": 140
+   "minuten": 145
   },
   "geschichte_12": {
    "titel": {
@@ -1031,7 +1031,7 @@
     "de": "Die erste andere Hälfte wird zugestellt. Sie geht über einen Flur und kommt nicht an.",
     "en": "The first other half is delivered. It only has to cross a landing, and it doesn’t arrive."
    },
-   "minuten": 85
+   "minuten": 90
   },
   "geschichte_14": {
    "titel": {
@@ -1075,7 +1075,7 @@
     "de": "Unter deinem Flieder liegt Albert. Das wissen alle. Nur dir hat es keiner gesagt.",
     "en": "Albert is lying under your lilac. Everybody knows. It’s just that nobody has told you."
    },
-   "minuten": 100
+   "minuten": 105
   },
   "geschichte_18": {
    "titel": {

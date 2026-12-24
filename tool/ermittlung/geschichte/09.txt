@@ -2081,11 +2081,37 @@ hedda: Angekommen. Und jetzt die andere. Die wartet schon länger.
 = The grey telephone
 Es ist halb sechs. „Rosi Sacht fischt“, sagt Marlies. „Wer fischt, ist um diese Zeit schon fast wieder müde.“ Auf dem ganzen Flur steht jede Tür einen Spalt weit offen.
 = It is half past five. “Rosi Sacht goes fishing,” says Marlies. “People who fish are nearly tired again by this time.” All along the corridor, every door is open a crack.
-+griff waehlen9 gibt=m_waehlt9
++griff waehlen9 raetsel=r_waehlen9 gibt=m_waehlt9
 # Die Nummer vom zweiten Telefon wählen
 = Dial the number of the second telephone
 Du wählst. Die Scheibe schnurrt. Hedda hält den Hörer mit beiden Händen, und Marlies hält Hedda.
 = You dial. The dial purrs. Hedda holds the receiver in both hands, and Marlies holds Hedda.
+
+@raetsel r_waehlen9 art=handgriff
+# Das zweite Telefon
+= The second telephone
+Hedda sagt die Nummer an. Auf ihre Art.
+= Hedda is dictating the number. In her own way.
+$ handgriff: "waehlscheibe"
+$ nummer: "3500"
+$ farbe: "grau"
++zettel
+Die Hälfte von sechs.
+= Half of six.
+Dann meine Maschine.
+= Then my machine.
+Dann zweimal nichts. Das kann ich gut.
+= Then nothing, twice. I’m good at that.
++falsch
+„Fischhalle, Kühlraum“, ruft jemand. „Machen Sie schnell, mir friert der Hörer an!“
+= “Fish hall, cold store,” somebody shouts. “Be quick, the receiver’s freezing to my ear!”
++falsch
+Es hebt niemand ab. „Das war auch nicht meine Nummer“, sagt Hedda zufrieden.
+= Nobody picks up. “That wasn’t my number either,” says Hedda contentedly.
+? Hedda saß an Maschine fünf, am Fenster.
+= Hedda sat at machine five, by the window.
+? Nichts ist auch eine Ziffer. Sie ist ganz unten auf der Scheibe.
+= Nothing is a digit too. It is right at the bottom of the dial.
 
 @ereignis rosi9 wenn=m_waehlt9 gibt=a9_rosi,a9_hedda_kommt
 # Vom ersten Wort bis zum Punkt

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="zeitung">The Lantern</string>
+    <string name="zeitung_beschreibung">Today’s front page. Tap it for the crossword and the picture puzzle.</string>
+    <string name="zeitung_leer">A fresh edition is waiting at the door.</string>
+</resources>

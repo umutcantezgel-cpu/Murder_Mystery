@@ -211,6 +211,8 @@ class _KabinettSeiteState extends State<KabinettSeite> {
       backgroundColor: f.grund,
       body: MHintergrund(
         child: RollFlaeche(
+          // Wer eine Schublade zumacht, steht wieder an derselben Stelle vor dem Schrank.
+          key: const PageStorageKey('schrank'),
           child: Center(
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 1480),
@@ -422,8 +424,16 @@ class _Lade extends StatefulWidget {
 
 class _LadeState extends State<_Lade> {
   static const _schwung = 24;
-  int _zeige = _schwung;
   int? _stufe;
+
+  /// Wie viele Karten daliegen: Wer eine löst, findet die Schublade danach so wieder, wie sie war.
+  late final _platz = 'karten-${widget.fach.art}';
+  late int _zeige = PageStorage.maybeOf(context)?.readState(context, identifier: '$_platz-zahl') as int? ?? _schwung;
+
+  void _mehr() {
+    setState(() => _zeige += _schwung * 2);
+    PageStorage.maybeOf(context)?.writeState(context, _zeige, identifier: '$_platz-zahl');
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -489,7 +499,7 @@ class _LadeState extends State<_Lade> {
         if (widget.karten.length > _zeige)
           Padding(
             padding: const EdgeInsets.only(top: MMass.s16),
-            child: MKnopf(text: l.kab_mehr(widget.karten.length - _zeige), art: MKnopfArt.zweit, icon: Icons.expand_more_rounded, onPressed: () => setState(() => _zeige += _schwung * 2)),
+            child: MKnopf(text: l.kab_mehr(widget.karten.length - _zeige), art: MKnopfArt.zweit, icon: Icons.expand_more_rounded, onPressed: _mehr),
           ),
       ],
     );
@@ -513,12 +523,13 @@ class _LadeState extends State<_Lade> {
                         ),
                       ),
                     ),
-                    Expanded(child: RollFlaeche(padding: const EdgeInsets.fromLTRB(24, 32, 24, 36), child: karten)),
+                    Expanded(child: RollFlaeche(key: PageStorageKey(_platz), padding: const EdgeInsets.fromLTRB(24, 32, 24, 36), child: karten)),
                     Padding(padding: const EdgeInsets.only(top: 20, right: 24), child: zuKnopf),
                   ],
                 ),
               )
             : RollFlaeche(
+                key: PageStorageKey(_platz),
                 padding: EdgeInsets.fromLTRB(16, rand.top + 8, 16, rand.bottom + 32),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,

@@ -174,13 +174,63 @@ Merle kniet auf einmal neben euch. „Ich kann das nicht bezahlen“, sagt sie z
 = The cake
 Drei Stockwerke, zwölf Zinnen und oben ein Fähnchen. Eine Nacht lang stand sie zwischen Kartoffeln und Verbrechen. Sie hat nicht einen Krümel verloren.
 = Three storeys, twelve battlements and a little flag on top. For a whole night it stood between potatoes and crime. It hasn’t lost a single crumb.
-+griff tragen9 gibt=m_torte_getragen
-# Sie mit Tomasz hinübertragen
-= Carry it across with Tomasz
+Tomasz steht mit geschlossenen Augen davor und geht den Weg im Kopf durch.
+= Tomasz is standing in front of it with his eyes closed, going through the route in his head.
 tomasz: Langsam. Links herum. Atmen. Nicht atmen. Jetzt wieder atmen.
 = Slowly. To the left. Breathe. Don’t breathe. Now breathe again.
 Es ist der gefährlichste Augenblick der ganzen Nacht.
 = It is the most dangerous moment of the whole night.
++griff tragen9 raetsel=r_torte9 gibt=m_torte_getragen
+# Sie mit Tomasz hinübertragen
+= Carry it across with Tomasz
+Sie steht. Tomasz zählt die Zinnen, von links nach rechts und dann sicherheitshalber zurück. Es sind immer noch zwölf.
+= It is standing. Tomasz counts the battlements from left to right, and then back again to be on the safe side. There are still twelve.
+Dann setzt er sich auf die Bank und holt alle Atemzüge nach.
+= Then he sits down on the bench and catches up on all the breaths he missed.
+@raetsel r_torte9 art=handgriff
+# Drei Stockwerke
+= Three storeys
+Trag die Torte mit Tomasz hinüber, ohne dass sie rutscht.
+= Carry the cake across with Tomasz without letting it slip.
+$ handgriff: "tragen"
+$ mit: "tomasz"
++etappe gerade sek=3.5
+„Auf drei“, sagt Tomasz. „Eins. Zwei. Warte. Kommt auf drei oder nach drei?“
+= “On three,” says Tomasz. “One. Two. Wait. Is it on three or after three?”
++etappe links sek=4.5
+„Links herum! Mein Links! Nein, deins!“
+= “To the left! My left! No, yours!”
++etappe stufe sek=4
+„Stufen. Zwei. Oder drei. Wer baut denn so etwas in eine Burg?“
+= “Steps. Two. Or three. Who puts things like that in a castle?”
++etappe gerade sek=3
+„Atmen“, sagt Tomasz. „Aber zur Seite.“
+= “Breathe,” says Tomasz. “But away from the cake.”
++etappe tuer sek=5
+„Die Tür. Bauch einziehen. Nicht atmen.“
+= “The door. Tummy in. Don’t breathe.”
++etappe rechts sek=4.5
+„Rechts herum. Paulina, leg das Klemmbrett weg und halt dir die Augen zu.“
+= “To the right. Paulina, put the clipboard down and cover your eyes.”
++etappe beine sek=5
+„Beine! Dino, da liegen deine Beine! Beide!“
+= “Legs! Dino, those are your legs lying there! Both of them!”
++etappe gerade sek=3
+„Da ist der Tisch“, flüstert Tomasz. „Nicht erschrecken. Er steht schon.“
+= “There’s the table,” whispers Tomasz. “Don’t startle it. It’s standing still.”
++rutscht
+„Halt! Alle bleiben stehen! Auch die, die sitzen!“
+= “Stop! Nobody move! That includes everybody sitting down!”
++rutscht
+Tomasz schiebt sie mit einem Finger zurück in die Mitte. Er sagt etwas auf Polnisch. Es klingt nach einem Gebet mit Butter.
+= Tomasz pushes it back to the middle with one finger. He says something in Polish. It sounds like a prayer with butter in it.
++rutscht
+„Der Ritter hat die Augen zugemacht“, sagt Tomasz. „Noch einmal. Für den Ritter.“
+= “The knight has shut his eyes,” says Tomasz. “Once more. For the knight.”
+? Kipp das Brett in die andere Richtung, sobald sie losrutscht. Lieber wenig und früh.
+= Tilt the board the other way as soon as the cake starts to slide. Better a little, and early.
+? In einer Linkskurve will sie nach rechts. In einer Rechtskurve nach links.
+= In a left turn it wants to go right. In a right turn it wants to go left.
 
 // ------------------------------------------------------------- Rätsel
 @raetsel r_buch9 art=auswahl

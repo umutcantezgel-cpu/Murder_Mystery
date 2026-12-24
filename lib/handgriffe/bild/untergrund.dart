@@ -2,29 +2,30 @@ import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
 
-import '../../ui/pfade.dart';
 import 'stift.dart';
 
 part 'untergrund_orte.dart';
 part 'untergrund_winkel.dart';
+part 'untergrund_buehne.dart';
 
 /// Worauf die Spuren liegen (Feld `grund`). Gemalt wird einmal in ein Bild.
 /// [groesse] ist die Fläche in Einheiten der Szene.
 const untergruende = [
   'schreibtisch', 'dielen', 'parkett', 'teppich', 'laeufer', 'erde', 'gras', 'stein', 'pflaster', 'fliesen', 'sand', 'schnee', //
   'asphalt', 'samt', 'leinen', 'metall', 'papier', 'kork', 'wasser', //
-  'fenster', 'eisfenster', 'fensterplatz', 'klavier', 'schreibmaschine', 'schrank', 'regal', 'wand', 'uhrkasten', 'muenztelefon',
+  'fenster', 'eisfenster', 'fensterplatz', 'klavier', 'schreibmaschine', 'schrank', 'regal', 'wand', 'uhrkasten', 'muenztelefon', //
+  'sessel', 'steintuer', 'tor', 'kessel', 'hutschachtel', 'nische', 'liegestuhl', 'untermregal',
 ];
 
 /// Wände um die Fläche (Feld `rahmen`): eine Schublade, ein Koffer, ein Kamin, eine Grube, ein Handschuhfach.
-const einfassungen = ['schublade', 'koffer', 'kiste', 'kamin', 'ofen', 'grube', 'handschuhfach'];
+const einfassungen = ['schublade', 'koffer', 'kiste', 'kamin', 'ofen', 'grube', 'handschuhfach', 'eimer', 'dose'];
 
 class Untergrund {
   Untergrund(this.c, this.groesse, int samen, {this.farbe}) : s = Stift(c, samen);
 
   /// Oberkanten der drei Bretter im Regal, als Anteil der Höhe.
   static const borde = [0.36, 0.61, 0.855];
-  static const schrankboden = 0.87, fensterbank = 0.88, wandfuss = 0.8, fensterteppich = 0.33;
+  static const schrankboden = 0.87, fensterbank = 0.88, wandfuss = 0.8, fensterteppich = 0.33, nischenboden = 0.84;
 
   /// Höhe der Kleiderstange, wenn die Fläche [h] hoch ist. Ein Mantel reicht fast bis zum Boden.
   static double stange(double h) => math.max(h * 0.13, h * schrankboden - 40);
@@ -34,6 +35,7 @@ class Untergrund {
     'regal' => borde,
     'schrank' || 'uhrkasten' => const [schrankboden],
     'wand' => const [0.85],
+    'nische' => const [nischenboden - 0.03],
     'fenster' || 'eisfenster' => const [fensterbank],
     'fensterplatz' => const [fensterbank * (1 - fensterteppich)],
     _ => const [],
@@ -113,6 +115,22 @@ class Untergrund {
         _uhrkasten(farbe ?? const Color(0xFF55321C));
       case 'muenztelefon':
         _muenztelefon(farbe ?? const Color(0xFF6E767E));
+      case 'sessel':
+        _sessel(farbe ?? const Color(0xFF7A2C36));
+      case 'steintuer':
+        _steintuer(farbe ?? const Color(0xFFB8976A));
+      case 'tor':
+        _tor(farbe ?? const Color(0xFF5E7258));
+      case 'kessel':
+        _kessel(farbe ?? const Color(0xFFB87340));
+      case 'hutschachtel':
+        _hutschachtel(farbe ?? const Color(0xFFA86A7C));
+      case 'nische':
+        _nische(farbe ?? const Color(0xFF7C7870));
+      case 'liegestuhl':
+        _liegestuhl(farbe ?? const Color(0xFFD9A63A));
+      case 'untermregal':
+        _untermregal(farbe ?? const Color(0xFF7C7870));
       default:
         _schreibtisch(farbe ?? const Color(0xFF5A351D));
     }
@@ -542,11 +560,14 @@ class Untergrund {
   /// Was innerhalb der Wände liegt.
   Rect get innen => alles.deflate(_wandstaerke);
 
+  /// Die Öffnung der Einfassung [art]: Eimer und Dose sind oval, alles andere eckig.
+  Path oeffnung(String art) => _eck(innen, art == 'eimer' || art == 'dose' ? innen.shortestSide * 0.46 : 0);
+
   /// Die Wände werfen Schatten nach innen.
-  void wandschatten() {
-    final ring = Path()..fillType = PathFillType.evenOdd..addRect(alles)..addRect(innen);
+  void wandschatten([String art = '']) {
+    final loch = oeffnung(art), ring = Path()..fillType = PathFillType.evenOdd..addRect(alles)..addPath(loch, Offset.zero);
     c.save();
-    c.clipRect(innen);
+    c.clipPath(loch);
     c.drawPath(
       ring.shift(const Offset(1.4, 2)),
       Paint()
@@ -559,8 +580,9 @@ class Untergrund {
   /// Wände ringsum: tiefer als die Fläche, mit Schatten nach innen.
   void fasse(String art) {
     final d = _wandstaerke, innen = this.innen;
-    wandschatten();
+    wandschatten(art);
     if (art == 'handschuhfach') return _handschuhfach();
+    if (art == 'eimer' || art == 'dose') return _eimer(henkel: art == 'eimer');
     if (art == 'grube') {
       c.save();
       c.clipPath(Path()..fillType = PathFillType.evenOdd..addRect(alles)..addPath(s.klecks(innen.center, innen.width / 2 + d * 0.2, innen.height / 2 + d * 0.2, ecken: 30, unruhe: 0.04), Offset.zero));

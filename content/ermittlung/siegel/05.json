@@ -2023,11 +2023,9 @@
   },
   {
    "id": "r_brot",
-   "art": "reihe",
+   "art": "handgriff",
    "titel": "Das Brot der Königin",
-   "text": [
-    "Dreitausend Jahre altes Zwiebelbrot. In welcher Reihenfolge wird es etwas?"
-   ],
+   "text": [],
    "hilfen": [
     "Zuerst kommen die Tränen. Zuletzt kommt die Geduld.",
     "Kneten kann man erst, wenn alles in der Schüssel ist. Formen kann man erst nach dem Kneten."
@@ -2035,13 +2033,93 @@
    "geloest": [
     "Alle wollen kneten. Also bekommt jeder ein Stück Teig, und jeder drückt am Ende ein Zeichen in seinen Fladen. Pip einen Kiesel. Adelheid einen Knopf. Konrad eine Schraube."
    ],
-   "teile": [
-    "Drei Zwiebeln schneiden und dabei weinen.",
-    "Mehl und Wasser zu den Zwiebeln geben.",
-    "Mit beiden Händen kneten, bis nichts mehr klebt.",
-    "Acht flache Fladen formen und auf die heiße Platte legen.",
-    "Den Deckel daraufsetzen und auf keinen Fall nachsehen."
-   ]
+   "szene": {
+    "titel": "Das Brot der Königin",
+    "auftrag": "Back das Zwiebelbrot, so wie es an der Wand steht.",
+    "handgriff": "kochen",
+    "gefaess": "schuessel",
+    "ort": "zelt",
+    "anfang": "Dreitausend Jahre altes Zwiebelbrot. In welcher Reihenfolge wird es etwas?",
+    "tipps": [
+     {
+      "text": "Zuerst kommen die Tränen. Zuletzt kommt die Geduld."
+     },
+     {
+      "text": "Kneten kann man erst, wenn alles in der Schüssel ist. Formen kann man erst nach dem Kneten."
+     }
+    ],
+    "schritte": [
+     {
+      "id": "zwiebeln",
+      "tat": "schneiden",
+      "anzahl": 3,
+      "name": "Zwiebeln",
+      "text": "Drei Zwiebeln schneiden und dabei weinen."
+     },
+     {
+      "id": "mehl",
+      "tat": "streuen",
+      "name": "Mehl",
+      "text": "Mehl und Wasser zu den Zwiebeln geben.",
+      "frueh": "An der Wand weint zuerst jemand. Das Mehl kommt danach."
+     },
+     {
+      "id": "wasser",
+      "tat": "giessen",
+      "mit": true,
+      "name": "Wasser",
+      "text": "Mehl und Wasser zu den Zwiebeln geben.",
+      "frueh": "Noch gibt es nichts, was nass werden möchte."
+     },
+     {
+      "id": "kneten",
+      "tat": "kneten",
+      "runden": 10,
+      "text": "Mit beiden Händen kneten, bis nichts mehr klebt.",
+      "gut": "Nichts klebt mehr. Nur an Pip klebt alles."
+     },
+     {
+      "id": "platte",
+      "tat": "formen",
+      "anzahl": 8,
+      "name": "Eisenplatte",
+      "text": "Acht flache Fladen formen und auf die heiße Platte legen.",
+      "frueh": "Heiß ist die Platte schon. Aber darauflegen kannst du bisher nur gute Absichten."
+     },
+     {
+      "id": "deckel",
+      "tat": "deckel",
+      "sek": 7,
+      "name": "Deckel",
+      "text": "Den Deckel daraufsetzen und auf keinen Fall nachsehen.",
+      "gut": "Der Deckel geht hoch. Acht goldene Brote sehen dich an, und keiner im Zelt sagt etwas.",
+      "frueh": "Unter diesem Deckel würde nur Luft backen."
+     }
+    ],
+    "rufe": [
+     {
+      "id": "weint",
+      "text": "Pip reicht dir sein Taschentuch. Er braucht es gleich selbst zurück."
+     },
+     {
+      "id": "weint",
+      "text": "Jetzt weint das ganze Zelt. Konrad sagt, es sei der Sand."
+     },
+     {
+      "id": "erst",
+      "text": "So klebt es noch an allem, was Hände hat. Erst kneten."
+     },
+     {
+      "id": "nachsehen",
+      "text": "Idris legt die Hand auf den Deckel. „Dreitausend Jahre“, sagt er. „Und Sie schaffen keine drei Minuten.“"
+     },
+     {
+      "id": "nachsehen",
+      "text": "„Ich habe nichts gesehen“, sagt Pip. Er steht auf einer Kiste."
+     }
+    ]
+   },
+   "funde": {}
   }
  ],
  "schluesse": [

@@ -7,11 +7,13 @@ import '../abend/abend_speicher.dart';
 import '../app/router.dart';
 import '../geschichte/geschichte.dart';
 import '../l10n/lookup.dart';
+import '../l10n/sprache.dart';
 import '../meta/meta_store.dart';
+import '../zeitung/bote.dart';
 import 'schnellstart.dart';
 
 /// Hält das Menü am App-Symbol passend: Liegt ein Abend bereit, steht „Abend fortsetzen“ mit seinem Titel ganz oben,
-/// bei der langen Geschichte das nächste Kapitel.
+/// bei der langen Geschichte das nächste Kapitel. Die Zeitung von morgen liegt ebenfalls bereit ([Zeitungsbote]).
 /// Sitzt einmal um die ganze App und zeichnet selbst nichts.
 class SymbolMenue extends StatefulWidget {
   const SymbolMenue({super.key, required this.child});
@@ -59,6 +61,7 @@ class _SymbolMenueState extends State<SymbolMenue> {
     }
     final titel = (await AbendSpeicher.lesen())?['titel'] as String?;
     if (!Schnellstart.gibtEs) return;
+    unawaited(Zeitungsbote.bringe(_l, _meta.zeitung, sprache.value));
     final geschichte = await (_geschichte ??= Geschichte.laden());
     if (!mounted) return;
     Schnellstart.instanz.setzen([

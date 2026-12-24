@@ -6,7 +6,7 @@
         "titel": "Der Ascheneimer",
         "auftrag": "Kalte Asche. Pinsle frei, was darunter liegt.",
         "grund": "metall",
-        "rahmen": "ofen",
+        "rahmen": "eimer",
         "belag": "asche",
         "grundfarbe": "4A4C50",
         "streu": ["kiesel", "kohle"],
@@ -177,6 +177,7 @@
         "titel": "Der Eiskübel",
         "auftrag": "Kalte Finger! Räum das Eis beiseite.",
         "grund": "metall",
+        "rahmen": "eimer",
         "grundfarbe": "9FB4C2",
         "funde": [
           {"id": "bund", "was": "schluesselbund", "x": 52, "y": 52, "fakt": "f_fundort_olli", "gross": 1.4, "name": "Ein Schlüsselbund", "text": "Eiskalt. Er lag ganz unten."},
@@ -226,6 +227,7 @@
         "person": "johanna",
         "titel": "Bitte lächeln",
         "auftrag": "Joanna hält alles fest. Bis auf eine Sache.",
+        "schlussmiene": "ruhig",
         "satz": "„Ich habe jemandem versprochen, nichts zu sagen“, sagt sie und dreht das Handy langsam zu dir. „Von Zeigen war keine Rede.“",
         "schritte": [
           {"art": "ton", "text": "Joanna hält dir das Handy vors Gesicht. „Kinn runter, Schultern locker. Du guckst wie ein Passbild.“", "miene": "freundlich", "antworten": [{"text": "Zeig mir lieber die Bilder von heute.", "gut": 1, "antwort": "„Welche Bilder?“, fragt sie, mit einem Handy voller Bilder in der Hand.", "miene": "misstrauisch"}, {"text": "Und wer fotografiert eigentlich dich?", "gut": 2, "antwort": "Das Handy sinkt. „Keiner“, sagt sie. „Ich bin auf keinem einzigen Bild von heute. Ist mir gerade erst aufgefallen.“", "miene": "traurig"}, {"text": "Dein Handy ist ab jetzt ein Beweisstück.", "gut": 0, "antwort": "Sie drückt es an die Brust. „Das ist kein Beweisstück. Das ist praktisch mein Arm.“", "miene": "erschrocken"}]},
@@ -239,6 +241,7 @@
         "person": "enes",
         "titel": "Noch ein Glas",
         "auftrag": "Bei Damir beginnt jedes Gespräch mit Tee.",
+        "schlussmiene": "ruhig",
         "satz": "Er schiebt beide Gläser beiseite. „Ich saß am Ostende der Theke, als es schepperte“, sagt er. „Ich erzähle es dir so, wie es war.“",
         "schritte": [
           {"art": "ton", "text": "Damir stellt ein Teeglas vor dich hin und dreht die Untertasse, bis sie gerade steht. „Zucker? Sag nichts. Du siehst nach zwei Stück aus.“", "miene": "freundlich", "antworten": [{"text": "Zwei Stück. Und setz dich dazu, du stehst seit Stunden.", "gut": 2, "antwort": "Er sieht sich um, als müsste er jemanden um Erlaubnis fragen. Dann sitzt er. „Das ist heute mein erstes eigenes Glas“, sagt er.", "miene": "freundlich"}, {"text": "Danke, für mich keinen Tee.", "gut": 1, "antwort": "„Keinen Tee“, wiederholt er, als hättest du etwas sehr Trauriges gesagt, und schenkt ein.", "miene": "traurig"}, {"text": "Für Tee ist jetzt keine Zeit.", "gut": 0, "antwort": "„Für Tee ist immer Zeit“, sagt er und poliert weiter. „Nur für Fragen nicht.“", "miene": "aergerlich"}]},
@@ -278,6 +281,7 @@
         "person": "tim",
         "titel": "Lass mal, ich schau",
         "auftrag": "Tim erklärt gern alles. Außer einer Sache.",
+        "schlussmiene": "ruhig",
         "satz": "Er nimmt die Stirnlampe ab und dreht sie in den Händen. „Wenn ich dir das jetzt sage, lachst du bitte nicht. Es ist kein Witz.“",
         "schritte": [
           {"art": "gesicht", "saetze": [{"text": "„So ein alter Keller hat seine eigenen Launen.“", "miene": "ruhig"}, {"text": "„Die Leitungen hier sind älter als meine Oma.“", "miene": "freundlich"}, {"text": "„Also an mir liegt so etwas grundsätzlich nie.“", "miene": "freundlich", "verrat": "erschrocken"}, {"text": "„Im Dunkeln suche ich immer zuerst meine Stirnlampe.“", "miene": "ruhig"}], "antwort": "Der Schraubenzieher rutscht ihm vom Ohr. „Habe ich das gerade gesagt?“, fragt er. „Komisch. Hat ja gar keiner gefragt.“"},
@@ -319,6 +323,7 @@
         "titel": "Ein schönes Licht",
         "auftrag": "Fatma versteckt ihre Hände. Frag nicht warum.",
         "fund": "ring",
+        "schlussmiene": "ruhig",
         "satz": "Sie legt beide Hände auf den Tisch, mit den Handflächen nach oben. „Sieh sie dir an“, sagt sie. „Den Ring auch. Ich halte still.“",
         "schritte": [
           {"art": "ton", "text": "Fatma lächelt an dir vorbei. „Das Licht hier ist schön“, sagt sie leise. „Fast wie Honig.“ Ihre Hände stecken tief in den Ärmeln.", "miene": "misstrauisch", "antworten": [{"text": "Ist dir kalt?", "gut": 1, "antwort": "„Ein bisschen“, sagt sie und zieht die Ärmel noch weiter vor.", "miene": "ruhig"}, {"text": "Welche Farbe hätte dieser Abend, wenn du ihn malst?", "gut": 2, "antwort": "Sie denkt lange nach. „Bis Mitternacht Safran“, sagt sie. „Danach habe ich keine Farbe mehr.“ Eine Hand kommt zum Vorschein.", "miene": "traurig"}, {"text": "Was versteckst du da?", "gut": 0, "antwort": "„Nichts“, sagt sie. Es ist das leiseste Nichts, das du je gehört hast.", "miene": "erschrocken"}]},

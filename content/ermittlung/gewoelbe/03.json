@@ -1589,33 +1589,67 @@
   },
   {
    "id": "r_strom",
-   "art": "auswahl",
+   "art": "handgriff",
    "titel": "Zehn und nicht mehr",
-   "text": [
-    "Die alte Sicherung schafft zehn. Alles darüber, und es knallt wieder. Welche vier Dinge dürfen an?"
-   ],
+   "text": [],
    "hilfen": [
     "Kessel und Heizstrahler sind die Vielfraße. Lass sie aus.",
-    "Eins und drei und vier und zwei. Das passt genau.",
+    "Schalte alles einzeln ein und merk dir die Nadel. Eins und drei und vier und zwei, das passt genau.",
     "Lichterkette, Kühlschrank, Treppe, Verstärker."
    ],
-   "geloest": [
-    "„Den Kühlschrank zuerst“, ruft der Burgwart von oben auf der Treppe. Niemand weiß, wie er dorthin gekommen ist. Diyar führt ihn zurück zum Sessel."
-   ],
-   "loesung": [
-    0,
-    2,
-    3,
-    5
-   ],
-   "optionen": [
-    "Die Lichterkette im Gewölbe braucht eins",
-    "Der Punschkessel braucht sieben",
-    "Der Kühlschrank mit den Erbsen braucht drei",
-    "Die Lampen auf der Treppe brauchen vier",
-    "Die Heizstrahler brauchen acht",
-    "Emres Verstärker braucht zwei"
-   ]
+   "geloest": [],
+   "szene": {
+    "titel": "Zehn und nicht mehr",
+    "auftrag": "Vier Dinge sollen laufen. Bei mehr als zehn knallt es wieder.",
+    "handgriff": "sicherungen",
+    "grenze": 10,
+    "anzahl": 4,
+    "verbraucher": [
+     {
+      "id": "kette",
+      "name": "Lichterkette",
+      "braucht": 1,
+      "text": "Im Gewölbe geht die Lichterkette an. Die Nadel zuckt nur kurz, wie ein Augenlid."
+     },
+     {
+      "id": "kessel",
+      "name": "Punschkessel",
+      "braucht": 7,
+      "text": "Der Punschkessel blubbert sofort los, als hätte er die ganze Zeit nur Luft geholt. Die Nadel springt."
+     },
+     {
+      "id": "kuehlschrank",
+      "name": "Kühlschrank",
+      "braucht": 3,
+      "text": "Der Kühlschrank mit den Erbsen schüttelt sich und summt dann, als wäre nichts gewesen."
+     },
+     {
+      "id": "treppe",
+      "name": "Treppe",
+      "braucht": 4,
+      "text": "Auf der Treppe wird es hell. Jemand ruft „Danke“. Jemand anderes ruft „Autsch“."
+     },
+     {
+      "id": "strahler",
+      "name": "Heizstrahler",
+      "braucht": 8,
+      "text": "Die Heizstrahler werden warm, und der ganze Kasten knistert. Adnan tritt einen Schritt zurück."
+     },
+     {
+      "id": "verstaerker",
+      "name": "Verstärker",
+      "braucht": 2,
+      "text": "Emres Verstärker brummt. Gleich darauf brummt Emre."
+     }
+    ],
+    "knall": [
+     "Es knallt. Zwanzig Leute sagen gleichzeitig „Ach“. Adnan findet noch eine Sicherung, rechte Tasche, unter einem halben Keks.",
+     "Wieder dunkel. „War ich nicht“, ruft Emre aus dem Gewölbe.",
+     "Die nächste Sicherung steckt in Adnans Schuh. Er fragt sich das auch."
+    ],
+    "ende": "„Den Kühlschrank zuerst“, ruft der Burgwart von oben auf der Treppe. Niemand weiß, wie er dorthin gekommen ist. Diyar führt ihn zurück zum Sessel."
+   },
+   "funde": {}
   }
  ],
  "schluesse": [

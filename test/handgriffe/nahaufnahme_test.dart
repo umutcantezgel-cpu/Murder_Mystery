@@ -148,6 +148,26 @@ void main() {
     await t.pumpWidget(const SizedBox());
   });
 
+  testWidgets('Wer an einem Fund zieht oder ihn lange drückt, nimmt ihn auf', (t) async {
+    await zeigeHandgriff(t, schreibtischSzene);
+    await t.dragFrom(stelle(t, 34, 40), const Offset(150, 60));
+    await t.pump();
+    await t.dragFrom(stelle(t, 34, 40), const Offset(-60, 40));
+    await warte(t);
+    expect(find.text('Ein halbes Blatt'), findsOneWidget);
+    await t.pumpWidget(const SizedBox());
+
+    await zeigeHandgriff(t, schreibtischSzene, schluessel: const ValueKey('lang'));
+    await t.dragFrom(stelle(t, 34, 40), const Offset(150, 60));
+    await t.pump();
+    final finger = await t.startGesture(stelle(t, 34, 40));
+    await t.pump(const Duration(milliseconds: 900));
+    await finger.up(timeStamp: const Duration(seconds: 2));
+    await warte(t);
+    expect(find.text('Ein halbes Blatt'), findsOneWidget);
+    await t.pumpWidget(const SizedBox());
+  });
+
   testWidgets('Nur mit Tasten: lenken, greifen, sichern, zurück', (t) async {
     var zurueck = false;
     await zeigeHandgriff(t, const {

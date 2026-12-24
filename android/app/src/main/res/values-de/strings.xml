@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="zeitung">Der Laternenbote</string>
+    <string name="zeitung_beschreibung">Die Titelseite von heute. Antippen führt zu Kreuzworträtsel und Suchbild.</string>
+    <string name="zeitung_leer">Eine frische Ausgabe liegt vor der Tür.</string>
+</resources>

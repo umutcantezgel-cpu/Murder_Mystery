@@ -72,6 +72,19 @@ FAECHER = {
     'wunderkerzen': (['Wunderkerzen', 'Sparklers'], ['Ein Streichholz, und dann von Hand zu Hand.', 'One match, and then from hand to hand.'], 'streichholzschachtel', None),
     'aufschneiden': (['Scherenarbeit', 'Scissor work'], ['Langsam an der Kante entlang.', 'Slowly along the edge.'], 'schere', None),
     'schleifen': (['Schleifstein', 'Grindstone'], ['Tritt das Pedal und halt die Klinge an den Stein.', 'Work the pedal and hold the blade to the stone.'], 'saege', None),
+    'regler': (['Mischpult', 'Mixing desk'], ['Zieh Regler herunter, bis nur noch eine Stimme übrig ist.', 'Pull down the faders until only one voice is left.'], 'jukebox', None),
+    'waehlscheibe': (['Wählscheibe', 'Rotary dial'], ['Finger hinein, drehen, loslassen. Früher hatte man Zeit.', 'Finger in, turn, let go. People used to have time.'], 'zettel', None),
+    'einschenken': (['Einschenken', 'Pouring'], ['Genau bis zum Strich und keinen Tropfen mehr.', 'Exactly up to the line and not a drop more.'], 'teetasse', None),
+    'zwinkern': (['Nicht zwinkern', 'Don’t blink'], ['Lieg still, solange die Kamera hinsieht.', 'Lie still while the camera is watching.'], 'filmrolle', None),
+    'bilderschrift': (['Bilderschrift', 'Picture writing'], ['Such mit der Laterne, was an der Wand steht.', 'Use the lantern to find what the wall says.'], 'skarabaeus', None),
+    'zwerge': (['Zwölf Zwerge', 'Twelve gnomes'], ['Jeder bekommt sein Schild, und jeder hat eine Meinung.', 'Everyone gets a sign, and everyone has an opinion.'], 'gartenzwerg', None),
+    'trocknen': (['Zum Trocknen', 'Drying off'], ['Drehen, bevor es einläuft.', 'Turn it before it shrinks.'], 'scheit', None),
+    'tragen': (['Vorsichtig tragen', 'Handle with care'], ['Zu zweit, im gleichen Schritt, und nichts darf kippen.', 'Two of you, in step, and nothing may tip over.'], 'torte', None),
+    'kurve': (['Messkurven', 'Readings'], ['Spul zurück, bis die Linie sich verrät.', 'Wind back until the line gives itself away.'], 'papiere', None),
+    'sicherungen': (['Sicherungen', 'Fuses'], ['Schalte, bis es hält. Oder bis es knallt.', 'Flip switches until it holds. Or until it bangs.'], 'sicherung', None),
+    'taschenuhr': (['Taschenuhren', 'Pocket watches'], ['Deckel auf, und dann noch einen Deckel.', 'Open the lid, and then another lid.'], 'uhr', None),
+    'kochen': (['Am Herd', 'At the stove'], ['Erst rühren, dann reden.', 'Stir first, talk later.'], 'zwiebel', None),
+    'maschine': (['Alte Maschinen', 'Old machines'], ['Hahn, Klappe, Kurbel, Hebel. Aber in welcher Reihenfolge?', 'Tap, flap, crank, lever. But in which order?'], 'schraube', None),
 }
 
 # --- Frische Aufgaben -------------------------------------------------------------

@@ -165,7 +165,7 @@ class _VermittlungState extends HandgriffZustand<Vermittlung> {
     if (_spiel.geschafft) _kurbelt = false;
     if (_spiel.fertig && !fertig) {
       ruheTasten();
-      if (_spiel.mitKurbel) Klang.instanz.spiele('telefon', laut: 0.5);
+      if (_spiel.mitKurbel) Klang.instanz.einmal('szene_freizeichen', laut: 0.6);
       setState(() {});
     }
     return lebt || _schnur != null;

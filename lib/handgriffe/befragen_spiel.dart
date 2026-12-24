@@ -86,12 +86,14 @@ class Befragung {
   Befragung(Map<String, Object?> szene)
     : person = szene.text('person'),
       schluss = szene.text('satz'),
+      schlussmiene = Gespraechsschritt._miene(szene, 'schlussmiene', PortraitStimmung.freundlich),
       schritte = [for (final s in szene.liste('schritte')) Gespraechsschritt.aus(s)];
 
   final String person;
 
   /// Womit die Person zu erzählen anfängt.
   final String schluss;
+  final PortraitStimmung schlussmiene;
   final List<Gespraechsschritt> schritte;
 
   int _i = 0;
