@@ -40,6 +40,7 @@ def main() -> int:
     alle = ['FontManifest.json', 'AssetManifest.bin.json']
     alle += [s['asset'] for f in bleibt for s in f['fonts']]
     alle += ['fonts/fallback/Roboto-Regular.ttf', 'assets/kulissen/haelfte_1.webp']
+    alle += sorted(f'assets/plakate/klein/{p.name}' for p in (assets / 'assets/plakate/klein').glob('*.webp'))
     alle += ['content/party/akten.json', 'content/geschichte/geschichte.json', 'content/ermittlung/index.json']
     alle += ['content/einsaetze/index.json', 'content/beschattung/index.json']
     alle += [f'content/party/{a}/besetzung.json' for a in akten]
