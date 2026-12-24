@@ -30,8 +30,11 @@ List<String> _waehle<F>(Rng r, int s, List<F> faelle, List<_Hinweis<F>> alle) {
   return [for (final h in genommen) h.text]..shuffleMit(r);
 }
 
-/// Alle Reihenfolgen von 0 bis [n] − 1.
-List<List<int>> _folgen(int n) {
+/// Alle Reihenfolgen von 0 bis [n] − 1, bei acht Gästen über vierzigtausend: einmal aufgeschrieben, danach nur noch gelesen.
+List<List<int>> _folgen(int n) => _folgenJe[n] ??= _schreibeFolgen(n);
+final _folgenJe = <int, List<List<int>>>{};
+
+List<List<int>> _schreibeFolgen(int n) {
   final aus = <List<int>>[], jetzt = <int>[];
   void weiter() {
     if (jetzt.length == n) return aus.add([...jetzt]);
