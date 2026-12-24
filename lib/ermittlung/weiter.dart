@@ -53,8 +53,8 @@ Zug? _suche(ErmittlungsStand stand) {
   return rest.first;
 }
 
-/// Der Schritt als Notiz auf dem Block.
-String schrittSatz(L l, Zug z, String Function(String person) name) => switch (z.art) {
+/// Der Schritt als Notiz auf dem Block. [name] kennt Personen und, unter `ding:…`, Möbel, Lampen und Türen.
+String schrittSatz(L l, Zug z, String Function(String id) name) => switch (z.art) {
   ZugArt.verbinden => l.ermittlung_weiter_verbinden,
   ZugArt.pruefen => l.ermittlung_weiter_pruefen(z.fakt!.titel),
   ZugArt.fragen => l.ermittlung_weiter_fragen(name(z.person!)),
@@ -62,9 +62,10 @@ String schrittSatz(L l, Zug z, String Function(String person) name) => switch (z
   ZugArt.zeigen => l.ermittlung_weiter_zeigen(name(z.person!), z.fakt!.titel),
   ZugArt.ansehen => l.ermittlung_weiter_ansehen(z.stelle!.titel),
   ZugArt.berichten => l.ermittlung_bericht_schreiben,
-  ZugArt.ausprobieren || ZugArt.erzaehlen => l.ermittlung_weiter_umsehen,
+  ZugArt.ausprobieren => l.ermittlung_weiter_ausprobieren(name(z.id)),
+  ZugArt.erzaehlen => l.ermittlung_weiter_umsehen,
 };
 
 /// Derselbe Schritt als Ziel für den Zettel oben, wenn sonst keines dasteht.
-Ziel? schrittZiel(L l, ErmittlungsStand stand, String Function(String person) name) =>
+Ziel? schrittZiel(L l, ErmittlungsStand stand, String Function(String id) name) =>
     switch (weiter(stand)) { null => null, final z => Ziel({'id': 'schritt:${z.id}', 'text': schrittSatz(l, z, name)}) };

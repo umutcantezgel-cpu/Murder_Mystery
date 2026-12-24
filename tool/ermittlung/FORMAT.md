@@ -212,6 +212,8 @@ Zwischen den Tischdecken liegt eine einzelne Socke. Sie sieht aus, als hätte si
 = Among the tablecloths lies a single sock. It looks as if it has plans.
 @ding lamp_8_1 aus
 ```
+- Auch was nicht aufgeht (Pflanze, Bank, Auto, Rüstung), bekommt so seinen Text: Man sieht es sich einmal an. Nur flache Dinge am Boden (Papiere, Läufer) gehen nicht, dafür nimmt man eine Stelle.
+- Braucht ein Ziel ein `@ding` (über `gibt=`, auch auf dem Weg über ein Ereignis), trägt es in der Welt ein goldenes Zeichen.
 - Der Text steht da, wenn man es zum ersten Mal benutzt; `! ` sagt, was man merkt, solange es verschlossen ist (`zu=` nennt, was gelten muss, damit es aufgeht).
 - Zustand zu Beginn: `offen` oder `aus`. In Räume, deren Türen alle verschlossen sind, führt auch „Wohin?“ nicht; Stellen darin brauchen dasselbe `wenn=`.
 - Eine Stelle an einem Möbel oder an einer Tür (`ort=tuer_…`) geht vor: Dann öffnet man über die Stelle, und das Möbel bleibt danach offen stehen.

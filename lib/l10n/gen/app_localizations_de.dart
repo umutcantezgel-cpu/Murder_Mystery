@@ -7600,6 +7600,11 @@ class LDe extends L {
   }
 
   @override
+  String ermittlung_weiter_ausprobieren(String was) {
+    return 'Noch auszuprobieren: $was';
+  }
+
+  @override
   String get ermittlung_weiter_umsehen => 'Sieh dich noch einmal um';
 
   @override

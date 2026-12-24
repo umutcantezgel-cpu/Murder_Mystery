@@ -206,6 +206,8 @@ class _Spieler {
     return [
       for (final st in s.stellen)
         if (s.offen(st)) () => _stelle(st),
+      for (final d in k.dinge.keys)
+        if (!s.weiss('ding:$d') && !s.verschlossen(d)) () => _ding(d),
       for (final p in s.personen.keys)
         if (s.gespraechMit(p) != null || s.verhoerMit(p) != null) ...[
           if (!s.gegruesst(p) || s.themen(p).any((x) => !s.gefragt(x))) () => _person(p),
@@ -243,6 +245,22 @@ class _Spieler {
       await lies();
       await warte(3);
     }
+  }
+
+  Future<void> _ding(String d) async {
+    wo = 'Ding $d';
+    await hinaus();
+    final kachel = karte.dingKachel(d);
+    if (kachel == null) {
+      await melde('steht nicht auf der Karte');
+      stand.benutze(d);
+      return;
+    }
+    karte.benutzeDing(kachel.$1, kachel.$2);
+    await lies();
+    if (stand.weiss('ding:$d')) return;
+    await melde('lässt sich nicht benutzen');
+    stand.benutze(d);
   }
 
   Future<void> _raetsel(Raetsel r) async {

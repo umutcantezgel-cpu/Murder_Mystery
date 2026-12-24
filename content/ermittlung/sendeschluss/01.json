@@ -1870,7 +1870,8 @@
  "schluesse": [
   {
    "aus": [
-    "sd_brille"
+    "sd_brille",
+    "sd_dolch"
    ],
    "zeilen": [
     "Neben der Brille lag der Brieföffner. Du hast ihn einmal in die Hand genommen und wieder hingelegt. Er war kalt und viel zu schwer für Briefe."

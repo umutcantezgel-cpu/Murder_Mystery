@@ -6948,6 +6948,14 @@
       }
     }
   },
+  "ermittlung_weiter_ausprobieren": "Noch auszuprobieren: {was}",
+  "@ermittlung_weiter_ausprobieren": {
+    "placeholders": {
+      "was": {
+        "type": "String"
+      }
+    }
+  },
   "ermittlung_weiter_umsehen": "Sieh dich noch einmal um",
   "ermittlung_am_rand": "Am Rand gefunden: {da} von {alle}",
   "@ermittlung_am_rand": {

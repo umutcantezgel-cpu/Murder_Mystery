@@ -973,10 +973,13 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
     if (_stand.berichtOffen || _stand.zuEnde || _stand.offeneWahl != null) return null;
     final offen = _stand.ziele.where((z) => !_stand.erreicht(z)).firstOrNull;
     // Solange noch erzählt wird, kommt das nächste Ziel vielleicht von selbst.
-    return offen ?? (_stand.anstehend != null ? null : schrittZiel(L.of(context), _stand, (p) => _sprecher(p)?.name ?? ''));
+    return offen ?? (_stand.anstehend != null ? null : schrittZiel(L.of(context), _stand, _wieHeisst));
   }
 
-  void _ziele() => _oeffne(() => ZieleFenster(stand: _stand, name: (p) => _sprecher(p)?.name ?? '', merk: _zielMerk, onZu: _zu, onNotizbuch: _notizbuch, onRueckblick: _stand.notizbuch.length < 3 ? null : () => _rueckblick(danach: _ziele, vonSelbst: false)));
+  /// Name einer Person oder, unter `ding:…`, eines Möbels mit seinem Zimmer.
+  String _wieHeisst(String id) => id.startsWith('ding:') ? _karte.dingName(id.substring(5)) : _sprecher(id)?.name ?? '';
+
+  void _ziele() => _oeffne(() => ZieleFenster(stand: _stand, name: _wieHeisst, merk: _zielMerk, onZu: _zu, onNotizbuch: _notizbuch, onRueckblick: _stand.notizbuch.length < 3 ? null : () => _rueckblick(danach: _ziele, vonSelbst: false)));
   void _bericht() => _oeffne(tut: 'bericht', () => BerichtFenster(stand: _stand, onZu: _zu, onRichtig: _zu));
 
   void _orte() => _oeffne(() {

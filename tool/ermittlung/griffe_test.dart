@@ -2,7 +2,8 @@
 // Aufbau, abgeschnittener Text, Text über den Rand hinaus.
 //   GERAET=quer,klein SPRACHE=en flutter test --no-pub tool/ermittlung/griffe_test.dart
 // KAP nennt Kapitel, NUR eine Art (`tonband`), BILD=1 legt zu jedem Fund ein Bild nach build/bild/griffe/, BILD=alle zu
-// jeder Aufgabe, SCHRIFT vergrößert die Schrift.
+// jeder Aufgabe, SCHRIFT vergrößert die Schrift. TIPP=1 drückt nur auf „Tipp“ und „Fertig“ und nennt Aufgaben, die sich so
+// nicht lösen lassen: Wer gar nicht weiterweiß, bliebe dort stecken.
 import 'dart:convert';
 import 'dart:io';
 import 'dart:ui' as ui;
@@ -17,7 +18,7 @@ import 'package:mordakte/handgriffe/handgriff_szene.dart';
 import 'package:mordakte/handgriffe/raetsel_szene.dart';
 import 'package:mordakte/l10n/gen/app_localizations.dart';
 import 'package:mordakte/l10n/sprache.dart' as app;
-import 'package:mordakte/stil/thema.dart';
+import 'package:mordakte/stil/stil.dart';
 import 'package:mordakte_core/mordakte_core.dart' show LookDef;
 
 import '../../test/party_widgets/hilfe.dart' show echteSymbole;
@@ -36,7 +37,7 @@ class _Platte extends AssetBundle {
 
 void main() {
   final umgebung = Platform.environment;
-  final geraete = (umgebung['GERAET'] ?? 'handy').split(','), sprache = umgebung['SPRACHE'] ?? 'de', nur = umgebung['NUR'], bild = umgebung['BILD'];
+  final geraete = (umgebung['GERAET'] ?? 'handy').split(','), sprache = umgebung['SPRACHE'] ?? 'de', nur = umgebung['NUR'], bild = umgebung['BILD'], tipp = umgebung['TIPP'] != null;
   final schrift = double.parse(umgebung['SCHRIFT'] ?? '1');
   final kapitel = umgebung['KAP']?.split(',') ?? ((jsonDecode(File('content/ermittlung/index.json').readAsStringSync()) as Map)['kapitel'] as List).cast<String>();
   final platte = _Platte();
@@ -66,6 +67,7 @@ void main() {
         if (nur != null && nur != art && nur != r.id) continue;
         for (final geraet in geraete) {
           t.view.physicalSize = geraeteMasse[geraet]!;
+          var fertig = false;
           await t.pumpWidget(RepaintBoundary(
             key: rahmen,
             child: MaterialApp(
@@ -82,7 +84,7 @@ void main() {
                   daten: g.daten,
                   wer: switch (szene['person']) { final String p => wer(p), _ => null },
                   leute: wer,
-                  onFertig: (_) {},
+                  onFertig: (_) => fertig = true,
                   onZurueck: () {},
                 ),
               ),
@@ -108,6 +110,24 @@ void main() {
                 ..writeAsBytesSync(png!.buffer.asUint8List());
               b.dispose();
             });
+          }
+          if (tipp) {
+            var mal = 0;
+            for (var n = 0; n < 700 && !fertig; n++) {
+              await t.pump(const Duration(milliseconds: 100));
+              final knopf = find.byKey(const Key('handgriff-tipp')).hitTestable();
+              final weiter = find.byWidgetPredicate((w) => w is MKnopf && w.art == MKnopfArt.haupt && w.onPressed != null).hitTestable();
+              if (n % 5 == 4 && weiter.evaluate().isNotEmpty) {
+                await t.tap(weiter.last, warnIfMissed: false);
+              } else if (n % 5 == 0 && knopf.evaluate().isNotEmpty) {
+                mal++;
+                await t.tap(knopf.last, warnIfMissed: false);
+              }
+            }
+            if (!fertig) {
+              funde.add('[$geraet $sprache] ${r.id} ($art): mit $mal Tipps nicht gelöst');
+              stdout.writeln(funde.last);
+            }
           }
           await t.pumpWidget(const SizedBox());
           await t.pump(const Duration(seconds: 6));

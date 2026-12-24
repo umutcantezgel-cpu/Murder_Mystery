@@ -2,21 +2,25 @@ import '../l10n/sprache.dart';
 import 'kapitel.dart';
 import 'stand.dart';
 import 'weiter.dart';
+import 'zuege.dart';
 
 /// Welche Stellen und Personen das Ziel, das gerade oben steht, selbst beim Namen nennt.
 ///
 /// Nur sie tragen in der Welt das goldene Zeichen mit Pfeil am Bildrand. Verraten wird dabei
 /// nichts: Was der Zieltext nennt, zählt nur, wenn man dort auch weiterkommt. Was erst eine
-/// Hilfe nennt, zählt, sobald man sie gelesen hat.
-({Set<String> stellen, Set<String> personen}) wohin(ErmittlungsStand stand, String Function(String person) name) {
+/// Hilfe nennt, zählt, sobald man sie gelesen hat. Möbel und Lampen sehen aus wie jedes andere:
+/// Braucht das Ziel eines, ist es immer dabei.
+({Set<String> stellen, Set<String> personen, Set<String> dinge}) wohin(ErmittlungsStand stand, String Function(String person) name) {
   final ziel = stand.ziele.where((z) => !stand.erreicht(z)).firstOrNull;
   // Steht gerade kein Ziel da oder will man geführt werden, zeigt das Zeichen auf den nächsten Schritt.
   if (ziel == null || stand.gefuehrt(ziel)) {
     final schritt = stand.berichtOffen || stand.zuEnde ? null : weiter(stand);
-    return (stellen: {?schritt?.stelle?.id}, personen: {?schritt?.person});
+    return (stellen: {?schritt?.stelle?.id}, personen: {?schritt?.person}, dinge: {if (schritt?.art == ZugArt.ausprobieren) schritt!.id.substring('ding:'.length)});
   }
   final gesagt = _worte(ziel.text), geholfen = _worte(stand.hilfen(ziel).join(' '));
   final fehlt = ziel.fertig.where((m) => !stand.weiss(m)).toSet();
+  // Manche Ziele warten auf ein Ereignis; dann zählt, was dem noch fehlt.
+  final dafuer = {...fehlt, for (final e in stand.kapitel.ereignisse) if (fehlt.contains('ereignis:${e.id}')) ...e.wenn};
   bool gemeint(String titel, Iterable<String> bringt, bool Function() lohnt) {
     final w = _worte(titel);
     return w.any(gesagt.contains) && bringt.any(fehlt.contains) || w.any(geholfen.contains) && lohnt();
@@ -30,6 +34,10 @@ import 'weiter.dart';
     personen: {
       for (final p in stand.personen.keys)
         if (gemeint(name(p), _sagt(stand, p), () => stand.hatNeues(p) || _sagt(stand, p).any(fehlt.contains))) p,
+    },
+    dinge: {
+      for (final d in stand.kapitel.dinge.values)
+        if (d.gibt.any((m) => dafuer.contains(m) && !stand.weiss(m)) && !stand.verschlossen(d.id)) d.id,
     },
   );
 }

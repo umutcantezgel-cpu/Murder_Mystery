@@ -2113,6 +2113,7 @@
   "ermittlung_weiter_verhoeren": "To confront: {wer}",
   "ermittlung_weiter_zeigen": "Still to show {wer}: {was}",
   "ermittlung_weiter_ansehen": "Still to look at: {was}",
+  "ermittlung_weiter_ausprobieren": "Still to try: {was}",
   "ermittlung_weiter_umsehen": "Take another look around",
   "ermittlung_am_rand": "Found along the way: {da} of {alle}",
   "ermittlung_plan": "Floor plan",

@@ -224,7 +224,7 @@ class ZieleFenster extends StatefulWidget {
   final VoidCallback onZu;
 
   /// Wie jemand heißt, für den nächsten Schritt.
-  final String Function(String person)? name;
+  final String Function(String id)? name;
   final ZielMerk? merk;
 
   /// „Was bisher geschah“ noch einmal ansehen.

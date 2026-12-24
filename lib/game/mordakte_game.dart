@@ -2221,9 +2221,9 @@ class MordakteGame extends Game with KeyboardEvents {
     for (final k in _kleines) {
       if (k.aktion case final aktion?) consider(ActionTarget(id: k.id, label: aktion, kind: 'kleines', x: k.x, y: k.y, z: k.z + 0.3, name: k.name), dist(_px, _py, k.x, k.y));
     }
-    // Freie Möbel und Türen nur, wenn sonst nichts in Reichweite ist.
-    if (_dingSzene case final dinge? when best == null && me.life == LifeState.alive) {
-      final gewollt = _bevorzugtesZiel == null ? null : _dingVon(_bevorzugtesZiel!);
+    // Freie Möbel und Türen nur, wenn sonst nichts in Reichweite ist oder man genau darauf getippt hat.
+    final gewollt = _bevorzugtesZiel == null ? null : _dingVon(_bevorzugtesZiel!);
+    if (_dingSzene case final dinge? when (best == null || gewollt != null) && me.life == LifeState.alive) {
       for (var y = _py.floor() - 1; y <= _py.floor() + 1; y++) {
         for (var x = _px.floor() - 1; x <= _px.floor() + 1; x++) {
           final d = _scene?.propAt[Pt(x, y)] ?? _tuerAn(x, y);

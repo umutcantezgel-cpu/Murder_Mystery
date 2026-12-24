@@ -7575,6 +7575,11 @@ class LEn extends L {
   }
 
   @override
+  String ermittlung_weiter_ausprobieren(String was) {
+    return 'Still to try: $was';
+  }
+
+  @override
   String get ermittlung_weiter_umsehen => 'Take another look around';
 
   @override

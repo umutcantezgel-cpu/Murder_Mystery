@@ -12739,6 +12739,12 @@ abstract class L {
   /// **'Noch anzusehen: {was}'**
   String ermittlung_weiter_ansehen(String was);
 
+  /// No description provided for @ermittlung_weiter_ausprobieren.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch auszuprobieren: {was}'**
+  String ermittlung_weiter_ausprobieren(String was);
+
   /// No description provided for @ermittlung_weiter_umsehen.
   ///
   /// In de, this message translates to:

@@ -658,6 +658,10 @@ def lies(d, id_):
     aus['raetsel'] = []
     for b in d.alle('raetsel'):
         aus['raetsel'].append(raetsel(d, b, id_))
+    for b in d.alle('schluss'):
+        # Im Notizbuch lässt sich erst ab zwei Karten etwas verbinden.
+        if len(set(liste(b.id))) < 2:
+            raise Fehler(f'Zeile {b.nr}: @schluss braucht mindestens zwei Fakten')
     aus['schluesse'] = [b.nimm({'aus': liste(b.id), 'zeilen': b.zeilen()}, 'gibt') for b in d.alle('schluss')]
     aus['ziele'] = [b.nimm({'id': b.id, 'text': titel(b), 'hilfen': b.worte_text('?')}, 'wenn', 'fertig') for b in d.alle('ziel')]
     aus['dinge'] = []
