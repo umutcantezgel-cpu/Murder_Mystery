@@ -581,10 +581,28 @@ class Beschattung extends Schleichen {
       for (final l in alle) {
         _laufe(l, takt);
       }
+      if (ziel.zuSehen && (_spuren.isEmpty || dist(_spuren.last.$1, _spuren.last.$2, ziel.x, ziel.y) > 0.5)) _spuren.add((ziel.x, ziel.y));
     }
+    _hinterIhr = _suchePlatz();
     _merkZeit = bis;
     _spuren.clear();
     _gnade = 2.5;
+  }
+
+  /// Nach dem Vorspulen: eine Stelle auf ihrem eigenen Weg, von der aus man sie gut sieht.
+  (double, double)? get hinterIhr => _hinterIhr;
+  (double, double)? _hinterIhr;
+
+  (double, double)? _suchePlatz() {
+    final (zx, zy) = ziel.zuSehen ? (ziel.x, ziel.y) : _spuren.lastOrNull ?? (ziel.x, ziel.y);
+    (double, double)? best;
+    for (final (x, y) in _spuren.reversed.take(24)) {
+      final d = dist(x, y, zx, zy);
+      if (d > 7 || !raster.canStand(x, y, Tuning.playerRadius) || _strahl(zx, zy, x, y, moebel: false) < d - 0.05) continue;
+      best = (x, y);
+      if (d > 4.2) break;
+    }
+    return best;
   }
 
   @override
