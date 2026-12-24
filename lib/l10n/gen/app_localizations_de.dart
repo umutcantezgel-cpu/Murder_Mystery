@@ -14873,6 +14873,12 @@ class LDe extends L {
   String get zeuge_ruf_klar => 'Ich sehe es genau vor mir.';
 
   @override
+  String get zeitung_schein_sender => 'Heute Nacht funkt jemand. Wo?';
+
+  @override
+  String get zeitung_schein_kurz => 'Ein Krimi, und du machst den Ton';
+
+  @override
   String get zeitung_schein_zug => 'Augen auf: Wer saß am Fenster?';
 
   @override

@@ -297,8 +297,8 @@ GoRouter buildRouter(AppState app, {String initialLocation = Routes.start, Abend
     GoRoute(
       path: Routes.aufSendung,
       pageBuilder: (c, s) {
-        final q = s.uri.queryParameters;
-        return _fade(c, s, _zurueckNach(Routes.detektei, AufSendungSeite(key: ValueKey(q['fall'] ?? q['band']), los: q['los'] == '1', fall: q['fall'], band: q['band'], von: q['von'], zurueck: Routes.detektei)));
+        final q = s.uri.queryParameters, zurueck = _woher(s);
+        return _fade(c, s, _zurueckNach(zurueck, AufSendungSeite(key: ValueKey(q['fall'] ?? q['band'] ?? q['tag']), los: q['los'] == '1', heute: q['tag'] == 'heute', fall: q['fall'], band: q['band'], von: q['von'], zurueck: zurueck)));
       },
     ),
     GoRoute(path: Routes.sendungsrunde, pageBuilder: (c, s) => _fade(c, s, _zurueckNach(Routes.gemeinsam, SendungsrundeSeite(key: ValueKey(Ermittlungsrunde.laufend.value?.kapitel?.lauf))))),

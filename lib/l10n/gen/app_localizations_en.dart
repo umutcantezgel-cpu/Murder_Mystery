@@ -14827,6 +14827,12 @@ class LEn extends L {
   String get zeuge_ruf_klar => 'I can see it before me.';
 
   @override
+  String get zeitung_schein_sender => 'Someone is on the air tonight. Where?';
+
+  @override
+  String get zeitung_schein_kurz => 'A thriller, and you make the sounds';
+
+  @override
   String get zeitung_schein_zug => 'Eyes open: who was at the window?';
 
   @override

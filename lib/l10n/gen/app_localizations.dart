@@ -23897,6 +23897,18 @@ abstract class L {
   /// **'Ich sehe es genau vor mir.'**
   String get zeuge_ruf_klar;
 
+  /// No description provided for @zeitung_schein_sender.
+  ///
+  /// In de, this message translates to:
+  /// **'Heute Nacht funkt jemand. Wo?'**
+  String get zeitung_schein_sender;
+
+  /// No description provided for @zeitung_schein_kurz.
+  ///
+  /// In de, this message translates to:
+  /// **'Ein Krimi, und du machst den Ton'**
+  String get zeitung_schein_kurz;
+
   /// No description provided for @zeitung_schein_zug.
   ///
   /// In de, this message translates to:
