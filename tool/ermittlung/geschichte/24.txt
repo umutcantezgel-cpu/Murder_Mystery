@@ -2586,17 +2586,17 @@ $ bild: "reling"
 = Call out
 Er hält die Karte unter die Lampe. Seine Lippen bewegen sich nicht.
 = He holds the card under the lamp. His lips aren’t moving.
-+moment nochmal24
++moment nochmal24 klang=szene_kartezittert
 # Winken
 = Wave
 Er liest es noch einmal. Dann dreht er die Karte um, sieht das Bild an und dreht sie wieder zurück.
 = He reads it again. Then he turns the card over, looks at the picture and turns it back.
-+moment schnee24
++moment schnee24 klang=szene_flockefort
 # „Haben Sie es?“ fragen
 = Ask “Have you got it?”
 Eine Flocke fällt auf die Karte. Er pustet sie weg, sehr vorsichtig, wie von etwas, das schläft.
 = A snowflake lands on the card. He blows it away, very carefully, as if from something that is asleep.
-+moment gesicht24
++moment gesicht24 klang=szene_schniefen
 # Husten
 = Cough
 Er wischt sich mit dem Hemdsärmel übers Gesicht. Erst links. Dann beide Seiten.
