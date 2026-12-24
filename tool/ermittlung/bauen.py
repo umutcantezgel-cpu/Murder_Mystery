@@ -863,7 +863,9 @@ def pruefe(k, orte, raeume, dinge, figuren, bleibende, ausfuehrlich):
     f += [f'Thema „{x}“ gibt es zweimal' for x in sorted(set(doppelt)) if doppelt.count(x) > 1]
     for g in k.get('gespraeche', []):
         for t in g['themen']:
-            if f'thema:{t["id"]}' not in getan:
+            # Wer es vorher versäumt hat, kann es hier nachholen: `wenn=!f_x gibt=f_x`.
+            nachgeholt = any(f'!{x}' in t.get('wenn', []) for x in t.get('gibt', []))
+            if not nachgeholt and f'thema:{t["id"]}' not in getan:
                 f.append(f'Thema „{t["id"]}“ kommt nie dran')
     for z in k.get('ziele', []):
         if not gilt(z.get('fertig'), da):

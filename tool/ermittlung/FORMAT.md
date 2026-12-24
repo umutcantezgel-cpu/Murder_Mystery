@@ -95,6 +95,7 @@ butler: Dazu fällt mir nichts ein.
 ```
 
 Verhält sich jemand nach einem Ereignis ganz anders, bekommt die Person ein zweites Gespräch mit eigener Begrüßung: `@gespraech butler wenn=!ereignis:knall` und `@gespraech butler wenn=ereignis:fund`. Es gilt das letzte, dessen Bedingung passt. Passt keines, lässt sich die Person nicht ansprechen. Die Themen heißen in beiden verschieden.
+Braucht das Kapitel später etwas, das man nur im ersten Gespräch erfährt, muss es sich nachholen lassen: dieselbe Frage im zweiten Gespräch mit `wenn=!f_y gibt=f_y`. `tool/ermittlung/meiden_test.dart` findet solche Stellen.
 Zuerst der Gruß, dann Fragen, dann Antworten auf vorgelegte Fakten. `nichts` geht reihum.
 
 ```

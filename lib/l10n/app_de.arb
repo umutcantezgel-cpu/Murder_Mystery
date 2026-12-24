@@ -6903,6 +6903,52 @@
       }
     }
   },
+  "ermittlung_schritt": "Zeig mir den nächsten Schritt",
+  "ermittlung_weiter_verbinden": "Im Notizbuch gehört etwas zusammen",
+  "ermittlung_weiter_pruefen": "Genau lesen: {was}",
+  "@ermittlung_weiter_pruefen": {
+    "placeholders": {
+      "was": {
+        "type": "String"
+      }
+    }
+  },
+  "ermittlung_weiter_fragen": "Noch zu fragen: {wer}",
+  "@ermittlung_weiter_fragen": {
+    "placeholders": {
+      "wer": {
+        "type": "String"
+      }
+    }
+  },
+  "ermittlung_weiter_verhoeren": "Zur Rede stellen: {wer}",
+  "@ermittlung_weiter_verhoeren": {
+    "placeholders": {
+      "wer": {
+        "type": "String"
+      }
+    }
+  },
+  "ermittlung_weiter_zeigen": "{wer} noch etwas zeigen: {was}",
+  "@ermittlung_weiter_zeigen": {
+    "placeholders": {
+      "wer": {
+        "type": "String"
+      },
+      "was": {
+        "type": "String"
+      }
+    }
+  },
+  "ermittlung_weiter_ansehen": "Noch anzusehen: {was}",
+  "@ermittlung_weiter_ansehen": {
+    "placeholders": {
+      "was": {
+        "type": "String"
+      }
+    }
+  },
+  "ermittlung_weiter_umsehen": "Sieh dich noch einmal um",
   "ermittlung_am_rand": "Am Rand gefunden: {da} von {alle}",
   "@ermittlung_am_rand": {
     "placeholders": {

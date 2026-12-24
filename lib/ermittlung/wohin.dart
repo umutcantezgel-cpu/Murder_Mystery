@@ -1,6 +1,7 @@
 import '../l10n/sprache.dart';
 import 'kapitel.dart';
 import 'stand.dart';
+import 'weiter.dart';
 
 /// Welche Stellen und Personen das Ziel, das gerade oben steht, selbst beim Namen nennt.
 ///
@@ -9,7 +10,11 @@ import 'stand.dart';
 /// Hilfe nennt, zählt, sobald man sie gelesen hat.
 ({Set<String> stellen, Set<String> personen}) wohin(ErmittlungsStand stand, String Function(String person) name) {
   final ziel = stand.ziele.where((z) => !stand.erreicht(z)).firstOrNull;
-  if (ziel == null) return (stellen: const {}, personen: const {});
+  // Steht gerade kein Ziel da oder will man geführt werden, zeigt das Zeichen auf den nächsten Schritt.
+  if (ziel == null || stand.gefuehrt(ziel)) {
+    final schritt = stand.berichtOffen || stand.zuEnde ? null : weiter(stand);
+    return (stellen: {?schritt?.stelle?.id}, personen: {?schritt?.person});
+  }
   final gesagt = _worte(ziel.text), geholfen = _worte(stand.hilfen(ziel).join(' '));
   final fehlt = ziel.fertig.where((m) => !stand.weiss(m)).toSet();
   bool gemeint(String titel, Iterable<String> bringt, bool Function() lohnt) {

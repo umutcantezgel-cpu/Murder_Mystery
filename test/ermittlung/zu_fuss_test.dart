@@ -9,10 +9,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/ermittlung/karte.dart';
 import 'package:mordakte/ermittlung/laden.dart';
 import 'package:mordakte/ermittlung/stand.dart';
+import 'package:mordakte/ermittlung/zuege.dart';
 import 'package:mordakte/game/szenen_erweiterung.dart' show DingStand;
 import 'package:mordakte_core/mordakte_core.dart' show Pt, TileGrid, Tuning, dist;
 
-import '../../tool/ermittlung/zuege.dart';
 
 /// Alle Kacheln, die man von [von] aus zu Fuß erreicht.
 Set<Pt> _erreicht(TileGrid g, Pt von) {
@@ -51,7 +51,7 @@ void main() {
         final graph = g.daten.kanon.graph;
         final gezeigt = <String>{}, spur = <String>[];
         for (var n = 0; !s.zuEnde && n < 6000; n++) {
-          final z = zuege(s, gezeigt);
+          final z = zuege(s, gezeigt).toList();
           final raster = TileGrid(karte.scenario!.map)
             ..setGesperrt([for (final t in graph.tueren.values) if (s.verschlossen(t.id)) ...t.kacheln])
             ..setOpenDoors([for (final e in karte.dinge.entries) if (e.value == DingStand.offen) Pt(e.key.$1, e.key.$2)]);

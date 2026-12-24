@@ -3,7 +3,7 @@
 // Text, Knöpfe, die man nicht trifft, und Stellen, an denen es nicht weitergeht.
 //   KAP=geschichte_24 GERAET=handy SPRACHE=en flutter test --no-pub tool/ermittlung/durchspiel_test.dart
 // GERAET: handy, klein, quer, laptop, pc. SAAT ändert die Reihenfolge, SCHRIFT vergrößert die Schrift, BILD=1 legt zu
-// jedem Fund ein Bild nach build/bild/durchspiel/.
+// jedem Fund ein Bild nach build/bild/durchspiel/. Viele Kapitel auf einmal: tool/ermittlung/durchspielen.py
 // ignore_for_file: invalid_use_of_visible_for_testing_member
 import 'dart:convert';
 import 'dart:io';
@@ -44,10 +44,13 @@ import 'blick.dart';
 
 void main() {
   final umgebung = Platform.environment;
-  final geraete = (umgebung['GERAET'] ?? 'handy').split(',');
-  final sprache = umgebung['SPRACHE'] ?? 'de';
-  final schrift = double.parse(umgebung['SCHRIFT'] ?? '1');
-  final saat = int.parse(umgebung['SAAT'] ?? '1');
+  durchspiele(umgebung['KAP'] ?? 'geschichte_24', umgebung['GERAET'] ?? 'handy', umgebung['SPRACHE'] ?? 'de');
+}
+
+/// Ein Kapitel je Aufruf: Was das Spiel einmal geladen hat, gehört zur Uhr des ersten Tests.
+void durchspiele(String kapitel, String geraet, String sprache) {
+  final umgebung = Platform.environment;
+  final schrift = double.parse(umgebung['SCHRIFT'] ?? '1'), saat = int.parse(umgebung['SAAT'] ?? '1');
 
   setUpAll(() async {
     app.sprache.value = sprache;
@@ -56,11 +59,7 @@ void main() {
     await (FontLoader('MaterialIcons')..addFont(Future.value(ByteData.sublistView(symbole.readAsBytesSync())))).load();
   });
 
-  for (final kapitel in (umgebung['KAP'] ?? 'geschichte_24').split(',')) {
-    for (final geraet in geraete) {
-      testWidgets('$kapitel $geraet', (t) => _Spieler(t, kapitel, geraet, sprache, schrift, Random(saat), bilder: umgebung['BILD'] != null).spiele(), timeout: Timeout.none);
-    }
-  }
+  testWidgets('$kapitel $geraet $sprache', (t) => _Spieler(t, kapitel, geraet, sprache, schrift, Random(saat), bilder: umgebung['BILD'] != null).spiele(), timeout: Timeout.none);
 }
 
 class _Spieler {
@@ -443,6 +442,14 @@ class _Spieler {
         final zettel = find.byType(ZielZettel);
         if (zettel.evaluate().isEmpty || stand.berichtOffen) return;
         await tippe(zettel, 'Ziele');
+        await warte(8);
+        await pruefe();
+        // Ein Umschlag nach dem anderen, bis zum nächsten Schritt.
+        for (var n = 0; n < 6 && find.byType(Umschlag).evaluate().isNotEmpty; n++) {
+          await tippe(find.byType(Umschlag), 'Umschlag');
+          await warte(8);
+          await pruefe();
+        }
       default:
         wo = 'Notizbuch';
         await tippe(find.byIcon(Icons.menu_book_rounded), l.ermittlung_notizbuch);

@@ -12697,6 +12697,54 @@ abstract class L {
   /// **'{n, plural, one{In deinem Notizbuch passen zwei Dinge zusammen, die du noch nicht verbunden hast.} other{In deinem Notizbuch gibt es {n} Verbindungen, die du noch nicht gezogen hast.}}'**
   String ermittlung_offene_schluesse(int n);
 
+  /// No description provided for @ermittlung_schritt.
+  ///
+  /// In de, this message translates to:
+  /// **'Zeig mir den nächsten Schritt'**
+  String get ermittlung_schritt;
+
+  /// No description provided for @ermittlung_weiter_verbinden.
+  ///
+  /// In de, this message translates to:
+  /// **'Im Notizbuch gehört etwas zusammen'**
+  String get ermittlung_weiter_verbinden;
+
+  /// No description provided for @ermittlung_weiter_pruefen.
+  ///
+  /// In de, this message translates to:
+  /// **'Genau lesen: {was}'**
+  String ermittlung_weiter_pruefen(String was);
+
+  /// No description provided for @ermittlung_weiter_fragen.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch zu fragen: {wer}'**
+  String ermittlung_weiter_fragen(String wer);
+
+  /// No description provided for @ermittlung_weiter_verhoeren.
+  ///
+  /// In de, this message translates to:
+  /// **'Zur Rede stellen: {wer}'**
+  String ermittlung_weiter_verhoeren(String wer);
+
+  /// No description provided for @ermittlung_weiter_zeigen.
+  ///
+  /// In de, this message translates to:
+  /// **'{wer} noch etwas zeigen: {was}'**
+  String ermittlung_weiter_zeigen(String wer, String was);
+
+  /// No description provided for @ermittlung_weiter_ansehen.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch anzusehen: {was}'**
+  String ermittlung_weiter_ansehen(String was);
+
+  /// No description provided for @ermittlung_weiter_umsehen.
+  ///
+  /// In de, this message translates to:
+  /// **'Sieh dich noch einmal um'**
+  String get ermittlung_weiter_umsehen;
+
   /// No description provided for @ermittlung_am_rand.
   ///
   /// In de, this message translates to:
