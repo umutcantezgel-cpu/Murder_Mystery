@@ -218,9 +218,12 @@ class _Spieler {
           if (!s.gegruesst(p) || s.themen(p).any((x) => !s.gefragt(x))) () => _person(p),
           for (final (i, r) in (s.gespraechMit(p)?.reaktionen ?? const <Reaktion>[]).indexed)
             if (r.fakten.where(s.weiss).firstOrNull case final f? when gilt(r.wenn, s.weiss) && !_gezeigt.contains('${s.gespraechMit(p)?.id}:$i'))
-              () {
-                _gezeigt.add('${s.gespraechMit(p)?.id}:$i');
-                return _zeige(p, f);
+              () async {
+                final was = '${s.gespraechMit(p)?.id}:$i';
+                _gezeigt.add(was);
+                await _zeige(p, f);
+                // Kam ein Neustart dazwischen, ist die Karte noch auf der Hand.
+                if (!stand.gezeigt(p, f)) _gezeigt.remove(was);
               },
           if (s.verhoerMit(p) case final v? when v.runden[s.verhoerStand(v).runde].behauptungen.any((b) => b.bricht.any(s.weiss))) () => _verhoer(v),
         ],
@@ -264,7 +267,8 @@ class _Spieler {
     karte.benutzeDing(kachel.$1, kachel.$2);
     await lies();
     if (stand.weiss('ding:$d')) return;
-    await melde('lässt sich nicht benutzen');
+    // Türen, die einfach offen stehen und zu denen nichts geschrieben ist, benutzt niemand.
+    if (stand.kapitel.dinge[d]!.zeilen.isNotEmpty) await melde('lässt sich nicht benutzen');
     stand.benutze(d);
   }
 
