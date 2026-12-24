@@ -1,3 +1,4 @@
+// ignore_for_file: invalid_use_of_protected_member
 // Zeichen in der Welt eines Kapitels: Golden und mit Pfeil ist nur, was das Ziel oben beim
 // Namen nennt. Alles andere bleibt klein, und verraten wird nichts.
 import 'package:flame/game.dart' show GameWidget;
