@@ -15989,6 +15989,72 @@ abstract class L {
   /// **'Der Fels. Tippe, um zu klopfen.'**
   String get handgriff_klopfen_fels;
 
+  /// Handgriff Fernrohr
+  ///
+  /// In de, this message translates to:
+  /// **'Schieb das Rohr über das Bild und stell scharf.'**
+  String get handgriff_fernrohr_hilfe;
+
+  /// Handgriff Fernrohr
+  ///
+  /// In de, this message translates to:
+  /// **'{n} von {alle}'**
+  String handgriff_fernrohr_stand(int n, int alle);
+
+  /// Handgriff Fernrohr
+  ///
+  /// In de, this message translates to:
+  /// **'Schärfe'**
+  String get handgriff_fernrohr_schaerfe;
+
+  /// Handgriff Fernrohr
+  ///
+  /// In de, this message translates to:
+  /// **'Weiter links.'**
+  String get handgriff_fernrohr_links;
+
+  /// Handgriff Fernrohr
+  ///
+  /// In de, this message translates to:
+  /// **'Weiter rechts.'**
+  String get handgriff_fernrohr_rechts;
+
+  /// Handgriff Fernrohr
+  ///
+  /// In de, this message translates to:
+  /// **'Weiter oben.'**
+  String get handgriff_fernrohr_hoch;
+
+  /// Handgriff Fernrohr
+  ///
+  /// In de, this message translates to:
+  /// **'Weiter unten.'**
+  String get handgriff_fernrohr_runter;
+
+  /// Handgriff Fernrohr
+  ///
+  /// In de, this message translates to:
+  /// **'Hier ist etwas, aber weiter weg. Stell die Ferne scharf.'**
+  String get handgriff_fernrohr_ferner;
+
+  /// Handgriff Fernrohr
+  ///
+  /// In de, this message translates to:
+  /// **'Hier ist etwas, aber näher. Stell die Nähe scharf.'**
+  String get handgriff_fernrohr_naeher;
+
+  /// Handgriff Stillhalten
+  ///
+  /// In de, this message translates to:
+  /// **'Tu nichts. Drück nichts an. Schau nur hin.'**
+  String get handgriff_stille_hilfe;
+
+  /// Handgriff Stillhalten
+  ///
+  /// In de, this message translates to:
+  /// **'Er macht sich klein und geht einen Schritt zurück.'**
+  String get handgriff_stille_schreck;
+
   /// Beet bepflanzen (Handgriff Tischordnung mit bild beet)
   ///
   /// In de, this message translates to:

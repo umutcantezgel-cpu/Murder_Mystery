@@ -1,0 +1,236 @@
+import 'dart:math' as math;
+import 'dart:ui' as ui;
+
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+
+import '../klang/klang.dart';
+import '../l10n/gen/app_localizations.dart';
+import '../ui/haptics.dart';
+import 'aufgabe.dart';
+import 'bild/zehner.dart';
+import 'handgriff.dart';
+import 'rahmen.dart';
+
+/// Ganz still halten. Oben auf dem Zehner sitzt ein junger Falke und überlegt.
+/// Mit jeder ruhigen Weile geht er einen Schritt nach vorn, dann springt er. Wer
+/// unterwegs irgendetwas drückt, erschreckt ihn, und er geht einen Schritt zurück.
+class Stille extends StatefulWidget {
+  const Stille({super.key, required this.szene, required this.onFertig, required this.onZurueck});
+
+  final Map<String, Object?> szene;
+  final ValueChanged<HandgriffErgebnis> onFertig;
+  final VoidCallback onZurueck;
+
+  @override
+  State<Stille> createState() => _StilleState();
+}
+
+class _StilleState extends AufgabeZustand<Stille> {
+  /// Was einen in Versuchung führt: `text` sagt, was geschieht, `knopf`, was man jetzt gern täte.
+  late final List<Map<String, Object?>> _momente = szene.liste('momente');
+
+  int _schritt = 0;
+
+  /// Wie lange es schon ruhig ist, seit wann er sich duckt, wie weit er geflogen ist.
+  double _ruhe = 0, _schreck = 9, _flug = 0, _uhr = 0, _wo = 0;
+  VoidCallback? _danach;
+
+  late final double _weile = szene.zahl('weile', 5.5);
+  static const _flugzeit = 5.2;
+
+  @override
+  Map<String, Object?> get szene => widget.szene;
+  @override
+  ValueChanged<HandgriffErgebnis> get onFertig => widget.onFertig;
+  @override
+  VoidCallback get onZurueck => widget.onZurueck;
+  // Jeder hält für sich still; einen Stand gibt es nicht zu teilen.
+  @override
+  ValueChanged<Object>? get onStand => null;
+  @override
+  Object? get vorher => null;
+  @override
+  Object get stand => _schritt;
+  @override
+  void uebernimm() {}
+  @override
+  bool get richtig => _schritt >= _momente.length;
+  @override
+  String anleitung(L l) => l.handgriff_stille_hilfe;
+  @override
+  String? hilf(L l) => l.handgriff_stille_hilfe;
+
+  @override
+  void initState() {
+    super.initState();
+    Klang.instanz.musikWeichen(0.06, const Duration(milliseconds: 1200));
+    WidgetsBinding.instance.addPostFrameCallback((_) => mounted ? lebe() : null);
+  }
+
+  @override
+  void dispose() {
+    Klang.instanz.musikWeichen(1, const Duration(milliseconds: 1500));
+    super.dispose();
+  }
+
+  @override
+  void feiere(VoidCallback danach) {
+    _danach = danach;
+    Haptics.light();
+    lebe();
+  }
+
+  @override
+  bool takt(double dt) {
+    _uhr += dt;
+    _schreck += dt;
+    if (ende) {
+      final vor = _flug;
+      _flug = math.min(1, _flug + (ruhig ? dt * 2 : dt / _flugzeit));
+      if (vor < 0.3 && _flug >= 0.3) Klang.instanz.spiele('blatt', laut: 0.7);
+      if (vor < 1 && _flug == 1) _danach?.call();
+      return _flug < 1;
+    }
+    final hin = _schritt / math.max(1, _momente.length);
+    _wo += (hin - _wo) * math.min(1, dt * 3.2);
+    if (_schreck < 1.2) return true;
+    _ruhe += dt;
+    if (_ruhe < _weile) return true;
+    _ruhe = 0;
+    _schritt++;
+    if (richtig) pruefe();
+    return true;
+  }
+
+  /// Irgendetwas hat sich bewegt, geknackt oder gehustet.
+  void _stoere() {
+    if (ende || _schreck < 0.7) return;
+    fehler++;
+    setState(() {
+      _schreck = 0;
+      _ruhe = 0;
+      _schritt = math.max(0, _schritt - 1);
+    });
+    Haptics.heavy();
+    Klang.instanz.spiele('pech', laut: 0.35);
+    lebe();
+  }
+
+  bool _taste(KeyEvent e) {
+    final k = e.logicalKey;
+    if (k == LogicalKeyboardKey.escape || k == LogicalKeyboardKey.gameButtonB || k == LogicalKeyboardKey.keyT || k == LogicalKeyboardKey.keyN) return false;
+    if (e is KeyDownEvent) _stoere();
+    return true;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = L.of(context), m = richtig ? null : _momente[_schritt];
+    final knopf = m?.text('knopf') ?? '';
+    return HandgriffRahmen(
+      titel: szene.text('titel'),
+      auftrag: szene.text('auftrag', l.handgriff_stille_hilfe),
+      onZurueck: onZurueck,
+      onTipp: ende ? null : tipp,
+      onTaste: _taste,
+      werkzeuge: [
+        if (knopf.isNotEmpty && _ruhe > 0.8) HandgriffWerkzeug(knopf, Icons.touch_app_outlined, gewaehlt: false, onTap: _stoere),
+      ],
+      meldung: meldung ?? (ende ? null : _schreck < 2.4 ? szene.text('schreck', l.handgriff_stille_schreck) : m?.text('text')),
+      szene: Listener(
+        behavior: HitTestBehavior.opaque,
+        onPointerDown: (_) => _stoere(),
+        child: RepaintBoundary(
+          child: CustomPaint(
+            size: Size.infinite,
+            painter: _StilleMaler(wo: _wo, uhr: ruhig ? 0 : _uhr, duckt: _schreck < 1.6 ? math.min(1, _schreck * 6) * (1 - math.max(0, _schreck - 1) / 0.6).clamp(0.0, 1.0) : 0, flug: _flug, sorge: ruhig ? 0 : _ruhe / _weile),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _StilleMaler extends CustomPainter {
+  _StilleMaler({required this.wo, required this.uhr, required this.duckt, required this.flug, required this.sorge});
+
+  /// 0 steht er ganz hinten, 1 an der Kante.
+  final double wo, uhr, duckt, flug, sorge;
+
+  static final _bilder = <Ebene, ui.Picture>{};
+  static ui.Picture _bild(Ebene e) => _bilder[e] ??= () {
+    final r = ui.PictureRecorder();
+    Zehnerbild.male(Canvas(r), e);
+    return r.endRecording();
+  }();
+
+  @override
+  void paint(Canvas c, Size s) {
+    // Hochkant sieht man weniger Himmel zur Seite, dafür mehr darunter.
+    final k = s.width > s.height ? s.width / 62 : s.width / 34;
+    const kante = Offset(Zehnerbild.kante, Zehnerbild.plattform);
+    // Fliegt er, geht der Blick mit.
+    final auge = Offset.lerp(kante + const Offset(6, -4), flug <= 0 ? kante : _bahn(flug), 0.8 * Curves.easeInOut.transform(math.min(1, flug * 2.2)))!;
+    c
+      ..save()
+      ..clipRect(Offset.zero & s)
+      ..translate(s.width / 2, s.height * 0.52)
+      ..scale(k)
+      ..translate(-auge.dx, -auge.dy)
+      ..drawPicture(_bild(Ebene.fern))
+      ..drawPicture(_bild(Ebene.mitte));
+    // Hitzeflimmern: zwei helle Schlieren, die langsam wandern.
+    for (var i = 0; i < 3; i++) {
+      final y = 8.0 + i * 13 + math.sin(uhr * 0.5 + i) * 1.4;
+      c.drawLine(Offset(96, y), Offset(172, y + math.sin(uhr * 0.7 + i * 2) * 2), Paint()..strokeWidth = 1.6..color = const Color(0x0EFFFFFF));
+    }
+    if (flug <= 0) {
+      final x = ui.lerpDouble(Zehnerbild.kante + 13.5, Zehnerbild.kante + 1.9, wo)!;
+      // Kurz bevor er einen Schritt macht, hebt er die Flügel ein wenig.
+      final mut = ((sorge - 0.72) / 0.28).clamp(0.0, 1.0) * (0.35 + 0.65 * wo);
+      Zehnerbild.falke(c, Offset(x, Zehnerbild.plattform), gross: 0.98, duckt: math.max(duckt, 0.12 + 0.1 * math.sin(uhr * 1.7)), hebt: duckt > 0 ? 0 : mut, nick: math.sin(uhr * 0.9) * 0.16 + (math.sin(uhr * 0.37) > 0.8 ? 0.2 : 0));
+    } else {
+      _fliegt(c);
+    }
+    c.restore();
+  }
+
+  static const _ab = Offset(Zehnerbild.kante + 1.9, Zehnerbild.plattform);
+
+  /// Wo er ist: Er lässt sich fallen, fängt sich und kommt in einem weiten Bogen über den Turm zurück.
+  static Offset _bahn(double flug) {
+    if (flug < 0.12) return _ab + Offset(-1.6, -0.6) * (flug / 0.12);
+    final t = (flug - 0.12) / 0.88;
+    if (t < 0.24) {
+      final u = t / 0.24;
+      return _ab + Offset(-1.6 - u * 7, -4 + u * u * 19);
+    }
+    final b = Curves.easeInOutSine.transform((t - 0.24) / 0.76);
+    return _ab + Offset(-8.6 - math.sin(b * math.pi * 0.92) * 22 + b * 16, 15 - b * 34);
+  }
+
+  void _fliegt(Canvas c) {
+    if (flug < 0.12) {
+      return Zehnerbild.falke(c, _bahn(flug), gross: 0.98, hebt: 0.5 + flug / 0.24, nick: -0.2);
+    }
+    final o = _bahn(flug), d = _bahn(math.min(1, flug + 0.012)) - _bahn(flug - 0.012), t = (flug - 0.12) / 0.88;
+    // Er schaut dorthin, wohin er fliegt.
+    final rechts = d.dx > 0.02;
+    c
+      ..save()
+      ..translate(o.dx, o.dy)
+      ..scale(rechts ? -1 : 1, 1);
+    Zehnerbild.flug(
+      c,
+      Offset.zero,
+      gross: 0.86 - 0.3 * t,
+      schlag: t < 0.24 ? 1 - t * 0.6 : math.sin((t - 0.24) * 30 + 1.5) * (0.95 - t * 0.25),
+      neigung: math.atan2(-d.dy, math.max(d.dx.abs(), 0.05)).clamp(-1.1, 0.6) * 0.8,
+    );
+    c.restore();
+  }
+
+  @override
+  bool shouldRepaint(_StilleMaler alt) => alt.wo != wo || alt.uhr != uhr || alt.duckt != duckt || alt.flug != flug || alt.sorge != sorge;
+}

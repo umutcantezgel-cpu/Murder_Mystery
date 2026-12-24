@@ -1,0 +1,2397 @@
+// Zweites Buch, siebter Monat. Im Freibad stimmt die Kasse zum ersten Mal, der Zehner ist gesperrt, und hinter der Hecke sitzt jemand und zählt.
+@kapitel minuten=100 start=vor_dem_eingang_bad zeit=tag trocken akte=freibad ende=ereignis:schluss19 braucht=f_vierte13,f_muetze16 nimmt=f_frieda14,f_karte15 verborgen=altkasse:ereignis:loch19
+# Der Zehner
+= The ten
+* Dreiunddreißig Sommer lang war ein Kind zu viel in der Kasse. Jetzt fehlt es.
+= For thirty-three summers there was one child too many in the till. Now it is missing.
+
+@vorspann
+Um acht Uhr früh hat es neunundzwanzig Grad. Marlies sitzt am Schreibtisch und hat die Füße in einer Schüssel. Neben dem Telefon schmilzt ein Gummibärchen.
+= At eight in the morning it is twenty-nine degrees. Marlies is sitting at her desk with her feet in a bowl. Beside the telephone a gummy bear is melting.
+Das Telefon klingelt. „Meine Kasse stimmt“, sagt eine Frau. „Wie schön“, sagt Marlies. „Nein“, sagt die Frau. „Sie hat in dreiunddreißig Sommern kein einziges Mal gestimmt. Und seit Mittwoch stimmt sie jeden Abend. Bitte kommen Sie. Da fehlt etwas.“
+= The telephone rings. “My till is right,” says a woman. “How lovely,” says Marlies. “No,” says the woman. “In thirty-three summers it has never once been right. And since Wednesday it has been right every evening. Please come. There is something missing.”
+Das Freibad Lerchenfeld wird heute fünfundsiebzig. Um drei soll jemand vom Zehner springen, wie bei jedem Jubiläum. Nur ist der Zehner seit zwei Wochen gesperrt, und niemand sagt, warum. Um zwei kommt ein Schlosser und macht ihn auf.
+= Larkfield Lido is seventy-five years old today. At three o’clock somebody is supposed to dive from the ten, as they do at every jubilee. Except that the ten has been closed for two weeks, and nobody will say why. At two a locksmith is coming to open it.
+Walter will auch mit. Er trägt eine Badehose, seine Dienstmütze und die Posttasche. Darin steckt ein halbes Blatt, das er seit Mai nicht loswird.
+= Walter wants to come too. He is wearing swimming trunks, his postman’s cap and his postbag. In it is half a page he hasn’t been able to deliver since May.
+Milo ist schon dort. Er hat eine Dauerkarte, und seine Mutter hat Dienst bis acht. Es ist halb zehn. Am Zaun riecht es nach Sonnencreme, nach heißem Teer und ein bisschen nach Ferien.
+= Milo is there already. He has a season ticket, and his mother is on duty until eight. It is half past nine. By the fence it smells of sun cream, of hot tar and a little of holidays.
+
+@abspann
+Auf der Preistafel im Freibad Lerchenfeld steht seit Montag eine neue Zeile. „Kinder: was du hast.“ Bezahlt wird aus dreiunddreißig Dosen. Frau Rademacher hat ausgerechnet, dass es bis zum hundertsten Geburtstag reicht.
+= Since Monday there has been a new line on the price board at Larkfield Lido. “Children: whatever you’ve got.” It is paid for out of thirty-three tins. Mrs. Rademacher has worked out that it will last until the hundredth birthday.
+Abends um acht, wenn sie abgeschlossen hat, schwimmt sie eine Bahn. Auf dem Rücken. „Damit ich sehe, was ich sonst im Rücken habe“, sagt sie.
+= At eight in the evening, when she has locked up, she swims one length. On her back. “So I can see what I usually have behind me,” she says.
+Walter schafft elf Züge. Die Mütze bleibt trocken.
+= Walter can manage eleven strokes. The cap stays dry.
+Im Oktober bekommt Herr Perko Post vom Amt. „Ihr Antrag vom Mai ist eingegangen“, steht darin. „Bitte teilen Sie uns mit, ob das Laub noch oben sitzt.“
+= In October Mr. Perko gets a letter from the council. “We have received your application of May,” it says. “Please let us know whether the leaves are still sitting up there.”
+Es sitzt noch oben. Es ist rostbraun, hat schwarze Streifen und sieht aus, als hätte es sich nie vor irgendetwas gefürchtet.
+= They are. They are russet with black stripes, and they look as if they had never been afraid of anything in their lives.
+
+// ------------------------------------------------------------- Personen
+@personen ilse=hinter_der_kasse goran=am_hochstuhl dorle=an_der_turmbank stolze=am_rednerpult bibi=hinter_der_kiosktheke rui=an_den_klappstuehlen emil=am_zaun jette=am_sprungbecken marlies=unter_dem_sonnenschirm walter=kassenmitte milo=am_dreimeterbrett
+
+// ------------------------------------------------------------- Türen und Möbel
+@ding pumpen_tuer zu=raetsel:r_zahl19
+! Eine Stahltür mit einem Zahlenschloss. Daran klebt ein Zettel: „Die Zahl ist jeden Tag eine andere. Herr Perko weiß, warum.“
+= A steel door with a combination lock. There is a note stuck to it: “The number is different every day. Mr. Perko knows why.”
+@ding pumpen_stiege zu=raetsel:r_zahl19
+! Die Stiege endet vor einem Gitter. Aufmachen kann man es nur von innen.
+= The steps end at a grille. It can only be opened from the inside.
+@ding kabine_4
+„Besetzt“, sagt eine Stimme. „Seit wann?“, fragst du. „Seit Pfingsten. Ich finde das zweite Hosenbein nicht.“
+= “Occupied,” says a voice. “Since when?” you ask. “Since Whitsun. I can’t find the second trouser leg.”
+@ding fundregal
+Neunundvierzig Badeschuhe, alle links. Irgendwo hüpft ein ganzes Dorf im Kreis.
+= Forty-nine bathing shoes, all of them left ones. Somewhere an entire village is hopping in circles.
+@ding eistruhe
+Erdbeere, Zitrone, Waldmeister. Auf dem Fach mit Waldmeister klebt ein Schild: „Eins bleibt immer drin. Fragt Herrn L.“
+= Strawberry, lemon, woodruff. On the woodruff compartment there is a sign: “One always stays in. Ask Mr. L.”
+@ding kassentresor
+Im Geldschrank liegt ein Butterbrot. Das Geld liegt in der Schublade. „So kommt keiner drauf“, sagt Frau Rademacher durch die Scheibe.
+= In the safe lies a sandwich. The money is in the drawer. “Nobody will ever guess,” says Mrs. Rademacher through the glass.
+@ding verbandskasten
+Vierhundert Pflaster und ein Fach für sich. Darauf steht: „Für alles andere.“ Darin liegt ein Lutscher.
+= Four hundred plasters and one compartment all by itself. On it is written: “For everything else.” Inside is a lollipop.
+@ding spiegel_bad
+Der Spiegel hat einen Sprung. Jemand hat mit Lippenstift eine Note danebengeschrieben: „Haltung gut. Eintauchen mangelhaft.“
+= The mirror has a crack. Somebody has written a mark beside it in lipstick: “Posture good. Entry poor.”
+@ding schluesselbrett_bad
+Acht Haken. Unter dem letzten steht „Zehner“. Dort hängt kein Schlüssel, sondern ein Zettel: „Ist sicher. Bitte nicht fragen, wo.“
+= Eight hooks. Under the last one it says “Ten”. There is no key on it, only a note: “It is safe. Please don’t ask where.”
+@ding faecher_3
+Das Fach klemmt, dann springt es auf. Darin liegt ein Zettel: „Wer das liest, hat gewonnen. Bitte wieder zumachen, für den Nächsten.“
+= The locker sticks, then it flies open. Inside is a note: “If you are reading this, you’ve won. Please close it again for the next person.”
+@ding altkisten
+Eintrittskarten, noch auf der Rolle, mit Preisen in Pfennig. Auf der obersten hat jemand gerechnet, immer dieselbe Zahl, immer wieder.
+= Admission tickets, still on the roll, with prices in pfennigs. On the top one somebody has been doing sums, always the same number, over and over.
+
+// ============================================================= Erster Akt: Die Kasse stimmt
+@ziel z_ilse19 fertig=f_stimmt19
+# Frau Rademacher sitzt hinter der Kasse. Frag sie, was an einer stimmenden Kasse so schlimm ist.
+= Mrs. Rademacher is sitting behind the till. Ask her what is so bad about a till that comes out right.
+? Die Kasse ist gleich hinter der gläsernen Schwingtür.
+= The ticket office is just behind the glass swing door.
+@gespraech ilse wenn=!verhoer:v_ilse19
+Hinter einer Glasscheibe sitzt eine Frau mit einer Lesebrille an einer Kette. Vor ihr liegt ein Buch. Sie sieht es an, als hätte es geschnarcht.
+= Behind a pane of glass sits a woman with reading glasses on a chain. In front of her lies a book. She is looking at it as if it had snored.
+ilse: Einmal Detektei? Sie brauchen keine Karte. Sie sind dienstlich hier.
+= One detective agency? You don’t need a ticket. You’re here on business.
++thema stimmt19 gibt=f_stimmt19
+# Was ist so schlimm daran, dass die Kasse stimmt?
+= What is so bad about the till being right?
+ilse: Abends zähle ich die Karten. Dann zähle ich das Geld. Es ist immer zu viel Geld da. Genau eine Kinderkarte. Jeden Tag, jeden Sommer, seit ich hier sitze.
+= In the evening I count the tickets. Then I count the money. There is always too much money. By exactly one child’s ticket. Every day, every summer, for as long as I’ve been sitting here.
+ich: Und das hat Sie nie gestört?
+= And that never bothered you?
+ilse: Doch. Dreiunddreißig Sommer lang. Und seit Mittwoch stört mich, dass es weg ist.
+= It did. For thirty-three summers. And since Wednesday it bothers me that it’s gone.
+Sie rückt ihren Stempel gerade. Er war schon gerade.
+= She straightens her rubber stamp. It was straight already.
++thema buch19 wenn=f_stimmt19 gibt=f_buch19
+# Hat die Kasse wirklich nie gestimmt?
+= Was the till really never right?
+ilse: Einmal. Voriges Jahr im August, an einem Mittwoch. Hier steht es. Ich trage auch ein, was nicht stimmt. Gerade das.
+= Once. Last year in August, on a Wednesday. It’s written down here. I also enter the things that aren’t right. Those most of all.
+Sie schiebt dir das Buch durch den Schlitz, und dann noch fünf Zettel.
+= She pushes the book through the slot to you, and then five notes as well.
+ilse: Das sind die Entschuldigungen aus derselben Woche. Vor acht kommen immer dieselben fünf. Wer einmal nicht kann, schreibt mir. Unterschrieben hat keiner. Die denken, ich kenne die Schrift.
+= Those are the excuses from that same week. Before eight it’s always the same five who come. If one of them can’t make it, they write to me. Nobody has signed. They think I know the handwriting.
+ich: Und? Kennen Sie sie?
+= And do you?
+ilse: Natürlich. Aber ich hätte gern, dass Sie von allein darauf kommen. Dann habe ich nichts gesagt.
+= Of course. But I’d like you to work it out by yourself. Then I won’t have said anything.
++thema lindemann19 wenn=f_einer19 gibt=f_lindemann19
+# Herr Lindemann bezahlt jeden Tag eine Kinderkarte zu viel.
+= Every day Mr. Lindemann pays for one child’s ticket too many.
+ilse: Das habe ich nicht gesagt.
+= I didn’t say that.
+ich: Nein. Das stand auf den Zetteln.
+= No. It was in the notes.
+Sie atmet aus. Die Scheibe beschlägt ein bisschen.
+= She breathes out. The glass mists over a little.
+ilse: Er kommt jeden Morgen um sieben, immer als Erster. Er legt das Geld hin und sagt: „Stimmt so.“ Dann ist er durch das Drehkreuz, bevor ich etwas sagen kann. Er ist achtzig. Aber am Drehkreuz ist er schnell.
+= He comes at seven every morning, always the first. He puts the money down and says, “That’s all right.” Then he’s through the turnstile before I can say anything. He’s eighty. But he’s quick at the turnstile.
+ich: Und seit Mittwoch?
+= And since Wednesday?
+ilse: Seit Mittwoch nicht. Ich war bei ihm. Die Nachbarin sagt, es geht ihm glänzend. Er geht um halb fünf aus dem Haus, mit der Thermoskanne, und pfeift. Abends kommt er wieder und riecht nach Sonnencreme. Nur durch meine Tür geht er nicht!
+= Not since Wednesday. I went round to see him. The neighbour says he’s in splendid form. He leaves the house at half past four with his thermos flask, whistling. In the evening he comes back smelling of sun cream. The one thing he doesn’t do is come through my door!
++thema frueher19 wenn=f_lindemann19 gibt=f_schluessel19
+# Kennen Sie ihn schon lange?
+= Have you known him long?
+ilse: Vor mir hat er hier gesessen. Neunzehn Sommer. Dann hat er mir eines Abends den Schlüssel hingelegt. „Machen Sie das, Fräulein Rademacher“, hat er gesagt. „Sie schicken keinen weg.“
+= He sat here before me. For nineteen summers. Then one evening he put the key down in front of me. “You do it, Miss Rademacher,” he said. “You don’t send anybody away.”
+ich: Warum hat er aufgehört?
+= Why did he stop?
+ilse: Er war müde.
+= He was tired.
+Sie sagt es sehr schnell. Danach stempelt sie dreimal, und es war gar keiner da.
+= She says it very fast. Then she stamps three times, and there was nobody there.
++thema schwimmen19
+# Gehen Sie nach Feierabend auch einmal ins Wasser?
+= Do you ever go for a swim after work?
+ilse: Ich? Nein. Ich sitze ja mit dem Rücken dazu. Man gewöhnt sich daran. Es soll sehr schön sein.
+= Me? No. I sit with my back to it, you see. You get used to it. I’m told it’s very nice.
++nichts
+ilse: Das müssten Sie passend haben.
+= I’d need that in the exact change.
+ilse: Dazu steht nichts im Buch. Und was nicht im Buch steht, das habe ich nicht gehört.
+= There’s nothing about that in the book. And what isn’t in the book I haven’t heard.
+@fakt f_stimmt19 aussage
+# Die Kasse stimmt
+= The till is right
+Dreiunddreißig Sommer lang war abends genau eine Kinderkarte zu viel Geld in der Kasse. Seit Mittwoch stimmt sie. Frau Rademacher findet das beunruhigend.
+= For thirty-three summers there was too much money in the till every evening, by exactly one child’s ticket. Since Wednesday it has been right. Mrs. Rademacher finds that worrying.
+@fakt f_buch19 schrift
+# Eine Woche im August
+= A week in August
+Fünfmal hat in dieser Woche morgens einer gefehlt. Nur an einem der fünf Tage stimmte abends die Kasse.
+= Five times that week somebody was missing in the morning. On only one of the five days was the till right in the evening.
+- Montag: ein Kind zu viel
+= Monday: one child too many
+- Dienstag: ein Kind zu viel
+= Tuesday: one child too many
+- Mittwoch: stimmt, zweimal gezählt
+= Wednesday: correct, counted twice
+- Donnerstag: ein Kind zu viel
+= Thursday: one child too many
+- Freitag: ein Kind zu viel
+= Friday: one child too many
+@fakt f_lindemann19 aussage
+# Um halb fünf aus dem Haus
+= Out of the house at half past four
+Theodor Lindemann ist achtzig. Bis Dienstag kam er jeden Morgen als Erster, zahlte zu viel und sagte: „Stimmt so.“ Seit Mittwoch geht er noch früher los, pfeift und kommt nicht mehr an der Kasse vorbei.
+= Theodor Lindemann is eighty. Until Tuesday he was the first to arrive every morning, paid too much and said, “That’s all right.” Since Wednesday he has been setting off even earlier, whistling, and no longer comes past the ticket office.
+@fakt f_schluessel19 aussage
+# „Sie schicken keinen weg“
+= “You don’t send anybody away”
+Herr Lindemann saß neunzehn Sommer lang selbst an der Kasse. Eines Abends gab er Frau Rademacher den Schlüssel. Sie sagt, er war müde. Sie hat es sehr schnell gesagt.
+= Mr. Lindemann sat at the till himself for nineteen summers. One evening he gave Mrs. Rademacher the key. She says he was tired. She said it very fast.
+
+@ziel z_kasse19 wenn=f_buch19 fertig=raetsel:r_kasse19
+# An der Kasse liegen das Buch und fünf Zettel. Wer hat am Mittwoch gefehlt?
+= The book and five notes are lying by the till. Who was missing on Wednesday?
+? Das Kassenbuch liegt jetzt vor der Scheibe.
+= The account book is now lying in front of the glass.
+@stelle kassenbuch19 ort=kassentheke_2 wenn=f_buch19
+# Das Kassenbuch und fünf Zettel
+= The account book and five notes
+Fünf Zettel, fünf Handschriften. Einer ist auf der Rückseite einer Brötchentüte geschrieben, das hilft aber nicht. Hier haben alle dieselbe Bäckerei.
+= Five notes, five kinds of handwriting. One is written on the back of a paper bag from the baker’s, but that is no help. Everybody here goes to the same baker’s.
++griff zettel19 raetsel=r_kasse19
+# Die Entschuldigungen verteilen
+= Sort out the excuses
+@raetsel r_kasse19 art=gitter gibt=f_einer19
+# Fünf Entschuldigungen
+= Five excuses
+Fünf kommen jeden Morgen vor acht. In einer Woche fehlte jeden Tag ein anderer. Wer hat welchen Zettel geschrieben?
+= Five people come before eight every morning. In one week a different one was missing each day. Who wrote which note?
++links
+Herr Lindemann
+= Mr. Lindemann
+Frau Wieland
+= Mrs. Wieland
+Professor Zitz
+= Professor Zitz
+die Schwestern Bock
+= the Bock sisters
+Herr Pagel
+= Mr. Pagel
++rechts
+Mittwoch: „Lasse nach den Augen sehen.“
+= Wednesday: “Having my eyes looked at.”
+Montag: „Er hat den Badeanzug vergraben.“
+= Monday: “He has buried my swimsuit.”
+Dienstag: „Kapitel sieben ist nass geworden.“
+= Tuesday: “Chapter seven got wet.”
+Donnerstag: „Schnupfen. Allein ist es so still.“
+= Thursday: “A cold. It’s so quiet on one’s own.”
+Freitag: „War schon wach. Bin eingeschlafen.“
+= Friday: “I was up already. Fell asleep.”
++hinweise
+Herr Pagel steht um drei Uhr früh auf, damit alle anderen um sieben Brötchen haben.
+= Mr. Pagel gets up at three in the morning so that everybody else has rolls at seven.
+Frau Wieland hat einen Dackel, den sie für vernünftig hält.
+= Mrs. Wieland has a dachshund she believes to be sensible.
+Professor Zitz liest beim Rückenschwimmen.
+= Professor Zitz reads while swimming on his back.
+Die Schwestern Bock haben in sechzig Jahren noch keinen Satz einzeln zu Ende gesagt.
+= In sixty years neither of the Bock sisters has ever finished a sentence without the other.
+Herr Lindemann lebt allein, hat kein Tier und liest nur Preistafeln.
+= Mr. Lindemann lives alone, keeps no pets and reads nothing but price boards.
+? Wer würde etwas vergraben? Sicher kein Professor.
+= Who would bury something? Surely not a professor.
+? Zwei Leute schwimmen nur zu zweit. Einer schwimmt nur mit Buch.
+= Two people only ever swim as a pair. One only ever swims with a book.
+! Am Mittwoch fehlte Herr Lindemann. Und nur an diesem Mittwoch war kein Kind zu viel in der Kasse.
+= On Wednesday it was Mr. Lindemann who was missing. And only on that Wednesday was there not one child too many in the till.
+@fakt f_einer19 gedanke
+# Einer bringt das Kind mit
+= One person brings the child
+Fehlt Herr Lindemann, dann stimmt die Kasse. Er ist also der, der jeden Tag eine Kinderkarte zu viel bezahlt. Ein Kind hat er nie dabei.
+= When Mr. Lindemann is missing, the till is right. So he is the one who pays for a child’s ticket too many every day. He never has a child with him.
+
+@ziel z_walter19 fertig=f_zettel19
+# Walter steht mitten in der Kassenhalle, und alle gehen um ihn herum. Sieh dir an, was er dabeihat.
+= Walter is standing in the middle of the ticket hall, and everybody is walking round him. See what he has brought.
+? Er trägt Badehose und Dienstmütze. Man verwechselt ihn mit niemandem.
+= He is wearing swimming trunks and a postman’s cap. There is no mistaking him.
+@gespraech walter wenn=!ereignis:loch19
+Walter hält die Posttasche mit beiden Händen vor sich. Ein kleines Mädchen fragt ihn, ob er der Kapitän ist. Er überlegt ein bisschen zu lange.
+= Walter is holding the postbag in front of him with both hands. A little girl asks him whether he is the captain. He takes a little too long to think about it.
+walter: Ich bin nicht im Dienst. Nur die Mütze ist im Dienst.
+= I’m not on duty. Only the cap is on duty.
++thema zettel_w19 gibt=f_zettel19
+# Was hast du in der Tasche?
+= What have you got in the bag?
+walter: Ein halbes Blatt aus Buch siebenundsechzig. Also, eben nicht. Ich hab nur die Zeile. Die Hälfte selbst soll hier sein, hinter der Preistafel. Ich war im Mai da und im Juni zweimal. Hinter der Preistafel ist eine Wand.
+= Half a page from book sixty-seven. Well, no, I haven’t. I’ve only got the entry. The half itself is supposed to be here, behind the price board. I came in May, and twice in June. Behind the price board there’s a wall.
+ich: Und der Empfänger?
+= And the person it’s for?
+walter: Theodor Lindemann. Der ist nie zu Hause. Die Nachbarin sagt, er ist im Freibad. Und im Freibad sagt man mir, er ist nicht da. Ich glaube, der Mann ist unterwegs zwischen zwei Sätzen.
+= Theodor Lindemann. He’s never at home. The neighbour says he’s at the lido. And at the lido they tell me he isn’t here. I think the man is somewhere in between two sentences.
++thema schwimmen_w19
+# Gehst du nachher ins Wasser?
+= Are you going in the water later?
+walter: Ich sehe es mir erst mal an. Ich hab ja die Tasche.
+= I’ll have a look at it first. I’ve got the bag, haven’t I?
+ich: Die kannst du ablegen.
+= You can put it down.
+walter: Vierzig Jahre hab ich die nicht abgelegt. Das geht nicht so auf einmal.
+= In forty years I’ve never put it down. You can’t do that all at once.
++nichts
+walter: Schreib das auf und steck es ein. Ich bring es dann hin.
+= Write it down and post it. I’ll take it round then.
+walter: Meine Knie waren seit neunzehnhundertachtzig nicht an der Luft. Sie sagen dazu gar nichts.
+= My knees haven’t been out in the open since nineteen eighty. They have no comment.
+@fakt f_zettel19 schrift
+# Buch siebenundsechzig, Zeile vier
+= Book sixty-seven, line four
+Dreiunddreißig Jahre alt. Walter hat hinter der Preistafel nachgesehen. Da ist nur eine Wand.
+= Thirty-three years old. Walter has looked behind the price board. There is only a wall.
+- Was: ein Brief, und zwar die untere Hälfte
+= What: a letter, or rather its bottom half
+- Wem: Theodor Lindemann
+= Whose: Theodor Lindemann
+- Wo: Freibad, hinter der Preistafel
+= Where: the lido, behind the price board
+
+@ziel z_tafel_neu19 wenn=f_zettel19 fertig=m_neu19
+# Hinter der Preistafel soll etwas liegen. Sieh selbst noch einmal nach.
+= There is supposed to be something behind the price board. Look again for yourself.
+? Die Tafel hängt in der Kassenhalle, rechts hinten.
+= The board hangs in the ticket hall, at the back on the right.
+@stelle preistafel19 ort=preistafel_neu
+# Die Preistafel
+= The price board
+„Erwachsene vier Euro. Kinder zwei. Hunde nur am letzten Tag des Sommers, dann aber alle.“
+= “Adults four euros. Children two. Dogs only on the last day of the summer, but then all of them.”
++griff dahinter19 wenn=f_zettel19 gibt=m_neu19
+# Dahintersehen
+= Look behind it
+Eine Wand, und zwar eine sehr saubere. Auf der Rückseite der Tafel klebt ein Schild: „Aufgehängt zur Eröffnung der neuen Kasse.“
+= A wall, and a very clean one. On the back of the board there is a label: “Put up for the opening of the new ticket hall.”
+Du rechnest nach. Neu heißt hier: ein Jahr jünger als der Brief. Wenn es eine neue Kasse gibt, dann gab es auch eine alte.
+= You do the sum. New, here, means one year younger than the letter. If there is a new ticket hall, there must have been an old one.
+
+@ziel z_fotos19 wenn=m_neu19 fertig=raetsel:r_fotos19
+# Wo war die alte Kasse? Im Schaukasten vor dem Eingang hängen fünfundsiebzig Sommer.
+= Where was the old ticket office? Seventy-five summers are hanging in the display case outside the entrance.
+? Der Schaukasten steht draußen, rechts neben der Kastanie.
+= The display case is outside, to the right of the chestnut tree.
+@stelle schaukasten19 ort=schaukasten_bad
+# Fünfundsiebzig Sommer hinter Glas
+= Seventy-five summers behind glass
+Badekappen mit Blumen, Badehosen aus Wolle, ein Bürgermeister mit Schwimmreifen. In der Hitze sind sechs Fotos von ihren Nadeln gerutscht. Sie liegen unten im Kasten.
+= Bathing caps with flowers on, woollen swimming trunks, a mayor in a rubber ring. In the heat six photos have slipped off their pins. They are lying at the bottom of the case.
++griff fotos19 wenn=m_neu19 raetsel=r_fotos19
+# Die sechs Fotos wieder aufhängen
+= Put the six photos back up
+@raetsel r_fotos19 art=reihe gibt=f_altkasse19
+# Die Hecke wächst
+= The hedge is growing
+Kein Foto hat ein Datum. Aber auf fast jedem steht dieselbe Hecke. Bring sie in die richtige Reihenfolge, das älteste zuerst.
+= None of the photos is dated. But the same hedge is in almost all of them. Put them in the right order, the oldest first.
++teile
+Ein Loch, ein Zaun und zwölf Leute mit Spaten
+= A hole, a fence and twelve people with spades
+Der Turm im Gerüst, davor fünf kleine Büsche mit Schleifen
+= The tower in scaffolding, in front of it five little bushes with bows on
+Ein Mann im Kassenhaus, die Büsche reichen bis zum Fensterbrett
+= A man in a ticket booth, the bushes come up to the window sill
+Ein Bagger neben dem Kassenhaus, die Hecke sieht zum Fenster hinein
+= A digger next to the ticket booth, the hedge is looking in at the window
+Ein Band vor der neuen Kasse, hinten schaut ein Dach aus der Hecke
+= A ribbon across the new ticket hall, at the back a roof is peeping out of the hedge
+Fünfzig Jahre Lerchenfeld: Luftballons, dahinter nur noch Hecke
+= Fifty years of Larkfield: balloons, and behind them nothing but hedge
+? Hecken werden in diesem Bad nicht kürzer.
+= In this lido hedges don’t get any shorter.
+? Erst wird gebaggert, dann wird ein Band durchgeschnitten.
+= First you dig, then you cut a ribbon.
+! Zwischen dem fünften und dem sechsten Foto ist ein ganzes Haus verschwunden. Niemand hat es abgerissen. Man hat nur nicht mehr geschnitten.
+= Between the fifth photo and the sixth a whole house has disappeared. Nobody pulled it down. They just stopped cutting.
+@fakt f_altkasse19 gedanke
+# Ein Haus in der Hecke
+= A house in the hedge
+Das alte Kassenhaus wurde nie abgerissen. Es steht hinter dem Planschbecken, mitten in der Hecke. Auf einem der Fotos sieht man daneben den Wasserpilz. An der Wand hängt eine Preistafel.
+= The old ticket booth was never pulled down. It is behind the paddling pool, in the middle of the hedge. In one of the photos you can see the water mushroom beside it. There is a price board on its wall.
+
+// ------------------------------------------------------------- Der Turm
+@ziel z_turm19 fertig=f_gesperrt19,raetsel:r_fuss19,f_opa19
+# Der Zehner ist gesperrt, und keiner sagt, warum. Frag herum, und sieh dir den Turm von unten an.
+= The ten is closed, and nobody will say why. Ask around, and take a look at the tower from below.
+? Der Schwimmmeister sitzt auf dem Hochstuhl am großen Becken. Der Turm steht dahinter, am Sprungbecken.
+= The lifeguard is sitting on the high chair by the big pool. The tower is behind it, by the diving pool.
+? Draußen am Zaun steht ein Junge, der den ganzen Tag hinsieht.
+= Outside by the fence stands a boy who watches all day long.
+@gespraech goran wenn=!f_falken19
+Auf dem Hochstuhl sitzt ein großer Mann mit einer Trillerpfeife. Er beugt sich weit zu dir herunter. Dann flüstert er.
+= On the high chair sits a big man with a whistle. He leans a long way down to you. Then he whispers.
+goran: Nicht vom Rand springen, bitte.
+= No jumping from the side, please.
+ich: Ich stehe doch nur hier.
+= I’m only standing here.
+goran: Das war nicht für Sie. Das war für den Herrn da hinten.
+= That wasn’t for you. That was for the gentleman over there.
+Der Herr da hinten hat nichts gehört und springt.
+= The gentleman over there hasn’t heard a thing, and jumps.
++thema leise_g19
+# Warum flüstern Sie?
+= Why are you whispering?
+goran: Ich bin heiser.
+= I’m hoarse.
+ich: Sie klingen nicht heiser.
+= You don’t sound hoarse.
+goran: Das kommt noch.
+= It’ll come.
++thema zehner_g19 gibt=f_gesperrt19
+# Warum ist der Zehner gesperrt?
+= Why is the ten closed?
+goran: Bitte nicht fragen.
+= Please don’t ask.
+ich: Das steht schon auf dem Schild.
+= It says that on the sign.
+goran: Das Schild ist von mir. Ich sage Ihnen nur so viel: Am Turm liegt es nicht. Der Turm ist in Ordnung, jede Schraube.
+= The sign is mine. I’ll tell you this much: it isn’t the tower. The tower is fine, down to the last screw.
+Er sieht ganz kurz nach oben und dann sehr lange aufs Wasser.
+= He looks up very briefly, and then at the water for a very long time.
+goran: Wenn ich es einem sage, stehen in zehn Minuten dreihundert Leute da und zeigen mit dem Finger. Fragen Sie mich am Montag. Montag wäre wunderbar.
+= If I tell one person, there’ll be three hundred people standing there pointing in ten minutes. Ask me on Monday. Monday would be wonderful.
++thema zwei_g19 wenn=f_programm19
+# Um zwei kommt doch der Schlosser.
+= But the locksmith is coming at two.
+goran: Weil ich meinen Schlüssel nicht finde. Das ist die Wahrheit. Ich suche ihn ja nicht.
+= Because I can’t find my key. That’s the truth. I’m not looking for it, you see.
++nichts
+goran: Später. Bitte. Und ziehen Sie die Schuhe leiser aus.
+= Later. Please. And take your shoes off more quietly.
+goran: Ich habe heute schon vierhundert Kinder angeflüstert. Eins hat zugehört.
+= I’ve whispered at four hundred children today. One of them listened.
+@fakt f_gesperrt19 aussage
+# „Bitte nicht fragen“
+= “Please don’t ask”
+Der Schwimmmeister hat den Zehner selbst gesperrt. Am Turm liegt es nicht. Er flüstert, sieht nach oben und will nicht, dass dreihundert Leute mit dem Finger zeigen.
+= The lifeguard closed the ten himself. It has nothing to do with the tower. He whispers, looks up and doesn’t want three hundred people pointing.
+
+@stelle turmschild19 ort=turmkette
+# Das Schild am Turm
+= The sign on the tower
+„Gesperrt. Bitte nicht fragen.“ Darunter steht kleiner: „Auch nicht Herrn Perko.“ Die Kette davor hat ein Schloss, das jeden Abend geölt wird. Man sieht es am Glanz.
+= “Closed. Please don’t ask.” Below it, in smaller letters: “Not even Mr. Perko.” The chain in front of it has a padlock that is oiled every evening. You can tell by the shine.
++griff fuss19 raetsel=r_fuss19
+# Am Fuß des Turms in die Hocke gehen
+= Crouch down at the foot of the tower
+@raetsel r_fuss19 art=handgriff gibt=f_feder19
+# Genau unter der Kante
+= Right below the edge
+Such den Boden unter dem Zehner ab.
+= Search the ground below the ten.
+$ handgriff: "nahaufnahme"
+$ grund: "stein"
++fund feder19 was=feder x=28 y=38 gross=1.3 dreh=-24 farbe=b5673a sicht=offen
+# Eine Feder
+= A feather
+Rostbraun mit schwarzen Streifen und so lang wie dein Finger. Tauben tragen so etwas nicht.
+= Russet with black stripes and as long as your finger. Pigeons don’t wear that sort of thing.
++fund kleckse19 was=fleck x=66 y=28 gross=1.5 farbe=f4f1ea sicht=offen
+# Weiße Kleckse
+= White splashes
+Sie liegen alle in einer Reihe, genau unter der obersten Kante. Ein Maler war das nicht.
+= They are all in a row, exactly below the topmost edge. That was no painter.
++fund knaeuel19 was=pelz x=62 y=70 gross=0.42 farbe=8f8a84 sicht=offen
+# Ein graues Knäuel
+= A small grey ball
+Fell, fest zusammengerollt, so groß wie ein Daumen. Jemand hat hier oben zu Mittag gegessen und den Rest höflich zurückgegeben.
+= Fur, tightly rolled up, the size of a thumb. Somebody has had lunch up there and politely returned what was left.
++fund pommes19 was=stiftstummel x=34 y=76 gross=0.7 farbe=e8b94a sicht=lupe
+# Ein halbes Pommes frites
+= Half a chip
+Größe vier, würde Bibi sagen. Es hat Druckstellen, aber keine von Zähnen.
+= Size four, Bibi would say. It has marks on it, but they weren’t made by teeth.
++ding was=ahornblatt x=62 y=70 gross=2.2 farbe=5f8f4a lose=ja ueber=knaeuel19
++ding was=kiesel x=16 y=62 gross=0.6
+Ein Kiesel. Er liegt seit fünfundsiebzig Jahren da und hat noch nie jemanden springen sehen, der nicht vorher gezögert hat.
+= A pebble. It has been lying there for seventy-five years and has never seen anybody jump who didn’t hesitate first.
+? Unter dem Blatt liegt auch etwas.
+= There is something under the leaf, too.
+? Die Lupe findet noch eine Kleinigkeit vom Kiosk.
+= With the magnifying glass you’ll find one more little thing from the kiosk.
+! Du siehst hinauf. Zehn Meter über dir ist nur eine weiße Kante, und dahinter ist Himmel. Dann bewegt sich an der Kante etwas und ist wieder weg.
+= You look up. Ten metres above you there is only a white edge, and behind it the sky. Then something moves on the edge and is gone again.
+@fakt f_feder19 ding
+# Federn, Fell und ein Pommes frites
+= Feathers, fur and a chip
+Genau unter dem Zehner liegen eine rostbraune Feder, ein Knäuel aus Mäusefell und weiße Kleckse. Da oben ist jemand. Er mag Mäuse und neuerdings auch Pommes frites.
+= Right below the ten lie a russet feather, a ball of mouse fur and white splashes. Somebody is up there. Whoever it is likes mice and, just lately, chips.
+
+@stelle turmbank19 ort=turmbank
+# Die Bank mit Blick nach oben
+= The bench with a view upwards
+In die Lehne sind Namen geritzt, immer zwei und zwei. Nur einer steht allein: „Schwalbe“. Unter dem Sitz klemmt etwas Blaues.
+= Names have been carved into the back, always in pairs. Only one is on its own: “Swallow”. Something blue is wedged under the seat.
++griff heft_nehmen19 gibt=f_heft19
+# Das Blaue hervorziehen
+= Pull out the blue thing
+Es ist ein Schulheft. Vorn steht kein Name, nur: „Beobachtungen“. Die Schrift ist gerade und alt.
+= It is an exercise book. There is no name on the front, only: “Observations”. The handwriting is straight and old.
++griff dazusetzen19 wenn=f_falken19,!ereignis:frei19 raetsel=r_dorle19
+# Dich neben Frau Wieland setzen und Zeit haben
+= Sit down next to Mrs. Wieland and take your time
+@fakt f_heft19 schrift
+# Ein Heft mit der Aufschrift „Beobachtungen“
+= An exercise book marked “Observations”
+Es klemmte unter der Bank am Sprungturm. Die letzten Einträge sind von dieser Woche.
+= It was wedged under the bench by the diving tower. The last entries are from this week.
+- Mittwoch. Eins ist weg. Fünf Uhr zwölf. Hat sich nicht umgedreht.
+= Wednesday. One has gone. Twelve minutes past five. Didn’t look back.
+- Donnerstag. Zwei ist weg. Hat vorher geschrien.
+= Thursday. Two has gone. Screamed first.
+- Freitag. Drei ist weg. War danach bei den Pommes frites.
+= Friday. Three has gone. Was at the chips afterwards.
+- Vier bleibt. Vier hat Angst.
+= Four is staying. Four is afraid.
+- M. bringt nichts mehr. Sie ruft nur noch.
+= M. isn’t bringing anything any more. She only calls.
+
+@gespraech dorle wenn=!raetsel:r_dorle19
+Auf der Bank sitzt eine Frau im Bademantel. Auf den Rücken ist ein Vogel gestickt. Alle anderen sehen hier nach oben. Sie sieht auf ihre Zehen.
+= A woman in a bathrobe is sitting on the bench. A bird is embroidered on the back of it. Everybody else here looks up. She is looking at her toes.
+dorle: Setzen Sie sich. Man hat hier einen wunderbaren Blick. Ich kenne ihn schon.
+= Have a seat. There’s a wonderful view from here. I’ve seen it.
++thema schwalbe19 gibt=f_schwalbe19
+# Sie sind die Schwalbe?
+= You’re the Swallow?
+dorle: Sagt man. Mit fünfzehn bin ich das erste Mal da oben runter. Seitdem alle fünf Jahre, zu jedem Jubiläum. Und zweimal, weil einer gesagt hat, ich trau mich nicht.
+= So they say. I was fifteen the first time I went off the top. Every five years since then, for every jubilee. And twice because somebody said I wouldn’t dare.
+ich: Und heute um drei?
+= And today at three?
+dorle: Heute ist ja gesperrt. So ein Pech.
+= Well, it’s closed today. Such bad luck.
+Sie sagt es wie andere Leute „Schönes Wetter“.
+= She says it the way other people say “Lovely weather”.
++thema oben_d19
+# Wissen Sie, was da oben los ist?
+= Do you know what is going on up there?
+dorle: Woher denn? Ich war seit Mai nicht mehr oben. Da war die Jugendgruppe dabei. Ich hatte etwas vergessen und bin wieder hinunter.
+= How should I? I haven’t been up since May. The youth group was there. I’d forgotten something and came back down.
+ich: Was hatten Sie denn vergessen?
+= What had you forgotten?
+dorle: Das ist mir nicht mehr eingefallen.
+= I never did remember.
++nichts
+dorle: Fragen Sie den Goran. Der weiß alles und sagt nichts. Bei mir ist es umgekehrt.
+= Ask Goran. He knows everything and says nothing. With me it’s the other way round.
+dorle: Wissen Sie, was das Schönste am Springen ist? Dass man hinterher nass ist.
+= Do you know what the best thing about diving is? Being wet afterwards.
+@fakt f_schwalbe19 aussage amRand
+# Die Schwalbe
+= The Swallow
+Dorle Wieland springt seit sechsundfünfzig Jahren zu jedem Jubiläum vom Zehner. Dass er heute gesperrt ist, nennt sie Pech. Sie sah dabei sehr zufrieden aus.
+= Dorle Wieland has dived from the ten at every jubilee for fifty-six years. She calls it bad luck that it is closed today. She looked very pleased as she said it.
+
+@gespraech emil wenn=!ereignis:loch19
+Am Zaun steht ein Junge mit einem Froschhandtuch um den Hals. Seine Nase steckt zwischen zwei Drähten.
+= A boy with a frog towel round his neck is standing by the fence. His nose is stuck between two wires.
+emil: Von hier sieht man den Zehner am besten. Drinnen ist immer einer davor.
+= You get the best view of the ten from here. Inside there’s always somebody in the way.
++thema rein_e19 gibt=f_vierzig19
+# Warum gehst du nicht hinein?
+= Why don’t you go in?
+emil: Vierzig Cent. Ich warte auf vier Uhr. Da gibt es die Abendkarte, die kostet weniger.
+= Forty cents. I’m waiting for four o’clock. That’s when they have the evening ticket, it costs less.
+ich: Ich könnte dir die vierzig Cent geben.
+= I could give you the forty cents.
+emil: Von Fremden nehm ich nichts. Hat Mama gesagt.
+= I don’t take anything from strangers. Mum said so.
+ich: Da hat sie recht.
+= She’s right.
+emil: Macht nichts. Ich hab eine Banane.
+= Doesn’t matter. I’ve got a banana.
++thema opa19 gibt=f_opa19
+# Was sieht man denn noch von hier?
+= What else can you see from here?
+emil: Alles! Und von unserem Balkon noch mehr. Da drüben, dritter Stock. Morgens kommt immer ein Opa, der geht in die Hecke.
+= Everything! And even more from our balcony. Over there, third floor. Every morning there’s this grandad who goes into the hedge.
+ich: Hinter die Hecke?
+= Behind the hedge?
+emil: In die Hecke. Da beim Wasserpilz. Rein, und dann kommt er nicht wieder raus. Ich hab bis hundert gezählt. Weiter kann ich nicht.
+= Into the hedge. Over by the water mushroom. In he goes, and then he doesn’t come out again. I counted to a hundred. I can’t go any further.
++thema oben_e19
+# Und was siehst du auf dem Zehner?
+= And what can you see on the ten?
+emil: Da wohnt einer. Der traut sich nicht runter. Kann ich verstehen.
+= Somebody lives there. He’s scared to come down. I can understand that.
++nichts
+emil: Frag mich mal was mit Fröschen.
+= Ask me something about frogs.
+emil: Weiß ich nicht. Ich bin erst sieben.
+= I don’t know. I’m only seven.
+@fakt f_opa19 aussage
+# Ein Opa, der in die Hecke geht
+= A grandad who goes into the hedge
+Emil wohnt gegenüber im dritten Stock. Jeden Morgen sieht er einen alten Mann beim Wasserpilz in die Hecke gehen. Heraus kommt er nicht, jedenfalls nicht, solange Emil zählen kann.
+= Emil lives across the road on the third floor. Every morning he sees an old man go into the hedge by the water mushroom. He doesn’t come out again, or not for as long as Emil can count.
+@fakt f_vierzig19 aussage amRand
+# Vierzig Cent
+= Forty cents
+Emil fehlen vierzig Cent. Er wartet am Zaun auf die Abendkarte um vier. Von Fremden nimmt er nichts, und damit hat er recht.
+= Emil is forty cents short. He is waiting by the fence for the evening ticket at four. He doesn’t take anything from strangers, and he is right not to.
+
+// ------------------------------------------------------------- Kiosk und Wiese
+@gespraech bibi wenn=!ereignis:bereit19
+Hinter der Theke steht eine Frau mit einem gelben Kopftuch. Neben ihr steht ein Verstärker, so groß wie ein Kühlschrank. Er ist aus, und sie sieht ihn an wie einen kranken Freund.
+= Behind the counter stands a woman in a yellow headscarf. Next to her is an amplifier the size of a fridge. It is switched off, and she is looking at it as if it were a friend who had been taken ill.
+bibi: Pommes gibt es in sieben Größen. Musik gibt es in keiner.
+= Chips come in seven sizes. Music doesn’t come at all.
++thema musik19
+# Warum ist es hier so still?
+= Why is it so quiet here?
+bibi: Weil der Goran mich gebeten hat. Mit beiden Händen! Acht Jahre lang hat er mitgepfiffen, und am Mittwoch bittet er mich um Ruhe. Ich hab gefragt, warum. Da hat er sich die Pfeife in den Mund gesteckt und nicht gepfiffen.
+= Because Goran begged me. With both hands! For eight years he’s whistled along, and on Wednesday he begs me for quiet. I asked him why. So he put the whistle in his mouth and didn’t blow it.
++thema kaffee19 gibt=f_kaffee19
+# Ist Ihnen sonst noch etwas aufgefallen?
+= Have you noticed anything else?
+bibi: Hier kocht einer Kaffee, bevor ich komme. Seit sieben Wochen! Die Maschine ist noch warm, die Tasse ist gespült, und das Geld liegt daneben. Immer zu viel. Und das hier liegt obendrauf.
+= Somebody makes coffee here before I arrive. Has done for seven weeks! The machine’s still warm, the cup’s been washed, and the money’s next to it. Always too much. And this is on top.
+Sie gibt dir einen Kassenzettel. Auf der Rückseite stehen zwei Wörter in einer geraden, alten Schrift: „Stimmt so.“
+= She hands you a till receipt. On the back are three words in straight, old-fashioned handwriting: “That’s all right.”
+bibi: Ein Einbrecher, der abwäscht! Wenn der mir noch die Fritteuse macht, heirate ich ihn.
+= A burglar who does the washing-up! If he does the fryer as well, I’ll marry him.
++thema groessen19
+# Sieben Größen?
+= Seven sizes?
+bibi: Winzig, klein, normal, vernünftig, Samstag, Liebeskummer und unvernünftig.
+= Tiny, small, normal, sensible, Saturday, heartbreak and not sensible.
+ich: Wer nimmt unvernünftig?
+= Who has not sensible?
+bibi: Der Schwimmverein. Und einmal eine Frau, die hat dabei gelacht und nichts erklärt.
+= The swimming club. And once a woman who laughed the whole time and never explained.
++thema bruder19
+# Wer ist der Mann mit der Stoppuhr?
+= Who is the man with the stopwatch?
+bibi: Mein Bruder. Rui hört nichts und sieht alles. Fragen Sie ihn ruhig was. Das macht nur nie einer. Die Leute rufen ihm lieber was ins Ohr.
+= My brother. Rui hears nothing and sees everything. Go on, ask him something. Only nobody ever does. People would rather shout in his ear.
++nichts
+bibi: Keine Ahnung. Aber mit Mayo geht es.
+= No idea. But it’s bearable with mayo.
+bibi: Hören Sie das? Ich auch nicht. Schrecklich.
+= Can you hear that? Me neither. It’s awful.
+@fakt f_kaffee19 ding
+# „Stimmt so.“
+= “That’s all right.”
+Seit sieben Wochen macht sich jemand vor der Öffnung am Kiosk einen Kaffee. Er spült die Tasse, zahlt zu viel und schreibt zwei Wörter auf einen Kassenzettel. Herr Lindemann sagt genau dieselben.
+= For seven weeks somebody has been making himself a coffee at the kiosk before it opens. He washes the cup, pays too much and writes three words on a receipt. Mr. Lindemann says exactly the same ones.
+
+@gespraech rui wenn=!ereignis:bereit19
+Auf einem Klappstuhl sitzt ein Mann mit einer Stoppuhr um den Hals. Er zeigt auf sein Ohr und schüttelt den Kopf. Dann hält er dir einen Block hin. „Ich lese Lippen“, steht da. „Aber nur ordentliche.“
+= A man with a stopwatch round his neck is sitting on a folding chair. He points to his ear and shakes his head. Then he holds out a notepad to you. “I read lips,” it says. “But only tidy ones.”
++thema wer_r19
+# Sind Sie oft hier?
+= Do you come here often?
+Er schreibt schnell und ohne hinzusehen. „Jeden Tag. Ich stoppe für den Schwimmverein. Die anderen warten auf den Pfiff. Ich sehe, wann die Zehen losgehen. Ich bin immer der Erste.“
+= He writes fast and without looking. “Every day. I keep the times for the swimming club. The others wait for the whistle. I see when the toes go. I’m always first.”
++thema turm_r19 wenn=!f_falken19 gibt=f_vier19
+# Wissen Sie, was auf dem Turm los ist?
+= Do you know what is going on up on the tower?
+Er nickt sofort. Er zeigt nach oben. Dann hält er Daumen und Zeigefinger vor den Mund und macht sie auf und zu, auf und zu. Zum Schluss zeigt er vier Finger. Drei davon klappt er wieder ein.
+= He nods at once. He points up. Then he holds his thumb and forefinger in front of his mouth and opens and shuts them, open and shut. Finally he shows you four fingers. He folds three of them down again.
+ich: Was heißt das?
+= What does that mean?
+Er schreibt. „Seit sieben Wochen warte ich, dass mich das einer fragt.“ Dann muss er stoppen. Bahn drei ist losgeschwommen.
+= He writes. “I’ve been waiting seven weeks for somebody to ask me that.” Then he has to time something. Lane three has started.
++nichts
+Er hält dir den Block hin. „Bitte noch einmal. Mit Lippen.“
+= He holds the notepad out to you. “Once more, please. With lips.”
+@fakt f_vier19 aussage amRand
+# Vier Finger, drei klappen ein
+= Four fingers, three fold down
+Rui Santos weiß genau, was auf dem Turm los ist. Er weiß es seit sieben Wochen. Er zeigt nach oben, macht mit Daumen und Zeigefinger etwas auf und zu und lässt von vier Fingern einen stehen.
+= Rui Santos knows exactly what is going on up on the tower. He has known for seven weeks. He points up, opens and shuts something with thumb and forefinger, and of four fingers he leaves one standing.
+
+@gespraech stolze wenn=!ereignis:frei19
+Am Rednerpult steht eine Frau in einem violetten Kostüm und übt ohne Ton. Ihre Absätze sind schon ein Stück im Rasen versunken. Mit jeder Seite wird sie ein bisschen kleiner.
+= A woman in a purple suit is standing at the lectern, rehearsing without a sound. Her heels have already sunk into the lawn a little way. With every page she gets slightly shorter.
+stolze: Vierzehn Seiten. Ich habe alles gestrichen, was Freude macht. Man will ja fertig werden.
+= Fourteen pages. I’ve cut everything enjoyable. One does want to finish.
++thema programm19 gibt=f_programm19
+# Was ist heute geplant?
+= What is planned for today?
+stolze: Halb drei Rede. Drei Uhr Sprung vom Zehner. Danach ist Freude vorgesehen, etwa vier Minuten.
+= Half past two, speech. Three o’clock, dive from the ten. After that, enjoyment is scheduled, about four minutes.
+ich: Der Zehner ist gesperrt.
+= The ten is closed.
+stolze: Bis zwei. Um zwei kommt ein Schlosser und macht die Kette auf. Herr Perko findet seinen Schlüssel nicht. Und gesperrt ist in dieser Stadt nur, was ich unterschrieben habe.
+= Until two. At two a locksmith is coming to take the chain off. Mr. Perko can’t find his key. And in this town nothing is closed unless I have signed for it.
+ich: Und wer springt?
+= And who is going to dive?
+Sie blättert. Sie blättert noch einmal zurück.
+= She turns a page. She turns it back again.
+stolze: Das steht hier nicht.
+= It doesn’t say.
++thema amt19
+# Wofür sind Sie eigentlich zuständig?
+= What exactly are you responsible for?
+stolze: Bäder, Parkplätze und Laub. Im Sommer Bäder, im Herbst Laub. Parkplätze immer.
+= Pools, car parks and leaves. Pools in summer, leaves in autumn. Car parks always.
++nichts
+stolze: Das müssten Sie schriftlich einreichen. Dann verliere ich es wenigstens ordentlich.
+= You would have to submit that in writing. Then at least I’d lose it properly.
+stolze: Können Sie mir kurz aus dem Rasen helfen? Danke. Jetzt der andere Schuh.
+= Could you help me out of the lawn for a moment? Thank you. Now the other shoe.
+@fakt f_programm19 schrift amRand
+# Das Programm
+= The programme
+Um zwei öffnet ein Schlosser den Turm. Wer um drei springen soll, steht nirgends.
+= At two a locksmith will open the tower. Nowhere does it say who is supposed to dive at three.
+- Halb drei: Rede
+= Half past two: speech
+- Drei Uhr: Sprung
+= Three o’clock: dive
+- Danach: Freude
+= Afterwards: enjoyment
+
+@gespraech marlies wenn=!ereignis:bereit19
+Marlies liegt unter einem gelben Sonnenschirm, mit Hut, Handtasche und Strümpfen. Am Fußende steht ein Eimer. Darin stehen ihre Füße, und zwar ebenfalls in Strümpfen.
+= Marlies is lying under a yellow sunshade with her hat, handbag and stockings on. At the foot of the deckchair stands a bucket. Her feet are in it, also in stockings.
+marlies: Ich bin nicht im Dienst. Ich beobachte nur. Der Herr in der roten Hose hat sein Handtuch schon dreimal umgelegt.
+= I’m not on duty. I’m merely observing. The gentleman in the red shorts has moved his towel three times already.
++thema hamburg_m19
+# Wie geht es Enzo?
+= How is Enzo?
+marlies: Er schreibt mir jetzt Karten. Er wohnt zwei Straßen weiter. Walter bringt sie, und Enzo geht nebenher und fragt, ob sie schon da sind.
+= He writes me postcards now. He lives two streets away. Walter delivers them, and Enzo walks along beside him asking whether they’ve arrived yet.
++zeige f_heft19
+Sie liest. Sie liest es noch einmal, mit Brille.
+= She reads it. She reads it again, with her glasses on.
+marlies: Das klingt wie ein Internat. Ein sehr strenges.
+= It sounds like a boarding school. A very strict one.
++zeige f_zettel19
+marlies: Die Zeile ist von Fräulein Seidel. Sie macht das L wie eine Angelrute. Und rechts fehlt natürlich wieder der Rand.
+= That entry is Miss Seidel’s. She writes her L like a fishing rod. And of course the right-hand margin is missing again.
++zeige f_kaffee19
+marlies: „Stimmt so.“ So etwas schreibt man nicht, so etwas sagt man. Wer es trotzdem aufschreibt, sagt es sehr oft.
+= “That’s all right.” One doesn’t write that, one says it. Anybody who writes it down anyway must say it very often.
++nichts
+marlies: Darüber denke ich nach, sobald meine Füße wieder normal groß sind.
+= I’ll think about that as soon as my feet are their normal size again.
+marlies: Notiert. Legen Sie es neben den Eimer.
+= Noted. Put it next to the bucket.
+
+@gespraech jette wenn=!ereignis:bereit19
+Jette steht tropfend am Beckenrand und bewegt die Lippen.
+= Jette is standing at the edge of the pool, dripping and moving her lips.
+jette: Dreitausendvierhundertzwölf. Dreitausendvierhundertdreizehn.
+= Three thousand four hundred and twelve. Three thousand four hundred and thirteen.
++thema zaehlen19
+# Was zählst du?
+= What are you counting?
+jette: Sekunden. Milo steht seit halb neun auf dem Dreier. Er sagt, er überlegt.
+= Seconds. Milo’s been standing on the three-metre board since half past eight. He says he’s thinking.
+ich: Und du?
+= And you?
+jette: Ich bin schon neunmal gesprungen. Ich überleg hinterher.
+= I’ve jumped nine times already. I do my thinking afterwards.
++nichts
+jette: Jetzt hab ich mich verzählt. Macht nichts. Er steht ja noch.
+= Now I’ve lost count. Doesn’t matter. He’s still up there.
+
+@ziel z_milo19 fertig=f_zaun19
+# Milo steht auf dem Dreimeterbrett und kommt nicht herunter. Ruf einmal zu ihm hinauf.
+= Milo is standing on the three-metre board and isn’t coming down. Call up to him.
+? Das Brett ist am Sprungbecken, gegenüber vom Turm.
+= The board is by the diving pool, across from the tower.
+@gespraech milo wenn=!ereignis:bereit19
+Milo steht ganz hinten auf dem Dreimeterbrett. Er hat eine Badehose an und die alte Mütze auf. Mit beiden Händen hält er das Geländer fest, damit es nicht wegläuft.
+= Milo is standing right at the back of the three-metre board. He is wearing swimming trunks and the old cap. He is holding the rail with both hands so that it can’t run away.
+milo: Ich spring gleich! Ich guck nur noch!
+= I’m about to jump! I’m just having a look first!
++thema aussicht19 gibt=f_zaun19
+# Was siehst du von da oben?
+= What can you see from up there?
+milo: Jedenfalls nicht den Zehner. Da ist man zu nah dran. Mama sagt, den sieht man am besten vom Zaun. Ich hab gefragt, woher sie das weiß. Da hat sie nur gelacht. Und dann hatte sie Dienst.
+= Not the ten, anyway. You’re too close to it. Mum says you get the best view of it from the fence. I asked her how she knows. She just laughed. And then she was on duty.
++thema hoch19
+# Ist es sehr hoch?
+= Is it very high?
+milo: Von unten sind es drei Meter. Von oben sind es viel mehr. Mit den Metern stimmt was nicht.
+= From down there it’s three metres. From up here it’s a lot more. There’s something wrong with the metres.
++thema zwoelf19
+# Du hast am Telefon gesagt: Zwölf ist viel weniger. Weniger als was?
+= You said on the phone: twelve is a lot less. Less than what?
+milo: Als dreißig! Auf der Burg ist doch einer nach dreißig Jahren noch gekommen. Dann geht das mit zwölf ja auch.
+= Than thirty! At the castle somebody came after thirty years, didn’t they? So twelve must work too.
+ich: Wer soll denn kommen?
+= Who is supposed to come?
+Milo sieht aufs Wasser.
+= Milo looks at the water.
+milo: Weiß ich nicht. Ich hab noch nie gefragt. Ich überleg noch, wie man das macht.
+= I don’t know. I’ve never asked. I’m still working out how you do that.
++nichts
+milo: Kann ich das später sagen? Ich muss mich hier konzentrieren.
+= Can I tell you later? I’ve got to concentrate up here.
+milo: Gehen Sie ruhig weg. Dann guckt einer weniger.
+= You can go if you like. Then there’s one less person watching.
+@fakt f_zaun19 aussage
+# „Am besten sieht man ihn vom Zaun“
+= “You get the best view from the fence”
+Milos Mutter sagt, den Zehner sieht man am besten vom Zaun. Woher sie das weiß, hat sie nicht verraten. Sie hat nur gelacht.
+= Milo’s mother says you get the best view of the ten from the fence. She didn’t let on how she knows. She just laughed.
+
+// ------------------------------------------------------------- Die Hecke
+@schluss f_altkasse19,f_schluessel19 gibt=f_fenster19
+Wo sitzt jemand, der neunzehn Sommer lang an der Kasse gesessen hat? An der Kasse. Nur eben an der alten.
+= Where would you find somebody who sat at the till for nineteen summers? At the till. Only it’s the old one.
+@fakt f_fenster19 gedanke
+# Sein altes Fenster
+= His old window
+Theodor Lindemann ist nicht verschwunden. Er kommt nur nicht mehr zur neuen Kasse herein. Wahrscheinlich sitzt er im alten Kassenhaus, mitten in der Hecke.
+= Theodor Lindemann hasn’t disappeared. He just doesn’t come in by the new ticket hall any more. He is probably sitting in the old ticket booth, in the middle of the hedge.
+@ziel z_hecke19 wenn=f_opa19 fertig=ereignis:loch19
+# Beim Wasserpilz geht jeden Morgen jemand in die Hecke. Finde heraus, wer und wohin.
+= Every morning somebody goes into the hedge by the water mushroom. Find out who, and where to.
+? Du musst wissen, was in der Hecke steckt und wer da hineingeht. Der Schaukasten und das Kassenbuch helfen.
+= You need to know what is inside the hedge and who goes in there. The display case and the account book will help.
+? Frag Frau Rademacher, woher sie Herrn Lindemann kennt. Dann sieh dir die Hecke am Planschbecken an.
+= Ask Mrs. Rademacher how she knows Mr. Lindemann. Then take a look at the hedge by the paddling pool.
+@stelle hecke19 ort=am_heckenloch wenn=f_opa19,!ereignis:loch19
+# Die Hecke am Planschbecken
+= The hedge by the paddling pool
+Sie ist höher als zwei Leute und so dick wie ein Zimmer. Eine Amsel fliegt hinein. Man hört, wie sie drinnen auf Holz landet.
+= It is taller than two people and as thick as a room. A blackbird flies in. You can hear it landing on wood inside.
++griff zweige19 braucht=f_fenster19 gibt=m_loch19
+# Die Zweige auseinanderschieben
+= Push the branches apart
+! Blätter, Zweige und eine Wespe. Wo soll hier jemand hineingehen? Vielleicht findest du die Tür leichter, wenn du weißt, was dahinter steht und wer davor.
+= Leaves, branches and a wasp. How is anybody supposed to get in here? Perhaps you’ll find the door more easily once you know what is behind it, and who goes through it.
+Du suchst nach einer Stelle, an der ein Mann von achtzig bequem hindurchkommt. Zwei Zweige gehen auf wie ein Vorhang. Die Angeln sind aus Blumendraht, und jemand hat sie geölt.
+= You look for a spot where a man of eighty could get through comfortably. Two branches open like a curtain. The hinges are made of florist’s wire, and somebody has oiled them.
+@ereignis loch19 wenn=m_loch19 zu=am_heckenloch_innen
+# „Pst.“
+= “Shh.”
+Dahinter steht ein Haus. Es ist nicht größer als eine Laube und hat ein Fenster mit einem Loch zum Sprechen. Das Licht ist grün, weil es durch die Blätter muss.
+= Behind it stands a house. It is no bigger than a summer house and has a window with a hole to speak through. The light is green because it has to come through the leaves.
+Auf einem Hocker sitzt ein alter Mann. Er trägt eine Schirmmütze, auf der „Kasse“ steht. Vor ihm steht ein Fernrohr auf drei Beinen und zeigt durch eine Lücke in der Hecke zum Turm.
+= An old man is sitting on a stool. He is wearing a peaked cap with “Tickets” on it. In front of him a telescope stands on three legs, pointing through a gap in the hedge at the tower.
+theo: Pst. Der Vierte überlegt.
+= Shh. Number four is thinking.
++personen theo=am_fernrohr_bad
+
+// ============================================================= Zweiter Akt: „Pst.“
+@ziel z_rohr19 wenn=ereignis:loch19 fertig=raetsel:r_rohr19
+# Hinter der Hecke zählt jemand bis vier. Sieh durch das Fernrohr.
+= Behind the hedge somebody is counting up to four. Look through the telescope.
+? Sprich zuerst mit dem alten Mann auf dem Hocker. Leise.
+= Talk to the old man on the stool first. Quietly.
+? Das Fernrohr steht auf drei Beinen neben ihm.
+= The telescope is standing on three legs next to him.
+@gespraech theo wenn=ereignis:loch19,!raetsel:r_rohr19
+Er dreht sich nicht um. Er hebt nur einen Finger.
+= He doesn’t turn round. He only raises one finger.
+theo: Nicht reden. Gucken.
+= Don’t talk. Look.
++thema vierte_t19
+# Wer ist der Vierte?
+= Who is number four?
+theo: Das Fernrohr steht hier. Aber bitte nicht wackeln. Ich habe zwei Tage gebraucht, bis er still hielt.
+= The telescope is right here. But please don’t wobble it. It took me two days to get it to keep still.
++nichts
+theo: Pst.
+= Shh.
+theo: Gleich. Er hat gerade mit dem linken Fuß angefangen.
+= In a moment. He has just started with his left foot.
+@stelle fernrohr19 ort=fernrohr_bad wenn=thema:theo_vierte_t19
+# Das Fernrohr
+= The telescope
+Es ist aus Messing und älter als das Bad. Am Rand klebt ein Zettel mit fünf Pfeilen und fünf Namen: „Eins, Zwei, Drei, Vier, Mutter.“
+= It is made of brass and older than the lido. On the rim there is a note with five arrows and five names: “One, Two, Three, Four, Mother.”
++griff rohr19 raetsel=r_rohr19
+# Hindurchsehen
+= Look through it
+@raetsel r_rohr19 art=handgriff gibt=f_falken19
+# Eins, Zwei, Drei, Vier
+= One, Two, Three, Four
+Finde alle fünf und stell sie scharf.
+= Find all five and bring them into focus.
+$ handgriff: "fernrohr"
++ziel vier19 ort=zehner
+# Nummer vier
+= Number four
+Er hat noch einen Rest Flaum auf dem Kopf, der nach allen Seiten absteht. Er geht bis an die Kante, sieht hinunter und geht wieder zurück. Dann tut er, als hätte er etwas vergessen.
+= He still has some down left on his head, sticking out in every direction. He walks up to the edge, looks over and walks back again. Then he pretends he has forgotten something.
++ziel eins19 ort=wetterhahn
+# Nummer eins
+= Number one
+Seit Mittwoch auf dem Wetterhahn der Kirche. Der Hahn zeigt seitdem nach Osten, bei jedem Wind.
+= On the church weathercock since Wednesday. Ever since then the cock has pointed east, whatever the wind.
++ziel zwei19 ort=pappel
+# Nummer zwei
+= Number two
+In der höchsten Pappel. Sie ruft den ganzen Tag, dass sie es geschafft hat.
+= In the tallest poplar. All day long she calls out that she has done it.
++ziel drei19 ort=dach
+# Nummer drei
+= Number three
+Auf dem Dach vom Kiosk. Er sieht zu, wie Bibi Pommes frites macht, und nickt an den richtigen Stellen.
+= On the roof of the kiosk. He is watching Bibi make chips and nodding in all the right places.
++ziel mutter19 ort=mast
+# Die Mutter
+= The mother
+Auf dem Lichtmast, mit einer Maus. Sie bringt sie ihm nicht. Sie zeigt sie ihm nur.
+= On the lamp mast, with a mouse. She isn’t taking it to him. She is only showing it to him.
+? Such dort, wo es am höchsten ist.
+= Look wherever is highest.
+! „Turmfalken“, sagt Herr Lindemann. „Vier Junge, mitten auf dem Zehner. Jeden Morgen um fünf geht einer. Heute wäre er dran gewesen.“
+= “Kestrels,” says Mr. Lindemann. “Four young ones, right in the middle of the ten. Every morning at five one of them goes. Today it should have been his turn.”
+@fakt f_falken19 aussage
+# Vier junge Turmfalken
+= Four young kestrels
+Auf dem Zehner haben Turmfalken gebrütet. Drei Junge sind in dieser Woche losgeflogen, das vierte traut sich noch nicht. Wenn jetzt jemand hinaufklettert, springt es vor Schreck, und dafür ist es zu früh.
+= Kestrels have been nesting on the ten. Three of the young ones flew off this week, the fourth still doesn’t dare. If anybody climbs up now, it will jump out of sheer fright, and it is too soon for that.
+
+@gespraech theo wenn=raetsel:r_rohr19,!ereignis:brief19
+Er rückt ein Stück zur Seite. Auf dem Hocker ist jetzt Platz für anderthalb Leute.
+= He moves over a little. There is now room for one and a half people on the stool.
+theo: So. Jetzt wissen Sie es. Reden dürfen Sie. Nur nicht so hoch.
+= There. Now you know. You may talk. Just not in a high voice.
++thema warum_t19
+# Warum sitzen Sie gerade hier?
+= Why are you sitting here, of all places?
+theo: Neunzehn Sommer war das mein Fenster. Man sieht von nirgends so gut auf den Turm. Im Mai habe ich die Eier entdeckt, von der Wiese aus. Da habe ich mir den Weg freigeschnitten und die Tür wieder eingehängt.
+= For nineteen summers this was my window. There’s no better place to see the tower from. In May I discovered the eggs, from the lawn. So I cut my way through and hung the door back on its hinges.
+theo: Bis Dienstag bin ich trotzdem jeden Morgen einmal außen herum und durch die Kasse gegangen. Das gehört sich so. Aber seit Mittwoch springen sie. Da kann ich nicht weg.
+= Until Tuesday I still went all the way round every morning and came in past the till. It’s only proper. But since Wednesday they’ve been jumping. I can’t leave now.
++thema schlosser_t19
+# Um zwei kommt ein Schlosser und öffnet den Turm.
+= At two a locksmith is coming to open the tower.
+Zum ersten Mal sieht er dich richtig an.
+= For the first time he really looks at you.
+theo: Dann springt er vor Schreck. Aber doch nicht, weil er so weit ist! Einen Tag braucht er noch. Oder eine Stunde. Das weiß man bei keinem.
+= Then he’ll jump out of fright. But not because he’s ready! He needs another day. Or an hour. You never know with anybody.
++thema kind_t19 gibt=f_kind19
+# Seit Mittwoch stimmt die Kasse, Herr Lindemann.
+= Since Wednesday the till has been right, Mr. Lindemann.
+theo: Ach. Das hat sie gemerkt?
+= Oh. She noticed?
+Er zieht einen Umschlag aus der Brusttasche. „Für vier Tage“, sagt er. „Viermal Kind. Das wollte ich heute Abend nachzahlen.“
+= He pulls an envelope out of his breast pocket. “For four days,” he says. “Four times one child. I was going to make up for it this evening.”
+ich: Für welches Kind bezahlen Sie?
+= Which child are you paying for?
+theo: Für eine Kleine mit einem gelben Handtuch. Acht Jahre alt. Ihr haben zwanzig Pfennig gefehlt. Ich war sehr genau, wissen Sie. Ich habe gesagt: „Ohne Karte geht es nicht.“ Da hat sie sich an den Zaun gestellt und zugesehen.
+= For a little girl with a yellow towel. Eight years old. She was twenty pfennigs short. I was very strict, you know. I said, “No ticket, no entry.” So she went and stood by the fence and watched.
+ich: Wann war das?
+= When was that?
+theo: Vor dreiunddreißig Jahren. Seitdem zahle ich für sie mit. Falls sie noch einmal kommt, soll es nicht wieder am Geld liegen.
+= Thirty-three years ago. I’ve been paying for her ever since. If she ever comes back, it’s not going to be about the money again.
+Er sieht wieder durch das Fernrohr. „Bei mir ist sie immer noch acht“, sagt er.
+= He looks through the telescope again. “In my mind she’s still eight,” he says.
++thema brief_t19 wenn=f_kind19 gibt=f_oben19
+# Woher wissen Sie, wie lange sie dort stand?
+= How do you know how long she stood there?
+Er nimmt die Mütze ab. Im Futter steckt ein Blatt Papier, viermal gefaltet.
+= He takes off his cap. In the lining there is a sheet of paper, folded four times.
+theo: Die Mutter hat mir geschrieben. Ich trage ihn hier oben, damit ich nicht wieder so genau werde.
+= The mother wrote to me. I carry it up here so that I don’t get that strict again.
++nichts
+theo: Das weiß ich nicht. Ich gucke hier nur.
+= I don’t know. I only watch.
+theo: Einen Augenblick. Er hebt den Flügel. Nein. Es juckt ihn nur.
+= One moment. He’s lifting his wing. No. It’s only an itch.
+@fakt f_kind19 aussage
+# Eine Kleine mit einem gelben Handtuch
+= A little girl with a yellow towel
+Vor dreiunddreißig Jahren fehlten einem Mädchen zwanzig Pfennig. Herr Lindemann hat es nicht hereingelassen. Seitdem bezahlt er jeden Tag eine Kinderkarte mit, falls es noch einmal kommt.
+= Thirty-three years ago a girl was twenty pfennigs short. Mr. Lindemann didn’t let her in. Since then he has paid for a child’s ticket every day, in case she ever comes back.
+@fakt f_oben19 schrift
+# Der Brief in der Mütze
+= The letter in the cap
+Eine Mutter schreibt an die Kasse. Unten ist das Blatt sehr gerade abgeschnitten.
+= A mother writes to the ticket office. At the bottom the sheet has been cut off very straight.
+- An die Kasse im Freibad Lerchenfeld
+= To the ticket office, Larkfield Lido
+- Am Samstag haben meiner Tochter zwanzig Pfennig gefehlt.
+= On Saturday my daughter was twenty pfennigs short.
+- Sie haben sie nicht hineingelassen.
+= You didn’t let her in.
+- Sie hat vier Stunden an Ihrem Zaun gestanden.
+= She stood by your fence for four hours.
+- Ich finde, das sollten Sie wissen.
+= I think you ought to know that.
+
+// ------------------------------------------------------------- Bevor der Schlosser kommt
+@ziel z_sperre19 wenn=f_falken19 fertig=ereignis:frei19
+# Um zwei kommt der Schlosser. Sorge dafür, dass der Turm zu bleibt.
+= The locksmith is coming at two. Make sure the tower stays closed.
+? Herr Perko hat bestimmt schon etwas versucht. Setz dich zu ihm an den Hochstuhl.
+= Mr. Perko is sure to have tried something already. Sit down with him by the high chair.
+? Sperren darf nur Frau Doktor Stolze. Zeig ihr, was Herr Perko im Mai geschrieben hat.
+= Only Dr. Stolze can close anything. Show her what Mr. Perko wrote in May.
+? Auch Frau Wieland auf der Bank am Turm hat etwas auf dem Herzen. Danach fehlt nur noch ein Formular.
+= Mrs. Wieland on the bench by the tower has something on her mind as well. After that, all you need is a form.
+@stelle hochstuhl19 ort=hochstuhl wenn=f_falken19,!ereignis:frei19
+# Der Hochstuhl
+= The high chair
+Herr Perko sieht dein Gesicht und steigt herunter. Unten ist er genauso groß.
+= Mr. Perko sees your face and climbs down. He is just as tall down here.
++griff perko19 raetsel=r_goran19
+# Ihm sagen, dass du am Fernrohr warst
+= Tell him that you have been at the telescope
+@raetsel r_goran19 art=handgriff gibt=f_antrag19
+# Ein Mann, der laut sein kann
+= A man who can be loud
+Seit zwei Wochen flüstert er. Hör ihm zu.
+= He has been whispering for two weeks. Listen to him.
+$ handgriff: "befragen"
+$ person: "goran"
++ton miene=misstrauisch
+Sie haben ihn gesehen. Wem haben Sie es gesagt?
+= You’ve seen him. Who have you told?
+++antwort gut=2 miene=erschrocken
+# „Keinem. Aber um zwei steht der Schlosser vor ihm.“
+= “Nobody. But at two the locksmith will be face to face with him.”
+„Der Schlosser“, sagt er. Jetzt flüstert er, ohne dass er sich Mühe geben muss.
+= “The locksmith,” he says. Now he is whispering without having to try.
+++antwort gut=1 miene=ruhig
+# „Nur der Dame mit dem Eimer.“
+= “Only the lady with the bucket.”
+Er denkt nach. „Die hält dicht“, sagt er. „Die hat mich heute früh gefragt, ob ich angemeldet bin.“
+= He thinks about it. “She won’t talk,” he says. “This morning she asked me whether I had an appointment.”
+++antwort gut=0 miene=aergerlich
+# „Sie hätten es allen sagen müssen.“
+= “You should have told everybody.”
+„Allen!“, flüstert er. „Am ersten Tag habe ich es einem gesagt. Einem! Nach zehn Minuten stand eine Schulklasse da und hat gepfiffen.“
+= “Everybody!” he whispers. “On the first day I told one person. One! Ten minutes later a whole class of children was standing there whistling.”
++gesicht
+++satz miene=ruhig
+Der Turm gehört der Stadt. Ich darf ihn gar nicht sperren.
+= The tower belongs to the town. I’m not even allowed to close it.
+++satz miene=freundlich
+Ich habe das natürlich sofort gemeldet. Schriftlich, im Mai.
+= Of course I reported it straight away. In writing, in May.
+++satz miene=ruhig verrat=traurig
+Und die haben sich auch gleich gekümmert.
+= And they dealt with it at once.
+! „Nein“, sagt er. „Keiner. Ich gehe jeden Tag zum Briefkasten. Der Briefkasten kennt mich schon.“
+= “No,” he says. “Nobody did. I go to the letter box every day. The letter box knows me by now.”
++schweigen miene=traurig sekunden=7
+Da habe ich mir gedacht …
+= So I thought to myself …
+- Bahn vier schwimmt wieder schief.
+= Lane four is swimming crooked again.
+- Haben Sie sich eigentlich eingecremt?
+= Have you put any sun cream on, by the way?
+- Das Wasser ist heute sehr gut. Sehr nass.
+= The water is very good today. Very wet.
+! „Genau, das Wasser“, sagt er erleichtert und erklärt dir das Wasser. Danach holt er noch einmal Luft.
+= “Exactly, the water,” he says with relief and explains the water to you. Then he takes another deep breath.
+> „Da habe ich mir gedacht: Solange keiner nein sagt, ist es vielleicht ein Ja. Und dann habe ich das Schild gemalt.“
+= “So I thought: as long as nobody says no, perhaps it’s a yes. And then I painted the sign.”
++ende
+Ich habe den Durchschlag noch. Lachen Sie bitte leise.
+= I’ve still got the carbon copy. Please laugh quietly.
+@fakt f_antrag19 schrift
+# Ein Antrag aus dem Mai
+= An application from May
+Der Schwimmmeister hat das Nest sofort gemeldet. Geantwortet hat niemand. Das Amt dafür heißt anders, als man denkt.
+= The lifeguard reported the nest at once. Nobody has answered. The office in charge isn’t called what you would expect.
+- An das Amt für Laub, Vögel und Herabfallendes
+= To the Office for Leaves, Birds and Falling Objects
+- Betrifft: vier Eier in zehn Metern Höhe
+= Re: four eggs at a height of ten metres
+- Ich bitte um Sperrung, bis alle von selbst unten sind.
+= I request closure until all of them have come down of their own accord.
+- Goran Perko, Schwimmmeister
+= Goran Perko, lifeguard
+
+@gespraech stolze wenn=f_antrag19,!ereignis:frei19
+Frau Doktor Stolze hat sich zwei Pappteller unter die Absätze gelegt. Sie sinkt jetzt langsamer.
+= Dr. Stolze has put two paper plates under her heels. She is sinking more slowly now.
+stolze: Noch einmal der erste Satz. „Wasser verbindet.“ Finden Sie das zu gefühlvoll?
+= The first sentence once more. “Water brings us together.” Do you find that too emotional?
++zeige f_antrag19 gibt=m_mappe19
+stolze: Laub, Vögel und Herabfallendes. Aber das bin ja ich.
+= Leaves, Birds and Falling Objects. But that’s me.
+Sie klemmt sich die Rede unter den Arm und macht die Aktentasche auf. Drei Mappen stecken darin. „Bäder.“ „Parkplätze.“ Und: „Laub, ab Oktober.“ In der dritten liegt genau ein Umschlag. Er ist noch zu.
+= She tucks the speech under her arm and opens her briefcase. There are three folders in it. “Pools.” “Car parks.” And: “Leaves, from October.” In the third there is exactly one envelope. It is still sealed.
+stolze: Ich habe ihn abgelegt. Es stand ja Laub darauf.
+= I filed it. It did say leaves on it.
+ich: Da oben sitzt aber kein Laub.
+= But those aren’t leaves up there.
+stolze: Ist es klein?
+= Is it small?
+ich: Es hat noch Flaum auf dem Kopf.
+= It still has down on its head.
+Sie sieht zum Turm hinauf. Es ist das erste Mal heute, dass sie irgendwohin sieht und dabei nicht auf die Uhr.
+= She looks up at the tower. It is the first time today that she has looked at anything without also looking at her watch.
+stolze: Dann brauche ich ein Formular. Ohne Formular darf ich nicht einmal nett sein. Hier ist eins. Füllen Sie es aus, bitte schnell. Und klären Sie, wer da eigentlich springt!
+= Then I need a form. Without a form I’m not even allowed to be nice. Here’s one. Fill it in, quickly, please. And find out who is actually supposed to be diving!
++nichts
+stolze: Bitte zeigen Sie mir das. Schwarz auf weiß glaube ich es eher.
+= Please show me. I find things easier to believe in black and white.
+
+@raetsel r_dorle19 art=handgriff gibt=f_dorle19
+# Die Schwalbe sieht auf ihre Zehen
+= The Swallow is looking at her toes
+Alle glauben, dass sie um drei springt. Hör ihr zu.
+= Everybody believes she will dive at three. Listen to her.
+$ handgriff: "befragen"
+$ person: "dorle"
++ton miene=freundlich
+Um zwei geht der Turm wieder auf, habe ich gehört. Wie schön.
+= I hear the tower is opening again at two. How nice.
+++antwort gut=2 miene=traurig
+# „Sie haben noch kein einziges Mal hinaufgesehen.“
+= “You haven’t looked up a single time.”
+„Nein“, sagt sie. „Das haben Sie gemerkt? Sonst merkt das keiner. Die gucken ja alle selbst nach oben.“
+= “No,” she says. “You noticed that? Nobody else does. They’re all looking up themselves, you see.”
+++antwort gut=1 miene=ruhig
+# „Freuen Sie sich darauf?“
+= “Are you looking forward to it?”
+„Sehr“, sagt sie. Sie sagt es zu ihrem linken großen Zeh.
+= “Very much,” she says. She says it to her left big toe.
+++antwort gut=0 miene=aergerlich
+# „Sie haben Angst.“
+= “You’re afraid.”
+„Ich bin die Schwalbe!“, sagt sie. Vielleicht hast du recht. Aber so sagt man das keiner Schwalbe.
+= “I’m the Swallow!” she says. You may well be right. But that is no way to put it to a swallow.
++gesicht
+++satz miene=ruhig
+So etwas verlernt der Körper nicht.
+= The body doesn’t forget that sort of thing.
+++satz miene=freundlich
+Elfmal, zu jedem Jubiläum. Das macht mir keiner nach.
+= Eleven times, once for every jubilee. Let somebody else try that.
+++satz miene=freundlich verrat=erschrocken
+Im Mai bin ich nur umgekehrt, weil ich etwas vergessen hatte.
+= In May I only turned back because I’d forgotten something.
+! „Ich hatte nichts vergessen“, sagt sie. „Ich stand oben, und es war auf einmal höher.“
+= “I hadn’t forgotten anything,” she says. “I stood up there, and all of a sudden it was higher.”
++schweigen miene=traurig sekunden=8
+Zwölf Jugendliche haben zugesehen. Und ich bin …
+= Twelve youngsters were watching. And I …
+- Das Waldmeistereis soll hier sehr gut sein.
+= I’m told the woodruff ice cream is very good here.
+- Schöne Schuhe haben Sie. Praktisch.
+= Nice shoes you’ve got. Practical.
+- Sie sagen ja gar nichts.
+= You’re not saying anything.
+! „Doch, das Eis ist gut“, sagt sie und erzählt dir von allen Sorten seit neunzehnhundertsiebzig. Dann fängt sie noch einmal an.
+= “Yes, the ice cream is good,” she says and tells you about every flavour since nineteen seventy. Then she starts again.
+> „… rückwärts wieder hinuntergeklettert. Stufe für Stufe. Wissen Sie, dass das viel schwerer ist als springen?“
+= “… climbed back down again. Backwards, step by step. Do you know that’s a lot harder than diving?”
++ende
+Ich trau mich nicht mehr. Ich wusste nur nicht, wem man so etwas sagt, wenn man Schwalbe heißt.
+= I don’t dare any more. I just didn’t know who you tell a thing like that when they call you the Swallow.
+@fakt f_dorle19 aussage
+# Die Schwalbe springt nicht
+= The Swallow isn’t going to dive
+Frau Wieland traut sich seit Mai nicht mehr. Sie hat es niemandem gesagt. Der gesperrte Turm war ihr sehr recht.
+= Mrs. Wieland hasn’t dared since May. She hasn’t told anybody. The closed tower suited her very well.
+
+@gespraech dorle wenn=raetsel:r_dorle19,!ereignis:bereit19
+Frau Wieland hat den Bademantel aufgemacht. Es sieht aus, als wäre es darunter wärmer geworden.
+= Mrs. Wieland has undone her bathrobe. It looks as if it had got warmer under there.
+dorle: Jetzt ist es gesagt. Komisch. Es ist gar nichts passiert.
+= Well, now I’ve said it. Funny. Nothing happened at all.
++thema programm_d19
+# Im Programm steht nur „Sprung“. Nicht, wer springt.
+= The programme only says “dive”. It doesn’t say who.
+dorle: Das habe ich gleich gelesen. Und gehofft, dass es keiner merkt.
+= I spotted that straight away. And hoped nobody else would.
+ich: Da oben steht einer an der Kante, der noch nie gesprungen ist.
+= There’s somebody standing on the edge up there who has never jumped before.
+Sie hebt den Kopf. Sie sieht zum ersten Mal wieder hinauf, und sie sieht lange hin.
+= She raises her head. For the first time she looks up there again, and she looks for a long time.
+dorle: Der Kleine? Na, dem glaube ich, dass es hoch ist.
+= That little one? Well, I believe him when he says it’s high.
++thema rat_d19 gibt=m_rat19
+# Was hilft, wenn man sich nicht traut?
+= What helps when you don’t dare?
+dorle: Gar nichts sagen. „Nun los!“, das rufen alle, und davon wurde noch keiner mutiger. Man guckt nur, als hätte man den ganzen Tag Zeit.
+= Saying nothing at all. “Come on!” is what they all shout, and it never made anybody braver. You just look as if you had all day.
++nichts
+dorle: Dazu weiß ich nichts. Aber heute sage ich das wenigstens gleich.
+= I know nothing about that. But at least today I say so right away.
+
+@bericht wenn=m_mappe19,f_dorle19 gibt=a19_formular
+# Formular elf: Sperrung wegen Laub
+= Form eleven: closure on account of leaves
+Der Turm bleibt zu, weil ganz oben {was} {tut}.
+= The tower stays closed because right at the top {was} {tut}.
+Das Wort „Laub“ ist gestrichen. Darüber steht jetzt: „Vogel, klein.“
+= The word “leaves” has been crossed out. Above it now stands: “Bird, small.”
+Um drei Uhr springt {wer}, und zwar {wann}.
+= At three o’clock the one to jump will be {wer}, namely {wann}.
+Bis dahin ist es allen verboten, {verbot}.
+= Until then it is forbidden for anybody to {verbot}.
+? Wer steht oben an der Kante, und was tut er seit Mittwoch?
+= Who is standing on the edge up there, and what has he been doing since Wednesday?
+? Frau Wieland springt heute nicht. Der Schlosser auch nicht, wenn es gut geht.
+= Mrs. Wieland isn’t diving today. Nor is the locksmith, if all goes well.
++liste was_oben was=3
+- ein Berg Laub
+= a heap of leaves
+- eine Schulklasse
+= a school class
+- ein junger Turmfalke
+= a young kestrel
++liste was_tut tut=1
+- überlegt
+= is thinking
+- verwelkt langsam
+= is slowly withering
+- schreibt eine Klassenarbeit
+= is sitting a test
++liste wer_springt wer=2
+- Frau Wieland
+= Mrs. Wieland
+- er selbst
+= he himself
+- der Schlosser
+= the locksmith
++liste wann_springt wann=3
+- auf Kommando
+= on command
+- nach der Rede
+= after the speech
+- wenn er so weit ist
+= when he is ready
++liste verboten_ist verbot=2
+- sich zu freuen
+= be happy
+- auf den Turm zu steigen
+= climb the tower
+- nach oben zu sehen
+= look up
+@ereignis frei19 wenn=a19_formular
+# Der Schlosser
+= The locksmith
+Um zwei kommt ein Mann mit einem Bolzenschneider, der so lang ist wie ein mittleres Kind. Frau Doktor Stolze hält ihm das Formular entgegen. Es trägt drei Stempel. Zwei davon sind von Parkplätzen.
+= At two a man arrives with a pair of bolt cutters as long as a medium-sized child. Dr. Stolze holds the form out to him. There are three stamps on it. Two of them are for car parks.
+„Und was mache ich jetzt?“, fragt der Mann. „Ich bin bis drei bezahlt.“
+= “So what do I do now?” asks the man. “I’m paid until three.”
+goran: Das Drehkreuz quietscht.
+= The turnstile squeaks.
+Er ölt das Drehkreuz. Dann ölt er sechs Kabinentüren, eine Kinderrutsche und auf eigenen Wunsch die Schwestern Bock, also ihre Liegestühle. Um halb drei ist es im ganzen Bad schon viel leiser.
+= He oils the turnstile. Then he oils six cubicle doors, a children’s slide and, at their own request, the Bock sisters, or rather their deckchairs. By half past two the whole lido is already much quieter.
+stolze: Der Sprung bleibt im Programm. Er heißt jetzt: „Sprung, sofern gewünscht.“
+= The dive stays in the programme. It is now called “Dive, if desired”.
+@gespraech stolze wenn=ereignis:frei19,!ereignis:bereit19
+Frau Doktor Stolze steht barfuß im Gras. Die Schuhe stehen neben ihr, tief im Rasen. Sie stehen dort ganz von allein.
+= Dr. Stolze is standing barefoot in the grass. Her shoes are next to her, deep in the lawn. They are standing there all by themselves.
+stolze: Das ist übrigens angenehm. Warum steht das nirgends?
+= This is rather pleasant, by the way. Why doesn’t anybody put that in writing?
++nichts
+stolze: Um halb drei halte ich eine Rede. Sie hat vierzehn Seiten. Ich bin nicht mehr ganz sicher, warum.
+= At half past two I’m giving a speech. It’s fourteen pages long. I’m no longer quite sure why.
+
+// ------------------------------------------------------------- Die alte Preistafel
+@ziel z_alt19 wenn=ereignis:loch19,f_zettel19 fertig=f_umschlag19
+# Hier hängt die alte Preistafel. Sieh nach, was dahintersteckt.
+= This is where the old price board hangs. See what is behind it.
+? Sie hängt links hinten im alten Kassenhaus.
+= It hangs at the back on the left in the old ticket booth.
+? Ein Kind kostete die Hälfte. Und Gucken war umsonst.
+= A child cost half. And looking was free.
+@stelle preisalt19 ort=preistafel_alt wenn=ereignis:loch19
+# Die alte Preistafel
+= The old price board
+Fünf Holzleisten mit Preisen sind heruntergefallen. Links stehen noch die Namen. Die Tafel sitzt so fest an der Wand, als hielte sie etwas fest.
+= Five wooden strips with prices on them have fallen off. The names are still there on the left. The board is fixed to the wall so tightly that it seems to be holding on to something.
++griff leisten19 raetsel=r_tafel19
+# Die Leisten wieder einhängen
+= Put the strips back
+@raetsel r_tafel19 art=gitter gibt=f_umschlag19
+# Was es früher kostete
+= What it used to cost
+Hinter jeder Leiste ist ein Haken. Hängen alle fünf richtig, geben sie zusammen etwas frei. Herr Lindemann hilft dir, ohne vom Fernrohr aufzusehen.
+= Behind each strip there is a hook. When all five are in the right place, together they release something. Mr. Lindemann helps you without looking up from the telescope.
++links
+Erwachsene
+= Adults
+Kinder
+= Children
+Rentner
+= Pensioners
+Liegestuhl
+= Deckchair
+Nur gucken
+= Just looking
++rechts
+eine Mark zwanzig
+= one mark twenty
+sechzig Pfennig
+= sixty pfennigs
+achtzig Pfennig
+= eighty pfennigs
+zwei Mark
+= two marks
+gar nichts
+= nothing at all
++hinweise
+„Ein Kind war ein halber Erwachsener. Jedenfalls an der Kasse.“
+= “A child was half an adult. At the till, anyway.”
+„Rentner zahlten mehr als Kinder. Sie blieben ja auch länger.“
+= “Pensioners paid more than children. They did stay longer, after all.”
+„Der Liegestuhl war teurer als jeder, der darin lag.“
+= “The deckchair cost more than anybody who lay in it.”
+„Vom Zaun aus war es umsonst. Ich habe das extra auf die Tafel geschrieben. Es sollte nett sein.“
+= “From the fence it was free. I put that on the board specially. It was meant to be nice.”
+? Such zwei Preise, von denen einer genau die Hälfte des anderen ist.
+= Look for two prices, one of which is exactly half the other.
+! Die letzte Leiste rastet ein. Die ganze Tafel klappt nach vorn wie eine Schranktür. Dahinter steckt ein grauer Umschlag. Es klappert darin.
+= The last strip clicks into place. The whole board swings forward like a cupboard door. Behind it is a grey envelope. Something rattles inside.
+@fakt f_umschlag19 ding
+# Der Umschlag hinter der Tafel
+= The envelope behind the board
+Hinter der alten Preistafel steckte die untere Hälfte eines Briefs an Theodor Lindemann. In dem Umschlag liegt auch noch etwas Kleines, das klappert.
+= The bottom half of a letter to Theodor Lindemann was behind the old price board. There is something small in the envelope as well, something that rattles.
+@ziel z_lindemann19 wenn=f_umschlag19 fertig=ereignis:brief19
+# Der Umschlag gehört Herrn Lindemann. Lass dir erst erzählen, was er schon hat.
+= The envelope belongs to Mr. Lindemann. First let him tell you what he has already.
+? Sprich mit ihm über die Kasse und das Kind. Dann frag nach dem Brief.
+= Talk to him about the till and the child. Then ask about the letter.
+@ereignis brief19 wenn=f_umschlag19,f_oben19 gibt=f_unten19 zu=am_fernrohr_bad
+# Zwei Zehner
+= Two tens
+In der Hecke raschelt es. Erst kommt eine Posttasche durch die Zweige, dann eine Dienstmütze, dann Walter. Er sieht den alten Mann, und er sieht die Aufschrift auf dessen Mütze.
+= There is a rustling in the hedge. First a postbag comes through the branches, then a postman’s cap, then Walter. He sees the old man, and he sees what is written on his cap.
+walter: Herr Lindemann? Theodor Lindemann?
+= Mr. Lindemann? Theodor Lindemann?
+theo: Pst. Ja.
+= Shh. Yes.
+Du gibst Walter den Umschlag. Er streicht ihn glatt, richtet sich auf und flüstert, so feierlich man flüstern kann.
+= You hand Walter the envelope. He smooths it out, straightens up and whispers, as solemnly as anybody can whisper.
+walter: Ich bringe Ihnen den Rest.
+= I’ve brought you the rest.
+Herr Lindemann hält die beiden Hälften aneinander. Sie passen. Er liest vor, langsam und deutlich, wie von einer Preistafel.
+= Mr. Lindemann holds the two halves together. They fit. He reads it aloud, slowly and clearly, as if from a price board.
+theo: „Zu Hause hat sie dann zwei Stunden lang erzählt. Von dem Eis, das der Mann von der Kasse ihr um drei durch den Zaun gereicht hat. Und um vier noch eins.“
+= “When she got home she talked for two hours. About the ice cream the man from the till handed her through the fence at three. And another one at four.”
+Er hört auf. Dann liest er weiter, noch langsamer.
+= He stops. Then he goes on reading, even more slowly.
+theo: „Den Zehner sieht man von nirgends so gut, sagt sie. Es war ihr schönster Tag in den ganzen Ferien. Die zwanzig Pfennig liegen bei. Haben Sie vielen Dank.“
+= “She says there is no better view of the ten anywhere. It was the best day of her whole holidays. The twenty pfennigs are enclosed. Thank you very much.”
+Aus dem Umschlag fallen zwei Münzen in seine Hand. Es sind zwei Zehner.
+= Two coins drop out of the envelope into his hand. They are two tens.
+theo: Das Eis. Das habe ich nie mitgerechnet. Ich konnte nur nicht mit ansehen, wie sie da steht.
+= The ice cream. I never counted that. I just couldn’t bear to watch her standing there.
+Er sieht durch das Fernrohr. Nicht zum Turm. Zum Zaun.
+= He looks through the telescope. Not at the tower. At the fence.
+theo: Dreiunddreißig Jahre lang hat sie bei mir da gestanden und geweint. Sie hat ja gar nicht geweint!
+= For thirty-three years, in my mind, she has been standing there crying. But she wasn’t crying at all!
+Es dauert eine Weile, bis er sich umdreht.
+= It takes a while before he turns round.
+theo: Und wer hat das weggelassen?
+= And who left that out?
++personen walter=an_der_alten_kasse
+@fakt f_unten19 schrift
+# Die untere Hälfte
+= The bottom half
+Dreiunddreißig Jahre lang kannte Herr Lindemann nur den Vorwurf. Der Dank stand darunter. Zwei Zehner lagen bei.
+= For thirty-three years Mr. Lindemann only knew about the reproach. The thanks were underneath. Two ten-pfennig pieces were enclosed.
+- Zu Hause hat sie dann zwei Stunden lang erzählt.
+= When she got home she talked for two hours.
+- Um drei ein Eis durch den Zaun, um vier noch eins.
+= Ice cream through the fence at three, another one at four.
+- Den Zehner sieht man von nirgends so gut, sagt sie.
+= She says there is no better view of the ten anywhere.
+- Es war ihr schönster Tag in den ganzen Ferien.
+= It was the best day of her whole holidays.
+- Haben Sie vielen Dank. Hanne Brenner
+= Thank you very much. Hanne Brenner
+@schluss f_unten19,f_zaun19 gibt=f_sonja19
+Brenner. Und Milos Mutter sagt, den Zehner sieht man am besten vom Zaun.
+= Brenner. And Milo’s mother says you get the best view of the ten from the fence.
+@fakt f_sonja19 gedanke
+# Das Kind am Zaun
+= The child by the fence
+Das Mädchen mit dem gelben Handtuch war Sonja Brenner. Sie ist heute einundvierzig, wohnt in deinem Haus, und ihr Sohn steht gerade auf dem Dreimeterbrett. Um acht hat sie Dienstschluss.
+= The girl with the yellow towel was Sonja Brenner. She is forty-one now, lives in your building, and at this moment her son is standing on the three-metre board. She comes off duty at eight.
+
+@gespraech theo wenn=ereignis:brief19,!ereignis:kasse19
+Er hält die beiden Zehner in der geschlossenen Hand, als könnten sie davonfliegen.
+= He is holding the two tens in his closed hand, as if they might fly away.
+theo: Waldmeister. Das zweite war Zitrone. Dass ich das noch weiß!
+= Woodruff. The second one was lemon. Fancy me remembering that!
++thema offen19 gibt=f_offen19
+# Wie haben Sie den Brief damals bekommen?
+= How did the letter reach you back then?
+theo: Das Fräulein Rademacher hat ihn mir gebracht. Sie hat damals die Spinde aufgeschlossen und die Post sortiert. Er war schon offen. „So etwas geht ja leicht auf“, hat sie gesagt.
+= Miss Rademacher brought it to me. In those days she unlocked the lockers and sorted the post. It was open already. “They come undone so easily,” she said.
+ich: Ist Ihnen unten nichts aufgefallen?
+= Didn’t you notice anything about the bottom?
+theo: Dass es sehr gerade war. Das hat mir gefallen.
+= That it was very straight. I liked that.
++thema abend_t19 gibt=f_abend19
+# Und dann haben Sie die Kasse abgegeben.
+= And then you gave up the till.
+theo: Am selben Abend. Dreimal habe ich ihn gelesen, hier auf dem Hocker. Dann habe ich ihr den Schlüssel gegeben. Wer ein Kind wegen zwei Zehnern wegschickt, gehört an keine Kasse.
+= That same evening. I read it three times, right here on this stool. Then I gave her the key. A man who sends a child away over two tens has no business at a till.
+ich: Hat sie sich gefreut?
+= Was she pleased?
+theo: Sie ist ganz weiß geworden. Ich dachte, wegen der Verantwortung.
+= She went quite white. I thought it was the responsibility.
++thema sonja_t19 wenn=f_sonja19 gibt=m_kaemmen19
+# Ich weiß, wer das Mädchen war.
+= I know who the girl was.
+theo: Das geht nicht. Die ist acht.
+= You can’t. She’s eight.
+ich: Sie ist einundvierzig. Sie hat einen Sohn, und der steht seit halb neun auf dem Dreier.
+= She’s forty-one. She has a son, and he’s been standing on the three-metre board since half past eight.
+Er setzt sich. Der Hocker steht woanders, du schiebst ihn gerade noch darunter.
+= He sits down. The stool is somewhere else. You just manage to push it under him in time.
+theo: Auf dem Dreier. Traut er sich?
+= On the three-metre board. Is he going to do it?
+ich: Er überlegt noch.
+= He’s still thinking.
+theo: Das liegt in der Luft heute. Und sie? Kommt sie her?
+= There’s a lot of it about today. And her? Is she coming here?
+ich: Nach acht.
+= After eight.
+theo: Dann muss ich mich kämmen. Und heute länger aufbleiben.
+= Then I must comb my hair. And stay up late tonight.
++nichts
+theo: Fragen Sie mich das morgen. Heute muss ich erst fertig rechnen.
+= Ask me that tomorrow. Today I’ve got some sums to finish first.
+theo: Zwei Zehner. Und der dritte steht da drüben, und keiner darf hinauf.
+= Two tens. And there’s a third one over there, and nobody’s allowed up it.
+@fakt f_offen19 aussage
+# Der Brief war schon offen
+= The letter was open already
+Fräulein Rademacher sortierte damals die Post und brachte ihm den Brief. Er war schon aufgemacht. „So etwas geht ja leicht auf“, sagte sie. Unten war er sehr gerade.
+= Back then Miss Rademacher sorted the post, and she brought him the letter. It had been opened already. “They come undone so easily,” she said. At the bottom it was very straight.
+@fakt f_abend19 aussage
+# Am selben Abend
+= That same evening
+Herr Lindemann las den halben Brief dreimal. Dann gab er Fräulein Rademacher den Schlüssel, weil er fand, dass er an keine Kasse gehört. Sie wurde ganz weiß.
+= Mr. Lindemann read half the letter three times. Then he gave Miss Rademacher the key because he felt he had no business at a till. She went quite white.
+@gespraech walter wenn=ereignis:brief19,!ereignis:bereit19
+Walter steht im grünen Licht und sieht in seine Posttasche. Sie ist leer.
+= Walter is standing in the green light, looking into his postbag. It is empty.
+walter: Zugestellt. Dreiunddreißig Jahre zu spät, aber persönlich.
+= Delivered. Thirty-three years late, but in person.
++thema leer_w19
+# Dann kannst du die Tasche ja jetzt ablegen.
+= Then you can put the bag down now.
+walter: Könnte ich. Ja. Wo legt man denn so etwas hin?
+= I could. Yes. Where does one put a thing like that?
++nichts
+walter: Er will wissen, von wem. Das wollen sie alle. Frag die, die ihn vor ihm in der Hand hatte.
+= He wants to know who from. They all do. Ask whoever had it in their hands before him.
+
+// ------------------------------------------------------------- Dreiunddreißig Dosen
+@ziel z_vonwem19 wenn=ereignis:brief19 fertig=verhoer:v_ilse19
+# Jemand hat Herrn Lindemann damals den Dank weggelassen. Finde heraus, wer.
+= Somebody left out the thanks when Mr. Lindemann got his letter. Find out who.
+? Frag Herrn Lindemann, wie der Brief zu ihm kam und was er am selben Abend getan hat.
+= Ask Mr. Lindemann how the letter reached him and what he did that same evening.
+? Herr Perko weiß, wer jeden Herbst etwas in den Pumpenkeller trägt.
+= Mr. Perko knows who carries something down to the pump cellar every autumn.
+? Erzähl Herrn Lindemann, wer das Mädchen war. Milo hat dir heute früh etwas über den Zaun gesagt.
+= Tell Mr. Lindemann who the girl was. Milo told you something about the fence this morning.
+? Mit den Dosen, dem offenen Brief und dem Abend kannst du mit Frau Rademacher reden.
+= Once you know about the tins, the open letter and that evening, you can talk to Mrs. Rademacher.
+@gespraech goran wenn=f_falken19,!ereignis:bereit19
+Herr Perko hat jetzt beide Augen gleichzeitig offen, eins für das Wasser und eins für den Turm.
+= Mr. Perko now has both eyes open at once, one for the water and one for the tower.
+goran: Wir sind schon zu dritt. Das ist beinahe ein Verein.
+= There are three of us now. That’s practically a club.
++thema keller_g19 gibt=f_keller19
+# Was ist eigentlich im Pumpenkeller?
+= What is actually in the pump cellar?
+goran: Drei Pumpen. Und das Regal von Frau Rademacher. Da darf keiner dran, auch ich nicht. Jeden Herbst trägt sie eine Dose hinunter, mit beiden Händen. Dann sagt sie: „Lebensmittel.“
+= Three pumps. And Mrs. Rademacher’s shelf. Nobody’s allowed to touch it, not even me. Every autumn she carries a tin down there, with both hands. Then she says, “Groceries.”
+ich: Und die Zahl am Schloss?
+= And the number on the lock?
+goran: Jeden Tag eine neue. Damit ich das Messen nicht vergesse. Erst das Wasser, dann die Luft. Das Wasser war zuerst da.
+= A new one every day. So that I don’t forget to take the readings. First the water, then the air. The water was here first.
++thema mutter_g19
+# Haben Sie keine Angst um den Kleinen?
+= Aren’t you worried about the little one?
+goran: Ich habe um alle Angst. Das ist mein Beruf. Um den da habe ich sie sogar nachts.
+= I’m worried about everybody. It’s my job. With that one I even do it at night.
++nichts
+goran: Fragen Sie das ruhig noch einmal. Aber leiser.
+= Feel free to ask that again. But more quietly.
+goran: Nicht zeigen! Nur hinsehen, so nebenbei.
+= Don’t point! Just look, sort of casually.
+@fakt f_keller19 aussage
+# Eine Dose jeden Herbst
+= One tin every autumn
+Frau Rademacher hat im Pumpenkeller ein eigenes Regal. Das Schloss an der Tür hat jeden Tag eine neue Zahl: erst das Wasser, dann die Luft.
+= Mrs. Rademacher has a shelf of her own in the pump cellar. The lock on the door has a new number every day: first the water, then the air.
+@stelle uhr19 ort=stoppuhr_bad gibt=f_grad19
+# Die große Stoppuhr
+= The big stopwatch
+Unter der Uhr hängt eine Tafel. „Luft: dreiunddreißig Grad. Wasser: sechsundzwanzig.“ Daneben steht mit Kreide: „Gefühlt: schön.“
+= Below the clock hangs a board. “Air: thirty-three degrees. Water: twenty-six.” Beside it, in chalk, it says: “Feels like: lovely.”
+@fakt f_grad19 ding amRand
+# Luft und Wasser
+= Air and water
+Auf der Tafel unter der großen Stoppuhr stehen die Werte von heute. Luft: dreiunddreißig Grad. Wasser: sechsundzwanzig.
+= On the board below the big stopwatch are today’s readings. Air: thirty-three degrees. Water: twenty-six.
+@stelle pumpentuer19 ort=pumpen_tuer wenn=f_keller19
+# Die Stahltür
+= The steel door
+Dahinter brummt es in einem einzigen, zufriedenen Ton. Das Schloss hat vier Räder.
+= Behind it something is humming, on a single, contented note. The lock has four dials.
++griff zahl19 raetsel=r_zahl19
+# Die Zahl von heute einstellen
+= Set today’s number
+@raetsel r_zahl19 art=schloss
+# Die Zahl von heute
+= Today’s number
+Vier Ziffern, jeden Tag andere. „Erst das Wasser, dann die Luft“, hat Herr Perko gesagt.
+= Four digits, different ones every day. “First the water, then the air,” said Mr. Perko.
+$ loesung: "2633"
+? Es gibt eine Tafel im Bad, auf der Wasser und Luft nebeneinanderstehen.
+= There is a board in the lido with the water and the air side by side.
+? Sie hängt unter der großen Stoppuhr. Wasser sechsundzwanzig, Luft dreiunddreißig.
+= It hangs below the big stopwatch. Water twenty-six, air thirty-three.
+! Die Tür geht auf. Drinnen ist es kühl, und nach drei Schritten summst du mit.
+= The door opens. It is cool inside, and after three steps you are humming along.
+@stelle dosen19 ort=dosenregal wenn=raetsel:r_zahl19
+# Das Regal mit den Dosen
+= The shelf with the tins
+Kekse, Kakao, Tee, Hustenbonbons. Dreiunddreißig Dosen, sauber in drei Reihen. Auf jeder klebt ein Schild mit einem Sommer.
+= Biscuits, cocoa, tea, cough drops. Thirty-three tins, neatly in three rows. Each has a label on it with a summer.
++griff dose19 gibt=f_dosen19
+# Eine Dose aufmachen
+= Open one of the tins
+Sie ist voller Münzen, und zwar noch in Pfennig. Die nächste auch. Weiter hinten werden Cent daraus. In jeder liegt derselbe Zettel, in Frau Rademachers Schrift: „Von Herrn L. Für das Kind.“
+= It is full of coins, and they are still pfennigs. So is the next. Further along they turn into cents. In each of them lies the same note, in Mrs. Rademacher’s handwriting: “From Mr. L. For the child.”
+Du machst elf Dosen auf. Es fehlt kein Tag.
+= You open eleven tins. Not a single day is missing.
+@fakt f_dosen19 ding
+# Dreiunddreißig Dosen
+= Thirty-three tins
+Frau Rademacher hat jede Kinderkarte aufgehoben, die Herr Lindemann zu viel bezahlt hat, Sommer für Sommer. Auf den Zetteln steht: „Von Herrn L. Für das Kind.“ Sie wusste es also immer.
+= Mrs. Rademacher has kept the money for every child’s ticket Mr. Lindemann paid too many, summer after summer. The notes say: “From Mr. L. For the child.” So she always knew.
+
+@verhoer v_ilse19 person=ilse wenn=ereignis:brief19,f_dosen19,f_offen19,f_abend19,m_kaemmen19 gibt=f_streifen19 geduld=5
+# Hinter der Scheibe
+= Behind the glass
++runde
+? Im Pumpenkeller steht etwas, das ihr widerspricht.
+= There is something in the pump cellar that contradicts her.
+ilse: Sie haben ganz grüne Schultern. Waren Sie in einer Hecke?
+= Your shoulders are all green. Have you been in a hedge?
+++satz bricht=f_dosen19
+# Ich habe keine Ahnung, wofür er das Geld bezahlt.
+= I have no idea what he’s paying that money for.
+> ilse: Er sagt „Stimmt so“, und dann ist er weg.
+= He says “That’s all right”, and then he’s gone.
+! ilse: Sie waren an meinen Dosen. … Ja. Ich weiß es seit dem zweiten Tag. Es gehörte mir ja nicht. Und ihm konnte ich es nicht zurückgeben. Er hätte gefragt, warum.
+= You’ve been at my tins. … Yes. I’ve known since the second day. It wasn’t mine, you see. And I couldn’t give it back to him. He would have asked me why.
+++satz
+# Im Kassenbuch steht jeden Abend die Wahrheit.
+= The account book tells the truth every evening.
+> ilse: „Ein Kind zu viel.“ Lesen Sie es ruhig nach.
+= “One child too many.” Feel free to look it up.
+++satz
+# Ich sitze gern hier.
+= I like sitting here.
+> ilse: Man hat ein Dach. Und eine Scheibe.
+= You’ve got a roof. And a pane of glass.
++runde
+? In welchem Zustand kam der Brief bei Herrn Lindemann an?
+= What state was the letter in when it reached Mr. Lindemann?
+ilse: Er hat damals einen Brief bekommen. Das kommt vor. Ich habe ja nur die Post sortiert.
+= He got a letter back then. It happens. I only sorted the post.
+++satz
+# Damals habe ich nur die Spinde aufgeschlossen.
+= I only unlocked the lockers in those days.
+> ilse: Hundertzwanzig Spinde. Man lernt die Leute an ihren Socken kennen.
+= A hundred and twenty lockers. You get to know people by their socks.
+++satz
+# An der Kasse hatte ich nichts zu sagen.
+= I had no say at the till.
+> ilse: Gar nichts. Ich habe es ein paarmal versucht.
+= None at all. I tried a few times.
+++satz bricht=f_offen19
+# Den Brief hat er so bekommen, wie er ankam.
+= He got the letter just as it came.
+> ilse: Ich habe ihn hingelegt. Neben den Stempel.
+= I put it down for him. Next to the stamp.
+! ilse: Er war offen. … Auf dem Umschlag stand „An die Kasse“. Ich dachte, das geht uns alle an. Dann habe ich ihn gelesen. Und dann noch einmal, nur die obere Hälfte.
+= It was open. … It said “To the ticket office” on the envelope. I thought that meant all of us. So I read it. And then again, only the top half.
++runde
+? Was hat Herr Lindemann an dem Abend getan, und wie sah er dabei aus?
+= What did Mr. Lindemann do that evening, and how did he look?
+ilse: Und dann hat er eben aufgehört. Das hatte mit dem Brief nichts zu tun.
+= And then he simply stopped. It had nothing to do with the letter.
+++satz
+# Er hat mich nie danach gefragt.
+= He never asked me about it.
+> ilse: Dreiunddreißig Sommer nicht. Ich habe jeden Morgen darauf gewartet.
+= Not in thirty-three summers. Every morning I waited for it.
+++satz bricht=f_abend19
+# Er war müde.
+= He was tired.
+> ilse: Neunzehn Sommer. Da wird man müde.
+= Nineteen summers. That makes you tired.
+! ilse: Nein. … Müde war er nicht. Ich wusste, was er hatte. Und ich stand da mit seinem Schlüssel in der Hand.
+= No. … He wasn’t tired. I knew what was wrong with him. And there I was with his key in my hand.
+++satz
+# Ich habe mich über die Stelle gefreut.
+= I was pleased to get the job.
+> ilse: Das sagt man doch so.
+= That’s what one says, isn’t it?
++falsch
+ilse: Das bekomme ich nicht zusammen. Zählen Sie bitte noch einmal.
+= I can’t make that add up. Please count again.
+ilse: Dafür kann ich nichts herausgeben.
+= I can’t give you anything for that.
++abbruch
+Sie stellt das Schild „Gleich zurück“ in den Schlitz, bleibt aber sitzen. Nach einer Weile nimmt sie es wieder weg.
+= She puts the “Back soon” sign in the slot but stays where she is. After a while she takes it away again.
++ende
+ilse: Jeden Tag hat er eins weggeschickt. Manchmal zwei. Er war nicht böse, er war genau. Und dann kommt dieser Brief. Oben steht alles, was ich ihm nie sagen konnte. Und unten steht: Haben Sie vielen Dank.
+= Every day he sent one away. Sometimes two. He wasn’t unkind, he was strict. And then this letter comes. At the top is everything I could never say to him. And at the bottom it says: Thank you very much.
+ich: Und da dachten Sie, dann ändert er sich nie.
+= And you thought, then he’ll never change.
+ilse: Meine Mutter lag damals im Haus am Hang, auf Station drei. Ich saß nachts auf dem Flur, mit dem Brief in der Hand. Da saß noch jemand, eine Dame. Die hat mich gefragt: „Welche Zeile macht Ihnen Angst?“ Und ich habe auf das Eis gezeigt.
+= My mother was in Hillside House at the time, on ward three. At night I sat in the corridor with the letter in my hand. There was somebody else sitting there, a lady. She asked me, “Which line frightens you?” And I pointed at the ice cream.
+Sie legt die Hand auf die Scheibe, von innen.
+= She lays her hand on the glass, from the inside.
+ilse: Ich wollte nur, dass er kein Kind mehr wegschickt. Das hat er auch nie wieder getan. Er hat sich selbst weggeschickt. Und ich sitze auf seinem Stuhl.
+= All I wanted was for him to stop sending children away. And he never did it again. He sent himself away instead. And I’m sitting in his chair.
+Dann hebt sie die Schale mit dem Wechselgeld hoch. Darunter klebt ein schmaler Streifen Papier, mit winzigen Löchern an der Seite. „Der kam vor Jahren mit der Post“, sagt sie. „Seitdem gebe ich jeden Tag Geld darüber heraus.“
+= Then she lifts up the dish with the change. Stuck underneath is a narrow strip of paper with tiny holes down the side. “It came in the post years ago,” she says. “I’ve been handing out change on top of it every day since.”
+@fakt f_streifen19 schrift bleibt
+# Der Streifen unter dem Wechselgeld
+= The strip under the change
+Aus Buch siebenundsechzig, am linken Rand gelocht. Ilse Rademacher wollte, dass Herr Lindemann kein Kind mehr wegschickt. Darum ließ sie den Dank weg. Am selben Abend gab er ihr die Kasse.
+= From book sixty-seven, perforated along the left edge. Ilse Rademacher wanted Mr. Lindemann to stop sending children away. So she left out the thanks. That same evening he handed the till over to her.
+- Von wem: Ilse Rademacher
+= Who from: Ilse Rademacher
+@ereignis kasse19 wenn=verhoer:v_ilse19 zu=an_der_alten_kasse
+# „Das stimmt so nicht“
+= “That isn’t all right”
+Frau Rademacher dreht das Schild an der Scheibe um. „Geschlossen“ steht darauf. Diese Seite hat noch nie jemand gesehen. Sie ist viel weißer als die andere.
+= Mrs. Rademacher turns the sign on the window round. “Closed,” it says. Nobody has ever seen this side. It is much whiter than the other.
+Sie geht durch das Drehkreuz, über die Wiese und am Wasser vorbei. Sie sieht es sich im Gehen an, wie man ein Schaufenster ansieht. Vor der Hecke zieht sie den Kopf ein.
+= She goes through the turnstile, across the lawn and past the water. She looks at it as she walks, the way you look at a shop window. At the hedge she ducks her head.
+theo: Fräulein Rademacher! Wer sitzt denn an der Kasse?
+= Miss Rademacher! But who is minding the till?
+ilse: Keiner. Herr Lindemann, Sie sagen jeden Morgen zu mir: „Stimmt so.“ Das stimmt so nicht. Es hat noch nie gestimmt. Ich habe die untere Hälfte weggelassen. Ich war das.
+= Nobody. Mr. Lindemann, every morning you say to me, “That’s all right.” That isn’t all right. It never has been. I left out the bottom half. It was me.
+Er sagt lange nichts. Oben auf dem Turm geht Nummer vier einen Schritt vor und einen zurück.
+= He says nothing for a long time. Up on the tower number four takes one step forward and one step back.
+theo: Dann haben Sie die ganze Zeit gewusst, dass ich ihr ein Eis gebracht habe.
+= Then you knew all along that I took her an ice cream.
+ilse: Zwei.
+= Two.
+theo: Und ich dachte, das weiß keiner.
+= And I thought nobody knew.
+Er nimmt die Mütze ab und setzt sie wieder auf.
+= He takes off his cap and puts it on again.
+theo: Richtig war das nicht, Fräulein Rademacher.
+= That was not right, Miss Rademacher.
+ilse: Nein.
+= No.
+theo: Das davor aber auch nicht. Das war ich.
+= But neither was what came before. That was me.
+Jetzt sagt sie nichts. Er rückt zur Seite und klopft auf den Hocker. Es ist Platz für anderthalb Leute. Zu zweit geht es auch.
+= Now it is she who says nothing. He moves over and pats the stool. There is room for one and a half people. Two can manage as well.
+theo: Am Zaun steht übrigens einer. Seit acht Uhr früh.
+= There’s one standing by the fence, by the way. Since eight this morning.
++personen ilse=hinter_der_alten_kasse walter=am_wasserpilz
+@ereignis emil19 wenn=ereignis:kasse19 zu=an_der_kasse_bad
+# Einmal Rentner, einmal Kind
+= One pensioner, one child
+Fünf Minuten später sitzt Frau Rademacher wieder hinter der Scheibe. Vor der Scheibe steht Herr Lindemann, mit gekämmten Haaren.
+= Five minutes later Mrs. Rademacher is sitting behind the glass again. In front of the glass stands Mr. Lindemann, with his hair combed.
+theo: Einmal Rentner, einmal Kind.
+= One pensioner, one child.
+ilse: Das Kind ist schon bezahlt. Bis zum hundertsten Jubiläum.
+= The child is paid for already. Until the hundredth jubilee.
+Emil steht in der Tür. Er hält sein Handtuch mit beiden Händen fest.
+= Emil is standing in the doorway. He is clutching his towel with both hands.
+emil: Von Fremden nehm ich nichts.
+= I don’t take anything from strangers.
+theo: Das ist kein Geschenk, junger Mann. Die Karte liegt hier seit dreiunddreißig Jahren. Es hat sie nur nie einer abgeholt. Frag ruhig deine Mutter.
+= It’s not a present, young man. That ticket has been lying here for thirty-three years. It’s just that nobody ever came to collect it. Go and ask your mother.
+Emil dreht sich um und ruft es über die ganze Straße. Aus dem dritten Stock kommt die Antwort. „Ja! Aber eincremen!“
+= Emil turns round and shouts it across the whole street. From the third floor comes the answer. “Yes! But put some sun cream on!”
+Das Drehkreuz dreht sich, ganz ohne Geräusch. Frau Rademacher schreibt etwas in ihr Buch. Dann streicht sie es wieder durch und schreibt: „Stimmt.“
+= The turnstile turns, without a sound. Mrs. Rademacher writes something in her book. Then she crosses it out again and writes: “Correct.”
++personen ilse=hinter_der_kasse theo=hinter_dem_drehkreuz emil=am_wasserpilz
+
+// ============================================================= Dritter Akt: Drei Uhr
+@ereignis bereit19 wenn=ereignis:frei19,ereignis:emil19 zu=hinter_dem_drehkreuz
+# Halb drei
+= Half past two
+Dreihundert Leute sitzen auf dreihundert Handtüchern. Alle sehen zum Turm, denn im Programm steht: „Sprung, sofern gewünscht.“
+= Three hundred people are sitting on three hundred towels. They are all looking at the tower, because the programme says: “Dive, if desired.”
+Frau Doktor Stolze steigt barfuß ans Pult und legt vierzehn Seiten vor sich hin.
+= Dr. Stolze steps up to the lectern in her bare feet and puts fourteen pages down in front of her.
+stolze: Liebe Badegäste! Wasser verbindet!
+= Dear bathers! Water brings us together!
+Der Lautsprecher pfeift. Oben auf dem Zehner macht jemand sehr Kleines drei Schritte rückwärts.
+= The loudspeaker squeals. Up on the ten somebody very small takes three steps back.
+goran: So geht das nicht. Er hört alles. Die Pumpen, den Haartrockner, die Fritteuse. Und vor allem das Mikrofon!
+= This won’t work. He hears everything. The pumps, the hair dryer, the fryer. And most of all the microphone!
+stolze: Und wie sage ich dreihundert Leuten, dass sie still sein sollen, ohne dass es einer hört?
+= And how do I tell three hundred people to be quiet without anybody hearing it?
+Hinten beim Kiosk hebt ein Mann die Hand. Er hebt sie schon eine ganze Weile.
+= Over by the kiosk a man raises his hand. He has had it up for quite a while.
++personen marlies=am_mikrofon_bad dorle=an_der_turmbank walter=am_sprungbecken goran=am_hochstuhl stolze=am_rednerpult theo=am_fernrohr_bad
+
+@ziel z_leise19 wenn=ereignis:bereit19 fertig=m_pumpen19,m_trockner19,m_fritteuse19,m_mikro19
+# Vier Dinge im Bad sind zu laut: die Pumpen, der Haartrockner, die Fritteuse und das Mikrofon. Stell sie ab.
+= Four things in the lido are too loud: the pumps, the hair dryer, the fryer and the microphone. Turn them off.
+? Die Pumpen sind im Keller am Turm, der Trockner steht in den Umkleiden.
+= The pumps are in the cellar by the tower, the dryer is in the changing rooms.
+? Die Fritteuse gehört Bibi. Das Mikrofon steht in der Schwimmmeisterei, und Marlies sitzt schon davor.
+= The fryer belongs to Bibi. The microphone is in the lifeguards’ room, and Marlies is already sitting in front of it.
+@stelle pumpen19 ort=pumpe_2 wenn=ereignis:bereit19
+# Die drei Pumpen
+= The three pumps
+Drei Schalter, drei Schilder. Auf dem ersten steht „Nicht“. Auf dem zweiten steht „Nie“. Auf dem dritten steht „Na gut, eine Viertelstunde“.
+= Three switches, three labels. The first says “Don’t”. The second says “Never”. The third says “Oh well, a quarter of an hour”.
++griff aus_pumpen19 gibt=m_pumpen19
+# Alle drei ausschalten
+= Turn all three off
+Das Brummen hört auf. Erst jetzt merkst du, dass du die ganze Zeit mitgesummt hast. Du summst noch zwei Takte allein weiter.
+= The humming stops. Only now do you notice that you have been humming along the whole time. You carry on alone for another two bars.
+@stelle trockner19 ort=haartrockner wenn=ereignis:bereit19
+# Der Haartrockner
+= The hair dryer
+Darunter sitzen die Schwestern Bock, Hand in Hand, und sehen aus wie zwei Pusteblumen im Sturm.
+= Under it sit the Bock sisters, hand in hand, looking like two dandelion clocks in a gale.
++griff aus_trockner19 gibt=m_trockner19
+# Nach oben zeigen und den Finger an die Lippen legen
+= Point upwards and put a finger to your lips
+„Wir waren sowieso“, sagt die eine. „Gerade fertig“, sagt die andere. Der Trockner braucht eine halbe Minute, bis er es selbst glaubt.
+= “We were just about,” says one. “Finished anyway,” says the other. It takes the dryer half a minute to believe it.
+@stelle fritteuse19 ort=fritteuse wenn=ereignis:bereit19
+# Die Fritteuse
+= The fryer
+Sie zischt wie ein kleines Gewitter. Davor steht eine Schlange von neunundzwanzig Leuten.
+= It is hissing like a small thunderstorm. In front of it there is a queue of twenty-nine people.
++griff aus_fritteuse19 gibt=m_fritteuse19
+# Bibi darum bitten, mit beiden Händen
+= Beg Bibi, with both hands
+Sie hebt die Körbe heraus und dreht den Knopf auf null. „Dreihundert Leute und keine Pommes“, flüstert sie. „So etwas mache ich nur für Geflügel.“
+= She lifts out the baskets and turns the knob to zero. “Three hundred people and no chips,” she whispers. “I’d only do that for poultry.”
+@stelle mikro19 ort=meisterpult wenn=ereignis:bereit19
+# Das Mikrofon
+= The microphone
+Es brummt, sobald man es ansieht. Marlies hat ihren Eimer danebengestellt und die Füße darin gelassen.
+= It hums as soon as you look at it. Marlies has put her bucket down beside it and left her feet in it.
++griff aus_mikro19 gibt=m_mikro19
+# Marlies das Mikrofon überlassen
+= Leave the microphone to Marlies
+„Ich habe dreißig Jahre lang gesprochen, damit die Leute still sind“, sagt sie. „Heute mache ich es einmal andersherum.“ Sie beugt sich vor, holt Luft und sagt nichts. Dann dreht sie es ab.
+= “For thirty years I spoke so that people would be quiet,” she says. “Today I shall do it the other way round.” She leans forward, takes a breath and says nothing. Then she switches it off.
+
+@ziel z_zeichen19 wenn=ereignis:bereit19 fertig=raetsel:r_zeichen19
+# Jemand am Kiosk weiß, wie man ohne Ton zu dreihundert Leuten spricht. Geh zu ihm.
+= Somebody by the kiosk knows how to speak to three hundred people without a sound. Go to him.
+? Rui Santos sitzt auf einem Klappstuhl. Lass dir seine Zeichen zeigen.
+= Rui Santos is sitting on a folding chair. Let him show you his signs.
+@gespraech rui wenn=ereignis:bereit19,!ereignis:sprung19
+Er nimmt die Hand herunter und hält den Block hoch. „Ich kann das“, steht da. „Ich mache das jeden Tag.“
+= He lowers his hand and holds up the notepad. “I can do that,” it says. “I do it every day.”
++thema warum_r19
+# Sie wussten das mit den Falken die ganze Zeit.
+= You knew about the kestrels all along.
+Er schreibt lange. „Am ersten Tag habe ich es meiner Schwester gesagt. Sie hatte die Hände voll Teig und hat nicht hingesehen. Danach habe ich gewartet, wer fragt. Es ist ein sehr interessantes Spiel. Man gewinnt fast nie.“
+= He writes for a long time. “I told my sister on the first day. She had her hands full of batter and wasn’t looking. After that I waited to see who would ask. It’s a very interesting game. You almost never win.”
++nichts
+Er tippt auf den Klappstuhl neben sich. Dort liegt der Block mit den Zeichen.
+= He taps the folding chair beside him. The notepad with the signs is lying there.
+@stelle block19 ort=klappstuhl_1 wenn=ereignis:bereit19,!ereignis:sprung19
+# Reden ohne Ton
+= Talking without sound
+Rui stellt sich vor dich hin und schüttelt die Hände aus wie ein Pianist.
+= Rui positions himself in front of you and shakes out his hands like a pianist.
++griff zeichen19 raetsel=r_zeichen19
+# Dir die Zeichen zeigen lassen
+= Let him show you the signs
+@raetsel r_zeichen19 art=zuordnen
+# Fünf Wörter ohne Ton
+= Five words without a sound
+Rui zeigt dir fünf Wörter, jedes zweimal, das zweite Mal langsam. Was heißt was?
+= Rui shows you five words, each of them twice, the second time slowly. What does each one mean?
++links
+Daumen und Zeigefinger gehen vor dem Mund auf und zu
+= Thumb and forefinger open and shut in front of the mouth
+Zwei Finger stehen auf der flachen Hand und hüpfen davon
+= Two fingers stand on the flat palm and hop off
+Ein Finger liegt auf den Lippen
+= One finger rests on the lips
+Beide Hände sind oben, und alle Finger wackeln
+= Both hands are up, and all the fingers wiggle
+Die flache Hand geht vom Kinn nach vorn
+= The flat hand moves forward from the chin
++rechts
+Vogel
+= Bird
+er springt
+= he jumps
+ganz still
+= very quiet
+Beifall
+= applause
+danke schön
+= thank you
+? Das erste hat er dir heute schon einmal gezeigt. Damals hat er dazu nach oben gesehen.
+= He has shown you the first one once already today. He was looking up at the time.
+? Beifall muss man auch von ganz hinten noch sehen.
+= Applause has to be visible even from the back row.
+! Rui macht alle fünf hintereinander. Es dauert vier Sekunden. Frau Doktor Stolze sieht zu und legt ihre vierzehn Seiten ganz langsam zurück in die Tasche.
+= Rui does all five in a row. It takes four seconds. Dr. Stolze watches and very slowly puts her fourteen pages back into her briefcase.
+
+@ereignis ansage19 wenn=m_pumpen19,m_trockner19,m_fritteuse19,m_mikro19,raetsel:r_zeichen19 zu=am_sprungbecken
+# Die kürzeste Rede
+= The shortest speech
+Rui Santos steigt auf das Rednerpult. Nicht dahinter. Darauf.
+= Rui Santos climbs onto the lectern. Not behind it. On top of it.
+Zuerst sehen ihn nur die Kinder. Er macht den Schnabel, auf und zu. Er lässt zwei Finger springen. Er legt einen Finger auf die Lippen.
+= At first only the children see him. He does the beak, open and shut. He makes two fingers jump. He lays one finger on his lips.
+Von Handtuch zu Handtuch geht es weiter. Professor Zitz klappt sein Buch zu. Auf Bahn drei hört jemand mitten im Zug auf und lässt sich treiben. Frau Doktor Stolze macht jedes Zeichen mit, mit großem Ernst und einmal spiegelverkehrt.
+= It passes from towel to towel. Professor Zitz closes his book. In lane three somebody stops in mid-stroke and lets himself drift. Dr. Stolze joins in with every sign, with great earnestness, and one of them the wrong way round.
+Dann ist es still. So still war das Freibad Lerchenfeld zuletzt in einer Nacht im Februar.
+= Then it is quiet. Larkfield Lido was last this quiet on a night in February.
++personen rui=am_rednerpult stolze=auf_der_wiese marlies=unter_dem_sonnenschirm bibi=unter_der_grossen_kastanie walter=an_der_turmbank dorle=am_turmschild
+@ziel z_sprung19 wenn=ereignis:ansage19 fertig=ereignis:sprung19
+# Alles ist still. Setz dich an den Rand vom Sprungbecken und tu nichts.
+= Everything is quiet. Sit down at the edge of the diving pool and do nothing.
+? Frau Wieland weiß, wie das geht: Man guckt nur, als hätte man den ganzen Tag Zeit.
+= Mrs. Wieland knows how it’s done: you just look as if you had all day.
+? Drück wirklich auf gar nichts. Auch nicht auf den Knopf, der dich dazu einlädt.
+= Really don’t press anything at all. Not even the button that invites you to.
+@stelle rand19 ort=am_sprungbecken wenn=ereignis:ansage19,!ereignis:sprung19
+# Der Rand vom Sprungbecken
+= The edge of the diving pool
+Die Steine sind warm. Neben dir sitzt Herr Pagel und hat die Augen zu, weil er es nicht aushält. Er schielt.
+= The stones are warm. Next to you sits Mr. Pagel with his eyes shut because he can’t stand the suspense. He is peeking.
++griff nichts19 raetsel=r_stille19
+# Dich hinsetzen und nichts tun
+= Sit down and do nothing
+@raetsel r_stille19 art=handgriff
+# Nichts tun
+= Doing nothing
+Er geht nur nach vorn, wenn du gar nichts tust.
+= He only moves forward if you do nothing at all.
+$ handgriff: "stille"
++moment wespe19
+# Wegwedeln
+= Shoo it away
+Eine Wespe setzt sich auf deine Nase. Sie hat Zeit.
+= A wasp settles on your nose. It is in no hurry.
++moment telefon19
+# Kurz nachsehen
+= Just have a look
+In deiner Tasche brummt das Telefon. Bestimmt ist es wichtig. Bisher war es noch nie wichtig.
+= The phone in your bag is buzzing. It must be important. So far it never has been.
++moment eis19
+# Ablecken
+= Lick it off
+Jemand hat dir ein Eis in die Hand gedrückt. Es ist schon am Handgelenk und geht jetzt Richtung Ellbogen.
+= Somebody has put an ice cream in your hand. It has reached your wrist and is now heading for your elbow.
++moment niesen19
+# Niesen
+= Sneeze
+Die Sonne kitzelt dich. Herr Pagel hält für dich mit die Luft an.
+= The sun is tickling you. Mr. Pagel is holding his breath for both of you.
++moment rufen19
+# „Nun los!“ rufen
+= Shout “Come on!”
+Jetzt steht er ganz vorn. Er schüttelt einen Flügel aus und dann den anderen. Dreihundert Leute denken dieselben zwei Wörter.
+= Now he is right at the front. He shakes out one wing and then the other. Three hundred people are thinking the same two words.
+? Leg die Hände in den Schoß. Es geht von allein.
+= Put your hands in your lap. It happens all by itself.
+! Er sieht nicht zu dir. Er sieht auch nicht zu den anderen. Er sieht nach vorn. Und dann macht er die Flügel auf.
+= He doesn’t look at you. He doesn’t look at the others either. He looks ahead. And then he opens his wings.
+@ereignis sprung19 wenn=raetsel:r_stille19 zu=am_sprungbecken
+# Sofern gewünscht
+= If desired
+Zuerst ist er nur schnell. Einen Meter, zwei. Dann fällt ihm ein, wofür die Flügel da sind.
+= At first he is only fast. One metre, two. Then he remembers what the wings are for.
+Er fliegt über das Sprungbecken, über die Wiese und einmal um den Lichtmast. Seine Mutter lässt vor Schreck die Maus fallen. Sie landet in einem der Schuhe von Frau Doktor Stolze.
+= He flies over the diving pool, over the lawn and once round the lamp mast. His mother drops the mouse in surprise. It lands in one of Dr. Stolze’s shoes.
+Keiner klatscht. Dreihundert Leute heben beide Hände und wackeln mit allen Fingern. Es sieht aus, als wollte die ganze Wiese gleich hinterher.
+= Nobody claps. Three hundred people raise both hands and wiggle all their fingers. It looks as if the whole lawn were about to take off after him.
+Rui drückt auf seine Stoppuhr. Er schreibt etwas auf den Block und hält ihn hoch: „Dreieinhalb Tage und zwei Sekunden.“
+= Rui presses his stopwatch. He writes something on the notepad and holds it up: “Three and a half days and two seconds.”
+Dann nimmt Herr Perko seine Pfeife. Er hat sie seit zwei Wochen nicht benutzt. Er pfeift so laut, dass auf dem Parkplatz ein Auto anspringt, und Bibi dreht den Verstärker auf.
+= Then Mr. Perko takes his whistle. He hasn’t used it for two weeks. He blows it so loudly that a car alarm goes off in the car park, and Bibi turns up the amplifier.
++personen rui=an_den_klappstuehlen bibi=hinter_der_kiosktheke walter=im_flachen dorle=am_beckenrand stolze=am_wasserpilz emil=an_der_rutsche theo=an_der_turmbank
+
+@gespraech milo wenn=ereignis:bereit19,!ereignis:sprung19
+Milo steht immer noch hinten auf dem Dreier. Er flüstert, ohne die Lippen zu bewegen.
+= Milo is still standing at the back of the three-metre board. He is whispering without moving his lips.
+milo: Ich bin ganz still. Ich steh hier nur.
+= I’m being really quiet. I’m only standing here.
++nichts
+milo: Pst! Er guckt!
+= Shh! He’s looking!
+@gespraech goran wenn=ereignis:bereit19,!ereignis:sprung19
+Herr Perko sitzt auf dem Hochstuhl und hält die Pfeife fest, damit sie nicht von allein pfeift.
+= Mr. Perko is sitting on the high chair, holding on to his whistle so that it doesn’t blow by itself.
+goran: Eine Viertelstunde ohne Pumpen, das geht. Länger nicht. Dann wird das Wasser beleidigt.
+= A quarter of an hour without pumps is all right. No longer. After that the water takes offence.
++nichts
+goran: Gleich. Bitte. Gleich.
+= Soon. Please. Soon.
+@gespraech marlies wenn=ereignis:bereit19,!ereignis:abend19
+marlies: Ein gutes Publikum erkennt man daran, wann es nicht hustet.
+= You can tell a good audience by when it doesn’t cough.
++thema publikum19 wenn=ereignis:sprung19
+# Und? Wie war es?
+= Well? How was it?
+marlies: Kein Text, kein Ton, keine Verspätung. Ich habe in dreißig Jahren keine bessere Sendung gehört.
+= No words, no sound, no delay. In thirty years I never heard a better broadcast.
++nichts
+marlies: Notieren kann ich das gerade nicht. Der Block ist in den Eimer gefallen.
+= I can’t make a note of that just now. The pad has fallen into the bucket.
+@gespraech bibi wenn=ereignis:bereit19
+Bibi hat ihr Kopftuch abgenommen und fächelt damit der Fritteuse Luft zu.
+= Bibi has taken off her headscarf and is fanning the fryer with it.
+bibi: Hat er gut gemacht, mein Bruder, was? Ich hab ihm heute sieben Fragen gestellt. Alle hintereinander.
+= He was good, my brother, wasn’t he? I’ve asked him seven questions today. All in a row.
++thema teig19
+# Er sagt, er hat es Ihnen am ersten Tag gesagt.
+= He says he told you on the first day.
+bibi: Hat er. Und ich hatte Teig an den Händen und hab genickt. Das mache ich nie wieder. Ab jetzt wird beim Nicken hingeguckt!
+= He did. And I had batter on my hands and nodded. I’ll never do that again. From now on, whoever nods has to look!
++nichts
+bibi: Weiß ich nicht. Aber wissen Sie, wer da jeden Morgen meinen Kaffee kocht? Ich lass ihm ab jetzt einen Keks daneben.
+= I don’t know. But do you know who makes my coffee every morning? From now on I’m leaving a biscuit next to it.
+@gespraech rui wenn=ereignis:sprung19
+Um Rui stehen elf Kinder und wackeln mit den Fingern. Er verbessert den dritten von links.
+= Eleven children are standing around Rui, wiggling their fingers. He is correcting the third from the left.
++thema spiel_r19
+# Wie steht es jetzt in dem Spiel?
+= What’s the score in that game now?
+Er schreibt: „Heute haben mich zweiundvierzig Leute etwas gefragt. Einer wollte wissen, wie man ‚Pommes‘ sagt. Ich habe gewonnen.“
+= He writes, “Forty-two people have asked me something today. One wanted to know how you say ‘chips’. I’ve won.”
++nichts
+Er macht ein Zeichen, das du noch nicht kennst. Dann schreibt er: „Das heißt: Bis morgen.“
+= He makes a sign you don’t know yet. Then he writes, “That means: see you tomorrow.”
+@gespraech stolze wenn=ereignis:sprung19
+Frau Doktor Stolze steht bis zu den Knien im Planschbecken. Das violette Kostüm ist bis zur Hüfte dunkler geworden.
+= Dr. Stolze is standing up to her knees in the paddling pool. The purple suit has gone darker up to the hips.
+stolze: Vierzehn Seiten, und ich habe keine einzige gebraucht. Das hat mir nie jemand gesagt!
+= Fourteen pages, and I didn’t need a single one. Nobody ever told me!
++thema schuhe19
+# In Ihrem Schuh liegt eine Maus.
+= There’s a mouse in your shoe.
+stolze: Fällt das unter Herabfallendes?
+= Would that be a falling object?
+ich: Ich fürchte, ja.
+= I’m afraid so.
+stolze: Dann bin ich ja zuständig. Wie schön.
+= Then it’s my responsibility. How nice.
++nichts
+stolze: Reichen Sie es ein. Ich mache die Mappe jetzt das ganze Jahr auf.
+= Submit it. I’m keeping that folder open all year round from now on.
+@gespraech jette wenn=ereignis:bereit19
+jette: Dreiundzwanzigtausend und ein paar. Er steht noch.
+= Twenty-three thousand and something. He’s still up there.
++thema helfen19
+# Soll ich etwas zu ihm sagen?
+= Should I say something to him?
+jette: Ich hab schon alles gesagt. „Spring“, „Feigling“ und „Es gibt Eis“. Hat alles nicht geholfen. Dann hab ich gar nichts mehr gesagt. Da hat er mir gewunken.
+= I’ve said it all already. “Jump”, “Chicken” and “There’s ice cream”. None of it helped. Then I stopped saying anything. And he waved to me.
++nichts
+jette: Ich zähl noch. Reden Sie mal mit ihm.
+= I’m still counting. You talk to him.
+@gespraech theo wenn=ereignis:bereit19
+Herr Lindemann hat die Hände im Schoß. Darin liegen die beiden Zehner.
+= Mr. Lindemann has his hands in his lap. The two tens are lying in them.
+theo: Nummer vier. Fünfzehn Uhr elf.
+= Number four. Eleven minutes past three.
++thema heft_t19 wenn=ereignis:sprung19
+# Steht das schon in Ihrem Heft?
+= Is that in your exercise book yet?
+theo: „Vier ist weg. Hat sich umgedreht.“ Das hat keiner von den anderen gemacht. Ich finde, das darf man eintragen.
+= “Four has gone. Looked back.” None of the others did that. I think one is allowed to put that down.
++nichts
+theo: Pst. Ach so. Muss man ja nicht mehr.
+= Shh. Oh. We don’t have to any more.
+@gespraech ilse wenn=ereignis:kasse19,!ereignis:abend19
+Frau Rademacher hat ihren Drehstuhl umgedreht. Zum ersten Mal sitzt sie mit dem Gesicht zum Wasser.
+= Mrs. Rademacher has turned her swivel chair round. For the first time she is sitting with her face to the water.
+ilse: Dreiunddreißig Sommer. Und keiner sagt mir, dass es glitzert.
+= Thirty-three summers. And nobody tells me that it sparkles.
++thema geld19
+# Was machen Sie mit den dreiunddreißig Dosen?
+= What are you going to do with the thirty-three tins?
+ilse: Das habe ich ihn auch gefragt. Er sagt, das Geld ist für das Kind. Welches Kind, das steht nicht auf dem Zettel. Also für jedes.
+= I asked him that, too. He says the money is for the child. Which child, it doesn’t say on the note. So, any child.
++nichts
+ilse: Das schlage ich nach. Nein. Ich glaube, das steht nicht drin.
+= I’ll look that up. No. I don’t think it’s in there.
+@gespraech emil wenn=ereignis:emil19
+Emil steht unter dem Wasserpilz und ist überall gleichzeitig nass.
+= Emil is standing under the water mushroom and is wet everywhere at once.
+emil: Von hier sieht man den Zehner viel schlechter. Aber es ist viel nasser!
+= You get a much worse view of the ten from here. But it’s a lot wetter!
++thema opa_e19
+# Und der Opa aus der Hecke?
+= And the grandad from the hedge?
+emil: Der heißt Theo. Er hat gesagt, ab morgen darf ich mitzählen. Bis vier kann ich.
+= He’s called Theo. He says from tomorrow I can help with the counting. I can do it up to four.
++nichts
+emil: Quak.
+= Ribbit.
+@gespraech dorle wenn=ereignis:sprung19,!ereignis:abend19
+Frau Wieland steht am flachen Ende, die Hände in den Hüften. Vor ihr steht Walter bis zum Bauch im Wasser. Er sieht sehr feierlich aus.
+= Mrs. Wieland is standing at the shallow end with her hands on her hips. In front of her Walter is standing in water up to his stomach. He looks very solemn.
+dorle: Er kann nicht schwimmen, und ich kann nicht mehr springen. Das ergänzt sich!
+= He can’t swim, and I can’t dive any more. We go well together!
++thema lehren19
+# Haben Sie schon einmal jemandem das Schwimmen beigebracht?
+= Have you ever taught anybody to swim?
+dorle: Nie. Mich hat immer nur einer gefragt, wie man springt. Dabei ist das hier viel schöner. Man kann dabei reden.
+= Never. All anybody ever asked me was how to dive. But this is much nicer. You can talk while you’re doing it.
++nichts
+dorle: Kinn hoch, Herr Walter! Nein, das andere Kinn!
+= Chin up, Mr. Walter! No, the other chin!
+@gespraech walter wenn=ereignis:sprung19,!ereignis:abend19
+Walter hält sich mit einer Hand am Beckenrand fest. Mit der anderen hält er die Mütze fest.
+= Walter is holding on to the edge of the pool with one hand. With the other he is holding on to his cap.
+walter: Vierzig Jahre lang hab ich gesagt: Ich kann nicht, ich hab die Tasche. Heute war sie leer. Da ist mir nichts mehr eingefallen.
+= For forty years I’ve said: I can’t, I’ve got the bag. Today it was empty. I couldn’t think of anything else.
++thema tasche_w19
+# Wo ist sie denn jetzt?
+= So where is it now?
+walter: Da drüben am Haken, neben dem Rettungsring. Sie passt auf.
+= Over there on the hook, next to the lifebelt. It’s keeping watch.
++nichts
+walter: Kann ich dir gleich antworten? Ich muss an meine Beine denken. An beide.
+= Can I answer that in a minute? I have to think about my legs. Both of them.
+
+// ------------------------------------------------------------- Der Dreier
+@ziel z_dreier19 wenn=ereignis:sprung19 fertig=ereignis:milo19
+# Einer steht immer noch oben. Sprich mit Milo.
+= One of them is still up there. Talk to Milo.
+? Er steht auf dem Dreimeterbrett.
+= He is standing on the three-metre board.
+@gespraech milo wenn=ereignis:sprung19,!ereignis:milo19
+Milo hat das Geländer losgelassen. Er hat es noch gar nicht gemerkt.
+= Milo has let go of the rail. He hasn’t even noticed yet.
+milo: Haben Sie das gesehen? Der ist einfach! Und dann ist er! Haben Sie das gesehen?
+= Did you see that? He just! And then he! Did you see that?
++thema muss_m19 gibt=m_musst19
+# Du musst nicht springen, Milo.
+= You don’t have to jump, Milo.
+milo: Nicht?
+= I don’t?
+ich: Nein. Du kannst auch die Leiter nehmen. Frau Wieland sagt, das ist sogar schwerer.
+= No. You can take the ladder as well. Mrs. Wieland says it’s even harder.
+Milo sieht die Leiter an. Dann sieht er zum Zehner hinauf. Der ist jetzt wieder frei.
+= Milo looks at the ladder. Then he looks up at the ten. It is free again now.
+milo: Und wenn ich trotzdem will?
+= And what if I want to anyway?
++nichts
+milo: Er hat sich noch mal umgedreht! Haben Sie das gesehen?
+= He looked back! Did you see that?
+@ereignis milo19 wenn=m_musst19 zu=am_dreimeterbrett
+# Vierundzwanzigtausend Sekunden
+= Twenty-four thousand seconds
+Milo nimmt die Mütze ab. Er hängt sie ans Geländer, sehr sorgfältig, mit der Schrift nach innen.
+= Milo takes off his cap. He hangs it on the rail, very carefully, with the writing on the inside.
+milo: Wenn man lange genug oben steht, wird es nicht niedriger!
+= If you stand up here long enough, it doesn’t get any lower!
+Das ruft er beim Laufen. Das letzte Wort hört man schon in der Luft. Es ist kein schöner Sprung. Es ist der lauteste des Tages.
+= He shouts it as he runs. The last word is already in mid-air. It isn’t a beautiful jump. It is the loudest of the day.
+jette: Vierundzwanzigtausendundelf!
+= Twenty-four thousand and eleven!
+Es dauert einen Augenblick. Dann taucht ein nasser Kopf auf und spuckt Wasser.
+= It takes a moment. Then a wet head comes up, spitting water.
+milo: Noch mal!
+= Again!
++personen milo=im_sprungbecken jette=am_sprungbecken
+@gespraech milo wenn=ereignis:milo19,!ereignis:frage19
+milo: Ich brauch ein Handtuch! Nein, erst noch mal!
+= I need a towel! No, one more go first!
++nichts
+milo: Haben Sie die Meter gezählt? Es waren doch nur drei!
+= Did you count the metres? There were only three after all!
+
+// ------------------------------------------------------------- Die Truhe
+@ziel z_truhe19 wenn=ereignis:milo19 fertig=raetsel:r_fund19
+# Milo tropft und hat kein Handtuch. Frag Herrn Perko, ob er eines hat.
+= Milo is dripping and has no towel. Ask Mr. Perko if he has one.
+? Er sitzt auf dem Hochstuhl und darf wieder laut sein.
+= He is sitting on the high chair and is allowed to be loud again.
+? Danach sieh in die Truhe mit den Fundsachen in der Schwimmmeisterei.
+= Then look in the chest with the lost property in the lifeguards’ room.
+@gespraech goran wenn=ereignis:sprung19
+Herr Perko redet wieder in seiner eigenen Lautstärke. Zwei Reihen weiter legen sich die Handtücher glatt.
+= Mr. Perko is talking at his own volume again. Two rows away the towels lie down flat.
+goran: Nicht vom Rand springen! Ach, ist das schön.
+= No jumping from the side! Oh, that feels good.
++thema handtuch19 wenn=ereignis:milo19 gibt=f_truhe19
+# Haben Sie ein Handtuch für Milo Brenner?
+= Have you got a towel for Milo Brenner?
+goran: In der Truhe, bei den Fundsachen. Brenner? Moment! Brenner. Da liegt noch ein Buch drin, seit zwölf Sommern. Vorn steht „S. Brenner“. Es lag drüben unter der großen Kastanie, und daneben hatte ein Kinderwagen gestanden.
+= In the chest with the lost property. Brenner? Hang on! Brenner. There’s still a book in there, it’s been there for twelve summers. It says “S. Brenner” at the front. It was over there under the big chestnut tree, and there’d been a pram next to it.
+ich: Haben Sie es nicht ausgerufen?
+= Didn’t you announce it?
+goran: Dreimal! Aber in dem Kinderwagen hat einer so geschrien, dass man mich nicht gehört hat. Mich!
+= Three times! But there was somebody in that pram screaming so loudly that nobody could hear me. Me!
++nichts
+goran: Fragen Sie mich ruhig alles! Heute antworte ich bis zum Parkplatz!
+= Ask me anything you like! Today I’m answering all the way to the car park!
+@fakt f_truhe19 aussage
+# Ein Buch von „S. Brenner“
+= A book belonging to “S. Brenner”
+In der Truhe mit den Fundsachen liegt seit zwölf Sommern ein Buch. Es lag unter der großen Kastanie, neben einem Kinderwagen. Vorn steht „S. Brenner“.
+= A book has been lying in the lost property chest for twelve summers. It was under the big chestnut tree, beside a pram. At the front it says “S. Brenner”.
+@stelle truhe19 ort=fundkiste wenn=f_truhe19
+# Die Truhe mit den Fundsachen
+= The lost property chest
+Auf dem Deckel steht: „Alles kommt wieder. Manches braucht länger.“
+= On the lid it says: “Everything turns up. Some things take longer.”
++griff suchen19 raetsel=r_fund19
+# Nach einem Handtuch und einem Buch suchen
+= Look for a towel and a book
+@raetsel r_fund19 art=handgriff gibt=f_halbe19
+# Zwölf Sommer unter dem Deckel
+= Twelve summers under the lid
+Such ein trockenes Handtuch und das Buch von „S. Brenner“.
+= Find a dry towel and the book belonging to “S. Brenner”.
+$ handgriff: "nahaufnahme"
+$ grund: "leinen"
+$ rahmen: "kiste"
++fund handtuch19b was=tuch x=66 y=72 gross=1.7 dreh=14 farbe=7fb8c9 sicht=offen
+# Ein Handtuch mit einem Wal
+= A towel with a whale on it
+Trocken, sauber und groß genug für einen mit zwölf.
+= Dry, clean and big enough for a twelve-year-old.
++fund buch19b was=buch x=36 y=42 gross=1.6 dreh=-8 farbe=2f5d8c sicht=offen
+# Ein blauer Roman
+= A blue novel
+„Morgen fährt kein Schiff.“ Vorn steht mit Kugelschreiber: „S. Brenner“. Auf Seite hundertelf hat jemand aufgehört zu lesen.
+= “No Ship Tomorrow.” At the front, in ballpoint pen, it says “S. Brenner”. Somebody stopped reading on page a hundred and eleven.
++fund karte19b was=halbblatt x=72 y=30 gross=1.1 dreh=9 farbe=dfe8ea sicht=lupe
+# Das Lesezeichen
+= The bookmark
+Es ist aus dem Buch gerutscht: die obere Hälfte einer Ansichtskarte. Unten ist sie so gerade abgeschnitten, dass du weißt, von wem.
+= It has slipped out of the book: the top half of a picture postcard. The bottom has been cut so straight that you know whose work it is.
++ding was=brille x=20 y=72 gross=1.0
+Eine Taucherbrille. Von innen beschlagen, seit Jahren.
+= Diving goggles. Misted up on the inside, for years.
++ding was=armbanduhr x=50 y=84 gross=0.8
+Eine Uhr, wasserdicht. Sie geht noch und hat bisher keinem etwas davon gesagt.
+= A waterproof watch. It is still going and hasn’t told anybody.
++ding was=socken x=70 y=32 gross=1.3 lose=ja ueber=karte19b
++ding was=kamm x=86 y=52 gross=0.8 farbe=d98a5b
+Ein Kamm. Darin hängt noch ein Sommer mit langen Haaren.
+= A comb. There is still a long-haired summer caught in it.
+? Unter den Socken ist etwas aus dem Buch gerutscht.
+= Something has slipped out of the book and is under the socks.
+! Du hältst die Karte ins Licht. Vorn sieht man einen Hafen, aber nur bis zur Wasserlinie. Hinten stehen vier Wörter und ein blauer Stempel.
+= You hold the card up to the light. On the front you can see a harbour, but only down to the waterline. On the back there are five words and a blue stamp.
+@fakt f_halbe19 schrift bleibt
+# Eine halbe Karte aus Hamburg
+= Half a postcard from Hamburg
+Sie steckte als Lesezeichen in einem Roman von Sonja Brenner, verloren vor zwölf Sommern neben einem Kinderwagen. Unten ist sie glatt abgeschnitten.
+= It was a bookmark in a novel belonging to Sonja Brenner, lost twelve summers ago beside a pram. The bottom has been cut off cleanly.
+- Vorn: ein Hafen, bis zur Wasserlinie
+= Front: a harbour, down to the waterline
+- Hinten: Ich komme wieder nicht.
+= Back: I’m not coming, once again.
+- Stempel: Barkasse „Frieda“
+= Stamp: launch “Frieda”
+@schluss f_halbe19,f_muetze16 gibt=f_vater19
+Eine Mütze, geliehen, als es windig war. Ein Mann, der die Hand hebt und nicht mehr fahren kann. Und eine Karte, auf der er nicht kommt.
+= A cap, lent when it was windy. A man who raises his hand and can’t go out on the water any more. And a card on which he isn’t coming.
+@fakt f_vater19 gedanke bleibt
+# Arne Harms
+= Arne Harms
+Arne Harms ist Milos Vater. Vor zwölf Jahren hat er geschrieben, dass er wieder nicht kommt. Darunter stand noch etwas. Diese Hälfte fehlt.
+= Arne Harms is Milo’s father. Twelve years ago he wrote that he wasn’t coming, once again. There was something else underneath. That half is missing.
+
+@ereignis frage19 wenn=f_vater19 zu=an_den_fundsachen
+# „Von wem?“
+= “Who from?”
+Die Glastür geht auf. Milo steht da und tropft auf das Linoleum. Die Mütze hat er schon wieder auf.
+= The glass door opens. Milo is standing there, dripping onto the lino. He already has his cap back on.
+milo: Haben Sie eins gefunden?
+= Did you find one?
+Du hast ein Handtuch gefunden. In der anderen Hand hältst du das Buch und die Karte.
+= You have found a towel. In your other hand you are holding the book and the card.
+milo: Das ist Mamas Schrift!
+= That’s Mum’s writing!
+Er liest den Namen. Dann sieht er die Karte an, und zwar da, wo sie aufhört. Er arbeitet lange genug mit dir.
+= He reads the name. Then he looks at the card, at the place where it stops. He has been working with you long enough.
+milo: Das ist eine halbe.
+= That’s half of one.
+ich: Ja.
+= Yes.
+milo: Von wem?
+= Who from?
+Draußen springt jemand ins Wasser, und alle lachen. So leise hat das noch nie jemand gefragt.
+= Outside somebody jumps into the water, and everybody laughs. Nobody has ever asked that so quietly.
++wahl
+# Was tust du?
+= What do you do?
+++option zeigen gibt=g_zb_milo_gesagt
+# Ich gebe sie ihm. Er hat gefragt.
+= I give it to him. He asked.
+Er trocknet sich erst die Finger ab. Es sind vier Wörter, aber er liest so lange wie an einer ganzen Seite.
+= He dries his fingers first. It is only five words, but he takes as long over them as over a whole page.
+milo: „Wieder“. Dann wollte er vorher schon mal. … „Frieda“. Das ist der mit den Knoten.
+= “Once again.” So he’d wanted to come before. … “Frieda”. That’s the one with the knots.
+ich: Ja. Arne Harms. Ich glaube, er ist dein Vater.
+= Yes. Arne Harms. I think he’s your father.
+Milo sagt eine Weile nichts. Unter ihm wird die Pfütze größer.
+= For a while Milo says nothing. The puddle beneath him gets bigger.
+milo: Er hat gefragt, ob die Mütze warm genug ist.
+= He asked me whether the cap was warm enough.
+Er wickelt die Karte in die trockene Ecke vom Handtuch.
+= He wraps the card in the dry corner of the towel.
+milo: Ich geb sie Mama selber. Nicht Sie. Geht das?
+= I’ll give it to Mum myself. Not you. Is that okay?
+ich: Das geht.
+= That’s okay.
+++option mutter gibt=g_zb_sonja_zuerst
+# Ich sage ihm, dass sie zuerst seiner Mutter gehört.
+= I tell him that it belongs to his mother first.
+ich: Ich glaube, ich weiß es. Aber sie lag in einem Buch von deiner Mutter, und sie gehört ihr. Ich möchte sie erst ihr geben.
+= I think I know. But it was in a book of your mother’s, and it belongs to her. I’d like to give it to her first.
+Milo denkt nach. Man hört, wie er tropft.
+= Milo thinks about it. You can hear him dripping.
+milo: Ist es was Schlimmes?
+= Is it something bad?
+ich: Nein. Nur etwas, das sehr lange gelegen hat.
+= No. Just something that has been lying around for a very long time.
+milo: Dann sagen Sie ihr, dass ich nicht böse bin. Egal, was es ist. Und sie soll nicht so leise werden.
+= Then tell her I’m not cross. Whatever it is. And she’s not to go all quiet.
+ich: Das sage ich ihr.
+= I’ll tell her that.
+An der Tür dreht er sich noch einmal um.
+= At the door he turns round again.
+milo: Kann sie es mir heute noch sagen?
+= Can she still tell me today?
++personen milo=an_den_startbloecken jette=an_den_startbloecken
+
+// ============================================================= Der Abend
+@ereignis abend19 wenn=ereignis:frage19 zeit=abend zu=kassenmitte
+# Halb neun
+= Half past eight
+Das Jubiläum hat beschlossen, noch nicht aufzuhören. In den Kastanien gehen die Laternen an. Um halb neun kommt Frau Brenner in die Kassenhalle, noch in den Dienstschuhen.
+= The jubilee has decided not to stop yet. In the chestnut trees the lanterns come on. At half past eight Mrs. Brenner comes into the ticket hall, still in her work shoes.
+ilse: Sie brauchen keine Karte. Aber für Sie ist etwas da.
+= You don’t need a ticket. But there is something here for you.
+brenner: Von wem?
+= Who from?
+Frau Rademacher zeigt mit dem Stempel zum Drehkreuz. Dort steht ein alter Mann mit drei Haaren, alle gekämmt. In jeder Hand hält er ein Eis, und beide laufen ihm schon über die Finger.
+= Mrs. Rademacher points to the turnstile with her stamp. An old man is standing there with three hairs, all of them combed. He is holding an ice cream in each hand, and both are already running down his fingers.
+theo: Waldmeister. Und Zitrone. Die kam damals erst um vier, aber vier ist schon vorbei.
+= Woodruff. And lemon. That one didn’t come until four last time, but it’s gone four.
+Frau Brenner sieht das Eis an. Dann den Zaun, draußen vor der Tür. Dann ihn.
+= Mrs. Brenner looks at the ice cream. Then at the fence, outside the door. Then at him.
+brenner: Sie sind der mit dem Eis!
+= You’re the ice cream man!
+theo: Ich bin der mit den zwanzig Pfennig.
+= I’m the man with the twenty pfennigs.
+brenner: Welche zwanzig Pfennig?
+= What twenty pfennigs?
+Er macht den Mund auf und wieder zu. Dann fängt er an zu lachen. Es dauert lange, denn er hat dreiunddreißig Sommer nachzuholen. Frau Rademacher lacht mit, hinter der Scheibe, bis man sie nicht mehr sieht.
+= He opens his mouth and shuts it again. Then he begins to laugh. It takes a long time, because he has thirty-three summers to catch up on. Mrs. Rademacher laughs with him, behind the glass, until it is so misted up that you can’t see her any more.
+Später zeigt er ihr die beiden Hälften. Sie liest erst oben, dann unten. Ihr Daumen bleibt auf der Kante liegen, genau da, wo geschnitten wurde.
+= Later he shows her the two halves. She reads the top first, then the bottom. Her thumb stays on the edge, right where it was cut.
++personen brenner=an_der_turmbank theo=am_sprungbecken emil=am_turmschild ilse=am_beckenrand walter=im_flachen dorle=an_den_startbloecken milo=an_den_beckenliegen jette=am_dreimeterbrett marlies=auf_der_wiese
+@ziel z_brenner19 wenn=ereignis:abend19 fertig=ereignis:unten19
+# Frau Brenner sitzt auf der Bank am Turm. Setz dich zu ihr.
+= Mrs. Brenner is sitting on the bench by the tower. Join her.
+? Sprich mit ihr zuerst über den Brief. Dann über das, was in der Truhe lag.
+= Talk to her about the letter first. Then about what was in the chest.
+@gespraech brenner wenn=ereignis:abend19,!ereignis:unten19
+Frau Brenner hat die Dienstschuhe ausgezogen. Das Eis ist weg. Den Stiel hat sie noch.
+= Mrs. Brenner has taken off her work shoes. The ice cream is gone. She still has the stick.
+brenner: Haben Sie sich heute eingecremt? Entschuldigung. Das war der Dienst.
+= Have you put any sun cream on today? Sorry. That was the nurse talking.
++thema halb_b19 gibt=m_halb_b19
+# Er kannte dreiunddreißig Jahre lang nur die obere Hälfte.
+= For thirty-three years he only knew the top half.
+brenner: Es war der schönste Tag von den ganzen Ferien. Zwei Eis, der beste Platz, und keiner hat gesagt, ich soll aus dem Wasser kommen. Und er sitzt da und bezahlt.
+= It was the best day of the whole holidays. Two ice creams, the best spot, and nobody telling me to come out of the water. And there he was, paying.
+Sie dreht den Stiel zwischen den Fingern.
+= She turns the stick between her fingers.
+brenner: Nur weil ihm keiner gesagt hat, dass unten noch etwas steht. … So lange kann so etwas dauern?
+= Only because nobody told him there was more at the bottom. … Can a thing like that go on for so long?
+ich: Es kann auch kürzer dauern.
+= It can also be shorter.
++thema buch_a19 wenn=m_halb_b19,wahl:frage19=zeigen gibt=m_karte_b19
+# Milo wollte Ihnen etwas geben.
+= Milo wanted to give you something.
+brenner: Das hat er gesagt. Dann hat er gesagt: „Gleich“, und ist noch einmal gesprungen. Und noch einmal. Ich kenne das. Bei mir ist es das Abwaschen.
+= So he said. Then he said, “In a minute,” and jumped again. And again. I know how that goes. With me it’s the washing-up.
++thema buch_b19 wenn=m_halb_b19,wahl:frage19=mutter gibt=m_karte_b19
+# In der Truhe lag ein Buch von Ihnen.
+= There was a book of yours in the chest.
+brenner: „Morgen fährt kein Schiff.“ Das hab ich nie zu Ende gelesen.
+= “No Ship Tomorrow.” I never finished it.
+Sie schlägt es auf. Dann sieht sie, was auf Seite hundertelf steckt, und macht es wieder zu.
+= She opens it. Then she sees what is in it at page a hundred and eleven, and shuts it again.
+ich: Milo war dabei, als ich sie gefunden habe. Er hat gefragt, von wem. Ich habe ihm gesagt, dass sie Ihnen gehört.
+= Milo was there when I found it. He asked who it was from. I told him it belongs to you.
+brenner: Und was hat er gesagt?
+= And what did he say?
+ich: Dass er nicht böse ist, egal, was es ist. Und dass Sie nicht so leise werden sollen.
+= That he isn’t cross, whatever it is. And that you’re not to go all quiet.
+Sie lacht. Dann muss sie sich mit dem Ärmel über das Gesicht fahren.
+= She laughs. Then she has to wipe her face with her sleeve.
++nichts
+brenner: Später. Ich bin gerade acht.
+= Later. I’m eight at the moment.
+brenner: Hören Sie das? Keiner klingelt. Den ganzen Abend klingelt keiner.
+= Can you hear that? Nobody is ringing. All evening, nobody is ringing.
+@ereignis milogibt19 wenn=m_karte_b19,wahl:frage19=zeigen
+# Der trockene Zipfel
+= The dry corner
+Milo kommt in einem Handtuch mit einem Wal. Er setzt sich neben seine Mutter und wickelt den trockenen Zipfel auf. Dann legt er ihr die Karte auf das Knie.
+= Milo comes along in a towel with a whale on it. He sits down next to his mother and unwraps the dry corner. Then he puts the card on her knee.
+milo: Die war in deinem Buch. Ich hab gefragt, von wem.
+= That was in your book. I asked who it was from.
+Frau Brenner sieht die Karte an. Sie wird leise. Man hört es richtig.
+= Mrs. Brenner looks at the card. She goes quiet. You can actually hear it.
+milo: Nicht leise werden, Mama.
+= Don’t go quiet, Mum.
+brenner: Nein. … Gut. Also laut. Er heißt Arne. Er hat dreimal gesagt, dass er kommt, und dreimal fuhr ein Schiff.
+= No. … Right. Out loud, then. His name is Arne. Three times he said he was coming, and three times there was a ship to take out.
+milo: Das ist der mit dem Knoten.
+= He’s the one with the knot.
+brenner: Ich weiß. Ich hab den Knoten auf deinem Schreibtisch gesehen und sofort gewusst, wer den gemacht hat. Und dann hab ich gesagt: Schöner Knoten.
+= I know. I saw the knot on your desk and knew straight away who had tied it. And then I said, nice knot.
+milo: Das war aber nur die Hälfte.
+= But that was only half of it.
+brenner: Ja. Das war nur die Hälfte.
+= Yes. That was only half of it.
++personen milo=29.5/24.5
+@ereignis sonjasagt19 wenn=m_karte_b19,wahl:frage19=mutter
+# Nicht leise
+= Not quiet
+Sie steht auf und geht barfuß um das Becken. Milo sitzt am Rand und lässt die Füße ins Wasser hängen. Du bleibst auf der Bank. Es ist nicht weit, aber es ist ihres.
+= She gets up and walks barefoot round the pool. Milo is sitting on the edge with his feet dangling in the water. You stay on the bench. It isn’t far, but it is theirs.
+brenner: Milo. Ich muss dir etwas sagen, und ich versuche, dabei nicht leise zu werden.
+= Milo. I have to tell you something, and I’m trying not to go quiet while I do it.
+milo: Ist es wegen der Mütze?
+= Is it about the cap?
+brenner: Ja. Die hat mir jemand geliehen, als es windig war. Er heißt Arne. Er ist dein Papa. Er hat dreimal gesagt, dass er kommt, und dreimal fuhr ein Schiff.
+= Yes. Somebody lent it to me when it was windy. His name is Arne. He’s your dad. Three times he said he was coming, and three times there was a ship to take out.
+Seine Füße im Wasser hören auf zu strampeln.
+= His feet stop kicking in the water.
+milo: Das ist der mit dem Knoten. Der hat mich gefragt, ob sie warm genug ist.
+= He’s the one with the knot. He asked me whether it was warm enough.
+brenner: Das hat er gefragt?
+= He asked that?
+Jetzt ist sie doch leise. Aber anders.
+= Now she has gone quiet after all. But differently.
++personen milo=26.5/25.5 brenner=27.5/25.5
+@ereignis unten19 wenn=ereignis:milogibt19|ereignis:sonjasagt19
+# Was unten steht
+= What it says at the bottom
+Milo hält die Karte gegen die Laterne. Unten ist sie sehr gerade.
+= Milo holds the card up to the lantern. The bottom is very straight.
+milo: Da fehlt noch was. Mama! Da stand noch was drunter!
+= There’s something missing. Mum! There was something else underneath!
+brenner: Ja.
+= Yes.
+milo: Weißt du, was?
+= Do you know what?
+brenner: Nein. Nachts auf Station drei hat mich eine alte Dame gefragt, ob ich die untere Hälfte behalten will. Ich hab nein gesagt. Ich wusste ja, was draufsteht. Dachte ich.
+= No. One night on ward three an old lady asked me whether I wanted to keep the bottom half. I said no. I knew what it said, didn’t I? Or so I thought.
+Sie sieht hinüber zu Herrn Lindemann. Er zeigt Emil gerade, wie man durch ein Fernrohr sieht, ohne zu wackeln.
+= She looks across at Mr. Lindemann. He is just showing Emil how to look through a telescope without wobbling it.
+milo: Fragst du sie?
+= Are you going to ask her?
+brenner: Ja. Dieses Jahr noch. Nicht heute.
+= Yes. Before the year is out. Not today.
+milo: Und dann schreiben wir ihm?
+= And then we write to him?
+brenner: Willst du das?
+= Do you want to?
+Milo denkt nach, so gründlich, wie man nur mit nassen Haaren nachdenken kann.
+= Milo thinks about it, as thoroughly as anybody can think with wet hair.
+milo: Ich will erst wissen, was unten steht. Sonst antworte ich auf das Falsche.
+= First I want to know what it says at the bottom. Otherwise I’ll be answering the wrong thing.
+@gespraech brenner wenn=ereignis:unten19,!ereignis:schluss19
+Frau Brenner sieht zum Dreimeterbrett hinauf. Sie hat die Ärmel hochgekrempelt.
+= Mrs. Brenner is looking up at the three-metre board. She has rolled up her sleeves.
+brenner: Er sagt, von oben ist es viel höher. Und dass man da nicht lange stehen soll.
+= He says it’s a lot higher from up there. And that you shouldn’t stand around on it for too long.
++thema danke_b19
+# Geht es Ihnen gut?
+= Are you all right?
+brenner: Das fragt mich sonst keiner. Ja. Ich glaube, ja. Fragen Sie morgen noch mal?
+= Nobody usually asks me that. Yes. I think so. Will you ask me again tomorrow?
++nichts
+brenner: Heute nicht mehr. Heute guck ich nur.
+= Not today. Today I’m only looking.
+@gespraech milo wenn=ereignis:unten19,!ereignis:schluss19
+milo: Mama springt vielleicht. Sie überlegt noch.
+= Mum might jump. She’s still thinking.
++nichts
+milo: Ich sag gar nichts zu ihr. Das hilft am meisten.
+= I’m not saying anything to her. That helps the most.
+
+// ------------------------------------------------------------- Schluss
+@ziel z_ende19 wenn=ereignis:unten19 fertig=ereignis:schluss19
+# Am großen Becken steht jemand, der noch nie im Wasser war. Sag Frau Rademacher gute Nacht.
+= By the big pool stands somebody who has never been in the water. Say good night to Mrs. Rademacher.
+? Sie steht am Beckenrand, dort, wo es flach ist.
+= She is standing at the edge of the pool, where it is shallow.
+@gespraech ilse wenn=ereignis:abend19,!ereignis:schluss19
+Frau Rademacher trägt einen Badeanzug, an dem noch das Preisschild hängt. Der Preis steht in Mark darauf. Sie sieht das Wasser an, als müsste es sich erst ausweisen.
+= Mrs. Rademacher is wearing a swimsuit with the price tag still on it. The price is in marks. She is looking at the water as if it had to show some identification first.
+ilse: Man hat mir gesagt, es ist nass.
+= I’ve been told it is wet.
++thema wasser_i19 wenn=ereignis:unten19 gibt=m_ende19
+# Wie ist es, auf dieser Seite der Scheibe?
+= What is it like on this side of the glass?
+ilse: Das kann ich noch nicht sagen. Ich zähle noch bis drei.
+= I can’t say yet. I’m still counting to three.
++nichts
+ilse: Einen Augenblick. Ich bin noch bei null.
+= One moment. I’m still at nought.
+@ereignis schluss19 wenn=m_ende19
+# Bis drei
+= Up to three
+ilse: Eins.
+= One.
+Dann ist sie drin. Zwei und drei braucht sie nicht. Sie steht bis zum Bauch im Wasser und sieht aus wie jemand, der einen Fehler im Buch gefunden hat, und zwar einen sehr schönen.
+= Then she is in. She doesn’t need two and three. She is standing in water up to her stomach, looking like somebody who has found a mistake in the book, and a very beautiful one.
+walter: Nicht an die Tasche denken. Das hat mir geholfen.
+= Don’t think about the bag. That helped me.
+Oben auf dem Zehner landet etwas. Es ist klein und hat noch Flaum auf dem Kopf. Es geht bis an die Kante, sieht hinunter und geht nicht zurück.
+= Something lands up on the ten. It is small and still has down on its head. It walks up to the edge, looks over and doesn’t step back.
+Auf dem Heimweg geht Milo zwischen seiner Mutter und dir. Seine Haare sind nass, die Mütze ist trocken. Er sagt lange nichts.
+= On the way home Milo walks between his mother and you. His hair is wet, his cap is dry. For a long time he says nothing.
+milo: Der Dreier ist gar nicht so hoch.
+= The three-metre board isn’t that high, really.
+ich: Von oben oder von unten?
+= From above or from below?
+milo: Von hier.
+= From here.

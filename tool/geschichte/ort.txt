@@ -5325,3 +5325,502 @@ Macht die Bühne
 = Building the stage
 Burg Schartenfels über Silberhau, im Juni
 = Schartenfels Castle above Silberhau, in June
+@ort freibad
+Frau Rademacher
+= Mrs. Rademacher
+Ilse Rademacher
+= Ilse Rademacher
+Sitzt an der Kasse
+= Minds the till
+Zählt alles zweimal. Seit dreiunddreißig Sommern kommt dabei dasselbe heraus: zu viel.
+= Counts everything twice. For thirty-three summers the result has been the same: too much.
+Herr Lindemann
+= Mr. Lindemann
+Theodor Lindemann
+= Theodor Lindemann
+Saß früher an der Kasse
+= Used to mind the till
+Kommt jeden Morgen um sieben als Erster. Sagt immer dasselbe und meint etwas anderes.
+= Comes at seven every morning, always the first. Always says the same thing and means another.
+Herr Perko
+= Mr. Perko
+Goran Perko
+= Goran Perko
+Schwimmmeister
+= Lifeguard
+Hat eine Stimme, die bis zum Parkplatz reicht. In dieser Woche flüstert er.
+= Has a voice that carries as far as the car park. This week he whispers.
+Frau Wieland
+= Mrs. Wieland
+Dorle Wieland
+= Dorle Wieland
+Springt seit sechsundfünfzig Jahren
+= Has been diving for fifty-six years
+Alle nennen sie die Schwalbe. Zum Jubiläum springt sie vom Zehner. Das steht im Programm.
+= Everybody calls her the Swallow. At the jubilee she dives from the ten. It says so in the programme.
+Frau Doktor Stolze
+= Dr. Stolze
+Dr. Almut Stolze
+= Dr. Almut Stolze
+Stadträtin für Bäder, Parkplätze und Laub
+= Town councillor for pools, car parks and leaves
+Ihre Rede hat vierzehn Seiten. Ihre Uhr geht auf die Sekunde. Ihre Schuhe sind für Rasen nicht gemacht.
+= Her speech is fourteen pages long. Her watch is right to the second. Her shoes were not made for lawns.
+Bibi
+= Bibi
+Bibi Santos
+= Bibi Santos
+Pommes, Eis und Meinung
+= Chips, ice cream and opinions
+Macht die lauteste Musik im ganzen Tal. Seit Mittwoch macht sie keine und sagt nicht, warum.
+= Plays the loudest music in the whole valley. Since Wednesday she has played none and won’t say why.
+Emil
+= Emil
+Emil Sauer
+= Emil Sauer
+Steht am Zaun
+= Stands by the fence
+Hat ein Handtuch, eine Badehose und vierzig Cent zu wenig.
+= Has a towel, a pair of swimming trunks and forty cents too few.
+Rui
+= Rui
+Rui Santos
+= Rui Santos
+Stoppt die Zeiten beim Schwimmverein
+= Keeps the times for the swimming club
+Bibis Bruder. Hört nichts und sieht alles. Wartet seit sieben Wochen darauf, dass ihn jemand etwas fragt.
+= Bibi’s brother. Hears nothing and sees everything. Has been waiting seven weeks for somebody to ask him something.
+Jette
+= Jette
+Jette Tietjen
+= Jette Tietjen
+Hat keine Angst vor Brettern
+= Isn’t afraid of diving boards
+Springt zuerst und denkt danach. Bisher ging das immer gut aus.
+= Jumps first and thinks later. So far it has always turned out well.
+Hat einen Liegestuhl
+= Has a deckchair
+In Badehose und Dienstmütze
+= In swimming trunks and a postman’s cap
+Hat eine Dauerkarte
+= Has a season ticket
+Kommt nach dem Dienst
+= Is coming after work
+Fahrräder
+= Bicycles
+Zaun
+= Fence
+Achtzig Fahrräder, eine Kastanie und ein Zaun, durch den man alles sieht, was Geld kostet.
+= Eighty bicycles, a chestnut tree and a fence through which you can see everything that costs money.
+Drehkreuz
+= Turnstile
+Preistafel
+= Price board
+Kassenbuch
+= Account book
+Ein Drehkreuz, eine Glasscheibe mit einem Loch zum Sprechen und dahinter ein Buch, in dem jeder Tag eine Zeile hat.
+= A turnstile, a pane of glass with a hole to speak through, and behind it a book in which every day has a line of its own.
+Umkleiden
+= Changing rooms
+Kabinen
+= Cubicles
+Haartrockner
+= Hair dryer
+Nasse Fliesen, sechs Kabinen und ein Haartrockner, der so laut ist, dass sich hier noch nie zwei Leute verstanden haben.
+= Wet tiles, six cubicles and a hair dryer so loud that no two people have ever understood each other in here.
+Schwimmmeisterei
+= Lifeguards’ room
+Fundsachen
+= Lost property
+Pflaster
+= Plasters
+Ein Mikrofon, ein Verbandskasten und ein Regal mit neunundvierzig einzelnen Badeschuhen. Sie warten noch.
+= A microphone, a first-aid box and a shelf with forty-nine single bathing shoes. They are still waiting.
+Kiosk
+= Kiosk
+Pommes in sieben Größen
+= Chips in seven sizes
+Stehtische
+= Standing tables
+Pommes in sieben Größen, von klein bis unvernünftig. Der Lautsprecher auf dem Dach sagt heute nichts.
+= Chips in seven sizes, from small to not sensible. The loudspeaker on the roof has nothing to say today.
+Handtücher
+= Towels
+Sonnenschirme
+= Sunshades
+Handtuch an Handtuch, bis an die Hecke. Es riecht nach Sonnencreme, Gummi und warmem Apfel.
+= Towel beside towel, right up to the hedge. It smells of sun cream, rubber and warm apple.
+Schwimmerbecken
+= Main pool
+fünfzig Meter
+= fifty metres
+Startblöcke
+= Starting blocks
+Hochstuhl
+= High chair
+Fünfzig Meter Türkis. Die Steine am Rand sind so heiß, dass alle auf Zehenspitzen gehen und dabei sehr wichtig aussehen.
+= Fifty metres of turquoise. The stones along the edge are so hot that everybody walks on tiptoe, looking very important.
+Altes Kassenhaus
+= Old ticket booth
+blinde Scheibe
+= clouded window
+alte Preistafel
+= old price board
+Hier ging man früher hinein. Dann kam der neue Eingang, und um diesen herum wuchs die Hecke. Sie hat ihn einfach behalten.
+= This is where people used to go in. Then came the new entrance, and the hedge grew up around this one. It simply kept it.
+Planschbecken
+= Paddling pool
+Wasserpilz
+= Water mushroom
+Rutsche
+= Slide
+Hecke
+= Hedge
+Knietief und so warm wie Suppe. In der Mitte steht ein Pilz aus Beton, aus dem es seit fünfundsiebzig Jahren regnet.
+= Knee-deep and as warm as soup. In the middle stands a concrete mushroom that has been raining for seventy-five years.
+Sprungbecken
+= Diving pool
+der Zehner
+= the ten
+Dreimeterbrett
+= Three-metre board
+Kette
+= Chain
+Der Turm ist weiß und hat drei Stockwerke: fünf, siebeneinhalb und zehn Meter. Das oberste nennt man hier nur den Zehner.
+= The tower is white and has three storeys: five, seven and a half and ten metres. Everybody here just calls the top one the ten.
+Pumpenkeller
+= Pump cellar
+Pumpen
+= Pumps
+Ventile
+= Valves
+Regal mit Dosen
+= Shelf with tins
+Drei Pumpen brummen im selben Ton. Wer lange genug hier unten steht, summt mit und merkt es nicht.
+= Three pumps hum on the same note. Anybody who stands down here long enough hums along without noticing.
+Eingang zur Kasse
+= Entrance to the ticket hall
+gläserne Schwingtür
+= glass swing door
+Gang zu den Umkleiden
+= Passage to the changing rooms
+Durchgang zum Becken
+= Way through to the pool
+Durchgang mit Fußbecken
+= passage with a footbath
+Tür zur Schwimmmeisterei
+= Door to the lifeguards’ room
+blaue Tür
+= blue door
+Glastür zum Becken
+= Glass door to the pool
+Trampelpfad zum Kiosk
+= Trodden path to the kiosk
+Trampelpfad
+= trodden path
+Weg zum Becken
+= Path to the pool
+Weg aus Platten
+= paved path
+Weg zum Planschbecken
+= Path to the paddling pool
+Weg zum Sprungturm
+= Path to the diving tower
+Weg am Beckenrand
+= Path along the edge of the pool
+Stahltür zu den Pumpen
+= Steel door to the pumps
+Stahltür
+= steel door
+Stiege in den Pumpenkeller
+= Steps down to the pump cellar
+steile Stiege
+= steep steps
+Loch in der Hecke
+= Gap in the hedge
+Fahrrad mit Korb
+= Bicycle with a basket
+Fahrrad, sehr klein
+= Bicycle, very small
+Fahrrad mit einer Luftmatratze
+= Bicycle with an air bed
+Alte Kastanie
+= Old chestnut tree
+Schaukasten mit fünfundsiebzig Sommern
+= Display case with seventy-five summers
+Buchsbaum am Zaun
+= Box bush by the fence
+Laterne am Eingang
+= Lantern by the entrance
+Mülltonne voller Eispapier
+= Bin full of ice cream wrappers
+Kasse hinter Glas
+= Till behind glass
+Kasse mit dem Kassenbuch
+= Till with the account book
+Kasse mit der Klingel
+= Till with the bell
+Drehstuhl mit Kissen
+= Swivel chair with a cushion
+Kleiner Geldschrank
+= Small safe
+Regal mit dreiunddreißig Kassenbüchern
+= Shelf with thirty-three account books
+Schwarzes Brett mit den Preisen
+= Board with the prices
+Stehlampe, sehr bemüht
+= Floor lamp, trying very hard
+Palme aus Plastik
+= Plastic palm tree
+Badekabine eins
+= Cubicle one
+Badekabine zwei
+= Cubicle two
+Badekabine drei
+= Cubicle three
+Badekabine vier
+= Cubicle four
+Badekabine fünf
+= Cubicle five
+Badekabine sechs
+= Cubicle six
+Schließfächer eins bis vierzig
+= Lockers one to forty
+Schließfächer einundvierzig bis achtzig
+= Lockers forty-one to eighty
+Schließfächer, die klemmen
+= Lockers that stick
+Trockner für Haare, sehr laut
+= Dryer for hair, very loud
+Nasse Bank
+= Wet bench
+Standspiegel mit Sprung
+= Standing mirror with a crack
+Regal mit einzelnen Badeschuhen
+= Shelf with single bathing shoes
+Truhe mit Fundsachen
+= Lost property chest
+Schrank mit Pflastern
+= Cupboard with plasters
+Pritsche für Sonnenstiche
+= Couch for sunstroke
+Rettungsring am Haken
+= Lifebelt on a hook
+Tisch mit Thermoskanne
+= Table with a thermos flask
+Theke mit Pommes
+= Counter with chips
+Theke mit Eis
+= Counter with ice cream
+Theke mit der Kaffeemaschine
+= Counter with the coffee machine
+Herd mit zwei Körben
+= Fryer with two baskets
+Tiefkühltruhe mit Eis
+= Chest freezer with ice cream
+Getränkekisten
+= Drinks crates
+Schrank mit dem Verstärker
+= Cupboard with the amplifier
+Stehtisch
+= Standing table
+Mülltonne mit Wespen
+= Bin with wasps
+Lampionmast
+= Post with paper lanterns
+Große Kastanie
+= Big chestnut tree
+Birke
+= Birch
+Liegestuhl unter dem Sonnenschirm
+= Deckchair under the sunshade
+Liegestuhl mit einem Roman
+= Deckchair with a novel on it
+Sonnenschirm, gestreift
+= Sunshade, striped
+Sonnenschirm, gelb
+= Sunshade, yellow
+Sonnenschirm mit Fransen
+= Sunshade with a fringe
+Korb mit Broten
+= Basket of sandwiches
+Lesepult für die Festrede
+= Lectern for the speech
+Wasser
+= Water
+Startblock eins
+= Starting block one
+Startblock zwei
+= Starting block two
+Startblock drei
+= Starting block three
+Startblock vier
+= Starting block four
+Hochstuhl der Aufsicht
+= Lifeguard’s high chair
+Rolle mit der Schwimmleine
+= Reel with the lane rope
+Große Stoppuhr
+= Big stopwatch
+Dusche, eiskalt
+= Shower, ice-cold
+Liegestuhl am Becken
+= Deckchair by the pool
+Laterne am Becken
+= Lantern by the pool
+Alte Kasse mit blinder Scheibe
+= Old till with a clouded window
+Alte Kasse mit Schublade
+= Old till with a drawer
+Alte Preistafel
+= Old price board
+Fernrohr auf drei Beinen
+= Telescope on three legs
+Kiste mit Eintrittskarten
+= Box of admission tickets
+Rostiges Drehkreuz
+= Rusty turnstile
+Klapptisch mit Thermoskanne
+= Folding table with a thermos flask
+Lampe mit Spinnweben
+= Lamp with cobwebs
+Flieder, der hereinwächst
+= Lilac growing in
+Wasserpilz aus Beton
+= Concrete water mushroom
+Kleine Wasserrutsche
+= Small water slide
+Bank für Großeltern
+= Bench for grandparents
+Eimer und Schaufel
+= Bucket and spade
+Sonnenschirm mit Elefanten
+= Sunshade with elephants
+Sprungturm mit dem Zehner
+= Diving tower with the ten
+Leiter zum Sprungturm
+= Ladder to the diving tower
+Sprungbrett, drei Meter
+= Diving board, three metres
+Sprungbrett, ein Meter
+= Diving board, one metre
+Schild am Turm
+= Sign on the tower
+Bank mit Blick nach oben
+= Bench with a view upwards
+Laterne am Turm
+= Lantern by the tower
+Rettungsring
+= Lifebelt
+Pumpe eins
+= Pump one
+Pumpe zwei
+= Pump two
+Pumpe drei
+= Pump three
+Schrank mit Ventilen
+= Cupboard with valves
+Regal mit dreiunddreißig Dosen
+= Shelf with thirty-three tins
+Tonne mit einem Warnschild und einer Schleife
+= Drum with a warning sign and a bow
+Werkbank mit Zangen
+= Workbench with pliers
+am Zaun
+= by the fence
+bei den Fahrrädern
+= by the bicycles
+vor dem Eingang
+= outside the entrance
+hinter der Glasscheibe
+= behind the glass
+am Regal mit den Kassenbüchern
+= by the shelf with the account books
+an der Preistafel
+= by the price board
+am Drehkreuz
+= by the turnstile
+mitten in der Kassenhalle
+= in the middle of the ticket hall
+an den Kabinen
+= by the cubicles
+am Haartrockner
+= by the hair dryer
+an der Truhe mit Fundsachen
+= by the lost property chest
+am Regal mit den Badeschuhen
+= by the shelf with the bathing shoes
+an der Glastür
+= by the glass door
+am Verstärker
+= by the amplifier
+an den Klappstühlen
+= by the folding chairs
+unter dem gelben Sonnenschirm
+= under the yellow sunshade
+mitten auf der Wiese
+= in the middle of the lawn
+am Korb mit den Broten
+= by the basket of sandwiches
+unter der großen Kastanie
+= under the big chestnut tree
+hinter dem Drehkreuz
+= beyond the turnstile
+an den Startblöcken
+= by the starting blocks
+am Hochstuhl
+= by the high chair
+an der großen Stoppuhr
+= by the big stopwatch
+am Beckenrand
+= at the edge of the pool
+im flachen Wasser
+= in the shallow water
+an der kalten Dusche
+= by the cold shower
+bei den Liegestühlen am Becken
+= by the deckchairs beside the pool
+an der alten Kasse
+= at the old till
+hinter der blinden Scheibe
+= behind the clouded window
+an der alten Preistafel
+= by the old price board
+innen am Loch in der Hecke
+= just inside the gap in the hedge
+an der Hecke
+= by the hedge
+unter dem Wasserpilz
+= under the water mushroom
+an der Bank für Großeltern
+= by the bench for grandparents
+an der Rutsche
+= by the slide
+am Fuß des Turms
+= at the foot of the tower
+an der Kette mit dem Schild
+= by the chain with the sign
+am Dreimeterbrett
+= by the three-metre board
+an der Bank mit Blick nach oben
+= by the bench with a view upwards
+am Rand des Sprungbeckens
+= at the edge of the diving pool
+im Sprungbecken
+= in the diving pool
+hinter dem Turm
+= behind the tower
+an den Pumpen
+= by the pumps
+am Regal mit den Dosen
+= by the shelf with the tins
+an den Ventilen
+= by the valves
+Laternen im ganzen Bad
+= lanterns all over the lido
+Durch offene Türen hört man sich.
+= You can hear each other through open doors.
+Das Freibad Lerchenfeld
+= Larkfield Lido
+Freibad Lerchenfeld, an einem heißen Samstag im Juli.
+= Larkfield Lido, on a hot Saturday in July.

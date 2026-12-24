@@ -9627,6 +9627,45 @@ class LEn extends L {
   String get handgriff_klopfen_fels => 'The rock. Tap to knock.';
 
   @override
+  String get handgriff_fernrohr_hilfe =>
+      'Move the telescope across the scene and bring it into focus.';
+
+  @override
+  String handgriff_fernrohr_stand(int n, int alle) {
+    return '$n of $alle';
+  }
+
+  @override
+  String get handgriff_fernrohr_schaerfe => 'Focus';
+
+  @override
+  String get handgriff_fernrohr_links => 'Further left.';
+
+  @override
+  String get handgriff_fernrohr_rechts => 'Further right.';
+
+  @override
+  String get handgriff_fernrohr_hoch => 'Further up.';
+
+  @override
+  String get handgriff_fernrohr_runter => 'Further down.';
+
+  @override
+  String get handgriff_fernrohr_ferner =>
+      'There is something here, but further away. Focus on the distance.';
+
+  @override
+  String get handgriff_fernrohr_naeher =>
+      'There is something here, but closer. Focus nearer.';
+
+  @override
+  String get handgriff_stille_hilfe => 'Do nothing. Press nothing. Just watch.';
+
+  @override
+  String get handgriff_stille_schreck =>
+      'He makes himself small and takes a step back.';
+
+  @override
   String get handgriff_beet_hilfe =>
       'Drag each plant to a spot. Or tap the plant first, then the spot.';
 
