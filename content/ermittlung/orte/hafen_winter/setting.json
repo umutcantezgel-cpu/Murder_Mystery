@@ -1,0 +1,26 @@
+{
+ "settingId": "hafen_winter",
+ "schauplatz": "Die Landungsbrücken im Schnee",
+ "datum": "heute",
+ "darstellung": {
+  "palette": {
+   "background": "#090d15",
+   "floor": "#66594b",
+   "floorAlt": "#5a4e42",
+   "wall": "#2f424d",
+   "wallTop": "#4a616c",
+   "trim": "#c79a5a",
+   "accent": "#e8b04c",
+   "light": "#ffdcab",
+   "danger": "#b3263a",
+   "text": "#f3ecdf",
+   "fog": "#131c26"
+  },
+  "wetter": "snow",
+  "blitze": false,
+  "tagLicht": 0.7,
+  "nachtLicht": 0.12,
+  "ratsraum": "wartehalle",
+  "vorlage": "content/scenarios/ravensmoor.json"
+ }
+}

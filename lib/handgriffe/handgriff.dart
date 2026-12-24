@@ -117,7 +117,13 @@ enum HandgriffArt {
   daneben,
 
   /// Weichen stellen und Büchsen durch eine alte Rohrpost schicken.
-  rohrpost;
+  rohrpost,
+
+  /// Einem Schiff mit Lampen etwas zublinken und lesen, was es antwortet.
+  blinken,
+
+  /// Zwei Taue verbinden: das Ende führen und an jeder Kreuzung drüber oder drunter wählen.
+  knoten;
 
   static HandgriffArt? von(Object? wort) {
     for (final a in values) {

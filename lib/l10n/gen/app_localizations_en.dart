@@ -10776,4 +10776,83 @@ class LEn extends L {
 
   @override
   String get befragung_naechste => 'Choose the next person';
+
+  @override
+  String get handgriff_blinken_hilfe =>
+      'Press and hold anywhere to light every lamp. Short for a dot, longer for a dash.';
+
+  @override
+  String get handgriff_blinken_hilfe_sehen =>
+      'There is a light flashing over there. You write down every flash.';
+
+  @override
+  String get handgriff_blinken_hilfe_lesen => 'Which letter is that? Tap it.';
+
+  @override
+  String get handgriff_blinken_kurz => 'Short';
+
+  @override
+  String get handgriff_blinken_lang => 'Long';
+
+  @override
+  String get handgriff_blinken_nochmal => 'Watch again';
+
+  @override
+  String handgriff_blinken_zulang(String b) {
+    return 'That was too long. Every lamp goes out, and the $b starts again.';
+  }
+
+  @override
+  String handgriff_blinken_zukurz(String b) {
+    return 'That was too short. Hold the light for longer. The $b starts again.';
+  }
+
+  @override
+  String get handgriff_blinken_falsch =>
+      'That one only looks similar. Compare it dot by dot.';
+
+  @override
+  String get handgriff_blinken_tipp_kurz => 'Everybody counts to one. Short.';
+
+  @override
+  String get handgriff_blinken_tipp_lang => 'Everybody counts to three. Long.';
+
+  @override
+  String get handgriff_blinken_ansage =>
+      'The quay at night. Hold to light every lamp.';
+
+  @override
+  String get handgriff_knoten_hilfe => 'Pull the glowing end along the dots.';
+
+  @override
+  String get handgriff_knoten_hilfe_kreuzung =>
+      'Tap a crossing to switch the thin rope from over to under. Then pull tight.';
+
+  @override
+  String get handgriff_knoten_hilfe_ziehen =>
+      'Pull whenever the long rope hangs slack.';
+
+  @override
+  String get handgriff_knoten_ziehen => 'Pull tight';
+
+  @override
+  String get handgriff_knoten_warte =>
+      'The sea is pulling now. Wait until the rope hangs slack.';
+
+  @override
+  String get handgriff_knoten_tipp =>
+      'This crossing was the wrong way round. Now it is right.';
+
+  @override
+  String get handgriff_knoten_stimmt =>
+      'The knot is right. Pull tight when the rope hangs slack.';
+
+  @override
+  String handgriff_knoten_ansage(int nr, String lage) {
+    String _temp0 = intl.Intl.selectLogic(lage, {
+      'unten': 'under',
+      'other': 'over',
+    });
+    return 'Crossing $nr: the thin rope lies $_temp0.';
+  }
 }

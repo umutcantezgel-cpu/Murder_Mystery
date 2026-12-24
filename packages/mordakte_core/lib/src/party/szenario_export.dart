@@ -112,11 +112,14 @@ Map<String, dynamic> partySzenarioJson(Kanon kanon, Map<String, dynamic> vorlage
 /// Schrankkoffer), bekommt eine `gestalt` ([gestaltNach]).
 List<Map<String, Object?>> partyProps(Kanon kanon) {
   final g = kanon.graph;
-  final anStelle = {for (final e in g.einrichtung.values) (e.x, e.y): e};
+  // Auf einer Kachel kann etwas Flaches unter etwas Stehendem liegen (die Löcher unter dem Briefkasten).
+  bool istFlach(String typ) => typ == 'rug' || typ == 'puddle';
+  final unten = {for (final e in g.einrichtung.values) if (istFlach(e.typ)) (e.x, e.y): e};
+  final anStelle = {...unten, for (final e in g.einrichtung.values) if (!istFlach(e.typ)) (e.x, e.y): e};
   // Aneinandergestellte Tische sind eine gedeckte Tafel; Tische, deren Name
   // schon sagt, was darauf liegt, bleiben für sich.
   String? gestalt(String typ, int x, int y) {
-    final e = anStelle[(x, y)];
+    final e = (istFlach(typ) ? unten : anStelle)[(x, y)];
     return e == null ? null : gestaltNach(typ: typ, id: e.id, name: e.urname);
   }
 
@@ -153,7 +156,7 @@ List<Map<String, Object?>> partyProps(Kanon kanon) {
   // Pfützen nebeneinander sind das Schwimmbecken.
   final flach = [
     for (final e in g.einrichtung.values)
-      if (!e.blockiert && (e.typ == 'rug' || e.typ == 'puddle')) e,
+      if (!e.blockiert && istFlach(e.typ)) e,
   ];
   final nass = {for (final e in flach) if (e.typ == 'puddle' && gestalt(e.typ, e.x, e.y) == null) (e.x, e.y)};
   bool imBecken(int x, int y) => nass.contains((x, y)) && [(1, 0), (-1, 0), (0, 1), (0, -1)].where((r) => nass.contains((x + r.$1, y + r.$2))).length >= 2;

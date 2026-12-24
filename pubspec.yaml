@@ -364,6 +364,7 @@ flutter:
     - content/ermittlung/orte/freibad/
     - content/ermittlung/orte/schule/
     - content/ermittlung/orte/hafen/
+    - content/ermittlung/orte/hafen_winter/
     - content/ermittlung/orte/haus/
     - content/ermittlung/orte/theater/
     - content/ermittlung/orte/paris/

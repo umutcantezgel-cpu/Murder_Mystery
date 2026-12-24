@@ -94,7 +94,8 @@
   "geschichte_20",
   "geschichte_21",
   "geschichte_22",
-  "geschichte_23"
+  "geschichte_23",
+  "geschichte_24"
  ],
  "uebersicht": {
   "geschichte_01": {
@@ -1141,6 +1142,17 @@
     "en": "Hedda is a hundred years old and has heard every question there is. Almost every one."
    },
    "minuten": 135
+  },
+  "geschichte_24": {
+   "titel": {
+    "de": "Ein Wort",
+    "en": "One word"
+   },
+   "untertitel": {
+    "de": "Es passt auf jede Postkarte. Es muss nur noch ankommen.",
+    "en": "It fits on any postcard. All it has to do now is arrive."
+   },
+   "minuten": 160
   }
  },
  "bleibende": {
@@ -2128,7 +2140,9 @@
   "f_streifen22": "geschichte_22",
   "f_mantel23": "geschichte_23",
   "f_streifen23": "geschichte_23",
-  "f_karte23": "geschichte_23"
+  "f_karte23": "geschichte_23",
+  "f_wort24": "geschichte_24",
+  "f_danke24": "geschichte_24"
  },
  "folgen": {
   "g_af_jutta_hilft": [
@@ -2316,6 +2330,36 @@
   ],
   "g_wojtek_spaeter": [
    "schlosskeller_09"
+  ],
+  "g_zb_bild_haengt": [
+   "geschichte_24"
+  ],
+  "g_zb_buch_leer": [
+   "geschichte_24"
+  ],
+  "g_zb_garten_halb": [
+   "geschichte_24"
+  ],
+  "g_zb_krall_vorher": [
+   "geschichte_24"
+  ],
+  "g_zb_kubin_selbst": [
+   "geschichte_24"
+  ],
+  "g_zb_maike_sagt": [
+   "geschichte_24"
+  ],
+  "g_zb_name_drauf": [
+   "geschichte_24"
+  ],
+  "g_zb_rieke_selbst": [
+   "geschichte_24"
+  ],
+  "g_zb_zettel_bitten": [
+   "geschichte_24"
+  ],
+  "g_zb_zettel_pflanzen": [
+   "geschichte_24"
   ]
  },
  "orte": [
@@ -2329,6 +2373,7 @@
   "gefaengnis_heute",
   "gefaengnis_kairo",
   "hafen",
+  "hafen_winter",
   "hanghaus",
   "hanghaus_martin",
   "haus",

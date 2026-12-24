@@ -3,7 +3,7 @@
 // Aufruf: ORT=detektei flutter test tool/bild/ort_bogen_test.dart  →  build/bild/ort_<ort>.png
 // Mit UMGEBUNG=1 samt der Kulisse ringsum, mit SKALA=1.2 größer. Orte außerhalb der Geschichte: BASIS=content/beschattung.
 // OFFEN=1 zeigt die Häuser einer Stadtkarte aufgeschnitten.
-// OHNE=garten,steg lässt Räume weg, wie `verborgen=` im Kapitel.
+// OHNE=garten,steg lässt Räume und Möbel weg, wie `verborgen=` im Kapitel.
 // KAPITEL=geschichte/17 stellt die Leute dazu, mit EREIGNIS=abend17 so, wie sie danach stehen. UM=21/6 zeigt nur
 // die Gegend um diese Stelle.
 // LEBEN=<Sekunde> zeichnet dazu, was sich in der Kulisse bewegt (Brandung, Möwen).
@@ -55,7 +55,8 @@ void main() {
     for (final o in g.orte.keys) {
       if (g.weg(g.orte.keys.first, o) == null) fail('Kein Weg zu $o');
     }
-    final scene = StaticScene.build(ScenarioDef.fromJson(j).ohneRaeume({...?Platform.environment['OHNE']?.split(',')}));
+    final ohne = {...?Platform.environment['OHNE']?.split(',')};
+    final scene = StaticScene.build(ScenarioDef.fromJson(j).ohneRaeume(ohne, moebel: g.kacheln(ohne)));
     // Wer wo steht oder sitzt, bis zu dem Ereignis.
     final leute = <String, (double, double)>{};
     if (Platform.environment['KAPITEL'] case final k?) {

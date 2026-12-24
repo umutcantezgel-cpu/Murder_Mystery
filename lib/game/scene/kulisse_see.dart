@@ -25,6 +25,9 @@ class See extends Hafen {
 
   bool get hatUfer => _land.isNotEmpty;
 
+  @override
+  bool get offen => false;
+
   /// Das Deck des Schiffs: alle seine Räume samt Reling.
   late final Rect? deck = !map.rooms.any(anBord)
       ? null
