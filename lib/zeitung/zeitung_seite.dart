@@ -28,12 +28,14 @@ import 'krimi_seite.dart';
 import 'kreuzwort.dart';
 import 'kreuzwort_spiel.dart';
 import 'papier.dart';
+import 'roman.dart';
+import 'roman_seite.dart';
 import 'sammelband.dart';
 import 'stand.dart';
 
 part 'titelseite.dart';
 
-enum _Offen { titel, kreuzwort, bild, fertigKreuzwort, fertigBild, mappe, krimi, sammelband, fall }
+enum _Offen { titel, kreuzwort, bild, fertigKreuzwort, fertigBild, mappe, krimi, sammelband, fall, roman }
 
 /// Der Laternenbote (Route `/zeitung`): jeden Tag eine frische Zeitung mit Kreuzworträtsel, „Original und Fälschung“,
 /// Neuigkeiten aus der Altstadt und allem, was es sonst täglich gibt.
@@ -43,7 +45,7 @@ class ZeitungSeite extends StatefulWidget {
   /// Eine ältere Ausgabe (`?tag=2026-12-24`), sonst die von heute.
   final String? tag;
 
-  /// Gleich ins Rätsel: `kreuzwort`, `bild`, `krimi` oder `sammelband`.
+  /// Gleich ins Rätsel: `kreuzwort`, `bild`, `krimi`, `sammelband` oder `roman`.
   final String? spiel;
   final String zurueck;
 
@@ -57,6 +59,7 @@ class _ZeitungSeiteState extends State<ZeitungSeite> {
   Loesungswort? _gestern;
   Krimivorrat? _krimis;
   late Wochenkrimi _krimi;
+  late Roman _roman;
 
   /// Die Hefte im Sammelband und das, das gerade aufgeschlagen ist.
   List<Wochenkrimi> _band = const [];
@@ -86,15 +89,17 @@ class _ZeitungSeiteState extends State<ZeitungSeite> {
   }
 
   Future<void> _lade() async {
-    final (v, k) = await (Blattvorrat.laden(sprache.value), Krimivorrat.laden(sprache.value)).wait;
+    final (v, k, r) = await (Blattvorrat.laden(sprache.value), Krimivorrat.laden(sprache.value), Roman.laden(sprache.value)).wait;
     if (!mounted) return;
     _vorrat = v;
     _krimis = k;
+    _roman = r;
     _schlageAuf(_tag);
     if (widget.spiel == 'kreuzwort') _oeffneKreuzwort();
     if (widget.spiel == 'bild') _spiele(_Offen.bild);
     if (widget.spiel == 'krimi') _spiele(_Offen.krimi);
     if (widget.spiel == 'sammelband') _spiele(_Offen.sammelband);
+    if (widget.spiel == 'roman') _spiele(_Offen.roman);
   }
 
   void _schlageAuf(DateTime tag) => setState(() {
@@ -207,6 +212,8 @@ class _ZeitungSeiteState extends State<ZeitungSeite> {
         onKrimi: () => _spiele(_Offen.krimi),
         offeneFaelle: _band.where((k) => !Sammelband.standVon(k, stand).gelesen).length,
         onSammelband: () => _spiele(_Offen.sammelband),
+        roman: _roman,
+        onRoman: () => _spiele(_Offen.roman),
         onZu: () => context.go(widget.zurueck),
       );
     }
@@ -258,6 +265,7 @@ class _ZeitungSeiteState extends State<ZeitungSeite> {
         onSammelband: _zurueck,
         onNaechster: switch (_naechster(stand)) { final k? => () => _schlageHeftAuf(k), null => null },
       ),
+      _Offen.roman => RomanSeite(key: ValueKey(_nr), roman: _roman, stand: stand, onZu: _zurTitelseite),
       _Offen.titel => null,
   };
 }

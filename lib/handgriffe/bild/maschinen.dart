@@ -10,6 +10,7 @@ import 'aufzug.dart';
 import 'bandgeraet.dart';
 import 'bechertablett.dart';
 import 'bogentuer.dart';
+import 'erstehilfe.dart';
 import 'handtuchschwan.dart';
 import 'kaminfeuer.dart';
 import 'kistenstapel.dart';
@@ -17,6 +18,7 @@ import 'notstrom.dart';
 import 'ritterhelm.dart';
 import 'seilbahn.dart';
 import 'stift.dart';
+import 'sturmlaken.dart';
 import 'uhrwerk.dart';
 
 /// Ein Teil, das man anfassen kann: wo der Griff sitzt, wohin er sich schieben lässt und wie nah man heranmuss.
@@ -75,6 +77,8 @@ abstract class Maschinenbild {
     'handtuchschwan' => Handtuchschwan(frei, g),
     'bechertablett' => Bechertablett(frei, g),
     'kistenstapel' => Kistenstapel(frei, g),
+    'sturmlaken' => Sturmlaken(frei, g),
+    'erstehilfe' => ErsteHilfe(frei, g),
     _ => Notstrom(frei, g),
   };
 

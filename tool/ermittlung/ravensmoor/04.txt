@@ -404,12 +404,23 @@ Doktor Marsh hat etwas bemerkt und nur in ihren Bericht geschrieben.
 = Has the same ears as the first.
 - Ich sage nichts.
 = I am saying nothing.
-@raetsel r_seiten art=reihe
+@raetsel r_seiten art=handgriff
 # Ein Bericht in Stücken
 = A report in pieces
+Leg die Absätze nach der Zeit aneinander.
+= Put the paragraphs together in order of time.
+? Sie hat jede Zeile mit der Uhrzeit begonnen. Sie ist sehr gründlich.
+= She began every line with the time. She is very thorough.
+? Zehn vor elf kommt vor elf.
+= Ten to eleven comes before eleven.
+! Vor allem ein. Ein was? Der Satz geht auf einer Seite weiter, die nicht mehr da ist.
+= Above all a. A what? The sentence goes on on a page that isn't there any more.
+$ handgriff: "streifen"
+$ bild: "hand"
++anfang
 Jemand hat die Bögen durcheinandergebracht. Ordne die Absätze nach der Zeit.
 = Somebody has mixed up the sheets. Put the paragraphs in order of time.
-+teile
++zeilen
 Zehn vor elf. Beginn. Mr Crane sitzt am Fenster und seufzt.
 = Ten to eleven. I begin. Mr Crane is sitting at the window, sighing.
 Elf Uhr. Vier neue Fälle von Keuchhusten im Dorf. Alle unter sechs Jahren.
@@ -418,12 +429,6 @@ Zwei Minuten nach elf. Wind. Mr Crane seufzt immer noch.
 = Two minutes past eleven. Wind. Mr Crane is still sighing.
 Fünf nach elf. Wir brauchen mehr Betten und vor allem ein
 = Five past eleven. We need more beds, and above all a
-? Sie hat jede Zeile mit der Uhrzeit begonnen. Sie ist sehr gründlich.
-= She began every line with the time. She is very thorough.
-? Zehn vor elf kommt vor elf.
-= Ten to eleven comes before eleven.
-! Vor allem ein. Ein was? Der Satz geht auf einer Seite weiter, die nicht mehr da ist.
-= Above all a. A what? The sentence goes on on a page that isn't there any more.
 @fakt rm_bericht_luecke ding bleibt
 # Seite vier fehlt
 = Page four is missing

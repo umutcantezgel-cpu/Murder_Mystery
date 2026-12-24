@@ -56,7 +56,7 @@ import '../../test/abend/online_hilfe.dart';
 import '../../test/party_widgets/hilfe.dart' show akteDaten, neueSitzung, spieleBis;
 import '../../test/schriften.dart';
 
-const _geraete = {'handy': Size(390, 844), 'tablet': Size(820, 1180), 'pc': Size(1600, 900)};
+const _geraete = {'handy': Size(390, 844), 'tablet': Size(820, 1180), 'pc': Size(1600, 900), 'pc_klein': Size(1280, 720)};
 
 void main() {
   final nur = Platform.environment['NUR']?.split(',');

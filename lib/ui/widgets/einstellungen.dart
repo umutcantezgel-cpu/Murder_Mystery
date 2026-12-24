@@ -119,7 +119,7 @@ class KlareSchriftSchalter extends StatelessWidget {
   }
 }
 
-/// Bildschirm: Vollbild (nur am Rechner), weniger Bewegung, Größe der Oberfläche und die Tasten.
+/// Bildschirm: Vollbild (am Rechner und im Browser), weniger Bewegung, Größe der Oberfläche und die Tasten.
 class BildschirmEinstellungen extends StatelessWidget {
   const BildschirmEinstellungen({super.key, this.protokoll = false});
 
@@ -150,7 +150,7 @@ class BildschirmEinstellungen extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             EinstellungsKopf(l.rechner_titel),
-            if (Rechner.aktiv)
+            if (Rechner.kannVollbild)
               MSchalterZeile(
                 text: l.rechner_vollbild,
                 wert: r.vollbild.value,

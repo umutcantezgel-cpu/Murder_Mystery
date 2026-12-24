@@ -9271,6 +9271,12 @@ abstract class L {
   /// **'Vollbild ist aus'**
   String get rechner_vollbild_aus;
 
+  /// Knopf im Browser, solange das Spiel im Vollbild läuft
+  ///
+  /// In de, this message translates to:
+  /// **'Vollbild verlassen'**
+  String get rechner_vollbild_verlassen;
+
   /// Schalter: kurze Blenden, kein Flackern, keine Kamerafahrten
   ///
   /// In de, this message translates to:
@@ -17807,6 +17813,186 @@ abstract class L {
   /// **'Zu schnell. Zähl langsamer.'**
   String get handgriff_chemie_eile;
 
+  /// Handgriff Tasten (im Dunkeln eine Uhr fühlen)
+  ///
+  /// In de, this message translates to:
+  /// **'Leg den Daumen auf die Uhr und fahr langsam darüber. Dann stell die Uhr im Kopf danach.'**
+  String get handgriff_tasten_hilfe;
+
+  /// Handgriff Tasten (im Dunkeln eine Uhr fühlen)
+  ///
+  /// In de, this message translates to:
+  /// **'Vorsicht, die Zeiger liegen offen! Langsam tasten, nicht wischen.'**
+  String get handgriff_tasten_hastig;
+
+  /// Handgriff Tasten (im Dunkeln eine Uhr fühlen)
+  ///
+  /// In de, this message translates to:
+  /// **'Das passt noch nicht. Fühl noch einmal nach.'**
+  String get handgriff_tasten_falsch;
+
+  /// Handgriff Tasten (im Dunkeln eine Uhr fühlen)
+  ///
+  /// In de, this message translates to:
+  /// **'Der lange Zeiger stimmt. Fühl den kurzen, dicken noch einmal.'**
+  String get handgriff_tasten_falsch_kurz;
+
+  /// Handgriff Tasten (im Dunkeln eine Uhr fühlen)
+  ///
+  /// In de, this message translates to:
+  /// **'Der kurze Zeiger stimmt fast. Fühl den langen, dünnen noch einmal.'**
+  String get handgriff_tasten_falsch_lang;
+
+  /// Handgriff Tasten (im Dunkeln eine Uhr fühlen)
+  ///
+  /// In de, this message translates to:
+  /// **'Zwei Punkte nebeneinander: Dort ist die Zwölf.'**
+  String get handgriff_tasten_tipp_oben;
+
+  /// Handgriff Tasten (im Dunkeln eine Uhr fühlen)
+  ///
+  /// In de, this message translates to:
+  /// **'Der lange, dünne Zeiger zeigt die Minuten.'**
+  String get handgriff_tasten_tipp_lang;
+
+  /// Handgriff Tasten (im Dunkeln eine Uhr fühlen)
+  ///
+  /// In de, this message translates to:
+  /// **'Der kurze, dicke Zeiger zeigt die Stunde. Liegt er zwischen zweien, gilt die frühere.'**
+  String get handgriff_tasten_tipp_kurz;
+
+  /// Handgriff Tasten (im Dunkeln eine Uhr fühlen)
+  ///
+  /// In de, this message translates to:
+  /// **'Früher'**
+  String get handgriff_tasten_frueher;
+
+  /// Handgriff Tasten (im Dunkeln eine Uhr fühlen)
+  ///
+  /// In de, this message translates to:
+  /// **'Später'**
+  String get handgriff_tasten_spaeter;
+
+  /// Handgriff Tasten (im Dunkeln eine Uhr fühlen)
+  ///
+  /// In de, this message translates to:
+  /// **'So spät ist es'**
+  String get handgriff_tasten_pruefen;
+
+  /// Handgriff Waage (Rollen wiegen)
+  ///
+  /// In de, this message translates to:
+  /// **'Leg eine Rolle auf die Waage. Dann schieb die beiden Gewichte, bis der Balken gerade steht.'**
+  String get handgriff_waage_hilfe;
+
+  /// Handgriff Waage (Rollen wiegen)
+  ///
+  /// In de, this message translates to:
+  /// **'Die ist ehrlich. Rechne ab, wer noch auf der Waage ist.'**
+  String get handgriff_waage_falsch;
+
+  /// Handgriff Waage (Rollen wiegen)
+  ///
+  /// In de, this message translates to:
+  /// **'Die hier lügt'**
+  String get handgriff_waage_urteil;
+
+  /// Handgriff Waage (Rollen wiegen)
+  ///
+  /// In de, this message translates to:
+  /// **'Buch'**
+  String get handgriff_waage_buch;
+
+  /// Handgriff Waage (Rollen wiegen)
+  ///
+  /// In de, this message translates to:
+  /// **'Waage'**
+  String get handgriff_waage_waage;
+
+  /// Handgriff Waage (Rollen wiegen)
+  ///
+  /// In de, this message translates to:
+  /// **'Leg diese Rolle auf die Waage.'**
+  String get handgriff_waage_tipp_rolle;
+
+  /// Handgriff Waage (Rollen wiegen)
+  ///
+  /// In de, this message translates to:
+  /// **'So steht der Balken gerade. Oben sind die Zehner, unten die Einer.'**
+  String get handgriff_waage_tipp_gewicht;
+
+  /// Handgriff Waage (Rollen wiegen)
+  ///
+  /// In de, this message translates to:
+  /// **'Bei dieser Rolle ist der Unterschied größer als bei allen anderen.'**
+  String get handgriff_waage_tipp_luegt;
+
+  /// Handgriff Bilderreihe (Bilder ordnen)
+  ///
+  /// In de, this message translates to:
+  /// **'Tippe ein Bild an, um es genau anzusehen. Dann zieh es an seinen Platz.'**
+  String get handgriff_bilder_hilfe;
+
+  /// Handgriff Bilderreihe (Bilder ordnen)
+  ///
+  /// In de, this message translates to:
+  /// **'So war es'**
+  String get handgriff_bilder_pruefen;
+
+  /// Handgriff Bilderreihe (Bilder ordnen)
+  ///
+  /// In de, this message translates to:
+  /// **'Noch nicht. Schon am richtigen Platz: {zahl}.'**
+  String handgriff_bilder_falsch(int zahl);
+
+  /// Handgriff Bilderreihe (Bilder ordnen)
+  ///
+  /// In de, this message translates to:
+  /// **'Dieses Bild gehört auf Platz {platz}.'**
+  String handgriff_bilder_tipp(int platz);
+
+  /// Handgriff Bilderreihe (Bilder ordnen)
+  ///
+  /// In de, this message translates to:
+  /// **'Schau sie noch einmal in Ruhe durch. Es stimmt alles.'**
+  String get handgriff_bilder_tipp_fertig;
+
+  /// Handgriff Streifen (Papier zusammenfügen)
+  ///
+  /// In de, this message translates to:
+  /// **'Schieb die Streifen untereinander. Wenn zwei Kanten passen, hörst du es.'**
+  String get handgriff_streifen_hilfe;
+
+  /// Handgriff Streifen (Papier zusammenfügen)
+  ///
+  /// In de, this message translates to:
+  /// **'Tippe einen Streifen an, dann dreht er sich um. Danach leg aneinander, was zusammengehört.'**
+  String get handgriff_streifen_hilfe_spiegel;
+
+  /// Handgriff Streifen (Papier zusammenfügen)
+  ///
+  /// In de, this message translates to:
+  /// **'Lies das Ende des einen laut und dann den Anfang des anderen.'**
+  String get handgriff_streifen_falsch;
+
+  /// Handgriff Streifen (Papier zusammenfügen)
+  ///
+  /// In de, this message translates to:
+  /// **'Langsamer. Das Papier hält keine Eile aus.'**
+  String get handgriff_streifen_bricht;
+
+  /// Handgriff Streifen (Papier zusammenfügen)
+  ///
+  /// In de, this message translates to:
+  /// **'Diese beiden gehören zusammen.'**
+  String get handgriff_streifen_tipp;
+
+  /// Handgriff Streifen (Papier zusammenfügen)
+  ///
+  /// In de, this message translates to:
+  /// **'Jetzt liegt alles richtig herum.'**
+  String get handgriff_streifen_tipp_drehen;
+
   /// Handgriff Maschine
   ///
   /// In de, this message translates to:
@@ -20759,42 +20945,6 @@ abstract class L {
   /// **'Fund {nr}'**
   String ohr_fund(int nr);
 
-  /// Auflösung: Überschrift über den neun Entscheidungen des Abends
-  ///
-  /// In de, this message translates to:
-  /// **'{solo, select, ja{Deine Spuren} other{Eure Spuren}}'**
-  String spurenweg_titel(String solo);
-
-  /// Auflösung: wie viele Entscheidungen zur besten Spur führten
-  ///
-  /// In de, this message translates to:
-  /// **'{heiss} von {alle} waren heiß.'**
-  String spurenweg_zahl(String heiss, String alle);
-
-  /// Auflösung: ab wann das beste Ende wartet
-  ///
-  /// In de, this message translates to:
-  /// **'{solo, select, ja{Ab {n} heißen Spuren kannst du alles beweisen.} other{Ab {n} heißen Spuren könnt ihr alles beweisen.}}'**
-  String spurenweg_meister(String solo, String n);
-
-  /// Auflösung: Die gewählte Möglichkeit war die beste
-  ///
-  /// In de, this message translates to:
-  /// **'Heiße Spur: {option}'**
-  String spurenweg_heiss(String option);
-
-  /// Auflösung: Die Möglichkeit, die besser gewesen wäre; option ist etwa „Enzo befragen“
-  ///
-  /// In de, this message translates to:
-  /// **'Heißer war: {option}.'**
-  String spurenweg_besser(String option);
-
-  /// Unter den Punkten am Ende eines Abends
-  ///
-  /// In de, this message translates to:
-  /// **'{solo, select, ja{So oft bist du der heißen Spur gefolgt.} other{So oft seid ihr der heißen Spur gefolgt.}}'**
-  String aufloesung_punkte_hinweis(String solo);
-
   /// No description provided for @zeitung_schein_band.
   ///
   /// In de, this message translates to:
@@ -20866,6 +21016,126 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Aufschlagen'**
   String get zeitung_sammel_neu;
+
+  /// No description provided for @zeitung_roman.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Fortsetzungsroman'**
+  String get zeitung_roman;
+
+  /// No description provided for @zeitung_roman_teil.
+  ///
+  /// In de, this message translates to:
+  /// **'Teil {n} von {m}'**
+  String zeitung_roman_teil(int n, int m);
+
+  /// No description provided for @zeitung_roman_von.
+  ///
+  /// In de, this message translates to:
+  /// **'von {name}'**
+  String zeitung_roman_von(String name);
+
+  /// No description provided for @zeitung_roman_briefe.
+  ///
+  /// In de, this message translates to:
+  /// **'Drei Briefe liegen bereit. Du entscheidest, welcher gedruckt wird.'**
+  String get zeitung_roman_briefe;
+
+  /// No description provided for @zeitung_roman_post.
+  ///
+  /// In de, this message translates to:
+  /// **'Post für die Autorin'**
+  String get zeitung_roman_post;
+
+  /// No description provided for @zeitung_roman_post_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Einer wird abgedruckt. Danach richtet sich, wie es weitergeht.'**
+  String get zeitung_roman_post_text;
+
+  /// No description provided for @zeitung_roman_drucken.
+  ///
+  /// In de, this message translates to:
+  /// **'Abdrucken'**
+  String get zeitung_roman_drucken;
+
+  /// No description provided for @zeitung_roman_gedruckt.
+  ///
+  /// In de, this message translates to:
+  /// **'Abgedruckt'**
+  String get zeitung_roman_gedruckt;
+
+  /// No description provided for @zeitung_roman_wort.
+  ///
+  /// In de, this message translates to:
+  /// **'Dem Setzer ist ein Wort heruntergefallen. Welches war es?'**
+  String get zeitung_roman_wort;
+
+  /// No description provided for @zeitung_roman_wort_erst.
+  ///
+  /// In de, this message translates to:
+  /// **'Im Text fehlt noch ein Wort. Setz es ein, dann geht die Post weiter.'**
+  String get zeitung_roman_wort_erst;
+
+  /// No description provided for @zeitung_roman_notiz.
+  ///
+  /// In de, this message translates to:
+  /// **'Anmerkung der Autorin'**
+  String get zeitung_roman_notiz;
+
+  /// No description provided for @zeitung_roman_redaktion.
+  ///
+  /// In de, this message translates to:
+  /// **'Aus der Redaktion'**
+  String get zeitung_roman_redaktion;
+
+  /// No description provided for @zeitung_roman_zurueck.
+  ///
+  /// In de, this message translates to:
+  /// **'Voriger Teil'**
+  String get zeitung_roman_zurueck;
+
+  /// No description provided for @zeitung_roman_vor.
+  ///
+  /// In de, this message translates to:
+  /// **'Nächster Teil'**
+  String get zeitung_roman_vor;
+
+  /// No description provided for @zeitung_roman_schluesse.
+  ///
+  /// In de, this message translates to:
+  /// **'{n} von {m} Schlüssen gefunden'**
+  String zeitung_roman_schluesse(int n, int m);
+
+  /// No description provided for @zeitung_roman_offen.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch nicht gefunden'**
+  String get zeitung_roman_offen;
+
+  /// No description provided for @zeitung_roman_neu.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch einmal von vorn'**
+  String get zeitung_roman_neu;
+
+  /// No description provided for @zeitung_roman_neu_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Andere Briefe, anderer Schluss. Es kommt darauf an, wen du am häufigsten druckst.'**
+  String get zeitung_roman_neu_text;
+
+  /// No description provided for @zeitung_roman_lohn.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, one{{n} Stern für dein Büro} other{{n} Sterne für dein Büro}}'**
+  String zeitung_roman_lohn(int n);
+
+  /// No description provided for @zeitung_roman_teilen.
+  ///
+  /// In de, this message translates to:
+  /// **'„{titel}“, der Roman aus dem Laternenboten, hat bei mir diesen Schluss: {schluss}. Und bei dir?'**
+  String zeitung_roman_teilen(String titel, String schluss);
 
   /// No description provided for @abzeichen_donner.
   ///
@@ -21280,6 +21550,42 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Der Ton ist aus. Du kannst trotzdem senden: Alles, was gesagt wird, steht hier.'**
   String get send_kein_ton;
+
+  /// Auflösung: Überschrift über den neun Entscheidungen des Abends
+  ///
+  /// In de, this message translates to:
+  /// **'{solo, select, ja{Deine Spuren} other{Eure Spuren}}'**
+  String spurenweg_titel(String solo);
+
+  /// Auflösung: wie viele Entscheidungen zur besten Spur führten
+  ///
+  /// In de, this message translates to:
+  /// **'{heiss} von {alle} waren heiß.'**
+  String spurenweg_zahl(String heiss, String alle);
+
+  /// Auflösung: ab wann das beste Ende wartet
+  ///
+  /// In de, this message translates to:
+  /// **'{solo, select, ja{Ab {n} heißen Spuren kannst du alles beweisen.} other{Ab {n} heißen Spuren könnt ihr alles beweisen.}}'**
+  String spurenweg_meister(String solo, String n);
+
+  /// Auflösung: Die gewählte Möglichkeit war die beste
+  ///
+  /// In de, this message translates to:
+  /// **'Heiße Spur: {option}'**
+  String spurenweg_heiss(String option);
+
+  /// Auflösung: Die Möglichkeit, die besser gewesen wäre; option ist etwa „Enzo befragen“
+  ///
+  /// In de, this message translates to:
+  /// **'Heißer war: {option}.'**
+  String spurenweg_besser(String option);
+
+  /// Unter den Punkten am Ende eines Abends
+  ///
+  /// In de, this message translates to:
+  /// **'{solo, select, ja{So oft bist du der heißen Spur gefolgt.} other{So oft seid ihr der heißen Spur gefolgt.}}'**
+  String aufloesung_punkte_hinweis(String solo);
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

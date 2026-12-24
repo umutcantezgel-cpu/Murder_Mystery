@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Baut content/zeitung/blatt.json aus blatt.txt und den beiden Wortlisten, krimi.json aus krimi.txt, und prüft die Texte.
+"""Baut content/zeitung/blatt.json aus blatt.txt und den beiden Wortlisten, krimi.json aus krimi.txt,
+roman.json aus roman.txt, und prüft die Texte.
 
     python3 tool/zeitung/bauen.py
 """
@@ -199,6 +200,87 @@ def lies_krimis():
     return aus
 
 
+def lies_roman():
+    """Der Fortsetzungsroman. Prüft auch, dass jeder Brief eine Folge hat und kein Wort vorkommt, bevor es gewählt ist."""
+    roman = {'leser': {}, 'dank': {}, 'vergessen': {}, 'worte': {}, 'schluss': {}, 'teile': []}
+    teile, gewaehlt = roman['teile'], {}
+    for nr, zeile in enumerate((HIER / 'roman.txt').read_text('utf8').splitlines(), 1):
+        zeile, wo = zeile.strip(), f'roman.txt:{nr}'
+        if not zeile or zeile.startswith('#'):
+            continue
+        haelften = [h.strip() for h in zeile.split('||')]
+        if len(haelften) != 2:
+            fehler.append(f'{wo}: braucht genau ein ||')
+            continue
+        links, en = haelften
+        if m := re.match(r'(==?|>\S*|\w+(?: \w+)?(?: <[^>]*>)?:) ?', links):
+            art, de = m[1].rstrip(':'), links[m.end():]
+        else:
+            fehler.append(f'{wo}: Anfang unverständlich')
+            continue
+        for s in (de, en):
+            pruefe(re.sub(r'[\[\]{}]|\.\d', '', s) if art[0] == '>' else s.replace('/', '. ').replace('+', '. '), wo)
+        if art == '=':
+            roman['titel'] = {'de': de, 'en': en}
+        elif art in ('von', 'vorwort'):
+            roman[art] = {'de': de, 'en': en}
+        elif art == '==':
+            teile.append({'titel': {'de': de, 'en': en}, 'notiz': {}, 'absaetze': [], 'brief': {}})
+        elif art[0] == '>':
+            wenn, bedingung = art[1:], {}
+            if wenn in roman['leser']:
+                bedingung = {'brief': wenn}
+            elif m := re.fullmatch(r'schluss=(\w+)', wenn):
+                bedingung = {'schluss': m[1]}
+            elif m := re.fullmatch(r'(\w+)=([123])', wenn):
+                bedingung = {'wort': m[1], 'ist': int(m[2]) - 1}
+            elif wenn:
+                fehler.append(f'{wo}: Bedingung „{wenn}“')
+            luecke = re.findall(r'\[(\w+)\]', de)
+            if luecke != re.findall(r'\[(\w+)\]', en) or len(luecke) > 1 or (luecke and wenn):
+                fehler.append(f'{wo}: Lücken {luecke}')
+            for sprache, s in (('de', de), ('en', en)):
+                if len(s) > 330:
+                    fehler.append(f'{wo}: {sprache} zu lang ({len(s)})')
+                for name, form in re.findall(r'\{(\w+)(?:\.(\d))?\}', s):
+                    if name not in gewaehlt or gewaehlt[name] == len(teile):
+                        fehler.append(f'{wo}: „{name}“ ist hier noch nicht gewählt')
+                    elif int(form or 1) > min(len(w) for w in roman['worte'][name][sprache]):
+                        fehler.append(f'{wo}: „{name}“ hat keine Form {form}')
+            for name in luecke:
+                if name in gewaehlt or name not in roman['worte']:
+                    fehler.append(f'{wo}: Lücke „{name}“')
+                gewaehlt[name] = len(teile)
+            teile[-1]['absaetze'].append({**bedingung, 'de': de, 'en': en})
+        else:
+            art, _, wer = art.partition(' ')
+            if art == 'leser':
+                wer, _, look = wer.partition(' ')
+                roman['leser'][wer] = {'look': aussehen(look.strip('<>'), wo), 'de': [x.strip() for x in de.split('|')], 'en': [x.strip() for x in en.split('|')]}
+            elif art in ('dank', 'vergessen'):
+                roman[art].setdefault(wer, []).append({'de': de, 'en': en})
+            elif art == 'wort':
+                roman['worte'][wer] = {s: [[f.strip() for f in w.split('/')] for w in t.split('+')] for s, t in (('de', de), ('en', en))}
+                if any(len(w) != 3 for w in roman['worte'][wer].values()):
+                    fehler.append(f'{wo}: braucht drei Wörter')
+            elif art == 'schluss':
+                roman['schluss'][wer] = {'de': de, 'en': en}
+            elif art in ('notiz', 'brief'):
+                teile[-1][art][wer] = {'de': de, 'en': en}
+            else:
+                fehler.append(f'{wo}: „{art}“ kenne ich nicht')
+    leser = sorted(roman['leser'])
+    for i, t in enumerate(teile):
+        name = f'Teil {i + 1}'
+        if i and (sorted(t['notiz']) != leser or {a.get('brief') for a in t['absaetze']} - {None} != set(leser)):
+            fehler.append(f'{name}: Nicht jeder Brief hat eine Folge')
+        if sorted(t['brief']) != ([] if i == len(teile) - 1 else leser):
+            fehler.append(f'{name}: Briefe von {sorted(t["brief"])}')
+    if {a.get('schluss') for a in teile[-1]['absaetze']} - {None} != set(roman['schluss']) or set(gewaehlt) != set(roman['worte']):
+        fehler.append('Roman: Ein Schluss oder ein Wort fehlt')
+    return roman
+
+
 def schreibe(name, inhalt):
     ziel = WURZEL / 'content/zeitung' / name
     ziel.parent.mkdir(exist_ok=True)
@@ -209,10 +291,11 @@ def schreibe(name, inhalt):
 def main():
     kapitel = json.loads((WURZEL / 'content/ermittlung/index.json').read_text('utf8'))['kapitel']
     aus = {**lies_blatt(set(kapitel)), 'woerter': {s: lies_woerter(s) for s in ('de', 'en')}}
-    krimis = lies_krimis()
+    krimis, roman = lies_krimis(), lies_roman()
     if fehler:
         sys.exit('\n'.join(fehler))
     print(schreibe('krimi.json', krimis) + ',', len(krimis), 'Krimis')
+    print(schreibe('roman.json', roman) + ',', len(roman['teile']), 'Teile')
     print(schreibe('blatt.json', aus) + ',', ', '.join(f'{len(v)} {k}' for k, v in aus.items() if k != 'woerter'), ', '.join(f"{len(v)} Wörter {k}" for k, v in aus['woerter'].items()))
 
 

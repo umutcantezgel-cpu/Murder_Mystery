@@ -454,7 +454,15 @@ final Map<String, Fundstueck> _schauplatz = {
     final f = s.wahl(_stahl);
     s.koerper(eckPfad(const Offset(-3, 0), 14.6, 1.3, 0.5), const Color(0xFF9A6A3C), h: 0.7);
     s.strich(const Offset(-10, -0.25), const Offset(3.6, -0.25), const Color(0x66FFE0B0), 0.2);
-    s.linie(Path()..moveTo(-10, 0)..lineTo(-12, -2)..lineTo(-12, 2)..close(), const Color(0xFF6E4726), 1);
+    // Der Griff: ein Bügel mit einem Loch für die Hand.
+    s.koerper(
+      Path()
+        ..fillType = PathFillType.evenOdd
+        ..addPath(vieleck(const [Offset(-9.4, -0.75), Offset(-11.4, -2.5), Offset(-12.9, -2.5), Offset(-12.9, 2.5), Offset(-11.4, 2.5), Offset(-9.4, 0.75)]), Offset.zero)
+        ..addPath(vieleck(const [Offset(-10.4, 0), Offset(-11.7, -1.35), Offset(-11.7, 1.35)]), Offset.zero),
+      const Color(0xFF7A4E2A),
+      h: 0.6,
+    );
     s.metall(eckPfad(const Offset(5, 0), 3.4, 1.9, 0.4), f, h: 0.5);
     s.metall(Path()..moveTo(6, -3.7)..lineTo(10.6, -3.5)..quadraticBezierTo(13.4, -1.6, 13, 0)..quadraticBezierTo(13.4, 1.6, 10.6, 3.5)..lineTo(6, 3.7)..close(), f, h: 0.8);
     s.linie(Path()..moveTo(6.4, 0)..lineTo(11, 0), ton(f, -0.35), 0.26);

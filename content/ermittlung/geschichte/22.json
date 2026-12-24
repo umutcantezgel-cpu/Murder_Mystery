@@ -3702,11 +3702,9 @@
   },
   {
    "id": "r_blaetter22",
-   "art": "reihe",
+   "art": "handgriff",
    "titel": "Sechs Blätter und ein Eimer",
-   "text": [
-    "Es hat den ganzen Nachmittag in denselben Eimer getropft. Leg die Blätter so, wie sie entstanden sind."
-   ],
+   "text": [],
    "hilfen": [
     "Fang mit dem leeren Eimer an.",
     "Eine Handbreit unter dem Rand kommt vor ganz voll."
@@ -3714,14 +3712,61 @@
    "geloest": [
     "Von drei Uhr bis sechs, ein Eimer lang. Auf dem Blatt mit dem Professor hat Milo klein an den Rand geschrieben: „Komisch still. Viertel nach fünf?“"
    ],
-   "teile": [
-    "Herr Zumbusch misst. Im Eimer ist gar nichts.",
-    "Tante Edda fächelt. Im Eimer ist gerade der Boden nass.",
-    "Frau Zobel telefoniert. Der Eimer ist halb voll.",
-    "Herr Oswald rückt die Fliege gerade. Es fehlt noch eine Handbreit.",
-    "Der Professor liest. Das Wasser steht genau am Rand.",
-    "Frau Oswald wischt auf. Der Eimer hat aufgegeben."
-   ]
+   "szene": {
+    "titel": "Sechs Blätter und ein Eimer",
+    "auftrag": "Leg die Blätter so, wie sie entstanden sind.",
+    "handgriff": "bilderreihe",
+    "bild": "blaetter",
+    "anfang": "Es hat den ganzen Nachmittag in denselben Eimer getropft. Leg die Blätter so, wie sie entstanden sind.",
+    "bilder": [
+     {
+      "id": "zollstock",
+      "wer": "konstantin",
+      "wasser": 0,
+      "hand": true,
+      "text": "Herr Zumbusch misst. Im Eimer ist gar nichts."
+     },
+     {
+      "id": "faecher",
+      "wer": "edda",
+      "wasser": 0.05,
+      "hand": true,
+      "fleck": true,
+      "text": "Tante Edda fächelt. Im Eimer ist gerade der Boden nass."
+     },
+     {
+      "id": "telefon",
+      "wer": "zobel",
+      "wasser": 0.5,
+      "hand": true,
+      "text": "Frau Zobel telefoniert. Der Eimer ist halb voll."
+     },
+     {
+      "id": "fliege",
+      "wer": "gisbert",
+      "wasser": 0.78,
+      "hand": true,
+      "text": "Herr Oswald rückt die Fliege gerade. Es fehlt noch eine Handbreit."
+     },
+     {
+      "id": "buch",
+      "wer": "siebenhaar",
+      "wasser": 1,
+      "rand": true,
+      "text": "Der Professor liest. Das Wasser steht genau am Rand."
+     },
+     {
+      "id": "wischer",
+      "wer": "renate",
+      "wasser": 1.2,
+      "text": "Frau Oswald wischt auf. Der Eimer hat aufgegeben."
+     }
+    ],
+    "falsch": [
+     "So müsste jemand zwischendurch heimlich ausgeleert haben."
+    ]
+   },
+   "funde": {}
   },
   {
    "id": "r_karte22",

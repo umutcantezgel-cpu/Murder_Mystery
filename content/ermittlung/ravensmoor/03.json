@@ -1875,11 +1875,9 @@
   },
   {
    "id": "r_kopie",
-   "art": "reihe",
+   "art": "handgriff",
    "titel": "Das Kopierbuch",
-   "text": [
-    "Von jedem Brief hat Lord Edmund einen Abdruck behalten. Die feuchten Blätter sind durcheinandergeraten. Bringe den Brief an Mr Palmer in die richtige Reihenfolge."
-   ],
+   "text": [],
    "hilfen": [
     "Der Brief fängt höflich an. Und dann kommt gleich die Hauptsache.",
     "Erst singt sie, dann weiß er es, dann ist sie allein, dann die Lampe, dann der Preis."
@@ -1887,14 +1885,23 @@
    "geloest": [
     "Unter dem letzten Satz ist ein Tintenfleck. Er hat die Feder lange dort stehen lassen."
    ],
-   "teile": [
-    "Sehr geehrter Mr Palmer, meine Frau singt.",
-    "Sie glaubt, ich weiß es nicht.",
-    "Darum singt sie nur, wenn sie allein ist.",
-    "Das ist, wie wenn man eine Lampe in den Schrank stellt.",
-    "Was kostet ein Theater für einen Abend?",
-    "Bitte antworten Sie bald. Ich kann es ihr nicht sagen, aber ich kann es ihr schenken."
-   ]
+   "szene": {
+    "titel": "Das Kopierbuch",
+    "auftrag": "Dreh die Blätter um und leg sie aneinander.",
+    "handgriff": "streifen",
+    "bild": "kopie",
+    "spiegel": true,
+    "anfang": "Von jedem Brief hat Lord Edmund einen Abdruck behalten, in Spiegelschrift. Dreh die feuchten Blätter um und leg sie aneinander.",
+    "zeilen": [
+     "Sehr geehrter Mr Palmer, meine Frau singt.",
+     "Sie glaubt, ich weiß es nicht.",
+     "Darum singt sie nur, wenn sie allein ist.",
+     "Das ist, wie wenn man eine Lampe in den Schrank stellt.",
+     "Was kostet ein Theater für einen Abend?",
+     "Bitte antworten Sie bald. Ich kann es ihr nicht sagen, aber ich kann es ihr schenken."
+    ]
+   },
+   "funde": {}
   },
   {
    "id": "r_kerzen",
