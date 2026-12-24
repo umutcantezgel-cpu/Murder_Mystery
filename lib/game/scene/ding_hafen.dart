@@ -17,10 +17,111 @@ extension _Hafen on DingPainter {
         _schiffsglocke(pen);
       case 'teppichstapel':
         _teppichstapel(pen, rng);
+      case 'schiffsdiesel':
+        _schiffsdiesel(pen);
+      case 'maschinenpult':
+        _maschinenpult(pen);
+      case 'schwanenhals':
+        _schwanenhals(pen);
       default:
         return false;
     }
     return true;
+  }
+
+  /// Grüner Diesel auf einem Rahmen: drei Zylinderköpfe, Messingleitungen und
+  /// ein Schwungrad an der Seite.
+  void _schiffsdiesel(IsoPen pen) {
+    const gruen = Color(0xFF3E6B52), eisen = Color(0xFF353B40);
+    pen.box(0.02, 0.16, 0.98, 0.86, 0, 0.1, eisen);
+    pen.box(0.04, 0.22, 0.96, 0.8, 0.1, 0.6, gruen, top: shade(gruen, 0.18));
+    pen.onFront(0.8, () {
+      final c = pen.c;
+      for (final u in const [0.12, 0.4, 0.68]) {
+        c.drawRRect(_rund(u, 0.17, u + 0.2, 0.4, 0.03), Paint()..color = shade(gruen, -0.32));
+        c.drawRRect(_rund(u + 0.015, 0.185, u + 0.185, 0.385, 0.025), Paint()..color = shade(gruen, 0.08));
+        c.drawCircle(Offset(u + 0.1, 0.285), 0.03, Paint()..color = DingPainter._brass);
+      }
+      c.drawLine(const Offset(0.06, 0.5), const Offset(0.94, 0.5), _strich(shade(DingPainter._brass, -0.35), 0.045));
+      c.drawLine(const Offset(0.06, 0.508), const Offset(0.94, 0.508), _strich(DingPainter._brass, 0.026));
+    });
+    for (final u in const [0.2, 0.5, 0.8]) {
+      pen.box(u - 0.11, 0.34, u + 0.11, 0.68, 0.6, 0.78, shade(gruen, -0.12), top: shade(gruen, 0.28));
+      pen.cylinder(u, 0.5, 0.05, 0.78, 0.9, DingPainter._brass);
+      pen.c.drawLine(pen.p(u, 0.68, 0.72), pen.p(u, 0.8, 0.52), pen.stroke(shade(DingPainter._brass, 0.1), 2.2));
+    }
+    // Schwungrad.
+    pen.onSide(0.98, () {
+      final c = pen.c;
+      const m = Offset(0.5, 0.36);
+      c
+        ..drawCircle(m, 0.29, Paint()..color = shade(eisen, -0.3))
+        ..drawCircle(m, 0.25, _strich(shade(eisen, 0.35), 0.05))
+        ..drawCircle(m, 0.07, Paint()..color = DingPainter._brass);
+      for (var i = 0; i < 5; i++) {
+        final a = i * math.pi * 0.4;
+        c.drawLine(m, m + Offset(math.cos(a), math.sin(a)) * 0.23, _strich(shade(eisen, 0.25), 0.045));
+      }
+    });
+  }
+
+  /// Schräges Pult mit zwei Messinguhren, einem Fahrhebel und dem Zündschloss,
+  /// in dem ein Schlüssel mit rotem Band steckt.
+  void _maschinenpult(IsoPen pen) {
+    final holz = mix(pal.wood, const Color(0xFF7C3A22), 0.6);
+    pen.box(0.08, 0.16, 0.92, 0.7, 0, 0.72, holz, top: shade(holz, 0.16));
+    pen.onFront(0.7, () => pen.c.drawRect(const Rect.fromLTRB(0.16, 0.12, 0.84, 0.56), _strich(shade(holz, -0.4), 0.016)));
+    pen.box(0.1, 0.18, 0.9, 0.42, 0.72, 0.96, shade(holz, 0.06), top: shade(holz, 0.26));
+    pen.onFront(0.42, () {
+      final c = pen.c;
+      for (final (u, a) in const [(0.28, 2.2), (0.56, 0.9)]) {
+        final m = Offset(u, 0.845);
+        c
+          ..drawCircle(m, 0.1, Paint()..color = shade(DingPainter._brass, -0.2))
+          ..drawCircle(m, 0.082, Paint()..color = const Color(0xFFF4EFE0))
+          ..drawLine(m, m + Offset(math.cos(a), math.sin(a)) * 0.065, _strich(const Color(0xFFC0392B), 0.014))
+          ..drawCircle(m, 0.014, Paint()..color = DingPainter._dunkel);
+      }
+    });
+    // Fahrhebel in seinem Schlitz.
+    pen.topRect(0.3, 0.5, 0.36, 0.66, 0.725, pen.fill(DingPainter._dunkel));
+    pen.c.drawLine(pen.p(0.33, 0.58, 0.72), pen.p(0.33, 0.5, 0.95), pen.stroke(const Color(0xFFB9C1C6), 2.6));
+    pen.sphere(0.33, 0.5, 0.97, 0.05, const Color(0xFFC0392B));
+    // Zündschloss.
+    pen.cylinder(0.7, 0.56, 0.06, 0.72, 0.76, DingPainter._brass);
+    final k = pen.p(0.7, 0.56, 0.78);
+    pen.c
+      ..drawLine(k, k.translate(0, -8), pen.stroke(const Color(0xFFD9DEE2), 2.2))
+      ..drawCircle(k.translate(0, -10.5), 3.2, pen.stroke(const Color(0xFFD9DEE2), 1.8))
+      ..drawLine(k.translate(2, -9), k.translate(7, 1), pen.stroke(const Color(0xFFC0392B), 2.4));
+  }
+
+  /// Kopf und Hals eines Tretschwans aus Kunststoff, mit einer Krone.
+  void _schwanenhals(IsoPen pen) {
+    const weiss = Color(0xFFF6F5F0), schatten = Color(0xFFBFC8CE);
+    final c = pen.c, u = pen.p(0.5, 0.55, 0.05);
+    pen.cylinder(0.5, 0.55, 0.26, 0, 0.14, shade(weiss, -0.12), rTop: 0.18, top: weiss);
+    Path hals(double d) => Path()
+      ..moveTo(u.dx - 2 + d, u.dy)
+      ..cubicTo(u.dx - 22 + d, u.dy - 22, u.dx - 6 + d, u.dy - 34, u.dx - 10 + d, u.dy - 50)
+      ..cubicTo(u.dx - 12 + d, u.dy - 64, u.dx + 6 + d, u.dy - 68, u.dx + 11 + d, u.dy - 56);
+    c
+      ..drawPath(hals(1.6), pen.stroke(schatten, 13)..strokeCap = StrokeCap.round)
+      ..drawPath(hals(0), pen.stroke(weiss, 10.5)..strokeCap = StrokeCap.round)
+      ..drawPath(hals(-2.6), pen.stroke(const Color(0xAAFFFFFF), 3)..strokeCap = StrokeCap.round);
+    final kopf = u.translate(9, -57);
+    c
+      ..drawOval(Rect.fromCenter(center: kopf.translate(1.4, 1), width: 19, height: 14), pen.fill(schatten))
+      ..drawOval(Rect.fromCenter(center: kopf, width: 18, height: 13), pen.fill(weiss))
+      ..drawPath(Path()..addPolygon([kopf.translate(7, -3.5), kopf.translate(20, 4), kopf.translate(7, 4.5)], true), pen.fill(const Color(0xFFE58A34)))
+      ..drawPath(Path()..addPolygon([kopf.translate(5.5, -5), kopf.translate(9.6, -3), kopf.translate(8, 1)], true), pen.fill(DingPainter._dunkel))
+      ..drawCircle(kopf.translate(2.6, -1.6), 1.6, pen.fill(DingPainter._dunkel))
+      ..drawCircle(kopf.translate(3.1, -2.2), 0.5, pen.fill(weiss));
+    // Die Krone hat jemand aus einem Trichter geschnitten.
+    c.drawPath(
+        Path()
+          ..addPolygon([kopf.translate(-7, -5), kopf.translate(-8, -13), kopf.translate(-4, -9), kopf.translate(-1, -15), kopf.translate(2, -9.5), kopf.translate(6, -13), kopf.translate(4.6, -5.6)], true),
+        pen.fill(const Color(0xFFE2B33C)));
   }
 
   static const _tau = Color(0xFFC4A871), _signal = Color(0xFFD2452F), _lack = Color(0xFFF1EDE2);

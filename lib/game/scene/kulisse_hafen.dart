@@ -8,6 +8,8 @@ import '../iso_math.dart';
 import 'iso_pen.dart';
 import 'palette.dart';
 
+part 'kulisse_see.dart';
+
 /// Räume, die schwimmen. Sie liegen im Wasser vor der Kaimauer.
 final _schwimmt = RegExp('ponton|barkasse|schlepper|kahn|faehre|boot|schiff');
 final _anLand = RegExp('haus|halle|schuppen|laden|bude');
@@ -23,8 +25,11 @@ final _mitRumpf = RegExp('barkasse|schlepper|kahn|faehre|boot|schiff');
 class Hafen {
   Hafen(this.map, this.reichweite, this.pal, this.deckkraft);
 
-  static Hafen? aus(MapDef map, String kulisse, ScenePalette pal, {int reichweite = 16, double Function(num d)? deckkraft}) =>
-      kulisse == 'hafen' ? Hafen(map, reichweite, pal, deckkraft ?? (_) => 1) : null;
+  static Hafen? aus(MapDef map, String kulisse, ScenePalette pal, {int reichweite = 16, double Function(num d)? deckkraft}) => switch (kulisse) {
+        'hafen' => Hafen(map, reichweite, pal, deckkraft ?? (_) => 1),
+        'see' => See(map, reichweite, pal, deckkraft ?? (_) => 1),
+        _ => null,
+      };
 
   final MapDef map;
   final int reichweite;
@@ -49,7 +54,9 @@ class Hafen {
   static const fleetWest = -8, fleetOst = -4, fleetNord = -3;
 
   late final int w = map.width, h = map.height;
-  late final List<RoomDef> _land = [for (final r in map.rooms) if (!schwimmt(r)) r];
+  /// Steht der Raum nicht auf festem Boden?
+  bool _treibt(RoomDef r) => schwimmt(r);
+  late final List<RoomDef> _land = [for (final r in map.rooms) if (!_treibt(r)) r];
 
   late final int _landOst = _land.isEmpty ? w : _land.map((r) => r.x + r.w).reduce(math.max) + 1;
   late final int _landSued = _land.isEmpty ? h : _land.map((r) => r.y + r.h).reduce(math.max) + 1;
@@ -102,6 +109,7 @@ class Hafen {
   /// Holmen, weiß gestrichen und an den Füßen rostig.
   static void maleGelaender(Canvas c, int x, int y, int bits) {
     final pen = IsoPen(c, x.toDouble(), y.toDouble());
+    if (bits & See.niedrig != 0) return See.maleBordrand(pen, bits);
     const lack = Color(0xFFD5DAD9), dunkel = Color(0xFF2A3238), rost = Color(0xFF8A5236);
     void lauf(double u0, double v0, double u1, double v1) {
       c.drawLine(pen.p(u0 + 0.12, v0 + 0.2, 0), pen.p(u1 + 0.12, v1 + 0.2, 0), pen.stroke(const Color(0x40000000), 3));
@@ -187,7 +195,7 @@ class Hafen {
       ..addRect(feld(fleetWest, fleetNord, fleetOst, h + r));
   }();
 
-  late final List<RoomDef> _schwimmend = [for (final r in map.rooms) if (schwimmt(r)) r];
+  late final List<RoomDef> _schwimmend = [for (final r in map.rooms) if (_treibt(r)) r];
 
   /// Umriss eines schwimmenden Raums samt Rand; am Kai endet er an der Mauer.
   Rect _deck(RoomDef r) => Rect.fromLTRB(
@@ -482,10 +490,12 @@ class Hafen {
   }
 
   /// Rumpf rund um einen Raum, der ein Boot ist. Der Bug ragt über die Karte hinaus.
-  void _barkasse(Canvas c, RoomDef r) {
-    final d = _deck(r);
+  void _barkasse(Canvas c, RoomDef r) => _rumpf(c, _deck(r));
+
+  /// Rumpf um das Deck [d] in der Farbe [lack]; [schlank] streckt den Bug.
+  void _rumpf(Canvas c, Rect d, {Color lack = const Color(0xFF1F5A4C), double schlank = 1.25, bool ausruestung = true}) {
     final quer = d.width >= d.height;
-    final halb = (quer ? d.height : d.width) / 2, bug = halb * 1.25;
+    final halb = (quer ? d.height : d.width) / 2, bug = halb * schlank;
     final vorn = quer ? _leer(Rect.fromLTRB(d.right, d.top, d.right + bug, d.bottom)) : _leer(Rect.fromLTRB(d.left, d.bottom, d.right, d.bottom + bug));
     final heck = !vorn && (quer ? _leer(Rect.fromLTRB(d.left - bug, d.top, d.left, d.bottom)) : _leer(Rect.fromLTRB(d.left, d.top - bug, d.right, d.top)));
     List<Offset> umriss(double t) {
@@ -522,7 +532,6 @@ class Hafen {
     for (var i = 8; i > 0; i--) {
       c.drawPath(weg(unten, -tief - i * 0.09), Paint()..color = const Color(0x1A0A1417));
     }
-    const lack = Color(0xFF1F5A4C);
     void band(double t0, double t1, Color f) => bordwand(c, _g, umriss(t0), umriss(t1), -tief * (1 - t0), -tief * (1 - t1), f);
     band(0, 0.2, const Color(0xFF7D3B30));
     band(0.2, 0.8, lack);
@@ -532,7 +541,7 @@ class Hafen {
     c
       ..drawPath(deck, Paint()..color = const Color(0xFF3A2B20)..style = PaintingStyle.stroke..strokeWidth = 0.2)
       ..drawPath(deck, Paint()..color = const Color(0xFFEFEADC)..style = PaintingStyle.stroke..strokeWidth = 0.11);
-    if (!vorn && !heck) return;
+    if (!ausruestung || !vorn && !heck) return;
     // Bugpoller mit Tau und eine Messingglocke an Deck.
     final richtung = (quer ? const Offset(1, 0) : const Offset(0, 1)) * (heck ? -1 : 1);
     final p = d.center + richtung * ((quer ? d.width : d.height) / 2 + bug * 0.36);
