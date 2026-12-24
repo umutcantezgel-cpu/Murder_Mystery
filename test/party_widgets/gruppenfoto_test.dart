@@ -2,6 +2,7 @@
 // steht jede Figur frei auf dem Boden, und keine verdeckt eine andere ganz.
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mordakte/game/game_view.dart';
 import 'package:mordakte/party/gruppenfoto.dart';
 import 'package:mordakte/party/sitzung.dart';
 import 'package:mordakte_core/mordakte_core.dart';
@@ -52,6 +53,9 @@ void main() {
     for (final r in s.besetzt) {
       expect(find.textContaining(s.spielerName(r)), findsWidgets);
     }
+    // Wer es war, steht auf dem Bild anders da als die anderen (siehe SzenenFoto.taeter).
+    final szene = t.widget<GameView>(find.byType(GameView)).session as GruppenfotoSzene;
+    expect((szene.jubel, szene.taeter), (s.ende.richtig, s.daten.npcKennung['ahmet']));
     expect(t.takeException(), isNull);
     await t.pumpWidget(const SizedBox());
   });
