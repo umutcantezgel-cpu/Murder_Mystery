@@ -491,28 +491,39 @@ class _Leinwand extends StatelessWidget {
                 Padding(padding: EdgeInsets.fromLTRB(rand, 14, rand - 12, 0), child: leiste),
                 Expanded(
                   child: LayoutBuilder(
-                    builder: (context, box) => SingleChildScrollView(
-                      padding: EdgeInsets.only(left: rand),
-                      child: Align(
-                        alignment: Alignment.centerLeft,
-                        child: ConstrainedBox(
-                          constraints: BoxConstraints(minHeight: box.maxHeight, maxWidth: textbreite),
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              if (s.fehler != null) _Fehler(s.fehler!),
-                              if (film != null) ...[
-                                _Auftritt(film.id, frei: true, child: _Titelblock(film, groesse: titel)),
-                                const SizedBox(height: MMass.s20),
-                                const _Rueckkehr(),
-                                ErsterFall(gewaehlt: film.id, sonst: _Knoepfe(film)),
-                              ],
+                    builder: (context, box) {
+                      final inhalt = ConstrainedBox(
+                        constraints: BoxConstraints(maxWidth: textbreite),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            if (s.fehler != null) _Fehler(s.fehler!),
+                            if (film != null) ...[
+                              _Auftritt(film.id, frei: true, child: _Titelblock(film, groesse: titel)),
+                              const SizedBox(height: MMass.s20),
+                              const _Rueckkehr(),
+                              ErsterFall(gewaehlt: film.id, sonst: _Knoepfe(film)),
                             ],
-                          ),
+                          ],
                         ),
-                      ),
-                    ),
+                      );
+                      // Steht noch „Abend fortsetzen“ dabei, wird es in kleinen Fenstern eng: Dann rückt alles ein wenig zusammen,
+                      // statt an die Plakate zu stoßen. Wer große Schrift braucht, rollt lieber.
+                      if (MediaQuery.textScalerOf(context).scale(10) <= 11.5) {
+                        return Padding(
+                          padding: EdgeInsets.only(left: rand, top: 6, bottom: 14),
+                          child: FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: inhalt),
+                        );
+                      }
+                      return SingleChildScrollView(
+                        padding: EdgeInsets.only(left: rand, bottom: 14),
+                        child: Align(
+                          alignment: Alignment.centerLeft,
+                          child: ConstrainedBox(constraints: BoxConstraints(minHeight: math.max(0, box.maxHeight - 14)), child: inhalt),
+                        ),
+                      );
+                    },
                   ),
                 ),
                 if (s.filme.isNotEmpty)
