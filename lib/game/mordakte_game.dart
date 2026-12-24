@@ -995,6 +995,7 @@ class MordakteGame extends Game with KeyboardEvents {
     _aussenSzene = null;
     _sonne?.dispose();
     _sonne = null;
+    _fig.farbe = null;
     _lighting?.dispose();
     _text.dispose();
     target.dispose();
@@ -1173,7 +1174,12 @@ class MordakteGame extends Game with KeyboardEvents {
 
   /// Das stehende Bild der verdeckten Welt.
   Image? _stehbild;
-  bool get _steht => Schonung.an && _verdeckt && bereit.value && _verdecktSeit > 0.7 && (_stillstand || _verdecktSeit > 2.5);
+  bool get _steht => Schonung.an && _verdeckt && bereit.value && _verdecktSeit > 0.7 && (_stillstand || _verdecktSeit > 2.5) && (ueberholteStuecke == 0 || _verdecktSeit > 8);
+
+  /// So viele Stücke der Welt sind noch nicht auf dem neuen Stand. Vorher bleibt sie nicht stehen:
+  /// Alte und neue Stücke stießen sonst mit geraden Kanten aneinander.
+  @visibleForTesting
+  int get ueberholteStuecke => _standbild?.ueberholt ?? 0;
 
   @override
   void onGameResize(Vector2 size) {
@@ -1266,6 +1272,8 @@ class MordakteGame extends Game with KeyboardEvents {
       } finally {
         pic.dispose();
       }
+      // Hat sich gerade noch das Licht geändert, geht es mit dem nächsten Bild weiter.
+      if (!_steht) _wecke();
     }
     canvas.drawImageRect(_stehbild!, Rect.fromLTWH(0, 0, b.toDouble(), h.toDouble()), Rect.fromLTWH(0, 0, size.x, size.y), Paint()..filterQuality = FilterQuality.low);
     return true;
@@ -2479,7 +2487,8 @@ class MordakteGame extends Game with KeyboardEvents {
     if (!identical(_sonne?.scene, sonnig ? scene : null)) {
       // Mit der Sonne wechseln die Schatten auf dem Boden.
       _sonne?.dispose();
-      _sonne = sonnig ? Morgensonne(scene) : null;
+      final sonne = _sonne = sonnig ? Morgensonne(scene) : null;
+      _fig.farbe = sonne == null ? null : (o) => sonne.scheintAuf(o) ? sonne.figurenfarbe : null;
       _standbild?.dispose();
       _standbild = Standbild(scene, _stueckAufloesung, fertig: Schonung.an);
     }
@@ -3133,12 +3142,14 @@ class MordakteGame extends Game with KeyboardEvents {
 
   /// Alles, was zur Wahl steht: Weltpunkt und Spitze des Ansteckers (Szene).
   Iterable<({String id, Handlungsbild bild, Offset ort, Offset spitze, bool figur, bool wichtig})> _wahlOrte(StaticScene scene) sync* {
+    final ziele = _wahlSzene?.wahlZiele;
     for (final e in (_wahlSzene?.wahl ?? const <String, ZielArt>{}).entries) {
+      final wichtig = ziele == null || ziele.isEmpty || ziele.contains(e.key);
       if (_tracks['n:${e.key}'] case final tr?) {
-        yield (id: e.key, bild: _bildFuer(e.value), ort: Offset(tr.x, tr.y), spitze: Iso.toScreen(tr.x, tr.y).translate(0, -67), figur: true, wichtig: true);
+        yield (id: e.key, bild: _bildFuer(e.value), ort: Offset(tr.x, tr.y), spitze: Iso.toScreen(tr.x, tr.y).translate(0, -67), figur: true, wichtig: wichtig);
       } else if (scene.scenario.hotspotById[e.key] case final h?) {
         final x = h.x + 0.5, y = h.y + 0.5;
-        yield (id: e.key, bild: _bildFuer(e.value), ort: Offset(x, y), spitze: _ueberDing(scene, x, y), figur: false, wichtig: true);
+        yield (id: e.key, bild: _bildFuer(e.value), ort: Offset(x, y), spitze: _ueberDing(scene, x, y), figur: false, wichtig: wichtig);
       }
     }
     for (final z in _wegzeichen?.wegzeichen ?? const <Wegzeichen>[]) {
@@ -3180,6 +3191,7 @@ class MordakteGame extends Game with KeyboardEvents {
   void _zeichneWahl(Canvas c, StaticScene scene, Rect cull) {
     final nah = target.value?.id;
     final vorgemerkt = _wahlSzene?.vorgemerkt;
+    final ziele = _wahlSzene?.wahlZiele ?? const <String>{};
     for (final w in _wahlOrte(scene)) {
       if ((w.id == nah && w.id != vorgemerkt) || !cull.inflate(20).contains(w.spitze)) continue;
       // Steht der Detektiv schon da, verdeckt ihn das Zeichen nicht.
@@ -3191,7 +3203,7 @@ class MordakteGame extends Game with KeyboardEvents {
         w.bild,
         _time,
         w.id.hashCode % 13,
-        massstab: _ansteckerMass * (w.id == vorgemerkt ? 1.3 : 1),
+        massstab: _ansteckerMass * (w.id == vorgemerkt || ziele.contains(w.id) ? 1.3 : 1),
         auftritt: _ruhigeZeichen ? 1 : auftritt,
         // Ist eines vorgemerkt, treten die anderen zurück.
         deckung: vorgemerkt == null || w.id == vorgemerkt ? 0.6 + 0.4 * _nebelSicht(w.ort.dx, w.ort.dy) : 0.5,
@@ -3210,7 +3222,8 @@ class MordakteGame extends Game with KeyboardEvents {
   }
 
   /// Was zur Wahl steht, aber nicht im freien Bildteil liegt, bekommt einen
-  /// Wegweiser am Rand.
+  /// Wegweiser am Rand. Nennt das Ziel nichts beim Namen, weisen sie nur auf die
+  /// nächsten drei: Ein Rand voller Pfeile weist nirgendwohin.
   void _zeichneWegweiser(Canvas c, StaticScene scene) {
     _wegweiser.clear();
     if (_fuehrung?.eingabeGesperrt == true || !_hasPos || _ext?.kamera != null || _intro >= 0) return;
@@ -3221,9 +3234,16 @@ class MordakteGame extends Game with KeyboardEvents {
     final rand = Rect.fromLTRB(frei.left + 20 * mass, frei.top + 22 * mass, frei.right - 20 * mass, frei.bottom - 74);
     if (rand.width < 80 || rand.height < 60) return;
     final mitte = rand.center;
-    for (final w in _wahlOrte(scene)) {
+    var orte = [
+      for (final w in _wahlOrte(scene))
+        if (w.wichtig && w.id != target.value?.id && !frei.contains(_ansteckerMitte(w.spitze))) w,
+    ];
+    if (_wahlSzene?.wahlZiele?.isEmpty == true && orte.length > 3) {
+      double weit(Offset o) => dist(_px, _py, o.dx, o.dy);
+      orte = (orte..sort((a, b) => weit(a.ort).compareTo(weit(b.ort)))).take(3).toList();
+    }
+    for (final w in orte) {
       final p = _ansteckerMitte(w.spitze);
-      if (!w.wichtig || frei.contains(p) || w.id == target.value?.id) continue;
       final d = p - mitte;
       final k = math.min(rand.width / 2 / math.max(d.dx.abs(), 1e-3), rand.height / 2 / math.max(d.dy.abs(), 1e-3));
       var o = mitte + d * math.min(1, k);
@@ -3915,11 +3935,17 @@ class MordakteGame extends Game with KeyboardEvents {
         if (wichtig.any((p) => h.verdeckt(p.dx, p.dy))) h,
     };
     for (final d in scene.drawables) {
-      if (!d.bounds.overlaps(cull)) continue;
+      // Außerhalb des Bildes gleich fertig: Bliebe eine Wand auf halbem Weg stehen, würde das
+      // Bildstück, in das sie ragt, nie wieder neu gemalt ([_standVon]).
+      final zuSehen = d.bounds.overlaps(cull);
       if (d.lowPicture != null) {
         final want = (d.haus != null ? frei.contains(d.haus) : room != null && d.backRooms.contains(room)) ? 1.0 : 0.0;
         d.cut += (want - d.cut) * cutK;
-        if ((d.cut - want).abs() < 0.01) d.cut = want;
+        if (!zuSehen || (d.cut - want).abs() < 0.01) d.cut = want;
+      }
+      if (!zuSehen) {
+        d.alpha = 1;
+        continue;
       }
       var targetAlpha = 1.0;
       if (d.tall && d.cut < 0.5 && meRect != null && d.depth > meDepth + 0.05 && d.occludes(meRect)) targetAlpha = _verblasst;

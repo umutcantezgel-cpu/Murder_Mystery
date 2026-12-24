@@ -1,0 +1,882 @@
+{
+ "puppen": [
+  {
+   "name": "Ada",
+   "look": {
+    "coat": "#b23a48",
+    "skin": "#f0c9a4",
+    "hair": "#3a2416",
+    "hat": "bun",
+    "build": "small",
+    "outfit": "dress",
+    "gender": "female"
+   }
+  },
+  {
+   "name": "Bela",
+   "look": {
+    "coat": "#2f6f8f",
+    "skin": "#c98f65",
+    "hair": "#1d1512",
+    "hat": "cap",
+    "build": "normal",
+    "outfit": "suit",
+    "gender": "male"
+   }
+  },
+  {
+   "name": "Cora",
+   "look": {
+    "coat": "#d39a2c",
+    "skin": "#8a5a3b",
+    "hair": "#17100d",
+    "hat": "none",
+    "build": "slim",
+    "outfit": "dress",
+    "gender": "female"
+   }
+  },
+  {
+   "name": "Dario",
+   "look": {
+    "coat": "#4d7a46",
+    "skin": "#e5b88f",
+    "hair": "#7a3f1c",
+    "hat": "none",
+    "build": "broad",
+    "outfit": "suit",
+    "gender": "male"
+   }
+  },
+  {
+   "name": "Edda",
+   "look": {
+    "coat": "#6c4a86",
+    "skin": "#f3d3b6",
+    "hair": "#c9c4bd",
+    "hat": "cloche",
+    "build": "slim",
+    "outfit": "dress",
+    "gender": "female"
+   }
+  },
+  {
+   "name": "Fynn",
+   "look": {
+    "coat": "#d8d2c4",
+    "skin": "#eec39d",
+    "hair": "#c65f24",
+    "hat": "none",
+    "build": "tall",
+    "outfit": "suit",
+    "gender": "male"
+   }
+  }
+ ],
+ "haeuser": [
+  {
+   "id": "villa",
+   "name": [
+    "Die Villa",
+    "The Villa"
+   ],
+   "text": [
+    "Sechs Zimmer, eine einzige Runde. Wer nach unten will, kommt an allen vorbei.",
+    "Six rooms in a single line. Anyone going down passes everybody."
+   ],
+   "tueren": 79,
+   "zimmer": [
+    {
+     "art": "schlafzimmer",
+     "name": [
+      "Schlafzimmer",
+      "Bedroom"
+     ],
+     "wo": [
+      "im Schlafzimmer",
+      "in the bedroom"
+     ],
+     "woher": [
+      "aus dem Schlafzimmer",
+      "the bedroom"
+     ]
+    },
+    {
+     "art": "bibliothek",
+     "name": [
+      "Bibliothek",
+      "Library"
+     ],
+     "wo": [
+      "in der Bibliothek",
+      "in the library"
+     ],
+     "woher": [
+      "aus der Bibliothek",
+      "the library"
+     ]
+    },
+    {
+     "art": "salon",
+     "name": [
+      "Salon",
+      "Drawing room"
+     ],
+     "wo": [
+      "im Salon",
+      "in the drawing room"
+     ],
+     "woher": [
+      "aus dem Salon",
+      "the drawing room"
+     ]
+    },
+    {
+     "art": "musikzimmer",
+     "name": [
+      "Musikzimmer",
+      "Music room"
+     ],
+     "wo": [
+      "im Musikzimmer",
+      "in the music room"
+     ],
+     "woher": [
+      "aus dem Musikzimmer",
+      "the music room"
+     ]
+    },
+    {
+     "art": "kueche",
+     "name": [
+      "Küche",
+      "Kitchen"
+     ],
+     "wo": [
+      "in der Küche",
+      "in the kitchen"
+     ],
+     "woher": [
+      "aus der Küche",
+      "the kitchen"
+     ]
+    },
+    {
+     "art": "halle",
+     "name": [
+      "Halle",
+      "Hall"
+     ],
+     "wo": [
+      "in der Halle",
+      "in the hall"
+     ],
+     "woher": [
+      "aus der Halle",
+      "the hall"
+     ]
+    }
+   ],
+   "dinge": [
+    {
+     "was": "leuchter",
+     "name": [
+      "der silberne Leuchter",
+      "the silver candlestick"
+     ]
+    },
+    {
+     "was": "teedose",
+     "name": [
+      "die Teedose",
+      "the tea caddy"
+     ]
+    },
+    {
+     "was": "loeffel",
+     "name": [
+      "der große Silberlöffel",
+      "the big silver spoon"
+     ]
+    },
+    {
+     "was": "schatulle",
+     "name": [
+      "die Schatulle",
+      "the jewellery box"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hotel",
+   "name": [
+    "Das Grandhotel",
+    "The Grand Hotel"
+   ],
+   "text": [
+    "Hier läuft man im Kreis. Darum weiß nie jemand, aus welcher Richtung jemand kam.",
+    "Here you walk in a circle. So nobody ever knows which way anyone came from."
+   ],
+   "tueren": 125,
+   "zimmer": [
+    {
+     "art": "suite",
+     "name": [
+      "Suite",
+      "Suite"
+     ],
+     "wo": [
+      "in der Suite",
+      "in the suite"
+     ],
+     "woher": [
+      "aus der Suite",
+      "the suite"
+     ]
+    },
+    {
+     "art": "waesche",
+     "name": [
+      "Wäschekammer",
+      "Linen room"
+     ],
+     "wo": [
+      "in der Wäschekammer",
+      "in the linen room"
+     ],
+     "woher": [
+      "aus der Wäschekammer",
+      "the linen room"
+     ]
+    },
+    {
+     "art": "speisesaal",
+     "name": [
+      "Speisesaal",
+      "Dining room"
+     ],
+     "wo": [
+      "im Speisesaal",
+      "in the dining room"
+     ],
+     "woher": [
+      "aus dem Speisesaal",
+      "the dining room"
+     ]
+    },
+    {
+     "art": "zimmer",
+     "name": [
+      "Zimmer sieben",
+      "Room seven"
+     ],
+     "wo": [
+      "in Zimmer sieben",
+      "in room seven"
+     ],
+     "woher": [
+      "aus Zimmer sieben",
+      "room seven"
+     ]
+    },
+    {
+     "art": "empfang",
+     "name": [
+      "Empfang",
+      "Front desk"
+     ],
+     "wo": [
+      "am Empfang",
+      "at the front desk"
+     ],
+     "woher": [
+      "vom Empfang",
+      "the front desk"
+     ]
+    },
+    {
+     "art": "hotelkueche",
+     "name": [
+      "Hotelküche",
+      "Hotel kitchen"
+     ],
+     "wo": [
+      "in der Hotelküche",
+      "in the hotel kitchen"
+     ],
+     "woher": [
+      "aus der Hotelküche",
+      "the hotel kitchen"
+     ]
+    }
+   ],
+   "dinge": [
+    {
+     "was": "glocke",
+     "name": [
+      "die Tischglocke",
+      "the desk bell"
+     ]
+    },
+    {
+     "was": "schluesselbund",
+     "name": [
+      "der Schlüsselbund",
+      "the bunch of keys"
+     ]
+    },
+    {
+     "was": "notizbuch",
+     "name": [
+      "das Gästebuch",
+      "the guest book"
+     ]
+    },
+    {
+     "was": "uhr",
+     "name": [
+      "die Taschenuhr",
+      "the pocket watch"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "museum",
+   "name": [
+    "Das Museum",
+    "The Museum"
+   ],
+   "text": [
+    "Alle Wege führen durch den Bildersaal. Fast alle.",
+    "All ways lead through the picture gallery. Almost all."
+   ],
+   "tueren": 62,
+   "zimmer": [
+    {
+     "art": "sternwarte",
+     "name": [
+      "Sternwarte",
+      "Observatory"
+     ],
+     "wo": [
+      "in der Sternwarte",
+      "in the observatory"
+     ],
+     "woher": [
+      "aus der Sternwarte",
+      "the observatory"
+     ]
+    },
+    {
+     "art": "archiv",
+     "name": [
+      "Archiv",
+      "Archive"
+     ],
+     "wo": [
+      "im Archiv",
+      "in the archive"
+     ],
+     "woher": [
+      "aus dem Archiv",
+      "the archive"
+     ]
+    },
+    {
+     "art": "bildersaal",
+     "name": [
+      "Bildersaal",
+      "Picture gallery"
+     ],
+     "wo": [
+      "im Bildersaal",
+      "in the picture gallery"
+     ],
+     "woher": [
+      "aus dem Bildersaal",
+      "the picture gallery"
+     ]
+    },
+    {
+     "art": "saurier",
+     "name": [
+      "Sauriersaal",
+      "Dinosaur hall"
+     ],
+     "wo": [
+      "im Sauriersaal",
+      "in the dinosaur hall"
+     ],
+     "woher": [
+      "aus dem Sauriersaal",
+      "the dinosaur hall"
+     ]
+    },
+    {
+     "art": "eingang",
+     "name": [
+      "Eingangshalle",
+      "Entrance hall"
+     ],
+     "wo": [
+      "in der Eingangshalle",
+      "in the entrance hall"
+     ],
+     "woher": [
+      "aus der Eingangshalle",
+      "the entrance hall"
+     ]
+    },
+    {
+     "art": "werkstatt",
+     "name": [
+      "Werkstatt",
+      "Workshop"
+     ],
+     "wo": [
+      "in der Werkstatt",
+      "in the workshop"
+     ],
+     "woher": [
+      "aus der Werkstatt",
+      "the workshop"
+     ]
+    }
+   ],
+   "dinge": [
+    {
+     "was": "muenze",
+     "name": [
+      "die Goldmünze",
+      "the gold coin"
+     ]
+    },
+    {
+     "was": "skarabaeus",
+     "name": [
+      "der blaue Skarabäus",
+      "the blue scarab"
+     ]
+    },
+    {
+     "was": "muschel",
+     "name": [
+      "die Riesenmuschel",
+      "the giant shell"
+     ]
+    },
+    {
+     "was": "tonkrug",
+     "name": [
+      "der Tonkrug",
+      "the clay jug"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "theater",
+   "name": [
+    "Das Theater",
+    "The Theatre"
+   ],
+   "text": [
+    "Von der Bühne kommt man überallhin, nur nicht ungesehen.",
+    "You can get anywhere from the stage, just not unseen."
+   ],
+   "tueren": 95,
+   "zimmer": [
+    {
+     "art": "schnuerboden",
+     "name": [
+      "Schnürboden",
+      "Fly loft"
+     ],
+     "wo": [
+      "auf dem Schnürboden",
+      "in the fly loft"
+     ],
+     "woher": [
+      "vom Schnürboden",
+      "the fly loft"
+     ]
+    },
+    {
+     "art": "loge",
+     "name": [
+      "Loge",
+      "Box"
+     ],
+     "wo": [
+      "in der Loge",
+      "in the box"
+     ],
+     "woher": [
+      "aus der Loge",
+      "the box"
+     ]
+    },
+    {
+     "art": "buehne",
+     "name": [
+      "Bühne",
+      "Stage"
+     ],
+     "wo": [
+      "auf der Bühne",
+      "on the stage"
+     ],
+     "woher": [
+      "von der Bühne",
+      "the stage"
+     ]
+    },
+    {
+     "art": "garderobe",
+     "name": [
+      "Garderobe",
+      "Dressing room"
+     ],
+     "wo": [
+      "in der Garderobe",
+      "in the dressing room"
+     ],
+     "woher": [
+      "aus der Garderobe",
+      "the dressing room"
+     ]
+    },
+    {
+     "art": "fundus",
+     "name": [
+      "Fundus",
+      "Prop store"
+     ],
+     "wo": [
+      "im Fundus",
+      "in the prop store"
+     ],
+     "woher": [
+      "aus dem Fundus",
+      "the prop store"
+     ]
+    },
+    {
+     "art": "foyer",
+     "name": [
+      "Foyer",
+      "Foyer"
+     ],
+     "wo": [
+      "im Foyer",
+      "in the foyer"
+     ],
+     "woher": [
+      "aus dem Foyer",
+      "the foyer"
+     ]
+    }
+   ],
+   "dinge": [
+    {
+     "was": "maske",
+     "name": [
+      "die weiße Maske",
+      "the white mask"
+     ]
+    },
+    {
+     "was": "pokal",
+     "name": [
+      "der Blechpokal",
+      "the tin cup"
+     ]
+    },
+    {
+     "was": "peruecke",
+     "name": [
+      "die Perücke",
+      "the wig"
+     ]
+    },
+    {
+     "was": "feder",
+     "name": [
+      "die lange Feder",
+      "the long feather"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "burg",
+   "name": [
+    "Die Burg",
+    "The Castle"
+   ],
+   "text": [
+    "Das Verlies hat keine Tür zur Küche. Darüber beschwert sich niemand.",
+    "The dungeon has no door to the kitchen. Nobody complains."
+   ],
+   "tueren": 123,
+   "zimmer": [
+    {
+     "art": "turmzimmer",
+     "name": [
+      "Turmzimmer",
+      "Tower room"
+     ],
+     "wo": [
+      "im Turmzimmer",
+      "in the tower room"
+     ],
+     "woher": [
+      "aus dem Turmzimmer",
+      "the tower room"
+     ]
+    },
+    {
+     "art": "ruestkammer",
+     "name": [
+      "Rüstkammer",
+      "Armoury"
+     ],
+     "wo": [
+      "in der Rüstkammer",
+      "in the armoury"
+     ],
+     "woher": [
+      "aus der Rüstkammer",
+      "the armoury"
+     ]
+    },
+    {
+     "art": "rittersaal",
+     "name": [
+      "Rittersaal",
+      "Great hall"
+     ],
+     "wo": [
+      "im Rittersaal",
+      "in the great hall"
+     ],
+     "woher": [
+      "aus dem Rittersaal",
+      "the great hall"
+     ]
+    },
+    {
+     "art": "kapelle",
+     "name": [
+      "Kapelle",
+      "Chapel"
+     ],
+     "wo": [
+      "in der Kapelle",
+      "in the chapel"
+     ],
+     "woher": [
+      "aus der Kapelle",
+      "the chapel"
+     ]
+    },
+    {
+     "art": "burgkueche",
+     "name": [
+      "Burgküche",
+      "Castle kitchen"
+     ],
+     "wo": [
+      "in der Burgküche",
+      "in the castle kitchen"
+     ],
+     "woher": [
+      "aus der Burgküche",
+      "the castle kitchen"
+     ]
+    },
+    {
+     "art": "verlies",
+     "name": [
+      "Verlies",
+      "Dungeon"
+     ],
+     "wo": [
+      "im Verlies",
+      "in the dungeon"
+     ],
+     "woher": [
+      "aus dem Verlies",
+      "the dungeon"
+     ]
+    }
+   ],
+   "dinge": [
+    {
+     "was": "siegelring",
+     "name": [
+      "der Siegelring",
+      "the signet ring"
+     ]
+    },
+    {
+     "was": "schachfigur",
+     "name": [
+      "der schwarze Turm",
+      "the black rook"
+     ]
+    },
+    {
+     "was": "schluessel",
+     "name": [
+      "der Burgschlüssel",
+      "the castle key"
+     ]
+    },
+    {
+     "was": "handschuh",
+     "name": [
+      "der Falknerhandschuh",
+      "the falconer's glove"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dampfer",
+   "name": [
+    "Der Dampfer",
+    "The Steamer"
+   ],
+   "text": [
+    "Jede Tür ist offen, und alle haben Seebeine. Viel Glück.",
+    "Every door is open, and everyone has sea legs. Good luck."
+   ],
+   "tueren": 127,
+   "zimmer": [
+    {
+     "art": "bruecke",
+     "name": [
+      "Brücke",
+      "Bridge"
+     ],
+     "wo": [
+      "auf der Brücke",
+      "on the bridge"
+     ],
+     "woher": [
+      "von der Brücke",
+      "the bridge"
+     ]
+    },
+    {
+     "art": "sonnendeck",
+     "name": [
+      "Sonnendeck",
+      "Sun deck"
+     ],
+     "wo": [
+      "auf dem Sonnendeck",
+      "on the sun deck"
+     ],
+     "woher": [
+      "vom Sonnendeck",
+      "the sun deck"
+     ]
+    },
+    {
+     "art": "kajuete",
+     "name": [
+      "Kajüte",
+      "Cabin"
+     ],
+     "wo": [
+      "in der Kajüte",
+      "in the cabin"
+     ],
+     "woher": [
+      "aus der Kajüte",
+      "the cabin"
+     ]
+    },
+    {
+     "art": "bordkueche",
+     "name": [
+      "Kombüse",
+      "Galley"
+     ],
+     "wo": [
+      "in der Kombüse",
+      "in the galley"
+     ],
+     "woher": [
+      "aus der Kombüse",
+      "the galley"
+     ]
+    },
+    {
+     "art": "maschinenraum",
+     "name": [
+      "Maschinenraum",
+      "Engine room"
+     ],
+     "wo": [
+      "im Maschinenraum",
+      "in the engine room"
+     ],
+     "woher": [
+      "aus dem Maschinenraum",
+      "the engine room"
+     ]
+    },
+    {
+     "art": "laderaum",
+     "name": [
+      "Laderaum",
+      "Cargo hold"
+     ],
+     "wo": [
+      "im Laderaum",
+      "in the cargo hold"
+     ],
+     "woher": [
+      "aus dem Laderaum",
+      "the cargo hold"
+     ]
+    }
+   ],
+   "dinge": [
+    {
+     "was": "kartenrolle",
+     "name": [
+      "die Seekarte",
+      "the sea chart"
+     ]
+    },
+    {
+     "was": "perle",
+     "name": [
+      "die schwarze Perle",
+      "the black pearl"
+     ]
+    },
+    {
+     "was": "filmkamera",
+     "name": [
+      "die Filmkamera",
+      "the film camera"
+     ]
+    },
+    {
+     "was": "brille",
+     "name": [
+      "die Kapitänsbrille",
+      "the captain's glasses"
+     ]
+    }
+   ]
+  }
+ ]
+}

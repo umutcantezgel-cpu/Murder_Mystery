@@ -30,6 +30,7 @@ import '../beschattung/uebersicht.dart';
 import '../einsatz/einsatz_seite.dart';
 import '../einsatz/uebersicht.dart';
 import '../party/skript.dart';
+import '../puppenhaus/puppenhaus_seite.dart';
 import '../stil/tokens.dart';
 import '../geschichte/abzeichen.dart';
 import '../geschichte/asservate.dart';
@@ -108,6 +109,7 @@ abstract final class Routes {
 
   /// Beschattungen: Auswahl und ein einzelner Auftrag.
   static const altstadt = '/altstadt';
+  static const puppenhaus = '/puppenhaus';
   static const beschattungen = '/beschattungen';
   static const beschattung = '/beschattung/:id';
   static String beschattungVon(String id) => '/beschattung/$id';
@@ -246,6 +248,14 @@ GoRouter buildRouter(AppState app, {String initialLocation = Routes.start, Abend
       },
     ),
     GoRoute(path: Routes.altstadt, pageBuilder: (c, s) => _fade(c, s, const AltstadtSeite())),
+    GoRoute(
+      path: Routes.puppenhaus,
+      pageBuilder: (c, s) {
+        final code = s.uri.queryParameters['nacht'];
+        final zurueck = s.uri.queryParameters['aus'] == 'geschichte' ? Routes.geschichte : Routes.detektei;
+        return _fade(c, s, _zurueckNach(zurueck, PuppenhausSeite(key: ValueKey(code), code: code, los: s.uri.queryParameters['los'] == '1', zurueck: zurueck)));
+      },
+    ),
     GoRoute(
       path: Routes.beschattungen,
       pageBuilder: (c, s) => _fade(c, s, _zurueckNach(Routes.detektei, const BeschattungenSeite())),

@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../../l10n/sprache.dart';
 import '../../stil/schonung.dart';
 import '../../stil/stil.dart';
 import '../mordakte_game.dart';
@@ -56,7 +57,7 @@ class _ActionButtonState extends State<ActionButton> {
                 width: widget.size,
                 height: widget.size,
                 child: CustomPaint(
-                  painter: _ButtonPainter(enabled: enabled, kind: target?.kind ?? '', accent: accent, progress: game.channelProgress),
+                  painter: _ButtonPainter(enabled: enabled, kind: target == null ? '' : _artVon(target), accent: accent, progress: game.channelProgress),
                   child: Center(
                     child: Padding(
                       padding: const EdgeInsets.only(top: 34),
@@ -120,7 +121,7 @@ class Aktionsleiste extends StatelessWidget {
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        SizedBox.square(dimension: 28, child: CustomPaint(painter: _Bildchen(ziel.kind, f.papier))),
+                        SizedBox.square(dimension: 28, child: CustomPaint(painter: _Bildchen(_artVon(ziel), f.papier))),
                         const SizedBox(width: 12),
                         Flexible(child: Text(ziel.label, maxLines: 1, overflow: TextOverflow.ellipsis, style: s.marke.copyWith(color: f.papier, fontSize: 20))),
                         const SizedBox(width: 14),
@@ -202,6 +203,9 @@ class _ButtonPainter extends CustomPainter {
   @override
   bool shouldRepaint(_ButtonPainter old) => old.enabled != enabled || old.kind != kind || old.accent != accent;
 }
+
+/// Ein Schrank ist ein Möbel wie jedes andere, bis man sich darin verstecken kann.
+String _artVon(ActionTarget z) => z.label == oberflaeche.ziel_verstecken ? 'hide' : z.kind;
 
 /// Das Bildchen einer Handlung, auf dem runden Knopf wie in der Leiste am PC.
 void _zeichne(Canvas canvas, Offset ic, String kind, Color farbe) {
