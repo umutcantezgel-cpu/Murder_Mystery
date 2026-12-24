@@ -39,7 +39,7 @@ Future<void> _ruhe(WidgetTester t, [int n = 14]) async {
 
 List<Map<String, Object?>> _szenen() {
   final datei = _umgebung['DATEI'];
-  if (datei == null) return const [reiheSzene, faedenSzene, stempelSzene, zahlenschlossSzene, scheibeSzene, sterneSzene, magnetSzene];
+  if (datei == null) return const [reiheSzene, faedenSzene, stempelSzene, zahlenschlossSzene, scheibeSzene, sterneSzene, magnetSzene, blickeSzene, randSzene];
   final r = (jsonDecode(File(datei).readAsStringSync()) as Map)['raetsel'];
   return [
     for (final e in (r is Map ? r.values : r as List).cast<Map<String, Object?>>())
@@ -164,6 +164,25 @@ void main() {
           await _ruhe(t, 20);
         }
         await _bild(t, '${id}_4');
+      }
+      if (s['handgriff'] == 'blicke') {
+        final feld = find.byKey(const Key('hochzeitsbild')), rand = s['rand'] == true;
+        if (rand) {
+          final z = await t.startGesture(t.getCenter(feld));
+          await z.moveBy(Offset(0, t.getSize(feld).height * 0.17));
+          await _ruhe(t, 6);
+          await _bild(t, '${id}_2');
+          await z.up();
+        }
+        for (final (n, bild) in rand ? const [(1, '3'), (1, '4')] : const [(1, '2'), (4, '3'), (9, '4'), (1, '5'), (1, '6')]) {
+          for (var k = 0; k < n && find.byKey(const Key('handgriff-tipp')).evaluate().isNotEmpty; k++) {
+            if (!rand && find.byWidgetPredicate((w) => w is Text && (w.data ?? '').startsWith('9 ')).evaluate().isNotEmpty && n == 9) break;
+            await t.tap(find.byKey(const Key('handgriff-tipp')), warnIfMissed: false);
+            await _ruhe(t, 12);
+          }
+          await _ruhe(t, rand ? 66 : 20);
+          await _bild(t, '${id}_$bild');
+        }
       }
       if (s['handgriff'] == 'tischordnung') {
         for (final (n, bild) in const [(4, 2), (12, 3)]) {

@@ -169,6 +169,9 @@ def wert(v):
     return {'ja': True, 'nein': False}[v] if v in ('ja', 'nein') else float(v) if re.fullmatch(r'-?\d*\.\d+', v) else int(v) if re.fullmatch(r'-?\d+', v) else v
 
 
+# Wer in `lib/handgriffe/bild/hochzeitsbild.dart` am Tisch sitzt.
+HOCHZEITSGAESTE = ('vater', 'edda', 'siebenhaar', 'oma', 'renate', 'gisbert', 'schorsch', 'kind', 'tante')
+
 # Was `lib/handgriffe/sterne_spiel.dart` am Himmel kennt.
 STERNBILDER = ('wagen', 'kassiopeia', 'schwan', 'leier', 'kepheus', 'kleiner_wagen')
 
@@ -295,6 +298,19 @@ def handgriff(d, b, felder, kapitel):
             szene.setdefault('funde', []).append({'id': t.id} | {k: wert(v) for k, v in t.werte.items() if k != 'gibt'} | ({'text': zusammen(d, zeilen)} if zeilen else {}))
             if 'gibt' in t.werte:
                 funde[t.id] = liste(t.werte['gibt'])
+            continue
+        if t.typ == 'blick':
+            # `blicke`: `+blick edda`, `# Edda` und darunter, was man dazu denkt. Die Leute stehen in lib/handgriffe/bild/hochzeitsbild.dart.
+            if t.id not in HOCHZEITSGAESTE:
+                raise Fehler(f'Zeile {t.nr}: „{t.id}“ sitzt nicht auf dem Bild (nur {", ".join(HOCHZEITSGAESTE)})')
+            szene.setdefault('blicke', []).append({'id': t.id, 'name': titel(t)} | ({'text': zusammen(d, zeilen)} if zeilen else {}))
+            continue
+        if t.typ in ('tafel', 'ausgerollt'):
+            # `blicke`: `+tafel` mit dem halben Titel und darunter dem Rest, `+ausgerollt` mit dem Gedanken, wenn der Streifen offen liegt
+            if t.typ == 'tafel':
+                szene |= dict(zip(('tafel', 'tafel_rest'), zeilen))
+            else:
+                szene['ausgerollt'] = zusammen(d, zeilen)
             continue
         if t.typ in ('ton', 'gesicht', 'schweigen'):
             szene.setdefault('schritte', []).append(gespraechsschritt(d, t))

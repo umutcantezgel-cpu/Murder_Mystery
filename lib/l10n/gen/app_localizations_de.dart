@@ -10016,6 +10016,52 @@ class LDe extends L {
   String get handgriff_sterne_west => 'W';
 
   @override
+  String get handgriff_blicke_hilfe => 'Folge jedem Blick mit dem Faden.';
+
+  @override
+  String handgriff_blicke_hilfe_faden(String name) {
+    return '$name: Zieh das Knäuel, bis der Faden durch die Pupille geht.';
+  }
+
+  @override
+  String get handgriff_blicke_hilfe_treffen =>
+      'Alle Fäden hängen. Tipp dorthin, wo sie sich treffen.';
+
+  @override
+  String get handgriff_blicke_hilfe_rolle =>
+      'Zieh die Leinwand nach unten auf.';
+
+  @override
+  String get handgriff_blicke_hilfe_anlegen =>
+      'Schieb den Streifen an den rechten Rand des Bildes.';
+
+  @override
+  String get handgriff_blicke_vorbei => 'Der Faden geht an der Pupille vorbei.';
+
+  @override
+  String get handgriff_blicke_daneben =>
+      'Hier kreuzen sich nur zwei oder drei. Such die Stelle, durch die fast alle laufen.';
+
+  @override
+  String handgriff_blicke_tipp_faden(String name) {
+    return 'So schaut $name wirklich.';
+  }
+
+  @override
+  String get handgriff_blicke_tipp_treffen =>
+      'Neben dem Rahmen, fast auf Höhe der Wiese.';
+
+  @override
+  String handgriff_blicke_stand(int n, int alle) {
+    return '$n von $alle';
+  }
+
+  @override
+  String handgriff_blicke_ansage(String name, int grad) {
+    return 'Ein Auge aus der Nähe: $name. Der Faden zeigt auf $grad Grad.';
+  }
+
+  @override
   String get handgriff_magnet_hilfe =>
       'Lass den Magneten hinunter und zieh langsam wieder hoch.';
 

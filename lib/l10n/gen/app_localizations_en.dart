@@ -9978,6 +9978,52 @@ class LEn extends L {
   String get handgriff_sterne_west => 'W';
 
   @override
+  String get handgriff_blicke_hilfe => 'Follow every gaze with the thread.';
+
+  @override
+  String handgriff_blicke_hilfe_faden(String name) {
+    return '$name: Pull the ball of wool until the thread runs through the pupil.';
+  }
+
+  @override
+  String get handgriff_blicke_hilfe_treffen =>
+      'All the threads are up. Tap where they meet.';
+
+  @override
+  String get handgriff_blicke_hilfe_rolle =>
+      'Pull the canvas down to unroll it.';
+
+  @override
+  String get handgriff_blicke_hilfe_anlegen =>
+      'Slide the strip to the right edge of the picture.';
+
+  @override
+  String get handgriff_blicke_vorbei => 'The thread misses the pupil.';
+
+  @override
+  String get handgriff_blicke_daneben =>
+      'Only two or three cross here. Look for the spot that nearly all of them run through.';
+
+  @override
+  String handgriff_blicke_tipp_faden(String name) {
+    return 'This is where $name is really looking.';
+  }
+
+  @override
+  String get handgriff_blicke_tipp_treffen =>
+      'Beside the frame, almost level with the grass.';
+
+  @override
+  String handgriff_blicke_stand(int n, int alle) {
+    return '$n of $alle';
+  }
+
+  @override
+  String handgriff_blicke_ansage(String name, int grad) {
+    return 'An eye up close: $name. The thread points to $grad degrees.';
+  }
+
+  @override
   String get handgriff_magnet_hilfe =>
       'Let the magnet down and pull it up again slowly.';
 

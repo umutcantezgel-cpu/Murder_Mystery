@@ -425,6 +425,26 @@ langsamer, und die Leine wird rot, bevor etwas abfällt.
 | `titel`, `auftrag`, `ende`, `id`, `hilfen` | wie oben |
 | `funde` | `id`, `was` (wie bei der Nahaufnahme), `x` und `tief` in Prozent (96 ist der Grund, weniger hängt im Wasser), `schwer` 1 bis 3, `gross`, `farbe`, `text` und `muss` für alles, was nach oben gehört |
 
+## `blicke`: wohin alle schauen
+
+Ein Gemälde hängt an der Wand: neun Leute an einer Hochzeitstafel, und fast alle lachen. Die Lupe
+zeigt ein Auge aus der Nähe. Man dreht einen roten Faden, bis er durch die Pupille geht, dann bleibt
+er und läuft durch das ganze Bild. Hängen alle Fäden, tippt man dorthin, wo sie sich treffen: neben
+dem Rahmen, wo nichts hängt. Die Lupe vergrößert dabei die Stelle, auf die man zeigt.
+
+Mit `rand: true` ist es die zweite Hälfte der Geschichte: Das Bild hängt ohne Rahmen da, der
+abgeschnittene Streifen liegt aufgerollt davor. Man zieht ihn auf und schiebt ihn an den Rand.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `titel`, `auftrag`, `ende`, `id`, `hilfen` | wie oben |
+| `tafel`, `tafel_rest` | der Titel auf der Messingplatte, bis zum Schnitt und danach |
+| `blicke` | wem man folgt: `id` (`vater`, `edda`, `siebenhaar`, `oma`, `renate`, `gisbert`, `schorsch`, `kind`, `tante`), `name` und `text` (was man dazu denkt) |
+| `rand`, `ausgerollt` | die zweite Aufgabe, und der Gedanke, wenn der Streifen offen liegt |
+
+Im Drehbuch: `+blick edda` mit `# Edda` und dem Gedanken darunter, `+tafel` mit den beiden Hälften
+des Titels, `$ rand: true` und `+ausgerollt`. Gemalt ist das Bild in `lib/handgriffe/bild/hochzeitsbild.dart`.
+
 ## `funk`: am Funkgerät suchen und mitschreiben
 
 Im Rauschen liegen Stimmen und Morsezeichen. Je näher man einem Sender kommt, desto

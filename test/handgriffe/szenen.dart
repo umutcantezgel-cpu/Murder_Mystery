@@ -262,3 +262,33 @@ const magnetSzene = <String, Object?>{
     {'id': 'bund', 'was': 'schluesselbund', 'x': 84, 'tief': 95, 'schwer': 1, 'muss': true, 'text': 'Drei Schlüssel für drei fremde Türen.'},
   ],
 };
+
+const blickeSzene = <String, Object?>{
+  'handgriff': 'blicke',
+  'id': 'wohin_sie_schauen',
+  'titel': 'Wohin sie schauen',
+  'auftrag': 'Neun Leute, neun Blicke. Worüber lachen sie?',
+  'tafel': 'Alle lachen über',
+  'blicke': [
+    {'id': 'vater', 'name': 'Vater Haferkamp', 'text': 'Er hält sich den Bauch.'},
+    {'id': 'edda', 'name': 'Edda', 'text': ''},
+    {'id': 'siebenhaar', 'name': 'Siebenhaar', 'text': ''},
+    {'id': 'oma', 'name': 'Oma Lotte', 'text': ''},
+    {'id': 'renate', 'name': 'Renate', 'text': ''},
+    {'id': 'gisbert', 'name': 'Gisbert', 'text': 'Er schaut nicht mit. Er schaut Renate an.'},
+    {'id': 'schorsch', 'name': 'Schorsch', 'text': ''},
+    {'id': 'kind', 'name': 'Klärchen', 'text': ''},
+    {'id': 'tante', 'name': 'Tante Trude', 'text': ''},
+  ],
+};
+
+const randSzene = <String, Object?>{
+  'handgriff': 'blicke',
+  'id': 'der_rand',
+  'rand': true,
+  'titel': 'Vierzig Zentimeter',
+  'auftrag': 'Seit dreiundvierzig Jahren aufgerollt.',
+  'tafel': 'Alle lachen über',
+  'tafel_rest': 'den Hund hinter Ansgar.',
+  'ausgerollt': 'Eine Girlande, ein Gesicht, eine Karte. Und ganz unten ein Hund.',
+};

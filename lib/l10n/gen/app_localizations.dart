@@ -16457,6 +16457,72 @@ abstract class L {
   /// **'W'**
   String get handgriff_sterne_west;
 
+  /// Handgriff Blicke (den Blicken in einem Bild folgen)
+  ///
+  /// In de, this message translates to:
+  /// **'Folge jedem Blick mit dem Faden.'**
+  String get handgriff_blicke_hilfe;
+
+  /// Handgriff Blicke (den Blicken in einem Bild folgen)
+  ///
+  /// In de, this message translates to:
+  /// **'{name}: Zieh das Knäuel, bis der Faden durch die Pupille geht.'**
+  String handgriff_blicke_hilfe_faden(String name);
+
+  /// Handgriff Blicke (den Blicken in einem Bild folgen)
+  ///
+  /// In de, this message translates to:
+  /// **'Alle Fäden hängen. Tipp dorthin, wo sie sich treffen.'**
+  String get handgriff_blicke_hilfe_treffen;
+
+  /// Handgriff Blicke (den Blicken in einem Bild folgen)
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh die Leinwand nach unten auf.'**
+  String get handgriff_blicke_hilfe_rolle;
+
+  /// Handgriff Blicke (den Blicken in einem Bild folgen)
+  ///
+  /// In de, this message translates to:
+  /// **'Schieb den Streifen an den rechten Rand des Bildes.'**
+  String get handgriff_blicke_hilfe_anlegen;
+
+  /// Handgriff Blicke (den Blicken in einem Bild folgen)
+  ///
+  /// In de, this message translates to:
+  /// **'Der Faden geht an der Pupille vorbei.'**
+  String get handgriff_blicke_vorbei;
+
+  /// Handgriff Blicke (den Blicken in einem Bild folgen)
+  ///
+  /// In de, this message translates to:
+  /// **'Hier kreuzen sich nur zwei oder drei. Such die Stelle, durch die fast alle laufen.'**
+  String get handgriff_blicke_daneben;
+
+  /// Handgriff Blicke (den Blicken in einem Bild folgen)
+  ///
+  /// In de, this message translates to:
+  /// **'So schaut {name} wirklich.'**
+  String handgriff_blicke_tipp_faden(String name);
+
+  /// Handgriff Blicke (den Blicken in einem Bild folgen)
+  ///
+  /// In de, this message translates to:
+  /// **'Neben dem Rahmen, fast auf Höhe der Wiese.'**
+  String get handgriff_blicke_tipp_treffen;
+
+  /// Handgriff Blicke (den Blicken in einem Bild folgen)
+  ///
+  /// In de, this message translates to:
+  /// **'{n} von {alle}'**
+  String handgriff_blicke_stand(int n, int alle);
+
+  /// Handgriff Blicke (den Blicken in einem Bild folgen)
+  ///
+  /// In de, this message translates to:
+  /// **'Ein Auge aus der Nähe: {name}. Der Faden zeigt auf {grad} Grad.'**
+  String handgriff_blicke_ansage(String name, int grad);
+
   /// Handgriff Magnet (im See angeln)
   ///
   /// In de, this message translates to:

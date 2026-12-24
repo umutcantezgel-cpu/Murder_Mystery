@@ -289,6 +289,7 @@ Was man daran versteht.
 - Klopfen: `$ handgriff: "klopfen"`, `+klopft` mit `# WER` und einem Gedanken, `+klopfe` mit `++wort gut=ja`, `# ICH` und dem, was dann geschieht.
 - Sterne: `$ handgriff: "sterne"`, `$ nord: 135` (wo Norden vom Bug aus liegt), der Reihe nach `+bild wagen`, `+pol`, `+richtung sued`, je mit `# Name` und dem Gedanken danach, bei der Richtung `! ` (warum eine andere nicht stimmt).
 - Magnet: `$ handgriff: "magnet"`, je Ding `+fang glas was=einmachglas x=62 tief=92 schwer=2 muss=ja gibt=f_x` und darunter der Gedanke dazu. Fertig, wenn alles mit `muss=ja` oben ist.
+- Blicke: `$ handgriff: "blicke"`, `+tafel` mit den zwei Hälften des Titels, je Mensch `+blick edda` mit `# Edda` und dem Gedanken darunter. Mit `$ rand: true` stattdessen `+ausgerollt`: Dann legt man den abgeschnittenen Streifen an.
 - Schlussfrage von Funk, Wand, Geräuschen und Schritten: `+frage` mit einer Zeile, dann 2 bis 4 Mal `+antwort` (die eine mit `richtig=ja`), bei den falschen `! `, warum nicht.
 
 ## Was wohin gehört
