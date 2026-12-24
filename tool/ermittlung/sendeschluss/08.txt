@@ -821,7 +821,7 @@ poldi: Er hätt gesungen. Falsch, aber laut.
 = He'd have sung. Out of tune, but loud.
 Also singt ihr. Falsch, aber laut. Bruno auch. Du hast seit vielen Jahren keinen Geburtstag mehr gehabt, den jemand bemerkt hat.
 = So all of you sing. Out of tune, but loud. Bruno, too. It is many years since you last had a birthday that anybody noticed.
-+personen vera=24.5/16.5 thea=23.5/16.5 voss=am_monitor hedda=9.5/16.5 enzo=am_lichtpult bruno=19.5/16.5 karl=20.5/16.5 poldi=8.5/12.5 marlies=22.5/17.5
++personen vera=24.5/16.5 thea=23.5/16.5 voss=am_monitor hedda=9.5/17.5 enzo=am_lichtpult bruno=19.5/16.5 karl=20.5/17.5 poldi=8.5/12.5 marlies=22.5/17.5
 
 @gespraech vera wenn=ereignis:e_testbild
 Vera steht im Flur, im Mantel, mit einem kleinen Hut. Sie wartet neben der Tür zum Hof, als hätte sie jemand für diese Stelle markiert.

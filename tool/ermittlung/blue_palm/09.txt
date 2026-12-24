@@ -441,7 +441,7 @@ ruth_band: Weiter geht das Lied nicht. Ab da gehst du.
 = The song doesn’t go any further. From there on it’s you.
 Es klackt. Frank hat die Hand auf dem Mund. „Das bin ich“, sagt er. „Der da zählt. Das bin ja ich.“
 = There is a click. Frank has his hand over his mouth. “That’s me,” he says. “The one counting. That’s me.”
-+personen frank=24.5/13.5 viv=27.5/12.5 gus=22.5/14.5 toby=25.5/14.5 dottie=26.5/10.5 dale=24.5/14.5 sol=22.5/11.5
++personen frank=24.5/13.5 viv=27.5/13.5 gus=22.5/14.5 toby=25.5/14.5 dottie=26.5/10.5 dale=24.5/14.5 sol=22.5/11.5
 
 @gespraech frank wenn=ereignis:e_band,!f_beide
 Er sitzt vor dem Gerät und hat die Hand flach auf den Deckel gelegt, als wäre er warm. Er ist warm.

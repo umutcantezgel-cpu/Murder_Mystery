@@ -543,7 +543,7 @@ ich: Herr Kubin?
 = Mr. Kubin?
 kubin: Nein.
 = No.
-+personen kubin=27.5/9.5
++personen kubin=27.5/10.5
 
 @ziel z_tueren8 wenn=ereignis:muetze8 fertig=m_karte_petersen,m_karte_sommerfeld,m_karte_yilmaz,m_karte_brenner,m_karte_kubin
 # Leih dir von allen im Haus die himmelblaue Karte.

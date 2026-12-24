@@ -905,7 +905,7 @@ anwalt: Mit Vergnügen. Sie sind alle wahr.
 = With pleasure. They are all true.
 ich: Das weiß ich. Ich möchte sie nur zu Ende lesen.
 = I know they are. I would just like to read them to the end.
-+personen aerztin=an_den_leuchtern witwe=am_geschirrschrank neffe=21.5/10.5 anwalt=23.5/10.5 koechin=20.5/12.8 gaertner=27.5/12.8 zofe=19.5/9.6 butler=an_der_anrichte
++personen aerztin=an_den_leuchtern witwe=am_geschirrschrank neffe=21.5/10.5 anwalt=23.5/10.5 koechin=20.5/12.8 gaertner=27.5/12.8 zofe=19.5/10.5 butler=an_der_anrichte
 
 @verhoer v_crane person=anwalt wenn=ereignis:e_sammlung gibt=rm_crane_neun geduld=6
 # Vier halbe Sätze

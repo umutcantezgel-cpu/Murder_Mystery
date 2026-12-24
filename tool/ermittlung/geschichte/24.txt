@@ -735,7 +735,7 @@ behn: Gestern war hier noch ein Kasten!
 = There was a letter box here yesterday!
 Vor ihr sind vier Löcher im Pflaster. Mehr ist nicht übrig.
 = In front of her there are four holes in the paving. That is all that is left.
-+personen behn=an_den_loechern walter=7.5/16.5 ohlsen=kaimitte tjark=an_der_karre hein=an_den_postkarten wiebke=9.5/16.5 zoellner=12.5/17.5 rahimi=13.5/16.5 kapitaenin=kai_reihe_2 milo=an_milos_lager jette=an_jettes_lager nuri=24.5/3.5 kessler=an_den_teekisten
++personen behn=an_den_loechern walter=7.5/16.5 ohlsen=kaimitte tjark=an_der_karre hein=an_den_postkarten wiebke=9.5/16.5 zoellner=12.5/17.5 rahimi=13.5/17.5 kapitaenin=kai_reihe_2 milo=an_milos_lager jette=an_jettes_lager nuri=24.5/3.5 kessler=an_den_teekisten
 @ziel z_behn24 wenn=ereignis:morgen24 fertig=f_unterwegs24,f_spuren24
 # Sprich mit der Postbotin und such das Pflaster ab, bevor alles zugeschneit ist.
 = Talk to the postwoman and search the paving before everything is snowed over.
@@ -1673,7 +1673,7 @@ Er zieht die Jacke fester um sich.
 = He pulls the jacket more tightly round him.
 milo: Im Oktober war es ein Ärmel. Jetzt hab ich die ganze Jacke.
 = In October it was a sleeve. Now I’ve got the whole jacket.
-+personen milo=an_milos_lager jette=22.5/5.5 carla=23.5/4.5 nuri=24.5/3.5 oskar=24.5/6.5 bo=23.5/5.5 kessler=25.5/5.5 walter=an_den_rollen behn=24.5/4.5 rahimi=26.5/3.5
++personen milo=an_milos_lager jette=22.5/5.5 carla=23.5/4.5 nuri=24.5/3.5 oskar=24.5/6.5 bo=23.5/5.5 kessler=25.5/5.5 walter=an_den_rollen behn=24.5/4.5 rahimi=26.5/4.5
 @fakt f_jacke24 ding
 # Die ganze Jacke
 = The whole jacket
@@ -1956,7 +1956,7 @@ Herr Pfennigsdorf hält seinen alten Brief in der Hand. Sechs Jahre lang war er 
 = Mr. Pfennigsdorf is holding his old letter. For six years it was very safe with him. He looks at the parrot.
 zoellner: Es wäre schön, wenn er Papiere hätte. Dann dürfte er einen Namen haben. … Weiter.
 = It would be nice if he had papers. Then he could have a name. … On.
-+personen wiebke=27.5/2.5 rahimi=26.5/3.5 hein=29.5/3.5 ohlsen=29.5/2.5 kapitaenin=30.5/3.5 tjark=28.5/5.5 zoellner=31.5/2.5 behn=an_den_teekisten kessler=25.5/5.5 walter=an_den_rollen carla=23.5/4.5 nuri=24.5/3.5 bo=23.5/5.5 oskar=24.5/6.5 jette=22.5/5.5 milo=an_milos_lager
++personen wiebke=27.5/2.5 rahimi=26.5/4.5 hein=29.5/3.5 ohlsen=29.5/2.5 kapitaenin=30.5/3.5 tjark=28.5/5.5 zoellner=31.5/2.5 behn=an_den_teekisten kessler=25.5/5.5 walter=an_den_rollen carla=23.5/4.5 nuri=24.5/3.5 bo=23.5/5.5 oskar=24.5/6.5 jette=22.5/5.5 milo=an_milos_lager
 @ziel z_antrag24 wenn=ereignis:weiter24 fertig=a24_bericht
 # Fülle den Nachforschungsauftrag für Frau Behn aus.
 = Fill in the tracing request for Ms. Behn.
@@ -2411,7 +2411,7 @@ Und dann kommt sie, ganz langsam, zwischen den Kränen hervor. Erst ein Licht. D
 = And then she comes, very slowly, out from between the cranes. First a light. Then a wall. She is as long as a street, and up above there are lamps burning like in a hotel.
 enzo: Alle zugleich. Nicht nachdenken. Atmen.
 = All together. Don’t think. Breathe.
-+personen kessler=11.5/17.5 enzo=10.5/17.5 jette=9.5/18.5 nuri=kai_reihe_1 carla=7.5/18.5 bo=11.5/18.5 oskar=12.5/18.5 marlies=8.5/17.5 walter=7.5/17.5 milo=kai_reihe_3 hein=14.5/17.5 behn=15.5/17.5 brenner=14.5/18.5 wiebke=16.5/17.5 rahimi=17.5/18.5 zoellner=16.5/18.5
++personen kessler=11.5/17.5 enzo=10.5/17.5 jette=9.5/18.5 nuri=kai_reihe_1 carla=7.5/18.5 bo=11.5/18.5 oskar=12.5/18.5 marlies=8.5/17.5 walter=7.5/17.5 milo=kai_reihe_3 hein=14.5/17.5 behn=15.5/17.5 brenner=14.5/18.5 wiebke=16.5/16.5 rahimi=17.5/18.5 zoellner=16.5/18.5
 @ziel z_blinken24 wenn=ereignis:aufstellen24 fertig=raetsel:r_lichter24
 # Sag der „Esperanza“ mit achtundzwanzig Lampen Bescheid.
 = Tell the “Esperanza” with twenty-eight lamps.
@@ -2662,7 +2662,7 @@ arne: Der hält aber nicht.
 = That won’t hold, though.
 brenner: Dann musst du eben dableiben und ihn festhalten.
 = Then you’ll just have to stay and hold it.
-+personen arne=26.5/23.5 milo=27.5/23.5 brenner=25.5/23.5 hein=30.5/23.5 behn=an_der_maschine tjark=am_steuerrad
++personen arne=26.5/23.5 milo=27.5/22.5 brenner=25.5/23.5 hein=30.5/23.5 behn=an_der_maschine tjark=am_steuerrad
 @ziel z_wort24 wenn=ereignis:arne24 fertig=raetsel:r_karte24
 # Was stand auf der Karte?
 = What was on the card?

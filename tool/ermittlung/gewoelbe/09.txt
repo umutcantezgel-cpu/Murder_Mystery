@@ -881,7 +881,7 @@ Aus dem Turm kommt eine Stimme. „Achtung!“, ruft Adnan. „Ansage! Es wird j
 = A voice comes from the tower. “Attention!” shouts Adnan. “Announcement! It’s about to get light! Please don’t be startled!”
 Und dann wird es hell. Zum ersten Mal seit zwei vor zwölf. Alle sehen furchtbar aus. Es ist wunderbar.
 = And then it gets light. For the first time since two minutes to twelve. Everybody looks dreadful. It is wonderful.
-+personen merle=4.5/17.5 lejla=5.5/17.5 adnan=am_punschkessel azad=an_der_fotowand
++personen merle=4.5/17.5 lejla=5.5/17.5 adnan=13.5/14.5 azad=9.5/12.5
 
 @ereignis moser9 wenn=ereignis:danach9,gw_notwehr gibt=gw_moser_liest zu=an_der_festtafel
 # Fünf nach halb acht

@@ -3807,7 +3807,10 @@
      15.5
     ],
     "petersen": "an_der_saaltuer",
-    "kubin": "im_mittelgang",
+    "kubin": [
+     16.5,
+     12.5
+    ],
     "milo": "am_saalfenster"
    }
   },
@@ -3876,7 +3879,10 @@
    "personen": {
     "mond": null,
     "quitt": "am_hollebett",
-    "pfannstiel": "am_ofen",
+    "pfannstiel": [
+     19.5,
+     3.5
+    ],
     "krall": "an_den_hebeln"
    }
   },

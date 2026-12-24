@@ -4595,7 +4595,10 @@
    "zu": "mitte_der_halle",
    "personen": {
     "prange": "mitte_der_halle",
-    "sandig": "am_schwarzen_brett",
+    "sandig": [
+     18.5,
+     11.5
+    ],
     "yildiz": "am_haustelefon"
    }
   },

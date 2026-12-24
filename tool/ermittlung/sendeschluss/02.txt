@@ -177,7 +177,7 @@ Du hast ihn fünfmal im Fernsehen gehört. In einem Raum mit ihm zu sein ist etw
 = You have heard it five times on television. Being in a room with it is something else. It goes right through your bones and out the other side. Then it is so quiet that you can hear your wristwatch.
 Klack. Licht.
 = Clunk. Light.
-+personen vera=am_geraeuschetisch
++personen vera=6.5/14.5
 @ereignis e_staunen wenn=ereignis:e_dunkel
 # Eine Minute nach Neun
 = One Minute Past Nine

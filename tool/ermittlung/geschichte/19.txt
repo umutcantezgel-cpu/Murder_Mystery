@@ -1638,7 +1638,7 @@ Emil dreht sich um und ruft es über die ganze Straße. Aus dem dritten Stock ko
 = Emil turns round and shouts it across the whole street. From the third floor comes the answer. “Yes! But put some sun cream on!”
 Das Drehkreuz dreht sich, ganz ohne Geräusch. Frau Rademacher schreibt etwas in ihr Buch. Dann streicht sie es wieder durch und schreibt: „Stimmt.“
 = The turnstile turns, without a sound. Mrs. Rademacher writes something in her book. Then she crosses it out again and writes: “Correct.”
-+personen ilse=16.5/1.5 theo=hinter_dem_drehkreuz emil=am_wasserpilz
++personen ilse=16.5/1.5 theo=hinter_dem_drehkreuz emil=14.5/22.5
 
 // ============================================================= Dritter Akt: Drei Uhr
 @ereignis bereit19 wenn=ereignis:frei19,ereignis:emil19 zu=hinter_dem_drehkreuz
@@ -1658,7 +1658,7 @@ stolze: Und wie sage ich dreihundert Leuten, dass sie still sein sollen, ohne da
 = And how do I tell three hundred people to be quiet without anybody hearing it?
 Hinten beim Kiosk hebt ein Mann die Hand. Er hebt sie schon eine ganze Weile.
 = Over by the kiosk a man raises his hand. He has had it up for quite a while.
-+personen marlies=am_mikrofon_bad dorle=30.5/26.5 walter=am_sprungbecken goran=am_hochstuhl stolze=am_rednerpult theo=5.5/20.5
++personen marlies=am_mikrofon_bad dorle=30.5/26.5 walter=24.5/22.5 goran=am_hochstuhl stolze=am_rednerpult theo=5.5/20.5
 
 @ziel z_leise19 wenn=ereignis:bereit19 fertig=m_pumpen19,m_trockner19,m_fritteuse19,m_mikro19
 # Vier Dinge im Bad sind zu laut: die Pumpen, der Haartrockner, die Fritteuse und das Mikrofon. Stell sie ab.
@@ -2193,7 +2193,7 @@ An der Tür dreht er sich noch einmal um.
 = At the door he turns round again.
 milo: Kann sie es mir heute noch sagen?
 = Can she still tell me today?
-+personen milo=an_den_startbloecken jette=an_den_startbloecken
++personen milo=24.5/12.5 jette=an_den_startbloecken
 
 // ============================================================= Der Abend
 @ereignis abend19 wenn=ereignis:frage19 zeit=abend zu=kassenmitte

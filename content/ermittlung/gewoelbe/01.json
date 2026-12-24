@@ -1577,7 +1577,10 @@
    "titel": "Der Schrei",
    "zu": "an_kunibert",
    "personen": {
-    "burgwart": "am_kamin",
+    "burgwart": [
+     3.5,
+     16.5
+    ],
     "merle": "platz_merle",
     "lejla": "platz_lejla",
     "jonas": "platz_jonas",

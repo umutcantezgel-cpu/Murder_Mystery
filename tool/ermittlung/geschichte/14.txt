@@ -1650,7 +1650,7 @@ krall: Die ist für Schlüsse, die gut ausgehen.
 = That’s for endings that turn out well.
 pfannstiel: Ja.
 = Yes.
-+personen pfannstiel=am_hollebett mond=18.5/13.5 sacht=vor_reihe_eins fatma=12.5/11.5 marlies=19.5/15.5 petersen=an_der_saaltuer kubin=im_mittelgang milo=am_saalfenster
++personen pfannstiel=am_hollebett mond=18.5/13.5 sacht=vor_reihe_eins fatma=12.5/11.5 marlies=19.5/15.5 petersen=an_der_saaltuer kubin=16.5/12.5 milo=am_saalfenster
 
 @ziel z_kasten14 wenn=ereignis:seil14 fertig=ereignis:koenig14
 # Frau Sacht möchte einmal in der ersten Reihe sitzen. Setz du dich in den Souffleurkasten.
@@ -1744,7 +1744,7 @@ Es ist nicht der Text. Niemand flüstert ihnen etwas zu. Dann rückt der König 
 = Those aren’t the lines. Nobody whispers anything to them. Then the king moves over a little on Mother Holle’s bed.
 pfannstiel: Dann setz dich zu mir. Der Thron ist breiter, als er aussieht.
 = Then come and sit with me. The throne is wider than it looks.
-+personen mond=- quitt=am_hollebett pfannstiel=am_ofen krall=an_den_hebeln
++personen mond=- quitt=am_hollebett pfannstiel=19.5/3.5 krall=an_den_hebeln
 
 @ereignis krall_schneit14 wenn=ereignis:maskeab14,g_zb_krall_vorher
 # Nummer vier

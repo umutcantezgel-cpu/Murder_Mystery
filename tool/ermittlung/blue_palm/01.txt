@@ -949,7 +949,7 @@ Marcy hat Viv mitten im Lied danach gefragt. Viv hat nicht geantwortet, sie wurd
 = Just after ten
 Viv macht Pause und bestellt Pommes. Lucky klopft dir im Vorbeigehen auf die Schulter, zieht die Jacke über den Kopf und läuft hinaus in den Regen. Frank ist auch nicht mehr da.
 = Viv takes a break and orders fries. Lucky claps you on the shoulder as he passes, pulls his jacket over his head and runs out into the rain. Frank has gone as well.
-+personen lucky=18.5/18.5 frank=beim_wagen viv=am_lounge_tisch marcy=- dale=- dottie=-
++personen lucky=17.5/18.5 frank=beim_wagen viv=am_lounge_tisch marcy=- dale=- dottie=-
 
 // ---------------------------------------------------------------- Der Umschlag
 
