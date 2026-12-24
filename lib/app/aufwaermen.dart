@@ -16,6 +16,7 @@ import '../kabinett/werkstatt.dart';
 import '../karten/widgets/spielkarte.dart';
 import '../stil/stil.dart';
 import '../ui/abseits.dart';
+import '../ui/gezeichnet.dart';
 
 /// Zeichnet im Browser vor, was andere Seiten gleich brauchen.
 ///
@@ -31,7 +32,7 @@ class Aufwaermen extends StatefulWidget {
   static bool an = kIsWeb && const bool.fromEnvironment('dart.tool.dart2wasm');
 
   /// So lange muss alles ruhen, und so lange ist zwischen zwei Proben Pause.
-  static const ruhe = Duration(milliseconds: 1500), pause = Duration(milliseconds: 90);
+  static const ruhe = Duration(milliseconds: 1500), pause = Duration(milliseconds: 40);
 
   /// Fundstücke, die zusammen fast alles enthalten, was Zeitung, Schubladen und Suchbilder brauchen
   /// (ausgezählt am 24.12.2026 über 23 Seiten).
@@ -139,13 +140,12 @@ class _AufwaermenState extends State<Aufwaermen> {
       if (!mounted) return bild.dispose();
       final bisher = _zuletzt;
       _probe.value = bild;
-      // Erst im Bild danach ist die Probe wirklich gezeichnet.
-      await SchedulerBinding.instance.endOfFrame;
-      await Future<void>.delayed(Aufwaermen.pause);
+      await wirklichGezeichnet();
       if (!mounted) return bild.dispose();
       _probe.value = null;
       await SchedulerBinding.instance.endOfFrame;
       bild.dispose();
+      await Future<void>.delayed(Aufwaermen.pause);
       if (_zuletzt == bisher) _zuletzt = _uhr.elapsed - Aufwaermen.ruhe;
     }
     _fertig = true;
@@ -153,7 +153,7 @@ class _AufwaermenState extends State<Aufwaermen> {
   }
 
   @override
-  Widget build(BuildContext context) => !Aufwaermen.an || _fertig
+  Widget build(BuildContext context) => !Aufwaermen.an
       ? widget.child
       : Stack(
           fit: StackFit.expand,
