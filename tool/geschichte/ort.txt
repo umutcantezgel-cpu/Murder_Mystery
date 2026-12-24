@@ -6516,3 +6516,235 @@ Das Freibad Lerchenfeld
 = Larkfield Lido
 Freibad Lerchenfeld, an einem heißen Samstag im Juli.
 = Larkfield Lido, on a hot Saturday in July.
+
+@ort museum_herbst
+Herr Zumbusch
+= Mr. Zumbusch
+Konstantin Zumbusch
+= Konstantin Zumbusch
+Auktionator, übt das Fragen
+= Auctioneer, practising how to ask
+Zählt alles bis drei. Fragt neuerdings vorher.
+= Counts everything to three. Has lately begun to ask first.
+Herr Kamp
+= Mr. Kamp
+Trägt die Bilder
+= Carries the pictures
+Trägt alles. Sagt nichts. Man merkt es erst, wenn man danach gefragt wird.
+= Carries everything. Says nothing. You only notice when somebody asks you about it.
+Frau Oswald
+= Mrs. Oswald
+Renate Oswald
+= Renate Oswald
+Die Braut auf dem Bild
+= The bride in the picture
+Lacht auf dem Bild am lautesten. Sonst eher leise.
+= Laughs loudest in the picture. Rather quietly otherwise.
+Herr Oswald
+= Mr. Oswald
+Gisbert Oswald
+= Gisbert Oswald
+Der Bräutigam auf dem Bild
+= The groom in the picture
+Hat auf dem Standesamt „Vielleicht“ gesagt. Es war als Ja gemeint.
+= Said “perhaps” at the registry office. It was meant as a yes.
+Tante Edda
+= Aunt Edda
+Edda Haferkamp
+= Edda Haferkamp
+Hat auf der Hochzeit gesungen
+= Sang at the wedding
+Hat einmal im Leben vor Leuten gesungen. Danach nur noch vor Kartoffeln.
+= Has sung in front of people once in a lifetime. Since then only in front of potatoes.
+Professor Siebenhaar
+= Professor Siebenhaar
+Prof. Dr. Lothar Siebenhaar
+= Prof. Lothar Siebenhaar
+Dreihundertzwölf Seiten über drei Wörter
+= Three hundred and twelve pages about three words
+Hat ein Buch über das Bild geschrieben. Das Bild hat es nicht gelesen.
+= Has written a book about the picture. The picture has not read it.
+Cosima Rehbein
+= Cosima Rehbein
+Malerin. Seit langem nur noch Äpfel
+= Painter. Nothing but apples for a long time now
+Malt seit dreiundvierzig Jahren Äpfel. „Äpfel gehen nicht weg.“
+= Has been painting apples for forty-three years. “Apples don’t leave.”
+Frau Direktorin Blank
+= Director Blank
+Dr. Henriette Blank
+= Dr. Henriette Blank
+Unterschreibt alles
+= Signs everything
+Unterschreibt alles, wenn der Stift schon offen ist.
+= Signs everything, as long as the pen is already open.
+Frau Zobel
+= Ms. Zobel
+Vivien Zobel
+= Vivien Zobel
+Kauft Bilder für eine Versicherung
+= Buys pictures for an insurance company
+Sucht etwas Heiteres für die Schadensabteilung.
+= Is looking for something cheerful for the claims department.
+Zeichnet den Rand mit
+= Draws the edge as well
+Der Nachtwächter, heute am Tag
+= The night watchman, by day for once
+das Samtkissen mit dem Stopfpilz
+= the velvet cushion with the darning mushroom
+Hier steht alles, von dem niemand mehr weiß, wozu es gut war. Der Stopfpilz liegt wieder auf seinem Kissen und sieht zufrieden aus.
+= This is where they keep everything nobody remembers the use of. The darning mushroom is back on its cushion and looks content.
+neun Eimer
+= nine buckets
+Schachbrettfliesen, eine Kasse und neun Eimer. Jeder Eimer hat einen anderen Ton. Zusammen klingen sie wie ein sehr langsames Lied.
+= Chequered tiles, a till and nine buckets. Every bucket has its own note. Together they sound like a very slow song.
+Es riecht nach Leim und Bienenwachs. Hier wird repariert, was in den Sälen steht, und manchmal auch, wer davorstand.
+= It smells of glue and beeswax. They mend what stands in the rooms here, and now and then whoever stood in front of it.
+alter Ahorn
+= old maple
+Nasses Laub in allen Farben, zwei Laternen und eine Rampe. Der Lieferwagen des Museums hat immer noch keine Räder, aber jetzt wohnt ein Igel darunter.
+= Wet leaves in every colour, two lanterns and a ramp. The museum’s van still has no wheels, but now a hedgehog lives underneath it.
+Saal vier, Das große Lachen
+= Room Four, The Great Laugh
+Das Hochzeitsbild
+= The wedding picture
+Pult mit dem Hammer
+= Lectern with the hammer
+Klappstühle
+= Folding chairs
+Elf Jahre war dieser Saal geschlossen, weil es hineinregnet. Heute ist er offen, weil es hineinregnet. An der Stirnwand lachen neun Leute.
+= This room was closed for eleven years because the rain comes in. Today it is open because the rain comes in. On the end wall nine people are laughing.
+Direktion
+= Director’s office
+Unterschriftenmappe
+= Signature folder
+Eingangsbuch
+= Register
+elf offene Füller
+= eleven open fountain pens
+Ein Schreibtisch, auf dem nichts liegen bleibt. Hier wird unterschrieben, und zwar schnell.
+= A desk on which nothing is left lying. Things get signed here, and quickly too.
+Packraum
+= Packing room
+Regal mit Bildern
+= Rack of pictures
+Decken und Gurte
+= Blankets and straps
+Tür zum Hof
+= Door to the yard
+Hier warten die Dinge, bis sie hereingetragen werden. Es liegen Decken da, Gurte und ein Paar weiße Handschuhe.
+= Things wait here until they are carried in. There are blankets, straps and a pair of white gloves.
+Bogen zu Saal vier
+= Archway to Room Four
+Tür zur Direktion
+= Door to the director’s office
+Tür zum Packraum
+= Door to the packing room
+Tor vom Packraum zum Hof
+= Gate from the packing room to the yard
+Eimer mit Regenwasser
+= Bucket of rainwater
+Gerahmte Äpfel an der Wand
+= Framed apples on the wall
+Samtkissen mit dem Stopfpilz
+= Velvet cushion with the darning mushroom
+Das große Hochzeitsbild
+= The big wedding picture
+Rote Kordel
+= Red cord
+Lesepult mit dem kleinen Hammer
+= Lectern with the small hammer
+Stehleiter unter dem Loch
+= Stepladder under the hole
+Eimer unter dem Loch
+= Bucket under the hole
+Eimer Nummer zwei
+= Bucket number two
+Tisch mit Schnittchen
+= Table with sandwiches
+Schreibtisch mit der Unterschriftenmappe
+= Desk with the signature folder
+Stuhl der Direktorin
+= The director’s chair
+Sekretär mit dem Eingangsbuch
+= Bureau with the register
+Schreibtischlampe
+= Desk lamp
+Sessel für Bittsteller
+= Armchair for petitioners
+Regal mit Bildern, zweite Reihe
+= Rack of pictures, second row
+Tisch mit Decken und Gurten
+= Table with blankets and straps
+Kiste mit Packstroh, halb leer
+= Crate of packing straw, half empty
+Alter Ahorn
+= Old maple
+Ahorn
+= Maple
+Haselstrauch
+= Hazel bush
+Lieferwagen der Spedition
+= The removal firm’s van
+Bank unter dem Ahorn
+= Bench under the maple
+Laubhaufen mit einem Bewohner
+= Pile of leaves with a resident
+zwischen den Eimern
+= among the buckets
+bei den gerahmten Äpfeln
+= by the framed apples
+am Samtkissen mit dem Stopfpilz
+= by the velvet cushion with the darning mushroom
+vor dem Hochzeitsbild
+= in front of the wedding picture
+links neben dem Bild
+= to the left of the picture
+rechts neben dem Bild
+= to the right of the picture
+hinter dem Pult mit dem Hammer
+= behind the lectern with the hammer
+neben dem Pult
+= next to the lectern
+unter dem Loch im Dach
+= under the hole in the roof
+in der ersten Reihe, links
+= in the front row, on the left
+in der ersten Reihe, am Gang
+= in the front row, by the aisle
+in der ersten Reihe, rechts
+= in the front row, on the right
+in der zweiten Reihe, links
+= in the second row, on the left
+in der zweiten Reihe, rechts
+= in the second row, on the right
+ganz hinten im Saal
+= right at the back of the room
+bei den Schnittchen
+= by the sandwiches
+im Gang zwischen den Stühlen
+= in the aisle between the chairs
+am Schreibtisch der Direktorin
+= at the director’s desk
+am Eingangsbuch
+= at the register
+am Sessel für Bittsteller
+= at the armchair for petitioners
+mitten im Packraum
+= in the middle of the packing room
+am Tisch mit den Decken
+= at the table with the blankets
+am Regal mit den Bildern
+= at the rack of pictures
+am Hocker im Packraum
+= at the stool in the packing room
+unter dem alten Ahorn
+= under the old maple
+am Wagen der Spedition
+= by the removal firm’s van
+vor dem Tor zum Packraum
+= in front of the gate to the packing room
+mitten im Laub
+= in the middle of the leaves
+an den Kartenröhren
+= by the map tubes

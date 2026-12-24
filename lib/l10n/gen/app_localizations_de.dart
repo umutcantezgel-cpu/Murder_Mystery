@@ -10266,6 +10266,10 @@ class LDe extends L {
       'Er macht sich klein und geht einen Schritt zurück.';
 
   @override
+  String get handgriff_stille_schreck_bank =>
+      'Er macht sich klein und rückt wieder ein Stück weg.';
+
+  @override
   String get handgriff_beet_hilfe =>
       'Zieh jede Pflanze an eine Stelle. Oder tippe erst die Pflanze an, dann die Stelle.';
 

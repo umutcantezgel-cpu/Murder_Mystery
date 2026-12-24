@@ -142,6 +142,7 @@ Knopf, der dazu einlädt, erschreckt ihn: ein Schritt zurück, und die Weile beg
 | `momente` | 3 bis 7 Versuchungen: `text` sagt, was geschieht, `knopf`, was man jetzt gern täte |
 | `weile` | Sekunden je Moment, sonst 5.5 |
 | `schreck` | Satz, wenn er zurückgeht |
+| `bild` | `bank`: statt des Falken ein Mann auf einer Bank unter dem Ahorn, nachts vor einem erleuchteten Fenster, hinter dem versteigert wird. Er rückt mit jeder Weile näher, am Ende dreht er sich um und redet. Beim dritten Moment kommt ein Igel aus dem Laub, beim fünften steht eine Papprolle zwischen den beiden; die Texte sollten dazu passen |
 
 Im Drehbuch: `+moment wespe klang=szene_wespe` (der Klang ist freiwillig), `# Wegwedeln`, darunter, was geschieht.
 

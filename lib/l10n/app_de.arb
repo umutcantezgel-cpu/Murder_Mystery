@@ -9019,6 +9019,8 @@
   "@handgriff_stille_hilfe": {"description": "Handgriff Stillhalten"},
   "handgriff_stille_schreck": "Er macht sich klein und geht einen Schritt zurück.",
   "@handgriff_stille_schreck": {"description": "Handgriff Stillhalten"},
+  "handgriff_stille_schreck_bank": "Er macht sich klein und rückt wieder ein Stück weg.",
+  "@handgriff_stille_schreck_bank": {"description": "Handgriff Stillhalten auf der Bank"},
   "handgriff_beet_hilfe": "Zieh jede Pflanze an eine Stelle. Oder tippe erst die Pflanze an, dann die Stelle.",
   "@handgriff_beet_hilfe": {"description": "Beet bepflanzen (Handgriff Tischordnung mit bild beet)"},
   "handgriff_beet_platz": "{name}, Stelle {nummer}",

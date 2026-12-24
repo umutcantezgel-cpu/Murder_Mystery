@@ -3038,6 +3038,8 @@
   "@handgriff_stille_hilfe": {"description": "Handgriff Stillhalten"},
   "handgriff_stille_schreck": "He makes himself small and takes a step back.",
   "@handgriff_stille_schreck": {"description": "Handgriff Stillhalten"},
+  "handgriff_stille_schreck_bank": "He makes himself small and moves away again.",
+  "@handgriff_stille_schreck_bank": {"description": "Handgriff Stillhalten auf der Bank"},
   "handgriff_beet_hilfe": "Drag each plant to a spot. Or tap the plant first, then the spot.",
   "@handgriff_beet_hilfe": {"description": "Beet bepflanzen (Handgriff Tischordnung mit bild beet)"},
   "handgriff_beet_platz": "{name}, spot {nummer}",

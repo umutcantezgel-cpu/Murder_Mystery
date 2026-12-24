@@ -97,7 +97,7 @@ NEUE = [
            {'haut': '#e9bf9c', 'haar': '#e6e2d8', 'kopf': 'kopftuch', 'statur': 'small', 'schnitt': 'dress'}, '#8FAE3C', 'Apfelgrün',
            'Malt seit dreiundvierzig Jahren Äpfel. „Äpfel gehen nicht weg.“')
     | kleidung('Farbbeklecktes Kleid, grüner Mantel', 'Pinsel hinter dem Ohr'),
-    person('quast', 'Frau Direktorin Quast', 'Dr. Henriette Quast', 57, 'w', 'Unterschreibt alles', 'an_der_mappe',
+    person('blank', 'Frau Direktorin Blank', 'Dr. Henriette Blank', 57, 'w', 'Unterschreibt alles', 'an_der_mappe',
            {'haut': '#f1cdb2', 'haar': '#2d2826', 'kopf': 'none', 'statur': 'slim', 'schnitt': 'suit'}, '#2F3E63', 'Tintenblau',
            'Unterschreibt alles, wenn der Stift schon offen ist.')
     | kleidung('Tintenblauer Hosenanzug', 'Füllfederhalter'),

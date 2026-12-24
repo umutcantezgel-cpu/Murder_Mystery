@@ -86,6 +86,17 @@ void main() {
       ));
       await _ruhe(t);
       await _bild(t, '${id}_1');
+      if (s['handgriff'] == 'stille') {
+        // Eine halbe Weile je Bild, bis er ganz nah ist, und zwei vom Ende.
+        final n = (s['momente']! as List).length, weile = ((s['weile'] as num?) ?? 5.5) * 25;
+        for (var i = 0; i < n; i++) {
+          await _ruhe(t, (weile * (i == 0 ? 0.4 : 1)).round());
+          await _bild(t, '${id}_${i + 2}');
+        }
+        await _ruhe(t, 100);
+        await _bild(t, '${id}_${n + 2}');
+        return;
+      }
       if (s['handgriff'] == 'befragen') {
         // Den Knopf halten: das Schweigen auf halbem Weg.
         if (find.byKey(const Key('befragen-halten')).evaluate().isNotEmpty) {

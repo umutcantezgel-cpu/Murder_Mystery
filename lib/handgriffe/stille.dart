@@ -8,6 +8,7 @@ import '../klang/klang.dart';
 import '../l10n/gen/app_localizations.dart';
 import '../ui/haptics.dart';
 import 'aufgabe.dart';
+import 'bild/ahornbank.dart';
 import 'bild/zehner.dart';
 import 'handgriff.dart';
 import 'rahmen.dart';
@@ -15,6 +16,7 @@ import 'rahmen.dart';
 /// Ganz still halten. Oben auf dem Zehner sitzt ein junger Falke und überlegt.
 /// Mit jeder ruhigen Weile geht er einen Schritt nach vorn, dann springt er. Wer
 /// unterwegs irgendetwas drückt, erschreckt ihn, und er geht einen Schritt zurück.
+/// Mit `bild: bank` sitzt statt des Falken ein Mann auf einer Bank, der lange nichts gesagt hat.
 class Stille extends StatefulWidget {
   const Stille({super.key, required this.szene, required this.onFertig, required this.onZurueck});
 
@@ -37,6 +39,7 @@ class _StilleState extends AufgabeZustand<Stille> {
   VoidCallback? _danach;
 
   late final double _weile = szene.zahl('weile', 5.5);
+  late final bool _bank = szene.text('bild') == 'bank';
   static const _flugzeit = 5.2;
 
   @override
@@ -127,6 +130,8 @@ class _StilleState extends AufgabeZustand<Stille> {
     return true;
   }
 
+  double get _geduckt => _schreck < 1.6 ? math.min(1, _schreck * 6) * (1 - math.max(0, _schreck - 1) / 0.6).clamp(0.0, 1.0) : 0;
+
   @override
   Widget build(BuildContext context) {
     final l = L.of(context), m = richtig ? null : _momente[_schritt];
@@ -140,19 +145,57 @@ class _StilleState extends AufgabeZustand<Stille> {
       werkzeuge: [
         if (knopf.isNotEmpty && _ruhe > 0.8) HandgriffWerkzeug(knopf, Icons.touch_app_outlined, gewaehlt: false, onTap: _stoere),
       ],
-      meldung: meldung ?? (ende ? null : _schreck < 2.4 ? szene.text('schreck', l.handgriff_stille_schreck) : m?.text('text')),
+      meldung: meldung ?? (ende ? null : _schreck < 2.4 ? szene.text('schreck', _bank ? l.handgriff_stille_schreck_bank : l.handgriff_stille_schreck) : m?.text('text')),
       szene: Listener(
         behavior: HitTestBehavior.opaque,
         onPointerDown: (_) => _stoere(),
         child: RepaintBoundary(
           child: CustomPaint(
             size: Size.infinite,
-            painter: _StilleMaler(wo: _wo, uhr: ruhig ? 0 : _uhr, duckt: _schreck < 1.6 ? math.min(1, _schreck * 6) * (1 - math.max(0, _schreck - 1) / 0.6).clamp(0.0, 1.0) : 0, flug: _flug, sorge: ruhig ? 0 : _ruhe / _weile),
+            painter: _bank
+                ? _BankMaler(schritt: _schritt, wo: _wo, uhr: ruhig ? 0 : _uhr, duckt: _geduckt, rede: _flug, sorge: ruhig ? 0 : _ruhe / _weile)
+                : _StilleMaler(wo: _wo, uhr: ruhig ? 0 : _uhr, duckt: _geduckt, flug: _flug, sorge: ruhig ? 0 : _ruhe / _weile),
           ),
         ),
       ),
     );
   }
+}
+
+/// Eine Bank im Hof, von hinten. Er rückt mit jeder ruhigen Weile ein Stück näher, zuletzt sieht er her und redet.
+class _BankMaler extends CustomPainter {
+  _BankMaler({required this.schritt, required this.wo, required this.uhr, required this.duckt, required this.rede, required this.sorge});
+
+  final int schritt;
+  final double wo, uhr, duckt, rede, sorge;
+
+  @override
+  void paint(Canvas c, Size s) {
+    // Hochkant rückt das Bild näher an die Bank, dafür gibt es mehr Himmel und mehr Laub.
+    final hoch = s.height > s.width, k = hoch ? s.width / 66 : math.max(s.width / 112, s.height / 100);
+    c
+      ..save()
+      ..clipRect(Offset.zero & s)
+      ..translate(s.width / 2, s.height * (hoch ? 0.51 : 0.5))
+      ..scale(k)
+      ..translate(-Ahornbank.mitte.dx, -(hoch ? 56.0 : Ahornbank.mitte.dy))
+      ..drawPicture(Ahornbank.hinten);
+    // Der Arm mit dem Hammer wird langsam müde.
+    Ahornbank.hammer(c, 0.75 + 0.25 * math.sin(uhr * 0.8) - 0.2 * wo);
+    // Kurz bevor er näher rückt, holt er Luft.
+    final mut = ((sorge - 0.7) / 0.3).clamp(0.0, 1.0);
+    final dreht = rede > 0 ? Curves.easeInOut.transform(math.min(1, rede * 3)) : (duckt > 0 ? 0.0 : 0.22 * wo + 0.18 * mut * wo);
+    Ahornbank.traeger(c, wo: wo, dreht: dreht, duckt: duckt, atmet: math.sin(uhr * 1.3) + mut * 2.4, redet: rede > 0.36 && rede < 0.92 ? (0.5 + 0.5 * math.sin(rede * 70)) : 0);
+    Ahornbank.roehre(c, schritt >= 5 || rede > 0 ? 1 : (schritt == 4 ? (sorge * 2.5).clamp(0.0, 1.0) : 0));
+    Ahornbank.du(c, atmet: math.sin(uhr * 1.1 + 1));
+    c.drawPicture(Ahornbank.vorn);
+    if (schritt == 2 && duckt == 0) Ahornbank.igel(c, sorge);
+    Ahornbank.laubfall(c, uhr, wirbel: rede > 0 ? math.sin(rede * math.pi) : 0);
+    c.restore();
+  }
+
+  @override
+  bool shouldRepaint(_BankMaler alt) => alt.wo != wo || alt.uhr != uhr || alt.duckt != duckt || alt.rede != rede || alt.sorge != sorge || alt.schritt != schritt;
 }
 
 class _StilleMaler extends CustomPainter {

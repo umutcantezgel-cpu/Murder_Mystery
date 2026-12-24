@@ -222,9 +222,9 @@
    }
   },
   {
-   "id": "quast",
-   "name": "Frau Direktorin Quast",
-   "vollerName": "Dr. Henriette Quast",
+   "id": "blank",
+   "name": "Frau Direktorin Blank",
+   "vollerName": "Dr. Henriette Blank",
    "age": 57,
    "geschlecht": "w",
    "roleTitle": "Unterschreibt alles",

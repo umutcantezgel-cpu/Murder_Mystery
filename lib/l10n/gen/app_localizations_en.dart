@@ -10226,6 +10226,10 @@ class LEn extends L {
       'He makes himself small and takes a step back.';
 
   @override
+  String get handgriff_stille_schreck_bank =>
+      'He makes himself small and moves away again.';
+
+  @override
   String get handgriff_beet_hilfe =>
       'Drag each plant to a spot. Or tap the plant first, then the spot.';
 

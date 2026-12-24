@@ -13,6 +13,10 @@ extension Museum on DingPainter {
         _ => (12, 0.3),
       };
 
+  /// Das Hochzeitsbild reicht nach rechts über die nächste Kachel. Ohne diesen
+  /// Zuschlag malte sich deren Wand über den Rahmen.
+  static double tiefe(String? gestalt) => gestalt == 'mus_hochzeitsbild' ? 0.75 : 0;
+
   bool museum(IsoPen pen, PropDef p, Rng rng) {
     switch (p.gestalt) {
       case 'mus_hochzeitsbild':

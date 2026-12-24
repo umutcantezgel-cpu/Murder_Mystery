@@ -376,7 +376,7 @@ class StaticScene {
         kind: StaticKind.prop,
         x: p.x,
         y: p.y,
-        depth: p.x + p.y + 1.0,
+        depth: p.x + p.y + 1.0 + Museum.tiefe(p.gestalt),
         bounds: Iso.tileBounds(p.x, p.y, hgt + extra + (eigen?.$2 ?? 0), eigen != null ? eigen.$1 : p.gestalt == 'palme' ? 34 : (p.type == 'car' || p.type == 'tree' ? 22 : 8)),
         height: hgt,
         tall: spec.tall,

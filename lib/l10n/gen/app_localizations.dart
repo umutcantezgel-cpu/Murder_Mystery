@@ -16793,6 +16793,12 @@ abstract class L {
   /// **'Er macht sich klein und geht einen Schritt zurück.'**
   String get handgriff_stille_schreck;
 
+  /// Handgriff Stillhalten auf der Bank
+  ///
+  /// In de, this message translates to:
+  /// **'Er macht sich klein und rückt wieder ein Stück weg.'**
+  String get handgriff_stille_schreck_bank;
+
   /// Beet bepflanzen (Handgriff Tischordnung mit bild beet)
   ///
   /// In de, this message translates to:
