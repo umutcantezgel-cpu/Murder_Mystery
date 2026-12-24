@@ -1,0 +1,107 @@
+folge 3 | Donnerstag, 30. Oktober 1958 | Thursday, 30 October 1958
+titel Die Maus im Tresor | The Mouse in the Strongroom
+unter Eine Bank, eine quietschende Tür und ein sehr kleiner Direktor. | A bank, a squeaking door and a very small director.
+tisch dame herr ballon schluessel knoechel korken kuebel telefon
+rolle nebel wessely | Kommissar Nebel | Inspector Nebel
+rolle fips horn | Fräulein Fips | Miss Fips
+rolle ansage lamprecht | Ansage | Announcer
+rolle knauser pichler 4 | Direktor Knauser | Director Knauser
+rolle zierl kovacs 2 | Fräulein Zierl | Miss Zierl
+rolle wendelin pichler -4 | Nachtwächter Wendelin | Wendelin, the night watchman
+
+> vor
+poldi: Heute lernen Sie den Ballon. Nasse Finger, dann reiben. Das ist jede Tür, die keiner geölt hat. Und jede Maus. | Tonight you meet the balloon. Wet fingers, then rub. That is every door nobody ever oiled. And every mouse.
+pichler: Ich spiele heute einen Direktor und einen Nachtwächter. In einer Szene! Wenn ich mich verwechsle, husten Sie. | I am playing a director and a night watchman tonight. In the same scene! If I mix myself up, cough.
+kovacs: Ich spiele ein Fräulein von zwanzig Jahren. Wenn ich mich verwechsle, schweigen Sie. | I am playing a girl of twenty. If I mix myself up, keep quiet.
+leni: Der Damenschuh ist übrigens meiner. Den will ich nachher wiederhaben, ich muss damit nach Hause. | The lady's shoe is mine, by the way. I want it back afterwards, I have to get home in it.
+brandl: Diesmal sitze ich auf der letzten Seite! Buchstäblich! | This time I am sitting on the last page! Literally!
+lamprecht: Zehn Sekunden. Frau Brandl, bitte stehen Sie auf. | Ten seconds. Miss Brandl, please stand up.
+
+> sendung
+musik nebelauf
+ansage: Sie hören: Kommissar Nebel. Heute: Die Maus im Tresor. | You are listening to Inspector Nebel. Tonight: The Mouse in the Strongroom.
+ansage: Das Bankhaus Knauser und Söhne. Söhne gibt es keine. Es ist kurz vor Geschäftsschluss. | The banking house of Knauser and Sons. There are no sons. It is shortly before closing time.
+! dame 5 | Direktor Knauser tritt auf. Fünf Schritte. Er misst einen Meter dreiundfünfzig und trägt dagegen Absätze. | Enter Director Knauser. Five steps. He is five feet tall and wears heels against it.
+knauser: Fräulein Zierl! Sie gehen ja schon wieder in Filzpantoffeln! | Miss Zierl! You are wearing felt slippers again!
+zierl: Meine Füße, Herr Direktor. Und man hört mich nicht kommen. Die Kundschaft schätzt das. | My feet, sir. And nobody hears me coming. The customers appreciate it.
+knauser: Der Tresor ist abgeschlossen? | Is the strongroom locked?
+! ballon | Die Tresortür. Sie ist seit 1911 nicht geölt worden. | The strongroom door. It has not been oiled since 1911.
+zierl: Jetzt ist er abgeschlossen. | It is locked now.
+! schluessel 2 | Nachtwächter Wendelin kommt. Man hört ihn an den Schlüsseln, zweimal. | Wendelin the night watchman arrives. You know him by his keys, twice.
+wendelin: Guten Abend. Zweiundvierzig Schlüssel. Ich lege sie nie ab. Auch nicht im Bett. | Good evening. Forty-two keys. I never take them off. Not even in bed.
+knauser: Und Ihre Frau? | And your wife?
+wendelin: Die hört wenigstens, wo ich bin. | At least she can hear where I am.
+klang lachen
+musik nebelbruecke
+ansage: Mitternacht. Der Mond scheint durch das Gitter. Es ist vollkommen still. | Midnight. The moon shines through the bars. It is perfectly quiet.
+! still 4s | Nichts. Wirklich nichts. | Nothing. Really nothing.
+! dame 4 | Schritte in der Halle. Vier. Absätze auf Marmor. | Steps in the hall. Four. Heels on marble.
+! ballon | Der Tresor geht auf. | The strongroom opens.
+ansage: Und wieder zu. | And closes again.
+! ballon | Und wieder zu. | And closes again.
+! dame 4 | Die Schritte entfernen sich. Vier. | The steps move away. Four.
+! korken | Irgendwo knallt ein Korken. Jemand feiert. | Somewhere a cork pops. Somebody is celebrating.
+musik nebelbruecke
+! knoechel 3 | Am Morgen. Es klopft, dreimal. | In the morning. Three knocks.
+nebel: Kommissar Nebel. Wie viel fehlt? | Inspector Nebel. How much is missing?
+knauser: Alles, was rund ist! Die Goldmünzen! Achthundert Stück! | Everything that is round! The gold coins! Eight hundred of them!
+nebel: Wer hat in der Nacht etwas gehört? | Who heard anything in the night?
+! schluessel | Wendelin tritt vor. Einmal klimpern. | Wendelin steps forward. One jingle.
+wendelin: Ich, Herr Kommissar. Eine Maus im Tresor. Zweimal hat sie gequietscht. Und davor und danach Absätze, ein Frauenzimmer. | I did, Inspector. A mouse in the strongroom. It squeaked twice. And before and after that, high heels, a female.
+knauser: Ein Frauenzimmer! Da haben wir es! Wir haben hier nur ein Frauenzimmer! | A female! There you have it! There is only one female here!
+zierl: Ich war zu Hause! Mit den Füßen im Kamillenbad! | I was at home! With my feet in camomile!
+! frei | Fräulein Zierl wirft etwas nach dem Direktor. | Miss Zierl throws something at the Director.
+  kuebel knauser: Der Pokal! Der war für Pünktlichkeit! | The cup! That was for punctuality!
+  schluessel wendelin: Das waren meine. Dreiundvierzig bis achtzig. | Those were mine. Forty-three to eighty.
+  korken knauser: Daneben! Und nicht einmal ein guter Jahrgang! | Missed! And not even a good vintage!
+nebel: Ruhe. Fips, was fällt Ihnen an diesen drei Herrschaften auf? | Quiet. Fips, what do you notice about these three?
+fips: Dass sie alle woanders hinschauen, Herr Kommissar. Und keiner nach unten. | That they are all looking somewhere else, Inspector. And none of them down.
+nebel: Eben. Sehen wir nach unten. | Exactly. Let us look down.
+ansage: Der Kommissar sieht nach unten. Was sieht er dort? | The Inspector looks down. What does he see there?
+
+> frage
+brandl: Ich bin für eine Sekunde aufgestanden! Eine! Und jetzt ist sie weg! | I stood up for one second! One! And now it is gone!
+poldi: Sie haben heute drei Leute gehen lassen, jeden auf seine Art. Mitternacht war einer davon. | You made three people walk tonight, each in their own way. Midnight was one of them.
+frage Wer war um Mitternacht im Tresor? | Who was in the strongroom at midnight?
+wer zierl | Fräulein Zierl | Miss Zierl
+wer knauser | Direktor Knauser | Director Knauser
+wer wendelin | Nachtwächter Wendelin | Wendelin, the night watchman
+richtig knauser
+
+> schluss knauser
+nebel: Fräulein Zierl, gehen Sie bitte ein paar Schritte. | Miss Zierl, please walk a few steps.
+! still 3s | Fräulein Zierl geht. In Filzpantoffeln. | Miss Zierl walks. In felt slippers.
+nebel: Nichts. Herr Wendelin? | Nothing. Mr Wendelin?
+! schluessel 3 | Wendelin geht. Dreimal klimpern. | Wendelin walks. Three jingles.
+nebel: Und jetzt Sie, Herr Direktor. | And now you, Director.
+knauser: Muss ich? | Must I?
+! dame 3 | Der Direktor geht. Drei Schritte. | The Director walks. Three steps.
+fips: Das Frauenzimmer, Herr Kommissar. | The female, Inspector.
+knauser: Man hat mich mein Leben lang übersehen! Und jetzt werde ich überhört! Das heißt: eben nicht! | All my life people have overlooked me! And now I go and get overheard!
+nebel: Das Gold ist in den Absätzen, nehme ich an. | The gold is in the heels, I presume.
+fips: Darum ist er seit gestern vier Zentimeter größer. | That is why he has been an inch and a half taller since yesterday.
+
+> schluss zierl
+nebel: Fräulein Zierl! Absätze um Mitternacht! | Miss Zierl! High heels at midnight!
+zierl: Ich besitze keine Absätze! Ich besitze nicht einmal Fersen! | I do not own any heels! I barely own feet!
+
+> schluss wendelin
+nebel: Wendelin. Eine Maus, sagen Sie. | Wendelin. A mouse, you say.
+wendelin: Mit zweiundvierzig Schlüsseln am Gürtel, Herr Kommissar? Ich schleiche seit dreißig Jahren nicht mehr. | With forty-two keys on my belt, Inspector? I have not crept anywhere in thirty years.
+
+> falsch
+! dame 4 | Der Direktor verabschiedet sich. Vier Schritte. | The Director takes his leave. Four steps.
+fips: Hübsche Schuhe hat er, Herr Kommissar. | Nice shoes he has, Inspector.
+
+> abspann
+ansage: Das war: Die Maus im Tresor. Das Funkhaus weist darauf hin, dass keine Maus zu Schaden kam. | That was The Mouse in the Strongroom. Broadcasting House wishes to point out that no mouse was harmed.
+musik nebelschluss
+
+> nach
+kovacs: Zwanzig Jahre alt! Und niemand hat gelacht! | Twenty years old! And nobody laughed!
+leni: Doch. Ich. | I did.
+kovacs: Sie lachen immer, das zählt nicht. | You always laugh, that does not count.
+poldi: Es zählt. Ich zähle mit. | It counts. I keep count.
+ferdl: Die letzte Seite war da, als das rote Licht angegangen ist. Ich hab sie gesehen. Einer von uns hat sie. | The last page was there when the red light came on. I saw it. One of us has it.
+klang handtasche
+leni: Mein Schuh, bitte. | My shoe, please.

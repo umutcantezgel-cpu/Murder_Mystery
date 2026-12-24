@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart' show AssetManifest, rootBundle;
 import 'package:mordakte_klang/mordakte_klang.dart' show musikDatei;
 
 import 'aufnahmen.dart';
@@ -37,10 +38,19 @@ class Kapitelstimme extends ChangeNotifier {
     return 'assets/klang/stimme/${sprache == 'de' ? '' : '$sprache/'}$kapitel/zeilen.band';
   }
 
+  /// Die Bänder, die in dieser Fassung stecken.
+  static Future<Set<String>>? _dabei;
+  static Future<Set<String>> _bestand() async => {
+        for (final d in (await AssetManifest.loadFromAssetBundle(rootBundle)).listAssets())
+          if (d.endsWith('.band')) d,
+      };
+
   /// Holt das Band zu [kapitel] (`ravensmoor_01`).
   static Future<Kapitelstimme> laden(String kapitel) async {
     final pfad = datei(kapitel);
     if (!(Aufnahmen.instanz.da?.call(pfad) ?? true)) return Kapitelstimme.stumm(kapitel);
+    // Der Web-Fassung fehlen manche Stimmen (tool/stimmen/einordnen.py): gar nicht erst danach fragen.
+    if (kIsWeb && !(await (_dabei ??= _bestand())).contains(pfad)) return Kapitelstimme.stumm(kapitel);
     try {
       final stimme = Kapitelstimme.aus(kapitel, await Klang.instanz.rohdaten(pfad));
       // Handys holen die Geräusche des Kapitels, bevor die erste Zeile sie braucht.

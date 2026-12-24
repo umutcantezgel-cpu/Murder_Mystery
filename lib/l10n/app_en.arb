@@ -3845,5 +3845,130 @@
   "ohr_lose_stand": "{n, plural, =1{One loose tape labelled} other{{n} loose tapes labelled}}",
   "ohr_fund": "Find {nr}",
   "zeitung_schein_band": "Listen in the dark: who is walking there?",
-  "ermittlung_zurueck_nochmal": "Go back once more to leave the chapter. Your progress is saved."
+  "ermittlung_zurueck_nochmal": "Go back once more to leave the chapter. Your progress is saved.",
+  "abzeichen_donner": "Thunder by Hand",
+  "abzeichen_donner_text": "Finish an episode of On the Air.",
+  "abzeichen_mikrofon": "Golden Microphone",
+  "abzeichen_mikrofon_text": "Air three episodes with every single cue right on the spot.",
+  "abzeichen_sendeschluss": "And the Fog Lifts",
+  "abzeichen_sendeschluss_text": "Air all ten episodes of On the Air.",
+  "send_uebung": "Finger Exercise",
+  "send_uebung_text": "Ferdl reads out old slips of paper, and the table has to answer at once. It keeps getting faster, and more and more lands on the table. Three cups of coffee, then it’s over.",
+  "send_uebung_los": "Go",
+  "send_uebung_zu": "After the first episode Poldi clears the table for this.",
+  "send_uebung_rekord": "Best result: {n}",
+  "send_uebung_punkte": "{n, plural, =1{One grab} other{{n} grabs}}",
+  "send_uebung_tassen": "{n, plural, =0{No cups left} =1{One cup left} other{{n} cups left}}",
+  "send_uebung_neu": "Poldi is rearranging.",
+  "send_uebung_nichts": "Not a sound. It should have been this: {was}.",
+  "send_uebung_statt": "That was: {was}. It should have been this: {recht}.",
+  "send_uebung_nochmal": "Once more",
+  "send_uebung_bestwert": "This table has never been so fast.",
+  "send_uebung_bereit": "Four things to begin with. Listen, then grab.",
+  "abzeichen_finger": "Nimble Fingers",
+  "abzeichen_finger_text": "Manage fifty grabs in one finger exercise.",
+  "send_titel": "On the Air",
+  "send_unter": "Broadcasting House, Vienna, 1958. You make the sounds.",
+  "send_marke": "Ten live radio plays",
+  "send_vorwort": "Coconuts are a horse, a sheet of tin is thunder. Whatever is red in the script, you do. If it sounds different, the actors carry on as if it had been meant that way. And every week the same page is missing: the one that says who did it. You can work it out all the same, because every sound was yours.",
+  "send_beginnen": "Into the studio",
+  "send_folge": "Episode {nr}",
+  "@send_folge": {
+    "placeholders": {
+      "nr": {
+        "type": "int"
+      }
+    }
+  },
+  "send_geduld": "Patient director",
+  "send_geduld_text": "The play waits for every cue, for as long as you need.",
+  "send_zu": "Episode {nr} has to go out first.",
+  "@send_zu": {
+    "placeholders": {
+      "nr": {
+        "type": "int"
+      }
+    }
+  },
+  "send_stand": "{n, plural, =0{Nothing broadcast yet} =1{One episode broadcast} other{{n} episodes broadcast}}",
+  "@send_stand": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "send_probe": "Try everything. Nobody is listening yet.",
+  "send_licht": "Red light on",
+  "send_gerede": "Straight on the air",
+  "send_weiter": "Continue",
+  "send_auf_sendung": "On the air",
+  "send_aus_sendung": "Off",
+  "send_manuskript": "Script",
+  "send_jetzt": "Now!",
+  "send_gleich": "Next",
+  "send_still": "Hands off",
+  "send_halten": "Press and hold",
+  "send_lauf": "Tapping keeps it going, holding it down stops it.",
+  "send_festhalten": "Hold it until it is quiet",
+  "send_frei": "Anything. You decide.",
+  "send_selbst": "Poldi does this one.",
+  "send_tasten": "Keys 1 to 9 play the table from left to right.",
+  "send_klingt": "sounds like: {was}",
+  "@send_klingt": {
+    "placeholders": {
+      "was": {
+        "type": "String"
+      }
+    }
+  },
+  "send_gehoert": "What there was to hear",
+  "send_gehoert_text": "Tap a line to hear it again.",
+  "send_mal": "{n} times",
+  "@send_mal": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "send_nichts": "nothing",
+  "send_statt": "Something else could be heard first: {was}.",
+  "@send_statt": {
+    "placeholders": {
+      "was": {
+        "type": "String"
+      }
+    }
+  },
+  "send_mitschnitt": "Listen to the recording",
+  "send_mitschnitt_text": "Ferdl secretly recorded it. All of it, even that.",
+  "send_mitschnitt_halt": "Stop",
+  "send_naechste": "Next episode",
+  "send_nochmal": "Broadcast it again",
+  "send_alle": "All episodes",
+  "send_post": "Letters from listeners",
+  "send_quote": "{p}% of your cues were right",
+  "@send_quote": {
+    "placeholders": {
+      "p": {
+        "type": "int"
+      }
+    }
+  },
+  "send_lacher": "{n, plural, =0{Nobody laughed out of turn} =1{Leni laughed out of turn once} other{Leni laughed out of turn {n} times}}",
+  "@send_lacher": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "send_pause": "Pause",
+  "send_pause_text": "The actors are holding their breath.",
+  "send_fortsetzen": "Back on the air",
+  "send_gold": "Every cue right on time: a golden microphone.",
+  "send_richtig": "You knew it.",
+  "send_falsch": "It was somebody else. Next time, listen more closely.",
+  "send_kein_ton": "The sound is off. You can still broadcast: everything that is said appears here."
 }

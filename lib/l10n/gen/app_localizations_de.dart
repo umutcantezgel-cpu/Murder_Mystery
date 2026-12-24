@@ -12767,4 +12767,279 @@ class LDe extends L {
   @override
   String get ermittlung_zurueck_nochmal =>
       'Noch einmal zurück, dann verlässt du das Kapitel. Dein Stand bleibt.';
+
+  @override
+  String get abzeichen_donner => 'Donner mit der Hand';
+
+  @override
+  String get abzeichen_donner_text =>
+      'Bring in „Auf Sendung“ eine Folge zu Ende.';
+
+  @override
+  String get abzeichen_mikrofon => 'Goldenes Mikrofon';
+
+  @override
+  String get abzeichen_mikrofon_text =>
+      'Sende drei Folgen, in denen jeder Einsatz auf den Punkt kommt.';
+
+  @override
+  String get abzeichen_sendeschluss => 'Und der Nebel lichtet sich';
+
+  @override
+  String get abzeichen_sendeschluss_text =>
+      'Sende alle zehn Folgen von „Auf Sendung“.';
+
+  @override
+  String get send_uebung => 'Fingerübung';
+
+  @override
+  String get send_uebung_text =>
+      'Ferdl liest alte Zettel vor, und am Tisch muss es sofort klingen. Es wird immer schneller, und es kommt immer mehr auf den Tisch. Drei Tassen Kaffee, dann ist Schluss.';
+
+  @override
+  String get send_uebung_los => 'Los';
+
+  @override
+  String get send_uebung_zu =>
+      'Nach der ersten Folge räumt Poldi dafür den Tisch frei.';
+
+  @override
+  String send_uebung_rekord(int n) {
+    return 'Bestes Ergebnis: $n';
+  }
+
+  @override
+  String send_uebung_punkte(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Griffe',
+      one: 'Ein Griff',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String send_uebung_tassen(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Noch $n Tassen',
+      one: 'Noch eine Tasse',
+      zero: 'Keine Tasse mehr',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get send_uebung_neu => 'Poldi räumt um.';
+
+  @override
+  String send_uebung_nichts(String was) {
+    return 'Nichts zu hören. Es wäre das hier gewesen: $was.';
+  }
+
+  @override
+  String send_uebung_statt(String recht, String was) {
+    return 'Das war: $was. Es wäre das hier gewesen: $recht.';
+  }
+
+  @override
+  String get send_uebung_nochmal => 'Noch einmal';
+
+  @override
+  String get send_uebung_bestwert => 'So schnell war dieser Tisch noch nie.';
+
+  @override
+  String get send_uebung_bereit =>
+      'Vier Dinge für den Anfang. Hör zu, greif zu.';
+
+  @override
+  String get abzeichen_finger => 'Flinke Finger';
+
+  @override
+  String get abzeichen_finger_text =>
+      'Schaffe fünfzig Griffe in einer Fingerübung.';
+
+  @override
+  String get send_titel => 'Auf Sendung';
+
+  @override
+  String get send_unter => 'Funkhaus Wien, 1958. Du machst die Geräusche.';
+
+  @override
+  String get send_marke => 'Zehn Live-Hörspiele';
+
+  @override
+  String get send_vorwort =>
+      'Kokosnüsse sind ein Pferd, ein Blech ist Donner. Was im Manuskript rot steht, machst du. Klingt es anders, spielen die Schauspieler weiter, als hätte es so sein sollen. Und jede Woche fehlt dieselbe Seite: die, auf der steht, wer es war. Du kommst trotzdem darauf, denn jedes Geräusch war von dir.';
+
+  @override
+  String get send_beginnen => 'Ins Studio';
+
+  @override
+  String send_folge(int nr) {
+    return 'Folge $nr';
+  }
+
+  @override
+  String get send_geduld => 'Geduldige Regie';
+
+  @override
+  String get send_geduld_text =>
+      'Das Stück wartet auf jeden Einsatz, so lange du brauchst.';
+
+  @override
+  String send_zu(int nr) {
+    return 'Erst muss Folge $nr gelaufen sein.';
+  }
+
+  @override
+  String send_stand(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Folgen gesendet',
+      one: 'Eine Folge gesendet',
+      zero: 'Noch nichts gesendet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get send_probe => 'Probier alles aus. Noch hört niemand zu.';
+
+  @override
+  String get send_licht => 'Rotes Licht an';
+
+  @override
+  String get send_gerede => 'Gleich auf Sendung';
+
+  @override
+  String get send_weiter => 'Weiter';
+
+  @override
+  String get send_auf_sendung => 'Auf Sendung';
+
+  @override
+  String get send_aus_sendung => 'Aus';
+
+  @override
+  String get send_manuskript => 'Manuskript';
+
+  @override
+  String get send_jetzt => 'Jetzt!';
+
+  @override
+  String get send_gleich => 'Gleich';
+
+  @override
+  String get send_still => 'Nichts anfassen';
+
+  @override
+  String get send_halten => 'Drücken und halten';
+
+  @override
+  String get send_lauf =>
+      'Antippen hält es in Gang, Festhalten macht es still.';
+
+  @override
+  String get send_festhalten => 'Festhalten, bis es still ist';
+
+  @override
+  String get send_frei => 'Irgendetwas. Du entscheidest.';
+
+  @override
+  String get send_selbst => 'Das macht Poldi.';
+
+  @override
+  String get send_tasten =>
+      'Die Tasten 1 bis 9 spielen den Tisch von links nach rechts.';
+
+  @override
+  String send_klingt(String was) {
+    return 'klingt wie: $was';
+  }
+
+  @override
+  String get send_gehoert => 'Was zu hören war';
+
+  @override
+  String get send_gehoert_text =>
+      'Tippe auf eine Zeile, um sie noch einmal zu hören.';
+
+  @override
+  String send_mal(int n) {
+    return '$n-mal';
+  }
+
+  @override
+  String get send_nichts => 'nichts';
+
+  @override
+  String send_statt(String was) {
+    return 'Zuerst war etwas anderes zu hören: $was.';
+  }
+
+  @override
+  String get send_mitschnitt => 'Mitschnitt anhören';
+
+  @override
+  String get send_mitschnitt_text =>
+      'Ferdl hat heimlich mitgeschnitten. Alles, auch das.';
+
+  @override
+  String get send_mitschnitt_halt => 'Anhalten';
+
+  @override
+  String get send_naechste => 'Nächste Folge';
+
+  @override
+  String get send_nochmal => 'Noch einmal senden';
+
+  @override
+  String get send_alle => 'Alle Folgen';
+
+  @override
+  String get send_post => 'Hörerpost';
+
+  @override
+  String send_quote(int p) {
+    return '$p % der Einsätze saßen';
+  }
+
+  @override
+  String send_lacher(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Leni hat $n-mal dazwischengelacht',
+      one: 'Leni hat einmal dazwischengelacht',
+      zero: 'Niemand hat dazwischengelacht',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get send_pause => 'Pause';
+
+  @override
+  String get send_pause_text => 'Die Schauspieler halten den Atem an.';
+
+  @override
+  String get send_fortsetzen => 'Weiter senden';
+
+  @override
+  String get send_gold => 'Jeder Einsatz auf den Punkt: ein goldenes Mikrofon.';
+
+  @override
+  String get send_richtig => 'Du hast es gewusst.';
+
+  @override
+  String get send_falsch =>
+      'Es war jemand anderer. Beim nächsten Mal hörst du genauer hin.';
+
+  @override
+  String get send_kein_ton =>
+      'Der Ton ist aus. Du kannst trotzdem senden: Alles, was gesagt wird, steht hier.';
 }

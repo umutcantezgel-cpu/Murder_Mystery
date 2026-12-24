@@ -227,6 +227,18 @@ class AkteStil {
     sigel: 'OZ',
   );
 
+  /// Auf Sendung: Holz und Vorhang im Funkhaus, die rote Lampe über der Tür.
+  static const aufSendung = AkteStil(
+    id: 'auf_sendung',
+    akzent: Color(0xFFF2B04E),
+    akzentHell: Color(0xFFFFE0A3),
+    hintergrund: Color(0xFF7A3420),
+    nacht: Color(0xFF150A08),
+    signal: Color(0xFFE0402C),
+    akzent2: Color(0xFF8FC7B4),
+    sigel: 'AS',
+  );
+
   /// Dein Büro: grüne Tapete, Messing und der Kachelofen.
   static const buero = AkteStil(
     id: 'buero',
@@ -384,6 +396,7 @@ class AkteStil {
         'altstadt' => altstadt,
         'puppenhaus' => puppenhaus,
         'ohrenzeuge' => ohrenzeuge,
+        'auf_sendung' => aufSendung,
         'buero' => buero,
         'kabinett' => kabinett,
         'zeitung' => zeitung,

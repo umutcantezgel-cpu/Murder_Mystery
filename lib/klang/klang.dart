@@ -422,7 +422,7 @@ class Klang {
       for (final d in dateien.toSet())
         if (!_band.containsKey(d))
           () async {
-            if (RegExp('^(szene|fern|atmo)_').hasMatch(d)) {
+            if (RegExp('^(szene|fern|atmo|quelle)_').hasMatch(d)) {
               if (await _hole(d) case final q?) _band[d] = q;
               return;
             }
@@ -658,7 +658,9 @@ class Klang {
         });
         continue;
       }
-      unawaited(_hole(name).then((q) {
+      // Was für ein Band schon geladen ist, klingt sofort.
+      final da = _band[name];
+      unawaited((da == null ? _hole(name) : Future<AudioSource?>.value(da)).then((q) {
         final jetzt = _dauer[name];
         if (q == null || jetzt == null || !an.value || _dauerGriffe.containsKey(name)) return;
         _versuche((s) {

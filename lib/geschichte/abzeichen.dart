@@ -56,7 +56,11 @@ enum Abzeichen {
   zettel(Icons.album_rounded),
   abonnent(Icons.newspaper_rounded),
   schnipsel(Icons.content_cut_rounded),
-  kiebitz(Icons.person_search_rounded);
+  kiebitz(Icons.person_search_rounded),
+  donner(Icons.thunderstorm_rounded),
+  mikrofon(Icons.mic_rounded),
+  sendeschluss(Icons.radio_rounded),
+  finger(Icons.back_hand_rounded);
 
   const Abzeichen(this.zeichen);
 
@@ -100,6 +104,10 @@ enum Abzeichen {
         abonnent => l.abzeichen_abonnent,
         schnipsel => l.abzeichen_schnipsel,
         kiebitz => l.abzeichen_kiebitz,
+        donner => l.abzeichen_donner,
+        mikrofon => l.abzeichen_mikrofon,
+        sendeschluss => l.abzeichen_sendeschluss,
+        finger => l.abzeichen_finger,
       };
 
   String text(L l) => switch (this) {
@@ -137,6 +145,10 @@ enum Abzeichen {
         abonnent => l.abzeichen_abonnent_text,
         schnipsel => l.abzeichen_schnipsel_text,
         kiebitz => l.abzeichen_kiebitz_text,
+        donner => l.abzeichen_donner_text,
+        mikrofon => l.abzeichen_mikrofon_text,
+        sendeschluss => l.abzeichen_sendeschluss_text,
+        finger => l.abzeichen_finger_text,
       };
 }
 
@@ -189,6 +201,10 @@ Map<Abzeichen, ({int da, int von})> abzeichenStand(MetaStore m, {required List<S
         Abzeichen.abonnent => zahl(m.zeitung.ganzGelesen, 10),
         Abzeichen.schnipsel => zahl(m.zeitung.schnipsel.length, 25),
         Abzeichen.kiebitz => zahl(m.zeitung.krimisRichtig, 5),
+        Abzeichen.donner => zahl(m.sendungen.length, 1),
+        Abzeichen.mikrofon => zahl(m.sendungen.values.where((s) => s == 4).length, 3),
+        Abzeichen.sendeschluss => zahl(m.sendungen.length, 10),
+        Abzeichen.finger => zahl(m.uebungRekord, 50),
         _ => tat(a),
       },
   };

@@ -1,0 +1,104 @@
+folge 4 | Donnerstag, 13. November 1958 | Thursday, 13 November 1958
+titel Der Schuss im Wintergarten | The Shot in the Conservatory
+unter Eine Orchidee ist tot. Ein Papagei schweigt. Drei Zeugen reden. | An orchid is dead. A parrot is silent. Three witnesses talk.
+tisch lineal kuebel handschuh herr dame wanne glocke sellerie
+rolle nebel wessely | Kommissar Nebel | Inspector Nebel
+rolle fips horn | Fräulein Fips | Miss Fips
+rolle ansage lamprecht | Ansage | Announcer
+rolle oberst pichler -2 | Oberst Donnerbeck | Colonel Donnerbeck
+rolle pfeffer kovacs 0 | Lilian Pfeffer | Lilian Pfeffer
+rolle florian pichler 3 | Gärtner Florian | Florian the gardener
+
+> vor
+poldi: Handschuhe. Zwei, aus Leder. An den Fingern fassen und schlagen. Was hören Sie? | Gloves. Two, leather. Hold them by the fingers and flap. What do you hear?
+horn: Einen Papagei. | A parrot.
+poldi: Sie hören Handschuhe. Der Papagei entsteht im Wohnzimmer der Leute. Das ist der ganze Beruf. | You hear gloves. The parrot happens in people's living rooms. That is the whole profession.
+leni: Letztes Mal war der Verband an der anderen Hand. | Last time the bandage was on the other hand.
+poldi: Er wandert. | It wanders.
+lamprecht: Und bitte keinen Sellerie mehr essen, der noch gebraucht wird. Fünfzehn Sekunden. | And kindly stop eating celery that is still required. Fifteen seconds.
+
+> sendung
+musik nebelauf
+ansage: Sie hören: Kommissar Nebel. Heute: Der Schuss im Wintergarten. | You are listening to Inspector Nebel. Tonight: The Shot in the Conservatory.
+ansage: Die Villa des Obersten Donnerbeck. Zwischen Palmen und Farnen blüht eine Orchidee, die es nur einmal gibt. Noch. | The villa of Colonel Donnerbeck. Among palms and ferns blooms an orchid that exists only once. For now.
+! wanne | Der Springbrunnen. Einmal plätschern. | The fountain. One splash.
+pfeffer: Sie ist vollkommen. Verkaufen Sie sie mir, Oberst. Nennen Sie einen Preis. | She is perfect. Sell her to me, Colonel. Name a price.
+oberst: Unverkäuflich! Ich habe sie mir selbst geschenkt! | Not for sale! She was a present from me to myself!
+! handschuh 3 | Der Papagei flattert auf. Dreimal. | The parrot flutters up. Three times.
+florian: Er mag es nicht, wenn man schreit, Herr Oberst. Die Farne auch nicht. | He does not like shouting, Colonel. Nor do the ferns.
+oberst: Florian! Haben Sie heute schon gegossen? | Florian! Have you done the watering today?
+florian: Nur die Blumen, Herr Oberst. | Only the flowers, Colonel.
+klang lachen
+! glocke 2 | Die Glocke zum Abendessen, zweimal. | The dinner bell, twice.
+oberst: Zu Tisch! Es gibt Rehrücken. Ich habe ihn selbst verfehlt, der Fleischer hat ihn gebracht. | Dinner! There is venison. I missed it myself, the butcher delivered it.
+musik nebelbruecke
+ansage: Neun Uhr. Alle sind auf ihren Zimmern. Der Wintergarten liegt im Dunkeln. | Nine o'clock. Everyone is upstairs. The conservatory lies in darkness.
+! herr 3 | Schritte. Drei. | Steps. Three.
+! kuebel | Eine Scheibe zerbricht. | A pane of glass breaks.
+! herr 2 | Noch zwei Schritte. | Two more steps.
+! lineal | Ein Schuss. | A shot.
+! handschuh 4 | Der Papagei, viermal. Er ist hellwach. | The parrot, four times. He is wide awake.
+ansage: Und auf dem Boden liegt die Königin der Orchideen. | And on the floor lies the queen of orchids.
+musik nebelbruecke
+nebel: Tatzeit neun Uhr. Tatwaffe eine Pistole. Opfer eine Pflanze. Fips, das ist kein Witz, schreiben Sie. | Time of the crime, nine o'clock. Weapon, a pistol. Victim, a plant. Fips, this is not a joke, write it down.
+! sellerie | Der Stängel. Gebrochen. | The stalk. Broken.
+fips: Glatter Durchschuss, Herr Kommissar. | Clean through, Inspector.
+nebel: Wer hat etwas gehört? Der Reihe nach. | Who heard something? One at a time.
+oberst: Ich! Zuerst der Schuss, dann das Glas! Man hat von draußen durch die Scheibe gefeuert! Ein Feigling! Ein Gärtner! | I did! First the shot, then the glass! Someone fired through the window from outside! A coward! A gardener!
+florian: Ich war draußen, das ist wahr. Ich bin immer draußen. Aber ich habe nur eine Gießkanne. | I was outside, that is true. I am always outside. But all I have is a watering can.
+! dame 4 | Fräulein Pfeffer kommt. Vier Schritte. | Miss Pfeffer arrives. Four steps.
+pfeffer: Ich habe geweint. Dabei hört man schlecht. Es hat geklirrt und geknallt, fragen Sie mich nicht, was zuerst kam. | I was crying. One does not hear well while crying. There was a crash and a bang, do not ask me which came first.
+nebel: Genau das frage ich. | That is precisely what I am asking.
+! frei | Der Papagei macht etwas nach. Was, weiß nur er. | The parrot imitates something. Only he knows what.
+  lineal oberst: Dieser Vogel war schon beim Militär! | That bird has served in the army!
+  kuebel nebel: Das Glas. Er fängt mit dem Glas an. Kluges Tier. | The glass. He starts with the glass. Clever creature.
+  glocke florian: Er will sein Abendessen. Er hat noch nichts gehabt. | He wants his dinner. He has not had any.
+fips: Herr Kommissar, die Scherben liegen draußen auf dem Rasen. Und drinnen liegt keine. | Inspector, the broken glass is outside on the lawn. There is none in here.
+nebel: Nicht so laut, Fips. Lassen Sie die Hörer auch einmal nachdenken. | Not so loud, Fips. Let the listeners have a think for once.
+ansage: Die Hörer denken nach. Das Funkhaus wünscht dabei viel Erfolg. | The listeners are thinking. Broadcasting House wishes them every success.
+
+> frage
+brandl: Ich hatte sie angenäht. Angenäht! Mit Zwirn! | I had sewn it on. Sewn! With thread!
+poldi: Glas und Schuss. Sie haben beides gemacht, und zwar der Reihe nach. | Glass and shot. You made them both, one after the other.
+frage Wer hat die Orchidee erschossen? | Who shot the orchid?
+wer oberst | Oberst Donnerbeck | Colonel Donnerbeck
+wer pfeffer | Lilian Pfeffer | Lilian Pfeffer
+wer florian | Gärtner Florian | Florian the gardener
+richtig oberst
+
+> schluss oberst
+nebel: Oberst. Was kam zuerst? | Colonel. What came first?
+oberst: Der Schuss! Dann das Glas! | The shot! Then the glass!
+nebel: Wenn man durch eine Scheibe schießt, dann ja. Aber es war umgekehrt. Erst das Glas. | If you fire through a window, yes. But it was the other way round. The glass came first.
+! kuebel | So. Das Glas. | Like this. The glass.
+! herr 2 | Zwei Schritte. | Two steps.
+! lineal | Und dann der Schuss. | And then the shot.
+fips: Wer das nicht gehört haben will, der hat es gemacht. | A man who will not admit to hearing that is the man who did it.
+oberst: Sie war nicht echt. Seide und Draht. Ich habe es gestern bemerkt. Und Fräulein Pfeffer hätte es heute bemerkt. | She was not real. Silk and wire. I noticed yesterday. And Miss Pfeffer would have noticed today.
+pfeffer: Oberst! Sie haben eine Stoffblume erschossen? | Colonel! You shot an artificial flower?
+oberst: Aus Schamgefühl! | Out of embarrassment!
+
+> schluss pfeffer
+nebel: Fräulein Pfeffer. Wer die Blume nicht haben kann, der soll sie keinem anderen gönnen. | Miss Pfeffer. If you could not have the flower, nobody should.
+pfeffer: Ich bin Botanikerin! Ich presse sie! Ich erschieße sie nicht! | I am a botanist! I press them! I do not shoot them!
+
+> schluss florian
+nebel: Florian. Sie waren draußen. | Florian. You were outside.
+florian: Ja, Herr Kommissar. Mit einer Gießkanne. Wollen Sie die Gießkanne verhaften? | Yes, Inspector. With a watering can. Would you like to arrest the watering can?
+
+> falsch
+! handschuh 3 | Der Papagei. Dreimal, empört. | The parrot. Three times, indignant.
+fips: Er sagt etwas, Herr Kommissar. Er sagt: Erst das Glas. | He is saying something, Inspector. He is saying: The glass came first.
+
+> abspann
+ansage: Das war: Der Schuss im Wintergarten. Blumenspenden bitte nicht an das Funkhaus. | That was The Shot in the Conservatory. Please do not send flowers to Broadcasting House.
+musik nebelschluss
+
+> nach
+poldi: Der Papagei war gut. Einen Augenblick lang hab ich ihn gesehen. | The parrot was good. For a moment I could see him.
+leni: Grün war er. | He was green.
+poldi: Blau. | Blue.
+leni: Dann sind es zwei. | Then there are two of them.
+ferdl: Frau Brandl näht jetzt. Mit doppeltem Zwirn. Es hilft nicht, der Faden ist glatt abgeschnitten. | Miss Brandl does her own sewing now. Double thread. It doesn't help, the thread was cut clean through.
+klang handtasche
+leni: Ich hab eine kleine Schere mit. Zum Stricken. Falls jemand eine braucht. | I have a small pair of scissors with me. For my knitting. In case anybody needs one.

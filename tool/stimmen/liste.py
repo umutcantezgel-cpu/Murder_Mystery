@@ -4,7 +4,8 @@
     python3 tool/stimmen/liste.py             schreibt assets/klang/stimme/nachladen.json
     python3 tool/stimmen/liste.py --pruefen   endet mit Fehler, wenn die Liste nicht zu den Dateien passt
 
-Nachgeladen wird, was in pubspec.yaml ohne `android` und `ios` steht:
+Handys laden von der Web-Fassung. Nachgeladen wird also, was in pubspec.yaml mit `web`, aber ohne
+`android` und `ios` steht (eintragen: einordnen.py):
 
     - path: assets/klang/stimme/siegel_02/
       platforms: [web, windows, linux, macos]
@@ -22,9 +23,10 @@ ARTEN = {'.ogg', '.band'}  # .band: alle Zeilen eines Kapitels in einer Datei
 
 
 def ordner(pubspec):
-    """Ordner unter assets/klang/stimme/, die auf Handys fehlen, in der Reihenfolge von pubspec.yaml."""
+    """Ordner unter assets/klang/stimme/, die auf Handys fehlen und in der Web-Fassung liegen, in der Reihenfolge von pubspec.yaml."""
     muster = re.compile(r'^\s*- path:\s*' + re.escape(STIMMEN) + r'(\S+?)/\s*\n\s*platforms:\s*\[([^\]]*)\]', re.M)
-    return [m[1] for m in muster.finditer(pubspec) if not HANDYS & {p.strip() for p in m[2].split(',')}]
+    wo = [(m[1], {p.strip() for p in m[2].split(',')}) for m in muster.finditer(pubspec)]
+    return [name for name, p in wo if 'web' in p and not HANDYS & p]
 
 
 def liste(wurzel=WURZEL):
