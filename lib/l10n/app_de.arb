@@ -8448,6 +8448,8 @@
   "gemeinsam_kapitel": "Was spielt ihr?",
   "gemeinsam_aufschlagen": "Kapitel aufschlagen",
   "gemeinsam_wieder": "Ihr macht dort weiter, wo ihr aufgehört habt.",
+  "gemeinsam_ab_zwei": "Noch bist du allein. Gib den Code weiter, ab zwei Leuten geht es los.",
+  "@gemeinsam_ab_zwei": {"placeholders": {}},
   "gemeinsam_allein": "Noch bist du allein. Fang ruhig an, die anderen kommen einfach dazu.",
   "gemeinsam_verlassen": "Runde verlassen",
   "gemeinsam_runde": "Eure Runde",

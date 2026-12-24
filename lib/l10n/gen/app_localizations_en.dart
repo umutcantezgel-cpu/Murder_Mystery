@@ -9243,6 +9243,10 @@ class LEn extends L {
   String get gemeinsam_wieder => 'You carry on where you left off.';
 
   @override
+  String get gemeinsam_ab_zwei =>
+      'You are still alone. Share the code, it starts with two people.';
+
+  @override
   String get gemeinsam_allein =>
       'You are still alone. Feel free to start, the others can join at any time.';
 

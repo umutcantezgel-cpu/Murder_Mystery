@@ -9279,6 +9279,10 @@ class LDe extends L {
       'Ihr macht dort weiter, wo ihr aufgehört habt.';
 
   @override
+  String get gemeinsam_ab_zwei =>
+      'Noch bist du allein. Gib den Code weiter, ab zwei Leuten geht es los.';
+
+  @override
   String get gemeinsam_allein =>
       'Noch bist du allein. Fang ruhig an, die anderen kommen einfach dazu.';
 

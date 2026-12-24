@@ -15313,6 +15313,12 @@ abstract class L {
   /// **'Ihr macht dort weiter, wo ihr aufgehört habt.'**
   String get gemeinsam_wieder;
 
+  /// No description provided for @gemeinsam_ab_zwei.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch bist du allein. Gib den Code weiter, ab zwei Leuten geht es los.'**
+  String get gemeinsam_ab_zwei;
+
   /// No description provided for @gemeinsam_allein.
   ///
   /// In de, this message translates to:

@@ -302,7 +302,7 @@ class BunterabendTischState extends State<BunterabendTisch> with AmTisch<Buntera
             children: [for (final (i, (id, name)) in tisch.sitze.indexed) Kopf((look: lookVon(id), name: name), stiftfarben[i % stiftfarben.length], groesse: breit ? 118 : 74)],
           ),
           const SizedBox(height: MMass.s12),
-          if (fehlt) Text(l.gemeinsam_allein, style: text.copyWith(fontWeight: FontWeight.w700, color: MFarben.von(context).akzentHell)),
+          if (fehlt) Text(l.gemeinsam_ab_zwei, style: text.copyWith(fontWeight: FontWeight.w700, color: MFarben.von(context).akzentHell)),
           const SizedBox(height: MMass.s20),
           if (fuehrt) ...[
             ...wahl(l.bunt_laenge, 'laenge', [for (final x in Abendlaenge.values) (x, l.bunt_nummern(x.muster.length))], _laenge, (x) => _laenge = x),
