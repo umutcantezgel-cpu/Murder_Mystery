@@ -245,6 +245,22 @@ anwalt: Suchen Sie etwas?
 - `ich` stellt den Detektiv zu Beginn dorthin. Wer mitmacht, muss im Kapitel irgendwo stehen.
 - Wer entdeckt wird, darf es noch einmal versuchen. `wenn=entdeckt:l_crane` lässt die Leute später darauf zurückkommen: kein Muss, aber ein Vergnügen.
 
+## Was die Leute tun, und was bleibt
+
+Erzählt eine Begrüßung, was jemand gerade tut, sieht man es in der Welt, bis man die Person anspricht. Das steht
+nicht im Drehbuch, sondern in `lib/ermittlung/taten.dart`, je Kapitel und Gespräch (`person`, das zweite `person#2`):
+
+- `tut`: eine Bewegung aus `Taetigkeit` (`putzen`, `fegen`, `stricken`, `lesen`, `einschenken`, `telefon`, `schlafen` …)
+- `traegt`: eine Sache aus `Last`
+- `sitzt`: `kiste`, `hocker`, `koffer`, `kissen` oder `boden`. Steht die Person auf einem Stuhl der Karte, gilt der Stuhl.
+- `kniet: true`
+
+Was nach einer Aufgabe, einem Fund oder einem Gespräch in der Welt liegen, hängen oder stehen bleibt, steht in
+`lib/ermittlung/bleibt.dart`. Beides verrät nie mehr als der Text. Bilder:
+
+    TATEN=nachtexpress_08 flutter test --no-pub tool/bild/kapitelwelt_bogen_test.dart    # build/bild/taten.png
+    BLEIBT=geschichte_01 flutter test --no-pub tool/bild/kapitelwelt_bogen_test.dart     # build/bild/bleibt.png
+
 ## Umfang und Ton
 Ziel sind 45 bis 60 Minuten: rund 4.500 Wörter, 15 bis 25 Stellen, drei bis vier Rätsel, ein bis zwei Verhöre, zwei bis vier Schlüsse, eine Entscheidung. Kein Fehler versperrt den Weg, jedes Ziel hat zwei bis drei Hilfen. Sätze kurz halten, sie werden später vorgelesen. Keine Gedankenstriche, kein Alkohol, nichts Gerauchtes, kein Blut.
 

@@ -32,6 +32,12 @@ void main() {
     karte.rede(null, unter: unter);
     expect(karte.kameraBlick, bild);
 
+    // Erzählt er von Marlies, sieht man Marlies. Sie steht beim Detektiv, also gehört ihm das Bild.
+    karte.rede(null, unter: unter, von: 'marlies');
+    expect(karte.kameraBlick, isNot(bild));
+    karte.rede(null, unter: unter);
+    expect(karte.kameraBlick, isNot(bild), reason: 'Die nächste Zeile bleibt bei ihr');
+
     karte.rede('ich', unter: unter);
     expect(karte.kameraBlick, isNull);
     karte

@@ -378,9 +378,15 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
   String? _redner;
   void _rede(Zeile? z) {
     final leute = {for (final s in _szene?.zeilen ?? const <Zeile>[]) if (s.wer case final w? when w != 'ich') w};
-    _karte.rede(z?.wer, unter: _spricht == null && _nah == null ? leute : const {});
+    _karte.rede(z?.wer, unter: _spricht == null && _nah == null ? leute : const {}, von: z == null || z.wer != null || leute.isEmpty ? null : _handeltVon(z.text));
     if (z?.wer != _redner && mounted) setState(() => _redner = z?.wer);
   }
+
+  /// „Marlies legt den Stift hin.“ Wer am Anfang der Zeile steht, tut gerade etwas.
+  String? _handeltVon(String text) => _stand.personen.keys.where((p) => switch (_sprecher(p)?.name) {
+        null || '' => false,
+        final name => text.startsWith(name) && !RegExp(r'^[\wäöüß]').hasMatch(text.substring(name.length)),
+      }).firstOrNull;
 
   void _zeige(Ertrag e, {String? titel, String? marke, VoidCallback? danach, Mitspieler? von, VoidCallback? weg, Zeile? davor, bool lampe = false}) {
     if (e.zeilen.isEmpty && e.neu.isEmpty) {
@@ -400,7 +406,9 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
 
   void _feiere() {
     if (_gefunden.isEmpty || _fenster != null || _szene != null || _titelbild || !mounted) return;
-    _karte.feiere([for (final (neu, _) in _gefunden.reversed) ...neu], _gefunden.last.$2);
+    // Hat eine Szene inzwischen woandershin geführt, steigt es dort auf, wo man jetzt steht.
+    final ort = _gefunden.last.$2;
+    _karte.feiere([for (final (neu, _) in _gefunden.reversed) ...neu], (ort - _karte.wo).distance < 4 ? ort : _karte.wo);
     _gefunden.clear();
   }
 

@@ -3,6 +3,7 @@
 // Behauptungen; nur zum Ansehen. Aufruf:
 //   KAPITEL=geschichte_01 STELLE=dein_schreibtisch flutter test tool/bild/kapitelwelt_bogen_test.dart  →  build/bild/kapitelwelt.png
 // Mit BLEIBT=1 (oder BLEIBT=siegel) zeigt es stattdessen alles aus `bleibt.dart`, je Eintrag ein Bild  →  build/bild/bleibt.png
+// Mit TATEN=1 (oder TATEN=siegel) zeigt es die Leute bei dem, was sie laut `taten.dart` tun  →  build/bild/taten.png
 // ignore_for_file: invalid_use_of_visible_for_testing_member
 import 'dart:io';
 import 'dart:ui' as ui;
@@ -12,15 +13,19 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/ermittlung/bleibt.dart';
+import 'package:mordakte/ermittlung/kapitel.dart' show Platz;
 import 'package:mordakte/ermittlung/karte.dart';
 import 'package:mordakte/ermittlung/laden.dart';
 import 'package:mordakte/ermittlung/stand.dart';
+import 'package:mordakte/ermittlung/taten.dart';
 import 'package:mordakte/game/mordakte_game.dart';
+import 'package:mordakte_core/mordakte_core.dart' show NpcView;
 
 import '../../test/schriften.dart';
 
 void main() {
   if (Platform.environment['BLEIBT'] case final nur?) return _bleibt(nur == '1' ? '' : nur);
+  if (Platform.environment['TATEN'] case final nur?) return _taten(nur == '1' ? '' : nur);
   final kapitel = Platform.environment['KAPITEL'] ?? 'geschichte_01', stellen = (Platform.environment['STELLE'] ?? 'dein_schreibtisch').split(',');
 
   testWidgets('Bogen', (t) async {
@@ -115,19 +120,61 @@ void _bleibt(String nur) {
         stand.dispose();
       }
     }
-    await t.runAsync(() async {
-      // Nur die Umgebung, dreifach so groß.
-      const spalten = 5, feld = Size(400, 300);
-      final rec = ui.PictureRecorder(), c = Canvas(rec);
-      for (final (i, (name, b, mitte)) in bilder.indexed) {
-        final o = Offset((i % spalten) * feld.width, (i ~/ spalten) * feld.height);
-        c.drawImageRect(b, Rect.fromCenter(center: mitte * 3, width: feld.width, height: feld.height), o & feld, Paint());
-        (TextPainter(text: TextSpan(text: name, style: const TextStyle(color: Colors.white, fontSize: 18, fontFamily: 'Inter')), textDirection: TextDirection.ltr)..layout()).paint(c, o + const Offset(8, 6));
-      }
-      final alles = await rec.endRecording().toImage(feld.width.toInt() * spalten, feld.height.toInt() * (bilder.length / spalten).ceil());
-      File('build/bild/bleibt.png')
-        ..createSync(recursive: true)
-        ..writeAsBytesSync((await alles.toByteData(format: ui.ImageByteFormat.png))!.buffer.asUint8List());
-    });
+    await t.runAsync(() => _tafel(bilder, 'bleibt'));
   }, timeout: const Timeout(Duration(minutes: 5)));
+}
+
+/// Je Bild nur die Umgebung der Stelle, dreifach so groß.
+Future<void> _tafel(List<(String, ui.Image, Offset)> bilder, String datei, {Size feld = const Size(400, 300), int spalten = 5}) async {
+  final rec = ui.PictureRecorder(), c = Canvas(rec);
+  for (final (i, (name, b, mitte)) in bilder.indexed) {
+    final o = Offset((i % spalten) * feld.width, (i ~/ spalten) * feld.height);
+    c.drawImageRect(b, Rect.fromCenter(center: mitte * 3, width: feld.width, height: feld.height), o & feld, Paint());
+    (TextPainter(text: TextSpan(text: name, style: const TextStyle(color: Colors.white, fontSize: 16, fontFamily: 'Inter')), textDirection: TextDirection.ltr)..layout()).paint(c, o + const Offset(8, 6));
+  }
+  final alles = await rec.endRecording().toImage(feld.width.toInt() * spalten, feld.height.toInt() * (bilder.length / spalten).ceil());
+  File('build/bild/$datei.png')
+    ..createSync(recursive: true)
+    ..writeAsBytesSync((await alles.toByteData(format: ui.ImageByteFormat.png))!.buffer.asUint8List());
+}
+
+void _taten(String nur) {
+  testWidgets('Was sie tun', (t) async {
+    await t.runAsync(ladeSchriften);
+    const groesse = Size(420, 300);
+    t.view.physicalSize = groesse;
+    t.view.devicePixelRatio = 1;
+    final bilder = <(String, ui.Image, Offset)>[];
+    for (final MapEntry(key: kapitel, value: leute) in taten.entries) {
+      if (nur.isNotEmpty && !nur.split(',').any(kapitel.startsWith)) continue;
+      final g = (await t.runAsync(() async => (await Ermittlungen.verzeichnis()).lade(kapitel, mitgenommen: const {})))!;
+      for (final id in leute.keys) {
+        final gespraech = g.kapitel.gespraeche.firstWhere((x) => x.id == id);
+        // Alles, was die Begrüßung verlangt, und die Ereignisse, die ihre Leute erst hinstellen.
+        final ereignisse = {for (final e in g.kapitel.ereignisse) if (!gespraech.wenn.contains('!ereignis:${e.id}')) if (gespraech.wenn.contains('ereignis:${e.id}') || !g.kapitel.personen.containsKey(gespraech.person) && e.personen.containsKey(gespraech.person)) 'ereignis:${e.id}'};
+        final stand = ErmittlungsStand(g.kapitel, gemeinsam: {'m_vorspann', ...gespraech.wenn.where((w) => !w.startsWith('!')), ...ereignisse}, mitgebracht: g.mitgebracht);
+        final karte = ErmittlungsKarte(g.daten, stand, onZiel: ({stelle, person}) {});
+        final p = gespraech.person;
+        NpcView? wer() => karte.figurenAnsicht().npcs.where((n) => n.id == 'kapitel:$p' || n.id == (g.daten.npcKennung[p] ?? p)).firstOrNull;
+        if (stand.gespraechMit(p)?.id != id || wer() == null) {
+          debugPrint('$kapitel $id: ${stand.gespraechMit(p)?.id}, Platz ${wer() == null ? 'fehlt' : 'da'}, wenn ${gespraech.wenn}');
+        } else {
+          final n = wer()!;
+          karte.versetze(Platz.kachel(n.x, n.y));
+          final rahmen = GlobalKey();
+          final game = MordakteGame(session: karte);
+          await t.pumpWidget(RepaintBoundary(key: rahmen, child: Directionality(textDirection: TextDirection.ltr, child: GameWidget(key: ValueKey('$kapitel$id'), game: game))));
+          for (var i = 0; i < 45; i++) {
+            await t.pump(const Duration(milliseconds: 40));
+          }
+          final mitte = game.worldToScreen(n.x, n.y, 0.6);
+          await t.runAsync(() async => bilder.add(('$kapitel $id', await (rahmen.currentContext!.findRenderObject()! as RenderRepaintBoundary).toImage(pixelRatio: 3), mitte)));
+          await t.pumpWidget(const SizedBox());
+        }
+        await karte.dispose();
+        stand.dispose();
+      }
+    }
+    await t.runAsync(() => _tafel(bilder, 'taten', feld: const Size(260, 270), spalten: 8));
+  }, timeout: const Timeout(Duration(minutes: 9)));
 }

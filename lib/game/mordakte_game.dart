@@ -45,6 +45,7 @@ import 'scene/regie_zeichen.dart';
 import 'scene/ruhestatt.dart';
 import 'scene/schleich_zeichen.dart';
 import 'scene/ding_oeffnung.dart';
+import 'scene/sitzgelegenheit.dart';
 import 'scene/standbild.dart';
 import 'scene/static_scene.dart';
 import 'scene/wahl_zeichen.dart';
@@ -1875,10 +1876,10 @@ class MordakteGame extends Game with KeyboardEvents {
         final id = e.key.substring(2);
         final d = dist(t.x, t.y, _px, _py);
         final nah = belebt && _gruppen.inRunde(id) ? 2.0 : 4.0;
-        final sitz = _scene?.sitzplatz(t.x, t.y)?.sitz;
-        var want = _spiel?.blickVon(id) ?? (d < nah && _hasPos && _foto == null ? math.atan2(_py - t.y, _px - t.x) : sitz != null && !(belebt && _gruppen.inRunde(id)) ? sitz.blick : _foto == null && belebt ? _gruppen.blick(id, _time) : Gruppen.kamera);
+        final sitz = _scene?.sitzplatz(t.x, t.y)?.sitz?.blick ?? _spiel?.sitzt(id)?.blick;
+        var want = _spiel?.blickVon(id) ?? (d < nah && _hasPos && _foto == null ? math.atan2(_py - t.y, _px - t.x) : sitz != null && !(belebt && _gruppen.inRunde(id)) ? sitz : _foto == null && belebt ? _gruppen.blick(id, _time) : Gruppen.kamera);
         // Im Sitzen dreht sich nur der Kopf, und der nicht ganz herum.
-        if (sitz != null) want = sitz.blick + (_lerpAngle(sitz.blick, want, 1) - sitz.blick).clamp(-1.3, 1.3);
+        if (sitz != null) want = sitz + (_lerpAngle(sitz, want, 1) - sitz).clamp(-1.3, 1.3);
         t.facing = _lerpAngle(t.facing, want, math.min(1.0, dt * 4));
       }
     }
@@ -3072,8 +3073,29 @@ class MordakteGame extends Game with KeyboardEvents {
     final schlafend = {for (final w in nacht?.waechter ?? const <Waechter>[]) if (!w.wach) w.id};
     double zu(double ist, bool soll, double tempo) => soll ? math.min(1, ist + dt * tempo) : math.max(0, ist - dt * tempo);
     for (final n in _world?.npcs ?? const <NpcView>[]) {
-      final h = r?.haltungVon(n.id) ?? (schlafend.contains(n.id) || (spiel?.buecktSich(n.id) ?? false) ? Koerperhaltung.geduckt : Koerperhaltung.steht), alt = _haltungen[n.id] ?? (geduckt: 0.0, liegt: 0.0);
+      final h = r?.haltungVon(n.id) ??
+          (_schlaeft(n.id) && !_imSitzen(n)
+              ? Koerperhaltung.liegt
+              : schlafend.contains(n.id) || (spiel?.buecktSich(n.id) ?? false)
+              ? Koerperhaltung.geduckt
+              : Koerperhaltung.steht);
+      // Wer schon schläft, wenn man dazukommt, legt sich nicht erst noch hin.
+      final alt = _haltungen[n.id] ?? (geduckt: 0.0, liegt: spiel != null && h == Koerperhaltung.liegt ? 1.0 : 0.0);
       _haltungen[n.id] = (geduckt: zu(alt.geduckt, h == Koerperhaltung.geduckt, 4), liegt: zu(alt.liegt, h == Koerperhaltung.liegt, 3.2));
+    }
+  }
+
+  bool _imSitzen(NpcView n) => _scene?.sitzplatz(n.x, n.y) != null || _spiel?.sitzt(n.id) != null;
+
+  bool _schlaeft(String id) => _spiel?.spieltGerade(id) == Taetigkeit.schlafen.name;
+
+  /// Über Schlafenden steigen kleine Z auf.
+  void _zeichneTraeume(Canvas c) {
+    if (_spiel == null) return;
+    for (final n in _world?.npcs ?? const <NpcView>[]) {
+      if (!n.alive || !_schlaeft(n.id) || _nebelSicht(n.x, n.y) < 0.5) continue;
+      final o = Iso.toScreen(n.x, n.y), liegt = (_haltungen[n.id]?.liegt ?? 0) > 0.5;
+      SchleichZeichen.schlaeft(c, liegt ? RegieZeichen.kopfLiegend(o).translate(2, -9) : o.translate(4, _imSitzen(n) ? -58 : -66), _time + fnv32(n.id) % 5, 1, _ruhigeZeichen);
     }
   }
 
@@ -4196,6 +4218,20 @@ class MordakteGame extends Game with KeyboardEvents {
         ));
         continue;
       }
+      final sitzt = tr.move < 0.3 && liegt == 0 ? _spiel?.sitzt(n.id) : null;
+      if (sitzt != null) {
+        final auf = Sitzgelegenheit.values.byName(sitzt.auf);
+        items.add((
+          tiefe: tr.x + tr.y,
+          rang: 2,
+          feld: figur(o).inflate(12),
+          malen: () {
+            auf.male(c, o, scene.propPainter, east: math.cos(sitzt.blick).abs() > 0.5);
+            _fig.standing(c, o, look, facing: sitzt.blick, kopf: tr.facing, sitz: auf.hoehe, shadow: auf == Sitzgelegenheit.boden, ruhe: ruhe, taetigkeit: tat, taetigkeitsGrad: grad, taetigkeitsZeit: tz, rede: rede, traegt: traegt);
+          },
+        ));
+        continue;
+      }
       final feld = figur(o, weit: scene.wassertiefe(tr.x, tr.y) > 0);
       items.add((
         tiefe: tr.x + tr.y,
@@ -4203,8 +4239,13 @@ class MordakteGame extends Game with KeyboardEvents {
         feld: liegt > 0 ? feld.inflate(26) : feld,
         malen: () {
           if (deutlich < 1) c.saveLayer(feld.inflate(26), Paint()..color = Color.fromRGBO(0, 0, 0, deutlich));
-          Becken.waten(c, o, scene.wassertiefe(tr.x, tr.y), _time, () => _inHaltung(c, n.id, o, (hocke) => _fig.standing(c, o, look,
-              hocke: hocke, facing: blick, walk: tr.walk, moveAmt: tat == Taetigkeit.tanz ? math.min(0.28, tr.move) : tr.move, ruhe: ruhe, taetigkeit: tat, taetigkeitsGrad: grad, taetigkeitsZeit: tz, rede: rede, traegt: traegt)));
+          final zugedeckt = liegt > 0.5 && tat == Taetigkeit.schlafen;
+          if (zugedeckt) RuhestattMaler.schatten(c, o);
+          Becken.waten(c, o, scene.wassertiefe(tr.x, tr.y), _time, () => _inHaltung(c, n.id, o, (hocke) {
+                _fig.standing(c, o, look,
+                    shadow: !zugedeckt, hocke: hocke, facing: zugedeckt ? math.pi / 4 : blick, walk: tr.walk, moveAmt: tat == Taetigkeit.tanz ? math.min(0.28, tr.move) : tr.move, ruhe: ruhe, taetigkeit: tat, taetigkeitsGrad: grad, taetigkeitsZeit: tz, rede: rede, traegt: traegt);
+                if (zugedeckt) RuhestattMaler.zudecken(c, o, fnv32(n.id), _time);
+              }));
           if (deutlich < 1) c.restore();
         },
       ));
@@ -4606,6 +4647,7 @@ class MordakteGame extends Game with KeyboardEvents {
     _zeichneLeuchtzeichen(c);
     _zeichneWahl(c, scene, cull);
     _zeichneVorfuehrung(c);
+    _zeichneTraeume(c);
     if (_teilchen.isNotEmpty) _zeichneKleineEffekte(c);
     // Augen des Schattens
     final sh = w?.shadow;

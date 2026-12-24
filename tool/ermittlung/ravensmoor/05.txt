@@ -27,7 +27,7 @@ Doktor Marsh setzt ihren Hut auf. Sehr gerade.
 aerztin: Bemühen Sie sich nicht. Ich finde den Weg.
 = Don't trouble yourselves. I know the way.
 
-@personen aerztin=am_kellerregal witwe=22.5/10.5 neffe=23.4/4.6 anwalt=5.5/4.5 koechin=bei_koechin gaertner=vor_dem_portal zofe=bei_zofe butler=an_der_anrichte edmund=bei_edmund
+@personen aerztin=am_kellerregal witwe=22.5/10.5 neffe=21.5/4.5 anwalt=5.5/4.5 koechin=bei_koechin gaertner=vor_dem_portal zofe=bei_zofe butler=an_der_anrichte edmund=bei_edmund
 
 // ---------------------------------------------------------------- Ziele
 
