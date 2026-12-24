@@ -731,32 +731,40 @@ class _WiderlegtMomentState extends State<WiderlegtMoment> with SingleTickerProv
         );
         return MFokusFang(
           onZurueck: _weiter,
-          child: Transform.translate(
-            offset: Offset(nach, nach * 0.4),
-            child: MFilmszene(
-              bild: const Verhoerlampe.dahinter(),
-              onTippen: _weiter,
-              figuren: ExcludeSemantics(
-                child: LayoutBuilder(
-                  builder: (context, box) {
-                    // Wer verhört wird, bleibt sitzen, wo die Lampe hängt.
-                    final gross = breit ? (box.maxHeight * 0.95).clamp(80.0, 620.0) : (box.maxHeight * 0.98).clamp(60.0, box.maxWidth * 1.02);
-                    return Stack(
-                      clipBehavior: Clip.none,
-                      children: [
-                        Positioned(
-                          left: box.maxWidth * (breit ? Verhoerlampe.mitteBreit : 0.5) - gross / 2,
-                          bottom: 0,
-                          child: LebendesPortrait(look: widget.sprecher.look, size: gross, stimmung: strich > 0.4 ? PortraitStimmung.erschrocken : PortraitStimmung.misstrauisch, kante: f.signal, accent: f.signal),
-                        ),
-                      ],
-                    );
-                  },
+          // Der Raum bleibt stehen, in dem verhört wird: dieselbe Dunkelheit und dieselbe Lampe wie im Verhör.
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              IgnorePointer(child: ColoredBox(color: Color.lerp(f.grund, Colors.black, 0.3)!.withValues(alpha: 0.72))),
+              const Verhoerlampe.dahinter(),
+              Transform.translate(
+                offset: Offset(nach, nach * 0.4),
+                child: MFilmszene(
+                  durchsichtig: true,
+                  onTippen: _weiter,
+                  figuren: ExcludeSemantics(
+                    child: LayoutBuilder(
+                      builder: (context, box) {
+                        // Wer verhört wird, bleibt sitzen, wo die Lampe hängt.
+                        final gross = breit ? (box.maxHeight * 0.95).clamp(80.0, 620.0) : (box.maxHeight * 0.98).clamp(60.0, box.maxWidth * 1.02);
+                        return Stack(
+                          clipBehavior: Clip.none,
+                          children: [
+                            Positioned(
+                              left: box.maxWidth * (breit ? Verhoerlampe.mitteBreit : 0.5) - gross / 2,
+                              bottom: 0,
+                              child: LebendesPortrait(look: widget.sprecher.look, size: gross, stimmung: strich > 0.4 ? PortraitStimmung.erschrocken : PortraitStimmung.misstrauisch, kante: f.signal, accent: f.signal),
+                            ),
+                          ],
+                        );
+                      },
+                    ),
+                  ),
+                  text: texte,
+                  aktionen: [MKnopf(text: l.ermittlung_weiter, icon: Icons.chevron_right_rounded, onPressed: _weiter)],
                 ),
               ),
-              text: texte,
-              aktionen: [MKnopf(text: l.ermittlung_weiter, icon: Icons.chevron_right_rounded, onPressed: _weiter)],
-            ),
+            ],
           ),
         );
       },

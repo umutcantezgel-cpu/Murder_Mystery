@@ -7,15 +7,14 @@ import 'package:mordakte_core/mordakte_core.dart' show LookDef;
 import 'package:provider/provider.dart';
 
 import '../app/router.dart';
+import '../detektei/dienstausweis.dart' show detektivAussehen;
 import '../ermittlung/bausteine.dart';
 import '../ermittlung/beweishand.dart';
 import '../ermittlung/fenster.dart' show HilfeSatz;
 import '../ermittlung/gespraech.dart' show Fragestreifen;
 import '../ermittlung/kapitel.dart';
-import '../ermittlung/laden.dart';
 import '../ermittlung/stand.dart';
 import '../ermittlung/zitat.dart';
-import '../game/detektiv_look.dart';
 import '../klang/geschichte.dart';
 import '../klang/klang.dart';
 import '../l10n/lookup.dart';
@@ -42,7 +41,7 @@ class GerichtSeite extends StatefulWidget {
 class _GerichtSeiteState extends State<GerichtSeite> {
   late final MetaStore _meta = context.read<MetaStore>();
   Verhandlung? _v;
-  late LookDef _ich;
+  late final LookDef _ich = detektivAussehen(_meta);
   late Prozess _p;
   bool _zu = false;
 
@@ -72,10 +71,6 @@ class _GerichtSeiteState extends State<GerichtSeite> {
   Future<void> _lade() async {
     final da = (await Verhandlung.vorladungen()).where((x) => x.akte == widget.akte && _meta.ermittlungFertig(x.nach) != null).isNotEmpty;
     final v = da ? await Verhandlung.laden(_meta, widget.akte) : null;
-    if (v != null) {
-      final kanon = (await Ermittlungen.ort(widget.akte)).kanon;
-      _ich = detektivLook(kanon.figur((kanon.figurenJson['detektiv'] as Map)['id'] as String)!, null);
-    }
     if (!mounted) return;
     setState(() {
       _zu = v == null;

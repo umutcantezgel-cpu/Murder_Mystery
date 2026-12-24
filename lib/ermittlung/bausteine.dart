@@ -539,7 +539,8 @@ class _LesungState extends State<Lesung> {
           if (_funde && FundeTisch.passt(context))
             FundeTisch(neu: widget.neu, quelle: widget.quelle ?? (_) => (wer: null, wo: null), onFertig: _weiter)
           else
-            st == null ? szene(false) : ListenableBuilder(listenable: st, builder: (_, _) => szene(jetzt?.wer != null && st.klingt(jetzt!.wer, jetzt.text))),
+            // Auch ohne Stimme derselbe Aufbau: Kommt sie mitten in der Szene an, bleibt das Bild stehen.
+            ListenableBuilder(listenable: Listenable.merge([st]), builder: (_, _) => szene(jetzt?.wer != null && (st?.klingt(jetzt!.wer, jetzt.text) ?? false))),
         ],
       ),
     );

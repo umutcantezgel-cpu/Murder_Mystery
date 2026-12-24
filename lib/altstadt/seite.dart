@@ -20,6 +20,7 @@ import '../handgriffe/handgriff_szene.dart';
 import '../klang/geschichte.dart';
 import '../klang/klang.dart';
 import '../l10n/lookup.dart';
+import '../detektei/dienstausweis.dart' show detektivAussehen;
 import '../meta/meta_store.dart';
 import '../party/daten.dart';
 import '../stil/stil.dart';
@@ -135,6 +136,7 @@ class AltstadtSeiteState extends State<AltstadtSeite> with WidgetsBindingObserve
     final alt = _karte;
     setState(() {
       _karte = StadtKarte(daten, leben!, onTat: _tat, bei: bei, blick: blick)
+        ..eigenesAussehen = detektivAussehen(context.read<MetaStore>())
         ..bewegungReduziert = MBewegung.ruhig(context)
         ..halte(true);
       _geladen = true;
