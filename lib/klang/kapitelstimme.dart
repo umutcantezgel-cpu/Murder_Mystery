@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
+import 'package:mordakte_klang/mordakte_klang.dart' show musikDatei;
 
 import 'aufnahmen.dart';
 import 'klang.dart';
@@ -41,7 +42,14 @@ class Kapitelstimme extends ChangeNotifier {
     final pfad = datei(kapitel);
     if (!(Aufnahmen.instanz.da?.call(pfad) ?? true)) return Kapitelstimme.stumm(kapitel);
     try {
-      return Kapitelstimme.aus(kapitel, await Klang.instanz.rohdaten(pfad));
+      final stimme = Kapitelstimme.aus(kapitel, await Klang.instanz.rohdaten(pfad));
+      // Handys holen die Geräusche des Kapitels, bevor die erste Zeile sie braucht.
+      Aufnahmen.instanz.bald?.call({
+        for (final (_, _, _, klaenge) in stimme._zeilen.values)
+          for (final e in klaenge)
+            if (Klang.szenenDatei(e.klang) case final d?) 'assets/klang/${musikDatei(d)}',
+      });
+      return stimme;
     } catch (_) {
       return Kapitelstimme.stumm(kapitel);
     }

@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:math' as math;
 import 'dart:ui';
 
+import 'package:flutter/foundation.dart' show setEquals;
 import 'package:mordakte_core/mordakte_core.dart';
 import 'package:mordakte_core/runden.dart' hide KartenQuelle;
 
@@ -19,7 +20,7 @@ import 'stand.dart';
 /// Die Spielwelt eines Ermittlungskapitels: frei begehbar, mit den Stellen und
 /// Personen des Kapitels. Laufen, Antippen, Tasten und Controller erledigt der
 /// Renderer; wer angesprochen oder untersucht wird, meldet [onZiel].
-class ErmittlungsKarte extends WeltSzene implements GefuehrteSzene {
+class ErmittlungsKarte extends WeltSzene implements GefuehrteSzene, SzenenEbenen {
   ErmittlungsKarte(PartyDaten daten, this.stand, {required this.onZiel, this.onDing, this.runde}) : super(daten, const _KeinAbend()) {
     _welt = _baue();
     // Der Stand kann von einer älteren Karte stammen: Wer jetzt in einer Wand stünde, beginnt am Anfang.
@@ -43,7 +44,10 @@ class ErmittlungsKarte extends WeltSzene implements GefuehrteSzene {
   final void Function(Ertrag e)? onDing;
 
   late final Timer _timer;
-  late final ScenarioDef _welt;
+  late ScenarioDef _welt;
+
+  /// Räume, die in [_welt] gerade fehlen.
+  late Set<String> _fort;
 
   /// Solange ein Fenster offen ist, steht der Detektiv still.
   bool _still = false;
@@ -115,12 +119,14 @@ class ErmittlungsKarte extends WeltSzene implements GefuehrteSzene {
     final g = daten.kanon.graph, titel = s.titel.toLowerCase(), raum = g.raumAn(p.$1, p.$2)?.id;
     if (g.einrichtung.containsKey(s.platz.ort) || g.tueren.containsKey(s.platz.ort)) return Offset(p.$1, p.$2);
     Offset? best;
-    var wert = 1.7;
+    var wert = double.infinity;
     for (final e in g.einrichtung.values) {
       final x = e.x + 0.5, y = e.y + 0.5, d = dist(x, y, p.$1, p.$2);
-      final genannt = e.name.toLowerCase().split(RegExp('[^a-zäöüß]+')).any((w) => w.length > 3 && titel.contains(w));
-      final w = genannt ? d - 1.6 : d;
-      if (w < wert && g.raumAn(x, y)?.id == raum) (best, wert) = (Offset(x, y), w);
+      // Das längste gemeinsame Wort zählt am meisten: „Dein Schreibtisch“ meint nicht „Dein Stuhl“.
+      final wort = e.name.toLowerCase().split(RegExp('[^a-zäöüß]+')).where((w) => w.length > 3 && titel.contains(w)).fold(0, (l, w) => math.max(l, w.length));
+      if (d >= (wort > 0 ? 3.3 : 1.7) || g.raumAn(x, y)?.id != raum) continue;
+      final w = wort > 0 ? d - 1.6 - wort * 0.1 : d;
+      if (w < wert) (best, wert) = (Offset(x, y), w);
     }
     return best ?? Offset(p.$1, p.$2);
   }
@@ -135,6 +141,9 @@ class ErmittlungsKarte extends WeltSzene implements GefuehrteSzene {
     return frei.center + (Iso.toScreen(ziel.dx, ziel.dy, 0.5) - (Iso.toScreen(ziel.dx, ziel.dy, 0.9) + Iso.toScreen(detektivX, detektivY, 0.9)) / 2) * zoom;
   }
 
+  /// Der Plan des Orts, wie er gerade ist: ohne Räume, die noch fehlen.
+  RaumGraph get plan => daten.kanon.graph.ohne(_fort);
+
   /// Wo man steht, in Kacheln: für den Grundriss.
   Offset get wo => Offset(detektivX, detektivY);
 
@@ -142,6 +151,7 @@ class ErmittlungsKarte extends WeltSzene implements GefuehrteSzene {
 
   /// Kommt man hinein? Nicht, solange alle Türen dorthin verschlossen sind.
   bool betretbar(String raum) {
+    if (_fort.contains(raum)) return false;
     final tueren = daten.kanon.graph.tueren.values.where((t) => t.von == raum || t.nach == raum);
     return raum == raumHier || tueren.isEmpty || tueren.any((t) => !stand.verschlossen(t.id));
   }
@@ -186,11 +196,14 @@ class ErmittlungsKarte extends WeltSzene implements GefuehrteSzene {
 
   ScenarioDef _baue() {
     final k = stand.kapitel;
+    _fort = stand.verborgen;
     final w = k.wetter || k.ereignisse.any((e) => e.wetter == true) ? daten.szenario : daten.szenario.ohneWetter();
-    return w.mit(
+    final welt = w.ohneRaeume(_fort);
+    _fassungen.add(welt.id);
+    return welt.mit(
       hotspots: [
         for (final s in k.stellen)
-          if (_punkt(s.platz) case (final x, final y))
+          if (_punkt(s.platz) case (final x, final y) when !_fort.contains(daten.kanon.graph.raumAn(x, y)?.id))
             HotspotDef(id: s.id, name: _fest(s.titel), x: x.floor(), y: y.floor(), kind: HotspotKind.search, searchMs: null, requires: Requirement.fromJson(null), fromChapter: 1, ghost: false),
       ],
       suspects: [
@@ -207,8 +220,22 @@ class ErmittlungsKarte extends WeltSzene implements GefuehrteSzene {
   @override
   ScenarioDef? get scenario => _welt;
 
+  /// Mit und ohne den fehlenden Raum ist es derselbe Ort: Der Renderer blendet um, statt neu anzufliegen.
+  @override
+  Set<String> get ebenenSzenarien => stand.kapitel.verborgen.isEmpty ? const {} : _fassungen;
+  final Set<String> _fassungen = {};
+
+  @override
+  String get fallSzenarioId => _welt.id;
+
   void _neu() {
-    if (!entsorgt) zeigeFall();
+    if (entsorgt) return;
+    // Ein Raum kommt dazu oder verschwindet: Die Welt wird neu gebaut, der Renderer blendet hinüber.
+    if (!setEquals(_fort, stand.verborgen)) {
+      _welt = _baue();
+      _dinge = _alleDinge();
+    }
+    zeigeFall();
   }
 
   /// Kennung der Person im Renderer.
@@ -275,17 +302,19 @@ class ErmittlungsKarte extends WeltSzene implements GefuehrteSzene {
   static const _weich = {'sofa', 'armchair', 'seat', 'bed', 'bookshelf'};
 
   /// Kachel → Kennung und Art aller Dinge, die sich benutzen lassen.
-  late final Map<(int, int), ({String id, String name, PropDef? moebel})> _dinge = () {
+  late Map<(int, int), ({String id, String name, PropDef? moebel})> _dinge = _alleDinge();
+
+  Map<(int, int), ({String id, String name, PropDef? moebel})> _alleDinge() {
     final g = daten.kanon.graph;
     final moebel = {for (final p in _welt.map.props) (p.x, p.y): p};
     return {
       for (final e in g.einrichtung.values)
         if (moebel[(e.x, e.y)] case final p? when DingOeffnung.kann(p) || _lichter.contains(p.type)) (e.x, e.y): (id: e.id, name: e.name, moebel: p),
       for (final t in g.tueren.values)
-        if (stand.kapitel.dinge.containsKey(t.id))
+        if (stand.kapitel.dinge.containsKey(t.id) && !_fort.contains(t.von) && !_fort.contains(t.nach))
           for (final k in t.kacheln) (k.x, k.y): (id: t.id, name: t.name, moebel: null),
     };
-  }();
+  }
 
   /// Möbel, an denen etwas untersucht wurde, bleiben offen stehen.
   bool _untersucht(String id) => stand.kapitel.stellen.any((s) => s.platz.ort == id && stand.weiss('stelle:${s.id}'));

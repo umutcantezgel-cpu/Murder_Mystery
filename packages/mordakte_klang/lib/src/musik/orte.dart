@@ -12,7 +12,7 @@ Iterable<double> _zeiten(KlangZufall z, double von, double bis, double schritt, 
 
 /// Eine Stimme ohne Worte: Sägezahn durch zwei Formanten, im Takt der Silben.
 /// Aus der Ferne und im Hall klingt sie nach Leuten, aus der Nähe nach nichts.
-Probe _murmeln(KlangZufall z, double dauer, double f0) {
+Probe murmeln(KlangZufall z, double dauer, double f0) {
   final p = Float64List(_n(dauer));
   final s = Schwinger(z.naechste()), hoehe = Wanderer(z, 3), f1 = Filter.band(500, q: 5), f2 = Filter.band(1400, q: 6);
   final silben = 4.2 + 1.4 * z.naechste(), pausen = 1.6 + 1.4 * z.naechste();
@@ -198,7 +198,7 @@ Bus atmoBahnsteig() {
   // Leute.
   for (var k = 0; k < 26; k++) {
     final dauer = 3.0 + 3 * z.naechste();
-    halle.mische(_murmeln(z, dauer, z.naechste() < 0.5 ? 105 + 40 * z.naechste() : 185 + 60 * z.naechste()), _n((43.5 - dauer) * z.naechste()), g: 0.055 + 0.05 * z.naechste(), lage: 0.9 * z.rauschen());
+    halle.mische(murmeln(z, dauer, z.naechste() < 0.5 ? 105 + 40 * z.naechste() : 185 + 60 * z.naechste()), _n((43.5 - dauer) * z.naechste()), g: 0.055 + 0.05 * z.naechste(), lage: 0.9 * z.rauschen());
   }
   for (final (ab, von, bis, takt) in const [(4.2, 0.8, -0.2, 0.41), (20.6, -0.5, 0.6, 0.47), (34.1, 0.7, 0.1, 0.38)]) {
     for (var k = 0; k < 11; k++) {
@@ -569,7 +569,7 @@ Bus atmoKairo() {
   final gasse = _bett(n, z, [() => Filter.band(620, q: 0.5), () => Filter.tief(1500)], gleich: 0.25, huelle: (i) => 0.15 * (0.4 + 0.8 * leben.bei(i)));
   // Leute in der Gasse, keiner davon meint uns.
   for (final (ab, dauer, f0, lage, g) in const [(0.6, 7.5, 118.0, -0.5, 0.10), (6.8, 6.0, 205.0, 0.4, 0.06), (15.0, 9.0, 131.0, 0.2, 0.09), (22.0, 7.0, 226.0, -0.4, 0.05), (30.5, 8.0, 109.0, 0.5, 0.10), (36.0, 5.5, 190.0, -0.1, 0.06)]) {
-    gasse.mische(_murmeln(z, dauer, f0), _n(ab), g: g, lage: lage);
+    gasse.mische(murmeln(z, dauer, f0), _n(ab), g: g, lage: lage);
   }
   // Der Händler: zwei Töne, der zweite so lang, wie der Atem reicht.
   for (final (ab, um, lage) in const [(4.0, 1.0, -0.3), (18.6, 1.03, 0.1), (33.4, 0.98, 0.45)]) {
@@ -638,7 +638,7 @@ Bus atmoGartenfest() {
   for (var k = 0; k < 17; k++) {
     final ab = 40 * z.naechste(), dauer = 2.4 + 4.5 * z.naechste(), frau = k.isOdd;
     if (ab + dauer > 43.5) continue;
-    leute.mische(_murmeln(z, dauer, (frau ? 195 : 112) * (0.92 + 0.2 * z.naechste())), _n(ab), g: (0.05 + 0.06 * z.naechste()) * (0.6 + 0.5 * laune.bei(_n(ab))), lage: -0.8 + 1.6 * z.naechste());
+    leute.mische(murmeln(z, dauer, (frau ? 195 : 112) * (0.92 + 0.2 * z.naechste())), _n(ab), g: (0.05 + 0.06 * z.naechste()) * (0.6 + 0.5 * laune.bei(_n(ab))), lage: -0.8 + 1.6 * z.naechste());
   }
   // Gelächter: drei, vier Stimmen, jede mit ihrem eigenen Hahaha.
   for (final (ab, zahl, lage) in const [(10.4, 4, -0.45), (24.8, 3, 0.5), (36.2, 5, 0.1)]) {
@@ -951,7 +951,7 @@ Bus atmoCafe() {
   final innen = Bus(n);
   for (var k = 0; k < 30; k++) {
     final dauer = 2.4 + 3.4 * z.naechste(), ab = (41.4 - dauer) * z.naechste();
-    innen.mische(_murmeln(z, dauer, z.naechste() < 0.55 ? 104 + 38 * z.naechste() : 180 + 70 * z.naechste()), _n(ab), g: (0.05 + 0.05 * z.naechste()) * (0.6 + 0.6 * leben.bei(_n(ab))), lage: 0.9 * z.rauschen());
+    innen.mische(murmeln(z, dauer, z.naechste() < 0.55 ? 104 + 38 * z.naechste() : 180 + 70 * z.naechste()), _n(ab), g: (0.05 + 0.05 * z.naechste()) * (0.6 + 0.6 * leben.bei(_n(ab))), lage: 0.9 * z.rauschen());
   }
   // Löffel und Tassen, meistens zu zweit.
   for (var k = 0; k < 21; k++) {

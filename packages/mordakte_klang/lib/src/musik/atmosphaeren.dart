@@ -4,9 +4,16 @@ import 'dart:typed_data';
 import '../zufall.dart';
 import 'grund.dart';
 import 'instrumente.dart';
+import 'menge.dart';
 import 'pult.dart';
+import 'stuecke/altstadt.dart' show iljasGeige;
 
+part 'fruehling.dart';
+part 'gipfel.dart';
+part 'haus.dart';
 part 'orte.dart';
+part 'stadt.dart';
+part 'theater.dart';
 
 /// Atmosphären der Akten: nahtlose Stereo-Schleifen, lang genug, dass sich
 /// kein Muster einprägt (Dateiname ohne Endung → Erzeuger).
@@ -58,6 +65,32 @@ final Map<String, Bus Function()> stereoAtmosphaeren = {
   // Die Birnen sind herausgedreht.
   'atmo_dunkelmaske': () => atmoSpiegel(dunkel: true),
   'atmo_lautlos': atmoLautlos,
+  // Die freie Altstadt
+  'atmo_altstadt': atmoAltstadt,
+  'atmo_altstadt_abend': () => atmoAltstadt(abend: true),
+  'atmo_altstadt_regen': () => atmoAltstadt(regen: true),
+  'atmo_altstadt_schnee': () => atmoAltstadt(schnee: true),
+  'atmo_lichterfest': atmoLichterfest,
+  'atmo_buchladen': atmoBuchladen,
+  // Heiligabend und das Haus am Hang
+  'atmo_haus': atmoHaus,
+  'atmo_hanghaus': atmoHanghaus,
+  // Die Kammerspiele am Markt
+  'atmo_saal': atmoSaal,
+  'atmo_saalstill': atmoSaalstill,
+  'atmo_leerbuehne': atmoLeerbuehne,
+  // Silvester auf der Tannenhöhe
+  'atmo_tannenhoehe': atmoTannenhoehe,
+  'atmo_hundert': atmoHundert,
+  'atmo_rotlicht': atmoRotlicht,
+  'atmo_mast': atmoMast,
+  'atmo_neujahr': atmoNeujahr,
+  'atmo_hundertschlafen': atmoHundertschlafen,
+  'atmo_neujahrsmorgen': atmoNeujahrsmorgen,
+  'atmo_brueckenstrasse': atmoBrueckenstrasse,
+  'atmo_taustube': atmoTaustube,
+  'atmo_hafen': atmoHafen,
+  'atmo_unterdeck': atmoUnterDeck,
 };
 
 /// Zufallskurve in [0, 1], deren Ende an den Anfang anschließt.

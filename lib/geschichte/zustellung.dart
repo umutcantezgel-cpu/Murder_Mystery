@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
@@ -9,6 +10,7 @@ import '../app/router.dart';
 import '../handgriffe/handgriff_szene.dart';
 import '../handgriffe/raetsel_szene.dart';
 import '../klang/geschichte.dart';
+import '../klang/poststimme.dart';
 import '../l10n/lookup.dart';
 import '../l10n/sprache.dart';
 import '../meta/meta_store.dart';
@@ -113,6 +115,24 @@ class _ZustellungSeiteState extends State<ZustellungSeite> {
   final Set<int> _offen = {};
   final Set<int> _gelesen = {};
   final Map<int, Object> _staende = {};
+  Poststimme? _stimme;
+
+  @override
+  void initState() {
+    super.initState();
+    unawaited(_fall.then((z) {
+      if (z == null || !mounted) return;
+      final meta = context.read<MetaStore>();
+      setState(() => _stimme = Poststimme(id: z.id, nach: z.nach, text: z.text, halb: z.halb, ganz: z.ganz, antwort: z.antwort));
+      if (!meta.geschichteGetan(z.schritt(0))) _stimme!.gleich(Poststelle.zettel, const Duration(milliseconds: 1200));
+    }));
+  }
+
+  @override
+  void dispose() {
+    _stimme?.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -155,6 +175,7 @@ class _ZustellungSeiteState extends State<ZustellungSeite> {
                       onPressed: () {
                         meta.setzeGeschichte(z.zugestellt);
                         Kapitelton.fund();
+                        _stimme?.gleich(Poststelle.antwort, const Duration(milliseconds: 1600));
                       },
                     ),
                 ],
@@ -162,7 +183,7 @@ class _ZustellungSeiteState extends State<ZustellungSeite> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    if (fertig) ...[_antwort(l, z), const SizedBox(height: MMass.s32)],
+                    if (fertig) ...[_antwort(l, z), PostVorlesen(stimme: _stimme, stelle: Poststelle.antwort), const SizedBox(height: MMass.s32)],
                     _tisch(l, z),
                     const SizedBox(height: MMass.s24),
                     if (!alleGelesen)
@@ -188,7 +209,10 @@ class _ZustellungSeiteState extends State<ZustellungSeite> {
     final marke = l.geschichte_schritt(i + 1, z.schritte.length);
     void richtig() {
       meta.setzeGeschichte(z.schritt(i));
-      i == z.schritte.length - 1 ? Kapitelton.haelfte() : Kapitelton.fund();
+      if (i < z.schritte.length - 1) return Kapitelton.fund();
+      // Das Blatt ist ganz: Jetzt hört man, wer es geschrieben hat.
+      Kapitelton.haelfte();
+      _stimme?.gleich(Poststelle.ganz, const Duration(milliseconds: 2600));
     }
 
     if (s.aufgabe case final a?) {
@@ -199,6 +223,7 @@ class _ZustellungSeiteState extends State<ZustellungSeite> {
 
   /// Öffnet die Szene über dem ganzen Bildschirm. Wer zurückgeht, findet seinen Zwischenstand wieder.
   Future<void> _anfassen(int i, Postaufgabe a, VoidCallback richtig) async {
+    _stimme?.halt();
     final geschafft = await Navigator.of(context).push<bool>(
       PageRouteBuilder(
         transitionDuration: MBewegung.langsam(context),
@@ -225,6 +250,7 @@ class _ZustellungSeiteState extends State<ZustellungSeite> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             HalbesBlatt(halb: z.halb, zeilen: z.ganz, unten: z.halb.last == z.ganz.last, ganz: ganz),
+            PostVorlesen(stimme: _stimme, stelle: ganz ? Poststelle.ganz : Poststelle.zettel),
             const SizedBox(height: MMass.s20),
             for (final t in z.text) Padding(padding: const EdgeInsets.only(bottom: MMass.s8), child: Text(t, style: MSchrift.von(context).text)),
           ],

@@ -16,7 +16,13 @@ const klangtexte = {
   'donner', 'klopfen', 'telefon', 'turmglocke', 'streichholz', 'wecker',
   // Laute aus der Ferne (`fernNamen`).
   'fern_kauz', 'fern_hund', 'fern_knarz', 'fern_schritte', 'fern_tuer', 'fern_kette', 'fern_laden', 'fern_heizung', 'fern_auto', 'fern_bahn', 'fern_pfiff', 'fern_weiche',
-  'fern_windspiel', 'fern_kamel', 'fern_gueterzug', 'fern_brandung', 'fern_palme', 'fern_seil', 'fern_eis',
+  'fern_windspiel', 'fern_kamel', 'fern_gueterzug', 'fern_brandung', 'fern_palme', 'fern_seil', 'fern_eis', 'fern_turm',
+  // Wen man hört, bevor man ihn sieht (`Klangquellen`), je Begegnung einmal.
+  'quelle_geige', 'quelle_fegen', 'quelle_kasper', 'quelle_walzerschritte', 'quelle_kinder', 'quelle_tippen', 'quelle_gans', 'quelle_klavier', 'quelle_klaviertief', 'quelle_schnarchen',
+  'quelle_bleche', 'quelle_viertakt', 'quelle_schluesselbein', 'quelle_radiokind', 'quelle_brummer', 'quelle_summen', 'quelle_hauskonzert', 'quelle_fahrstuhl',
+  'quelle_foyer', 'quelle_huestuhr', 'quelle_naehmaschine', 'quelle_rohrklopfen', 'quelle_hoererpendelt',
+  'quelle_einzeltoene', 'quelle_marcyszimmer', 'quelle_rohrwand',
+  'quelle_vermittlung', 'quelle_notstrom', 'quelle_schlafradio', 'quelle_rositippt',
   // Womit sich jemand im Verhör verrät.
   'regung_stuhl', 'regung_stoff', 'regung_finger', 'regung_ring', 'regung_fuss', 'regung_glas', 'regung_uhr', 'regung_geschirr', 'regung_seide', 'regung_taste', 'regung_schere', 'regung_gans', 'regung_summen', 'regung_stoppuhr',
 };

@@ -66,15 +66,19 @@ class ScenarioDef {
   /// Dieselbe Welt mit anderen Untersuchungsstellen und Personen (Ermittlungskapitel).
   ScenarioDef mit({required List<HotspotDef> hotspots, required List<SuspectDef> suspects}) => _kopie(hotspots: hotspots, suspects: suspects);
 
-  ScenarioDef _kopie({ThemeDef? theme, List<HotspotDef>? hotspots, List<SuspectDef>? suspects}) => ScenarioDef(
-        id: id,
+  /// Dieselbe Welt, in der einige Räume fehlen, etwa eine Barkasse, die noch unterwegs ist. Sie hat eine
+  /// eigene Kennung, damit der Renderer sie als andere Szene erkennt.
+  ScenarioDef ohneRaeume(Set<String> weg) => weg.isEmpty ? this : _kopie(id: '$id/ohne_${(weg.toList()..sort()).join('_')}', map: map.ohne(weg));
+
+  ScenarioDef _kopie({String? id, ThemeDef? theme, MapDef? map, List<HotspotDef>? hotspots, List<SuspectDef>? suspects}) => ScenarioDef(
+        id: id ?? this.id,
         title: title,
         tagline: tagline,
         synopsis: synopsis,
         difficulty: difficulty,
         minutes: minutes,
         theme: theme ?? this.theme,
-        map: map,
+        map: map ?? this.map,
         hotspots: hotspots ?? this.hotspots,
         items: items,
         victim: victim,
@@ -238,6 +242,32 @@ class MapDef {
   }
 
   late final Map<String, RoomDef> roomById = {for (final r in rooms) r.id: r};
+
+  /// Dieselbe Karte ohne die Räume [weg]: Wo sie lagen, ist nichts mehr, und ihre Türen sind wieder Wand.
+  MapDef ohne(Set<String> weg) {
+    final fort = [for (final r in rooms) if (weg.contains(r.id)) r];
+    if (fort.isEmpty) return this;
+    bool drin(RoomDef r, int x, int y) => x >= r.x && y >= r.y && x < r.x + r.w && y < r.y + r.h;
+    bool frei(int x, int y) => fort.any((r) => drin(r, x, y));
+    bool boden(int x, int y) => charAt(x, y) == TileChar.floor && !frei(x, y);
+    String zeichen(int x, int y) {
+      final c = charAt(x, y);
+      if (frei(x, y)) return TileChar.void_;
+      if (c == TileChar.void_ || c == TileChar.floor) return c;
+      if (![for (var dy = -1; dy <= 1; dy++) for (var dx = -1; dx <= 1; dx++) boden(x + dx, y + dy)].contains(true)) return TileChar.void_;
+      final tuer = c == TileChar.door || c == TileChar.lockedDoor;
+      return tuer && (frei(x + 1, y) || frei(x - 1, y) || frei(x, y + 1) || frei(x, y - 1)) ? TileChar.wall : c;
+    }
+
+    return MapDef(
+      rows: [for (var y = 0; y < height; y++) [for (var x = 0; x < width; x++) zeichen(x, y)].join()],
+      rooms: [for (final r in rooms) if (!weg.contains(r.id)) r],
+      props: [for (final p in props) if (!frei(p.x, p.y)) p],
+      spawn: spawn,
+      councilRoom: weg.contains(councilRoom) ? rooms.firstWhere((r) => !weg.contains(r.id)).id : councilRoom,
+      bauten: bauten,
+    );
+  }
 
   factory MapDef.fromJson(Map<String, dynamic> j) => MapDef(
         rows: (j['rows'] as List).cast<String>(),

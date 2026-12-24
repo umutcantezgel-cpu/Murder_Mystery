@@ -6622,7 +6622,7 @@ abstract class L {
   /// Untertitel für Geräusche, kurz, ohne Punkt
   ///
   /// In de, this message translates to:
-  /// **'{name, select, donner{Donner grollt} klopfen{Es klopft} telefon{Das Telefon klingelt} turmglocke{Die Turmuhr schlägt} streichholz{Ein Streichholz zischt} wecker{Der Wecker klingelt} fern_kauz{Ein Käuzchen ruft} fern_hund{In der Ferne bellt ein Hund} fern_knarz{Holz knarrt} fern_schritte{Schritte im Stock darüber} fern_tuer{Irgendwo fällt eine Tür ins Schloss} fern_kette{Eine Kette rasselt} fern_laden{Ein Fensterladen klappert} fern_heizung{Die Heizung klopft} fern_auto{Draußen fährt ein Wagen vorbei} fern_bahn{Die Straßenbahn klingelt} fern_pfiff{Die Lokomotive pfeift} fern_weiche{Der Zug poltert über eine Weiche} fern_windspiel{Ein Windspiel klingt} fern_kamel{Ein Kamel beschwert sich} fern_gueterzug{Auf dem Bahndamm fährt ein Güterzug vorbei} fern_brandung{Eine Welle bricht am Strand} fern_palme{Eine Bö fährt in die Palmen} fern_seil{Die Seile am Sendemast singen} fern_eis{Eis fällt vom Sendemast} regung_stuhl{Ein Stuhl knarrt} regung_stoff{Ein Ärmel wird glatt gestrichen} regung_finger{Finger trommeln auf den Tisch} regung_ring{Ein Ring schlägt an die Tischkante} regung_fuss{Ein Schuh scharrt unter dem Tisch} regung_uhr{Eine Taschenuhr tickt} regung_geschirr{Geschirr klappert} regung_seide{Seide raschelt} regung_taste{Eine Schreibmaschine klackt} regung_schere{Eine kleine Schere klappt zu} regung_glas{Ein Glas wird verschoben} regung_gans{Im Kasten schnattert es} regung_summen{Zwei Töne lang wird gesummt} regung_stoppuhr{Eine Stoppuhr klickt} other{}}'**
+  /// **'{name, select, donner{Donner grollt} klopfen{Es klopft} telefon{Das Telefon klingelt} turmglocke{Die Turmuhr schlägt} streichholz{Ein Streichholz zischt} wecker{Der Wecker klingelt} fern_kauz{Ein Käuzchen ruft} fern_hund{In der Ferne bellt ein Hund} fern_knarz{Holz knarrt} fern_schritte{Schritte im Stock darüber} fern_tuer{Irgendwo fällt eine Tür ins Schloss} fern_kette{Eine Kette rasselt} fern_laden{Ein Fensterladen klappert} fern_heizung{Die Heizung klopft} fern_auto{Draußen fährt ein Wagen vorbei} fern_bahn{Die Straßenbahn klingelt} fern_pfiff{Die Lokomotive pfeift} fern_weiche{Der Zug poltert über eine Weiche} fern_windspiel{Ein Windspiel klingt} fern_kamel{Ein Kamel beschwert sich} fern_gueterzug{Auf dem Bahndamm fährt ein Güterzug vorbei} fern_brandung{Eine Welle bricht am Strand} fern_palme{Eine Bö fährt in die Palmen} fern_seil{Die Seile am Sendemast singen} fern_eis{Eis fällt vom Sendemast} regung_stuhl{Ein Stuhl knarrt} regung_stoff{Ein Ärmel wird glatt gestrichen} regung_finger{Finger trommeln auf den Tisch} regung_ring{Ein Ring schlägt an die Tischkante} regung_fuss{Ein Schuh scharrt unter dem Tisch} regung_uhr{Eine Taschenuhr tickt} regung_geschirr{Geschirr klappert} regung_seide{Seide raschelt} regung_taste{Eine Schreibmaschine klackt} regung_schere{Eine kleine Schere klappt zu} regung_glas{Ein Glas wird verschoben} regung_gans{Im Kasten schnattert es} regung_summen{Zwei Töne lang wird gesummt} regung_stoppuhr{Eine Stoppuhr klickt} fern_turm{Vom Kirchturm schlägt es} quelle_geige{Irgendwo spielt jemand Geige} quelle_fegen{Jemand fegt und pfeift dazu} quelle_kasper{Eine Klatsche knallt, Kinder rufen} quelle_walzerschritte{Jemand zählt leise bis drei} quelle_kinder{Kinder hüpfen über Kreidestriche} quelle_tippen{Weiter hinten tippt jemand} quelle_gans{Aus einem Kasten schnattert es} quelle_klavier{Nebenan spielt jemand Klavier} quelle_klaviertief{Nebenan spielt jemand sehr leise Klavier} quelle_schnarchen{Jemand schnarcht} quelle_bleche{Ein Blech klappert, und jemand zählt leise} quelle_viertakt{Vier Takte Klavier, dann eine Pause} quelle_schluesselbein{Jemand erklärt etwas sehr höflich und bekommt keine Antwort} quelle_radiokind{Ein Radio redet, und jemand sagt „ja“} quelle_brummer{Jemand brummt und zählt dann Werkzeuge auf} quelle_summen{Jemand summt beim Rühren} quelle_hauskonzert{Drei Hände, ein Akkordeon, und alle singen} quelle_fahrstuhl{Der Fahrstuhl fährt. „Ping.“} quelle_foyer{Im Foyer reden alle über denselben halben Satz} quelle_huestuhr{Eine Standuhr holt aus und hustet} quelle_naehmaschine{Eine Nähmaschine rattert los und bleibt stehen} quelle_rohrklopfen{Unten klopft es an ein Rohr: drei Mal, Pause, drei Mal} quelle_hoererpendelt{Irgendwo tutet ein Hörer, der noch schwingt} quelle_einzeltoene{Jemand schlägt einzelne Töne an, einer ist verstimmt} quelle_marcyszimmer{Ein Radio flüstert in einem leeren Zimmer} quelle_rohrwand{In den Rohren atmet das ganze Haus} quelle_vermittlung{Eine Vermittlung summt, und an jeder Leitung wartet jemand} quelle_notstrom{Ein Aggregat hustet und brummt weiter} quelle_schlafradio{Ein kleines Radio sendet, wie hundert Leute schlafen} quelle_rositippt{Eine Schreibmaschine: fünf Anschläge, Pause, zwei Anschläge, ein Punkt} other{}}'**
   String klangtext(String name);
 
   /// Einrichtung: Abschnitt Erzähltiefe
@@ -12307,23 +12307,11 @@ abstract class L {
   /// **'Man setzt dich vor die Tür. Was du in den Taschen hast, hat zum Glück niemand gesehen.'**
   String get einsatz_erwischt_text;
 
-  /// Wie oft man noch hineindarf.
+  /// Nach dem Erwischtwerden: Beim nächsten Versuch ist es leichter.
   ///
   /// In de, this message translates to:
-  /// **'{anzahl, plural, =1{Noch ein Versuch.} other{Noch {anzahl} Versuche.}}'**
-  String einsatz_versuche(int anzahl);
-
-  /// Große Überschrift, wenn man dreimal gefasst wurde.
-  ///
-  /// In de, this message translates to:
-  /// **'Für heute ist Schluss'**
-  String get einsatz_gescheitert;
-
-  /// Text nach dem dritten Erwischtwerden.
-  ///
-  /// In de, this message translates to:
-  /// **'Jetzt brennt im ganzen Haus Licht, und an jeder Tür steht jemand. Komm in einer anderen Nacht wieder.'**
-  String get einsatz_gescheitert_text;
+  /// **'Nach der Aufregung sind die Wachen müde. Sie sehen jetzt nicht mehr so weit und merken langsamer etwas.'**
+  String get einsatz_erwischt_muede;
 
   /// Große Überschrift nach einem gelungenen Einsatz.
   ///
@@ -16258,6 +16246,36 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Umziehen'**
   String get beschattung_umziehen;
+
+  /// Erster Hinweis in der Spielwelt am PC; danach stehen die Tasten W A S D
+  ///
+  /// In de, this message translates to:
+  /// **'Klick auf den Boden, und du läufst hin. Oder nimm die Tasten:'**
+  String get welt_hilfe_laufen_pc;
+
+  /// Erster Hinweis in der Spielwelt am Handy
+  ///
+  /// In de, this message translates to:
+  /// **'Tipp auf den Boden, und du läufst hin. Oder zieh unten links mit dem Daumen.'**
+  String get welt_hilfe_laufen_handy;
+
+  /// Erster Hinweis in der Spielwelt mit Controller
+  ///
+  /// In de, this message translates to:
+  /// **'Lauf mit dem linken Stick.'**
+  String get welt_hilfe_laufen_pad;
+
+  /// Zweiter Hinweis in der Spielwelt am PC; danach steht die Taste E
+  ///
+  /// In de, this message translates to:
+  /// **'Klick auf eine Person oder ein rundes Zeichen, und du kümmerst dich darum. Stehst du daneben, geht auch:'**
+  String get welt_hilfe_tun_pc;
+
+  /// Zweiter Hinweis in der Spielwelt am Handy
+  ///
+  /// In de, this message translates to:
+  /// **'Tipp auf eine Person oder ein rundes Zeichen, und du kümmerst dich darum.'**
+  String get welt_hilfe_tun_handy;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

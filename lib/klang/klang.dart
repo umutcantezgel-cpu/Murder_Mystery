@@ -5,7 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/services.dart' show MethodChannel, rootBundle;
 import 'package:flutter/widgets.dart' show AppLifecycleListener;
-import 'package:mordakte_klang/mordakte_klang.dart' show geraeuschDateien, geraeuschNamen, musikDatei, tastenMitte;
+import 'package:mordakte_klang/mordakte_klang.dart' show geraeuschDateien, geraeuschNamen, liederMitWorten, musikDatei, tastenMitte;
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'aufnahmen.dart';
@@ -172,14 +172,26 @@ class Klang {
     }));
   }
 
+  /// Ein Lied mit Worten singt in der Sprache des Spiels.
+  static String _gesungen(String name) => liederMitWorten.contains(name.replaceFirst('musik_', '')) ? '${name}_${Aufnahmen.instanz.sprache}' : name;
+
+  /// Ein einzelnes Geräusch, das so lange braucht, gehört nicht mehr zu seinem Augenblick.
+  static const _zuSpaet = Duration(milliseconds: 1500);
+
   /// Lädt Musik, Einsatz oder Atmosphäre [name] einmal; `null` bei Fehlern.
+  Future<AudioSource?> _hole(String name) => _lade(_gesungen(name));
+
   /// Im Browser fragt jeder Wunsch neu an: Dort lässt das Tonwerk Musik wieder
   /// los, wenn sie niemand mehr hört.
-  Future<AudioSource?> _hole(String name) => kIsWeb ? _ladeNeu(name) : _laedt[name] ??= _ladeNeu(name);
+  Future<AudioSource?> _lade(String name) => kIsWeb ? _ladeNeu(name) : _laedt[name] ??= _ladeNeu(name);
 
   Future<AudioSource?> _ladeNeu(String name) async {
+    final datei = 'assets/klang/${musikDatei(name)}';
     try {
-      return await SoLoud.instance.loadAsset('assets/klang/${musikDatei(name)}', mode: LoadMode.disk);
+      // Handys holen manches erst jetzt. Eine Schleife beginnt dann eben etwas später.
+      if (!(await Aufnahmen.instanz.kommt?.call(datei) ?? true)) throw StateError('nicht geholt');
+      final ort = Aufnahmen.instanz.ort?.call(datei);
+      return await (ort == null ? SoLoud.instance.loadAsset(datei, mode: LoadMode.disk) : SoLoud.instance.loadFile(ort, mode: LoadMode.disk));
     } catch (e) {
       debugPrint('Klang $name fehlt: $e');
       unawaited(_laedt.remove(name));
@@ -250,6 +262,16 @@ class Klang {
 
   void _schreibe(String name) {
     if (alsText.value && klangtexte.contains(name)) zuLesen.value = (name: name, nr: (zuLesen.value?.nr ?? 0) + 1);
+  }
+
+  /// Wer in Hörweite kommt, steht einmal da und dann eine Weile nicht wieder,
+  /// auch wenn man am Rand der Hörweite hin und her geht.
+  final Map<String, DateTime> _gelesen = {};
+  void _schreibeOrt(String name) {
+    final jetzt = DateTime.now(), zuletzt = _gelesen[name];
+    if (zuletzt != null && jetzt.difference(zuletzt) < const Duration(minutes: 2)) return;
+    _gelesen[name] = jetzt;
+    _schreibe(name);
   }
 
   static const _geraet = MethodChannel('mordakte/geraet');
@@ -350,9 +372,9 @@ class Klang {
   void einmal(String datei, {double laut = 1, double tonhoehe = 1}) {
     einmalStopp();
     if (!_bereit || !an.value) return;
-    final nr = _einmalNr;
+    final nr = _einmalNr, uhr = Stopwatch()..start();
     void los(AudioSource? q) {
-      if (q == null || nr != _einmalNr || !an.value) return;
+      if (q == null || nr != _einmalNr || !an.value || uhr.elapsed > _zuSpaet) return;
       _versuche((s) {
         final h = _einmalGriff = s.play(q, volume: (laut * effekte * (datei.startsWith('fern_') ? 2.2 : 1)).clamp(0.0, 1.6));
         if (tonhoehe != 1) s.setRelativePlaySpeed(h, tonhoehe);
@@ -495,6 +517,9 @@ class Klang {
   /// Richtung). Was fehlt, verklingt. [draussen] öffnet Wetter und Nacht.
   void ortsklaenge(Map<String, Ortsklang> neu, {required bool draussen}) {
     const weich = Duration(milliseconds: 260);
+    for (final name in neu.keys) {
+      if (!_orte.containsKey(name) && klangtexte.contains(name)) _schreibeOrt(name);
+    }
     _orte = neu;
     _orteStellen(weich);
     // Vor der Jukebox tritt die Filmmusik zurück, sonst spielten zwei Kapellen.
@@ -869,7 +894,7 @@ class Klang {
   void _szeneBeginnen(SoundHandle h, List<Einsatz> folge) {
     if (folge.isEmpty || effekte <= 0) return;
     for (final e in folge) {
-      if (_szenenDatei(e.klang) case final datei?) {
+      if (szenenDatei(e.klang) case final datei?) {
         unawaited(_hole(datei));
       } else if (geraeuschNamen.containsKey(e.klang)) {
         unawaited(_geraeusch(e.klang));
@@ -902,7 +927,8 @@ class Klang {
   }
 
   /// Datei unter `musik/`, wenn [klang] nicht zu den Geräuschen der App gehört.
-  String? _szenenDatei(String klang) => klang.startsWith('fern_') ? '${klang}1' : (klang.startsWith('szene_') ? klang : null);
+  /// Die Datei eines Szenengeräuschs; `null` für die kurzen aus dem Katalog.
+  static String? szenenDatei(String klang) => klang.startsWith('fern_') ? '${klang}1' : (klang.startsWith('szene_') ? klang : null);
 
   void _einsatz(Einsatz e) {
     if (protokoll) debugPrint('KLANG einsatz=${e.klang}');
@@ -912,10 +938,11 @@ class Klang {
       return musikWeichen(0.12, const Duration(milliseconds: 150));
     }
     fuehle(e.klang);
-    if (_szenenDatei(e.klang) case final datei?) {
-      final pegel = e.laut * effekte * (e.klang.startsWith('fern_') ? 2.2 : 1);
+    if (szenenDatei(e.klang) case final datei?) {
+      final pegel = e.laut * effekte * (e.klang.startsWith('fern_') ? 2.2 : 1), uhr = Stopwatch()..start();
       unawaited(_hole(datei).then((q) {
-        if (q != null && an.value) _versuche((s) => s.play(q, volume: pegel));
+        // Ein Donner, der erst nach dem nächsten Satz kommt, ist keiner.
+        if (q != null && an.value && uhr.elapsed < _zuSpaet) _versuche((s) => s.play(q, volume: pegel));
       }));
       return;
     }

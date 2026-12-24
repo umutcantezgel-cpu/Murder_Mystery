@@ -108,9 +108,10 @@ void main() {
     expect(find.text('Hier ist noch nichts zu verhandeln.'), findsOneWidget);
   });
 
-  for (final (name, groesse, schrift) in const [('Handy', Size(360, 760), 1.0), ('PC', Size(1280, 720), 1.0), ('sehr große Schrift', Size(390, 844), 2.0)]) {
+  for (final (nr, (name, groesse, schrift)) in const [('Handy', Size(360, 760), 1.0), ('PC', Size(1280, 720), 1.0), ('sehr große Schrift', Size(390, 844), 2.0)].indexed) {
     testWidgets('Vom Auftakt bis zum Urteil: $name', (t) async {
-      final m = meta(), g = ladungen.first;
+      // Jedes Gerät spielt eine andere Akte.
+      final m = meta(), g = ladungen[nr % ladungen.length];
       final v = (await t.runAsync(() => Verhandlung.laden(m, g.akte)))!;
       await zeigeImThema(
         t,
@@ -147,6 +148,9 @@ void main() {
         final fakt = _bester(p).fakt;
         final karte = find.byKey(ValueKey('karte-$fakt'), skipOffstage: false);
         if (schrift == 1) {
+          // Von ganz links an durchsehen.
+          await t.drag(find.byType(Beweishand), const Offset(20000, 0));
+          await t.pump();
           for (var i = 0; i < 40 && (karte.evaluate().isEmpty || t.getCenter(karte).dx > groesse.width - 40 || t.getCenter(karte).dx < 40); i++) {
             final weg = karte.evaluate().isNotEmpty && t.getCenter(karte).dx < 40 ? 80.0 : -groesse.width * 0.3;
             await t.drag(find.byType(Beweishand), Offset(weg, 0));

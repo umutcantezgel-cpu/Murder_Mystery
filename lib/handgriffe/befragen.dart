@@ -86,6 +86,7 @@ class BefragenState extends State<Befragen> with SingleTickerProviderStateMixin 
   void initState() {
     super.initState();
     _beginne();
+    WidgetsBinding.instance.addPostFrameCallback((_) => mounted && !_fokus.hasFocus ? _fokus.requestFocus() : null);
   }
 
   @override

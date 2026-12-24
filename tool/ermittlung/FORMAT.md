@@ -24,7 +24,7 @@ Alles, was man weiß oder getan hat, ist ein Merkmal. `wenn=` nennt, was gelten 
 * Ein Satz, worum es geht.
 = One sentence on what it is about.
 ```
-`start` ist ein Ort oder Möbelstück aus `content/party/<akte>/raeume.json` oder eine Kachel `12.5/4.5`. `zeit`: `tag`, `abend`, `nacht`. `trocken` schaltet Regen und Schnee ab. `ende=` nennt Merkmale, nach denen das Kapitel endet (Vorgabe: `bericht`). `akte=ravensmoor`, wenn ein Kapitel `geschichte_01` auf der Karte einer anderen Akte spielt.
+`start` ist ein Ort oder Möbelstück aus `content/party/<akte>/raeume.json` oder eine Kachel `12.5/4.5`. `zeit`: `tag`, `abend`, `nacht`. `trocken` schaltet Regen und Schnee ab. `ende=` nennt Merkmale, nach denen das Kapitel endet (Vorgabe: `bericht`). `akte=ravensmoor`, wenn ein Kapitel `geschichte_01` auf der Karte einer anderen Akte spielt. `verborgen=barkasse:ereignis:zurueck` lässt einen Raum samt Möbeln und Türen auf der Karte fehlen, bis das Merkmal gilt; danach ist er da, und man kann hinein.
 
 ```
 @vorspann

@@ -3880,6 +3880,47 @@ class LEn extends L {
       'regung_gans': 'Something honks inside the case',
       'regung_summen': 'Somebody hums two notes',
       'regung_stoppuhr': 'A stopwatch clicks',
+      'fern_turm': 'The church tower strikes',
+      'quelle_geige': 'Somewhere someone is playing the violin',
+      'quelle_fegen': 'Someone is sweeping and whistling',
+      'quelle_kasper': 'A slapstick cracks, children shout',
+      'quelle_walzerschritte': 'Someone is quietly counting to three',
+      'quelle_kinder': 'Children are hopping over chalk lines',
+      'quelle_tippen': 'Further back, someone is typing',
+      'quelle_gans': 'Something is honking inside a case',
+      'quelle_klavier': 'Someone is playing the piano next door',
+      'quelle_klaviertief':
+          'Someone is playing the piano very softly next door',
+      'quelle_schnarchen': 'Someone is snoring',
+      'quelle_bleche':
+          'A baking tray rattles, and someone counts under their breath',
+      'quelle_viertakt': 'Four bars of piano, then a pause',
+      'quelle_schluesselbein':
+          'Someone explains something very politely and gets no answer',
+      'quelle_radiokind': 'A radio talks, and someone says “yes”',
+      'quelle_brummer': 'Someone hums, then lists tools',
+      'quelle_summen': 'Someone hums while stirring',
+      'quelle_hauskonzert': 'Three hands, one accordion, and everybody sings',
+      'quelle_fahrstuhl': 'The lift is moving. “Ping.”',
+      'quelle_foyer':
+          'In the foyer everyone is discussing the same half sentence',
+      'quelle_huestuhr': 'A grandfather clock takes a breath and coughs',
+      'quelle_naehmaschine': 'A sewing machine rattles off and stops',
+      'quelle_rohrklopfen':
+          'Someone below knocks on a pipe: three times, a pause, three times',
+      'quelle_hoererpendelt':
+          'Somewhere a dangling receiver is giving the dial tone',
+      'quelle_einzeltoene':
+          'Somebody is striking single notes, and one of them is out of tune',
+      'quelle_marcyszimmer': 'A radio whispers in an empty room',
+      'quelle_rohrwand': 'The whole building is breathing in the tubes',
+      'quelle_vermittlung':
+          'A switchboard hums, and somebody is waiting on every line',
+      'quelle_notstrom': 'A generator coughs and goes on humming',
+      'quelle_schlafradio':
+          'A small radio is broadcasting a hundred people asleep',
+      'quelle_rositippt':
+          'A typewriter: five strokes, a pause, a few more, a full stop',
       'other': '',
     });
     return '$_temp0';
@@ -7269,22 +7310,8 @@ class LEn extends L {
       'They put you out on the doorstep. Luckily nobody looked in your pockets.';
 
   @override
-  String einsatz_versuche(int anzahl) {
-    String _temp0 = intl.Intl.pluralLogic(
-      anzahl,
-      locale: localeName,
-      other: '$anzahl more tries.',
-      one: 'One more try.',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get einsatz_gescheitert => 'That is it for tonight';
-
-  @override
-  String get einsatz_gescheitert_text =>
-      'Now every lamp in the house is lit and someone stands at every door. Come back another night.';
+  String get einsatz_erwischt_muede =>
+      'After all the excitement the guards are tired. They do not see as far now and are slower to notice you.';
 
   @override
   String get einsatz_geschafft => 'Done';
@@ -9757,4 +9784,23 @@ class LEn extends L {
 
   @override
   String get beschattung_umziehen => 'Change coat';
+
+  @override
+  String get welt_hilfe_laufen_pc =>
+      'Click on the ground and you walk there. Or use the keys:';
+
+  @override
+  String get welt_hilfe_laufen_handy =>
+      'Tap the ground and you walk there. Or drag with your thumb at the bottom left.';
+
+  @override
+  String get welt_hilfe_laufen_pad => 'Walk with the left stick.';
+
+  @override
+  String get welt_hilfe_tun_pc =>
+      'Click on a person or a round marker to deal with it. When you stand next to it, you can also press:';
+
+  @override
+  String get welt_hilfe_tun_handy =>
+      'Tap a person or a round marker to deal with it.';
 }
