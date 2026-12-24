@@ -1,0 +1,26 @@
+{
+ "settingId": "schule",
+ "schauplatz": "Die Schule am Lindenwall",
+ "datum": "heute",
+ "darstellung": {
+  "palette": {
+   "background": "#12161a",
+   "floor": "#b48a5e",
+   "floorAlt": "#a87f55",
+   "wall": "#8a7f5a",
+   "wallTop": "#c9bd8d",
+   "trim": "#efe3bf",
+   "accent": "#e9b23a",
+   "light": "#fff1cc",
+   "danger": "#c4462f",
+   "text": "#f8f3e4",
+   "fog": "#2a3138"
+  },
+  "wetter": "none",
+  "blitze": false,
+  "tagLicht": 0.96,
+  "nachtLicht": 0.14,
+  "ratsraum": "halle",
+  "vorlage": "content/scenarios/ravensmoor.json"
+ }
+}

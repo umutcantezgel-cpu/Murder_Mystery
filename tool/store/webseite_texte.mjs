@@ -45,6 +45,10 @@ export const texte = {
       ['Eine Karte für jede Person', 'Wer dir begegnet, kommt in die Kartei. Jedes frühere Gespräch kannst du nachlesen und noch einmal anhören.'],
       ['Was bisher geschah', 'Nach einer Pause läuft ein kurzer Rückblick, dann geht es genau dort weiter, wo du aufgehört hast.'],
     ],
+    zwischendurch: [
+      { id: 'altstadt', titel: 'Die Altstadt gehört dir', text: 'Zwischen zwei Kapiteln gehst du vor die Tür. Red mit den Leuten, tu ihnen einen Gefallen, heft dich jemandem an die Fersen oder steig nachts irgendwo ein.', knopf: 'In die Altstadt', alt: 'Abend am Brunnen: Laternen, Marktstände und eine Katze auf dem Pflaster' },
+      { id: 'puppenhaus', titel: 'Eine Puppe lügt', text: 'Sechs Zimmer, vier Uhrzeiten, eine Ausrede. In 96 Nächten knobelst du aus, wer es war, und jeden Tag kommt eine neue dazu. Oder du planst selbst eine und lässt deine Freunde rätseln.', knopf: 'Ins Puppenhaus', alt: 'Ein aufgeschnittenes Puppenhaus mit sechs Zimmern, darunter die Aussagen der Puppen' },
+    ],
     ablaufTitel: 'Von der Dämmerung bis zum Morgen',
     ablauf: [
       { zeit: 'Am Abend', bild: 'rollen', titel: 'Rollen verteilen', text: 'Jede Person liest ihre Rolle verdeckt: wer sie ist, was sie weiß und was sie lieber für sich behält.', alt: 'Verdeckte Rollenvergabe: Das Handy geht reihum' },
@@ -103,6 +107,10 @@ export const texte = {
       ['A photo for every chapter', 'The chapters hang on a red thread as instant photos. Solve one and the next one develops.'],
       ['A card for every person', 'Everyone you meet goes into the card index. Read every earlier conversation again, or listen to it.'],
       ['Previously', 'After a break there is a short recap, then you carry on exactly where you stopped.'],
+    ],
+    zwischendurch: [
+      { id: 'altstadt', titel: 'The old town is yours', text: 'Between two chapters you step outside. Talk to people, do them a favour, follow someone through the streets or sneak in somewhere at night.', knopf: 'Go to the old town', alt: 'Evening at the fountain: street lamps, market stalls and a cat on the cobbles' },
+      { id: 'puppenhaus', titel: 'One doll is lying', text: 'Six rooms, four hours, one excuse. In 96 nights you work out who did it, and a new night arrives every day. Or plan one yourself and let your friends puzzle over it.', knopf: 'Open the dollhouse', alt: 'A dollhouse cut open to show six rooms, with the statements of the dolls below' },
     ],
     ablaufTitel: 'From dusk until morning',
     ablauf: [

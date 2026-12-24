@@ -1,0 +1,422 @@
+{
+ "settingId": "schule",
+ "detektiv": {
+  "id": "detective",
+  "title": "Der Detektiv / Die Detektivin",
+  "selectableGenders": [
+   "m",
+   "w"
+  ],
+  "colorCode": "#B8A48A",
+  "farbname": "Sandbeige",
+  "startRoom": "schulhof",
+  "ermittlungsOrt": "am_schultor",
+  "coordinates": {
+   "x": 10.5,
+   "y": 13.5
+  },
+  "visualSpecs": {
+   "silhouette": "Mittelgroß, aufmerksame Haltung, Kopf leicht schief beim Zuhören",
+   "baseOutfit": "Heller sandbeiger Trenchcoat über Alltagskleidung, schwarze Jeans, dunkle Turnschuhe",
+   "accessories": [
+    "Markante Brille",
+    "Braun karierter Detektivhut",
+    "Unangezündete Pfeife, aus der Seifenblasen steigen"
+   ],
+   "interactiveTool": "Handy in der Hand mit Taschenlampen-Lichtkegel",
+   "idleAnimation": "Bläst mit der Pfeife ein paar Seifenblasen und tippt aufs Handy"
+  },
+  "tatnacht": "",
+  "auftrag": "",
+  "nieVerdaechtig": true,
+  "look": {
+   "haut": "#d9a983",
+   "haar": "#4a3222",
+   "kopf": "detektivhut",
+   "statur": "normal",
+   "schnitt": "suit"
+  }
+ },
+ "figuren": [
+  {
+   "id": "kessler",
+   "name": "Herr Kessler",
+   "vollerName": "Ambros Kessler",
+   "age": 64,
+   "geschlecht": "m",
+   "roleTitle": "Mathe und Physik",
+   "isPotentialKiller": false,
+   "colorCode": "#4A5F86",
+   "farbname": "Tintenblau",
+   "ermittlungsOrt": "am_lehrerpult",
+   "motiveAndConflict": "Seit neununddreißig Jahren an dieser Schule. Fragt nie eine Klasse, was sie will. Sieht einen beim Reden nicht an, sondern knapp daneben.",
+   "look": {
+    "haut": "#e4b997",
+    "haar": "#cfcac0",
+    "kopf": "none",
+    "statur": "tall",
+    "schnitt": "suit"
+   },
+   "visualSpecs": {
+    "outfit": "Graue Strickjacke, blaues Hemd, Kreide am Ärmel",
+    "accessories": [
+     "Brille"
+    ]
+   }
+  },
+  {
+   "id": "sandig",
+   "name": "Frau Doktor Sandig",
+   "vollerName": "Dr. Margarethe Sandig",
+   "age": 56,
+   "geschlecht": "w",
+   "roleTitle": "Direktorin",
+   "isPotentialKiller": false,
+   "colorCode": "#7C3F58",
+   "farbname": "Schulrot",
+   "ermittlungsOrt": "hinter_dem_direktorpult",
+   "motiveAndConflict": "Leitet siebenhundertvierzig Kinder und sagt zu allen „mein Lieber“. Zu den Mädchen auch.",
+   "look": {
+    "haut": "#efc8a9",
+    "haar": "#6b4a35",
+    "kopf": "bun",
+    "statur": "slim",
+    "schnitt": "dress"
+   },
+   "visualSpecs": {
+    "outfit": "Weinrotes Kostüm, Lesebrille im Haar",
+    "accessories": [
+     "Brille"
+    ]
+   }
+  },
+  {
+   "id": "yildiz",
+   "name": "Frau Yildiz",
+   "vollerName": "Aylin Yildiz",
+   "age": 27,
+   "geschlecht": "w",
+   "roleTitle": "Lernt gerade Lehrerin",
+   "isPotentialKiller": false,
+   "colorCode": "#2F8A7A",
+   "farbname": "Heftgrün",
+   "ermittlungsOrt": "am_lehrertisch",
+   "motiveAndConflict": "Hat die Arbeiten korrigiert und es gemeldet. Wünscht sich seitdem, sie hätte vorher gefragt.",
+   "look": {
+    "haut": "#cf9a74",
+    "haar": "#241a18",
+    "kopf": "none",
+    "statur": "small",
+    "schnitt": "dress"
+   },
+   "visualSpecs": {
+    "outfit": "Grüner Pullover, Stofftasche mit Heften, Lageplan in der Hand"
+   }
+  },
+  {
+   "id": "prange",
+   "name": "Herr Prange",
+   "vollerName": "Volker Prange",
+   "age": 48,
+   "geschlecht": "m",
+   "roleTitle": "Latein und Sport",
+   "isPotentialKiller": false,
+   "colorCode": "#A8452F",
+   "farbname": "Aschenbahnrot",
+   "ermittlungsOrt": "am_teetisch",
+   "motiveAndConflict": "Kennt für alles eine Regel und für die meisten Regeln das lateinische Wort.",
+   "look": {
+    "haut": "#e9bb97",
+    "haar": "#8a5a33",
+    "kopf": "none",
+    "statur": "broad",
+    "schnitt": "suit"
+   },
+   "visualSpecs": {
+    "outfit": "Trainingsjacke über Hemd und Krawatte, Trillerpfeife"
+   }
+  },
+  {
+   "id": "holger",
+   "name": "Herr Matuschek",
+   "vollerName": "Holger Matuschek",
+   "age": 50,
+   "geschlecht": "m",
+   "roleTitle": "Hausmeister",
+   "isPotentialKiller": false,
+   "colorCode": "#C79A2B",
+   "farbname": "Stufengelb",
+   "ermittlungsOrt": "an_der_werkbank_s",
+   "motiveAndConflict": "Repariert alles. Wenn man ihn etwas fragt, repariert er schneller.",
+   "look": {
+    "haut": "#dba783",
+    "haar": "#7d6a55",
+    "kopf": "none",
+    "statur": "broad",
+    "schnitt": "suit"
+   },
+   "visualSpecs": {
+    "outfit": "Blaue Latzhose, graues Hemd, gelbe Farbe an den Händen",
+    "accessories": [
+     "Schraubenzieher"
+    ]
+   }
+  },
+  {
+   "id": "olejnik",
+   "name": "Frau Olejnik",
+   "vollerName": "Teresa Olejnik",
+   "age": 59,
+   "geschlecht": "w",
+   "roleTitle": "Kocht für alle",
+   "isPotentialKiller": false,
+   "colorCode": "#D77B3A",
+   "farbname": "Möhrenorange",
+   "ermittlungsOrt": "hinter_der_ausgabe",
+   "motiveAndConflict": "Lässt die Kinder raten, was es gibt. Das ist sehr beliebt und hat einen Grund.",
+   "look": {
+    "haut": "#f0c6a6",
+    "haar": "#b7682f",
+    "kopf": "bun",
+    "statur": "broad",
+    "schnitt": "dress"
+   },
+   "visualSpecs": {
+    "outfit": "Weiße Schürze, Haarnetz, ein Kochlöffel als Zeigestock"
+   }
+  },
+  {
+   "id": "nuri",
+   "name": "Nuri",
+   "vollerName": "Nuri Haddad",
+   "age": 13,
+   "geschlecht": "m",
+   "roleTitle": "Klassensprecher und Protokoll",
+   "isPotentialKiller": false,
+   "colorCode": "#3D6FB4",
+   "farbname": "Montagsblau",
+   "ermittlungsOrt": "an_nuris_platz",
+   "motiveAndConflict": "Schreibt alles mit. Auch das, was keiner gesagt hat.",
+   "look": {
+    "haut": "#b67c55",
+    "haar": "#17110f",
+    "kopf": "none",
+    "statur": "child",
+    "schnitt": "suit"
+   },
+   "visualSpecs": {
+    "outfit": "Blaues Hemd, jeden Tag dasselbe Blau, dickes Heft unter dem Arm",
+    "accessories": [
+     "Protokollheft"
+    ]
+   }
+  },
+  {
+   "id": "carla",
+   "name": "Carla",
+   "vollerName": "Carla Wintermantel",
+   "age": 12,
+   "geschlecht": "w",
+   "roleTitle": "Lacht, wenn es ernst wird",
+   "isPotentialKiller": false,
+   "colorCode": "#D2482F",
+   "farbname": "Signalrot",
+   "ermittlungsOrt": "an_carlas_platz",
+   "motiveAndConflict": "Muss lachen, wenn sie etwas nicht sagen darf. Heute lacht sie seit halb acht.",
+   "look": {
+    "haut": "#f4d3b8",
+    "haar": "#d9a63f",
+    "kopf": "none",
+    "statur": "child",
+    "schnitt": "dress"
+   },
+   "visualSpecs": {
+    "outfit": "Roter Pullover, jeden Tag derselbe, zwei Zöpfe"
+   }
+  },
+  {
+   "id": "bo",
+   "name": "Bo",
+   "vollerName": "Bo Lindqvist",
+   "age": 12,
+   "geschlecht": "m",
+   "roleTitle": "Antwortet nur mit Fragen",
+   "isPotentialKiller": false,
+   "colorCode": "#3C9A5F",
+   "farbname": "Ampelgrün",
+   "ermittlungsOrt": "an_bos_platz",
+   "motiveAndConflict": "Hat herausgefunden, dass eine Frage keine Lüge sein kann.",
+   "look": {
+    "haut": "#f1cdb2",
+    "haar": "#efe3c2",
+    "kopf": "cap",
+    "statur": "child",
+    "schnitt": "suit"
+   },
+   "visualSpecs": {
+    "outfit": "Grüne Mütze, grüne Jacke, grüne Schuhe"
+   }
+  },
+  {
+   "id": "fritzi",
+   "name": "Fritzi",
+   "vollerName": "Friederike Baum",
+   "age": 12,
+   "geschlecht": "w",
+   "roleTitle": "Kann gut nichts sagen",
+   "isPotentialKiller": false,
+   "colorCode": "#B07A2E",
+   "farbname": "Senfgelb",
+   "ermittlungsOrt": "an_der_platte",
+   "motiveAndConflict": "Sagt nichts. Das aber sehr freundlich.",
+   "look": {
+    "haut": "#eec4a2",
+    "haar": "#7a3f22",
+    "kopf": "none",
+    "statur": "child",
+    "schnitt": "suit"
+   },
+   "visualSpecs": {
+    "outfit": "Gelbe Latzhose, Pflaster am Knie"
+   }
+  },
+  {
+   "id": "kasimir",
+   "name": "Kasimir",
+   "vollerName": "Kasimir Wrobel",
+   "age": 13,
+   "geschlecht": "m",
+   "roleTitle": "Hat Schluckauf",
+   "isPotentialKiller": false,
+   "colorCode": "#6B5AA8",
+   "farbname": "Lila",
+   "ermittlungsOrt": "am_hofkorb",
+   "motiveAndConflict": "Bekommt Schluckauf, sobald ihn jemand etwas fragt. Seit Donnerstag hat er durchgehend welchen.",
+   "look": {
+    "haut": "#f2ceb0",
+    "haar": "#3b2a20",
+    "kopf": "none",
+    "statur": "child",
+    "schnitt": "suit"
+   },
+   "visualSpecs": {
+    "outfit": "Lila Pullover, zu lange Ärmel"
+   }
+  },
+  {
+   "id": "mailin",
+   "name": "Mai-Lin",
+   "vollerName": "Mai-Lin Tran",
+   "age": 12,
+   "geschlecht": "w",
+   "roleTitle": "Sieht aus dem Fenster",
+   "isPotentialKiller": false,
+   "colorCode": "#D987A5",
+   "farbname": "Rosa",
+   "ermittlungsOrt": "hinten_in_der_klasse",
+   "motiveAndConflict": "Zählt Wolken. Wenn jemand fragt, ist sie gerade bei einer wichtigen.",
+   "look": {
+    "haut": "#eac39c",
+    "haar": "#141010",
+    "kopf": "none",
+    "statur": "child",
+    "schnitt": "dress"
+   },
+   "visualSpecs": {
+    "outfit": "Rosa Kleid, Turnschuhe"
+   }
+  },
+  {
+   "id": "oskar",
+   "name": "Oskar",
+   "vollerName": "Oskar Pohlmann",
+   "age": 12,
+   "geschlecht": "m",
+   "roleTitle": "Isst, damit er nicht reden muss",
+   "isPotentialKiller": false,
+   "colorCode": "#E08A3C",
+   "farbname": "Orange",
+   "ermittlungsOrt": "am_mensatisch",
+   "motiveAndConflict": "Hat drei Pausenbrote dabei. Mit vollem Mund spricht man nicht.",
+   "look": {
+    "haut": "#f3cfb4",
+    "haar": "#c0562b",
+    "kopf": "none",
+    "statur": "child",
+    "schnitt": "suit"
+   },
+   "visualSpecs": {
+    "outfit": "Orangefarbenes Hemd, Brotdose"
+   }
+  },
+  {
+   "id": "jette",
+   "name": "Jette",
+   "vollerName": "Jette Tietjen",
+   "age": 12,
+   "geschlecht": "w",
+   "roleTitle": "Hat ihre Brille vergessen",
+   "isPotentialKiller": false,
+   "colorCode": "#C2572B",
+   "farbname": "Rostrot",
+   "ermittlungsOrt": "an_jettes_platz",
+   "motiveAndConflict": "Vergisst jeden Tag ihre Brille. Sie sitzt auf ihrer Nase.",
+   "look": {
+    "haut": "#efc8a8",
+    "haar": "#4a3626",
+    "kopf": "none",
+    "statur": "child",
+    "schnitt": "suit"
+   },
+   "visualSpecs": {
+    "outfit": "Orangefarbene Regenjacke, Brille",
+    "accessories": [
+     "Brille"
+    ]
+   }
+  },
+  {
+   "id": "walter",
+   "name": "Walter",
+   "vollerName": "Walter Linde",
+   "aussprache": "WAL-ter",
+   "age": 74,
+   "geschlecht": "m",
+   "colorCode": "#3E7352",
+   "farbname": "Heckengrün",
+   "look": {
+    "haut": "#eac3a6",
+    "haar": "#9d9a94",
+    "kopf": "beret",
+    "statur": "normal",
+    "schnitt": "suit"
+   },
+   "roleTitle": "Bringt die Post",
+   "isPotentialKiller": false,
+   "ermittlungsOrt": "am_schultor"
+  },
+  {
+   "id": "milo",
+   "name": "Milo",
+   "vollerName": "Milo Brenner",
+   "age": 12,
+   "geschlecht": "m",
+   "roleTitle": "Seit vier Wochen in der sieben b",
+   "isPotentialKiller": false,
+   "colorCode": "#C8782E",
+   "farbname": "Kürbisorange",
+   "ermittlungsOrt": "an_milos_platz",
+   "look": {
+    "haut": "#efc9a6",
+    "haar": "#5b3a22",
+    "kopf": "none",
+    "statur": "small",
+    "schnitt": "suit"
+   },
+   "visualSpecs": {
+    "outfit": "Kapuzenpulli",
+    "distinguishingFeature": "bartlos"
+   }
+  }
+ ]
+}

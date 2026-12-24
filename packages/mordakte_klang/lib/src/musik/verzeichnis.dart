@@ -26,6 +26,7 @@ import 'stuecke/reise.dart';
 import 'stuecke/ruhig.dart';
 import 'stuecke/schleichen.dart';
 import 'stuecke/schlosskeller.dart';
+import 'stuecke/see.dart';
 import 'stuecke/sendeschluss.dart';
 import 'stuecke/siegel.dart';
 import 'stuecke/silvester.dart';
@@ -152,6 +153,10 @@ final Map<String, Partitur Function()> musikKatalog = {
   'nummer_vier': nummerVier,
   'waldmeister': waldmeister,
   'von_hier': vonHier,
+  'windstille': windstille,
+  'sechzig': sechzig,
+  'nur_eine_decke': nurEineDecke,
+  'letzter_halt': letzterHalt,
   // Die Nachteinsätze
   'schleichen': schleichen,
   'schleichen_haus': schleichenHaus,

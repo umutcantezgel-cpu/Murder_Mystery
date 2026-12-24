@@ -148,21 +148,40 @@ class _KulissenbildState extends State<Kulissenbild> with SingleTickerProviderSt
 }
 
 /// Steht vor einem Ort, bis er gezeichnet ist (`GameView.vorhang`): gedämpfte Kulisse, dazu
-/// [text], wenn gerade nichts anderes auf der Seite steht.
+/// [text], wenn gerade nichts anderes auf der Seite steht. Ohne [akte] gilt das Bild hinter der Seite.
 class MLadevorhang extends StatelessWidget {
-  const MLadevorhang({super.key, required this.akte, this.bild = 1, this.text});
+  const MLadevorhang({super.key, this.akte, this.bild, this.text});
 
-  final String akte;
-  final int bild;
+  final String? akte;
+  final int? bild;
   final String? text;
 
   @override
   Widget build(BuildContext context) => Stack(
     fit: StackFit.expand,
     children: [
-      Kulissenbild(akte: akte, bild: bild),
+      Kulissenbild(
+        akte: akte ?? MKulisse.von(context)?.akte ?? MFarben.von(context).akte,
+        bild: bild ?? (akte == null ? MKulisse.von(context)?.bild : null) ?? 1,
+      ),
       ColoredBox(color: MFarben.von(context).grund.withValues(alpha: 0.6)),
-      if (text case final text?) Center(child: Text(text, style: MSchrift.von(context).leise)),
+      // Unten, auf dunklem Grund: Mitten im Bild läge der Satz über Gesichtern und Möbeln.
+      if (text case final text?)
+        Align(
+          alignment: Alignment.bottomCenter,
+          child: Container(
+            width: double.infinity,
+            padding: const EdgeInsets.fromLTRB(MMass.s24, 72, MMass.s24, MMass.s32),
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [MFarben.von(context).grund.withValues(alpha: 0), MFarben.von(context).grund],
+              ),
+            ),
+            child: Text(text, textAlign: TextAlign.center, style: MSchrift.von(context).text),
+          ),
+        ),
     ],
   );
 }

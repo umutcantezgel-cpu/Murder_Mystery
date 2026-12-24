@@ -79,6 +79,10 @@ class RundenKapitel {
   static String gerichtId(String akte) => '$_gericht$akte';
   static String? gerichtAus(String? id) => id != null && id.startsWith(_gericht) ? id.substring(_gericht.length) : null;
 
+  /// „Reihum der Dieb“ im Puppenhaus statt eines Kapitels.
+  static const puppenhaus = 'puppenhaus';
+  factory RundenKapitel.puppen() => RundenKapitel(id: puppenhaus, lauf: Ermittlungsrunde.neuerLauf(), mitgenommen: const {}, merker: const {});
+
   /// Die Akte, die verhandelt wird, sonst `null`.
   String? get gericht => gerichtAus(id);
 
@@ -233,7 +237,7 @@ class Ermittlungsrunde extends ChangeNotifier {
 
   Zugfolge? _zuege;
 
-  /// Setzt sich mit den anderen in eine Verhandlung. Was dort geschieht, steht in der Liste der Züge.
+  /// Setzt sich mit den anderen in eine Verhandlung oder ans Puppenhaus. Was dort geschieht, steht in der Liste der Züge.
   Zugfolge verhandle({required bool Function(Zug z) darf, List<Zug> bisher = const []}) {
     _abgleich?.schliessen();
     _abgleich = null;

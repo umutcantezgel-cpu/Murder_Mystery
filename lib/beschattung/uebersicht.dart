@@ -231,6 +231,6 @@ class _AlbumbildState extends State<_Albumbild> {
     width: 188,
     padding: const EdgeInsets.fromLTRB(8, 8, 8, 16),
     decoration: const BoxDecoration(color: Color(0xFFF4EFE4), boxShadow: [BoxShadow(color: Color(0x99000000), blurRadius: 14, offset: Offset(0, 6))]),
-    child: AspectRatio(aspectRatio: 4 / 3, child: Image.memory(_bytes, fit: BoxFit.cover, gaplessPlayback: true, errorBuilder: (_, _, _) => const ColoredBox(color: Color(0xFF22262A)))),
+    child: AspectRatio(aspectRatio: 4 / 3, child: Image.memory(_bytes, fit: BoxFit.cover, gaplessPlayback: true, isAntiAlias: true, errorBuilder: (_, _, _) => const ColoredBox(color: Color(0xFF22262A)))),
   );
 }

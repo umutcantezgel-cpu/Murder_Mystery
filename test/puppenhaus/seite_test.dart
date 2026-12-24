@@ -1,14 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mordakte/geschichte/abzeichen.dart';
 import 'package:mordakte/l10n/lookup.dart';
 import 'package:mordakte/meta/meta_store.dart';
+import 'package:mordakte/party/teilen.dart';
 import 'package:mordakte/puppenhaus/code.dart';
 import 'package:mordakte/puppenhaus/haeuser.dart';
 import 'package:mordakte/puppenhaus/nacht.dart';
 import 'package:mordakte/puppenhaus/planer_seite.dart';
 import 'package:mordakte/puppenhaus/puppenhaus_seite.dart';
+import 'package:mordakte/puppenhaus/tage.dart';
 import 'package:mordakte/stil/stil.dart';
 import 'package:provider/provider.dart';
+import 'package:share_plus/share_plus.dart';
 
 import '../schriften.dart';
 
@@ -16,11 +20,11 @@ void main() {
   late Puppenwelt welt;
   setUpAll(ladeSchriften);
 
-  Future<MetaStore> zeige(WidgetTester t, Widget seite) async {
+  Future<MetaStore> zeige(WidgetTester t, Widget seite, {MetaStore? stand}) async {
     t.view.physicalSize = const Size(390, 844);
     t.view.devicePixelRatio = 1;
     addTearDown(t.view.reset);
-    final meta = MetaStore.memory();
+    final meta = stand ?? MetaStore.memory();
     welt = (await t.runAsync(Puppenwelt.laden))!;
     await t.pumpWidget(ChangeNotifierProvider.value(
       value: meta,
@@ -89,5 +93,64 @@ void main() {
     expect(probe, isNotNull);
     final n = welt.nacht(Nachtcode.schreibe(probe!));
     expect(n?.wege[n.dieb].sublist(1), [3, 5, 4]);
+  });
+
+  testWidgets('Beim Planen heißt ein Tipp auf die eigene Puppe: hier bleiben', (t) async {
+    await zeige(t, PlanerSeite(welt: welt, saat: 12, onZu: () {}));
+    await tippe(t, 'haus-theater');
+    expect(find.text('Um neun: Wohin gehst du?'), findsOneWidget);
+    await t.tap(find.text('Cora'));
+    await t.pump(const Duration(milliseconds: 300));
+    expect(find.text('Um zehn: Wohin gehst du?'), findsOneWidget);
+  });
+
+  testWidgets('Sieben Tage hintereinander geben ein Abzeichen, und es bleibt auch nach einer Lücke', (t) async {
+    Nachtkalender.uhr = () => DateTime(2027, 1, 10);
+    addTearDown(() => Nachtkalender.uhr = DateTime.now);
+    final stand = MetaStore.memory();
+    for (var tag = 4; tag < 10; tag++) {
+      stand.merkeNacht(Nachtkalender.kennung(DateTime(2027, 1, tag)), 2);
+    }
+    await zeige(t, const PuppenhausSeite(zurueck: '/', tag: 'heute'), stand: stand);
+    await tippe(t, 'phaus-wer');
+    await tippe(t, 'dieb-${welt.nachtVom(DateTime(2027, 1, 10))!.dieb}');
+    await t.pump(const Duration(seconds: 6));
+    expect(find.text('Neues Abzeichen'), findsOneWidget);
+    expect(find.text('Lichterkette'), findsOneWidget);
+    Nachtkalender.uhr = () => DateTime(2027, 2, 1);
+    expect(abzeichenStand(stand, kapitel: const [])[Abzeichen.lichter], (da: 7, von: 7));
+    expect(abzeichenStand(stand, kapitel: const [])[Abzeichen.puppen], (da: 7, von: 10));
+    expect(abzeichenStand(stand, kapitel: const [])[Abzeichen.zimmer], (da: 0, von: 96));
+  });
+
+  testWidgets('Die Nacht des Tages: aus dem Link lösen, Serie sehen, Ergebnis verschicken, im Kalender brennt Licht', (t) async {
+    Nachtkalender.uhr = () => DateTime(2027, 1, 2, 23, 59);
+    addTearDown(() => Nachtkalender.uhr = DateTime.now);
+    String? geteilt;
+    final vorher = teilenUeber;
+    teilenUeber = (p) async {
+      geteilt = p.text;
+      return const ShareResult('', ShareResultStatus.success);
+    };
+    addTearDown(() => teilenUeber = vorher);
+    final meta = await zeige(t, const PuppenhausSeite(zurueck: '/', tag: '2027-01-02'), stand: MetaStore.memory()..merkeNacht('tag.2027-01-01', 2)..merkeNacht('tag.2026-12-31', 1));
+    final n = welt.nachtVom(DateTime(2027, 1, 2))!;
+    expect(find.text('2. Januar'), findsOneWidget);
+    await tippe(t, 'phaus-wer');
+    await tippe(t, 'dieb-${n.dieb}');
+    await t.pump(const Duration(seconds: 6));
+    expect(meta.naechte['tag.2027-01-02'], 3);
+    expect(find.text('3 Nächte in Folge'), findsOneWidget);
+    await tippe(t, 'tag-teilen');
+    expect(geteilt, allOf(contains('Puppenhaus vom 2. Januar: ★★★'), endsWith('/#/puppenhaus?tag=2027-01-02'), isNot(contains(welt.puppen[n.dieb].name))));
+    await tippe(t, 'tag-kalender');
+    expect(find.text('Januar 2027'), findsOneWidget);
+    expect(find.bySemanticsLabel('2. Januar, 3/3'), findsOneWidget);
+    expect(find.bySemanticsLabel('3. Januar, noch zu'), findsOneWidget);
+    await tippe(t, 'monat-zurueck');
+    expect(find.bySemanticsLabel('31. Dezember, 1/3'), findsOneWidget);
+    await tippe(t, 'tag-30');
+    expect(find.text('30. Dezember'), findsOneWidget);
+    await t.pump(const Duration(seconds: 5));
   });
 }

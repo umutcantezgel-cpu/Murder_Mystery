@@ -84,6 +84,22 @@ void main() {
     expect(g('clock', 'Große Stoppuhr'), 'bad_stoppuhr');
   });
 
+  test('Einrichtung der Schule', () {
+    String? g(String typ, String name, [String id = 'ding']) => gestaltNach(typ: typ, id: id, name: name);
+    expect(g('desk', 'Schultisch von Milo'), 'schul_tisch');
+    expect(g('cabinet', 'Tafel, linker Flügel'), 'schul_tafel');
+    expect(g('cabinet', 'Tafel', 'tafel_2'), 'schul_tafel');
+    expect(g('crate', 'Sprungkasten'), 'schul_kasten');
+    expect(g('crate', 'Kleiner Sprungkasten'), 'schul_kasten_klein');
+    expect(g('statue', 'Basketballkorb'), 'schul_korb');
+    expect(g('cabinet', 'Landkarte von Hamburg'), 'schul_landkarte');
+    expect(g('cabinet', 'Sternkarte mit achtundzwanzig Namen'), 'schul_sternkarte');
+    expect(g('crate', 'Kurbel der Kuppel'), 'schul_kurbel');
+    expect(g('table', 'Mensatisch am Fenster'), 'schul_mensatisch');
+    // Das große Fernrohr der Sternwarte ist nicht das kleine auf dem Dreibein.
+    expect(g('statue', 'Großes Fernrohr auf einem Sockel'), 'schul_teleskop');
+  });
+
   test('Einrichtung des Theaters', () {
     String? g(String typ, String name) => gestaltNach(typ: typ, id: 'ding', name: name);
     expect(g('seat', 'Reihe drei, rote Samtsitze'), 'theatersitze');

@@ -194,9 +194,11 @@ def griffzeilen(k):
                     yield rede(x['satz'], True)
             if h.get('satz'):
                 yield rede(h['satz'])
-        elif h.get('handgriff') == 'klopfen':
+        elif h.get('handgriff') in ('klopfen', 'sterne'):
             for x in h['schritte']:
                 yield from (('klopft', '', y['text']) for y in [x, *x.get('worte', ())] if y.get('text'))
+                if x.get('warum'):
+                    yield 'warum', '', x['warum']
         if h.get('ende'):
             yield 'geschafft', '', h['ende']
 

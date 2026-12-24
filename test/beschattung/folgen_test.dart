@@ -58,6 +58,23 @@ void main() {
     expect(gerannt, lessThan(30));
   });
 
+  test('Ein Haus senkt sich im Ganzen, auch wenn es halb aus dem Bild ragt', () {
+    final (k, g) = spiel();
+    lauf(k, g, 3);
+    g.tippen(g.worldToScreen(k.gang.ziel.x, k.gang.ziel.y, 0.8));
+    var unterwegs = 0;
+    lauf(k, g, 40, () {
+      final rec = PictureRecorder();
+      g.render(Canvas(rec));
+      rec.endRecording().dispose();
+      for (final werte in g.haeuserGesenkt) {
+        expect(werte, hasLength(1), reason: 'die Scheiben eines Hauses stehen verschieden hoch');
+        if (werte.first > 0 && werte.first < 1) unterwegs++;
+      }
+    });
+    expect(unterwegs, greaterThan(20), reason: 'unterwegs senkt sich ein Haus');
+  });
+
   test('Ein Klick auf den Boden beendet das Hinterhergehen', () {
     final (k, g) = spiel();
     lauf(k, g, 3);
