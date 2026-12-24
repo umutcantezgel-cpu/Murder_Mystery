@@ -2,11 +2,12 @@ import 'dart:math' as math;
 import 'dart:typed_data';
 
 import '../zufall.dart';
-import 'atmosphaeren.dart' show RingKurve, quelleAquarium, quelleBach, quelleBarkasse, quelleBleche, quelleBratpfanne, quelleBrummer, quelleDachrinne, quelleFahrstuhl, quelleFegen, quelleFoyer, quelleGeige, quelleHaltestelle, quelleHoererpendelt, quelleHuestuhr, quelleKanal, quelleKasper, quelleKessel, quelleKinder, quelleKlapptafel, quelleLichtpult, quelleLoeffel, quelleMarktbrunnen, quelleMarktstand, quelleNaehmaschine, quelleRadiokind, quelleRohrklopfen, quelleSchluesselbein, quelleTeich, quelleWalzerschritte, quelleVermittlung, quelleNotstrom, quelleSchlafradio, quelleRositippt;
+import 'atmosphaeren.dart' show RingKurve, quelleAquarium, quelleBach, quelleBarkasse, quelleBleche, quelleBratpfanne, quelleBrummer, quelleDachrinne, quelleFahrstuhl, quelleFegen, quelleFoyer, quelleFritteuse, quelleGeige, quelleHaartrockner, quelleHaltestelle, quelleHoererpendelt, quelleHuestuhr, quelleKanal, quelleKasper, quelleKessel, quelleKinder, quelleKlapptafel, quelleLichtpult, quelleLoeffel, quelleMarktbrunnen, quelleMarktstand, quelleNaehmaschine, quellePumpen, quelleRadiokind, quelleRohrklopfen, quelleSchluesselbein, quelleTeich, quelleWalzerschritte, quelleVermittlung, quelleNotstrom, quelleSchlafradio, quelleRositippt, quelleWasserpilz;
 import 'grund.dart';
 import 'instrumente.dart';
 import 'pult.dart';
 import 'rubylied.dart';
+import 'stuecke/freibad.dart' show kioskband;
 import 'szenen.dart' show bahnhofsuhr, einzeltoene, gansImKasten, grammophonSeite, hauskonzert, marcysZimmer, marliesSummt, rohrwand, seilradSummt, viertakt;
 
 /// Klänge mit einem Ort auf der Karte: Kamin, Standuhr, Fernseher … Nahtlose
@@ -92,6 +93,11 @@ final Map<String, Bus Function()> klangQuellen = {
   'quelle_bratpfanne': quelleBratpfanne,
   'quelle_barkasse': quelleBarkasse,
   'quelle_bach': quelleBach,
+  'quelle_pumpen': quellePumpen,
+  'quelle_fritteuse': quelleFritteuse,
+  'quelle_haartrockner': quelleHaartrockner,
+  'quelle_wasserpilz': quelleWasserpilz,
+  'quelle_verstaerker': quelleVerstaerker,
   'quelle_schnarchen': () => quelleSchnarchen(58, 1),
   'quelle_schlafatem': () => quelleSchnarchen(142, 0.25),
 };
@@ -729,6 +735,27 @@ Bus quelleJukebox() {
   b.mische(Probe.mono(schlitten), _n(lied + 4.1));
   b.mische(Probe.mono(schlitten), _n(dauer - 2.5));
   return b..pegele(-26, decke: 0.8);
+}
+
+/// Der Verstärker am Kiosk, so groß wie ein Kühlschrank. Bei jedem tiefen Ton
+/// scheppert etwas, das innen lose ist, und das ist nach Meinung der Besitzerin
+/// das Beste daran.
+Bus quelleVerstaerker() {
+  final band = kioskband().mischen()['basis']!, n = band.n, z = KlangZufall(5251), b = Bus(n);
+  band
+    ..filtere([() => Filter.hoch(150), () => Filter.tief(3600), () => Filter.glocke(210, 5, q: 1.2), () => Filter.glocke(1250, 4, q: 0.9)])
+    ..saettige(2.6);
+  final bauch = Filter.band(118, q: 1.1), blechteil = Filter.band(1720, q: 3.5), blechteil2 = Filter.band(2900, q: 4);
+  var druck = 0.0;
+  for (var i = 0; i < n; i++) {
+    final x = 0.5 * (band.l[i] + band.r[i]), t = i / musikRate, tief = bauch.schritt(x), r = z.rauschen();
+    druck += (tief.abs() - druck) * 0.004;
+    // Nur wenn der Bass weit genug ausschlägt, stößt das lose Blech an.
+    final stoss = math.max(0.0, tief.abs() - 0.7 * druck) * (tief > 0 ? 1 : 0);
+    final schepper = blechteil.schritt(stoss * r) + 0.6 * blechteil2.schritt(stoss * r);
+    b.l[i] = b.r[i] = x + 1.5 * schepper + 0.007 * math.sin(zweiPi * 50 * t) + 0.009 * math.sin(zweiPi * 100 * t) + 0.003 * r;
+  }
+  return b..pegele(-24, decke: 0.8);
 }
 
 /// Die Waschmaschine wäscht: Die Trommel dreht hin, hält, dreht zurück, und

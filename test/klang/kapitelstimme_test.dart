@@ -1,7 +1,9 @@
 import 'dart:convert';
 import 'dart:typed_data';
 
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mordakte/handgriffe/vorleser.dart';
 import 'package:mordakte/klang/aufnahmen.dart';
 import 'package:mordakte/klang/kapitelstimme.dart';
 
@@ -47,6 +49,25 @@ void main() {
     await tester.pump(const Duration(seconds: 3));
     expect(fertig, isFalse);
     expect(dran, [0]);
+    s.dispose();
+  });
+
+  testWidgets('Im Handgriff wird vorgelesen, was im Band liegt, und sonst nichts', (tester) async {
+    final s = Kapitelstimme.aus('geschichte_18', band({': Ein Ring im Staub.': 1200, 'thekla: Notausgänge.': 900}));
+    late BuildContext hier;
+    await tester.pumpWidget(Vorleser(stimme: s, child: Builder(builder: (c) {
+      hier = c;
+      return const SizedBox();
+    })));
+    expect(Vorleser.lies(hier, 'Ein Ring im Staub.'), const Duration(milliseconds: 1200));
+    expect(Vorleser.lies(hier, 'Notausgänge.', wer: 'thekla'), const Duration(milliseconds: 900));
+    // Beim Befragen erzählt manchmal der Erzähler, was die Person tut.
+    expect(Vorleser.lies(hier, 'Ein Ring im Staub.', wer: 'thekla'), const Duration(milliseconds: 1200));
+    expect(Vorleser.lies(hier, 'Notausgänge.'), isNull);
+    expect(Vorleser.lies(hier, 'Zieh mit dem Finger.'), isNull);
+    Vorleser.still(hier);
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(seconds: 1));
     s.dispose();
   });
 }

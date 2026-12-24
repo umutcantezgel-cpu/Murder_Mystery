@@ -3144,7 +3144,7 @@ class MordakteGame extends Game with KeyboardEvents {
   Iterable<({String id, Handlungsbild bild, Offset ort, Offset spitze, bool figur, bool wichtig})> _wahlOrte(StaticScene scene) sync* {
     final ziele = _wahlSzene?.wahlZiele;
     for (final e in (_wahlSzene?.wahl ?? const <String, ZielArt>{}).entries) {
-      final wichtig = ziele == null || ziele.isEmpty || ziele.contains(e.key);
+      final wichtig = ziele == null || ziele.gold.contains(e.key);
       if (_tracks['n:${e.key}'] case final tr?) {
         yield (id: e.key, bild: _bildFuer(e.value), ort: Offset(tr.x, tr.y), spitze: Iso.toScreen(tr.x, tr.y).translate(0, -67), figur: true, wichtig: wichtig);
       } else if (scene.scenario.hotspotById[e.key] case final h?) {
@@ -3191,7 +3191,7 @@ class MordakteGame extends Game with KeyboardEvents {
   void _zeichneWahl(Canvas c, StaticScene scene, Rect cull) {
     final nah = target.value?.id;
     final vorgemerkt = _wahlSzene?.vorgemerkt;
-    final ziele = _wahlSzene?.wahlZiele ?? const <String>{};
+    final ziele = switch (_wahlSzene?.wahlZiele) { (:final gold, genannt: true) => gold, _ => const <String>{} };
     for (final w in _wahlOrte(scene)) {
       if ((w.id == nah && w.id != vorgemerkt) || !cull.inflate(20).contains(w.spitze)) continue;
       // Steht der Detektiv schon da, verdeckt ihn das Zeichen nicht.
@@ -3234,11 +3234,12 @@ class MordakteGame extends Game with KeyboardEvents {
     final rand = Rect.fromLTRB(frei.left + 20 * mass, frei.top + 22 * mass, frei.right - 20 * mass, frei.bottom - 74);
     if (rand.width < 80 || rand.height < 60) return;
     final mitte = rand.center;
+    final frage = _wahlSzene?.wahlZiele?.genannt == false;
     var orte = [
       for (final w in _wahlOrte(scene))
-        if (w.wichtig && w.id != target.value?.id && !frei.contains(_ansteckerMitte(w.spitze))) w,
+        if ((w.wichtig || frage) && w.id != target.value?.id && !frei.contains(_ansteckerMitte(w.spitze))) w,
     ];
-    if (_wahlSzene?.wahlZiele?.isEmpty == true && orte.length > 3) {
+    if (frage && orte.length > 3) {
       double weit(Offset o) => dist(_px, _py, o.dx, o.dy);
       orte = (orte..sort((a, b) => weit(a.ort).compareTo(weit(b.ort)))).take(3).toList();
     }

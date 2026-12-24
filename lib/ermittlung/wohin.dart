@@ -1,25 +1,30 @@
+import '../l10n/sprache.dart';
 import 'kapitel.dart';
 import 'stand.dart';
 
 /// Welche Stellen und Personen das Ziel, das gerade oben steht, selbst beim Namen nennt.
 ///
 /// Nur sie tragen in der Welt das goldene Zeichen mit Pfeil am Bildrand. Verraten wird dabei
-/// nichts: Eine Stelle zählt erst, wenn der Zieltext oder eine schon gelesene Hilfe sie nennt,
-/// und nur, wenn man dort auch wirklich weiterkommt.
+/// nichts: Was der Zieltext nennt, zählt nur, wenn man dort auch weiterkommt. Was erst eine
+/// Hilfe nennt, zählt, sobald man sie gelesen hat.
 ({Set<String> stellen, Set<String> personen}) wohin(ErmittlungsStand stand, String Function(String person) name) {
   final ziel = stand.ziele.where((z) => !stand.erreicht(z)).firstOrNull;
   if (ziel == null) return (stellen: const {}, personen: const {});
-  final gesagt = _worte([ziel.text, ...stand.hilfen(ziel)].join(' '));
+  final gesagt = _worte(ziel.text), geholfen = _worte(stand.hilfen(ziel).join(' '));
   final fehlt = ziel.fertig.where((m) => !stand.weiss(m)).toSet();
-  final k = stand.kapitel;
+  bool gemeint(String titel, Iterable<String> bringt, bool Function() lohnt) {
+    final w = _worte(titel);
+    return w.any(gesagt.contains) && bringt.any(fehlt.contains) || w.any(geholfen.contains) && lohnt();
+  }
+
   return (
     stellen: {
       for (final s in stand.stellen)
-        if (stand.offen(s) && _worte(s.titel).any(gesagt.contains) && _bringt(k, s).any(fehlt.contains)) s.id,
+        if (stand.offen(s) && gemeint(s.titel, _bringt(stand.kapitel, s), () => true)) s.id,
     },
     personen: {
       for (final p in stand.personen.keys)
-        if (_worte(name(p)).any(gesagt.contains) && _sagt(stand, p).any(fehlt.contains)) p,
+        if (gemeint(name(p), _sagt(stand, p), () => stand.hatNeues(p) || _sagt(stand, p).any(fehlt.contains))) p,
     },
   );
 }
@@ -56,12 +61,14 @@ Iterable<String> _sagt(ErmittlungsStand stand, String person) sync* {
 
 /// Wörter, die in jedem Satz vorkommen und deshalb keinen Ort nennen.
 const _allerwelt = {
-  'der', 'die', 'das', 'den', 'dem', 'des', 'dein', 'deine', 'deinem', 'deinen', 'deiner', 'ein', 'eine', 'einen', 'einem', 'einer', 'eines', 'und', 'mit', 'aus', 'von', 'vor', //
-  'bei', 'auf', 'zum', 'zur', 'für', 'was', 'wer', 'wie', 'ist', 'hat', 'sie', 'ihr', 'ihm', 'ihn', 'unter', 'über', 'neben', 'hinter', 'zwischen', 'herr', 'herrn', 'frau', 'doktor', 'alte', 'alten', //
-  'the', 'and', 'your', 'you', 'with', 'from', 'for', 'that', 'this', 'under', 'behind', 'over', 'next', 'who', 'what', 'has', 'his', 'her', 'their', 'miss', 'mrs', 'lady', 'lord', 'old',
+  'der', 'die', 'das', 'den', 'dem', 'des', 'dein', 'deine', 'ein', 'eine', 'unter', 'über', 'neben', 'hinter', 'zwischen', 'auf', 'was', 'wer', 'wie', 'herr', 'herrn', 'frau', 'doktor', //
+  'the', 'and', 'your', 'you', 'with', 'from', 'for', 'that', 'this', 'there', 'here', 'under', 'behind', 'over', 'next', 'who', 'what', 'has', 'his', 'her', 'their', 'its', 'one', 'two', //
+  'three', 'four', 'five', 'six', 'seven', 'half', 'can', 'are', 'not', 'but', 'out', 'look', 'see', 'some', 'something', 'where', 'when', 'miss', 'mrs', 'lady', 'lord', 'doctor', 'old', //
+  'small', 'little', 'big', 'large', 'place', 'stands', 'stand', 'made', 'time',
 };
 
+/// Die Wörter eines Satzes, die eine Sache oder Person nennen: im Deutschen die großgeschriebenen.
 Set<String> _worte(String s) => {
-  for (final m in RegExp(r"[a-zà-öø-ÿß]+").allMatches(s.toLowerCase()))
-    if (m[0]!.length > 2 && !_allerwelt.contains(m[0])) m[0]!,
+  for (final m in RegExp(sprache.value == 'de' ? '[A-ZÄÖÜ][a-zà-öø-ÿß]+' : '[A-Za-zÀ-ÖØ-öø-ÿ]+').allMatches(s))
+    if (m[0]!.toLowerCase() case final w when w.length > 2 && !_allerwelt.contains(w)) w,
 };
