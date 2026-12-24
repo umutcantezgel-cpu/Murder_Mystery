@@ -102,6 +102,7 @@ if [ "$STUFE" != "schnell" ]; then
     if [ -n "$zeile" ]; then web_args+=("$zeile"); fi
   done < <(bash tool/ci/dart_defines.sh)
   flutter build web "${web_args[@]}"
+  python3 tool/zeichenteil.py build/web
 fi
 
 if [ "$STUFE" = "ci" ]; then

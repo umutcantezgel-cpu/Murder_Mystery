@@ -167,7 +167,7 @@ try {
     stage = `${width} px · Rollenphase`;
     await page.getByText(text('ui.solo.rollen_start'), { exact: true }).waitFor({ timeout: 30000 });
     await pruefeBildschirm(`${width} px Rollenphase`);
-    await click('ui.rollen.weiter');
+    await click('ui.solo.rollen_weiter');
     await click('ui.intro.weiter');
 
     // Runde 1: öffentliche Gespräche bis zur Würfeltafel.

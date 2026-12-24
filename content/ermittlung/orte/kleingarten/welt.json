@@ -1,0 +1,19 @@
+{
+ "format": "welt/1",
+ "akte": "kleingarten",
+ "hinweis": "Die Kleingartenanlage im Mai, samt Parzelle dreizehn.",
+ "aussen": [
+  "torplatz",
+  "hauptweg",
+  "rosengarten",
+  "festwiese",
+  "nebenweg",
+  "heckengarten",
+  "kraeutergarten",
+  "liegewiese",
+  "teichgarten",
+  "parzelle13",
+  "gartenweg13"
+ ],
+ "kulisse": "kleingarten"
+}

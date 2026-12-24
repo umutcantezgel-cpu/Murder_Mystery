@@ -7,6 +7,7 @@ import 'package:provider/provider.dart';
 
 import '../abend/abend_rueckkehr.dart';
 import '../abend/online/rueckkehr.dart';
+import '../altstadt/stand.dart';
 import '../app/rechner.dart';
 import '../app/router.dart';
 import '../beschattung/auftrag.dart';
@@ -141,10 +142,25 @@ class _DetekteiSeiteState extends State<DetekteiSeite> {
     );
   }
 
+  /// Die freie Altstadt: ohne Auftrag durch die Stadt, von hier aus und wieder hierher zurück.
+  Filmtitel _altstadt(L l, MetaStore meta) {
+    final gefallen = Stadtstand.ausJson(meta.altstadt ?? const {}).erledigt.length;
+    return Filmtitel(
+      id: 'altstadt',
+      titel: l.altstadt_plakat_titel,
+      zeile: l.altstadt_plakat,
+      marke: l.altstadt_plakat_marke,
+      spielen: () => context.push(Routes.altstadt),
+      spielenText: l.altstadt_hinaus,
+      vermerk: gefallen == 0 ? null : l.altstadt_plakat_stand(gefallen),
+    );
+  }
+
   List<Filmtitel> _filme(L l, List<AkteInfo> akten, Geschichte? g, List<String> naechte, List<String> auftraege, MetaStore meta) => [
     if (g != null && g.kapitel.isNotEmpty) _geschichte(l, g, meta),
     if (naechte.isNotEmpty) _einsaetze(l, naechte, meta),
     if (auftraege.isNotEmpty) _beschattungen(l, auftraege, meta),
+    if (auftraege.isNotEmpty) _altstadt(l, meta),
     for (final (i, a) in akten.indexed)
       Filmtitel(
         id: a.id,
@@ -610,7 +626,7 @@ class _Vermerk extends StatelessWidget {
   }
 }
 
-/// Spielen, Akte ansehen, Beitreten.
+/// Spielen, Akte ansehen, Beitreten. Ein Film ohne eigene Seite hat keinen Knopf dafür.
 class _Knoepfe extends StatelessWidget {
   const _Knoepfe(this.film, {this.breit = false});
 
@@ -621,7 +637,7 @@ class _Knoepfe extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = L.of(context);
     final spielen = MKnopf(text: film.spielenText ?? l.start_spielen, icon: Icons.play_arrow_rounded, gross: true, breit: breit, ganzeWorte: true, onPressed: film.spielen);
-    final ansehen = MKnopf(text: film.ansehenText ?? l.start_ansehen, art: MKnopfArt.zweit, breit: breit, ganzeWorte: true, onPressed: film.ansehen);
+    final ansehen = film.ansehen == null ? null : MKnopf(text: film.ansehenText ?? l.start_ansehen, art: MKnopfArt.zweit, breit: breit, ganzeWorte: true, onPressed: film.ansehen);
     final beitreten = MKnopf(
       text: l.detektei_beitreten,
       art: breit ? MKnopfArt.zweit : MKnopfArt.leise,
@@ -630,7 +646,7 @@ class _Knoepfe extends StatelessWidget {
       semantik: '${l.detektei_beitreten}. ${l.detektei_beitreten_hinweis}',
       onPressed: () => context.go(Routes.beitreten),
     );
-    if (!breit) return Wrap(spacing: MMass.s12, runSpacing: MMass.s12, crossAxisAlignment: WrapCrossAlignment.center, children: [spielen, ansehen, beitreten]);
+    if (!breit) return Wrap(spacing: MMass.s12, runSpacing: MMass.s12, crossAxisAlignment: WrapCrossAlignment.center, children: [spielen, ?ansehen, beitreten]);
     return LayoutBuilder(
       builder: (context, box) {
         final neben = box.maxWidth > 250 * MediaQuery.textScalerOf(context).scale(1);
@@ -639,7 +655,9 @@ class _Knoepfe extends StatelessWidget {
           children: [
             spielen,
             const SizedBox(height: MMass.s12),
-            if (neben)
+            if (ansehen == null)
+              beitreten
+            else if (neben)
               Row(
                 children: [
                   Expanded(child: ansehen),

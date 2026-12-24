@@ -1,6 +1,7 @@
 import AVFoundation
 import CoreMotion
 import Flutter
+import StoreKit
 import UIKit
 
 @main
@@ -32,6 +33,17 @@ import UIKit
       case "spruenge":
         // Das Menü am App-Symbol (lib/geraet/schnellstart.dart); die Wahl nimmt SceneDelegate.swift entgegen.
         UIApplication.shared.shortcutItems = (call.arguments as? [[String: String]] ?? []).compactMap(eintrag)
+      case "bewertung":
+        // Das Fenster von Apple für eine Bewertung (lib/geraet/bewertung.dart). Ob es erscheint, entscheidet iOS.
+        Task { @MainActor in
+          let szenen = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
+          guard let szene = szenen.first(where: { $0.activationState == .foregroundActive }) else { return }
+          if #available(iOS 18.0, *) {
+            AppStore.requestReview(in: szene)
+          } else {
+            SKStoreReviewController.requestReview(in: szene)
+          }
+        }
       case "lagerplatz":
         do {
           var ordner = try FileManager.default

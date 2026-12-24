@@ -755,7 +755,7 @@ Eine Abschrift in violetter Tinte. Sie lag am Freitagabend in Rubys Hutschachtel
 Vor vier Jahren, in der Wüste, hat eine Schere denselben Zacken hinterlassen. Sie gehörte einer freundlichen Dame, die am Morgen abgereist war.
 = Four years ago, in the desert, a pair of scissors left the same nick. They belonged to a friendly lady who had left that morning.
 
-@gespraech secretary wenn=verhoer:v_singer,!ereignis:e_fraese
+@gespraech secretary wenn=verhoer:v_singer,!ereignis:e_rollt
 Greta zieht die beiden Bogen aus der Maschine. Den oberen gibt sie dir. Den Durchschlag faltet sie zweimal und steckt ihn ein.
 = Greta pulls the two sheets out of the machine. She gives you the top one. She folds the carbon copy twice and puts it in her pocket.
 secretary: Vier Seiten. Wort für Wort.

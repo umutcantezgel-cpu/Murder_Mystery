@@ -1,0 +1,248 @@
+#!/usr/bin/env python3
+"""Baut den Ort „Brückenstraße“: dieselbe schmale Straße wie auf der Karte „Tauwetter“, nur heute.
+
+Oben Fahrradwerkstatt, Waschsalon, Nummer fünf (hinter dem alten Milchglas) und das Treppenhaus von
+Nummer neun. In der Mitte die Straße mit ihren letzten Schneehaufen. Unten die Poststelle im früheren
+Gefängnis, der Sortierraum, Zelle vier und die Konditorei, dahinter der Hof. Zwei Rundwege: oben durch
+Werkstatt und Waschsalon, unten durch Post, Hof und Konditorei.
+
+    python3 tool/ermittlung/orte/brueckenstrasse.py
+"""
+from detektei import ding, person, raum, tuer
+from pruefung import bekannte, schreibe_ort
+
+RAEUME = [
+    raum('fahrradwerkstatt', 'Fahrradwerkstatt', 1, 1, 9, 6, 'concrete', ['Werkbank', 'Räder unter der Decke', 'Kiste mit Klingeln'],
+         'Elf Räder hängen von der Decke wie Fledermäuse. In einer Kiste liegen vierzig Klingeln, und jede hat einen anderen Ton.'),
+    raum('waschsalon', 'Waschsalon', 11, 1, 9, 6, 'tiles', ['Waschmaschinen', 'Trockner', 'Leine mit einzelnen Socken'],
+         'Vier Maschinen, zwei Trockner und eine Leine, an der nur einzelne Socken hängen. Hier wartet man, bis etwas fertig ist.'),
+    raum('flur_fuenf', 'Flur von Nummer fünf', 21, 1, 5, 6, 'parquet', ['Tür mit Milchglas', 'Garderobe', 'Standuhr'],
+         'Hinter dem Milchglas war früher eine Detektei. Das Schild ist geblieben: „Bitte klopfen. Bitte laut.“'),
+    raum('stube_fuenf', 'Stube von Frau Zumbusch', 27, 1, 7, 6, 'carpet', ['Sekretär', 'zwei Sessel', 'Fenster zur Straße'],
+         'Ein Sekretär, ein Ofen und zwei Sessel. In dem einen ist eine Mulde. Der andere sieht aus wie neu.'),
+    raum('treppe_neun', 'Treppenhaus Nummer neun', 35, 1, 4, 6, 'checker', ['Briefkästen', 'alter Türrahmen', 'Treppe nach oben'],
+         'Schachbrettfliesen, sechs Briefkästen und ein Türrahmen, den seit fünfundzwanzig Jahren niemand gestrichen hat.'),
+    raum('bruecken_strasse', 'Brückenstraße', 1, 8, 38, 5, 'stone', ['Schneehaufen', 'Dachrinnen', 'elf Klingeln'],
+         'Der Winter ist noch da, aber er geht. Aus jeder Dachrinne tropft es, und in der Mitte läuft ein kleiner Bach.'),
+    raum('poststelle', 'Poststelle', 1, 14, 10, 6, 'linoleum', ['Schalter', 'Schrank mit den Schlüsseln', 'Dienstplan'],
+         'Früher ein Gefängnistor, heute die Post. Die Klappe in der Tür gibt es noch. Man reicht jetzt Pakete hindurch.'),
+    raum('sortierraum', 'Sortierraum', 12, 14, 8, 6, 'linoleum', ['Sortiertische', 'Säcke mit Post', 'Plan der Straßen'],
+         'Zwei lange Tische und für jede Straße ein Fach. Das Fach der Brückenstraße ist als einziges ausgewischt.'),
+    raum('zelle_vier', 'Zelle vier', 21, 14, 5, 6, 'stone', ['Regal mit Unzustellbarem', 'Pritsche', 'kleines Fenster'],
+         'Hier liegt, was niemand annehmen konnte. „Unzustellbar“, steht über dem Regal. An der Wand hat früher jemand Tage gezählt.'),
+    raum('konditorei_mandel', 'Konditorei Mandel', 27, 14, 12, 6, 'checker', ['Theke mit Kuchen', 'runde Tische', 'altes Fernsehgerät'],
+         'Neun Sorten Kuchen und ein Fernsehgerät, das nicht mehr angeht. Niemand bringt es übers Herz, es wegzuräumen.'),
+    raum('hof_mandel', 'Hinterhof', 21, 21, 18, 5, 'gravel', ['Kastanie', 'Regentonne', 'Bank'],
+         'Eine kahle Kastanie, eine Regentonne und eine Bank, auf der man bei den ersten Sonnenstrahlen Kuchen isst.'),
+]
+
+TUEREN = [
+    tuer('werkstatt_tuer', 'Werkstatttür', 'bruecken_strasse', 'fahrradwerkstatt', 5, 7, 'breite Holztür mit einer Fahrradklingel'),
+    tuer('salon_tuer', 'Tür zum Waschsalon', 'bruecken_strasse', 'waschsalon', 15, 7, 'beschlagene Glastür'),
+    tuer('durchgang_oben', 'Durchgang ohne Tür', 'fahrradwerkstatt', 'waschsalon', 10, 4, 'offener Durchgang'),
+    tuer('milchglas_tuer', 'Tür mit Milchglas', 'bruecken_strasse', 'flur_fuenf', 23, 7, 'Tür mit Milchglas'),
+    tuer('stuben_tuer', 'Stubentür', 'flur_fuenf', 'stube_fuenf', 26, 3, 'Tür mit Messingklinke'),
+    tuer('haustuer_neun', 'Haustür Nummer neun', 'bruecken_strasse', 'treppe_neun', 36, 7, 'alte Haustür', quietscht=True),
+    tuer('post_tuer', 'Kleine Tür im alten Gefängnistor', 'bruecken_strasse', 'poststelle', 5, 13, 'schwere Tür mit Klappe', quietscht=True),
+    tuer('sortier_tuer', 'Tür zum Sortierraum', 'poststelle', 'sortierraum', 11, 16, 'Schwingtür'),
+    tuer('zellen_tuer', 'Tür von Zelle vier', 'sortierraum', 'zelle_vier', 20, 16, 'Eisentür'),
+    tuer('zelle_hof', 'Hoftür der Post', 'zelle_vier', 'hof_mandel', 23, 20, 'schmale Eisentür'),
+    tuer('konditorei_tuer', 'Tür zur Konditorei', 'bruecken_strasse', 'konditorei_mandel', 32, 13, 'Glastür mit Glöckchen'),
+    tuer('kuchen_hof', 'Hintertür der Konditorei', 'konditorei_mandel', 'hof_mandel', 34, 20, 'Holztür'),
+]
+
+EINRICHTUNG = [
+    # Fahrradwerkstatt
+    ding('radbank_1', 'Werkbank mit Schraubstock', 'table', 2, 1),
+    ding('radbank_2', 'Werkbank mit Ölkännchen', 'table', 3, 1),
+    ding('radschrank', 'Schrank mit Werkzeug', 'cabinet', 5, 1),
+    ding('reifenregal', 'Regal mit Schläuchen', 'bookshelf', 1, 1),
+    ding('klingelkiste', 'Kiste mit vierzig Klingeln', 'crate', 7, 2),
+    ding('rad_im_staender', 'Fahrrad auf dem Montageständer', 'crate', 4, 4),
+    ding('rad_wartend', 'Fahrrad, frisch geputzt', 'crate', 1, 6),
+    ding('radhocker', 'Hocker', 'seat', 6, 4),
+    ding('radofen', 'Kleiner Eisenofen', 'fireplace', 9, 1),
+    ding('radlampe', 'Werkstattlampe', 'lamp', 9, 6),
+    # Waschsalon
+    ding('wasch_1', 'Waschmaschine eins', 'cabinet', 11, 1),
+    ding('wasch_2', 'Waschmaschine zwei', 'cabinet', 12, 1),
+    ding('wasch_3', 'Waschmaschine drei', 'cabinet', 13, 1),
+    ding('wasch_4', 'Waschmaschine vier', 'cabinet', 14, 1),
+    ding('trockner_1', 'Trockner eins', 'cabinet', 16, 1),
+    ding('trockner_2', 'Trockner zwei', 'cabinet', 17, 1),
+    ding('falttisch', 'Langer Tisch zum Falten', 'table', 14, 4),
+    ding('falttisch_2', 'Langer Tisch zum Falten', 'table', 15, 4),
+    ding('salonbank', 'Bank für Wartende', 'sofa', 11, 6),
+    ding('sockenkorb', 'Wäschekorb mit einzelnen Socken', 'crate', 12, 6),
+    ding('buegelbrett', 'Bügelbrett', 'table', 17, 5),
+    ding('salonstuhl', 'Stuhl an der Wand', 'chair', 19, 4),
+    ding('salonlampe', 'Salonlampe', 'lamp', 19, 1),
+    # Nummer fünf, Flur
+    ding('flurgarderobe', 'Garderobe', 'jackenstaender', 21, 1, darstellung='wardrobe'),
+    ding('fluruhr', 'Standuhr', 'clock', 25, 1),
+    ding('flurbank', 'Wartebank', 'sofa', 21, 5),
+    ding('flurpalme', 'Palme, sehr gepflegt', 'plant', 25, 6),
+    ding('flurteppich', 'Läufer', 'rug', 23, 4, False),
+    # Nummer fünf, Stube
+    ding('sekretaer_z', 'Sekretär mit vielen Schubladen', 'desk', 28, 1),
+    ding('stubenofen', 'Kachelofen', 'stove', 33, 1),
+    ding('sessel_alt', 'Sessel mit einer Mulde', 'armchair', 29, 4),
+    ding('sessel_neu', 'Sessel wie neu', 'armchair', 31, 4),
+    ding('stubentisch', 'Tisch mit zwei Tassen', 'table', 30, 4),
+    ding('stubenregal', 'Regal mit Adressbüchern', 'bookshelf', 30, 1),
+    ding('stubenlampe', 'Stehlampe', 'lamp', 27, 6),
+    ding('stubenteppich', 'Teppich', 'rug', 30, 5, False),
+    # Treppenhaus neun
+    ding('briefkaesten_neun', 'Briefkästen von Nummer neun', 'cabinet', 35, 1),
+    ding('treppenlampe', 'Treppenlampe', 'lamp', 38, 6),
+    ding('tuerrahmen', 'Alter Türrahmen', 'bookshelf', 38, 2),
+    ding('kinderwagen', 'Korb mit Stiefeln', 'crate', 38, 4),
+    # Straße
+    ding('haufen_werkstatt', 'Schneehaufen vor der Werkstatt', 'crate', 2, 8),
+    ding('altes_rad', 'Fahrrad mit Korb, eingeschneit', 'crate', 8, 8),
+    ding('strassenlaterne_1', 'Straßenlaterne', 'party_laterne', 12, 8),
+    ding('haufen_salon', 'Schneehaufen vor dem Waschsalon', 'crate', 18, 8),
+    ding('bank_fuenf', 'Bank vor Nummer fünf', 'party_bank', 21, 8),
+    ding('blumenkuebel', 'Buchsbaum im Kübel', 'plant', 26, 8),
+    ding('haufen_sieben', 'Schneehaufen vor Nummer sieben', 'crate', 30, 8),
+    ding('strassenlaterne_2', 'Straßenlaterne', 'party_laterne', 34, 8),
+    ding('tonnen_neun', 'Mülltonne', 'barrel', 38, 8),
+    ding('postbriefkasten', 'Gelber Briefkasten', 'cabinet', 7, 12),
+    ding('postwagen', 'Lieferwagen der Post', 'car', 10, 12),
+    ding('zeitungsstapel', 'Stapel Zeitungen', 'crate', 14, 12),
+    ding('klub_schaukasten', 'Schaukasten vom Schachklub', 'cabinet', 18, 12),
+    ding('strassenlaterne_3', 'Straßenlaterne', 'party_laterne', 21, 12),
+    ding('streukiste', 'Kieskiste', 'crate', 24, 12),
+    ding('blumenkasten_kinder', 'Kasten mit Blumentöpfen', 'cabinet', 29, 12),
+    ding('haufen_konditorei', 'Schneehaufen vor der Konditorei', 'crate', 35, 12),
+    ding('tau_pfuetze_1', 'Pfütze', 'puddle', 13, 10, False),
+    ding('tau_pfuetze_2', 'Pfütze', 'puddle', 25, 10, False),
+    ding('tau_pfuetze_3', 'Pfütze', 'puddle', 33, 10, False),
+    # Poststelle
+    ding('postschalter_1', 'Schalter mit Stempeln', 'counter', 4, 16),
+    ding('postschalter_2', 'Schalter mit Formularen', 'counter', 5, 16),
+    ding('postschluessel', 'Schrank mit den Schlüsseln', 'cabinet', 1, 14),
+    ding('dienstplan', 'Pinnwand mit dem Dienstplan', 'cabinet', 9, 14),
+    ding('postwaage', 'Große Waage', 'table', 7, 14),
+    ding('postbank', 'Wartebank', 'sofa', 1, 18),
+    ding('postfach', 'Schließfächer', 'cabinet', 10, 19),
+    ding('postlampe', 'Postlampe', 'lamp', 1, 19),
+    # Sortierraum
+    ding('sortier_1', 'Sortiertisch', 'desk', 14, 16),
+    ding('sortier_2', 'Sortiertisch', 'desk', 15, 16),
+    ding('sortier_3', 'Sortiertisch', 'desk', 16, 16),
+    ding('strassenfaecher', 'Regal mit Fächern für jede Straße', 'bookshelf', 13, 14),
+    ding('strassenfaecher_2', 'Regal mit Fächern für jede Straße', 'bookshelf', 14, 14),
+    ding('post_saecke', 'Säcke mit Briefen', 'crate', 19, 14),
+    ding('post_saecke_2', 'Säcke mit Päckchen', 'crate', 18, 14),
+    ding('jackenhaken', 'Schrank mit Uniformen', 'wardrobe', 12, 19),
+    ding('sortierlampe', 'Sortierlampe', 'lamp', 19, 19),
+    # Zelle vier
+    ding('unzustellbar', 'Regal mit Unzustellbarem', 'bookshelf', 22, 14),
+    ding('unzustellbar_2', 'Regal mit Unzustellbarem', 'bookshelf', 23, 14),
+    ding('zellenpritsche', 'Pritsche', 'bed', 25, 14),
+    ding('zellentisch', 'Kleiner Tisch', 'table', 21, 18),
+    ding('zellenlampe', 'Zellenlampe', 'lamp', 25, 19),
+    # Konditorei
+    ding('kuchentheke_1', 'Theke mit Kuchen', 'counter', 29, 16),
+    ding('kuchentheke_2', 'Theke mit Bienenstich', 'counter', 30, 16),
+    ding('kuchentheke_3', 'Theke mit der Kasse', 'counter', 31, 16),
+    ding('kuchenofen', 'Backofen', 'stove', 28, 14),
+    ding('kuchenregal', 'Regal mit Torten', 'bookshelf', 29, 14),
+    ding('kuchentassen', 'Bord mit dreißig Tassen', 'cabinet', 31, 14),
+    ding('altes_fernsehen', 'Altes Fernsehgerät', 'tv', 38, 14),
+    ding('kuchentisch_1', 'Runder Tisch', 'table', 36, 16),
+    ding('kuchenstuhl_1', 'Stuhl', 'chair', 37, 16),
+    ding('kuchenstuhl_2', 'Stuhl', 'chair', 35, 16),
+    ding('kuchentisch_2', 'Tisch am Fenster', 'table', 29, 19),
+    ding('kuchenstuhl_3', 'Stuhl', 'chair', 30, 19),
+    ding('kuchenstuhl_4', 'Stuhl', 'chair', 28, 19),
+    ding('kuchentisch_3', 'Tisch in der Ecke', 'table', 38, 19),
+    ding('kuchenstuhl_5', 'Stuhl', 'chair', 37, 19),
+    ding('kuchenlampe', 'Lampe über der Theke', 'lamp', 34, 14),
+    ding('kuchenpalme', 'Palme', 'plant', 27, 17),
+    # Hof
+    ding('hoftonne', 'Regentonne', 'barrel', 25, 21),
+    ding('hofkastanie', 'Kahle Kastanie', 'tree', 30, 23),
+    ding('hofbank', 'Bank in der Sonne', 'party_bank', 27, 24),
+    ding('hofrad', 'Fahrrad ohne Sattel', 'crate', 22, 25),
+    ding('hofkisten', 'Leere Obstkisten', 'crate', 37, 22),
+    ding('haufen_hof', 'Schneehaufen im Schatten', 'crate', 37, 25),
+    ding('hoflaterne', 'Hoflaterne', 'party_laterne', 33, 25),
+]
+
+ORTE = [
+    ('an_der_radbank', 'fahrradwerkstatt', 3.5, 2.5, 'an der Werkbank'),
+    ('an_den_klingeln', 'fahrradwerkstatt', 7.5, 3.5, 'an der Kiste mit den Klingeln'),
+    ('am_montagestaender', 'fahrradwerkstatt', 3.5, 5.5, 'am Fahrradständer'),
+    ('werkstattmitte_rad', 'fahrradwerkstatt', 7.5, 5.5, 'mitten in der Werkstatt'),
+    ('an_den_trocknern', 'waschsalon', 16.5, 2.5, 'an den Trocknern'),
+    ('am_falttisch', 'waschsalon', 14.5, 5.5, 'am langen Tisch zum Falten'),
+    ('an_der_salonwand', 'waschsalon', 19.5, 3.5, 'an der Wand zu Nummer fünf'),
+    ('an_der_sockenleine', 'waschsalon', 12.5, 3.5, 'an der Leine mit den Socken'),
+    ('hinter_dem_milchglas', 'flur_fuenf', 23.5, 5.5, 'hinter dem Milchglas'),
+    ('im_flur_fuenf', 'flur_fuenf', 23.5, 2.5, 'im Flur'),
+    ('am_sekretaer', 'stube_fuenf', 28.5, 2.5, 'am Sekretär'),
+    ('am_alten_sessel', 'stube_fuenf', 29.5, 5.5, 'am Sessel mit der Mulde'),
+    ('am_neuen_sessel', 'stube_fuenf', 31.5, 5.5, 'am Sessel, der wie neu ist'),
+    ('am_stubenfenster', 'stube_fuenf', 32.5, 6.5, 'am Fenster zur Straße'),
+    ('am_tuerrahmen', 'treppe_neun', 37.5, 2.5, 'am alten Türrahmen'),
+    ('an_den_kaesten_neun', 'treppe_neun', 35.5, 2.5, 'an den Briefkästen'),
+    ('treppe_mitte_neun', 'treppe_neun', 36.5, 4.5, 'auf den Schachbrettfliesen'),
+    ('vor_der_werkstatt', 'bruecken_strasse', 5.5, 8.5, 'vor der Werkstatt'),
+    ('am_alten_rad', 'bruecken_strasse', 8.5, 9.5, 'am eingeschneiten Fahrrad'),
+    ('vor_dem_waschsalon', 'bruecken_strasse', 15.5, 8.5, 'vor dem Waschsalon'),
+    ('vor_nummer_fuenf', 'bruecken_strasse', 23.5, 8.5, 'vor Nummer fünf'),
+    ('vor_nummer_sieben', 'bruecken_strasse', 29.5, 9.5, 'vor Nummer sieben'),
+    ('am_haufen_sieben', 'bruecken_strasse', 31.5, 8.5, 'am Schneehaufen vor Nummer sieben'),
+    ('vor_nummer_neun', 'bruecken_strasse', 36.5, 8.5, 'vor Nummer neun'),
+    ('vor_der_post', 'bruecken_strasse', 5.5, 11.5, 'vor der Poststelle'),
+    ('am_postwagen', 'bruecken_strasse', 12.5, 11.5, 'am Postwagen'),
+    ('strassenmitte_bruecke', 'bruecken_strasse', 17.5, 10.5, 'mitten auf der Straße'),
+    ('am_schachklub', 'bruecken_strasse', 19.5, 11.5, 'am Fenster vom Schachklub'),
+    ('am_kindergarten', 'bruecken_strasse', 27.5, 11.5, 'vor dem Kindergarten'),
+    ('vor_der_konditorei', 'bruecken_strasse', 32.5, 11.5, 'vor der Konditorei'),
+    ('am_kuchenhaufen', 'bruecken_strasse', 36.5, 11.5, 'am Schneehaufen vor der Konditorei'),
+    ('am_kleinen_bach', 'bruecken_strasse', 20.5, 9.5, 'am kleinen Bach in der Straßenmitte'),
+    ('am_postschalter', 'poststelle', 5.5, 15.5, 'am Schalter'),
+    ('hinter_dem_postschalter', 'poststelle', 5.5, 17.5, 'hinter dem Schalter'),
+    ('am_dienstplan', 'poststelle', 9.5, 15.5, 'am Dienstplan'),
+    ('auf_der_postbank', 'poststelle', 2.5, 17.5, 'an der Wartebank'),
+    ('an_den_sortiertischen', 'sortierraum', 15.5, 17.5, 'an den Sortiertischen'),
+    ('an_den_faechern', 'sortierraum', 14.5, 15.5, 'an den Fächern der Straßen'),
+    ('am_unzustellbaren', 'zelle_vier', 23.5, 15.5, 'am Regal mit dem Unzustellbaren'),
+    ('auf_der_pritsche', 'zelle_vier', 24.5, 16.5, 'an der Pritsche'),
+    ('in_der_zelle', 'zelle_vier', 22.5, 17.5, 'mitten in Zelle vier'),
+    ('hinter_der_kuchentheke', 'konditorei_mandel', 30.5, 15.5, 'hinter der Theke'),
+    ('vor_der_kuchentheke', 'konditorei_mandel', 30.5, 17.5, 'vor der Theke'),
+    ('am_runden_tisch', 'konditorei_mandel', 36.5, 17.5, 'am runden Tisch'),
+    ('am_kuchenfenster', 'konditorei_mandel', 28.5, 18.5, 'am Tisch am Fenster'),
+    ('am_ecktisch', 'konditorei_mandel', 37.5, 18.5, 'am Tisch in der Ecke'),
+    ('konditoreimitte', 'konditorei_mandel', 33.5, 17.5, 'mitten in der Konditorei'),
+    ('an_der_hofbank', 'hof_mandel', 27.5, 23.5, 'an der Bank in der Sonne'),
+    ('an_der_hofkastanie', 'hof_mandel', 31.5, 22.5, 'an der Kastanie'),
+    ('an_der_hoftonne', 'hof_mandel', 25.5, 22.5, 'an der Regentonne'),
+]
+
+BEKANNTE = [
+    ('walter', 'theater', 'Stellt zu', 'vor_der_werkstatt'),
+    ('milo', 'haus', 'Hat Wochenende', 'am_kleinen_bach'),
+    ('fatma', 'theater', 'Trocknet, was nass geworden ist', 'an_den_trocknern'),
+    ('marlies', 'theater', 'Packt seit Januar', 'am_kuchenfenster'),
+    ('enzo', 'theater', 'Liest Fahrpläne', 'am_runden_tisch'),
+]
+
+
+def main():
+    schreibe_ort(
+        'brueckenstrasse', raster=(40, 27), raeume=RAEUME, tueren=TUEREN, einrichtung=EINRICHTUNG, orte=ORTE, figuren=bekannte(BEKANNTE), start='strassenmitte_bruecke',
+        licht='Lampen in der ganzen Straße',
+        welt={'hinweis': 'Eine schmale Straße am ersten Frühlingstag. Es taut.', 'aussen': ['bruecken_strasse', 'hof_mandel'], 'kulisse': 'altstadt'},
+        setting={'schauplatz': 'Brückenstraße', 'datum': 'heute', 'darstellung': {
+            'palette': {'background': '#0b1013', 'floor': '#6f7474', 'floorAlt': '#626868', 'wall': '#41525a', 'wallTop': '#6c808a', 'trim': '#d0c6a8',
+                        'accent': '#e8b04a', 'light': '#fff0cc', 'danger': '#b3263a', 'text': '#f3efe2', 'fog': '#1b252d'},
+            'wetter': 'snow', 'blitze': False, 'tagLicht': 0.86, 'nachtLicht': 0.14, 'ratsraum': 'konditorei_mandel', 'vorlage': 'content/scenarios/nachtexpress.json'}})
+
+
+if __name__ == '__main__':
+    main()

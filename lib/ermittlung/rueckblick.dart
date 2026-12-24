@@ -83,13 +83,13 @@ class RueckblickFenster extends StatefulWidget {
   State<RueckblickFenster> createState() => _RueckblickFensterState();
 }
 
-class _RueckblickFensterState extends State<RueckblickFenster> with TickerProviderStateMixin {
+class _RueckblickFensterState extends State<RueckblickFenster> with TickerProviderStateMixin, RuhigerTakt {
   late final _transport = AnimationController(vsync: this, duration: const Duration(milliseconds: 620));
-  late final _zeit = AnimationController(vsync: this)
+  late final _zeit = AnimationController(vsync: ruhig)
     ..addStatusListener((s) {
       if (s == AnimationStatus.completed) _weiter();
     });
-  late final _flimmern = AnimationController(vsync: this, duration: const Duration(seconds: 7));
+  late final _flimmern = AnimationController(vsync: ruhig, duration: const Duration(seconds: 7));
   int _nr = 0;
   bool _an = false;
 

@@ -10,12 +10,14 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart' show FocusNode, KeyEventResult;
 import 'package:mordakte_core/mordakte_core.dart';
 
+import '../app/bildwaage.dart';
 import '../klang/klang.dart';
 import '../klang/quellen.dart';
 import '../l10n/lookup.dart';
 import '../l10n/sprache.dart';
 import '../party/karten_aktion.dart';
 import '../session/game_session.dart';
+import '../stil/ruhiger_takt.dart';
 import '../stil/schonung.dart';
 import '../ui/pfade.dart';
 import 'iso_math.dart';
@@ -26,6 +28,7 @@ import 'scene/fussspuren.dart';
 import 'scene/gruppen.dart';
 import 'scene/klassen_ebene.dart';
 import 'scene/kleintiere.dart';
+import 'scene/kulisse.dart' show KulissenStueck;
 import 'scene/lighting.dart';
 import 'schleichen.dart';
 import 'szenen_erweiterung.dart';
@@ -288,14 +291,22 @@ class MordakteGame extends Game with KeyboardEvents {
   Morgensonne? _sonne;
 
   // Zwischenstände der Darstellung im Browser (siehe [_ImBrowser]).
-  Object? _fertigFuer;
+  Object? _fertigFuer, _offenFuer;
+  int _neuerBogen = 0;
   StaticScene? _innenSzene, _lichtSzene;
   final Map<(int, int), bool> _innenZellen = {};
   double _lichtGeprueft = -1, _wuenscheErfuellt = -1;
-  Rect _lichtFeld = Rect.zero;
 
-  /// Malt das Spiel gerade eine bewegte Stelle, also in jedem Bild neu?
-  bool _lebendig = false;
+  /// Steht alles, was im Bild ist? Im Browser entsteht ein Ort nach und nach, bis dahin hängt in
+  /// [GameView] ein Vorhang davor. Sonst von Anfang an wahr.
+  final ValueNotifier<bool> bereit = ValueNotifier(!Schonung.an);
+  Standbild? _bereitFuer;
+
+  /// Die Seite blendet noch ein: Solange fängt die Welt nicht an zu entstehen, sonst bliebe die
+  /// Blende auf halbem Weg stehen.
+  bool wartet = false;
+  final Anlauf _anlauf = Anlauf();
+  Rect _lichtFeld = Rect.zero;
 
   /// Spuren der hervorgehobenen Personen (Rückblende).
   Fussspuren? _spuren;
@@ -894,6 +905,7 @@ class MordakteGame extends Game with KeyboardEvents {
     _lighting?.dispose();
     _text.dispose();
     target.dispose();
+    bereit.dispose();
     channelProgress.dispose();
   }
 
@@ -959,10 +971,12 @@ class MordakteGame extends Game with KeyboardEvents {
     if (_blende > 0) _blende = math.max(0, _blende - frameDt);
     // Beim Einhängen ruft die Engine update(0) mitten im Aufbau der Oberfläche:
     // Dort darf sich nichts melden, das nächste Bild holt es nach.
-    if (frameDt > 0) _fuehrung?.szenenSchritt(frameDt);
+    // Solange der Ort noch entsteht, sieht ihn niemand: Uhr, Wachen und Figur warten.
+    final spielt = bereit.value;
+    if (frameDt > 0 && spielt) _fuehrung?.szenenSchritt(frameDt);
     _ingestWorld();
     _syncCase();
-    var rem = frameDt;
+    var rem = spielt ? frameDt : 0.0;
     do {
       final s = math.min(rem, 0.05);
       _updatePlayer(s);
@@ -978,7 +992,7 @@ class MordakteGame extends Game with KeyboardEvents {
     _updateTueren(dt);
     _updateDinge(dt);
     _strasse?.zumBild = worldToScreen;
-    _updateSchleichen(frameDt);
+    _updateSchleichen(spielt ? frameDt : 0);
     _updateHinlenken(frameDt);
     _schrittKlang();
     if (_hasPos) Klangquellen.instanz.hoere(_grid, _px, _py, frameDt);
@@ -1044,6 +1058,12 @@ class MordakteGame extends Game with KeyboardEvents {
     if (!v) _wecke();
   }
 
+  /// Hinter dem Fenster hat sich etwas geändert: Die Welt lebt noch einmal kurz auf.
+  void ruehre() {
+    _verdecktSeit = 0;
+    _wecke();
+  }
+
   /// Nur Bühne hinter einem Text: Dafür reicht ein ruhigerer Takt.
   bool begleitet = false;
 
@@ -1055,7 +1075,7 @@ class MordakteGame extends Game with KeyboardEvents {
 
   /// Das stehende Bild der verdeckten Welt.
   Image? _stehbild;
-  bool get _steht => Schonung.an && _verdeckt && _verdecktSeit > 0.7 && (_stillstand || _verdecktSeit > 2.5);
+  bool get _steht => Schonung.an && _verdeckt && bereit.value && _verdecktSeit > 0.7 && (_stillstand || _verdecktSeit > 2.5);
 
   @override
   void onGameResize(Vector2 size) {
@@ -1069,10 +1089,14 @@ class MordakteGame extends Game with KeyboardEvents {
     if (!Schonung.an) return;
     pauseEngine();
     _letztesBild = null;
+    _anlauf
+      ..weiter = _wecke
+      ..lausche(true);
     _wecke();
   }
 
   void _taktBeenden() {
+    _anlauf.lausche(false);
     _naechstes?.cancel();
     _naechstes = null;
     _stehbild?.dispose();
@@ -1094,14 +1118,29 @@ class MordakteGame extends Game with KeyboardEvents {
     if (!isAttached) return;
     final dt = _letztesBild == null ? 0.0 : (zeit - _letztesBild!).inMicroseconds / 1e6;
     _letztesBild = zeit;
+    final da = _buildFailed || !mitStandbild || (_standbild != null && identical(_standbild, _bereitFuer));
+    if (da != bereit.value) {
+      bereit.value = da;
+      // Hinter einem Titel gleich das stehende Bild, nicht erst ein lebendes.
+      _verdecktSeit = da ? 1 : 0;
+    }
     if (_verdeckt) _verdecktSeit += math.min(dt, 0.25);
     stepEngine(stepTime: dt);
+    _anlauf.bewegt(bereit.value && !_steht && !_stillstand);
+    if (!bereit.value) {
+      if (!_anlauf.offen) return _wecke();
+      // Bis der Schritt gemeldet ist, wäre jedes weitere Bild vergeudet. Nur ab und zu eines:
+      // Der Browser sammelt seine Meldungen und gibt sie erst mit einem späteren Bild heraus.
+      _naechstes = Timer(const Duration(milliseconds: 100), _wecke);
+      return;
+    }
     if (_steht) {
       _letztesBild = null;
       return;
     }
     if (!_stillstand) return _wecke();
-    _naechstes = Timer(Duration(milliseconds: begleitet ? 66 : 40), _wecke);
+    // Braucht der Rechner lange für ein Bild, bekommt er dazwischen Luft für alles andere.
+    _naechstes = Timer(begleitet ? Ruhetakt.bis : Duration(milliseconds: (_anlauf.zeichnet * 1.6).round().clamp(40, 140)), _wecke);
   }
 
   /// Zeichnet die verdeckte Welt als ein einziges Bild; `false`, wenn sie lebt.
@@ -1184,12 +1223,14 @@ class MordakteGame extends Game with KeyboardEvents {
 
   /// Auflösung der Stücke des Standbilds. Im Browser genau die des Bildschirms: Kleinere Stücke
   /// sind schneller gemalt und brauchen weniger Speicher auf der Grafikkarte.
-  double get _stueckAufloesung => Schonung.an ? (_bogenAufloesung / 1.25).clamp(1.2, 2.6) : _bogenAufloesung;
+  /// In Schritten, bei denen Kacheln und Stücke auf ganzen Bildpunkten beginnen.
+  double get _stueckAufloesung => Schonung.an ? ((_bogenAufloesung / 1.25).clamp(1.2, 2.6) * Iso.halfH).round() / Iso.halfH : _bogenAufloesung;
 
   void _syncScenario() {
     final s = session.scenario;
     if (s == null) return;
     if (s.id == _scenarioId && (_scene != null || _buildFailed)) return;
+    if (wartet && _scene == null) return;
     final ebenen = session is SzenenEbenen ? (session as SzenenEbenen).ebenenSzenarien : const <String>{};
     final alt = _scene, altId = _scenarioId;
     // Ebenenwechsel: die alte Szene bleibt gebacken, die neue kommt aus dem Speicher.
@@ -2328,7 +2369,8 @@ class MordakteGame extends Game with KeyboardEvents {
     final tag = szLicht == null ? phase != Phase.night && phase != Phase.council && phase != Phase.accusation : szLicht.tag;
     final rand = sonnig ? const SzenenUmgebung(mitte: Morgensonne.dunstMitte, rand: Morgensonne.dunstRand) : umg;
     if (fertig) {
-      _zeichneFertig(canvas, sb, scene, cv, view, cull, dinge, umg: umg == null ? null : rand, randUnten: umgUnten, tag: tag, schleier: tag ? _tagschleier(szLicht, s) : 0);
+      final steht = _zeichneFertig(canvas, sb, scene, cv, view, cull, dinge, umg: umg == null ? null : rand, randUnten: umgUnten, tag: tag, schleier: tag ? _tagschleier(szLicht, s) : 0);
+      if (!steht) return canvas.restore();
     } else if (sb != null) {
       _gleicheStandbildAb(sb, scene, cv, view.inflate(2), dinge);
       if (sb.lohnt) {
@@ -2481,7 +2523,7 @@ class MordakteGame extends Game with KeyboardEvents {
         (x, y) => m.charAt(x, y) != TileChar.void_ && (turm || !(m.roomAt(x, y)?.outdoor ?? false)),
         flach: flach,
       );
-      _freiluft = verschneide(PathOperation.difference, Path()..addRect(scene.worldBounds.inflate(4000)), innen);
+      _freiluft = nurEcken(verschneide(PathOperation.difference, Path()..addRect(scene.worldBounds.inflate(4000)), innen));
       _freiluftFuer = id;
     }
     return _freiluft!;
@@ -4011,7 +4053,7 @@ class MordakteGame extends Game with KeyboardEvents {
       c.drawImageRect(b.bogen, b.quelle, d.bounds, _bogenPaint);
       return;
     }
-    if (Schonung.an && _lebendig) _scene?.wuensche(d, tief: tief);
+    if (Schonung.an) _scene?.wuensche(d, tief: tief);
     final p = tief ? d.lowPicture : d.picture;
     if (p != null) c.drawPicture(p);
   }

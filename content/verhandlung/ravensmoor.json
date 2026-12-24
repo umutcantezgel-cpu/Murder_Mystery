@@ -1,0 +1,1774 @@
+{
+ "format": "verhandlung/1",
+ "leute": {
+  "butler": {
+   "aus": [
+    "ravensmoor_09",
+    "butler"
+   ]
+  },
+  "neffe": {
+   "aus": [
+    "ravensmoor_09",
+    "neffe"
+   ]
+  },
+  "gaertner": {
+   "aus": [
+    "ravensmoor_09",
+    "gaertner"
+   ]
+  },
+  "konstabler": {
+   "aus": [
+    "ravensmoor_09",
+    "konstabler"
+   ]
+  },
+  "witwe": {
+   "aus": [
+    "ravensmoor_02",
+    "witwe"
+   ]
+  },
+  "aerztin": {
+   "aus": [
+    "ravensmoor_02",
+    "aerztin"
+   ]
+  },
+  "koechin": {
+   "aus": [
+    "ravensmoor_02",
+    "koechin"
+   ]
+  },
+  "anwalt": {
+   "aus": [
+    "ravensmoor_02",
+    "anwalt"
+   ]
+  },
+  "richter": {
+   "name": [
+    "Richter Wigmore",
+    "Mr Justice Wigmore"
+   ],
+   "rolle": [
+    "Hört nur auf dem rechten Ohr",
+    "Hears with his right ear only"
+   ],
+   "look": {
+    "coat": "#7b1f24",
+    "skin": "#ecc8b0",
+    "hair": "#f1efe8",
+    "hat": "none",
+    "build": "broad",
+    "outfit": "suit",
+    "gender": "m"
+   }
+  },
+  "anklage": {
+   "name": [
+    "Sir Rupert Strake",
+    "Sir Rupert Strake"
+   ],
+   "rolle": [
+    "Er spricht für die Krone",
+    "He speaks for the Crown"
+   ],
+   "look": {
+    "coat": "#1d1d24",
+    "skin": "#e8c3a4",
+    "hair": "#6e5a48",
+    "hat": "none",
+    "build": "tall",
+    "outfit": "suit",
+    "gender": "m"
+   }
+  }
+ },
+ "stuehle": [
+  {
+   "id": "baecker",
+   "traut": "ding",
+   "name": [
+    "Mr Tansy",
+    "Mr Tansy"
+   ],
+   "text": [
+    "Bäcker. Hat Mehl am Ärmel und knetet seinen Hut.",
+    "Baker. Has flour on his sleeve and is kneading his hat."
+   ],
+   "look": {
+    "coat": "#d8cdb8",
+    "skin": "#e9bfa0",
+    "hair": "#a8703a",
+    "hat": "none",
+    "build": "broad",
+    "gender": "m"
+   }
+  },
+  {
+   "id": "pfandleiher",
+   "traut": "ding",
+   "name": [
+    "Mr Grimsby",
+    "Mr Grimsby"
+   ],
+   "text": [
+    "Pfandleiher am Markt. Sieht jedem Ding an, wem es fehlt.",
+    "Pawnbroker in the market place. Can tell from any object who is missing it."
+   ],
+   "look": {
+    "coat": "#4a4238",
+    "skin": "#dcb394",
+    "hair": "#3a322c",
+    "hat": "bowler",
+    "build": "slim",
+    "gender": "m"
+   }
+  },
+  {
+   "id": "fuhrmann",
+   "traut": "ding",
+   "name": [
+    "Mr Lodd",
+    "Mr Lodd"
+   ],
+   "text": [
+    "Fuhrmann. Er hat draußen drei Pferde stehen und denkt an sie.",
+    "Carter. He has three horses waiting outside and is thinking about them."
+   ],
+   "look": {
+    "coat": "#6b4a2e",
+    "skin": "#c98f6b",
+    "hair": "#8a5a34",
+    "hat": "cap",
+    "build": "broad",
+    "gender": "m"
+   }
+  },
+  {
+   "id": "postmeister",
+   "traut": "aussage",
+   "name": [
+    "Mr Peck",
+    "Mr Peck"
+   ],
+   "text": [
+    "Postmeister. Dreißig Jahre lang hat man ihm am Schalter alles erzählt.",
+    "Postmaster. For thirty years people have told him everything over the counter."
+   ],
+   "look": {
+    "coat": "#2f4466",
+    "skin": "#e3b493",
+    "hair": "#c9c4b8",
+    "hat": "none",
+    "build": "normal",
+    "gender": "m"
+   }
+  },
+  {
+   "id": "faehrmann",
+   "traut": "aussage",
+   "name": [
+    "Mr Hale",
+    "Mr Hale"
+   ],
+   "text": [
+    "Fährmann. Wer mit ihm übersetzt, fängt an zu reden.",
+    "Ferryman. Whoever crosses with him starts to talk."
+   ],
+   "look": {
+    "coat": "#3d5560",
+    "skin": "#b97f5c",
+    "hair": "#e2ddd0",
+    "hat": "cap",
+    "build": "broad",
+    "gender": "m"
+   }
+  },
+  {
+   "id": "schneider",
+   "traut": "aussage",
+   "name": [
+    "Mr Tibbs",
+    "Mr Tibbs"
+   ],
+   "text": [
+    "Schneider. Sagt nie etwas und merkt sich, wer gefragt wird und wer nicht.",
+    "Tailor. Never says anything, and notices who gets asked and who doesn't."
+   ],
+   "look": {
+    "coat": "#5a3d55",
+    "skin": "#efcdb5",
+    "hair": "#2a2320",
+    "hat": "none",
+    "build": "small",
+    "gender": "m"
+   }
+  },
+  {
+   "id": "lehrer",
+   "traut": "schrift",
+   "name": [
+    "Mr Penrose",
+    "Mr Penrose"
+   ],
+   "text": [
+    "Lehrer. Hat einen roten Stift dabei, für alle Fälle.",
+    "Schoolmaster. Has brought a red pencil, just in case."
+   ],
+   "look": {
+    "coat": "#5b5a4a",
+    "skin": "#e5bd9f",
+    "hair": "#7a6a55",
+    "hat": "none",
+    "build": "tall",
+    "gender": "m"
+   }
+  },
+  {
+   "id": "drucker",
+   "traut": "schrift",
+   "name": [
+    "Mr Fenn",
+    "Mr Fenn"
+   ],
+   "text": [
+    "Drucker. Seine Finger sind schwarz, seine Zeilen gerade.",
+    "Printer. His fingers are black, his lines are straight."
+   ],
+   "look": {
+    "coat": "#33373a",
+    "skin": "#d6a887",
+    "hair": "#1f1b19",
+    "hat": "none",
+    "build": "normal",
+    "gender": "m"
+   }
+  },
+  {
+   "id": "apotheker",
+   "traut": "schrift",
+   "name": [
+    "Mr Larkin",
+    "Mr Larkin"
+   ],
+   "text": [
+    "Apotheker. Liest auch das Kleingedruckte auf der Rückseite.",
+    "Chemist. Reads the small print on the back as well."
+   ],
+   "look": {
+    "coat": "#7d8a80",
+    "skin": "#f0d2bc",
+    "hair": "#b9a07a",
+    "hat": "none",
+    "build": "slim",
+    "gender": "m"
+   }
+  },
+  {
+   "id": "uhrmacher",
+   "traut": "gedanke",
+   "name": [
+    "Mr Orme",
+    "Mr Orme"
+   ],
+   "text": [
+    "Uhrmacher. Will wissen, wie eins ins andere greift.",
+    "Clockmaker. Wants to know how one wheel turns the next."
+   ],
+   "look": {
+    "coat": "#3b3550",
+    "skin": "#e7c4a8",
+    "hair": "#d9d6cc",
+    "hat": "none",
+    "build": "small",
+    "gender": "m"
+   }
+  },
+  {
+   "id": "totengraeber",
+   "traut": "gedanke",
+   "name": [
+    "Mr Mould",
+    "Mr Mould"
+   ],
+   "text": [
+    "Totengräber. Fragt sich bei jedem, wie es so weit kommen konnte.",
+    "Gravedigger. Wonders about everyone how it could come to this."
+   ],
+   "look": {
+    "coat": "#2b2c28",
+    "skin": "#d9b195",
+    "hair": "#5e564b",
+    "hat": "top",
+    "build": "tall",
+    "gender": "m"
+   }
+  },
+  {
+   "id": "mueller",
+   "traut": "gedanke",
+   "name": [
+    "Mr Rudd",
+    "Mr Rudd"
+   ],
+   "text": [
+    "Müller, Vater von neun Kindern. Hat jede Ausrede schon einmal gehört.",
+    "Miller, father of nine. Has heard every excuse there is."
+   ],
+   "look": {
+    "coat": "#c9bfa5",
+    "skin": "#e4b48f",
+    "hair": "#cfa25c",
+    "hat": "none",
+    "build": "broad",
+    "gender": "m"
+   }
+  }
+ ],
+ "mappe": [
+  "rm_umgebettet",
+  "rm_ring",
+  "rm_oeffner",
+  "rm_koffer",
+  "rm_soldat_zurueck",
+  "rm_tuch",
+  "rm_sessel",
+  "rm_an_seinen_platz",
+  "rm_pell_kueche",
+  "rm_quittungen",
+  "rm_wahrer_plan",
+  "rm_donnerstag",
+  "rm_nachgefragt",
+  "blatt_ravensmoor_ganz",
+  "rm_ps",
+  "rm_dasselbe",
+  "rm_honig",
+  "rm_lampenweg",
+  "f_eier",
+  "rm_putzbuch",
+  "rm_loeschblatt",
+  "rm_lieber_a",
+  "rm_zwei_tassen",
+  "rm_fingerhut",
+  "f_pfandschein",
+  "rm_abendbote",
+  "rm_diplom"
+ ],
+ "szenen": {
+  "auftakt": [
+   [
+    null,
+    "Montag, zehn Uhr. Der Gerichtssaal ist so kalt, dass man die Urteile sehen kann.",
+    "Monday, ten o'clock. The courtroom is so cold that you can see the verdicts."
+   ],
+   [
+    null,
+    "Pell steht hinter einem Geländer. Er hat es mit dem Taschentuch abgewischt, bevor er die Hände darauf gelegt hat.",
+    "Pell is standing behind a rail. He wiped it with his handkerchief before he put his hands on it."
+   ],
+   [
+    "richter",
+    "Bekennt sich der Angeklagte schuldig?",
+    "Does the accused plead guilty?"
+   ],
+   [
+    "butler",
+    "Ja, Mylord. Ich bitte um Entschuldigung für die Umstände.",
+    "Yes, my lord. I do apologise for the inconvenience."
+   ],
+   [
+    "anklage",
+    "Das genügt der Krone nicht. Die Frage ist, ob er es geplant hat.",
+    "That will not do for the Crown. The question is whether he planned it."
+   ],
+   [
+    null,
+    "Er legt eine Mappe auf den Tisch. Das Papier hat auffallend gerade Kanten.",
+    "He lays a folder on the table. The paper has remarkably straight edges."
+   ],
+   [
+    "anklage",
+    "Mr Crane war so freundlich, mir die Unterlagen zu ordnen. Er hat alles Überflüssige entfernt.",
+    "Mr Crane was kind enough to put the papers in order for me. He has removed everything superfluous."
+   ],
+   [
+    null,
+    "In der ersten Reihe sitzt Mr Crane. Er nickt dir zu. Dann holt er schwarzes Papier heraus und sieht zur Bank der Geschworenen hinüber.",
+    "In the front row sits Mr Crane. He nods to you. Then he takes out some black paper and looks across at the jury box."
+   ],
+   [
+    null,
+    "Zwölf Männer sitzen dort. Mr Crane schneidet sie einen nach dem anderen aus. Von hier aus sieht man nur Umrisse.",
+    "Twelve men are sitting there. Mr Crane cuts them out, one after another. From here you can only see outlines."
+   ],
+   [
+    "richter",
+    "Der Angeklagte darf nicht für sich aussagen. So will es das Gesetz. Spricht jemand für ihn?",
+    "The accused may not give evidence for himself. That is the law. Does anybody speak for him?"
+   ],
+   [
+    null,
+    "Es wird still. Pell sieht auf das Geländer, als hätte er dort noch einen Fleck entdeckt.",
+    "It goes quiet. Pell looks at the rail as if he had found one more spot on it."
+   ],
+   [
+    "ich",
+    "Ja. Ich.",
+    "Yes. I do."
+   ],
+   [
+    "richter",
+    "Kommen Sie auf meine rechte Seite. Links höre ich nichts.",
+    "Come round to my right. I hear nothing on the left."
+   ]
+  ],
+  "regeln": [
+   [
+    "anklage",
+    "Ich lese vor, was in den Akten steht. Es ist nicht viel, aber es ist alles wahr.",
+    "I shall read out what is in the files. It isn't much, but every word of it is true."
+   ],
+   [
+    null,
+    "Du kennst diese Sätze. Jeder von ihnen hört an der falschen Stelle auf.",
+    "You know these sentences. Every one of them stops in the wrong place."
+   ]
+  ],
+  "zeugen": [
+   [
+    "richter",
+    "Sie dürfen Zeugen befragen. Drei. Um vier wird es dunkel, und die Lampen kosten Geld.",
+    "You may question witnesses. Three. It gets dark at four, and lamps cost money."
+   ],
+   [
+    "anklage",
+    "Ich fange jeweils an. Ich bin schnell fertig.",
+    "I shall begin each time. I am soon done."
+   ]
+  ],
+  "schluss": [
+   [
+    "richter",
+    "Ihr Schlusswort. Drei Sätze. Länger hört nach dem Mittagessen niemand zu.",
+    "Your closing words. Three sentences. After lunch nobody listens any longer than that."
+   ],
+   [
+    null,
+    "Du siehst zur Bank hinüber. Manche haben jetzt Gesichter. Zu den anderen musst du noch sprechen.",
+    "You look across at the bench. Some of them have faces now. It is the others you still have to talk to."
+   ]
+  ],
+  "letztes": [
+   [
+    "richter",
+    "Möchte der Angeklagte noch etwas sagen? Ohne Eid. Und bitte rechts.",
+    "Does the accused wish to say anything? Not under oath. And on the right, please."
+   ],
+   [
+    "butler",
+    "Nur dies, Mylord. Die dritte Lampe im Flur blakt. Man muss den Docht kürzen. Ich hätte es sonst selbst getan.",
+    "Only this, my lord. The third lamp in the corridor is smoking. The wick needs trimming. I'd have seen to it myself otherwise."
+   ],
+   [
+    null,
+    "Die zwölf Männer stehen auf und gehen hinaus. Einer von ihnen kürzt im Vorbeigehen den Docht.",
+    "The twelve men rise and go out. One of them trims the wick as he passes."
+   ]
+  ]
+ },
+ "halbe": [
+  {
+   "id": "arbeitszimmer",
+   "auftakt": [
+    [
+     "anklage",
+     "Zuerst das Einfache. Es steht im Bericht, und niemand bestreitet es.",
+     "The simple part first. It is in the report, and nobody disputes it."
+    ]
+   ],
+   "satz": [
+    "Um zehn nach elf stand Pell im Arbeitszimmer vor Seiner Lordschaft,",
+    "At ten past eleven Pell stood in the study before his lordship,"
+   ],
+   "hilfe": [
+    "Er war danach noch einmal dort. Was hat er da getan?",
+    "He went back there afterwards. What did he do?"
+   ],
+   "falsch": [
+    "Und was hat das mit dem Arbeitszimmer zu tun?",
+    "And what has that to do with the study?"
+   ],
+   "antworten": [
+    {
+     "fakt": "rm_umgebettet",
+     "stark": false,
+     "rest": [
+      "und eine Viertelstunde später kam er zurück und schob ihm ein Kissen unter den Kopf.",
+      "and a quarter of an hour later he came back and pushed a cushion under his head."
+     ],
+     "zeilen": [
+      [
+       "ich",
+       "Fragen Sie sich, warum ein Toter ein Kissen braucht.",
+       "Ask yourselves why a dead man needs a cushion."
+      ],
+      [
+       null,
+       "Mr Tansy hört auf, seinen Hut zu kneten.",
+       "Mr Tansy stops kneading his hat."
+      ]
+     ]
+    },
+    {
+     "fakt": "rm_sessel",
+     "stark": false,
+     "rest": [
+      "und als er wieder ging, saß Lord Edmund in seinem Sessel. Gefunden wurde er vor dem Kamin, zugedeckt mit aller Sorgfalt.",
+      "and when he left again, Lord Edmund was sitting in his armchair. He was found by the fireside, laid out with every care."
+     ],
+     "zeilen": [
+      [
+       "ich",
+       "Das hat Mr Crane gesagt. Er saß ja daneben im Dunkeln.",
+       "Mr Crane said so. He was there in the dark, after all."
+      ],
+      [
+       "anklage",
+       "Das steht nicht in meiner Mappe.",
+       "That is not in my folder."
+      ],
+      [
+       "ich",
+       "Nein. Das glaube ich.",
+       "No. I believe you."
+      ]
+     ]
+    },
+    {
+     "fakt": "rm_wahrer_plan",
+     "stark": false,
+     "rest": [
+      "und danach steht in seinem eigenen Plan: Lampen. Silber. Ein Kissen. Anklopfen.",
+      "and after that his own timetable says: Lamps. Silver. A cushion. Knock."
+     ],
+     "zeilen": [
+      [
+       null,
+       "Der Lehrer nimmt seinen roten Stift und legt ihn wieder hin. Es gibt nichts anzustreichen.",
+       "The schoolmaster picks up his red pencil and puts it down again. There is nothing to mark."
+      ],
+      [
+       "ich",
+       "Er hat angeklopft. Bei einem Toten. Weil man das so macht.",
+       "He knocked. At a dead man's door. Because that is how it is done."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ring",
+   "auftakt": [
+    [
+     "anklage",
+     "Dann der Diebstahl. Gold, Mylord. Schweres Gold.",
+     "Next, the theft. Gold, my lord. Heavy gold."
+    ]
+   ],
+   "satz": [
+    "Der Angeklagte nahm Seiner Lordschaft den Siegelring vom Finger,",
+    "The accused took the signet ring from his lordship's finger,"
+   ],
+   "hilfe": [
+    "Wo wurde der Ring gefunden, und wie sah er aus?",
+    "Where was the ring found, and what state was it in?"
+   ],
+   "falsch": [
+    "Das ist sehr schön. Aber es ist kein Ring.",
+    "That is very nice. But it isn't a ring."
+   ],
+   "antworten": [
+    {
+     "fakt": "rm_ring",
+     "stark": true,
+     "rest": [
+      "wickelte ihn in Flanell und legte ihn zu den Salzlöffeln, damit ihm nichts geschieht.",
+      "wrapped it in flannel and laid it with the salt spoons, so that no harm should come to it."
+     ],
+     "zeilen": [
+      [
+       null,
+       "Mr Grimsby beugt sich vor. Er hat schon viel gestohlenes Gold gesehen. In Flanell noch nie.",
+       "Mr Grimsby leans forward. He has seen a good deal of stolen gold. Never in flannel."
+      ],
+      [
+       "ich",
+       "Nicht verkauft, nicht vergraben und nicht anprobiert.",
+       "Not sold, not buried and not tried on."
+      ]
+     ]
+    },
+    {
+     "fakt": "rm_an_seinen_platz",
+     "stark": false,
+     "rest": [
+      "und als ich ihn danach fragte, sagte er: Silber gehört zu Silber.",
+      "and when I asked him about it, he said: Silver belongs with silver."
+     ],
+     "zeilen": [
+      [
+       "anklage",
+       "Der Ring ist aus Gold.",
+       "The ring is made of gold."
+      ],
+      [
+       "butler",
+       "Es gab kein Fach dafür, Sir. Ich bitte um Entschuldigung.",
+       "There was no compartment for it, sir. I do apologise."
+      ],
+      [
+       null,
+       "Der Richter klopft. Pell darf nicht sprechen. Aber alle haben es gehört, sogar das linke Ohr.",
+       "The judge raps his desk. Pell is not allowed to speak. But everybody heard it, even the left ear."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "luege",
+   "auftakt": [
+    [
+     "anklage",
+     "Er hat gelogen. Das ganze Haus kann es bezeugen.",
+     "He lied. The entire household can testify to it."
+    ]
+   ],
+   "satz": [
+    "Pell sagte allen, er sei um elf in der Küche beim Silber gewesen,",
+    "Pell told everyone that he had been in the kitchen at eleven, seeing to the silver,"
+   ],
+   "hilfe": [
+    "Wie lange hat er diese Lüge ausgehalten? Er hat sie irgendwo berichtigt.",
+    "How long could he bear that lie? He corrected it somewhere."
+   ],
+   "falsch": [
+    "Das mag stimmen. Aber es macht aus einer Lüge keine Wahrheit.",
+    "That may be so. But it doesn't turn a lie into the truth."
+   ],
+   "antworten": [
+    {
+     "fakt": "rm_pell_kueche",
+     "stark": true,
+     "rest": [
+      "und als ihn jemand richtig fragte, sagte er: Nein.",
+      "and when somebody asked him properly, he said: No."
+     ],
+     "zeilen": [
+      [
+       "ich",
+       "Er hat einen einzigen Tag gelogen. Man konnte ihm dabei zusehen, wie weh es tat.",
+       "He lied for a single day. You could watch how much it hurt him."
+      ],
+      [
+       null,
+       "Der Fährmann nickt. So lange dauert bei ihm eine Überfahrt mit einem schlechten Gewissen.",
+       "The ferryman nods. He knows how long a crossing takes with a guilty conscience aboard."
+      ]
+     ]
+    },
+    {
+     "fakt": "rm_putzbuch",
+     "stark": true,
+     "rest": [
+      "aber in sein Putzbuch schrieb er am selben Abend: Löffel, nein.",
+      "but in his cleaning book that same evening he wrote: Spoons, no."
+     ],
+     "zeilen": [
+      [
+       "ich",
+       "Er hat uns alle belogen. Sein Putzbuch konnte er nicht belügen.",
+       "He lied to every one of us. He couldn't lie to his cleaning book."
+      ],
+      [
+       null,
+       "Mr Fenn, der Drucker, lacht. Dann erschrickt er und setzt sich gerade hin.",
+       "Mr Fenn the printer laughs. Then he takes fright and sits up straight."
+      ]
+     ]
+    },
+    {
+     "fakt": "rm_wahrer_plan",
+     "stark": false,
+     "rest": [
+      "und danach schrieb er selbst auf, wo er wirklich war, Minute für Minute.",
+      "and afterwards he wrote down himself where he had really been, minute by minute."
+     ],
+     "zeilen": [
+      [
+       "ich",
+       "Niemand hat es von ihm verlangt. Er fand den ersten Plan nur unordentlich.",
+       "Nobody asked it of him. He simply found the first timetable untidy."
+      ]
+     ]
+    },
+    {
+     "fakt": "rm_lampenweg",
+     "stark": false,
+     "rest": [
+      "aber seine eigenen Lampen haben ihn verraten, weil er sie der Reihe nach angezündet hat.",
+      "but his own lamps gave him away, because he lit them in the proper order."
+     ],
+     "zeilen": [
+      [
+       "ich",
+       "Ein Mann mit einem Plan hätte durcheinander angefangen. Er kann nicht durcheinander.",
+       "A man with a scheme would have started all over the place. He can't do all over the place."
+      ],
+      [
+       null,
+       "Mr Orme hält sich die Uhr ans Ohr. Es geht auf.",
+       "Mr Orme holds his watch to his ear. It adds up."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "erbe",
+   "auftakt": [
+    [
+     "anklage",
+     "Und nun das Motiv. Es ist so alt wie das Geld.",
+     "And now the motive. It is as old as money."
+    ]
+   ],
+   "satz": [
+    "Dreißig Jahre lang wartete der Angeklagte auf Ravensmoor,",
+    "For thirty years the accused waited for Ravensmoor,"
+   ],
+   "hilfe": [
+    "Hat er auf das Haus gewartet? Sieh nach, was er mitnehmen wollte und worum er sich gekümmert hat.",
+    "Was it the house he was waiting for? Look at what he meant to take with him and what he looked after."
+   ],
+   "falsch": [
+    "Ich sehe nicht, was das mit dem Erbe zu tun hat.",
+    "I fail to see what that has to do with the inheritance."
+   ],
+   "antworten": [
+    {
+     "fakt": "rm_koffer",
+     "stark": false,
+     "rest": [
+      "und als er ging, passte alles in einen Koffer: drei Hemden, elf Paar Socken, ein Putztuch.",
+      "and when he left, it all fitted into one suitcase: three shirts, eleven pairs of socks, a duster."
+     ],
+     "zeilen": [
+      [
+       null,
+       "Der Fuhrmann hat schon viele Umzüge gefahren. So wenig war es noch nie.",
+       "The carter has moved many a household. It has never been so little."
+      ]
+     ]
+    },
+    {
+     "fakt": "rm_soldat_zurueck",
+     "stark": false,
+     "rest": [
+      "und nahm in der ganzen Nacht nur einen Zinnsoldaten. Den stellte er wieder zurück.",
+      "and in all that night he took one tin soldier. He put it back again."
+     ],
+     "zeilen": [
+      [
+       "ich",
+       "An dem Soldaten hing ein Zettel. „Für A.“ Mehr wollte er nicht haben.",
+       "There was a label on the soldier. “For A.” That was all he wanted."
+      ]
+     ]
+    },
+    {
+     "fakt": "rm_quittungen",
+     "stark": false,
+     "rest": [
+      "und hob in dieser Zeit jede einzelne Quittung auf, damit nichts verloren geht.",
+      "and in all that time he kept every single receipt, so that nothing should go missing."
+     ],
+     "zeilen": [
+      [
+       null,
+       "In der ersten Reihe hört die Schere kurz auf zu schneiden.",
+       "In the front row the scissors stop cutting for a moment."
+      ]
+     ]
+    },
+    {
+     "fakt": "rm_nachgefragt",
+     "stark": true,
+     "rest": [
+      "und schrieb drei Briefe, weil ein Zaun auf der Rechnung stand, den es nicht gibt.",
+      "and wrote three letters, because there was a fence on the bill that doesn't exist."
+     ],
+     "zeilen": [
+      [
+       "ich",
+       "Er hat auf das Haus aufgepasst. Andere haben sich bedient.",
+       "He looked after the house. Others helped themselves."
+      ],
+      [
+       "anklage",
+       "Welche anderen?",
+       "Which others?"
+      ],
+      [
+       null,
+       "Mr Crane pustet einen schwarzen Schnipsel von seinem Knie.",
+       "Mr Crane blows a black snippet off his knee."
+      ]
+     ]
+    },
+    {
+     "fakt": "rm_donnerstag",
+     "stark": false,
+     "rest": [
+      "und plante für den Tag danach: die Schlüssel übergeben, der Kahn, ein Mantel.",
+      "and what he planned for the day after was: hand over the keys, the boat, a coat."
+     ],
+     "zeilen": [
+      [
+       "ich",
+       "So sieht der Plan eines Mannes aus, der erben will? Er wollte abgeholt werden.",
+       "Is that the plan of a man who means to inherit? He meant to be fetched."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sohn",
+   "auftakt": [
+    [
+     "anklage",
+     "Er hielt sich für den Sohn des Hauses. Hören wir Lord Edmund selbst. Es ist seine Handschrift.",
+     "He took himself for the son of the house. Let us hear Lord Edmund himself. It is in his own hand."
+    ]
+   ],
+   "satz": [
+    "„Pell ist nicht mein Sohn.“",
+    "“Pell is not my son.”"
+   ],
+   "hilfe": [
+    "Diesen Satz hast du schon einmal ganz gesehen.",
+    "You have seen this sentence whole before."
+   ],
+   "falsch": [
+    "Lord Edmund hat etwas anderes geschrieben. Hier steht es.",
+    "Lord Edmund wrote something different. Here it is."
+   ],
+   "antworten": [
+    {
+     "fakt": "blatt_ravensmoor_ganz",
+     "stark": true,
+     "rest": [
+      "„Es war gelogen. Morgen gehört ihm alles.“",
+      "“It was a lie. Tomorrow everything is his.”"
+     ],
+     "zeilen": [
+      [
+       null,
+       "Du liest den Brief vor, von der ersten bis zur letzten Zeile. Niemand hustet.",
+       "You read the letter aloud, from the first line to the last. Nobody coughs."
+      ],
+      [
+       "richter",
+       "Wer hat das zerschnitten?",
+       "Who cut this up?"
+      ],
+      [
+       "anwalt",
+       "Ich schneide vieles, Mylord. Es ist nicht verboten.",
+       "I cut a great many things, my lord. It is not forbidden."
+      ],
+      [
+       null,
+       "Der Richter blättert in einem sehr dicken Buch. Er blättert lange. Es ist wirklich nicht verboten.",
+       "The judge leafs through a very thick book. He leafs for a long time. It really isn't forbidden."
+      ]
+     ]
+    },
+    {
+     "fakt": "rm_ps",
+     "stark": true,
+     "rest": [
+      "„Komm um halb sieben zum Frühstück. Zwei Tassen. Ich kann jetzt Eier.“",
+      "“Come to breakfast at half past six. Two cups. I can do eggs now.”"
+     ],
+     "zeilen": [
+      [
+       null,
+       "Das stand auf der Rückseite. Mr Larkin hat es gewusst. Auf der Rückseite steht immer das Wichtigste.",
+       "That was on the back. Mr Larkin knew it. The most important part is always on the back."
+      ],
+      [
+       null,
+       "Pell hält sich am Geländer fest. Er wischt es danach nicht ab.",
+       "Pell is holding on to the rail. He doesn't wipe it afterwards."
+      ]
+     ]
+    },
+    {
+     "fakt": "rm_loeschblatt",
+     "stark": false,
+     "rest": [
+      "„… war gelogen …“ So steht es auf dem Löschblatt, spiegelverkehrt.",
+      "“… was a lie …” That is what the blotting paper says, in mirror writing."
+     ],
+     "zeilen": [
+      [
+       null,
+       "Der Drucker liest es ohne Spiegel. Er liest den ganzen Tag spiegelverkehrt.",
+       "The printer reads it without a mirror. He reads mirror writing all day long."
+      ]
+     ]
+    },
+    {
+     "fakt": "rm_dasselbe",
+     "stark": true,
+     "rest": [
+      "„Es war gelogen.“ Es stand auf dem Löschblatt, die ganze Nacht, einen Schritt neben ihm.",
+      "“It was a lie.” It was there on the blotting paper all night, one step away from him."
+     ],
+     "zeilen": [
+      [
+       "ich",
+       "Fünf Wörter hat er gelesen. Die anderen lagen umgedreht daneben.",
+       "He read five words. The others were lying next to them, back to front."
+      ],
+      [
+       null,
+       "Der Totengräber nimmt den Hut ab. Das macht er sonst nur im Dienst.",
+       "The gravedigger takes off his hat. He usually only does that at work."
+      ]
+     ]
+    },
+    {
+     "fakt": "rm_lieber_a",
+     "stark": false,
+     "rest": [
+      "Aber sein letzter Brief fing an mit: „Lieber A.“ Und Pell heißt Ambrose.",
+      "But his last letter began: “Dear A.” And Pell's name is Ambrose."
+     ],
+     "zeilen": [
+      [
+       null,
+       "Man sieht dem Müller an, dass er nachrechnet. Er hat neun Kinder. Bei ihm kommen drei A vor.",
+       "You can see the miller working it out. He has nine children. Three of his begin with A."
+      ]
+     ]
+    },
+    {
+     "fakt": "f_eier",
+     "stark": false,
+     "rest": [
+      "und derselbe Lord Edmund lernte an diesem Tag, wie man Eier für zwei kocht.",
+      "and that same Lord Edmund spent the day learning how to boil eggs for two."
+     ],
+     "zeilen": [
+      [
+       "ich",
+       "Fragen Sie Mrs Hobbs. Er hat elf Stück verbraucht.",
+       "Ask Mrs Hobbs. He got through eleven of them."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "waffe",
+   "auftakt": [
+    [
+     "anklage",
+     "Zuletzt die Kälte dieses Mannes. Ich bitte Sie, das zu bedenken.",
+     "Lastly, the coldness of this man. I ask you to consider it."
+    ]
+   ],
+   "satz": [
+    "Er polierte die Waffe und legte sie weg, als wäre nichts gewesen,",
+    "He polished the weapon and put it away as if nothing had happened,"
+   ],
+   "hilfe": [
+    "Er tat es nicht aus Kälte. Was an ihm oder an seinen Sachen verrät, wie es ihm ging?",
+    "He didn't do it out of coldness. What about him or his belongings shows how he felt?"
+   ],
+   "falsch": [
+    "Das beweist nur, dass er ordentlich ist. Davon rede ich ja.",
+    "That only proves he is tidy. Which is my very point."
+   ],
+   "antworten": [
+    {
+     "fakt": "rm_tuch",
+     "stark": true,
+     "rest": [
+      "aber sein eigenes Taschentuch ließ er zurück, in der Hand seines Vaters.",
+      "but he left his own handkerchief behind, in his father's hand."
+     ],
+     "zeilen": [
+      [
+       "ich",
+       "Es war sein Monogramm, weiß auf weiß. Ein kalter Mensch hätte es mitgenommen.",
+       "It had his monogram on it, white on white. A cold man would have taken it with him."
+      ],
+      [
+       null,
+       "Mr Lodd sucht in allen Taschen. Er braucht jetzt selbst eins.",
+       "Mr Lodd is searching all his pockets. He needs one himself now."
+      ]
+     ]
+    },
+    {
+     "fakt": "rm_umgebettet",
+     "stark": true,
+     "rest": [
+      "und dann kniete er lange neben ihm auf dem Teppich.",
+      "and then he knelt beside him on the carpet for a long time."
+     ],
+     "zeilen": [
+      [
+       "ich",
+       "Man sieht es an den Fasern. Der Läufer in der Halle hat sich nach einer Minute wieder aufgerichtet. Dieser nicht.",
+       "You can tell from the pile. The runner in the hall springs back after a minute. This one had not."
+      ]
+     ]
+    },
+    {
+     "fakt": "rm_honig",
+     "stark": false,
+     "rest": [
+      "aber an seinen Handschuhen klebte noch Wachs, und an seinen Fingern Tinte. Er hat es nicht einmal bemerkt.",
+      "but there was still wax on his gloves, and ink on his fingers. He hadn't even noticed."
+     ],
+     "zeilen": [
+      [
+       "ich",
+       "Pell. Dem Mann, der einen Fingerabdruck auf der Türklinke im Dunkeln sieht.",
+       "Pell. A man who can spot a fingerprint on a door handle in the dark."
+      ],
+      [
+       null,
+       "Der Uhrmacher hebt den Kopf. Etwas in dem Mann war stehen geblieben. Er kennt das von Uhren.",
+       "The clockmaker raises his head. Something inside the man had stopped. He knows that from clocks."
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "zeugen": [
+  {
+   "person": "koechin",
+   "rolle": [
+    "Köchin",
+    "Cook"
+   ],
+   "auftakt": [
+    [
+     "anklage",
+     "Haben Sie den Angeklagten um elf Uhr in der Küche gesehen?",
+     "Did you see the accused in the kitchen at eleven o'clock?"
+    ],
+    [
+     "koechin",
+     "Nein, aber …",
+     "No, but …"
+    ],
+    [
+     "anklage",
+     "Danke, das genügt.",
+     "Thank you, that will do."
+    ]
+   ],
+   "fragen": [
+    {
+     "id": "aber",
+     "text": [
+      "Aber?",
+      "But?"
+     ],
+     "zeilen": [
+      [
+       "koechin",
+       "Aber ich hab auch nicht hingesehen! Dreißig Jahre steht der Mann um elf am selben Fleck. Da sieht man doch nicht mehr hin.",
+       "But I didn't look, either! For thirty years that man has stood on the same spot at eleven. You stop looking."
+      ],
+      [
+       "koechin",
+       "Das hab ich mir vorgeworfen. Dass ich nicht hingesehen hab. Und dann hab ich ihm Brot gebacken.",
+       "I blamed myself for it. For not looking. And then I baked him some bread."
+      ],
+      [
+       null,
+       "Der Bäcker sieht sie an. Er weiß genau, was für ein Brot das war.",
+       "The baker looks at her. He knows exactly what sort of bread that was."
+      ]
+     ],
+     "gewinnt": "baecker"
+    },
+    {
+     "id": "pudding",
+     "text": [
+      "Gab es an dem Abend Pudding?",
+      "Was there pudding that evening?"
+     ],
+     "zeilen": [
+      [
+       "koechin",
+       "Zwei Sorten. Und keiner hat aufgegessen.",
+       "Two kinds. And nobody finished."
+      ],
+      [
+       "richter",
+       "Notieren Sie: zwei Sorten.",
+       "Make a note of that: two kinds."
+      ]
+     ]
+    },
+    {
+     "id": "messer",
+     "text": [
+      "Hatte Pell Zugang zu den Messern?",
+      "Did Pell have access to the knives?"
+     ],
+     "zeilen": [
+      [
+       "koechin",
+       "Natürlich, er hat sie ja alle geschliffen. Oh. Das war jetzt nicht gut, oder?",
+       "Of course, he sharpened every one of them. Oh. That wasn't helpful, was it?"
+      ]
+     ],
+     "verliert": true
+    }
+   ]
+  },
+  {
+   "person": "gaertner",
+   "rolle": [
+    "Gärtner",
+    "Gardener"
+   ],
+   "auftakt": [
+    [
+     "anklage",
+     "Sie sahen durch das Küchenfenster. War er dort?",
+     "You looked through the kitchen window. Was he there?"
+    ],
+    [
+     "gaertner",
+     "Nein.",
+     "No."
+    ],
+    [
+     "anklage",
+     "Danke. Ein vorbildlicher Zeuge.",
+     "Thank you. An exemplary witness."
+    ]
+   ],
+   "fragen": [
+    {
+     "id": "becher",
+     "text": [
+      "Was stand auf dem Küchentisch?",
+      "What was on the kitchen table?"
+     ],
+     "zeilen": [
+      [
+       "gaertner",
+       "Zwei Becher.",
+       "Two mugs."
+      ],
+      [
+       null,
+       "Du wartest. Bei Silas muss man warten, wie bei Rosen.",
+       "You wait. With Silas you have to wait, as with roses."
+      ],
+      [
+       "gaertner",
+       "Einer ist für mich. Jeden Abend. Seit dreißig Jahren. Er sagt, er schenkt aus Versehen zu viel ein.",
+       "One's for me. Every night. Thirty years now. He says he pours too much by mistake."
+      ],
+      [
+       null,
+       "Der Fährmann räuspert sich. Man hört, dass er an jemanden denkt.",
+       "The ferryman clears his throat. You can hear that he is thinking of somebody."
+      ]
+     ],
+     "gewinnt": "faehrmann"
+    },
+    {
+     "id": "licht",
+     "text": [
+      "Haben Sie danach noch Licht gesehen?",
+      "Did you see a light afterwards?"
+     ],
+     "zeilen": [
+      [
+       "gaertner",
+       "Im Speisesaal. Am Silber. Er hat was weggelegt.",
+       "In the dining room. By the silver. He was putting something away."
+      ],
+      [
+       "anklage",
+       "Vielen Dank. Das hätte ich beinahe vergessen.",
+       "Thank you so much. I had almost forgotten that."
+      ]
+     ],
+     "verliert": true
+    },
+    {
+     "id": "rosen",
+     "text": [
+      "Was machen die Rosen?",
+      "How are the roses?"
+     ],
+     "zeilen": [
+      [
+       "gaertner",
+       "Schlafen.",
+       "Sleeping."
+      ],
+      [
+       null,
+       "Der ganze Saal wird für einen Augenblick leiser.",
+       "For a moment the whole courtroom grows quieter."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "person": "aerztin",
+   "rolle": [
+    "Ärztin",
+    "Doctor"
+   ],
+   "auftakt": [
+    [
+     "anklage",
+     "Ging es schnell, Doktor Marsh?",
+     "Was it quick, Doctor Marsh?"
+    ],
+    [
+     "aerztin",
+     "Sehr schnell. Ohne Kampf. Ich möchte hinzufügen …",
+     "Very quick. No struggle. I should like to add …"
+    ],
+    [
+     "anklage",
+     "Nicht nötig.",
+     "No need."
+    ]
+   ],
+   "fragen": [
+    {
+     "id": "danach",
+     "text": [
+      "Was wollten Sie hinzufügen?",
+      "What did you want to add?"
+     ],
+     "zeilen": [
+      [
+       "aerztin",
+       "Dass ich in siebzehn Jahren niemanden gesehen habe, der so ordentlich hingelegt war. Der Kragen gerichtet. Die Hände warm gehalten.",
+       "That in seventeen years I have never seen anybody laid out so carefully. The collar straightened. The hands kept warm."
+      ],
+      [
+       "aerztin",
+       "Es steht in meinem Bericht, Seite sechs. Jemand hat Seite sechs offenbar für überflüssig gehalten.",
+       "It is in my report, on page six. Somebody evidently considered page six superfluous."
+      ],
+      [
+       null,
+       "Mr Larkin schreibt sich „Seite sechs“ auf die Manschette.",
+       "Mr Larkin writes “page six” on his cuff."
+      ]
+     ],
+     "gewinnt": "apotheker"
+    },
+    {
+     "id": "name",
+     "text": [
+      "Unter welchem Namen haben Sie den Bericht unterschrieben?",
+      "Under what name did you sign the report?"
+     ],
+     "zeilen": [
+      [
+       null,
+       "Sie sieht dich an. Es ist sehr still. Du weißt sofort, dass man manche halben Sätze auch einmal halb lassen darf.",
+       "She looks at you. It is very quiet. You know at once that some half sentences may be left half for once."
+      ],
+      [
+       "aerztin",
+       "Unter meinem.",
+       "Under my own."
+      ],
+      [
+       "anklage",
+       "Was soll diese Frage?",
+       "What is the point of that question?"
+      ]
+     ],
+     "verliert": true
+    },
+    {
+     "id": "retten",
+     "text": [
+      "Hätte ihm jemand helfen können?",
+      "Could anybody have helped him?"
+     ],
+     "zeilen": [
+      [
+       "aerztin",
+       "Ihm nicht mehr. Dem anderen schon. Dreißig Jahre lang jeden Tag.",
+       "Not him, not by then. The other one, yes. On any day in thirty years."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "person": "witwe",
+   "rolle": [
+    "Witwe",
+    "Widow"
+   ],
+   "auftakt": [
+    [
+     "anklage",
+     "Mylady, ich mache es kurz. Fehlt Ihnen Ihr Mann?",
+     "My lady, I shall be brief. Do you miss your husband?"
+    ],
+    [
+     "witwe",
+     "Jeden Dienstag. Da stand er immer hinter der Tür.",
+     "Every Tuesday. That was when he used to stand behind the door."
+    ],
+    [
+     "anklage",
+     "Mehr brauchen die Herren nicht zu wissen.",
+     "The gentlemen need know no more than that."
+    ]
+   ],
+   "fragen": [
+    {
+     "id": "gesagt",
+     "text": [
+      "Was hätte Ihr Mann heute hier gesagt?",
+      "What would your husband have said here today?"
+     ],
+     "zeilen": [
+      [
+       "witwe",
+       "Er wäre viel zu früh gekommen und hätte viel zu laut geredet. Das ist mein Junge, hätte er gesagt. Und dann hätte er den Text verloren.",
+       "He would have come much too early and talked much too loudly. That's my boy, he would have said. And then he'd have lost the thread."
+      ],
+      [
+       null,
+       "Sie sieht zu Pell hinüber. Sie lächelt nicht. Aber sie sieht hin.",
+       "She looks across at Pell. She isn't smiling. But she is looking."
+      ],
+      [
+       null,
+       "Der Müller hat neun Kinder. Er muss kurz an die Decke sehen.",
+       "The miller has nine children. He has to look at the ceiling for a moment."
+      ]
+     ],
+     "gewinnt": "mueller"
+    },
+    {
+     "id": "verzeihen",
+     "text": [
+      "Verzeihen Sie ihm?",
+      "Do you forgive him?"
+     ],
+     "zeilen": [
+      [
+       "witwe",
+       "Nein. Fragen Sie mich im Frühling noch einmal.",
+       "No. Ask me again in spring."
+      ],
+      [
+       null,
+       "Es ist ehrlich. Mehr kann man an einem Montag nicht verlangen.",
+       "It is honest. You can't ask for more than that on a Monday."
+      ]
+     ]
+    },
+    {
+     "id": "brief",
+     "text": [
+      "Haben Sie in jener Nacht einen Brief verbrannt?",
+      "Did you burn a letter that night?"
+     ],
+     "zeilen": [
+      [
+       "witwe",
+       "Das hatten wir geklärt, dachte ich.",
+       "I thought we had settled that."
+      ],
+      [
+       "anklage",
+       "Ein Brief? Welcher Brief?",
+       "A letter? What letter?"
+      ],
+      [
+       null,
+       "Es dauert zehn Minuten, bis alle wieder beim Thema sind.",
+       "It takes ten minutes before everybody is back on the subject."
+      ]
+     ],
+     "verliert": true
+    }
+   ]
+  },
+  {
+   "person": "neffe",
+   "rolle": [
+    "Neffe",
+    "Nephew"
+   ],
+   "auftakt": [
+    [
+     "anklage",
+     "Ohne den Angeklagten hätten Sie geerbt?",
+     "But for the accused, you would have inherited?"
+    ],
+    [
+     "neffe",
+     "Ja, schon, aber dann hätte ich …",
+     "Well, yes, but then I'd have …"
+    ],
+    [
+     "anklage",
+     "Danke.",
+     "Thank you."
+    ]
+   ],
+   "fragen": [
+    {
+     "id": "gesellschaft",
+     "text": [
+      "Was hat Ihr Onkel beim Pudding zu Ihnen gesagt?",
+      "What did your uncle say to you over the pudding?"
+     ],
+     "zeilen": [
+      [
+       "neffe",
+       "Du bekommst Gesellschaft, Julian. Ich dachte, er kauft einen Hund.",
+       "You're getting company, Julian. I thought he was buying a dog."
+      ],
+      [
+       "neffe",
+       "Er hat sich so gefreut. Er hat den ganzen Abend mit dem Löffel auf den Tisch geklopft. Er hat sich auf Pell gefreut.",
+       "He was so pleased. He kept tapping the table with his spoon all evening. He was looking forward to Pell."
+      ],
+      [
+       null,
+       "Mr Mould faltet die Hände. Er hat Lord Edmund selbst begraben. Den Löffel hat ihm jemand mitgegeben, und er hat sich gefragt, warum.",
+       "Mr Mould folds his hands. He buried Lord Edmund himself. Somebody had put the spoon in with him, and he had wondered why."
+      ]
+     ],
+     "gewinnt": "totengraeber"
+    },
+    {
+     "id": "uhr",
+     "text": [
+      "Wo ist eigentlich die goldene Uhr Ihres Onkels?",
+      "Where is your uncle's gold watch, by the way?"
+     ],
+     "zeilen": [
+      [
+       "neffe",
+       "Beim Uhrmacher.",
+       "At the clockmaker's."
+      ],
+      [
+       null,
+       "Auf der Bank heben zwei Männer gleichzeitig den Kopf. Der eine ist Uhrmacher. Der andere ist Mr Grimsby.",
+       "On the jury bench two men raise their heads at the same moment. One is a clockmaker. The other is Mr Grimsby."
+      ]
+     ],
+     "verliert": true
+    },
+    {
+     "id": "boese",
+     "text": [
+      "Sind Sie ihm böse?",
+      "Are you angry with him?"
+     ],
+     "zeilen": [
+      [
+       "neffe",
+       "Mittwochs. Donnerstags besuche ich ihn. Er zeigt mir, wie man Quittungen abheftet.",
+       "On Wednesdays. On Thursdays I visit him. He shows me how to file receipts."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "person": "tilly",
+   "rolle": [
+    "Steht nicht auf der Liste des Gerichts",
+    "Not on the court's list"
+   ],
+   "auftakt": [
+    [
+     null,
+     "Konstabler Pim ruft ihren Namen. Er ruft ihn dreimal, einmal davon auf der Treppe.",
+     "Constable Pim calls her name. He calls it three times, once of them on the stairs."
+    ],
+    [
+     "konstabler",
+     "Nicht da. Aber das hier lag auf dem Stuhl.",
+     "Not here. But this was on the chair."
+    ],
+    [
+     null,
+     "Es ist ein Kärtchen mit einem Kranich. Dahinter steht in kleiner Schrift: „Vor Ihnen hat mich keiner gefragt. Es ist nur leider zu spät. T. W.“",
+     "It is a small card with a crane on it. On the back, in tiny writing: “Nobody asked me before you did. Only it is too late, I'm afraid. T. W.”"
+    ],
+    [
+     null,
+     "Mr Crane sieht zum ersten Mal an diesem Tag von seiner Arbeit auf.",
+     "For the first time that day Mr Crane looks up from his work."
+    ],
+    [
+     null,
+     "Auf der Bank rückt der Schneider ein Stück nach vorn. Er hat in elf Prozessen auf diesem Stuhl gesessen. Ihn hat auch noch keiner gefragt.",
+     "On the bench the tailor moves a little forward. He has sat on that chair in eleven trials. Nobody has ever asked him, either."
+    ]
+   ],
+   "fragen": [],
+   "name": [
+    "Miss Tilly Wren",
+    "Miss Tilly Wren"
+   ],
+   "gewinnt": "schneider"
+  }
+ ],
+ "saetze": [
+  {
+   "traut": "ding",
+   "text": [
+    "Sehen Sie sich das Kissen an. So legt niemand einen Menschen hin, der ihm gleichgültig ist.",
+    "Look at the cushion. Nobody lays a man down like that if he doesn't care about him."
+   ],
+   "zeilen": []
+  },
+  {
+   "traut": "aussage",
+   "text": [
+    "Hören Sie auf die Leute, die man heute nicht ausreden ließ.",
+    "Listen to the people who weren't allowed to finish today."
+   ],
+   "zeilen": []
+  },
+  {
+   "traut": "schrift",
+   "text": [
+    "Lesen Sie den Brief noch einmal. Und dann drehen Sie ihn um.",
+    "Read the letter once more. And then turn it over."
+   ],
+   "zeilen": []
+  },
+  {
+   "traut": "gedanke",
+   "text": [
+    "Er hat dreißig Jahre auf einen Satz gewartet. Dann bekam er die falsche Hälfte davon.",
+    "He waited thirty years for one sentence. Then he was given the wrong half of it."
+   ],
+   "zeilen": []
+  },
+  {
+   "traut": null,
+   "text": [
+    "Ambrose Pell ist unschuldig.",
+    "Ambrose Pell is innocent."
+   ],
+   "zeilen": [
+    [
+     null,
+     "Pell schüttelt den Kopf. Ganz leicht, wie bei einem schief gelegten Messer. Auf der Bank sieht jemand weg.",
+     "Pell shakes his head. Very slightly, as if at a crooked knife. On the bench somebody looks away."
+    ]
+   ]
+  },
+  {
+   "traut": null,
+   "text": [
+    "Schuld ist ganz allein Mr Crane.",
+    "Mr Crane alone is to blame."
+   ],
+   "zeilen": [
+    [
+     "anwalt",
+     "Ich war an dem Abend sehr beschäftigt. Aber einen Brieföffner hatte ich nicht in der Hand.",
+     "I was very busy that evening. But I had no letter opener in my hand."
+    ],
+    [
+     null,
+     "Es stimmt leider. Auf der Bank sieht jemand weg.",
+     "Unfortunately that is true. On the bench somebody looks away."
+    ]
+   ]
+  }
+ ],
+ "urteile": [
+  {
+   "ab": 12,
+   "titel": [
+    "Nach vier Minuten",
+    "Four minutes later"
+   ],
+   "zeilen": [
+    [
+     null,
+     "Sie sind zurück, bevor der Richter seine Brille abgesetzt hat.",
+     "They are back before the judge has taken off his spectacles."
+    ],
+    [
+     "richter",
+     "Sind sich alle zwölf einig?",
+     "Are all twelve of you agreed?"
+    ],
+    [
+     null,
+     "Zwölf Männer sagen Ja. Es klingt wie einer.",
+     "Twelve men say yes. It sounds like one."
+    ],
+    [
+     "richter",
+     "Kein Plan. Ein Augenblick. Das Gericht gibt ihm sieben Jahre und Mr Bodkins Bibliothek zum Aufräumen.",
+     "No plan. One moment. The court gives him seven years, and Mr Bodkin's library to put in order."
+    ],
+    [
+     null,
+     "Pell verbeugt sich. Dann sieht er zum ersten Mal an diesem Tag auf und zählt die Gesichter. Es sind zwölf.",
+     "Pell bows. Then, for the first time that day, he looks up and counts the faces. There are twelve."
+    ],
+    [
+     "butler",
+     "Ich danke Ihnen. Allen. Einzeln, wenn es die Zeit erlaubt.",
+     "Thank you. All of you. Individually, if time allows."
+    ],
+    [
+     null,
+     "Als der Saal leer ist, liegen in der ersten Reihe zwölf schwarze Umrisse. Mr Crane hat sie dagelassen. Sie sahen keinem mehr ähnlich.",
+     "When the courtroom has emptied, twelve black outlines are lying in the front row. Mr Crane has left them behind. They no longer looked like anybody."
+    ]
+   ]
+  },
+  {
+   "ab": 8,
+   "titel": [
+    "Nach drei Stunden",
+    "Three hours later"
+   ],
+   "zeilen": [
+    [
+     null,
+     "Man hört sie durch die Tür. Jemand liest etwas vor. Jemand anderes sagt: „Und jetzt die Rückseite.“",
+     "You can hear them through the door. Somebody is reading something out. Somebody else says: “And now the back.”"
+    ],
+    [
+     "richter",
+     "Sind sich alle zwölf einig?",
+     "Are all twelve of you agreed?"
+    ],
+    [
+     null,
+     "Mr Tansy sieht die Reihe entlang. Dann nickt er. Es war Arbeit, das sieht man.",
+     "Mr Tansy looks along the row. Then he nods. It took some doing, you can tell."
+    ],
+    [
+     "richter",
+     "Kein Plan. Aber auch kein Versehen. Das Gericht gibt ihm zehn Jahre.",
+     "No plan. But no accident, either. The court gives him ten years."
+    ],
+    [
+     null,
+     "Pell verbeugt sich. Silas steht hinten an der Tür und hält zwei Becher in der Hand. Einer ist für ihn.",
+     "Pell bows. Silas is standing at the back by the door with two mugs in his hands. One of them is for him."
+    ],
+    [
+     null,
+     "In der ersten Reihe steckt Mr Crane ein paar schwarze Umrisse in seine Mappe. Nicht alle. Manche haben ihm nicht mehr gefallen.",
+     "In the front row Mr Crane slips a few black outlines into his folder. Not all of them. Some were no longer to his liking."
+    ]
+   ]
+  },
+  {
+   "ab": 0,
+   "titel": [
+    "Am nächsten Morgen",
+    "The next morning"
+   ],
+   "zeilen": [
+    [
+     null,
+     "In der Nacht brannte im Zimmer der Geschworenen Licht. Du hast unten auf der Treppe gewartet und die Schatten gezählt.",
+     "All night there was a light in the jury room. You waited on the stairs below and counted the shadows."
+    ],
+    [
+     "richter",
+     "Sind sich alle zwölf einig?",
+     "Are all twelve of you agreed?"
+    ],
+    [
+     null,
+     "Sie sind müde. Einer sagt Ja, die anderen nicken nach.",
+     "They are tired. One says yes, and the others nod along."
+    ],
+    [
+     "richter",
+     "Das Gericht gibt ihm fünfzehn Jahre. Ich hätte gern mehr gehört. Aber ich höre ja nur rechts.",
+     "The court gives him fifteen years. I should have liked to hear more. But then I only hear on the right."
+    ],
+    [
+     "butler",
+     "Das ist sehr anständig. Ich hatte mit Regen gerechnet.",
+     "That is very decent. I had expected rain."
+    ],
+    [
+     null,
+     "Mr Crane hält dir im Hinausgehen die Tür auf. Er trägt zwölf Umrisse unter dem Arm. „Ein Umriss genügt den meisten“, sagt er freundlich.",
+     "Mr Crane holds the door for you on the way out. He has twelve outlines under his arm. “For most people an outline is enough,” he says kindly."
+    ],
+    [
+     null,
+     "Du kannst wiederkommen. In der Mappe steckt noch mehr, als du heute vorgelesen hast.",
+     "You can come back. There is more in the folder than you read out today."
+    ]
+   ]
+  }
+ ],
+ "akte": "ravensmoor",
+ "nach": "ravensmoor_09",
+ "aufrufe": 3,
+ "angeklagt": "butler",
+ "titel": [
+  "Die Krone gegen Ambrose Pell",
+  "The Crown against Ambrose Pell"
+ ],
+ "untertitel": [
+  "Zwölf Stühle, sechs halbe Sätze und ein Mann, der sich für die Umstände entschuldigt.",
+  "Twelve chairs, six half sentences and a man who apologises for the inconvenience."
+ ],
+ "wann": [
+  "Im Januar danach",
+  "The following January"
+ ]
+}

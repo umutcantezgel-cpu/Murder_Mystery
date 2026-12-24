@@ -258,7 +258,7 @@ class _Spieler {
       ('detektei', () => _knopf(_l.erster_fall_los), null),
       // Groß im Bild steht anfangs die lange Geschichte. „Sofort ermitteln“ gehört zum Plakat des Schlosskellers.
       ('plakate', () => gewaehlt ? _nichts : find.byKey(const ValueKey('plakat-schlosskeller')), () async => gewaehlt = true),
-      ('rollen', () => _knopf(_text('ui.rollen.weiter')), null),
+      ('rollen', () => _knopf(_l.party_solo_rollen_weiter), null),
       ('vorgeschichte', () => _knopf(_l.einstimmung_ueberspringen_vorgeschichte), null),
       ('vorstellung', () => _knopf(_l.einstimmung_ueberspringen_vorstellung), null),
       ('diashow', () => _knopf(_l.party_intro_naechstes), null),
@@ -473,8 +473,13 @@ class _Spieler {
       await _bis(hand, 'Die Hand im Verhör');
       final blatt = _hand.state<ScrollableState>(hand.first).position;
       final ziel = find.byKey(ValueKey('karte-$beweis'));
-      for (blatt.jumpTo(0); ziel.evaluate().isEmpty && blatt.pixels < blatt.maxScrollExtent; blatt.jumpTo(math.min(blatt.pixels + 100, blatt.maxScrollExtent))) {
+      // Ein Bild kann auf dem Emulator eine halbe Sekunde brauchen; erst danach liegen die Karten da.
+      for (var wo = 0.0; ; wo += 100) {
+        blatt.jumpTo(math.min(wo, blatt.maxScrollExtent));
+        await WidgetsBinding.instance.endOfFrame;
         await _warten(60);
+        if (ziel.evaluate().isNotEmpty) break;
+        if (wo >= blatt.maxScrollExtent) throw StateError('Der Beweis $beweis liegt nicht in der Hand');
       }
       await Scrollable.ensureVisible(ziel.evaluate().first, alignment: 0.5);
       await _warten(200);

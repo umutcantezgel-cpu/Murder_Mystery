@@ -4047,7 +4047,8 @@
     "Karte acht liegt obenauf. Du legst sie mit dem Gesicht nach unten daneben. Die ist nicht für euch."
    ],
    "wenn": [
-    "a7_zeugnis"
+    "a7_zeugnis",
+    "f_nein"
    ],
    "gibt": [
     "a7_rosi",

@@ -70,19 +70,35 @@
   </div>
   <script>
     // Höchstens so viele Bildpunkte zeichnen: Auf 4K- und Retina-Bildschirmen kostet jedes Bild sonst ein Vielfaches,
-    // ohne dass man es sieht. Nie unter der einfachen Auflösung. Klicks rechnet Flutter mit demselben Verhältnis um.
-    // Zum Vergleichen: ?punkte=8 erlaubt acht Millionen.
+    // ohne dass man es sieht. Klicks rechnet Flutter mit demselben Verhältnis um. Zum Vergleichen: ?punkte=8 erlaubt acht Millionen.
+    // Ruckelt das Spiel trotzdem, wählt es selbst eine sparsamere Stufe (lib/app/bildwaage.dart). Sie gilt drei Tage.
     (function () {
-      var wahl = /[?&]punkte=([\d.]+)/.exec(location.search), grenze = (wahl ? parseFloat(wahl[1]) : 2.6) * 1e6;
+      var stufen = [[2.6, 1], [1.6, 0.85], [0.75, 0.7]], platz = 'mordakte.schaerfe', stufe = 0;
+      var wahl = /[?&]punkte=([\d.]+)/.exec(location.search);
+      if (wahl) stufen = [[parseFloat(wahl[1]), 1]];
       var eigen = Object.getOwnPropertyDescriptor(window, 'devicePixelRatio') || Object.getOwnPropertyDescriptor(Window.prototype, 'devicePixelRatio');
       if (!eigen || !eigen.get || !eigen.configurable) return;
+      try {
+        var alt = JSON.parse(localStorage.getItem(platz) || 'null');
+        if (alt && stufen[alt.stufe] && Date.now() - alt.seit < 3 * 864e5) stufe = alt.stufe;
+      } catch (e) {}
       Object.defineProperty(window, 'devicePixelRatio', {
         configurable: true,
         get: function () {
-          var echt = eigen.get.call(window) || 1, flaeche = Math.max(1, window.innerWidth * window.innerHeight);
-          return Math.min(echt, Math.max(1, Math.sqrt(grenze / flaeche)));
+          var echt = eigen.get.call(window) || 1, flaeche = Math.max(1, window.innerWidth * window.innerHeight), s = stufen[stufe];
+          return Math.min(echt, Math.max(s[1], Math.sqrt(s[0] * 1e6 / flaeche)));
         }
       });
+      window.mordakteStufe = stufe;
+      window.mordakteSchaerfe = function (neu) {
+        if (!stufen[neu]) return false;
+        var vorher = window.devicePixelRatio, davor = stufe;
+        stufe = neu;
+        if (Math.abs(window.devicePixelRatio - vorher) < 0.02) { stufe = davor; return false; }
+        try { localStorage.setItem(platz, JSON.stringify({ stufe: stufe, seit: Date.now() })); } catch (e) {}
+        (window.visualViewport || window).dispatchEvent(new Event('resize'));
+        return true;
+      };
     })();
   </script>
   <script>

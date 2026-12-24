@@ -30,7 +30,7 @@ def pruefe(pfad):
             aus.append((nr, 'Gedankenstrich', z))
         if z.startswith('= '):
             continue
-        t = re.sub(r'^[#?!>*-] ', '', z)
+        t = re.sub(r'^[#?!>*~-] ', '', z)
         schrift = z.startswith('- ')
         t = re.sub(r'^[a-z][a-z0-9_]*: ', '', t)
         worte = re.findall(r'[A-Za-zÄÖÜäöüß-]+', t)

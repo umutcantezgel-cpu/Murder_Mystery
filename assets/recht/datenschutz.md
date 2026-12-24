@@ -44,7 +44,7 @@ Teilst du ein Ergebnis oder eine Datei, öffnet die App das Teilen deines Betrie
 Rufst du die Web-Version auf, verarbeitet der Anbieter der Webseite ([wird vor der Veröffentlichung ergänzt]) deine IP-Adresse und die üblichen Angaben deines Browsers, um die Dateien auszuliefern. Rechtsgrundlage ist Art. 6 Abs. 1 Buchst. f DSGVO, unser Interesse an einer sicheren und erreichbaren Seite. Die Seite setzt keine Cookies und lädt keine Schriften, Skripte oder Bilder von fremden Diensten. Beim Vorlesen spielt die Seite eigene Aufnahmen oder nutzt eine Stimme, die auf deinem Gerät installiert ist.
 
 ## App-Stores
-Lädst du die App aus einem Store, verarbeitet dessen Betreiber Daten nach seinen eigenen Regeln, zum Beispiel für dein Kundenkonto. Darauf haben wir keinen Einfluss. Die Stores zeigen uns nur zusammengefasste Zahlen.
+Lädst du die App aus einem Store, verarbeitet dessen Betreiber Daten nach seinen eigenen Regeln, zum Beispiel für dein Kundenkonto. Darauf haben wir keinen Einfluss. Die Stores zeigen uns nur zusammengefasste Zahlen. Bewertest du die App im Store oder in dem Fenster, das sich auf dem iPhone dafür hin und wieder öffnet, geht deine Bewertung an den Betreiber des Stores und steht dort öffentlich.
 
 ## Kinder
 Mordakte verlangt von niemandem persönliche Angaben, auch nicht von Kindern. Ein ausgedachter Name genügt.

@@ -25,8 +25,8 @@ class UmzugBild extends StatefulWidget {
   State<UmzugBild> createState() => _UmzugBildState();
 }
 
-class _UmzugBildState extends State<UmzugBild> with SingleTickerProviderStateMixin {
-  late final _lauf = AnimationController(vsync: this, duration: const Duration(milliseconds: 1400));
+class _UmzugBildState extends State<UmzugBild> with RuhigerTakt {
+  late final _lauf = AnimationController(vsync: ruhig, duration: const Duration(milliseconds: 1400));
 
   @override
   void didChangeDependencies() {
