@@ -3898,12 +3898,6 @@
   "ohr_schwer": "Hard",
   "ohr_lose_stand": "{n, plural, =1{One loose tape labelled} other{{n} loose tapes labelled}}",
   "ohr_fund": "Find {nr}",
-  "spurenweg_titel": "{solo, select, ja{Your leads} other{Your leads}}",
-  "spurenweg_zahl": "{heiss} of {alle} were hot.",
-  "spurenweg_meister": "{solo, select, ja{With {n} hot leads you can prove it all.} other{With {n} hot leads you can prove it all.}}",
-  "spurenweg_heiss": "Hot lead: {option}",
-  "spurenweg_besser": "The hotter lead: {option}.",
-  "aufloesung_punkte_hinweis": "{solo, select, ja{That is how often you followed the hot lead.} other{That is how often you followed the hot lead.}}",
   "zeitung_schein_band": "Listen in the dark: who is walking there?",
   "ermittlung_zurueck_nochmal": "Go back once more to leave the chapter. Your progress is saved.",
   "zeitung_sammel": "The Casebook",
@@ -4060,5 +4054,11 @@
   "send_gold": "Every cue right on time: a golden microphone.",
   "send_richtig": "You knew it.",
   "send_falsch": "It was somebody else. Next time, listen more closely.",
-  "send_kein_ton": "The sound is off. You can still broadcast: everything that is said appears here."
+  "send_kein_ton": "The sound is off. You can still broadcast: everything that is said appears here.",
+  "spurenweg_titel": "{solo, select, ja{Your leads} other{Your leads}}",
+  "spurenweg_zahl": "{heiss} of {alle} were hot.",
+  "spurenweg_meister": "{solo, select, ja{With {n} hot leads you can prove it all.} other{With {n} hot leads you can prove it all.}}",
+  "spurenweg_heiss": "Hot lead: {option}",
+  "spurenweg_besser": "The hotter lead: {option}.",
+  "aufloesung_punkte_hinweis": "{solo, select, ja{That is how often you followed the hot lead.} other{That is how often you followed the hot lead.}}"
 }

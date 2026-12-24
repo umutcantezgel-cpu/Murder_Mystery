@@ -390,7 +390,11 @@ final Map<String, Fundstueck> _akten = {
       s.strich(Offset(i * 0.5, -10), Offset(i * 0.5 + 0.4, 10), const Color(0x22301C08), 0.12);
       s.strich(Offset(-13, i * 0.5), Offset(13, i * 0.5 + 0.2), const Color(0x22FFF0D0), 0.12);
     }
-    s.linie(Path()..moveTo(-9, -4)..quadraticBezierTo(-2, -1, -6, 6)..moveTo(7, -6)..quadraticBezierTo(3, 0, 8, 5), const Color(0x44301C08), 0.9);
+    // Weiche Falten: erst der Schatten, daneben die Kante, die Licht fängt.
+    final falten = Path()..moveTo(-9, -4.4)..quadraticBezierTo(-4, -1, -6.4, 6.4)..moveTo(-3, -7)..quadraticBezierTo(-0.6, -2, -2, 2.4)..moveTo(7, -6)..quadraticBezierTo(3.6, 0, 7.6, 5.4);
+    for (final (ab, farbe, dicke) in const <(double, Color, double)>[(0, Color(0x55301C08), 1.1), (0.8, Color(0x33FFF0D0), 0.7)]) {
+      s.c.drawPath(falten.shift(Offset(ab, 0)), Paint()..style = PaintingStyle.stroke..strokeWidth = dicke..strokeCap = StrokeCap.round..color = farbe..maskFilter = const MaskFilter.blur(BlurStyle.normal, 0.45));
+    }
     s.c.restore();
     s.strang(Path()..moveTo(-10.4, -6.4)..quadraticBezierTo(0, -8.4, 9.4, -6), const Color(0xFFD9C79A), 0.35, h: 0.15);
   }, deckt: true),
