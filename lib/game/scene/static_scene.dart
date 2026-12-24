@@ -701,13 +701,25 @@ class StaticScene {
     // Der Übergang zwischen zwei Wagen ist auch von außen ein Faltenbalg.
     if (_zug case final z? when map.roomAt(x + dx, y + dy) == null && z.balg(map.roomAt(x - dx, y - dy))) return WandStil.balg;
     final s = _stil(x + dx, y + dy);
+    // Auch zum Wasser hin ist die Wand eines Schiffs aus Brettern.
+    if (scenario.theme.backdrop == 'see' && s == WandStil.mauer && _amSchiff(x, y)) return WandStil.bord;
     final frei = s == WandStil.mauer || map.roomAt(x + dx, y + dy) == null;
     bool haus(int ax, int ay) => map.roomAt(ax, ay) != null && _stil(ax, ay) == WandStil.glas;
     return frei && (haus(x - 1, y) || haus(x + 1, y) || haus(x, y - 1) || haus(x, y + 1)) ? WandStil.glas : s;
   }
 
+  /// Grenzt die Wandkachel an einen Raum an Bord?
+  bool _amSchiff(int x, int y) {
+    for (var dy = -1; dy <= 1; dy++) {
+      for (var dx = -1; dx <= 1; dx++) {
+        if (map.roomAt(x + dx, y + dy)?.id.startsWith('schiff') ?? false) return true;
+      }
+    }
+    return false;
+  }
+
   bool _istHecke(int x, int y) {
-    if (!scenario.theme.hausMitGarten || const {'altstadt', 'bergbahnhof', 'hafen'}.contains(scenario.theme.backdrop)) return false;
+    if (!scenario.theme.hausMitGarten || const {'altstadt', 'bergbahnhof', 'hafen', 'see'}.contains(scenario.theme.backdrop)) return false;
     var garten = false;
     for (var dy = -1; dy <= 1; dy++) {
       for (var dx = -1; dx <= 1; dx++) {
@@ -805,6 +817,7 @@ class StaticScene {
       WandStil.wagen => const [WandDekor.wandlampe, WandDekor.netz, WandDekor.wandlampe, WandDekor.plakat][wahl],
       WandStil.neon => const [WandDekor.plakat, WandDekor.keins, WandDekor.plakat, WandDekor.uhr][wahl],
       WandStil.zelt => const [WandDekor.wandlampe, WandDekor.keins, WandDekor.keins, WandDekor.netz][wahl],
+      WandStil.bord => const [WandDekor.wandlampe, WandDekor.netz, WandDekor.wandlampe, WandDekor.keins][wahl],
       WandStil.metall || WandStil.mauer || WandStil.zeltAussen || WandStil.hecke || WandStil.glas || WandStil.waggon || WandStil.balg || WandStil.putz => WandDekor.keins,
     };
   }

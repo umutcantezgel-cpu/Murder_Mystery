@@ -201,7 +201,7 @@
     "haut": "#f3cdae",
     "haar": "#c9873d",
     "kopf": "none",
-    "statur": "small",
+    "statur": "child",
     "schnitt": "suit"
    },
    "visualSpecs": {
@@ -250,7 +250,7 @@
     "haut": "#efc8a8",
     "haar": "#4a3626",
     "kopf": "none",
-    "statur": "small",
+    "statur": "child",
     "schnitt": "suit"
    },
    "visualSpecs": {
@@ -309,9 +309,9 @@
    "ermittlungsOrt": "am_dreimeterbrett",
    "look": {
     "haut": "#efc9a6",
-    "haar": "#5b3a22",
+    "haar": "#5e3c23",
     "kopf": "none",
-    "statur": "small",
+    "statur": "child",
     "schnitt": "suit"
    },
    "visualSpecs": {

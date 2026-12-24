@@ -160,14 +160,57 @@ def kapitelzeilen(k):
     yield from zeilen('abspann', k.get('abspann'))
 
 
-def mit_umfeld(k):
+# So fängt an, was beim Befragen erzählt und nicht gesagt wird. Steht eine Anführung darin, ist es auch erzählt.
+ERZAEHLT = re.compile(r'„|(Er|Hedda|Marlies|Du) (?!sagst ja)|Sie (nickt|zuckt|zählt|macht|sieht) |Ihre Lippen |Eine Münze |Hinter d|Der Wind |In der ersten |Jemand |Über dir |Im Teich |Weit hinten |Ein Papierboot |Drüben |An dieser Stelle ')
+
+
+def griffzeilen(k):
+    """Was in den Handgriffen eines Kapitels vorgelesen oder gesagt wird, wie `kapitelzeilen`: Funde, Schlusssätze, was daneben
+    war, und die geführten Gespräche. `lib/handgriffe/vorleser.dart` spricht davon, was im Band liegt."""
+    for r in k.get('raetsel', ()):
+        h = r.get('szene') or {}
+        for x in [*h.get('funde', ()), *h.get('dinge', ()), *h.get('stellen', ()), *h.get('ziele', ()), *h.get('abdruecke', ()), *([h['versteck']] if isinstance(h.get('versteck'), dict) else ())]:
+            if isinstance(x, dict) and x.get('text'):
+                yield 'fund', '', x['text']
+        for x in [*h.get('dinge', ()), *h.get('schnipsel', ()), *h.get('personen', ()), *h.get('antworten', ())]:
+            if isinstance(x, dict) and x.get('warum'):
+                yield 'warum', '', x['warum']
+        if h.get('handgriff') == 'befragen':
+            wer = h['person']
+
+            def rede(text, sicher=False):
+                return ('rede', wer if sicher or not ERZAEHLT.match(text) and '„' not in text else '', text)
+
+            for x in h['schritte']:
+                if x.get('text'):
+                    yield rede(x['text'], True)
+                yield from (rede(y['antwort']) for y in x.get('antworten', ()))
+                yield from (rede(y['text'], True) for y in x.get('saetze', ()))
+                # Was währenddessen im Raum geschieht, bleibt still: Es soll ja ein Schweigen sein.
+                yield from (z for z in map(rede, x.get('zeilen', ())) if z[1])
+                if x.get('antwort'):
+                    yield rede(x['antwort'])
+                if x.get('satz'):
+                    yield rede(x['satz'], True)
+            if h.get('satz'):
+                yield rede(h['satz'])
+        elif h.get('handgriff') == 'klopfen':
+            for x in h['schritte']:
+                yield from (('klopft', '', y['text']) for y in [x, *x.get('worte', ())] if y.get('text'))
+        if h.get('ende'):
+            yield 'geschafft', '', h['ende']
+
+
+def mit_umfeld(k, lesen=kapitelzeilen):
     """Wie `kapitelzeilen`, dazu wer zuletzt geredet hat und was in derselben Szene davor stand: (…, Partner, davor)."""
     szenen = [(x.get('person'), {art: [x]}) for art in ('gespraeche', 'verhoere') for x in k.get(art, ())]
     szenen += [(None, {'ereignisse': [x]}) for x in k.get('ereignisse', ())]
     szenen += [(None, {a: v}) for a, v in k.items() if a in ('vorspann', 'stellen', 'raetsel', 'schluesse', 'abspann')]
+    if lesen is griffzeilen:
+        szenen = [((r.get('szene') or {}).get('person'), {'raetsel': [r]}) for r in k.get('raetsel', ())]
     for partner, szene in szenen:
         davor = []
-        for wo, wer, text in kapitelzeilen(szene):
+        for wo, wer, text in lesen(szene):
             yield wo, wer, text, partner, davor[-6:]
             davor.append((wer, text))
 
@@ -218,7 +261,12 @@ def rollen_der_reden(k, text, wer, partner, davor):
     return [besetzt(k['id'], k['akte'], p) if p else None for p in personen]
 
 
-def kapitel(repo, arbeit, *nur):
+def griffe(repo, arbeit, *nur):
+    """Textliste nur für die Handgriffe; `baender` legt sie zu dem, was im Band schon steht."""
+    kapitel(repo, arbeit, *nur, lesen=griffzeilen)
+
+
+def kapitel(repo, arbeit, *nur, lesen=kapitelzeilen):
     alle, fehlt, personen = {}, {}, leute(repo)
     for f in sorted((repo / 'content/ermittlung').glob('*/*.json')):
         k = json.loads(f.read_text())
@@ -227,12 +275,15 @@ def kapitel(repo, arbeit, *nur):
         tafel = json.loads((repo / f'content/sprachen/{KURZ}/ermittlung_{f.parent.name}.json').read_text())['texte'] if KURZ != 'de' else {}
         # `butler@v_gestaendnis` besetzt eine Person nur in diesem Verhör, Ereignis, Gespräch, Rätsel oder an dieser Stelle anders, `marlies@r_band16:anruf` nur in dieser Art von Zeile.
         besonders = {(wer, text): rolle for name, rolle in BESETZUNG['kapitel'].get(k['id'], {}).items() if '@' in name for art in ('verhoere', 'ereignisse', 'stellen', 'gespraeche', 'raetsel') for x in k.get(art, ()) if x.get('id') == name.split('@')[1].split(':')[0]
-                     for wo, wer, text in kapitelzeilen({art: [x]}) if wer == name.split('@')[0] and wo in (name.partition(':')[2] or wo)}
+                     for wo, wer, text in lesen({art: [x]}) if wer == name.split('@')[0] and wo in (name.partition(':')[2] or wo)}
         t = {}
-        for wo, wer, text, partner, davor in mit_umfeld(k):
+        for wo, wer, text, partner, davor in mit_umfeld(k, lesen):
             if wer == 'ich' or not re.search(r'\w', text):
                 continue
             reden = rollen_der_reden(k, text, personen[f.parent.name], partner, davor) if not wer else []
+            if wo == 'rede' and reden:
+                # Beim Befragen redet nur einer.
+                reden = [r or besetzt(k['id'], k['akte'], partner) for r in reden]
             eigens = besonders.get((wer, text))
             rolle = eigens or besetzt(k['id'], k['akte'], wer) if wer else [STIMME, 0]
             if not rolle:
@@ -247,7 +298,8 @@ def kapitel(repo, arbeit, *nur):
                     reden = []
                 # Kennung: Stelle, Person, Nummer und die Rolle, damit `teile` sie nicht noch einmal suchen muss. Dahinter, falls im Erzähltext jemand redet, je Anführung die Rolle.
                 t['|'.join([wo, wer or '', str(len(t)), json.dumps(rolle), *(map(json.dumps, reden) if any(reden) else ())])] = text
-        alle[f"kapitel/{k['id']}"] = t
+        if t:
+            alle[f"kapitel/{k['id']}"] = t
     arbeit.mkdir(parents=True, exist_ok=True)
     (arbeit / 'texte.json').write_text(json.dumps(alle, ensure_ascii=False, indent=1))
     for k, wen in fehlt.items():
@@ -406,6 +458,9 @@ def pruefsumme(text):
 # die Pause mit dem Atemzug setzt [atem] erst danach hinein: So klingt das letzte Wort, als gehörte es dazu.
 ATEM = '¦'
 
+# Wer schreibt, statt zu reden: Man liest es auf dem Schirm und hört dazu den Bleistift.
+STIFT = 'stift'
+
 
 def teile(akte, kennung, text):
     """Ein Text als Folge von (Abschnitt, Stimme, Halbtöne)."""
@@ -423,6 +478,10 @@ def teile(akte, kennung, text):
         for stueck, klang in klangstellen(KAPITELKLANG.get(akte.split('/')[1], ()), text):
             hier, reden = reden[:(n := len(ZITAT.findall(stueck)))], reden[n:]
             for satz, (wer, *wie) in zitate(akte.split('/')[1], stueck, [stimme, *lage], hier):
+                if wer == STIFT:
+                    # So lange, wie man zum Mitlesen braucht.
+                    folge += [({'klang': f'stift:{min(9, max(1.4, 0.06 * len(satz))):.2f}', 'laut': 1, 'halt': 0}, None, 0)]
+                    continue
                 if 'atem' in wie:
                     satz = re.sub(r'\s*…\s+(?=\w)', ATEM, satz)
                 folge += [(s, wer, wie[0] if len(wie) == 1 else tuple(wie)) for s in abschnitte(satz)]
@@ -690,6 +749,7 @@ HERKUNFT = {
     'telefon': 'highpass=f=330,lowpass=f=3300,equalizer=f=1900:t=q:w=1:g=3,acompressor=threshold=-24dB:ratio=4:attack=4:release=90:makeup=2,asoftclip=type=tanh',
     'band': 'highpass=f=150,lowpass=f=5600,equalizer=f=900:t=q:w=1:g=2,acompressor=threshold=-22dB:ratio=3:attack=6:release=120:makeup=2,asoftclip=type=tanh',
     'sender': 'highpass=f=60,equalizer=f=150:t=q:w=1:g=3,equalizer=f=4800:t=q:w=1:g=2,acompressor=threshold=-24dB:ratio=3:attack=5:release=140:makeup=2',
+    'fluestert': 'highpass=f=260,equalizer=f=2400:t=q:w=1:g=1.5,highshelf=f=6500:g=-4',
     'nah': 'highpass=f=60,equalizer=f=170:t=q:w=1:g=2.5,equalizer=f=5200:t=q:w=1:g=1.5',
     'wand': 'highpass=f=130,lowpass=f=1250:p=1,lowpass=f=2100,equalizer=f=430:t=q:w=1.1:g=4,aecho=0.8:0.7:19|31|47:0.24|0.17|0.1',
     # Eine Wache nachts im Haus: Die Rufe werfen die Wände zurück, das Brummen bleibt bei ihr.
@@ -698,6 +758,8 @@ HERKUNFT = {
     'leise': 'highpass=f=60,equalizer=f=170:t=q:w=1:g=3,highshelf=f=2600:g=-5',
     # Ein Lautsprecher über dem Wasser: Die Speicher drüben sagen es noch einmal, und dann der Strom.
     'hafen': 'highpass=f=300,lowpass=f=3500,equalizer=f=1250:t=q:w=0.9:g=4,acompressor=threshold=-26dB:ratio=4:attack=4:release=110:makeup=3,asoftclip=type=tanh,aecho=0.85:0.8:190|410|730:0.26|0.15|0.07',
+    # Durch einen Spalt im Fels: dahinter ein Gang, der alles noch einmal sagt.
+    'fels': 'highpass=f=95,lowpass=f=2900:p=1,equalizer=f=320:t=q:w=1:g=3,equalizer=f=2100:t=q:w=1:g=2,aecho=0.85:0.72:43|97|171|293:0.26|0.2|0.13|0.07',
     # Ein Papagei, der jemanden nachmacht: Man erkennt, wen, und man erkennt, dass er es nicht ist.
     'papagei': 'tremolo=f=34:d=0.4,highpass=f=480,equalizer=f=1900:t=q:w=1:g=7,equalizer=f=3500:t=q:w=1.4:g=6,acompressor=threshold=-24dB:ratio=5:attack=3:release=70:makeup=3,asoftclip=type=tanh',
 }
@@ -707,7 +769,7 @@ def klangbild(x, halbtoene=None):
     """Ein Abschnitt, beschnitten und auf gleiche Lautheit gebracht: der Erzähler
     ohne [halbtoene], eine Figur mit ihrer eigenen Tonlage. Dahinter kann stehen,
     woher sie kommt: `(Halbtöne, 'funk')` aus dem Radio, 'telefon', 'band' (altes
-    Tonband), 'wand' (nebenan, mit einem Glas belauscht), 'sender' (dicht am Mikrofon im Studio), 'ruft' und 'brummt' (eine Wache nachts im Haus), 'hafen' (aus dem Lautsprecher über dem ganzen Kai), 'papagei' (nachgemacht), 'nah' (steht leise direkt
+    Tonband), 'wand' (nebenan, mit einem Glas belauscht), 'sender' (dicht am Mikrofon im Studio), 'ruft' und 'brummt' (eine Wache nachts im Haus), 'hafen' (aus dem Lautsprecher über dem ganzen Kai), 'fels' (durch einen Spalt im Berg), 'papagei' (nachgemacht), 'fluestert' (ohne Stimme, nur mit Luft), 'nah' (steht leise direkt
     neben einem), 'leise' (gefasst, langsam und so leise, dass man sich vorbeugt). 'langsam' lässt sich Zeit, 'alt' spricht langsamer und mit einem leichten Zittern. 'geklebt' ist ein
     Satz aus Stücken: zu langsam, und niemand holt Luft; 'teppich' ist das Stück aus dem kleineren Zimmer."""
     import numpy as np
@@ -719,6 +781,8 @@ def klangbild(x, halbtoene=None):
     x = x[max(0, laut[0] - 480):laut[-1] + 1900].copy()
     x[:240] *= np.linspace(0, 1, 240)
     x[-1200:] *= np.linspace(1, 0, 1200)
+    if 'fluestert' in art:
+        x = fluestern(x)
     gleichlaut(x)
     if halbtoene is None:
         # Trittschall weg, etwas Wärme und Klarheit.
@@ -735,11 +799,50 @@ def klangbild(x, halbtoene=None):
         # Beides vor der Tonlage: Hinter rubberband läuft vibrato aus dem Ruder.
         if 'band' in art:
             kette = 'vibrato=f=0.8:d=0.04,' + kette
-        if 'alt' in art:
+        if 'alt' in art and 'fluestert' not in art:
             kette = 'vibrato=f=5.2:d=0.05,tremolo=f=5.2:d=0.08,' + kette
     roh = ['-f', 'f32le', '-ar', str(RATE), '-ac', '1']
     fertig = gleichlaut(np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', *roh, '-i', '-', '-af', kette, *roh, '-'], input=x.astype('f4').tobytes(), capture_output=True, check=True).stdout, 'f4').copy())
-    return fertig * (0.8 if 'nah' in art else 0.7 if 'leise' in art else 1)
+    return fertig * (0.8 if 'nah' in art else 0.7 if {'leise', 'fluestert'} & {*art} else 1)
+
+
+def fluestern(x):
+    """Dieselben Worte ohne Stimmlippen: WORLD lässt die Tonhöhe weg, nur Luft und Mund bleiben. Unten fehlt dann fast alles, und die Resonanzen rutschen etwas hinauf."""
+    import numpy as np
+    import pyworld
+
+    x = np.ascontiguousarray(x, dtype='f8')
+    f0, t = pyworld.dio(x, RATE)
+    f0 = pyworld.stonemask(x, f0, t, RATE)
+    farbe = pyworld.cheaptrick(x, f0, t, RATE)
+    f = np.linspace(0, RATE / 2, farbe.shape[1])
+    neigung = np.clip((f / 900) ** 1.1, 0.004, 3.2) ** 2
+    for i in np.where(f0 > 50)[0]:
+        farbe[i] = np.interp(f / 1.06, f, farbe[i]) * neigung
+    return pyworld.synthesize(np.zeros_like(f0), farbe, np.ones_like(farbe), RATE)[:len(x)]
+
+
+def bleistift(dauer, samen=0):
+    """Jemand schreibt auf einen Block: Wörter aus Strichen, dazwischen kleine Lücken, am Ende ein Punkt."""
+    import numpy as np
+
+    wurf, n = np.random.default_rng(1900 + samen), int(dauer * RATE)
+    f = np.fft.rfftfreq(n, 1 / RATE)
+    farbe = np.exp(-((f - 3500) / 1500) ** 2) + 0.55 * np.exp(-((f - 1300) / 500) ** 2) + 0.5 * np.exp(-((f - 420) / 160) ** 2)
+    x, huelle, t = np.fft.irfft(np.fft.rfft(wurf.standard_normal(n)) * farbe, n), np.zeros(n), 0.02
+    while t < dauer - 0.35:
+        for _ in range(wurf.integers(3, 9)):
+            a, l = int(t * RATE), int(wurf.uniform(0.045, 0.12) * RATE)
+            b = min(n, a + l)
+            huelle[a:b] = wurf.uniform(0.45, 1) * np.sin(np.pi * np.arange(b - a) / l) ** 0.7
+            t += l / RATE + 0.012
+            if t > dauer - 0.35:
+                break
+        t += wurf.uniform(0.07, 0.17)
+    a, l = int((dauer - 0.2) * RATE), int(0.016 * RATE)
+    huelle[a:a + l] = 2.4 * np.linspace(1, 0, l) ** 2
+    x *= huelle
+    return x * 0.045 / np.sqrt(np.mean(x[huelle > 0.2] ** 2))
 
 
 def gleichlaut(x):
@@ -776,6 +879,10 @@ def aufnahme(arbeit, fertig, folge, ziel, knapp=False, stellen=None):
             x, _ = sf.read(arbeit / 'roh' / f"{s['klang'].replace(':', '_')}.wav")
             ton += [np.zeros(int(0.35 * RATE)), x * s['laut'], np.zeros(int(0.45 * RATE))]
             zuvor, gesungen = None, True
+            continue
+        if isinstance(s, dict) and s['klang'].startswith('stift:'):
+            ton += [np.zeros(int(0.3 * RATE)), bleistift(float(s['klang'].split(':')[1]), len(ton)), np.zeros(int(0.35 * RATE))]
+            zuvor = None
             continue
         if isinstance(s, dict):
             stellen.append([round(1000 * (sum(map(len, ton)) / RATE + 0.12)), s['klang'], s['laut'], s['halt'], s.get('mal', 1)])
@@ -895,9 +1002,27 @@ def packen(repo, arbeit):
     verzeichnis.write_text(json.dumps(alle, ensure_ascii=False, indent=0, sort_keys=True) + '\n')
 
 
+def bandinhalt(datei):
+    """Was in einem Band schon liegt: Prüfsumme → (Eintrag, Aufnahme)."""
+    if not datei.exists():
+        return {}
+    roh = datei.read_bytes()
+    ab = 4 + int.from_bytes(roh[:4], 'little')
+    return {p: (e, roh[ab + e[0]:ab + e[0] + e[1]]) for p, e in json.loads(roh[4:ab]).items()}
+
+
+def gueltig(repo, kennung):
+    """Prüfsummen aller Zeilen, die das Kapitel heute hat, in der Sprache dieses Laufs."""
+    reihe, nr = kennung.rsplit('_', 1)
+    k = json.loads((repo / f'content/ermittlung/{reihe}/{nr}.json').read_text())
+    tafel = json.loads((repo / f'content/sprachen/{KURZ}/ermittlung_{reihe}.json').read_text())['texte'] if KURZ != 'de' else {}
+    return {str(pruefsumme(f'{wer}: {tafel.get(t, t)}')) for lesen in (kapitelzeilen, griffzeilen) for _, wer, t in lesen(k)}
+
+
 def baender(repo, arbeit):
     """Je Kapitel und Sprache eine Datei `<kapitel>/zeilen.band` mit allen Zeilen: vier Byte Länge des Verzeichnisses,
-    das Verzeichnis `{Prüfsumme von "person: text": [Anfang, Länge, ms, Geräusche]}` und dahinter die Aufnahmen."""
+    das Verzeichnis `{Prüfsumme von "person: text": [Anfang, Länge, ms, Geräusche]}` und dahinter die Aufnahmen.
+    Was schon im Band liegt, noch gilt und in [arbeit] nicht vorkommt, bleibt darin."""
     import tempfile
     from concurrent.futures import ThreadPoolExecutor
 
@@ -910,14 +1035,20 @@ def baender(repo, arbeit):
         with tempfile.TemporaryDirectory() as tmp, ThreadPoolExecutor(4) as werkbank:
             dauern = dict(zip(zeilen, werkbank.map(lambda p: aufnahme(arbeit, fertig, teile(platz, *zeilen[p]), Path(tmp) / f'{p}.ogg', knapp=True, stellen=stellen[p]), zeilen)))
             verzeichnis, blob = {}, b''
+            alt, noch = bandinhalt(ordner / 'zeilen.band'), gueltig(repo, platz.split('/')[1])
             for p, d in dauern.items():
                 if d:
                     roh = (Path(tmp) / f'{p}.ogg').read_bytes()
                     verzeichnis[str(p)] = [len(blob), len(roh), round(d * 1000), *([stellen[p]] if stellen[p] else [])]
                     blob += roh
+            neu = len(verzeichnis)
+            for p, (e, roh) in alt.items():
+                if p in noch and p not in verzeichnis:
+                    verzeichnis[p] = [len(blob), *e[1:]]
+                    blob += roh
         kopf = json.dumps(verzeichnis, separators=(',', ':')).encode()
         (ordner / 'zeilen.band').write_bytes(len(kopf).to_bytes(4, 'little') + kopf + blob)
-        print(platz, KURZ, len(verzeichnis), 'von', len(zeilen), 'Zeilen,', round(sum(d or 0 for d in dauern.values()) / 60, 1), 'Minuten,', round(len(blob) / 1e6, 2), 'MB; ohne Aufnahme:', *(repr(zeilen[p][1][:40]) for p, d in dauern.items() if not d))
+        print(platz, KURZ, neu, 'von', len(zeilen), 'Zeilen,', *([len(verzeichnis) - neu, 'behalten,'] if len(verzeichnis) > neu else ()), round(sum(d or 0 for d in dauern.values()) / 60, 1), 'Minuten,', round(len(blob) / 1e6, 2), 'MB; ohne Aufnahme:', *(repr(zeilen[p][1][:40]) for p, d in dauern.items() if not d))
 
 
 # Mittlere Stimmlage der Sprecherinnen und Sprecher in Hertz, gemessen an ihren Aufnahmen.
@@ -948,4 +1079,4 @@ if __name__ == '__main__':
     if rest and rest[-1].startswith('--sprache='):
         KURZ = rest.pop().split('=')[1]
         STIMME, SPRACHE = SPRACHEN[KURZ]
-    {f.__name__: f for f in (texte, kapitel, wachen, post, sprechen, pruefen, atem, packen, baender, hoehen)}[befehl](*[Path(r) if '/' in r and not re.fullmatch(r'\d+/\d+', r) else r for r in rest])
+    {f.__name__: f for f in (texte, kapitel, griffe, wachen, post, sprechen, pruefen, atem, packen, baender, hoehen)}[befehl](*[Path(r) if '/' in r and not re.fullmatch(r'\d+/\d+', r) else r for r in rest])

@@ -9,6 +9,7 @@ import 'package:flutter/services.dart';
 import '../klang/klang.dart';
 import '../stil/stil.dart';
 import 'rahmen.dart';
+import 'vorleser.dart';
 
 /// Ein kurzer Effekt auf der Fläche: Ring nach einem Fehlgriff, Funkeln beim Gelingen.
 class HandgriffEffekt {
@@ -130,7 +131,10 @@ abstract class HandgriffZustand<T extends StatefulWidget> extends State<T> with 
   void melde(String? t) {
     _meldungAus?.cancel();
     setState(() => meldung = t);
-    if (t != null) _meldungAus = Timer(const Duration(seconds: 5), () => mounted ? setState(() => meldung = null) : null);
+    if (t == null) return;
+    // Wird sie vorgelesen, bleibt sie so lange stehen.
+    final ms = math.max(5000, (Vorleser.lies(context, t)?.inMilliseconds ?? 0) + 900);
+    _meldungAus = Timer(Duration(milliseconds: ms), () => mounted ? setState(() => meldung = null) : null);
   }
 
   void _drueckeAn(Offset p, Duration um) {

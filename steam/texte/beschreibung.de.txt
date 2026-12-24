@@ -3,7 +3,7 @@ Der Fall ist gelöst, aber etwas fehlt. In der Detektei steht ein verschlossener
 [img]{STEAM_APP_IMAGE}/extras/tatort.gif[/img]
 
 [h2]Eine große Geschichte[/h2]
-„Die andere Hälfte“ erzählt in rund 80 Kapiteln von einem Fall, den jemand zerrissen hat. Du gehst selbst durch Herrenhäuser, Züge und Fernsehstudios, sprichst mit Leuten, die dir nicht alles sagen, und nimmst mit, was sie übersehen haben. Was du in einem Kapitel findest oder entscheidest, bleibt bei dir und zählt später wieder. Allein oder mit bis zu vier Leuten.
+„Die andere Hälfte“ erzählt in mehr als 90 Kapiteln von einem Fall, den jemand zerrissen hat. Du gehst selbst durch Herrenhäuser, Züge und Fernsehstudios, sprichst mit Leuten, die dir nicht alles sagen, und nimmst mit, was sie übersehen haben. Was du in einem Kapitel findest oder entscheidest, bleibt bei dir und zählt später wieder. Allein oder mit bis zu vier Leuten. Und wenn die andere Hälfte gefunden ist, beginnt ein zweites Buch, mit einem Fall für jeden Monat.
 
 [h2]Finde die Lüge[/h2]
 [img]{STEAM_APP_IMAGE}/extras/gespraech.gif[/img]
@@ -38,6 +38,13 @@ Jede Akte gibt es auch als Abend für die ganze Runde. Ihr spielt die Gäste, ei
 [*][b]Ein Gerät reihum:[/b] Jede Person liest ihre Rolle verdeckt und gibt weiter.
 [*][b]Jeder am eigenen Gerät:[/b] Der PC steht am Fernseher, die anderen scannen den QR-Code und spielen am Handy im Browser mit. Nur eine Person braucht das Spiel. Wer weiter weg wohnt, tritt mit dem Raumcode bei.
 [*][b]Auf Papier:[/b] Jede Akte lässt sich ausdrucken und ganz ohne Bildschirm am Tisch spielen, ab 6 Personen. Für den Schlosskeller gibt es dazu ein Kammerspiel mit Rollenheften für bis zu 20.
+[/list]
+
+[h2]Und zwischendurch[/h2]
+[list]
+[*][b]Das Puppenhaus:[/b] Etwas ist verschwunden, und alle Puppen erzählen von ihrem Abend. Nur eine lügt. 96 Nächte zum Knobeln, oder du planst selbst einen Diebstahl und schickst ihn Freunden.
+[*][b]Nachteinsätze:[/b] leise durch dunkle Häuser, vorbei an Taschenlampen und über knarrende Dielen.
+[*][b]Die freie Altstadt:[/b] spazieren gehen, Leute kennenlernen, Gefallen tun und am Ende gemeinsam feiern.
 [/list]
 
 [h2]Für jeden Abend[/h2]

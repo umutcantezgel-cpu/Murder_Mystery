@@ -221,6 +221,9 @@ const gestaltHoehen = <String, double>{
   'fischkiste': 0.52,
   'schiffsglocke': 1.48,
   'teppichstapel': 0.72,
+  'schiffsdiesel': 0.92,
+  'maschinenpult': 1.02,
+  'schwanenhals': 1.7,
   // Straße und Aussicht
   'schneehaufen': 0.5,
   'fahrrad': 0.8,
@@ -271,6 +274,9 @@ const _regeln = <_Regel>[
   // Hafen
   (muster: 'rettungsring(?!e)', gestalt: 'rettungsring', arten: null),
   (muster: 'steuerrad', gestalt: 'steuerrad', arten: null),
+  (muster: 'schiffsdiesel', gestalt: 'schiffsdiesel', arten: null),
+  (muster: 'schlüssel der maschine', gestalt: 'maschinenpult', arten: {'desk'}),
+  (muster: 'tretschwan', gestalt: 'schwanenhals', arten: {'statue'}),
   (muster: '(^| )poller mit|(schiffs|hafen|eisen)poller', gestalt: 'hafenpoller', arten: null),
   (muster: 'fischkiste|kisten? mit .*(fisch|hering|scholle|makrele)', gestalt: 'fischkiste', arten: {'crate', 'table', 'cabinet', 'barrel'}),
   (muster: 'schiffsglocke', gestalt: 'schiffsglocke', arten: null),

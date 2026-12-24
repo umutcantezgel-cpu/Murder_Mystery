@@ -266,9 +266,9 @@
    "ermittlungsOrt": "an_den_leitungen",
    "look": {
     "haut": "#efc9a6",
-    "haar": "#5b3a22",
+    "haar": "#5e3c23",
     "kopf": "none",
-    "statur": "small",
+    "statur": "child",
     "schnitt": "suit"
    },
    "visualSpecs": {

@@ -12,6 +12,7 @@ import 'rubylied.dart';
 
 part 'szenen_bahnhof.dart';
 part 'szenen_burg.dart';
+part 'szenen_freibad.dart';
 part 'szenen_fruehling.dart';
 part 'szenen_garten.dart';
 part 'szenen_gipfel.dart';
@@ -494,6 +495,38 @@ final Map<String, (Bus Function(KlangZufall z), double)> _katalog = {
   'szene_hofklatscht': (_hofklatscht, -22),
   'szene_dreiundzwanzig': (_dreiundzwanzig, -27),
   'szene_zettelwind': (_zettelwind, -30),
+  'szene_dreikurz': (_dreikurz, -27),
+  'szene_drehkreuz': (_drehkreuz, -29),
+  'szene_oelkanne': (_oelkanne, -29),
+  'szene_heckegeht': (_heckegeht, -30),
+  'szene_zweizehner': (_zweizehner, -28),
+  'szene_schildwendet': (_schildwendet, -28),
+  'szene_rueckkopplung': (_rueckkopplung, -25),
+  'szene_pumpenaus': (_pumpenaus, -26),
+  'szene_trockneraus': (_trockneraus, -26),
+  'szene_fritteuseaus': (_fritteuseaus, -27),
+  'szene_mikroaus': (_mikroaus, -29),
+  'szene_treibt': (_treibt, -28),
+  'szene_absprung': (_absprung, -26),
+  'szene_rundflug': (_rundflug, -26),
+  'szene_fingerbeifall': (_fingerbeifall, -32),
+  'szene_trillerpfeife': (_trillerpfeife, -22),
+  'szene_milospringt': (_milospringt, -22),
+  'szene_tauchtauf': (_tauchtauf, -26),
+  'szene_milotropft': (_milotropft, -32),
+  'szene_draussenspringt': (_draussenspringt, -29),
+  'szene_inswasser': (_inswasser, -26),
+  'szene_falkelandet': (_falkelandet, -31),
+  'szene_fuessestill': (_fuessestill, -28),
+  'szene_leisten': (_leisten, -27),
+  'szene_pfennigdose': (_pfennigdose, -28),
+  'szene_spind': (_spind, -27),
+  'szene_sprungbrett': (_sprungbrett, -28),
+  'szene_wespe': (_wespe, -29),
+  'szene_hosentelefon': (_hosentelefon, -29),
+  'szene_falkenruf': (_falkenruf, -28),
+  'szene_kassenstempel': (_kassenstempel, -27),
+  'szene_ruischreibt': (_ruischreibt, -29),
 };
 
 int _n(double s) => (s * musikRate).round();

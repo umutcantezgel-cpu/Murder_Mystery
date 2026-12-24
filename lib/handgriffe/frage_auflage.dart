@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../l10n/gen/app_localizations.dart';
 import '../stil/stil.dart';
 import 'frage_spiel.dart';
+import 'vorleser.dart';
 
 /// Die Schlussfrage eines Rätsels zum Hören: oben, was man mitgeschrieben hat,
 /// darunter die Antworten. Eine falsche wird gestrichen und sagt, warum.
@@ -35,6 +36,11 @@ class _FrageAuflageState extends State<FrageAuflage> {
     super.dispose();
   }
 
+  void _antworte(int i) {
+    widget.onAntwort(i);
+    if (mounted && widget.frage.gestrichen.contains(i)) Vorleser.lies(context, widget.frage.antworten[i].warum);
+  }
+
   @override
   Widget build(BuildContext context) {
     final schrift = MSchrift.von(context), farben = MFarben.von(context), l = L.of(context), f = widget.frage;
@@ -61,7 +67,7 @@ class _FrageAuflageState extends State<FrageAuflage> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                MKnopf(key: Key('antwort-$i'), text: a.text, art: MKnopfArt.zweit, breit: true, onPressed: f.gestrichen.contains(i) ? null : () => widget.onAntwort(i)),
+                MKnopf(key: Key('antwort-$i'), text: a.text, art: MKnopfArt.zweit, breit: true, onPressed: f.gestrichen.contains(i) ? null : () => _antworte(i)),
                 if (f.gestrichen.contains(i) && a.warum.isNotEmpty)
                   Padding(padding: const EdgeInsets.fromLTRB(MMass.s12, MMass.s4, MMass.s12, 0), child: Text(a.warum, style: schrift.leise.copyWith(color: farben.papier))),
               ],

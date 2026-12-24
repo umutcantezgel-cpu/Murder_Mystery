@@ -17,6 +17,7 @@ import '../ui/widgets/portrait.dart' show LebendesPortrait, PortraitStimmung;
 import 'befragen_spiel.dart';
 import 'handgriff.dart';
 import 'rahmen.dart' show handgriffDruck;
+import 'vorleser.dart';
 
 /// Selbst fragen: Die Person steht groß im Bild. Man trifft den Ton, der sie
 /// öffnet, sieht, bei welchem Satz das Gesicht nicht passt, und hält das
@@ -82,12 +83,25 @@ class BefragenState extends State<Befragen> with SingleTickerProviderStateMixin 
   DateTime? _tasteUnten;
   int _koeder = -1;
 
+  bool _los = false;
+
   @override
   void initState() {
     super.initState();
-    _beginne();
     WidgetsBinding.instance.addPostFrameCallback((_) => mounted && !_fokus.hasFocus ? _fokus.requestFocus() : null);
   }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // Die Stimme der Person hängt am Baum, vorher kann niemand anfangen zu reden.
+    if (_los) return;
+    _los = true;
+    _beginne();
+  }
+
+  /// Die Person sagt [text], oder es wird erzählt, was sie tut.
+  void _laut(String text) => Vorleser.lies(context, text, wer: spiel.person);
 
   @override
   void dispose() {
@@ -109,19 +123,22 @@ class BefragenState extends State<Befragen> with SingleTickerProviderStateMixin 
     _ausgeschlossen.clear();
     _halten.value = 0;
     switch (spiel.jetzt) {
-      case Tontreffen(:final miene) || Schweigen(:final miene):
+      case Tontreffen(:final miene, :final text) || Schweigen(:final miene, :final text):
         _miene = miene;
         _spricht = true;
+        _laut(text);
       case Gesichtlesen():
         _spiele(0);
       case null:
         _miene = PortraitStimmung.freundlich;
         _spricht = true;
+        _laut(spiel.schluss);
     }
   }
 
   void _weiter() {
     if (spiel.fertig) return widget.onFertig(spiel.ergebnis);
+    Vorleser.still(context);
     setState(() {
       spiel.weiter();
       _beginne();
@@ -140,9 +157,10 @@ class BefragenState extends State<Befragen> with SingleTickerProviderStateMixin 
       _spricht = true;
       if (w.gut == 0) _zucken++;
     });
+    _laut(w.antwort);
   }
 
-  /// Ein Satz nach dem anderen, jeder so lange, wie man zum Lesen braucht.
+  /// Ein Satz nach dem anderen, jeder so lange, wie man zum Lesen oder Zuhören braucht.
   void _spiele(int i) {
     final s = (spiel.jetzt! as Gesichtlesen).saetze;
     if (i >= s.length) {
@@ -157,7 +175,8 @@ class BefragenState extends State<Befragen> with SingleTickerProviderStateMixin 
     _satz = i;
     _miene = s[i].miene;
     _spricht = true;
-    final dauer = (1100 + s[i].text.length * 48).clamp(2000, 5200);
+    final gesprochen = Vorleser.lies(context, s[i].text, wer: spiel.person);
+    final dauer = gesprochen == null ? (1100 + s[i].text.length * 48).clamp(2000, 5200) : gesprochen.inMilliseconds + 500;
     if (s[i].falsch) {
       _rutsch = Timer(Duration(milliseconds: (dauer * 0.42).round()), () {
         setState(() {
@@ -187,7 +206,7 @@ class BefragenState extends State<Befragen> with SingleTickerProviderStateMixin 
         _spricht = true;
         _zucken++;
       });
-      return;
+      return _laut(g.antwort);
     }
     Klang.instanz.spiele('pech', laut: 0.4);
     setState(() {
@@ -203,7 +222,10 @@ class BefragenState extends State<Befragen> with SingleTickerProviderStateMixin 
   void _druecke({bool von = false}) {
     if (_haelt || _antwort != null || spiel.jetzt is! Schweigen) return;
     final s = spiel.jetzt! as Schweigen;
-    _halten.duration = Duration(milliseconds: (s.sekunden * 1000).round());
+    // Was sie dazwischenwirft, soll sie zu Ende sagen können.
+    final laengster = [for (final k in s.koeder) Vorleser.dauer(context, k, wer: spiel.person)?.inMilliseconds ?? 0].fold(0, math.max);
+    _halten.duration = Duration(milliseconds: math.max((s.sekunden * 1000).round(), laengster == 0 ? 0 : (laengster + 350) * (s.koeder.length + 1)));
+    Vorleser.still(context);
     setState(() {
       _haelt = true;
       _von = von;
@@ -219,7 +241,7 @@ class BefragenState extends State<Befragen> with SingleTickerProviderStateMixin 
     final s = spiel.jetzt! as Schweigen;
     _halten.stop();
     // Ein kurzer Tipp ist noch kein gebrochenes Schweigen.
-    final kurz = _halten.value * s.sekunden < 0.35;
+    final kurz = _halten.value * _halten.duration!.inMilliseconds < 350;
     _halten.value = 0;
     setState(() {
       _haelt = _von = false;
@@ -228,7 +250,9 @@ class BefragenState extends State<Befragen> with SingleTickerProviderStateMixin 
       _bemerkung = kurz ? L.of(context).befragen_halten : s.bruch;
       if (!kurz) spiel.daneben();
     });
-    if (!kurz) Klang.instanz.spiele('pech', laut: 0.4);
+    if (kurz) return Vorleser.still(context);
+    Klang.instanz.spiele('pech', laut: 0.4);
+    _laut(s.bruch);
   }
 
   void _beimHalten() {
@@ -242,6 +266,7 @@ class BefragenState extends State<Befragen> with SingleTickerProviderStateMixin 
       _spricht = true;
       _miene = i.isEven ? PortraitStimmung.misstrauisch : PortraitStimmung.traurig;
     });
+    if (i >= 0) _laut(s.koeder[i]);
   }
 
   void _ausgehalten() {
@@ -255,6 +280,7 @@ class BefragenState extends State<Befragen> with SingleTickerProviderStateMixin 
       _miene = PortraitStimmung.traurig;
       _spricht = true;
     });
+    _laut(s.dann);
   }
 
   // --- Tasten --------------------------------------------------------------------
