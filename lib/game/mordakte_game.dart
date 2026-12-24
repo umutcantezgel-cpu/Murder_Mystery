@@ -3154,7 +3154,10 @@ class MordakteGame extends Game with KeyboardEvents {
   }
 
   /// Auch in der Übersicht mindestens 9 Pixel Halbmesser, nah nie riesig.
-  double get _ansteckerMass => ((_zoom * 10).clamp(9.0, 14.0)) / (_zoom * 10);
+  double get _ansteckerMass => ((_zoom * 10).clamp(9.0 * _schriftMass, 14.0 * _schriftMass)) / (_zoom * 10);
+
+  /// Schilder und Zeichen wachsen auf großen Bildschirmen mit.
+  double get _schriftMass => (math.min(size.x, size.y) / 520).clamp(1.0, 1.6);
 
   /// Mitte eines Ansteckers auf dem Bildschirm.
   Offset _ansteckerMitte(Offset spitze) => _toView(spitze).translate(0, -16 * _ansteckerMass * _zoom);
@@ -4484,7 +4487,7 @@ class MordakteGame extends Game with KeyboardEvents {
   }
 
   void _renderOverlays(Canvas c, StaticScene scene, WorldSnapshot? w, MarkerPainter m) {
-    final headPx = 54.0 * _zoom, gross = m.schrift = (math.min(size.x, size.y) / 520).clamp(1.0, 1.6);
+    final headPx = 54.0 * _zoom, gross = m.schrift = _schriftMass;
     // Namensschilder und Kanal-Ringe; merkt sich die Oberkante für Sprechblasen.
     final stackTop = <String, Offset>{};
     final placed = <Rect>[];
