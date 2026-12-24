@@ -1,0 +1,1685 @@
+{
+ "settingId": "brueckenstrasse",
+ "massstab": "1 Kachel = 1 Meter; x nach Osten, y nach Süden.",
+ "raster": {
+  "breite": 40,
+  "hoehe": 27
+ },
+ "rooms": [
+  {
+   "id": "fahrradwerkstatt",
+   "name": "Fahrradwerkstatt",
+   "anzeigename": "Fahrradwerkstatt",
+   "widthMeters": 9,
+   "rechteck": {
+    "x": 1,
+    "y": 1,
+    "b": 9,
+    "l": 6
+   },
+   "boden": "concrete",
+   "features": [
+    "Werkbank",
+    "Räder unter der Decke",
+    "Kiste mit Klingeln"
+   ],
+   "beschreibung": "Elf Räder hängen von der Decke wie Fledermäuse. In einer Kiste liegen vierzig Klingeln, und jede hat einen anderen Ton."
+  },
+  {
+   "id": "waschsalon",
+   "name": "Waschsalon",
+   "anzeigename": "Waschsalon",
+   "widthMeters": 9,
+   "rechteck": {
+    "x": 11,
+    "y": 1,
+    "b": 9,
+    "l": 6
+   },
+   "boden": "tiles",
+   "features": [
+    "Waschmaschinen",
+    "Trockner",
+    "Leine mit einzelnen Socken"
+   ],
+   "beschreibung": "Vier Maschinen, zwei Trockner und eine Leine, an der nur einzelne Socken hängen. Hier wartet man, bis etwas fertig ist."
+  },
+  {
+   "id": "flur_fuenf",
+   "name": "Flur von Nummer fünf",
+   "anzeigename": "Flur von Nummer fünf",
+   "widthMeters": 5,
+   "rechteck": {
+    "x": 21,
+    "y": 1,
+    "b": 5,
+    "l": 6
+   },
+   "boden": "parquet",
+   "features": [
+    "Tür mit Milchglas",
+    "Garderobe",
+    "Standuhr"
+   ],
+   "beschreibung": "Hinter dem Milchglas war früher eine Detektei. Das Schild ist geblieben: „Bitte klopfen. Bitte laut.“"
+  },
+  {
+   "id": "stube_fuenf",
+   "name": "Stube von Frau Zumbusch",
+   "anzeigename": "Stube von Frau Zumbusch",
+   "widthMeters": 7,
+   "rechteck": {
+    "x": 27,
+    "y": 1,
+    "b": 7,
+    "l": 6
+   },
+   "boden": "carpet",
+   "features": [
+    "Sekretär",
+    "zwei Sessel",
+    "Fenster zur Straße"
+   ],
+   "beschreibung": "Ein Sekretär, ein Ofen und zwei Sessel. In dem einen ist eine Mulde. Der andere sieht aus wie neu."
+  },
+  {
+   "id": "treppe_neun",
+   "name": "Treppenhaus Nummer neun",
+   "anzeigename": "Treppenhaus Nummer neun",
+   "widthMeters": 4,
+   "rechteck": {
+    "x": 35,
+    "y": 1,
+    "b": 4,
+    "l": 6
+   },
+   "boden": "checker",
+   "features": [
+    "Briefkästen",
+    "alter Türrahmen",
+    "Treppe nach oben"
+   ],
+   "beschreibung": "Schachbrettfliesen, sechs Briefkästen und ein Türrahmen, den seit fünfundzwanzig Jahren niemand gestrichen hat."
+  },
+  {
+   "id": "bruecken_strasse",
+   "name": "Brückenstraße",
+   "anzeigename": "Brückenstraße",
+   "widthMeters": 38,
+   "rechteck": {
+    "x": 1,
+    "y": 8,
+    "b": 38,
+    "l": 5
+   },
+   "boden": "stone",
+   "features": [
+    "Schneehaufen",
+    "Dachrinnen",
+    "elf Klingeln"
+   ],
+   "beschreibung": "Der Winter ist noch da, aber er geht. Aus jeder Dachrinne tropft es, und in der Mitte läuft ein kleiner Bach."
+  },
+  {
+   "id": "poststelle",
+   "name": "Poststelle",
+   "anzeigename": "Poststelle",
+   "widthMeters": 10,
+   "rechteck": {
+    "x": 1,
+    "y": 14,
+    "b": 10,
+    "l": 6
+   },
+   "boden": "linoleum",
+   "features": [
+    "Schalter",
+    "Schrank mit den Schlüsseln",
+    "Dienstplan"
+   ],
+   "beschreibung": "Früher ein Gefängnistor, heute die Post. Die Klappe in der Tür gibt es noch. Man reicht jetzt Pakete hindurch."
+  },
+  {
+   "id": "sortierraum",
+   "name": "Sortierraum",
+   "anzeigename": "Sortierraum",
+   "widthMeters": 8,
+   "rechteck": {
+    "x": 12,
+    "y": 14,
+    "b": 8,
+    "l": 6
+   },
+   "boden": "linoleum",
+   "features": [
+    "Sortiertische",
+    "Säcke mit Post",
+    "Plan der Straßen"
+   ],
+   "beschreibung": "Zwei lange Tische und für jede Straße ein Fach. Das Fach der Brückenstraße ist als einziges ausgewischt."
+  },
+  {
+   "id": "zelle_vier",
+   "name": "Zelle vier",
+   "anzeigename": "Zelle vier",
+   "widthMeters": 5,
+   "rechteck": {
+    "x": 21,
+    "y": 14,
+    "b": 5,
+    "l": 6
+   },
+   "boden": "stone",
+   "features": [
+    "Regal mit Unzustellbarem",
+    "Pritsche",
+    "kleines Fenster"
+   ],
+   "beschreibung": "Hier liegt, was niemand annehmen konnte. „Unzustellbar“, steht über dem Regal. An der Wand hat früher jemand Tage gezählt."
+  },
+  {
+   "id": "konditorei_mandel",
+   "name": "Konditorei Mandel",
+   "anzeigename": "Konditorei Mandel",
+   "widthMeters": 12,
+   "rechteck": {
+    "x": 27,
+    "y": 14,
+    "b": 12,
+    "l": 6
+   },
+   "boden": "checker",
+   "features": [
+    "Theke mit Kuchen",
+    "runde Tische",
+    "altes Fernsehgerät"
+   ],
+   "beschreibung": "Neun Sorten Kuchen und ein Fernsehgerät, das nicht mehr angeht. Niemand bringt es übers Herz, es wegzuräumen."
+  },
+  {
+   "id": "hof_mandel",
+   "name": "Hinterhof",
+   "anzeigename": "Hinterhof",
+   "widthMeters": 18,
+   "rechteck": {
+    "x": 21,
+    "y": 21,
+    "b": 18,
+    "l": 5
+   },
+   "boden": "gravel",
+   "features": [
+    "Kastanie",
+    "Regentonne",
+    "Bank"
+   ],
+   "beschreibung": "Eine kahle Kastanie, eine Regentonne und eine Bank, auf der man bei den ersten Sonnenstrahlen Kuchen isst."
+  }
+ ],
+ "tueren": [
+  {
+   "id": "werkstatt_tuer",
+   "name": "Werkstatttür",
+   "von": "bruecken_strasse",
+   "nach": "fahrradwerkstatt",
+   "kacheln": [
+    [
+     5,
+     7
+    ]
+   ],
+   "art": "breite Holztür mit einer Fahrradklingel",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "salon_tuer",
+   "name": "Tür zum Waschsalon",
+   "von": "bruecken_strasse",
+   "nach": "waschsalon",
+   "kacheln": [
+    [
+     15,
+     7
+    ]
+   ],
+   "art": "beschlagene Glastür",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "durchgang_oben",
+   "name": "Durchgang ohne Tür",
+   "von": "fahrradwerkstatt",
+   "nach": "waschsalon",
+   "kacheln": [
+    [
+     10,
+     4
+    ]
+   ],
+   "art": "offener Durchgang",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "milchglas_tuer",
+   "name": "Tür mit Milchglas",
+   "von": "bruecken_strasse",
+   "nach": "flur_fuenf",
+   "kacheln": [
+    [
+     23,
+     7
+    ]
+   ],
+   "art": "Tür mit Milchglas",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "stuben_tuer",
+   "name": "Stubentür",
+   "von": "flur_fuenf",
+   "nach": "stube_fuenf",
+   "kacheln": [
+    [
+     26,
+     3
+    ]
+   ],
+   "art": "Tür mit Messingklinke",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "haustuer_neun",
+   "name": "Haustür Nummer neun",
+   "von": "bruecken_strasse",
+   "nach": "treppe_neun",
+   "kacheln": [
+    [
+     36,
+     7
+    ]
+   ],
+   "art": "alte Haustür",
+   "zustand": "offen",
+   "quietscht": true
+  },
+  {
+   "id": "post_tuer",
+   "name": "Kleine Tür im alten Gefängnistor",
+   "von": "bruecken_strasse",
+   "nach": "poststelle",
+   "kacheln": [
+    [
+     5,
+     13
+    ]
+   ],
+   "art": "schwere Tür mit Klappe",
+   "zustand": "offen",
+   "quietscht": true
+  },
+  {
+   "id": "sortier_tuer",
+   "name": "Tür zum Sortierraum",
+   "von": "poststelle",
+   "nach": "sortierraum",
+   "kacheln": [
+    [
+     11,
+     16
+    ]
+   ],
+   "art": "Schwingtür",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "zellen_tuer",
+   "name": "Tür von Zelle vier",
+   "von": "sortierraum",
+   "nach": "zelle_vier",
+   "kacheln": [
+    [
+     20,
+     16
+    ]
+   ],
+   "art": "Eisentür",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "zelle_hof",
+   "name": "Hoftür der Post",
+   "von": "zelle_vier",
+   "nach": "hof_mandel",
+   "kacheln": [
+    [
+     23,
+     20
+    ]
+   ],
+   "art": "schmale Eisentür",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "konditorei_tuer",
+   "name": "Tür zur Konditorei",
+   "von": "bruecken_strasse",
+   "nach": "konditorei_mandel",
+   "kacheln": [
+    [
+     32,
+     13
+    ]
+   ],
+   "art": "Glastür mit Glöckchen",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "kuchen_hof",
+   "name": "Hintertür der Konditorei",
+   "von": "konditorei_mandel",
+   "nach": "hof_mandel",
+   "kacheln": [
+    [
+     34,
+     20
+    ]
+   ],
+   "art": "Holztür",
+   "zustand": "offen",
+   "quietscht": false
+  }
+ ],
+ "einrichtung": [
+  {
+   "id": "radbank_1",
+   "name": "Werkbank mit Schraubstock",
+   "typ": "table",
+   "x": 2,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "radbank_2",
+   "name": "Werkbank mit Ölkännchen",
+   "typ": "table",
+   "x": 3,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "radschrank",
+   "name": "Schrank mit Werkzeug",
+   "typ": "cabinet",
+   "x": 5,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "reifenregal",
+   "name": "Regal mit Schläuchen",
+   "typ": "bookshelf",
+   "x": 1,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "klingelkiste",
+   "name": "Kiste mit vierzig Klingeln",
+   "typ": "crate",
+   "x": 7,
+   "y": 2,
+   "blockiert": true
+  },
+  {
+   "id": "rad_im_staender",
+   "name": "Fahrrad auf dem Montageständer",
+   "typ": "crate",
+   "x": 4,
+   "y": 4,
+   "blockiert": true
+  },
+  {
+   "id": "rad_wartend",
+   "name": "Fahrrad, frisch geputzt",
+   "typ": "crate",
+   "x": 1,
+   "y": 6,
+   "blockiert": true
+  },
+  {
+   "id": "radhocker",
+   "name": "Hocker",
+   "typ": "seat",
+   "x": 6,
+   "y": 4,
+   "blockiert": true
+  },
+  {
+   "id": "radofen",
+   "name": "Kleiner Eisenofen",
+   "typ": "fireplace",
+   "x": 9,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "radlampe",
+   "name": "Werkstattlampe",
+   "typ": "lamp",
+   "x": 9,
+   "y": 6,
+   "blockiert": true
+  },
+  {
+   "id": "wasch_1",
+   "name": "Waschmaschine eins",
+   "typ": "cabinet",
+   "x": 11,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "wasch_2",
+   "name": "Waschmaschine zwei",
+   "typ": "cabinet",
+   "x": 12,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "wasch_3",
+   "name": "Waschmaschine drei",
+   "typ": "cabinet",
+   "x": 13,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "wasch_4",
+   "name": "Waschmaschine vier",
+   "typ": "cabinet",
+   "x": 14,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "trockner_1",
+   "name": "Trockner eins",
+   "typ": "cabinet",
+   "x": 16,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "trockner_2",
+   "name": "Trockner zwei",
+   "typ": "cabinet",
+   "x": 17,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "falttisch",
+   "name": "Langer Tisch zum Falten",
+   "typ": "table",
+   "x": 14,
+   "y": 4,
+   "blockiert": true
+  },
+  {
+   "id": "falttisch_2",
+   "name": "Langer Tisch zum Falten",
+   "typ": "table",
+   "x": 15,
+   "y": 4,
+   "blockiert": true
+  },
+  {
+   "id": "salonbank",
+   "name": "Bank für Wartende",
+   "typ": "sofa",
+   "x": 11,
+   "y": 6,
+   "blockiert": true
+  },
+  {
+   "id": "sockenkorb",
+   "name": "Wäschekorb mit einzelnen Socken",
+   "typ": "crate",
+   "x": 12,
+   "y": 6,
+   "blockiert": true
+  },
+  {
+   "id": "buegelbrett",
+   "name": "Bügelbrett",
+   "typ": "table",
+   "x": 17,
+   "y": 5,
+   "blockiert": true
+  },
+  {
+   "id": "salonstuhl",
+   "name": "Stuhl an der Wand",
+   "typ": "chair",
+   "x": 19,
+   "y": 4,
+   "blockiert": true
+  },
+  {
+   "id": "salonlampe",
+   "name": "Salonlampe",
+   "typ": "lamp",
+   "x": 19,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "flurgarderobe",
+   "name": "Garderobe",
+   "typ": "jackenstaender",
+   "x": 21,
+   "y": 1,
+   "blockiert": true,
+   "darstellung": "wardrobe"
+  },
+  {
+   "id": "fluruhr",
+   "name": "Standuhr",
+   "typ": "clock",
+   "x": 25,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "flurbank",
+   "name": "Wartebank",
+   "typ": "sofa",
+   "x": 21,
+   "y": 5,
+   "blockiert": true
+  },
+  {
+   "id": "flurpalme",
+   "name": "Palme, sehr gepflegt",
+   "typ": "plant",
+   "x": 25,
+   "y": 6,
+   "blockiert": true
+  },
+  {
+   "id": "flurteppich",
+   "name": "Läufer",
+   "typ": "rug",
+   "x": 23,
+   "y": 4,
+   "blockiert": false
+  },
+  {
+   "id": "sekretaer_z",
+   "name": "Sekretär mit vielen Schubladen",
+   "typ": "desk",
+   "x": 28,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "stubenofen",
+   "name": "Kachelofen",
+   "typ": "stove",
+   "x": 33,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "sessel_alt",
+   "name": "Sessel mit einer Mulde",
+   "typ": "armchair",
+   "x": 29,
+   "y": 4,
+   "blockiert": true
+  },
+  {
+   "id": "sessel_neu",
+   "name": "Sessel wie neu",
+   "typ": "armchair",
+   "x": 31,
+   "y": 4,
+   "blockiert": true
+  },
+  {
+   "id": "stubentisch",
+   "name": "Tisch mit zwei Tassen",
+   "typ": "table",
+   "x": 30,
+   "y": 4,
+   "blockiert": true
+  },
+  {
+   "id": "stubenregal",
+   "name": "Regal mit Adressbüchern",
+   "typ": "bookshelf",
+   "x": 30,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "stubenlampe",
+   "name": "Stehlampe",
+   "typ": "lamp",
+   "x": 27,
+   "y": 6,
+   "blockiert": true
+  },
+  {
+   "id": "stubenteppich",
+   "name": "Teppich",
+   "typ": "rug",
+   "x": 30,
+   "y": 5,
+   "blockiert": false
+  },
+  {
+   "id": "briefkaesten_neun",
+   "name": "Briefkästen von Nummer neun",
+   "typ": "cabinet",
+   "x": 35,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "treppenlampe",
+   "name": "Treppenlampe",
+   "typ": "lamp",
+   "x": 38,
+   "y": 6,
+   "blockiert": true
+  },
+  {
+   "id": "tuerrahmen",
+   "name": "Alter Türrahmen",
+   "typ": "bookshelf",
+   "x": 38,
+   "y": 2,
+   "blockiert": true
+  },
+  {
+   "id": "kinderwagen",
+   "name": "Korb mit Stiefeln",
+   "typ": "crate",
+   "x": 38,
+   "y": 4,
+   "blockiert": true
+  },
+  {
+   "id": "haufen_werkstatt",
+   "name": "Schneehaufen vor der Werkstatt",
+   "typ": "crate",
+   "x": 2,
+   "y": 8,
+   "blockiert": true
+  },
+  {
+   "id": "altes_rad",
+   "name": "Fahrrad mit Korb, eingeschneit",
+   "typ": "crate",
+   "x": 8,
+   "y": 8,
+   "blockiert": true
+  },
+  {
+   "id": "strassenlaterne_1",
+   "name": "Straßenlaterne",
+   "typ": "party_laterne",
+   "x": 12,
+   "y": 8,
+   "blockiert": true
+  },
+  {
+   "id": "haufen_salon",
+   "name": "Schneehaufen vor dem Waschsalon",
+   "typ": "crate",
+   "x": 18,
+   "y": 8,
+   "blockiert": true
+  },
+  {
+   "id": "bank_fuenf",
+   "name": "Bank vor Nummer fünf",
+   "typ": "party_bank",
+   "x": 21,
+   "y": 8,
+   "blockiert": true
+  },
+  {
+   "id": "blumenkuebel",
+   "name": "Buchsbaum im Kübel",
+   "typ": "plant",
+   "x": 26,
+   "y": 8,
+   "blockiert": true
+  },
+  {
+   "id": "haufen_sieben",
+   "name": "Schneehaufen vor Nummer sieben",
+   "typ": "crate",
+   "x": 30,
+   "y": 8,
+   "blockiert": true
+  },
+  {
+   "id": "strassenlaterne_2",
+   "name": "Straßenlaterne",
+   "typ": "party_laterne",
+   "x": 34,
+   "y": 8,
+   "blockiert": true
+  },
+  {
+   "id": "tonnen_neun",
+   "name": "Mülltonne",
+   "typ": "barrel",
+   "x": 38,
+   "y": 8,
+   "blockiert": true
+  },
+  {
+   "id": "postbriefkasten",
+   "name": "Gelber Briefkasten",
+   "typ": "cabinet",
+   "x": 7,
+   "y": 12,
+   "blockiert": true
+  },
+  {
+   "id": "postwagen",
+   "name": "Lieferwagen der Post",
+   "typ": "car",
+   "x": 10,
+   "y": 12,
+   "blockiert": true
+  },
+  {
+   "id": "zeitungsstapel",
+   "name": "Stapel Zeitungen",
+   "typ": "crate",
+   "x": 14,
+   "y": 12,
+   "blockiert": true
+  },
+  {
+   "id": "klub_schaukasten",
+   "name": "Schaukasten vom Schachklub",
+   "typ": "cabinet",
+   "x": 18,
+   "y": 12,
+   "blockiert": true
+  },
+  {
+   "id": "strassenlaterne_3",
+   "name": "Straßenlaterne",
+   "typ": "party_laterne",
+   "x": 21,
+   "y": 12,
+   "blockiert": true
+  },
+  {
+   "id": "streukiste",
+   "name": "Kieskiste",
+   "typ": "crate",
+   "x": 24,
+   "y": 12,
+   "blockiert": true
+  },
+  {
+   "id": "blumenkasten_kinder",
+   "name": "Kasten mit Blumentöpfen",
+   "typ": "cabinet",
+   "x": 29,
+   "y": 12,
+   "blockiert": true
+  },
+  {
+   "id": "haufen_konditorei",
+   "name": "Schneehaufen vor der Konditorei",
+   "typ": "crate",
+   "x": 35,
+   "y": 12,
+   "blockiert": true
+  },
+  {
+   "id": "tau_pfuetze_1",
+   "name": "Pfütze",
+   "typ": "puddle",
+   "x": 13,
+   "y": 10,
+   "blockiert": false
+  },
+  {
+   "id": "tau_pfuetze_2",
+   "name": "Pfütze",
+   "typ": "puddle",
+   "x": 25,
+   "y": 10,
+   "blockiert": false
+  },
+  {
+   "id": "tau_pfuetze_3",
+   "name": "Pfütze",
+   "typ": "puddle",
+   "x": 33,
+   "y": 10,
+   "blockiert": false
+  },
+  {
+   "id": "postschalter_1",
+   "name": "Schalter mit Stempeln",
+   "typ": "counter",
+   "x": 4,
+   "y": 16,
+   "blockiert": true
+  },
+  {
+   "id": "postschalter_2",
+   "name": "Schalter mit Formularen",
+   "typ": "counter",
+   "x": 5,
+   "y": 16,
+   "blockiert": true
+  },
+  {
+   "id": "postschluessel",
+   "name": "Schrank mit den Schlüsseln",
+   "typ": "cabinet",
+   "x": 1,
+   "y": 14,
+   "blockiert": true
+  },
+  {
+   "id": "dienstplan",
+   "name": "Pinnwand mit dem Dienstplan",
+   "typ": "cabinet",
+   "x": 9,
+   "y": 14,
+   "blockiert": true
+  },
+  {
+   "id": "postwaage",
+   "name": "Große Waage",
+   "typ": "table",
+   "x": 7,
+   "y": 14,
+   "blockiert": true
+  },
+  {
+   "id": "postbank",
+   "name": "Wartebank",
+   "typ": "sofa",
+   "x": 1,
+   "y": 18,
+   "blockiert": true
+  },
+  {
+   "id": "postfach",
+   "name": "Schließfächer",
+   "typ": "cabinet",
+   "x": 10,
+   "y": 19,
+   "blockiert": true
+  },
+  {
+   "id": "postlampe",
+   "name": "Postlampe",
+   "typ": "lamp",
+   "x": 1,
+   "y": 19,
+   "blockiert": true
+  },
+  {
+   "id": "sortier_1",
+   "name": "Sortiertisch",
+   "typ": "desk",
+   "x": 14,
+   "y": 16,
+   "blockiert": true
+  },
+  {
+   "id": "sortier_2",
+   "name": "Sortiertisch",
+   "typ": "desk",
+   "x": 15,
+   "y": 16,
+   "blockiert": true
+  },
+  {
+   "id": "sortier_3",
+   "name": "Sortiertisch",
+   "typ": "desk",
+   "x": 16,
+   "y": 16,
+   "blockiert": true
+  },
+  {
+   "id": "strassenfaecher",
+   "name": "Regal mit Fächern für jede Straße",
+   "typ": "bookshelf",
+   "x": 13,
+   "y": 14,
+   "blockiert": true
+  },
+  {
+   "id": "strassenfaecher_2",
+   "name": "Regal mit Fächern für jede Straße",
+   "typ": "bookshelf",
+   "x": 14,
+   "y": 14,
+   "blockiert": true
+  },
+  {
+   "id": "post_saecke",
+   "name": "Säcke mit Briefen",
+   "typ": "crate",
+   "x": 19,
+   "y": 14,
+   "blockiert": true
+  },
+  {
+   "id": "post_saecke_2",
+   "name": "Säcke mit Päckchen",
+   "typ": "crate",
+   "x": 18,
+   "y": 14,
+   "blockiert": true
+  },
+  {
+   "id": "jackenhaken",
+   "name": "Schrank mit Uniformen",
+   "typ": "wardrobe",
+   "x": 12,
+   "y": 19,
+   "blockiert": true
+  },
+  {
+   "id": "sortierlampe",
+   "name": "Sortierlampe",
+   "typ": "lamp",
+   "x": 19,
+   "y": 19,
+   "blockiert": true
+  },
+  {
+   "id": "unzustellbar",
+   "name": "Regal mit Unzustellbarem",
+   "typ": "bookshelf",
+   "x": 22,
+   "y": 14,
+   "blockiert": true
+  },
+  {
+   "id": "unzustellbar_2",
+   "name": "Regal mit Unzustellbarem",
+   "typ": "bookshelf",
+   "x": 23,
+   "y": 14,
+   "blockiert": true
+  },
+  {
+   "id": "zellenpritsche",
+   "name": "Pritsche",
+   "typ": "bed",
+   "x": 25,
+   "y": 14,
+   "blockiert": true
+  },
+  {
+   "id": "zellentisch",
+   "name": "Kleiner Tisch",
+   "typ": "table",
+   "x": 21,
+   "y": 18,
+   "blockiert": true
+  },
+  {
+   "id": "zellenlampe",
+   "name": "Zellenlampe",
+   "typ": "lamp",
+   "x": 25,
+   "y": 19,
+   "blockiert": true
+  },
+  {
+   "id": "kuchentheke_1",
+   "name": "Theke mit Kuchen",
+   "typ": "counter",
+   "x": 29,
+   "y": 16,
+   "blockiert": true
+  },
+  {
+   "id": "kuchentheke_2",
+   "name": "Theke mit Bienenstich",
+   "typ": "counter",
+   "x": 30,
+   "y": 16,
+   "blockiert": true
+  },
+  {
+   "id": "kuchentheke_3",
+   "name": "Theke mit der Kasse",
+   "typ": "counter",
+   "x": 31,
+   "y": 16,
+   "blockiert": true
+  },
+  {
+   "id": "kuchenofen",
+   "name": "Backofen",
+   "typ": "stove",
+   "x": 28,
+   "y": 14,
+   "blockiert": true
+  },
+  {
+   "id": "kuchenregal",
+   "name": "Regal mit Torten",
+   "typ": "bookshelf",
+   "x": 29,
+   "y": 14,
+   "blockiert": true
+  },
+  {
+   "id": "kuchentassen",
+   "name": "Bord mit dreißig Tassen",
+   "typ": "cabinet",
+   "x": 31,
+   "y": 14,
+   "blockiert": true
+  },
+  {
+   "id": "altes_fernsehen",
+   "name": "Altes Fernsehgerät",
+   "typ": "tv",
+   "x": 38,
+   "y": 14,
+   "blockiert": true
+  },
+  {
+   "id": "kuchentisch_1",
+   "name": "Runder Tisch",
+   "typ": "table",
+   "x": 36,
+   "y": 16,
+   "blockiert": true
+  },
+  {
+   "id": "kuchenstuhl_1",
+   "name": "Stuhl",
+   "typ": "chair",
+   "x": 37,
+   "y": 16,
+   "blockiert": true
+  },
+  {
+   "id": "kuchenstuhl_2",
+   "name": "Stuhl",
+   "typ": "chair",
+   "x": 35,
+   "y": 16,
+   "blockiert": true
+  },
+  {
+   "id": "kuchentisch_2",
+   "name": "Tisch am Fenster",
+   "typ": "table",
+   "x": 29,
+   "y": 19,
+   "blockiert": true
+  },
+  {
+   "id": "kuchenstuhl_3",
+   "name": "Stuhl",
+   "typ": "chair",
+   "x": 30,
+   "y": 19,
+   "blockiert": true
+  },
+  {
+   "id": "kuchenstuhl_4",
+   "name": "Stuhl",
+   "typ": "chair",
+   "x": 28,
+   "y": 19,
+   "blockiert": true
+  },
+  {
+   "id": "kuchentisch_3",
+   "name": "Tisch in der Ecke",
+   "typ": "table",
+   "x": 38,
+   "y": 19,
+   "blockiert": true
+  },
+  {
+   "id": "kuchenstuhl_5",
+   "name": "Stuhl",
+   "typ": "chair",
+   "x": 37,
+   "y": 19,
+   "blockiert": true
+  },
+  {
+   "id": "kuchenlampe",
+   "name": "Lampe über der Theke",
+   "typ": "lamp",
+   "x": 34,
+   "y": 14,
+   "blockiert": true
+  },
+  {
+   "id": "kuchenpalme",
+   "name": "Palme",
+   "typ": "plant",
+   "x": 27,
+   "y": 17,
+   "blockiert": true
+  },
+  {
+   "id": "hoftonne",
+   "name": "Regentonne",
+   "typ": "barrel",
+   "x": 25,
+   "y": 21,
+   "blockiert": true
+  },
+  {
+   "id": "hofkastanie",
+   "name": "Kahle Kastanie",
+   "typ": "tree",
+   "x": 30,
+   "y": 23,
+   "blockiert": true
+  },
+  {
+   "id": "hofbank",
+   "name": "Bank in der Sonne",
+   "typ": "party_bank",
+   "x": 27,
+   "y": 24,
+   "blockiert": true
+  },
+  {
+   "id": "hofrad",
+   "name": "Fahrrad ohne Sattel",
+   "typ": "crate",
+   "x": 22,
+   "y": 25,
+   "blockiert": true
+  },
+  {
+   "id": "hofkisten",
+   "name": "Leere Obstkisten",
+   "typ": "crate",
+   "x": 37,
+   "y": 22,
+   "blockiert": true
+  },
+  {
+   "id": "haufen_hof",
+   "name": "Schneehaufen im Schatten",
+   "typ": "crate",
+   "x": 37,
+   "y": 25,
+   "blockiert": true
+  },
+  {
+   "id": "hoflaterne",
+   "name": "Hoflaterne",
+   "typ": "party_laterne",
+   "x": 33,
+   "y": 25,
+   "blockiert": true
+  }
+ ],
+ "orte": [
+  {
+   "id": "an_der_radbank",
+   "raum": "fahrradwerkstatt",
+   "x": 3.5,
+   "y": 2.5,
+   "name": "an der Werkbank"
+  },
+  {
+   "id": "an_den_klingeln",
+   "raum": "fahrradwerkstatt",
+   "x": 7.5,
+   "y": 3.5,
+   "name": "an der Kiste mit den Klingeln"
+  },
+  {
+   "id": "am_montagestaender",
+   "raum": "fahrradwerkstatt",
+   "x": 3.5,
+   "y": 5.5,
+   "name": "am Fahrradständer"
+  },
+  {
+   "id": "werkstattmitte_rad",
+   "raum": "fahrradwerkstatt",
+   "x": 7.5,
+   "y": 5.5,
+   "name": "mitten in der Werkstatt"
+  },
+  {
+   "id": "an_den_trocknern",
+   "raum": "waschsalon",
+   "x": 16.5,
+   "y": 2.5,
+   "name": "an den Trocknern"
+  },
+  {
+   "id": "am_falttisch",
+   "raum": "waschsalon",
+   "x": 14.5,
+   "y": 5.5,
+   "name": "am langen Tisch zum Falten"
+  },
+  {
+   "id": "an_der_salonwand",
+   "raum": "waschsalon",
+   "x": 19.5,
+   "y": 3.5,
+   "name": "an der Wand zu Nummer fünf"
+  },
+  {
+   "id": "an_der_sockenleine",
+   "raum": "waschsalon",
+   "x": 12.5,
+   "y": 3.5,
+   "name": "an der Leine mit den Socken"
+  },
+  {
+   "id": "hinter_dem_milchglas",
+   "raum": "flur_fuenf",
+   "x": 23.5,
+   "y": 5.5,
+   "name": "hinter dem Milchglas"
+  },
+  {
+   "id": "im_flur_fuenf",
+   "raum": "flur_fuenf",
+   "x": 23.5,
+   "y": 2.5,
+   "name": "im Flur"
+  },
+  {
+   "id": "am_sekretaer",
+   "raum": "stube_fuenf",
+   "x": 28.5,
+   "y": 2.5,
+   "name": "am Sekretär"
+  },
+  {
+   "id": "am_alten_sessel",
+   "raum": "stube_fuenf",
+   "x": 29.5,
+   "y": 5.5,
+   "name": "am Sessel mit der Mulde"
+  },
+  {
+   "id": "am_neuen_sessel",
+   "raum": "stube_fuenf",
+   "x": 31.5,
+   "y": 5.5,
+   "name": "am Sessel, der wie neu ist"
+  },
+  {
+   "id": "am_stubenfenster",
+   "raum": "stube_fuenf",
+   "x": 32.5,
+   "y": 6.5,
+   "name": "am Fenster zur Straße"
+  },
+  {
+   "id": "am_tuerrahmen",
+   "raum": "treppe_neun",
+   "x": 37.5,
+   "y": 2.5,
+   "name": "am alten Türrahmen"
+  },
+  {
+   "id": "an_den_kaesten_neun",
+   "raum": "treppe_neun",
+   "x": 35.5,
+   "y": 2.5,
+   "name": "an den Briefkästen"
+  },
+  {
+   "id": "treppe_mitte_neun",
+   "raum": "treppe_neun",
+   "x": 36.5,
+   "y": 4.5,
+   "name": "auf den Schachbrettfliesen"
+  },
+  {
+   "id": "vor_der_werkstatt",
+   "raum": "bruecken_strasse",
+   "x": 5.5,
+   "y": 8.5,
+   "name": "vor der Werkstatt"
+  },
+  {
+   "id": "am_alten_rad",
+   "raum": "bruecken_strasse",
+   "x": 8.5,
+   "y": 9.5,
+   "name": "am eingeschneiten Fahrrad"
+  },
+  {
+   "id": "vor_dem_waschsalon",
+   "raum": "bruecken_strasse",
+   "x": 15.5,
+   "y": 8.5,
+   "name": "vor dem Waschsalon"
+  },
+  {
+   "id": "vor_nummer_fuenf",
+   "raum": "bruecken_strasse",
+   "x": 23.5,
+   "y": 8.5,
+   "name": "vor Nummer fünf"
+  },
+  {
+   "id": "vor_nummer_sieben",
+   "raum": "bruecken_strasse",
+   "x": 29.5,
+   "y": 9.5,
+   "name": "vor Nummer sieben"
+  },
+  {
+   "id": "am_haufen_sieben",
+   "raum": "bruecken_strasse",
+   "x": 31.5,
+   "y": 8.5,
+   "name": "am Schneehaufen vor Nummer sieben"
+  },
+  {
+   "id": "vor_nummer_neun",
+   "raum": "bruecken_strasse",
+   "x": 36.5,
+   "y": 8.5,
+   "name": "vor Nummer neun"
+  },
+  {
+   "id": "vor_der_post",
+   "raum": "bruecken_strasse",
+   "x": 5.5,
+   "y": 11.5,
+   "name": "vor der Poststelle"
+  },
+  {
+   "id": "am_postwagen",
+   "raum": "bruecken_strasse",
+   "x": 12.5,
+   "y": 11.5,
+   "name": "am Postwagen"
+  },
+  {
+   "id": "strassenmitte_bruecke",
+   "raum": "bruecken_strasse",
+   "x": 17.5,
+   "y": 10.5,
+   "name": "mitten auf der Straße"
+  },
+  {
+   "id": "am_schachklub",
+   "raum": "bruecken_strasse",
+   "x": 19.5,
+   "y": 11.5,
+   "name": "am Fenster vom Schachklub"
+  },
+  {
+   "id": "am_kindergarten",
+   "raum": "bruecken_strasse",
+   "x": 27.5,
+   "y": 11.5,
+   "name": "vor dem Kindergarten"
+  },
+  {
+   "id": "vor_der_konditorei",
+   "raum": "bruecken_strasse",
+   "x": 32.5,
+   "y": 11.5,
+   "name": "vor der Konditorei"
+  },
+  {
+   "id": "am_kuchenhaufen",
+   "raum": "bruecken_strasse",
+   "x": 36.5,
+   "y": 11.5,
+   "name": "am Schneehaufen vor der Konditorei"
+  },
+  {
+   "id": "am_kleinen_bach",
+   "raum": "bruecken_strasse",
+   "x": 20.5,
+   "y": 9.5,
+   "name": "am kleinen Bach in der Straßenmitte"
+  },
+  {
+   "id": "am_postschalter",
+   "raum": "poststelle",
+   "x": 5.5,
+   "y": 15.5,
+   "name": "am Schalter"
+  },
+  {
+   "id": "hinter_dem_postschalter",
+   "raum": "poststelle",
+   "x": 5.5,
+   "y": 17.5,
+   "name": "hinter dem Schalter"
+  },
+  {
+   "id": "am_dienstplan",
+   "raum": "poststelle",
+   "x": 9.5,
+   "y": 15.5,
+   "name": "am Dienstplan"
+  },
+  {
+   "id": "auf_der_postbank",
+   "raum": "poststelle",
+   "x": 2.5,
+   "y": 17.5,
+   "name": "an der Wartebank"
+  },
+  {
+   "id": "an_den_sortiertischen",
+   "raum": "sortierraum",
+   "x": 15.5,
+   "y": 17.5,
+   "name": "an den Sortiertischen"
+  },
+  {
+   "id": "an_den_faechern",
+   "raum": "sortierraum",
+   "x": 14.5,
+   "y": 15.5,
+   "name": "an den Fächern der Straßen"
+  },
+  {
+   "id": "am_unzustellbaren",
+   "raum": "zelle_vier",
+   "x": 23.5,
+   "y": 15.5,
+   "name": "am Regal mit dem Unzustellbaren"
+  },
+  {
+   "id": "auf_der_pritsche",
+   "raum": "zelle_vier",
+   "x": 24.5,
+   "y": 16.5,
+   "name": "an der Pritsche"
+  },
+  {
+   "id": "in_der_zelle",
+   "raum": "zelle_vier",
+   "x": 22.5,
+   "y": 17.5,
+   "name": "mitten in Zelle vier"
+  },
+  {
+   "id": "hinter_der_kuchentheke",
+   "raum": "konditorei_mandel",
+   "x": 30.5,
+   "y": 15.5,
+   "name": "hinter der Theke"
+  },
+  {
+   "id": "vor_der_kuchentheke",
+   "raum": "konditorei_mandel",
+   "x": 30.5,
+   "y": 17.5,
+   "name": "vor der Theke"
+  },
+  {
+   "id": "am_runden_tisch",
+   "raum": "konditorei_mandel",
+   "x": 36.5,
+   "y": 17.5,
+   "name": "am runden Tisch"
+  },
+  {
+   "id": "am_kuchenfenster",
+   "raum": "konditorei_mandel",
+   "x": 28.5,
+   "y": 18.5,
+   "name": "am Tisch am Fenster"
+  },
+  {
+   "id": "am_ecktisch",
+   "raum": "konditorei_mandel",
+   "x": 37.5,
+   "y": 18.5,
+   "name": "am Tisch in der Ecke"
+  },
+  {
+   "id": "konditoreimitte",
+   "raum": "konditorei_mandel",
+   "x": 33.5,
+   "y": 17.5,
+   "name": "mitten in der Konditorei"
+  },
+  {
+   "id": "an_der_hofbank",
+   "raum": "hof_mandel",
+   "x": 27.5,
+   "y": 23.5,
+   "name": "an der Bank in der Sonne"
+  },
+  {
+   "id": "an_der_hofkastanie",
+   "raum": "hof_mandel",
+   "x": 31.5,
+   "y": 22.5,
+   "name": "an der Kastanie"
+  },
+  {
+   "id": "an_der_hoftonne",
+   "raum": "hof_mandel",
+   "x": 25.5,
+   "y": 22.5,
+   "name": "an der Regentonne"
+  }
+ ],
+ "lichtquellen": [
+  {
+   "id": "licht_brueckenstrasse",
+   "art": "elektrisch",
+   "name": "Lampen in der ganzen Straße",
+   "raeume": [
+    "fahrradwerkstatt",
+    "waschsalon",
+    "flur_fuenf",
+    "stube_fuenf",
+    "treppe_neun",
+    "bruecken_strasse",
+    "poststelle",
+    "sortierraum",
+    "zelle_vier",
+    "konditorei_mandel",
+    "hof_mandel"
+   ],
+   "an": [
+    [
+     "00:00",
+     "23:59:59"
+    ]
+   ]
+  }
+ ],
+ "luftzug": [],
+ "geraeusch": {
+  "regel": "Durch offene Türen hört man sich.",
+  "nachbarn": [
+   [
+    "bruecken_strasse",
+    "fahrradwerkstatt"
+   ],
+   [
+    "bruecken_strasse",
+    "waschsalon"
+   ],
+   [
+    "fahrradwerkstatt",
+    "waschsalon"
+   ],
+   [
+    "bruecken_strasse",
+    "flur_fuenf"
+   ],
+   [
+    "flur_fuenf",
+    "stube_fuenf"
+   ],
+   [
+    "bruecken_strasse",
+    "treppe_neun"
+   ],
+   [
+    "bruecken_strasse",
+    "poststelle"
+   ],
+   [
+    "poststelle",
+    "sortierraum"
+   ],
+   [
+    "sortierraum",
+    "zelle_vier"
+   ],
+   [
+    "zelle_vier",
+    "hof_mandel"
+   ],
+   [
+    "bruecken_strasse",
+    "konditorei_mandel"
+   ],
+   [
+    "konditorei_mandel",
+    "hof_mandel"
+   ]
+  ],
+  "geschlossen": []
+ }
+}

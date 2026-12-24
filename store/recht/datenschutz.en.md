@@ -44,7 +44,7 @@ When you share a result or a file, the app opens your operating system's share m
 When you open the web version, the website's hosting provider ({{hoster}}) processes your IP address and the usual browser details in order to deliver the files. The legal basis is Art. 6(1)(f) GDPR, our interest in a secure and available website. The page sets no cookies and loads no fonts, scripts or images from third parties. When reading aloud, the page plays its own recordings or uses a voice installed on your device.
 
 ## App stores
-If you download the app from a store, the store's operator processes data under its own terms, for example for your customer account. We have no influence on that. The stores only show us aggregated figures.
+If you download the app from a store, the store's operator processes data under its own terms, for example for your customer account. We have no influence on that. The stores only show us aggregated figures. If you rate the app in the store, or in the window that opens for this now and then on an iPhone, your rating goes to the store's operator and is public there.
 
 ## Children
 Mordakte does not require personal details from anyone, including children. A made-up name is enough.

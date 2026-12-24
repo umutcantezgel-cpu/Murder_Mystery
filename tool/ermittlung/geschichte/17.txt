@@ -1,0 +1,2200 @@
+// Zweites Buch, fünfter Monat. Ein Samstag im Mai, dein eigener Garten und ein halber Brief, der in der falschen Zeile aufhört.
+@kapitel minuten=80 start=26.5/14.5 zeit=tag akte=kleingarten ende=ereignis:schluss17
+# Parzelle dreizehn
+= Plot thirteen
+* Unter deinem Flieder liegt Albert. Das wissen alle. Nur dir hat es keiner gesagt.
+= Albert is lying under your lilac. Everybody knows. It’s just that nobody has told you.
+
+@vorspann
+Es ist Mai, ein Samstag, und du hast frei. Es steht im Kalender, in der Schrift von Marlies: „Frei. Nicht anrufen. Außer bei Kuchen.“
+= It is May, a Saturday, and you have the day off. It says so in the calendar, in Marlies’s handwriting: “Day off. Do not ring. Except about cake.”
+Seit neun Monaten gehört dir Parzelle dreizehn. Du hast dort einen Fall gelöst und im Schnee gesessen. Nur gegärtnert hast du noch nie.
+= Plot thirteen has been yours for nine months. You have solved a case there and sat in the snow. The one thing you have never done is garden.
+Also fährst du mit der Linie vier hinaus, bis zur letzten Haltestelle. Milo sitzt neben dir und hält eine gelbe Sandschaufel. Seine Mutter hat ihm belegte Brote für fünf Leute mitgegeben.
+= So you take the number four tram all the way out to the last stop. Milo is sitting next to you, holding a yellow sand shovel. His mother has given him sandwiches for five people.
+Heute ist Arbeitseinsatz. Morgen kommt Heinz nach Hause. Und heute Nacht, sagt der Kalender, gibt es zum letzten Mal Frost.
+= Today is the work party. Tomorrow Heinz is coming home. And tonight, says the calendar, there will be frost for the last time.
+
+@abspann
+Auf der Rückfahrt schläft Milo ein, bevor die Türen zu sind. Seine Schaufel hält er fest.
+= On the way back Milo falls asleep before the doors have closed. He doesn’t let go of his shovel.
+Es ist dieselbe Linie wie heute früh. Man könnte sitzen bleiben, bis zur anderen Endstation. Es sind siebenundzwanzig Haltestellen. In zwölf Jahren ist niemand auf die Idee gekommen.
+= It is the same line as this morning. You could stay on until the other end. It is twenty-seven stops. In twelve years that hadn’t occurred to anybody.
+An deinem Stiefel klebt Erde. In der Manteltasche hast du eine Karte mit einem Garten vorn darauf, und hinten steht nur ein Satz: „Gießen nicht vergessen, und fragen auch nicht.“
+= There is soil on your boot. In your coat pocket is a card with a garden on the front, and on the back there is only one sentence: “Don’t forget to water, and don’t forget to ask.”
+Zu Hause stellst du die Schuhe vor die Tür. Man sieht genau, wo du gewesen bist.
+= At home you leave your shoes outside the door. Anybody can see where you have been.
+
+// ------------------------------------------------------------- Personen
+@neu ottilie coat=#7a5f8c skin=#efd2ba hair=#eae6df hat=strohhut build=small outfit=dress gender=w
+# Ottilie Rabe
+= Ottilie Rabe
+* Hatte Parzelle dreizehn vor dir
+= Had plot thirteen before you
+@neu taxi coat=#3b3a36 skin=#c99a72 hair=#2a211b hat=cap build=broad outfit=suit gender=m
+# Herr Yildiz
+= Mr. Yildiz
+* Fährt sonst nur Menschen
+= Normally only drives people
+
+@personen walter=an_den_briefkaesten milo=am_vereinstor swantje=am_schaukasten hannes=hinter_dem_imbiss gisela=auf_der_rosenbank hilde=auf_der_wegbank tarek=an_den_bienenkaesten ruediger=am_teich
+
+// ------------------------------------------------------------- Kleinkram
+@ding altes_auto
+Seit zehn Jahren fährt es nicht mehr. Auf dem Rücksitz wachsen Radieschen. Jemand hat ihnen ein Fenster heruntergekurbelt.
+= It hasn’t been driven for ten years. Radishes are growing on the back seat. Somebody has wound a window down for them.
+@ding vereinsuhr
+Die Uhr geht elf Minuten vor. Swantje hat einen neuen Zettel darunter geklebt: „Bitte weiterhin nicht stellen. Wir haben abgestimmt.“
+= The clock is eleven minutes fast. Swantje has stuck a new note underneath: “Please continue not to set it. We took a vote.”
+@ding lehmofen
+Drinnen backt etwas mit Rosmarin. An der Klappe lehnt ein Kochlöffel, so lang wie ein Ruder.
+= Something with rosemary is baking inside. A wooden spoon as long as an oar is leaning against the door.
+@ding alter_briefkasten
+Der alte gelbe Briefkasten hat im Frühling einen Mieter bekommen. Durch den Schlitz sieht dich eine Meise an. Walter leert ihn seitdem nicht mehr.
+= The old yellow letter box got a tenant this spring. A tit is looking at you through the slot. Walter has stopped emptying it.
+@ding dusche
+Auf dem Namensschild steht jetzt nicht mehr „R. Hecht“. Er hat sein eigenes Wasser. Dafür hat jemand „Für Besuch“ hingeschrieben.
+= The name tag no longer says “R. Hecht”. He has his own water now. Instead somebody has written “For visitors”.
+@ding kasimir_sockel
+Kasimir, achtunddreißig Zentimeter, rote Mütze. Er lächelt. Seit August darf er das.
+= Kasimir, thirty-eight centimetres, red cap. He is smiling. Since August he has been allowed to.
+@ding hecke_7
+Hier hat Walter um etwas herumgeschnitten. Es sieht aus wie ein Fenster. Drinnen sitzt ein Rotkehlchen und tut, als sei das schon immer so gewesen.
+= Walter has clipped around something here. It looks like a window. Inside sits a robin, acting as if it had always been like that.
+@ding pumpe
+Sie quietscht, bevor sie Wasser gibt. Man muss ihr gut zureden. Du sagst: „Na komm.“ Es kommt eine Spinne.
+= It squeaks before it gives any water. You have to coax it. You say: “Come on, then.” A spider comes.
+@ding kompost
+In der Kiste liegen zwölf Jahre Laub. Ganz obenauf ist eine Mulde, rund und glatt, als hätte dort ein Topf gestanden.
+= In the box lie twelve years of leaves. Right on top there is a hollow, round and smooth, as if a pot had been standing there.
+@ding tomatenreihe_2
+„Ilse“, „Ingrid“, „Inge“. Halm hat Tomaten nach dem Alphabet getauft. Seine Reihe wird jetzt von allen gegossen, und zwar von jedem heimlich.
+= “Ilse”, “Ingrid”, “Inge”. Halm christened his tomatoes in alphabetical order. Now everybody waters his row, and everybody does it in secret.
+@ding teichschild
+„Reserviert“, steht auf dem Schild. Darunter, kleiner: „Nicht für dich, Reiher.“
+= “Reserved,” says the sign. And underneath, smaller: “Not for you, heron.”
+@ding tor_13
+Das Tor hängt schief in den Angeln und quietscht. Innen ist ein kleines Schild angeschraubt, so tief unten, dass man sich bücken muss. „Bitte schließen. A.“
+= The gate hangs crooked on its hinges and squeaks. On the inside a little sign has been screwed on, so low down that you have to bend. “Please close. A.”
+
+// ============================================================= Erster Akt: Frag nicht
+@ziel z_walter17 fertig=f_zweiter17
+# Walter winkt dir von den Briefkästen zu. Er winkt sonst nie.
+= Walter is waving to you from the letterboxes. He never usually waves.
+? Er steht gleich neben dir, bei den Klappen.
+= He is standing right beside you, by the flaps.
+@gespraech walter wenn=!f_zweiter17
+Walter hat eine Tasche umgehängt, in der heute nichts ist. Er klopft trotzdem darauf.
+= Walter has a bag over his shoulder with nothing in it today. He pats it all the same.
+walter: Dreizehn! Und? Hast du es schon gelesen?
+= Thirteen! Well? Have you read it yet?
++thema gelesen17 gibt=f_zweiter17
+# Was soll ich gelesen haben?
+= Read what?
+walter: Na, den Brief. In deinem Kasten. Seit gestern um sechs. Buch achtundachtzig, erster Eintrag. „An die Nachfolge auf Parzelle dreizehn. Untere Hälfte.“
+= The letter, of course. In your box. Since six o’clock yesterday. Book eighty-eight, first entry. “To whoever comes next on plot thirteen. Lower half.”
+ich: Warum hast du ihn mir nicht gegeben? Wir haben gestern zusammen Kuchen gegessen.
+= Why didn’t you give it to me? We were eating cake together yesterday.
+walter: Du hast gesagt, du hast frei. Und du hast dabei so schön geguckt. Da hab ich ihn eingeworfen wie bei fremden Leuten.
+= You said you had the day off. And you looked so happy about it. So I posted it the way you do with strangers.
+Er sieht auf seine Schuhe. Dann sieht er auf deinen Briefkasten. Er ist noch zu.
+= He looks at his shoes. Then he looks at your letterbox. It is still shut.
+@fakt f_zweiter17 aussage
+# Post von der Tannenhöhe
+= Post from Fir Hill
+Walter hat am Freitag um sechs die untere Hälfte von einem Brief in Kasten dreizehn geworfen. Eine obere Hälfte hast du nie bekommen.
+= On Friday at six Walter put the lower half of a letter into box thirteen. You have never been given an top half.
+- Was: ein Brief, untere Hälfte
+= What: a letter, lower half
+- Wem: der Nachfolge auf Parzelle dreizehn
+= Whose: whoever comes next on plot thirteen
+- Wo: Tannenhöhe, Regal neun
+= Where: Fir Hill, shelf nine
+
+@ziel z_kasten17 wenn=f_zweiter17 fertig=raetsel:r_kasten17
+# Sieh in deinen Briefkasten.
+= Look in your letterbox.
+? Nummer dreizehn, ganz am Ende der Reihe.
+= Number thirteen, right at the end of the row.
+@stelle kasten17 ort=an_den_briefkaesten wenn=f_zweiter17
+# Kasten dreizehn
+= Box thirteen
+Zwei Namen übereinander. Oben klebt deiner. Darunter schimmert noch der alte durch: „O. + K. Rabe“.
+= Two names, one on top of the other. Yours is on top. Underneath, the old one is still showing through: “O. + K. Rabe”.
++griff klappe17 raetsel=r_kasten17
+# Die Klappe öffnen
+= Open the flap
+@raetsel r_kasten17 art=handgriff
+# Kasten dreizehn ist leer
+= Box thirteen is empty
+Such ab, was ein Brief zurücklässt.
+= Look for what a letter leaves behind.
+$ handgriff: "nahaufnahme"
+$ grund: "metall"
+$ rahmen: "kiste"
+$ menge: 3
+$ streu: ["samen"]
++fund staub was=staubrand x=46 y=44 gross=1.5 sicht=lampe
+# Ein Rechteck im Staub
+= A rectangle in the dust
+Hier hat ein Umschlag gelegen, eine Nacht lang. Er lag ganz gerade. Walter legt Briefe ab, er wirft sie nicht.
+= An envelope has been lying here, for one night. It lay quite straight. Walter doesn’t drop letters, he puts them down.
++fund oel was=fleck x=80 y=26 gross=0.9 farbe=c9a03a sicht=lupe gibt=f_oel17
+# Öl am Scharnier
+= Oil on the hinge
+Ein goldener Tropfen, ganz frisch. Es riecht nach Zitrone. Gestern hat die Klappe noch gequietscht, dass die Meise umgezogen ist.
+= A golden drop, quite fresh. It smells of lemon. Yesterday the flap was still squeaking so badly that the tit moved out.
++fund faden was=faden x=22 y=74 gross=0.9 farbe=d8d4c8 sicht=lupe
+# Ein Spinnenfaden
+= A spider’s thread
+Er ist gerissen, und die beiden Enden sind noch klebrig. Die Klappe ist also heute früh aufgegangen, nicht gestern.
+= It has snapped, and the two ends are still sticky. So the flap was opened this morning, not yesterday.
++ende
+Jemand hat deinen Kasten aufgeschlossen, den Brief genommen und dann das Scharnier geölt. Du hast schon viele Diebe erlebt. Noch nie hat einer etwas repariert.
+= Somebody unlocked your box, took the letter and then oiled the hinge. You have met a lot of thieves. None of them has ever mended anything.
+@fakt f_oel17 ding
+# Frisches Öl
+= Fresh oil
+Der Kasten war über Nacht voll und ist seit heute früh leer. Wer den Brief genommen hat, hat danach das Scharnier geölt. Das Öl riecht nach Zitrone.
+= The box was full overnight and has been empty since this morning. Whoever took the letter then oiled the hinge. The oil smells of lemon.
+
+@gespraech walter wenn=f_zweiter17,!ereignis:abend17
+walter: Vierzig Jahre Post, und einmal werfe ich etwas ein, statt zu klingeln.
+= Forty years of post, and the one time I drop something in instead of ringing the bell.
++thema schluessel17 wenn=raetsel:r_kasten17
+# Wer kommt an meinen Kasten heran?
+= Who can get into my box?
+walter: Alle. Der Schlüssel hängt im Schuppen, am Haken, seit dreißig Jahren. Halm hat gesagt, Vertrauen ist auch eine Ordnung.
+= Everybody. The key hangs in the shed, on its hook, and has done for thirty years. Halm said trust is a kind of order too.
+walter: Und jemand hat ihn heute benutzt und ihn danach abgewischt. Der glänzt.
+= And somebody used it today and wiped it afterwards. It’s shiny.
++thema rabe17 wenn=raetsel:r_kasten17
+# Wer waren O. und K. Rabe?
+= Who were O. and K. Rabe?
+Walter rückt deinen Namen gerade. Er war schon gerade.
+= Walter straightens your name. It was straight already.
+walter: Ottilie. Und Konrad. Sie hatten die dreizehn vor dir. Er ist Straßenbahn gefahren, die Linie vier. Mehr weiß ich nicht.
+= Ottilie. And Konrad. They had number thirteen before you. He drove a tram, the number four. That’s all I know.
+Er ist ein sehr schlechter Lügner. Er hat dabei sogar die Mütze abgenommen.
+= He is a very bad liar. He even took his cap off to do it.
++thema spaten_w17 wenn=thema:milo_schaufel17 gibt=m_sp_w17
+# Kannst du mir einen Spaten leihen?
+= Can you lend me a spade?
+walter: Meinen? Nein. Das geht nicht. Da brütet ein Rotkehlchen.
+= Mine? No. I can’t. There’s a robin nesting on it.
+ich: Auf dem Spaten?
+= On the spade?
+walter: In der Nähe. Es ist sehr schreckhaft.
+= Near it. It’s very easily startled.
++thema albert_w17 wenn=f_oben17 gibt=m_a_w17
+# Kennst du einen Albert?
+= Do you know anybody called Albert?
+Er liest den halben Brief. Er wiegt ihn nicht einmal. Er faltet ihn zusammen und gibt ihn dir zurück, mit beiden Händen.
+= He reads the half letter. He doesn’t even weigh it. He folds it up and gives it back to you with both hands.
+walter: Frag nicht, Dreizehn. Bitte.
+= Don’t ask, Thirteen. Please.
++zeige f_oel17
+walter: Zitrone? Also, ich nehme Nähmaschinenöl. Das riecht nach Omas Schublade.
+= Lemon? Well, I use sewing machine oil. That smells of Granny’s drawer.
++nichts
+walter: Das ist nicht frankiert. Da sag ich nichts zu.
+= That hasn’t got a stamp on it. I’m saying nothing.
+
+// ------------------------------------------------------------- Milo und die Spaten
+@ziel z_garten17 fertig=thema:milo_schaufel17
+# Eigentlich bist du zum Gärtnern hier. Milo steht schon am Tor und will anfangen.
+= You came here to garden, after all. Milo is already standing at the gate and wants to start.
+? Er steht am Vereinstor, mit der gelben Schaufel.
+= He is by the society’s gate, with the yellow shovel.
+@gespraech milo wenn=!raetsel:r_dose17
+Milo trägt Gummistiefel mit Fröschen. Sie sind ihm zu klein, und er gibt es nicht zu.
+= Milo is wearing wellingtons with frogs on them. They are too small for him, and he won’t admit it.
++thema du17
+# Alles klar, Milo?
+= All right, Milo?
+milo: Weißt du, dass man hier zu allen „du“ sagen muss? Steht in der Satzung. Paragraf eins! Ich darf auch zu dir „Dreizehn“ sagen.
+= Did you know you have to use first names with everybody here? It’s in the rules. Paragraph one! I’m allowed to call you “Thirteen” as well.
+milo: Dreizehn. Haha. Dreizehn, trägst du mal die Brote?
+= Thirteen. Haha. Thirteen, can you carry the sandwiches?
++thema schaufel17
+# Womit fangen wir an?
+= Where do we start?
+milo: Mit Graben. Ich hab im Schuppen nach einem Spaten geguckt. Da sind fünf Haken, und jeder hat einen Namen. Und an keinem hängt was.
+= With digging. I looked in the shed for a spade. There are five hooks, and every one has a name on it. And there’s nothing on any of them.
+milo: Heute ist Arbeitseinsatz. Da müssten doch alle graben. Aber keiner gräbt. Die gucken nur zu unserem Garten rüber.
+= It’s the work party today. They ought to be digging. But nobody is digging. They just keep looking over at our garden.
++nichts
+milo: Kann man damit graben? Nein. Dann nicht.
+= Can you dig with it? No. Then no.
+
+@stelle haken17 ort=im_schuppen_mitte wenn=thema:milo_schaufel17
+# Fünf leere Haken
+= Five empty hooks
+Walter, Hannes, Gisela, Hilde, Tarek. Fünf Namen, fünf helle Stellen an der Wand, genau so breit wie ein Spaten.
+= Walter, Hannes, Gisela, Hilde, Tarek. Five names, five pale patches on the wall, exactly as wide as a spade.
++griff sechster17
+# Den sechsten Haken ansehen
+= Look at the sixth hook
+„Rüdiger“, steht über dem sechsten. Daran hängt sein Spaten, geputzt und trocken. Er ist der Einzige, der heute nicht fehlt.
+= The sixth says “Rüdiger”. His spade is hanging on it, clean and dry. It is the only one that isn’t missing today.
+
+@ziel z_spaten17 wenn=thema:milo_schaufel17 fertig=f_spaten17
+# Leih dir einen Spaten. Einer von fünf wird ja wohl zu haben sein.
+= Borrow a spade. One out of five must surely be available.
+? Frag Walter an den Briefkästen, Hilde auf der Bank am Hauptweg und Gisela bei den Rosen.
+= Ask Walter by the letterboxes, Hilde on the bench on the main path and Gisela by the roses.
+? Hannes steht am Imbiss, Tarek ist hinten bei den Bienen.
+= Hannes is at the snack table, Tarek is at the back with the bees.
+@ereignis keiner17 wenn=m_sp_w17,m_sp_h17,m_sp_g17,m_sp_i17,m_sp_t17 gibt=f_spaten17
+# Fünf Spaten, fünf Ausreden
+= Five spades, five excuses
+Du stehst auf dem Hauptweg und zählst nach. Ein Rotkehlchen, ein Brot, ein Schnupfen, ein Vertrag mit sich selbst und empfindliche Bienen.
+= You stand on the main path and go through them. A robin, a loaf, a cold, a contract with oneself and sensitive bees.
+Milo kommt gerannt, und Erde fällt von seiner Schaufel. „Dreizehn! Unter dem Bänkchen ist es ganz locker! Da hat schon mal einer gegraben!“
+= Milo comes running, with soil falling off his shovel. “Thirteen! It’s all loose under the bench! Somebody’s dug there before!”
++personen milo=am_bank_13
+@fakt f_spaten17 aussage
+# Fünf Ausreden
+= Five excuses
+Alle fünf Spaten fehlen im Schuppen, und niemand will seinen herleihen. Nur der von Rüdiger hängt noch am Haken.
+= All five spades are missing from the shed, and nobody will lend theirs. Only Rüdiger’s is still on its hook.
+- Walter: Da brütet ein Rotkehlchen.
+= Walter: There’s a robin nesting on it.
+- Hannes: Damit hebt er das Brot aus dem Ofen.
+= Hannes: He uses it to lift the bread out of the oven.
+- Hilde: Der Spaten hat Schnupfen.
+= Hilde: The spade has a cold.
+- Gisela: Verliehen. An sie selbst.
+= Gisela: Lent out. To herself.
+- Tarek: Die Bienen mögen das Geräusch nicht.
+= Tarek: The bees don’t like the noise.
+
+// ------------------------------------------------------------- Der Verein am Samstag
+@gespraech hannes wenn=!ereignis:abend17
+Hannes rührt in zwei Töpfen gleichzeitig, mit beiden Händen und im selben Takt.
+= Hannes is stirring two pots at once, with both hands and in the same rhythm.
+hannes: Dreizehn! Setz dich. Iss. Und dann erzähl mir, wie lange du heute bleibst.
+= Thirteen! Sit down. Eat. And then tell me how long you’re staying today.
++thema lange17
+# Warum willst du das wissen?
+= Why do you want to know?
+hannes: Nur so. Wegen der Suppe. Bis sechs? Bis sieben? Doch nicht über Nacht?
+= No reason. Because of the soup. Until six? Until seven? Not overnight, surely?
++thema spaten_h17 wenn=thema:milo_schaufel17 gibt=m_sp_h17
+# Kannst du mir deinen Spaten leihen?
+= Can you lend me your spade?
+hannes: Den brauche ich. Damit hebe ich das Brot aus dem Ofen.
+= I need it. I use it to lift the bread out of the oven.
+ich: Du hast dafür einen Brotschieber. Er lehnt hinter dir.
+= You’ve got a baker’s peel for that. It’s leaning behind you.
+hannes: Der ist für das andere Brot.
+= That’s for the other bread.
++thema albert_h17 wenn=f_oben17 gibt=m_a_h17
+# Wer war Albert?
+= Who was Albert?
+Er liest den halben Brief. In dem einen Topf hört er auf zu rühren, im anderen nicht.
+= He reads the half letter. He stops stirring in one pot, but not in the other.
+hannes: Ich war damals erst ein Jahr dabei. Ich hab es nur in der Sitzung gehört. Und danach hat keiner mehr einen Ton gesagt.
+= I’d only been here a year at the time. I just heard it at the meeting. And after that nobody said another word.
+hannes: Frag nicht, ja? Iss.
+= Don’t ask, all right? Eat.
++zeige f_oel17
+hannes: Ich nehme Olivenöl. Für alles. Auch für die Klappe am Ofen. Zitrone kommt bei mir in die Suppe.
+= I use olive oil. For everything. Even for the oven door. With me, lemon goes in the soup.
++nichts
+hannes: Leg es neben den Teller. Erst essen.
+= Put it next to your plate. Eat first.
+
+@gespraech gisela wenn=!ereignis:abend17
+Gisela sitzt sehr gerade auf der Rosenbank. Vor ihr liegt eine Liste mit Namen. Es sind alles Rosen.
+= Gisela is sitting very upright on the rose bench. In front of her lies a list of names. They are all roses.
++thema erdbeeren17 gibt=m_erdbeeren17
+# Schöne Erdbeeren. Darf man?
+= Lovely strawberries. May I?
+gisela: Man darf nicht. Jemand anders darf nämlich auch nicht und tut es trotzdem. Seit Jahren! Einen Biss, und dann die nächste.
+= You may not. Somebody else may not either, you see, and does it anyway. For years! One bite, and then on to the next.
+gisela: Vierzehn Stück in dieser Woche. Nie eine ganz. So eine schlechte Erziehung habe ich nicht einmal bei Waschbären erlebt.
+= Fourteen this week. Never a whole one. I haven’t seen manners like that even from raccoons.
++thema spaten_g17 wenn=thema:milo_schaufel17 gibt=m_sp_g17
+# Leihst du mir deinen Spaten?
+= Will you lend me your spade?
+gisela: Bedaure. Der ist verliehen.
+= I regret to say it has been lent out.
+ich: An wen?
+= Who to?
+gisela: An mich. Bis auf Weiteres.
+= To me. Until further notice.
++thema albert_g17 wenn=f_oben17 gibt=m_a_g17
+# Kanntest du Albert?
+= Did you know Albert?
+Sie liest, und ihr Rücken wird noch ein Stück gerader. Du hättest nicht gedacht, dass das geht.
+= She reads, and her back gets even straighter. You wouldn’t have thought it possible.
+gisela: Er hatte Haltung. Das ist alles, was ich dazu sage. Und du wirst mich nicht noch einmal fragen, mein Schatz.
+= He had bearing. That is all I shall say about it. And you won’t ask me again, my dear.
+gisela: Frag nicht. Das meine ich freundlich.
+= Don’t ask. I mean that kindly.
++zeige f_oel17
+gisela: Für meine Scharniere nehme ich Rosenöl. Es hilft nicht, aber man öffnet die Tür so gern.
+= For my hinges I use rose oil. It doesn’t help, but one does so enjoy opening the door.
++nichts
+gisela: Halt das bitte nicht über die Rosen.
+= Kindly don’t hold that over the roses.
+
+@gespraech hilde wenn=!ereignis:abend17
+Hilde sitzt in der Sonne und strickt etwas Langes, Dünnes. Neben ihr lehnt ein Spaten mit einem rosa Überzug.
+= Hilde is sitting in the sun, knitting something long and thin. Leaning beside her is a spade with a pink cosy.
+hilde: Da bist du ja, Kindchen. Du hast Erde am linken Knie. Ich sehe ja nichts, aber das sieht man.
+= There you are, dear. You’ve got soil on your left knee. I can’t see a thing, of course, but anybody could see that.
++thema spaten_i17 wenn=thema:milo_schaufel17 gibt=m_sp_i17
+# Ist das dein Spaten, Hilde?
+= Is that your spade, Hilde?
+hilde: Der Arme hat Schnupfen. Ich habe ihm etwas übergezogen. Er muss heute im Trockenen bleiben. Und heute Nacht auch.
+= The poor thing has a cold. I’ve put something warm on it. It has to stay in the dry today. And tonight as well.
+ich: Was ist denn heute Nacht?
+= What’s happening tonight?
+hilde: Nichts. Gar nichts. Was soll denn sein? Frost.
+= Nothing. Nothing at all. What should be happening? Frost.
++thema albert_i17 wenn=f_oben17 gibt=m_a_i17
+# Du kennst doch alle. Wer ist Albert?
+= You know everybody. Who is Albert?
+Hilde liest das Blatt aus zwei Metern Entfernung und ohne Brille. Eine Masche fällt.
+= Hilde reads the sheet from two metres away, without glasses. She drops a stitch.
+hilde: Ach, Kindchen. Das ist doch ihr Mann.
+= Oh, dear. That’s her husband, of course.
+Sie legt die Hand auf den Mund. Dann nimmt sie die Hand weg und legt sie auf deine.
+= She puts her hand over her mouth. Then she takes it away and puts it on yours.
+ich: Auf dem Briefkasten steht aber ein K.
+= But it says K. on the letterbox.
+hilde: Konrad hieß er nur in der Straßenbahn. Da gab es schon einen Albert.
+= He was only called Konrad on the tram. They already had an Albert there.
+hilde: Das hast du nicht von mir. Und frag nicht weiter. Sie hat es doch nur gut gemeint, die Ottilie.
+= You didn’t hear that from me. And don’t ask any more. She only meant well, Ottilie did.
++zeige f_oel17
+hilde: Öl? Ich nehme Butter. Die Katze hilft beim Verteilen.
+= Oil? I use butter. The cat helps to spread it.
++nichts
+hilde: Halt es weiter weg. Dann sehe ich es besser nicht.
+= Hold it further away. I can not see it better then.
+
+@gespraech tarek wenn=!ereignis:abend17
+Tarek steht zwischen den Bienenkästen und hat die Augen zu. Es brummt so, dass man es in den Zähnen spürt.
+= Tarek is standing between the beehives with his eyes closed. The humming is so deep that you can feel it in your teeth.
+tarek: Sie sind seit gestern höher. Ein halber Ton. Das machen sie immer, bevor es kalt wird.
+= They’ve been higher since yesterday. Half a tone. They always do that before it turns cold.
++thema spaten_t17 wenn=thema:milo_schaufel17 gibt=m_sp_t17
+# Hast du einen Spaten für mich?
+= Have you got a spade for me?
+tarek: Ja. Nein. Die Bienen mögen das Geräusch nicht. Dieses „Krsch“. Danach machen sie den ganzen Tag nur noch Moll.
+= Yes. No. The bees don’t like the noise. That “krsh”. After that they only do minor keys all day.
++thema albert_t17 wenn=f_oben17 gibt=m_a_t17
+# Weißt du etwas über Albert?
+= Do you know anything about Albert?
+Er liest. Dann macht er die Augen wieder zu.
+= He reads. Then he closes his eyes again.
+tarek: Ich war elf. Ich habe in der Sitzung etwas gefragt, und dann haben mich alle angesehen, und ich musste hinausgehen. Seitdem spiele ich lieber Geige.
+= I was eleven. I asked something at the meeting, and then everybody looked at me, and I had to leave the room. I’ve preferred playing the violin ever since.
+ich: Was hast du denn gefragt?
+= What did you ask?
+tarek: Das weiß ich nicht mehr. Ich weiß nur noch, wie still es war. Frag nicht. Das haben sie zu mir auch gesagt.
+= I can’t remember. I only remember how quiet it was. Don’t ask. That’s what they told me too.
++zeige f_oel17
+tarek: Wachs. Ich nehme Bienenwachs. Es klingt wärmer.
+= Wax. I use beeswax. It sounds warmer.
++nichts
+tarek: Das hat keinen Ton.
+= That hasn’t got a note.
+
+@gespraech ruediger wenn=!ereignis:abend17
+Rüdiger steht am neuen Teich. Er hat die Hosenbeine hochgekrempelt und misst mit der Hand, wie warm das Wasser ist.
+= Rüdiger is standing by the new pond. He has rolled up his trousers and is testing with his hand how warm the water is.
+ruediger: Dreizehn.
+= Thirteen.
++thema heinz17
+# Freust du dich auf Heinz?
+= Are you looking forward to Heinz?
+ruediger: Morgen. Um zehn.
+= Tomorrow. At ten.
+Er nimmt die Hand aus dem Wasser, wartet eine Minute und steckt sie wieder hinein.
+= He takes his hand out of the water, waits a minute and puts it back in.
+ruediger: Ein Karpfen ist gut. Der geht nicht weg.
+= A carp is good. A carp doesn’t wander off.
++thema dein_spaten17 wenn=thema:milo_schaufel17
+# Dein Spaten hängt noch am Haken.
+= Your spade is still on its hook.
+ruediger: Ja. Wieso?
+= Yes. Why?
+ich: Die anderen haben ihren heute alle dabei.
+= All the others have got theirs with them today.
+Rüdiger denkt nach. Man sieht ihm an, dass er das zum ersten Mal hört.
+= Rüdiger thinks about it. You can see that this is the first he has heard of it.
+ruediger: Mir hat keiner was gesagt. Mir sagt nie einer was.
+= Nobody’s told me anything. Nobody ever tells me anything.
++thema albert_r17 wenn=f_oben17 gibt=m_a_r17
+# Es geht um Albert.
+= It’s about Albert.
+Er liest den halben Brief bis zum Ende. Dann sucht er mit dem Daumen am unteren Rand, als müsste da noch etwas kommen. Dann setzt er den Hut ab.
+= He reads the half letter to the end. Then he feels along the bottom edge with his thumb, as if there ought to be more. Then he takes his hat off.
+ruediger: Montag. Frag mich am Montag.
+= Monday. Ask me on Monday.
+ich: Warum am Montag?
+= Why on Monday?
+ruediger: Dann ist Heinz da.
+= Heinz will be here by then.
++zeige f_oel17
+Er riecht an dem Tropfen auf deinem Finger. Dann hält er seine Hand schnell wieder ins Wasser.
+= He smells the drop on your finger. Then he quickly puts his hand back in the water.
+ruediger: Hm.
+= Hm.
++nichts
+ruediger: Hm.
+= Hm.
+
+@gespraech swantje wenn=!ereignis:abend17
+Swantje hängt die neue „Blattlaus“ auf. Im Haar stecken heute drei Kugelschreiber, einer für jedes Amt.
+= Swantje is putting up the new “Greenfly”. There are three ballpoint pens in her hair today, one for each office she holds.
+swantje: Dreizehn! Endlich ein normaler Mensch. Sag mal, findest du auch, dass heute alle komisch sind?
+= Thirteen! A normal person at last. Tell me, do you think everybody’s being odd today as well?
++thema komisch17
+# Komisch, wie denn?
+= Odd in what way?
+swantje: Arbeitseinsatz, und keiner arbeitet. Ich komme um die Ecke, und fünf Leute reden plötzlich über das Wetter. Alle fünf gleichzeitig. Über dasselbe Wetter!
+= It’s the work party, and nobody’s working. I come round the corner, and five people are suddenly talking about the weather. All five at once. About the same weather!
+swantje: Seit neun Jahren bin ich in diesem Verein, seit September bin ich Vorsitzende, und irgendetwas sagen sie mir nicht. Ich merke das. Ich schreibe eine Zeitung!
+= I’ve been in this society for nine years, I’ve been in the chair since September, and there’s something they’re not telling me. I can tell. I write a newspaper!
++thema rabe_s17 wenn=f_oben17 gibt=m_protokoll17
+# Sagt dir der Name Ottilie Rabe etwas?
+= Does the name Ottilie Rabe mean anything to you?
+swantje: Deine Vorgängerin. Mehr nicht. Wenn ich nach der dreizehn frage, sagt Gisela „Schönes Wetter“ und Hannes „Iss“.
+= The person before you. That’s all. When I ask about thirteen, Gisela says “Lovely weather” and Hannes says “Eat”.
+Sie liest den halben Brief. Man sieht, wie sie innerlich mitschreibt.
+= She reads the half letter. You can see her taking it down in her head.
+swantje: Halm hat das gewusst? Dann steht es im Protokoll. Bei Halm steht alles im Protokoll. Sieh im Vereinsheim nach, im Regal. Mai vor zwölf Jahren.
+= Halm knew about this? Then it’s in the minutes. With Halm, everything is in the minutes. Look in the clubhouse, on the shelf. May, twelve years ago.
++zeige f_spaten17
+swantje: Der Spaten hat Schnupfen? Das drucke ich. Wort für Wort.
+= The spade has a cold? I’m printing that. Word for word.
++zeige f_oel17
+swantje: Ich öle nichts. Ich schreibe auf, was quietscht.
+= I don’t oil anything. I write down what squeaks.
++nichts
+swantje: Kommt auf Seite zwei. Es gibt jetzt eine Seite zwei.
+= That’ll go on page two. There is a page two now.
+
+@stelle schau17 ort=am_schaukasten gibt=f_laus17
+# Die neue „Blattlaus“
+= The new “Greenfly”
+Zwei Seiten, mit Namen darunter. Seit sie unterschreibt, stimmt alles, und seitdem glaubt ihr keiner mehr.
+= Two pages, with a name at the bottom. Since she started signing it everything has been true, and since then nobody has believed her.
+@fakt f_laus17 schrift
+# „Vermischtes“ aus der „Blattlaus“
+= “Miscellaneous” from the “Greenfly”
+Vier kleine Meldungen auf Seite zwei.
+= Four short items on page two.
+- „Die Erdbeeren am Rosenweg wurden wieder angebissen. Der Täter ist offenbar wählerisch.“
+= “The strawberries by the rose path have been bitten into again. The culprit is evidently fussy.”
+- „Der runde Stein am Hauptweg lag am Montag links und am Mittwoch rechts. Bitte liegen lassen.“
+= “The round stone on the main path was on the left on Monday and on the right on Wednesday. Please leave it alone.”
+- „Wer isst nachts den Salat von Parzelle sechs? Im Stehen, so wie es aussieht.“
+= “Who is eating the lettuce on plot six at night? Standing up, by the look of it.”
+- „Heute Nacht letzter Frost. Bitte Tomaten zudecken und sich selbst.“
+= “Last frost tonight. Please cover your tomatoes, and yourselves.”
+
+// ------------------------------------------------------------- Die Dose
+@ziel z_dose17 wenn=f_spaten17 fertig=f_oben17
+# Unter dem Bänkchen ist die Erde locker. Sieh nach, was da liegt.
+= The soil under the little bench is loose. See what is there.
+? Milo kniet schon daneben, mit der gelben Schaufel. Der Weg führt am Schuppen vorbei nach Norden.
+= Milo is already kneeling beside it with the yellow shovel. The path leads north past the shed.
+@stelle grube17 ort=am_bank_13 wenn=f_spaten17,!raetsel:r_dose17
+# Dein Bänkchen
+= Your little bench
+Halm hat es gestrichen, im August. „Trocknet noch“, stand darauf. Damals hast du gedacht, er meint die Farbe.
+= Halm painted it, in August. “Wet paint,” it said. You thought at the time that he meant the paint.
++griff graben17 raetsel=r_dose17
+# Mit der gelben Schaufel graben
+= Dig with the yellow shovel
+@raetsel r_dose17 art=handgriff gibt=f_dose17
+# Unter dem Bänkchen
+= Under the little bench
+Schieb die Erde weg. Vorsichtig, da liegt etwas.
+= Push the soil aside. Carefully, there is something there.
+$ handgriff: "nahaufnahme"
+$ grund: "erde"
+$ rahmen: "grube"
+$ belag: "erde"
+$ menge: 6
+$ streu: ["kiesel", "samen", "laub"]
++ding was=wurzel x=18 y=30 gross=0.9
++fund schnur was=seil x=30 y=70 gross=0.9 sicht=pinsel
+# Eine gespannte Schnur
+= A taut string
+Sie führt vom linken Bein der Bank zum rechten und ist genau in der Mitte geknotet. So vergräbt nur einer.
+= It runs from the left leg of the bench to the right, with a knot exactly in the middle. Only one person buries things like that.
++fund loeffel17 was=loeffel x=74 y=30 gross=0.9 dreh=30 sicht=pinsel
+# Ein Suppenlöffel
+= A soup spoon
+Damit hat er gegraben. Der Spaten gehört in den Schrank, sagt Paragraf acht, und zwar abends um neun.
+= That is what he dug with. Spades belong in the cupboard, says paragraph eight, by nine in the evening.
++fund dose17 was=blechdose x=52 y=50 gross=1.7 sicht=pinsel
+# Eine Blechdose
+= A tin box
+Früher waren Kekse darin. Der Deckel ist rundherum mit Klebeband zugeklebt, ohne eine einzige Falte.
+= It used to have biscuits in it. The lid has been taped down all the way round, without a single crease.
++ende
+Milo klopft auf den Deckel. „Vielleicht sind die Kekse noch drin“, sagt er, und er meint es ernst.
+= Milo knocks on the lid. “Maybe the biscuits are still in it,” he says, and he means it.
+@fakt f_dose17 ding
+# Halms Dose
+= Halm’s tin
+Sie lag genau in der Mitte unter dem Bänkchen. Halm hat sie im August vergraben, mit Schnur und Suppenlöffel, kurz bevor er dich angerufen hat.
+= It was exactly in the middle, under the little bench. Halm buried it in August, with a string and a soup spoon, just before he rang you.
+
+@stelle deckel17 ort=am_bank_13 wenn=raetsel:r_dose17,!f_oben17
+# Die Keksdose
+= The biscuit tin
+Etwas raschelt darin. Es sind keine Kekse. Milo trägt es mit Fassung.
+= Something is rustling inside. It isn’t biscuits. Milo bears it well.
++griff auf17 gibt=f_halm17,f_oben17,m_plan17
+# Den Deckel abnehmen
+= Take off the lid
+Acht Papiertütchen mit Samen, sauber beschriftet. Ein Plan von einem Beet. Und ein Blatt mit runder, grüner Schrift, das zu kurz ist.
+= Eight little paper bags of seeds, neatly labelled. A plan of a garden bed. And a sheet in round green handwriting that is too short.
+@fakt f_halm17 schrift
+# Ein Zettel im Deckel
+= A note inside the lid
+Mit dem Lineal abgerissen, wie immer bei ihm.
+= Torn off along a ruler, as always with him.
+- „Elf Jahre nicht gefragt. Ich auch nicht.“
+= “Eleven years without asking. I didn’t either.”
+- „Nummer eins auf der Liste fragt beruflich.“
+= “Number one on the list asks for a living.”
+- „Wer diese Dose findet, soll es besser machen. S. H.“
+= “Whoever finds this tin should do better. S. H.”
+@fakt f_oben17 schrift
+# Die obere Hälfte
+= The top half
+Runde Schrift, grüne Tinte. Unten ist das Blatt gerade abgeschnitten. An einer Stelle hopst der Schnitt.
+= Round handwriting, green ink. The sheet has been cut off straight at the bottom. In one place the cut gives a little hop.
+- „An die Nachfolge auf Parzelle dreizehn.“
+= “To whoever comes next on plot thirteen.”
+- „Der Boden ist gut, der Zaun ist schief, und die Pumpe braucht Zuspruch.“
+= “The soil is good, the fence is crooked, and the pump needs encouragement.”
+- „Unter dem Flieder liegt Albert. Ich habe ihn selbst eingegraben, am letzten Sonntag im Oktober.“
+= “Under the lilac lies Albert. I put him in the ground myself, on the last Sunday in October.”
+- „Es ging ganz leicht. Er hat sich nicht gewehrt.“
+= “It was quite easy. He didn’t struggle.”
+
+@ereignis liest17 wenn=f_oben17
+# Er hat sich nicht gewehrt
+= He didn’t struggle
+Du liest es zweimal. Milo liest es über deinen Arm hinweg einmal, aber laut.
+= You read it twice. Milo reads it once, over your arm, but aloud.
+Dann seht ihr beide zum Flieder. Er blüht. Er blüht wirklich sehr gut.
+= Then you both look at the lilac. It is in bloom. It really is doing very well.
+milo: Dreizehn? Da wollten wir doch die Erdbeeren hinpflanzen.
+= Thirteen? That’s where we were going to plant the strawberries.
+ich: Das müssen wir noch einmal besprechen.
+= We’ll have to talk about that again.
++personen milo=an_den_nesseln
+
+@gespraech milo wenn=raetsel:r_dose17,!ereignis:abend17
+Milo zieht Handschuhe an, die ihm bis zum Ellbogen gehen. Er sieht aus wie ein sehr kleiner Schweißer.
+= Milo is putting on gloves that reach up to his elbows. He looks like a very small welder.
++thema albert_m17 wenn=f_oben17
+# Was denkst du über Albert?
+= What do you think about Albert?
+milo: Dass man ihn fragen müsste. Aber das geht ja nicht. Oder Ottilie. Fragt die mal einer?
+= That somebody ought to ask him. But you can’t, can you? Or Ottilie. Has anybody asked her?
+ich: Es sieht nicht so aus.
+= It doesn’t look like it.
+milo: Komisch. Ich hätte als Erstes die gefragt, die es aufgeschrieben hat.
+= Funny. I’d have asked the person who wrote it down first of all.
++zeige f_oel17
+milo: Riecht wie das Zeug, mit dem Mama unsere Küche macht.
+= Smells like the stuff Mum does our kitchen with.
++zeige f_laus17
+milo: Einer isst Salat im Stehen? Mach ich auch immer.
+= Somebody eats lettuce standing up? I always do that too.
++nichts
+milo: Hältst du mal? Nein, andersrum. Du hältst mir das hin.
+= Can you hold this? No, the other way round. You’re holding that out to me.
+
+// ------------------------------------------------------------- Alle sagen dasselbe
+@ziel z_fragen17 wenn=f_oben17 fertig=f_fragnicht17
+# Wer war Albert? Zeig den halben Brief herum.
+= Who was Albert? Show the half letter around.
+? Frag alle, die heute keinen Spaten verleihen wollten, und Rüdiger am Teich.
+= Ask everybody who wouldn’t lend you a spade today, and Rüdiger by the pond.
+? Es sind sechs: Walter, Hannes, Gisela, Hilde, Tarek und Rüdiger.
+= There are six of them: Walter, Hannes, Gisela, Hilde, Tarek and Rüdiger.
+@ereignis fragnicht17 wenn=m_a_w17,m_a_h17,m_a_g17,m_a_i17,m_a_t17,m_a_r17 gibt=f_fragnicht17
+# Fünfmal „Frag nicht“
+= “Don’t ask”, five times
+Fünf Leute haben dir dasselbe gesagt, und alle fünf waren dabei ungewöhnlich nett. Nur einer hat gesagt: am Montag.
+= Five people have told you the same thing, and all five were unusually kind about it. Only one of them said: on Monday.
+Du hast in deinem Beruf schon viel Schweigen gehört. Trotziges, ängstliches, teures. Dieses hier ist neu. Es ist höflich.
+= You have heard a lot of silence in your job. Defiant, frightened, expensive. This one is new. It is polite.
+@fakt f_fragnicht17 aussage
+# Ein höfliches Schweigen
+= A polite silence
+Walter, Hannes, Gisela, Hilde und Tarek sagen: „Frag nicht.“ Hilde sagt noch mehr: Albert sei Ottilies Mann.
+= Walter, Hannes, Gisela, Hilde and Tarek say: “Don’t ask.” Hilde says a little more: Albert was Ottilie’s husband.
+- Rüdiger sagt etwas anderes: „Frag mich am Montag.“
+= Rüdiger says something different: “Ask me on Monday.”
+
+// ------------------------------------------------------------- Das Protokoll
+@ziel z_protokoll17 wenn=m_protokoll17 fertig=f_protokoll17
+# Such das Protokoll vom Mai vor zwölf Jahren.
+= Look for the minutes from May, twelve years ago.
+? Die Ordner stehen im Vereinsheim, links im Regal.
+= The files are in the clubhouse, on the shelf on the left.
+@ziel z_swantje17 wenn=f_oben17 fertig=m_protokoll17
+# Halm hat von Albert gewusst. Vielleicht weiß die neue Vorsitzende mehr.
+= Halm knew about Albert. Perhaps the new chairwoman knows more.
+? Swantje steht am Schaukasten und hängt ihre Zeitung auf.
+= Swantje is by the display case, putting up her newspaper.
+@stelle regal17 ort=am_ordnerregal wenn=m_protokoll17
+# Zweiundzwanzig Jahre Halm
+= Twenty-two years of Halm
+Jeder Ordner ist gleich dick. Er muss am Jahresende Seiten dazugelegt haben, damit es passt.
+= Every file is the same thickness. He must have added pages at the end of the year to make it come out right.
++griff mai17 gibt=f_protokoll17
+# Den Mai vor zwölf Jahren aufschlagen
+= Open May, twelve years ago
+Drei Punkte über Hecken, einer über Heizdecken. Und dann eine halbe Seite, auf der die Schrift kleiner wird.
+= Three items about hedges, one about electric blankets. And then half a page on which the writing gets smaller.
+@fakt f_protokoll17 schrift
+# Sitzung im Mai, vor zwölf Jahren
+= Meeting in May, twelve years ago
+In Halms Handschrift, mit Rand. „Entschuldigt fehlt: Rüdiger. Zahnarzt.“
+= In Halm’s handwriting, with a margin. “Apologies for absence: Rüdiger. Dentist.”
+- „Punkt fünf: Ein Schreiben zu Parzelle dreizehn wird verlesen.“
+= “Item five: A letter concerning plot thirteen is read out.”
+- „Hilde erklärt, wer Albert ist. Danach wird geschwiegen. Dauer: elf Minuten.“
+= “Hilde explains who Albert is. After that there is silence. Duration: eleven minutes.”
+- „Ein Kind fragt, ob Albert schon wach ist. Das Kind geht spielen.“
+= “A child asks whether Albert is awake yet. The child goes out to play.”
+- „Beschluss, einstimmig: Es wird nicht gefragt. Die Parzelle bleibt frei.“
+= “Resolved unanimously: No questions will be asked. The plot will be left empty.”
+
+@ereignis elfjahre17 wenn=f_protokoll17
+# Nummer eins auf der Liste
+= Number one on the list
+Du setzt dich auf den Fußboden, zwischen die Ordner.
+= You sit down on the floor among the files.
+Elf Jahre lang stand dein Name ganz oben auf der Warteliste. Jedes Frühjahr hast du angerufen, und jedes Frühjahr sagte jemand: „Leider nichts frei.“
+= For eleven years your name was at the top of the waiting list. You rang every spring, and every spring somebody said: “Nothing available, I’m afraid.”
+Es war die ganze Zeit etwas frei. Sie wollten dir nur ersparen, dass du es erfährst.
+= There was something available the whole time. They just wanted to spare you finding out why.
+
+// ------------------------------------------------------------- Anruf bei Marlies
+@ziel z_marlies17 wenn=f_zweiter17 fertig=f_buch17
+# Marlies hat die Bücher. Ruf sie an, obwohl du frei hast.
+= Marlies has the books. Ring her, even though it is your day off.
+? Das Telefon steht im Vereinsheim, auf einem eigenen Tisch.
+= The telephone is in the clubhouse, on a table of its own.
+@stelle telefon17 ort=am_heimtelefon wenn=f_zweiter17,!f_buch17
+# Das Telefon im Vereinsheim
+= The clubhouse telephone
+Daneben liegt eine Liste, wer wann wen angerufen hat. Jutta ist fort, aber die Liste wird weiter geführt.
+= Beside it lies a list of who rang whom and when. Jutta has gone, but the list is still being kept.
++griff anruf17 gibt=f_buch17
+# In der Detektei anrufen
+= Ring the agency
+marlies: Guten Tag. Hier ist die Detektei. Sie haben heute frei, und trotzdem sind Sie dran. Gibt es Kuchen?
+= Good afternoon. This is the agency. It’s your day off, and here you are all the same. Is there cake?
+ich: Buch achtundachtzig, erster Eintrag. Was steht da?
+= Book eighty-eight, first entry. What does it say?
+marlies: Was: ein Brief, untere Hälfte. Wem: der Nachfolge auf Parzelle dreizehn. Wo: Regal neun. Und dort, wo „Von wem“ stand, ist wieder nichts. Lauter kleine Löcher.
+= What: a letter, lower half. Whose: whoever comes next on plot thirteen. Where: shelf nine. And where it used to say who it came from, there is nothing again. Just a lot of little holes.
+marlies: Eingetragen im April, vor zwölf Jahren, an einem Donnerstag. Es ist das erste, was sie mit achtundachtzig aufgeschrieben hat.
+= Entered in April, twelve years ago, on a Thursday. It’s the first thing she wrote down when she was eighty-eight.
+ich: Also war an diesem Donnerstag jemand bei Hedda.
+= So somebody was with Hedda that Thursday.
+marlies: Jemand aus Ihrem Garten. Nehmen Sie eine Jacke mit. Es gibt Frost.
+= Somebody from your gardens. Take a jacket. There’ll be frost.
+@fakt f_buch17 schrift
+# Buch achtundachtzig, erster Eintrag
+= Book eighty-eight, first entry
+Hedda schreibt seit Jahrzehnten auf, was Leuten fehlt. Früher gab es dazu eine vierte Spalte: Von wem. Sie ist abgetrennt.
+= For decades Hedda has written down what is missing from people’s lives. There used to be a fourth column: who asked for it. It has been cut off.
+- Eingetragen im April vor zwölf Jahren, an einem Donnerstag
+= Entered in April, twelve years ago, on a Thursday
+- Wer den Brief hat kürzen lassen, war an diesem Tag im Haus am Hang.
+= Whoever had the letter shortened was at Hillside House that day.
+
+// ------------------------------------------------------------- Ottilies Beet
+@ziel z_beet17 wenn=m_plan17 fertig=raetsel:r_beet17
+# In der Dose lagen Samen und ein Plan. Säe das Beet so, wie Ottilie es wollte.
+= There were seeds and a plan in the tin. Sow the bed the way Ottilie wanted it.
+? Das umgegrabene Beet liegt gleich beim Bänkchen.
+= The dug-over bed is right by the little bench.
+@stelle beet17 ort=am_beet_13 wenn=m_plan17,!raetsel:r_beet17
+# Das alte Beet
+= The old bed
+Die Erde ist schwarz und krümelt. „Der Boden ist gut“, hat sie geschrieben. Sie hat recht.
+= The soil is black and crumbly. “The soil is good,” she wrote. She is right.
++griff saeen17 raetsel=r_beet17
+# Acht Tütchen und ein Plan
+= Eight little bags and a plan
+@raetsel r_beet17 art=handgriff gibt=f_beet17
+# Ottilies Beetplan
+= Ottilie’s bed plan
+Pflanz das Beet nach Ottilies Plan.
+= Plant the bed the way Ottilie planned it.
+$ handgriff: "tischordnung"
+$ bild: "beet"
+$ oben: 4
+$ unten: 4
++gast tomate
+# Tomaten
+= Tomatoes
++gast basilikum
+# Basilikum
+= Basil
++gast zwiebel
+# Zwiebeln
+= Onions
++gast bohne
+# Bohnen
+= Beans
++gast moehre
+# Möhren
+= Carrots
++gast salat
+# Salat
+= Lettuce
++gast erdbeere
+# Erdbeeren
+= Strawberries
++gast loewenzahn
+# Löwenzahn
+= Dandelions
++marke flieder bei=0
+# Flieder, Albert
+= Lilac, Albert
++marke pumpe bei=3,4
+# Pumpe
+= Pump
++regel bei=loewenzahn,flieder
+Löwenzahn zu Albert an den Flieder.
+= Dandelions by the lilac, with Albert.
++regel gegenueber=salat,loewenzahn
+Salat gegenüber. Den mag er auch.
+= Lettuce opposite. He likes that too.
++regel bei=erdbeere,pumpe
+Erdbeeren an die Pumpe, weit weg von Albert. Er kann sich nicht beherrschen.
+= Strawberries by the pump, far from Albert. He can’t control himself.
++regel bei=tomate,pumpe
+Tomaten auch an die Pumpe. Immer Durst.
+= Tomatoes by the pump too. Always thirsty.
++regel neben=basilikum,tomate
+Basilikum neben die Tomaten.
+= Basil next to the tomatoes.
++regel zwischen=moehre,zwiebel,salat
+Möhren zwischen Zwiebeln und Salat.
+= Carrots between onions and lettuce.
++regel nicht=bohne,zwiebel
+Bohnen nie neben Zwiebeln. Alter Streit.
+= Beans never next to onions. Old quarrel.
++ende
+Acht Reihen, acht Schildchen. Du hast noch nie etwas gepflanzt. Du siehst eine Weile auf die Erde und wartest. Es geschieht nichts. Milo sagt, das sei normal.
+= Eight rows, eight little labels. You have never planted anything before. You look at the soil for a while and wait. Nothing happens. Milo says that’s normal.
+@fakt f_beet17 schrift
+# Ein Plan für das nächste Frühjahr
+= A plan for next spring
+Ottilie hat ihn am selben Sonntag gezeichnet, an dem sie Albert eingegraben hat. Es steht dabei, was er mag und wovon er sich fernhalten soll.
+= Ottilie drew it on the very Sunday she put Albert in the ground. It says what he likes and what he should be kept away from.
+- Löwenzahn und Salat: gern
+= Dandelions and lettuce: gladly
+- Erdbeeren: „Er kann sich nicht beherrschen.“
+= Strawberries: “He can’t control himself.”
+
+// ------------------------------------------------------------- Der Stein
+@stelle stein17 ort=am_flieder wenn=raetsel:r_dose17,!ereignis:abend17
+# Ein runder Stein
+= A round stone
+Er liegt im Gras vor dem Flieder, groß wie ein Brot, mit einem Muster aus lauter Kacheln. Die Sonne hat ihn warm gemacht.
+= It is lying in the grass in front of the lilac, as big as a loaf, with a pattern like little tiles. The sun has warmed it.
++griff tasse17 gibt=m_tasse17
+# Deine Tasse darauf abstellen
+= Put your mug on it
+Sie steht etwas schief, aber sie steht. Endlich ein Gartentisch.
+= It is a bit crooked, but it stands. A garden table at last.
+„Der lag vorhin noch an der Pumpe“, sagt Milo. Du sagst, das könne nicht sein. Auf Steine ist Verlass.
+= “That was over by the pump earlier,” says Milo. You tell him that can’t be. You can rely on stones.
+
+// ------------------------------------------------------------- Beim Unkraut
+@ziel z_nesseln17 wenn=f_fragnicht17 fertig=ereignis:nesseln17
+# Milo kämpft allein gegen die Brennnesseln. Hilf ihm.
+= Milo is fighting the nettles on his own. Help him.
+? Er steht links vom Bänkchen, dort, wo es grün wird.
+= He is to the left of the little bench, where it turns green.
+@stelle nessel_ort17 ort=an_den_nesseln wenn=f_fragnicht17,!ereignis:nesseln17
+# Brennnesseln, elf Jahre alt
+= Nettles, eleven years old
+Milo hat sieben geschafft. Es sind noch ungefähr vierhundert.
+= Milo has done seven. There are about four hundred to go.
++griff ziehen17
+# Mit anpacken
+= Lend a hand
+Man muss ganz unten zugreifen und dann nicht mehr zögern. Es ist wie bei einem Verhör.
+= You have to grip right at the bottom and then not hesitate. It is like an interview.
+@ereignis nesseln17 wenn=griff:nessel_ort17.ziehen17
+# Der Eimer
+= The bucket
+Ihr zieht eine Weile nebeneinander. Es ist warm, und die Bienen sind einen halben Ton zu hoch.
+= You pull side by side for a while. It is warm, and the bees are half a tone too high.
+milo: Warum sagen die alle „Frag nicht“?
+= Why do they all say “Don’t ask”?
+ich: Weil sie glauben, dass es dann jemandem wehtut.
+= Because they think it will hurt somebody if you do.
+milo: Ach so. Ja. Ich hab Mama auch noch nie nach meinem Papa gefragt. Da wird sie immer so leise.
+= Oh, right. Yes. I’ve never asked Mum about my dad either. It always makes her go so quiet.
+Er zieht mit beiden Händen, die Wurzel gibt nach, und er sitzt im Gras.
+= He pulls with both hands, the root gives way, and he is sitting in the grass.
+milo: Gibst du mir mal den Eimer?
+= Can you pass me the bucket?
+Du gibst ihm den Eimer.
+= You pass him the bucket.
+
+// ------------------------------------------------------------- Der Abend
+@ereignis abend17 wenn=ereignis:nesseln17,raetsel:r_beet17,f_protokoll17,f_buch17,raetsel:r_kasten17 zeit=abend zu=an_der_bank_imbiss
+# Suppe für alle
+= Soup for everybody
+Um sieben stehen die Schüsseln auf dem Tisch. Alle sind da, außer Rüdiger. Er wärmt den Teich vor.
+= At seven the bowls are on the table. Everybody is there except Rüdiger. He is warming up the pond.
+ich: Morgen früh grabe ich unter dem Flieder um.
+= Tomorrow morning I’m going to dig over the ground under the lilac.
+Fünf Löffel bleiben in der Luft stehen. Der sechste gehört Swantje. Sie sieht von einem zum anderen und greift sich ins Haar.
+= Five spoons stop in mid-air. The sixth is Swantje’s. She looks from one to the next and reaches into her hair.
+walter: Da ist kein guter Boden.
+= That’s not good soil there.
+hannes: Viel zu voll. Mit Wurzeln! Wurzeln, meine ich.
+= Much too full. Of roots! Roots, I mean.
+gisela: Man stört einen Flieder nicht in der Blüte.
+= One does not disturb a lilac in bloom.
+hilde: Und wo schläfst du heute, Kindchen?
+= And where are you sleeping tonight, dear?
+ich: Auf meinem Bänkchen. Einer muss ja die Tomaten zudecken.
+= On my bench. Somebody has to cover the tomatoes.
+Es wird sehr still. Du siehst heimlich auf die Uhr. Es sind keine elf Minuten, aber man merkt, dass sie Übung haben.
+= It goes very quiet. You glance at your watch. It isn’t eleven minutes, but you can tell they have had practice.
+Um acht gähnen alle. Um neun ist das Licht aus. So früh ist in diesem Verein noch nie jemand schlafen gegangen.
+= At eight everybody yawns. At nine the lights are out. Nobody in this society has ever gone to bed that early.
++personen milo=am_heimsofa swantje=am_schreibtisch_swantje hannes=am_lehmofen gisela=auf_der_rosenbank hilde=am_korbstuhl tarek=an_den_bienenkaesten walter=im_heckengarten ruediger=am_teich
+
+// ============================================================= Zweiter Akt: Fünf Spaten im Mondlicht
+@ziel z_bank17 wenn=ereignis:abend17 fertig=ereignis:nacht17
+# Die erste Nacht im eigenen Garten. Setz dich auf dein Bänkchen und tu nichts.
+= Your first night in your own garden. Sit down on your little bench and do nothing.
+? Nach Norden, am Schuppen vorbei, durch das schiefe Tor.
+= North, past the shed, through the crooked gate.
+@stelle bank_n17 ort=am_bank_13 wenn=ereignis:abend17,!ereignis:nacht17
+# Zwei Plätze
+= Two seats
+Die Decke reicht für beide. Du legst deinen Hut auf den anderen Platz.
+= The blanket is big enough for both. You put your hat on the other one.
++griff sitzen17
+# Sitzen bleiben
+= Stay seated
+Man hört das Gras. Man hört die Straßenbahn wenden, ganz hinten, und wieder losfahren. Du hast elf Jahre auf diesen Platz gewartet und fängst gerade erst damit an, darauf zu sitzen.
+= You can hear the grass. You can hear the tram turning round, far away, and setting off again. You waited eleven years for this seat, and you are only just starting to sit on it.
+@ereignis nacht17 wenn=griff:bank_n17.sitzen17 zeit=nacht zu=am_bank_13
+# Halb zwölf
+= Half past eleven
+Du wachst auf, weil es kalt ist. Der Mond scheint auf das Beet, auf die Pumpe und auf eine leere Stelle im Gras.
+= You wake up because it is cold. The moon is shining on the bed, on the pump and on an empty place in the grass.
+Der Stein ist weg. Deine Tasse auch.
+= The stone has gone. So has your mug.
+Und am Vereinsheim blinkt eine Taschenlampe. Dreimal kurz. Das ist Milo, oder ein sehr aufgeregtes Glühwürmchen.
+= And over at the clubhouse a torch is flashing. Three short ones. That is Milo, or a very excited glow-worm.
++personen milo=am_schaukasten hannes=- walter=- hilde=- tarek=- gisela=an_der_rosenreihe
+
+@ziel z_blinkt17 wenn=ereignis:nacht17 fertig=thema:milo_gesehen17
+# Milo gibt dir Zeichen. Geh zu ihm, aber leise.
+= Milo is signalling to you. Go to him, but quietly.
+? Er steht am Schaukasten, vor dem Vereinsheim.
+= He is by the display case, outside the clubhouse.
+@gespraech milo wenn=ereignis:nacht17,!raetsel:r_folgen17
+Milo steht im Schlafanzug auf dem Hauptweg. Darüber trägt er Swantjes Strickjacke, sie geht ihm bis zu den Fröschen.
+= Milo is standing on the main path in his pyjamas. Over them he is wearing Swantje’s cardigan, which comes down to the frogs.
++thema gesehen17
+# Was hast du gesehen?
+= What did you see?
+milo: Erst Walter. Der ist am Fenster vorbei, ganz langsam. Dann Hannes, mit einem Topf. Dann Hilde und Tarek, eingehakt. Und alle hatten einen Spaten!
+= Walter first. He went past the window, really slowly. Then Hannes, with a pot. Then Hilde and Tarek, arm in arm. And they all had spades!
+milo: Gisela fehlt noch. Die schreibt den Rosen gerade einen Zettel, dass sie gleich wiederkommt.
+= Gisela’s still to come. She’s just writing the roses a note to say she’ll be right back.
+ich: Und wohin sind sie gegangen?
+= And where did they go?
+milo: Das ging nicht. Von hier sieht man nur bis zur Ecke. Du bist doch die Detektei!
+= Couldn’t see. You can only see as far as the corner from here. You’re the detective agency!
++nichts
+milo: Pst. Später.
+= Shh. Later.
+
+@ziel z_folgen17 wenn=thema:milo_gesehen17 fertig=raetsel:r_folgen17
+# Gisela zieht gerade ihre Handschuhe an. Geh ihr nach.
+= Gisela is just putting on her gloves. Follow her.
+? Warte am Rosentor, bis sie herauskommt. Bleib weit genug hinter ihr.
+= Wait by the rose gate until she comes out. Stay well behind her.
+@stelle rosentor17 ort=auf_der_wegbank wenn=thema:milo_gesehen17,!raetsel:r_folgen17
+# Die Bank am Hauptweg
+= The bench on the main path
+Von hier sieht man das Rosentor, und das Rosentor sieht einen nicht.
+= You can see the rose gate from here, and the rose gate can’t see you.
++griff nach17 raetsel=r_folgen17
+# Warten und dann hinterher
+= Wait, then go after her
+@raetsel r_folgen17 art=schleichen
+# Eine Dame mit Spaten
+= A lady with a spade
+Gisela geht nie gebückt. Sie trägt den Spaten unter dem Mantel wie eine Handtasche. Sieh, wohin sie geht.
+= Gisela never stoops. She is carrying the spade under her coat like a handbag. See where she goes.
+$ art: "folgen"
+$ wer: "gisela"
+$ start: "an_der_rosenreihe"
+$ schwer: "mittel"
+$ ich: "auf_der_wegbank"
+$ weg: [{"ort": "rosen_tor", "pause": 2}, {"ort": "am_schaukasten", "pause": 2, "umdrehen": true}, {"ort": "an_den_briefkaesten", "pause": 2}, {"ort": "gartenweg_luecke", "pause": 1, "umdrehen": true}, {"ort": "tor_13", "pause": 2, "umdrehen": true}, {"ort": "am_flieder", "pause": 2}]
++entdeckt
+gisela: Ich kann nicht schlafen, mein Schatz. Ich gehe ein wenig mit meinem Spaten spazieren.
+= I can’t sleep, my dear. I’m just taking my spade for a little walk.
+Sie wartet, bis du weit genug weg bist. Sie hat sehr viel Haltung und sehr viel Zeit.
+= She waits until you are far enough away. She has a great deal of bearing and a great deal of time.
++verloren
+Der Hauptweg ist leer. Nur ein Kiesel rollt noch. Du gehst zurück, und nach einer Weile kommt sie wieder aus dem Rosentor. Sie hat die Thermoskanne vergessen.
+= The main path is empty. Only one pebble is still rolling. You go back, and after a while she comes out of the rose gate again. She forgot her flask.
+? An den Toren sieht sie sich um. Bleib dann stehen, am besten im Schatten.
+= She looks round at the gates. Stop when she does, preferably in the shade.
+
+@ereignis treffen17 wenn=raetsel:r_folgen17 zu=am_beet_13 gibt=f_leer17
+# Unter dem Flieder
+= Under the lilac
+Sie geht durch dein Tor. Es quietscht, und jemand flüstert: „Pst!“ Dann flüstern vier andere: „Selber pst!“
+= She goes through your gate. It squeaks, and somebody whispers: “Shh!” Then four others whisper: “Shh yourself!”
+Unter deinem Flieder stehen fünf Leute mit fünf Decken und fünf Spaten. Hilde hält die Laterne. Sie hat die Augen zu, damit sie nichts gesehen hat.
+= Under your lilac stand five people with five blankets and five spades. Hilde is holding the lantern. She has her eyes shut so that she won’t have seen anything.
+walter: Es ist nicht das, was du denkst.
+= It isn’t what you think.
+ich: Ihr wollt Albert wegbringen, bevor ich morgen hier grabe.
+= You want to move Albert before I start digging here tomorrow.
+walter: Dann ist es doch das.
+= Then it is.
+gisela: Er sollte unter meinen Birnbaum. Dort hätte er Gesellschaft, und du hättest deine Erdbeeren.
+= He was to go under my pear tree. He would have had company there, and you would have had your strawberries.
+hannes: Wir haben eine Decke für ihn. Und Suppe für danach.
+= We’ve got a blanket for him. And soup for afterwards.
+tarek: Er ist aber nicht da.
+= But he isn’t here.
+Alle sehen in das Loch. Es ist einen Meter tief und sehr ordentlich. Drinnen sind Wurzeln und eine flache Holzkiste, kaum größer als ein Brotkasten.
+= Everybody looks into the hole. It is a metre deep and very neat. In it there are roots and a flat wooden box, hardly bigger than a bread bin.
+hannes: Au! Wer legt denn hier einen Stein hin? Und wer stellt da eine Tasse drauf?
+= Ow! Who leaves a stone lying around here? And who puts a mug on it?
++personen gisela=am_flieder walter=24.5/5.5 hannes=23.5/6.5 hilde=26.5/5.5 tarek=22.5/4.5 milo=am_bank_13 swantje=- ruediger=am_teich
+
+@ziel z_kiste17 wenn=ereignis:treffen17 fertig=f_kiste17
+# Sieh dir an, was im Loch liegt.
+= Take a look at what is in the hole.
+? Direkt vor dem Flieder.
+= Right in front of the lilac.
+@stelle loch17 ort=am_flieder wenn=ereignis:treffen17
+# Ein sehr ordentliches Loch
+= A very neat hole
+Rechte Winkel, glatte Wände. Halm hätte es ausgemessen und dann genickt.
+= Right angles, smooth walls. Halm would have measured it and then nodded.
++griff kiste_g17 gibt=f_kiste17
+# Die Holzkiste herausholen
+= Lift out the wooden box
+Sie ist leicht. Drinnen liegen altes Laub und Stroh, zu einer Mulde gedrückt. An der Seite steht mit Bleistift: „Oben. Bitte nicht stürzen. O. R.“
+= It is light. Inside are old leaves and straw, pressed into a hollow. On the side somebody has written in pencil: “This way up. Please do not turn over. O. R.”
+Der Deckel hat ein Loch, so groß wie ein Teller. Die Splitter zeigen nach außen.
+= There is a hole in the lid, the size of a plate. The splinters point outwards.
+hannes: So klein war er doch gar nicht.
+= But he wasn’t as small as that.
+Es ist das Klügste, was in dieser Nacht jemand gesagt hat. Er merkt es nur nicht.
+= It is the cleverest thing anybody has said tonight. He just doesn’t notice.
+@fakt f_leer17 ding
+# Unter dem Flieder liegt niemand
+= Nobody is lying under the lilac
+Fünf Leute haben einen Meter tief gegraben, weil sie Albert vor dir in Sicherheit bringen wollten. Es ist aber keiner da.
+= Five people dug down a metre because they wanted to move Albert somewhere safe before you found him. But nobody is there.
+@fakt f_kiste17 ding
+# Eine Kiste mit Loch
+= A box with a hole in it
+Kaum größer als ein Brotkasten, mit Laub und Stroh gepolstert. Der Deckel ist von innen aufgebrochen.
+= Hardly bigger than a bread bin, lined with leaves and straw. The lid has been broken open from the inside.
+
+// ------------------------------------------------------------- Mitternachtssuppe
+@ziel z_albert17 wenn=f_kiste17 fertig=raetsel:r_albert17
+# Jetzt reden sie. Lass dir von jedem erzählen, was er über Albert weiß.
+= Now they are talking. Ask each of them what they know about Albert.
+? Frag alle fünf, wie Albert war. Es wird warm gegessen.
+= Ask all five of them what Albert was like. Hot food will be served.
+? Leg danach auf dem Bänkchen auseinander, was zu einem Mann mit Hut passt und was nicht.
+= Then sort out on the little bench what fits a man with a hat and what doesn’t.
+@gespraech gisela wenn=ereignis:treffen17,!ereignis:wer17
+Gisela hat ihren Spaten in die Erde gesteckt und stützt sich darauf wie auf einen Spazierstock.
+= Gisela has stuck her spade in the ground and is leaning on it as if it were a walking stick.
++thema wie_g17 wenn=f_kiste17 gibt=f_al_g17
+# Wie war Albert?
+= What was Albert like?
+gisela: Er hat meine Erdbeeren angebissen. Jede ein Mal. Ich habe ihn nie dabei gesehen. Ottilie stand morgens am Tor und hat sich für ihn entschuldigt.
+= He used to bite my strawberries. Each of them once. I never saw him do it. Ottilie would stand at the gate in the morning and apologise for him.
+gisela: „Er schämt sich“, hat sie gesagt. „Er hat gleich den Kopf eingezogen.“ Ein erwachsener Mann!
+= “He’s ashamed of himself,” she said. “He pulled his head right in.” A grown man!
++thema konrad_g17 wenn=f_kiste17
+# Und Konrad?
+= And Konrad?
+gisela: Konrad hat mir den Zaun gestrichen, zwei Tage lang, mit dem Hut auf dem Kopf. Er hat die ganze Zeit gepfiffen. Das war er auch. Ein Mensch besteht ja aus mehreren Stücken.
+= Konrad painted my fence for me, two whole days, with his hat on. He whistled all the time. That was him as well. A person does consist of several parts, after all.
++nichts
+gisela: Bitte. Es ist Mitternacht.
+= Please. It is midnight.
+@gespraech hannes wenn=ereignis:treffen17,!ereignis:wer17
+Hannes schöpft Suppe aus. Er hat sechs Schüsseln mitgebracht, für fünf Leute und einen, der sich hinlegt.
+= Hannes is ladling out soup. He has brought six bowls, for five people and one who is lying down.
++thema wie_h17 wenn=f_kiste17 gibt=f_al_h17
+# Wie war Albert?
+= What was Albert like?
+hannes: Zum Einstand hab ich ihm Salat über den Zaun gestellt. Am Morgen war er weg. Bis auf den Teller. Ottilie hat gesagt: „Er isst im Stehen, und er bedankt sich nie. Das ist bei ihm ein Lob.“
+= When I moved in I put some lettuce over the fence for him. In the morning it was gone. Except for the plate. Ottilie said: “He eats standing up, and he never says thank you. With him that’s praise.”
+hannes: Ich hab gedacht: So einen Gast wünscht man sich.
+= I thought: That’s the kind of guest you wish for.
++nichts
+hannes: Pass auf, das wird Suppe.
+= Careful, that’ll turn into soup.
+@gespraech walter wenn=ereignis:treffen17,!ereignis:wer17
+Walter hat die Decke zusammengelegt, Kante auf Kante. Er weiß nicht, wohin damit.
+= Walter has folded up the blanket, edge to edge. He doesn’t know what to do with it.
++thema wie_w17 wenn=f_kiste17 gibt=f_al_w17
+# Wie war Albert?
+= What was Albert like?
+walter: Pünktlich nicht. Abends hat sie ihn gerufen. „Albert, komm rein, es wird kühl.“ Und dann hab ich gewartet, ob ich die Tür höre. Eine halbe Stunde hat das gedauert. Für zwölf Meter!
+= Not punctual. She’d call him in the evening. “Albert, come in, it’s getting chilly.” And then I’d wait to hear the door. Half an hour, it took. For twelve metres!
+walter: Dabei hat er die Linie vier gefahren, und die kam immer auf die Minute. Ich hab gedacht: Zu Hause lässt er sich eben Zeit.
+= And yet he drove the number four, and that was always on time to the minute. I thought: He just takes his time at home.
++nichts
+walter: Heute nicht. Heute trag ich höchstens noch die Decke.
+= Not tonight. The most I’ll carry tonight is this blanket.
+@gespraech hilde wenn=ereignis:treffen17,!ereignis:wer17
+Hilde hat die Laterne abgestellt und die Augen wieder auf. „Ich habe nichts gesehen“, sagt sie. „Aber die Suppe ist zu dünn.“
+= Hilde has put down the lantern and opened her eyes again. “I didn’t see a thing,” she says. “But the soup is too thin.”
++thema wie_i17 wenn=f_kiste17 gibt=f_al_i17
+# Wie war Albert?
+= What was Albert like?
+hilde: Tapfer. „Mir ist Albert vom Tisch gefallen“, hat sie mir einmal erzählt. „Auf den Rücken. Ich habe ihn umgedreht, und er ist weitergelaufen.“ In dem Alter!
+= Brave. “Albert fell off the table,” she told me once. “Flat on his back. I turned him over and he just walked on.” At his age!
+ich: Und das kam dir nicht seltsam vor?
+= And that didn’t strike you as strange?
+hilde: Kindchen, was bei anderen Leuten auf dem Tisch los ist, danach fragt man nicht.
+= My dear, what other people get up to on their tables is not something one asks about.
++nichts
+hilde: Halt es an die Laterne. Dann mache ich die Augen zu.
+= Hold it up to the lantern. Then I’ll close my eyes.
+@gespraech tarek wenn=ereignis:treffen17,!ereignis:wer17
+Tarek sitzt am Rand vom Loch und lässt die Beine hineinhängen. Er brummt leise vor sich hin, in einer Tonart, die es nicht gibt.
+= Tarek is sitting on the edge of the hole with his legs dangling. He is humming quietly to himself in a key that doesn’t exist.
++thema wie_t17 wenn=f_kiste17 gibt=f_al_t17
+# Wie war Albert?
+= What was Albert like?
+tarek: Leise. Ich lag da drüben im Gras, und er lag neben mir. Er hat mich angesehen und geblinzelt. Von unten nach oben. Das weiß ich noch.
+= Quiet. I was lying in the grass over there, and he was lying next to me. He looked at me and blinked. From the bottom up. I remember that.
+ich: Von unten nach oben?
+= From the bottom up?
+tarek: Ja. Ich habe es zu Hause vor dem Spiegel geübt. Ich konnte es nicht.
+= Yes. I practised it at home in front of the mirror. I couldn’t do it.
++nichts
+tarek: Ich höre gerade zu, wie das Loch klingt.
+= I’m just listening to how the hole sounds.
+@fakt f_al_g17 aussage
+# Gisela über Albert
+= Gisela on Albert
+Er biss jede Erdbeere ein Mal an. Danach schämte er sich und zog den Kopf ein.
+= He bit every strawberry once. Then he was ashamed and pulled his head in.
+@fakt f_al_h17 aussage
+# Hannes über Albert
+= Hannes on Albert
+Er aß Salat im Stehen, nachts, und bedankte sich nie.
+= He ate lettuce standing up, at night, and never said thank you.
+@fakt f_al_w17 aussage
+# Walter über Albert
+= Walter on Albert
+Wenn Ottilie ihn rief, brauchte er für zwölf Meter eine halbe Stunde.
+= When Ottilie called him he took half an hour to cover twelve metres.
+@fakt f_al_i17 aussage
+# Hilde über Albert
+= Hilde on Albert
+Er fiel vom Tisch auf den Rücken. Ottilie drehte ihn um, und er lief weiter.
+= He fell off the table on to his back. Ottilie turned him over, and he walked on.
+@fakt f_al_t17 aussage
+# Tarek über Albert
+= Tarek on Albert
+Er lag neben ihm im Gras und blinzelte von unten nach oben.
+= He lay next to him in the grass and blinked from the bottom up.
+
+@gespraech milo wenn=ereignis:treffen17,!ereignis:wer17
+Milo hat die größte Schüssel bekommen. Er isst und sieht dabei von einem zum anderen, als wäre es Tennis.
+= Milo has been given the biggest bowl. He eats and looks from one to the next, as if it were tennis.
++thema denkst17 wenn=f_kiste17
+# Fällt dir etwas auf?
+= Have you noticed anything?
+milo: Ja! Dass die alle was Komisches erzählen und dann so tun, als wäre es normal. Wir hatten in der zweiten Klasse auch einen, der Albert hieß. Aber der hat sich bedankt.
+= Yes! That they all tell you something weird and then act as if it was normal. We had an Albert in year two as well. But he said thank you.
++zeige f_kiste17
+Milo steckt den Arm durch das Loch im Deckel, von innen nach außen. „So herum“, sagt er mit vollem Mund. „Er ist da rausgekommen.“
+= Milo puts his arm through the hole in the lid, from the inside out. “That way round,” he says with his mouth full. “He came out through there.”
++nichts
+milo: Ich esse gerade.
+= I’m eating.
+
+@stelle bank_a17 ort=am_bank_13 wenn=f_al_g17,f_al_h17,f_al_w17,f_al_i17,f_al_t17,!raetsel:r_albert17
+# Das Bänkchen bei Nacht
+= The little bench by night
+Platz für zwei. Für dich und für das, was hier nicht zusammenpasst.
+= Room for two. For you and for what doesn’t add up here.
++griff sortieren17 raetsel=r_albert17
+# Die Erinnerungen auseinanderlegen
+= Sort out the memories
+@raetsel r_albert17 art=auswahl
+# Ein Mann mit Hut?
+= A man with a hat?
+Fünf Leute reden über einen Menschen. Vier von diesen Sätzen passen zu keinem, der eine Straßenbahn fährt. Welche?
+= Five people are talking about one person. Four of these sentences don’t fit anybody who drives a tram. Which ones?
+$ loesung: [1, 3, 5, 6]
++optionen
+Er zog aus Scham den Kopf ein, bis er weg war.
+= He was so ashamed he pulled his head in until it was gone.
+Er strich zwei Tage lang einen Zaun und pfiff.
+= He spent two days painting a fence, whistling.
+Er fiel vom Tisch, wurde umgedreht und lief weiter.
+= He fell off the table, was turned over and walked on.
+Er kam mit der Linie vier auf die Minute.
+= His number four was on time to the minute.
+Er blinzelte von unten nach oben.
+= He blinked from the bottom up.
+Er brauchte für zwölf Meter eine halbe Stunde.
+= He took half an hour to cover twelve metres.
+Er trug immer einen Hut.
+= He always wore a hat.
+? Ein Zaun, eine Straßenbahn und ein Hut brauchen Hände, Füße und einen Kopf, der draußen bleibt.
+= A fence, a tram and a hat need hands, feet and a head that stays outside.
+? Vier Sätze bleiben übrig: Kopf, Tisch, Blinzeln, zwölf Meter.
+= Four sentences are left: head, table, blinking, twelve metres.
+! Du legst sie auf zwei Haufen. Auf dem einen steht ein Mann mit Hut und pfeift. Auf dem anderen steht jemand sehr viel weiter unten.
+= You put them in two piles. In one a man in a hat is standing and whistling. In the other somebody is standing very much lower down.
+
+@ereignis swantje_n17 wenn=raetsel:r_albert17 gibt=f_rennen17
+# Swantje bringt einen Ordner
+= Swantje brings a file
+Das Tor quietscht. Swantje steht dort, in Decken, mit drei Kugelschreibern und einem Ordner unter dem Arm.
+= The gate squeaks. Swantje is standing there, in blankets, with three ballpoint pens and a file under her arm.
+swantje: So. Neun Jahre „Schönes Wetter“! Und dann wache ich auf, und der ganze Verein gräbt. Ohne mich! Ohne Protokoll!
+= Right. Nine years of “Lovely weather”! And then I wake up and the whole society is digging. Without me! Without minutes!
+Sie schlägt den Ordner auf. Es ist kein Vorwurf. Es ist die Liste vom Sommerfest.
+= She opens the file. It isn’t a reproach. It is the list from the summer party.
+swantje: Ich habe nach einem Albert gesucht. In der Mitgliederliste steht keiner. Aber hier steht einer.
+= I’ve been looking for an Albert. There isn’t one on the list of members. But there is one here.
++personen swantje=22.5/8.5
+@fakt f_rennen17 schrift
+# Sommerfest, vor bald dreizehn Jahren
+= Summer party, nearly thirteen years ago
+„Kinderlauf über dreißig Meter, von der Pumpe zum Tor. Zeitnahme: Halm.“
+= “Children’s race over thirty metres, from the pump to the gate. Timekeeper: Halm.”
+- „Erster: Tarek, neun Sekunden.“
+= “First: Tarek, nine seconds.”
+- „Letzte: die Zwillinge, wegen Streit.“
+= “Last: the twins, owing to an argument.”
+- „Außer Konkurrenz: Albert. Noch unterwegs.“
+= “Not competing: Albert. Still on his way.”
+
+@ziel z_wer17 wenn=ereignis:swantje_n17 fertig=raetsel:r_wer17
+# Alle sehen dich an. Sag ihnen, wer Albert ist.
+= They are all looking at you. Tell them who Albert is.
+? Stell dich an das Loch. Leg alles zusammen: Kopf, Tisch, Kiste, Erdbeeren, Löwenzahn.
+= Stand by the hole. Put it all together: head, table, box, strawberries, dandelions.
+@stelle sagen17 ort=am_flieder wenn=ereignis:swantje_n17,!raetsel:r_wer17
+# Sechs Leute und eine Laterne
+= Six people and a lantern
+Hannes hält noch immer die sechste Schüssel.
+= Hannes is still holding the sixth bowl.
++griff wer_g17 raetsel=r_wer17
+# Tief Luft holen
+= Take a deep breath
+@raetsel r_wer17 art=auswahl
+# Wer war Albert?
+= Who was Albert?
+Er mag Löwenzahn, er schläft im Winter in einer Kiste, und er ist seit bald dreizehn Jahren im Rennen.
+= He likes dandelions, he sleeps in a box all winter, and he has been in the race for nearly thirteen years.
+$ loesung: [3]
++optionen
+Ottilies Mann
+= Ottilie’s husband
+Ottilies Dackel
+= Ottilie’s dachshund
+Ottilies Schildkröte
+= Ottilie’s tortoise
+Ottilies Gartenzwerg
+= Ottilie’s garden gnome
+Ottilies größter Kürbis
+= Ottilie’s biggest pumpkin
+? Ein Dackel braucht für zwölf Meter keine halbe Stunde. Ein Zwerg blinzelt nicht.
+= A dachshund doesn’t take half an hour over twelve metres. A gnome doesn’t blink.
+? Wer kann den Kopf ganz einziehen?
+= Who can pull their head right in?
+! „Eine Schildkröte“, sagst du. Es ist so still, dass man die Erde nachrutschen hört.
+= “A tortoise,” you say. It is so quiet that you can hear the soil slipping.
+
+@ereignis wer17 wenn=raetsel:r_wer17 gibt=f_albert17,f_nichtda17
+# Elf Minuten
+= Eleven minutes
+ich: Sie halten Winterschlaf. Man gräbt sie im Oktober ein, wenn sie von allein müde werden. „Es ging ganz leicht. Er hat sich nicht gewehrt.“
+= They hibernate. You put them in the ground in October, when they get sleepy by themselves. “It was quite easy. He didn’t struggle.”
+Hannes fängt an. Es ist erst nur ein Geräusch in der Schüssel. Dann lacht Walter, dann Gisela, mit der Hand vor dem Mund, und Tarek muss sich an der Erde festhalten.
+= Hannes starts it. At first it is only a noise in the bowl. Then Walter laughs, then Gisela, with her hand over her mouth, and Tarek has to hold on to the ground.
+gisela: Ich habe einer Schildkröte zwölf Jahre lang einen Rosenstrauß hingestellt! Jeden Oktober! Heimlich!
+= I have been putting out roses for a tortoise for twelve years! Every October! In secret!
+walter: Ich hab den Hut abgenommen! Jedes Mal, wenn ich an dem Zaun vorbei bin!
+= I took my cap off! Every time I went past that fence!
+Nur Hilde lacht nicht. Sie sieht in die Kiste.
+= Only Hilde isn’t laughing. She is looking into the box.
+hilde: Und wo ist dann Konrad?
+= Then where is Konrad?
+Jetzt wird es wirklich still.
+= Now it really is quiet.
+hilde: Ich habe gesagt, das ist ihr Mann. Ich habe es nicht gewusst. Ich habe es nur gesagt, damit die Pause aufhört. Und dann hat zwölf Jahre lang keiner von uns gefragt, wie es ihr geht.
+= I said that’s her husband. I didn’t know that. I only said it to make the pause stop. And then for twelve years none of us asked how she was.
+Diesmal misst niemand die Zeit.
+= This time nobody is keeping time.
+@fakt f_albert17 gedanke
+# Albert ist eine Schildkröte
+= Albert is a tortoise
+Ottilie hat ihn zum Winterschlaf eingegraben, so wie jedes Jahr. Der Verein hat zwölf Jahre lang geglaubt, es sei ihr Mann, und aus Anstand geschwiegen.
+= Ottilie put him in the ground for the winter, as she did every year. For twelve years the society believed it was her husband and kept quiet out of decency.
+- Konrad war jemand anders. Nach ihm hat niemand gefragt.
+= Konrad was somebody else. Nobody asked about him.
+@fakt f_nichtda17 gedanke
+# Einer war nicht dabei
+= One of them wasn’t there
+Fünf Leute kamen heute Nacht mit dem Spaten. Rüdiger kam nicht. Auch vor zwölf Jahren hat er bei der Sitzung gefehlt.
+= Five people came with spades tonight. Rüdiger didn’t. He also missed the meeting twelve years ago.
+
+// ------------------------------------------------------------- Einer fehlt
+@ziel z_fehlt17 wenn=f_nichtda17 fertig=f_wusste17
+# Rüdiger ist nicht hier. Warum hat ihm keiner etwas gesagt?
+= Rüdiger isn’t here. Why didn’t anybody tell him?
+? Frag Walter. Er kannte ihn am besten.
+= Ask Walter. He knew him best.
+? Leg dann im Notizbuch zusammen, wer heute Nacht nicht da war und wer „am Montag“ gesagt hat.
+= Then combine two things in your notebook: who wasn’t here tonight, and who said “on Monday”.
+@gespraech walter wenn=ereignis:wer17,!ereignis:morgen17
+walter: Eine Schildkröte. Ich hab mein Leben lang Tiere zugestellt, und ich merk es nicht.
+= A tortoise. I’ve delivered animals all my life, and I don’t notice.
++thema fehlt17 gibt=f_geschont17
+# Warum ist Rüdiger nicht hier?
+= Why isn’t Rüdiger here?
+walter: Den haben wir geschont. Er war doch Konrads bester Freund. Die zwei haben jeden Sonntag geangelt. Wenn er dazukam, haben wir alle den Mund gehalten.
+= We’ve been sparing him. He was Konrad’s best friend. The two of them went fishing every Sunday. Whenever he joined us, we all shut up.
+ich: Zwölf Jahre lang ist jedes Mal Stille, wenn er kommt?
+= For twelve years it has gone quiet every time he turns up?
+Walter dreht die Mütze in den Händen, einmal ganz herum.
+= Walter turns his cap in his hands, once all the way round.
+walter: So, wie du das sagst, klingt es nicht mehr so nett.
+= The way you put it, it doesn’t sound so nice any more.
++nichts
+walter: Lass mal. Ich denk nach.
+= Leave it. I’m thinking.
+@fakt f_geschont17 aussage
+# Aus Rücksicht
+= Out of consideration
+Rüdiger war Konrads bester Freund. Um ihn zu schonen, haben alle geschwiegen, sobald er dazukam. Gesagt hat ihm das niemand.
+= Rüdiger was Konrad’s best friend. To spare him, everybody stopped talking whenever he joined them. Nobody ever told him that.
+@schluss f_nichtda17,f_fragnicht17 gibt=f_wusste17
+Alle anderen sagten „Frag nicht“. Rüdiger sagte „Frag mich am Montag“. Er wollte Zeit und keine Ruhe.
+= Everybody else said “Don’t ask”. Rüdiger said “Ask me on Monday”. He wanted time, not silence.
+Und er kam nicht mit einem Spaten, weil er als Einziger wusste, dass hier kein Mann liegt. Er hätte es ihnen sagen können. Es hat ihn nur nie jemand gefragt.
+= And he didn’t come with a spade because he was the only one who knew that no man was lying here. He could have told them. It’s just that nobody ever asked him.
+@fakt f_wusste17 gedanke
+# Rüdiger wusste es
+= Rüdiger knew
+Er kannte Albert, und er kannte die ganze Geschichte. Wenn alle verstummten, sobald er kam, muss er etwas ganz anderes gedacht haben.
+= He knew Albert, and he knew the whole story. If everybody fell silent whenever he appeared, he must have thought something quite different.
+
+@gespraech gisela wenn=ereignis:wer17,!ereignis:morgen17
+gisela: Zwölf Sträuße. Die guten.
+= Twelve bunches. The good ones.
++nichts
+gisela: Nicht jetzt, mein Schatz. Ich schäme mich gerade, und das möchte ich ordentlich machen.
+= Not now, my dear. I am busy being ashamed, and I should like to do it properly.
+@gespraech hannes wenn=ereignis:wer17,!ereignis:morgen17
+Hannes hat Salat in die sechste Schüssel getan und stellt sie ins Gras. „Falls er noch kommt“, sagt er.
+= Hannes has put some lettuce in the sixth bowl and is setting it down in the grass. “In case he turns up,” he says.
++nichts
+hannes: Morgen. Schlaf erst mal.
+= Tomorrow. Get some sleep first.
+@gespraech hilde wenn=ereignis:wer17,!ereignis:morgen17
+hilde: Ich verwechsle nur die Namen, Kindchen. Sonst weiß ich alles. Das habe ich immer gesagt. Und es stimmt ja gar nicht.
+= I only mix up the names, dear. Otherwise I know everything. That’s what I’ve always said. And it isn’t even true.
++nichts
+hilde: Das sehe ich. Aber ich mag heute nicht mehr hinsehen.
+= I can see that. But I don’t want to look any more tonight.
+@gespraech tarek wenn=ereignis:wer17,!ereignis:morgen17
+tarek: Jetzt weiß ich es wieder. Ich habe gefragt, ob Albert schon wach ist. Es war die richtige Frage.
+= Now I remember. I asked whether Albert was awake yet. It was the right question.
++nichts
+tarek: Das klingt müde. Du auch.
+= That sounds tired. So do you.
+@gespraech swantje wenn=ereignis:swantje_n17,!ereignis:morgen17
+Swantje schreibt im Stehen mit. Ihr Kugelschreiber ist eingefroren. Sie haucht ihn an.
+= Swantje is taking notes standing up. Her pen has frozen. She breathes on it.
+swantje: „Beschluss, einstimmig: Es wird nicht gefragt.“ Das ist gültig, weißt du das? Den hat nie jemand aufgehoben.
+= “Resolved unanimously: No questions will be asked.” That’s still in force, do you realise? Nobody ever rescinded it.
++nichts
+swantje: Morgen. Auf Seite eins.
+= Tomorrow. On page one.
+
+@ziel z_schlaf17 wenn=f_wusste17 fertig=ereignis:morgen17
+# Es ist halb zwei. Rüdiger kann bis zum Morgen warten. Leg dich hin.
+= It is half past one. Rüdiger can wait until morning. Lie down.
+? Auf dem Bänkchen liegt noch deine Decke.
+= Your blanket is still on the little bench.
+@stelle bank_s17 ort=am_bank_13 wenn=f_wusste17,!ereignis:morgen17
+# Deine Decke
+= Your blanket
+Jemand hat vier weitere daraufgelegt. Eine davon war für Albert.
+= Somebody has put another four on top. One of them was meant for Albert.
++griff schlafen17
+# Schlafen
+= Sleep
+Das Letzte, was du hörst, ist ein Kratzen im Gras, sehr langsam. Dann schläfst du.
+= The last thing you hear is a scraping in the grass, very slow. Then you sleep.
+
+// ============================================================= Dritter Akt: Sonntag, Heinz
+@ereignis morgen17 wenn=griff:bank_s17.schlafen17 zeit=tag zu=am_bank_13
+# Kalte Sophie
+= Cold Sophie
+Auf deinen fünf Decken liegt Reif. Darunter ist es warm. Die Tomaten haben überlebt, und du auch.
+= There is frost on your five blankets. Underneath it is warm. The tomatoes have survived, and so have you.
+Durch das weiße Gras läuft eine Spur. Vier kleine Abdrücke und in der Mitte ein Strich, als hätte jemand etwas Schweres hinter sich hergezogen. Sie führt zum Tor hinaus.
+= A track runs through the white grass. Four small prints with a line down the middle, as if somebody had been dragging something heavy behind them. It leads out through the gate.
+Vom Vereinsheim ruft Swantje. „Dreizehn! Telefon! Es ist Jutta! Sie hat fünf Minuten!“
+= Swantje is calling from the clubhouse. “Thirteen! Telephone! It’s Jutta! She’s got five minutes!”
++personen swantje=am_ordnerregal milo=am_heimsofa hannes=hinter_dem_imbiss gisela=an_der_bank_imbiss walter=15.5/22.5 hilde=18.5/25.5 tarek=bei_kasimir ruediger=am_teich
+
+@ziel z_jutta17 wenn=ereignis:morgen17 fertig=f_pacht17
+# Jutta ist am Telefon, aus dem Gefängnis. Beeil dich.
+= Jutta is on the telephone, from prison. Hurry.
+? Im Vereinsheim, auf dem kleinen Tisch.
+= In the clubhouse, on the little table.
+@stelle telefon_j17 ort=am_heimtelefon wenn=ereignis:morgen17,!f_pacht17
+# Jutta hat fünf Minuten
+= Jutta has five minutes
+Der Hörer liegt auf der Liste. Jemand hat schon „Jutta, Sonntag, sechs Uhr zwei“ hineingeschrieben.
+= The receiver is lying on the list. Somebody has already written in “Jutta, Sunday, two minutes past six”.
++griff hoerer17 gibt=f_pacht17
+# Den Hörer nehmen
+= Pick up the receiver
+jutta: Dreizehn. Ich habe noch vier Minuten und zwanzig. Swantje sagt, ihr habt gegraben, und es war keiner da.
+= Thirteen. I’ve got four minutes and twenty seconds left. Swantje says you’ve all been digging and nobody was there.
+ich: Jutta, wer hat eigentlich die Pacht für die dreizehn bezahlt? Sie stand doch leer.
+= Jutta, who actually paid the rent for thirteen? It was empty, after all.
+Man hört, wie sie sich gerade hinsetzt.
+= You can hear her sitting up straight.
+jutta: Jeden Oktober ein Umschlag. Auf den Cent genau und ohne Namen. Und immer feucht. Ich habe ihn auf der Heizung getrocknet und abgeheftet. Neun Jahre lang.
+= An envelope every October. Correct to the cent and with no name. And always damp. I dried it on the radiator and filed it. For nine years.
+ich: Und dann?
+= And then?
+jutta: Dann kam keiner mehr. Vor drei Jahren im Oktober. Ich habe dafür eine Spalte angelegt: „Unbekannt, nass.“ Fragen wäre einfacher gewesen.
+= Then they stopped coming. In October, three years ago. I made a column for it: “Unknown, wet.” It would have been easier to ask.
+jutta: Eine Minute noch. Gießt jemand bei mir?
+= One more minute. Is anybody watering my garden?
+ich: Ja. Es steht nur nicht dabei, wer.
+= Yes. It just doesn’t say who.
+jutta: Ist es feucht?
+= Is it damp?
+@fakt f_pacht17 aussage
+# Neun feuchte Umschläge
+= Nine damp envelopes
+Parzelle dreizehn war leer, aber die Pacht war bezahlt. Jeden Oktober lag ein Umschlag im Kasten, auf den Cent genau, ohne Namen und feucht. Vor drei Jahren hörte es auf.
+= Plot thirteen was empty, but the rent was paid. Every October there was an envelope in the box, correct to the cent, with no name, and damp. Three years ago it stopped.
+
+@schluss f_pacht17,f_wusste17 gibt=f_zahler17
+Wer hat immer nasse Hände? Und wer ist vor bald drei Jahren in eine Laube gezogen, weil er kein Haus mehr hatte und kein Geld?
+= Who always has wet hands? And who moved into a garden shed nearly three years ago because he no longer had a house, or any money?
+Neun Jahre lang hat Rüdiger die Pacht für einen leeren Garten bezahlt. Er hat ihn frei gehalten, falls jemand zurückkommt.
+= For nine years Rüdiger paid the rent for an empty garden. He kept it free in case somebody came back.
+@fakt f_zahler17 gedanke
+# Der Garten war gar nicht frei
+= The garden was never really empty
+Rüdiger hat heimlich die Pacht für Parzelle dreizehn bezahlt, bis er selbst nichts mehr hatte.
+= Rüdiger secretly paid the rent for plot thirteen until he had nothing left himself.
+
+// ------------------------------------------------------------- Jeder ölt anders
+@ziel z_oel17 wenn=ereignis:morgen17 fertig=f_zitrone17
+# Am Imbiss sitzen alle beim Frühstück. Finde heraus, wer dein Scharnier geölt hat.
+= They are all having breakfast at the snack table. Find out who oiled your hinge.
+? Du hast sie gestern gefragt, womit sie ölen. Heute haben sie es mitgebracht.
+= You asked them yesterday what they use for oiling. Today they have brought it along.
+@stelle flaschen17 ort=an_der_bank_imbiss wenn=ereignis:morgen17,!f_zitrone17
+# Fünf Fläschchen
+= Five little bottles
+„Wegen gestern“, sagt Gisela. „Man möchte ja nicht im Verdacht stehen.“ Sie haben sie in eine Reihe gestellt, der Größe nach, wie für ein Klassenfoto.
+= “Because of yesterday,” says Gisela. “One wouldn’t like to be under suspicion.” They have lined them up by height, as if for a school photo.
++griff riechen17 raetsel=r_oel17 gibt=f_zitrone17
+# An allen riechen
+= Smell all of them
+@raetsel r_oel17 art=zuordnen
+# Womit ölt wer?
+= Who oils with what?
+Sechs Gerüche. Fünf stehen auf dem Tisch, der sechste ist an deinem Finger.
+= Six smells. Five are on the table, the sixth is on your finger.
++links
+Rosen
+= Roses
+Olive
+= Olive
+Omas Schublade
+= Granny’s drawer
+Butter und Katze
+= Butter and cat
+Honig
+= Honey
+Zitrone
+= Lemon
++rechts
+Gisela, damit man die Tür so gern öffnet
+= Gisela, because one does so enjoy opening the door
+Hannes, für alles
+= Hannes, for everything
+Walter, Nähmaschinenöl
+= Walter, sewing machine oil
+Hilde, mit Hilfe
+= Hilde, with some help
+Tarek, es klingt wärmer
+= Tarek, it sounds warmer
+Einer, der nicht am Tisch sitzt
+= Somebody who isn’t at the table
+? Der Koch nimmt, was er in der Küche hat. Der Imker auch, sozusagen.
+= The cook uses what he has in the kitchen. So does the beekeeper, in a manner of speaking.
+? Bei Hilde hilft die Katze.
+= In Hilde’s case the cat helps.
+! Die Zitrone bleibt übrig. „So was nimmt man für Angelrollen“, sagt Walter langsam. „Damit der Fisch das Öl nicht riecht.“ Alle sehen zum Teich.
+= The lemon is left over. “That’s what you use for fishing reels,” says Walter slowly. “So the fish can’t smell the oil.” Everybody looks towards the pond.
+@fakt f_zitrone17 aussage
+# Öl für Angelrollen
+= Oil for fishing reels
+Zitronenöl nimmt nur, wer angelt. Im Verein ist das einer.
+= Only anglers use lemon oil. There is one of them in the society.
+
+@gespraech walter wenn=ereignis:morgen17,!ereignis:taxi17
+walter: Kaffee ist noch da. Mut auch, aber nur ein Rest.
+= There’s some coffee left. Some courage too, but only the dregs.
++thema angeln17 wenn=f_zitrone17
+# Geht Rüdiger noch angeln?
+= Does Rüdiger still go fishing?
+walter: Seit Konrad nicht mehr. Er bindet nur noch die Fliegen. Er hat Hunderte. In einem Kasten, nach Farben.
+= Not since Konrad. He only ties the flies now. He’s got hundreds. In a box, sorted by colour.
++nichts
+walter: Bring das mal zum Teich. Ich komm nach, wenn ich mich traue.
+= Take that to the pond. I’ll follow when I’m brave enough.
+@gespraech hannes wenn=ereignis:morgen17,!ereignis:taxi17
+hannes: Die sechste Schüssel ist leer! Ich hab sie gestern Nacht ins Gras gestellt, mit Salat. Leer! Und nicht mal danke!
+= The sixth bowl is empty! I put it in the grass last night, with lettuce. Empty! And not even a thank you!
+Er strahlt dabei über das ganze Gesicht.
+= His whole face is beaming as he says it.
++nichts
+hannes: Iss erst mal ein Ei.
+= Have an egg first.
+@gespraech gisela wenn=ereignis:morgen17,!ereignis:gefunden17
+gisela: Man hört es knabbern. Hörst du? Ich bin heute zu müde, um mich darüber aufzuregen. Aber es knabbert.
+= One can hear nibbling. Can you hear it? I’m too tired today to get upset about it. But something is nibbling.
++nichts
+gisela: Stell es neben die Marmelade.
+= Put it next to the jam.
+@gespraech hilde wenn=ereignis:morgen17,!ereignis:taxi17
+hilde: Ich habe ihm etwas gestrickt. Rüdiger. Es ist noch nicht fertig, aber es ist schon eine Entschuldigung.
+= I’ve been knitting something. For Rüdiger. It isn’t finished yet, but it’s already an apology.
++nichts
+hilde: Ja, das sehe ich. Ganz deutlich. Ich gewöhne mich gerade daran.
+= Yes, I can see that. Quite clearly. I’m just getting used to it.
+@gespraech tarek wenn=ereignis:morgen17,!ereignis:taxi17
+tarek: Sie sind wieder unten. Einen halben Ton tiefer. Der Frost ist vorbei.
+= They’re back down. Half a tone lower. The frost is over.
++nichts
+tarek: Das ist noch nicht gestimmt.
+= That hasn’t been tuned yet.
+@gespraech swantje wenn=ereignis:morgen17,!ereignis:ziel17
+swantje: Ich habe die ganze Nacht im Protokoll gelesen. Jedes Jahr im Mai steht da: „Parzelle dreizehn: kein Bericht.“ Zwölf Mal. Und ich habe es neun Mal selbst getippt!
+= I’ve spent the whole night reading the minutes. Every May it says: “Plot thirteen: nothing to report.” Twelve times. And I typed it nine times myself!
++nichts
+swantje: Danach. Ich suche gerade etwas im Pokalschrank.
+= Afterwards. I’m looking for something in the trophy cabinet.
+@gespraech milo wenn=ereignis:morgen17,!ereignis:gefunden17
+Milo hat einen Abdruck vom Sofakissen im Gesicht.
+= Milo has the print of a sofa cushion on his face.
++thema spur17
+# Im Gras ist eine Spur.
+= There’s a track in the grass.
+milo: Von Albert? Aber der war doch vor zwölf Jahren!
+= Albert’s? But he was twelve years ago!
+Er denkt nach. Man kann dabei zusehen.
+= He thinks. You can watch it happening.
+milo: Wie alt werden die eigentlich?
+= How old do they actually get?
++nichts
+milo: Zu früh. Ich bin noch im Schlafanzug.
+= Too early. I’m still in my pyjamas.
+
+// ------------------------------------------------------------- Rüdiger
+@ziel z_ruediger17 wenn=f_zitrone17,f_zahler17 fertig=raetsel:r_ruediger17
+# Rüdiger sitzt am Teich. Setz dich zu ihm. Es ist nicht Montag, aber es ist Zeit.
+= Rüdiger is sitting by the pond. Sit down with him. It isn’t Monday, but it is time.
+? Er redet wenig. Du musst es aushalten.
+= He doesn’t say much. You will have to bear it.
+@gespraech ruediger wenn=ereignis:abend17,!raetsel:r_ruediger17
+Rüdiger sitzt am Teich und sieht ins Wasser, in dem noch keiner ist.
+= Rüdiger is sitting by the pond, looking into the water, where nobody is yet.
+ruediger: Heute.
+= Today.
++nichts
+ruediger: Hm.
+= Hm.
+@stelle steg17 ort=an_der_haengematte wenn=f_zitrone17,f_zahler17,!raetsel:r_ruediger17
+# Neben Rüdiger ist Platz
+= There is room next to Rüdiger
+Zwischen den Pfosten hängt die alte Hängematte. Darunter ist das Gras trocken.
+= The old hammock hangs between its posts. The grass underneath is dry.
++griff setzen17 raetsel=r_ruediger17
+# Dich zu ihm setzen
+= Sit down with him
+@raetsel r_ruediger17 art=handgriff
+# Einer, der wenig sagt
+= A man of few words
+Lass ihm so viel Zeit wie einem Karpfen.
+= Give him as much time as you would a carp.
+$ handgriff: "befragen"
+$ person: "ruediger"
++ton miene=misstrauisch
+Das Taxi kommt um zehn.
+= The taxi’s coming at ten.
+++antwort gut=2 miene=freundlich
+# Dann warte ich mit.
+= Then I’ll wait with you.
+Ist nass da. Nimm meine Jacke.
+= It’s wet there. Take my jacket.
+++antwort gut=1 miene=traurig
+# Wir wissen jetzt, wer Albert ist.
+= We know who Albert is now.
+Dann wisst ihr es ja.
+= Then you know.
+++antwort gut=0 miene=aergerlich
+# Hast du meinen Brief genommen?
+= Did you take my letter?
+Hm.
+= Hm.
++gesicht
+++satz miene=ruhig
+Vierzehn Grad. Das reicht ihm.
+= Fourteen degrees. That’s enough for him.
+++satz miene=ruhig
+Ich hab ihm die Steine gewaschen.
+= I’ve washed the stones for him.
+++satz miene=ruhig verrat=erschrocken
+Von deinem Brief weiß ich nichts.
+= I don’t know anything about your letter.
+++satz miene=ruhig
+Der Reiher war auch schon da.
+= The heron’s been round already.
+! Nur bis Montag. Ich wollte ihn nur bis Montag behalten. Einmal, dass Heinz kommt, und alle freuen sich.
+= Only until Monday. I only wanted to keep it until Monday. Just once, for Heinz to come and everybody to be pleased.
++schweigen miene=traurig sekunden=9
+Ich hab auf ihn aufgepasst. Und dann …
+= I was looking after him. And then …
+- Im Teich steigt eine Blase auf. Es ist noch keiner darin.
+= A bubble rises in the pond. Nobody is in it yet.
+- Er zieht einen Grashalm aus der Erde und steckt ihn wieder hinein.
+= He pulls a blade of grass out of the ground and puts it back in.
+- Weit hinten fährt die Linie vier an.
+= Far away the number four sets off.
+! Du sagst, es sei nicht schlimm. Er schüttelt den Kopf. Er muss es wohl erst einmal selbst sagen. Er fängt noch einmal an.
+= You say it doesn’t matter. He shakes his head. He probably has to say it himself first. He starts again.
+> … war da nur noch ein Loch.
+= … there was only a hole.
++ende
+Ich hab es ihr versprochen. Und dann hab ich ihn verloren.
+= I promised her. And then I lost him.
+
+@ereignis gesteht17 wenn=raetsel:r_ruediger17 gibt=f_loch17,f_streifen17,m_halb17
+# Der längste Satz von Rüdiger
+= Rüdiger’s longest sentence
+ruediger: Im April wollte ich ihn wecken. Da war ein Loch, und er war fort. Ich hab ihn gesucht, drei Wochen. Und dann war die Sitzung, und da bin ich nicht hin. Und danach haben sie alle geschwiegen, wenn ich kam.
+= In April I went to wake him. There was a hole, and he was gone. I looked for him, three weeks. And then there was the meeting, and I didn’t go. And after that they all went quiet when I came along.
+Er holt Luft. Man merkt, dass er das sonst nicht so oft hintereinander tun muss.
+= He takes a breath. You can tell he doesn’t usually have to do that so many times in a row.
+ich: Du dachtest, sie sind dir böse. Wegen Albert.
+= You thought they were angry with you. Because of Albert.
+ruediger: Ja.
+= Yes.
+ich: Sie dachten, da liegt Konrad. Sie wollten dich schonen.
+= They thought Konrad was lying there. They wanted to spare you.
+Er sieht dich an. Dann sieht er auf den Teich. Dann lacht er. Es klingt wie ein Tor, das zwölf Jahre lang keiner geölt hat.
+= He looks at you. Then he looks at the pond. Then he laughs. It sounds like a gate that nobody has oiled for twelve years.
+Er geht in die Laube und kommt mit einem flachen Kasten zurück. Unter den grünen Fliegen liegt ein Umschlag. Unter den roten liegt ein Streifen Papier.
+= He goes into his hut and comes back with a flat box. Under the green flies lies an envelope. Under the red ones lies a strip of paper.
+ruediger: Nicht aufgemacht. Er ist an die Nachfolge. Das bin ich ja nicht.
+= Not opened. It’s for whoever comes next. That isn’t me.
+@fakt f_loch17 aussage
+# Rüdiger hat zwölf Jahre lang geglaubt, er ist schuld
+= For twelve years Rüdiger thought it was his fault
+Er sollte Albert im April wecken und fand nur ein Loch. Als alle verstummten, dachte er, sie werfen es ihm vor. Sie wollten ihn schonen. Beide Seiten haben geschwiegen, und keiner hat gefragt.
+= He was supposed to wake Albert in April and found only a hole. When everybody fell silent he thought they blamed him. They wanted to spare him. Both sides kept quiet, and nobody asked.
+@fakt f_streifen17 schrift bleibt
+# Der Streifen aus Buch achtundachtzig
+= The strip from book eighty-eight
+Schmal, mit Zähnen an einer Seite, in Heddas sehr gerader Schrift.
+= Narrow, with teeth along one edge, in Hedda’s very straight handwriting.
+- Von wem: Rüdiger Hecht
+= Who from: Rüdiger Hecht
+- Welche Zeile macht ihm Angst: „Auf Rüdiger ist Verlass.“
+= Which line frightens him: “You can rely on Rüdiger.”
+- Er sagt: „Nehmt das weg. Es stimmt ja nicht mehr.“
+= He says: “Take that out. It isn’t true any more.”
+
+@gespraech ruediger wenn=raetsel:r_ruediger17,!ereignis:gefunden17
+ruediger: Mach du ihn auf.
+= You open it.
++thema hang17
+# Wie bist du an Hedda geraten?
+= How did you come across Hedda?
+ruediger: Donnerstags war ich bei Konrad. Im Haus am Hang. Und wie er tot war, bin ich donnerstags trotzdem hin. Ich hatte ja Donnerstag.
+= On Thursdays I went to see Konrad. At Hillside House. And when he was dead I still went on Thursdays. It was my Thursday, after all.
+ruediger: Da saß eine alte Dame. Die hat gefragt, was ich in der Tasche hab. Den Brief für die Nachfolge hatte ich drin, zum Abgeben, sobald es Frühjahr ist. Und dann hat sie gefragt, welche Zeile mir Angst macht.
+= An old lady was sitting there. She asked what I had in my pocket. It was the letter for whoever came next, for me to hand in come spring. And then she asked me which line frightened me.
+ich: Hast du gelesen, was danach kam?
+= Did you read what came after it?
+ruediger: Nein. Bei „Verlass“ hab ich aufgehört.
+= No. I stopped at “rely”.
++zeige f_beet17
+ruediger: „Er kann sich nicht beherrschen.“ Ja. So war er.
+= “He can’t control himself.” Yes. That’s what he was like.
++zeige f_pacht17
+Er wird rot, vom Kragen an aufwärts.
+= He turns red, from the collar upwards.
+ruediger: Falls sie wiederkommt. Dann ist noch frei.
+= In case she comes back. Then it’d still be free.
++nichts
+ruediger: Hm. Erst der Brief.
+= Hm. The letter first.
+
+// ------------------------------------------------------------- Der ganze Brief
+@ziel z_ganz17 wenn=m_halb17 fertig=f_ganz17
+# Leg die beiden Hälften aneinander. Rüdiger soll dabei sein.
+= Put the two halves together. Rüdiger should be there.
+? Direkt am Teich, neben seinem Schild.
+= Right by the pond, next to his sign.
+@stelle beide17 ort=an_der_haengematte wenn=m_halb17,!f_ganz17
+# Zwei Hälften
+= Two halves
+Oben gerade, unten gerade, und an einer Stelle der kleine Hopser. Er passt genau.
+= Straight at the top, straight at the bottom, and in one place the little hop. It fits exactly.
++griff legen17 gibt=f_ganz17
+# Laut vorlesen
+= Read it aloud
+Du liest langsam. Rüdiger hält den Kasten mit den Fliegen mit beiden Händen fest.
+= You read slowly. Rüdiger is holding the box of flies tight with both hands.
+@fakt f_ganz17 schrift
+# Der ganze Brief von Ottilie Rabe
+= Ottilie Rabe’s whole letter
+Oben stand: „Es ging ganz leicht. Er hat sich nicht gewehrt.“ Darunter geht es weiter.
+= The top ended: “It was quite easy. He didn’t struggle.” Below that it goes on.
+- „Das macht er nie. Er schläft dann schon halb. Im April kommt er von allein wieder heraus, mit Erde auf dem Panzer und sehr schlechter Laune.“
+= “He never does. He is half asleep by then. In April he comes out again by himself, with soil on his shell and in a very bad mood.”
+- „Gib ihm Löwenzahn. Rüdiger hat versprochen, dass er auf ihn aufpasst. Auf Rüdiger ist Verlass.“
+= “Give him dandelions. Rüdiger has promised to look after him. You can rely on Rüdiger.”
+- „Mein Konrad ist am selben Nachmittag gestorben, im Haus am Hang. Nach ihm hat mich niemand gefragt, darum schreibe ich es hierher.“
+= “My Konrad died that same afternoon, at Hillside House. Nobody has asked me about him, so I am writing it down here.”
+- „Ich ziehe zu meiner Schwester, ans andere Ende der Linie vier, in das gelbe Haus. Wenn Albert aufwacht, schickt mir eine Karte. Dann komme ich.“
+= “I am moving in with my sister, at the other end of line four, in the yellow house. When Albert wakes up, send me a card. Then I shall come.”
+
+@ereignis vonallein17 wenn=f_ganz17
+# Von allein
+= By himself
+ruediger: Lies das mit dem April noch mal.
+= Read the bit about April again.
+ich: „Im April kommt er von allein wieder heraus.“
+= “In April he comes out again by himself.”
+ruediger: Von allein.
+= By himself.
+Er sagt es dreimal. Beim dritten Mal setzt er sich.
+= He says it three times. The third time he sits down.
+ruediger: Dann war das gar nicht … Dann war der einfach wach.
+= Then that wasn’t … Then he was just awake.
+Er hatte die Zeile wegschneiden lassen, die ihm Angst machte. Und mit ihr alles, was darüber stand und ihm geholfen hätte, und alles, was darunter stand und jemand anderem gefehlt hat.
+= He had the line cut out that frightened him. And with it went everything above that would have helped him, and everything below that somebody else has been missing.
+ruediger: Sie wartet auf eine Karte. Seit zwölf Jahren.
+= She’s waiting for a card. She’s been waiting for twelve years.
+
+// ------------------------------------------------------------- Noch unterwegs
+@ziel z_lebt17 wenn=ereignis:vonallein17 fertig=f_lebt17
+# Schildkröten werden sehr alt. Und in der „Blattlaus“ standen ein paar seltsame Meldungen.
+= Tortoises live for a very long time. And there were a few strange items in the “Greenfly”.
+? Lies noch einmal, was unter „Vermischtes“ steht. Die Zeitung hängt im Schaukasten.
+= Read the “Miscellaneous” items again. The newspaper is in the display case.
+? Leg im Notizbuch „Vermischtes“ und den ganzen Brief nebeneinander.
+= In your notebook, put “Miscellaneous” side by side with the whole letter.
+@schluss f_laus17,f_ganz17 gibt=f_lebt17
+Angebissene Erdbeeren. Salat, im Stehen gegessen. Ein runder Stein, der am Montag links liegt und am Mittwoch rechts. Und deine Tasse, die nachts spazieren geht.
+= Bitten strawberries. Lettuce eaten standing up. A round stone that is on the left on Monday and on the right on Wednesday. And your mug, which goes for walks at night.
+Er ist nie fort gewesen. Er war nur vor Rüdiger wach. Und seit zwölf Jahren stellen Leute ihre Tassen auf ihm ab.
+= He was never gone. He was just awake before Rüdiger. And for twelve years people have been putting their mugs down on him.
+@fakt f_lebt17 gedanke
+# Albert ist noch hier
+= Albert is still here
+Der Stein am Hauptweg ist kein Stein. Er frisst Erdbeeren und Salat und ist seit zwölf Jahren im Verein unterwegs.
+= The stone on the main path is not a stone. He eats strawberries and lettuce, and he has been wandering around the society for twelve years.
+
+@ziel z_such17 wenn=f_lebt17 fertig=ereignis:gefunden17
+# Wo ist deine Tasse?
+= Where is your mug?
+? Er kann sich nicht beherrschen. Wo wachsen hier Erdbeeren?
+= He can’t control himself. Where do strawberries grow around here?
+? In Giselas Rosengarten gibt es eine ganze Reihe davon.
+= There is a whole row of them in Gisela’s rose garden.
+@stelle leer_k17 ort=am_kompost wenn=f_lebt17,!ereignis:gefunden17
+# Eine Mulde im Laub
+= A hollow in the leaves
+Rund, glatt und noch ein bisschen warm. Hier hat er also gewohnt, zwölf Winter lang. Es ist eine sehr gute Lage.
+= Round, smooth and still a little warm. So this is where he has been living, for twelve winters. It is a very good address.
+@stelle erdbeer17 ort=an_den_erdbeeren wenn=f_lebt17,!ereignis:gefunden17
+# Giselas Erdbeeren
+= Gisela’s strawberries
+Zwischen den Blättern sitzt ein runder Stein mit deiner Tasse darauf. Er kaut.
+= Among the leaves sits a round stone with your mug on it. It is chewing.
++griff hallo17
+# „Guten Morgen, Albert.“
+= “Good morning, Albert.”
+Er hört auf zu kauen. Er zieht den Kopf ein, sehr langsam und mit vollem Mund.
+= He stops chewing. He pulls his head in, very slowly and with his mouth full.
+@ereignis gefunden17 wenn=griff:erdbeer17.hallo17 zu=an_den_erdbeeren
+# Fünfzehn
+= Fifteen
+gisela: Das ist die fünfzehnte!
+= That’s number fifteen!
+Dann sieht sie, wer es ist. Sie legt beide Hände an die Wangen. „Greifen Sie zu“, sagt sie zu ihm. Sie sagt wirklich „Sie“.
+= Then she sees who it is. She puts both hands to her cheeks. “Do help yourself, sir,” she tells him. She really does say “sir”.
+Rüdiger kommt durch die Lücke in der Hecke, barfuß und mit nassen Hosenbeinen. Er kniet sich hin. Er nimmt die Tasse herunter, ganz vorsichtig, als wäre sie ein Hut.
+= Rüdiger comes through the gap in the hedge, barefoot and with wet trouser legs. He kneels down. He lifts off the mug, very carefully, as if it were a hat.
+Es dauert. Erst kommt die Nase. Dann ein Auge. Es blinzelt, von unten nach oben.
+= It takes a while. First comes the nose. Then one eye. It blinks, from the bottom up.
+ruediger: Du bist dick geworden.
+= You’ve got fat.
+tarek: Wartet mal. Von der Pumpe zum Tor, dreißig Meter. Der ist noch im Rennen!
+= Hang on. From the pump to the gate, thirty metres. He’s still in the race!
++personen ruediger=7.5/23.5 gisela=6.5/22.5 tarek=7.5/22.5 milo=am_gartentor_13 hannes=am_schaukasten hilde=auf_der_wegbank walter=an_den_briefkaesten swantje=auf_dem_gartenweg
+
+@ziel z_locken17 wenn=ereignis:gefunden17 fertig=raetsel:r_locken17
+# Rüdiger trägt ihn zurück zur Pumpe. Bring Albert ins Ziel.
+= Rüdiger is carrying him back to the pump. Get Albert to the finish.
+? Milo hat vor deinem Gartentor ein rot-weißes Band gespannt.
+= Milo has stretched a red and white ribbon in front of your garden gate.
+? Er sieht nur geradeaus, und Erdbeeren gehen vor.
+= He only looks straight ahead, and strawberries come first.
+@stelle rennen17 ort=am_gartentor_13 wenn=ereignis:gefunden17,!raetsel:r_locken17
+# Dreißig Meter
+= Thirty metres
+Der ganze Verein steht am Zaun. Hannes hat Löwenzahn verteilt, Hilde hält die Laterne, obwohl es hell ist.
+= The whole society is standing at the fence. Hannes has handed out dandelions, and Hilde is holding the lantern, although it is light.
++griff los17 raetsel=r_locken17
+# Auf die Plätze
+= On your marks
+@raetsel r_locken17 art=handgriff
+# Noch unterwegs
+= Still on his way
+Bring Albert ins Ziel. Er hat Zeit.
+= Get Albert to the finish. He has time.
+$ handgriff: "locken"
+$ name: "Albert"
+$ blaetter: 11
+$ feld: ["nnAnn....", "nn.nn....", "nn..n....", ".........", ".s....e..", "..n..bb..", "n....n...", "..ww..s..", ".........", "s.een....", "s....n..Z"]
++ende
+Das Band reißt. Er bleibt stehen, mit einem roten Stück über dem Panzer, und sieht sich nach etwas zu essen um.
+= The ribbon breaks. He stops, with a piece of red across his shell, and looks around for something to eat.
+
+@ereignis ziel17 wenn=raetsel:r_locken17
+# Erster Platz
+= First place
+Eine Sekunde lang sagt keiner etwas. Dann jubeln acht Leute so laut, wie es in diesem Verein in zweiundzwanzig Jahren nicht erlaubt war.
+= For one second nobody says anything. Then eight people cheer louder than was allowed in this society for twenty-two years.
+Swantje hält etwas Rundes an ihr Ohr. Es ist die alte Stoppuhr aus dem Pokalschrank.
+= Swantje is holding something round to her ear. It is the old stopwatch from the trophy cabinet.
+swantje: Sie tickt noch. Halm hat sie nie angehalten! „Wer nicht angekommen ist, ist unterwegs.“ Paragraf zwölf. Ich habe immer gedacht, da geht es um Pakete.
+= It’s still ticking. Halm never stopped it! “Anybody who has not arrived is on their way.” Paragraph twelve. I always thought that was about parcels.
+Sie drückt den Knopf. Zum ersten Mal seit fast dreizehn Jahren hört das Ticken auf.
+= She presses the button. For the first time in almost thirteen years the ticking stops.
+milo: Und seine Zeit?
+= And what’s his time?
+swantje: Zwölf Jahre, neun Monate und elf Minuten. Die elf Minuten ziehe ich ab.
+= Twelve years, nine months and eleven minutes. I’m taking off the eleven minutes.
++personen ruediger=22.5/8.5 gisela=20.5/8.5 tarek=23.5/7.5 milo=23.5/6.5 hannes=19.5/8.5 hilde=am_bank_13 walter=26.5/7.5 swantje=am_beet_13
+
+// ------------------------------------------------------------- Der Anruf
+@ziel z_anruf17 wenn=ereignis:ziel17 fertig=ereignis:anruf_o17
+# Jetzt fehlt nur noch die, die es aufgeschrieben hat.
+= Now the only person missing is the one who wrote it down.
+? Das gelbe Haus steht im Telefonbuch. Das Telefon ist im Vereinsheim.
+= The yellow house is in the telephone book. The telephone is in the clubhouse.
+@stelle telefon_o17 ort=am_heimtelefon wenn=ereignis:ziel17,!ereignis:anruf_o17
+# „Rabe, Endstation Linie vier“
+= “Rabe, terminus, line four”
+Die Nummer stand die ganze Zeit im Telefonbuch. Das Telefonbuch lag die ganze Zeit unter dem Telefon.
+= The number was in the telephone book the whole time. The telephone book was under the telephone the whole time.
++griff waehlen17
+# Den Hörer abnehmen
+= Lift the receiver
+Rüdiger ist mitgekommen. Er steht an der Tür, mit Albert unter dem Arm, und beide sehen aus, als wollten sie den Kopf einziehen.
+= Rüdiger has come along. He is standing by the door with Albert under his arm, and they both look as if they would like to pull their heads in.
+@ereignis anruf_o17 wenn=griff:telefon_o17.waehlen17
+# Es klingelt am anderen Ende der Linie vier
+= It is ringing at the other end of line four
+Einmal. Zweimal. Du hältst den Hörer in der Hand.
+= Once. Twice. You are holding the receiver.
++wahl
+# Wer sagt es ihr?
+= Who tells her?
+++option ruft17 gibt=g_zb_ruediger_ruft
+# Du gibst Rüdiger den Hörer.
+= You hand Rüdiger the receiver.
+Er hält ihn wie einen Fisch, den man wieder freilassen will. „Ottilie“, sagt er. „Rüdiger hier.“ Dann ist sehr lange nichts.
+= He holds it like a fish that one means to let go. “Ottilie,” he says. “Rüdiger here.” Then there is nothing for a very long time.
+ruediger: Er ist wach.
+= He’s awake.
+„Hat er schlechte Laune?“, fragt es aus dem Hörer.
+= “Is he in a bad mood?” asks the receiver.
+ruediger: Ja.
+= Yes.
+„Dann ist er es“, sagt Ottilie. Und dann, leiser: „Und du? Bist du auch wach?“
+= “Then it’s him,” says Ottilie. And then, more quietly: “And you? Are you awake too?”
+++option selbst17 gibt=g_zb_ich_rufe
+# Du sagst es ihr selbst.
+= You tell her yourself.
+ich: Hier ist die Nachfolge auf Parzelle dreizehn. Der Boden ist gut, der Zaun ist schief, und Albert ist wach.
+= This is whoever comes next on plot thirteen. The soil is good, the fence is crooked, and Albert is awake.
+Am anderen Ende stellt jemand eine Tasse ab. „Seit wann?“, fragt eine sehr klare Stimme.
+= At the other end somebody puts down a cup. “Since when?” asks a very clear voice.
+ich: Seit zwölf Jahren. Es hat Ihnen nur keiner geschrieben.
+= For twelve years. It’s just that nobody wrote to you.
+„Und Rüdiger?“, fragt sie nach einer Weile. Du siehst zur Tür. „Er steht hier und traut sich nicht.“ Man hört sie lächeln. „Geben Sie ihn mir“, sagt sie. „Er muss ja nichts sagen.“
+= “And Rüdiger?” she asks after a while. You look over at the door. “He’s standing here and doesn’t dare.” You can hear her smile. “Put him on,” she says. “He needn’t say anything.”
+
+@ereignis kommt17 wenn=ereignis:anruf_o17
+# Ein Umweg
+= A detour
+Siebenundzwanzig Haltestellen sind weit, wenn man vierundachtzig ist. Rüdiger ruft noch jemanden an. Es ist sein zweites Telefongespräch in diesem Jahr und an diesem Tag.
+= Twenty-seven stops is a long way when you are eighty-four. Rüdiger rings somebody else. It is his second telephone call this year, and also today.
+ruediger: Das Taxi mit Heinz. Können Sie einen Umweg fahren?
+= The taxi with Heinz in it. Can you take a detour?
+
+// ------------------------------------------------------------- Damit es stimmt
+@ziel z_reihe17 wenn=ereignis:kommt17 fertig=raetsel:r_reihe17
+# Bis das Taxi kommt, will Swantje es richtig aufschreiben. Hilf ihr mit der Reihenfolge.
+= Before the taxi comes, Swantje wants to write it all down properly. Help her with the order.
+? Sie sitzt an ihrem Schreibtisch am Fenster.
+= She is at her desk by the window.
+@stelle tisch17 ort=am_schreibtisch_swantje wenn=ereignis:kommt17,!raetsel:r_reihe17
+# Ein neues Protokoll
+= New minutes
+„Punkt eins“, hat Swantje getippt. „Was wirklich war.“ Dann hört es auf.
+= “Item one,” Swantje has typed. “What really happened.” Then it stops.
++griff ordnen17 raetsel=r_reihe17
+# Zwölf Jahre in die richtige Reihenfolge bringen
+= Put twelve years in the right order
+@raetsel r_reihe17 art=reihe
+# Was wirklich war
+= What really happened
+Sieben Sätze für ein Protokoll. In welcher Reihenfolge ist es geschehen?
+= Seven sentences for the minutes. In what order did it happen?
++teile
+Ottilie gräbt Albert ein, schreibt einen Brief und zieht fort.
+= Ottilie puts Albert in the ground, writes a letter and moves away.
+Albert wacht auf, bevor ihn jemand weckt, und geht frühstücken.
+= Albert wakes up before anybody wakes him, and goes off for breakfast.
+Rüdiger findet ein Loch und bittet darum, dass eine Zeile verschwindet.
+= Rüdiger finds a hole and asks for one line to disappear.
+Halm liest die obere Hälfte vor, und Hilde erklärt den Namen.
+= Halm reads out the top half, and Hilde explains the name.
+Neun Jahre lang bezahlt jemand mit nassen Händen die Pacht.
+= For nine years somebody with wet hands pays the rent.
+Halm vergräbt eine Dose und ruft Nummer eins an.
+= Halm buries a tin and rings number one.
+Jemand fragt.
+= Somebody asks.
+? Zuerst der Herbst mit der Kiste, dann der Frühling mit dem Loch.
+= First the autumn with the box, then the spring with the hole.
+? Im April war Rüdiger bei Hedda. Die Sitzung war erst im Mai.
+= Rüdiger was with Hedda in April. The meeting wasn’t until May.
+! Swantje tippt den letzten Satz und schlägt den Punkt so fest an, dass er ein Loch macht. „Nur zwei Wörter“, sagt sie. „Und die haben zwölf Jahre gefehlt.“
+= Swantje types the last sentence and hits the full stop so hard that it makes a hole. “Only two words,” she says. “And they were missing for twelve years.”
+
+// ------------------------------------------------------------- Zehn Uhr
+@ereignis taxi17 wenn=raetsel:r_reihe17 zu=am_vereinstor
+# Zwei Fahrgäste
+= Two passengers
+Um zehn hält ein Taxi vor dem Tor. Auf der Rückbank steht eine Wanne, angeschnallt. Darin schwimmt ein sehr großer Karpfen und sieht streng aus dem Fenster.
+= At ten a taxi stops outside the gate. On the back seat stands a tub with a seat belt round it. In it swims a very large carp, looking sternly out of the window.
+taxi: Der Herr hinten hat die ganze Fahrt kein Wort gesagt. Die Dame vorn schon.
+= The gentleman in the back didn’t say a word the whole way. The lady in the front did.
+Aus der Beifahrertür steigt eine kleine Frau mit einem Strohhut. Sie sieht die acht Leute an, die in einer Reihe stehen und ihre Mützen in den Händen halten.
+= A small woman in a straw hat gets out of the passenger door. She looks at the eight people standing in a row with their caps in their hands.
+ottilie: Wer ist denn gestorben?
+= Who’s died, then?
+Niemand sagt etwas. Hilde tritt einen Schritt vor. Man sieht, dass es der weiteste Schritt seit Jahren ist.
+= Nobody says anything. Hilde takes a step forward. You can see that it is the longest step she has taken in years.
+hilde: Wir haben gedacht, du hast Konrad unter dem Flieder eingegraben.
+= We thought you’d buried Konrad under the lilac.
+Ottilie sieht sie an. Dann den Flieder, von Weitem. Dann ihre eigenen Hände.
+= Ottilie looks at her. Then at the lilac, in the distance. Then at her own hands.
+ottilie: Den Konrad? Mit meinem Rücken?
+= Konrad? With my back?
++personen ottilie=26.5/15.5 taxi=28.5/14.5 walter=an_den_briefkaesten hilde=25.5/14.5 gisela=24.5/14.5 hannes=25.5/16.5 tarek=25.5/13.5 swantje=26.5/13.5 milo=27.5/16.5 ruediger=auf_dem_gartenweg
+
+@ereignis albert_o17 wenn=ereignis:taxi17
+# Ein Wiedersehen
+= A reunion
+Rüdiger steht auf dem schmalen Weg am Schuppen. Er hat Albert vor sich ins Gras gesetzt und ist drei Schritte zurückgegangen.
+= Rüdiger is standing on the narrow path by the shed. He has set Albert down in the grass in front of him and taken three steps back.
+Ottilie geht ihm entgegen. Albert geht ihr entgegen. Es ist nicht weit, und es dauert sehr lange, und niemand hilft.
+= Ottilie walks towards him. Albert walks towards her. It isn’t far, and it takes a very long time, and nobody helps.
+ruediger: Er war weg. Und ich hab es nicht gesagt.
+= He was gone. And I didn’t say so.
+ottilie: Er war nie weg, Rüdiger. Ihr habt nur nicht hingesehen.
+= He was never gone, Rüdiger. You lot just didn’t look.
+Sie bückt sich, Rücken hin oder her, und tippt Albert auf den Panzer, zweimal. Er zieht den Kopf nicht ein.
+= She bends down, back or no back, and taps Albert on the shell, twice. He doesn’t pull his head in.
++personen ottilie=am_bank_13 ruediger=am_teich gisela=20.5/8.5 hilde=19.5/6.5 walter=24.5/6.5 hannes=23.5/6.5 tarek=26.5/6.5 milo=am_gartentor_13 swantje=am_beet_13 taxi=an_den_briefkaesten
+
+@ziel z_konrad17 wenn=ereignis:albert_o17 fertig=f_konrad17
+# Ottilie sitzt auf deinem Bänkchen. Frag sie, was zwölf Jahre lang keiner gefragt hat.
+= Ottilie is sitting on your little bench. Ask her what nobody has asked for twelve years.
+? Frag nach Konrad.
+= Ask about Konrad.
+@gespraech ottilie wenn=ereignis:albert_o17,!ereignis:garten17
+Ottilie sitzt links, dort, wo gestern Nacht dein Hut lag. Albert sitzt unter ihr im Schatten und kaut an einem Schnürsenkel.
+= Ottilie is sitting on the left, where your hat was last night. Albert is underneath her in the shade, chewing a shoelace.
+ottilie: Ich habe zwölf Jahre auf eine Karte gewartet. Ich dachte, er ist nicht wieder aufgewacht, und ihr mögt es mir nicht sagen. Ich hätte ja anrufen können. Aber fragen Sie mal so etwas.
+= I waited twelve years for a card. I thought he hadn’t woken up again and nobody liked to tell me. I could have rung up, of course. But you try asking something like that.
++thema konrad17 gibt=f_konrad17
+# Wie war Konrad?
+= What was Konrad like?
+Es ist, als hätte jemand ein Fenster geöffnet. Rundherum hören alle auf, so zu tun, als hörten sie nicht zu.
+= It is as if somebody had opened a window. All around, people stop pretending not to listen.
+ottilie: Laut! Er hat gepfiffen, wenn er froh war, und geklingelt, wenn er wütend war. Er hatte eine Glocke am Gartentor. Und er hat jedem Kind gewinkt, siebenundzwanzig Haltestellen lang, vierzig Jahre.
+= Loud! He whistled when he was happy and rang a bell when he was cross. He had a bell on the garden gate. And he waved to every child, for twenty-seven stops, for forty years.
+ottilie: Am Schluss hat er mir im Haus am Hang die Haltestellen aufgesagt. Alle, der Reihe nach. Bei der letzten war er eingeschlafen. Es hat ein bisschen geregnet. Es war gut.
+= At the end, at Hillside House, he recited the stops to me. All of them, in order. By the last one he was asleep. It was raining a little. It was good.
+Gisela gibt Hilde ein Taschentuch. Hilde gibt es an Hannes weiter.
+= Gisela hands Hilde a handkerchief. Hilde passes it on to Hannes.
++thema liegen17 wenn=f_konrad17
+# Alle dachten, er wollte unter dem Flieder liegen.
+= Everybody thought he wanted to lie under the lilac.
+ottilie: Aber das hat er doch auch gesagt! „Hier will ich liegen, Ottilie, und nirgends sonst.“ Da hat er die Hängematte gemeint.
+= But he did say so! “This is where I want to lie, Ottilie, and nowhere else.” He meant the hammock.
++zeige f_beet17
+Sie streicht den Plan glatt.
+= She smooths out the plan.
+ottilie: Den habe ich am Vormittag gezeichnet. Da hatten wir noch ein Frühjahr vor. Und Sie haben das wirklich so gepflanzt? Mit den Bohnen dort?
+= I drew that in the morning. We still had a spring ahead of us then. And you really planted it like this? With the beans over there?
++zeige f_streifen17
+Sie liest den Streifen zweimal. Dann holt sie einen Füller aus der Handtasche. Die Tinte ist grün.
+= She reads the strip twice. Then she takes a fountain pen out of her handbag. The ink is green.
+ottilie: „Es stimmt ja nicht mehr.“ So ein Unsinn. Er hat drei Wochen gesucht und neun Jahre die Pacht gezahlt. Was soll das denn sein, wenn nicht Verlass?
+= “It isn’t true any more.” What nonsense. He searched for three weeks and paid the rent for nine years. What’s that, if it isn’t being reliable?
+Unter Heddas letzte Zeile schreibt sie: „Stimmt doch. O. R.“
+= Under Hedda’s last line she writes: “Yes it is. O. R.”
++zeige f_protokoll17
+ottilie: „Dauer: elf Minuten.“ Und in den elf Minuten ist keinem eingefallen, dass ich Telefon habe?
+= “Duration: eleven minutes.” And in those eleven minutes it didn’t occur to anybody that I’m on the telephone?
++nichts
+ottilie: Zeigen Sie das Albert. Der frisst so etwas.
+= Show that to Albert. He eats that sort of thing.
+@fakt f_konrad17 aussage
+# Konrad Rabe
+= Konrad Rabe
+Er pfiff, wenn er froh war, und winkte vierzig Jahre lang jedem Kind an der Linie vier. Gestorben ist er im Haus am Hang, beim Aufsagen der Haltestellen. Heute hat zum ersten Mal jemand nach ihm gefragt.
+= He whistled when he was happy, and for forty years he waved to every child along line four. He died at Hillside House, reciting the stops. Today somebody asked about him for the first time.
+
+// ------------------------------------------------------------- Heinz
+@ziel z_heinz17 wenn=ereignis:albert_o17 fertig=ereignis:heinz17
+# Am Teich wartet Rüdiger. Heinz wartet auch.
+= Rüdiger is waiting by the pond. So is Heinz.
+? Ganz im Süden, bei den Bienen.
+= Right in the south, by the bees.
+@stelle wanne17 ort=an_der_haengematte wenn=ereignis:albert_o17,!ereignis:heinz17
+# Eine Wanne mit Karpfen
+= A tub with a carp in it
+Heinz sieht dich an. Er sieht jeden so an. Es liegt an den Mundwinkeln.
+= Heinz looks at you. He looks at everybody like that. It’s the corners of his mouth.
++griff tragen17
+# Mit anfassen
+= Take the other side
+Rüdiger nimmt die eine Seite, du die andere. Er zählt nicht bis drei. Er sagt: „So.“
+= Rüdiger takes one side and you take the other. He doesn’t count to three. He says: “Right.”
+@ereignis heinz17 wenn=griff:wanne17.tragen17
+# Vierzehn Grad
+= Fourteen degrees
+Es macht ein Geräusch wie ein nasser Kuss. Dann ist Heinz unten, und die Wanne ist leicht.
+= It makes a noise like a wet kiss. Then Heinz is down there, and the tub is light.
+Ihr seht zu. Er schwimmt einmal am Rand entlang, ganz langsam, wie jemand, der eine Wohnung besichtigt. An den gewaschenen Steinen bleibt er stehen.
+= You watch. He swims once round the edge, very slowly, like somebody viewing a flat. By the washed stones he stops.
+ruediger: Ich hab gesagt, ein Karpfen geht nicht weg. Und dann war er weg. Und die Schildkröte ist weggegangen, und die war immer da.
+= I said a carp doesn’t wander off. And then he was gone. And the tortoise did wander off, and he was always here.
+Er denkt darüber nach. Es ist erst elf. Er hat noch den ganzen Tag.
+= He thinks about it. It is only eleven. He has all day.
+Hinter euch raschelt es. Fünf Leute stehen am Tor zum Teichgarten, und diesmal hört keiner auf zu reden. Hannes fragt etwas. Er fragt, ob Karpfen Suppe mögen.
+= There is a rustling behind you. Five people are standing at the gate to the pond garden, and this time nobody stops talking. Hannes asks something. He asks whether carp like soup.
++personen walter=24.5/33.5 hannes=an_den_bienenkaesten
+
+@gespraech ruediger wenn=ereignis:heinz17,!ereignis:schluss17
+Rüdiger trägt etwas Langes, Rosafarbenes um den Hals. Es ist noch nicht fertig, zwei Nadeln hängen daran.
+= Rüdiger is wearing something long and pink round his neck. It isn’t finished yet, there are two needles hanging from it.
+ruediger: Montag hab ich frei.
+= I’m free on Monday.
++thema jetzt17
+# Und jetzt?
+= And now?
+ruediger: Jetzt reden sie alle. Ist ganz schön laut.
+= Now they’re all talking. It’s pretty loud.
+Er sagt es so, wie andere Leute „Danke“ sagen.
+= He says it the way other people say “thank you”.
++nichts
+ruediger: Hm. Schön.
+= Hm. Nice.
+
+// ------------------------------------------------------------- Wem gehört der Garten
+@ziel z_garten_w17 wenn=f_konrad17,ereignis:heinz17 fertig=ereignis:garten17
+# Ottilie sieht sich um, in einem Garten, der ihr einmal gehört hat. Setz dich zu ihr.
+= Ottilie is looking around a garden that used to be hers. Sit down with her.
+? Auf dem Bänkchen ist noch ein Platz.
+= There is still a seat on the little bench.
+@stelle platz17 ort=an_den_nesseln wenn=f_konrad17,ereignis:heinz17,!ereignis:garten17
+# Zwei Plätze, man weiß ja nie
+= Two seats, you never know
+Halm hat das auf die Rückseite von einem Schild geschrieben. Er hat das Bänkchen breiter gebaut, als er es für einen allein gebraucht hätte.
+= Halm wrote that on the back of a sign. He built the little bench wider than he would have needed to for one.
++griff daneben17
+# Dich danebensetzen
+= Sit down beside her
+Ihr sagt eine Weile nichts. Es ist die gute Sorte.
+= You say nothing for a while. It is the good kind.
+@ereignis garten17 wenn=griff:platz17.daneben17
+# Der Schlüssel
+= The key
+ottilie: Ich will Ihnen nichts wegnehmen. Ich wollte nur noch einmal sehen, wie der Flieder dieses Jahr geworden ist.
+= I don’t want to take anything away from you. I only wanted to see once more how the lilac has turned out this year.
+Sie zeigt auf eine Stelle am Zaun. „Dort hing Konrads Glocke“, sagt sie. Man sieht noch die beiden Schrauben.
+= She points at a spot on the fence. “That’s where Konrad’s bell was,” she says. You can still see the two screws.
+In deiner Tasche liegt der Schlüssel zu Parzelle dreizehn. Du hast elf Jahre auf ihn gewartet. Sie zwölf auf eine Karte.
+= In your pocket is the key to plot thirteen. You waited eleven years for it. She waited twelve for a card.
++wahl
+# Was machst du mit dem Schlüssel?
+= What do you do with the key?
+++option halb17 gibt=g_zb_garten_halb
+# „Ich nehme die Brennnesseln, Sie nehmen den Flieder.“
+= “I’ll take the nettles, you take the lilac.”
+Sie überlegt nicht lange. „Und die Pumpe?“ „Die Pumpe gehört uns beiden. Sie braucht Zuspruch.“
+= She doesn’t have to think for long. “And the pump?” “The pump belongs to both of us. It needs encouragement.”
+ottilie: Dann sag aber „du“. Paragraf eins. Ich bin die Ottilie.
+= Then you must call me Ottilie. Paragraph one.
+Walter schreibt es gleich auf den Briefkasten. Er lässt den alten Namen stehen und klebt deinen daneben, auf gleicher Höhe.
+= Walter writes it on the letterbox straight away. He leaves the old name where it is and sticks yours beside it, at the same height.
+++option zurueck17 gibt=g_zb_garten_zurueck
+# Du legst den Schlüssel zwischen euch auf die Bank.
+= You put the key on the bench between the two of you.
+ich: Rüdiger hat ihn für Sie frei gehalten. Ich habe nur neun Monate lang darauf aufgepasst.
+= Rüdiger kept it free for you. I’ve just been looking after it for nine months.
+Sie nimmt ihn. Sie hält ihn lange fest. Dann zieht sie einen zweiten aus der Handtasche, alt und blank gerieben.
+= She takes it. She holds on to it for a long time. Then she takes a second one out of her handbag, old and rubbed shiny.
+ottilie: Ich hatte meinen ja nie abgegeben. Dann nehmen Sie jetzt den. Samstags brauche ich jemanden für die Brennnesseln.
+= I never handed mine in, you know. So you take this one. On Saturdays I need somebody for the nettles.
+
+@gespraech milo wenn=ereignis:gefunden17,!ereignis:schluss17
+Milo hockt vor Albert. Sie sehen einander an. Keiner von beiden will als Erster blinzeln.
+= Milo is squatting in front of Albert. They are looking at each other. Neither of them wants to be the first to blink.
++thema dreck17
+# Na, Milo? Wer gewinnt?
+= Well, Milo? Who’s winning?
+milo: Er. Der hat auch mehr Übung.
+= He is. He’s had more practice.
++nichts
+milo: Psst. Ich verliere sonst.
+= Shh. I’ll lose.
+
+@gespraech swantje wenn=ereignis:ziel17,!ereignis:schluss17
+swantje: Seite eins, Dreizehn! Die ganze Seite! Und jedes Wort stimmt! Das glaubt mir wieder keiner.
+= Page one, Thirteen! The whole page! And every word of it is true! Nobody’s going to believe me again.
++nichts
+swantje: Kommt in die Sonderausgabe.
+= That’s going in the special edition.
+@gespraech hilde wenn=ereignis:taxi17,!ereignis:schluss17
+hilde: Sie hat mich in den Arm genommen, Kindchen. Und dann hat sie gefragt, wie ich auf Albert gekommen bin. Mein Mann hieß Albert.
+= She gave me a hug, dear. And then she asked how I’d come up with Albert. My husband was called Albert.
++thema mann17
+# Das wusste ich nicht.
+= I didn’t know that.
+hilde: Nein. Es hat ja auch nie jemand gefragt.
+= No. Well, nobody ever asked.
++nichts
+hilde: Schön. Ich sehe es mir an. Von Nahem.
+= Lovely. I’ll have a look at it. Close up.
+@gespraech gisela wenn=ereignis:gefunden17,!ereignis:schluss17
+gisela: Ich habe ihm eine eigene Reihe versprochen. Mit Schild. „Reserviert für Herrn Albert.“ Haltung hat er ja.
+= I have promised him a row of his own. With a sign. “Reserved for Mr. Albert.” He does have bearing, after all.
++nichts
+gisela: Danke, mein Schatz. Heute darf es liegen bleiben, wo es will.
+= Thank you, my dear. Today it may lie wherever it likes.
+@gespraech hannes wenn=ereignis:taxi17,!ereignis:schluss17
+hannes: Löwenzahnsuppe! Neun Portionen und eine kleine! Und noch was: Danke.
+= Dandelion soup! Nine portions and a small one! And another thing: thank you.
++nichts
+hannes: Erst essen. Dann feiern. Dann das.
+= Eat first. Then celebrate. Then that.
+@gespraech walter wenn=ereignis:taxi17,!ereignis:schluss17
+walter: Ich hab einen Brief eingeworfen, statt zu klingeln. Aber angekommen ist er. Hat nur einen Umweg gemacht.
+= I dropped a letter in instead of ringing the bell. But it did arrive. It just took a detour.
++nichts
+walter: Das trag ich gern aus. Morgen.
+= I’ll be glad to deliver that. Tomorrow.
+@gespraech tarek wenn=ereignis:taxi17,!ereignis:schluss17
+tarek: Sie hat mich gefragt, ob ich der Junge mit den neun Sekunden bin. Ja. Nein. Heute wäre ich gern langsamer gelaufen.
+= She asked me if I was the boy with the nine seconds. Yes. No. Today I wish I’d run more slowly.
++nichts
+tarek: Das kannst du ihm vorsummen.
+= You can hum that to him.
+@gespraech taxi wenn=ereignis:taxi17,!ereignis:schluss17
+taxi: Achtundzwanzig Jahre Taxi, und noch nie hatte ich einen Karpfen, der sich anschnallt.
+= Twenty-eight years driving a taxi, and I’ve never had a carp who wears a seat belt before.
++nichts
+taxi: Legen Sie es auf den Rücksitz. Der ist sowieso schon nass.
+= Put it on the back seat. It’s wet already anyway.
+
+@ereignis schluss17 wenn=ereignis:garten17 zu=am_vereinstor
+# Paragraf eins, Absatz zwei
+= Paragraph one, section two
+Am Nachmittag hängt etwas Neues unter der Satzung. Swantje hat es getippt, alle haben unterschrieben, und unten rechts ist ein Abdruck aus grüner Tinte, rund und mit fünf Krallen.
+= In the afternoon there is something new underneath the rules. Swantje typed it, everybody signed it, and at the bottom right there is a print in green ink, round, with five claws.
+„Fragen ist erlaubt. Wer nicht weiß, wie es jemandem geht, darf es herausfinden. Die Ruhe wird dadurch nicht gestört.“
+= “Asking is allowed. Anybody who does not know how somebody is may find out. This does not constitute a disturbance of the peace.”
+Walter bringt dich und Milo zur Haltestelle. Er hat etwas für dich, und diesmal gibt er es dir in die Hand.
+= Walter walks you and Milo to the tram stop. He has something for you, and this time he puts it into your hand.
+walter: Buch achtundachtzig, erster Eintrag. Angekommen.
+= Book eighty-eight, first entry. Arrived.
+Milo sieht aus dem Fenster, bis der Flieder verschwunden ist.
+= Milo looks out of the window until the lilac has disappeared.
+milo: Hat Ottilie gedacht, dass uns Konrad egal ist?
+= Did Ottilie think we didn’t care about Konrad?
+ich: Ich glaube, ja.
+= I think so, yes.
+milo: Weil keiner gefragt hat.
+= Because nobody asked.
+Dann sagt er lange nichts. Er hält seine Schaufel fest und zählt die Haltestellen.
+= Then he says nothing for a long time. He holds on to his shovel and counts the stops.

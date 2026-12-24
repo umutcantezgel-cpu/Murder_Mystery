@@ -13,6 +13,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/ermittlung/bausteine.dart';
 import 'package:mordakte/ermittlung/entscheidung.dart';
+import 'package:mordakte/ermittlung/beweishand.dart';
 import 'package:mordakte/ermittlung/block.dart';
 import 'package:mordakte/ermittlung/fenster.dart';
 import 'package:mordakte/ermittlung/fundstelle.dart';
@@ -30,10 +31,14 @@ import 'package:mordakte/game/detektiv_look.dart';
 import 'package:mordakte/geschichte/ablage.dart';
 import 'package:mordakte/geschichte/abzeichen.dart';
 import 'package:mordakte/geschichte/asservate.dart';
+import 'package:mordakte/geschichte/gericht_bilder.dart';
+import 'package:mordakte/geschichte/gericht_seite.dart';
 import 'package:mordakte/geschichte/geschichte_seite.dart';
 import 'package:mordakte/geschichte/kartei.dart';
 import 'package:mordakte/geschichte/nachtradio.dart';
+import 'package:mordakte/geschichte/phantombild.dart';
 import 'package:mordakte/geschichte/postkarte.dart';
+import 'package:mordakte/geschichte/verhandlung.dart';
 import 'package:mordakte/geschichte/wege.dart';
 import 'package:mordakte/geschichte/zustellung.dart';
 import 'package:mordakte/handgriffe/handgriff_szene.dart';
@@ -443,6 +448,108 @@ void main() {
         await t.pump(const Duration(milliseconds: 800));
       });
       await bild('wege_ziel', (_) => const WegeSeite(kapitel: 'blue_palm_02'), vorher: () => bis(zettel()));
+
+      await t.runAsync(() => Phantombild.mische(meta, 'ravensmoor'));
+      final pruefen = find.byKey(const ValueKey('phantom-pruefen')), weiter = find.byKey(const ValueKey('phantom-weiter'));
+      Future<void> warte(int ms) async {
+        for (var i = 0; i < ms; i += 50) {
+          await t.pump(const Duration(milliseconds: 50));
+        }
+      }
+
+      // Vor Gericht: Auftakt, halber Satz, ergänzt, Zeugen, Schlusswort, Urteil.
+      final gericht = await t.runAsync(() => Verhandlung.laden(meta, 'ravensmoor'));
+      Future<void> lies(Finder ziel) async {
+        await bis(find.byType(Geschworenenbank));
+        for (var i = 0; i < 90 && ziel.evaluate().isEmpty; i++) {
+          final tippen = find.byKey(const ValueKey('szene-tippen'));
+          if (tippen.evaluate().isNotEmpty) await t.tapAt(t.getCenter(tippen.last));
+          await t.pump(const Duration(milliseconds: 60));
+        }
+        await t.pump(const Duration(milliseconds: 900));
+      }
+
+      void saal(int runde, List<String> gewonnen, [List<String> gerufen = const [], List<int> gesagt = const []]) => meta.merkeProzess('ravensmoor', {'runde': runde, 'fehler': 0, 'gewonnen': gewonnen, 'gespielt': <String>[], 'gerufen': gerufen, 'gesagt': gesagt});
+      final stuehle = [for (final s in gericht!.stuehle) s.id];
+      const seite = GerichtSeite(akte: 'ravensmoor');
+      final hilfe = find.byKey(const ValueKey('gericht-hilfe'));
+      if (nur?.any((n) => n.startsWith('gericht')) ?? true) {
+        meta.schliesseErmittlung('ravensmoor_09', sterne: 3, minuten: 60);
+        for (final k in v.kapitel.where((k) => k.startsWith('ravensmoor'))) {
+          if (meta.ermittlungFertig(k) == null) meta.schliesseErmittlung(k, sterne: 3, minuten: 60);
+        }
+        await bild('gericht_ladung', (_) => const GeschichteSeite(teil: 'ravensmoor'), vorher: () async {
+          final blatt = find.byType(Vorladungsblatt);
+          await bis(blatt);
+          await t.ensureVisible(blatt);
+          await t.pump(const Duration(milliseconds: 600));
+        });
+        await bild('gericht_auftakt', (_) => seite, vorher: () => bis(find.byKey(const ValueKey('szene-tippen'))));
+        saal(2, stuehle.take(3).toList());
+        await bild('gericht_satz', (_) => seite, vorher: () async {
+          await lies(hilfe);
+          await bildJetzt('gericht_satz');
+          await t.tap(find.byKey(ValueKey('stuhl-${stuehle[1]}')));
+          await warte(400);
+          await bildJetzt('gericht_stuhl');
+          await t.tap(find.byKey(ValueKey('stuhl-${stuehle[1]}')));
+          await t.tap(hilfe);
+          await warte(200);
+        });
+        saal(2, stuehle.take(3).toList());
+        await bild('gericht_ergaenzt', (_) => seite, vorher: () async {
+          await lies(hilfe);
+          final p = Prozess(gericht, stand: meta.prozess('ravensmoor'));
+          final karte = find.byKey(ValueKey('karte-${p.satz.antworten.first.fakt}'), skipOffstage: false);
+          await t.dragUntilVisible(karte, find.byType(Beweishand), const Offset(-120, 0));
+          await warte(200);
+          final von = t.getCenter(karte), nach = t.getCenter(find.byType(Schnittblatt)) + const Offset(0, 50);
+          final g = await t.startGesture(von, kind: ui.PointerDeviceKind.mouse);
+          for (var i = 1; i <= 12; i++) {
+            await g.moveTo(Offset.lerp(von, nach, i / 12)!);
+            await t.pump(const Duration(milliseconds: 16));
+          }
+          await bildJetzt('gericht_ziehen');
+          await g.up();
+          await warte(1400);
+        });
+        saal(6, stuehle.take(5).toList());
+        await bild('gericht_zeugen', (_) => seite, vorher: () => lies(find.byKey(const ValueKey('zeuge-koechin'))));
+        await bild('gericht_frage', (_) => seite, vorher: () async {
+          await lies(find.byKey(const ValueKey('zeuge-koechin')));
+          await t.tap(find.byKey(const ValueKey('zeuge-koechin')));
+          await t.pump();
+          await lies(find.byKey(const ValueKey('frage-aber')));
+        });
+        saal(6, stuehle.take(9).toList(), ['koechin', 'witwe', 'tilly']);
+        await bild('gericht_schluss', (_) => seite, vorher: () => lies(find.byKey(const ValueKey('schluss-0'))));
+        saal(6, stuehle, ['koechin', 'witwe', 'tilly'], [0, 1, 2]);
+        await bild('gericht_urteil', (_) => seite, vorher: () => lies(find.byKey(const ValueKey('gericht-nochmal'))));
+      }
+
+      await bild('phantom', (_) => PhantombildSeite(meta: meta, reihe: 'ravensmoor', zufall: math.Random(4), onZu: () {}), vorher: () async {
+        await bis(pruefen);
+        await t.tap(find.byKey(const ValueKey('schieb-1-rechts')));
+        await warte(120);
+        await bildJetzt('phantom_schub');
+        await warte(600);
+      });
+      await bild('phantom_geprueft', (_) => PhantombildSeite(meta: meta, reihe: 'ravensmoor', zufall: math.Random(4), onZu: () {}), vorher: () async {
+        await bis(pruefen);
+        await t.tap(pruefen);
+        await warte(4200);
+      });
+      await bild('phantom_ende', (_) => PhantombildSeite(meta: meta, reihe: 'ravensmoor', zufall: math.Random(4), onZu: () {}), vorher: () async {
+        for (var i = 0; i < Phantombild.gesichter; i++) {
+          await bis(pruefen);
+          await t.tap(find.byKey(ValueKey('schieb-${i % 4}-links')));
+          await warte(400);
+          await t.tap(pruefen);
+          await warte(4200);
+          await t.tap(weiter);
+          await warte(600);
+        }
+      });
 
       final bestand = Asservate.bestand(v);
       meta.schliesseErmittlung('schlosskeller_01', sterne: 2, minuten: 50, mitgenommen: [for (final k in bestand.keys) if (meta.ermittlungFertig(k) != null || k == 'schlosskeller_01') for (final (i, x) in bestand[k]!.indexed) if (i % 5 != 3) x]);

@@ -97,6 +97,22 @@ void main() {
         await _ruhe(t);
       }
 
+      if (s['handgriff'] == 'locken') {
+        await t.tap(find.byKey(const Key('handgriff-tipp')), warnIfMissed: false);
+        for (var k = 0; k < 14; k++) {
+          await t.pump(const Duration(milliseconds: 50));
+        }
+        await _bild(t, '${id}_2');
+        for (var k = 0; k < 6; k++) {
+          for (var n = 0; n < 160; n++) {
+            await t.pump(const Duration(milliseconds: 50));
+          }
+          if (find.byKey(const Key('handgriff-tipp')).evaluate().isEmpty) break;
+          await t.tap(find.byKey(const Key('handgriff-tipp')), warnIfMissed: false);
+        }
+        await _ruhe(t, 20);
+        await _bild(t, '${id}_3');
+      }
       if (s['handgriff'] == 'tischordnung') {
         for (final (n, bild) in const [(4, 2), (12, 3)]) {
           for (var k = 0; k < n && find.byKey(const Key('handgriff-tipp')).evaluate().isNotEmpty; k++) {

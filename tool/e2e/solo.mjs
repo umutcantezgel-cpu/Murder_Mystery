@@ -137,7 +137,7 @@ try {
     stage = `${width} px · Bot-Karten bleiben zu`;
     await page.getByText(text('ui.solo.rollen_start'), { exact: true }).waitFor();
     assert.equal(await page.getByText(text('ui.rollen.verbirgt_titel'), { exact: true }).count(), 0);
-    await click('ui.rollen.weiter');
+    await click('ui.solo.rollen_weiter');
     // Einstimmung (A-063): erst die Vorgeschichte, dann die Vorstellung; der Detektiv überspringt beide.
     stage = `${width} px · Einstimmung`;
     await button('einstimmung_ueberspringen_vorgeschichte').waitFor({ timeout: 30000 });

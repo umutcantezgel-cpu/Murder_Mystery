@@ -122,7 +122,16 @@ class LEn extends L {
 
   @override
   String get party_solo_rollen_start =>
-      'You are the detective. The game plays the roles below. You can\'t open their dossiers; you will hear everything you need during the rounds.';
+      'You investigate, the game plays the guests. Their dossiers stay closed. You will hear everything you need during the rounds.';
+
+  @override
+  String get party_solo_rollen_marke => 'Here tonight';
+
+  @override
+  String get party_solo_rollen_titel => 'Your guests';
+
+  @override
+  String get party_solo_rollen_weiter => 'To the opening';
 
   @override
   String get party_solo_gespraeche => 'Conversations with the guests';
@@ -7835,6 +7844,209 @@ class LEn extends L {
       'Take more than one path at ten forks in the road.';
 
   @override
+  String get phantom_titel => 'Identikit';
+
+  @override
+  String phantom_frage(String name) {
+    return 'What did $name look like?';
+  }
+
+  @override
+  String get phantom_text => 'Slide the strips until the face is right.';
+
+  @override
+  String get phantom_pruefen => 'That was the face';
+
+  @override
+  String get phantom_blick => 'Peeking costs one strip';
+
+  @override
+  String get phantom_geblickt => 'Already peeked';
+
+  @override
+  String phantom_treffer(int n) {
+    return '$n of 4 strips right';
+  }
+
+  @override
+  String get phantom_weiter => 'Next face';
+
+  @override
+  String get phantom_auswerten => 'See the results';
+
+  @override
+  String phantom_ergebnis(int n, int von) {
+    return '$n of $von strips';
+  }
+
+  @override
+  String get phantom_gut => 'Not one strip was off. Nobody gets past that eye.';
+
+  @override
+  String get phantom_mittel =>
+      'You would have recognised most of them in the street.';
+
+  @override
+  String get phantom_schlecht =>
+      'With these pictures, half the town would be looking for people who do not exist.';
+
+  @override
+  String phantom_beste(int n) {
+    return 'Your best round: $n.';
+  }
+
+  @override
+  String get phantom_dein => 'Your picture';
+
+  @override
+  String get phantom_echt => 'The face';
+
+  @override
+  String get phantom_nochmal => 'Five more faces';
+
+  @override
+  String get phantom_kartei => 'Back to the cards';
+
+  @override
+  String get phantom_wenig => 'You need to meet more people first.';
+
+  @override
+  String phantom_streifen(int i, int n, int von) {
+    return 'Strip $i of 4, picture $n of $von';
+  }
+
+  @override
+  String get phantom_vor => 'Next picture';
+
+  @override
+  String get phantom_rueck => 'Previous picture';
+
+  @override
+  String get abzeichen_phantom => 'Good eye';
+
+  @override
+  String get abzeichen_phantom_text =>
+      'Put all five faces together correctly in one round.';
+
+  @override
+  String get bewertung_weg => 'Rate Mordakte in the Play Store';
+
+  @override
+  String get gericht_titel => 'Before the Court';
+
+  @override
+  String gericht_punkt(int n, int von) {
+    return 'Sentence $n of $von';
+  }
+
+  @override
+  String get gericht_schnitt => 'It was cut off here.';
+
+  @override
+  String get gericht_aufgabe =>
+      'Which piece of evidence brings back the other half?';
+
+  @override
+  String get gericht_vorlegen => 'Present it';
+
+  @override
+  String get gericht_weitergeht => 'The court moves on to the next point.';
+
+  @override
+  String get gericht_traut_ding => 'Believes what can be touched.';
+
+  @override
+  String get gericht_traut_aussage => 'Believes what people say.';
+
+  @override
+  String get gericht_traut_schrift => 'Believes what is written down.';
+
+  @override
+  String get gericht_traut_gedanke => 'Believes what fits together.';
+
+  @override
+  String gericht_gewonnen(String name) {
+    return '$name is looking at you.';
+  }
+
+  @override
+  String gericht_verloren(String name) {
+    return '$name looks away again.';
+  }
+
+  @override
+  String gericht_zeugen(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'You may call $n more witnesses.',
+      one: 'You may call one more witness.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get gericht_frage => 'You have one question.';
+
+  @override
+  String gericht_saetze(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n more sentences.',
+      one: 'One more sentence.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String gericht_stuehle(int n) {
+    return '$n of 12 chairs';
+  }
+
+  @override
+  String gericht_beste(int n) {
+    return 'Your best so far: $n of 12.';
+  }
+
+  @override
+  String gericht_stuhl(String name, String stand) {
+    String _temp0 = intl.Intl.selectLogic(stand, {
+      'ja': 'convinced',
+      'other': 'not convinced yet',
+    });
+    return '$name, $_temp0';
+  }
+
+  @override
+  String get gericht_nochmal => 'Try the case again';
+
+  @override
+  String get gericht_zurueck => 'Back to the story';
+
+  @override
+  String get gericht_vorladung => 'Summons';
+
+  @override
+  String get gericht_vorladung_text =>
+      'The case is solved. Now twelve people have to hear the whole sentence.';
+
+  @override
+  String get gericht_betreten => 'Enter the courtroom';
+
+  @override
+  String get gericht_weiter => 'Resume the trial';
+
+  @override
+  String get gericht_zu => 'There is nothing to try here yet.';
+
+  @override
+  String get abzeichen_gericht => 'Twelve Chairs';
+
+  @override
+  String get abzeichen_gericht_text => 'Win over all twelve in court.';
+
+  @override
   String abzeichen_zahl(int n, int alle) {
     return '$n of $alle earned';
   }
@@ -9126,6 +9338,68 @@ class LEn extends L {
   }
 
   @override
+  String handgriff_locken_hilfe(String name) {
+    return 'Tap a spot to put down a leaf. $name only looks straight ahead.';
+  }
+
+  @override
+  String handgriff_locken_blind(String name) {
+    return '$name can’t see that from there. Tap the leaf to pick it up again.';
+  }
+
+  @override
+  String handgriff_locken_beere(String name) {
+    return 'A strawberry! $name has forgotten everything else. You carry him back.';
+  }
+
+  @override
+  String handgriff_locken_neu(String name) {
+    return '$name is back at the start, acting as if nothing had happened.';
+  }
+
+  @override
+  String handgriff_locken_eilt(String name) {
+    return '$name is already hurrying.';
+  }
+
+  @override
+  String handgriff_locken_tipp(String name) {
+    return 'He can see that. And $name can’t see any strawberries from there.';
+  }
+
+  @override
+  String get handgriff_locken_vorn => 'Start over';
+
+  @override
+  String handgriff_locken_rest(int n) {
+    return '$n leaves';
+  }
+
+  @override
+  String handgriff_locken_feld(int reihe, int feld) {
+    return 'Row $reihe, square $feld: he would see a leaf here.';
+  }
+
+  @override
+  String get handgriff_beet_hilfe =>
+      'Drag each plant to a spot. Or tap the plant first, then the spot.';
+
+  @override
+  String handgriff_beet_platz(String name, int nummer) {
+    return '$name, spot $nummer';
+  }
+
+  @override
+  String handgriff_beet_stelle(int nummer) {
+    return 'Spot $nummer in the bed';
+  }
+
+  @override
+  String handgriff_beet_tipp(String name) {
+    return '$name: that’s the right spot.';
+  }
+
+  @override
   String get handgriff_tisch_hilfe =>
       'Drag everyone to a chair. Or tap the person first, then the chair.';
 
@@ -9324,6 +9598,27 @@ class LEn extends L {
 
   @override
   String get altstadt_jetzt => 'out and about now';
+
+  @override
+  String get altstadt_plakat_titel => 'Old town stroll';
+
+  @override
+  String get altstadt_plakat =>
+      'No job. Just the town and everyone who lives in it.';
+
+  @override
+  String get altstadt_plakat_marke => 'No clock, always a new little case';
+
+  @override
+  String altstadt_plakat_stand(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n favours done',
+      one: '1 favour done',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get einsatz_muenze_kurz => 'Coin';

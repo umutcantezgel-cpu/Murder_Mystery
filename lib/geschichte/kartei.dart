@@ -17,6 +17,7 @@ import '../party/daten.dart';
 import '../stil/stil.dart';
 import '../ui/widgets/portrait.dart';
 import 'geschichte.dart';
+import 'phantombild.dart';
 
 /// Eine gestellte Frage oder ein vorgelegter Beweis mit der ganzen Antwort. Die Begrüßung hat keine [frage].
 typedef Wortwechsel = ({String? frage, bool beweis, List<Zeile> zeilen});
@@ -143,7 +144,18 @@ class _KarteiSeiteState extends State<KarteiSeite> {
                     marke: reihen.where((r) => r.$1 == reihe).map(name).firstOrNull,
                     titel: l.kartei_titel,
                     untertitel: !fertig ? null : (liste.isEmpty ? l.kartei_leer : l.kartei_zahl(liste.length)),
-                    aktionen: [MKnopf(text: l.common_back, art: MKnopfArt.zweit, icon: Icons.arrow_back_rounded, onPressed: () => context.go(Routes.geschichte))],
+                    aktionen: [
+                      if (reihe != null && liste.length >= 3)
+                        MKnopf(
+                          text: l.phantom_titel,
+                          icon: Icons.face_retouching_natural_rounded,
+                          onPressed: () async {
+                            await zeigePhantombild(context, _meta, reihe);
+                            if (mounted) setState(() {});
+                          },
+                        ),
+                      MKnopf(text: l.common_back, art: MKnopfArt.zweit, icon: Icons.arrow_back_rounded, onPressed: () => context.go(Routes.geschichte)),
+                    ],
                     linkeSpalte: reihen.length < 2
                         ? null
                         : Padding(

@@ -7,6 +7,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mordakte/abend/abend_speicher.dart';
+import 'package:mordakte/altstadt/stand.dart';
 import 'package:mordakte/app/app.dart';
 import 'package:mordakte/app/app_state.dart';
 import 'package:mordakte/app/router.dart';
@@ -195,11 +196,24 @@ void main() {
     state.dispose();
   });
 
+  testWidgets('Der vierte Film ist die freie Altstadt: hinaus und wieder zurück zur Startseite', (tester) async {
+    DetekteiSeite.zuletzt = 'altstadt';
+    handy(tester, 1600, 1, hoehe: 1000);
+    final state = await starte(tester, vorher: (m) => m.sichereAltstadt((Stadtstand()..erledigt.addAll(['a', 'b'])).toJson()));
+    expect([for (final p in tester.widgetList<Filmplakat>(find.byType(Filmplakat))) p.akte].take(4), ['haelfte', 'nacht', 'strasse', 'altstadt']);
+    expect(find.text('2 Gefallen getan'), findsOneWidget);
+    expect(find.text('Akte ansehen'), findsNothing);
+    expect(find.text('Hinausgehen'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+    await tester.pumpWidget(const SizedBox.shrink());
+    state.dispose();
+  });
+
   testWidgets('Jedes Plakat stellt seine Akte groß ins Bild, ein zweiter Tipp öffnet sie', (tester) async {
     handy(tester, 1600, 1, hoehe: 1000);
     final state = await starte(tester);
     for (final (i, titel) in akten.indexed.skip(1)) {
-      await tester.tap(find.byType(Filmplakat).at(i + 3));
+      await tester.tap(find.byType(Filmplakat).at(i + 4));
       await warten(tester);
       final held = find.byWidgetPredicate((w) => w is MAktentitel && w.titel == titel && w.groesse > 50);
       expect(held, findsOneWidget, reason: titel);
