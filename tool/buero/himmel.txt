@@ -1,0 +1,17 @@
+# Was man durch das Fernrohr sieht. Jede Nacht drei Bilder, siehe docs/HANDGRIFFE.md (`sterne`).
+# titel, auftrag und ende je einmal, dann bild | Name // Name | Text // Text (mehrere je Bild wechseln sich ab)
+titel | Der Himmel über dem Hinterhof // The sky above the back yard
+auftrag | Drei Bilder stehen heute Nacht am Himmel. Zieh sie nach. // Three pictures are up in the sky tonight. Trace them.
+ende | Unten im Haus geht ein Licht aus. Der Himmel merkt es nicht. // Downstairs a light goes out. The sky does not notice.
+wagen | Der Große Wagen // The Big Dipper | Vier Räder und eine Deichsel. Walter sagt, er steht seit jeher im Halteverbot. // Four wheels and a shaft. Walter says it has always been parked in a no-stopping zone.
+wagen | Der Große Wagen // The Big Dipper | Can wollte wissen, wer ihn zieht. Seitdem denkt das ganze Haus darüber nach. // Can wanted to know who pulls it. The whole house has been thinking about it ever since.
+kassiopeia | Kassiopeia // Cassiopeia | Ein W. Oder ein M, je nachdem, wer gerade recht haben möchte. // A W. Or an M, depending on who wants to be right.
+kassiopeia | Kassiopeia // Cassiopeia | Marlies nennt es „die Unterschrift“. Von wem, weiß sie nicht. // Marlies calls it “the signature”. Whose, she cannot say.
+schwan | Der Schwan // The Swan | Er fliegt immer in dieselbe Richtung und kommt nie an. Eilig hat er es nicht. // It always flies in the same direction and never arrives. It is in no hurry.
+schwan | Der Schwan // The Swan | Breite Flügel, langer Hals. Fatma sagt, so sieht jemand aus, der gut geschlafen hat. // Broad wings, long neck. Fatma says that is what somebody looks like who has slept well.
+leier | Die Leier // The Lyre | Klein, mit einem sehr hellen Stern. Man hört nichts, aber man wird leiser. // Small, with one very bright star. You hear nothing, but you grow quieter.
+leier | Die Leier // The Lyre | Merle hat gefragt, ob sie gestimmt ist. Nach dem Licht zu urteilen: ja. // Merle asked whether it is in tune. Judging by the light: yes.
+kepheus | Kepheus // Cepheus | Ein König, der aussieht wie ein Haus, das ein Kind gemalt hat. Beides kann stimmen. // A king who looks like a house drawn by a child. Both can be true.
+kepheus | Kepheus // Cepheus | Fünf Sterne, ein Dach. Kubin würde sagen: Die Regenrinne fehlt. // Five stars, one roof. Kubin would say: the gutter is missing.
+kleiner_wagen | Der Kleine Wagen // The Little Dipper | An seiner Deichsel hängt der Polarstern. Der bleibt, wo er ist. Alle anderen richten sich danach. // The North Star hangs from its shaft. It stays where it is. All the others go by it.
+kleiner_wagen | Der Kleine Wagen // The Little Dipper | Schwach zu sehen, und trotzdem finden Schiffe damit nach Hause. // Faint, and still ships find their way home by it.

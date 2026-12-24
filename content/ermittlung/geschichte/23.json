@@ -34,12 +34,18 @@
   "Hedda hat Buch hundertundeins angefangen. Es hat vier Spalten. Die vierte schreibt jetzt jeder selbst."
  ],
  "personen": {
-  "hedda": "am_sessel",
+  "hedda": [
+   16.5,
+   2.5
+  ],
   "marcy": "an_der_fragenwand",
   "habicht": "am_klavier",
   "nothnagel": "am_fernrohr",
   "wenk": "an_der_rohrpost",
-  "wachsmuth": "hinter_der_pforte",
+  "wachsmuth": [
+   28.5,
+   13.5
+  ],
   "milo": "eingang_mitte",
   "marlies": "am_gaestebuch",
   "stolze": "am_aushang"
@@ -4862,9 +4868,18 @@
     "habicht": "am_klavier",
     "nothnagel": "am_laternentisch",
     "wenk": "an_der_rohrpost",
-    "wachsmuth": "hinter_der_pforte",
-    "marcy": "am_mikrofon_marcy",
-    "hedda": "am_sessel"
+    "wachsmuth": [
+     28.5,
+     13.5
+    ],
+    "marcy": [
+     6.5,
+     2.5
+    ],
+    "hedda": [
+     16.5,
+     2.5
+    ]
    }
   },
   {
@@ -4882,8 +4897,14 @@
     "habicht": "am_klavier",
     "nothnagel": "am_aquarium",
     "wenk": "neben_dem_klavier",
-    "wachsmuth": "hinter_der_pforte",
-    "brenner": "am_schwestertisch"
+    "wachsmuth": [
+     28.5,
+     13.5
+    ],
+    "brenner": [
+     22.5,
+     4.5
+    ]
    }
   },
   {
@@ -4951,11 +4972,20 @@
    "zu": "tages_mitte",
    "personen": {
     "brenner": "tages_mitte",
-    "habicht": "am_klavier",
-    "nothnagel": "auf_dem_stuhl_1",
+    "habicht": [
+     28.5,
+     4.5
+    ],
+    "nothnagel": [
+     31.5,
+     5.5
+    ],
     "wenk": "an_den_karten",
     "wachsmuth": "am_aquarium",
-    "marlies": "am_sofa"
+    "marlies": [
+     35.5,
+     1.5
+    ]
    }
   },
   {
@@ -5148,15 +5178,24 @@
    "titel": "Elf Uhr",
    "zu": "marcy_mitte",
    "personen": {
-    "marcy": "am_mikrofon_marcy",
-    "milo": "am_sessel_marcy",
+    "marcy": [
+     6.5,
+     2.5
+    ],
+    "milo": [
+     3.5,
+     4.5
+    ],
     "brenner": "an_der_fragenwand",
     "marlies": "vor_marcys_tuer",
     "nothnagel": "flur_links",
     "habicht": "am_dienstplan",
     "wachsmuth": "an_der_bewohnertafel",
     "wenk": "am_fahrstuhl",
-    "hedda": "am_sessel"
+    "hedda": [
+     16.5,
+     2.5
+    ]
    }
   },
   {
@@ -5249,7 +5288,10 @@
    "personen": {
     "brenner": "am_dienstplan",
     "wenk": "an_der_weichentafel",
-    "habicht": "am_klavier",
+    "habicht": [
+     28.5,
+     4.5
+    ],
     "nothnagel": "tages_mitte",
     "wachsmuth": "am_aquarium",
     "marlies": "am_kuchen",
@@ -5287,10 +5329,22 @@
     "brenner": "am_puzzle",
     "habicht": "am_aquarium",
     "wenk": "an_den_karten",
-    "nothnagel": "auf_dem_stuhl_1",
-    "wachsmuth": "auf_dem_stuhl_2",
-    "marlies": "am_sofa",
-    "marcy": "am_ohrensessel"
+    "nothnagel": [
+     31.5,
+     5.5
+    ],
+    "wachsmuth": [
+     34.5,
+     4.5
+    ],
+    "marlies": [
+     35.5,
+     1.5
+    ],
+    "marcy": [
+     36.5,
+     3.5
+    ]
    }
   },
   {
@@ -5331,12 +5385,24 @@
    "personen": {
     "milo": "neben_dem_klavier",
     "brenner": "am_puzzle",
-    "marlies": "am_sofa",
-    "marcy": "am_ohrensessel",
+    "marlies": [
+     35.5,
+     1.5
+    ],
+    "marcy": [
+     36.5,
+     3.5
+    ],
     "wenk": "an_den_karten",
     "habicht": "am_aquarium",
-    "nothnagel": "auf_dem_stuhl_1",
-    "wachsmuth": "auf_dem_stuhl_2"
+    "nothnagel": [
+     31.5,
+     5.5
+    ],
+    "wachsmuth": [
+     34.5,
+     4.5
+    ]
    }
   },
   {
@@ -5364,12 +5430,27 @@
    "personen": {
     "milo": "am_puzzle",
     "marlies": "an_den_karten",
-    "nothnagel": "auf_dem_stuhl_1",
-    "habicht": "am_klavier",
-    "wenk": "auf_dem_stuhl_2",
+    "nothnagel": [
+     31.5,
+     5.5
+    ],
+    "habicht": [
+     28.5,
+     4.5
+    ],
+    "wenk": [
+     34.5,
+     4.5
+    ],
     "wachsmuth": "am_aquarium",
-    "brenner": "auf_der_flurbank",
-    "marcy": "am_ohrensessel"
+    "brenner": [
+     11.5,
+     8.5
+    ],
+    "marcy": [
+     36.5,
+     3.5
+    ]
    },
    "wahl": {
     "frage": "Was kommt auf die dreizehnte Laterne?",
@@ -5482,7 +5563,10 @@
    "wetter": false,
    "zu": "am_dienstplan",
    "personen": {
-    "brenner": "auf_der_flurbank",
+    "brenner": [
+     11.5,
+     8.5
+    ],
     "milo": "am_teewagen"
    }
   },
@@ -5543,7 +5627,10 @@
    "zu": "flur_mitte",
    "personen": {
     "hedda": "am_dienstplan",
-    "brenner": "auf_der_flurbank",
+    "brenner": [
+     11.5,
+     8.5
+    ],
     "milo": "am_teewagen"
    },
    "wahl": {
@@ -5608,14 +5695,26 @@
    "titel": "Formular für Sonstiges",
    "zu": "vor_der_pforte",
    "personen": {
-    "wachsmuth": "hinter_der_pforte",
+    "wachsmuth": [
+     28.5,
+     13.5
+    ],
     "wenk": "am_gaestebuch",
-    "marlies": "am_besuchersofa",
+    "marlies": [
+     27.5,
+     17.5
+    ],
     "nothnagel": "an_der_garderobe",
     "habicht": "am_mantel",
     "stolze": null,
-    "hedda": "am_sessel",
-    "brenner": "am_schwestertisch",
+    "hedda": [
+     16.5,
+     2.5
+    ],
+    "brenner": [
+     22.5,
+     4.5
+    ],
     "milo": "am_feldbett",
     "marcy": "eingang_mitte"
    }
@@ -5700,11 +5799,20 @@
     "brenner": "am_gaestebuch",
     "wenk": "an_der_rohrpost",
     "walter": "vor_dem_haus",
-    "hedda": "am_sessel",
+    "hedda": [
+     16.5,
+     2.5
+    ],
     "marlies": "am_kuchen",
-    "habicht": "am_klavier",
+    "habicht": [
+     28.5,
+     4.5
+    ],
     "nothnagel": "am_fernrohr",
-    "marcy": "am_mikrofon_marcy"
+    "marcy": [
+     6.5,
+     2.5
+    ]
    }
   },
   {
@@ -5722,7 +5830,10 @@
    "titel": "Post für dich",
    "personen": {
     "walter": "vor_dem_haus",
-    "milo": "an_der_bank",
+    "milo": [
+     44.5,
+     13.5
+    ],
     "brenner": "terrasse_mitte",
     "wachsmuth": "an_der_haustuer"
    }

@@ -373,18 +373,6 @@ abstract class L {
   /// **'Die Gäste haben heimlich entschieden, ob sie dir helfen. Nur wer es war, kann dir dabei schaden. Wer was gewählt hat, erfährst du nicht.'**
   String get party_solo_gruppenwahl;
 
-  /// No description provided for @party_solo_gast.
-  ///
-  /// In de, this message translates to:
-  /// **'Diese Figur wird vom Spiel übernommen.'**
-  String get party_solo_gast;
-
-  /// No description provided for @party_solo_npc.
-  ///
-  /// In de, this message translates to:
-  /// **'Gast ohne Stimmrolle'**
-  String get party_solo_npc;
-
   /// No description provided for @party_solo_notizen.
   ///
   /// In de, this message translates to:
@@ -3400,31 +3388,31 @@ abstract class L {
   /// No description provided for @party_zug_erfolg_folge.
   ///
   /// In de, this message translates to:
-  /// **'Der Fund wird frei. Du gewinnst 7 Nachtminuten.'**
+  /// **'Du bekommst den Fund und gewinnst 7 Nachtminuten.'**
   String get party_zug_erfolg_folge;
 
   /// No description provided for @party_zug_teilerfolg_folge.
   ///
   /// In de, this message translates to:
-  /// **'Der Fund wird frei. Die Auswahl bleibt unverändert.'**
+  /// **'Du bekommst den Fund. Zeit gewinnst du dabei nicht.'**
   String get party_zug_teilerfolg_folge;
 
   /// No description provided for @party_zug_pech_folge.
   ///
   /// In de, this message translates to:
-  /// **'Noch kein Fund. Eine Marke dazu; danach Nochmal oder Umweg.'**
+  /// **'Bei Pech gibt es noch keinen Fund, aber eine Marke. Dann versuchst du es noch einmal oder nimmst einen Umweg.'**
   String get party_zug_pech_folge;
 
   /// No description provided for @party_zug_auftakt_folge.
   ///
   /// In de, this message translates to:
-  /// **'Probewurf ohne Fund oder Zeitkosten. Pech schenkt eine Marke.'**
+  /// **'Das ist nur ein Probewurf: Er bringt keinen Fund und kostet keine Zeit. Bei Pech bekommst du eine Marke.'**
   String get party_zug_auftakt_folge;
 
   /// No description provided for @party_zug_rechnung.
   ///
   /// In de, this message translates to:
-  /// **'2W6: {a} + {b} + {mod} = {summe} · Anlauf {anlauf}'**
+  /// **'Gewürfelt: {a} und {b}, Bonus {mod}, zusammen {summe} · Anlauf {anlauf}'**
   String party_zug_rechnung(
     String a,
     String b,
@@ -13951,6 +13939,30 @@ abstract class L {
   /// **'Spiel „Reihum der Dieb“ mit anderen bis zum Ende.'**
   String get abzeichen_reihum_text;
 
+  /// Abzeichen für dein Büro
+  ///
+  /// In de, this message translates to:
+  /// **'Volles Haus'**
+  String get abzeichen_gaeste;
+
+  /// Abzeichen für dein Büro
+  ///
+  /// In de, this message translates to:
+  /// **'Empfang fünfundzwanzig Besuche in deinem Büro.'**
+  String get abzeichen_gaeste_text;
+
+  /// Abzeichen für dein Büro
+  ///
+  /// In de, this message translates to:
+  /// **'Wunschlos glücklich'**
+  String get abzeichen_wunschlos;
+
+  /// Abzeichen für dein Büro
+  ///
+  /// In de, this message translates to:
+  /// **'Erfüll den Leuten in deinem Büro zwölf Wünsche.'**
+  String get abzeichen_wunschlos_text;
+
   /// Puppenhaus: jeden Tag eine Nacht, Überschrift
   ///
   /// In de, this message translates to:
@@ -17093,6 +17105,96 @@ abstract class L {
   /// **'„Ich bin das nicht“, sagt jemand sehr höflich.'**
   String get handgriff_daneben_falsch;
 
+  /// Handgriff Blinde Kuh (mit verbundenen Augen fangen und erraten)
+  ///
+  /// In de, this message translates to:
+  /// **'Geh dorthin, wo du jemanden hörst, und greif zu.'**
+  String get handgriff_kuh_hilfe;
+
+  /// Handgriff Blinde Kuh (mit verbundenen Augen fangen und erraten)
+  ///
+  /// In de, this message translates to:
+  /// **'Wen hast du am Ärmel? Horch, fühl nach und sag den Namen.'**
+  String get handgriff_kuh_wer;
+
+  /// Handgriff Blinde Kuh (mit verbundenen Augen fangen und erraten)
+  ///
+  /// In de, this message translates to:
+  /// **'Horchen'**
+  String get handgriff_kuh_horchen;
+
+  /// Handgriff Blinde Kuh (mit verbundenen Augen fangen und erraten)
+  ///
+  /// In de, this message translates to:
+  /// **'Hand'**
+  String get handgriff_kuh_hand;
+
+  /// Handgriff Blinde Kuh (mit verbundenen Augen fangen und erraten)
+  ///
+  /// In de, this message translates to:
+  /// **'Ärmel'**
+  String get handgriff_kuh_aermel;
+
+  /// Handgriff Blinde Kuh (mit verbundenen Augen fangen und erraten)
+  ///
+  /// In de, this message translates to:
+  /// **'Kalt, rund und sehr geduldig. Das war eine Säule oder eine Wand.'**
+  String get handgriff_kuh_stoss;
+
+  /// Handgriff Blinde Kuh (mit verbundenen Augen fangen und erraten)
+  ///
+  /// In de, this message translates to:
+  /// **'Huch!'**
+  String get handgriff_kuh_huch;
+
+  /// Handgriff Blinde Kuh (mit verbundenen Augen fangen und erraten)
+  ///
+  /// In de, this message translates to:
+  /// **'„Falsch!“, ruft jemand und ist schon wieder weg.'**
+  String get handgriff_kuh_falsch;
+
+  /// Handgriff Blinde Kuh (mit verbundenen Augen fangen und erraten)
+  ///
+  /// In de, this message translates to:
+  /// **'Ganz in deiner Nähe hält jemand die Luft an und rührt sich nicht mehr.'**
+  String get handgriff_kuh_tipp;
+
+  /// Handgriff Blinde Kuh (mit verbundenen Augen fangen und erraten)
+  ///
+  /// In de, this message translates to:
+  /// **'Du horchst und fühlst noch einmal in aller Ruhe.'**
+  String get handgriff_kuh_tipp_tasten;
+
+  /// Handgriff Blinde Kuh (mit verbundenen Augen fangen und erraten)
+  ///
+  /// In de, this message translates to:
+  /// **'{name} kann es nicht sein.'**
+  String handgriff_kuh_tipp_name(String name);
+
+  /// Handgriff Blinde Kuh (mit verbundenen Augen fangen und erraten)
+  ///
+  /// In de, this message translates to:
+  /// **'Es bleibt nur ein Name übrig: {name}.'**
+  String handgriff_kuh_tipp_nur(String name);
+
+  /// Handgriff Blinde Kuh (mit verbundenen Augen fangen und erraten)
+  ///
+  /// In de, this message translates to:
+  /// **'Du hörst: {ruf}. {wo, select, links{Links von dir.} rechts{Rechts von dir.} vorn{Vor dir.} other{Hinter dir.}}'**
+  String handgriff_kuh_ansage(String ruf, String wo);
+
+  /// Handgriff Schraffur (durchgedrückte Schrift mit dem Bleistift freireiben)
+  ///
+  /// In de, this message translates to:
+  /// **'Reib mit dem Stift über das Blatt. Die Rillen bleiben weiß.'**
+  String get handgriff_schraffur_hilfe;
+
+  /// Handgriff Schraffur (durchgedrückte Schrift mit dem Bleistift freireiben)
+  ///
+  /// In de, this message translates to:
+  /// **'Diese Zeile kommt schon durch. Reib weiter.'**
+  String get handgriff_schraffur_tipp;
+
   /// Handgriff Rohrpost
   ///
   /// In de, this message translates to:
@@ -17620,6 +17722,804 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Nächste Person wählen'**
   String get befragung_naechste;
+
+  /// Titel, wenn die Gäste dem Detektiv allein mit Bots einen Hinweis geben
+  ///
+  /// In de, this message translates to:
+  /// **'Was man dir zuflüstert'**
+  String get solo_fluestern;
+
+  /// Nahaufnahme: Antwort auf ein Ding, das man wegziehen kann
+  ///
+  /// In de, this message translates to:
+  /// **'Das lässt sich beiseiteschieben. Zieh daran.'**
+  String get handgriff_ding_lose;
+
+  /// Nahaufnahme: Antwort auf ein Ding ohne eigenen Satz
+  ///
+  /// In de, this message translates to:
+  /// **'Daran ist nichts Besonderes.'**
+  String get handgriff_ding_nichts;
+
+  /// Abend allein: die gewählte Tat auf der Karte bestätigen
+  ///
+  /// In de, this message translates to:
+  /// **'Ja, das mache ich'**
+  String get party_solo_karte_ja;
+
+  /// Abend allein: letzter Satz unter dem Schlussbild
+  ///
+  /// In de, this message translates to:
+  /// **'Danke fürs Ermitteln und Mitgruseln.'**
+  String get party_solo_dank;
+
+  /// Handgriff Blinken
+  ///
+  /// In de, this message translates to:
+  /// **'Halte irgendwo gedrückt, dann sind alle Lampen an. Kurz für einen Punkt, länger für einen Strich.'**
+  String get handgriff_blinken_hilfe;
+
+  /// Handgriff Blinken
+  ///
+  /// In de, this message translates to:
+  /// **'Drüben blinkt es. Du schreibst jedes Licht auf.'**
+  String get handgriff_blinken_hilfe_sehen;
+
+  /// Handgriff Blinken
+  ///
+  /// In de, this message translates to:
+  /// **'Welcher Buchstabe ist das? Tippe ihn an.'**
+  String get handgriff_blinken_hilfe_lesen;
+
+  /// Handgriff Blinken
+  ///
+  /// In de, this message translates to:
+  /// **'Kurz'**
+  String get handgriff_blinken_kurz;
+
+  /// Handgriff Blinken
+  ///
+  /// In de, this message translates to:
+  /// **'Lang'**
+  String get handgriff_blinken_lang;
+
+  /// Handgriff Blinken
+  ///
+  /// In de, this message translates to:
+  /// **'Noch einmal zusehen'**
+  String get handgriff_blinken_nochmal;
+
+  /// Handgriff Blinken
+  ///
+  /// In de, this message translates to:
+  /// **'Das war zu lang. Achtundzwanzig Lampen gehen aus, und das {b} fängt von vorn an.'**
+  String handgriff_blinken_zulang(String b);
+
+  /// Handgriff Blinken
+  ///
+  /// In de, this message translates to:
+  /// **'Das war zu kurz. Halte das Licht länger. Das {b} fängt von vorn an.'**
+  String handgriff_blinken_zukurz(String b);
+
+  /// Handgriff Blinken
+  ///
+  /// In de, this message translates to:
+  /// **'Das sieht nur ähnlich aus. Vergleiche Punkt für Punkt.'**
+  String get handgriff_blinken_falsch;
+
+  /// Handgriff Blinken
+  ///
+  /// In de, this message translates to:
+  /// **'Alle zählen bis eins. Kurz.'**
+  String get handgriff_blinken_tipp_kurz;
+
+  /// Handgriff Blinken
+  ///
+  /// In de, this message translates to:
+  /// **'Alle zählen bis drei. Lang.'**
+  String get handgriff_blinken_tipp_lang;
+
+  /// Handgriff Blinken
+  ///
+  /// In de, this message translates to:
+  /// **'Der Kai bei Nacht. Halten macht alle Lampen an.'**
+  String get handgriff_blinken_ansage;
+
+  /// Handgriff Knoten
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh das leuchtende Ende die Punkte entlang.'**
+  String get handgriff_knoten_hilfe;
+
+  /// Handgriff Knoten
+  ///
+  /// In de, this message translates to:
+  /// **'Tippe eine Kreuzung an: Mal liegt das dünne Tau oben, mal unten. Dann zieh fest.'**
+  String get handgriff_knoten_hilfe_kreuzung;
+
+  /// Handgriff Knoten
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh immer dann, wenn das lange Tau durchhängt.'**
+  String get handgriff_knoten_hilfe_ziehen;
+
+  /// Handgriff Knoten
+  ///
+  /// In de, this message translates to:
+  /// **'Festziehen'**
+  String get handgriff_knoten_ziehen;
+
+  /// Handgriff Knoten
+  ///
+  /// In de, this message translates to:
+  /// **'Jetzt zieht das Meer. Warte, bis das Tau durchhängt.'**
+  String get handgriff_knoten_warte;
+
+  /// Handgriff Knoten
+  ///
+  /// In de, this message translates to:
+  /// **'Diese Kreuzung lag falsch herum. Jetzt stimmt sie.'**
+  String get handgriff_knoten_tipp;
+
+  /// Handgriff Knoten
+  ///
+  /// In de, this message translates to:
+  /// **'Der Knoten stimmt. Zieh fest, wenn das Tau durchhängt.'**
+  String get handgriff_knoten_stimmt;
+
+  /// Handgriff Knoten
+  ///
+  /// In de, this message translates to:
+  /// **'Kreuzung {nr}: Das dünne Tau liegt {lage, select, unten{unten} other{oben}}.'**
+  String handgriff_knoten_ansage(int nr, String lage);
+
+  /// No description provided for @buero_titel.
+  ///
+  /// In de, this message translates to:
+  /// **'Dein Büro'**
+  String get buero_titel;
+
+  /// No description provided for @buero_unter.
+  ///
+  /// In de, this message translates to:
+  /// **'Richte die Detektei ein, wie sie dir gefällt. Jeder gelöste Fall bringt Sterne für Möbel, Andenken und Besuch.'**
+  String get buero_unter;
+
+  /// No description provided for @buero_marke.
+  ///
+  /// In de, this message translates to:
+  /// **'Zuhause'**
+  String get buero_marke;
+
+  /// No description provided for @buero_ab.
+  ///
+  /// In de, this message translates to:
+  /// **'Offen nach dem ersten Kapitel der langen Geschichte'**
+  String get buero_ab;
+
+  /// No description provided for @buero_eintreten.
+  ///
+  /// In de, this message translates to:
+  /// **'Hineingehen'**
+  String get buero_eintreten;
+
+  /// No description provided for @buero_verlassen.
+  ///
+  /// In de, this message translates to:
+  /// **'Büro verlassen'**
+  String get buero_verlassen;
+
+  /// No description provided for @buero_laedt.
+  ///
+  /// In de, this message translates to:
+  /// **'Marlies schließt auf …'**
+  String get buero_laedt;
+
+  /// No description provided for @buero_einrichten.
+  ///
+  /// In de, this message translates to:
+  /// **'Einrichten'**
+  String get buero_einrichten;
+
+  /// No description provided for @buero_fertig.
+  ///
+  /// In de, this message translates to:
+  /// **'Fertig'**
+  String get buero_fertig;
+
+  /// No description provided for @buero_sterne.
+  ///
+  /// In de, this message translates to:
+  /// **'{n} Sterne übrig'**
+  String buero_sterne(int n);
+
+  /// No description provided for @buero_ansehen.
+  ///
+  /// In de, this message translates to:
+  /// **'Ansehen'**
+  String get buero_ansehen;
+
+  /// No description provided for @buero_hinsetzen.
+  ///
+  /// In de, this message translates to:
+  /// **'Hinsetzen'**
+  String get buero_hinsetzen;
+
+  /// No description provided for @buero_aufstehen.
+  ///
+  /// In de, this message translates to:
+  /// **'Aufstehen'**
+  String get buero_aufstehen;
+
+  /// No description provided for @buero_abheben.
+  ///
+  /// In de, this message translates to:
+  /// **'Abheben'**
+  String get buero_abheben;
+
+  /// No description provided for @buero_oeffnen.
+  ///
+  /// In de, this message translates to:
+  /// **'Öffnen'**
+  String get buero_oeffnen;
+
+  /// No description provided for @buero_lauschen.
+  ///
+  /// In de, this message translates to:
+  /// **'Einschalten'**
+  String get buero_lauschen;
+
+  /// No description provided for @buero_blaettern.
+  ///
+  /// In de, this message translates to:
+  /// **'Blättern'**
+  String get buero_blaettern;
+
+  /// No description provided for @buero_auflegen.
+  ///
+  /// In de, this message translates to:
+  /// **'Musik auflegen'**
+  String get buero_auflegen;
+
+  /// No description provided for @buero_hinausgehen.
+  ///
+  /// In de, this message translates to:
+  /// **'Hinausgehen'**
+  String get buero_hinausgehen;
+
+  /// No description provided for @buero_spielen.
+  ///
+  /// In de, this message translates to:
+  /// **'Anspielen'**
+  String get buero_spielen;
+
+  /// No description provided for @buero_zeichnen.
+  ///
+  /// In de, this message translates to:
+  /// **'Zeichnen'**
+  String get buero_zeichnen;
+
+  /// No description provided for @buero_hindurchsehen.
+  ///
+  /// In de, this message translates to:
+  /// **'Hindurchsehen'**
+  String get buero_hindurchsehen;
+
+  /// No description provided for @buero_zu_tagesfall.
+  ///
+  /// In de, this message translates to:
+  /// **'Fall des Tages'**
+  String get buero_zu_tagesfall;
+
+  /// No description provided for @buero_zu_geschichte.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle Fälle'**
+  String get buero_zu_geschichte;
+
+  /// No description provided for @buero_zu_radio.
+  ///
+  /// In de, this message translates to:
+  /// **'Nachtradio'**
+  String get buero_zu_radio;
+
+  /// No description provided for @buero_zu_kartei.
+  ///
+  /// In de, this message translates to:
+  /// **'Personenkartei'**
+  String get buero_zu_kartei;
+
+  /// No description provided for @buero_zu_akte.
+  ///
+  /// In de, this message translates to:
+  /// **'Akte aufschlagen'**
+  String get buero_zu_akte;
+
+  /// No description provided for @buero_zu_asservate.
+  ///
+  /// In de, this message translates to:
+  /// **'Asservatenkammer'**
+  String get buero_zu_asservate;
+
+  /// No description provided for @buero_zu_wege.
+  ///
+  /// In de, this message translates to:
+  /// **'Weggabelungen'**
+  String get buero_zu_wege;
+
+  /// No description provided for @buero_zu_profil.
+  ///
+  /// In de, this message translates to:
+  /// **'Dein Ausweis'**
+  String get buero_zu_profil;
+
+  /// No description provided for @buero_zu_post.
+  ///
+  /// In de, this message translates to:
+  /// **'Zustellungen'**
+  String get buero_zu_post;
+
+  /// No description provided for @buero_zu_abzeichen.
+  ///
+  /// In de, this message translates to:
+  /// **'Abzeichen'**
+  String get buero_zu_abzeichen;
+
+  /// No description provided for @buero_zu_gemeinsam.
+  ///
+  /// In de, this message translates to:
+  /// **'Gemeinsam ermitteln'**
+  String get buero_zu_gemeinsam;
+
+  /// No description provided for @buero_zu_sammlung.
+  ///
+  /// In de, this message translates to:
+  /// **'Sammlung'**
+  String get buero_zu_sammlung;
+
+  /// No description provided for @buero_zu_ablage.
+  ///
+  /// In de, this message translates to:
+  /// **'Ablage sortieren'**
+  String get buero_zu_ablage;
+
+  /// No description provided for @buero_zu_puppenhaus.
+  ///
+  /// In de, this message translates to:
+  /// **'Puppenhaus'**
+  String get buero_zu_puppenhaus;
+
+  /// No description provided for @buero_zu_altstadt.
+  ///
+  /// In de, this message translates to:
+  /// **'In die Altstadt'**
+  String get buero_zu_altstadt;
+
+  /// No description provided for @buero_zu_beschattung.
+  ///
+  /// In de, this message translates to:
+  /// **'Jemanden beschatten'**
+  String get buero_zu_beschattung;
+
+  /// No description provided for @buero_zu_einsatz.
+  ///
+  /// In de, this message translates to:
+  /// **'Nachteinsatz'**
+  String get buero_zu_einsatz;
+
+  /// No description provided for @buero_weiter_mit.
+  ///
+  /// In de, this message translates to:
+  /// **'Weiter mit {titel}'**
+  String buero_weiter_mit(String titel);
+
+  /// No description provided for @buero_alles_geloest.
+  ///
+  /// In de, this message translates to:
+  /// **'Kein offener Fall. Der Schreibtisch ist leer, und das ist ein seltsames Gefühl.'**
+  String get buero_alles_geloest;
+
+  /// No description provided for @buero_telefon_klingelt.
+  ///
+  /// In de, this message translates to:
+  /// **'Das Telefon klingelt.'**
+  String get buero_telefon_klingelt;
+
+  /// No description provided for @buero_es_klopft.
+  ///
+  /// In de, this message translates to:
+  /// **'Es klopft. {wer} ist da.'**
+  String buero_es_klopft(String wer);
+
+  /// No description provided for @buero_gruppe_andenken.
+  ///
+  /// In de, this message translates to:
+  /// **'Andenken'**
+  String get buero_gruppe_andenken;
+
+  /// No description provided for @buero_gruppe_sitzen.
+  ///
+  /// In de, this message translates to:
+  /// **'Sitzen'**
+  String get buero_gruppe_sitzen;
+
+  /// No description provided for @buero_gruppe_tische.
+  ///
+  /// In de, this message translates to:
+  /// **'Tische'**
+  String get buero_gruppe_tische;
+
+  /// No description provided for @buero_gruppe_schraenke.
+  ///
+  /// In de, this message translates to:
+  /// **'Schränke'**
+  String get buero_gruppe_schraenke;
+
+  /// No description provided for @buero_gruppe_licht.
+  ///
+  /// In de, this message translates to:
+  /// **'Licht'**
+  String get buero_gruppe_licht;
+
+  /// No description provided for @buero_gruppe_gruen.
+  ///
+  /// In de, this message translates to:
+  /// **'Pflanzen'**
+  String get buero_gruppe_gruen;
+
+  /// No description provided for @buero_gruppe_boden.
+  ///
+  /// In de, this message translates to:
+  /// **'Teppiche'**
+  String get buero_gruppe_boden;
+
+  /// No description provided for @buero_gruppe_klang.
+  ///
+  /// In de, this message translates to:
+  /// **'Klang'**
+  String get buero_gruppe_klang;
+
+  /// No description provided for @buero_gruppe_kurios.
+  ///
+  /// In de, this message translates to:
+  /// **'Kurioses'**
+  String get buero_gruppe_kurios;
+
+  /// No description provided for @buero_gruppe_hof.
+  ///
+  /// In de, this message translates to:
+  /// **'Hof'**
+  String get buero_gruppe_hof;
+
+  /// No description provided for @buero_gruppe_haus.
+  ///
+  /// In de, this message translates to:
+  /// **'Lager'**
+  String get buero_gruppe_haus;
+
+  /// No description provided for @buero_gruppe_farbe.
+  ///
+  /// In de, this message translates to:
+  /// **'Wände und Böden'**
+  String get buero_gruppe_farbe;
+
+  /// No description provided for @buero_einwand_boden.
+  ///
+  /// In de, this message translates to:
+  /// **'Hier ist kein Boden.'**
+  String get buero_einwand_boden;
+
+  /// No description provided for @buero_einwand_besetzt.
+  ///
+  /// In de, this message translates to:
+  /// **'Hier steht schon etwas.'**
+  String get buero_einwand_besetzt;
+
+  /// No description provided for @buero_einwand_draussen.
+  ///
+  /// In de, this message translates to:
+  /// **'Das gehört in den Hof.'**
+  String get buero_einwand_draussen;
+
+  /// No description provided for @buero_einwand_drinnen.
+  ///
+  /// In de, this message translates to:
+  /// **'Das gehört ins Haus.'**
+  String get buero_einwand_drinnen;
+
+  /// No description provided for @buero_einwand_tuer.
+  ///
+  /// In de, this message translates to:
+  /// **'Vor der Tür muss es frei bleiben.'**
+  String get buero_einwand_tuer;
+
+  /// No description provided for @buero_einwand_weg.
+  ///
+  /// In de, this message translates to:
+  /// **'So käme niemand mehr vorbei.'**
+  String get buero_einwand_weg;
+
+  /// No description provided for @buero_fest.
+  ///
+  /// In de, this message translates to:
+  /// **'Das ist eingebaut und bleibt hier.'**
+  String get buero_fest;
+
+  /// No description provided for @buero_farbe.
+  ///
+  /// In de, this message translates to:
+  /// **'Farbe'**
+  String get buero_farbe;
+
+  /// No description provided for @buero_zurueckgeben.
+  ///
+  /// In de, this message translates to:
+  /// **'Zurückgeben'**
+  String get buero_zurueckgeben;
+
+  /// No description provided for @buero_ins_lager.
+  ///
+  /// In de, this message translates to:
+  /// **'Ins Lager'**
+  String get buero_ins_lager;
+
+  /// No description provided for @buero_kostet.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =1{1 Stern} other{{n} Sterne}}'**
+  String buero_kostet(int n);
+
+  /// No description provided for @buero_umsonst.
+  ///
+  /// In de, this message translates to:
+  /// **'geschenkt'**
+  String get buero_umsonst;
+
+  /// No description provided for @buero_steht_schon.
+  ///
+  /// In de, this message translates to:
+  /// **'steht schon'**
+  String get buero_steht_schon;
+
+  /// No description provided for @buero_zu_teuer.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =1{Dafür fehlt noch ein Stern.} other{Dafür fehlen noch {n} Sterne.}}'**
+  String buero_zu_teuer(int n);
+
+  /// No description provided for @buero_nach_kapitel.
+  ///
+  /// In de, this message translates to:
+  /// **'Kommt nach {titel}'**
+  String buero_nach_kapitel(String titel);
+
+  /// No description provided for @buero_lager_leer.
+  ///
+  /// In de, this message translates to:
+  /// **'Das Lager ist leer. Hierher kommt, was du aus dem Haus wegräumst.'**
+  String get buero_lager_leer;
+
+  /// No description provided for @buero_zuruecksetzen.
+  ///
+  /// In de, this message translates to:
+  /// **'Alles wie am ersten Tag'**
+  String get buero_zuruecksetzen;
+
+  /// No description provided for @buero_zuruecksetzen_frage.
+  ///
+  /// In de, this message translates to:
+  /// **'Alles wieder so hinstellen wie am ersten Tag? Deine Sterne bekommst du zurück.'**
+  String get buero_zuruecksetzen_frage;
+
+  /// No description provided for @buero_hilfe_tippen.
+  ///
+  /// In de, this message translates to:
+  /// **'Möbel antippen, dann ziehen. Neues aus der Schublade ins Zimmer ziehen oder antippen.'**
+  String get buero_hilfe_tippen;
+
+  /// No description provided for @buero_hilfe_tasten.
+  ///
+  /// In de, this message translates to:
+  /// **'Klicke auf ein Möbel und ziehe es an seinen neuen Platz. Neues ziehst du aus der Schublade ins Zimmer.'**
+  String get buero_hilfe_tasten;
+
+  /// No description provided for @buero_woher.
+  ///
+  /// In de, this message translates to:
+  /// **'Sterne gibt es überall: für Kapitel, Nachteinsätze, Beschattungen, das Puppenhaus, den Fall des Tages, das Gericht und Gefallen in der Altstadt.'**
+  String get buero_woher;
+
+  /// No description provided for @buero_wuensche.
+  ///
+  /// In de, this message translates to:
+  /// **'Wünsche'**
+  String get buero_wuensche;
+
+  /// No description provided for @buero_wunsch_erfuellt.
+  ///
+  /// In de, this message translates to:
+  /// **'Wunsch erfüllt'**
+  String get buero_wunsch_erfuellt;
+
+  /// No description provided for @buero_wunsch_lohn.
+  ///
+  /// In de, this message translates to:
+  /// **'{n} Sterne dazu'**
+  String buero_wunsch_lohn(int n);
+
+  /// No description provided for @buero_gaestebuch.
+  ///
+  /// In de, this message translates to:
+  /// **'Gästebuch'**
+  String get buero_gaestebuch;
+
+  /// No description provided for @buero_gaestebuch_leer.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch war niemand da. Nach jedem gelösten Fall kommt früher oder später Besuch.'**
+  String get buero_gaestebuch_leer;
+
+  /// No description provided for @buero_gaestebuch_vorn.
+  ///
+  /// In de, this message translates to:
+  /// **'Wer hier war, steht drin. Wer fehlt, kommt noch.'**
+  String get buero_gaestebuch_vorn;
+
+  /// No description provided for @buero_blatt_zurueck.
+  ///
+  /// In de, this message translates to:
+  /// **'Zurückblättern'**
+  String get buero_blatt_zurueck;
+
+  /// No description provided for @buero_blatt_vor.
+  ///
+  /// In de, this message translates to:
+  /// **'Weiterblättern'**
+  String get buero_blatt_vor;
+
+  /// No description provided for @buero_will_reden.
+  ///
+  /// In de, this message translates to:
+  /// **'{wer} möchte dir etwas sagen.'**
+  String buero_will_reden(String wer);
+
+  /// No description provided for @buero_stand.
+  ///
+  /// In de, this message translates to:
+  /// **'{besuche, plural, =0{Noch kein Besuch} =1{Ein Besuch} other{{besuche} Besuche}}, {moebel, plural, =0{keine eigenen Möbel} =1{ein eigenes Möbel} other{{moebel} eigene Möbel}}'**
+  String buero_stand(int besuche, int moebel);
+
+  /// No description provided for @buero_gesperrt.
+  ///
+  /// In de, this message translates to:
+  /// **'Öffnet, wenn der verschlossene Schrank offen ist: erstes Kapitel der Geschichte.'**
+  String get buero_gesperrt;
+
+  /// No description provided for @buero_wand.
+  ///
+  /// In de, this message translates to:
+  /// **'Wandfarbe'**
+  String get buero_wand;
+
+  /// No description provided for @buero_boden_in.
+  ///
+  /// In de, this message translates to:
+  /// **'Boden: {raum}'**
+  String buero_boden_in(String raum);
+
+  /// No description provided for @buero_wand_gruen.
+  ///
+  /// In de, this message translates to:
+  /// **'Tannengrün'**
+  String get buero_wand_gruen;
+
+  /// No description provided for @buero_wand_nachtblau.
+  ///
+  /// In de, this message translates to:
+  /// **'Nachtblau'**
+  String get buero_wand_nachtblau;
+
+  /// No description provided for @buero_wand_kirschrot.
+  ///
+  /// In de, this message translates to:
+  /// **'Kirschrot'**
+  String get buero_wand_kirschrot;
+
+  /// No description provided for @buero_wand_senf.
+  ///
+  /// In de, this message translates to:
+  /// **'Senfgelb'**
+  String get buero_wand_senf;
+
+  /// No description provided for @buero_wand_petrol.
+  ///
+  /// In de, this message translates to:
+  /// **'Petrol'**
+  String get buero_wand_petrol;
+
+  /// No description provided for @buero_wand_altrosa.
+  ///
+  /// In de, this message translates to:
+  /// **'Altrosa'**
+  String get buero_wand_altrosa;
+
+  /// No description provided for @buero_wand_grau.
+  ///
+  /// In de, this message translates to:
+  /// **'Grau'**
+  String get buero_wand_grau;
+
+  /// No description provided for @buero_wand_hell.
+  ///
+  /// In de, this message translates to:
+  /// **'Sandhell'**
+  String get buero_wand_hell;
+
+  /// No description provided for @buero_boden_parquet.
+  ///
+  /// In de, this message translates to:
+  /// **'Parkett'**
+  String get buero_boden_parquet;
+
+  /// No description provided for @buero_boden_planks.
+  ///
+  /// In de, this message translates to:
+  /// **'Dielen'**
+  String get buero_boden_planks;
+
+  /// No description provided for @buero_boden_carpet.
+  ///
+  /// In de, this message translates to:
+  /// **'Teppichboden'**
+  String get buero_boden_carpet;
+
+  /// No description provided for @buero_boden_checker.
+  ///
+  /// In de, this message translates to:
+  /// **'Schachbrett'**
+  String get buero_boden_checker;
+
+  /// No description provided for @buero_boden_tiles.
+  ///
+  /// In de, this message translates to:
+  /// **'Fliesen'**
+  String get buero_boden_tiles;
+
+  /// No description provided for @buero_boden_linoleum.
+  ///
+  /// In de, this message translates to:
+  /// **'Linoleum'**
+  String get buero_boden_linoleum;
+
+  /// No description provided for @buero_boden_stone.
+  ///
+  /// In de, this message translates to:
+  /// **'Stein'**
+  String get buero_boden_stone;
+
+  /// No description provided for @buero_boden_gravel.
+  ///
+  /// In de, this message translates to:
+  /// **'Kies'**
+  String get buero_boden_gravel;
+
+  /// No description provided for @buero_boden_grass.
+  ///
+  /// In de, this message translates to:
+  /// **'Gras'**
+  String get buero_boden_grass;
+
+  /// No description provided for @buero_boden_gasse.
+  ///
+  /// In de, this message translates to:
+  /// **'Kopfstein'**
+  String get buero_boden_gasse;
+
+  /// No description provided for @buero_boden_snow.
+  ///
+  /// In de, this message translates to:
+  /// **'Schnee'**
+  String get buero_boden_snow;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

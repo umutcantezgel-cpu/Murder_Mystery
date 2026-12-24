@@ -41,6 +41,7 @@ import 'scene/party_props.dart';
 import 'scene/prop_painter.dart';
 import 'scene/schatten.dart';
 import 'scene/regie_zeichen.dart';
+import 'scene/ruhestatt.dart';
 import 'scene/schleich_zeichen.dart';
 import 'scene/ding_oeffnung.dart';
 import 'scene/standbild.dart';
@@ -764,12 +765,14 @@ class MordakteGame extends Game with KeyboardEvents {
           final mx = p.x + 0.5, my = p.y + 0.5;
           if (!grid.canStand(mx, my, Tuning.playerRadius)) continue;
           final d = dist(mx, my, w.dx, w.dy);
-          if (nah && d > Tuning.interactRange * 0.85) continue;
+          // Steht das Ziel in einer Ecke, bleibt nur die Kachel schräg daneben: zur Not auch die.
+          if (nah && d > Tuning.interactRange * 0.95) continue;
+          final schraeg = nah && d > Tuning.interactRange * 0.85;
           // Ungern auf einer Person stehen bleiben.
           final belegt = leute.any((l) => dist(mx, my, l.dx, l.dy) < 0.6);
           // Neben einer Person stehen, nicht vor ihr.
           final davor = nah ? KartenAktion.imWeg(mx - w.dx, my - w.dy) : 0.0;
-          kandidaten.add((p, d + dist(mx, my, _px, _py) * 0.05 + davor + (belegt ? 4 : 0)));
+          kandidaten.add((p, d + dist(mx, my, _px, _py) * 0.05 + davor + (belegt ? 4 : 0) + (schraeg ? 3 : 0)));
         }
       }
       kandidaten.sort((a, b) => a.$2.compareTo(b.$2));
@@ -2630,8 +2633,8 @@ class MordakteGame extends Game with KeyboardEvents {
       final r = balkenGrad.clamp(0.0, 1.0);
       final h = frei.height * 0.085 * (1 - (1 - r) * (1 - r));
       const dunkel = Color(0xFF050407);
-      if (size.x < size.y) {
-        // Im Hochformat stehen Überschrift und Text dort: Die Balken laufen weich aus.
+      if (size.x < size.y || size.y - frei.bottom > size.y * 0.25) {
+        // Im Hochformat und während eines Gesprächs stehen Überschrift und Text dort: Die Balken laufen weich aus.
         final oben = frei.top + 2.2 * h, unten = frei.bottom - 2.2 * h;
         Paint verlauf(double von, double nach) => Paint()
           ..shader = Gradient.linear(Offset(0, von), Offset(0, nach), [withAlpha(dunkel, 0.94 * r), withAlpha(dunkel, 0.7 * r), withAlpha(dunkel, 0)], const [0, 0.45, 1]);
@@ -2998,6 +3001,13 @@ class MordakteGame extends Game with KeyboardEvents {
   SzenenKlasse? get _klasse {
     final s = session;
     return s is SzenenKlasse ? s as SzenenKlasse : null;
+  }
+
+  /// Wo ein Toter dieser Szene ruht; `null` in Szenen, die es nicht sagen.
+  Ruhestatt? _ruhestatt(NpcView n) {
+    final s = session;
+    if (n.alive || s is! SzenenFundort) return null;
+    return (s as SzenenFundort).ruhende[n.id];
   }
 
   SzenenRegie? get _vorfuehrung {
@@ -3716,7 +3726,7 @@ class MordakteGame extends Game with KeyboardEvents {
     // Tote NPCs
     final deadIds = <String>{...?cv?.deadNpcs};
     for (final n in w?.npcs ?? const <NpcView>[]) {
-      if (!n.alive) deadIds.add(n.id);
+      if (!n.alive && _ruhestatt(n) == null) deadIds.add(n.id);
     }
     final npcPos = {for (final n in w?.npcs ?? const <NpcView>[]) n.id: n};
     for (final id in deadIds) {
@@ -4112,23 +4122,12 @@ class MordakteGame extends Game with KeyboardEvents {
       final platz = tr.move < 0.3 && liegt == 0 ? scene.sitzplatz(tr.x, tr.y) : null;
       if (platz != null) {
         final sitz = platz.sitz!;
-        void male(SitzTeil teil) => _fig.standing(c, o + sitz.versatz, look, facing: sitz.blick, kopf: tr.facing, sitz: sitz.hoehe, teil: teil, shadow: false, ruhe: ruhe,
-            taetigkeit: tat, taetigkeitsGrad: grad, taetigkeitsZeit: tz, rede: rede, traegt: traegt);
         items.add((
           tiefe: platz.depth + 0.01,
           rang: 2,
           feld: figur(o).expandToInclude(platz.feld),
-          malen: () {
-            if (!sitz.davor) return male(SitzTeil.ganz);
-            // Die Lehne steht vor der Figur: erst die Beine, dann das Möbel, dann der Rest.
-            male(SitzTeil.beine);
-            _drawStatic(c, platz, scene);
-            male(SitzTeil.rumpf);
-            c.save();
-            c.clipPath(sitz.lehne(platz.x, platz.y));
-            _drawStatic(c, platz, scene);
-            c.restore();
-          },
+          malen: () => _aufSitz(c, scene, platz, (teil) => _fig.standing(c, o + sitz.versatz, look, facing: sitz.blick, kopf: tr.facing, sitz: sitz.hoehe, teil: teil, shadow: false, ruhe: ruhe,
+              taetigkeit: tat, taetigkeitsGrad: grad, taetigkeitsZeit: tz, rede: rede, traegt: traegt)),
         ));
         continue;
       }
@@ -4143,6 +4142,20 @@ class MordakteGame extends Game with KeyboardEvents {
               hocke: hocke, facing: blick, walk: tr.walk, moveAmt: tat == Taetigkeit.tanz ? math.min(0.28, tr.move) : tr.move, ruhe: ruhe, taetigkeit: tat, taetigkeitsGrad: grad, taetigkeitsZeit: tz, rede: rede, traegt: traegt)));
           if (deutlich < 1) c.restore();
         },
+      ));
+    }
+    // Wer nicht mehr aufsteht. In der Rückblende geht das Opfer noch umher.
+    for (final n in w?.npcs ?? const <NpcView>[]) {
+      final r = _ruhestatt(n);
+      final sus = r == null ? null : s.suspectById[n.id];
+      if (r == null || sus == null || _nebelSicht(r.x, r.y) < 0.02) continue;
+      final (:feld, :tiefe) = RuhestattMaler.lage(scene, r);
+      if (!cull.overlaps(feld)) continue;
+      items.add((
+        tiefe: tiefe,
+        rang: 2,
+        feld: feld,
+        malen: () => RuhestattMaler.male(c, _fig, scene, r, FigureLook.fromLook(sus.look), moebel: (d) => _drawStatic(c, d, scene)),
       ));
     }
     // Detektive
@@ -4163,6 +4176,20 @@ class MordakteGame extends Game with KeyboardEvents {
       final move = isMe ? _moveAmt : tr!.move;
       final ghost = d.life == LifeState.ghost;
       if (!ghost && !d.hidden) _merkeSchatten(scene, 'd:${d.id}', x, y, look, facing);
+      // Auf ein Möbel kommt man nur, wenn die Sitzung einen hinsetzt (Dein Büro).
+      final platz = move < 0.3 && !ghost && !d.hidden && _foto == null ? scene.sitzplatz(x, y) : null;
+      if (platz != null) {
+        final sitz = platz.sitz!;
+        // Der Kopf dreht sich mit, aber nicht ganz herum.
+        final kopf = sitz.blick + (_lerpAngle(sitz.blick, facing, 1) - sitz.blick).clamp(-1.3, 1.3);
+        items.add((
+          tiefe: platz.depth + 0.01,
+          rang: 2,
+          feld: figur(o).expandToInclude(platz.feld),
+          malen: () => _aufSitz(c, scene, platz, (teil) => _fig.standing(c, o + sitz.versatz, look, facing: sitz.blick, kopf: kopf, sitz: sitz.hoehe, teil: teil, shadow: false, ruhe: _ruhigeZeichen ? 0 : _time)),
+        ));
+        continue;
+      }
       items.add((
         tiefe: x + y,
         rang: 2,
@@ -4343,6 +4370,20 @@ class MordakteGame extends Game with KeyboardEvents {
     }
     if (ruck != 0) c.restore();
     if (faded) c.restore();
+  }
+
+  /// Jemand sitzt auf [platz]. [male] malt die Figur oder nur einen Teil davon.
+  void _aufSitz(Canvas c, StaticScene scene, StaticDrawable platz, void Function(SitzTeil teil) male) {
+    final sitz = platz.sitz!;
+    if (!sitz.davor) return male(SitzTeil.ganz);
+    // Die Lehne steht vor der Figur: erst die Beine, dann das Möbel, dann der Rest.
+    male(SitzTeil.beine);
+    _drawStatic(c, platz, scene);
+    male(SitzTeil.rumpf);
+    c.save();
+    c.clipPath(sitz.lehne(platz.x, platz.y));
+    _drawStatic(c, platz, scene);
+    c.restore();
   }
 
   void _drawDetective(

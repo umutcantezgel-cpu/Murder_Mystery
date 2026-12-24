@@ -113,7 +113,7 @@ Sie ist größer als du und benimmt sich auch so. Das Pendel schwingt, als hätt
 = It is taller than you are and behaves like it too. The pendulum swings as if it had all the time in the world.
 Du hältst deine eigene Uhr daneben. Die Standuhr geht vier Minuten nach.
 = You hold your own watch beside it. The grandfather clock is four minutes slow.
-+griff pendel
++griff pendel raetsel=r_pendel1
 # Hinter das Pendel sehen
 = Look behind the pendulum
 Staub, eine tote Motte und ein kleiner Schlüssel an einem Haken. „Vorratskeller“ steht auf dem Schildchen.
@@ -131,7 +131,7 @@ Tick. Lange nichts. Tack. Es klingt, als würde sie jedes Mal überlegen.
 = The cloakroom
 Nasse Mäntel in einer Reihe. An der Wand hängt Pells Tagesplan, mit einem Lineal geschrieben.
 = Wet coats in a row. On the wall hangs Pell's timetable, written with a ruler.
-+griff mantel_julian gibt=f_rennzeitung
++griff mantel_julian raetsel=r_mantel1 gibt=f_rennzeitung
 # In den karierten Mantel sehen
 = Look inside the checked coat
 Er gehört dem Neffen. Der Saum ist nass bis zum Knie. In der Tasche steckt eine Rennzeitung.
@@ -470,6 +470,233 @@ Tinte drückt durch, spiegelverkehrt. Du liest rückwärts. Das kannst du gut, d
 Ein paar Wörter kannst du erkennen. Dann dreht er sich um, und du siehst sehr interessiert an die Decke.
 = You can make out a few words. Then he turns round, and you study the ceiling with great interest.
 
+@raetsel r_pendel1 art=handgriff
+# Im Uhrkasten
+= Inside the clock case
+Es ist stockdunkel. Leuchte hinter das Pendel.
+= It is pitch dark. Shine a light behind the pendulum.
+$ handgriff: "nahaufnahme"
+$ grund: "dielen"
+$ rahmen: "kiste"
+$ licht: "dunkel"
++ding pendel was=pendel x=50 y=34 gross=1.5 dreh=0
+Es schwingt an deiner Nase vorbei. Du hältst höflich die Luft an.
+= It swings past your nose. You politely hold your breath.
++fund schluessel was=schluessel x=70 y=62 gross=1.1 dreh=80
+# Ein kleiner Schlüssel
+= A small key
+Er hängt an einem Haken, tief unten. Der Haken ist blank gerieben. Dieses Geheimnis hat sehr viele Mitwisser.
+= It is hanging on a hook, a long way down. The hook has been rubbed bright. This is a secret shared by a great many people.
++fund raedchen was=zahnrad x=30 y=76 gross=1.1
+# Blankes Messing
+= Bright brass
+Alles hier drin ist verstaubt, nur dieses Rad nicht. Jemand stellt die Uhr jeden Tag. Jemand, der seine Zeit sehr genau nimmt.
+= Everything in here is dusty except this wheel. Somebody sets the clock every day. Somebody who takes his time very seriously.
++ding motte1 was=motte x=76 y=24 gross=1.1 dreh=30
+Eine Motte. Sie ist im Dienst verschieden.
+= A moth. It passed away on duty.
++ding netz was=spinnwebe x=22 y=18 gross=1
+Die Spinne ist umgezogen. Vermutlich war es ihr zu laut.
+= The spider has moved out. It was probably too noisy for her.
+? Der Schlüssel hängt rechts neben der Pendelscheibe.
+= The key is hanging to the right of the pendulum disc.
+? Leuchte einmal ganz nach unten, links in die Ecke.
+= Shine the light right down into the bottom left corner.
+
+@raetsel r_mantel1 art=handgriff
+# Der karierte Mantel
+= The checked coat
+Er ist noch nass. Was hat Julian heute damit gemacht?
+= It is still wet. What has Julian been doing in it today?
+$ handgriff: "nahaufnahme"
+$ grund: "leinen"
+$ grundfarbe: "7A6A48"
++fund zeitung was=zeitung x=36 y=34 gross=1.2 dreh=-9
+# Eine Rennzeitung
+= A racing paper
+Zweimal gefaltet, oft gelesen. Eine Zeile ist so dick unterstrichen, dass der Bleistift durch das Papier gegangen ist.
+= Folded twice, read many times. One line is underlined so heavily that the pencil has gone through the paper.
++ding handschuh1 was=handschuh x=44 y=40 gross=1.3 dreh=24 farbe=6B4A2E lose=ja ueber=zeitung
+Ein Handschuh. Der zweite fehlt. Bei Julian fehlt immer etwas.
+= One glove. The other is missing. With Julian something is always missing.
++fund haar was=haar x=72 y=58 gross=1.2 dreh=40 farbe=5A3A1E sicht=lupe
+# Ein langes braunes Haar
+= A long brown hair
+Dick wie ein Faden. So eine Frisur trägt in diesem Haus niemand. Höchstens das Pony.
+= As thick as a thread. Nobody in this house has hair like that. Except possibly the pony.
++fund kreide was=pulver x=48 y=82 gross=1.2 sicht=lampe
+# Weißer Staub am Saum
+= White dust on the hem
+Das Moor macht braune Flecken. Das hier ist weiß und fein wie Mehl. Du merkst es dir.
+= The moor leaves brown stains. This is white and as fine as flour. You make a note of it.
++ding knopf1 was=knopf x=80 y=26 farbe=3A2A1A
+Er hängt an einem einzigen Faden. Genau wie Julians Zuschuss.
+= It is hanging by a single thread. Just like Julian's allowance.
+? Unter dem Handschuh steckt etwas. Schieb ihn zur Seite.
+= There is something under the glove. Push it aside.
+? Die Lampe hilft unten am Saum, die Lupe weiter oben auf der rechten Seite.
+= The lamp helps down at the hem, the magnifying glass further up on the right.
+
+@raetsel r_soldaten1 art=handgriff
+# Einer steht aus der Reihe
+= One is out of line
+Sieh ihn dir von unten an. Leise, Lord Edmund ist nebenan.
+= Look at it from below. Quietly, Lord Edmund is next door.
+$ handgriff: "nahaufnahme"
+$ grund: "dielen"
++ding sold1 was=zinnsoldat x=14 y=32 gross=1.1 dreh=-2
++ding sold2 was=zinnsoldat x=29 y=32 gross=1.1 dreh=1
+Er hat eine abgebrochene Bajonettspitze. Jemand hat ihn trotzdem behalten.
+= The tip of his bayonet has broken off. Somebody kept him all the same.
++ding sold3 was=zinnsoldat x=44 y=32 gross=1.1 dreh=0
++ding sold5 was=zinnsoldat x=72 y=32 gross=1.1 dreh=2
+Er hat Zahnabdrücke am Hut. Kleine.
+= He has tooth marks on his hat. Small ones.
++ding sold6 was=zinnsoldat x=87 y=32 gross=1.1 dreh=-1
++fund zettel1 was=zettel x=57 y=58 gross=0.8 dreh=-4
+# Ein Zettel, zwei Wörter
+= A note, two words
+„Für A.“ Die Tinte ist so alt wie die Farbe. Und die Ecken sind ganz weich, als hätte ihn jemand sehr oft gelesen.
+= “For A.” The ink is as old as the paint. And the corners are quite soft, as if somebody had read it very often.
++ding vorn was=zinnsoldat x=57 y=57 gross=1.3 dreh=-1 lose=ja ueber=zettel1
+Er steht einen Finger breit vor den anderen. Wie einer, der sich freiwillig meldet.
+= He stands a finger's width in front of the others. Like someone volunteering.
++fund kreis was=staubrand x=30 y=78 gross=1 sicht=lampe
+# Ein Kreis im Staub
+= A circle in the dust
+Hier steht er sonst, ganz am Rand, wo man ihn vom Sessel aus sieht. Jemand nimmt ihn oft in die Hand.
+= This is where he usually stands, right at the edge, where he can be seen from the armchair. Somebody often picks him up.
+? Der vordere Soldat lässt sich wegschieben.
+= The soldier in front can be pushed aside.
+? Halte die Lampe schräg über das leere Holz links unten.
+= Hold the lamp at an angle over the bare wood, bottom left.
+
+@raetsel r_stiefel1 art=handgriff
+# Stiefel für die Stadt
+= Boots for town
+Größe acht, sehr elegant, sehr schmutzig. Sieh genau hin.
+= Size eight, very elegant, very dirty. Look closely.
+$ handgriff: "nahaufnahme"
+$ grund: "fliesen"
+$ grundfarbe: "8A8272"
++ding paar was=stiefel x=50 y=44 gross=1.9 farbe=4A3022
+Teure Stiefel. Sie wären lieber woanders.
+= Expensive boots. They would rather be somewhere else.
++fund einlage was=halbblatt auf=paar x=-4 y=-10.6 gross=0.42 dreh=14
+# Papier im Schaft
+= Paper in the leg of the boot
+Zweimal gefaltet und tief hineingeschoben. Entweder sind die Stiefel zu groß, oder jemand hat keine Socken mehr.
+= Folded twice and pushed deep down. Either the boots are too big or somebody has run out of socks.
++fund naht was=pulver auf=paar x=4.6 y=7 gross=0.8 sicht=lupe
+# Weiß in der Naht
+= White in the seam
+Es sitzt nicht nur auf der Spitze. Es sitzt überall. So sieht Leder nach vielen Meilen auf einer Kreidestraße aus.
+= It isn't just on the toe. It is everywhere. That is what leather looks like after many miles on a chalk road.
++fund salbe was=wachs x=80 y=76 gross=0.9 farbe=C9B06A
+# Ein Klecks Salbe
+= A blob of ointment
+Er riecht nach Kampfer und Pferd. Mehr nach Pferd.
+= It smells of camphor and horse. Mostly of horse.
++ding schuh2 was=stiefel x=17 y=80 gross=0.8 farbe=5B4128 dreh=-8
+Die Stiefel von Silas. Das Moor daran ist älter als Tilly.
+= Silas's boots. The mud on them is older than Tilly.
+? Sieh oben in den Schaft. Da schaut etwas Helles heraus.
+= Look into the top of the boot. Something pale is sticking out.
+? Nimm die Lupe für die Naht an der Spitze.
+= Use the magnifying glass on the seam near the toe.
+
+@raetsel r_moos1 art=handgriff
+# Unter dem Moos
+= Under the moss
+Da ist noch eine Zeile. Leg sie vorsichtig frei.
+= There is another line. Uncover it gently.
+$ handgriff: "nahaufnahme"
+$ grund: "kork"
+$ grundfarbe: "8A8880"
+$ belag: "gras"
++fund anfang was=inschrift x=42 y=36 gross=1.3 sicht=pinsel
+# Der Anfang der Zeile
+= The beginning of the line
+„Sie hat immer“, steht da. Danach kommt nur noch Moos.
+= “She always read,” it says. After that there is nothing but moss.
++fund schluss was=inschrift x=56 y=66 gross=1.3 sicht=pinsel
+# Das Ende der Zeile
+= The end of the line
+„Beide Seiten.“ Du streichst mit dem Finger darüber. Hier war lange keiner mehr mit einem Finger.
+= “Both sides.” You run your finger over it. It is a long time since anyone has done that.
+? Nimm den Pinsel und fang oben links an.
+= Take the brush and start at the top left.
+? Weiter unten, ein Stück nach rechts, geht die Zeile weiter.
+= The line continues further down, a little to the right.
+
+@raetsel r_glaeser1 art=handgriff
+# Neunundvierzig Gläser
+= Forty-nine jars
+Ganz hinten stimmt etwas nicht. Räum die vorderen beiseite.
+= Something is wrong at the very back. Move the front ones aside.
+$ handgriff: "nahaufnahme"
+$ grund: "dielen"
+$ licht: "dunkel"
++fund luecke was=staubrand x=52 y=34 gross=1.7 dreh=2
+# Ein sauberer Fleck
+= A clean patch
+Flach und breit, größer als deine Hand. Hier hat vor Kurzem etwas gelegen. Oder jemand hat Platz dafür gemacht.
+= Flat and broad, bigger than your hand. Something was lying here not long ago. Or somebody was making room for it.
++fund spur1 was=schleifspur x=62 y=66 gross=1.2 dreh=80
+# Verwischter Staub
+= Smeared dust
+Zwei Gläser sind nach vorn gerückt und wieder zurück. Mrs Hobbs hätte sie gerade gerückt. Das war jemand anderes.
+= Two jars have been moved forward and back again. Mrs Hobbs would have lined them up straight. This was somebody else.
++ding glas1 was=einmachglas x=44 y=36 gross=1.6 farbe=4B1E38 lose=ja ueber=luecke
+Pflaumenmus, Jahrgang neunundachtzig. Ein sehr gutes Jahr für Pflaumen.
+= Plum jam, eighteen eighty-nine. A very good year for plums.
++ding glas2 was=einmachglas x=63 y=40 gross=1.6 farbe=5A2440 lose=ja ueber=spur1
+Pflaumenmus, Jahrgang neunzig. Ein sehr gutes Jahr für Wespen.
+= Plum jam, eighteen ninety. A very good year for wasps.
++ding glas3 was=einmachglas x=18 y=32 gross=1.5 farbe=3F1A30
++ding glas4 was=einmachglas x=85 y=30 gross=1.5 farbe=3F1A30
++ding glas5 was=einmachglas x=16 y=74 gross=1.6 farbe=5A2440
+Saure Gurken. Sie sind sauer, weil sie hinten stehen müssen.
+= Pickled gherkins. They are sour because they have to stand at the back.
+? Die beiden mittleren Gläser lassen sich verschieben.
+= The two jars in the middle can be moved.
+? Leuchte dorthin, wo die Gläser standen.
+= Shine the light where the jars were standing.
+
+@raetsel r_pudding1 art=handgriff
+# Nur ansehen
+= Just look
+Du hast einen Löffel in der Hand. Benutze ihn nicht.
+= You have a spoon in your hand. Do not use it.
+$ handgriff: "stille"
+$ bild: "pudding"
+$ weile: 4.5
++moment wackelt
+# Festhalten
+= Hold it steady
+Er wackelt. Nur ein wenig. Er kann nichts dafür.
+= It is wobbling. Only a little. It can't help it.
++moment karamell
+# Kurz ablecken
+= One quick lick
+Karamell läuft an der Seite herunter. Gleich tropft es auf das schöne Deckchen.
+= Caramel is running down the side. Any moment now it will drip onto that lovely doily.
++moment deckel
+# Umdrehen
+= Turn round
+Hinter dir klappert ein Topfdeckel. Dann klappert nichts mehr. Das ist schlimmer.
+= Behind you a saucepan lid rattles. Then nothing rattles. That is worse.
++moment kirsche
+# Die Kirsche retten
+= Save the cherry
+Die Kirsche rutscht. Einen Fingerbreit. Noch einen.
+= The cherry is slipping. A finger's width. Another.
++schreck
+Mrs Hobbs räuspert sich. Der Pudding erschrickt. Du auch.
+= Mrs Hobbs clears her throat. The pudding gives a start. So do you.
+! Die Kirsche ist von selbst auf deinen Löffel gerollt. Das zählt nicht als Naschen. Mrs Hobbs hat es genau gesehen und sagt zum ersten Mal heute nichts.
+= The cherry rolled onto your spoon of its own accord. That doesn't count as picking. Mrs Hobbs saw exactly what happened and for the first time today says nothing.
+
 @raetsel r_kassette art=schloss
 # Vier Rädchen
 = Four little wheels
@@ -512,7 +739,7 @@ Lord Edmunds Brief, spiegelverkehrt. Das meiste ist verwischt.
 = The fireplace in the study
 Darüber hängt ein Hirsch, der ein wenig beleidigt aussieht. Auf dem Sims steht eine Reihe von Zinnsoldaten.
 = Above it hangs a stag that looks slightly offended. A row of tin soldiers stands on the mantelpiece.
-+griff soldaten gibt=f_soldaten
++griff soldaten raetsel=r_soldaten1 gibt=f_soldaten
 # Die Zinnsoldaten zählen
 = Count the tin soldiers
 Es sind dreiundzwanzig. Einer steht einen Finger breit vor den anderen. Auf seiner Unterseite klebt ein Zettel: „Für A.“
@@ -537,7 +764,7 @@ Der Regen läuft ihr über das steinerne Gesicht. Trotzdem lächelt sie. Sie ist
 = Rain runs down her stone face. She is smiling all the same. She is the first person in this house to do so.
 Im Sockel stehen ein Name und drei Jahre.
 = A name and three years are carved into the base.
-+griff moos
++griff moos raetsel=r_moos1
 # Das Moos vom Sockel kratzen
 = Scrape the moss off the base
 Unter dem Moos steht noch eine Zeile, viel kleiner: „Sie hat immer beide Seiten gelesen.“
@@ -730,7 +957,7 @@ Mrs Hobbs sagt, Julian habe ihr heute Nachmittag Senf aus der Stadt geholt.
 = The boot box
 Hier warten nasse Schuhe auf Pell. An den meisten klebt braunes Moor. An einem Paar eleganter Stiefel klebt etwas anderes: weißer Staub.
 = Wet shoes wait here for Pell. Brown moor clings to most of them. Something else clings to one pair of elegant boots: white dust.
-+griff innen
++griff innen raetsel=r_stiefel1
 # In die Stiefel hineinsehen
 = Look inside the boots
 Größe acht, gutes Leder, und innen eine Einlage aus Zeitung. „Drittes Rennen“ steht darauf.
@@ -753,7 +980,7 @@ Mrs Hobbs dreht sich zum Herd. Du hast zwölf Sekunden.
 = Mrs Hobbs turns to the stove. You have twelve seconds.
 Drei Töpfe Senf, alle voll, alle vom Sommer. Der Staub auf den Deckeln ist unberührt.
 = Three jars of mustard, all full, all from the summer. The dust on the lids is undisturbed.
-+griff pudding gibt=m_pudding
++griff pudding raetsel=r_pudding1 gibt=m_pudding
 # Den Pudding ansehen. Nur ansehen.
 = Look at the pudding. Just look.
 Er steht in einer Schüssel aus Kristall und zittert ein wenig, als hätte er etwas zu verbergen. In diesem Haus wäre er damit nicht allein.
@@ -769,7 +996,7 @@ Mrs Hobbs hat Senf bis zum nächsten Sommer. Niemand musste heute welchen holen.
 = The cellar
 Kühl, dunkel und voller Pflaumenmus. Neunundvierzig Gläser, jedes mit Datum. Dahinter ist die Wand feucht.
 = Cool, dark and full of plum jam. Forty-nine jars, each with a date. Behind them the wall is damp.
-+griff glaeser gibt=f_glaeser
++griff glaeser raetsel=r_glaeser1 gibt=f_glaeser
 # Die Gläser zählen
 = Count the jars
 Die Gläser stehen in Reih und Glied. Nur in der hintersten Reihe ist eine Lücke, und der Staub davor ist verwischt.
@@ -1256,58 +1483,56 @@ Du stellst die letzte Karte auf. Zwischen je zwei Stühlen könnte man bequem ei
 Du kannst dich in jedem Löffel sehen, kopfüber und mit großer Nase. Es riecht nach Bienenwachs.
 = You can see yourself in every spoon, upside down and with a big nose. It smells of beeswax.
 
-@raetsel r_tisch art=gitter
+@raetsel r_tisch art=handgriff
 # Wer sitzt wo?
 = Who sits where?
-Sechs Plätze am langen Tisch. An jedem Ende einer, an jeder Längsseite zwei. Die Fensterseite liegt der Kaminseite gegenüber, Platz eins dem Platz eins und Platz zwei dem Platz zwei.
-= Six seats at the long table. One at each end, two along each side. The window side faces the fireplace side, seat one opposite seat one and seat two opposite seat two.
-+links
-Lord Edmund
-= Lord Edmund
-Lady Constance
-= Lady Constance
-Julian
-= Julian
-Doktor Marsh
-= Doctor Marsh
-Mr Crane
-= Mr Crane
-Vale
-= Vale
-+rechts
-Kopfende
+Setz alle so, wie Pell es aufgeschrieben hat.
+= Seat everyone the way Pell has written it down.
+$ handgriff: "tischordnung"
+$ grund: "parkett"
+$ oben: 2
+$ unten: 2
+$ links: 1
+$ rechts: 1
++gast edmund
++gast witwe
++gast neffe
++gast aerztin
++gast anwalt
++gast du
++marke kopf bei=5
+# Kopfende
 = Head of the table
-Fensterseite, Platz eins
-= Window side, seat one
-Fensterseite, Platz zwei
-= Window side, seat two
-Kaminseite, Platz zwei
-= Fireplace side, seat two
-Kaminseite, Platz eins
-= Fireplace side, seat one
-Fußende
-= Foot of the table
-+hinweise
-Platz eins ist jeweils der Platz neben dem Kopfende.
-= On each side, seat one is the one next to the head of the table.
++marke kamin bei=0,1
+# Kaminseite
+= Fireplace side
++regel bei=edmund,kopf
 Seine Lordschaft sitzt am Kopfende, wo sonst.
 = His Lordship sits at the head of the table, where else.
++regel gegenueber=du,edmund
 Der neue Gast sitzt so weit weg von ihm wie möglich, damit er alle sieht.
 = The new guest sits as far from him as possible, so as to see everyone.
-Lady Constance friert leicht, darf aber nicht am Kamin sitzen. Sie sitzt neben ihrem Mann.
-= Lady Constance feels the cold, but isn't allowed to sit by the fire. She sits next to her husband.
++regel neben=witwe,edmund
+Lady Constance sitzt neben ihrem Mann.
+= Lady Constance sits next to her husband.
++regel nichtbei=witwe,kamin
+Sie friert leicht. An den Kamin will sie nicht.
+= She feels the cold. She won't sit by the fire.
++regel gegenueber=anwalt,witwe
 Mr Crane sitzt der Lady gegenüber. Er sieht gern ihr Profil.
 = Mr Crane sits opposite the lady. He likes to see her profile.
-Doktor Marsh und Julian sitzen einander gegenüber. Sie untersucht ihn dann ohne Rechnung.
-= Doctor Marsh and Julian sit opposite each other. That way she examines him free of charge.
-Julian sitzt auf derselben Seite wie Lady Constance. Er bringt sie zum Lachen.
-= Julian sits on the same side as Lady Constance. He makes her laugh.
++regel gegenueber=aerztin,neffe
+Doktor Marsh und Julian sitzen einander gegenüber.
+= Doctor Marsh and Julian sit opposite each other.
++regel neben=neffe,witwe
+Julian sitzt neben Lady Constance. Das bringt sie zum Lachen.
+= Julian sits next to Lady Constance. That makes her laugh.
 ? Kopfende und Fußende sind schnell vergeben: Lord Edmund und du.
 = The head and the foot are quickly settled: Lord Edmund and you.
-? Lady Constance sitzt neben ihrem Mann und nicht am Kamin. Also Fensterseite, Platz eins.
-= Lady Constance sits next to her husband and not by the fire. So: window side, seat one.
-? Crane gegenüber am Kamin, Platz eins. Julian am Fenster, Platz zwei, und Doktor Marsh ihm gegenüber.
-= Crane opposite her by the fire, seat one. Julian by the window, seat two, and Doctor Marsh opposite him.
+? Lady Constance sitzt neben ihrem Mann und nicht am Kamin. Also am Fenster.
+= Lady Constance sits next to her husband and not by the fire. So: by the window.
+? Mr Crane sitzt ihr gegenüber. Dann bleiben nur noch zwei Stühle.
+= Mr Crane sits opposite her. After that only two chairs are left.
 ! Du liest die Regeln noch einmal. Bei jedem Platz hat Lord Edmund an jemanden gedacht. Er hat es nur niemandem gesagt.
 = You read the rules once more. With every seat, Lord Edmund was thinking of someone. He just didn't tell anyone.
 @fakt f_sitzordnung ding amRand bleibt

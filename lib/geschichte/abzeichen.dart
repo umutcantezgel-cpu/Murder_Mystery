@@ -46,7 +46,9 @@ enum Abzeichen {
   puppen(Icons.other_houses_rounded),
   zimmer(Icons.light_rounded),
   lichter(Icons.nightlight_round),
-  reihum(Icons.theater_comedy_rounded);
+  reihum(Icons.theater_comedy_rounded),
+  gaeste(Icons.menu_book_rounded),
+  wunschlos(Icons.chair_rounded);
 
   const Abzeichen(this.zeichen);
 
@@ -80,6 +82,8 @@ enum Abzeichen {
         zimmer => l.abzeichen_zimmer,
         lichter => l.abzeichen_lichter,
         reihum => l.abzeichen_reihum,
+        gaeste => l.abzeichen_gaeste,
+        wunschlos => l.abzeichen_wunschlos,
       };
 
   String text(L l) => switch (this) {
@@ -107,6 +111,8 @@ enum Abzeichen {
         zimmer => l.abzeichen_zimmer_text,
         lichter => l.abzeichen_lichter_text,
         reihum => l.abzeichen_reihum_text,
+        gaeste => l.abzeichen_gaeste_text,
+        wunschlos => l.abzeichen_wunschlos_text,
       };
 }
 
@@ -148,6 +154,8 @@ Map<Abzeichen, ({int da, int von})> abzeichenStand(MetaStore m, {required List<S
         // Sechs Häuser zu sechzehn Nächten; die Nächte der Tage zählen hier nicht mit.
         Abzeichen.zimmer => zahl(m.naechte.keys.where((k) => !k.startsWith('tag.')).length, 96),
         Abzeichen.lichter => m.geschichteGetan(a.tat) ? (da: 7, von: 7) : zahl(Nachtkalender.serie(m.naechte), 7),
+        Abzeichen.gaeste => zahl((m.buero['besucht'] as Map?)?.length ?? 0, 25),
+        Abzeichen.wunschlos => zahl((m.buero['wuensche'] as List?)?.length ?? 0, 12),
         _ => tat(a),
       },
   };

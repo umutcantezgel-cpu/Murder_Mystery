@@ -28,7 +28,7 @@ Hedda hat Buch hundertundeins angefangen. Es hat vier Spalten. Die vierte schrei
 = Hedda has begun book one hundred and one. It has four columns. The fourth one everybody now fills in for themselves.
 
 // ------------------------------------------------------------- Personen
-@personen hedda=am_sessel marcy=an_der_fragenwand habicht=am_klavier nothnagel=am_fernrohr wenk=an_der_rohrpost wachsmuth=hinter_der_pforte milo=eingang_mitte marlies=am_gaestebuch stolze=am_aushang
+@personen hedda=16.5/2.5 marcy=an_der_fragenwand habicht=am_klavier nothnagel=am_fernrohr wenk=an_der_rohrpost wachsmuth=28.5/13.5 milo=eingang_mitte marlies=am_gaestebuch stolze=am_aushang
 
 // ------------------------------------------------------------- Türen und Möbel
 @ding rohrgang_tuer zu=ereignis:gang23
@@ -781,7 +781,7 @@ milo: Die untere Hälfte. Du hast gesagt, dieses Jahr noch.
 = The bottom half. You said, before the year is out.
 Sie macht den Mund auf und wieder zu. Hinter ihr singen sie im Tagesraum ganz leise weiter. Bei „mit mir“ hören sie auf.
 = She opens her mouth and closes it again. Behind her, in the day room, they have started singing again, very softly. At “with me” they stop.
-+personen stolze=- brenner=am_dienstplan milo=am_feldbett marlies=am_kuchen habicht=am_klavier nothnagel=am_laternentisch wenk=an_der_rohrpost wachsmuth=hinter_der_pforte marcy=am_mikrofon_marcy hedda=am_sessel
++personen stolze=- brenner=am_dienstplan milo=am_feldbett marlies=am_kuchen habicht=am_klavier nothnagel=am_laternentisch wenk=an_der_rohrpost wachsmuth=28.5/13.5 marcy=6.5/2.5 hedda=16.5/2.5
 
 // ============================================================= Zweiter Akt: Einundfünfzig Zentimeter
 @ziel z_milo23 wenn=ereignis:schnee23 fertig=f_bitte23
@@ -830,7 +830,7 @@ Um neun macht Frau Brenner das große Licht aus. Übrig bleiben die Nachtlampe, 
 = At nine Mrs. Brenner switches off the big light. All that is left is the night light, the mast outside the window and the clicking in the pipes.
 Nach einer Minute geht eine Tür. Dann noch eine. Drei Paar Hausschuhe schlurfen in den Tagesraum, so leise, wie man mit Hausschuhen schlurfen kann. Also gar nicht.
 = After a minute a door opens. Then another. Three pairs of slippers shuffle into the day room, as quietly as slippers can shuffle. Which is not at all.
-+personen habicht=am_klavier nothnagel=am_aquarium wenk=neben_dem_klavier wachsmuth=hinter_der_pforte brenner=am_schwestertisch
++personen habicht=am_klavier nothnagel=am_aquarium wenk=neben_dem_klavier wachsmuth=28.5/13.5 brenner=22.5/4.5
 @ziel z_rat23 wenn=ereignis:licht23 fertig=raetsel:l_rat23
 # Der Rat von Station drei tagt. Hör zu, ohne dass sie dich sehen.
 = The council of ward three is in session. Listen without letting them see you.
@@ -1587,7 +1587,7 @@ brenner: Einer nach dem anderen. Ich hab das ja selbst nie der Reihe nach gehör
 = One at a time. I’ve never heard it in the right order myself. All I remember is the lamp.
 Marlies hat einen Block auf den Knien und kommt nicht mehr mit. Sie gibt ihn dir.
 = Marlies has a pad on her knees and can’t keep up. She passes it to you.
-+personen brenner=tages_mitte habicht=am_klavier nothnagel=auf_dem_stuhl_1 wenk=an_den_karten wachsmuth=am_aquarium marlies=am_sofa
++personen brenner=tages_mitte habicht=28.5/4.5 nothnagel=31.5/5.5 wenk=an_den_karten wachsmuth=am_aquarium marlies=35.5/1.5
 
 @ziel z_nacht23 wenn=ereignis:frei23 fertig=raetsel:r_nacht23
 # Bring Ordnung in die Nacht. Wer war wann wo?
@@ -1806,7 +1806,7 @@ Auf ihrem alten Pult fangen zehn Lämpchen an zu blinken. Alle auf einmal. Marcy
 = On her old desk ten little lamps start to blink. All at once. Marcy puts her hand over the microphone.
 marcy: Es ist der Schnee. Die Leitungen pfeifen alle durcheinander. Haben Sie eine ruhige Hand?
 = It’s the snow. The lines are all whistling across each other. Have you got a steady hand?
-+personen marcy=am_mikrofon_marcy milo=am_sessel_marcy brenner=an_der_fragenwand marlies=vor_marcys_tuer nothnagel=flur_links habicht=am_dienstplan wachsmuth=an_der_bewohnertafel wenk=am_fahrstuhl hedda=am_sessel
++personen marcy=6.5/2.5 milo=3.5/4.5 brenner=an_der_fragenwand marlies=vor_marcys_tuer nothnagel=flur_links habicht=am_dienstplan wachsmuth=an_der_bewohnertafel wenk=am_fahrstuhl hedda=16.5/2.5
 
 @ziel z_anrufe23 wenn=ereignis:elf23 fertig=raetsel:r_funk23
 # Zehn Anrufer rauschen durcheinander. Hol sie an Marcys Pult herein.
@@ -1998,7 +1998,7 @@ Die Tür geht wieder zu. Hedda atmet aus, vom Scheitel bis zu den Hausschuhen.
 = The door closes again. Hedda breathes out, from the top of her head down to her slippers.
 hedda: Eine Stunde und vierzig Minuten zu spät. Das lasse ich heute gelten.
 = One hour and forty minutes late. I’ll let it pass for today.
-+personen brenner=am_dienstplan wenk=an_der_weichentafel habicht=am_klavier nothnagel=tages_mitte wachsmuth=am_aquarium marlies=am_kuchen milo=am_puzzle marcy=an_der_fragenwand
++personen brenner=am_dienstplan wenk=an_der_weichentafel habicht=28.5/4.5 nothnagel=tages_mitte wachsmuth=am_aquarium marlies=am_kuchen milo=am_puzzle marcy=an_der_fragenwand
 @fakt f_streifen23 schrift bleibt
 # Der letzte Streifen
 = The last strip
@@ -2108,7 +2108,7 @@ wachsmuth: Ich bin hier seit zwanzig Jahren die Tür. Und ich habe eine Tür ver
 = I’ve been the door here for twenty years. And I’ve forgotten a door.
 Milo sagt gar nichts. Er macht seine Taschenlampe an und gibt sie dir.
 = Milo doesn’t say anything at all. He switches on his torch and gives it to you.
-+personen milo=neben_dem_klavier brenner=am_puzzle habicht=am_aquarium wenk=an_den_karten nothnagel=auf_dem_stuhl_1 wachsmuth=auf_dem_stuhl_2 marlies=am_sofa marcy=am_ohrensessel
++personen milo=neben_dem_klavier brenner=am_puzzle habicht=am_aquarium wenk=an_den_karten nothnagel=31.5/5.5 wachsmuth=34.5/4.5 marlies=35.5/1.5 marcy=36.5/3.5
 
 @ziel z_hinten23 wenn=ereignis:schieben23 fertig=raetsel:r_hinten23
 # Leuchte hinter das Klavier.
@@ -2186,7 +2186,7 @@ nothnagel: Einen Meter einundfünfzig. … Und drei Millimeter! Seit gestern Abe
 = One metre fifty-one. … And three millimetres! Since yesterday evening!
 habicht: Und jetzt das Lied. Es fängt mit dem tiefen A an. Darum haben wir es nie gespielt, all die Jahre. Meine Hände zittern. Können Sie?
 = And now the song. It starts on the low A. That’s why we never played it, in all those years. My hands are shaking. Could you?
-+personen milo=neben_dem_klavier brenner=am_puzzle marlies=am_sofa marcy=am_ohrensessel wenk=an_den_karten habicht=am_aquarium nothnagel=auf_dem_stuhl_1 wachsmuth=auf_dem_stuhl_2
++personen milo=neben_dem_klavier brenner=am_puzzle marlies=35.5/1.5 marcy=36.5/3.5 wenk=an_den_karten habicht=am_aquarium nothnagel=31.5/5.5 wachsmuth=34.5/4.5
 @ziel z_lied23 wenn=ereignis:zwei23 fertig=raetsel:r_lied23
 # Spiel das Lied, das mit dem tiefen A anfängt.
 = Play the song that starts on the low A.
@@ -2230,7 +2230,7 @@ Dann stellt Frau Nothnagel die dreizehnte Laterne vor ihn hin. Sie ist noch wei�
 = Then Mrs. Nothnagel puts the thirteenth lantern in front of him. It is still white. They all have a pen in their hands, and nobody starts.
 milo: Was meinen Sie?
 = What do you think?
-+personen milo=am_puzzle marlies=an_den_karten nothnagel=auf_dem_stuhl_1 habicht=am_klavier wenk=auf_dem_stuhl_2 wachsmuth=am_aquarium brenner=auf_der_flurbank marcy=am_ohrensessel
++personen milo=am_puzzle marlies=an_den_karten nothnagel=31.5/5.5 habicht=28.5/4.5 wenk=34.5/4.5 wachsmuth=am_aquarium brenner=11.5/8.5 marcy=36.5/3.5
 +wahl
 # Was kommt auf die dreizehnte Laterne?
 = What goes on the thirteenth lantern?
@@ -2311,7 +2311,7 @@ milo: Dann seid ihr ja gleich.
 = Then you’re the same.
 Sie lacht, und diesmal hört sie nicht damit auf, bloß weil es laut ist.
 = She laughs, and this time she doesn’t stop just because it is loud.
-+personen brenner=auf_der_flurbank milo=am_teewagen
++personen brenner=11.5/8.5 milo=am_teewagen
 @fakt f_karte23 schrift bleibt
 # Die ganze Karte
 = The whole card
@@ -2361,7 +2361,7 @@ Unter dem anderen Arm hat sie noch ein Buch. Es ist neu, und es hat vier Spalten
 = Under her other arm she has another book. It is new, and it has four columns. On the spine it says: “One hundred and one.”
 hedda: Das alte hieß: „Nichts, niemandem, nirgends.“ Damit kann man nicht aufhören. Was kommt auf die erste Seite, junger Mensch?
 = The old one said: “Nothing, nobody’s, nowhere.” You can’t stop at that. What goes on the first page, my dear?
-+personen hedda=am_dienstplan brenner=auf_der_flurbank milo=am_teewagen
++personen hedda=am_dienstplan brenner=11.5/8.5 milo=am_teewagen
 +wahl
 # Was kommt auf die erste Seite?
 = What goes on the first page?
@@ -2396,7 +2396,7 @@ Alle sehen zur Decke. Aus Zimmer neun hört man es in einen Eimer tropfen.
 = They all look up at the ceiling. From room nine comes the sound of something dripping into a bucket.
 nothnagel: Es fällt herab. Mit fünf Metern in der Sekunde.
 = It’s falling. At five metres a second.
-+personen wachsmuth=hinter_der_pforte wenk=am_gaestebuch marlies=am_besuchersofa nothnagel=an_der_garderobe habicht=am_mantel stolze=- hedda=am_sessel brenner=am_schwestertisch milo=am_feldbett marcy=eingang_mitte
++personen wachsmuth=28.5/13.5 wenk=am_gaestebuch marlies=27.5/17.5 nothnagel=an_der_garderobe habicht=am_mantel stolze=- hedda=16.5/2.5 brenner=22.5/4.5 milo=am_feldbett marcy=eingang_mitte
 @ziel z_antrag23 wenn=ereignis:antrag23 fertig=a23_bericht
 # Um sieben kommt die Säge. Schreib einen Antrag, den man nicht ablehnen kann.
 = The saw is coming at seven. Write an application nobody can turn down.
@@ -2493,7 +2493,7 @@ stolze: Na also.
 = There we are, then.
 Er steht ganz gerade. Dann sagt er: „Verzeihung“, geht in den Keller, und kurz darauf macht es im ganzen Haus Klack.
 = He stands up very straight. Then he says: “Excuse me,” goes down to the cellar, and a moment later there is a clack all over the house.
-+personen stolze=am_aushang milo=eingang_mitte brenner=am_gaestebuch wenk=an_der_rohrpost walter=vor_dem_haus hedda=am_sessel marlies=am_kuchen habicht=am_klavier nothnagel=am_fernrohr marcy=am_mikrofon_marcy
++personen stolze=am_aushang milo=eingang_mitte brenner=am_gaestebuch wenk=an_der_rohrpost walter=vor_dem_haus hedda=16.5/2.5 marlies=am_kuchen habicht=28.5/4.5 nothnagel=am_fernrohr marcy=6.5/2.5
 
 // ------------------------------------------------------------- Der Morgen
 @ziel z_walter23 wenn=ereignis:sieben23 fertig=m_post23
@@ -2531,7 +2531,7 @@ walter: Milo! Post! Und zwar persönlich!
 = Milo! Post! And it’s personal!
 Drinnen fällt etwas um. Dann fliegt die Tür auf, und Milo steht im Schnee, in Socken und in viel zu großen Gummistiefeln. Seine Mutter kommt hinterher, mit seiner Mütze.
 = Inside, something falls over. Then the door flies open, and Milo is standing in the snow, in socks and in gumboots that are much too big for him. His mother comes after him with his cap.
-+personen walter=vor_dem_haus milo=an_der_bank brenner=terrasse_mitte wachsmuth=an_der_haustuer
++personen walter=vor_dem_haus milo=44.5/13.5 brenner=terrasse_mitte wachsmuth=an_der_haustuer
 @ereignis schluss23 wenn=ereignis:raus23 zu=vor_dem_haus
 # Ein Wort
 = One word

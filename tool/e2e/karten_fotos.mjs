@@ -110,7 +110,7 @@ try {
         await page.getByText(decision.frage, { exact: true }).waitFor();
         await click('ui.karte.liste');
         await tap(page.getByRole('button', { name: decision.optionen[0].text, exact: true }));
-        await click('ui.karte.ja');
+        await click('ui.solo.karte_ja');
         for (let attempt = 0; attempt < 8; attempt++) {
           const next = await offer(['ui.zug.werfen', 'ui.zug.umweg_knopf', 'ui.karte.gelesen']);
           if (next === 'ui.zug.werfen' && !fotoHand) {

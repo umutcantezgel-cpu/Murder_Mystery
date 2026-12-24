@@ -52,6 +52,8 @@ class SuchDing {
     this.noetig = true,
     this.lose = false,
     this.ueber,
+    this.auf,
+    this.kennung,
   });
 
   final String was;
@@ -73,6 +75,13 @@ class SuchDing {
 
   /// Kennung des Fundes, auf dem dieses Ding liegt.
   final String? ueber;
+
+  /// Kennung des Dings, an dem dieser Fund sitzt. [x] und [y] zählen dann in dessen
+  /// Einheiten von seiner Mitte aus: So bleibt ein Tropfen auf jedem Schirm auf dem Deckel.
+  final String? auf;
+
+  /// Kennung, unter der `auf` ein Ding findet, das selbst kein Fund ist.
+  final String? kennung;
 
   double dreh;
 
@@ -100,7 +109,7 @@ class SuchDing {
 }
 
 /// Was ein Antippen ergeben hat.
-enum Tippfolge { nichts, bemerkung, fund }
+enum Tippfolge { nichts, ding, bemerkung, fund }
 
 /// Regeln und Zustand der Nahaufnahme, ohne Bild. Alle Orte in Einheiten.
 class NahaufnahmeSpiel extends ChangeNotifier {
@@ -127,6 +136,8 @@ class NahaufnahmeSpiel extends ChangeNotifier {
       noetig: j.ja('noetig', true),
       lose: !fund && j.ja('lose'),
       ueber: j['ueber'] as String?,
+      auf: j['auf'] as String?,
+      kennung: j['id'] as String?,
     );
 
     for (final (i, j) in szene.liste('funde').indexed) {
@@ -210,6 +221,12 @@ class NahaufnahmeSpiel extends ChangeNotifier {
     Offset zieh(Offset o) => Offset(r.left + (o.dx - alt.left) / alt.width * r.width, r.top + (o.dy - alt.top) / alt.height * r.height);
     for (final d in [...funde, ...beiwerk]) {
       d.ort = _innen(neu(d.x, d.y), d, r);
+    }
+    for (final d in [...funde, ...beiwerk]) {
+      final traeger = d.auf == null ? null : [...beiwerk, ...funde].where((t) => t.kennung == d.auf).firstOrNull;
+      if (traeger == null) continue;
+      final o = Offset(d.x, d.y) * traeger.gross, c = math.cos(traeger.dreh), s = math.sin(traeger.dreh);
+      d.ort = traeger.ort + Offset(o.dx * c - o.dy * s, o.dx * s + o.dy * c);
     }
     for (final d in decken) {
       if (!erst) {
@@ -365,7 +382,10 @@ class NahaufnahmeSpiel extends ChangeNotifier {
     }
     if (best != null) return (folge: Tippfolge.fund, ding: best);
     for (final d in [...decken.reversed, ...beiwerk.reversed]) {
-      if (d.text.isNotEmpty && d.trifft(p, rand: 1.2)) return (folge: Tippfolge.bemerkung, ding: d);
+      if (!d.trifft(p, rand: 1.2)) continue;
+      if (d.text.isNotEmpty) return (folge: Tippfolge.bemerkung, ding: d);
+      fehlgriffe++;
+      return (folge: Tippfolge.ding, ding: d);
     }
     fehlgriffe++;
     return (folge: Tippfolge.nichts, ding: null);

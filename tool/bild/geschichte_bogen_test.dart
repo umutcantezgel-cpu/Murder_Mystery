@@ -57,7 +57,7 @@ import '../../test/abend/online_hilfe.dart' show zeigeImThema;
 import '../../test/ermittlung/kapitel_test.dart' show spiele;
 import '../../test/schriften.dart';
 
-const _geraete = {'handy': Size(390, 844), 'pc': Size(1600, 900)};
+const _geraete = {'handy': Size(390, 844), 'laptop': Size(1280, 800), 'pc': Size(1600, 900)};
 
 void main() {
   final nur = Platform.environment['NUR']?.split(',');
@@ -372,6 +372,7 @@ void main() {
       }
       final entschieden = siegel.ereignisse.where((e) => e.wahl != null).firstOrNull;
       await bild('ende', vor('siegel_03', (_) => EndeFenster(stand: voll..merke(ErmittlungsStand.siegelMerkmal)..merke('wahl:${entschieden?.id}=${entschieden?.wahl!.optionen.first.id}'), leute: [for (final g in {for (final g in siegel.gespraeche) g.person}) ?sprecher('siegel_03', g)], kulisse: 'siegel', bild: 4, folgt: (id: 'siegel_04', titel: v.titel('siegel_04')), abzeichen: const [Abzeichen.verhoer, Abzeichen.sterne], onWeiter: () {}, onZurueck: () {})));
+      await bild('ende_voll', vor('siegel_03', (_) => EndeFenster(stand: voll..merke(ErmittlungsStand.siegelMerkmal)..merke('wahl:${entschieden?.id}=${entschieden?.wahl!.optionen.first.id}'), leute: [for (final g in {for (final g in siegel.gespraeche) g.person}) ?sprecher('siegel_03', g)], kulisse: 'siegel', bild: 4, folgt: (id: 'siegel_04', titel: v.titel('siegel_04')), abzeichen: const [Abzeichen.ganz, Abzeichen.sterne, Abzeichen.kreuzung, Abzeichen.siegelkranz], onWeiter: () {}, onZurueck: () {})));
       for (final (n, id) in ['siegel_03', 'ravensmoor_01', kapitel.keys.last].indexed) {
         final graph = kapitel[id]!.daten.kanon.graph;
         final wer = {for (final g in kapitel[id]!.kapitel.gespraeche) g.person}.map((g) => sprecher(id, g)).nonNulls.toList();

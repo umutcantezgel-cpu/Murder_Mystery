@@ -39,6 +39,7 @@ import 'stuecke/stiche.dart';
 import 'stuecke/studio.dart';
 import 'stuecke/theater.dart';
 import 'stuecke/trailer.dart';
+import 'stuecke/winter.dart';
 
 /// Alle Schleifen (Name → Partitur). Die Dateien heißen `musik_<name>.ogg`,
 /// weitere Stämme `musik_<name>_<stamm>.ogg`.
@@ -178,6 +179,14 @@ final Map<String, Partitur Function()> musikKatalog = {
   'welche_zeile': welcheZeile,
   'angekommen': angekommen,
   'verhoer_pforte': verhoerPforte,
+  'ohne_absender': ohneAbsender,
+  'laengste_nacht': laengsteNacht,
+  'verhoer_moin': verhoerMoin,
+  'verhoer_hering': verhoerHering,
+  'achtundzwanzig': achtundzwanzigLampen,
+  'laengsseits': laengsseits,
+  'ein_wort': einWort,
+  'zwoelf_karten': zwoelfKarten,
   // Die Nachteinsätze
   'schleichen': schleichen,
   'schleichen_haus': schleichenHaus,

@@ -13,7 +13,7 @@ Die anderen haben sich im Haus verteilt wie Gäste nach einem zu langen Fest. Br
 Du schläfst nicht. Du hast ein Blatt in der Hand, das zu früh aufhört.
 = You aren't asleep. You have a page in your hand that stops too soon.
 
-@personen vera=am_frisierstuhl thea=22.5/16.5 voss=am_regiepult hedda=am_mischpult enzo=15.5/10.5 bruno=17.5/17.5 karl=18.5/17.5 poldi=am_kuehlschrank marlies=am_schwarzen_brett
+@personen vera=am_frisierstuhl thea=22.5/16.5 voss=am_regiepult hedda=am_mischpult enzo=15.5/10.5 bruno=17.5/17.5 karl=18.5/17.5 poldi=am_kuehlschrank marlies=14.5/16.5
 @neu karl coat=#2f4a6b skin=#e0b999 hair=#6b5a48 hat=none build=broad outfit=suit gender=m
 # Karl Kessel
 = Karl Kessel
@@ -821,7 +821,7 @@ poldi: Er hätt gesungen. Falsch, aber laut.
 = He'd have sung. Out of tune, but loud.
 Also singt ihr. Falsch, aber laut. Bruno auch. Du hast seit vielen Jahren keinen Geburtstag mehr gehabt, den jemand bemerkt hat.
 = So all of you sing. Out of tune, but loud. Bruno, too. It is many years since you last had a birthday that anybody noticed.
-+personen vera=24.5/16.5 thea=23.5/16.5 voss=am_monitor hedda=9.5/16.5 enzo=am_lichtpult bruno=19.5/16.5 karl=20.5/16.5 poldi=8.5/12.5 marlies=22.5/17.5
++personen vera=24.5/16.5 thea=23.5/16.5 voss=am_monitor hedda=9.5/17.5 enzo=am_lichtpult bruno=19.5/16.5 karl=20.5/17.5 poldi=8.5/12.5 marlies=22.5/17.5
 
 @gespraech vera wenn=ereignis:e_testbild
 Vera steht im Flur, im Mantel, mit einem kleinen Hut. Sie wartet neben der Tür zum Hof, als hätte sie jemand für diese Stelle markiert.

@@ -1206,6 +1206,18 @@ class FloorPainter {
           Rect.fromCenter(center: Offset(x + 0.45, y + 0.45), width: 0.18, height: 0.1),
           Paint()..color = withAlpha(_white, 0.12),
         );
+      case 'puddle' when p.gestalt == 'vier_loecher':
+        // Ein helles Quadrat, auf das nie Schnee fiel, und vier leere Dübel.
+        final feld = Rect.fromLTRB(x + 0.16, y + 0.16, x + 0.84, y + 0.84);
+        c
+          ..drawRRect(RRect.fromRectAndRadius(feld.inflate(0.08), const Radius.circular(0.1)), Paint()..color = withAlpha(_white, 0.55))
+          ..drawRect(feld, Paint()..color = const Color(0xFF6D6A66));
+        for (final (u, v) in const [(0.27, 0.27), (0.73, 0.27), (0.27, 0.73), (0.73, 0.73)]) {
+          final m = Offset(x + u, y + v);
+          c
+            ..drawCircle(m, 0.075, Paint()..color = const Color(0xFFB08A3C))
+            ..drawCircle(m, 0.05, Paint()..color = const Color(0xFF15161A));
+        }
       case 'papers':
         for (var i = 0; i < 4; i++) {
           c.save();

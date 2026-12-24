@@ -158,6 +158,8 @@ flutter:
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/geschichte_19/
       platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/geschichte_20/
+      platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/gewoelbe_01/
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/gewoelbe_02/
@@ -347,6 +349,7 @@ flutter:
     - content/tagesfall/
     - content/geschichte/
     - content/verhandlung/
+    - content/buero/
     - content/puppenhaus/
     - content/ermittlung/
     - content/ermittlung/geschichte/
@@ -364,6 +367,7 @@ flutter:
     - content/ermittlung/orte/freibad/
     - content/ermittlung/orte/schule/
     - content/ermittlung/orte/hafen/
+    - content/ermittlung/orte/hafen_winter/
     - content/ermittlung/orte/haus/
     - content/ermittlung/orte/theater/
     - content/ermittlung/orte/paris/

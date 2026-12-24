@@ -44,6 +44,8 @@ Every case is also an evening for the whole group. You play the guests, one of y
 [list]
 [*][b]The Dollhouse:[/b] something has gone missing, and every doll tells you about its evening. Only one of them is lying. 96 nights to puzzle over, or plan a theft of your own and send it to friends.
 [*][b]Night missions:[/b] quietly through dark houses, past torches and over creaking floorboards.
+[*][b]Tailing jobs:[/b] ten assignments in broad daylight. Follow, stay unnoticed and press the shutter at the right moment.
+[*][b]Your office:[/b] solved cases earn stars. Use them to furnish the agency the way you like it, and people from your cases drop by.
 [*][b]The free old town:[/b] go for a walk, meet people, do favours and celebrate together in the end.
 [/list]
 

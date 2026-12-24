@@ -138,7 +138,7 @@ Eine Weinranke aus Eisen, so lang wie ein Finger. Sie gehört an die Bogentür, 
 = The coat stand
 Zwanzig Jacken. Die dritte von links leuchtet, wenn man sich davorstellt. Sie ist violett und gehört Can.
 = Twenty coats. The third from the left glows when you stand in front of it. It is purple and belongs to Can.
-+griff tasche gibt=f_farbtopf
++griff tasche raetsel=r_jacke3 gibt=f_farbtopf
 # In die leuchtende Jacke sehen
 = Look in the glowing jacket
 Du greifst hinein und ziehst die Hand schnell wieder heraus. Jetzt hast du einen leuchtenden Daumen. Er wird dir heute noch nützen.
@@ -159,6 +159,11 @@ Von hier sieht man durch den Bogen genau auf die Theke. Auf dem Stein liegen Kr�
 = Smooth out the napkin
 Kreise, Kreuze, Pfeile. Oben steht: Spielzug Gespenst. Darunter, sehr klein: Bitte vernichten.
 = Circles, crosses, arrows. At the top it says: Move, Ghost. Below, very small: Please destroy.
++griff zeynep_holen wenn=f_taktik raetsel=r_zeynep3 gibt=m_pfeife
+# Zeynep herwinken und dich neben sie setzen
+= Wave Zeynep over and sit down next to her
+Sie nimmt etwas vom Hals und legt es dir in die Hand. Eine Trillerpfeife, noch warm. „Für den Rest der Nacht pfeifst du“, sagt sie. „Du vergisst es nicht.“
+= She takes something from around her neck and puts it in your hand. A whistle, still warm. “You’re the referee for the rest of the night,” she says. “You won’t forget to blow it.”
 
 @stelle kisten ort=bei_den_kisten
 # Die Getränkekisten im Durchgang
@@ -265,6 +270,84 @@ Vier Kreuze, vier Leute, ein Pfeil. Er kommt von der Theke und endet im Turm.
 = Four crosses, four people, one arrow. It comes from the counter and ends in the tower.
 
 // ------------------------------------------------------------- Rätsel
+@raetsel r_jacke3 art=handgriff
+# Cans Jackentasche
+= Can’s jacket pocket
+Hier drin leuchtet etwas. Such es zwischen den Sachen.
+= Something is glowing in here. Find it among his things.
+$ handgriff: "nahaufnahme"
+$ grund: "samt"
+$ grundfarbe: "4A3A66"
++fund topf was=flaeschchen x=60 y=60 dreh=-24 farbe=B9E8A4 gross=1.1
+# Ein offenes Töpfchen
+= A little open pot
+Die Farbe ist noch nass. Der Deckel fehlt. Can hat an fast alles gedacht.
+= The paint is still wet. The lid is missing. Can thought of nearly everything.
++ding socke was=socken x=58 y=57 dreh=18 gross=1.35 lose=ja ueber=topf farbe=D9743A
+Eine einzelne Fußballsocke. Die andere hat er vermutlich an.
+= A single football sock. He is probably wearing the other one.
++ding karte was=fahrkarte x=28 y=34 dreh=-14 lose=ja
+Eine Fahrkarte vom Oktober. Er hebt alles auf.
+= A ticket from October. He keeps everything.
++ding stulle was=stulle x=78 y=30 dreh=30 gross=0.8 lose=ja
+Eine Reservestulle. Sie leuchtet an einer Ecke. Besser nicht.
+= A spare sandwich. One corner of it is glowing. Better not.
++ding gummi was=radiergummi x=30 y=66 dreh=52 lose=ja
+Ein Radiergummi in Form eines Fußballs. Fast.
+= A rubber in the shape of a football. Nearly.
++ding geld was=muenze x=44 y=80 lose=ja
++ding zettel was=zettel x=78 y=82 dreh=-8 lose=ja
+„Pappe, Farbe, Gummiband, keine Panik“, steht darauf. Alles ist abgehakt, nur das Letzte nicht.
+= “Cardboard, paint, elastic, no panic,” it says. Everything is ticked off except the last item.
+? Unter etwas Orangefarbenem schimmert es grün.
+= There is a green shimmer under something orange.
+? Schieb die Socke mit dem Finger weg. Mit nur einem Finger.
+= Push the sock away with your finger. With only one finger.
+
+@raetsel r_zeynep3 art=handgriff
+# Auf der Ersatzbank
+= On the substitutes’ bench
+Zeynep hat die Arme verschränkt. Rede mit ihr.
+= Zeynep has her arms folded. Talk to her.
+$ handgriff: "befragen"
+$ person: "zeynep"
++ton miene=misstrauisch
+Mein Mandant sagt nichts mehr. Und ich auch nicht. Kommt das jetzt in deinen Bericht?
+= My client isn’t saying anything else. And neither am I. Is this going in your report?
+++antwort gut=2 miene=traurig
+# „Ich frage nicht nach ihm. Ich frage nach dir.“
+= “I’m not asking about him. I’m asking about you.”
+Sie macht den Mund auf und wieder zu. Damit hat ihre Verteidigung nicht gerechnet.
+= She opens her mouth and shuts it again. Her defence wasn’t prepared for that.
+++antwort gut=1 miene=ruhig
+# „Der Plan war gut. Schöne Pfeile.“
+= “It was a good plan. Nice arrows.”
+„Danke“, sagt sie. „Die Pfeile sind immer gut. Es liegt nie an den Pfeilen.“
+= “Thanks,” she says. “The arrows are always good. It’s never down to the arrows.”
+++antwort gut=0 miene=aergerlich
+# „Also hast du ihn angestiftet.“
+= “So you put him up to it.”
+Sie greift in die Jackentasche und zeigt dir eine Gelbe Karte. Eine echte. Sie hat immer eine dabei.
+= She reaches into her jacket pocket and shows you a yellow card. A real one. She always has one with her.
++gesicht
+++satz miene=ruhig
+Ich stand am Bogen. Da vorne. Von da sieht man die ganze Theke.
+= I was by the arch. Over there. You can see the whole counter from there.
+++satz miene=freundlich
+Er war so aufgeregt, er hat vorher dreimal seine Maske falsch herum aufgesetzt.
+= He was so excited that he put his mask on the wrong way round three times.
+++satz miene=ruhig verrat=traurig
+Dass ich nicht gepfiffen habe, ist mir ehrlich gesagt egal.
+= To be honest, I don’t care that I didn’t whistle.
+++satz miene=freundlich
+In einer Woche lachen wir alle darüber.
+= In a week we’ll all be laughing about it.
+! „Ist mir nicht egal“, sagt sie. „Ich trage das Ding seit neun Jahren um den Hals. Und beim einzigen Mal, wo es wichtig war, hatte ich keine Luft.“
+= “I do care,” she says. “I’ve worn the thing around my neck for nine years. And the one time it mattered, I had no breath.”
++ende
+Wenn ich gepfiffen hätte, wäre er stehen geblieben. Can bleibt immer stehen, wenn ich pfeife.
+= If I’d blown it, he would have stopped. Can always stops when I whistle.
+
 @raetsel r_tasche art=schloss
 # Das Maß der Dinge
 = The measure of all things

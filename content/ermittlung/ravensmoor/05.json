@@ -95,7 +95,10 @@
    23.4,
    4.6
   ],
-  "anwalt": "bei_anwalt",
+  "anwalt": [
+   5.5,
+   4.5
+  ],
   "koechin": "bei_koechin",
   "gaertner": "vor_dem_portal",
   "zofe": "bei_zofe",
@@ -2040,7 +2043,7 @@
     ],
     "zofe": [
      19.5,
-     9.6
+     10.5
     ],
     "butler": "an_der_anrichte"
    }

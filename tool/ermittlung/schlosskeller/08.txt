@@ -160,6 +160,11 @@ Azra hält die Lampe. Es klickt, es knarrt, und der Ritter verliert den Kopf. Er
 = Turn the silhouette over
 Altes Papier, fest aufgeklebt. Es riecht nach Staub und ein wenig nach Lavendel.
 = Old paper, firmly glued on. It smells of dust and faintly of lavender.
++griff hinein8 raetsel=r_helm8 wenn=riss_schlosskeller gibt=m_schokolade
+# Tief in den leeren Helm leuchten
+= Shine a light deep into the empty helmet
+Du legst alles zurück, genau so, wie es lag. Fast alles. Ein Stück fehlte schon vorher, das kannst du bezeugen.
+= You put everything back exactly as it was. Nearly everything. One piece was already missing, you can swear to that.
 
 @stelle vitrine8 ort=2.5/4.5
 # Die Vitrine
@@ -250,6 +255,43 @@ IN DEN KOPF DES AELTESTEN GASTES NICHT OEFFNEN
 = At midnight. So twelve.
 ! Du liest es laut. Aus dem Turmgang antwortet ein leises Scheppern. Bestimmt nur der Wind.
 = You read it aloud. A faint clank answers from the tower passage. Only the wind, surely.
+
+@raetsel r_helm8 art=handgriff
+# Der Ritter ist nicht hohl
+= The knight isn’t hollow
+Es riecht nach Politur und nach noch etwas. Leuchte hinein.
+= It smells of polish and of something else. Shine a light inside.
+$ handgriff: "nahaufnahme"
+$ grund: "metall"
+$ grundfarbe: "6E747C"
+$ licht: "dunkel"
++fund tafel was=schokolade x=62 y=66 dreh=-22 gross=1.2
+# Eine Tafel Schokolade
+= A bar of chocolate
+Vollmilch, mit Nüssen, halb gegessen und sehr sauber wieder eingewickelt. Darum also riecht der Ritter so gut.
+= Milk chocolate with nuts, half eaten and very neatly wrapped up again. So that’s why the knight smells so good.
++fund zettel was=zettel x=32 y=40 dreh=9
+# Ein Zettel in brummiger Schrift
+= A note in grumpy handwriting
+„Nur für Notfälle. Schneider.“ Darunter stehen vier Notfälle mit Datum. Der letzte war gestern Abend.
+= “For emergencies only. Schneider.” Below it are four emergencies, with dates. The last one was yesterday evening.
++ding kleber was=klebeband x=70 y=30 dreh=-35
+Hier klebte der graue Umschlag. Der Streifen ist neu, viel neuer als der Ritter.
+= This is where the grey envelope was stuck. The strip of tape is new, a good deal newer than the knight.
++ding feder was=feder x=24 y=72 dreh=60 farbe=B8483C
+Eine rote Straußenfeder. Früher saß sie oben. Das waren noch Zeiten.
+= A red ostrich feather. It used to be on top. Those were the days.
++ding knopf was=knopf x=48 y=84 gross=0.7
++ding netz was=spinnwebe x=84 y=52 gross=1.1
+Auch der älteste Gast hat eine Untermieterin.
+= Even the oldest guest has a lodger.
+? Silberpapier glänzt, wenn das Licht darauf fällt.
+= Silver foil shines when the light falls on it.
+? Der Zettel klebt links oben, die Tafel liegt rechts unten.
+= The note is stuck at the top left, the bar is at the bottom right.
++ende
+Du sagst Herrn Schneider nichts davon. Aber als du an ihm vorbeigehst, fragst du, ob er vielleicht Nüsse mag. Er wird rot bis an die Beule.
+= You don’t say a word about it to Mr. Schneider. But as you walk past him you ask whether he happens to like nuts. He goes red right up to the bump.
 
 @raetsel r_helm art=reihe
 # Einem Ritter den Kopf abnehmen

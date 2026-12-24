@@ -47,7 +47,10 @@
   "enzo": "am_lichtpult",
   "poldi": "am_geraeuschetisch",
   "vera": "am_papierfarn",
-  "marlies": "am_frisierstuhl"
+  "marlies": [
+   25.5,
+   11.5
+  ]
  },
  "fakten": [
   {

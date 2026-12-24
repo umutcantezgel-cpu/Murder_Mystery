@@ -293,6 +293,33 @@ const randSzene = <String, Object?>{
   'ausgerollt': 'Eine Girlande, ein Gesicht, eine Karte. Und ganz unten ein Hund.',
 };
 
+/// Ein Quittungsblock, das oberste Blatt ist leer.
+const schraffurSzene = <String, Object?>{
+  'handgriff': 'schraffur',
+  'id': 'block',
+  'titel': 'Der Quittungsblock',
+  'auftrag': 'Reib mit dem Bleistift über das leere Blatt.',
+  'text': 'Miete Gewölbekeller\nein Abend\nBetrag: 0 Euro\nBitte abheften und\nnicht darüber reden.',
+  'gruss': 'Schneider',
+  'stellen': [
+    {'id': 'null', 'worte': '0 Euro', 'name': 'Null Euro', 'text': 'Eine Null, so rund und groß, als hätte er dabei gelächelt.'},
+    {'id': 'reden', 'worte': 'nicht darüber reden', 'name': 'Nicht darüber reden', 'text': 'Das hat er zweimal unterstrichen.', 'noetig': false},
+  ],
+};
+
+/// Drei Gäste im Kreis, einer steht nur auf der Liste.
+const kuhSzene = <String, Object?>{
+  'handgriff': 'blindekuh',
+  'id': 'kuh',
+  'titel': 'Generalprobe',
+  'gaeste': [
+    {'id': 'baran', 'text': 'Bumm, tss', 'klang': 'regung_summen', 'zeilen': ['Bumm, tss, bumm. Es kommt aus zwei großen Kopfhörern.', 'Die Finger trommeln auf deiner Handfläche einfach weiter.', 'Ein Kabel, zweimal um den Ellenbogen gewickelt.'], 'pech': '„Ich? Nein! Aber der Rhythmus stimmt!“', 'antwort': 'Nicht an die Kopfhörer! Die waren teurer als mein Bett.'},
+    {'id': 'olli', 'text': 'Knarz', 'klang': 'regung_stuhl', 'zeilen': ['Jemand atmet, sehr weit über deinem Kopf.', 'Zwei riesige Hände. Sie halten so still, als könnten sie etwas kaputt machen.', 'Eine Weste mit vielen Taschen.'], 'pech': '', 'antwort': 'Tut mir leid. Ich habe versucht, klein zu sein.'},
+    {'id': 'enes', 'text': 'Klirr', 'klang': 'regung_glas', 'zeilen': ['Ein Löffel klingelt leise in einem Glas.', 'In der einen Hand ein Teeglas. Es ist noch voll.', 'Eine Schürze.'], 'pech': '', 'antwort': 'Kein Tropfen daneben! Trink erst mal einen Schluck.'},
+  ],
+  'auch': ['tim'],
+};
+
 const geboteSzene = <String, Object?>{
   'handgriff': 'gebote',
   'id': 'wer_bietet',
@@ -385,5 +412,45 @@ const sesselSzene = <String, Object?>{
     {'text': 'Sie nimmt die Brille ab und setzt sie wieder auf.', 'knopf': 'Husten'},
     {'text': 'Im Heizkörper tickt es.', 'knopf': 'Die Frage erklären'},
     {'text': 'Sie atmet ein.', 'knopf': 'Ihren Satz beenden'},
+  ],
+};
+
+/// Achtundzwanzig Lampen am Kai, ein Wort für ein Schiff, und eine Antwort.
+const blinkenSzene = <String, Object?>{
+  'handgriff': 'blinken',
+  'titel': 'Vier Buchstaben aus Licht',
+  'auftrag': 'Alle Lampen gleichzeitig. Kurz oder lang.',
+  'schritte': [
+    {'sende': 'POST', 'text': 'Alle halten den Atem an.'},
+    {'lies': 'K', 'text': '„Kommen“, sagt Herr Kessler.'},
+  ],
+};
+
+/// Ein dünnes Tau, ein dickes, und ein Aal.
+const knotenSzene = <String, Object?>{
+  'handgriff': 'knoten',
+  'titel': 'Der zwölfte Knoten',
+  'auftrag': 'Das dünne Ende macht die ganze Arbeit.',
+  'spruch': ['Der Aal kommt unten aus dem Teich,', 'schwimmt hinten um die Pfähle gleich', 'und schlüpft noch unter sich, ganz weich.'],
+  'fehler': [
+    {'id': 'teich', 'text': 'Von oben in den Teich, das ist kein Aal, das ist ein Stein.'},
+    {'id': 'baeume', 'text': 'Hinten um beide Pfähle, sonst fährt das Boot allein.'},
+    {'id': 'selbst', 'text': 'Unter sich, aber über die Pfähle. Nur unter sich.'},
+  ],
+};
+
+/// Er liest ein Wort. Dabei stört man nicht.
+const relingSzene = <String, Object?>{
+  'handgriff': 'stille',
+  'bild': 'reling',
+  'titel': 'Er liest',
+  'auftrag': 'Es ist nur ein Wort. Lass ihm Zeit.',
+  'schreck': 'Er sieht auf und hält die Karte fest.',
+  'momente': [
+    {'text': 'Er liest.', 'knopf': 'Rufen'},
+    {'text': 'Er liest noch einmal von vorn.', 'knopf': 'Winken'},
+    {'text': 'Schnee fällt auf die Karte. Er wischt ihn weg.', 'knopf': 'Fragen, ob er fertig ist'},
+    {'text': 'Er wischt sich über das Gesicht.', 'knopf': 'Etwas Nettes sagen'},
+    {'text': 'Er sieht herunter.', 'knopf': 'Zuerst reden'},
   ],
 };

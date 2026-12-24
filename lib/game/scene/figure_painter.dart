@@ -149,6 +149,7 @@ class FigurePainter {
     SitzTeil teil = SitzTeil.ganz,
     double? kopf,
     Last? traegt,
+    bool schlaeft = false,
   }) {
     final (wm, _) = buildScale(look.build);
     final sd = Iso.facingToScreen(facing);
@@ -183,6 +184,7 @@ class FigurePainter {
       teil: teil,
       kopf: kopf == null ? null : (x: Iso.facingToScreen(kopf).dx, y: Iso.facingToScreen(kopf).dy),
       traegt: traegt,
+      schlaeft: schlaeft,
     );
     c.restore();
   }

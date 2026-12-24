@@ -368,6 +368,31 @@
    ]
   },
   {
+   "id": "stuhl9",
+   "ort": "geburtstagsplatz",
+   "titel": "Dein Stuhl, zum dritten Mal",
+   "text": [
+    "Die Girlande hängt wieder gerade. Tugba steht daneben und hält die Augenbinde hoch. „Punkt acht“, sagt sie. „Blinde Kuh. Das ist seit gestern offen. Ich kann so nicht schlafen.“"
+   ],
+   "wenn": [
+    "ereignis:anruf",
+    "ereignis:frage"
+   ],
+   "handgriffe": [
+    {
+     "id": "spielen9",
+     "text": "Dir ein letztes Mal die Augen verbinden lassen",
+     "zeilen": [
+      "Tugba macht einen Haken. Er ist so groß, dass er über den Rand der Tafel geht. „Punkt acht“, sagt sie. „Erledigt.“ Dann putzt sie sich sehr lange die Nase."
+     ],
+     "gibt": [
+      "m_kuh9"
+     ],
+     "raetsel": "r_kuh9"
+    }
+   ]
+  },
+  {
    "id": "kamin9",
    "ort": [
     2.5,
@@ -1143,6 +1168,80 @@
  ],
  "raetsel": [
   {
+   "id": "r_kuh9",
+   "art": "handgriff",
+   "titel": "Blinde Kuh, diesmal richtig",
+   "text": [],
+   "hilfen": [
+    "Wer zweimal entwischt ist, bleibt beim dritten Mal stehen.",
+    "Die Schlüssel kennst du seit gestern Nacht. Es gibt nur einen Bund, der so klingt."
+   ],
+   "geloest": [
+    "Vier von vier. Es wird geklatscht, vorsichtig, wegen der Beule. Herr Schneider lacht. Es klingt, als hätte er es lange nicht benutzt."
+   ],
+   "szene": {
+    "titel": "Blinde Kuh, diesmal richtig",
+    "auftrag": "Fang alle vier. Diesmal spielt auch jemand mit, der nie mitspielt.",
+    "handgriff": "blindekuh",
+    "auch": [
+     "emine",
+     "olli",
+     "serkan"
+    ],
+    "gaeste": [
+     {
+      "id": "schneider",
+      "text": "Klimper",
+      "klang": "szene_schluessel",
+      "zeilen": [
+       "Neun Schlüssel. Jemand hält sie mit der ganzen Hand fest. Es hilft nichts.",
+       "Eine trockene, warme Hand. Sie riecht nach Politur.",
+       "Ein grober Ärmel. In der Tasche daneben knistert Silberpapier."
+      ],
+      "pech": "„Frechheit. Raten Sie gefälligst noch einmal.“",
+      "antwort": "Na schön. Erwischt. Das ist mir seit vierzig Jahren nicht mehr passiert. Noch einmal!"
+     },
+     {
+      "id": "fatma",
+      "text": "Kritz, kritz",
+      "klang": "szene_bleistift",
+      "zeilen": [
+       "Ein Bleistift. Er hört nicht auf, nur weil du näher kommst.",
+       "Dünne Baumwolle über schmalen Fingern. Du brauchst nichts zu sehen, um zu wissen, dass sie weiß ist.",
+       "Weiche Wolle. Quer über der Schulter liegt nichts. Kein Gurt, keine Tasche."
+      ],
+      "pech": "„Nein. Aber bleib so stehen. Ich hab dich gleich.“",
+      "antwort": "Diesmal bin ich nicht weggelaufen. Hast du gemerkt?"
+     },
+     {
+      "id": "can",
+      "text": "Hihi",
+      "klang": "szene_einerlacht",
+      "zeilen": [
+       "Jemand kichert. Diesmal gibt er sich gar keine Mühe.",
+       "Zwei Hände. Beide sind offen, beide sind leer.",
+       "Ein weicher Pulli. In der Bauchtasche ist nichts als ein Brötchen."
+      ],
+      "pech": "„Falsch! Und ich verrate nichts! Ehrlich, ich verrate nie wieder was!“",
+      "antwort": "Erwischt. Und diesmal hatte ich nichts zu verstecken. Fühlt sich komisch an. Gut komisch."
+     },
+     {
+      "id": "ebert",
+      "text": "Tock, tock",
+      "klang": "regung_fuss",
+      "zeilen": [
+       "Jemand steht ganz gerade und atmet nach Vorschrift. Nur eine Schuhspitze wartet nicht gern.",
+       "Ein fester Händedruck. Er dauert genau eine Sekunde.",
+       "Eine Bügelfalte, an der man sich schneiden könnte."
+      ],
+      "pech": "„Unzutreffend. Das wird vermerkt.“",
+      "antwort": "Korrekt. Bitte schreiben Sie auf, dass ich mich gewehrt habe."
+     }
+    ]
+   },
+   "funde": {}
+  },
+  {
    "id": "r_haelften",
    "art": "reihe",
    "titel": "Zwei Hälften",
@@ -1300,6 +1399,20 @@
     "m_zurueck",
     "f_we_never_lie"
    ]
+  },
+  {
+   "id": "z_punktacht",
+   "text": "Ein Punkt auf Tugbas Plan ist noch offen.",
+   "hilfen": [
+    "Sie wartet im Ostsaal, hinten rechts, bei deinem Stuhl."
+   ],
+   "wenn": [
+    "ereignis:anruf",
+    "ereignis:frage"
+   ],
+   "fertig": [
+    "m_kuh9"
+   ]
   }
  ],
  "ereignisse": [
@@ -1444,7 +1557,8 @@
    ],
    "wenn": [
     "ereignis:anruf",
-    "ereignis:frage"
+    "ereignis:frage",
+    "m_kuh9"
    ],
    "titel": "Punkt neun: Torte"
   }

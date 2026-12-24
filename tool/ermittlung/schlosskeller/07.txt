@@ -102,11 +102,16 @@ Das Kastenbrot liegt noch darin. Jemand hat das blaue Tuch wieder darübergelegt
 = A sketchbook on the bottom step
 Es liegt offen da. Fatma schiebt es dir mit dem Fuß hin. „Du findest es sowieso“, sagt sie.
 = It is lying there open. Fatma pushes it towards you with her foot. “You’ll find it anyway,” she says.
-+griff blaettern gibt=f_brief
++griff blaettern raetsel=r_skizze7 gibt=f_brief
 # Darin blättern
 = Leaf through it
 Münzen, Hände, die Theke, der schlafende Olli, Herr Schneider beim Polieren. Auf diesem Bild lächelt er. Zwischen zwei Seiten steckt ein gefaltetes Blatt.
 = Coins, hands, the counter, Olli asleep, Mr. Schneider polishing. In that picture he is smiling. There is a folded sheet of paper between two pages.
++griff setzen7 raetsel=r_neben7 gibt=m_neben7
+# Dich neben sie auf den Boden setzen
+= Sit down on the floor next to her
+Ihr sitzt nebeneinander und seht in eine Vitrine mit einem Brot. Es ist sehr still. Es ist gar nicht schlimm.
+= You sit side by side and look into a display case with a loaf of bread in it. It is very quiet. It isn’t bad at all.
 +griff letzte
 # Die letzte Seite ansehen
 = Look at the last page
@@ -118,7 +123,7 @@ Eine Hand, die einen Kerzenständer hält. Sie ist nicht fertig. Der Bleistift i
 = The bag
 Fatma hat sie zwischen euch gestellt. Sie hält sie nicht mehr fest. Sie sieht an die Wand, während du sie öffnest.
 = Fatma has put it down between you. She is no longer holding on to it. She looks at the wall while you open it.
-+griff oeffnen7 gibt=f_schatulle_rot
++griff oeffnen7 raetsel=r_schatulle7 gibt=f_schatulle_rot
 # Die Schatulle herausheben
 = Lift out the box
 Sie ist in einen Schal gewickelt, zweimal herum. Schwer und kalt und wunderschön. Du kippst sie ins Licht. Da ist er, winzig klein: ein Daumen auf der Waage.
@@ -150,6 +155,11 @@ Von Emines Stuhl bis zur Anrichte sind es zehn Schritte. Du gehst sie einmal ab.
 = Reconstruct the ten steps
 Jetzt kennst du jeden davon. Du wünschst dir, der achte wäre anders gewesen.
 = Now you know every one of them. You wish the eighth had been different.
++griff zwei_minuten raetsel=r_zwei7 wenn=m_zehn gibt=m_zwei7
+# Die zwei Minuten nachstellen, mit allen
+= Reconstruct the two minutes, with everyone
+Du lässt es noch einmal ablaufen, von vorn bis hinten. Vier Leute, zwei Minuten. Keiner von ihnen wollte, dass jemand fällt.
+= You run through it once more from beginning to end. Four people, two minutes. Not one of them wanted anybody to fall.
 
 @stelle handy7 ort=wendeltreppe_fuss wenn=f_fatma_wahr gibt=blatt_schlosskeller_halb
 # Fatmas Handy
@@ -163,6 +173,263 @@ Du ziehst das Bild größer. Punkt. Weißer Rand. Und dann, eine Haaresbreite br
 = You enlarge the picture. Full stop. White margin. And then, a hair’s breadth wide, grey again.
 
 // ------------------------------------------------------------- Rätsel
+@raetsel r_neben7 art=handgriff
+# Auf dem kalten Boden
+= On the cold floor
+Setz dich zu ihr. Sie fängt an, wenn sie so weit ist.
+= Sit down with her. She will start when she is ready.
+$ handgriff: "befragen"
+$ person: "fatma"
++schweigen miene=traurig sekunden=9
+Du kannst dich hinsetzen, wenn du willst. Der Boden ist kalt.
+= You can sit down if you like. The floor is cold.
+- Ich habe gar nichts zu sagen.
+= I haven’t got anything to say.
+- Willst du nicht wieder zu den anderen?
+= Don’t you want to go back to the others?
+- Der Vogel an der Tür hat übrigens fünf Zehen. Das ist falsch.
+= By the way, the bird on the door has five toes. That’s wrong.
+! „Alle sagen sofort etwas“, sagt sie und dreht das Gesicht zur Scheibe. Dann bleibt sie doch sitzen, und ihr fangt noch einmal an.
+= “Everyone always says something straight away,” she says and turns her face to the glass. But she stays where she is, and you start again.
+> Danke. Sonst kann das nur Emine. Nichts sagen, meine ich.
+= Thank you. Usually only Emine can do that. Say nothing, I mean.
++ton miene=misstrauisch
+Und jetzt? Kommt jetzt der Satz, dass alle enttäuscht sind?
+= And now? Is this where you tell me that everyone’s disappointed?
+++antwort gut=2 miene=freundlich
+# „Zeig mir, was du gerade zeichnest.“
+= “Show me what you’re drawing.”
+Sie sieht auf das Blatt, als hätte sie vergessen, dass es da ist. Dann schiebt sie es dir ein Stück hin.
+= She looks at the page as if she had forgotten it was there. Then she pushes it a little way towards you.
+++antwort gut=1 miene=ruhig
+# „Nein. Jetzt kommt Tee. Damir ist unterwegs.“
+= “No. This is where tea comes in. Damir’s on his way.”
+„Damir ist immer unterwegs“, sagt sie. Es klingt fast wie ein Lob.
+= “Damir is always on his way,” she says. It sounds almost like praise.
+++antwort gut=0 miene=traurig
+# „Du hättest doch nur fragen müssen.“
+= “All you had to do was ask.”
+„Ja“, sagt sie. Es ist das kürzeste Ja, das du je gehört hast.
+= “Yes,” she says. It is the shortest yes you have ever heard.
++ende
+Frag mich ruhig alles. Aber der Reihe nach. Erst die Zeichnung, dann den Rest.
+= You can ask me anything. But in order. The drawing first, then the rest.
+
+@raetsel r_skizze7 art=handgriff
+# Lose Blätter
+= Loose pages
+Dreh jedes Blatt um. Auf der Rückseite schreibt sie mit sich selbst.
+= Turn every page over. On the back she writes to herself.
+$ handgriff: "wenden"
+$ grund: "stein"
++karte farbe=f2ecdf tinte=4a4a52 hand=-1
+# Olli
+= Olli
+Olli, schlafend.
+= Olli, asleep.
+Hält auch im Schlaf
+= Holds on to something
+noch etwas fest.
+= even while sleeping.
+! Alle haben ihn
+= They all
+! angesehen.
+= stared at him.
+! Ich auch.
+= So did I.
+! Dabei wusste ich es.
+= And I knew.
++karte farbe=f2ecdf tinte=4a4a52 hand=-1
+# Herr Schneider
+= Mr. Schneider
+Herr Schneider
+= Mr. Schneider
+beim Polieren.
+= polishing.
+Neun Uhr abends.
+= Nine in the evening.
+! Er lächelt,
+= He smiles
+! wenn er denkt,
+= when he thinks
+! es sieht keiner.
+= nobody is looking.
++karte farbe=f2ecdf tinte=4a4a52 hand=-1
+# Die Waage
+= The scales
+Links die Münze.
+= On the left, the coin.
+Rechts?
+= On the right?
+Rechts?
+= On the right?
+! Ein DAUMEN!
+= A THUMB!
+! Vierhundert Jahre,
+= Four hundred years,
+! und keiner lacht.
+= and nobody laughs.
++karte farbe=e6e9ef tinte=2f3f6a hand=-1
+# Ein gefaltetes Blatt
+= A folded sheet
+Donnerstag.
+= Thursday.
+Guten Abend,
+= Good evening,
+Herr Schneider,
+= Mr. Schneider,
+dürfte ich vielleicht
+= might I perhaps
+> Dreimal steht derselbe Anfang da und ist durchgestrichen. Dieser hier nicht.
+= The same beginning is there three times, crossed out. Not this one.
+! Nur einmal
+= Just hold it
+! in die Hand nehmen.
+= in my hands once.
+! Fünf Minuten.
+= Five minutes.
+! Freitag frage ich.
+= I’ll ask on Friday.
+? Nimm ein Blatt in die Hand und dreh es um.
+= Pick up a page and turn it over.
+
+@raetsel r_schatulle7 art=handgriff
+# Zweimal eingewickelt
+= Wrapped up twice
+Wickle die Schatulle aus und sieh dir den Deckel an.
+= Unwrap the box and take a look at the lid.
+$ handgriff: "nahaufnahme"
+$ grund: "stein"
++ding schatulle was=muenzschatulle x=50 y=53 gross=1.8 dreh=-4
+Schwer, kalt, unversehrt. Fünfundzwanzig Jahre lang hat sie niemand in der Hand gehabt, außer mit einem Poliertuch.
+= Heavy, cold and undamaged. For twenty-five years nobody has held it in their hands, except with a polishing cloth.
++fund tropfen was=wachs auf=schatulle x=-0.6 y=-2 gross=0.5 farbe=9E2B2F sicht=lupe
+# Kerzenwachs
+= Candle wax
+Drei winzige Perlen, gleich neben dem Schlüssel der Schlosser. Sie sind von oben gefallen. Die Tasche stand offen.
+= Three tiny beads, right next to the locksmiths’ key. They fell from above. The bag was open.
++fund daumen was=messingdaumen auf=schatulle x=6.35 y=-2.95 gross=0.45 sicht=lupe
+# Der Daumen
+= The thumb
+Er liegt in der rechten Schale und drückt. Sogar einen Nagel hat er. Du lachst. Fatma sieht zum ersten Mal auf.
+= It is lying in the right-hand pan, pressing down. It even has a nail. You laugh. For the first time Fatma looks up.
++ding schal1 was=schal x=50 y=53 gross=1.6 dreh=8 lose=ja ueber=tropfen
+Ein Wollschal, beerenrot wie der Mantel. Sie wollte, dass es die Schatulle warm hat.
+= A woollen scarf, berry red like the coat. She wanted the box to be warm.
++ding schal2 was=schal x=50 y=53 gross=1.5 dreh=-34 lose=ja ueber=daumen
+Noch einmal herum. Der Schal riecht nach Mandelgebäck.
+= Once more around. The scarf smells of almond pastry.
++ding stift was=bleistift x=24 y=22 dreh=50
+Ein Bleistift, sehr kurz und sehr spitz.
+= A pencil, very short and very sharp.
++ding gummi was=radiergummi x=80 y=82 dreh=-20
+? Zieh den Schal mit dem Finger weg. Er ist zweimal herumgewickelt.
+= Pull the scarf away with your finger. It is wrapped round twice.
+? Nimm dann die Lupe. Sieh neben dem Schlüssel nach und in der rechten Waagschale.
+= Then take the magnifying glass. Look next to the key and in the right-hand pan of the scales.
+
+@raetsel r_zwei7 art=handgriff
+# Vier Leute im Dunkeln
+= Four people in the dark
+Stell nach, wer wann wo war.
+= Reconstruct who was where, and when.
+$ handgriff: "tathergang"
+$ figuren: ["schneider", "fatma", "can", "ahmet"]
+$ tuer: "vor_bogentuer"
++platz bogen ort=west_bogen
+# Bogen
+= Arch
++platz klappe x=11.5 y=10.5
+# Klappe
+= Flap
++platz kerzen x=14.5 y=8.5
+# Kerzen
+= Candles
++platz vorrat x=13.6 y=3.6
+# Vorrat
+= Storeroom
++platz tee x=17.5 y=8.5
+# Teekocher
+= Tea urn
++platz buffet x=13.5 y=14.5
+# Buffet
+= Buffet
++aussagen
+- Schneider: „Beim Knall war ich im Kaminsaal, am Bogen. Dann hat hinter der Vorratstür etwas geraschelt.“
+= Schneider: “When it banged I was in the fireplace hall, by the arch. Then something rustled behind the storeroom door.”
+- Can: „Ich hab im Vorrat gewartet. Er hat mich gepackt. Ich bin losgerannt und an der Klappe voll in jemanden rein.“
+= Can: “I was waiting in the storeroom. He grabbed me. I ran for it and crashed right into somebody by the flap.”
+- Damir: „Ahmet saß neben mir am Teekocher. Vom Knall bis zum Licht. Mein Arm ist Zeuge.“
+= Damir: “Ahmet was next to me by the tea urn. From the bang until the light came back. My arm is a witness.”
+- Fatma: „An der Klappe wurde es dunkel. Ich bin erst auf die Kerzen zugegangen, als Can vorbei war.“
+= Fatma: “I was at the flap when it went dark. I didn’t walk towards the candles until Can had gone past.”
+- Joanna: „Beim Scheppern war das leuchtende Gesicht schon hinter der Bogentür.“
+= Joanna: “When it clattered, the glowing face was already through the arched door.”
+- Emine: „Erst hat es geklimpert. Dann saß Fatma wieder neben mir am Buffet.“
+= Emine: “First there was a jingle. Then Fatma was back beside me at the buffet.”
++moment 23:58 schneider=bogen fatma=klappe can=vorrat ahmet=tee
+Ein Knall. Überall geht das Licht aus.
+= A bang. The lights go out everywhere.
+! schneider: Er kam erst danach, mit der Hand an der Wand.
+= He only came afterwards, with one hand on the wall.
+! fatma: Emine hatte „Jetzt“ gesagt. Weiter als bis zur Klappe kam sie nicht.
+= Emine had said “Now”. She got no further than the flap.
+! can: Er wartete schon seit vier Minuten auf dich.
+= He had been waiting for you for four minutes.
+! ahmet: Damirs Arm weiß es besser.
+= Damir’s arm knows better.
++moment 23:58:15 schneider=vorrat fatma=klappe can=vorrat ahmet=tee
+„Hab ich dich!“
+= “Got you!”
+! schneider: Er hatte die Kapuze in der Hand. So lang ist kein Arm.
+= He had hold of the hood. Nobody’s arm is that long.
+! can: Man packt nur, wer da ist.
+= You can only grab somebody who is there.
+! fatma: Sie stand noch immer still und hielt ihre Tasche fest.
+= She was still standing there, holding on to her bag.
+! ahmet: Er hielt Damirs Arm fest, die ganze Zeit.
+= He was holding Damir’s arm the whole time.
++moment 23:58:25 schneider=vorrat|kerzen fatma=klappe can=klappe ahmet=tee
+Jemand rennt. Jemand sagt „Entschuldigung“.
+= Somebody runs. Somebody says “Sorry”.
+! can: Er stieß mit jemandem zusammen, der etwas Schweres trug.
+= He bumped into somebody carrying something heavy.
+! fatma: Sie ging erst los, als Can vorbei war.
+= She didn’t set off until Can had gone past.
+! schneider: Er suchte noch, wo das Gesicht geblieben war.
+= He was still looking for where the face had gone.
+! ahmet: Er ist nirgends hingerannt.
+= He didn’t run anywhere.
++moment 23:58:35 schneider=kerzen fatma=kerzen can=bogen|- ahmet=tee
+„Stehen bleiben!“
+= “Stop right there!”
+! schneider: Er packte den Gurt, mitten im Kerzenlicht.
+= He grabbed the strap, right there in the candlelight.
+! fatma: Sie hatte nur die Kerzen gesehen und ging darauf zu.
+= All she had seen was the candles, and she walked towards them.
+! can: Can war schon durch den Durchgang.
+= Can was already through the passage.
+! ahmet: Fünf Finger auf Damirs Arm. Bis zum Licht.
+= Five fingers on Damir’s arm. Until the light came on.
++moment 23:58:45 schneider=kerzen fatma=buffet can=- ahmet=tee liegt=schneider
+Es scheppert. Dann klimpert es.
+= A clatter. Then a jingle.
+! schneider: Er liegt vor der Anrichte, auf dem kalten Boden.
+= He is lying in front of the sideboard, on the cold floor.
+! fatma: Emine hielt danach ihre Hand.
+= Emine was holding her hand afterwards.
+! can: Er war schon hinter der Bogentür. Ihr habt es ausprobiert.
+= He was already through the arched door. You tested it.
+! ahmet: Da war er immer noch die Theke.
+= He was still mistaking Damir for the counter.
+? Beim Knall waren alle vier an verschiedenen Orten.
+= When it banged, all four were in different places.
+? Can läuft vom Vorrat zur Klappe und weiter zum Bogen. Fatma geht erst danach los.
+= Can runs from the storeroom to the flap and on to the arch. Fatma only sets off after that.
++ende
+Fünfundvierzig Sekunden hat es gedauert. Den Rest der zwei Minuten hat niemand etwas getan. Das war das Schlimmste daran.
+= It took forty-five seconds. For the rest of the two minutes nobody did anything. That was the worst part of it.
+
 @raetsel r_zehn art=reihe gibt=m_zehn
 # Was zwischen Stuhl und Anrichte geschah
 = What happened between the chair and the sideboard
@@ -534,13 +801,15 @@ Tim wusste nichts vom Verstärker, Fatma wusste nichts von Tim, Herr Schneider w
 = Let Fatma tell her story.
 ? Verhöre sie im Turmgang. Nimm dir Zeit.
 = Question her in the tower passage. Take your time.
-@ziel z_ende7 wenn=f_fatma_wahr fertig=f_grauer_rand,f_keine_absicht,m_zehn
+@ziel z_ende7 wenn=f_fatma_wahr fertig=f_grauer_rand,f_keine_absicht,m_zehn,m_zwei7
 # Versteh, wie es dazu kam.
 = Understand how it came to this.
 ? Lies das Bild auf Fatmas Handy. Lies es bis ganz unten.
 = Read the picture on Fatma’s phone. Read it right to the bottom.
 ? Geh an der Theken-Klappe die zehn Schritte nach.
 = At the counter flap, retrace the ten steps.
+? Stell danach am selben Ort die ganzen zwei Minuten nach, mit allen vier Leuten.
+= Then, in the same place, reconstruct the whole two minutes with all four people.
 ? Verbinde im Notizbuch Fatmas Geständnis mit der Dunkelheit, die ein Zufall war. Schreib danach deinen Bericht.
 = In your notebook, connect Fatma’s confession with the darkness that was an accident. Then write your report.
 
@@ -571,7 +840,7 @@ Sie sieht dich an, als hättest du in einer fremden Sprache gesprochen. Dann set
 = She looks at you as if you had spoken in a foreign language. Then she sits down again and cries, properly this time.
 
 // ------------------------------------------------------------- Bericht
-@bericht wenn=f_fatma_wahr,f_grauer_rand,f_keine_absicht,m_zehn,ereignis:sagen7 gibt=g_schlosskeller
+@bericht wenn=f_fatma_wahr,f_grauer_rand,f_keine_absicht,m_zehn,m_zwei7,ereignis:sagen7 gibt=g_schlosskeller
 # Bericht an die Detektei
 = Report to the agency
 Schreib auf, was in den zwei Minuten geschah. Kurz, wahr und so, dass man es auch in fünfzig Jahren noch versteht.

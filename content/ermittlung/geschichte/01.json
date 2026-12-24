@@ -501,7 +501,8 @@
      ],
      "wenn": [
       "m_wo_schluessel"
-     ]
+     ],
+     "raetsel": "r_topf1"
     }
    ]
   },
@@ -527,7 +528,8 @@
      "text": "An der Tasse riechen",
      "zeilen": [
       "Fenchel und ein Löffel Honig. Ausgespült, abgetrocknet, falsch aufgehängt. Hier war nachts jemand sehr ordentlich und sehr aufgeregt."
-     ]
+     ],
+     "raetsel": "r_tasse1"
     }
    ]
   },
@@ -562,7 +564,22 @@
      ],
      "gibt": [
       "f_kante"
-     ]
+     ],
+     "raetsel": "r_kante1"
+    },
+    {
+     "id": "ganz1",
+     "text": "Den Zettel ganz wieder aufhängen",
+     "zeilen": [
+      "Er hängt wieder, diesmal mit allen vier Zeilen. Die Tür geht auf, und Herr Petersen kommt herein. Er grüßt nicht. Aber er bleibt stehen, liest bis zum Schluss und nickt dem Papier zu."
+     ],
+     "gibt": [
+      "m_zettel_haengt"
+     ],
+     "wenn": [
+      "blatt_prolog_ganz"
+     ],
+     "raetsel": "r_zettel1"
     },
     {
      "id": "eigener",
@@ -650,7 +667,36 @@
      "text": "Das Paket auswickeln",
      "zeilen": [
       "Ein Wachstuch mit kleinen Noten. Darin die Säge von Herrn Kubin, frisch geölt und ohne einen Tropfen Wasser. Wer versteckt eine Säge und pflegt sie vorher?"
-     ]
+     ],
+     "raetsel": "r_saege1"
+    }
+   ]
+  },
+  {
+   "id": "stufe1",
+   "ort": [
+    23.5,
+    9.5
+   ],
+   "titel": "Die unterste Stufe",
+   "text": [
+    "Milo hat sich hingesetzt. Der Rucksack steht zwischen seinen Füßen, offen. Neben ihm ist genau ein Platz frei."
+   ],
+   "wenn": [
+    "blatt_prolog_ganz",
+    "!m_tor_offen"
+   ],
+   "handgriffe": [
+    {
+     "id": "setzen1",
+     "text": "Dich neben Milo setzen",
+     "zeilen": [
+      "„Ich kann ihr ja die Leiter halten“, sagt er nach einer Weile. „Nachher, wenn die Leute kommen. Halten kann ich.“ Er macht den Rucksack zu. Das Mäppchen mit der Schere gibt er dir. „Nur bis morgen“, sagt er."
+     ],
+     "gibt": [
+      "m_milo_stufe"
+     ],
+     "raetsel": "r_milo1"
     }
    ]
   },
@@ -1666,6 +1712,414 @@
    "loesung": "1891"
   },
   {
+   "id": "r_tasse1",
+   "art": "handgriff",
+   "titel": "Nummer sieben",
+   "text": [],
+   "hilfen": [
+    "Sieh zuerst auf das Brett, links unten. Da klebt etwas Goldenes.",
+    "Halte die Lampe schräg über die freie Stelle rechts unten.",
+    "Nimm die Lupe und sieh in die mittlere Tasse hinein."
+   ],
+   "geloest": [],
+   "szene": {
+    "titel": "Nummer sieben",
+    "auftrag": "Was hat hier nachts jemand getrunken? Sieh genau hin.",
+    "handgriff": "nahaufnahme",
+    "grund": "dielen",
+    "dinge": [
+     {
+      "was": "tasse_leer",
+      "x": 50,
+      "y": 48,
+      "gross": 2.1,
+      "dreh": 20,
+      "farbe": "C98A3A",
+      "id": "sieben",
+      "text": "Nummer sieben. Sauber gespült, sauber abgetrocknet. Nur der Henkel zeigt in die falsche Richtung."
+     },
+     {
+      "was": "tasse_leer",
+      "x": 82,
+      "y": 22,
+      "gross": 1.6,
+      "dreh": -30,
+      "farbe": "7D9BB0",
+      "id": "elf",
+      "text": "Nummer elf. Sie hatte einen Haken und steht jetzt auf dem Brett. Sie sieht gekränkt aus."
+     },
+     {
+      "was": "tasse_leer",
+      "x": 18,
+      "y": 24,
+      "gross": 1.6,
+      "dreh": 15,
+      "farbe": "D9CDB0",
+      "id": "zwoelf",
+      "text": "Nummer zwölf. Trocken, staubig, unschuldig."
+     },
+     {
+      "was": "loeffel",
+      "x": 24,
+      "y": 56,
+      "dreh": 70,
+      "id": "loeffel",
+      "text": "Ein Teelöffel, frisch poliert. Von jemandem, der sich entschuldigen wollte."
+     },
+     {
+      "was": "teedose",
+      "x": 88,
+      "y": 50,
+      "gross": 0.9,
+      "dreh": 5,
+      "id": "dose",
+      "text": "Kaffee. In der Dose, auf der Tee steht. Marlies nennt das Tarnung."
+     }
+    ],
+    "funde": [
+     {
+      "was": "samen",
+      "auf": "sieben",
+      "x": 0.6,
+      "y": 0.5,
+      "gross": 0.35,
+      "farbe": "8E9A4A",
+      "sicht": "lupe",
+      "id": "fenchel",
+      "name": "Ein Fenchelkorn",
+      "text": "Es klebt innen am Boden. Marlies trinkt seit sechzig Jahren Kaffee. Schwarz."
+     },
+     {
+      "was": "wachs",
+      "x": 33,
+      "y": 74,
+      "gross": 0.8,
+      "farbe": "D99A2B",
+      "id": "honig",
+      "name": "Ein Tropfen Honig",
+      "text": "Er klebt noch. Wer nachts Honig in den Tee rührt, dem ist kalt, oder er ist traurig."
+     },
+     {
+      "was": "tassenrand",
+      "x": 72,
+      "y": 68,
+      "gross": 1.3,
+      "sicht": "lampe",
+      "id": "ring",
+      "name": "Ein Ring auf dem Holz",
+      "text": "Hier stand die Tasse, und zwar lange. Jemand hat sie mit beiden Händen gehalten und nicht getrunken."
+     }
+    ]
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_kante1",
+   "art": "handgriff",
+   "titel": "Eine Kante, die nicht stimmt",
+   "text": [],
+   "hilfen": [
+    "Die Lupe gehört an die untere Kante, genau in die Mitte.",
+    "Unter dem Zettel liegt etwas Winziges auf dem Messing, rechts unten."
+   ],
+   "geloest": [],
+   "szene": {
+    "titel": "Eine Kante, die nicht stimmt",
+    "auftrag": "Der Zettel hört zu früh auf. Such den Grund mit der Lupe.",
+    "handgriff": "nahaufnahme",
+    "grund": "metall",
+    "grundfarbe": "A98544",
+    "dinge": [
+     {
+      "was": "aushang",
+      "x": 50,
+      "y": 46,
+      "gross": 1.9,
+      "dreh": 1,
+      "id": "zettel",
+      "text": "Links, rechts und oben ist das Papier so alt wie Herrn Kubins Vorrat. Also bestimmt zwanzig Jahre. Unten nicht."
+     }
+    ],
+    "funde": [
+     {
+      "was": "scherenstufe",
+      "auf": "zettel",
+      "x": 0.2,
+      "y": 8.95,
+      "gross": 1,
+      "sicht": "lupe",
+      "id": "stufen",
+      "name": "Vier Stufen",
+      "text": "Unten ist es weiß und jung. Eine Stufe, noch eine, noch eine, noch eine. So schneidet eine kleine Schere, viermal hintereinander."
+     },
+     {
+      "was": "faden",
+      "x": 78,
+      "y": 87,
+      "gross": 0.6,
+      "farbe": "FFFFFF",
+      "sicht": "lupe",
+      "id": "schnipsel",
+      "name": "Ein Haar aus Papier",
+      "text": "Es liegt auf dem Rahmen der Briefkästen. Hier wurde geschnitten, im Stehen, am hängenden Zettel."
+     }
+    ]
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_saege1",
+   "art": "handgriff",
+   "titel": "Etwas Langes in Noten",
+   "text": [],
+   "hilfen": [
+    "Das Tuch liegt nur lose darum. Zieh es mit dem Finger zur Seite.",
+    "Unter der zweiten Lage liegt noch etwas Kleines."
+   ],
+   "geloest": [],
+   "szene": {
+    "titel": "Etwas Langes in Noten",
+    "auftrag": "Wickle das Paket aus. Vorsicht, es hat Zähne.",
+    "handgriff": "nahaufnahme",
+    "grund": "pflaster",
+    "funde": [
+     {
+      "was": "saege",
+      "x": 50,
+      "y": 45,
+      "gross": 1.9,
+      "dreh": -6,
+      "id": "saege",
+      "name": "Eine Säge",
+      "text": "Herrn Kubins Fuchsschwanz. Er glänzt wie am ersten Tag. Wahrscheinlich glänzt er zum ersten Mal."
+     },
+     {
+      "was": "flaeschchen",
+      "x": 77,
+      "y": 73,
+      "gross": 1.1,
+      "dreh": 20,
+      "farbe": "B98A2E",
+      "id": "oel",
+      "name": "Ein Fläschchen Öl",
+      "text": "Auf dem Schild steht: für Klaviere. Es ist fast leer."
+     }
+    ],
+    "dinge": [
+     {
+      "was": "notentuch",
+      "x": 44,
+      "y": 44,
+      "gross": 1.7,
+      "dreh": -10,
+      "lose": true,
+      "ueber": "saege",
+      "id": "tuch1",
+      "text": "Wachstuch. Das Wasser perlt einfach ab. Hier hat jemand vorher nachgedacht."
+     },
+     {
+      "was": "notentuch",
+      "x": 66,
+      "y": 60,
+      "gross": 1.4,
+      "dreh": 24,
+      "lose": true,
+      "ueber": "oel",
+      "id": "tuch2",
+      "text": "Noch eine Lage. Lauter Achtelnoten, keine einzige Pause."
+     },
+     {
+      "was": "draht",
+      "x": 22,
+      "y": 80,
+      "dreh": 30,
+      "id": "draht",
+      "text": "Der Draht war dreimal um den Rand der Tonne gewickelt. Mit einer Schleife am Ende."
+     },
+     {
+      "was": "blatt",
+      "x": 84,
+      "y": 18,
+      "dreh": 60,
+      "farbe": "B5762A",
+      "id": "laub1",
+      "text": "Ein Blatt von der Kastanie. Es wollte wohl auch mit hinein."
+     }
+    ]
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_topf1",
+   "art": "handgriff",
+   "titel": "Beim Kommissar",
+   "text": [],
+   "hilfen": [
+    "Nimm den Pinsel und fang in der Mitte an."
+   ],
+   "geloest": [],
+   "szene": {
+    "titel": "Beim Kommissar",
+    "auftrag": "Hier ist die Erde frisch geglättet. Streich sie vorsichtig weg.",
+    "handgriff": "nahaufnahme",
+    "grund": "erde",
+    "rahmen": "grube",
+    "belag": "erde",
+    "funde": [
+     {
+      "was": "umschlag",
+      "x": 48,
+      "y": 50,
+      "gross": 1.5,
+      "dreh": -12,
+      "sicht": "pinsel",
+      "id": "umschlag",
+      "name": "Ein Briefumschlag",
+      "text": "Er ist trocken geblieben. Darin steckt etwas Schweres. Auf der Rückseite steht in dünner Schrift: Bitte nicht gießen."
+     },
+     {
+      "was": "muenze",
+      "x": 78,
+      "y": 74,
+      "gross": 0.8,
+      "sicht": "pinsel",
+      "noetig": false,
+      "id": "bonbon",
+      "name": "Eine Münze",
+      "text": "Jemand hat sich hier einmal etwas gewünscht. Du legst sie wieder zurück. Man mischt sich da nicht ein."
+     }
+    ],
+    "dinge": [
+     {
+      "was": "pflanzschild",
+      "x": 17,
+      "y": 28,
+      "dreh": -10,
+      "id": "schild",
+      "text": "Auf dem Schildchen steht sein Name. Darunter, sehr klein: Bitte nicht siezen."
+     },
+     {
+      "was": "wurzel",
+      "x": 80,
+      "y": 25,
+      "dreh": 40,
+      "id": "wurzel",
+      "text": "Eine Wurzel, so dick wie dein Finger. Der Kommissar hat schon länger hier Wurzeln geschlagen."
+     }
+    ]
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_zettel1",
+   "art": "handgriff",
+   "titel": "Der ganze Zettel",
+   "text": [],
+   "hilfen": [
+    "Fang mit den Stücken an, die einen geraden Rand haben.",
+    "Tippe ein Stück an, um es zu drehen."
+   ],
+   "geloest": [],
+   "szene": {
+    "titel": "Der ganze Zettel",
+    "auftrag": "Beim Ablösen ist er zerrissen. Leg ihn wieder zusammen.",
+    "handgriff": "brief",
+    "format": "quadrat",
+    "teile": 7,
+    "rand": "gerissen",
+    "tinte": "26324a",
+    "papier": "f1e6c8",
+    "text": "An alle im Haus!\nAm Montag um zwölf kommt\ndie Säge an die Kastanie.\nEs sind nur drei tote Äste.\nDanach steht sie noch hundert Jahre.\nBitte das Hoftor offen lassen.\nKubin.",
+    "stellen": [
+     {
+      "id": "fehlte",
+      "name": "Der Satz, der fehlte",
+      "text": "Sechs Wörter. So wenig braucht es, damit jemand eine Nacht lang friert. Oder eben nicht.",
+      "worte": "Es sind nur drei tote Äste."
+     }
+    ],
+    "frage": "Welcher Satz hätte Frau Sommerfeld die Nacht gerettet?"
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_milo1",
+   "art": "handgriff",
+   "titel": "Auf der untersten Stufe",
+   "text": [],
+   "hilfen": [],
+   "geloest": [],
+   "szene": {
+    "titel": "Auf der untersten Stufe",
+    "auftrag": "Milo starrt auf seine Schuhe. Rede mit ihm.",
+    "handgriff": "befragen",
+    "person": "milo",
+    "schritte": [
+     {
+      "art": "ton",
+      "miene": "misstrauisch",
+      "text": "Jetzt kommt der Teil, wo Sie sagen, dass Sie enttäuscht sind. Den kenne ich schon.",
+      "antworten": [
+       {
+        "gut": 2,
+        "miene": "ruhig",
+        "text": "„Nein. Jetzt kommt der Teil, wo ich mich hinsetze.“",
+        "antwort": "Er rückt ein Stück. Es wäre gar nicht nötig gewesen."
+       },
+       {
+        "gut": 1,
+        "miene": "misstrauisch",
+        "text": "„Hast du heute schon gefrühstückt?“",
+        "antwort": "„Ja“, sagt er. Sein Bauch sagt etwas anderes. Du gibst ihm das Bonbon aus deiner Schublade."
+       },
+       {
+        "gut": 0,
+        "miene": "traurig",
+        "text": "„Was hast du dir dabei gedacht?“",
+        "antwort": "„Nichts“, sagt er. „Das ist ja das Problem.“"
+       }
+      ]
+     },
+     {
+      "art": "gesicht",
+      "saetze": [
+       {
+        "miene": "ruhig",
+        "text": "Die Aufgaben sind immer so. Man macht etwas Kleines, und dann schaut man zu."
+       },
+       {
+        "miene": "freundlich",
+        "text": "Einmal sollte man einen Tag lang nur Fragen stellen. Das war lustig."
+       },
+       {
+        "miene": "ruhig",
+        "verrat": "traurig",
+        "text": "Es ist mir egal, ob Frau Sommerfeld noch mit mir redet."
+       },
+       {
+        "miene": "freundlich",
+        "text": "Und die Eule auf dem Umschlag habe ich selber aufgeklebt."
+       }
+      ],
+      "antwort": "„Ist mir nicht egal“, sagt er. „Sie lässt immer das Fenster auf, wenn sie spielt. Damit ich es oben höre. Das hat sie nie gesagt. Aber im Winter macht das doch sonst keiner.“"
+     },
+     {
+      "art": "schweigen",
+      "miene": "traurig",
+      "sekunden": 5,
+      "zeilen": [
+       "Er zupft an der Eule auf seinem Heft.",
+       "Im zweiten Stock schlägt jemand einen einzigen Ton an."
+      ],
+      "antwort": "Er steht auf, setzt sich wieder hin und sagt nichts mehr.",
+      "satz": "Wie sagt man Entschuldigung, wenn man gar nicht mehr weiß, wo man anfangen soll?"
+     }
+    ],
+    "satz": "Muss man das mit Worten machen? Oder geht auch etwas Schweres tragen?"
+   },
+   "funde": {}
+  },
+  {
    "id": "r_zeugen",
    "art": "gitter",
    "titel": "Wer las den Zettel wann?",
@@ -1782,6 +2236,20 @@
    ],
    "fertig": [
     "m_tor_offen"
+   ]
+  },
+  {
+   "id": "z_aufhaengen1",
+   "text": "Häng den ganzen Zettel wieder auf, damit ihn alle lesen.",
+   "hilfen": [
+    "Im Treppenhaus hängt noch immer die halbe Nachricht an den Briefkästen."
+   ],
+   "wenn": [
+    "blatt_prolog_ganz",
+    "!m_tor_offen"
+   ],
+   "fertig": [
+    "m_zettel_haengt"
    ]
   },
   {

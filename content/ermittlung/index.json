@@ -94,7 +94,8 @@
   "geschichte_20",
   "geschichte_21",
   "geschichte_22",
-  "geschichte_23"
+  "geschichte_23",
+  "geschichte_24"
  ],
  "uebersicht": {
   "geschichte_01": {
@@ -106,7 +107,7 @@
     "de": "Dein erster Tag in der Detektei beginnt mit einem Baum.",
     "en": "Your first day at the agency begins with a tree."
    },
-   "minuten": 55
+   "minuten": 80
   },
   "schlosskeller_01": {
    "titel": {
@@ -117,7 +118,7 @@
     "de": "Ein Fest im Keller, und niemand sagt dir, warum du eingeladen bist.",
     "en": "A party in the cellar, and nobody will tell you why you were invited."
    },
-   "minuten": 40
+   "minuten": 50
   },
   "schlosskeller_02": {
    "titel": {
@@ -128,7 +129,7 @@
     "de": "Neunzehn Gäste, ein Schlag, und alle haben nichts gesehen.",
     "en": "Nineteen guests, one blow, and nobody saw a thing."
    },
-   "minuten": 45
+   "minuten": 50
   },
   "schlosskeller_03": {
    "titel": {
@@ -139,7 +140,7 @@
     "de": "Zwei Geheimnisse, vier Freunde und ein Gespenst in Turnschuhen.",
     "en": "Two secrets, four friends and a ghost in trainers."
    },
-   "minuten": 45
+   "minuten": 55
   },
   "schlosskeller_04": {
    "titel": {
@@ -150,7 +151,7 @@
     "de": "Eine Vier zu viel, eine Null auf dem Zettel und ein Umschlag in der Asche.",
     "en": "One four too many, one zero on a receipt and an envelope in the ashes."
    },
-   "minuten": 40
+   "minuten": 55
   },
   "schlosskeller_05": {
    "titel": {
@@ -161,7 +162,7 @@
     "de": "Alle sind sich einig. Das ist selten ein gutes Zeichen.",
     "en": "Everyone agrees. That is rarely a good sign."
    },
-   "minuten": 45
+   "minuten": 50
   },
   "schlosskeller_06": {
    "titel": {
@@ -172,7 +173,7 @@
     "de": "Wer etwas wegnimmt und etwas hinlegt, hat ein Gewissen. Und Brot.",
     "en": "Anyone who takes something away and puts something in its place has a conscience. And some bread."
    },
-   "minuten": 40
+   "minuten": 45
   },
   "schlosskeller_07": {
    "titel": {
@@ -183,7 +184,7 @@
     "de": "Jemand wollte etwas zurückgeben und kam zwei Minuten zu spät.",
     "en": "Somebody wanted to give something back and was two minutes too late."
    },
-   "minuten": 30
+   "minuten": 45
   },
   "schlosskeller_08": {
    "titel": {
@@ -194,7 +195,7 @@
     "de": "Wer hat geschnitten, und wohin gehört der Rest?",
     "en": "Who did the cutting, and where does the rest belong?"
    },
-   "minuten": 40
+   "minuten": 45
   },
   "schlosskeller_09": {
    "titel": {
@@ -205,7 +206,7 @@
     "de": "Eine Nachricht kommt an, sieben Stunden zu spät und doch noch rechtzeitig.",
     "en": "A message arrives, seven hours too late and yet just in time."
    },
-   "minuten": 40
+   "minuten": 45
   },
   "geschichte_02": {
    "titel": {
@@ -227,7 +228,7 @@
     "de": "Dein Geburtstag, deine Freunde und ein Mann, der Namen nicht verschenkt.",
     "en": "Your birthday, your friends and a man who doesn’t give names away."
    },
-   "minuten": 40
+   "minuten": 50
   },
   "gewoelbe_02": {
    "titel": {
@@ -337,7 +338,7 @@
     "de": "Oktober 1891. Du bist nur zum Essen hier. Dann bittet dich der Hausherr um einen Gefallen.",
     "en": "October 1891. You are only here for dinner. Then the master of the house asks you a favour."
    },
-   "minuten": 70
+   "minuten": 90
   },
   "ravensmoor_02": {
    "titel": {
@@ -348,7 +349,7 @@
     "de": "Ein Donnerschlag, zehn Minuten Dunkelheit, und Lord Edmund steht nicht mehr auf.",
     "en": "A clap of thunder, ten minutes of darkness, and Lord Edmund does not get up again."
    },
-   "minuten": 60
+   "minuten": 75
   },
   "ravensmoor_03": {
    "titel": {
@@ -1141,6 +1142,17 @@
     "en": "Hedda is a hundred years old and has heard every question there is. Almost every one."
    },
    "minuten": 135
+  },
+  "geschichte_24": {
+   "titel": {
+    "de": "Ein Wort",
+    "en": "One word"
+   },
+   "untertitel": {
+    "de": "Es passt auf jede Postkarte. Es muss nur noch ankommen.",
+    "en": "It fits on any postcard. All it has to do now is arrive."
+   },
+   "minuten": 160
   }
  },
  "bleibende": {
@@ -2128,7 +2140,9 @@
   "f_streifen22": "geschichte_22",
   "f_mantel23": "geschichte_23",
   "f_streifen23": "geschichte_23",
-  "f_karte23": "geschichte_23"
+  "f_karte23": "geschichte_23",
+  "f_wort24": "geschichte_24",
+  "f_danke24": "geschichte_24"
  },
  "folgen": {
   "g_af_jutta_hilft": [
@@ -2316,6 +2330,36 @@
   ],
   "g_wojtek_spaeter": [
    "schlosskeller_09"
+  ],
+  "g_zb_bild_haengt": [
+   "geschichte_24"
+  ],
+  "g_zb_buch_leer": [
+   "geschichte_24"
+  ],
+  "g_zb_garten_halb": [
+   "geschichte_24"
+  ],
+  "g_zb_krall_vorher": [
+   "geschichte_24"
+  ],
+  "g_zb_kubin_selbst": [
+   "geschichte_24"
+  ],
+  "g_zb_maike_sagt": [
+   "geschichte_24"
+  ],
+  "g_zb_name_drauf": [
+   "geschichte_24"
+  ],
+  "g_zb_rieke_selbst": [
+   "geschichte_24"
+  ],
+  "g_zb_zettel_bitten": [
+   "geschichte_24"
+  ],
+  "g_zb_zettel_pflanzen": [
+   "geschichte_24"
   ]
  },
  "orte": [
@@ -2329,6 +2373,7 @@
   "gefaengnis_heute",
   "gefaengnis_kairo",
   "hafen",
+  "hafen_winter",
   "hanghaus",
   "hanghaus_martin",
   "haus",

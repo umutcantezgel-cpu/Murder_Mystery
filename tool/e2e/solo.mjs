@@ -191,7 +191,7 @@ try {
         await click('ui.karte.liste');
         // Hinter dem Namen steht manchmal noch das Abzeichen vom Tisch („Rückendeckung +1“).
         await tap(page.getByRole('button', { name: new RegExp(`^${decision.optionen[0].text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?:\\s|,|$)`) }));
-        await click('ui.karte.ja');
+        await click('ui.solo.karte_ja');
         if (decisions === 1) {
           await page.getByText(text('ui.zug.weg'), { exact: true }).waitFor();
           assert.equal(await button('ui.karte.liste').count(), 0);

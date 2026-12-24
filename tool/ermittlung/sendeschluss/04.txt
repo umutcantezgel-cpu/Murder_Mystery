@@ -15,7 +15,7 @@ Es passt so gut zusammen, dass es dir nicht gefällt. In deinem Beruf passt selt
 Außerdem hast du vorhin im Fundus acht leere Bügel gesehen und dann nur noch sieben. Du hast noch nie gehört, dass sich ein Bügel selbst aufräumt.
 = Besides, a while ago you saw eight empty hangers in the costume store and then only seven. You have never heard of a hanger tidying itself away.
 
-@personen voss=am_regiepult hedda=am_mischpult thea=im_fundus bruno=am_kamerakoffer enzo=am_lichtpult poldi=am_geraeuschetisch vera=am_papierfarn marlies=am_frisierstuhl
+@personen voss=am_regiepult hedda=am_mischpult thea=im_fundus bruno=am_kamerakoffer enzo=am_lichtpult poldi=am_geraeuschetisch vera=am_papierfarn marlies=25.5/11.5
 
 // ---------------------------------------------------------------- Ziele
 

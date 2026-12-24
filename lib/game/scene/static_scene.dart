@@ -1049,7 +1049,13 @@ class StaticScene {
     }
     final painter = FloorPainter(pal, kulisse: scenario.theme.backdrop, wetter: scenario.theme.weather, schnee: scenario.theme.verschneit);
     final propMap = {for (final p in map.props) Pt(p.x, p.y): p};
-    teppiche = [for (final f in [...Becken.felder(map.props, 'rug'), ..._stubenteppiche(groups.values)]) (f, null), ..._festteppiche()];
+    teppiche = [
+      // Nur Stücke derselben Farbe werden ein großer Teppich.
+      for (final farbe in {for (final p in map.props) if (p.type == 'rug') p.color})
+        for (final f in Becken.felder(map.props.where((p) => p.color == farbe), 'rug')) (f, parseHex(farbe)),
+      for (final f in _stubenteppiche(groups.values)) (f, null),
+      ..._festteppiche(),
+    ];
     for (final p in map.props) {
       final licht = propPainter.light(p);
       final g = groups[map.roomAt(p.x, p.y)?.id];

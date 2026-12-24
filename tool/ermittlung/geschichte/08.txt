@@ -40,7 +40,7 @@ Oben auf der Tannenhöhe brennt ein Licht. Du bleibst stehen und zählst die Fen
 * Fünfundachtzig, ruft aus Florida an
 = Eighty-five, calling from Florida
 
-@personen marlies=am_herd petersen=an_petersens_herd sommerfeld=am_klavier yilmaz=yilmaz_mitte brenner=am_milo_tisch milo=am_milo_radio
+@personen marlies=am_herd petersen=an_petersens_herd sommerfeld=am_klavier yilmaz=34.5/3.5 brenner=am_milo_tisch milo=am_milo_radio
 
 // ------------------------------------------------------------- Türen und Möbel
 @ding tuer_petersen zu=m_tuer_petersen
@@ -543,7 +543,7 @@ ich: Herr Kubin?
 = Mr. Kubin?
 kubin: Nein.
 = No.
-+personen kubin=27.5/9.5
++personen kubin=27.5/10.5
 
 @ziel z_tueren8 wenn=ereignis:muetze8 fertig=m_karte_petersen,m_karte_sommerfeld,m_karte_yilmaz,m_karte_brenner,m_karte_kubin
 # Leih dir von allen im Haus die himmelblaue Karte.

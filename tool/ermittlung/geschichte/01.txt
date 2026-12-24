@@ -329,7 +329,7 @@ Fahrpläne von neunzehnhundertzehn. Ein Buch über Knoten. Eines über Gifte, in
 = The rubber plant
 Er reicht fast bis zur Decke. An einem Blatt hängt ein Schildchen mit seinem Namen: Kommissar. Jemand gießt ihn sehr gewissenhaft.
 = It almost reaches the ceiling. A little tag with its name hangs from one leaf: Inspector. Somebody waters it very conscientiously.
-+griff graben gibt=f_torschluessel wenn=m_wo_schluessel
++griff graben raetsel=r_topf1 gibt=f_torschluessel wenn=m_wo_schluessel
 # In der Erde nachsehen
 = Look in the soil
 Zwei Finger tief liegt ein Briefumschlag. Darin steckt der Schlüssel zum Hoftor. Er hat das Haus nie verlassen.
@@ -340,7 +340,7 @@ Zwei Finger tief liegt ein Briefumschlag. Darin steckt der Schlüssel zum Hoftor
 = The rack of seventeen mugs
 Jede Tasse hat eine Nummer auf dem Boden, jeder Haken eine Nummer an der Wand. Marlies überlässt nichts dem Zufall. Darum fällt es auf: Nummer sieben hängt an Haken elf.
 = Each mug has a number on its base, each hook a number on the wall. Marlies leaves nothing to chance. That is why it stands out: number seven is hanging on hook eleven.
-+griff riechen
++griff riechen raetsel=r_tasse1
 # An der Tasse riechen
 = Smell the mug
 Fenchel und ein Löffel Honig. Ausgespült, abgetrocknet, falsch aufgehängt. Hier war nachts jemand sehr ordentlich und sehr aufgeregt.
@@ -357,11 +357,17 @@ Marlies schreibt alles auf. Milch kaufen. Atmen. Herrn Petersen grüßen, obwohl
 = The notice by the letterboxes
 Neun Briefkästen aus Messing. In der Mitte klebt ein Zettel, mit vier Streifen, so gerade wie mit der Wasserwaage. Darauf stehen nur zwei Zeilen.
 = Nine brass letterboxes. In the middle a notice is taped up with four strips, as straight as if a spirit level had been used. There are only two lines on it.
-+griff rand gibt=f_kante
++griff rand raetsel=r_kante1 gibt=f_kante
 # Den unteren Rand befühlen
 = Feel the bottom edge
 Drei Ränder sind weich und gelblich. Der untere ist hart und weiß. Du zählst vier kleine Stufen.
 = Three edges are soft and yellowish. The bottom one is sharp and white. You count four little steps.
++griff ganz1 wenn=blatt_prolog_ganz raetsel=r_zettel1 gibt=m_zettel_haengt
+# Den Zettel ganz wieder aufhängen
+= Put the notice back up, all of it
+Er hängt wieder, diesmal mit allen vier Zeilen. Die Tür geht auf, und Herr Petersen kommt herein. Er grüßt nicht. Aber er bleibt stehen, liest bis zum Schluss und nickt dem Papier zu.
+= It is up again, this time with all four lines. The front door opens and Mr. Petersen comes in. He says no hello. But he stops, reads right to the end and gives the paper a nod.
+
 +griff eigener
 # Deinen Briefkasten ansehen
 = Look at your own letterbox
@@ -401,11 +407,22 @@ Trocken wie Zwieback. Beim nächsten Sturm kommt er herunter. Auf der Bank liege
 = The rain barrel
 Der Deckel liegt schief. Darunter glänzt Wasser, und knapp darüber hängt ein längliches Paket an einem Draht.
 = The lid is crooked. Beneath it water glistens, and just above the water a long parcel hangs from a wire.
-+griff auspacken
++griff auspacken raetsel=r_saege1
 # Das Paket auswickeln
 = Unwrap the parcel
 Ein Wachstuch mit kleinen Noten. Darin die Säge von Herrn Kubin, frisch geölt und ohne einen Tropfen Wasser. Wer versteckt eine Säge und pflegt sie vorher?
 = An oilcloth with little musical notes. Inside, Mr. Kubin’s saw, freshly oiled and without a drop of water on it. Who hides a saw and takes care of it first?
+
+@stelle stufe1 ort=23.5/9.5 wenn=blatt_prolog_ganz,!m_tor_offen
+# Die unterste Stufe
+= The bottom step
+Milo hat sich hingesetzt. Der Rucksack steht zwischen seinen Füßen, offen. Neben ihm ist genau ein Platz frei.
+= Milo has sat down. The rucksack is standing between his feet, open. There is room next to him for exactly one person.
++griff setzen1 raetsel=r_milo1 gibt=m_milo_stufe
+# Dich neben Milo setzen
+= Sit down next to Milo
+„Ich kann ihr ja die Leiter halten“, sagt er nach einer Weile. „Nachher, wenn die Leute kommen. Halten kann ich.“ Er macht den Rucksack zu. Das Mäppchen mit der Schere gibt er dir. „Nur bis morgen“, sagt er.
+= “I could hold the ladder for her,” he says after a while. “Later, when the people come. I’m good at holding things.” He closes the rucksack. He gives you the pencil case with the scissors in it. “Just until tomorrow,” he says.
 
 @stelle altpapier ort=22.5/14.5 gibt=f_programm wenn=ereignis:streit
 # Das Altpapier
@@ -464,6 +481,232 @@ $ loesung: "1891"
 = The brass sign on the door says: Founded eighteen ninety-one.
 ! Es klickt. Marlies sagt, ohne aufzusehen: „Mein Vorgänger hat drei Tage gebraucht. Er hat das Schild für Reklame gehalten.“
 = It clicks. Without looking up Marlies says: “My predecessor took three days. He thought the sign was an advertisement.”
+
+@raetsel r_tasse1 art=handgriff
+# Nummer sieben
+= Number seven
+Was hat hier nachts jemand getrunken? Sieh genau hin.
+= What did somebody drink here last night? Look closely.
+$ handgriff: "nahaufnahme"
+$ grund: "dielen"
++ding sieben was=tasse_leer x=50 y=48 gross=2.1 dreh=20 farbe=C98A3A
+Nummer sieben. Sauber gespült, sauber abgetrocknet. Nur der Henkel zeigt in die falsche Richtung.
+= Number seven. Neatly washed, neatly dried. Only the handle is pointing the wrong way.
++ding elf was=tasse_leer x=82 y=22 gross=1.6 dreh=-30 farbe=7D9BB0
+Nummer elf. Sie hatte einen Haken und steht jetzt auf dem Brett. Sie sieht gekränkt aus.
+= Number eleven. It used to have a hook and is now standing on the shelf. It looks hurt.
++ding zwoelf was=tasse_leer x=18 y=24 gross=1.6 dreh=15 farbe=D9CDB0
+Nummer zwölf. Trocken, staubig, unschuldig.
+= Number twelve. Dry, dusty, innocent.
++fund fenchel was=samen auf=sieben x=0.6 y=0.5 gross=0.35 farbe=8E9A4A sicht=lupe
+# Ein Fenchelkorn
+= A fennel seed
+Es klebt innen am Boden. Marlies trinkt seit sechzig Jahren Kaffee. Schwarz.
+= It is stuck to the bottom inside. Marlies has been drinking coffee for sixty years. Black.
++fund honig was=wachs x=33 y=74 gross=0.8 farbe=D99A2B
+# Ein Tropfen Honig
+= A drop of honey
+Er klebt noch. Wer nachts Honig in den Tee rührt, dem ist kalt, oder er ist traurig.
+= It is still sticky. Anyone who stirs honey into their tea at night is cold, or sad.
++fund ring was=tassenrand x=72 y=68 gross=1.3 sicht=lampe
+# Ein Ring auf dem Holz
+= A ring on the wood
+Hier stand die Tasse, und zwar lange. Jemand hat sie mit beiden Händen gehalten und nicht getrunken.
+= This is where the mug stood, and for a long time. Somebody held it with both hands and did not drink.
++ding loeffel was=loeffel x=24 y=56 dreh=70
+Ein Teelöffel, frisch poliert. Von jemandem, der sich entschuldigen wollte.
+= A teaspoon, freshly polished. By someone who wanted to say sorry.
++ding dose was=teedose x=88 y=50 gross=0.9 dreh=5
+Kaffee. In der Dose, auf der Tee steht. Marlies nennt das Tarnung.
+= Coffee. In the tin marked tea. Marlies calls it camouflage.
+? Sieh zuerst auf das Brett, links unten. Da klebt etwas Goldenes.
+= Look at the shelf first, bottom left. Something golden is stuck there.
+? Halte die Lampe schräg über die freie Stelle rechts unten.
+= Hold the lamp at an angle over the empty spot, bottom right.
+? Nimm die Lupe und sieh in die mittlere Tasse hinein.
+= Take the magnifying glass and look into the mug in the middle.
+
+@raetsel r_kante1 art=handgriff
+# Eine Kante, die nicht stimmt
+= An edge that is not right
+Der Zettel hört zu früh auf. Such den Grund mit der Lupe.
+= The notice ends too early. Find out why with the magnifying glass.
+$ handgriff: "nahaufnahme"
+$ grund: "metall"
+$ grundfarbe: "A98544"
++ding zettel was=aushang x=50 y=46 gross=1.9 dreh=1
+Links, rechts und oben ist das Papier so alt wie Herrn Kubins Vorrat. Also bestimmt zwanzig Jahre. Unten nicht.
+= On the left, on the right and at the top the paper is as old as Mr. Kubin’s supply. So a good twenty years. Not at the bottom.
++fund stufen was=scherenstufe auf=zettel x=0.2 y=8.95 gross=1 sicht=lupe
+# Vier Stufen
+= Four steps
+Unten ist es weiß und jung. Eine Stufe, noch eine, noch eine, noch eine. So schneidet eine kleine Schere, viermal hintereinander.
+= At the bottom it is white and young. A step, another, another, another. That is how small scissors cut, four times in a row.
++fund schnipsel was=faden x=78 y=87 gross=0.6 farbe=FFFFFF sicht=lupe
+# Ein Haar aus Papier
+= A hair made of paper
+Es liegt auf dem Rahmen der Briefkästen. Hier wurde geschnitten, im Stehen, am hängenden Zettel.
+= It is lying on the frame of the letterboxes. The cutting was done here, standing up, with the notice still on the wall.
+? Die Lupe gehört an die untere Kante, genau in die Mitte.
+= The magnifying glass belongs on the bottom edge, right in the middle.
+? Unter dem Zettel liegt etwas Winziges auf dem Messing, rechts unten.
+= Below the notice something tiny is lying on the brass, bottom right.
+
+@raetsel r_saege1 art=handgriff
+# Etwas Langes in Noten
+= Something long, wrapped in notes
+Wickle das Paket aus. Vorsicht, es hat Zähne.
+= Unwrap the parcel. Careful, it has teeth.
+$ handgriff: "nahaufnahme"
+$ grund: "pflaster"
++fund saege was=saege x=50 y=45 gross=1.9 dreh=-6
+# Eine Säge
+= A saw
+Herrn Kubins Fuchsschwanz. Er glänzt wie am ersten Tag. Wahrscheinlich glänzt er zum ersten Mal.
+= Mr. Kubin’s handsaw. It gleams as it did on its first day. It is probably gleaming for the first time.
++fund oel was=flaeschchen x=77 y=73 gross=1.1 dreh=20 farbe=B98A2E
+# Ein Fläschchen Öl
+= A little bottle of oil
+Auf dem Schild steht: für Klaviere. Es ist fast leer.
+= The label says: for pianos. It is almost empty.
++ding tuch1 was=notentuch x=44 y=44 gross=1.7 dreh=-10 lose=ja ueber=saege
+Wachstuch. Das Wasser perlt einfach ab. Hier hat jemand vorher nachgedacht.
+= Oilcloth. The water simply rolls off. Somebody thought about this beforehand.
++ding tuch2 was=notentuch x=66 y=60 gross=1.4 dreh=24 lose=ja ueber=oel
+Noch eine Lage. Lauter Achtelnoten, keine einzige Pause.
+= Another layer. Nothing but quavers, not a single rest.
++ding draht was=draht x=22 y=80 dreh=30
+Der Draht war dreimal um den Rand der Tonne gewickelt. Mit einer Schleife am Ende.
+= The wire was wrapped three times round the rim of the butt. With a bow at the end.
++ding laub1 was=blatt x=84 y=18 dreh=60 farbe=B5762A
+Ein Blatt von der Kastanie. Es wollte wohl auch mit hinein.
+= A leaf from the chestnut tree. It probably wanted to get in as well.
+? Das Tuch liegt nur lose darum. Zieh es mit dem Finger zur Seite.
+= The cloth is only loosely wrapped. Pull it aside with your finger.
+? Unter der zweiten Lage liegt noch etwas Kleines.
+= There is something small under the second layer.
+
+@raetsel r_topf1 art=handgriff
+# Beim Kommissar
+= With the Inspector
+Hier ist die Erde frisch geglättet. Streich sie vorsichtig weg.
+= The soil here has been smoothed. Brush it away gently.
+$ handgriff: "nahaufnahme"
+$ grund: "erde"
+$ rahmen: "grube"
+$ belag: "erde"
++fund umschlag was=umschlag x=48 y=50 gross=1.5 dreh=-12 sicht=pinsel
+# Ein Briefumschlag
+= An envelope
+Er ist trocken geblieben. Darin steckt etwas Schweres. Auf der Rückseite steht in dünner Schrift: Bitte nicht gießen.
+= It has stayed dry. There is something heavy inside. On the back, in thin handwriting, it says: Please do not water.
++fund bonbon was=muenze x=78 y=74 gross=0.8 sicht=pinsel noetig=nein
+# Eine Münze
+= A coin
+Jemand hat sich hier einmal etwas gewünscht. Du legst sie wieder zurück. Man mischt sich da nicht ein.
+= Somebody once made a wish here. You put it back. One does not interfere.
++ding schild was=pflanzschild x=17 y=28 dreh=-10
+Auf dem Schildchen steht sein Name. Darunter, sehr klein: Bitte nicht siezen.
+= The little label has his name on it. Below, very small: No need to be formal.
++ding wurzel was=wurzel x=80 y=25 dreh=40
+Eine Wurzel, so dick wie dein Finger. Der Kommissar hat schon länger hier Wurzeln geschlagen.
+= A root as thick as your finger. The Inspector put down roots here a long time ago.
+? Nimm den Pinsel und fang in der Mitte an.
+= Take the brush and start in the middle.
+
+@raetsel r_zettel1 art=handgriff
+# Der ganze Zettel
+= The whole notice
+Beim Ablösen ist er zerrissen. Leg ihn wieder zusammen.
+= It tore when you took it down. Put it back together.
+$ handgriff: "brief"
+$ format: "quadrat"
+$ teile: 7
+$ rand: "gerissen"
+$ tinte: "26324a"
+$ papier: "f1e6c8"
++text
+An alle im Haus!
+= To everyone in the building!
+Am Montag um zwölf kommt
+= On Monday at twelve
+die Säge an die Kastanie.
+= the saw goes to the chestnut tree.
+Es sind nur drei tote Äste.
+= It is only three dead branches.
+Danach steht sie noch hundert Jahre.
+= After that it will stand another hundred years.
+Bitte das Hoftor offen lassen.
+= Please leave the yard gate open.
+Kubin.
+= Kubin.
++stelle fehlte
+# Der Satz, der fehlte
+= The sentence that was missing
+Sechs Wörter. So wenig braucht es, damit jemand eine Nacht lang friert. Oder eben nicht.
+= Six words. That is all it takes for somebody to freeze for a whole night. Or not to.
+- Es sind nur drei tote Äste.
+= It is only three dead branches.
++frage
+Welcher Satz hätte Frau Sommerfeld die Nacht gerettet?
+= Which sentence would have saved Mrs. Sommerfeld’s night?
+? Fang mit den Stücken an, die einen geraden Rand haben.
+= Start with the pieces that have a straight edge.
+? Tippe ein Stück an, um es zu drehen.
+= Tap a piece to turn it.
+
+@raetsel r_milo1 art=handgriff
+# Auf der untersten Stufe
+= On the bottom step
+Milo starrt auf seine Schuhe. Rede mit ihm.
+= Milo is staring at his shoes. Talk to him.
+$ handgriff: "befragen"
+$ person: "milo"
++ton miene=misstrauisch
+Jetzt kommt der Teil, wo Sie sagen, dass Sie enttäuscht sind. Den kenne ich schon.
+= Now comes the bit where you say you’re disappointed. I know that one.
+++antwort gut=2 miene=ruhig
+# „Nein. Jetzt kommt der Teil, wo ich mich hinsetze.“
+= “No. Now comes the bit where I sit down.”
+Er rückt ein Stück. Es wäre gar nicht nötig gewesen.
+= He moves over a little. It wasn’t even necessary.
+++antwort gut=1 miene=misstrauisch
+# „Hast du heute schon gefrühstückt?“
+= “Have you had any breakfast today?”
+„Ja“, sagt er. Sein Bauch sagt etwas anderes. Du gibst ihm das Bonbon aus deiner Schublade.
+= “Yes,” he says. His stomach says something else. You give him the sweet from your drawer.
+++antwort gut=0 miene=traurig
+# „Was hast du dir dabei gedacht?“
+= “What were you thinking?”
+„Nichts“, sagt er. „Das ist ja das Problem.“
+= “Nothing,” he says. “That’s the problem.”
++gesicht
+++satz miene=ruhig
+Die Aufgaben sind immer so. Man macht etwas Kleines, und dann schaut man zu.
+= The challenges are always like that. You do something small, and then you watch.
+++satz miene=freundlich
+Einmal sollte man einen Tag lang nur Fragen stellen. Das war lustig.
+= Once you had to spend a whole day only asking questions. That was fun.
+++satz miene=ruhig verrat=traurig
+Es ist mir egal, ob Frau Sommerfeld noch mit mir redet.
+= I don’t care if Mrs. Sommerfeld ever talks to me again.
+++satz miene=freundlich
+Und die Eule auf dem Umschlag habe ich selber aufgeklebt.
+= And I stuck the owl on the cover myself.
+! „Ist mir nicht egal“, sagt er. „Sie lässt immer das Fenster auf, wenn sie spielt. Damit ich es oben höre. Das hat sie nie gesagt. Aber im Winter macht das doch sonst keiner.“
+= “I do care,” he says. “She always leaves the window open when she plays. So that I can hear it upstairs. She’s never said so. But nobody else would do that in winter.”
++schweigen miene=traurig sekunden=5
+- Er zupft an der Eule auf seinem Heft.
+= He picks at the owl on his notebook.
+- Im zweiten Stock schlägt jemand einen einzigen Ton an.
+= On the second floor somebody plays a single note.
+! Er steht auf, setzt sich wieder hin und sagt nichts mehr.
+= He stands up, sits down again and says nothing more.
+> Wie sagt man Entschuldigung, wenn man gar nicht mehr weiß, wo man anfangen soll?
+= How do you say sorry when you don’t even know where to start?
++ende
+Muss man das mit Worten machen? Oder geht auch etwas Schweres tragen?
+= Do you have to do it with words? Or does carrying something heavy count?
 
 @raetsel r_zeugen art=gitter gibt=f_um_acht
 # Wer las den Zettel wann?
@@ -925,6 +1168,11 @@ Jetzt weißt du, wer um acht vor den Briefkästen stand. Und dass er dir vorhin 
 = Show Mrs. Sommerfeld the whole notice, then look in the rubber plant’s pot.
 ? Mit dem Schlüssel gehst du durch das Treppenhaus in den Hof und schließt das Tor auf.
 = With the key, go through the stairwell into the yard and unlock the gate.
+@ziel z_aufhaengen1 wenn=blatt_prolog_ganz,!m_tor_offen fertig=m_zettel_haengt
+# Häng den ganzen Zettel wieder auf, damit ihn alle lesen.
+= Put the whole notice back up so that everyone can read it.
+? Im Treppenhaus hängt noch immer die halbe Nachricht an den Briefkästen.
+= Half a message is still hanging by the letterboxes in the stairwell.
 @ziel z_bericht wenn=ereignis:anruf fertig=bericht
 # Schreib deinen ersten Bericht.
 = Write your first report.

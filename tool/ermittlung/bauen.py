@@ -131,7 +131,7 @@ class Drehbuch:
         if zeichen == '!' and teil.typ == 'karte' and any(w == 'handgriff' and 'wenden' in t for _, w, t in b.texte):
             return teil  # die Rückseite einer Karte, auch mehrere Zeilen
         if zeichen == '!' and not teil.worte_text('!') and (
-                teil.typ in ('schnipsel', 'person', 'antwort', 'schweigen') or teil.typ == 'moment' and wer
+                teil.typ in ('schnipsel', 'person', 'antwort', 'schweigen', 'gast') or teil.typ == 'moment' and wer
                 or teil.typ == 'ding' and any(w == 'handgriff' and 'geraeusche' in t for _, w, t in b.texte)):
             return teil
         return teil if teil.typ == 'moment' and wer else b
@@ -294,6 +294,12 @@ def handgriff(d, b, felder, kapitel):
                     d.en[karte[feld]] = '\n'.join(d.en[x] for x in z)
             szene.setdefault('karten', []).append(karte)
             continue
+        if t.typ == 'gast' and szene['handgriff'] == 'blindekuh':
+            # `+gast baran klang=regung_summen`, `# Bumm, tss` (was man hört), drei `- `-Zeilen (Horchen, Hand, Ärmel), `! ` falsch geraten, `> ` erkannt
+            if len(t.worte_text('-')) != 3:
+                raise Fehler(f'Zeile {t.nr}: `+gast {t.id}` braucht drei `- `-Zeilen: Horchen, Hand, Ärmel')
+            szene.setdefault('gaeste', []).append({'id': t.id, 'text': titel(t), 'klang': t.werte['klang'], 'zeilen': t.worte_text('-'), 'pech': zusammen(d, t.worte_text('!')), 'antwort': zusammen(d, t.worte_text('>'))})
+            continue
         if t.typ in ('gast', 'marke'):
             # `tischordnung`: `+gast petersen` (unbekannte mit `# Name`), `+marke tuer bei=0,1` mit `# Tür`
             e = {'id': t.id} | ({'name': titel(t)} if t.worte_text('#') else {})
@@ -317,6 +323,20 @@ def handgriff(d, b, felder, kapitel):
             szene.setdefault('schritte', []).append(
                 {'hoer': titel(t), 'text': zusammen(d, zeilen) if zeilen else ''} if t.typ == 'klopft' else {'worte': [
                     {'wort': titel(w), 'text': zusammen(d, w.worte_text('')) if w.worte_text('') else ''} | {k: wert(v) for k, v in w.werte.items()} for w in t.kinder]})
+            continue
+        if t.typ in ('sende', 'lies') and szene['handgriff'] == 'blinken':
+            # `blinken`: `+sende` (alle Lampen) oder `+lies` (das Schiff), je mit `# WORT` und dem, was danach geschieht
+            for wort in (titel(t), d.en[titel(t)]):
+                if not re.fullmatch('[A-Z]{1,6}', wort):
+                    raise Fehler(f'Zeile {t.nr}: „{wort}“ lässt sich nicht blinken (nur Großbuchstaben, höchstens sechs)')
+            szene.setdefault('schritte', []).append({t.typ: titel(t)} | ({'text': zusammen(d, zeilen)} if zeilen else {}))
+            continue
+        if t.typ in ('spruch', 'fehler') and szene['handgriff'] == 'knoten':
+            # `knoten`: `+spruch` mit drei Zeilen `- `, `+fehler teich`, `+fehler baeume`, `+fehler selbst` mit einem Satz
+            if t.typ == 'spruch':
+                szene['spruch'] = t.worte_text('-')
+            else:
+                szene.setdefault('fehler', []).append({'id': t.id, 'text': zusammen(d, zeilen)})
             continue
         if t.typ in ('bild', 'pol', 'richtung') and szene['handgriff'] == 'sterne':
             # `sterne`: `+bild wagen`, `+pol` oder `+richtung sued`, je mit `# Name`, dem Text danach und bei der Richtung `! `, warum eine andere nicht stimmt
@@ -491,6 +511,8 @@ def handgriff(d, b, felder, kapitel):
     if szene['handgriff'] == 'befragen':
         # Womit die Person zu erzählen anfängt.
         szene['satz'] = szene.pop('ende')
+    if szene['handgriff'] == 'knoten' and (len(szene.get('spruch', [])) != 3 or {f['id'] for f in szene.get('fehler', [])} != {'teich', 'baeume', 'selbst'}):
+        raise Fehler(f'Zeile {b.nr}: der Knoten braucht `+spruch` mit drei Zeilen und `+fehler` für teich, baeume und selbst')
     if szene['handgriff'] == 'rohrpost':
         wege = rohrpost(szene)
         if len(wege) != 1:
@@ -896,6 +918,26 @@ def minuten(k, en):
     return woerter, round(woerter / 170 + tun)
 
 
+# Wer auf der Kachel eines solchen Möbels steht, sitzt darauf (lib/game/scene/sitze.dart).
+SITZE = {'chair', 'armchair', 'sofa', 'seat', 'party_bank', 'bar_stool'}
+
+
+def stellungen(k, r):
+    """Steht jemand in einem Möbel oder genau auf einem anderen? Dann sieht man ihn nicht. Geht die Ereignisse in der Folge des Drehbuchs durch."""
+    orte = {o['id']: (o['x'], o['y']) for o in r['orte']} | {e['id']: (e['x'] + 0.5, e['y'] + 0.5) for e in r['einrichtung']}
+    voll = {(e['x'], e['y']): e['name'] for e in r['einrichtung'] if e.get('blockiert') and e['typ'] not in SITZE | {'rug'}}
+    f, lage = [], {}
+    for wann, neu in [('Am Anfang', k.get('personen', {}))] + [(f'Nach „{e["id"]}“', e.get('personen', {})) for e in k.get('ereignisse', [])]:
+        lage |= {p: tuple(o) if isinstance(o, list) else orte.get(o) for p, o in neu.items()}
+        for p in neu:
+            if not (o := lage[p]):
+                continue
+            if m := voll.get((int(o[0]), int(o[1]))):
+                f.append(f'{wann} steht „{p}“ in „{m}“ ({o[0]}/{o[1]})')
+            f += [f'{wann} stehen „{p}“ und „{q}“ aufeinander ({o[0]}/{o[1]})' for q, a in lage.items() if a and q != p and (q not in neu or q > p) and max(abs(a[0] - o[0]), abs(a[1] - o[1])) < 0.6]
+    return f
+
+
 def main():
     nur = sys.argv[1] if len(sys.argv) > 1 else None
     folge = json.loads((QUELLEN / 'reihenfolge.json').read_text(encoding='utf-8'))
@@ -926,7 +968,8 @@ def main():
         figuren = json.loads((ort / 'figuren.json').read_text(encoding='utf-8'))
         kennungen = {x['id'] for x in alle_figuren(figuren)}
         f = pruefe(k, orte, [x['rechteck'] for x in r['rooms']], dinge, kennungen, bleibende, id_ == nur)
-        f += [f'Raum „{x}“ gibt es nicht' for x in k.get('verborgen', {}) if x not in {y['id'] for y in r['rooms']}]
+        f += stellungen(k, r)
+        f += [f'Weder ein Raum noch ein Möbel: „{x}“' for x in k.get('verborgen', {}) if x not in {y['id'] for y in r['rooms'] + r['einrichtung']}]
         ids = {x for x in texte(k) if re.fullmatch(r'[a-z0-9_:.=|!]+', x)}
         f += [f'Text „{t}“ sieht aus wie eine Kennung' for t in d.en if t in ids]
         for x in k.get('fakten', []):

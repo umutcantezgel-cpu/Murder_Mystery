@@ -191,6 +191,17 @@ Heute haben viele etwas hineingeschrieben. „Sehr kalt, aber schön.“ „Brau
 Du überlegst lange. Dann schreibst du: „Alles heil. Fast.“ Und deinen Namen.
 = You think for a long time. Then you write: “All in one piece. Almost.” And your name.
 
+@stelle stuhl9 ort=geburtstagsplatz wenn=ereignis:anruf,ereignis:frage
+# Dein Stuhl, zum dritten Mal
+= Your chair, for the third time
+Die Girlande hängt wieder gerade. Tugba steht daneben und hält die Augenbinde hoch. „Punkt acht“, sagt sie. „Blinde Kuh. Das ist seit gestern offen. Ich kann so nicht schlafen.“
+= The garland is hanging straight again. Tugba is standing next to it, holding up the blindfold. “Item eight,” she says. “Blind man’s buff. It’s been open since yesterday. I can’t sleep like this.”
++griff spielen9 raetsel=r_kuh9 gibt=m_kuh9
+# Dir ein letztes Mal die Augen verbinden lassen
+= Let her blindfold you one last time
+Tugba macht einen Haken. Er ist so groß, dass er über den Rand der Tafel geht. „Punkt acht“, sagt sie. „Erledigt.“ Dann putzt sie sich sehr lange die Nase.
+= Tugba ticks the box. The tick is so big that it runs off the edge of the board. “Item eight,” she says. “Done.” Then she blows her nose for a very long time.
+
 @stelle kamin9 ort=2.5/14.5
 # Der Kamin
 = The fireplace
@@ -204,6 +215,72 @@ Drei Stockwerke, sieben Stunden zu spät. Jemand hat das fehlende Stück Zuckerg
 = Three tiers, seven hours late. Somebody has patched the missing piece of icing with icing sugar. The little figure in the hat no longer has a blindfold. Somebody has painted on two dots for eyes.
 
 // ------------------------------------------------------------- Rätsel
+@raetsel r_kuh9 art=handgriff
+# Blinde Kuh, diesmal richtig
+= Blind man’s buff, properly this time
+Fang alle vier. Diesmal spielt auch jemand mit, der nie mitspielt.
+= Catch all four. This time somebody who never plays is playing too.
+$ handgriff: "blindekuh"
+$ auch: ["emine","olli","serkan"]
++gast schneider klang=szene_schluessel
+# Klimper
+= Jingle
+- Neun Schlüssel. Jemand hält sie mit der ganzen Hand fest. Es hilft nichts.
+= Nine keys. Somebody is holding them tight with their whole hand. It’s no use.
+- Eine trockene, warme Hand. Sie riecht nach Politur.
+= A dry, warm hand. It smells of polish.
+- Ein grober Ärmel. In der Tasche daneben knistert Silberpapier.
+= A rough sleeve. Silver foil is rustling in the pocket next to it.
+! „Frechheit. Raten Sie gefälligst noch einmal.“
+= “The cheek of it. Kindly guess again.”
+> Na schön. Erwischt. Das ist mir seit vierzig Jahren nicht mehr passiert. Noch einmal!
+= Very well. Caught. That hasn’t happened to me in forty years. Again!
++gast fatma klang=szene_bleistift
+# Kritz, kritz
+= Scritch, scratch
+- Ein Bleistift. Er hört nicht auf, nur weil du näher kommst.
+= A pencil. It doesn’t stop just because you are coming closer.
+- Dünne Baumwolle über schmalen Fingern. Du brauchst nichts zu sehen, um zu wissen, dass sie weiß ist.
+= Thin cotton over slim fingers. You don’t need to see it to know that it is white.
+- Weiche Wolle. Quer über der Schulter liegt nichts. Kein Gurt, keine Tasche.
+= Soft wool. There is nothing across the shoulder. No strap, no bag.
+! „Nein. Aber bleib so stehen. Ich hab dich gleich.“
+= “No. But stay like that. I’ve nearly got you.”
+> Diesmal bin ich nicht weggelaufen. Hast du gemerkt?
+= I didn’t run away this time. Did you notice?
++gast can klang=szene_einerlacht
+# Hihi
+= Hee hee
+- Jemand kichert. Diesmal gibt er sich gar keine Mühe.
+= Somebody is giggling. This time he isn’t even trying.
+- Zwei Hände. Beide sind offen, beide sind leer.
+= Two hands. Both are open, both are empty.
+- Ein weicher Pulli. In der Bauchtasche ist nichts als ein Brötchen.
+= A soft hoodie. There is nothing in the front pocket but a bread roll.
+! „Falsch! Und ich verrate nichts! Ehrlich, ich verrate nie wieder was!“
+= “Wrong! And I’m not telling! Honestly, I’m never telling anything ever again!”
+> Erwischt. Und diesmal hatte ich nichts zu verstecken. Fühlt sich komisch an. Gut komisch.
+= Got me. And this time I had nothing to hide. Feels funny. Good funny.
++gast ebert klang=regung_fuss
+# Tock, tock
+= Tock, tock
+- Jemand steht ganz gerade und atmet nach Vorschrift. Nur eine Schuhspitze wartet nicht gern.
+= Somebody is standing very straight and breathing according to the rules. Only one toe of a shoe does not like waiting.
+- Ein fester Händedruck. Er dauert genau eine Sekunde.
+= A firm handshake. It lasts exactly one second.
+- Eine Bügelfalte, an der man sich schneiden könnte.
+= A crease you could cut yourself on.
+! „Unzutreffend. Das wird vermerkt.“
+= “Incorrect. That will be noted.”
+> Korrekt. Bitte schreiben Sie auf, dass ich mich gewehrt habe.
+= Correct. Please write down that I put up a fight.
+? Wer zweimal entwischt ist, bleibt beim dritten Mal stehen.
+= Anyone who has slipped away twice stands still the third time.
+? Die Schlüssel kennst du seit gestern Nacht. Es gibt nur einen Bund, der so klingt.
+= You have known those keys since last night. Only one bunch sounds like that.
+! Vier von vier. Es wird geklatscht, vorsichtig, wegen der Beule. Herr Schneider lacht. Es klingt, als hätte er es lange nicht benutzt.
+= Four out of four. There is applause, gentle applause because of the bump. Mr. Schneider laughs. It sounds as if he hasn’t used it for a while.
+
 @raetsel r_haelften art=reihe gibt=blatt_schlosskeller_ganz
 # Zwei Hälften
 = Two halves
@@ -653,6 +730,11 @@ Damir stellt ihr ein Stück Zucker neben die Tasse. Sie nimmt es.
 = Put the box back in the display case.
 ? Sieh dir im Ostsaal die Rückseite des Schattenrisses im Morgenlicht an.
 = In the east hall, look at the back of the silhouette in the morning light.
+@ziel z_punktacht wenn=ereignis:anruf,ereignis:frage fertig=m_kuh9
+# Ein Punkt auf Tugbas Plan ist noch offen.
+= One item on Tugba’s schedule is still open.
+? Sie wartet im Ostsaal, hinten rechts, bei deinem Stuhl.
+= She is waiting in the east hall, at the back on the right, by your chair.
 
 // ------------------------------------------------------------- Ereignisse
 @ereignis frage wenn=m_satz,m_schneider_bereit,f_weisse_handschuhe,f_ebert_ja gibt=f_frage_gestellt,f_schneider_antwort
@@ -717,7 +799,7 @@ Zum ersten Mal ist es still in der Leitung. Man hört etwas, sehr leise. Ein kur
 nachtradio: Schlafen Sie sich aus. Wir hören uns. Um Mitternacht.
 = Get some sleep. You’ll be hearing from me. At midnight.
 
-@ereignis torte wenn=ereignis:anruf,ereignis:frage
+@ereignis torte wenn=ereignis:anruf,ereignis:frage,m_kuh9
 # Punkt neun: Torte
 = Item nine: cake
 Tugba steht vor dir, mit der Augenbinde in der Hand und Tränen in den Augen, weil alles nach Plan läuft.
