@@ -1,0 +1,657 @@
+{
+ "marlies": {
+  "coat": "#8EC3DC",
+  "skin": "#f2d2bd",
+  "hair": "#e9e4dc",
+  "hat": "bun",
+  "build": "small",
+  "outfit": "dress",
+  "gender": "w"
+ },
+ "walter": {
+  "coat": "#3E7352",
+  "skin": "#eac3a6",
+  "hair": "#9d9a94",
+  "hat": "beret",
+  "build": "normal",
+  "outfit": "suit",
+  "gender": "m"
+ },
+ "fatma": {
+  "coat": "#6B1D2F",
+  "skin": "#e6be9e",
+  "hair": "#2b1d14",
+  "hat": "kopftuch",
+  "build": "slim",
+  "outfit": "dress",
+  "headColor": "#9A8C98",
+  "gender": "w"
+ },
+ "can": {
+  "coat": "#F5C400",
+  "skin": "#d9a983",
+  "hair": "#191412",
+  "hat": "none",
+  "build": "slim",
+  "outfit": "suit",
+  "gender": "m"
+ },
+ "merle": {
+  "coat": "#1F5A3A",
+  "skin": "#efd0b4",
+  "hair": "#8a6a45",
+  "hat": "none",
+  "build": "normal",
+  "outfit": "suit",
+  "gender": "w"
+ },
+ "kubin": {
+  "coat": "#5A6470",
+  "skin": "#e6bf9d",
+  "hair": "#8d8a86",
+  "hat": "cap",
+  "build": "broad",
+  "outfit": "suit",
+  "gender": "m"
+ },
+ "milo": {
+  "coat": "#C8782E",
+  "skin": "#efc9a6",
+  "hair": "#5e3c23",
+  "hat": "none",
+  "build": "child",
+  "outfit": "suit",
+  "gender": "m",
+  "clothing": "Kapuzenpulli",
+  "feature": "bartlos"
+ },
+ "petersen": {
+  "coat": "#6D6A5E",
+  "skin": "#efcdb2",
+  "hair": "#a9a39a",
+  "hat": "none",
+  "build": "slim",
+  "outfit": "suit",
+  "gender": "m"
+ },
+ "sommerfeld": {
+  "coat": "#4A5F8A",
+  "skin": "#f1d3bd",
+  "hair": "#d8d4cc",
+  "hat": "bun",
+  "build": "slim",
+  "outfit": "dress",
+  "gender": "w"
+ },
+ "yilmaz": {
+  "coat": "#A33A4A",
+  "skin": "#d9a77f",
+  "hair": "#2b211d",
+  "hat": "bun",
+  "build": "tall",
+  "outfit": "suit",
+  "gender": "w"
+ },
+ "brenner": {
+  "coat": "#3F7D5A",
+  "skin": "#e8bd9a",
+  "hair": "#6b3f26",
+  "hat": "none",
+  "build": "slim",
+  "outfit": "dress",
+  "gender": "w"
+ },
+ "schneider": {
+  "coat": "#2E473B",
+  "skin": "#e8c9b0",
+  "hair": "#9a9a9a",
+  "hat": "none",
+  "build": "broad",
+  "outfit": "suit",
+  "gender": "m"
+ },
+ "burgwart": {
+  "coat": "#7A6A55",
+  "skin": "#e0b79a",
+  "hair": "#e8e6e0",
+  "hat": "none",
+  "build": "broad",
+  "outfit": "suit",
+  "gender": "m"
+ },
+ "rojda": {
+  "coat": "#5A5F66",
+  "skin": "#c99872",
+  "hair": "#2a1a14",
+  "hat": "none",
+  "build": "normal",
+  "outfit": "suit",
+  "gender": "w"
+ },
+ "swantje": {
+  "coat": "#3F6FB0",
+  "skin": "#f0cdb6",
+  "hair": "#d8b56a",
+  "hat": "none",
+  "build": "tall",
+  "outfit": "dress",
+  "gender": "w"
+ },
+ "achleitner": {
+  "coat": "#8C2F39",
+  "skin": "#eac3a6",
+  "hair": "#8a4a2f",
+  "hat": "cap",
+  "build": "normal",
+  "outfit": "suit",
+  "gender": "w"
+ },
+ "zirngibl": {
+  "coat": "#5E7F4E",
+  "skin": "#f0cfb4",
+  "hair": "#c08a4a",
+  "hat": "none",
+  "build": "broad",
+  "outfit": "suit",
+  "gender": "m"
+ },
+ "moser": {
+  "coat": "#3D5245",
+  "skin": "#e9bd98",
+  "hair": "#b9b4aa",
+  "hat": "cap",
+  "build": "broad",
+  "outfit": "suit",
+  "gender": "m",
+  "clothing": "Grüne Uniformjacke, Schirmmütze",
+  "feature": "Großer Schreibblock"
+ },
+ "tamme": {
+  "coat": "#C9A227",
+  "skin": "#e8c4a0",
+  "hair": "#c9a15a",
+  "hat": "cap",
+  "build": "tall",
+  "outfit": "suit",
+  "gender": "m"
+ },
+ "nachtweih": {
+  "coat": "#3F6C8F",
+  "skin": "#e9c6a8",
+  "hair": "#8f8a86",
+  "hat": "cap",
+  "build": "broad",
+  "outfit": "suit",
+  "gender": "m"
+ },
+ "sacht": {
+  "coat": "#6B7A8C",
+  "skin": "#efcfb6",
+  "hair": "#b9b4ab",
+  "hat": "bun",
+  "build": "slim",
+  "outfit": "dress",
+  "gender": "w"
+ },
+ "rosi": {
+  "coat": "#B0607A",
+  "skin": "#efcfb6",
+  "hair": "#eeeae3",
+  "hat": "none",
+  "build": "small",
+  "outfit": "dress",
+  "gender": "w",
+  "clothing": "Altrosa Strickjacke über hellem Kleid",
+  "feature": "Brille"
+ },
+ "hopf": {
+  "coat": "#7b4b6a",
+  "skin": "#f0cdb2",
+  "hair": "#c9b08a",
+  "hat": "beret",
+  "build": "broad",
+  "outfit": "dress",
+  "gender": "w"
+ },
+ "hilde": {
+  "coat": "#8E6BA8",
+  "skin": "#f2d2bd",
+  "hair": "#d9d6d0",
+  "hat": "bun",
+  "build": "small",
+  "outfit": "dress",
+  "gender": "w"
+ },
+ "hannes": {
+  "coat": "#E2A21F",
+  "skin": "#eec7a8",
+  "hair": "#8a4f2a",
+  "hat": "none",
+  "build": "broad",
+  "outfit": "suit",
+  "gender": "m"
+ },
+ "gisela": {
+  "coat": "#C23B66",
+  "skin": "#f3d8c6",
+  "hair": "#e6e2da",
+  "hat": "cloche",
+  "build": "slim",
+  "outfit": "dress",
+  "gender": "w"
+ },
+ "tarek": {
+  "coat": "#D98E2B",
+  "skin": "#c08a5e",
+  "hair": "#1f1a17",
+  "hat": "none",
+  "build": "tall",
+  "outfit": "suit",
+  "gender": "m"
+ },
+ "ruediger": {
+  "coat": "#5B6B3A",
+  "skin": "#dfb08e",
+  "hair": "#8d8a80",
+  "hat": "fedora",
+  "build": "broad",
+  "outfit": "suit",
+  "gender": "m"
+ },
+ "stiefel": {
+  "coat": "#20252B",
+  "skin": "#e2b18c",
+  "hair": "#efece4",
+  "hat": "cap",
+  "build": "small",
+  "outfit": "suit",
+  "gender": "m",
+  "clothing": "Schwarze Bergmannsuniform mit goldenen Knöpfen",
+  "feature": "Tuba"
+ },
+ "adnan": {
+  "coat": "#1A1A1A",
+  "skin": "#d6a982",
+  "hair": "#3b2a20",
+  "hat": "cap",
+  "build": "normal",
+  "outfit": "suit",
+  "gender": "m"
+ },
+ "kamil": {
+  "coat": "#A07C5A",
+  "skin": "#e6c3a0",
+  "hair": "#8a6b4a",
+  "hat": "none",
+  "build": "broad",
+  "outfit": "suit",
+  "gender": "m"
+ },
+ "thekla": {
+  "coat": "#7A2E4D",
+  "skin": "#f0c9ab",
+  "hair": "#8a3f24",
+  "hat": "none",
+  "build": "slim",
+  "outfit": "dress",
+  "gender": "w",
+  "clothing": "Beerenrotes Kleid, feste Schuhe",
+  "feature": "Klemmbrett"
+ },
+ "ilse": {
+  "coat": "#3F7F93",
+  "skin": "#f0c9a8",
+  "hair": "#9b9792",
+  "hat": "bun",
+  "build": "slim",
+  "outfit": "dress",
+  "gender": "w",
+  "clothing": "Hellblaue Kittelbluse, Lesebrille an einer Kette",
+  "feature": "Brille"
+ },
+ "theo": {
+  "coat": "#7A5C3E",
+  "skin": "#d9a884",
+  "hair": "#f4f1ea",
+  "hat": "cap",
+  "build": "small",
+  "outfit": "suit",
+  "gender": "m",
+  "clothing": "Kurzärmliges Hemd, Schirmmütze mit der Aufschrift Kasse",
+  "feature": "Fernglas"
+ },
+ "goran": {
+  "coat": "#C4402F",
+  "skin": "#d59a72",
+  "hair": "#2b2523",
+  "hat": "none",
+  "build": "broad",
+  "outfit": "suit",
+  "gender": "m",
+  "clothing": "Weißes Hemd mit rotem Aufdruck, kurze Hose, Trillerpfeife"
+ },
+ "dorle": {
+  "coat": "#2D6FA8",
+  "skin": "#c98d66",
+  "hair": "#e9e4da",
+  "hat": "none",
+  "build": "slim",
+  "outfit": "dress",
+  "gender": "w",
+  "clothing": "Dunkelblauer Badeanzug, Bademantel mit einem gestickten Vogel"
+ },
+ "stolze": {
+  "coat": "#6D3F72",
+  "skin": "#efc7a6",
+  "hair": "#5a3327",
+  "hat": "none",
+  "build": "tall",
+  "outfit": "dress",
+  "gender": "w",
+  "clothing": "Violettes Kostüm, Aktenmappe, spitze Schuhe",
+  "feature": "Klemmbrett"
+ },
+ "bibi": {
+  "coat": "#E39A2D",
+  "skin": "#a8683f",
+  "hair": "#1d1512",
+  "hat": "none",
+  "build": "broad",
+  "outfit": "dress",
+  "gender": "w",
+  "clothing": "Gelbe Schürze, Kopftuch, große Ohrringe"
+ },
+ "rui": {
+  "coat": "#2F8F83",
+  "skin": "#a8683f",
+  "hair": "#1d1512",
+  "hat": "none",
+  "build": "slim",
+  "outfit": "suit",
+  "gender": "m",
+  "clothing": "Grünes Vereinshemd, kurze Hose, Stoppuhr um den Hals",
+  "feature": "Notizblock"
+ },
+ "emil": {
+  "coat": "#4C9A5B",
+  "skin": "#f3cdae",
+  "hair": "#c9873d",
+  "hat": "none",
+  "build": "child",
+  "outfit": "suit",
+  "gender": "m",
+  "clothing": "Grüne Badehose, Handtuch mit Fröschen um den Hals"
+ },
+ "jette": {
+  "coat": "#C2572B",
+  "skin": "#efc8a8",
+  "hair": "#4a3626",
+  "hat": "none",
+  "build": "child",
+  "outfit": "suit",
+  "gender": "w",
+  "clothing": "Roter Badeanzug, darüber ein Hemd ihres Vaters"
+ },
+ "hein": {
+  "coat": "#6B4F3A",
+  "skin": "#d9a27c",
+  "hair": "#f2efe8",
+  "hat": "beret",
+  "build": "small",
+  "outfit": "suit",
+  "gender": "m",
+  "clothing": "Alter Rollkragenpullover, Hosenträger"
+ },
+ "ohlsen": {
+  "coat": "#3E4C59",
+  "skin": "#eec3a0",
+  "hair": "#8d8a84",
+  "hat": "cap",
+  "build": "normal",
+  "outfit": "suit",
+  "gender": "w",
+  "clothing": "Graue Uniformjacke, Schirmmütze",
+  "feature": "Klemmbrett"
+ },
+ "rahimi": {
+  "coat": "#8E2F3C",
+  "skin": "#c98f63",
+  "hair": "#2b2320",
+  "hat": "none",
+  "build": "broad",
+  "outfit": "suit",
+  "gender": "m",
+  "clothing": "Granatrote Weste, weißes Hemd, aufgekrempelte Ärmel"
+ },
+ "kapitaenin": {
+  "coat": "#2E7D6B",
+  "skin": "#6b4329",
+  "hair": "#1f1713",
+  "hat": "none",
+  "build": "normal",
+  "outfit": "suit",
+  "gender": "w",
+  "clothing": "Flaggengrüner Blazer, helles Tuch",
+  "feature": "Kopfhörer"
+ },
+ "wiebke": {
+  "coat": "#C2572B",
+  "skin": "#f1c9a5",
+  "hair": "#c98b3a",
+  "hat": "bun",
+  "build": "broad",
+  "outfit": "dress",
+  "gender": "w",
+  "clothing": "Gestreifte Bluse, lange Schürze"
+ },
+ "enzo": {
+  "coat": "#2F6DA3",
+  "skin": "#cf9a6c",
+  "hair": "#ece8e1",
+  "hat": "none",
+  "build": "slim",
+  "outfit": "suit",
+  "gender": "m"
+ },
+ "rieke": {
+  "coat": "#d9a92c",
+  "skin": "#f0c8a6",
+  "hair": "#7a3f22",
+  "hat": "none",
+  "build": "slim",
+  "outfit": "suit",
+  "gender": "w"
+ },
+ "grabowski": {
+  "coat": "#4a4038",
+  "skin": "#e6bd9b",
+  "hair": "#e6e2da",
+  "hat": "beret",
+  "build": "tall",
+  "outfit": "suit",
+  "gender": "m"
+ },
+ "mandel": {
+  "coat": "#e8d9c0",
+  "skin": "#f0c9a8",
+  "hair": "#a35a2a",
+  "hat": "bun",
+  "build": "broad",
+  "outfit": "dress",
+  "gender": "w"
+ },
+ "konstantin": {
+  "coat": "#5a2338",
+  "skin": "#eac6a8",
+  "hair": "#6f6a63",
+  "hat": "none",
+  "build": "tall",
+  "outfit": "suit",
+  "gender": "m"
+ },
+ "ottilie": {
+  "coat": "#7a5f8c",
+  "skin": "#efd2ba",
+  "hair": "#eae6df",
+  "hat": "strohhut",
+  "build": "small",
+  "outfit": "dress",
+  "gender": "w"
+ },
+ "lorenz": {
+  "coat": "#274B63",
+  "skin": "#dca57e",
+  "hair": "#e9e6de",
+  "hat": "cap",
+  "build": "tall",
+  "outfit": "suit",
+  "gender": "m",
+  "clothing": "Dunkelblaue Jacke mit alten Messingknöpfen, helles Hemd"
+ },
+ "hedwig": {
+  "coat": "#B4513A",
+  "skin": "#f0c8a6",
+  "hair": "#a9a49b",
+  "hat": "bun",
+  "build": "broad",
+  "outfit": "dress",
+  "gender": "w",
+  "clothing": "Ziegelrotes Sommerkleid, graue Strickjacke",
+  "feature": "Handtasche"
+ },
+ "maike": {
+  "coat": "#D9912E",
+  "skin": "#f2cdae",
+  "hair": "#6a4327",
+  "hat": "ponytail",
+  "build": "slim",
+  "outfit": "suit",
+  "gender": "w",
+  "clothing": "Schwarze Arbeitshose, gelbes Hemd, Werkzeuggürtel",
+  "feature": "Stirnlampe"
+ },
+ "taube": {
+  "coat": "#7B7F6A",
+  "skin": "#ecc3a0",
+  "hair": "#57504a",
+  "hat": "none",
+  "build": "small",
+  "outfit": "suit",
+  "gender": "m",
+  "clothing": "Grauer Reiseanzug, gestreifte Krawatte",
+  "feature": "Brille"
+ },
+ "pohl": {
+  "coat": "#4A3B78",
+  "skin": "#eec4a4",
+  "hair": "#3f3a3a",
+  "hat": "none",
+  "build": "tall",
+  "outfit": "suit",
+  "gender": "w",
+  "clothing": "Violetter Hosenanzug, heller Schal",
+  "feature": "Notizbuch. Stoppuhr"
+ },
+ "kraut": {
+  "coat": "#C9762B",
+  "skin": "#f0c4a0",
+  "hair": "#b5652f",
+  "hat": "none",
+  "build": "normal",
+  "outfit": "suit",
+  "gender": "m",
+  "clothing": "Orange Regenjacke, kurze Hose"
+ },
+ "mimi": {
+  "coat": "#D46A8C",
+  "skin": "#f3cdae",
+  "hair": "#d98a45",
+  "hat": "bun",
+  "build": "child",
+  "outfit": "dress",
+  "gender": "w",
+  "clothing": "Rosa Nachthemd, Schwimmweste"
+ },
+ "kessler": {
+  "coat": "#4A5F86",
+  "skin": "#e4b997",
+  "hair": "#cfcac0",
+  "hat": "none",
+  "build": "tall",
+  "outfit": "suit",
+  "gender": "m",
+  "clothing": "Graue Strickjacke, blaues Hemd, Kreide am Ärmel",
+  "feature": "Brille"
+ },
+ "sandig": {
+  "coat": "#7C3F58",
+  "skin": "#efc8a9",
+  "hair": "#6b4a35",
+  "hat": "bun",
+  "build": "slim",
+  "outfit": "dress",
+  "gender": "w",
+  "clothing": "Weinrotes Kostüm, Lesebrille im Haar",
+  "feature": "Brille"
+ },
+ "holger": {
+  "coat": "#C79A2B",
+  "skin": "#dba783",
+  "hair": "#7d6a55",
+  "hat": "none",
+  "build": "broad",
+  "outfit": "suit",
+  "gender": "m",
+  "clothing": "Blaue Latzhose, graues Hemd, gelbe Farbe an den Händen",
+  "feature": "Schraubenzieher"
+ },
+ "hedda": {
+  "coat": "#D09A2C",
+  "skin": "#ecd0ba",
+  "hair": "#f1ede6",
+  "hat": "bun",
+  "build": "slim",
+  "outfit": "dress",
+  "gender": "w",
+  "clothing": "Senfgelbe Strickjacke über langem Kleid",
+  "feature": "Brille an einer Kette"
+ },
+ "habicht": {
+  "coat": "#7B3F3A",
+  "skin": "#edc9ae",
+  "hair": "#e6e2da",
+  "hat": "none",
+  "build": "tall",
+  "outfit": "suit",
+  "gender": "m",
+  "clothing": "Rostrote Weste über weißem Hemd, Fliege"
+ },
+ "pfannstiel": {
+  "coat": "#7A2C54",
+  "skin": "#ecc7a8",
+  "hair": "#3a2f2a",
+  "hat": "none",
+  "build": "tall",
+  "outfit": "suit",
+  "gender": "m"
+ },
+ "krall": {
+  "coat": "#4E6B52",
+  "skin": "#dfb591",
+  "hair": "#7a5a38",
+  "hat": "cap",
+  "build": "broad",
+  "outfit": "suit",
+  "gender": "m"
+ },
+ "frank": {
+  "coat": "#c2a878",
+  "skin": "#e2ae88",
+  "hair": "#e6e2da",
+  "hat": "none",
+  "build": "tall",
+  "outfit": "suit",
+  "gender": "m",
+  "clothing": "Beige Windjacke über Hemd, Cowboystiefel"
+ }
+}

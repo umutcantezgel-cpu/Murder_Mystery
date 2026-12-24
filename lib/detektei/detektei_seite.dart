@@ -14,6 +14,7 @@ import '../altstadt/stand.dart';
 import '../app/rechner.dart';
 import '../app/router.dart';
 import '../beschattung/auftrag.dart';
+import '../buero/seite.dart' show BueroSeite;
 import '../einsatz/einsatz.dart';
 import '../geschichte/geschichte.dart';
 import '../karten/katalog_laden.dart';
@@ -49,7 +50,7 @@ class DetekteiSeite extends StatefulWidget {
   static Future<void> vorladen() async {
     try {
       final (akten, _, _, _) = await _DetekteiSeiteState._laden();
-      final ids = ['haelfte', 'nacht', 'strasse', 'altstadt', 'puppenhaus', for (final a in akten) a.id];
+      final ids = ['haelfte', 'nacht', 'strasse', 'altstadt', 'buero', 'puppenhaus', for (final a in akten) a.id];
       void hole(String pfad) => AssetImage(pfad)
           .resolve(ImageConfiguration.empty)
           .addListener(ImageStreamListener((bild, _) => bild.dispose(), onError: (_, _) {}));
@@ -215,6 +216,17 @@ class _DetekteiSeiteState extends State<DetekteiSeite> {
     );
   }
 
+  /// Das eigene Büro, sobald das erste Kapitel gelöst ist.
+  Filmtitel _buero(L l, MetaStore meta) => Filmtitel(
+    id: 'buero',
+    titel: l.buero_titel,
+    zeile: l.buero_unter,
+    marke: l.buero_marke,
+    spielen: () => context.go(Routes.buero),
+    spielenText: l.buero_eintreten,
+    vermerk: meta.ermittlungFertig(BueroSeite.ab) == null ? l.buero_ab : null,
+  );
+
   /// Das Puppenhaus: gleich in die nächste offene Nacht, alle Häuser auf ihrer Seite.
   Filmtitel _puppenhaus(L l, MetaStore meta) {
     final geloest = meta.naechte.length;
@@ -236,6 +248,7 @@ class _DetekteiSeiteState extends State<DetekteiSeite> {
     if (naechte.isNotEmpty) _einsaetze(l, naechte, meta),
     if (auftraege.isNotEmpty) _beschattungen(l, auftraege, meta),
     if (auftraege.isNotEmpty) _altstadt(l, meta),
+    if (g != null && g.kapitel.isNotEmpty) _buero(l, meta),
     _puppenhaus(l, meta),
     for (final (i, a) in akten.indexed)
       Filmtitel(

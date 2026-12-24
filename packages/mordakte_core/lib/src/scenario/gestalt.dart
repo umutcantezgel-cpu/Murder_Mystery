@@ -261,6 +261,16 @@ const gestaltHoehen = <String, double>{
   'mus_stehleiter': 1.47,
   'mus_regeneimer': 0.4,
   'mus_laubhaufen': 0.36,
+  // Dein Büro (nur zum Einrichten, darum ohne Regel)
+  'buero_puppenhaus': 1.46,
+  'buero_aquarium': 1.06,
+  'buero_eisenbahn': 0.86,
+  'buero_hundekorb': 0.34,
+  'buero_schneekugel': 1.2,
+  'buero_teewagen': 0.92,
+  'buero_vogel': 1.55,
+  'buero_kakteen': 0.95,
+  'buero_schneemann': 1.36,
   // Schule
   'schul_tisch': 0.64,
   'schul_tafel': 1.42,

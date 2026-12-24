@@ -65,7 +65,11 @@ abstract class WeltSzene implements GameSession, SzenenErweiterung, SzenenMitspi
   List<Offset> _kameraZiele = const [];
 
   /// Raster der Karte: Kollision der Wege und freie Plätze zum Beiseiterücken.
-  late final TileGrid raster = TileGrid(daten.szenario.map);
+  late final TileGrid raster = TileGrid(laufkarte);
+
+  /// Die Karte, nach der man läuft; Vorgabe: die des Schauplatzes.
+  @protected
+  MapDef get laufkarte => daten.szenario.map;
 
   /// Pose des eigenen Detektivs in Kachelkoordinaten.
   @protected
