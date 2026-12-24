@@ -46,6 +46,7 @@ const _saetze = <String, List<(String, String)>>{
   'glassplitter': [('Vorsicht, scharf. Sonst nichts.', 'Careful, sharp. Nothing else.')],
   'gluehbirne': [('Eine Glühbirne. Durchgebrannt.', 'A light bulb. Blown.')],
   'halbblatt': [('Ein Blatt Papier. Nur Geschäftliches.', 'A sheet of paper. Nothing but business.')],
+  'handy': [('Ein Handy. Gesperrt, wie es sich gehört.', 'A phone. Locked, as it should be.'), ('Noch eins. Der Akku ist fast leer.', 'Another one. The battery is almost flat.')],
   'handschuh': [('Ein Handschuh. Er sucht den zweiten.', 'A glove. It is looking for its partner.')],
   'hutschleife': [('Eine Hutschleife. Der Hut ist ausgegangen.', 'A hat ribbon. The hat has gone out.')],
   'kamm': [('Ein Kamm. Zwei Zinken fehlen.', 'A comb. Two teeth are missing.')],
