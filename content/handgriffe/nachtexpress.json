@@ -31,7 +31,7 @@
         "titel": "Der Kanonenofen",
         "auftrag": "Die Asche ist noch warm. Nimm den Pinsel.",
         "grund": "metall",
-        "rahmen": "kiste",
+        "rahmen": "ofen",
         "belag": "asche",
         "grundfarbe": "34333A",
         "funde": [
@@ -145,18 +145,17 @@
         "handgriff": "nahaufnahme",
         "titel": "Der Schrank der Gräfin",
         "auftrag": "Schwere Pelze. Schieb sie beiseite.",
-        "grund": "dielen",
+        "grund": "schrank",
         "licht": "dunkel",
-        "rahmen": "schublade",
         "funde": [
           {"id": "buendel", "was": "buendel", "x": 52, "y": 58, "fakt": "f_fundort_countess", "gross": 1.4, "dreh": -7, "name": "Ein dickes Bündel", "text": "Inhaberobligationen. Sie tragen Lindqvists Stempel."},
           {"id": "pulver", "was": "pulver", "x": 52, "y": 58, "ohne": "f_fundort_countess", "gross": 1.8, "farbe": "E8E6EE", "name": "Mottenpulver", "text": "Sonst nur Pelze."}
         ],
         "dinge": [
-          {"was": "pelz", "lose": true, "ueber": "buendel", "gross": 1.15, "fakt": "f_fundort_countess"},
-          {"was": "pelz", "lose": true, "ueber": "pulver", "gross": 1.15, "ohne": "f_fundort_countess"},
-          {"was": "pelz", "lose": true, "x": 32, "y": 36, "farbe": "2E2422"},
-          {"was": "pelz", "lose": true, "x": 70, "y": 34, "farbe": "8A6446"}
+          {"was": "pelzmantel", "lose": true, "ueber": "buendel", "gross": 1.05, "fakt": "f_fundort_countess"},
+          {"was": "pelzmantel", "lose": true, "ueber": "pulver", "gross": 1.05, "ohne": "f_fundort_countess"},
+          {"was": "pelzmantel", "lose": true, "x": 30, "y": 36, "farbe": "2E2422"},
+          {"was": "pelzmantel", "lose": true, "x": 74, "y": 34, "farbe": "8A6446"}
         ]
       }
     ],
@@ -165,10 +164,9 @@
         "handgriff": "nahaufnahme",
         "titel": "Im Klavier",
         "auftrag": "Hinter den Hämmern liegt dicker Staub.",
-        "grund": "dielen",
-        "rahmen": "schublade",
+        "grund": "klavier",
         "belag": "staub",
-        "grundfarbe": "5A3A22",
+        "grundfarbe": "4A2A18",
         "funde": [
           {"id": "buendel", "was": "buendel", "x": 52, "y": 54, "fakt": "f_fundort_singer", "sicht": "pinsel", "gross": 1.4, "dreh": 6, "name": "Ein dickes Bündel", "text": "Inhaberobligationen. Sie tragen Lindqvists Stempel."},
           {"id": "gabel", "was": "stimmgabel", "x": 52, "y": 54, "ohne": "f_fundort_singer", "sicht": "pinsel", "gross": 1.5, "dreh": -14, "name": "Eine Stimmgabel", "text": "Sie summt leise, wenn du sie anstößt."}
@@ -187,7 +185,7 @@
         "titel": "Der kalte Herd",
         "auftrag": "Sieh in der Asche nach.",
         "grund": "metall",
-        "rahmen": "kiste",
+        "rahmen": "ofen",
         "belag": "asche",
         "grundfarbe": "34333A",
         "funde": [
@@ -203,18 +201,16 @@
         "handgriff": "nahaufnahme",
         "titel": "Die Reiseschreibmaschine",
         "auftrag": "Schau unter den Deckel.",
-        "grund": "metall",
-        "grundfarbe": "2F3338",
+        "grund": "schreibmaschine",
         "funde": [
-          {"id": "buendel", "was": "buendel", "x": 50, "y": 54, "fakt": "f_fundort_secretary", "gross": 1.3, "dreh": 0, "name": "Ein flaches Bündel", "text": "Inhaberobligationen. Sie tragen Lindqvists Stempel."},
-          {"id": "band", "was": "farbband", "x": 50, "y": 54, "ohne": "f_fundort_secretary", "gross": 1.2, "name": "Farbbänder", "text": "Daneben liegt nur Löschpapier."}
+          {"id": "buendel", "was": "buendel", "x": 50, "y": 40, "fakt": "f_fundort_secretary", "gross": 1.3, "dreh": 0, "name": "Ein flaches Bündel", "text": "Inhaberobligationen. Sie tragen Lindqvists Stempel."},
+          {"id": "band", "was": "farbband", "x": 50, "y": 40, "ohne": "f_fundort_secretary", "gross": 1.2, "name": "Farbbänder", "text": "Daneben liegt nur Löschpapier."}
         ],
         "dinge": [
           {"was": "papiere", "lose": true, "ueber": "buendel", "farbe": "E8C9C4", "fakt": "f_fundort_secretary"},
           {"was": "papiere", "lose": true, "ueber": "band", "farbe": "E8C9C4", "ohne": "f_fundort_secretary"},
-          {"was": "schraube", "x": 16, "y": 16},
-          {"was": "schraube", "x": 84, "y": 16},
-          {"was": "bleistift", "x": 50, "y": 90, "dreh": 3}
+          {"was": "radiergummi", "x": 6, "y": 30},
+          {"was": "bleistift", "x": 95, "y": 64, "dreh": 82}
         ]
       }
     ],
@@ -223,22 +219,20 @@
         "handgriff": "nahaufnahme",
         "titel": "Das Fenster von Abteil 7",
         "auftrag": "Vereist, mit einem Sprung. Such den Rahmen ab.",
-        "grund": "dielen",
-        "grundfarbe": "5E4632",
+        "grund": "eisfenster",
+        "grundfarbe": "7A5234",
         "werkzeuge": ["lupe"],
         "funde": [
-          {"id": "riegel", "was": "eis", "x": 34, "y": 34, "gross": 1.8, "name": "Der Riegel ist vereist", "text": "Das Fenster stand in der Nacht einen Spalt offen."},
-          {"id": "faser", "was": "faden", "x": 70, "y": 60, "fakt": "f_k_countess", "sicht": "lupe", "gross": 0.7, "farbe": "8A1830", "name": "Eine Seidenfaser", "text": "Dunkelrot. Daran hängt ein gesticktes Krönchen."},
-          {"id": "oel", "was": "fleck", "x": 70, "y": 60, "fakt": "f_k_watchmaker", "sicht": "lupe", "gross": 0.3, "farbe": "D9B04A", "name": "Ein Tropfen Öl", "text": "Feines Uhrenöl."},
-          {"id": "farbe", "was": "fleck", "x": 70, "y": 60, "fakt": "f_k_secretary", "sicht": "lupe", "gross": 0.5, "farbe": "6A3FA0", "name": "Ein violetter Fleck", "text": "Wie von einem alten Farbband."},
-          {"id": "staub", "was": "pulver", "x": 70, "y": 60, "ohne": ["f_k_countess", "f_k_watchmaker", "f_k_secretary"], "sicht": "lupe", "gross": 0.6, "farbe": "E6ECF2", "name": "Schnee und feiner Staub", "text": "Sie kleben am Rahmen."}
+          {"id": "riegel", "was": "eisriegel", "x": 50, "y": 39, "gross": 1.25, "dreh": 0, "name": "Der Riegel ist vereist", "text": "Das Fenster stand in der Nacht einen Spalt offen."},
+          {"id": "faser", "was": "faden", "x": 50, "y": 76, "fakt": "f_k_countess", "sicht": "lupe", "gross": 0.7, "farbe": "8A1830", "name": "Eine Seidenfaser", "text": "Dunkelrot. Daran hängt ein gesticktes Krönchen."},
+          {"id": "oel", "was": "fleck", "x": 50, "y": 76, "fakt": "f_k_watchmaker", "sicht": "lupe", "gross": 0.3, "farbe": "D9B04A", "name": "Ein Tropfen Öl", "text": "Feines Uhrenöl."},
+          {"id": "farbe", "was": "fleck", "x": 50, "y": 76, "fakt": "f_k_secretary", "sicht": "lupe", "gross": 0.5, "farbe": "6A3FA0", "name": "Ein violetter Fleck", "text": "Wie von einem alten Farbband."},
+          {"id": "staub", "was": "pulver", "x": 50, "y": 76, "ohne": ["f_k_countess", "f_k_watchmaker", "f_k_secretary"], "sicht": "lupe", "gross": 0.6, "farbe": "E6ECF2", "name": "Schnee und feiner Staub", "text": "Sie kleben am Rahmen."}
         ],
         "dinge": [
-          {"was": "eis", "x": 22, "y": 44, "gross": 1.1},
-          {"was": "eis", "x": 46, "y": 24, "gross": 0.9},
-          {"was": "eis", "x": 80, "y": 18, "gross": 1.2},
-          {"was": "glassplitter", "x": 54, "y": 80, "text": "Die Scheibe hat einen Sprung."},
-          {"was": "fleck", "x": 28, "y": 74, "gross": 1.5, "farbe": "BFD6E4"}
+          {"was": "sprung", "x": 71, "y": 26, "gross": 1, "text": "Die Scheibe hat einen Sprung."},
+          {"was": "glassplitter", "x": 72, "y": 95, "dreh": 4, "text": "Winzige Splitter aus der Scheibe."},
+          {"was": "fleck", "x": 32, "y": 95, "gross": 0.8, "farbe": "BFD6E4", "text": "Schmelzwasser."}
         ]
       }
     ],

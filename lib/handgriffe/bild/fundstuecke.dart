@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
 
+import '../../ui/pfade.dart';
 import 'stift.dart';
 
 part 'fundstuecke_papier.dart';

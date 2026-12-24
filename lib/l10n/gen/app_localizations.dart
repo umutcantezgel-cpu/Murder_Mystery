@@ -3430,7 +3430,7 @@ abstract class L {
   /// No description provided for @party_zug_pech_szene.
   ///
   /// In de, this message translates to:
-  /// **'Die Spur verläuft sich kurz. Die Quelle bleibt dieselbe. Glück im Unglück: eine Marke!'**
+  /// **'Dieser Versuch geht schief. Die Spur bleibt aber da, und zum Trost gibt es eine Marke.'**
   String get party_zug_pech_szene;
 
   /// No description provided for @party_zug_nochmal.
@@ -3466,7 +3466,7 @@ abstract class L {
   /// No description provided for @party_zug_wahl_bindung.
   ///
   /// In de, this message translates to:
-  /// **'Geht der Wurf schief, versuchst du es an derselben Stelle noch einmal.'**
+  /// **'Geht der Wurf schief, versuchst du es hier noch einmal.'**
   String get party_zug_wahl_bindung;
 
   /// No description provided for @logo_stamp.
@@ -11509,6 +11509,12 @@ abstract class L {
   /// **'Der ist noch locker. Ein anderer Stift klemmt.'**
   String get handgriff_dietrich_locker;
 
+  /// Schlossknacken: dieser Stift ist dran
+  ///
+  /// In de, this message translates to:
+  /// **'Dieser klemmt. Schieb ihn weiter, bis es klickt.'**
+  String get handgriff_dietrich_klemmt;
+
   /// Schlossknacken: der Stift ist hoch genug
   ///
   /// In de, this message translates to:
@@ -17897,6 +17903,12 @@ abstract class L {
   /// **'Ja, das mache ich'**
   String get party_solo_karte_ja;
 
+  /// Abend allein: Überschrift nach einem Wurf mit Pech (am Tisch „Tischruf“)
+  ///
+  /// In de, this message translates to:
+  /// **'Wie geht es weiter?'**
+  String get party_solo_nach_pech;
+
   /// Abend allein: letzter Satz unter dem Schlussbild
   ///
   /// In de, this message translates to:
@@ -18940,6 +18952,12 @@ abstract class L {
   /// In de, this message translates to:
   /// **'{name, select, absatz{Spitze Absätze} stiefel{Schwere Stiefel} schlappen{Pantoffeln} gummi{Quietschende Gummisohlen} holz{Hohles Holz} schlurf{Schleifende Sohlen} nagel{Genagelte Schuhe} barfuss{Nackte Füße} pfote{Pfoten mit Krallen} sandale{Leichte Sandalen} leder{Knarzendes Leder} sporn{Stiefel mit Schnallen} rad{Ein quietschendes Rad} socke{Socken} stock{Ein Stock} tuer{Eine Tür} other{Ein Geräusch}}'**
   String ohr_klang(String name);
+
+  /// Bestätigen einer Entscheidung: was danach nicht mehr geht
+  ///
+  /// In de, this message translates to:
+  /// **'Das ist endgültig. Die anderen Möglichkeiten fallen in dieser Entscheidung dann weg.'**
+  String get party_karte_endgueltig;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

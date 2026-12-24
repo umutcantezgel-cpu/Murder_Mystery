@@ -7,6 +7,7 @@
         "auftrag": "In der Asche steckt Papier. Pinsle vorsichtig.",
         "grund": "stein",
         "belag": "asche",
+        "rahmen": "kamin",
         "grundfarbe": "4E4844",
         "werkzeuge": ["lupe"],
         "funde": [
@@ -123,6 +124,7 @@
         "auftrag": "Schwarze Flocken. Atme nicht zu fest.",
         "grund": "stein",
         "belag": "asche",
+        "rahmen": "kamin",
         "grundfarbe": "4E4844",
         "funde": [
           {"id": "boegen", "was": "brandrest", "x": 36, "y": 38, "sicht": "pinsel", "gross": 1.7, "name": "Verkohlte Briefbögen", "text": "Sie zerfallen fast unter dem Pinsel."},
@@ -163,21 +165,23 @@
         "handgriff": "nahaufnahme",
         "titel": "Der Geschirrschrank",
         "auftrag": "Schau auch hinter den Silberkasten.",
-        "grund": "dielen",
-        "rahmen": "schublade",
+        "grund": "regal",
         "funde": [
           {"id": "ring", "was": "siegelring", "x": 54, "y": 40, "fakt": "f_fundort_butler", "gross": 2, "name": "Ein Siegelring", "text": "Er gehört Lord Edmund."},
-          {"id": "staub", "was": "staubrand", "x": 54, "y": 40, "ohne": "f_fundort_butler", "gross": 1.2, "name": "Nur Staub", "text": "Hinter dem Silberkasten liegt nichts."}
+          {"id": "staub", "was": "staubstreifen", "x": 54, "y": 40, "ohne": "f_fundort_butler", "name": "Nur Staub", "text": "Hinter dem Silberkasten liegt nichts."}
         ],
         "dinge": [
-          {"was": "schachtel", "lose": true, "ueber": "ring", "gross": 2.1, "farbe": "AEB4BA", "fakt": "f_fundort_butler"},
-          {"was": "schachtel", "lose": true, "ueber": "staub", "gross": 2.1, "farbe": "AEB4BA", "ohne": "f_fundort_butler"},
-          {"was": "teller", "x": 22, "y": 74},
-          {"was": "teller", "x": 26, "y": 78},
-          {"was": "teller", "x": 48, "y": 80},
-          {"was": "tasse", "x": 76, "y": 74},
-          {"was": "tasse", "x": 88, "y": 62, "gross": 0.9},
-          {"was": "loeffel", "x": 18, "y": 18, "dreh": 20}
+          {"was": "silberkasten", "lose": true, "ueber": "ring", "gross": 1.1, "fakt": "f_fundort_butler"},
+          {"was": "silberkasten", "lose": true, "ueber": "staub", "gross": 1.1, "ohne": "f_fundort_butler"},
+          {"was": "teller", "x": 16, "y": 74},
+          {"was": "teller", "x": 34, "y": 78},
+          {"was": "teller", "x": 52, "y": 80},
+          {"was": "teetasse", "x": 74, "y": 74, "gross": 1.2},
+          {"was": "teetasse", "x": 90, "y": 80, "gross": 1.2},
+          {"was": "teetasse", "x": 30, "y": 20, "gross": 1.2},
+          {"was": "teetasse", "x": 48, "y": 20, "gross": 1.2},
+          {"was": "teetasse", "x": 66, "y": 20, "gross": 1.2},
+          {"was": "loeffel", "x": 88, "y": 20, "dreh": 2}
         ]
       }
     ],

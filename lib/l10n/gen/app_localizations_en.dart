@@ -1926,7 +1926,7 @@ class LEn extends L {
 
   @override
   String get party_zug_pech_szene =>
-      'The trail goes cold for a moment. The source stays the same. Luck in bad luck: a token!';
+      'This attempt fails. The trail is still there, and you get a token as a consolation.';
 
   @override
   String get party_zug_nochmal => 'Second try · 3 night minutes';
@@ -1946,7 +1946,7 @@ class LEn extends L {
 
   @override
   String get party_zug_wahl_bindung =>
-      'If the roll goes wrong, you try again in the same spot.';
+      'If the roll goes wrong, you try again here.';
 
   @override
   String get logo_stamp => 'Unsolved';
@@ -6831,6 +6831,10 @@ class LEn extends L {
       'That one is still loose. Another pin is binding.';
 
   @override
+  String get handgriff_dietrich_klemmt =>
+      'This one is binding. Keep pushing until it clicks.';
+
+  @override
   String get handgriff_dietrich_klick => 'Click. Let go now.';
 
   @override
@@ -10960,6 +10964,9 @@ class LEn extends L {
   String get party_solo_karte_ja => 'Yes, I’ll do that';
 
   @override
+  String get party_solo_nach_pech => 'What happens next?';
+
+  @override
   String get party_solo_dank =>
       'Thank you for investigating and shuddering along.';
 
@@ -11608,4 +11615,8 @@ class LEn extends L {
     });
     return '$_temp0';
   }
+
+  @override
+  String get party_karte_endgueltig =>
+      'This is final. The other options are then gone for this decision.';
 }

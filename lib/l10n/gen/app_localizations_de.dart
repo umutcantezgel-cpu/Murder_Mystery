@@ -1938,7 +1938,7 @@ class LDe extends L {
 
   @override
   String get party_zug_pech_szene =>
-      'Die Spur verläuft sich kurz. Die Quelle bleibt dieselbe. Glück im Unglück: eine Marke!';
+      'Dieser Versuch geht schief. Die Spur bleibt aber da, und zum Trost gibt es eine Marke.';
 
   @override
   String get party_zug_nochmal => 'Nochmal · 3 Nachtminuten';
@@ -1958,7 +1958,7 @@ class LDe extends L {
 
   @override
   String get party_zug_wahl_bindung =>
-      'Geht der Wurf schief, versuchst du es an derselben Stelle noch einmal.';
+      'Geht der Wurf schief, versuchst du es hier noch einmal.';
 
   @override
   String get logo_stamp => 'Ungelöst';
@@ -6852,6 +6852,10 @@ class LDe extends L {
       'Der ist noch locker. Ein anderer Stift klemmt.';
 
   @override
+  String get handgriff_dietrich_klemmt =>
+      'Dieser klemmt. Schieb ihn weiter, bis es klickt.';
+
+  @override
   String get handgriff_dietrich_klick => 'Klick. Jetzt loslassen.';
 
   @override
@@ -11003,6 +11007,9 @@ class LDe extends L {
   String get party_solo_karte_ja => 'Ja, das mache ich';
 
   @override
+  String get party_solo_nach_pech => 'Wie geht es weiter?';
+
+  @override
   String get party_solo_dank => 'Danke fürs Ermitteln und Mitgruseln.';
 
   @override
@@ -11653,4 +11660,8 @@ class LDe extends L {
     });
     return '$_temp0';
   }
+
+  @override
+  String get party_karte_endgueltig =>
+      'Das ist endgültig. Die anderen Möglichkeiten fallen in dieser Entscheidung dann weg.';
 }

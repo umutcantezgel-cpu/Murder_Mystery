@@ -130,6 +130,7 @@
         "auftrag": "Hier qualmt es noch. Pinsle den Ruß weg.",
         "grund": "stein",
         "belag": "asche",
+        "rahmen": "kamin",
         "grundfarbe": "5A524C",
         "funde": [
           {"id": "holz", "was": "scheit", "x": 34, "y": 34, "sicht": "pinsel", "gross": 1.5, "name": "Nasses Holz", "text": "So wird das nie ein Feuer."},

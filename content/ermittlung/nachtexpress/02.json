@@ -1466,14 +1466,14 @@
     "titel": "Die Scheibe mit dem Sprung",
     "auftrag": "Sieh dir den Sprung an, den Riegel und den Schnee davor.",
     "handgriff": "nahaufnahme",
-    "grund": "schnee",
-    "grundfarbe": "c9d6e2",
+    "grund": "eisfenster",
+    "grundfarbe": "7A5234",
     "funde": [
      {
       "was": "glassplitter",
-      "x": 44,
-      "y": 40,
-      "gross": 1.3,
+      "x": 74,
+      "y": 32,
+      "gross": 0.8,
       "dreh": 20,
       "sicht": "lupe",
       "id": "luecke",
@@ -1481,10 +1481,11 @@
       "text": "Am Rand des Sprungs fehlt ein Splitter, klein wie ein Reiskorn. Am Boden liegt er nicht."
      },
      {
-      "was": "kratzer",
-      "x": 70,
-      "y": 62,
-      "gross": 0.9,
+      "was": "eisriegel",
+      "x": 50,
+      "y": 39,
+      "gross": 1.25,
+      "dreh": 0,
       "sicht": "lupe",
       "id": "riegel",
       "name": "Der Riegel",
@@ -1499,6 +1500,13 @@
       "id": "schnee",
       "name": "Der Schnee draußen",
       "text": "Kein Abdruck. Nicht einmal ein Spatz war hier."
+     }
+    ],
+    "dinge": [
+     {
+      "was": "sprung",
+      "x": 71,
+      "y": 26
      }
     ]
    },

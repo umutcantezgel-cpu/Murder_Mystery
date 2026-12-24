@@ -521,7 +521,7 @@ class TischrufTafel extends StatelessWidget {
             // „Eine Marke dazu; danach Nochmal oder Umweg“ sagt sonst die Frage darunter noch einmal.
             Wurfwort(sitzung: s, wurf: wurf, gross: true, folge: verwischt || s.zug!.istAbstecher),
             const SizedBox(height: MMass.s16),
-            MGanzwortText(s.ui('ui.zug.tischruf'), style: t.ueberschrift.copyWith(fontSize: breit ? 32 : 23)),
+            MGanzwortText(s.ui(s.solo ? 'ui.solo.nach_pech' : 'ui.zug.tischruf'), style: t.ueberschrift.copyWith(fontSize: breit ? 32 : 23)),
             const SizedBox(height: MMass.s8),
             // „Dein Moment“ (Finale §3.4): Die Spur verwischt; der Tisch ruft nochmal oder einen Umweg.
             Text(s.ui(verwischt ? 'einfluss.verwischt' : 'ui.zug.pech_szene'), style: t.text),
