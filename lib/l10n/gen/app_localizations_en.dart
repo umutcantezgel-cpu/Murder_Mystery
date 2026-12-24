@@ -9214,7 +9214,7 @@ class LEn extends L {
 
   @override
   String get gemeinsam_voll =>
-      'The group is full. A chapter has room for four people at most.';
+      'The group is full. A chapter has room for four people, the table with the false alibi for eight.';
 
   @override
   String gemeinsam_warte_kapitel(String name) {
@@ -14027,6 +14027,157 @@ class LEn extends L {
   @override
   String get send_kein_ton =>
       'The sound is off. You can still broadcast: everything that is said appears here.';
+
+  @override
+  String get alibi_karte_frage =>
+      'One of them had no idea what it would be. Who?';
+
+  @override
+  String get alibi_karte_teilen => 'Send the sketch';
+
+  @override
+  String get alibi_jeder => 'Everyone on their own phone';
+
+  @override
+  String get alibi_jeder_text =>
+      'Up to eight people. Everyone gets their secret card on their own device, and you all draw on one shared sheet. If you are not in the same room, call each other as well.';
+
+  @override
+  String alibi_noch(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n more people and you can start.',
+      one: 'One more person and you can start.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String alibi_stellt_auf(String name) {
+    return '$name is choosing the rounds.';
+  }
+
+  @override
+  String get alibi_du_dran => 'It is your turn';
+
+  @override
+  String get alibi_du_mach => 'Act it out';
+
+  @override
+  String get alibi_du_antworte => 'Answer out loud, but do not be too precise.';
+
+  @override
+  String get alibi_du_vormachen => 'Everyone is watching. Not a word.';
+
+  @override
+  String get alibi_hoer_zu => 'Listen closely. Does it fit your card?';
+
+  @override
+  String get alibi_schau_zu =>
+      'Watch closely. Does this person know what it will be?';
+
+  @override
+  String get alibi_geantwortet => 'Answered';
+
+  @override
+  String get alibi_vorgemacht => 'Done';
+
+  @override
+  String get alibi_meine_karte => 'My card';
+
+  @override
+  String get alibi_karte_weg => 'Put the card away';
+
+  @override
+  String get alibi_deine_karte => 'Your card';
+
+  @override
+  String get alibi_deine_karte_text =>
+      'Hold your device so that nobody can read along.';
+
+  @override
+  String get alibi_du_gemerkt => 'Got it';
+
+  @override
+  String get alibi_du_zeichnest => 'You are drawing';
+
+  @override
+  String get alibi_strich_ab => 'Hand in the line';
+
+  @override
+  String get alibi_gleich_du => 'You are next.';
+
+  @override
+  String get alibi_urne => 'Your slip is in the box';
+
+  @override
+  String get alibi_ruht => 'Too few at the table';
+
+  @override
+  String get alibi_ruht_text =>
+      'With three people or more it goes on, exactly where you were.';
+
+  @override
+  String alibi_neu_gemischt(String name) {
+    return '$name has left and taken the false alibi along. There are new cards.';
+  }
+
+  @override
+  String get alibi_zuschauen =>
+      'You are in from the next round. Until then you may listen.';
+
+  @override
+  String get alibi_du_raetst => 'You may still guess';
+
+  @override
+  String alibi_raet_noch(String name) {
+    return '$name is still thinking.';
+  }
+
+  @override
+  String get alibi_fassung =>
+      'Your device has a different version of the game. Update all devices, then the cards will match.';
+
+  @override
+  String get alibi_andere_runden => 'Different rounds';
+
+  @override
+  String get alibi_ruf_aha => 'Aha!';
+
+  @override
+  String get alibi_ruf_nie => 'I do not believe you.';
+
+  @override
+  String get alibi_ruf_gut => 'Good answer.';
+
+  @override
+  String get alibi_ruf_ich => 'It was not me!';
+
+  @override
+  String get alibi_ruf_was => 'Wait, what?';
+
+  @override
+  String get alibi_ruf_verdacht => 'Very suspicious.';
+
+  @override
+  String get alibi_ruf_genau => 'That is how it was.';
+
+  @override
+  String get alibi_ruf_schnell => 'Hurry up!';
+
+  @override
+  String alibi_ruft(String name, String text) {
+    return '$name: $text';
+  }
+
+  @override
+  String get gemeinsam_zu_viele =>
+      'A chapter has room for four people at most. With more of you, “The False Alibi” is the game to play.';
+
+  @override
+  String get alibi_unter_jeder =>
+      'Three to eight people, everyone on their own phone.';
 
   @override
   String spurenweg_titel(String solo) {

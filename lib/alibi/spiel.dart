@@ -1,6 +1,6 @@
 import 'dart:ui' show Offset;
 
-import 'package:mordakte_core/mordakte_core.dart' show Rng;
+import 'package:mordakte_core/mordakte_core.dart' show LookDef, Rng;
 
 import 'vorrat.dart';
 
@@ -34,15 +34,29 @@ abstract final class Skizze {
     }
     return l;
   }
+
+  /// Der Strich bis zu dieser Länge.
+  static List<Offset> anfang(List<Offset> punkte, double laenge) {
+    if (punkte.isEmpty) return const [];
+    var rest = laenge;
+    final aus = [punkte.first];
+    for (var i = 1; i < punkte.length && rest > 0; i++) {
+      final weg = punkte[i] - punkte[i - 1], d = weg.distance;
+      aus.add(d <= rest ? punkte[i] : punkte[i - 1] + weg * (rest / d));
+      rest -= d;
+    }
+    return aus;
+  }
 }
 
 /// Wer am Tisch sitzt, und was sich über den Abend ansammelt.
 class Teilnehmer {
-  Teilnehmer(this.gast, this.name);
+  Teilnehmer(this.gast, this.name, [this.look = const LookDef()]);
 
-  /// Kennung des Gesichts ([Alibivorrat.leute]).
+  /// Kennung des Gesichts ([Alibivorrat.leute]) oder, wenn jeder am eigenen Gerät sitzt, der Person.
   final String gast;
   final String name;
+  LookDef look;
 
   /// Je Runde, wie viele Punkte dazukamen.
   final List<int> dazu = [];
@@ -56,7 +70,7 @@ class Teilnehmer {
 /// Eine Runde, fertig ausgeteilt.
 class Alibirunde {
   Alibirunde({required this.art, required this.falsch, this.ort, this.anderer, this.motiv, required this.rollen, required this.reihe, required this.auswahl, required int leute})
-    : stimmen = List.filled(leute, null);
+    : stimmen = List.filled(leute, null, growable: true);
 
   final Rundenart art;
 
@@ -99,7 +113,10 @@ class Alibirunde {
   bool get enttarnt => beschuldigt == falsch;
 }
 
-/// „Das falsche Alibi“: drei bis acht Leute an einem Gerät. Hier stehen die Regeln, die Seite zeigt nur, was gilt.
+/// „Das falsche Alibi“: drei bis acht Leute. Hier stehen die Regeln, die Seite zeigt nur, was gilt.
+///
+/// An einem Gerät geht alles der Reihe nach ([dran]). Hat jeder sein eigenes, tun alle zugleich, was zugleich geht
+/// (`gemeinsam/tisch.dart`).
 class Alibispiel {
   Alibispiel({required this.leute, required this.runden, required Set<Rundenart> arten, required this.vorrat, required int saat, Iterable<String> gehabt = const []})
     : _r = Rng(saat),
@@ -119,6 +136,10 @@ class Alibispiel {
   static const fuerTreffer = 2, fuersEntkommen = 3, fuersWissen = 2, fuerTrotzdem = 1;
 
   final List<Teilnehmer> leute;
+
+  /// Leere Plätze: Wer am eigenen Gerät spielt, kann gehen und wiederkommen.
+  final Set<int> leer = {};
+  List<int> get _besetzt => [for (var i = 0; i < leute.length; i++) if (!leer.contains(i)) i];
   final int runden;
   final List<Rundenart> arten;
   final Alibivorrat vorrat;
@@ -170,17 +191,17 @@ class Alibispiel {
 
   /// Wer das falsche Alibi noch nicht hatte, ist eher dran, sicher ist es nie.
   int _werLuegt() {
-    final gewicht = [for (final t in leute) 1 / (1 + 2 * t.falsch)];
+    final wer = _besetzt, gewicht = [for (final i in wer) 1 / (1 + 2 * leute[i].falsch)];
     var x = _r.nextDouble() * gewicht.reduce((a, b) => a + b);
     for (final (i, g) in gewicht.indexed) {
-      if ((x -= g) < 0) return i;
+      if ((x -= g) < 0) return wer[i];
     }
-    return leute.length - 1;
+    return wer.last;
   }
 
   /// Eine Reihenfolge, in der das falsche Alibi nur selten ganz vorn steht: Wer anfängt, hat noch nichts gehört.
   List<int> _mische(int falsch) {
-    final reihe = [for (var i = 0; i < leute.length; i++) i];
+    final reihe = _besetzt;
     _r.shuffle(reihe);
     if (reihe.first == falsch && _r.chance(0.7)) _r.shuffle(reihe);
     return reihe;
@@ -239,6 +260,16 @@ class Alibispiel {
     Alibirunde(:final ort) => vorrat.orte[ort!],
   };
 
+  /// Jemand setzt sich mitten im Spiel dazu, bekommt aber erst in der nächsten Runde eine Karte.
+  void setzDazu(Teilnehmer t) {
+    assert(leute.length < hoechstens);
+    leute.add(t..dazu.addAll(List.filled(phase == Alibiphase.stand ? runde + 1 : runde, 0)));
+    r.stimmen.add(null);
+  }
+
+  /// Dieselbe Runde noch einmal mit neuen Karten, zum Beispiel weil das falsche Alibi nach Hause gegangen ist.
+  void neueKarten() => _teileAus();
+
   void beginne() {
     assert(phase == Alibiphase.ansage);
     phase = Alibiphase.karten;
@@ -247,7 +278,10 @@ class Alibispiel {
   /// Die Karte ist gelesen, das Gerät wandert weiter.
   void gemerkt() {
     assert(phase == Alibiphase.karten);
-    if (++dran < leute.length) return;
+    if (++dran >= leute.length) alleGemerkt();
+  }
+
+  void alleGemerkt() {
     dran = 0;
     phase = r.art == Rundenart.skizze ? Alibiphase.zeichnen : Alibiphase.fragen;
   }
@@ -255,7 +289,7 @@ class Alibispiel {
   ({int? wen, Fragekarte karte}) get jetzt => r.fragen[frage];
 
   /// Nach der ersten Runde darf der Tisch genug gehört haben.
-  bool get genug => frage > leute.length;
+  bool get genug => frage > r.reihe.length;
 
   void naechsteFrage() {
     assert(phase == Alibiphase.fragen);
@@ -271,13 +305,18 @@ class Alibispiel {
   }
 
   /// Zu dritt und zu viert zeichnet jeder dreimal, sonst zweimal.
-  int get laeufe => leute.length < 5 ? 3 : 2;
-  int get zuege => laeufe * leute.length;
-  int get zeichnet => r.reihe[zug % leute.length];
+  int get laeufe => r.reihe.length < 5 ? 3 : 2;
+  int get zuege => laeufe * r.reihe.length;
+  int get zeichnet => r.reihe[zug % r.reihe.length];
 
   void zeichne(List<Offset> punkte) {
     assert(phase == Alibiphase.zeichnen);
     r.striche.add((wer: zeichnet, punkte: punkte));
+    keinStrich();
+  }
+
+  /// Der Stift geht weiter, ohne dass jemand gezeichnet hat.
+  void keinStrich() {
     if (++zug >= zuege) phase = Alibiphase.beraten;
   }
 
@@ -290,7 +329,11 @@ class Alibispiel {
   void stimme(int fuer) {
     assert(phase == Alibiphase.stimmen && fuer != dran);
     r.stimmen[dran] = fuer;
-    if (++dran < leute.length) return;
+    if (++dran >= leute.length) zaehleAus();
+  }
+
+  /// Wer nicht abgestimmt hat, zählt nicht mit.
+  void zaehleAus() {
     dran = 0;
     protokoll = _satz(switch (r.beschuldigt) { null => 'gleichstand', _ when r.enttarnt => 'enttarnt', _ => 'unschuldig' });
     phase = Alibiphase.auftritt;
@@ -314,8 +357,9 @@ class Alibispiel {
     schlusssatz = _satz(was == r.richtig ? 'geraten' : 'verraten');
   }
 
+  /// Ohne Tipp gilt der Ort als nicht gewusst.
   void nachDemRaten() {
-    assert(phase == Alibiphase.raten && r.geraten != null);
+    assert(phase == Alibiphase.raten);
     _werte();
   }
 
@@ -331,7 +375,7 @@ class Alibispiel {
             : 0,
       );
       t.verdacht += r.stimmen.where((s) => s == i).length;
-      if (i != r.falsch) traf ? t.treffer++ : t.daneben++;
+      if (i != r.falsch && r.stimmen[i] != null) traf ? t.treffer++ : t.daneben++;
     }
     falsch.falsch++;
     if (!enttarnt) falsch.entkommen++;

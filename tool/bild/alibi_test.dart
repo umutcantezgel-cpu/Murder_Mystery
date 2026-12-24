@@ -15,6 +15,7 @@ import 'package:mordakte/alibi/karte.dart';
 import 'package:mordakte/alibi/spiel.dart';
 import 'package:mordakte/alibi/vorrat.dart';
 import 'package:mordakte/alibi/zeichenblatt.dart';
+import 'package:mordakte/ermittlung/bausteine.dart' show ZuKnopf;
 import 'package:mordakte/l10n/gen/app_localizations.dart';
 import 'package:mordakte/l10n/sprache.dart';
 import 'package:mordakte/meta/meta_store.dart';
@@ -162,6 +163,15 @@ void main() {
         case Alibiphase.stand:
           await warte(24);
           await bild('stand_$art');
+          if (s.r.motiv != null && !da.contains('karte')) {
+            await tippe('alibi-verschicken');
+            await warte(40);
+            await bild('karte_halb');
+            await warte(120);
+            await bild('karte');
+            await t.tap(find.byType(ZuKnopf).last);
+            await warte(8);
+          }
           await tippe('alibi-naechste');
         case Alibiphase.ende:
           break;

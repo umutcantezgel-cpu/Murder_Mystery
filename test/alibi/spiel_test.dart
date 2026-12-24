@@ -3,6 +3,7 @@ import 'dart:io';
 import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mordakte/alibi/skizzenkarte.dart';
 import 'package:mordakte/alibi/spiel.dart';
 import 'package:mordakte/alibi/stand.dart';
 import 'package:mordakte/alibi/vorrat.dart';
@@ -176,6 +177,14 @@ void main() {
     final kreis = [for (var i = 0; i <= 200; i++) Offset(0.5 + 0.3 * cos(i * pi / 100), 0.5 + 0.3 * sin(i * pi / 100))], glatt = glaette(kreis);
     expect(glatt.length, inInclusiveRange(12, 60));
     expect(Skizze.laenge(glatt), closeTo(Skizze.laenge(kreis), 0.02));
+  });
+
+  test('Nachzeichnen: erst nichts, dann Strich für Strich, am Schluss alles', () {
+    const striche = <Strich>[(wer: 0, punkte: [Offset.zero, Offset(1, 0)]), (wer: 1, punkte: [Offset(0, 1), Offset(0.5, 1), Offset(1, 1)])];
+    expect(Skizzenkarte.bisher(striche, 0), isEmpty);
+    expect(Skizzenkarte.bisher(striche, 0.25).single.punkte, const [Offset.zero, Offset(0.5, 0)]);
+    expect(Skizzenkarte.bisher(striche, 0.625).last, isA<Strich>().having((s) => s.wer, 'wer', 1).having((s) => s.punkte.last, 'bis', const Offset(0.25, 1)));
+    expect(Skizzenkarte.bisher(striche, 1), same(striche));
   });
 
   test('Skizzenbuch: hebt die letzten Bilder auf, so wie sie waren', () async {

@@ -79,14 +79,15 @@ class Tafelrunde extends StatelessWidget {
   /// Etwas auf dem Kopf dieser Person.
   final (int, Widget)? auf;
 
-  static double hoeheFuer(double breite, double schirm) => breite > 620 ? (schirm - 130).clamp(470.0, breite * 0.8) : math.min(breite * 1.12, 440);
+  /// Auf niedrigen Handys flacher, damit Überschrift, Runde und Knopf zusammen auf eine Seite passen.
+  static double hoeheFuer(double breite, double schirm) => breite > 620 ? (schirm - 130).clamp(470.0, breite * 0.8) : math.min(breite * 1.12, (schirm - 335).clamp(290.0, 440.0));
 
-  static double kopfFuer(int leute, double breite) => math.min(breite > 620 ? 142.0 : 86.0, breite / (leute > 6 ? 4.7 : 4.0));
+  static double kopfFuer(int leute, double breite, double hoehe) => math.min(breite > 620 ? 142.0 : 86.0, leute > 6 ? math.min(breite / 4.7, hoehe / 5.1) : math.min(breite / 4, hoehe / 4));
 
   @override
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (context, box) {
-      final b = box.maxWidth, h = hoeheFuer(b, MediaQuery.sizeOf(context).height), n = leute.length, g = kopfFuer(n, b), hoch = Kopf.hoehe(g);
+      final b = box.maxWidth, h = hoeheFuer(b, MediaQuery.sizeOf(context).height), n = leute.length, g = kopfFuer(n, b, h), hoch = Kopf.hoehe(g);
       final rx = b / 2 - g * 0.72, ry = h / 2 - hoch / 2;
       final orte = [
         for (var i = 0; i < n; i++)
@@ -121,7 +122,9 @@ class Tafelrunde extends StatelessWidget {
 class Auszaehlung extends StatefulWidget {
   const Auszaehlung({super.key, required this.leute, required this.stimmen, required this.beschuldigt, required this.falsch, required this.onFertig, this.sofort = false});
   final List<Platz> leute;
-  final List<int> stimmen;
+
+  /// Je Platz, wen er verdächtigt. Wer nicht abgestimmt hat, spannt keinen Faden.
+  final List<int?> stimmen;
   final int? beschuldigt;
   final int falsch;
 
@@ -135,7 +138,8 @@ class Auszaehlung extends StatefulWidget {
 
 class _AuszaehlungState extends State<Auszaehlung> with SingleTickerProviderStateMixin {
   static const _faden = 620, _pause = 900;
-  late final _ablauf = AnimationController(vsync: this, duration: Duration(milliseconds: widget.stimmen.length * _faden + _pause));
+  late final _faeden = [for (final (i, s) in widget.stimmen.indexed) if (s != null) (i, s)];
+  late final _ablauf = AnimationController(vsync: this, duration: Duration(milliseconds: _faeden.length * _faden + _pause));
   int _gesteckt = 0;
   bool _gestempelt = false;
 
@@ -163,7 +167,7 @@ class _AuszaehlungState extends State<Auszaehlung> with SingleTickerProviderStat
   }
 
   void _hoere() {
-    final n = (_ablauf.value * _ablauf.duration!.inMilliseconds / _faden).floor().clamp(0, widget.stimmen.length);
+    final n = (_ablauf.value * _ablauf.duration!.inMilliseconds / _faden).floor().clamp(0, _faeden.length);
     if (n > _gesteckt) {
       _gesteckt = n;
       Klang.instanz.spiele('nadelstich', laut: 0.8, tonhoehe: 0.9 + n * 0.05);
@@ -191,7 +195,7 @@ class _AuszaehlungState extends State<Auszaehlung> with SingleTickerProviderStat
       onTap: _gestempelt ? null : () => _ablauf.value = 1,
       child: Tafelrunde(
         leute: widget.leute,
-        maler: (orte, kopf) => _Fadenmaler(_ablauf, orte, kopf, widget.stimmen, widget.stimmen.length * _faden / (widget.stimmen.length * _faden + _pause)),
+        maler: (orte, kopf) => _Fadenmaler(_ablauf, orte, kopf, _faeden, _faeden.length * _faden / (_faeden.length * _faden + _pause)),
         auf: !_gestempelt
             ? null
             : b != null
@@ -203,20 +207,23 @@ class _AuszaehlungState extends State<Auszaehlung> with SingleTickerProviderStat
 }
 
 class _Fadenmaler extends CustomPainter {
-  _Fadenmaler(this.ablauf, this.orte, this.kopf, this.stimmen, this.anteil) : super(repaint: ablauf);
+  _Fadenmaler(this.ablauf, this.orte, this.kopf, this.faeden, this.anteil) : super(repaint: ablauf);
   final Animation<double> ablauf;
   final List<Offset> orte;
   final double kopf;
-  final List<int> stimmen;
+
+  /// Von wem zu wem.
+  final List<(int, int)> faeden;
 
   /// So viel vom Ablauf gehört den Fäden, der Rest ist die Pause davor, dass es knallt.
   final double anteil;
 
   @override
   void paint(Canvas canvas, Size size) {
-    final wo = ablauf.value / anteil * stimmen.length, mitte = orte.reduce((a, b) => a + b) / orte.length.toDouble();
-    for (final (i, ziel) in stimmen.indexed) {
-      final t = Curves.easeOut.transform((wo - i).clamp(0.0, 1.0));
+    if (faeden.isEmpty) return;
+    final wo = ablauf.value / anteil * faeden.length, mitte = orte.reduce((a, b) => a + b) / orte.length.toDouble();
+    for (final (nr, (i, ziel)) in faeden.indexed) {
+      final t = Curves.easeOut.transform((wo - nr).clamp(0.0, 1.0));
       if (t <= 0) continue;
       final a = orte[i], z = orte[ziel], weg = z - a, l = weg.distance;
       // Der Faden beginnt und endet am Rand der Köpfe und hängt ein wenig zur Mitte durch. Mehrere treffen nebeneinander.

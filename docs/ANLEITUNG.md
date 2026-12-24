@@ -233,9 +233,11 @@ eine Nacht planen und sie Freunden schicken.
 Morgen fünf neue. Beim **Rätselturnier** spielen zwei bis sechs Leute an einem Gerät: Jede Runde öffnet ihr eine Schublade,
 und alle lösen daraus eine eigene Aufgabe.
 
-**Das falsche Alibi:** Ein schnelles Spiel für drei bis acht Leute an einem Gerät. Alle waren am selben Ort, nur eine
+**Das falsche Alibi:** Ein schnelles Spiel für drei bis acht Leute, an einem Gerät oder jeder am eigenen. Alle waren am selben Ort, nur eine
 Person weiß nicht, an welchem. Ihr fragt reihum, zeichnet zusammen an einem Bild und stimmt ab, wer schwindelt. Halte
-deine geheime Karte gedrückt, solange du liest: Lässt du los, liegt sie wieder verdeckt.
+deine geheime Karte gedrückt, solange du liest: Lässt du los, liegt sie wieder verdeckt. Mit **Jeder am eigenen Handy**
+trefft ihr euch über einen Rundencode oder QR-Code: Dann gibt niemand ein Gerät herum, und beim Zeichnen seht ihr den
+Strich der anderen entstehen. Wer später kommt, spielt ab der nächsten Runde mit.
 
 ---
 
