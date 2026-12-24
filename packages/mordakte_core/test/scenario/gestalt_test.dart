@@ -93,6 +93,9 @@ void main() {
     expect(g('crate', 'Teppichstapel'), 'teppichstapel');
     expect(g('crate', 'Stapel alter Teppiche'), 'teppichstapel');
     expect(g('crate', 'Gerollter Teppich'), 'teppichrolle');
+    expect(g('crate', 'Schiffsdiesel, grün'), 'schiffsdiesel');
+    expect(g('desk', 'Pult mit dem Schlüssel der Maschine'), 'maschinenpult');
+    expect(g('statue', 'Kopf vom Tretschwan'), 'schwanenhals');
   });
 
   test('Auf der Straße', () {

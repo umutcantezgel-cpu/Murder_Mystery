@@ -16,7 +16,7 @@ const double kWallLow = 0.25;
 const double kDoorTop = 1.22;
 
 /// Bauweise einer Wandseite, abgeleitet aus Akte und Raum ([wandStil]).
-enum WandStil { tapete, stein, kacheln, metall, wagen, neon, mauer, zelt, zeltAussen, hecke, glas, waggon, balg, putz }
+enum WandStil { tapete, stein, kacheln, metall, wagen, neon, mauer, zelt, zeltAussen, hecke, glas, waggon, balg, putz, bord }
 
 /// Material der Mauerkrone, also der Oberseite einer Wand ([kronenArt]).
 enum KronenArt { ziegel, stein, zelt, dach, blech, glas }
@@ -26,6 +26,7 @@ enum KronenArt { ziegel, stein, zelt, dach, blech, glas }
 KronenArt kronenArt(WallInfo w, String kulisse) {
   if (w.glas) return KronenArt.glas;
   final stein = w.southStil == WandStil.stein || w.eastStil == WandStil.stein;
+  if (w.southStil == WandStil.bord || w.eastStil == WandStil.bord) return KronenArt.blech;
   return switch (kulisse) {
     'burg' || 'burgsommer' || 'schloss' || 'hoehe' || 'keller' => KronenArt.stein,
     'wueste' => stein ? KronenArt.stein : KronenArt.zelt,
@@ -49,6 +50,7 @@ WandStil wandStil(RoomDef? r, String kulisse) {
       _ => WandStil.mauer,
     };
   }
+  if (kulisse == 'see' && r.id.startsWith('schiff')) return WandStil.bord;
   if (r.outdoor) {
     return switch (kulisse) { 'wueste' => WandStil.zeltAussen, 'motel' => WandStil.putz, _ => WandStil.mauer };
   }
@@ -249,7 +251,7 @@ class WallPainter {
   void paintWall(Canvas c, WallInfo w) {
     final h = w.height;
     final x = w.x.toDouble(), y = w.y.toDouble();
-    if (w.gelaender != 0) return kulisse == 'hafen' ? Hafen.maleGelaender(c, w.x, w.y, w.gelaender) : _zug.gelaender(c, w.x, w.y, w.gelaender);
+    if (w.gelaender != 0) return const {'hafen', 'see'}.contains(kulisse) ? Hafen.maleGelaender(c, w.x, w.y, w.gelaender) : _zug.gelaender(c, w.x, w.y, w.gelaender);
     if (w.south) {
       _seite(c, Iso.toScreen(x, y + 1), const Offset(Iso.halfW, Iso.halfH), h, 0, w.southStil, w.southDekor, w.southLauf,
           fenster: w.window && w.southFloor, hoch: w.tall, fuge: w.fuge, hofmauer: w.hofmauer, girlande: w.girlande && w.southFloor);
@@ -619,6 +621,8 @@ class WallPainter {
           _putz(c, d, lauf);
         case WandStil.zelt || WandStil.zeltAussen:
           _zelt(c, d, lauf);
+        case WandStil.bord:
+          _bord(c, d, lauf);
         case WandStil.glas:
           _glas(c, d, lauf);
         case WandStil.balg:
@@ -635,6 +639,8 @@ class WallPainter {
             _wagenfenster(c, d, lauf);
           case WandStil.putz:
             _motelfenster(c, d);
+          case WandStil.bord:
+            _bullauge(c, d);
           default:
             _fenster(c, d, draussen: stil == WandStil.mauer || stil == WandStil.zeltAussen, vorhang: stil == WandStil.tapete || stil == WandStil.neon);
         }
@@ -946,6 +952,38 @@ class WallPainter {
     _band(c, 1.385, 1.43, withAlpha(_black, 0.4));
     _band(c, 1.392, 1.422, shade(neon, 0.25));
     _band(c, 1.402, 1.412, mix(neon, _white, 0.8));
+  }
+
+  /// Aufbau eines Schiffs: weiße Bretter, unten ein blauer Streifen, darüber
+  /// eine Scheuerleiste aus Holz.
+  void _bord(Canvas c, Color Function(Color) d, int lauf) {
+    final weiss = d(const Color(0xFFEDE8DB)), blau = d(const Color(0xFF26506B)), holz = d(const Color(0xFF9A6B3F));
+    _flaeche(c, 0.3, 1.46, shade(weiss, 0.04), shade(weiss, -0.12));
+    for (var z = 0.36; z < 1.42; z += 0.118) {
+      _band(c, z, z + 0.012, withAlpha(_black, 0.16));
+      _band(c, z + 0.012, z + 0.02, withAlpha(_white, 0.35));
+    }
+    if (lauf % 3 == 0) c.drawRect(_r(0, 0.012, 0.36, 1.42), Paint()..color = withAlpha(_black, 0.14));
+    _flaeche(c, 0, 0.32, shade(blau, 0.08), shade(blau, -0.25));
+    _band(c, 0.225, 0.245, withAlpha(d(const Color(0xFFEFEADC)), 0.8));
+    _leiste(c, 0.3, 0.355, holz);
+    _leiste(c, 1.44, kWallTall, holz);
+  }
+
+  /// Bullauge mit Messingring und Schrauben, dahinter Lampenlicht.
+  void _bullauge(Canvas c, Color Function(Color) d) {
+    const m = Offset(0.5, 0.86), r = 0.25;
+    final messing = d(const Color(0xFFC9A24B));
+    c
+      ..drawCircle(m.translate(0.02, -0.025), r + 0.055, Paint()..color = withAlpha(_black, 0.35))
+      ..drawCircle(m, r + 0.05, Paint()..shader = Gradient.linear(const Offset(0, 1.16), const Offset(0, 0.56), [shade(messing, 0.35), shade(messing, -0.35)]))
+      ..drawCircle(m, r, Paint()..color = d(const Color(0xFF2B2118)))
+      ..drawCircle(m, r - 0.02, Paint()..shader = Gradient.radial(m.translate(0, 0.04), r, [d(mix(pal.light, _white, 0.35)), d(const Color(0xFFD9853F))]))
+      ..drawPath(Path()..addPolygon([m.translate(-0.17, 0.02), m.translate(-0.02, 0.17), m.translate(0.05, 0.13), m.translate(-0.13, -0.06)], true), Paint()..color = withAlpha(_white, 0.28));
+    for (var i = 0; i < 6; i++) {
+      final a = i * math.pi / 3 + 0.5;
+      c.drawCircle(m + Offset(math.cos(a), math.sin(a)) * (r + 0.026), 0.013, Paint()..color = shade(messing, -0.45));
+    }
   }
 
   /// Breites Motelfenster mit Aluminiumrahmen, dahinter Lampenlicht und eine
