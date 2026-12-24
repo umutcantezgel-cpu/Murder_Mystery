@@ -285,6 +285,18 @@ eigenem Platz im Raum. Gesungen wird nur das eigene Lied „Frag mich nicht“.
 `atmo_unterdeck`) und vier Dinge zum Horchen (`quelle_dachrinne`, `quelle_klapptafel`,
 `quelle_bratpfanne`, `quelle_barkasse`). Alles gerechnet.
 
+## Das zweite Buch
+
+`stuecke/fruehling.dart`: `zwei_stuehle` (Zwei Stühle), `maskenball` (Bis Mitternacht) und `tauwetter`
+(Guten Morgen, Frau Zumbusch), alle nur auf PC und Web. `zwei_stuehle` spielt das Volkslied „Alle Vögel
+sind schon da“: Die Weise stammt aus dem 18. Jahrhundert, der Text von Hoffmann von Fallersleben
+(gestorben 1874), beides ist gemeinfrei. Der Satz und alles andere ist für dieses Spiel geschrieben.
+
+`szenen_fruehling.dart`: dreißig Geräusche für erzählte Stellen, von `szene_rohrvoegel` bis
+`szene_tastenleer`. Dasselbe Volkslied klopft dort jemand auf ein Heizungsrohr, spielen zwei Akkordeons
+zu zweit und bläst eine Trompete. Die Tasten `taste_rohr_57` bis `taste_rohr_87` sind das Rohr im
+Rätsel. Alles gerechnet.
+
 ## Was Handys nachladen
 
 `assets/klang/stimme/schauplatz/` enthält die Orte, Dinge und Szenengeräusche, die nur in der langen

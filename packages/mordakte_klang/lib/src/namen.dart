@@ -71,6 +71,13 @@ const Map<String, int> geraeuschNamen = {
   'taste_spieluhr_75': 1,
   'taste_spieluhr_81': 1,
   'taste_spieluhr_87': 1,
+  // Heizungsrohre, dieselben Tonhöhen
+  'taste_rohr_57': 1,
+  'taste_rohr_63': 1,
+  'taste_rohr_69': 1,
+  'taste_rohr_75': 1,
+  'taste_rohr_81': 1,
+  'taste_rohr_87': 1,
   // Gespannter Faden, dieselben Tonhöhen
   'taste_faden_57': 1,
   'taste_faden_63': 1,
@@ -113,7 +120,7 @@ const Map<String, int> geraeuschNamen = {
   'pech': 1,
 };
 
-/// Aufgenommene Tonhöhen der Tasten (`taste_klavier_<n>`, `taste_spieluhr_<n>`, `taste_faden_<n>`).
+/// Aufgenommene Tonhöhen der Tasten (`taste_klavier_<n>`, `taste_spieluhr_<n>`, `taste_rohr_<n>`, `taste_faden_<n>`).
 const List<int> tastenMitte = [57, 63, 69, 75, 81, 87];
 
 /// Dateinamen (ohne Endung) aller Fassungen von [name].
@@ -168,6 +175,8 @@ const Set<String> szenenNamen = {'szene_flackern', 'szene_quietschen', 'szene_ru
   'szene_einton', 'szene_schiefesc', 'szene_viertoene', 'szene_klavierdeckel', 'szene_rohrpost', 'szene_rohrhinauf', 'szene_waeschewagen', 'szene_zimmerradio', 'szene_leiserjubel', 'szene_zweilachen', 'szene_schuettelt', 'szene_waehlscheibe', 'szene_viermalticken', 'szene_schniefen', 'szene_zweicent', 'szene_standuhrelf', 'szene_standuhrzwoelf', 'szene_standuhrvier',
   // Silvester auf der Tannenhöhe
   'szene_seileins', 'szene_seilzwei', 'szene_seildrei', 'szene_seilvier', 'szene_seilfuenf', 'szene_seilsechs', 'szene_seilnochmal', 'szene_seilsturm', 'szene_gondelan', 'szene_stromweg', 'szene_aggregat', 'szene_rostlacht', 'szene_stoepsel', 'szene_anderthalb', 'szene_hallodu', 'szene_dreitakte', 'szene_achtblaetter', 'szene_bandjubel', 'szene_spulehaelt', 'szene_lautsprecheratem', 'szene_siebenstuehle', 'szene_setztsich', 'szene_uhrengleich', 'szene_haken', 'szene_klappstuhl', 'szene_klappstuhlzu', 'szene_stuehlezu', 'szene_gespraecheaus', 'szene_domradio', 'szene_hundertatmen', 'szene_kartezittert', 'szene_walzerklatscht', 'szene_tuerschnee', 'szene_klatschttuer', 'szene_klatschenab', 'szene_gondelgeht', 'szene_seilhaelt', 'szene_kuchengabel', 'szene_bandschnitt', 'szene_amtsrufdrei', 'szene_amtsrufab', 'szene_seilsingt', 'szene_gondelschwankt', 'szene_lichtbraun', 'szene_kabelrollt', 'szene_hauruck', 'szene_ruckrampe', 'szene_windhoertauf', 'szene_zeigerspringt', 'szene_allemikrofone', 'szene_mitternacht', 'szene_umarmung', 'szene_dreilieder', 'szene_kerzeaus', 'szene_lichtreihum', 'szene_wunderkerze', 'szene_fragenregen', 'szene_stempelrad', 'szene_stempelab', 'szene_dritterschrank', 'szene_dreilachen', 'szene_hundertschlaf', 'szene_stempelei', 'szene_telefonstuhl', 'szene_uhrennach', 'szene_kreischt', 'szene_leerruf', 'szene_leerrufeins', 'szene_leitungatem', 'szene_fensteran', 'szene_helloyou',
+  // Das zweite Buch: Heizungsrohre, Maskenball, Tauwetter.
+  'szene_rohrvoegel', 'szene_rohrlangsam', 'szene_rohrfern', 'szene_bassknopf', 'szene_voegelzuzweit', 'szene_voegelganz', 'szene_schraubenschluessel', 'szene_topfleer', 'szene_pappe', 'szene_maskenab', 'szene_schneesack', 'szene_fegt', 'szene_stufenmusik', 'szene_reissverschluss', 'szene_schraubt', 'szene_zweischrauben', 'szene_krone', 'szene_rinnen', 'szene_letztertropfen', 'szene_schlittensteine', 'szene_briefauf', 'szene_alleklopfen', 'szene_tuerkette', 'szene_turmsechs', 'szene_papierfalten', 'szene_trompete', 'szene_speiche', 'szene_antrag', 'szene_zugeschlagen', 'szene_tastenleer',
 };
 
 /// Akten mit eigener Musik: `musik_<akte>.ogg`, dazu die Spannungsspur
@@ -186,7 +195,7 @@ const List<String> liedSprachen = ['de', 'en'];
 /// Viertes Stück je Akte für die langen Kapitel, dazu Verhöre, die nur in einem
 /// Kapitel vorkommen. Sie liegen in `nacht/` statt in `musik/`, weil nur PC und
 /// Web sie mitbringen: Auf Handys zählt jedes Megabyte.
-final Set<String> musikNurGross = {for (final akte in musikMitSpannung) '${akte}_nacht', 'verhoer_treppe', 'verhoer_museum', 'museum', 'verhoer_ruby', 'verhoer_greta', 'verhoer_wren', 'paris', 'bahnhof', 'verhoer_enzo', 'verhoer_zirngibl', 'verhoer_hedda', 'verhoer_voss', 'verhoer_frank', 'verhoer_viv', 'verhoer_dale', 'verhoer_karl', 'verhoer_poldi', 'verhoer_vera', 'verhoer_falk', 'schleichen_haus', 'schleichen_sand', 'schleichen_neon', 'altstadt_regen', 'einer_mehr', 'verhoer_fahrstuhl', 'kammerspiele', 'verhoer_fluestern', 'donnerstag', 'verhoer_habicht', for (final l in liederMitWorten) ...[for (final s in liedSprachen) '${l}_$s'], 'hundert_stuehle', 'fuenf_leitungen', 'nachdenken', 'danach', 'ganz'};
+final Set<String> musikNurGross = {for (final akte in musikMitSpannung) '${akte}_nacht', 'verhoer_treppe', 'verhoer_museum', 'museum', 'verhoer_ruby', 'verhoer_greta', 'verhoer_wren', 'paris', 'bahnhof', 'verhoer_enzo', 'verhoer_zirngibl', 'verhoer_hedda', 'verhoer_voss', 'verhoer_frank', 'verhoer_viv', 'verhoer_dale', 'verhoer_karl', 'verhoer_poldi', 'verhoer_vera', 'verhoer_falk', 'schleichen_haus', 'schleichen_sand', 'schleichen_neon', 'altstadt_regen', 'einer_mehr', 'verhoer_fahrstuhl', 'kammerspiele', 'verhoer_fluestern', 'donnerstag', 'verhoer_habicht', for (final l in liederMitWorten) ...[for (final s in liedSprachen) '${l}_$s'], 'hundert_stuehle', 'fuenf_leitungen', 'nachdenken', 'danach', 'ganz', 'zwei_stuehle', 'maskenball', 'tauwetter'};
 
 /// Atmosphären, Quellen und Szenengeräusche, die in jeder App stecken, weil die
 /// acht Akten, der Fall des Tages oder die Werkzeuge sie brauchen.

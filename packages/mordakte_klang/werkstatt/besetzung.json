@@ -153,6 +153,18 @@
    "yilmaz": ["vera", 0.5], "jutta": ["jane", -1.5, "telefon"], "rojda@sturm12": ["eve", 0, "telefon"], "wache12": ["paul", 0.5, "telefon"], "kranz": ["mary", -3, "telefon"], "gast11": ["eve", -2],
    "gast12": ["michael", 1.5], "hedda@l_bank12": ["anna", -3, "alt", "leise"], "marcy@l_bank12": ["vera", -1, "leise"], "rojda_telefon": ["eve", 0, "telefon"], "gast_morgen": ["charles", 2.5, "telefon"]
   },
+  "geschichte_13": {
+   "hedda": ["anna", -3, "telefon", "alt"], "brenner": ["jane", 0], "yilmaz": ["vera", 0.5], "petersen@lied_zu_zweit13": ["george", -1, "leise"], "kubin@lied_zu_zweit13": ["charles", -0.5, "leise"], "kubin@wahl13": ["charles", -0.5, "leise"],
+   "brenner@brenner_bis_wohin13": ["jane", 0, "leise"]
+  },
+  "geschichte_14": {
+   "brenner": ["jane", 0], "pfannstiel": ["paul", 1], "krall": ["michael", -2], "sacht": ["mary", 0, "leise"], "eule": ["mary", 0, "leise"], "schneemann": ["michael", -2], "wetter": ["eve", 1], "umschlag": ["eponine", 0], "overall": ["george", -1],
+   "scheitel": ["charles", -0.5], "mond": ["george", -3.5, "nah"], "quitt": ["george", -3.5]
+  },
+  "geschichte_15": {
+   "brenner": ["jane", 0], "rieke": ["fantine", 0.5], "dombrowsky": ["george", 1.5], "tietjen": ["charles", 0.5], "jette": ["eve", 2.5], "noack": ["paul", 1], "grabowski": ["michael", -3], "mandel": ["azelma", -2.5], "konstantin": ["michael", 1],
+   "zumbusch": ["vera", -2.5, "alt"], "walter_telefon": ["paul", -2.5, "telefon"], "rieke@gestanden15": ["fantine", 0.5, "leise"], "rieke@geht15": ["fantine", 0.5, "leise"], "rieke@stube15": ["fantine", 0.5, "leise"]
+  },
   "gewoelbe": {"moser": ["charles", -2.5, "langsam"]},
   "abendfrieden": {"halm": ["george", -2.5], "baumpflege": ["michael", -3, "telefon"], "chefin": ["mary", -3], "adeyemi": ["vera", 0], "bruno": ["michael", -2]},
   "abendfrieden_02": {"chefin": ["mary", -3, "telefon"]},

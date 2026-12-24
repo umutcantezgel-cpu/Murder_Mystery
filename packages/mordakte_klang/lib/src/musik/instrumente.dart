@@ -356,6 +356,14 @@ Probe glockeRohr(double f0, double dauer, double v, KlangZufall z) {
   return p;
 }
 
+/// Heizungsrohr, mit dem Schraubenschlüssel angeschlagen: trockener Knall, dann
+/// ein Ton, der durch vier Stockwerke geht.
+Probe heizrohr(double f0, double dauer, double v, KlangZufall z) {
+  final p = _staebe(f0, v, z, const [(1, 0.9, 1.5), (2.003, 0.6, 1.0), (2.76, 0.3, 0.5), (5.4, 0.16, 0.22), (8.93, 0.07, 0.12)], a: 0.4, dauer: 1.6, schlegel: 0.16, schlegelF: 2700);
+  kanten(p, ein: 0.0006, aus: 0.06);
+  return p;
+}
+
 /// E-Piano mit Stimmgabeln: Glocke im Anschlag, unsymmetrischer Tonabnehmer.
 Probe epiano(double f0, double dauer, double v, KlangZufall z) {
   final m = midiVon(f0);

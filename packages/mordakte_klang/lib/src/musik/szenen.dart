@@ -11,6 +11,7 @@ import 'pult.dart';
 import 'rubylied.dart';
 
 part 'szenen_bahnhof.dart';
+part 'szenen_fruehling.dart';
 part 'szenen_gipfel.dart';
 part 'szenen_hang.dart';
 part 'szenen_haus.dart';
@@ -381,6 +382,36 @@ final Map<String, (Bus Function(KlangZufall z), double)> _katalog = {
   'szene_leitungatem': (_leitungatem, -28),
   'szene_fensteran': (_fensteran, -27),
   'szene_helloyou': (_helloyou, -25),
+  'szene_rohrvoegel': (_rohrvoegel, -24),
+  'szene_rohrlangsam': (_rohrlangsam, -22),
+  'szene_rohrfern': (_rohrfern, -31),
+  'szene_bassknopf': (_bassknopf, -25),
+  'szene_voegelzuzweit': (((z) => _duett(z, 0.27, 1)), -22),
+  'szene_voegelganz': (((z) => _duett(z, 0.34, 3, klavier: true, nach: 2.6)), -23),
+  'szene_schraubenschluessel': (_schraubenschluessel, -31),
+  'szene_topfleer': (_topfleer, -26),
+  'szene_pappe': (_pappe, -30),
+  'szene_maskenab': (_maskenab, -26),
+  'szene_schneesack': (_schneesack, -20),
+  'szene_fegt': (_fegt, -32),
+  'szene_stufenmusik': (_stufenmusik, -26),
+  'szene_reissverschluss': (_reissverschluss, -27),
+  'szene_schraubt': (_schraubt, -24),
+  'szene_zweischrauben': (_zweischrauben, -27),
+  'szene_krone': (_krone, -26),
+  'szene_rinnen': (_rinnen, -27),
+  'szene_letztertropfen': (_letztertropfen, -28),
+  'szene_schlittensteine': (_schlittensteine, -25),
+  'szene_briefauf': (_briefauf, -27),
+  'szene_alleklopfen': (_alleklopfen, -21),
+  'szene_tuerkette': (_tuerkette, -26),
+  'szene_turmsechs': (_turmsechs, -25),
+  'szene_papierfalten': (_papierfalten, -29),
+  'szene_trompete': (_trompete, -28),
+  'szene_speiche': (_speiche, -28),
+  'szene_antrag': (_antrag, -22),
+  'szene_zugeschlagen': (_zugeschlagen, -22),
+  'szene_tastenleer': (_tastenleer, -30),
 };
 
 int _n(double s) => (s * musikRate).round();
