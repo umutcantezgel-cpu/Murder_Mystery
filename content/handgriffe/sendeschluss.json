@@ -320,6 +320,7 @@
         "titel": "Halten Sie still",
         "auftrag": "Thea mustert jedes Gesicht. Halt ihr deines hin.",
         "satz": "Sie legt dir die Dose in die Hand. Sie ist ganz warm. „Sehen Sie in den Deckel“, sagt sie. „Und nicht niesen.“",
+        "fund": "puderdose",
         "schritte": [
           {"art": "ton", "text": "Thea nimmt dein Kinn und dreht es ins Licht. „Sie haben zwei Nächte nicht geschlafen“, sagt sie. „Links sieht man es mehr als rechts.“", "miene": "ruhig", "antworten": [{"text": "Das macht der Fall.", "gut": 1, "antwort": "„Das machen die Augenringe“, sagt sie.", "miene": "ruhig"}, {"text": "Können Sie da noch etwas retten?", "gut": 2, "antwort": "Sie pudert, tupft und tritt zurück. „Schlaf wäre billiger“, sagt sie, aber sie lächelt dabei. „Jetzt sehen Sie aus, als wüssten Sie etwas.“", "miene": "freundlich"}, {"text": "Finger weg, bitte.", "gut": 0, "antwort": "Die Hand zieht sich zurück, der Pinsel auch. „Dann bleiben Sie eben so“, sagt sie.", "miene": "aergerlich"}]},
           {"art": "gesicht", "saetze": [{"text": "„Ein gutes Gesicht braucht zwölf Minuten.“", "miene": "ruhig"}, {"text": "„Perücken muss man lüften wie Betten.“", "miene": "freundlich"}, {"text": "„Was andere über mich sagen, pudere ich weg.“", "miene": "freundlich", "verrat": "traurig"}], "antwort": "Sie klappt ihre Puderdose auf, zu und wieder auf. „Alles deckt der Puder auch nicht“, sagt sie."}
@@ -333,6 +334,7 @@
         "titel": "Von links, bitte",
         "auftrag": "Vera braucht Publikum. Sei ein gutes.",
         "satz": "Sie hält dir ihr Textheft hin wie einen Blumenstrauß. „Meine Anmerkungen“, sagt sie. „Bitte mit Betonung lesen.“",
+        "fund": "textheft",
         "schritte": [
           {"art": "ton", "text": "Vera dreht sich, bis die Lampe sie von links trifft. „Ein Autogramm?“, fragt sie und hat den Stift schon in der Hand.", "miene": "freundlich", "antworten": [{"text": "Ich bin nicht zum Vergnügen hier.", "gut": 0, "antwort": "Das Lächeln geht aus, auf Zuruf, genau wie es angegangen ist.", "miene": "aergerlich"}, {"text": "Später vielleicht.", "gut": 1, "antwort": "„Später stehen sie immer Schlange“, sagt sie.", "miene": "ruhig"}, {"text": "Gern. Und eins für meine Mutter.", "gut": 2, "antwort": "Sie schreibt so schwungvoll, dass der Name kaum auf das Blatt passt. „Fragen Sie nur“, sagt sie und strahlt. „Jetzt kennen wir uns ja.“", "miene": "freundlich"}]},
           {"art": "gesicht", "saetze": [{"text": "„Der Nebel kommt aus der Maschine, die Stola ist echt.“", "miene": "freundlich"}, {"text": "„Einen Text lerne ich an einem Abend.“", "miene": "ruhig"}, {"text": "„Mit dem Autor war ich immer einer Meinung.“", "miene": "freundlich", "verrat": "aergerlich"}], "antwort": "„Fast immer“, sagt sie und zieht die Stola straff. „Bis zur letzten Seite jedenfalls.“"}
@@ -359,6 +361,7 @@
         "titel": "Ein Koffer mit Griff",
         "auftrag": "Enzo hält zu einem Freund. Lass ihn trotzdem reden.",
         "satz": "„Es ist ja für die Liebe“, sagt er und legt die Hand aufs Herz. „Nur die Buchhaltung muss es nicht wissen.“",
+        "fund": "filmkamera",
         "schritte": [
           {"art": "ton", "text": "„Brunos Koffer?“ Enzo sieht zur Decke, als stünde dort die Antwort zwischen den Lampen. „Ein Koffer. Mit Griff.“", "miene": "misstrauisch", "antworten": [{"text": "Und was ist darin?", "gut": 1, "antwort": "„Luft“, sagt er. „Und etwas Ausrüstung. Hauptsächlich Luft.“", "miene": "erschrocken"}, {"text": "Hat der Koffer etwas mit dem Toten zu tun?", "gut": 2, "antwort": "„Nein!“, ruft er sofort, mit beiden Händen. Dann merkt er, was er gesagt hat, und muss lachen. „Also gut. Jetzt muss ich es wohl erklären.“", "miene": "freundlich"}, {"text": "Dann frage ich eben Bruno.", "gut": 0, "antwort": "„Fragen Sie ihn“, sagt er, und es wird kühl. Er hat das Licht gedimmt.", "miene": "aergerlich"}]},
           {"art": "gesicht", "saetze": [{"text": "„Meine Mutter sagt, ich summe sogar im Schlaf.“", "miene": "freundlich"}, {"text": "„Sonntags schlafe ich immer bis Mittag.“", "miene": "freundlich", "verrat": "erschrocken"}, {"text": "„Kuchen esse ich am liebsten mit Sahne.“", "miene": "freundlich"}], "antwort": "Er summt drei Takte von einem Hochzeitsmarsch und schlägt sich die Hand vor den Mund. „Das ist mir so herausgerutscht“, sagt er."}

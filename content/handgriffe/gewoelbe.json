@@ -350,6 +350,7 @@
         "titel": "Das unscharfe Bild",
         "auftrag": "Das Bild ist Jonas peinlich. Nimm ihm die Scheu.",
         "satz": "Er tippt mit dem Finger auf den Rand des Bilds. „Also gut“, sagt er. „Punkt eins: Das da bin ich.“",
+        "fund": "sofortbild",
         "schritte": [
           {"art": "ton", "text": "Jonas sieht das Sofortbild und dreht es sofort um. „Das ist das unscharfe“, sagt er. „Es gibt bessere.“", "miene": "erschrocken", "antworten": [{"text": "Auf meinem letzten Gruppenbild habe ich die Augen zu und den Mund offen.", "gut": 2, "antwort": "„Immerhin“, sagt er und dreht das Bild wieder um, Stück für Stück. „Dann verstehst du das.“", "miene": "freundlich"}, {"text": "Ich mag unscharfe Bilder.", "gut": 1, "antwort": "„Das sagst du nur, weil du nicht drauf bist“, sagt er.", "miene": "ruhig"}, {"text": "Umdrehen. Jetzt.", "gut": 0, "antwort": "„Jawohl“, sagt er steif. Diesmal zählt er nicht einmal mit.", "miene": "aergerlich"}]},
           {"art": "gesicht", "saetze": [{"text": "„Die Burgführung war der beste Programmpunkt.“", "miene": "freundlich"}, {"text": "„Bis dahin lagen wir genau im Zeitplan.“", "miene": "ruhig"}, {"text": "„Und ich habe mich benommen wie ein Erwachsener.“", "miene": "freundlich", "verrat": "erschrocken"}], "antwort": "Er reibt sich die Schulter. „Wie ein sehr junger Erwachsener“, sagt er. „Fotos sind gnadenlos.“"}
@@ -363,6 +364,7 @@
         "titel": "Genau hinsehen",
         "auftrag": "Merle sieht das Bild länger an als nötig.",
         "satz": "Sie legt den Finger auf eine Stelle im Bild und lässt ihn dort. „Das hatte ich ganz vergessen“, sagt sie. „Ehrlich.“",
+        "fund": "sofortbild",
         "schritte": [
           {"art": "schweigen", "text": "Merle nimmt das Bild in beide Hände. „Schöne Farben“, sagt sie. Dann sagt sie lange nichts.", "miene": "misstrauisch", "sekunden": 6, "zeilen": ["„Der Bogen im Hintergrund ist spitz. Sehr spitz.“", "„Das nennt man auch Spitzbogen.“"], "antwort": "„Ja, genau“, sagt sie, obwohl du gar nichts Genaues gesagt hast, und hält dir das Bild wieder hin.", "satz": "Sie zieht das Bild wieder näher heran. „Komisch“, sagt sie. „Man war dabei und weiß es trotzdem nicht mehr genau.“"},
           {"art": "ton", "text": "„Bin ich jetzt verdächtig?“, fragt sie und zeichnet ein Fragezeichen ins Heft.", "miene": "erschrocken", "antworten": [{"text": "Alle sind verdächtig.", "gut": 1, "antwort": "„Rein rechnerisch ist das Unsinn“, sagt sie. „Aber höflich.“", "miene": "ruhig"}, {"text": "Das hängt davon ab, was du jetzt sagst.", "gut": 0, "antwort": "Der Bleistift bricht ab. Beide sehen ihn an.", "miene": "erschrocken"}, {"text": "Im Moment bist du die Einzige, die genau hinsieht.", "gut": 2, "antwort": "Aus dem Fragezeichen wird ein Ausrufezeichen. „Das übe ich mit meinen Schülern“, sagt sie. „Erst hinsehen, dann behaupten.“", "miene": "freundlich"}]}
@@ -376,6 +378,7 @@
         "titel": "Falsch belichtet",
         "auftrag": "Zeig Adnan das Bild und sieh ihm dabei zu.",
         "satz": "Er sucht das Bild noch einmal ab, von links nach rechts, wie einen Schaltplan. „Ich sage dir, was ich sehe“, sagt er. „Mehr kann ich nicht reparieren.“",
+        "fund": "sofortbild",
         "schritte": [
           {"art": "ton", "text": "Adnan hält das Bild gegen das Licht. „Falsch belichtet“, sagt er. „Eine Lampe von links, und alle sähen aus wie Könige.“", "miene": "ruhig", "antworten": [{"text": "Um das Licht geht es nicht.", "gut": 0, "antwort": "„Ums Licht geht es immer“, sagt er und gibt dir das Bild zurück.", "miene": "aergerlich"}, {"text": "Es ist nur ein Sofortbild.", "gut": 1, "antwort": "„Das entschuldigt nichts“, sagt er.", "miene": "ruhig"}, {"text": "Wie hättest du es gemacht?", "gut": 2, "antwort": "„Zwei Stative, eine Folie, zwei Minuten“, sagt er und baut dir alles in die Luft. Es dauert zehn. Es ist sehr schön.", "miene": "freundlich"}]},
           {"art": "gesicht", "saetze": [{"text": "„Ich erkenne jeden auf dem Bild.“", "miene": "ruhig"}, {"text": "„Wer das geknipst hat, hatte kalte Finger. Das wackelt.“", "miene": "freundlich"}, {"text": "„Bei der Führung habe ich natürlich gut zugehört.“", "miene": "freundlich", "verrat": "misstrauisch"}], "antwort": "„Die ersten zwei Minuten“, gibt er zu. „Dann habe ich einen Verteilerkasten entdeckt. Der war wirklich alt.“"}

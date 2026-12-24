@@ -304,6 +304,7 @@
         "titel": "Eine Audienz",
         "auftrag": "Die Gräfin verleiht nichts. Briefpapier schon gar nicht.",
         "satz": "Sie öffnet ihre Handtasche, als wäre es eine Zeremonie. „Mein Briefblock“, sagt sie. „Sie dürfen ihn am Rand anfassen.“",
+        "fund": "briefblock",
         "schritte": [
           {"art": "ton", "text": "Die Gräfin sieht den freien Stuhl an, dann dich, dann wieder den Stuhl. Er rückt sich nicht von allein.", "miene": "ruhig", "antworten": [{"text": "Möchten Sie sich setzen?", "gut": 1, "antwort": "„Ich möchte vieles“, sagt sie und bleibt stehen.", "miene": "ruhig"}, {"text": "Erlauben Sie, Gräfin?", "gut": 2, "antwort": "Du rückst ihr den Stuhl zurecht. Sie setzt sich, als wäre es ein Thron. „Manieren“, seufzt sie. „Es gibt sie also noch.“", "miene": "freundlich"}, {"text": "Setzen Sie sich, wir haben nicht ewig Zeit.", "gut": 0, "antwort": "„Meine Familie hatte sechshundert Jahre Zeit“, sagt sie. „Da werden Sie wohl fünf Minuten warten.“", "miene": "aergerlich"}]},
           {"art": "gesicht", "saetze": [{"text": "„Auf der Schlittenfahrt trug ich Pelz bis zu den Ohren.“", "miene": "freundlich"}, {"text": "„Ich schreibe jeden Sonntag an meine Cousine.“", "miene": "ruhig"}, {"text": "„Es gibt nichts, was ich bereue.“", "miene": "ruhig", "verrat": "traurig"}, {"text": "„Veilchenwasser hält die Kälte fern.“", "miene": "freundlich"}], "antwort": "Der Schal rutscht ihr von der Schulter, und sie lässt ihn rutschen. „Niemand hat nichts zu bereuen“, sagt sie. „Nicht einmal wir.“"}
@@ -330,6 +331,7 @@
         "titel": "Aus Paris?",
         "auftrag": "Ruby lacht viel. Frag sie trotzdem nach den Rosen.",
         "satz": "Sie öffnet die Hutschachtel einen Spalt breit und zieht etwas heraus. „Nur das hier“, sagt sie und hält den Deckel fest. „Der Rest ist wirklich nur ein Hut.“",
+        "fund": "rosenkarte",
         "schritte": [
           {"art": "ton", "text": "„Da sind Sie ja!“, ruft Ruby und trommelt auf ihre Hutschachtel. „Kennen wir uns nicht aus Paris?“ Du warst noch nie in Paris.", "miene": "freundlich", "antworten": [{"text": "Natürlich. Es hat geregnet.", "gut": 2, "antwort": "Sie lacht so laut, dass die Lampe klirrt. „Und wie es geregnet hat!“, sagt sie. „Sie gefallen mir. Sie schwindeln im Takt.“", "miene": "freundlich"}, {"text": "Ich war noch nie in Paris.", "gut": 1, "antwort": "„Dann haben wir uns dort knapp verpasst“, sagt sie.", "miene": "ruhig"}, {"text": "Sparen Sie sich die Vorstellung.", "gut": 0, "antwort": "Das Trommeln hört auf. „Schade“, sagt sie. „Es war eine kostenlose.“", "miene": "aergerlich"}]},
           {"art": "gesicht", "saetze": [{"text": "„Blumen bekomme ich in jeder Stadt.“", "miene": "freundlich"}, {"text": "„Einmal waren sie blau. Und aus Papier.“", "miene": "freundlich"}, {"text": "„Von wem sie sind, ist mir ganz gleich.“", "miene": "freundlich", "verrat": "traurig"}], "antwort": "Sie hört auf zu summen, und erst da merkt man, dass sie die ganze Zeit gesummt hat. „Meistens“, sagt sie."}

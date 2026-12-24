@@ -6,6 +6,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mordakte/handgriffe/rahmen.dart';
 import 'package:mordakte/handgriffe/befragen.dart';
 import 'package:mordakte/handgriffe/befragen_spiel.dart';
 import 'package:mordakte/handgriffe/bild/fundstuecke.dart';
@@ -122,6 +123,20 @@ void main() {
   // Szenen dürfen vor ihrer Akte da sein; geprüft wird, was man spielen kann.
   final spielbar = {for (final a in _lies('content/party/akten.json')['akten']! as List) (a as Map)['id']};
   final akten = (_lies('content/handgriffe/index.json')['akten']! as List).cast<String>().where(spielbar.contains);
+
+  testWidgets('Was jemand im Gespräch herzeigt, steht neben ihm auf dem Ergebnisblatt', (t) async {
+    final d = _mitHand('abendfrieden'), s = neueSitzung(rollen: 7, daten: d, pfad: d.kanon.pfade.first);
+    Future<void> zeige(String wahl) => t.pumpWidget(rahmen(FundKarte(sitzung: s, ziel: d.karte.ziele[wahl]!, funde: d.karte.ermittlung.aufdecken(wahl, d.kanon.pfade.first), onGelesen: () {})));
+    await zeige('e1_2_hannes');
+    await t.pump(const Duration(seconds: 1));
+    expect(t.widget<FundBild>(find.byType(FundBild)).was, 'rezeptheft');
+    // Walter erzählt nur, und ohne Szenen bleibt das Blatt wie es war.
+    await zeige('e1_2_walter');
+    await t.pump(const Duration(seconds: 1));
+    expect(find.byType(FundBild), findsNothing);
+    final ohne = akteDaten('abendfrieden');
+    expect(neueSitzung(rollen: 7, daten: ohne, pfad: ohne.kanon.pfade.first).gezeigt('e1_2_hannes'), isNull);
+  });
 
   for (final akte in akten) {
     test('$akte: Szenen passen zu Suchen, Fakten und Zeichnungen', () {

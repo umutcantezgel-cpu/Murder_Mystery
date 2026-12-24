@@ -349,6 +349,7 @@
         "auftrag": "Marcy hat ein Band. Und ein schlechtes Gewissen.",
         "schlussmiene": "ruhig",
         "satz": "Ihr Daumen liegt auf der Taste. „Vier Sekunden Rauschen“, sagt sie. „Und dann hören Sie bitte genau hin.“",
+        "fund": "tonkassette",
         "schritte": [
           {"art": "ton", "text": "„Quellen werden geschützt!“, sagt Marcy und hält beide Hände um den Rekorder. „Das lernt man als Erstes.“", "miene": "erschrocken", "antworten": [{"text": "Und was lernt man als Zweites?", "gut": 2, "antwort": "Sie denkt nach. „Dass die Wahrheit nicht ins Handschuhfach gehört“, sagt sie leise. „Und nicht in die Jackentasche.“", "miene": "traurig"}, {"text": "Heimlich aufnehmen ist verboten.", "gut": 0, "antwort": "Klick macht der Rekorder. „Das habe ich jetzt auch“, sagt sie.", "miene": "aergerlich"}, {"text": "Mir geht es nur um das Band.", "gut": 1, "antwort": "„Das Band ist die Quelle“, sagt sie.", "miene": "misstrauisch"}]},
           {"art": "schweigen", "text": "„Es ist auch gar nichts drauf“, sagt sie. „Wind. Viel Wind.“", "miene": "misstrauisch", "sekunden": 5, "zeilen": ["„Und eine Eismaschine.“", "„Wind mit Stimmen, höchstens.“"], "antwort": "„Keine weiteren Fragen? Danke für das Gespräch!“, ruft sie und ist schon halb zur Tür hinaus.", "satz": "Sie spult zurück. Das Band wimmert leise. „Sie wären gut in meinem Beruf“, sagt sie. „Die meisten reden sich um die Antwort.“"}
