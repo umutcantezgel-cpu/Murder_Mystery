@@ -5708,6 +5708,26 @@
    }
   },
   {
+   "id": "raus23",
+   "zeilen": [
+    {
+     "wer": "walter",
+     "text": "Milo! Post! Und zwar persönlich!"
+    },
+    "Drinnen fällt etwas um. Dann fliegt die Tür auf, und Milo steht im Schnee, in Socken und in viel zu großen Gummistiefeln. Seine Mutter kommt hinterher, mit seiner Mütze."
+   ],
+   "wenn": [
+    "m_post23"
+   ],
+   "titel": "Post für dich",
+   "personen": {
+    "walter": "vor_dem_haus",
+    "milo": "an_der_bank",
+    "brenner": "terrasse_mitte",
+    "wachsmuth": "an_der_haustuer"
+   }
+  },
+  {
    "id": "schluss23",
    "zeilen": [
     "Walter nimmt die Mütze ab, bevor er die Karte hergibt. Das macht er sonst nur bei Einschreiben.",
@@ -5743,7 +5763,7 @@
     "Aus dem Tagesraum kommt ein tiefes A. Es klirrt nicht. Unten am Berg fährt der erste Bus."
    ],
    "wenn": [
-    "m_post23"
+    "ereignis:raus23"
    ],
    "titel": "Ein Wort",
    "zu": "vor_dem_haus"

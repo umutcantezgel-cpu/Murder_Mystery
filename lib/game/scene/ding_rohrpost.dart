@@ -18,6 +18,8 @@ extension Rohrpostmoebel on DingPainter {
         _laternentisch(pen, p.x + p.y);
       case 'mantelhaken':
         _mantelhaken(pen);
+      case 'regal_zwei_buecher':
+        _fastLeeresRegal(pen);
       default:
         return false;
     }
@@ -166,4 +168,18 @@ extension Rohrpostmoebel on DingPainter {
       }
     });
   }
+
+  /// Hier standen einmal hundert Bücher. Zwei sind noch da, und man sieht am
+  /// Staub, wo die anderen waren.
+  void _fastLeeresRegal(IsoPen pen) => _regal(pen, 1.7, 4, pal.darkWood, (c, z, h, i) {
+    for (var u = 0.12; u < 0.86; u += 0.085) {
+      c.drawRect(Rect.fromLTWH(u, z, 0.055, 0.012), Paint()..color = const Color(0x55E8DCC0));
+    }
+    if (i != 2) return;
+    for (final (u, f) in const [(0.52, Color(0xFF6A4B74)), (0.62, Color(0xFF594063))]) {
+      c
+        ..drawRect(Rect.fromLTWH(u, z, 0.085, h - 0.1), Paint()..color = f)
+        ..drawRect(Rect.fromLTWH(u + 0.018, z + h - 0.2, 0.05, 0.05), Paint()..color = const Color(0xFFEFE6D2));
+    }
+  });
 }

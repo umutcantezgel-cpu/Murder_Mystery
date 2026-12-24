@@ -280,6 +280,7 @@ const gestaltHoehen = <String, double>{
   'rohr_buendel': 1.95,
   'laternentisch': 1.1,
   'mantelhaken': 1.72,
+  'regal_zwei_buecher': 1.7,
   'geraeuschtisch': 1.02,
   'frisierstuhl': 1.1,
 };
@@ -304,6 +305,7 @@ const _regeln = <_Regel>[
   (muster: 'bündel messingrohre', gestalt: 'rohr_buendel', arten: null),
   (muster: 'tisch mit laternen', gestalt: 'laternentisch', arten: {'table'}),
   (muster: 'halbe[nr]? martinsmantel', gestalt: 'mantelhaken', arten: null),
+  (muster: 'regal mit zwei', gestalt: 'regal_zwei_buecher', arten: {'cabinet', 'bookshelf'}),
   // Hafen
   (muster: 'rettungsring(?!e)', gestalt: 'rettungsring', arten: null),
   (muster: 'steuerrad', gestalt: 'steuerrad', arten: null),

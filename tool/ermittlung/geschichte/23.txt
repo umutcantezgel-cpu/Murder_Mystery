@@ -2524,7 +2524,15 @@ walter: Zwei Bahnen. Aber nicht am Stück. Dazwischen halt ich mich an Dorle fes
 walter: Zustellen kann ich nur, wenn einer da ist.
 = I can only deliver if there’s somebody in.
 
-@ereignis schluss23 wenn=m_post23 zu=vor_dem_haus
+@ereignis raus23 wenn=m_post23
+# Post für dich
+= Post for you
+walter: Milo! Post! Und zwar persönlich!
+= Milo! Post! And it’s personal!
+Drinnen fällt etwas um. Dann fliegt die Tür auf, und Milo steht im Schnee, in Socken und in viel zu großen Gummistiefeln. Seine Mutter kommt hinterher, mit seiner Mütze.
+= Inside, something falls over. Then the door flies open, and Milo is standing in the snow, in socks and in gumboots that are much too big for him. His mother comes after him with his cap.
++personen walter=vor_dem_haus milo=an_der_bank brenner=terrasse_mitte wachsmuth=an_der_haustuer
+@ereignis schluss23 wenn=ereignis:raus23 zu=vor_dem_haus
 # Ein Wort
 = One word
 Walter nimmt die Mütze ab, bevor er die Karte hergibt. Das macht er sonst nur bei Einschreiben.
