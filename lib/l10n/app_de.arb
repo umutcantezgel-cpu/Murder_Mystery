@@ -9599,6 +9599,30 @@
   "buero_boden_grass": "Gras",
   "buero_boden_gasse": "Kopfstein",
   "buero_boden_snow": "Schnee",
+  "abzeichen_ohren": "Feines Gehör",
+  "@abzeichen_ohren": {
+    "description": "Abzeichen für den Ohrenzeugen"
+  },
+  "abzeichen_ohren_text": "Beschrifte im Ohrenzeugen zehn Bänder.",
+  "@abzeichen_ohren_text": {
+    "description": "Abzeichen für den Ohrenzeugen"
+  },
+  "abzeichen_goldohr": "Goldenes Ohr",
+  "@abzeichen_goldohr": {
+    "description": "Abzeichen für den Ohrenzeugen"
+  },
+  "abzeichen_goldohr_text": "Beschrifte zehn Bänder ohne Ringe und ohne Fehler.",
+  "@abzeichen_goldohr_text": {
+    "description": "Abzeichen für den Ohrenzeugen"
+  },
+  "abzeichen_zettel": "Nichts mehr ohne Zettel",
+  "@abzeichen_zettel": {
+    "description": "Abzeichen für den Ohrenzeugen"
+  },
+  "abzeichen_zettel_text": "Beschrifte alle Bänder in Poldis acht Kisten.",
+  "@abzeichen_zettel_text": {
+    "description": "Abzeichen für den Ohrenzeugen"
+  },
   "ohr_titel": "Ohrenzeuge",
   "ohr_unter": "Du siehst nichts. Du hörst alles.",
   "ohr_marke": "Acht Kisten Tonband",
@@ -9700,6 +9724,38 @@
     "placeholders": {
       "name": {
         "type": "String"
+      }
+    }
+  },
+  "ohr_tag": "Band des Tages",
+  "ohr_tag_text": "Für alle dasselbe, montags leicht, sonntags schwer.",
+  "ohr_tag_fertig": "Für heute beschriftet. Morgen liegt ein neues da.",
+  "ohr_serie": "{n, plural, =1{Ein Tag am Stück} other{{n} Tage am Stück}}",
+  "ohr_lose": "Lose Bänder",
+  "ohr_lose_text": "Ein ganzer Karton ohne Reihenfolge. Er wird nie leer.",
+  "ohr_leicht": "Leicht",
+  "ohr_mittel": "Mittel",
+  "ohr_schwer": "Schwer",
+  "ohr_lose_stand": "{n, plural, =1{Ein loses Band beschriftet} other{{n} lose Bänder beschriftet}}",
+  "ohr_fund": "Fund {nr}",
+  "@ohr_serie": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@ohr_lose_stand": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@ohr_fund": {
+    "placeholders": {
+      "nr": {
+        "type": "int"
       }
     }
   }

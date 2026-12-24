@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
 import '../ermittlung/bausteine.dart' show ZuKnopf;
+import '../geschichte/abzeichen.dart' show Abzeichen, AbzeichenZeilen, neueAbzeichen;
 import '../klang/klang.dart';
 import '../l10n/lookup.dart';
 import '../meta/meta_store.dart';
@@ -20,13 +21,14 @@ import 'zettel.dart';
 
 /// Ein Band zum Beschriften: der dunkle Raum, das Gerät, Poldis Schuhregal und der Zettel.
 class BandSeite extends StatefulWidget {
-  const BandSeite({super.key, required this.kiste, required this.band, required this.titel, this.kennung, this.schluss, this.onWeiter, required this.onZu, this.licht = false});
+  const BandSeite({super.key, required this.kiste, required this.band, required this.titel, this.kennung, this.onGeloest, this.schluss, this.onWeiter, required this.onZu, this.licht = false});
   final Kiste kiste;
   final Band band;
   final String titel;
 
   /// Name im Spielstand; ohne ihn zählt das Band nicht.
   final String? kennung;
+  final VoidCallback? onGeloest;
 
   /// Was Poldi sagt, wenn die Kiste damit leer ist.
   final Satz? schluss;
@@ -51,6 +53,7 @@ class _BandSeiteState extends State<BandSeite> with SingleTickerProviderStateMix
   /// Lief das Band je mit Ringen? Dann gibt es kein goldenes Ohr.
   bool _gesehen = false;
   int? _falsch;
+  Set<Abzeichen> _abzeichen = const {};
 
   @override
   void initState() {
@@ -85,7 +88,11 @@ class _BandSeiteState extends State<BandSeite> with SingleTickerProviderStateMix
     Klang.instanz.spiele('schalter');
     Klang.instanz.spiele('erfolg', laut: 0.7, nach: const Duration(milliseconds: 500));
     MBewegung.ruhig(context) ? _licht.value = 1 : unawaited(_licht.forward());
-    if (widget.kennung case final id?) context.read<MetaStore>().merkeBand(id, _z.sterne, gold: !_gesehen && _z.fehler == 0);
+    if (widget.kennung case final id?) {
+      final meta = context.read<MetaStore>();
+      _abzeichen = neueAbzeichen(meta, () => meta.merkeBand(id, _z.sterne, gold: !_gesehen && _z.fehler == 0));
+    }
+    widget.onGeloest?.call();
     if (_rolle.hasClients) unawaited(_rolle.animateTo(0, duration: const Duration(milliseconds: 400), curve: Curves.easeOut));
   }
 
@@ -511,7 +518,7 @@ class _BandSeiteState extends State<BandSeite> with SingleTickerProviderStateMix
 
   Widget _ende(BuildContext context, bool breit) {
     final l = L.of(context), s = MSchrift.von(context), f = MFarben.von(context), groesse = breit ? 21.0 : 18.0;
-    final gold = !_gesehen && _z.fehler == 0 && widget.kennung != null;
+    final gold = !_gesehen && _z.fehler == 0;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -525,6 +532,7 @@ class _BandSeiteState extends State<BandSeite> with SingleTickerProviderStateMix
           const SizedBox(height: 10),
           Text(sl.text, style: s.kursiv.copyWith(fontSize: groesse, height: 1.36, color: f.akzentHell)),
         ],
+        if (_abzeichen.isNotEmpty) Padding(padding: const EdgeInsets.only(top: 18), child: AbzeichenZeilen(_abzeichen)),
         const SizedBox(height: 18),
         Wrap(
           spacing: 8,

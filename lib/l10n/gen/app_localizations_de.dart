@@ -11369,6 +11369,26 @@ class LDe extends L {
   String get buero_boden_snow => 'Schnee';
 
   @override
+  String get abzeichen_ohren => 'Feines Gehör';
+
+  @override
+  String get abzeichen_ohren_text => 'Beschrifte im Ohrenzeugen zehn Bänder.';
+
+  @override
+  String get abzeichen_goldohr => 'Goldenes Ohr';
+
+  @override
+  String get abzeichen_goldohr_text =>
+      'Beschrifte zehn Bänder ohne Ringe und ohne Fehler.';
+
+  @override
+  String get abzeichen_zettel => 'Nichts mehr ohne Zettel';
+
+  @override
+  String get abzeichen_zettel_text =>
+      'Beschrifte alle Bänder in Poldis acht Kisten.';
+
+  @override
   String get ohr_titel => 'Ohrenzeuge';
 
   @override
@@ -11554,5 +11574,59 @@ class LDe extends L {
       'other': 'Ein Geräusch',
     });
     return '$_temp0';
+  }
+
+  @override
+  String get ohr_tag => 'Band des Tages';
+
+  @override
+  String get ohr_tag_text =>
+      'Für alle dasselbe, montags leicht, sonntags schwer.';
+
+  @override
+  String get ohr_tag_fertig =>
+      'Für heute beschriftet. Morgen liegt ein neues da.';
+
+  @override
+  String ohr_serie(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Tage am Stück',
+      one: 'Ein Tag am Stück',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ohr_lose => 'Lose Bänder';
+
+  @override
+  String get ohr_lose_text =>
+      'Ein ganzer Karton ohne Reihenfolge. Er wird nie leer.';
+
+  @override
+  String get ohr_leicht => 'Leicht';
+
+  @override
+  String get ohr_mittel => 'Mittel';
+
+  @override
+  String get ohr_schwer => 'Schwer';
+
+  @override
+  String ohr_lose_stand(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n lose Bänder beschriftet',
+      one: 'Ein loses Band beschriftet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ohr_fund(int nr) {
+    return 'Fund $nr';
   }
 }
