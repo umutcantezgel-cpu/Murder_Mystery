@@ -17,6 +17,7 @@ import '../party/karten_quelle.dart';
 import 'gemeinsam/runde.dart';
 import 'kapitel.dart';
 import 'stand.dart';
+import 'wohin.dart';
 
 /// Die Spielwelt eines Ermittlungskapitels: frei begehbar, mit den Stellen und
 /// Personen des Kapitels. Laufen, Antippen, Tasten und Controller erledigt der
@@ -243,6 +244,7 @@ class ErmittlungsKarte extends WeltSzene implements GefuehrteSzene, SzenenEbenen
 
   void _neu() {
     if (entsorgt) return;
+    _genannt = null;
     // Ein Raum kommt dazu oder verschwindet: Die Welt wird neu gebaut, der Renderer blendet hinüber.
     if (!setEquals(_fort, stand.verborgen)) {
       _welt = _baue();
@@ -270,19 +272,28 @@ class ErmittlungsKarte extends WeltSzene implements GefuehrteSzene, SzenenEbenen
   @override
   Map<String, String> get zusatzHotspots => {for (final s in stand.stellen) s.id: stand.offen(s) ? HotspotState.open : HotspotState.searched};
 
-  /// Anstecker tragen nur Ziele in Sicht, sonst wäre die Karte eine Einkaufsliste.
+  /// Anstecker tragen nur Ziele in Sicht, sonst wäre die Karte eine Einkaufsliste. Nur wovon
+  /// das Ziel oben spricht, zeigt sich auch aus der Ferne.
   @override
   Map<String, ZielArt> get wahl {
     if (_still || schleichen != null) return const {};
     final sicht = sichtbareRaeume(detektivX, detektivY);
-    bool da(Platz p) => sicht == null || sicht.contains(raumVon(p));
+    final (:stellen, :personen) = _wohin;
+    bool da(Platz p, bool genannt) => switch (raumVon(p)) { final r => sicht == null || sicht.contains(r) || genannt && r != null && betretbar(r) };
     return {
       for (final s in stand.stellen)
-        if (stand.offen(s) && da(s.platz)) s.id: ZielArt.gegenstand,
+        if (stand.offen(s) && da(s.platz, stellen.contains(s.id))) s.id: ZielArt.gegenstand,
       for (final e in stand.personen.entries)
-        if (stand.hatNeues(e.key) && da(e.value)) _kennung(e.key): ZielArt.person,
+        if ((stand.hatNeues(e.key) || personen.contains(e.key)) && da(e.value, personen.contains(e.key))) _kennung(e.key): ZielArt.person,
     };
   }
+
+  ({Set<String> stellen, Set<String> personen})? _genannt;
+  ({Set<String> stellen, Set<String> personen}) get _wohin =>
+      _genannt ??= wohin(stand, (p) => _welt.suspectById[_kennung(p)]?.name.resolve() ?? '');
+
+  @override
+  Set<String> get wahlZiele => {..._wohin.stellen, for (final p in _wohin.personen) _kennung(p)};
 
   @override
   String get detektivName => '';
