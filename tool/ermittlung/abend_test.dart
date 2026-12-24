@@ -1,0 +1,222 @@
+// Spielt einen ganzen Krimiabend allein mit Bots, von der Einrichtung bis zur Belohnung, nur mit den Tasten des Controllers.
+// Nennt Knöpfe, zu denen das Kreuz nicht hinführt, Flächen, die sich nur antippen lassen, und Stellen, an denen es nicht weitergeht.
+//   AKTE=ravensmoor,siegel flutter test --no-pub tool/ermittlung/abend_test.dart
+// Ohne AKTE kommen alle dran. LANG_FASSUNG=1 spielt die lange Fassung (Schlosskeller), SPRACHE=en, GROESSE=1280x720, SAAT=2 wählt anders,
+// SPUR=1 schreibt jeden Druck mit, BILD=1 legt zu jedem Fund ein Bild nach build/bild/abend/.
+// ignore_for_file: invalid_use_of_visible_for_testing_member, use_build_context_synchronously
+import 'dart:io';
+import 'dart:math';
+import 'dart:ui' as ui;
+
+import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:mordakte/abend/abend_halter.dart';
+import 'package:mordakte/abend/belohnung_seite.dart';
+import 'package:mordakte/app/app.dart';
+import 'package:mordakte/app/app_state.dart';
+import 'package:mordakte/app/router.dart';
+import 'package:mordakte/handgriffe/handgriff_szene.dart';
+import 'package:mordakte/l10n/sprache.dart' as app;
+import 'package:mordakte/meta/meta_store.dart';
+import 'package:mordakte/stil/eingabe.dart';
+import 'package:mordakte/stil/fokus_rahmen.dart';
+import 'package:mordakte/stil/widgets/m_fokus_fang.dart';
+import 'package:provider/provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import '../../test/schriften.dart';
+import 'tasten.dart';
+
+const _akten = ['schlosskeller', 'gewoelbe', 'ravensmoor', 'nachtexpress', 'blue_palm', 'sendeschluss', 'abendfrieden', 'siegel'];
+
+/// Damit verlässt man den Abend oder öffnet etwas, das ihn nicht weiterbringt.
+final _tabu = RegExp(r'^(Zeichen f572|Zurück|Pause|Abbrechen|Später|Abend (beenden|verlassen|abbrechen)|Back|Cancel|Later|Leave|End evening|Speichern|Teilen|Drucken|Als PDF)', caseSensitive: false);
+
+final _lang = Platform.environment['LANG_FASSUNG'] != null;
+
+/// Was in der Einrichtung gewählt wird.
+final _vorgabe = RegExp(!_lang ? '^(Solo mit Bots|Solo with bots)' : '^(Solo mit Bots|Solo with bots|Langer Abend|Long evening|Lang)');
+
+void main() {
+  final umgebung = Platform.environment;
+  final akten = umgebung['AKTE']?.split(',') ?? _akten;
+  setUpAll(() async {
+    app.sprache.value = umgebung['SPRACHE'] ?? 'de';
+    await ladeSchriften();
+    final symbole = File('${umgebung['FLUTTER_ROOT']}/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf');
+    if (symbole.existsSync()) await (FontLoader('MaterialIcons')..addFont(Future.value(ByteData.sublistView(symbole.readAsBytesSync())))).load();
+  });
+  for (final akte in akten) {
+    testWidgets(akte, (t) => _Abend(t, akte, Random(int.parse(umgebung['SAAT'] ?? '1'))).spiele(), timeout: Timeout.none);
+  }
+}
+
+class _Abend {
+  _Abend(this.t, this.akte, this.zufall);
+  final WidgetTester t;
+  final String akte;
+  final Random zufall;
+  final _spur = Platform.environment['SPUR'] != null;
+  final _gedrueckt = <String, int>{}, _funde = <String>{};
+  var _bilder = 0, _druecke = 0, _zuletzt = '';
+
+  String _name(Element e) {
+    final worte = <String>[];
+    void lies(Element x) {
+      if (x.widget case final Text w) worte.add(w.data ?? w.textSpan?.toPlainText() ?? '');
+      if (x.widget case final Icon w when worte.isEmpty) worte.add('Zeichen ${w.icon?.codePoint.toRadixString(16)}');
+      x.visitChildren(lies);
+    }
+
+    lies(e);
+    final text = worte.where((w) => !w.startsWith('Zeichen') || worte.length == 1).join(' ').replaceAll('\n', ' ').trim();
+    return text.length > 60 ? '${text.substring(0, 60)} …' : text;
+  }
+
+  String get _lage {
+    final s = t.element(find.byType(Navigator).first).read<AbendHalter>().sitzung;
+    if (s != null) return '${s.phase.name} ${s.runde}${s.rundgang == null ? '' : ' ${s.rundgang!.name}'}';
+    return find.byType(BelohnungSeite).evaluate().isNotEmpty ? 'belohnung' : 'einrichtung';
+  }
+
+  Future<void> _fund(String was) async {
+    if (!_funde.add(was)) return;
+    stdout.writeln('FUND $akte, $_lage: $was');
+    for (Object? f = t.takeException(); f != null; f = t.takeException()) {
+      stdout.writeln('  $f');
+    }
+    if (Platform.environment['BILD'] == null) return;
+    await t.runAsync(() async {
+      final b = await (t.renderObject(find.byType(RepaintBoundary).first) as RenderRepaintBoundary).toImage();
+      final datei = File('build/bild/abend/${akte}_${_bilder++}.png')..createSync(recursive: true);
+      datei.writeAsBytesSync((await b.toByteData(format: ui.ImageByteFormat.png))!.buffer.asUint8List());
+    });
+  }
+
+  Future<void> _warte(int n) async {
+    for (var i = 0; i < n; i++) {
+      await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 4)));
+      await t.pump(const Duration(milliseconds: 120));
+    }
+  }
+
+  Future<void> spiele() async {
+    final [breite, hoehe] = (Platform.environment['GROESSE'] ?? '1280x800').split('x').map(double.parse).toList();
+    rootBundle.clear();
+    SharedPreferences.setMockInitialValues({});
+    t.view.physicalSize = Size(breite, hoehe);
+    t.view.devicePixelRatio = 1;
+    Eingabe.pad.value = true;
+    addTearDown(() {
+      t.view.reset();
+      Eingabe.pad.value = false;
+      FokusRahmen.verbergen();
+    });
+    t.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    final stand = AppState(meta: MetaStore.memory()..name = 'Test', scenarios: const {});
+    await t.runAsync(() => t.pumpWidget(MordakteApp(app: stand, initialLocation: '${Routes.abendNeu}?akte=$akte')));
+    await _warte(20);
+
+    var lage = '', seit = 0;
+    for (var n = 0; n < 4000; n++) {
+      if (_lage != lage) {
+        stdout.writeln('$akte: ${lage = _lage} (nach $_druecke Drücken)');
+        seit = n;
+      }
+      if (lage == 'belohnung') break;
+      // Im langen Abend gibt es je Runde viel mehr zu sehen, bis es weitergeht.
+      if (n - seit > (_lang ? 1200 : 260)) {
+        final k = primaryFocus;
+        await _fund('Hier geht es nicht weiter. Gewählt: ${k?.context is Element ? _name(k!.context! as Element) : k}. Knöpfe: ${_knoepfe().map((x) => x.$2).join(' | ')}');
+        break;
+      }
+      await _schritt(lage);
+      if (t.takeException() case final f?) await _fund('$f');
+    }
+    stdout.writeln('$akte: ${lage == 'belohnung' ? 'geschafft' : 'NICHT geschafft'}, $_druecke Drücke, ${_funde.length} Funde');
+    await t.pumpWidget(const SizedBox());
+    await t.pump(const Duration(seconds: 20));
+  }
+
+  /// Alles, was sich gerade drücken lässt.
+  List<(FocusNode, String)> _knoepfe() {
+    final k = primaryFocus, bereich = k is FocusScopeNode ? k : k?.enclosingScope;
+    return [
+      for (final x in bereich?.traversalDescendants ?? const <FocusNode>[])
+        if (x is! FocusScopeNode && !MFokus.inSzene(x) && !MFokus.gesperrt(x))
+          if (x.context case final Element ort when ort.mounted && Actions.maybeFind<ActivateIntent>(ort) != null) (x, _name(ort)),
+    ];
+  }
+
+  Future<void> _schritt(String lage) async {
+    // Aufgaben zum Anfassen haben eigene Prüfungen (griffe_test.dart).
+    final aufgabe = find.byType(HandgriffSzene);
+    if (aufgabe.evaluate().isNotEmpty) {
+      t.widget<HandgriffSzene>(aufgabe.last).onFertig(const HandgriffErgebnis(geschafft: true, guete: 3));
+      return _warte(6);
+    }
+    final k = primaryFocus;
+    if (k != null && MFokus.inSzene(k)) {
+      await _taste(LogicalKeyboardKey.keyL);
+      if (primaryFocus == k) {
+        // Kein Knopf frei: warten, dann laufen, dann ansprechen.
+        await _warte(4);
+        if (primaryFocus == k) {
+          for (var i = 0; i < 6; i++) {
+            await _taste([LogicalKeyboardKey.arrowUp, LogicalKeyboardKey.arrowDown, LogicalKeyboardKey.arrowLeft, LogicalKeyboardKey.arrowRight][zufall.nextInt(4)]);
+          }
+          await _taste(LogicalKeyboardKey.enter);
+        }
+      }
+      return;
+    }
+    for (final x in nurZumTippen(t, find.byType(MordakteApp))) {
+      // Sprechblasen und Würfel lassen sich auch antippen, daneben steht der Knopf dafür.
+      if (!RegExp(r'[.?!…]“+$|wuerfel-anfassen').hasMatch(x)) await _fund(x);
+    }
+    var knoepfe = [for (final x in _knoepfe()) if (!_tabu.hasMatch(x.$2)) x];
+    if (lage == 'einrichtung') {
+      // Allein mit Bots, sonst so, wie es dasteht; LANG_FASSUNG=1 nimmt die lange Fassung dazu.
+      final wahl = [for (final x in knoepfe) if (_vorgabe.hasMatch(x.$2) && !_gedrueckt.containsKey('$lage|${x.$2}')) x];
+      knoepfe = wahl.isNotEmpty ? wahl : [for (final x in knoepfe) if (MFokus.istHaupt(x.$1)) x];
+    }
+    if (knoepfe.isEmpty) {
+      await _taste(LogicalKeyboardKey.enter);
+      return _warte(3);
+    }
+    // Am liebsten, was noch nie dran war; der Hauptknopf darf öfter, Schließen und Vorlesen seltener.
+    double last(FocusNode x, String name) => (_gedrueckt['$lage|$name'] ?? 0) * (MFokus.istHaupt(x) ? 0.34 : 1) + (MFokus.nebensache(x) ? 1.5 : 0) + zufall.nextDouble() * 0.3;
+    final (knoten, name) = (knoepfe.map((x) => (last(x.$1, x.$2), x)).reduce((a, b) => a.$1 <= b.$1 ? a : b)).$2;
+    final oft = _gedrueckt['$lage|$name'] = (_gedrueckt['$lage|$name'] ?? 0) + 1;
+    // Alles gesehen auf dieser Seite im Abend: mit B wieder hinaus.
+    if (oft > 3 && !MFokus.istHaupt(knoten) && _knoepfe().any((x) => x.$2.startsWith(RegExp('Zurück|Back')))) {
+      if (_spur) stdout.writeln('  $lage: B');
+      await _taste(LogicalKeyboardKey.escape);
+      return _warte(3);
+    }
+    final ort = knoten.context;
+    if (ort == null) return;
+    final ziel = find.byElementPredicate((e) => e == ort);
+    if (!await geheZu(t, ziel)) {
+      _druecke += 90;
+      if (ziel.evaluate().isNotEmpty && knoten.context != null && !MFokus.gesperrt(knoten)) {
+        await _fund('Kein Weg zu „$name“ (${knoten.rect})');
+        if (_spur) stdout.writeln('  ${wegBeschreibung.skip(60).join(' | ')}');
+      }
+      return;
+    }
+    _druecke += gedrueckt;
+    if (_spur) stdout.writeln('  $lage: $name ($gedrueckt)');
+    await _taste(LogicalKeyboardKey.enter);
+    // Steht danach dasselbe da, braucht vielleicht etwas seine Zeit.
+    await _warte(name == _zuletzt ? 40 : 3);
+    _zuletzt = name;
+  }
+
+  Future<void> _taste(LogicalKeyboardKey k) async {
+    _druecke++;
+    await taste(t, k);
+  }
+}

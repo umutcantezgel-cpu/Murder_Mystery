@@ -122,6 +122,11 @@ class _MFokusFangState extends State<MFokusFang> {
     _vorher = FocusManager.instance.primaryFocus;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
+      // Liegt gerade ein Dialog über der Seite, behält er die Tasten; dieses Fenster ist danach dran.
+      if (!(ModalRoute.of(context)?.isCurrent ?? true)) {
+        _bereich.enclosingScope?.setFirstFocus(_bereich);
+        return;
+      }
       final ziel = FokusRahmen.sichtbar ? MFokus.hauptknopf(_bereich) : null;
       if (ziel == null) {
         _bereich.requestFocus();

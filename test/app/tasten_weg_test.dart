@@ -1,5 +1,7 @@
 // Stellen, an denen ein Abend nur mit Tastatur oder Controller hängen blieb: Doppeldruck beim
 // Abschnittswechsel, verschwindende Knöpfe, Fenster ohne Pause dazwischen, gesperrte Flächen.
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -295,5 +297,106 @@ void main() {
       await t.pump();
       expect(_gewaehlt(), 'Weiter $i');
     }
+  });
+
+  testWidgets('Eine Karte, die höher ist als ihr Fenster, lässt sich ganz lesen, und danach kommt „Schließen“', (t) async {
+    await _zeigen(
+      t,
+      MKarteikartenDialog(
+        titel: 'Wer macht was?',
+        inhalt: Column(
+          children: [
+            MKnopf(text: 'Oben', onPressed: () {}),
+            for (final n in ['Eins', 'Zwei'])
+              InkWell(key: ValueKey(n), onTap: () {}, child: SizedBox(height: 700, width: 300, child: Text(n))),
+          ],
+        ),
+        aktionen: [MKnopf(text: 'Schließen', art: MKnopfArt.zweit, onPressed: () {})],
+      ),
+    );
+    // Was von jeder Karte zu sehen war, solange sie gewählt war.
+    final gesehen = <String, (double, double)>{}, weg = <String>[];
+    final fenster = t.getRect(find.byType(RollFlaeche));
+    for (var i = 0; i < 14 && weg.lastOrNull != 'Schließen'; i++) {
+      await _taste(t, LogicalKeyboardKey.arrowDown);
+      await t.pump(const Duration(milliseconds: 300));
+      final name = _gewaehlt()!;
+      if (weg.lastOrNull != name) weg.add(name);
+      final karte = primaryFocus!.rect;
+      final (von, bis) = gesehen[name] ?? (double.infinity, 0.0);
+      gesehen[name] = (math.min(von, math.max(0, fenster.top - karte.top)), math.max(bis, math.min(karte.height, fenster.bottom - karte.top)));
+    }
+    expect(weg, ['Oben', 'Eins', 'Zwei', 'Schließen']);
+    expect((gesehen['Eins'], gesehen['Zwei']), ((0.0, 700.0), (0.0, 700.0)));
+  });
+
+  testWidgets('In einer gewöhnlichen Liste ist jeder Text zu lesen und jeder Knopf zu erreichen', (t) async {
+    await _zeigen(
+      t,
+      ListView(
+        children: [
+          for (final (nr, name) in ['Eins', 'Zwei', 'Drei'].indexed) ...[SizedBox(height: 1500, child: Text('Text $nr')), MKnopf(text: name, onPressed: () {})],
+          const SizedBox(height: 1500, child: Text('Schluss')),
+        ],
+      ),
+    );
+    final rolle = t.state<ScrollableState>(find.byType(Scrollable)).position;
+    Future<List<String>> bis(LogicalKeyboardKey pfeil, bool Function() da) async {
+      final weg = <String>[];
+      for (var i = 0; i < 60 && !da(); i++) {
+        final vorher = rolle.pixels;
+        await _taste(t, pfeil);
+        await t.pump(const Duration(milliseconds: 300));
+        // Kein Druck überspringt mehr, als ins Bild passt.
+        expect((rolle.pixels - vorher).abs(), lessThanOrEqualTo(600));
+        if (_gewaehlt() case final name? when weg.lastOrNull != name) weg.add(name);
+      }
+      return weg;
+    }
+
+    expect(await bis(LogicalKeyboardKey.arrowDown, () => rolle.extentAfter == 0), ['Eins', 'Zwei', 'Drei']);
+    expect(await bis(LogicalKeyboardKey.arrowUp, () => rolle.extentBefore == 0), ['Drei', 'Zwei', 'Eins']);
+    expect(t.takeException(), isNull);
+  });
+
+  testWidgets('Geht hinter einem offenen Dialog ein Fenster auf, bleibt die Wahl im Dialog', (t) async {
+    final karte = ValueNotifier(false), hinten = FocusNode();
+    addTearDown(hinten.dispose);
+    late BuildContext seite;
+    await _zeigen(
+      t,
+      Builder(builder: (c) {
+        seite = c;
+        return Column(
+          children: [
+            Focus(focusNode: hinten, child: const SizedBox(width: 50, height: 50)),
+            ValueListenableBuilder(valueListenable: karte, builder: (_, da, _) => da ? MFokusFang(child: MKnopf(text: 'Karte', onPressed: () {})) : const SizedBox()),
+          ],
+        );
+      }),
+    );
+    FokusRahmen.zeigen();
+    showDialog<void>(context: seite, builder: (c) => Dialog(child: MKnopf(text: 'Schließen', onPressed: () => Navigator.pop(c)))).ignore();
+    await t.pumpAndSettle();
+    await _taste(t, LogicalKeyboardKey.arrowDown);
+    expect(_gewaehlt(), 'Schließen');
+    karte.value = true;
+    await t.pump();
+    await t.pump();
+    expect(_gewaehlt(), 'Schließen');
+
+    // Reißt die Seite die Wahl trotzdem an sich, holt der nächste Druck sie zurück, ohne sonst etwas zu tun.
+    for (final k in [LogicalKeyboardKey.arrowUp, LogicalKeyboardKey.enter]) {
+      hinten.requestFocus();
+      await t.pump();
+      await _taste(t, k);
+      expect(_gewaehlt(), 'Schließen');
+    }
+
+    // Nach dem Dialog ist das Fenster dran.
+    await _taste(t, LogicalKeyboardKey.enter);
+    await t.pumpAndSettle();
+    await _taste(t, LogicalKeyboardKey.arrowDown);
+    expect(_gewaehlt(), 'Karte');
   });
 }
