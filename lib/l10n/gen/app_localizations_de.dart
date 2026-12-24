@@ -146,7 +146,7 @@ class LDe extends L {
   }
 
   @override
-  String get party_solo_gehoert => 'Gehört – nächstes Gespräch';
+  String get party_solo_gehoert => 'Zum nächsten Gespräch';
 
   @override
   String get party_solo_vorheriges => 'Vorheriges Gespräch';
@@ -157,7 +157,7 @@ class LDe extends L {
   }
 
   @override
-  String get party_solo_gehoert_mehrere => 'Gehört – nächste Gespräche';
+  String get party_solo_gehoert_mehrere => 'Zu den nächsten Gesprächen';
 
   @override
   String get party_solo_vorherige => 'Vorherige Gespräche';
@@ -334,7 +334,7 @@ class LDe extends L {
 
   @override
   String get mode_story_desc =>
-      'Der Originalfall – ideal für den ersten Durchlauf.';
+      'Der Originalfall, ideal für den ersten Durchlauf.';
 
   @override
   String get mode_random => 'Zufallsfall';
@@ -511,7 +511,7 @@ class LDe extends L {
 
   @override
   String get lobby_need_case =>
-      'Wähle zuerst eine Akte – dann kann die Ermittlung beginnen.';
+      'Wähle zuerst eine Akte, dann kann die Ermittlung beginnen.';
 
   @override
   String get lobby_leave => 'Lobby verlassen';
@@ -629,7 +629,7 @@ class LDe extends L {
   String get effect_adrenaline => 'Adrenalin';
 
   @override
-  String get effect_adrenaline_desc => 'Ein kurzer Sprint – nichts wie weg!';
+  String get effect_adrenaline_desc => 'Ein kurzer Sprint, nichts wie weg!';
 
   @override
   String get effect_eagle_eye => 'Adlerauge';
@@ -656,7 +656,7 @@ class LDe extends L {
 
   @override
   String get effect_hidden_desc =>
-      'Unsichtbar für den Schatten – aber du kannst dich nicht bewegen.';
+      'Unsichtbar für den Schatten, aber du kannst dich nicht bewegen.';
 
   @override
   String get effect_injured => 'Verletzt';
@@ -898,7 +898,7 @@ class LDe extends L {
   String get hud_leave_confirm => 'Verlassen';
 
   @override
-  String get hud_disconnected => 'Verbindung unterbrochen – verbinde neu …';
+  String get hud_disconnected => 'Verbindung unterbrochen, verbinde neu …';
 
   @override
   String get hud_inventory_empty => 'Leerer Slot';
@@ -910,7 +910,7 @@ class LDe extends L {
 
   @override
   String toast_hotspot_empty(String player) {
-    return '$player war schneller – hier ist nichts mehr.';
+    return '$player war schneller, hier ist nichts mehr.';
   }
 
   @override
@@ -940,12 +940,12 @@ class LDe extends L {
 
   @override
   String toast_clue_lost_damaged(String clue) {
-    return 'Der Schatten hat $clue beschädigt – erneut ins Labor bringen.';
+    return 'Der Schatten hat $clue beschädigt. Bring es noch einmal ins Labor.';
   }
 
   @override
   String toast_clue_lost_stolen(String clue) {
-    return 'Der Schatten hat $clue gestohlen – die Spur ist noch an ihrer Quelle.';
+    return 'Der Schatten hat $clue gestohlen. Die Spur ist noch an ihrer Quelle.';
   }
 
   @override
@@ -1013,7 +1013,7 @@ class LDe extends L {
 
   @override
   String toast_downed(String player) {
-    return '$player liegt am Boden – hilf!';
+    return '$player liegt am Boden, hilf!';
   }
 
   @override
@@ -1224,7 +1224,7 @@ class LDe extends L {
 
   @override
   String clue_sighting(String trait, String value) {
-    return 'Sichtung: $trait – $value';
+    return 'Sichtung: $trait, $value';
   }
 
   @override
@@ -1350,7 +1350,7 @@ class LDe extends L {
 
   @override
   String get council_no_leads =>
-      'Keine offenen Spuren – die Nacht kommt trotzdem.';
+      'Keine offenen Spuren. Die Nacht kommt trotzdem.';
 
   @override
   String get council_chosen => 'Bisher verfolgt';
@@ -1369,7 +1369,7 @@ class LDe extends L {
 
   @override
   String get downed_text =>
-      'Ein Teammitglied muss dich wiederbeleben – bevor die Zeit abläuft.';
+      'Ein Teammitglied muss dich wiederbeleben, bevor die Zeit abläuft.';
 
   @override
   String get downed_help => 'Hilfe rufen';
@@ -1384,7 +1384,7 @@ class LDe extends L {
 
   @override
   String get ghost_text =>
-      'Finde Echo-Spuren – nur du kannst sie sehen. Du hast einen Spuk-Ping.';
+      'Finde Echo-Spuren, nur du kannst sie sehen. Du hast einen Spuk-Ping.';
 
   @override
   String get accuse_title => 'Die Anklage';
@@ -1402,7 +1402,7 @@ class LDe extends L {
   String get accuse_how => 'Tatwaffe';
 
   @override
-  String get accuse_optional => 'optional – stärkt das Urteil';
+  String get accuse_optional => 'freiwillig, stärkt das Urteil';
 
   @override
   String get accuse_submit => 'Anklage erheben';
@@ -1746,7 +1746,7 @@ class LDe extends L {
 
   @override
   String get error_nothing_to_analyze =>
-      'Nichts zu analysieren – bring ungeklärte Hinweise mit.';
+      'Nichts zu analysieren. Bring ungeklärte Hinweise mit.';
 
   @override
   String get error_nothing_to_scare =>
@@ -1794,7 +1794,7 @@ class LDe extends L {
 
   @override
   String get dialogue_traits_hint =>
-      'Merkmale – vergleiche sie mit deinen Hinweisen.';
+      'Merkmale: Vergleiche sie mit deinen Hinweisen.';
 
   @override
   String get error_server_error =>
@@ -1878,7 +1878,7 @@ class LDe extends L {
 
   @override
   String party_zug_pate(String name) {
-    return 'Gib das Gerät an $name – jetzt wird gewürfelt!';
+    return 'Gib das Gerät an $name, jetzt wird gewürfelt!';
   }
 
   @override
@@ -3341,14 +3341,14 @@ class LDe extends L {
   String get online_status_verbinde => 'Verbinde …';
 
   @override
-  String get online_status_pausiert => 'Gastgeber getrennt – Abend pausiert';
+  String get online_status_pausiert => 'Gastgeber getrennt, Abend pausiert';
 
   @override
   String get online_status_geschlossen => 'Der Abend wurde beendet.';
 
   @override
   String get online_status_getrennt =>
-      'Keine Verbindung – prüfe dein Internet. Dein Platz bleibt reserviert.';
+      'Keine Verbindung. Prüfe dein Internet. Dein Platz bleibt reserviert.';
 
   @override
   String get online_lobby_getrennt =>

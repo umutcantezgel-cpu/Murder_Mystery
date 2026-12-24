@@ -146,7 +146,7 @@ class LEn extends L {
   }
 
   @override
-  String get party_solo_gehoert => 'Heard it, next conversation';
+  String get party_solo_gehoert => 'On to the next conversation';
 
   @override
   String get party_solo_vorheriges => 'Previous conversation';
@@ -157,7 +157,7 @@ class LEn extends L {
   }
 
   @override
-  String get party_solo_gehoert_mehrere => 'Heard them, next conversations';
+  String get party_solo_gehoert_mehrere => 'On to the next conversations';
 
   @override
   String get party_solo_vorherige => 'Previous conversations';
