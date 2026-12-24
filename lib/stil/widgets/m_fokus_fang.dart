@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 import '../fokus_rahmen.dart';
+import '../tokens.dart';
 import 'm_rahmen.dart' show RahmenKnopf, RahmenNebensache;
 
 /// Zurück mit Escape oder der B-Taste des Controllers. Wer in seinem Bereich
@@ -157,4 +158,83 @@ class _MFokusFangState extends State<MFokusFang> {
       child: fang,
     );
   }
+}
+
+/// Was Zurück auf dieser Seite tut: die Geste von Android, Escape und B am Controller. Je Seite nur eine davon,
+/// sonst antworten alle zugleich. Fenster auf der Seite schließen sich über [MFokusFang.onZurueck] selbst.
+class MZurueck extends StatelessWidget {
+  const MZurueck({super.key, required this.onZurueck, required this.child});
+  final VoidCallback onZurueck;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => PopScope(
+    canPop: false,
+    onPopInvokedWithResult: (weg, _) {
+      if (!weg) onZurueck();
+    },
+    child: child,
+  );
+}
+
+/// [MZurueck] für Karten, auf denen man läuft: Am Rand wischt man leicht aus Versehen. Der erste Griff zeigt darum nur
+/// [hinweis], erst der zweite verlässt die Seite.
+class MZweimalZurueck extends StatefulWidget {
+  const MZweimalZurueck({super.key, required this.vorher, required this.onRaus, required this.hinweis, required this.child});
+
+  /// Erledigt den Griff auf der Seite selbst und meldet dann `true`.
+  final bool Function() vorher;
+  final VoidCallback onRaus;
+  final String hinweis;
+  final Widget child;
+
+  @override
+  State<MZweimalZurueck> createState() => _MZweimalZurueckState();
+}
+
+class _MZweimalZurueckState extends State<MZweimalZurueck> {
+  Timer? _wartet;
+
+  @override
+  void dispose() {
+    _wartet?.cancel();
+    super.dispose();
+  }
+
+  void _zurueck() {
+    if (widget.vorher()) return;
+    if (_wartet != null) return widget.onRaus();
+    setState(() => _wartet = Timer(const Duration(seconds: 3), () => setState(() => _wartet = null)));
+  }
+
+  @override
+  Widget build(BuildContext context) => MZurueck(
+    onZurueck: _zurueck,
+    child: Stack(
+      fit: StackFit.expand,
+      children: [
+        widget.child,
+        if (_wartet != null)
+          Positioned(
+            left: MMass.s24,
+            right: MMass.s24,
+            bottom: MediaQuery.paddingOf(context).bottom + MMass.s32,
+            child: IgnorePointer(
+              child: Center(
+                child: Semantics(
+                  liveRegion: true,
+                  child: DecoratedBox(
+                    decoration: const BoxDecoration(color: Color(0xF20B0A0F), borderRadius: BorderRadius.all(Radius.circular(6))),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: MMass.s20, vertical: MMass.s12),
+                      child: Text(widget.hinweis, textAlign: TextAlign.center, style: MSchrift.von(context).text),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+      ],
+    ),
+  );
 }

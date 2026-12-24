@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../stil/eingabe.dart';
 import '../stil/fokus_rahmen.dart';
 import '../stil/widgets/m_fokus_fang.dart';
 
@@ -50,7 +51,8 @@ class _SzeneZurueck extends Action<MZurueckIntent> {
 
   @override
   void invoke(MZurueckIntent intent) {
-    if (frei && !szene.hasFocus && szene.context != null) {
+    // Am Handy gibt es keine Wahl mit Tasten: Dort ist Zurück gleich das der Seite.
+    if (frei && (Eingabe.tastatur || FokusRahmen.sichtbar) && !szene.hasFocus && szene.context != null) {
       szene.requestFocus();
     } else {
       Actions.maybeInvoke(seite, intent);

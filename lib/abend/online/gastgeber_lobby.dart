@@ -246,7 +246,9 @@ class _GastgeberLobbySeiteState extends State<GastgeberLobbySeite> with WachBlei
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => MZurueck(onZurueck: () => unawaited(_abbrechen()), child: _seite(context));
+
+  Widget _seite(BuildContext context) {
     final l = L.of(context);
     final d = _dienst;
     final f = MFarben.von(context);

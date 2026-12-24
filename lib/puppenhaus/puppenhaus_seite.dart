@@ -113,7 +113,14 @@ class _PuppenhausSeiteState extends State<PuppenhausSeite> {
   }
 
   @override
-  Widget build(BuildContext context) => AkteThema(akte: 'puppenhaus', child: Builder(builder: _inhalt));
+  Widget build(BuildContext context) => MZurueck(
+    onZurueck: () => _offen != null
+        ? setState(() => _offen = null)
+        : _plant
+        ? setState(() => _plant = false)
+        : context.go(widget.zurueck),
+    child: AkteThema(akte: 'puppenhaus', child: Builder(builder: _inhalt)),
+  );
 
   Widget _inhalt(BuildContext context) {
     final l = L.of(context), w = _welt;

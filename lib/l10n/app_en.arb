@@ -3732,5 +3732,6 @@
   "ohr_schwer": "Hard",
   "ohr_lose_stand": "{n, plural, =1{One loose tape labelled} other{{n} loose tapes labelled}}",
   "ohr_fund": "Find {nr}",
-  "zeitung_schein_band": "Listen in the dark: who is walking there?"
+  "zeitung_schein_band": "Listen in the dark: who is walking there?",
+  "ermittlung_zurueck_nochmal": "Go back once more to leave the chapter. Your progress is saved."
 }
