@@ -224,6 +224,7 @@ void main() {
       await bis(() => mira.lage.nr > nr || mira.lage.phase == Diebesphase.ende, 'nächste Nacht');
     }
     await bis(() => zeigt('runde-nochmal'), 'Siegerehrung');
+    expect(find.text('Dieb unter Freunden'), findsOneWidget);
     expect(t.takeException(), isNull);
 
     // Noch eine Runde: Alle fangen neu an.

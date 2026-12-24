@@ -7,6 +7,7 @@ import 'package:provider/provider.dart';
 
 import '../ermittlung/bausteine.dart' show ErmittlungsFenster, ZuKnopf;
 import '../ermittlung/zitat.dart';
+import '../geschichte/abzeichen.dart';
 import '../klang/klang.dart';
 import '../l10n/lookup.dart';
 import '../meta/meta_store.dart';
@@ -18,6 +19,7 @@ import 'buehne.dart';
 import 'haeuser.dart';
 import 'loeser.dart';
 import 'nacht.dart';
+import 'tage.dart';
 import 'verschicken.dart';
 
 /// Eine Nacht zum Lösen: oben das Haus, darunter die Uhren und was die Puppen erzählen.
@@ -57,6 +59,7 @@ class _KnobelSeiteState extends State<KnobelSeite> {
   }();
   late Erzaehler _e;
   _Lage _lage = _Lage.knobeln;
+  Set<Abzeichen> _abzeichen = const {};
   bool _regeln = false;
   int _fehler = 0, _tipps = 0, _spielt = 0;
 
@@ -111,7 +114,13 @@ class _KnobelSeiteState extends State<KnobelSeite> {
   void _loese() {
     Haptics.medium();
     Klang.instanz.spiele('erfolg');
-    if (widget.kennung case final k?) context.read<MetaStore>().merkeNacht(k, _sterne);
+    if (widget.kennung case final k?) {
+      final meta = context.read<MetaStore>();
+      _abzeichen = neueAbzeichen(meta, () {
+        meta.merkeNacht(k, _sterne);
+        if (Nachtkalender.serie(meta.naechte) >= 7) meta.setzeGeschichte(Abzeichen.lichter.tat);
+      });
+    }
     widget.onGeloest?.call();
     setState(() => _lage = _Lage.geloest);
     _spieleAb();
@@ -496,6 +505,7 @@ class _KnobelSeiteState extends State<KnobelSeite> {
         Text(l.phaus_gelogen, style: s.marke.copyWith(fontSize: breit ? 17 : 14.5)),
         for (final x in luegen) Text(zitat(l, _e.satz(x)), style: s.erzaehler.copyWith(fontSize: breit ? 21 : 17.5, height: 1.28)),
         const SizedBox(height: MMass.s16),
+        if (_abzeichen.isNotEmpty) AbzeichenZeilen(_abzeichen),
         widget.fuss ?? Wrap(
           spacing: MMass.s8,
           runSpacing: MMass.s8,

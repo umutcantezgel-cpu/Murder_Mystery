@@ -8326,6 +8326,33 @@ class LDe extends L {
   String get phaus_runde_zeit_um => 'nicht gelöst';
 
   @override
+  String get abzeichen_puppen => 'Puppenspiel';
+
+  @override
+  String get abzeichen_puppen_text => 'Löse im Puppenhaus zehn Nächte.';
+
+  @override
+  String get abzeichen_zimmer => 'Alle Lampen an';
+
+  @override
+  String get abzeichen_zimmer_text =>
+      'Löse alle Nächte in allen sechs Häusern.';
+
+  @override
+  String get abzeichen_lichter => 'Lichterkette';
+
+  @override
+  String get abzeichen_lichter_text =>
+      'Löse an sieben Tagen hintereinander die Nacht des Tages.';
+
+  @override
+  String get abzeichen_reihum => 'Dieb unter Freunden';
+
+  @override
+  String get abzeichen_reihum_text =>
+      'Spiel „Reihum der Dieb“ mit anderen bis zum Ende.';
+
+  @override
   String get phaus_tag_titel => 'Nacht des Tages';
 
   @override
