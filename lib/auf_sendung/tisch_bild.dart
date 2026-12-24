@@ -1,12 +1,46 @@
 import 'dart:math' as math;
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../l10n/lookup.dart';
 import '../stil/stil.dart';
 import 'ding_bild.dart';
 import 'stueck.dart';
 import 'tisch.dart';
+
+const _ziffern = [
+  LogicalKeyboardKey.digit1,
+  LogicalKeyboardKey.digit2,
+  LogicalKeyboardKey.digit3,
+  LogicalKeyboardKey.digit4,
+  LogicalKeyboardKey.digit5,
+  LogicalKeyboardKey.digit6,
+  LogicalKeyboardKey.digit7,
+  LogicalKeyboardKey.digit8,
+  LogicalKeyboardKey.digit9,
+  LogicalKeyboardKey.numpad1,
+  LogicalKeyboardKey.numpad2,
+  LogicalKeyboardKey.numpad3,
+  LogicalKeyboardKey.numpad4,
+  LogicalKeyboardKey.numpad5,
+  LogicalKeyboardKey.numpad6,
+  LogicalKeyboardKey.numpad7,
+  LogicalKeyboardKey.numpad8,
+  LogicalKeyboardKey.numpad9,
+];
+
+/// Die Tasten 1 bis 9 greifen von links nach rechts; so lange gedrückt, so lange liegt die Hand darauf.
+bool tischTaste(KeyEvent e, Tisch tisch) {
+  final i = _ziffern.indexOf(e.logicalKey);
+  if (i < 0 || i % 9 >= tisch.dinge.length) return false;
+  if (e is! KeyRepeatEvent) e is KeyUpEvent ? tisch.auf(tisch.dinge[i % 9]) : tisch.nieder(tisch.dinge[i % 9]);
+  return true;
+}
+
+/// Ob hier jemand mit Tastatur spielt; dann stehen Ziffern an den Dingen.
+bool get mitTastatur => kIsWeb && defaultTargetPlatform != TargetPlatform.android && defaultTargetPlatform != TargetPlatform.iOS || const {TargetPlatform.windows, TargetPlatform.linux, TargetPlatform.macOS}.contains(defaultTargetPlatform);
 
 /// Der Tisch mit allen Dingen darauf. Jedes klingt in dem Augenblick, in dem man es berührt.
 class TischBild extends StatelessWidget {
@@ -35,14 +69,14 @@ class TischBild extends StatelessWidget {
           builder: (context, box) {
             final n = tisch.dinge.length, gross = box.maxWidth > 900 ? 1.25 : 1.0, schrift = MediaQuery.textScalerOf(context).scale(gross * (erklaere ? 13.5 : 14.5));
             final wort = schrift * (erklaere ? 4.1 : 1.35) + 6;
-            // Die Aufteilung, bei der die Dinge am größten werden.
+            // Die Aufteilung, bei der die Dinge am größten werden, ohne dass sich die Namen drängen.
             var spalten = n, beste = 0.0;
             for (var s = math.min(n, 3); s <= n; s++) {
               final zeilen = (n / s).ceil(), b = (box.maxWidth - 12) / s, h = box.maxHeight.isFinite ? (box.maxHeight - 10 - (zeilen - 1) * 4) / zeilen - wort : b;
-              final g = math.min(b - 6, h);
+              final g = math.min(b - 6, h) * (b < schrift * 5.6 ? 0.75 : 1);
               if (g > beste) (beste, spalten) = (g, s);
             }
-            final b = (box.maxWidth - 12) / spalten, g = beste.clamp(34.0, 210.0);
+            final b = (box.maxWidth - 12) / spalten, g = (b < schrift * 5.6 ? beste / 0.75 : beste).clamp(34.0, 210.0);
             return Center(
               child: SingleChildScrollView(
                 padding: const EdgeInsets.fromLTRB(6, 5, 6, 5),
@@ -193,7 +227,7 @@ class _GriffstelleState extends State<_Griffstelle> with SingleTickerProviderSta
                 height: widget.wortHoehe,
                 child: Column(
                   children: [
-                    FittedBox(fit: BoxFit.scaleDown, child: Text(ist, maxLines: 1, style: s.text.copyWith(fontSize: 14.5 * widget.schrift, height: 1.25, fontWeight: FontWeight.w600, color: const Color(0xFFFFF0D8)))),
+                    FittedBox(fit: BoxFit.scaleDown, child: Text(' $ist ', maxLines: 1, style: s.text.copyWith(fontSize: 14.5 * widget.schrift, height: 1.25, fontWeight: FontWeight.w600, color: const Color(0xFFFFF0D8)))),
                     if (widget.erklaere) Expanded(child: Text(widget.name.klingt.text, maxLines: 2, overflow: TextOverflow.ellipsis, textAlign: TextAlign.center, style: s.kursiv.copyWith(fontSize: 13.5 * widget.schrift, height: 1.1, color: const Color(0xFFFFD79A)))),
                   ],
                 ),

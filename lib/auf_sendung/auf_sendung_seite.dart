@@ -14,6 +14,8 @@ import '../stil/stil.dart';
 import 'ding_bild.dart';
 import 'sendung_seite.dart';
 import 'stueck.dart';
+import 'uebung.dart';
+import 'uebung_seite.dart';
 
 /// Auf Sendung (Route `/auf-sendung`): zehn Live-Hörspiele, eines nach dem anderen.
 class AufSendungSeite extends StatefulWidget {
@@ -29,7 +31,9 @@ class AufSendungSeite extends StatefulWidget {
 
 class _AufSendungSeiteState extends State<AufSendungSeite> {
   Programm? _programm;
+  Zettel? _zettel;
   int? _offen;
+  bool _uebt = false;
 
   @override
   void initState() {
@@ -38,10 +42,11 @@ class _AufSendungSeiteState extends State<AufSendungSeite> {
   }
 
   Future<void> _lade() async {
-    final p = await Programm.laden();
+    final p = await Programm.laden(), z = await Zettel.laden();
     if (!mounted) return;
     setState(() {
       _programm = p;
+      _zettel = z;
       if (widget.los) _offen = _naechste(p, context.read<MetaStore>().sendungen);
     });
   }
@@ -72,6 +77,7 @@ class _AufSendungSeiteState extends State<AufSendungSeite> {
         onZu: () => setState(() => _offen = null),
       );
     }
+    if (_uebt) return UebungSeite(programm: p, zettel: _zettel!, onZu: () => setState(() => _uebt = false));
     return _uebersicht(context, p);
   }
 
@@ -113,6 +119,17 @@ class _AufSendungSeiteState extends State<AufSendungSeite> {
                       ],
                     ),
                     SizedBox(height: breit ? 26 : 16),
+                    _Uebungskarte(
+                      breit: breit,
+                      rekord: meta.uebungRekord,
+                      onTap: da.isEmpty
+                          ? null
+                          : () {
+                              Klang.instanz.spiele('bandtaste');
+                              setState(() => _uebt = true);
+                            },
+                    ),
+                    SizedBox(height: breit ? 20 : 12),
                     LayoutBuilder(
                       builder: (context, box) {
                         final spalten = box.maxWidth >= 860 ? 2 : 1, b = (box.maxWidth - (spalten - 1) * 24) / spalten;
@@ -177,6 +194,42 @@ class _Geduld extends StatelessWidget {
               ],
             ),
           ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Die Fingerübung, zwischen den Sendungen.
+class _Uebungskarte extends StatelessWidget {
+  const _Uebungskarte({required this.breit, required this.rekord, required this.onTap});
+  final bool breit;
+  final int rekord;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = L.of(context), s = MSchrift.von(context), f = MFarben.von(context), zu = onTap == null;
+    final knopf = zu ? null : MKnopf(key: const ValueKey('send-uebung'), text: l.send_uebung_los, art: MKnopfArt.zweit, icon: Icons.back_hand_rounded, onPressed: onTap);
+    return MTafelGrund(
+      child: Padding(
+        padding: EdgeInsets.all(breit ? 20 : 13),
+        child: Row(
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  if (rekord > 0) Text(l.send_uebung_rekord(rekord), style: s.marke.copyWith(fontSize: breit ? 17.5 : 15)),
+                  Semantics(header: true, child: Text(l.send_uebung, style: s.ueberschrift.copyWith(fontSize: breit ? 31 : 24, height: 1.1, color: zu ? f.papierLeise : null))),
+                  const SizedBox(height: 3),
+                  Text(zu ? l.send_uebung_zu : l.send_uebung_text, style: s.text.copyWith(fontSize: breit ? 18.5 : 16, height: 1.28, color: zu ? f.papierLeise : null)),
+                  if (!breit && knopf != null) Padding(padding: const EdgeInsets.only(top: 10), child: knopf),
+                ],
+              ),
+            ),
+            if (breit && knopf != null) Padding(padding: const EdgeInsets.only(left: 24), child: knopf),
+          ],
         ),
       ),
     );

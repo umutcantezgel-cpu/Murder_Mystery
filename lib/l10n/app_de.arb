@@ -9730,12 +9730,6 @@
   "@abzeichen_goldohr_text": {
     "description": "Abzeichen für den Ohrenzeugen"
   },
-  "abzeichen_donner": "Donner mit der Hand",
-  "abzeichen_donner_text": "Bring in „Auf Sendung“ eine Folge zu Ende.",
-  "abzeichen_mikrofon": "Goldenes Mikrofon",
-  "abzeichen_mikrofon_text": "Sende drei Folgen, in denen jeder Einsatz auf den Punkt kommt.",
-  "abzeichen_sendeschluss": "Und der Nebel lichtet sich",
-  "abzeichen_sendeschluss_text": "Sende alle zehn Folgen von „Auf Sendung“.",
   "abzeichen_zettel": "Nichts mehr ohne Zettel",
   "@abzeichen_zettel": {
     "description": "Abzeichen für den Ohrenzeugen"
@@ -10012,6 +10006,65 @@
       }
     }
   },
+  "abzeichen_donner": "Donner mit der Hand",
+  "abzeichen_donner_text": "Bring in „Auf Sendung“ eine Folge zu Ende.",
+  "abzeichen_mikrofon": "Goldenes Mikrofon",
+  "abzeichen_mikrofon_text": "Sende drei Folgen, in denen jeder Einsatz auf den Punkt kommt.",
+  "abzeichen_sendeschluss": "Und der Nebel lichtet sich",
+  "abzeichen_sendeschluss_text": "Sende alle zehn Folgen von „Auf Sendung“.",
+  "send_uebung": "Fingerübung",
+  "send_uebung_text": "Ferdl liest alte Zettel vor, und am Tisch muss es sofort klingen. Es wird immer schneller, und es kommt immer mehr auf den Tisch. Drei Tassen Kaffee, dann ist Schluss.",
+  "send_uebung_los": "Los",
+  "send_uebung_zu": "Nach der ersten Folge räumt Poldi dafür den Tisch frei.",
+  "send_uebung_rekord": "Bestes Ergebnis: {n}",
+  "@send_uebung_rekord": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "send_uebung_punkte": "{n, plural, =1{Ein Griff} other{{n} Griffe}}",
+  "@send_uebung_punkte": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "send_uebung_tassen": "{n, plural, =0{Keine Tasse mehr} =1{Noch eine Tasse} other{Noch {n} Tassen}}",
+  "@send_uebung_tassen": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "send_uebung_neu": "Poldi räumt um.",
+  "send_uebung_nichts": "Nichts zu hören. Es wäre das hier gewesen: {was}.",
+  "@send_uebung_nichts": {
+    "placeholders": {
+      "was": {
+        "type": "String"
+      }
+    }
+  },
+  "send_uebung_statt": "Das war: {was}. Es wäre das hier gewesen: {recht}.",
+  "@send_uebung_statt": {
+    "placeholders": {
+      "recht": {
+        "type": "String"
+      },
+      "was": {
+        "type": "String"
+      }
+    }
+  },
+  "send_uebung_nochmal": "Noch einmal",
+  "send_uebung_bestwert": "So schnell war dieser Tisch noch nie.",
+  "send_uebung_bereit": "Vier Dinge für den Anfang. Hör zu, greif zu.",
+  "abzeichen_finger": "Flinke Finger",
+  "abzeichen_finger_text": "Schaffe fünfzig Griffe in einer Fingerübung.",
   "send_titel": "Auf Sendung",
   "send_unter": "Funkhaus Wien, 1958. Du machst die Geräusche.",
   "send_marke": "Zehn Live-Hörspiele",

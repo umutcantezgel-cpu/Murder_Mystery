@@ -248,11 +248,12 @@ class Tisch {
     _spiel(() => Klang.instanz.dauertoene(neu));
   }
 
-  void dispose() {
+  /// Mit [klang] gehen auch die geladenen Klänge; beim Umräumen bleiben sie.
+  void dispose({bool klang = true}) {
     melde = null;
     schreibe = null;
     allesStill();
-    Klang.instanz.bandWeg();
+    if (klang) Klang.instanz.bandWeg();
     for (final n in [...kraft.values, ...griffe.values]) {
       n.dispose();
     }

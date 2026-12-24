@@ -11536,27 +11536,6 @@ class LDe extends L {
       'Beschrifte zehn Bänder ohne Ringe und ohne Fehler.';
 
   @override
-  String get abzeichen_donner => 'Donner mit der Hand';
-
-  @override
-  String get abzeichen_donner_text =>
-      'Bring in „Auf Sendung“ eine Folge zu Ende.';
-
-  @override
-  String get abzeichen_mikrofon => 'Goldenes Mikrofon';
-
-  @override
-  String get abzeichen_mikrofon_text =>
-      'Sende drei Folgen, in denen jeder Einsatz auf den Punkt kommt.';
-
-  @override
-  String get abzeichen_sendeschluss => 'Und der Nebel lichtet sich';
-
-  @override
-  String get abzeichen_sendeschluss_text =>
-      'Sende alle zehn Folgen von „Auf Sendung“.';
-
-  @override
   String get abzeichen_zettel => 'Nichts mehr ohne Zettel';
 
   @override
@@ -12210,6 +12189,99 @@ class LDe extends L {
   String ohr_fund(int nr) {
     return 'Fund $nr';
   }
+
+  @override
+  String get abzeichen_donner => 'Donner mit der Hand';
+
+  @override
+  String get abzeichen_donner_text =>
+      'Bring in „Auf Sendung“ eine Folge zu Ende.';
+
+  @override
+  String get abzeichen_mikrofon => 'Goldenes Mikrofon';
+
+  @override
+  String get abzeichen_mikrofon_text =>
+      'Sende drei Folgen, in denen jeder Einsatz auf den Punkt kommt.';
+
+  @override
+  String get abzeichen_sendeschluss => 'Und der Nebel lichtet sich';
+
+  @override
+  String get abzeichen_sendeschluss_text =>
+      'Sende alle zehn Folgen von „Auf Sendung“.';
+
+  @override
+  String get send_uebung => 'Fingerübung';
+
+  @override
+  String get send_uebung_text =>
+      'Ferdl liest alte Zettel vor, und am Tisch muss es sofort klingen. Es wird immer schneller, und es kommt immer mehr auf den Tisch. Drei Tassen Kaffee, dann ist Schluss.';
+
+  @override
+  String get send_uebung_los => 'Los';
+
+  @override
+  String get send_uebung_zu =>
+      'Nach der ersten Folge räumt Poldi dafür den Tisch frei.';
+
+  @override
+  String send_uebung_rekord(int n) {
+    return 'Bestes Ergebnis: $n';
+  }
+
+  @override
+  String send_uebung_punkte(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Griffe',
+      one: 'Ein Griff',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String send_uebung_tassen(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Noch $n Tassen',
+      one: 'Noch eine Tasse',
+      zero: 'Keine Tasse mehr',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get send_uebung_neu => 'Poldi räumt um.';
+
+  @override
+  String send_uebung_nichts(String was) {
+    return 'Nichts zu hören. Es wäre das hier gewesen: $was.';
+  }
+
+  @override
+  String send_uebung_statt(String recht, String was) {
+    return 'Das war: $was. Es wäre das hier gewesen: $recht.';
+  }
+
+  @override
+  String get send_uebung_nochmal => 'Noch einmal';
+
+  @override
+  String get send_uebung_bestwert => 'So schnell war dieser Tisch noch nie.';
+
+  @override
+  String get send_uebung_bereit =>
+      'Vier Dinge für den Anfang. Hör zu, greif zu.';
+
+  @override
+  String get abzeichen_finger => 'Flinke Finger';
+
+  @override
+  String get abzeichen_finger_text =>
+      'Schaffe fünfzig Griffe in einer Fingerübung.';
 
   @override
   String get send_titel => 'Auf Sendung';

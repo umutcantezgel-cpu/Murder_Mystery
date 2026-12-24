@@ -7,6 +7,7 @@ import 'package:mordakte/auf_sendung/auf_sendung_seite.dart';
 import 'package:mordakte/auf_sendung/regie.dart';
 import 'package:mordakte/auf_sendung/sendung_seite.dart';
 import 'package:mordakte/auf_sendung/stueck.dart';
+import 'package:mordakte/auf_sendung/uebung.dart';
 import 'package:mordakte/klang/kapitelstimme.dart';
 import 'package:mordakte/l10n/lookup.dart';
 import 'package:mordakte/meta/meta_store.dart';
@@ -16,7 +17,11 @@ import 'spieler.dart';
 
 void main() {
   late Programm p;
-  setUpAll(() async => p = await Programm.laden());
+  late Zettel zettel;
+  setUpAll(() async {
+    p = await Programm.laden();
+    zettel = await Zettel.laden();
+  });
 
   Widget huelle(MetaStore meta, Widget seite) => ChangeNotifierProvider.value(
         value: meta,
@@ -97,10 +102,12 @@ void main() {
   for (final sprache in ['de', 'en']) {
     test('jede Zeile ist aufgenommen, auch aus dem Stegreif ($sprache)', () {
       Kapitelstimme band(String name) => Kapitelstimme.aus(name, File('assets/klang/stimme/${sprache == 'de' ? '' : 'en/'}$name/zeilen.band').readAsBytesSync());
-      final frei = band('sendung_stegreif');
+      final frei = band('sendung_stegreif'), uebung = band('sendung_uebung');
       expect([
         for (final r in p.ensemble.reden)
           if (!frei.hat(r.rolle, sprache == 'de' ? r.text.de : r.text.en)) r.text.de,
+        for (final r in zettel.reden)
+          if (!uebung.hat(r.rolle, sprache == 'de' ? r.text.de : r.text.en)) r.text.de,
         for (final f in p.folgen)
           if (band(f.band) case final b)
             for (final r in f.reden)

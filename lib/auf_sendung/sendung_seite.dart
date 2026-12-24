@@ -1,7 +1,6 @@
 import 'dart:async';
 import 'dart:math' as math;
 
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
@@ -113,34 +112,8 @@ class _SendungSeiteState extends State<SendungSeite> {
       _r.halte(!_r.haelt);
       return KeyEventResult.handled;
     }
-    final i = _ziffern.indexOf(t) % 9;
-    if (!_ziffern.contains(t) || i >= _f.tisch.length || !_spielbar) return KeyEventResult.ignored;
-    e is KeyUpEvent ? _r.tisch.auf(_f.tisch[i]) : _r.tisch.nieder(_f.tisch[i]);
-    return KeyEventResult.handled;
+    return _spielbar && tischTaste(e, _r.tisch) ? KeyEventResult.handled : KeyEventResult.ignored;
   }
-
-  static const _ziffern = [
-    LogicalKeyboardKey.digit1,
-    LogicalKeyboardKey.digit2,
-    LogicalKeyboardKey.digit3,
-    LogicalKeyboardKey.digit4,
-    LogicalKeyboardKey.digit5,
-    LogicalKeyboardKey.digit6,
-    LogicalKeyboardKey.digit7,
-    LogicalKeyboardKey.digit8,
-    LogicalKeyboardKey.digit9,
-    LogicalKeyboardKey.numpad1,
-    LogicalKeyboardKey.numpad2,
-    LogicalKeyboardKey.numpad3,
-    LogicalKeyboardKey.numpad4,
-    LogicalKeyboardKey.numpad5,
-    LogicalKeyboardKey.numpad6,
-    LogicalKeyboardKey.numpad7,
-    LogicalKeyboardKey.numpad8,
-    LogicalKeyboardKey.numpad9,
-  ];
-
-  bool get _tastatur => kIsWeb && defaultTargetPlatform != TargetPlatform.android && defaultTargetPlatform != TargetPlatform.iOS || const {TargetPlatform.windows, TargetPlatform.linux, TargetPlatform.macOS}.contains(defaultTargetPlatform);
 
   @override
   Widget build(BuildContext context) {
@@ -178,7 +151,7 @@ class _SendungSeiteState extends State<SendungSeite> {
         namen: widget.programm.dinge,
         zeige: e == null || e.ding.isEmpty || !(_f.nr == 1 || _r.frist < 0.5) ? null : e.ding,
         daempfe: e?.art == Einsatzart.aus ? e!.ding : null,
-        ziffern: _tastatur,
+        ziffern: mitTastatur,
         erklaere: _r.akt == Akt.vor,
       ),
     );
@@ -269,7 +242,7 @@ class _SendungSeiteState extends State<SendungSeite> {
           )
         : _r.akt == Akt.frage
             ? _frage(context, breit)
-            : _Manuskript(regie: _r, folge: _f, ensemble: widget.programm.ensemble, dinge: widget.programm.dinge, breit: breit, tastatur: _tastatur);
+            : _Manuskript(regie: _r, folge: _f, ensemble: widget.programm.ensemble, dinge: widget.programm.dinge, breit: breit, tastatur: mitTastatur);
     return DecoratedBox(
       decoration: const BoxDecoration(color: _papier, borderRadius: BorderRadius.all(Radius.circular(MMass.r6))),
       child: Column(

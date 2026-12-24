@@ -623,6 +623,14 @@ class MetaStore extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Fingerübung: die meisten Griffe, bevor die dritte Tasse fiel.
+  int get uebungRekord => int.tryParse(_get('auf_sendung_uebung') ?? '') ?? 0;
+  void merkeUebung(int punkte) {
+    if (punkte <= uebungRekord) return;
+    _put('auf_sendung_uebung', '$punkte');
+    notifyListeners();
+  }
+
   /// Geduldige Regie: Das Stück wartet auf jeden Einsatz.
   bool get sendungGeduldig => _get('auf_sendung_geduld') == '1';
   set sendungGeduldig(bool v) {

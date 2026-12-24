@@ -318,6 +318,8 @@ flutter:
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/sendung_stegreif/
       platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/sendung_uebung/
+      platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/siegel_01/
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/siegel_02/
@@ -417,6 +419,30 @@ flutter:
     - path: assets/klang/stimme/en/post_sendeschluss/
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/en/post_siegel/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/sendung_01/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/sendung_02/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/sendung_03/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/sendung_04/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/sendung_05/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/sendung_06/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/sendung_07/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/sendung_08/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/sendung_09/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/sendung_10/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/sendung_stegreif/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/sendung_uebung/
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/en/wachen_abendfrieden/
       platforms: [web, windows, linux, macos]

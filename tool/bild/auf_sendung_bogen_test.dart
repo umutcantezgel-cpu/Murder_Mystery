@@ -13,6 +13,8 @@ import 'package:mordakte/auf_sendung/auf_sendung_seite.dart';
 import 'package:mordakte/auf_sendung/regie.dart';
 import 'package:mordakte/auf_sendung/sendung_seite.dart';
 import 'package:mordakte/auf_sendung/stueck.dart';
+import 'package:mordakte/auf_sendung/uebung.dart';
+import 'package:mordakte/auf_sendung/uebung_seite.dart';
 import 'package:mordakte/l10n/lookup.dart';
 import 'package:mordakte/l10n/sprache.dart' as app;
 import 'package:mordakte/meta/meta_store.dart';
@@ -30,6 +32,7 @@ void main() {
   final nr = int.parse(Platform.environment['FOLGE'] ?? '1');
   final sprache = Platform.environment['SPRACHE'] ?? 'de';
   late Programm p;
+  late Zettel z;
 
   setUpAll(() async {
     app.sprache.value = sprache;
@@ -37,11 +40,12 @@ void main() {
     final symbole = File('${Platform.environment['FLUTTER_ROOT']}/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf');
     await (FontLoader('MaterialIcons')..addFont(Future.value(ByteData.sublistView(symbole.readAsBytesSync())))).load();
     p = await Programm.laden();
+    z = await Zettel.laden();
   });
 
   for (final MapEntry(key: name, value: groesse) in _geraete.entries) {
     if (!geraet.contains(name)) continue;
-    for (final was in const ['uebersicht', 'folge']) {
+    for (final was in const ['uebersicht', 'folge', 'uebung']) {
       if (nur != null && !nur.contains(was)) continue;
       testWidgets('$name $was', (t) async {
         t.view.physicalSize = groesse;
@@ -80,6 +84,36 @@ void main() {
             await t.pump(const Duration(milliseconds: 250));
           }
           return bild('0');
+        }
+        if (was == 'uebung') {
+          final u = Uebung(z, Sprecher.stumm(), uhr: () => t.binding.clock.now().millisecondsSinceEpoch, zufall: math.Random(nr));
+          await zeige(UebungSeite(programm: p, zettel: z, uebung: u, onZu: () {}));
+          await t.pump(const Duration(milliseconds: 400));
+          await bild('0');
+          unawaited(u.los());
+          final gezeigt = <String>{};
+          Future<void> einmal(String wort, bool jetzt) async {
+            if (jetzt && gezeigt.add(wort)) await bild(wort);
+          }
+
+          for (var i = 0; i < 20000 && u.lage != Lage.vorbei; i++) {
+            await t.pump(const Duration(milliseconds: 60));
+            await einmal('1ruf', u.lage == Lage.ruf && u.punkte == 2 && u.frist < 0.6);
+            await einmal('2mal', u.lage == Lage.ruf && u.zahl > 0);
+            await einmal('3um', u.lage == Lage.umraeumen && u.punkte > 9);
+            await einmal('4lob', u.lage == Lage.richtig && u.sagt != null);
+            await einmal('5falsch', u.lage == Lage.falsch && u.sagt != null);
+            if (u.lage != Lage.ruf || i % 9 > 0 || u.punkte == 2 && !gezeigt.contains('1ruf')) continue;
+            if (u.punkte < 27) {
+              u.tisch.tippe(u.ruf!.ding);
+            } else if (u.tassen == 3) {
+              u.tisch.tippe(u.tisch.dinge.firstWhere((d) => d != u.ruf!.ding));
+            }
+          }
+          await t.pump(const Duration(milliseconds: 400));
+          await bild('6ende');
+          await t.pumpWidget(const SizedBox());
+          return t.pump(const Duration(seconds: 2));
         }
         final f = p.folgen[nr - 1];
         final r = Regie(f, p.ensemble, Sprecher.stumm(), uhr: () => t.binding.clock.now().millisecondsSinceEpoch, zufall: math.Random(3));

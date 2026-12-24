@@ -11492,26 +11492,6 @@ class LEn extends L {
       'Label ten tapes without rings and without a mistake.';
 
   @override
-  String get abzeichen_donner => 'Thunder by Hand';
-
-  @override
-  String get abzeichen_donner_text => 'Finish an episode of On the Air.';
-
-  @override
-  String get abzeichen_mikrofon => 'Golden Microphone';
-
-  @override
-  String get abzeichen_mikrofon_text =>
-      'Air three episodes with every single cue right on the spot.';
-
-  @override
-  String get abzeichen_sendeschluss => 'And the Fog Lifts';
-
-  @override
-  String get abzeichen_sendeschluss_text =>
-      'Air all ten episodes of On the Air.';
-
-  @override
   String get abzeichen_zettel => 'Everything Labelled';
 
   @override
@@ -12162,6 +12142,98 @@ class LEn extends L {
   String ohr_fund(int nr) {
     return 'Find $nr';
   }
+
+  @override
+  String get abzeichen_donner => 'Thunder by Hand';
+
+  @override
+  String get abzeichen_donner_text => 'Finish an episode of On the Air.';
+
+  @override
+  String get abzeichen_mikrofon => 'Golden Microphone';
+
+  @override
+  String get abzeichen_mikrofon_text =>
+      'Air three episodes with every single cue right on the spot.';
+
+  @override
+  String get abzeichen_sendeschluss => 'And the Fog Lifts';
+
+  @override
+  String get abzeichen_sendeschluss_text =>
+      'Air all ten episodes of On the Air.';
+
+  @override
+  String get send_uebung => 'Finger Exercise';
+
+  @override
+  String get send_uebung_text =>
+      'Ferdl reads out old slips of paper, and the table has to answer at once. It keeps getting faster, and more and more lands on the table. Three cups of coffee, then it’s over.';
+
+  @override
+  String get send_uebung_los => 'Go';
+
+  @override
+  String get send_uebung_zu =>
+      'After the first episode Poldi clears the table for this.';
+
+  @override
+  String send_uebung_rekord(int n) {
+    return 'Best result: $n';
+  }
+
+  @override
+  String send_uebung_punkte(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n grabs',
+      one: 'One grab',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String send_uebung_tassen(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n cups left',
+      one: 'One cup left',
+      zero: 'No cups left',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get send_uebung_neu => 'Poldi is rearranging.';
+
+  @override
+  String send_uebung_nichts(String was) {
+    return 'Not a sound. It should have been this: $was.';
+  }
+
+  @override
+  String send_uebung_statt(String recht, String was) {
+    return 'That was: $was. It should have been this: $recht.';
+  }
+
+  @override
+  String get send_uebung_nochmal => 'Once more';
+
+  @override
+  String get send_uebung_bestwert => 'This table has never been so fast.';
+
+  @override
+  String get send_uebung_bereit =>
+      'Four things to begin with. Listen, then grab.';
+
+  @override
+  String get abzeichen_finger => 'Nimble Fingers';
+
+  @override
+  String get abzeichen_finger_text =>
+      'Manage fifty grabs in one finger exercise.';
 
   @override
   String get send_titel => 'On the Air';

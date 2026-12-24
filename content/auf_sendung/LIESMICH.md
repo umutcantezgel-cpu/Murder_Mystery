@@ -6,6 +6,7 @@ Zehn Live-Hörspiele aus dem Wiener Funkhaus, Oktober 1958 bis April 1959. Wer s
 - `dinge.txt`: was auf dem Tisch liegen kann und wonach es klingt. Klänge und Handhabung: `lib/auf_sendung/tisch.dart`.
 - `post.txt`: Hörerbriefe nach der Sendung, je nachdem, was geschehen ist.
 - `01.txt` bis `10.txt`: die Folgen.
+- `uebung.txt`: die Fingerübung (`lib/auf_sendung/uebung.dart`). Drei Zettel je Ding, die Ferdl vorliest: Wer sie hört, muss auf ein einziges Ding kommen. Dazu, was die anderen bei runden Zahlen sagen. Eigenes Band `sendung_uebung`; nach jeder Änderung neu aufnehmen.
 
 ## Eine Folge
 

@@ -417,6 +417,10 @@ def sendezeilen(repo):
         if not z.startswith('stimme'):
             wer, text = satz(z.split(' ', 2)[2])
             aus['sendung_stegreif'].append((wer, text, leute[wer]))
+    aus['sendung_uebung'] = []
+    for z in zeilen('uebung.txt'):
+        wer, text = ('ferdl', z.split(' | ', 1)[1].split(' | ')[KURZ != 'de'].strip()) if z.startswith('ruf ') else satz(re.sub(r'^(?:lob \d+|daneben|aus) ', '', z))
+        aus['sendung_uebung'].append((wer, text, leute[wer]))
     for f in sorted(ordner.glob('[0-9][0-9].txt')):
         rollen, liste_ = dict(studio), []
         for z in zeilen(f.name):

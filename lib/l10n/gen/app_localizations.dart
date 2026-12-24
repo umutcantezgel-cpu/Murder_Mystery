@@ -18779,42 +18779,6 @@ abstract class L {
   /// **'Beschrifte zehn Bänder ohne Ringe und ohne Fehler.'**
   String get abzeichen_goldohr_text;
 
-  /// No description provided for @abzeichen_donner.
-  ///
-  /// In de, this message translates to:
-  /// **'Donner mit der Hand'**
-  String get abzeichen_donner;
-
-  /// No description provided for @abzeichen_donner_text.
-  ///
-  /// In de, this message translates to:
-  /// **'Bring in „Auf Sendung“ eine Folge zu Ende.'**
-  String get abzeichen_donner_text;
-
-  /// No description provided for @abzeichen_mikrofon.
-  ///
-  /// In de, this message translates to:
-  /// **'Goldenes Mikrofon'**
-  String get abzeichen_mikrofon;
-
-  /// No description provided for @abzeichen_mikrofon_text.
-  ///
-  /// In de, this message translates to:
-  /// **'Sende drei Folgen, in denen jeder Einsatz auf den Punkt kommt.'**
-  String get abzeichen_mikrofon_text;
-
-  /// No description provided for @abzeichen_sendeschluss.
-  ///
-  /// In de, this message translates to:
-  /// **'Und der Nebel lichtet sich'**
-  String get abzeichen_sendeschluss;
-
-  /// No description provided for @abzeichen_sendeschluss_text.
-  ///
-  /// In de, this message translates to:
-  /// **'Sende alle zehn Folgen von „Auf Sendung“.'**
-  String get abzeichen_sendeschluss_text;
-
   /// Abzeichen für den Ohrenzeugen
   ///
   /// In de, this message translates to:
@@ -19762,6 +19726,132 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Fund {nr}'**
   String ohr_fund(int nr);
+
+  /// No description provided for @abzeichen_donner.
+  ///
+  /// In de, this message translates to:
+  /// **'Donner mit der Hand'**
+  String get abzeichen_donner;
+
+  /// No description provided for @abzeichen_donner_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Bring in „Auf Sendung“ eine Folge zu Ende.'**
+  String get abzeichen_donner_text;
+
+  /// No description provided for @abzeichen_mikrofon.
+  ///
+  /// In de, this message translates to:
+  /// **'Goldenes Mikrofon'**
+  String get abzeichen_mikrofon;
+
+  /// No description provided for @abzeichen_mikrofon_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Sende drei Folgen, in denen jeder Einsatz auf den Punkt kommt.'**
+  String get abzeichen_mikrofon_text;
+
+  /// No description provided for @abzeichen_sendeschluss.
+  ///
+  /// In de, this message translates to:
+  /// **'Und der Nebel lichtet sich'**
+  String get abzeichen_sendeschluss;
+
+  /// No description provided for @abzeichen_sendeschluss_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Sende alle zehn Folgen von „Auf Sendung“.'**
+  String get abzeichen_sendeschluss_text;
+
+  /// No description provided for @send_uebung.
+  ///
+  /// In de, this message translates to:
+  /// **'Fingerübung'**
+  String get send_uebung;
+
+  /// No description provided for @send_uebung_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Ferdl liest alte Zettel vor, und am Tisch muss es sofort klingen. Es wird immer schneller, und es kommt immer mehr auf den Tisch. Drei Tassen Kaffee, dann ist Schluss.'**
+  String get send_uebung_text;
+
+  /// No description provided for @send_uebung_los.
+  ///
+  /// In de, this message translates to:
+  /// **'Los'**
+  String get send_uebung_los;
+
+  /// No description provided for @send_uebung_zu.
+  ///
+  /// In de, this message translates to:
+  /// **'Nach der ersten Folge räumt Poldi dafür den Tisch frei.'**
+  String get send_uebung_zu;
+
+  /// No description provided for @send_uebung_rekord.
+  ///
+  /// In de, this message translates to:
+  /// **'Bestes Ergebnis: {n}'**
+  String send_uebung_rekord(int n);
+
+  /// No description provided for @send_uebung_punkte.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =1{Ein Griff} other{{n} Griffe}}'**
+  String send_uebung_punkte(int n);
+
+  /// No description provided for @send_uebung_tassen.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =0{Keine Tasse mehr} =1{Noch eine Tasse} other{Noch {n} Tassen}}'**
+  String send_uebung_tassen(int n);
+
+  /// No description provided for @send_uebung_neu.
+  ///
+  /// In de, this message translates to:
+  /// **'Poldi räumt um.'**
+  String get send_uebung_neu;
+
+  /// No description provided for @send_uebung_nichts.
+  ///
+  /// In de, this message translates to:
+  /// **'Nichts zu hören. Es wäre das hier gewesen: {was}.'**
+  String send_uebung_nichts(String was);
+
+  /// No description provided for @send_uebung_statt.
+  ///
+  /// In de, this message translates to:
+  /// **'Das war: {was}. Es wäre das hier gewesen: {recht}.'**
+  String send_uebung_statt(String recht, String was);
+
+  /// No description provided for @send_uebung_nochmal.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch einmal'**
+  String get send_uebung_nochmal;
+
+  /// No description provided for @send_uebung_bestwert.
+  ///
+  /// In de, this message translates to:
+  /// **'So schnell war dieser Tisch noch nie.'**
+  String get send_uebung_bestwert;
+
+  /// No description provided for @send_uebung_bereit.
+  ///
+  /// In de, this message translates to:
+  /// **'Vier Dinge für den Anfang. Hör zu, greif zu.'**
+  String get send_uebung_bereit;
+
+  /// No description provided for @abzeichen_finger.
+  ///
+  /// In de, this message translates to:
+  /// **'Flinke Finger'**
+  String get abzeichen_finger;
+
+  /// No description provided for @abzeichen_finger_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Schaffe fünfzig Griffe in einer Fingerübung.'**
+  String get abzeichen_finger_text;
 
   /// No description provided for @send_titel.
   ///
