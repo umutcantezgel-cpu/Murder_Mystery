@@ -1,0 +1,26 @@
+{
+ "settingId": "freibad",
+ "schauplatz": "Das Freibad Lerchenfeld",
+ "datum": "heute",
+ "darstellung": {
+  "palette": {
+   "background": "#08171b",
+   "floor": "#c9b48c",
+   "floorAlt": "#bda77f",
+   "wall": "#3d7683",
+   "wallTop": "#6fa9b1",
+   "trim": "#f0dcae",
+   "accent": "#f2a33c",
+   "light": "#fff0c4",
+   "danger": "#d2482f",
+   "text": "#f8f3e4",
+   "fog": "#143038"
+  },
+  "wetter": "none",
+  "blitze": false,
+  "tagLicht": 1.0,
+  "nachtLicht": 0.14,
+  "ratsraum": "liegewiese",
+  "vorlage": "content/scenarios/ravensmoor.json"
+ }
+}

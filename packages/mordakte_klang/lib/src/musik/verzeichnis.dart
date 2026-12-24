@@ -3,6 +3,7 @@ import 'stuecke/abendfrieden.dart';
 import 'stuecke/altstadt.dart';
 import 'stuecke/bahnhof.dart';
 import 'stuecke/blue_palm.dart';
+import 'stuecke/burg.dart';
 import 'stuecke/detektei.dart';
 import 'stuecke/finale.dart';
 import 'stuecke/gipfel.dart';
@@ -143,6 +144,9 @@ final Map<String, Partitur Function()> musikKatalog = {
   'fruehstueck': fruehstueck,
   'atempause': atempause,
   'zwei_enden': zweiEnden,
+  'geleucht': geleucht,
+  'dreimal': dreimal,
+  'glueck_auf': glueckAuf,
   // Die Nachteinsätze
   'schleichen': schleichen,
   'schleichen_haus': schleichenHaus,

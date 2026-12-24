@@ -309,7 +309,14 @@ class _BeschattungSeiteState extends State<BeschattungSeite> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          BeschattungsSterne([e.bilder, e.unauffaellig, e.richtig]),
+          BeschattungsSterne(
+            [e.bilder, e.unauffaellig, e.richtig],
+            naeher: [
+              l.beschattung_stern_fehlt([for (final w in a.wichtige) if (!bilder.any((x) => x.augenblicke.containsKey(w.id))) l.common_zitat(w.name)].join(', ')),
+              l.beschattung_stern_gestutzt(_bilanz!.stutzer, _bilanz!.fehler),
+              null,
+            ],
+          ),
           if (_gruen case final n?) ...[
             const SizedBox(height: MMass.s16),
             Text(n == 1 ? l.beschattung_gruen_eins : l.beschattung_gruen(n), style: t.text.copyWith(color: f.akzentHell, fontSize: 18, height: 1.45)),
@@ -364,8 +371,11 @@ class _ErgebnisSprungState extends State<_ErgebnisSprung> {
 
 /// Wofür es die drei Sterne gibt.
 class BeschattungsSterne extends StatelessWidget {
-  const BeschattungsSterne(this.da, {super.key});
+  const BeschattungsSterne(this.da, {super.key, this.naeher = const [null, null, null]});
   final List<bool> da;
+
+  /// Was zu einem Stern noch gefehlt hat.
+  final List<String?> naeher;
 
   @override
   Widget build(BuildContext context) {
@@ -377,10 +387,19 @@ class BeschattungsSterne extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 3),
             child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Icon(da[i] ? Icons.star_rounded : Icons.star_outline_rounded, color: da[i] ? f.akzentHell : f.papierLeise, size: 26),
                 const SizedBox(width: MMass.s8),
-                Expanded(child: Text(text, style: da[i] ? t.text : t.text.copyWith(color: f.papierLeise))),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(text, style: da[i] ? t.text : t.text.copyWith(color: f.papierLeise)),
+                      if (!da[i]) if (naeher[i] case final n?) Text(n, style: t.leise.copyWith(color: f.akzentHell)),
+                    ],
+                  ),
+                ),
               ],
             ),
           ),

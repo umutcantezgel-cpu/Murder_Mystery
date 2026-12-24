@@ -470,14 +470,27 @@ class StadtKarte extends Strassenszene implements SzenenKleines {
       return Wegzeichen(id, x, y, bild, wichtig: false, laufen: true);
     }
 
+    final wartende = [
+      for (final l in leute.values)
+        if (l.zuSehen && l.id != ziel?.id && !istPassant(l.id) && leben.wartet(l.id)) l,
+    ];
+    // Wer gerade nichts vorhat, wird zu dem geführt, der am nächsten wartet, und
+    // bleibt bei ihm, auch wenn unterwegs ein anderer näher steht.
+    if (ziel != null || wartende.isEmpty) {
+      _naechster = null;
+    } else if (!wartende.any((l) => l.id == _naechster)) {
+      _naechster = wartende.reduce((a, b) => dist(a.x, a.y, detektivX, detektivY) <= dist(b.x, b.y, detektivX, detektivY) ? a : b).id;
+    }
+
     return [
       ?ziel,
       if (b.wartetJemand) neben('tuer', tuer, Handlungsbild.sprechen),
       if (b.spur != null && ziel?.id != 'fallspur') neben('fallspur', b.vorfall.ort, Handlungsbild.suchen),
-      for (final l in leute.values)
-        if (l.zuSehen && l.id != ziel?.id && !istPassant(l.id) && leben.wartet(l.id)) Wegzeichen(l.id, l.x, l.y, Handlungsbild.sprechen, wichtig: false, laufen: true),
+      for (final l in wartende) Wegzeichen(l.id, l.x, l.y, Handlungsbild.sprechen, wichtig: l.id == _naechster, laufen: true),
     ];
   }
+
+  String? _naechster;
 
   // --- Was man tun kann -------------------------------------------------------------------
 

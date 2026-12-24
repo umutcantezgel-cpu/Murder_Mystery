@@ -22,6 +22,8 @@ const Map<String, int> geraeuschNamen = {
   'schritt_teppich': 5,
   'tuer': 3,
   'klopfen': 2,
+  'felsklopf': 2,
+  'felsdrueben': 2,
   'donner': 3,
   'knall': 1,
   'scheppern': 1,
@@ -181,6 +183,7 @@ const Set<String> szenenNamen = {'szene_flackern', 'szene_quietschen', 'szene_ru
   'szene_gartentor', 'szene_nesselzug', 'szene_loeffelhalt', 'szene_lampedreimal', 'szene_spatenerde', 'szene_elfminuten', 'szene_torlachen', 'szene_albertgeht', 'szene_knabbert', 'szene_panzer', 'szene_karpfenkuss', 'szene_vereinsjubel', 'szene_stoppuhraus', 'szene_konradpfeift', 'szene_gartenglocke', 'szene_bienenhoch', 'szene_bienentief', 'szene_wendeschleife', 'szene_samendose', 'szene_strohkiste', 'szene_punktloch', 'szene_tassefern',
   // Der Frühzug: ein Tag am Hafen.
   'szene_lochzange', 'szene_tafelblaettert', 'szene_neunfische', 'szene_pfeffer', 'szene_kartenstaender', 'szene_lautsprecherknackt', 'szene_lautsprecheran', 'szene_giebelklappe', 'szene_kofferspringt', 'szene_spinnezieht', 'szene_lichtzweimal', 'szene_kraehenhoch', 'szene_drehstuhl', 'szene_tintetrocken', 'szene_pontonhebt', 'szene_friedakommt', 'szene_leinefest', 'szene_tellerhoch', 'szene_minutedunkel', 'szene_eihaelften', 'szene_schiffsglocke', 'szene_knotenhaelt', 'szene_frachterantwortet', 'szene_schnurrollt', 'szene_dreiklingeln', 'szene_dreivierteluhr',
+  'szene_felsdreimal', 'szene_felseinmal', 'szene_felsantwort', 'szene_armlehne', 'szene_tunnel', 'szene_blechschritte', 'szene_tuersog', 'szene_ritterhand', 'szene_regalrollt', 'szene_schlossfuenf', 'szene_lampenreihe', 'szene_truheraeder', 'szene_besenstiel', 'szene_dosendeckel', 'szene_springerfaellt', 'szene_geleuchtan', 'szene_dohle', 'szene_tubaleiter', 'szene_silberhau', 'szene_aufstruempfen', 'szene_schuhean', 'szene_gurkenglas', 'szene_berglacht', 'szene_sockenbach', 'szene_gitterauf', 'szene_wringt', 'szene_vogelpause', 'szene_durchreihen', 'szene_hofklatscht', 'szene_dreiundzwanzig', 'szene_zettelwind',
 };
 
 /// Akten mit eigener Musik: `musik_<akte>.ogg`, dazu die Spannungsspur
@@ -199,7 +202,7 @@ const List<String> liedSprachen = ['de', 'en'];
 /// Viertes Stück je Akte für die langen Kapitel, dazu Verhöre, die nur in einem
 /// Kapitel vorkommen. Sie liegen in `nacht/` statt in `musik/`, weil nur PC und
 /// Web sie mitbringen: Auf Handys zählt jedes Megabyte.
-final Set<String> musikNurGross = {for (final akte in musikMitSpannung) '${akte}_nacht', 'verhoer_treppe', 'verhoer_museum', 'museum', 'verhoer_ruby', 'verhoer_greta', 'verhoer_wren', 'paris', 'bahnhof', 'verhoer_enzo', 'verhoer_zirngibl', 'verhoer_hedda', 'verhoer_voss', 'verhoer_frank', 'verhoer_viv', 'verhoer_dale', 'verhoer_karl', 'verhoer_poldi', 'verhoer_vera', 'verhoer_falk', 'schleichen_haus', 'schleichen_sand', 'schleichen_neon', 'altstadt_regen', 'einer_mehr', 'verhoer_fahrstuhl', 'kammerspiele', 'verhoer_fluestern', 'donnerstag', 'verhoer_habicht', for (final l in liederMitWorten) ...[for (final s in liedSprachen) '${l}_$s'], 'hundert_stuehle', 'fuenf_leitungen', 'nachdenken', 'danach', 'ganz', 'zwei_stuehle', 'maskenball', 'tauwetter', 'haltestellen', 'unterwegs', 'fruehstueck', 'atempause', 'zwei_enden'};
+final Set<String> musikNurGross = {for (final akte in musikMitSpannung) '${akte}_nacht', 'verhoer_treppe', 'verhoer_museum', 'museum', 'verhoer_ruby', 'verhoer_greta', 'verhoer_wren', 'paris', 'bahnhof', 'verhoer_enzo', 'verhoer_zirngibl', 'verhoer_hedda', 'verhoer_voss', 'verhoer_frank', 'verhoer_viv', 'verhoer_dale', 'verhoer_karl', 'verhoer_poldi', 'verhoer_vera', 'verhoer_falk', 'schleichen_haus', 'schleichen_sand', 'schleichen_neon', 'altstadt_regen', 'einer_mehr', 'verhoer_fahrstuhl', 'kammerspiele', 'verhoer_fluestern', 'donnerstag', 'verhoer_habicht', for (final l in liederMitWorten) ...[for (final s in liedSprachen) '${l}_$s'], 'hundert_stuehle', 'fuenf_leitungen', 'nachdenken', 'danach', 'ganz', 'zwei_stuehle', 'maskenball', 'tauwetter', 'haltestellen', 'unterwegs', 'fruehstueck', 'atempause', 'zwei_enden', 'geleucht', 'dreimal', 'glueck_auf'};
 
 /// Atmosphären, Quellen und Szenengeräusche, die in jeder App stecken, weil die
 /// acht Akten, der Fall des Tages oder die Werkzeuge sie brauchen.

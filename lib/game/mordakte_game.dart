@@ -3154,7 +3154,10 @@ class MordakteGame extends Game with KeyboardEvents {
   }
 
   /// Auch in der Übersicht mindestens 9 Pixel Halbmesser, nah nie riesig.
-  double get _ansteckerMass => ((_zoom * 10).clamp(9.0, 14.0)) / (_zoom * 10);
+  double get _ansteckerMass => ((_zoom * 10).clamp(9.0 * _schriftMass, 14.0 * _schriftMass)) / (_zoom * 10);
+
+  /// Schilder und Zeichen wachsen auf großen Bildschirmen mit.
+  double get _schriftMass => (math.min(size.x, size.y) / 520).clamp(1.0, 1.6);
 
   /// Mitte eines Ansteckers auf dem Bildschirm.
   Offset _ansteckerMitte(Offset spitze) => _toView(spitze).translate(0, -16 * _ansteckerMass * _zoom);
@@ -4484,7 +4487,7 @@ class MordakteGame extends Game with KeyboardEvents {
   }
 
   void _renderOverlays(Canvas c, StaticScene scene, WorldSnapshot? w, MarkerPainter m) {
-    final headPx = 54.0 * _zoom;
+    final headPx = 54.0 * _zoom, gross = m.schrift = _schriftMass;
     // Namensschilder und Kanal-Ringe; merkt sich die Oberkante für Sprechblasen.
     final stackTop = <String, Offset>{};
     final placed = <Rect>[];
@@ -4528,14 +4531,14 @@ class MordakteGame extends Game with KeyboardEvents {
         // Überlappende Schilder nach oben schieben.
         var anchor = top.translate(0, -4);
         for (var guard = 0; guard < 4; guard++) {
-          final r = Rect.fromCenter(center: anchor.translate(0, -9), width: 70, height: 18);
+          final r = Rect.fromCenter(center: anchor.translate(0, -9 * gross), width: 70 * gross, height: 18 * gross);
           final hit = placed.where((p) => p.overlaps(r)).toList();
           if (hit.isEmpty) break;
           anchor = Offset(anchor.dx, hit.map((h) => h.top).reduce(math.min) - 2);
         }
-        placed.add(Rect.fromCenter(center: anchor.translate(0, -9), width: 70, height: 18));
+        placed.add(Rect.fromCenter(center: anchor.translate(0, -9 * gross), width: 70 * gross, height: 18 * gross));
         m.nameTag(c, anchor, d.name, col, alpha: d.life == LifeState.ghost ? 0.5 : (d.connected ? 1 : 0.55));
-        top = Offset(top.dx, anchor.dy - 20);
+        top = Offset(top.dx, anchor.dy - 20 * gross);
       }
       final ch = d.channel;
       if (ch != null) {
