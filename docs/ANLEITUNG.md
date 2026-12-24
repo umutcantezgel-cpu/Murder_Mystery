@@ -122,8 +122,8 @@ Die Startseite zeigt immer ein **Filmplakat**. Darunter liegt die Reihe aller Pl
 
 - **Die andere Hälfte**, die lange Geschichte: **Geschichte beginnen** oder **Weiterspielen**, dazu **Alle Kapitel**.
 - **Nachteinsätze** und **Beschattungen** (Abschnitt 3.2).
-- **Die freie Altstadt**, **dein Büro**, die Zeitung **Der Laternenbote**, **Ohrenzeuge**, das **Puppenhaus** und das
-  **Rätselkabinett** (Abschnitt 3.3).
+- **Die freie Altstadt**, **dein Büro**, die Zeitung **Der Laternenbote**, **Auf Sendung**, **Ohrenzeuge**, das
+  **Puppenhaus** und das **Rätselkabinett** (Abschnitt 3.3).
 - **Die acht Akten** für einen Abend: **Spielen** öffnet den Assistenten (Abschnitt 4), **Akte ansehen** die Seite der
   Akte. Beim ersten Mal heißt der Knopf am Schlosskeller **Sofort ermitteln** und führt ohne Einstellungen hinein,
   **Eigenen Abend planen** steht daneben.
@@ -211,6 +211,11 @@ Fernrohr. Ab und zu klopft jemand aus einem früheren Fall.
 **Der Laternenbote:** Jeden Tag liegt eine neue Zeitung da, mit Kreuzworträtsel, Suchbild und Meldungen aus der
 Altstadt. Im **Wochenkrimi** steht jeden Tag eine Spur mehr. Bis Samstag kannst du tippen, am Sonntag steht drin, wer
 es war.
+
+**Auf Sendung:** Zehn Hörspiele, live im Funkhaus. Die Schauspieler lesen, und was im Manuskript rot steht, machst du
+mit den Dingen auf dem Tisch: antippen, gedrückt halten oder laufen lassen. Am Computer gehen auch die Tasten 1 bis 0.
+Geht etwas daneben, reagieren alle darauf. Zum Schluss fragt der Kommissar dich, wer es war. In der **Fingerübung** wird
+es immer schneller.
 
 **Ohrenzeuge:** Du hörst ein Tonband und siehst nur einen dunklen Raum. Jeder Schuh klingt anders: In **Poldis
 Schuhregal** hörst du sie dir an, tippst einen an und dann auf die Spur, zu der er gehört. Dazu gibt es ein paar
