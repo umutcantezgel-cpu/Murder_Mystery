@@ -142,7 +142,8 @@ class FloorTile {
 
 /// Alles Statische eines Szenarios: Böden (als Bild), Wände, Türen, Props (als Picture).
 class StaticScene {
-  final ScenarioDef scenario;
+  /// Wechselt nur, wenn eine andere Seite denselben Ort weiterverwendet (`Ortslager`).
+  ScenarioDef scenario;
   final ScenePalette pal;
   final WallPainter wallPainter;
   final PropPainter propPainter;
@@ -830,6 +831,7 @@ class StaticScene {
   // Ortes viele Sekunden an und füllte die Grafikkarte. Stattdessen wünscht sich, was ins Bild
   // kommt, ein Bild auf einem kleinen Bogen. Gleiche Wände teilen sich eines.
   double _bogenRes = 2;
+  double get bogenAufloesung => _bogenRes;
   final Set<(StaticDrawable, bool)> _wuensche = {};
   final Map<String, BogenBild> _jeSchluessel = {};
 
