@@ -10480,6 +10480,18 @@ class LEn extends L {
   }
 
   @override
+  String get handgriff_birne_hilfe =>
+      'Take hold of a bulb and turn it anticlockwise.';
+
+  @override
+  String get handgriff_birne_tipp =>
+      'Anticlockwise. Tapping works too, a few times in a row.';
+
+  @override
+  String get handgriff_birne_falsch =>
+      'The other way round. You are only screwing it in tighter.';
+
+  @override
   String get handgriff_schraffur_hilfe =>
       'Rub the pencil across the sheet. The grooves stay white.';
 

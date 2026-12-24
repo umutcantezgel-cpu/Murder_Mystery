@@ -17171,6 +17171,24 @@ abstract class L {
   /// **'Du hörst: {ruf}. {wo, select, links{Links von dir.} rechts{Rechts von dir.} vorn{Vor dir.} other{Hinter dir.}}'**
   String handgriff_kuh_ansage(String ruf, String wo);
 
+  /// Handgriff Glühbirnen (am Schminkspiegel herausdrehen)
+  ///
+  /// In de, this message translates to:
+  /// **'Nimm eine Birne und dreh sie links herum.'**
+  String get handgriff_birne_hilfe;
+
+  /// Handgriff Glühbirnen (am Schminkspiegel herausdrehen)
+  ///
+  /// In de, this message translates to:
+  /// **'Links herum. Antippen geht auch, ein paarmal hintereinander.'**
+  String get handgriff_birne_tipp;
+
+  /// Handgriff Glühbirnen (am Schminkspiegel herausdrehen)
+  ///
+  /// In de, this message translates to:
+  /// **'Andersherum. So sitzt sie nur noch fester.'**
+  String get handgriff_birne_falsch;
+
   /// Handgriff Schraffur (durchgedrückte Schrift mit dem Bleistift freireiben)
   ///
   /// In de, this message translates to:

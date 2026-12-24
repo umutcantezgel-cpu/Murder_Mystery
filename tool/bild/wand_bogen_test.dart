@@ -288,6 +288,16 @@ void main() {
         await _ruhe(t, 12);
         await _bild(t, '${id}_4');
       }
+      if (s['handgriff'] == 'gluehbirnen') {
+        for (final (n, bild) in const [(3, 2), (3, 3)]) {
+          for (var k = 0; k < n; k++) {
+            await t.tap(find.byKey(const Key('handgriff-tipp')), warnIfMissed: false);
+            await _ruhe(t, 34);
+          }
+          await _ruhe(t, 40);
+          await _bild(t, '${id}_$bild');
+        }
+      }
       if (s['handgriff'] == 'blindekuh') {
         // Im Kreis gehen, bis jemand am Ärmel hängt, dann horchen und raten.
         final feld = find.byKey(const Key('kuh-feld')), r = t.getRect(feld);

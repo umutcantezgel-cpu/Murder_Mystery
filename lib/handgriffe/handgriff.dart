@@ -122,6 +122,9 @@ enum HandgriffArt {
   /// Mit dem Bleistift über ein leeres Blatt reiben, bis die durchgedrückte Schrift zu lesen ist.
   schraffur,
 
+  /// Die Glühbirnen an einem Schminkspiegel herausdrehen, bis es jemandem nicht mehr zu hell ist.
+  gluehbirnen,
+
   /// Weichen stellen und Büchsen durch eine alte Rohrpost schicken.
   rohrpost;
 

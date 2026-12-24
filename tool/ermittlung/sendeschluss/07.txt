@@ -117,21 +117,21 @@ Sie antwortet nicht. Sie sieht auf deine Tasse. „Ihre hat einen Sprung“, sag
 = The mirror with the light bulbs
 Sechs oben, sechs unten, sechs an jeder Seite. Jede ist heiß. Du ziehst den Ärmel über die Finger.
 = Six at the top, six at the bottom, six on each side. All of them are hot. You pull your sleeve over your fingers.
-+griff lampe1
++griff lampe1 raetsel=r_birnen1
 # Die obere Reihe herausdrehen
 = Unscrew the top row
 Es wird ein wenig weicher im Raum. Ihre Schultern gehen einen Fingerbreit herunter.
 = The room grows a little softer. Her shoulders drop by the breadth of a finger.
 vera: Vor drei Jahren, an einem Dienstag. Ich wollte nach einem Taxi rufen. Ich habe den Mund aufgemacht, und es kam nichts. Nur Luft. Der Fahrer hat gewinkt und ist weitergefahren.
 = Three years ago, on a Tuesday. I wanted to call a taxi. I opened my mouth, and nothing came out. Just air. The driver waved and drove on.
-+griff lampe2 wenn=griff:spiegel.lampe1
++griff lampe2 raetsel=r_birnen2 wenn=griff:spiegel.lampe1
 # Die linke Seite herausdrehen
 = Unscrew the left-hand side
 Jetzt hat ihr Gesicht nur noch eine Hälfte. Die andere gehört ihr selbst.
 = Now her face has only one half. The other one belongs to her.
 vera: Der Arzt sagte: Für ein Gespräch wird es reichen. Ein Gespräch! Mich hat seit neunzehnhunderteinundvierzig niemand für ein Gespräch bezahlt. Poldi sagte: Dann nehmen wir eben die von früher. Und er hat nie wieder davon angefangen.
 = The doctor said: It'll do for conversation. Conversation! Nobody has paid me for conversation since nineteen forty-one. Poldi said: Then we'll just use the old one. And he never mentioned it again.
-+griff lampe3 wenn=griff:spiegel.lampe2 gibt=sd_streifen
++griff lampe3 raetsel=r_birnen3 wenn=griff:spiegel.lampe2 gibt=sd_streifen
 # Die rechte Seite herausdrehen
 = Unscrew the right-hand side
 Es ist fast dunkel. Sie zieht die unterste Schublade auf und legt dir etwas in die Hand. Es wiegt nichts.
@@ -140,7 +140,7 @@ vera: Heute Nachmittag lag ein Umschlag auf diesem Tisch. Kein Absender. Ein kle
 = This afternoon there was an envelope on this table. No sender. There was a little picture in it, cut out of black paper. From an admirer, I thought. And this.
 Ein Streifen Durchschlagpapier, nicht breiter als dein Finger. Drei Wörter, mit der Maschine geschrieben.
 = A strip of carbon copy paper, no wider than your finger. Three words, typed.
-+griff lampe4 wenn=griff:spiegel.lampe3
++griff lampe4 raetsel=r_birnen4 wenn=griff:spiegel.lampe3
 # Die untere Reihe herausdrehen
 = Unscrew the bottom row
 Dunkel. Nur aus dem Flur fällt noch ein Streifen Licht herein und bleibt vor ihren Schuhen liegen.
@@ -149,6 +149,62 @@ Du setzt dich wieder. Du findest deine Tasse beim zweiten Versuch.
 = You sit down again. You find your cup at the second attempt.
 vera: So. Hier hat man mich immer am liebsten gehabt.
 = There. This is where people always liked me best.
+@raetsel r_birnen1 art=handgriff
+# Sechs Birnen oben
+= Six bulbs at the top
+Zieh den Ärmel über die Finger. Links herum, so wie Enzo es macht.
+= Pull your sleeve over your fingers. Anticlockwise, the way Enzo does it.
+$ handgriff: "gluehbirnen"
+$ person: "vera"
+$ seite: "oben"
+$ dunkel: []
+$ miene: "ruhig"
+$ nachher: "ruhig"
+? Nimm eine Birne und fahr mit dem Finger im Kreis um sie herum, links herum.
+= Take hold of a bulb and run your finger round it in a circle, anticlockwise.
+
+@raetsel r_birnen2 art=handgriff
+# Sechs Birnen links
+= Six bulbs on the left
+Sie sieht deiner Hand zu. Lass dir Zeit.
+= She is watching your hand. Take your time.
+$ handgriff: "gluehbirnen"
+$ person: "vera"
+$ seite: "links"
+$ dunkel: ["oben"]
+$ miene: "ruhig"
+$ nachher: "traurig"
+? Links herum. Eine nach der anderen, in Ruhe.
+= Anticlockwise. One after the other, no hurry.
+
+@raetsel r_birnen3 art=handgriff
+# Sechs Birnen rechts
+= Six bulbs on the right
+Es wird still, wenn es dunkel wird. Mach weiter.
+= It gets quiet when it gets dark. Go on.
+$ handgriff: "gluehbirnen"
+$ person: "vera"
+$ seite: "rechts"
+$ dunkel: ["oben", "links"]
+$ miene: "traurig"
+$ nachher: "traurig"
+? Auch rechts dreht man links herum.
+= Even on the right you turn them to the left.
+
+@raetsel r_birnen4 art=handgriff
+# Die letzten sechs
+= The last six
+Nur unten brennen noch welche. Dann ist es dunkel.
+= Only the bottom ones are still lit. Then it will be dark.
+$ handgriff: "gluehbirnen"
+$ person: "vera"
+$ seite: "unten"
+$ dunkel: ["oben", "links", "rechts"]
+$ miene: "traurig"
+$ nachher: "ruhig"
+? Noch sechs Birnen, links herum. Dann setz dich wieder hin.
+= Six more bulbs, anticlockwise. Then sit down again.
+
 @fakt sd_streifen schrift bleibt
 # Ein Streifen mit drei Wörtern
 = A strip with three words

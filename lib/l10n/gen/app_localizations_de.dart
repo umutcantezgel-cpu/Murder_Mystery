@@ -10521,6 +10521,18 @@ class LDe extends L {
   }
 
   @override
+  String get handgriff_birne_hilfe =>
+      'Nimm eine Birne und dreh sie links herum.';
+
+  @override
+  String get handgriff_birne_tipp =>
+      'Links herum. Antippen geht auch, ein paarmal hintereinander.';
+
+  @override
+  String get handgriff_birne_falsch =>
+      'Andersherum. So sitzt sie nur noch fester.';
+
+  @override
   String get handgriff_schraffur_hilfe =>
       'Reib mit dem Stift über das Blatt. Die Rillen bleiben weiß.';
 

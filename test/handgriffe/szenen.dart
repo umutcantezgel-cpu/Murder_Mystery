@@ -307,6 +307,16 @@ const schraffurSzene = <String, Object?>{
   ],
 };
 
+/// Links am Schminkspiegel, oben ist es schon dunkel.
+const birnenSzene = <String, Object?>{
+  'handgriff': 'gluehbirnen',
+  'id': 'birnen',
+  'titel': 'Sechs Birnen links',
+  'auftrag': 'Links herum. Lass dir Zeit.',
+  'seite': 'links',
+  'dunkel': ['oben'],
+};
+
 /// Drei Gäste im Kreis, einer steht nur auf der Liste.
 const kuhSzene = <String, Object?>{
   'handgriff': 'blindekuh',
