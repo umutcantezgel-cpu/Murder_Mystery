@@ -1,0 +1,14 @@
+{
+ "format": "welt/1",
+ "akte": "freibad",
+ "hinweis": "Freibad Lerchenfeld, an einem heißen Samstag im Juli.",
+ "aussen": [
+  "vorplatz",
+  "kiosk",
+  "liegewiese",
+  "becken",
+  "planschbecken",
+  "sprungbecken"
+ ],
+ "kulisse": "kleingarten"
+}

@@ -9458,6 +9458,46 @@ class LDe extends L {
   }
 
   @override
+  String get handgriff_fernrohr_hilfe =>
+      'Schieb das Rohr über das Bild und stell scharf.';
+
+  @override
+  String handgriff_fernrohr_stand(int n, int alle) {
+    return '$n von $alle';
+  }
+
+  @override
+  String get handgriff_fernrohr_schaerfe => 'Schärfe';
+
+  @override
+  String get handgriff_fernrohr_links => 'Weiter links.';
+
+  @override
+  String get handgriff_fernrohr_rechts => 'Weiter rechts.';
+
+  @override
+  String get handgriff_fernrohr_hoch => 'Weiter oben.';
+
+  @override
+  String get handgriff_fernrohr_runter => 'Weiter unten.';
+
+  @override
+  String get handgriff_fernrohr_ferner =>
+      'Hier ist etwas, aber weiter weg. Stell die Ferne scharf.';
+
+  @override
+  String get handgriff_fernrohr_naeher =>
+      'Hier ist etwas, aber näher. Stell die Nähe scharf.';
+
+  @override
+  String get handgriff_stille_hilfe =>
+      'Tu nichts. Drück nichts an. Schau nur hin.';
+
+  @override
+  String get handgriff_stille_schreck =>
+      'Er macht sich klein und geht einen Schritt zurück.';
+
+  @override
   String get handgriff_beet_hilfe =>
       'Zieh jede Pflanze an eine Stelle. Oder tippe erst die Pflanze an, dann die Stelle.';
 

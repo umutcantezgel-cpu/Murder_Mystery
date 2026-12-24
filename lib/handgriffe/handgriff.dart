@@ -87,7 +87,13 @@ enum HandgriffArt {
   wenden,
 
   /// Ein Tier mit etwas Leckerem ans Ziel locken.
-  locken;
+  locken,
+
+  /// Durch ein Fernrohr schwenken, scharf stellen und finden, wer wo sitzt.
+  fernrohr,
+
+  /// Nichts tun, bis ein junger Falke sich traut.
+  stille;
 
   static HandgriffArt? von(Object? wort) {
     for (final a in values) {

@@ -23,6 +23,7 @@ RAETSEL = {'schloss', 'reihe', 'zuordnen', 'scheibe', 'gitter', 'auswahl', 'hand
 # Was eine Szene zeichnen kann, steht in der Anleitung; was dort fehlt, bliebe unsichtbar.
 BILDER = set(re.findall(r'`([^`]+)`', next(z for z in (WURZEL / 'docs/HANDGRIFFE.md').read_text(encoding='utf-8').splitlines() if z.startswith('`was` ist eins von')))) - {'was'}
 
+FALKENPLAETZE = set(re.findall(r"^    '(\w+)': \(ort:", (WURZEL / 'lib/handgriffe/bild/zehner.dart').read_text(encoding='utf-8'), re.M))
 GERAEUSCHE = {'kokosnuss', 'donnerblech', 'erbsensieb', 'windmaschine', 'zellophan', 'handschuh', 'staerkebeutel', 'tuerchen', 'kieskiste', 'lineal', 'wasserschuessel'}
 
 
@@ -268,6 +269,19 @@ def handgriff(d, b, felder, kapitel):
         if t.typ in ('ton', 'gesicht', 'schweigen'):
             szene.setdefault('schritte', []).append(gespraechsschritt(d, t))
             continue
+        if t.typ == 'moment' and szene['handgriff'] == 'stille':
+            # `+moment wespe`, `# Wegwedeln` steht auf dem Knopf, den man nicht drücken soll, darunter, was geschieht
+            szene.setdefault('momente', []).append({'text': zeilen[0], 'knopf': titel(t)})
+            continue
+        if t.typ == 'ziel' and szene['handgriff'] == 'fernrohr':
+            # `+ziel vier ort=zehner gibt=`, `# Name`, Text. Die Plätze stehen in lib/handgriffe/bild/zehner.dart.
+            if t.werte['ort'] not in FALKENPLAETZE:
+                raise Fehler(f'Zeile {t.nr}: Platz „{t.werte["ort"]}“ gibt es im Fernrohr nicht')
+            szene.setdefault('ziele', []).append({'id': t.id, 'ort': t.werte['ort'], 'name': titel(t), 'text': '\n'.join(zeilen)})
+            d.en.setdefault('\n'.join(zeilen), '\n'.join(d.en[z] for z in zeilen))
+            if 'gibt' in t.werte:
+                funde[t.id] = liste(t.werte['gibt'])
+            continue
         if t.typ == 'moment':
             # `+moment 23:10 butler=uhr zofe=- edmund=kamin|tisch liegt=edmund`, Text, `! butler: Einwand`
             m = {'zeit': t.id, 'text': zeilen[0], 'loesung': {}}
@@ -354,7 +368,7 @@ def handgriff(d, b, felder, kapitel):
         szene['satz'] = szene.pop('ende')
     if 'antworten' in szene and sum(x.get('richtig', False) for x in szene['antworten']) != 1:
         raise Fehler(f'Zeile {b.nr}: genau eine `+antwort` braucht richtig=ja')
-    if 'momente' in szene:
+    if 'plaetze' in szene and 'momente' in szene:
         plaetze = {p['id'] for p in szene['plaetze']} | {'-'}
         for m in szene['momente']:
             for wer, wo in m['loesung'].items():

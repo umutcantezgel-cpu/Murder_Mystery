@@ -1,0 +1,2683 @@
+{
+ "settingId": "freibad",
+ "massstab": "1 Kachel = 1 Meter; x nach Osten, y nach Süden.",
+ "raster": {
+  "breite": 44,
+  "hoehe": 28
+ },
+ "rooms": [
+  {
+   "id": "vorplatz",
+   "name": "Vorplatz",
+   "anzeigename": "Vorplatz",
+   "widthMeters": 12,
+   "rechteck": {
+    "x": 1,
+    "y": 1,
+    "b": 12,
+    "l": 6
+   },
+   "boden": "gravel",
+   "features": [
+    "Fahrräder",
+    "Zaun",
+    "Kastanie"
+   ],
+   "beschreibung": "Achtzig Fahrräder, eine Kastanie und ein Zaun, durch den man alles sieht, was Geld kostet."
+  },
+  {
+   "id": "kassenhalle",
+   "name": "Kasse",
+   "anzeigename": "Kasse",
+   "widthMeters": 7,
+   "rechteck": {
+    "x": 14,
+    "y": 1,
+    "b": 7,
+    "l": 6
+   },
+   "boden": "tiles",
+   "features": [
+    "Drehkreuz",
+    "Preistafel",
+    "Kassenbuch"
+   ],
+   "beschreibung": "Ein Drehkreuz, eine Glasscheibe mit einem Loch zum Sprechen und dahinter ein Buch, in dem jeder Tag eine Zeile hat."
+  },
+  {
+   "id": "umkleiden",
+   "name": "Umkleiden",
+   "anzeigename": "Umkleiden",
+   "widthMeters": 11,
+   "rechteck": {
+    "x": 22,
+    "y": 1,
+    "b": 11,
+    "l": 6
+   },
+   "boden": "tiles",
+   "features": [
+    "Kabinen",
+    "Schließfächer",
+    "Haartrockner"
+   ],
+   "beschreibung": "Nasse Fliesen, sechs Kabinen und ein Haartrockner, der so laut ist, dass sich hier noch nie zwei Leute verstanden haben."
+  },
+  {
+   "id": "meisterei",
+   "name": "Schwimmmeisterei",
+   "anzeigename": "Schwimmmeisterei",
+   "widthMeters": 9,
+   "rechteck": {
+    "x": 34,
+    "y": 1,
+    "b": 9,
+    "l": 6
+   },
+   "boden": "linoleum",
+   "features": [
+    "Mikrofon",
+    "Fundsachen",
+    "Pflaster"
+   ],
+   "beschreibung": "Ein Mikrofon, ein Verbandskasten und ein Regal mit neunundvierzig einzelnen Badeschuhen. Sie warten noch."
+  },
+  {
+   "id": "kiosk",
+   "name": "Kiosk",
+   "anzeigename": "Kiosk",
+   "widthMeters": 8,
+   "rechteck": {
+    "x": 1,
+    "y": 8,
+    "b": 8,
+    "l": 10
+   },
+   "boden": "gravel",
+   "features": [
+    "Pommes in sieben Größen",
+    "Stehtische",
+    "Lautsprecher"
+   ],
+   "beschreibung": "Pommes in sieben Größen, von klein bis unvernünftig. Der Lautsprecher auf dem Dach sagt heute nichts."
+  },
+  {
+   "id": "liegewiese",
+   "name": "Liegewiese",
+   "anzeigename": "Liegewiese",
+   "widthMeters": 12,
+   "rechteck": {
+    "x": 10,
+    "y": 8,
+    "b": 12,
+    "l": 10
+   },
+   "boden": "grass",
+   "features": [
+    "Handtücher",
+    "Sonnenschirme",
+    "Kastanie"
+   ],
+   "beschreibung": "Handtuch an Handtuch, bis an die Hecke. Es riecht nach Sonnencreme, Gummi und warmem Apfel."
+  },
+  {
+   "id": "becken",
+   "name": "Schwimmerbecken",
+   "anzeigename": "Schwimmerbecken",
+   "widthMeters": 20,
+   "rechteck": {
+    "x": 23,
+    "y": 8,
+    "b": 20,
+    "l": 10
+   },
+   "boden": "gravel",
+   "features": [
+    "fünfzig Meter",
+    "Startblöcke",
+    "Hochstuhl"
+   ],
+   "beschreibung": "Fünfzig Meter Türkis. Die Steine am Rand sind so heiß, dass alle auf Zehenspitzen gehen und dabei sehr wichtig aussehen."
+  },
+  {
+   "id": "altkasse",
+   "name": "Altes Kassenhaus",
+   "anzeigename": "Altes Kassenhaus",
+   "widthMeters": 8,
+   "rechteck": {
+    "x": 1,
+    "y": 19,
+    "b": 8,
+    "l": 8
+   },
+   "boden": "planks",
+   "features": [
+    "blinde Scheibe",
+    "alte Preistafel",
+    "Fernrohr"
+   ],
+   "beschreibung": "Hier ging man früher hinein. Dann kam der neue Eingang, und um diesen herum wuchs die Hecke. Sie hat ihn einfach behalten."
+  },
+  {
+   "id": "planschbecken",
+   "name": "Planschbecken",
+   "anzeigename": "Planschbecken",
+   "widthMeters": 12,
+   "rechteck": {
+    "x": 10,
+    "y": 19,
+    "b": 12,
+    "l": 8
+   },
+   "boden": "gravel",
+   "features": [
+    "Wasserpilz",
+    "Rutsche",
+    "Hecke"
+   ],
+   "beschreibung": "Knietief und so warm wie Suppe. In der Mitte steht ein Pilz aus Beton, aus dem es seit fünfundsiebzig Jahren regnet."
+  },
+  {
+   "id": "sprungbecken",
+   "name": "Sprungbecken",
+   "anzeigename": "Sprungbecken",
+   "widthMeters": 14,
+   "rechteck": {
+    "x": 23,
+    "y": 19,
+    "b": 14,
+    "l": 8
+   },
+   "boden": "gravel",
+   "features": [
+    "der Zehner",
+    "Dreimeterbrett",
+    "Kette"
+   ],
+   "beschreibung": "Der Turm ist weiß und hat drei Stockwerke: fünf, siebeneinhalb und zehn Meter. Das oberste nennt man hier nur den Zehner."
+  },
+  {
+   "id": "pumpenkeller",
+   "name": "Pumpenkeller",
+   "anzeigename": "Pumpenkeller",
+   "widthMeters": 5,
+   "rechteck": {
+    "x": 38,
+    "y": 19,
+    "b": 5,
+    "l": 8
+   },
+   "boden": "stone",
+   "features": [
+    "Pumpen",
+    "Ventile",
+    "Regal mit Dosen"
+   ],
+   "beschreibung": "Drei Pumpen brummen im selben Ton. Wer lange genug hier unten steht, summt mit und merkt es nicht."
+  }
+ ],
+ "tueren": [
+  {
+   "id": "haupteingang",
+   "name": "Eingang zur Kasse",
+   "von": "vorplatz",
+   "nach": "kassenhalle",
+   "kacheln": [
+    [
+     13,
+     4
+    ]
+   ],
+   "art": "gläserne Schwingtür",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "drehkreuz",
+   "name": "Drehkreuz",
+   "von": "kassenhalle",
+   "nach": "liegewiese",
+   "kacheln": [
+    [
+     17,
+     7
+    ]
+   ],
+   "art": "Drehkreuz",
+   "zustand": "offen",
+   "quietscht": true
+  },
+  {
+   "id": "kabinen_tuer",
+   "name": "Gang zu den Umkleiden",
+   "von": "kassenhalle",
+   "nach": "umkleiden",
+   "kacheln": [
+    [
+     21,
+     4
+    ]
+   ],
+   "art": "offener Durchgang",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "dusch_tuer",
+   "name": "Durchgang zum Becken",
+   "von": "umkleiden",
+   "nach": "becken",
+   "kacheln": [
+    [
+     27,
+     7
+    ]
+   ],
+   "art": "Durchgang mit Fußbecken",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "meister_tuer",
+   "name": "Tür zur Schwimmmeisterei",
+   "von": "umkleiden",
+   "nach": "meisterei",
+   "kacheln": [
+    [
+     33,
+     4
+    ]
+   ],
+   "art": "blaue Tür",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "meister_becken",
+   "name": "Glastür zum Becken",
+   "von": "meisterei",
+   "nach": "becken",
+   "kacheln": [
+    [
+     38,
+     7
+    ]
+   ],
+   "art": "Glastür",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "kiosk_weg",
+   "name": "Trampelpfad zum Kiosk",
+   "von": "kiosk",
+   "nach": "liegewiese",
+   "kacheln": [
+    [
+     9,
+     12
+    ]
+   ],
+   "art": "Trampelpfad",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "wiesen_weg",
+   "name": "Weg zum Becken",
+   "von": "liegewiese",
+   "nach": "becken",
+   "kacheln": [
+    [
+     22,
+     13
+    ]
+   ],
+   "art": "Weg aus Platten",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "plansch_weg",
+   "name": "Weg zum Planschbecken",
+   "von": "liegewiese",
+   "nach": "planschbecken",
+   "kacheln": [
+    [
+     15,
+     18
+    ]
+   ],
+   "art": "Weg aus Platten",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "turm_weg",
+   "name": "Weg zum Sprungturm",
+   "von": "becken",
+   "nach": "sprungbecken",
+   "kacheln": [
+    [
+     29,
+     18
+    ]
+   ],
+   "art": "Weg aus Platten",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "turm_plansch",
+   "name": "Weg am Beckenrand",
+   "von": "planschbecken",
+   "nach": "sprungbecken",
+   "kacheln": [
+    [
+     22,
+     24
+    ]
+   ],
+   "art": "Weg aus Platten",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "pumpen_tuer",
+   "name": "Stahltür zu den Pumpen",
+   "von": "sprungbecken",
+   "nach": "pumpenkeller",
+   "kacheln": [
+    [
+     37,
+     25
+    ]
+   ],
+   "art": "Stahltür",
+   "zustand": "offen",
+   "quietscht": true
+  },
+  {
+   "id": "pumpen_stiege",
+   "name": "Stiege in den Pumpenkeller",
+   "von": "becken",
+   "nach": "pumpenkeller",
+   "kacheln": [
+    [
+     40,
+     18
+    ]
+   ],
+   "art": "steile Stiege",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "heckenloch",
+   "name": "Loch in der Hecke",
+   "von": "planschbecken",
+   "nach": "altkasse",
+   "kacheln": [
+    [
+     9,
+     24
+    ]
+   ],
+   "art": "Loch in der Hecke",
+   "zustand": "offen",
+   "quietscht": false
+  }
+ ],
+ "einrichtung": [
+  {
+   "id": "raeder_1",
+   "name": "Fahrrad mit Korb",
+   "typ": "crate",
+   "x": 2,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "raeder_2",
+   "name": "Fahrrad, sehr klein",
+   "typ": "crate",
+   "x": 3,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "raeder_3",
+   "name": "Fahrrad mit einer Luftmatratze",
+   "typ": "crate",
+   "x": 4,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "raeder_4",
+   "name": "Fahrrad ohne Sattel",
+   "typ": "crate",
+   "x": 5,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "vorkastanie",
+   "name": "Alte Kastanie",
+   "typ": "tree",
+   "x": 9,
+   "y": 2,
+   "blockiert": true
+  },
+  {
+   "id": "vorbank",
+   "name": "Bank unter der Kastanie",
+   "typ": "party_bank",
+   "x": 8,
+   "y": 3,
+   "blockiert": true
+  },
+  {
+   "id": "schaukasten_bad",
+   "name": "Schaukasten mit fünfundsiebzig Sommern",
+   "typ": "cabinet",
+   "x": 11,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "zaunhecke_1",
+   "name": "Buchsbaum am Zaun",
+   "typ": "bush",
+   "x": 1,
+   "y": 6,
+   "blockiert": true
+  },
+  {
+   "id": "zaunhecke_2",
+   "name": "Buchsbaum am Zaun",
+   "typ": "bush",
+   "x": 2,
+   "y": 6,
+   "blockiert": true
+  },
+  {
+   "id": "zaunhecke_3",
+   "name": "Buchsbaum am Zaun",
+   "typ": "bush",
+   "x": 6,
+   "y": 6,
+   "blockiert": true
+  },
+  {
+   "id": "zaunhecke_4",
+   "name": "Buchsbaum am Zaun",
+   "typ": "bush",
+   "x": 7,
+   "y": 6,
+   "blockiert": true
+  },
+  {
+   "id": "vorlaterne",
+   "name": "Laterne am Eingang",
+   "typ": "party_laterne",
+   "x": 12,
+   "y": 6,
+   "blockiert": true
+  },
+  {
+   "id": "vormuell",
+   "name": "Mülltonne voller Eispapier",
+   "typ": "barrel",
+   "x": 12,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "kassentheke",
+   "name": "Kasse hinter Glas",
+   "typ": "counter",
+   "x": 15,
+   "y": 3,
+   "blockiert": true
+  },
+  {
+   "id": "kassentheke_2",
+   "name": "Kasse mit dem Kassenbuch",
+   "typ": "counter",
+   "x": 16,
+   "y": 3,
+   "blockiert": true
+  },
+  {
+   "id": "kassentheke_3",
+   "name": "Kasse mit der Klingel",
+   "typ": "counter",
+   "x": 17,
+   "y": 3,
+   "blockiert": true
+  },
+  {
+   "id": "kassenstuhl",
+   "name": "Drehstuhl mit Kissen",
+   "typ": "chair",
+   "x": 16,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "kassentresor",
+   "name": "Kleiner Geldschrank",
+   "typ": "cabinet",
+   "x": 14,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "kassenbuecher",
+   "name": "Regal mit einunddreißig Kassenbüchern",
+   "typ": "bookshelf",
+   "x": 18,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "preistafel_neu",
+   "name": "Schwarzes Brett mit den Preisen",
+   "typ": "cabinet",
+   "x": 20,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "kassenventilator",
+   "name": "Ventilator, sehr bemüht",
+   "typ": "lamp",
+   "x": 14,
+   "y": 6,
+   "blockiert": true
+  },
+  {
+   "id": "kassenpalme",
+   "name": "Palme aus Plastik",
+   "typ": "plant",
+   "x": 20,
+   "y": 6,
+   "blockiert": true
+  },
+  {
+   "id": "kabine_1",
+   "name": "Badekabine eins",
+   "typ": "wardrobe",
+   "x": 22,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "kabine_2",
+   "name": "Badekabine zwei",
+   "typ": "wardrobe",
+   "x": 23,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "kabine_3",
+   "name": "Badekabine drei",
+   "typ": "wardrobe",
+   "x": 24,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "kabine_4",
+   "name": "Badekabine vier",
+   "typ": "wardrobe",
+   "x": 25,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "kabine_5",
+   "name": "Badekabine fünf",
+   "typ": "wardrobe",
+   "x": 26,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "kabine_6",
+   "name": "Badekabine sechs",
+   "typ": "wardrobe",
+   "x": 27,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "faecher_1",
+   "name": "Schließfächer eins bis vierzig",
+   "typ": "cabinet",
+   "x": 29,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "faecher_2",
+   "name": "Schließfächer einundvierzig bis achtzig",
+   "typ": "cabinet",
+   "x": 30,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "faecher_3",
+   "name": "Schließfächer, die klemmen",
+   "typ": "cabinet",
+   "x": 31,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "haartrockner",
+   "name": "Trockner für Haare, sehr laut",
+   "typ": "cabinet",
+   "x": 32,
+   "y": 6,
+   "blockiert": true
+  },
+  {
+   "id": "umkleidebank_1",
+   "name": "Nasse Bank",
+   "typ": "party_bank",
+   "x": 24,
+   "y": 4,
+   "blockiert": true
+  },
+  {
+   "id": "umkleidebank_2",
+   "name": "Nasse Bank",
+   "typ": "party_bank",
+   "x": 29,
+   "y": 4,
+   "blockiert": true
+  },
+  {
+   "id": "waschbecken_bad",
+   "name": "Waschbecken",
+   "typ": "sink",
+   "x": 22,
+   "y": 6,
+   "blockiert": true
+  },
+  {
+   "id": "spiegel_bad",
+   "name": "Standspiegel mit Sprung",
+   "typ": "cabinet",
+   "x": 24,
+   "y": 6,
+   "blockiert": true
+  },
+  {
+   "id": "meisterpult",
+   "name": "Pult mit dem Mikrofon",
+   "typ": "desk",
+   "x": 37,
+   "y": 3,
+   "blockiert": true
+  },
+  {
+   "id": "meisterstuhl",
+   "name": "Drehstuhl",
+   "typ": "chair",
+   "x": 37,
+   "y": 2,
+   "blockiert": true
+  },
+  {
+   "id": "fundregal",
+   "name": "Regal mit einzelnen Badeschuhen",
+   "typ": "bookshelf",
+   "x": 34,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "fundregal_2",
+   "name": "Regal mit Vergessenem",
+   "typ": "bookshelf",
+   "x": 35,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "fundkiste",
+   "name": "Truhe mit Fundsachen",
+   "typ": "crate",
+   "x": 35,
+   "y": 5,
+   "blockiert": true
+  },
+  {
+   "id": "verbandskasten",
+   "name": "Schrank mit Pflastern",
+   "typ": "cabinet",
+   "x": 40,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "meisterliege",
+   "name": "Pritsche für Sonnenstiche",
+   "typ": "bed",
+   "x": 41,
+   "y": 3,
+   "blockiert": true
+  },
+  {
+   "id": "schluesselbrett_bad",
+   "name": "Schlüsselbrett",
+   "typ": "cabinet",
+   "x": 38,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "rettungsringe",
+   "name": "Rettungsring am Haken",
+   "typ": "cabinet",
+   "x": 42,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "meistertisch",
+   "name": "Tisch mit Thermoskanne",
+   "typ": "table",
+   "x": 34,
+   "y": 3,
+   "blockiert": true
+  },
+  {
+   "id": "kiosktheke_1",
+   "name": "Theke mit Pommes",
+   "typ": "counter",
+   "x": 3,
+   "y": 10,
+   "blockiert": true
+  },
+  {
+   "id": "kiosktheke_2",
+   "name": "Theke mit Eis",
+   "typ": "counter",
+   "x": 4,
+   "y": 10,
+   "blockiert": true
+  },
+  {
+   "id": "kiosktheke_3",
+   "name": "Theke mit der Kaffeemaschine",
+   "typ": "counter",
+   "x": 5,
+   "y": 10,
+   "blockiert": true
+  },
+  {
+   "id": "fritteuse",
+   "name": "Herd mit zwei Körben",
+   "typ": "stove",
+   "x": 3,
+   "y": 8,
+   "blockiert": true
+  },
+  {
+   "id": "eistruhe",
+   "name": "Tiefkühltruhe mit Eis",
+   "typ": "crate",
+   "x": 5,
+   "y": 8,
+   "blockiert": true
+  },
+  {
+   "id": "kioskkisten",
+   "name": "Getränkekisten",
+   "typ": "crate",
+   "x": 1,
+   "y": 8,
+   "blockiert": true
+  },
+  {
+   "id": "kioskkisten_2",
+   "name": "Getränkekisten",
+   "typ": "crate",
+   "x": 1,
+   "y": 9,
+   "blockiert": true
+  },
+  {
+   "id": "lautsprecher_kiosk",
+   "name": "Schrank mit dem Verstärker",
+   "typ": "cabinet",
+   "x": 7,
+   "y": 8,
+   "blockiert": true
+  },
+  {
+   "id": "stehtisch_1",
+   "name": "Stehtisch",
+   "typ": "table",
+   "x": 2,
+   "y": 13,
+   "blockiert": true
+  },
+  {
+   "id": "stehtisch_2",
+   "name": "Stehtisch",
+   "typ": "table",
+   "x": 6,
+   "y": 14,
+   "blockiert": true
+  },
+  {
+   "id": "klappstuhl_1",
+   "name": "Klappstuhl",
+   "typ": "chair",
+   "x": 3,
+   "y": 16,
+   "blockiert": true
+  },
+  {
+   "id": "klappstuhl_2",
+   "name": "Klappstuhl",
+   "typ": "chair",
+   "x": 5,
+   "y": 16,
+   "blockiert": true
+  },
+  {
+   "id": "kioskmuell",
+   "name": "Mülltonne mit Wespen",
+   "typ": "barrel",
+   "x": 1,
+   "y": 17,
+   "blockiert": true
+  },
+  {
+   "id": "kiosklaterne",
+   "name": "Lampionmast",
+   "typ": "party_laterne",
+   "x": 8,
+   "y": 8,
+   "blockiert": true
+  },
+  {
+   "id": "wiesenkastanie",
+   "name": "Große Kastanie",
+   "typ": "tree",
+   "x": 11,
+   "y": 9,
+   "blockiert": true
+  },
+  {
+   "id": "wiesenbaum",
+   "name": "Birke",
+   "typ": "tree",
+   "x": 20,
+   "y": 9,
+   "blockiert": true
+  },
+  {
+   "id": "liege_1",
+   "name": "Liegestuhl mit Handtuch",
+   "typ": "sofa",
+   "x": 12,
+   "y": 12,
+   "blockiert": true
+  },
+  {
+   "id": "liege_2",
+   "name": "Liegestuhl",
+   "typ": "sofa",
+   "x": 14,
+   "y": 12,
+   "blockiert": true
+  },
+  {
+   "id": "liege_3",
+   "name": "Liegestuhl unter dem Sonnenschirm",
+   "typ": "sofa",
+   "x": 19,
+   "y": 12,
+   "blockiert": true
+  },
+  {
+   "id": "liege_4",
+   "name": "Liegestuhl mit einem Roman",
+   "typ": "sofa",
+   "x": 20,
+   "y": 15,
+   "blockiert": true
+  },
+  {
+   "id": "schirm_1",
+   "name": "Sonnenschirm, gestreift",
+   "typ": "party_laterne",
+   "x": 13,
+   "y": 11,
+   "blockiert": true
+  },
+  {
+   "id": "schirm_2",
+   "name": "Sonnenschirm, gelb",
+   "typ": "party_laterne",
+   "x": 18,
+   "y": 11,
+   "blockiert": true
+  },
+  {
+   "id": "schirm_3",
+   "name": "Sonnenschirm mit Fransen",
+   "typ": "party_laterne",
+   "x": 21,
+   "y": 16,
+   "blockiert": true
+  },
+  {
+   "id": "picknick",
+   "name": "Korb mit Broten",
+   "typ": "crate",
+   "x": 11,
+   "y": 15,
+   "blockiert": true
+  },
+  {
+   "id": "wiesenhecke_1",
+   "name": "Hecke",
+   "typ": "bush",
+   "x": 10,
+   "y": 17,
+   "blockiert": true
+  },
+  {
+   "id": "wiesenhecke_2",
+   "name": "Hecke",
+   "typ": "bush",
+   "x": 11,
+   "y": 17,
+   "blockiert": true
+  },
+  {
+   "id": "wiesenhecke_3",
+   "name": "Hecke",
+   "typ": "bush",
+   "x": 12,
+   "y": 17,
+   "blockiert": true
+  },
+  {
+   "id": "rednerpult",
+   "name": "Lesepult für die Festrede",
+   "typ": "desk",
+   "x": 17,
+   "y": 15,
+   "blockiert": true
+  },
+  {
+   "id": "becken_bahn_27_11",
+   "name": "Wasser",
+   "typ": "puddle",
+   "x": 27,
+   "y": 11,
+   "blockiert": false
+  },
+  {
+   "id": "becken_bahn_28_11",
+   "name": "Wasser",
+   "typ": "puddle",
+   "x": 28,
+   "y": 11,
+   "blockiert": false
+  },
+  {
+   "id": "becken_bahn_29_11",
+   "name": "Wasser",
+   "typ": "puddle",
+   "x": 29,
+   "y": 11,
+   "blockiert": false
+  },
+  {
+   "id": "becken_bahn_30_11",
+   "name": "Wasser",
+   "typ": "puddle",
+   "x": 30,
+   "y": 11,
+   "blockiert": false
+  },
+  {
+   "id": "becken_bahn_31_11",
+   "name": "Wasser",
+   "typ": "puddle",
+   "x": 31,
+   "y": 11,
+   "blockiert": false
+  },
+  {
+   "id": "becken_bahn_32_11",
+   "name": "Wasser",
+   "typ": "puddle",
+   "x": 32,
+   "y": 11,
+   "blockiert": false
+  },
+  {
+   "id": "becken_bahn_33_11",
+   "name": "Wasser",
+   "typ": "puddle",
+   "x": 33,
+   "y": 11,
+   "blockiert": false
+  },
+  {
+   "id": "becken_bahn_34_11",
+   "name": "Wasser",
+   "typ": "puddle",
+   "x": 34,
+   "y": 11,
+   "blockiert": false
+  },
+  {
+   "id": "becken_bahn_35_11",
+   "name": "Wasser",
+   "typ": "puddle",
+   "x": 35,
+   "y": 11,
+   "blockiert": false
+  },
+  {
+   "id": "becken_bahn_36_11",
+   "name": "Wasser",
+   "typ": "puddle",
+   "x": 36,
+   "y": 11,
+   "blockiert": false
+  },
+  {
+   "id": "becken_bahn_37_11",
+   "name": "Wasser",
+   "typ": "puddle",
+   "x": 37,
+   "y": 11,
+   "blockiert": false
+  },
+  {
+   "id": "becken_bahn_38_11",
+   "name": "Wasser",
+   "typ": "puddle",
+   "x": 38,
+   "y": 11,
+   "blockiert": false
+  },
+  {
+   "id": "becken_bahn_39_11",
+   "name": "Wasser",
+   "typ": "puddle",
+   "x": 39,
+   "y": 11,
+   "blockiert": false
+  },
+  {
+   "id": "becken_bahn_40_11",
+   "name": "Wasser",
+   "typ": "puddle",
+   "x": 40,
+   "y": 11,
+   "blockiert": false
+  },
+  {
+   "id": "becken_bahn_27_12",
+   "name": "Wasser",
+   "typ": "puddle",
+   "x": 27,
+   "y": 12,
+   "blockiert": false
+  },
+  {
+   "id": "becken_bahn_28_12",
+   "name": "Wasser",
+   "typ": "puddle",
+   "x": 28,
+   "y": 12,
+   "blockiert": false
+  },
+  {
+   "id": "becken_bahn_29_12",
+   "name": "Wasser",
+   "typ": "puddle",
+   "x": 29,
+   "y": 12,
+   "blockiert": false
+  },
+  {
+   "id": "becken_bahn_30_12",
+   "name": "Wasser",
+   "typ": "puddle",
+   "x": 30,
+   "y": 12,
+   "blockiert": false
+  },
+  {
+   "id": "becken_bahn_31_12",
+   "name": "Wasser",
+   "typ": "puddle",
+   "x": 31,
+   "y": 12,
+   "blockiert": false
+  },
+  {
+   "id": "becken_bahn_32_12",
+   "name": "Wasser",
+   "typ": "puddle",
+   "x": 32,
+   "y": 12,
+   "blockiert": false
+  },
+  {
+   "id": "becken_bahn_33_12",
+   "name": "Wasser",
+   "typ": "puddle",
+   "x": 33,
+   "y": 12,
+   "blockiert": false
+  },
+  {
+   "id": "becken_bahn_34_12",
+   "name": "Wasser",
+   "typ": "puddle",
+   "x": 34,
+   "y": 12,
+   "blockiert": false
+  },
+  {
+   "id": "becken_bahn_35_12",
+   "name": "Wasser",
+   "typ": "puddle",
+   "x": 35,
+   "y": 12,
+   "blockiert": false
+  },
+  {
+   "id": "becken_bahn_36_12",
+   "name": "Wasser",
+   "typ": "puddle",
+   "x": 36,
+   "y": 12,
+   "blockiert": false
+  },
+  {
+   "id": "becken_bahn_37_12",
+   "name": "Wasser",
+   "typ": "puddle",
+   "x": 37,
+   "y": 12,
+   "blockiert": false
+  },
+  {
+   "id": "becken_bahn_38_12",
+   "name": "Wasser",
+   "typ": "puddle",
+   "x": 38,
+   "y": 12,
+   "blockiert": false
+  },
+  {
+   "id": "becken_bahn_39_12",
+   "name": "Wasser",
+   "typ": "puddle",
+   "x": 39,
+   "y": 12,
+   "blockiert": false
+  },
+  {
+   "id": "becken_bahn_40_12",
+   "name": "Wasser",
+   "typ": "puddle",
+   "x": 40,
+   "y": 12,
+   "blockiert": false
+  },
+  {
+   "id": "becken_bahn_27_13",
+   "name": "Wasser",
+   "typ": "puddle",
+   "x": 27,
+   "y": 13,
+   "blockiert": false
+  },
+  {
+   "id": "becken_bahn_28_13",
+   "name": "Wasser",
+   "typ": "puddle",
+   "x": 28,
+   "y": 13,
+   "blockiert": false
+  },
+  {
+   "id": "becken_bahn_29_13",
+   "name": "Wasser",
+   "typ": "puddle",
+   "x": 29,
+   "y": 13,
+   "blockiert": false
+  },
+  {
+   "id": "becken_bahn_30_13",
+   "name": "Wasser",
+   "typ": "puddle",
+   "x": 30,
+   "y": 13,
+   "blockiert": false
+  },
+  {
+   "id": "becken_bahn_31_13",
+   "name": "Wasser",
+   "typ": "puddle",
+   "x": 31,
+   "y": 13,
+   "blockiert": false
+  },
+  {
+   "id": "becken_bahn_32_13",
+   "name": "Wasser",
+   "typ": "puddle",
+   "x": 32,
+   "y": 13,
+   "blockiert": false
+  },
+  {
+   "id": "becken_bahn_33_13",
+   "name": "Wasser",
+   "typ": "puddle",
+   "x": 33,
+   "y": 13,
+   "blockiert": false
+  },
+  {
+   "id": "becken_bahn_34_13",
+   "name": "Wasser",
+   "typ": "puddle",
+   "x": 34,
+   "y": 13,
+   "blockiert": false
+  },
+  {
+   "id": "becken_bahn_35_13",
+   "name": "Wasser",
+   "typ": "puddle",
+   "x": 35,
+   "y": 13,
+   "blockiert": false
+  },
+  {
+   "id": "becken_bahn_36_13",
+   "name": "Wasser",
+   "typ": "puddle",
+   "x": 36,
+   "y": 13,
+   "blockiert": false
+  },
+  {
+   "id": "becken_bahn_37_13",
+   "name": "Wasser",
+   "typ": "puddle",
+   "x": 37,
+   "y": 13,
+   "blockiert": false
+  },
+  {
+   "id": "becken_bahn_38_13",
+   "name": "Wasser",
+   "typ": "puddle",
+   "x": 38,
+   "y": 13,
+   "blockiert": false
+  },
+  {
+   "id": "becken_bahn_39_13",
+   "name": "Wasser",
+   "typ": "puddle",
+   "x": 39,
+   "y": 13,
+   "blockiert": false
+  },
+  {
+   "id": "becken_bahn_40_13",
+   "name": "Wasser",
+   "typ": "puddle",
+   "x": 40,
+   "y": 13,
+   "blockiert": false
+  },
+  {
+   "id": "becken_bahn_27_14",
+   "name": "Wasser",
+   "typ": "puddle",
+   "x": 27,
+   "y": 14,
+   "blockiert": false
+  },
+  {
+   "id": "becken_bahn_28_14",
+   "name": "Wasser",
+   "typ": "puddle",
+   "x": 28,
+   "y": 14,
+   "blockiert": false
+  },
+  {
+   "id": "becken_bahn_29_14",
+   "name": "Wasser",
+   "typ": "puddle",
+   "x": 29,
+   "y": 14,
+   "blockiert": false
+  },
+  {
+   "id": "becken_bahn_30_14",
+   "name": "Wasser",
+   "typ": "puddle",
+   "x": 30,
+   "y": 14,
+   "blockiert": false
+  },
+  {
+   "id": "becken_bahn_31_14",
+   "name": "Wasser",
+   "typ": "puddle",
+   "x": 31,
+   "y": 14,
+   "blockiert": false
+  },
+  {
+   "id": "becken_bahn_32_14",
+   "name": "Wasser",
+   "typ": "puddle",
+   "x": 32,
+   "y": 14,
+   "blockiert": false
+  },
+  {
+   "id": "becken_bahn_33_14",
+   "name": "Wasser",
+   "typ": "puddle",
+   "x": 33,
+   "y": 14,
+   "blockiert": false
+  },
+  {
+   "id": "becken_bahn_34_14",
+   "name": "Wasser",
+   "typ": "puddle",
+   "x": 34,
+   "y": 14,
+   "blockiert": false
+  },
+  {
+   "id": "becken_bahn_35_14",
+   "name": "Wasser",
+   "typ": "puddle",
+   "x": 35,
+   "y": 14,
+   "blockiert": false
+  },
+  {
+   "id": "becken_bahn_36_14",
+   "name": "Wasser",
+   "typ": "puddle",
+   "x": 36,
+   "y": 14,
+   "blockiert": false
+  },
+  {
+   "id": "becken_bahn_37_14",
+   "name": "Wasser",
+   "typ": "puddle",
+   "x": 37,
+   "y": 14,
+   "blockiert": false
+  },
+  {
+   "id": "becken_bahn_38_14",
+   "name": "Wasser",
+   "typ": "puddle",
+   "x": 38,
+   "y": 14,
+   "blockiert": false
+  },
+  {
+   "id": "becken_bahn_39_14",
+   "name": "Wasser",
+   "typ": "puddle",
+   "x": 39,
+   "y": 14,
+   "blockiert": false
+  },
+  {
+   "id": "becken_bahn_40_14",
+   "name": "Wasser",
+   "typ": "puddle",
+   "x": 40,
+   "y": 14,
+   "blockiert": false
+  },
+  {
+   "id": "startblock_1",
+   "name": "Startblock eins",
+   "typ": "crate",
+   "x": 26,
+   "y": 11,
+   "blockiert": true
+  },
+  {
+   "id": "startblock_2",
+   "name": "Startblock zwei",
+   "typ": "crate",
+   "x": 26,
+   "y": 12,
+   "blockiert": true
+  },
+  {
+   "id": "startblock_3",
+   "name": "Startblock drei",
+   "typ": "crate",
+   "x": 26,
+   "y": 13,
+   "blockiert": true
+  },
+  {
+   "id": "startblock_4",
+   "name": "Startblock vier",
+   "typ": "crate",
+   "x": 26,
+   "y": 14,
+   "blockiert": true
+  },
+  {
+   "id": "hochstuhl",
+   "name": "Hochstuhl der Aufsicht",
+   "typ": "armchair",
+   "x": 33,
+   "y": 9,
+   "blockiert": true
+  },
+  {
+   "id": "leiter_becken",
+   "name": "Beckenleiter",
+   "typ": "crate",
+   "x": 42,
+   "y": 13,
+   "blockiert": true
+  },
+  {
+   "id": "stoppuhr_bad",
+   "name": "Große Stoppuhr",
+   "typ": "clock",
+   "x": 24,
+   "y": 8,
+   "blockiert": true
+  },
+  {
+   "id": "dusche_bad",
+   "name": "Dusche, eiskalt",
+   "typ": "bathtub",
+   "x": 30,
+   "y": 8,
+   "blockiert": true
+  },
+  {
+   "id": "liege_5",
+   "name": "Liegestuhl am Becken",
+   "typ": "sofa",
+   "x": 36,
+   "y": 17,
+   "blockiert": true
+  },
+  {
+   "id": "liege_6",
+   "name": "Liegestuhl am Becken",
+   "typ": "sofa",
+   "x": 38,
+   "y": 17,
+   "blockiert": true
+  },
+  {
+   "id": "ring_schwimmer",
+   "name": "Rettungsring mit langer Leine",
+   "typ": "cabinet",
+   "x": 24,
+   "y": 17,
+   "blockiert": true
+  },
+  {
+   "id": "laterne_schwimmer",
+   "name": "Laterne am Becken",
+   "typ": "party_laterne",
+   "x": 42,
+   "y": 8,
+   "blockiert": true
+  },
+  {
+   "id": "altkassentheke",
+   "name": "Alte Kasse mit blinder Scheibe",
+   "typ": "counter",
+   "x": 3,
+   "y": 22,
+   "blockiert": true
+  },
+  {
+   "id": "altkassentheke_2",
+   "name": "Alte Kasse mit Schublade",
+   "typ": "counter",
+   "x": 4,
+   "y": 22,
+   "blockiert": true
+  },
+  {
+   "id": "preistafel_alt",
+   "name": "Alte Preistafel",
+   "typ": "cabinet",
+   "x": 2,
+   "y": 19,
+   "blockiert": true
+  },
+  {
+   "id": "fernrohr_bad",
+   "name": "Fernrohr auf drei Beinen",
+   "typ": "statue",
+   "x": 6,
+   "y": 20,
+   "blockiert": true
+  },
+  {
+   "id": "altschemel",
+   "name": "Hocker",
+   "typ": "seat",
+   "x": 5,
+   "y": 20,
+   "blockiert": true
+  },
+  {
+   "id": "altkisten",
+   "name": "Kiste mit Eintrittskarten",
+   "typ": "crate",
+   "x": 1,
+   "y": 19,
+   "blockiert": true
+  },
+  {
+   "id": "altdrehkreuz",
+   "name": "Rostiges Drehkreuz",
+   "typ": "crate",
+   "x": 5,
+   "y": 25,
+   "blockiert": true
+  },
+  {
+   "id": "altkanne",
+   "name": "Klapptisch mit Thermoskanne",
+   "typ": "table",
+   "x": 7,
+   "y": 19,
+   "blockiert": true
+  },
+  {
+   "id": "altlampe",
+   "name": "Lampe mit Spinnweben",
+   "typ": "lamp",
+   "x": 1,
+   "y": 25,
+   "blockiert": true
+  },
+  {
+   "id": "altranke",
+   "name": "Flieder, der hereinwächst",
+   "typ": "bush",
+   "x": 8,
+   "y": 21,
+   "blockiert": true
+  },
+  {
+   "id": "becken_plansch_13_21",
+   "name": "Wasser",
+   "typ": "puddle",
+   "x": 13,
+   "y": 21,
+   "blockiert": false
+  },
+  {
+   "id": "becken_plansch_14_21",
+   "name": "Wasser",
+   "typ": "puddle",
+   "x": 14,
+   "y": 21,
+   "blockiert": false
+  },
+  {
+   "id": "becken_plansch_15_21",
+   "name": "Wasser",
+   "typ": "puddle",
+   "x": 15,
+   "y": 21,
+   "blockiert": false
+  },
+  {
+   "id": "becken_plansch_16_21",
+   "name": "Wasser",
+   "typ": "puddle",
+   "x": 16,
+   "y": 21,
+   "blockiert": false
+  },
+  {
+   "id": "becken_plansch_17_21",
+   "name": "Wasser",
+   "typ": "puddle",
+   "x": 17,
+   "y": 21,
+   "blockiert": false
+  },
+  {
+   "id": "becken_plansch_13_22",
+   "name": "Wasser",
+   "typ": "puddle",
+   "x": 13,
+   "y": 22,
+   "blockiert": false
+  },
+  {
+   "id": "becken_plansch_14_22",
+   "name": "Wasser",
+   "typ": "puddle",
+   "x": 14,
+   "y": 22,
+   "blockiert": false
+  },
+  {
+   "id": "becken_plansch_15_22",
+   "name": "Wasser",
+   "typ": "puddle",
+   "x": 15,
+   "y": 22,
+   "blockiert": false
+  },
+  {
+   "id": "becken_plansch_16_22",
+   "name": "Wasser",
+   "typ": "puddle",
+   "x": 16,
+   "y": 22,
+   "blockiert": false
+  },
+  {
+   "id": "becken_plansch_17_22",
+   "name": "Wasser",
+   "typ": "puddle",
+   "x": 17,
+   "y": 22,
+   "blockiert": false
+  },
+  {
+   "id": "becken_plansch_13_23",
+   "name": "Wasser",
+   "typ": "puddle",
+   "x": 13,
+   "y": 23,
+   "blockiert": false
+  },
+  {
+   "id": "becken_plansch_14_23",
+   "name": "Wasser",
+   "typ": "puddle",
+   "x": 14,
+   "y": 23,
+   "blockiert": false
+  },
+  {
+   "id": "becken_plansch_15_23",
+   "name": "Wasser",
+   "typ": "puddle",
+   "x": 15,
+   "y": 23,
+   "blockiert": false
+  },
+  {
+   "id": "becken_plansch_16_23",
+   "name": "Wasser",
+   "typ": "puddle",
+   "x": 16,
+   "y": 23,
+   "blockiert": false
+  },
+  {
+   "id": "becken_plansch_17_23",
+   "name": "Wasser",
+   "typ": "puddle",
+   "x": 17,
+   "y": 23,
+   "blockiert": false
+  },
+  {
+   "id": "wasserpilz",
+   "name": "Wasserpilz aus Beton",
+   "typ": "party_brunnen",
+   "x": 15,
+   "y": 20,
+   "blockiert": true
+  },
+  {
+   "id": "kinderrutsche",
+   "name": "Kleine Wasserrutsche",
+   "typ": "crate",
+   "x": 18,
+   "y": 20,
+   "blockiert": true
+  },
+  {
+   "id": "planschhecke_1",
+   "name": "Hecke",
+   "typ": "bush",
+   "x": 10,
+   "y": 20,
+   "blockiert": true
+  },
+  {
+   "id": "planschhecke_2",
+   "name": "Hecke",
+   "typ": "bush",
+   "x": 10,
+   "y": 21,
+   "blockiert": true
+  },
+  {
+   "id": "planschhecke_3",
+   "name": "Hecke",
+   "typ": "bush",
+   "x": 10,
+   "y": 22,
+   "blockiert": true
+  },
+  {
+   "id": "planschhecke_4",
+   "name": "Hecke",
+   "typ": "bush",
+   "x": 10,
+   "y": 26,
+   "blockiert": true
+  },
+  {
+   "id": "planschbank",
+   "name": "Bank für Großeltern",
+   "typ": "party_bank",
+   "x": 14,
+   "y": 26,
+   "blockiert": true
+  },
+  {
+   "id": "planscheimer",
+   "name": "Eimer und Schaufel",
+   "typ": "crate",
+   "x": 19,
+   "y": 23,
+   "blockiert": true
+  },
+  {
+   "id": "planschschirm",
+   "name": "Sonnenschirm mit Elefanten",
+   "typ": "party_laterne",
+   "x": 20,
+   "y": 20,
+   "blockiert": true
+  },
+  {
+   "id": "becken_sprung_25_21",
+   "name": "Wasser",
+   "typ": "puddle",
+   "x": 25,
+   "y": 21,
+   "blockiert": false
+  },
+  {
+   "id": "becken_sprung_26_21",
+   "name": "Wasser",
+   "typ": "puddle",
+   "x": 26,
+   "y": 21,
+   "blockiert": false
+  },
+  {
+   "id": "becken_sprung_27_21",
+   "name": "Wasser",
+   "typ": "puddle",
+   "x": 27,
+   "y": 21,
+   "blockiert": false
+  },
+  {
+   "id": "becken_sprung_28_21",
+   "name": "Wasser",
+   "typ": "puddle",
+   "x": 28,
+   "y": 21,
+   "blockiert": false
+  },
+  {
+   "id": "becken_sprung_29_21",
+   "name": "Wasser",
+   "typ": "puddle",
+   "x": 29,
+   "y": 21,
+   "blockiert": false
+  },
+  {
+   "id": "becken_sprung_30_21",
+   "name": "Wasser",
+   "typ": "puddle",
+   "x": 30,
+   "y": 21,
+   "blockiert": false
+  },
+  {
+   "id": "becken_sprung_31_21",
+   "name": "Wasser",
+   "typ": "puddle",
+   "x": 31,
+   "y": 21,
+   "blockiert": false
+  },
+  {
+   "id": "becken_sprung_25_22",
+   "name": "Wasser",
+   "typ": "puddle",
+   "x": 25,
+   "y": 22,
+   "blockiert": false
+  },
+  {
+   "id": "becken_sprung_26_22",
+   "name": "Wasser",
+   "typ": "puddle",
+   "x": 26,
+   "y": 22,
+   "blockiert": false
+  },
+  {
+   "id": "becken_sprung_27_22",
+   "name": "Wasser",
+   "typ": "puddle",
+   "x": 27,
+   "y": 22,
+   "blockiert": false
+  },
+  {
+   "id": "becken_sprung_28_22",
+   "name": "Wasser",
+   "typ": "puddle",
+   "x": 28,
+   "y": 22,
+   "blockiert": false
+  },
+  {
+   "id": "becken_sprung_29_22",
+   "name": "Wasser",
+   "typ": "puddle",
+   "x": 29,
+   "y": 22,
+   "blockiert": false
+  },
+  {
+   "id": "becken_sprung_30_22",
+   "name": "Wasser",
+   "typ": "puddle",
+   "x": 30,
+   "y": 22,
+   "blockiert": false
+  },
+  {
+   "id": "becken_sprung_31_22",
+   "name": "Wasser",
+   "typ": "puddle",
+   "x": 31,
+   "y": 22,
+   "blockiert": false
+  },
+  {
+   "id": "becken_sprung_25_23",
+   "name": "Wasser",
+   "typ": "puddle",
+   "x": 25,
+   "y": 23,
+   "blockiert": false
+  },
+  {
+   "id": "becken_sprung_26_23",
+   "name": "Wasser",
+   "typ": "puddle",
+   "x": 26,
+   "y": 23,
+   "blockiert": false
+  },
+  {
+   "id": "becken_sprung_27_23",
+   "name": "Wasser",
+   "typ": "puddle",
+   "x": 27,
+   "y": 23,
+   "blockiert": false
+  },
+  {
+   "id": "becken_sprung_28_23",
+   "name": "Wasser",
+   "typ": "puddle",
+   "x": 28,
+   "y": 23,
+   "blockiert": false
+  },
+  {
+   "id": "becken_sprung_29_23",
+   "name": "Wasser",
+   "typ": "puddle",
+   "x": 29,
+   "y": 23,
+   "blockiert": false
+  },
+  {
+   "id": "becken_sprung_30_23",
+   "name": "Wasser",
+   "typ": "puddle",
+   "x": 30,
+   "y": 23,
+   "blockiert": false
+  },
+  {
+   "id": "becken_sprung_31_23",
+   "name": "Wasser",
+   "typ": "puddle",
+   "x": 31,
+   "y": 23,
+   "blockiert": false
+  },
+  {
+   "id": "becken_sprung_25_24",
+   "name": "Wasser",
+   "typ": "puddle",
+   "x": 25,
+   "y": 24,
+   "blockiert": false
+  },
+  {
+   "id": "becken_sprung_26_24",
+   "name": "Wasser",
+   "typ": "puddle",
+   "x": 26,
+   "y": 24,
+   "blockiert": false
+  },
+  {
+   "id": "becken_sprung_27_24",
+   "name": "Wasser",
+   "typ": "puddle",
+   "x": 27,
+   "y": 24,
+   "blockiert": false
+  },
+  {
+   "id": "becken_sprung_28_24",
+   "name": "Wasser",
+   "typ": "puddle",
+   "x": 28,
+   "y": 24,
+   "blockiert": false
+  },
+  {
+   "id": "becken_sprung_29_24",
+   "name": "Wasser",
+   "typ": "puddle",
+   "x": 29,
+   "y": 24,
+   "blockiert": false
+  },
+  {
+   "id": "becken_sprung_30_24",
+   "name": "Wasser",
+   "typ": "puddle",
+   "x": 30,
+   "y": 24,
+   "blockiert": false
+  },
+  {
+   "id": "becken_sprung_31_24",
+   "name": "Wasser",
+   "typ": "puddle",
+   "x": 31,
+   "y": 24,
+   "blockiert": false
+  },
+  {
+   "id": "sprungturm",
+   "name": "Sprungturm mit dem Zehner",
+   "typ": "cabinet",
+   "x": 34,
+   "y": 22,
+   "blockiert": true
+  },
+  {
+   "id": "turmfuss",
+   "name": "Leiter zum Sprungturm",
+   "typ": "cabinet",
+   "x": 34,
+   "y": 23,
+   "blockiert": true
+  },
+  {
+   "id": "dreimeter",
+   "name": "Sprungbrett, drei Meter",
+   "typ": "cabinet",
+   "x": 28,
+   "y": 20,
+   "blockiert": true
+  },
+  {
+   "id": "einmeter",
+   "name": "Sprungbrett, ein Meter",
+   "typ": "cabinet",
+   "x": 26,
+   "y": 20,
+   "blockiert": true
+  },
+  {
+   "id": "turmkette",
+   "name": "Schild am Turm",
+   "typ": "crate",
+   "x": 33,
+   "y": 24,
+   "blockiert": true
+  },
+  {
+   "id": "turmbank",
+   "name": "Bank mit Blick nach oben",
+   "typ": "party_bank",
+   "x": 30,
+   "y": 26,
+   "blockiert": true
+  },
+  {
+   "id": "turmlaterne",
+   "name": "Laterne am Turm",
+   "typ": "party_laterne",
+   "x": 36,
+   "y": 19,
+   "blockiert": true
+  },
+  {
+   "id": "turmring",
+   "name": "Rettungsring",
+   "typ": "cabinet",
+   "x": 23,
+   "y": 19,
+   "blockiert": true
+  },
+  {
+   "id": "pumpe_1",
+   "name": "Pumpe eins",
+   "typ": "barrel",
+   "x": 39,
+   "y": 21,
+   "blockiert": true
+  },
+  {
+   "id": "pumpe_2",
+   "name": "Pumpe zwei",
+   "typ": "barrel",
+   "x": 39,
+   "y": 22,
+   "blockiert": true
+  },
+  {
+   "id": "pumpe_3",
+   "name": "Pumpe drei",
+   "typ": "barrel",
+   "x": 39,
+   "y": 23,
+   "blockiert": true
+  },
+  {
+   "id": "ventile",
+   "name": "Schrank mit Ventilen",
+   "typ": "cabinet",
+   "x": 42,
+   "y": 19,
+   "blockiert": true
+  },
+  {
+   "id": "dosenregal",
+   "name": "Regal mit einunddreißig Dosen",
+   "typ": "bookshelf",
+   "x": 42,
+   "y": 21,
+   "blockiert": true
+  },
+  {
+   "id": "chlorfass",
+   "name": "Fass mit einem Totenkopf und einer Schleife",
+   "typ": "barrel",
+   "x": 42,
+   "y": 24,
+   "blockiert": true
+  },
+  {
+   "id": "pumpenlampe",
+   "name": "Kellerlampe",
+   "typ": "lamp",
+   "x": 38,
+   "y": 26,
+   "blockiert": true
+  },
+  {
+   "id": "pumpentisch",
+   "name": "Werkbank mit Zangen",
+   "typ": "table",
+   "x": 41,
+   "y": 26,
+   "blockiert": true
+  }
+ ],
+ "orte": [
+  {
+   "id": "am_zaun",
+   "raum": "vorplatz",
+   "x": 4.5,
+   "y": 5.5,
+   "name": "am Zaun"
+  },
+  {
+   "id": "unter_der_kastanie",
+   "raum": "vorplatz",
+   "x": 7.5,
+   "y": 4.5,
+   "name": "unter der Kastanie"
+  },
+  {
+   "id": "am_schaukasten_bad",
+   "raum": "vorplatz",
+   "x": 11.5,
+   "y": 2.5,
+   "name": "am Schaukasten"
+  },
+  {
+   "id": "an_den_fahrraedern",
+   "raum": "vorplatz",
+   "x": 3.5,
+   "y": 2.5,
+   "name": "bei den Fahrrädern"
+  },
+  {
+   "id": "vor_dem_eingang_bad",
+   "raum": "vorplatz",
+   "x": 11.5,
+   "y": 4.5,
+   "name": "vor dem Eingang"
+  },
+  {
+   "id": "an_der_kasse_bad",
+   "raum": "kassenhalle",
+   "x": 16.5,
+   "y": 4.5,
+   "name": "an der Kasse"
+  },
+  {
+   "id": "hinter_der_kasse",
+   "raum": "kassenhalle",
+   "x": 15.5,
+   "y": 2.5,
+   "name": "hinter der Glasscheibe"
+  },
+  {
+   "id": "an_den_kassenbuechern",
+   "raum": "kassenhalle",
+   "x": 18.5,
+   "y": 2.5,
+   "name": "am Regal mit den Kassenbüchern"
+  },
+  {
+   "id": "an_der_preistafel",
+   "raum": "kassenhalle",
+   "x": 19.5,
+   "y": 3.5,
+   "name": "an der Preistafel"
+  },
+  {
+   "id": "am_drehkreuz",
+   "raum": "kassenhalle",
+   "x": 17.5,
+   "y": 6.5,
+   "name": "am Drehkreuz"
+  },
+  {
+   "id": "kassenmitte",
+   "raum": "kassenhalle",
+   "x": 15.5,
+   "y": 5.5,
+   "name": "mitten in der Kassenhalle"
+  },
+  {
+   "id": "an_den_kabinen",
+   "raum": "umkleiden",
+   "x": 25.5,
+   "y": 2.5,
+   "name": "an den Kabinen"
+  },
+  {
+   "id": "an_den_faechern_bad",
+   "raum": "umkleiden",
+   "x": 30.5,
+   "y": 2.5,
+   "name": "an den Schließfächern"
+  },
+  {
+   "id": "am_haartrockner",
+   "raum": "umkleiden",
+   "x": 31.5,
+   "y": 5.5,
+   "name": "am Haartrockner"
+  },
+  {
+   "id": "am_spiegel_bad",
+   "raum": "umkleiden",
+   "x": 25.5,
+   "y": 5.5,
+   "name": "am Spiegel"
+  },
+  {
+   "id": "am_mikrofon_bad",
+   "raum": "meisterei",
+   "x": 38.5,
+   "y": 3.5,
+   "name": "am Mikrofon"
+  },
+  {
+   "id": "an_den_fundsachen",
+   "raum": "meisterei",
+   "x": 36.5,
+   "y": 4.5,
+   "name": "an der Truhe mit Fundsachen"
+  },
+  {
+   "id": "an_den_badeschuhen",
+   "raum": "meisterei",
+   "x": 34.5,
+   "y": 2.5,
+   "name": "am Regal mit den Badeschuhen"
+  },
+  {
+   "id": "an_der_pritsche",
+   "raum": "meisterei",
+   "x": 40.5,
+   "y": 4.5,
+   "name": "an der Pritsche"
+  },
+  {
+   "id": "an_der_glastuer",
+   "raum": "meisterei",
+   "x": 38.5,
+   "y": 5.5,
+   "name": "an der Glastür"
+  },
+  {
+   "id": "an_der_kiosktheke",
+   "raum": "kiosk",
+   "x": 4.5,
+   "y": 11.5,
+   "name": "an der Theke"
+  },
+  {
+   "id": "hinter_der_kiosktheke",
+   "raum": "kiosk",
+   "x": 4.5,
+   "y": 9.5,
+   "name": "hinter der Theke"
+  },
+  {
+   "id": "am_verstaerker",
+   "raum": "kiosk",
+   "x": 7.5,
+   "y": 9.5,
+   "name": "am Verstärker"
+  },
+  {
+   "id": "am_stehtisch_bad",
+   "raum": "kiosk",
+   "x": 3.5,
+   "y": 13.5,
+   "name": "am Stehtisch"
+  },
+  {
+   "id": "an_den_klappstuehlen",
+   "raum": "kiosk",
+   "x": 4.5,
+   "y": 15.5,
+   "name": "an den Klappstühlen"
+  },
+  {
+   "id": "unter_dem_sonnenschirm",
+   "raum": "liegewiese",
+   "x": 19.5,
+   "y": 13.5,
+   "name": "unter dem gelben Sonnenschirm"
+  },
+  {
+   "id": "auf_der_wiese",
+   "raum": "liegewiese",
+   "x": 15.5,
+   "y": 13.5,
+   "name": "mitten auf der Wiese"
+  },
+  {
+   "id": "am_picknickkorb",
+   "raum": "liegewiese",
+   "x": 12.5,
+   "y": 15.5,
+   "name": "am Korb mit den Broten"
+  },
+  {
+   "id": "am_rednerpult",
+   "raum": "liegewiese",
+   "x": 17.5,
+   "y": 16.5,
+   "name": "am Rednerpult"
+  },
+  {
+   "id": "unter_der_grossen_kastanie",
+   "raum": "liegewiese",
+   "x": 12.5,
+   "y": 10.5,
+   "name": "unter der großen Kastanie"
+  },
+  {
+   "id": "hinter_dem_drehkreuz",
+   "raum": "liegewiese",
+   "x": 16.5,
+   "y": 9.5,
+   "name": "hinter dem Drehkreuz"
+  },
+  {
+   "id": "an_den_startbloecken",
+   "raum": "becken",
+   "x": 25.5,
+   "y": 12.5,
+   "name": "an den Startblöcken"
+  },
+  {
+   "id": "am_hochstuhl",
+   "raum": "becken",
+   "x": 34.5,
+   "y": 9.5,
+   "name": "am Hochstuhl"
+  },
+  {
+   "id": "an_der_stoppuhr",
+   "raum": "becken",
+   "x": 24.5,
+   "y": 9.5,
+   "name": "an der großen Stoppuhr"
+  },
+  {
+   "id": "am_beckenrand",
+   "raum": "becken",
+   "x": 31.5,
+   "y": 15.5,
+   "name": "am Beckenrand"
+  },
+  {
+   "id": "im_flachen",
+   "raum": "becken",
+   "x": 28.5,
+   "y": 13.5,
+   "name": "im flachen Wasser"
+  },
+  {
+   "id": "an_der_dusche_bad",
+   "raum": "becken",
+   "x": 30.5,
+   "y": 9.5,
+   "name": "an der kalten Dusche"
+  },
+  {
+   "id": "an_den_beckenliegen",
+   "raum": "becken",
+   "x": 37.5,
+   "y": 16.5,
+   "name": "bei den Liegestühlen am Becken"
+  },
+  {
+   "id": "an_der_alten_kasse",
+   "raum": "altkasse",
+   "x": 3.5,
+   "y": 23.5,
+   "name": "an der alten Kasse"
+  },
+  {
+   "id": "hinter_der_alten_kasse",
+   "raum": "altkasse",
+   "x": 3.5,
+   "y": 21.5,
+   "name": "hinter der blinden Scheibe"
+  },
+  {
+   "id": "am_fernrohr_bad",
+   "raum": "altkasse",
+   "x": 6.5,
+   "y": 21.5,
+   "name": "am Fernrohr"
+  },
+  {
+   "id": "an_der_alten_preistafel",
+   "raum": "altkasse",
+   "x": 2.5,
+   "y": 20.5,
+   "name": "an der alten Preistafel"
+  },
+  {
+   "id": "am_heckenloch_innen",
+   "raum": "altkasse",
+   "x": 7.5,
+   "y": 24.5,
+   "name": "innen am Loch in der Hecke"
+  },
+  {
+   "id": "am_heckenloch",
+   "raum": "planschbecken",
+   "x": 11.5,
+   "y": 24.5,
+   "name": "an der Hecke"
+  },
+  {
+   "id": "am_wasserpilz",
+   "raum": "planschbecken",
+   "x": 15.5,
+   "y": 22.5,
+   "name": "unter dem Wasserpilz"
+  },
+  {
+   "id": "an_der_grosselternbank",
+   "raum": "planschbecken",
+   "x": 14.5,
+   "y": 25.5,
+   "name": "an der Bank für Großeltern"
+  },
+  {
+   "id": "an_der_rutsche",
+   "raum": "planschbecken",
+   "x": 19.5,
+   "y": 21.5,
+   "name": "an der Rutsche"
+  },
+  {
+   "id": "am_turmfuss",
+   "raum": "sprungbecken",
+   "x": 35.5,
+   "y": 24.5,
+   "name": "am Fuß des Turms"
+  },
+  {
+   "id": "am_turmschild",
+   "raum": "sprungbecken",
+   "x": 33.5,
+   "y": 25.5,
+   "name": "an der Kette mit dem Schild"
+  },
+  {
+   "id": "am_dreimeterbrett",
+   "raum": "sprungbecken",
+   "x": 27.5,
+   "y": 19.5,
+   "name": "am Dreimeterbrett"
+  },
+  {
+   "id": "an_der_turmbank",
+   "raum": "sprungbecken",
+   "x": 29.5,
+   "y": 25.5,
+   "name": "an der Bank mit Blick nach oben"
+  },
+  {
+   "id": "am_sprungbecken",
+   "raum": "sprungbecken",
+   "x": 24.5,
+   "y": 23.5,
+   "name": "am Rand des Sprungbeckens"
+  },
+  {
+   "id": "im_sprungbecken",
+   "raum": "sprungbecken",
+   "x": 28.5,
+   "y": 23.5,
+   "name": "im Sprungbecken"
+  },
+  {
+   "id": "hinter_dem_turm",
+   "raum": "sprungbecken",
+   "x": 35.5,
+   "y": 20.5,
+   "name": "hinter dem Turm"
+  },
+  {
+   "id": "an_den_pumpen",
+   "raum": "pumpenkeller",
+   "x": 40.5,
+   "y": 22.5,
+   "name": "an den Pumpen"
+  },
+  {
+   "id": "am_dosenregal",
+   "raum": "pumpenkeller",
+   "x": 41.5,
+   "y": 21.5,
+   "name": "am Regal mit den Dosen"
+  },
+  {
+   "id": "an_den_ventilen",
+   "raum": "pumpenkeller",
+   "x": 41.5,
+   "y": 19.5,
+   "name": "an den Ventilen"
+  }
+ ],
+ "lichtquellen": [
+  {
+   "id": "licht_freibad",
+   "art": "elektrisch",
+   "name": "Laternen im ganzen Bad",
+   "raeume": [
+    "vorplatz",
+    "kassenhalle",
+    "umkleiden",
+    "meisterei",
+    "kiosk",
+    "liegewiese",
+    "becken",
+    "altkasse",
+    "planschbecken",
+    "sprungbecken",
+    "pumpenkeller"
+   ],
+   "an": [
+    [
+     "00:00",
+     "23:59:59"
+    ]
+   ]
+  }
+ ],
+ "luftzug": [],
+ "geraeusch": {
+  "regel": "Durch offene Türen hört man sich.",
+  "nachbarn": [
+   [
+    "vorplatz",
+    "kassenhalle"
+   ],
+   [
+    "kassenhalle",
+    "liegewiese"
+   ],
+   [
+    "kassenhalle",
+    "umkleiden"
+   ],
+   [
+    "umkleiden",
+    "becken"
+   ],
+   [
+    "umkleiden",
+    "meisterei"
+   ],
+   [
+    "meisterei",
+    "becken"
+   ],
+   [
+    "kiosk",
+    "liegewiese"
+   ],
+   [
+    "liegewiese",
+    "becken"
+   ],
+   [
+    "liegewiese",
+    "planschbecken"
+   ],
+   [
+    "becken",
+    "sprungbecken"
+   ],
+   [
+    "planschbecken",
+    "sprungbecken"
+   ],
+   [
+    "sprungbecken",
+    "pumpenkeller"
+   ],
+   [
+    "becken",
+    "pumpenkeller"
+   ],
+   [
+    "planschbecken",
+    "altkasse"
+   ]
+  ],
+  "geschlossen": []
+ }
+}
