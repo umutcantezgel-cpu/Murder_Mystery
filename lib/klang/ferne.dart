@@ -77,6 +77,10 @@ class FerneLaute {
     'atmo_leerbuehne': ['knarz', 'heizung', 'turm'],
     // Die Tannenhöhe: ein sehr altes Haus auf einem sehr windigen Berg.
     'atmo_tannenhoehe': ['seil', 'heizung', 'schritte', 'tuer', 'eis'],
+    'atmo_brueckenstrasse': ['hund', 'bahn', 'auto'],
+    'atmo_taustube': ['heizung', 'knarz', 'schritte'],
+    'atmo_hafen': ['gueterzug', 'seil'],
+    'atmo_unterdeck': ['kette', 'seil'],
     'atmo_hundert': ['tuer', 'seil'],
     'atmo_rotlicht': ['heizung'],
     'atmo_mast': ['seil', 'eis', 'turm'],

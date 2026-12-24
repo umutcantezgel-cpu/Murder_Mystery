@@ -1,8 +1,7 @@
 """Hundert Leute auf einem Berg: Sie singen beim Ziehen, rufen einen Namen und zählen das Jahr herunter.
 
-    python chor.py vorsprechen <arbeit> <de|en> [anzahl]          (Umgebung mit pocket_tts)
-    python chor.py schneiden <arbeit> <de|en>                      (Umgebung mit pyworld, faster_whisper)
-    python chor.py ziehen <arbeit> <de|en> <liedordner> <kapitelordner>
+    python chor.py vorsprechen <arbeit> <de|en> [anzahl] [teil/teile]   (Umgebung mit pocket_tts)
+    python chor.py ziehen <arbeit> <de|en> <liedordner> <kapitelordner>   (Umgebung mit pyworld)
     python chor.py rufe <arbeit> <de|en> <kapitelordner>…
 
 Zwölf Stimmen sprechen vor. Aus jedem Vorsprechen macht der Vocoder WORLD viele
@@ -28,11 +27,13 @@ from lied import BUEHNE, RATE, SAENGER, STUDIO, Studio, _ff, _gesungen
 STIMMEN = {'anna': 'w', 'azelma': 'w', 'eponine': 'w', 'eve': 'w', 'fantine': 'w', 'jane': 'w', 'mary': 'w', 'vera': 'w', 'charles': 'm', 'george': 'm', 'michael': 'm', 'paul': 'm'}
 ZAHLEN = {'de': ('Zehn', 'Neun', 'Acht', 'Sieben', 'Sechs', 'Fünf', 'Vier', 'Drei', 'Zwei', 'Eins'),
           'en': ('Ten', 'Nine', 'Eight', 'Seven', 'Six', 'Five', 'Four', 'Three', 'Two', 'One')}
-VORSPRECHEN = {k: {'zahlen': [f'{w}!' for w in z], 'marcy': ['Marcy!'] * 4} for k, z in ZAHLEN.items()}
+# Auf Deutsch lassen die Stimmen beim Herunterzählen gern eine Zahl aus. Dort sagt jede ihre Zahl dreimal.
+VORSPRECHEN = {'de': {**{f'zahl{10 - i}': [f'{w}!'] * 3 for i, w in enumerate(ZAHLEN['de'])}, 'marcy': ['Marcy!'] * 4},
+               'en': {'zahlen': [f'{w}!' for w in ZAHLEN['en']], 'marcy': ['Marcy!'] * 4}}
 ZUGTEMPO = 76
 
 
-def vorsprechen(arbeit, k, anzahl=3):
+def vorsprechen(arbeit, k, anzahl=3, teil='0/1'):
     import soundfile as sf
     import torch
     import stimme
@@ -40,7 +41,8 @@ def vorsprechen(arbeit, k, anzahl=3):
     torch.set_num_threads(1)
     modell = TTSModel.load_model(language=stimme.SPRACHEN[k][1], quantize=True)
     (arbeit / 'ruf').mkdir(parents=True, exist_ok=True)
-    for st in STIMMEN:
+    i, n = map(int, teil.split('/'))
+    for st in list(STIMMEN)[i::n]:
         probe = modell.get_state_for_audio_prompt(st)
         for was, worte in VORSPRECHEN[k].items():
             for i in range(int(anzahl)):
@@ -50,37 +52,30 @@ def vorsprechen(arbeit, k, anzahl=3):
                     sf.write(ziel, modell.generate_audio(probe, ' '.join(worte)).numpy(), RATE)
 
 
-def schneiden(arbeit, k):
-    """Sucht in jedem Vorsprechen die einzelnen Wörter. Das Ohr sagt ungefähr wo, die leiseste Stelle dazwischen genau."""
-    import librosa
-    import soundfile as sf
-    import singen
-    ziffern = {str(10 - i): w.lower() for i, w in enumerate(ZAHLEN[k])}
-    offen = [(d, sf.read(d)[0]) for d in sorted((arbeit / 'ruf').glob(f'{k}_*.wav')) if not d.with_suffix('.json').exists()]
-    while offen:
-        # Das Ohr hört immer eine halbe Minute am Stück. Also bekommt es so viele auf einmal, wie hineinpassen.
-        gruppe, band, laenge = [], [], 0
-        while offen and laenge + len(offen[0][1]) < 28 * RATE:
-            datei, x = offen.pop(0)
-            gruppe.append((datei, x, laenge / RATE))
-            band += [x, np.zeros(RATE // 2)]
-            laenge += len(x) + RATE // 2
-        ton = librosa.resample(np.concatenate(band).astype('f4'), orig_sr=RATE, target_sr=16000)
-        seg, _ = singen._ohr().transcribe(ton, language=k, word_timestamps=True, beam_size=1)
-        gehoert = [(re.sub(r'\W', '', w.word.lower()), w.start, w.end) for s in seg for w in s.words]
-        for datei, x, ab in gruppe:
-            worte = [(ziffern.get(w, w), a - ab, b - ab) for w, a, b in gehoert if ab - 0.2 < (a + b) / 2 < ab + len(x) / RATE + 0.2]
-            if '_zahlen_' in datei.name and [w for w, _, _ in worte] != list(ziffern.values()) or len(worte) < 2:
-                datei.with_suffix('.json').write_text('[]')
-                continue
-            rahmen = int(0.01 * RATE)
-            e = np.convolve([np.mean(x[j:j + rahmen] ** 2) for j in range(0, len(x) - rahmen, rahmen)], np.ones(3) / 3, 'same')
-            grenzen = [0.0]
-            for (_, _, b), (_, c, _) in zip(worte, worte[1:]):
-                von, bis = max(0, int((min(b, c) - 0.09) * 100)), int((max(b, c) + 0.07) * 100)
-                grenzen.append((von + int(e[von:bis].argmin())) / 100)
-            grenzen.append(len(x) / RATE)
-            datei.with_suffix('.json').write_text(json.dumps([[round(a, 2), round(b, 2)] for a, b in zip(grenzen, grenzen[1:])]))
+def _schnitte(x, anzahl):
+    """Teilt ein Vorsprechen in [anzahl] Wörter: Geschnitten wird, wo es am leisesten ist und alle etwa gleich viel bekommen. Sekunden, von bis."""
+    rahmen = int(0.01 * RATE)
+    e = np.array([np.mean(x[i:i + rahmen] ** 2) for i in range(0, len(x) - rahmen, rahmen)])
+    e = 10 * np.log10(np.convolve(e, np.ones(3) / 3, 'same') + 1e-10)
+    e = np.clip(e - e.max(), -45, 0)
+    klingt = np.flatnonzero(e > -30)
+    e = e[klingt[0]:klingt[-1] + 1]
+    n, mittel = len(e), len(e) / anzahl
+    kosten, vor = np.full((anzahl, n), 1e9), np.zeros((anzahl, n), int)
+    kurz, lang = int(max(16, 0.45 * mittel)), int(2.1 * mittel)
+    unwucht = lambda l: 9 * ((l - mittel) / mittel) ** 2
+    for i in range(kurz, min(lang, n)):
+        kosten[0, i] = e[i] + unwucht(i)
+    for w in range(1, anzahl):
+        for i in range(kurz * (w + 1), n):
+            j = np.arange(max(0, i - lang), i - kurz + 1)
+            k = kosten[w - 1, j] + unwucht(i - j)
+            vor[w, i], kosten[w, i] = j[k.argmin()], k.min() + (e[i] if i < n - 1 else 0)
+    weg = [n - 1]
+    for w in range(anzahl - 1, 0, -1):
+        weg.append(vor[w, weg[-1]])
+    weg = [0, *reversed(weg)]
+    return [((a + klingt[0]) / 100, (b + klingt[0]) / 100) for a, b in zip(weg, weg[1:])]
 
 
 def _rufer(arbeit, k, was, stelle=None):
@@ -89,8 +84,10 @@ def _rufer(arbeit, k, was, stelle=None):
     import singen
     aus = []
     for datei in sorted((arbeit / 'ruf').glob(f'{k}_{was}_*.wav')):
-        schnitt = json.loads(datei.with_suffix('.json').read_text())
         x, _ = sf.read(datei)
+        schnitt = _schnitte(x, len(VORSPRECHEN[k][was]))
+        if stelle is None and max(b - a for a, b in schnitt) > 1.9 * min(b - a for a, b in schnitt):
+            continue
         for a, b in schnitt if stelle is None else schnitt[stelle:stelle + 1]:
             y = x[int(a * RATE):int(b * RATE)]
             laut = np.flatnonzero(np.abs(y) > 0.04 * np.abs(y).max())
@@ -197,7 +194,7 @@ def _tausche(studio, k, ordner, texte):
 def rufe(arbeit, k, *ordner):
     studio = Freien()
     namen = [z.lower() for z in ZAHLEN[k]]
-    zahl = {n: _rufer(arbeit, k, 'zahlen', 10 - n) for n in range(1, 11)}
+    zahl = {n: _rufer(arbeit, k, 'zahlen', 10 - n) if 'zahlen' in VORSPRECHEN[k] else _rufer(arbeit, k, f'zahl{n}') for n in range(1, 11)}
     marcy = _rufer(arbeit, k, 'marcy')
     print({n: len(r) for n, r in zahl.items()}, 'Marcy', len(marcy), flush=True)
 
@@ -210,7 +207,7 @@ def rufe(arbeit, k, *ordner):
         return h[:m] + s[:m]
 
     def marcyruf():
-        return studio.berg(studio.raum(studio.pegel(_menge(marcy, 100, 11, 0.075, dehnen=2.1, heben=6.5, dauer=2.4), -20), 0.6, 0.2, 0.25)), dict(db=-15, zu=1.4)
+        return studio.berg(studio.raum(studio.pegel(_menge(marcy, 100, 11, 0.05, dehnen=2.1, heben=6.5, dauer=2.4), -20), 0.6, 0.2, 0.25)), dict(db=-15, zu=1.4)
 
     def foyer(n):
         return studio.raum(_menge(zahl[n], 70, 90 + n, 0.06, vorne=0.12, dauer=1.4), 1.0, 0.5, 0.55, 0.7), dict(db=-16, zu=0.6)

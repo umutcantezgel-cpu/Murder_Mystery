@@ -499,6 +499,8 @@ const Map<String, String> schauplatz = {
   'hanghaus': 'atmo_hanghaus',
   'theater': 'atmo_saal',
   'silvester': 'atmo_tannenhoehe',
+  'brueckenstrasse': 'atmo_brueckenstrasse',
+  'hafen': 'atmo_hafen',
 };
 
 /// Kapitel, zu deren Filmplakat ein eigenes Stück läuft. In Blue Palm singen am Ende

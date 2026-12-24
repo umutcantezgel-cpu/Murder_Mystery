@@ -70,6 +70,12 @@ class Klangquellen {
     'wache': 'quelle_nachtradio',
     // Im Haus am Hang gehört der Tagesraum nachts elf Fischen.
     'tagesraum': 'quelle_aquarium',
+    // Brückenstraße und Hafen: eine Rinne mit Takt, vier Maschinen, eine Tafel, die es sich anders überlegt.
+    'bruecken_strasse': 'quelle_dachrinne',
+    'waschsalon': 'quelle_waschmaschine',
+    'wartehalle': 'quelle_klapptafel',
+    'fischbude': 'quelle_bratpfanne',
+    'barkasse': 'quelle_barkasse',
   };
 
   /// Was gerade anders läuft als sonst: Gestalt oder Raum → Schleife, `null`
@@ -139,6 +145,20 @@ class Klangquellen {
     'regie/heizungskeller': 'atmo_keller',
     'regie/bergstation': 'atmo_mast',
     'regie/terrasse_mast': 'atmo_mast',
+    // Die Brückenstraße im März: Drinnen hört man das Tauen durch das Fenster.
+    'fahrradwerkstatt': 'atmo_taustube',
+    'waschsalon': 'atmo_taustube',
+    'flur_fuenf': 'atmo_taustube',
+    'stube_fuenf': 'atmo_taustube',
+    'treppe_neun': 'atmo_taustube',
+    'poststelle': 'atmo_taustube',
+    'sortierraum': 'atmo_taustube',
+    'zelle_vier': 'atmo_taustube',
+    'konditorei_mandel': 'atmo_cafe',
+    // Die Landungsbrücken: Auf der Barkasse und in den Kojen redet das Wasser hinter der Wand.
+    'barkasse': 'atmo_unterdeck',
+    'lotsenstube': 'atmo_unterdeck',
+    'speicherboden': 'atmo_depot',
   };
 
   /// Ab dieser Entfernung (Kacheln) ist nichts mehr zu hören.
@@ -151,8 +171,9 @@ class Klangquellen {
   /// In der Altstadt findet man Ilja und den Kasper mit den Ohren. Im Theater
   /// klopft es unter der Bühne, und im Foyer tutet ein Hörer, der noch schwingt.
   /// Herrn Habichts einzelne Töne hört man auf der ganzen Station, und wer im
-  /// Studio steht, hört nebenan zwei Maschinen.
-  static const weit = {'quelle_klavierdunkel': 40.0, 'quelle_tippen': 14.0, 'quelle_seilrad': 18.0, 'quelle_gans': 15.0, 'quelle_geige': 19.0, 'quelle_kasper': 15.0, 'quelle_fegen': 10.0, 'quelle_marktbrunnen': 9.0, 'quelle_hauskonzert': 30.0, 'quelle_viertakt': 11.0, 'quelle_foyer': 15.0, 'quelle_rohrklopfen': 14.0, 'quelle_hoererpendelt': 20.0, 'quelle_einzeltoene': 26.0, 'quelle_rositippt': 16.0};
+  /// Studio steht, hört nebenan zwei Maschinen. Am Hafen wartet Frieda mit
+  /// laufendem Motor.
+  static const weit = {'quelle_klavierdunkel': 40.0, 'quelle_tippen': 14.0, 'quelle_seilrad': 18.0, 'quelle_gans': 15.0, 'quelle_geige': 19.0, 'quelle_kasper': 15.0, 'quelle_fegen': 10.0, 'quelle_marktbrunnen': 9.0, 'quelle_hauskonzert': 30.0, 'quelle_viertakt': 11.0, 'quelle_foyer': 15.0, 'quelle_rohrklopfen': 14.0, 'quelle_hoererpendelt': 20.0, 'quelle_einzeltoene': 26.0, 'quelle_rositippt': 16.0, 'quelle_barkasse': 13.0, 'quelle_klapptafel': 12.0};
 
   /// Was im Fahrstuhlschacht zusammenkommt, wenn es irgendwo im Haus klingt, und
   /// auf welcher Seite man es hört. Alle Stockwerke auf einmal, siehe [_imSchacht].
