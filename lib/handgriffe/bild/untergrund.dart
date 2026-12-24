@@ -6,13 +6,15 @@ import 'stift.dart';
 
 part 'untergrund_orte.dart';
 part 'untergrund_winkel.dart';
+part 'untergrund_buehne.dart';
 
 /// Worauf die Spuren liegen (Feld `grund`). Gemalt wird einmal in ein Bild.
 /// [groesse] ist die Fläche in Einheiten der Szene.
 const untergruende = [
   'schreibtisch', 'dielen', 'parkett', 'teppich', 'laeufer', 'erde', 'gras', 'stein', 'pflaster', 'fliesen', 'sand', 'schnee', //
   'asphalt', 'samt', 'leinen', 'metall', 'papier', 'kork', 'wasser', //
-  'fenster', 'eisfenster', 'fensterplatz', 'klavier', 'schreibmaschine', 'schrank', 'regal', 'wand', 'uhrkasten', 'muenztelefon',
+  'fenster', 'eisfenster', 'fensterplatz', 'klavier', 'schreibmaschine', 'schrank', 'regal', 'wand', 'uhrkasten', 'muenztelefon', //
+  'sessel', 'steintuer', 'tor', 'kessel', 'hutschachtel', 'nische', 'liegestuhl', 'untermregal',
 ];
 
 /// Wände um die Fläche (Feld `rahmen`): eine Schublade, ein Koffer, ein Kamin, eine Grube, ein Handschuhfach.
@@ -23,7 +25,7 @@ class Untergrund {
 
   /// Oberkanten der drei Bretter im Regal, als Anteil der Höhe.
   static const borde = [0.36, 0.61, 0.855];
-  static const schrankboden = 0.87, fensterbank = 0.88, wandfuss = 0.8, fensterteppich = 0.33;
+  static const schrankboden = 0.87, fensterbank = 0.88, wandfuss = 0.8, fensterteppich = 0.33, nischenboden = 0.84;
 
   /// Höhe der Kleiderstange, wenn die Fläche [h] hoch ist. Ein Mantel reicht fast bis zum Boden.
   static double stange(double h) => math.max(h * 0.13, h * schrankboden - 40);
@@ -33,6 +35,7 @@ class Untergrund {
     'regal' => borde,
     'schrank' || 'uhrkasten' => const [schrankboden],
     'wand' => const [0.85],
+    'nische' => const [nischenboden - 0.03],
     'fenster' || 'eisfenster' => const [fensterbank],
     'fensterplatz' => const [fensterbank * (1 - fensterteppich)],
     _ => const [],
@@ -112,6 +115,22 @@ class Untergrund {
         _uhrkasten(farbe ?? const Color(0xFF55321C));
       case 'muenztelefon':
         _muenztelefon(farbe ?? const Color(0xFF6E767E));
+      case 'sessel':
+        _sessel(farbe ?? const Color(0xFF7A2C36));
+      case 'steintuer':
+        _steintuer(farbe ?? const Color(0xFFB8976A));
+      case 'tor':
+        _tor(farbe ?? const Color(0xFF5E7258));
+      case 'kessel':
+        _kessel(farbe ?? const Color(0xFFB87340));
+      case 'hutschachtel':
+        _hutschachtel(farbe ?? const Color(0xFFA86A7C));
+      case 'nische':
+        _nische(farbe ?? const Color(0xFF7C7870));
+      case 'liegestuhl':
+        _liegestuhl(farbe ?? const Color(0xFFD9A63A));
+      case 'untermregal':
+        _untermregal(farbe ?? const Color(0xFF7C7870));
       default:
         _schreibtisch(farbe ?? const Color(0xFF5A351D));
     }

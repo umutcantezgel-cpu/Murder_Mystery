@@ -238,16 +238,15 @@
         "handgriff": "nahaufnahme",
         "titel": "Der Ohrensessel",
         "auftrag": "Heb das Kissen an und such in allen Ritzen.",
-        "grund": "samt",
-        "grundfarbe": "5C2E33",
+        "grund": "sessel",
         "funde": [
-          {"id": "dolch", "was": "theaterdolch", "x": 46, "y": 46, "gross": 1.2, "dreh": -16, "name": "Der Theaterdolch", "text": "Er steckte unter dem Kissen."},
-          {"id": "stift", "was": "stiftstummel", "x": 24, "y": 76, "fakt": "f_k_voss", "sicht": "lupe", "gross": 1, "name": "Ein abgebrochener Rotstift", "text": "Angekaut."},
-          {"id": "kruemel", "was": "kruemel", "x": 24, "y": 76, "ohne": "f_k_voss", "sicht": "lupe", "gross": 0.9, "name": "Krümel", "text": "Und ein alter Knopf."},
+          {"id": "dolch", "was": "theaterdolch", "x": 48, "y": 66, "gross": 1.2, "dreh": -16, "name": "Der Theaterdolch", "text": "Er steckte unter dem Kissen."},
+          {"id": "stift", "was": "stiftstummel", "x": 20, "y": 76, "fakt": "f_k_voss", "sicht": "lupe", "gross": 1, "name": "Ein abgebrochener Rotstift", "text": "Angekaut."},
+          {"id": "kruemel", "was": "kruemel", "x": 20, "y": 76, "ohne": "f_k_voss", "sicht": "lupe", "gross": 0.9, "name": "Krümel", "text": "Und ein alter Knopf."},
           {"id": "nadel", "was": "perueckennadel", "x": 72, "y": 18, "fakt": "f_k_thea", "sicht": "lupe", "gross": 1, "name": "Eine Perückennadel", "text": "Ganz verbogen."},
           {"id": "naht", "was": "faden", "x": 72, "y": 18, "ohne": "f_k_thea", "sicht": "lupe", "gross": 0.8, "name": "Eine lose Naht", "text": "Sonst ist die Lehne glatt."},
-          {"id": "band", "was": "klebeband", "x": 80, "y": 72, "fakt": "f_k_bruno", "gross": 1, "name": "Ein Streifen Klebeband", "text": "Darauf stehen Zahlen."},
-          {"id": "puder", "was": "pulver", "x": 80, "y": 72, "ohne": "f_k_bruno", "gross": 0.9, "farbe": "E9D3C0", "name": "Etwas Puder", "text": "Von der letzten Probe."}
+          {"id": "band", "was": "klebeband", "x": 79, "y": 66, "fakt": "f_k_bruno", "gross": 1, "name": "Ein Streifen Klebeband", "text": "Darauf stehen Zahlen."},
+          {"id": "puder", "was": "pulver", "x": 79, "y": 66, "ohne": "f_k_bruno", "gross": 0.9, "farbe": "E9D3C0", "name": "Etwas Puder", "text": "Von der letzten Probe."}
         ],
         "dinge": [
           {"was": "kissen", "lose": true, "ueber": "dolch", "gross": 1.45, "farbe": "B08A4A"}
@@ -280,6 +279,7 @@
         "person": "marlies",
         "titel": "Es folgt ein Gespräch",
         "auftrag": "Marlies sagt alles auf. Bring sie vom Text ab.",
+        "schlussmiene": "ruhig",
         "satz": "„Ich gebe es wörtlich wieder“, sagt sie, diesmal ganz ohne Lächeln. „Das ist schließlich mein Beruf.“",
         "schritte": [
           {"art": "ton", "text": "Marlies faltet die Hände und lächelt genau drei Sekunden lang. „Und nun“, sagt sie, „folgt ein Gespräch.“", "miene": "freundlich", "antworten": [{"text": "Lassen Sie bitte die Ansage weg.", "gut": 0, "antwort": "„Wir bitten, diese Störung zu entschuldigen“, sagt sie und sieht an dir vorbei in eine Kamera, die gar nicht da ist.", "miene": "aergerlich"}, {"text": "Und nun schalten wir um zu Marlies, ganz privat.", "gut": 2, "antwort": "Das Lächeln geht aus, und ein anderes geht an, kleiner und etwas schief. „Ach“, sagt sie. „Da bin ich ja gar nicht geschminkt.“", "miene": "freundlich"}, {"text": "Das klingt schön einstudiert.", "gut": 1, "antwort": "„Vielen Dank“, sagt sie und wird ein wenig rot.", "miene": "ruhig"}]},
@@ -293,6 +293,7 @@
         "person": "enzo",
         "titel": "Weiches Licht",
         "auftrag": "Enzo summt gern. Heute klingt es nicht fröhlich.",
+        "schlussmiene": "ruhig",
         "satz": "Er hört auf zu summen, und es ist, als ginge im Raum etwas aus. „Kamera 2“, sagt er. „Da habe ich hingesehen.“",
         "schritte": [
           {"art": "ton", "text": "Enzo summt, tippt an einen Schalter und sieht nach oben. „Sehen Sie? Zu hart. Das arme Licht steht da wie ein Soldat.“", "miene": "traurig", "antworten": [{"text": "Mir ist das Licht gleich.", "gut": 1, "antwort": "„Dem Licht sind Sie nicht gleich“, sagt er. „Sie haben ein schönes Kinn.“", "miene": "ruhig"}, {"text": "Können wir bei der Sache bleiben?", "gut": 0, "antwort": "Er schaltet den Scheinwerfer aus. Jetzt steht ihr beide im Dunkeln.", "miene": "aergerlich"}, {"text": "Wie hätten Sie es denn gern?", "gut": 2, "antwort": "„Weich!“, ruft er, mit beiden Händen. „Wie am Sonntag nach dem Essen.“ Er dreht die Lampe um eine Handbreit, und du siehst aus wie ein Filmstar.", "miene": "freundlich"}]},
@@ -371,6 +372,7 @@
         "person": "marlies",
         "titel": "Eine Berichtigung",
         "auftrag": "Marlies hat etwas gesehen. Es steht auf keinem Plan.",
+        "schlussmiene": "ruhig",
         "satz": "„Es folgt“, sagt sie leise, „eine Beobachtung aus dem Hof. Vom heutigen Nachmittag.“",
         "schritte": [
           {"art": "gesicht", "saetze": [{"text": "„Am Nachmittag übe ich immer am Fenster.“", "miene": "ruhig"}, {"text": "„Im Hof war gar nichts los.“", "miene": "freundlich", "verrat": "misstrauisch"}, {"text": "„Es zog. Ich trug einen Schal.“", "miene": "freundlich"}], "antwort": "Drei Sekunden Lächeln. Dann vier. Dann fünf. „Das war eine Falschmeldung“, sagt sie. „Wir berichtigen.“"},
