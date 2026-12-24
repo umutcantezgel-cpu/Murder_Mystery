@@ -13711,6 +13711,432 @@ abstract class L {
   /// **'Ihr habt eine Frage.'**
   String get gericht_frage_runde;
 
+  /// Name der Spielart: kurze Rätselnächte in einem aufgeschnittenen Puppenhaus
+  ///
+  /// In de, this message translates to:
+  /// **'Das Puppenhaus'**
+  String get phaus_titel;
+
+  /// Startseite: kleine Zeile über dem Titel des Puppenhauses
+  ///
+  /// In de, this message translates to:
+  /// **'Kurze Rätsel für zwischendurch, allein'**
+  String get phaus_marke;
+
+  /// Startseite: Knopf, öffnet die nächste ungelöste Nacht
+  ///
+  /// In de, this message translates to:
+  /// **'Losknobeln'**
+  String get phaus_beginnen;
+
+  /// Startseite: Knopf zur Übersicht
+  ///
+  /// In de, this message translates to:
+  /// **'Alle Häuser'**
+  String get phaus_alle;
+
+  /// Startseite: bisher gelöste Nächte
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =1{1 Nacht gelöst} other{{n} Nächte gelöst}}'**
+  String phaus_stand(int n);
+
+  /// Untertitel der Übersicht
+  ///
+  /// In de, this message translates to:
+  /// **'Eine Puppe hat etwas mitgenommen. Alle erzählen von ihrem Abend, und eine lügt.'**
+  String get phaus_unter;
+
+  /// Vier Uhrzeiten, durch Kommas getrennt; sie stehen in Sätzen wie „Um acht war ich …“
+  ///
+  /// In de, this message translates to:
+  /// **'acht,neun,zehn,elf'**
+  String get phaus_stunden;
+
+  /// Nummer eines Rätsels
+  ///
+  /// In de, this message translates to:
+  /// **'Nacht {n}'**
+  String phaus_nacht(int n);
+
+  /// Der Auftrag. Beispiel: Um neun ist die Teedose aus dem Salon verschwunden.
+  ///
+  /// In de, this message translates to:
+  /// **'Um {zeit} ist {ding} {woher} verschwunden. Da war nur eine Puppe im Zimmer.'**
+  String phaus_tat(String zeit, String ding, String woher);
+
+  /// Der Auftrag, wenn zwei Uhrzeiten infrage kommen
+  ///
+  /// In de, this message translates to:
+  /// **'Um {a} oder um {b} ist {ding} {woher} verschwunden. Da war nur eine Puppe im Zimmer.'**
+  String phaus_tat_zwei(String a, String b, String ding, String woher);
+
+  /// Eine Puppe sagt aus. {wo} ist „in der Küche“ oder „auf der Bühne“.
+  ///
+  /// In de, this message translates to:
+  /// **'Um {zeit} war ich {wo}.'**
+  String phaus_war(String zeit, String wo);
+
+  /// Eine Puppe sagt aus
+  ///
+  /// In de, this message translates to:
+  /// **'Um {zeit} war {wer} bei mir.'**
+  String phaus_mit(String zeit, String wer);
+
+  /// Eine Puppe sagt aus
+  ///
+  /// In de, this message translates to:
+  /// **'Um {zeit} war ich ganz allein.'**
+  String phaus_allein(String zeit);
+
+  /// Eine Puppe sagt aus
+  ///
+  /// In de, this message translates to:
+  /// **'Um {zeit} waren wir {n, select, 3{zu dritt} 4{zu viert} 5{zu fünft} other{alle beisammen}}.'**
+  String phaus_zahl(String zeit, String n);
+
+  /// Eine Puppe sagt aus
+  ///
+  /// In de, this message translates to:
+  /// **'Den ganzen Abend war ich nie {wo}.'**
+  String phaus_nie(String wo);
+
+  /// Eine Puppe sagt aus
+  ///
+  /// In de, this message translates to:
+  /// **'Von {von} bis {bis} habe ich mich nicht vom Fleck gerührt.'**
+  String phaus_blieb(String von, String bis);
+
+  /// Eine Puppe sagt aus
+  ///
+  /// In de, this message translates to:
+  /// **'Um {zeit} war {wer} bei mir {wo}.'**
+  String phaus_sah(String zeit, String wer, String wo);
+
+  /// Eine Spur
+  ///
+  /// In de, this message translates to:
+  /// **'Um {zeit} war niemand {wo}.'**
+  String phaus_leer(String zeit, String wo);
+
+  /// Eine Spur
+  ///
+  /// In de, this message translates to:
+  /// **'Um {zeit} {n, select, 1{war genau eine Puppe} 2{waren genau zwei Puppen} 3{waren genau drei Puppen} 4{waren genau vier Puppen} other{waren genau fünf Puppen}} {wo}.'**
+  String phaus_tassen(String zeit, String n, String wo);
+
+  /// Eine Spur. {woher} ist „aus der Küche“.
+  ///
+  /// In de, this message translates to:
+  /// **'Wer es war, kam geradewegs {woher}.'**
+  String phaus_kam(String woher);
+
+  /// Eine Spur
+  ///
+  /// In de, this message translates to:
+  /// **'Wer es war, stand eine Stunde später {wo}.'**
+  String phaus_ging(String wo);
+
+  /// Eine Spur, zwei Zimmer nebeneinander
+  ///
+  /// In de, this message translates to:
+  /// **'Zwischen {a} und {b} klemmt heute die Tür.'**
+  String phaus_zu_tuer(String a, String b);
+
+  /// Eine Spur, zwei Zimmer übereinander
+  ///
+  /// In de, this message translates to:
+  /// **'Zwischen {a} und {b} fehlt heute die Leiter.'**
+  String phaus_zu_leiter(String a, String b);
+
+  /// Überschrift über den Spuren, die immer stimmen
+  ///
+  /// In de, this message translates to:
+  /// **'Spuren'**
+  String get phaus_spuren;
+
+  /// Knopf: jemanden beschuldigen
+  ///
+  /// In de, this message translates to:
+  /// **'Wer war’s?'**
+  String get phaus_wer;
+
+  /// Auftrag nach dem Knopf „Wer war’s?“
+  ///
+  /// In de, this message translates to:
+  /// **'Tipp die Puppe an, die es war.'**
+  String get phaus_wer_text;
+
+  /// Knopf
+  ///
+  /// In de, this message translates to:
+  /// **'Ein Tipp'**
+  String get phaus_tipp;
+
+  /// Überschrift nach einem falschen Verdacht oder einem Tipp
+  ///
+  /// In de, this message translates to:
+  /// **'{name} kann es nicht gewesen sein'**
+  String phaus_nicht(String name);
+
+  /// Erklärung, darunter stehen die Sätze
+  ///
+  /// In de, this message translates to:
+  /// **'Eine Stunde reicht nur bis ins nächste Zimmer. Zusammen mit {n, plural, =1{diesem Satz} other{diesen Sätzen}} geht es nicht auf:'**
+  String phaus_nicht_text(int n);
+
+  /// Knopf
+  ///
+  /// In de, this message translates to:
+  /// **'Weiter knobeln'**
+  String get phaus_weiter_knobeln;
+
+  /// Überschrift bei der Auflösung
+  ///
+  /// In de, this message translates to:
+  /// **'{name} war’s!'**
+  String phaus_war_es(String name);
+
+  /// Über den Sätzen der überführten Puppe
+  ///
+  /// In de, this message translates to:
+  /// **'Gelogen war:'**
+  String get phaus_gelogen;
+
+  /// Auflösung
+  ///
+  /// In de, this message translates to:
+  /// **'In Wahrheit stand {name} um {zeit} {wo}, und niemand sah hin.'**
+  String phaus_wahrheit(String name, String zeit, String wo);
+
+  /// Knopf
+  ///
+  /// In de, this message translates to:
+  /// **'Nächste Nacht'**
+  String get phaus_naechste;
+
+  /// Knopf: spielt den Abend im Haus noch einmal ab
+  ///
+  /// In de, this message translates to:
+  /// **'Noch einmal ansehen'**
+  String get phaus_noch_einmal;
+
+  /// Knopf
+  ///
+  /// In de, this message translates to:
+  /// **'Zum Puppenhaus'**
+  String get phaus_zurueck;
+
+  /// Hinweis unter dem Haus, wenn eine Puppe zwei Türen auf einmal nehmen müsste
+  ///
+  /// In de, this message translates to:
+  /// **'{name} schafft den Weg zwischen {von} und {bis} nicht.'**
+  String phaus_zu_weit(String name, String von, String bis);
+
+  /// Knopf an einer Aussage: durchstreichen
+  ///
+  /// In de, this message translates to:
+  /// **'Das glaube ich nicht'**
+  String get phaus_glaub_nicht;
+
+  /// Knopf an einer durchgestrichenen Aussage
+  ///
+  /// In de, this message translates to:
+  /// **'Das glaube ich doch'**
+  String get phaus_glaub_doch;
+
+  /// Bildschirmleser: Diese Puppe steht noch in keinem Zimmer
+  ///
+  /// In de, this message translates to:
+  /// **'Wartet noch'**
+  String get phaus_kiste;
+
+  /// Erste Nacht, erster Schritt
+  ///
+  /// In de, this message translates to:
+  /// **'Tipp einen Satz an. Dann stellt sich die Puppe von selbst dorthin.'**
+  String get phaus_lern_1;
+
+  /// Erste Nacht, zweiter Schritt
+  ///
+  /// In de, this message translates to:
+  /// **'Die Uhren zeigen die Stunde. In einer Stunde kommt jede Puppe höchstens ein Zimmer weiter.'**
+  String get phaus_lern_2;
+
+  /// Erste Nacht, dritter Schritt
+  ///
+  /// In de, this message translates to:
+  /// **'Wer kann zur Tatzeit im Zimmer gewesen sein? Zieh die Puppen und probier es aus.'**
+  String get phaus_lern_3;
+
+  /// Knopf und Überschrift der Regeln
+  ///
+  /// In de, this message translates to:
+  /// **'So geht’s'**
+  String get phaus_regeln;
+
+  /// Regel
+  ///
+  /// In de, this message translates to:
+  /// **'Eine Puppe lügt, und zwar nur über den Augenblick, in dem sie allein im Zimmer war und zugegriffen hat. Alles andere stimmt.'**
+  String get phaus_regel_1;
+
+  /// Regel
+  ///
+  /// In de, this message translates to:
+  /// **'Von einer Stunde zur nächsten bleibt jede Puppe stehen oder geht ein Zimmer weiter, durch eine Tür oder über eine Leiter.'**
+  String get phaus_regel_2;
+
+  /// Regel
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh die Puppen in die Zimmer, für jede Stunde einzeln. Grün heißt, der Satz passt. Rot heißt, da stimmt etwas nicht.'**
+  String get phaus_regel_3;
+
+  /// Regel
+  ///
+  /// In de, this message translates to:
+  /// **'Spuren stimmen immer. Es gibt genau eine Puppe, bei der alles aufgeht.'**
+  String get phaus_regel_4;
+
+  /// Gesperrtes Haus in der Übersicht
+  ///
+  /// In de, this message translates to:
+  /// **'Öffnet nach {n, plural, =1{einer weiteren Nacht} other{{n} weiteren Nächten}} in „{haus}“.'**
+  String phaus_offen_ab(int n, String haus);
+
+  /// Fortschritt je Haus
+  ///
+  /// In de, this message translates to:
+  /// **'{n} von {alle} Nächten gelöst'**
+  String phaus_geloest(int n, int alle);
+
+  /// Knopf: eine zufällige Nacht
+  ///
+  /// In de, this message translates to:
+  /// **'Eine neue Nacht würfeln'**
+  String get phaus_endlos;
+
+  /// Titel einer zufälligen Nacht
+  ///
+  /// In de, this message translates to:
+  /// **'Gewürfelte Nacht'**
+  String get phaus_gewuerfelt;
+
+  /// Knopf und Titel: selbst eine Nacht planen und verschicken
+  ///
+  /// In de, this message translates to:
+  /// **'Du bist der Dieb'**
+  String get phaus_planen;
+
+  /// Erklärung zum Knopf
+  ///
+  /// In de, this message translates to:
+  /// **'Schleich dich zum Fundstück, denk dir eine Ausrede aus und lass deine Freunde knobeln.'**
+  String get phaus_planen_text;
+
+  /// Titel einer Nacht, die jemand geschickt hat
+  ///
+  /// In de, this message translates to:
+  /// **'Eine Nacht für dich'**
+  String get phaus_geschickt;
+
+  /// Fehler bei einer geschickten Nacht
+  ///
+  /// In de, this message translates to:
+  /// **'Diese Nacht lässt sich nicht öffnen. Vielleicht fehlt ein Stück der Adresse.'**
+  String get phaus_kaputt;
+
+  /// Planen, erster Schritt
+  ///
+  /// In de, this message translates to:
+  /// **'Wo soll es passieren?'**
+  String get phaus_plan_haus;
+
+  /// Planen: ein Zimmer antippen
+  ///
+  /// In de, this message translates to:
+  /// **'Um {zeit}: Wohin gehst du?'**
+  String phaus_plan_weg(String zeit);
+
+  /// Planen: das Ziel. {ding} steht am Satzanfang, z. B. „Die Teedose“.
+  ///
+  /// In de, this message translates to:
+  /// **'Du bist {name}. {ding} wartet {wo}. Sei dort einmal ganz allein.'**
+  String phaus_plan_start(String name, String ding, String wo);
+
+  /// Knopf beim Planen
+  ///
+  /// In de, this message translates to:
+  /// **'Einen Schritt zurück'**
+  String get phaus_plan_zurueck;
+
+  /// Knopf beim Planen: die übrigen Puppen gehen andere Wege
+  ///
+  /// In de, this message translates to:
+  /// **'Andere Gäste'**
+  String get phaus_plan_neu;
+
+  /// Planen: Ziel verfehlt
+  ///
+  /// In de, this message translates to:
+  /// **'Du warst nie allein {wo}. Geh einen Schritt zurück und versuch es anders.'**
+  String phaus_plan_nie_allein(String wo);
+
+  /// Planen: ein Zimmer als Ausrede antippen
+  ///
+  /// In de, this message translates to:
+  /// **'Um {zeit} hast du zugegriffen. Wo willst du gewesen sein?'**
+  String phaus_plan_ausrede(String zeit);
+
+  /// Planen: nicht eindeutig lösbar
+  ///
+  /// In de, this message translates to:
+  /// **'Mit dieser Ausrede könnte es auch jemand anderes gewesen sein. Nimm eine andere.'**
+  String get phaus_plan_schlecht;
+
+  /// Planen: letzter Schritt
+  ///
+  /// In de, this message translates to:
+  /// **'Deine Nacht steht'**
+  String get phaus_plan_fertig;
+
+  /// Planen: Einschätzung von eins bis vier
+  ///
+  /// In de, this message translates to:
+  /// **'So knifflig ist sie: {n, select, 1{ein Kinderspiel} 2{ganz ordentlich} 3{ziemlich verzwickt} other{gemein}}'**
+  String phaus_plan_stufe(String n);
+
+  /// Knopf: dieselbe Nacht mit anderen Aussagen
+  ///
+  /// In de, this message translates to:
+  /// **'Anders erzählen lassen'**
+  String get phaus_plan_mischen;
+
+  /// Knopf
+  ///
+  /// In de, this message translates to:
+  /// **'Selbst ausprobieren'**
+  String get phaus_plan_probe;
+
+  /// Knopf: die Nacht teilen
+  ///
+  /// In de, this message translates to:
+  /// **'Verschicken'**
+  String get phaus_schicken;
+
+  /// Nachricht an Freunde, danach folgt die Adresse
+  ///
+  /// In de, this message translates to:
+  /// **'Im Puppenhaus ist {ding} verschwunden, und eine Puppe lügt. Findest du heraus, welche?'**
+  String phaus_schicken_text(String ding);
+
+  /// Meldung nach dem Kopieren am PC
+  ///
+  /// In de, this message translates to:
+  /// **'Kopiert. Jetzt nur noch einfügen und abschicken.'**
+  String get phaus_kopiert;
+
   /// Wie viele Abzeichen es schon sind
   ///
   /// In de, this message translates to:
