@@ -151,10 +151,12 @@ abstract final class WahlZeichen {
 
   /// Wegweiser am Bildrand (Bildschirmpixel): Das Ziel liegt außerhalb des
   /// Bildes in Richtung [winkel].
-  static void wegweiser(Canvas c, Offset m, double winkel, Handlungsbild bild, double t, {bool ruhig = false}) {
+  static void wegweiser(Canvas c, Offset m, double winkel, Handlungsbild bild, double t, {double massstab = 1, bool ruhig = false}) {
     final stoss = ruhig ? 0.0 : (0.5 + 0.5 * math.sin(t * 3.4)) * 2.4;
     c.save();
     c.translate(m.dx, m.dy);
+    c.scale(massstab);
+    c.save();
     c.rotate(winkel);
     final pfeil = Path()
       ..moveTo(15 + stoss, -6)
@@ -165,8 +167,6 @@ abstract final class WahlZeichen {
     c.drawPath(pfeil, Paint()..color = const Color(0xB30E0A12)..style = PaintingStyle.stroke..strokeWidth = 3..strokeJoin = StrokeJoin.round);
     c.drawPath(pfeil, Paint()..color = _gold);
     c.restore();
-    c.save();
-    c.translate(m.dx, m.dy);
     _stempeln(c, ('wegweiser', bild), Rect.fromCircle(center: Offset.zero, radius: 15), 1, (c) {
       _scheibe(c, Offset.zero, 12);
       handlungsbild(c, Offset.zero, bild, _goldHell, groesse: 1.1);
@@ -273,6 +273,14 @@ abstract final class WahlZeichen {
           ..lineTo(5.4, 4.6)
           ..close();
         c.drawPath(stufen, Paint()..color = farbe..strokeJoin = StrokeJoin.round);
+      case Handlungsbild.folgen:
+        // Zwei Schuhabdrücke, einer vor dem anderen.
+        final sohle = Paint()..color = farbe;
+        for (final (x, y) in const [(-2.7, 1.5), (2.7, -1.5)]) {
+          c
+            ..drawOval(Rect.fromCenter(center: Offset(x, y - 1.6), width: 3.9, height: 5.4), sohle)
+            ..drawOval(Rect.fromCenter(center: Offset(x, y + 3), width: 3, height: 2.8), sohle);
+        }
     }
     c.restore();
   }

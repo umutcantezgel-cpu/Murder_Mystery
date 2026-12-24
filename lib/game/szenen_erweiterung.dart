@@ -155,8 +155,8 @@ abstract interface class SzenenRegie {
 }
 
 /// Bildzeichen einer Handlung in der Szene: ansprechen, untersuchen, sich
-/// umsehen oder die Ebene wechseln.
-enum Handlungsbild { sprechen, suchen, umsehen, treppe }
+/// umsehen, die Ebene wechseln oder hinterhergehen.
+enum Handlungsbild { sprechen, suchen, umsehen, treppe, folgen }
 
 /// Zeichen an einer freien Stelle der Szene. Mit [wichtig] ein goldener Anstecker
 /// mit Wegweiser am Bildrand; sonst ein kleines Zeichen ohne Schein. Ist [id] eine
@@ -183,6 +183,20 @@ abstract interface class SzenenWegzeichen {
 
   /// Restlicher geführter Weg auf der gezeigten Ebene, leer ohne einen.
   List<Offset> get laufWeg;
+}
+
+/// Jemand, dem man mit [abstand] Kacheln hinterhergehen kann, und das Tempo, mit
+/// dem er selbst läuft (Kacheln je Sekunde).
+typedef Verfolgung = ({String id, double x, double y, double abstand, double tempo});
+
+/// Optional: Ein Klick auf diese Figur heißt nicht hingehen, sondern dranbleiben.
+/// Der Detektiv folgt ihr von selbst, bis man etwas anderes tut.
+abstract interface class SzenenVerfolgung {
+  /// `null`, solange es niemanden zu verfolgen gibt.
+  Verfolgung? get verfolgung;
+
+  /// Der Detektiv heftet sich gerade an sie.
+  void verfolge();
 }
 
 /// Zustand eines Möbels, einer Lampe oder einer Zimmertür, wenn er vom

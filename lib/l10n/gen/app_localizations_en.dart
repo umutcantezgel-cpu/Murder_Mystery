@@ -9890,4 +9890,35 @@ class LEn extends L {
   @override
   String get welt_hilfe_tun_handy =>
       'Tap a person or a round marker to deal with it.';
+
+  @override
+  String welt_hilfe_folgen_pc(String name) {
+    return 'Click on $name to follow at a safe distance.';
+  }
+
+  @override
+  String welt_hilfe_folgen_handy(String name) {
+    return 'Tap $name to follow at a safe distance.';
+  }
+
+  @override
+  String get beschattung_jetzt_bild =>
+      'Something is going on. Raise the camera!';
+
+  @override
+  String get beschattung_mangel_weit => 'Too far away, move closer';
+
+  @override
+  String get beschattung_mangel_verdeckt => 'Something is in the way';
+
+  @override
+  String get beschattung_mangel_zeitung => 'The newspaper hides the face';
+
+  @override
+  String get beschattung_mangel_warten => 'Wait for the moment';
+
+  @override
+  String beschattung_beweis_anderes(String was) {
+    return 'This one shows: $was. It does not prove this answer.';
+  }
 }

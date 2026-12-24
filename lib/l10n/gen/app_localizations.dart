@@ -16390,6 +16390,54 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Tipp auf eine Person oder ein rundes Zeichen, und du kümmerst dich darum.'**
   String get welt_hilfe_tun_handy;
+
+  /// Hinweis in einer Beschattung am PC, wie man jemandem folgt
+  ///
+  /// In de, this message translates to:
+  /// **'Klick auf {name}, und du gehst mit etwas Abstand hinterher.'**
+  String welt_hilfe_folgen_pc(String name);
+
+  /// Hinweis in einer Beschattung am Handy, wie man jemandem folgt
+  ///
+  /// In de, this message translates to:
+  /// **'Tipp auf {name}, und du gehst mit etwas Abstand hinterher.'**
+  String welt_hilfe_folgen_handy(String name);
+
+  /// Zettel, wenn in einer Beschattung etwas geschieht, das ein Foto wert ist
+  ///
+  /// In de, this message translates to:
+  /// **'Da geschieht etwas. Heb die Kamera!'**
+  String get beschattung_jetzt_bild;
+
+  /// Im Sucher: Die Person ist zu weit entfernt
+  ///
+  /// In de, this message translates to:
+  /// **'Zu weit weg, geh näher'**
+  String get beschattung_mangel_weit;
+
+  /// Im Sucher: Etwas steht zwischen Kamera und Person
+  ///
+  /// In de, this message translates to:
+  /// **'Etwas ist im Weg'**
+  String get beschattung_mangel_verdeckt;
+
+  /// Im Sucher: Die Person versteckt sich hinter einer Zeitung
+  ///
+  /// In de, this message translates to:
+  /// **'Die Zeitung verdeckt das Gesicht'**
+  String get beschattung_mangel_zeitung;
+
+  /// Im Sucher: Gleich geschieht etwas
+  ///
+  /// In de, this message translates to:
+  /// **'Warte auf den Augenblick'**
+  String get beschattung_mangel_warten;
+
+  /// Fotowand: Das gewählte Bild zeigt etwas anderes
+  ///
+  /// In de, this message translates to:
+  /// **'Darauf sieht man: {was}. Für diese Antwort reicht das nicht.'**
+  String beschattung_beweis_anderes(String was);
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

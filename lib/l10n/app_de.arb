@@ -8914,5 +8914,21 @@
   "welt_hilfe_tun_pc": "Klick auf eine Person oder ein rundes Zeichen, und du kümmerst dich darum. Stehst du daneben, geht auch:",
   "@welt_hilfe_tun_pc": {"description": "Zweiter Hinweis in der Spielwelt am PC; danach steht die Taste E"},
   "welt_hilfe_tun_handy": "Tipp auf eine Person oder ein rundes Zeichen, und du kümmerst dich darum.",
-  "@welt_hilfe_tun_handy": {"description": "Zweiter Hinweis in der Spielwelt am Handy"}
+  "@welt_hilfe_tun_handy": {"description": "Zweiter Hinweis in der Spielwelt am Handy"},
+  "welt_hilfe_folgen_pc": "Klick auf {name}, und du gehst mit etwas Abstand hinterher.",
+  "@welt_hilfe_folgen_pc": {"description": "Hinweis in einer Beschattung am PC, wie man jemandem folgt", "placeholders": {"name": {"type": "String"}}},
+  "welt_hilfe_folgen_handy": "Tipp auf {name}, und du gehst mit etwas Abstand hinterher.",
+  "@welt_hilfe_folgen_handy": {"description": "Hinweis in einer Beschattung am Handy, wie man jemandem folgt", "placeholders": {"name": {"type": "String"}}},
+  "beschattung_jetzt_bild": "Da geschieht etwas. Heb die Kamera!",
+  "@beschattung_jetzt_bild": {"description": "Zettel, wenn in einer Beschattung etwas geschieht, das ein Foto wert ist"},
+  "beschattung_mangel_weit": "Zu weit weg, geh näher",
+  "@beschattung_mangel_weit": {"description": "Im Sucher: Die Person ist zu weit entfernt"},
+  "beschattung_mangel_verdeckt": "Etwas ist im Weg",
+  "@beschattung_mangel_verdeckt": {"description": "Im Sucher: Etwas steht zwischen Kamera und Person"},
+  "beschattung_mangel_zeitung": "Die Zeitung verdeckt das Gesicht",
+  "@beschattung_mangel_zeitung": {"description": "Im Sucher: Die Person versteckt sich hinter einer Zeitung"},
+  "beschattung_mangel_warten": "Warte auf den Augenblick",
+  "@beschattung_mangel_warten": {"description": "Im Sucher: Gleich geschieht etwas"},
+  "beschattung_beweis_anderes": "Darauf sieht man: {was}. Für diese Antwort reicht das nicht.",
+  "@beschattung_beweis_anderes": {"description": "Fotowand: Das gewählte Bild zeigt etwas anderes", "placeholders": {"was": {"type": "String"}}}
 }
