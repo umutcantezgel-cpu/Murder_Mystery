@@ -10814,4 +10814,11 @@ class LDe extends L {
 
   @override
   String get solo_fluestern => 'Was man dir zuflüstert';
+
+  @override
+  String get handgriff_ding_lose =>
+      'Das lässt sich beiseiteschieben. Zieh daran.';
+
+  @override
+  String get handgriff_ding_nichts => 'Daran ist nichts Besonderes.';
 }

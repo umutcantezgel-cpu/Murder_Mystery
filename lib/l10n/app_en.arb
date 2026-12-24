@@ -3228,5 +3228,7 @@
   "beschattung_stern_fehlt": "Not in a picture yet: {was}",
   "beschattung_stern_gestutzt": "Noticed: {a}, started over: {b}",
   "befragung_naechste": "Choose the next person",
-  "solo_fluestern": "What they whisper to you"
+  "solo_fluestern": "What they whisper to you",
+  "handgriff_ding_lose": "This can be moved. Drag it aside.",
+  "handgriff_ding_nichts": "Nothing special about it."
 }

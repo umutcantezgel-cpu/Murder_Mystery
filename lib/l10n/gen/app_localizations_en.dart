@@ -10773,4 +10773,10 @@ class LEn extends L {
 
   @override
   String get solo_fluestern => 'What they whisper to you';
+
+  @override
+  String get handgriff_ding_lose => 'This can be moved. Drag it aside.';
+
+  @override
+  String get handgriff_ding_nichts => 'Nothing special about it.';
 }

@@ -9323,5 +9323,13 @@
   "solo_fluestern": "Was man dir zuflüstert",
   "@solo_fluestern": {
     "description": "Titel, wenn die Gäste dem Detektiv allein mit Bots einen Hinweis geben"
+  },
+  "handgriff_ding_lose": "Das lässt sich beiseiteschieben. Zieh daran.",
+  "@handgriff_ding_lose": {
+    "description": "Nahaufnahme: Antwort auf ein Ding, das man wegziehen kann"
+  },
+  "handgriff_ding_nichts": "Daran ist nichts Besonderes.",
+  "@handgriff_ding_nichts": {
+    "description": "Nahaufnahme: Antwort auf ein Ding ohne eigenen Satz"
   }
 }

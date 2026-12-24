@@ -17614,6 +17614,18 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Was man dir zuflüstert'**
   String get solo_fluestern;
+
+  /// Nahaufnahme: Antwort auf ein Ding, das man wegziehen kann
+  ///
+  /// In de, this message translates to:
+  /// **'Das lässt sich beiseiteschieben. Zieh daran.'**
+  String get handgriff_ding_lose;
+
+  /// Nahaufnahme: Antwort auf ein Ding ohne eigenen Satz
+  ///
+  /// In de, this message translates to:
+  /// **'Daran ist nichts Besonderes.'**
+  String get handgriff_ding_nichts;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {
