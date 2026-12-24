@@ -48,7 +48,7 @@ class Lade extends StatelessWidget {
         child: AlsBild(
           rand: 4,
           child: CustomPaint(
-            painter: _LadenMaler(dinge, rang, samen, e),
+            painter: _LadenMaler(dinge, rang, samen, e, MediaQuery.devicePixelRatioOf(context)),
             child: Padding(
               padding: EdgeInsets.only(top: 65 * e, bottom: 21 * e, left: 9 * e, right: 9 * e),
               child: Center(
@@ -77,10 +77,52 @@ const _nussbaum = Color(0xFF6B4128);
 const knaufFarben = [Color(0xFF5B4636), Color(0xFFC07843), Color(0xFFC3C9CF), Color(0xFFE3B346)];
 
 class _LadenMaler extends CustomPainter {
-  _LadenMaler(this.dinge, this.rang, this.samen, this.e);
+  _LadenMaler(this.dinge, this.rang, this.samen, this.e, this.dichte);
   final List<(String, Color?)> dinge;
   final int rang, samen;
-  final double e;
+  final double e, dichte;
+
+  /// Vier Bretter reichen für den ganzen Schrank. Jede Maserung hat Hunderte Striche, darum liegt sie als Bild bereit.
+  static const _bretter = 4;
+  static final _blenden = <(int, double, double), ui.Image>{};
+
+  /// So weit reicht das Bild über die Blende hinaus, damit ihr Schatten Platz hat.
+  static const _luft = 4.0;
+
+  ui.Image _blende(double b) {
+    final brett = samen % _bretter, fein = e * dichte;
+    if (_blenden.length > 24) _blenden.clear();
+    return _blenden.putIfAbsent((brett, b, fein), () {
+      final rekorder = ui.PictureRecorder();
+      _maleBlende(
+        Canvas(rekorder)
+          ..scale(fein)
+          ..translate(_luft, _luft - 60),
+        b,
+        brett,
+      );
+      final bild = rekorder.endRecording();
+      final fertig = bild.toImageSync(((b + 2 * _luft) * fein).ceil(), ((52 + 2 * _luft) * fein).ceil());
+      bild.dispose();
+      return fertig;
+    });
+  }
+
+  /// Die Blende ragt ein Stück über das Fach hinaus. Das Schild steckt in einem Messingrahmen.
+  static void _maleBlende(Canvas canvas, double b, int samen) {
+    final blende = Rect.fromLTWH(0, 60, b, 52), stift = Stift(canvas, samen);
+    maleHolz(stift, Path()..addRRect(RRect.fromRectAndRadius(blende, const Radius.circular(1.8))), _nussbaum, h: 1.6);
+    canvas
+      ..drawRect(Rect.fromLTWH(1, 60, b - 2, 1.3), Paint()..color = const Color(0x66FFD9A0))
+      ..drawRRect(RRect.fromRectAndRadius(blende.deflate(2.6), const Radius.circular(1)), Paint()..style = PaintingStyle.stroke..strokeWidth = 0.7..color = const Color(0x77000000))
+      ..drawRRect(RRect.fromRectAndRadius(blende.deflate(3.3), const Radius.circular(1)), Paint()..style = PaintingStyle.stroke..strokeWidth = 0.4..color = const Color(0x44FFD9A0));
+    final schild = Rect.fromLTWH(6, 64.5, b - 12, 33);
+    maleBlech(stift, Path()..addRRect(RRect.fromRectAndRadius(schild, const Radius.circular(2.2))), const Color(0xFFB98C3E), h: 0.5);
+    final papier = schild.deflate(2.2);
+    canvas
+      ..drawRect(papier, Paint()..shader = ui.Gradient.linear(papier.topLeft, papier.bottomRight, const [Color(0xFFF7EFDC), Color(0xFFE6D8B8)]))
+      ..drawRect(Rect.fromLTWH(papier.left, papier.top, papier.width, 1.4), Paint()..color = const Color(0x33000000));
+  }
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -111,21 +153,13 @@ class _LadenMaler extends CustomPainter {
       maleFundstueck(canvas, was, samen + i, farbe: farbe);
       canvas.restore();
     }
-    // Die Blende ragt ein Stück über das Fach hinaus.
-    final blende = Rect.fromLTWH(0, 60, b, 52);
-    final stift = Stift(canvas, samen);
-    maleHolz(stift, Path()..addRRect(RRect.fromRectAndRadius(blende, const Radius.circular(1.8))), _nussbaum, h: 1.6);
-    canvas
-      ..drawRect(Rect.fromLTWH(1, 60, b - 2, 1.3), Paint()..color = const Color(0x66FFD9A0))
-      ..drawRRect(RRect.fromRectAndRadius(blende.deflate(2.6), const Radius.circular(1)), Paint()..style = PaintingStyle.stroke..strokeWidth = 0.7..color = const Color(0x77000000))
-      ..drawRRect(RRect.fromRectAndRadius(blende.deflate(3.3), const Radius.circular(1)), Paint()..style = PaintingStyle.stroke..strokeWidth = 0.4..color = const Color(0x44FFD9A0));
-    // Das Schild steckt in einem Messingrahmen.
-    final schild = Rect.fromLTWH(6, 64.5, b - 12, 33);
-    maleBlech(stift, Path()..addRRect(RRect.fromRectAndRadius(schild, const Radius.circular(2.2))), const Color(0xFFB98C3E), h: 0.5);
-    final papier = schild.deflate(2.2);
-    canvas
-      ..drawRect(papier, Paint()..shader = ui.Gradient.linear(papier.topLeft, papier.bottomRight, const [Color(0xFFF7EFDC), Color(0xFFE6D8B8)]))
-      ..drawRect(Rect.fromLTWH(papier.left, papier.top, papier.width, 1.4), Paint()..color = const Color(0x33000000));
+    final brett = _blende(b), fein = e * dichte;
+    canvas.drawImageRect(
+      brett,
+      Offset.zero & Size(brett.width.toDouble(), brett.height.toDouble()),
+      Offset(-_luft, 60 - _luft) & Size(brett.width / fein, brett.height / fein),
+      Paint()..filterQuality = FilterQuality.low,
+    );
     // Der Knauf.
     final m = Offset(b / 2, 105.5), f = knaufFarben[rang];
     canvas
@@ -136,7 +170,7 @@ class _LadenMaler extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_LadenMaler alt) => alt.rang != rang || alt.samen != samen || alt.e != e || alt.dinge.length != dinge.length || alt.dinge.first != dinge.first;
+  bool shouldRepaint(_LadenMaler alt) => alt.rang != rang || alt.samen != samen || alt.e != e || alt.dichte != dichte || alt.dinge.length != dinge.length || alt.dinge.first != dinge.first;
 }
 
 Color? hexFarbe(String? hex) => hex == null ? null : Color(0xFF000000 | int.parse(hex, radix: 16));
