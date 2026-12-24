@@ -575,14 +575,14 @@ class _NotizbuchFensterState extends State<NotizbuchFenster> {
     );
   }
 
-  /// Zwei Plätze, und einer mehr, sobald sie voll sind. Am Handy stehen höchstens zwei nebeneinander, sonst
-  /// bleiben von jeder Notiz nur zwei Buchstaben.
+  /// Zwei Plätze, und einer mehr, sobald sie voll sind. Am Handy stehen höchstens zwei nebeneinander, am PC
+  /// drei: Bei mehr wird jeder Platz so schmal, dass von der Notiz das Ende fehlt.
   Widget _plaetze(L l, Set<String> verbinden) {
     final f = MFarben.von(context);
     final s = MSchrift.von(context);
     final breit = MRahmen.doppelseite(context);
     final voll = verbinden.toList();
-    final zahl = math.max(2, voll.length), jeReihe = breit ? zahl : 2;
+    final zahl = math.max(2, voll.length), jeReihe = breit && zahl <= 3 ? zahl : 2;
     Widget platz(int i) => Ablage<String>(
           nimmt: (d) => !verbinden.contains(d),
           onAblegen: _legeDazu,

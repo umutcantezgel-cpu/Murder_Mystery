@@ -1,3 +1,4 @@
+// ignore_for_file: invalid_use_of_visible_for_testing_member
 // Bilder der Zeitung: NUR=titel,kreuzwort GERAET=pc SPRACHE=en TAG=2026-12-24 flutter test --no-pub tool/bild/zeitung_test.dart
 // titel: die Seite, wie sie morgens daliegt; gelesen: mit Stempeln und Löchern; fertig: nach dem Kreuzworträtsel; mappe;
 // sammelband: die Hefte im Regal; heft: das vierte davon, mitten im Lesen.

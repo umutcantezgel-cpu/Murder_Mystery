@@ -398,7 +398,8 @@
      "text": "Ihn umdrehen, damit er gleichmäßig trocknet",
      "zeilen": [
       "Er wird dabei kleiner. Man kann zusehen. Du hängst ihn vorsichtig zurück und gehst zügig weiter."
-     ]
+     ],
+     "raetsel": "r_hut1"
     }
    ]
   },
@@ -1581,6 +1582,33 @@
     "tempo": 104,
     "ende": "„Frag mich nicht, woher ich komme“, singt Ruby. „Frag mich, wo ich morgen sing.“",
     "id": "r_lied"
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_hut1",
+   "art": "handgriff",
+   "titel": "Ein Hut mit Zitrone",
+   "text": [],
+   "hilfen": [
+    "Die dunklen Stellen sind nass. Dort darf er etwas länger am Feuer bleiben.",
+    "Nicht kreiseln. Langsam und gleichmäßig ist am schnellsten fertig."
+   ],
+   "geloest": [],
+   "szene": {
+    "titel": "Ein Hut mit Zitrone",
+    "auftrag": "Dreh Rubys Hut, bis er auf allen Seiten trocken ist.",
+    "handgriff": "trocknen",
+    "kleiner": [
+     "Einer Dame passt er jetzt nur noch, wenn sie ihn als Frisur versteht.",
+     "Jetzt wäre er etwas für eine Katze. Für eine, die sich nicht wehrt.",
+     "Er hält jetzt sehr gut ein Ei warm."
+    ],
+    "brenzlig": [
+     "Es riecht nach Tee, der zu lange nachgedacht hat. Dreh ihn weiter!",
+     "„Brennt da etwas?“, ruft Ruby. „Nein“, rufst du und drehst.",
+     "Doktor Szabó sieht kurz herüber. „Verbrennung ersten Grades“, sagt sie. „Er wird es überleben.“"
+    ]
    },
    "funde": {}
   },

@@ -1,3 +1,4 @@
+// ignore_for_file: invalid_use_of_visible_for_testing_member
 // Bildwerkstatt für Stores und Webseite: die Szenen der Store-Bilder in voller Auflösung, wie sie
 // auf Handy und Tablet aussehen. `tool/store/bilder.mjs` ruft das hier auf und setzt sie ins Bild.
 //   SPRACHE=en GERAET=handy NUR=verhoer,karte flutter test tool/bild/store_bild_test.dart

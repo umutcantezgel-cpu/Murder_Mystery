@@ -133,7 +133,7 @@ class BefragenState extends State<Befragen> with SingleTickerProviderStateMixin 
       case Gesichtlesen():
         _spiele(0);
       case null:
-        _miene = PortraitStimmung.freundlich;
+        _miene = spiel.schlussmiene;
         _spricht = true;
         _laut(spiel.schluss);
     }

@@ -262,32 +262,61 @@ Der Burgwart hat es heute Abend jedem erzählt: Kunibert ist seit neunzehnhunder
 Welche zwei Stellen sind für die Nacht wichtig?
 = Which two passages matter for tonight?
 
-@raetsel r_strom art=auswahl
+@raetsel r_strom art=handgriff
 # Zehn und nicht mehr
 = Ten and no more
-Die alte Sicherung schafft zehn. Alles darüber, und es knallt wieder. Welche vier Dinge dürfen an?
-= The old fuse can manage ten. Anything more and it’ll go bang again. Which four things may stay on?
-$ loesung: [1, 3, 4, 6]
-+optionen
-Die Lichterkette im Gewölbe braucht eins
-= The fairy lights in the vault need one
-Der Punschkessel braucht sieben
-= The punch urn needs seven
-Der Kühlschrank mit den Erbsen braucht drei
-= The fridge with the peas needs three
-Die Lampen auf der Treppe brauchen vier
-= The lamps on the stairs need four
-Die Heizstrahler brauchen acht
-= The heaters need eight
-Emres Verstärker braucht zwei
-= Emre’s amplifier needs two
+Vier Dinge sollen laufen. Bei mehr als zehn knallt es wieder.
+= Four things should be running. Anything over ten and it goes bang again.
+$ handgriff: "sicherungen"
+$ grenze: 10
+$ anzahl: 4
++verbraucher kette braucht=1
+# Lichterkette
+= Fairy lights
+Im Gewölbe geht die Lichterkette an. Die Nadel zuckt nur kurz, wie ein Augenlid.
+= In the vault the fairy lights come on. The needle only twitches, like an eyelid.
++verbraucher kessel braucht=7
+# Punschkessel
+= Punch urn
+Der Punschkessel blubbert sofort los, als hätte er die ganze Zeit nur Luft geholt. Die Nadel springt.
+= The punch urn starts bubbling at once, as if it had only been taking a breath all this time. The needle leaps.
++verbraucher kuehlschrank braucht=3
+# Kühlschrank
+= Fridge
+Der Kühlschrank mit den Erbsen schüttelt sich und summt dann, als wäre nichts gewesen.
+= The fridge with the peas gives a shudder and then hums as if nothing had happened.
++verbraucher treppe braucht=4
+# Treppe
+= Stairs
+Auf der Treppe wird es hell. Jemand ruft „Danke“. Jemand anderes ruft „Autsch“.
+= It gets light on the stairs. Somebody calls “Thank you”. Somebody else calls “Ouch”.
++verbraucher strahler braucht=8
+# Heizstrahler
+= Heaters
+Die Heizstrahler werden warm, und der ganze Kasten knistert. Adnan tritt einen Schritt zurück.
+= The heaters warm up, and the whole box crackles. Adnan takes a step back.
++verbraucher verstaerker braucht=2
+# Verstärker
+= Amplifier
+Emres Verstärker brummt. Gleich darauf brummt Emre.
+= Emre’s amplifier hums. Straight afterwards Emre hums.
++knall
+Es knallt. Zwanzig Leute sagen gleichzeitig „Ach“. Adnan findet noch eine Sicherung, rechte Tasche, unter einem halben Keks.
+= Bang. Twenty people say “Oh no” at the same time. Adnan finds another fuse, right pocket, under half a biscuit.
++knall
+Wieder dunkel. „War ich nicht“, ruft Emre aus dem Gewölbe.
+= Dark again. “Wasn’t me,” Emre calls from the vault.
++knall
+Die nächste Sicherung steckt in Adnans Schuh. Er fragt sich das auch.
+= The next fuse is in Adnan’s shoe. He’s wondering about that, too.
 ? Kessel und Heizstrahler sind die Vielfraße. Lass sie aus.
 = The urn and the heaters are the greedy ones. Leave them off.
-? Eins und drei und vier und zwei. Das passt genau.
-= One and three and four and two. It fits exactly.
+? Schalte alles einzeln ein und merk dir die Nadel. Eins und drei und vier und zwei, das passt genau.
+= Switch things on one at a time and remember the needle. One and three and four and two, that fits exactly.
 ? Lichterkette, Kühlschrank, Treppe, Verstärker.
 = Fairy lights, fridge, stairs, amplifier.
-! „Den Kühlschrank zuerst“, ruft der Burgwart von oben auf der Treppe. Niemand weiß, wie er dorthin gekommen ist. Diyar führt ihn zurück zum Sessel.
++ende
+„Den Kühlschrank zuerst“, ruft der Burgwart von oben auf der Treppe. Niemand weiß, wie er dorthin gekommen ist. Diyar führt ihn zurück zum Sessel.
 = “The fridge first,” calls the warden from the stairs. Nobody knows how he got there. Diyar leads him back to his armchair.
 
 // ------------------------------------------------------------- Gespräche

@@ -140,6 +140,45 @@ enum HandgriffArt {
   /// An einer alten Telefonvermittlung hineinhorchen, verbinden und kurbeln.
   vermittlung,
 
+  /// Einen schweren Regler am Mischpult hochschieben und die Nadel im Grünen halten.
+  regler,
+
+  /// Kaffee oder Tee einschenken, jede Tasse bis zum Strich.
+  einschenken,
+
+  /// Mit offenen Augen die Leiche spielen und nur blinzeln, wenn das rote Licht aus ist.
+  zwinkern,
+
+  /// Mit der Laterne eine Wand voller Bilderschrift absuchen.
+  bilderschrift,
+
+  /// Eingezogenen Gartenzwergen die Schilder umhängen, die zu ihnen passen.
+  zwerge,
+
+  /// Einen nassen Hut vor dem Ofen drehen, bis er überall trocken ist.
+  trocknen,
+
+  /// Zu zweit eine Torte auf einem Brett tragen, ohne dass sie rutscht.
+  tragen,
+
+  /// Den Streifen eines Temperaturschreibers zurückwickeln und Stellen darauf finden.
+  kurve,
+
+  /// Am Sicherungskasten ausprobieren, was zusammen laufen darf.
+  sicherungen,
+
+  /// Eine Taschenuhr aufmachen, in der richtigen Reihenfolge.
+  taschenuhr,
+
+  /// Kochen von Hand, nach einem Rezept, das jemand nur ungefähr verrät.
+  kochen,
+
+  /// Eine Maschine von Hand in Gang setzen, Teil für Teil.
+  maschine,
+
+  /// Eine Nummer vom Zettel erraten und auf einer Wählscheibe wählen.
+  waehlscheibe,
+
   /// Weichen stellen und Büchsen durch eine alte Rohrpost schicken.
   rohrpost,
 

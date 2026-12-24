@@ -329,7 +329,8 @@
      ],
      "wenn": [
       "ereignis:e_runde"
-     ]
+     ],
+     "raetsel": "r_kaffee9"
     }
    ]
   },
@@ -1720,6 +1721,40 @@
     "tempo": 88,
     "schwer": "leicht",
     "id": "r_tropfen"
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_kaffee9",
+   "art": "handgriff",
+   "titel": "Zwei Tassen, eine Kanne",
+   "text": [],
+   "hilfen": [
+    "Zieh die Kanne nach unten, dann neigt sie sich. Je leerer sie ist, desto weiter.",
+    "Lass los, kurz bevor der helle Strich erreicht ist."
+   ],
+   "geloest": [],
+   "szene": {
+    "titel": "Zwei Tassen, eine Kanne",
+    "auftrag": "Schenk beide ein, ganz ohne zu tropfen.",
+    "handgriff": "einschenken",
+    "ort": "stube",
+    "farbe": "blau",
+    "tassen": [
+     {
+      "id": "du",
+      "name": "Du",
+      "ziel": 0.6,
+      "text": "Deine ist nicht ganz voll. Du willst ja nur sitzen und warten."
+     },
+     {
+      "id": "marlies",
+      "name": "Marlies",
+      "ziel": 0.85,
+      "text": "Ihre ist fast voll. Wer viel zu sagen hat, braucht lange zum Austrinken."
+     }
+    ],
+    "verschuettet": "Ein Tropfen läuft außen am Sprung entlang. Die Kanne ist auch nicht mehr die Jüngste."
    },
    "funde": {}
   }

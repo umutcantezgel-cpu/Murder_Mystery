@@ -262,6 +262,7 @@
         "person": "conductor",
         "titel": "Die Fahrkarte, bitte",
         "auftrag": "Huber kennt jede Vorschrift. Und jede Ausnahme.",
+        "schlussmiene": "ruhig",
         "satz": "Er nimmt die Mütze ab, was er im Dienst nie tut. „Gegen Mitternacht“, sagt er, „bin ich an Abteil 7 vorbeigekommen.“",
         "schritte": [
           {"art": "ton", "text": "Huber hält die Hand auf. „Die Fahrkarte, bitte.“ Du hast sie ihm heute schon dreimal gezeigt.", "miene": "ruhig", "antworten": [{"text": "Sie kennen mich doch.", "gut": 1, "antwort": "„Ich kenne viele“, sagt er. „Fahrkarten kenne ich besser.“", "miene": "ruhig"}, {"text": "Der Zug steht. Wozu eine Fahrkarte?", "gut": 0, "antwort": "„Auch ein stehender Zug ist ein Zug“, sagt er, und man hört, wie sehr ihn das trifft.", "miene": "aergerlich"}, {"text": "Hier, bitte. Sie nehmen es sehr genau. Das gefällt mir.", "gut": 2, "antwort": "Er locht sie, obwohl kaum noch Platz ist. „Dreißig Jahre“, sagt er, und die Mütze sitzt gleich gerader. „Endlich fällt es jemandem auf.“", "miene": "freundlich"}]},
@@ -275,6 +276,7 @@
         "person": "student",
         "titel": "Rein theoretisch",
         "auftrag": "Lukas erklärt alles. Nur nicht, was er gesehen hat.",
+        "schlussmiene": "ruhig",
         "satz": "Er schlägt sein Reisebuch auf und legt den Finger an den Rand. „Beim Ruck“, sagt er. „Da habe ich hochgesehen.“",
         "schritte": [
           {"art": "ton", "text": "Lukas malt mit beiden Händen eine Kurve in die Luft. „Theoretisch kommt man bei Schnee immer durch. Praktisch sitzen wir hier.“", "miene": "freundlich", "antworten": [{"text": "Steht das auch in Ihrem Reisebuch?", "gut": 2, "antwort": "Er schiebt die Brille hoch und blättert. „Seite vierzig. Mit Zeichnung.“ Er zeigt sie dir. Der Zug darauf hat ein Gesicht.", "miene": "freundlich"}, {"text": "Und wo saßen Sie, rein praktisch?", "gut": 1, "antwort": "„Im Zug“, sagt er schnell. „Also, auf einem Sitz.“", "miene": "erschrocken"}, {"text": "Das interessiert hier niemanden.", "gut": 0, "antwort": "Die Hände sinken. Er setzt sich darauf, vielleicht auch, weil sie kalt sind.", "miene": "traurig"}]},
@@ -340,6 +342,7 @@
         "person": "conductor",
         "titel": "Nach Vorschrift",
         "auftrag": "Huber hat etwas übersehen. Mit Absicht.",
+        "schlussmiene": "traurig",
         "satz": "„Vorschrift ist Vorschrift“, sagt er. „Und ich habe eine gebrochen. Schreiben Sie es bitte klein.“",
         "schritte": [
           {"art": "schweigen", "text": "„Herr Brändli ist ein ruhiger Fahrgast“, sagt Huber. „Sehr ruhig. Ich habe nichts zu beanstanden.“", "miene": "ruhig", "sekunden": 7, "zeilen": ["„Sein Koffer ist auch ruhig.“", "„Schwer. Aber ruhig.“", "„Man sieht ja nicht in jeden Koffer.“"], "antwort": "„Dann wäre das ja erledigt“, sagt er und grüßt mit zwei Fingern an der Mütze.", "satz": "Er sieht auf seine Hand, als läge darin noch etwas. „Man gewöhnt sich daran“, sagt er. „Am Anfang ist es nur ein Kaffee.“"},
@@ -353,6 +356,7 @@
         "person": "waiter",
         "titel": "Im Salonwagen",
         "auftrag": "Morel war nachts im Salonwagen. Er schweigt höflich.",
+        "schlussmiene": "ruhig",
         "satz": "Er beugt sich vor, als wollte er nachschenken. „Ich war nicht allein im Wagen“, sagt er. „Und es ging nicht um die Wärme.“",
         "schritte": [
           {"art": "gesicht", "saetze": [{"text": "„Gegen halb eins räume ich immer die Gläser ab.“", "miene": "ruhig"}, {"text": "„Der Ofen im Salonwagen zieht seit Zürich schlecht.“", "miene": "ruhig"}, {"text": "„Wen ich dort treffe, vergesse ich sofort.“", "miene": "freundlich", "verrat": "misstrauisch"}, {"text": "„Das gehört in unserem Beruf zum guten Ton.“", "miene": "freundlich"}], "antwort": "„Jedenfalls bis zur Tür“, sagt er. „Danach fällt es mir leider immer wieder ein.“"},

@@ -760,6 +760,149 @@
     "Work the pedal and hold the blade to the stone."
    ],
    "was": "saege"
+  },
+  "regler": {
+   "name": [
+    "Mischpult",
+    "Mixing desk"
+   ],
+   "text": [
+    "Zieh Regler herunter, bis nur noch eine Stimme übrig ist.",
+    "Pull down the faders until only one voice is left."
+   ],
+   "was": "jukebox"
+  },
+  "waehlscheibe": {
+   "name": [
+    "Wählscheibe",
+    "Rotary dial"
+   ],
+   "text": [
+    "Finger hinein, drehen, loslassen. Früher hatte man Zeit.",
+    "Finger in, turn, let go. People used to have time."
+   ],
+   "was": "zettel"
+  },
+  "einschenken": {
+   "name": [
+    "Einschenken",
+    "Pouring"
+   ],
+   "text": [
+    "Genau bis zum Strich und keinen Tropfen mehr.",
+    "Exactly up to the line and not a drop more."
+   ],
+   "was": "teetasse"
+  },
+  "zwinkern": {
+   "name": [
+    "Nicht zwinkern",
+    "Don’t blink"
+   ],
+   "text": [
+    "Lieg still, solange die Kamera hinsieht.",
+    "Lie still while the camera is watching."
+   ],
+   "was": "filmrolle"
+  },
+  "bilderschrift": {
+   "name": [
+    "Bilderschrift",
+    "Picture writing"
+   ],
+   "text": [
+    "Such mit der Laterne, was an der Wand steht.",
+    "Use the lantern to find what the wall says."
+   ],
+   "was": "skarabaeus"
+  },
+  "zwerge": {
+   "name": [
+    "Zwölf Zwerge",
+    "Twelve gnomes"
+   ],
+   "text": [
+    "Jeder bekommt sein Schild, und jeder hat eine Meinung.",
+    "Everyone gets a sign, and everyone has an opinion."
+   ],
+   "was": "gartenzwerg"
+  },
+  "trocknen": {
+   "name": [
+    "Zum Trocknen",
+    "Drying off"
+   ],
+   "text": [
+    "Drehen, bevor es einläuft.",
+    "Turn it before it shrinks."
+   ],
+   "was": "scheit"
+  },
+  "tragen": {
+   "name": [
+    "Vorsichtig tragen",
+    "Handle with care"
+   ],
+   "text": [
+    "Zu zweit, im gleichen Schritt, und nichts darf kippen.",
+    "Two of you, in step, and nothing may tip over."
+   ],
+   "was": "torte"
+  },
+  "kurve": {
+   "name": [
+    "Messkurven",
+    "Readings"
+   ],
+   "text": [
+    "Spul zurück, bis die Linie sich verrät.",
+    "Wind back until the line gives itself away."
+   ],
+   "was": "papiere"
+  },
+  "sicherungen": {
+   "name": [
+    "Sicherungen",
+    "Fuses"
+   ],
+   "text": [
+    "Schalte, bis es hält. Oder bis es knallt.",
+    "Flip switches until it holds. Or until it bangs."
+   ],
+   "was": "sicherung"
+  },
+  "taschenuhr": {
+   "name": [
+    "Taschenuhren",
+    "Pocket watches"
+   ],
+   "text": [
+    "Deckel auf, und dann noch einen Deckel.",
+    "Open the lid, and then another lid."
+   ],
+   "was": "uhr"
+  },
+  "kochen": {
+   "name": [
+    "Am Herd",
+    "At the stove"
+   ],
+   "text": [
+    "Erst rühren, dann reden.",
+    "Stir first, talk later."
+   ],
+   "was": "zwiebel"
+  },
+  "maschine": {
+   "name": [
+    "Alte Maschinen",
+    "Old machines"
+   ],
+   "text": [
+    "Hahn, Klappe, Kurbel, Hebel. Aber in welcher Reihenfolge?",
+    "Tap, flap, crank, lever. But in which order?"
+   ],
+   "was": "schraube"
   }
  },
  "aufgaben": {

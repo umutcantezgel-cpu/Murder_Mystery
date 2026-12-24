@@ -10611,6 +10611,220 @@ class LEn extends L {
       'Turn the crank, always clockwise.';
 
   @override
+  String get handgriff_regler_hilfe =>
+      'Push the fader on the far right up slowly.';
+
+  @override
+  String get handgriff_regler_pfeift =>
+      'Too far! It’s whistling. Pull back a little.';
+
+  @override
+  String get handgriff_regler_nochmal =>
+      'The needle wasn’t in the green. Once more, nice and calmly.';
+
+  @override
+  String get handgriff_regler_tipp =>
+      'Up to the middle, then hold it steady. The needle should stay in the green.';
+
+  @override
+  String get handgriff_waehlen_hilfe =>
+      'Finger in the hole, turn it to the stop, let go.';
+
+  @override
+  String get handgriff_waehlen_anschlag =>
+      'Turn it right to the stop, or it doesn’t count.';
+
+  @override
+  String get handgriff_waehlen_falsch =>
+      'Wrong number. Read the note once more.';
+
+  @override
+  String get handgriff_einschenken_hilfe =>
+      'Hold the pot and pull down to tilt it. Fill each cup up to the line.';
+
+  @override
+  String get handgriff_einschenken_daneben =>
+      'That missed. Good thing there’s a cloth lying there.';
+
+  @override
+  String get handgriff_einschenken_voll =>
+      'Too full! Tap the cup and sip a little off.';
+
+  @override
+  String get handgriff_einschenken_tipp =>
+      'Up to the bright line, and then let go in time.';
+
+  @override
+  String get handgriff_zwinkern_hilfe =>
+      'Tap to blink. Just not while the red light is on.';
+
+  @override
+  String get handgriff_zwinkern_schnitt =>
+      'Cut! The corpse blinked. Once more from the top.';
+
+  @override
+  String get handgriff_zwinkern_tipp =>
+      'Blink at the very last moment, on the third little lamp.';
+
+  @override
+  String get handgriff_wandschrift_hilfe =>
+      'Drag the lantern across the wall. Tap what you are looking for.';
+
+  @override
+  String get handgriff_wandschrift_staub =>
+      'There is dust on it. Wipe it off with your finger.';
+
+  @override
+  String get handgriff_wandschrift_falsch => 'That isn’t it. Look closely.';
+
+  @override
+  String get handgriff_wandschrift_tipp =>
+      'Somewhere around here. Look closely.';
+
+  @override
+  String handgriff_wandschrift_stand(int n, int alle) {
+    return '$n of $alle';
+  }
+
+  @override
+  String get handgriff_zwerge_hilfe =>
+      'Tap the gnome the sign belongs to. Tap the sign for the next one.';
+
+  @override
+  String get handgriff_zwerge_falsch =>
+      'That isn’t his. He smiles all the same.';
+
+  @override
+  String get handgriff_trocknen_hilfe =>
+      'Drag the hat to turn it. The dark sides are still wet.';
+
+  @override
+  String get handgriff_trocknen_brenzlig =>
+      'Something is scorching. Keep turning, quickly!';
+
+  @override
+  String get handgriff_trocknen_tipp =>
+      'Wettest side to the fire. Don’t wait too long, and don’t spin it.';
+
+  @override
+  String get handgriff_tragen_hilfe =>
+      'Drag left or right to tilt the board. The cake slides that way.';
+
+  @override
+  String get handgriff_tragen_rutscht =>
+      'Stop! It’s slipping. Everybody stand still.';
+
+  @override
+  String get handgriff_tragen_tipp =>
+      'You get some help for a moment. Small movements, and early.';
+
+  @override
+  String get handgriff_kurve_hilfe =>
+      'Drag the paper up and the night runs backwards. Tap the place the note is talking about.';
+
+  @override
+  String get handgriff_kurve_anders =>
+      'Something happened here, too. But not that.';
+
+  @override
+  String get handgriff_sicherungen_hilfe =>
+      'Tap a switch and watch the needle. In the orange zone the fuse gets hot.';
+
+  @override
+  String get handgriff_sicherungen_knall => 'Bang. Screw in a new fuse.';
+
+  @override
+  String get handgriff_sicherungen_drehen =>
+      'Drag in a circle around the fuse. First the old one out, then the new one in.';
+
+  @override
+  String get handgriff_taschenuhr_hilfe =>
+      'Take hold of whatever comes first. Then pull, pry or turn in circles, always anticlockwise.';
+
+  @override
+  String get handgriff_taschenuhr_zufrueh =>
+      'Not yet. Something else comes first.';
+
+  @override
+  String get handgriff_taschenuhr_eile => 'Slower. Click by click.';
+
+  @override
+  String get handgriff_kochen_hilfe =>
+      'Take whatever goes in first and bring it to the pot. Tapping works too.';
+
+  @override
+  String get handgriff_kochen_schneiden =>
+      'Draw the knife downwards, cut by cut.';
+
+  @override
+  String get handgriff_kochen_ruehren => 'Stir in circles. Not too fast.';
+
+  @override
+  String get handgriff_kochen_kneten =>
+      'Push the dough away in long strokes, each time in a different direction.';
+
+  @override
+  String get handgriff_kochen_formen =>
+      'Lay the flat loaves side by side on the hot plate.';
+
+  @override
+  String get handgriff_kochen_spaeter => 'That comes later.';
+
+  @override
+  String get handgriff_kochen_erst => 'Stir first.';
+
+  @override
+  String get handgriff_kochen_erst_kneten => 'Knead first.';
+
+  @override
+  String get handgriff_kochen_eile => 'Slower. It\'s splashing.';
+
+  @override
+  String get handgriff_kochen_brennt => 'Stir! It\'s sticking.';
+
+  @override
+  String get handgriff_kochen_weint =>
+      'You can\'t see a thing. Wait until the tears have dried.';
+
+  @override
+  String get handgriff_kochen_nachsehen => 'No peeking.';
+
+  @override
+  String handgriff_kochen_naechstes(String was) {
+    return 'Next: $was.';
+  }
+
+  @override
+  String get handgriff_maschine_hilfe =>
+      'Take hold of a part and move it the way it wants to go. Tapping works too.';
+
+  @override
+  String get handgriff_maschine_spaeter =>
+      'Not yet. Something else comes first.';
+
+  @override
+  String get handgriff_maschine_eile =>
+      'Slowly. This thing is older than you are.';
+
+  @override
+  String get handgriff_maschine_laeuten => 'One at a time.';
+
+  @override
+  String get handgriff_maschine_lahm =>
+      'Put your back into it, and don\'t let go.';
+
+  @override
+  String get handgriff_maschine_ungeduld => 'Hands off. Now you have to wait.';
+
+  @override
+  String get handgriff_maschine_zukurz =>
+      'Too soon. It is still hanging in mid-air.';
+
+  @override
+  String get handgriff_maschine_zuweit =>
+      'Too late. It bumps and springs back.';
+
+  @override
   String get handgriff_schere_hilfe =>
       'Pick up the scissors, set them down at the start and guide them slowly along the line.';
 

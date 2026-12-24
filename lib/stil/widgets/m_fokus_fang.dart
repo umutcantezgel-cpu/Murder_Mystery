@@ -50,14 +50,15 @@ abstract final class MFokus {
     return karte ?? knopf;
   }
 
-  /// Der freie Knopf unter [bereich], der [mitte] am nächsten liegt.
-  static FocusNode? naechster(FocusNode bereich, Offset mitte) {
+  /// Der freie Knopf unter [bereich], der [mitte] am nächsten liegt. Ohne [nebensachen] zählen
+  /// Vorleseknopf, Schalter und Schließen nicht mit.
+  static FocusNode? naechster(FocusNode bereich, Offset mitte, {bool nebensachen = true}) {
     FocusNode? bester;
     var weite = double.infinity;
     for (final k in bereich.traversalDescendants) {
       if (k is FocusScopeNode || inSzene(k) || !(k.context?.mounted ?? false)) continue;
       final art = _art(k);
-      if (art is RahmenKnopf && art.gesperrt) continue;
+      if (art is RahmenKnopf && art.gesperrt || !nebensachen && art is RahmenNebensache) continue;
       final d = k.rect.center - mitte;
       // Untereinander liegt meist, was zusammengehört: quer zählt nur halb.
       final w = d.dy.abs() + d.dx.abs() / 2;

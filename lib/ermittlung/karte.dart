@@ -384,6 +384,12 @@ class ErmittlungsKarte extends WeltSzene implements GefuehrteSzene, SzenenEbenen
   /// Kachel eines Möbels oder einer Tür, an der man es benutzt.
   (int, int)? dingKachel(String id) => _dinge.entries.where((e) => e.value.id == id).firstOrNull?.key;
 
+  /// Fehlt es noch, weil sein Raum oder es selbst erst im Lauf des Kapitels dazukommt?
+  bool dingFehlt(String id) {
+    final g = daten.kanon.graph, tuer = g.tueren[id], platz = g.einrichtung[id];
+    return {id, tuer?.von, tuer?.nach, if (platz != null) g.raumAn(platz.x + 0.5, platz.y + 0.5)?.id}.any(_fort.contains);
+  }
+
   /// Wie es heißt und wo es steht: Vier Gaslampen unterscheidet nur ihr Zimmer.
   String dingName(String id) {
     final k = dingKachel(id);
@@ -481,6 +487,9 @@ class ErmittlungsKarte extends WeltSzene implements GefuehrteSzene, SzenenEbenen
   /// Geht weder auf noch an: Man sieht es sich einmal an und weiß dann, was damit ist.
   static bool _nurAnzusehen(PropDef? p) => p != null && !DingOeffnung.kann(p) && !_lichter.contains(p.type);
 
+  /// Gibt es daran noch etwas zu lesen?
+  bool _erzaehltNoch(String id) => !stand.weiss('ding:$id') && (stand.kapitel.dinge[id]?.zeilen.isNotEmpty ?? false);
+
   DingStand? _dingStand(({String id, String name, PropDef? moebel}) d) {
     if (stand.verschlossen(d.id)) return DingStand.verschlossen;
     final anders = stand.umgelegt(d.id);
@@ -499,14 +508,14 @@ class ErmittlungsKarte extends WeltSzene implements GefuehrteSzene, SzenenEbenen
   @override
   ({String name, String aktion})? dingAktion(int x, int y) {
     final d = _still ? null : _dinge[(x, y)];
-    if (d == null || _bleibtOffen(d)) return null;
+    if (d == null || _bleibtOffen(d) && !_erzaehltNoch(d.id)) return null;
     final s = _dingStand(d), l = oberflaeche, p = d.moebel;
     if (_nurAnzusehen(p) && stand.weiss('ding:${d.id}')) return null;
     return (
       name: d.name,
       aktion: switch (s) {
         DingStand.verschlossen => l.ermittlung_ding_probieren,
-        _ when _nurAnzusehen(p) => l.altstadt_ansehen,
+        _ when _nurAnzusehen(p) || _bleibtOffen(d) => l.altstadt_ansehen,
         _ when p != null && !DingOeffnung.kann(p) => s == DingStand.aus ? l.ermittlung_ding_licht_an : l.ermittlung_ding_licht_aus,
         DingStand.offen => p != null && _weich.contains(p.type) ? l.ermittlung_ding_aufraeumen : l.ermittlung_ding_schliessen,
         _ => p != null && _weich.contains(p.type) ? l.ermittlung_ding_nachsehen : l.ermittlung_ding_oeffnen,
@@ -517,7 +526,7 @@ class ErmittlungsKarte extends WeltSzene implements GefuehrteSzene, SzenenEbenen
   @override
   void benutzeDing(int x, int y) {
     final d = _still || entsorgt ? null : _dinge[(x, y)];
-    if (d == null || _bleibtOffen(d)) return;
+    if (d == null || _bleibtOffen(d) && !_erzaehltNoch(d.id)) return;
     final e = stand.benutze(d.id);
     if (e.zeilen.isEmpty && e.neu.isEmpty) return;
     if (!stand.verschlossen(d.id)) dingKlingt(stand.kapitel.id, d.id);

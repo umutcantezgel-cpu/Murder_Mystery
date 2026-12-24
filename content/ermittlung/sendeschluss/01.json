@@ -291,7 +291,8 @@
      "text": "Dich hineinsetzen",
      "zeilen": [
       "„Augen offen lassen!“, ruft Enzo. „Sie sind tot, aber Sie sind neugierig!“ Aus einem Lautsprecher zählt Voss rückwärts, drei, zwei, eins."
-     ]
+     ],
+     "raetsel": "r_tot1"
     }
    ]
   },
@@ -508,7 +509,8 @@
      ],
      "wenn": [
       "ereignis:e_acht"
-     ]
+     ],
+     "raetsel": "r_kaffee1"
     }
    ]
   }
@@ -1601,6 +1603,51 @@
  ],
  "raetsel": [
   {
+   "id": "r_tot1",
+   "art": "handgriff",
+   "titel": "Lord Ashcombe ist tot",
+   "text": [],
+   "hilfen": [
+    "Deine eigene Liste, Punkt eins: Ein Toter blinzelt nicht. Vorher darf er so oft, wie er will.",
+    "Drei Lämpchen zählen an. Blinzle beim dritten, dann reicht es für die ganze Aufnahme."
+   ],
+   "geloest": [],
+   "szene": {
+    "titel": "Lord Ashcombe ist tot",
+    "auftrag": "Ein Toter blinzelt nicht, solange das rote Licht brennt.",
+    "handgriff": "zwinkern",
+    "leute": [
+     "bruno",
+     "enzo"
+    ],
+    "einstellungen": [
+     {
+      "sek": 3.4,
+      "text": "„Nur für die Kamera“, sagt Bruno. „Sie sind sehr überzeugend. Fast ein bisschen zu sehr.“",
+      "gut": "„Gestorben“, sagt Voss aus dem Lautsprecher. So sagt man hier, wenn etwas geglückt ist."
+     },
+     {
+      "sek": 4.8,
+      "stoert": "staub",
+      "text": "Enzo wischt noch schnell eine Lampe ab. Alles, was darauf lag, liegt jetzt in der Luft.",
+      "gut": "„Auch gestorben. Wer hat da eben gehustet? Das war nicht im Text.“"
+     },
+     {
+      "sek": 5.8,
+      "stoert": "fliege",
+      "text": "Eine Fliege landet auf deiner Nase. Sie hat das Drehbuch nicht gelesen.",
+      "gut": "„Gestorben! Die Fliege bleibt drin“, sagt Voss. „Die war gut.“"
+     }
+    ],
+    "schnitt": [
+     "„Schnitt!“, ruft Voss. „Die Leiche hat geblinzelt.“ Jemand in der Kulisse kichert.",
+     "„Noch einmal!“ Bruno zuckt mit den Schultern. „Der echte Lord Ashcombe blinzelt auch immer“, sagt er.",
+     "„Schnitt. Denken Sie an etwas Schönes“, sagt Enzo. „Aber nicht zu schön. Sie sind ja tot.“"
+    ]
+   },
+   "funde": {}
+  },
+  {
    "id": "r_geraeusche",
    "art": "handgriff",
    "titel": "Das Band von der Probe",
@@ -1863,6 +1910,41 @@
     "tempo": 80,
     "schwer": "leicht",
     "id": "r_pause"
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_kaffee1",
+   "art": "handgriff",
+   "titel": "Kaffee für zwei",
+   "text": [],
+   "hilfen": [
+    "Zieh die Kanne nach unten, dann neigt sie sich. Lass los, kurz bevor der Strich erreicht ist.",
+    "Zu voll? Tipp den Becher an und trink einen Schluck ab."
+   ],
+   "geloest": [],
+   "szene": {
+    "titel": "Kaffee für zwei",
+    "auftrag": "Schenk zwei Becher ein, bevor die Türen zugehen.",
+    "handgriff": "einschenken",
+    "uhr": "20:10",
+    "farbe": "silber",
+    "tassen_farbe": "gruen",
+    "tassen": [
+     {
+      "id": "du",
+      "name": "Für dich",
+      "ziel": 0.75,
+      "text": "Der Kaffee ist so dünn, dass man den Boden sieht. Die Nacht wird lang genug."
+     },
+     {
+      "id": "jemand",
+      "name": "Für irgendwen",
+      "ziel": 0.75,
+      "text": "Irgendjemand setzt sich immer."
+     }
+    ],
+    "verschuettet": "Neben den Schnittchen liegt noch ein Zettel. „Der Lappen hängt links“, steht darauf."
    },
    "funde": {}
   }

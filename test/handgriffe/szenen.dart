@@ -473,6 +473,255 @@ const sesselSzene = <String, Object?>{
   ],
 };
 
+/// Eine Nummer, die jemand lieber umschrieben hat.
+const waehlSzene = <String, Object?>{
+  'handgriff': 'waehlscheibe',
+  'id': 'waehlscheibe',
+  'titel': 'Die Nummer vom Schloss',
+  'auftrag': 'Lies den Zettel und wähl.',
+  'nummer': '2410',
+  'farbe': 'grau',
+  'zettel': ['Zwei Türme, vier Ecken,', 'ein Herr, null Geduld.'],
+  'falsch': ['Der Zahnarzt.', 'Die Zeitansage.'],
+};
+
+/// Drei Maschinen, je eine Anleitung.
+const notstromSzene = <String, Object?>{
+  'handgriff': 'maschine',
+  'bild': 'notstrom',
+  'id': 'notstrom',
+  'titel': 'Notstrom',
+  'auftrag': 'Bring das Aggregat in Gang.',
+  'anfang': 'Es ist dunkel.',
+  'schritte': [
+    {'id': 'hahn', 'art': 'drehen', 'mal': 2, 'text': 'Hahn auf.'},
+    {'id': 'klappe', 'text': 'Klappe auf.', 'frueh': 'Erst trinken.'},
+    {'id': 'kurbel', 'art': 'kurbeln', 'mal': 3, 'kraeftig': true, 'text': 'Dreimal.', 'gut': 'Er läuft.'},
+    {'id': 'hebel', 'text': 'Hebel hoch.', 'frueh': 'Erst husten.'},
+    {'id': 'zaehlen', 'teil': 'hebel', 'art': 'warten', 'sek': 5},
+  ],
+};
+const seilbahnSzene = <String, Object?>{
+  'handgriff': 'maschine',
+  'bild': 'seilbahn',
+  'id': 'seilbahn',
+  'titel': 'Seilbahn',
+  'auftrag': 'Hol die Gondel herunter.',
+  'schritte': [
+    {'id': 'riegel', 'text': 'Riegel lösen.'},
+    {'id': 'glocke', 'art': 'laeuten', 'mal': 3, 'text': 'Dreimal läuten.'},
+    {'id': 'antwort', 'teil': 'glocke', 'art': 'warten', 'sek': 6, 'text': 'Warten.'},
+    {'id': 'auf', 'teil': 'bremse', 'langsam': true, 'text': 'Bremse auf.', 'frueh': 'Noch nicht.'},
+    {'id': 'zu', 'teil': 'bremse', 'art': 'halten', 'nach': 0, 'bei': 112, 'text': 'Bremse zu.'},
+  ],
+  'rufe': [
+    {'id': 'zukurz', 'text': 'Suppe.'},
+    {'id': 'zuweit', 'text': 'Rums.'},
+    {'id': 'ungeduld', 'text': 'Das Kreuzchen.'},
+  ],
+};
+const aufzugSzene = <String, Object?>{
+  'handgriff': 'maschine',
+  'bild': 'aufzug',
+  'id': 'aufzug',
+  'titel': 'Aufzug',
+  'auftrag': 'Kurbel jemanden nach oben.',
+  'schritte': [
+    {'id': 'kurbel', 'text': 'Kurbel einstecken.'},
+    {'id': 'auf', 'teil': 'bremse', 'text': 'Bremse auf.', 'frueh': 'Erst die Kurbel.'},
+    {'id': 'welle', 'art': 'kurbeln', 'mal': 10, 'text': 'Kurbeln.', 'gut': 'Halt!', 'frueh': 'Klemmt.'},
+    {'id': 'zu', 'teil': 'bremse', 'nach': 0, 'text': 'Bremse zu.'},
+    {'id': 'tuer', 'text': 'Tür auf.', 'frueh': 'Finger weg.'},
+  ],
+};
+
+/// Zwiebelbrot: schneiden, streuen, gießen, kneten, formen, zudecken.
+const kochenSzene = <String, Object?>{
+  'handgriff': 'kochen',
+  'id': 'kochen',
+  'titel': 'Zwiebelbrot',
+  'auftrag': 'Back das Brot, bevor alle verhungern.',
+  'gefaess': 'schuessel',
+  'ort': 'zelt',
+  'anfang': 'Alle sehen dir zu.',
+  'schritte': [
+    {'id': 'zwiebeln', 'tat': 'schneiden', 'anzahl': 3, 'name': 'Zwiebeln', 'text': 'Drei Zwiebeln.', 'gut': 'Alle weinen.'},
+    {'id': 'mehl', 'tat': 'streuen', 'name': 'Mehl', 'text': 'Mehl und Wasser.', 'frueh': 'Noch kein Mehl.'},
+    {'id': 'wasser', 'tat': 'giessen', 'mit': true, 'name': 'Wasser', 'text': 'Mehl und Wasser.'},
+    {'id': 'kneten', 'tat': 'kneten', 'runden': 8, 'text': 'Kneten.', 'gut': 'Glatt.'},
+    {'id': 'platte', 'tat': 'formen', 'anzahl': 8, 'name': 'Eisenplatte', 'text': 'Acht Fladen.', 'frueh': 'Noch keine Platte.'},
+    {'id': 'deckel', 'tat': 'deckel', 'sek': 4, 'name': 'Deckel', 'text': 'Deckel darauf.', 'gut': 'Fertig.'},
+  ],
+  'rufe': [
+    {'id': 'nachsehen', 'text': 'Finger weg.'},
+    {'id': 'weint', 'text': 'Du siehst nichts.'},
+  ],
+};
+
+/// Eine Taschenuhr von hinten, fünf Schritte bis zum leeren Gehäuse.
+const taschenuhrSzene = <String, Object?>{
+  'handgriff': 'taschenuhr',
+  'id': 'taschenuhr',
+  'titel': 'Eine Uhr aufmachen',
+  'auftrag': 'Öffne die Uhr, ohne dass die Feder erschrickt.',
+  'anfang': 'Sie tickt wieder.',
+  'schritte': [
+    {'id': 'krone', 'text': 'Die Krone herausziehen.', 'gut': 'Still.'},
+    {'id': 'deckel', 'text': 'Den Deckel anheben.', 'gut': 'Klack.'},
+    {'id': 'feder', 'text': 'Die Feder entspannen.', 'gut': 'Sie schläft.'},
+    {'id': 'schrauben', 'text': 'Die Schrauben lösen.', 'gut': 'Alle drei.'},
+    {'id': 'werk', 'text': 'Das Werk herausheben.', 'gut': 'Leer.'},
+  ],
+  'zufrueh': {'deckel': 'Sie tickt noch.', 'schrauben': 'Die Feder ist wach.', 'werk': 'Es hängt fest.', 'eile': 'Langsam.'},
+};
+
+/// Sechs Dinge wollen Strom, vier dürfen.
+const sicherungsSzene = <String, Object?>{
+  'handgriff': 'sicherungen',
+  'id': 'sicherungen',
+  'titel': 'Zehn und nicht mehr',
+  'auftrag': 'Vier Dinge sollen laufen, ohne dass es knallt.',
+  'grenze': 10,
+  'anzahl': 4,
+  'knall': ['Es knallt.', 'Es knallt noch einmal.'],
+  'verbraucher': [
+    {'id': 'kette', 'name': 'Lichterkette', 'braucht': 1, 'text': 'Oh.'},
+    {'id': 'kessel', 'name': 'Punschkessel', 'braucht': 7, 'text': 'Es blubbert.'},
+    {'id': 'kuehlschrank', 'name': 'Kühlschrank', 'braucht': 3, 'text': 'Er schüttelt sich.'},
+    {'id': 'treppe', 'name': 'Treppe', 'braucht': 4, 'text': 'Es wird hell.'},
+    {'id': 'strahler', 'name': 'Heizstrahler', 'braucht': 8, 'text': 'Es knistert.'},
+    {'id': 'verstaerker', 'name': 'Verstärker', 'braucht': 2, 'text': 'Er brummt.'},
+  ],
+};
+
+/// Ein Tag und eine Nacht auf der Rolle eines Temperaturschreibers.
+const kurvenSzene = <String, Object?>{
+  'handgriff': 'kurve',
+  'id': 'kurve',
+  'titel': 'Was die Nadel weiß',
+  'auftrag': 'Steck die Fähnchen an die richtigen Stellen.',
+  'von': 14,
+  'bis': 31,
+  'falsch': ['Da war es einfach nur warm.'],
+  'merkmale': [
+    {'id': 'handschuhe', 'art': 'dellen', 'um': 15.5, 'lang': 1.5, 'tief': 0.18, 'n': 3, 'name': 'Handschuhe', 'text': 'Drei nasse Handschuhe, einer nach dem anderen.', 'gut': 'Für jeden eine Delle.'},
+    {'id': 'staub', 'art': 'krakel', 'um': 20.5, 'lang': 0.5, 'tief': 0.16, 'name': 'Staubtuch', 'text': 'Jemand hat das Kästchen abgestaubt.', 'gut': 'Sie ist kitzlig.'},
+    {'id': 'nacht', 'art': 'stufe', 'um': 22, 'lang': 0.3, 'tief': 0.14, 'gut': 'Hier wurde zurückgedreht.'},
+    {'id': 'kalt', 'art': 'absturz', 'um': 27, 'lang': 0.34, 'tief': 0.42, 'name': 'Kalt!', 'text': 'Wo wurde es im ganzen Haus kalt?', 'gut': 'Um drei.'},
+  ],
+};
+
+/// Eine Torte mit Zinnen, zu zweit durch die ganze Burg.
+const trageSzene = <String, Object?>{
+  'handgriff': 'tragen',
+  'id': 'tragen',
+  'titel': 'Drei Stockwerke',
+  'auftrag': 'Trag die Torte hinüber, ohne dass sie rutscht.',
+  'mit': 'enzo',
+  'rutscht': ['Halt!', 'Noch einmal halt!'],
+  'weg': [
+    {'art': 'gerade', 'sek': 3, 'text': 'Hoch.'},
+    {'art': 'links', 'sek': 4.5, 'text': 'Links herum.'},
+    {'art': 'stufe', 'sek': 4, 'text': 'Stufen.'},
+    {'art': 'tuer', 'sek': 5, 'text': 'Nicht atmen.'},
+    {'art': 'rechts', 'sek': 4.5, 'text': 'Rechts herum.'},
+    {'art': 'beine', 'sek': 5, 'text': 'Beine!'},
+    {'art': 'gerade', 'sek': 3},
+  ],
+};
+
+/// Ein Hut, der in einer Teekanne gelandet ist.
+const trockenSzene = <String, Object?>{
+  'handgriff': 'trocknen',
+  'id': 'trocknen',
+  'titel': 'Der Hut am Ofen',
+  'auftrag': 'Dreh den Hut, bis er überall trocken ist.',
+  'brenzlig': ['Es riecht nach Toast.', 'Schon wieder.'],
+  'kleiner': ['Ein Kinderhut.', 'Ein Katzenhut.', 'Ein Eierwärmer.'],
+};
+
+/// Zwölf Zwerge ohne Schild. Drei davon haben dieselbe Nummer auf dem Fuß.
+const zwergeSzene = <String, Object?>{
+  'handgriff': 'zwerge',
+  'id': 'zwerge',
+  'titel': 'Zwölf Schilder',
+  'auftrag': 'Häng jedem Zwerg sein Schild um.',
+  'falsch': ['Das passt nicht.', 'Das auch nicht.'],
+  'zwerge': [
+    {'id': 'angelt', 'nr': 8, 'text': 'Fischt ohne Gewässer.', 'gut': 'Der Fisch ist aus Gips.'},
+    {'id': 'winkt', 'nr': 22, 'text': 'Unerlaubtes Winken.'},
+    {'id': 'pilz', 'nr': 5, 'text': 'Dauersitz ohne Baugenehmigung.'},
+    {'id': 'trompetet', 'nr': 17, 'text': 'Hält die Mittagsruhe nicht ein.'},
+    {'id': 'zunge', 'nr': 22, 'text': 'Hat dem Vorsitzenden die Zunge gezeigt.'},
+    {'id': 'bart', 'nr': 11, 'text': 'Überschreitet die erlaubte Wuchshöhe.'},
+    {'id': 'ruecken', 'nr': 3, 'text': 'Kehrt dem Vorsitzenden den Rücken zu.'},
+    {'id': 'giesst', 'nr': 29, 'text': 'Gießt vor acht Uhr abends.'},
+    {'id': 'dritter', 'nr': 22, 'text': 'Dritter Zwerg in einem Garten.'},
+    {'id': 'schlaeft', 'nr': 14, 'text': 'Hält die Mittagsruhe den ganzen Tag ein.'},
+    {'id': 'farbe', 'nr': 6, 'text': 'Farbe nicht genehmigt.'},
+    {'id': 'liest', 'nr': 26, 'text': 'Liest die Blattlaus.'},
+  ],
+};
+
+/// Dreimal dasselbe Zeichen, einmal davon unter Staub.
+const bilderschriftSzene = <String, Object?>{
+  'handgriff': 'bilderschrift',
+  'id': 'bilderschrift',
+  'titel': 'Die Wand mit dem Fluch',
+  'auftrag': 'Such das runde Zeichen mit dem Büschel.',
+  'gesucht': 'zwiebel',
+  'wand':
+      'vogel,schilf,welle,tuer,auge,mund,eule,zwiebel,korb,arm,schilf,sonne,brot,welle,knospe,schlange,bein,topf,feder,kaefer,mund,welle*,schleife,vogel,'
+      'topf,arm,sonne,schilf,zwiebel*,tuer,auge,eule,welle,korb,knospe,brot,schlange,mund,topf*,feder,bein,schilf,sonne,vogel,zwiebel,tuer,welle,kaefer',
+  'zeichen': [
+    {'id': 'vogel', 'text': 'Ein Vogel.'},
+    {'id': 'topf', 'text': 'Ein Topf.'},
+  ],
+  'funde': ['Das erste.', 'Das zweite.', 'Das dritte.'],
+};
+
+/// Lord Ashcombe ist tot. Er darf nur nicht blinzeln.
+const zwinkerSzene = <String, Object?>{
+  'handgriff': 'zwinkern',
+  'id': 'zwinkern',
+  'titel': 'Lord Ashcombe ist tot',
+  'auftrag': 'Nicht blinzeln, solange das rote Licht brennt.',
+  'leute': ['bruno', 'enzo'],
+  'schnitt': ['Schnitt!', 'Noch einmal!'],
+  'einstellungen': [
+    {'sek': 3.4, 'text': 'Ruhe bitte.', 'gut': 'Gestorben.'},
+    {'sek': 4.6, 'stoert': 'staub', 'text': 'Staub rieselt.'},
+    {'sek': 5.6, 'stoert': 'fliege', 'text': 'Eine Fliege.'},
+  ],
+};
+
+/// Eine für dich und eine für den, der reden soll. Die zweite ist sehr voll.
+const einschenkSzene = <String, Object?>{
+  'handgriff': 'einschenken',
+  'id': 'einschenken',
+  'titel': 'Zwei Tassen',
+  'auftrag': 'Schenk beide ein.',
+  'ort': 'diner',
+  'kanne': 'glas',
+  'verschuettet': 'Marcy reicht dir einen Lappen.',
+  'tassen': [
+    {'id': 'du', 'name': 'Du', 'ziel': 0.7, 'text': 'Eine für dich.'},
+    {'id': 'gast', 'name': 'Wer reden will', 'ziel': 0.9, 'text': 'Und eine für den Hocker daneben.'},
+  ],
+};
+
+/// Kurz vor elf. Der letzte Regler ist ein Mikrofon.
+const reglerSzene = <String, Object?>{
+  'handgriff': 'regler',
+  'id': 'regler',
+  'titel': 'Regler zwölf',
+  'auftrag': 'Hören und dann schieben.',
+  'schilder': ['3', '5', '8', '9', '12'],
+  'hoert': 'Da ist sie.',
+  'pfeift': 'Es pfeift im ganzen Haus.',
+  'nochmal': 'Die Uhr geht vor.',
+};
+
 /// Zwei wollen verbunden werden, einer will nur, dass jemand zuhört. Danach ruft man selbst an.
 const schrankSzene = <String, Object?>{
   'handgriff': 'vermittlung',

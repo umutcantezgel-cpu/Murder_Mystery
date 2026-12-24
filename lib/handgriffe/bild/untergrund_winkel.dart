@@ -130,7 +130,10 @@ extension _Winkel on Untergrund {
   void _handschuhfach() {
     const f = Color(0xFF3B3A42);
     final d = _wandstaerke, loch = _eck(innen, d * 0.9);
-    final ring = verschneide(PathOperation.difference, _eck(alles.inflate(1)), loch);
+    final ring = Path()
+      ..fillType = PathFillType.evenOdd
+      ..addRect(alles.inflate(1))
+      ..addPath(loch, Offset.zero);
     c.drawPath(ring, Paint()..shader = LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [ton(f, 0.12), f, ton(f, -0.3), ton(f, 0.05)], stops: const [0, 0.12, 0.88, 1]).createShader(alles));
     s.koernung(ring, (b * h * 1.6).round(), const Color(0x24FFFFFF), const Color(0x40000000), r: 0.12);
     s.linie(loch, const Color(0xE6060608), 0.7);

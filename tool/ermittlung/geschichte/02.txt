@@ -226,7 +226,7 @@ fatma: Fast. Aber fast ist in meinem Fach ein anderes Wort für nein.
 = The telephone at reception
 Ein grauer Apparat mit Wählscheibe. Daneben liegt ein Zettel in himmelblauer Tinte: „Erst atmen, dann melden.“
 = A grey telephone with a dial. Next to it is a note in sky-blue ink: “Breathe first, then speak.”
-+griff schneider2 gibt=f_ohne_stimme
++griff schneider2 raetsel=r_schloss2 gibt=f_ohne_stimme
 # Im Schloss anrufen
 = Ring the castle
 Es läutet elfmal. Dann atmet jemand in den Hörer, als wäre das Klingeln eine Beleidigung.
@@ -239,6 +239,32 @@ Er legt auf. Zehn Sekunden später läutet es bei dir.
 = He hangs up. Ten seconds later your own phone rings.
 schneider: Und die Zeichnung ist gut geworden. Das sagen Sie ihr aber nicht. Doch. Sagen Sie es ihr.
 = And the drawing turned out well. But don’t tell her that. Yes. Do tell her.
+
+@raetsel r_schloss2 art=handgriff
+# Die Nummer vom Schloss
+= The castle’s number
+Marlies schreibt Nummern nie als Ziffern auf. Lies und wähl.
+= Marlies never writes numbers down as digits. Read and dial.
+$ handgriff: "waehlscheibe"
+$ nummer: "2410"
+$ farbe: "grau"
++zettel
+Schloss, Herr Schneider:
+= Castle, Mr. Schneider:
+Zwei Türme, vier Ecken,
+= Two towers, four corners,
+ein Herr, null Geduld.
+= one gentleman, zero patience.
++falsch
+„Zahnarzt“, sagt eine Stimme. Du legst sehr schnell wieder auf.
+= “Dentist,” says a voice. You hang up again very quickly.
++falsch
+„Beim nächsten Ton“, sagt eine Dame, „legen Sie bitte auf.“
+= “At the next tone,” says a lady, “kindly hang up.”
+? In jedem Stück vom Zettel steckt genau eine Ziffer.
+= There is exactly one digit in every part of the note.
+? Null Geduld heißt null. Die Null ist ganz unten auf der Scheibe.
+= Zero patience means zero. The zero is right at the bottom of the dial.
 
 @stelle karton ort=13.5/3.5 wenn=ereignis:besuch
 # Drei Schuhkartons
