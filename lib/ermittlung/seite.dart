@@ -61,46 +61,12 @@ class ErmittlungSeite extends StatefulWidget {
   State<ErmittlungSeite> createState() => _ErmittlungSeiteState();
 }
 
-class _ErmittlungSeiteState extends State<ErmittlungSeite> {
-  /// Die Runde, mit der diese Seite spielt, und ihr Anfang; `null`, wenn man allein ist.
-  Ermittlungsrunde? _runde;
-  String? _lauf;
+class _ErmittlungSeiteState extends State<ErmittlungSeite> with FolgtRunde {
+  @override
+  String get rundenId => widget.kapitel;
 
   @override
-  void initState() {
-    super.initState();
-    Ermittlungsrunde.laufend.addListener(_wechsel);
-    _wechsel();
-  }
-
-  @override
-  void dispose() {
-    Ermittlungsrunde.laufend.removeListener(_wechsel);
-    _hoertAuf?.removeListener(_pruefe);
-    super.dispose();
-  }
-
-  Ermittlungsrunde? _hoertAuf;
-  void _wechsel() {
-    _hoertAuf?.removeListener(_pruefe);
-    _hoertAuf = Ermittlungsrunde.laufend.value?..addListener(_pruefe);
-    _pruefe();
-  }
-
-  /// Fängt die Runde dieses Kapitel neu an, lädt die Seite neu. Schlägt sie ein anderes
-  /// auf, bleibt hier alles stehen, bis die Seite gewechselt hat.
-  void _pruefe() {
-    final r = Ermittlungsrunde.laufend.value;
-    if (r != null && r.kapitel?.id != widget.kapitel && _runde == r) return;
-    final mit = r?.kapitel?.id == widget.kapitel ? r : null;
-    if (mit == _runde && mit?.kapitel?.lauf == _lauf) return;
-    _runde = mit;
-    _lauf = mit?.kapitel?.lauf;
-    if (mounted) setState(() {});
-  }
-
-  @override
-  Widget build(BuildContext context) => _Laden(key: ValueKey(_lauf), kapitel: widget.kapitel, runde: _runde);
+  Widget build(BuildContext context) => _Laden(key: ValueKey(lauf), kapitel: widget.kapitel, runde: runde);
 }
 
 class _Laden extends StatefulWidget {
@@ -489,7 +455,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
     final (da, alle) = _stand.amRand;
     _fertig = true;
     // Wer als Gast mitspielt und das Kapitel schon allein gelöst hat, behält die eigenen Entscheidungen.
-    final gast = _runde != null && !_runde!.gastgeber && schonGeloest;
+    final gast = _runde != null && !_runde.gastgeber && schonGeloest;
     final genommen = {for (final m in _stand.merkmale) if (m.startsWith('wahl:')) m.substring(5)};
     final frueher = Wege.gegangen(_k, _meta);
     _meta.schliesseErmittlung(
@@ -555,7 +521,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
         id: kapitel,
         lauf: Ermittlungsrunde.neuerLauf(),
         mitgenommen: {..._lauf!.mitgenommen, for (final f in _stand.bleibende) f.id},
-        merker: {..._lauf!.merker, ..._stand.neueMerker},
+        merker: {..._lauf.merker, ..._stand.neueMerker},
       ));
 
   void _oeffne(Widget Function() f, {Kapitelszene klang = Kapitelszene.erkunden, double druck = 0, String? tut}) {
@@ -1153,7 +1119,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    if (gast != null) KlopfZettel(runde: _runde!, gast: gast),
+                    if (gast != null) KlopfZettel(runde: _runde, gast: gast),
                     if (zettel case final z?)
                       Padding(
                         padding: EdgeInsets.only(top: gast == null ? 0 : MMass.s8),

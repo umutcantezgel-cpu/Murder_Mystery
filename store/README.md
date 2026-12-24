@@ -84,6 +84,8 @@ Das sieht oder hört man im Emulator und im Simulator nicht:
 - **App-Symbol lange drücken:** Mitspielen, Neuer Abend und, wenn einer bereitliegt, Abend fortsetzen.
 - **App im Hintergrund vergessen:** Räumt das Handy sie weg, öffnet sie danach wieder dieselbe Seite.
 - **Handy kippen:** Räume und Figuren wandern leicht gegeneinander, ohne zu ruckeln.
+- **Zu mehreren vor Gericht** (Startseite, „Gemeinsam ermitteln“): Die Verhandlung ist auf allen Handys gleich weit, auch wenn
+  eines kurz gesperrt war oder das WLAN gewechselt hat. Wer eine Karte antippt, hält sie bei den anderen hoch.
 - **Wärme und Akku** nach einer Stunde auf der Karte, flüssiges Laufen auf einem älteren Gerät.
 
 ## Stimmen, die Handys nachladen

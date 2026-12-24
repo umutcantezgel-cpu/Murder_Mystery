@@ -9,6 +9,48 @@ import '../bausteine.dart';
 import '../kapitel.dart';
 import 'runde.dart';
 
+/// Eine Seite, die [rundenId] zeigt und dabei der Runde dieses Geräts folgt. Wer allein ist, hat keine [runde].
+mixin FolgtRunde<T extends StatefulWidget> on State<T> {
+  String get rundenId;
+
+  /// Die Runde, mit der diese Seite spielt, und ihr Anfang.
+  Ermittlungsrunde? runde;
+  String? lauf;
+  Ermittlungsrunde? _hoert;
+
+  @override
+  void initState() {
+    super.initState();
+    Ermittlungsrunde.laufend.addListener(_wechsel);
+    _wechsel();
+  }
+
+  @override
+  void dispose() {
+    Ermittlungsrunde.laufend.removeListener(_wechsel);
+    _hoert?.removeListener(_pruefe);
+    super.dispose();
+  }
+
+  void _wechsel() {
+    _hoert?.removeListener(_pruefe);
+    _hoert = Ermittlungsrunde.laufend.value?..addListener(_pruefe);
+    _pruefe();
+  }
+
+  /// Fängt die Runde hier neu an, lädt die Seite neu. Schlägt sie etwas anderes auf, bleibt alles stehen,
+  /// bis die Seite gewechselt hat.
+  void _pruefe() {
+    final r = Ermittlungsrunde.laufend.value;
+    if (r != null && r.kapitel?.id != rundenId && runde == r) return;
+    final mit = r?.kapitel?.id == rundenId ? r : null;
+    if (mit == runde && mit?.kapitel?.lauf == lauf) return;
+    runde = mit;
+    lauf = mit?.kapitel?.lauf;
+    if (mounted) setState(() {});
+  }
+}
+
 /// Farbe einer Person in der Runde, dieselbe wie am Namensschild in der Spielwelt.
 Color rundenFarbe(int nummer) {
   final h = HSLColor.fromColor(hexColor(detectiveCoats[nummer.abs() % detectiveCoats.length]));
