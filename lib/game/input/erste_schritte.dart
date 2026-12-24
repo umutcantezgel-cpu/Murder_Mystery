@@ -129,6 +129,7 @@ class _Tafel extends StatelessWidget {
   Widget build(BuildContext context) {
     final f = MFarben.von(context), s = MSchrift.von(context);
     return Semantics(
+      container: true,
       liveRegion: true,
       child: ConstrainedBox(
         constraints: BoxConstraints(maxWidth: handy ? 480 : 760),
