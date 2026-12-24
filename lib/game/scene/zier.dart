@@ -41,6 +41,7 @@ enum Zier {
   hutFeder,
   hutStift,
   pflasterNase,
+  pfeife,
 }
 
 /// Was eine Figur in der herabhängenden Hand trägt.
@@ -104,6 +105,7 @@ class Merkmale {
     (RegExp(r'hut[^.]*feder\b'), Zier.hutFeder),
     (RegExp(r'stift im hutband'), Zier.hutStift),
     (RegExp(r'pflaster auf der nase'), Zier.pflasterNase),
+    (RegExp(r'(?<!triller)pfeife[^.]*seifenblasen'), Zier.pfeife),
   ];
 
   /// Liest die Merkmale aus der Kleidung [kleidung] und den übrigen Angaben

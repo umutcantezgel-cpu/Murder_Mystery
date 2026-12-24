@@ -263,7 +263,10 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
     if (!mounted || !_titelbild) return;
     if (_siegel) _stand.merke(ErmittlungsStand.siegelMerkmal);
     setState(() => _titelbild = false);
-    void vorspann() => _zeige((zeilen: _k.vorspann, neu: const []), danach: () => _stand.merke('m_vorspann'));
+    void vorspann() {
+      _karte.trittEin();
+      _zeige((zeilen: _k.vorspann, neu: const []), danach: () => _stand.merke('m_vorspann'));
+    }
     final lief = _rueckblick(danach: () {
       _schliesse();
       vorspann();
@@ -364,8 +367,17 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
 
   void _halte() {
     if (_fenster == null && _szene == null) _nah = null;
+    if (_szene == null) _rede(null);
     _karte.halte(still: _fenster != null || _szene != null || _titelbild, spricht: _spricht, stelle: _nah);
     _runde?.tut(_fenster != null ? _tut : (_szene != null ? 'liest' : null));
+  }
+
+  /// Wer in der laufenden Szene gerade spricht: Reden andere miteinander, sieht man sie dabei.
+  String? _redner;
+  void _rede(Zeile? z) {
+    final leute = {for (final s in _szene?.zeilen ?? const <Zeile>[]) if (s.wer case final w? when w != 'ich') w};
+    _karte.rede(z?.wer, unter: _spricht == null && _nah == null ? leute : const {});
+    if (z?.wer != _redner && mounted) setState(() => _redner = z?.wer);
   }
 
   void _zeige(Ertrag e, {String? titel, String? marke, VoidCallback? danach, Mitspieler? von, VoidCallback? weg, Zeile? davor, bool lampe = false}) {
@@ -1169,7 +1181,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
               fokus: _fokus,
               steuerung: frei,
               verdeckt: !frei,
-              regung: (_fenster, _szenenNr, _nah, _spricht),
+              regung: (_fenster, _szenenNr, _nah, _spricht, _redner),
               kameraPassend: true,
               sichtRand: _rand(context),
               umgebung: SzenenUmgebung(mitte: Color.lerp(f.nachtOben, f.schein, 0.1)!, rand: f.grund),
@@ -1195,6 +1207,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
               sprecher: _sprecher,
               quelle: (f) => (wer: switch (_herkunft[f.id]?.person) { null => null, final p => _sprecher(p) }, wo: _herkunft[f.id]?.stelle),
               ich: switch (szene.von) { null => _ich, final m => (name: m.name, rolle: '', look: m.look) },
+              onZeile: _rede,
               onFertig: _szeneFertig,
             ),
             if (szene.weg case final weg?)
@@ -1246,7 +1259,8 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
             : Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  SiegelWahl(an: _siegel, onWahl: (an) => setState(() => _siegel = an)),
+                  // Wer noch kein Kapitel gelöst hat, soll erst einmal hineinfinden.
+                  if (_meta.kapitelGeloest > 0) SiegelWahl(an: _siegel, onWahl: (an) => setState(() => _siegel = an)),
                   StimmenZeile(kapitel: _k.id),
                 ],
               ),

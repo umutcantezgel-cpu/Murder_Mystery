@@ -23,13 +23,14 @@ import 'wohin.dart';
 /// Die Spielwelt eines Ermittlungskapitels: frei begehbar, mit den Stellen und
 /// Personen des Kapitels. Laufen, Antippen, Tasten und Controller erledigt der
 /// Renderer; wer angesprochen oder untersucht wird, meldet [onZiel].
-class ErmittlungsKarte extends WeltSzene implements GefuehrteSzene, SzenenEbenen, SzenenMoebelorte {
+class ErmittlungsKarte extends WeltSzene implements GefuehrteSzene, SzenenEbenen, SzenenMoebelorte, SzenenSpiel {
   ErmittlungsKarte(PartyDaten daten, this.stand, {required this.onZiel, this.onDing, this.runde}) : super(daten, const _KeinAbend()) {
     _welt = _baue();
     // Der Stand kann von einer älteren Karte stammen: Wer jetzt in einer Wand stünde, beginnt am Anfang.
     final alt = switch (stand.stelle) { (final x, final y) when raster.canStand(x, y, Tuning.playerRadius) => (x, y), _ => null };
     final (x, y) = alt != null ? _heraus(alt) : _daneben(_heraus(platz(stand.kapitel.start) ?? (detektivX, detektivY)));
     stelleDetektiv(x, y);
+    if (alt == null && !stand.weiss('m_vorspann')) _stelleVorDieTuer();
     stand.addListener(_neu);
     zeigeFall();
     _timer = Timer.periodic(const Duration(milliseconds: 250), (_) => zeigeWelt());
@@ -64,6 +65,82 @@ class ErmittlungsKarte extends WeltSzene implements GefuehrteSzene, SzenenEbenen
     _nah = stelle;
     zeigeWelt();
   }
+
+  // --- Wer redet ---------------------------------------------------------------
+
+  /// Wer in der laufenden Szene spricht, wer zuletzt sprach und wer überhaupt etwas sagt.
+  String? _redner, _zuletzt;
+  Set<String> _runde = const {};
+
+  /// Reden andere miteinander, fährt die Kamera zu ihnen, und wer spricht, redet mit den Händen.
+  /// [unter] sind alle, die in der Szene etwas sagen; leer ist sie vorbei. Erzählt nur jemand
+  /// ([wer] ist `null`), bleibt das Bild bei denen, die zuletzt sprachen.
+  void rede(String? wer, {required Set<String> unter}) {
+    if (_redner == wer && setEquals(_runde, unter)) return;
+    _redner = wer;
+    _runde = unter;
+    _zuletzt = unter.isEmpty || wer == 'ich' ? null : wer ?? _zuletzt;
+    zeigeWelt();
+  }
+
+  Offset? _ortVon(String person) => switch (stand.personen[person]) {
+        null => null,
+        final p => switch (_personPlatz(p)) { (final x, final y) => Offset(x, y), null => null },
+      };
+
+  /// Die Runde um den Redner: Wer nah genug bei ihm steht, um mitzureden.
+  List<Offset> _umRedner(String person) {
+    final o = _ortVon(person);
+    return [
+      if (o != null) ...[
+        o,
+        for (final p in _runde)
+          if (p != person)
+            if (_ortVon(p) case final q? when (q - o).distance < _redeweite) q,
+      ],
+    ];
+  }
+
+  static const _redeweite = 4.5;
+
+  @override
+  Offset? get kameraBlick {
+    final alle = _zuletzt == null ? const <Offset>[] : _umRedner(_zuletzt!);
+    if (alle.isEmpty) return super.kameraBlick;
+    final mitte = alle.reduce((a, b) => a + b) / alle.length.toDouble();
+    // Steht man dabei, bleibt man selbst mit im Bild.
+    return (mitte - wo).distance < 3 ? super.kameraBlick : mitte;
+  }
+
+  @override
+  double? blickVon(String npcId) {
+    if (_runde.isEmpty) return null;
+    final ich = _person(npcId), o = _runde.contains(ich) ? _ortVon(ich) : null;
+    if (o == null) return null;
+    Offset? hin;
+    if (_redner != null && _redner != ich && _redner != 'ich') {
+      hin = _ortVon(_redner!);
+    } else if (_redner != 'ich') {
+      final andere = [for (final p in _runde) if (p != ich) ?_ortVon(p)]..sort((a, b) => (a - o).distance.compareTo((b - o).distance));
+      hin = andere.firstOrNull;
+      // Wer beim Detektiv steht, redet mit ihm.
+      if (hin != null && (wo - o).distance < (hin - o).distance) return null;
+    }
+    return hin == null || (hin - o).distance > _redeweite || (hin - o).distance < 0.1 ? null : (hin - o).direction;
+  }
+
+  @override
+  String? spieltGerade(String npcId) {
+    final p = _person(npcId);
+    if (!_runde.contains(p)) return null;
+    return p == _redner ? 'reden' : 'zuhoeren';
+  }
+
+  @override
+  String? haelt(String npcId) => null;
+
+  @override
+  bool buecktSich(String npcId) => false;
 
   // --- Plätze ------------------------------------------------------------------
 
@@ -176,7 +253,8 @@ class ErmittlungsKarte extends WeltSzene implements GefuehrteSzene, SzenenEbenen
   /// hier gar keine Tür führt (ein anderes Haus), zählen nur die eigenen Türen des Raums.
   bool betretbar(String raum) {
     if (_fort.contains(raum)) return false;
-    final hier = raumHier;
+    // Wer gerade in einer Tür steht, zählt zu einem der beiden Räume daneben.
+    final hier = raumHier ?? daten.kanon.graph.tueren.values.where((t) => t.kacheln.contains(Pt(detektivX.floor(), detektivY.floor())) && !_fort.contains(t.von)).firstOrNull?.von;
     if (raum == hier) return true;
     if (hier != null) {
       if (_verbunden(hier, (t) => !_zu(t)).contains(raum)) return true;
@@ -221,6 +299,81 @@ class ErmittlungsKarte extends WeltSzene implements GefuehrteSzene, SzenenEbenen
     stand.stelle = frei;
     runde?.bewegt(frei.$1, frei.$2, detektivBlick, raumHier);
   }
+
+  /// Der Weg, auf dem man zu Beginn des Kapitels hereinkommt; leer, wenn man schon dasteht.
+  List<Offset> _einzug = const [];
+  bool _tritt = false;
+
+  /// Ein neues Kapitel beginnt an einer Tür des Raums, ohne passende Tür (unter freiem Himmel) ein paar
+  /// Schritte weiter. [trittEin] geht von dort an den Anfangsplatz.
+  void _stelleVorDieTuer() {
+    final start = wo, von = Pt(start.dx.floor(), start.dy.floor()), raum = raumHier, g = daten.kanon.graph;
+    final besetzt = {for (final p in figurenAnsicht().npcs) if (p.alive) Pt(p.x.floor(), p.y.floor())};
+    List<Offset>? weg(Pt p) {
+      if (besetzt.contains(p)) return null;
+      final k = raster.findPath(von, p, extraBlockiert: besetzt);
+      if (k == null || k.length < 3 || k.length > 9 || k.any(besetzt.contains)) return null;
+      // Nur durch die eine Tür, nicht auf einem Umweg durch eine verschlossene.
+      if (k.any((q) => q != p && g.raumAn(q.x + 0.5, q.y + 0.5)?.id != raum)) return null;
+      return [for (final q in k.reversed) if (q != von) Offset(q.x + 0.5, q.y + 0.5), start];
+    }
+
+    final wege = [
+      for (final t in g.tueren.values)
+        if ((t.von == raum || t.nach == raum) && !_zu(t) && !_fort.contains(t.von) && !_fort.contains(t.nach)) ?weg(t.kacheln.first),
+    ];
+    if (wege.isEmpty) {
+      for (final (dx, dy) in const [(-5, 0), (0, -5), (5, 0), (0, 5), (-4, 0), (0, -4), (4, 0), (0, 4), (-3, 0), (0, -3)]) {
+        final p = Pt(von.x + dx, von.y + dy);
+        if (g.raumAn(p.x + 0.5, p.y + 0.5)?.id != raum || !raster.canStand(p.x + 0.5, p.y + 0.5, Tuning.playerRadius)) continue;
+        if (weg(p) case final w?) wege.add(w);
+        if (wege.isNotEmpty) break;
+      }
+    }
+    if (wege.isEmpty) return;
+    // Ein paar Schritte sieht man gern, eine lange Wanderung nicht.
+    int wert(List<Offset> w) => (w.length - 5).abs();
+    _einzug = wege.reduce((a, b) => wert(b) < wert(a) ? b : a);
+    final blick = (_einzug[1] - _einzug.first).direction;
+    stelleDetektiv(_einzug.first.dx, _einzug.first.dy);
+    detektivBlick = blick;
+  }
+
+  /// Der Vorspann beginnt: Man kommt herein.
+  void trittEin() => _tritt = true;
+
+  void _gehtHerein(double sekunden) {
+    if (_einzug.isEmpty || !_tritt) return;
+    // Wer den Vorspann schon weggedrückt hat, geht von hier an selbst.
+    if (!_still || bewegungReduziert) {
+      if (bewegungReduziert) stelleDetektiv(_einzug.last.dx, _einzug.last.dy);
+      _einzug = const [];
+      return meldePlatz();
+    }
+    var rest = sekunden * 2.3;
+    while (rest > 0 && _einzug.isNotEmpty) {
+      final hin = _einzug.first - wo, weit = hin.distance;
+      if (weit > 0.001) detektivBlick = hin.direction;
+      if (weit > rest) {
+        detektivX += hin.dx / weit * rest;
+        detektivY += hin.dy / weit * rest;
+        break;
+      }
+      detektivX = _einzug.first.dx;
+      detektivY = _einzug.first.dy;
+      rest -= weit;
+      _einzug = _einzug.sublist(1);
+    }
+    if (_einzug.isEmpty) {
+      detektivBlick = math.pi / 4;
+      meldePlatz();
+    }
+    zeigeWelt();
+  }
+
+  /// Zu Beginn des Kapitels geht man wirklich, sonst läuft der Renderer.
+  @override
+  bool get detektivGeht => _tritt && _einzug.isNotEmpty;
 
   /// Kacheln, die ringsum von Möbeln und Wänden eingeschlossen sind: Wer dort hingestellt wird, kommt nicht mehr weg.
   late final Set<Pt> _eingeschlossen = () {
@@ -350,7 +503,7 @@ class ErmittlungsKarte extends WeltSzene implements GefuehrteSzene, SzenenEbenen
   ({List<NpcView> npcs, Set<String> gehend}) figurenAnsicht() => (
         npcs: [
           for (final e in stand.personen.entries)
-            if (_personPlatz(e.value) case (final x, final y)) NpcView(id: _kennung(e.key), x: x, y: y, alive: !stand.kapitel.tot.contains(e.key), talkingTo: _spricht == e.key ? 'me' : null),
+            if (_personPlatz(e.value) case (final x, final y)) NpcView(id: _kennung(e.key), x: x, y: y, alive: !stand.kapitel.tot.contains(e.key), talkingTo: _spricht == e.key || _redner == e.key ? 'me' : null),
         ],
         gehend: const {},
       );
@@ -585,7 +738,9 @@ class ErmittlungsKarte extends WeltSzene implements GefuehrteSzene, SzenenEbenen
   /// nur alle paar hundert Millisekunden, damit das Relais wenig zu tun hat.
   @override
   void szenenSchritt(double sekunden) {
-    if (runde == null || entsorgt) return;
+    if (entsorgt) return;
+    _gehtHerein(sekunden);
+    if (runde == null) return;
     var bewegt = false;
     for (final m in runde!.anwesend) {
       final wo = m.kapitel == null || m.kapitel == stand.kapitel.id ? m.wo : null;

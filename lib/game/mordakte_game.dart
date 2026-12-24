@@ -25,6 +25,7 @@ import 'ortslager.dart';
 import 'scene/belebung.dart';
 import 'scene/becken.dart';
 import 'scene/figure_painter.dart';
+import 'scene/zier.dart' show Zier;
 import 'scene/fussspuren.dart';
 import 'scene/gruppen.dart';
 import 'scene/klassen_ebene.dart';
@@ -1192,9 +1193,9 @@ class MordakteGame extends Game with KeyboardEvents {
   bool _bestellt = false;
   double _verdecktSeit = 0;
 
-  /// Das stehende Bild der verdeckten Welt.
+  /// Das stehende Bild der verdeckten Welt. Wer zu Beginn eines Kapitels hereinkommt, geht erst zu Ende.
   Image? _stehbild;
-  bool get _steht => Schonung.an && _verdeckt && bereit.value && _verdecktSeit > 0.7 && (_stillstand || _verdecktSeit > 2.5) && (ueberholteStuecke == 0 || _verdecktSeit > 8);
+  bool get _steht => Schonung.an && _verdeckt && bereit.value && _me?.moving != true && _verdecktSeit > 0.7 && (_stillstand || _verdecktSeit > 2.5) && (ueberholteStuecke == 0 || _verdecktSeit > 8);
 
   /// So viele Stücke der Welt sind noch nicht auf dem neuen Stand. Vorher bleibt sie nicht stehen:
   /// Alte und neue Stücke stießen sonst mit geraden Kanten aneinander.
@@ -2260,6 +2261,19 @@ class MordakteGame extends Game with KeyboardEvents {
   }
 
   // --- kleine Effekte (Partymodus) ---
+  LookDef? _pfeifeVon;
+  bool _pfeifeDa = false;
+
+  /// Trägt der eigene Detektiv die Seifenblasenpfeife aus dem Text?
+  bool get _hatPfeife {
+    final look = _ext?.detektivAussehen;
+    if (!identical(look, _pfeifeVon)) {
+      _pfeifeVon = look;
+      _pfeifeDa = look != null && aussehenAus(FigureLook.fromLook(look)).gewand.zier.contains(Zier.pfeife);
+    }
+    return _pfeifeDa;
+  }
+
   final List<_Teilchen> _teilchen = [];
   double _stillT = 0, _blasenT = 0;
   final Map<String, double> _gagSperre = {};
@@ -2267,14 +2281,16 @@ class MordakteGame extends Game with KeyboardEvents {
   void _updateKleineEffekte(double dt) {
     final scene = _scene;
     if (scene == null || _ext?.kleineEffekte != true || !_hasPos) return;
-    // Seifenblasen aus der Pfeife, wenn das Geburtstagskind kurz stillsteht.
+    // Seifenblasen aus der Pfeife, wenn das Geburtstagskind kurz stillsteht. Wer keine Pfeife hat
+    // (der selbst ausgestattete Detektiv), macht auch keine, und mit dem Rücken zum Bild sieht man sie nicht.
     // Wer nachts durchs Haus schleicht, lässt die Pfeife stecken.
     _stillT = _moveAmt < 0.08 && _schleichen is! Nachtwache ? _stillT + dt : 0;
-    if (_stillT > 1.4 && _ext?.kamera == null) {
+    if (_stillT > 1.4 && _ext?.kamera == null && _hatPfeife && math.cos(_pf) + math.sin(_pf) > -0.2) {
       _blasenT -= dt;
       if (_blasenT <= 0) {
         _blasenT = 0.35 + _rnd.nextDouble() * 0.5;
-        final o = Iso.toScreen(_px, _py).translate(9 + _rnd.nextDouble() * 4, -40);
+        final quer = (math.cos(_pf) - math.sin(_pf)) / math.sqrt2;
+        final o = Iso.toScreen(_px, _py).translate((quer < -0.2 ? -1 : 1) * (6.5 + 5 * quer.abs()), -48);
         _teilchen.add(_Teilchen(o.dx, o.dy, 4 + _rnd.nextDouble() * 8, -16 - _rnd.nextDouble() * 10, 2.2 + _rnd.nextDouble(), 2.2 + _rnd.nextDouble() * 2.4, const Color(0xFFE8F4FF), blase: true));
       }
     }
