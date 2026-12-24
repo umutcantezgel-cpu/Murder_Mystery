@@ -80,7 +80,7 @@ class TurnierSeiteState extends State<TurnierSeite> {
   }
 
   void _los() {
-    FocusManager.instance.primaryFocus?.unfocus();
+    MFokus.loslassen();
     Klang.instanz.spiele('schublade', laut: 0.7);
     setState(() {
       turnier = Turnier(

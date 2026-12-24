@@ -22,6 +22,13 @@ class MPauseIntent extends Intent {
 abstract final class MFokus {
   static final _szenen = Expando<bool>('Szene');
 
+  /// Legt die Wahl ab, etwa ein Textfeld, bevor die Seite wechselt. Ist nichts gewählt, bleibt es dabei: Mit `unfocus()`
+  /// gäbe die ganze Seite die Tasten ab, und danach hörte sie auf keine mehr.
+  static void loslassen() {
+    final k = FocusManager.instance.primaryFocus;
+    if (k is! FocusScopeNode) k?.unfocus();
+  }
+
   /// Meldet [k] als Szene, in der jemand selbst läuft: Ist sie frei, gehören ihr die Tasten.
   static void alsSzene(FocusNode k) => _szenen[k] = true;
 

@@ -1,5 +1,6 @@
 // Stellen, an denen ein Abend nur mit Tastatur oder Controller hängen blieb: Doppeldruck beim
 // Abschnittswechsel, verschwindende Knöpfe, Fenster ohne Pause dazwischen, gesperrte Flächen.
+import 'dart:io';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -398,5 +399,32 @@ void main() {
     await t.pumpAndSettle();
     await _taste(t, LogicalKeyboardKey.arrowDown);
     expect(_gewaehlt(), 'Karte');
+  });
+
+  testWidgets('Nach einem Klick mit der Maus hören die nächsten Schritte noch auf die Tasten', (t) async {
+    final nr = ValueNotifier(1);
+    await _zeigen(
+      t,
+      ValueListenableBuilder(
+        valueListenable: nr,
+        builder: (_, n, _) => MKnopf(
+          key: ValueKey(n),
+          text: 'Schritt $n',
+          onPressed: () {
+            MFokus.loslassen();
+            nr.value++;
+          },
+        ),
+      ),
+    );
+    await t.tap(find.text('Schritt 1'));
+    await t.pump();
+    await _taste(t, LogicalKeyboardKey.arrowDown);
+    expect(_gewaehlt(), 'Schritt 2');
+  });
+
+  test('Niemand legt die Wahl an MFokus.loslassen vorbei ab', () {
+    final orte = [for (final f in Directory('lib').listSync(recursive: true)) if (f is File && f.path.endsWith('.dart') && !f.path.endsWith('m_fokus_fang.dart') && f.readAsStringSync().contains('unfocus()')) f.path];
+    expect(orte, isEmpty);
   });
 }

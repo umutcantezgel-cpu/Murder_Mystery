@@ -276,7 +276,7 @@ class _TastaturState extends State<Tastatur> with WidgetsBindingObserver {
 
   void _zurueck() {
     if (_imTextfeld && !Eingabe.pad.value) {
-      primaryFocus?.unfocus();
+      MFokus.loslassen();
     } else {
       unawaited(widget.zurueck());
     }
