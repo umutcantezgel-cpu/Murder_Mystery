@@ -586,6 +586,15 @@ class MetaStore extends ChangeNotifier {
     if (streifen > phantomBeste) _put('phantom', '$streifen');
   }
 
+  /// Gelöste Nächte im Puppenhaus (`lib/puppenhaus/`): Kennung wie `villa.3` und die Sterne dafür.
+  Map<String, int> get naechte => switch (_get('puppenhaus')) { null || '' => const {}, final v => (jsonDecode(v) as Map).cast() };
+  void merkeNacht(String kennung, int sterne) {
+    final da = naechte;
+    if ((da[kennung] ?? 0) >= sterne) return;
+    _put('puppenhaus', jsonEncode({...da, kennung: sterne}));
+    notifyListeners();
+  }
+
   /// Verhandlungen (`lib/geschichte/verhandlung.dart`): die meisten überzeugten Stühle und, solange eine läuft, ihr Stand.
   Map<String, Object?> _gericht(String akte) => switch (_get('gericht.$akte')) { null || '' => const {}, final v => (jsonDecode(v) as Map).cast() };
   int? stuehle(String akte) => _gericht(akte)['beste'] as int?;

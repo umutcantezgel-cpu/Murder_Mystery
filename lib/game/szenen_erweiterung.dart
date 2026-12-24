@@ -126,6 +126,11 @@ abstract interface class SzenenWahl {
   /// Kennung aus [wahl], die vorgeschlagen, aber noch nicht bestätigt ist.
   String? get vorgemerkt;
 
+  /// Kennungen aus [wahl], um die es gerade geht: Sie tragen das goldene Zeichen und einen
+  /// Pfeil am Bildrand, alles andere nur ein kleines. Leer: Das Ziel nennt nichts beim Namen,
+  /// dann zeigen Pfeile nur auf das Nächste. `null`: Alles steht gleich zur Wahl (Abend).
+  Set<String>? get wahlZiele;
+
   /// Ausgang der letzten Handlung, `null` ohne einen.
   SzenenAusgang? get ausgang;
 }
