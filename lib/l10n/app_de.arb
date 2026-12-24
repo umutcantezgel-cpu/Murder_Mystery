@@ -8818,5 +8818,9 @@
   "altstadt_plakat_marke": "Ohne Zeitdruck, immer neue kleine Fälle",
   "@altstadt_plakat_marke": {"description": "Kleine Angabe über dem Titel auf der Startseite."},
   "altstadt_plakat_stand": "{n, plural, =1{1 Gefallen getan} other{{n} Gefallen getan}}",
-  "@altstadt_plakat_stand": {"description": "Bisheriges auf der Startseite.", "placeholders": {"n": {"type": "int"}}}
+  "@altstadt_plakat_stand": {"description": "Bisheriges auf der Startseite.", "placeholders": {"n": {"type": "int"}}},
+  "einsatz_muenze_kurz": "Münze",
+  "@einsatz_muenze_kurz": {"description": "Kurzes Wort auf dem Knopf im Kopf der Spielwelt (PC)."},
+  "beschattung_umziehen": "Umziehen",
+  "@beschattung_umziehen": {"description": "Kurzes Wort auf dem Knopf im Kopf der Spielwelt (PC)."}
 }

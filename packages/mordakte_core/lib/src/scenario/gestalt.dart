@@ -212,6 +212,15 @@ const gestaltHoehen = <String, double>{
   'fischkiste': 0.52,
   'schiffsglocke': 1.48,
   'teppichstapel': 0.72,
+  // Straße und Aussicht
+  'schneehaufen': 0.5,
+  'fahrrad': 0.8,
+  'fahrrad_montage': 1.18,
+  'fahrrad_schnee': 0.88,
+  'fahrrad_korb': 0.82,
+  'fahrrad_sattellos': 0.8,
+  'fernrohr': 1.42,
+  'muenzfernrohr': 1.36,
   // Studio-Requisite
   'kieskiste': 0.24,
   'geraeuschtisch': 1.02,
@@ -239,6 +248,15 @@ const _regeln = <_Regel>[
   (muster: 'fischkiste|kisten? mit .*(fisch|hering|scholle|makrele)', gestalt: 'fischkiste', arten: {'crate', 'table', 'cabinet', 'barrel'}),
   (muster: 'schiffsglocke', gestalt: 'schiffsglocke', arten: null),
   (muster: 'teppichstapel|stapel .*teppiche|gestapelte teppiche', gestalt: 'teppichstapel', arten: null),
+  // Straße und Aussicht
+  (muster: 'schneehaufen|schneeberg', gestalt: 'schneehaufen', arten: null),
+  (muster: 'fahrrad .*(montage|gestell|hebebühne)', gestalt: 'fahrrad_montage', arten: null),
+  (muster: 'fahrrad .*(verschneit|eingeschneit|schnee)', gestalt: 'fahrrad_schnee', arten: null),
+  (muster: 'fahrrad ohne sattel', gestalt: 'fahrrad_sattellos', arten: null),
+  (muster: 'fahrrad mit korb', gestalt: 'fahrrad_korb', arten: null),
+  (muster: '(^| )fahrrad[ ,]', gestalt: 'fahrrad', arten: null),
+  (muster: 'münzfernrohr', gestalt: 'muenzfernrohr', arten: null),
+  (muster: '(^| )(fernrohr|teleskop)[ ,]', gestalt: 'fernrohr', arten: null),
   // Theater
   (muster: 'reihe .*(samt|sitze)', gestalt: 'theatersitze', arten: {'seat'}),
   (muster: 'bühnenvorhang', gestalt: 'theatervorhang', arten: null),

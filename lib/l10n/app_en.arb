@@ -2875,5 +2875,7 @@
   "altstadt_plakat_titel": "Old town stroll",
   "altstadt_plakat": "No job. Just the town and everyone who lives in it.",
   "altstadt_plakat_marke": "No clock, always a new little case",
-  "altstadt_plakat_stand": "{n, plural, =1{1 favour done} other{{n} favours done}}"
+  "altstadt_plakat_stand": "{n, plural, =1{1 favour done} other{{n} favours done}}",
+  "einsatz_muenze_kurz": "Coin",
+  "beschattung_umziehen": "Change coat"
 }

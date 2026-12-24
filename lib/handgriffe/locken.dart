@@ -7,6 +7,7 @@ import 'package:flutter/services.dart';
 import '../klang/klang.dart';
 import '../l10n/gen/app_localizations.dart';
 import '../ui/haptics.dart';
+import '../ui/pfade.dart';
 import 'aufgabe.dart';
 import 'bild/fundstuecke.dart';
 import 'bild/stift.dart';
@@ -416,7 +417,7 @@ class _Feldbild {
     if (wasser.isNotEmpty) {
       var p = Path();
       for (final f in wasser) {
-        p = Path.combine(PathOperation.union, p, Path()..addRRect(RRect.fromRectAndRadius(kachel(f).inflate(k * 0.02), Radius.circular(k * 0.36))));
+        p = verschneide(PathOperation.union, p, Path()..addRRect(RRect.fromRectAndRadius(kachel(f).inflate(k * 0.02), Radius.circular(k * 0.36))));
       }
       final r = p.getBounds();
       c

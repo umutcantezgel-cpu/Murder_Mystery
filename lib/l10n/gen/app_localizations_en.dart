@@ -9633,4 +9633,10 @@ class LEn extends L {
     );
     return '$_temp0';
   }
+
+  @override
+  String get einsatz_muenze_kurz => 'Coin';
+
+  @override
+  String get beschattung_umziehen => 'Change coat';
 }

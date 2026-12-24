@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../einsatz/bausteine.dart';
+import '../einsatz/kopf.dart';
 import '../l10n/lookup.dart';
 import '../meta/meta_store.dart';
 import '../stil/stil.dart';
@@ -36,27 +37,8 @@ class TagSchild extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final l = L.of(context), f = MFarben.von(context), b = leben;
-    final text = '${b.heute.name}, ${zeitname(l, b.stand.zeit)}';
-    return Semantics(
-      label: text,
-      excludeSemantics: true,
-      child: Container(
-        constraints: const BoxConstraints(minHeight: MMass.tippflaeche),
-        padding: const EdgeInsets.symmetric(horizontal: MMass.s12),
-        decoration: BoxDecoration(color: f.flaeche.withValues(alpha: 0.88), borderRadius: BorderRadius.circular(MMass.r10), border: Border.all(color: f.linieStark)),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(wetterbild(b.wetter, b.zeit), size: 22, color: f.akzentHell),
-            if (MediaQuery.sizeOf(context).width > 620) ...[
-              const SizedBox(width: MMass.s8),
-              Text(text, style: MSchrift.von(context).text.copyWith(fontSize: 15)),
-            ],
-          ],
-        ),
-      ),
-    );
+    final b = leben;
+    return KopfSchild(icon: wetterbild(b.wetter, b.zeit), farbe: MFarben.von(context).akzentHell, text: '${b.heute.name}, ${zeitname(L.of(context), b.stand.zeit)}');
   }
 }
 

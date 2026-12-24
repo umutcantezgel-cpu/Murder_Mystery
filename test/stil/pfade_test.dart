@@ -13,6 +13,20 @@ void main() {
     expect(p.contains(const Offset(1, 1)), isTrue);
   });
 
+  test('Nur die Ecken bleiben, der Umriss ist derselbe', () {
+    final raute = Path()..addPolygon(const [Offset(50, 20), Offset(80, 35), Offset(50, 50), Offset(20, 35)], true);
+    final balken = Path()..addRect(const Rect.fromLTRB(40, 30, 95, 60));
+    final voll = verschneide(PathOperation.difference, Path()..addRect(const Rect.fromLTRB(-4000, -4000, 4000, 4000)), verschneide(PathOperation.union, raute, balken));
+    final p = nurEcken(voll);
+    expect(p.fillType, PathFillType.evenOdd);
+    for (var x = 10.5; x < 100; x += 3) {
+      for (var y = 10.25; y < 70; y += 3) {
+        expect(p.contains(Offset(x, y)), voll.contains(Offset(x, y)), reason: '$x, $y');
+      }
+    }
+    expect(p.getBounds(), rectMoreOrLessEquals(voll.getBounds(), epsilon: 0.1));
+  });
+
   test('Niemand nimmt Path.combine direkt', () {
     final falsch = [
       for (final f in Directory('lib').listSync(recursive: true).whereType<File>())

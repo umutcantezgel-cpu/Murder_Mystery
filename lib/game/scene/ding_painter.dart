@@ -10,6 +10,7 @@ import 'palme.dart';
 
 part 'ding_bahnhof.dart';
 part 'ding_hafen.dart';
+part 'ding_strasse.dart';
 part 'ding_haus.dart';
 part 'ding_schrank.dart';
 part 'ding_theater.dart';
@@ -187,7 +188,7 @@ class DingPainter {
       case 'wasserkanister':
         _kanister(pen);
       default:
-        return garten(pen, p, farbe, rng, rueck: rueck) || grabung(pen, p, farbe, rng) || detektei(pen, p, farbe, rng, offen: offen) || bahnhof(pen, p) || theater(pen, p) || haus(pen, p, rng) || schrank(pen, p, farbe, rng) || hafen(pen, p, farbe, rng);
+        return garten(pen, p, farbe, rng, rueck: rueck) || grabung(pen, p, farbe, rng) || detektei(pen, p, farbe, rng, offen: offen) || bahnhof(pen, p) || theater(pen, p) || haus(pen, p, rng) || schrank(pen, p, farbe, rng) || hafen(pen, p, farbe, rng) || strasse(pen, p, farbe, rng);
     }
     return true;
   }

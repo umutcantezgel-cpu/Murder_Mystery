@@ -9675,4 +9675,10 @@ class LDe extends L {
     );
     return '$_temp0';
   }
+
+  @override
+  String get einsatz_muenze_kurz => 'Münze';
+
+  @override
+  String get beschattung_umziehen => 'Umziehen';
 }
