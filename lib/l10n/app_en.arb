@@ -2790,5 +2790,7 @@
   "altstadt_fall_naechster": "The next step comes after {n} solved cases.",
   "altstadt_fall_akten": "Solved cases",
   "altstadt_fall_sterne": "{n} of 3 stars",
-  "altstadt_jetzt": "out and about now"
+  "altstadt_jetzt": "out and about now",
+  "einsatz_muenze_kurz": "Coin",
+  "beschattung_umziehen": "Change coat"
 }

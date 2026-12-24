@@ -2481,7 +2481,7 @@ class MordakteGame extends Game with KeyboardEvents {
         (x, y) => m.charAt(x, y) != TileChar.void_ && (turm || !(m.roomAt(x, y)?.outdoor ?? false)),
         flach: flach,
       );
-      _freiluft = verschneide(PathOperation.difference, Path()..addRect(scene.worldBounds.inflate(4000)), innen);
+      _freiluft = nurEcken(verschneide(PathOperation.difference, Path()..addRect(scene.worldBounds.inflate(4000)), innen));
       _freiluftFuer = id;
     }
     return _freiluft!;

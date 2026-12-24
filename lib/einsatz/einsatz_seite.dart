@@ -18,6 +18,7 @@ import '../stil/stil.dart';
 import 'bausteine.dart';
 import 'einsatz.dart';
 import 'karte.dart';
+import 'kopf.dart';
 
 /// Ein Nachteinsatz (Route `/einsatz/<id>`): Auftrag lesen, hineinschleichen,
 /// sehen, wie es ausging.
@@ -362,7 +363,7 @@ class EinsatzSpielState extends State<EinsatzSpiel> with WidgetsBindingObserver 
                   verdeckt: !_frei,
                   // Ziele und Wegweiser bleiben neben den Knöpfen, nicht darunter.
                   sichtRand: quer
-                      ? SzenenRand(oben: rand.top + 64, unten: rand.bottom + 16, links: rand.left + 24, rechts: rand.right + 120)
+                      ? SzenenRand(oben: rand.top + Weltkopf.hoehe(context), unten: rand.bottom + 16, links: rand.left + 24, rechts: rand.right + (Weltkopf.amPc(context) ? 24 : 120))
                       : SzenenRand(oben: rand.top + 64, unten: rand.bottom + 200),
                   umgebung: SzenenUmgebung(mitte: Color.lerp(f.nachtOben, f.schein, 0.1)!, rand: f.grund),
                 ),
@@ -401,62 +402,47 @@ class EinsatzSpielState extends State<EinsatzSpiel> with WidgetsBindingObserver 
 
   Widget _leiste(BuildContext context) {
     final l = L.of(context);
-    final amPc = Eingabe.tastatur && MRahmen.doppelseite(context);
-    final ziele = karte.offeneAufgaben;
-    return SafeArea(
-      child: Stack(
-        children: [
-          Positioned(
-            top: MMass.s8,
-            left: MMass.s8,
-            right: MMass.s8,
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                RundKnopf(icon: Icons.arrow_back_rounded, text: l.einsatz_abbrechen, onTap: () => _auf(() => _abbruch = true)),
-                const SizedBox(width: MMass.s8),
-                Expanded(
-                  child: Align(
-                    alignment: Alignment.topLeft,
-                    child: _Ziele([
-                      if (karte.fertig) l.einsatz_jetzt_hinaus,
-                      for (final a in ziele) if (karte.raumVon(a.ort) case final r?) l.einsatz_im_raum(r, a.titel) else a.titel,
-                    ]),
-                  ),
-                ),
-                const SizedBox(width: MMass.s8),
-                ListenableBuilder(listenable: karte.wache, builder: (context, _) => _Lage(karte)),
-              ],
-            ),
-          ),
+    final amPc = Weltkopf.amPc(context);
+    final ducken = karte.versteckt ? null : karte.ducken, werfen = karte.muenzen > 0 && !karte.versteckt ? _muenze : null;
+    final duckText = karte.geduckt ? l.einsatz_aufrecht : l.einsatz_ducken, wurfText = '${l.einsatz_muenze}. ${l.einsatz_muenzen(karte.muenzen)}';
+    return Stack(
+      children: [
+        Weltkopf(
+          hinaus: l.einsatz_abbrechen,
+          onHinaus: () => _auf(() => _abbruch = true),
+          zettel: KopfZettel([
+            if (karte.fertig) l.einsatz_jetzt_hinaus,
+            for (final a in karte.offeneAufgaben) if (karte.raumVon(a.ort) case final r?) l.einsatz_im_raum(r, a.titel) else a.titel,
+          ]),
+          rechts: [
+            ListenableBuilder(listenable: karte.wache, builder: (context, _) => _Lage(karte)),
+            if (amPc) ...[
+              KopfKnopf(
+                key: const ValueKey('ducken'),
+                bild: DuckBild(look: karte.detektivAussehen!, hoehe: 40),
+                text: duckText,
+                an: karte.geduckt,
+                taste: 'C',
+                pad: 'X',
+                onTap: ducken,
+              ),
+              KopfKnopf(key: const ValueKey('muenze'), icon: Icons.toll_rounded, text: wurfText, kurz: l.einsatz_muenze_kurz, zahl: karte.muenzen, taste: 'F', pad: 'Y', onTap: werfen),
+            ],
+          ],
+        ),
+        if (!amPc) ...[
           Positioned(
             right: 24 + 10,
             bottom: 24 + 88 + MMass.s16,
-            child: MitTaste(
-              taste: amPc ? const MTaste('C', pad: 'X', hell: true) : null,
-              child: RundKnopf(
-                key: const ValueKey('ducken'),
-                bild: DuckBild(look: karte.detektivAussehen!),
-                text: karte.geduckt ? l.einsatz_aufrecht : l.einsatz_ducken,
-                gross: true,
-                an: karte.geduckt,
-                onTap: karte.versteckt ? null : karte.ducken,
-              ),
+            child: SafeArea(
+              child: RundKnopf(key: const ValueKey('ducken'), bild: DuckBild(look: karte.detektivAussehen!), text: duckText, gross: true, an: karte.geduckt, onTap: ducken),
             ),
           ),
           Positioned(
-            right: 24 + 88 + (amPc ? 44 : MMass.s16),
+            right: 24 + 88 + MMass.s16,
             bottom: 24 + 10,
-            child: MitTaste(
-              taste: amPc ? const MTaste('F', pad: 'Y', hell: true) : null,
-              child: RundKnopf(
-                key: const ValueKey('muenze'),
-                icon: Icons.toll_rounded,
-                text: '${l.einsatz_muenze}. ${l.einsatz_muenzen(karte.muenzen)}',
-                gross: true,
-                zahl: karte.muenzen,
-                onTap: karte.muenzen > 0 && !karte.versteckt ? _muenze : null,
-              ),
+            child: SafeArea(
+              child: RundKnopf(key: const ValueKey('muenze'), icon: Icons.toll_rounded, text: wurfText, gross: true, zahl: karte.muenzen, onTap: werfen),
             ),
           ),
           if (karte.muenzen < widget.einsatz.muenzen && _erstemuenze == false && karte.muenzen == widget.einsatz.muenzen - 1 && !Eingabe.tastatur)
@@ -464,10 +450,10 @@ class EinsatzSpielState extends State<EinsatzSpiel> with WidgetsBindingObserver 
               left: MMass.s16,
               right: MMass.s16,
               bottom: 24 + 88 * 2 + MMass.s32,
-              child: Center(child: Text(l.einsatz_muenze_hilfe, textAlign: TextAlign.center, style: MSchrift.von(context).leise)),
+              child: SafeArea(child: Center(child: Text(l.einsatz_muenze_hilfe, textAlign: TextAlign.center, style: MSchrift.von(context).leise))),
             ),
         ],
-      ),
+      ],
     );
   }
 
@@ -563,46 +549,6 @@ class EinsatzSpielState extends State<EinsatzSpiel> with WidgetsBindingObserver 
   }
 }
 
-/// Was gerade zu tun ist.
-class _Ziele extends StatelessWidget {
-  const _Ziele(this.zeilen);
-  final List<String> zeilen;
-
-  @override
-  Widget build(BuildContext context) {
-    final f = MFarben.von(context), t = MSchrift.von(context);
-    if (zeilen.isEmpty) return const SizedBox.shrink();
-    return Semantics(
-      liveRegion: true,
-      child: Container(
-        constraints: const BoxConstraints(maxWidth: 520, minHeight: MMass.tippflaeche),
-        padding: const EdgeInsets.symmetric(horizontal: MMass.s12, vertical: MMass.s8),
-        decoration: BoxDecoration(
-          color: f.flaeche.withValues(alpha: 0.88),
-          borderRadius: BorderRadius.circular(MMass.r10),
-          border: Border.all(color: f.linieStark),
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          mainAxisAlignment: MainAxisAlignment.center,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            for (final z in zeilen.take(3))
-              Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Icon(Icons.flag_outlined, size: 18, color: f.akzentHell),
-                  const SizedBox(width: MMass.s8),
-                  Flexible(child: Text(z, style: t.text.copyWith(fontSize: 15, height: 1.25), maxLines: 2, overflow: TextOverflow.ellipsis)),
-                ],
-              ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
 /// Wie die Wachen gestimmt sind, die Zeit und die kleinen Funde.
 class _Lage extends StatelessWidget {
   const _Lage(this.karte);
@@ -619,42 +565,20 @@ class _Lage extends StatelessWidget {
         : w.gesucht || w.hinweis == SchleichHinweis.gesehen
         ? (l.einsatz_status_sucht, Icons.visibility_rounded, f.akzentHell)
         : (l.einsatz_status_ruhig, Icons.bedtime_rounded, f.papierLeise);
-    return Semantics(
-      liveRegion: true,
-      label: text,
-      excludeSemantics: true,
-      child: Container(
-        constraints: const BoxConstraints(minHeight: MMass.tippflaeche),
-        padding: const EdgeInsets.symmetric(horizontal: MMass.s12, vertical: MMass.s4),
-        decoration: BoxDecoration(
-          color: f.flaeche.withValues(alpha: 0.88),
-          borderRadius: BorderRadius.circular(MMass.r10),
-          border: Border.all(color: w.gejagt ? farbe : f.linieStark, width: w.gejagt ? 2 : 1),
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            SizedBox.square(
-              dimension: 32,
-              child: Stack(
-                alignment: Alignment.center,
-                children: [
-                  CircularProgressIndicator(value: w.argwohn, strokeWidth: 3, color: farbe, backgroundColor: f.linie),
-                  Icon(icon, size: 18, color: farbe),
-                ],
-              ),
-            ),
-            const SizedBox(width: MMass.s8),
-            Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.end,
-              children: [
-                Text(alsZeit(karte.sekunden.floor()), style: t.maschine.copyWith(fontSize: 15, height: 1.2)),
-                Text('${karte.gefunden.length}/${karte.einsatz.funde.length}', style: t.leise.copyWith(fontSize: 13, height: 1.2)),
-              ],
-            ),
-          ],
-        ),
+    final z = t.marke.copyWith(color: f.papier, fontSize: 18, height: 1.1);
+    return KopfSchild(
+      icon: icon,
+      farbe: farbe,
+      text: text,
+      ring: w.argwohn,
+      warnt: w.gejagt,
+      zahlen: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.end,
+        children: [
+          Text(alsZeit(karte.sekunden.floor()), style: z.copyWith(fontFeatures: const [FontFeature.tabularFigures()])),
+          Text('${karte.gefunden.length}/${karte.einsatz.funde.length}', style: z.copyWith(color: f.akzentHell, fontSize: 15)),
+        ],
       ),
     );
   }

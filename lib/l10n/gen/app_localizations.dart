@@ -15670,6 +15670,18 @@ abstract class L {
   /// In de, this message translates to:
   /// **'jetzt unterwegs'**
   String get altstadt_jetzt;
+
+  /// Kurzes Wort auf dem Knopf im Kopf der Spielwelt (PC).
+  ///
+  /// In de, this message translates to:
+  /// **'Münze'**
+  String get einsatz_muenze_kurz;
+
+  /// Kurzes Wort auf dem Knopf im Kopf der Spielwelt (PC).
+  ///
+  /// In de, this message translates to:
+  /// **'Umziehen'**
+  String get beschattung_umziehen;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

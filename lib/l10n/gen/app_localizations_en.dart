@@ -9338,4 +9338,10 @@ class LEn extends L {
 
   @override
   String get altstadt_jetzt => 'out and about now';
+
+  @override
+  String get einsatz_muenze_kurz => 'Coin';
+
+  @override
+  String get beschattung_umziehen => 'Change coat';
 }

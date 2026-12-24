@@ -8539,5 +8539,9 @@
   "altstadt_fall_sterne": "{n} von 3 Sternen",
   "@altstadt_fall_sterne": {"description": "Vorlesetext", "placeholders": {"n": {"type": "int"}}},
   "altstadt_jetzt": "jetzt unterwegs",
-  "@altstadt_jetzt": {"description": "Die Person ist gerade in der Stadt"}
+  "@altstadt_jetzt": {"description": "Die Person ist gerade in der Stadt"},
+  "einsatz_muenze_kurz": "Münze",
+  "@einsatz_muenze_kurz": {"description": "Kurzes Wort auf dem Knopf im Kopf der Spielwelt (PC)."},
+  "beschattung_umziehen": "Umziehen",
+  "@beschattung_umziehen": {"description": "Kurzes Wort auf dem Knopf im Kopf der Spielwelt (PC)."}
 }

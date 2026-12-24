@@ -9379,4 +9379,10 @@ class LDe extends L {
 
   @override
   String get altstadt_jetzt => 'jetzt unterwegs';
+
+  @override
+  String get einsatz_muenze_kurz => 'Münze';
+
+  @override
+  String get beschattung_umziehen => 'Umziehen';
 }

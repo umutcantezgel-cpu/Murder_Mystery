@@ -438,23 +438,3 @@ class Abzug extends StatelessWidget {
     );
   }
 }
-
-/// Ein Satz oben im Bild.
-class Zettel extends StatelessWidget {
-  const Zettel(this.text, {super.key});
-  final String text;
-
-  @override
-  Widget build(BuildContext context) {
-    final f = MFarben.von(context), t = MSchrift.von(context);
-    return Semantics(
-      liveRegion: true,
-      child: Container(
-        constraints: const BoxConstraints(maxWidth: 520, minHeight: MMass.tippflaeche),
-        padding: const EdgeInsets.symmetric(horizontal: MMass.s12, vertical: MMass.s8),
-        decoration: BoxDecoration(color: f.flaeche.withValues(alpha: 0.9), borderRadius: BorderRadius.circular(MMass.r10), border: Border.all(color: f.linieStark)),
-        child: Text(text, style: t.text.copyWith(fontSize: 16, height: 1.3)),
-      ),
-    );
-  }
-}

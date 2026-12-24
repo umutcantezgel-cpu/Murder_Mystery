@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../einsatz/bausteine.dart';
+import '../einsatz/kopf.dart';
 import '../game/game_view.dart';
 import '../game/schleichen.dart';
 import '../game/szenen_erweiterung.dart' show SzenenRand, SzenenUmgebung;
@@ -17,7 +18,7 @@ import 'kamera.dart';
 import 'karte.dart';
 import 'strassenszene.dart';
 
-export 'kamera.dart' show Abzug, Zettel, guetetext;
+export 'kamera.dart' show Abzug, guetetext;
 
 /// Was auf der Straße herauskam.
 typedef Strassenbilanz = ({List<Aufnahme> aufnahmen, int stutzer, int fehler});
@@ -192,7 +193,7 @@ class StrassenSpielState extends State<StrassenSpiel> with WidgetsBindingObserve
                         steuerung: _frei && !karte.sucher,
                         verdeckt: !_frei,
                         sichtRand: quer
-                            ? SzenenRand(oben: rand.top + 64, unten: rand.bottom + 16, links: rand.left + 24, rechts: rand.right + 120)
+                            ? SzenenRand(oben: rand.top + Weltkopf.hoehe(context), unten: rand.bottom + 16, links: rand.left + 24, rechts: rand.right + (Weltkopf.amPc(context) ? 24 : 120))
                             : SzenenRand(oben: rand.top + 72, unten: rand.bottom + 200),
                         umgebung: SzenenUmgebung(mitte: Color.lerp(f.nachtOben, f.schein, 0.1)!, rand: f.grund),
                       ),
@@ -229,49 +230,36 @@ class StrassenSpielState extends State<StrassenSpiel> with WidgetsBindingObserve
 
   Widget _leiste(BuildContext context) {
     final l = L.of(context);
-    final amPc = Eingabe.tastatur && MRahmen.doppelseite(context);
-    return SafeArea(
-      child: Stack(
-        children: [
-          Positioned(
-            top: MMass.s8,
-            left: MMass.s8,
-            right: MMass.s8,
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                RundKnopf(icon: Icons.arrow_back_rounded, text: l.beschattung_abbrechen, onTap: () => _auf(() => _abbruch = true)),
-                const SizedBox(width: MMass.s8),
-                Expanded(
-                  child: Align(
-                    alignment: Alignment.topLeft,
-                    child: _zettel == null ? const SizedBox.shrink() : Zettel(_zettel!, key: ValueKey(_zettel)),
-                  ),
-                ),
-                const SizedBox(width: MMass.s8),
-                _Lage(karte),
-              ],
-            ),
-          ),
+    final amPc = Weltkopf.amPc(context), kameraText = '${l.beschattung_kamera}. ${l.beschattung_film(karte.film)}', mantel = karte.kannUmziehen ? _mantel : null;
+    return Stack(
+      children: [
+        Weltkopf(
+          hinaus: l.beschattung_abbrechen,
+          onHinaus: () => _auf(() => _abbruch = true),
+          zettel: _zettel == null ? null : KopfZettel([_zettel!], key: ValueKey(_zettel)),
+          rechts: [
+            _Lage(karte),
+            if (amPc) ...[
+              KopfKnopf(key: const ValueKey('kamera'), icon: Icons.photo_camera_rounded, text: kameraText, kurz: l.beschattung_kamera, zahl: karte.film, taste: 'C', pad: 'X', onTap: kamera),
+              if (!karte.umgezogen)
+                KopfKnopf(key: const ValueKey('mantel'), icon: Icons.checkroom_rounded, text: l.beschattung_mantel, kurz: l.beschattung_umziehen, taste: 'M', pad: 'Y', onTap: mantel),
+            ],
+          ],
+        ),
+        if (!amPc) ...[
           Positioned(
             right: 24 + 10,
             bottom: 24 + 88 + MMass.s16,
-            child: MitTaste(
-              taste: amPc ? const MTaste('C', pad: 'X', hell: true) : null,
-              child: RundKnopf(key: const ValueKey('kamera'), icon: Icons.photo_camera_rounded, text: '${l.beschattung_kamera}. ${l.beschattung_film(karte.film)}', gross: true, zahl: karte.film, onTap: kamera),
-            ),
+            child: SafeArea(child: RundKnopf(key: const ValueKey('kamera'), icon: Icons.photo_camera_rounded, text: kameraText, gross: true, zahl: karte.film, onTap: kamera)),
           ),
           if (!karte.umgezogen)
             Positioned(
-              right: 24 + 88 + (amPc ? 44 : MMass.s16),
+              right: 24 + 88 + MMass.s16,
               bottom: 24 + 10,
-              child: MitTaste(
-                taste: amPc ? const MTaste('M', pad: 'Y', hell: true) : null,
-                child: RundKnopf(key: const ValueKey('mantel'), icon: Icons.checkroom_rounded, text: l.beschattung_mantel, gross: true, onTap: karte.kannUmziehen ? _mantel : null),
-              ),
+              child: SafeArea(child: RundKnopf(key: const ValueKey('mantel'), icon: Icons.checkroom_rounded, text: l.beschattung_mantel, gross: true, onTap: mantel)),
             ),
         ],
-      ),
+      ],
     );
   }
 
@@ -358,41 +346,14 @@ class _Lage extends StatelessWidget {
           ? (l.beschattung_lage_dreht, Icons.priority_high_rounded, f.akzentHell)
           : (l.beschattung_lage_gut, Icons.directions_walk_rounded, f.papierLeise);
       final kalt = g.kalt > 0.12 && g.hinweis != SchleichHinweis.gesehen;
-      final breit = MediaQuery.sizeOf(context).width > 620;
-      return Semantics(
-        liveRegion: true,
-        label: text,
-        excludeSemantics: true,
-        child: Container(
-          constraints: const BoxConstraints(minHeight: MMass.tippflaeche),
-          padding: const EdgeInsets.symmetric(horizontal: MMass.s12, vertical: MMass.s4),
-          decoration: BoxDecoration(
-            color: f.flaeche.withValues(alpha: 0.88),
-            borderRadius: BorderRadius.circular(MMass.r10),
-            border: Border.all(color: farbe == rot || kalt ? farbe : f.linieStark, width: farbe == rot || kalt ? 2 : 1),
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              SizedBox.square(
-                dimension: 32,
-                child: Stack(
-                  alignment: Alignment.center,
-                  children: [
-                    CircularProgressIndicator(value: kalt ? g.kalt : g.argwohn, strokeWidth: 3, color: kalt ? farbe : Color.lerp(f.akzentHell, rot, g.argwohn), backgroundColor: f.linie),
-                    Icon(icon, size: 18, color: farbe),
-                  ],
-                ),
-              ),
-              if (breit) ...[
-                const SizedBox(width: MMass.s8),
-                Text(text, style: MSchrift.von(context).text.copyWith(fontSize: 15, height: 1.2)),
-              ],
-            ],
-          ),
-        ),
+      return KopfSchild(
+        icon: icon,
+        farbe: farbe,
+        text: text,
+        ring: kalt ? g.kalt : g.argwohn,
+        ringFarbe: kalt ? farbe : Color.lerp(f.akzentHell, rot, g.argwohn),
+        warnt: farbe == rot || kalt,
       );
     },
   );
 }
-
