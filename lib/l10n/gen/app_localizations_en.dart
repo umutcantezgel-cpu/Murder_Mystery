@@ -10696,6 +10696,52 @@ class LEn extends L {
   String get handgriff_taschenuhr_eile => 'Slower. Click by click.';
 
   @override
+  String get handgriff_kochen_hilfe =>
+      'Take whatever goes in first and bring it to the pot. Tapping works too.';
+
+  @override
+  String get handgriff_kochen_schneiden =>
+      'Draw the knife downwards, cut by cut.';
+
+  @override
+  String get handgriff_kochen_ruehren => 'Stir in circles. Not too fast.';
+
+  @override
+  String get handgriff_kochen_kneten =>
+      'Push the dough away in long strokes, each time in a different direction.';
+
+  @override
+  String get handgriff_kochen_formen =>
+      'Lay the flat loaves side by side on the hot plate.';
+
+  @override
+  String get handgriff_kochen_spaeter => 'That comes later.';
+
+  @override
+  String get handgriff_kochen_erst => 'Stir first.';
+
+  @override
+  String get handgriff_kochen_erst_kneten => 'Knead first.';
+
+  @override
+  String get handgriff_kochen_eile => 'Slower. It\'s splashing.';
+
+  @override
+  String get handgriff_kochen_brennt => 'Stir! It\'s sticking.';
+
+  @override
+  String get handgriff_kochen_weint =>
+      'You can\'t see a thing. Wait until the tears have dried.';
+
+  @override
+  String get handgriff_kochen_nachsehen => 'No peeking.';
+
+  @override
+  String handgriff_kochen_naechstes(String was) {
+    return 'Next: $was.';
+  }
+
+  @override
   String get handgriff_schere_hilfe =>
       'Pick up the scissors, set them down at the start and guide them slowly along the line.';
 

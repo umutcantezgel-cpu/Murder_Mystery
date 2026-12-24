@@ -17501,6 +17501,84 @@ abstract class L {
   /// **'Langsamer. Klick für Klick.'**
   String get handgriff_taschenuhr_eile;
 
+  /// Handgriff Kochen
+  ///
+  /// In de, this message translates to:
+  /// **'Nimm, was als Erstes hineingehört, und bring es zum Topf. Antippen geht auch.'**
+  String get handgriff_kochen_hilfe;
+
+  /// Handgriff Kochen
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh das Messer nach unten, Schnitt für Schnitt.'**
+  String get handgriff_kochen_schneiden;
+
+  /// Handgriff Kochen
+  ///
+  /// In de, this message translates to:
+  /// **'Rühr im Kreis. Nicht zu schnell.'**
+  String get handgriff_kochen_ruehren;
+
+  /// Handgriff Kochen
+  ///
+  /// In de, this message translates to:
+  /// **'Drück den Teig mit langen Strichen weg, immer in eine andere Richtung.'**
+  String get handgriff_kochen_kneten;
+
+  /// Handgriff Kochen
+  ///
+  /// In de, this message translates to:
+  /// **'Leg die Fladen nebeneinander auf die heiße Platte.'**
+  String get handgriff_kochen_formen;
+
+  /// Handgriff Kochen
+  ///
+  /// In de, this message translates to:
+  /// **'Das kommt später.'**
+  String get handgriff_kochen_spaeter;
+
+  /// Handgriff Kochen
+  ///
+  /// In de, this message translates to:
+  /// **'Erst umrühren.'**
+  String get handgriff_kochen_erst;
+
+  /// Handgriff Kochen
+  ///
+  /// In de, this message translates to:
+  /// **'Erst kneten.'**
+  String get handgriff_kochen_erst_kneten;
+
+  /// Handgriff Kochen
+  ///
+  /// In de, this message translates to:
+  /// **'Langsamer. Es spritzt.'**
+  String get handgriff_kochen_eile;
+
+  /// Handgriff Kochen
+  ///
+  /// In de, this message translates to:
+  /// **'Rühren! Es setzt an.'**
+  String get handgriff_kochen_brennt;
+
+  /// Handgriff Kochen
+  ///
+  /// In de, this message translates to:
+  /// **'Du siehst nichts mehr. Warte, bis die Tränen getrocknet sind.'**
+  String get handgriff_kochen_weint;
+
+  /// Handgriff Kochen
+  ///
+  /// In de, this message translates to:
+  /// **'Nicht nachsehen.'**
+  String get handgriff_kochen_nachsehen;
+
+  /// Handgriff Kochen, Tipp
+  ///
+  /// In de, this message translates to:
+  /// **'Als Nächstes: {was}.'**
+  String handgriff_kochen_naechstes(String was);
+
   /// Handgriff Aufschneiden (mit der Schere an einer Kante entlang)
   ///
   /// In de, this message translates to:

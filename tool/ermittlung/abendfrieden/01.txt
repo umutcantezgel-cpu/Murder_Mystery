@@ -612,28 +612,95 @@ Schwarze Striche, mal dick, mal dünn. So etwas klebt sonst auf Joghurt.
 Alfred hat hier vor sechs Jahren gegraben, ein junger Baum im Eimer und eine Woche Zeit. Man sieht noch, wie gerade er steht.
 = Alfred dug here six years ago, with a young tree in a bucket and one week left. You can still see how straight it stands.
 
-@raetsel r_suppe art=reihe
+@raetsel r_suppe art=handgriff
 # Linsensuppe nach Hannes
 = Lentil soup the way Hannes makes it
-Hannes redet beim Kochen mit dem Topf. „Erst wird geweint, dann wird es gelb. Danach dürfen die Kleinen baden. Sauer werden wir immer erst am Schluss. Und Grün ist nur für die Augen.“
-= Hannes talks to the pot while he cooks. “First we cry, then it turns yellow. After that the little ones may have their bath. We only ever turn sour at the end. And green is just for the eyes.”
-+teile
-Zwiebeln, sehr langsam
-= Onions, very slowly
-Kurkuma, bis die Finger gelb sind
-= Turmeric, until your fingers are yellow
-Linsen und viel Wasser
-= Lentils and plenty of water
-Zitrone
-= Lemon
-Koriander, obendrauf
-= Coriander, on top
+Koch mit Hannes. Das Rezept verrät er nur dem Topf.
+= Cook with Hannes. He only tells the recipe to the pot.
 ? Wobei weint man in der Küche?
 = What makes you cry in a kitchen?
 ? Die Kleinen, die baden, sind rund und braun. Grün kommt ganz zuletzt, weil es nur schön aussehen soll.
 = The little ones having a bath are round and brown. Green comes last of all because it is only meant to look nice.
 ! hannes: Moin! Du hast das im Blut. Im Gemüse, meine ich.
 = Well, hello! You’ve got it in your blood. In your vegetables, I mean.
+$ handgriff: "kochen"
+$ gefaess: "topf"
+$ ort: "garten"
+$ feuer: true
++anfang
+Hannes redet beim Kochen mit dem Topf. „Erst wird geweint, dann wird es gelb. Danach dürfen die Kleinen baden. Sauer werden wir immer erst am Schluss. Und Grün ist nur für die Augen.“
+= Hannes talks to the pot while he cooks. “First we cry, then it turns yellow. After that the little ones may have their bath. We only ever turn sour at the end. And green is just for the eyes.”
++rat
+Wobei weint man in der Küche?
+= What makes you cry in a kitchen?
++rat
+Die Kleinen, die baden, sind rund und braun. Grün kommt ganz zuletzt, weil es nur schön aussehen soll.
+= The little ones having a bath are round and brown. Green comes last of all because it is only meant to look nice.
++zutat zwiebeln tat=schneiden anzahl=2 runden=5 tempo=1.2
+# Zwiebeln
+= Onions
+Zwiebeln, sehr langsam
+= Onions, very slowly
+! Sie werden glasig, dann golden. Es riecht nach einem Sonntag, an dem keiner etwas von dir will.
+= They turn glassy, then golden. It smells of a Sunday when nobody wants anything from you.
++zutat kurkuma tat=streuen runden=3
+# Kurkuma
+= Turmeric
+Kurkuma, bis die Finger gelb sind
+= Turmeric, until your fingers are yellow
+! Jetzt ist alles gelb. Der Löffel, deine Finger und ein bisschen auch Hannes.
+= Now everything is yellow. The spoon, your fingers and a little of Hannes too.
+> „Gelb wird es erst, wenn alle geweint haben“, sagt Hannes zum Topf.
+= “It only turns yellow once everybody has cried,” Hannes tells the pot.
++zutat linsen tat=streuen runden=3
+# Linsen
+= Lentils
+Linsen und viel Wasser
+= Lentils and plenty of water
+! Die Kleinen schwimmen. Hannes sieht ihnen zu wie ein Bademeister.
+= The little ones are swimming. Hannes watches over them like a lifeguard.
+> „Die Kleinen baden erst, wenn es gelb ist“, sagt Hannes. „Da sind sie eigen.“
+= “The little ones only bathe once it’s yellow,” says Hannes. “They’re particular about that.”
++zutat wasser tat=giessen runden=3 mit=ja
+# Wasser
+= Water
+Linsen und viel Wasser
+= Lentils and plenty of water
+! Die Kleinen schwimmen. Hannes sieht ihnen zu wie ein Bademeister.
+= The little ones are swimming. Hannes watches over them like a lifeguard.
+> „Noch badet hier keiner“, sagt Hannes und stellt den Krug zurück.
+= “Nobody’s having a bath yet,” says Hannes and puts the jug back.
++zutat zitrone tat=pressen runden=2
+# Zitrone
+= Lemon
+Zitrone
+= Lemon
+! Hannes probiert, kneift ein Auge zu und nickt.
+= Hannes tastes it, squeezes one eye shut and nods.
+> „Sauer werden wir erst am Schluss“, sagt Hannes. „Das gilt übrigens auch für Nachbarn.“
+= “We only turn sour at the end,” says Hannes. “That goes for neighbours too, by the way.”
++zutat koriander tat=streuen
+# Koriander
+= Coriander
+Koriander, obendrauf
+= Coriander, on top
+> Hannes hält die Hand über den Topf. „Grün ist für die Augen. Und die Augen essen zuletzt.“
+= Hannes holds his hand over the pot. “Green is for the eyes. And the eyes eat last.”
++ruf eile
+„Nicht hetzen“, sagt Hannes und wischt sich einen gelben Punkt von der Nase.
+= “No rushing,” says Hannes, wiping a yellow spot off his nose.
++ruf eile
+„Langsam“, sagt Hannes. „Die Suppe läuft uns nicht weg. Nur aus dem Topf, wenn du so rührst.“
+= “Slowly,” says Hannes. “The soup won’t run away from us. Only out of the pot, if you stir like that.”
++ruf erst
+„Erst rühren“, sagt Hannes. „Im Topf soll sich keiner allein fühlen.“
+= “Stir first,” says Hannes. “Nobody should feel lonely in a pot.”
++ruf brennt
+„Rühren!“, ruft Hannes. „Es setzt an, und der Topf nimmt so etwas persönlich.“
+= “Stir!” calls Hannes. “It’s sticking, and the pot takes that sort of thing personally.”
++ruf weint
+Hannes reicht dir ein Geschirrtuch. „Weinen gehört dazu“, sagt er. „Bei uns im Norden machen wir das nur bei Zwiebeln.“
+= Hannes hands you a tea towel. “Crying is part of it,” he says. “Up north we only do it over onions.”
 
 @raetsel r_post art=gitter
 # Vier nasse Karten

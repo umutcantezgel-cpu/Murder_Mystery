@@ -2525,11 +2525,9 @@
   },
   {
    "id": "r_masse",
-   "art": "reihe",
+   "art": "handgriff",
    "titel": "Rote Siegelmasse",
-   "text": [
-    "Fünf Zeilen, bunt gemischt. In welcher Reihenfolge wird daraus Siegelmasse?"
-   ],
+   "text": [],
    "hilfen": [
     "Pulver kann man nur in etwas streuen, das schon flüssig ist.",
     "Das Öl kommt erst, wenn die Masse glatt ist. Ganz am Ende kommt das Tuch."
@@ -2537,13 +2535,78 @@
    "geloest": [
     "Bis zum Abend weich. Das steht wirklich da. Du hast versprochen, nicht zu fragen, warum."
    ],
-   "teile": [
-    "Den Klumpen Harz auf die warme Platte stellen, bis er schmilzt.",
-    "Rotes Pulver in das flüssige Harz rieseln lassen.",
-    "Rühren, bis im Rot keine Klümpchen mehr schwimmen.",
-    "In die glatte Masse einen Löffel Öl, damit sie bis zum Abend weich bleibt.",
-    "Eimer vom Herd, nasses Tuch darüber, Tür zu."
-   ]
+   "szene": {
+    "titel": "Rote Siegelmasse",
+    "auftrag": "Rühr die Masse an. Nur stehen die Zeilen durcheinander.",
+    "handgriff": "kochen",
+    "gefaess": "eimer",
+    "ort": "grabung",
+    "feuer": true,
+    "anfang": "Fünf Zeilen, bunt gemischt. In welcher Reihenfolge wird daraus Siegelmasse?",
+    "tipps": [
+     {
+      "text": "Pulver kann man nur in etwas streuen, das schon flüssig ist."
+     },
+     {
+      "text": "Das Öl kommt erst, wenn die Masse glatt ist. Ganz am Ende kommt das Tuch."
+     }
+    ],
+    "schritte": [
+     {
+      "id": "harz",
+      "tat": "hinein",
+      "runden": 6,
+      "name": "Harz",
+      "text": "Den Klumpen Harz auf die warme Platte stellen, bis er schmilzt.",
+      "gut": "Der Klumpen wird rund, dann weich, dann ist er fort. Es riecht nach Wald, mitten in der Wüste."
+     },
+     {
+      "id": "pulver",
+      "tat": "streuen",
+      "name": "Rotes Pulver",
+      "text": "Rotes Pulver in das flüssige Harz rieseln lassen.",
+      "frueh": "Auf einem harten Klumpen bleibt kein Pulver liegen. Du tust es zurück in die Tüte, bevor der Wind es holt."
+     },
+     {
+      "id": "ruehren",
+      "tat": "ruehren",
+      "runden": 9,
+      "text": "Rühren, bis im Rot keine Klümpchen mehr schwimmen.",
+      "gut": "Kein Klümpchen mehr. Der Löffel zieht eine Spur, und die Spur schließt sich langsam wieder."
+     },
+     {
+      "id": "oel",
+      "tat": "giessen",
+      "runden": 3,
+      "name": "Öl",
+      "text": "In die glatte Masse einen Löffel Öl, damit sie bis zum Abend weich bleibt.",
+      "gut": "Jetzt glänzt sie. Man könnte sich darin kämmen, wenn man rote Haare mag.",
+      "frueh": "Das Öl gehört in die glatte Masse. Glatt ist hier noch nichts, höchstens der Eimer."
+     },
+     {
+      "id": "tuch",
+      "tat": "deckel",
+      "name": "Nasses Tuch",
+      "text": "Eimer vom Herd, nasses Tuch darüber, Tür zu.",
+      "frueh": "Wenn du jetzt zudeckst, deckst du nur ein Durcheinander zu."
+     }
+    ],
+    "rufe": [
+     {
+      "id": "eile",
+      "text": "Ein roter Spritzer landet auf dem Rezept, genau auf dem Wort „vorsichtig“."
+     },
+     {
+      "id": "erst",
+      "text": "Im Eimer ist noch nicht alles eins. Erst rühren."
+     },
+     {
+      "id": "brennt",
+      "text": "Es zischt am Boden. Idris sagt nichts, aber er rückt den Wasserkrug näher."
+     }
+    ]
+   },
+   "funde": {}
   },
   {
    "id": "r_wand1",

@@ -289,28 +289,74 @@ morgenroth: Für die Kisten, mein Lieber. Für die Kisten.
 = For the crates, my dear fellow. For the crates.
 Idris sieht zu den Kisten. Die sind zugenagelt.
 = Idris looks at the crates. They are nailed shut.
-@raetsel r_masse art=reihe
+@raetsel r_masse art=handgriff
 # Rote Siegelmasse
 = Red sealing paste
-Fünf Zeilen, bunt gemischt. In welcher Reihenfolge wird daraus Siegelmasse?
-= Five lines, all mixed up. In what order do they make sealing paste?
-+teile
-Den Klumpen Harz auf die warme Platte stellen, bis er schmilzt.
-= Put the lump of resin on the warm plate until it melts.
-Rotes Pulver in das flüssige Harz rieseln lassen.
-= Let the red powder trickle into the liquid resin.
-Rühren, bis im Rot keine Klümpchen mehr schwimmen.
-= Stir until there are no more little lumps floating in the red.
-In die glatte Masse einen Löffel Öl, damit sie bis zum Abend weich bleibt.
-= Into the smooth paste a spoonful of oil, so that it stays soft until the evening.
-Eimer vom Herd, nasses Tuch darüber, Tür zu.
-= Bucket off the stove, wet cloth over it, door shut.
+Rühr die Masse an. Nur stehen die Zeilen durcheinander.
+= Mix the paste. Only the lines are in a muddle.
 ? Pulver kann man nur in etwas streuen, das schon flüssig ist.
 = You can only sprinkle powder into something that is already liquid.
 ? Das Öl kommt erst, wenn die Masse glatt ist. Ganz am Ende kommt das Tuch.
 = The oil only goes in when the paste is smooth. The cloth comes last of all.
 ! Bis zum Abend weich. Das steht wirklich da. Du hast versprochen, nicht zu fragen, warum.
 = Soft until the evening. It really does say that. You promised not to ask why.
+$ handgriff: "kochen"
+$ gefaess: "eimer"
+$ ort: "grabung"
+$ feuer: true
++anfang
+Fünf Zeilen, bunt gemischt. In welcher Reihenfolge wird daraus Siegelmasse?
+= Five lines, all mixed up. In what order do they make sealing paste?
++rat
+Pulver kann man nur in etwas streuen, das schon flüssig ist.
+= You can only sprinkle powder into something that is already liquid.
++rat
+Das Öl kommt erst, wenn die Masse glatt ist. Ganz am Ende kommt das Tuch.
+= The oil only goes in when the paste is smooth. The cloth comes last of all.
++zutat harz tat=hinein runden=6
+# Harz
+= Resin
+Den Klumpen Harz auf die warme Platte stellen, bis er schmilzt.
+= Put the lump of resin on the warm plate until it melts.
+! Der Klumpen wird rund, dann weich, dann ist er fort. Es riecht nach Wald, mitten in der Wüste.
+= The lump turns round, then soft, and then it's gone. It smells of forest, in the middle of the desert.
++zutat pulver tat=streuen
+# Rotes Pulver
+= Red powder
+Rotes Pulver in das flüssige Harz rieseln lassen.
+= Let the red powder trickle into the liquid resin.
+> Auf einem harten Klumpen bleibt kein Pulver liegen. Du tust es zurück in die Tüte, bevor der Wind es holt.
+= No powder stays put on a hard lump. You put it back in the bag before the wind takes it.
++zutat ruehren tat=ruehren runden=9
+Rühren, bis im Rot keine Klümpchen mehr schwimmen.
+= Stir until there are no more little lumps floating in the red.
+! Kein Klümpchen mehr. Der Löffel zieht eine Spur, und die Spur schließt sich langsam wieder.
+= Not one little lump left. The spoon draws a track, and the track slowly closes again.
++zutat oel tat=giessen runden=3
+# Öl
+= Oil
+In die glatte Masse einen Löffel Öl, damit sie bis zum Abend weich bleibt.
+= Into the smooth paste a spoonful of oil, so that it stays soft until the evening.
+! Jetzt glänzt sie. Man könnte sich darin kämmen, wenn man rote Haare mag.
+= Now it gleams. You could comb your hair in it, if you like red hair.
+> Das Öl gehört in die glatte Masse. Glatt ist hier noch nichts, höchstens der Eimer.
+= The oil goes into smooth paste. Nothing here is smooth yet, except perhaps the bucket.
++zutat tuch tat=deckel
+# Nasses Tuch
+= Wet cloth
+Eimer vom Herd, nasses Tuch darüber, Tür zu.
+= Bucket off the stove, wet cloth over it, door shut.
+> Wenn du jetzt zudeckst, deckst du nur ein Durcheinander zu.
+= If you cover it now, you'll only be covering a muddle.
++ruf eile
+Ein roter Spritzer landet auf dem Rezept, genau auf dem Wort „vorsichtig“.
+= A red splash lands on the recipe, right on the word “carefully”.
++ruf erst
+Im Eimer ist noch nicht alles eins. Erst rühren.
+= Not everything in the bucket is one yet. Stir first.
++ruf brennt
+Es zischt am Boden. Idris sagt nichts, aber er rückt den Wasserkrug näher.
+= There's a hiss from the bottom. Idris says nothing, but he moves the water jug closer.
 @fakt si_masse ding bleibt
 # Ein Eimer frische Siegelmasse
 = A bucket of fresh sealing paste

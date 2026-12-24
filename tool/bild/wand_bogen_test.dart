@@ -17,7 +17,10 @@ import 'package:mordakte/handgriffe/handgriff_szene.dart';
 import 'package:mordakte/handgriffe/nahaufnahme.dart';
 import 'package:mordakte/handgriffe/raetsel_szene.dart';
 import 'package:mordakte/handgriffe/bild/kasten.dart';
+import 'package:mordakte/handgriffe/bild/kochstelle.dart';
 import 'package:mordakte/handgriffe/bild/schreiber.dart';
+import 'package:mordakte/handgriffe/kochen.dart';
+import 'package:mordakte/handgriffe/kochen_spiel.dart';
 import 'package:mordakte/handgriffe/bild/taschenuhr.dart';
 import 'package:mordakte/handgriffe/taschenuhr.dart';
 import 'package:mordakte/handgriffe/taschenuhr_spiel.dart';
@@ -366,6 +369,58 @@ void main() {
         }
         await _ruhe(t, 30);
         await _bild(t, '${id}_3');
+        await t.pumpWidget(const SizedBox());
+        return;
+      }
+      if (s['handgriff'] == 'kochen') {
+        final zustand = t.state(find.byType(Kochen)) as dynamic, spiel = zustand.spiel as KochSpiel, plan = zustand.plan as Kochplan, u = zustand.einheit as double;
+        var n = 2;
+        Future<void> bild() => _bild(t, '${id}_${n++}');
+        for (var i = 0; i < 400 && !spiel.geschafft; i++) {
+          final vorher = spiel.stufe;
+          if (spiel.offen > 0) {
+            await t.tapAt((spiel.knetet ? plan.topf + Offset(8 * math.cos(i * 2.0), 5 * math.sin(i * 2.0)) * plan.m : plan.topf) * u);
+            await _ruhe(t, 7);
+            if ((spiel.glatt - 0.45).abs() < 0.2 && spiel.gesamt > 3) await bild();
+            continue;
+          }
+          final s = spiel.dran.first;
+          if (s.tat == Kochtat.deckel && s.menge >= 1) {
+            await _ruhe(t, 10);
+            if (spiel.bedeckt > 1 && spiel.bedeckt < 1.7) await bild();
+            continue;
+          }
+          await t.tapAt(plan.platz(spiel.dinge.indexOf(s)) * u);
+          await _ruhe(t, 11);
+          if (s.tat != Kochtat.schneiden && s.tat != Kochtat.formen) await bild();
+          await _ruhe(t, 14);
+          if (s.tat == Kochtat.schneiden) {
+            var gezeigt = false;
+            for (var k = 0; k < 90 && s.schnitte < s.alleSchnitte; k++) {
+              await t.tapAt(plan.topf * u);
+              await _ruhe(t, 5);
+              if (s.schnitte == 6 && !gezeigt) {
+                gezeigt = true;
+                await bild();
+              }
+            }
+            await _ruhe(t, 13);
+            await bild();
+            await _ruhe(t, 24);
+          }
+          if (s.tat == Kochtat.formen) {
+            for (var k = 0; k < s.anzahl; k++) {
+              await t.tapAt(plan.fladen(k) * u);
+              await _ruhe(t, 4);
+              if (k == 4) await bild();
+            }
+            await _ruhe(t, 12);
+          }
+          if (spiel.stufe == vorher && i > 390) break;
+        }
+        expect(spiel.geschafft, isTrue);
+        await _ruhe(t, 30);
+        await bild();
         await t.pumpWidget(const SizedBox());
         return;
       }

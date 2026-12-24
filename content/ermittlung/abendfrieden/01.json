@@ -2082,11 +2082,9 @@
   },
   {
    "id": "r_suppe",
-   "art": "reihe",
+   "art": "handgriff",
    "titel": "Linsensuppe nach Hannes",
-   "text": [
-    "Hannes redet beim Kochen mit dem Topf. „Erst wird geweint, dann wird es gelb. Danach dürfen die Kleinen baden. Sauer werden wir immer erst am Schluss. Und Grün ist nur für die Augen.“"
-   ],
+   "text": [],
    "hilfen": [
     "Wobei weint man in der Küche?",
     "Die Kleinen, die baden, sind rund und braun. Grün kommt ganz zuletzt, weil es nur schön aussehen soll."
@@ -2097,13 +2095,102 @@
      "text": "Moin! Du hast das im Blut. Im Gemüse, meine ich."
     }
    ],
-   "teile": [
-    "Zwiebeln, sehr langsam",
-    "Kurkuma, bis die Finger gelb sind",
-    "Linsen und viel Wasser",
-    "Zitrone",
-    "Koriander, obendrauf"
-   ]
+   "szene": {
+    "titel": "Linsensuppe nach Hannes",
+    "auftrag": "Koch mit Hannes. Das Rezept verrät er nur dem Topf.",
+    "handgriff": "kochen",
+    "gefaess": "topf",
+    "ort": "garten",
+    "feuer": true,
+    "anfang": "Hannes redet beim Kochen mit dem Topf. „Erst wird geweint, dann wird es gelb. Danach dürfen die Kleinen baden. Sauer werden wir immer erst am Schluss. Und Grün ist nur für die Augen.“",
+    "tipps": [
+     {
+      "text": "Wobei weint man in der Küche?"
+     },
+     {
+      "text": "Die Kleinen, die baden, sind rund und braun. Grün kommt ganz zuletzt, weil es nur schön aussehen soll."
+     }
+    ],
+    "schritte": [
+     {
+      "id": "zwiebeln",
+      "tat": "schneiden",
+      "anzahl": 2,
+      "runden": 5,
+      "tempo": 1.2,
+      "name": "Zwiebeln",
+      "text": "Zwiebeln, sehr langsam",
+      "gut": "Sie werden glasig, dann golden. Es riecht nach einem Sonntag, an dem keiner etwas von dir will."
+     },
+     {
+      "id": "kurkuma",
+      "tat": "streuen",
+      "runden": 3,
+      "name": "Kurkuma",
+      "text": "Kurkuma, bis die Finger gelb sind",
+      "gut": "Jetzt ist alles gelb. Der Löffel, deine Finger und ein bisschen auch Hannes.",
+      "frueh": "„Gelb wird es erst, wenn alle geweint haben“, sagt Hannes zum Topf."
+     },
+     {
+      "id": "linsen",
+      "tat": "streuen",
+      "runden": 3,
+      "name": "Linsen",
+      "text": "Linsen und viel Wasser",
+      "gut": "Die Kleinen schwimmen. Hannes sieht ihnen zu wie ein Bademeister.",
+      "frueh": "„Die Kleinen baden erst, wenn es gelb ist“, sagt Hannes. „Da sind sie eigen.“"
+     },
+     {
+      "id": "wasser",
+      "tat": "giessen",
+      "runden": 3,
+      "mit": true,
+      "name": "Wasser",
+      "text": "Linsen und viel Wasser",
+      "gut": "Die Kleinen schwimmen. Hannes sieht ihnen zu wie ein Bademeister.",
+      "frueh": "„Noch badet hier keiner“, sagt Hannes und stellt den Krug zurück."
+     },
+     {
+      "id": "zitrone",
+      "tat": "pressen",
+      "runden": 2,
+      "name": "Zitrone",
+      "text": "Zitrone",
+      "gut": "Hannes probiert, kneift ein Auge zu und nickt.",
+      "frueh": "„Sauer werden wir erst am Schluss“, sagt Hannes. „Das gilt übrigens auch für Nachbarn.“"
+     },
+     {
+      "id": "koriander",
+      "tat": "streuen",
+      "name": "Koriander",
+      "text": "Koriander, obendrauf",
+      "frueh": "Hannes hält die Hand über den Topf. „Grün ist für die Augen. Und die Augen essen zuletzt.“"
+     }
+    ],
+    "rufe": [
+     {
+      "id": "eile",
+      "text": "„Nicht hetzen“, sagt Hannes und wischt sich einen gelben Punkt von der Nase."
+     },
+     {
+      "id": "eile",
+      "text": "„Langsam“, sagt Hannes. „Die Suppe läuft uns nicht weg. Nur aus dem Topf, wenn du so rührst.“"
+     },
+     {
+      "id": "erst",
+      "text": "„Erst rühren“, sagt Hannes. „Im Topf soll sich keiner allein fühlen.“"
+     },
+     {
+      "id": "brennt",
+      "text": "„Rühren!“, ruft Hannes. „Es setzt an, und der Topf nimmt so etwas persönlich.“"
+     },
+     {
+      "id": "weint",
+      "text": "Hannes reicht dir ein Geschirrtuch. „Weinen gehört dazu“, sagt er. „Bei uns im Norden machen wir das nur bei Zwiebeln.“"
+     }
+    ]
+   },
+   "funde": {}
   },
   {
    "id": "r_post",

@@ -735,6 +735,34 @@ Reihenfolge, man fasst an und merkt es. Wer an der Feder zu schnell dreht, verli
 | `schritte` | zu `krone`, `deckel`, `feder`, `schrauben`, `werk`: `text` (der Zettel, kommt als Tipp) und `gut` |
 | `zufrueh` | was jemand sagt, wenn `deckel`, `schrauben` oder `werk` noch nicht dran sind, und bei `eile` |
 
+## `kochen`: ein Rezept, das niemand richtig verrät
+
+Topf, Eimer oder Schüssel auf dem Feuer, daneben die Zutaten durcheinander. Man nimmt, was als Nächstes hineingehört, und
+macht es von Hand. Gerührt wird im Kreis, bis die Schlieren verschwunden sind, zu schnell spritzt es, zu lange still brennt
+es an. Beim Zwiebelschneiden kommen die Tränen, dann sieht man eine Weile nichts. Antippen geht überall auch.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `titel`, `auftrag`, `ende`, `id` | wie oben |
+| `gefaess`, `ort` | `topf`, `eimer`, `schuessel` und `kueche`, `zelt`, `grabung` |
+| `feuer` | `true`: Wer sechs Sekunden nicht rührt, dem setzt es an |
+| `schritte` | das Rezept in der richtigen Reihenfolge, `mit: true` heißt gleichzeitig mit dem vorigen |
+| `anfang`, `tipps`, `rufe` | was zuerst dasteht, die Tipps der Reihe nach, und was jemand bei `eile`, `erst`, `brennt`, `weint`, `nachsehen`, `spaeter` sagt |
+
+Ein Schritt hat `id` (davon hängt das Bild ab: `zwiebeln`, `kurkuma`, `linsen`, `wasser`, `zitrone`, `koriander`, `harz`,
+`pulver`, `oel`, `mehl`, `tuch`, `platte`, `deckel`), `name`, `text`, `gut`, `frueh` und eine `tat`:
+
+| `tat` | Was man tut |
+| --- | --- |
+| `schneiden` | auf dem Brett klein schneiden, `anzahl` Zwiebeln zu je vier Schnitten |
+| `hinein` | hineinfallen lassen |
+| `streuen`, `giessen`, `pressen` | über dem Topf schütteln, kippen, ausdrücken |
+| `ruehren`, `kneten` | ein eigener Schritt ohne Zutat, `runden` weit; jede andere Zutat kann danach auch `runden` haben und mit `tempo` langsamer gerührt werden wollen (Runden je Sekunde) |
+| `formen` | `anzahl` Fladen auf die Platte legen |
+| `deckel` | zudecken und `sek` Sekunden nicht nachsehen |
+
+Neue Zutat: Bild in `Kochbild.ding`, Farbe in `Kochstoff.alle` (`lib/handgriffe/bild/kochstelle.dart`).
+
 ## `regler`: ein schwerer Regler am Mischpult
 
 Schwarzes Blech, weiße Griffe, ein beleuchtetes Zeigerinstrument und eine Uhr. Man schiebt den Regler ganz rechts

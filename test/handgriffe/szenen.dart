@@ -485,6 +485,29 @@ const waehlSzene = <String, Object?>{
   'falsch': ['Der Zahnarzt.', 'Die Zeitansage.'],
 };
 
+/// Zwiebelbrot: schneiden, streuen, gießen, kneten, formen, zudecken.
+const kochenSzene = <String, Object?>{
+  'handgriff': 'kochen',
+  'id': 'kochen',
+  'titel': 'Zwiebelbrot',
+  'auftrag': 'Back das Brot, bevor alle verhungern.',
+  'gefaess': 'schuessel',
+  'ort': 'zelt',
+  'anfang': 'Alle sehen dir zu.',
+  'schritte': [
+    {'id': 'zwiebeln', 'tat': 'schneiden', 'anzahl': 3, 'name': 'Zwiebeln', 'text': 'Drei Zwiebeln.', 'gut': 'Alle weinen.'},
+    {'id': 'mehl', 'tat': 'streuen', 'name': 'Mehl', 'text': 'Mehl und Wasser.', 'frueh': 'Noch kein Mehl.'},
+    {'id': 'wasser', 'tat': 'giessen', 'mit': true, 'name': 'Wasser', 'text': 'Mehl und Wasser.'},
+    {'id': 'kneten', 'tat': 'kneten', 'runden': 8, 'text': 'Kneten.', 'gut': 'Glatt.'},
+    {'id': 'platte', 'tat': 'formen', 'anzahl': 8, 'name': 'Eisenplatte', 'text': 'Acht Fladen.', 'frueh': 'Noch keine Platte.'},
+    {'id': 'deckel', 'tat': 'deckel', 'sek': 4, 'name': 'Deckel', 'text': 'Deckel darauf.', 'gut': 'Fertig.'},
+  ],
+  'rufe': [
+    {'id': 'nachsehen', 'text': 'Finger weg.'},
+    {'id': 'weint', 'text': 'Du siehst nichts.'},
+  ],
+};
+
 /// Eine Taschenuhr von hinten, fünf Schritte bis zum leeren Gehäuse.
 const taschenuhrSzene = <String, Object?>{
   'handgriff': 'taschenuhr',

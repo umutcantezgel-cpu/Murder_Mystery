@@ -10739,6 +10739,52 @@ class LDe extends L {
   String get handgriff_taschenuhr_eile => 'Langsamer. Klick für Klick.';
 
   @override
+  String get handgriff_kochen_hilfe =>
+      'Nimm, was als Erstes hineingehört, und bring es zum Topf. Antippen geht auch.';
+
+  @override
+  String get handgriff_kochen_schneiden =>
+      'Zieh das Messer nach unten, Schnitt für Schnitt.';
+
+  @override
+  String get handgriff_kochen_ruehren => 'Rühr im Kreis. Nicht zu schnell.';
+
+  @override
+  String get handgriff_kochen_kneten =>
+      'Drück den Teig mit langen Strichen weg, immer in eine andere Richtung.';
+
+  @override
+  String get handgriff_kochen_formen =>
+      'Leg die Fladen nebeneinander auf die heiße Platte.';
+
+  @override
+  String get handgriff_kochen_spaeter => 'Das kommt später.';
+
+  @override
+  String get handgriff_kochen_erst => 'Erst umrühren.';
+
+  @override
+  String get handgriff_kochen_erst_kneten => 'Erst kneten.';
+
+  @override
+  String get handgriff_kochen_eile => 'Langsamer. Es spritzt.';
+
+  @override
+  String get handgriff_kochen_brennt => 'Rühren! Es setzt an.';
+
+  @override
+  String get handgriff_kochen_weint =>
+      'Du siehst nichts mehr. Warte, bis die Tränen getrocknet sind.';
+
+  @override
+  String get handgriff_kochen_nachsehen => 'Nicht nachsehen.';
+
+  @override
+  String handgriff_kochen_naechstes(String was) {
+    return 'Als Nächstes: $was.';
+  }
+
+  @override
   String get handgriff_schere_hilfe =>
       'Nimm die Schere, setz sie an und führ sie langsam an der Linie entlang.';
 

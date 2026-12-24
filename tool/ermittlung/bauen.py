@@ -131,7 +131,7 @@ class Drehbuch:
         if zeichen == '!' and teil.typ == 'karte' and any(w == 'handgriff' and 'wenden' in t for _, w, t in b.texte):
             return teil  # die Rückseite einer Karte, auch mehrere Zeilen
         if zeichen == '!' and not teil.worte_text('!') and (
-                teil.typ in ('schnipsel', 'person', 'antwort', 'schweigen', 'gast', 'zaehler', 'leitung', 'einstellung', 'zwerg', 'merkmal', 'schritt') or teil.typ == 'moment' and wer
+                teil.typ in ('schnipsel', 'person', 'antwort', 'schweigen', 'gast', 'zaehler', 'leitung', 'einstellung', 'zwerg', 'merkmal', 'schritt', 'zutat') or teil.typ == 'moment' and wer
                 or teil.typ == 'ding' and any(w == 'handgriff' and 'geraeusche' in t for _, w, t in b.texte)):
             return teil
         return teil if teil.typ == 'moment' and wer else b
@@ -404,6 +404,23 @@ def handgriff(d, b, felder, kapitel):
         if t.typ in ('hoert', 'pfeift', 'nochmal') and szene['handgriff'] == 'regler':
             # `regler`: was man hört, sobald er offen ist, was bei zu viel geschieht und was jemand sagt, wenn der Zeiger oben ist und die Nadel nicht im Grünen
             szene[t.typ] = zusammen(d, zeilen)
+            continue
+        if t.typ == 'zutat' and szene['handgriff'] == 'kochen':
+            # `+zutat kurkuma tat=streuen runden=3`, `# Kurkuma` (steht auf dem Zettel), darunter die Zeile des Rezepts, mit `! `,
+            # was man danach denkt, und mit `> `, was jemand sagt, wenn sie zu früh kommt. `mit=ja` heißt: zusammen mit der vorigen
+            szene.setdefault('schritte', []).append(
+                {'id': t.id} | {k: wert(v) for k, v in t.werte.items()} | ({'name': titel(t)} if t.worte_text('#') else {}) | ({'text': zusammen(d, zeilen)} if zeilen else {})
+                | ({'gut': zusammen(d, t.worte_text('!'))} if t.worte_text('!') else {}) | ({'frueh': zusammen(d, t.worte_text('>'))} if t.worte_text('>') else {}))
+            continue
+        if t.typ == 'ruf' and szene['handgriff'] == 'kochen':
+            # `+ruf eile` (eile, erst, brennt, weint, nachsehen, spaeter), mehrere derselben Art der Reihe nach
+            szene.setdefault('rufe', []).append({'id': t.id, 'text': zusammen(d, zeilen)})
+            continue
+        if t.typ == 'rat' and szene['handgriff'] == 'kochen':
+            szene.setdefault('tipps', []).append({'text': zusammen(d, zeilen)})
+            continue
+        if t.typ == 'anfang' and szene['handgriff'] == 'kochen':
+            szene['anfang'] = zusammen(d, zeilen)
             continue
         if t.typ == 'schritt' and szene['handgriff'] == 'taschenuhr':
             # `+schritt krone` (krone, deckel, feder, schrauben, werk), darunter der Zettel dazu (kommt als Tipp)

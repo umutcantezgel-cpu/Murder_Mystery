@@ -170,6 +170,9 @@ enum HandgriffArt {
   /// Eine Taschenuhr aufmachen, in der richtigen Reihenfolge.
   taschenuhr,
 
+  /// Kochen von Hand, nach einem Rezept, das jemand nur ungefähr verrät.
+  kochen,
+
   /// Eine Nummer vom Zettel erraten und auf einer Wählscheibe wählen.
   waehlscheibe,
 
