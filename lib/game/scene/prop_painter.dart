@@ -33,7 +33,7 @@ class PropPainter {
   /// sonst ein Sessel.
   final String kulisse;
 
-  PropPainter(this.pal, {this.weather = 'none', this.schnee = false, this.kulisse = 'gleis'}) : _party = PartyProps(pal), _dinge = DingPainter(pal), _stadt = Stadtmoebel(pal, schnee: schnee);
+  PropPainter(this.pal, {this.weather = 'none', this.schnee = false, this.kulisse = 'gleis'}) : _party = PartyProps(pal, kulisse: kulisse), _dinge = DingPainter(pal), _stadt = Stadtmoebel(pal, schnee: schnee);
 
   /// Draußen liegt Schnee oder Eis.
   final bool schnee;

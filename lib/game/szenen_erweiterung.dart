@@ -77,6 +77,10 @@ abstract interface class SzenenFoto {
 
   /// Reißen gerade alle die Arme hoch? Sonst stehen sie da und lachen.
   bool get jubel;
+
+  /// Wer es war (Figur der Szene): Überführt steht diese Person mit verschränkten Armen daneben,
+  /// sonst freut sie sich als Einzige.
+  String? get taeter;
 }
 
 /// Optionale, vom Spielablauf geführte Figur. Klassische Sessions implementieren

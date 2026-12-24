@@ -46,6 +46,20 @@ void main() {
         await g.up();
         await t.pump(const Duration(milliseconds: 300));
       }
+      // LAMPE="x,y" hält die Taschenlampe dorthin, LUPE="x,y" die Lupe.
+      TestGesture? maus;
+      for (final (feld, name) in const [('LAMPE', 'Lampe'), ('LUPE', 'Lupe')]) {
+        final wo = Platform.environment[feld]?.split(',').map(double.parse).toList();
+        if (wo == null || find.text(name).evaluate().isEmpty) continue;
+        await t.tap(find.text(name));
+        await t.pump(const Duration(milliseconds: 300));
+        if (maus == null) {
+          maus = await t.createGesture(kind: ui.PointerDeviceKind.mouse);
+          await maus.addPointer(location: Offset(wo[0], wo[1]));
+        }
+        await maus.moveTo(Offset(wo[0] + 1, wo[1]));
+        await t.pump(const Duration(milliseconds: 600));
+      }
       if (Platform.environment['OHNE'] == null && find.text('Pinsel').evaluate().isNotEmpty) {
         await t.tap(find.text('Pinsel'));
         final g = await t.startGesture(const Offset(300, 300));

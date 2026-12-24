@@ -9,6 +9,7 @@ part 'fundstuecke_papier.dart';
 part 'fundstuecke_kleinkram.dart';
 part 'fundstuecke_haus.dart';
 part 'fundstuecke_draussen.dart';
+part 'fundstuecke_sohlen.dart';
 part 'fundstuecke_spuren.dart';
 part 'fundstuecke_akten.dart';
 part 'fundstuecke_schauplatz.dart';
@@ -36,7 +37,7 @@ class Fundstueck {
 }
 
 /// Alle Gegenstände der Nahaufnahme nach ihrem Wort im Feld `was`.
-final Map<String, Fundstueck> fundstuecke = {..._papier, ..._kleinkram, ..._haus, ..._draussen, ..._spuren, ..._akten, ..._schauplatz, ..._geraeusche, ..._winkel, ..._gezeigt};
+final Map<String, Fundstueck> fundstuecke = {..._papier, ..._kleinkram, ..._haus, ..._draussen, ..._spuren, ..._akten, ..._schauplatz, ..._geraeusche, ..._winkel, ..._gezeigt, ..._sohlen};
 
 /// Malt [was] um den Nullpunkt. Unbekanntes wird ein Knopf, damit immer etwas zu sehen ist.
 void maleFundstueck(Canvas c, String was, int samen, {Color? farbe}) => (fundstuecke[was] ?? _kleinkram['knopf']!).male(Stift(c, samen, farbe: farbe));

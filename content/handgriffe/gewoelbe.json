@@ -27,10 +27,10 @@
         "grund": "stein",
         "funde": [
           {"id": "spritzer", "was": "wachs", "x": 32, "y": 34, "gross": 1.4, "name": "Wachsspritzer", "text": "Auf dem kalten Stein sofort erstarrt."},
-          {"id": "absatz", "was": "absatzabdruck", "x": 62, "y": 62, "sicht": "lampe", "gross": 2, "dreh": 24, "name": "Ein Absatz im Wachs", "text": "Am Rand fehlt ein Stollen. Die Spitze zeigt zur Tür."}
+          {"id": "absatz", "was": "stollenluecke", "x": 62, "y": 62, "sicht": "lampe", "gross": 1.8, "dreh": 24, "name": "Ein Absatz im Wachs", "text": "Am Rand fehlt ein Stollen. Die Spitze zeigt zur Tür."}
         ],
         "dinge": [
-          {"was": "wachs", "x": 62, "y": 66, "gross": 2.4},
+          {"was": "wachslache", "x": 62, "y": 62, "gross": 1.05},
           {"was": "wachs", "x": 46, "y": 48, "gross": 0.8},
           {"was": "wachs", "x": 78, "y": 30, "gross": 0.7},
           {"was": "wachs", "x": 22, "y": 60, "gross": 0.6},
@@ -250,14 +250,15 @@
         "handgriff": "nahaufnahme",
         "titel": "Vier Sohlenkarten",
         "auftrag": "Bei einer fehlt am Absatz ein Stollen. Nimm die Lupe.",
-        "grund": "papier",
+        "grund": "schreibtisch",
         "funde": [
-          {"id": "merle", "was": "absatzabdruck", "x": 74, "y": 72, "sicht": "lupe", "gross": 2.9, "dreh": 0, "name": "Merles linker Absatz", "text": "Hier fehlt ein Stollen. Genau wie im Wachs."}
+          {"id": "merle", "was": "absatzdruck", "auf": "karte3", "x": 0.1, "y": 6.65, "sicht": "lupe", "gross": 1.15, "dreh": 2, "name": "Merles linker Absatz", "text": "Hier fehlt ein Stollen. Genau wie im Wachs."}
         ],
         "dinge": [
-          {"was": "schuhabdruck", "x": 26, "y": 24, "gross": 2, "dreh": 0, "text": "Adnan: Arbeitsschuhe mit Kreuzprofil."},
-          {"was": "schuhabdruck", "x": 74, "y": 24, "gross": 2, "dreh": 0, "text": "Rojda: Turnschuhe, ganz glatt."},
-          {"was": "absatzabdruck", "x": 26, "y": 72, "gross": 2.9, "dreh": 0, "text": "Jonas: dasselbe Modell, aber alle Stollen sind da."}
+          {"was": "sohlenkarte_kreuz", "x": 14, "y": 62, "gross": 1.15, "dreh": -4, "text": "Adnan: Arbeitsschuhe mit Kreuzprofil."},
+          {"was": "sohlenkarte_stollen", "x": 38, "y": 41, "gross": 1.15, "dreh": 3, "text": "Jonas: dasselbe Modell, aber alle Stollen sind da."},
+          {"was": "sohlenkarte_luecke", "id": "karte3", "x": 62, "y": 62, "gross": 1.15, "dreh": 2, "text": "Merle: Wanderstiefel mit groben Stollen, wie bei Jonas."},
+          {"was": "sohlenkarte_glatt", "x": 86, "y": 41, "gross": 1.15, "dreh": -3, "text": "Rojda: Turnschuhe, ganz glatt."}
         ]
       }
     ],

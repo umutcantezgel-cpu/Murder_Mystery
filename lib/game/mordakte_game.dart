@@ -3029,11 +3029,13 @@ class MordakteGame extends Game with KeyboardEvents {
   /// Jubel auf dem Gruppenfoto: Jede Figur setzt etwas versetzt ein, holt nach
   /// ein paar Sprüngen Luft und strahlt in die Kamera.
   (Taetigkeit, double, double) _fotoPose(String id, SzenenFoto f, Taetigkeit jubel) {
-    if (_ruhigeZeichen) return f.jubel ? (jubel, 1, fnv32(id) % 7 * 0.13) : (Taetigkeit.zuhoeren, 1, 1);
+    final war = id == f.taeter, jubelt = f.jubel != war;
+    if (war && !jubelt) return (Taetigkeit.verschraenkt, 1, _time);
+    if (_ruhigeZeichen) return jubelt ? (jubel, 1, fnv32(id) % 7 * 0.13) : (Taetigkeit.zuhoeren, 1, 1);
     final s = fnv32('foto:$id'), lang = 5.4 + s % 5 * 0.4, t = (_time + s % 11 * 0.21) % lang, an = 3.4 + s % 3 * 0.5;
     final grad = t > an ? 0.0 : math.min(1.0, math.min(t, an - t) / 0.22);
     if (grad <= 0) return (Taetigkeit.zuhoeren, 1, 1);
-    return (f.jubel ? jubel : Taetigkeit.lachen, grad, t);
+    return (jubelt ? jubel : Taetigkeit.lachen, grad, t);
   }
 
   /// Wie weit die Kamera in der Totale ist (0 bis 1), und deren Ausschnitt.

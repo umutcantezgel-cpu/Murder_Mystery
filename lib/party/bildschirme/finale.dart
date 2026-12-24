@@ -34,6 +34,15 @@ class _FinaleBildschirmState extends State<FinaleBildschirm> {
 
   late final _bilder = rueckblendebilder(s.daten, s.pfad);
 
+  /// Das Bild der Rückblende, das gerade läuft: Sein Absatz steht hell im Text.
+  final _bild = ValueNotifier(0);
+
+  @override
+  void dispose() {
+    _bild.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     final kennungen = [for (final k in s.erzaehler) if (s.hatText(k)) k];
@@ -44,6 +53,7 @@ class _FinaleBildschirmState extends State<FinaleBildschirm> {
         ? MKnopf(text: s.ui('ui.allgemein.weiter'), onPressed: s.kannWeiter ? s.weiter : null)
         : PartyKnopf(key: const ValueKey('erzaehler-weiter'), text: oberflaeche.einstimmung_weiter, icon: Icons.arrow_forward_rounded, onPressed: weiter);
     final film = kennungen.isNotEmpty && kennungen[nr] == 'rueckblende.${s.pfad}';
+    final absaetze = film && _bilder != null ? rueckblendeAbsaetze(s.daten, s.pfad, s.text(kennungen[nr])) : null;
     // Ein Feld für alle Bausteine: Die Stimme liest durch und schaltet die Bilder weiter.
     final text = ErzaehlerFeld(
       key: _feld,
@@ -51,6 +61,8 @@ class _FinaleBildschirmState extends State<FinaleBildschirm> {
       kennungen: kennungen,
       film: true,
       spalte: film && (_bilder != null || s.hatRueckblende),
+      absaetze: absaetze,
+      absatz: _bild,
       nur: nr,
       onBaustein: (i) => setState(() => _nr = i),
     );
@@ -71,7 +83,7 @@ class _FinaleBildschirmState extends State<FinaleBildschirm> {
             aktionen: [knopf],
             text: text,
           );
-      if (_bilder case final show?) return RueckblendeBilder(daten: s.daten, show: show, rahmen: rahmen);
+      if (_bilder case final show?) return RueckblendeBilder(daten: s.daten, show: show, absaetze: absaetze, onBild: (i) => _bild.value = i, rahmen: rahmen);
       if (s.hatRueckblende) return RueckblendeAnsicht(sitzung: s, rahmen: rahmen);
       return rahmen(context, null, null);
     }

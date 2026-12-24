@@ -1228,10 +1228,10 @@
       "text": "„Edelrose, drei zum Preis von zwei.“ Daneben hat ein Fingernagel angefangen zu kratzen und nicht mehr aufgehört, bis jemand klopfte."
      },
      {
-      "was": "absatzabdruck",
+      "was": "posthornabsatz",
       "x": 34,
       "y": 72,
-      "gross": 1.1,
+      "gross": 1.6,
       "sicht": "lampe",
       "id": "absatz",
       "name": "Ein Absatz",
