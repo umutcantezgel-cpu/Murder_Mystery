@@ -17093,6 +17093,66 @@ abstract class L {
   /// **'„Ich bin das nicht“, sagt jemand sehr höflich.'**
   String get handgriff_daneben_falsch;
 
+  /// Handgriff Rohrpost
+  ///
+  /// In de, this message translates to:
+  /// **'Stell erst alle Weichen. Dann zieh für jede Büchse einmal am Hebel.'**
+  String get handgriff_rohrpost_hilfe;
+
+  /// Handgriff Rohrpost
+  ///
+  /// In de, this message translates to:
+  /// **'Hebel ziehen'**
+  String get handgriff_rohrpost_hebel;
+
+  /// Handgriff Rohrpost
+  ///
+  /// In de, this message translates to:
+  /// **'{n} von {alle}'**
+  String handgriff_rohrpost_stand(int n, int alle);
+
+  /// Handgriff Rohrpost
+  ///
+  /// In de, this message translates to:
+  /// **'Die ist festgerostet. Durch sie geht es immer in dieselbe Richtung.'**
+  String get handgriff_rohrpost_klemmt;
+
+  /// Handgriff Rohrpost
+  ///
+  /// In de, this message translates to:
+  /// **'Unter Druck lässt sich keine Weiche stellen. Erst müssen alle Büchsen durch oder zurück.'**
+  String get handgriff_rohrpost_druck;
+
+  /// Handgriff Rohrpost
+  ///
+  /// In de, this message translates to:
+  /// **'{ort}: „Das ist nicht für uns!“ Alles kommt zurück.'**
+  String handgriff_rohrpost_falsch(String ort);
+
+  /// Handgriff Rohrpost
+  ///
+  /// In de, this message translates to:
+  /// **'Kein Klack. Diese Büchse ist nirgends angekommen. Alles kommt zurück.'**
+  String get handgriff_rohrpost_stumm;
+
+  /// Handgriff Rohrpost
+  ///
+  /// In de, this message translates to:
+  /// **'Diese Weiche muss am Anfang anders herum stehen.'**
+  String get handgriff_rohrpost_tipp;
+
+  /// Handgriff Rohrpost
+  ///
+  /// In de, this message translates to:
+  /// **'Alle Weichen stehen richtig. Zieh am Hebel.'**
+  String get handgriff_rohrpost_stimmt;
+
+  /// Handgriff Rohrpost
+  ///
+  /// In de, this message translates to:
+  /// **'Weiche {nr} steht nach {seite, select, links{links} other{rechts}}.'**
+  String handgriff_rohrpost_ansage(int nr, String seite);
+
   /// Beet bepflanzen (Handgriff Tischordnung mit bild beet)
   ///
   /// In de, this message translates to:

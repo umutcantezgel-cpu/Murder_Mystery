@@ -1,0 +1,2285 @@
+{
+ "settingId": "hanghaus_martin",
+ "massstab": "1 Kachel = 1 Meter; x nach Osten, y nach Süden.",
+ "raster": {
+  "breite": 48,
+  "hoehe": 21
+ },
+ "rooms": [
+  {
+   "id": "zimmer_hedda",
+   "name": "Heddas Zimmer",
+   "anzeigename": "Heddas Zimmer",
+   "widthMeters": 9,
+   "rechteck": {
+    "x": 9,
+    "y": 1,
+    "b": 9,
+    "l": 6
+   },
+   "boden": "carpet",
+   "features": [
+    "Sessel am Fenster",
+    "zwei Kontobücher",
+    "kleine Rohrpoststation"
+   ],
+   "beschreibung": "Ein Bett, ein Sessel, ein Fenster. Im Regal stehen nur noch zwei Bücher, der Rest ist Staub und Tonband. Draußen blinkt der Mast, und zum ersten Mal in diesem Jahr blinkt er durch Schnee."
+  },
+  {
+   "id": "schwesternzimmer",
+   "name": "Schwesternzimmer",
+   "anzeigename": "Schwesternzimmer",
+   "widthMeters": 7,
+   "rechteck": {
+    "x": 19,
+    "y": 1,
+    "b": 7,
+    "l": 6
+   },
+   "boden": "linoleum",
+   "features": [
+    "Schreibtisch",
+    "Pritsche",
+    "Kinderzeichnungen"
+   ],
+   "beschreibung": "Neonlicht, das niemand mag, und eine kleine Lampe, die alle mögen. In der Ecke steht eine Pritsche, die älter ist als alle Schichtpläne."
+  },
+  {
+   "id": "tagesraum",
+   "name": "Tagesraum",
+   "anzeigename": "Tagesraum",
+   "widthMeters": 11,
+   "rechteck": {
+    "x": 27,
+    "y": 1,
+    "b": 11,
+    "l": 6
+   },
+   "boden": "parquet",
+   "features": [
+    "Klavier",
+    "Aquarium",
+    "langer Tisch"
+   ],
+   "beschreibung": "Hier ist immer Tag, sagt das Schild. Heute riecht der Tag nach Hefeteig. Alle Stühle stehen so, dass man die Tür sieht."
+  },
+  {
+   "id": "wintergarten",
+   "name": "Wintergarten",
+   "anzeigename": "Wintergarten",
+   "widthMeters": 8,
+   "rechteck": {
+    "x": 39,
+    "y": 1,
+    "b": 8,
+    "l": 6
+   },
+   "boden": "tiles",
+   "features": [
+    "Laternen",
+    "Fernrohr",
+    "Zitronenbaum"
+   ],
+   "beschreibung": "Glas auf drei Seiten, und dahinter fällt der erste Schnee. Zwischen Palme und Zitronenbaum hängen Laternen, jede mit einer Zahl."
+  },
+  {
+   "id": "flur",
+   "name": "Flur von Station drei",
+   "anzeigename": "Flur von Station drei",
+   "widthMeters": 29,
+   "rechteck": {
+    "x": 1,
+    "y": 8,
+    "b": 37,
+    "l": 3
+   },
+   "boden": "linoleum",
+   "features": [
+    "Dienstplan",
+    "Rufanlage",
+    "Bank im Flur"
+   ],
+   "beschreibung": "Ein langer Flur mit einem Handlauf aus Holz. Unter dem Putz laufen vier Rohre mit. Wer still steht, hört sie knacken."
+  },
+  {
+   "id": "keller",
+   "name": "Keller",
+   "anzeigename": "Keller",
+   "widthMeters": 10,
+   "rechteck": {
+    "x": 9,
+    "y": 12,
+    "b": 10,
+    "l": 8
+   },
+   "boden": "stone",
+   "features": [
+    "Wäscherei",
+    "Alte Rohrpost",
+    "Heizkessel"
+   ],
+   "beschreibung": "Warm, feucht und voller Laken. An der Wand steht die alte Rohrpost, frisch poliert, als hätte sie morgen Geburtstag. Sie hat morgen etwas anderes."
+  },
+  {
+   "id": "teekueche",
+   "name": "Teeküche",
+   "anzeigename": "Teeküche",
+   "widthMeters": 6,
+   "rechteck": {
+    "x": 20,
+    "y": 12,
+    "b": 6,
+    "l": 6
+   },
+   "boden": "checker",
+   "features": [
+    "Bord mit Tassen",
+    "Kühlschrank mit Zetteln",
+    "Ein ganzer Kuchen"
+   ],
+   "beschreibung": "Vierzig Tassen, vierzig Namen. Mitten auf dem Tisch steht ein Kuchen unter einer Haube. Auf dem Zettel steht: „Für niemanden.“"
+  },
+  {
+   "id": "eingang",
+   "name": "Eingang",
+   "anzeigename": "Eingang",
+   "widthMeters": 11,
+   "rechteck": {
+    "x": 27,
+    "y": 12,
+    "b": 11,
+    "l": 8
+   },
+   "boden": "planks",
+   "features": [
+    "Pforte aus dunklem Holz",
+    "Gästebuch",
+    "Halber Martinsmantel"
+   ],
+   "beschreibung": "Eine Pforte, ein Gästebuch und ein Kleiderständer mit einem Mantel, der auf halber Höhe aufhört. An der Wand hängt ein Aushang der Stadt, mit sehr viel Klebestreifen."
+  },
+  {
+   "id": "terrasse",
+   "name": "Terrasse",
+   "anzeigename": "Terrasse",
+   "widthMeters": 8,
+   "rechteck": {
+    "x": 39,
+    "y": 8,
+    "b": 8,
+    "l": 12
+   },
+   "boden": "snow",
+   "features": [
+    "Laternen",
+    "Bank",
+    "Blick über die Stadt"
+   ],
+   "beschreibung": "Vor einer Stunde war das noch Rasen. Der Schnee fällt so dicht, dass die Stadt unten nur noch ein heller Fleck ist. Der Mast blinkt trotzdem."
+  },
+  {
+   "id": "zimmer_marcy",
+   "name": "Marcys Zimmer",
+   "anzeigename": "Marcys Zimmer",
+   "widthMeters": 7,
+   "rechteck": {
+    "x": 1,
+    "y": 1,
+    "b": 7,
+    "l": 6
+   },
+   "boden": "carpet",
+   "features": [
+    "Pult mit dem Mikrofon",
+    "Regal mit Hörerpost",
+    "Kisten, die noch zu sind"
+   ],
+   "beschreibung": "Zwei Kisten sind ausgepackt, sieben nicht. Ein Mikrofon steht schon. Wer umzieht, packt zuerst aus, was er heute Nacht braucht."
+  },
+  {
+   "id": "rohrkeller",
+   "name": "Alter Rohrgang",
+   "anzeigename": "Alter Rohrgang",
+   "widthMeters": 7,
+   "rechteck": {
+    "x": 1,
+    "y": 12,
+    "b": 7,
+    "l": 8
+   },
+   "boden": "stone",
+   "features": [
+    "Weichentafel",
+    "Messingrohre",
+    "Wenks Tisch"
+   ],
+   "beschreibung": "Ein Raum aus Messing. Alle Rohre des Hauses kommen hier an, biegen ab und verschwinden wieder in der Wand. Es zieht ganz leise, als atmete jemand sehr höflich."
+  }
+ ],
+ "tueren": [
+  {
+   "id": "zimmer_tuer",
+   "name": "Zimmertür mit Namensschild",
+   "von": "zimmer_hedda",
+   "nach": "flur",
+   "kacheln": [
+    [
+     14,
+     7
+    ]
+   ],
+   "art": "breite Tür mit Namensschild",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "schwestern_tuer",
+   "name": "Tür zum Schwesternzimmer",
+   "von": "schwesternzimmer",
+   "nach": "flur",
+   "kacheln": [
+    [
+     22,
+     7
+    ]
+   ],
+   "art": "Tür mit Glasscheibe",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "tages_tuer",
+   "name": "Tür zum Tagesraum",
+   "von": "tagesraum",
+   "nach": "flur",
+   "kacheln": [
+    [
+     32,
+     7
+    ],
+    [
+     33,
+     7
+    ]
+   ],
+   "art": "zweiflügelige Glastür",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "winter_tuer",
+   "name": "Tür zum Wintergarten",
+   "von": "tagesraum",
+   "nach": "wintergarten",
+   "kacheln": [
+    [
+     38,
+     4
+    ]
+   ],
+   "art": "Glastür",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "keller_tuer",
+   "name": "Kellertreppe",
+   "von": "flur",
+   "nach": "keller",
+   "kacheln": [
+    [
+     13,
+     11
+    ]
+   ],
+   "art": "schmale Tür zur Kellertreppe",
+   "zustand": "offen",
+   "quietscht": true
+  },
+  {
+   "id": "kuechen_tuer",
+   "name": "Tür zur Teeküche",
+   "von": "flur",
+   "nach": "teekueche",
+   "kacheln": [
+    [
+     22,
+     11
+    ]
+   ],
+   "art": "Schwingtür",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "eingangs_tuer",
+   "name": "Tür zum Eingang",
+   "von": "flur",
+   "nach": "eingang",
+   "kacheln": [
+    [
+     32,
+     11
+    ],
+    [
+     33,
+     11
+    ]
+   ],
+   "art": "zweiflügelige Tür",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "haustuer",
+   "name": "Haustür",
+   "von": "eingang",
+   "nach": "terrasse",
+   "kacheln": [
+    [
+     38,
+     15
+    ]
+   ],
+   "art": "schwere Haustür mit Klingel",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "garten_tuer",
+   "name": "Gartentür",
+   "von": "wintergarten",
+   "nach": "terrasse",
+   "kacheln": [
+    [
+     42,
+     7
+    ]
+   ],
+   "art": "Glastür mit Riegel",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "marcy_tuer",
+   "name": "Tür mit zwei Namensschildern",
+   "von": "zimmer_marcy",
+   "nach": "flur",
+   "kacheln": [
+    [
+     5,
+     7
+    ]
+   ],
+   "art": "breite Tür, frisch gestrichen",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "rohrgang_tuer",
+   "name": "Tür zum Rohrgang",
+   "von": "keller",
+   "nach": "rohrkeller",
+   "kacheln": [
+    [
+     8,
+     15
+    ]
+   ],
+   "art": "niedrige Eisentür",
+   "zustand": "offen",
+   "quietscht": true
+  }
+ ],
+ "einrichtung": [
+  {
+   "id": "bett_hedda",
+   "name": "Bett mit lila Decke",
+   "typ": "bed",
+   "x": 9,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "nachttisch_hedda",
+   "name": "Nachttisch",
+   "typ": "table",
+   "x": 10,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "kontobuecher",
+   "name": "Regal mit zwei Kontobüchern",
+   "typ": "bookshelf",
+   "x": 11,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "baender",
+   "name": "Regal mit Tonbändern",
+   "typ": "bookshelf",
+   "x": 12,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "radio_hedda",
+   "name": "Kommode mit dem Radio",
+   "typ": "cabinet",
+   "x": 14,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "sessel_fenster",
+   "name": "Sessel am Fenster",
+   "typ": "armchair",
+   "x": 16,
+   "y": 2,
+   "blockiert": true
+  },
+  {
+   "id": "stehlampe_hedda",
+   "name": "Stehlampe",
+   "typ": "lamp",
+   "x": 15,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "kleiderschrank_hedda",
+   "name": "Kleiderschrank",
+   "typ": "wardrobe",
+   "x": 9,
+   "y": 4,
+   "blockiert": true
+  },
+  {
+   "id": "mischpult",
+   "name": "Altes Mischpult",
+   "typ": "desk",
+   "x": 11,
+   "y": 4,
+   "blockiert": true
+  },
+  {
+   "id": "hocker_mischpult",
+   "name": "Hocker vor dem Mischpult",
+   "typ": "chair",
+   "x": 11,
+   "y": 5,
+   "blockiert": true
+  },
+  {
+   "id": "schreibmaschine",
+   "name": "Tisch mit der Schreibmaschine",
+   "typ": "desk",
+   "x": 14,
+   "y": 4,
+   "blockiert": true
+  },
+  {
+   "id": "stuhl_schreibmaschine",
+   "name": "Stuhl an der Schreibmaschine",
+   "typ": "chair",
+   "x": 14,
+   "y": 5,
+   "blockiert": true
+  },
+  {
+   "id": "alpenveilchen",
+   "name": "Alpenveilchen",
+   "typ": "plant",
+   "x": 9,
+   "y": 6,
+   "blockiert": true
+  },
+  {
+   "id": "teppich_hedda",
+   "name": "Teppich",
+   "typ": "rug",
+   "x": 13,
+   "y": 3,
+   "blockiert": false
+  },
+  {
+   "id": "pflasterschrank",
+   "name": "Aktenschrank mit Pflastern",
+   "typ": "cabinet",
+   "x": 19,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "zeichnungen",
+   "name": "Pinnwand mit Kinderzeichnungen",
+   "typ": "cabinet",
+   "x": 20,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "aktenschrank_station",
+   "name": "Aktenschrank",
+   "typ": "cabinet",
+   "x": 21,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "spind_brenner",
+   "name": "Spind von Frau Brenner",
+   "typ": "wardrobe",
+   "x": 22,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "spind_leer",
+   "name": "Spind ohne Namen",
+   "typ": "wardrobe",
+   "x": 23,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "waschbecken",
+   "name": "Waschbecken",
+   "typ": "sink",
+   "x": 19,
+   "y": 3,
+   "blockiert": true
+  },
+  {
+   "id": "schreibtisch_schwester",
+   "name": "Schreibtisch der Nachtschwester",
+   "typ": "desk",
+   "x": 22,
+   "y": 3,
+   "blockiert": true
+  },
+  {
+   "id": "stuhl_schwester",
+   "name": "Drehstuhl",
+   "typ": "chair",
+   "x": 22,
+   "y": 4,
+   "blockiert": true
+  },
+  {
+   "id": "nachtlampe",
+   "name": "Kleine Lampe",
+   "typ": "lamp",
+   "x": 23,
+   "y": 3,
+   "blockiert": true
+  },
+  {
+   "id": "pritsche",
+   "name": "Pritsche für die Pause",
+   "typ": "bed",
+   "x": 19,
+   "y": 5,
+   "blockiert": true
+  },
+  {
+   "id": "gummibaum_station",
+   "name": "Gummibaum",
+   "typ": "plant",
+   "x": 25,
+   "y": 2,
+   "blockiert": true
+  },
+  {
+   "id": "grossdruck",
+   "name": "Regal mit Büchern in großer Schrift",
+   "typ": "bookshelf",
+   "x": 27,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "spieleregal",
+   "name": "Regal mit Spielen",
+   "typ": "bookshelf",
+   "x": 29,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "aquarium_vitrine",
+   "name": "Aquarium",
+   "typ": "cabinet",
+   "x": 30,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "fernseher",
+   "name": "Fernseher",
+   "typ": "tv",
+   "x": 33,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "standuhr_tag",
+   "name": "Standuhr, geht nach",
+   "typ": "clock",
+   "x": 31,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "klavier",
+   "name": "Klavier",
+   "typ": "piano",
+   "x": 27,
+   "y": 4,
+   "blockiert": true
+  },
+  {
+   "id": "klavierhocker",
+   "name": "Klavierhocker",
+   "typ": "chair",
+   "x": 28,
+   "y": 4,
+   "blockiert": true
+  },
+  {
+   "id": "langer_tisch",
+   "name": "Langer Tisch mit Hefeteig",
+   "typ": "party_tafel",
+   "x": 31,
+   "y": 4,
+   "blockiert": true
+  },
+  {
+   "id": "tisch_karten",
+   "name": "Langer Tisch mit Spielkarten",
+   "typ": "party_tafel",
+   "x": 32,
+   "y": 4,
+   "blockiert": true
+  },
+  {
+   "id": "tisch_puzzle",
+   "name": "Langer Tisch mit dem Puzzle",
+   "typ": "party_tafel",
+   "x": 33,
+   "y": 4,
+   "blockiert": true
+  },
+  {
+   "id": "tischstuhl_1",
+   "name": "Stuhl mit Armlehnen",
+   "typ": "chair",
+   "x": 31,
+   "y": 5,
+   "blockiert": true
+  },
+  {
+   "id": "tischstuhl_2",
+   "name": "Stuhl mit Armlehnen",
+   "typ": "chair",
+   "x": 32,
+   "y": 3,
+   "blockiert": true
+  },
+  {
+   "id": "tischstuhl_3",
+   "name": "Stuhl mit Armlehnen",
+   "typ": "chair",
+   "x": 34,
+   "y": 4,
+   "blockiert": true
+  },
+  {
+   "id": "sofa_tag",
+   "name": "Grünes Sofa",
+   "typ": "sofa",
+   "x": 35,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "ohrensessel",
+   "name": "Ohrensessel",
+   "typ": "armchair",
+   "x": 36,
+   "y": 3,
+   "blockiert": true
+  },
+  {
+   "id": "lampe_tag",
+   "name": "Stehlampe",
+   "typ": "lamp",
+   "x": 37,
+   "y": 2,
+   "blockiert": true
+  },
+  {
+   "id": "zimmerpalme",
+   "name": "Zimmerpalme",
+   "typ": "plant",
+   "x": 39,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "pflanztisch",
+   "name": "Pflanztisch",
+   "typ": "table",
+   "x": 41,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "topfregal",
+   "name": "Regal voller Blumentöpfe",
+   "typ": "bookshelf",
+   "x": 43,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "zitronenbaum",
+   "name": "Zitronenbaum",
+   "typ": "plant",
+   "x": 46,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "kamera_1_fernrohr",
+   "name": "Fernrohr",
+   "typ": "tv",
+   "x": 44,
+   "y": 3,
+   "blockiert": true
+  },
+  {
+   "id": "korbsessel_1",
+   "name": "Korbsessel",
+   "typ": "armchair",
+   "x": 41,
+   "y": 3,
+   "blockiert": true
+  },
+  {
+   "id": "korbsessel_2",
+   "name": "Korbsessel",
+   "typ": "armchair",
+   "x": 46,
+   "y": 4,
+   "blockiert": true
+  },
+  {
+   "id": "sternkarte",
+   "name": "Tischchen mit der Sternkarte",
+   "typ": "table",
+   "x": 42,
+   "y": 3,
+   "blockiert": true
+  },
+  {
+   "id": "kakteen",
+   "name": "Kakteen",
+   "typ": "plant",
+   "x": 39,
+   "y": 6,
+   "blockiert": true
+  },
+  {
+   "id": "farn_winter",
+   "name": "Farn",
+   "typ": "plant",
+   "x": 46,
+   "y": 6,
+   "blockiert": true
+  },
+  {
+   "id": "hausschuhe",
+   "name": "Regal mit Hausschuhen",
+   "typ": "bookshelf",
+   "x": 9,
+   "y": 8,
+   "blockiert": true
+  },
+  {
+   "id": "flurbank",
+   "name": "Bank im Flur",
+   "typ": "party_bank",
+   "x": 11,
+   "y": 8,
+   "blockiert": true
+  },
+  {
+   "id": "fahrstuhl",
+   "name": "Fahrstuhl",
+   "typ": "wardrobe",
+   "x": 17,
+   "y": 8,
+   "blockiert": true
+  },
+  {
+   "id": "waeschewagen",
+   "name": "Wagen mit dem Wäschekorb",
+   "typ": "crate",
+   "x": 19,
+   "y": 8,
+   "blockiert": true
+  },
+  {
+   "id": "vermittlung_ruf",
+   "name": "Rufanlage mit zwölf Lämpchen",
+   "typ": "counter",
+   "x": 20,
+   "y": 8,
+   "blockiert": true
+  },
+  {
+   "id": "dienstplan",
+   "name": "Pinnwand mit dem Dienstplan",
+   "typ": "cabinet",
+   "x": 24,
+   "y": 8,
+   "blockiert": true
+  },
+  {
+   "id": "nachtlicht",
+   "name": "Nachtlicht",
+   "typ": "lamp",
+   "x": 26,
+   "y": 8,
+   "blockiert": true
+  },
+  {
+   "id": "teewagen",
+   "name": "Teewagen mit dem Abendtee",
+   "typ": "counter",
+   "x": 28,
+   "y": 8,
+   "blockiert": true
+  },
+  {
+   "id": "bewohnertafel",
+   "name": "Schaukasten mit den Bewohnern",
+   "typ": "cabinet",
+   "x": 30,
+   "y": 8,
+   "blockiert": true
+  },
+  {
+   "id": "gehstoecke",
+   "name": "Korb mit Gehstöcken",
+   "typ": "crate",
+   "x": 35,
+   "y": 8,
+   "blockiert": true
+  },
+  {
+   "id": "flurpflanze",
+   "name": "Grünlilie",
+   "typ": "plant",
+   "x": 37,
+   "y": 8,
+   "blockiert": true
+  },
+  {
+   "id": "waschmaschine_1",
+   "name": "Waschmaschine",
+   "typ": "cabinet",
+   "x": 9,
+   "y": 12,
+   "blockiert": true
+  },
+  {
+   "id": "waschmaschine_2",
+   "name": "Zweite Waschmaschine",
+   "typ": "cabinet",
+   "x": 10,
+   "y": 12,
+   "blockiert": true
+  },
+  {
+   "id": "trockner",
+   "name": "Trockner",
+   "typ": "cabinet",
+   "x": 11,
+   "y": 12,
+   "blockiert": true
+  },
+  {
+   "id": "hebelbank_rohrpost",
+   "name": "Alte Rohrpost",
+   "typ": "counter",
+   "x": 14,
+   "y": 12,
+   "blockiert": true
+  },
+  {
+   "id": "rohrpostbuechsen",
+   "name": "Regal mit Büchsen für die Rohrpost",
+   "typ": "bookshelf",
+   "x": 15,
+   "y": 12,
+   "blockiert": true
+  },
+  {
+   "id": "heizkessel_haus",
+   "name": "Heizkessel",
+   "typ": "stove",
+   "x": 17,
+   "y": 12,
+   "blockiert": true
+  },
+  {
+   "id": "waescheregal_haus",
+   "name": "Wäscheschrank",
+   "typ": "cabinet",
+   "x": 9,
+   "y": 14,
+   "blockiert": true
+  },
+  {
+   "id": "buegeltisch",
+   "name": "Bügeltisch",
+   "typ": "table",
+   "x": 12,
+   "y": 15,
+   "blockiert": true
+  },
+  {
+   "id": "waeschekorb_1",
+   "name": "Wäschekorb",
+   "typ": "crate",
+   "x": 11,
+   "y": 15,
+   "blockiert": true
+  },
+  {
+   "id": "waeschekorb_2",
+   "name": "Wäschekorb mit einzelnen Socken",
+   "typ": "crate",
+   "x": 9,
+   "y": 16,
+   "blockiert": true
+  },
+  {
+   "id": "werkbank",
+   "name": "Werkbank des Hausmeisters",
+   "typ": "table",
+   "x": 16,
+   "y": 16,
+   "blockiert": true
+  },
+  {
+   "id": "fundsachen_1",
+   "name": "Pappkarton mit Fundsachen",
+   "typ": "crate",
+   "x": 16,
+   "y": 19,
+   "blockiert": true
+  },
+  {
+   "id": "fundsachen_2",
+   "name": "Pappkarton ohne Aufschrift",
+   "typ": "crate",
+   "x": 17,
+   "y": 19,
+   "blockiert": true
+  },
+  {
+   "id": "bett_alt",
+   "name": "Ausgedientes Bett",
+   "typ": "bed",
+   "x": 9,
+   "y": 19,
+   "blockiert": true
+  },
+  {
+   "id": "kellerlampe",
+   "name": "Kellerlampe",
+   "typ": "lamp",
+   "x": 18,
+   "y": 19,
+   "blockiert": true
+  },
+  {
+   "id": "spuele",
+   "name": "Spüle",
+   "typ": "sink",
+   "x": 20,
+   "y": 12,
+   "blockiert": true
+  },
+  {
+   "id": "herd",
+   "name": "Herd",
+   "typ": "stove",
+   "x": 21,
+   "y": 12,
+   "blockiert": true
+  },
+  {
+   "id": "kuehlschrank",
+   "name": "Kühlschrank mit alten Zetteln",
+   "typ": "fridge",
+   "x": 23,
+   "y": 12,
+   "blockiert": true
+  },
+  {
+   "id": "tassenbord",
+   "name": "Bord mit vierzig Tassen",
+   "typ": "counter",
+   "x": 24,
+   "y": 12,
+   "blockiert": true
+  },
+  {
+   "id": "vorratsschrank",
+   "name": "Vorratsschrank",
+   "typ": "cabinet",
+   "x": 20,
+   "y": 14,
+   "blockiert": true
+  },
+  {
+   "id": "kuchentisch",
+   "name": "Tisch mit dem Kuchen für niemanden",
+   "typ": "table",
+   "x": 22,
+   "y": 15,
+   "blockiert": true
+  },
+  {
+   "id": "kuechenstuhl_1",
+   "name": "Küchenstuhl",
+   "typ": "chair",
+   "x": 23,
+   "y": 15,
+   "blockiert": true
+  },
+  {
+   "id": "kuechenstuhl_2",
+   "name": "Küchenstuhl",
+   "typ": "chair",
+   "x": 22,
+   "y": 16,
+   "blockiert": true
+  },
+  {
+   "id": "schnittlauch",
+   "name": "Schnittlauch",
+   "typ": "plant",
+   "x": 20,
+   "y": 17,
+   "blockiert": true
+  },
+  {
+   "id": "pforte_1",
+   "name": "Pforte mit dem Telefon",
+   "typ": "counter",
+   "x": 28,
+   "y": 14,
+   "blockiert": true
+  },
+  {
+   "id": "pforte_2",
+   "name": "Pforte mit dem Kreuzworträtsel",
+   "typ": "counter",
+   "x": 29,
+   "y": 14,
+   "blockiert": true
+  },
+  {
+   "id": "pforte_3",
+   "name": "Pforte mit der Klingel",
+   "typ": "counter",
+   "x": 30,
+   "y": 14,
+   "blockiert": true
+  },
+  {
+   "id": "stuhl_pforte",
+   "name": "Stuhl hinter der Pforte",
+   "typ": "chair",
+   "x": 28,
+   "y": 13,
+   "blockiert": true
+  },
+  {
+   "id": "schluesselkasten",
+   "name": "Pinnwand mit den Schlüsseln",
+   "typ": "cabinet",
+   "x": 27,
+   "y": 12,
+   "blockiert": true
+  },
+  {
+   "id": "pfortenlampe",
+   "name": "Lampe der Pforte",
+   "typ": "lamp",
+   "x": 30,
+   "y": 12,
+   "blockiert": true
+  },
+  {
+   "id": "lesepult_gaestebuch",
+   "name": "Pult mit dem Gästebuch",
+   "typ": "desk",
+   "x": 31,
+   "y": 16,
+   "blockiert": true
+  },
+  {
+   "id": "briefkaesten_haus",
+   "name": "Briefkästen der Bewohner",
+   "typ": "cabinet",
+   "x": 35,
+   "y": 12,
+   "blockiert": true
+  },
+  {
+   "id": "garderobe_haus",
+   "name": "Garderobe",
+   "typ": "jackenstaender",
+   "x": 36,
+   "y": 12,
+   "blockiert": true,
+   "darstellung": "wardrobe"
+  },
+  {
+   "id": "besuchersofa",
+   "name": "Besuchersofa",
+   "typ": "sofa",
+   "x": 27,
+   "y": 17,
+   "blockiert": true
+  },
+  {
+   "id": "besuchertisch",
+   "name": "Tischchen mit Zeitschriften",
+   "typ": "table",
+   "x": 28,
+   "y": 18,
+   "blockiert": true
+  },
+  {
+   "id": "hausordnung",
+   "name": "Schaukasten mit der Hausordnung",
+   "typ": "cabinet",
+   "x": 34,
+   "y": 12,
+   "blockiert": true
+  },
+  {
+   "id": "fussmatte",
+   "name": "Fußmatte",
+   "typ": "rug",
+   "x": 36,
+   "y": 15,
+   "blockiert": false
+  },
+  {
+   "id": "laterne_tuer",
+   "name": "Laterne neben der Haustür",
+   "typ": "party_laterne",
+   "x": 39,
+   "y": 13,
+   "blockiert": true
+  },
+  {
+   "id": "laterne_hang",
+   "name": "Laterne am Hang",
+   "typ": "party_laterne",
+   "x": 46,
+   "y": 9,
+   "blockiert": true
+  },
+  {
+   "id": "bank_aussicht",
+   "name": "Bank mit Aussicht",
+   "typ": "party_bank",
+   "x": 44,
+   "y": 13,
+   "blockiert": true
+  },
+  {
+   "id": "vogelhaus_bienenkasten",
+   "name": "Vogelhaus",
+   "typ": "cabinet",
+   "x": 40,
+   "y": 9,
+   "blockiert": true
+  },
+  {
+   "id": "liegestuhl_1",
+   "name": "Liegestuhl unter Schnee",
+   "typ": "seat",
+   "x": 44,
+   "y": 10,
+   "blockiert": true
+  },
+  {
+   "id": "liegestuhl_2",
+   "name": "Zweiter Liegestuhl unter Schnee",
+   "typ": "seat",
+   "x": 45,
+   "y": 10,
+   "blockiert": true
+  },
+  {
+   "id": "wegweiser",
+   "name": "Wegweiser",
+   "typ": "party_laterne",
+   "x": 42,
+   "y": 16,
+   "blockiert": true
+  },
+  {
+   "id": "tanne_1",
+   "name": "Verschneite Tanne",
+   "typ": "tree",
+   "x": 46,
+   "y": 17,
+   "blockiert": true
+  },
+  {
+   "id": "tanne_2",
+   "name": "Kleine Tanne",
+   "typ": "tree",
+   "x": 39,
+   "y": 19,
+   "blockiert": true
+  },
+  {
+   "id": "hecke_1",
+   "name": "Verschneite Hecke",
+   "typ": "bush",
+   "x": 44,
+   "y": 19,
+   "blockiert": true
+  },
+  {
+   "id": "hecke_2",
+   "name": "Verschneite Hecke",
+   "typ": "bush",
+   "x": 45,
+   "y": 19,
+   "blockiert": true
+  },
+  {
+   "id": "streukiste",
+   "name": "Kiste mit Streusand",
+   "typ": "crate",
+   "x": 39,
+   "y": 17,
+   "blockiert": true
+  },
+  {
+   "id": "gartentor",
+   "name": "Tor zur Straße",
+   "typ": "party_tor",
+   "x": 42,
+   "y": 19,
+   "blockiert": true
+  },
+  {
+   "id": "bett_marcy",
+   "name": "Bett mit Patchworkdecke",
+   "typ": "bed",
+   "x": 1,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "hoererpost_marcy",
+   "name": "Regal mit Hörerpost",
+   "typ": "bookshelf",
+   "x": 3,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "mikrofon_marcy",
+   "name": "Pult mit dem Mikrofon",
+   "typ": "desk",
+   "x": 6,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "stuhl_marcy",
+   "name": "Drehstuhl am Mikrofon",
+   "typ": "chair",
+   "x": 6,
+   "y": 2,
+   "blockiert": true
+  },
+  {
+   "id": "fragenwand",
+   "name": "Pinnwand mit hundert Fragen",
+   "typ": "cabinet",
+   "x": 4,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "sessel_marcy",
+   "name": "Sessel mit Armlehnen",
+   "typ": "armchair",
+   "x": 3,
+   "y": 4,
+   "blockiert": true
+  },
+  {
+   "id": "tassentisch_marcy",
+   "name": "Tischchen mit einer Tasse",
+   "typ": "table",
+   "x": 4,
+   "y": 4,
+   "blockiert": true
+  },
+  {
+   "id": "kiste_marcy_1",
+   "name": "Umzugskiste",
+   "typ": "crate",
+   "x": 1,
+   "y": 4,
+   "blockiert": true
+  },
+  {
+   "id": "kiste_marcy_2",
+   "name": "Zweite Umzugskiste",
+   "typ": "crate",
+   "x": 1,
+   "y": 5,
+   "blockiert": true
+  },
+  {
+   "id": "kiste_marcy_3",
+   "name": "Umzugskiste mit Kabeln",
+   "typ": "crate",
+   "x": 1,
+   "y": 6,
+   "blockiert": true
+  },
+  {
+   "id": "lampe_marcy",
+   "name": "Stehlampe mit gelbem Schirm",
+   "typ": "lamp",
+   "x": 7,
+   "y": 4,
+   "blockiert": true
+  },
+  {
+   "id": "teppich_marcy",
+   "name": "Runder Teppich",
+   "typ": "rug",
+   "x": 4,
+   "y": 5,
+   "blockiert": false
+  },
+  {
+   "id": "station_hedda",
+   "name": "Rohrpoststation in Heddas Zimmer",
+   "typ": "cabinet",
+   "x": 13,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "station_schwestern",
+   "name": "Rohrpoststation im Schwesternzimmer",
+   "typ": "cabinet",
+   "x": 25,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "station_winter",
+   "name": "Rohrpoststation im Wintergarten",
+   "typ": "cabinet",
+   "x": 45,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "station_kueche",
+   "name": "Rohrpoststation in der Teeküche",
+   "typ": "cabinet",
+   "x": 25,
+   "y": 12,
+   "blockiert": true
+  },
+  {
+   "id": "station_pforte",
+   "name": "Rohrpoststation an der Pforte",
+   "typ": "cabinet",
+   "x": 28,
+   "y": 12,
+   "blockiert": true
+  },
+  {
+   "id": "feldbett_milo",
+   "name": "Feldbett mit zwei Decken",
+   "typ": "bed",
+   "x": 2,
+   "y": 8,
+   "blockiert": true
+  },
+  {
+   "id": "deckenschrank",
+   "name": "Schrank mit Decken",
+   "typ": "wardrobe",
+   "x": 1,
+   "y": 8,
+   "blockiert": true
+  },
+  {
+   "id": "kiste_flur",
+   "name": "Umzugskiste mit Schallplatten",
+   "typ": "crate",
+   "x": 7,
+   "y": 8,
+   "blockiert": true
+  },
+  {
+   "id": "weichentafel",
+   "name": "Weichentafel der Rohrpost",
+   "typ": "cabinet",
+   "x": 3,
+   "y": 12,
+   "blockiert": true
+  },
+  {
+   "id": "rohre_1",
+   "name": "Bündel Messingrohre",
+   "typ": "cabinet",
+   "x": 1,
+   "y": 12,
+   "blockiert": true
+  },
+  {
+   "id": "rohre_2",
+   "name": "Bündel Messingrohre",
+   "typ": "cabinet",
+   "x": 5,
+   "y": 12,
+   "blockiert": true
+  },
+  {
+   "id": "rohre_3",
+   "name": "Bündel Messingrohre",
+   "typ": "cabinet",
+   "x": 7,
+   "y": 12,
+   "blockiert": true
+  },
+  {
+   "id": "wenks_tisch",
+   "name": "Tisch mit dem Fahrtenbuch",
+   "typ": "desk",
+   "x": 2,
+   "y": 15,
+   "blockiert": true
+  },
+  {
+   "id": "wenks_stuhl",
+   "name": "Wenks Stuhl",
+   "typ": "chair",
+   "x": 2,
+   "y": 16,
+   "blockiert": true
+  },
+  {
+   "id": "buechsenregal",
+   "name": "Regal mit alten Büchsen",
+   "typ": "bookshelf",
+   "x": 1,
+   "y": 17,
+   "blockiert": true
+  },
+  {
+   "id": "dichtungskiste",
+   "name": "Kiste mit Filzringen",
+   "typ": "crate",
+   "x": 4,
+   "y": 19,
+   "blockiert": true
+  },
+  {
+   "id": "ganglampe",
+   "name": "Lampe im Rohrgang",
+   "typ": "lamp",
+   "x": 6,
+   "y": 14,
+   "blockiert": true
+  },
+  {
+   "id": "ofenrohre",
+   "name": "Kiste mit Rohrstücken",
+   "typ": "crate",
+   "x": 7,
+   "y": 18,
+   "blockiert": true
+  },
+  {
+   "id": "laternentisch",
+   "name": "Tisch mit Laternen",
+   "typ": "table",
+   "x": 44,
+   "y": 5,
+   "blockiert": true
+  },
+  {
+   "id": "laternenstange_1",
+   "name": "Stange mit Lampions, alte Jahrgänge",
+   "typ": "party_laterne",
+   "x": 39,
+   "y": 2,
+   "blockiert": true
+  },
+  {
+   "id": "laternenstange_2",
+   "name": "Stange mit Lampions, neue Jahrgänge",
+   "typ": "party_laterne",
+   "x": 42,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "halber_mantel",
+   "name": "Halber Martinsmantel",
+   "typ": "jackenstaender",
+   "x": 34,
+   "y": 17,
+   "blockiert": true
+  },
+  {
+   "id": "aushang_stadt",
+   "name": "Pinnwand mit dem Aushang der Stadt",
+   "typ": "cabinet",
+   "x": 31,
+   "y": 12,
+   "blockiert": true
+  },
+  {
+   "id": "werkzeug_stadt",
+   "name": "Kiste mit Werkzeug für morgen",
+   "typ": "crate",
+   "x": 35,
+   "y": 18,
+   "blockiert": true
+  },
+  {
+   "id": "schneehaufen_1",
+   "name": "Schneehaufen",
+   "typ": "crate",
+   "x": 40,
+   "y": 11,
+   "blockiert": true
+  },
+  {
+   "id": "schneeschaufel",
+   "name": "Schneehaufen mit Schaufel",
+   "typ": "crate",
+   "x": 43,
+   "y": 19,
+   "blockiert": true
+  }
+ ],
+ "orte": [
+  {
+   "id": "am_sessel",
+   "raum": "zimmer_hedda",
+   "x": 16.5,
+   "y": 3.5,
+   "name": "am Sessel"
+  },
+  {
+   "id": "am_fenster_hedda",
+   "raum": "zimmer_hedda",
+   "x": 16.5,
+   "y": 1.5,
+   "name": "am Fenster"
+  },
+  {
+   "id": "an_den_kontobuechern",
+   "raum": "zimmer_hedda",
+   "x": 11.5,
+   "y": 2.5,
+   "name": "vor den Kontobüchern"
+  },
+  {
+   "id": "am_radio_hedda",
+   "raum": "zimmer_hedda",
+   "x": 14.5,
+   "y": 2.5,
+   "name": "am Radio"
+  },
+  {
+   "id": "am_mischpult",
+   "raum": "zimmer_hedda",
+   "x": 12.5,
+   "y": 4.5,
+   "name": "am Mischpult"
+  },
+  {
+   "id": "an_der_schreibmaschine",
+   "raum": "zimmer_hedda",
+   "x": 15.5,
+   "y": 4.5,
+   "name": "an der Schreibmaschine"
+  },
+  {
+   "id": "am_bett",
+   "raum": "zimmer_hedda",
+   "x": 9.5,
+   "y": 2.5,
+   "name": "am Bett"
+  },
+  {
+   "id": "zimmer_mitte",
+   "raum": "zimmer_hedda",
+   "x": 13.5,
+   "y": 4.5,
+   "name": "mitten im Zimmer"
+  },
+  {
+   "id": "am_schwestertisch",
+   "raum": "schwesternzimmer",
+   "x": 21.5,
+   "y": 4.5,
+   "name": "am Schreibtisch"
+  },
+  {
+   "id": "an_den_zeichnungen",
+   "raum": "schwesternzimmer",
+   "x": 20.5,
+   "y": 2.5,
+   "name": "an den Kinderzeichnungen"
+  },
+  {
+   "id": "an_den_spinden",
+   "raum": "schwesternzimmer",
+   "x": 22.5,
+   "y": 2.5,
+   "name": "an den Spinden"
+  },
+  {
+   "id": "an_der_pritsche",
+   "raum": "schwesternzimmer",
+   "x": 20.5,
+   "y": 5.5,
+   "name": "an der Pritsche"
+  },
+  {
+   "id": "schwester_mitte",
+   "raum": "schwesternzimmer",
+   "x": 23.5,
+   "y": 5.5,
+   "name": "im Schwesternzimmer"
+  },
+  {
+   "id": "am_klavier",
+   "raum": "tagesraum",
+   "x": 28.5,
+   "y": 3.5,
+   "name": "am Klavier"
+  },
+  {
+   "id": "am_aquarium",
+   "raum": "tagesraum",
+   "x": 30.5,
+   "y": 2.5,
+   "name": "am Aquarium"
+  },
+  {
+   "id": "an_den_karten",
+   "raum": "tagesraum",
+   "x": 32.5,
+   "y": 5.5,
+   "name": "am Tisch mit den Spielkarten"
+  },
+  {
+   "id": "am_puzzle",
+   "raum": "tagesraum",
+   "x": 33.5,
+   "y": 5.5,
+   "name": "am Puzzle"
+  },
+  {
+   "id": "am_sofa",
+   "raum": "tagesraum",
+   "x": 35.5,
+   "y": 2.5,
+   "name": "am grünen Sofa"
+  },
+  {
+   "id": "am_ohrensessel",
+   "raum": "tagesraum",
+   "x": 36.5,
+   "y": 4.5,
+   "name": "am Ohrensessel"
+  },
+  {
+   "id": "tages_mitte",
+   "raum": "tagesraum",
+   "x": 29.5,
+   "y": 5.5,
+   "name": "im Tagesraum"
+  },
+  {
+   "id": "am_fernrohr",
+   "raum": "wintergarten",
+   "x": 44.5,
+   "y": 4.5,
+   "name": "am Fernrohr"
+  },
+  {
+   "id": "am_korbsessel",
+   "raum": "wintergarten",
+   "x": 41.5,
+   "y": 4.5,
+   "name": "am Korbsessel"
+  },
+  {
+   "id": "am_pflanztisch",
+   "raum": "wintergarten",
+   "x": 41.5,
+   "y": 2.5,
+   "name": "am Pflanztisch"
+  },
+  {
+   "id": "winter_mitte",
+   "raum": "wintergarten",
+   "x": 43.5,
+   "y": 5.5,
+   "name": "im Wintergarten"
+  },
+  {
+   "id": "vor_dem_zimmer",
+   "raum": "flur",
+   "x": 14.5,
+   "y": 9.5,
+   "name": "vor der Zimmertür"
+  },
+  {
+   "id": "an_der_rufanlage",
+   "raum": "flur",
+   "x": 20.5,
+   "y": 9.5,
+   "name": "an der Rufanlage"
+  },
+  {
+   "id": "am_dienstplan",
+   "raum": "flur",
+   "x": 24.5,
+   "y": 9.5,
+   "name": "am Dienstplan"
+  },
+  {
+   "id": "am_teewagen",
+   "raum": "flur",
+   "x": 28.5,
+   "y": 9.5,
+   "name": "am Teewagen"
+  },
+  {
+   "id": "an_der_bewohnertafel",
+   "raum": "flur",
+   "x": 30.5,
+   "y": 9.5,
+   "name": "am Schaukasten"
+  },
+  {
+   "id": "am_fahrstuhl",
+   "raum": "flur",
+   "x": 17.5,
+   "y": 9.5,
+   "name": "am Fahrstuhl"
+  },
+  {
+   "id": "auf_der_flurbank",
+   "raum": "flur",
+   "x": 11.5,
+   "y": 9.5,
+   "name": "an der Bank"
+  },
+  {
+   "id": "flur_ende",
+   "raum": "flur",
+   "x": 36.5,
+   "y": 9.5,
+   "name": "am Ende des Flurs"
+  },
+  {
+   "id": "flur_mitte",
+   "raum": "flur",
+   "x": 25.5,
+   "y": 10.5,
+   "name": "mitten im Flur"
+  },
+  {
+   "id": "kellertreppe",
+   "raum": "keller",
+   "x": 13.5,
+   "y": 12.5,
+   "name": "am Fuß der Kellertreppe"
+  },
+  {
+   "id": "an_der_rohrpost",
+   "raum": "keller",
+   "x": 14.5,
+   "y": 13.5,
+   "name": "an der Rohrpost"
+  },
+  {
+   "id": "an_den_maschinen",
+   "raum": "keller",
+   "x": 10.5,
+   "y": 13.5,
+   "name": "an den Waschmaschinen"
+  },
+  {
+   "id": "am_heizkessel",
+   "raum": "keller",
+   "x": 17.5,
+   "y": 13.5,
+   "name": "am Heizkessel"
+  },
+  {
+   "id": "am_buegeltisch",
+   "raum": "keller",
+   "x": 13.5,
+   "y": 15.5,
+   "name": "am Bügeltisch"
+  },
+  {
+   "id": "an_den_fundsachen",
+   "raum": "keller",
+   "x": 16.5,
+   "y": 18.5,
+   "name": "an den Fundsachen"
+  },
+  {
+   "id": "keller_mitte",
+   "raum": "keller",
+   "x": 14.5,
+   "y": 16.5,
+   "name": "mitten im Keller"
+  },
+  {
+   "id": "am_kuchen",
+   "raum": "teekueche",
+   "x": 21.5,
+   "y": 15.5,
+   "name": "am Kuchen für niemanden"
+  },
+  {
+   "id": "am_herd",
+   "raum": "teekueche",
+   "x": 21.5,
+   "y": 13.5,
+   "name": "am Herd"
+  },
+  {
+   "id": "am_kuehlschrank",
+   "raum": "teekueche",
+   "x": 23.5,
+   "y": 13.5,
+   "name": "am Kühlschrank"
+  },
+  {
+   "id": "an_den_tassen",
+   "raum": "teekueche",
+   "x": 24.5,
+   "y": 13.5,
+   "name": "an den Tassen"
+  },
+  {
+   "id": "hinter_der_pforte",
+   "raum": "eingang",
+   "x": 29.5,
+   "y": 13.5,
+   "name": "hinter der Pforte"
+  },
+  {
+   "id": "vor_der_pforte",
+   "raum": "eingang",
+   "x": 29.5,
+   "y": 15.5,
+   "name": "vor der Pforte"
+  },
+  {
+   "id": "am_gaestebuch",
+   "raum": "eingang",
+   "x": 32.5,
+   "y": 16.5,
+   "name": "am Gästebuch"
+  },
+  {
+   "id": "am_christbaum",
+   "raum": "eingang",
+   "x": 35.5,
+   "y": 17.5,
+   "name": "beim Werkzeug der Stadt"
+  },
+  {
+   "id": "am_besuchersofa",
+   "raum": "eingang",
+   "x": 28.5,
+   "y": 17.5,
+   "name": "am Besuchersofa"
+  },
+  {
+   "id": "an_den_briefkaesten",
+   "raum": "eingang",
+   "x": 35.5,
+   "y": 13.5,
+   "name": "an den Briefkästen"
+  },
+  {
+   "id": "an_der_garderobe",
+   "raum": "eingang",
+   "x": 36.5,
+   "y": 13.5,
+   "name": "an der Garderobe"
+  },
+  {
+   "id": "an_der_haustuer",
+   "raum": "eingang",
+   "x": 37.5,
+   "y": 15.5,
+   "name": "an der Haustür"
+  },
+  {
+   "id": "eingang_mitte",
+   "raum": "eingang",
+   "x": 33.5,
+   "y": 15.5,
+   "name": "mitten im Eingang"
+  },
+  {
+   "id": "vor_dem_haus",
+   "raum": "terrasse",
+   "x": 39.5,
+   "y": 15.5,
+   "name": "vor der Haustür"
+  },
+  {
+   "id": "an_der_bank",
+   "raum": "terrasse",
+   "x": 44.5,
+   "y": 14.5,
+   "name": "an der Bank"
+  },
+  {
+   "id": "am_vogelhaus",
+   "raum": "terrasse",
+   "x": 41.5,
+   "y": 9.5,
+   "name": "am Vogelhaus"
+  },
+  {
+   "id": "an_den_liegen",
+   "raum": "terrasse",
+   "x": 44.5,
+   "y": 11.5,
+   "name": "an den Liegestühlen"
+  },
+  {
+   "id": "am_wegweiser",
+   "raum": "terrasse",
+   "x": 41.5,
+   "y": 16.5,
+   "name": "am Wegweiser"
+  },
+  {
+   "id": "am_tor",
+   "raum": "terrasse",
+   "x": 42.5,
+   "y": 18.5,
+   "name": "am Tor"
+  },
+  {
+   "id": "terrasse_mitte",
+   "raum": "terrasse",
+   "x": 42.5,
+   "y": 13.5,
+   "name": "mitten auf der Terrasse"
+  },
+  {
+   "id": "am_mikrofon_marcy",
+   "raum": "zimmer_marcy",
+   "x": 5.5,
+   "y": 2.5,
+   "name": "an Marcys Mikrofon"
+  },
+  {
+   "id": "an_der_fragenwand",
+   "raum": "zimmer_marcy",
+   "x": 4.5,
+   "y": 2.5,
+   "name": "vor den hundert Fragen"
+  },
+  {
+   "id": "am_sessel_marcy",
+   "raum": "zimmer_marcy",
+   "x": 3.5,
+   "y": 5.5,
+   "name": "an Marcys Sessel"
+  },
+  {
+   "id": "marcy_mitte",
+   "raum": "zimmer_marcy",
+   "x": 5.5,
+   "y": 5.5,
+   "name": "mitten in Marcys Zimmer"
+  },
+  {
+   "id": "an_station_hedda",
+   "raum": "zimmer_hedda",
+   "x": 13.5,
+   "y": 2.5,
+   "name": "an Heddas Rohrpoststation"
+  },
+  {
+   "id": "an_station_schwestern",
+   "raum": "schwesternzimmer",
+   "x": 24.5,
+   "y": 2.5,
+   "name": "an der Station im Schwesternzimmer"
+  },
+  {
+   "id": "an_station_kueche",
+   "raum": "teekueche",
+   "x": 25.5,
+   "y": 13.5,
+   "name": "an der Station in der Teeküche"
+  },
+  {
+   "id": "an_station_winter",
+   "raum": "wintergarten",
+   "x": 45.5,
+   "y": 2.5,
+   "name": "an der Station im Wintergarten"
+  },
+  {
+   "id": "vor_marcys_tuer",
+   "raum": "flur",
+   "x": 5.5,
+   "y": 9.5,
+   "name": "vor Marcys Tür"
+  },
+  {
+   "id": "am_feldbett",
+   "raum": "flur",
+   "x": 2.5,
+   "y": 9.5,
+   "name": "an deinem Feldbett"
+  },
+  {
+   "id": "flur_links",
+   "raum": "flur",
+   "x": 8.5,
+   "y": 9.5,
+   "name": "im Flur vor den Zimmern"
+  },
+  {
+   "id": "an_der_weichentafel",
+   "raum": "rohrkeller",
+   "x": 3.5,
+   "y": 13.5,
+   "name": "an der Weichentafel"
+  },
+  {
+   "id": "an_wenks_tisch",
+   "raum": "rohrkeller",
+   "x": 3.5,
+   "y": 15.5,
+   "name": "an Wenks Tisch"
+  },
+  {
+   "id": "am_buechsenregal",
+   "raum": "rohrkeller",
+   "x": 2.5,
+   "y": 17.5,
+   "name": "am Regal mit den Büchsen"
+  },
+  {
+   "id": "rohrgang_mitte",
+   "raum": "rohrkeller",
+   "x": 5.5,
+   "y": 16.5,
+   "name": "mitten im Rohrgang"
+  },
+  {
+   "id": "an_der_gangtuer",
+   "raum": "rohrkeller",
+   "x": 7.5,
+   "y": 15.5,
+   "name": "an der Tür zum Keller"
+  },
+  {
+   "id": "an_den_rohren",
+   "raum": "rohrkeller",
+   "x": 5.5,
+   "y": 13.5,
+   "name": "an den Rohren"
+  },
+  {
+   "id": "am_laternentisch",
+   "raum": "wintergarten",
+   "x": 44.5,
+   "y": 6.5,
+   "name": "am Laternentisch"
+  },
+  {
+   "id": "an_den_laternen",
+   "raum": "wintergarten",
+   "x": 40.5,
+   "y": 2.5,
+   "name": "unter den Laternen"
+  },
+  {
+   "id": "am_mantel",
+   "raum": "eingang",
+   "x": 33.5,
+   "y": 17.5,
+   "name": "am halben Mantel"
+  },
+  {
+   "id": "am_aushang",
+   "raum": "eingang",
+   "x": 31.5,
+   "y": 13.5,
+   "name": "am Aushang der Stadt"
+  },
+  {
+   "id": "auf_dem_stuhl_1",
+   "raum": "tagesraum",
+   "x": 30.5,
+   "y": 5.5,
+   "name": "am langen Tisch, links"
+  },
+  {
+   "id": "auf_dem_stuhl_2",
+   "raum": "tagesraum",
+   "x": 35.5,
+   "y": 5.5,
+   "name": "am langen Tisch, rechts"
+  },
+  {
+   "id": "hinter_dem_tisch",
+   "raum": "tagesraum",
+   "x": 33.5,
+   "y": 3.5,
+   "name": "hinter dem langen Tisch"
+  },
+  {
+   "id": "neben_dem_klavier",
+   "raum": "tagesraum",
+   "x": 27.5,
+   "y": 5.5,
+   "name": "neben dem Klavier"
+  },
+  {
+   "id": "am_waschbecken",
+   "raum": "schwesternzimmer",
+   "x": 20.5,
+   "y": 3.5,
+   "name": "am Waschbecken"
+  },
+  {
+   "id": "am_schneehaufen",
+   "raum": "terrasse",
+   "x": 41.5,
+   "y": 11.5,
+   "name": "am Schneehaufen"
+  }
+ ],
+ "lichtquellen": [
+  {
+   "id": "licht_hanghaus_martin",
+   "art": "elektrisch",
+   "name": "Nachtbeleuchtung",
+   "raeume": [
+    "zimmer_hedda",
+    "schwesternzimmer",
+    "tagesraum",
+    "wintergarten",
+    "flur",
+    "keller",
+    "teekueche",
+    "eingang",
+    "terrasse",
+    "zimmer_marcy",
+    "rohrkeller"
+   ],
+   "an": [
+    [
+     "00:00",
+     "23:59:59"
+    ]
+   ]
+  }
+ ],
+ "luftzug": [],
+ "geraeusch": {
+  "regel": "Durch offene Türen hört man sich.",
+  "nachbarn": [
+   [
+    "zimmer_hedda",
+    "flur"
+   ],
+   [
+    "schwesternzimmer",
+    "flur"
+   ],
+   [
+    "tagesraum",
+    "flur"
+   ],
+   [
+    "tagesraum",
+    "wintergarten"
+   ],
+   [
+    "flur",
+    "keller"
+   ],
+   [
+    "flur",
+    "teekueche"
+   ],
+   [
+    "flur",
+    "eingang"
+   ],
+   [
+    "eingang",
+    "terrasse"
+   ],
+   [
+    "wintergarten",
+    "terrasse"
+   ],
+   [
+    "zimmer_marcy",
+    "flur"
+   ],
+   [
+    "keller",
+    "rohrkeller"
+   ]
+  ],
+  "geschlossen": []
+ }
+}

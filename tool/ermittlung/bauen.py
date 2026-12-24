@@ -8,6 +8,7 @@ Tafel content/sprachen/en/ermittlung_<akte>.json und content/ermittlung/index.js
     python3 tool/ermittlung/bauen.py            alles bauen und prüfen
     python3 tool/ermittlung/bauen.py siegel_02  nur dieses Kapitel ausführlich prüfen (gebaut wird alles)
 """
+import itertools
 import json
 import re
 import sys
@@ -244,6 +245,34 @@ def sitzordnung(szene):
     return gefunden
 
 
+def rohrpost(szene):
+    """Alle Stellungen der Weichen, bei denen jede Büchse ankommt (jede stößt die Weichen um, durch die sie fährt; wer klemmt, bleibt)."""
+    weichen = {w['id']: w for w in szene['weichen']}
+    ziele = {s['id'] for s in szene['stationen']}
+    for w in weichen.values():
+        for seite in ('links', 'rechts'):
+            if w[seite] not in weichen.keys() | ziele:
+                raise Fehler(f'Rohrpost: „{w["id"]}“ führt {seite} zu „{w[seite]}“, das gibt es nicht')
+    fest = {k: w.get('steht', 'links') for k, w in weichen.items() if w.get('klemmt')}
+    frei = [k for k in weichen if k not in fest]
+    gut = []
+    for wahl in itertools.product(('links', 'rechts'), repeat=len(frei)):
+        stand = fest | dict(zip(frei, wahl))
+        gestellt = dict(stand)
+        for b in szene['buechsen']:
+            wo = next(iter(weichen))
+            while wo in weichen:
+                seite = stand[wo]
+                if wo not in fest:
+                    stand[wo] = 'links' if seite == 'rechts' else 'rechts'
+                wo = weichen[wo][seite]
+            if wo != b['nach']:
+                break
+        else:
+            gut.append(gestellt)
+    return gut
+
+
 def handgriff(d, b, felder, kapitel):
     """Szene für lib/handgriffe/ aus einem Rätsel `art=handgriff`: ($-Angaben, +Teile) → (szene, Fund → Fakten)."""
     listen = {'fund': 'funde', 'ding': 'dinge', 'zier': 'zier', 'stelle': 'stellen', 'abdruck': 'abdruecke', 'karte': 'kartei', 'platz': 'plaetze', 'inhalt': 'inhalt'}
@@ -336,6 +365,18 @@ def handgriff(d, b, felder, kapitel):
         if t.typ == 'moment' and szene['handgriff'] == 'stille':
             # `+moment wespe klang=szene_wespe`, `# Wegwedeln` steht auf dem Knopf, den man nicht drücken soll, darunter, was geschieht
             szene.setdefault('momente', []).append({'text': zeilen[0], 'knopf': titel(t)} | {k: t.werte[k] for k in ('klang',) if k in t.werte})
+            continue
+        if t.typ == 'weiche':
+            # `rohrpost`: `+weiche w1 x=50 y=90 links=w2 rechts=kueche steht=rechts klemmt=ja rechts_ueber=73/59,73/29`
+            szene.setdefault('weichen', []).append({'id': t.id} | {k: [[float(z) for z in p.split('/')] for p in liste(v)] if k.endswith('_ueber') else wert(v) for k, v in t.werte.items()})
+            continue
+        if t.typ == 'station':
+            # `rohrpost`: `+station kueche x=8 y=26` mit `# Name`; `still=ja` trägt erst ein Schild, wenn dort etwas landet
+            szene.setdefault('stationen', []).append({'id': t.id, 'name': titel(t)} | {k: wert(v) for k, v in t.werte.items()})
+            continue
+        if t.typ == 'buechse':
+            # `rohrpost`: `+buechse nach=kueche offen=ja`, `# Was drin ist`, darunter, was man hört, wenn sie ankommt
+            szene.setdefault('buechsen', []).append({k: wert(v) for k, v in t.werte.items()} | {'name': titel(t)} | ({'text': zusammen(d, zeilen)} if zeilen else {}))
             continue
         if t.typ == 'ziel' and szene['handgriff'] == 'fernrohr':
             # `+ziel vier ort=zehner gibt=`, `# Name`, Text. Die Plätze stehen in lib/handgriffe/bild/zehner.dart.
@@ -450,6 +491,10 @@ def handgriff(d, b, felder, kapitel):
     if szene['handgriff'] == 'befragen':
         # Womit die Person zu erzählen anfängt.
         szene['satz'] = szene.pop('ende')
+    if szene['handgriff'] == 'rohrpost':
+        wege = rohrpost(szene)
+        if len(wege) != 1:
+            raise Fehler(f'Zeile {b.nr}: die Rohrpost hat {len(wege)} Lösungen: {wege}')
     if 'antworten' in szene and sum(x.get('richtig', False) for x in szene['antworten']) != 1:
         raise Fehler(f'Zeile {b.nr}: genau eine `+antwort` braucht richtig=ja')
     if 'plaetze' in szene and 'momente' in szene:

@@ -586,7 +586,7 @@ milo: Herr Kessler sagt, man soll nicht immer dahin schauen, wo alle hinschauen.
 = Mr. Kessler says you shouldn’t always look where everybody else is looking. You should look where the people in the picture are looking. Something like that. He puts it shorter.
 +thema mama22
 # Weiß deine Mutter, dass du hier bist?
-= Does your mum know you’re here?
+= Does your mother know you’re here?
 milo: Ja. Der Zettel für Hamburg liegt immer noch neben dem Zucker. Wir nehmen beide keinen Zucker mehr.
 = Yes. The form for Hamburg is still lying next to the sugar. Neither of us takes sugar any more.
 +zeige f_ansgar22
