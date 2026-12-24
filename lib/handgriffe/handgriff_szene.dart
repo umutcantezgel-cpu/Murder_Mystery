@@ -29,6 +29,7 @@ import 'kurve.dart';
 import 'lampen.dart';
 import 'locken.dart';
 import 'magnet.dart';
+import 'maschine.dart';
 import 'nahaufnahme.dart';
 import 'regler.dart';
 import 'reihe.dart';
@@ -154,6 +155,7 @@ class HandgriffSzene extends StatelessWidget {
         HandgriffArt.sicherungen => Sicherungskasten(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.taschenuhr => UhrOeffnen(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.kochen => Kochen(szene: szene, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.maschine => Maschine(szene: szene, onFertig: onFertig, onZurueck: zurueck, leute: leute),
         HandgriffArt.waehlscheibe => Waehlscheibe(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.takt => TaktGeben(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.wunderkerzen => Wunderkerzen(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),

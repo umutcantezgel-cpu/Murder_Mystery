@@ -2882,26 +2882,64 @@
   },
   {
    "id": "r_kurbel8",
-   "art": "reihe",
+   "art": "handgriff",
    "titel": "Der Reihe nach!",
-   "text": [
-    "Herr Kubin ruft durch den Schacht: „Nie die Bremse auf, bevor die Kurbel sitzt! Und nie die Tür auf, bevor die Bremse zu ist!“"
-   ],
+   "text": [],
    "hilfen": [
-    "Zuerst muss der Strom weg. Sonst kurbelt der Fahrstuhl dich.",
     "Kurbel vor Bremse, Bremse vor Tür."
    ],
    "geloest": [
-    "Es quietscht, es ächzt, und der ganze Schacht riecht nach Öl. Bei der dreißigsten Umdrehung ruft jemand: „Halt!“ Dann, nach einer Pause: „Bitte.“"
+    "Herr Kubin rückt die Mütze gerade, als hätte er die ganze Zeit nur die Deckenlampe geprüft."
    ],
-   "teile": [
-    "Die Sicherung für den Fahrstuhl herausdrehen",
-    "Die Kurbel fest einstecken",
-    "Die Bremse öffnen",
-    "Kurbeln, bis oben jemand „Halt!“ ruft",
-    "Die Bremse wieder schließen",
-    "Die Fahrstuhltür öffnen"
-   ]
+   "szene": {
+    "titel": "Der Reihe nach!",
+    "auftrag": "Kurbel Herrn Kubin herauf und lass ihn heraus.",
+    "handgriff": "maschine",
+    "bild": "aufzug",
+    "wer": "kubin",
+    "anfang": "Herr Kubin ruft durch den Schacht: „Nie die Bremse auf, bevor die Kurbel sitzt! Und nie die Tür auf, bevor die Bremse zu ist!“",
+    "tipps": [
+     {
+      "text": "Kurbel vor Bremse, Bremse vor Tür."
+     }
+    ],
+    "schritte": [
+     {
+      "id": "kurbel",
+      "art": "ziehen",
+      "text": "Die Kurbel fest einstecken"
+     },
+     {
+      "id": "auf",
+      "teil": "bremse",
+      "art": "ziehen",
+      "text": "Die Bremse öffnen",
+      "frueh": "„Die Kurbel!“, ruft es aus dem Schacht. „Erst die Kurbel, sonst fahre ich bis nach Australien!“"
+     },
+     {
+      "id": "welle",
+      "art": "kurbeln",
+      "mal": 10,
+      "text": "Kurbeln, bis oben jemand „Halt!“ ruft",
+      "gut": "Es quietscht, es ächzt, und der ganze Schacht riecht nach Öl. Bei der dreißigsten Umdrehung ruft jemand: „Halt!“ Dann, nach einer Pause: „Bitte.“",
+      "frueh": "Die Kurbel sitzt, aber sie rührt sich nicht. Da hält noch etwas fest."
+     },
+     {
+      "id": "zu",
+      "teil": "bremse",
+      "art": "ziehen",
+      "nach": 0,
+      "text": "Die Bremse wieder schließen"
+     },
+     {
+      "id": "tuer",
+      "art": "ziehen",
+      "text": "Die Fahrstuhltür öffnen",
+      "frueh": "„Finger weg von der Tür!“, ruft Herr Kubin. „Erst muss die Bremse zu sein! Sonst steht hier nur einer von uns still!“"
+     }
+    ]
+   },
+   "funde": {}
   },
   {
    "id": "r_waehlen8",

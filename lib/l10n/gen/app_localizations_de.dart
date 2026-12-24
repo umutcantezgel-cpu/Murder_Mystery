@@ -10785,6 +10785,34 @@ class LDe extends L {
   }
 
   @override
+  String get handgriff_maschine_hilfe =>
+      'Fass ein Teil an und bewege es, wie es sich bewegen lässt. Antippen geht auch.';
+
+  @override
+  String get handgriff_maschine_spaeter =>
+      'Noch nicht. Etwas anderes kommt vorher.';
+
+  @override
+  String get handgriff_maschine_eile => 'Langsam. Das Ding ist älter als du.';
+
+  @override
+  String get handgriff_maschine_laeuten => 'Eins nach dem anderen.';
+
+  @override
+  String get handgriff_maschine_lahm => 'Mehr Schwung, und nicht loslassen.';
+
+  @override
+  String get handgriff_maschine_ungeduld =>
+      'Finger weg. Jetzt heißt es warten.';
+
+  @override
+  String get handgriff_maschine_zukurz => 'Zu früh. Es hängt noch in der Luft.';
+
+  @override
+  String get handgriff_maschine_zuweit =>
+      'Zu spät. Es stößt an und federt zurück.';
+
+  @override
   String get handgriff_schere_hilfe =>
       'Nimm die Schere, setz sie an und führ sie langsam an der Linie entlang.';
 

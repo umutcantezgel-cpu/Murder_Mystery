@@ -173,6 +173,9 @@ enum HandgriffArt {
   /// Kochen von Hand, nach einem Rezept, das jemand nur ungefähr verrät.
   kochen,
 
+  /// Eine Maschine von Hand in Gang setzen, Teil für Teil.
+  maschine,
+
   /// Eine Nummer vom Zettel erraten und auf einer Wählscheibe wählen.
   waehlscheibe,
 

@@ -807,36 +807,75 @@ Drei Hebel, eine Klingel, ein Emailschild. „Erst lösen. Dann läuten. Dann fa
 # Die Gondel herunterholen
 = Bring the gondola down
 
-@raetsel r_hebel art=reihe
+@raetsel r_hebel art=handgriff
 # Vierhundertfünfzig Meter Seil
 = Five hundred yards of cable
-Enzo steht daneben und hält die Hände auf dem Rücken. Man sieht, wie schwer ihm das fällt.
-= Enzo stands next to you, holding his hands behind his back. You can see how hard he finds it.
-+teile
-Den Riegel an der Gondel lösen
-= Release the latch on the gondola
-Dreimal läuten
-= Ring three times
-Warten, bis von oben jemand antwortet
-= Wait until somebody answers from the top
-Die Bremse öffnen, ganz langsam
-= Open the brake, very slowly
-Bis hundertzwölf zählen
-= Count to a hundred and twelve
-Die Bremse wieder schließen
-= Close the brake again
+Hol die Gondel herunter. Auf dem Schild fehlt ein Schritt.
+= Bring the gondola down. One step is missing on the sign.
 ? Solange etwas fest ist, braucht man nicht zu läuten.
 = As long as something is locked, there is no point in ringing.
 ? Das Kreuzchen steht zwischen Läuten und Fahren. Dort fehlt etwas auf dem Schild.
 = The little cross is between ringing and running. Something is missing from the sign there.
 ? Man zählt, während sie fährt. Und wer zu früh hält, sagt Enzo, der bekommt Suppe.
 = You count while it is running. And if you stop too early, says Enzo, you get soup.
-! Du läutest dreimal. Dann hört man nur den Schnee an der Wand. Zehn Sekunden. Zwanzig. Can hält sich an Tamme fest.
-= You ring three times. Then there is only the snow against the wall. Ten seconds. Twenty. Can is holding on to Tamme.
-! Und dann läutet es zurück. Dreimal, ganz ruhig, eins nach dem anderen. Dort oben steht jemand und hat eine Hand am Seil.
-= And then it rings back. Three times, quite calmly, one after another. Somebody is standing up there with a hand on the cord.
 ! enzo: Siehst du. Man muss nur läuten.
 = You see. You only have to ring.
+$ handgriff: "maschine"
+$ bild: "seilbahn"
++anfang
+Enzo steht daneben und hält die Hände auf dem Rücken. Man sieht, wie schwer ihm das fällt.
+= Enzo stands next to you, holding his hands behind his back. You can see how hard he finds it.
++rat
+Solange etwas fest ist, braucht man nicht zu läuten.
+= As long as something is locked, there is no point in ringing.
++rat
+Das Kreuzchen steht zwischen Läuten und Fahren. Dort fehlt etwas auf dem Schild.
+= The little cross is between ringing and running. Something is missing from the sign there.
++rat
+Man zählt, während sie fährt. Und wer zu früh hält, sagt Enzo, der bekommt Suppe.
+= You count while it is running. And if you stop too early, says Enzo, you get soup.
++schritt riegel art=ziehen
+Den Riegel an der Gondel lösen
+= Release the latch on the gondola
++schritt glocke art=laeuten mal=3
+Dreimal läuten
+= Ring three times
+! Du läutest dreimal. Dann hört man nur den Schnee an der Wand. Zehn Sekunden. Zwanzig. Can hält sich an Tamme fest.
+= You ring three times. Then there is only the snow against the wall. Ten seconds. Twenty. Can is holding on to Tamme.
+> „Erst lösen“, sagt Enzo zu seinen Schuhen. Er darf ja nicht helfen.
+= “First release,” Enzo tells his shoes. He isn’t allowed to help, after all.
++schritt antwort teil=glocke art=warten sek=8
+Warten, bis von oben jemand antwortet
+= Wait until somebody answers from the top
+! Und dann läutet es zurück. Dreimal, ganz ruhig, eins nach dem anderen. Dort oben steht jemand und hat eine Hand am Seil.
+= And then it rings back. Three times, quite calmly, one after another. Somebody is standing up there with a hand on the cord.
++schritt auf teil=bremse art=ziehen langsam=ja
+Die Bremse öffnen, ganz langsam
+= Open the brake, very slowly
+! Bis hundertzwölf zählen
+= Count to a hundred and twelve
+> „Davor kommt noch etwas“, sagt Enzo. „Auf dem Schild stehen zwei Zeilen davor. Und ein Kreuzchen.“
+= “Something else comes before that,” says Enzo. “There are two lines above it on the sign. And a little cross.”
++schritt zu teil=bremse art=halten nach=0 bei=112
+Die Bremse wieder schließen
+= Close the brake again
+! Die Gondel setzt auf, so sanft, als hätte sie jemand hingelegt. Enzo nimmt die Hände vom Rücken und atmet aus.
+= The gondola touches down as gently as if somebody had laid it there. Enzo takes his hands from behind his back and breathes out.
++ruf eile
+Das Seil ächzt. „Langsam“, sagt Enzo. „Sie hat Höhenangst.“
+= The cable groans. “Slowly,” says Enzo. “She’s afraid of heights.”
++ruf laeuten
+„Eins nach dem anderen“, sagt Enzo. „Das ist kein Wecker.“
+= “One at a time,” says Enzo. “It isn’t an alarm clock.”
++ruf ungeduld
+Enzo schüttelt den Kopf. „Das Kreuzchen“, sagt er. Mehr sagt er nicht.
+= Enzo shakes his head. “The little cross,” he says. He doesn’t say any more than that.
++ruf zukurz
+Die Gondel bleibt in der Luft hängen und schaukelt. Enzo sagt nur ein Wort: „Suppe.“
+= The gondola hangs in mid-air, rocking. Enzo says just one word: “Soup.”
++ruf zuweit
+Es rumst. Die Gondel federt ein Stück den Berg hinauf und nimmt noch einmal Anlauf.
+= There’s a thud. The gondola springs a little way back up the mountain and takes another run at it.
 
 @stelle gondel6 ort=an_der_gondel wenn=ereignis:gondel6
 # Die Gondel ist da

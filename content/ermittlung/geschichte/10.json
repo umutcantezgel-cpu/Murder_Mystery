@@ -3376,11 +3376,9 @@
   },
   {
    "id": "r_notstrom10",
-   "art": "reihe",
+   "art": "handgriff",
    "titel": "Er ist kein Morgenmensch",
-   "text": [
-    "„Erst will er trinken. Dann muss er Luft holen. Dann hustet er. Erst danach darf man ihm das Haus geben. Und dann warten Sie. Er meint es nicht böse.“"
-   ],
+   "text": [],
    "hilfen": [
     "Trinken tut er am Tank.",
     "Husten wird er erst, wenn man ihn dreht."
@@ -3391,13 +3389,74 @@
    "gibt": [
     "a10_strom"
    ],
-   "teile": [
-    "Den Hahn am Tank aufdrehen",
-    "Die Klappe für die Luft öffnen",
-    "Die Kurbel dreimal kräftig drehen",
-    "Den roten Hebel auf „Haus“ legen",
-    "Im Dunkeln stehen und bis fünf zählen"
-   ]
+   "szene": {
+    "titel": "Er ist kein Morgenmensch",
+    "auftrag": "Weck das Aggregat. Du hast nur eine Taschenlampe.",
+    "handgriff": "maschine",
+    "bild": "notstrom",
+    "anfang": "„Erst will er trinken. Dann muss er Luft holen. Dann hustet er. Erst danach darf man ihm das Haus geben. Und dann warten Sie. Er meint es nicht böse.“",
+    "tipps": [
+     {
+      "text": "Trinken tut er am Tank."
+     },
+     {
+      "text": "Husten wird er erst, wenn man ihn dreht."
+     }
+    ],
+    "schritte": [
+     {
+      "id": "hahn",
+      "art": "drehen",
+      "mal": 2,
+      "text": "Den Hahn am Tank aufdrehen",
+      "gut": "Es gluckert. Er trinkt in langen, beleidigten Zügen."
+     },
+     {
+      "id": "klappe",
+      "art": "ziehen",
+      "text": "Die Klappe für die Luft öffnen",
+      "gut": "Kalte Luft zieht durch die Lamellen. Im Schrank seufzt etwas, sehr tief.",
+      "frueh": "„Erst will er trinken“, steht auf der Tür. Das „Erst“ ist zweimal unterstrichen."
+     },
+     {
+      "id": "kurbel",
+      "art": "kurbeln",
+      "mal": 3,
+      "kraeftig": true,
+      "text": "Die Kurbel dreimal kräftig drehen",
+      "gut": "Er hustet, er spuckt, er läuft. Es klingt wie ein alter Onkel auf dem Weg zum Kühlschrank.",
+      "frueh": "Die Kurbel gibt nicht nach. Mit trockener Kehle und ohne Luft hustet niemand gern."
+     },
+     {
+      "id": "hebel",
+      "art": "ziehen",
+      "text": "Den roten Hebel auf „Haus“ legen",
+      "gut": "Im Dunkeln stehen und bis fünf zählen",
+      "frueh": "Der Hebel sitzt fest. Wer noch nicht einmal gehustet hat, bekommt kein Haus."
+     },
+     {
+      "id": "zaehlen",
+      "teil": "hebel",
+      "art": "warten",
+      "sek": 5
+     }
+    ],
+    "rufe": [
+     {
+      "id": "lahm",
+      "text": "Er hustet einmal, sehr müde, und schläft wieder ein. Dreimal herum, mit Schwung und ohne Pause."
+     },
+     {
+      "id": "lahm",
+      "text": "Das war höchstens ein Räuspern."
+     },
+     {
+      "id": "ungeduld",
+      "text": "„Und dann warten Sie“, steht auf der Tür. Du nimmst die Hand wieder weg."
+     }
+    ]
+   },
+   "funde": {}
   },
   {
    "id": "r_sitze10",
