@@ -131,6 +131,10 @@ class _Spieler {
     for (final s in blicke(t, t.renderObject(find.byType(ErmittlungSeite)))) {
       await melde(s);
     }
+    if (!tasten || find.byType(HandgriffSzene).evaluate().isNotEmpty) return;
+    for (final s in nurZumTippen(t, find.byType(ErmittlungSeite))) {
+      await melde(s);
+    }
   }
 
   /// Tippt wie ein Finger: rollt hin und meldet, wenn etwas darüberliegt.

@@ -4,8 +4,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/app/tastatur.dart';
+import 'package:mordakte/ermittlung/bausteine.dart';
 import 'package:mordakte/ermittlung/block.dart';
 import 'package:mordakte/ermittlung/fenster.dart';
+import 'package:mordakte/ermittlung/kapitel.dart';
 import 'package:mordakte/ermittlung/karte.dart';
 import 'package:mordakte/ermittlung/seite.dart';
 import 'package:mordakte/ermittlung/stand.dart';
@@ -13,6 +15,7 @@ import 'package:mordakte/game/game_view.dart';
 import 'package:mordakte/meta/meta_store.dart';
 import 'package:mordakte/stil/stil.dart';
 import 'package:mordakte/stil/fokus_rahmen.dart';
+import 'package:mordakte_core/mordakte_core.dart' show LookDef;
 import 'package:provider/provider.dart';
 
 import '../abend/online_hilfe.dart' show zeigeImThema;
@@ -65,5 +68,33 @@ void main() {
     expect(t.takeException(), isNull);
     await t.pumpWidget(const SizedBox());
     await t.pump(const Duration(seconds: 6));
+  });
+
+  testWidgets('In einer Szene schlägt Pfeil hoch auf, was vorhin gesagt wurde', (t) async {
+    await zeigeImThema(
+      t,
+      (_) => Tastatur(
+        zurueck: () async => false,
+        child: Lesung(zeilen: [for (final x in ['Erst dies.', 'Dann das.', 'Und nun hier.']) Zeile(x)], sprecher: (_) => null, ich: (name: 'Du', rolle: '', look: LookDef.fromJson(const {})), onFertig: () {}),
+      ),
+      groesse: const Size(1280, 720),
+    );
+    Future<void> taste(LogicalKeyboardKey k) async {
+      await t.sendKeyEvent(k);
+      for (var i = 0; i < 10; i++) {
+        await t.pump(const Duration(milliseconds: 60));
+      }
+    }
+
+    Finder alte(String x) => find.byWidgetPredicate((w) => w is Text && w.textSpan?.toPlainText() == x);
+    for (var i = 0; i < 6 && find.text('Und nun hier.').evaluate().isEmpty; i++) {
+      await taste(LogicalKeyboardKey.enter);
+    }
+    expect(alte('Dann das.'), findsOneWidget);
+    expect(alte('Erst dies.'), findsNothing);
+    await taste(LogicalKeyboardKey.arrowUp);
+    expect(alte('Erst dies.'), findsOneWidget);
+    expect(find.text('Und nun hier.'), findsOneWidget);
+    await t.pumpWidget(const SizedBox());
   });
 }

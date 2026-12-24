@@ -2,6 +2,7 @@
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mordakte/ermittlung/bausteine.dart' show Lesung;
 import 'package:mordakte/stil/widgets/m_fokus_fang.dart';
 
 final _pfeile = {
@@ -59,4 +60,63 @@ Future<bool> geheZu(WidgetTester t, Finder ziel) async {
     await taste(t, p);
   }
   return false;
+}
+
+/// Was sich antippen, aber mit keiner Taste wählen lässt: Flächen mit `onTap`, in denen und um die herum kein Knopf steht.
+Set<String> nurZumTippen(WidgetTester t, Finder bereich) {
+  final bild = t.view.physicalSize / t.view.devicePixelRatio, funde = <String>{};
+  for (final e in find.descendant(of: bereich, matching: find.byType(GestureDetector)).hitTestable().evaluate()) {
+    final g = e.widget as GestureDetector;
+    if (g.onTap == null && g.onTapUp == null) continue;
+    // Ein zweiter Weg zu etwas, das auch als Knopf dasteht; in einer Szene schlägt Pfeil hoch auf, was vorhin gesagt wurde.
+    if (g.child is ExcludeSemantics || e.findAncestorWidgetOfExactType<Lesung>() != null) continue;
+    final box = e.renderObject! as RenderBox;
+    // Wer irgendwohin tippt, um etwas zu schließen, nimmt am Controller B.
+    if (box.size.width * box.size.height > bild.width * bild.height * 0.4) continue;
+    var waehlbar = false;
+    bool knopf(Element x) => x.widget is Focus && (Focus.maybeOf(x, scopeOk: true, createDependency: false) != null) && _knoten(x);
+    e.visitAncestorElements((x) {
+      if (x.widget is FocusScope) return false;
+      if (knopf(x)) waehlbar = true;
+      return !waehlbar;
+    });
+    void innen(Element x) {
+      if (waehlbar) return;
+      if (knopf(x)) {
+        waehlbar = true;
+      } else {
+        x.visitChildren(innen);
+      }
+    }
+
+    e.visitChildren(innen);
+    if (waehlbar) continue;
+    String? text;
+    void lies(Element x) {
+      if (x.widget case final Text w when text == null) text = w.data ?? w.textSpan?.toPlainText();
+      if (text == null) x.visitChildren(lies);
+    }
+
+    lies(e);
+    final ort = box.localToGlobal(Offset.zero);
+    funde.add('nur zum Antippen: „${text ?? '${g.key ?? 'Fläche ${box.size.width.round()} mal ${box.size.height.round()} bei ${ort.dx.round()}, ${ort.dy.round()}'}'}“');
+  }
+  return funde;
+}
+
+/// Ist dieser Bereich selbst ein Ziel für die Pfeile?
+bool _knoten(Element e) {
+  FocusNode? k;
+  // Der eigene Knoten steht am Fokus-Marker direkt darunter.
+  void suche(Element x) {
+    if (k != null) return;
+    if (x.widget is InheritedNotifier<FocusNode>) {
+      k = (x.widget as InheritedNotifier<FocusNode>).notifier;
+    } else {
+      x.visitChildren(suche);
+    }
+  }
+
+  suche(e);
+  return k != null && k is! FocusScopeNode && k!.canRequestFocus && !k!.skipTraversal && !MFokus.inSzene(k!);
 }
