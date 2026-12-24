@@ -30,6 +30,7 @@ class ErmittlungsKarte extends WeltSzene implements GefuehrteSzene, SzenenEbenen
     final alt = switch (stand.stelle) { (final x, final y) when raster.canStand(x, y, Tuning.playerRadius) => (x, y), _ => null };
     final (x, y) = alt != null ? _heraus(alt) : _daneben(_heraus(platz(stand.kapitel.start) ?? (detektivX, detektivY)));
     stelleDetektiv(x, y);
+    if (alt == null && !stand.weiss('m_vorspann')) _stelleVorDieTuer();
     stand.addListener(_neu);
     zeigeFall();
     _timer = Timer.periodic(const Duration(milliseconds: 250), (_) => zeigeWelt());
@@ -221,6 +222,79 @@ class ErmittlungsKarte extends WeltSzene implements GefuehrteSzene, SzenenEbenen
     stand.stelle = frei;
     runde?.bewegt(frei.$1, frei.$2, detektivBlick, raumHier);
   }
+
+  /// Der Weg, auf dem man zu Beginn des Kapitels hereinkommt; leer, wenn man schon dasteht.
+  List<Offset> _einzug = const [];
+  bool _tritt = false;
+
+  /// Ein neues Kapitel beginnt an einer Tür des Raums, ohne passende Tür (unter freiem Himmel) ein paar
+  /// Schritte weiter. [trittEin] geht von dort an den Anfangsplatz.
+  void _stelleVorDieTuer() {
+    final start = wo, von = Pt(start.dx.floor(), start.dy.floor()), raum = raumHier, g = daten.kanon.graph;
+    final besetzt = {for (final p in figurenAnsicht().npcs) if (p.alive) Pt(p.x.floor(), p.y.floor())};
+    List<Offset>? weg(Pt p) {
+      if (besetzt.contains(p)) return null;
+      final k = raster.findPath(von, p, extraBlockiert: besetzt);
+      if (k == null || k.length < 3 || k.length > 9 || k.any(besetzt.contains)) return null;
+      return [for (final q in k.reversed) if (q != von) Offset(q.x + 0.5, q.y + 0.5), start];
+    }
+
+    final wege = [
+      for (final t in g.tueren.values)
+        if ((t.von == raum || t.nach == raum) && !_zu(t) && !_fort.contains(t.von) && !_fort.contains(t.nach)) ?weg(t.kacheln.first),
+    ];
+    if (wege.isEmpty) {
+      for (final (dx, dy) in const [(-5, 0), (0, -5), (5, 0), (0, 5), (-4, 0), (0, -4), (4, 0), (0, 4), (-3, 0), (0, -3)]) {
+        final p = Pt(von.x + dx, von.y + dy);
+        if (g.raumAn(p.x + 0.5, p.y + 0.5)?.id != raum || !raster.canStand(p.x + 0.5, p.y + 0.5, Tuning.playerRadius)) continue;
+        if (weg(p) case final w?) wege.add(w);
+        if (wege.isNotEmpty) break;
+      }
+    }
+    if (wege.isEmpty) return;
+    // Ein paar Schritte sieht man gern, eine lange Wanderung nicht.
+    int wert(List<Offset> w) => (w.length - 5).abs();
+    _einzug = wege.reduce((a, b) => wert(b) < wert(a) ? b : a);
+    final blick = (_einzug[1] - _einzug.first).direction;
+    stelleDetektiv(_einzug.first.dx, _einzug.first.dy);
+    detektivBlick = blick;
+  }
+
+  /// Der Vorspann beginnt: Man kommt herein.
+  void trittEin() => _tritt = true;
+
+  void _gehtHerein(double sekunden) {
+    if (_einzug.isEmpty || !_tritt) return;
+    // Wer den Vorspann schon weggedrückt hat, geht von hier an selbst.
+    if (!_still || bewegungReduziert) {
+      if (bewegungReduziert) stelleDetektiv(_einzug.last.dx, _einzug.last.dy);
+      _einzug = const [];
+      return meldePlatz();
+    }
+    var rest = sekunden * 2.3;
+    while (rest > 0 && _einzug.isNotEmpty) {
+      final hin = _einzug.first - wo, weit = hin.distance;
+      if (weit > 0.001) detektivBlick = hin.direction;
+      if (weit > rest) {
+        detektivX += hin.dx / weit * rest;
+        detektivY += hin.dy / weit * rest;
+        break;
+      }
+      detektivX = _einzug.first.dx;
+      detektivY = _einzug.first.dy;
+      rest -= weit;
+      _einzug = _einzug.sublist(1);
+    }
+    if (_einzug.isEmpty) {
+      detektivBlick = math.pi / 4;
+      meldePlatz();
+    }
+    zeigeWelt();
+  }
+
+  /// Zu Beginn des Kapitels geht man wirklich, sonst läuft der Renderer.
+  @override
+  bool get detektivGeht => _tritt && _einzug.isNotEmpty;
 
   /// Kacheln, die ringsum von Möbeln und Wänden eingeschlossen sind: Wer dort hingestellt wird, kommt nicht mehr weg.
   late final Set<Pt> _eingeschlossen = () {
@@ -585,7 +659,9 @@ class ErmittlungsKarte extends WeltSzene implements GefuehrteSzene, SzenenEbenen
   /// nur alle paar hundert Millisekunden, damit das Relais wenig zu tun hat.
   @override
   void szenenSchritt(double sekunden) {
-    if (runde == null || entsorgt) return;
+    if (entsorgt) return;
+    _gehtHerein(sekunden);
+    if (runde == null) return;
     var bewegt = false;
     for (final m in runde!.anwesend) {
       final wo = m.kapitel == null || m.kapitel == stand.kapitel.id ? m.wo : null;

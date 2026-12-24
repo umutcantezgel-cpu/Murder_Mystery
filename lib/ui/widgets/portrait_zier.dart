@@ -90,6 +90,24 @@ extension _PortraetZier on PortraitPainter {
       _stueck(c, tuch, const Color(0xFFF0EADF), kante: 0.6);
       c.drawLine(o.translate(-5, 0.4), o.translate(5, 0.4), _stift(shade(g.farbe, -0.5), 1.0));
     }
+    // Die Seifenblasenpfeife steckt mit dem Kopf nach oben in der Brusttasche.
+    if (z.contains(Zier.pfeife)) {
+      final o = Offset(50 + w * 0.5, y + 16);
+      final stiel = Path()
+        ..moveTo(o.dx + 1.6, o.dy)
+        ..quadraticBezierTo(o.dx + 1.4, o.dy - 3.6, o.dx - 1.6, o.dy - 5.2);
+      c.drawPath(stiel, _stift(const Color(0xFF20140E), 2.6));
+      c.drawPath(stiel, _stift(const Color(0xFF4A2E1E), 1.4));
+      final holz = Path()
+        ..moveTo(o.dx - 5.6, o.dy - 10.4)
+        ..lineTo(o.dx - 0.4, o.dy - 10.4)
+        ..quadraticBezierTo(o.dx - 0.2, o.dy - 4.0, o.dx - 3.0, o.dy - 3.8)
+        ..quadraticBezierTo(o.dx - 5.8, o.dy - 4.0, o.dx - 5.6, o.dy - 10.4)
+        ..close();
+      _stueck(c, holz, const Color(0xFF8A4E2A), kante: 0.6);
+      c.drawOval(Rect.fromCenter(center: o.translate(-3.0, -10.4), width: 5.2, height: 1.8), Paint()..color = const Color(0xFFCDEBF7));
+      c.drawLine(o.translate(-5, 0.4), o.translate(5, 0.4), _stift(shade(g.farbe, -0.5), 1.0));
+    }
     if (z.contains(Zier.stiftRevers)) {
       final o = Offset(50 - w * 0.36, y + 12);
       _stab(c, o.translate(-0.8, 5), o.translate(1.0, -4.4), g.stiftFarbe, 1.5);

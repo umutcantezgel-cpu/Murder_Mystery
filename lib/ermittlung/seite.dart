@@ -262,7 +262,10 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
     if (!mounted || !_titelbild) return;
     if (_siegel) _stand.merke(ErmittlungsStand.siegelMerkmal);
     setState(() => _titelbild = false);
-    void vorspann() => _zeige((zeilen: _k.vorspann, neu: const []), danach: () => _stand.merke('m_vorspann'));
+    void vorspann() {
+      _karte.trittEin();
+      _zeige((zeilen: _k.vorspann, neu: const []), danach: () => _stand.merke('m_vorspann'));
+    }
     final lief = _rueckblick(danach: () {
       _schliesse();
       vorspann();
