@@ -19,7 +19,7 @@ class Klangquellen {
   Klangquellen._();
   static final Klangquellen instanz = Klangquellen._();
 
-  /// Art des Gegenstands → Schleife (`assets/klang/musik/<name>.ogg`).
+  /// Art des Gegenstands → Schleife (Datei: `musikDatei`).
   static const dinge = {
     'fireplace': 'quelle_kamin',
     'clock': 'quelle_standuhr',

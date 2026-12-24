@@ -37,11 +37,11 @@ void main() {
 
   test('Alle Geräusche, Einsätze und Atmosphären sind gebacken, nichts liegt herum', () {
     // Stimmen und Einladungen backt eine eigene Werkstatt mit eigenem Verzeichnis, und was die Wachen rufen, steht in wachrufe.json.
-    final da = {for (final f in Directory(_ordner).listSync(recursive: true).whereType<File>()) f.path.substring(_ordner.length + 1)}..removeWhere((d) => d.startsWith('stimme/') || d.startsWith('einladung/') || d == 'wachrufe.json');
+    final da = {for (final f in Directory(_ordner).listSync(recursive: true).whereType<File>()) f.path.substring(_ordner.length + 1)}..removeWhere((d) => d.startsWith('stimme/') && !d.startsWith('stimme/schauplatz/') || d.startsWith('einladung/') || d == 'wachrufe.json');
     final soll = {
       for (final n in geraeuschNamen.keys) ...[for (final d in geraeuschDateien(n)) '$d.ogg'],
-      for (final n in [...stereoAtmosphaeren.keys, ...stichKatalog.keys, ...klangQuellen.keys]) 'musik/$n.ogg',
-      for (final n in [...szenenNamen, ...gaesteNamen]) 'musik/$n.ogg',
+      for (final n in [...stereoAtmosphaeren.keys, ...stichKatalog.keys, ...klangQuellen.keys]) musikDatei(n),
+      for (final n in [...szenenNamen, ...gaesteNamen]) musikDatei(n),
       for (final e in fernNamen.entries) ...[for (var v = 1; v <= e.value; v++) 'musik/fern_${e.key}$v.ogg'],
       for (final n in musikKatalog.keys) musikDatei('musik_$n'),
       for (final n in musikZweispurig) musikDatei('musik_${n}_spannung'),

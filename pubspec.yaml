@@ -49,6 +49,9 @@ flutter:
     # Vierte Stücke der langen Kapitel, für Handys zu viel.
     - path: assets/klang/nacht/
       platforms: [web, windows, linux, macos]
+    # Orte, Quellen und Szenengeräusche der langen Geschichte und der Altstadt: Handys holen sie beim Spielen.
+    - path: assets/klang/stimme/schauplatz/
+      platforms: [web, windows, linux, macos]
     - assets/klang/einladung/
     - assets/klang/einladung/en/
     - assets/klang/stimme/

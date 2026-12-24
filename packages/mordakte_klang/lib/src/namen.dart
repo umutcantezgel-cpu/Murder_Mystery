@@ -188,6 +188,25 @@ const List<String> liedSprachen = ['de', 'en'];
 /// Web sie mitbringen: Auf Handys zählt jedes Megabyte.
 final Set<String> musikNurGross = {for (final akte in musikMitSpannung) '${akte}_nacht', 'verhoer_treppe', 'verhoer_museum', 'museum', 'verhoer_ruby', 'verhoer_greta', 'verhoer_wren', 'paris', 'bahnhof', 'verhoer_enzo', 'verhoer_zirngibl', 'verhoer_hedda', 'verhoer_voss', 'verhoer_frank', 'verhoer_viv', 'verhoer_dale', 'verhoer_karl', 'verhoer_poldi', 'verhoer_vera', 'verhoer_falk', 'schleichen_haus', 'schleichen_sand', 'schleichen_neon', 'altstadt_regen', 'einer_mehr', 'verhoer_fahrstuhl', 'kammerspiele', 'verhoer_fluestern', 'donnerstag', 'verhoer_habicht', for (final l in liederMitWorten) ...[for (final s in liedSprachen) '${l}_$s'], 'hundert_stuehle', 'fuenf_leitungen', 'nachdenken', 'danach', 'ganz'};
 
-/// Wo `<name>.ogg` unter `assets/klang/` liegt, für Musik, Einsätze und
-/// Atmosphären.
-String musikDatei(String name) => '${musikNurGross.contains(name.replaceFirst('musik_', '').replaceFirst('_spannung', '')) ? 'nacht' : 'musik'}/$name.ogg';
+/// Atmosphären, Quellen und Szenengeräusche, die in jeder App stecken, weil die
+/// acht Akten, der Fall des Tages oder die Werkzeuge sie brauchen.
+const Set<String> immerDabei = {
+  'atmo_buero', 'atmo_garten', 'atmo_hurrikan', 'atmo_keller', 'atmo_morgen', 'atmo_neon', 'atmo_regen', 'atmo_salon', 'atmo_schneezug', 'atmo_studio', 'atmo_wind', 'atmo_wueste', 'atmo_zug',
+  'atmo_grab', 'atmo_regie', 'atmo_fest', 'atmo_tafel',
+  'quelle_bienen', 'quelle_brummen', 'quelle_brunnen', 'quelle_fernseher', 'quelle_hahn', 'quelle_herd', 'quelle_jukebox', 'quelle_kamin', 'quelle_kessel', 'quelle_kuehlung', 'quelle_neon', 'quelle_regentonne', 'quelle_standuhr',
+  'quelle_trockner', 'quelle_waschmaschine', 'quelle_generator', 'quelle_funk',
+  'quelle_band', 'quelle_umspulen', 'quelle_rauschen', 'quelle_pfeifton', 'quelle_glas', 'quelle_faden', 'quelle_schnarchen', 'quelle_schlafatem',
+  'szene_beifall', 'szene_flackern', 'szene_funk', 'szene_klimpern', 'szene_kuckuck', 'szene_nadeln', 'szene_poltern', 'szene_quietschen', 'szene_ruck', 'szene_sandsturm', 'szene_steintuer', 'szene_wind', 'szene_hufe', 'szene_glas',
+};
+
+/// Was nur in der langen Geschichte, den Beschattungen und der freien Altstadt
+/// klingt. PC und Web bringen es mit, Handys holen es beim Spielen wie die
+/// Stimmen der Kapitel, darum liegt es neben ihnen.
+bool wirdNachgeladen(String name) => (name.startsWith('atmo_') || name.startsWith('quelle_') || name.startsWith('szene_')) && !immerDabei.contains(name);
+
+/// Wo `<name>.ogg` unter `assets/klang/` liegt, für Musik, Einsätze,
+/// Atmosphären, Quellen und Szenen.
+String musikDatei(String name) {
+  if (wirdNachgeladen(name)) return 'stimme/schauplatz/$name.ogg';
+  return '${musikNurGross.contains(name.replaceFirst('musik_', '').replaceFirst('_spannung', '')) ? 'nacht' : 'musik'}/$name.ogg';
+}

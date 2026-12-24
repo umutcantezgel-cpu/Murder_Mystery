@@ -273,3 +273,20 @@ Sieben Orte (`atmo_tannenhoehe`, `atmo_hundert`, `atmo_rotlicht`, `atmo_mast`, `
 `quelle_notstrom`, `quelle_schlafradio`, `quelle_rositippt`) und siebzig Geräusche für erzählte
 Stellen, von `szene_seileins` bis `szene_fensteran`. Glocken, Raketen, Klappstühle und schlafende
 Leute sind gerechnet, einzeln und jedes Mal ein wenig anders.
+
+Die Rufe und der Gesang der hundert Leute (`werkstatt/chor.py`) entstehen aus zwölf der oben
+genannten Sprecherstimmen: Jede spricht die Worte mehrmals, das freie Verfahren WORLD legt sie auf die
+eigene Melodie und macht aus jeder Aufnahme mehrere Rufer mit eigener Höhe, eigenem Einsatz und
+eigenem Platz im Raum. Gesungen wird nur das eigene Lied „Frag mich nicht“.
+
+## Brückenstraße und Hafen
+
+`fruehling.dart`: vier Orte (`atmo_brueckenstrasse` bei Tauwetter, `atmo_taustube`, `atmo_hafen`,
+`atmo_unterdeck`) und vier Dinge zum Horchen (`quelle_dachrinne`, `quelle_klapptafel`,
+`quelle_bratpfanne`, `quelle_barkasse`). Alles gerechnet.
+
+## Was Handys nachladen
+
+`assets/klang/stimme/schauplatz/` enthält die Orte, Dinge und Szenengeräusche, die nur in der langen
+Geschichte, den Beschattungen und der freien Altstadt vorkommen (`wirdNachgeladen` in `namen.dart`).
+PC und Web bringen sie mit, Handys holen sie beim Spielen. Entstanden sind sie wie alle anderen.

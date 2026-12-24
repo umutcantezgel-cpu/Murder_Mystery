@@ -10,7 +10,7 @@ ga=[(f'{n}{i}' if int(k)>1 else n) for n,k in g.items() if not n.startswith(('ta
 fern=re.findall(r"'(\w+)': (\d+),",re.search(r"fernNamen = \{(.*?)\n\};",namen,re.S)[1]); fe=[f'fern_{n}{i}' for n,k in fern for i in range(1,int(k)+1)]
 zeilen=[]
 for n in sorted(ga)+sorted(fe)+sorted(szene):
-    f=repo/'assets/klang'/('musik' if n.startswith(('fern_','szene_')) else '')/f'{n}.ogg'
+    f=next(f for o in ('musik','stimme/schauplatz','') if (f:=repo/'assets/klang'/o/f'{n}.ogg').exists())
     x=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-nostdin','-i',str(f),'-ac','1','-ar','16000','-f','f32le','-'],capture_output=True,check=True).stdout,'f4')
     ms=round(len(x)/16); m=len(x)//64*64
     h=np.sqrt((x[:m].reshape(64,-1)**2).mean(1)); h=(h/h.max())**0.6

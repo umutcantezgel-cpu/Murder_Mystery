@@ -6,7 +6,7 @@ import 'package:mordakte/klang/ferne.dart';
 import 'package:mordakte/klang/geschichte.dart';
 import 'package:mordakte/klang/quellen.dart';
 import 'package:mordakte/klang/regie.dart';
-import 'package:mordakte_klang/mordakte_klang.dart' show fernNamen, gaesteNamen;
+import 'package:mordakte_klang/mordakte_klang.dart' show fernNamen, gaesteNamen, musikDatei;
 import 'package:mordakte_klang/src/musik/atmosphaeren.dart' show stereoAtmosphaeren;
 
 void main() {
@@ -17,7 +17,7 @@ void main() {
     expect({for (final l in FerneLaute.passend.values) ...l}, fernNamen.keys.toSet());
     final f = FerneLaute(zufall: Random(7));
     for (final a in FerneLaute.passend.keys) {
-      expect(File('assets/klang/musik/$a.ogg').existsSync(), isTrue, reason: a);
+      expect(File('assets/klang/${musikDatei(a)}').existsSync(), isTrue, reason: a);
       // Wo ein ganzer Saal den Atem anhält, klingt auch von fern nichts.
       if (FerneLaute.passend[a]!.isEmpty) {
         expect(f.naechster(a), isNull, reason: a);

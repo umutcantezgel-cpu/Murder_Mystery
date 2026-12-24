@@ -44,6 +44,12 @@ class Aufnahmen {
   /// Datei einer nachgeladenen Aufnahme, `null`, wenn sie in der App steckt.
   String? Function(String pfad)? ort;
 
+  /// Wartet auf eine Datei, die gerade geholt wird; `false`, wenn sie nicht kommt.
+  Future<bool> Function(String pfad)? kommt;
+
+  /// Holt Dateien, die bald gebraucht werden, schon einmal im Voraus.
+  void Function(Iterable<String> pfade)? bald;
+
   String? _wennDa(String pfad) => da?.call(pfad) ?? true ? pfad : null;
 
   /// Liest das Verzeichnis. Fehlt es, gibt es keine Aufnahmen.

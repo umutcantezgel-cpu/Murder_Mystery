@@ -210,4 +210,23 @@ void main() {
     await tester.pumpWidget(seite(StimmenKarte(lager: Stimmlager(aktiv: false))));
     expect(find.byType(Text), findsNothing);
   });
+
+  test('Aus dem Klangordner kommt nur, was gebraucht wird, und wer wartet, bekommt Bescheid', () async {
+    final mitKlang = {..._web, for (final d in ['atmo_hafen.ogg', 'atmo_dach.ogg', 'szene_funk.ogg']) 'schauplatz/$d': _ton(d)};
+    final s = Stimmlager(platz: ablage, aktiv: true, holen: (a) async {
+      final kurz = a.path.substring('/assets/$wurzel'.length);
+      geholt.add(kurz);
+      return kurz.endsWith('dach.ogg') ? null : mitKlang[kurz];
+    });
+    await s.laden(liste: _liste(mitKlang));
+    expect(await s.kommt('${wurzel}schauplatz/atmo_hafen.ogg'), isTrue);
+    expect(geholt, ['schauplatz/atmo_hafen.ogg']);
+    expect(await s.kommt('${wurzel}schauplatz/atmo_dach.ogg'), isFalse);
+    expect(s.alleOrdner, contains('schauplatz'));
+    await s.erlauben(false);
+    expect(await s.kommt('${wurzel}schauplatz/szene_funk.ogg'), isFalse);
+    await s.erlauben(true);
+    s.einzeln(['${wurzel}schauplatz/szene_funk.ogg']);
+    expect(await s.kommt('${wurzel}schauplatz/szene_funk.ogg'), isTrue);
+  });
 }
