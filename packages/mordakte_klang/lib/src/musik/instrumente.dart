@@ -644,7 +644,7 @@ class LinienTon {
 }
 
 /// Spielweise einer einstimmigen, gebundenen Stimme.
-enum LinienArt { trompete, klarinette, cello, geige, theremin, altflote, fagott }
+enum LinienArt { trompete, klarinette, cello, geige, theremin, altflote, fagott, pfeifen }
 
 /// Rendert eine ganze Linie am Stück: Töne, die sich berühren, werden gebunden
 /// und die Tonhöhe gleitet; nach Pausen setzt der Ton neu an.
@@ -660,6 +660,7 @@ Probe linie(List<LinienTon> toene, LinienArt art, KlangZufall z) {
     LinienArt.theremin => (0.085, 0.16, 0.3, 5.8, 32.0, 0.2),
     LinienArt.altflote => (0.02, 0.07, 0.1, 4.6, 10.0, 0.35),
     LinienArt.fagott => (0.014, 0.03, 0.06, 5.0, 8.0, 0.45),
+    LinienArt.pfeifen => (0.03, 0.045, 0.06, 5.6, 20.0, 0.22),
   };
   // Teilton-Gerüst der Bläser.
   const hMax = 26;
@@ -680,6 +681,8 @@ Probe linie(List<LinienTon> toene, LinienArt art, KlangZufall z) {
         LinienArt.theremin => (k == 1 ? 1.0 : k == 2 ? 0.17 : k == 3 ? 0.05 : 0) * 0.6,
         // Doppelrohr: Der Grundton ist schwach, die Nase sitzt bei 480 und 1150 Hz.
         LinienArt.fagott => (0.1 * math.pow(k, -0.6) + 0.5 * g(480, 230) + 0.2 * g(1150, 380) * math.pow(hell, 0.6) + 0.06 * g(2100, 700) * hell) * 0.7,
+        // Zwei Lippen: fast nur der Grundton.
+        LinienArt.pfeifen => (k == 1 ? 1.0 : k == 2 ? 0.035 : 0) * 0.62,
         LinienArt.cello || LinienArt.geige => 0,
       };
     }
@@ -695,9 +698,10 @@ Probe linie(List<LinienTon> toene, LinienArt art, KlangZufall z) {
   final atem = switch (art) {
     LinienArt.trompete => Filter.band(2600, q: 0.8),
     LinienArt.altflote => Filter.band(1700, q: 0.7),
+    LinienArt.pfeifen => Filter.band(1900, q: 1.1),
     _ => Filter.band(2100, q: 0.7),
   };
-  final atemA = switch (art) { LinienArt.trompete => 0.02, LinienArt.klarinette => 0.008, LinienArt.altflote => 0.055, LinienArt.fagott => 0.012, LinienArt.cello => 0.03, LinienArt.geige => 0.022, LinienArt.theremin => 0.0 };
+  final atemA = switch (art) { LinienArt.trompete => 0.02, LinienArt.klarinette => 0.008, LinienArt.altflote => 0.055, LinienArt.fagott => 0.012, LinienArt.cello => 0.03, LinienArt.geige => 0.022, LinienArt.theremin => 0.0, LinienArt.pfeifen => 0.05 };
   final drift = Wanderer(z, 2.2), druck = Wanderer(z, 3.1);
   var phase = 0.0, h = 0.0, fJetzt = toene.first.f, seit = 0.0, vJetzt = toene.first.v;
   var idx = -1;

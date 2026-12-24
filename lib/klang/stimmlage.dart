@@ -29,6 +29,7 @@ const Map<String, Map<String, int>> stimmlagen = {
   'geschichte_13': {'brenner': 207, 'hedda': 169, 'yilmaz': 185},
   'geschichte_14': {'brenner': 207, 'eule': 188, 'krall': 83, 'mond': 95, 'overall': 109, 'pfannstiel': 118, 'quitt': 95, 'sacht': 188, 'scheitel': 72, 'schneemann': 83, 'umschlag': 161, 'wetter': 185},
   'geschichte_15': {'brenner': 207, 'dombrowsky': 126, 'grabowski': 78, 'jette': 202, 'konstantin': 99, 'mandel': 190, 'noack': 118, 'rieke': 210, 'tietjen': 76, 'walter_telefon': 96, 'zumbusch': 156},
+  'geschichte_17': {'gisela': 160, 'hannes': 93, 'hilde': 190, 'jutta': 152, 'marlies': 172, 'ottilie': 156, 'ottilie_telefon': 156, 'ruediger': 74, 'swantje': 207, 'tarek': 126, 'taxi': 121},
   'abendfrieden_02': {'chefin': 158},
   'abendfrieden_07': {},
   'abendfrieden_08': {'jutta': 152},

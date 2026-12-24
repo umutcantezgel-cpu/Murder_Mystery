@@ -121,7 +121,7 @@ const Map<String, double> verhoerPegel = {'verhoer_vera': 0.4};
 const Set<String> verhoerStumm = {'geschichte_07/v_buehne'};
 
 /// Schauplätze mit eigener Musik zum Umsehen, auf Handys mit der ihrer Akte.
-const Map<String, String> ortMusik = {'museum': 'museum', 'paris': 'paris', 'bahnhof': 'bahnhof', 'haus': 'einer_mehr', 'theater': 'kammerspiele', 'hanghaus': 'donnerstag', 'brueckenstrasse': 'tauwetter'};
+const Map<String, String> ortMusik = {'museum': 'museum', 'paris': 'paris', 'bahnhof': 'bahnhof', 'haus': 'einer_mehr', 'theater': 'kammerspiele', 'hanghaus': 'donnerstag', 'brueckenstrasse': 'tauwetter', 'kleingarten': 'unterwegs'};
 
 /// Handys haben die vierten Stücke, [kapitelVerhoer] und [ortMusik] nicht dabei (`musikNurGross`).
 bool get _handy => !kIsWeb && (defaultTargetPlatform == TargetPlatform.android || defaultTargetPlatform == TargetPlatform.iOS);
@@ -228,6 +228,8 @@ const Map<String, List<(String, String?)>> kapitelWende = {
   'geschichte_14': [('ereignis:koenig14', 'atmo_saalstill'), ('ereignis:maskeab14', null)],
   // Nachts schlafen die Vögel, und die Rinnen sind fertig.
   'geschichte_15': [('ereignis:schluss15', 'atmo_altstadt_abend')],
+  // Die letzte Frostnacht im Mai, und ein Morgen mit weißem Gras.
+  'geschichte_17': [('ereignis:abend17', 'atmo_gartennacht'), ('ereignis:morgen17', 'atmo_gartenfrueh'), ('ereignis:gefunden17', null)],
   // Erst Möwen, dann das summende Schild, dann singt Viv gegen den Wind.
   'blue_palm_01': [('ereignis:e_bruecke', 'atmo_neon'), ('ereignis:e_beifall', 'atmo_hurrikan')],
   // Der Regen kommt zurück, und Frank und die zweite Tasse sitzen im Wagen.
@@ -315,6 +317,21 @@ const Map<String, List<(String?, List<String>)>> kapitelMusik = {
     ('ereignis:annahme15', ['danach', 'nachdenken']),
     ('ereignis:elf15', []),
     ('ereignis:tuer15', ['tauwetter', 'zwei_stuehle']),
+  ],
+  // Er läuft, so schnell er kann. Nachts steht das Loch offen und keiner sagt
+  // etwas. Dann steigt jemand aus dem Taxi, die seit zwölf Jahren wartet, und
+  // man hört, was Konrad gepfiffen hat.
+  'geschichte_17': [
+    (null, ['unterwegs', 'abendfrieden_spur']),
+    ('ereignis:fragnicht17', ['nachdenken', 'abendfrieden_ruhig']),
+    ('ereignis:nesseln17', ['abendfrieden_ruhig']),
+    ('ereignis:nacht17', []),
+    ('ereignis:treffen17', ['abendfrieden_spur']),
+    ('ereignis:wer17', []),
+    ('ereignis:morgen17', ['danach', 'abendfrieden_ruhig']),
+    ('ereignis:gefunden17', ['unterwegs', 'abendfrieden_spur']),
+    ('ereignis:anruf_o17', []),
+    ('ereignis:taxi17', ['haltestellen', 'abendfrieden_ruhig']),
   ],
 };
 
@@ -540,11 +557,12 @@ const Map<String, String> schauplatz = {
   'silvester': 'atmo_tannenhoehe',
   'brueckenstrasse': 'atmo_brueckenstrasse',
   'hafen': 'atmo_hafen',
+  'kleingarten': 'atmo_sonntag',
 };
 
 /// Kapitel, zu deren Filmplakat ein eigenes Stück läuft. In Blue Palm singen am Ende
 /// alle das Lied zu Ende, um das es neun Kapitel lang ging.
-const Map<String, String> kapitelAbspann = {'geschichte_06': 'bahnhof', 'geschichte_07': 'kammerspiele', 'geschichte_08': 'einer_mehr', 'geschichte_09': 'donnerstag', 'geschichte_10': 'hundert_stuehle', 'geschichte_11': 'live', 'geschichte_12': 'ganz', 'geschichte_13': 'zwei_stuehle', 'geschichte_14': 'maskenball', 'geschichte_15': 'tauwetter', 'nachtexpress_09': 'paris', 'blue_palm_09': 'frag_mich_nicht'};
+const Map<String, String> kapitelAbspann = {'geschichte_06': 'bahnhof', 'geschichte_07': 'kammerspiele', 'geschichte_08': 'einer_mehr', 'geschichte_09': 'donnerstag', 'geschichte_10': 'hundert_stuehle', 'geschichte_11': 'live', 'geschichte_12': 'ganz', 'geschichte_13': 'zwei_stuehle', 'geschichte_14': 'maskenball', 'geschichte_15': 'tauwetter', 'geschichte_17': 'haltestellen', 'nachtexpress_09': 'paris', 'blue_palm_09': 'frag_mich_nicht'};
 
 /// Musik und Atmosphäre für die Szene [s] in einem Kapitel der Akte [akte].
 /// [druck] (0..1) zählt im Verhör, im Finale und beim Erkunden, dort steht er

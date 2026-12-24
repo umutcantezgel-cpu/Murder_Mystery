@@ -5,13 +5,14 @@ import '../namen.dart';
 import '../zufall.dart';
 import 'atmosphaeren.dart' show murmeln;
 import 'grund.dart';
-import 'instrumente.dart' show LinienArt, LinienTon, akkordeon, barklavier, celesta, filzklavier, harmonium, kontrabass, linie, spieluhr, streicher;
+import 'instrumente.dart' show schreibtaste, LinienArt, LinienTon, akkordeon, barklavier, celesta, filzklavier, harmonium, kontrabass, linie, spieluhr, streicher;
 import 'menge.dart';
 import 'pult.dart';
 import 'rubylied.dart';
 
 part 'szenen_bahnhof.dart';
 part 'szenen_fruehling.dart';
+part 'szenen_garten.dart';
 part 'szenen_gipfel.dart';
 part 'szenen_hang.dart';
 part 'szenen_haus.dart';
@@ -412,6 +413,28 @@ final Map<String, (Bus Function(KlangZufall z), double)> _katalog = {
   'szene_antrag': (_antrag, -22),
   'szene_zugeschlagen': (_zugeschlagen, -22),
   'szene_tastenleer': (_tastenleer, -30),
+  'szene_gartentor': (_gartentor, -26),
+  'szene_nesselzug': (_nesselzug, -26),
+  'szene_loeffelhalt': (_loeffelhalt, -29),
+  'szene_lampedreimal': (_lampedreimal, -31),
+  'szene_spatenerde': (_spatenerde, -25),
+  'szene_elfminuten': (_elfminuten, -23),
+  'szene_torlachen': (_torlachen, -25),
+  'szene_albertgeht': (_albertgeht, -31),
+  'szene_knabbert': (_knabbert, -34),
+  'szene_panzer': (_panzer, -29),
+  'szene_karpfenkuss': (_karpfenkuss, -26),
+  'szene_vereinsjubel': (_vereinsjubel, -21),
+  'szene_stoppuhraus': (_stoppuhraus, -34),
+  'szene_konradpfeift': (_konradpfeift, -27),
+  'szene_gartenglocke': (_gartenglocke, -26),
+  'szene_bienenhoch': (_bienenhoch, -28),
+  'szene_bienentief': (_bienentief, -28),
+  'szene_wendeschleife': (_wendeschleife, -29),
+  'szene_samendose': (_samendose, -30),
+  'szene_strohkiste': (_strohkiste, -29),
+  'szene_punktloch': (_punktloch, -29),
+  'szene_tassefern': (_tassefern, -31),
 };
 
 int _n(double s) => (s * musikRate).round();

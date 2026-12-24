@@ -8467,5 +8467,287 @@
    "laut": 0.7,
    "halt": 700
   }
+ ],
+ "geschichte_17": [
+  {
+   "de": "Also fährst du mit der Linie vier hinaus, bis zur letzten Haltestelle.",
+   "en": "So you take the number four tram all the way out to the last stop.",
+   "klang": "szene_wendeschleife",
+   "laut": 0.8,
+   "halt": 4200
+  },
+  {
+   "de": "Er zieht mit beiden Händen, die Wurzel gibt nach, und er sitzt im Gras.",
+   "en": "He pulls with both hands, the root gives way, and he is sitting in the grass.",
+   "klang": "szene_nesselzug",
+   "laut": 0.9,
+   "halt": 2300
+  },
+  {
+   "de": "Fünf Löffel bleiben in der Luft stehen.",
+   "en": "Five spoons stop in mid-air.",
+   "klang": "szene_loeffelhalt",
+   "laut": 0.9,
+   "halt": 3300
+  },
+  {
+   "de": "Du siehst heimlich auf die Uhr.",
+   "en": "You glance at your watch.",
+   "klang": "stille",
+   "laut": 1,
+   "halt": 1500
+  },
+  {
+   "de": "Dreimal kurz.",
+   "en": "Three short ones.",
+   "klang": "szene_lampedreimal",
+   "laut": 1,
+   "halt": 1700
+  },
+  {
+   "de": "Es quietscht, und jemand flüstert",
+   "en": "It squeaks, and somebody whispers",
+   "klang": "szene_gartentor",
+   "laut": 0.7,
+   "halt": 1500
+  },
+  {
+   "de": "Alle sehen in das Loch.",
+   "en": "Everybody looks into the hole.",
+   "klang": "stille",
+   "laut": 1,
+   "halt": 700
+  },
+  {
+   "de": "Das Tor quietscht.",
+   "en": "The gate squeaks.",
+   "klang": "szene_gartentor",
+   "laut": 0.9,
+   "halt": 2000
+  },
+  {
+   "de": "Es ist erst nur ein Geräusch in der Schüssel.",
+   "en": "At first it is only a noise in the bowl.",
+   "klang": "szene_elfminuten",
+   "laut": 0.8,
+   "halt": 2200
+  },
+  {
+   "de": "Jetzt wird es wirklich still.",
+   "en": "Now it really is quiet.",
+   "klang": "stille",
+   "laut": 1,
+   "halt": 1800
+  },
+  {
+   "de": "Diesmal misst niemand die Zeit.",
+   "en": "This time nobody is keeping time.",
+   "klang": "stille",
+   "laut": 1,
+   "halt": 2200
+  },
+  {
+   "de": "Dann lacht er.",
+   "en": "Then he laughs.",
+   "klang": "szene_torlachen",
+   "laut": 0.9,
+   "halt": 2900
+  },
+  {
+   "de": "Beim dritten Mal setzt er sich.",
+   "en": "The third time he sits down.",
+   "klang": "stille",
+   "laut": 1,
+   "halt": 900
+  },
+  {
+   "de": "Es blinzelt, von unten nach oben.",
+   "en": "It blinks, from the bottom up.",
+   "klang": "stille",
+   "laut": 1,
+   "halt": 900
+  },
+  {
+   "de": "Eine Sekunde lang sagt keiner etwas.",
+   "en": "For one second nobody says anything.",
+   "klang": "stille",
+   "laut": 1,
+   "halt": 1000
+  },
+  {
+   "de": "Dann jubeln acht Leute so laut, wie es in diesem Verein in zweiundzwanzig Jahren nicht erlaubt war.",
+   "en": "Then eight people cheer louder than was allowed in this society for twenty-two years.",
+   "klang": "szene_vereinsjubel",
+   "laut": 0.85,
+   "halt": 3800
+  },
+  {
+   "de": "Zum ersten Mal seit fast dreizehn Jahren hört das Ticken auf.",
+   "en": "For the first time in almost thirteen years the ticking stops.",
+   "klang": "szene_stoppuhraus",
+   "laut": 1,
+   "halt": 4200
+  },
+  {
+   "de": "Einmal. Zweimal.",
+   "en": "Once. Twice.",
+   "klang": "szene_tutet",
+   "laut": 0.7,
+   "halt": 1500
+  },
+  {
+   "de": "Dann ist sehr lange nichts.",
+   "en": "Then there is nothing for a very long time.",
+   "klang": "stille",
+   "laut": 1,
+   "halt": 2400
+  },
+  {
+   "de": "Am anderen Ende stellt jemand eine Tasse ab.",
+   "en": "At the other end somebody puts down a cup.",
+   "klang": "szene_tassefern",
+   "laut": 1,
+   "halt": 900
+  },
+  {
+   "de": "Um zehn hält ein Taxi vor dem Tor.",
+   "en": "At ten a taxi stops outside the gate.",
+   "klang": "szene_wagentuer",
+   "laut": 0.6,
+   "halt": 900
+  },
+  {
+   "de": "Es ist nicht weit, und es dauert sehr lange, und niemand hilft.",
+   "en": "It isn’t far, and it takes a very long time, and nobody helps.",
+   "klang": "szene_albertgeht",
+   "laut": 0.9,
+   "halt": 5200
+  },
+  {
+   "de": "und tippt Albert auf den Panzer, zweimal.",
+   "en": "and taps Albert on the shell, twice.",
+   "klang": "szene_panzer",
+   "laut": 1,
+   "halt": 700
+  },
+  {
+   "de": "Es macht ein Geräusch wie ein nasser Kuss.",
+   "en": "It makes a noise like a wet kiss.",
+   "klang": "szene_karpfenkuss",
+   "laut": 0.95,
+   "halt": 2500
+  },
+  {
+   "de": "Dort hing Konrads Glocke",
+   "en": "That’s where Konrad’s bell was",
+   "klang": "szene_gartenglocke",
+   "laut": 0.35,
+   "halt": 1800
+  },
+  {
+   "de": "bis der Flieder verschwunden ist.",
+   "en": "until the lilac has disappeared.",
+   "klang": "szene_wendeschleife",
+   "laut": 0.5,
+   "halt": 2600
+  },
+  {
+   "de": "Er hält seine Schaufel fest und zählt die Haltestellen.",
+   "en": "He holds on to his shovel and counts the stops.",
+   "klang": "szene_konradpfeift",
+   "laut": 0.35,
+   "halt": 3600
+  },
+  {
+   "de": "Es brummt so, dass man es in den Zähnen spürt.",
+   "en": "The humming is so deep that you can feel it in your teeth.",
+   "klang": "szene_bienenhoch",
+   "laut": 0.8,
+   "halt": 3300
+  },
+  {
+   "de": "Die Bienen mögen das Geräusch nicht.",
+   "en": "The bees don’t like the noise.",
+   "klang": "szene_spatenerde",
+   "laut": 0.7,
+   "halt": 1600
+  },
+  {
+   "de": "Er hat die ganze Zeit gepfiffen.",
+   "en": "He whistled all the time.",
+   "klang": "szene_konradpfeift",
+   "laut": 0.6,
+   "halt": 3600
+  },
+  {
+   "de": "Hörst du?",
+   "en": "Can you hear it?",
+   "klang": "szene_knabbert",
+   "laut": 1,
+   "halt": 2600
+  },
+  {
+   "de": "Einen halben Ton tiefer.",
+   "en": "Half a tone lower.",
+   "klang": "szene_bienentief",
+   "laut": 0.8,
+   "halt": 3300
+  },
+  {
+   "de": "Er hatte eine Glocke am Gartentor.",
+   "en": "He had a bell on the garden gate.",
+   "klang": "szene_gartenglocke",
+   "laut": 0.6,
+   "halt": 1500
+  },
+  {
+   "de": "Etwas raschelt darin.",
+   "en": "Something is rustling inside.",
+   "klang": "szene_samendose",
+   "laut": 1,
+   "halt": 1700
+  },
+  {
+   "de": "Man hört die Straßenbahn wenden, ganz hinten, und wieder losfahren.",
+   "en": "You can hear the tram turning round, far away, and setting off again.",
+   "klang": "szene_wendeschleife",
+   "laut": 0.6,
+   "halt": 5000
+  },
+  {
+   "de": "Sie ist leicht.",
+   "en": "It is light.",
+   "klang": "szene_strohkiste",
+   "laut": 0.9,
+   "halt": 2700
+  },
+  {
+   "de": "Das Letzte, was du hörst, ist ein Kratzen im Gras, sehr langsam.",
+   "en": "The last thing you hear is a scraping in the grass, very slow.",
+   "klang": "szene_albertgeht",
+   "laut": 0.8,
+   "halt": 5000
+  },
+  {
+   "de": "Er kaut.",
+   "en": "It is chewing.",
+   "klang": "szene_knabbert",
+   "laut": 0.9,
+   "halt": 2600
+  },
+  {
+   "de": "dass man die Erde nachrutschen hört.",
+   "en": "that you can hear the soil slipping.",
+   "klang": "stille",
+   "laut": 1,
+   "halt": 900
+  },
+  {
+   "de": "dass er ein Loch macht.",
+   "en": "that it makes a hole.",
+   "klang": "szene_punktloch",
+   "laut": 0.8,
+   "halt": 2700
+  }
  ]
 }
