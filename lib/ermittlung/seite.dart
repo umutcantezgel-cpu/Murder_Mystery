@@ -1017,7 +1017,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
         _zu();
       },
       plan: (
-        graph: _daten.kanon.graph,
+        graph: _karte.plan,
         ich: (look: _karte.detektivAussehen ?? const LookDef(), ort: _karte.wo),
         leute: orte,
         freunde: [

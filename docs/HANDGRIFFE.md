@@ -107,6 +107,7 @@ dort, wo die letzte aufhörte. Den Bildausschnitt wählt das Spiel nach den Plä
 | `figuren` | Kennungen aus dem Kanon, 2 bis 6 |
 | `plaetze` | `id`, `name` (kurz, ein bis zwei Wörter) und `ort` (Kennung eines Orts der Akte) oder `x`, `y` in Kacheln. 3 bis 7, möglichst in ein oder zwei benachbarten Räumen, mindestens drei Kacheln auseinander |
 | `tuer` | Ort, durch den Figuren kommen und gehen, wenn sie nicht im Bild sind |
+| `licht` | `tag`: Es geschah bei Tageslicht, ohne Regen. Sonst ist Abend |
 | `aussagen` | Sätze der Zeugen, jederzeit nachzulesen. Aus ihnen muss die Lösung folgen |
 | `momente` | 2 bis 5 Augenblicke, siehe unten |
 
