@@ -35,16 +35,33 @@ abstract final class Kartei {
 
   /// Was von einem Kapitel im Protokoll bleibt: `@person` für jede getroffene Person, dazu die gestellten
   /// Fragen und, mit `+`, die Antworten auf vorgelegte Beweise.
-  static Set<String> mitschrift(Kapitel k, bool Function(String merkmal) weiss) => {
-        for (final g in k.gespraeche) ...[
-          if (weiss('gruss:${g.id}')) '@${g.person}',
-          for (final t in g.themen)
-            if (weiss('thema:${t.id}')) ...['@${g.person}', t.id],
-          for (final (i, r) in g.reaktionen.indexed)
-            for (final f in r.fakten)
-              if (weiss('gezeigt:${g.person}:$f')) '+${g.id}:$i:$f',
-        ],
-      };
+  static Set<String> mitschrift(Kapitel k, bool Function(String merkmal) weiss) {
+    // Eine Person führt im Lauf des Abends mehrere Gespräche und antwortet auf dieselbe Karte jedes Mal anders.
+    // Der Stand merkt sich, welche Antwort es war.
+    final gehoert = {
+      for (final g in k.gespraeche)
+        for (final (i, r) in g.reaktionen.indexed)
+          for (final f in r.fakten)
+            if (weiss('reaktion:${g.id}:$i:$f')) '${g.person}:$f',
+    };
+    return {
+      for (final g in k.gespraeche) ...[
+        if (weiss('gruss:${g.id}')) '@${g.person}',
+        for (final t in g.themen)
+          if (weiss('thema:${t.id}')) ...['@${g.person}', t.id],
+        for (final (i, r) in g.reaktionen.indexed)
+          for (final f in r.fakten)
+            if (gehoert.contains('${g.person}:$f') ? weiss('reaktion:${g.id}:$i:$f') : weiss('gezeigt:${g.person}:$f') && _moeglich(g, r, weiss)) '+${g.id}:$i:$f',
+      ],
+    };
+  }
+
+  /// Ältere Stände wissen nur, dass eine Karte gezeigt wurde. Dann zählt eine Antwort, wenn das Gespräch schon
+  /// geführt wurde und alles da ist, was sie voraussetzt. Sonst stünde hier, was erst noch kommt.
+  static bool _moeglich(Gespraech g, Reaktion r, bool Function(String merkmal) weiss) {
+    bool war(List<String> wenn) => wenn.every((w) => w.split('|').any((t) => t.startsWith('!') || weiss(t)));
+    return (weiss('gruss:${g.id}') || g.themen.any((t) => weiss('thema:${t.id}'))) && war(g.wenn) && war(r.wenn) && r.gibt.every(weiss);
+  }
 
   /// Kapitel, aus denen es schon etwas zu lesen gibt: gelöste und das angefangene.
   static List<String> gespielt(MetaStore m, Iterable<String> kapitel) => [for (final k in kapitel) if (m.ermittlungFertig(k) != null || m.ermittlungsStand(k) != null) k];

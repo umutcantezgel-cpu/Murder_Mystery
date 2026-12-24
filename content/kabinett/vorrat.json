@@ -903,6 +903,28 @@
     "Tap, flap, crank, lever. But in which order?"
    ],
    "was": "schraube"
+  },
+  "handwerk": {
+   "name": [
+    "Handwerk",
+    "Handiwork"
+   ],
+   "text": [
+    "Dreiundvierzig Teile. Danach sollten keine übrig sein.",
+    "Forty-three parts. There should be none left over afterwards."
+   ],
+   "was": "zahnrad"
+  },
+  "chemie": {
+   "name": [
+    "Chemie",
+    "Chemistry"
+   ],
+   "text": [
+    "Ein Tropfen. Nicht zwei.",
+    "One drop. Not two."
+   ],
+   "was": "flaeschchen"
   }
  },
  "aufgaben": {

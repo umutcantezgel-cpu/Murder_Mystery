@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/ermittlung/laden.dart';
 import 'package:mordakte/geschichte/ablage.dart';
@@ -99,6 +100,14 @@ void main() {
     expect(find.text('Im falschen Kasten gelandet'), findsOneWidget);
     expect(find.byType(Stueckbild, skipOffstage: false), findsWidgets);
     expect(m.geschichteGetan(Abzeichen.ablage.tat), isFalse);
+    // Auch ohne Maus lässt sich ein Stück noch einmal ansehen.
+    final seite = Navigator.of(t.element(find.byType(AblageSeite)));
+    expect(seite.canPop(), isFalse);
+    Focus.of(t.element(find.descendant(of: find.byKey(const ValueKey('daneben-0'), skipOffstage: false), matching: find.byType(Stueckbild, skipOffstage: false)))).requestFocus();
+    await t.pump();
+    await t.sendKeyEvent(LogicalKeyboardKey.enter);
+    await t.pump(const Duration(milliseconds: 600));
+    expect(seite.canPop(), isTrue);
     expect(t.takeException(), isNull);
     await t.pumpWidget(const SizedBox());
   });

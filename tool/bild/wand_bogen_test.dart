@@ -18,7 +18,10 @@ import 'package:mordakte/handgriffe/nahaufnahme.dart';
 import 'package:mordakte/handgriffe/raetsel_szene.dart';
 import 'package:mordakte/handgriffe/bild/kasten.dart';
 import 'package:mordakte/handgriffe/bild/kochstelle.dart';
+import 'package:mordakte/handgriffe/bild/labor.dart';
 import 'package:mordakte/handgriffe/bild/maschinen.dart';
+import 'package:mordakte/handgriffe/chemie.dart';
+import 'package:mordakte/handgriffe/chemie_spiel.dart';
 import 'package:mordakte/handgriffe/bild/schreiber.dart';
 import 'package:mordakte/handgriffe/maschine.dart';
 import 'package:mordakte/handgriffe/maschine_spiel.dart';
@@ -375,7 +378,25 @@ void main() {
         await t.pumpWidget(const SizedBox());
         return;
       }
-      if (s['handgriff'] == 'maschine') {
+      if (s['handgriff'] == 'chemie') {
+        final zustand = t.state(find.byType(Chemie)) as dynamic, spiel = zustand.spiel as ChemieSpiel, plan = zustand.plan as Laborplan, u = zustand.einheit as double;
+        var n = 2;
+        for (var i = 0; i < 300 && !spiel.geschafft; i++) {
+          final vorher = spiel.stand;
+          if (i % 9 == 0) await t.tapAt(plan.weg(plan.ruhe(spiel.jetzt!.was.ding)) * u);
+          if (spiel.jetzt!.was == Probe.zaehlen) await t.tapAt(plan.weg(plan.ruhe(Labording.glas)) * u);
+          await _ruhe(t, 14);
+          if (spiel.stand != vorher || i % 5 == 2) await _bild(t, '${id}_${n++}');
+        }
+        expect(spiel.geschafft, isTrue);
+        for (var i = 0; i < 4; i++) {
+          await _ruhe(t, 22);
+          await _bild(t, '${id}_${n++}');
+        }
+        await t.pumpWidget(const SizedBox());
+        return;
+      }
+      if (s['handgriff'] == 'maschine' || s['handgriff'] == 'handwerk') {
         final zustand = t.state(find.byType(Maschine)) as dynamic, spiel = zustand.spiel as MaschinenSpiel, bild = zustand.bild as Maschinenbild, u = zustand.einheit as double;
         var n = 2;
         for (var i = 0; i < 300 && !spiel.geschafft; i++) {
@@ -385,7 +406,42 @@ void main() {
             if (i % 6 == 0) await _bild(t, '${id}_${n++}');
             continue;
           }
-          await t.tapAt(bild.ort(j.teil, spiel.wert(j.teil)) * u + (j.art == Bedienung.kurbeln ? const Offset(20, 0) : Offset.zero));
+          final teil = j.teile.firstWhere((x) => !spiel.erledigt.contains(x));
+          if (j.art == Bedienung.wischen) {
+            final f = bild.teile[teil]!.flecken, g = await t.startGesture((bild.ecke + f.first * bild.m) * u);
+            for (var k = 1; k < f.length && spiel.stand == vorher; k++) {
+              await g.moveTo((bild.ecke + f[k] * bild.m) * u);
+              await _ruhe(t, 1);
+              if (k == f.length ~/ 4) {
+                await _ruhe(t, 8);
+                await _bild(t, '${id}_${n++}');
+              }
+            }
+            await g.up();
+            await _ruhe(t, 6);
+            continue;
+          }
+          if (j.art == Bedienung.tragen && i % 3 == 0) {
+            final a = bild.ort(teil, 0) * u, b = bild.ort(teil, 1) * u, g = await t.startGesture(a);
+            for (var k = 1; k <= 20; k++) {
+              await g.moveTo(Offset.lerp(a, b, k / 20)!);
+              await _ruhe(t, 2);
+              if (k == 11) await _bild(t, '${id}_${n++}');
+            }
+            await g.up();
+            await _ruhe(t, 6);
+            continue;
+          }
+          if (j.art == Bedienung.druecken) {
+            final g = await t.startGesture(bild.ort(teil, 0) * u);
+            await _ruhe(t, (j.sek * 12).round());
+            await _bild(t, '${id}_${n++}');
+            await _ruhe(t, (j.sek * 14).round());
+            await g.up();
+            await _ruhe(t, 6);
+            continue;
+          }
+          await t.tapAt(bild.ort(teil, spiel.wert(teil)) * u + (j.art == Bedienung.kurbeln ? const Offset(20, 0) : Offset.zero));
           await _ruhe(t, j.art == Bedienung.laeuten ? 14 : 6);
           if (spiel.stand != vorher || j.mal > 5 && spiel.runden == 5) await _bild(t, '${id}_${n++}');
         }

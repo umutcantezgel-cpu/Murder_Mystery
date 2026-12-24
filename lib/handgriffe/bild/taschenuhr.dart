@@ -172,7 +172,8 @@ abstract final class Uhrbild {
     return p..close();
   }
 
-  static void _rad(Canvas c, Stift s, Offset o, double r, int n, Color f, {int speichen = 5}) {
+  /// Ein Rad aus Messing mit Speichen und Zähnen.
+  static void raedchen(Canvas c, Stift s, Offset o, double r, int n, Color f, {int speichen = 5}) {
     c
       ..save()
       ..translate(o.dx, o.dy);
@@ -207,9 +208,9 @@ abstract final class Uhrbild {
       }
     }
     c.restore();
-    _rad(c, s, const Offset(4.6, -4.4), 5, 40, ton(_messing, 0.12));
-    _rad(c, s, const Offset(-6.6, 6.8), 4, 30, ton(_messing, 0.06));
-    _rad(c, s, const Offset(-1.2, 9.4), 3.2, 24, ton(_messing, 0.2), speichen: 4);
+    raedchen(c, s, const Offset(4.6, -4.4), 5, 40, ton(_messing, 0.12));
+    raedchen(c, s, const Offset(-6.6, 6.8), 4, 30, ton(_messing, 0.06));
+    raedchen(c, s, const Offset(-1.2, 9.4), 3.2, 24, ton(_messing, 0.2), speichen: 4);
     // Zwei Brücken mit Streifenschliff.
     void bruecke(Path p) {
       s.metall(p, const Color(0xFFD9BC7C), h: 0.7);

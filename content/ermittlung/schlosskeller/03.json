@@ -1770,11 +1770,9 @@
   },
   {
    "id": "r_beschlag",
-   "art": "reihe",
+   "art": "handgriff",
    "titel": "Eine Tür wird verarztet",
-   "text": [
-    "Wojtek hat das richtige Werkzeug, Azra weiß, wie man es richtig macht. Bring die Schritte in die richtige Reihenfolge."
-   ],
+   "text": [],
    "hilfen": [
     "Erst muss alles Falsche heraus, bevor das Richtige hineindarf.",
     "Der Beschlag kommt fast zum Schluss. Nur die Nägel kommen noch danach.",
@@ -1786,13 +1784,73 @@
    "gibt": [
     "m_tuer_heil"
    ],
-   "teile": [
-    "Das falsche Wachs vorsichtig herauskratzen",
-    "Den Staub mit einem trockenen Pinsel entfernen",
-    "Die Schramme mit einem Tropfen Leinöl beruhigen",
-    "Den eisernen Beschlag anlegen",
-    "Zwei alte Nägel in die alten Löcher drücken"
-   ]
+   "szene": {
+    "titel": "Eine Tür wird verarztet",
+    "auftrag": "Mach die Schramme heil. Das Werkzeug liegt auf dem Tuch.",
+    "handgriff": "handwerk",
+    "bild": "bogentuer",
+    "anfang": "Wojtek hat das richtige Werkzeug, Azra weiß, wie man es richtig macht. Du hast die ruhigste Hand.",
+    "tipps": [
+     {
+      "text": "Erst muss alles Falsche heraus, bevor das Richtige hineindarf."
+     },
+     {
+      "text": "Der Beschlag kommt fast zum Schluss. Nur die Nägel kommen noch danach."
+     }
+    ],
+    "schritte": [
+     {
+      "id": "wachs",
+      "teil": "schramme",
+      "art": "wischen",
+      "text": "Das falsche Wachs vorsichtig herauskratzen",
+      "gut": "Es ist Möbelwachs in der Farbe „Honigkiefer“. Azra spricht das Wort aus wie eine Diagnose."
+     },
+     {
+      "id": "staub",
+      "art": "wischen",
+      "text": "Den Staub mit einem trockenen Pinsel entfernen",
+      "gut": "Darunter kommt das echte Holz zum Vorschein. Es ist dunkel, alt und erleichtert."
+     },
+     {
+      "id": "oel",
+      "art": "tragen",
+      "langsam": true,
+      "text": "Die Schramme mit einem Tropfen Leinöl beruhigen",
+      "gut": "Ein Tropfen, mehr nicht. Das Holz trinkt ihn und wird sofort dunkler.",
+      "frueh": "„Öl auf Staub gibt Matsch“, sagt Azra. „Erst sauber, dann satt.“"
+     },
+     {
+      "id": "ranke",
+      "art": "tragen",
+      "text": "Den eisernen Beschlag anlegen",
+      "gut": "Er passt auf den hellen Fleck wie ein Schlüssel in sein Schloss.",
+      "frueh": "„Der Schmuck kommt nach der Salbe“, sagt Azra."
+     },
+     {
+      "id": "naegel",
+      "teil": "nagel1,nagel2",
+      "art": "tragen",
+      "text": "Beide Nägel stecken schon ein Stück im Holz. Kein Hammer. Azra hat das Wort verboten.",
+      "frueh": "Ohne Beschlag wären das einfach zwei Nägel in einer Tür."
+     },
+     {
+      "id": "druecken",
+      "teil": "loch1,loch2",
+      "art": "druecken",
+      "sek": 1.8,
+      "text": "Zwei alte Nägel in die alten Löcher drücken",
+      "gut": "Das Eisen sitzt. Wojtek rüttelt daran, ganz sachte, und nickt dem Vogel zu."
+     }
+    ],
+    "rufe": [
+     {
+      "id": "los",
+      "text": "„Mit dem Daumen“, sagt Wojtek. „Und erst aufhören, wenn das Eisen aufhört.“"
+     }
+    ]
+   },
+   "funde": {}
   }
  ],
  "schluesse": [

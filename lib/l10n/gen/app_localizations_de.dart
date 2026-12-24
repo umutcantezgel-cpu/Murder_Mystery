@@ -10866,6 +10866,45 @@ class LDe extends L {
       'Zu spät. Es stößt an und federt zurück.';
 
   @override
+  String get handgriff_chemie_hilfe =>
+      'Nimm etwas vom Tisch und halte es dorthin, wo es gebraucht wird. Antippen geht auch.';
+
+  @override
+  String get handgriff_chemie_spaeter =>
+      'Noch nicht. Etwas anderes kommt vorher.';
+
+  @override
+  String get handgriff_chemie_warm => 'Warm genug. Stell das Glas zurück.';
+
+  @override
+  String get handgriff_chemie_einer =>
+      'Einer. Weg mit der Flasche, bevor der zweite fällt.';
+
+  @override
+  String get handgriff_chemie_nass => 'Nass genug. Zieh das Papier heraus.';
+
+  @override
+  String get handgriff_chemie_brodelt => 'Es kocht fast über. Halte es höher.';
+
+  @override
+  String get handgriff_chemie_zuviel =>
+      'Das war einer zu viel. Noch einmal von vorn.';
+
+  @override
+  String get handgriff_chemie_eile => 'Zu schnell. Zähl langsamer.';
+
+  @override
+  String get handgriff_handwerk_hilfe =>
+      'Nimm ein Stück und bring es dorthin, wo es hingehört. Antippen geht auch.';
+
+  @override
+  String get handgriff_maschine_los =>
+      'Dranbleiben. Nicht loslassen, bis es reicht.';
+
+  @override
+  String get handgriff_maschine_fremd => 'Das gehört nicht dazu.';
+
+  @override
   String get handgriff_schere_hilfe =>
       'Nimm die Schere, setz sie an und führ sie langsam an der Linie entlang.';
 
