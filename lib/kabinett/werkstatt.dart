@@ -90,6 +90,7 @@ class Werkstatt {
         'waage' => _waage(r, s, v),
         'bilderreihe' => _bilderreihe(r, s, v),
         'hoerfolge' => _hoerfolge(r, s, v),
+        'kasse' => _kasse(r, s, v),
         'pantomime' => _pantomime(r, s, v),
         'streifen' => _streifen(r, s, v),
         'klavier' => _klavier(r, s),
@@ -222,6 +223,64 @@ class Werkstatt {
       'karten': [
         for (final x in [...karten]..shuffleMit(r)) {'id': x, 'name': _t(namen[x])},
       ],
+    };
+  }
+
+  /// Zwei bis vier Häufchen. Mit der Stufe werden es mehr Münzen, und ab der dritten geht jemand mit einer davon.
+  Json _kasse(Rng r, int s, Json v) {
+    final n = const [2, 3, 3, 4, 4][s], viel = const [3, 4, 5, 6, 7][s], namen = [...v['namen']! as List]..shuffleMit(r), worin = [...(v['worin']! as List).cast<String>()]..shuffleMit(r);
+    final sohle = s >= 2, fremd = v['fremd']! as Map, fehlt = r.nextInt(n), gut = v['gut']! as List;
+    // Wo es nicht stimmt: Eins ist immer zu wenig, auf den oberen Stufen ist anderswo eins zu viel.
+    final mehr = s >= 1 && r.nextInt(2) == 0 ? (fehlt + 1 + r.nextInt(n - 1)) % n : -1;
+    Json haufen(int i) {
+      final soll = [for (var k = 0; k < 8; k++) r.nextInt(3) == 0 ? 0 : 1 + r.nextInt(viel)];
+      final k = r.nextInt(8);
+      if (soll[k] == 0) soll[k] = 2;
+      final ist = [...soll], was = r.nextInt(3) == 0 ? r.pick(fremd.keys.cast<String>().toList()) : null;
+      if (i == fehlt) ist[k]--;
+      if (i == mehr) ist[k]++;
+      return {
+        'id': 'h$i',
+        'name': _t(namen[i]),
+        'worin': worin[i],
+        'soll': soll,
+        if (i == fehlt || i == mehr) 'ist': ist,
+        if (was != null) ...{
+          'fremd': [was],
+          'fund': _t(r.pick(fremd[was]! as List)),
+        },
+        'gut': _t(i == fehlt ? r.pick(v['weniger']! as List) : i == mehr ? r.pick(v['mehr']! as List) : gut[(i + s) % gut.length]),
+      };
+    }
+
+    final wer = ([...leute.keys]..shuffleMit(r)).take(const [0, 0, 3, 4, 4][s]).toList(), arten = [...(v['laute']! as Map).keys.cast<String>()]..shuffleMit(r);
+    final hat = wer.isEmpty ? -1 : r.nextInt(wer.length);
+    Json gaenger(int i) {
+      final ein = {'A': leute[wer[i]]!.name};
+      if (i == hat) {
+        return {'wer': wer[i], 'gang': r.pick(const ['leder', 'schlappen', 'absatz']), 'klang': 'muenze', 'wo': r.pick(const ['links', 'rechts']), 'sohle': r.pick(const ['leder', 'pantoffel']), 'hat': true, 'wort': _t(v['klick']), 'text': _satz(r.pick(v['schuh']! as List), ein)};
+      }
+      final art = arten[i], texte = (v['laute']! as Map)[art]! as List;
+      return {
+        'wer': wer[i],
+        ...switch (art) {
+          'schluessel' => {'gang': 'leder', 'klang': 'eigen_schluessel', 'wo': 'guertel', 'sohle': 'leder', 'klebt': 'faden'},
+          'geschirr' => {'gang': 'gummi', 'klang': 'regung_geschirr', 'wo': 'hand', 'sohle': 'stiefel', 'klebt': 'blatt'},
+          'glas' => {'gang': 'gummi', 'klang': 'regung_glas', 'wo': 'hand', 'sohle': 'pantoffel', 'klebt': 'bluete'},
+          _ => {'gang': 'holz', 'wo': 'beide', 'sohle': 'holz', 'klebt': 'feder'},
+        },
+        'wort': _t(texte[0]),
+        'text': _t(texte[1]),
+      };
+    }
+
+    return {
+      'haufen': [for (var i = 0; i < n; i++) haufen(i)],
+      'falsch': [for (final f in v['falsch']! as List) _t(f)],
+      if (sohle) ...{
+        'gang': _satz(r.pick(v['gang']! as List), {'A': leute[wer.first]!.name}),
+        'gaenger': [for (var i = 0; i < wer.length; i++) gaenger(i)],
+      },
     };
   }
 

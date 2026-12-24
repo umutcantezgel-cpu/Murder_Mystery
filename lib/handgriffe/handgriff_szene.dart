@@ -34,6 +34,7 @@ import 'locken.dart';
 import 'magnet.dart';
 import 'maschine.dart';
 import 'nahaufnahme.dart';
+import 'kasse.dart';
 import 'pantomime.dart';
 import 'regler.dart';
 import 'reihe.dart';
@@ -172,6 +173,7 @@ class HandgriffSzene extends StatelessWidget {
         HandgriffArt.tragen => TorteTragen(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.kurve => KurveLesen(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.bilderreihe || HandgriffArt.hoerfolge => BilderOrdnen(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.kasse => Kasse(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.pantomime => Pantomime(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.streifen => StreifenFuegen(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.waage => Teppichwaage(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),

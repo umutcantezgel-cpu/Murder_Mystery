@@ -17999,6 +17999,144 @@ abstract class L {
   /// **'Schau sie noch einmal in Ruhe durch. Es stimmt alles.'**
   String get handgriff_bilder_tipp_fertig;
 
+  /// Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)
+  ///
+  /// In de, this message translates to:
+  /// **'Vergleiche jede Rinne mit dem Zettel.'**
+  String get handgriff_kasse_auftrag;
+
+  /// Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)
+  ///
+  /// In de, this message translates to:
+  /// **'Tippe ein Häufchen an und wisch die Münzen in ihre Rinnen.'**
+  String get handgriff_kasse_hilfe;
+
+  /// Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)
+  ///
+  /// In de, this message translates to:
+  /// **'{nummer} von {von} gezählt'**
+  String handgriff_kasse_stand(int nummer, int von);
+
+  /// Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)
+  ///
+  /// In de, this message translates to:
+  /// **'Passt jede Rinne zur Zahl auf dem Zettel? Wenn nicht, tippe die falsche Rinne an.'**
+  String get handgriff_kasse_vergleiche;
+
+  /// Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)
+  ///
+  /// In de, this message translates to:
+  /// **'Alles stimmt'**
+  String get handgriff_kasse_stimmt;
+
+  /// Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)
+  ///
+  /// In de, this message translates to:
+  /// **'Auf den Cent genau.'**
+  String get handgriff_kasse_gut;
+
+  /// Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)
+  ///
+  /// In de, this message translates to:
+  /// **'Hier fehlt etwas: {wert}.'**
+  String handgriff_kasse_zuwenig(String wert);
+
+  /// Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)
+  ///
+  /// In de, this message translates to:
+  /// **'Hier ist etwas zu viel: {wert}.'**
+  String handgriff_kasse_zuviel(String wert);
+
+  /// Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)
+  ///
+  /// In de, this message translates to:
+  /// **'{menge} Cent'**
+  String handgriff_kasse_cent(String menge);
+
+  /// Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)
+  ///
+  /// In de, this message translates to:
+  /// **'Eine Rinne passt nicht zum Zettel. Zähl lieber noch einmal.'**
+  String get handgriff_kasse_falsch;
+
+  /// Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)
+  ///
+  /// In de, this message translates to:
+  /// **'Diese Rinne stimmt: {wert}. Zähl noch einmal nach.'**
+  String handgriff_kasse_rinne_stimmt(String wert);
+
+  /// Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)
+  ///
+  /// In de, this message translates to:
+  /// **'Tippe jemanden an und hör auf die Schritte.'**
+  String get handgriff_kasse_gang;
+
+  /// Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)
+  ///
+  /// In de, this message translates to:
+  /// **'Schuh zeigen'**
+  String get handgriff_kasse_schuh;
+
+  /// Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)
+  ///
+  /// In de, this message translates to:
+  /// **'Unter diesem Schuh klebt kein Geld.'**
+  String get handgriff_kasse_sauber;
+
+  /// Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)
+  ///
+  /// In de, this message translates to:
+  /// **'Da klebt sie! Zieh fest daran.'**
+  String get handgriff_kasse_klebt;
+
+  /// Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)
+  ///
+  /// In de, this message translates to:
+  /// **'Dieses Häufchen ist noch nicht gezählt.'**
+  String get handgriff_kasse_tipp_haufen;
+
+  /// Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh den Finger quer über die Münzen, dann springen sie in ihre Rinnen.'**
+  String get handgriff_kasse_tipp_wische;
+
+  /// Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)
+  ///
+  /// In de, this message translates to:
+  /// **'Jetzt steht an jeder Rinne, wie viele es sind. Vergleiche sie mit dem Zettel.'**
+  String get handgriff_kasse_tipp_vergleiche;
+
+  /// Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)
+  ///
+  /// In de, this message translates to:
+  /// **'Sieh dir diese Rinne an. Tippe sie an.'**
+  String get handgriff_kasse_tipp_rinne;
+
+  /// Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)
+  ///
+  /// In de, this message translates to:
+  /// **'Hier passt jede Rinne zum Zettel.'**
+  String get handgriff_kasse_tipp_stimmt;
+
+  /// Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)
+  ///
+  /// In de, this message translates to:
+  /// **'Lass erst einmal alle ein paar Schritte gehen.'**
+  String get handgriff_kasse_tipp_hoer;
+
+  /// Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)
+  ///
+  /// In de, this message translates to:
+  /// **'Dieses Geräusch kommt vom Schuh. Bei den anderen kommt es woandersher.'**
+  String get handgriff_kasse_tipp_person;
+
+  /// Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)
+  ///
+  /// In de, this message translates to:
+  /// **'Halte die Münze fest und zieh sie weit weg.'**
+  String get handgriff_kasse_tipp_zieh;
+
   /// Handgriff Pantomime (erraten, was jemand stumm zeigt)
   ///
   /// In de, this message translates to:
