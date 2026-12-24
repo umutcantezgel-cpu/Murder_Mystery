@@ -10122,5 +10122,20 @@
     }
   },
   "zeitung_schein_band": "Im Dunkeln lauschen: Wer geht da?",
-  "ermittlung_zurueck_nochmal": "Noch einmal zurück, dann verlässt du das Kapitel. Dein Stand bleibt."
+  "ermittlung_zurueck_nochmal": "Noch einmal zurück, dann verlässt du das Kapitel. Dein Stand bleibt.",
+  "zeitung_sammel": "Der Sammelband",
+  "zeitung_sammel_text": "Was Frau Kiebitz in den letzten Wochen aufgeklärt hat, zum Selberlösen. Du blätterst weiter, wann du willst. Je früher dein Tipp stimmt, desto mehr Sterne gibt es für dein Büro.",
+  "zeitung_sammel_stand": "{n} von {m} Fällen gelöst",
+  "@zeitung_sammel_stand": {"placeholders": {"n": {"type": "int"}, "m": {"type": "int"}}},
+  "zeitung_sammel_link": "{n, plural, =0{Der Sammelband: alles gelöst} =1{Der Sammelband: ein Fall zum Nachlösen} other{Der Sammelband: {n} Fälle zum Nachlösen}}",
+  "@zeitung_sammel_link": {"placeholders": {"n": {"type": "int"}}},
+  "zeitung_sammel_weiter": "Weiter am {tag}",
+  "@zeitung_sammel_weiter": {"placeholders": {"tag": {"type": "String"}}},
+  "zeitung_sammel_ende": "Alle Spuren sind beisammen.",
+  "zeitung_sammel_naechster": "Nächster Fall",
+  "zeitung_sammel_bis": "Gelesen bis {tag}",
+  "@zeitung_sammel_bis": {"placeholders": {"tag": {"type": "String"}}},
+  "zeitung_sammel_teilen": "Mordakte, Frau Kiebitz und „{titel}“: am {tag} richtig getippt.",
+  "@zeitung_sammel_teilen": {"placeholders": {"titel": {"type": "String"}, "tag": {"type": "String"}}},
+  "zeitung_sammel_neu": "Aufschlagen"
 }

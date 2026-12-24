@@ -20302,6 +20302,66 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Noch einmal zurück, dann verlässt du das Kapitel. Dein Stand bleibt.'**
   String get ermittlung_zurueck_nochmal;
+
+  /// No description provided for @zeitung_sammel.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Sammelband'**
+  String get zeitung_sammel;
+
+  /// No description provided for @zeitung_sammel_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Was Frau Kiebitz in den letzten Wochen aufgeklärt hat, zum Selberlösen. Du blätterst weiter, wann du willst. Je früher dein Tipp stimmt, desto mehr Sterne gibt es für dein Büro.'**
+  String get zeitung_sammel_text;
+
+  /// No description provided for @zeitung_sammel_stand.
+  ///
+  /// In de, this message translates to:
+  /// **'{n} von {m} Fällen gelöst'**
+  String zeitung_sammel_stand(int n, int m);
+
+  /// No description provided for @zeitung_sammel_link.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =0{Der Sammelband: alles gelöst} =1{Der Sammelband: ein Fall zum Nachlösen} other{Der Sammelband: {n} Fälle zum Nachlösen}}'**
+  String zeitung_sammel_link(int n);
+
+  /// No description provided for @zeitung_sammel_weiter.
+  ///
+  /// In de, this message translates to:
+  /// **'Weiter am {tag}'**
+  String zeitung_sammel_weiter(String tag);
+
+  /// No description provided for @zeitung_sammel_ende.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle Spuren sind beisammen.'**
+  String get zeitung_sammel_ende;
+
+  /// No description provided for @zeitung_sammel_naechster.
+  ///
+  /// In de, this message translates to:
+  /// **'Nächster Fall'**
+  String get zeitung_sammel_naechster;
+
+  /// No description provided for @zeitung_sammel_bis.
+  ///
+  /// In de, this message translates to:
+  /// **'Gelesen bis {tag}'**
+  String zeitung_sammel_bis(String tag);
+
+  /// No description provided for @zeitung_sammel_teilen.
+  ///
+  /// In de, this message translates to:
+  /// **'Mordakte, Frau Kiebitz und „{titel}“: am {tag} richtig getippt.'**
+  String zeitung_sammel_teilen(String titel, String tag);
+
+  /// No description provided for @zeitung_sammel_neu.
+  ///
+  /// In de, this message translates to:
+  /// **'Aufschlagen'**
+  String get zeitung_sammel_neu;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

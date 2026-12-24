@@ -1,5 +1,7 @@
 // Bilder der Zeitung: NUR=titel,kreuzwort GERAET=pc SPRACHE=en TAG=2026-12-24 flutter test --no-pub tool/bild/zeitung_test.dart
-// titel: die Seite, wie sie morgens daliegt; gelesen: mit Stempeln und Löchern; fertig: nach dem Kreuzworträtsel; mappe.
+// titel: die Seite, wie sie morgens daliegt; gelesen: mit Stempeln und Löchern; fertig: nach dem Kreuzworträtsel; mappe;
+// sammelband: die Hefte im Regal; heft: das vierte davon, mitten im Lesen.
+import 'dart:convert';
 import 'dart:io';
 import 'dart:ui' as ui;
 
@@ -43,12 +45,13 @@ void main() {
     }
   }
 
-  for (final was in _umgebung['NUR']?.split(',') ?? ['titel', 'gelesen', 'fertig', 'mappe', 'krimi', 'kreuzwort', 'bild']) {
+  for (final was in _umgebung['NUR']?.split(',') ?? ['titel', 'gelesen', 'fertig', 'mappe', 'krimi', 'sammelband', 'heft', 'kreuzwort', 'bild']) {
     testWidgets(was, (t) async {
       rootBundle.clear();
       sprache.value = spr;
-      final ganz = was == 'titel' || was == 'gelesen';
-      t.view.physicalSize = (_pc ? Size(1440, ganz ? 1750 : 810) : Size(390, ganz ? 4500 : (was == 'krimi' ? 2700 : 844))) * 2;
+      final ganz = was == 'titel' || was == 'gelesen', regal = was == 'sammelband' || was == 'heft';
+      var heft = 0;
+      t.view.physicalSize = (_pc ? Size(1440, ganz ? 1750 : 810) : Size(390, ganz ? 4500 : switch (was) { 'krimi' || 'heft' => 2700, 'sammelband' => 1900, _ => 844 })) * 2;
       t.view.devicePixelRatio = 2;
       addTearDown(t.view.reset);
       final woerter = <Wortkarte>[
@@ -56,7 +59,7 @@ void main() {
           if (!z.startsWith('#')) if (z.split('|') case [final a, final b]) (gitter: Kreuzwort.gitterform(a.trim()), wort: a.trim(), hinweis: b.trim()),
       ];
       final r = Kreuzwort.baue(woerter, [(gitter: 'LATERNE', wort: 'Laterne', satz: 'x')], int.parse(_umgebung['SAAT'] ?? '3'));
-      final seite = ganz || was == 'fertig' || was == 'mappe' || was == 'krimi';
+      final seite = ganz || was == 'fertig' || was == 'mappe' || was == 'krimi' || regal;
       if (_umgebung['TAG'] case final tag?) Nachtkalender.uhr = () => DateTime.parse(tag);
       final meta = MetaStore.memory(), h = Nachtkalender.heute;
       if (was == 'gelesen' || was == 'mappe') {
@@ -82,6 +85,16 @@ void main() {
           ..tippe(woche, 3, 3);
         if (_umgebung['LOESUNG'] != null) meta.zeitung.loeseKrimi(woche, richtig: true);
       }
+      if (regal) {
+        final band = Krimivorrat(jsonDecode(File('content/zeitung/krimi.json').readAsStringSync()).cast<Map<String, dynamic>>(), spr).sammelband(h);
+        for (final (i, k) in band.take(4).indexed) {
+          meta.zeitung
+            ..schlageAuf(k.kennung, 2 + i)
+            ..streicheVerdacht(k.kennung, k.teile[1].frei.firstOrNull ?? 0);
+          heft = k.nummer!;
+          if (i < 3) meta.zeitung..tippe(k.kennung, i == 1 ? (k.wars + 1) % 5 : k.wars, 2 + i)..loeseKrimi(k.kennung, richtig: i != 1);
+        }
+      }
       await t.pumpWidget(RepaintBoundary(
         key: _rahmen,
         child: ChangeNotifierProvider.value(value: meta, child: MaterialApp(
@@ -91,7 +104,7 @@ void main() {
           localizationsDelegates: L.localizationsDelegates,
           supportedLocales: L.supportedLocales,
           home: seite
-              ? ZeitungSeite(spiel: was == 'krimi' ? was : null, zurueck: '/')
+              ? ZeitungSeite(spiel: regal ? 'sammelband' : (was == 'krimi' ? was : null), zurueck: '/')
               : was == 'bild'
               ? FaelschungSpiel(bild: Faelschung.baue(int.parse(_umgebung['SAAT'] ?? '3')), titel: 'Original und Fälschung', text: 'Unser Fotograf war auf dem Flohmarkt.', onFertig: (_, _) {}, onZu: () {})
               : KreuzwortSpiel(raetsel: r, titel: 'Kreuzworträtsel', onStand: (_, _) {}, onFertig: (_) {}, onZu: () {}),
@@ -104,6 +117,7 @@ void main() {
           await warte(t);
           await t.tap(find.byKey(const ValueKey('zeitung-mappe')));
         }
+        if (was == 'heft') await t.tap(find.byKey(ValueKey('heft-$heft')));
         if (was == 'fertig') {
           await t.tap(find.byKey(const ValueKey('zeitung-kreuzwort')));
           await warte(t);
