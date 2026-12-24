@@ -221,7 +221,7 @@ class ErmittlungsKarte extends WeltSzene implements GefuehrteSzene, SzenenEbenen
     final k = stand.kapitel;
     _fort = stand.verborgen;
     final w = k.wetter || k.ereignisse.any((e) => e.wetter == true) ? daten.szenario : daten.szenario.ohneWetter();
-    final welt = w.ohneRaeume(_fort);
+    final welt = w.ohneRaeume(_fort, moebel: daten.kanon.graph.kacheln(_fort));
     _fassungen.add(welt.id);
     return welt.mit(
       hotspots: [

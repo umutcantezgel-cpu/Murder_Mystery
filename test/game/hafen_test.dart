@@ -86,4 +86,18 @@ void main() {
     rec.endRecording().dispose();
     szene.dispose();
   });
+
+  test('Draußen auf dem Strom: Fehlt das Land, ist ringsum nur Wasser', () {
+    final auf = s.ohneRaeume({'halle', 'kai'});
+    final strom = Hafen.aus(auf.map, 'hafen', ScenePalette.fromTheme(auf.theme))!;
+    expect(strom.offen, isTrue);
+    expect(hafen.offen, isFalse);
+    expect([(2, 5), (2, 1), (-9, 0), (12, 8)].every((p) => strom.nass(p.$1, p.$2)), isTrue);
+    final szene = StaticScene.build(auf);
+    expect(szene.kulisse, isNotNull);
+    final rec = PictureRecorder();
+    szene.kulisse!.hafen!.leben(Canvas(rec), szene.worldBounds.inflate(600), 3);
+    rec.endRecording().dispose();
+    szene.dispose();
+  });
 }

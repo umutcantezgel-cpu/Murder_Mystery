@@ -17728,6 +17728,126 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Danke fürs Ermitteln und Mitgruseln.'**
   String get party_solo_dank;
+
+  /// Handgriff Blinken
+  ///
+  /// In de, this message translates to:
+  /// **'Halte irgendwo gedrückt, dann sind alle Lampen an. Kurz für einen Punkt, länger für einen Strich.'**
+  String get handgriff_blinken_hilfe;
+
+  /// Handgriff Blinken
+  ///
+  /// In de, this message translates to:
+  /// **'Drüben blinkt es. Du schreibst jedes Licht auf.'**
+  String get handgriff_blinken_hilfe_sehen;
+
+  /// Handgriff Blinken
+  ///
+  /// In de, this message translates to:
+  /// **'Welcher Buchstabe ist das? Tippe ihn an.'**
+  String get handgriff_blinken_hilfe_lesen;
+
+  /// Handgriff Blinken
+  ///
+  /// In de, this message translates to:
+  /// **'Kurz'**
+  String get handgriff_blinken_kurz;
+
+  /// Handgriff Blinken
+  ///
+  /// In de, this message translates to:
+  /// **'Lang'**
+  String get handgriff_blinken_lang;
+
+  /// Handgriff Blinken
+  ///
+  /// In de, this message translates to:
+  /// **'Noch einmal zusehen'**
+  String get handgriff_blinken_nochmal;
+
+  /// Handgriff Blinken
+  ///
+  /// In de, this message translates to:
+  /// **'Das war zu lang. Achtundzwanzig Lampen gehen aus, und das {b} fängt von vorn an.'**
+  String handgriff_blinken_zulang(String b);
+
+  /// Handgriff Blinken
+  ///
+  /// In de, this message translates to:
+  /// **'Das war zu kurz. Halte das Licht länger. Das {b} fängt von vorn an.'**
+  String handgriff_blinken_zukurz(String b);
+
+  /// Handgriff Blinken
+  ///
+  /// In de, this message translates to:
+  /// **'Das sieht nur ähnlich aus. Vergleiche Punkt für Punkt.'**
+  String get handgriff_blinken_falsch;
+
+  /// Handgriff Blinken
+  ///
+  /// In de, this message translates to:
+  /// **'Alle zählen bis eins. Kurz.'**
+  String get handgriff_blinken_tipp_kurz;
+
+  /// Handgriff Blinken
+  ///
+  /// In de, this message translates to:
+  /// **'Alle zählen bis drei. Lang.'**
+  String get handgriff_blinken_tipp_lang;
+
+  /// Handgriff Blinken
+  ///
+  /// In de, this message translates to:
+  /// **'Der Kai bei Nacht. Halten macht alle Lampen an.'**
+  String get handgriff_blinken_ansage;
+
+  /// Handgriff Knoten
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh das leuchtende Ende die Punkte entlang.'**
+  String get handgriff_knoten_hilfe;
+
+  /// Handgriff Knoten
+  ///
+  /// In de, this message translates to:
+  /// **'Tippe eine Kreuzung an: Mal liegt das dünne Tau oben, mal unten. Dann zieh fest.'**
+  String get handgriff_knoten_hilfe_kreuzung;
+
+  /// Handgriff Knoten
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh immer dann, wenn das lange Tau durchhängt.'**
+  String get handgriff_knoten_hilfe_ziehen;
+
+  /// Handgriff Knoten
+  ///
+  /// In de, this message translates to:
+  /// **'Festziehen'**
+  String get handgriff_knoten_ziehen;
+
+  /// Handgriff Knoten
+  ///
+  /// In de, this message translates to:
+  /// **'Jetzt zieht das Meer. Warte, bis das Tau durchhängt.'**
+  String get handgriff_knoten_warte;
+
+  /// Handgriff Knoten
+  ///
+  /// In de, this message translates to:
+  /// **'Diese Kreuzung lag falsch herum. Jetzt stimmt sie.'**
+  String get handgriff_knoten_tipp;
+
+  /// Handgriff Knoten
+  ///
+  /// In de, this message translates to:
+  /// **'Der Knoten stimmt. Zieh fest, wenn das Tau durchhängt.'**
+  String get handgriff_knoten_stimmt;
+
+  /// Handgriff Knoten
+  ///
+  /// In de, this message translates to:
+  /// **'Kreuzung {nr}: Das dünne Tau liegt {lage, select, unten{unten} other{oben}}.'**
+  String handgriff_knoten_ansage(int nr, String lage);
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

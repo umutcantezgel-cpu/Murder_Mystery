@@ -10892,4 +10892,85 @@ class LDe extends L {
 
   @override
   String get party_solo_dank => 'Danke fürs Ermitteln und Mitgruseln.';
+
+  @override
+  String get handgriff_blinken_hilfe =>
+      'Halte irgendwo gedrückt, dann sind alle Lampen an. Kurz für einen Punkt, länger für einen Strich.';
+
+  @override
+  String get handgriff_blinken_hilfe_sehen =>
+      'Drüben blinkt es. Du schreibst jedes Licht auf.';
+
+  @override
+  String get handgriff_blinken_hilfe_lesen =>
+      'Welcher Buchstabe ist das? Tippe ihn an.';
+
+  @override
+  String get handgriff_blinken_kurz => 'Kurz';
+
+  @override
+  String get handgriff_blinken_lang => 'Lang';
+
+  @override
+  String get handgriff_blinken_nochmal => 'Noch einmal zusehen';
+
+  @override
+  String handgriff_blinken_zulang(String b) {
+    return 'Das war zu lang. Achtundzwanzig Lampen gehen aus, und das $b fängt von vorn an.';
+  }
+
+  @override
+  String handgriff_blinken_zukurz(String b) {
+    return 'Das war zu kurz. Halte das Licht länger. Das $b fängt von vorn an.';
+  }
+
+  @override
+  String get handgriff_blinken_falsch =>
+      'Das sieht nur ähnlich aus. Vergleiche Punkt für Punkt.';
+
+  @override
+  String get handgriff_blinken_tipp_kurz => 'Alle zählen bis eins. Kurz.';
+
+  @override
+  String get handgriff_blinken_tipp_lang => 'Alle zählen bis drei. Lang.';
+
+  @override
+  String get handgriff_blinken_ansage =>
+      'Der Kai bei Nacht. Halten macht alle Lampen an.';
+
+  @override
+  String get handgriff_knoten_hilfe =>
+      'Zieh das leuchtende Ende die Punkte entlang.';
+
+  @override
+  String get handgriff_knoten_hilfe_kreuzung =>
+      'Tippe eine Kreuzung an: Mal liegt das dünne Tau oben, mal unten. Dann zieh fest.';
+
+  @override
+  String get handgriff_knoten_hilfe_ziehen =>
+      'Zieh immer dann, wenn das lange Tau durchhängt.';
+
+  @override
+  String get handgriff_knoten_ziehen => 'Festziehen';
+
+  @override
+  String get handgriff_knoten_warte =>
+      'Jetzt zieht das Meer. Warte, bis das Tau durchhängt.';
+
+  @override
+  String get handgriff_knoten_tipp =>
+      'Diese Kreuzung lag falsch herum. Jetzt stimmt sie.';
+
+  @override
+  String get handgriff_knoten_stimmt =>
+      'Der Knoten stimmt. Zieh fest, wenn das Tau durchhängt.';
+
+  @override
+  String handgriff_knoten_ansage(int nr, String lage) {
+    String _temp0 = intl.Intl.selectLogic(lage, {
+      'unten': 'unten',
+      'other': 'oben',
+    });
+    return 'Kreuzung $nr: Das dünne Tau liegt $_temp0.';
+  }
 }

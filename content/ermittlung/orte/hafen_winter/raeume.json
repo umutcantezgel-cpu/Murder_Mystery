@@ -1,0 +1,2330 @@
+{
+ "settingId": "hafen_winter",
+ "massstab": "1 Kachel = 1 Meter; x nach Osten, y nach Süden.",
+ "raster": {
+  "breite": 40,
+  "hoehe": 34
+ },
+ "rooms": [
+  {
+   "id": "grussstation",
+   "name": "Begrüßungsstation",
+   "anzeigename": "Begrüßungsstation",
+   "widthMeters": 9,
+   "rechteck": {
+    "x": 1,
+    "y": 1,
+    "b": 9,
+    "l": 6
+   },
+   "boden": "carpet",
+   "features": [
+    "Mikrofon am Fenster",
+    "Scheinwerfer",
+    "Liste für morgen"
+   ],
+   "beschreibung": "Jedes Schiff wird begrüßt, auch im Schneetreiben. Seit April antworten alle. Man hört es bis in die Wartehalle."
+  },
+  {
+   "id": "lotsenstube",
+   "name": "Lotsenstube",
+   "anzeigename": "Lotsenstube",
+   "widthMeters": 8,
+   "rechteck": {
+    "x": 11,
+    "y": 1,
+    "b": 8,
+    "l": 6
+   },
+   "boden": "planks",
+   "features": [
+    "drei Kojen",
+    "Ofen",
+    "Karten vom Fluss"
+   ],
+   "beschreibung": "Der wärmste Raum im Hafen. Auf dem Ofen trocknen Handschuhe, und keiner gehört zu einem anderen."
+  },
+  {
+   "id": "speicherboden",
+   "name": "Speicherboden",
+   "anzeigename": "Speicherboden",
+   "widthMeters": 13,
+   "rechteck": {
+    "x": 20,
+    "y": 1,
+    "b": 13,
+    "l": 6
+   },
+   "boden": "planks",
+   "features": [
+    "Schlaflager",
+    "Teppichrollen",
+    "Winde im Giebel"
+   ],
+   "beschreibung": "Achtundzwanzig Schlafsäcke auf neun Teppichen. Es riecht nach Pfeffer, Tee und Socken."
+  },
+  {
+   "id": "zollstube",
+   "name": "Zollstube",
+   "anzeigename": "Zollstube",
+   "widthMeters": 5,
+   "rechteck": {
+    "x": 34,
+    "y": 1,
+    "b": 5,
+    "l": 6
+   },
+   "boden": "linoleum",
+   "features": [
+    "Stempel",
+    "Regal mit Beschlagnahmtem",
+    "Papagei"
+   ],
+   "beschreibung": "Neun Stempel und ein Papagei mit einer sehr kleinen Weihnachtsmütze. Er hat sie nicht selbst gewählt."
+  },
+  {
+   "id": "wartehalle",
+   "name": "Wartehalle",
+   "anzeigename": "Wartehalle",
+   "widthMeters": 13,
+   "rechteck": {
+    "x": 1,
+    "y": 8,
+    "b": 13,
+    "l": 6
+   },
+   "boden": "tiles",
+   "features": [
+    "Anzeigetafel",
+    "Palme mit Lichterkette",
+    "Telefonzelle"
+   ],
+   "beschreibung": "Die Tafel klappert, die Heizung auch. Jemand hat der Palme eine Lichterkette umgehängt, und sie trägt es mit Fassung."
+  },
+  {
+   "id": "fischbude",
+   "name": "Fischbude",
+   "anzeigename": "Fischbude",
+   "widthMeters": 7,
+   "rechteck": {
+    "x": 15,
+    "y": 8,
+    "b": 7,
+    "l": 6
+   },
+   "boden": "tiles",
+   "features": [
+    "Theke",
+    "Bratpfanne",
+    "Topf mit Suppe"
+   ],
+   "beschreibung": "Offen ab vier Uhr früh, im Dezember auch bis Mitternacht. Über der Theke steht: „Fragen Sie nicht. Es ist Hering.“"
+  },
+  {
+   "id": "rundfahrtbuero",
+   "name": "Barkassenbüro",
+   "anzeigename": "Barkassenbüro",
+   "widthMeters": 7,
+   "rechteck": {
+    "x": 23,
+    "y": 8,
+    "b": 7,
+    "l": 6
+   },
+   "boden": "planks",
+   "features": [
+    "Schlüsselbrett",
+    "Fahrtenbuch",
+    "Haken für die Jacke"
+   ],
+   "beschreibung": "Am Schlüsselbrett hängen zwölf Schlüssel an zwölf Haken. So ordentlich war es hier noch nie."
+  },
+  {
+   "id": "werkstatt_hafen",
+   "name": "Bootswerkstatt",
+   "anzeigename": "Bootswerkstatt",
+   "widthMeters": 8,
+   "rechteck": {
+    "x": 31,
+    "y": 8,
+    "b": 8,
+    "l": 6
+   },
+   "boden": "concrete",
+   "features": [
+    "Schiffsschraube",
+    "Farbtöpfe",
+    "Werkzeugwand"
+   ],
+   "beschreibung": "Es riecht nach Farbe und kaltem Eisen. An der Wand hat jedes Werkzeug seinen Umriss, damit man merkt, was fehlt."
+  },
+  {
+   "id": "kai",
+   "name": "Kai",
+   "anzeigename": "Kai",
+   "widthMeters": 38,
+   "rechteck": {
+    "x": 1,
+    "y": 15,
+    "b": 38,
+    "l": 5
+   },
+   "boden": "stone",
+   "features": [
+    "Weihnachtsbaum",
+    "Poller mit Schnee",
+    "Möwen"
+   ],
+   "beschreibung": "Schnee auf den Pollern, Lichter in den Pfützen. Die Möwen sehen aus, als hätten sie sich das anders vorgestellt."
+  },
+  {
+   "id": "ponton",
+   "name": "Ponton",
+   "anzeigename": "Ponton",
+   "widthMeters": 20,
+   "rechteck": {
+    "x": 1,
+    "y": 21,
+    "b": 20,
+    "l": 5
+   },
+   "boden": "planks",
+   "features": [
+    "Anlegestellen",
+    "Eis an den Ketten",
+    "Pegeluhr"
+   ],
+   "beschreibung": "Der Boden hebt und senkt sich, und das Eis an den Ketten klingelt dazu. Es ist sehr leise und hört nicht auf."
+  },
+  {
+   "id": "barkasse",
+   "name": "Barkasse Frieda",
+   "anzeigename": "Barkasse Frieda",
+   "widthMeters": 13,
+   "rechteck": {
+    "x": 22,
+    "y": 21,
+    "b": 13,
+    "l": 5
+   },
+   "boden": "planks",
+   "features": [
+    "Steuerstand",
+    "Plane über den Bänken",
+    "Schiffsglocke"
+   ],
+   "beschreibung": "Die „Frieda“ ist winterfest. Alles ist aufgeräumt, geölt und zugedeckt, wie bei jemandem, der verreist."
+  },
+  {
+   "id": "frachtschiff",
+   "name": "Deck der „Esperanza“",
+   "anzeigename": "Deck der „Esperanza“",
+   "widthMeters": 22,
+   "rechteck": {
+    "x": 16,
+    "y": 27,
+    "b": 22,
+    "l": 6
+   },
+   "boden": "planks",
+   "features": [
+    "Reling",
+    "Ladeluken",
+    "Lotsenleiter"
+   ],
+   "beschreibung": "Ein Deck so lang wie eine Straße. Von hier oben sieht der Hafen aus wie etwas, das man in die Tasche stecken könnte."
+  }
+ ],
+ "tueren": [
+  {
+   "id": "stations_tuer",
+   "name": "Treppe zur Begrüßungsstation",
+   "von": "wartehalle",
+   "nach": "grussstation",
+   "kacheln": [
+    [
+     6,
+     7
+    ]
+   ],
+   "art": "schmale Tür mit Glasscheibe",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "lotsen_tuer",
+   "name": "Tür zur Lotsenstube",
+   "von": "grussstation",
+   "nach": "lotsenstube",
+   "kacheln": [
+    [
+     10,
+     4
+    ]
+   ],
+   "art": "Tür mit einem Anker",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "koje_tuer",
+   "name": "Hintertür der Fischbude",
+   "von": "fischbude",
+   "nach": "lotsenstube",
+   "kacheln": [
+    [
+     17,
+     7
+    ]
+   ],
+   "art": "Schwingtür",
+   "zustand": "offen",
+   "quietscht": true
+  },
+  {
+   "id": "speicher_tuer",
+   "name": "Stiege zum Speicher",
+   "von": "rundfahrtbuero",
+   "nach": "speicherboden",
+   "kacheln": [
+    [
+     27,
+     7
+    ]
+   ],
+   "art": "Klapptür",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "zoll_tuer",
+   "name": "Gittertür zum Zoll",
+   "von": "speicherboden",
+   "nach": "zollstube",
+   "kacheln": [
+    [
+     33,
+     4
+    ]
+   ],
+   "art": "Gittertür",
+   "zustand": "offen",
+   "quietscht": true
+  },
+  {
+   "id": "werkstatt_zoll",
+   "name": "Tür mit der Aufschrift Zoll",
+   "von": "werkstatt_hafen",
+   "nach": "zollstube",
+   "kacheln": [
+    [
+     36,
+     7
+    ]
+   ],
+   "art": "graue Tür",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "buden_tuer",
+   "name": "Durchgang zur Fischbude",
+   "von": "wartehalle",
+   "nach": "fischbude",
+   "kacheln": [
+    [
+     14,
+     11
+    ]
+   ],
+   "art": "offener Durchgang",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "hallen_tor",
+   "name": "Hallentür zum Kai",
+   "von": "wartehalle",
+   "nach": "kai",
+   "kacheln": [
+    [
+     7,
+     14
+    ]
+   ],
+   "art": "hohe Flügeltür",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "klappe",
+   "name": "Tür zum Kai",
+   "von": "fischbude",
+   "nach": "kai",
+   "kacheln": [
+    [
+     18,
+     14
+    ]
+   ],
+   "art": "halbe Tür",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "buero_tuer",
+   "name": "Bürotür mit der Aufschrift Kontor",
+   "von": "rundfahrtbuero",
+   "nach": "kai",
+   "kacheln": [
+    [
+     26,
+     14
+    ]
+   ],
+   "art": "grüne Tür",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "werkstatt_tor",
+   "name": "Werkstatttor",
+   "von": "werkstatt_hafen",
+   "nach": "kai",
+   "kacheln": [
+    [
+     35,
+     14
+    ]
+   ],
+   "art": "breites Schiebetor",
+   "zustand": "offen",
+   "quietscht": true
+  },
+  {
+   "id": "bruecke",
+   "name": "Brücke zum Ponton",
+   "von": "kai",
+   "nach": "ponton",
+   "kacheln": [
+    [
+     9,
+     20
+    ]
+   ],
+   "art": "bewegliche Brücke",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "laufplanke",
+   "name": "Laufplanke zur Frieda",
+   "von": "ponton",
+   "nach": "barkasse",
+   "kacheln": [
+    [
+     21,
+     23
+    ]
+   ],
+   "art": "Laufplanke mit Geländer",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "lotsenleiter",
+   "name": "Lotsenleiter",
+   "von": "barkasse",
+   "nach": "frachtschiff",
+   "kacheln": [
+    [
+     29,
+     26
+    ]
+   ],
+   "art": "Leiter aus Holz und Tau",
+   "zustand": "offen",
+   "quietscht": false
+  }
+ ],
+ "einrichtung": [
+  {
+   "id": "grusspult",
+   "name": "Pult mit dem Mikrofon",
+   "typ": "desk",
+   "x": 4,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "grussstuhl",
+   "name": "Drehstuhl am Fenster",
+   "typ": "chair",
+   "x": 4,
+   "y": 2,
+   "blockiert": true
+  },
+  {
+   "id": "hymnen_1",
+   "name": "Regal mit Konzertplatten und Hymnen",
+   "typ": "bookshelf",
+   "x": 1,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "hymnen_2",
+   "name": "Regal mit Konzertplatten und Hymnen",
+   "typ": "bookshelf",
+   "x": 2,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "grammophon_gruss",
+   "name": "Grammophon mit Trichter",
+   "typ": "cabinet",
+   "x": 6,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "bandgeraet",
+   "name": "Tisch mit dem Tonbandgerät",
+   "typ": "desk",
+   "x": 7,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "fahnenschrank",
+   "name": "Schrank mit hundertfünfzig Fahnen",
+   "typ": "wardrobe",
+   "x": 9,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "schiffsbuch",
+   "name": "Schreibtisch mit dem Schiffsbuch",
+   "typ": "desk",
+   "x": 1,
+   "y": 5,
+   "blockiert": true
+  },
+  {
+   "id": "gruss_sessel",
+   "name": "Sessel mit Kapitänsmütze",
+   "typ": "armchair",
+   "x": 1,
+   "y": 4,
+   "blockiert": true
+  },
+  {
+   "id": "gruss_lampe",
+   "name": "Lampe mit grünem Schirm",
+   "typ": "lamp",
+   "x": 9,
+   "y": 6,
+   "blockiert": true
+  },
+  {
+   "id": "blinker",
+   "name": "Scheinwerfer für Lichtsignale",
+   "typ": "lamp",
+   "x": 3,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "koje_1",
+   "name": "Koje oben links",
+   "typ": "bed",
+   "x": 11,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "koje_2",
+   "name": "Koje in der Mitte",
+   "typ": "bed",
+   "x": 13,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "koje_3",
+   "name": "Koje am Fenster",
+   "typ": "bed",
+   "x": 15,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "flusskarte",
+   "name": "Kartentisch mit dem Fluss",
+   "typ": "table",
+   "x": 14,
+   "y": 4,
+   "blockiert": true
+  },
+  {
+   "id": "lotsenstuhl_1",
+   "name": "Stuhl",
+   "typ": "chair",
+   "x": 13,
+   "y": 4,
+   "blockiert": true
+  },
+  {
+   "id": "lotsenstuhl_2",
+   "name": "Stuhl",
+   "typ": "chair",
+   "x": 15,
+   "y": 4,
+   "blockiert": true
+  },
+  {
+   "id": "kartenrohre",
+   "name": "Ständer mit Kartenröhren",
+   "typ": "cabinet",
+   "x": 18,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "lotsenofen",
+   "name": "Kleiner Eisenofen",
+   "typ": "fireplace",
+   "x": 18,
+   "y": 3,
+   "blockiert": true
+  },
+  {
+   "id": "oelzeug",
+   "name": "Kleiderstange mit Ölzeug",
+   "typ": "wardrobe",
+   "x": 11,
+   "y": 6,
+   "blockiert": true
+  },
+  {
+   "id": "lotsenfunk",
+   "name": "Tisch mit dem Funkgerät",
+   "typ": "desk",
+   "x": 17,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "lotsenlampe",
+   "name": "Petroleumlampe",
+   "typ": "lamp",
+   "x": 18,
+   "y": 6,
+   "blockiert": true
+  },
+  {
+   "id": "teppich_1",
+   "name": "Teppichrolle Nummer eins",
+   "typ": "crate",
+   "x": 20,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "teppich_2",
+   "name": "Teppichrolle Nummer zwei",
+   "typ": "crate",
+   "x": 21,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "teppich_3",
+   "name": "Teppichrolle Nummer drei",
+   "typ": "crate",
+   "x": 20,
+   "y": 3,
+   "blockiert": true
+  },
+  {
+   "id": "teppich_4",
+   "name": "Teppichstapel, sehr alt",
+   "typ": "crate",
+   "x": 20,
+   "y": 5,
+   "blockiert": true
+  },
+  {
+   "id": "teekiste_1",
+   "name": "Teekiste aus Assam",
+   "typ": "crate",
+   "x": 23,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "teekiste_2",
+   "name": "Teekiste mit Kakao",
+   "typ": "crate",
+   "x": 24,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "teekiste_3",
+   "name": "Teekiste mit rotem Siegel",
+   "typ": "crate",
+   "x": 25,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "pfeffer",
+   "name": "Säcke mit Pfeffer",
+   "typ": "crate",
+   "x": 32,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "winde",
+   "name": "Seilwinde mit Kabeltrommel",
+   "typ": "crate",
+   "x": 28,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "luke",
+   "name": "Große Klappe im Giebel",
+   "typ": "cabinet",
+   "x": 29,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "speicherwaage",
+   "name": "Große Waage für Teppiche",
+   "typ": "table",
+   "x": 30,
+   "y": 5,
+   "blockiert": true
+  },
+  {
+   "id": "speicherlampe",
+   "name": "Speicherlampe",
+   "typ": "lamp",
+   "x": 32,
+   "y": 6,
+   "blockiert": true
+  },
+  {
+   "id": "speicherlampe_2",
+   "name": "Speicherlampe",
+   "typ": "lamp",
+   "x": 22,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "zolltheke",
+   "name": "Schalter mit neun Stempeln",
+   "typ": "counter",
+   "x": 35,
+   "y": 3,
+   "blockiert": true
+  },
+  {
+   "id": "zolltheke_2",
+   "name": "Schalter mit Formularen",
+   "typ": "counter",
+   "x": 36,
+   "y": 3,
+   "blockiert": true
+  },
+  {
+   "id": "beschlagnahmt",
+   "name": "Regal mit Beschlagnahmtem",
+   "typ": "bookshelf",
+   "x": 34,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "beschlagnahmt_2",
+   "name": "Regal mit Vergessenem",
+   "typ": "bookshelf",
+   "x": 35,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "zolltresor",
+   "name": "Alter Geldschrank",
+   "typ": "cabinet",
+   "x": 38,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "zollstuhl",
+   "name": "Stuhl für Wartende",
+   "typ": "chair",
+   "x": 38,
+   "y": 5,
+   "blockiert": true
+  },
+  {
+   "id": "zolllampe",
+   "name": "Zolllampe",
+   "typ": "lamp",
+   "x": 34,
+   "y": 6,
+   "blockiert": true
+  },
+  {
+   "id": "anzeige",
+   "name": "Schaukasten mit der Anzeigetafel",
+   "typ": "cabinet",
+   "x": 9,
+   "y": 8,
+   "blockiert": true
+  },
+  {
+   "id": "schliess_1",
+   "name": "Schließfächer eins bis zwanzig",
+   "typ": "cabinet",
+   "x": 1,
+   "y": 8,
+   "blockiert": true
+  },
+  {
+   "id": "schliess_2",
+   "name": "Schließfächer einundzwanzig bis vierzig",
+   "typ": "cabinet",
+   "x": 2,
+   "y": 8,
+   "blockiert": true
+  },
+  {
+   "id": "fahrschein",
+   "name": "Schalter für Hafenrundfahrten",
+   "typ": "counter",
+   "x": 11,
+   "y": 8,
+   "blockiert": true
+  },
+  {
+   "id": "fahrschein_2",
+   "name": "Schalter für Hafenrundfahrten",
+   "typ": "counter",
+   "x": 12,
+   "y": 8,
+   "blockiert": true
+  },
+  {
+   "id": "hallenuhr",
+   "name": "Hallenuhr",
+   "typ": "clock",
+   "x": 4,
+   "y": 8,
+   "blockiert": true
+  },
+  {
+   "id": "hallenbank_1",
+   "name": "Grüne Wartebank",
+   "typ": "sofa",
+   "x": 3,
+   "y": 11,
+   "blockiert": true
+  },
+  {
+   "id": "hallenbank_2",
+   "name": "Grüne Wartebank",
+   "typ": "sofa",
+   "x": 4,
+   "y": 11,
+   "blockiert": true
+  },
+  {
+   "id": "hallenbank_3",
+   "name": "Grüne Wartebank am Fenster",
+   "typ": "sofa",
+   "x": 10,
+   "y": 11,
+   "blockiert": true
+  },
+  {
+   "id": "hallenbank_4",
+   "name": "Grüne Wartebank am Fenster",
+   "typ": "sofa",
+   "x": 11,
+   "y": 11,
+   "blockiert": true
+  },
+  {
+   "id": "hallentelefon",
+   "name": "Telefonzelle",
+   "typ": "cabinet",
+   "x": 13,
+   "y": 8,
+   "blockiert": true
+  },
+  {
+   "id": "hallengummibaum",
+   "name": "Palme mit Lichterkette",
+   "typ": "plant",
+   "x": 1,
+   "y": 13,
+   "blockiert": true
+  },
+  {
+   "id": "hallenkoffer",
+   "name": "Berg aus Rucksäcken",
+   "typ": "luggage",
+   "x": 1,
+   "y": 11,
+   "blockiert": true
+  },
+  {
+   "id": "hallenlampe",
+   "name": "Hallenlampe",
+   "typ": "lamp",
+   "x": 13,
+   "y": 13,
+   "blockiert": true
+  },
+  {
+   "id": "budentheke_1",
+   "name": "Theke mit Brötchen",
+   "typ": "counter",
+   "x": 16,
+   "y": 10,
+   "blockiert": true
+  },
+  {
+   "id": "budentheke_2",
+   "name": "Theke mit Heringen",
+   "typ": "counter",
+   "x": 17,
+   "y": 10,
+   "blockiert": true
+  },
+  {
+   "id": "budentheke_3",
+   "name": "Theke mit der Kasse",
+   "typ": "counter",
+   "x": 18,
+   "y": 10,
+   "blockiert": true
+  },
+  {
+   "id": "pfanne",
+   "name": "Herd mit der großen Pfanne",
+   "typ": "stove",
+   "x": 15,
+   "y": 8,
+   "blockiert": true
+  },
+  {
+   "id": "budenspuele",
+   "name": "Spüle",
+   "typ": "sink",
+   "x": 16,
+   "y": 8,
+   "blockiert": true
+  },
+  {
+   "id": "budeneis",
+   "name": "Kühlschrank mit vielen Zetteln",
+   "typ": "fridge",
+   "x": 19,
+   "y": 8,
+   "blockiert": true
+  },
+  {
+   "id": "budentassen",
+   "name": "Bord mit vierzig Tassen",
+   "typ": "cabinet",
+   "x": 20,
+   "y": 8,
+   "blockiert": true
+  },
+  {
+   "id": "hocker_1",
+   "name": "Hocker",
+   "typ": "seat",
+   "x": 16,
+   "y": 12,
+   "blockiert": true
+  },
+  {
+   "id": "hocker_2",
+   "name": "Hocker",
+   "typ": "seat",
+   "x": 18,
+   "y": 12,
+   "blockiert": true
+  },
+  {
+   "id": "stehtisch",
+   "name": "Stehtisch am Fenster",
+   "typ": "table",
+   "x": 21,
+   "y": 12,
+   "blockiert": true
+  },
+  {
+   "id": "budenlampe",
+   "name": "Lampe über der Theke",
+   "typ": "lamp",
+   "x": 21,
+   "y": 8,
+   "blockiert": true
+  },
+  {
+   "id": "schluesselbrett",
+   "name": "Schlüsselbrett mit zwölf Haken",
+   "typ": "cabinet",
+   "x": 24,
+   "y": 8,
+   "blockiert": true
+  },
+  {
+   "id": "fahrtenbuch",
+   "name": "Schreibtisch mit dem Fahrtenbuch",
+   "typ": "desk",
+   "x": 25,
+   "y": 10,
+   "blockiert": true
+  },
+  {
+   "id": "buerostuhl",
+   "name": "Bürostuhl",
+   "typ": "chair",
+   "x": 26,
+   "y": 10,
+   "blockiert": true
+  },
+  {
+   "id": "stiefelregal",
+   "name": "Regal mit Gummistiefeln",
+   "typ": "bookshelf",
+   "x": 23,
+   "y": 8,
+   "blockiert": true
+  },
+  {
+   "id": "buerofunk",
+   "name": "Tisch mit dem kleinen Funkgerät",
+   "typ": "desk",
+   "x": 29,
+   "y": 10,
+   "blockiert": true
+  },
+  {
+   "id": "aktenschrank_buero",
+   "name": "Aktenschrank",
+   "typ": "cabinet",
+   "x": 29,
+   "y": 8,
+   "blockiert": true
+  },
+  {
+   "id": "seekiste_buero",
+   "name": "Seekiste mit Namen",
+   "typ": "crate",
+   "x": 23,
+   "y": 12,
+   "blockiert": true
+  },
+  {
+   "id": "buerolampe",
+   "name": "Bürolampe",
+   "typ": "lamp",
+   "x": 29,
+   "y": 13,
+   "blockiert": true
+  },
+  {
+   "id": "ruderboot",
+   "name": "Halbes Ruderboot unter einer Plane",
+   "typ": "crate",
+   "x": 34,
+   "y": 11,
+   "blockiert": true
+  },
+  {
+   "id": "ruderboot_2",
+   "name": "Das andere Ende vom Ruderboot",
+   "typ": "crate",
+   "x": 35,
+   "y": 11,
+   "blockiert": true
+  },
+  {
+   "id": "schraube",
+   "name": "Schiffsschraube auf einem Bock",
+   "typ": "statue",
+   "x": 38,
+   "y": 8,
+   "blockiert": true
+  },
+  {
+   "id": "werkbank_boot",
+   "name": "Werkbank mit Schraubenschlüsseln",
+   "typ": "table",
+   "x": 32,
+   "y": 8,
+   "blockiert": true
+  },
+  {
+   "id": "werkbank_boot_2",
+   "name": "Werkbank mit Pinseln",
+   "typ": "table",
+   "x": 33,
+   "y": 8,
+   "blockiert": true
+  },
+  {
+   "id": "farbregal",
+   "name": "Regal mit vierzehn Töpfen Blau",
+   "typ": "bookshelf",
+   "x": 31,
+   "y": 8,
+   "blockiert": true
+  },
+  {
+   "id": "boot_generator",
+   "name": "Stromaggregat",
+   "typ": "crate",
+   "x": 38,
+   "y": 12,
+   "blockiert": true
+  },
+  {
+   "id": "taue",
+   "name": "Kabeltrommel mit Tau",
+   "typ": "crate",
+   "x": 31,
+   "y": 13,
+   "blockiert": true
+  },
+  {
+   "id": "werklampe",
+   "name": "Werkstattlampe",
+   "typ": "lamp",
+   "x": 31,
+   "y": 11,
+   "blockiert": true
+  },
+  {
+   "id": "poller_1",
+   "name": "Poller mit Tau",
+   "typ": "crate",
+   "x": 3,
+   "y": 19,
+   "blockiert": true
+  },
+  {
+   "id": "poller_2",
+   "name": "Poller mit Möwe und Schnee",
+   "typ": "crate",
+   "x": 14,
+   "y": 19,
+   "blockiert": true
+  },
+  {
+   "id": "poller_3",
+   "name": "Eisenpoller",
+   "typ": "crate",
+   "x": 23,
+   "y": 19,
+   "blockiert": true
+  },
+  {
+   "id": "poller_4",
+   "name": "Poller mit abgewetzter Kante",
+   "typ": "crate",
+   "x": 32,
+   "y": 19,
+   "blockiert": true
+  },
+  {
+   "id": "kailaterne_1",
+   "name": "Kailaterne",
+   "typ": "party_laterne",
+   "x": 2,
+   "y": 16,
+   "blockiert": true
+  },
+  {
+   "id": "kailaterne_2",
+   "name": "Kailaterne",
+   "typ": "party_laterne",
+   "x": 13,
+   "y": 16,
+   "blockiert": true
+  },
+  {
+   "id": "kailaterne_3",
+   "name": "Kailaterne",
+   "typ": "party_laterne",
+   "x": 23,
+   "y": 16,
+   "blockiert": true
+  },
+  {
+   "id": "kailaterne_4",
+   "name": "Kailaterne",
+   "typ": "party_laterne",
+   "x": 33,
+   "y": 16,
+   "blockiert": true
+  },
+  {
+   "id": "kaibank_1",
+   "name": "Bank mit Blick aufs Wasser",
+   "typ": "party_bank",
+   "x": 6,
+   "y": 17,
+   "blockiert": true
+  },
+  {
+   "id": "kaibank_2",
+   "name": "Bank mit Blick aufs Wasser",
+   "typ": "party_bank",
+   "x": 29,
+   "y": 17,
+   "blockiert": true
+  },
+  {
+   "id": "kaiwegweiser",
+   "name": "Wegweiser nach überall",
+   "typ": "party_laterne",
+   "x": 16,
+   "y": 17,
+   "blockiert": true
+  },
+  {
+   "id": "fischkisten",
+   "name": "Stapel Fischkisten",
+   "typ": "crate",
+   "x": 20,
+   "y": 15,
+   "blockiert": true
+  },
+  {
+   "id": "fischkisten_2",
+   "name": "Stapel Fischkisten",
+   "typ": "crate",
+   "x": 21,
+   "y": 15,
+   "blockiert": true
+  },
+  {
+   "id": "kaisaecke",
+   "name": "Säcke mit Streusalz",
+   "typ": "crate",
+   "x": 31,
+   "y": 15,
+   "blockiert": true
+  },
+  {
+   "id": "postkarten",
+   "name": "Ständer mit Postkarten",
+   "typ": "cabinet",
+   "x": 11,
+   "y": 15,
+   "blockiert": true
+  },
+  {
+   "id": "kaibriefkasten",
+   "name": "Gelber Briefkasten",
+   "typ": "cabinet",
+   "x": 5,
+   "y": 15,
+   "blockiert": true
+  },
+  {
+   "id": "kaimuell",
+   "name": "Mülltonne",
+   "typ": "barrel",
+   "x": 38,
+   "y": 15,
+   "blockiert": true
+  },
+  {
+   "id": "kailieferwagen",
+   "name": "Lieferwagen vom Fischmarkt",
+   "typ": "car",
+   "x": 37,
+   "y": 18,
+   "blockiert": true
+  },
+  {
+   "id": "pontonlaterne_1",
+   "name": "Pontonlaterne",
+   "typ": "party_laterne",
+   "x": 1,
+   "y": 21,
+   "blockiert": true
+  },
+  {
+   "id": "pontonlaterne_2",
+   "name": "Pontonlaterne",
+   "typ": "party_laterne",
+   "x": 20,
+   "y": 21,
+   "blockiert": true
+  },
+  {
+   "id": "pegeluhr",
+   "name": "Pegeluhr",
+   "typ": "clock",
+   "x": 12,
+   "y": 21,
+   "blockiert": true
+  },
+  {
+   "id": "rettungsring_1",
+   "name": "Rettungsring mit langer Leine",
+   "typ": "cabinet",
+   "x": 6,
+   "y": 21,
+   "blockiert": true
+  },
+  {
+   "id": "rettungsring_2",
+   "name": "Rettungsring mit langer Leine",
+   "typ": "cabinet",
+   "x": 16,
+   "y": 21,
+   "blockiert": true
+  },
+  {
+   "id": "poller_5",
+   "name": "Poller mit losem Tau",
+   "typ": "crate",
+   "x": 4,
+   "y": 25,
+   "blockiert": true
+  },
+  {
+   "id": "poller_6",
+   "name": "Poller mit losem Tau",
+   "typ": "crate",
+   "x": 10,
+   "y": 25,
+   "blockiert": true
+  },
+  {
+   "id": "poller_7",
+   "name": "Hafenpoller der Frieda",
+   "typ": "crate",
+   "x": 19,
+   "y": 25,
+   "blockiert": true
+  },
+  {
+   "id": "pontonbank",
+   "name": "Bank für Frühaufsteher",
+   "typ": "party_bank",
+   "x": 14,
+   "y": 24,
+   "blockiert": true
+  },
+  {
+   "id": "pontonkiste",
+   "name": "Seekiste mit Schwimmwesten",
+   "typ": "crate",
+   "x": 2,
+   "y": 24,
+   "blockiert": true
+  },
+  {
+   "id": "korb_brot",
+   "name": "Korb mit Netzen",
+   "typ": "crate",
+   "x": 8,
+   "y": 21,
+   "blockiert": true
+  },
+  {
+   "id": "steuerrad",
+   "name": "Steuerstand mit dem Rad",
+   "typ": "desk",
+   "x": 33,
+   "y": 23,
+   "blockiert": true
+  },
+  {
+   "id": "maschinenklappe",
+   "name": "Klappe zur Maschine",
+   "typ": "crate",
+   "x": 30,
+   "y": 25,
+   "blockiert": true
+  },
+  {
+   "id": "schiffsglocke",
+   "name": "Schiffsglocke",
+   "typ": "cabinet",
+   "x": 34,
+   "y": 21,
+   "blockiert": true
+  },
+  {
+   "id": "deckbank_1",
+   "name": "Bank für zehn",
+   "typ": "sofa",
+   "x": 25,
+   "y": 21,
+   "blockiert": true
+  },
+  {
+   "id": "deckbank_2",
+   "name": "Bank für zehn",
+   "typ": "sofa",
+   "x": 26,
+   "y": 21,
+   "blockiert": true
+  },
+  {
+   "id": "deckbank_3",
+   "name": "Bank für zehn",
+   "typ": "sofa",
+   "x": 25,
+   "y": 25,
+   "blockiert": true
+  },
+  {
+   "id": "deckbank_4",
+   "name": "Bank für zehn",
+   "typ": "sofa",
+   "x": 26,
+   "y": 25,
+   "blockiert": true
+  },
+  {
+   "id": "deckbank_5",
+   "name": "Bank für zehn",
+   "typ": "sofa",
+   "x": 29,
+   "y": 21,
+   "blockiert": true
+  },
+  {
+   "id": "fruehstueck",
+   "name": "Klapptisch unter einer Plane",
+   "typ": "table",
+   "x": 27,
+   "y": 23,
+   "blockiert": true
+  },
+  {
+   "id": "kombuese",
+   "name": "Kleiner Herd mit Kanne",
+   "typ": "stove",
+   "x": 31,
+   "y": 21,
+   "blockiert": true
+  },
+  {
+   "id": "deckkiste",
+   "name": "Truhe mit Decken",
+   "typ": "crate",
+   "x": 23,
+   "y": 21,
+   "blockiert": true
+  },
+  {
+   "id": "decklampe",
+   "name": "Positionslampe, grün",
+   "typ": "lamp",
+   "x": 34,
+   "y": 25,
+   "blockiert": true
+  },
+  {
+   "id": "decklampe_2",
+   "name": "Positionslampe, rot",
+   "typ": "lamp",
+   "x": 22,
+   "y": 25,
+   "blockiert": true
+  },
+  {
+   "id": "lager_milo",
+   "name": "Schlaflager am Giebel",
+   "typ": "bed",
+   "x": 22,
+   "y": 3,
+   "blockiert": true
+  },
+  {
+   "id": "lager_jette",
+   "name": "Schlaflager neben den Teekisten",
+   "typ": "bed",
+   "x": 26,
+   "y": 3,
+   "blockiert": true
+  },
+  {
+   "id": "lager_3",
+   "name": "Schlaflager in der Mitte",
+   "typ": "bed",
+   "x": 24,
+   "y": 5,
+   "blockiert": true
+  },
+  {
+   "id": "lager_4",
+   "name": "Schlaflager an der Winde",
+   "typ": "bed",
+   "x": 28,
+   "y": 4,
+   "blockiert": true
+  },
+  {
+   "id": "lager_5",
+   "name": "Schlaflager am Pfeffer",
+   "typ": "bed",
+   "x": 32,
+   "y": 3,
+   "blockiert": true
+  },
+  {
+   "id": "lager_6",
+   "name": "Schlaflager unter der Lampe",
+   "typ": "bed",
+   "x": 22,
+   "y": 6,
+   "blockiert": true
+  },
+  {
+   "id": "teetisch",
+   "name": "Kleiner Tisch mit Rahimis Kanne",
+   "typ": "table",
+   "x": 27,
+   "y": 6,
+   "blockiert": true
+  },
+  {
+   "id": "teestuhl",
+   "name": "Heins alter Stuhl",
+   "typ": "chair",
+   "x": 26,
+   "y": 6,
+   "blockiert": true
+  },
+  {
+   "id": "kaibaum",
+   "name": "Christbaum auf dem Kai",
+   "typ": "tree",
+   "x": 19,
+   "y": 17,
+   "blockiert": true
+  },
+  {
+   "id": "vier_loecher",
+   "name": "Vier Löcher im Pflaster",
+   "typ": "puddle",
+   "x": 5,
+   "y": 15,
+   "blockiert": false
+  },
+  {
+   "id": "schneehaufen_kai",
+   "name": "Schneehaufen",
+   "typ": "crate",
+   "x": 8,
+   "y": 15,
+   "blockiert": true
+  },
+  {
+   "id": "schneehaufen_kai_2",
+   "name": "Schneehaufen mit Möwenspuren",
+   "typ": "crate",
+   "x": 28,
+   "y": 15,
+   "blockiert": true
+  },
+  {
+   "id": "sackkarre",
+   "name": "Sackkarre",
+   "typ": "crate",
+   "x": 24,
+   "y": 15,
+   "blockiert": true
+  },
+  {
+   "id": "eisscholle",
+   "name": "Schneehaufen am Geländer",
+   "typ": "crate",
+   "x": 7,
+   "y": 21,
+   "blockiert": true
+  },
+  {
+   "id": "werkzeugwand",
+   "name": "Werkzeugschrank mit lauter Umrissen",
+   "typ": "cabinet",
+   "x": 34,
+   "y": 8,
+   "blockiert": true
+  },
+  {
+   "id": "ladeluke_1",
+   "name": "Ladeluke",
+   "typ": "crate",
+   "x": 21,
+   "y": 29,
+   "blockiert": true
+  },
+  {
+   "id": "ladeluke_2",
+   "name": "Ladeluke",
+   "typ": "crate",
+   "x": 22,
+   "y": 29,
+   "blockiert": true
+  },
+  {
+   "id": "ladeluke_3",
+   "name": "Zweite Ladeluke",
+   "typ": "crate",
+   "x": 27,
+   "y": 29,
+   "blockiert": true
+  },
+  {
+   "id": "ladeluke_4",
+   "name": "Zweite Ladeluke",
+   "typ": "crate",
+   "x": 28,
+   "y": 29,
+   "blockiert": true
+  },
+  {
+   "id": "deckswinde",
+   "name": "Seilwinde mit Kabeltrommel",
+   "typ": "crate",
+   "x": 33,
+   "y": 28,
+   "blockiert": true
+  },
+  {
+   "id": "trosse",
+   "name": "Kabeltrommel mit Trosse",
+   "typ": "crate",
+   "x": 25,
+   "y": 27,
+   "blockiert": true
+  },
+  {
+   "id": "kisten_deck_1",
+   "name": "Kisten nach Valparaíso",
+   "typ": "crate",
+   "x": 18,
+   "y": 31,
+   "blockiert": true
+  },
+  {
+   "id": "kisten_deck_2",
+   "name": "Kisten nach Valparaíso",
+   "typ": "crate",
+   "x": 19,
+   "y": 31,
+   "blockiert": true
+  },
+  {
+   "id": "kisten_deck_3",
+   "name": "Säcke mit Post",
+   "typ": "crate",
+   "x": 24,
+   "y": 32,
+   "blockiert": true
+  },
+  {
+   "id": "rettungsring_deck",
+   "name": "Rettungsring mit langer Leine",
+   "typ": "cabinet",
+   "x": 17,
+   "y": 27,
+   "blockiert": true
+  },
+  {
+   "id": "schiffsglocke_deck",
+   "name": "Schiffsglocke",
+   "typ": "cabinet",
+   "x": 35,
+   "y": 27,
+   "blockiert": true
+  },
+  {
+   "id": "deckslampe_1",
+   "name": "Deckslampe",
+   "typ": "party_laterne",
+   "x": 20,
+   "y": 27,
+   "blockiert": true
+  },
+  {
+   "id": "deckslampe_2",
+   "name": "Deckslampe",
+   "typ": "party_laterne",
+   "x": 31,
+   "y": 32,
+   "blockiert": true
+  },
+  {
+   "id": "steuerhaus",
+   "name": "Steuerstand mit dem Rad",
+   "typ": "desk",
+   "x": 36,
+   "y": 30,
+   "blockiert": true
+  }
+ ],
+ "orte": [
+  {
+   "id": "am_grusspult",
+   "raum": "grussstation",
+   "x": 5.5,
+   "y": 2.5,
+   "name": "am Pult mit dem Mikrofon"
+  },
+  {
+   "id": "an_den_hymnen",
+   "raum": "grussstation",
+   "x": 2.5,
+   "y": 2.5,
+   "name": "am Regal mit den Hymnen"
+  },
+  {
+   "id": "am_fahnenschrank",
+   "raum": "grussstation",
+   "x": 8.5,
+   "y": 2.5,
+   "name": "am Fahnenschrank"
+  },
+  {
+   "id": "am_schiffsbuch",
+   "raum": "grussstation",
+   "x": 2.5,
+   "y": 5.5,
+   "name": "am Schiffsbuch"
+  },
+  {
+   "id": "am_blinker",
+   "raum": "grussstation",
+   "x": 3.5,
+   "y": 3.5,
+   "name": "am Scheinwerfer"
+  },
+  {
+   "id": "stationsmitte_hafen",
+   "raum": "grussstation",
+   "x": 6.5,
+   "y": 4.5,
+   "name": "mitten in der Begrüßungsstation"
+  },
+  {
+   "id": "an_der_flusskarte",
+   "raum": "lotsenstube",
+   "x": 14.5,
+   "y": 5.5,
+   "name": "am Kartentisch"
+  },
+  {
+   "id": "an_den_kojen",
+   "raum": "lotsenstube",
+   "x": 13.5,
+   "y": 2.5,
+   "name": "an den Kojen"
+  },
+  {
+   "id": "am_lotsenfunk",
+   "raum": "lotsenstube",
+   "x": 17.5,
+   "y": 2.5,
+   "name": "am Funkgerät der Lotsen"
+  },
+  {
+   "id": "am_oelzeug",
+   "raum": "lotsenstube",
+   "x": 12.5,
+   "y": 5.5,
+   "name": "am Ölzeug"
+  },
+  {
+   "id": "am_lotsenofen",
+   "raum": "lotsenstube",
+   "x": 17.5,
+   "y": 4.5,
+   "name": "am Ofen der Lotsen"
+  },
+  {
+   "id": "an_den_teekisten",
+   "raum": "speicherboden",
+   "x": 24.5,
+   "y": 2.5,
+   "name": "an den Teekisten"
+  },
+  {
+   "id": "an_der_winde",
+   "raum": "speicherboden",
+   "x": 28.5,
+   "y": 2.5,
+   "name": "an der Winde"
+  },
+  {
+   "id": "an_der_speicherwaage",
+   "raum": "speicherboden",
+   "x": 29.5,
+   "y": 4.5,
+   "name": "an der großen Waage"
+  },
+  {
+   "id": "am_zollschalter",
+   "raum": "zollstube",
+   "x": 36.5,
+   "y": 4.5,
+   "name": "am Zollschalter"
+  },
+  {
+   "id": "hinter_dem_zoll",
+   "raum": "zollstube",
+   "x": 36.5,
+   "y": 2.5,
+   "name": "hinter dem Zollschalter"
+  },
+  {
+   "id": "am_beschlagnahmten",
+   "raum": "zollstube",
+   "x": 34.5,
+   "y": 2.5,
+   "name": "am Regal mit Beschlagnahmtem"
+  },
+  {
+   "id": "an_der_anzeige",
+   "raum": "wartehalle",
+   "x": 9.5,
+   "y": 9.5,
+   "name": "unter der Anzeigetafel"
+  },
+  {
+   "id": "an_den_schliessfaechern",
+   "raum": "wartehalle",
+   "x": 2.5,
+   "y": 9.5,
+   "name": "an den Schließfächern"
+  },
+  {
+   "id": "am_fahrschein",
+   "raum": "wartehalle",
+   "x": 11.5,
+   "y": 9.5,
+   "name": "am Schalter für Rundfahrten"
+  },
+  {
+   "id": "unter_der_hallenuhr",
+   "raum": "wartehalle",
+   "x": 4.5,
+   "y": 9.5,
+   "name": "unter der Hallenuhr"
+  },
+  {
+   "id": "auf_der_gruenen_bank",
+   "raum": "wartehalle",
+   "x": 4.5,
+   "y": 12.5,
+   "name": "an der grünen Bank"
+  },
+  {
+   "id": "am_fenster_halle",
+   "raum": "wartehalle",
+   "x": 10.5,
+   "y": 12.5,
+   "name": "am Fenster zum Kai"
+  },
+  {
+   "id": "hallenmitte",
+   "raum": "wartehalle",
+   "x": 7.5,
+   "y": 11.5,
+   "name": "mitten in der Wartehalle"
+  },
+  {
+   "id": "an_der_telefonzelle",
+   "raum": "wartehalle",
+   "x": 12.5,
+   "y": 10.5,
+   "name": "an der Telefonzelle"
+  },
+  {
+   "id": "an_der_theke_bude",
+   "raum": "fischbude",
+   "x": 17.5,
+   "y": 11.5,
+   "name": "an der Theke"
+  },
+  {
+   "id": "hinter_der_theke",
+   "raum": "fischbude",
+   "x": 17.5,
+   "y": 9.5,
+   "name": "hinter der Theke"
+  },
+  {
+   "id": "am_stehtisch",
+   "raum": "fischbude",
+   "x": 20.5,
+   "y": 12.5,
+   "name": "am Stehtisch"
+  },
+  {
+   "id": "am_zettelschrank",
+   "raum": "fischbude",
+   "x": 19.5,
+   "y": 9.5,
+   "name": "am Kühlschrank mit den Zetteln"
+  },
+  {
+   "id": "am_schluesselbrett",
+   "raum": "rundfahrtbuero",
+   "x": 24.5,
+   "y": 9.5,
+   "name": "am Schlüsselbrett"
+  },
+  {
+   "id": "am_fahrtenbuch",
+   "raum": "rundfahrtbuero",
+   "x": 25.5,
+   "y": 11.5,
+   "name": "am Fahrtenbuch"
+  },
+  {
+   "id": "am_buerofunk",
+   "raum": "rundfahrtbuero",
+   "x": 28.5,
+   "y": 10.5,
+   "name": "am kleinen Funkgerät"
+  },
+  {
+   "id": "an_der_seekiste",
+   "raum": "rundfahrtbuero",
+   "x": 24.5,
+   "y": 12.5,
+   "name": "an der Seekiste"
+  },
+  {
+   "id": "an_der_werkbank_hafen",
+   "raum": "werkstatt_hafen",
+   "x": 33.5,
+   "y": 9.5,
+   "name": "an der Werkbank"
+  },
+  {
+   "id": "am_ruderboot",
+   "raum": "werkstatt_hafen",
+   "x": 34.5,
+   "y": 12.5,
+   "name": "am halben Ruderboot"
+  },
+  {
+   "id": "an_der_schraube",
+   "raum": "werkstatt_hafen",
+   "x": 37.5,
+   "y": 9.5,
+   "name": "an der Schiffsschraube"
+  },
+  {
+   "id": "am_farbregal",
+   "raum": "werkstatt_hafen",
+   "x": 31.5,
+   "y": 9.5,
+   "name": "am Regal mit dem Blau"
+  },
+  {
+   "id": "kai_west",
+   "raum": "kai",
+   "x": 3.5,
+   "y": 17.5,
+   "name": "am westlichen Kai"
+  },
+  {
+   "id": "kaimitte",
+   "raum": "kai",
+   "x": 11.5,
+   "y": 17.5,
+   "name": "mitten auf dem Kai"
+  },
+  {
+   "id": "am_wegweiser",
+   "raum": "kai",
+   "x": 17.5,
+   "y": 17.5,
+   "name": "am Wegweiser"
+  },
+  {
+   "id": "an_den_fischkisten",
+   "raum": "kai",
+   "x": 20.5,
+   "y": 16.5,
+   "name": "an den Fischkisten"
+  },
+  {
+   "id": "kai_ost",
+   "raum": "kai",
+   "x": 27.5,
+   "y": 17.5,
+   "name": "am östlichen Kai"
+  },
+  {
+   "id": "an_der_kaibank",
+   "raum": "kai",
+   "x": 29.5,
+   "y": 18.5,
+   "name": "an der Bank mit Blick aufs Wasser"
+  },
+  {
+   "id": "am_lieferwagen_hafen",
+   "raum": "kai",
+   "x": 35.5,
+   "y": 17.5,
+   "name": "am Lieferwagen"
+  },
+  {
+   "id": "an_den_postkarten",
+   "raum": "kai",
+   "x": 11.5,
+   "y": 16.5,
+   "name": "am Ständer mit den Postkarten"
+  },
+  {
+   "id": "am_kaibriefkasten",
+   "raum": "kai",
+   "x": 5.5,
+   "y": 16.5,
+   "name": "am gelben Briefkasten"
+  },
+  {
+   "id": "an_der_kaikante",
+   "raum": "kai",
+   "x": 26.5,
+   "y": 19.5,
+   "name": "an der Kaikante"
+  },
+  {
+   "id": "auf_der_bruecke_hafen",
+   "raum": "ponton",
+   "x": 9.5,
+   "y": 21.5,
+   "name": "unten an der Brücke"
+  },
+  {
+   "id": "an_der_pegeluhr",
+   "raum": "ponton",
+   "x": 12.5,
+   "y": 22.5,
+   "name": "an der Pegeluhr"
+  },
+  {
+   "id": "am_losen_tau",
+   "raum": "ponton",
+   "x": 10.5,
+   "y": 24.5,
+   "name": "am losen Tau"
+  },
+  {
+   "id": "an_der_fruehbank",
+   "raum": "ponton",
+   "x": 14.5,
+   "y": 23.5,
+   "name": "an der Bank für Frühaufsteher"
+  },
+  {
+   "id": "an_den_schwimmwesten",
+   "raum": "ponton",
+   "x": 3.5,
+   "y": 24.5,
+   "name": "an der Kiste mit den Schwimmwesten"
+  },
+  {
+   "id": "an_der_laufplanke",
+   "raum": "ponton",
+   "x": 19.5,
+   "y": 23.5,
+   "name": "vor der Laufplanke"
+  },
+  {
+   "id": "am_steuerrad",
+   "raum": "barkasse",
+   "x": 32.5,
+   "y": 23.5,
+   "name": "am Steuerrad"
+  },
+  {
+   "id": "am_fruehstueckstisch",
+   "raum": "barkasse",
+   "x": 27.5,
+   "y": 24.5,
+   "name": "am Frühstückstisch"
+  },
+  {
+   "id": "an_der_maschine",
+   "raum": "barkasse",
+   "x": 30.5,
+   "y": 24.5,
+   "name": "an der Klappe zur Maschine"
+  },
+  {
+   "id": "am_bug",
+   "raum": "barkasse",
+   "x": 33.5,
+   "y": 22.5,
+   "name": "an der Schiffsglocke"
+  },
+  {
+   "id": "am_heck",
+   "raum": "barkasse",
+   "x": 23.5,
+   "y": 23.5,
+   "name": "am Heck"
+  },
+  {
+   "id": "an_den_decken",
+   "raum": "barkasse",
+   "x": 23.5,
+   "y": 22.5,
+   "name": "an der Truhe mit den Decken"
+  },
+  {
+   "id": "an_der_reling",
+   "raum": "barkasse",
+   "x": 28.5,
+   "y": 22.5,
+   "name": "an der Reling"
+  },
+  {
+   "id": "am_teetisch",
+   "raum": "speicherboden",
+   "x": 27.5,
+   "y": 5.5,
+   "name": "an Rahimis Teetisch"
+  },
+  {
+   "id": "an_milos_lager",
+   "raum": "speicherboden",
+   "x": 23.5,
+   "y": 3.5,
+   "name": "an Milos Schlafplatz"
+  },
+  {
+   "id": "an_jettes_lager",
+   "raum": "speicherboden",
+   "x": 26.5,
+   "y": 4.5,
+   "name": "an Jettes Schlafplatz"
+  },
+  {
+   "id": "speichermitte",
+   "raum": "speicherboden",
+   "x": 25.5,
+   "y": 4.5,
+   "name": "mitten im Schlaflager"
+  },
+  {
+   "id": "an_den_rollen",
+   "raum": "speicherboden",
+   "x": 21.5,
+   "y": 2.5,
+   "name": "an den Teppichrollen"
+  },
+  {
+   "id": "an_den_loechern",
+   "raum": "kai",
+   "x": 5.5,
+   "y": 16.5,
+   "name": "an den vier Löchern"
+  },
+  {
+   "id": "am_kaibaum",
+   "raum": "kai",
+   "x": 18.5,
+   "y": 18.5,
+   "name": "am Weihnachtsbaum"
+  },
+  {
+   "id": "an_der_karre",
+   "raum": "kai",
+   "x": 24.5,
+   "y": 16.5,
+   "name": "an der Sackkarre"
+  },
+  {
+   "id": "kai_reihe_1",
+   "raum": "kai",
+   "x": 8.5,
+   "y": 18.5,
+   "name": "vorn am Kai, links"
+  },
+  {
+   "id": "kai_reihe_2",
+   "raum": "kai",
+   "x": 10.5,
+   "y": 18.5,
+   "name": "vorn am Kai"
+  },
+  {
+   "id": "kai_reihe_3",
+   "raum": "kai",
+   "x": 13.5,
+   "y": 18.5,
+   "name": "vorn am Kai, rechts"
+  },
+  {
+   "id": "an_der_werkzeugwand",
+   "raum": "werkstatt_hafen",
+   "x": 34.5,
+   "y": 9.5,
+   "name": "an der Werkzeugwand"
+  },
+  {
+   "id": "an_der_plane",
+   "raum": "barkasse",
+   "x": 28.5,
+   "y": 24.5,
+   "name": "an der Plane"
+  },
+  {
+   "id": "unter_der_leiter",
+   "raum": "barkasse",
+   "x": 29.5,
+   "y": 23.5,
+   "name": "unten an der Lotsenleiter"
+  },
+  {
+   "id": "an_der_reling_schiff",
+   "raum": "frachtschiff",
+   "x": 28.5,
+   "y": 27.5,
+   "name": "oben an der Reling"
+  },
+  {
+   "id": "an_der_deckswinde",
+   "raum": "frachtschiff",
+   "x": 32.5,
+   "y": 29.5,
+   "name": "an der Winde auf dem Deck"
+  },
+  {
+   "id": "am_steuerhaus",
+   "raum": "frachtschiff",
+   "x": 35.5,
+   "y": 29.5,
+   "name": "vor dem Steuerhaus"
+  },
+  {
+   "id": "deckmitte",
+   "raum": "frachtschiff",
+   "x": 24.5,
+   "y": 30.5,
+   "name": "mitten auf dem Deck"
+  }
+ ],
+ "lichtquellen": [
+  {
+   "id": "licht_hafen_winter",
+   "art": "elektrisch",
+   "name": "Lampen am ganzen Hafen",
+   "raeume": [
+    "grussstation",
+    "lotsenstube",
+    "speicherboden",
+    "zollstube",
+    "wartehalle",
+    "fischbude",
+    "rundfahrtbuero",
+    "werkstatt_hafen",
+    "kai",
+    "ponton",
+    "barkasse",
+    "frachtschiff"
+   ],
+   "an": [
+    [
+     "00:00",
+     "23:59:59"
+    ]
+   ]
+  }
+ ],
+ "luftzug": [],
+ "geraeusch": {
+  "regel": "Durch offene Türen hört man sich.",
+  "nachbarn": [
+   [
+    "wartehalle",
+    "grussstation"
+   ],
+   [
+    "grussstation",
+    "lotsenstube"
+   ],
+   [
+    "fischbude",
+    "lotsenstube"
+   ],
+   [
+    "rundfahrtbuero",
+    "speicherboden"
+   ],
+   [
+    "speicherboden",
+    "zollstube"
+   ],
+   [
+    "werkstatt_hafen",
+    "zollstube"
+   ],
+   [
+    "wartehalle",
+    "fischbude"
+   ],
+   [
+    "wartehalle",
+    "kai"
+   ],
+   [
+    "fischbude",
+    "kai"
+   ],
+   [
+    "rundfahrtbuero",
+    "kai"
+   ],
+   [
+    "werkstatt_hafen",
+    "kai"
+   ],
+   [
+    "kai",
+    "ponton"
+   ],
+   [
+    "ponton",
+    "barkasse"
+   ],
+   [
+    "barkasse",
+    "frachtschiff"
+   ]
+  ],
+  "geschlossen": []
+ }
+}

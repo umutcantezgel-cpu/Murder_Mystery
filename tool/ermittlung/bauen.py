@@ -324,6 +324,20 @@ def handgriff(d, b, felder, kapitel):
                 {'hoer': titel(t), 'text': zusammen(d, zeilen) if zeilen else ''} if t.typ == 'klopft' else {'worte': [
                     {'wort': titel(w), 'text': zusammen(d, w.worte_text('')) if w.worte_text('') else ''} | {k: wert(v) for k, v in w.werte.items()} for w in t.kinder]})
             continue
+        if t.typ in ('sende', 'lies') and szene['handgriff'] == 'blinken':
+            # `blinken`: `+sende` (alle Lampen) oder `+lies` (das Schiff), je mit `# WORT` und dem, was danach geschieht
+            for wort in (titel(t), d.en[titel(t)]):
+                if not re.fullmatch('[A-Z]{1,6}', wort):
+                    raise Fehler(f'Zeile {t.nr}: „{wort}“ lässt sich nicht blinken (nur Großbuchstaben, höchstens sechs)')
+            szene.setdefault('schritte', []).append({t.typ: titel(t)} | ({'text': zusammen(d, zeilen)} if zeilen else {}))
+            continue
+        if t.typ in ('spruch', 'fehler') and szene['handgriff'] == 'knoten':
+            # `knoten`: `+spruch` mit drei Zeilen `- `, `+fehler teich`, `+fehler baeume`, `+fehler selbst` mit einem Satz
+            if t.typ == 'spruch':
+                szene['spruch'] = t.worte_text('-')
+            else:
+                szene.setdefault('fehler', []).append({'id': t.id, 'text': zusammen(d, zeilen)})
+            continue
         if t.typ in ('bild', 'pol', 'richtung') and szene['handgriff'] == 'sterne':
             # `sterne`: `+bild wagen`, `+pol` oder `+richtung sued`, je mit `# Name`, dem Text danach und bei der Richtung `! `, warum eine andere nicht stimmt
             if t.typ == 'bild' and t.id not in STERNBILDER:
@@ -497,6 +511,8 @@ def handgriff(d, b, felder, kapitel):
     if szene['handgriff'] == 'befragen':
         # Womit die Person zu erzählen anfängt.
         szene['satz'] = szene.pop('ende')
+    if szene['handgriff'] == 'knoten' and (len(szene.get('spruch', [])) != 3 or {f['id'] for f in szene.get('fehler', [])} != {'teich', 'baeume', 'selbst'}):
+        raise Fehler(f'Zeile {b.nr}: der Knoten braucht `+spruch` mit drei Zeilen und `+fehler` für teich, baeume und selbst')
     if szene['handgriff'] == 'rohrpost':
         wege = rohrpost(szene)
         if len(wege) != 1:
@@ -932,7 +948,7 @@ def main():
         figuren = json.loads((ort / 'figuren.json').read_text(encoding='utf-8'))
         kennungen = {x['id'] for x in alle_figuren(figuren)}
         f = pruefe(k, orte, [x['rechteck'] for x in r['rooms']], dinge, kennungen, bleibende, id_ == nur)
-        f += [f'Raum „{x}“ gibt es nicht' for x in k.get('verborgen', {}) if x not in {y['id'] for y in r['rooms']}]
+        f += [f'Weder ein Raum noch ein Möbel: „{x}“' for x in k.get('verborgen', {}) if x not in {y['id'] for y in r['rooms'] + r['einrichtung']}]
         ids = {x for x in texte(k) if re.fullmatch(r'[a-z0-9_:.=|!]+', x)}
         f += [f'Text „{t}“ sieht aus wie eine Kennung' for t in d.en if t in ids]
         for x in k.get('fakten', []):
