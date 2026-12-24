@@ -12554,4 +12554,85 @@ class LEn extends L {
 
   @override
   String get zeitung_sammel_neu => 'Open';
+
+  @override
+  String get zeitung_roman => 'The Serial Novel';
+
+  @override
+  String zeitung_roman_teil(int n, int m) {
+    return 'Part $n of $m';
+  }
+
+  @override
+  String zeitung_roman_von(String name) {
+    return 'by $name';
+  }
+
+  @override
+  String get zeitung_roman_briefe =>
+      'Three letters are waiting. You decide which one gets printed.';
+
+  @override
+  String get zeitung_roman_post => 'Letters to the Author';
+
+  @override
+  String get zeitung_roman_post_text =>
+      'One of them gets printed. The novel then follows it.';
+
+  @override
+  String get zeitung_roman_drucken => 'Print this one';
+
+  @override
+  String get zeitung_roman_gedruckt => 'Printed';
+
+  @override
+  String get zeitung_roman_wort =>
+      'The typesetter has dropped a word. Which one was it?';
+
+  @override
+  String get zeitung_roman_wort_erst =>
+      'The text is still missing a word. Put it in, then you can deal with the letters.';
+
+  @override
+  String get zeitung_roman_notiz => 'Author’s note';
+
+  @override
+  String get zeitung_roman_redaktion => 'From the editor';
+
+  @override
+  String get zeitung_roman_zurueck => 'Previous part';
+
+  @override
+  String get zeitung_roman_vor => 'Next part';
+
+  @override
+  String zeitung_roman_schluesse(int n, int m) {
+    return '$n of $m endings found';
+  }
+
+  @override
+  String get zeitung_roman_offen => 'Not found yet';
+
+  @override
+  String get zeitung_roman_neu => 'Start again';
+
+  @override
+  String get zeitung_roman_neu_text =>
+      'Different letters, different ending. It depends on whose letters you print most often.';
+
+  @override
+  String zeitung_roman_lohn(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n stars for your office',
+      one: '$n star for your office',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String zeitung_roman_teilen(String titel, String schluss) {
+    return '“$titel”, the novel in The Lantern, ended like this for me: $schluss. How does yours end?';
+  }
 }

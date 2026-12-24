@@ -20362,6 +20362,126 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Aufschlagen'**
   String get zeitung_sammel_neu;
+
+  /// No description provided for @zeitung_roman.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Fortsetzungsroman'**
+  String get zeitung_roman;
+
+  /// No description provided for @zeitung_roman_teil.
+  ///
+  /// In de, this message translates to:
+  /// **'Teil {n} von {m}'**
+  String zeitung_roman_teil(int n, int m);
+
+  /// No description provided for @zeitung_roman_von.
+  ///
+  /// In de, this message translates to:
+  /// **'von {name}'**
+  String zeitung_roman_von(String name);
+
+  /// No description provided for @zeitung_roman_briefe.
+  ///
+  /// In de, this message translates to:
+  /// **'Drei Briefe liegen bereit. Du entscheidest, welcher gedruckt wird.'**
+  String get zeitung_roman_briefe;
+
+  /// No description provided for @zeitung_roman_post.
+  ///
+  /// In de, this message translates to:
+  /// **'Post für die Autorin'**
+  String get zeitung_roman_post;
+
+  /// No description provided for @zeitung_roman_post_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Einer wird abgedruckt. Danach richtet sich, wie es weitergeht.'**
+  String get zeitung_roman_post_text;
+
+  /// No description provided for @zeitung_roman_drucken.
+  ///
+  /// In de, this message translates to:
+  /// **'Abdrucken'**
+  String get zeitung_roman_drucken;
+
+  /// No description provided for @zeitung_roman_gedruckt.
+  ///
+  /// In de, this message translates to:
+  /// **'Abgedruckt'**
+  String get zeitung_roman_gedruckt;
+
+  /// No description provided for @zeitung_roman_wort.
+  ///
+  /// In de, this message translates to:
+  /// **'Dem Setzer ist ein Wort heruntergefallen. Welches war es?'**
+  String get zeitung_roman_wort;
+
+  /// No description provided for @zeitung_roman_wort_erst.
+  ///
+  /// In de, this message translates to:
+  /// **'Im Text fehlt noch ein Wort. Setz es ein, dann geht die Post weiter.'**
+  String get zeitung_roman_wort_erst;
+
+  /// No description provided for @zeitung_roman_notiz.
+  ///
+  /// In de, this message translates to:
+  /// **'Anmerkung der Autorin'**
+  String get zeitung_roman_notiz;
+
+  /// No description provided for @zeitung_roman_redaktion.
+  ///
+  /// In de, this message translates to:
+  /// **'Aus der Redaktion'**
+  String get zeitung_roman_redaktion;
+
+  /// No description provided for @zeitung_roman_zurueck.
+  ///
+  /// In de, this message translates to:
+  /// **'Voriger Teil'**
+  String get zeitung_roman_zurueck;
+
+  /// No description provided for @zeitung_roman_vor.
+  ///
+  /// In de, this message translates to:
+  /// **'Nächster Teil'**
+  String get zeitung_roman_vor;
+
+  /// No description provided for @zeitung_roman_schluesse.
+  ///
+  /// In de, this message translates to:
+  /// **'{n} von {m} Schlüssen gefunden'**
+  String zeitung_roman_schluesse(int n, int m);
+
+  /// No description provided for @zeitung_roman_offen.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch nicht gefunden'**
+  String get zeitung_roman_offen;
+
+  /// No description provided for @zeitung_roman_neu.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch einmal von vorn'**
+  String get zeitung_roman_neu;
+
+  /// No description provided for @zeitung_roman_neu_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Andere Briefe, anderer Schluss. Es kommt darauf an, wen du am häufigsten druckst.'**
+  String get zeitung_roman_neu_text;
+
+  /// No description provided for @zeitung_roman_lohn.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, one{{n} Stern für dein Büro} other{{n} Sterne für dein Büro}}'**
+  String zeitung_roman_lohn(int n);
+
+  /// No description provided for @zeitung_roman_teilen.
+  ///
+  /// In de, this message translates to:
+  /// **'„{titel}“, der Roman aus dem Laternenboten, hat bei mir diesen Schluss: {schluss}. Und bei dir?'**
+  String zeitung_roman_teilen(String titel, String schluss);
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {
