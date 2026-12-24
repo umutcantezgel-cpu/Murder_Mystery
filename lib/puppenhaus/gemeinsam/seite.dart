@@ -11,6 +11,7 @@ import '../../ermittlung/gemeinsam/runde.dart';
 import '../../ermittlung/gemeinsam/teile.dart';
 import '../../ermittlung/gemeinsam/zugfolge.dart';
 import '../../geraet/wach_bleiben.dart';
+import '../../geschichte/abzeichen.dart';
 import '../../klang/klang.dart';
 import '../../l10n/lookup.dart';
 import '../../meta/meta_store.dart';
@@ -146,8 +147,16 @@ class _TischState extends State<_Tisch> {
     _hole();
     _meta.merkeErmittlung(rundenPlatz(_lauf.id), _lage.phase == Diebesphase.ende ? null : {'runde': {'lauf': _lauf.lauf}, 'zuege': _folge!.alsJson()});
     if (vorher != _lage.phase) Klang.instanz.spiele(_lage.phase == Diebesphase.ende ? 'erfolg' : 'blatt', laut: 0.7);
+    _amEnde();
     _stelleUhr();
     setState(() {});
+  }
+
+  Set<Abzeichen> _abzeichen = const {};
+  void _amEnde() {
+    if (_lage.phase == Diebesphase.ende && _lage.naechte.any((x) => x.von == _ich)) {
+      _abzeichen = {..._abzeichen, ...neueAbzeichen(_meta, () => _meta.setzeGeschichte(Abzeichen.reihum.tat))};
+    }
   }
 
   /// Zählt für alle herunter; wer die Liste führt, schließt die Nacht, sobald die Zeit um ist.
@@ -391,6 +400,7 @@ class _TischState extends State<_Tisch> {
           Wrap(spacing: MMass.s12, children: [for (final v in vorn) _bild(v, breit ? 150 : 104, zeichen: Icons.star_rounded)]),
           const SizedBox(height: MMass.s16),
           _tabelle(),
+          if (_abzeichen.isNotEmpty) Padding(padding: const EdgeInsets.only(top: MMass.s24), child: AbzeichenZeilen(_abzeichen)),
         ],
       ),
     );

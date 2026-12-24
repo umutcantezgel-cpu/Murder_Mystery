@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mordakte/geschichte/abzeichen.dart';
 import 'package:mordakte/l10n/lookup.dart';
 import 'package:mordakte/meta/meta_store.dart';
 import 'package:mordakte/party/teilen.dart';
@@ -101,6 +102,25 @@ void main() {
     await t.tap(find.text('Cora'));
     await t.pump(const Duration(milliseconds: 300));
     expect(find.text('Um zehn: Wohin gehst du?'), findsOneWidget);
+  });
+
+  testWidgets('Sieben Tage hintereinander geben ein Abzeichen, und es bleibt auch nach einer Lücke', (t) async {
+    Nachtkalender.uhr = () => DateTime(2027, 1, 10);
+    addTearDown(() => Nachtkalender.uhr = DateTime.now);
+    final stand = MetaStore.memory();
+    for (var tag = 4; tag < 10; tag++) {
+      stand.merkeNacht(Nachtkalender.kennung(DateTime(2027, 1, tag)), 2);
+    }
+    await zeige(t, const PuppenhausSeite(zurueck: '/', tag: 'heute'), stand: stand);
+    await tippe(t, 'phaus-wer');
+    await tippe(t, 'dieb-${welt.nachtVom(DateTime(2027, 1, 10))!.dieb}');
+    await t.pump(const Duration(seconds: 6));
+    expect(find.text('Neues Abzeichen'), findsOneWidget);
+    expect(find.text('Lichterkette'), findsOneWidget);
+    Nachtkalender.uhr = () => DateTime(2027, 2, 1);
+    expect(abzeichenStand(stand, kapitel: const [])[Abzeichen.lichter], (da: 7, von: 7));
+    expect(abzeichenStand(stand, kapitel: const [])[Abzeichen.puppen], (da: 7, von: 10));
+    expect(abzeichenStand(stand, kapitel: const [])[Abzeichen.zimmer], (da: 0, von: 96));
   });
 
   testWidgets('Die Nacht des Tages: aus dem Link lösen, Serie sehen, Ergebnis verschicken, im Kalender brennt Licht', (t) async {

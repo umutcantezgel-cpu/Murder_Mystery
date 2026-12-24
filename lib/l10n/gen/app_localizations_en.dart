@@ -8298,6 +8298,32 @@ class LEn extends L {
   String get phaus_runde_zeit_um => 'not solved';
 
   @override
+  String get abzeichen_puppen => 'Playing with Dolls';
+
+  @override
+  String get abzeichen_puppen_text => 'Solve ten nights in the dollhouse.';
+
+  @override
+  String get abzeichen_zimmer => 'Every Lamp Lit';
+
+  @override
+  String get abzeichen_zimmer_text => 'Solve every night in all six houses.';
+
+  @override
+  String get abzeichen_lichter => 'String of Lights';
+
+  @override
+  String get abzeichen_lichter_text =>
+      'Solve the night of the day seven days in a row.';
+
+  @override
+  String get abzeichen_reihum => 'Thief among Friends';
+
+  @override
+  String get abzeichen_reihum_text =>
+      'Play “Thieves in Turn” with others to the end.';
+
+  @override
   String get phaus_tag_titel => 'Night of the day';
 
   @override

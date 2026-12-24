@@ -26,19 +26,20 @@ const roh = path.join(repo, 'build/store-bilder/roh');
 
 // Kein Ende und keine Auflösung: Sie zeigen den Täter.
 // `akte` gibt Raum und Farben des Hintergrunds. In den Titeln steht der Teil hinter | auf dem schrägen Balken.
-// {kapitel}, {stunden} und {akten} kommen aus den Inhalten.
+// {kapitel}, {stunden} und {akten} kommen aus den Inhalten, die ersten zwei abgerundet: So
+// bleiben die Bilder wahr, wenn Kapitel dazukommen. `raum` nennt eine andere Kulisse als die der Akte.
 // Google Play nimmt je Gerät nur acht Bilder, der App Store zehn: Die letzten beiden gibt es nur dort.
 const motive = [
   { id: 'verhoer', akte: 'ravensmoor', de: ['Ein Satz ist|gelogen', 'Hör zu, sieh ins Gesicht, widersprich'], en: ['One line|is a lie', 'Listen, watch the face, object'] },
   { id: 'wand', akte: 'nachtexpress', de: ['Häng alles|an die Wand', 'Zieh Fäden zwischen allem, was zusammengehört'], en: ['Build your|case wall', 'Pull threads between clues that belong together'] },
   { id: 'karte', akte: 'siegel', de: ['Geh durch|den Tatort', '{akten} Schauplätze, jeder Raum zum Durchsuchen'], en: ['Walk the|crime scene', '{akten} locations, every room yours to search'] },
-  { id: 'geschichte', akte: 'gewoelbe', de: ['Eine große|Geschichte', '{kapitel} Kapitel, über {stunden} Stunden Ermittlung'], en: ['One long|story', '{kapitel} chapters, over {stunden} hours of detective work'] },
+  { id: 'geschichte', akte: 'gewoelbe', de: ['Eine große|Geschichte', 'Mehr als {kapitel} Kapitel, über {stunden} Stunden'], en: ['One long|story', 'More than {kapitel} chapters, over {stunden} hours'] },
+  { id: 'altstadt', akte: 'altstadt', raum: 'altstadt_1', de: ['Eine Stadt|voller Geheimnisse', 'Umsehen, nachgehen, beschatten, einsteigen'], en: ['A town|full of secrets', 'Look around, follow, shadow, sneak in'] },
+  { id: 'puppenhaus', akte: 'puppenhaus', raum: 'puppenhaus_1', de: ['Eine Puppe|lügt', '96 Nächte zum Knobeln, dazu jeden Tag eine neue'], en: ['One doll|is lying', '96 nights to puzzle out, and a new one every day'] },
   { id: 'rollen', akte: 'schlosskeller', de: ['Einer von|euch war es', 'Der Krimi-Abend für 4 bis 20 Personen'], en: ['One of you|did it', 'A murder mystery night for 4 to 20'] },
   { id: 'gemeinsam', akte: 'nachtexpress', de: ['Ermittelt|zusammen', 'Zu zweit bis zu viert, jeder am eigenen Gerät'], en: ['Solve it|together', 'Two to four players, each on their own device'] },
   { id: 'scheibe', akte: 'abendfrieden', de: ['Knack|den Code', 'Schlösser, Geheimschriften, Rätsel zum Anfassen'], en: ['Crack|the code', 'Locks, ciphers and puzzles you can touch'] },
   { id: 'start', akte: 'blue_palm', de: ['{Akten} Akten.|Jede lösbar', 'Such dir einen Fall aus'], en: ['{Akten} cases.|All solvable', 'Pick your next case'] },
-  { id: 'kartei', akte: 'ravensmoor', de: ['Vergiss|kein Wort', 'Alle Gespräche zum Nachlesen und Nachhören'], en: ['Miss|nothing', 'Reread and replay every conversation'] },
-  { id: 'tagesfall', akte: 'siegel', de: ['Jeden Tag|ein neuer Fall', 'Drei Aussagen, eine kann nicht stimmen'], en: ['A new case|every day', 'Three statements, one can’t be true'] },
 ];
 // `kopf` ist der Anteil der Höhe für die Überschrift; das Gerät füllt den Rest und läuft unten aus dem Bild.
 const formate = [
@@ -77,7 +78,7 @@ async function setzen(browser) {
   const fuelle = (text, sprache) => text
     .replace('{Akten}', satz.zahlwort(zahlen.akten, sprache))
     .replace('{akten}', satz.zahlwort(zahlen.akten, sprache))
-    .replace('{kapitel}', zahlen.kapitel)
+    .replace('{kapitel}', Math.floor((zahlen.kapitel - 1) / 10) * 10)
     .replace('{stunden}', Math.floor(zahlen.stunden / 5) * 5);
   // Sonst bleiben Bilder liegen, deren Motiv es nicht mehr gibt.
   for (const laden of ['appstore', 'play']) await fs.rm(path.join(ausgabe, laden), { recursive: true, force: true });
@@ -94,7 +95,7 @@ async function setzen(browser) {
           kopf: f.kopf,
           farben: satz.farben[m.akte],
           titel: m[sprache].map((t) => fuelle(t, sprache)),
-          raum: await satz.bild(`assets/kulissen/${m.akte}_3.webp`),
+          raum: await satz.bild(`assets/kulissen/${m.raum ?? `${m.akte}_3`}.webp`),
           schirm: await satz.bild(path.join(roh, `${f.geraet}-${m.id}-${sprache}.png`)),
         });
         const ziel = path.join(ausgabe, f.ziel(ordner, String(i + 1).padStart(2, '0'), m.id));

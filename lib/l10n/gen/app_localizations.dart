@@ -13885,6 +13885,54 @@ abstract class L {
   /// **'nicht gelöst'**
   String get phaus_runde_zeit_um;
 
+  /// Abzeichen fürs Puppenhaus
+  ///
+  /// In de, this message translates to:
+  /// **'Puppenspiel'**
+  String get abzeichen_puppen;
+
+  /// Abzeichen fürs Puppenhaus
+  ///
+  /// In de, this message translates to:
+  /// **'Löse im Puppenhaus zehn Nächte.'**
+  String get abzeichen_puppen_text;
+
+  /// Abzeichen fürs Puppenhaus
+  ///
+  /// In de, this message translates to:
+  /// **'Alle Lampen an'**
+  String get abzeichen_zimmer;
+
+  /// Abzeichen fürs Puppenhaus
+  ///
+  /// In de, this message translates to:
+  /// **'Löse alle Nächte in allen sechs Häusern.'**
+  String get abzeichen_zimmer_text;
+
+  /// Abzeichen fürs Puppenhaus
+  ///
+  /// In de, this message translates to:
+  /// **'Lichterkette'**
+  String get abzeichen_lichter;
+
+  /// Abzeichen fürs Puppenhaus
+  ///
+  /// In de, this message translates to:
+  /// **'Löse an sieben Tagen hintereinander die Nacht des Tages.'**
+  String get abzeichen_lichter_text;
+
+  /// Abzeichen fürs Puppenhaus
+  ///
+  /// In de, this message translates to:
+  /// **'Dieb unter Freunden'**
+  String get abzeichen_reihum;
+
+  /// Abzeichen fürs Puppenhaus
+  ///
+  /// In de, this message translates to:
+  /// **'Spiel „Reihum der Dieb“ mit anderen bis zum Ende.'**
+  String get abzeichen_reihum_text;
+
   /// Puppenhaus: jeden Tag eine Nacht, Überschrift
   ///
   /// In de, this message translates to:
