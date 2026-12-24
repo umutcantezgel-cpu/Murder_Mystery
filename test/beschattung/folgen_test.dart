@@ -85,4 +85,20 @@ void main() {
     expect(g.tippen(g.wegweiser.first.mitte), isTrue);
     expect(g.gefolgt.value, isTrue);
   });
+
+  test('Geschieht etwas, meldet sich die Kamera, bis das Bild gemacht ist', () {
+    final a = auftraege().first, s = a.abschnitte.first, zettel = <String>[];
+    final k = StrassenKarte(stadtDaten(wetter: s.wetter ?? a.wetter, zeit: s.zeit ?? a.zeit), a, onEnde: (_) {}, onHinweis: zettel.add);
+    addTearDown(k.dispose);
+    final g = MordakteGame(session: k)..onGameResize(Vector2(1280, 720));
+    lauf(k, g, 3);
+    g.tippen(g.worldToScreen(k.gang.ziel.x, k.gang.ziel.y, 0.8));
+    expect(k.lohntBild, isFalse);
+    for (var i = 0; i < 1800 && !k.lohntBild && k.gang.ende == null; i++) {
+      g.update(1 / 30);
+    }
+    expect(k.lohntBild, isTrue);
+    expect(zettel, hasLength(1));
+    expect(k.gang.ziel.moment, a.augenblicke.keys.first);
+  });
 }

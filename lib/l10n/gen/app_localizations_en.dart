@@ -9654,4 +9654,8 @@ class LEn extends L {
   String welt_hilfe_folgen_handy(String name) {
     return 'Tap $name to follow at a safe distance.';
   }
+
+  @override
+  String get beschattung_jetzt_bild =>
+      'Something is going on. Raise the camera!';
 }

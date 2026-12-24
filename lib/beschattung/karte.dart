@@ -155,6 +155,29 @@ class StrassenKarte extends Strassenszene implements SzenenVerfolgung {
       if (a.abschnitt == abschnittNr && (a.leute[abschnitt.ziel.id] ?? 0) >= 2) a.ort,
   };
 
+  /// Geschieht gerade etwas vor den Augen des Detektivs, von dem noch ein gutes Bild fehlt?
+  bool get lohntBild => _lohnt;
+  bool _lohnt = false;
+  final Set<String> _angesagt = {};
+
+  void _pruefeAugenblick() {
+    String? was;
+    if (gang.film > 0) {
+      for (final l in leute.values) {
+        final m = l.moment;
+        if (m == null || gang.guete(l, detektivX, detektivY) < 1) continue;
+        if (!aufnahmen.any((a) => (a.augenblicke[m] ?? 0) >= 2)) was = m;
+      }
+    }
+    if ((was != null) == _lohnt) return;
+    _lohnt = was != null;
+    if (was != null && _angesagt.add(was)) {
+      Klang.instanz.spiele('nadelstich', laut: 0.6, tonhoehe: 1.2);
+      onHinweis?.call(oberflaeche.beschattung_jetzt_bild);
+    }
+    melde();
+  }
+
   /// Drückt ab. `null`: Der Film ist voll.
   @override
   Aufnahme? loeseAus(ui.Rect rahmen) {
@@ -308,6 +331,7 @@ class StrassenKarte extends Strassenszene implements SzenenVerfolgung {
   void szenenSchritt(double sekunden) {
     if (entsorgt || still) return;
     gang.blickDetektiv = detektivBlick;
+    _pruefeAugenblick();
     if (abschnitt.art == AbschnittArt.fuehren && gang.ziel.folgt) {
       if (_hin case final h? when gang.imBlick && dist(h.$1, h.$2, detektivX, detektivY) < 1.7 && dist(h.$1, h.$2, gang.ziel.x, gang.ziel.y) < 9) gang.rufe(abschnitt.ziel.folgtBis ?? '');
     }

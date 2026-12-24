@@ -2882,5 +2882,6 @@
   "welt_hilfe_tun_pc": "Click on a person or a round marker to deal with it. When you stand next to it, you can also press:",
   "welt_hilfe_tun_handy": "Tap a person or a round marker to deal with it.",
   "welt_hilfe_folgen_pc": "Click on {name} to follow at a safe distance.",
-  "welt_hilfe_folgen_handy": "Tap {name} to follow at a safe distance."
+  "welt_hilfe_folgen_handy": "Tap {name} to follow at a safe distance.",
+  "beschattung_jetzt_bild": "Something is going on. Raise the camera!"
 }

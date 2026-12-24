@@ -8832,5 +8832,7 @@
   "welt_hilfe_folgen_pc": "Klick auf {name}, und du gehst mit etwas Abstand hinterher.",
   "@welt_hilfe_folgen_pc": {"description": "Hinweis in einer Beschattung am PC, wie man jemandem folgt", "placeholders": {"name": {"type": "String"}}},
   "welt_hilfe_folgen_handy": "Tipp auf {name}, und du gehst mit etwas Abstand hinterher.",
-  "@welt_hilfe_folgen_handy": {"description": "Hinweis in einer Beschattung am Handy, wie man jemandem folgt", "placeholders": {"name": {"type": "String"}}}
+  "@welt_hilfe_folgen_handy": {"description": "Hinweis in einer Beschattung am Handy, wie man jemandem folgt", "placeholders": {"name": {"type": "String"}}},
+  "beschattung_jetzt_bild": "Da geschieht etwas. Heb die Kamera!",
+  "@beschattung_jetzt_bild": {"description": "Zettel, wenn in einer Beschattung etwas geschieht, das ein Foto wert ist"}
 }

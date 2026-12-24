@@ -16144,6 +16144,12 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Tipp auf {name}, und du gehst mit etwas Abstand hinterher.'**
   String welt_hilfe_folgen_handy(String name);
+
+  /// Zettel, wenn in einer Beschattung etwas geschieht, das ein Foto wert ist
+  ///
+  /// In de, this message translates to:
+  /// **'Da geschieht etwas. Heb die Kamera!'**
+  String get beschattung_jetzt_bild;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

@@ -9696,4 +9696,7 @@ class LDe extends L {
   String welt_hilfe_folgen_handy(String name) {
     return 'Tipp auf $name, und du gehst mit etwas Abstand hinterher.';
   }
+
+  @override
+  String get beschattung_jetzt_bild => 'Da geschieht etwas. Heb die Kamera!';
 }

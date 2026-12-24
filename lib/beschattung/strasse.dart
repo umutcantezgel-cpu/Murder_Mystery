@@ -246,7 +246,7 @@ class StrassenSpielState extends State<StrassenSpiel> with WidgetsBindingObserve
           rechts: [
             _Lage(karte),
             if (amPc) ...[
-              KopfKnopf(key: const ValueKey('kamera'), icon: Icons.photo_camera_rounded, text: kameraText, kurz: l.beschattung_kamera, zahl: karte.film, taste: 'C', pad: 'X', onTap: kamera),
+              KopfKnopf(key: const ValueKey('kamera'), icon: Icons.photo_camera_rounded, text: kameraText, kurz: l.beschattung_kamera, zahl: karte.film, an: karte.lohntBild, taste: 'C', pad: 'X', onTap: kamera),
               if (!karte.umgezogen)
                 KopfKnopf(key: const ValueKey('mantel'), icon: Icons.checkroom_rounded, text: l.beschattung_mantel, kurz: l.beschattung_umziehen, taste: 'M', pad: 'Y', onTap: mantel),
             ],
@@ -256,7 +256,7 @@ class StrassenSpielState extends State<StrassenSpiel> with WidgetsBindingObserve
           Positioned(
             right: 24 + 10,
             bottom: 24 + 88 + MMass.s16,
-            child: SafeArea(child: RundKnopf(key: const ValueKey('kamera'), icon: Icons.photo_camera_rounded, text: kameraText, gross: true, zahl: karte.film, onTap: kamera)),
+            child: SafeArea(child: RundKnopf(key: const ValueKey('kamera'), icon: Icons.photo_camera_rounded, text: kameraText, gross: true, zahl: karte.film, an: karte.lohntBild, onTap: kamera)),
           ),
           if (!karte.umgezogen)
             Positioned(
