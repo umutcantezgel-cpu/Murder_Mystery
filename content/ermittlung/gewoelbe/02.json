@@ -1226,6 +1226,12 @@
       "x": 14,
       "y": 24,
       "gross": 0.8
+     },
+     {
+      "was": "wachslache",
+      "x": 56,
+      "y": 58,
+      "gross": 0.95
      }
     ],
     "funde": [
@@ -1240,20 +1246,20 @@
       "text": "Eine ganze Reihe, wie von einem Pinsel geschleudert. Jemand hat den Kerzenständer geschwungen, als die Kerzen gerade erst aus waren."
      },
      {
-      "was": "absatzabdruck",
+      "was": "stollenluecke",
       "x": 56,
       "y": 58,
-      "gross": 1.2,
+      "gross": 1.6,
       "sicht": "lampe",
       "id": "absatz",
       "name": "Der Abdruck eines Absatzes",
       "text": "Stollenprofil, tief und klar. Das Wachs war noch flüssig, als jemand hineintrat. Auf diesem Stein dauert das nur Sekunden."
      },
      {
-      "was": "kratzer",
-      "x": 66,
-      "y": 66,
-      "gross": 0.4,
+      "was": "glattstelle",
+      "x": 53,
+      "y": 60,
+      "gross": 0.8,
       "sicht": "lupe",
       "id": "luecke",
       "name": "Eine Lücke im Profil",

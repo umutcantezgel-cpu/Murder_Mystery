@@ -217,11 +217,11 @@
         "werkzeuge": ["lampe", "uv"],
         "funde": [
           {"id": "puder", "was": "pulver", "x": 24, "y": 56, "gross": 1.6, "farbe": "F4DCD6", "name": "Etwas Puder", "text": "Es liegt auf der Fensterbank."},
-          {"id": "absatz", "was": "absatzabdruck", "x": 46, "y": 56, "fakt": "f_k_dale", "sicht": "lampe", "gross": 1.6, "dreh": 20, "name": "Ein Absatz", "text": "Er stammt von einem Cowboystiefel."},
+          {"id": "absatz", "was": "cowboyabsatz", "x": 46, "y": 56, "fakt": "f_k_dale", "sicht": "lampe", "gross": 1.6, "dreh": 20, "name": "Ein Absatz", "text": "Er stammt von einem Cowboystiefel."},
           {"id": "hand", "was": "handabdruck", "x": 66, "y": 34, "fakt": "f_k_dale", "sicht": "uv", "gross": 1.3, "farbe": "BFE3FF", "name": "Ein Handabdruck", "text": "Mit einem Tattoo auf dem Handrücken."},
           {"id": "absatz2", "was": "absatzabdruck", "x": 56, "y": 90, "fakt": "f_k_sol", "sicht": "lampe", "gross": 1.3, "dreh": -12, "name": "Ein dünner Absatz", "text": "Er drückt sich in den Teppich unter dem Griff."},
           {"id": "hand2", "was": "handabdruck", "x": 66, "y": 34, "fakt": "f_k_sol", "sicht": "uv", "gross": 1.3, "farbe": "BFE3FF", "name": "Ein Handabdruck", "text": "Mit einem Tattoo am Handgelenk."},
-          {"id": "absatz3", "was": "absatzabdruck", "x": 40, "y": 88, "fakt": "f_k_frank", "sicht": "lampe", "gross": 1.6, "dreh": -24, "name": "Ein Absatz", "text": "Er stammt von einem Cowboystiefel."},
+          {"id": "absatz3", "was": "cowboyabsatz", "x": 40, "y": 88, "fakt": "f_k_frank", "sicht": "lampe", "gross": 1.6, "dreh": -24, "name": "Ein Absatz", "text": "Er stammt von einem Cowboystiefel."},
           {"id": "hand3", "was": "handabdruck", "x": 89, "y": 34, "fakt": "f_k_frank", "sicht": "uv", "gross": 1.3, "farbe": "BFE3FF", "name": "Ein Handabdruck", "text": "Mit einem breiten Ehering."},
           {"id": "nass", "was": "fleck", "x": 58, "y": 34, "ohne": ["f_k_dale", "f_k_sol", "f_k_frank"], "gross": 1.1, "farbe": "A9C4CC", "name": "Regenwasser", "text": "Griff und Vorhang sind nass."}
         ],

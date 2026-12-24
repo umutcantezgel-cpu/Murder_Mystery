@@ -721,7 +721,7 @@ $ handgriff: "nahaufnahme"
 $ grund: "fliesen"
 $ grundfarbe: "cfd8d2"
 $ licht: "dunkel"
-+fund absatz was=absatzabdruck x=44 y=58 gross=1.4 dreh=-12 sicht=lampe
++fund absatz was=cowboyabsatz x=44 y=58 gross=1.8 dreh=-12 sicht=lampe
 # Ein schräger Absatz
 = A slanted heel
 Schmal und nach hinten abgeschrägt. An der Außenkante ist er rund gelaufen. Diese Stiefel haben schon viele Böden gesehen.
