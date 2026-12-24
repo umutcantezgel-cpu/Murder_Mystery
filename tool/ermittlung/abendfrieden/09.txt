@@ -412,12 +412,25 @@ Unter dem letzten Namen ist noch eine Zeile gezogen. Sie glänzt im flachen Lich
 „Das hat mich fünf Monate lang gestört“, sagt Jutta. „Eine leere Zeile. So etwas unterschreibt man doch nicht.“
 = “That bothered me for five months,” says Jutta. “An empty line. You don’t sign a thing like that.”
 
-@raetsel r_urkunde art=reihe
+@raetsel r_urkunde art=handgriff
 # Neun Stücke, ein Satz
 = Nine pieces, one text
+Füge die neun Stücke zusammen.
+= Put the nine pieces together.
+? Es sind drei Sätze. Der erste beginnt mit einem Wort auf Brandts eigenem Bild.
+= There are three sentences. The first begins with a word on Brandt’s own picture.
+? Wir lügen nie. Wir schneiden nur. Was wir weglassen, ist …
+= We never lie. We only cut. What we leave out is …
+? Der letzte Satz: Jede Leitung wählt die nächste, und zwar unter denen, die es sahen.
+= The last sentence: each Keeper chooses the next, and does so from those who saw.
+! Jutta liest mit dem Finger mit. Beim letzten Punkt klopft sie zweimal auf den Tisch. „Aufgegangen“, sagt sie. „Leider.“
+= Jutta follows with her finger. At the last full stop she knocks twice on the table. “It comes out right,” she says. “Unfortunately.”
+$ handgriff: "streifen"
+$ bild: "urkunde"
++anfang
 Acht Rückseiten hast du abgeschrieben, die neunte liegt vor dir. Bring sie in die richtige Reihenfolge.
 = You have copied out eight backs, the ninth is lying in front of you. Get them into the right order.
-+teile
++zeilen
 Brandts Bild: „Wir …“
 = Brandt’s picture: “We …”
 Schlosskeller: „… lügen nie. Wir …“
@@ -436,14 +449,6 @@ Blue Palm: „… unter denen, die es sahen …“
 = Blue Palm: “… from those who saw …”
 Abendfrieden: „… und schwiegen.“
 = Evenrest Gardens: “… and said nothing.”
-? Es sind drei Sätze. Der erste beginnt mit einem Wort auf Brandts eigenem Bild.
-= There are three sentences. The first begins with a word on Brandt’s own picture.
-? Wir lügen nie. Wir schneiden nur. Was wir weglassen, ist …
-= We never lie. We only cut. What we leave out is …
-? Der letzte Satz: Jede Leitung wählt die nächste, und zwar unter denen, die es sahen.
-= The last sentence: each Keeper chooses the next, and does so from those who saw.
-! Jutta liest mit dem Finger mit. Beim letzten Punkt klopft sie zweimal auf den Tisch. „Aufgegangen“, sagt sie. „Leider.“
-= Jutta follows with her finger. At the last full stop she knocks twice on the table. “It comes out right,” she says. “Unfortunately.”
 
 @raetsel r_ganz art=handgriff
 # Halms ganzer Zettel

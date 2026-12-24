@@ -317,6 +317,7 @@
         "titel": "Drei Fingerspitzen",
         "auftrag": "Adelheid ist sehr vornehm. Sei es auch.",
         "satz": "Sie zieht ein schmales Heft aus dem Täschchen, als gehörte es jemand anderem. „Der letzte Abschnitt“, sagt sie. „Verzeihen Sie die Falten.“",
+        "fund": "scheckheft",
         "schritte": [
           {"art": "ton", "text": "Adelheid reicht dir die Fingerspitzen, genau drei. „Man hat mir keinen Stuhl angeboten“, sagt sie. „Und keinen Schatten.“", "miene": "ruhig", "antworten": [{"text": "Schatten ist hier leider aus.", "gut": 1, "antwort": "„So etwas hätte es bei uns nicht gegeben“, sagt sie.", "miene": "ruhig"}, {"text": "Nehmen Sie meinen Platz. Und meinen Hut als Fächer.", "gut": 2, "antwort": "Sie fächelt, erst sehr vornehm und dann wie jemand, dem wirklich heiß ist. „Himmlisch“, seufzt sie und klingt auf einmal sehr nett.", "miene": "freundlich"}, {"text": "Wir sind hier nicht im Schloss.", "gut": 0, "antwort": "„Was wissen Sie schon von Schlössern“, sagt sie, und die Brosche hebt und senkt sich.", "miene": "aergerlich"}]},
           {"art": "gesicht", "saetze": [{"text": "„Über Geld spricht man nicht.“", "miene": "ruhig"}, {"text": "„Kamele haben schönere Wimpern als Herzöge.“", "miene": "freundlich"}, {"text": "„Und ich gebe gern. Jedes Mal wieder.“", "miene": "freundlich", "verrat": "aergerlich"}], "antwort": "Der Fächer klappt zu. „Die ersten Male“, sagt sie. „Danach gibt man aus Gewohnheit. Und dann aus Ärger.“"}
@@ -331,6 +332,7 @@
         "auftrag": "Clara zeichnet dich. Halt still und frag dabei.",
         "schlussmiene": "ruhig",
         "satz": "Sie hält das Skizzenbuch fest, und dann lässt sie los. „Die letzte Seite ist nicht meine schönste“, sagt sie. „Aber die ehrlichste.“",
+        "fund": "skizzenbuch",
         "schritte": [
           {"art": "ton", "text": "„Nicht bewegen“, sagt Clara, kneift ein Auge zu und misst dich mit dem Stift. „Sie haben eine wunderbare Nase. Sie sitzt nur nicht in der Mitte.“", "miene": "freundlich", "antworten": [{"text": "Ich bin nicht zum Zeichnen hier.", "gut": 0, "antwort": "Sie zeichnet trotzdem weiter. Auf dem Bild bekommst du sehr große Ohren.", "miene": "aergerlich"}, {"text": "Dann zeichnen Sie sie ruhig dort, wo sie ist.", "gut": 2, "antwort": "„Endlich!“, ruft sie. „Alle anderen wollen immer schöner aussehen als echt.“ Sie zeichnet so schnell, dass der Stift pfeift.", "miene": "freundlich"}, {"text": "Darf ich mal sehen?", "gut": 1, "antwort": "„Erst, wenn es fertig ist“, sagt sie. „Also vielleicht nie.“", "miene": "ruhig"}]},
           {"art": "gesicht", "saetze": [{"text": "„Auf meinen Kittel kommt nie ein Tropfen Tinte.“", "miene": "ruhig"}, {"text": "„Morgens um sechs ist das Licht am schönsten.“", "miene": "freundlich"}, {"text": "„Der Professor und ich, das war wunderbare Teamarbeit.“", "miene": "freundlich", "verrat": "aergerlich"}], "antwort": "Der Stift macht einen dicken Strich quer über das Blatt. „Ich habe gezeichnet“, sagt sie. „Er war auch da.“"}
@@ -357,6 +359,7 @@
         "titel": "Streng geheim",
         "auftrag": "Pip hat etwas versprochen. Es fällt ihm sehr schwer.",
         "satz": "Er sieht sich nach allen Seiten um und stößt dabei gegen eine Lampe. „Es ist ein sehr gutes Versteck“, flüstert er. „Also, bis jetzt.“",
+        "fund": "schachfigur",
         "schritte": [
           {"art": "ton", "text": "„Idris? Welcher Idris?“, fragt Pip. Im ganzen Tal gibt es nur einen.", "miene": "erschrocken", "antworten": [{"text": "Der mit den Schachfiguren. Spielt er gut?", "gut": 2, "antwort": "„Unheimlich gut!“, platzt Pip heraus. „Ich habe noch nie …“ Er hält sich den Mund zu. Dahinter strahlt er trotzdem.", "miene": "freundlich"}, {"text": "Lügen haben kurze Beine.", "gut": 0, "antwort": "Er sieht an sich hinunter. „Meine sind eigentlich ziemlich lang“, sagt er unglücklich.", "miene": "traurig"}, {"text": "Sie wissen genau, welcher.", "gut": 1, "antwort": "„Ach, der Idris“, sagt Pip und wird rot bis zum Pflaster.", "miene": "erschrocken"}]},
           {"art": "schweigen", "text": "„Ich darf wirklich nichts sagen“, sagt er. Man sieht ihm an, dass er gleich platzt.", "miene": "misstrauisch", "sekunden": 7, "zeilen": ["„Es ist auch gar nichts Schlimmes.“", "„Eher etwas Kühles.“", "„Mit Pferdchen.“"], "antwort": "„Puh“, sagt er. „Danke. Fast hätte ich es gesagt.“", "satz": "„Gut!“, ruft er. „Gut, gut, gut! Aber sagen Sie Idris bitte, Sie hätten mich gekitzelt.“"}
@@ -370,6 +373,7 @@
         "titel": "Kein Formular dafür",
         "auftrag": "Nadia weiß etwas Amtliches. Ganz inoffiziell.",
         "satz": "„Ich habe es nicht gemeldet“, sagt sie. „In den Vorschriften steht nämlich nicht, dass man jemanden mögen darf.“",
+        "fund": "reisepass",
         "schritte": [
           {"art": "ton", "text": "„Über Pässe gebe ich keine Auskunft“, sagt Nadia. „Dafür gibt es ein Formular. Und für das Formular gibt es ein Formular.“", "miene": "ruhig", "antworten": [{"text": "Dann fülle ich beide aus.", "gut": 1, "antwort": "„Vier bis sechs Wochen“, sagt sie.", "miene": "ruhig"}, {"text": "Und welches Formular nimmt man unter Kollegen?", "gut": 2, "antwort": "„Dafür gibt es keins“, sagt sie langsam, als wäre ihr das nie aufgefallen. „Dafür nimmt man wohl Tee.“", "miene": "freundlich"}, {"text": "Sie behindern die Ermittlung.", "gut": 0, "antwort": "„Das wäre Formular elf“, sagt sie.", "miene": "aergerlich"}]},
           {"art": "gesicht", "saetze": [{"text": "„Ich prüfe jeden Namen zweimal.“", "miene": "ruhig"}, {"text": "„Bei einem falschen Komma werde ich streng.“", "miene": "freundlich"}, {"text": "„An den Pässen hier war alles wie immer.“", "miene": "ruhig", "verrat": "erschrocken"}], "antwort": "Der Stempel rutscht ihr aus der Hand und lässt einen kleinen, schiefen Abdruck auf dem Tisch. „Das war nicht genehmigt“, sagt sie."}

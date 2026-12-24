@@ -1198,18 +1198,20 @@ class PartySitzung extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Was die Person im Gespräch dieser Wahl herzeigt oder wovon sie erzählt (Feld `fund` ihrer Szene).
+  ({String was, Color? farbe})? gezeigt(String option) {
+    final szene = daten.handarbeit?.roh(option).firstOrNull;
+    final was = szene?.text('fund') ?? '';
+    return was.isEmpty ? null : (was: was, farbe: farbeAus(szene!.text('fundfarbe')));
+  }
+
   /// Bild des wichtigsten Fundes der Stelle, an der man gerade war (Wort der
   /// Handgriffe), für das Ergebnisblatt: das gesuchte Beweisstück selbst,
   /// sonst das erste Ding, sonst die erste Spur der letzten Szene. Fragt man eine Person, ist es das,
   /// was sie herzeigt, sonst das Notizbuch.
   ({String was, Color? farbe}) get handfund {
     final z = zug, stelle = z?.option ?? z?.abstecher;
-    if (selbstFragen) {
-      // Zeigt die Person etwas her, steht es in ihrer Szene (`fund`).
-      final szene = stelle == null ? null : daten.handarbeit?.roh(stelle).firstOrNull;
-      final was = szene?.text('fund') ?? '';
-      return (was: was.isEmpty ? 'notizbuch' : was, farbe: was.isEmpty ? null : farbeAus(szene!.text('fundfarbe')));
-    }
+    if (selbstFragen) return (stelle == null ? null : gezeigt(stelle)) ?? (was: 'notizbuch', farbe: null);
     final szenen = stelle == null ? null : daten.handarbeit?.szenen(stelle, (f) => spiel.ermittlung.gibtEs(f, spiel.pfad));
     ({String was, Color? farbe}) bild(Map<String, Object?> f) => (was: f.text('was'), farbe: farbeAus(f.text('farbe')));
     ({String was, Color? farbe})? erster, ding;

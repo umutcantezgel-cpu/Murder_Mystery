@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 import '../app/router.dart';
+import '../app/vollbild_knopf.dart';
 import '../detektei/filmplakat.dart' show MAktentitel;
 import '../ermittlung/bausteine.dart' show WahlZeile;
 import '../geraet/bewertung.dart';
@@ -171,6 +172,7 @@ class _Leinwand extends StatelessWidget {
                       MediaQuery.sizeOf(context).width / MediaQuery.textScalerOf(context).scale(1) >= 1260
                           ? MKnopf(text: text, art: MKnopfArt.leise, icon: zeichen, onPressed: () => context.go(wohin))
                           : IconButton(tooltip: text, icon: Icon(zeichen, color: f.papier), onPressed: () => context.go(wohin)),
+                    const VollbildKnopf(),
                     MTonSchalter(an: l.ton_an, aus: l.ton_aus),
                   ]),
                 ),

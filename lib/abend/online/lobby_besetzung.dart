@@ -486,16 +486,18 @@ class LobbyRollenTafel extends StatelessWidget {
               Expanded(
                 child: min >= max
                     ? const SizedBox.shrink()
-                    : Slider(
-                        value: anzahl.toDouble(),
-                        min: min.toDouble(),
-                        max: max.toDouble(),
-                        divisions: max - min,
-                        activeColor: f.akzent,
-                        inactiveColor: f.papier.withValues(alpha: 0.18),
-                        thumbColor: f.akzentHell,
-                        semanticFormatterCallback: (v) => l.online_rollen_anzahl(v.round()),
-                        onChanged: (v) => aendern(v.round()),
+                    : MQuerRegler(
+                        child: Slider(
+                          value: anzahl.toDouble(),
+                          min: min.toDouble(),
+                          max: max.toDouble(),
+                          divisions: max - min,
+                          activeColor: f.akzent,
+                          inactiveColor: f.papier.withValues(alpha: 0.18),
+                          thumbColor: f.akzentHell,
+                          semanticFormatterCallback: (v) => l.online_rollen_anzahl(v.round()),
+                          onChanged: (v) => aendern(v.round()),
+                        ),
                       ),
               ),
               knopf(Icons.add_circle_outline, l.online_rollen_mehr, anzahl < max, anzahl + 1),

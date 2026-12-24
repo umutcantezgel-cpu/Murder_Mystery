@@ -3074,11 +3074,9 @@
   },
   {
    "id": "r_loesch15",
-   "art": "reihe",
+   "art": "handgriff",
    "titel": "Was die Tinte erzählt",
-   "text": [
-    "Das Gedruckte steht oben. Was kommt danach?"
-   ],
+   "text": [],
    "hilfen": [
     "Das erste Wort kennst du aus jedem Fenster.",
     "Mit Klopfen hört in dieser Straße alles auf. Es steht ja auch auf dem Schild."
@@ -3089,14 +3087,23 @@
    "gibt": [
     "f_frage15"
    ],
-   "teile": [
-    "Kündigung",
-    "kommt nicht in Frage.",
-    "Nur das Papier",
-    "war noch gut.",
-    "Bitte klopfen Sie.",
-    "Bitte laut."
-   ]
+   "szene": {
+    "titel": "Was die Tinte erzählt",
+    "auftrag": "Dreh die Streifen um und füge sie zusammen.",
+    "handgriff": "streifen",
+    "bild": "loesch",
+    "spiegel": true,
+    "anfang": "Du hast die Flecken auf Seidenpapier durchgepaust, jeden auf einen Streifen. Dreh sie um, dann kannst du sie lesen. Das Gedruckte steht oben.",
+    "zeilen": [
+     "Kündigung",
+     "kommt nicht in Frage.",
+     "Nur das Papier",
+     "war noch gut.",
+     "Bitte klopfen Sie.",
+     "Bitte laut."
+    ]
+   },
+   "funde": {}
   },
   {
    "id": "r_mappe15",

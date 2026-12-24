@@ -5343,31 +5343,71 @@
   },
   {
    "id": "r_waage24",
-   "art": "auswahl",
+   "art": "handgriff",
    "titel": "Oskar steht immer mit drauf",
-   "text": [
-    "Fünf Rollen. Links steht, was im Lagerbuch steht. Rechts steht, was die Waage sagt, mit Oskar. Welche Rolle lügt?"
-   ],
+   "text": [],
    "hilfen": [
     "Zieh Oskar ab. Achtundvierzig Kilo.",
     "Bei vier Rollen kommt genau das heraus, was im Buch steht."
    ],
    "geloest": [
-    "Nummer drei müsste mit Oskar neunundsechzig wiegen. Da sind zweiundvierzig Kilo zu viel. So viel wiegt kein Fluss aus Wolle. So viel wiegt Eisen. Du siehst dich nach der Drei um. Sie liegt am Giebel. Es ist noch die Delle von Milos Kopf darin."
+    "Nummer drei müsste mit Oskar neunundsechzig wiegen. Da sind zweiundvierzig Kilo zu viel. So viel wiegt kein Fluss aus Wolle. So viel wiegt Eisen. Walter und du, ihr tragt sie zurück an den Giebel. Es ist noch die Delle von Milos Kopf darin."
    ],
    "gibt": [
     "f_schwer24"
    ],
-   "loesung": [
-    2
-   ],
-   "optionen": [
-    "Nummer eins: zwölf im Buch, sechzig auf der Waage.",
-    "Nummer zwei: neun im Buch, siebenundfünfzig auf der Waage.",
-    "Nummer drei: einundzwanzig im Buch, hundertelf auf der Waage.",
-    "Nummer vier: fünfunddreißig im Buch, dreiundachtzig auf der Waage.",
-    "Nummer fünf: sechzig im Buch, hundertacht auf der Waage."
-   ]
+   "szene": {
+    "titel": "Oskar steht immer mit drauf",
+    "auftrag": "Wieg nach: Welche Rolle lügt?",
+    "handgriff": "waage",
+    "mit": "oskar",
+    "mit_wiegt": 48,
+    "anfang": "Walter sagt, keine einzige Zahl passt zum Buch. Oskar steht auf der Waage und winkt.",
+    "rollen": [
+     {
+      "id": "eins",
+      "buch": 12,
+      "wiegt": 12,
+      "farbe": "3f5f8a",
+      "text": "Nummer eins: zwölf im Buch, sechzig auf der Waage."
+     },
+     {
+      "id": "zwei",
+      "buch": 9,
+      "wiegt": 9,
+      "farbe": "5a7a52",
+      "text": "Nummer zwei: neun im Buch, siebenundfünfzig auf der Waage."
+     },
+     {
+      "id": "drei",
+      "buch": 21,
+      "wiegt": 63,
+      "farbe": "a8483e",
+      "text": "Nummer drei: einundzwanzig im Buch, hundertelf auf der Waage."
+     },
+     {
+      "id": "vier",
+      "buch": 35,
+      "wiegt": 35,
+      "farbe": "b8843a",
+      "text": "Nummer vier: fünfunddreißig im Buch, dreiundachtzig auf der Waage."
+     },
+     {
+      "id": "fuenf",
+      "buch": 60,
+      "wiegt": 60,
+      "farbe": "6e4a6e",
+      "text": "Nummer fünf: sechzig im Buch, hundertacht auf der Waage."
+     }
+    ],
+    "allein": "Achtundvierzig Kilo, und die Waage ist leer. Bis auf Oskar.",
+    "ruf": "Oskar winkt. „Von hier sieht man alles! Sogar, wer schummelt!“",
+    "falsch": [
+     "„Die ist brav“, sagt Oskar. „Du hast mich vergessen.“",
+     "Walter kratzt sich am Kopf. „Zieh mal den Jungen ab. Dann stimmt die.“"
+    ]
+   },
+   "funde": {}
   },
   {
    "id": "r_brief24",

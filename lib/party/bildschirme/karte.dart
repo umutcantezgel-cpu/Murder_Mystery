@@ -16,6 +16,7 @@ import '../karte_session.dart';
 import '../karten_figur.dart';
 import '../karten_teile.dart';
 import '../ersthinweis.dart';
+import '../frage_teile.dart';
 import '../gespraechsbuehne.dart';
 import '../klasse_wirkung.dart';
 import '../party_stil.dart';
@@ -364,7 +365,7 @@ class _KartenBildschirmState extends State<KartenBildschirm> {
         ),
         Padding(
           padding: const EdgeInsets.only(top: MMass.s4, right: 8),
-          child: MGanzwortText(e.frage, style: t.titel.copyWith(fontSize: breit ? 38 : 25, height: 1.06, shadows: const [Shadow(color: Color(0xB3000000), blurRadius: 12)])),
+          child: _frage(e, t, breit),
         ),
         const SizedBox(height: MMass.s8),
         Wrap(
@@ -582,19 +583,38 @@ class _KartenBildschirmState extends State<KartenBildschirm> {
     );
   }
 
+  /// Die Frage groß, was in ihrem Text davor oder danach steht, klein darüber und darunter.
+  Widget _frage(Entscheidung e, MSchrift t, bool breit) {
+    const schatten = [Shadow(color: Color(0xB3000000), blurRadius: 12)];
+    final (:davor, :frage, :danach) = frageTeile(e.frage);
+    final erzaehlt = t.text.copyWith(fontSize: breit ? 18 : 15, height: 1.32, shadows: schatten);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        if (davor.isNotEmpty) Padding(padding: const EdgeInsets.only(bottom: MMass.s8), child: Text(davor, style: erzaehlt)),
+        MGanzwortText(frage, style: t.titel.copyWith(fontSize: breit ? 38 : 25, height: 1.06, shadows: schatten)),
+        if (danach.isNotEmpty) Padding(padding: const EdgeInsets.only(top: MMass.s4), child: Text(danach, style: erzaehlt)),
+      ],
+    );
+  }
+
   /// Die Möglichkeiten der Entscheidung zum Antippen, jede mit Gesicht oder Ort;
   /// darunter die offenen Abstecher.
   Future<void> _liste(Entscheidung e) => showDialog<void>(
         context: context,
         builder: (c) {
           final optionen = s.optionen(e.id);
+          final (:davor, :frage, :danach) = frageTeile(e.frage);
+          final erzaehlt = [davor, danach].where((z) => z.isNotEmpty).join(' ');
           return MKarteiFenster(
             marke: s.ui('ui.karte.liste_titel'),
-            titel: e.frage,
+            titel: frage,
             inhalt: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               mainAxisSize: MainAxisSize.min,
               children: [
+                if (erzaehlt.isNotEmpty) Padding(padding: const EdgeInsets.only(bottom: MMass.s12), child: Text(erzaehlt, style: context.schrift.text)),
                 for (final o in optionen)
                   Padding(
                     padding: const EdgeInsets.only(bottom: MMass.s8),

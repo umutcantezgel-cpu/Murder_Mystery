@@ -3224,11 +3224,9 @@
   },
   {
    "id": "r_streifen9",
-   "art": "reihe",
+   "art": "handgriff",
    "titel": "Vier schmale Streifen",
-   "text": [
-    "Zwischen den Seiten kleben vier Streifen Papier, quer durcheinander. Damit nicht einmal sie selbst es lesen konnte."
-   ],
+   "text": [],
    "hilfen": [
     "Vorher steht: „… hat vier Jahre lang mit dem Papier des Hauses gearbeitet.“ Der nächste Satz handelt von diesen vier Jahren.",
     "Die Bitte steht ganz am Schluss."
@@ -3239,12 +3237,20 @@
    "gibt": [
     "f_streifen9"
    ],
-   "teile": [
-    "„In dieser Zeit hat nie ein Blatt gefehlt.“",
-    "„Auch das letzte hat nicht sie hinausgetragen.“",
-    "„Das weiß ich, denn ich habe gehört, wer es war.“",
-    "„Ich bitte das Haus, sie zu behalten.“"
-   ]
+   "szene": {
+    "titel": "Vier schmale Streifen",
+    "auftrag": "Füge die vier Streifen zusammen.",
+    "handgriff": "streifen",
+    "bild": "maschine",
+    "anfang": "Zwischen den Seiten kleben vier Streifen Papier, quer durcheinander. Damit nicht einmal sie selbst es lesen konnte.",
+    "zeilen": [
+     "„In dieser Zeit hat nie ein Blatt gefehlt.“",
+     "„Auch das letzte hat nicht sie hinausgetragen.“",
+     "„Das weiß ich, denn ich habe gehört, wer es war.“",
+     "„Ich bitte das Haus, sie zu behalten.“"
+    ]
+   },
+   "funde": {}
   },
   {
    "id": "r_rechnung9",

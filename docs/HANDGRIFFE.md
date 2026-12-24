@@ -63,7 +63,7 @@ Fensterglas klebt (`sprung`, `eisriegel`), bleibt, wo es ist. Eine Szene ansehen
 `SZENEN='content/handgriffe/nachtexpress.json|Im Klavier' flutter test tool/bild/nahaufnahme_bogen_test.dart`
 (`HOCH=1` für das Handy).
 
-`was` ist eins von: `blatt`, `ahornblatt`, `laub`, `zweig`, `bluete`, `feder`, `kiesel`, `erdklumpen`, `samen`, `muschel`, `skarabaeus`, `tonscherbe`, `papyrus`, `pinsel`, `spachtel`, `tasse`, `tasse_leer`, `teller`, `loeffel`, `brieföffner`, `schere`, `garnrolle`, `kerze`, `wachs`, `glassplitter`, `scherbe`, `schraube`, `zahnrad`, `draht`, `gluehbirne`, `filmrolle`, `tonband`, `mikrofon`, `lampe`, `seil`, `tuch`, `kissen`, `schachtel`, `knopf`, `haar`, `faden`, `stofffetzen`, `schluessel`, `schluesselbund`, `muenze`, `ring`, `ohrring`, `perle`, `kette`, `uhr`, `armbanduhr`, `brille`, `handschuh`, `taschentuch`, `streichholz`, `streichholzschachtel`, `lippenstift`, `spiegel`, `kamm`, `flaeschchen`, `pille`, `nadel`, `krawattennadel`, `geldschein`, `zettel`, `halbblatt`, `brief`, `umschlag`, `telegramm`, `zeitung`, `papiere`, `foto`, `karte`, `fahrkarte`, `buch`, `notizbuch`, `fuellfeder`, `bleistift`, `tintenfass`, `stempel`, `siegel`, `schattenriss`, `schuhabdruck`, `absatzabdruck`, `pfotenabdruck`, `fingerabdruck`, `handabdruck`, `fleck`, `tassenrand`, `kratzer`, `staubrand`, `schleifspur`, `reifenspur`, `durchdruck`, `pulver`, `maske`, `buendel`, `tonkassette`, `stimmgabel`, `spinnwebe`, `schatulle`, `brot`, `eis`, `kohle`, `brandrest`, `leuchter`, `torte`, `sicherung`, `sicherung_durch`, `heissluftpistole`, `kuvert`, `siegelring`, `schnupftuch`, `zimtstange`, `scheit`, `splitter`, `topfdeckel`, `halbe_pfanne`, `sonnenanhaenger`, `stecker`, `farbband`, `pelz`, `sack`, `muellsack`, `buegel`, `karton`, `filmdose`, `filmkamera`, `brautstrauss`, `stiftstummel`, `perueckennadel`, `klebeband`, `fliege`, `pailletten`, `theaterdolch`, `peruecke`, `holzkopf`, `anhaenger`, `kruemel`, `plan`, `eisflaeche`, `socken`, `drahtbaum`, `preisschild`, `einmachglas`, `gartenzwerg`, `wurzel`, `spaten`, `fingerhut`, `angelfliege`, `glocke`, `pflanzschild`, `tomate`, `blumentopf`, `rose`, `giesskanne`, `pokal`, `siegellack`, `siegelmasse`, `farbstrich`, `mondsiegel`, `teedose`, `kamelbild`, `ladenschild`, `stulle`, `schachfigur`, `stroh`, `glasstein`, `quaste`, `radiergummi`, `silberhammer`, `blechdose`, `kartenrolle`, `hutschleife`, `tonkrug`, `dattel`, `eisbecher`, `teeblaetter`, `seidenpapier`, `handy`, `eulenhandy`, `beschlag`, `schokolade`, `knieabdruck`, `cordabdruck`, `muenzschatulle`, `messingdaumen`, `schal`, `saege`, `notentuch`, `aushang`, `scherenstufe`, `zinnsoldat`, `stiefel`, `pendel`, `motte`, `inschrift`, `stollen`, `basilikum`, `bohne`, `donnerblech`, `eisriegel`, `erbsensieb`, `erdbeere`, `herzbube`, `kieskiste`, `kokosnuss`, `lineal`, `loewenzahn`, `mantel`, `moehre`, `pelzmantel`, `salat`, `schildkroete`, `silberkasten`, `sprung`, `staerkebeutel`, `staubstreifen`, `teetasse`, `tuerchen`, `waesche`, `wasserschuessel`, `windmaschine`, `zellophan`, `zwiebel`, `zahlenschloss`, `hammerdruck`, `rotpinsel`, `wollmaus`, `koffergriff`, `reissverschluss`, `schlossblech`, `steckdose`, `jukebox`, `weste`, `schuerze`, `panzerhandschuh`, `harke`, `lautsprecher`, `staubklinge`, `staubkreis`, `staubhammer`.
+`was` ist eins von: `blatt`, `ahornblatt`, `laub`, `zweig`, `bluete`, `feder`, `kiesel`, `erdklumpen`, `samen`, `muschel`, `skarabaeus`, `tonscherbe`, `papyrus`, `pinsel`, `spachtel`, `tasse`, `tasse_leer`, `teller`, `loeffel`, `brieföffner`, `schere`, `garnrolle`, `kerze`, `wachs`, `glassplitter`, `scherbe`, `schraube`, `zahnrad`, `draht`, `gluehbirne`, `filmrolle`, `tonband`, `mikrofon`, `lampe`, `seil`, `tuch`, `kissen`, `schachtel`, `knopf`, `haar`, `faden`, `stofffetzen`, `schluessel`, `schluesselbund`, `muenze`, `ring`, `ohrring`, `perle`, `kette`, `uhr`, `armbanduhr`, `brille`, `handschuh`, `taschentuch`, `streichholz`, `streichholzschachtel`, `lippenstift`, `spiegel`, `kamm`, `flaeschchen`, `pille`, `nadel`, `krawattennadel`, `geldschein`, `zettel`, `halbblatt`, `brief`, `umschlag`, `telegramm`, `zeitung`, `papiere`, `foto`, `karte`, `fahrkarte`, `buch`, `notizbuch`, `fuellfeder`, `bleistift`, `tintenfass`, `stempel`, `siegel`, `schattenriss`, `schuhabdruck`, `absatzabdruck`, `pfotenabdruck`, `fingerabdruck`, `handabdruck`, `fleck`, `tassenrand`, `kratzer`, `staubrand`, `schleifspur`, `reifenspur`, `durchdruck`, `pulver`, `maske`, `buendel`, `tonkassette`, `stimmgabel`, `spinnwebe`, `schatulle`, `brot`, `eis`, `kohle`, `brandrest`, `leuchter`, `torte`, `sicherung`, `sicherung_durch`, `heissluftpistole`, `kuvert`, `siegelring`, `schnupftuch`, `zimtstange`, `scheit`, `splitter`, `topfdeckel`, `halbe_pfanne`, `sonnenanhaenger`, `stecker`, `farbband`, `pelz`, `sack`, `muellsack`, `buegel`, `karton`, `filmdose`, `filmkamera`, `brautstrauss`, `stiftstummel`, `perueckennadel`, `klebeband`, `fliege`, `pailletten`, `theaterdolch`, `peruecke`, `holzkopf`, `anhaenger`, `kruemel`, `plan`, `eisflaeche`, `socken`, `drahtbaum`, `preisschild`, `einmachglas`, `gartenzwerg`, `wurzel`, `spaten`, `fingerhut`, `angelfliege`, `glocke`, `pflanzschild`, `tomate`, `blumentopf`, `rose`, `giesskanne`, `pokal`, `siegellack`, `siegelmasse`, `farbstrich`, `mondsiegel`, `teedose`, `kamelbild`, `ladenschild`, `stulle`, `schachfigur`, `stroh`, `glasstein`, `quaste`, `radiergummi`, `silberhammer`, `blechdose`, `kartenrolle`, `hutschleife`, `tonkrug`, `dattel`, `eisbecher`, `teeblaetter`, `seidenpapier`, `handy`, `eulenhandy`, `beschlag`, `schokolade`, `knieabdruck`, `cordabdruck`, `muenzschatulle`, `messingdaumen`, `schal`, `saege`, `notentuch`, `aushang`, `scherenstufe`, `zinnsoldat`, `stiefel`, `pendel`, `motte`, `inschrift`, `stollen`, `basilikum`, `bohne`, `donnerblech`, `eisriegel`, `erbsensieb`, `erdbeere`, `herzbube`, `kieskiste`, `kokosnuss`, `lineal`, `loewenzahn`, `mantel`, `moehre`, `pelzmantel`, `salat`, `schildkroete`, `silberkasten`, `sprung`, `staerkebeutel`, `staubstreifen`, `teetasse`, `tuerchen`, `waesche`, `wasserschuessel`, `windmaschine`, `zellophan`, `zwiebel`, `wollmaus`, `koffergriff`, `reissverschluss`, `schlossblech`, `steckdose`, `jukebox`, `weste`, `schuerze`, `panzerhandschuh`, `harke`, `lautsprecher`, `staubklinge`, `staubkreis`, `staubhammer`, `zahlenschloss`, `hammerdruck`, `rotpinsel`, `briefblock`, `handyfoto`, `mehrfachsteckdose`, `klebebandlampe`, `namensliste`, `puderdose`, `quittung`, `reisepass`, `rezeptheft`, `rosenkarte`, `scheckheft`, `skizzenbuch`, `sofortbild`, `textheft`, `zollstock`.
 
 ## `abdruck`: Fingerabdruck sichern und zuordnen
 
@@ -293,7 +293,7 @@ groß im Bild und lebt, ihr Gesicht gehört zum Rätsel. Die Szene steht wie die
 | `person` | Kennung aus dem Kanon, dieselbe wie im Ziel der Wahl |
 | `titel`, `auftrag` | wie oben; `auftrag` steht am Würfel, wo es einen gibt |
 | `schritte` | 2 oder 3, siehe unten |
-| `fund`, `fundfarbe` | was sie herzeigt, falls die Wahl eine Suche ist (ein Wort aus der Liste oben): steht nachher auf dem Ergebnisblatt, sonst das Notizbuch |
+| `fund`, `fundfarbe` | was sie herzeigt oder wovon sie erzählt (ein Wort aus der Liste oben): steht nachher groß neben ihr auf dem Ergebnisblatt. Nichts zeigen, was der Fundtext nicht nennt |
 | `satz` | womit sie am Ende zu erzählen anfängt. Die Aussage selbst steht erst auf der Karte danach |
 | `schlussmiene` | ihr Gesicht bei diesem Satz, sonst `freundlich` |
 
@@ -738,6 +738,69 @@ man dreht mit dem Finger eine neue Sicherung hinein. Geschafft ist es, wenn die 
 | `anzahl` | so viele Dinge sollen am Ende laufen; es muss genau eine Lösung geben |
 | `verbraucher` | bis sechs: `id` (zugleich das Bild auf dem Schild: `kette`, `kessel`, `kuehlschrank`, `treppe`, `strahler`, `verstaerker`), `name`, `braucht`, `text` beim ersten Einschalten |
 | `knall` | was geschieht, wenn sie durchbrennt, der Reihe nach |
+
+## `tasten`: im Dunkeln eine Uhr fühlen
+
+Eine Uhr ohne Glas, aber mit erhabenen Punkten: zwei bei der Zwölf, je einer bei drei, sechs und neun. Man sieht nichts.
+Was der Daumen berührt, leuchtet auf und verblasst wieder; jeder Punkt und jeder Zeiger klingt anders. Wer über die offenen
+Zeiger wischt, statt zu tasten, bringt sie zum Zittern und hat alles vergessen. Danach stellt man die Uhr im Kopf: außen den
+langen Zeiger, innen den kurzen, oder mit „Früher“ und „Später“. Stimmt sie, geht das Licht an. Liegt die Uhr schief in der
+Hand, muss man erst die zwei Punkte finden.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `titel`, `auftrag`, `ende`, `id` | wie oben |
+| `uhren` | der Reihe nach: `um` („9:30“), `dreh` (wie schief sie liegt, in Grad), `vor` (was man vorher denkt), `text` (was man denkt, wenn es stimmt). Die Zeiger sollten nicht übereinander liegen |
+| `raster` | in welchen Schritten man stellt, in Minuten (sonst 15) |
+| `merken` | wie viele Sekunden die Erinnerung hält (sonst 9) |
+| `hastig` | was geschieht, wenn man wischt |
+
+## `waage`: wer wiegt zu viel?
+
+Eine große Waage mit zwei Laufgewichten, oben die Zehner, unten die Einer. Man zieht eine Rolle auf das Brett (schwere kommen
+schwerer hinterher), schiebt die Gewichte, bis der Balken gerade steht, und das Gewicht steht mit Bleistift auf dem Anhänger.
+Nur ist noch jemand auf der Waage, der nicht heruntergeht, also muss man rechnen. Genau eine Rolle wiegt nicht, was im Buch
+steht. Ist sie gewogen und liegt noch auf, sagt man: „Die hier lügt.“
+
+| Feld | Bedeutung |
+| --- | --- |
+| `titel`, `auftrag`, `ende`, `id` | wie oben |
+| `rollen` | drei bis sechs: `buch` und `wiegt` in Kilo (ohne `wiegt` stimmt das Buch), `farbe`, `text`, wenn sie gewogen ist. Mit dem Mitfahrer zusammen höchstens 129 |
+| `mit`, `mit_wiegt` | wer mitfährt und was er wiegt |
+| `anfang`, `allein`, `ruf` | was zuerst dasteht, was man denkt, wenn nur der Mitfahrer gewogen ist, und was er sagt, wenn man ihn antippt |
+| `falsch` | was jemand sagt, wenn die Rolle ehrlich ist, der Reihe nach |
+
+## `bilderreihe`: was wächst da?
+
+Bilder ohne Datum. Antippen holt eins nah heran, und darunter steht, was man sieht. Ziehen bringt es an einen anderen Platz, die
+übrigen rücken. Auf „So war es“ sagt jemand, was nicht stimmt, danach, wie viele schon richtig hängen. Zum Schluss laufen sie
+wie ein Daumenkino durch: Die Hecke wächst, der Eimer läuft voll. Laternen gehen stattdessen eine nach der anderen an.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `titel`, `auftrag`, `ende`, `id` | wie oben |
+| `bild` | `fotos` (Schaukasten im Freibad), `blaetter` (gezeichnet, mit Eimer) oder `laternen` (im Wintergarten) |
+| `bilder` | vier bis acht, in der richtigen Reihenfolge: `id` ist das Motiv, `text` steht darunter, wenn man es ansieht |
+| `anfang`, `falsch` | was zuerst dasteht, und was jemand sagt, wenn es nicht stimmt, der Reihe nach |
+
+Motive für `fotos`: `loch`, `turm`, `kasse`, `bagger`, `band`, `jubel`. Für `laternen`: `zahn`, `schuhe`, `dreirad`, `luecke`,
+`buch`, `radio`, `mathe`, `muetze`. Für `blaetter`: `zollstock`, `faecher`, `telefon`, `fliege`, `buch`, `wischer`, dazu `wer`
+(eine Person), `wasser` (0 ist leer, 1 steht am Rand, darüber läuft es) und auf Wunsch `hand`, `rand`, `fleck`. Neue Motive malt
+man in `lib/handgriffe/bild/reihe_*.dart`.
+
+## `streifen`: Papier zusammenfügen
+
+Ein Text in Streifen. Zwei, die aufeinanderfolgen, haben dieselbe Risskante: Schiebt man sie aneinander, rasten sie ein und
+bleiben zusammen, und man bewegt sie ab da gemeinsam. Antippen liest einen Streifen vor. Zum Schluss wird alles am Stück gelesen.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `titel`, `auftrag`, `ende`, `id` | wie oben |
+| `zeilen` | drei bis neun, in der richtigen Reihenfolge |
+| `bild` | `hand`, `maschine` (das kleine e hängt), `zettel`, `asche`, `kopie`, `loesch` (durchgepaust, gegen eine helle Scheibe), `urkunde` |
+| `spiegel` | `true`: Alles liegt in Spiegelschrift da, antippen dreht um |
+| `heikel` | `true`: Wer zu schnell zieht, bricht etwas ab. Dazu `bricht`, was jemand dann sagt |
+| `anfang`, `falsch` | was zuerst dasteht, und was jemand sagt, wenn dreimal nichts gepasst hat |
 
 ## `taschenuhr`: eine Uhr aufmachen
 

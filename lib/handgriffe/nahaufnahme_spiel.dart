@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 
 import 'bild/fundstuecke.dart';
 import 'bild/stift.dart' show MaterialZufall;
+import 'bild/umriss.dart';
 import 'bild/untergrund.dart' show Untergrund;
 import 'handgriff.dart';
 
@@ -108,11 +109,32 @@ class SuchDing {
   double get halbeBreite => bild.breite * gross / 2;
   double get halbeHoehe => bild.hoehe * gross / 2;
 
-  /// Liegt [p] (Einheiten) auf dem Ding? [rand] macht kleine Dinge greifbar.
+  /// Liegt [p] (Einheiten) auf dem Ding? Es zählt die wirkliche Form, nicht das Rechteck darum
+  /// ([Umriss]). [rand] macht kleine und dünne Dinge greifbar.
   bool trifft(Offset p, {double rand = 0}) {
     final d = p - ort, c = math.cos(-dreh), s = math.sin(-dreh);
-    final u = (d.dx * c - d.dy * s).abs(), v = (d.dx * s + d.dy * c).abs();
-    return u <= math.max(halbeBreite, rand) && v <= math.max(halbeHoehe, rand);
+    final u = d.dx * c - d.dy * s, v = d.dx * s + d.dy * c;
+    if (u.abs() > math.max(halbeBreite, rand) || v.abs() > math.max(halbeHoehe, rand)) return false;
+    final form = Umriss.von(was);
+    if (form == null) return true;
+    bool an(double x, double y) => form.an(x / halbeBreite, y / halbeHoehe);
+    if (an(u, v)) return true;
+    if (rand <= 0) return false;
+    for (final r in [rand / 2, rand]) {
+      for (var i = 0; i < 8; i++) {
+        if (an(u + math.cos(i * math.pi / 4) * r, v + math.sin(i * math.pi / 4) * r)) return true;
+      }
+    }
+    return false;
+  }
+
+  /// Punkte auf dem Ding, dort wo es gerade liegt.
+  Iterable<Offset> get punkte {
+    final c = math.cos(dreh), s = math.sin(dreh);
+    return Umriss.proben(was).map((p) {
+      final x = p.dx * halbeBreite, y = p.dy * halbeHoehe;
+      return ort + Offset(x * c - y * s, x * s + y * c);
+    });
   }
 }
 
@@ -300,8 +322,17 @@ class NahaufnahmeSpiel extends ChangeNotifier {
     return null;
   }
 
-  /// Liegt etwas Loses auf dem Fund?
-  bool verdeckt(SuchDing f) => decken.any((d) => d.trifft(f.ort));
+  /// Liegt etwas Loses auf dem Fund? Er gilt als verdeckt, solange nicht mehr als die Hälfte von
+  /// ihm deutlich zu sehen ist. Ein Stiel, der quer darüber liegt, versteckt ihn nicht.
+  bool verdeckt(SuchDing f) {
+    if (decken.isEmpty) return false;
+    var frei = 0, alle = 0;
+    for (final p in f.punkte) {
+      alle++;
+      if (!decken.any((d) => d.trifft(p))) frei++;
+    }
+    return frei < alle * 0.6;
+  }
 
   /// Kann man [f] gerade erkennen, mit dem Werkzeug an [zeiger]?
   bool sichtbar(SuchDing f) {

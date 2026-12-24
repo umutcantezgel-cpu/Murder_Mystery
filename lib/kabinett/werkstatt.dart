@@ -84,6 +84,10 @@ class Werkstatt {
         'rohrpost' => _rohrpost(r, s, v),
         'tresor' => _tresor(r, s, v),
         'dietrich' => _dietrich(r, s),
+        'tasten' => _tasten(r, s, v),
+        'waage' => _waage(r, s, v),
+        'bilderreihe' => _bilderreihe(r, s, v),
+        'streifen' => _streifen(r, s, v),
         'klavier' => _klavier(r, s),
         'schloss' => _schloss(r, s, v),
         'scheibe' => _scheibe(r, s, v),
@@ -135,6 +139,79 @@ class Werkstatt {
     'schloss': r.pick(const ['messing', 'eisen', 'silber']),
     'grund': r.pick(const ['dielen', 'metall', 'parkett', 'leinen']),
   };
+
+  /// Drei Uhren. Erst nur Viertelstunden, später fünf Minuten genau, und sie liegen immer schiefer in der Hand.
+  Json _tasten(Rng r, int s, Json v) {
+    final raster = s < 2 ? 15 : 5, zeiten = <int>[], vor = [...v['vor']! as List]..shuffleMit(r), gut = [...v['gut']! as List]..shuffleMit(r);
+    while (zeiten.length < 3) {
+      final m = r.nextInt(720 ~/ raster) * raster, winkel = ((m / 2 - m % 60 * 6) % 360 + 360) % 360;
+      // Liegen die Zeiger übereinander, fühlt man nur einen.
+      if (winkel > 20 && winkel < 340 && !zeiten.contains(m)) zeiten.add(m);
+    }
+    return {
+      'raster': raster,
+      'merken': const [12, 10, 9, 7, 5][s],
+      'uhren': [
+        for (final (i, m) in zeiten.indexed)
+          {
+            'um': '${m ~/ 60 == 0 ? 12 : m ~/ 60}:${'${m % 60}'.padLeft(2, '0')}',
+            'dreh': i == 0 && s < 3 ? 0 : (r.nextInt(2) == 0 ? -1 : 1) * (20 + r.nextInt(const [30, 60, 100, 140, 160][s])),
+            if (i > 0) 'vor': _t(vor[i]),
+            'text': _t(gut[i]),
+          },
+      ],
+    };
+  }
+
+  /// Vier bis acht Blätter mit demselben Eimer. Mit jeder Stufe steigt das Wasser von Blatt zu Blatt weniger.
+  Json _bilderreihe(Rng r, int s, Json v) {
+    final n = const [4, 5, 6, 7, 8][s], von = const [0.0, 0.0, 0.05, 0.1, 0.2][s], bis = const [1.2, 1.2, 1.0, 1.0, 0.9][s], schritt = (bis - von) / (n - 1);
+    final motive = ['zollstock', 'faecher', 'telefon', 'fliege', 'buch', 'wischer']..shuffleMit(r), wer = leute.keys.toList()..shuffleMit(r);
+    return {
+      'bild': 'blaetter',
+      'anfang': _t(r.pick(v['anfang']! as List)),
+      'bilder': [
+        for (var i = 0; i < n; i++)
+          {
+            'id': motive[i % motive.length],
+            'wer': wer[i % wer.length],
+            'wasser': ((von + i * schritt + (i == 0 || i == n - 1 ? 0 : (r.nextDouble() - 0.5) * schritt * 0.4)) * 100).round() / 100,
+            'text': _satz(r.pick(v[motive[i % motive.length]]! as List), {'A': leute[wer[i % wer.length]]!.name}),
+          },
+      ],
+    };
+  }
+
+  /// Drei bis acht Streifen, auf den oberen Stufen verkohlt oder in Spiegelschrift.
+  Json _streifen(Rng r, int s, Json v) {
+    final texte = [for (final t in (v['texte']! as List).cast<List>()) if (t.length == s + 3 || t.length == s + 4) t], zeilen = r.pick(texte);
+    final wie = s < 2 ? 0 : r.nextInt(s == 4 ? 2 : 3) + (s == 4 ? 1 : 0);
+    return {
+      'zeilen': [for (final z in zeilen) _t(z)],
+      'bild': switch (wie) { 1 => r.pick(['kopie', 'loesch']), 2 => 'asche', _ => r.pick(['hand', 'maschine', 'zettel']) },
+      if (wie == 1) ...{'spiegel': true, 'auftrag': _t(v['umdrehen'])},
+      if (wie == 2) ...{'heikel': true, 'auftrag': _t(v['langsam'])},
+    };
+  }
+
+  /// Drei bis sechs Rollen, und jemand aus dem Kabinett fährt mit. Der Schwindel wird mit jeder Stufe kleiner.
+  Json _waage(Rng r, int s, Json v) {
+    final wer = leute.keys.elementAt(r.nextInt(leute.length)), name = {'A': leute[wer]!.name}, mit = 42 + r.nextInt(24), n = const [3, 4, 5, 5, 6][s];
+    final farben = ['3f5f8a', '5a7a52', 'a8483e', 'b8843a', '6e4a6e', '3e7a78']..shuffleMit(r), buch = <int>{}, luegt = r.nextInt(n);
+    while (buch.length < n) {
+      buch.add(8 + r.nextInt(28));
+    }
+    final zuviel = const [27, 18, 11, 6, 3][s] + r.nextInt(3);
+    return {
+      'mit': wer,
+      'mit_wiegt': mit,
+      'allein': _satz(r.pick(v['allein']! as List), name),
+      'ruf': _satz(r.pick(v['ruf']! as List), name),
+      'rollen': [
+        for (final (i, b) in buch.indexed) {'buch': b, 'wiegt': i == luegt ? b + zuviel : b, 'farbe': farben[i]},
+      ],
+    };
+  }
 
   /// Ein Motiv, seine Antwort, das Motiv noch einmal und ein Schluss auf dem Grundton.
   Json _klavier(Rng r, int s) {

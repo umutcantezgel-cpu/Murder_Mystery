@@ -5482,6 +5482,9 @@ class LDe extends L {
   String get rechner_vollbild_aus => 'Vollbild ist aus';
 
   @override
+  String get rechner_vollbild_verlassen => 'Vollbild verlassen';
+
+  @override
   String get rechner_ruhig => 'Weniger Bewegung';
 
   @override
@@ -10930,6 +10933,119 @@ class LDe extends L {
   String get handgriff_chemie_eile => 'Zu schnell. Zähl langsamer.';
 
   @override
+  String get handgriff_tasten_hilfe =>
+      'Leg den Daumen auf die Uhr und fahr langsam darüber. Dann stell die Uhr im Kopf danach.';
+
+  @override
+  String get handgriff_tasten_hastig =>
+      'Vorsicht, die Zeiger liegen offen! Langsam tasten, nicht wischen.';
+
+  @override
+  String get handgriff_tasten_falsch =>
+      'Das passt noch nicht. Fühl noch einmal nach.';
+
+  @override
+  String get handgriff_tasten_falsch_kurz =>
+      'Der lange Zeiger stimmt. Fühl den kurzen, dicken noch einmal.';
+
+  @override
+  String get handgriff_tasten_falsch_lang =>
+      'Der kurze Zeiger stimmt fast. Fühl den langen, dünnen noch einmal.';
+
+  @override
+  String get handgriff_tasten_tipp_oben =>
+      'Zwei Punkte nebeneinander: Dort ist die Zwölf.';
+
+  @override
+  String get handgriff_tasten_tipp_lang =>
+      'Der lange, dünne Zeiger zeigt die Minuten.';
+
+  @override
+  String get handgriff_tasten_tipp_kurz =>
+      'Der kurze, dicke Zeiger zeigt die Stunde. Liegt er zwischen zweien, gilt die frühere.';
+
+  @override
+  String get handgriff_tasten_frueher => 'Früher';
+
+  @override
+  String get handgriff_tasten_spaeter => 'Später';
+
+  @override
+  String get handgriff_tasten_pruefen => 'So spät ist es';
+
+  @override
+  String get handgriff_waage_hilfe =>
+      'Leg eine Rolle auf die Waage. Dann schieb die beiden Gewichte, bis der Balken gerade steht.';
+
+  @override
+  String get handgriff_waage_falsch =>
+      'Die ist ehrlich. Rechne ab, wer noch auf der Waage ist.';
+
+  @override
+  String get handgriff_waage_urteil => 'Die hier lügt';
+
+  @override
+  String get handgriff_waage_buch => 'Buch';
+
+  @override
+  String get handgriff_waage_waage => 'Waage';
+
+  @override
+  String get handgriff_waage_tipp_rolle => 'Leg diese Rolle auf die Waage.';
+
+  @override
+  String get handgriff_waage_tipp_gewicht =>
+      'So steht der Balken gerade. Oben sind die Zehner, unten die Einer.';
+
+  @override
+  String get handgriff_waage_tipp_luegt =>
+      'Bei dieser Rolle ist der Unterschied größer als bei allen anderen.';
+
+  @override
+  String get handgriff_bilder_hilfe =>
+      'Tippe ein Bild an, um es genau anzusehen. Dann zieh es an seinen Platz.';
+
+  @override
+  String get handgriff_bilder_pruefen => 'So war es';
+
+  @override
+  String handgriff_bilder_falsch(int zahl) {
+    return 'Noch nicht. Schon am richtigen Platz: $zahl.';
+  }
+
+  @override
+  String handgriff_bilder_tipp(int platz) {
+    return 'Dieses Bild gehört auf Platz $platz.';
+  }
+
+  @override
+  String get handgriff_bilder_tipp_fertig =>
+      'Schau sie noch einmal in Ruhe durch. Es stimmt alles.';
+
+  @override
+  String get handgriff_streifen_hilfe =>
+      'Schieb die Streifen untereinander. Wenn zwei Kanten passen, hörst du es.';
+
+  @override
+  String get handgriff_streifen_hilfe_spiegel =>
+      'Tippe einen Streifen an, dann dreht er sich um. Danach leg aneinander, was zusammengehört.';
+
+  @override
+  String get handgriff_streifen_falsch =>
+      'Lies das Ende des einen laut und dann den Anfang des anderen.';
+
+  @override
+  String get handgriff_streifen_bricht =>
+      'Langsamer. Das Papier hält keine Eile aus.';
+
+  @override
+  String get handgriff_streifen_tipp => 'Diese beiden gehören zusammen.';
+
+  @override
+  String get handgriff_streifen_tipp_drehen =>
+      'Jetzt liegt alles richtig herum.';
+
+  @override
   String get handgriff_handwerk_hilfe =>
       'Nimm ein Stück und bring es dorthin, wo es hingehört. Antippen geht auch.';
 
@@ -12478,6 +12594,9 @@ class LDe extends L {
   String get zeitung_kw_loeschen => 'Buchstabe löschen';
 
   @override
+  String get zeitung_kw_schreiben => 'Buchstaben wählen';
+
+  @override
   String get zeitung_bild_original => 'Original';
 
   @override
@@ -12834,48 +12953,6 @@ class LDe extends L {
   @override
   String ohr_fund(int nr) {
     return 'Fund $nr';
-  }
-
-  @override
-  String spurenweg_titel(String solo) {
-    String _temp0 = intl.Intl.selectLogic(solo, {
-      'ja': 'Deine Spuren',
-      'other': 'Eure Spuren',
-    });
-    return '$_temp0';
-  }
-
-  @override
-  String spurenweg_zahl(String heiss, String alle) {
-    return '$heiss von $alle waren heiß.';
-  }
-
-  @override
-  String spurenweg_meister(String solo, String n) {
-    String _temp0 = intl.Intl.selectLogic(solo, {
-      'ja': 'Ab $n heißen Spuren kannst du alles beweisen.',
-      'other': 'Ab $n heißen Spuren könnt ihr alles beweisen.',
-    });
-    return '$_temp0';
-  }
-
-  @override
-  String spurenweg_heiss(String option) {
-    return 'Heiße Spur: $option';
-  }
-
-  @override
-  String spurenweg_besser(String option) {
-    return 'Heißer war: $option.';
-  }
-
-  @override
-  String aufloesung_punkte_hinweis(String solo) {
-    String _temp0 = intl.Intl.selectLogic(solo, {
-      'ja': 'So oft bist du der heißen Spur gefolgt.',
-      'other': 'So oft seid ihr der heißen Spur gefolgt.',
-    });
-    return '$_temp0';
   }
 
   @override
@@ -13813,4 +13890,46 @@ class LDe extends L {
   @override
   String get alibi_unter_jeder =>
       'Drei bis acht Leute, jeder am eigenen Handy.';
+
+  @override
+  String spurenweg_titel(String solo) {
+    String _temp0 = intl.Intl.selectLogic(solo, {
+      'ja': 'Deine Spuren',
+      'other': 'Eure Spuren',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String spurenweg_zahl(String heiss, String alle) {
+    return '$heiss von $alle waren heiß.';
+  }
+
+  @override
+  String spurenweg_meister(String solo, String n) {
+    String _temp0 = intl.Intl.selectLogic(solo, {
+      'ja': 'Ab $n heißen Spuren kannst du alles beweisen.',
+      'other': 'Ab $n heißen Spuren könnt ihr alles beweisen.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String spurenweg_heiss(String option) {
+    return 'Heiße Spur: $option';
+  }
+
+  @override
+  String spurenweg_besser(String option) {
+    return 'Heißer war: $option.';
+  }
+
+  @override
+  String aufloesung_punkte_hinweis(String solo) {
+    String _temp0 = intl.Intl.selectLogic(solo, {
+      'ja': 'So oft bist du der heißen Spur gefolgt.',
+      'other': 'So oft seid ihr der heißen Spur gefolgt.',
+    });
+    return '$_temp0';
+  }
 }
