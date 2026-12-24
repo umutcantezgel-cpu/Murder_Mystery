@@ -212,12 +212,14 @@ Fernrohr. Ab und zu klopft jemand aus einem früheren Fall.
 
 **Der Laternenbote:** Jeden Tag liegt eine neue Zeitung da, mit Kreuzworträtsel, Suchbild und Meldungen aus der
 Altstadt. Im **Wochenkrimi** steht jeden Tag eine Spur mehr. Bis Samstag kannst du tippen, am Sonntag steht drin, wer
-es war.
+es war. Im **Fortsetzungsroman** wählst du, wessen Leserbrief gedruckt wird: Danach richtet sich, wie es weitergeht.
 
 **Auf Sendung:** Zehn Hörspiele, live im Funkhaus. Die Schauspieler lesen, und was im Manuskript rot steht, machst du
 mit den Dingen auf dem Tisch: antippen, gedrückt halten oder laufen lassen. Am Computer gehen auch die Tasten 1 bis 0.
 Geht etwas daneben, reagieren alle darauf. Zum Schluss fragt der Kommissar dich, wer es war. In der **Fingerübung** wird
-es immer schneller.
+es immer schneller. **Nebel in drei Minuten** bringt jeden Tag einen kurzen Fall, und unter **Dein eigener Fall** stellst
+du selbst einen zusammen und schickst ihn Freunden. Bis zu vier Leute teilen sich einen Tisch, oder jeder spielt am
+eigenen Gerät mit.
 
 **Ohrenzeuge:** Du hörst ein Tonband und siehst nur einen dunklen Raum. Jeder Schuh klingt anders: In **Poldis
 Schuhregal** hörst du sie dir an, tippst einen an und dann auf die Spur, zu der er gehört. Dazu gibt es ein paar
