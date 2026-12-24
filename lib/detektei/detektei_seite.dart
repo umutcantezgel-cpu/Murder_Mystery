@@ -1,6 +1,9 @@
+import 'dart:async';
 import 'dart:math' as math;
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mordakte_core/runden.dart' show KartenKatalog;
 import 'package:provider/provider.dart';
@@ -46,14 +49,31 @@ class DetekteiSeite extends StatefulWidget {
   static Future<void> vorladen() async {
     try {
       final (akten, _, _, _) = await _DetekteiSeiteState._laden();
-      for (final id in ['haelfte', 'nacht', 'strasse', 'altstadt', for (final a in akten) a.id]) {
-        // Geschichte und Nachteinsätze zeichnen ihre Figuren selbst.
-        for (final bild in plakatBilder(id).take(const {'haelfte', 'nacht'}.contains(id) ? 1 : 2)) {
-          bild.resolve(ImageConfiguration.empty).addListener(ImageStreamListener((bild, _) => bild.dispose(), onError: (_, _) {}));
-        }
+      final ids = ['haelfte', 'nacht', 'strasse', 'altstadt', for (final a in akten) a.id];
+      void hole(String pfad) => AssetImage(pfad)
+          .resolve(ImageConfiguration.empty)
+          .addListener(ImageStreamListener((bild, _) => bild.dispose(), onError: (_, _) {}));
+      hole(Kulissenbild.pfad(ids.first, 1));
+      for (final id in ids) {
+        hole(Plakatkunst.pfad(id));
       }
+      // Die großen Bilder der übrigen Filme holt der Browser in Ruhe hinterher, damit das Umschalten nicht wartet.
+      if (kIsWeb) unawaited(_grosseBilder(ids));
     } catch (e) {
       debugPrint('DETEKTEI vorladen fehler $e');
+    }
+  }
+
+  static Future<void> _grosseBilder(List<String> ids) async {
+    await Future<void>.delayed(const Duration(seconds: 3));
+    for (final id in ids) {
+      for (final pfad in [Kulissenbild.pfad(id, 1), if (id != 'haelfte' && id != 'nacht') 'assets/plakate/$id.webp']) {
+        try {
+          await rootBundle.load(pfad);
+        } catch (_) {
+          return;
+        }
+      }
     }
   }
 

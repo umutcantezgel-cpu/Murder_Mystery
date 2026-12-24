@@ -44,6 +44,7 @@ flutter:
     - assets/kulissen/
     - assets/kapitel/
     - assets/plakate/
+    - assets/plakate/klein/
     - assets/klang/
     - assets/klang/musik/
     # Vierte Stücke der langen Kapitel, für Handys zu viel.

@@ -7,7 +7,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/app/app.dart';
 import 'package:mordakte/app/app_state.dart';
 import 'package:mordakte/app/spaetschriften.dart';
+import 'package:mordakte/detektei/akten.dart';
 import 'package:mordakte/detektei/detektei_seite.dart';
+import 'package:mordakte/detektei/filmplakat.dart';
 import 'package:mordakte/karten/katalog_laden.dart';
 import 'package:mordakte/meta/meta_store.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -26,6 +28,13 @@ void main() {
     final marke = RegExp(r'/\*vorladen\*/ \{\};');
     expect(marke.allMatches(File('web/index.html').readAsStringSync()), hasLength(1));
     expect(File('build.sh').readAsStringSync(), contains('tool/webstart.py build/web'));
+  });
+
+  test('Jedes Plakat der Startseite liegt fertig bereit (tool/bild/plakate_klein.sh)', () async {
+    TestWidgetsFlutterBinding.ensureInitialized();
+    for (final id in ['haelfte', 'nacht', 'strasse', 'altstadt', for (final a in await AktenKatalog.laden()) a.id]) {
+      expect(File(Plakatkunst.pfad(id)).existsSync(), isTrue, reason: id);
+    }
   });
 
   for (final groesse in const [Size(1536, 730), Size(390, 844)]) {
