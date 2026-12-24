@@ -3055,8 +3055,9 @@
      {
       "was": "pelz",
       "x": 62,
-      "y": 72,
-      "gross": 0.8,
+      "y": 70,
+      "gross": 0.42,
+      "farbe": "8f8a84",
       "sicht": "offen",
       "id": "knaeuel19",
       "name": "Ein graues Knäuel",
@@ -3078,8 +3079,9 @@
      {
       "was": "ahornblatt",
       "x": 62,
-      "y": 72,
-      "gross": 1.4,
+      "y": 70,
+      "gross": 2.2,
+      "farbe": "5f8f4a",
       "lose": true,
       "ueber": "knaeuel19"
      },

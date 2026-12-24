@@ -960,7 +960,7 @@
   {
    "id": "schirm_1",
    "name": "Sonnenschirm, gestreift",
-   "typ": "party_laterne",
+   "typ": "statue",
    "x": 13,
    "y": 11,
    "blockiert": true
@@ -968,7 +968,7 @@
   {
    "id": "schirm_2",
    "name": "Sonnenschirm, gelb",
-   "typ": "party_laterne",
+   "typ": "statue",
    "x": 18,
    "y": 11,
    "blockiert": true
@@ -976,7 +976,7 @@
   {
    "id": "schirm_3",
    "name": "Sonnenschirm mit Fransen",
-   "typ": "party_laterne",
+   "typ": "statue",
    "x": 21,
    "y": 16,
    "blockiert": true
@@ -1510,8 +1510,8 @@
    "blockiert": true
   },
   {
-   "id": "leiter_becken",
-   "name": "Beckenleiter",
+   "id": "leinenrolle",
+   "name": "Rolle mit der Schwimmleine",
    "typ": "crate",
    "x": 42,
    "y": 13,
@@ -1777,7 +1777,7 @@
    "id": "kinderrutsche",
    "name": "Kleine Wasserrutsche",
    "typ": "crate",
-   "x": 18,
+   "x": 17,
    "y": 20,
    "blockiert": true
   },
@@ -1832,7 +1832,7 @@
   {
    "id": "planschschirm",
    "name": "Sonnenschirm mit Elefanten",
-   "typ": "party_laterne",
+   "typ": "statue",
    "x": 20,
    "y": 20,
    "blockiert": true
@@ -2064,32 +2064,32 @@
   {
    "id": "sprungturm",
    "name": "Sprungturm mit dem Zehner",
-   "typ": "cabinet",
-   "x": 34,
+   "typ": "statue",
+   "x": 32,
    "y": 22,
    "blockiert": true
   },
   {
    "id": "turmfuss",
    "name": "Leiter zum Sprungturm",
-   "typ": "cabinet",
-   "x": 34,
+   "typ": "statue",
+   "x": 32,
    "y": 23,
    "blockiert": true
   },
   {
    "id": "dreimeter",
    "name": "Sprungbrett, drei Meter",
-   "typ": "cabinet",
-   "x": 28,
+   "typ": "statue",
+   "x": 27,
    "y": 20,
    "blockiert": true
   },
   {
    "id": "einmeter",
    "name": "Sprungbrett, ein Meter",
-   "typ": "cabinet",
-   "x": 26,
+   "typ": "statue",
+   "x": 25,
    "y": 20,
    "blockiert": true
   },
@@ -2516,15 +2516,15 @@
   {
    "id": "an_der_rutsche",
    "raum": "planschbecken",
-   "x": 19.5,
+   "x": 18.5,
    "y": 21.5,
    "name": "an der Rutsche"
   },
   {
    "id": "am_turmfuss",
    "raum": "sprungbecken",
-   "x": 35.5,
-   "y": 24.5,
+   "x": 33.5,
+   "y": 23.5,
    "name": "am Fuß des Turms"
   },
   {
@@ -2565,7 +2565,7 @@
   {
    "id": "hinter_dem_turm",
    "raum": "sprungbecken",
-   "x": 35.5,
+   "x": 33.5,
    "y": 20.5,
    "name": "hinter dem Turm"
   },

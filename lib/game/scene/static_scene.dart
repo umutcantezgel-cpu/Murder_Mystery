@@ -7,6 +7,7 @@ import '../../stil/schonung.dart';
 import '../iso_math.dart';
 import 'becken.dart';
 import 'ding_oeffnung.dart';
+import 'ding_painter.dart' show Freibad;
 import 'floor_painter.dart';
 import 'haeuser.dart';
 import 'kulisse.dart';
@@ -369,13 +370,13 @@ class StaticScene {
         'clock' => 0.2,
         _ => 0.15,
       };
-      final (rand, ueber) = Stadtmoebel.ueberstand(p.gestalt ?? '');
+      final eigen = p.gestalt?.startsWith('stadt_') ?? false ? Stadtmoebel.ueberstand(p.gestalt!) : p.gestalt?.startsWith('bad_') ?? false ? Freibad.ueberstand(p.gestalt!) : null;
       final d = StaticDrawable(
         kind: StaticKind.prop,
         x: p.x,
         y: p.y,
         depth: p.x + p.y + 1.0,
-        bounds: Iso.tileBounds(p.x, p.y, hgt + extra + (p.gestalt?.startsWith('stadt_') ?? false ? ueber : 0), p.gestalt?.startsWith('stadt_') ?? false ? rand : p.gestalt == 'palme' ? 34 : (p.type == 'car' || p.type == 'tree' ? 22 : 8)),
+        bounds: Iso.tileBounds(p.x, p.y, hgt + extra + (eigen?.$2 ?? 0), eigen != null ? eigen.$1 : p.gestalt == 'palme' ? 34 : (p.type == 'car' || p.type == 'tree' ? 22 : 8)),
         height: hgt,
         tall: spec.tall,
         prop: p,

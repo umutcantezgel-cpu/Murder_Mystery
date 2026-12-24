@@ -420,7 +420,7 @@ Rostbraun mit schwarzen Streifen und so lang wie dein Finger. Tauben tragen so e
 = White splashes
 Sie liegen alle in einer Reihe, genau unter der obersten Kante. Ein Maler war das nicht.
 = They are all in a row, exactly below the topmost edge. That was no painter.
-+fund knaeuel19 was=pelz x=62 y=72 gross=0.8 sicht=offen
++fund knaeuel19 was=pelz x=62 y=70 gross=0.42 farbe=8f8a84 sicht=offen
 # Ein graues Knäuel
 = A small grey ball
 Fell, fest zusammengerollt, so groß wie ein Daumen. Jemand hat hier oben zu Mittag gegessen und den Rest höflich zurückgegeben.
@@ -430,7 +430,7 @@ Fell, fest zusammengerollt, so groß wie ein Daumen. Jemand hat hier oben zu Mit
 = Half a chip
 Größe vier, würde Bibi sagen. Es hat Druckstellen, aber keine von Zähnen.
 = Size four, Bibi would say. It has marks on it, but they weren’t made by teeth.
-+ding was=ahornblatt x=62 y=72 gross=1.4 lose=ja ueber=knaeuel19
++ding was=ahornblatt x=62 y=70 gross=2.2 farbe=5f8f4a lose=ja ueber=knaeuel19
 +ding was=kiesel x=16 y=62 gross=0.6
 Ein Kiesel. Er liegt seit fünfundsiebzig Jahren da und hat noch nie jemanden springen sehen, der nicht vorher gezögert hat.
 = A pebble. It has been lying there for seventy-five years and has never seen anybody jump who didn’t hesitate first.
