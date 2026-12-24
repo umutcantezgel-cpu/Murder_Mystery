@@ -66,6 +66,34 @@ void main() {
     expect(gezeigt, ['f4']);
   });
 
+  test('Eine Karte gilt nur als gezeigt, solange die Person nichts anderes dazu sagt', () {
+    final s = ErmittlungsStand(
+      Kapitel({
+        'format': 'ermittlung/1', 'id': 'k', 'akte': 'siegel', 'nr': 1, 'titel': 'T', 'untertitel': '', 'minuten': 1,
+        'start': 'a',
+        'fakten': [for (final f in ['brief', 'ring']) {'id': f, 'titel': f, 'text': f, 'art': 'ding'}],
+        'gespraeche': [
+          {'id': 'erst', 'person': 'p', 'ort': 'a', 'gruss': ['Guten Tag.'], 'reaktionen': [{'fakt': ['brief'], 'zeilen': ['Später.']}], 'nichts': ['Nein.']},
+          {'id': 'dann', 'person': 'p', 'ort': 'a', 'wenn': ['m_dann'], 'gruss': ['Da sind Sie ja.'], 'reaktionen': [{'fakt': ['brief'], 'zeilen': ['Jetzt sage ich es.']}], 'nichts': ['Nein.']},
+        ],
+      }),
+      gemeinsam: const {},
+      mitgebracht: const {},
+    );
+    s
+      ..merke('brief')
+      ..merke('ring');
+    expect([s.gezeigt('p', 'brief'), s.gezeigt('p', 'ring')], [false, false]);
+    s
+      ..zeige('p', 'brief')
+      ..zeige('p', 'ring');
+    expect([s.gezeigt('p', 'brief'), s.gezeigt('p', 'ring')], [true, true]);
+    s.merke('m_dann');
+    expect([s.gezeigt('p', 'brief'), s.gezeigt('p', 'ring')], [false, true]);
+    expect(s.zeige('p', 'brief').zeilen.single.text, 'Jetzt sage ich es.');
+    expect(s.gezeigt('p', 'brief'), isTrue);
+  });
+
   testWidgets('Zur Seite wischen blättert nur', (t) async {
     final gezeigt = await zeige(t);
     await t.dragFrom(t.getTopLeft(find.byKey(const ValueKey('fakt-f4'))) + const Offset(78, 60), const Offset(-200, 0));

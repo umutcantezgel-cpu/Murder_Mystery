@@ -2142,25 +2142,54 @@
   },
   {
    "id": "r_werk",
-   "art": "reihe",
+   "art": "handgriff",
    "titel": "Eine Uhr aufmachen",
-   "text": [
-    "Brändli hat fünf Zettel geschrieben. Bring sie in die richtige Reihenfolge."
-   ],
+   "text": [],
    "hilfen": [
     "Solange sich noch etwas bewegt, fasst ein Uhrmacher nichts an.",
     "An die Feder kommt man erst, wenn der Deckel offen ist. An die Schrauben erst, wenn die Feder schläft."
    ],
-   "geloest": [
-    "Das Werk liegt auf dem Taschentuch. Die Uhr ist leer. Fast."
-   ],
-   "teile": [
-    "Die Krone herausziehen. Dann hält alles still, auch der Mensch.",
-    "Mit dem Daumennagel den hinteren Deckel anheben. Darunter sieht man die Feder.",
-    "Die Feder entspannen, Klick für Klick, bis sie schläft.",
-    "Erst wenn die Feder schläft, die drei kleinen Schrauben lösen.",
-    "Das lose Werk herausheben und auf das Taschentuch legen."
-   ]
+   "geloest": [],
+   "szene": {
+    "titel": "Eine Uhr aufmachen",
+    "auftrag": "Öffne die Uhr. Brändli sagt nur etwas, wenn es falsch ist.",
+    "handgriff": "taschenuhr",
+    "anfang": "Kaum hast du sie angefasst, tickt sie wieder. „Das macht sie“, sagt Brändli. „Sie glaubt, sie wird gebraucht.“",
+    "schritte": [
+     {
+      "id": "krone",
+      "text": "Die Krone herausziehen. Dann hält alles still, auch der Mensch.",
+      "gut": "Die Uhr hält den Atem an. Brändli auch."
+     },
+     {
+      "id": "deckel",
+      "text": "Mit dem Daumennagel den hinteren Deckel anheben. Darunter sieht man die Feder.",
+      "gut": "Ein leises Klack, wie eine Keksdose mit Manieren. Darunter liegt alles, was sonst nur Uhrmacher sehen."
+     },
+     {
+      "id": "feder",
+      "text": "Die Feder entspannen, Klick für Klick, bis sie schläft.",
+      "gut": "Klick. Klick. Und dann nichts mehr. Sie schläft."
+     },
+     {
+      "id": "schrauben",
+      "text": "Erst wenn die Feder schläft, die drei kleinen Schrauben lösen.",
+      "gut": "Brändli zählt sie laut, damit keine verreist. „Eins, zwei, drei. Brav.“"
+     },
+     {
+      "id": "werk",
+      "text": "Das lose Werk herausheben und auf das Taschentuch legen.",
+      "gut": "Das Werk liegt auf dem Taschentuch. Die Uhr ist leer. Fast."
+     }
+    ],
+    "zufrueh": {
+     "deckel": "„Sie tickt noch“, sagt Brändli. „Man nimmt auch niemandem den Hut ab, während er redet.“",
+     "schrauben": "Brändli hält deine Hand fest. „Die Feder ist noch wach. Lösen Sie jetzt die Schrauben, und wir suchen bis Ostern.“",
+     "werk": "„Es hängt noch fest“, sagt Brändli. „Ziehen hilft nur bei Schubladen.“",
+     "eile": "Die Feder surrt dir davon. „Langsam“, flüstert Brändli. „Man weckt sie nicht, man bringt sie ins Bett.“"
+    }
+   },
+   "funde": {}
   },
   {
    "id": "r_deckel",

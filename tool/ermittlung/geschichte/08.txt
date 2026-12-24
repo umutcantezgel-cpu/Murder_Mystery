@@ -1029,30 +1029,47 @@ Die Klingeln
 ! „Geht hinauf und kommt nie an.“ Du drehst die Sicherung heraus. Oben im Schacht sagt jemand: „Jetzt ist es dunkel. Das ist richtig so.“
 = “Goes up and never arrives.” You unscrew the fuse. Up in the shaft somebody says: “It’s dark now. That’s as it should be.”
 
-@raetsel r_kurbel8 art=reihe
+@raetsel r_kurbel8 art=handgriff
 # Der Reihe nach!
 = In the right order!
-Herr Kubin ruft durch den Schacht: „Nie die Bremse auf, bevor die Kurbel sitzt! Und nie die Tür auf, bevor die Bremse zu ist!“
-= Mr. Kubin calls down the shaft: “Never open the brake before the crank is in! And never open the door before the brake is closed!”
-+teile
-Die Sicherung für den Fahrstuhl herausdrehen
-= Unscrew the fuse for the lift
-Die Kurbel fest einstecken
-= Push the crank in firmly
-Die Bremse öffnen
-= Open the brake
-Kurbeln, bis oben jemand „Halt!“ ruft
-= Crank until somebody upstairs shouts “Stop!”
-Die Bremse wieder schließen
-= Close the brake again
-Die Fahrstuhltür öffnen
-= Open the lift door
-? Zuerst muss der Strom weg. Sonst kurbelt der Fahrstuhl dich.
-= First the power has to go. Otherwise the lift will be cranking you.
+Kurbel Herrn Kubin herauf und lass ihn heraus.
+= Crank Mr. Kubin up and let him out.
 ? Kurbel vor Bremse, Bremse vor Tür.
 = Crank before brake, brake before door.
+! Herr Kubin rückt die Mütze gerade, als hätte er die ganze Zeit nur die Deckenlampe geprüft.
+= Mr. Kubin straightens his cap as if he had only been checking the ceiling lamp all this time.
+$ handgriff: "maschine"
+$ bild: "aufzug"
+$ wer: "kubin"
++anfang
+Herr Kubin ruft durch den Schacht: „Nie die Bremse auf, bevor die Kurbel sitzt! Und nie die Tür auf, bevor die Bremse zu ist!“
+= Mr. Kubin calls down the shaft: “Never open the brake before the crank is in! And never open the door before the brake is closed!”
++rat
+Kurbel vor Bremse, Bremse vor Tür.
+= Crank before brake, brake before door.
++schritt kurbel art=ziehen
+Die Kurbel fest einstecken
+= Push the crank in firmly
++schritt auf teil=bremse art=ziehen
+Die Bremse öffnen
+= Open the brake
+> „Die Kurbel!“, ruft es aus dem Schacht. „Erst die Kurbel, sonst fahre ich bis nach Australien!“
+= “The crank!” comes a shout from the shaft. “The crank first, or I’ll be going all the way to Australia!”
++schritt welle art=kurbeln mal=10
+Kurbeln, bis oben jemand „Halt!“ ruft
+= Crank until somebody upstairs shouts “Stop!”
 ! Es quietscht, es ächzt, und der ganze Schacht riecht nach Öl. Bei der dreißigsten Umdrehung ruft jemand: „Halt!“ Dann, nach einer Pause: „Bitte.“
 = It squeaks, it groans, and the whole shaft smells of oil. At the thirtieth turn somebody shouts: “Stop!” Then, after a pause: “Please.”
+> Die Kurbel sitzt, aber sie rührt sich nicht. Da hält noch etwas fest.
+= The crank is in, but it won’t budge. Something else is still holding on.
++schritt zu teil=bremse art=ziehen nach=0
+Die Bremse wieder schließen
+= Close the brake again
++schritt tuer art=ziehen
+Die Fahrstuhltür öffnen
+= Open the lift door
+> „Finger weg von der Tür!“, ruft Herr Kubin. „Erst muss die Bremse zu sein! Sonst steht hier nur einer von uns still!“
+= “Hands off the door!” calls Mr. Kubin. “The brake has to be shut first! Otherwise only one of us in here will be standing still!”
 
 @ereignis kubin_frei8 wenn=raetsel:r_kurbel8 zu=am_fahrstuhl
 # Vierundvierzig Sterne
@@ -1136,11 +1153,37 @@ Ein Farbband merkt sich alles. Zehnmal „Wir feiern Heiligabend dieses Jahr nic
 = The telephone
 Die Sendung beginnt erst um elf. Jetzt ist es sieben. Vielleicht geht gar niemand hin.
 = The programme doesn’t start until eleven. It is seven now. Perhaps nobody will answer.
-+griff waehlen8
++griff waehlen8 raetsel=r_waehlen8
 # Die Nummer vom Nachtradio wählen
 = Dial the number of Night Radio
 Es klingelt einmal. Es klingelt zweimal.
 = It rings once. It rings twice.
+
+@raetsel r_waehlen8 art=handgriff
+# Die Nummer, die jeder kennt
+= The number everybody knows
+Sie sagt sie jede Nacht an. Mitgeschrieben hat Milo.
+= She reads it out every night. Milo took it down.
+$ handgriff: "waehlscheibe"
+$ nummer: "1112"
+$ farbe: "grau"
++zettel
+Um elf fangen wir an.
+= We begin at eleven.
+Zwölf Monate im Jahr.
+= Twelve months a year.
+Mehr müsst ihr nicht wissen.
+= That’s all you need to know.
++falsch
+„Backstube“, sagt eine sehr wache Stimme. „Um diese Zeit ruft hier nur meine Mutter an. Mama?“
+= “Bakery,” says a very wide-awake voice. “Only my mother rings at this hour. Mum?”
++falsch
+„Falsch“, sagt jemand. „Aber Sie klingen nett. Viel Glück noch.“
+= “Wrong number,” somebody says. “But you sound nice. Good luck.”
+? Elf und zwölf, einfach hintereinander.
+= Eleven and twelve, one after the other.
+? Das sind vier Ziffern. Dreimal die eins, dann die zwei.
+= That makes four digits. Three ones, then a two.
 
 @ereignis anruf8 wenn=griff:telefon8.waehlen8 gibt=f_vorn8
 # Außerhalb der Sendezeit

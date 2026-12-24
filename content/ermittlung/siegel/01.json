@@ -356,7 +356,8 @@
      ],
      "gibt": [
       "si_zwiebel"
-     ]
+     ],
+     "raetsel": "r_wand1"
     }
    ]
   },
@@ -2524,11 +2525,9 @@
   },
   {
    "id": "r_masse",
-   "art": "reihe",
+   "art": "handgriff",
    "titel": "Rote Siegelmasse",
-   "text": [
-    "Fünf Zeilen, bunt gemischt. In welcher Reihenfolge wird daraus Siegelmasse?"
-   ],
+   "text": [],
    "hilfen": [
     "Pulver kann man nur in etwas streuen, das schon flüssig ist.",
     "Das Öl kommt erst, wenn die Masse glatt ist. Ganz am Ende kommt das Tuch."
@@ -2536,13 +2535,176 @@
    "geloest": [
     "Bis zum Abend weich. Das steht wirklich da. Du hast versprochen, nicht zu fragen, warum."
    ],
-   "teile": [
-    "Den Klumpen Harz auf die warme Platte stellen, bis er schmilzt.",
-    "Rotes Pulver in das flüssige Harz rieseln lassen.",
-    "Rühren, bis im Rot keine Klümpchen mehr schwimmen.",
-    "In die glatte Masse einen Löffel Öl, damit sie bis zum Abend weich bleibt.",
-    "Eimer vom Herd, nasses Tuch darüber, Tür zu."
-   ]
+   "szene": {
+    "titel": "Rote Siegelmasse",
+    "auftrag": "Rühr die Masse an. Nur stehen die Zeilen durcheinander.",
+    "handgriff": "kochen",
+    "gefaess": "eimer",
+    "ort": "grabung",
+    "feuer": true,
+    "anfang": "Fünf Zeilen, bunt gemischt. In welcher Reihenfolge wird daraus Siegelmasse?",
+    "tipps": [
+     {
+      "text": "Pulver kann man nur in etwas streuen, das schon flüssig ist."
+     },
+     {
+      "text": "Das Öl kommt erst, wenn die Masse glatt ist. Ganz am Ende kommt das Tuch."
+     }
+    ],
+    "schritte": [
+     {
+      "id": "harz",
+      "tat": "hinein",
+      "runden": 6,
+      "name": "Harz",
+      "text": "Den Klumpen Harz auf die warme Platte stellen, bis er schmilzt.",
+      "gut": "Der Klumpen wird rund, dann weich, dann ist er fort. Es riecht nach Wald, mitten in der Wüste."
+     },
+     {
+      "id": "pulver",
+      "tat": "streuen",
+      "name": "Rotes Pulver",
+      "text": "Rotes Pulver in das flüssige Harz rieseln lassen.",
+      "frueh": "Auf einem harten Klumpen bleibt kein Pulver liegen. Du tust es zurück in die Tüte, bevor der Wind es holt."
+     },
+     {
+      "id": "ruehren",
+      "tat": "ruehren",
+      "runden": 9,
+      "text": "Rühren, bis im Rot keine Klümpchen mehr schwimmen.",
+      "gut": "Kein Klümpchen mehr. Der Löffel zieht eine Spur, und die Spur schließt sich langsam wieder."
+     },
+     {
+      "id": "oel",
+      "tat": "giessen",
+      "runden": 3,
+      "name": "Öl",
+      "text": "In die glatte Masse einen Löffel Öl, damit sie bis zum Abend weich bleibt.",
+      "gut": "Jetzt glänzt sie. Man könnte sich darin kämmen, wenn man rote Haare mag.",
+      "frueh": "Das Öl gehört in die glatte Masse. Glatt ist hier noch nichts, höchstens der Eimer."
+     },
+     {
+      "id": "tuch",
+      "tat": "deckel",
+      "name": "Nasses Tuch",
+      "text": "Eimer vom Herd, nasses Tuch darüber, Tür zu.",
+      "frueh": "Wenn du jetzt zudeckst, deckst du nur ein Durcheinander zu."
+     }
+    ],
+    "rufe": [
+     {
+      "id": "eile",
+      "text": "Ein roter Spritzer landet auf dem Rezept, genau auf dem Wort „vorsichtig“."
+     },
+     {
+      "id": "erst",
+      "text": "Im Eimer ist noch nicht alles eins. Erst rühren."
+     },
+     {
+      "id": "brennt",
+      "text": "Es zischt am Boden. Idris sagt nichts, aber er rückt den Wasserkrug näher."
+     }
+    ]
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_wand1",
+   "art": "handgriff",
+   "titel": "Rund, mit einem Büschel",
+   "text": [],
+   "hilfen": [
+    "Zwei der drei sind leicht zu sehen. Über dem dritten liegt Staub.",
+    "Töpfe haben einen Deckel, Blüten einen Stiel. Such das Büschel."
+   ],
+   "geloest": [],
+   "szene": {
+    "titel": "Rund, mit einem Büschel",
+    "auftrag": "Such das runde Zeichen mit dem Büschel. Es ist dreimal da.",
+    "handgriff": "bilderschrift",
+    "gesucht": "zwiebel",
+    "wand": "vogel,schilf,welle,tuer,auge,mund,eule,korb,arm,schilf,sonne,brot,welle,knospe,schlange,bein,topf,feder,zwiebel,kaefer,mund,welle*,schleife,vogel,topf,arm,sonne,schilf,tuer,auge,eule,welle,korb,knospe,brot,zwiebel*,schlange,mund,topf*,feder,bein,schilf,sonne,vogel,zwiebel,tuer,welle,kaefer",
+    "funde": [
+     "Rund, mit einem Büschel oben. Es kommt dir bekannt vor, aber nicht aus dem Museum.",
+     "Noch einmal dasselbe. Wer das gemeißelt hat, hatte Übung.",
+     "Und das dritte. In der Übersetzung daneben kommt nichts Rundes vor."
+    ],
+    "zeichen": [
+     {
+      "id": "vogel",
+      "text": "Ein Vogel. Er sieht aus, als wüsste er das Ende schon."
+     },
+     {
+      "id": "eule",
+      "text": "Eine Eule. Sie sieht zurück."
+     },
+     {
+      "id": "auge",
+      "text": "Ein Auge. Es hat seit dreitausend Jahren nicht geblinzelt."
+     },
+     {
+      "id": "schilf",
+      "text": "Schilfrohr. Davon gibt es an dieser Wand mehr als am Nil."
+     },
+     {
+      "id": "welle",
+      "text": "Wasser. Mitten in der Wüste ist das fast ein wenig angeberisch."
+     },
+     {
+      "id": "tuer",
+      "text": "Etwas mit einer Tür. Clara hat „Tür“ geschrieben, also ist es wohl eine."
+     },
+     {
+      "id": "brot",
+      "text": "Ein kleiner Hügel. Oder ein Brot. Du hast heute noch nicht viel gegessen."
+     },
+     {
+      "id": "korb",
+      "text": "Ein Korb. Leer, soweit man das sehen kann."
+     },
+     {
+      "id": "topf",
+      "text": "Ein Topf, mit Deckel. Rund ist er, aber ohne Büschel."
+     },
+     {
+      "id": "knospe",
+      "text": "Eine Blüte, die noch zu ist. Sie hat einen Stiel, und das gesuchte Zeichen hat keinen."
+     },
+     {
+      "id": "sonne",
+      "text": "Die Sonne. Von der hattest du für heute genug."
+     },
+     {
+      "id": "schlange",
+      "text": "Eine Schlange mit Hörnern. Du gehst trotzdem einen Schritt zurück."
+     },
+     {
+      "id": "kaefer",
+      "text": "Ein Käfer. Dieser hier bewegt sich nicht. Du hast gewartet."
+     },
+     {
+      "id": "mund",
+      "text": "Ein Mund. Er sagt nichts dazu."
+     },
+     {
+      "id": "bein",
+      "text": "Ein Bein, sehr ordentlich, mit Fuß."
+     },
+     {
+      "id": "arm",
+      "text": "Ein Arm. Er zeigt nach links. Dort ist auch nur Wand."
+     },
+     {
+      "id": "feder",
+      "text": "Eine Feder. Man möchte pusten."
+     },
+     {
+      "id": "schleife",
+      "text": "Eine Schleife mit einem Stiel. So etwas trägt Adelheid am Hut."
+     }
+    ]
+   },
+   "funde": {}
   },
   {
    "id": "r_daumen",

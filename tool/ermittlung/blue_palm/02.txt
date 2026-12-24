@@ -387,7 +387,7 @@ Er schmeckt so, wie kalter Kaffee eben schmeckt. Du hast es verdient. Dann stell
 = The big pot
 Sie fasst zwölf Tassen. Das ist ungefähr eine Aussage je Tasse.
 = It holds twelve cups. That comes to about one statement per cup.
-+griff kochen wenn=!f_kanne gibt=f_kanne
++griff kochen wenn=!f_kanne raetsel=r_sieben gibt=f_kanne
 # Kaffee kochen und hinstellen
 = Make coffee and put it out
 Du stellst sieben Tassen auf sieben Plätze. Du sagst nichts. Es dauert keine Minute, da sehen dich alle an, als hättest du sie etwas gefragt.
@@ -395,6 +395,57 @@ Du stellst sieben Tassen auf sieben Plätze. Du sagst nichts. Es dauert keine Mi
 +griff serviette wenn=f_wo_viv,f_wo_sol,f_wo_gus,f_wo_dale,f_wo_dottie,f_wo_frank,f_wo_toby raetsel=r_wo gibt=bp_alle_alibi
 # Alles auf eine Serviette schreiben
 = Write it all down on a napkin
+@raetsel r_sieben art=handgriff
+# Sieben Tassen
+= Seven cups
+Schenk jedem so viel ein, wie er heute Nacht braucht.
+= Pour everyone as much as they need tonight.
+$ handgriff: "einschenken"
+$ uhr: "1:05"
+$ ort: "diner"
+$ kanne: "glas"
++tasse viv ziel=0.85
+# Viv
+= Viv
+Vivs Tasse ist fast voll. Sie braucht etwas Warmes für die Hände.
+= Viv’s cup is almost full. She needs something warm to hold.
++tasse sol ziel=0.7
+# Sol
+= Sol
+Sol bekommt ihren eigenen Kaffee eingeschenkt. Das ist ihr seit Jahren nicht passiert.
+= Sol is poured her own coffee. That hasn’t happened to her for years.
++tasse gus ziel=0.8
+# Gus
+= Gus
+Gus salutiert der Tasse.
+= Gus salutes the cup.
++tasse dale ziel=0.5
+# Dale
+= Dale
+Dale bekommt eine halbe. Er ist auch so schon wach genug.
+= Dale gets half a cup. He is quite awake enough already.
++tasse dottie ziel=0.75
+# Dottie
+= Dottie
+Dottie hat schon eine Serviette daruntergelegt. Sie sieht aus wie ein Schwan.
+= Dottie has already put a napkin underneath. It looks like a swan.
++tasse frank ziel=0.8
+# Frank
+= Frank
+Frank nickt. Mehr braucht es bei Frank nicht.
+= Frank nods. With Frank, that is all it takes.
++tasse toby ziel=0.4
+# Toby
+= Toby
+Bei Toby hörst du früh auf. Der Rest wird Milch.
+= You stop early with Toby’s. The rest will be milk.
++verschuettet
+Sieben Leute sehen auf den Fleck. Keiner sagt etwas. Endlich sind sich alle einig.
+= Seven people look at the spill. Nobody says a thing. At last they all agree on something.
+? Jede Tasse hat ihren eigenen Strich. Toby und Dale bekommen weniger.
+= Every cup has its own line. Toby and Dale get less.
+? Die Kanne wird leichter. Gegen Ende musst du sie weiter neigen.
+= The pot is getting lighter. Towards the end you have to tilt it further.
 @fakt f_kanne gedanke amRand
 # Sieben Tassen
 = Seven cups

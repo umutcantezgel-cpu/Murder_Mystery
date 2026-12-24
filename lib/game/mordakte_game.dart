@@ -1045,7 +1045,8 @@ class MordakteGame extends Game with KeyboardEvents {
     if (begleitet) return KeyEventResult.ignored;
     final k = event.logicalKey;
     if (k == LogicalKeyboardKey.keyE || k == LogicalKeyboardKey.space || k == LogicalKeyboardKey.enter) {
-      if (event is KeyDownEvent) triggerAction();
+      // Solange die Welt noch hinter dem Vorhang entsteht, greift niemand blind nach etwas.
+      if (event is KeyDownEvent && bereit.value) triggerAction();
       return KeyEventResult.handled;
     }
     if (_moveKeys.contains(k)) {

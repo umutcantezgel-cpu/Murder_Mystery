@@ -167,112 +167,115 @@ class _HandgriffRahmenState extends State<HandgriffRahmen> {
         ],
       ),
     );
-    return Focus(
-      focusNode: _fokus,
-      autofocus: true,
-      onKeyEvent: _taste,
-      child: ColoredBox(
-        color: MRoh.schwarz,
-        child: Stack(
-          fit: StackFit.expand,
-          children: [
-            widget.szene,
-            const IgnorePointer(
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: Alignment.topCenter,
-                    end: Alignment.bottomCenter,
-                    colors: [Color(0xD907060A), Color(0x0007060A), Color(0x0007060A), Color(0xE607060A)],
-                    stops: [0, 0.2, 0.76, 1],
+    return Actions(
+      actions: {MZurueckIntent: CallbackAction<MZurueckIntent>(onInvoke: (_) => widget.auflage == null ? widget.onZurueck() : null)},
+      child: Focus(
+        focusNode: _fokus,
+        autofocus: true,
+        onKeyEvent: _taste,
+        child: ColoredBox(
+          color: MRoh.schwarz,
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              widget.szene,
+              const IgnorePointer(
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [Color(0xD907060A), Color(0x0007060A), Color(0x0007060A), Color(0xE607060A)],
+                      stops: [0, 0.2, 0.76, 1],
+                    ),
                   ),
                 ),
               ),
-            ),
-            SafeArea(
-              child: Column(
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(MMass.s8, MMass.s8, MMass.s16, 0),
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        IconButton(
-                          key: const Key('handgriff-zurueck'),
-                          onPressed: widget.auflage == null ? widget.onZurueck : null,
-                          tooltip: l.handgriff_zurueck,
-                          icon: Icon(Icons.arrow_back_rounded, color: f.papier, shadows: schatten),
-                        ),
-                        const SizedBox(width: MMass.s4),
-                        Expanded(
-                          child: Padding(padding: const EdgeInsets.only(top: 9), child: kopf),
-                        ),
-                        if (widget.stand != null)
-                          Padding(
-                            padding: const EdgeInsets.only(left: MMass.s12, top: 12),
-                            child: Text(
-                              widget.stand!,
-                              style: schrift.marke.copyWith(fontSize: 15, color: f.akzentHell, shadows: schatten),
-                            ),
+              SafeArea(
+                child: Column(
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(MMass.s8, MMass.s8, MMass.s16, 0),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          IconButton(
+                            key: const Key('handgriff-zurueck'),
+                            onPressed: widget.auflage == null ? widget.onZurueck : null,
+                            tooltip: l.handgriff_zurueck,
+                            icon: Icon(Icons.arrow_back_rounded, color: f.papier, shadows: schatten),
                           ),
-                      ],
+                          const SizedBox(width: MMass.s4),
+                          Expanded(
+                            child: Padding(padding: const EdgeInsets.only(top: 9), child: kopf),
+                          ),
+                          if (widget.stand != null)
+                            Padding(
+                              padding: const EdgeInsets.only(left: MMass.s12, top: 12),
+                              child: Text(
+                                widget.stand!,
+                                style: schrift.marke.copyWith(fontSize: 15, color: f.akzentHell, shadows: schatten),
+                              ),
+                            ),
+                        ],
+                      ),
                     ),
-                  ),
-                  const Spacer(),
-                  // Was unter der Meldung liegt, bleibt greifbar.
-                  IgnorePointer(
-                    child: AnimatedSwitcher(
-                      layoutBuilder: mBlendstapel,
-                      duration: MBewegung.schnell(context),
-                      child: widget.meldung == null
-                          ? const SizedBox(height: 30)
-                          : Padding(
-                              key: ValueKey(widget.meldung),
-                              padding: const EdgeInsets.symmetric(horizontal: MMass.s16),
-                              child: ConstrainedBox(
-                                constraints: const BoxConstraints(minHeight: 30, maxWidth: 560),
-                                child: DecoratedBox(
-                                  decoration: const BoxDecoration(color: Color(0xA607060A), borderRadius: BorderRadius.all(Radius.circular(12))),
-                                  child: Padding(
-                                    padding: const EdgeInsets.symmetric(horizontal: MMass.s16, vertical: 5),
-                                    child: Semantics(
-                                      container: true,
-                                      liveRegion: true,
-                                      child: Text(widget.meldung!, textAlign: TextAlign.center, style: schrift.text.copyWith(shadows: schatten)),
+                    const Spacer(),
+                    // Was unter der Meldung liegt, bleibt greifbar.
+                    IgnorePointer(
+                      child: AnimatedSwitcher(
+                        layoutBuilder: mBlendstapel,
+                        duration: MBewegung.schnell(context),
+                        child: widget.meldung == null
+                            ? const SizedBox(height: 30)
+                            : Padding(
+                                key: ValueKey(widget.meldung),
+                                padding: const EdgeInsets.symmetric(horizontal: MMass.s16),
+                                child: ConstrainedBox(
+                                  constraints: const BoxConstraints(minHeight: 30, maxWidth: 560),
+                                  child: DecoratedBox(
+                                    decoration: const BoxDecoration(color: Color(0xA607060A), borderRadius: BorderRadius.all(Radius.circular(12))),
+                                    child: Padding(
+                                      padding: const EdgeInsets.symmetric(horizontal: MMass.s16, vertical: 5),
+                                      child: Semantics(
+                                        container: true,
+                                        liveRegion: true,
+                                        child: Text(widget.meldung!, textAlign: TextAlign.center, style: schrift.text.copyWith(shadows: schatten)),
+                                      ),
                                     ),
                                   ),
                                 ),
                               ),
+                      ),
+                    ),
+                    const SizedBox(height: MMass.s8),
+                    ?widget.leiste,
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(MMass.s8, 0, MMass.s8, MMass.s12),
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: SingleChildScrollView(
+                              scrollDirection: Axis.horizontal,
+                              child: Row(children: [for (final w in widget.werkzeuge) _Werkzeug(w)]),
                             ),
-                    ),
-                  ),
-                  const SizedBox(height: MMass.s8),
-                  ?widget.leiste,
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(MMass.s8, 0, MMass.s8, MMass.s12),
-                    child: Row(
-                      children: [
-                        Expanded(
-                          child: SingleChildScrollView(
-                            scrollDirection: Axis.horizontal,
-                            child: Row(children: [for (final w in widget.werkzeuge) _Werkzeug(w)]),
                           ),
-                        ),
-                        if (widget.onTipp != null)
-                          _Werkzeug(HandgriffWerkzeug(l.handgriff_tipp, Icons.lightbulb_outline_rounded, gewaehlt: false, onTap: widget.onTipp!), key: const Key('handgriff-tipp')),
-                        if (widget.fertig case final f?)
-                          Padding(
-                            padding: const EdgeInsets.only(left: MMass.s8, right: MMass.s4),
-                            child: MKnopf(key: f.schluessel, text: f.text, onPressed: widget.auflage == null ? f.onTap : null),
-                          ),
-                      ],
+                          if (widget.onTipp != null)
+                            _Werkzeug(HandgriffWerkzeug(l.handgriff_tipp, Icons.lightbulb_outline_rounded, gewaehlt: false, onTap: widget.onTipp!), key: const Key('handgriff-tipp')),
+                          if (widget.fertig case final f?)
+                            Padding(
+                              padding: const EdgeInsets.only(left: MMass.s8, right: MMass.s4),
+                              child: MKnopf(key: f.schluessel, text: f.text, onPressed: widget.auflage == null ? f.onTap : null),
+                            ),
+                        ],
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
-            ),
-            if (widget.auflage != null) Positioned.fill(child: widget.auflage!),
-          ],
+              if (widget.auflage != null) Positioned.fill(child: widget.auflage!),
+            ],
+          ),
         ),
       ),
     );
@@ -399,26 +402,29 @@ class _HandgriffAuflageState extends State<HandgriffAuflage> {
     );
     return CallbackShortcuts(
       bindings: {
-        for (final t in [LogicalKeyboardKey.escape, ...handgriffDruck]) SingleActivator(t): _zu,
+        for (final t in handgriffDruck) SingleActivator(t): _zu,
       },
-      child: TweenAnimationBuilder<double>(
-        tween: Tween(begin: 0, end: 1),
-        duration: MBewegung.normal(context),
-        curve: Curves.easeOutCubic,
-        builder: (context, t, kind) => ColoredBox(
-          color: Color.fromRGBO(7, 6, 10, 0.84 * t),
-          child: Opacity(
-            opacity: t,
-            child: Transform.translate(offset: Offset(0, 24 * (1 - t)), child: kind),
+      child: Actions(
+        actions: {MZurueckIntent: CallbackAction<MZurueckIntent>(onInvoke: (_) => _zu())},
+        child: TweenAnimationBuilder<double>(
+          tween: Tween(begin: 0, end: 1),
+          duration: MBewegung.normal(context),
+          curve: Curves.easeOutCubic,
+          builder: (context, t, kind) => ColoredBox(
+            color: Color.fromRGBO(7, 6, 10, 0.84 * t),
+            child: Opacity(
+              opacity: t,
+              child: Transform.translate(offset: Offset(0, 24 * (1 - t)), child: kind),
+            ),
           ),
-        ),
-        child: FocusScope(
-          node: _fokus,
-          child: SafeArea(
-            child: Center(
-              child: SingleChildScrollView(
-                padding: const EdgeInsets.all(MMass.s24),
-                child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 520), child: inhalt),
+          child: FocusScope(
+            node: _fokus,
+            child: SafeArea(
+              child: Center(
+                child: SingleChildScrollView(
+                  padding: const EdgeInsets.all(MMass.s24),
+                  child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 520), child: inhalt),
+                ),
               ),
             ),
           ),
@@ -503,13 +509,13 @@ class _FundMaler extends CustomPainter {
   bool shouldRepaint(_FundMaler alt) => alt.was != was || alt.samen != samen || alt.farbe != farbe;
 }
 
-/// Was zu tun ist: zwei Zeilen, am Handy notfalls drei oder vier kleinere, die kaum höher sind.
+/// Was zu tun ist: zwei Zeilen, am Handy notfalls drei bis fünf kleinere, die kaum höher sind.
 class _Auftrag extends StatelessWidget {
   const _Auftrag(this.text, {required this.stil});
   final String text;
   final TextStyle stil;
 
-  static const _stufen = [(groesse: 1.0, zeilen: 2), (groesse: 0.82, zeilen: 3), (groesse: 0.76, zeilen: 4)];
+  static const _stufen = [(groesse: 1.0, zeilen: 2), (groesse: 0.82, zeilen: 3), (groesse: 0.76, zeilen: 4), (groesse: 0.7, zeilen: 5)];
 
   @override
   Widget build(BuildContext context) => LayoutBuilder(

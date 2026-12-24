@@ -314,7 +314,7 @@ Zwei Becher, eine Urkunde und dazwischen Luft. In der dünnen Staubschicht sieht
 = The telephone
 Grau, mit Schnur. Daneben hängt eine Liste, wer es wann und wie lange benutzt hat. Die letzte Zeile stammt von Halm: „Achtzehn Uhr zehn, dienstlich. Gewächshaus, Nebenapparat.“
 = Grey, with a cord. Next to it hangs a list of who used it, when and for how long. The last line was written by Halm: “Ten past six in the evening, official. Greenhouse, extension.”
-+griff rufen2 gibt=m_ruf
++griff rufen2 raetsel=r_ruf2 gibt=m_ruf
 # Die Nummer wählen, die du auswendig kannst
 = Dial the number you know by heart
 Es klingelt nur einmal. Sie schläft auch nie.
@@ -326,6 +326,34 @@ Eine Männerstimme vom Band: „Krone und Stamm, Baumpflege. Wir sägen montags 
 = A man’s voice on a recording: “Crown and Trunk, Tree Care. We saw from Monday to Friday. Have you thought it over carefully? Then speak after the tone.” You hang up before the tone comes.
 Alle vier, hat Halm gesagt. Für Montag. Hinter dir sieht Gisela sehr schnell in ihren Suppenteller.
 = All four, Halm said. For Monday. Behind you Gisela very quickly looks down into her soup plate.
+@raetsel r_ruf2 art=handgriff
+# Auswendig
+= By heart
+Ruf deine Chefin an. Die Nummer steckt im Merkspruch.
+= Ring your boss. The number is hidden in the saying.
+$ handgriff: "waehlscheibe"
+$ nummer: "5031"
+$ farbe: "grau"
++zettel
+Fünf Stockwerke, kein Aufzug.
+= Five floors, no lift.
+Drei Schlüssel, einer passt.
+= Three keys, one fits.
+Willkommen im Dienst!
+= Welcome to the force!
++falsch
+„Tierheim“, sagt jemand sehr müde. „Dann gehört der Dackel also Ihnen?“
+= “Animal shelter,” somebody says very wearily. “So the dachshund is yours?”
++falsch
+„Beim nächsten Ton ist es wieder später“, sagt eine Stimme vom Band. Du wartest den Ton nicht ab.
+= “At the third stroke it will be later again,” says a recorded voice. You don’t wait for the stroke.
++falsch
+„Hier ist auch Gewitter“, sagt eine alte Dame. „Rufen Sie ruhig wieder an. Allein zählt es sich so schlecht zwischen Blitz und Donner.“
+= “We’ve got thunder here, too,” says an old lady. “Do ring again. It’s hard counting between lightning and thunder all by yourself.”
+? Deine Chefin hat dir den Spruch am ersten Tag beigebracht. Er hat vier Teile, jeder ist eine Ziffer.
+= Your boss taught you the saying on your first day. It has four parts, and each one is a digit.
+? Fünf, dann keiner, also null. Danach drei und eins.
+= Five, then none at all, so nought. After that three and one.
 
 @stelle zeugtisch2 ort=schreibtisch_swantje wenn=ereignis:e_chefin gibt=af_protokoll,af_ruecken
 # Swantjes Schreibtisch

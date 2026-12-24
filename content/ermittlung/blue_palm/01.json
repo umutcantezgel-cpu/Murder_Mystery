@@ -454,7 +454,8 @@
      ],
      "wenn": [
       "!ereignis:e_abendessen"
-     ]
+     ],
+     "raetsel": "r_zwei"
     },
     {
      "id": "warten",
@@ -467,7 +468,8 @@
      ],
      "wenn": [
       "ereignis:e_dreimal"
-     ]
+     ],
+     "raetsel": "r_lucky"
     }
    ]
   },
@@ -1489,6 +1491,75 @@
      "text": "Na, suchst du deine Ausrede?"
     }
    ]
+  },
+  {
+   "id": "r_zwei",
+   "art": "handgriff",
+   "titel": "Zwei Tassen",
+   "text": [],
+   "hilfen": [
+    "Zieh die Kanne nach unten, dann neigt sie sich. Lass los, kurz bevor der Strich erreicht ist.",
+    "Zu voll? Tipp die Tasse an und trink einen Schluck ab."
+   ],
+   "geloest": [],
+   "szene": {
+    "titel": "Zwei Tassen",
+    "auftrag": "Schenk eine für dich ein und eine für den leeren Hocker.",
+    "handgriff": "einschenken",
+    "ort": "diner",
+    "kanne": "glas",
+    "tassen": [
+     {
+      "id": "du",
+      "name": "Du",
+      "ziel": 0.7,
+      "text": "Eine für dich. Schwarz, ohne Zucker, und nicht reden."
+     },
+     {
+      "id": "hocker",
+      "name": "Der leere Hocker",
+      "ziel": 0.8,
+      "text": "Und eine für den, der sich setzt. Er weiß es nur noch nicht."
+     }
+    ],
+    "verschuettet": "Sol schiebt dir einen Lappen hin, ohne hinzusehen. „Passiert“, sagt sie. „Sonst nur Touristen.“"
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_lucky",
+   "art": "handgriff",
+   "titel": "Eine Tasse für Lucky",
+   "text": [],
+   "hilfen": [
+    "Die Kanne ist nicht mehr voll. Neig sie ein Stück weiter als beim ersten Mal.",
+    "Kurz vor dem Rand nur noch ganz wenig neigen."
+   ],
+   "geloest": [],
+   "szene": {
+    "titel": "Eine Tasse für Lucky",
+    "auftrag": "Er soll viel erzählen. Seine darf ruhig sehr voll sein.",
+    "handgriff": "einschenken",
+    "uhr": "23:54",
+    "ort": "diner",
+    "kanne": "glas",
+    "tassen": [
+     {
+      "id": "du",
+      "name": "Du",
+      "ziel": 0.45,
+      "text": "Eine halbe reicht dir. Heute hörst du nur zu."
+     },
+     {
+      "id": "lucky",
+      "name": "Lucky",
+      "ziel": 0.91,
+      "text": "Bis ganz an den Rand. Jetzt darf nur niemand mehr niesen."
+     }
+    ],
+    "verschuettet": "Ein kleiner See auf der Theke. Zum Glück sieht es um diese Zeit keiner mehr."
+   },
+   "funde": {}
   },
   {
    "id": "r_wetter",

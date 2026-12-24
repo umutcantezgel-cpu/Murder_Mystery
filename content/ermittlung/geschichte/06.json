@@ -2705,32 +2705,102 @@
   },
   {
    "id": "r_hebel",
-   "art": "reihe",
+   "art": "handgriff",
    "titel": "Vierhundertfünfzig Meter Seil",
-   "text": [
-    "Enzo steht daneben und hält die Hände auf dem Rücken. Man sieht, wie schwer ihm das fällt."
-   ],
+   "text": [],
    "hilfen": [
     "Solange etwas fest ist, braucht man nicht zu läuten.",
     "Das Kreuzchen steht zwischen Läuten und Fahren. Dort fehlt etwas auf dem Schild.",
     "Man zählt, während sie fährt. Und wer zu früh hält, sagt Enzo, der bekommt Suppe."
    ],
    "geloest": [
-    "Du läutest dreimal. Dann hört man nur den Schnee an der Wand. Zehn Sekunden. Zwanzig. Can hält sich an Tamme fest.",
-    "Und dann läutet es zurück. Dreimal, ganz ruhig, eins nach dem anderen. Dort oben steht jemand und hat eine Hand am Seil.",
     {
      "wer": "enzo",
      "text": "Siehst du. Man muss nur läuten."
     }
    ],
-   "teile": [
-    "Den Riegel an der Gondel lösen",
-    "Dreimal läuten",
-    "Warten, bis von oben jemand antwortet",
-    "Die Bremse öffnen, ganz langsam",
-    "Bis hundertzwölf zählen",
-    "Die Bremse wieder schließen"
-   ]
+   "szene": {
+    "titel": "Vierhundertfünfzig Meter Seil",
+    "auftrag": "Hol die Gondel herunter. Auf dem Schild fehlt ein Schritt.",
+    "handgriff": "maschine",
+    "bild": "seilbahn",
+    "anfang": "Enzo steht daneben und hält die Hände auf dem Rücken. Man sieht, wie schwer ihm das fällt.",
+    "tipps": [
+     {
+      "text": "Solange etwas fest ist, braucht man nicht zu läuten."
+     },
+     {
+      "text": "Das Kreuzchen steht zwischen Läuten und Fahren. Dort fehlt etwas auf dem Schild."
+     },
+     {
+      "text": "Man zählt, während sie fährt. Und wer zu früh hält, sagt Enzo, der bekommt Suppe."
+     }
+    ],
+    "schritte": [
+     {
+      "id": "riegel",
+      "art": "ziehen",
+      "text": "Den Riegel an der Gondel lösen"
+     },
+     {
+      "id": "glocke",
+      "art": "laeuten",
+      "mal": 3,
+      "text": "Dreimal läuten",
+      "gut": "Du läutest dreimal. Dann hört man nur den Schnee an der Wand. Zehn Sekunden. Zwanzig. Can hält sich an Tamme fest.",
+      "frueh": "„Erst lösen“, sagt Enzo zu seinen Schuhen. Er darf ja nicht helfen."
+     },
+     {
+      "id": "antwort",
+      "teil": "glocke",
+      "art": "warten",
+      "sek": 8,
+      "text": "Warten, bis von oben jemand antwortet",
+      "gut": "Und dann läutet es zurück. Dreimal, ganz ruhig, eins nach dem anderen. Dort oben steht jemand und hat eine Hand am Seil."
+     },
+     {
+      "id": "auf",
+      "teil": "bremse",
+      "art": "ziehen",
+      "langsam": true,
+      "text": "Die Bremse öffnen, ganz langsam",
+      "gut": "Bis hundertzwölf zählen",
+      "frueh": "„Davor kommt noch etwas“, sagt Enzo. „Auf dem Schild stehen zwei Zeilen davor. Und ein Kreuzchen.“"
+     },
+     {
+      "id": "zu",
+      "teil": "bremse",
+      "art": "halten",
+      "nach": 0,
+      "bei": 112,
+      "text": "Die Bremse wieder schließen",
+      "gut": "Die Gondel setzt auf, so sanft, als hätte sie jemand hingelegt. Enzo nimmt die Hände vom Rücken und atmet aus."
+     }
+    ],
+    "rufe": [
+     {
+      "id": "eile",
+      "text": "Das Seil ächzt. „Langsam“, sagt Enzo. „Sie hat Höhenangst.“"
+     },
+     {
+      "id": "laeuten",
+      "text": "„Eins nach dem anderen“, sagt Enzo. „Das ist kein Wecker.“"
+     },
+     {
+      "id": "ungeduld",
+      "text": "Enzo schüttelt den Kopf. „Das Kreuzchen“, sagt er. Mehr sagt er nicht."
+     },
+     {
+      "id": "zukurz",
+      "text": "Die Gondel bleibt in der Luft hängen und schaukelt. Enzo sagt nur ein Wort: „Suppe.“"
+     },
+     {
+      "id": "zuweit",
+      "text": "Es rumst. Die Gondel federt ein Stück den Berg hinauf und nimmt noch einmal Anlauf."
+     }
+    ]
+   },
+   "funde": {}
   },
   {
    "id": "r_gong",

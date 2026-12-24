@@ -1061,28 +1061,84 @@ Idris hat Glut gemacht und rückt zur Seite. Zum ersten Mal lässt er jemand and
 = Bake according to the wall
 ! Noch fehlt etwas. An der Wand stehen Zwiebeln, Mehl, Wasser und ein Ofen.
 = Something is still missing. The wall mentions onions, flour, water and an oven.
-@raetsel r_brot art=reihe
+@raetsel r_brot art=handgriff
 # Das Brot der Königin
 = The queen's bread
-Dreitausend Jahre altes Zwiebelbrot. In welcher Reihenfolge wird es etwas?
-= Three-thousand-year-old onion bread. In what order will it turn out well?
-+teile
-Drei Zwiebeln schneiden und dabei weinen.
-= Chop three onions and weep.
-Mehl und Wasser zu den Zwiebeln geben.
-= Add flour and water to the onions.
-Mit beiden Händen kneten, bis nichts mehr klebt.
-= Knead with both hands until nothing sticks any more.
-Acht flache Fladen formen und auf die heiße Platte legen.
-= Shape eight flat loaves and place them on the hot plate.
-Den Deckel daraufsetzen und auf keinen Fall nachsehen.
-= Put the lid on and on no account look inside.
+Back das Zwiebelbrot, so wie es an der Wand steht.
+= Bake the onion bread the way the wall says.
 ? Zuerst kommen die Tränen. Zuletzt kommt die Geduld.
 = First come the tears. Last comes the patience.
 ? Kneten kann man erst, wenn alles in der Schüssel ist. Formen kann man erst nach dem Kneten.
 = You can only knead once everything is in the bowl. You can only shape the loaves after kneading.
 ! Alle wollen kneten. Also bekommt jeder ein Stück Teig, und jeder drückt am Ende ein Zeichen in seinen Fladen. Pip einen Kiesel. Adelheid einen Knopf. Konrad eine Schraube.
 = Everybody wants to knead. So everyone gets a piece of dough, and in the end each presses a mark into their loaf. Pip a pebble. Adelheid a button. Konrad a screw.
+$ handgriff: "kochen"
+$ gefaess: "schuessel"
+$ ort: "zelt"
++anfang
+Dreitausend Jahre altes Zwiebelbrot. In welcher Reihenfolge wird es etwas?
+= Three-thousand-year-old onion bread. In what order will it turn out well?
++rat
+Zuerst kommen die Tränen. Zuletzt kommt die Geduld.
+= First come the tears. Last comes the patience.
++rat
+Kneten kann man erst, wenn alles in der Schüssel ist. Formen kann man erst nach dem Kneten.
+= You can only knead once everything is in the bowl. You can only shape the loaves after kneading.
++zutat zwiebeln tat=schneiden anzahl=3
+# Zwiebeln
+= Onions
+Drei Zwiebeln schneiden und dabei weinen.
+= Chop three onions and weep.
++zutat mehl tat=streuen
+# Mehl
+= Flour
+Mehl und Wasser zu den Zwiebeln geben.
+= Add flour and water to the onions.
+> An der Wand weint zuerst jemand. Das Mehl kommt danach.
+= On the wall somebody weeps first. The flour comes afterwards.
++zutat wasser tat=giessen mit=ja
+# Wasser
+= Water
+Mehl und Wasser zu den Zwiebeln geben.
+= Add flour and water to the onions.
+> Noch gibt es nichts, was nass werden möchte.
+= There's nothing here yet that wants to get wet.
++zutat kneten tat=kneten runden=10
+Mit beiden Händen kneten, bis nichts mehr klebt.
+= Knead with both hands until nothing sticks any more.
+! Nichts klebt mehr. Nur an Pip klebt alles.
+= Nothing sticks any more. Except to Pip, where everything does.
++zutat platte tat=formen anzahl=8
+# Eisenplatte
+= Iron plate
+Acht flache Fladen formen und auf die heiße Platte legen.
+= Shape eight flat loaves and place them on the hot plate.
+> Heiß ist die Platte schon. Aber darauflegen kannst du bisher nur gute Absichten.
+= The plate is hot already. But so far you only have good intentions to put on it.
++zutat deckel tat=deckel sek=7
+# Deckel
+= Lid
+Den Deckel daraufsetzen und auf keinen Fall nachsehen.
+= Put the lid on and on no account look inside.
+! Der Deckel geht hoch. Acht goldene Brote sehen dich an, und keiner im Zelt sagt etwas.
+= The lid goes up. Eight golden loaves look at you, and nobody in the tent says a word.
+> Unter diesem Deckel würde nur Luft backen.
+= There would only be air baking under that lid.
++ruf weint
+Pip reicht dir sein Taschentuch. Er braucht es gleich selbst zurück.
+= Pip hands you his handkerchief. He'll need it back himself in a moment.
++ruf weint
+Jetzt weint das ganze Zelt. Konrad sagt, es sei der Sand.
+= Now the whole tent is weeping. Konrad says it's the sand.
++ruf erst
+So klebt es noch an allem, was Hände hat. Erst kneten.
+= It still sticks to everything that has hands. Knead first.
++ruf nachsehen
+Idris legt die Hand auf den Deckel. „Dreitausend Jahre“, sagt er. „Und Sie schaffen keine drei Minuten.“
+= Idris puts his hand on the lid. “Three thousand years,” he says. “And you can't manage three minutes.”
++ruf nachsehen
+„Ich habe nichts gesehen“, sagt Pip. Er steht auf einer Kiste.
+= “I didn't see anything,” says Pip. He is standing on a crate.
 
 @ereignis e_essen wenn=raetsel:r_brot zu=an_der_langen_tafel
 # Zwiebelbrot

@@ -436,7 +436,8 @@
      ],
      "gibt": [
       "m_ruf"
-     ]
+     ],
+     "raetsel": "r_ruf2"
     },
     {
      "id": "kurz2",
@@ -1369,6 +1370,35 @@
   }
  ],
  "raetsel": [
+  {
+   "id": "r_ruf2",
+   "art": "handgriff",
+   "titel": "Auswendig",
+   "text": [],
+   "hilfen": [
+    "Deine Chefin hat dir den Spruch am ersten Tag beigebracht. Er hat vier Teile, jeder ist eine Ziffer.",
+    "Fünf, dann keiner, also null. Danach drei und eins."
+   ],
+   "geloest": [],
+   "szene": {
+    "titel": "Auswendig",
+    "auftrag": "Ruf deine Chefin an. Die Nummer steckt im Merkspruch.",
+    "handgriff": "waehlscheibe",
+    "nummer": "5031",
+    "farbe": "grau",
+    "zettel": [
+     "Fünf Stockwerke, kein Aufzug.",
+     "Drei Schlüssel, einer passt.",
+     "Willkommen im Dienst!"
+    ],
+    "falsch": [
+     "„Tierheim“, sagt jemand sehr müde. „Dann gehört der Dackel also Ihnen?“",
+     "„Beim nächsten Ton ist es wieder später“, sagt eine Stimme vom Band. Du wartest den Ton nicht ab.",
+     "„Hier ist auch Gewitter“, sagt eine alte Dame. „Rufen Sie ruhig wieder an. Allein zählt es sich so schlecht zwischen Blitz und Donner.“"
+    ]
+   },
+   "funde": {}
+  },
   {
    "id": "r_tisch",
    "art": "handgriff",

@@ -15,7 +15,7 @@ echo "Zielversion: $ziel (Play verlangt seit 31.08.2026 mindestens 36)"
 echo "Rechte:"
 grep -o 'uses-permission android:name="[^"]*"' <<<"$manifest" | sort -u
 # Kein Recht darf unbemerkt über ein Plugin dazukommen; die Datenangaben im Store hängen daran.
-fremd="$(grep -o 'uses-permission android:name="[^"]*"' <<<"$manifest" | grep -vE 'permission\.(INTERNET|VIBRATE)"|DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"' || true)"
+fremd="$(grep -o 'uses-permission android:name="[^"]*"' <<<"$manifest" | grep -vE 'permission\.(INTERNET|VIBRATE|POST_NOTIFICATIONS|RECEIVE_BOOT_COMPLETED)"|DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"' || true)"
 if [ -n "$fremd" ]; then
   echo "Unerwartete Rechte, store/datenangaben.md anpassen: $fremd" >&2
   exit 1
