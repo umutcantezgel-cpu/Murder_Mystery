@@ -6000,6 +6000,9 @@ class LEn extends L {
   String get teilen_rechner_oeffnen => 'Open picture';
 
   @override
+  String get teilen_bild_speichern => 'Save picture';
+
+  @override
   String get fehler_blatt =>
       'Something went wrong here. Go back or restart the game. An evening in progress stays saved.';
 

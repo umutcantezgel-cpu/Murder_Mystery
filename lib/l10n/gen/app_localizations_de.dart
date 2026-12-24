@@ -6009,6 +6009,9 @@ class LDe extends L {
   String get teilen_rechner_oeffnen => 'Bild öffnen';
 
   @override
+  String get teilen_bild_speichern => 'Bild speichern';
+
+  @override
   String get fehler_blatt =>
       'Hier ist etwas schiefgegangen. Geh zurück oder starte das Spiel neu. Ein laufender Abend bleibt gespeichert.';
 

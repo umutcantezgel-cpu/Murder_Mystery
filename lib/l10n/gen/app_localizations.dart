@@ -10147,6 +10147,12 @@ abstract class L {
   /// **'Bild öffnen'**
   String get teilen_rechner_oeffnen;
 
+  /// No description provided for @teilen_bild_speichern.
+  ///
+  /// In de, this message translates to:
+  /// **'Bild speichern'**
+  String get teilen_bild_speichern;
+
   /// No description provided for @fehler_blatt.
   ///
   /// In de, this message translates to:

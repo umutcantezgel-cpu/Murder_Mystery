@@ -11,6 +11,7 @@ import '../detektei/filmplakat.dart';
 import '../l10n/gen/app_localizations.dart';
 import '../l10n/sprache.dart';
 import '../stil/stil.dart';
+import 'druck_speichern.dart';
 import 'rechner_datei_web.dart' if (dart.library.io) 'rechner_datei.dart';
 import 'sitzung.dart';
 
@@ -142,15 +143,18 @@ String teilText(PartySitzung s) {
   return s.daten.kanon.festeLoesung ? _de.teilen_text(akte, s.ende.name, punkte) : _de.teilen_text_code(akte, s.ende.name, punkte, s.fallCode.code);
 }
 
-/// Nach dem Teilen am Rechner: die Karte in groß und wo Bild und Text liegen.
-/// So lässt sie sich auch gleich als Screenshot aufnehmen.
+/// Nach dem Teilen am Rechner und in Browsern ohne Teilen-Menü: die Karte in groß
+/// und wo Bild und Text liegen. So lässt sie sich auch gleich als Screenshot aufnehmen.
 class TeilBlatt extends StatelessWidget {
-  const TeilBlatt({super.key, required this.karte, this.pfad});
+  const TeilBlatt({super.key, required this.karte, this.pfad, this.speichern});
 
   final TeilKarte karte;
 
   /// Ablageort des Bildes; `null`, wenn es sich nicht speichern ließ.
   final String? pfad;
+
+  /// Speichert das Bild auf Knopfdruck (im Browser: ein Download); `null`, wenn es schon liegt.
+  final VoidCallback? speichern;
 
   @override
   Widget build(BuildContext context) {
@@ -199,6 +203,7 @@ class TeilBlatt extends StatelessWidget {
             ),
       aktionen: [
         if (pfad case final p?) MKnopf(text: _de.teilen_rechner_oeffnen, art: MKnopfArt.zweit, icon: Icons.open_in_new_rounded, onPressed: () => unawaited(dateiOeffnen(p))),
+        if (speichern case final tun?) MKnopf(text: _de.teilen_bild_speichern, art: MKnopfArt.zweit, icon: Icons.download_rounded, onPressed: tun),
         MKnopf(text: _de.common_close, onPressed: () => Navigator.of(context).pop()),
       ],
     );
@@ -269,7 +274,9 @@ bool _teiltGerade = false;
 /// Teilt den beendeten Abend: Karte als Bild und Text über das Teilen des
 /// Systems, immer nur einmal zur Zeit (Doppeltipp). Im Browser nur den Text:
 /// Viele Browser können keine Dateien teilen und laden das Bild sonst
-/// stillschweigend herunter. [ursprung] ist der Knopf (iPad: Ort des Fensters).
+/// stillschweigend herunter. Gibt es gar kein Teilen (Firefox am Rechner), liegt
+/// der Text in der Zwischenablage, und ein Blatt bietet das Bild an.
+/// [ursprung] ist der Knopf (iPad: Ort des Fensters).
 Future<void> abendTeilen(BuildContext context, PartySitzung s, {Rect? ursprung}) async {
   if (_teiltGerade) return;
   _teiltGerade = true;
@@ -292,15 +299,31 @@ Future<void> abendTeilen(BuildContext context, PartySitzung s, {Rect? ursprung})
       if (context.mounted) await showDialog<void>(context: context, builder: (_) => TeilBlatt(karte: teilKarteFuer(s), pfad: pfad));
       return;
     }
-    await teilenUeber(
-      ShareParams(
-        text: text,
-        subject: _de.teilen_betreff(s.kanon.fall['titel'] as String),
-        files: png == null ? null : [XFile.fromData(png, mimeType: 'image/png', name: name)],
-        fileNameOverrides: png == null ? null : [name],
-        sharePositionOrigin: ursprung,
-      ),
-    );
+    try {
+      await teilenUeber(
+        ShareParams(
+          text: text,
+          subject: _de.teilen_betreff(s.kanon.fall['titel'] as String),
+          files: png == null ? null : [XFile.fromData(png, mimeType: 'image/png', name: name)],
+          fileNameOverrides: png == null ? null : [name],
+          sharePositionOrigin: ursprung,
+          mailToFallbackEnabled: false,
+        ),
+      );
+    } catch (e) {
+      debugPrint('TEILEN kein Teilen auf diesem Gerät: $e');
+      await Clipboard.setData(ClipboardData(text: text));
+      if (!context.mounted) return;
+      final bild = png ?? await widgetAlsPng(context, teilKarteFuer(s), groesse: TeilKarte.groesse, bilder: plakatBilder(s.daten.fall));
+      if (!context.mounted) return;
+      await showDialog<void>(
+        context: context,
+        builder: (_) => TeilBlatt(
+          karte: teilKarteFuer(s),
+          speichern: bild == null || !dateiWege(name, typ: 'image/png').contains(DateiWeg.herunterladen) ? null : () => unawaited(dateiAnbieten(name, bild, typ: 'image/png', weg: DateiWeg.herunterladen)),
+        ),
+      );
+    }
   } catch (e) {
     debugPrint('TEILEN fehler $e');
   } finally {
@@ -309,10 +332,11 @@ Future<void> abendTeilen(BuildContext context, PartySitzung s, {Rect? ursprung})
 }
 
 /// Teilt [text] über das Teilen des Systems. `false`, wenn das Gerät oder der Browser keines hat;
-/// ein Abbruch ist kein Fehler.
+/// ein Abbruch ist kein Fehler. Ohne den Umweg über ein leeres Mail-Fenster, den das Paket sonst
+/// nimmt: Wer hier `false` bekommt, legt den Text in die Zwischenablage und sagt es.
 Future<bool> nachrichtTeilen(String text, {required String betreff, Rect? ursprung}) async {
   try {
-    final r = await teilenUeber(ShareParams(text: text, subject: betreff, sharePositionOrigin: ursprung));
+    final r = await teilenUeber(ShareParams(text: text, subject: betreff, sharePositionOrigin: ursprung, mailToFallbackEnabled: false));
     return r.status != ShareResultStatus.unavailable;
   } catch (e) {
     debugPrint('TEILEN nachricht fehler $e');
