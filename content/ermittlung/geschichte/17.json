@@ -818,7 +818,7 @@
    "ort": "am_kompost",
    "titel": "Eine Mulde im Laub",
    "text": [
-    "Rund, glatt und noch ein bisschen warm. Hier hat er also gewohnt, elf Winter lang. Es ist eine sehr gute Lage."
+    "Rund, glatt und noch ein bisschen warm. Hier hat er also gewohnt, zwölf Winter lang. Es ist eine sehr gute Lage."
    ],
    "wenn": [
     "f_lebt17",
@@ -4313,9 +4313,9 @@
     "Swantje hält etwas Rundes an ihr Ohr. Es ist die alte Stoppuhr aus dem Pokalschrank.",
     {
      "wer": "swantje",
-     "text": "Sie tickt noch. Er hat sie nie angehalten! „Wer nicht angekommen ist, ist unterwegs.“ Paragraf zwölf. Ich habe immer gedacht, da geht es um Pakete."
+     "text": "Sie tickt noch. Halm hat sie nie angehalten! „Wer nicht angekommen ist, ist unterwegs.“ Paragraf zwölf. Ich habe immer gedacht, da geht es um Pakete."
     },
-    "Sie drückt den Knopf. Zum ersten Mal seit fast dreizehn Jahren ist es im Vereinsheim ganz still.",
+    "Sie drückt den Knopf. Zum ersten Mal seit fast dreizehn Jahren hört das Ticken auf.",
     {
      "wer": "milo",
      "text": "Und seine Zeit?"

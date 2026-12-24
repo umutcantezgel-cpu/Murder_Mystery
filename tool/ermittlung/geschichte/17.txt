@@ -344,7 +344,7 @@ gisela: Halt das bitte nicht über die Rosen.
 Hilde sitzt in der Sonne und strickt etwas Langes, Dünnes. Neben ihr lehnt ein Spaten mit einem rosa Überzug.
 = Hilde is sitting in the sun, knitting something long and thin. Leaning beside her is a spade with a pink cosy.
 hilde: Da bist du ja, Kindchen. Du hast Erde am linken Knie. Ich sehe ja nichts, aber das sieht man.
-= There you are, dearie. You’ve got soil on your left knee. I can’t see a thing, of course, but anybody could see that.
+= There you are, dear. You’ve got soil on your left knee. I can’t see a thing, of course, but anybody could see that.
 +thema spaten_i17 wenn=thema:milo_schaufel17 gibt=m_sp_i17
 # Ist das dein Spaten, Hilde?
 = Is that your spade, Hilde?
@@ -360,7 +360,7 @@ hilde: Nichts. Gar nichts. Was soll denn sein? Frost.
 Hilde liest das Blatt aus zwei Metern Entfernung und ohne Brille. Eine Masche fällt.
 = Hilde reads the sheet from two metres away, without glasses. She drops a stitch.
 hilde: Ach, Kindchen. Das ist doch ihr Mann.
-= Oh, dearie. That’s her husband, of course.
+= Oh, dear. That’s her husband, of course.
 Sie legt die Hand auf den Mund. Dann nimmt sie die Hand weg und legt sie auf deine.
 = She puts her hand over her mouth. Then she takes it away and puts it on yours.
 ich: Auf dem Briefkasten steht aber ein K.
@@ -875,7 +875,7 @@ hannes: Viel zu voll. Mit Wurzeln! Wurzeln, meine ich.
 gisela: Man stört einen Flieder nicht in der Blüte.
 = One does not disturb a lilac in bloom.
 hilde: Und wo schläfst du heute, Kindchen?
-= And where are you sleeping tonight, dearie?
+= And where are you sleeping tonight, dear?
 ich: Auf meinem Bänkchen. Einer muss ja die Tomaten zudecken.
 = On my bench. Somebody has to cover the tomatoes.
 Es wird sehr still. Du siehst heimlich auf die Uhr. Es sind keine elf Minuten, aber man merkt, dass sie Übung haben.
@@ -1089,7 +1089,7 @@ hilde: Tapfer. „Mir ist Albert vom Tisch gefallen“, hat sie mir einmal erzä
 ich: Und das kam dir nicht seltsam vor?
 = And that didn’t strike you as strange?
 hilde: Kindchen, was bei anderen Leuten auf dem Tisch los ist, danach fragt man nicht.
-= Dearie, what other people get up to on their tables is not something one asks about.
+= My dear, what other people get up to on their tables is not something one asks about.
 +nichts
 hilde: Halt es an die Laterne. Dann mache ich die Augen zu.
 = Hold it up to the lantern. Then I’ll close my eyes.
@@ -1335,7 +1335,7 @@ hannes: Morgen. Schlaf erst mal.
 = Tomorrow. Get some sleep first.
 @gespraech hilde wenn=ereignis:wer17,!ereignis:morgen17
 hilde: Ich verwechsle nur die Namen, Kindchen. Sonst weiß ich alles. Das habe ich immer gesagt. Und es stimmt ja gar nicht.
-= I only mix up the names, dearie. Otherwise I know everything. That’s what I’ve always said. And it isn’t even true.
+= I only mix up the names, dear. Otherwise I know everything. That’s what I’ve always said. And it isn’t even true.
 +nichts
 hilde: Das sehe ich. Aber ich mag heute nicht mehr hinsehen.
 = I can see that. But I don’t want to look any more tonight.
@@ -1764,8 +1764,8 @@ Der Stein am Hauptweg ist kein Stein. Er frisst Erdbeeren und Salat und ist seit
 @stelle leer_k17 ort=am_kompost wenn=f_lebt17,!ereignis:gefunden17
 # Eine Mulde im Laub
 = A hollow in the leaves
-Rund, glatt und noch ein bisschen warm. Hier hat er also gewohnt, elf Winter lang. Es ist eine sehr gute Lage.
-= Round, smooth and still a little warm. So this is where he has been living, for eleven winters. It is a very good address.
+Rund, glatt und noch ein bisschen warm. Hier hat er also gewohnt, zwölf Winter lang. Es ist eine sehr gute Lage.
+= Round, smooth and still a little warm. So this is where he has been living, for twelve winters. It is a very good address.
 @stelle erdbeer17 ort=an_den_erdbeeren wenn=f_lebt17,!ereignis:gefunden17
 # Giselas Erdbeeren
 = Gisela’s strawberries
@@ -1828,10 +1828,10 @@ Eine Sekunde lang sagt keiner etwas. Dann jubeln acht Leute so laut, wie es in d
 = For one second nobody says anything. Then eight people cheer louder than was allowed in this society for twenty-two years.
 Swantje hält etwas Rundes an ihr Ohr. Es ist die alte Stoppuhr aus dem Pokalschrank.
 = Swantje is holding something round to her ear. It is the old stopwatch from the trophy cabinet.
-swantje: Sie tickt noch. Er hat sie nie angehalten! „Wer nicht angekommen ist, ist unterwegs.“ Paragraf zwölf. Ich habe immer gedacht, da geht es um Pakete.
-= It’s still ticking. He never stopped it! “Anybody who has not arrived is on their way.” Paragraph twelve. I always thought that was about parcels.
-Sie drückt den Knopf. Zum ersten Mal seit fast dreizehn Jahren ist es im Vereinsheim ganz still.
-= She presses the button. For the first time in almost thirteen years the clubhouse is completely silent.
+swantje: Sie tickt noch. Halm hat sie nie angehalten! „Wer nicht angekommen ist, ist unterwegs.“ Paragraf zwölf. Ich habe immer gedacht, da geht es um Pakete.
+= It’s still ticking. Halm never stopped it! “Anybody who has not arrived is on their way.” Paragraph twelve. I always thought that was about parcels.
+Sie drückt den Knopf. Zum ersten Mal seit fast dreizehn Jahren hört das Ticken auf.
+= She presses the button. For the first time in almost thirteen years the ticking stops.
 milo: Und seine Zeit?
 = And what’s his time?
 swantje: Zwölf Jahre, neun Monate und elf Minuten. Die elf Minuten ziehe ich ab.
@@ -2137,7 +2137,7 @@ swantje: Kommt in die Sonderausgabe.
 = That’s going in the special edition.
 @gespraech hilde wenn=ereignis:taxi17,!ereignis:schluss17
 hilde: Sie hat mich in den Arm genommen, Kindchen. Und dann hat sie gefragt, wie ich auf Albert gekommen bin. Mein Mann hieß Albert.
-= She gave me a hug, dearie. And then she asked how I’d come up with Albert. My husband was called Albert.
+= She gave me a hug, dear. And then she asked how I’d come up with Albert. My husband was called Albert.
 +thema mann17
 # Das wusste ich nicht.
 = I didn’t know that.
