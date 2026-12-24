@@ -103,6 +103,8 @@ const Map<String, String> kapitelVerhoer = {
   // Herr Prange marschiert, und der Pausengong widerspricht ihm. Herr Matuschek fängt ein Lied an und hämmert lieber.
   'geschichte_21/v_prange21': 'verhoer_prange',
   'geschichte_21/v_holger21': 'verhoer_igel',
+  // Fünf Schläge, fünf Buchstaben, und der Stift hängt an einer Schnur.
+  'geschichte_23': 'verhoer_pforte',
   'sendeschluss_03': 'verhoer_hedda',
   'sendeschluss_04': 'verhoer_voss',
   // Karl war es noch nie, Poldi hat etwas versprochen, Vera sitzt im Dunkeln, und Frau Falk sagt nur wahre Sätze.
@@ -124,7 +126,7 @@ const Map<String, double> verhoerPegel = {'verhoer_vera': 0.4};
 const Set<String> verhoerStumm = {'geschichte_07/v_buehne'};
 
 /// Schauplätze mit eigener Musik zum Umsehen, auf Handys mit der ihrer Akte.
-const Map<String, String> ortMusik = {'museum': 'museum', 'paris': 'paris', 'bahnhof': 'bahnhof', 'haus': 'einer_mehr', 'theater': 'kammerspiele', 'hanghaus': 'donnerstag', 'brueckenstrasse': 'tauwetter', 'kleingarten': 'unterwegs', 'hafen': 'fruehstueck', 'burg_juni': 'geleucht', 'freibad': 'freibad', 'see': 'windstille', 'schule': 'sieben_b'};
+const Map<String, String> ortMusik = {'museum': 'museum', 'paris': 'paris', 'bahnhof': 'bahnhof', 'haus': 'einer_mehr', 'theater': 'kammerspiele', 'hanghaus': 'donnerstag', 'brueckenstrasse': 'tauwetter', 'kleingarten': 'unterwegs', 'hafen': 'fruehstueck', 'burg_juni': 'geleucht', 'freibad': 'freibad', 'see': 'windstille', 'schule': 'sieben_b', 'museum_herbst': 'alle_lachen', 'hanghaus_martin': 'mit_mir'};
 
 /// Handys haben die vierten Stücke, [kapitelVerhoer] und [ortMusik] nicht dabei (`musikNurGross`).
 bool get _handy => !kIsWeb && (defaultTargetPlatform == TargetPlatform.android || defaultTargetPlatform == TargetPlatform.iOS);
@@ -245,6 +247,10 @@ const Map<String, List<(String, String?)>> kapitelWende = {
   'geschichte_20': [('ereignis:minute20', 'atmo_seestill'), ('ereignis:morgen20', 'atmo_seefrueh'), ('ereignis:steg20', 'atmo_pensionsgarten')],
   // Abends gehört die Schule den Grillen, und das Dach steht offen.
   'geschichte_21': [('ereignis:nacht21', 'atmo_sternnacht')],
+  // Wenn es draußen blau wird, ist Herr Nachtweih wieder ganz er selbst, und das Haus auch.
+  'geschichte_22': [('ereignis:uhr22', 'atmo_museum')],
+  // Nach der längsten Nacht des Jahres liegt der Schnee so hoch wie die Klingel.
+  'geschichte_23': [('ereignis:sieben23', 'atmo_schneemorgen')],
   // Erst Möwen, dann das summende Schild, dann singt Viv gegen den Wind.
   'blue_palm_01': [('ereignis:e_bruecke', 'atmo_neon'), ('ereignis:e_beifall', 'atmo_hurrikan')],
   // Der Regen kommt zurück, und Frank und die zweite Tasse sitzen im Wagen.
@@ -418,6 +424,31 @@ const Map<String, List<(String?, List<String>)>> kapitelMusik = {
     ('ereignis:saetze21', ['achtundzwanzig_saetze', 'sieben_b']),
     ('ereignis:nacht21', ['da_ist_er', 'dreizehn_sprossen']),
   ],
+  // Vom Bild sind sieben Achtel da, also hat der Walzer sieben Takte, wo acht hingehören.
+  // Der achte kommt erst, wenn der Rand wieder dran ist.
+  'geschichte_22': [
+    (null, ['alle_lachen', 'detektei_spur']),
+    ('ereignis:uhr22', ['neununddreissig', 'alle_lachen']),
+    ('ereignis:auktion22', ['zum_zweiten', 'neununddreissig']),
+    ('ereignis:tor22', ['freies_ende']),
+    ('ereignis:roehre22', ['zum_zweiten', 'freies_ende']),
+    ('ereignis:hund22', ['alle_zehn', 'alle_lachen']),
+  ],
+  // Das Laternenlied bricht vor seinem letzten Ton ab, bis die Karte wieder ganz ist. Nachts
+  // zählen die Rohre bis fünfzehn. Vor Heddas Sessel und kurz vor zwei Uhr elf ist es still.
+  'geschichte_23': [
+    (null, ['mit_mir', 'detektei_spur']),
+    ('ereignis:licht23', ['fuhre_fuenfzehn', 'mit_mir']),
+    ('ereignis:frei23', ['vierzehn_fuhren', 'fuhre_fuenfzehn']),
+    ('ereignis:elf23', ['welche_zeile']),
+    ('f_zehn23', []),
+    ('ereignis:antwort23', ['welche_zeile', 'mit_mir']),
+    ('ereignis:schieben23', ['fuhre_fuenfzehn', 'vierzehn_fuhren']),
+    ('ereignis:zwei23', []),
+    ('ereignis:torte23', ['vierzehn_fuhren', 'mit_mir']),
+    ('ereignis:wo23', ['welche_zeile']),
+    ('ereignis:drei23', ['angekommen', 'vierzehn_fuhren']),
+  ],
 };
 
 /// Die Stücke nach allem, was [weiss] kennt; `null` heißt: wie sonst.
@@ -478,6 +509,35 @@ const Map<String, (String, double)> kapitelDinge = {
   'geschichte_21/ballwagen': ('szene_brotspringt', 0.8),
   'geschichte_21/schluesselbrett_s': ('szene_schluessel', 0.6),
   'geschichte_21/globus': ('szene_globusdreht', 0.7),
+  'geschichte_22/eimer_halle_2': ('szene_plitsch', 0.9),
+  'geschichte_22/eimer_vier_1': ('szene_plitschzwei', 0.9),
+  'geschichte_22/garderobe': ('szene_schirm', 0.6),
+  'geschichte_22/halle_bank': ('szene_bankknarrt', 0.7),
+  'geschichte_22/uhr_5': ('szene_rathaustickt', 0.6),
+  'geschichte_22/direktionsakten': ('szene_karteischub', 0.7),
+  'geschichte_22/direktionsfarn': ('szene_blattwandert', 0.7),
+  'geschichte_22/auktionswagen': ('szene_staubfinger', 0.8),
+  'geschichte_22/laubhaufen': ('szene_igelschlaf', 0.8),
+  'geschichte_22/kochplatte': ('szene_kessel', 0.5),
+  'geschichte_22/schnittchen': ('szene_brotpapier', 0.6),
+  'geschichte_23/rohrgang_tuer': ('szene_rohratmet', 0.7),
+  'geschichte_23/fahrstuhl': ('szene_ping', 0.6),
+  'geschichte_23/teewagen': ('szene_tassefern', 0.6),
+  'geschichte_23/waeschewagen': ('szene_waeschewagen', 0.6),
+  'geschichte_23/gehstoecke': ('szene_besenstiel', 0.6),
+  'geschichte_23/garderobe_haus': ('szene_papierrutscht', 0.5),
+  'geschichte_23/briefkaesten_haus': ('szene_briefschlitz', 0.6),
+  'geschichte_23/werkzeug_stadt': ('szene_schraubenschluessel', 0.6),
+  'geschichte_23/kuehlschrank': ('szene_kuehlschrank', 0.5),
+  'geschichte_23/aquarium_vitrine': ('szene_aquariumfern', 0.6),
+  'geschichte_23/spieleregal': ('szene_becherkippt', 0.5),
+  'geschichte_23/zitronenbaum': ('szene_pingpong', 0.6),
+  'geschichte_23/vogelhaus_bienenkasten': ('szene_fluegel', 0.5),
+  'geschichte_23/streukiste': ('szene_schaufel', 0.5),
+  'geschichte_23/liegestuhl_1': ('szene_dachschnee', 0.5),
+  'geschichte_23/radio_hedda': ('szene_zimmerradio', 0.6),
+  'geschichte_23/baender': ('szene_rueckspulen', 0.5),
+  'geschichte_23/fundsachen_1': ('szene_trillerpfeife', 0.4),
   'nachtexpress_09/tuer_laden': ('szene_ladentuer', 0.8),
   'nachtexpress_09/tuer_archiv': ('szene_quietschen', 0.7),
   'sendeschluss_09/lampe_haft': ('szene_lichtaus', 0.6),
@@ -682,6 +742,21 @@ const Map<String, List<(String?, Map<String, String?>)>> kapitelGeraete = {
     ('ereignis:tuer21', {'schulhof': null}),
     ('ereignis:nacht21', {'lehrerzimmer': null, 'mensa': null, 'klang/sternwarte': 'atmo_sternnacht'}),
   ],
+  // Neun Eimer haben neun Töne, und die Direktorin unterschreibt. Um Viertel nach fünf fehlt
+  // zwischen vierzig Uhren eine, bis man ihr den Deckel aus dem Kasten nimmt.
+  'geschichte_22': [
+    (null, {'halle': 'quelle_neuneimer', 'direktion': 'quelle_fuellfeder', 'wache': 'quelle_band', 'klang/lieferhof': 'atmo_herbsthof'}),
+    ('ereignis:uhr22', {'uhren': 'quelle_neununddreissig'}),
+    ('f_deckel22', {'uhren': 'quelle_uhren'}),
+    ('ereignis:auktion22', {'direktion': null, 'klang/saal_vier': 'atmo_saalstill'}),
+  ],
+  // Die Standuhr geht elf Minuten nach. Sobald man weiß, dass die Rohre atmen, hört man es auch
+  // hinter dem Klavier, bis neun Leute es zur Seite schieben. In Zimmer neun tropft es.
+  'geschichte_23': [
+    (null, {'standuhr_tag': 'quelle_lahmuhr', 'fernseher': null, 'hebelbank_rohrpost': 'quelle_rohrwand', 'flurpflanze': 'quelle_zimmerneun'}),
+    ('ereignis:gang23', {'klavier': 'quelle_rohratem'}),
+    ('ereignis:schieben23', {'klavier': null}),
+  ],
 };
 
 /// Das Motel ohne Leitung: Musik, Wäsche und Schild stehen still, draußen läuft Helena.
@@ -724,11 +799,13 @@ const Map<String, String> schauplatz = {
   'freibad': 'atmo_freibad',
   'see': 'atmo_see',
   'schule': 'atmo_schule',
+  'museum_herbst': 'atmo_museumtag',
+  'hanghaus_martin': 'atmo_martinshaus',
 };
 
 /// Kapitel, zu deren Filmplakat ein eigenes Stück läuft. In Blue Palm singen am Ende
 /// alle das Lied zu Ende, um das es neun Kapitel lang ging.
-const Map<String, String> kapitelAbspann = {'geschichte_06': 'bahnhof', 'geschichte_07': 'kammerspiele', 'geschichte_08': 'einer_mehr', 'geschichte_09': 'donnerstag', 'geschichte_10': 'hundert_stuehle', 'geschichte_11': 'live', 'geschichte_12': 'ganz', 'geschichte_13': 'zwei_stuehle', 'geschichte_14': 'maskenball', 'geschichte_15': 'tauwetter', 'geschichte_16': 'atempause', 'geschichte_17': 'haltestellen', 'geschichte_18': 'glueck_auf', 'geschichte_19': 'von_hier', 'geschichte_20': 'letzter_halt', 'geschichte_21': 'da_ist_er', 'nachtexpress_09': 'paris', 'blue_palm_09': 'frag_mich_nicht'};
+const Map<String, String> kapitelAbspann = {'geschichte_06': 'bahnhof', 'geschichte_07': 'kammerspiele', 'geschichte_08': 'einer_mehr', 'geschichte_09': 'donnerstag', 'geschichte_10': 'hundert_stuehle', 'geschichte_11': 'live', 'geschichte_12': 'ganz', 'geschichte_13': 'zwei_stuehle', 'geschichte_14': 'maskenball', 'geschichte_15': 'tauwetter', 'geschichte_16': 'atempause', 'geschichte_17': 'haltestellen', 'geschichte_18': 'glueck_auf', 'geschichte_19': 'von_hier', 'geschichte_20': 'letzter_halt', 'geschichte_21': 'da_ist_er', 'geschichte_22': 'alle_zehn', 'geschichte_23': 'angekommen', 'nachtexpress_09': 'paris', 'blue_palm_09': 'frag_mich_nicht'};
 
 /// Musik und Atmosphäre für die Szene [s] in einem Kapitel der Akte [akte].
 /// [druck] (0..1) zählt im Verhör, im Finale und beim Erkunden, dort steht er

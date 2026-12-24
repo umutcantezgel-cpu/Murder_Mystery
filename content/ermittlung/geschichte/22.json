@@ -3541,17 +3541,17 @@
     ],
     "unterwegs": [
      {
-      "klang": "laub22",
+      "klang": "szene_blattfaellt",
       "text": "Laub raschelt",
       "bei": 1
      },
      {
-      "klang": "pappe22",
+      "klang": "szene_pappe",
       "text": "Pappe auf Holz",
       "bei": 2
      },
      {
-      "klang": "eimer22",
+      "klang": "szene_eimerrueckt",
       "text": "Eimer rückt",
       "bei": 4
      }
@@ -4144,7 +4144,8 @@
     "momente": [
      {
       "text": "Ein Ahornblatt landet auf deinem Knie. Es hat Zeit.",
-      "knopf": "Wegwischen"
+      "knopf": "Wegwischen",
+      "klang": "szene_blattfaellt"
      },
      {
       "text": "Er seufzt. Es gäbe da eine sehr naheliegende Frage.",
@@ -4152,19 +4153,23 @@
      },
      {
       "text": "Im Laubhaufen raschelt es. Jemand kommt heraus, sieht euch beide an und geht wieder hinein.",
-      "knopf": "„Ein Igel!“"
+      "knopf": "„Ein Igel!“",
+      "klang": "szene_igel"
      },
      {
       "text": "Drinnen ruft Herr Zumbusch: „Zum Zweiten und ein Drittel!“ Es klingt verzweifelt, aber richtig gerechnet.",
-      "knopf": "Auf die Uhr sehen"
+      "knopf": "Auf die Uhr sehen",
+      "klang": "szene_saalsummt"
      },
      {
       "text": "Er nimmt die Röhre von den Knien und stellt sie zwischen euch auf die Bank.",
-      "knopf": "Danach greifen"
+      "knopf": "Danach greifen",
+      "klang": "szene_bankknarrt"
      },
      {
       "text": "Er holt Luft. Er lässt sie wieder hinaus. Er holt noch einmal Luft.",
-      "knopf": "„Ja?“"
+      "knopf": "„Ja?“",
+      "klang": "szene_tiefluft"
      }
     ]
    },

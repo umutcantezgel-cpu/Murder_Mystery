@@ -1087,13 +1087,13 @@ $ gang: {"takt": 0.72, "schrittweite": 0.8}
 +tuer halle nach=uhren art=glas
 +tuer uhren nach=dinge art=vorhang
 +tuer dinge nach=wache art=schwelle
-+unterwegs laub22 bei=1
++unterwegs szene_blattfaellt bei=1
 Laub raschelt
 = leaves rustle
-+unterwegs pappe22 bei=2
++unterwegs szene_pappe bei=2
 Pappe auf Holz
 = cardboard on wood
-+unterwegs eimer22 bei=4
++unterwegs szene_eimerrueckt bei=4
 Eimer rückt
 = bucket moves
 +notizen
@@ -1900,7 +1900,7 @@ Er redet nur, wenn keiner fragt.
 = He will only talk if nobody asks.
 $ handgriff: "stille"
 $ bild: "bank"
-+moment blatt22
++moment blatt22 klang=szene_blattfaellt
 # Wegwischen
 = Brush it off
 Ein Ahornblatt landet auf deinem Knie. Es hat Zeit.
@@ -1910,22 +1910,22 @@ Ein Ahornblatt landet auf deinem Knie. Es hat Zeit.
 = “Are you all right?”
 Er seufzt. Es gäbe da eine sehr naheliegende Frage.
 = He sighs. There is a very obvious question to ask.
-+moment igel22
++moment igel22 klang=szene_igel
 # „Ein Igel!“
 = “A hedgehog!”
 Im Laubhaufen raschelt es. Jemand kommt heraus, sieht euch beide an und geht wieder hinein.
 = Something rustles in the pile of leaves. Somebody comes out, looks at the two of you and goes back in again.
-+moment saal22
++moment saal22 klang=szene_saalsummt
 # Auf die Uhr sehen
 = Look at your watch
 Drinnen ruft Herr Zumbusch: „Zum Zweiten und ein Drittel!“ Es klingt verzweifelt, aber richtig gerechnet.
 = Inside, Mr. Zumbusch is calling: “Going twice and a third!” It sounds desperate, but the arithmetic is correct.
-+moment roehre_s22
++moment roehre_s22 klang=szene_bankknarrt
 # Danach greifen
 = Reach for it
 Er nimmt die Röhre von den Knien und stellt sie zwischen euch auf die Bank.
 = He takes the tube off his knees and stands it on the bench between you.
-+moment luft22
++moment luft22 klang=szene_tiefluft
 # „Ja?“
 = “Yes?”
 Er holt Luft. Er lässt sie wieder hinaus. Er holt noch einmal Luft.
