@@ -283,9 +283,9 @@
    "ermittlungsOrt": "an_der_anzeige",
    "look": {
     "haut": "#efc9a6",
-    "haar": "#5b3a22",
+    "haar": "#5e3c23",
     "kopf": "cap",
-    "statur": "small",
+    "statur": "child",
     "schnitt": "suit"
    },
    "visualSpecs": {

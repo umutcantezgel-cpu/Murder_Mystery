@@ -585,7 +585,7 @@ $ streu: ["kruemel"]
 = A worn-down four
 Messing, runder Griff. Darauf ist eine Vier eingeritzt, von vielen Daumen fast weggerieben. So sieht kein Schlüssel für eine Maschine aus. So sieht ein Zimmer aus.
 = Brass, with a round bow. There is a four scratched into it, almost rubbed away by many thumbs. That is not what a key to an engine looks like. That is what a room looks like.
-+fund sonne20 was=anhaenger x=68 y=28 gross=1.3 gibt=m_sonne20
++fund sonne20 was=sonnenanhaenger x=68 y=28 gross=1.5 gibt=m_sonne20
 # Eine kleine Sonne
 = A little sun
 Der Anhänger ist ganz neu. Hinten klebt noch ein Punkt: „Gratismuster.“
@@ -595,7 +595,7 @@ Der Anhänger ist ganz neu. Hinten klebt noch ein Punkt: „Gratismuster.“
 = A green streak
 Farbe, noch ein bisschen weich. Jemand hatte sie an den Fingern. Die Maschine ist auch grün, aber seit zwanzig Jahren trocken.
 = Paint, still a little soft. Somebody had it on their fingers. The engine is green as well, but it has been dry for twenty years.
-+fund band_s20 was=klebeband x=74 y=72 gross=1.0 sicht=lupe
++fund band_s20 was=klebeband x=74 y=72 gross=1.0 farbe=2b2a2e sicht=lupe
 # Ein Fussel Klebeband
 = A shred of tape
 Schwarz, aus Stoff. Maike hat heute das halbe Schiff damit beklebt. Es hängt an jedem Schuh, auch an deinem.
@@ -670,8 +670,8 @@ lorenz: Hm. Da ist eine Amsel drauf.
 Er spult zurück und hört sie noch einmal.
 = He winds it back and listens to it again.
 +zeige f_tisch20
-lorenz: Zwei Tassen? Ich hab damals auch zwei Tassen mitgenommen. Die hängen oben. Ganz hinten.
-= Two cups? I took two cups with me, too, back then. They’re hanging in the galley. Right at the back.
+lorenz: Und keine Tassen? Ich hab damals zwei mitgenommen. Die hängen in der Kombüse. Ganz hinten.
+= And no cups? I took two with me, back then. They’re hanging in the galley. Right at the back.
 +nichts
 lorenz: Passt auch nicht ins Schloss.
 = Doesn’t fit the lock either.
@@ -1497,8 +1497,8 @@ Norden ist da, wo der Polarstern steht. Süden ist genau dahinter, wenn man sich
 = North is where the Pole Star is. South is exactly behind you when you turn round. So towards the stern, on the starboard side. It is pitch dark there.
 ! „Im Liegen ist links und rechts vertauscht“, sagt Frau Doktor Pohl. „Beim Himmel wie bei den Menschen. Suchen Sie das Gegenüber vom Polarstern.“
 = “When you lie down, left and right swap over,” says Doctor Pohl. “It’s the same with the sky as with people. Look for the place opposite the Pole Star.”
-? Verlängere die Hinterräder vom Wagen fünfmal nach oben.
-= Extend the line of the back wheels upwards five times.
+? Verlängere die Linie durch die Hinterräder vom Wagen fünfmal.
+= Extend the line through the back wheels of the Plough five times.
 @fakt f_sueden20 gedanke
 # Süden liegt hinten rechts
 = South is to the right of the stern
@@ -1574,12 +1574,12 @@ $ handgriff: "nahaufnahme"
 $ grund: "leinen"
 $ menge: 4
 $ streu: ["kruemel", "samen"]
-+fund tasse20 was=tasse x=30 y=36 gross=1.4
-# Eine Tasse mit einem Namen
-= A cup with a name
-„Pension Sommer“, steht unten auf dem Boden. Daneben steht noch eine. Sie sind so hingestellt, dass man sich ansehen muss.
-= “Sommer guest house,” it says on the bottom. There is another one next to it. They have been placed so that you have to look at each other.
-+fund klebe20 was=klebeband x=80 y=24 gross=1.3 sicht=lupe
++fund teller20 was=teller x=32 y=36 gross=1.1
+# Ein Teller mit einem Namen
+= A plate with a name
+„Pension Sommer“, steht auf der Unterseite. Gegenüber liegt noch einer. Es gibt auch zwei Gabeln und ein Stück Pflaumenkuchen. Nur die Tassen fehlen.
+= “Sommer guest house,” it says on the underside. There is another one opposite. There are two forks as well, and a piece of plum cake. Only the cups are missing.
++fund klebe20 was=klebeband x=80 y=24 gross=1.3 farbe=2b2a2e sicht=lupe
 # Das Tuch ist festgeklebt
 = The cloth is taped down
 Schwarzes Band aus Stoff, mit den Zähnen abgerissen. Das macht hier an Bord nur eine.
@@ -1612,8 +1612,8 @@ Auf dem Schiff gab es zwanzig Decken, für jeden eine. Hier gibt es eine für zw
 @fakt f_tisch20 ding
 # Der gedeckte Tisch
 = The laid table
-Auf der Badeinsel mitten im See ist für zwei gedeckt. Klebeband, Ersatzbirne und Laterne kommen aus einem Theater, die Tassen aus der Pension.
-= The table on the bathing raft in the middle of the lake is laid for two. The tape, the spare bulb and the lantern come from a theatre, the cups from the guest house.
+Auf der Badeinsel mitten im See ist für zwei gedeckt. Klebeband, Ersatzbirne und Laterne kommen aus einem Theater, die Teller aus der Pension. Tassen fehlen. Vielleicht weiß jemand, dass es schon welche gibt.
+= The table on the bathing raft in the middle of the lake is laid for two. The tape, the spare bulb and the lantern come from a theatre, the plates from the guest house. There are no cups. Maybe somebody knows that there already are some.
 
 @ereignis walter20 wenn=raetsel:r_tisch20 zu=an_der_inselkiste
 # Post
@@ -1630,8 +1630,8 @@ Damit seid ihr einundzwanzig. Herr Kraut wird seine Liste ändern müssen.
 = That makes twenty-one of you. Mr. Kraut will have to change his list.
 +personen walter=auf_der_badeinsel
 @gespraech walter wenn=ereignis:walter20,!ereignis:gestehen20
-Walter hat die Schuhe ausgezogen und hält die Füße ins Wasser. Die Mütze bleibt auf. „Im Dienst“, sagt er.
-= Walter has taken off his shoes and is dangling his feet in the water. The cap stays on. “On duty,” he says.
+Walter trägt eine Schwimmweste und hält die nackten Füße ins Wasser. „Ich lern grad schwimmen“, sagt er. „Bei den Füßen bin ich schon.“
+= Walter is wearing a life jacket and dangling his bare feet in the water. “I’m learning to swim,” he says. “I’ve done the feet already.”
 +thema schwan20
 # Du bist mit dem Tretschwan gekommen?
 = You came on the swan pedalo?

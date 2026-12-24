@@ -247,6 +247,27 @@ final Map<String, Fundstueck> _akten = {
       s.kreis(Offset(s.z.zwischen(-3, 3), s.z.zwischen(-1.7, 1.7)), s.z.zwischen(0.06, 0.18), const Color(0xEEF4F1E8));
     }
   }),
+  // Schlüsselanhänger: eine kleine Sonne aus Messing am Ring.
+  'sonnenanhaenger': Fundstueck(12, 8, (s) {
+    final f = s.wahl(const Color(0xFFE2A93A));
+    s.linie(kreisPfad(const Offset(-4.4, 0), 1.5), ton(_messing, 0.1), 0.34);
+    s.linie(Path()..moveTo(-2.9, 0)..lineTo(-1.6, 0), ton(_messing, -0.1), 0.3);
+    final strahlen = Path();
+    for (var i = 0; i < 12; i++) {
+      final w = i * math.pi / 6, l = i.isEven ? 3.5 : 2.9;
+      final aussen = const Offset(1.7, 0) + Offset.fromDirection(w, l);
+      final a = const Offset(1.7, 0) + Offset.fromDirection(w - 0.22, 2.1), b = const Offset(1.7, 0) + Offset.fromDirection(w + 0.22, 2.1);
+      strahlen
+        ..moveTo(a.dx, a.dy)
+        ..lineTo(aussen.dx, aussen.dy)
+        ..lineTo(b.dx, b.dy)
+        ..close();
+    }
+    s.metall(strahlen, ton(f, -0.08), h: 0.35);
+    s.metall(kreisPfad(const Offset(1.7, 0), 2.2), f, h: 0.5);
+    s.linie(kreisPfad(const Offset(1.7, 0), 1.75), ton(f, -0.3), 0.12);
+    s.hauch(const Offset(1.1, -0.7), 0.7, const Color(0x99FFFFFF));
+  }),
   // Eine Bratpfanne, in der Mitte durchgebrochen. Der Stiel ist noch dran.
   'halbe_pfanne': Fundstueck(40, 26, (s) {
     final f = s.wahl(const Color(0xFF3A3B3E));
