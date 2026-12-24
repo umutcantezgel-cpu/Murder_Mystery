@@ -470,6 +470,7 @@ class _VerhoerFensterState extends State<VerhoerFenster> with SingleTickerProvid
       kinder: [
         for (final (i, b) in r.behauptungen.indexed)
           WahlZeile(
+            key: ValueKey('satz-$i'),
             zitat(l, b.text),
             icon: _klingt == i ? Icons.graphic_eq_rounded : Icons.play_arrow_rounded,
             gewaehlt: satz == i,

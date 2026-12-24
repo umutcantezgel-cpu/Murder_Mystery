@@ -163,12 +163,7 @@ class _HandgriffRahmenState extends State<HandgriffRahmen> {
             child: Text(widget.titel, maxLines: 1, style: schrift.ueberschrift.copyWith(shadows: schatten)),
           ),
           const SizedBox(height: MMass.s4),
-          Text(
-            widget.auftrag,
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
-            style: schrift.leise.copyWith(color: f.papier, shadows: schatten),
-          ),
+          _Auftrag(widget.auftrag, stil: schrift.leise.copyWith(color: f.papier, shadows: schatten)),
         ],
       ),
     );
@@ -474,4 +469,30 @@ class _FundMaler extends CustomPainter {
 
   @override
   bool shouldRepaint(_FundMaler alt) => alt.was != was || alt.samen != samen || alt.farbe != farbe;
+}
+
+/// Was zu tun ist: zwei Zeilen, am Handy notfalls drei oder vier kleinere, die kaum höher sind.
+class _Auftrag extends StatelessWidget {
+  const _Auftrag(this.text, {required this.stil});
+  final String text;
+  final TextStyle stil;
+
+  static const _stufen = [(groesse: 1.0, zeilen: 2), (groesse: 0.82, zeilen: 3), (groesse: 0.76, zeilen: 4)];
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+        builder: (context, box) {
+          final probe = TextPainter(textDirection: Directionality.of(context), textScaler: MediaQuery.textScalerOf(context));
+          TextStyle klein(double groesse) => groesse == 1 ? stil : stil.copyWith(fontSize: (stil.fontSize ?? 16) * groesse, height: 1.18);
+          final stufe = _stufen.firstWhere((x) {
+            probe
+              ..text = TextSpan(text: text, style: DefaultTextStyle.of(context).style.merge(klein(x.groesse)))
+              ..maxLines = x.zeilen
+              ..layout(maxWidth: box.maxWidth);
+            return !probe.didExceedMaxLines;
+          }, orElse: () => _stufen.last);
+          probe.dispose();
+          return Text(text, maxLines: stufe.zeilen, overflow: TextOverflow.ellipsis, style: klein(stufe.groesse));
+        },
+      );
 }

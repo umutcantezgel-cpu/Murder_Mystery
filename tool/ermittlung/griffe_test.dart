@@ -1,0 +1,123 @@
+// Schlägt jede Aufgabe aller Kapitel auf und sieht nach, ob sie in jeder Bildschirmgröße sauber steht: Fehler beim
+// Aufbau, abgeschnittener Text, Text über den Rand hinaus.
+//   GERAET=quer,klein SPRACHE=en flutter test --no-pub tool/ermittlung/griffe_test.dart
+// KAP nennt Kapitel, NUR eine Art (`tonband`), BILD=1 legt zu jedem Fund ein Bild nach build/bild/griffe/, BILD=alle zu
+// jeder Aufgabe, SCHRIFT vergrößert die Schrift.
+import 'dart:convert';
+import 'dart:io';
+import 'dart:ui' as ui;
+
+import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:mordakte/ermittlung/kapitel.dart';
+import 'package:mordakte/ermittlung/laden.dart';
+import 'package:mordakte/handgriffe/handgriff_szene.dart';
+import 'package:mordakte/handgriffe/raetsel_szene.dart';
+import 'package:mordakte/l10n/gen/app_localizations.dart';
+import 'package:mordakte/l10n/sprache.dart' as app;
+import 'package:mordakte/stil/thema.dart';
+import 'package:mordakte_core/mordakte_core.dart' show LookDef;
+
+import '../../test/party_widgets/hilfe.dart' show echteSymbole;
+import '../../test/schriften.dart';
+import 'blick.dart';
+
+/// Liest den Inhalt von der Platte, unabhängig von der Uhr des Tests.
+class _Platte extends AssetBundle {
+  @override
+  Future<ByteData> load(String key) async => ByteData.sublistView(File(key).readAsBytesSync());
+  @override
+  Future<String> loadString(String key, {bool cache = true}) async => File(key).readAsStringSync();
+  @override
+  Future<T> loadStructuredData<T>(String key, Future<T> Function(String value) parser) async => parser(await loadString(key));
+}
+
+void main() {
+  final umgebung = Platform.environment;
+  final geraete = (umgebung['GERAET'] ?? 'handy').split(','), sprache = umgebung['SPRACHE'] ?? 'de', nur = umgebung['NUR'], bild = umgebung['BILD'];
+  final schrift = double.parse(umgebung['SCHRIFT'] ?? '1');
+  final kapitel = umgebung['KAP']?.split(',') ?? ((jsonDecode(File('content/ermittlung/index.json').readAsStringSync()) as Map)['kapitel'] as List).cast<String>();
+  final platte = _Platte();
+  late Ermittlungen verzeichnis;
+  setUpAll(() async {
+    app.sprache.value = sprache;
+    await ladeSchriften();
+    await echteSymbole();
+    verzeichnis = await Ermittlungen.verzeichnis(platte);
+  });
+
+  for (final id in kapitel) {
+    testWidgets(id, (t) async {
+      final g = (await t.runAsync(() => verzeichnis.lade(id, mitgenommen: const {}, bundle: platte)))!;
+      final rahmen = GlobalKey(), funde = <String>[];
+      ({String name, String rolle, LookDef look})? wer(String p) {
+        final s = g.daten.szenario.suspectById[g.daten.npcKennung[p] ?? p] ?? g.daten.szenario.suspects.first;
+        return (name: p == 'du' ? 'Du' : s.name.resolve(), rolle: s.role.resolve(), look: s.look);
+      }
+
+      addTearDown(t.view.reset);
+      t.view.devicePixelRatio = 1;
+      for (final r in g.kapitel.raetsel) {
+        if (r.art == RaetselArt.schleichen) continue;
+        final szene = raetselSzene(r.art.name, r.daten) ?? r.daten['szene'] as Json;
+        final art = szene['handgriff'] as String?;
+        if (nur != null && nur != art && nur != r.id) continue;
+        for (final geraet in geraete) {
+          t.view.physicalSize = geraeteMasse[geraet]!;
+          await t.pumpWidget(RepaintBoundary(
+            key: rahmen,
+            child: MaterialApp(
+              key: ValueKey('${r.id}-$geraet'),
+              debugShowCheckedModeBanner: false,
+              theme: buildMordakteTheme(),
+              locale: Locale(sprache),
+              localizationsDelegates: L.localizationsDelegates,
+              supportedLocales: L.supportedLocales,
+              builder: (context, kind) => MediaQuery(data: MediaQuery.of(context).copyWith(textScaler: TextScaler.linear(schrift)), child: kind!),
+              home: Scaffold(
+                body: HandgriffSzene(
+                  szene: szene,
+                  daten: g.daten,
+                  wer: switch (szene['person']) { final String p => wer(p), _ => null },
+                  leute: wer,
+                  onFertig: (_) {},
+                  onZurueck: () {},
+                ),
+              ),
+            ),
+          ));
+          for (var i = 0; i < 12; i++) {
+            await t.pump(const Duration(milliseconds: 60));
+          }
+          await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 5)));
+          await t.pump(const Duration(milliseconds: 60));
+          final schlecht = blicke(t, t.renderObject(find.byType(HandgriffSzene)));
+          for (final s in schlecht) {
+            final satz = '[$geraet $sprache] ${r.id} ($art): ${s.replaceAll('\n', ' ')}';
+            funde.add(satz);
+            stdout.writeln(satz);
+          }
+          if (bild == 'alle' || (bild != null && schlecht.isNotEmpty)) {
+            await t.runAsync(() async {
+              final b = await (rahmen.currentContext!.findRenderObject()! as RenderRepaintBoundary).toImage();
+              final png = await b.toByteData(format: ui.ImageByteFormat.png);
+              File('build/bild/griffe/${geraet}_${sprache}_${art}_${r.id}.png')
+                ..createSync(recursive: true)
+                ..writeAsBytesSync(png!.buffer.asUint8List());
+              b.dispose();
+            });
+          }
+          await t.pumpWidget(const SizedBox());
+          await t.pump(const Duration(seconds: 6));
+          for (Object? f = t.takeException(); f != null; f = t.takeException()) {
+            funde.add('${r.id} ($art) beim Schließen: $f');
+            stdout.writeln(funde.last);
+          }
+        }
+      }
+      expect(funde, isEmpty);
+    }, timeout: Timeout.none);
+  }
+}
