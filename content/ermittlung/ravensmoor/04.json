@@ -43,11 +43,20 @@
  ],
  "personen": {
   "aerztin": "bei_witwe",
-  "witwe": "treffpunkt_salon",
+  "witwe": [
+   6.5,
+   11.5
+  ],
   "neffe": "am_kartentisch",
-  "anwalt": "an_der_anrichte",
+  "anwalt": [
+   26.5,
+   10.5
+  ],
   "koechin": "bei_koechin",
-  "gaertner": "bei_gaertner",
+  "gaertner": [
+   20.5,
+   4.5
+  ],
   "zofe": "bei_zofe",
   "butler": "bei_butler",
   "edmund": "bei_edmund"

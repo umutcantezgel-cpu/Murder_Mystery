@@ -2,12 +2,12 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:intl/intl.dart' show DateFormat;
 
 import '../l10n/lookup.dart';
 import '../l10n/sprache.dart';
 import '../netz/web_adresse.dart';
+import '../party/kopieren.dart';
 import '../party/rechner_datei.dart' if (dart.library.js_interop) '../party/rechner_datei_web.dart';
 import '../party/teilen.dart';
 import 'code.dart';
@@ -35,10 +35,9 @@ Future<void> verschickeTag(BuildContext knopf, DateTime tag, int sterne) =>
 
 /// Über das Teilen des Geräts, am PC in die Zwischenablage.
 Future<void> _gibWeiter(BuildContext knopf, String text) async {
-  final l = L.of(knopf), melder = ScaffoldMessenger.of(knopf);
+  final l = L.of(knopf);
   final box = knopf.findRenderObject() as RenderBox?;
   final ort = box == null || !box.hasSize ? null : box.localToGlobal(Offset.zero) & box.size;
   if (!amRechner && await nachrichtTeilen(text, betreff: l.phaus_titel, ursprung: ort)) return;
-  await Clipboard.setData(ClipboardData(text: text));
-  melder.showSnackBar(SnackBar(content: Text(l.phaus_kopiert)));
+  if (knopf.mounted) await kopiereMitMeldung(knopf, text, l.phaus_kopiert);
 }

@@ -22,7 +22,7 @@ Du siehst trotzdem hinten nach. Dort hat jemand mit himmelblauer Tinte ein Wort 
 = You look at the back all the same. Somebody has written one word there in sky-blue ink and put the full stop down very firmly. “Whole.”
 
 // ------------------------------------------------------------- Personen
-@personen marcy=3.5/10.5 hedda=am_tischende milo=2.5/10.5 schneider=hinter_stuhl_zwei fatma=hinter_stuhl_drei burgwart=hinter_stuhl_vier merle=hinter_stuhl_fuenf frank=hinter_stuhl_sechs swantje=hinter_stuhl_sieben enzo=hinter_stuhl_acht petersen=an_den_schwarzen_bildern marlies=4.5/9.5 can=an_der_tonbandmaschine habicht=am_klavier_studio sommerfeld=3.5/8.5 walter=studiotuer rosi=in_reihe_eins brenner=am_kuchen_foyer kubin=an_der_foyeruhr nothnagel=am_foyerpult yilmaz=hinten_links wachsmuth=am_empfang_foyer wenk=an_den_frachtscheinen
+@personen marcy=3.5/10.5 hedda=3.5/11.5 milo=2.5/10.5 schneider=5.5/10.5 fatma=7.5/10.5 burgwart=9.5/10.5 merle=11.5/10.5 frank=12.5/12.5 swantje=10.5/12.5 enzo=8.5/12.5 petersen=an_den_schwarzen_bildern marlies=4.5/9.5 can=an_der_tonbandmaschine habicht=am_klavier_studio sommerfeld=3.5/8.5 walter=studiotuer rosi=23.5/19.5 brenner=am_kuchen_foyer kubin=an_der_foyeruhr nothnagel=am_foyerpult yilmaz=hinten_links wachsmuth=am_empfang_foyer wenk=an_den_frachtscheinen
 @neu rojda coat=#5A5F66 hair=#2a1a14 hat=none build=normal outfit=suit gender=w
 # Rojda
 = Rojda
@@ -136,7 +136,7 @@ Sie überlegt.
 = She thinks.
 marcy: Ich mache das auch zum ersten Mal.
 = It’s my first time, too.
-+personen merle=am_feuerwerk milo=35.5/14.5 marcy=35.5/11.5 wenk=33.5/15.5 enzo=34.5/15.5 nothnagel=36.5/11.5 burgwart=37.5/11.5 habicht=33.5/18.5 sommerfeld=34.5/18.5 gast11=36.5/19.5 petersen=37.5/19.5 yilmaz=34.5/20.5 kubin=35.5/20.5 rosi=37.5/16.5 can=35.5/16.5 fatma=33.5/11.5 schneider=33.5/16.5 frank=38.5/14.5 swantje=38.5/17.5 hedda=30.5/20.5 marlies=29.5/20.5 walter=an_der_stationsbank
++personen merle=am_feuerwerk milo=35.5/14.5 marcy=35.5/11.5 wenk=33.5/15.5 enzo=34.5/15.5 nothnagel=36.5/11.5 burgwart=37.5/11.5 habicht=33.5/18.5 sommerfeld=34.5/18.5 gast11=36.5/19.5 petersen=37.5/19.5 yilmaz=34.5/20.5 kubin=35.5/20.5 rosi=37.5/16.5 can=35.5/16.5 fatma=33.5/11.5 schneider=33.5/16.5 frank=38.5/14.5 swantje=38.5/17.5 hedda=30.5/20.5 marlies=29.5/20.5 walter=6.5/22.5
 
 @gespraech merle wenn=ereignis:kisten12,!raetsel:r_paare12
 Merle kniet im Schnee vor der offenen Kiste. Neben ihr liegen elf aufgeweichte Raketen in einer Reihe, nach Größe sortiert.
@@ -610,8 +610,8 @@ Frau Brenner geht von einem zum anderen und zählt ohne ein Wort Mützen.
 +thema nie12
 # Wann haben Sie zuletzt Silvester gefeiert?
 = When did you last celebrate New Year’s Eve?
-brenner: Vor zehn Jahren. Da war Milo noch nicht da. Seitdem hatte ich Dienst. Es ist eine gute Nacht dafür, wissen Sie. Da wollen alle woanders sein.
-= Ten years ago. Before Milo was born. Since then I’ve been on duty. It’s a good night for it, you know. Everybody wants to be somewhere else.
+brenner: Vor dreizehn Jahren. Da war Milo noch nicht da. Seitdem hatte ich Dienst. Es ist eine gute Nacht dafür, wissen Sie. Da wollen alle woanders sein.
+= Thirteen years ago. Before Milo was born. Since then I’ve been on duty. It’s a good night for it, you know. Everybody wants to be somewhere else.
 Sie bleibt stehen. Zum ersten Mal an diesem Abend.
 = She stops. For the first time this evening.
 brenner: Er hat mich vorhin gefragt, ob ich tanzen kann. Er wusste es nicht. Ich hab überlegt, ob ich es noch weiß.
@@ -867,7 +867,7 @@ marlies: Weißt du, was darin ist?
 = Do you know what’s in it?
 hedda: Nein. Ich habe manchmal dagegengeklopft. Es klang nach Mantel.
 = No. I knocked on it sometimes. It sounded like a coat.
-+personen marlies=23.5/9.5 rosi=an_maschine_sechs hedda=18.5/9.5 marcy=an_schrank_eins milo=an_maschine_drei
++personen marlies=23.5/9.5 rosi=19.5/14.5 hedda=18.5/9.5 marcy=an_schrank_eins milo=19.5/11.5
 
 @ziel z_schrank12 wenn=ereignis:drei12 fertig=raetsel:r_schrank12
 # Marlies steht im Schreibzimmer vor Schrank drei. Geh zu ihr.
@@ -1139,7 +1139,7 @@ marcy: Darf ich aufstehen?
 = May I get up?
 hedda: Das hast du mich noch nie gefragt.
 = You’ve never asked me that before.
-+personen marcy=am_regiepult can=an_der_tonbandmaschine milo=ganz_hinten marlies=in_reihe_eins
++personen marcy=3.5/4.5 can=an_der_tonbandmaschine milo=21.5/21.5 marlies=23.5/19.5
 
 // ============================================================= Vierter Akt: Ich bitte sehr höflich
 @ereignis muede12 wenn=ereignis:halb12
@@ -1151,7 +1151,7 @@ Das rote Licht über der Studiotür brennt noch. Man hört im ganzen Land, wie h
 = The red light above the studio door is still on. All over the country people can hear a hundred others breathing. Surprisingly few have switched off.
 Durch die offene Tür siehst du in die Regie. Marcy sitzt allein am Pult. Sie hat Kopfhörer auf, und sie spult immer wieder dieselbe Stelle zurück.
 = Through the open door you can see into the control room. Marcy is sitting at the desk alone. She has headphones on, and she keeps winding back to the same place.
-+personen habicht=am_klavier_studio sommerfeld=3.5/8.5 yilmaz=18.5/22.5 gast11=11.5/21.5 kubin=an_der_foyeruhr nothnagel=am_foyerpult petersen=an_den_schwarzen_bildern wenk=8.5/21.5 swantje=hinter_stuhl_sieben schneider=hinter_stuhl_zwei burgwart=hinter_stuhl_vier merle=hinter_stuhl_fuenf enzo=an_der_gondel
++personen habicht=am_klavier_studio sommerfeld=3.5/8.5 yilmaz=18.5/21.5 gast11=11.5/21.5 kubin=an_der_foyeruhr nothnagel=am_foyerpult petersen=an_den_schwarzen_bildern wenk=8.5/21.5 swantje=10.5/12.5 schneider=5.5/10.5 burgwart=9.5/10.5 merle=11.5/10.5 enzo=an_der_gondel
 
 @ziel z_bitte12 wenn=ereignis:muede12 fertig=ereignis:bitte12
 # Marcy sitzt allein in der Regie und hört etwas ab.
@@ -1222,7 +1222,7 @@ Aus dem Hörer an der Hebelbank kommt eine sehr wache Stimme. Sie ist so laut, d
 = From the receiver at the lever bench comes a very wide-awake voice. It is so loud that you can hear it all the way to the control room.
 rojda: Hier ist Rojda! Ich steh unten! Ich hab’s jetzt zu Ende gedacht!
 = It’s Rojda! I’m at the bottom! I’ve finished the thought!
-+personen enzo=an_der_hebelbank walter=an_den_frachtscheinen fatma=in_reihe_zwei_foyer hedda=an_den_leitungen
++personen enzo=an_der_hebelbank walter=an_den_frachtscheinen fatma=16.5/19.5 hedda=6.5/4.5
 
 @ziel z_rojda12 wenn=ereignis:sturm12 fertig=ereignis:rojda_da12
 # Unten an der Seilbahn steht Rojda. Hol sie herauf.
@@ -1466,8 +1466,8 @@ Marcy legt auf. Sie sieht aus wie jemand, der gerade einen Zahnarzttermin bekomm
 = Marcy hangs up. She looks like somebody who has just been given a dentist’s appointment and is glad of it for the first time.
 marcy: Montag. Ich habe noch nie einen Montag gehabt, der für mich war.
 = Monday. I’ve never had a Monday that was for me.
-+personen marcy=22.5/5.5 hedda=27.5/5.5 walter=20.5/2.5 merle=22.5/2.5 rojda=21.5/4.5 gast12=an_den_buendeln swantje=29.5/2.5 fatma=25.5/2.5 burgwart=29.5/5.5
-+personen nothnagel=24.5/5.5 wachsmuth=23.5/2.5 schneider=18.5/2.5 petersen=18.5/5.5 can=am_regiepult milo=in_reihe_eins marlies=ganz_hinten frank=am_kuchen_foyer rosi=hinten_links enzo=an_der_gondel wenk=an_den_frachtscheinen
++personen marcy=22.5/5.5 hedda=26.5/5.5 walter=20.5/2.5 merle=22.5/2.5 rojda=21.5/4.5 gast12=an_den_buendeln swantje=29.5/2.5 fatma=25.5/2.5 burgwart=29.5/5.5
++personen nothnagel=24.5/5.5 wachsmuth=23.5/2.5 schneider=18.5/2.5 petersen=18.5/5.5 can=am_regiepult milo=23.5/19.5 marlies=21.5/21.5 frank=am_kuchen_foyer rosi=hinten_links enzo=an_der_gondel wenk=an_den_frachtscheinen
 
 // ============================================================= Fünfter Akt: Einundvierzig Tonnen
 @ereignis tonnen12 wenn=ereignis:sechste12 zu=archivmitte gibt=f_ofen12
@@ -1806,7 +1806,7 @@ Am Pult mit dem Mikrofon steht Milo in einer Wolldecke. Er hat eine Liste geschr
 = Milo is standing at the desk with the microphone, wrapped in a woollen blanket. He has written a list. There are three things on it.
 milo: Das muss noch fertig werden, bevor es hell wird. Sonst zählt es nicht. Buch hundert. Die Schere. Und die Zeile, die leer ist.
 = That has to be finished before it gets light. Otherwise it doesn’t count. Book one hundred. The scissors. And the line that’s empty.
-+personen milo=27.5/5.5 hedda=am_tischende marlies=2.5/12.5 burgwart=am_ofen marcy=an_den_scheren walter=ganz_hinten brenner=am_kuchen_foyer merle=19.5/22.5 fatma=in_reihe_eins schneider=in_reihe_zwei_foyer frank=vor_dem_gummibaum
++personen milo=27.5/5.5 hedda=3.5/11.5 marlies=2.5/12.5 burgwart=am_ofen marcy=an_den_scheren walter=21.5/21.5 brenner=am_kuchen_foyer merle=19.5/22.5 fatma=23.5/19.5 schneider=16.5/19.5 frank=vor_dem_gummibaum
 +personen swantje=im_gang nothnagel=an_den_stapeln wachsmuth=am_empfang_foyer petersen=an_den_schwarzen_bildern wenk=an_der_stationsbank rojda=an_den_baendern can=an_der_tonbandmaschine gast12=foyermitte_oben
 
 @ziel z_drei12 wenn=ereignis:danach12 fertig=griff:buch100_12.auf100_12,griff:scherenbrett12.samt12,ereignis:zeile12
@@ -1924,7 +1924,7 @@ brenner: Bringen Sie ihnen die? Es ist der Rest von „Danach“.
 = Would you take these out to them? It’s the last of “After”.
 Sie drückt dir zwei Tassen in die Hände.
 = She presses two cups into your hands.
-+personen hedda=36.5/14.5 marcy=35.5/14.5 marlies=16.5/18.5
++personen hedda=36.5/13.5 marcy=35.5/14.5 marlies=16.5/18.5
 
 @ziel z_bank12 wenn=ereignis:daemmer12 fertig=raetsel:l_bank12|griff:bank12.stoeren12
 # Bring Hedda und Marcy den Tee. Sie sind draußen am Mast.

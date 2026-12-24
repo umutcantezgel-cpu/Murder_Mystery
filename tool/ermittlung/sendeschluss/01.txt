@@ -1062,7 +1062,7 @@ Herr Knopp geht heim. Er hat Spikes unter den Schuhen und eine Tüte Salzstangen
 = Mr Knopp is going home. He has spikes on his shoes and a bag of pretzel sticks under his arm. “So who is the murderer?” he calls down the corridor. “Now where are my glasses?” Quast calls back.
 Es ist das letzte Mal, dass die beiden es sagen. Aber das weißt du nicht.
 = It is the last time the two of them will say it. But you don't know that.
-+personen pfoertner=- quast=beim_toten vera=16.5/12.5 thea=am_schminktisch marlies=am_frisierstuhl
++personen pfoertner=- quast=18.5/14.5 vera=16.5/12.5 thea=am_schminktisch marlies=am_frisierstuhl
 @gespraech quast wenn=ereignis:e_acht
 Quast rückt sich auf dem Sofa zurecht und übt, nicht zu blinzeln.
 = Quast is settling down on the sofa, practising not blinking.

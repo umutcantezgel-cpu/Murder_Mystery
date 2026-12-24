@@ -200,8 +200,14 @@
   }
  ],
  "personen": {
-  "marlies": "am_foyersofa",
-  "enzo": "am_lichtpult",
+  "marlies": [
+   11.5,
+   22.5
+  ],
+  "enzo": [
+   26.5,
+   10.5
+  ],
   "walter": "an_der_kasse",
   "milo": "am_kuchen",
   "eule": "am_kasten",
@@ -3595,8 +3601,14 @@
     "mond": null,
     "sacht": "am_kasten",
     "krall": "an_der_schneemaschine",
-    "pia": "in_reihe_zwei",
-    "fatma": "in_reihe_drei",
+    "pia": [
+     12.5,
+     11.5
+    ],
+    "fatma": [
+     18.5,
+     13.5
+    ],
     "petersen": "am_gong",
     "kubin": "an_der_saaltuer",
     "marlies": "vor_reihe_eins"
@@ -3628,16 +3640,25 @@
    "titel": "Zehn Uhr",
    "zu": "vor_reihe_eins",
    "personen": {
-    "mond": "am_spiegel",
+    "mond": [
+     3.5,
+     2.5
+    ],
     "walter": "im_mittelgang",
     "krall": "an_der_schneemaschine",
     "sacht": "am_kasten",
     "milo": "buehnenmitte",
     "petersen": "an_der_saaltuer",
-    "kubin": "in_reihe_vier",
+    "kubin": [
+     19.5,
+     15.5
+    ],
     "marlies": "vor_reihe_eins",
     "pia": "am_ofen",
-    "fatma": "in_reihe_drei"
+    "fatma": [
+     18.5,
+     13.5
+    ]
    }
   },
   {
@@ -3667,8 +3688,14 @@
    "titel": "Der abnehmende Mond",
    "zu": "unterbuehnenmitte",
    "personen": {
-    "pfannstiel": "unter_dem_kasten",
-    "petersen": "am_foyersofa",
+    "pfannstiel": [
+     7.5,
+     10.5
+    ],
+    "petersen": [
+     11.5,
+     22.5
+    ],
     "kubin": "am_stehtisch"
    }
   },
@@ -3766,10 +3793,19 @@
    "titel": "Auf der Seitenbühne",
    "personen": {
     "pfannstiel": "am_hollebett",
-    "mond": "in_reihe_drei",
+    "mond": [
+     18.5,
+     13.5
+    ],
     "sacht": "vor_reihe_eins",
-    "fatma": "in_reihe_zwei",
-    "marlies": "in_reihe_vier",
+    "fatma": [
+     12.5,
+     11.5
+    ],
+    "marlies": [
+     19.5,
+     15.5
+    ],
     "petersen": "an_der_saaltuer",
     "kubin": "im_mittelgang",
     "milo": "am_saalfenster"
@@ -3922,7 +3958,10 @@
     "quitt": "am_kuchen",
     "krall": "an_der_garderobe",
     "sacht": "an_der_bilderwand",
-    "marlies": "am_foyersofa",
+    "marlies": [
+     11.5,
+     22.5
+    ],
     "walter": "an_der_kasse",
     "petersen": "am_telefon",
     "kubin": [

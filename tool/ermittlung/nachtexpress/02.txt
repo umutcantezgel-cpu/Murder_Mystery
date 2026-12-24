@@ -463,7 +463,7 @@ Im Salonwagen sitzen alle so nah am Ofen, dass sich die Knie berühren. Niemand 
 = In the lounge car everyone is sitting so close to the stove that their knees are touching. Nobody speaks. Then everybody talks at once.
 Du klopfst mit einem Löffel an die Kanne. „Eine einzige Frage“, sagst du. „Aber an jeden.“
 = You tap the pot with a spoon. “Just one question,” you say. “But for each of you.”
-+personen doctor=am_salonende countess=beim_sessel singer=neben_dem_klavier student=15.5/10.5 conductor=im_gepaeckwagen watchmaker=am_wagenende secretary=neben_der_schreibmaschine waiter=bordkueche
++personen doctor=am_salonende countess=15.5/12.5 singer=neben_dem_klavier student=15.5/10.5 conductor=im_gepaeckwagen watchmaker=am_wagenende secretary=22.5/12.5 waiter=bordkueche
 @gespraech countess
 Die Gräfin sitzt sehr aufrecht. Ihr Schal liegt dreimal um den Hals, und die Hand mit der Tasse zittert nicht.
 = The Countess is sitting very upright. Her scarf is wrapped round her neck three times, and the hand holding the cup is not trembling.

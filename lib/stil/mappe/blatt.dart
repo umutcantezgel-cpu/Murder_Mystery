@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../ui/als_bild.dart';
 import '../kino.dart';
 import '../tokens.dart';
 import '../widgets/m_ganze_worte.dart';
@@ -32,6 +33,7 @@ class MBlatt extends StatelessWidget {
     this.kopfLinie,
     this.linien = true,
     this.echt = false,
+    this.ruht = false,
   });
 
   final Widget child;
@@ -80,6 +82,9 @@ class MBlatt extends StatelessWidget {
 
   /// Echtes, helles Papier statt einer Tafel.
   final bool echt;
+
+  /// Auf dem Papier regt sich nichts: Es liegt im Browser samt Inhalt als Bild bereit, siehe [AlsBild].
+  final bool ruht;
 
   bool get _papier => echt || art == PapierArt.foto;
 
@@ -165,7 +170,7 @@ class MBlatt extends StatelessWidget {
         ],
       );
     }
-    Widget blatt = DecoratedBox(
+    final papier = DecoratedBox(
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(2),
         boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.5), blurRadius: hervorgehoben ? 24 : 14, offset: const Offset(0, 7))],
@@ -175,16 +180,23 @@ class MBlatt extends StatelessWidget {
         borderRadius: BorderRadius.circular(2),
         child: CustomPaint(
           painter: PapierMaler(art: art, samen: samen, knick: knick, kopf: kopf, zeilenAbstand: linien ? 26 : 100000),
-          child: Stack(
-            children: [
-              if (randFarbe != null) Positioned(left: 0, top: 0, bottom: 0, width: 5, child: ColoredBox(color: randFarbe!)),
-              Padding(padding: innen.copyWith(left: innen.left + (randFarbe != null ? 4 : 0)), child: inhalt),
-            ],
-          ),
+          child: randFarbe == null ? null : Align(alignment: Alignment.centerLeft, child: SizedBox(width: 5, height: double.infinity, child: ColoredBox(color: randFarbe!))),
         ),
       ),
     );
-    blatt = RepaintBoundary(child: _antippbar(context, blatt));
+    // So weit reicht der Schatten.
+    final rand = hervorgehoben ? 48.0 : 32.0;
+    Widget blatt = _antippbar(
+      context,
+      Stack(
+        children: [
+          // Fasern, Flecken und Schatten sind teuer und ändern sich nie.
+          Positioned.fill(child: ruht ? papier : AlsBild(rand: rand, child: papier)),
+          Padding(padding: innen.copyWith(left: innen.left + (randFarbe != null ? 4 : 0)), child: inhalt),
+        ],
+      ),
+    );
+    blatt = ruht ? AlsBild(rand: rand, feinheit: neigung == 0 ? 1 : 1.5, child: blatt) : RepaintBoundary(child: blatt);
     if (klammer || klebestreifen || reissnagel || stempel != null) {
       blatt = Stack(
         clipBehavior: Clip.none,

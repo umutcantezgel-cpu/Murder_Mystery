@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:mordakte_core/mordakte_core.dart' show LookDef;
 
 import '../../stil/stil.dart';
+import '../../ui/als_bild.dart';
 import '../../ui/widgets/portrait.dart' show PortraitPainter;
 
 /// Seltenheit einer Spielkarte: Zinn, Messing oder Blutgold.
@@ -342,38 +343,40 @@ class KartenGrund extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final w = breite;
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(w * 0.025),
-      child: DecoratedBox(
-        position: DecorationPosition.foreground,
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(w * 0.025),
-          border: Border.all(color: kante ?? const Color(0x33FFFFFF), width: kante == null ? 1 : math.max(1.4, w * 0.012)),
-        ),
-        child: Stack(
-          fit: StackFit.expand,
-          children: [
-            CustomPaint(painter: _LichtPainter(farbe)),
-            Positioned(
-              left: 0,
-              right: 0,
-              top: w * 0.02,
-              height: w,
-              child: FittedBox(fit: BoxFit.cover, clipBehavior: Clip.hardEdge, child: motiv),
-            ),
-            const DecoratedBox(
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: [Color(0x00120B0A), Color(0xD9120B0A), Color(0xFF120B0A)],
-                  stops: [0.38, 0.6, 0.74],
+    return AlsBild(
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(w * 0.025),
+        child: DecoratedBox(
+          position: DecorationPosition.foreground,
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(w * 0.025),
+            border: Border.all(color: kante ?? const Color(0x33FFFFFF), width: kante == null ? 1 : math.max(1.4, w * 0.012)),
+          ),
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              CustomPaint(painter: _LichtPainter(farbe)),
+              Positioned(
+                left: 0,
+                right: 0,
+                top: w * 0.02,
+                height: w,
+                child: FittedBox(fit: BoxFit.cover, clipBehavior: Clip.hardEdge, child: motiv),
+              ),
+              const DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [Color(0x00120B0A), Color(0xD9120B0A), Color(0xFF120B0A)],
+                    stops: [0.38, 0.6, 0.74],
+                  ),
                 ),
               ),
-            ),
-            if (glanz case final g?) CustomPaint(painter: _GlanzPainter(g)),
-            ...children,
-          ],
+              if (glanz case final g?) CustomPaint(painter: _GlanzPainter(g)),
+              ...children,
+            ],
+          ),
         ),
       ),
     );

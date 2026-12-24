@@ -13,7 +13,7 @@ Draußen fällt neuer Schnee auf den alten. Drinnen tickt es. Seit Lukas das Rad
 Emil Brändli saß gestern Nacht nicht an seinem Tisch. Er hat dir gesagt, er habe die ganze Nacht an Hubers Uhr gearbeitet. Du siehst dir also die Uhr an.
 = Emil Brändli wasn't at his table last night. He told you he had been working on Huber's watch all night. So you are going to have a look at the watch.
 
-@personen conductor=am_speisetisch waiter=bordkueche secretary=neben_der_schreibmaschine watchmaker=am_wagenende student=24.5/3.5 countess=11.5/11.5 singer=neben_dem_klavier doctor=am_salonende
+@personen conductor=25.5/9.5 waiter=bordkueche secretary=22.5/12.5 watchmaker=am_wagenende student=24.5/3.5 countess=11.5/11.5 singer=neben_dem_klavier doctor=am_salonende
 
 // ---------------------------------------------------------------- Ziele
 

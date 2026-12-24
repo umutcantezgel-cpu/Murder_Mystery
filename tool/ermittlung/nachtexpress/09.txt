@@ -15,7 +15,7 @@ Auf der einen Seite der Straße steht das Gefängnis. Auf der anderen ist ein Ca
 Du hast zwei Menschen etwas versprochen. Der eine wartet seit Montag. Die andere weiß nicht, dass sie wartet. Hatschi.
 = You have made two promises. One of the two people has been waiting since Monday. The other doesn't know that she is waiting. Atishoo.
 
-@personen singer=in_zelle_neun odile=hinter_dem_pult countess=am_runden_tisch aljoscha=am_zeitungsstand watchmaker=am_fenstertisch waiter=an_der_theke conductor=an_der_schneebank student=vor_dem_cafe doctor=cafemitte wren=am_ladenfenster secretary=am_archivschreibtisch
+@personen singer=in_zelle_neun odile=hinter_dem_pult countess=am_runden_tisch aljoscha=am_zeitungsstand watchmaker=am_fenstertisch waiter=23.5/13.5 conductor=10.5/17.5 student=vor_dem_cafe doctor=cafemitte wren=7.5/3.5 secretary=am_archivschreibtisch
 
 // ---------------------------------------------------------------- Ziele
 
@@ -1206,7 +1206,7 @@ In der Tür steht Miss Wren. Sie hat einen Schlüsselbund in der Hand. „Das wa
 = Miss Wren is standing in the doorway. She has a bunch of keys in her hand. “That was a very straight cut,” she says. She doesn't sound proud. She sounds tired.
 Greta nimmt die Schlüssel. Sie setzt die Baskenmütze gerade und geht durch die Hintertür hinaus.
 = Greta takes the keys. She straightens her beret and goes out through the back door.
-+personen wren=am_archivschreibtisch secretary=am_passageneingang
++personen wren=23.5/4.5 secretary=am_passageneingang
 +wahl
 # Zwei Frauen, zwei Türen. Und du bist nur eine Person.
 = Two women, two doors. And there is only one of you.

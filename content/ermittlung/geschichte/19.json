@@ -40,12 +40,21 @@
   "Es sitzt noch oben. Es ist rostbraun, hat schwarze Streifen und sieht aus, als hätte es sich nie vor irgendetwas gefürchtet."
  ],
  "personen": {
-  "ilse": "hinter_der_kasse",
+  "ilse": [
+   16.5,
+   1.5
+  ],
   "goran": "am_hochstuhl",
-  "dorle": "an_der_turmbank",
+  "dorle": [
+   30.5,
+   26.5
+  ],
   "stolze": "am_rednerpult",
   "bibi": "hinter_der_kiosktheke",
-  "rui": "an_den_klappstuehlen",
+  "rui": [
+   3.5,
+   16.5
+  ],
   "emil": "am_zaun",
   "jette": "am_sprungbecken",
   "marlies": "unter_dem_sonnenschirm",
@@ -3921,7 +3930,10 @@
    "titel": "„Pst.“",
    "zu": "am_heckenloch_innen",
    "personen": {
-    "theo": "am_fernrohr_bad"
+    "theo": [
+     5.5,
+     20.5
+    ]
    }
   },
   {
@@ -4085,7 +4097,10 @@
    "titel": "Einmal Rentner, einmal Kind",
    "zu": "an_der_kasse_bad",
    "personen": {
-    "ilse": "hinter_der_kasse",
+    "ilse": [
+     16.5,
+     1.5
+    ],
     "theo": "hinter_dem_drehkreuz",
     "emil": "am_wasserpilz"
    }
@@ -4118,11 +4133,17 @@
    "zu": "hinter_dem_drehkreuz",
    "personen": {
     "marlies": "am_mikrofon_bad",
-    "dorle": "an_der_turmbank",
+    "dorle": [
+     30.5,
+     26.5
+    ],
     "walter": "am_sprungbecken",
     "goran": "am_hochstuhl",
     "stolze": "am_rednerpult",
-    "theo": "am_fernrohr_bad"
+    "theo": [
+     5.5,
+     20.5
+    ]
    }
   },
   {
@@ -4147,7 +4168,10 @@
     "stolze": "auf_der_wiese",
     "marlies": "unter_dem_sonnenschirm",
     "bibi": "unter_der_grossen_kastanie",
-    "walter": "an_der_turmbank",
+    "walter": [
+     30.5,
+     26.5
+    ],
     "dorle": "am_turmschild"
    }
   },
@@ -4166,13 +4190,19 @@
    "titel": "Sofern gewünscht",
    "zu": "am_sprungbecken",
    "personen": {
-    "rui": "an_den_klappstuehlen",
+    "rui": [
+     3.5,
+     16.5
+    ],
     "bibi": "hinter_der_kiosktheke",
     "walter": "im_flachen",
     "dorle": "am_beckenrand",
     "stolze": "am_wasserpilz",
     "emil": "an_der_rutsche",
-    "theo": "an_der_turmbank"
+    "theo": [
+     30.5,
+     26.5
+    ]
    }
   },
   {

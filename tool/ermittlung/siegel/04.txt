@@ -15,7 +15,7 @@ Du hebst ihn auf. Darunter liegt noch einer. Und dahinter noch einer. Es ist ein
 Davor kniet die Baronin von Stetten und versucht, sie mit beiden Händen aufzuhalten.
 = In front of it kneels Baroness von Stetten, trying to hold them back with both hands.
 
-@personen adelheid=an_den_koffern nadia=am_amtstisch pip=an_den_scherben yusuf=am_funkgeraet konrad=an_der_kurbel idris=vor_dem_grab clara=am_zeichentisch harriet=an_der_schreibmaschine
+@personen adelheid=an_den_koffern nadia=am_amtstisch pip=an_den_scherben yusuf=8.5/24.5 konrad=an_der_kurbel idris=vor_dem_grab clara=am_zeichentisch harriet=an_der_schreibmaschine
 @neu hassan coat=#8a7a5c skin=#8a5a38 hair=#c9c4ba hat=kopftuch build=tall outfit=suit gender=m
 # Hassan
 = Hassan
@@ -1057,7 +1057,7 @@ Es dauert zwei Stunden. Jeder tritt einzeln an die Tafel. Adelheid sucht aus, Na
 = “One button, one day. To be redeemed in Wuppertal, or here as soon as the lorry arrives.” That is what it says on the cards. Below it is a stamp that belongs to Cairo, and a name that belonged to nobody and now does after all.
 Der letzte Junge bekommt den schönsten: blaues Glas mit einem goldenen Punkt. Er hält ihn gegen die Sonne und vergisst weiterzugehen.
 = The last boy gets the most beautiful one: blue glass with a golden dot. He holds it up to the sun and forgets to move on.
-+personen adelheid=16.5/12.5 nadia=17.5/12.5 pip=15.5/15.5 idris=14.5/14.5 hassan=18.5/14.5 yusuf=am_funkgeraet
++personen adelheid=16.5/12.5 nadia=17.5/12.5 pip=15.5/15.5 idris=14.5/14.5 hassan=18.5/14.5 yusuf=8.5/24.5
 
 @gespraech adelheid wenn=ereignis:e_lohn
 Ihre Ärmel sind hochgekrempelt. In ihrem Haar steckt eine Nadel, und sie summt.

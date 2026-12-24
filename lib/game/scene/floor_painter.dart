@@ -6,6 +6,7 @@ import 'package:mordakte_core/mordakte_core.dart';
 import '../../ui/pfade.dart';
 import 'iso_pen.dart';
 import 'kulisse_altstadt.dart';
+import 'laub.dart';
 import 'palette.dart';
 import 'schatten.dart';
 
@@ -140,6 +141,7 @@ class FloorPainter {
       }
     }
     if (schnee && g.outdoor && g.style != 'snow') _raureif(c, g, isWall, rng);
+    if (wetter == 'laub' && g.outdoor) _laub(c, g, isWall, rng);
     _ambientOcclusion(c, g, isWall, props);
     c.restore();
   }
@@ -168,6 +170,21 @@ class FloorPainter {
           final a = Offset(math.cos(w0), math.sin(w0)) * r1, b = Offset(math.cos(w1), math.sin(w1)) * r1;
           c.drawLine(m + a, m + b, Paint()..color = withAlpha(math.sin(w0) + math.cos(w0) < 0 ? _white : _black, 0.16)..strokeWidth = 0.018);
         }
+      }
+    }
+  }
+
+  /// Herbstlaub: überall einzelne Blätter, zusammengeweht an den Mauern.
+  void _laub(Canvas c, FloorGroup g, bool Function(int, int) isWall, Rng rng) {
+    for (final t in g.tiles) {
+      final x = t.x.toDouble(), y = t.y.toDouble();
+      Laub.streue(c, Rect.fromLTWH(x, y, 1, 1), 2 + rng.nextInt(g.style == 'grass' ? 7 : 4), rng);
+      for (final (dx, dy) in const [(0, -1), (-1, 0), (0, 1), (1, 0)]) {
+        if (!isWall(t.x + dx, t.y + dy) || rng.chance(0.35)) continue;
+        final s = 0.25 + rng.nextDouble() * 0.5;
+        final m = dx == 0 ? Offset(x + s, dy < 0 ? y + 0.14 : y + 0.86) : Offset(dx < 0 ? x + 0.14 : x + 0.86, y + s);
+        final l = 0.5 + rng.nextDouble() * 0.5, tief = 0.2 + rng.nextDouble() * 0.12;
+        Laub.wehe(c, m, dx == 0 ? l : tief, dx == 0 ? tief : l, rng);
       }
     }
   }

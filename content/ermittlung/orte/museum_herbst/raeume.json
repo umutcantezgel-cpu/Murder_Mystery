@@ -1,0 +1,2002 @@
+{
+ "settingId": "museum_herbst",
+ "massstab": "1 Kachel = 1 Meter; x nach Osten, y nach Süden.",
+ "raster": {
+  "breite": 47,
+  "hoehe": 23
+ },
+ "rooms": [
+  {
+   "id": "tal",
+   "name": "Saal zwei, Tal des Mondes",
+   "anzeigename": "Saal zwei, Tal des Mondes",
+   "widthMeters": 12,
+   "rechteck": {
+    "x": 1,
+    "y": 1,
+    "b": 12,
+    "l": 7
+   },
+   "boden": "planks",
+   "features": [
+    "Nachbau eines Grabungszelts",
+    "Steintür aus Gips",
+    "Glasvitrine"
+   ],
+   "beschreibung": "Ein halbes Zelt, eine Tür aus Gips und echter Sand in Säcken. An der Decke hängt ein Mond aus Pappe."
+  },
+  {
+   "id": "uhren",
+   "name": "Saal drei, Die Uhren",
+   "anzeigename": "Saal drei, Die Uhren",
+   "widthMeters": 8,
+   "rechteck": {
+    "x": 14,
+    "y": 1,
+    "b": 8,
+    "l": 7
+   },
+   "boden": "parquet",
+   "features": [
+    "zwölf Standuhren",
+    "Vitrinen mit Taschenuhren"
+   ],
+   "beschreibung": "Vierzig Uhren, und alle gehen. Man hört erst eine, dann alle und nach einer Weile keine mehr."
+  },
+  {
+   "id": "dinge",
+   "name": "Saal fünf, Dinge ohne Namen",
+   "anzeigename": "Saal fünf, Dinge ohne Namen",
+   "widthMeters": 8,
+   "rechteck": {
+    "x": 23,
+    "y": 1,
+    "b": 8,
+    "l": 7
+   },
+   "boden": "carpet",
+   "features": [
+    "fünf Vitrinen",
+    "das Samtkissen mit dem Stopfpilz",
+    "Pinnwand mit Leihgaben"
+   ],
+   "beschreibung": "Hier steht alles, von dem niemand mehr weiß, wozu es gut war. Der Stopfpilz liegt wieder auf seinem Kissen und sieht zufrieden aus."
+  },
+  {
+   "id": "halle",
+   "name": "Eingangshalle",
+   "anzeigename": "Eingangshalle",
+   "widthMeters": 10,
+   "rechteck": {
+    "x": 11,
+    "y": 9,
+    "b": 10,
+    "l": 6
+   },
+   "boden": "checker",
+   "features": [
+    "Kasse",
+    "Pult mit dem Besucherbuch",
+    "neun Eimer"
+   ],
+   "beschreibung": "Schachbrettfliesen, eine Kasse und neun Eimer. Jeder Eimer hat einen anderen Ton. Zusammen klingen sie wie ein sehr langsames Lied."
+  },
+  {
+   "id": "wache",
+   "name": "Wächterstube",
+   "anzeigename": "Wächterstube",
+   "widthMeters": 9,
+   "rechteck": {
+    "x": 22,
+    "y": 9,
+    "b": 9,
+    "l": 6
+   },
+   "boden": "planks",
+   "features": [
+    "Radio",
+    "Schlüsselschrank",
+    "Ohrensessel"
+   ],
+   "beschreibung": "Ein Sessel, ein Radio und ein Teekessel. An der Wand hängen sechzig Schlüssel, und jeder hat einen eigenen Haken."
+  },
+  {
+   "id": "werkstatt",
+   "name": "Werkstatt",
+   "anzeigename": "Werkstatt",
+   "widthMeters": 9,
+   "rechteck": {
+    "x": 1,
+    "y": 9,
+    "b": 9,
+    "l": 6
+   },
+   "boden": "linoleum",
+   "features": [
+    "Zeichentisch",
+    "Regal mit Leim",
+    "Schneiderpuppe"
+   ],
+   "beschreibung": "Es riecht nach Leim und Bienenwachs. Hier wird repariert, was in den Sälen steht, und manchmal auch, wer davorstand."
+  },
+  {
+   "id": "depot",
+   "name": "Depot",
+   "anzeigename": "Depot",
+   "widthMeters": 12,
+   "rechteck": {
+    "x": 1,
+    "y": 16,
+    "b": 12,
+    "l": 6
+   },
+   "boden": "stone",
+   "features": [
+    "Regale mit Scherben",
+    "ein kleiner Schreibtisch",
+    "Kisten unter Tüchern"
+   ],
+   "beschreibung": "Der Keller. Hier liegt alles, was keinen Platz in den Sälen hat. Also fast alles."
+  },
+  {
+   "id": "lieferhof",
+   "name": "Lieferhof",
+   "anzeigename": "Lieferhof",
+   "widthMeters": 17,
+   "rechteck": {
+    "x": 14,
+    "y": 16,
+    "b": 32,
+    "l": 6
+   },
+   "boden": "gravel",
+   "features": [
+    "Rampe",
+    "Hoftor",
+    "alter Ahorn"
+   ],
+   "beschreibung": "Nasses Laub in allen Farben, zwei Laternen und eine Rampe. Der Lieferwagen des Museums hat immer noch keine Räder, aber jetzt wohnt ein Igel darunter."
+  },
+  {
+   "id": "saal_vier",
+   "name": "Saal vier, Das große Lachen",
+   "anzeigename": "Saal vier, Das große Lachen",
+   "widthMeters": 14,
+   "rechteck": {
+    "x": 32,
+    "y": 1,
+    "b": 14,
+    "l": 9
+   },
+   "boden": "parquet",
+   "features": [
+    "Das Hochzeitsbild",
+    "Pult mit dem Hammer",
+    "Klappstühle"
+   ],
+   "beschreibung": "Elf Jahre war dieser Saal geschlossen, weil es hineinregnet. Heute ist er offen, weil es hineinregnet. An der Stirnwand lachen neun Leute."
+  },
+  {
+   "id": "direktion",
+   "name": "Direktion",
+   "anzeigename": "Direktion",
+   "widthMeters": 8,
+   "rechteck": {
+    "x": 32,
+    "y": 11,
+    "b": 8,
+    "l": 4
+   },
+   "boden": "carpet",
+   "features": [
+    "Unterschriftenmappe",
+    "Eingangsbuch",
+    "elf offene Füller"
+   ],
+   "beschreibung": "Ein Schreibtisch, auf dem nichts liegen bleibt. Hier wird unterschrieben, und zwar schnell."
+  },
+  {
+   "id": "packraum",
+   "name": "Packraum",
+   "anzeigename": "Packraum",
+   "widthMeters": 5,
+   "rechteck": {
+    "x": 41,
+    "y": 11,
+    "b": 5,
+    "l": 4
+   },
+   "boden": "planks",
+   "features": [
+    "Regal mit Bildern",
+    "Decken und Gurte",
+    "Tür zum Hof"
+   ],
+   "beschreibung": "Hier warten die Dinge, bis sie hereingetragen werden. Es liegen Decken da, Gurte und ein Paar weiße Handschuhe."
+  }
+ ],
+ "tueren": [
+  {
+   "id": "tal_tuer",
+   "name": "Durchgang zum Tal des Mondes",
+   "von": "halle",
+   "nach": "tal",
+   "kacheln": [
+    [
+     12,
+     8
+    ]
+   ],
+   "art": "hoher Durchgang",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "uhren_tuer",
+   "name": "Durchgang zu den Uhren",
+   "von": "halle",
+   "nach": "uhren",
+   "kacheln": [
+    [
+     17,
+     8
+    ]
+   ],
+   "art": "hoher Durchgang",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "tal_uhren",
+   "name": "Bogen zwischen Saal zwei und drei",
+   "von": "tal",
+   "nach": "uhren",
+   "kacheln": [
+    [
+     13,
+     4
+    ]
+   ],
+   "art": "Bogen",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "uhren_dinge",
+   "name": "Bogen zwischen Saal drei und fünf",
+   "von": "uhren",
+   "nach": "dinge",
+   "kacheln": [
+    [
+     22,
+     4
+    ]
+   ],
+   "art": "Bogen",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "dinge_wache",
+   "name": "Tapetentür",
+   "von": "dinge",
+   "nach": "wache",
+   "kacheln": [
+    [
+     27,
+     8
+    ]
+   ],
+   "art": "schmale Tapetentür",
+   "zustand": "offen",
+   "quietscht": true
+  },
+  {
+   "id": "wache_tuer",
+   "name": "Tür zur Wächterstube",
+   "von": "halle",
+   "nach": "wache",
+   "kacheln": [
+    [
+     21,
+     11
+    ]
+   ],
+   "art": "Tür mit Guckloch",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "werkstatt_tuer",
+   "name": "Werkstatttür",
+   "von": "halle",
+   "nach": "werkstatt",
+   "kacheln": [
+    [
+     10,
+     11
+    ]
+   ],
+   "art": "Tür mit Milchglas",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "depot_tuer",
+   "name": "Kellertür zum Depot",
+   "von": "werkstatt",
+   "nach": "depot",
+   "kacheln": [
+    [
+     5,
+     15
+    ]
+   ],
+   "art": "schwere Kellertür",
+   "zustand": "offen",
+   "quietscht": true
+  },
+  {
+   "id": "rampe_tuer",
+   "name": "Rampentür",
+   "von": "depot",
+   "nach": "lieferhof",
+   "kacheln": [
+    [
+     13,
+     18
+    ]
+   ],
+   "art": "breites Rolltor",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "hof_tuer",
+   "name": "Hintertür",
+   "von": "wache",
+   "nach": "lieferhof",
+   "kacheln": [
+    [
+     26,
+     15
+    ]
+   ],
+   "art": "Tür mit Riegel",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "dinge_vier",
+   "name": "Bogen zu Saal vier",
+   "von": "dinge",
+   "nach": "saal_vier",
+   "kacheln": [
+    [
+     31,
+     4
+    ]
+   ],
+   "art": "Bogen mit einer Kordel davor",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "direktion_tuer",
+   "name": "Tür zur Direktion",
+   "von": "saal_vier",
+   "nach": "direktion",
+   "kacheln": [
+    [
+     35,
+     10
+    ]
+   ],
+   "art": "Tür mit Messingschild",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "packraum_tuer",
+   "name": "Tür zum Packraum",
+   "von": "saal_vier",
+   "nach": "packraum",
+   "kacheln": [
+    [
+     43,
+     10
+    ]
+   ],
+   "art": "breite Schwingtür",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "packhof_tuer",
+   "name": "Tor vom Packraum zum Hof",
+   "von": "packraum",
+   "nach": "lieferhof",
+   "kacheln": [
+    [
+     43,
+     15
+    ]
+   ],
+   "art": "breites Tor",
+   "zustand": "offen",
+   "quietscht": false
+  }
+ ],
+ "einrichtung": [
+  {
+   "id": "steintuer",
+   "name": "Steintür aus Gips",
+   "typ": "party_zinne",
+   "x": 3,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "zwiebelwand",
+   "name": "Wandbild mit den Zwiebeln",
+   "typ": "party_zinne",
+   "x": 6,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "waechter_gips",
+   "name": "Wächter aus Gips",
+   "typ": "statue",
+   "x": 1,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "grammophon",
+   "name": "Grammophon",
+   "typ": "cabinet",
+   "x": 9,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "zeltbett",
+   "name": "Feldbett aus dem Lager",
+   "typ": "bed",
+   "x": 1,
+   "y": 4,
+   "blockiert": true
+  },
+  {
+   "id": "zeltpult",
+   "name": "Zeichentisch von Clara Winterfeld",
+   "typ": "table",
+   "x": 3,
+   "y": 5,
+   "blockiert": true
+  },
+  {
+   "id": "klappstuhl",
+   "name": "Klappstuhl des Professors",
+   "typ": "chair",
+   "x": 5,
+   "y": 5,
+   "blockiert": true
+  },
+  {
+   "id": "briefvitrine",
+   "name": "Vitrine mit vielen Kleinigkeiten",
+   "typ": "cabinet",
+   "x": 8,
+   "y": 5,
+   "blockiert": true
+  },
+  {
+   "id": "knopfvitrine",
+   "name": "Vitrine mit vierhundert Knöpfen",
+   "typ": "cabinet",
+   "x": 11,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "sandsieb",
+   "name": "Sandsieb",
+   "typ": "crate",
+   "x": 1,
+   "y": 7,
+   "blockiert": true
+  },
+  {
+   "id": "sandsaecke",
+   "name": "Säcke mit echtem Sand",
+   "typ": "crate",
+   "x": 2,
+   "y": 7,
+   "blockiert": true
+  },
+  {
+   "id": "krug_vier",
+   "name": "Tonkrug Nummer vier",
+   "typ": "crate",
+   "x": 5,
+   "y": 7,
+   "blockiert": true
+  },
+  {
+   "id": "zeltlampe",
+   "name": "Lampe im Zelt",
+   "typ": "lamp",
+   "x": 4,
+   "y": 3,
+   "blockiert": true
+  },
+  {
+   "id": "uhr_1",
+   "name": "Standuhr aus dem Rathaus",
+   "typ": "clock",
+   "x": 14,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "uhr_2",
+   "name": "Standuhr mit Schiff",
+   "typ": "clock",
+   "x": 15,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "uhr_3",
+   "name": "Standuhr mit Mond",
+   "typ": "clock",
+   "x": 16,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "uhr_4",
+   "name": "Standuhr des Bäckers",
+   "typ": "clock",
+   "x": 17,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "uhr_5",
+   "name": "Standuhr ohne Türchen",
+   "typ": "clock",
+   "x": 18,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "uhr_6",
+   "name": "Standuhr mit Kuckuck",
+   "typ": "clock",
+   "x": 19,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "uhr_7",
+   "name": "Standuhr aus dem Bahnhof",
+   "typ": "clock",
+   "x": 20,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "uhr_8",
+   "name": "Standuhr der Schule",
+   "typ": "clock",
+   "x": 21,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "uhr_9",
+   "name": "Schmale Standuhr",
+   "typ": "clock",
+   "x": 21,
+   "y": 6,
+   "blockiert": true
+  },
+  {
+   "id": "uhr_10",
+   "name": "Dicke Standuhr",
+   "typ": "clock",
+   "x": 14,
+   "y": 6,
+   "blockiert": true
+  },
+  {
+   "id": "taschenuhren",
+   "name": "Vitrine mit Taschenuhren",
+   "typ": "cabinet",
+   "x": 16,
+   "y": 4,
+   "blockiert": true
+  },
+  {
+   "id": "wecker",
+   "name": "Vitrine mit Weckern",
+   "typ": "cabinet",
+   "x": 19,
+   "y": 4,
+   "blockiert": true
+  },
+  {
+   "id": "uhrensessel",
+   "name": "Sessel für Leute mit Zeit",
+   "typ": "armchair",
+   "x": 19,
+   "y": 7,
+   "blockiert": true
+  },
+  {
+   "id": "ding_eins",
+   "name": "Vitrine eins",
+   "typ": "cabinet",
+   "x": 24,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "ding_zwei",
+   "name": "Vitrine zwei",
+   "typ": "cabinet",
+   "x": 26,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "ding_drei",
+   "name": "Vitrine drei",
+   "typ": "cabinet",
+   "x": 28,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "ding_vier",
+   "name": "Vitrine vier",
+   "typ": "cabinet",
+   "x": 30,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "ding_fuenf",
+   "name": "Vitrine fünf",
+   "typ": "cabinet",
+   "x": 30,
+   "y": 4,
+   "blockiert": true
+  },
+  {
+   "id": "pinnwand_leih",
+   "name": "Pinnwand mit Leihgaben",
+   "typ": "cabinet",
+   "x": 23,
+   "y": 6,
+   "blockiert": true
+  },
+  {
+   "id": "farn_dinge",
+   "name": "Farn",
+   "typ": "plant",
+   "x": 30,
+   "y": 7,
+   "blockiert": true
+  },
+  {
+   "id": "kasse",
+   "name": "Kasse",
+   "typ": "counter",
+   "x": 14,
+   "y": 9,
+   "blockiert": true
+  },
+  {
+   "id": "hoererregal",
+   "name": "Regal mit den Hörern",
+   "typ": "cabinet",
+   "x": 15,
+   "y": 9,
+   "blockiert": true
+  },
+  {
+   "id": "garderobe",
+   "name": "Garderobe",
+   "typ": "jackenstaender",
+   "x": 19,
+   "y": 9,
+   "blockiert": true,
+   "darstellung": "wardrobe"
+  },
+  {
+   "id": "besucherbuch",
+   "name": "Pult mit dem Besucherbuch",
+   "typ": "desk",
+   "x": 18,
+   "y": 12,
+   "blockiert": true
+  },
+  {
+   "id": "eingang",
+   "name": "Eingangstür",
+   "typ": "party_tor",
+   "x": 16,
+   "y": 14,
+   "blockiert": true
+  },
+  {
+   "id": "schluesselschrank",
+   "name": "Schlüsselschrank",
+   "typ": "cabinet",
+   "x": 22,
+   "y": 9,
+   "blockiert": true
+  },
+  {
+   "id": "radio",
+   "name": "Kommode mit dem Radio",
+   "typ": "cabinet",
+   "x": 24,
+   "y": 9,
+   "blockiert": true
+  },
+  {
+   "id": "kochplatte",
+   "name": "Kochplatte mit Teekessel",
+   "typ": "party_herd",
+   "x": 29,
+   "y": 9,
+   "blockiert": true
+  },
+  {
+   "id": "wachtisch",
+   "name": "Tisch mit dem Wachbuch",
+   "typ": "desk",
+   "x": 25,
+   "y": 12,
+   "blockiert": true
+  },
+  {
+   "id": "wachstuhl",
+   "name": "Stuhl des Wächters",
+   "typ": "chair",
+   "x": 25,
+   "y": 13,
+   "blockiert": true
+  },
+  {
+   "id": "ohrensessel",
+   "name": "Ohrensessel",
+   "typ": "armchair",
+   "x": 29,
+   "y": 12,
+   "blockiert": true
+  },
+  {
+   "id": "mitschnitt",
+   "name": "Tisch mit dem Tonbandgerät",
+   "typ": "table",
+   "x": 30,
+   "y": 11,
+   "blockiert": true
+  },
+  {
+   "id": "stiefelplatz",
+   "name": "Abtreter für Stiefel",
+   "typ": "rug",
+   "x": 26,
+   "y": 14,
+   "blockiert": false
+  },
+  {
+   "id": "wachlampe",
+   "name": "Stehlampe",
+   "typ": "lamp",
+   "x": 30,
+   "y": 14,
+   "blockiert": true
+  },
+  {
+   "id": "leimregal",
+   "name": "Regal mit Leim und Papier",
+   "typ": "bookshelf",
+   "x": 2,
+   "y": 9,
+   "blockiert": true
+  },
+  {
+   "id": "werkbank",
+   "name": "Werkbank",
+   "typ": "table",
+   "x": 5,
+   "y": 9,
+   "blockiert": true
+  },
+  {
+   "id": "puppe",
+   "name": "Schneiderpuppe",
+   "typ": "statue",
+   "x": 9,
+   "y": 9,
+   "blockiert": true
+  },
+  {
+   "id": "zeichentisch",
+   "name": "Großer Zeichentisch",
+   "typ": "table",
+   "x": 4,
+   "y": 12,
+   "blockiert": true
+  },
+  {
+   "id": "zeichenstuhl",
+   "name": "Hocker",
+   "typ": "chair",
+   "x": 4,
+   "y": 13,
+   "blockiert": true
+  },
+  {
+   "id": "waschbecken",
+   "name": "Waschbecken",
+   "typ": "sink",
+   "x": 8,
+   "y": 9,
+   "blockiert": true
+  },
+  {
+   "id": "kartons",
+   "name": "Pappkartons",
+   "typ": "crate",
+   "x": 9,
+   "y": 14,
+   "blockiert": true
+  },
+  {
+   "id": "zeichenlampe",
+   "name": "Lampe über dem Zeichentisch",
+   "typ": "lamp",
+   "x": 1,
+   "y": 12,
+   "blockiert": true
+  },
+  {
+   "id": "scherbenregal_1",
+   "name": "Regal mit Scherben, A bis F",
+   "typ": "bookshelf",
+   "x": 1,
+   "y": 16,
+   "blockiert": true
+  },
+  {
+   "id": "scherbenregal_2",
+   "name": "Regal mit Scherben, G bis M",
+   "typ": "bookshelf",
+   "x": 3,
+   "y": 16,
+   "blockiert": true
+  },
+  {
+   "id": "scherbenregal_3",
+   "name": "Regal mit Scherben, N bis S",
+   "typ": "bookshelf",
+   "x": 7,
+   "y": 16,
+   "blockiert": true
+  },
+  {
+   "id": "scherbenregal_4",
+   "name": "Regal mit Scherben, T bis Z",
+   "typ": "bookshelf",
+   "x": 9,
+   "y": 16,
+   "blockiert": true
+  },
+  {
+   "id": "claras_tisch",
+   "name": "Kleiner Schreibtisch",
+   "typ": "desk",
+   "x": 2,
+   "y": 20,
+   "blockiert": true
+  },
+  {
+   "id": "claras_stuhl",
+   "name": "Stuhl mit Kissen",
+   "typ": "chair",
+   "x": 2,
+   "y": 21,
+   "blockiert": true
+  },
+  {
+   "id": "claras_lampe",
+   "name": "Alte Lampe",
+   "typ": "lamp",
+   "x": 1,
+   "y": 21,
+   "blockiert": true
+  },
+  {
+   "id": "tuch_1",
+   "name": "Etwas Großes unter einem Tuch",
+   "typ": "crate",
+   "x": 7,
+   "y": 21,
+   "blockiert": true
+  },
+  {
+   "id": "tuch_2",
+   "name": "Etwas Kleines unter einem Tuch",
+   "typ": "crate",
+   "x": 8,
+   "y": 21,
+   "blockiert": true
+  },
+  {
+   "id": "kartenroehren",
+   "name": "Kartenröhren",
+   "typ": "crate",
+   "x": 11,
+   "y": 16,
+   "blockiert": true
+  },
+  {
+   "id": "packstroh",
+   "name": "Kiste mit Packstroh",
+   "typ": "crate",
+   "x": 11,
+   "y": 21,
+   "blockiert": true
+  },
+  {
+   "id": "museumswagen",
+   "name": "Lieferwagen des Museums, ohne Räder",
+   "typ": "car",
+   "x": 28,
+   "y": 20,
+   "blockiert": true
+  },
+  {
+   "id": "hoflaterne_1",
+   "name": "Hoflaterne",
+   "typ": "party_laterne",
+   "x": 17,
+   "y": 16,
+   "blockiert": true
+  },
+  {
+   "id": "hoflaterne_2",
+   "name": "Hoflaterne",
+   "typ": "party_laterne",
+   "x": 24,
+   "y": 21,
+   "blockiert": true
+  },
+  {
+   "id": "hofbank",
+   "name": "Bank an der Mauer",
+   "typ": "party_bank",
+   "x": 20,
+   "y": 16,
+   "blockiert": true
+  },
+  {
+   "id": "hoftor",
+   "name": "Hoftor",
+   "typ": "party_tor",
+   "x": 18,
+   "y": 21,
+   "blockiert": true
+  },
+  {
+   "id": "altpapier",
+   "name": "Altpapier",
+   "typ": "crate",
+   "x": 15,
+   "y": 16,
+   "blockiert": true
+  },
+  {
+   "id": "eimer_halle_1",
+   "name": "Eimer mit Regenwasser",
+   "typ": "crate",
+   "x": 12,
+   "y": 11,
+   "blockiert": true
+  },
+  {
+   "id": "eimer_halle_2",
+   "name": "Eimer mit Regenwasser",
+   "typ": "crate",
+   "x": 19,
+   "y": 11,
+   "blockiert": true
+  },
+  {
+   "id": "eimer_halle_3",
+   "name": "Eimer mit Regenwasser",
+   "typ": "crate",
+   "x": 13,
+   "y": 13,
+   "blockiert": true
+  },
+  {
+   "id": "halle_bank",
+   "name": "Bank für müde Füße",
+   "typ": "party_bank",
+   "x": 11,
+   "y": 14,
+   "blockiert": true
+  },
+  {
+   "id": "apfelwagen",
+   "name": "Gerahmte Äpfel an der Wand",
+   "typ": "cabinet",
+   "x": 20,
+   "y": 14,
+   "blockiert": true
+  },
+  {
+   "id": "kissen_stopfpilz",
+   "name": "Samtkissen mit dem Stopfpilz",
+   "typ": "table",
+   "x": 26,
+   "y": 4,
+   "blockiert": true
+  },
+  {
+   "id": "hochzeitsbild",
+   "name": "Das große Hochzeitsbild",
+   "typ": "cabinet",
+   "x": 38,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "kordel_1",
+   "name": "Rote Kordel",
+   "typ": "crate",
+   "x": 37,
+   "y": 2,
+   "blockiert": true
+  },
+  {
+   "id": "kordel_2",
+   "name": "Rote Kordel",
+   "typ": "crate",
+   "x": 38,
+   "y": 2,
+   "blockiert": true
+  },
+  {
+   "id": "kordel_3",
+   "name": "Rote Kordel",
+   "typ": "crate",
+   "x": 39,
+   "y": 2,
+   "blockiert": true
+  },
+  {
+   "id": "hammerpult",
+   "name": "Lesepult mit dem kleinen Hammer",
+   "typ": "desk",
+   "x": 42,
+   "y": 2,
+   "blockiert": true
+  },
+  {
+   "id": "stehleiter",
+   "name": "Stehleiter unter dem Loch",
+   "typ": "cabinet",
+   "x": 33,
+   "y": 2,
+   "blockiert": true
+  },
+  {
+   "id": "eimer_vier_1",
+   "name": "Eimer unter dem Loch",
+   "typ": "crate",
+   "x": 34,
+   "y": 3,
+   "blockiert": true
+  },
+  {
+   "id": "eimer_vier_2",
+   "name": "Eimer Nummer zwei",
+   "typ": "crate",
+   "x": 45,
+   "y": 4,
+   "blockiert": true
+  },
+  {
+   "id": "saalstuhl_1",
+   "name": "Klappstuhl",
+   "typ": "chair",
+   "x": 34,
+   "y": 5,
+   "blockiert": true
+  },
+  {
+   "id": "saalstuhl_2",
+   "name": "Klappstuhl",
+   "typ": "chair",
+   "x": 35,
+   "y": 5,
+   "blockiert": true
+  },
+  {
+   "id": "saalstuhl_3",
+   "name": "Klappstuhl",
+   "typ": "chair",
+   "x": 36,
+   "y": 5,
+   "blockiert": true
+  },
+  {
+   "id": "saalstuhl_4",
+   "name": "Klappstuhl",
+   "typ": "chair",
+   "x": 40,
+   "y": 5,
+   "blockiert": true
+  },
+  {
+   "id": "saalstuhl_5",
+   "name": "Klappstuhl",
+   "typ": "chair",
+   "x": 41,
+   "y": 5,
+   "blockiert": true
+  },
+  {
+   "id": "saalstuhl_6",
+   "name": "Klappstuhl",
+   "typ": "chair",
+   "x": 42,
+   "y": 5,
+   "blockiert": true
+  },
+  {
+   "id": "saalstuhl_7",
+   "name": "Klappstuhl",
+   "typ": "chair",
+   "x": 34,
+   "y": 7,
+   "blockiert": true
+  },
+  {
+   "id": "saalstuhl_8",
+   "name": "Klappstuhl",
+   "typ": "chair",
+   "x": 35,
+   "y": 7,
+   "blockiert": true
+  },
+  {
+   "id": "saalstuhl_9",
+   "name": "Klappstuhl",
+   "typ": "chair",
+   "x": 36,
+   "y": 7,
+   "blockiert": true
+  },
+  {
+   "id": "saalstuhl_10",
+   "name": "Klappstuhl",
+   "typ": "chair",
+   "x": 40,
+   "y": 7,
+   "blockiert": true
+  },
+  {
+   "id": "saalstuhl_11",
+   "name": "Klappstuhl",
+   "typ": "chair",
+   "x": 41,
+   "y": 7,
+   "blockiert": true
+  },
+  {
+   "id": "saalstuhl_12",
+   "name": "Klappstuhl",
+   "typ": "chair",
+   "x": 42,
+   "y": 7,
+   "blockiert": true
+  },
+  {
+   "id": "schnittchen",
+   "name": "Tisch mit Schnittchen",
+   "typ": "table",
+   "x": 32,
+   "y": 8,
+   "blockiert": true
+  },
+  {
+   "id": "saallampe_1",
+   "name": "Stehlampe",
+   "typ": "lamp",
+   "x": 32,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "saallampe_2",
+   "name": "Stehlampe",
+   "typ": "lamp",
+   "x": 45,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "saallampe_3",
+   "name": "Stehlampe",
+   "typ": "lamp",
+   "x": 45,
+   "y": 9,
+   "blockiert": true
+  },
+  {
+   "id": "saalfarn",
+   "name": "Farn",
+   "typ": "plant",
+   "x": 32,
+   "y": 6,
+   "blockiert": true
+  },
+  {
+   "id": "direktionstisch",
+   "name": "Schreibtisch mit der Unterschriftenmappe",
+   "typ": "desk",
+   "x": 34,
+   "y": 12,
+   "blockiert": true
+  },
+  {
+   "id": "direktionsstuhl",
+   "name": "Stuhl der Direktorin",
+   "typ": "chair",
+   "x": 34,
+   "y": 11,
+   "blockiert": true
+  },
+  {
+   "id": "eingangsbuch",
+   "name": "Sekretär mit dem Eingangsbuch",
+   "typ": "desk",
+   "x": 38,
+   "y": 11,
+   "blockiert": true
+  },
+  {
+   "id": "direktionsakten",
+   "name": "Aktenschrank",
+   "typ": "cabinet",
+   "x": 32,
+   "y": 11,
+   "blockiert": true
+  },
+  {
+   "id": "direktionslampe",
+   "name": "Schreibtischlampe",
+   "typ": "lamp",
+   "x": 36,
+   "y": 11,
+   "blockiert": true
+  },
+  {
+   "id": "direktionsfarn",
+   "name": "Farn",
+   "typ": "plant",
+   "x": 39,
+   "y": 14,
+   "blockiert": true
+  },
+  {
+   "id": "direktionssessel",
+   "name": "Sessel für Bittsteller",
+   "typ": "armchair",
+   "x": 32,
+   "y": 14,
+   "blockiert": true
+  },
+  {
+   "id": "bilderregal_1",
+   "name": "Regal mit Bildern",
+   "typ": "cabinet",
+   "x": 41,
+   "y": 11,
+   "blockiert": true
+  },
+  {
+   "id": "bilderregal_2",
+   "name": "Regal mit Bildern, zweite Reihe",
+   "typ": "cabinet",
+   "x": 42,
+   "y": 11,
+   "blockiert": true
+  },
+  {
+   "id": "packtisch",
+   "name": "Tisch mit Decken und Gurten",
+   "typ": "table",
+   "x": 45,
+   "y": 12,
+   "blockiert": true
+  },
+  {
+   "id": "packkiste",
+   "name": "Kiste mit Packstroh, halb leer",
+   "typ": "crate",
+   "x": 45,
+   "y": 14,
+   "blockiert": true
+  },
+  {
+   "id": "packlampe",
+   "name": "Stehlampe",
+   "typ": "lamp",
+   "x": 45,
+   "y": 11,
+   "blockiert": true
+  },
+  {
+   "id": "packhocker",
+   "name": "Hocker",
+   "typ": "chair",
+   "x": 41,
+   "y": 13,
+   "blockiert": true
+  },
+  {
+   "id": "ahorn_1",
+   "name": "Alter Ahorn",
+   "typ": "tree",
+   "x": 34,
+   "y": 18,
+   "blockiert": true
+  },
+  {
+   "id": "ahorn_2",
+   "name": "Ahorn",
+   "typ": "tree",
+   "x": 40,
+   "y": 20,
+   "blockiert": true
+  },
+  {
+   "id": "ahorn_3",
+   "name": "Kastanie",
+   "typ": "tree",
+   "x": 30,
+   "y": 16,
+   "blockiert": true
+  },
+  {
+   "id": "strauch_1",
+   "name": "Haselstrauch",
+   "typ": "bush",
+   "x": 14,
+   "y": 21,
+   "blockiert": true
+  },
+  {
+   "id": "strauch_2",
+   "name": "Haselstrauch",
+   "typ": "bush",
+   "x": 22,
+   "y": 21,
+   "blockiert": true
+  },
+  {
+   "id": "strauch_3",
+   "name": "Haselstrauch",
+   "typ": "bush",
+   "x": 36,
+   "y": 21,
+   "blockiert": true
+  },
+  {
+   "id": "auktionswagen",
+   "name": "Lieferwagen der Spedition",
+   "typ": "car",
+   "x": 44,
+   "y": 19,
+   "blockiert": true
+  },
+  {
+   "id": "hoflaterne_3",
+   "name": "Hoflaterne",
+   "typ": "party_laterne",
+   "x": 41,
+   "y": 16,
+   "blockiert": true
+  },
+  {
+   "id": "hofbank_2",
+   "name": "Bank unter dem Ahorn",
+   "typ": "party_bank",
+   "x": 36,
+   "y": 16,
+   "blockiert": true
+  },
+  {
+   "id": "hofbank_3",
+   "name": "Bank unter dem Ahorn",
+   "typ": "party_bank",
+   "x": 37,
+   "y": 16,
+   "blockiert": true
+  },
+  {
+   "id": "laubhaufen",
+   "name": "Laubhaufen mit einem Bewohner",
+   "typ": "crate",
+   "x": 32,
+   "y": 20,
+   "blockiert": true
+  }
+ ],
+ "orte": [
+  {
+   "id": "an_der_kasse",
+   "raum": "halle",
+   "x": 14.5,
+   "y": 10.5,
+   "name": "an der Kasse"
+  },
+  {
+   "id": "hinter_der_kasse",
+   "raum": "halle",
+   "x": 13.5,
+   "y": 9.5,
+   "name": "hinter der Kasse"
+  },
+  {
+   "id": "am_hoererregal",
+   "raum": "halle",
+   "x": 15.5,
+   "y": 10.5,
+   "name": "am Regal mit den Hörern"
+  },
+  {
+   "id": "am_besucherbuch",
+   "raum": "halle",
+   "x": 17.5,
+   "y": 12.5,
+   "name": "am Besucherbuch"
+  },
+  {
+   "id": "am_eingang",
+   "raum": "halle",
+   "x": 16.5,
+   "y": 13.5,
+   "name": "am Eingang"
+  },
+  {
+   "id": "hallenmitte",
+   "raum": "halle",
+   "x": 15.5,
+   "y": 12.5,
+   "name": "mitten in der Halle"
+  },
+  {
+   "id": "an_der_steintuer",
+   "raum": "tal",
+   "x": 3.5,
+   "y": 2.5,
+   "name": "vor der Steintür"
+  },
+  {
+   "id": "an_der_zwiebelwand",
+   "raum": "tal",
+   "x": 6.5,
+   "y": 2.5,
+   "name": "vor dem Wandbild"
+  },
+  {
+   "id": "an_der_briefvitrine",
+   "raum": "tal",
+   "x": 8.5,
+   "y": 6.5,
+   "name": "an der Glasvitrine"
+  },
+  {
+   "id": "im_zelt",
+   "raum": "tal",
+   "x": 3.5,
+   "y": 6.5,
+   "name": "im halben Zelt"
+  },
+  {
+   "id": "talmitte",
+   "raum": "tal",
+   "x": 10.5,
+   "y": 4.5,
+   "name": "im Tal des Mondes"
+  },
+  {
+   "id": "uhrenmitte",
+   "raum": "uhren",
+   "x": 17.5,
+   "y": 5.5,
+   "name": "zwischen den Uhren"
+  },
+  {
+   "id": "an_der_rathausuhr",
+   "raum": "uhren",
+   "x": 14.5,
+   "y": 2.5,
+   "name": "vor der Rathausuhr"
+  },
+  {
+   "id": "an_den_weckern",
+   "raum": "uhren",
+   "x": 19.5,
+   "y": 5.5,
+   "name": "an den Weckern"
+  },
+  {
+   "id": "am_uhrensessel",
+   "raum": "uhren",
+   "x": 18.5,
+   "y": 6.5,
+   "name": "am Sessel"
+  },
+  {
+   "id": "an_den_dingen",
+   "raum": "dinge",
+   "x": 27.5,
+   "y": 2.5,
+   "name": "vor den Vitrinen"
+  },
+  {
+   "id": "an_der_pinnwand",
+   "raum": "dinge",
+   "x": 24.5,
+   "y": 6.5,
+   "name": "an der Pinnwand"
+  },
+  {
+   "id": "am_wachtisch",
+   "raum": "wache",
+   "x": 24.5,
+   "y": 13.5,
+   "name": "am Tisch mit dem Wachbuch"
+  },
+  {
+   "id": "am_wachradio",
+   "raum": "wache",
+   "x": 24.5,
+   "y": 10.5,
+   "name": "am Radio"
+  },
+  {
+   "id": "am_teekessel",
+   "raum": "wache",
+   "x": 28.5,
+   "y": 10.5,
+   "name": "am Teekessel"
+  },
+  {
+   "id": "am_ohrensessel",
+   "raum": "wache",
+   "x": 28.5,
+   "y": 12.5,
+   "name": "am Ohrensessel"
+  },
+  {
+   "id": "am_mitschnitt",
+   "raum": "wache",
+   "x": 29.5,
+   "y": 11.5,
+   "name": "am Tonbandgerät"
+  },
+  {
+   "id": "am_schluesselschrank",
+   "raum": "wache",
+   "x": 22.5,
+   "y": 10.5,
+   "name": "am Schlüsselschrank"
+  },
+  {
+   "id": "an_der_hintertuer",
+   "raum": "wache",
+   "x": 26.5,
+   "y": 13.5,
+   "name": "an der Hintertür"
+  },
+  {
+   "id": "am_zeichentisch",
+   "raum": "werkstatt",
+   "x": 5.5,
+   "y": 12.5,
+   "name": "am Zeichentisch"
+  },
+  {
+   "id": "an_der_werkbank",
+   "raum": "werkstatt",
+   "x": 5.5,
+   "y": 10.5,
+   "name": "an der Werkbank"
+  },
+  {
+   "id": "an_der_puppe",
+   "raum": "werkstatt",
+   "x": 8.5,
+   "y": 10.5,
+   "name": "an der Schneiderpuppe"
+  },
+  {
+   "id": "am_kleinen_tisch",
+   "raum": "depot",
+   "x": 3.5,
+   "y": 20.5,
+   "name": "am kleinen Schreibtisch"
+  },
+  {
+   "id": "an_den_scherben",
+   "raum": "depot",
+   "x": 5.5,
+   "y": 17.5,
+   "name": "zwischen den Regalen"
+  },
+  {
+   "id": "am_haken",
+   "raum": "depot",
+   "x": 10.5,
+   "y": 17.5,
+   "name": "an der Wand mit dem schwarzen Bild"
+  },
+  {
+   "id": "depotmitte",
+   "raum": "depot",
+   "x": 7.5,
+   "y": 19.5,
+   "name": "mitten im Depot"
+  },
+  {
+   "id": "an_der_rampe",
+   "raum": "lieferhof",
+   "x": 14.5,
+   "y": 18.5,
+   "name": "an der Rampe"
+  },
+  {
+   "id": "am_hoftor",
+   "raum": "lieferhof",
+   "x": 18.5,
+   "y": 20.5,
+   "name": "am Hoftor"
+  },
+  {
+   "id": "an_der_hofbank",
+   "raum": "lieferhof",
+   "x": 21.5,
+   "y": 17.5,
+   "name": "an der Bank"
+  },
+  {
+   "id": "am_museumswagen",
+   "raum": "lieferhof",
+   "x": 27.5,
+   "y": 19.5,
+   "name": "am alten Lieferwagen"
+  },
+  {
+   "id": "hofmitte",
+   "raum": "lieferhof",
+   "x": 20.5,
+   "y": 18.5,
+   "name": "mitten im Lieferhof"
+  },
+  {
+   "id": "an_der_hallenbank",
+   "raum": "halle",
+   "x": 12.5,
+   "y": 13.5,
+   "name": "an der Bank"
+  },
+  {
+   "id": "an_den_eimern",
+   "raum": "halle",
+   "x": 13.5,
+   "y": 11.5,
+   "name": "zwischen den Eimern"
+  },
+  {
+   "id": "an_den_aepfeln",
+   "raum": "halle",
+   "x": 19.5,
+   "y": 13.5,
+   "name": "bei den gerahmten Äpfeln"
+  },
+  {
+   "id": "am_stopfpilz",
+   "raum": "dinge",
+   "x": 26.5,
+   "y": 5.5,
+   "name": "am Samtkissen mit dem Stopfpilz"
+  },
+  {
+   "id": "vor_dem_bild",
+   "raum": "saal_vier",
+   "x": 38.5,
+   "y": 3.5,
+   "name": "vor dem Hochzeitsbild"
+  },
+  {
+   "id": "links_vom_bild",
+   "raum": "saal_vier",
+   "x": 36.5,
+   "y": 1.5,
+   "name": "links neben dem Bild"
+  },
+  {
+   "id": "rechts_vom_bild",
+   "raum": "saal_vier",
+   "x": 40.5,
+   "y": 1.5,
+   "name": "rechts neben dem Bild"
+  },
+  {
+   "id": "am_hammerpult",
+   "raum": "saal_vier",
+   "x": 42.5,
+   "y": 1.5,
+   "name": "hinter dem Pult mit dem Hammer"
+  },
+  {
+   "id": "neben_dem_hammer",
+   "raum": "saal_vier",
+   "x": 43.5,
+   "y": 2.5,
+   "name": "neben dem Pult"
+  },
+  {
+   "id": "an_der_stehleiter",
+   "raum": "saal_vier",
+   "x": 33.5,
+   "y": 4.5,
+   "name": "unter dem Loch im Dach"
+  },
+  {
+   "id": "erste_reihe_links",
+   "raum": "saal_vier",
+   "x": 35.5,
+   "y": 4.5,
+   "name": "in der ersten Reihe, links"
+  },
+  {
+   "id": "erste_reihe_gang",
+   "raum": "saal_vier",
+   "x": 37.5,
+   "y": 4.5,
+   "name": "in der ersten Reihe, am Gang"
+  },
+  {
+   "id": "erste_reihe_rechts",
+   "raum": "saal_vier",
+   "x": 41.5,
+   "y": 4.5,
+   "name": "in der ersten Reihe, rechts"
+  },
+  {
+   "id": "zweite_reihe_links",
+   "raum": "saal_vier",
+   "x": 35.5,
+   "y": 6.5,
+   "name": "in der zweiten Reihe, links"
+  },
+  {
+   "id": "zweite_reihe_rechts",
+   "raum": "saal_vier",
+   "x": 41.5,
+   "y": 6.5,
+   "name": "in der zweiten Reihe, rechts"
+  },
+  {
+   "id": "ganz_hinten",
+   "raum": "saal_vier",
+   "x": 39.5,
+   "y": 8.5,
+   "name": "ganz hinten im Saal"
+  },
+  {
+   "id": "an_den_schnittchen",
+   "raum": "saal_vier",
+   "x": 33.5,
+   "y": 8.5,
+   "name": "bei den Schnittchen"
+  },
+  {
+   "id": "im_gang",
+   "raum": "saal_vier",
+   "x": 38.5,
+   "y": 6.5,
+   "name": "im Gang zwischen den Stühlen"
+  },
+  {
+   "id": "an_der_mappe",
+   "raum": "direktion",
+   "x": 34.5,
+   "y": 13.5,
+   "name": "am Schreibtisch der Direktorin"
+  },
+  {
+   "id": "am_eingangsbuch",
+   "raum": "direktion",
+   "x": 37.5,
+   "y": 12.5,
+   "name": "am Eingangsbuch"
+  },
+  {
+   "id": "auf_dem_bittstuhl",
+   "raum": "direktion",
+   "x": 33.5,
+   "y": 13.5,
+   "name": "am Sessel für Bittsteller"
+  },
+  {
+   "id": "im_packraum",
+   "raum": "packraum",
+   "x": 43.5,
+   "y": 13.5,
+   "name": "mitten im Packraum"
+  },
+  {
+   "id": "am_packtisch",
+   "raum": "packraum",
+   "x": 44.5,
+   "y": 12.5,
+   "name": "am Tisch mit den Decken"
+  },
+  {
+   "id": "am_bilderregal",
+   "raum": "packraum",
+   "x": 42.5,
+   "y": 12.5,
+   "name": "am Regal mit den Bildern"
+  },
+  {
+   "id": "auf_dem_packhocker",
+   "raum": "packraum",
+   "x": 41.5,
+   "y": 14.5,
+   "name": "am Hocker im Packraum"
+  },
+  {
+   "id": "unter_dem_ahorn",
+   "raum": "lieferhof",
+   "x": 36.5,
+   "y": 17.5,
+   "name": "unter dem alten Ahorn"
+  },
+  {
+   "id": "am_auktionswagen",
+   "raum": "lieferhof",
+   "x": 42.5,
+   "y": 18.5,
+   "name": "am Wagen der Spedition"
+  },
+  {
+   "id": "am_packtor",
+   "raum": "lieferhof",
+   "x": 43.5,
+   "y": 16.5,
+   "name": "vor dem Tor zum Packraum"
+  },
+  {
+   "id": "im_laub",
+   "raum": "lieferhof",
+   "x": 31.5,
+   "y": 18.5,
+   "name": "mitten im Laub"
+  },
+  {
+   "id": "an_den_kartenroehren",
+   "raum": "depot",
+   "x": 11.5,
+   "y": 17.5,
+   "name": "an den Kartenröhren"
+  }
+ ],
+ "lichtquellen": [
+  {
+   "id": "licht_museum_herbst",
+   "art": "elektrisch",
+   "name": "Lampen im ganzen Haus",
+   "raeume": [
+    "tal",
+    "uhren",
+    "dinge",
+    "halle",
+    "wache",
+    "werkstatt",
+    "depot",
+    "lieferhof",
+    "saal_vier",
+    "direktion",
+    "packraum"
+   ],
+   "an": [
+    [
+     "00:00",
+     "23:59:59"
+    ]
+   ]
+  }
+ ],
+ "luftzug": [],
+ "geraeusch": {
+  "regel": "Durch offene Türen hört man sich.",
+  "nachbarn": [
+   [
+    "halle",
+    "tal"
+   ],
+   [
+    "halle",
+    "uhren"
+   ],
+   [
+    "tal",
+    "uhren"
+   ],
+   [
+    "uhren",
+    "dinge"
+   ],
+   [
+    "dinge",
+    "wache"
+   ],
+   [
+    "halle",
+    "wache"
+   ],
+   [
+    "halle",
+    "werkstatt"
+   ],
+   [
+    "werkstatt",
+    "depot"
+   ],
+   [
+    "depot",
+    "lieferhof"
+   ],
+   [
+    "wache",
+    "lieferhof"
+   ],
+   [
+    "dinge",
+    "saal_vier"
+   ],
+   [
+    "saal_vier",
+    "direktion"
+   ],
+   [
+    "saal_vier",
+    "packraum"
+   ],
+   [
+    "packraum",
+    "lieferhof"
+   ]
+  ],
+  "geschlossen": []
+ }
+}

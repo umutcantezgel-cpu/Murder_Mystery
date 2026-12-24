@@ -19,7 +19,7 @@ Doktor Marsh kniet sich zu ihm. Sie braucht nicht lange. Dann sagt sie einen seh
 Das Haus ist auf einmal viel größer als vorher.
 = All at once the house is much bigger than before.
 
-@personen butler=an_der_standuhr edmund=bei_edmund aerztin=am_sekretaer witwe=bei_witwe neffe=am_kartentisch anwalt=bei_anwalt zofe=bei_zofe koechin=bei_koechin gaertner=bei_gaertner
+@personen butler=an_der_standuhr edmund=bei_edmund aerztin=am_sekretaer witwe=bei_witwe neffe=am_kartentisch anwalt=bei_anwalt zofe=bei_zofe koechin=bei_koechin gaertner=20.5/4.5
 
 // ---------------------------------------------------------------- Ziele
 

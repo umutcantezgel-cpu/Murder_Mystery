@@ -262,3 +262,128 @@ const magnetSzene = <String, Object?>{
     {'id': 'bund', 'was': 'schluesselbund', 'x': 84, 'tief': 95, 'schwer': 1, 'muss': true, 'text': 'Drei Schlüssel für drei fremde Türen.'},
   ],
 };
+
+const blickeSzene = <String, Object?>{
+  'handgriff': 'blicke',
+  'id': 'wohin_sie_schauen',
+  'titel': 'Wohin sie schauen',
+  'auftrag': 'Neun Leute, neun Blicke. Worüber lachen sie?',
+  'tafel': 'Alle lachen über',
+  'blicke': [
+    {'id': 'vater', 'name': 'Vater Haferkamp', 'text': 'Er hält sich den Bauch.'},
+    {'id': 'edda', 'name': 'Edda', 'text': ''},
+    {'id': 'vetter', 'name': 'Vetter Kuno', 'text': ''},
+    {'id': 'oma', 'name': 'Oma Lotte', 'text': ''},
+    {'id': 'renate', 'name': 'Renate', 'text': ''},
+    {'id': 'gisbert', 'name': 'Gisbert', 'text': 'Er schaut nicht mit. Er schaut Renate an.'},
+    {'id': 'schorsch', 'name': 'Schorsch', 'text': ''},
+    {'id': 'kind', 'name': 'Klärchen', 'text': ''},
+    {'id': 'tante', 'name': 'Tante Trude', 'text': ''},
+  ],
+};
+
+const randSzene = <String, Object?>{
+  'handgriff': 'blicke',
+  'id': 'der_rand',
+  'rand': true,
+  'titel': 'Vierzig Zentimeter',
+  'auftrag': 'Seit dreiundvierzig Jahren aufgerollt.',
+  'tafel': 'Alle lachen über',
+  'tafel_rest': 'den Hund hinter Ansgar.',
+  'ausgerollt': 'Eine Girlande, ein Gesicht, eine Karte. Und ganz unten ein Hund.',
+};
+
+const geboteSzene = <String, Object?>{
+  'handgriff': 'gebote',
+  'id': 'wer_bietet',
+  'titel': 'Zum Ersten, zum Zweiten',
+  'auftrag': 'Wer bietet, schaut den Hammer an.',
+  'start': 400,
+  'leute': ['nachtweih', 'zobel', 'edda', 'siebenhaar', 'fatma', 'renate', 'gisbert', 'milo'],
+  'gebote': [
+    {
+      'wer': 'zobel',
+      'geste': 'karte',
+      'preis': 450,
+      'text': 'Vierhundertfünfzig, ganz hinten.',
+      'schauen': ['renate'],
+      'nebenbei': [
+        {'wer': 'edda', 'geste': 'faecher'},
+        {'wer': 'milo', 'geste': 'winken'},
+        {'wer': 'nachtweih', 'geste': 'strecken'},
+      ],
+    },
+    {
+      'wer': 'siebenhaar',
+      'geste': 'buch',
+      'preis': 600,
+      'text': '',
+      'schauen': <String>[],
+      'nebenbei': [
+        {'wer': 'gisbert', 'geste': 'nase'},
+        {'wer': 'zobel', 'geste': 'niesen'},
+        {'wer': 'fatma', 'geste': 'karte'},
+      ],
+    },
+    {
+      'wer': 'bild',
+      'geste': 'finger',
+      'preis': 650,
+      'text': '',
+      'schauen': <String>[],
+      'nebenbei': [
+        {'wer': 'edda', 'geste': 'faecher'},
+        {'wer': 'nachtweih', 'geste': 'niesen'},
+        {'wer': 'milo', 'geste': 'winken'},
+      ],
+    },
+  ],
+  'proteste': [
+    {'wer': 'edda', 'text': 'Mir ist nur warm.'},
+  ],
+};
+
+/// Die letzten fünf Fuhren einer Nacht. Die ersten vier zwingen die fünfte dorthin, wo keiner nachsieht.
+const rohrpostSzene = <String, Object?>{
+  'handgriff': 'rohrpost',
+  'id': 'die_letzten_fuenf',
+  'titel': 'Die letzten fünf Fuhren',
+  'auftrag': 'Stell die Weichen wie in jener Nacht.',
+  'weichen': [
+    {'id': 'w1', 'x': 50, 'y': 90, 'links': 'w2', 'rechts': 'w3', 'steht': 'rechts'},
+    {'id': 'w2', 'x': 26, 'y': 75, 'links': 'w4', 'rechts': 'schwester', 'steht': 'rechts'},
+    {'id': 'w3', 'x': 77, 'y': 77, 'links': 'w5', 'rechts': 'w6'},
+    {'id': 'w4', 'x': 18, 'y': 50, 'links': 'kueche', 'rechts': 'klavier', 'steht': 'rechts'},
+    {'id': 'w5', 'x': 64, 'y': 59, 'links': 'schwester', 'rechts': 'klavier', 'rechts_ueber': [[73, 59], [73, 29], [33, 29]]},
+    {'id': 'w6', 'x': 87, 'y': 50, 'links': 'pforte', 'rechts': 'hoehe'},
+  ],
+  'stationen': [
+    {'id': 'kueche', 'x': 8, 'y': 26, 'name': 'Teeküche'},
+    {'id': 'klavier', 'x': 33, 'y': 14, 'name': 'Klavier', 'still': true},
+    {'id': 'schwester', 'x': 50, 'y': 48, 'name': 'Schwestern'},
+    {'id': 'pforte', 'x': 81, 'y': 32, 'name': 'Pforte'},
+    {'id': 'hoehe', 'x': 94, 'y': 14, 'name': 'Tannenhöhe'},
+  ],
+  'buechsen': [
+    {'nach': 'kueche', 'name': 'Leere Kanne', 'text': 'Klack. Jemand sagt danke.'},
+    {'nach': 'hoehe', 'name': 'Ein Wort', 'text': 'Klack, ganz weit oben.'},
+    {'nach': 'schwester', 'name': 'Handtücher', 'text': 'Klack. Warm.'},
+    {'nach': 'schwester', 'name': 'Handtücher', 'text': 'Klack. Noch wärmer.'},
+    {'nach': 'klavier', 'name': 'Ein halbes Blatt', 'text': 'Kein Klack. Aber irgendwo klirrt ein Ton.', 'offen': true},
+  ],
+};
+
+/// Eine Frage ist gestellt. Jetzt hilft nur noch, nichts zu sagen.
+const sesselSzene = <String, Object?>{
+  'handgriff': 'stille',
+  'bild': 'sessel',
+  'titel': 'Und jetzt still sein',
+  'auftrag': 'Du hast gefragt. Mehr kannst du nicht tun.',
+  'schreck': '„Zu früh“, sagt sie zum Fenster.',
+  'momente': [
+    {'text': 'Sie sieht zum Mast.', 'knopf': 'Etwas Nettes sagen'},
+    {'text': 'Sie nimmt die Brille ab und setzt sie wieder auf.', 'knopf': 'Husten'},
+    {'text': 'Im Heizkörper tickt es.', 'knopf': 'Die Frage erklären'},
+    {'text': 'Sie atmet ein.', 'knopf': 'Ihren Satz beenden'},
+  ],
+};

@@ -54,7 +54,10 @@
   "harriet": "an_der_schreibmaschine",
   "yusuf": "am_funkgeraet",
   "konrad": "an_der_kurbel",
-  "adelheid": "am_teetisch",
+  "adelheid": [
+   27.5,
+   13.5
+  ],
   "pip": "an_den_scherben"
  },
  "fakten": [
@@ -2059,7 +2062,10 @@
     "konrad": "an_der_kurbel",
     "yusuf": "am_funkgeraet",
     "nadia": "am_amtstisch",
-    "adelheid": "am_teetisch"
+    "adelheid": [
+     27.5,
+     13.5
+    ]
    }
   },
   {

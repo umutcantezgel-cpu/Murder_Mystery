@@ -59,7 +59,7 @@ Du machst das Fenster auf, weil es dir plötzlich zu warm ist. Dann liest du: �
 * Besitzt zwei Telefone
 = Owns two telephones
 
-@personen marlies=am_spiegel sacht=am_kasten pfannstiel=foyermitte krall=an_der_schneemaschine milo=26.5/3.5 pia=am_naehtisch enzo=am_lichtpult fatma=an_der_bilderwand can=am_kuchen merle=an_der_garderobe walter=am_foyersofa kubin=9.5/20.5 hopf=an_der_kasse
+@personen marlies=3.5/2.5 sacht=am_kasten pfannstiel=foyermitte krall=an_der_schneemaschine milo=26.5/3.5 pia=3.5/21.5 enzo=26.5/10.5 fatma=an_der_bilderwand can=am_kuchen merle=an_der_garderobe walter=11.5/22.5 kubin=9.5/20.5 hopf=an_der_kasse
 
 // ------------------------------------------------------------- Möbel
 @ding kasse
@@ -631,7 +631,7 @@ Einmal bleibt sie hängen. Aus dem Kasten kommt ein Flüstern, nicht lauter als 
 = Once she gets stuck. A whisper comes from the box, no louder than a leaf. Marlies nods downwards and finds her word.
 Neben dir sagt Can leise: „Sie ist gut. Sie ist richtig gut!“ Walter nickt. Er nickt seit einer halben Stunde.
 = Next to you Can says quietly: “She’s good. She’s really good!” Walter is nodding. He has been nodding for half an hour.
-+personen marlies=am_lesepult sacht=17.5/5.5 fatma=12.5/10.5 can=14.5/10.5 merle=11.5/10.5 walter=10.5/10.5 kubin=19.5/10.5 hopf=17.5/12.5 pfannstiel=an_der_saaltuer milo=26.5/2.5 pia=22.5/4.5
++personen marlies=am_lesepult sacht=17.5/5.5 fatma=12.5/11.5 can=14.5/11.5 merle=11.5/11.5 walter=10.5/11.5 kubin=19.5/11.5 hopf=17.5/13.5 pfannstiel=an_der_saaltuer milo=26.5/2.5 pia=22.5/4.5
 
 @ereignis karte7 wenn=ereignis:akt1 zu=13.5/10.5
 # Karte sieben
@@ -672,7 +672,7 @@ Das wird es sein. Es muss so sein. Dann fällt dir auf, dass sie so nicht angefa
 = It doesn’t. You leave it open.
 Das ist schwerer, als es klingt. Der Satz steht in deinem Kopf wie eine Tür im Winter. Es zieht. Aber du machst sie nicht zu.
 = That is harder than it sounds. The sentence stands in your mind like a door in winter. There is a draught. But you don’t close it.
-+personen marlies=- sacht=am_kasten fatma=am_lesepult can=am_kuchen merle=im_mittelgang walter=am_foyersofa kubin=9.5/20.5 hopf=am_stehtisch pfannstiel=foyermitte krall=an_den_hebeln milo=seitenmitte pia=fundusmitte enzo=am_lichtpult
++personen marlies=- sacht=am_kasten fatma=am_lesepult can=am_kuchen merle=im_mittelgang walter=11.5/22.5 kubin=9.5/20.5 hopf=am_stehtisch pfannstiel=foyermitte krall=an_den_hebeln milo=seitenmitte pia=3.5/21.5 enzo=26.5/10.5
 
 // ============================================================= Die Pause
 @ziel z_karte7 wenn=ereignis:karte7 fertig=a7_halb,f_bisse
@@ -1647,7 +1647,7 @@ In Reihe eins sitzt Hannelore Sacht im hellen Licht. Ihre Hände liegen im Scho�
 = Hannelore Sacht is sitting in row one, in bright light. Her hands lie in her lap and don’t know what they are supposed to be doing there.
 Im Kasten sitzt du. Das Kissen ist noch warm. Von hier unten sieht man vor allem Schuhe. Die von Marlies zittern ein bisschen.
 = You are sitting in the box. The cushion is still warm. What you mostly see from down here is shoes. Marlies’s are trembling a little.
-+personen marlies=am_lesepult sacht=vor_reihe_eins fatma=12.5/10.5 can=14.5/10.5 merle=11.5/10.5 walter=10.5/10.5 kubin=19.5/10.5 hopf=17.5/12.5 pfannstiel=an_der_saaltuer milo=26.5/2.5 pia=22.5/4.5 krall=an_den_hebeln
++personen marlies=am_lesepult sacht=vor_reihe_eins fatma=12.5/11.5 can=14.5/11.5 merle=11.5/11.5 walter=10.5/11.5 kubin=19.5/11.5 hopf=17.5/13.5 pfannstiel=an_der_saaltuer milo=26.5/2.5 pia=22.5/4.5 krall=an_den_hebeln
 
 @ziel z_fluestern7 wenn=ereignis:akt2 fertig=verhoer:v_buehne
 # Du bist die Souffleuse. Flüstere Marlies das nächste Wort.
@@ -2098,7 +2098,7 @@ Fatma nimmt die Karte aus dem November und streicht „Unbekannt“ durch. Darun
 = They leave you alone
 Enzo sieht zur Bühne, dann zu den anderen. „Im Foyer steht noch Geschirr“, sagt er. Es sind zwei Teller. Sechs Leute gehen sie abwaschen.
 = Enzo looks at the stage, then at the others. “There are still dishes in the foyer,” he says. There are two plates. Six people go off to wash them.
-+personen marlies=am_ofen enzo=am_kuchen can=am_stehtisch fatma=am_telefon merle=an_der_garderobe walter=am_foyersofa kubin=20.5/20.5 sacht=foyermitte pfannstiel=an_der_kasse
++personen marlies=am_ofen enzo=am_kuchen can=am_stehtisch fatma=am_telefon merle=an_der_garderobe walter=11.5/22.5 kubin=20.5/20.5 sacht=foyermitte pfannstiel=an_der_kasse
 
 @stelle kanne7 ort=backofen wenn=ereignis:allein7
 # Die zweite Kanne

@@ -27,6 +27,7 @@ class MFilmszene extends StatelessWidget {
     this.textBreite = 860,
     this.figurenTippbar = false,
     this.durchsichtig = false,
+    this.bildDaneben = false,
   });
 
   /// Füllt die ganze Seite an Stelle der Kulisse.
@@ -54,6 +55,10 @@ class MFilmszene extends StatelessWidget {
   /// Die Szene liegt über etwas, das schon ein Bild ist (die Karte), und malt keinen eigenen Hintergrund.
   final bool durchsichtig;
 
+  /// Am PC läuft das [bild] groß neben dem Text statt dahinter, etwa ein Film, den der Text begleitet.
+  /// Die [figuren] liegen dann unten auf dem Bild. Auf dem Handy ändert sich nichts.
+  final bool bildDaneben;
+
   /// So weit reichen die [figuren] hinter den Text.
   static const ueberlappung = 96.0;
 
@@ -62,7 +67,8 @@ class MFilmszene extends StatelessWidget {
     final breit = MRahmen.doppelseite(context);
     final f = MFarben.von(context);
     final kopf = _kopf(context, breit);
-    final flaeche = Stack(
+    final daneben = bildDaneben && breit && bild != null;
+    final flaeche = daneben ? _daneben(context, f, bild!) : Stack(
       fit: StackFit.expand,
       children: [
         if (bild case final b?)
@@ -174,9 +180,87 @@ class MFilmszene extends StatelessWidget {
         ),
       );
 
-  Widget? _kopf(BuildContext context, bool breit) {
+  /// Links Titel, Text und Knöpfe in einer Spalte, rechts über die volle Höhe das Bild.
+  Widget _daneben(BuildContext context, MFarben f, Widget b) => LayoutBuilder(
+        builder: (context, box) {
+          final spalte = (box.maxWidth * 0.42).clamp(400.0, 760.0);
+          final rand = (box.maxWidth * 0.035).clamp(MMass.s32, 72.0);
+          return Stack(
+            fit: StackFit.expand,
+            children: [
+              // Hinter dem Text ist nichts als die Farbe der Akte: So liest er sich ruhig.
+              Positioned(left: 0, width: spalte, top: 0, bottom: 0, child: ColoredBox(color: f.grund)),
+              // Das Bild beginnt etwas vor der Spalte und läuft dort in die Farbe der Akte aus.
+              Positioned(left: spalte - 40, right: 0, top: 0, bottom: 0, child: b),
+              Positioned(
+                left: spalte - 41,
+                right: 0,
+                top: 0,
+                bottom: 0,
+                child: IgnorePointer(
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(colors: [f.grund, f.grund.withValues(alpha: 0)], stops: const [0, 0.14]),
+                    ),
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                          colors: [f.grund.withValues(alpha: 0.55), f.grund.withValues(alpha: 0), f.grund.withValues(alpha: 0), f.grund.withValues(alpha: figuren == null ? 0 : 0.86)],
+                          stops: const [0, 0.14, 0.76, 1],
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+              SafeArea(
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    SizedBox(
+                      width: spalte,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          if (_titelzeilen(context, true) case final t?) Padding(padding: EdgeInsets.fromLTRB(rand, MMass.s32, MMass.s16, MMass.s16), child: t),
+                          Expanded(child: RollFlaeche(padding: EdgeInsets.fromLTRB(rand, 0, MMass.s16, MMass.s8), child: text)),
+                          if (aktionen.isNotEmpty)
+                            ConstrainedBox(
+                              constraints: BoxConstraints(maxHeight: box.maxHeight * 0.4),
+                              child: SingleChildScrollView(
+                                padding: EdgeInsets.fromLTRB(rand, MMass.s12, MMass.s32, MMass.s32),
+                                child: _knopfspalte(),
+                              ),
+                            ),
+                        ],
+                      ),
+                    ),
+                    Expanded(
+                      child: Padding(
+                        padding: EdgeInsets.fromLTRB(MMass.s16, MMass.s32, rand, MMass.s20),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            if (oben case final o?) Align(alignment: Alignment.centerRight, child: o),
+                            Expanded(child: IgnorePointer(ignoring: !figurenTippbar, child: figuren ?? const SizedBox.expand())),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          );
+        },
+      );
+
+  Widget? _titelzeilen(BuildContext context, bool breit) {
+    if (marke == null && titel == null) return null;
     final s = MSchrift.von(context);
-    final zeilen = Column(
+    return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -185,7 +269,11 @@ class MFilmszene extends StatelessWidget {
         if (titel case final t?) MGanzeWorte(t, stil: s.titel.copyWith(fontSize: breit ? 52 : 34, shadows: const [Shadow(color: Color(0xB3000000), blurRadius: 14)]), minimum: 22),
       ],
     );
-    if (marke == null && titel == null) return oben == null ? null : Align(alignment: Alignment.centerRight, child: oben);
+  }
+
+  Widget? _kopf(BuildContext context, bool breit) {
+    final zeilen = _titelzeilen(context, breit);
+    if (zeilen == null) return oben == null ? null : Align(alignment: Alignment.centerRight, child: oben);
     if (oben == null) return zeilen;
     return breit
         ? Row(crossAxisAlignment: CrossAxisAlignment.start, children: [Expanded(child: zeilen), const SizedBox(width: MMass.s32), oben!])
@@ -193,12 +281,7 @@ class MFilmszene extends StatelessWidget {
   }
 
   /// PC: links der Text, rechts unten die Knöpfe, die Hauptaktion zuoberst.
-  Widget _neben(double rand) {
-    bool haupt(Widget a) => a is RahmenKnopf && (a as RahmenKnopf).hauptaktion;
-    final saetze = [for (final a in aktionen) if (a.key != null && a.key == MRahmen.hinweisSchluessel) a];
-    final uebrige = [for (final a in aktionen) if (!saetze.contains(a)) a];
-    final knoepfe = [...uebrige.where(haupt), ...uebrige.where((a) => !haupt(a))];
-    return Row(
+  Widget _neben(double rand) => Row(
       crossAxisAlignment: CrossAxisAlignment.end,
       children: [
         Expanded(
@@ -214,18 +297,23 @@ class MFilmszene extends StatelessWidget {
         if (aktionen.isNotEmpty)
           SizedBox(
             width: 330 + rand,
-            child: SingleChildScrollView(
-              padding: EdgeInsets.fromLTRB(MMass.s24, 0, rand, MMass.s32),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  ...saetze,
-                  for (final (i, k) in knoepfe.indexed) ...[if (i > 0) const SizedBox(height: MMass.s12), k],
-                ],
-              ),
-            ),
+            child: SingleChildScrollView(padding: EdgeInsets.fromLTRB(MMass.s24, 0, rand, MMass.s32), child: _knopfspalte()),
           ),
+      ],
+    );
+
+  /// Die Knöpfe untereinander, die Hauptaktion zuoberst, davor der erklärende Satz.
+  Widget _knopfspalte() {
+    bool haupt(Widget a) => a is RahmenKnopf && (a as RahmenKnopf).hauptaktion;
+    final saetze = [for (final a in aktionen) if (a.key != null && a.key == MRahmen.hinweisSchluessel) a];
+    final uebrige = [for (final a in aktionen) if (!saetze.contains(a)) a];
+    final knoepfe = [...uebrige.where(haupt), ...uebrige.where((a) => !haupt(a))];
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        ...saetze,
+        for (final (i, k) in knoepfe.indexed) ...[if (i > 0) const SizedBox(height: MMass.s12), k],
       ],
     );
   }

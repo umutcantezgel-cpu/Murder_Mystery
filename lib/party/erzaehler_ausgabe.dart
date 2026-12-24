@@ -38,7 +38,7 @@ bool erzaehltextOffen(PartySitzung s) => s.istVorleser && (!s.erzaehlerAmPult ||
 /// die Stimme liest ab ihm weiter und meldet jeden Baustein über
 /// [onBaustein], damit Bild und Text zusammen weiterschalten.
 class ErzaehlerFeld extends StatefulWidget {
-  const ErzaehlerFeld({super.key, required this.sitzung, required this.kennungen, this.verborgen = const {}, this.zudecken = true, this.nur, this.onBaustein, this.vorher, this.kopfImBlatt, this.film = false, this.nebeneinander = false});
+  const ErzaehlerFeld({super.key, required this.sitzung, required this.kennungen, this.verborgen = const {}, this.zudecken = true, this.nur, this.onBaustein, this.vorher, this.kopfImBlatt, this.film = false, this.spalte = false, this.nebeneinander = false});
 
   final PartySitzung sitzung;
 
@@ -56,6 +56,9 @@ class ErzaehlerFeld extends StatefulWidget {
 
   /// Der Text steht groß als Untertitel einer Filmszene ([PartySzene]).
   final bool film;
+
+  /// Am PC steht der Text der Filmszene in einer Spalte neben dem Bild ([PartySzene.bildDaneben]).
+  final bool spalte;
 
   /// Auf dem PC liegen ab drei Tafeln alle nach der ersten in zwei oder drei Spalten. Für Runden mit
   /// mehreren kurzen Berichten: So stehen die Fragen und Gespräche darunter gleich mit im Bild.
@@ -346,7 +349,7 @@ class _ErzaehlerFeldState extends State<ErzaehlerFeld> with SingleTickerProvider
   Widget _tafel(int i, String k, {Widget? kopf, bool inSpalten = false}) {
     final breit = MRahmen.doppelseite(context);
     final stil = widget.film
-        ? MRohSchrift.erzaehler.copyWith(fontSize: _filmGroesse(s.text(k).length, breit), height: 1.42, shadows: const [Shadow(color: Color(0xCC000000), blurRadius: 10)])
+        ? MRohSchrift.erzaehler.copyWith(fontSize: widget.spalte && breit ? (MediaQuery.sizeOf(context).width * 0.0135).clamp(17.0, 24.0) : _filmGroesse(s.text(k).length, breit), height: 1.42, shadows: const [Shadow(color: Color(0xCC000000), blurRadius: 10)])
         : inSpalten
             ? MPapierSchrift.erzaehler.copyWith(fontSize: 18)
             : MPapierSchrift.erzaehler;

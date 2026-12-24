@@ -174,6 +174,8 @@ Was dann geschieht.
 ```
 `wetter=an` oder `wetter=aus` lässt den Regen oder Schnee der Akte mitten im Kapitel beginnen oder aufhören (mit `trocken` im Kopf beginnt es ohne). Ein Ereignis kommt von selbst, sobald `wenn` gilt. `-` heißt: Die Person geht. `zu=` stellt den Detektiv dorthin.
 
+Sitzen: Steht eine Person genau auf der Kachel eines Stuhls, Klappstuhls, Sessels, Sofas, Hockers, Theatersitzes oder einer Bank (`renate=35.5/5.5`), dann sitzt sie darauf und schaut, wohin das Möbel schaut. Kommt jemand näher, dreht sie den Kopf. Neben dem Sitz muss eine Kachel frei sein. Ansehen: `ORT=<ort> KAPITEL=geschichte/22 EREIGNIS=<id> UM=<x>/<y> flutter test --no-pub tool/bild/ort_bogen_test.dart`.
+
 ```
 @bericht wenn=f_a,f_b gibt=g_ravensmoor
 # Bericht
@@ -283,12 +285,14 @@ Was man daran versteht.
 - Funkgerät: `$ handgriff: "funk"`, je Sender `+sender nagl bei=22 wandert=2.5` mit `# Name` und dem Satz (ohne Person: `+sender bei=86 morse=SOS`, das Wort muss in beiden Sprachen passen; `pflicht=nein` lenkt nur ab).
 - Wand: `$ handgriff: "wand"`, je Satz `+rede doctor wichtig=ja laut=0.6 wo=0.2/0.4 bis=0.6/0.5 stoerung=scheppern` mit `# Frau` und dem Satz.
 - Geräusche: `$ handgriff: "geraeusche"`, je Stelle `+band donner2` (oder `echt=ja`) mit höchstens fünf Wörtern, je Ding `+ding blech was=donnerblech klang=donner2` mit `# Name` und auf Wunsch `! ` (warum es nicht passt).
-- Fernrohr: `$ handgriff: "fernrohr"`, je Fund `+ziel vier ort=zehner gibt=f_x` mit `# Name` und einem Text. Stillhalten: `$ handgriff: "stille"`, je Versuchung `+moment wespe` mit `# Wegwedeln` (das steht auf dem Knopf) und einem Satz, mit `klang=szene_wespe` auch zu hören. Danebensehen: `$ handgriff: "daneben"`, je Kind `+kind carla gibt=f_x` mit `# Carla`, einer Zeile, an der man es erkennt (Farbe und Zeichen), und einer, was es dann sagt.
+- Fernrohr: `$ handgriff: "fernrohr"`, je Fund `+ziel vier ort=zehner gibt=f_x` mit `# Name` und einem Text. Stillhalten: `$ handgriff: "stille"`, je Versuchung `+moment wespe` mit `# Wegwedeln` (das steht auf dem Knopf) und einem Satz, mit `klang=szene_wespe` auch zu hören. Mit `$ bild: "bank"` sitzt statt des Falken jemand auf einer Bank unter dem Ahorn und rückt näher. Mit `$ bild: "sessel"` sitzt dort Hedda am Fenster, was sie sagt, wenn man zu früh redet, steht unter `+schreck`. Rohrpost: `$ handgriff: "rohrpost"`, `+weiche w1 x=50 y=90 links=w2 rechts=kueche steht=rechts` (die erste hängt am Hebel; `klemmt=ja` lässt sich nicht stellen, `rechts_ueber=73/59,73/29` führt das Rohr um Ecken), `+station kueche x=8 y=26` mit `# Name` (`still=ja`: ohne Schild, bis etwas ankommt), je Büchse der Reihe nach `+buechse nach=kueche` mit `# Was drin ist` und dem, was man hört (`offen=ja`: Das Ziel zeigt ein Fragezeichen). `bauen.py` prüft, dass es genau eine Lösung gibt. Danebensehen: `$ handgriff: "daneben"`, je Kind `+kind carla gibt=f_x` mit `# Carla`, einer Zeile, an der man es erkennt (Farbe und Zeichen), und einer, was es dann sagt.
 - Schritte: `$ handgriff: "schritte"`, `$ hoerer: "halle"`, `$ weg: ["kulisse","studio","flur"]`, `$ gang: {"takt": 0.5}`, je Raum `+raum flur boden=teppich x=0 y=13 b=23 h=2` mit `# Name`, je Tür `+tuer flur nach=studio art=tuer`, dazu `+unterwegs papier2 bei=1` mit höchstens drei Wörtern. Nur ein Weg darf so klingen, das prüft `test/ermittlung/kapitel_test.dart`.
 - Lampen: `$ handgriff: "lampen"`, `$ feld: ["..#Z","#1..","..#.","A..0"]`. Genau eine Lösung, das prüft `test/handgriffe/lampen_test.dart`.
 - Klopfen: `$ handgriff: "klopfen"`, `+klopft` mit `# WER` und einem Gedanken, `+klopfe` mit `++wort gut=ja`, `# ICH` und dem, was dann geschieht.
 - Sterne: `$ handgriff: "sterne"`, `$ nord: 135` (wo Norden vom Bug aus liegt), der Reihe nach `+bild wagen`, `+pol`, `+richtung sued`, je mit `# Name` und dem Gedanken danach, bei der Richtung `! ` (warum eine andere nicht stimmt).
 - Magnet: `$ handgriff: "magnet"`, je Ding `+fang glas was=einmachglas x=62 tief=92 schwer=2 muss=ja gibt=f_x` und darunter der Gedanke dazu. Fertig, wenn alles mit `muss=ja` oben ist.
+- Blicke: `$ handgriff: "blicke"`, `+tafel` mit den zwei Hälften des Titels, je Mensch `+blick edda` mit `# Edda` und dem Gedanken darunter. Mit `$ rand: true` stattdessen `+ausgerollt`: Dann legt man den abgeschnittenen Streifen an.
+- Gebote: `$ handgriff: "gebote"`, `$ start: 400`, `$ leute: "nachtweih,zobel,edda"` (von hinten links nach vorn rechts), je Gebot `+gebot zobel geste=karte preis=450 nebenbei=edda:faecher,milo:winken schauen=renate` und darunter der Satz des Auktionators, für alle und für `bild` ein `+protest edda`.
 - Schlussfrage von Funk, Wand, Geräuschen und Schritten: `+frage` mit einer Zeile, dann 2 bis 4 Mal `+antwort` (die eine mit `richtig=ja`), bei den falschen `! `, warum nicht.
 
 ## Was wohin gehört

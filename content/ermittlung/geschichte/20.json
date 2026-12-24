@@ -55,7 +55,10 @@
  ],
  "personen": {
   "lorenz": "am_steuerrad_see",
-  "hedwig": "auf_der_heckbank",
+  "hedwig": [
+   3.5,
+   22.5
+  ],
   "maike": "am_lichtpult_see",
   "taube": "am_musterkoffer",
   "pohl": "am_liegestuhl_pohl",
@@ -68,10 +71,13 @@
   "tilda": "am_angelplatz",
   "ole": "an_der_heckleine",
   "mimi": [
-   30.5,
-   27.5
+   29.5,
+   26.5
   ],
-  "boettcher": "an_der_bugbank",
+  "boettcher": [
+   39.5,
+   24.5
+  ],
   "fatma": [
    19.5,
    20.5
@@ -5501,7 +5507,10 @@
      30.5,
      20.5
     ],
-    "hedwig": "auf_der_heckbank",
+    "hedwig": [
+     3.5,
+     22.5
+    ],
     "maike": "an_der_bugbank_oben",
     "taube": [
      30.5,
@@ -5526,7 +5535,10 @@
      30.5,
      27.5
     ],
-    "boettcher": "an_der_bugbank",
+    "boettcher": [
+     39.5,
+     24.5
+    ],
     "fatma": [
      22.5,
      27.5
@@ -5705,7 +5717,10 @@
    },
    "personen": {
     "maike": "an_der_heckreling",
-    "hedwig": "auf_der_heckbank",
+    "hedwig": [
+     3.5,
+     22.5
+    ],
     "lorenz": [
      30.5,
      20.5
@@ -5763,11 +5778,11 @@
    "personen": {
     "lorenz": [
      12.5,
-     35.5
+     34.5
     ],
     "hedwig": [
      10.5,
-     35.5
+     34.5
     ],
     "maike": [
      15.5,
@@ -5802,7 +5817,10 @@
      16.5,
      20.5
     ],
-    "boettcher": "an_der_bugbank"
+    "boettcher": [
+     39.5,
+     24.5
+    ]
    }
   },
   {
@@ -5827,7 +5845,10 @@
     ],
     "maike": "an_der_bugbank_oben",
     "fatma": "an_der_kuchentheke",
-    "walter": "am_ersten_salontisch",
+    "walter": [
+     27.5,
+     26.5
+    ],
     "taube": "am_alten_fahrplan",
     "kraut": [
      14.5,
@@ -5849,7 +5870,10 @@
      13.5,
      20.5
     ],
-    "boettcher": "an_der_bugbank"
+    "boettcher": [
+     39.5,
+     24.5
+    ]
    }
   },
   {
@@ -5876,7 +5900,10 @@
     "hedwig": "am_pensionsherd",
     "maike": "an_der_waescheleine",
     "fatma": "am_buffet_see",
-    "walter": "am_gartentisch",
+    "walter": [
+     7.5,
+     9.5
+    ],
     "taube": [
      20.5,
      4.5
@@ -5885,7 +5912,10 @@
      26.5,
      11.5
     ],
-    "mimi": "an_der_uferbank",
+    "mimi": [
+     20.5,
+     10.5
+    ],
     "tilda": [
      27.5,
      9.5
@@ -5897,7 +5927,10 @@
     "milo": "unter_dem_apfelbaum",
     "pohl": "am_gaestebuch",
     "alma": "am_bett_vier",
-    "justus": "am_fenster_vier",
+    "justus": [
+     28.5,
+     5.5
+    ],
     "boettcher": [
      18.5,
      10.5
@@ -5932,16 +5965,16 @@
    "zu": "mitten_im_fruehstueck",
    "personen": {
     "lorenz": [
-     3.5,
-     4.5
+     2.5,
+     3.5
     ],
     "hedwig": [
-     7.5,
-     4.5
+     6.5,
+     3.5
     ],
     "maike": [
-     3.5,
-     5.5
+     4.5,
+     3.5
     ],
     "fatma": [
      6.5,
@@ -5949,7 +5982,7 @@
     ],
     "walter": [
      8.5,
-     4.5
+     3.5
     ],
     "taube": [
      9.5,

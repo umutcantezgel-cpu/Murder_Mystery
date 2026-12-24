@@ -32,6 +32,7 @@ import fs from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { starteBrowser } from './browser.mjs';
+import { plakatInsBild } from './plakat.mjs';
 import { starteServer } from './server.mjs';
 
 const hier = import.meta.dirname;
@@ -560,6 +561,7 @@ try {
   // (5) Akte-Seite des Schlosskellers bei 320 px: die Fußleiste.
   stufe = '320 px · Akte-Seite';
   const schmal = await oeffne(320);
+  await plakatInsBild(schmal, knopf(schmal, /Spuk im Schlosskeller/));
   await tippe(schmal, knopf(schmal, /Spuk im Schlosskeller/), 'Spuk im Schlosskeller');
   await knopf(schmal, T.spielen).waitFor({ state: 'visible', timeout: 30000 });
   await sleep(800);

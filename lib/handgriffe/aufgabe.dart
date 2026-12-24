@@ -163,7 +163,8 @@ abstract class AufgabeZustand<T extends StatefulWidget> extends State<T> with Si
     }
     tipps++;
     Haptics.light();
-    melde(was);
+    // Der letzte Griff kann die Aufgabe schon gelöst haben, dann ist nichts mehr zu sagen.
+    if (!ende) melde(was);
     merke();
     lebe();
   }

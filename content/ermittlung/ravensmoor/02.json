@@ -40,7 +40,10 @@
   "anwalt": "bei_anwalt",
   "zofe": "bei_zofe",
   "koechin": "bei_koechin",
-  "gaertner": "bei_gaertner"
+  "gaertner": [
+   20.5,
+   4.5
+  ]
  },
  "fakten": [
   {

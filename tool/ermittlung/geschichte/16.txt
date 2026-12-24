@@ -32,7 +32,7 @@ Und spät am Samstagabend steht Frau Brenner am Bahnsteig. Sie nimmt Milo die M�
 = “No,” says Milo. “I promised, didn’t I? But she’s real, Mum. The ‘Frieda’.” She puts the cap back on his head. It takes longer than it needs to.
 
 // ------------------------------------------------------------- Personen
-@personen enzo=am_fenster_halle marlies=auf_der_gruenen_bank milo=an_der_anzeige arne=am_wegweiser tjark=am_losen_tau ohlsen=an_der_pegeluhr wiebke=hinter_der_theke rahimi=am_teppichtisch zoellner=hinter_dem_zoll kapitaenin=am_grusspult
+@personen enzo=am_fenster_halle marlies=4.5/11.5 milo=an_der_anzeige arne=am_wegweiser tjark=am_losen_tau ohlsen=an_der_pegeluhr wiebke=hinter_der_theke rahimi=am_teppichtisch zoellner=hinter_dem_zoll kapitaenin=am_grusspult
 
 // ------------------------------------------------------------- Türen und Möbel
 @ding laufplanke zu=ereignis:zurueck16
@@ -1961,7 +1961,7 @@ hein: Mit Schuhen.
 = In shoes.
 Oben geht die Tür der Station auf. Marlies kommt die Treppe herunter, an Enzos Arm. Sie bleibt vor der Laufplanke stehen und sieht sie an, ziemlich lange. Dann geht sie hinüber.
 = Up above the door of the station opens. Marlies comes down the stairs on Enzo’s arm. She stops at the gangplank and looks at it for quite a while. Then she walks across.
-+personen marlies=26.5/24.5 enzo=28.5/24.5 kapitaenin=am_grusspult milo=28.5/18.5 arne=am_wegweiser ohlsen=an_der_pegeluhr wiebke=hinter_der_theke rahimi=an_der_reling zoellner=an_der_kaikante
++personen marlies=26.5/25.5 enzo=28.5/24.5 kapitaenin=am_grusspult milo=28.5/18.5 arne=am_wegweiser ohlsen=an_der_pegeluhr wiebke=hinter_der_theke rahimi=an_der_reling zoellner=an_der_kaikante
 
 // ------------------------------------------------------------- Frühstück
 @ziel z_brief16 wenn=ereignis:buch16 fertig=ereignis:brief16
@@ -2064,7 +2064,7 @@ Oben am Fenster fährt Frau Adomako herum. Der Lautsprecher knackt. Es dauert ei
 = Up at the window Mrs. Adomako spins round. The loudspeaker crackles. It takes a moment, because she has to catch her breath first.
 kapitaenin: Schön, dass Sie da … sind.
 = How nice that you are … here.
-+personen arne=an_der_kaibank milo=29.5/19.5 marlies=26.5/24.5 enzo=28.5/24.5
++personen arne=29.5/17.5 milo=29.5/19.5 marlies=26.5/25.5 enzo=28.5/24.5
 
 @gespraech marlies wenn=ereignis:brief16,!ereignis:schluss16
 Marlies hat Eigelb am Kinn und bemerkt es nicht. Enzo hat es bemerkt und sagt nichts.
@@ -2186,7 +2186,7 @@ arne: Dann bleibst du hier. Versprochen ist versprochen.
 = Then you stay here. A promise is a promise.
 Er sagt es sehr leise. Dann gibt er Milo die beiden Enden, mit dem Knoten in der Mitte. „Nimm mit“, sagt er. „Zum Üben.“
 = He says it very quietly. Then he gives Milo the two ends with the knot in the middle. “Take it with you,” he says. “For practice.”
-+personen milo=29.5/19.5 arne=an_der_kaibank
++personen milo=29.5/19.5 arne=29.5/17.5
 @fakt f_muetze16 aussage bleibt
 # Eine geliehene Mütze
 = A borrowed cap

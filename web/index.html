@@ -115,6 +115,19 @@
           return Math.min(echt, Math.max(s[1], Math.sqrt(s[0] * 1e6 / flaeche)));
         }
       });
+      // Beim Wechsel sind noch Bilder in der alten Auflösung unterwegs. Flutter rechnet sie schon mit dem neuen Verhältnis um
+      // und zeigte sie einen Moment lang zu groß. Bis das erste neue Bild da ist, behalten sie die Größe des Fensters.
+      var unterwegs = 0, breit = 0, flaeche = window.ImageBitmapRenderingContext && ImageBitmapRenderingContext.prototype;
+      var malt = flaeche && flaeche.transferFromImageBitmap;
+      if (malt) flaeche.transferFromImageBitmap = function (bild) {
+        if (unterwegs) {
+          if (window.innerWidth === breit && Math.abs(bild.width - unterwegs) < 2) {
+            this.canvas.style.width = breit + 'px';
+            this.canvas.style.height = window.innerHeight + 'px';
+          } else unterwegs = 0;
+        }
+        return malt.apply(this, arguments);
+      };
       window.mordakteStufe = stufe;
       window.mordakteSchaerfe = function (neu) {
         if (!stufen[neu]) return false;
@@ -122,6 +135,8 @@
         stufe = neu;
         if (Math.abs(window.devicePixelRatio - vorher) < 0.02) { stufe = davor; return false; }
         window.mordakteStufe = stufe;
+        breit = window.innerWidth;
+        unterwegs = breit * vorher;
         try { localStorage.setItem(platz, JSON.stringify({ stufe: stufe, seit: Date.now() })); } catch (e) {}
         (window.visualViewport || window).dispatchEvent(new Event('resize'));
         return true;

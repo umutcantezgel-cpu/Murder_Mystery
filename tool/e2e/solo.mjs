@@ -10,6 +10,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { befragungenFuehren, kennung } from './befragung.mjs';
 import { starteBrowser } from './browser.mjs';
+import { plakatInsBild } from './plakat.mjs';
 import { starteServer } from './server.mjs';
 
 const repo = path.resolve(import.meta.dirname, '../..');
@@ -122,7 +123,9 @@ try {
     };
     // Die Detektei führt über das Plakat in den Assistenten: Akte (vorgewählt), Spielweise, Einstellungen, Start.
     stage = `${width} px · Plakat, Assistent: Akte und Spielweise`;
-    await tap(page.getByRole('button', { name: 'Spuk im Schlosskeller', exact: true }));
+    const plakat = page.getByRole('button', { name: 'Spuk im Schlosskeller', exact: true });
+    await plakatInsBild(page, plakat);
+    await tap(plakat);
     await click('start_eigener_abend');
     await click('abend_weiter');
     await click('abend_spielweise_solo');
