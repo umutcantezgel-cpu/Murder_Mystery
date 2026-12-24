@@ -35,6 +35,12 @@ abstract final class Reihentoene {
     'kauz': 'M -5.6 8 Q -8 0 -5.6 -5 L -6 -8.4 L -2.6 -6.6 Q 0 -7.4 2.6 -6.6 L 6 -8.4 L 5.6 -5 Q 8 0 5.6 8 Z O -2.4 -2.4 4 4 O 2.4 -2.4 4 4 O -2.4 -2.4 1 1 O 2.4 -2.4 1 1 M -0.7 0 L 0 1.6 L 0.7 0 M -3 4 Q -2 5.4 -1 4 M 1 4 Q 2 5.4 3 4 M -12 8.5 L 12 8.5',
     'niesen': 'M -9.6 8.4 Q -11.6 -1 -7.6 -6 Q -3 -9.6 0.6 -5.6 L 1.4 -2.4 L 3.6 0.2 L 1.6 1 L 2 3.2 L -0.8 3 L -1.4 6 Q -3 7 -4.4 8.4 M -4.4 -3.4 Q -2.8 -2.4 -1.4 -3.4 M 5.6 2 L 12.4 0 M 5.6 3.6 L 12.8 4 M 5 5.2 L 11.6 8 O 7.6 0 0.8 0.8 O 9.6 2.2 0.8 0.8 O 8.6 6 0.8 0.8',
     'streichholz': 'M -9.6 8 L 2 -0.6 M -8.8 9 L 2.8 0.4 M 2 -0.6 Q 0.2 -3.8 3 -8.5 Q 4 -5.4 6.6 -4.2 Q 8.4 -0.4 5 1.2 Q 3.4 1.6 2.8 0.4 M 3.4 -1.4 Q 3 -3 4.2 -4.4 Q 5.6 -2.4 4.8 -0.8 M 9 -6 L 11 -7.6 M 10 -2.4 L 12.6 -2.8 M 9 1.2 L 11.4 2.4 M -1.4 -5 L -3.4 -6.6',
+    'ski': 'M -11 7.4 L 6.2 -5.6 Q 8.4 -7.2 10 -5.8 M -10 8.6 L 7.2 -4.4 M 11 7.4 L -6.2 -5.6 Q -8.4 -7.2 -10 -5.8 M 10 8.6 L -7.2 -4.4 M -2.6 -7.4 L -1.8 -5.4 M 2.6 -7.4 L 1.8 -5.4 M 0 -8.6 L 0 -6 M -12.6 2 L -11 1 M 12.6 2 L 11 1',
+    'tablett': 'M -11.4 5 L 11.4 5 Q 10.8 7.6 8.8 7.6 L -8.8 7.6 Q -10.8 7.6 -11.4 5 M -7.4 5 Q -9.6 -1.6 -4 -2 Q 1.6 -1.6 -0.6 5 M -5.6 -2 Q -4 -4.6 -2.4 -2 M -8.4 1.4 Q -11 0.8 -11.8 -2 M 0.2 0 Q 3 0.6 2 3.2 Q 1.4 4.2 0 3.8 M 4.4 1.2 L 9.4 1.2 Q 9 5 6.9 5 Q 4.8 5 4.4 1.2 M 9.2 2 Q 11.2 2.4 8.7 4 M 4.4 -1 Q 5.4 -2.4 6.4 -1 Q 7.4 0.4 8.4 -1 M 5.4 -4 Q 6.4 -5.4 7.4 -4 Q 8.4 -2.6 9.4 -4',
+    'maschine': 'M -8 1.4 L 8 1.4 L 10 8.4 L -10 8.4 Z M -9.6 -1.8 L 9.6 -1.8 L 9.6 1 L -9.6 1 Z M -5 -1.8 L -5 -8.6 L 5 -8.6 L 5 -1.8 M -3 -6.4 L 3 -6.4 M -3 -4.2 L 0.6 -4.2 O -5.4 3.8 1.3 1.3 O -1.8 3.8 1.3 1.3 O 1.8 3.8 1.3 1.3 O 5.4 3.8 1.3 1.3 O -3.6 6.3 1.3 1.3 O 0 6.3 1.3 1.3 O 3.6 6.3 1.3 1.3 M 11.2 -3.4 L 12.8 -4.4 M -11.2 -3.4 L -12.8 -4.4 M 11.6 -0.4 L 13 -0.4 M -11.6 -0.4 L -13 -0.4',
+    'klopft': 'M 3 -8.6 L 3 8.6 M -11.6 1.8 L -6.4 1.2 Q -6.6 -3.6 -3.6 -4.2 L 0.2 -3.8 Q 1.6 -3 0.8 -1.7 Q 1.8 -0.8 0.8 0.5 Q 1.6 1.6 0.4 2.5 Q 0.6 4 -1 4 L -5.4 4.4 L -11.2 5.4 M 0.4 -1.6 L -2.4 -1.6 M 0.4 0.5 L -2.4 0.5 M 0 2.5 L -2.2 2.5 M 4.8 -5.4 L 6.8 -7.2 M 5.4 -2.4 L 8 -2.8 M 7 8.4 L 12.4 8.4 M 9.7 8.4 L 9.7 4.4 M 7.6 4.4 L 11.8 4.4 M 8.8 4.4 L 8.8 0.6 L 10.6 0.6 L 10.6 4.4 M 12.2 2.6 L 13.2 2 M 7 2.4 L 6 1.8',
+    'ruck': 'M -11.4 -4.4 L 6.2 -6 L 7 3.4 L -10.6 5 Z M -8.8 -2.2 L -5.8 -2.5 L -5.6 0 L -8.6 0.3 Z M -3.6 -2.7 L -0.6 -3 L -0.4 -0.4 L -3.4 -0.2 Z M 1.6 -3.2 L 4.6 -3.4 L 4.8 -0.9 L 1.8 -0.7 Z O -7.2 6.8 3 3 O 3.4 5.9 3 3 M 9 -6.6 L 12.6 -8.6 M 9.4 -3.4 L 12.4 -4 M 9.6 0 L 13 0.2 M 9.4 3.2 L 12.8 5',
+    'laterne': 'M -4 -3 L 4 -3 L 5 5.6 L -5 5.6 Z M -3 -3 Q 0 -6.4 3 -3 M -5.8 5.6 L 5.8 5.6 L 5.8 7.8 L -5.8 7.8 Z M -2.6 -4.4 Q 0 -11.4 2.6 -4.4 M 0 4 Q -2.6 2 0 -1.6 Q 2.6 2 0 4 M -8 -3.6 Q -10.2 0.4 -8.4 4.4 M 8 -3.6 Q 10.2 0.4 8.4 4.4 M -10.6 -5.2 Q -13.4 0.4 -11 6 M 10.6 -5.2 Q 13.4 0.4 11 6',
   };
 
   static Iterable<String> get motive => _striche.keys;
@@ -70,6 +76,7 @@ abstract final class Reihentoene {
   static Color _farbe(Reihenart art, int i) => switch (art) {
     Reihenart.dunkel => const Color(0xFFFFDD9A),
     Reihenart.spur => _spuren[(i * 3 + 1) % _spuren.length],
+    Reihenart.notiz => const Color(0xFF45454E),
     _ => const Color(0xFF274C9A),
   };
 
@@ -103,6 +110,21 @@ abstract final class Reihentoene {
         for (final x in const [-1.0, 1.0]) {
           s.koerper(eckPfad(Offset(x * (r.width / 2 - 1.2), 4), 0.9, 6, 0.4), ton(f, -0.1), h: 0.2);
         }
+      case Reihenart.notiz:
+        // Eine Seite aus dem Dienstbuch, mitten in der Nacht herausgerissen.
+        final p = s.blatt(r.width, r.height, wellig: 0.2);
+        s.papier(p, const Color(0xFFF3EDDA), h: 0.8, fasern: 40);
+        c
+          ..save()
+          ..clipPath(p);
+        for (var y = r.top + 5.4; y < r.bottom; y += 3.4) {
+          s.strich(Offset(r.left, y), Offset(r.right, y), const Color(0x445A86A8), 0.14);
+        }
+        s.strich(Offset(r.left + 3.6, r.top), Offset(r.left + 3.6, r.bottom), const Color(0x55C05A4A), 0.16);
+        c.restore();
+        for (var x = r.left + 2; x < r.right - 1; x += 2.4) {
+          s.kreis(Offset(x, r.top + 1.5), 0.62, const Color(0xFF8C8474));
+        }
       default:
         // Eine Papierserviette, einmal gefaltet gewesen.
         s.papier(s.blatt(r.width, r.height, wellig: 0.24), const Color(0xFFFFFDF4), h: 0.7, fasern: 40);
@@ -127,6 +149,10 @@ abstract final class Reihentoene {
           _linie(c, p, const Color(0xCCFFFFFF), 0.2);
         case Reihenart.spur:
           _linie(c, p, const Color(0xFFF2F4F0), 0.62);
+        case Reihenart.notiz:
+          // Bleistift, im Halbschlaf und bei hundert Sachen: jeder Strich zweimal, keiner genau.
+          _linie(c, p, f.withValues(alpha: 0.8), 0.58);
+          _linie(c, p.transform((Matrix4.identity()..rotateZ(0.025)..scaleByDouble(1.02, 0.98, 1, 1)).storage), f.withValues(alpha: 0.42), 0.4);
         default:
           _linie(c, p, f, 0.8);
           _linie(c, p.shift(const Offset(0.1, 0.1)), const Color(0x33101840), 0.8);
@@ -143,7 +169,7 @@ abstract final class Reihentoene {
           ..moveTo(-1.4, -1.8)
           ..cubicTo(-1.4, -5, 2.4, -5, 2, -2)
           ..cubicTo(1.6, -0.2, -0.6, -0.4, 0, 1.6),
-        switch (art) { Reihenart.dunkel => const Color(0x889AAAD8), Reihenart.spur => const Color(0x88DDE6EA), _ => const Color(0x66274C9A) },
+        switch (art) { Reihenart.dunkel => const Color(0x889AAAD8), Reihenart.spur => const Color(0x88DDE6EA), Reihenart.notiz => const Color(0x7745454E), _ => const Color(0x66274C9A) },
         0.7,
       );
     }
@@ -158,7 +184,7 @@ abstract final class Reihentoene {
       final u = (n + 0.5) / w.length, h = 0.35 + 3 * w[n], dran = bis >= 0 && u <= bis;
       if (bis >= 0 && !dran) continue;
       final farbe = bis < 0
-          ? switch (art) { Reihenart.dunkel => const Color(0xFF6F82BC), Reihenart.spur => f.withValues(alpha: 0.75), _ => const Color(0xFFB9584A) }
+          ? switch (art) { Reihenart.dunkel => const Color(0xFF6F82BC), Reihenart.spur => f.withValues(alpha: 0.75), Reihenart.notiz => const Color(0xFF7A8AA0), _ => const Color(0xFFB9584A) }
           : switch (art) { Reihenart.dunkel || Reihenart.spur => const Color(0xFFFFFFFF), _ => const Color(0xFFE8452C) };
       c.drawLine(Offset(-breit / 2 + breit * u, y - h), Offset(-breit / 2 + breit * u, y + h), Paint()
         ..strokeWidth = breit / w.length * 0.62
@@ -175,11 +201,13 @@ abstract final class Reihentoene {
         _keller(c, s, r);
       case Reihenart.spur:
         _schirm(c, s, r, p);
+      case Reihenart.notiz:
+        _abteil(c, s, r);
       default:
         _tischdecke(c, s, r, p);
     }
     // Der Faden, an dem die zwei Minuten hängen: von Platz zu Platz.
-    final f = switch (p.art) { Reihenart.dunkel => const Color(0x55FFDD9A), Reihenart.spur => const Color(0x447FD0C8), _ => const Color(0xAA274C9A) };
+    final f = switch (p.art) { Reihenart.dunkel => const Color(0x55FFDD9A), Reihenart.spur => const Color(0x447FD0C8), Reihenart.notiz => const Color(0x6645454E), _ => const Color(0xAA274C9A) };
     final weg = Path()..moveTo(p.zahlBei(0).dx, p.zahlBei(0).dy);
     for (var i = 1; i < p.zahl; i++) {
       final a = p.zahlBei(i - 1), e = p.zahlBei(i);
@@ -210,6 +238,38 @@ abstract final class Reihentoene {
       s.kreis(Offset(s.z.naechste() * r.width, s.z.naechste() * r.height), 0.12, const Color(0x44FFE8C0));
     }
     s.hauch(Offset(r.width * 0.5, r.height * 0.9), 26, const Color(0x22FFC878));
+  }
+
+  /// Ein Tisch im Speisewagen, morgens um eins: Leinen, eine kleine Lampe und draußen nur Schnee.
+  static void _abteil(Canvas c, Stift s, Rect r) {
+    c.drawRect(r, Paint()..color = const Color(0xFFD9D0BC));
+    // Das Gewebe, und die Falten vom Mangeln.
+    for (var x = 0.0; x < r.width; x += 0.9) {
+      s.strich(Offset(x, 0), Offset(x, r.height), const Color(0x0C5A4420), 0.3);
+    }
+    for (var y = 0.0; y < r.height; y += 0.9) {
+      s.strich(Offset(0, y), Offset(r.width, y), const Color(0x0CFFFFFF), 0.3);
+    }
+    for (var x = r.width * 0.25; x < r.width; x += r.width * 0.25) {
+      s
+        ..strich(Offset(x, 0), Offset(x, r.height), const Color(0x225A4420), 0.4)
+        ..strich(Offset(x + 0.4, 0), Offset(x + 0.4, r.height), const Color(0x33FFFFFF), 0.3);
+    }
+    // Eine grüne Borte läuft um den Rand.
+    final b = r.deflate(2.4);
+    s
+      ..linie(Path()..addRect(b), const Color(0xFF3F6A54), 0.8)
+      ..linie(Path()..addRect(b.deflate(1.5)), const Color(0xAA3F6A54), 0.24);
+    // Untertasse mit Löffel, halb vom Tisch.
+    final o = Offset(r.width * (r.height > r.width ? 0.9 : 0.95), r.height * 0.94);
+    s
+      ..koerper(kreisPfad(o, 9), const Color(0xFFF4F0E6), h: 0.8)
+      ..linie(kreisPfad(o, 8), const Color(0xFFB08A3C), 0.3)
+      ..koerper(kreisPfad(o, 5), const Color(0xFFF4F0E6), h: 0.5)
+      ..kreis(o, 4.2, const Color(0xFF8A4E24))
+      ..kreis(o - const Offset(1.2, 1.2), 1.2, const Color(0x55FFD8A0))
+      ..metall(gedreht(eckPfad(const Offset(0, 4), 0.8, 7, 0.3), 1.1, o + const Offset(-4, 3)), const Color(0xFFC8CCD0));
+    c.drawRect(r, Paint()..shader = ui.Gradient.radial(Offset(r.width * 0.3, r.height * 0.25), r.longestSide * 0.85, const [Color(0x22FFD890), Color(0x33201408), Color(0xB3141020)], const [0, 0.5, 1]));
   }
 
   /// Der Schirm von Rojdas Rekorder, mit Raster, Kabel und einem halben Kopfhörer.

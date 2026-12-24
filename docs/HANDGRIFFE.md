@@ -803,7 +803,7 @@ alles einmal richtig durch, zum Merken. Ohne Ton geht es auch: Zeichnung, Umriss
 | Feld | Bedeutung |
 | --- | --- |
 | `titel`, `auftrag`, `ende`, `id` | wie oben |
-| `bild` | `dunkel` (Linien aus Licht im Keller), `spur` (Schnipsel auf einem Rekorder) oder `tischtuch` (Filzstift auf Papierservietten) |
+| `bild` | `dunkel` (Linien aus Licht im Keller), `spur` (Schnipsel auf einem Rekorder), `tischtuch` (Filzstift auf Papierservietten) oder `notiz` (Bleistift im Dienstbuch, nachts im Speisewagen) |
 | `bilder` | vier bis acht, in der richtigen Reihenfolge: `id` ist das Motiv, `text` steht darunter, wenn man es gehört hat |
 | `bilder.klang` | auf Wunsch andere Geräusche als die zum Motiv, mit Sekunden bis zum Einsatz: `szene_quietschen,klopfen1:0.8` |
 | `bilder.ruf`, `bilder.wer` | was dabei jemand ruft, und wer. Das spricht die Person selbst |
@@ -811,7 +811,8 @@ alles einmal richtig durch, zum Merken. Ohne Ton geht es auch: Zeichnung, Umriss
 | `anfang`, `falsch` | was zuerst dasteht, und was jemand sagt, wenn das Band stolpert, der Reihe nach |
 
 Motive: `knall`, `stecker`, `tuer`, `klimpern`, `ruf`, `halt`, `dosen`, `ketten`, `fuesse`, `leuchter`, `schluessel`, `schlurf`,
-`kratzen`, `blatt`, `nagel`, `kichern`, `ritsch`, `glocke`, `hund`, `kuckuck`, `kauz`, `niesen`, `streichholz`. Neue zeichnet man
+`kratzen`, `blatt`, `nagel`, `kichern`, `ritsch`, `glocke`, `hund`, `kuckuck`, `kauz`, `niesen`, `streichholz`,
+`ski`, `tablett`, `maschine`, `klopft`, `ruck`, `laterne`. Neue zeichnet man
 als Striche in `lib/handgriffe/bild/reihe_toene.dart`, wie sie klingen, steht in `Reihenbild`.
 
 ## `pantomime`: jemand zeigt es, statt es zu sagen
@@ -881,7 +882,7 @@ bleiben zusammen, und man bewegt sie ab da gemeinsam. Antippen liest einen Strei
 | --- | --- |
 | `titel`, `auftrag`, `ende`, `id` | wie oben |
 | `zeilen` | drei bis neun, in der richtigen Reihenfolge |
-| `bild` | `hand`, `maschine` (das kleine e hängt), `zettel`, `asche`, `kopie`, `loesch` (durchgepaust, gegen eine helle Scheibe), `urkunde` |
+| `bild` | `hand`, `maschine` (das kleine e hängt), `zettel`, `asche`, `kopie`, `loesch` (durchgepaust, gegen eine helle Scheibe), `urkunde`, `rolle` (Nadeldrucker mit Lochrand, die Uhrzeit davor ist verlaufen) oder `ablauf` (Sendeablauf, zerknüllt und glatt gestrichen, mit roten Haken) |
 | `spiegel` | `true`: Alles liegt in Spiegelschrift da, antippen dreht um |
 | `heikel` | `true`: Wer zu schnell zieht, bricht etwas ab. Dazu `bricht`, was jemand dann sagt |
 | `anfang`, `falsch` | was zuerst dasteht, und was jemand sagt, wenn dreimal nichts gepasst hat |
