@@ -3,6 +3,7 @@
 //   →  build/bild/buero/. KAPITEL=30 bestimmt, wie viele Kapitel gelöst sind, STAND='{…}' den eingerichteten Stand,
 //   STUNDE=9 die Uhrzeit, BESUCH=<id> wer klopft, BESUCHE=7 wie viele schon da waren,
 //   MOEBEL=<id> worauf man sitzt.
+// ignore_for_file: invalid_use_of_visible_for_testing_member
 import 'dart:convert';
 import 'dart:io';
 import 'dart:ui' as ui;
