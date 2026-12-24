@@ -19199,6 +19199,12 @@ abstract class L {
   /// **'Klicke auf ein Möbel und ziehe es an seinen neuen Platz. Neues ziehst du aus der Schublade ins Zimmer.'**
   String get buero_hilfe_tasten;
 
+  /// No description provided for @buero_hilfe_pad.
+  ///
+  /// In de, this message translates to:
+  /// **'A nimmt ein Möbel und stellt es ab, Y färbt es um. X führt in die Schublade, B zurück ins Zimmer.'**
+  String get buero_hilfe_pad;
+
   /// No description provided for @buero_woher.
   ///
   /// In de, this message translates to:

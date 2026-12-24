@@ -12,11 +12,13 @@ import 'package:mordakte/buero/seite.dart';
 import 'package:mordakte/buero/stand.dart';
 import 'package:mordakte/l10n/lookup.dart';
 import 'package:mordakte/meta/meta_store.dart';
+import 'package:mordakte/stil/fokus_rahmen.dart';
 import 'package:mordakte/stil/stil.dart';
-import 'package:mordakte_core/mordakte_core.dart' show Tuning;
+import 'package:mordakte_core/mordakte_core.dart' show Pt, Tuning;
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../tool/ermittlung/tasten.dart';
 import '../party_widgets/hilfe.dart';
 
 void main() {
@@ -97,6 +99,62 @@ void main() {
     await t.pump(const Duration(milliseconds: 400));
     expect(find.byType(Gaestebuch), findsNothing);
     await ende(t);
+  });
+
+  testWidgets('Einrichten am Controller: X in die Schublade, A stellt hin, das Kreuz rückt, X räumt weg', (t) async {
+    debugDefaultTargetPlatformOverride = TargetPlatform.linux;
+    Eingabe.pad.value = true;
+    addTearDown(() {
+      Eingabe.pad.value = false;
+      FokusRahmen.verbergen();
+    });
+    await oeffne(t);
+    final BueroSeiteState seite = t.state(find.byType(BueroSeite));
+    await warte(t, () => seite.karte != null);
+    await t.pump(const Duration(seconds: 1));
+    await taste(t, LogicalKeyboardKey.keyL);
+    await t.pump(const Duration(milliseconds: 400));
+    expect(find.byType(EinrichtenSeite), findsOneWidget);
+    expect(primaryFocus!.debugLabel, 'Einrichten');
+    final b = seite.leben!.buero;
+
+    // Ein Sessel, eine Lampe, was auch immer schon zu haben ist: aus der Schublade ins Zimmer.
+    await taste(t, LogicalKeyboardKey.keyL);
+    expect(primaryFocus!.debugLabel, isNot('Einrichten'));
+    final neu = b.katalog.alle.values.firstWhere((m) => find.byKey(ValueKey('moebel-${m.id}')).evaluate().isNotEmpty && b.zuHaben(m) && b.stehenVon(m) == 0 && !m.teppich);
+    expect(await geheZu(t, find.byKey(ValueKey('moebel-${neu.id}'))), isTrue);
+    await taste(t, LogicalKeyboardKey.enter);
+    expect(b.stehenVon(neu), 1);
+    expect(primaryFocus!.debugLabel, 'Einrichten');
+
+    // Nehmen, ein Stück weiter wieder abstellen.
+    Pt ort() => b.steht.firstWhere((s) => s.moebel.id == neu.id).ort;
+    final vorher = ort();
+    await taste(t, LogicalKeyboardKey.enter);
+    for (final k in [LogicalKeyboardKey.arrowLeft, LogicalKeyboardKey.arrowDown, LogicalKeyboardKey.arrowRight, LogicalKeyboardKey.arrowRight, LogicalKeyboardKey.arrowUp, LogicalKeyboardKey.arrowUp]) {
+      await taste(t, k);
+      await taste(t, LogicalKeyboardKey.enter);
+      if (ort() != vorher) break;
+    }
+    expect(ort(), isNot(vorher));
+
+    // Mit X zu seinem Blatt, B zurück, noch einmal X und wegräumen.
+    await taste(t, LogicalKeyboardKey.keyL);
+    await taste(t, LogicalKeyboardKey.escape);
+    expect(primaryFocus!.debugLabel, 'Einrichten');
+    expect(find.byType(EinrichtenSeite), findsOneWidget);
+    await taste(t, LogicalKeyboardKey.keyL);
+    expect(await geheZu(t, find.byKey(const ValueKey('weg'))), isTrue);
+    await taste(t, LogicalKeyboardKey.enter);
+    expect(b.stehenVon(neu), 0);
+    expect(primaryFocus!.debugLabel, 'Einrichten');
+
+    // B im Zimmer ist fertig.
+    await taste(t, LogicalKeyboardKey.escape);
+    await t.pump(const Duration(milliseconds: 600));
+    expect(find.byType(EinrichtenSeite), findsNothing);
+    await ende(t);
+    debugDefaultTargetPlatformOverride = null;
   });
 
   testWidgets('Eine Lampe neben Marlies’ Schreibtisch: Sie bedankt sich und zahlt mit Sternen', (t) async {

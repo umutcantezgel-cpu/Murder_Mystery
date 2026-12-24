@@ -11757,6 +11757,10 @@ class LEn extends L {
       'Click a piece of furniture and drag it to its new place. Drag new things from the drawer into the room.';
 
   @override
+  String get buero_hilfe_pad =>
+      'A picks a piece up and puts it down, Y changes its colour. X leads to the drawer, B back to the room.';
+
+  @override
   String get buero_woher =>
       'You earn stars everywhere: for chapters, night missions, tailing jobs, the doll’s house, the case of the day, the court and favours in the old town.';
 
