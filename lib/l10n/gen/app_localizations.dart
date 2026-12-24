@@ -19295,6 +19295,156 @@ abstract class L {
   /// **'Anspielen'**
   String get buero_spielen;
 
+  /// No description provided for @nebenbei_schuetteln.
+  ///
+  /// In de, this message translates to:
+  /// **'Schütteln'**
+  String get nebenbei_schuetteln;
+
+  /// No description provided for @nebenbei_rascheln.
+  ///
+  /// In de, this message translates to:
+  /// **'Rascheln'**
+  String get nebenbei_rascheln;
+
+  /// No description provided for @nebenbei_riechen.
+  ///
+  /// In de, this message translates to:
+  /// **'Daran riechen'**
+  String get nebenbei_riechen;
+
+  /// No description provided for @nebenbei_klopfen.
+  ///
+  /// In de, this message translates to:
+  /// **'Daran klopfen'**
+  String get nebenbei_klopfen;
+
+  /// No description provided for @nebenbei_hupen.
+  ///
+  /// In de, this message translates to:
+  /// **'Hupen'**
+  String get nebenbei_hupen;
+
+  /// No description provided for @nebenbei_aufdrehen.
+  ///
+  /// In de, this message translates to:
+  /// **'Aufdrehen'**
+  String get nebenbei_aufdrehen;
+
+  /// No description provided for @nebenbei_planschen.
+  ///
+  /// In de, this message translates to:
+  /// **'Hineinfassen'**
+  String get nebenbei_planschen;
+
+  /// No description provided for @nebenbei_springen.
+  ///
+  /// In de, this message translates to:
+  /// **'Hineinspringen'**
+  String get nebenbei_springen;
+
+  /// No description provided for @nebenbei_spuelen.
+  ///
+  /// In de, this message translates to:
+  /// **'Spülen'**
+  String get nebenbei_spuelen;
+
+  /// No description provided for @nebenbei_spielen.
+  ///
+  /// In de, this message translates to:
+  /// **'Spielen'**
+  String get nebenbei_spielen;
+
+  /// No description provided for @nebenbei_klingeln.
+  ///
+  /// In de, this message translates to:
+  /// **'Klingeln'**
+  String get nebenbei_klingeln;
+
+  /// No description provided for @nebenbei_stoebern.
+  ///
+  /// In de, this message translates to:
+  /// **'Stöbern'**
+  String get nebenbei_stoebern;
+
+  /// No description provided for @nebenbei_naschen.
+  ///
+  /// In de, this message translates to:
+  /// **'Naschen'**
+  String get nebenbei_naschen;
+
+  /// No description provided for @nebenbei_abstauben.
+  ///
+  /// In de, this message translates to:
+  /// **'Abstauben'**
+  String get nebenbei_abstauben;
+
+  /// No description provided for @nebenbei_lauschen.
+  ///
+  /// In de, this message translates to:
+  /// **'Lauschen'**
+  String get nebenbei_lauschen;
+
+  /// No description provided for @nebenbei_umlegen.
+  ///
+  /// In de, this message translates to:
+  /// **'Umlegen'**
+  String get nebenbei_umlegen;
+
+  /// No description provided for @nebenbei_ausprobieren.
+  ///
+  /// In de, this message translates to:
+  /// **'Ausprobieren'**
+  String get nebenbei_ausprobieren;
+
+  /// No description provided for @nebenbei_zug.
+  ///
+  /// In de, this message translates to:
+  /// **'Einen Zug machen'**
+  String get nebenbei_zug;
+
+  /// No description provided for @nebenbei_drehen.
+  ///
+  /// In de, this message translates to:
+  /// **'Daran drehen'**
+  String get nebenbei_drehen;
+
+  /// No description provided for @nebenbei_sprechen.
+  ///
+  /// In de, this message translates to:
+  /// **'Hineinsprechen'**
+  String get nebenbei_sprechen;
+
+  /// No description provided for @nebenbei_druecken.
+  ///
+  /// In de, this message translates to:
+  /// **'Drücken'**
+  String get nebenbei_druecken;
+
+  /// No description provided for @nebenbei_spiegeln.
+  ///
+  /// In de, this message translates to:
+  /// **'In den Spiegel sehen'**
+  String get nebenbei_spiegeln;
+
+  /// No description provided for @nebenbei_anstossen.
+  ///
+  /// In de, this message translates to:
+  /// **'Anstupsen'**
+  String get nebenbei_anstossen;
+
+  /// No description provided for @nebenbei_aufschuetteln.
+  ///
+  /// In de, this message translates to:
+  /// **'Aufschütteln'**
+  String get nebenbei_aufschuetteln;
+
+  /// No description provided for @nebenbei_schneeball.
+  ///
+  /// In de, this message translates to:
+  /// **'Schneeball werfen'**
+  String get nebenbei_schneeball;
+
   /// No description provided for @buero_zeichnen.
   ///
   /// In de, this message translates to:

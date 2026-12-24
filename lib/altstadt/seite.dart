@@ -175,6 +175,9 @@ class AltstadtSeiteState extends State<AltstadtSeite> with WidgetsBindingObserve
   void auf(Auflagenart a) {
     if (!mounted) return;
     setState(() => auflage = a);
+    _auflageSeit
+      ..reset()
+      ..start();
     if (a != Auflagenart.keine) _karte?.hebeKamera(false);
     _karte?.halte(a != Auflagenart.keine);
     if (a == Auflagenart.keine) {
@@ -330,7 +333,17 @@ class AltstadtSeiteState extends State<AltstadtSeite> with WidgetsBindingObserve
     }
   }
 
+  static final _laufen = {LogicalKeyboardKey.keyW, LogicalKeyboardKey.keyA, LogicalKeyboardKey.keyS, LogicalKeyboardKey.keyD};
+
+  /// Seit wann die Auflage steht: Wer beim Laufen etwas anklickt und noch die Richtung wechselt, soll sie auch sehen.
+  final _auflageSeit = Stopwatch();
+
   KeyEventResult _taste(FocusNode _, KeyEvent e) {
+    // Von einem Schild oder einem Blumenkübel geht man einfach weiter, dafür braucht es keinen Knopf.
+    if (auflage == Auflagenart.ansehen && e is KeyDownEvent && _laufen.contains(e.logicalKey) && _auflageSeit.elapsedMilliseconds > 500) {
+      auf(Auflagenart.keine);
+      return KeyEventResult.handled;
+    }
     if (!_frei || e is KeyUpEvent) return KeyEventResult.ignored;
     if (_karte!.sucher) return sucherTaste(e);
     if (e is! KeyDownEvent) return KeyEventResult.ignored;

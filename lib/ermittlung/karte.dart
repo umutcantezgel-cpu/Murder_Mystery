@@ -7,6 +7,7 @@ import 'package:mordakte_core/mordakte_core.dart' hide Fakt;
 import 'package:mordakte_core/runden.dart' hide KartenQuelle;
 
 import '../game/iso_math.dart';
+import '../game/nebenbei.dart';
 import '../game/scene/ding_oeffnung.dart';
 import '../game/scene/kleintiere.dart';
 import '../game/scene/prop_painter.dart';
@@ -30,7 +31,7 @@ import 'wohin.dart';
 /// Die Spielwelt eines Ermittlungskapitels: frei begehbar, mit den Stellen und
 /// Personen des Kapitels. Laufen, Antippen, Tasten und Controller erledigt der
 /// Renderer; wer angesprochen oder untersucht wird, meldet [onZiel].
-class ErmittlungsKarte extends WeltSzene implements GefuehrteSzene, SzenenEbenen, SzenenMoebelorte, SzenenSpiel, SzenenKleines {
+class ErmittlungsKarte extends WeltSzene with NebenbeiSzene implements GefuehrteSzene, SzenenEbenen, SzenenMoebelorte, SzenenSpiel, SzenenKleines {
   ErmittlungsKarte(PartyDaten daten, this.stand, {required this.onZiel, this.onDing, this.runde}) : super(daten, const _KeinAbend()) {
     _welt = _baue();
     // Der Stand kann von einer älteren Karte stammen: Wer jetzt in einer Wand stünde, beginnt am Anfang.
@@ -123,7 +124,7 @@ class ErmittlungsKarte extends WeltSzene implements GefuehrteSzene, SzenenEbenen
 
   @override
   double? blickVon(String npcId) {
-    if (_runde.isEmpty) return null;
+    if (_runde.isEmpty) return _horcht(_person(npcId)) ? (_laut!.ort - _ortVon(_person(npcId))!).direction : null;
     final ich = _person(npcId), o = _runde.contains(ich) ? _ortVon(ich) : null;
     if (o == null) return null;
     Offset? hin;
@@ -145,6 +146,7 @@ class ErmittlungsKarte extends WeltSzene implements GefuehrteSzene, SzenenEbenen
   String? spieltGerade(String npcId) {
     final p = _person(npcId);
     if (_runde.contains(p)) return p == _redner ? 'reden' : 'zuhoeren';
+    if (_laut?.lied case final schluss? when _horcht(p)) return schluss ? 'hurra' : 'zuhoeren';
     // Wer nur etwas trägt oder kniet, hat die Hände voll und schaut nicht auch noch auf die Uhr.
     return switch (_tat(p)) { null => null, final t => t.tut ?? '' };
   }
@@ -649,7 +651,7 @@ class ErmittlungsKarte extends WeltSzene implements GefuehrteSzene, SzenenEbenen
     final moebel = {for (final p in _welt.map.props) (p.x, p.y): p};
     return {
       for (final e in g.einrichtung.values)
-        if (moebel[(e.x, e.y)] case final p? when DingOeffnung.kann(p) || _lichter.contains(p.type) || stand.kapitel.dinge.containsKey(e.id)) (e.x, e.y): (id: e.id, name: e.name, moebel: p),
+        if (moebel[(e.x, e.y)] case final p? when DingOeffnung.kann(p) || _lichter.contains(p.type) || stand.kapitel.dinge.containsKey(e.id) || nebenbei(p) != null) (e.x, e.y): (id: e.id, name: e.name, moebel: p),
       for (final t in g.tueren.values)
         if (stand.kapitel.dinge.containsKey(t.id) && !_fort.contains(t.von) && !_fort.contains(t.nach))
           for (final k in t.kacheln) (k.x, k.y): (id: t.id, name: t.name, moebel: null),
@@ -689,6 +691,7 @@ class ErmittlungsKarte extends WeltSzene implements GefuehrteSzene, SzenenEbenen
     final d = _still ? null : _dinge[(x, y)];
     if (d == null || _bleibtOffen(d) && !_erzaehltNoch(d.id)) return null;
     final s = _dingStand(d), l = oberflaeche, p = d.moebel;
+    if (_antwortet(d) case final n?) return nebenbeiAktion(n, d.name, x, y);
     if (_nurAnzusehen(p) && stand.weiss('ding:${d.id}')) return null;
     return (
       name: d.name,
@@ -706,11 +709,41 @@ class ErmittlungsKarte extends WeltSzene implements GefuehrteSzene, SzenenEbenen
   void benutzeDing(int x, int y) {
     final d = _still || entsorgt ? null : _dinge[(x, y)];
     if (d == null || _bleibtOffen(d) && !_erzaehltNoch(d.id)) return;
+    if (_antwortet(d) case final n?) return tueNebenbei(n, x, y);
     final e = stand.benutze(d.id);
     if (e.zeilen.isEmpty && e.neu.isEmpty) return;
     if (!stand.verschlossen(d.id)) dingKlingt(stand.kapitel.id, d.id);
     onDing?.call(e);
   }
+
+  // --- Nebenbei ----------------------------------------------------------------
+
+  /// Was das Ding im Vorbeigehen tut. Zuerst kommt, was das Kapitel dazu erzählt, und auf Polstern liegt nichts mehr.
+  Nebenbei? _antwortet(({String id, String name, PropDef? moebel}) d) {
+    final p = d.moebel, n = p == null || _erzaehltNoch(d.id) || stand.verschlossen(d.id) ? null : nebenbei(p);
+    if (n == null) return null;
+    if (_lichter.contains(p!.type) || stand.kapitel.dinge.containsKey(d.id) && !_nurAnzusehen(p)) return null;
+    // Unter dem Deckel sind erst die Tasten; aufgeräumt wird, bevor man sich setzt.
+    if (DingOeffnung.kann(p)) return n == (_dingStand(d) == DingStand.offen ? Nebenbei.klimpern : Nebenbei.hinsetzen) ? n : null;
+    return n;
+  }
+
+  /// Was gerade zu hören war und wie lange man noch hinsieht. [lied]: Jemand spielt Klavier, `true` nach dem letzten Ton.
+  ({Offset ort, double noch, bool? lied})? _laut;
+
+  @override
+  void hoert(Nebenbei n, int x, int y, {required bool schluss}) =>
+      _laut = (ort: Offset(x + 0.5, y + 0.5), noch: schluss ? 4 : 2.4, lied: n.klang == Nebenbei.klavier ? schluss : null);
+
+  /// Wer in der Nähe steht und nicht schläft oder redet, sieht hin.
+  bool _horcht(String person) {
+    final l = _laut, o = l == null || _spricht == person || _tat(person)?.tut == 'schlafen' ? null : _ortVon(person);
+    return o != null && (o - l!.ort).distance < 6.5 && daten.szenario.map.roomAt(o.dx.floor(), o.dy.floor())?.id == daten.szenario.map.roomAt(l.ort.dx.floor(), l.ort.dy.floor())?.id;
+  }
+
+  /// Auf jedem Stuhl sitzt nur einer.
+  @override
+  bool besetzt(int x, int y) => stand.personen.keys.any((p) => switch (_ortVon(p)) { null => false, final o => o.dx.floor() == x && o.dy.floor() == y });
 
   // --- Eingabe -----------------------------------------------------------------
 
@@ -720,7 +753,7 @@ class ErmittlungsKarte extends WeltSzene implements GefuehrteSzene, SzenenEbenen
     detektivX = x;
     detektivY = y;
     detektivBlick = facing;
-    stand.stelle = (x, y);
+    if (!sitztAuf(x.floor(), y.floor())) stand.stelle = (x, y);
     runde?.bewegt(x, y, facing, raumHier);
   }
 
@@ -840,6 +873,7 @@ class ErmittlungsKarte extends WeltSzene implements GefuehrteSzene, SzenenEbenen
   /// nur alle paar hundert Millisekunden, damit das Relais wenig zu tun hat.
   @override
   void szenenSchritt(double sekunden) {
+    if (_laut case final l?) _laut = l.noch <= sekunden ? null : (ort: l.ort, noch: l.noch - sekunden, lied: l.lied);
     if (entsorgt) return;
     _gehtHerein(sekunden);
     if (runde == null) return;

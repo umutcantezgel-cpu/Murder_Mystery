@@ -11842,6 +11842,81 @@ class LEn extends L {
   String get buero_spielen => 'Play a note';
 
   @override
+  String get nebenbei_schuetteln => 'Shake';
+
+  @override
+  String get nebenbei_rascheln => 'Rustle';
+
+  @override
+  String get nebenbei_riechen => 'Smell it';
+
+  @override
+  String get nebenbei_klopfen => 'Knock on it';
+
+  @override
+  String get nebenbei_hupen => 'Honk';
+
+  @override
+  String get nebenbei_aufdrehen => 'Turn it on';
+
+  @override
+  String get nebenbei_planschen => 'Dip a hand in';
+
+  @override
+  String get nebenbei_springen => 'Jump in';
+
+  @override
+  String get nebenbei_spuelen => 'Flush';
+
+  @override
+  String get nebenbei_spielen => 'Play';
+
+  @override
+  String get nebenbei_klingeln => 'Ring';
+
+  @override
+  String get nebenbei_stoebern => 'Rummage';
+
+  @override
+  String get nebenbei_naschen => 'Have a nibble';
+
+  @override
+  String get nebenbei_abstauben => 'Dust it off';
+
+  @override
+  String get nebenbei_lauschen => 'Listen';
+
+  @override
+  String get nebenbei_umlegen => 'Flip it';
+
+  @override
+  String get nebenbei_ausprobieren => 'Try it out';
+
+  @override
+  String get nebenbei_zug => 'Make a move';
+
+  @override
+  String get nebenbei_drehen => 'Give it a turn';
+
+  @override
+  String get nebenbei_sprechen => 'Speak into it';
+
+  @override
+  String get nebenbei_druecken => 'Press';
+
+  @override
+  String get nebenbei_spiegeln => 'Look in the mirror';
+
+  @override
+  String get nebenbei_anstossen => 'Give it a nudge';
+
+  @override
+  String get nebenbei_aufschuetteln => 'Plump it up';
+
+  @override
+  String get nebenbei_schneeball => 'Throw a snowball';
+
+  @override
   String get buero_zeichnen => 'Draw';
 
   @override

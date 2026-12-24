@@ -432,6 +432,18 @@ void main() {
     expect(_gewaehlt(), 'Schritt 2');
   });
 
+  testWidgets('E drückt den gewählten Knopf, im Textfeld bleibt es ein Buchstabe', (t) async {
+    var gedrueckt = 0;
+    await _zeigen(t, Column(children: [const TextField(), MKnopf(text: 'Weiter', onPressed: () => gedrueckt++)]));
+    await _taste(t, LogicalKeyboardKey.keyE);
+    await _taste(t, LogicalKeyboardKey.keyE);
+    expect(gedrueckt, 1, reason: 'erst wählen, dann drücken, wie bei der Eingabetaste');
+    await t.tap(find.byType(TextField));
+    await t.pump();
+    expect(await t.sendKeyEvent(LogicalKeyboardKey.keyE), isFalse, reason: 'die Taste gehört dem Textfeld');
+    expect(gedrueckt, 1);
+  });
+
   test('Niemand legt die Wahl an MFokus.loslassen vorbei ab', () {
     final orte = [for (final f in Directory('lib').listSync(recursive: true)) if (f is File && f.path.endsWith('.dart') && !f.path.endsWith('m_fokus_fang.dart') && f.readAsStringSync().contains('unfocus()')) f.path];
     expect(orte, isEmpty);
