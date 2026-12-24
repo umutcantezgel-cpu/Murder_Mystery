@@ -379,7 +379,25 @@ abstract interface class SzenenKleines {
 
 /// Etwas wurde angefasst, und die Welt antwortet: Blätter fallen, Noten steigen auf.
 /// [nr] zählt hoch, jede wird einmal gezeigt. Mit [ruck] wackelt das Ding dabei.
-typedef Regung = ({int nr, Regungsart art, int x, int y, bool ruck});
+typedef Regung = ({int nr, Regungsart art, int x, int y, bool ruck, Aufsehen? aufsehen});
+
+/// Was jemand tut, der in der Nähe steht, wenn sich etwas regt.
+enum Aufsehen {
+  hinsehen(null, 2.4),
+  zuhoeren('zuhoeren', 2.4),
+  jubeln('hurra', 4);
+
+  const Aufsehen(this.tut, this.dauer);
+
+  /// Name einer Tätigkeit.
+  final String? tut;
+
+  /// Sekunden, bis alles wieder ist wie vorher.
+  final double dauer;
+
+  /// So weit ist es zu hören, in Kacheln.
+  static const weite = 6.5;
+}
 
 /// Optional: kleine Antworten der Welt auf eine Berührung.
 abstract interface class SzenenRegungen {

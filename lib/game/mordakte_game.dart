@@ -676,6 +676,23 @@ class MordakteGame extends Game with KeyboardEvents {
     }
   }
 
+  /// Was sich eben geregt hat und wer an ([x], [y]) im selben Raum mitbekommt.
+  Regung? _horcht(double x, double y) {
+    final s = session, karte = session.scenario?.map;
+    if (s is! SzenenRegungen || karte == null) return null;
+    final raum = karte.roomAt(x.floor(), y.floor())?.id;
+    for (final r in (s as SzenenRegungen).regungen.reversed) {
+      final a = r.aufsehen, ab = _regungAb[r.nr];
+      if (a == null || ab == null || _time - ab > a.dauer || dist(x, y, r.x + 0.5, r.y + 0.5) > Aufsehen.weite) continue;
+      if (karte.roomAt(r.x, r.y)?.id == raum) return r;
+    }
+    return null;
+  }
+
+  /// Wonach jemand sich gerade umsieht oder wem er zuhört. Für Tests.
+  @visibleForTesting
+  Aufsehen? aufsehenBei(double x, double y) => _horcht(x, y)?.aufsehen;
+
   void _ruettle(Pt ort) {
     _ruettelOrt = ort;
     _ruettelT = 0.45;
@@ -1894,7 +1911,8 @@ class MordakteGame extends Game with KeyboardEvents {
         final d = dist(t.x, t.y, _px, _py);
         final nah = belebt && _gruppen.inRunde(id) ? 2.0 : 4.0;
         final sitz = _scene?.sitzplatz(t.x, t.y)?.sitz?.blick ?? _spiel?.sitzt(id)?.blick;
-        var want = _spiel?.blickVon(id) ?? (d < nah && _hasPos && _foto == null ? math.atan2(_py - t.y, _px - t.x) : sitz != null && !(belebt && _gruppen.inRunde(id)) ? sitz : _foto == null && belebt ? _gruppen.blick(id, _time) : Gruppen.kamera);
+        final laut = _schlaeft(id) ? null : _horcht(t.x, t.y);
+        var want = _spiel?.blickVon(id) ?? (laut != null ? math.atan2(laut.y + 0.5 - t.y, laut.x + 0.5 - t.x) : d < nah && _hasPos && _foto == null ? math.atan2(_py - t.y, _px - t.x) : sitz != null && !(belebt && _gruppen.inRunde(id)) ? sitz : _foto == null && belebt ? _gruppen.blick(id, _time) : Gruppen.kamera);
         // Im Sitzen dreht sich nur der Kopf, und der nicht ganz herum.
         if (sitz != null) want = sitz + (_lerpAngle(sitz, want, 1) - sitz).clamp(-1.3, 1.3);
         t.facing = _lerpAngle(t.facing, want, math.min(1.0, dt * 4));
@@ -3571,6 +3589,7 @@ class MordakteGame extends Game with KeyboardEvents {
       final (tat, grad, tz) = _fotoPose(id, f, Taetigkeit.hurra);
       return (tat, grad, tz, 0);
     }
+    if (_horcht(x, y)?.aufsehen?.tut case final tut? when move < 0.1 && !_schlaeft(id) && _spiel?.blickVon(id) == null) return _strassenTaetigkeit(id, tut)!;
     if (_spiel?.spieltGerade(id) case final tut?) return _strassenTaetigkeit(id, move > 0.3 || tut.isEmpty ? null : tut) ?? (Taetigkeit.keine, 0, 0, 0);
     if (_strasse case final s?) return _strassenTaetigkeit(id, move > 0.3 && s.tutGerade(id) != 'tanz' ? null : s.tutGerade(id)) ?? (Taetigkeit.keine, 0, 0, 0);
     if (move > 0.1) return (Taetigkeit.keine, 0, 0, 0);

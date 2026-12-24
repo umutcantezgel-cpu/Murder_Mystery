@@ -6,6 +6,7 @@ import 'package:flutter/foundation.dart';
 import 'package:mordakte_core/mordakte_core.dart';
 import 'package:mordakte_core/runden.dart';
 
+import '../game/nebenbei.dart';
 import '../game/scene/regie_zeichen.dart';
 import '../game/szenen_erweiterung.dart';
 import '../game/welt_szene.dart';
@@ -28,7 +29,7 @@ import 'sitzung.dart';
 /// Rückblende.
 L get _de => oberflaeche;
 
-class PartyKartenSession extends WeltSzene implements GefuehrteSzene, SzenenGespraech, SzenenRegie {
+class PartyKartenSession extends WeltSzene with NebenbeiSzene, MoebelgriffeSzene implements GefuehrteSzene, SzenenGespraech, SzenenRegie {
   PartyKartenSession(this.sitzung, {this.rueckblendeModus = false, this.zeitraffer = 25, bool mitRegie = false, this.zuschauer = false, super.klasse})
       : super(sitzung.daten, SitzungsKartenQuelle(sitzung)) {
     // Akten ohne Simulation erzählen ihre Rückblende nur (Text); es gibt keine Szene.
@@ -109,6 +110,12 @@ class PartyKartenSession extends WeltSzene implements GefuehrteSzene, SzenenGesp
       sitzung.zug != null || sitzung.vorschlag != null || sitzung.letzterFund != null || sitzung.gespraech != null;
 
   @override
+  bool get haendeFrei => !eingabeGesperrt && !entsorgt;
+
+  @override
+  bool besetzt(int x, int y) => sitzung.karte.figuren.any((f) => f.x.floor() == x && f.y.floor() == y);
+
+  @override
   String? get vorgemerkteOption => sitzung.zug == null ? sitzung.vorschlag?.option : null;
 
   /// Vor dem Losgehen zeigt die Kamera schon, wohin es geht, auch wenn man die
@@ -187,6 +194,7 @@ class PartyKartenSession extends WeltSzene implements GefuehrteSzene, SzenenGesp
     }
     if (_aktionsNummer == z.aktion) return;
     _aktionsNummer = z.aktion;
+    stehAuf();
     final ziel = sitzung.karte.ziele[z.option];
     double zx = detektivX, zy = detektivY;
     String? raum = raster.roomAtPos(detektivX, detektivY)?.id;

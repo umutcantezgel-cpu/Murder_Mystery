@@ -1,9 +1,12 @@
 // Fast jedes Ding in den Kapiteln antwortet, wenn man es anfasst. Das Geräusch gibt es, nichts davon landet im
 // Spielstand, und wer sich setzt, kommt auch wieder hoch.
+import 'package:flame/game.dart' show Vector2;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/ermittlung/karte.dart';
 import 'package:mordakte/ermittlung/laden.dart';
+import 'package:mordakte/game/mordakte_game.dart';
 import 'package:mordakte/game/nebenbei.dart';
+import 'package:mordakte/game/szenen_erweiterung.dart';
 import 'package:mordakte/ermittlung/stand.dart';
 import 'package:mordakte/l10n/sprache.dart';
 import 'package:mordakte_core/mordakte_core.dart' show DetectiveView;
@@ -49,23 +52,29 @@ void main() {
     for (final kapitel in alle.kapitel) {
       final g = await alle.lade(kapitel, mitgenommen: const {});
       final karte = ErmittlungsKarte(g.daten, ErmittlungsStand(g.kapitel, mitgebracht: g.mitgebracht), onZiel: ({stelle, person}) {});
-      List<String> tun(String was) => [for (final n in karte.figurenAnsicht().npcs) if (karte.spieltGerade(n.id) == was) n.id];
       try {
         final klavier = g.daten.szenario.map.props.where((p) => karte.dingAktion(p.x, p.y)?.aktion == Nebenbei.klimpern.wort(oberflaeche)).firstOrNull;
         if (klavier == null) continue;
+        final spiel = MordakteGame(session: karte)..onGameResize(Vector2(1280, 720));
+        Set<Aufsehen> wer() => {for (final n in karte.figurenAnsicht().npcs) ?spiel.aufsehenBei(n.x, n.y)};
+        spiel.update(0.05);
+        expect(wer(), isEmpty);
         karte.benutzeDing(klavier.x, klavier.y);
-        final hoeren = tun('zuhoeren');
-        if (hoeren.isEmpty) continue;
-        expect(karte.blickVon(hoeren.first), isNotNull);
-        for (var i = 1; !Nebenbei.klimpern.istSchluss(i - 1); i++) {
+        spiel.update(0.05);
+        if (wer().isEmpty) continue;
+        expect(wer(), {Aufsehen.zuhoeren});
+        for (var i = 1; Nebenbei.klimpern.aufsehen(i - 1) != Aufsehen.jubeln; i++) {
           karte.benutzeDing(klavier.x, klavier.y);
         }
-        expect(tun('hurra'), hoeren);
-        karte.szenenSchritt(5);
-        expect(tun('hurra'), isEmpty);
+        spiel.update(0.05);
+        expect(wer(), {Aufsehen.jubeln});
+        for (var i = 0; i < 90; i++) {
+          spiel.update(0.05);
+        }
+        expect(wer(), isEmpty, reason: 'danach geht jeder wieder seinen Dingen nach');
         return;
       } finally {
-        karte.dispose();
+        await karte.dispose();
       }
     }
     fail('In keinem Kapitel steht jemand am Klavier');

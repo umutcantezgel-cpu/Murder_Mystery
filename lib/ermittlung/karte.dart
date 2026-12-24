@@ -124,7 +124,7 @@ class ErmittlungsKarte extends WeltSzene with NebenbeiSzene implements Gefuehrte
 
   @override
   double? blickVon(String npcId) {
-    if (_runde.isEmpty) return _horcht(_person(npcId)) ? (_laut!.ort - _ortVon(_person(npcId))!).direction : null;
+    if (_runde.isEmpty) return null;
     final ich = _person(npcId), o = _runde.contains(ich) ? _ortVon(ich) : null;
     if (o == null) return null;
     Offset? hin;
@@ -146,7 +146,6 @@ class ErmittlungsKarte extends WeltSzene with NebenbeiSzene implements Gefuehrte
   String? spieltGerade(String npcId) {
     final p = _person(npcId);
     if (_runde.contains(p)) return p == _redner ? 'reden' : 'zuhoeren';
-    if (_laut?.lied case final schluss? when _horcht(p)) return schluss ? 'hurra' : 'zuhoeren';
     // Wer nur etwas trägt oder kniet, hat die Hände voll und schaut nicht auch noch auf die Uhr.
     return switch (_tat(p)) { null => null, final t => t.tut ?? '' };
   }
@@ -728,19 +727,6 @@ class ErmittlungsKarte extends WeltSzene with NebenbeiSzene implements Gefuehrte
     return n;
   }
 
-  /// Was gerade zu hören war und wie lange man noch hinsieht. [lied]: Jemand spielt Klavier, `true` nach dem letzten Ton.
-  ({Offset ort, double noch, bool? lied})? _laut;
-
-  @override
-  void hoert(Nebenbei n, int x, int y, {required bool schluss}) =>
-      _laut = (ort: Offset(x + 0.5, y + 0.5), noch: schluss ? 4 : 2.4, lied: n.klang == Nebenbei.klavier ? schluss : null);
-
-  /// Wer in der Nähe steht und nicht schläft oder redet, sieht hin.
-  bool _horcht(String person) {
-    final l = _laut, o = l == null || _spricht == person || _tat(person)?.tut == 'schlafen' ? null : _ortVon(person);
-    return o != null && (o - l!.ort).distance < 6.5 && daten.szenario.map.roomAt(o.dx.floor(), o.dy.floor())?.id == daten.szenario.map.roomAt(l.ort.dx.floor(), l.ort.dy.floor())?.id;
-  }
-
   /// Auf jedem Stuhl sitzt nur einer.
   @override
   bool besetzt(int x, int y) => stand.personen.keys.any((p) => switch (_ortVon(p)) { null => false, final o => o.dx.floor() == x && o.dy.floor() == y });
@@ -873,7 +859,6 @@ class ErmittlungsKarte extends WeltSzene with NebenbeiSzene implements Gefuehrte
   /// nur alle paar hundert Millisekunden, damit das Relais wenig zu tun hat.
   @override
   void szenenSchritt(double sekunden) {
-    if (_laut case final l?) _laut = l.noch <= sekunden ? null : (ort: l.ort, noch: l.noch - sekunden, lied: l.lied);
     if (entsorgt) return;
     _gehtHerein(sekunden);
     if (runde == null) return;

@@ -3,6 +3,7 @@ import 'package:mordakte_core/mordakte_core.dart' show PropDef, Tuning;
 import '../klang/klang.dart';
 import '../l10n/lookup.dart';
 import '../l10n/sprache.dart';
+import 'scene/ding_oeffnung.dart';
 import 'scene/regungen.dart';
 import 'scene/sitze.dart';
 import 'szenen_erweiterung.dart';
@@ -25,11 +26,10 @@ class Nebenbei {
 
   static const klavier = '*klavier', spieluhr = '*spieluhr', allerlei = '*allerlei';
 
-  /// Das hört auch, wer in der Nähe steht.
-  bool get laut => switch (regung) { Regungsart.schall || Regungsart.noten || Regungsart.spritzer || Regungsart.funken => true, _ => false };
-
-  /// Mit diesem Ton ist das Lied zu Ende.
-  bool istSchluss(int mal) => klang == klavier && mal % _lied.length == _lied.length - 1;
+  /// Was beim [mal]-ten Mal merkt, wer in der Nähe steht. Nach dem letzten Ton des Liedes wird gejubelt.
+  Aufsehen? aufsehen(int mal) => klang == klavier
+      ? (mal % _lied.length == _lied.length - 1 ? Aufsehen.jubeln : Aufsehen.zuhoeren)
+      : switch (regung) { Regungsart.schall || Regungsart.noten || Regungsart.spritzer || Regungsart.funken => Aufsehen.hinsehen, _ => null };
 
   /// `null`: Das Ding ist nur da.
   static Nebenbei? von(PropDef p, {bool schnee = false}) {
@@ -40,6 +40,9 @@ class Nebenbei {
 
   static const hinsetzen = Nebenbei(_hinsetzen, 'regung_stuhl', Regungsart.staub, false);
   static const klimpern = Nebenbei(_spielen, klavier, Regungsart.noten, false);
+
+  /// Ein Bücherregal, in dem es nichts zu finden gibt.
+  static const blaettern = Nebenbei(_blaettern, 'blatt', Regungsart.papier, false);
   static const _verschneit = Nebenbei(_schuetteln, 'schritt_schnee', Regungsart.schnee);
 
   static String _hinsetzen(L l) => l.buero_hinsetzen;
@@ -242,9 +245,6 @@ mixin NebenbeiSzene on WeltSzene implements SzenenRegungen {
   /// Sitzt dort schon jemand?
   bool besetzt(int x, int y);
 
-  /// Es war zu hören. [schluss]: der letzte Ton eines Liedes.
-  void hoert(Nebenbei n, int x, int y, {required bool schluss}) {}
-
   Nebenbei? nebenbei(PropDef p) => Nebenbei.von(p, schnee: daten.szenario.theme.verschneit);
 
   /// Der Detektiv sitzt auf dem Möbel dieser Kachel.
@@ -262,9 +262,14 @@ mixin NebenbeiSzene on WeltSzene implements SzenenRegungen {
     if (n == Nebenbei.hinsetzen) return _setze(x, y);
     final mal = _oft.update((x, y), (m) => m + 1, ifAbsent: () => 0);
     n.klingt(mal);
-    _regungen.add((nr: ++_nr, art: n.regung, x: x, y: y, ruck: n.ruck));
+    _regungen.add((nr: ++_nr, art: n.regung, x: x, y: y, ruck: n.ruck, aufsehen: n.aufsehen(mal)));
     if (_regungen.length > 5) _regungen.removeAt(0);
-    if (n.laut) hoert(n, x, y, schluss: n.istSchluss(mal));
+  }
+
+  /// Wer sitzt, steht auf: bevor ein geführter Weg beginnt, denn vom Möbel aus führt keiner los.
+  void stehAuf() {
+    final x = detektivX.floor(), y = detektivY.floor();
+    if (sitztAuf(x, y)) _setze(x, y);
   }
 
   void _setze(int x, int y) {
@@ -291,5 +296,53 @@ mixin NebenbeiSzene on WeltSzene implements SzenenRegungen {
     }
     final p = raster.nearestWalkable(x, y);
     return p == null ? null : (p.x + 0.5, p.y + 0.5);
+  }
+}
+
+/// Möbel auf Karten, die zu ihnen nichts erzählen (der Abend am Tisch): Schränke, Kisten und der Herd gehen auf und
+/// wieder zu, alles andere antwortet wie in [NebenbeiSzene]. Woran in dieser Akte jemand sucht oder was jemandem
+/// gehört, bleibt zu: Das ist Sache des Falls, und niemand soll hier nach Spuren suchen.
+mixin MoebelgriffeSzene on NebenbeiSzene {
+  final Set<(int, int)> _auf = {};
+
+  /// Darf der Detektiv gerade etwas anfassen?
+  bool get haendeFrei;
+
+  static const _haushalt = {'fridge', 'stove', 'counter', 'cabinet', 'crate', 'clock', 'wardrobe', 'party_anrichte', 'party_teekocher', 'party_kaffee', 'party_theke', 'party_buffet'};
+  static const _persoenlich = {'tresor', 'gemaelde', 'sekretaer', 'aktenschrank', 'vitrine', 'schrankkoffer'};
+
+  late final Map<(int, int), ({String name, PropDef moebel, bool oeffnet, Nebenbei? nebenbei})> _griffe = _alleGriffe();
+
+  Map<(int, int), ({String name, PropDef moebel, bool oeffnet, Nebenbei? nebenbei})> _alleGriffe() {
+    final namen = {for (final e in daten.kanon.graph.einrichtung.values) (e.x, e.y): e.name};
+    final orte = daten.szenario.hotspotById.values;
+    return {
+      for (final p in daten.szenario.map.props)
+        if (namen[(p.x, p.y)] case final name?)
+          if ((nebenbei(p), DingOeffnung.kann(p) && _haushalt.contains(p.type) && !_persoenlich.contains(p.gestalt) && !orte.any((o) => (o.x - p.x).abs() + (o.y - p.y).abs() <= 1)) case (final n, final oeffnet) when n != null || oeffnet || p.type == 'bookshelf')
+            (p.x, p.y): (name: name, moebel: p, oeffnet: oeffnet, nebenbei: n ?? (p.type == 'bookshelf' ? Nebenbei.blaettern : null)),
+    };
+  }
+
+  /// Unter dem Deckel des Klaviers sind erst die Tasten.
+  bool _istZu((int, int) ort, Nebenbei? n) => n == null || n == Nebenbei.klimpern && !_auf.contains(ort) && DingOeffnung.kann(_griffe[ort]!.moebel);
+
+  @override
+  Map<(int, int), DingStand> get dinge => {...super.dinge, for (final d in _auf) d: DingStand.offen};
+
+  @override
+  ({String name, String aktion})? dingAktion(int x, int y) {
+    final g = haendeFrei ? _griffe[(x, y)] : null;
+    if (g == null) return null;
+    if (!_istZu((x, y), g.nebenbei)) return nebenbeiAktion(g.nebenbei!, g.name, x, y);
+    return (name: g.name, aktion: _auf.contains((x, y)) ? oberflaeche.ermittlung_ding_schliessen : oberflaeche.ermittlung_ding_oeffnen);
+  }
+
+  @override
+  void benutzeDing(int x, int y) {
+    final g = haendeFrei ? _griffe[(x, y)] : null;
+    if (g == null) return;
+    if (!_istZu((x, y), g.nebenbei)) return tueNebenbei(g.nebenbei!, x, y);
+    if (!_auf.remove((x, y))) _auf.add((x, y));
   }
 }
