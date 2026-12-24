@@ -21,6 +21,7 @@ import 'package:mordakte/geschichte/geschichte.dart';
 import 'package:mordakte/party/skript.dart';
 import 'package:mordakte/puppenhaus/haeuser.dart';
 import 'package:mordakte/puppenhaus/nacht.dart';
+import 'package:mordakte/puppenhaus/tage.dart';
 import 'package:mordakte/stil/stil.dart' show RollFlaeche;
 import 'package:mordakte/tagesfall/tagesfall.dart';
 import 'package:mordakte_core/mordakte_core.dart';
@@ -60,11 +61,11 @@ void main() {
     if (geraete != null && !geraete.contains(geraet)) continue;
     final zoom = geraet == 'handy' ? 1.25 : 1.0;
 
-    /// Ein Motiv: [tun] baut die Seite auf, danach wird sie abgelichtet.
-    void motiv(String name, Future<void> Function(Werkbank w) tun) {
+    /// Ein Motiv: [tun] baut die Seite auf, danach wird sie abgelichtet. Mit [bogen] hat es seine eigene Größe.
+    void motiv(String name, Future<void> Function(Werkbank w) tun, {Size? bogen}) {
       if (nur != null && !nur.contains(name)) return;
       testWidgets('$geraet $name', (t) async {
-        final w = Werkbank(t, sprache, groesse: groesse, faktor: faktor, oben: oben, unten: unten);
+        final w = bogen == null ? Werkbank(t, sprache, groesse: groesse, faktor: faktor, oben: oben, unten: unten) : Werkbank(t, sprache, groesse: bogen, faktor: 1);
         await tun(w);
         await t.runAsync(() async {
           final b = await w.foto();
@@ -182,6 +183,17 @@ void main() {
       seite.karte!.setzeDich(seite.leben!.buero.steht.firstWhere((s) => s.moebel.id == 'sofa'));
       await w.laufe(const Duration(milliseconds: 1500));
     });
+    // Die Zeitung von morgens, noch ungelesen.
+    Future<void> zeitung(Werkbank w) async {
+      Nachtkalender.uhr = () => DateTime(2027, 1, 14, 8);
+      addTearDown(() => Nachtkalender.uhr = DateTime.now);
+      await w.seite(Routes.zeitung);
+      await w.laufe(const Duration(milliseconds: 1500));
+    }
+
+    motiv('zeitung', zeitung);
+    // Die ganze Titelseite für die Webseite.
+    if (geraet == 'handy') motiv('blatt', zeitung, bogen: const Size(1440, 1640));
     motiv('rollen', (w) => w.abend(const PartyDev(fall: 'schlosskeller', rollen: 6, bis: PartyPhase.rollen, salz: 'store')));
     motiv('anklage', (w) => w.abend(const PartyDev(fall: 'nachtexpress', rollen: 6, bis: PartyPhase.anklage, salz: 'store')));
   }
