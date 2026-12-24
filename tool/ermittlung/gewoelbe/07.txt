@@ -22,7 +22,7 @@ Diesmal ist es sehr klein. Es ist das kleinste Zeichen, das es gibt. Am Ende ein
 Hier hat es niemand hingesetzt.
 = Here nobody has put it.
 
-@personen burgwart=3.5/16.5 diyar=4.5/14.5 jonas=9.5/20.5 paulina=11.5/14.5 selin=2.5/18.5 amar=8.5/20.5 elif=an_der_festtafel derya=platz_derya kamil=14.5/18.5 adnan=am_punschkessel tomasz=12.5/14.5 annika=11.5/16.5 rojda=an_der_nische emre=12.5/18.5 merle=5.5/2.5 lejla=4.5/18.5 henrik=6.5/13.5 zofia=am_brunnen berfin=10.5/12.5 dino=platz_dino azad=an_der_fotowand
+@personen burgwart=3.5/16.5 diyar=4.5/14.5 jonas=9.5/20.5 paulina=11.5/14.5 selin=2.5/18.5 amar=8.5/20.5 elif=an_der_festtafel derya=platz_derya kamil=13.5/18.5 adnan=am_punschkessel tomasz=12.5/14.5 annika=12.5/16.5 rojda=an_der_nische emre=12.5/18.5 merle=5.5/2.5 lejla=4.5/18.5 henrik=6.5/13.5 zofia=am_brunnen berfin=10.5/12.5 dino=platz_dino azad=an_der_fotowand
 
 // ------------------------------------------------------------- Fakten
 @fakt gw_decke ding

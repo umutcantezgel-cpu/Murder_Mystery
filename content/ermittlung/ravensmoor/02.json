@@ -37,7 +37,10 @@
   "aerztin": "am_sekretaer",
   "witwe": "bei_witwe",
   "neffe": "am_kartentisch",
-  "anwalt": "bei_anwalt",
+  "anwalt": [
+   5.5,
+   4.5
+  ],
   "zofe": "bei_zofe",
   "koechin": "bei_koechin",
   "gaertner": [

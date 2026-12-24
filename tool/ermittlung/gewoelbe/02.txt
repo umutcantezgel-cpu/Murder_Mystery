@@ -683,7 +683,7 @@ rojda: So, Geburtstag. Geh zur Speisekammertür. Gleich spukt’s.
 = Right, birthday. Go to the pantry door. Any minute now, ghosts.
 Dann nimmt sie ihr Handy und geht allein durch die Turmtür. Tomasz kommt ihr entgegen, ohne Torte.
 = Then she takes her phone and goes through the tower door on her own. Tomasz comes the other way, without the cake.
-+personen merle=an_der_toilette jonas=an_der_dritten_zinne rojda=am_sicherungskasten tomasz=13.5/16.5 annika=14.5/13.5
++personen merle=an_der_toilette jonas=22.5/1.5 rojda=am_sicherungskasten tomasz=13.5/16.5 annika=14.5/13.5
 
 @ereignis knall wenn=m_am_loch zu=vor_eichentuer
 # Zwei vor zwölf

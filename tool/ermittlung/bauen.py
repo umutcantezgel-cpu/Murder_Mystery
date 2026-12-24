@@ -918,6 +918,26 @@ def minuten(k, en):
     return woerter, round(woerter / 170 + tun)
 
 
+# Wer auf der Kachel eines solchen Möbels steht, sitzt darauf (lib/game/scene/sitze.dart).
+SITZE = {'chair', 'armchair', 'sofa', 'seat', 'party_bank', 'bar_stool'}
+
+
+def stellungen(k, r):
+    """Steht jemand in einem Möbel oder genau auf einem anderen? Dann sieht man ihn nicht. Geht die Ereignisse in der Folge des Drehbuchs durch."""
+    orte = {o['id']: (o['x'], o['y']) for o in r['orte']} | {e['id']: (e['x'] + 0.5, e['y'] + 0.5) for e in r['einrichtung']}
+    voll = {(e['x'], e['y']): e['name'] for e in r['einrichtung'] if e.get('blockiert') and e['typ'] not in SITZE | {'rug'}}
+    f, lage = [], {}
+    for wann, neu in [('Am Anfang', k.get('personen', {}))] + [(f'Nach „{e["id"]}“', e.get('personen', {})) for e in k.get('ereignisse', [])]:
+        lage |= {p: tuple(o) if isinstance(o, list) else orte.get(o) for p, o in neu.items()}
+        for p in neu:
+            if not (o := lage[p]):
+                continue
+            if m := voll.get((int(o[0]), int(o[1]))):
+                f.append(f'{wann} steht „{p}“ in „{m}“ ({o[0]}/{o[1]})')
+            f += [f'{wann} stehen „{p}“ und „{q}“ aufeinander ({o[0]}/{o[1]})' for q, a in lage.items() if a and q != p and (q not in neu or q > p) and max(abs(a[0] - o[0]), abs(a[1] - o[1])) < 0.6]
+    return f
+
+
 def main():
     nur = sys.argv[1] if len(sys.argv) > 1 else None
     folge = json.loads((QUELLEN / 'reihenfolge.json').read_text(encoding='utf-8'))
@@ -948,6 +968,7 @@ def main():
         figuren = json.loads((ort / 'figuren.json').read_text(encoding='utf-8'))
         kennungen = {x['id'] for x in alle_figuren(figuren)}
         f = pruefe(k, orte, [x['rechteck'] for x in r['rooms']], dinge, kennungen, bleibende, id_ == nur)
+        f += stellungen(k, r)
         f += [f'Weder ein Raum noch ein Möbel: „{x}“' for x in k.get('verborgen', {}) if x not in {y['id'] for y in r['rooms'] + r['einrichtung']}]
         ids = {x for x in texte(k) if re.fullmatch(r'[a-z0-9_:.=|!]+', x)}
         f += [f'Text „{t}“ sieht aus wie eine Kennung' for t in d.en if t in ids]

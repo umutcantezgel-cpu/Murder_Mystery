@@ -3610,8 +3610,14 @@
      13.5
     ],
     "petersen": "am_gong",
-    "kubin": "an_der_saaltuer",
-    "marlies": "vor_reihe_eins"
+    "kubin": [
+     17.5,
+     15.5
+    ],
+    "marlies": [
+     14.5,
+     9.5
+    ]
    }
   },
   {
@@ -3653,7 +3659,10 @@
      19.5,
      15.5
     ],
-    "marlies": "vor_reihe_eins",
+    "marlies": [
+     14.5,
+     9.5
+    ],
     "pia": "am_ofen",
     "fatma": [
      18.5,
@@ -3807,7 +3816,10 @@
      15.5
     ],
     "petersen": "an_der_saaltuer",
-    "kubin": "im_mittelgang",
+    "kubin": [
+     16.5,
+     12.5
+    ],
     "milo": "am_saalfenster"
    }
   },
@@ -3876,7 +3888,10 @@
    "personen": {
     "mond": null,
     "quitt": "am_hollebett",
-    "pfannstiel": "am_ofen",
+    "pfannstiel": [
+     19.5,
+     3.5
+    ],
     "krall": "an_den_hebeln"
    }
   },
@@ -3968,7 +3983,10 @@
      10.5,
      20.5
     ],
-    "pia": "am_naehtisch",
+    "pia": [
+     3.5,
+     21.5
+    ],
     "fatma": "an_den_stangen",
     "brenner": "am_eingang",
     "milo": "am_stehtisch"

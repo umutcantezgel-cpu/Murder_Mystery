@@ -23,12 +23,14 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   test('Ortsbogen', () async {
     final ort = Platform.environment['ORT'] ?? 'detektei';
-    final basis = '${Platform.environment['BASIS'] ?? 'content/ermittlung/orte'}/$ort';
+    // Die Häuser der Akten liegen unter content/party, ihre Umgebung unter content/welt.
+    final akte = Directory('content/welt/$ort').existsSync();
+    final basis = '${Platform.environment['BASIS'] ?? (akte ? 'content/party' : 'content/ermittlung/orte')}/$ort';
     final offen = Platform.environment['OFFEN'] != null;
     final umgebung = Platform.environment['UMGEBUNG'] != null;
     Map<String, dynamic> lies(String p) => jsonDecode(File(p).readAsStringSync()) as Map<String, dynamic>;
     final g = RaumGraph.fromJson(lies('$basis/raeume.json'));
-    final welt = lies('$basis/welt.json');
+    final welt = lies(akte ? 'content/welt/$ort/welt.json' : '$basis/welt.json');
     final aussen = {...?(welt['aussen'] as List?)};
     final d = lies('$basis/setting.json')['darstellung'] as Map<String, dynamic>;
     final j = lies(d['vorlage'] as String);

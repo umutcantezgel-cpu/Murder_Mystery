@@ -4595,7 +4595,10 @@
    "zu": "mitte_der_halle",
    "personen": {
     "prange": "mitte_der_halle",
-    "sandig": "am_schwarzen_brett",
+    "sandig": [
+     18.5,
+     11.5
+    ],
     "yildiz": "am_haustelefon"
    }
   },
@@ -4771,7 +4774,10 @@
     "kessler": "an_der_kurbel",
     "holger": "an_der_physikbank",
     "walter": "am_skelett",
-    "prange": "am_lehrertisch",
+    "prange": [
+     24.5,
+     6.5
+    ],
     "sandig": "hinter_dem_direktorpult",
     "yildiz": "am_versuchstisch"
    }

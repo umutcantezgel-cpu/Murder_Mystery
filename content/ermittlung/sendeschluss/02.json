@@ -1563,7 +1563,10 @@
    "titel": "Neun Uhr",
    "zu": "am_beraterstuhl",
    "personen": {
-    "vera": "am_geraeuschetisch"
+    "vera": [
+     6.5,
+     14.5
+    ]
    }
   },
   {

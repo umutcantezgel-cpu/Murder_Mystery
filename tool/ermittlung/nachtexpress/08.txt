@@ -947,7 +947,7 @@ ich: Ganz. Und ich setze mich daneben.
 = All of it. And I'll sit down next to you.
 Sie nickt. Dann geht sie los, zwischen den beiden Uniformen. Jeder dritte Schritt ist ein wenig leichter. Aber nur ein wenig.
 = She nods. Then she sets off between the two uniforms. Every third step is a little lighter. But only a little.
-+personen singer=- secretary=- countess=24.5/9.5 doctor=25.5/12.5 waiter=26.5/9.5 student=22.5/10.5 watchmaker=26.5/11.5 conductor=22.5/9.5 nagl=23.5/9.5
++personen singer=- secretary=- countess=24.5/9.5 doctor=25.5/12.5 waiter=27.5/9.5 student=22.5/10.5 watchmaker=26.5/11.5 conductor=22.5/9.5 nagl=23.5/10.5
 @stelle schreibmaschinentisch wenn=ereignis:e_paris
 # Gretas Platz
 = Greta's seat

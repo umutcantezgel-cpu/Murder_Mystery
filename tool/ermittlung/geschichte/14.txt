@@ -563,7 +563,7 @@ walter: Und um zehn sagt er es allen. Da gebe ich ihm den Brief gleich hinterher
 = And at ten he’ll tell everybody. I’ll give him the letter straight afterwards. That’ll be nice.
 Du siehst zum runden Tisch. Der Mond ist schon fort. Nur ein bisschen Goldstaub liegt noch da.
 = You look over at the round table. The Moon has already gone. There is only a little gold dust left.
-+personen eule=- schneemann=- wetter=- umschlag=- overall=- scheitel=- mond=- sacht=am_kasten krall=an_der_schneemaschine pia=12.5/11.5 fatma=18.5/13.5 petersen=am_gong kubin=an_der_saaltuer marlies=vor_reihe_eins
++personen eule=- schneemann=- wetter=- umschlag=- overall=- scheitel=- mond=- sacht=am_kasten krall=an_der_schneemaschine pia=12.5/11.5 fatma=18.5/13.5 petersen=am_gong kubin=17.5/15.5 marlies=14.5/9.5
 @fakt f_uebrig14 gedanke
 # Der Mond muss der Intendant sein
 = The Moon must be the Director
@@ -617,7 +617,7 @@ milo: Hä?
 = Huh?
 walter: Und jetzt müsste doch der Intendant seine Rede halten. Zehn Uhr, Rede. Wo ist er denn?
 = And now the Director ought to be giving his speech. Ten o’clock, speech. So where is he?
-+personen mond=3.5/2.5 walter=im_mittelgang krall=an_der_schneemaschine sacht=am_kasten milo=buehnenmitte petersen=an_der_saaltuer kubin=19.5/15.5 marlies=vor_reihe_eins pia=am_ofen fatma=18.5/13.5
++personen mond=3.5/2.5 walter=im_mittelgang krall=an_der_schneemaschine sacht=am_kasten milo=buehnenmitte petersen=an_der_saaltuer kubin=19.5/15.5 marlies=14.5/9.5 pia=am_ofen fatma=18.5/13.5
 @fakt f_schnee_zehn14 ding
 # Schnee um zehn
 = Snow at ten
@@ -1650,7 +1650,7 @@ krall: Die ist für Schlüsse, die gut ausgehen.
 = That’s for endings that turn out well.
 pfannstiel: Ja.
 = Yes.
-+personen pfannstiel=am_hollebett mond=18.5/13.5 sacht=vor_reihe_eins fatma=12.5/11.5 marlies=19.5/15.5 petersen=an_der_saaltuer kubin=im_mittelgang milo=am_saalfenster
++personen pfannstiel=am_hollebett mond=18.5/13.5 sacht=vor_reihe_eins fatma=12.5/11.5 marlies=19.5/15.5 petersen=an_der_saaltuer kubin=16.5/12.5 milo=am_saalfenster
 
 @ziel z_kasten14 wenn=ereignis:seil14 fertig=ereignis:koenig14
 # Frau Sacht möchte einmal in der ersten Reihe sitzen. Setz du dich in den Souffleurkasten.
@@ -1744,7 +1744,7 @@ Es ist nicht der Text. Niemand flüstert ihnen etwas zu. Dann rückt der König 
 = Those aren’t the lines. Nobody whispers anything to them. Then the king moves over a little on Mother Holle’s bed.
 pfannstiel: Dann setz dich zu mir. Der Thron ist breiter, als er aussieht.
 = Then come and sit with me. The throne is wider than it looks.
-+personen mond=- quitt=am_hollebett pfannstiel=am_ofen krall=an_den_hebeln
++personen mond=- quitt=am_hollebett pfannstiel=19.5/3.5 krall=an_den_hebeln
 
 @ereignis krall_schneit14 wenn=ereignis:maskeab14,g_zb_krall_vorher
 # Nummer vier
@@ -1788,7 +1788,7 @@ Herr Kubin gibt Herrn Petersen den Kamm zurück. Herr Petersen gibt Herrn Kubin 
 = Mr. Kubin gives Mr. Petersen his comb back. Mr. Petersen gives Mr. Kubin the bag. “Günther was very brave,” he says.
 Da geht die Tür zum Markt auf. Frau Brenner kommt vom Dienst, mit Schnee auf den Schultern. Sie sucht Milo, sie findet ihn, und dann sieht sie, was er auf dem Kopf hat.
 = Then the door to the square opens. Mrs. Brenner has come from work, with snow on her shoulders. She looks for Milo, she finds him, and then she sees what is on his head.
-+personen pfannstiel=am_gong quitt=am_kuchen krall=an_der_garderobe sacht=an_der_bilderwand marlies=11.5/22.5 walter=an_der_kasse petersen=am_telefon kubin=10.5/20.5 pia=am_naehtisch fatma=an_den_stangen brenner=am_eingang milo=am_stehtisch
++personen pfannstiel=am_gong quitt=am_kuchen krall=an_der_garderobe sacht=an_der_bilderwand marlies=11.5/22.5 walter=an_der_kasse petersen=am_telefon kubin=10.5/20.5 pia=3.5/21.5 fatma=an_den_stangen brenner=am_eingang milo=am_stehtisch
 
 // ------------------------------------------------------------- Die Mütze
 @ziel z_muetze14 wenn=ereignis:mitternacht14 fertig=f_frieda14

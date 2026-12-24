@@ -84,7 +84,7 @@
   "elif": "an_der_festtafel",
   "derya": "platz_derya",
   "kamil": [
-   14.5,
+   13.5,
    18.5
   ],
   "adnan": "am_sicherungskasten",
@@ -93,7 +93,7 @@
    19.5
   ],
   "annika": [
-   11.5,
+   12.5,
    16.5
   ],
   "rojda": "an_der_nische",
@@ -1411,6 +1411,10 @@
   }
  ],
  "dinge": [
+  {
+   "id": "torhaus_tuer",
+   "stand": "offen"
+  },
   {
    "id": "waeschekorb",
    "zeilen": [

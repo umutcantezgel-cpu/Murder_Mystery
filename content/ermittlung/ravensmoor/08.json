@@ -2293,7 +2293,10 @@
     ],
     "aerztin": null,
     "witwe": "bei_witwe",
-    "koechin": "bei_koechin",
+    "koechin": [
+     21.5,
+     4.5
+    ],
     "neffe": "treffpunkt_salon"
    }
   }

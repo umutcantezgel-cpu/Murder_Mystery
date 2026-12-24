@@ -1002,7 +1002,7 @@ Milo strahlt so sehr, dass man die Lampe über den Leitungen ausschalten könnte
 = Milo is beaming so hard that you could switch off the lamp above the lines.
 milo: Es geht! Er hat gleich gefragt!
 = It works! He asked straight away!
-+personen rosi=19.5/14.5 hedda=3.5/4.5 schneider=am_tischende burgwart=hinter_stuhl_drei merle=hinter_stuhl_vier swantje=hinter_stuhl_fuenf fatma=hinter_stuhl_sieben frank=studiotuer
++personen rosi=19.5/14.5 hedda=4.5/5.5 schneider=am_tischende burgwart=hinter_stuhl_drei merle=hinter_stuhl_vier swantje=hinter_stuhl_fuenf fatma=hinter_stuhl_sieben frank=studiotuer
 
 // ----- Station drei im Saal
 @gespraech wachsmuth wenn=ereignis:abend10
@@ -1502,7 +1502,7 @@ Acht Gesichter sehen dich an. „Ja“, sagt Frank langsam. „Das wissen wir.�
 = Say nothing, and watch.
 Du siehst hin. Frank geht zuerst, dann Fatma, dann alle anderen, jeder in eine andere Richtung. Du hättest etwas sagen können. Auf deinem Zettel steht jetzt sehr genau, wer wohin gegangen ist. So hat es bei Greta Falk auch einmal angefangen.
 = You watch. Frank goes first, then Fatma, then all the others, each in a different direction. You could have said something. Your notes now say very precisely who went where. That is how it once began for Greta Falk, too.
-+personen hedda=3.5/4.5 schneider=an_der_deckentruhe fatma=an_maschine_drei burgwart=am_ofen merle=26.5/5.5 frank=am_gelaender swantje=25.5/12.5 enzo=am_pappkamin marlies=hinter_stuhl_zwei
++personen hedda=4.5/5.5 schneider=an_der_deckentruhe fatma=an_maschine_drei burgwart=am_ofen merle=26.5/5.5 frank=am_gelaender swantje=25.5/12.5 enzo=am_pappkamin marlies=hinter_stuhl_zwei
 
 @stelle lautsprecher10 ort=studiotuer wenn=ereignis:lesen10,!ereignis:kommen10
 # Der Lautsprecher über der Tür
@@ -2799,7 +2799,7 @@ Er fragt den Stuhl. Er wartet sogar kurz. Dann klappt er ihn auf, mit zwei Finge
 = He is asking the chair. He even waits for a moment. Then he opens it, with two fingers, and it doesn’t so much as squeak.
 schneider: Na also. Man muss nur ordentlich mit ihnen reden.
 = There you are. You only have to talk to them properly.
-+personen petersen=16.5/19.5 sommerfeld=17.5/19.5 walter=an_der_waage nothnagel=im_gang yilmaz=hinten_links habicht=am_klavier_studio hedda=3.5/4.5
++personen petersen=16.5/18.5 sommerfeld=17.5/19.5 walter=an_der_waage nothnagel=im_gang yilmaz=hinten_links habicht=am_klavier_studio hedda=3.5/4.5
 
 // ----- Zehn vor elf
 @ziel z_waage10 wenn=ereignis:hundert10 fertig=ereignis:rueckseite10

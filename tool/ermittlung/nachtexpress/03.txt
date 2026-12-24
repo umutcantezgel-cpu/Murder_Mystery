@@ -15,7 +15,7 @@ Du hast acht Aussagen in deinem Buch. Eine davon stammt von einem Mann, dessen H
 Denn der Nachttee war das Letzte, was jemand Viktor Lindqvist gebracht hat. Und du willst wissen, was damit war.
 = Because the bedtime tea was the last thing anyone brought Viktor Lindqvist. And you want to know what happened to it.
 
-@personen waiter=bordkueche secretary=neben_der_schreibmaschine conductor=im_gepaeckwagen countess=beim_sessel singer=neben_dem_klavier doctor=am_salonende watchmaker=am_wagenende student=24.5/3.5
+@personen waiter=bordkueche secretary=neben_der_schreibmaschine conductor=im_gepaeckwagen countess=beim_sessel singer=neben_dem_klavier doctor=am_salonende watchmaker=am_wagenende student=23.5/4.5
 @neu nagl coat=#3E5A46 skin=#eac0a0 hair=#c9a25a hat=cap build=tall outfit=suit gender=m
 # Nagl
 = Nagl
