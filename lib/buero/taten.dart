@@ -81,6 +81,7 @@ class Aktenlage {
     'gemeinsam' => [(text: l.buero_zu_gemeinsam, icon: Icons.groups_rounded, ziel: Routes.gemeinsam)],
     'sammlung' => [(text: l.buero_zu_sammlung, icon: Icons.style_rounded, ziel: Routes.sammlung)],
     'puppenhaus' => [(text: l.buero_zu_puppenhaus, icon: Icons.cottage_rounded, ziel: Routes.puppenhaus)],
+    'zeitung' => [(text: l.zeitung_lesen, icon: Icons.newspaper_rounded, ziel: '${Routes.zeitung}?aus=buero')],
     'kabinett' => [(text: l.buero_zu_kabinett, icon: Icons.extension_rounded, ziel: Routes.kabinett)],
     'hinaus' => [
       (text: l.buero_zu_altstadt, icon: Icons.location_city_rounded, ziel: Routes.altstadt),

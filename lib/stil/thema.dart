@@ -237,6 +237,17 @@ class AkteStil {
     sigel: 'RK',
   );
 
+  /// Der Laternenbote: Papier unter einer Straßenlaterne, ringsum blaue Stunde.
+  static const zeitung = AkteStil(
+    id: 'zeitung',
+    akzent: Color(0xFFF0C04E),
+    akzentHell: Color(0xFFFFE7A8),
+    hintergrund: Color(0xFF2E4356),
+    nacht: Color(0xFF0B1118),
+    signal: Color(0xFFC23A2B),
+    sigel: 'LB',
+  );
+
   /// Nachteinsätze: Mondblau, und irgendwo brennt noch Licht.
   static const nachteinsatz = AkteStil(
     id: 'nacht',
@@ -362,6 +373,7 @@ class AkteStil {
         'puppenhaus' => puppenhaus,
         'buero' => buero,
         'kabinett' => kabinett,
+        'zeitung' => zeitung,
         _ => kerzenmessing,
       };
 

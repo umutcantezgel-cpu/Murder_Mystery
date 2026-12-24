@@ -11766,4 +11766,234 @@ class LDe extends L {
   String kab_mehr(int n) {
     return 'Weitere Karten ($n)';
   }
+
+  @override
+  String get zeitung_kw_richtig => 'Alles, was dasteht, stimmt.';
+
+  @override
+  String zeitung_kw_falsch(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Buchstaben stimmen nicht.',
+      one: 'Ein Buchstabe stimmt nicht.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String zeitung_kw_gitter(int g, int n) {
+    return 'Kreuzworträtsel, $g von $n Wörtern gelöst';
+  }
+
+  @override
+  String zeitung_kw_stand(int g, int n) {
+    return '$g von $n Wörtern';
+  }
+
+  @override
+  String get zeitung_kw_buchstabe => 'Buchstabe zeigen';
+
+  @override
+  String get zeitung_kw_pruefen => 'Prüfen';
+
+  @override
+  String get zeitung_kw_quer => 'Waagerecht';
+
+  @override
+  String get zeitung_kw_runter => 'Senkrecht';
+
+  @override
+  String get zeitung_kw_davor => 'Hinweis davor';
+
+  @override
+  String get zeitung_kw_danach => 'Nächster Hinweis';
+
+  @override
+  String zeitung_kw_laenge(int n) {
+    return '($n)';
+  }
+
+  @override
+  String get zeitung_kw_loesung => 'Lösungswort';
+
+  @override
+  String get zeitung_kw_loeschen => 'Buchstabe löschen';
+
+  @override
+  String get zeitung_bild_original => 'Original';
+
+  @override
+  String get zeitung_bild_faelschung => 'Fälschung';
+
+  @override
+  String zeitung_bild_stand(int g, int n) {
+    return '$g von $n Unterschieden';
+  }
+
+  @override
+  String get zeitung_bild_hilfe => 'Ungefähr zeigen';
+
+  @override
+  String get zeitung_titel => 'Der Laternenbote';
+
+  @override
+  String get zeitung_motto => 'Die Zeitung für alle, die abends noch wach sind';
+
+  @override
+  String zeitung_nummer(int n) {
+    return 'Nummer $n';
+  }
+
+  @override
+  String get zeitung_preis => 'Preis: ein bisschen Zeit';
+
+  @override
+  String get zeitung_kurz => 'Kurz gemeldet';
+
+  @override
+  String get zeitung_detektei => 'Aus der Detektei';
+
+  @override
+  String get zeitung_rat => 'Fräulein Zwick rät';
+
+  @override
+  String get zeitung_wetter => 'Das Wetter';
+
+  @override
+  String get zeitung_kw_titel => 'Kreuzworträtsel';
+
+  @override
+  String zeitung_kw_text(int n) {
+    return '$n Wörter und ein Lösungswort';
+  }
+
+  @override
+  String get zeitung_kw_weiter => 'Angefangen. Der Stift liegt noch da.';
+
+  @override
+  String get zeitung_bild_titel => 'Original und Fälschung';
+
+  @override
+  String zeitung_bild_text(int n) {
+    return 'Im zweiten Bild stimmen $n Dinge nicht.';
+  }
+
+  @override
+  String zeitung_bild_gefunden(int n) {
+    return 'Alle $n Unterschiede gefunden. Dir macht so schnell keiner etwas vor.';
+  }
+
+  @override
+  String get zeitung_scheine => 'Heute auch noch';
+
+  @override
+  String get zeitung_schein_fall => 'Ein kleiner Fall, in zehn Minuten gelöst';
+
+  @override
+  String get zeitung_schein_nacht =>
+      'Ein Haus, eine Uhr, eine Frage: Wer war wo?';
+
+  @override
+  String get zeitung_schein_runde => 'Fünf Aufgaben, für alle dieselben';
+
+  @override
+  String get zeitung_schein_da => 'Für heute eingelöst';
+
+  @override
+  String get zeitung_anzeigen => 'Kleinanzeigen';
+
+  @override
+  String get zeitung_anzeigen_text =>
+      'Gefällt dir eine? Antippen schneidet sie aus.';
+
+  @override
+  String get zeitung_ausschneiden => 'Ausschneiden';
+
+  @override
+  String get zeitung_loch => 'Hier hast du eine Anzeige ausgeschnitten.';
+
+  @override
+  String get zeitung_mappe => 'Schnipselmappe';
+
+  @override
+  String zeitung_mappe_stand(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Schnipselmappe, $n Anzeigen',
+      one: 'Schnipselmappe, 1 Anzeige',
+      zero: 'Schnipselmappe, noch leer',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String zeitung_mappe_text(int n, int m) {
+    return '$n von $m Anzeigen aus dem Laternenboten, alle selbst ausgeschnitten.';
+  }
+
+  @override
+  String get zeitung_gestern => 'Auflösung von gestern';
+
+  @override
+  String get zeitung_gestern_dreh =>
+      'Die Auflösung von gestern steht auf dem Kopf. Antippen dreht sie um.';
+
+  @override
+  String get zeitung_stapel => 'Was noch herumliegt';
+
+  @override
+  String get zeitung_heute => 'Heute';
+
+  @override
+  String zeitung_stapel_stand(int n) {
+    return '$n von 2 Rätseln gelöst';
+  }
+
+  @override
+  String get zeitung_zur_titelseite => 'Zur Titelseite';
+
+  @override
+  String zeitung_serie(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Tage',
+      one: '1 Tag',
+    );
+    return '$_temp0 in Folge gelesen';
+  }
+
+  @override
+  String zeitung_teilen(String datum) {
+    return 'Mordakte, Der Laternenbote vom $datum:';
+  }
+
+  @override
+  String get zeitung_unter =>
+      'Jeden Tag frisch: Kreuzworträtsel, Suchbild und alles, was in der Altstadt schiefgegangen ist.';
+
+  @override
+  String get zeitung_marke => 'Täglich';
+
+  @override
+  String get zeitung_lesen => 'Zeitung lesen';
+
+  @override
+  String get zeitung_gelesen => 'Heute gelesen';
+
+  @override
+  String get abzeichen_abonnent => 'Stammabo';
+
+  @override
+  String get abzeichen_abonnent_text =>
+      'Löse an zehn Tagen beide Rätsel im Laternenboten.';
+
+  @override
+  String get abzeichen_schnipsel => 'Spitze Schere';
+
+  @override
+  String get abzeichen_schnipsel_text =>
+      'Schneide fünfundzwanzig Kleinanzeigen aus dem Laternenboten aus.';
 }

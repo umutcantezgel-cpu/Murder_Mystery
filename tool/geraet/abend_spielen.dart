@@ -279,7 +279,12 @@ class _Spieler {
       ('pause', () => _knopf(_l.abend_abbrechen_nein), null),
       ('pause-oeffnen', () => pausiert || _knopf(_l.party_zug_werfen).evaluate().isEmpty ? _nichts : _pauseKnopf(), () async => pausiert = true),
       ('befragung', () => _kennung('befragung-frage-', '-0'), null),
-      ('befragung-antwort', () => find.byType(VerhoerSzene).evaluate().isEmpty ? _nichts : _knopf(_text('ui.allgemein.zurueck')), null),
+      // Ist noch jemand zu wählen, heißt der Knopf nach der Antwort „Nächste Person wählen“, sonst „Zurück“.
+      ('befragung-antwort', () => switch (find.byKey(const ValueKey('befragung-naechste'))) {
+        _ when find.byType(VerhoerSzene).evaluate().isEmpty => _nichts,
+        final f when f.evaluate().isNotEmpty => f,
+        _ => _knopf(_text('ui.allgemein.zurueck')),
+      }, null),
       // Im Gespräch: antworten, eine Lüge im Gesicht lesen, schweigen.
       ('gespraech-zuhoeren', () => find.byKey(const Key('befragen-zuhoeren')), null),
       ('gespraech-weiter', () => find.byKey(const Key('befragen-weiter')), null),

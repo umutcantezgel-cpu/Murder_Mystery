@@ -7,6 +7,7 @@ import 'package:mordakte_core/runden.dart' show AbendErgebnis, KartenKatalog, Ti
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../kabinett/stand.dart';
+import '../zeitung/stand.dart';
 import 'gaesteliste.dart';
 import 'progression.dart';
 
@@ -426,6 +427,8 @@ class MetaStore extends ChangeNotifier {
   /// Bestes Ergebnis eines abgeschlossenen Ermittlungskapitels (`ravensmoor_01`), `null` ohne Abschluss.
   ({int sterne, int minuten})? ermittlungFertig(String kapitel) => _ermittlungen[kapitel];
 
+  Set<String> get geloesteKapitel => {..._ermittlungen.keys};
+
   /// Was in einem gelösten Kapitel mit wem gesprochen wurde (`Kartei.mitschrift`); `null` ohne Mitschrift.
   Set<String>? protokoll(String kapitel) => switch (_get('protokoll.$kapitel')) {
         null || '' => null,
@@ -609,7 +612,13 @@ class MetaStore extends ChangeNotifier {
     notifyListeners();
   });
 
-  /// Alle Sterne aus Kapiteln, Nachteinsätzen, Beschattungen, dem Puppenhaus und dem Rätselkabinett. Jeder richtig
+  /// Der Laternenbote: gelöste Rätsel je Tag und angefangene Gitter.
+  Zeitungsstand get zeitung => Zeitungsstand(switch (_get('zeitung')) { null || '' => const {}, final v => (jsonDecode(v) as Map).cast() }, (stand) {
+    _put('zeitung', jsonEncode(stand));
+    notifyListeners();
+  });
+
+  /// Alle Sterne aus Kapiteln, Nachteinsätzen, Beschattungen, Puppenhaus, Rätselkabinett und Zeitung. Jeder richtig
   /// gelöste Fall des Tages, jeder überzeugte Stuhl vor Gericht und jeder Gefallen in der Altstadt zählt einen dazu.
   int get sterneGesamt {
     return [
@@ -621,6 +630,7 @@ class MetaStore extends ChangeNotifier {
       for (final akte in _kennungen('gericht.')) stuehle(akte) ?? 0,
       (altstadt?['erledigt'] as List? ?? const []).length,
       kabinett.sterne,
+      zeitung.sterne,
     ].fold(0, (n, s) => n + s);
   }
 

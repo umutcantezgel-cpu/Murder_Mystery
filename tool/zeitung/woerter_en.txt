@@ -1,0 +1,511 @@
+# Words and clues for the crossword in The Lantern (English edition).
+# One line per word: word | clue. Three to nine squares. No digits, no dashes, eighty characters at most.
+# The clue must be true even when it smiles. Give nothing away from the cases. British spelling.
+clock | Runs all day and never leaves the wall
+ice | Melts faster than you can share it
+tea | Best answer to almost any question
+hat | Sits on your head and gets tipped as a greeting
+red | At this colour everyone stops
+ear | Listens in, even through the door
+gate | A garden's front door
+wheel | Goes round and still gets somewhere
+never | The opposite of always
+arm | Has an elbow in the middle
+yard | Lives behind the house and knows every bicycle
+way | Where there is a will, there is one
+day | Ends with the evening
+lake | Water with a shore all the way round
+cow | Stands in a meadow, thinking for a long time
+deer | Shy animal at the edge of the wood
+nerve | You need some of it before the first step
+advice | Gladly given and rarely taken
+train | Leaves just as you arrive
+bus | Comes late, and then two at once
+old | Like files, cheese and good friends
+new | Still has its price tag on
+gran | Mother's mother, usually with biscuits
+fun | Time flies when you are having it
+oath | You swear it in court
+lid | Every pot has one that fits
+eye | Private, when it belongs to a detective
+narrow | Not wide, like a secret passage
+eleven | One more than ten
+zoo | Where the lion and the penguin share a street
+praise | Costs nothing, and people save it anyway
+quay | Where ships tie up
+dew | Morning water on the grass
+bath | The phone rings as soon as you are in it
+abbot | In charge of a monastery
+may | The month after April
+ore | Rock with metal in it
+ode | Solemn poem
+eel | Slippery fish, hard to hold on to
+egg | Laid by a hen and hidden at Easter
+raffle | Buy a ticket and hope for the teddy bear
+fairy | Grants three wishes, usually with small print
+sieve | Keeps the pasta and lets the water go
+owl | Bird on the night shift
+file | Thick, dusty and full of answers
+trail | Leads away from the scene
+thief | Likes to take, never asks
+money | Does not grow on trees
+boat | The ship's little brother
+moon | Shines at night with borrowed light
+lens | Makes small things big and suspects nervous
+roof | Keeps the rain out, most of the time
+door | Open, shut or just a crack
+rope | Holds the climber and the tent
+house | Has walls, windows and neighbours
+mouse | Lives behind the skirting board
+cat | Behaves as if the flat were hers
+dog | Is delighted when you come back from the letterbox
+donkey | Has long ears and a will of its own
+duck | Swims on the pond, and what you do under a low door
+goose | Honks and guards the farmyard
+hare | Lost a race to a tortoise
+wolf | Turns up as a grandmother in the story
+bear | Likes honey and long winters
+lion | Wears a mane and yawns a lot
+tiger | Big cat in a striped jumper
+ape | Swings through the trees
+bee | Busy, striped and sweet in the end
+wasp | Comes to the picnic without an invitation
+raven | Black bird at the Tower of London
+fish | Breathes under water
+shark | You see the fin first
+whale | Big as a bus and still not a fish
+seal | Lies on the beach or on the back of a letter
+gull | Takes your chips out of your hand
+robin | Small bird with a red breast on Christmas cards
+magpie | Black and white bird with an eye for shiny things
+stork | Is said to deliver babies
+frog | Gets kissed in fairy tales
+toad | Bumpy cousin of the frog
+flea | Jumps higher than you would think
+moth | Flies into the light and eats your jumper
+spider | Builds in the corner and waits
+stag | Wears antlers and sheds them every year
+fox | Red, clever and often under suspicion
+badger | Digs at night and has a striped face
+horse | Has hooves and can be bribed with apples
+hen | Lays something round and tells everyone
+camel | Carries its hump through the desert
+snail | Travels with its house
+worm | Lives underground and fears the early bird
+ant | Carries more than it weighs
+beetle | Crawls about in shiny armour
+rose | Lovely, but with thorns
+tulip | Comes in spring, and famously from Holland
+daisy | Small white flower for making chains
+moss | A rolling stone gathers none
+fern | Green fronds in the shade
+oak | Patient tree with acorns
+birch | Tree with white bark
+elm | Tree, and a street with bad dreams
+pine | Tree with needles and cones
+maple | Tree with a leaf on Canada's flag
+apple | One a day keeps the doctor away
+pear | Fruit that goes well with cheese
+cherry | Sits on top of the cake
+plum | Fruit, and a professor in a famous board game
+nut | Hard shell, needs a cracker
+carrot | Orange, crunchy and popular with rabbits
+onion | Makes every cook cry
+cabbage | Vegetable that comes by the head
+pea | One of them ruined a princess's sleep
+bean | Comes in green, broad and coffee
+lentil | Small round thing in the soup
+salad | Leaves on a plate
+cucumber | Proverbially cool
+tomato | Red, and strictly speaking a berry
+bread | Goes stale if it waits too long
+cheese | Sometimes has holes, always has a smell
+soup | Eaten with a spoon and never with a fork
+cake | Vanishes from offices between three and four
+biscuit | Leaves crumbs as evidence
+honey | Sweet, golden and made by bees
+salt | Always missing, or too much
+pepper | Makes soups and noses tingle
+mustard | Yellow, hot and a colonel in a famous board game
+milk | Boils over the moment you look away
+cocoa | Hot drink for a cold evening
+coffee | Keeps detectives awake
+juice | Fruit you can drink
+sugar | Makes tea sweet and children lively
+flour | Dusty stuff on the baker's apron
+cup | Has a handle and a saucer
+plate | Flat, round and nobody's job after dinner
+fork | Has prongs and joins you for dinner
+spoon | It ran away with the dish
+knife | Cuts the bread
+pan | The fried egg's home
+kettle | Whistles when it is ready
+jug | Has a handle and a lip but never speaks
+glass | See through it, sweep it up
+tin | Hard to open without an opener
+basket | Do not put all your eggs in it
+table | Has four legs and never walks
+chair | The one you sit on is the one that wobbles
+sofa | Where coins and afternoons disappear
+bed | Made in the morning, undone at night
+lamp | Gives light when asked
+shelf | Holds the books and bends politely
+mirror | Shows everyone who looks and tells on nobody
+carpet | Things get swept under it
+pillow | Soft, and a must on Sundays
+blanket | Warm thing over your knees
+wall | Sometimes has ears
+cellar | Down there, cool and full of things from the past
+stairs | They always creak on the same step
+window | Where the most attentive neighbour sits
+balcony | A garden for people without a garden
+garden | Home to lettuce and gnomes
+fence | Where you talk to the neighbours, and who buys stolen goods
+oven | Hot place for a pie
+chimney | Father Christmas's front door
+broom | Sweeps, and only flies in stories
+bucket | Stands where the roof leaks
+ladder | Leans on the wall and leads up
+hammer | Hits the nail, sometimes the thumb
+nail | In the wall or on your finger
+saw | Has teeth and likes wood
+scissors | Cut paper and lose to stone
+needle | Likes to vanish in haystacks
+thread | You lose it while telling a story
+button | Missing from the coat and found at the scene
+coat | No detective leaves home without it
+scarf | Something warm around the neck
+sock | Often comes back from the wash alone
+shoe | Pinches, and always somewhere else
+boot | Leaves the best print in the mud
+trousers | Have two legs but do not walk alone
+skirt | Worn by a dancer, or what you do round a problem
+dress | Rustles at the ball
+belt | Holds up what would slip down
+glasses | You look for them while wearing them
+bag | Everything is in it except what you need
+ring | Round, golden and rarely without a story
+necklace | Goes round the neck and into the safe
+pearl | Grows in an oyster
+crown | Sits on a king or on a tooth
+umbrella | Stays on the bus as soon as the sun is out
+suitcase | Travels with you and sometimes arrives elsewhere
+letter | One of twenty six, or something from the postman
+stamp | Small picture that travels the world in a corner
+ink | Blue, wet and never comes out of the shirt
+quill | People used to write with this feather
+pencil | Never next to the telephone
+paper | You are reading one
+book | Keeps many people awake for just one more chapter
+page | Turn it and read on
+note | Small, yellow and full of good intentions
+map | Shows the way and never folds back
+word | Mum's the one
+rhyme | House and mouse make one
+novel | Thick book in which almost everything is made up
+crime | Does not pay, they say
+puzzle | You are sitting in front of one
+question | Has a hook at the end
+lie | Has short legs in some languages
+witness | Saw something, but only from behind
+alibi | With it, you did not do it
+motive | The reason for the deed
+culprit | You look for this person until the last page
+loot | What the thief carries off
+proof | Turns a hunch into a case
+clue | A small hint, like this one
+scene | The part of a play where it happened
+find | What you discover
+police | Come with a blue light
+judge | Wears a robe and has the last word
+lawyer | Speaks for others in court
+verdict | Comes at the end of the trial
+cell | Room with bars and house rules
+lock | Needs a key or some patience
+bolt | Slide it across when nobody is to come in
+key | Opens doors and lies under the mat
+safe | Heavy, made of steel and hopefully full
+secret | Only one person knows it, two at most
+mask | Worn at a ball and in a bank raid
+disguise | Sunglasses and a false beard
+beard | Hangs from a chin
+detective | Follows every trail, even the wrong one
+sleuth | Old word for someone who snoops for a living
+inspector | Police rank with a coat and a sigh
+suspect | Could have done it
+arrest | Happens near the end with handcuffs
+handcuffs | Bracelets nobody wants
+theft | Taking what is not yours
+photo | Holds on to a moment
+camera | Sees everything once the cap is off
+film | Shown at the cinema
+cinema | Dark room with popcorn
+stage | Where people pretend on purpose
+theatre | A house with a curtain and applause
+opera | People sing here, even while dying
+choir | Many voices, one of them too loud
+song | Three verses and a chorus
+violin | Small string instrument held under the chin
+piano | Has black and white keys and opens no door
+flute | You blow across it
+drum | Loud, round and unpopular with neighbours
+harp | Instrument for angels
+organ | Large instrument with pipes
+radio | Speaks from the kitchen
+waltz | Dance in three four time
+tango | It takes two to do it
+dance | Moving to music
+ball | Rolls on the grass or takes place in evening dress
+chess | A game for two kings
+queen | The most powerful piece on the board
+rook | Stands in the corner in chess
+knight | Moves in an L and rattles when he walks
+bishop | Moves diagonally
+pawn | The smallest piece on the board
+dice | Have six sides and no idea of justice
+joker | The card that may be anything
+doll | Lives in the doll's house and says nothing
+kite | Goes up on a string in the autumn
+chalk | Squeaks on the board
+school | Has long corridors and short breaks
+teacher | Asks things they have known for ages
+break | The best part of the school day
+market | A square with stalls and loud voices
+shop | Where the bell rings above the door
+till | Where the money goes in the shop
+price | What it says on the tag
+coin | Has two sides
+bank | Where you save, or the edge of a river
+post | Comes through the letterbox
+office | Where you take a number and wait
+mayor | Runs the town and cuts the ribbons
+church | Has a tower and bells
+bell | Strikes the hour
+museum | Please do not touch
+hotel | Where someone else makes the bed
+guest | Comes to visit and praises the cake
+cook | Too many of them spoil the broth
+waiter | Comes when your mouth is full
+baker | Gets up when others go to bed
+gardener | Works with roses and is always under suspicion
+butler | Opens the door and knows more than he says
+pilot | Sits at the very front of the plane
+captain | Last to leave the ship
+sailor | Scrubs the deck and ties knots
+pirate | Has a ship but no papers
+anchor | Holds the ship in place
+sail | Catches the wind
+mast | Stands upright on the ship
+harbour | Where ships may sleep
+island | Water all around
+beach | Sand all the way into the sandwiches
+tide | Goes out and always comes back
+wave | Rolls in, or what you do from the platform
+shore | Where the sea stops
+river | Runs but never walks
+bridge | Crosses the water without getting wet
+ferry | Ship that always goes the same way
+pond | A small lake with ducks
+hill | Jack and Jill went up it
+valley | Lies between the mountains
+forest | Many trees and a cuckoo
+meadow | Green, with daisies
+field | Where corn grows and scarecrows stand
+village | Small, and everyone knows everyone
+town | More than a village, less than a city
+city | Many houses, few parking spaces
+street | Has houses on both sides
+alley | Narrow, dark and good for disappearing
+park | Home to benches and pigeons
+pigeon | Grey bird that loves railway stations
+station | Where you wait for announcements
+track | What the train runs on
+car | Has four wheels and nowhere to park
+taxi | A car with a meter
+tram | Runs on rails through the town
+tunnel | Dark for a moment, then scenery again
+journey | Begins with a suitcase on the bed
+sun | Shines while you are at the office
+rain | Turns footprints into puddles
+puddle | Where children and boots meet
+snow | Tells you who was at the house last night
+hail | Rain in a bad mood
+fog | Makes every lamp post look suspicious
+wind | Turns umbrellas inside out
+storm | Wind that means it
+cloud | Floats, and sometimes looks like a sheep
+thunder | Grumbles along behind the lightning
+frost | Paints flowers on the window
+star | Falls, and you make a wish
+sky | Up there, usually grey
+earth | Our planet, and the stuff in the flowerpot
+mars | The red planet
+comet | Has a tail but does not wag it
+night | When all cats are grey
+evening | Begins when work is over
+morning | Always comes too early
+noon | When the hands of the clock both point up
+monday | Only Tuesday likes it
+week | Has seven days and feels like five Mondays
+month | Twelve of them make a year
+year | Starts with a bang
+winter | The season for lost gloves
+summer | The season for ice cream on sleeves
+autumn | The season for leaves and lost umbrellas
+spring | The season for sneezing, or a metal coil
+easter | Somebody hides eggs
+advent | Four candles, one after another
+candle | Gets shorter while it works
+angel | Has wings and sits on top of the tree
+gnome | Small, with a pointed hat, lives in the garden
+giant | Lives at the top of the beanstalk
+witch | Lives in the gingerbread house
+ghost | Haunts the castle and never dusts
+king | Sits on the throne
+prince | Waits for the old man to get up
+castle | Old walls with a drawbridge
+sword | Long blade from the armoury
+helmet | Protects the head
+armour | Suit that never needs ironing
+treasure | Lies under the cross on the map
+gold | Glitters, but not everything that glitters is
+silver | Shines in second place
+iron | Strike it while it is hot
+stone | Heavy in the pocket and beats scissors
+sand | Runs through the hourglass
+clay | Sticks to the boot and gives away the route
+wood | Burns in the stove and creaks in the stairs
+leather | What shoes and old armchairs are made of
+wool | Starts on a sheep and ends as a jumper
+silk | Fine cloth made by a worm
+velvet | Soft cloth for curtains
+nose | In the middle of your face and sometimes in other people's business
+mouth | Better kept shut if you know something
+tooth | It is sweet if you like cake
+hand | One washes the other
+finger | Its print is one of a kind
+thumb | The short one on the hand
+knee | Halfway up the leg
+foot | At the end of the leg, or twelve inches
+toe | Finds every bed frame in the dark
+heart | Beats faster when the stairs creak
+head | Two are better than one
+hair | Always turns up in the soup
+comb | Has teeth and never bites
+soap | Gets smaller the cleaner you get
+doctor | Says open wide
+pill | Small, round and hard to swallow
+father | Knows the worst jokes
+mother | Knows where the socks are
+brother | Same surname, bigger helping of pudding
+aunt | Your mother's sister
+uncle | Your father's brother
+niece | Your sister's daughter
+baby | Sleeps when everyone else is awake
+friend | Turns up even when you are moving house
+enemy | You do not have tea with this one
+neighbour | Borrows eggs and brings news
+party | With streamers, and somebody sweeps the next day
+kiss | Comes just before the credits
+love | Is said to be blind, and means nil in tennis
+luck | Lives in a clover with four leaves
+envy | Goes green
+anger | Great rage in five letters
+fear | Makes you walk faster in the cellar
+calm | Comes before the storm
+noise | Usually comes from upstairs
+dream | Half forgotten by the time you wake
+sleep | You look for it at three in the morning
+idea | Arrives in the shower
+plan | You have one until something comes up
+mistake | You learn from it
+trick | The magician will not tell you how it is done
+magic | Hat, wand and rabbit
+echo | Answers back, but only with your own words
+shadow | Follows everyone as soon as it is light
+light | Always goes out too early in the stairwell
+paint | Goes from the pot to the wall
+picture | Hangs crooked
+frame | Goes round the picture
+brush | Good for painting and for finding prints
+atlas | Thick book full of countries
+globe | The world, for spinning
+italy | Country shaped like a boot
+rome | Where all roads lead
+paris | City with the Eiffel Tower
+london | Where you find Big Ben
+vienna | City of waltzes and coffee houses
+berlin | German capital with a bear on its coat of arms
+prague | City on the Vltava
+oslo | Capital of Norway
+nile | Long river in Egypt
+thames | River through London
+rhine | Flows past Cologne
+alps | Mountains with cowbells
+africa | Continent with giraffes
+oasis | Green spot in the desert
+desert | A lot of sand and no bucket
+palm | Tree on the postcard, or the inside of your hand
+igloo | House made of snow
+tent | A house you can roll up
+raft | Vessel made of logs
+canoe | Slim boat with a paddle
+oar | Moves the boat and the back muscles
+rocket | Flies to the moon, or a salad leaf
+engine | Hums under the bonnet
+brake | Stops the bicycle
+horn | Only ever used by the driver behind you
+sign | Says where you must not park
+wire | Thin metal, popular with birds
+cable | Ties itself in knots in the drawer
+telephone | Rings as soon as you are in the bath
+parcel | Is left with the neighbours
+crate | Wooden box with a secret
+cord | Thick string on the curtain
+knot | Only comes undone if you do not pull
+net | Catches fish or tennis balls
+rice | Small grains thrown at weddings
+noodle | Long, and slips off the fork
+mushroom | Has a cap but no head
+harvest | After it the field is empty
+tenor | High male voice in the opera
+aria | A song in an opera
+solo | All on your own
+trio | Three who play together
+duet | Two who sing together
+era | A long stretch of history
+antique | Old, and expensive because of it
+heir | Gets something when the aunt was fond of them
+will | The last one is read out by a solicitor
+baron | Nobleman with a smaller castle
+duke | Nobleman just below a prince
+avenue | Street with trees on both sides
+floor | Where everything lands
+aroma | Pleasant smell
+haste | Makes waste
+goal | Somewhere between two posts
+start | Where the race begins
+winner | Stands at the very top of the steps
+trophy | Won once, dusted for ever
+tennis | Sport with a yellow ball and a net
+corner | Where the spider sits
+edge | Where the table meets your hip
+hole | It is nothing, and yet it is in the cheese
+gap | Mind it at the station
+rest | What is left, or what you need after lunch
+end | After this there is nothing more
+attic | Up there, dusty and full of trunks
+diary | Book you should not read if it is not yours
+hedge | Green wall between gardens
+lantern | Light for carrying, and the name of this paper
+parrot | Repeats what you should not have said
+pocket | Hole in the trousers that is meant to be there
+porch | Where muddy boots wait
+quiet | Library rule
+razor | Occam had a famous one
+riddle | The Sphinx asked one
+rumour | Spreads faster than butter
+siren | Howls on the police car
+ticket | The inspector on the train wants to see it
+whisper | Very quiet speech, heard by everyone
+yawn | Catching, and not only in meetings
