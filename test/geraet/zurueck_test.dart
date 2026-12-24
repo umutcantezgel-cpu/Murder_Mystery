@@ -15,6 +15,7 @@ void main() {
     Routes.zeitung, '${Routes.zeitung}?raetsel=kreuzwort', '${Routes.zeitung}?raetsel=bild', '${Routes.zeitung}?raetsel=krimi', '${Routes.zeitung}?raetsel=sammelband', '${Routes.zeitung}?raetsel=roman', '${Routes.zeitung}?aus=buero', //
     Routes.kabinett, '${Routes.kabinett}?tag=heute', '${Routes.kabinett}?turnier=1', '${Routes.kabinett}?fach=lampen', '${Routes.kabinett}?tag=heute&aus=zeitung', //
     Routes.puppenhaus, '${Routes.puppenhaus}?tag=heute&aus=zeitung', '${Routes.puppenhaus}?los=1', Routes.puppenrunde, //
+    Routes.alibi, '${Routes.alibi}?aus=gemeinsam', //
     Routes.ohrenzeuge, '${Routes.ohrenzeuge}?los=1', '${Routes.ohrenzeuge}?tag=heute&aus=zeitung', //
     Routes.aufSendung, '${Routes.aufSendung}?los=1', //
     Routes.buero, Routes.tagesfall, '${Routes.tagesfall}?aus=zeitung', Routes.einsaetze, Routes.beschattungen, //

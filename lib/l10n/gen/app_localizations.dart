@@ -21131,6 +21131,582 @@ abstract class L {
   /// **'„{titel}“, der Roman aus dem Laternenboten, hat bei mir diesen Schluss: {schluss}. Und bei dir?'**
   String zeitung_roman_teilen(String titel, String schluss);
 
+  /// No description provided for @alibi_titel.
+  ///
+  /// In de, this message translates to:
+  /// **'Das falsche Alibi'**
+  String get alibi_titel;
+
+  /// No description provided for @alibi_unter.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle waren dabei, bis auf eine Person. Drei bis acht Leute, ein Gerät, zehn Minuten.'**
+  String get alibi_unter;
+
+  /// No description provided for @alibi_marke.
+  ///
+  /// In de, this message translates to:
+  /// **'Schnelles Spiel für die Runde'**
+  String get alibi_marke;
+
+  /// No description provided for @alibi_spielen.
+  ///
+  /// In de, this message translates to:
+  /// **'An den Tisch'**
+  String get alibi_spielen;
+
+  /// No description provided for @alibi_plakat_stand.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =1{1 Mal gespielt} other{{n} Mal gespielt}}'**
+  String alibi_plakat_stand(int n);
+
+  /// No description provided for @alibi_wer.
+  ///
+  /// In de, this message translates to:
+  /// **'Wer sitzt am Tisch?'**
+  String get alibi_wer;
+
+  /// No description provided for @alibi_was.
+  ///
+  /// In de, this message translates to:
+  /// **'Was wollt ihr spielen?'**
+  String get alibi_was;
+
+  /// No description provided for @alibi_verhoer.
+  ///
+  /// In de, this message translates to:
+  /// **'Das Verhör'**
+  String get alibi_verhoer;
+
+  /// No description provided for @alibi_verhoer_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Fragen, antworten, schwindeln. Eine Person weiß nicht, wo ihr wart.'**
+  String get alibi_verhoer_text;
+
+  /// No description provided for @alibi_geschichten.
+  ///
+  /// In de, this message translates to:
+  /// **'Zwei Geschichten'**
+  String get alibi_geschichten;
+
+  /// No description provided for @alibi_geschichten_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Eine Person war woanders. Sie weiß es selbst nicht.'**
+  String get alibi_geschichten_text;
+
+  /// No description provided for @alibi_skizze.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Skizze'**
+  String get alibi_skizze;
+
+  /// No description provided for @alibi_skizze_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle zeichnen an einem Bild. Eine Person rät, was es wird.'**
+  String get alibi_skizze_text;
+
+  /// No description provided for @alibi_los.
+  ///
+  /// In de, this message translates to:
+  /// **'Los geht es'**
+  String get alibi_los;
+
+  /// No description provided for @alibi_austeilen.
+  ///
+  /// In de, this message translates to:
+  /// **'Karten austeilen'**
+  String get alibi_austeilen;
+
+  /// No description provided for @alibi_verhoer_1.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle bekommen heimlich eine Eintrittskarte. Darauf steht, wo ihr wart und was du dort gemacht hast. Eine Karte ist leer.'**
+  String get alibi_verhoer_1;
+
+  /// No description provided for @alibi_verhoer_2.
+  ///
+  /// In de, this message translates to:
+  /// **'Dann fragt das Spiel reihum. Antwortet so, dass man euch glaubt, aber nicht zu genau. Die leere Karte hört mit.'**
+  String get alibi_verhoer_2;
+
+  /// No description provided for @alibi_verhoer_3.
+  ///
+  /// In de, this message translates to:
+  /// **'Am Schluss stimmt ihr ab. Wer erwischt wird, darf noch raten, wo ihr wart.'**
+  String get alibi_verhoer_3;
+
+  /// No description provided for @alibi_geschichten_1.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle bekommen einen Ort. Nur eine Person bekommt einen anderen, und die beiden sind sich sehr ähnlich.'**
+  String get alibi_geschichten_1;
+
+  /// No description provided for @alibi_geschichten_2.
+  ///
+  /// In de, this message translates to:
+  /// **'Niemand weiß, wer das ist. Achtet darauf, wessen Antworten nicht zu euren passen.'**
+  String get alibi_geschichten_2;
+
+  /// No description provided for @alibi_geschichten_3.
+  ///
+  /// In de, this message translates to:
+  /// **'Vielleicht bist du es selbst. Dann hilft nur noch Schwindeln.'**
+  String get alibi_geschichten_3;
+
+  /// No description provided for @alibi_skizze_1.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle sehen heimlich, was gezeichnet wird. Eine Person kennt nur das Thema.'**
+  String get alibi_skizze_1;
+
+  /// No description provided for @alibi_skizze_2.
+  ///
+  /// In de, this message translates to:
+  /// **'Ihr zeichnet reihum auf einem Blatt, immer nur einen Strich.'**
+  String get alibi_skizze_2;
+
+  /// No description provided for @alibi_skizze_3.
+  ///
+  /// In de, this message translates to:
+  /// **'Deutlich genug, dass man dir glaubt. Undeutlich genug, dass man es nicht errät.'**
+  String get alibi_skizze_3;
+
+  /// No description provided for @alibi_nur_fuer.
+  ///
+  /// In de, this message translates to:
+  /// **'Nur für {name}'**
+  String alibi_nur_fuer(String name);
+
+  /// No description provided for @alibi_weg.
+  ///
+  /// In de, this message translates to:
+  /// **'Gib das Gerät an {name}. Alle anderen schauen weg.'**
+  String alibi_weg(String name);
+
+  /// No description provided for @alibi_finger.
+  ///
+  /// In de, this message translates to:
+  /// **'Leg den Finger auf die Karte. Sie liegt nur offen, solange er dort bleibt.'**
+  String get alibi_finger;
+
+  /// No description provided for @alibi_druecken.
+  ///
+  /// In de, this message translates to:
+  /// **'Halte die Karte gedrückt. Sie liegt nur offen, solange du drückst.'**
+  String get alibi_druecken;
+
+  /// No description provided for @alibi_karte_zeigen.
+  ///
+  /// In de, this message translates to:
+  /// **'Karte aufdecken'**
+  String get alibi_karte_zeigen;
+
+  /// No description provided for @alibi_karte_zu.
+  ///
+  /// In de, this message translates to:
+  /// **'Karte zudecken'**
+  String get alibi_karte_zu;
+
+  /// No description provided for @alibi_gemerkt.
+  ///
+  /// In de, this message translates to:
+  /// **'Gemerkt, weiter an {name}'**
+  String alibi_gemerkt(String name);
+
+  /// No description provided for @alibi_gemerkt_letzte.
+  ///
+  /// In de, this message translates to:
+  /// **'Gemerkt, es geht los'**
+  String get alibi_gemerkt_letzte;
+
+  /// No description provided for @alibi_erst_ansehen.
+  ///
+  /// In de, this message translates to:
+  /// **'Erst die Karte ansehen'**
+  String get alibi_erst_ansehen;
+
+  /// No description provided for @alibi_du_warst.
+  ///
+  /// In de, this message translates to:
+  /// **'Du warst {wo}.'**
+  String alibi_du_warst(String wo);
+
+  /// No description provided for @alibi_leer_titel.
+  ///
+  /// In de, this message translates to:
+  /// **'Nicht dabei'**
+  String get alibi_leer_titel;
+
+  /// No description provided for @alibi_leer.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle anderen waren am selben Ort. Finde heraus, wo, und lass dir nichts anmerken.'**
+  String get alibi_leer;
+
+  /// No description provided for @alibi_zwei_fuss.
+  ///
+  /// In de, this message translates to:
+  /// **'Eine Person war woanders. Vielleicht du.'**
+  String get alibi_zwei_fuss;
+
+  /// No description provided for @alibi_motiv_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Daran zeichnet ihr alle, immer nur einen Strich.'**
+  String get alibi_motiv_text;
+
+  /// No description provided for @alibi_skizze_leer.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle anderen kennen das Motiv. Zeichne mit und schau überzeugt.'**
+  String get alibi_skizze_leer;
+
+  /// No description provided for @alibi_frage_an.
+  ///
+  /// In de, this message translates to:
+  /// **'Frage an {name}'**
+  String alibi_frage_an(String name);
+
+  /// No description provided for @alibi_mach_an.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} macht es vor'**
+  String alibi_mach_an(String name);
+
+  /// No description provided for @alibi_alle.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle zugleich'**
+  String get alibi_alle;
+
+  /// No description provided for @alibi_laut.
+  ///
+  /// In de, this message translates to:
+  /// **'Laut vorlesen, dann antworten.'**
+  String get alibi_laut;
+
+  /// No description provided for @alibi_alle_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Lest die Karte vor. Auf drei machen es alle gleichzeitig.'**
+  String get alibi_alle_text;
+
+  /// No description provided for @alibi_weiter.
+  ///
+  /// In de, this message translates to:
+  /// **'Weiter'**
+  String get alibi_weiter;
+
+  /// No description provided for @alibi_andere.
+  ///
+  /// In de, this message translates to:
+  /// **'Andere Karte'**
+  String get alibi_andere;
+
+  /// No description provided for @alibi_genug.
+  ///
+  /// In de, this message translates to:
+  /// **'Genug gehört'**
+  String get alibi_genug;
+
+  /// No description provided for @alibi_auf_drei.
+  ///
+  /// In de, this message translates to:
+  /// **'Eins, zwei, drei'**
+  String get alibi_auf_drei;
+
+  /// No description provided for @alibi_jetzt.
+  ///
+  /// In de, this message translates to:
+  /// **'Jetzt!'**
+  String get alibi_jetzt;
+
+  /// No description provided for @alibi_zeichnet.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} zeichnet'**
+  String alibi_zeichnet(String name);
+
+  /// No description provided for @alibi_ein_strich.
+  ///
+  /// In de, this message translates to:
+  /// **'Ein einziger Strich. Wenn du absetzt, ist er fertig.'**
+  String get alibi_ein_strich;
+
+  /// No description provided for @alibi_strich_nr.
+  ///
+  /// In de, this message translates to:
+  /// **'Strich {n} von {m}'**
+  String alibi_strich_nr(int n, int m);
+
+  /// No description provided for @alibi_radieren.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch einmal'**
+  String get alibi_radieren;
+
+  /// No description provided for @alibi_strich_weiter.
+  ///
+  /// In de, this message translates to:
+  /// **'Weiter an {name}'**
+  String alibi_strich_weiter(String name);
+
+  /// No description provided for @alibi_bild_fertig.
+  ///
+  /// In de, this message translates to:
+  /// **'Das Bild ist fertig'**
+  String get alibi_bild_fertig;
+
+  /// No description provided for @alibi_blatt.
+  ///
+  /// In de, this message translates to:
+  /// **'Das gemeinsame Blatt mit {n} Strichen'**
+  String alibi_blatt(int n);
+
+  /// No description provided for @alibi_beraten.
+  ///
+  /// In de, this message translates to:
+  /// **'Wer schwindelt?'**
+  String get alibi_beraten;
+
+  /// No description provided for @alibi_beraten_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Redet, beschuldigt, streitet alles ab. Sagt nur nicht laut, wo ihr wart.'**
+  String get alibi_beraten_text;
+
+  /// No description provided for @alibi_beraten_skizze.
+  ///
+  /// In de, this message translates to:
+  /// **'Wessen Strich passt nicht ins Bild? Sagt nur nicht laut, was es werden sollte.'**
+  String get alibi_beraten_skizze;
+
+  /// No description provided for @alibi_zeit_um.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Zeit ist um'**
+  String get alibi_zeit_um;
+
+  /// No description provided for @alibi_abstimmen.
+  ///
+  /// In de, this message translates to:
+  /// **'Geheim abstimmen'**
+  String get alibi_abstimmen;
+
+  /// No description provided for @alibi_zeigen.
+  ///
+  /// In de, this message translates to:
+  /// **'Auf drei zeigen alle'**
+  String get alibi_zeigen;
+
+  /// No description provided for @alibi_zeigen_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Finger bereit? Auf drei zeigt ihr alle auf eine Person.'**
+  String get alibi_zeigen_text;
+
+  /// No description provided for @alibi_stimmt_ab.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} stimmt ab'**
+  String alibi_stimmt_ab(String name);
+
+  /// No description provided for @alibi_stimme_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Wer hat das falsche Alibi?'**
+  String get alibi_stimme_text;
+
+  /// No description provided for @alibi_bin_ich.
+  ///
+  /// In de, this message translates to:
+  /// **'Ich bin {name}'**
+  String alibi_bin_ich(String name);
+
+  /// No description provided for @alibi_einwerfen.
+  ///
+  /// In de, this message translates to:
+  /// **'Zettel einwerfen'**
+  String get alibi_einwerfen;
+
+  /// No description provided for @alibi_zeigt_auf.
+  ///
+  /// In de, this message translates to:
+  /// **'Auf wen zeigt {name}?'**
+  String alibi_zeigt_auf(String name);
+
+  /// No description provided for @alibi_zaehlen.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Zettel werden ausgezählt'**
+  String get alibi_zaehlen;
+
+  /// No description provided for @alibi_echt.
+  ///
+  /// In de, this message translates to:
+  /// **'Echt'**
+  String get alibi_echt;
+
+  /// No description provided for @alibi_falsch.
+  ///
+  /// In de, this message translates to:
+  /// **'Falsch'**
+  String get alibi_falsch;
+
+  /// No description provided for @alibi_erwischt.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} ist enttarnt'**
+  String alibi_erwischt(String name);
+
+  /// No description provided for @alibi_entkommen.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} ist entkommen'**
+  String alibi_entkommen(String name);
+
+  /// No description provided for @alibi_stimmen.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =0{keine Stimme} =1{1 Stimme} other{{n} Stimmen}}'**
+  String alibi_stimmen(int n);
+
+  /// No description provided for @alibi_raet.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} darf noch raten'**
+  String alibi_raet(String name);
+
+  /// No description provided for @alibi_raet_ort.
+  ///
+  /// In de, this message translates to:
+  /// **'Wo waren die anderen?'**
+  String get alibi_raet_ort;
+
+  /// No description provided for @alibi_raet_motiv.
+  ///
+  /// In de, this message translates to:
+  /// **'Was sollte das Bild werden?'**
+  String get alibi_raet_motiv;
+
+  /// No description provided for @alibi_regel.
+  ///
+  /// In de, this message translates to:
+  /// **'Richtig verdächtigt: {a} Punkte. Unentdeckt geblieben: {b}. Enttarnt und trotzdem richtig geraten: {a}.'**
+  String alibi_regel(int a, int b);
+
+  /// No description provided for @alibi_ihr_wart.
+  ///
+  /// In de, this message translates to:
+  /// **'Ihr wart {wo}.'**
+  String alibi_ihr_wart(String wo);
+
+  /// No description provided for @alibi_ihr_und.
+  ///
+  /// In de, this message translates to:
+  /// **'Ihr wart {wo}. {name} war {anders}.'**
+  String alibi_ihr_und(String wo, String name, String anders);
+
+  /// No description provided for @alibi_motiv_war.
+  ///
+  /// In de, this message translates to:
+  /// **'Das Motiv: {motiv}'**
+  String alibi_motiv_war(String motiv);
+
+  /// No description provided for @alibi_schild.
+  ///
+  /// In de, this message translates to:
+  /// **'Falsches Alibi'**
+  String get alibi_schild;
+
+  /// No description provided for @alibi_ende_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Das Protokoll ist geschlossen. Der Tee ist kalt geworden.'**
+  String get alibi_ende_text;
+
+  /// No description provided for @alibi_neuer_tisch.
+  ///
+  /// In de, this message translates to:
+  /// **'Tisch ändern'**
+  String get alibi_neuer_tisch;
+
+  /// No description provided for @alibi_buch.
+  ///
+  /// In de, this message translates to:
+  /// **'Skizzenbuch'**
+  String get alibi_buch;
+
+  /// No description provided for @alibi_buch_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Eure letzten gemeinsamen Bilder. Sie bleiben auf diesem Gerät.'**
+  String get alibi_buch_text;
+
+  /// No description provided for @alibi_buch_falsch.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} hatte keine Ahnung, was das wird.'**
+  String alibi_buch_falsch(String name);
+
+  /// No description provided for @alibi_buch_zu.
+  ///
+  /// In de, this message translates to:
+  /// **'Zurück an den Tisch'**
+  String get alibi_buch_zu;
+
+  /// No description provided for @alibi_abbruch.
+  ///
+  /// In de, this message translates to:
+  /// **'Spiel beenden?'**
+  String get alibi_abbruch;
+
+  /// No description provided for @alibi_abbruch_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Dann geht der Punktestand verloren.'**
+  String get alibi_abbruch_text;
+
+  /// No description provided for @alibi_abbruch_ja.
+  ///
+  /// In de, this message translates to:
+  /// **'Beenden'**
+  String get alibi_abbruch_ja;
+
+  /// No description provided for @alibi_abbruch_nein.
+  ///
+  /// In de, this message translates to:
+  /// **'Weiterspielen'**
+  String get alibi_abbruch_nein;
+
+  /// No description provided for @alibi_teilen.
+  ///
+  /// In de, this message translates to:
+  /// **'Ergebnis teilen'**
+  String get alibi_teilen;
+
+  /// No description provided for @alibi_teilen_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Mordakte, Das falsche Alibi: {liste}. Wem glaubt man beim nächsten Mal?'**
+  String alibi_teilen_text(String liste);
+
+  /// No description provided for @alibi_unbekannt.
+  ///
+  /// In de, this message translates to:
+  /// **'Unbekannt'**
+  String get alibi_unbekannt;
+
+  /// No description provided for @alibi_laut_mach.
+  ///
+  /// In de, this message translates to:
+  /// **'Laut vorlesen, dann vormachen. Ohne ein Wort dazu.'**
+  String get alibi_laut_mach;
+
   /// No description provided for @abzeichen_donner.
   ///
   /// In de, this message translates to:

@@ -123,7 +123,7 @@ Die Startseite zeigt immer ein **Filmplakat**. Darunter liegt die Reihe aller Pl
 - **Die andere Hälfte**, die lange Geschichte: **Geschichte beginnen** oder **Weiterspielen**, dazu **Alle Kapitel**.
 - **Nachteinsätze** und **Beschattungen** (Abschnitt 3.2).
 - **Die freie Altstadt**, **dein Büro**, die Zeitung **Der Laternenbote**, **Auf Sendung**, **Ohrenzeuge**, das
-  **Puppenhaus** und das **Rätselkabinett** (Abschnitt 3.3).
+  **Puppenhaus**, das **Rätselkabinett** und das Partyspiel **Das falsche Alibi** (Abschnitt 3.3).
 - **Die acht Akten** für einen Abend: **Spielen** öffnet den Assistenten (Abschnitt 4), **Akte ansehen** die Seite der
   Akte. Beim ersten Mal heißt der Knopf am Schlosskeller **Sofort ermitteln** und führt ohne Einstellungen hinein,
   **Eigenen Abend planen** steht daneben.
@@ -230,6 +230,10 @@ eine Nacht planen und sie Freunden schicken.
 **Das Rätselkabinett:** In jeder Schublade liegt eine Art Aufgabe zum Anfassen. Die **Runde des Tages** hat jeden
 Morgen fünf neue. Beim **Rätselturnier** spielen zwei bis sechs Leute an einem Gerät: Jede Runde öffnet ihr eine Schublade,
 und alle lösen daraus eine eigene Aufgabe.
+
+**Das falsche Alibi:** Ein schnelles Spiel für drei bis acht Leute an einem Gerät. Alle waren am selben Ort, nur eine
+Person weiß nicht, an welchem. Ihr fragt reihum, zeichnet zusammen an einem Bild und stimmt ab, wer schwindelt. Halte
+deine geheime Karte gedrückt, solange du liest: Lässt du los, liegt sie wieder verdeckt.
 
 ---
 

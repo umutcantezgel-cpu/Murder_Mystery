@@ -6,6 +6,7 @@ import 'package:mordakte_core/mordakte_core.dart';
 import 'package:mordakte_core/runden.dart' show AbendErgebnis, KartenKatalog, TischVorrat, belohnungFuer;
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../alibi/stand.dart';
 import '../kabinett/stand.dart';
 import '../zeitung/stand.dart';
 import 'gaesteliste.dart';
@@ -660,7 +661,14 @@ class MetaStore extends ChangeNotifier {
     notifyListeners();
   });
 
-  /// Alle Sterne aus Kapiteln, Nachteinsätzen, Beschattungen, dem Puppenhaus, dem Ohrenzeugen, den Hörspielen, dem Rätselkabinett und der Zeitung. Jeder richtig
+  /// Das falsche Alibi: wer zuletzt am Tisch saß und welche Orte schon dran waren.
+  Alibistand get alibi => Alibistand(switch (_get('alibi')) { null || '' => const {}, final v => (jsonDecode(v) as Map).cast() }, (stand) {
+    _put('alibi', jsonEncode(stand));
+    notifyListeners();
+  });
+
+  /// Alle Sterne aus Kapiteln, Nachteinsätzen, Beschattungen, dem Puppenhaus, dem Ohrenzeugen, den Hörspielen, dem Rätselkabinett, der
+  /// Zeitung und dem falschen Alibi. Jeder richtig
   /// gelöste Fall des Tages, jeder überzeugte Stuhl vor Gericht und jeder Gefallen in der Altstadt zählt einen dazu.
   int get sterneGesamt {
     return [
@@ -674,6 +682,7 @@ class MetaStore extends ChangeNotifier {
       (altstadt?['erledigt'] as List? ?? const []).length,
       kabinett.sterne,
       zeitung.sterne,
+      alibi.sterne,
     ].fold(0, (n, s) => n + s);
   }
 

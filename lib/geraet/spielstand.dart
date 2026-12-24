@@ -23,7 +23,7 @@ abstract final class Spielstand {
   static const _vorher = 'mordakte.umzug.vorher';
 
   /// Sitze an Online-Abenden, Ton, Anzeige, Sprache: Einstellungen des Geräts.
-  static const _nurHier = ['mordakte.netz.', 'mordakte.ton', 'mordakte.rechner.', 'mordakte.anzeige.', 'mordakte.sprache', 'mordakte.server', 'mordakte.umzug.', 'mordakte.beschattungsbild.', 'mordakte.altstadtbild.'];
+  static const _nurHier = ['mordakte.netz.', 'mordakte.ton', 'mordakte.rechner.', 'mordakte.anzeige.', 'mordakte.sprache', 'mordakte.server', 'mordakte.umzug.', 'mordakte.beschattungsbild.', 'mordakte.altstadtbild.', 'mordakte.alibibild.'];
 
   /// Zählt jeden Wechsel des Spielstands.
   static final ValueNotifier<int> gewechselt = ValueNotifier(0);

@@ -13092,6 +13092,381 @@ class LDe extends L {
   }
 
   @override
+  String get alibi_titel => 'Das falsche Alibi';
+
+  @override
+  String get alibi_unter =>
+      'Alle waren dabei, bis auf eine Person. Drei bis acht Leute, ein Gerät, zehn Minuten.';
+
+  @override
+  String get alibi_marke => 'Schnelles Spiel für die Runde';
+
+  @override
+  String get alibi_spielen => 'An den Tisch';
+
+  @override
+  String alibi_plakat_stand(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Mal gespielt',
+      one: '1 Mal gespielt',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get alibi_wer => 'Wer sitzt am Tisch?';
+
+  @override
+  String get alibi_was => 'Was wollt ihr spielen?';
+
+  @override
+  String get alibi_verhoer => 'Das Verhör';
+
+  @override
+  String get alibi_verhoer_text =>
+      'Fragen, antworten, schwindeln. Eine Person weiß nicht, wo ihr wart.';
+
+  @override
+  String get alibi_geschichten => 'Zwei Geschichten';
+
+  @override
+  String get alibi_geschichten_text =>
+      'Eine Person war woanders. Sie weiß es selbst nicht.';
+
+  @override
+  String get alibi_skizze => 'Die Skizze';
+
+  @override
+  String get alibi_skizze_text =>
+      'Alle zeichnen an einem Bild. Eine Person rät, was es wird.';
+
+  @override
+  String get alibi_los => 'Los geht es';
+
+  @override
+  String get alibi_austeilen => 'Karten austeilen';
+
+  @override
+  String get alibi_verhoer_1 =>
+      'Alle bekommen heimlich eine Eintrittskarte. Darauf steht, wo ihr wart und was du dort gemacht hast. Eine Karte ist leer.';
+
+  @override
+  String get alibi_verhoer_2 =>
+      'Dann fragt das Spiel reihum. Antwortet so, dass man euch glaubt, aber nicht zu genau. Die leere Karte hört mit.';
+
+  @override
+  String get alibi_verhoer_3 =>
+      'Am Schluss stimmt ihr ab. Wer erwischt wird, darf noch raten, wo ihr wart.';
+
+  @override
+  String get alibi_geschichten_1 =>
+      'Alle bekommen einen Ort. Nur eine Person bekommt einen anderen, und die beiden sind sich sehr ähnlich.';
+
+  @override
+  String get alibi_geschichten_2 =>
+      'Niemand weiß, wer das ist. Achtet darauf, wessen Antworten nicht zu euren passen.';
+
+  @override
+  String get alibi_geschichten_3 =>
+      'Vielleicht bist du es selbst. Dann hilft nur noch Schwindeln.';
+
+  @override
+  String get alibi_skizze_1 =>
+      'Alle sehen heimlich, was gezeichnet wird. Eine Person kennt nur das Thema.';
+
+  @override
+  String get alibi_skizze_2 =>
+      'Ihr zeichnet reihum auf einem Blatt, immer nur einen Strich.';
+
+  @override
+  String get alibi_skizze_3 =>
+      'Deutlich genug, dass man dir glaubt. Undeutlich genug, dass man es nicht errät.';
+
+  @override
+  String alibi_nur_fuer(String name) {
+    return 'Nur für $name';
+  }
+
+  @override
+  String alibi_weg(String name) {
+    return 'Gib das Gerät an $name. Alle anderen schauen weg.';
+  }
+
+  @override
+  String get alibi_finger =>
+      'Leg den Finger auf die Karte. Sie liegt nur offen, solange er dort bleibt.';
+
+  @override
+  String get alibi_druecken =>
+      'Halte die Karte gedrückt. Sie liegt nur offen, solange du drückst.';
+
+  @override
+  String get alibi_karte_zeigen => 'Karte aufdecken';
+
+  @override
+  String get alibi_karte_zu => 'Karte zudecken';
+
+  @override
+  String alibi_gemerkt(String name) {
+    return 'Gemerkt, weiter an $name';
+  }
+
+  @override
+  String get alibi_gemerkt_letzte => 'Gemerkt, es geht los';
+
+  @override
+  String get alibi_erst_ansehen => 'Erst die Karte ansehen';
+
+  @override
+  String alibi_du_warst(String wo) {
+    return 'Du warst $wo.';
+  }
+
+  @override
+  String get alibi_leer_titel => 'Nicht dabei';
+
+  @override
+  String get alibi_leer =>
+      'Alle anderen waren am selben Ort. Finde heraus, wo, und lass dir nichts anmerken.';
+
+  @override
+  String get alibi_zwei_fuss => 'Eine Person war woanders. Vielleicht du.';
+
+  @override
+  String get alibi_motiv_text =>
+      'Daran zeichnet ihr alle, immer nur einen Strich.';
+
+  @override
+  String get alibi_skizze_leer =>
+      'Alle anderen kennen das Motiv. Zeichne mit und schau überzeugt.';
+
+  @override
+  String alibi_frage_an(String name) {
+    return 'Frage an $name';
+  }
+
+  @override
+  String alibi_mach_an(String name) {
+    return '$name macht es vor';
+  }
+
+  @override
+  String get alibi_alle => 'Alle zugleich';
+
+  @override
+  String get alibi_laut => 'Laut vorlesen, dann antworten.';
+
+  @override
+  String get alibi_alle_text =>
+      'Lest die Karte vor. Auf drei machen es alle gleichzeitig.';
+
+  @override
+  String get alibi_weiter => 'Weiter';
+
+  @override
+  String get alibi_andere => 'Andere Karte';
+
+  @override
+  String get alibi_genug => 'Genug gehört';
+
+  @override
+  String get alibi_auf_drei => 'Eins, zwei, drei';
+
+  @override
+  String get alibi_jetzt => 'Jetzt!';
+
+  @override
+  String alibi_zeichnet(String name) {
+    return '$name zeichnet';
+  }
+
+  @override
+  String get alibi_ein_strich =>
+      'Ein einziger Strich. Wenn du absetzt, ist er fertig.';
+
+  @override
+  String alibi_strich_nr(int n, int m) {
+    return 'Strich $n von $m';
+  }
+
+  @override
+  String get alibi_radieren => 'Noch einmal';
+
+  @override
+  String alibi_strich_weiter(String name) {
+    return 'Weiter an $name';
+  }
+
+  @override
+  String get alibi_bild_fertig => 'Das Bild ist fertig';
+
+  @override
+  String alibi_blatt(int n) {
+    return 'Das gemeinsame Blatt mit $n Strichen';
+  }
+
+  @override
+  String get alibi_beraten => 'Wer schwindelt?';
+
+  @override
+  String get alibi_beraten_text =>
+      'Redet, beschuldigt, streitet alles ab. Sagt nur nicht laut, wo ihr wart.';
+
+  @override
+  String get alibi_beraten_skizze =>
+      'Wessen Strich passt nicht ins Bild? Sagt nur nicht laut, was es werden sollte.';
+
+  @override
+  String get alibi_zeit_um => 'Die Zeit ist um';
+
+  @override
+  String get alibi_abstimmen => 'Geheim abstimmen';
+
+  @override
+  String get alibi_zeigen => 'Auf drei zeigen alle';
+
+  @override
+  String get alibi_zeigen_text =>
+      'Finger bereit? Auf drei zeigt ihr alle auf eine Person.';
+
+  @override
+  String alibi_stimmt_ab(String name) {
+    return '$name stimmt ab';
+  }
+
+  @override
+  String get alibi_stimme_text => 'Wer hat das falsche Alibi?';
+
+  @override
+  String alibi_bin_ich(String name) {
+    return 'Ich bin $name';
+  }
+
+  @override
+  String get alibi_einwerfen => 'Zettel einwerfen';
+
+  @override
+  String alibi_zeigt_auf(String name) {
+    return 'Auf wen zeigt $name?';
+  }
+
+  @override
+  String get alibi_zaehlen => 'Die Zettel werden ausgezählt';
+
+  @override
+  String get alibi_echt => 'Echt';
+
+  @override
+  String get alibi_falsch => 'Falsch';
+
+  @override
+  String alibi_erwischt(String name) {
+    return '$name ist enttarnt';
+  }
+
+  @override
+  String alibi_entkommen(String name) {
+    return '$name ist entkommen';
+  }
+
+  @override
+  String alibi_stimmen(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Stimmen',
+      one: '1 Stimme',
+      zero: 'keine Stimme',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String alibi_raet(String name) {
+    return '$name darf noch raten';
+  }
+
+  @override
+  String get alibi_raet_ort => 'Wo waren die anderen?';
+
+  @override
+  String get alibi_raet_motiv => 'Was sollte das Bild werden?';
+
+  @override
+  String alibi_regel(int a, int b) {
+    return 'Richtig verdächtigt: $a Punkte. Unentdeckt geblieben: $b. Enttarnt und trotzdem richtig geraten: $a.';
+  }
+
+  @override
+  String alibi_ihr_wart(String wo) {
+    return 'Ihr wart $wo.';
+  }
+
+  @override
+  String alibi_ihr_und(String wo, String name, String anders) {
+    return 'Ihr wart $wo. $name war $anders.';
+  }
+
+  @override
+  String alibi_motiv_war(String motiv) {
+    return 'Das Motiv: $motiv';
+  }
+
+  @override
+  String get alibi_schild => 'Falsches Alibi';
+
+  @override
+  String get alibi_ende_text =>
+      'Das Protokoll ist geschlossen. Der Tee ist kalt geworden.';
+
+  @override
+  String get alibi_neuer_tisch => 'Tisch ändern';
+
+  @override
+  String get alibi_buch => 'Skizzenbuch';
+
+  @override
+  String get alibi_buch_text =>
+      'Eure letzten gemeinsamen Bilder. Sie bleiben auf diesem Gerät.';
+
+  @override
+  String alibi_buch_falsch(String name) {
+    return '$name hatte keine Ahnung, was das wird.';
+  }
+
+  @override
+  String get alibi_buch_zu => 'Zurück an den Tisch';
+
+  @override
+  String get alibi_abbruch => 'Spiel beenden?';
+
+  @override
+  String get alibi_abbruch_text => 'Dann geht der Punktestand verloren.';
+
+  @override
+  String get alibi_abbruch_ja => 'Beenden';
+
+  @override
+  String get alibi_abbruch_nein => 'Weiterspielen';
+
+  @override
+  String get alibi_teilen => 'Ergebnis teilen';
+
+  @override
+  String alibi_teilen_text(String liste) {
+    return 'Mordakte, Das falsche Alibi: $liste. Wem glaubt man beim nächsten Mal?';
+  }
+
+  @override
+  String get alibi_unbekannt => 'Unbekannt';
+
+  @override
+  String get alibi_laut_mach =>
+      'Laut vorlesen, dann vormachen. Ohne ein Wort dazu.';
+
+  @override
   String get abzeichen_donner => 'Donner mit der Hand';
 
   @override
