@@ -542,7 +542,7 @@
   "party_zug_fund_zeigen": "View the find",
   "party_zug_protokoll": "Dice log",
   "party_zug_kein_wurf": "No roll yet. Questioning never needs dice.",
-  "party_zug_wahl_bindung": "Your choice is final. A second try or a detour repeats only the search, not the decision.",
+  "party_zug_wahl_bindung": "If something goes wrong there, you try again in the same place. It only costs time.",
   "logo_stamp": "Unsolved",
   "lobby_bot_slot": "AI partner {n}",
   "hub_streak_label": "{days, plural, =0{No streak} =1{day in a row} other{days in a row}}",

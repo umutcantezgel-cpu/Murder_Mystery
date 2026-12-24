@@ -1136,7 +1136,7 @@
   "party_zug_fund_zeigen": "Fund ansehen",
   "party_zug_protokoll": "Würfelprotokoll",
   "party_zug_kein_wurf": "Noch kein Wurf. Befragungen bleiben würfelfrei.",
-  "party_zug_wahl_bindung": "Die Auswahl bleibt endgültig. Nochmal und Umweg wiederholen nur die Untersuchung, nicht die Entscheidung.",
+  "party_zug_wahl_bindung": "Misslingt dabei etwas, versuchst du es an derselben Stelle noch einmal. Das kostet nur Zeit.",
   "logo_stamp": "Ungelöst",
   "lobby_bot_slot": "KI-Partner {n}",
   "@lobby_bot_slot": {

@@ -1964,7 +1964,7 @@ class LDe extends L {
 
   @override
   String get party_zug_wahl_bindung =>
-      'Die Auswahl bleibt endgültig. Nochmal und Umweg wiederholen nur die Untersuchung, nicht die Entscheidung.';
+      'Misslingt dabei etwas, versuchst du es an derselben Stelle noch einmal. Das kostet nur Zeit.';
 
   @override
   String get logo_stamp => 'Ungelöst';
