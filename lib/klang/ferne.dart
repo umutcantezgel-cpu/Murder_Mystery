@@ -104,6 +104,14 @@ class FerneLaute {
     'atmo_turnhalle': ['tuer', 'heizung'],
     'atmo_sternwarte': ['knarz', 'eis'],
     'atmo_sternnacht': ['kauz', 'turm', 'bahn'],
+    // Bei Tag kommt Besuch, und durch das Loch im Dach kommt der Rest der Stadt.
+    'atmo_museumtag': ['schritte', 'knarz', 'tuer', 'turm'],
+    'atmo_saalvier': ['turm', 'bahn', 'knarz'],
+    'atmo_herbsthof': ['turm', 'hund', 'bahn'],
+    // Der Schnee schluckt den Berg. Was übrig bleibt, ist das Haus.
+    'atmo_martinshaus': ['schritte', 'tuer', 'heizung'],
+    'atmo_rohrgang': ['heizung', 'knarz'],
+    'atmo_schneemorgen': ['turm', 'hund'],
     'atmo_hundert': ['tuer', 'seil'],
     'atmo_rotlicht': ['heizung'],
     'atmo_mast': ['seil', 'eis', 'turm'],
