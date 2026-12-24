@@ -67,10 +67,10 @@ const ansichten = [
   ['21-nachteinsatz', '#/einsatz/ravensmoor_1', 9000, [[337, 939], 20000]],
   // Die Fallwand mitten im Kapitel: viele Zettel, aber noch kein Schluss, wer es war.
   ['22-fallwand', '#/ermittlung/ravensmoor/01', 26000, ['n', 12000], ravensmoor1([13.6, 11.4], ['f_kopfweh', 'f_tilly_nachmittag', 'rm_loeschblatt', 'f_soldaten', 'f_sockel', 'f_rosenjahr', 'f_wagen', 'f_senftoepfe', 'f_noten', 'rm_schere', 'f_crane_mappe', 'f_buch', 'f_sitzordnung'])],
-  ['23-buero', '#/buero', 26000, ['ArrowUp', 'ArrowLeft', 4000], buero],
-  ['24-altstadt', '#/altstadt', 26000, ['ArrowUp', 'ArrowLeft', 4000], fertig],
-  ['25-puppenhaus', '#/puppenhaus', 12000, [], fertig],
-  ['26-hafen', '#/ermittlung/geschichte/24', 26000, [], fertig],
+  ['23-buero', '#/buero', 26000, [[640, 330], 9000, [520, 300], 5000], buero],
+  ['24-altstadt', '#/altstadt', 24000, ['Enter', 7000, [1100, 640], 9000], fertig],
+  ['25-puppenhaus', '#/puppenhaus', 12000, [[184, 616], 9000], fertig],
+  ['26-hafen', '#/ermittlung/geschichte/24', 24000, ['Enter', 9000, 'Enter', 2500, 'Enter', 2500, 'Enter', 2500, 'Enter', 2500, 'Enter', 7000], fertig],
 ];
 
 const nur = process.argv.slice(2);
