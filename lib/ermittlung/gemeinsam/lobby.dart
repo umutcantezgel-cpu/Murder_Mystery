@@ -120,6 +120,9 @@ class _GemeinsamSeiteState extends State<GemeinsamSeite> with WachBleiben {
       setState(() => _fehler = l.online_fehler_name);
       return _nameFokus.requestFocus();
     }
+    // Erst die Tastatur weg, dann das Feld sperren: Andersherum rückt der Browser ein Feld
+    // zurecht, das es nicht mehr gibt.
+    MFokus.loslassen();
     setState(() {
       _verbindet = true;
       _fehler = null;
