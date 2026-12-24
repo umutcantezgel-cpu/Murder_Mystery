@@ -2,7 +2,7 @@ import 'dart:math' as math;
 import 'dart:typed_data';
 
 import '../zufall.dart';
-import 'atmosphaeren.dart' show RingKurve, quelleAquarium, quelleBach, quelleBarkasse, quelleBleche, quelleBratpfanne, quelleBrummer, quelleDachrinne, quelleFahrstuhl, quelleFegen, quelleFoyer, quelleFritteuse, quelleFuellfeder, quelleGeige, quelleHaartrockner, quelleHaltestelle, quelleHoererpendelt, quelleHuestuhr, quelleKanal, quelleKasper, quelleKessel, quelleKinder, quelleEierkocher, quelleGulasch, quelleKopierer, quelleKugelstoss, quelleMueller, quelleNeuneimer, quelleSchwan, quelleTischtennis, quelleWerkstatt, quelleKlapptafel, quelleLichtpult, quelleLoeffel, quelleMarktbrunnen, quelleMarktstand, quelleNaehmaschine, quellePumpen, quelleRadiokind, quelleRohrklopfen, quelleSchluesselbein, quelleTeich, quelleWalzerschritte, quelleVermittlung, quelleNotstrom, quelleSchlafradio, quelleRositippt, quelleWasserpilz;
+import 'atmosphaeren.dart' show RingKurve, quelleAquarium, quelleBach, quelleBarkasse, quelleBleche, quelleBratpfanne, quelleBrummer, quelleDachrinne, quelleFahrstuhl, quelleFegen, quelleFoyer, quelleFritteuse, quelleFuellfeder, quelleGeige, quelleHaartrockner, quelleHaltestelle, quelleHoererpendelt, quelleHuestuhr, quelleKanal, quelleKasper, quelleKessel, quelleKinder, quelleEierkocher, quelleGulasch, quelleKopierer, quelleKugelstoss, quelleMueller, quelleNeuneimer, quelleSchwan, quelleTischtennis, quelleWerkstatt, quelleKlapptafel, quelleLichtpult, quelleLoeffel, quelleMarktbrunnen, quelleMarktstand, quelleNaehmaschine, quellePumpen, quelleRadiokind, quelleRohrklopfen, quelleSchluesselbein, quelleTeich, quelleWalzerschritte, quelleVermittlung, quelleNotstrom, quelleSchlafradio, quelleRositippt, quelleWasserpilz, quelleRohratem, quelleLahmuhr, quelleZimmerneun;
 import 'grund.dart';
 import 'instrumente.dart';
 import 'pult.dart';
@@ -109,6 +109,9 @@ final Map<String, Bus Function()> klangQuellen = {
   'quelle_werkstatt': quelleWerkstatt,
   'quelle_neuneimer': quelleNeuneimer,
   'quelle_fuellfeder': quelleFuellfeder,
+  'quelle_rohratem': quelleRohratem,
+  'quelle_lahmuhr': quelleLahmuhr,
+  'quelle_zimmerneun': quelleZimmerneun,
   'quelle_neununddreissig': () => quelleUhren(eineSteht: true),
   'quelle_schnarchen': () => quelleSchnarchen(58, 1),
   'quelle_schlafatem': () => quelleSchnarchen(142, 0.25),

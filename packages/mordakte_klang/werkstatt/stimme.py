@@ -108,6 +108,10 @@ def tatmoment(text):
     return folge
 
 
+# Wer am Drehknopf zu hören ist, steht im Kapitel nur mit Namen.
+FUNKRUFER = {'geschichte_23': {'Herr Kubin, Hausmeister': 'kubin_telefon', 'Frau Rademacher, Kasse eins': 'ilse_telefon', 'Enzo, Seilbahn': 'enzo_telefon', 'Der Burgwart': 'burgwart_telefon', 'Räumdienst, Wagen zwei': 'stolze_funk'}}
+
+
 # Ermittlungskapitel: Wer spricht, steht in jeder Zeile. Der Detektiv (`ich`) bleibt stumm, das ist, wer spielt.
 def kapitelzeilen(k):
     """Alles, was in einem Kapitel gesprochen wird, in Spielfolge: (Stelle, Person oder '', Text)."""
@@ -150,7 +154,7 @@ def kapitelzeilen(k):
         yield from zeilen('band', h.get('schnipsel'))
         yield from zeilen('anruf', [h['anruf']] if h.get('anruf') else ())
         yield from zeilen('probe', [{'wer': x['id'], 'text': x['text']} for x in h.get('personen', ()) if h.get('anruf')])
-        yield from zeilen('funkruf', [x for x in h.get('sender', ()) if x.get('text')])
+        yield from zeilen('funkruf', [x | {'wer': x.get('wer') or FUNKRUFER.get(h.get('kapitel'), {}).get(x.get('name'), '')} for x in h.get('sender', ()) if x.get('text')])
         yield from zeilen('wand', h.get('gespraech'))
         # Karten, die selbst reden, wenn man sie antippt (`stimme` nennt das Kapitel, aus dem sie es haben).
         yield from zeilen('karte', r.get('links') if r.get('stimme') else ())
@@ -480,6 +484,9 @@ ATEM = '¦'
 # Wer schreibt, statt zu reden: Man liest es auf dem Schirm und hört dazu den Bleistift.
 STIFT = 'stift'
 
+# Manches kann man nicht vorlesen: Hier schnarcht wirklich jemand.
+SCHNARCHT = re.compile(r'(\b(?:Chrrr|Zzz+)\.)')
+
 
 def teile(akte, kennung, text):
     """Ein Text als Folge von (Abschnitt, Stimme, Halbtöne)."""
@@ -503,7 +510,11 @@ def teile(akte, kennung, text):
                     continue
                 if 'atem' in wie:
                     satz = re.sub(r'\s*…\s+(?=\w)', ATEM, satz)
-                folge += [(s, wer, wie[0] if len(wie) == 1 else tuple(wie)) for s in abschnitte(satz)]
+                for stueck in SCHNARCHT.split(satz):
+                    if SCHNARCHT.fullmatch(stueck):
+                        folge += [({'klang': 'szene_chrrr', 'laut': 0.9, 'halt': 1700}, None, 0)]
+                    elif re.search(r'\w', stueck):
+                        folge += [(s, wer, wie[0] if len(wie) == 1 else tuple(wie)) for s in abschnitte(stueck)]
             folge += [(klang, None, 0)] if klang else []
         return folge
     if kennung == 'einladung':

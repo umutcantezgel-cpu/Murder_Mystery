@@ -204,6 +204,8 @@ class Klangquellen {
     // Im Oktober hat Saal vier ein Loch in der Decke, so groß wie ein Klavier.
     'saal_vier': 'atmo_saalvier',
     'packraum': 'atmo_depot',
+    // Im Haus am Hang kommen hinter einer niedrigen Tür alle vier Rohre zusammen.
+    'rohrkeller': 'atmo_rohrgang',
   };
 
   /// Ab dieser Entfernung (Kacheln) ist nichts mehr zu hören.
