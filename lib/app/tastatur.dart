@@ -267,7 +267,13 @@ class _TastaturState extends State<Tastatur> with WidgetsBindingObserver {
     }
     // Ein gesperrter Knopf („Weiter“ vor der Wahl) führt zum ersten, der etwas tut.
     if (jetzt is! FocusScopeNode && !MFokus.gesperrt(jetzt)) {
-      Actions.maybeInvoke(ort, const ActivateIntent());
+      // Hält eine ganze Fläche die Tasten (das Studio mit seinen Ziffern), ist noch kein Knopf gewählt.
+      if (Actions.maybeFind<ActivateIntent>(ort) == null) {
+        FokusRahmen.zeigen();
+        _hinein(jetzt)?.requestFocus();
+      } else {
+        Actions.maybeInvoke(ort, const ActivateIntent());
+      }
       return;
     }
     FokusRahmen.zeigen();

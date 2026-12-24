@@ -401,6 +401,15 @@ void main() {
     expect(_gewaehlt(), 'Karte');
   });
 
+  testWidgets('Hält eine Fläche die Tasten, rückt Eingabe erst den Hauptknopf in den Rahmen und drückt ihn dann', (t) async {
+    var los = 0;
+    await _zeigen(t, Focus(autofocus: true, child: Center(child: MKnopf(text: 'Rotes Licht an', onPressed: () => los++))));
+    await _taste(t, LogicalKeyboardKey.enter);
+    expect((_gewaehlt(), los), ('Rotes Licht an', 0));
+    await _taste(t, LogicalKeyboardKey.enter);
+    expect(los, 1);
+  });
+
   testWidgets('Nach einem Klick mit der Maus hören die nächsten Schritte noch auf die Tasten', (t) async {
     final nr = ValueNotifier(1);
     await _zeigen(
