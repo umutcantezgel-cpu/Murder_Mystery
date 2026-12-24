@@ -15,6 +15,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/ermittlung/kapitel.dart';
 import 'package:mordakte/ermittlung/laden.dart';
+import 'package:mordakte/handgriffe/frage_auflage.dart';
 import 'package:mordakte/handgriffe/handgriff_szene.dart';
 import 'package:mordakte/handgriffe/raetsel_szene.dart';
 import 'package:mordakte/l10n/gen/app_localizations.dart';
@@ -104,16 +105,15 @@ void main() {
             funde.add(satz);
             stdout.writeln(satz);
           }
-          if (bild == 'alle' || (bild != null && schlecht.isNotEmpty)) {
-            await t.runAsync(() async {
-              final b = await (rahmen.currentContext!.findRenderObject()! as RenderRepaintBoundary).toImage();
-              final png = await b.toByteData(format: ui.ImageByteFormat.png);
-              File('build/bild/griffe/${geraet}_${sprache}_${art}_${r.id}.png')
-                ..createSync(recursive: true)
-                ..writeAsBytesSync(png!.buffer.asUint8List());
-              b.dispose();
-            });
-          }
+          Future<void> knipse(String name) => t.runAsync(() async {
+            final b = await (rahmen.currentContext!.findRenderObject()! as RenderRepaintBoundary).toImage();
+            final png = await b.toByteData(format: ui.ImageByteFormat.png);
+            File('build/bild/griffe/$name.png')
+              ..createSync(recursive: true)
+              ..writeAsBytesSync(png!.buffer.asUint8List());
+            b.dispose();
+          });
+          if (bild == 'alle' || (bild != null && schlecht.isNotEmpty)) await knipse('${geraet}_${sprache}_${art}_${r.id}');
           if (tasten) {
             // Ohne `Tastatur` darüber sagt der Rückgabewert, ob die Szene selbst mit dem Kreuz etwas anfängt.
             final geruehrt = <LogicalKeyboardKey>[];
@@ -128,16 +128,24 @@ void main() {
               stdout.writeln(funde.last);
             }
           }
-          if (tipp) {
+          // Ein Gespräch hat keine Tipps: Darin führt jede Antwort weiter, `durchspiel_test.dart` geht sie durch.
+          if (tipp && art != 'befragen') {
             var mal = 0;
             for (var n = 0; n < 700 && !fertig; n++) {
               await t.pump(const Duration(milliseconds: 100));
               final knopf = find.byKey(const Key('handgriff-tipp')).hitTestable();
               final weiter = find.byWidgetPredicate((w) => w is MKnopf && w.art == MKnopfArt.haupt && w.onPressed != null).hitTestable();
               if (tasten) {
+                // „Fertig“ nur bei jedem dritten Mal: Manches spielt sich danach erst ab, und so lange gibt es keinen Tipp.
                 if (n % 5 == 0) mal++;
-                final k = switch (n % 5) { 0 => LogicalKeyboardKey.keyN, 2 => LogicalKeyboardKey.keyL, 4 when weiter.evaluate().isNotEmpty => LogicalKeyboardKey.enter, _ => null };
-                if (k != null) await t.sendKeyEvent(k);
+                final LogicalKeyboardKey? k = switch (n % 5) { 0 => LogicalKeyboardKey.keyN, 2 when n % 15 == 12 => LogicalKeyboardKey.keyL, 4 when weiter.evaluate().isNotEmpty => LogicalKeyboardKey.enter, _ => null };
+                // Das Steuergerät schickt keine Buchstaben mit, sonst drehte Y in einem Buchstabenschloss das Rädchen auf N.
+                if (k != null) await t.sendKeyEvent(k, character: '');
+                // Eine Frage zum Schluss: jede Antwort einmal nehmen, was falsch ist, streicht sie durch.
+                if (n % 5 == 3 && find.byType(FrageAuflage).evaluate().isNotEmpty) {
+                  await t.sendKeyEvent(LogicalKeyboardKey.arrowDown);
+                  await t.sendKeyEvent(LogicalKeyboardKey.enter);
+                }
               } else if (n % 5 == 4 && weiter.evaluate().isNotEmpty) {
                 await t.tap(weiter.last, warnIfMissed: false);
               } else if (n % 5 == 0 && knopf.evaluate().isNotEmpty) {
@@ -146,8 +154,9 @@ void main() {
               }
             }
             if (!fertig) {
-              funde.add('[$geraet $sprache] ${r.id} ($art): mit $mal Tipps nicht gelöst');
+              funde.add('[$geraet $sprache] ${r.id} ($art): mit $mal Tipps nicht gelöst, Fokus auf ${FocusManager.instance.primaryFocus?.debugLabel}');
               stdout.writeln(funde.last);
+              if (bild != null) await knipse('offen_${art}_${r.id}');
             }
           }
           await t.pumpWidget(const SizedBox());

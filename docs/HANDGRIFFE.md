@@ -784,15 +784,15 @@ wie ein Daumenkino durch: Die Hecke wächst, der Eimer läuft voll. Laternen geh
 | Feld | Bedeutung |
 | --- | --- |
 | `titel`, `auftrag`, `ende`, `id` | wie oben |
-| `bild` | `fotos` (Schaukasten im Freibad), `blaetter` (gezeichnet, mit Eimer), `laternen` (im Wintergarten), `daumen` (Konrads Werkzeugwand) oder `kinder` (Wachsmalkreide) |
+| `bild` | `fotos` (Schaukasten im Freibad), `blaetter` (gezeichnet, mit Eimer), `laternen` (im Wintergarten), `daumen` (Konrads Werkzeugwand), `kinder` (Wachsmalkreide) oder `tafel` (Fotos aus einem Drucker, der nur Schwarz kann) |
 | `bilder` | vier bis acht, in der richtigen Reihenfolge: `id` ist das Motiv, `text` steht darunter, wenn man es ansieht |
 | `anfang`, `falsch` | was zuerst dasteht, und was jemand sagt, wenn es nicht stimmt, der Reihe nach |
 
 Motive für `fotos`: `loch`, `turm`, `kasse`, `bagger`, `band`, `jubel`. Für `laternen`: `zahn`, `schuhe`, `dreirad`, `luecke`,
 `buch`, `radio`, `mathe`, `muetze`. Für `blaetter`: `zollstock`, `faecher`, `telefon`, `fliege`, `buch`, `wischer`, dazu `wer`
 (eine Person), `wasser` (0 ist leer, 1 steht am Rand, darüber läuft es) und auf Wunsch `hand`, `rand`, `fleck`. Für `daumen`:
-`tank`, `mast`, `tonne`, `wecker`, `teeglas`. Für `kinder`: `gabel`, `haken`, `faden`, `buch`, `schrauben`, `decke`, `karren`. Neue Motive malt
-man in `lib/handgriffe/bild/reihe_*.dart`.
+`tank`, `mast`, `tonne`, `wecker`, `teeglas`. Für `kinder`: `gabel`, `haken`, `faden`, `buch`, `schrauben`, `decke`, `karren`. Für `tafel`:
+`glas`, `kerzen`, `ritter`, `russ`, `umschlag`, `samt` (der Teller mit dem Gebäck wird leerer). Neue Motive malt man in `lib/handgriffe/bild/reihe_*.dart`.
 
 ## `hoerfolge`: was war zuerst zu hören?
 
@@ -835,6 +835,24 @@ Zu allen Gesten einer Runde darf nur eine Karte passen, das prüft `test/handgri
 `anstecken`, `naehen`, `denken`, `ziehen`, `malen`, `saegen`, `knipsen`, `tippen`, `anreissen`. Eine neue kommt in `Geste`
 (`pantomime_spiel.dart`) und als Bewegung in `lib/handgriffe/bild/mime.dart`: wo die Hände sind, wie die Finger stehen und wie
 das Gesicht schaut, zu jedem Zeitpunkt. `Mime` bewegt jede Person des Spiels so.
+
+## `faust`: mit verbundenen Augen
+
+Jemand sitzt mit einem Geschirrtuch um die Augen da und hält die Hand hin. Man zieht ein Ding vom Tuch zu ihm hinüber; sobald er
+zugreift, hat man selbst das andere Ende und zieht. Zu schlaff fühlt er nichts, zu fest reißt es ihm aus der Hand. Jedes Ding kommt
+einmal dran, und jedes Mal sagt er etwas dazu. Danach kommt sein Merksatz (`danach`), und man gibt ihm das eine noch einmal. Beim
+richtigen zieht er zurück: Der gelbe Knoten muss zwischen den Strichen bleiben. Kurz vor jedem Ruck lehnt er sich zurück.
+Loslassen und umreißen kosten nur Zeit, ab dem dritten Mal wird es leichter. Regeln: `faust_spiel.dart`, Bilder: `bild/faustbank.dart`.
+
+| Feld | Bedeutung |
+|---|---|
+| `wer` | wer dort sitzt |
+| `dinge` | drei bis sechs: `id`, `form`, `farbe` (sechs Stellen, freiwillig), `name`, `text` (beim ersten Mal), `falsch` (wenn er es noch einmal bekommt), `miene` (`froh`, `staunt`, `boese`, `traurig`, `schief`) |
+| `form` | `kordel`, `leder`, `gurt`, `band`, `wimpel`, `seil`, `schal`, `gummi`, `samt`, `kette`, `boa` |
+| `loesung` | die `id` des Gesuchten |
+| `sekunden`, `staerke`, `samen` | wie lange das Tauziehen dauert (9), wie wild es ist (1) und in welcher Folge er zieht |
+| `anfang`, `danach`, `kampf`, `reisst`, `entgleitet`, `kippt`, `haelt` | was dabei gesagt wird, alles freiwillig |
+| `miene` | sein Gesicht am Schluss (`traurig`) |
 
 ## `kasse`: zählen, bis es stimmt
 

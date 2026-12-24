@@ -1522,12 +1522,11 @@
   },
   {
    "id": "r_zeit",
-   "art": "reihe",
+   "art": "handgriff",
    "titel": "Die letzten Stunden der Schatulle",
-   "text": [
-    "Bring alles in die richtige Reihenfolge, was heute an der Vitrine geschah."
-   ],
+   "text": [],
    "hilfen": [
+    "Such auf jedem Bild den Teller. Nachgelegt hat niemand.",
     "Sibel war um neun, die Kerzen kamen um zehn.",
     "Damirs Bild entstand kurz vor dem Ruß. Joannas Bild kurz vor Mitternacht.",
     "Glas, Kerzen, Damir, Ruß, Joanna, Samttuch."
@@ -1538,14 +1537,44 @@
    "gibt": [
     "f_fenster"
    ],
-   "teile": [
-    "Sibel stolpert gegen das Glas",
-    "Herr Schneider zündet drei Kerzen an",
-    "Damir fotografiert sich mit dem Ritter, die Schatulle glänzt",
-    "Im Kaminsaal ist alles voller Ruß",
-    "Joanna fotografiert Fatma mit schwerer Tasche",
-    "Du findest das Samttuch über der Schatulle"
-   ]
+   "szene": {
+    "titel": "Die letzten Stunden der Schatulle",
+    "auftrag": "Häng die Bilder so auf, wie sie heute entstanden sind.",
+    "handgriff": "bilderreihe",
+    "bild": "tafel",
+    "anfang": "Tugbas kleiner Drucker kann keine Uhrzeiten. Aber auf jedem Bild hält jemand den Teller mit dem Mandelgebäck.",
+    "bilder": [
+     {
+      "id": "glas",
+      "text": "Sibel stolpert gegen das Glas. Der Ritter hat nichts getan. Er steht nur so da."
+     },
+     {
+      "id": "kerzen",
+      "text": "Herr Schneider zündet drei Kerzen an. Er glaubt, es sieht ihm keiner zu."
+     },
+     {
+      "id": "ritter",
+      "text": "Damir fotografiert sich mit dem Ritter, die Schatulle glänzt. Der Ritter hat mehr Würde."
+     },
+     {
+      "id": "russ",
+      "text": "Im Kaminsaal ist alles voller Ruß. Das Schwarze in der Mitte ist Hana."
+     },
+     {
+      "id": "umschlag",
+      "text": "Joanna fotografiert Fatma mit schwerer Tasche. Eigentlich wollte sie den Streit davor."
+     },
+     {
+      "id": "samt",
+      "text": "Du findest das Samttuch über der Schatulle. Von hinten sieht dein Hut am besten aus."
+     }
+    ],
+    "falsch": [
+     "Tugba schüttelt den Kopf. So herum wäre das Gebäck wieder mehr geworden. Das hat in diesem Keller noch nie jemand erlebt.",
+     "„Ordnung ist kein Gefühl“, sagt Tugba. Sie rückt einen Magneten gerade und wartet."
+    ]
+   },
+   "funde": {}
   },
   {
    "id": "r_alibi",

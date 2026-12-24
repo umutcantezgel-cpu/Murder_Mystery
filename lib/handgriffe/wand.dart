@@ -204,7 +204,7 @@ class _WandState extends HandgriffZustand<Wand> {
           auftrag: widget.szene.text('auftrag'),
           stand: wichtig.isEmpty ? null : l.handgriff_stand(wichtig.where(s.sitzt).length, wichtig.length),
           onZurueck: widget.onZurueck,
-          onTipp: s.phase == WandPhase.bereit || s.phase == WandPhase.lauschen ? (s.tippAn ? null : _tipp) : null,
+          onTipp: s.phase == WandPhase.bereit || s.phase == WandPhase.lauschen ? _tipp : null,
           onTaste: _tastatur,
           meldung: meldung ?? (s.phase == WandPhase.bereit ? (s.runde == 1 ? l.handgriff_glas_hilfe : l.handgriff_glas_luecke) : null),
           werkzeuge: [if (notizen.isNotEmpty) HandgriffWerkzeug(l.handgriff_notizen, Icons.sticky_note_2_outlined, gewaehlt: false, onTap: () => setState(() => _notizen = true))],

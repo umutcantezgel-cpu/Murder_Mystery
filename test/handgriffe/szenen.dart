@@ -718,6 +718,22 @@ const pantomimeSzene = <String, Object?>{
 };
 
 /// Zwei Häufchen, im zweiten fehlt ein Zwei-Cent-Stück, und zwei Leute gehen vorbei.
+const faustSzene = <String, Object?>{
+  'handgriff': 'faust',
+  'id': 'faust',
+  'titel': 'Was war das?',
+  'auftrag': 'Zieh an jedem Ding.',
+  'loesung': 'gurt',
+  'sekunden': 3,
+  'staerke': 0.5,
+  'danach': 'Breit, mit Fäden.',
+  'dinge': [
+    {'id': 'kordel', 'form': 'kordel', 'name': 'Kordel', 'text': 'Eine Schnur.', 'falsch': 'Zu rund.'},
+    {'id': 'guertel', 'form': 'leder', 'name': 'Gürtel', 'text': 'Kühl.', 'falsch': 'Zu glatt.'},
+    {'id': 'gurt', 'form': 'gurt', 'name': 'Gurt', 'text': 'Hm.'},
+  ],
+};
+
 const kasseSzene = <String, Object?>{
   'handgriff': 'kasse',
   'id': 'kasse',

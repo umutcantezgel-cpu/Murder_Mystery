@@ -90,6 +90,7 @@ class Werkstatt {
         'waage' => _waage(r, s, v),
         'bilderreihe' => _bilderreihe(r, s, v),
         'hoerfolge' => _hoerfolge(r, s, v),
+        'faust' => _faust(r, s, v),
         'kasse' => _kasse(r, s, v),
         'pantomime' => _pantomime(r, s, v),
         'streifen' => _streifen(r, s, v),
@@ -222,6 +223,46 @@ class Werkstatt {
       ],
       'karten': [
         for (final x in [...karten]..shuffleMit(r)) {'id': x, 'name': _t(namen[x])},
+      ],
+    };
+  }
+
+  /// Drei bis sechs Bänder, und eins davon war es. Mit der Stufe wird länger und wilder gezogen.
+  Json _faust(Rng r, int s, Json v) {
+    final wer = r.pick([...leute.keys]), ein = {'A': leute[wer]!.name}, formen = v['formen']! as Map, wahl = ([...formen.keys.cast<String>()]..shuffleMit(r)).take(const [3, 4, 5, 6, 6][s]).toList(), gesucht = r.pick(wahl);
+    const farben = {
+      'kordel': ['e8dfc8', 'c9cfd6', '9fb7a5'],
+      'gurt': ['3e5c77', '4a4f57', '6b5a3a'],
+      'seil': ['c4a46c', 'd8c9a4'],
+      'schal': ['3f7d6b', '8a6bb0', 'c98a2e'],
+      'gummi': ['d9a441', '6fa8b8'],
+      'samt': ['6a4c93', '2f5f8a', '3f7a4f'],
+      'boa': ['c86fa0', '58a5a0', 'e0b84a'],
+    };
+    final falsch = v['falsch']! as List;
+    return {
+      'wer': wer,
+      'ende': _satz(r.pick(v['ende']! as List), ein),
+      'hilfen': [for (final h in v['hilfen']! as List) _satz(h, ein)],
+      'loesung': gesucht,
+      'sekunden': const [5, 6, 8, 9, 11][s],
+      'staerke': const [0.5, 0.65, 0.8, 0.95, 1.1][s],
+      'samen': r.nextInt(1000),
+      'miene': 'froh',
+      'anfang': _satz(r.pick(v['anfang']! as List), ein),
+      'danach': _satz(v['danach'], {...ein, 'S': _t((formen[gesucht]! as List)[2])}),
+      'kampf': _satz(r.pick(v['kampf']! as List), ein),
+      'dinge': [
+        for (final (i, f) in wahl.indexed)
+          {
+            'id': f,
+            'form': f,
+            if (farben[f] case final x?) 'farbe': r.pick(x),
+            'name': _t((formen[f]! as List)[0]),
+            'text': _satz((formen[f]! as List)[1], ein),
+            'falsch': _satz(falsch[(i + s) % falsch.length], ein),
+            'miene': r.pick(const ['froh', 'staunt', 'schief']),
+          },
       ],
     };
   }

@@ -18,6 +18,7 @@ import 'daneben.dart';
 import 'dietrich.dart';
 import 'einschenken.dart';
 import 'faeden.dart';
+import 'faust.dart';
 import 'fernrohr.dart';
 import 'funk.dart';
 import 'gebote.dart';
@@ -173,6 +174,7 @@ class HandgriffSzene extends StatelessWidget {
         HandgriffArt.tragen => TorteTragen(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.kurve => KurveLesen(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.bilderreihe || HandgriffArt.hoerfolge => BilderOrdnen(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.faust => FaustSzene(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.kasse => Kasse(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.pantomime => Pantomime(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.streifen => StreifenFuegen(szene: szene, onFertig: onFertig, onZurueck: zurueck),

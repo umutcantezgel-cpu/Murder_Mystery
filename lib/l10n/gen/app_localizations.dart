@@ -17999,6 +17999,90 @@ abstract class L {
   /// **'Schau sie noch einmal in Ruhe durch. Es stimmt alles.'**
   String get handgriff_bilder_tipp_fertig;
 
+  /// Handgriff Faust (mit verbundenen Augen erfühlen, was man in der Hand hat, dann Tauziehen)
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh an jedem Ding einmal.'**
+  String get handgriff_faust_auftrag;
+
+  /// Handgriff Faust (mit verbundenen Augen erfühlen, was man in der Hand hat, dann Tauziehen)
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh ein Ding vom Tuch zur Hand hinüber, und dann zieh kräftig daran.'**
+  String get handgriff_faust_hilfe;
+
+  /// Handgriff Faust (mit verbundenen Augen erfühlen, was man in der Hand hat, dann Tauziehen)
+  ///
+  /// In de, this message translates to:
+  /// **'Jetzt halte das andere Ende fest und zieh.'**
+  String get handgriff_faust_zieh;
+
+  /// Handgriff Faust (mit verbundenen Augen erfühlen, was man in der Hand hat, dann Tauziehen)
+  ///
+  /// In de, this message translates to:
+  /// **'Zu doll. Ziehen, nicht reißen.'**
+  String get handgriff_faust_reisst;
+
+  /// Handgriff Faust (mit verbundenen Augen erfühlen, was man in der Hand hat, dann Tauziehen)
+  ///
+  /// In de, this message translates to:
+  /// **'Kopfschütteln. Das war es nicht.'**
+  String get handgriff_faust_falsch;
+
+  /// Handgriff Faust (mit verbundenen Augen erfühlen, was man in der Hand hat, dann Tauziehen)
+  ///
+  /// In de, this message translates to:
+  /// **'Welches Ding war es? Gib es noch einmal in die Hand.'**
+  String get handgriff_faust_nochmal;
+
+  /// Handgriff Faust (mit verbundenen Augen erfühlen, was man in der Hand hat, dann Tauziehen)
+  ///
+  /// In de, this message translates to:
+  /// **'Da zieht jemand zurück! Halte den Knoten zwischen den Strichen.'**
+  String get handgriff_faust_kampf;
+
+  /// Handgriff Faust (mit verbundenen Augen erfühlen, was man in der Hand hat, dann Tauziehen)
+  ///
+  /// In de, this message translates to:
+  /// **'Weg ist es. Halte es fester und zieh gleich noch einmal.'**
+  String get handgriff_faust_entgleitet;
+
+  /// Handgriff Faust (mit verbundenen Augen erfühlen, was man in der Hand hat, dann Tauziehen)
+  ///
+  /// In de, this message translates to:
+  /// **'Beinahe wäre jemand vom Stuhl gefallen. Nur halten, nicht umreißen.'**
+  String get handgriff_faust_kippt;
+
+  /// Handgriff Faust (mit verbundenen Augen erfühlen, was man in der Hand hat, dann Tauziehen)
+  ///
+  /// In de, this message translates to:
+  /// **'Nimm eins, das noch niemand in der Hand hatte.'**
+  String get handgriff_faust_tipp_probier;
+
+  /// Handgriff Faust (mit verbundenen Augen erfühlen, was man in der Hand hat, dann Tauziehen)
+  ///
+  /// In de, this message translates to:
+  /// **'Dieses war es bestimmt nicht. Eins weniger.'**
+  String get handgriff_faust_tipp_weniger;
+
+  /// Handgriff Faust (mit verbundenen Augen erfühlen, was man in der Hand hat, dann Tauziehen)
+  ///
+  /// In de, this message translates to:
+  /// **'Jetzt ist nur noch eins übrig.'**
+  String get handgriff_faust_tipp_dies;
+
+  /// Handgriff Faust (mit verbundenen Augen erfühlen, was man in der Hand hat, dann Tauziehen)
+  ///
+  /// In de, this message translates to:
+  /// **'Halte das lose Ende fest und zieh es langsam von der Hand weg, bis es spannt.'**
+  String get handgriff_faust_tipp_zieh;
+
+  /// Handgriff Faust (mit verbundenen Augen erfühlen, was man in der Hand hat, dann Tauziehen)
+  ///
+  /// In de, this message translates to:
+  /// **'Lehnt sich da jemand zurück, dann zieh fester. Wird es locker, gib nach.'**
+  String get handgriff_faust_tipp_halte;
+
   /// Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)
   ///
   /// In de, this message translates to:

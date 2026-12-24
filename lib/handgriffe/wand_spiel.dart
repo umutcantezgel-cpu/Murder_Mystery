@@ -200,7 +200,8 @@ class WandSpiel extends ChangeNotifier {
 
   /// Beim Lauschen schimmert die Stimme eine Runde lang durch die Tapete.
   void tipp() {
-    tipps++;
+    // Der Umriss des besten Platzes bleibt, noch einmal danach zu fragen kostet nichts.
+    if (phase == WandPhase.frage || !tippAn) tipps++;
     phase == WandPhase.frage ? frage.tipp() : tippAn = true;
     notifyListeners();
   }
