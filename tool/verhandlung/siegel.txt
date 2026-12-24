@@ -1,0 +1,656 @@
+// Vor Gericht: Das rote Siegel. Kairo, einen Monat nach dem Sandsturm.
+// Der Konsul muss um vier zum Zug und liest darum jeden Satz nur bis zum Komma.
+@verhandlung akte=siegel nach=siegel_09 zeugen=3 angeklagt=clara saal=ventilator
+# Kairo gegen Clara Winterfeld
+= Cairo against Clara Winterfeld
+* Zwölf Stühle, ein Komma und ein Konsul, der um vier zum Zug muss.
+= Twelve chairs, one comma and a consul who has a train to catch at four.
+~ Im Mai danach
+= The following May
+
+@aus siegel_09 clara nadia adelheid idris yusuf harriet hosni pip
+
+@person richter coat=#22303c skin=#b9835c hair=#1d1712 hat=none build=slim outfit=suit gender=m
+# Richter Fuad
+= Judge Fuad
+* Hat drei Uhren auf dem Tisch
+= Has three clocks on his desk
+@person anklage coat=#6d6a5c skin=#eec5a8 hair=#c9b187 hat=none build=broad outfit=suit gender=m
+# Konsul Wiesinger
+= Consul Wiesinger
+* Vertritt die Anklage, bis vier
+= Appears for the prosecution, until four
+@person sabri coat=#3c6e71 skin=#c08a62 hair=#241a15 hat=bun build=slim outfit=dress gender=w
+# Miss Sabri
+= Miss Sabri
+* Übersetzt alles, auch die Pausen
+= Interprets everything, pauses included
+
+// ---------------------------------------------------------------- Die zwölf Stühle
+
+@stuhl toepfer traut=ding coat=#a0603a skin=#a9744e hair=#3a2c24 hat=none build=normal gender=m
+# Mr Nagib
+= Mr Nagib
+* Töpfer. Klopft an alles und horcht, ob es einen Sprung hat.
+= Potter. Taps everything and listens for a crack.
+@stuhl zahnaerztin traut=ding coat=#dfe3df skin=#c58f69 hair=#2b1f1a hat=bun build=slim gender=w
+# Doktor Amin
+= Doctor Amin
+* Zahnärztin. Sieht jedem erst in den Mund und dann auf die Hände.
+= Dentist. Looks into people's mouths first and then at their hands.
+@stuhl schuster traut=ding coat=#5a4632 skin=#dba883 hair=#8f8a80 hat=cap build=small gender=m
+# Mr Papadakis
+= Mr Papadakis
+* Schuster. Erkennt am Absatz, wer weglief und wer zurückkam.
+= Cobbler. Can tell from a heel who ran away and who came back.
+@stuhl telefonistin traut=aussage coat=#8a4a63 skin=#b67c56 hair=#1b1512 hat=beret build=slim gender=w
+# Miss Leila
+= Miss Leila
+* Telefonistin. Hört den ganzen Tag, wie Leute zu früh auflegen.
+= Telephone operator. All day long she hears people hang up too soon.
+@stuhl schaffner traut=aussage coat=#2d4a3a skin=#9c6a48 hair=#241c17 hat=cap build=tall gender=m
+# Mr Ramzi
+= Mr Ramzi
+* Straßenbahnschaffner. Kennt die halbe Stadt, jede Geschichte bis zur nächsten Haltestelle.
+= Tram conductor. Knows half the city, every story as far as the next stop.
+@stuhl friseurin traut=aussage coat=#c98a3c skin=#efc9ac hair=#a34a2c hat=none build=normal gender=w
+# Madame Odette
+= Madame Odette
+* Friseurin. Unter der Haube erzählt ihr jeder alles, und sie versteht kein Wort.
+= Hairdresser. Under the dryer everybody tells her everything, and she can't make out a word.
+@stuhl setzer traut=schrift coat=#3f4450 skin=#e6bc9c hair=#6b5a48 hat=none build=slim gender=m
+# Mr Baum
+= Mr Baum
+* Schriftsetzer. Liest alles rückwärts und jedes Komma mit.
+= Typesetter. Reads everything backwards, and never misses a comma.
+@stuhl apothekerin traut=schrift coat=#4f6b52 skin=#cf9c78 hair=#cfc9bd hat=none build=normal gender=w
+# Madame Rizk
+= Madame Rizk
+* Apothekerin. Kann jede Handschrift lesen. Es blieb ihr nichts anderes übrig.
+= Pharmacist. Can read any handwriting. She had no choice.
+@stuhl schreiber traut=schrift coat=#7a6246 skin=#a87450 hair=#e4ded2 hat=fedora build=small gender=m
+# Mr Said
+= Mr Said
+* Schreibt Briefe für Leute, die es nicht können. Er fragt immer, wie sie aufhören sollen.
+= Writes letters for people who can't. He always asks how they are meant to end.
+@stuhl uhrmacherin traut=gedanke coat=#57506e skin=#edc7ab hair=#4a3628 hat=none build=small gender=w
+# Mrs Levi
+= Mrs Levi
+* Uhrmacherin. Glaubt nichts, bevor sie das letzte Rad gefunden hat.
+= Watchmaker. Believes nothing until she has found the last wheel.
+@stuhl klavierstimmer traut=gedanke coat=#30343f skin=#d9a57f hair=#1f1a18 hat=bowler build=tall gender=m
+# Mr Anton
+= Mr Anton
+* Klavierstimmer. Hört sofort, wenn zwischen zwei Tönen einer fehlt.
+= Piano tuner. Hears at once when there is a note missing between two others.
+@stuhl lehrerin traut=gedanke coat=#9a3f46 skin=#b58059 hair=#2a1f1a hat=bun build=normal gender=w
+# Miss Farida
+= Miss Farida
+* Rechenlehrerin. Zieht einen Punkt ab, wenn jemand nur das Ergebnis hinschreibt.
+= Teaches arithmetic. Takes off a mark if somebody writes down only the answer.
+
+// ---------------------------------------------------------------- Was in der Mappe liegt
+
+@mappe si_masse si_aermel si_dose_da si_hammer_da si_hut_knie si_hoerer si_mond si_zacken si_klingel si_gestaendnis si_alle_wussten si_auftrag si_morgen
+@mappe si_seite_eins si_beileid si_rueckseiten si_formular si_welcher blatt_siegel_ganz si_brief_ganz si_abende si_hilfe si_bestellt si_vier_zettel si_tilly
+@mappe si_vier_freuden si_guten_morgen si_draht si_fluch_rezept si_krug
+
+// ---------------------------------------------------------------- Auftakt
+
+@szene auftakt
+Dienstag, kurz nach zwei. Unter der Decke dreht sich ein Ventilator, so langsam, dass die Fliegen mitfahren.
+= Tuesday, just after two. A fan is turning below the ceiling, so slowly that the flies are riding on it.
+Clara sitzt auf der Anklagebank. Sie hat Heft acht dabei. Auf der ersten Seite steht ihr Name, und man kann ihn bis hierher lesen.
+= Clara is sitting in the dock. She has notebook eight with her. Her name is on the first page, and you can read it from here.
+richter: Fräulein Winterfeld, haben Sie es getan?
+= Miss Winterfeld, did you do it?
+clara: Ja.
+= Yes.
+sabri: Sie sagt Ja. Danach holt sie Luft.
+= She says yes. After that she draws breath.
+anklage: Das genügt. Weiter bitte, ich habe um vier einen Zug.
+= That will do. Next, please. I have a train at four.
+Er hat eine dünne Mappe vor sich liegen. Obenauf klebt ein Gruß aus London: „Für eilige Leser gekürzt. Harcastle.“
+= In front of him lies a thin folder. Stuck to the top is a greeting from London: “Abridged for the busy reader. Harcastle.”
+richter: Wir haben zwölf Leute gesucht, die noch nichts von einem Fluch gehört haben. In ganz Kairo gab es genau zwölf.
+= We looked for twelve people who hadn't heard about any curse. In the whole of Cairo there were exactly twelve.
+Vor den zwölf Stühlen hängen schwarze Bilder, sauber geschnitten. Eine freundliche Dame hat sie heute früh gebracht, sagt der Gerichtsdiener. Zur Verschönerung.
+= Black pictures are hanging in front of the twelve chairs, neatly cut. A kind lady brought them this morning, says the usher. To brighten the place up.
+Du drehst dich nach der Tür um. Auf dem letzten Stuhl der letzten Reihe liegt ein schwarzer Papiervogel. Der Stuhl ist noch warm.
+= You turn to look at the door. On the last chair in the last row lies a black paper bird. The chair is still warm.
+richter: Möchte jemand für die Angeklagte sprechen?
+= Does anybody wish to speak for the accused?
+ich: Ja. Ich habe Urlaub, aber ich kann ihn verschieben.
+= Yes. I'm on holiday, but I can postpone it.
+
+@szene regeln
+anklage: Ich lese aus den Akten vor. Der Kürze halber nur bis zum Komma.
+= I shall read from the files. For the sake of brevity, only as far as the comma.
+Neben dir hält Nadia sich am Tisch fest. Sie hat in diesem Frühjahr gelernt, was hinter einem Komma stehen kann.
+= Next to you Nadia is holding on to the table. This spring she has learned what can come after a comma.
+
+// ---------------------------------------------------------------- Sechs halbe Sätze
+
+@halb hammer
+anklage: Erstens, der Hammer. Den bestreitet niemand.
+= First, the hammer. Nobody disputes that.
+# Sie nahm den Silberhammer vom Samtkissen und ging im Sturm zum Grab,
+= She took the silver hammer from the velvet cushion and walked to the tomb in the storm,
+? Sie wollte dort etwas holen. Es ist nicht der Professor.
+= She wanted to fetch something there. It wasn't the Professor.
+! Und was hat das mit dem Hammer zu tun?
+= And what has that to do with the hammer?
++antwort si_dose_da stark
+~ und zurück brachte sie eine Teedose, die sie nicht einmal aufbekam.
+= and what she brought back was a tea tin she couldn't even open.
+Du stellst die Dose auf den Tisch. Rotes Blech, ein goldenes Kamel. Der Töpfer möchte sofort daran klopfen.
+= You put the tin on the table. Red metal, a golden camel. The potter wants to tap it at once.
+ich: Darin lag der Brief, vor dem sie solche Angst hatte. Sie hätte ihn nur lesen müssen.
+= Inside was the letter she was so afraid of. All she had to do was read it.
+clara: Der Deckel klemmte. Ich habe es für ein Zeichen gehalten.
+= The lid was stuck. I took it for a sign.
++antwort si_gestaendnis
+~ und mitgenommen hatte sie ihn, um eine Tür zu öffnen.
+= and she had brought it with her to open a door.
+clara: Ich dachte, es sei zugesiegelt. Als ich ankam, stand die Tür offen. Den Hammer hatte ich ganz vergessen.
+= I thought it was sealed. When I got there the door was open. I had quite forgotten the hammer.
+sabri: Sie sagt: vergessen. Sie sagt es zweimal.
+= She says: forgotten. She says it twice.
++antwort si_guten_morgen
+~ und wer sie kennt, der weiß, dass sie vor dieser Tür immer Guten Morgen sagt.
+= and anyone who knows her knows that she always says good morning to that door.
+clara: Er hat das angefangen. Mit jeder Scherbe. Man gewöhnt sich daran, dass Dinge keine Antwort geben.
+= He started it. With every bit of pottery. You get used to things not answering.
+Frau Hosni sagt von hinten ziemlich laut: „Guten Morgen.“
+= From the back Mrs Hosni says rather loudly: “Good morning.”
+
+@halb danach
+anklage: Zweitens, die Tat. Ich mache es kurz.
+= Second, the deed. I'll keep it short.
+# Sie schlug zu, ein einziges Mal,
+= She struck, one single time,
+? Danach hat sie zwei Dinge getan. Beide passen nicht zu jemandem, dem alles gleich ist.
+= After that she did two things. Neither fits somebody who doesn't care about anything.
+! Das war vorher oder nachher, aber nicht dabei.
+= That was before or after, but not then.
++antwort si_hilfe stark
+~ und dann drehte sie an der Kurbel des Feldtelefons, damit jemand kommt.
+= and then she turned the crank of the field telephone, so that somebody would come.
+clara: Es hat jemand abgehoben. Er sagte, er sei nicht da.
+= Somebody picked up. He said he wasn't in.
+Yusuf steht auf, geht hinaus und kommt sofort wieder herein. „Bin da“, sagt er.
+= Yusuf stands up, goes out and comes straight back in. “I'm in,” he says.
++antwort si_hut_knie stark
+~ und danach hob sie seinen Hut aus dem Staub, strich ihn glatt und legte ihn auf sein Knie.
+= and afterwards she picked his hat up out of the dust, smoothed it and laid it on his knee.
+clara: Gerade. Er hat ihn aber immer schief getragen.
+= Straight. But he always wore it crooked.
+Der Richter setzt seine Brille ab und legt sie schief auf den Tisch.
+= The judge takes off his glasses and puts them down on the desk, crooked.
++antwort si_hoerer
+~ und den Hörer fand man später an der Schnur, denn sie hatte jemanden anrufen wollen.
+= and the receiver was later found dangling, because she had been trying to call somebody.
+Auf der Bank streckt jemand die Hand aus, als müsste sie auflegen.
+= On the bench somebody reaches out a hand, as if to hang up for her.
++antwort si_klingel
+~ und um sechs nach halb zehn klingelte es im Funkzelt, weil sie Hilfe wollte.
+= and at twenty-four minutes to ten the telephone rang in the radio tent, because she wanted help.
+yusuf: Ich dachte, es geht um Datteln. Es geht sonst immer um Datteln.
+= I thought it was about dates. It's always about dates.
+anklage: Das haben Sie in Ihrer Aussage nicht erwähnt.
+= You didn't mention that in your statement.
+yusuf: Hat keiner gefragt.
+= Nobody asked.
+
+@halb tuer
+anklage: Drittens hat sie den Tatort verschlossen. Sehr ordentlich.
+= Third, she sealed the scene of the crime. Very tidily.
+# Sie schob die Steintür zu und strich ein frisches Siegel darauf,
+= She pushed the stone door shut and put a fresh seal on it,
+? Wer hatte die rote Masse angerührt, und wofür? Und worauf hatte er sich gefreut?
+= Who had mixed the red paste, and what for? And what had he been looking forward to?
+! Ich sehe nicht, was das mit dem Siegel zu tun hat.
+= I don't see what that has to do with the seal.
++antwort si_vier_freuden stark
+~ denn für Freitag hatte er vier Überraschungen, und solange die Tür zu war, hatte er sie noch vor sich.
+= because he had four surprises for Friday, and as long as the door was shut, he still had them ahead of him.
+clara: So war es. Genau so. Ich hätte es nicht sagen können.
+= That's how it was. Exactly that. I couldn't have put it into words.
+sabri: Ich brauche einen Augenblick.
+= I need a moment.
++antwort si_abende stark
+~ genau wie der Professor es Abend für Abend heimlich selbst getan hatte.
+= just as the Professor himself had done in secret, evening after evening.
+ich: Er hat sich auf Freitag gefreut wie ein Kind. Mit geschlossener Tür lag der Freitag noch vor ihm.
+= He was looking forward to Friday like a child. With the door shut, Friday was still ahead of him.
+Clara nickt. Sie hat das Heft acht zugeklappt und hält es mit beiden Händen.
+= Clara nods. She has closed notebook eight and is holding it in both hands.
++antwort si_masse
+~ und zwar mit seiner eigenen Masse, die er am Nachmittag dafür angerührt hatte.
+= and she did it with his own paste, which he had mixed for that very purpose in the afternoon.
+clara: Umgerührt haben Sie, erinnern Sie sich? Es war genug für zwei Türen da. Er hat immer zu viel gemacht.
+= You did the stirring, do you remember? There was enough for two doors. He always made too much.
++antwort si_aermel
+~ und den Rest davon trug sie in den eigenen Ärmeln durch das Lager nach Hause.
+= and she carried what was left of it home through the camp in her own sleeves.
+ich: Sieht so ein Plan aus?
+= Is that what a plan looks like?
+Die Zahnärztin betrachtet Claras Hände. Es ist noch ein roter Rand an einem Nagel.
+= The dentist studies Clara's hands. There is still a red edge to one of her fingernails.
+
+@halb zettel
+anklage: Viertens, der Grund. Der Professor schrieb an seinen Verlag. Es steht hier wörtlich.
+= Fourth, the reason. The Professor wrote to his publisher. I have it here word for word.
+# Im Brief an seinen Verlag steht: Name streichen,
+= His letter to the publisher says: Delete name,
+? Der Konsul hat bis zum Komma gelesen. Du hast den ganzen Satz.
+= The Consul has read as far as the comma. You have the whole sentence.
+! Hier steht ein Komma. Mehr brauche ich nicht zu wissen.
+= There is a comma here. I need to know no more than that.
++antwort blatt_siegel_ganz stark
+~ und zwar meinen. Setzen Sie ihren Namen groß. Sie wird staunen.
+= meaning mine. Set her name in large type. She will be amazed.
+Niemand sagt etwas. Der Ventilator dreht sich einmal ganz herum.
+= Nobody says anything. The fan makes one complete turn.
+sabri: „Meinen.“ Ich übersetze das noch einmal, damit es jeder gehört hat. „Meinen.“
+= “Mine.” I shall interpret that again, so that everybody has heard it. “Mine.”
+Der Schriftsetzer malt mit dem Finger ein Komma auf sein Knie. Dann malt er ihm einen Schwanz.
+= The typesetter draws a comma on his knee with one finger. Then he gives it a tail.
++antwort si_brief_ganz
+~ aber gefunden hat sie nur einen halben Zettel. Der ganze Brief lag in der Teedose.
+= but all she found was half a note. The whole letter was in the tea tin.
+ich: „Jede Zeichnung ist von ihr und jeder kluge Satz auch.“ Das steht nur drei Zeilen weiter.
+= “Every drawing is hers, and so is every clever sentence.” That is only three lines further down.
++antwort si_welcher
+~ und der Verlag schrieb zurück: Es sind zwei Namen. Welcher soll weg?
+= and the publisher wrote back: There are two names. Which one is to go?
+ich: Das ist die einzige Rückfrage in dieser ganzen Akte. Sie kam zu spät.
+= That is the only question anybody asks in this whole file. It came too late.
+anklage: Verlage schreiben immer zu spät.
+= Publishers always write too late.
++antwort si_zacken
+~ und darunter hat eine Schere mit einer Scharte den Rest abgeschnitten.
+= and below that, scissors with a nick in them cut off the rest.
+Du gibst das Blatt herum. Jeder fährt mit dem Daumen über den Rand. Bei der kleinen Zacke halten alle an.
+= You pass the sheet round. Everybody runs a thumb along the edge. At the little notch they all stop.
++antwort si_rueckseiten
+~ und auf ihrem eigenen Bild stand hinten, an welchem Morgen sie es finden würde.
+= and on the back of her own picture it said on which morning she would find it.
+ich: Heft sieben, Seite vier, Donnerstag früh. Es war kein Zufall. Es war ein Termin.
+= Notebook seven, page four, Thursday morning. It was no accident. It was an appointment.
+
+@halb schweigen
+anklage: Fünftens hat sie es verschwiegen. Auch das ist unbestritten.
+= Fifth, she kept quiet about it. That is undisputed, too.
+# Zwei Tage lang sagte sie zu niemandem ein Wort,
+= For two days she didn't say a word to anybody,
+? Wie viele im Lager haben etwas gemerkt? Und was haben sie gesagt?
+= How many people in the camp noticed something? And what did they say?
+! Davon steht hier nichts. Und hier steht nur, was ich brauche.
+= It says nothing about that here. And here it only says what I need.
++antwort si_alle_wussten stark
+~ und sieben Leute hatten etwas gemerkt und sagten zu ihr auch keins.
+= and seven people had noticed something and didn't say one to her, either.
+In der dritten Reihe sehen sieben Leute gleichzeitig auf ihre Schuhe.
+= In the third row seven people look at their shoes at the same moment.
+idris: Wir wollten sie nicht erschrecken.
+= We didn't want to frighten her.
+clara: Ich weiß. Ich euch auch nicht.
+= I know. I didn't want to frighten you, either.
++antwort si_hammer_da
+~ aber in derselben Nacht zeichnete sie ihn, kurz bevor er etwas sagt.
+= but that same night she drew him, just before he says something.
+Du hältst die Zeichnung hoch. Der Professor hat den Mund ein wenig offen. Der ganze Saal wartet.
+= You hold up the drawing. The Professor's mouth is slightly open. The whole courtroom waits.
++antwort si_mond
+~ nur ihre Platte hatte geredet, eine Viertelstunde lang, immer dasselbe Wort.
+= only her record had been talking, for a quarter of an hour, the same word again and again.
+ich: „Mond“, für alle, die es nicht kennen. Gegenüber saß Harriet im Pressezelt. Sie hat es gehört und gedacht, Clara möge das Lied.
+= “Moon”, for those who don't know it. Harriet was sitting opposite in the press tent. She heard it and thought Clara must like the song.
+
+@halb niemand
+anklage: Und letztens. Dann bin ich fertig, und es ist erst drei.
+= And last. Then I am finished, and it is only three o'clock.
+# Niemand im Lager hat sie dazu angestiftet,
+= Nobody in the camp put her up to it,
+? Im Lager nicht. Aber in London war für Freitag schon etwas geplant.
+= Not in the camp. But in London something was already planned for Friday.
+! Und was, bitte, geht das Kairo an?
+= And what, pray, has that to do with Cairo?
++antwort si_auftrag stark
+~ aber in London hatte jemand vier halbe Wahrheiten bestellt, damit etwas passiert.
+= but in London somebody had ordered four half-truths so that something would happen.
+anklage: Kürzen ist nicht verboten.
+= Abridging is not against the law.
+ich: Nein. Darum sitzt hier auch nur Clara.
+= No. That's why only Clara is sitting here.
++antwort si_seite_eins stark
+~ aber eine Londoner Zeitung hielt schon am Montag die erste Seite für ein Opfer frei.
+= but on the Monday a London newspaper was already keeping its front page free for a victim.
+anklage: Am Montag? Gestorben ist er am Donnerstag.
+= On the Monday? He died on the Thursday.
+Er sagt es so laut, dass er selbst erschrickt. Dann blättert er zurück. Es steht nicht in seiner Mappe.
+= He says it so loudly that he startles himself. Then he leafs back. It isn't in his folder.
++antwort si_beileid
+~ aber Lord Harcastle hat sein Beileid fünf Stunden vor dem Todesfall abgeschickt.
+= but Lord Harcastle sent off his condolences five hours before the death.
+ich: „Name bitte nachreichen.“ So steht es da.
+= “Please supply name.” That is what it says.
+Der Richter sieht auf seine drei Uhren. Dann dreht er alle drei um.
+= The judge looks at his three clocks. Then he turns all three of them round.
++antwort si_bestellt
+~ aber eine freundliche Dame telegrafierte nach London: Vier sind fertig.
+= but a kind lady wired London: Four are finished.
+ich: Es waren vier Leute gemeint. Einer davon sitzt dort drüben, und drei haben Glück gehabt.
+= She meant four people. One of them is sitting over there, and three were lucky.
++antwort si_formular
+~ aber auf einem gestempelten Formular stand die ganze Zeit: Vier Leuten etwas zu lesen geben.
+= but all along, a stamped form had said: To give four people something to read.
+nadia: Genehmigt. Von mir. Ich lese seitdem alles. Auch Ihre Fahrkarte, Herr Konsul. Der Zug geht erst um sechs.
+= Approved. By me. I have read everything since. Your ticket too, Consul. The train doesn't leave until six.
++antwort si_vier_zettel
+~ aber in derselben Woche bekamen vier Leute einen halben Zettel, und jeder dachte, er sei der Einzige.
+= but that same week four people were given half a note, and each of them thought they were the only one.
+adelheid: Ich habe meinen in den Hut gesteckt. Man glaubt nicht, wie schwer ein Hut sein kann.
+= I put mine in my hat. You wouldn't believe how heavy a hat can be.
++antwort si_tilly
+~ aber geschnitten hat eine Frau, der selbst einmal niemand eine Frage gestellt hat.
+= but the cutting was done by a woman who had once not been asked a single question herself.
+Du siehst zum letzten Stuhl der letzten Reihe. Der Papiervogel ist fort.
+= You look at the last chair in the last row. The paper bird is gone.
+
+// ---------------------------------------------------------------- Zeugen
+
+@szene zeugen
+richter: Sie dürfen drei Zeugen hören. Jeder eine Frage. Der Konsul fängt an, sonst verpasst er etwas.
+= You may hear three witnesses. One question each. The Consul will begin, or he'll miss something.
+anklage: Ich stelle Fragen, auf die man mit einem Wort antworten kann. Das spart Zeit.
+= I ask questions that can be answered in one word. It saves time.
+
+@zeuge yusuf
+* Funker
+= Radio operator
+anklage: Haben Sie am Donnerstag einen Hilferuf gehört?
+= Did you hear a call for help on the Thursday?
+yusuf: Nein.
+= No.
+anklage: Danke, das war alles.
+= Thank you, that was all.
+Yusuf bleibt stehen. Er sieht zur Tür, dann sieht er dich an und bleibt noch ein bisschen länger da.
+= Yusuf stays where he is. He looks at the door, then he looks at you and stays there a little longer.
++frage gehoert gewinnt=telefonistin
+# Was haben Sie stattdessen gehört?
+= What did you hear instead?
+yusuf: Einen Pinsel. Auf Stein. Ganz langsam. Und jemand hat geatmet, so wie man atmet, wenn man gerade nicht sprechen kann.
+= A brush. On stone. Very slowly. And somebody was breathing, the way you breathe when you can't speak just then.
+yusuf: Ich habe „Hallo“ gesagt. Einmal. Ich hätte es zweimal sagen sollen. Seitdem sage ich es immer zweimal.
+= I said “Hello”. Once. I should have said it twice. Ever since, I always say it twice.
+In der zweiten Reihe nimmt die Telefonistin ihre Handschuhe ab. Sie sagt es seit Jahren dreimal.
+= In the second row the telephone operator takes off her gloves. She has been saying it three times for years.
++frage datteln
+# Worum geht es sonst am Telefon?
+= What are your calls usually about?
+yusuf: Datteln. Einmal um einen Klavierhocker. Da war ich sofort da.
+= Dates. Once it was about a piano stool. I was in like a shot.
++frage schuld verliert
+# Ist es nicht Ihre Schuld, dass keine Hilfe kam?
+= Isn't it your fault that no help came?
+yusuf: Doch. Ein Stück davon.
+= Yes. A part of it is.
+Er setzt sich sehr leise hin. Auf der Bank gefällt das niemandem. Einer sieht wieder weg.
+= He sits down very quietly. Nobody on the bench likes that. One of them looks away again.
+
+@zeuge adelheid
+* Baronin und Knopfhändlerin
+= Baroness and button seller
+anklage: Haben Sie den Hammer am Donnerstagabend gesehen?
+= Did you see the hammer on the Thursday evening?
+adelheid: Um Viertel nach acht. Ich habe ihn abgewischt. Danach war er fort.
+= At a quarter past eight. I gave it a wipe. After that it was gone.
+anklage: Sie haben also Spuren beseitigt.
+= So you removed evidence.
+adelheid: Ich habe Staub beseitigt, junger Mann.
+= I removed dust, young man.
++frage waesche gewinnt=zahnaerztin
+# Warum haben Sie ihren Kittel ganz nach hinten gehängt?
+= Why did you hang her smock right at the end?
+adelheid: Weil auf ihm nie ein Tropfen Tinte war. Nur in den Ärmeln, da war etwas Rotes. Ich habe Knöpfe verkauft, mein Kind. Ich sehe Ärmel.
+= Because there was never a drop of ink on it. Only in the sleeves, something red. I sold buttons, my dear. I notice sleeves.
+adelheid: Ich hätte zu ihr gehen sollen. Ich habe stattdessen den Kittel so gehängt, dass ihn keiner sieht. Das hielt ich für Freundlichkeit.
+= I should have gone to her. Instead I hung the smock where nobody would see it. I took that for kindness.
+Die Zahnärztin nickt. Sie kennt Leute, die lieber nichts sagen, bis es weh tut.
+= The dentist nods. She knows people who prefer to say nothing until it hurts.
++frage hut
+# Was tragen Sie heute für einen Hut?
+= Which hat are you wearing today?
+adelheid: Den für Dienstage. Er ist leer. Sehen Sie gern nach.
+= The one for Tuesdays. It's empty. Do have a look.
+Der Gerichtsdiener sieht nach. Er ist leer.
+= The usher has a look. It is empty.
++frage baronin verliert
+# Sind Sie wirklich eine Baronin?
+= Are you really a baroness?
+adelheid: Nein. Aber das wusste ich schon, bevor Sie es gesagt haben.
+= No. But I knew that before you said it.
+Sie sagt es sehr würdevoll. Der ganze Saal findet, dass du das nicht hättest fragen sollen. Du auch.
+= She says it with great dignity. The whole courtroom feels you shouldn't have asked. So do you.
+
+@zeuge idris
+* Vorarbeiter, seit Kurzem beinahe Leiter
+= Foreman, and lately very nearly Director
+anklage: Der Professor hat Funde verkauft. Er war also ein Dieb?
+= The Professor sold finds. So he was a thief?
+idris: Ja.
+= Yes.
+anklage: Danke. Das entlastet die Angeklagte nicht.
+= Thank you. That does not help the accused.
+Idris schüttelt den Kopf. Das hat er in vierunddreißig Zügen geübt.
+= Idris shakes his head. He has practised that through thirty-four moves.
++frage wofuer gewinnt=uhrmacherin
+# Wofür hat er das Geld ausgegeben?
+= What did he spend the money on?
+idris: Für uns. Sechzig Löhne, jeden Freitag, auf die Minute. Er hat es keinem gesagt. Man sah ihm nur an, dass er etwas nicht sagte.
+= On us. Sixty wages, every Friday, on the minute. He told nobody. You could only tell that there was something he wasn't telling.
+idris: So war es mit allem. Er wusste, dass ich das Grab kannte, und hat es mir nie gesagt. Mit Clara war es ebenso. Er wusste etwas Schönes und hob es für Freitag auf.
+= It was like that with everything. He knew that I knew the tomb, and he never told me. It was the same with Clara. He knew something lovely and saved it up for Friday.
+Auf der Bank sucht die Uhrmacherin kein Rad mehr. Sie hat es.
+= On the bench the watchmaker has stopped looking for the last wheel. She has it.
++frage museum
+# Werden Sie das Museum leiten?
+= Are you going to run the museum?
+idris: Ich habe abgelehnt. Seitdem habe ich dort jeden Tag zu tun.
+= I declined. I've been busy there every day since.
++frage gewusst verliert
+# Sie kannten das Grab ein Jahr lang. Warum haben Sie nichts gesagt?
+= You knew the tomb for a year. Why didn't you say anything?
+idris: Weil er sich so gefreut hat, als er es fand.
+= Because he was so happy when he found it.
+anklage: Da sehen Sie es. In diesem Lager hat jeder gelogen.
+= There you are. Everybody in that camp was lying.
+Das hattest du nicht vor. Auf der Bank wird es wieder etwas dunkler.
+= That was not what you intended. It gets a little darker on the bench again.
+
+@zeuge harriet
+* Reporterin
+= Reporter
+anklage: Haben Sie geschrieben, dass der Fluch ein Opfer fordert?
+= Did you write that the curse would claim a victim?
+harriet: Ja. Dreimal, und einmal davon in großen Buchstaben!
+= Yes. Three times, once in capitals!
+anklage: Danke.
+= Thank you.
+harriet: Ich bin noch nicht fertig.
+= I haven't finished.
++frage weiter gewinnt=schreiber
+# Und weiter?
+= And then what?
+harriet: Danke! Er hat nie auch nur ein Wort von mir gedruckt, das nach einem Komma stand. Lord Harcastle, meine ich. Ich schrieb: „Der Fluch ist erfunden, aber das Brot ist gut.“ Gedruckt hat er: „Der Fluch.“
+= Thank you! He never printed a single word of mine that came after a comma. Lord Harcastle, I mean. I wrote: “The curse is made up, but the bread is good.” He printed: “The curse.”
+harriet: Ich habe gekündigt. In einem ganzen Satz.
+= I resigned. In a whole sentence.
+Mr Said lacht leise. Auf seinem Zettel steht, wie der Brief aufhören soll. Er unterstreicht es.
+= Mr Said laughs quietly. On his slip of paper it says how the letter is meant to end. He underlines it.
++frage neu
+# Für wen schreiben Sie jetzt?
+= Who do you write for now?
+harriet: Für die Konkurrenz. Sie hat halb so viele Leser und doppelt so viele Zeilen!
+= For the competition. They have half as many readers and twice as many lines!
++frage mitschuld verliert
+# Hat Ihr Fluch den Professor umgebracht?
+= Did your curse kill the Professor?
+Harriet macht den Mund auf. Es ist das erste Mal, dass ihr nichts einfällt.
+= Harriet opens her mouth. It is the first time that nothing occurs to her.
+Pip reicht ihr von hinten ein Taschentuch. Einer der zwölf sieht dich an, als hättest du es ihm weggenommen.
+= Pip passes her a handkerchief from behind. One of the twelve looks at you as if you had taken it from him.
+
+@zeuge hosni
+* Leitet das Gefängnis
+= Runs the prison
+anklage: Hat die Gefangene Reue gezeigt? Ja oder nein.
+= Has the prisoner shown remorse? Yes or no.
+hosni: Bei mir gibt es kein Ja oder Nein. Bei mir redet jede aus.
+= There is no yes or no in my house. In my house everybody is allowed to finish.
+anklage: Dann verzichte ich.
+= Then I have no question.
++frage nachts gewinnt=schaffner
+# Was sagt sie nachts?
+= What does she say at night?
+hosni: „Guten Morgen“ sagt sie, zur Wand. Und dann fragt sie: „Und weiter?“ Und dann hört sie zu.
+= “Good morning,” she says to the wall. And then she asks: “And then what?” And then she listens.
+hosni: In den ersten Nächten blieb es still. Seit Ihrem Besuch antwortet jemand. Mal Zelle elf, mal Zelle neun. Wir haben einen Plan.
+= The first few nights it stayed quiet. Since your visit somebody answers. Sometimes cell eleven, sometimes cell nine. We have a rota.
+Der Schaffner hat die Hand gehoben, wie an einer Haltestelle. Er möchte, dass sie noch nicht weiterfährt.
+= The conductor has raised his hand as if at a tram stop. He doesn't want her to move on yet.
++frage brillen
+# Welche der drei Brillen ist zum Lesen?
+= Which of the three pairs of glasses is for reading?
+hosni: Die, die ich gerade nicht finde.
+= The one I can't find just now.
++frage streng verliert
+# Sind Sie nicht viel zu nett zu ihr?
+= Aren't you much too kind to her?
+hosni: Zu nett? Bei mir haben schon Leute gesessen, zu denen einmal jemand nicht nett genug war.
+= Too kind? I've had people in my cells because once somebody wasn't kind enough to them.
+Sie hat recht. Du merkst es, bevor du dich wieder gesetzt hast. Die Bank merkt es auch.
+= She is right. You notice it before you have sat down again. So does the bench.
+
+@zeuge morgenroth gewinnt=klavierstimmer
+# Professor Morgenroth
+= Professor Morgenroth
+* Kann nicht kommen
+= Unable to attend
+Einen Augenblick lang sagt niemand etwas. Der Gerichtsdiener sieht in seine Liste.
+= For a moment nobody says anything. The usher consults his list.
+anklage: Der Mann ist tot. Das ist der ganze Punkt dieser Verhandlung.
+= The man is dead. That is the whole point of this trial.
+Da steht Pip auf. Er trägt einen Hut nach vorn, mit beiden Händen, und legt ihn auf den Zeugenstuhl. Dann schiebt er ihn schief.
+= Then Pip stands up. He carries a hat to the front with both hands and lays it on the witness chair. Then he pushes it crooked.
+Du beugst dich ein wenig vor.
+= You lean forward a little.
+ich: „Sie werden staunen, Clara. Ihr Name …“ Und weiter, Albrecht?
+= “You'll be amazed, Clara. Your name …” And then what, Albrecht?
+Der Hut antwortet nicht. Der Ventilator auch nicht. Es ist so still, dass man hört, wo der Satz weitergegangen wäre.
+= The hat doesn't answer. Neither does the fan. It is so quiet that you can hear where the sentence would have gone.
+clara: … steht allein auf dem Buch.
+= … is on the book, all alone.
+Mr Anton hat die Augen geschlossen. Er hat den Ton gehört, der gefehlt hat.
+= Mr Anton has closed his eyes. He has heard the note that was missing.
+
+// ---------------------------------------------------------------- Schlusswort
+
+@szene schluss
+richter: Ihr Schlusswort. Drei Sätze. Und bitte jeden bis zum Punkt.
+= Your closing words. Three sentences. And each of them up to the full stop, please.
+Der Konsul klappt seine Fahrkarte zu. Er hat beschlossen, einen späteren Zug zu nehmen. Er will wissen, wie es ausgeht.
+= The Consul puts his ticket away. He has decided to take a later train. He wants to know how it ends.
+
+@satz ding
+# Sehen Sie sich den Hut an. Sie hat ihn aufgehoben, bevor sie weglief.
+= Look at the hat. She picked it up before she ran.
+@satz aussage
+# Sieben Leute haben etwas gewusst. Fragen Sie beim nächsten Mal den Menschen neben sich.
+= Seven people knew something. Next time, ask the person next to you.
+@satz schrift
+# Lesen Sie den Satz noch einmal. Und hören Sie nicht beim Komma auf.
+= Read the sentence once more. And don't stop at the comma.
+@satz gedanke
+# Er holte Luft für die zweite Hälfte. Sie dachte, sie kennt sie schon.
+= He drew breath for the second half. She thought she already knew it.
+@satz falsch
+# Es war der Fluch.
+= It was the curse.
+harriet: Es war ein Rezept für Zwiebelbrot!
+= It was a recipe for onion bread!
+Alle lachen, nur Clara nicht. Auf der Bank sieht jemand weg.
+= Everybody laughs, except Clara. On the bench somebody looks away.
+@satz falsch
+# Clara Winterfeld hat nichts getan.
+= Clara Winterfeld did nothing.
+clara: Doch. Den Hammer habe ich gehalten. Schreiben Sie das bitte auch auf.
+= I did. I was the one holding the hammer. Please write that down, too.
+Sie sagt es freundlich. Du hast es ihr versprochen. Auf der Bank sieht jemand weg.
+= She says it kindly. You promised her. On the bench somebody looks away.
+
+@szene letztes
+richter: Möchte die Angeklagte noch etwas sagen? Ganz. Wir haben Zeit.
+= Does the accused wish to say anything? All of it. We have time.
+clara: Ich habe ihn nicht ausreden lassen. Das ist es, was ich getan habe. Das andere kam davon.
+= I didn't let him finish. That is what I did. The rest came of it.
+sabri: Danach kommt ein Punkt.
+= After that there is a full stop.
+Die zwölf stehen auf und gehen hinaus. Der Letzte hält dem Nächsten die Tür auf, bis alle draußen sind. Es dauert, aber keiner drängelt.
+= The twelve rise and go out. They hold the door for one another until everybody is through. It takes a while, but nobody pushes.
+
+// ---------------------------------------------------------------- Urteil
+
+@urteil ab=12
+# Noch vor dem Tee
+= Before the tea arrives
+Der Gerichtsdiener wollte gerade zwölf Gläser Tee hineintragen. Sie kommen ihm in der Tür entgegen.
+= The usher was just about to carry in twelve glasses of tea. They meet him in the doorway.
+richter: Haben Sie alles gelesen?
+= Have you read everything?
+Miss Farida steht auf. „Alles“, sagt sie. „Auch die Rückseiten. Der Rechenweg stimmt. Volle Punktzahl.“
+= Miss Farida stands up. “Everything,” she says. “The backs, too. The working is correct. Full marks.”
+richter: Schuldig. Und nicht allein. Das Gericht gibt ihr fünf Jahre und einen Tisch am Fenster, damit sie das Buch fertig machen kann.
+= Guilty. And not alone in it. The court gives her five years, and a table by the window so that she can finish the book.
+Clara sieht die Bank entlang. Dann schlägt sie Heft acht auf und zeichnet zwölf Gesichter. Keines davon im Profil.
+= Clara looks along the bench. Then she opens notebook eight and draws twelve faces. Not one of them in profile.
+anklage: Und weiter?
+= And then what?
+Alle sehen den Konsul an. Er wird rot. „Ich frage nur“, sagt er.
+= Everyone looks at the Consul. He turns red. “I'm only asking,” he says.
+
+@urteil ab=8
+# Nach zwei Kannen Tee
+= Two pots of tea later
+Man hört sie durch die Wand. Jemand sagt: „Lies noch einmal ab dem Komma.“
+= You can hear them through the wall. Somebody says: “Read it again from the comma.”
+richter: Haben Sie alles gelesen?
+= Have you read everything?
+Mr Baum sieht die Reihe entlang. Er zählt die Nicker wie Buchstaben in einer Zeile. Es geht gerade so auf.
+= Mr Baum looks along the row. He counts the nods like letters in a line. It just about fits.
+richter: Schuldig, aber nicht allein. Das Gericht gibt ihr sechs Jahre. Das Buch darf sie fertig machen.
+= Guilty, but not alone in it. The court gives her six years. She may finish the book.
+clara: Danke, dass Sie nachgefragt haben.
+= Thank you for asking.
+Frau Hosni hat ihr schon die Jacke geholt. „Beeilen Sie sich“, sagt sie. „Die Platte bleibt gleich hängen, und Colette ist erst morgen dran.“
+= Mrs Hosni has already fetched her jacket. “Hurry up,” she says. “The record will stick any minute, and it isn't Colette's turn until tomorrow.”
+
+@urteil ab=0
+# Als die Lampen angehen
+= When the lamps come on
+Der Zug um sechs ist längst fort. Hinter der Tür hörst du Stimmen, und jede hört mitten im Satz auf.
+= The six o'clock train has long gone. Behind the door you can hear voices, and every one of them stops in mid-sentence.
+richter: Haben Sie alles gelesen?
+= Have you read everything?
+Sie sehen einander an. Einer sagt: „Das meiste.“
+= They look at one another. One of them says: “Most of it.”
+richter: Schuldig. Das Gericht gibt ihr acht Jahre. Es tut mir leid. Ich hatte das Gefühl, da kommt noch etwas.
+= Guilty. The court gives her eight years. I am sorry. I had a feeling there was something more to come.
+clara: Das Gefühl kenne ich.
+= I know that feeling.
+Die schwarzen Bilder hängen noch vor den Stühlen. Der Gerichtsdiener findet sie hübsch und lässt sie dort.
+= The black pictures are still hanging in front of the chairs. The usher thinks they are pretty and leaves them there.
+Du kannst wiederkommen. In der Mappe steckt noch mehr, als du heute vorgelesen hast.
+= You can come back. There is more in the folder than you read out today.

@@ -95,7 +95,7 @@ def lies(pfad):
         ps = paare(zeilen)
         szene = [satz(p, leute) for p in ps if not p[1]]
         if was == 'verhandlung':
-            k |= {'akte': felder['akte'], 'nach': felder['nach'], 'aufrufe': int(felder['zeugen']), 'angeklagt': felder['angeklagt'], 'titel': eins(ps, '#', wo), 'untertitel': eins(ps, '*', wo), 'wann': eins(ps, '~', wo)}
+            k |= {'akte': felder['akte'], 'nach': felder['nach'], 'aufrufe': int(felder['zeugen']), 'angeklagt': felder['angeklagt'], 'saal': felder.get('saal', 'fenster'), 'titel': eins(ps, '#', wo), 'untertitel': eins(ps, '*', wo), 'wann': eins(ps, '~', wo)}
         elif was == 'aus':
             continue
         elif was == 'person':
