@@ -995,6 +995,7 @@ class MordakteGame extends Game with KeyboardEvents {
     _aussenSzene = null;
     _sonne?.dispose();
     _sonne = null;
+    _fig.farbe = null;
     _lighting?.dispose();
     _text.dispose();
     target.dispose();
@@ -1173,7 +1174,12 @@ class MordakteGame extends Game with KeyboardEvents {
 
   /// Das stehende Bild der verdeckten Welt.
   Image? _stehbild;
-  bool get _steht => Schonung.an && _verdeckt && bereit.value && _verdecktSeit > 0.7 && (_stillstand || _verdecktSeit > 2.5);
+  bool get _steht => Schonung.an && _verdeckt && bereit.value && _verdecktSeit > 0.7 && (_stillstand || _verdecktSeit > 2.5) && (ueberholteStuecke == 0 || _verdecktSeit > 8);
+
+  /// So viele Stücke der Welt sind noch nicht auf dem neuen Stand. Vorher bleibt sie nicht stehen:
+  /// Alte und neue Stücke stießen sonst mit geraden Kanten aneinander.
+  @visibleForTesting
+  int get ueberholteStuecke => _standbild?.ueberholt ?? 0;
 
   @override
   void onGameResize(Vector2 size) {
@@ -1266,6 +1272,8 @@ class MordakteGame extends Game with KeyboardEvents {
       } finally {
         pic.dispose();
       }
+      // Hat sich gerade noch das Licht geändert, geht es mit dem nächsten Bild weiter.
+      if (!_steht) _wecke();
     }
     canvas.drawImageRect(_stehbild!, Rect.fromLTWH(0, 0, b.toDouble(), h.toDouble()), Rect.fromLTWH(0, 0, size.x, size.y), Paint()..filterQuality = FilterQuality.low);
     return true;
@@ -2476,7 +2484,8 @@ class MordakteGame extends Game with KeyboardEvents {
     if (!identical(_sonne?.scene, sonnig ? scene : null)) {
       // Mit der Sonne wechseln die Schatten auf dem Boden.
       _sonne?.dispose();
-      _sonne = sonnig ? Morgensonne(scene) : null;
+      final sonne = _sonne = sonnig ? Morgensonne(scene) : null;
+      _fig.farbe = sonne == null ? null : (o) => sonne.scheintAuf(o) ? sonne.figurenfarbe : null;
       _standbild?.dispose();
       _standbild = Standbild(scene, _stueckAufloesung, fertig: Schonung.an);
     }
@@ -3924,11 +3933,17 @@ class MordakteGame extends Game with KeyboardEvents {
         if (wichtig.any((p) => h.verdeckt(p.dx, p.dy))) h,
     };
     for (final d in scene.drawables) {
-      if (!d.bounds.overlaps(cull)) continue;
+      // Außerhalb des Bildes gleich fertig: Bliebe eine Wand auf halbem Weg stehen, würde das
+      // Bildstück, in das sie ragt, nie wieder neu gemalt ([_standVon]).
+      final zuSehen = d.bounds.overlaps(cull);
       if (d.lowPicture != null) {
         final want = (d.haus != null ? frei.contains(d.haus) : room != null && d.backRooms.contains(room)) ? 1.0 : 0.0;
         d.cut += (want - d.cut) * cutK;
-        if ((d.cut - want).abs() < 0.01) d.cut = want;
+        if (!zuSehen || (d.cut - want).abs() < 0.01) d.cut = want;
+      }
+      if (!zuSehen) {
+        d.alpha = 1;
+        continue;
       }
       var targetAlpha = 1.0;
       if (d.tall && d.cut < 0.5 && meRect != null && d.depth > meDepth + 0.05 && d.occludes(meRect)) targetAlpha = _verblasst;

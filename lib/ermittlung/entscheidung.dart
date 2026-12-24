@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:mordakte_core/mordakte_core.dart' show LookDef;
 
+import '../geschichte/schattenriss.dart' show EulenZeichen;
 import '../klang/klang.dart';
 import '../l10n/lookup.dart';
 import '../stil/stil.dart';
@@ -13,7 +14,7 @@ import 'kapitel.dart';
 /// Eine Entscheidung. Schließen gibt es nicht: Die Geschichte wartet, und wer auf die Antwort
 /// wartet, sieht einen an. Die Antworten stehen gegeneinander, am PC nebeneinander.
 class WahlFenster extends StatefulWidget {
-  const WahlFenster({super.key, required this.wahl, required this.onWahl, this.marke, this.look, this.gewaehlt, this.hinten, this.unten = const [], this.aktionen = const []});
+  const WahlFenster({super.key, required this.wahl, required this.onWahl, this.marke, this.look, this.nurStimme = false, this.gewaehlt, this.hinten, this.unten = const [], this.aktionen = const []});
   final Wahl wahl;
 
   /// Kleine Zeile über der Frage; ohne Angabe „Deine Entscheidung“.
@@ -21,6 +22,9 @@ class WahlFenster extends StatefulWidget {
 
   /// Wer auf die Antwort wartet.
   final LookDef? look;
+
+  /// Das Nachtradio kennt man nur vom Hören: Es zeigt sein Zeichen.
+  final bool nurStimme;
   final void Function(WahlOption o) onWahl;
 
   /// Wofür man selbst gestimmt hat, wenn eine Runde entscheidet, und wer noch dafür ist.
@@ -110,7 +114,9 @@ class _WahlFensterState extends State<WahlFenster> with TickerProviderStateMixin
                     child: AnimatedBuilder(
                       animation: _fall,
                       builder: (context, kind) => Transform.scale(scale: 1 + 0.06 * Curves.easeOut.transform(_fall.value), child: kind),
-                      child: LebendesPortrait(look: look, size: figur, stimmung: PortraitStimmung.misstrauisch, schaut: _blick, kante: farbe, accent: farbe),
+                      child: widget.nurStimme
+                          ? Padding(padding: EdgeInsets.all(figur * 0.2), child: EulenZeichen(groesse: figur * 0.6))
+                          : LebendesPortrait(look: look, size: figur, stimmung: PortraitStimmung.misstrauisch, schaut: _blick, kante: farbe, accent: farbe),
                     ),
                   ),
                 ),

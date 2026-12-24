@@ -8175,6 +8175,327 @@ class LEn extends L {
   String get gericht_frage_runde => 'You have one question.';
 
   @override
+  String get phaus_titel => 'The Dollhouse';
+
+  @override
+  String get phaus_marke => 'Short puzzles for a quiet moment, solo';
+
+  @override
+  String get phaus_beginnen => 'Start puzzling';
+
+  @override
+  String get phaus_alle => 'All houses';
+
+  @override
+  String phaus_stand(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n nights solved',
+      one: '1 night solved',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get phaus_unter =>
+      'One of the dolls has taken something. They all talk about their evening, and one of them is lying.';
+
+  @override
+  String get phaus_stunden => 'eight,nine,ten,eleven';
+
+  @override
+  String phaus_nacht(int n) {
+    return 'Night $n';
+  }
+
+  @override
+  String phaus_tat(String zeit, String ding, String woher) {
+    return 'At $zeit $ding vanished from $woher. There was only one doll in the room.';
+  }
+
+  @override
+  String phaus_tat_zwei(String a, String b, String ding, String woher) {
+    return 'At $a or at $b $ding vanished from $woher. There was only one doll in the room.';
+  }
+
+  @override
+  String phaus_war(String zeit, String wo) {
+    return 'At $zeit I was $wo.';
+  }
+
+  @override
+  String phaus_mit(String zeit, String wer) {
+    return 'At $zeit $wer was with me.';
+  }
+
+  @override
+  String phaus_allein(String zeit) {
+    return 'At $zeit I was all alone.';
+  }
+
+  @override
+  String phaus_zahl(String zeit, String n) {
+    String _temp0 = intl.Intl.selectLogic(n, {
+      '3': 'three',
+      '4': 'four',
+      '5': 'five',
+      'other': 'six',
+    });
+    return 'At $zeit there were $_temp0 of us in the room.';
+  }
+
+  @override
+  String phaus_nie(String wo) {
+    return 'I was never $wo all evening.';
+  }
+
+  @override
+  String phaus_blieb(String von, String bis) {
+    return 'From $von to $bis I did not move an inch.';
+  }
+
+  @override
+  String phaus_sah(String zeit, String wer, String wo) {
+    return 'At $zeit $wer was with me $wo.';
+  }
+
+  @override
+  String phaus_leer(String zeit, String wo) {
+    return 'At $zeit there was nobody $wo.';
+  }
+
+  @override
+  String phaus_tassen(String zeit, String n, String wo) {
+    String _temp0 = intl.Intl.selectLogic(n, {
+      '1': 'was exactly one doll',
+      '2': 'were exactly two dolls',
+      '3': 'were exactly three dolls',
+      '4': 'were exactly four dolls',
+      'other': 'were exactly five dolls',
+    });
+    return 'At $zeit there $_temp0 $wo.';
+  }
+
+  @override
+  String phaus_kam(String woher) {
+    return 'Whoever did it came straight from $woher.';
+  }
+
+  @override
+  String phaus_ging(String wo) {
+    return 'An hour later, whoever did it was $wo.';
+  }
+
+  @override
+  String phaus_zu_tuer(String a, String b) {
+    return 'The door between $a and $b is stuck tonight.';
+  }
+
+  @override
+  String phaus_zu_leiter(String a, String b) {
+    return 'The ladder between $a and $b is missing tonight.';
+  }
+
+  @override
+  String get phaus_spuren => 'Traces';
+
+  @override
+  String get phaus_wer => 'Who did it?';
+
+  @override
+  String get phaus_wer_text => 'Tap the doll that did it.';
+
+  @override
+  String get phaus_tipp => 'A hint';
+
+  @override
+  String phaus_nicht(String name) {
+    return 'It cannot have been $name';
+  }
+
+  @override
+  String phaus_nicht_text(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'these statements',
+      one: 'this statement',
+    );
+    return 'An hour is only enough to reach the next room. Together with $_temp0 it does not add up:';
+  }
+
+  @override
+  String get phaus_weiter_knobeln => 'Keep puzzling';
+
+  @override
+  String phaus_war_es(String name) {
+    return 'It was $name!';
+  }
+
+  @override
+  String get phaus_gelogen => 'This was a lie:';
+
+  @override
+  String phaus_wahrheit(String name, String zeit, String wo) {
+    return 'In truth $name was $wo at $zeit, and nobody was looking.';
+  }
+
+  @override
+  String get phaus_naechste => 'Next night';
+
+  @override
+  String get phaus_noch_einmal => 'Watch again';
+
+  @override
+  String get phaus_zurueck => 'To the dollhouse';
+
+  @override
+  String phaus_zu_weit(String name, String von, String bis) {
+    return '$name cannot make it that far between $von and $bis.';
+  }
+
+  @override
+  String get phaus_glaub_nicht => 'I don\'t believe that';
+
+  @override
+  String get phaus_glaub_doch => 'I do believe that';
+
+  @override
+  String get phaus_kiste => 'Still waiting';
+
+  @override
+  String get phaus_lern_1 =>
+      'Tap a statement. The doll will take its place by itself.';
+
+  @override
+  String get phaus_lern_2 =>
+      'The clocks show the hour. In one hour each doll gets one room further at most.';
+
+  @override
+  String get phaus_lern_3 =>
+      'Who could have been in the room at the time? Drag the dolls and try it out.';
+
+  @override
+  String get phaus_regeln => 'How it works';
+
+  @override
+  String get phaus_regel_1 =>
+      'One doll is lying, and only about the moment when it was alone in the room and helped itself. Everything else is true.';
+
+  @override
+  String get phaus_regel_2 =>
+      'From one hour to the next each doll stays put or moves one room, through a door or up or down a ladder.';
+
+  @override
+  String get phaus_regel_3 =>
+      'Drag the dolls into the rooms, separately for each hour. Green means the statement fits. Red means something is wrong.';
+
+  @override
+  String get phaus_regel_4 =>
+      'Traces are always true. There is exactly one doll for which everything adds up.';
+
+  @override
+  String phaus_offen_ab(int n, String haus) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n more nights',
+      one: 'one more night',
+    );
+    return 'Opens after $_temp0 in “$haus”.';
+  }
+
+  @override
+  String phaus_geloest(int n, int alle) {
+    return '$n of $alle nights solved';
+  }
+
+  @override
+  String get phaus_endlos => 'Roll a new night';
+
+  @override
+  String get phaus_gewuerfelt => 'Random night';
+
+  @override
+  String get phaus_planen => 'You are the thief';
+
+  @override
+  String get phaus_planen_text =>
+      'Sneak to the treasure, think up an excuse and let your friends puzzle it out.';
+
+  @override
+  String get phaus_geschickt => 'A night for you';
+
+  @override
+  String get phaus_kaputt =>
+      'This night cannot be opened. Maybe part of the address is missing.';
+
+  @override
+  String get phaus_plan_haus => 'Where shall it happen?';
+
+  @override
+  String phaus_plan_weg(String zeit) {
+    return 'At $zeit: where do you go?';
+  }
+
+  @override
+  String phaus_plan_start(String name, String ding, String wo) {
+    return 'You are $name. $ding is waiting $wo. Be there all alone just once.';
+  }
+
+  @override
+  String get phaus_plan_zurueck => 'One step back';
+
+  @override
+  String get phaus_plan_neu => 'Other guests';
+
+  @override
+  String phaus_plan_nie_allein(String wo) {
+    return 'You were never alone $wo. Go one step back and try another way.';
+  }
+
+  @override
+  String phaus_plan_ausrede(String zeit) {
+    return 'At $zeit you helped yourself. Where do you claim to have been?';
+  }
+
+  @override
+  String get phaus_plan_schlecht =>
+      'With this excuse it could have been somebody else too. Pick another one.';
+
+  @override
+  String get phaus_plan_fertig => 'Your night is ready';
+
+  @override
+  String phaus_plan_stufe(String n) {
+    String _temp0 = intl.Intl.selectLogic(n, {
+      '1': 'child’s play',
+      '2': 'decent',
+      '3': 'pretty twisted',
+      'other': 'mean',
+    });
+    return 'How tricky it is: $_temp0';
+  }
+
+  @override
+  String get phaus_plan_mischen => 'Let them tell it differently';
+
+  @override
+  String get phaus_plan_probe => 'Try it yourself';
+
+  @override
+  String get phaus_schicken => 'Send';
+
+  @override
+  String phaus_schicken_text(String ding) {
+    return 'In the dollhouse $ding has vanished, and one doll is lying. Can you find out which?';
+  }
+
+  @override
+  String get phaus_kopiert => 'Copied. Just paste it and send.';
+
+  @override
   String abzeichen_zahl(int n, int alle) {
     return '$n of $alle earned';
   }
@@ -9625,6 +9946,45 @@ class LEn extends L {
 
   @override
   String get handgriff_klopfen_fels => 'The rock. Tap to knock.';
+
+  @override
+  String get handgriff_fernrohr_hilfe =>
+      'Move the telescope across the scene and bring it into focus.';
+
+  @override
+  String handgriff_fernrohr_stand(int n, int alle) {
+    return '$n of $alle';
+  }
+
+  @override
+  String get handgriff_fernrohr_schaerfe => 'Focus';
+
+  @override
+  String get handgriff_fernrohr_links => 'Further left.';
+
+  @override
+  String get handgriff_fernrohr_rechts => 'Further right.';
+
+  @override
+  String get handgriff_fernrohr_hoch => 'Further up.';
+
+  @override
+  String get handgriff_fernrohr_runter => 'Further down.';
+
+  @override
+  String get handgriff_fernrohr_ferner =>
+      'There is something here, but further away. Focus on the distance.';
+
+  @override
+  String get handgriff_fernrohr_naeher =>
+      'There is something here, but closer. Focus nearer.';
+
+  @override
+  String get handgriff_stille_hilfe => 'Do nothing. Press nothing. Just watch.';
+
+  @override
+  String get handgriff_stille_schreck =>
+      'He makes himself small and takes a step back.';
 
   @override
   String get handgriff_beet_hilfe =>

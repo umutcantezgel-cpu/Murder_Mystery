@@ -2,7 +2,7 @@ import 'dart:math' as math;
 import 'dart:typed_data';
 
 import '../zufall.dart';
-import 'atmosphaeren.dart' show RingKurve, quelleAquarium, quelleBarkasse, quelleBleche, quelleBratpfanne, quelleBrummer, quelleDachrinne, quelleFahrstuhl, quelleFegen, quelleFoyer, quelleGeige, quelleHaltestelle, quelleHoererpendelt, quelleHuestuhr, quelleKanal, quelleKasper, quelleKessel, quelleKinder, quelleKlapptafel, quelleLichtpult, quelleLoeffel, quelleMarktbrunnen, quelleMarktstand, quelleNaehmaschine, quelleRadiokind, quelleRohrklopfen, quelleSchluesselbein, quelleTeich, quelleWalzerschritte, quelleVermittlung, quelleNotstrom, quelleSchlafradio, quelleRositippt;
+import 'atmosphaeren.dart' show RingKurve, quelleAquarium, quelleBach, quelleBarkasse, quelleBleche, quelleBratpfanne, quelleBrummer, quelleDachrinne, quelleFahrstuhl, quelleFegen, quelleFoyer, quelleGeige, quelleHaltestelle, quelleHoererpendelt, quelleHuestuhr, quelleKanal, quelleKasper, quelleKessel, quelleKinder, quelleKlapptafel, quelleLichtpult, quelleLoeffel, quelleMarktbrunnen, quelleMarktstand, quelleNaehmaschine, quelleRadiokind, quelleRohrklopfen, quelleSchluesselbein, quelleTeich, quelleWalzerschritte, quelleVermittlung, quelleNotstrom, quelleSchlafradio, quelleRositippt;
 import 'grund.dart';
 import 'instrumente.dart';
 import 'pult.dart';
@@ -91,6 +91,7 @@ final Map<String, Bus Function()> klangQuellen = {
   'quelle_klapptafel': quelleKlapptafel,
   'quelle_bratpfanne': quelleBratpfanne,
   'quelle_barkasse': quelleBarkasse,
+  'quelle_bach': quelleBach,
   'quelle_schnarchen': () => quelleSchnarchen(58, 1),
   'quelle_schlafatem': () => quelleSchnarchen(142, 0.25),
 };

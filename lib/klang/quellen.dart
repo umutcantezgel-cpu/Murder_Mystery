@@ -76,6 +76,9 @@ class Klangquellen {
     'wartehalle': 'quelle_klapptafel',
     'fischbude': 'quelle_bratpfanne',
     'barkasse': 'quelle_barkasse',
+    // Der Bach kommt unter der Burg hervor und läuft durch den Zwinger.
+    'zwinger': 'quelle_bach',
+    'wasserstollen': 'quelle_bach',
   };
 
   /// Was gerade anders läuft als sonst: Gestalt oder Raum → Schleife, `null`
@@ -158,6 +161,10 @@ class Klangquellen {
     // Die Landungsbrücken: Auf der Barkasse und in den Kojen redet das Wasser hinter der Wand.
     'barkasse': 'atmo_unterdeck',
     'lotsenstube': 'atmo_unterdeck',
+    // Unter der Burg: der Wetterstollen und die Stube der Bergleute.
+    'stollen': 'atmo_stollen',
+    'kammer': 'atmo_stollen',
+    'wasserstollen': 'atmo_stollen',
     'speicherboden': 'atmo_depot',
   };
 
