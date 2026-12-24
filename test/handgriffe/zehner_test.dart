@@ -74,6 +74,18 @@ void main() {
     expect(fertig.single.guete, 3);
   });
 
+  testWidgets('Auf der Bank rückt er näher, und wer etwas sagt, verscheucht ihn', (t) async {
+    final fertig = <HandgriffErgebnis>[];
+    await zeigeHandgriff(t, {..._still, 'bild': 'bank'}, onFertig: fertig.add);
+    await warte(t, 70);
+    expect(find.text('Jemand müsste ihm Mut machen.'), findsOneWidget);
+    await t.tap(find.text('Rufen'));
+    await t.pump();
+    expect(find.textContaining('rückt wieder ein Stück weg'), findsOneWidget);
+    await warte(t, 380);
+    expect(fertig.single.guete, 2);
+  });
+
   testWidgets('Ein Druck, und er geht einen Schritt zurück', (t) async {
     final fertig = <HandgriffErgebnis>[];
     await zeigeHandgriff(t, _still, onFertig: fertig.add);

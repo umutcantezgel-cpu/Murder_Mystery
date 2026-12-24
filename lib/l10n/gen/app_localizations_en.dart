@@ -10159,6 +10159,110 @@ class LEn extends L {
   String get handgriff_sterne_west => 'W';
 
   @override
+  String get handgriff_blicke_hilfe => 'Follow every gaze with the thread.';
+
+  @override
+  String handgriff_blicke_hilfe_faden(String name) {
+    return '$name: Pull the ball of wool until the thread runs through the pupil.';
+  }
+
+  @override
+  String get handgriff_blicke_hilfe_treffen =>
+      'All the threads are up. Tap where they meet.';
+
+  @override
+  String get handgriff_blicke_hilfe_rolle =>
+      'Pull the canvas down to unroll it.';
+
+  @override
+  String get handgriff_blicke_hilfe_anlegen =>
+      'Slide the strip to the right edge of the picture.';
+
+  @override
+  String get handgriff_blicke_vorbei => 'The thread misses the pupil.';
+
+  @override
+  String get handgriff_blicke_daneben =>
+      'Only two or three cross here. Look for the spot that nearly all of them run through.';
+
+  @override
+  String handgriff_blicke_tipp_faden(String name) {
+    return 'This is where $name is really looking.';
+  }
+
+  @override
+  String get handgriff_blicke_tipp_treffen =>
+      'Beside the frame, almost level with the grass.';
+
+  @override
+  String handgriff_blicke_stand(int n, int alle) {
+    return '$n of $alle';
+  }
+
+  @override
+  String handgriff_blicke_ansage(String name, int grad) {
+    return 'An eye up close: $name. The thread points to $grad degrees.';
+  }
+
+  @override
+  String get handgriff_gebote_hilfe =>
+      'A real bidder raises something and looks at the hammer while doing it. Tap that person.';
+
+  @override
+  String get handgriff_gebote_ruf_eins => 'Going once!';
+
+  @override
+  String get handgriff_gebote_ruf_zwei => 'Going twice!';
+
+  @override
+  String get handgriff_gebote_ruf_drei => 'Gone?';
+
+  @override
+  String get handgriff_gebote_niemand =>
+      'That was too quick. Once more from the top.';
+
+  @override
+  String handgriff_gebote_falsch(String name) {
+    return 'That was no bid. $name was doing something else.';
+  }
+
+  @override
+  String get handgriff_gebote_rahmen => 'The frame of the picture';
+
+  @override
+  String get handgriff_gebote_tipp_blick =>
+      'Those in the shade are not looking this way. Watch the eyes while the hand is up.';
+
+  @override
+  String get handgriff_gebote_tipp_bild =>
+      'Nobody in the hall is looking this way. Look where nobody is sitting.';
+
+  @override
+  String handgriff_gebote_stand(int n, int alle) {
+    return '$n of $alle';
+  }
+
+  @override
+  String handgriff_gebote_ansage(String name, String geste, String blick) {
+    String _temp0 = intl.Intl.selectLogic(geste, {
+      'karte': 'raises a card',
+      'nase': 'rubs their nose',
+      'winken': 'waves',
+      'faecher': 'is fanning',
+      'buch': 'raises a book',
+      'strecken': 'stretches',
+      'niesen': 'sneezes',
+      'finger': 'a white finger goes up',
+      'other': 'sits still',
+    });
+    String _temp1 = intl.Intl.selectLogic(blick, {
+      'ja': 'looking at the hammer',
+      'other': 'looking away',
+    });
+    return '$name: $_temp0, $_temp1.';
+  }
+
+  @override
   String get handgriff_magnet_hilfe =>
       'Let the magnet down and pull it up again slowly.';
 
@@ -10301,6 +10405,10 @@ class LEn extends L {
   @override
   String get handgriff_stille_schreck =>
       'He makes himself small and takes a step back.';
+
+  @override
+  String get handgriff_stille_schreck_bank =>
+      'He makes himself small and moves away again.';
 
   @override
   String get handgriff_daneben_hilfe =>

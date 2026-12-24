@@ -10198,6 +10198,110 @@ class LDe extends L {
   String get handgriff_sterne_west => 'W';
 
   @override
+  String get handgriff_blicke_hilfe => 'Folge jedem Blick mit dem Faden.';
+
+  @override
+  String handgriff_blicke_hilfe_faden(String name) {
+    return '$name: Zieh das Knäuel, bis der Faden durch die Pupille geht.';
+  }
+
+  @override
+  String get handgriff_blicke_hilfe_treffen =>
+      'Alle Fäden hängen. Tipp dorthin, wo sie sich treffen.';
+
+  @override
+  String get handgriff_blicke_hilfe_rolle =>
+      'Zieh die Leinwand nach unten auf.';
+
+  @override
+  String get handgriff_blicke_hilfe_anlegen =>
+      'Schieb den Streifen an den rechten Rand des Bildes.';
+
+  @override
+  String get handgriff_blicke_vorbei => 'Der Faden geht an der Pupille vorbei.';
+
+  @override
+  String get handgriff_blicke_daneben =>
+      'Hier kreuzen sich nur zwei oder drei. Such die Stelle, durch die fast alle laufen.';
+
+  @override
+  String handgriff_blicke_tipp_faden(String name) {
+    return 'So schaut $name wirklich.';
+  }
+
+  @override
+  String get handgriff_blicke_tipp_treffen =>
+      'Neben dem Rahmen, fast auf Höhe der Wiese.';
+
+  @override
+  String handgriff_blicke_stand(int n, int alle) {
+    return '$n von $alle';
+  }
+
+  @override
+  String handgriff_blicke_ansage(String name, int grad) {
+    return 'Ein Auge aus der Nähe: $name. Der Faden zeigt auf $grad Grad.';
+  }
+
+  @override
+  String get handgriff_gebote_hilfe =>
+      'Wer bietet, hebt etwas und schaut dabei den Hammer an. Tipp auf diese Person.';
+
+  @override
+  String get handgriff_gebote_ruf_eins => 'Zum Ersten!';
+
+  @override
+  String get handgriff_gebote_ruf_zwei => 'Zum Zweiten!';
+
+  @override
+  String get handgriff_gebote_ruf_drei => 'Zum Dritten?';
+
+  @override
+  String get handgriff_gebote_niemand =>
+      'Das ging zu schnell. Noch einmal von vorn.';
+
+  @override
+  String handgriff_gebote_falsch(String name) {
+    return 'Das war kein Gebot. $name hat etwas anderes gemacht.';
+  }
+
+  @override
+  String get handgriff_gebote_rahmen => 'Der Rahmen des Bildes';
+
+  @override
+  String get handgriff_gebote_tipp_blick =>
+      'Wer im Schatten sitzt, schaut nicht her. Achte auf die Augen, während die Hand oben ist.';
+
+  @override
+  String get handgriff_gebote_tipp_bild =>
+      'Im Saal schaut niemand her. Sieh dich dort um, wo keiner sitzt.';
+
+  @override
+  String handgriff_gebote_stand(int n, int alle) {
+    return '$n von $alle';
+  }
+
+  @override
+  String handgriff_gebote_ansage(String name, String geste, String blick) {
+    String _temp0 = intl.Intl.selectLogic(geste, {
+      'karte': 'hebt eine Karte',
+      'nase': 'reibt sich die Nase',
+      'winken': 'winkt',
+      'faecher': 'fächelt',
+      'buch': 'hebt ein Buch',
+      'strecken': 'streckt sich',
+      'niesen': 'niest',
+      'finger': 'ein weißer Finger hebt sich',
+      'other': 'sitzt still',
+    });
+    String _temp1 = intl.Intl.selectLogic(blick, {
+      'ja': 'Blick zum Hammer',
+      'other': 'Blick zur Seite',
+    });
+    return '$name: $_temp0, $_temp1.';
+  }
+
+  @override
   String get handgriff_magnet_hilfe =>
       'Lass den Magneten hinunter und zieh langsam wieder hoch.';
 
@@ -10342,6 +10446,10 @@ class LDe extends L {
   @override
   String get handgriff_stille_schreck =>
       'Er macht sich klein und geht einen Schritt zurück.';
+
+  @override
+  String get handgriff_stille_schreck_bank =>
+      'Er macht sich klein und rückt wieder ein Stück weg.';
 
   @override
   String get handgriff_daneben_hilfe =>

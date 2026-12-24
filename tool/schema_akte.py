@@ -109,7 +109,7 @@ def lockere(name, s):
             'required': ['palette', 'ratsraum'],
             'properties': {
                 'palette': {'type': 'object', 'additionalProperties': {'$ref': '#/$defs/hex'}},
-                'wetter': {'enum': ['rain', 'snow', 'neon', 'dust', 'none']},
+                'wetter': {'enum': ['rain', 'snow', 'neon', 'dust', 'laub', 'none']},
                 'blitze': {'type': 'boolean'},
                 'tagLicht': {'type': 'number', 'minimum': 0, 'maximum': 1},
                 'nachtLicht': {'type': 'number', 'minimum': 0, 'maximum': 1},

@@ -101,6 +101,12 @@ enum HandgriffArt {
   /// Mit einem Magneten an der Leine im trüben Wasser angeln.
   magnet,
 
+  /// Den Blicken in einem Bild mit einem Faden folgen, später den abgeschnittenen Rand anlegen.
+  blicke,
+
+  /// Neben dem Hammer stehen und sehen, wer im Saal wirklich bietet.
+  gebote,
+
   /// Durch ein Fernrohr schwenken, scharf stellen und finden, wer wo sitzt.
   fernrohr,
 

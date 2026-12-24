@@ -16733,6 +16733,138 @@ abstract class L {
   /// **'W'**
   String get handgriff_sterne_west;
 
+  /// Handgriff Blicke (den Blicken in einem Bild folgen)
+  ///
+  /// In de, this message translates to:
+  /// **'Folge jedem Blick mit dem Faden.'**
+  String get handgriff_blicke_hilfe;
+
+  /// Handgriff Blicke (den Blicken in einem Bild folgen)
+  ///
+  /// In de, this message translates to:
+  /// **'{name}: Zieh das Knäuel, bis der Faden durch die Pupille geht.'**
+  String handgriff_blicke_hilfe_faden(String name);
+
+  /// Handgriff Blicke (den Blicken in einem Bild folgen)
+  ///
+  /// In de, this message translates to:
+  /// **'Alle Fäden hängen. Tipp dorthin, wo sie sich treffen.'**
+  String get handgriff_blicke_hilfe_treffen;
+
+  /// Handgriff Blicke (den Blicken in einem Bild folgen)
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh die Leinwand nach unten auf.'**
+  String get handgriff_blicke_hilfe_rolle;
+
+  /// Handgriff Blicke (den Blicken in einem Bild folgen)
+  ///
+  /// In de, this message translates to:
+  /// **'Schieb den Streifen an den rechten Rand des Bildes.'**
+  String get handgriff_blicke_hilfe_anlegen;
+
+  /// Handgriff Blicke (den Blicken in einem Bild folgen)
+  ///
+  /// In de, this message translates to:
+  /// **'Der Faden geht an der Pupille vorbei.'**
+  String get handgriff_blicke_vorbei;
+
+  /// Handgriff Blicke (den Blicken in einem Bild folgen)
+  ///
+  /// In de, this message translates to:
+  /// **'Hier kreuzen sich nur zwei oder drei. Such die Stelle, durch die fast alle laufen.'**
+  String get handgriff_blicke_daneben;
+
+  /// Handgriff Blicke (den Blicken in einem Bild folgen)
+  ///
+  /// In de, this message translates to:
+  /// **'So schaut {name} wirklich.'**
+  String handgriff_blicke_tipp_faden(String name);
+
+  /// Handgriff Blicke (den Blicken in einem Bild folgen)
+  ///
+  /// In de, this message translates to:
+  /// **'Neben dem Rahmen, fast auf Höhe der Wiese.'**
+  String get handgriff_blicke_tipp_treffen;
+
+  /// Handgriff Blicke (den Blicken in einem Bild folgen)
+  ///
+  /// In de, this message translates to:
+  /// **'{n} von {alle}'**
+  String handgriff_blicke_stand(int n, int alle);
+
+  /// Handgriff Blicke (den Blicken in einem Bild folgen)
+  ///
+  /// In de, this message translates to:
+  /// **'Ein Auge aus der Nähe: {name}. Der Faden zeigt auf {grad} Grad.'**
+  String handgriff_blicke_ansage(String name, int grad);
+
+  /// Handgriff Gebote (sehen, wer bei der Auktion wirklich bietet)
+  ///
+  /// In de, this message translates to:
+  /// **'Wer bietet, hebt etwas und schaut dabei den Hammer an. Tipp auf diese Person.'**
+  String get handgriff_gebote_hilfe;
+
+  /// Handgriff Gebote (sehen, wer bei der Auktion wirklich bietet)
+  ///
+  /// In de, this message translates to:
+  /// **'Zum Ersten!'**
+  String get handgriff_gebote_ruf_eins;
+
+  /// Handgriff Gebote (sehen, wer bei der Auktion wirklich bietet)
+  ///
+  /// In de, this message translates to:
+  /// **'Zum Zweiten!'**
+  String get handgriff_gebote_ruf_zwei;
+
+  /// Handgriff Gebote (sehen, wer bei der Auktion wirklich bietet)
+  ///
+  /// In de, this message translates to:
+  /// **'Zum Dritten?'**
+  String get handgriff_gebote_ruf_drei;
+
+  /// Handgriff Gebote (sehen, wer bei der Auktion wirklich bietet)
+  ///
+  /// In de, this message translates to:
+  /// **'Das ging zu schnell. Noch einmal von vorn.'**
+  String get handgriff_gebote_niemand;
+
+  /// Handgriff Gebote (sehen, wer bei der Auktion wirklich bietet)
+  ///
+  /// In de, this message translates to:
+  /// **'Das war kein Gebot. {name} hat etwas anderes gemacht.'**
+  String handgriff_gebote_falsch(String name);
+
+  /// Handgriff Gebote (sehen, wer bei der Auktion wirklich bietet)
+  ///
+  /// In de, this message translates to:
+  /// **'Der Rahmen des Bildes'**
+  String get handgriff_gebote_rahmen;
+
+  /// Handgriff Gebote (sehen, wer bei der Auktion wirklich bietet)
+  ///
+  /// In de, this message translates to:
+  /// **'Wer im Schatten sitzt, schaut nicht her. Achte auf die Augen, während die Hand oben ist.'**
+  String get handgriff_gebote_tipp_blick;
+
+  /// Handgriff Gebote (sehen, wer bei der Auktion wirklich bietet)
+  ///
+  /// In de, this message translates to:
+  /// **'Im Saal schaut niemand her. Sieh dich dort um, wo keiner sitzt.'**
+  String get handgriff_gebote_tipp_bild;
+
+  /// Handgriff Gebote (sehen, wer bei der Auktion wirklich bietet)
+  ///
+  /// In de, this message translates to:
+  /// **'{n} von {alle}'**
+  String handgriff_gebote_stand(int n, int alle);
+
+  /// Handgriff Gebote (sehen, wer bei der Auktion wirklich bietet)
+  ///
+  /// In de, this message translates to:
+  /// **'{name}: {geste, select, karte{hebt eine Karte} nase{reibt sich die Nase} winken{winkt} faecher{fächelt} buch{hebt ein Buch} strecken{streckt sich} niesen{niest} finger{ein weißer Finger hebt sich} other{sitzt still}}, {blick, select, ja{Blick zum Hammer} other{Blick zur Seite}}.'**
+  String handgriff_gebote_ansage(String name, String geste, String blick);
+
   /// Handgriff Magnet (im See angeln)
   ///
   /// In de, this message translates to:
@@ -16936,6 +17068,12 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Er macht sich klein und geht einen Schritt zurück.'**
   String get handgriff_stille_schreck;
+
+  /// Handgriff Stillhalten auf der Bank
+  ///
+  /// In de, this message translates to:
+  /// **'Er macht sich klein und rückt wieder ein Stück weg.'**
+  String get handgriff_stille_schreck_bank;
 
   /// Handgriff Danebensehen
   ///

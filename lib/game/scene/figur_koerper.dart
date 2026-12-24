@@ -175,9 +175,9 @@ extension _Koerper on FigurRig {
     // Ellbogen folgt (zwei Glieder, Ellbogen nach außen bzw. hinten).
     // Den Schirm hält die freie Hand vor der Brust, auch im Gehen.
     final haelt = p.schirm && seite == -gestenSeite;
-    final ziel = haelt ? _schirmhand(p, seite) : (p.grad > 0.001 ? _taetigkeitsHand(p, seite, gestenSeite) : null);
+    final ziel = haelt ? _schirmhand(p, seite) : (p.grad > 0.001 ? _taetigkeitsHand(p, seite, gestenSeite) : null) ?? (p.sitzt ? _schosshand(p, hinten) : null);
     if (ziel != null) {
-      hand = Offset.lerp(hand, ziel, haelt ? 1 : p.grad)!;
+      hand = Offset.lerp(p.sitzt ? _schosshand(p, hinten) : hand, ziel, haelt ? 1 : p.grad)!;
       ell = _ellbogen(schulter, hand, lo, lu, p, seite);
       // Zum Mund gehoben zeigt der Oberarm nach vorn: Der Ellbogen bleibt unten.
       if (p.taetigkeit == Taetigkeit.tasse && seite == gestenSeite) {
@@ -325,6 +325,9 @@ extension _Koerper on FigurRig {
             : Offset(-seite * p.schulterBreite * 0.52, brust - 1.4 + (seite > 0 ? 0.9 : 0));
     }
   }
+
+  /// Im Sitzen ruht jede Hand auf ihrem Oberschenkel.
+  Offset _schosshand(_Pose p, bool hinten) => Offset(p.vorX * (hinten ? 7.6 : 6.4), p.hueftY - (hinten ? 2.6 : 1.4) + p.vorY * 5);
 
   Offset _schirmhand(_Pose p, double seite) => Offset(p.profil ? p.vorX * 5.0 : seite * 4.2 + p.vorX * 2, p.schulterY + 8.5);
 

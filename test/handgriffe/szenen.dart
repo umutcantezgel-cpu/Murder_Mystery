@@ -262,3 +262,83 @@ const magnetSzene = <String, Object?>{
     {'id': 'bund', 'was': 'schluesselbund', 'x': 84, 'tief': 95, 'schwer': 1, 'muss': true, 'text': 'Drei Schlüssel für drei fremde Türen.'},
   ],
 };
+
+const blickeSzene = <String, Object?>{
+  'handgriff': 'blicke',
+  'id': 'wohin_sie_schauen',
+  'titel': 'Wohin sie schauen',
+  'auftrag': 'Neun Leute, neun Blicke. Worüber lachen sie?',
+  'tafel': 'Alle lachen über',
+  'blicke': [
+    {'id': 'vater', 'name': 'Vater Haferkamp', 'text': 'Er hält sich den Bauch.'},
+    {'id': 'edda', 'name': 'Edda', 'text': ''},
+    {'id': 'vetter', 'name': 'Vetter Kuno', 'text': ''},
+    {'id': 'oma', 'name': 'Oma Lotte', 'text': ''},
+    {'id': 'renate', 'name': 'Renate', 'text': ''},
+    {'id': 'gisbert', 'name': 'Gisbert', 'text': 'Er schaut nicht mit. Er schaut Renate an.'},
+    {'id': 'schorsch', 'name': 'Schorsch', 'text': ''},
+    {'id': 'kind', 'name': 'Klärchen', 'text': ''},
+    {'id': 'tante', 'name': 'Tante Trude', 'text': ''},
+  ],
+};
+
+const randSzene = <String, Object?>{
+  'handgriff': 'blicke',
+  'id': 'der_rand',
+  'rand': true,
+  'titel': 'Vierzig Zentimeter',
+  'auftrag': 'Seit dreiundvierzig Jahren aufgerollt.',
+  'tafel': 'Alle lachen über',
+  'tafel_rest': 'den Hund hinter Ansgar.',
+  'ausgerollt': 'Eine Girlande, ein Gesicht, eine Karte. Und ganz unten ein Hund.',
+};
+
+const geboteSzene = <String, Object?>{
+  'handgriff': 'gebote',
+  'id': 'wer_bietet',
+  'titel': 'Zum Ersten, zum Zweiten',
+  'auftrag': 'Wer bietet, schaut den Hammer an.',
+  'start': 400,
+  'leute': ['nachtweih', 'zobel', 'edda', 'siebenhaar', 'fatma', 'renate', 'gisbert', 'milo'],
+  'gebote': [
+    {
+      'wer': 'zobel',
+      'geste': 'karte',
+      'preis': 450,
+      'text': 'Vierhundertfünfzig, ganz hinten.',
+      'schauen': ['renate'],
+      'nebenbei': [
+        {'wer': 'edda', 'geste': 'faecher'},
+        {'wer': 'milo', 'geste': 'winken'},
+        {'wer': 'nachtweih', 'geste': 'strecken'},
+      ],
+    },
+    {
+      'wer': 'siebenhaar',
+      'geste': 'buch',
+      'preis': 600,
+      'text': '',
+      'schauen': <String>[],
+      'nebenbei': [
+        {'wer': 'gisbert', 'geste': 'nase'},
+        {'wer': 'zobel', 'geste': 'niesen'},
+        {'wer': 'fatma', 'geste': 'karte'},
+      ],
+    },
+    {
+      'wer': 'bild',
+      'geste': 'finger',
+      'preis': 650,
+      'text': '',
+      'schauen': <String>[],
+      'nebenbei': [
+        {'wer': 'edda', 'geste': 'faecher'},
+        {'wer': 'nachtweih', 'geste': 'niesen'},
+        {'wer': 'milo', 'geste': 'winken'},
+      ],
+    },
+  ],
+  'proteste': [
+    {'wer': 'edda', 'text': 'Mir ist nur warm.'},
+  ],
+};
