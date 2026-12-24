@@ -142,6 +142,12 @@ class Morgensonne {
     return _alsBild(feld, 1, (c) => c.drawPath(_frei, Paint()..color = _dodge));
   }();
 
+  /// Beide Bilder nacheinander, für den Aufbau in Schritten.
+  Iterable<Image?> get bilder sync* {
+    yield _bodenBild?.$1;
+    yield _freiBild?.$1;
+  }
+
   void dispose() {
     for (final b in _bilder) {
       b.dispose();
