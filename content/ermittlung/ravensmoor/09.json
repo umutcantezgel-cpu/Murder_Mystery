@@ -118,7 +118,10 @@
   "gaertner": "an_der_torlaterne",
   "zofe": "an_der_torbank",
   "bodkin": "hinter_dem_pult",
-  "neffe": "an_der_wartebank",
+  "neffe": [
+   16.5,
+   14.5
+  ],
   "konstabler": "im_gang_links",
   "nib": "in_elf",
   "butler": "in_23"
@@ -2283,7 +2286,10 @@
    "titel": "Regel zwölf",
    "zu": "besuch_aussen",
    "personen": {
-    "butler": "besuch_innen",
+    "butler": [
+     22.5,
+     12.5
+    ],
     "bodkin": "an_der_aufsicht",
     "konstabler": "am_pult"
    }
@@ -2413,7 +2419,10 @@
    ],
    "titel": "Jemand geht hinein",
    "personen": {
-    "neffe": "besuch_innen",
+    "neffe": [
+     22.5,
+     12.5
+    ],
     "butler": [
      20.5,
      12.5
@@ -2511,9 +2520,15 @@
      18.5,
      20.5
     ],
-    "butler": "an_der_hofbank",
+    "butler": [
+     18.5,
+     21.5
+    ],
     "zofe": "an_der_torbank",
-    "neffe": "an_der_wartebank"
+    "neffe": [
+     16.5,
+     14.5
+    ]
    }
   },
   {

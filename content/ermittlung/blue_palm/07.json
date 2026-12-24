@@ -1405,7 +1405,10 @@
      10.5
     ],
     "marcy": "am_kassettenregal",
-    "dale": "am_lounge_tisch"
+    "dale": [
+     24.5,
+     13.5
+    ]
    }
   },
   {

@@ -44,7 +44,10 @@
  "personen": {
   "adeyemi": "hinter_dem_pult",
   "bruno": "an_den_bottichen",
-  "jutta": "besuch_innen",
+  "jutta": [
+   22.5,
+   12.5
+  ],
   "swantje": null,
   "walter": null
  },

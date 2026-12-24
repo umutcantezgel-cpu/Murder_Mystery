@@ -2091,7 +2091,10 @@
    ],
    "personen": {
     "doctor": "am_salonende",
-    "countess": "beim_sessel",
+    "countess": [
+     15.5,
+     12.5
+    ],
     "singer": "neben_dem_klavier",
     "student": [
      15.5,
@@ -2099,7 +2102,10 @@
     ],
     "conductor": "im_gepaeckwagen",
     "watchmaker": "am_wagenende",
-    "secretary": "neben_der_schreibmaschine",
+    "secretary": [
+     22.5,
+     12.5
+    ],
     "waiter": "bordkueche"
    }
   },

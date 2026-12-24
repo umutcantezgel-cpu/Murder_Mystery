@@ -4094,7 +4094,10 @@
    "zu": "vor_der_tafel",
    "personen": {
     "brenner": "am_hoftor",
-    "milo": "am_milo_tisch"
+    "milo": [
+     15.5,
+     16.5
+    ]
    }
   },
   {
@@ -4410,25 +4413,31 @@
     ],
     "merle": "am_kachelofen",
     "walter": [
-     17.5,
-     6.5
+     19.5,
+     5.5
     ],
     "petersen": [
-     18.5,
-     6.5
+     17.5,
+     3.5
     ],
     "kubin": [
-     19.5,
-     6.5
+     17.5,
+     5.5
     ],
-    "brenner": "am_sofa",
+    "brenner": [
+     15.5,
+     5.5
+    ],
     "yilmaz": [
-     14.5,
-     2.5
+     13.5,
+     5.5
     ],
-    "sommerfeld": "am_anderen_ende",
+    "sommerfeld": [
+     13.5,
+     3.5
+    ],
     "milo": [
-     12.5,
+     15.5,
      3.5
     ]
    }
@@ -4586,31 +4595,34 @@
    "personen": {
     "yilmaz": null,
     "fahrer": null,
-    "milo": "am_sofa",
+    "milo": [
+     11.5,
+     7.5
+    ],
     "brenner": [
      11.5,
      6.5
     ],
     "can": [
-     14.5,
-     2.5
+     15.5,
+     5.5
     ],
     "fatma": [
-     14.5,
-     6.5
+     13.5,
+     5.5
     ],
     "merle": "am_kachelofen",
     "walter": [
-     17.5,
-     6.5
+     19.5,
+     5.5
     ],
     "kubin": [
-     19.5,
-     6.5
+     17.5,
+     5.5
     ],
     "petersen": [
-     18.5,
-     6.5
+     17.5,
+     3.5
     ],
     "marlies": [
      16.5,

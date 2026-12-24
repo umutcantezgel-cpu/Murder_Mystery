@@ -15,7 +15,7 @@ Niemand sagt etwas. Dann hebt Morel die Hand. „Muss ich die Brötchen auch wie
 Im Herd gähnt Dessert. Es ist ein gutes, ehrliches Gähnen. Du bist froh, dass wenigstens einer nichts zu verbergen hat.
 = In the oven Dessert yawns. It is a good, honest yawn. You are glad that at least one of them has nothing to hide.
 
-@personen countess=24.5/10.5 singer=22.5/11.5 doctor=25.5/11.5 waiter=bordkueche secretary=neben_der_schreibmaschine conductor=am_speisetisch student=22.5/10.5 watchmaker=26.5/11.5 nagl=im_postwagen
+@personen countess=24.5/9.5 singer=22.5/11.5 doctor=25.5/12.5 waiter=bordkueche secretary=22.5/12.5 conductor=am_speisetisch student=22.5/10.5 watchmaker=26.5/11.5 nagl=im_postwagen
 @neu nagl coat=#3E5A46 skin=#eac0a0 hair=#c9a25a hat=cap build=tall outfit=suit gender=m
 # Nagl
 = Nagl
@@ -378,7 +378,7 @@ Türen klappen. Jemand sucht seine Hausschuhe. Dessert läuft einmal durch alle 
 = Doors bang. Somebody is looking for their slippers. Dessert runs through all the cars once and checks the numbers.
 Du gehst in den Gang vor Abteil sieben. Von hier sieht man den ganzen Zug hinunter, eine Lampe nach der anderen.
 = You go to the corridor outside Compartment Seven. From here you can see right down the train, one lamp after another.
-+personen countess=11.5/11.5 watchmaker=im_uebergang secretary=neben_der_schreibmaschine conductor=im_gepaeckwagen student=24.5/3.5 doctor=am_sofa singer=am_klavier waiter=bordkueche
++personen countess=11.5/11.5 watchmaker=im_uebergang secretary=22.5/12.5 conductor=im_gepaeckwagen student=24.5/3.5 doctor=19.5/12.5 singer=am_klavier waiter=bordkueche
 
 // ---------------------------------------------------------------- Dunkel
 

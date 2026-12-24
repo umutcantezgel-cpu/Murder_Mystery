@@ -1331,7 +1331,7 @@ marlies: Worauf warten Sie? Die Suppe steht seit einer Stunde auf klein. Holen S
 = What are you waiting for? The soup has been on low for an hour. Go and fetch me my people!
 Unten fällt die Haustür ins Schloss. Jemand geht eilig durch den Schnee.
 = Downstairs the front door clicks shut. Somebody is hurrying through the snow.
-+personen brenner=am_hoftor milo=am_milo_tisch
++personen brenner=am_hoftor milo=15.5/16.5
 
 // ============================================================= Akt drei: Fünf Türen
 @gespraech marlies wenn=ereignis:gewendet8,!ereignis:suppe8
@@ -1944,7 +1944,7 @@ walter: Vierzig Jahre hab ich vor dieser Tür gestanden. Immer nur davor.
 = For forty years I’ve stood outside this door. Only ever outside.
 Und auf der Tafel steht, als alle sitzen, schon wieder ein leerer Teller. Du hast nicht gesehen, wer ihn hingestellt hat. Milo grinst.
 = And when everybody has sat down, there is an empty plate on the table yet again. You didn’t see who put it there. Milo is grinning.
-+personen marlies=am_kopfende fatma=14.5/6.5 can=15.5/6.5 merle=am_kachelofen walter=17.5/6.5 petersen=18.5/6.5 kubin=19.5/6.5 brenner=am_sofa yilmaz=14.5/2.5 sommerfeld=am_anderen_ende milo=12.5/3.5
++personen marlies=am_kopfende fatma=14.5/6.5 can=15.5/6.5 merle=am_kachelofen walter=19.5/5.5 petersen=17.5/3.5 kubin=17.5/5.5 brenner=15.5/5.5 yilmaz=13.5/5.5 sommerfeld=13.5/3.5 milo=15.5/3.5
 
 @ziel z_paeckchen8 wenn=ereignis:suppe8 fertig=raetsel:r_paeckchen8
 # Unter dem Christbaum liegen fünf Päckchen. Sieh nach, für wen sie sind.
@@ -2334,7 +2334,7 @@ Milo schläft auf dem Sofa ein, zwischen zwei Decken und einer Mutter. Walter sc
 = Milo falls asleep on the sofa, between two blankets and one mother. Walter is asleep, too, but sitting up and with his eyes open. You learn that in the post office.
 Es ist kurz vor elf.
 = It is just before eleven.
-+personen yilmaz=- fahrer=- milo=am_sofa brenner=11.5/6.5 can=14.5/2.5 fatma=14.5/6.5 merle=am_kachelofen walter=17.5/6.5 kubin=19.5/6.5 petersen=18.5/6.5 marlies=16.5/2.5
++personen yilmaz=- fahrer=- milo=11.5/7.5 brenner=11.5/6.5 can=15.5/5.5 fatma=13.5/5.5 merle=am_kachelofen walter=19.5/5.5 kubin=17.5/5.5 petersen=17.5/3.5 marlies=16.5/2.5
 
 @ziel z_radio8 wenn=ereignis:abschied8 fertig=ereignis:live8
 # Gleich elf. Mach das Radio an.

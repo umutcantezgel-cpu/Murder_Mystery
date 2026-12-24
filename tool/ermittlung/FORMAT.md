@@ -174,7 +174,7 @@ Was dann geschieht.
 ```
 `wetter=an` oder `wetter=aus` lässt den Regen oder Schnee der Akte mitten im Kapitel beginnen oder aufhören (mit `trocken` im Kopf beginnt es ohne). Ein Ereignis kommt von selbst, sobald `wenn` gilt. `-` heißt: Die Person geht. `zu=` stellt den Detektiv dorthin.
 
-Sitzen: Steht eine Person genau auf der Kachel eines Stuhls, Klappstuhls, Sessels, Sofas, Hockers oder einer Bank (`renate=35.5/5.5`), dann sitzt sie darauf und schaut, wohin das Möbel schaut. Kommt jemand näher, dreht sie den Kopf. Neben dem Sitz muss eine Kachel frei sein.
+Sitzen: Steht eine Person genau auf der Kachel eines Stuhls, Klappstuhls, Sessels, Sofas, Hockers, Theatersitzes oder einer Bank (`renate=35.5/5.5`), dann sitzt sie darauf und schaut, wohin das Möbel schaut. Kommt jemand näher, dreht sie den Kopf. Neben dem Sitz muss eine Kachel frei sein. Ansehen: `ORT=<ort> KAPITEL=geschichte/22 EREIGNIS=<id> UM=<x>/<y> flutter test --no-pub tool/bild/ort_bogen_test.dart`.
 
 ```
 @bericht wenn=f_a,f_b gibt=g_ravensmoor

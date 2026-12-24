@@ -9,7 +9,7 @@ import '../iso_math.dart';
 /// schaut, wohin der Stuhl schaut. Ein Kapitel stellt die Person dafür einfach
 /// auf die Kachel des Möbels.
 class Sitzplatz {
-  const Sitzplatz(this.blick, this.hoehe, this._rand, {required this.davor});
+  const Sitzplatz(this.blick, this.hoehe, this._rand, {required this.davor, this.versatz = Offset.zero});
 
   /// Blickrichtung in der Welt (Winkel wie bei den Figuren).
   final double blick;
@@ -20,9 +20,12 @@ class Sitzplatz {
   /// Die Lehne steht zum Betrachter: Erst die Figur malen, dann das Möbel.
   final bool davor;
 
+  /// Wie weit neben der Mitte der Kachel man sitzt, in Bildpunkten bei Zoom 1.
+  final Offset versatz;
+
   /// Wo die Lehne steht: ihr Abstand vom vorderen und vom rechten Rand der Kachel, von vorn gesehen.
   final (double, double) _rand;
-  static const _lehnen = {'klappstuhl': (0.56, 0.8), 'korbsessel': (0.55, 0.85), 'chair': (0.74, 0.83), 'sofa': (0.68, 1.0)};
+  static const _lehnen = {'klappstuhl': (0.56, 0.8), 'korbsessel': (0.55, 0.85), 'chair': (0.74, 0.83), 'sofa': (0.68, 1.0), 'theatersitze': (0.6, 0.98)};
 
   /// Was von einem Sitzplatz mit der Lehne zum Betrachter vor der Figur steht: die
   /// Lehne und alles, was näher ist. Kachel [x], [y].
@@ -38,16 +41,22 @@ class Sitzplatz {
 
   /// Höhe der Sitzflächen in Kachelhöhen. Was hier fehlt, etwa ein Stuhl mit
   /// einer Tuba darauf, ist kein freier Platz.
-  static const _gestalten = {'klappstuhl': 0.4, 'korbsessel': 0.38, 'party_bank': 0.31, 'schemel': 0.36};
-  static const _arten = {'chair': 0.35, 'armchair': 0.38, 'sofa': 0.38, 'seat': 0.38, 'party_bank': 0.31};
+  static const _gestalten = {'klappstuhl': 0.4, 'korbsessel': 0.38, 'party_bank': 0.31, 'schemel': 0.36, 'theatersitze': 0.32};
+  static const _arten = {'chair': 0.35, 'armchair': 0.38, 'sofa': 0.38, 'seat': 0.38, 'party_bank': 0.31, 'bar_stool': 0.52};
+
+  /// Ohne Lehne: Hier sieht man auch von hinten die ganze Figur.
+  static const hocker = {'schemel', 'bar_stool'};
 
   /// Der Platz auf [p], gemalt mit [east] und [rueck] (siehe `PropPainter.paint`).
   static Sitzplatz? auf(PropDef p, {required bool east, required bool rueck}) {
     final z = p.gestalt == null ? _arten[p.type] : _gestalten[p.gestalt];
     if (z == null) return null;
-    // Bank und Hocker sehen von beiden Seiten gleich aus und drehen sich nicht um.
-    if (const {'party_bank', 'schemel'}.contains(p.gestalt ?? p.type)) rueck = false;
+    final form = p.gestalt ?? p.type;
+    // Im Theater schauen alle Reihen zur Bühne, und auf eine Kachel passen zwei Plätze.
+    if (form == 'theatersitze') return Sitzplatz(-math.pi / 2, z * Iso.unitZ, _lehnen[form]!, davor: true, versatz: Iso.toScreen(-0.24, 0));
+    // Die Bank dreht sich nicht um.
+    if (form == 'party_bank') rueck = false;
     final blick = east ? (rueck ? math.pi : 0.0) : (rueck ? -math.pi / 2 : math.pi / 2);
-    return Sitzplatz(blick, z * Iso.unitZ, _lehnen[p.gestalt ?? p.type] ?? const (0.68, 0.9), davor: rueck);
+    return Sitzplatz(blick, z * Iso.unitZ, _lehnen[form] ?? const (0.68, 0.9), davor: rueck && !hocker.contains(form));
   }
 }

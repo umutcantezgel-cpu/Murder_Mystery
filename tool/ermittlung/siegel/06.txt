@@ -15,7 +15,7 @@ Der Wind dreht. Die Laternen am langen Seil fangen an zu nicken, erst eine, dann
 Idris steht am Lagertor und hält die Nase in die Luft. „Um halb zehn“, sagt er. „Genau wie gestern.“
 = Idris is standing at the camp gate with his nose in the air. “At half past nine,” he says. “Just like yesterday.”
 
-@personen idris=25.5/4.5 nadia=am_amtstisch clara=am_zeichentisch harriet=an_der_schreibmaschine yusuf=am_funkgeraet konrad=an_der_kurbel adelheid=am_teetisch pip=an_den_scherben
+@personen idris=25.5/4.5 nadia=am_amtstisch clara=am_zeichentisch harriet=an_der_schreibmaschine yusuf=am_funkgeraet konrad=an_der_kurbel adelheid=27.5/13.5 pip=an_den_scherben
 
 // ---------------------------------------------------------------- Ziele
 
@@ -652,7 +652,7 @@ nadia: Einundzwanzig Züge am Seil. Gestern waren es zwanzig.
 = Twenty-one pulls on the rope. Yesterday it was twenty.
 adelheid: Der letzte war für ihn.
 = The last one was for him.
-+personen idris=am_schachbrett pip=an_den_scherben clara=am_zeichentisch harriet=an_der_schreibmaschine konrad=an_der_kurbel yusuf=am_funkgeraet nadia=am_amtstisch adelheid=am_teetisch
++personen idris=am_schachbrett pip=an_den_scherben clara=am_zeichentisch harriet=an_der_schreibmaschine konrad=an_der_kurbel yusuf=am_funkgeraet nadia=am_amtstisch adelheid=27.5/13.5
 
 // ---------------------------------------------------------------- Die Platte
 

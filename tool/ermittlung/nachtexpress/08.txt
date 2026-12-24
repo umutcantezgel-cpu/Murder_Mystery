@@ -15,7 +15,7 @@ Morgen früh seid ihr in Paris. Dann steigen alle aus und nehmen mit, was sie wi
 Vor dir liegt ein Blatt, das zu früh aufhört. Du hast noch eine Nacht. Und du bist, das muss man auch einmal sagen, kein bisschen verschnupft. Hatschi.
 = In front of you lies a sheet that stops too soon. You have one night left. And, it has to be said, your cold is completely gone. Atishoo.
 
-@personen singer=11.5/12.5 doctor=vor_abteil_8 countess=beim_sessel waiter=bordkueche conductor=im_gepaeckwagen student=24.5/3.5 watchmaker=am_wagenende secretary=neben_der_schreibmaschine nagl=im_postwagen
+@personen singer=11.5/12.5 doctor=vor_abteil_8 countess=15.5/12.5 waiter=bordkueche conductor=im_gepaeckwagen student=24.5/3.5 watchmaker=am_wagenende secretary=22.5/12.5 nagl=im_postwagen
 @neu nagl coat=#3E5A46 skin=#eac0a0 hair=#c9a25a hat=cap build=tall outfit=suit gender=m
 # Nagl
 = Nagl
@@ -947,7 +947,7 @@ ich: Ganz. Und ich setze mich daneben.
 = All of it. And I'll sit down next to you.
 Sie nickt. Dann geht sie los, zwischen den beiden Uniformen. Jeder dritte Schritt ist ein wenig leichter. Aber nur ein wenig.
 = She nods. Then she sets off between the two uniforms. Every third step is a little lighter. But only a little.
-+personen singer=- secretary=- countess=24.5/10.5 doctor=25.5/11.5 waiter=26.5/9.5 student=22.5/10.5 watchmaker=26.5/11.5 conductor=22.5/9.5 nagl=23.5/9.5
++personen singer=- secretary=- countess=24.5/9.5 doctor=25.5/12.5 waiter=26.5/9.5 student=22.5/10.5 watchmaker=26.5/11.5 conductor=22.5/9.5 nagl=23.5/9.5
 @stelle schreibmaschinentisch wenn=ereignis:e_paris
 # Gretas Platz
 = Greta's seat

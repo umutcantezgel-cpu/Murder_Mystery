@@ -15,7 +15,7 @@ Jetzt ist es sieben. Vor den Fenstern liegt ein Morgen wie frisch gewaschen. Vie
 Silas steht noch immer in der Halle. Er hat dir die Hälfte gesagt. Man sieht ihm an, wie schwer die andere ist.
 = Silas is still standing in the hall. He has told you half of it. You can see from the look of him how heavy the other half is.
 
-@personen gaertner=vor_dem_portal zofe=bei_zofe witwe=bei_witwe neffe=am_kartentisch anwalt=am_lesesessel aerztin=bei_aerztin koechin=bei_koechin butler=an_der_anrichte edmund=bei_edmund
+@personen gaertner=vor_dem_portal zofe=bei_zofe witwe=bei_witwe neffe=am_kartentisch anwalt=1.5/5.5 aerztin=bei_aerztin koechin=bei_koechin butler=an_der_anrichte edmund=bei_edmund
 
 // ---------------------------------------------------------------- Ziele
 
@@ -1029,7 +1029,7 @@ Mrs Hobbs hält ein Backblech hoch. Es stellt sich heraus, dass sie sehr begabt 
 = Mrs Hobbs holds up a baking tray. It turns out that she is highly gifted.
 Dann ist es schwarz. Türen gehen, Dielen knarren. Oben zählt Lady Constance laut die Takte. Du stehst mit einer Kerze am Hallentisch und wartest, bis jeder an seinem Platz ist.
 = Then it is black. Doors open and close, boards creak. Upstairs Lady Constance is counting the bars out loud. You stand at the hall table with a candle and wait until everyone is in place.
-+personen witwe=- zofe=- neffe=am_kartentisch aerztin=bei_aerztin anwalt=am_lesesessel koechin=am_speiseschrank gaertner=an_der_geraetekiste butler=-
++personen witwe=- zofe=- neffe=am_kartentisch aerztin=bei_aerztin anwalt=1.5/5.5 koechin=am_speiseschrank gaertner=an_der_geraetekiste butler=-
 
 @raetsel r_zehn art=handgriff
 # Zehn Minuten Dunkelheit
@@ -1128,7 +1128,7 @@ Die Tür zum Arbeitszimmer steht offen. Darin steht Pell, einen Schritt vor dem 
 = The door to the study is open. Pell is standing inside, one step in front of the empty armchair, his hands behind his back.
 Jeder geht genau dorthin, wo er beim Donner war. Das hast du gesagt. Und in dreißig Jahren hat Pell nicht eine Anweisung falsch ausgeführt.
 = Everyone goes exactly where they were at the thunder. That is what you said. And in thirty years Pell has never once carried out an order wrongly.
-+personen butler=13.5/5.5 witwe=bei_witwe zofe=am_treppenaufgang neffe=am_laeufer koechin=an_der_garderobe gaertner=vor_dem_portal aerztin=bei_aerztin anwalt=am_lesesessel
++personen butler=13.5/5.5 witwe=bei_witwe zofe=am_treppenaufgang neffe=am_laeufer koechin=an_der_garderobe gaertner=vor_dem_portal aerztin=bei_aerztin anwalt=1.5/5.5
 
 // ---------------------------------------------------------------- Verhör
 

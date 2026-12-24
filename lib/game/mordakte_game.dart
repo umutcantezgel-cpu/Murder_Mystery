@@ -4112,7 +4112,7 @@ class MordakteGame extends Game with KeyboardEvents {
       final platz = tr.move < 0.3 && liegt == 0 ? scene.sitzplatz(tr.x, tr.y) : null;
       if (platz != null) {
         final sitz = platz.sitz!;
-        void male(SitzTeil teil) => _fig.standing(c, o, look, facing: sitz.blick, kopf: tr.facing, sitz: sitz.hoehe, teil: teil, shadow: false, ruhe: ruhe,
+        void male(SitzTeil teil) => _fig.standing(c, o + sitz.versatz, look, facing: sitz.blick, kopf: tr.facing, sitz: sitz.hoehe, teil: teil, shadow: false, ruhe: ruhe,
             taetigkeit: tat, taetigkeitsGrad: grad, taetigkeitsZeit: tz, rede: rede, traegt: traegt);
         items.add((
           tiefe: platz.depth + 0.01,

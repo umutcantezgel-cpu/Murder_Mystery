@@ -50,11 +50,17 @@
   }
  ],
  "personen": {
-  "countess": "beim_sessel",
+  "countess": [
+   15.5,
+   12.5
+  ],
   "singer": "neben_dem_klavier",
   "doctor": "am_salonende",
   "waiter": "bordkueche",
-  "secretary": "neben_der_schreibmaschine",
+  "secretary": [
+   22.5,
+   12.5
+  ],
   "conductor": "im_gepaeckwagen",
   "student": [
    24.5,

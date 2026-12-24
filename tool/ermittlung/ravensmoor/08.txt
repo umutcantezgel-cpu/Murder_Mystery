@@ -17,7 +17,7 @@ Mr Crane möchte abreisen. Sein Koffer steht schon neben dem Portal.
 Vor dir liegt der schmale Streifen aus Pells Medaillon. Du hast ihn wohl zwanzigmal gelesen. Jetzt siehst du dir zum ersten Mal den Rand an.
 = In front of you lies the narrow strip from Pell's locket. You must have read it twenty times. Now, for the first time, you look at the edge.
 
-@personen witwe=bei_edmund neffe=treffpunkt_salon koechin=bei_koechin zofe=an_der_standuhr aerztin=am_chemiekasten anwalt=an_der_garderobe
+@personen witwe=bei_edmund neffe=treffpunkt_salon koechin=21.5/4.5 zofe=an_der_standuhr aerztin=am_chemiekasten anwalt=an_der_garderobe
 
 // ---------------------------------------------------------------- Ziele
 

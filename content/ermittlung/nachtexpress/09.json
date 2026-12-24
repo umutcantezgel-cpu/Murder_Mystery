@@ -45,11 +45,20 @@
   "countess": "am_runden_tisch",
   "aljoscha": "am_zeitungsstand",
   "watchmaker": "am_fenstertisch",
-  "waiter": "an_der_theke",
-  "conductor": "an_der_schneebank",
+  "waiter": [
+   23.5,
+   13.5
+  ],
+  "conductor": [
+   10.5,
+   17.5
+  ],
   "student": "vor_dem_cafe",
   "doctor": "cafemitte",
-  "wren": "am_ladenfenster",
+  "wren": [
+   7.5,
+   3.5
+  ],
   "secretary": "am_archivschreibtisch"
  },
  "fakten": [
@@ -2946,7 +2955,10 @@
    ],
    "titel": "Ein sehr gerader Schnitt",
    "personen": {
-    "wren": "am_archivschreibtisch",
+    "wren": [
+     23.5,
+     4.5
+    ],
     "secretary": "am_passageneingang"
    },
    "wahl": {
