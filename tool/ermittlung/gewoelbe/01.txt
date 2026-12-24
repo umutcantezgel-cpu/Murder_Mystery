@@ -135,7 +135,7 @@ Du zählst bis fünf, dann macht es leise Plitsch. „Das waren zwanzig Cent“,
 = The spot on the ice
 Eine lange Rutschspur, ein Handabdruck und ein Loch in der Form eines Rucksacks. Mittendrin steckt ein kleines schwarzes Stück Gummi.
 = A long skid mark, a handprint and a hole in the shape of a rucksack. In the middle of it is a small black piece of rubber.
-+griff stollen1 gibt=gw_stollen
++griff stollen1 raetsel=r_stollen1 gibt=gw_stollen
 # Das Gummistück aufheben
 = Pick up the piece of rubber
 Ein Stollen, sauber abgebrochen. Du gibst ihn Merle. Sie steckt ihn zu ihren historischen Funden.
@@ -157,7 +157,7 @@ Zwei kleine Zettel, übereinander. Adnan hat nur den ersten gelesen. Er sitzt se
 = The nail board
 Ein Brett, ein Nagel, ein Stapel Zettel wie ein sehr dünnes Butterbrot. Der oberste flattert im Wind.
 = A board, a nail, a stack of slips like a very thin sandwich. The top one is fluttering in the wind.
-+griff blaettern1
++griff blaettern1 raetsel=r_nagel1
 # Ein wenig darin blättern
 = Leaf through it a little
 „Dem Dach sag ich morgen“, steht auf dem ersten. Auf dem nächsten: „dass es dicht zu sein hat.“ Dann: „Honig bezahlen“. Dann: „leider.“
@@ -179,6 +179,12 @@ Kaum stehen die Karten, setzen sich alle woandershin. Jonas schließt kurz die A
 = The photo wall
 Azad hat Bilder von euch allen aufgehängt. Auf dem ältesten bist du neunzehn und trägst eine Frisur, für die es heute keinen Namen mehr gibt.
 = Azad has put up pictures of all of you. In the oldest one you are nineteen and sporting a hairstyle that no longer has a name.
+
++griff bilder1 raetsel=r_fotos1 gibt=m_fotos1
+# Die Bilder genauer ansehen
+= Take a closer look at the pictures
+Azad stellt sich neben dich und sagt nichts. Dann hebt er die Kamera. „Genau so“, sagt er. „Wie jemand, der etwas wiederfindet.“
+= Azad comes and stands next to you and says nothing. Then he lifts his camera. “Just like that,” he says. “Like someone finding something again.”
 
 @stelle kamin1 ort=am_kamin wenn=ereignis:krach
 # Der große Kamin
@@ -236,6 +242,12 @@ Es klappert wie ein Topfdeckel. Man hört es bis ins Gewölbe. Das ist gut zu wi
 Blech, rot und golden, mit einer Dame, die sehr zufrieden an einer Tasse riecht. Darin liegen Knöpfe, ein Bleistiftstummel und ein Foto von einem jungen Mann mit Grubenhelm. Er hat schon damals diese Augenbrauen.
 = Tin, red and gold, with a lady sniffing contentedly at a cup. Inside are buttons, a stub of pencil and a photo of a young man in a miner’s helmet. He already had those eyebrows back then.
 
++griff dose_sehen1 raetsel=r_dose1 gibt=m_dose1
+# Einen Blick in die Dose werfen
+= Take a peek into the tin
+Du legst alles wieder so hin, wie es war. Hinter dir sagt der Burgwart: „Die Knöpfe sind nach Jahren sortiert.“ Du legst alles noch einmal hin.
+= You put everything back the way it was. Behind you the castle keeper says: “Those buttons are sorted by year.” You put everything back again.
+
 @stelle balken1 ort=16.5/19.5 wenn=ereignis:rumms gibt=gw_einziger_weg
 # Der Balken
 = The beam
@@ -249,34 +261,186 @@ Drei Stockwerke mit Zinnen aus Marzipan. Ganz oben steht eine kleine Rüstung au
 = Three storeys with marzipan battlements. At the very top stands a small suit of armour made of sugar. It looks startled.
 
 // ------------------------------------------------------------- Rätsel
-@raetsel r_sitz art=gitter
+@raetsel r_stollen1 art=handgriff
+# Merles Ausgrabung
+= Merle’s excavation
+Hier lag sie. Feg den Schnee weg und such, was sie verloren hat.
+= This is where she fell. Sweep the snow away and look for what she lost.
+$ handgriff: "nahaufnahme"
+$ grund: "pflaster"
+$ belag: "schnee"
++fund stollen was=stollen x=62 y=58 gross=1.3 dreh=20 sicht=pinsel
+# Ein Stück Gummi
+= A piece of rubber
+Schwarz, eckig, sauber abgebrochen. Mit etwas Fantasie ist es ein Zahn. Merle hat etwas Fantasie.
+= Black, square, broken off cleanly. With a bit of imagination it is a tooth. Merle has a bit of imagination.
++fund stift1 was=bleistift x=28 y=34 dreh=62 farbe=A8342C sicht=pinsel
+# Ein roter Stift
+= A red pencil
+Ein echter Lehrerstift. Sie hat ihn heute zum Geburtstag mitgenommen, falls jemand ein Komma vergisst.
+= A proper teacher’s pencil. She brought it along to a birthday party in case somebody forgets a comma.
++ding buch1 was=buch x=76 y=24 dreh=-14 farbe=4F6B52
+Ein Burgführer von neunzehnhundertvierundsechzig. Merle hat an den Rand geschrieben, was alles nicht stimmt.
+= A castle guide from nineteen sixty-four. Merle has noted down in the margin everything that is wrong with it.
++ding hand1 was=handabdruck x=44 y=74 gross=1.4 dreh=-12
+Ihr Handabdruck im Eis. Fünf Finger, alle gespreizt, einer zeigt noch auf eine Dohle.
+= Her handprint in the ice. Five fingers, all spread out, one still pointing at a jackdaw.
+? Nimm den Pinsel und fang in der Mitte an, dann nach rechts unten.
+= Take the brush and start in the middle, then work down to the right.
+? Der Stift liegt links oben.
+= The pencil is at the top left.
+
+@raetsel r_dose1 art=handgriff
+# Die Kaffeedose
+= The coffee tin
+Kein Kaffee. Sieh nach, was einer aufhebt, der wenig hat.
+= No coffee. See what a man keeps who doesn’t own much.
+$ handgriff: "nahaufnahme"
+$ grund: "metall"
+$ grundfarbe: "8E6A32"
+$ rahmen: "kiste"
++fund bild1 was=foto x=48 y=46 gross=1.4 dreh=-7
+# Drei Männer vor einem Stollen
+= Three men outside a mine
+Der in der Mitte ist er, mit Helm und Augenbrauen. Alle drei blinzeln. Sie waren gerade zwölf Stunden im Dunkeln.
+= The one in the middle is him, with a helmet and those eyebrows. All three are squinting. They had just spent twelve hours in the dark.
++ding knopf1 was=knopf x=22 y=26 farbe=2B2B30
+Ein schwarzer Knopf. Hier kam wohl einer dazu, wenn eine Arbeitsjacke fertig war mit der Welt.
+= A black button. It seems he added one whenever a work jacket was done with the world.
++ding knopf2 was=knopf x=34 y=22 farbe=6B4A2E
++ding knopf3 was=knopf x=70 y=24 farbe=8A8E93
+Ein silberner. Von einem Sonntag.
+= A silver one. From a Sunday.
++ding tuch1 was=taschentuch x=50 y=48 gross=1.5 dreh=12 lose=ja ueber=bild1
+Ein kariertes Taschentuch. Es riecht nach Seife und ein wenig nach Berg.
+= A checked handkerchief. It smells of soap and slightly of mountain.
++fund stummel1 was=stiftstummel x=74 y=70 gross=1.2 dreh=30
+# Der Stift zu den Zetteln
+= The pencil behind the notes
+Noch einen Daumen lang. Damit hat er wohl die ersten neunhundert Zettel geschrieben. Der Nachfolger steckt hinter seinem Ohr.
+= The length of a thumb. He probably wrote the first nine hundred notes with it. Its successor is tucked behind his ear.
+? Unter dem Taschentuch liegt etwas Flaches.
+= There is something flat under the handkerchief.
+? Und rechts unten rollt noch etwas Kurzes herum.
+= And something short is rolling around at the bottom right.
+
+@raetsel r_nagel1 art=handgriff
+# Ein Satz passt nie auf einen Zettel
+= One sentence never fits on one note
+Dreh die Zettel um. Hinten geht es weiter.
+= Turn the notes over. They carry on at the back.
+$ handgriff: "wenden"
+! Du steckst alle Zettel wieder auf den Nagel, in der richtigen Reihenfolge. Dann merkst du es: Wer hier nur vorn liest, hält den Mann für einen Griesgram.
+= You put all the notes back on the nail, in the right order. Then it dawns on you: anyone who only reads the front would take the man for a grump.
++karte farbe=EFE3C4 tinte=3A3A3A
+# Der oberste
+= The top one
+Dem Dach
+= Tomorrow
+sag ich morgen,
+= I’m telling the roof
+> Der Wind hat schon daran gezogen. Der Nagel hat gewonnen.
+= The wind has already been tugging at it. The nail won.
+! dass es dicht
+= that it is supposed
+! zu sein hat.
+= to be watertight.
++karte farbe=E9DDBE tinte=3A3A3A
+# Der zweite
+= The second one
+Zwanzig junge Leute.
+= Twenty young people.
+Das wird laut.
+= It’ll be loud.
+> Das Wort „laut“ ist unterstrichen. Einmal nur, aber mit Schwung.
+= The word “loud” is underlined. Only once, but with feeling.
+! Gott sei Dank.
+= Thank goodness.
+! Holz holen!
+= Fetch wood!
++karte farbe=F2E8CF tinte=3A3A3A
+# Der dritte
+= The third one
+Der Lange mit dem
+= That tall one with
+Zeitplan hat angerufen.
+= the schedule rang up.
+Wieder.
+= Again.
+> Dahinter steht ein Fettfleck in der Form eines Käsebrots.
+= After that there is a grease stain in the shape of a cheese sandwich.
+! Netter Kerl. Hat Angst.
+= Nice lad. Frightened.
+! Weiß nicht, wovor.
+= Don’t know what of.
+? Nimm einen Zettel in die Hand und dreh ihn um.
+= Pick up a note and turn it over.
+
+@raetsel r_fotos1 art=handgriff
+# Zwanzig Gesichter
+= Twenty faces
+Such dich selbst. Und dann such noch zwei andere.
+= Find yourself. And then find two other people.
+$ handgriff: "nahaufnahme"
+$ grund: "kork"
++fund alt was=foto x=26 y=30 gross=1.1 dreh=-6
+# Du, mit neunzehn
+= You, aged nineteen
+Die Frisur war damals sehr modern, ungefähr drei Tage lang. Neben dir steht Jonas und zeigt auf eine Uhr.
+= The hairstyle was very fashionable at the time, for about three days. Next to you is Jonas, pointing at a watch.
++fund umzug was=foto x=72 y=66 gross=1.1 dreh=5
+# Der Umzug
+= Moving house
+Adnans Wagen, ein Sofa und Merle, die obendrauf sitzt und einen Vortrag hält. Über die Geschichte des Sofas, wenn du dich richtig erinnerst.
+= Adnan’s van, a sofa and Merle, sitting on top of it giving a talk. About the history of the sofa, if you remember rightly.
++fund daumen1 was=foto x=66 y=24 gross=1.1 dreh=9
+# Ein Daumen
+= A thumb
+Den Rest verdeckt ein riesiger Daumen. Azad hat das Bild trotzdem aufgehängt. Es ist das einzige, auf dem wirklich alle drauf sind.
+= The rest is hidden by an enormous thumb. Azad put the picture up anyway. It is the only one with everybody in it.
++ding zettel5 was=zettel x=36 y=60 gross=0.9 dreh=-4 lose=ja
+„Bitte nichts abnehmen. Auch nicht das mit der Zahnspange. A.“ Azad macht zu jedem Bild ein Schild und zu jedem Schild ein Bild.
+= “Please don’t take anything down. Not even the one with the braces. A.” Azad makes a sign for every picture and a picture for every sign.
++ding karte5 was=karton x=40 y=80 gross=0.8 dreh=3
+? Tippe die Bilder an. Du bist auf dem ältesten.
+= Tap the pictures. You are in the oldest one.
+
+@raetsel r_sitz art=handgriff
 # Wer sitzt wo?
 = Who sits where?
-Vier Plätze an deinem Ende der Tafel. Die Farben sind verlaufen, aber Jonas erinnert sich an seine Regeln.
-= Four seats at your end of the table. The colours have run, but Jonas remembers his rules.
-+links
-Links neben dir
-= On your left
-Rechts neben dir
-= On your right
-Gegenüber, nah am Punsch
-= Opposite, close to the punch
-Gegenüber, nah an der Tür
-= Opposite, close to the door
-+rechts
-Merle
-= Merle
-Rojda
-= Rojda
-Tomasz
-= Tomasz
-Diyar
-= Diyar
-+hinweise
+Dein Ende der Tafel. Die Farben sind verlaufen, die Regeln nicht.
+= Your end of the table. The colours have run, the rules haven’t.
+$ handgriff: "tischordnung"
+$ grund: "dielen"
+$ oben: 2
+$ unten: 3
++gast du
++gast merle
++gast rojda
++gast tomasz
++gast diyar
++marke kessel bei=0
+# Punschkessel
+= Punch urn
++marke tuer bei=1
+# Tür
+= Door
++marke schleife bei=3
+# Schleife
+= Bow
++marke ohr bei=2
+# Gutes Ohr
+= Good ear
++regel bei=du,schleife
+Du sitzt dort, wo die Schleife am Stuhl hängt. Jonas hat sie dreimal neu gebunden.
+= You sit where the bow is tied to the chair. Jonas has retied it three times.
++regel bei=tomasz,tuer
 Tomasz muss schnell in die Speisekammer, wegen der Torte.
 = Tomasz has to be able to get to the pantry quickly, because of the cake.
++regel nichtbei=rojda,kessel
 Rojda will auf keinen Fall neben dem Kessel sitzen, der blubbert in ihre Aufnahmen.
 = Rojda refuses to sit near the urn, it bubbles into her recordings.
++regel bei=merle,ohr
 Merle sitzt rechts von dir, damit sie dir ins gute Ohr erzählen kann.
 = Merle sits on your right so that she can talk into your good ear.
 ? Wer muss schnell durch die Tür? Setz diese Person zuerst.

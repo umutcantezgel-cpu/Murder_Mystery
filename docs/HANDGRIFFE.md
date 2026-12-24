@@ -37,7 +37,7 @@ Beispiele zum Abschreiben: `test/handgriffe/szenen.dart`. Ansehen:
 | `grundfarbe` | andere Farbe für den Grund |
 | `rahmen` | `schublade`, `koffer`, `kiste`, `grube` |
 | `licht` | `dunkel`: man sieht nur im Kegel der Lampe |
-| `belag` | `staub`, `sand`, `asche`, `schnee`, `erde`: muss weggepinselt werden |
+| `belag` | `staub`, `sand`, `asche`, `schnee`, `erde`, `gras` (Moos auf Stein): muss weggepinselt werden |
 | `funde` | was man findet, siehe unten |
 | `dinge` | was sonst da liegt: `was`, `x`, `y`, `gross`, `dreh`, `farbe`; `text` ist eine Bemerkung beim Antippen; `lose: true` lässt sich wegschieben; `ueber: <Kennung>` legt es auf einen Fund, `id` macht es zum Träger für `auf` |
 | `streu`, `menge` | Kleinkram, der sich von selbst verteilt, nie auf einen Fund |
@@ -49,7 +49,7 @@ Einheiten von der Mitte aus, etwa ein Tropfen auf einem Deckel) und `sicht`: `of
 Streiflicht), `uv` (nur unter UV-Licht), `pinsel` (unter dem Belag). Die Werkzeuge
 in der Leiste ergeben sich daraus.
 
-`was` ist eins von: `blatt`, `ahornblatt`, `laub`, `zweig`, `bluete`, `feder`, `kiesel`, `erdklumpen`, `samen`, `muschel`, `skarabaeus`, `tonscherbe`, `papyrus`, `pinsel`, `spachtel`, `tasse`, `teller`, `loeffel`, `brieföffner`, `schere`, `garnrolle`, `kerze`, `wachs`, `glassplitter`, `scherbe`, `schraube`, `zahnrad`, `draht`, `gluehbirne`, `filmrolle`, `tonband`, `mikrofon`, `lampe`, `seil`, `tuch`, `kissen`, `schachtel`, `knopf`, `haar`, `faden`, `stofffetzen`, `schluessel`, `schluesselbund`, `muenze`, `ring`, `ohrring`, `perle`, `kette`, `uhr`, `armbanduhr`, `brille`, `handschuh`, `taschentuch`, `streichholz`, `streichholzschachtel`, `lippenstift`, `spiegel`, `kamm`, `flaeschchen`, `pille`, `nadel`, `krawattennadel`, `geldschein`, `zettel`, `halbblatt`, `brief`, `umschlag`, `telegramm`, `zeitung`, `papiere`, `foto`, `karte`, `fahrkarte`, `buch`, `notizbuch`, `fuellfeder`, `bleistift`, `tintenfass`, `stempel`, `siegel`, `schattenriss`, `schuhabdruck`, `absatzabdruck`, `pfotenabdruck`, `fingerabdruck`, `handabdruck`, `fleck`, `tassenrand`, `kratzer`, `staubrand`, `schleifspur`, `reifenspur`, `durchdruck`, `pulver`, `maske`, `buendel`, `tonkassette`, `stimmgabel`, `spinnwebe`, `schatulle`, `brot`, `eis`, `kohle`, `brandrest`, `leuchter`, `torte`, `sicherung`, `sicherung_durch`, `heissluftpistole`, `kuvert`, `siegelring`, `schnupftuch`, `zimtstange`, `scheit`, `splitter`, `topfdeckel`, `halbe_pfanne`, `sonnenanhaenger`, `stecker`, `farbband`, `pelz`, `sack`, `muellsack`, `buegel`, `karton`, `filmdose`, `filmkamera`, `brautstrauss`, `stiftstummel`, `perueckennadel`, `klebeband`, `fliege`, `pailletten`, `theaterdolch`, `peruecke`, `holzkopf`, `anhaenger`, `kruemel`, `plan`, `eisflaeche`, `socken`, `drahtbaum`, `preisschild`, `einmachglas`, `gartenzwerg`, `wurzel`, `spaten`, `fingerhut`, `angelfliege`, `glocke`, `pflanzschild`, `tomate`, `blumentopf`, `rose`, `giesskanne`, `pokal`, `siegellack`, `siegelmasse`, `farbstrich`, `mondsiegel`, `teedose`, `kamelbild`, `ladenschild`, `stulle`, `schachfigur`, `stroh`, `glasstein`, `quaste`, `radiergummi`, `silberhammer`, `blechdose`, `kartenrolle`, `hutschleife`, `tonkrug`, `dattel`, `eisbecher`, `teeblaetter`, `seidenpapier`, `handy`, `eulenhandy`, `beschlag`, `schokolade`, `knieabdruck`, `cordabdruck`, `muenzschatulle`, `messingdaumen`, `schal`.
+`was` ist eins von: `blatt`, `ahornblatt`, `laub`, `zweig`, `bluete`, `feder`, `kiesel`, `erdklumpen`, `samen`, `muschel`, `skarabaeus`, `tonscherbe`, `papyrus`, `pinsel`, `spachtel`, `tasse`, `tasse_leer`, `teller`, `loeffel`, `brieföffner`, `schere`, `garnrolle`, `kerze`, `wachs`, `glassplitter`, `scherbe`, `schraube`, `zahnrad`, `draht`, `gluehbirne`, `filmrolle`, `tonband`, `mikrofon`, `lampe`, `seil`, `tuch`, `kissen`, `schachtel`, `knopf`, `haar`, `faden`, `stofffetzen`, `schluessel`, `schluesselbund`, `muenze`, `ring`, `ohrring`, `perle`, `kette`, `uhr`, `armbanduhr`, `brille`, `handschuh`, `taschentuch`, `streichholz`, `streichholzschachtel`, `lippenstift`, `spiegel`, `kamm`, `flaeschchen`, `pille`, `nadel`, `krawattennadel`, `geldschein`, `zettel`, `halbblatt`, `brief`, `umschlag`, `telegramm`, `zeitung`, `papiere`, `foto`, `karte`, `fahrkarte`, `buch`, `notizbuch`, `fuellfeder`, `bleistift`, `tintenfass`, `stempel`, `siegel`, `schattenriss`, `schuhabdruck`, `absatzabdruck`, `pfotenabdruck`, `fingerabdruck`, `handabdruck`, `fleck`, `tassenrand`, `kratzer`, `staubrand`, `schleifspur`, `reifenspur`, `durchdruck`, `pulver`, `maske`, `buendel`, `tonkassette`, `stimmgabel`, `spinnwebe`, `schatulle`, `brot`, `eis`, `kohle`, `brandrest`, `leuchter`, `torte`, `sicherung`, `sicherung_durch`, `heissluftpistole`, `kuvert`, `siegelring`, `schnupftuch`, `zimtstange`, `scheit`, `splitter`, `topfdeckel`, `halbe_pfanne`, `sonnenanhaenger`, `stecker`, `farbband`, `pelz`, `sack`, `muellsack`, `buegel`, `karton`, `filmdose`, `filmkamera`, `brautstrauss`, `stiftstummel`, `perueckennadel`, `klebeband`, `fliege`, `pailletten`, `theaterdolch`, `peruecke`, `holzkopf`, `anhaenger`, `kruemel`, `plan`, `eisflaeche`, `socken`, `drahtbaum`, `preisschild`, `einmachglas`, `gartenzwerg`, `wurzel`, `spaten`, `fingerhut`, `angelfliege`, `glocke`, `pflanzschild`, `tomate`, `blumentopf`, `rose`, `giesskanne`, `pokal`, `siegellack`, `siegelmasse`, `farbstrich`, `mondsiegel`, `teedose`, `kamelbild`, `ladenschild`, `stulle`, `schachfigur`, `stroh`, `glasstein`, `quaste`, `radiergummi`, `silberhammer`, `blechdose`, `kartenrolle`, `hutschleife`, `tonkrug`, `dattel`, `eisbecher`, `teeblaetter`, `seidenpapier`, `handy`, `eulenhandy`, `beschlag`, `schokolade`, `knieabdruck`, `cordabdruck`, `muenzschatulle`, `messingdaumen`, `schal`, `saege`, `notentuch`, `aushang`, `scherenstufe`, `zinnsoldat`, `stiefel`, `pendel`, `motte`, `inschrift`, `stollen`.
 
 ## `abdruck`: Fingerabdruck sichern und zuordnen
 
@@ -145,6 +145,7 @@ Knopf, der dazu einlädt, erschreckt ihn: ein Schritt zurück, und die Weile beg
 | `schreck` | Satz, wenn er zurückgeht |
 | `bild` | `bank`: statt des Falken ein Mann auf einer Bank unter dem Ahorn, nachts vor einem erleuchteten Fenster, hinter dem versteigert wird. Er rückt mit jeder Weile näher, am Ende dreht er sich um und redet. Beim dritten Moment kommt ein Igel aus dem Laub, beim fünften steht eine Papprolle zwischen den beiden; die Texte sollten dazu passen |
 | `bild` | `sessel`: Statt des Falken sitzt Hedda am Fenster (`lib/handgriffe/bild/sessel.dart`). Sie dreht sich mit jeder ruhigen Weile weiter herein und hält einem am Ende einen Streifen hin. `reling`: Arne steht an Deck der „Esperanza“ und liest (`lib/handgriffe/bild/reling.dart`), am Ende antwortet er mit der Lampe |
+| `bild` | `pudding`: Statt des Falken wackelt ein Pudding in einer Schüssel aus Kristall (`lib/handgriffe/bild/pudding.dart`), dahinter steht der Schatten der Köchin. Je länger man ihn in Ruhe lässt, desto stiller wird er, und zuletzt rollt die Kirsche von selbst auf den Löffel |
 
 Im Drehbuch: `+moment wespe klang=szene_wespe` (der Klang ist freiwillig), `# Wegwedeln`, darunter, was geschieht.
 
@@ -509,6 +510,32 @@ abgeschnittene Streifen liegt aufgerollt davor. Man zieht ihn auf und schiebt ih
 
 Im Drehbuch: `+blick edda` mit `# Edda` und dem Gedanken darunter, `+tafel` mit den beiden Hälften
 des Titels, `$ rand: true` und `+ausgerollt`. Gemalt ist das Bild in `lib/handgriffe/bild/hochzeitsbild.dart`.
+
+## `blindekuh`: nach Gehör jemanden fangen
+
+Man hat die Augen verbunden und geht mit ausgestreckten Händen durch den Raum. Wer mitspielt,
+macht alle paar Sekunden sein Geräusch: als Wort in einem Ring an der Stelle, mit Klang von
+links oder rechts. Zweimal weicht jeder aus, dann hat man ihn am Ärmel, horcht, fühlt die Hand
+und den Ärmel und sagt den Namen. Alles geht auch ohne Ton.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `titel`, `auftrag`, `ende`, `hilfen` | wie oben |
+| `gaeste` | wer mitspielt: `id` (Person des Kapitels), `text` (das Geräusch als Wort, höchstens drei), `klang`, `zeilen` (drei Sätze: Horchen, Hand, Ärmel), `pech` (falsch geraten), `antwort` (richtig geraten) |
+| `auch` | Personen, die beim Raten zur Wahl stehen, aber gar nicht mitspielen |
+| `genug` | so viele reichen, sonst alle |
+
+Klänge, die mit `szene_` anfangen, laufen über `Klang.instanz.einmal`, alle anderen über `spiele`.
+
+## `schraffur`: durchgedrückte Schrift freireiben
+
+Ein leeres Blatt von einem Block. Wer den Bleistift flach darüberzieht, schwärzt es, und nur die
+Rillen vom Blatt darüber bleiben weiß. Ist genug zu lesen, tippt man die Zeile an, die etwas verrät.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `titel`, `auftrag`, `ende`, `hilfen` | wie oben |
+| `text`, `kopf`, `gruss`, `format`, `stellen`, `frage` | wie bei `brief`. Kurze Zeilen, höchstens sechs, sonst reibt man zu lange |
 
 ## `gebote`: wer bietet wirklich
 

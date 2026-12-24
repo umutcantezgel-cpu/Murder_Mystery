@@ -1953,7 +1953,7 @@ kamp: Mit einem geht es. Mit zweien wird es eng. Ab drei schreibe ich.
 kamp: Ich hab das Bild selbst hereingetragen. Es war noch halb eingepackt. Unten stand „Alle lachen über“, und drüber war ich. Mit offenem Mund. Weiter hab ich es nicht ausgepackt.
 = I carried the picture in myself. It was still half wrapped. At the bottom it said “Everyone laughing at”, and above that was me. With my mouth open. I didn’t unwrap it any further.
 kamp: Am selben Abend hatten wir noch ein Klavier für das Haus am Hang. Da saß eine Dame auf dem Flur. Sie hat gefragt: „Möchten Sie, dass der Rand wegbleibt?“
-= That same evening we had a piano to deliver to the House on the Slope. There was a lady sitting in the corridor. She asked: “Would you like the edge to be left out?”
+= That same evening we had a piano to deliver to Hillside House. There was a lady sitting in the corridor. She asked: “Would you like the edge to be left out?”
 kamp: Ich hab gedacht: Dann können sie in Ruhe lachen.
 = I thought: then they can laugh in peace.
 +thema kaufen22 wenn=m_bestellt22
@@ -2293,7 +2293,7 @@ ansgar: Fünf Leute. Ich hab eben mit fünf Leuten geredet. Gleichzeitig.
 = Five people. I’ve just talked to five people. All at once.
 +thema hedda22
 # Wissen Sie noch, wie die Dame hieß? Im Haus am Hang?
-= Do you remember what the lady’s name was? At the House on the Slope?
+= Do you remember what the lady’s name was? At Hillside House?
 ansgar: Nein. Ich hab sie nicht gefragt. Aber sie hat mir die Tür aufgehalten, für das Klavier. Und sie hat gesagt: „Der Nächste, der fragt, bekommt Kuchen.“
 = No. I didn’t ask her. But she held the door open for me, for the piano. And she said: “The next person to ask gets cake.”
 @gespraech edda wenn=ereignis:apfel22
@@ -2339,7 +2339,7 @@ fatma: Erst die Post, Schatz.
 # Am Rand
 = At the edge
 Eine Postkarte. Vorn ist das Haus am Hang, mit Schnee darauf, obwohl noch gar keiner liegt. Hinten stehen drei Zeilen in einer Schrift, die du inzwischen kennst.
-= A postcard. On the front is the House on the Slope with snow on it, although there isn’t any yet. On the back are three lines in a hand you know by now.
+= A postcard. On the front is Hillside House with snow on it, although there isn’t any yet. On the back are three lines in a hand you know by now.
 „Kommen Sie im November. Bringen Sie eine Frage mit, die mir noch niemand gestellt hat. Ich habe schon hundert. Hedda Brandt.“
 = “Come in November. Bring a question that nobody has ever asked me. I have a hundred already. Hedda Brandt.”
 Milo liest mit. Dann sieht er wieder auf sein Blatt. Am Rand ist ein Ärmel. Er ist blau.

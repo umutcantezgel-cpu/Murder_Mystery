@@ -208,7 +208,8 @@
      ],
      "gibt": [
       "gw_stollen"
-     ]
+     ],
+     "raetsel": "r_stollen1"
     }
    ]
   },
@@ -257,7 +258,8 @@
      "text": "Ein wenig darin blättern",
      "zeilen": [
       "„Dem Dach sag ich morgen“, steht auf dem ersten. Auf dem nächsten: „dass es dicht zu sein hat.“ Dann: „Honig bezahlen“. Dann: „leider.“"
-     ]
+     ],
+     "raetsel": "r_nagel1"
     }
    ]
   },
@@ -295,7 +297,19 @@
    "wenn": [
     "ereignis:krach"
    ],
-   "handgriffe": []
+   "handgriffe": [
+    {
+     "id": "bilder1",
+     "text": "Die Bilder genauer ansehen",
+     "zeilen": [
+      "Azad stellt sich neben dich und sagt nichts. Dann hebt er die Kamera. „Genau so“, sagt er. „Wie jemand, der etwas wiederfindet.“"
+     ],
+     "gibt": [
+      "m_fotos1"
+     ],
+     "raetsel": "r_fotos1"
+    }
+   ]
   },
   {
    "id": "kamin1",
@@ -416,7 +430,19 @@
    "wenn": [
     "ereignis:rumms"
    ],
-   "handgriffe": []
+   "handgriffe": [
+    {
+     "id": "dose_sehen1",
+     "text": "Einen Blick in die Dose werfen",
+     "zeilen": [
+      "Du legst alles wieder so hin, wie es war. Hinter dir sagt der Burgwart: „Die Knöpfe sind nach Jahren sortiert.“ Du legst alles noch einmal hin."
+     ],
+     "gibt": [
+      "m_dose1"
+     ],
+     "raetsel": "r_dose1"
+    }
+   ]
   },
   {
    "id": "balken1",
@@ -1248,12 +1274,264 @@
  ],
  "raetsel": [
   {
-   "id": "r_sitz",
-   "art": "gitter",
-   "titel": "Wer sitzt wo?",
-   "text": [
-    "Vier Plätze an deinem Ende der Tafel. Die Farben sind verlaufen, aber Jonas erinnert sich an seine Regeln."
+   "id": "r_stollen1",
+   "art": "handgriff",
+   "titel": "Merles Ausgrabung",
+   "text": [],
+   "hilfen": [
+    "Nimm den Pinsel und fang in der Mitte an, dann nach rechts unten.",
+    "Der Stift liegt links oben."
    ],
+   "geloest": [],
+   "szene": {
+    "titel": "Merles Ausgrabung",
+    "auftrag": "Hier lag sie. Feg den Schnee weg und such, was sie verloren hat.",
+    "handgriff": "nahaufnahme",
+    "grund": "pflaster",
+    "belag": "schnee",
+    "funde": [
+     {
+      "was": "stollen",
+      "x": 62,
+      "y": 58,
+      "gross": 1.3,
+      "dreh": 20,
+      "sicht": "pinsel",
+      "id": "stollen",
+      "name": "Ein Stück Gummi",
+      "text": "Schwarz, eckig, sauber abgebrochen. Mit etwas Fantasie ist es ein Zahn. Merle hat etwas Fantasie."
+     },
+     {
+      "was": "bleistift",
+      "x": 28,
+      "y": 34,
+      "dreh": 62,
+      "farbe": "A8342C",
+      "sicht": "pinsel",
+      "id": "stift1",
+      "name": "Ein roter Stift",
+      "text": "Ein echter Lehrerstift. Sie hat ihn heute zum Geburtstag mitgenommen, falls jemand ein Komma vergisst."
+     }
+    ],
+    "dinge": [
+     {
+      "was": "buch",
+      "x": 76,
+      "y": 24,
+      "dreh": -14,
+      "farbe": "4F6B52",
+      "id": "buch1",
+      "text": "Ein Burgführer von neunzehnhundertvierundsechzig. Merle hat an den Rand geschrieben, was alles nicht stimmt."
+     },
+     {
+      "was": "handabdruck",
+      "x": 44,
+      "y": 74,
+      "gross": 1.4,
+      "dreh": -12,
+      "id": "hand1",
+      "text": "Ihr Handabdruck im Eis. Fünf Finger, alle gespreizt, einer zeigt noch auf eine Dohle."
+     }
+    ]
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_dose1",
+   "art": "handgriff",
+   "titel": "Die Kaffeedose",
+   "text": [],
+   "hilfen": [
+    "Unter dem Taschentuch liegt etwas Flaches.",
+    "Und rechts unten rollt noch etwas Kurzes herum."
+   ],
+   "geloest": [],
+   "szene": {
+    "titel": "Die Kaffeedose",
+    "auftrag": "Kein Kaffee. Sieh nach, was einer aufhebt, der wenig hat.",
+    "handgriff": "nahaufnahme",
+    "grund": "metall",
+    "grundfarbe": "8E6A32",
+    "rahmen": "kiste",
+    "funde": [
+     {
+      "was": "foto",
+      "x": 48,
+      "y": 46,
+      "gross": 1.4,
+      "dreh": -7,
+      "id": "bild1",
+      "name": "Drei Männer vor einem Stollen",
+      "text": "Der in der Mitte ist er, mit Helm und Augenbrauen. Alle drei blinzeln. Sie waren gerade zwölf Stunden im Dunkeln."
+     },
+     {
+      "was": "stiftstummel",
+      "x": 74,
+      "y": 70,
+      "gross": 1.2,
+      "dreh": 30,
+      "id": "stummel1",
+      "name": "Der Stift zu den Zetteln",
+      "text": "Noch einen Daumen lang. Damit hat er wohl die ersten neunhundert Zettel geschrieben. Der Nachfolger steckt hinter seinem Ohr."
+     }
+    ],
+    "dinge": [
+     {
+      "was": "knopf",
+      "x": 22,
+      "y": 26,
+      "farbe": "2B2B30",
+      "id": "knopf1",
+      "text": "Ein schwarzer Knopf. Hier kam wohl einer dazu, wenn eine Arbeitsjacke fertig war mit der Welt."
+     },
+     {
+      "was": "knopf",
+      "x": 34,
+      "y": 22,
+      "farbe": "6B4A2E",
+      "id": "knopf2"
+     },
+     {
+      "was": "knopf",
+      "x": 70,
+      "y": 24,
+      "farbe": "8A8E93",
+      "id": "knopf3",
+      "text": "Ein silberner. Von einem Sonntag."
+     },
+     {
+      "was": "taschentuch",
+      "x": 50,
+      "y": 48,
+      "gross": 1.5,
+      "dreh": 12,
+      "lose": true,
+      "ueber": "bild1",
+      "id": "tuch1",
+      "text": "Ein kariertes Taschentuch. Es riecht nach Seife und ein wenig nach Berg."
+     }
+    ]
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_nagel1",
+   "art": "handgriff",
+   "titel": "Ein Satz passt nie auf einen Zettel",
+   "text": [],
+   "hilfen": [
+    "Nimm einen Zettel in die Hand und dreh ihn um."
+   ],
+   "geloest": [
+    "Du steckst alle Zettel wieder auf den Nagel, in der richtigen Reihenfolge. Dann merkst du es: Wer hier nur vorn liest, hält den Mann für einen Griesgram."
+   ],
+   "szene": {
+    "titel": "Ein Satz passt nie auf einen Zettel",
+    "auftrag": "Dreh die Zettel um. Hinten geht es weiter.",
+    "handgriff": "wenden",
+    "karten": [
+     {
+      "farbe": "EFE3C4",
+      "tinte": "3A3A3A",
+      "name": "Der oberste",
+      "vorn": "Dem Dach\nsag ich morgen,",
+      "hinten": "dass es dicht\nzu sein hat.",
+      "dazu": "Der Wind hat schon daran gezogen. Der Nagel hat gewonnen."
+     },
+     {
+      "farbe": "E9DDBE",
+      "tinte": "3A3A3A",
+      "name": "Der zweite",
+      "vorn": "Zwanzig junge Leute.\nDas wird laut.",
+      "hinten": "Gott sei Dank.\nHolz holen!",
+      "dazu": "Das Wort „laut“ ist unterstrichen. Einmal nur, aber mit Schwung."
+     },
+     {
+      "farbe": "F2E8CF",
+      "tinte": "3A3A3A",
+      "name": "Der dritte",
+      "vorn": "Der Lange mit dem\nZeitplan hat angerufen.\nWieder.",
+      "hinten": "Netter Kerl. Hat Angst.\nWeiß nicht, wovor.",
+      "dazu": "Dahinter steht ein Fettfleck in der Form eines Käsebrots."
+     }
+    ]
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_fotos1",
+   "art": "handgriff",
+   "titel": "Zwanzig Gesichter",
+   "text": [],
+   "hilfen": [
+    "Tippe die Bilder an. Du bist auf dem ältesten."
+   ],
+   "geloest": [],
+   "szene": {
+    "titel": "Zwanzig Gesichter",
+    "auftrag": "Such dich selbst. Und dann such noch zwei andere.",
+    "handgriff": "nahaufnahme",
+    "grund": "kork",
+    "funde": [
+     {
+      "was": "foto",
+      "x": 26,
+      "y": 30,
+      "gross": 1.1,
+      "dreh": -6,
+      "id": "alt",
+      "name": "Du, mit neunzehn",
+      "text": "Die Frisur war damals sehr modern, ungefähr drei Tage lang. Neben dir steht Jonas und zeigt auf eine Uhr."
+     },
+     {
+      "was": "foto",
+      "x": 72,
+      "y": 66,
+      "gross": 1.1,
+      "dreh": 5,
+      "id": "umzug",
+      "name": "Der Umzug",
+      "text": "Adnans Wagen, ein Sofa und Merle, die obendrauf sitzt und einen Vortrag hält. Über die Geschichte des Sofas, wenn du dich richtig erinnerst."
+     },
+     {
+      "was": "foto",
+      "x": 66,
+      "y": 24,
+      "gross": 1.1,
+      "dreh": 9,
+      "id": "daumen1",
+      "name": "Ein Daumen",
+      "text": "Den Rest verdeckt ein riesiger Daumen. Azad hat das Bild trotzdem aufgehängt. Es ist das einzige, auf dem wirklich alle drauf sind."
+     }
+    ],
+    "dinge": [
+     {
+      "was": "zettel",
+      "x": 36,
+      "y": 60,
+      "gross": 0.9,
+      "dreh": -4,
+      "lose": true,
+      "id": "zettel5",
+      "text": "„Bitte nichts abnehmen. Auch nicht das mit der Zahnspange. A.“ Azad macht zu jedem Bild ein Schild und zu jedem Schild ein Bild."
+     },
+     {
+      "was": "karton",
+      "x": 40,
+      "y": 80,
+      "gross": 0.8,
+      "dreh": 3,
+      "id": "karte5"
+     }
+    ]
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_sitz",
+   "art": "handgriff",
+   "titel": "Wer sitzt wo?",
+   "text": [],
    "hilfen": [
     "Wer muss schnell durch die Tür? Setz diese Person zuerst.",
     "Merle rechts, Tomasz an der Tür. Bleiben Rojda und Diyar, und einer davon mag den Kessel nicht.",
@@ -1262,23 +1540,103 @@
    "geloest": [
     "Jonas strahlt. „Endlich jemand, der einen Plan lesen kann, auf dem Suppe steht.“"
    ],
-   "links": [
-    "Links neben dir",
-    "Rechts neben dir",
-    "Gegenüber, nah am Punsch",
-    "Gegenüber, nah an der Tür"
-   ],
-   "rechts": [
-    "Merle",
-    "Rojda",
-    "Tomasz",
-    "Diyar"
-   ],
-   "hinweise": [
-    "Tomasz muss schnell in die Speisekammer, wegen der Torte.",
-    "Rojda will auf keinen Fall neben dem Kessel sitzen, der blubbert in ihre Aufnahmen.",
-    "Merle sitzt rechts von dir, damit sie dir ins gute Ohr erzählen kann."
-   ]
+   "szene": {
+    "titel": "Wer sitzt wo?",
+    "auftrag": "Dein Ende der Tafel. Die Farben sind verlaufen, die Regeln nicht.",
+    "handgriff": "tischordnung",
+    "grund": "dielen",
+    "oben": 2,
+    "unten": 3,
+    "gaeste": [
+     {
+      "id": "du"
+     },
+     {
+      "id": "merle"
+     },
+     {
+      "id": "rojda"
+     },
+     {
+      "id": "tomasz"
+     },
+     {
+      "id": "diyar"
+     }
+    ],
+    "marken": [
+     {
+      "id": "kessel",
+      "name": "Punschkessel",
+      "bei": [
+       0
+      ]
+     },
+     {
+      "id": "tuer",
+      "name": "Tür",
+      "bei": [
+       1
+      ]
+     },
+     {
+      "id": "schleife",
+      "name": "Schleife",
+      "bei": [
+       3
+      ]
+     },
+     {
+      "id": "ohr",
+      "name": "Gutes Ohr",
+      "bei": [
+       2
+      ]
+     }
+    ],
+    "regeln": [
+     {
+      "art": "bei",
+      "wer": [
+       "du",
+       "schleife"
+      ],
+      "text": "Du sitzt dort, wo die Schleife am Stuhl hängt. Jonas hat sie dreimal neu gebunden."
+     },
+     {
+      "art": "bei",
+      "wer": [
+       "tomasz",
+       "tuer"
+      ],
+      "text": "Tomasz muss schnell in die Speisekammer, wegen der Torte."
+     },
+     {
+      "art": "nichtbei",
+      "wer": [
+       "rojda",
+       "kessel"
+      ],
+      "text": "Rojda will auf keinen Fall neben dem Kessel sitzen, der blubbert in ihre Aufnahmen."
+     },
+     {
+      "art": "bei",
+      "wer": [
+       "merle",
+       "ohr"
+      ],
+      "text": "Merle sitzt rechts von dir, damit sie dir ins gute Ohr erzählen kann."
+     }
+    ],
+    "loesung": {
+     "du": 3,
+     "merle": 2,
+     "rojda": 4,
+     "tomasz": 1,
+     "diyar": 0
+    }
+   },
+   "funde": {}
   },
   {
    "id": "r_taler",

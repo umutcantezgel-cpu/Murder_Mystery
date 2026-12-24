@@ -329,7 +329,8 @@
      "zeilen": [
       "Staub, eine tote Motte und ein kleiner Schlüssel an einem Haken. „Vorratskeller“ steht auf dem Schildchen.",
       "Das ganze Haus weiß offenbar, wo der Schlüssel hängt. Nur der Keller weiß es nicht."
-     ]
+     ],
+     "raetsel": "r_pendel1"
     },
     {
      "id": "horchen",
@@ -362,7 +363,8 @@
      ],
      "gibt": [
       "f_rennzeitung"
-     ]
+     ],
+     "raetsel": "r_mantel1"
     },
     {
      "id": "mantel_crane",
@@ -461,7 +463,8 @@
      ],
      "gibt": [
       "f_soldaten"
-     ]
+     ],
+     "raetsel": "r_soldaten1"
     },
     {
      "id": "brieftasche",
@@ -492,7 +495,8 @@
      "text": "Das Moos vom Sockel kratzen",
      "zeilen": [
       "Unter dem Moos steht noch eine Zeile, viel kleiner: „Sie hat immer beide Seiten gelesen.“"
-     ]
+     ],
+     "raetsel": "r_moos1"
     },
     {
      "id": "fuesse",
@@ -557,7 +561,8 @@
      "text": "In die Stiefel hineinsehen",
      "zeilen": [
       "Größe acht, gutes Leder, und innen eine Einlage aus Zeitung. „Drittes Rennen“ steht darauf."
-     ]
+     ],
+     "raetsel": "r_stiefel1"
     },
     {
      "id": "riechen",
@@ -591,7 +596,8 @@
      ],
      "gibt": [
       "m_pudding"
-     ]
+     ],
+     "raetsel": "r_pudding1"
     }
    ]
   },
@@ -614,7 +620,8 @@
      ],
      "gibt": [
       "f_glaeser"
-     ]
+     ],
+     "raetsel": "r_glaeser1"
     }
    ]
   },
@@ -2182,6 +2189,488 @@
  ],
  "raetsel": [
   {
+   "id": "r_pendel1",
+   "art": "handgriff",
+   "titel": "Im Uhrkasten",
+   "text": [],
+   "hilfen": [
+    "Der Schlüssel hängt rechts neben der Pendelscheibe.",
+    "Leuchte einmal ganz nach unten, links in die Ecke."
+   ],
+   "geloest": [],
+   "szene": {
+    "titel": "Im Uhrkasten",
+    "auftrag": "Es ist stockdunkel. Leuchte hinter das Pendel.",
+    "handgriff": "nahaufnahme",
+    "grund": "dielen",
+    "rahmen": "kiste",
+    "licht": "dunkel",
+    "dinge": [
+     {
+      "was": "pendel",
+      "x": 50,
+      "y": 34,
+      "gross": 1.5,
+      "dreh": 0,
+      "id": "pendel",
+      "text": "Es schwingt an deiner Nase vorbei. Du hältst höflich die Luft an."
+     },
+     {
+      "was": "motte",
+      "x": 76,
+      "y": 24,
+      "gross": 1.1,
+      "dreh": 30,
+      "id": "motte1",
+      "text": "Eine Motte. Sie ist im Dienst verschieden."
+     },
+     {
+      "was": "spinnwebe",
+      "x": 22,
+      "y": 18,
+      "gross": 1,
+      "id": "netz",
+      "text": "Die Spinne ist umgezogen. Vermutlich war es ihr zu laut."
+     }
+    ],
+    "funde": [
+     {
+      "was": "schluessel",
+      "x": 70,
+      "y": 62,
+      "gross": 1.1,
+      "dreh": 80,
+      "id": "schluessel",
+      "name": "Ein kleiner Schlüssel",
+      "text": "Er hängt an einem Haken, tief unten. Der Haken ist blank gerieben. Dieses Geheimnis hat sehr viele Mitwisser."
+     },
+     {
+      "was": "zahnrad",
+      "x": 30,
+      "y": 76,
+      "gross": 1.1,
+      "id": "raedchen",
+      "name": "Blankes Messing",
+      "text": "Alles hier drin ist verstaubt, nur dieses Rad nicht. Jemand stellt die Uhr jeden Tag. Jemand, der seine Zeit sehr genau nimmt."
+     }
+    ]
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_mantel1",
+   "art": "handgriff",
+   "titel": "Der karierte Mantel",
+   "text": [],
+   "hilfen": [
+    "Unter dem Handschuh steckt etwas. Schieb ihn zur Seite.",
+    "Die Lampe hilft unten am Saum, die Lupe weiter oben auf der rechten Seite."
+   ],
+   "geloest": [],
+   "szene": {
+    "titel": "Der karierte Mantel",
+    "auftrag": "Er ist noch nass. Was hat Julian heute damit gemacht?",
+    "handgriff": "nahaufnahme",
+    "grund": "leinen",
+    "grundfarbe": "7A6A48",
+    "funde": [
+     {
+      "was": "zeitung",
+      "x": 36,
+      "y": 34,
+      "gross": 1.2,
+      "dreh": -9,
+      "id": "zeitung",
+      "name": "Eine Rennzeitung",
+      "text": "Zweimal gefaltet, oft gelesen. Eine Zeile ist so dick unterstrichen, dass der Bleistift durch das Papier gegangen ist."
+     },
+     {
+      "was": "haar",
+      "x": 72,
+      "y": 58,
+      "gross": 1.2,
+      "dreh": 40,
+      "farbe": "5A3A1E",
+      "sicht": "lupe",
+      "id": "haar",
+      "name": "Ein langes braunes Haar",
+      "text": "Dick wie ein Faden. So eine Frisur trägt in diesem Haus niemand. Höchstens das Pony."
+     },
+     {
+      "was": "pulver",
+      "x": 48,
+      "y": 82,
+      "gross": 1.2,
+      "sicht": "lampe",
+      "id": "kreide",
+      "name": "Weißer Staub am Saum",
+      "text": "Das Moor macht braune Flecken. Das hier ist weiß und fein wie Mehl. Du merkst es dir."
+     }
+    ],
+    "dinge": [
+     {
+      "was": "handschuh",
+      "x": 44,
+      "y": 40,
+      "gross": 1.3,
+      "dreh": 24,
+      "farbe": "6B4A2E",
+      "lose": true,
+      "ueber": "zeitung",
+      "id": "handschuh1",
+      "text": "Ein Handschuh. Der zweite fehlt. Bei Julian fehlt immer etwas."
+     },
+     {
+      "was": "knopf",
+      "x": 80,
+      "y": 26,
+      "farbe": "3A2A1A",
+      "id": "knopf1",
+      "text": "Er hängt an einem einzigen Faden. Genau wie Julians Zuschuss."
+     }
+    ]
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_soldaten1",
+   "art": "handgriff",
+   "titel": "Einer steht aus der Reihe",
+   "text": [],
+   "hilfen": [
+    "Der vordere Soldat lässt sich wegschieben.",
+    "Halte die Lampe schräg über das leere Holz links unten."
+   ],
+   "geloest": [],
+   "szene": {
+    "titel": "Einer steht aus der Reihe",
+    "auftrag": "Sieh ihn dir von unten an. Leise, Lord Edmund ist nebenan.",
+    "handgriff": "nahaufnahme",
+    "grund": "dielen",
+    "dinge": [
+     {
+      "was": "zinnsoldat",
+      "x": 14,
+      "y": 32,
+      "gross": 1.1,
+      "dreh": -2,
+      "id": "sold1"
+     },
+     {
+      "was": "zinnsoldat",
+      "x": 29,
+      "y": 32,
+      "gross": 1.1,
+      "dreh": 1,
+      "id": "sold2",
+      "text": "Er hat eine abgebrochene Bajonettspitze. Jemand hat ihn trotzdem behalten."
+     },
+     {
+      "was": "zinnsoldat",
+      "x": 44,
+      "y": 32,
+      "gross": 1.1,
+      "dreh": 0,
+      "id": "sold3"
+     },
+     {
+      "was": "zinnsoldat",
+      "x": 72,
+      "y": 32,
+      "gross": 1.1,
+      "dreh": 2,
+      "id": "sold5",
+      "text": "Er hat Zahnabdrücke am Hut. Kleine."
+     },
+     {
+      "was": "zinnsoldat",
+      "x": 87,
+      "y": 32,
+      "gross": 1.1,
+      "dreh": -1,
+      "id": "sold6"
+     },
+     {
+      "was": "zinnsoldat",
+      "x": 57,
+      "y": 57,
+      "gross": 1.3,
+      "dreh": -1,
+      "lose": true,
+      "ueber": "zettel1",
+      "id": "vorn",
+      "text": "Er steht einen Finger breit vor den anderen. Wie einer, der sich freiwillig meldet."
+     }
+    ],
+    "funde": [
+     {
+      "was": "zettel",
+      "x": 57,
+      "y": 58,
+      "gross": 0.8,
+      "dreh": -4,
+      "id": "zettel1",
+      "name": "Ein Zettel, zwei Wörter",
+      "text": "„Für A.“ Die Tinte ist so alt wie die Farbe. Und die Ecken sind ganz weich, als hätte ihn jemand sehr oft gelesen."
+     },
+     {
+      "was": "staubrand",
+      "x": 30,
+      "y": 78,
+      "gross": 1,
+      "sicht": "lampe",
+      "id": "kreis",
+      "name": "Ein Kreis im Staub",
+      "text": "Hier steht er sonst, ganz am Rand, wo man ihn vom Sessel aus sieht. Jemand nimmt ihn oft in die Hand."
+     }
+    ]
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_stiefel1",
+   "art": "handgriff",
+   "titel": "Stiefel für die Stadt",
+   "text": [],
+   "hilfen": [
+    "Sieh oben in den Schaft. Da schaut etwas Helles heraus.",
+    "Nimm die Lupe für die Naht an der Spitze."
+   ],
+   "geloest": [],
+   "szene": {
+    "titel": "Stiefel für die Stadt",
+    "auftrag": "Größe acht, sehr elegant, sehr schmutzig. Sieh genau hin.",
+    "handgriff": "nahaufnahme",
+    "grund": "fliesen",
+    "grundfarbe": "8A8272",
+    "dinge": [
+     {
+      "was": "stiefel",
+      "x": 50,
+      "y": 44,
+      "gross": 1.9,
+      "farbe": "4A3022",
+      "id": "paar",
+      "text": "Teure Stiefel. Sie wären lieber woanders."
+     },
+     {
+      "was": "stiefel",
+      "x": 17,
+      "y": 80,
+      "gross": 0.8,
+      "farbe": "5B4128",
+      "dreh": -8,
+      "id": "schuh2",
+      "text": "Die Stiefel von Silas. Das Moor daran ist älter als Tilly."
+     }
+    ],
+    "funde": [
+     {
+      "was": "halbblatt",
+      "auf": "paar",
+      "x": -4,
+      "y": -10.6,
+      "gross": 0.42,
+      "dreh": 14,
+      "id": "einlage",
+      "name": "Papier im Schaft",
+      "text": "Zweimal gefaltet und tief hineingeschoben. Entweder sind die Stiefel zu groß, oder jemand hat keine Socken mehr."
+     },
+     {
+      "was": "pulver",
+      "auf": "paar",
+      "x": 4.6,
+      "y": 7,
+      "gross": 0.8,
+      "sicht": "lupe",
+      "id": "naht",
+      "name": "Weiß in der Naht",
+      "text": "Es sitzt nicht nur auf der Spitze. Es sitzt überall. So sieht Leder nach vielen Meilen auf einer Kreidestraße aus."
+     },
+     {
+      "was": "wachs",
+      "x": 80,
+      "y": 76,
+      "gross": 0.9,
+      "farbe": "C9B06A",
+      "id": "salbe",
+      "name": "Ein Klecks Salbe",
+      "text": "Er riecht nach Kampfer und Pferd. Mehr nach Pferd."
+     }
+    ]
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_moos1",
+   "art": "handgriff",
+   "titel": "Unter dem Moos",
+   "text": [],
+   "hilfen": [
+    "Nimm den Pinsel und fang oben links an.",
+    "Weiter unten, ein Stück nach rechts, geht die Zeile weiter."
+   ],
+   "geloest": [],
+   "szene": {
+    "titel": "Unter dem Moos",
+    "auftrag": "Da ist noch eine Zeile. Leg sie vorsichtig frei.",
+    "handgriff": "nahaufnahme",
+    "grund": "kork",
+    "grundfarbe": "8A8880",
+    "belag": "gras",
+    "funde": [
+     {
+      "was": "inschrift",
+      "x": 42,
+      "y": 36,
+      "gross": 1.3,
+      "sicht": "pinsel",
+      "id": "anfang",
+      "name": "Der Anfang der Zeile",
+      "text": "„Sie hat immer“, steht da. Danach kommt nur noch Moos."
+     },
+     {
+      "was": "inschrift",
+      "x": 56,
+      "y": 66,
+      "gross": 1.3,
+      "sicht": "pinsel",
+      "id": "schluss",
+      "name": "Das Ende der Zeile",
+      "text": "„Beide Seiten.“ Du streichst mit dem Finger darüber. Hier war lange keiner mehr mit einem Finger."
+     }
+    ]
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_glaeser1",
+   "art": "handgriff",
+   "titel": "Neunundvierzig Gläser",
+   "text": [],
+   "hilfen": [
+    "Die beiden mittleren Gläser lassen sich verschieben.",
+    "Leuchte dorthin, wo die Gläser standen."
+   ],
+   "geloest": [],
+   "szene": {
+    "titel": "Neunundvierzig Gläser",
+    "auftrag": "Ganz hinten stimmt etwas nicht. Räum die vorderen beiseite.",
+    "handgriff": "nahaufnahme",
+    "grund": "dielen",
+    "licht": "dunkel",
+    "funde": [
+     {
+      "was": "staubrand",
+      "x": 52,
+      "y": 34,
+      "gross": 1.7,
+      "dreh": 2,
+      "id": "luecke",
+      "name": "Ein sauberer Fleck",
+      "text": "Flach und breit, größer als deine Hand. Hier hat vor Kurzem etwas gelegen. Oder jemand hat Platz dafür gemacht."
+     },
+     {
+      "was": "schleifspur",
+      "x": 62,
+      "y": 66,
+      "gross": 1.2,
+      "dreh": 80,
+      "id": "spur1",
+      "name": "Verwischter Staub",
+      "text": "Zwei Gläser sind nach vorn gerückt und wieder zurück. Mrs Hobbs hätte sie gerade gerückt. Das war jemand anderes."
+     }
+    ],
+    "dinge": [
+     {
+      "was": "einmachglas",
+      "x": 44,
+      "y": 36,
+      "gross": 1.6,
+      "farbe": "4B1E38",
+      "lose": true,
+      "ueber": "luecke",
+      "id": "glas1",
+      "text": "Pflaumenmus, Jahrgang neunundachtzig. Ein sehr gutes Jahr für Pflaumen."
+     },
+     {
+      "was": "einmachglas",
+      "x": 63,
+      "y": 40,
+      "gross": 1.6,
+      "farbe": "5A2440",
+      "lose": true,
+      "ueber": "spur1",
+      "id": "glas2",
+      "text": "Pflaumenmus, Jahrgang neunzig. Ein sehr gutes Jahr für Wespen."
+     },
+     {
+      "was": "einmachglas",
+      "x": 18,
+      "y": 32,
+      "gross": 1.5,
+      "farbe": "3F1A30",
+      "id": "glas3"
+     },
+     {
+      "was": "einmachglas",
+      "x": 85,
+      "y": 30,
+      "gross": 1.5,
+      "farbe": "3F1A30",
+      "id": "glas4"
+     },
+     {
+      "was": "einmachglas",
+      "x": 16,
+      "y": 74,
+      "gross": 1.6,
+      "farbe": "5A2440",
+      "id": "glas5",
+      "text": "Saure Gurken. Sie sind sauer, weil sie hinten stehen müssen."
+     }
+    ]
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_pudding1",
+   "art": "handgriff",
+   "titel": "Nur ansehen",
+   "text": [],
+   "hilfen": [],
+   "geloest": [
+    "Die Kirsche ist von selbst auf deinen Löffel gerollt. Das zählt nicht als Naschen. Mrs Hobbs hat es genau gesehen und sagt zum ersten Mal heute nichts."
+   ],
+   "szene": {
+    "titel": "Nur ansehen",
+    "auftrag": "Du hast einen Löffel in der Hand. Benutze ihn nicht.",
+    "handgriff": "stille",
+    "bild": "pudding",
+    "weile": 4.5,
+    "momente": [
+     {
+      "text": "Er wackelt. Nur ein wenig. Er kann nichts dafür.",
+      "knopf": "Festhalten"
+     },
+     {
+      "text": "Karamell läuft an der Seite herunter. Gleich tropft es auf das schöne Deckchen.",
+      "knopf": "Kurz ablecken"
+     },
+     {
+      "text": "Hinter dir klappert ein Topfdeckel. Dann klappert nichts mehr. Das ist schlimmer.",
+      "knopf": "Umdrehen"
+     },
+     {
+      "text": "Die Kirsche rutscht. Einen Fingerbreit. Noch einen.",
+      "knopf": "Die Kirsche retten"
+     }
+    ],
+    "schreck": "Mrs Hobbs räuspert sich. Der Pudding erschrickt. Du auch."
+   },
+   "funde": {}
+  },
+  {
    "id": "r_kassette",
    "art": "schloss",
    "titel": "Vier Rädchen",
@@ -2238,44 +2727,131 @@
   },
   {
    "id": "r_tisch",
-   "art": "gitter",
+   "art": "handgriff",
    "titel": "Wer sitzt wo?",
-   "text": [
-    "Sechs Plätze am langen Tisch. An jedem Ende einer, an jeder Längsseite zwei. Die Fensterseite liegt der Kaminseite gegenüber, Platz eins dem Platz eins und Platz zwei dem Platz zwei."
-   ],
+   "text": [],
    "hilfen": [
     "Kopfende und Fußende sind schnell vergeben: Lord Edmund und du.",
-    "Lady Constance sitzt neben ihrem Mann und nicht am Kamin. Also Fensterseite, Platz eins.",
-    "Crane gegenüber am Kamin, Platz eins. Julian am Fenster, Platz zwei, und Doktor Marsh ihm gegenüber."
+    "Lady Constance sitzt neben ihrem Mann und nicht am Kamin. Also am Fenster.",
+    "Mr Crane sitzt ihr gegenüber. Dann bleiben nur noch zwei Stühle."
    ],
    "geloest": [
     "Du liest die Regeln noch einmal. Bei jedem Platz hat Lord Edmund an jemanden gedacht. Er hat es nur niemandem gesagt."
    ],
-   "links": [
-    "Lord Edmund",
-    "Lady Constance",
-    "Julian",
-    "Doktor Marsh",
-    "Mr Crane",
-    "Vale"
-   ],
-   "rechts": [
-    "Kopfende",
-    "Fensterseite, Platz eins",
-    "Fensterseite, Platz zwei",
-    "Kaminseite, Platz zwei",
-    "Kaminseite, Platz eins",
-    "Fußende"
-   ],
-   "hinweise": [
-    "Platz eins ist jeweils der Platz neben dem Kopfende.",
-    "Seine Lordschaft sitzt am Kopfende, wo sonst.",
-    "Der neue Gast sitzt so weit weg von ihm wie möglich, damit er alle sieht.",
-    "Lady Constance friert leicht, darf aber nicht am Kamin sitzen. Sie sitzt neben ihrem Mann.",
-    "Mr Crane sitzt der Lady gegenüber. Er sieht gern ihr Profil.",
-    "Doktor Marsh und Julian sitzen einander gegenüber. Sie untersucht ihn dann ohne Rechnung.",
-    "Julian sitzt auf derselben Seite wie Lady Constance. Er bringt sie zum Lachen."
-   ]
+   "szene": {
+    "titel": "Wer sitzt wo?",
+    "auftrag": "Setz alle so, wie Pell es aufgeschrieben hat.",
+    "handgriff": "tischordnung",
+    "grund": "parkett",
+    "oben": 2,
+    "unten": 2,
+    "links": 1,
+    "rechts": 1,
+    "gaeste": [
+     {
+      "id": "edmund"
+     },
+     {
+      "id": "witwe"
+     },
+     {
+      "id": "neffe"
+     },
+     {
+      "id": "aerztin"
+     },
+     {
+      "id": "anwalt"
+     },
+     {
+      "id": "du"
+     }
+    ],
+    "marken": [
+     {
+      "id": "kopf",
+      "name": "Kopfende",
+      "bei": [
+       5
+      ]
+     },
+     {
+      "id": "kamin",
+      "name": "Kaminseite",
+      "bei": [
+       0,
+       1
+      ]
+     }
+    ],
+    "regeln": [
+     {
+      "art": "bei",
+      "wer": [
+       "edmund",
+       "kopf"
+      ],
+      "text": "Seine Lordschaft sitzt am Kopfende, wo sonst."
+     },
+     {
+      "art": "gegenueber",
+      "wer": [
+       "du",
+       "edmund"
+      ],
+      "text": "Der neue Gast sitzt so weit weg von ihm wie möglich, damit er alle sieht."
+     },
+     {
+      "art": "neben",
+      "wer": [
+       "witwe",
+       "edmund"
+      ],
+      "text": "Lady Constance sitzt neben ihrem Mann."
+     },
+     {
+      "art": "nichtbei",
+      "wer": [
+       "witwe",
+       "kamin"
+      ],
+      "text": "Sie friert leicht. An den Kamin will sie nicht."
+     },
+     {
+      "art": "gegenueber",
+      "wer": [
+       "anwalt",
+       "witwe"
+      ],
+      "text": "Mr Crane sitzt der Lady gegenüber. Er sieht gern ihr Profil."
+     },
+     {
+      "art": "gegenueber",
+      "wer": [
+       "aerztin",
+       "neffe"
+      ],
+      "text": "Doktor Marsh und Julian sitzen einander gegenüber."
+     },
+     {
+      "art": "neben",
+      "wer": [
+       "neffe",
+       "witwe"
+      ],
+      "text": "Julian sitzt neben Lady Constance. Das bringt sie zum Lachen."
+     }
+    ],
+    "loesung": {
+     "edmund": 5,
+     "witwe": 4,
+     "neffe": 3,
+     "aerztin": 1,
+     "anwalt": 0,
+     "du": 2
+    }
+   },
+   "funde": {}
   }
  ],
  "schluesse": [

@@ -11,6 +11,16 @@ final Map<String, Fundstueck> _haus = {
     s.koerper(kreisPfad(const Offset(-0.4, 0), 1.95), const Color(0xFF6A3E1C), h: 0, glanz: 0.25, kante: 0.1);
     s.hauch(const Offset(-1.1, -0.7), 0.8, const Color(0x66FFFFFF));
   }),
+  'tasse_leer': Fundstueck(8, 7, (s) {
+    final f = s.wahl(const Color(0xFFE9E6DC));
+    s.koerper(Path()..fillType = PathFillType.evenOdd..addOval(Rect.fromCircle(center: const Offset(2.9, -0.9), radius: 1.1))..addOval(Rect.fromCircle(center: const Offset(2.9, -0.9), radius: 0.6)), f, h: 0.5);
+    s.koerper(kreisPfad(const Offset(-0.4, 0), 2.9), f, h: 0.8, tief: 0.3);
+    // Man sieht bis auf den Boden: Der Rand wirft innen einen Schatten.
+    s.koerper(kreisPfad(const Offset(-0.4, 0), 2.45), ton(f, -0.28), h: 0, kante: 0.1);
+    s.hauch(const Offset(-1, -0.7), 1.9, const Color(0x55000000));
+    s.koerper(kreisPfad(const Offset(-0.25, 0.25), 1.75), ton(f, 0.12), h: 0, glanz: 0.3, kante: 0.06);
+    s.linie(kreisPfad(const Offset(-0.4, 0), 2.7), ton(f, 0.4), 0.14);
+  }),
   'teller': Fundstueck(12, 12, (s) {
     final f = s.wahl(const Color(0xFFEDEAE1));
     s.koerper(kreisPfad(Offset.zero, 6), f, h: 0.6, tief: 0.18);

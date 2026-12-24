@@ -329,7 +329,7 @@ Die oberste Lade steht einen Fingerbreit offen. Lord Edmund war kein Mann, der e
 = Look at the lock
 Kein Kratzer. Jemand hatte einen Schlüssel.
 = Not a scratch. Someone had a key.
-+griff briefe gibt=f_briefe_verschoben
++griff briefe raetsel=r_briefe2 gibt=f_briefe_verschoben
 # In die Lade sehen
 = Look in the drawer
 Briefe, nach Jahren gebündelt. Ein Bündel ist verschoben, und die Schleife daran ist sehr ordentlich gebunden. Ordentlicher als die anderen.
@@ -392,6 +392,192 @@ Es sind keine fremden Briefe. Es ist seine eigene Schrift, immer wieder derselbe
 = Compare the mantelpiece with your memory
 Drei Dinge fehlen, und keines davon ist besonders wertvoll. Gerade deshalb gefällt dir das nicht.
 = Three things are missing, and none of them is especially valuable. That is exactly what you don't like about it.
+
+@raetsel r_briefe2 art=handgriff
+# Die offene Lade
+= The open drawer
+Alles hat hier seinen Platz. Ein Bündel nicht mehr.
+= Everything has its place in here. One bundle no longer does.
+$ handgriff: "nahaufnahme"
+$ grund: "samt"
+$ grundfarbe: "2C3A34"
+$ rahmen: "schublade"
++ding bund1 was=buendel x=24 y=28 gross=1.4 dreh=0
+Achtzehnhundertvierundfünfzig bis neunundfünfzig. Die Schleife ist krumm. So bindet jemand, der lieber Zahlen schreibt.
+= Eighteen fifty-four to fifty-nine. The bow is crooked. It was tied by someone who prefers writing numbers.
++ding bund2 was=buendel x=74 y=28 gross=1.4 dreh=0
+Lauter Briefe von derselben Hand. Keiner davon ist aufgeschlitzt. Er hat sie alle ganz vorsichtig geöffnet.
+= All letters in the same hand. Not one has been slit open. He opened every one of them very carefully.
++ding bund3 was=buendel x=50 y=60 gross=1.7 dreh=17
+Dieses liegt schief. Alle anderen liegen gerade wie Soldaten.
+= This one is lying at an angle. All the others lie as straight as soldiers.
++fund schleife2 was=hutschleife auf=bund3 x=0 y=0.4 gross=0.4 farbe=7A2F45 sicht=lupe
+# Eine sehr schöne Schleife
+= A very pretty bow
+Zwei gleich lange Enden, der Knoten genau in der Mitte. Die hat heute Nacht jemand neu gebunden. Jemand, der das gelernt hat.
+= Two ends of equal length, the knot exactly in the middle. Somebody retied it tonight. Somebody who has been taught how.
++fund finger2 was=fingerabdruck auf=bund3 x=3.6 y=-2.2 gross=0.5 farbe=27407E sicht=lampe
+# Blaue Fingerspitzen
+= Blue fingertips
+Drei nebeneinander, noch ein wenig feucht. Wer hier gesucht hat, kam vom Schreibtisch und nicht umgekehrt.
+= Three in a row, still slightly damp. Whoever searched here came from the desk, not the other way round.
++ding feder2 was=fuellfeder x=20 y=84 dreh=-20
+Eine Ersatzfeder. Lord Edmund hatte für alles einen Ersatz, nur für Menschen nicht.
+= A spare pen. Lord Edmund had a spare for everything, except for people.
+? Sieh dir das schiefe Bündel in der Mitte an.
+= Have a look at the crooked bundle in the middle.
+? Einmal mit der Lupe auf die Schleife, einmal mit der Lampe rechts daneben.
+= Once with the magnifying glass on the bow, once with the lamp just to the right of it.
+
+@raetsel r_bote2 art=handgriff
+# Eine Spur zu viel
+= One track too many
+Fünf Spuren sind trocken und grau. Such die andere.
+= Five tracks are dry and grey. Find the other one.
+$ handgriff: "nahaufnahme"
+$ grund: "laeufer"
++ding s1 was=schuhabdruck x=22 y=20 dreh=8 farbe=8C8274
+Schmal und spitz. Das war Lady Constance, mit sehr kleinen Schritten.
+= Narrow and pointed. That was Lady Constance, taking very small steps.
++ding s2 was=schuhabdruck x=70 y=18 dreh=-6 farbe=8C8274
+Genau in der Mitte des Läufers. Mr Crane betritt auch Teppiche streng genommen.
+= Exactly in the middle of the runner. Strictly speaking, Mr Crane even walks correctly on carpets.
++ding s3 was=schuhabdruck x=34 y=48 dreh=22 farbe=8C8274
++ding s4 was=schuhabdruck x=82 y=52 dreh=-14 farbe=8C8274
+Kreuz und quer. Das ist der Kutscher, er hat den Koffer getragen und die Tür gesucht.
+= All over the place. That is the driver, carrying the trunk and looking for the door.
++ding s5 was=schuhabdruck x=20 y=80 dreh=-4 farbe=8C8274
++fund hin2 was=schuhabdruck x=55 y=38 gross=1.15 dreh=4 farbe=1C1712 sicht=lampe
+# Eine nasse Sohle, hinein
+= A wet sole, going in
+Der Stoff ist noch dunkel und kalt. Die Spitze zeigt ins Haus.
+= The fabric is still dark and cold. The toe is pointing into the house.
++fund zurueck2 was=schuhabdruck x=48 y=76 gross=1.15 dreh=184 farbe=1C1712 sicht=lampe
+# Dieselbe Sohle, hinaus
+= The same sole, going out
+Derselbe Schuh, nur andersherum. Zwischen beiden liegen kaum zwei Minuten. Kein Gast geht so schnell wieder.
+= The same shoe, the other way round. There were barely two minutes between them. No guest leaves that quickly.
+? Halte die Lampe flach über den Läufer. Was nass ist, glänzt.
+= Hold the lamp low over the runner. Anything wet will shine.
+? Eine Sohle ist in der Mitte, die andere weiter unten.
+= One sole is in the middle, the other further down.
+
+@raetsel r_rest2 art=handgriff
+# Was das Feuer übrig ließ
+= What the fire left over
+Nimm die Scheite weg und such in der Asche.
+= Take the logs away and search the ashes.
+$ handgriff: "nahaufnahme"
+$ grund: "stein"
+$ grundfarbe: "3E3733"
+$ belag: "asche"
++fund stempel2 was=brandrest x=36 y=42 gross=1.4 dreh=12 sicht=pinsel
+# Ein halber Poststempel
+= Half a postmark
+Der Rand ist braun, die Mitte hat überlebt. Drei Buchstaben kannst du lesen, vielleicht vier.
+= The edge is brown, the middle has survived. You can make out three letters, perhaps four.
++fund maske2 was=brandrest x=66 y=70 gross=1.4 dreh=-24 sicht=pinsel
+# Die Ecke eines Briefkopfs
+= The corner of a letterhead
+Etwas Gedrucktes: ein Gesicht, das lacht, und ein Stück von einem, das nicht lacht.
+= Something printed: a face that is laughing and part of one that is not.
++ding scheit1 was=scheit x=40 y=40 gross=1.5 dreh=-16 lose=ja ueber=stempel2
+Noch warm. Du nimmst die Zange, wie es sich gehört.
+= Still warm. You use the tongs, as is only proper.
++ding scheit2 was=scheit x=62 y=68 gross=1.4 dreh=28 lose=ja ueber=maske2
+Ein halbes Scheit. In diesem Haus heizt man sogar mit Rosenholz. Seit den Rosen gibt es ja genug davon.
+= Half a log. In this house they even burn rose wood. After what happened to the roses, there is plenty of it.
+? Zieh zuerst beide Scheite zur Seite.
+= First pull both logs aside.
+? Dann nimm den Pinsel. Unter den Scheiten ist die Asche am hellsten.
+= Then take the brush. The ash is palest where the logs were.
+
+@raetsel r_leuchter2 art=handgriff
+# Sechs Leuchter
+= Six candlesticks
+Pell will bis elf poliert haben. Sieh nach, ob es stimmt.
+= Pell says he was polishing until eleven. Check whether that is true.
+$ handgriff: "nahaufnahme"
+$ grund: "parkett"
++ding leucht1 was=leuchter x=50 y=44 gross=1.15 dreh=90
+Schwer wie ein kleines Kind und ungefähr so sauber.
+= As heavy as a small child and about as clean.
++ding leucht2 was=leuchter x=17 y=34 gross=0.7 dreh=86
+Noch einer. Er hat denselben schlechten Tag wie sein Bruder.
+= Another one. It is having the same bad day as its brother.
++ding leucht3 was=leuchter x=84 y=34 gross=0.7 dreh=93
++fund talg was=wachs x=40 y=74 gross=0.9 farbe=EDE3C8
+# Kaltes Wachs
+= Cold wax
+Es ist vom Dinner und schon hart. Das hätte Pell als Erstes weggekratzt.
+= It is from dinner and has already gone hard. Pell would have scraped that off first.
++fund daumen2 was=fingerabdruck auf=leucht1 x=13 y=0.6 gross=0.5 farbe=4A3A22 sicht=lupe
+# Ein fettiger Daumen
+= A greasy thumb
+Er riecht nach Braten. Julian hat beim Erzählen mit diesem Leuchter eine Brücke gebaut.
+= It smells of roast. Julian used this candlestick as a bridge while he was telling a story.
++fund russ was=fleck x=66 y=80 gross=0.8 farbe=2B2724 sicht=lampe
+# Ruß auf dem Holz
+= Soot on the wood
+Fein wie Puder und kein bisschen verwischt. Hier hat nach dem Dinner keiner mehr ein Tuch in der Hand gehabt.
+= As fine as powder and not smeared at all. After dinner nobody here had a cloth in their hand.
+? Links unten klebt etwas Helles auf dem Holz.
+= Something pale is stuck to the wood, bottom left.
+? Die Lupe gehört auf den mittleren Leuchter, die Lampe rechts unten auf die Tischplatte.
+= The magnifying glass belongs on the middle candlestick, the lamp on the tabletop at the bottom right.
+
+@raetsel r_tilly2 art=handgriff
+# Vier Ecken
+= Four corners
+Tilly faltet und faltet. Rede mit ihr.
+= Tilly folds and folds. Talk to her.
+$ handgriff: "befragen"
+$ person: "zofe"
++ton miene=traurig
+Ich falte das jetzt zum achten Mal. Es wird einfach nicht kleiner.
+= That's the eighth time I've folded it. It just won't get any smaller.
+++antwort gut=2 miene=ruhig
+# „Geben Sie mir die andere Seite. Zu zweit geht es besser.“
+= “Give me the other end. It's easier with two.”
+Ihr geht aufeinander zu und wieder auseinander, wie bei einem sehr kleinen Tanz.
+= You walk towards each other and apart again, as if in a very small dance.
+++antwort gut=1 miene=traurig
+# „Es ist ein sehr sauberes Handtuch.“
+= “It is a very clean towel.”
+„Danke“, sagt sie. „Das ist das Einzige, was heute Abend sauber ist.“
+= “Thank you,” she says. “It's the only thing that is clean tonight.”
+++antwort gut=0 miene=misstrauisch
+# „Legen Sie es weg und hören Sie mir zu.“
+= “Put it down and listen to me.”
+Sie legt es weg. Dann weiß sie nicht, wohin mit den Händen, und hebt es wieder auf.
+= She puts it down. Then she doesn't know what to do with her hands and picks it up again.
++gesicht
+++satz miene=ruhig
+Mich hat er nie angeschrien. Nur die Standuhr.
+= He never shouted at me. Only at the grandfather clock.
+++satz miene=freundlich
+Einmal lag ein Buch auf meinem Staubtuch. Er hat kein Wort gesagt. Ich habe auch keins gesagt. Es war sehr spannend.
+= Once there was a book lying on my duster. He never said a word. Neither did I. It was very exciting.
+++satz miene=ruhig verrat=traurig
+Ich habe keine Angst. Ich bin nur müde.
+= I'm not afraid. I'm only tired.
+++satz miene=ruhig
+Wenn es donnert, zähle ich die Stufen. Heute hat es dafür nicht gereicht.
+= When there's thunder, I count the stairs. Tonight there weren't enough of them.
+! „Doch“, sagt sie. „Ich habe Angst. Alle sagen, es war jemand aus dem Haus. Und morgen früh bringe ich jedem von ihnen den Tee.“
+= “I am,” she says. “I'm afraid. Everyone says it was somebody in the house. And tomorrow morning I shall be taking every one of them their tea.”
++schweigen miene=traurig sekunden=5
+- Das Handtuch liegt jetzt zwischen euch, Ecke auf Ecke.
+= The towel is lying between you now, corner on corner.
+- Oben knarrt eine Diele. Sie zuckt nicht zusammen. Sie hört genau hin.
+= A floorboard creaks upstairs. She doesn't flinch. She listens closely.
+! Sie steht auf und will etwas holen. Sie weiß nur nicht, was.
+= She stands up to fetch something. She just doesn't know what.
+> Wenn man den Tee bringt, sieht einen keiner an. Aber ich sehe sie an. Alle.
+= When you bring the tea, nobody looks at you. But I look at them. All of them.
++ende
+Wenn morgen einer anders trinkt als sonst, dann merke ich das. Das kann ich nämlich.
+= If one of them drinks it differently tomorrow, I'll notice. That's something I can do.
 
 @raetsel r_asche art=reihe
 # Verkohlte Zeilen
@@ -594,7 +780,7 @@ Die Standuhr blieb beim Donnerschlag stehen. Sie geht vier Minuten nach, sagt da
 = The runner by the front door
 Der Läufer ist trocken. Die Schlammspuren darauf stammen vom Abend, von sechs Gästen und einem Kutscher. Sie sind alle hart und grau.
 = The runner is dry. The muddy prints on it are from this evening, from guests and a coachman. They are all hard and grey.
-+griff bote gibt=f_bote
++griff bote raetsel=r_bote2 gibt=f_bote
 # Die eine Spur daneben ansehen
 = Look at the one print beside it
 Eine einzelne Spur, noch dunkel. Sie führt von der Tür bis zum Tischchen und wieder zurück. Jemand kam kurz herein und ging gleich wieder.
@@ -619,6 +805,17 @@ Niemand kam von draußen. Es war jemand, der heute mit dir am Tisch saß, oder j
 = It was someone in the house
 Fenster verriegelt, Läufer trocken, Brücke überflutet. Wer Lord Edmund getötet hat, ist noch hier.
 = Window bolted, runner dry, bridge flooded. Whoever killed Lord Edmund is still here.
+
+@stelle handtuch2 ort=13.5/12.5 wenn=f_ort_tilly
+# Tillys Handtuch
+= Tilly's towel
+Sie faltet es, schüttelt es auf und faltet es wieder. Es ist das ordentlichste Handtuch in Yorkshire, und es wird nicht fertig.
+= She folds it, shakes it out and folds it again. It is the tidiest towel in Yorkshire, and it will not be finished.
++griff falten raetsel=r_tilly2 gibt=m_tilly2
+# Beim Falten helfen
+= Help with the folding
+Sie legt sich das Handtuch über den Arm, genau wie Pell es immer tut. „So“, sagt sie. „Jetzt habe ich wieder einen Beruf.“
+= She lays the towel over her arm, just the way Pell always does. “There,” she says. “Now I have a job again.”
 
 @stelle hallentisch ort=table_14_10 wenn=f_zeit
 # Der Hallentisch
@@ -898,7 +1095,7 @@ Lady Constance sagt, sie bekomme keine Post aus London. Nach London hatte nieman
 = The fireplace in the drawing room
 Zwischen den Scheiten liegt ein Rest Papier, noch warm. Der Rand ist braun, und darauf sitzt ein halber Poststempel.
 = A scrap of paper lies among the logs, still warm. Its edge is brown, and on it is half a postmark.
-+griff rest gibt=rm_poststempel
++griff rest raetsel=r_rest2 gibt=rm_poststempel
 # Den Rest mit der Zange herausholen
 = Fish out the scrap with the tongs
 „… ndon“, steht auf dem Stempel. Darunter die Ecke eines gedruckten Briefkopfs: eine Maske, die lacht, und eine halbe, die weint.
@@ -1213,7 +1410,7 @@ Nach dem Donnerschlag lief er in den Garten, um die Gerätekiste zu schließen. 
 = The table after dinner
 Die Teller sind fort, das Tuch ist abgenommen. Nur die schweren Silberleuchter stehen noch da. Sechs Stück, in einer Reihe, und keiner ist poliert.
 = The plates are gone, the cloth has been taken off. Only the heavy silver candlesticks are still there. Six of them, in a row, and not one has been polished.
-+griff finger gibt=m_leuchter_stumpf
++griff finger raetsel=r_leuchter2 gibt=m_leuchter_stumpf
 # Mit dem Finger über einen Leuchter fahren
 = Run a finger over a candlestick
 Wachs, Ruß und der Daumen von jemandem, der beim Braten gestikuliert hat. Wenn Pell heute Nacht Silber poliert hat, dann nicht dieses.

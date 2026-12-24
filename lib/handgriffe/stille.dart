@@ -9,6 +9,7 @@ import '../l10n/gen/app_localizations.dart';
 import '../ui/haptics.dart';
 import 'aufgabe.dart';
 import 'bild/ahornbank.dart';
+import 'bild/pudding.dart';
 import 'bild/reling.dart';
 import 'bild/sessel.dart';
 import 'bild/zehner.dart';
@@ -22,6 +23,7 @@ import 'rahmen.dart';
 /// Mit `bild: sessel` sitzt dort Hedda und sieht aus dem Fenster: Sie dreht sich
 /// nur um, wenn man nach seiner Frage wirklich nichts mehr sagt. Mit `bild: reling`
 /// steht Arne an Deck und liest ein Wort; wer ihn lässt, dem antwortet er mit der Lampe.
+/// Mit `bild: pudding` steht dort ein Pudding, den man nur ansehen darf.
 class Stille extends StatefulWidget {
   const Stille({super.key, required this.szene, required this.onFertig, required this.onZurueck});
 
@@ -46,7 +48,7 @@ class _StilleState extends AufgabeZustand<Stille> {
   late final double _weile = szene.zahl('weile', 5.5);
   late final String _wer = szene.text('bild');
   late final bool _bank = _wer == 'bank';
-  double get _flugzeit => _wer == 'sessel' ? 3.4 : (_wer == 'reling' ? 6.4 : 5.2);
+  double get _flugzeit => switch (_wer) { 'sessel' => 3.4, 'pudding' => 2.6, 'reling' => 6.4, _ => 5.2 };
 
   @override
   Map<String, Object?> get szene => widget.szene;
@@ -160,6 +162,7 @@ class _StilleState extends AufgabeZustand<Stille> {
             size: Size.infinite,
             painter: switch (_wer) {
               'bank' => _BankMaler(schritt: _schritt, wo: _wo, uhr: ruhig ? 0 : _uhr, duckt: _geduckt, rede: _flug, sorge: ruhig ? 0 : _ruhe / _weile),
+              'pudding' => _PuddingMaler(wo: _wo, uhr: ruhig ? 0 : _uhr, weg: _geduckt, fall: _flug),
               'reling' => _RelingMaler(wo: _wo, uhr: ruhig ? 0 : _uhr, weg: (2.2 - _schreck).clamp(0.0, 1.0), gibt: _flug),
               'sessel' => _SesselMaler(wo: _wo, uhr: ruhig ? 0 : _uhr, weg: (2.2 - _schreck).clamp(0.0, 1.0), gibt: _flug),
               _ => _StilleMaler(wo: _wo, uhr: ruhig ? 0 : _uhr, duckt: _geduckt, flug: _flug, sorge: ruhig ? 0 : _ruhe / _weile),
@@ -260,6 +263,28 @@ class _RelingMaler extends CustomPainter {
 
   @override
   bool shouldRepaint(_RelingMaler alt) => alt.wo != wo || alt.uhr != uhr || alt.weg != weg || alt.gibt != gibt;
+}
+
+class _PuddingMaler extends CustomPainter {
+  _PuddingMaler({required this.wo, required this.uhr, required this.weg, required this.fall});
+
+  final double wo, uhr, weg, fall;
+
+  @override
+  void paint(Canvas c, Size s) {
+    final quer = s.width > s.height, k = quer ? math.max(s.width / 110, s.height / 68) : s.width / 54;
+    c
+      ..save()
+      ..clipRect(Offset.zero & s)
+      ..translate(s.width / 2, s.height * (quer ? 0.52 : 0.47))
+      ..scale(k)
+      ..translate(-Puddingbild.mitte.dx, -Puddingbild.mitte.dy);
+    Puddingbild.male(c, uhr, wo: wo, weg: weg, fall: fall);
+    c.restore();
+  }
+
+  @override
+  bool shouldRepaint(_PuddingMaler alt) => alt.wo != wo || alt.uhr != uhr || alt.weg != weg || alt.fall != fall;
 }
 
 class _StilleMaler extends CustomPainter {
