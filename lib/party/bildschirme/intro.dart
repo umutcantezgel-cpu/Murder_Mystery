@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../detektei/filmplakat.dart' show MAktentitel;
 import '../../stil/stil.dart';
 import '../diashow_ansicht.dart';
+import '../einleitungsbilder.dart';
 import '../erzaehler_ausgabe.dart';
 import '../erzaehler_szene.dart';
 import '../party_stil.dart';
@@ -12,9 +13,9 @@ import '../sitzung.dart';
 /// Seite, darunter läuft die Erzählung Baustein für Baustein als Untertitel,
 /// mit den drei Lacher-Rückblicken. Der letzte Knopf führt in die erste Runde.
 ///
-/// Mit Diashow (Akten mit `diashow.json`, Langer Abend M4) gehört zu jedem
-/// Abschnitt ein Bild aus der Spielwelt ([DiashowAnsicht]), sonst wechselt die
-/// Kulisse der Akte. „Weiter“, ein Tipp auf das Bild oder die Stimme schalten
+/// Zu jedem Abschnitt gehört ein Bild aus der Spielwelt ([DiashowAnsicht]): aus
+/// der Diashow der Akte (`diashow.json`, Langer Abend M4) oder, wo der Text dafür
+/// zu lang ist, aus [einleitungsbilder]. Ohne beides wechselt die Kulisse der Akte. „Weiter“, ein Tipp auf das Bild oder die Stimme schalten
 /// Bild und Text zusammen weiter.
 ///
 /// Liest ein anderes Gerät vor (der Erzähler am eigenen Handy, online ein
@@ -34,6 +35,7 @@ class IntroBildschirm extends StatelessWidget {
   Widget _vorspann() => ErzaehlerSzene(
         sitzung: sitzung,
         kennungen: sitzung.erzaehler,
+        bild: (context, k) => einleitungsbild(sitzung.daten, k, detektiv: sitzung.einstellungen.detektiv),
         // Über dem ersten Bild steht der Schriftzug der Akte.
         figuren: (context, nr) => nr > 0
             ? null
