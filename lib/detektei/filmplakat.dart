@@ -351,7 +351,9 @@ class _PlakatreiheState extends State<Plakatreihe> {
           void tippen() => an ? (f.ansehen ?? f.spielen)() : widget.onWahl(i);
           final plakat = Align(
             alignment: Alignment.bottomCenter,
+            // Eigener Knoten: Sonst liest der Bildschirmleser das Schild darüber als Teil des Knopfs vor.
             child: Semantics(
+              container: true,
               button: true,
               selected: an,
               label: [f.titel, if (f.geloest) l.verdict_stamp_solid].join(', '),
@@ -387,6 +389,7 @@ class _PlakatreiheState extends State<Plakatreihe> {
                 top: 0,
                 child: IgnorePointer(
                   child: Semantics(
+                    container: true,
                     header: true,
                     child: Text(schild, softWrap: false, textScaler: TextScaler.noScaling, style: MPapierSchrift.marke.copyWith(color: MFarben.von(context).akzentHell)),
                   ),
