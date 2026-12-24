@@ -332,11 +332,13 @@ class _NachtSeiteState extends State<NachtSeite> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(_e.tat(n), style: s.text.copyWith(fontSize: breit ? 21 : 16.5, height: 1.25)),
-        if (meldung.isNotEmpty)
-          Padding(
-            padding: const EdgeInsets.only(top: 6),
-            child: Semantics(liveRegion: true, child: Text(meldung, style: s.text.copyWith(fontSize: breit ? 18 : 15.5, height: 1.25, color: f.akzentHell))),
-          ),
+        // Der Platz für die Meldung bleibt immer frei, sonst rutschen die Sätze unter dem Finger weg.
+        Container(
+          alignment: Alignment.topLeft,
+          padding: const EdgeInsets.only(top: 6),
+          constraints: BoxConstraints(minHeight: 6 + MediaQuery.textScalerOf(context).scale(breit ? 18 : 15.5) * 1.25 * (widget.lernen ? 2 : 1)),
+          child: Semantics(liveRegion: true, child: Text(meldung, style: s.text.copyWith(fontSize: breit ? 18 : 15.5, height: 1.25, color: f.akzentHell))),
+        ),
         const SizedBox(height: MMass.s8),
         for (final (i, x) in reden.indexed)
           Padding(

@@ -106,12 +106,22 @@ class _DetekteiSeiteState extends State<DetekteiSeite> {
     return DetekteiSeite._gelesen[kuerzel] = (await AktenKatalog.laden(), await geschichte, await naechte, await auftraege);
   }
 
+  /// Holt im Browser schon das Bild hinter dem Titel des nächsten Kapitels, damit es dort gleich steht.
+  Future<void> _naechsterOrt(Geschichte? g) async {
+    if (!mounted) return;
+    final weiter = g?.naechstes(context.read<MetaStore>());
+    if (weiter == null || !weiter.id.startsWith('geschichte_')) return;
+    await Future<void>.delayed(const Duration(seconds: 1));
+    if (mounted) await precacheImage(AssetImage(Kulissenbild.pfad(weiter.id, 1)), context, onError: (_, _) {});
+  }
+
   /// Katalog der Sammelkarten für den Fortschritt der Sammlung.
   KartenKatalog? _katalog;
 
   @override
   void initState() {
     super.initState();
+    if (kIsWeb) unawaited(_programm.then((p) => _naechsterOrt(p.$2), onError: (_) {}));
     kartenBereit(context.read<MetaStore>())
         .then((k) {
           if (mounted) setState(() => _katalog = k);
