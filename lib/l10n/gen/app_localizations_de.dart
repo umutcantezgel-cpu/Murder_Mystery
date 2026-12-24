@@ -10564,6 +10564,22 @@ class LDe extends L {
   }
 
   @override
+  String get handgriff_schleifen_hilfe =>
+      'Tritt ein paarmal auf das Pedal, bis der Stein läuft.';
+
+  @override
+  String get handgriff_schleifen_schere =>
+      'Jetzt drück die Schere auf den Stein und zieh sie der Länge nach darüber.';
+
+  @override
+  String get handgriff_schleifen_langsam =>
+      'Der Stein ist müde. Tritt noch einmal auf das Pedal.';
+
+  @override
+  String get handgriff_schleifen_tipp =>
+      'Dort, wo es blitzt, ist sie noch scharf.';
+
+  @override
   String get handgriff_schere_hilfe =>
       'Nimm die Schere, setz sie an und führ sie langsam an der Linie entlang.';
 

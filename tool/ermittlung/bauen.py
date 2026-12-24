@@ -373,6 +373,10 @@ def handgriff(d, b, felder, kapitel):
             else:
                 szene['ausgerollt'] = zusammen(d, zeilen)
             continue
+        if t.typ == 'wechsel':
+            # `schleifen`: was jemand sagt, wenn die erste Klinge stumpf ist
+            szene['wechsel'] = zusammen(d, zeilen)
+            continue
         if t.typ in ('ton', 'gesicht', 'schweigen'):
             szene.setdefault('schritte', []).append(gespraechsschritt(d, t))
             continue

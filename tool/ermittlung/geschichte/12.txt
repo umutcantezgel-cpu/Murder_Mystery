@@ -1968,7 +1968,7 @@ Was: Nichts. Wem: Niemandem. Wo: Nirgends. Hedda hat es am ersten Januar geschri
 = The grindstone
 Er hat ein Pedal wie eine Nähmaschine. Der Burgwart hat ihn schon nass gemacht. „Schärfen kann ich“, sagt er. „Stumpf machen hab ich noch nie. Man muss es einfach falsch herum machen, glaub ich.“
 = It has a pedal like a sewing machine. The warden has already wetted it. “I know how to sharpen things,” he says. “I’ve never made anything blunt. I think you just have to do it the wrong way round.”
-+griff stumpf12 gibt=m_stumpf12
++griff stumpf12 raetsel=r_stumpf12 gibt=m_stumpf12
 # Die Schere quer an den Stein halten
 = Hold the scissors crosswise to the stone
 Funken fliegen, und es kreischt so, dass im Foyer zwei Leute „Herein!“ rufen. Dann fährt der Burgwart mit dem Daumen über die Schneide. „Butter“, sagt er. „Geht. Brot, geht nicht.“ Du probierst es an einem leeren Blatt. Es knickt nur.
@@ -1978,6 +1978,20 @@ Funken fliegen, und es kreischt so, dass im Foyer zwei Leute „Herein!“ rufen
 = Throw them in the stove
 Der Burgwart sieht erst dich an und dann den Ofen. „Der ist kalt“, sagt er. „Und er hat nichts getan.“
 = The warden looks first at you and then at the stove. “It’s cold,” he says. “And it hasn’t done anything wrong.”
+@raetsel r_stumpf12 art=handgriff
+# Falsch herum
+= The wrong way round
+Quer an den Stein, bis nirgends mehr etwas blitzt.
+= Crosswise to the stone until nothing flashes any more.
+$ handgriff: "schleifen"
++wechsel
+„Die eine kann nichts mehr“, sagt der Burgwart zufrieden. „Jetzt die andere. Sonst ist sie allein.“
+= “That one can’t do a thing any more,” says the warden contentedly. “Now the other. Otherwise it’ll be lonely.”
+? Erst treten, dann drücken. Der Stein wird langsamer, wenn die Schere darauf liegt.
+= Pedal first, then press. The stone slows down while the scissors are on it.
+? Zieh sie ganz durch, vom Gelenk bis zur Spitze. Beide Klingen.
+= Draw them all the way across, from the hinge to the tip. Both blades.
+
 @stelle scherenbrett12 ort=scherenbrett wenn=griff:stein12.stumpf12,!griff:scherenbrett12.samt12
 # Der fünfte Platz
 = The fifth place

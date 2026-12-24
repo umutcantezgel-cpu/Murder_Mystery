@@ -10523,6 +10523,22 @@ class LEn extends L {
   }
 
   @override
+  String get handgriff_schleifen_hilfe =>
+      'Press the pedal a few times until the stone is turning.';
+
+  @override
+  String get handgriff_schleifen_schere =>
+      'Now press the scissors onto the stone and draw them across it lengthwise.';
+
+  @override
+  String get handgriff_schleifen_langsam =>
+      'The stone is getting tired. Press the pedal again.';
+
+  @override
+  String get handgriff_schleifen_tipp =>
+      'Wherever it flashes, they are still sharp.';
+
+  @override
   String get handgriff_schere_hilfe =>
       'Pick up the scissors, set them down at the start and guide them slowly along the line.';
 

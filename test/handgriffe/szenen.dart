@@ -347,6 +347,14 @@ const taktSzene = <String, Object?>{
   ],
 };
 
+const schleifSzene = <String, Object?>{
+  'handgriff': 'schleifen',
+  'id': 'schleifen',
+  'titel': 'Falsch herum',
+  'auftrag': 'Quer an den Stein.',
+  'wechsel': 'Jetzt die andere.',
+};
+
 const schnittSzene = <String, Object?>{
   'handgriff': 'aufschneiden',
   'id': 'schnitt',

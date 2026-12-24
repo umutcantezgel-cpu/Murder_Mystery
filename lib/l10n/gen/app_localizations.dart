@@ -17237,6 +17237,30 @@ abstract class L {
   /// **'{n} von {alle}'**
   String handgriff_takt_stand(int n, int alle);
 
+  /// Handgriff Schleifen (eine Schere am Schleifstein stumpf machen)
+  ///
+  /// In de, this message translates to:
+  /// **'Tritt ein paarmal auf das Pedal, bis der Stein läuft.'**
+  String get handgriff_schleifen_hilfe;
+
+  /// Handgriff Schleifen (eine Schere am Schleifstein stumpf machen)
+  ///
+  /// In de, this message translates to:
+  /// **'Jetzt drück die Schere auf den Stein und zieh sie der Länge nach darüber.'**
+  String get handgriff_schleifen_schere;
+
+  /// Handgriff Schleifen (eine Schere am Schleifstein stumpf machen)
+  ///
+  /// In de, this message translates to:
+  /// **'Der Stein ist müde. Tritt noch einmal auf das Pedal.'**
+  String get handgriff_schleifen_langsam;
+
+  /// Handgriff Schleifen (eine Schere am Schleifstein stumpf machen)
+  ///
+  /// In de, this message translates to:
+  /// **'Dort, wo es blitzt, ist sie noch scharf.'**
+  String get handgriff_schleifen_tipp;
+
   /// Handgriff Aufschneiden (mit der Schere an einer Kante entlang)
   ///
   /// In de, this message translates to:

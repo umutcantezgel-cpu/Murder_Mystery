@@ -134,6 +134,9 @@ enum HandgriffArt {
   /// Im Takt einer Uhr klopfen, bis alle, die mitzählen, dasselbe rufen.
   takt,
 
+  /// Einen Schleifstein treten und eine Schere daran stumpf machen.
+  schleifen,
+
   /// Weichen stellen und Büchsen durch eine alte Rohrpost schicken.
   rohrpost;
 

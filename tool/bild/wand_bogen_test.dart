@@ -325,6 +325,18 @@ void main() {
         await t.pumpWidget(const SizedBox());
         return;
       }
+      if (s['handgriff'] == 'schleifen') {
+        for (var i = 0; i < 12 && find.byKey(const Key('handgriff-tipp')).evaluate().isNotEmpty; i++) {
+          await t.tap(find.byKey(const Key('handgriff-tipp')), warnIfMissed: false);
+          await _ruhe(t, 55);
+          if (i < 2) await _bild(t, '${id}_${i + 2}');
+          await _ruhe(t, 45);
+        }
+        await _ruhe(t, 30);
+        await _bild(t, '${id}_4');
+        await t.pumpWidget(const SizedBox());
+        return;
+      }
       if (s['handgriff'] == 'aufschneiden') {
         for (var k = 1; k <= 3; k++) {
           await t.tap(find.byKey(const Key('handgriff-tipp')), warnIfMissed: false);

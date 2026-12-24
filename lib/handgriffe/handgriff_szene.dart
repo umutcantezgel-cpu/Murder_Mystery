@@ -27,6 +27,7 @@ import 'nahaufnahme.dart';
 import 'reihe.dart';
 import 'rohrpost.dart';
 import 'scheibe.dart';
+import 'schleifen.dart';
 import 'schraffur.dart';
 import 'schritte.dart';
 import 'stempel.dart';
@@ -124,6 +125,7 @@ class HandgriffSzene extends StatelessWidget {
         HandgriffArt.schraffur => Schraffur(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.aufschneiden => Aufschneiden(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.gluehbirnen => Gluehbirnen(szene: szene, wer: wer, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.schleifen => Schleifstein(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.takt => TaktGeben(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.wunderkerzen => Wunderkerzen(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.blindekuh => BlindeKuh(szene: szene, onFertig: onFertig, onZurueck: zurueck, leute: leute, vorher: stand, onStand: onStand),

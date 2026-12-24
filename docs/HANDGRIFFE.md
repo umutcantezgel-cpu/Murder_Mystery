@@ -556,6 +556,17 @@ zählt die nächste Gruppe mit, und der Zeiger rückt vor. Danebengeklopft fäll
 | `von` | bei welcher Zahl es losgeht; sie sinkt mit jedem richtigen Schlag um eins |
 | `zaehler` | je Gruppe `bild` (`tuer`, `fenster` oder `lautsprecher`), `zahl` (was sie am Anfang ruft), `text` (wenn sie mitzählt) und `raus` (wenn sie herausfällt) |
 
+## `schleifen`: eine Schere stumpf machen
+
+Ein Schleifstein mit Pedal. Man tritt ein paarmal, bis der Stein läuft, drückt die Schere von oben darauf
+und zieht sie vom Gelenk bis zur Spitze darüber. Wo sie noch scharf ist, blitzt sie. Nach der ersten Klinge
+wird sie umgedreht. Der Stein wird mit der Zeit langsamer, dann tritt man noch einmal.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `titel`, `auftrag`, `ende`, `id`, `hilfen` | wie oben |
+| `wechsel` | was jemand sagt, wenn die erste Klinge stumpf ist |
+
 ## `gebote`: wer bietet wirklich
 
 Man steht neben dem Hammer und sieht in den Saal. Alle tun etwas: fächeln, winken, niesen, Karten

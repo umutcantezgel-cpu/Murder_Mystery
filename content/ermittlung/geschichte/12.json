@@ -653,7 +653,8 @@
      ],
      "gibt": [
       "m_stumpf12"
-     ]
+     ],
+     "raetsel": "r_stumpf12"
     },
     {
      "id": "ofen_12",
@@ -2982,6 +2983,24 @@
     "handgriff": "aufschneiden",
     "was": "folie",
     "grund": "dielen"
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_stumpf12",
+   "art": "handgriff",
+   "titel": "Falsch herum",
+   "text": [],
+   "hilfen": [
+    "Erst treten, dann drücken. Der Stein wird langsamer, wenn die Schere darauf liegt.",
+    "Zieh sie ganz durch, vom Gelenk bis zur Spitze. Beide Klingen."
+   ],
+   "geloest": [],
+   "szene": {
+    "titel": "Falsch herum",
+    "auftrag": "Quer an den Stein, bis nirgends mehr etwas blitzt.",
+    "handgriff": "schleifen",
+    "wechsel": "„Die eine kann nichts mehr“, sagt der Burgwart zufrieden. „Jetzt die andere. Sonst ist sie allein.“"
    },
    "funde": {}
   },
