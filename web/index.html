@@ -42,6 +42,31 @@
   <link rel="icon" type="image/png" href="favicon.png"/>
 
   <title>Mordakte</title>
+  <script>
+    // Alles, was der Start braucht, gleich zusammen holen. Die Liste schreibt tool/webstart.py nach dem Bau hinein.
+    (function () {
+      var liste = /*vorladen*/ {};
+      function hole(adresse, art) {
+        var l = document.createElement('link');
+        l.rel = art || 'preload';
+        if (!art) l.as = 'fetch';
+        l.crossOrigin = 'anonymous';
+        l.href = adresse;
+        document.head.appendChild(l);
+      }
+      function alle(namen, art) { (namen || []).forEach(function (n) { hole(n, art); }); }
+      // Dieselbe Frage stellt Flutter (flutter.js): Nur diese Browser nehmen die Wasm-Fassung.
+      var chrom = navigator.vendor === 'Google Inc.' || /Edg\//.test(navigator.userAgent);
+      var neu = false;
+      try { neu = chrom && WebAssembly.validate(new Uint8Array([0, 97, 115, 109, 1, 0, 0, 0, 1, 5, 1, 95, 1, 120, 0])); } catch (e) {}
+      if (neu) { alle(liste.module, 'modulepreload'); alle(liste.wasm); }
+      alle(liste.alle);
+      var sprache = '';
+      try { sprache = JSON.parse(localStorage.getItem('flutter.mordakte.sprache') || '""'); } catch (e) {}
+      if (!sprache) sprache = (navigator.languages || [navigator.language || 'de']).map(function (s) { return s.slice(0, 2).toLowerCase(); }).filter(function (s) { return s === 'de' || liste[s]; })[0] || 'en';
+      if (sprache !== 'de') alle(liste[sprache]);
+    })();
+  </script>
   <link rel="manifest" href="manifest.json">
 </head>
 <body>
@@ -122,9 +147,22 @@
         text.innerHTML = 'Das dauert länger als sonst. Prüfe deine Verbindung oder <a href="">lade die Seite neu</a>.';
         text.querySelector('a').onclick = function () { location.reload(); return false; };
       }, 25000);
+      // Flutter meldet sein erstes Bild, wenn es in Auftrag ist. In der Wasm-Fassung malt es ein eigener Faden, auf
+      // manchem Rechner eine Sekunde lang. So lange bleibt diese Seite stehen, sonst wäre der Bildschirm schwarz.
+      var gemalt = false, bereit = false;
+      function weg() { if (gemalt && bereit) laden.remove(); }
+      var flaeche = window.ImageBitmapRenderingContext && ImageBitmapRenderingContext.prototype, malt = flaeche && flaeche.transferFromImageBitmap;
+      if (malt) flaeche.transferFromImageBitmap = function () {
+        flaeche.transferFromImageBitmap = malt;
+        gemalt = true;
+        setTimeout(weg, 0);
+        return malt.apply(this, arguments);
+      };
       window.addEventListener('flutter-first-frame', function () {
         clearTimeout(langsam);
-        laden.remove();
+        bereit = true;
+        weg();
+        setTimeout(function () { gemalt = true; weg(); }, window._flutter_skwasmInstance ? 8000 : 60);
       });
     })();
   </script>

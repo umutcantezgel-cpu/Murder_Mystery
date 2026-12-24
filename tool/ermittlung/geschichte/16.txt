@@ -728,6 +728,7 @@ Er sitzt zwischen einer Kuckucksuhr und einem Koffer voll Lakritz. An seinem Fu�
 = Five voices in one bird
 Er redet, wie er es gehört hat, mit jeder Stimme einzeln. Wen macht er nach?
 = He talks the way he heard it, in each voice separately. Who is he imitating?
+$ stimme: "geschichte_16"
 +links
 „Erst essen, dann fragen.“
 = “Eat first, ask later.”

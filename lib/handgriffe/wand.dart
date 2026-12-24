@@ -103,7 +103,7 @@ class _WandState extends HandgriffZustand<Wand> {
     final s = _spiel!;
     if (s.phase != WandPhase.bereit) return;
     Haptics.light();
-    Klang.instanz.spiele('szene_glas', laut: 0.2);
+    Klang.instanz.einmal('szene_glas', laut: 0.2);
     s.beginne();
     melde(null);
     Klang.instanz.dauertoene({'quelle_glas': (laut: 0.55, tonhoehe: 1)});

@@ -9,6 +9,7 @@ import 'package:mordakte_netz/mordakte_netz.dart';
 import '../kapitel.dart';
 import '../stand.dart';
 import 'abgleich.dart';
+import 'zugfolge.dart';
 
 /// Unter dieser Kennung liegt der Stand, den eine Runde in [kapitel] hat.
 String rundenPlatz(String kapitel) => '$kapitel@runde';
@@ -43,7 +44,11 @@ class Mitspieler {
   String? tut;
 
   /// Beweis, den die Person im Verhör [tut] gerade hochhält, und der Satz, über dem er schwebt.
+  /// Vor Gericht auch die Antwort, die sie nehmen würde.
   ({String fakt, int? satz})? karte;
+
+  /// Was die Person vom Beweis hält, den man gerade selbst hochhält.
+  ({String fakt, bool ja})? nicken;
 
   /// Kapitel, in dem die Person ist.
   String? kapitel;
@@ -68,6 +73,14 @@ class RundenKapitel {
 
   /// Was der Gastgeber aus früheren Kapiteln mitbringt; gilt für alle.
   final Set<String> mitgenommen, merker;
+
+  /// Eine Verhandlung statt eines Kapitels; [mitgenommen] sind dann die Beweise, die der Gastgeber dabeihat.
+  static const _gericht = 'gericht:';
+  static String gerichtId(String akte) => '$_gericht$akte';
+  static String? gerichtAus(String? id) => id != null && id.startsWith(_gericht) ? id.substring(_gericht.length) : null;
+
+  /// Die Akte, die verhandelt wird, sonst `null`.
+  String? get gericht => gerichtAus(id);
 
   Json alsJson() => {'id': id, 'lauf': lauf, 'mit': mitgenommen.toList(), 'merker': merker.toList()};
 }
@@ -194,6 +207,7 @@ class Ermittlungsrunde extends ChangeNotifier {
   /// Verbindet den Stand dieses Geräts mit den anderen.
   void verbinde(ErmittlungsStand stand, {Json? gespeichert}) {
     _abgleich?.schliessen();
+    _zuege = null;
     verlauf.clear();
     _abgleich = Abgleich(
       stand,
@@ -214,6 +228,27 @@ class Ermittlungsrunde extends ChangeNotifier {
   /// ist: Eine neue Seite meldet sich an, bevor die alte geht.
   void trenne([ErmittlungsStand? von]) {
     if (_abgleich == null || (von != null && _abgleich!.stand != von)) return;
+    _loese();
+  }
+
+  Zugfolge? _zuege;
+
+  /// Setzt sich mit den anderen in eine Verhandlung. Was dort geschieht, steht in der Liste der Züge.
+  Zugfolge verhandle({required bool Function(Zug z) darf, List<Zug> bisher = const []}) {
+    _abgleich?.schliessen();
+    _abgleich = null;
+    verlauf.clear();
+    final z = _zuege = Zugfolge(ich: ich, darf: darf, leitet: () => _leitet, sende: (m) => _sende({'l': kapitel?.lauf, 'z': m}), bisher: bisher);
+    _sende({'l': kapitel?.lauf, 'z': {'hier': z.stand}, 'antwort': 1});
+    return z;
+  }
+
+  /// Steht auf und geht; wie [trenne] nur, wenn noch dieselbe Verhandlung läuft.
+  void verlasseSaal(Zugfolge z) {
+    if (_zuege == z) _loese();
+  }
+
+  void _loese() {
     _sende({'weg': 1});
     beiNachricht = null;
     beiStand = null;
@@ -224,6 +259,7 @@ class Ermittlungsrunde extends ChangeNotifier {
     _frage = null;
     _abgleich?.schliessen();
     _abgleich = null;
+    _zuege = null;
     _wo = null;
     _tut = null;
     _karte = null;
@@ -284,6 +320,9 @@ class Ermittlungsrunde extends ChangeNotifier {
     _karte = neu;
     _sende({'vk': [?neu?.$1, ?neu?.$2]});
   }
+
+  /// Sagt den anderen, was man von dem Beweis hält, den jemand hochhält.
+  void nicke(String fakt, {required bool ja}) => _sende({'nick': [fakt, ja ? 1 : 0]});
 
   void rufe(Zuruf z) {
     _sende({'ruf': z.name});
@@ -352,7 +391,7 @@ class Ermittlungsrunde extends ChangeNotifier {
 
   /// Führt das Protokoll der Abstimmung: der Gastgeber, sofern er mitspielt, sonst
   /// die kleinste Kennung.
-  bool get _leitet => _abgleich != null && (gastgeber || (!imKapitel.any((m) => _istGastgeber(m.id)) && imKapitel.every((m) => ich.compareTo(m.id) < 0)));
+  bool get _leitet => (_abgleich != null || _zuege != null) && (gastgeber || (!imKapitel.any((m) => _istGastgeber(m.id)) && imKapitel.every((m) => ich.compareTo(m.id) < 0)));
   String? _gastgeberId;
   bool _istGastgeber(String id) => id == _gastgeberId;
 
@@ -406,6 +445,7 @@ class Ermittlungsrunde extends ChangeNotifier {
         if (gastgeber) 'g': 1,
         if (kapitel case final k?) ...{'k': k.id, 'l': k.lauf},
         if (_abgleich case final a?) 'h': a.abdruck,
+        if (_zuege case final z?) 'zs': z.stand,
         if (_wo != null) ..._woJson,
         't': _tut ?? '',
         if (_karte case (final f, final s)?) 'vk': [f, s],
@@ -415,7 +455,7 @@ class Ermittlungsrunde extends ChangeNotifier {
   void _pulsVon(String von, Json p) {
     if (p['g'] != null) _gastgeberId = von;
     final m = _mit[von];
-    if (m != null) m.kapitel = p['h'] == null ? null : p['k'] as String?;
+    if (m != null) m.kapitel = p['h'] == null && p['zs'] == null ? null : p['k'] as String?;
     if (kapitel == null && p['k'] != null && gastgeber) return;
     // Wer den Anfang verpasst hat, bekommt ihn noch einmal.
     if (gastgeber && kapitel != null && p['l'] != kapitel!.lauf) _sende({'los': kapitel!.alsJson()});
@@ -424,6 +464,7 @@ class Ermittlungsrunde extends ChangeNotifier {
         if (a.weichtAb(von, h)) _sende({'l': kapitel!.lauf, 'd': a.alles()});
       }
     }
+    if (_zuege case final z? when p['l'] == kapitel?.lauf && p['zs'] != null) z.empfange(von, {'hier': p['zs']});
     _person(von, p);
   }
 
@@ -454,6 +495,13 @@ class Ermittlungsrunde extends ChangeNotifier {
       if (neu) notifyListeners();
       if (p['antwort'] != null) _sende({'l': kapitel!.lauf, 'd': _abgleich!.alles()});
     }
+    if (p['z'] case final Map<Object?, Object?> z when p['l'] == kapitel?.lauf && _zuege != null) {
+      final m = _mit[von], neu = m != null && m.kapitel != kapitel!.id;
+      if (neu) m.kapitel = kapitel!.id;
+      if (p['antwort'] != null) _sende({'l': kapitel!.lauf, 'z': {'hier': _zuege!.stand}, 't': _tut ?? ''});
+      _zuege!.empfange(von, z.cast<String, Object?>());
+      if (neu) notifyListeners();
+    }
     if (p['wuerfle'] case final String e when _leitet && _frage?.id == e) _wuerfle(_frage!);
     if (p['wurf'] case {'e': final String e, 'w': final Map<Object?, Object?> w, 'o': final String o}) {
       _zeigeWurf((ereignis: e, augen: w.cast<String, int>(), option: o));
@@ -481,6 +529,10 @@ class Ermittlungsrunde extends ChangeNotifier {
       m.karte = switch (k) { [final String fakt, final int satz] => (fakt: fakt, satz: satz < 0 ? null : satz), _ => null };
       neu = true;
     }
+    if (p['nick'] case [final String fakt, final int ja]) {
+      m.nicken = (fakt: fakt, ja: ja == 1);
+      neu = true;
+    }
     if (p['st'] case [final String e, final String o]) {
       neu |= m.stimme != (e, o);
       m.stimme = (e, o);
@@ -505,7 +557,7 @@ class Ermittlungsrunde extends ChangeNotifier {
   Future<void> verlassen() async {
     if (_zu) return;
     _zu = true;
-    trenne();
+    if (_abgleich != null || _zuege != null) _loese();
     if (laufend.value == this) laufend.value = null;
     _woSpaeter?.cancel();
     for (final a in _abos) {

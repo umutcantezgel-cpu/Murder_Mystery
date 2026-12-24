@@ -19,6 +19,7 @@ import 'prop_painter.dart';
 import 'schatten.dart';
 import 'stadtmoebel.dart';
 import 'wall_painter.dart';
+import 'wasserlauf.dart';
 import 'zug.dart';
 
 enum StaticKind { wall, door, prop, haus }
@@ -656,7 +657,7 @@ class StaticScene {
 
   /// Festsäle im Keller und in der Burg: Räume mit gedeckten Tafeln.
   late final Set<String> _festsaele = {
-    if (scenario.theme.backdrop == 'keller' || scenario.theme.backdrop == 'burg')
+    if (const {'keller', 'burg', 'burgsommer'}.contains(scenario.theme.backdrop))
       for (final r in map.rooms)
         if (!r.outdoor && map.props.where((p) => (p.type == 'party_tafel' || p.type == 'party_buffet') && map.roomAt(p.x, p.y)?.id == r.id).length >= 3) r.id,
   };
@@ -670,7 +671,7 @@ class StaticScene {
   /// nur auf der niedrigen Brüstung unter freiem Himmel. Zum Raum hin
   /// aufgeschnittene Wände bleiben flach.
   int _zinnen(int x, int y, {required bool tall}) {
-    if (scenario.theme.backdrop != 'burg') return 0;
+    if (!scenario.theme.backdrop.startsWith('burg')) return 0;
     bool leer(int dx, int dy) => map.charAt(x + dx, y + dy) == TileChar.void_;
     if (tall) return (leer(0, -1) ? WallInfo.zinneNord : 0) | (leer(-1, 0) ? WallInfo.zinneWest : 0);
     if (!_hofmauer(x, y)) return 0;
@@ -1039,11 +1040,12 @@ class StaticScene {
         }
       }
       if (_festsaele.contains(g.key)) painter.konfetti(c, [for (final t in g.tiles) if (!_isDoor(t.x, t.y) && !_naheTuer(t)) t], Rng(g.key.length * 97 + 11));
+      final bach = Wasserlauf.aus(map.props, tileSet)?..boden(c, pal, Rng(g.tiles.first.x * 31 + g.tiles.first.y));
       for (final b in becken) {
         if (tileSet.contains(Pt(b.feld.left.floor(), b.feld.top.floor()))) b.boden(c, pal);
       }
       for (final p in map.props) {
-        if (p.type != 'rug' && decorTypes.contains(p.type) && tileSet.contains(Pt(p.x, p.y))) {
+        if (p.type != 'rug' && decorTypes.contains(p.type) && tileSet.contains(Pt(p.x, p.y)) && !(bach?.enthaelt(p.x, p.y) ?? false)) {
           painter.paintDecor(c, p, Rng(p.x * 31 + p.y * 977 + 5));
         }
       }

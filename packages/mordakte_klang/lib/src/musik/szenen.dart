@@ -5,13 +5,16 @@ import '../namen.dart';
 import '../zufall.dart';
 import 'atmosphaeren.dart' show murmeln;
 import 'grund.dart';
-import 'instrumente.dart' show LinienArt, LinienTon, akkordeon, barklavier, celesta, filzklavier, harmonium, kontrabass, linie, spieluhr, streicher;
+import 'instrumente.dart' show schreibtaste, LinienArt, LinienTon, akkordeon, barklavier, celesta, filzklavier, harmonium, kontrabass, linie, spieluhr, streicher;
 import 'menge.dart';
 import 'pult.dart';
 import 'rubylied.dart';
 
 part 'szenen_bahnhof.dart';
+part 'szenen_fruehling.dart';
+part 'szenen_garten.dart';
 part 'szenen_gipfel.dart';
+part 'szenen_hafen.dart';
 part 'szenen_hang.dart';
 part 'szenen_haus.dart';
 part 'szenen_motel.dart';
@@ -381,6 +384,84 @@ final Map<String, (Bus Function(KlangZufall z), double)> _katalog = {
   'szene_leitungatem': (_leitungatem, -28),
   'szene_fensteran': (_fensteran, -27),
   'szene_helloyou': (_helloyou, -25),
+  'szene_rohrvoegel': (_rohrvoegel, -24),
+  'szene_rohrlangsam': (_rohrlangsam, -22),
+  'szene_rohrfern': (_rohrfern, -31),
+  'szene_bassknopf': (_bassknopf, -25),
+  'szene_voegelzuzweit': (((z) => _duett(z, 0.27, 1)), -22),
+  'szene_voegelganz': (((z) => _duett(z, 0.34, 3, klavier: true, nach: 2.6)), -23),
+  'szene_schraubenschluessel': (_schraubenschluessel, -31),
+  'szene_topfleer': (_topfleer, -26),
+  'szene_pappe': (_pappe, -30),
+  'szene_maskenab': (_maskenab, -26),
+  'szene_schneesack': (_schneesack, -20),
+  'szene_fegt': (_fegt, -32),
+  'szene_stufenmusik': (_stufenmusik, -26),
+  'szene_reissverschluss': (_reissverschluss, -27),
+  'szene_schraubt': (_schraubt, -24),
+  'szene_zweischrauben': (_zweischrauben, -27),
+  'szene_krone': (_krone, -26),
+  'szene_rinnen': (_rinnen, -27),
+  'szene_letztertropfen': (_letztertropfen, -28),
+  'szene_schlittensteine': (_schlittensteine, -25),
+  'szene_briefauf': (_briefauf, -27),
+  'szene_alleklopfen': (_alleklopfen, -21),
+  'szene_tuerkette': (_tuerkette, -26),
+  'szene_turmsechs': (_turmsechs, -25),
+  'szene_papierfalten': (_papierfalten, -29),
+  'szene_trompete': (_trompete, -28),
+  'szene_speiche': (_speiche, -28),
+  'szene_antrag': (_antrag, -22),
+  'szene_zugeschlagen': (_zugeschlagen, -22),
+  'szene_tastenleer': (_tastenleer, -30),
+  'szene_gartentor': (_gartentor, -26),
+  'szene_nesselzug': (_nesselzug, -26),
+  'szene_loeffelhalt': (_loeffelhalt, -29),
+  'szene_lampedreimal': (_lampedreimal, -31),
+  'szene_spatenerde': (_spatenerde, -25),
+  'szene_elfminuten': (_elfminuten, -23),
+  'szene_torlachen': (_torlachen, -25),
+  'szene_albertgeht': (_albertgeht, -31),
+  'szene_knabbert': (_knabbert, -34),
+  'szene_panzer': (_panzer, -29),
+  'szene_karpfenkuss': (_karpfenkuss, -26),
+  'szene_vereinsjubel': (_vereinsjubel, -21),
+  'szene_stoppuhraus': (_stoppuhraus, -34),
+  'szene_konradpfeift': (_konradpfeift, -27),
+  'szene_gartenglocke': (_gartenglocke, -26),
+  'szene_bienenhoch': (_bienenhoch, -28),
+  'szene_bienentief': (_bienentief, -28),
+  'szene_wendeschleife': (_wendeschleife, -29),
+  'szene_samendose': (_samendose, -30),
+  'szene_strohkiste': (_strohkiste, -29),
+  'szene_punktloch': (_punktloch, -29),
+  'szene_tassefern': (_tassefern, -31),
+  'szene_lochzange': (_lochzange, -29),
+  'szene_tafelblaettert': (_tafelblaettert, -28),
+  'szene_neunfische': (_neunfische, -29),
+  'szene_pfeffer': (_pfeffer, -26),
+  'szene_kartenstaender': (_kartenstaender, -31),
+  'szene_lautsprecherknackt': (_lautsprecherknackt, -27),
+  'szene_lautsprecheran': (_lautsprecheran, -29),
+  'szene_giebelklappe': (_giebelklappe, -26),
+  'szene_kofferspringt': (_kofferspringt, -27),
+  'szene_spinnezieht': (_spinnezieht, -32),
+  'szene_lichtzweimal': (_lichtzweimal, -28),
+  'szene_kraehenhoch': (_kraehenhoch, -29),
+  'szene_drehstuhl': (_drehstuhl, -32),
+  'szene_tintetrocken': (_tintetrocken, -31),
+  'szene_pontonhebt': (_pontonhebt, -29),
+  'szene_friedakommt': (_friedakommt, -24),
+  'szene_leinefest': (_leinefest, -27),
+  'szene_tellerhoch': (_tellerhoch, -31),
+  'szene_minutedunkel': (_minutedunkel, -29),
+  'szene_eihaelften': (_eihaelften, -31),
+  'szene_schiffsglocke': (_schiffsglocke, -26),
+  'szene_knotenhaelt': (_knotenhaelt, -30),
+  'szene_frachterantwortet': (_frachterantwortet, -21),
+  'szene_schnurrollt': (_schnurrollt, -32),
+  'szene_dreiklingeln': (_dreiklingeln, -25),
+  'szene_dreivierteluhr': (_dreivierteluhr, -28),
 };
 
 int _n(double s) => (s * musikRate).round();

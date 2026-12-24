@@ -17,6 +17,7 @@ part 'ding_theater.dart';
 part 'ding_detektei.dart';
 part 'ding_garten.dart';
 part 'ding_grabung.dart';
+part 'ding_grube.dart';
 
 /// Dinge, die so aussehen, wie sie heißen: Telefonzelle, Jukebox,
 /// Schrankkoffer, Studiokamera. Welche Gestalt ein Möbel hat, liest
@@ -188,7 +189,7 @@ class DingPainter {
       case 'wasserkanister':
         _kanister(pen);
       default:
-        return garten(pen, p, farbe, rng, rueck: rueck) || grabung(pen, p, farbe, rng) || detektei(pen, p, farbe, rng, offen: offen) || bahnhof(pen, p) || theater(pen, p) || haus(pen, p, rng) || schrank(pen, p, farbe, rng) || hafen(pen, p, farbe, rng) || strasse(pen, p, farbe, rng);
+        return garten(pen, p, farbe, rng, rueck: rueck) || grabung(pen, p, farbe, rng) || detektei(pen, p, farbe, rng, offen: offen) || bahnhof(pen, p) || theater(pen, p) || haus(pen, p, rng) || schrank(pen, p, farbe, rng) || hafen(pen, p, farbe, rng) || strasse(pen, p, farbe, rng) || grube(pen, p, rng);
     }
     return true;
   }

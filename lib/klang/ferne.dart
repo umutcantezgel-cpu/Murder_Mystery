@@ -80,6 +80,8 @@ class FerneLaute {
     'atmo_brueckenstrasse': ['hund', 'bahn', 'auto'],
     'atmo_taustube': ['heizung', 'knarz', 'schritte'],
     'atmo_hafen': ['gueterzug', 'seil'],
+    'atmo_hafenebbe': ['gueterzug', 'seil'],
+    'atmo_hafenabend': ['bahn', 'turm', 'seil'],
     'atmo_unterdeck': ['kette', 'seil'],
     'atmo_hundert': ['tuer', 'seil'],
     'atmo_rotlicht': ['heizung'],

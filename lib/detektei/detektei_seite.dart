@@ -1,6 +1,9 @@
+import 'dart:async';
 import 'dart:math' as math;
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mordakte_core/runden.dart' show KartenKatalog;
 import 'package:provider/provider.dart';
@@ -15,6 +18,7 @@ import '../einsatz/einsatz.dart';
 import '../geschichte/geschichte.dart';
 import '../karten/katalog_laden.dart';
 import '../l10n/lookup.dart';
+import '../l10n/sprache.dart';
 import '../meta/meta_store.dart';
 import '../stil/stil.dart';
 import '../tagesfall/tagesfall_zettel.dart';
@@ -37,16 +41,56 @@ class DetekteiSeite extends StatefulWidget {
   /// Zuletzt gewählter Film; wer aus einer Akte zurückkommt, steht wieder bei ihr.
   static String? zuletzt;
 
+  /// Das gelesene Programm je Sprache: Wer zurückkommt, sieht sofort alle Plakate.
+  static final Map<String, _Programm> _gelesen = {};
+
+  /// Liest das Programm und holt die Bilder der Plakate, bevor die Seite steht. Schlägt es fehl, liest die Seite selbst
+  /// und zeigt den Fehler.
+  static Future<void> vorladen() async {
+    try {
+      final (akten, _, _, _) = await _DetekteiSeiteState._laden();
+      final ids = ['haelfte', 'nacht', 'strasse', 'altstadt', for (final a in akten) a.id];
+      void hole(String pfad) => AssetImage(pfad)
+          .resolve(ImageConfiguration.empty)
+          .addListener(ImageStreamListener((bild, _) => bild.dispose(), onError: (_, _) {}));
+      hole(Kulissenbild.pfad(ids.first, 1));
+      for (final id in ids) {
+        hole(Plakatkunst.pfad(id));
+      }
+      // Die großen Bilder der übrigen Filme holt der Browser in Ruhe hinterher, damit das Umschalten nicht wartet.
+      if (kIsWeb) unawaited(_grosseBilder(ids));
+    } catch (e) {
+      debugPrint('DETEKTEI vorladen fehler $e');
+    }
+  }
+
+  static Future<void> _grosseBilder(List<String> ids) async {
+    await Future<void>.delayed(const Duration(seconds: 3));
+    for (final id in ids) {
+      for (final pfad in [Kulissenbild.pfad(id, 1), if (id != 'haelfte' && id != 'nacht') 'assets/plakate/$id.webp']) {
+        try {
+          await rootBundle.load(pfad);
+        } catch (_) {
+          return;
+        }
+      }
+    }
+  }
+
   @override
   State<DetekteiSeite> createState() => _DetekteiSeiteState();
 }
 
+/// Akten, lange Geschichte, Nachteinsätze, Beschattungen.
+typedef _Programm = (List<AkteInfo>, Geschichte?, List<String>, List<String>);
+
 class _DetekteiSeiteState extends State<DetekteiSeite> {
-  late Future<(List<AkteInfo>, Geschichte?, List<String>, List<String>)> _programm = _laden();
+  late Future<_Programm> _programm = _laden();
 
   /// Alle Akten, die lange Geschichte, die Nachteinsätze und die Beschattungen. Was davon nicht zu lesen ist, fehlt im
   /// Programm; nur ohne die Akten geht es nicht.
-  static Future<(List<AkteInfo>, Geschichte?, List<String>, List<String>)> _laden() async {
+  static Future<_Programm> _laden() async {
+    final kuerzel = sprache.value;
     final geschichte = Geschichte.laden().then<Geschichte?>((g) => g).catchError((Object e) {
       debugPrint('DETEKTEI geschichte fehler $e');
       return null;
@@ -59,7 +103,7 @@ class _DetekteiSeiteState extends State<DetekteiSeite> {
       debugPrint('DETEKTEI beschattungen fehler $e');
       return const <String>[];
     });
-    return (await AktenKatalog.laden(), await geschichte, await naechte, await auftraege);
+    return DetekteiSeite._gelesen[kuerzel] = (await AktenKatalog.laden(), await geschichte, await naechte, await auftraege);
   }
 
   /// Katalog der Sammelkarten für den Fortschritt der Sammlung.
@@ -75,11 +119,16 @@ class _DetekteiSeiteState extends State<DetekteiSeite> {
         .catchError((Object e) {
           debugPrint('DETEKTEI karten fehler $e');
         });
-    // Beim ersten Start fragt das Spiel nach dem Namen.
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted) return;
-      if (!context.read<MetaStore>().hasName) showNameDialog(context, first: true);
-    });
+    // Beim ersten Start fragt das Spiel nach dem Namen. Ist es zugleich das erste Bild überhaupt, zeigt es gleich die
+    // Frage, statt die Startseite zu zeichnen und sofort zu verdecken.
+    if (!context.read<MetaStore>().hasName) {
+      final bindung = WidgetsBinding.instance..deferFirstFrame();
+      bindung.addPostFrameCallback((_) {
+        if (mounted) showNameDialog(context, first: true);
+        bindung.addPostFrameCallback((_) => bindung.allowFirstFrame());
+        bindung.scheduleFrame();
+      });
+    }
   }
 
   /// Am Rechner: das Programm schließen, nach einer Rückfrage.
@@ -178,7 +227,8 @@ class _DetekteiSeiteState extends State<DetekteiSeite> {
   ];
 
   @override
-  Widget build(BuildContext context) => FutureBuilder<(List<AkteInfo>, Geschichte?, List<String>, List<String>)>(
+  Widget build(BuildContext context) => FutureBuilder<_Programm>(
+    initialData: DetekteiSeite._gelesen[sprache.value],
     future: _programm,
     builder: (context, snap) {
       final l = L.of(context);

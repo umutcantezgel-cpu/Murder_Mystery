@@ -90,6 +90,8 @@ final Map<String, Bus Function()> stereoAtmosphaeren = {
   'atmo_brueckenstrasse': atmoBrueckenstrasse,
   'atmo_taustube': atmoTaustube,
   'atmo_hafen': atmoHafen,
+  'atmo_hafenebbe': atmoHafenebbe,
+  'atmo_hafenabend': atmoHafenabend,
   'atmo_unterdeck': atmoUnterDeck,
 };
 

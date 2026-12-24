@@ -1,0 +1,26 @@
+{
+ "settingId": "burg_juni",
+ "schauplatz": "Burg Schartenfels über Silberhau, im Juni",
+ "datum": "heute",
+ "darstellung": {
+  "palette": {
+   "background": "#0b1014",
+   "floor": "#4b4f49",
+   "floorAlt": "#40443f",
+   "wall": "#22201e",
+   "wallTop": "#3f5a5c",
+   "trim": "#5f7f78",
+   "accent": "#a9d6d9",
+   "light": "#e8a33d",
+   "danger": "#b3263a",
+   "text": "#e9dcc0",
+   "fog": "#16242b"
+  },
+  "wetter": "none",
+  "blitze": false,
+  "tagLicht": 0.94,
+  "nachtLicht": 0.1,
+  "ratsraum": "hof",
+  "vorlage": "content/scenarios/ravensmoor.json"
+ }
+}

@@ -635,8 +635,12 @@ abstract class WeltSzene implements GameSession, SzenenErweiterung, SzenenMitspi
   @override
   bool get kleineEffekte => zeigtErmittlung && !bewegungReduziert;
 
+  /// Das Gesicht aus dem Profil, wo man als man selbst unterwegs ist (Kapitel, Nachteinsätze, Altstadt).
+  /// `null` ist die Detektivfigur der Akte, wie am gemeinsamen Abend.
+  LookDef? eigenesAussehen;
+
   @override
-  LookDef? get detektivAussehen => _aussehen;
+  LookDef? get detektivAussehen => eigenesAussehen ?? _aussehen;
 
   @override
   Offset? get kamera => null;

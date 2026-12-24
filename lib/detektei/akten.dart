@@ -72,9 +72,8 @@ abstract final class AktenKatalog {
 
   static Future<List<AkteInfo>> _lesen(AssetBundle bundle) async {
     final json = jsonDecode(await bundle.loadString(pfad)) as Map<String, dynamic>;
-    final liste = <AkteInfo>[];
-    for (final eintrag in (json['akten'] as List? ?? const [])) {
-      final m = eintrag as Map<String, dynamic>;
+    // Alle zugleich: Im Browser kostet jede Datei einen Weg übers Netz.
+    return Future.wait((json['akten'] as List? ?? const []).cast<Map<String, dynamic>>().map((m) async {
       final id = m['id'] as String;
       int? min, max;
       try {
@@ -84,7 +83,7 @@ abstract final class AktenKatalog {
       } catch (_) {
         // Ohne Besetzungsdatei zeigt die Karte keine Personenzahl.
       }
-      liste.add(AkteInfo(
+      return AkteInfo(
         id: id,
         titel: m['titel'] as String? ?? id,
         untertitel: m['untertitel'] as String? ?? '',
@@ -93,9 +92,8 @@ abstract final class AktenKatalog {
         minRollen: min,
         maxRollen: max,
         faehigkeiten: {for (final f in (m['faehigkeiten'] as List? ?? const [])) f as String},
-      ));
-    }
-    return liste;
+      );
+    }));
   }
 }
 

@@ -36,6 +36,9 @@ class _FotowandState extends State<Fotowand> {
   final Map<Aufnahme, String> _belege = {};
   Aufnahme? _gross;
 
+  /// Das zuletzt gewählte Bild, das nicht gepasst hat, und der wievielte Fehlgriff es war.
+  (Aufnahme, int)? _daneben;
+
   Wandfrage get _frage => widget.auftrag.wand[_nr];
 
   void _antworte(int i) {
@@ -56,9 +59,11 @@ class _FotowandState extends State<Fotowand> {
   void _zeige(Aufnahme? a) {
     if (a != null) {
       if (!_frage.belegtVon(a.leute, a.augenblicke)) {
+        final was = a.augenblicke.keys.map((k) => widget.auftrag.augenblicke[k]?.name).nonNulls.firstOrNull;
         return setState(() {
           _anhieb = false;
-          _satz = L.of(context).beschattung_beweis_falsch;
+          _daneben = (a, (_daneben?.$2 ?? 0) + 1);
+          _satz = was == null ? L.of(context).beschattung_beweis_falsch : L.of(context).beschattung_beweis_anderes(was);
         });
       }
       final passt = _frage.beweis.where(a.augenblicke.containsKey).firstOrNull;
@@ -90,7 +95,10 @@ class _FotowandState extends State<Fotowand> {
         Text(_schritt == _Schritt.bild ? l.beschattung_beweis_frage : q.frage, style: t.zwischentitel.copyWith(fontSize: 26, height: 1.2)),
         if (_schritt != _Schritt.antwort) ...[
           const SizedBox(height: MMass.s8),
-          Text(q.antworten[_antwort!].text, style: t.text.copyWith(color: f.akzentHell, fontWeight: FontWeight.w700)),
+          Text(
+            q.antworten[_antwort!].text,
+            style: t.text.copyWith(color: f.akzentHell, fontWeight: FontWeight.w700),
+          ),
         ],
         const SizedBox(height: MMass.s12),
         if (_satz case final satz?)
@@ -169,7 +177,11 @@ class _FotowandState extends State<Fotowand> {
   Widget _wand(BuildContext context) => LayoutBuilder(
     builder: (context, box) {
       final f = MFarben.von(context);
-      final n = widget.aufnahmen.length, spalten = math.min((box.maxWidth / 170).floor(), n <= 4 && box.maxWidth < 620 ? 2 : (n <= 9 ? 3 : 4)).clamp(2, 4), breite = (box.maxWidth - MMass.s16 * (spalten - 1) - MMass.s24) / spalten;
+      // Wenige Bilder hängen groß, solange zwei Reihen in den Bildschirm passen.
+      final gross = box.maxWidth < 620 || MediaQuery.sizeOf(context).height > box.maxWidth * 0.86 + 40;
+      final n = widget.aufnahmen.length,
+          spalten = math.min((box.maxWidth / 170).floor(), n <= 4 && gross ? 2 : (n <= 9 ? 3 : 4)).clamp(2, 4),
+          breite = (box.maxWidth - MMass.s16 * (spalten - 1) - MMass.s24) / spalten;
       return Container(
         width: double.infinity,
         decoration: BoxDecoration(
@@ -185,9 +197,13 @@ class _FotowandState extends State<Fotowand> {
             runSpacing: MMass.s20,
             children: [
               for (final a in widget.aufnahmen)
-                Transform.rotate(
+                TweenAnimationBuilder(
+                  // Passt es nicht, wackelt das Bild an seiner Nadel.
+                  key: ValueKey('haengt-${a.nr}-${_daneben?.$1 == a ? _daneben!.$2 : 0}'),
+                  tween: Tween(begin: _daneben?.$1 == a ? 1.0 : 0.0, end: 0.0),
+                  duration: MediaQuery.disableAnimationsOf(context) ? Duration.zero : const Duration(milliseconds: 520),
                   // Kein Bild hängt ganz gerade.
-                  angle: ((a.nr * 37) % 11 - 5) * 0.008,
+                  builder: (context, k, bild) => Transform.rotate(angle: ((a.nr * 37) % 11 - 5) * 0.008 + 0.07 * k * math.sin(k * 4 * math.pi), alignment: Alignment.topCenter, child: bild),
                   child: Stack(
                     clipBehavior: Clip.none,
                     alignment: Alignment.topCenter,

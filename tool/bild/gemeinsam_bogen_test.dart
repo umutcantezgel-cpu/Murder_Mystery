@@ -2,6 +2,7 @@
 // Gerät an einem Relais auf diesem Rechner. Keine Behauptungen; nur zum Ansehen. Aufruf:
 //   GERAET=handy SPRACHE=en flutter test tool/bild/gemeinsam_bogen_test.dart  →  build/bild/gemeinsam/
 // Mit VERHOER=1 geht es gleich ins erste Verhör, in dem die anderen Karten hochhalten.
+// Mit GERICHT=<akte> verhandeln sie stattdessen zu dritt vor Gericht.
 // ignore_for_file: invalid_use_of_visible_for_testing_member
 import 'dart:io';
 import 'dart:ui' as ui;
@@ -20,6 +21,8 @@ import 'package:mordakte/ermittlung/laden.dart';
 import 'package:mordakte/ermittlung/seite.dart';
 import 'package:mordakte/ermittlung/stand.dart';
 import 'package:mordakte/game/game_view.dart';
+import 'package:mordakte/geschichte/gericht_seite.dart';
+import 'package:mordakte/geschichte/verhandlung.dart';
 import 'package:mordakte/l10n/lookup.dart';
 import 'package:mordakte/l10n/sprache.dart' as app;
 import 'package:mordakte/meta/meta_store.dart';
@@ -30,12 +33,13 @@ import 'package:mordakte_netz/mordakte_netz.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../test/geschichte/bank_hilfe.dart';
 import '../../test/schriften.dart';
 
-const _geraete = {'handy': Size(390, 844), 'pc': Size(1600, 900)};
+const _geraete = {'handy': Size(390, 844), 'klein': Size(360, 700), 'pc': Size(1600, 900), 'laptop': Size(1280, 720)};
 
 void main() {
-  final geraet = Platform.environment['GERAET']?.split(',');
+  final geraet = Platform.environment['GERAET']?.split(',') ?? const ['handy', 'pc'];
   final sprache = Platform.environment['SPRACHE'] ?? 'de';
 
   setUpAll(() async {
@@ -47,7 +51,7 @@ void main() {
   });
 
   for (final MapEntry(key: name, value: groesse) in _geraete.entries) {
-    if (geraet != null && !geraet.contains(name)) continue;
+    if (!geraet.contains(name)) continue;
     testWidgets(name, (t) async {
       SharedPreferences.setMockInitialValues({});
       t.view.physicalSize = groesse;
@@ -101,6 +105,103 @@ void main() {
         ablage = await RundenAblage.laden();
         g = await (await Ermittlungen.verzeichnis()).lade('geschichte_03', mitgenommen: const {});
       });
+
+      if (Platform.environment['GERICHT'] case final akte?) {
+        await t.runAsync(() => relais.schliessen());
+        final alle = await t.runAsync(Ermittlungen.verzeichnis);
+        for (final k in alle!.kapitel) {
+          meta.schliesseErmittlung(k, sterne: 2, minuten: 50);
+        }
+        final b = (await t.runAsync(() => Bankrunde.starten(ben: const LookDef(coat: '#4A5568', skin: '#E8BE96', hair: '#3A2A1E', gender: 'male'), gaeste: const [('Mira', mira), ('Ole', ole)])))!;
+        final (m, o) = (b.gaeste[0], b.gaeste[1]);
+        final v = (await t.runAsync(() => Verhandlung.laden(meta, akte)))!;
+        await t.runAsync(() => Ermittlungen.ort(akte));
+        await zeige(const GemeinsamSeite());
+        await t.ensureVisible(find.byIcon(Icons.expand_more_rounded).last);
+        await t.tap(find.byIcon(Icons.expand_more_rounded).last);
+        await warte(3);
+        await t.ensureVisible(find.byKey(ValueKey('ziel-gericht:$akte')));
+        await warte(3);
+        await bild('gericht_auswahl');
+        b.ben.beginne(RundenKapitel(id: RundenKapitel.gerichtId(akte), lauf: 'lauf', mitgenommen: const {}, merker: const {}));
+        await warte(3);
+        m.setzDich(v);
+        o.setzDich(v);
+        await zeige(GerichtSeite(akte: akte));
+        final tippen = find.byKey(const ValueKey('szene-tippen'));
+        for (var i = 0; i < 40 && tippen.evaluate().isEmpty; i++) {
+          await warte(1);
+        }
+        Future<void> weg() async {
+          for (var i = 0; i < 60 && tippen.evaluate().isNotEmpty; i++) {
+            await t.tap(tippen.last, warnIfMissed: false);
+            await t.pump(const Duration(milliseconds: 400));
+          }
+          await warte();
+        }
+
+        await weg();
+        o.runde.tut('liest');
+        m.runde.halte((m.passende.isEmpty ? m.hand.first.id : m.passende.first.fakt));
+        await warte();
+        await bild('gericht_haelt');
+        await t.tap(find.byKey(ValueKey('mit-${m.id}')));
+        await warte(3);
+        await bild('gericht_blick');
+        await t.tap(find.byKey(const ValueKey('gericht-passt')));
+        await warte(3);
+        o.runde.tut('gericht');
+        final karte = find.byWidgetPredicate((w) => '${w.key}'.startsWith("[<'karte-"));
+        await t.tap(karte.at(1), warnIfMissed: false);
+        await warte(4);
+        final meine = b.ben.gruppe.pulsInhalt!()['vk'] as List?;
+        m.runde.nicke('${meine?.first}', ja: false);
+        o.runde.nicke('${meine?.first}', ja: true);
+        await warte(4);
+        await bild('gericht_nicken');
+        Bankgast wer(String fakt) => [m, o].firstWhere((g) => g.hand.any((f) => f.id == fakt), orElse: () => m);
+        while (m.lage.p.teil == Prozessteil.halbe) {
+          final a = m.lage.p.satz.antworten.where((a) => m.hand.any((f) => f.id == a.fakt) || o.hand.any((f) => f.id == a.fakt)).firstOrNull;
+          final f = a?.fakt ?? m.hand.first.id;
+          final n = m.folge.laenge;
+          wer(f).folge.ziehe(['lege', f]);
+          for (var i = 0; i < 20 && m.folge.laenge == n; i++) {
+            await warte(1);
+          }
+          await warte(3);
+          if (m.lage.p.runde == 1) await bild('gericht_legt');
+          for (var i = 0; i < 3; i++) {
+            final weiter = find.byKey(const ValueKey('gericht-weiter'));
+            if (weiter.evaluate().isNotEmpty) await t.tap(weiter);
+            await warte(2);
+            await weg();
+          }
+        }
+        await bild('gericht_zeugen');
+        final Bankgast? gast = [m, o].where((g) => g.id == m.lage.dran).firstOrNull;
+        for (final g in [m, o]) {
+          g.runde.halte('zeuge-${v.zeugen[1].person}');
+        }
+        await warte(4);
+        await bild('gericht_zeigen');
+        if (gast == null) {
+          await t.tap(find.byKey(ValueKey('zeuge-${v.zeugen[1].person}')));
+        } else {
+          gast.folge.ziehe(['rufe', v.zeugen[1].person]);
+        }
+        await warte(4);
+        await bild('gericht_ruft');
+        await weg();
+        if (v.zeugen[1].fragen.isNotEmpty) m.runde.halte('frage-${v.zeugen[1].fragen.first.id}');
+        await warte(4);
+        await bild('gericht_frage');
+        await t.tap(find.byKey(const ValueKey('gericht-rufen')));
+        await warte(3);
+        await bild('gericht_rufen');
+        await t.pumpWidget(const SizedBox.shrink());
+        await t.runAsync(b.schliessen);
+        return t.pump(const Duration(seconds: 60));
+      }
 
       await zeige(const GemeinsamSeite());
       await bild('eingang');

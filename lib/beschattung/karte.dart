@@ -20,7 +20,7 @@ export 'strassenszene.dart' show Aufnahme;
 
 /// Die Altstadt während eines Auftrags: Jemand geht seiner Wege, andere auch,
 /// und der Detektiv bleibt dran. Die Regeln stehen in [Beschattung].
-class StrassenKarte extends Strassenszene {
+class StrassenKarte extends Strassenszene implements SzenenVerfolgung {
   StrassenKarte(super.daten, this.auftrag, {this.abschnittNr = 0, this._film = 12, this._umgezogen = false, List<Aufnahme>? aufnahmen, this.onEnde, this.onHinweis})
     : aufnahmen = aufnahmen ?? [] {
     welt = bevoelkere([abschnitt.ziel, ...abschnitt.personen, ..._passanten]);
@@ -110,6 +110,7 @@ class StrassenKarte extends Strassenszene {
       gang.spuleVor(ab);
       _spult = false;
     }
+    _abZeit = gang.zeit;
     final hin = math.atan2(ziel.y - y, ziel.x - x);
     stelleDetektiv(x, y, facing: abschnitt.art == AbschnittArt.folgen ? hin : hin + math.pi);
     gang.blickDetektiv = detektivBlick;
@@ -167,6 +168,29 @@ class StrassenKarte extends Strassenszene {
     for (final a in aufnahmen)
       if (a.abschnitt == abschnittNr && (a.leute[abschnitt.ziel.id] ?? 0) >= 2) a.ort,
   };
+
+  /// Geschieht gerade etwas vor den Augen des Detektivs, von dem noch ein gutes Bild fehlt?
+  bool get lohntBild => _lohnt;
+  bool _lohnt = false;
+  final Set<String> _angesagt = {};
+
+  void _pruefeAugenblick() {
+    String? was;
+    if (gang.film > 0) {
+      for (final l in leute.values) {
+        final m = l.moment;
+        if (m == null || gang.guete(l, detektivX, detektivY) < 1) continue;
+        if (!aufnahmen.any((a) => (a.augenblicke[m] ?? 0) >= 2)) was = m;
+      }
+    }
+    if ((was != null) == _lohnt) return;
+    _lohnt = was != null;
+    if (was != null && _angesagt.add(was)) {
+      Klang.instanz.spiele('nadelstich', laut: 0.6, tonhoehe: 1.2);
+      onHinweis?.call(oberflaeche.beschattung_jetzt_bild);
+    }
+    melde();
+  }
 
   /// Drückt ab. `null`: Der Film ist voll.
   @override
@@ -246,6 +270,39 @@ class StrassenKarte extends Strassenszene {
   @override
   List<Offset> get hinterHaeusern => [if (gang.ziel.zuSehen && gang.imBlick) Offset(gang.ziel.x, gang.ziel.y)];
 
+  /// Wer auf die Person klickt, bleibt mit gutem Abstand an ihr dran.
+  @override
+  Verfolgung? get verfolgung {
+    final z = gang.ziel;
+    if (still || abschnitt.art != AbschnittArt.folgen || !z.da || z.imHaus || z.fertig) return null;
+    return (id: z.id, x: z.x, y: z.y, abstand: 7, tempo: z.tempo);
+  }
+
+  /// Beim allerersten Mal geht es erst los, wenn man sich rührt: Niemand soll die Person
+  /// verlieren, während er noch liest, wie man ihr folgt.
+  void warteAufSpieler() {
+    _wartetBei = (detektivX, detektivY);
+    gang.angehalten = true;
+  }
+
+  (double, double)? _wartetBei;
+
+  @override
+  void verfolge() {
+    if (_wartetBei == null) return;
+    _wartetBei = null;
+    if (!still) gang.angehalten = false;
+  }
+
+  /// Zu Beginn zeigt ein Zeichen, um wen es geht, und später, wo sie steckt, sobald man
+  /// sie aus den Augen verliert.
+  @override
+  List<Wegzeichen> get wegzeichen => switch (verfolgung) {
+    final v? when gang.zeit - _abZeit < 7 || !gang.imBlick && gang.kalt > 0.06 => [Wegzeichen(v.id, v.x, v.y, Handlungsbild.folgen)],
+    _ => const [],
+  };
+  double _abZeit = 0;
+
   /// Tarnplätze in der Nähe funkeln, solange man noch keinen nutzt.
   @override
   List<SzenenGlanzPunkt> get glanzpunkte => still || sucher || tarnung != null
@@ -304,6 +361,8 @@ class StrassenKarte extends Strassenszene {
   void szenenSchritt(double sekunden) {
     if (entsorgt || still) return;
     gang.blickDetektiv = detektivBlick;
+    if (_wartetBei case (final x, final y) when sucher || tarnung != null || dist(x, y, detektivX, detektivY) > 0.3) verfolge();
+    _pruefeAugenblick();
     if (abschnitt.art == AbschnittArt.fuehren && gang.ziel.folgt) {
       if (_hin case final h? when gang.imBlick && dist(h.$1, h.$2, detektivX, detektivY) < 1.7 && dist(h.$1, h.$2, gang.ziel.x, gang.ziel.y) < 9) gang.rufe(abschnitt.ziel.folgtBis ?? '');
     }

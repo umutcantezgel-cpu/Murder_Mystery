@@ -16,7 +16,8 @@ Future<void> showNameDialog(BuildContext context, {bool first = false}) async {
     await Navigator.of(context, rootNavigator: true).push(
       PageRouteBuilder<void>(
         fullscreenDialog: true,
-        transitionDuration: const Duration(milliseconds: 260),
+        transitionDuration: Duration.zero,
+        reverseTransitionDuration: const Duration(milliseconds: 260),
         pageBuilder: (_, _, _) => const ErsterAusweis(),
         transitionsBuilder: (_, a, _, kind) => FadeTransition(opacity: a, child: kind),
       ),
@@ -56,6 +57,11 @@ String _gekuerzt(String roh, L l) {
 /// darunter der Name. Alles Weitere (Kleidung, Haare, Klasse) kommt später im Profil.
 class ErsterAusweis extends StatefulWidget {
   const ErsterAusweis({super.key});
+
+  /// Holt das Bild des Raums, bevor die Seite steht (`main`).
+  static void vorladen() => AssetImage(Kulissenbild.pfad('schlosskeller', 2))
+      .resolve(ImageConfiguration.empty)
+      .addListener(ImageStreamListener((bild, _) => bild.dispose(), onError: (_, _) {}));
 
   static const gesichter = [
     Gesicht(weich: true, haut: 1, haar: 1, frisur: 'lang'),

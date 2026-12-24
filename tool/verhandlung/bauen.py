@@ -86,6 +86,8 @@ def lies(pfad):
         if was == 'aus':
             for w in worte[1:]:
                 k['leute'][w] = {'aus': [worte[0], w]}
+            for rolle, w in felder.items():
+                k['leute'][rolle] = {'aus': [worte[0], w]}
         elif was == 'person':
             k['leute'][worte[0]] = {}
     leute = {*k['leute'], 'ich'}
