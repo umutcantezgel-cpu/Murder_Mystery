@@ -87,6 +87,7 @@
   "geschichte_13",
   "geschichte_14",
   "geschichte_15",
+  "geschichte_16",
   "geschichte_17"
  ],
  "uebersicht": {
@@ -1046,6 +1047,17 @@
     "en": "It is thawing in Bridge Street. Under the snow lie eleven letters, and nobody wants to open them."
    },
    "minuten": 100
+  },
+  "geschichte_16": {
+   "titel": {
+    "de": "Der Frühzug",
+    "en": "The early train"
+   },
+   "untertitel": {
+    "de": "Bestellt ist ein Frühstück auf dem Wasser. Das Wasser ist da.",
+    "en": "Breakfast on the water has been ordered. The water is here."
+   },
+   "minuten": 115
   },
   "geschichte_17": {
    "titel": {
@@ -2030,6 +2042,10 @@
   "f_frieda14": "geschichte_14",
   "f_streifen15": "geschichte_15",
   "f_karte15": "geschichte_15",
+  "f_arne16": "geschichte_16",
+  "f_streifen16": "geschichte_16",
+  "f_brief16": "geschichte_16",
+  "f_muetze16": "geschichte_16",
   "f_streifen17": "geschichte_17"
  },
  "folgen": {

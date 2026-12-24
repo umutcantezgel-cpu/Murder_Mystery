@@ -128,9 +128,25 @@ class _LadenState extends State<_Laden> {
         future: _geladen,
         builder: (context, snap) => switch (snap.data) {
           final g? => AkteThema(akte: kulisseZu(g.kapitel), child: MKulisse(bild: 1 + g.kapitel.nr % 4, child: _Spiel(g, runde: widget.runde))),
-          null => MRahmen(
-            aktionen: [MKnopf(text: l.common_back, art: MKnopfArt.zweit, icon: Icons.arrow_back_rounded, onPressed: () => context.go(Routes.detektei))],
-            child: Text(snap.hasError ? l.ermittlung_fehler : l.abend_laedt, style: MSchrift.von(context).leise),
+          // Erst dunkel wie im Kino. Nur wer wirklich wartet, liest etwas und kann zurück.
+          null => Center(
+            child: TweenAnimationBuilder(
+              tween: Tween(begin: 0.0, end: 1.0),
+              duration: const Duration(milliseconds: 1400),
+              curve: const Interval(0.6, 1),
+              builder: (context, sicht, kind) => Opacity(opacity: snap.hasError ? 1 : sicht, child: kind),
+              child: Padding(
+                padding: const EdgeInsets.all(MMass.s24),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(snap.hasError ? l.ermittlung_fehler : l.abend_laedt, style: MSchrift.von(context).text, textAlign: TextAlign.center),
+                    const SizedBox(height: MMass.s24),
+                    MKnopf(text: l.common_back, art: MKnopfArt.zweit, icon: Icons.arrow_back_rounded, onPressed: () => context.go(Routes.detektei)),
+                  ],
+                ),
+              ),
+            ),
           ),
         },
       ),
@@ -522,7 +538,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
             hinweis: r == null || r.gastgeber || danach == null ? null : L.of(context).gemeinsam_naechstes(r.gastgeberName),
             onWeiter: danach == null || (r != null && !r.gastgeber) ? null : () => r == null ? context.go(Routes.ermittlungVon(danach)) : _naechstes(danach),
             onRadio: r != null || radio == null || _meta.geschichteGetan(radio.gehoert) ? null : () => context.go(Routes.geschichteRadio(radio.nr)),
-          ));
+          ), klang: Kapitelszene.abspann);
     }
 
     if (_k.abspann.isEmpty) return ende();
@@ -1017,7 +1033,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
         _zu();
       },
       plan: (
-        graph: _daten.kanon.graph,
+        graph: _karte.plan,
         ich: (look: _karte.detektivAussehen ?? const LookDef(), ort: _karte.wo),
         leute: orte,
         freunde: [

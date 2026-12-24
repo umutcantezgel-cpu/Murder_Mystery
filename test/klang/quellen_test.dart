@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/klang/geschichte.dart';
 import 'package:mordakte/klang/quellen.dart';
 import 'package:mordakte_core/mordakte_core.dart' show TileGrid;
+import 'package:mordakte_klang/mordakte_klang.dart' show musikDatei;
 
 import '../party_widgets/hilfe.dart';
 
@@ -11,7 +12,7 @@ void main() {
   test('Jede Klangquelle ist gebacken', () {
     final geraete = [for (final k in kapitelGeraete.values) for (final (_, g) in k) ...g.values];
     for (final name in {...Klangquellen.dinge.values, ...Klangquellen.gestalten.values, ...Klangquellen.raeume.values, ...Klangquellen.musik, ...geraete}.nonNulls) {
-      expect(File('assets/klang/musik/$name.ogg').existsSync(), isTrue, reason: name);
+      expect(File('assets/klang/${musikDatei(name)}').existsSync(), isTrue, reason: name);
     }
   });
 
@@ -68,7 +69,9 @@ void main() {
     for (final MapEntry(key: kapitel, value: liste) in kapitelGeraete.entries) {
       final trenner = kapitel.lastIndexOf('_'), akte = kapitel.substring(0, trenner), nr = kapitel.substring(trenner + 1);
       for (final merkmal in [for (final (m, _) in liste) ...?m?.split('+')]) {
-        expect(File('content/ermittlung/$akte/$nr.json').readAsStringSync(), contains('"${merkmal.replaceFirst(RegExp('^(ereignis|raetsel):'), '')}"'), reason: '$kapitel $merkmal');
+        for (final kennung in merkmal.replaceFirst(RegExp('^(ereignis|raetsel|thema|griff):'), '').split('.')) {
+          expect(File('content/ermittlung/$akte/$nr.json').readAsStringSync(), contains('"$kennung"'), reason: '$kapitel $merkmal');
+        }
       }
     }
   });

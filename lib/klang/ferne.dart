@@ -64,10 +64,33 @@ class FerneLaute {
     // Vor vierzehn Millionen darf höchstens die Heizung etwas sagen.
     'atmo_lautlos': ['heizung'],
     'atmo_bahnhof': ['laden', 'knarz', 'kauz'],
+    'atmo_altstadt': ['turm', 'hund', 'bahn', 'laden'],
+    'atmo_altstadt_abend': ['turm', 'hund', 'bahn', 'tuer', 'kauz'],
+    'atmo_altstadt_regen': ['turm', 'laden', 'bahn'],
+    'atmo_altstadt_schnee': ['turm', 'hund'],
+    'atmo_lichterfest': ['turm', 'bahn'],
+    'atmo_buchladen': ['bahn', 'schritte'],
+    'atmo_haus': ['turm', 'tuer', 'schritte', 'heizung', 'knarz'],
+    'atmo_hanghaus': ['schritte', 'tuer', 'heizung', 'kauz'],
+    'atmo_saal': ['tuer', 'knarz'],
+    'atmo_saalstill': [],
+    'atmo_leerbuehne': ['knarz', 'heizung', 'turm'],
+    // Die Tannenhöhe: ein sehr altes Haus auf einem sehr windigen Berg.
+    'atmo_tannenhoehe': ['seil', 'heizung', 'schritte', 'tuer', 'eis'],
+    'atmo_brueckenstrasse': ['hund', 'bahn', 'auto'],
+    'atmo_taustube': ['heizung', 'knarz', 'schritte'],
+    'atmo_hafen': ['gueterzug', 'seil'],
+    'atmo_unterdeck': ['kette', 'seil'],
+    'atmo_hundert': ['tuer', 'seil'],
+    'atmo_rotlicht': ['heizung'],
+    'atmo_mast': ['seil', 'eis', 'turm'],
+    'atmo_neujahr': [],
+    'atmo_hundertschlafen': ['heizung', 'knarz', 'seil'],
+    'atmo_neujahrsmorgen': ['turm', 'eis'],
   };
 
   /// Was von draußen kommt und im Haus leiser ist.
-  static const vonDraussen = {'kauz', 'hund', 'auto', 'bahn', 'windspiel', 'kamel', 'laden', 'gueterzug', 'brandung', 'palme', 'seil', 'eis'};
+  static const vonDraussen = {'kauz', 'hund', 'auto', 'bahn', 'windspiel', 'kamel', 'laden', 'gueterzug', 'brandung', 'palme', 'seil', 'eis', 'turm'};
 
   /// Bis zum nächsten Laut: eine halbe bis anderthalb Minuten.
   Duration pause() => Duration(milliseconds: 32000 + _zufall.nextInt(58000));

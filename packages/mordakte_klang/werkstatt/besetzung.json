@@ -102,11 +102,14 @@
     "sechste-saite": [["paul", -0.5], ["fantine", 0], ["azelma", 0]]
  },
  "kapitel": {
+  "post": {"yilmaz": ["vera", 0.5]},
+  "post_gleis_drei": {"loos": ["charles", 1]},
+  "post_funken": {"kapitaen": ["george", -2.5], "wetterfrau": ["eve", 0.5]},
   "*": {
    "nachtradio": ["vera", -1, "funk"], "marcy": ["vera", -1], "marlies": ["fantine", -3, "alt"], "fatma": ["eponine", 0], "merle": ["anna", 0], "jutta": ["jane", -1.5],
    "walter": ["paul", -2.5], "can": ["george", 2.5], "schneider": ["paul", -3], "rojda": ["eve", 0], "burgwart": ["michael", -2.5], "swantje": ["azelma", 0],
    "frank": ["charles", -1.5, "alt"], "enzo": ["george", -1.5, "alt"], "hedda": ["anna", -3, "alt"], "crane": ["michael", 0], "greta": ["mary", 0], "clara": ["anna", 0], "ruby": ["azelma", 0],
-   "kubin": ["charles", -0.5], "sommerfeld": ["mary", -1], "milo": ["azelma", 1.5], "ebert": ["mary", -2], "petersen": ["george", -1]
+   "kubin": ["charles", -0.5], "sommerfeld": ["mary", -1], "milo": ["azelma", 1.5], "tamme": ["michael", 0.5], "ebert": ["mary", -2], "petersen": ["george", -1]
   },
   "geschichte_02": {"nachtradio": ["vera", -1, "nah"], "burgwart": ["michael", -2.5, "telefon"]},
   "ravensmoor": {"edmund": ["paul", 1, "alt"], "konstabler": ["paul", 3.5]},
@@ -123,6 +126,32 @@
    "achleitner": ["jane", -1], "zirngibl": ["paul", 1.5], "moser": ["charles", -2.5, "langsam"], "fahrer": ["michael", 2],
    "nachtradio": ["vera", -1, "nah"], "nachtradio@mitternacht6": ["vera", -1, "funk"],
    "marlies@anruf6": ["fantine", -3, "telefon"], "marlies@ansage6": ["fantine", -3, "telefon"], "zirngibl@v_zirngibl": ["paul", 1.5, "nah"]
+  },
+  "geschichte_07": {
+   "sacht": ["mary", 0, "leise"], "sacht@anruf7": ["mary", 0], "sacht@rosi7": ["mary", 0], "pfannstiel": ["paul", 1], "hopf": ["jane", 0.5], "krall": ["michael", -2], "pia": ["eve", 1],
+   "rosi": ["jane", -3, "telefon"], "band": ["vera", -1, "funk"], "nachtradio": ["vera", -1, "telefon"]
+  },
+  "geschichte_08": {
+   "yilmaz": ["vera", 0.5], "brenner": ["jane", 0], "fahrer": ["michael", 2], "frank": ["charles", -1.5, "telefon", "alt"], "nachtradio": ["vera", -1, "telefon"], "nachtradio@live8": ["vera", -1, "sender"], "nachtradio@klingeln8": ["vera", -1, "funk"]
+  },
+  "geschichte_09": {
+   "wachsmuth": ["michael", -1], "brenner": ["jane", 0], "habicht": ["paul", -2, "alt"], "nothnagel": ["eponine", -2.5, "alt"], "wenk": ["charles", 0.5, "alt"], "rosi": ["jane", -3, "telefon"],
+   "quast": ["michael", 1, "band"], "falk": ["mary", -2.5, "band"], "hedda@r_band9": ["anna", 0, "band"], "marlies@r_band9": ["fantine", 0, "band"], "hedda@elf9": ["anna", -3, "funk"], "habicht@v_habicht9": ["paul", -2, "nah"]
+  },
+  "geschichte_10": {
+   "wachsmuth": ["michael", -1], "brenner": ["jane", 0], "habicht": ["paul", -2, "alt"], "nothnagel": ["eponine", -2.5, "alt"], "wenk": ["charles", 0.5, "alt"], "sacht": ["mary", 0, "leise"], "rosi": ["jane", -3, "alt"],
+   "yilmaz": ["vera", 0.5], "fahrer": ["michael", 2, "telefon"], "enzo@enzo_ruft10": ["george", -1.5, "telefon"], "enzo@bereit10": ["george", -1.5, "telefon"], "enzo@dunkel10": ["george", -1.5, "telefon"], "enzo_telefon": ["george", -1.5, "telefon"]
+  },
+  "geschichte_11": {
+   "wachsmuth": ["michael", -1], "brenner": ["jane", 0], "habicht": ["paul", -2, "alt"], "nothnagel": ["eponine", -2.5, "alt"], "wenk": ["charles", 0.5, "alt"], "chor": ["michael", 3], "rosi": ["jane", -3, "alt"],
+   "yilmaz": ["vera", 0.5], "nachtweih": ["paul", -1, "telefon"], "jutta": ["jane", -1.5, "telefon"], "rojda": ["eve", 0, "telefon"], "gast11": ["eve", -2], "marcy@dran11": ["vera", -1, "telefon"],
+   "marcy@vier11": ["vera", -1, "telefon"], "marcy@frank_s11": ["vera", -1, "telefon"], "marcy@lohn11": ["vera", -1, "telefon"], "marcy@satz11": ["vera", -1, "telefon"], "marcy@vierzig11": ["vera", -1, "telefon"], "marcy@donnerstag11": ["vera", -1, "telefon"],
+   "marcy@hinauf11": ["vera", -1, "telefon"]
+  },
+  "geschichte_12": {
+   "wachsmuth": ["michael", -1], "brenner": ["jane", 0], "habicht": ["paul", -2, "alt"], "nothnagel": ["eponine", -2.5, "alt"], "wenk": ["charles", 0.5, "alt"], "chor": ["michael", 3], "rosi": ["jane", -3, "alt"],
+   "yilmaz": ["vera", 0.5], "jutta": ["jane", -1.5, "telefon"], "rojda@sturm12": ["eve", 0, "telefon"], "wache12": ["paul", 0.5, "telefon"], "kranz": ["mary", -3, "telefon"], "gast11": ["eve", -2],
+   "gast12": ["michael", 1.5], "hedda@l_bank12": ["anna", -3, "alt", "leise"], "marcy@l_bank12": ["vera", -1, "leise"], "rojda_telefon": ["eve", 0, "telefon"], "gast_morgen": ["charles", 2.5, "telefon"]
   },
   "gewoelbe": {"moser": ["charles", -2.5, "langsam"]},
   "abendfrieden": {"halm": ["george", -2.5], "baumpflege": ["michael", -3, "telefon"], "chefin": ["mary", -3], "adeyemi": ["vera", 0], "bruno": ["michael", -2]},
@@ -157,5 +186,48 @@
   "sendeschluss": {"w_pfoertner": ["george", -3], "w_technik": ["anna", 0], "w_koechin": ["fantine", -2], "w_loescher": ["paul", -0.5]},
   "abendfrieden": {"w_wart": ["michael", -2], "w_igel": ["fantine", 0.5], "w_jung": ["charles", 3], "w_giesser": ["george", -1.5]},
   "siegel": {"w_waechter": ["michael", -3.5], "w_prof": ["george", -2], "w_koch": ["charles", -0.5], "w_reporterin": ["mary", 0]}
+ },
+ "post": {
+  "aufgabe": [["charles", 1.5, "nah"], ["jane", -2, "nah"], ["michael", 2, "nah"], ["vera", -2, "nah"], ["paul", 2.5, "nah"], ["eve", -1.5, "nah"], ["george", 1, "nah"]],
+  "schluckauf": [["fantine", 0], ["paul", 0]],
+  "bitter": [["mary", -0.5], ["george", -1.5]],
+  "gruppenbild": [["michael", -1], ["michael", -1]],
+  "treppe": [["fantine", 5], ["fantine", 5]],
+  "befund": [["vera", 0.5], ["george", 0]],
+  "adam": [["charles", 0.5], ["mary", -2, "alt"]],
+  "tandem": [["charles", -1.5, "alt"], ["george", -2, "alt"]],
+  "fussball": [["paul", -1], ["anna", 0]],
+  "wegwerfen": [["george", -2.5, "alt"], ["azelma", 0]],
+  "traudl": [["mary", -3, "alt"], ["mary", -3, "alt"]],
+  "leiden": [["charles", -2], ["jane", 0]],
+  "weihnachten": [["paul", 1], ["mary", -1.5]],
+  "stoert": [["eve", 0], ["azelma", 3.5]],
+  "italien": [["jane", -1.5], ["jane", -1.5]],
+  "selten": [["george", -1, "alt"], ["charles", -2, "alt"]],
+  "kiesel": [["michael", -1.5], ["vera", 0]],
+  "wand": [["paul", -2], ["jane", 1]],
+  "teig": [["george", -3], ["azelma", 1]],
+  "kiste": [["mary", -2, "alt"], ["mary", -2, "alt"]],
+  "brille": [["anna", 1], ["george", -1.5, "alt"]],
+  "klingeln": [["azelma", 4], ["mary", -1, "alt"]],
+  "speisewagen": [["eve", 1], ["michael", 0.5]],
+  "gleis_drei": [["fantine", 1], ["fantine", 1]],
+  "schneemann": [["mary", -1.5], ["fantine", 4]],
+  "fernschach": [["charles", -1, "alt"], ["george", -2, "alt"]],
+  "wetter": [["jane", 0.5], ["michael", 0]],
+  "pfote": [["eponine", 1.5], ["eponine", 1.5]],
+  "gebaerden": [["paul", 1.5], ["paul", 1.5]],
+  "funken": [["charles", -1, "funk"], ["michael", -2.5, "funk"]],
+  "band": [["fantine", -1], ["george", 0]],
+  "flaschenpost": [["azelma", 4.5], ["azelma", 3.5]],
+  "pension": [["vera", 1], ["mary", 0]],
+  "eiswagen": [["anna", -1], ["michael", 1]],
+  "witz": [["charles", 0, "alt"], ["george", -3, "alt"]],
+  "blumen": [["paul", 0.5], ["paul", 0.5]],
+  "wunschzettel": [["fantine", 4], ["fantine", 4]],
+  "bank": [["george", -1.5, "alt"], ["george", -1.5, "alt"]],
+  "buergermeister": [["eve", -1], ["eve", -1]],
+  "lok": [["charles", 0.5], ["michael", 0]],
+  "feierabend": [["paul", -2.5], ["paul", -2.5]]
  }
 }

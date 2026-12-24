@@ -15,7 +15,7 @@ ein. Eine Zeile Text ist Erzählung, `koechin: …` spricht die Köchin, `ich: �
 
 ## Kopf und Leute
 
-    @verhandlung akte=ravensmoor nach=ravensmoor_09 zeugen=3 angeklagt=butler
+    @verhandlung akte=ravensmoor nach=ravensmoor_09 zeugen=3 angeklagt=butler saal=fenster
     # Titel          * Untertitel          ~ wann es geschieht, ohne Jahreszahl
     @aus ravensmoor_09 butler neffe          Leute aus einem Kapitel, mit Name und Aussehen von dort
     @person richter coat=#7b1f24 … gender=m  neue Leute: # Name, * Rolle

@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 
 import '../beschattung/auftrag.dart' show Zeile;
 import '../game/scene/figure_painter.dart' show fnv32;
+import '../klang/stadtklang.dart';
 import 'faelle.dart';
 import 'stadt.dart';
 import 'stand.dart';
@@ -63,6 +64,9 @@ class Stadtleben extends ChangeNotifier {
   Kalendertag get heute => tagIn(0);
   String get zeit => zeiten[stand.zeit];
   String get wetter => heute.wetter[stand.zeit];
+
+  /// Wie die Stadt gerade klingt: Tageszeit, Wetter und das Lichterfest.
+  String get lage => Stadtklang.lage(zeit: zeit, wetter: wetter, fest: zeit == 'abend' && gilt('offen:fest_abend'), danach: gilt('lichterfest'));
 
   void _sichere() {
     sichern?.call(stand);

@@ -14,6 +14,7 @@ import '../ermittlung/gespraech.dart' show Fragestreifen;
 import '../ermittlung/kapitel.dart';
 import '../ermittlung/laden.dart';
 import '../ermittlung/stand.dart';
+import '../ermittlung/zitat.dart';
 import '../game/detektiv_look.dart';
 import '../klang/geschichte.dart';
 import '../klang/klang.dart';
@@ -196,7 +197,15 @@ class _GerichtSeiteState extends State<GerichtSeite> {
         child: Stack(
           fit: StackFit.expand,
           children: [
-            const RepaintBoundary(child: CustomPaint(painter: Gerichtssaal())),
+            // Mit jedem überzeugten Stuhl rückt das Licht ein Stück weiter.
+            RepaintBoundary(
+              child: TweenAnimationBuilder(
+                tween: Tween<double>(end: _p.gewonnen.length.toDouble()),
+                duration: MediaQuery.disableAnimationsOf(context) ? Duration.zero : const Duration(milliseconds: 1600),
+                curve: Curves.easeInOutCubic,
+                builder: (_, stand, _) => CustomPaint(painter: Gerichtssaal(art: Saalart.values.byName(v.saal), stand: stand)),
+              ),
+            ),
             // Während jemand spricht, wartet der Saal, wie er ist.
             Offstage(
               offstage: _lesung != null,
@@ -339,7 +348,7 @@ class _GerichtSeiteState extends State<GerichtSeite> {
             if (!_p.gesagt.contains(i))
               Padding(
                 padding: EdgeInsets.only(bottom: breit ? 12 : 9),
-                child: Fragestreifen(key: ValueKey('schluss-$i'), text: l.tagesfall_zitat(v.saetze[i].text), gefragt: false, breit: breit, onSchau: (_) {}, onTap: () => _sage(i)),
+                child: Fragestreifen(key: ValueKey('schluss-$i'), text: zitat(l, v.saetze[i].text), gefragt: false, breit: breit, onSchau: (_) {}, onTap: () => _sage(i)),
               ),
         ]);
       case Prozessteil.urteil:
@@ -517,7 +526,7 @@ class _BeweisfuehrungState extends State<_Beweisfuehrung> with SingleTickerProvi
                     ? Semantics(
                         liveRegion: true,
                         child: Text.rich(
-                          TextSpan(children: [TextSpan(text: '${widget.anklage?.name ?? ''}: ', style: TextStyle(color: f.akzentHell)), TextSpan(text: l.tagesfall_zitat(spott))]),
+                          TextSpan(children: [TextSpan(text: '${widget.anklage?.name ?? ''}: ', style: TextStyle(color: f.akzentHell)), TextSpan(text: zitat(l, spott))]),
                           style: s.erzaehler.copyWith(fontSize: breit ? 21 : 17.5, height: 1.25),
                         ),
                       )
@@ -711,7 +720,7 @@ class _Zeugenstand extends StatelessWidget {
       for (final x in z.fragen)
         Padding(
           padding: EdgeInsets.only(bottom: breit ? 12 : 9),
-          child: Fragestreifen(key: ValueKey('frage-${x.id}'), text: l.tagesfall_zitat(x.text), gefragt: false, breit: breit, onSchau: (_) {}, onTap: () => onFrage(x)),
+          child: Fragestreifen(key: ValueKey('frage-${x.id}'), text: zitat(l, x.text), gefragt: false, breit: breit, onSchau: (_) {}, onTap: () => onFrage(x)),
         ),
     ]);
     Widget figur(double groesse) => ExcludeSemantics(child: LebendesPortrait(look: wer.look, size: groesse, stimmung: PortraitStimmung.ruhig, spricht: false, kante: farbe, accent: farbe));
