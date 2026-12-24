@@ -249,7 +249,7 @@ void main() {
       unawaited(r.beginne());
       for (var i = 0; i < 20000 && !(r.einsatz != null && r.zahl > 0 && r.wertungen.length > 2); i++) {
         await w.t.pump(const Duration(milliseconds: 60));
-        if (r.bereit && r.akt == Akt.vor) unawaited(r.aufSendung());
+        if (r.bereit && r.akt == Akt.vor) r.aufSendung();
         hand.schritt();
       }
     });
