@@ -25,6 +25,7 @@ import 'gebote.dart';
 import 'geraeusche.dart';
 import 'gluehbirnen.dart';
 import 'handgriff.dart';
+import 'kette.dart';
 import 'klavier.dart';
 import 'klopfen.dart';
 import 'knoten.dart';
@@ -175,6 +176,7 @@ class HandgriffSzene extends StatelessWidget {
         HandgriffArt.kurve => KurveLesen(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.bilderreihe || HandgriffArt.hoerfolge => BilderOrdnen(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.faust => FaustSzene(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.kette => Menschenkette(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.kasse => Kasse(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.pantomime => Pantomime(szene: szene, leute: leute, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.streifen => StreifenFuegen(szene: szene, onFertig: onFertig, onZurueck: zurueck),

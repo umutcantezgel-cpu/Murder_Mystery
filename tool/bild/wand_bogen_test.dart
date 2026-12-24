@@ -18,6 +18,7 @@ import 'package:mordakte/handgriffe/nahaufnahme.dart';
 import 'package:mordakte/handgriffe/raetsel_szene.dart';
 import 'package:mordakte/handgriffe/bild/faustbank.dart';
 import 'package:mordakte/handgriffe/bild/kasten.dart';
+import 'package:mordakte/handgriffe/bild/kette.dart';
 import 'package:mordakte/handgriffe/bild/kochstelle.dart';
 import 'package:mordakte/handgriffe/bild/labor.dart';
 import 'package:mordakte/handgriffe/bild/maschinen.dart';
@@ -39,6 +40,8 @@ import 'package:mordakte/handgriffe/faust.dart';
 import 'package:mordakte/handgriffe/faust_spiel.dart';
 import 'package:mordakte/handgriffe/kasse.dart';
 import 'package:mordakte/handgriffe/kasse_spiel.dart';
+import 'package:mordakte/handgriffe/kette.dart';
+import 'package:mordakte/handgriffe/kette_spiel.dart';
 import 'package:mordakte/handgriffe/pantomime.dart';
 import 'package:mordakte/handgriffe/pantomime_spiel.dart';
 import 'package:mordakte/handgriffe/streifen.dart';
@@ -643,6 +646,54 @@ void main() {
         await _bild(t, '${id}_gestrichen');
         await gib(spiel.dinge.indexWhere((d) => d.id == spiel.loesung), '${id}_richtig');
         await _bild(t, '${id}_ende');
+        await t.pumpWidget(const SizedBox());
+        return;
+      }
+      if (s['handgriff'] == 'kette') {
+        final zustand = t.state(find.byType(Menschenkette)) as dynamic, spiel = zustand.spiel as KettenSpiel, plan = zustand.plan as Kettenplan, u = zustand.einheit as double;
+        Offset an(int platz) => (plan.platz(platz) - Offset(0, 14 * plan.mass)) * u;
+        await _ruhe(t, 10);
+        await _bild(t, '${id}_0');
+        for (var i = 0; i < spiel.glieder.length; i++) {
+          await t.tapAt(an(i));
+          await _ruhe(t, 12);
+          if (i == 0 || i == 4) await _bild(t, '${id}_1$i');
+        }
+        Future<void> stelle(int glied, int platz, [String? name]) async {
+          final g = await t.startGesture(an(spiel.folge.indexOf(glied)));
+          await _ruhe(t, 2);
+          await g.moveTo((an(spiel.folge.indexOf(glied)) + an(platz)) / 2 - Offset(0, 6 * u));
+          await _ruhe(t, 5);
+          if (name != null) await _bild(t, name);
+          await g.moveTo(an(platz));
+          await _ruhe(t, 12);
+          await g.up();
+          await _ruhe(t, 14);
+        }
+
+        // Vorn stimmt es bis zum Vierten, dahinter nicht.
+        for (var i = 0; i < 3; i++) {
+          if (spiel.folge[i] != i) await stelle(i, i, i == 1 ? '${id}_2' : null);
+        }
+        if (spiel.folge[3] == 3) await stelle(4, 3);
+        await t.tap(find.byKey(const Key('kette-anpacken')));
+        await _ruhe(t, 26);
+        await _bild(t, '${id}_3');
+        await _ruhe(t, 20);
+        await _bild(t, '${id}_4');
+        for (var i = spiel.fest; i < spiel.glieder.length; i++) {
+          if (spiel.folge[i] != i) await stelle(i, i);
+        }
+        await t.tap(find.byKey(const Key('kette-anpacken')));
+        for (var k = 0; k < 200 && !spiel.geschafft; k++) {
+          await _ruhe(t, 1);
+        }
+        await _ruhe(t, 16);
+        await _bild(t, '${id}_5');
+        await _ruhe(t, 18);
+        await _bild(t, '${id}_6');
+        await _ruhe(t, 40);
+        await _bild(t, '${id}_7');
         await t.pumpWidget(const SizedBox());
         return;
       }

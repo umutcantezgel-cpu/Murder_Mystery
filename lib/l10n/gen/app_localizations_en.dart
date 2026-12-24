@@ -11056,6 +11056,37 @@ class LEn extends L {
       'When the other side leans back, pull harder. When it goes slack, ease off.';
 
   @override
+  String get handgriff_kette_hilfe =>
+      'Tap everybody once and they will tell you where they want to be. Drag them to move them.';
+
+  @override
+  String get handgriff_kette_anpacken => 'Grab hold';
+
+  @override
+  String get handgriff_kette_dunkel => 'Lights out';
+
+  @override
+  String handgriff_kette_falsch(int platz) {
+    return 'At number $platz somebody grabs at thin air.';
+  }
+
+  @override
+  String get handgriff_kette_tipp_frag =>
+      'There are still three dots over some of the heads. Ask those first.';
+
+  @override
+  String get handgriff_kette_tipp_figur =>
+      'There are still three dots over some of the pieces. Tap those first.';
+
+  @override
+  String handgriff_kette_tipp(int platz, String name) {
+    return 'Number $platz should be: $name.';
+  }
+
+  @override
+  String get handgriff_kette_tipp_fertig => 'That’s right. Now all together.';
+
+  @override
   String get handgriff_kasse_auftrag => 'Check every slot against the list.';
 
   @override

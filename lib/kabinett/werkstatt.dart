@@ -92,6 +92,7 @@ class Werkstatt {
         'hoerfolge' => _hoerfolge(r, s, v),
         'faust' => _faust(r, s, v),
         'kasse' => _kasse(r, s, v),
+        'kette' => _kette(r, s, v),
         'pantomime' => _pantomime(r, s, v),
         'streifen' => _streifen(r, s, v),
         'klavier' => _klavier(r, s),

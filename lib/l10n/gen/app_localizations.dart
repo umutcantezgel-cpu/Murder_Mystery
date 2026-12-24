@@ -18083,6 +18083,54 @@ abstract class L {
   /// **'Lehnt sich da jemand zurück, dann zieh fester. Wird es locker, gib nach.'**
   String get handgriff_faust_tipp_halte;
 
+  /// Handgriff Kette (Leute in der richtigen Reihenfolge an ein Kabel stellen, dann packen alle an)
+  ///
+  /// In de, this message translates to:
+  /// **'Tippe alle einmal an, dann sagen sie, wo sie hinwollen. Zum Umstellen ziehen.'**
+  String get handgriff_kette_hilfe;
+
+  /// Handgriff Kette (Leute in der richtigen Reihenfolge an ein Kabel stellen, dann packen alle an)
+  ///
+  /// In de, this message translates to:
+  /// **'Anpacken'**
+  String get handgriff_kette_anpacken;
+
+  /// Handgriff Kette (Leute in der richtigen Reihenfolge an ein Kabel stellen, dann packen alle an)
+  ///
+  /// In de, this message translates to:
+  /// **'Licht aus'**
+  String get handgriff_kette_dunkel;
+
+  /// Handgriff Kette (Leute in der richtigen Reihenfolge an ein Kabel stellen, dann packen alle an)
+  ///
+  /// In de, this message translates to:
+  /// **'An Stelle {platz} greift jemand ins Leere.'**
+  String handgriff_kette_falsch(int platz);
+
+  /// Handgriff Kette (Leute in der richtigen Reihenfolge an ein Kabel stellen, dann packen alle an)
+  ///
+  /// In de, this message translates to:
+  /// **'Über manchen Köpfen sind noch drei Punkte. Frag die zuerst.'**
+  String get handgriff_kette_tipp_frag;
+
+  /// Handgriff Kette (Leute in der richtigen Reihenfolge an ein Kabel stellen, dann packen alle an)
+  ///
+  /// In de, this message translates to:
+  /// **'Über manchen Figuren sind noch drei Punkte. Tippe die zuerst an.'**
+  String get handgriff_kette_tipp_figur;
+
+  /// Handgriff Kette (Leute in der richtigen Reihenfolge an ein Kabel stellen, dann packen alle an)
+  ///
+  /// In de, this message translates to:
+  /// **'An Stelle {platz} gehört: {name}.'**
+  String handgriff_kette_tipp(int platz, String name);
+
+  /// Handgriff Kette (Leute in der richtigen Reihenfolge an ein Kabel stellen, dann packen alle an)
+  ///
+  /// In de, this message translates to:
+  /// **'So passt es. Jetzt alle zusammen.'**
+  String get handgriff_kette_tipp_fertig;
+
   /// Handgriff Kasse (Münzen zählen, dann hören, wer eine unterm Schuh hat)
   ///
   /// In de, this message translates to:

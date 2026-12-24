@@ -11100,6 +11100,37 @@ class LDe extends L {
       'Lehnt sich da jemand zurück, dann zieh fester. Wird es locker, gib nach.';
 
   @override
+  String get handgriff_kette_hilfe =>
+      'Tippe alle einmal an, dann sagen sie, wo sie hinwollen. Zum Umstellen ziehen.';
+
+  @override
+  String get handgriff_kette_anpacken => 'Anpacken';
+
+  @override
+  String get handgriff_kette_dunkel => 'Licht aus';
+
+  @override
+  String handgriff_kette_falsch(int platz) {
+    return 'An Stelle $platz greift jemand ins Leere.';
+  }
+
+  @override
+  String get handgriff_kette_tipp_frag =>
+      'Über manchen Köpfen sind noch drei Punkte. Frag die zuerst.';
+
+  @override
+  String get handgriff_kette_tipp_figur =>
+      'Über manchen Figuren sind noch drei Punkte. Tippe die zuerst an.';
+
+  @override
+  String handgriff_kette_tipp(int platz, String name) {
+    return 'An Stelle $platz gehört: $name.';
+  }
+
+  @override
+  String get handgriff_kette_tipp_fertig => 'So passt es. Jetzt alle zusammen.';
+
+  @override
   String get handgriff_kasse_auftrag => 'Vergleiche jede Rinne mit dem Zettel.';
 
   @override
