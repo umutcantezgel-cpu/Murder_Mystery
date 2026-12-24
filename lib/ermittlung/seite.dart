@@ -379,6 +379,11 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
   /// Nach jedem Schritt: Geschieht etwas, steht eine Wahl an, ist das Kapitel zu Ende?
   void _weiter() {
     if (_mitgehoert.isNotEmpty && (_fenster == null || _passt(_mitgehoert.first))) return _hoere();
+    if (_stand.entschieden case (final e, final o)?) {
+      _schliesse();
+      return _zeige(_stand.waehle(e, o), marke: _runde == null ? null : L.of(context).gemeinsam_entschieden(o.text));
+    }
+    if (_stand.offeneWahl case final e?) return _waehle(e);
     if (_stand.anstehend case final e?) {
       final umzug = e.personen.isNotEmpty || e.zu != null || e.zeit != null || e.wahl != null;
       if (umzug) {
@@ -394,11 +399,6 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
         },
       );
     }
-    if (_stand.entschieden case (final e, final o)?) {
-      _schliesse();
-      return _zeige(_stand.waehle(e, o), marke: _runde == null ? null : L.of(context).gemeinsam_entschieden(o.text));
-    }
-    if (_stand.offeneWahl case final e?) return _waehle(e);
     if (_stand.zuEnde && !_fertig) {
       _schliesse();
       return _beende();
@@ -409,8 +409,9 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
 
   /// Eine Entscheidung im Kapitel. Allein zählt der erste Tipp, in der Runde stimmen alle ab.
   void _waehle(Ereignis e) {
-    final wartet = e.zeilen.reversed.map((z) => z.wer).nonNulls.where((w) => _sprecher(w) != null).firstOrNull ?? _zuletzt;
+    final wartet = [e.gefragtVon, _zuletzt].nonNulls.where((w) => _sprecher(w) != null).firstOrNull;
     final look = wartet == null ? null : _sprecher(wartet)?.look;
+    final nurStimme = wartet == 'nachtradio';
     final r = _runde;
     r?.frage(e);
     Kapitelton.wahl(e.id);
@@ -419,6 +420,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
         return WahlFenster(
           wahl: e.wahl!,
           look: look,
+          nurStimme: nurStimme,
           onWahl: (o) {
             _schliesse();
             _zeige(_stand.waehle(e, o), marke: Wege.spaeter(o, widget.geladen.folgen).isEmpty ? null : L.of(context).wege_wirkt);
@@ -432,6 +434,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
       return WahlFenster(
         wahl: e.wahl!,
         look: look,
+        nurStimme: nurStimme,
         marke: l.gemeinsam_wahl,
         gewaehlt: meine,
         onWahl: wurf ? (_) {} : (o) => r.stimme(e, o),
@@ -459,7 +462,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
     // Was sich nach der Lösung noch ereignet hätte, bringt trotzdem seine Merker mit.
     if (!_nochImBild) {
       for (var i = 0; i < 20; i++) {
-        if (_stand.anstehend case final e?) _stand.geschieht(e);
+        if (_stand.folgendes case final e?) _stand.geschieht(e);
       }
     }
     final schonGeloest = _meta.ermittlungFertig(_k.id) != null;

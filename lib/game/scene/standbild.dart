@@ -42,6 +42,9 @@ class Standbild {
   /// So viele sichtbare Stücke fehlen noch ([abgleichen]).
   int fehlen = 0;
 
+  /// So viele sichtbare Stücke zeigen noch einen alten Stand, etwa ohne das Licht der Fenster.
+  int ueberholt = 0;
+
   /// Ein Stück knapp außerhalb des Bildes, eben auf Vorrat gemalt. Es bleibt ein paar Bilder
   /// lang gemeldet: Unter Last lässt der Browser einzelne Bilder aus.
   Image? get vorrat => _bild - _vorratSeit < 4 ? _vorrat?.bild ?? _vorratGrund : null;
@@ -183,7 +186,7 @@ class Standbild {
   }) {
     var frei = hoechstens;
     final uhr = Stopwatch()..start();
-    fehlen = 0;
+    fehlen = ueberholt = 0;
     var gemaltes = 0;
     bool darf(_Stueck s) {
       if (!fertig) return frei > 0;
@@ -224,6 +227,7 @@ class Standbild {
         bewegt(s.feld);
         continue;
       }
+      if (s.veraltet || s.anders != null) ueberholt++;
       _sichtbar.add(s);
       for (var i = 0; i < s.dinge.length; i++) {
         final d = s.dinge[i];

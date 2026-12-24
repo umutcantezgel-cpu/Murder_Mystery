@@ -214,6 +214,19 @@ class Morgensonne {
       ? const Color(0xFF3E352B)
       : const Color(0xFF685D47);
 
+  /// Steht jemand mit den Füßen bei [o] (Welt-Bildkoordinaten) im Freien?
+  bool scheintAuf(Offset o) {
+    _frei;
+    return !_haus.contains(o);
+  }
+
+  /// Figuren werden vorab so weit abgedunkelt, dass sie nach [belichten] nur wenig heller sind als
+  /// drinnen. Haut, weißes Haar und helle Mäntel wären sonst eine einzige weiße Fläche.
+  late final ColorFilter figurenfarbe = () {
+    double k(double d) => math.min(1, (1 - d) * 1.12);
+    return ColorFilter.mode(Color.from(alpha: 1, red: k(_dodge.r), green: k(_dodge.g), blue: k(_dodge.b)), BlendMode.modulate);
+  }();
+
   /// Heller wird im Schnee nichts: So behalten auch verschneite Mauern und Büsche ihre Zeichnung.
   static const _schneeHell = Color(0xFFECE6EA);
 
