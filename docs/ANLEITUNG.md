@@ -23,7 +23,7 @@ Gewölbe und die klassischen Fälle. Die Druckfassung des Schlosskellers, das Ka
 
 ## 1. Was Mordakte ist
 
-Mordakte ist zweierlei: eine **lange Krimigeschichte** in rund 80 Kapiteln, allein oder zu viert, und ein
+Mordakte ist zweierlei: eine **lange Krimigeschichte** in mehr als 90 Kapiteln, allein oder zu viert, und ein
 **Krimiabend** für die ganze Runde. Beides spielt in denselben **acht Akten**.
 
 - **Die andere Hälfte** heißt die Geschichte. Du gehst selbst durch die Schauplätze, sprichst mit den Leuten, suchst,
