@@ -97,8 +97,12 @@ class RundenKapitel {
   static const augenzeuge = 'augenzeuge';
   factory RundenKapitel.amBahnuebergang() => RundenKapitel(id: augenzeuge, lauf: Ermittlungsrunde.neuerLauf(), mitgenommen: const {}, merker: const {});
 
+  /// „Die Fuchsjagd“: einer ist der Fuchs, bis zu vier sitzen in den Peilwagen.
+  static const fuchsjagd = 'fuchsjagd';
+  factory RundenKapitel.imRevier() => RundenKapitel(id: fuchsjagd, lauf: Ermittlungsrunde.neuerLauf(), mitgenommen: const {}, merker: const {});
+
   /// So viele passen hinein.
-  static int plaetze(String? id) => id == alibi || id == augenzeuge ? 8 : 4;
+  static int plaetze(String? id) => id == alibi || id == augenzeuge ? 8 : (id == fuchsjagd ? 5 : 4);
 
   /// Die Akte, die verhandelt wird, sonst `null`.
   String? get gericht => gerichtAus(id);

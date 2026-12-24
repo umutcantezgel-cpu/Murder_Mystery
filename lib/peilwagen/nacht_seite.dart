@@ -23,6 +23,7 @@ import 'karte.dart';
 import 'leute.dart';
 import 'nacht.dart';
 import 'szene.dart';
+import 'zuruf.dart';
 
 enum _Teil { szene, fahrt, urteil, chor, ende }
 
@@ -458,9 +459,9 @@ class _NachtSeiteState extends State<NachtSeite> {
             onTat: _tat,
           ),
         ),
-        if (_ruf case final r?) Positioned(left: 8, right: 8, bottom: 8, child: Align(alignment: Alignment.bottomCenter, child: _Zwischenruf(rede: r, name: widget.buch.stimmen[r.wer]?.name.text ?? '', onZu: _rufWeg))),
+        if (_ruf case final r?) Positioned(left: 8, right: 8, bottom: 8, child: Align(alignment: Alignment.bottomCenter, child: Zwischenruf(rede: r, name: widget.buch.stimmen[r.wer]?.name.text ?? '', onZu: _rufWeg))),
         if (_ruf == null)
-          if (_anleitung(l) case final a?) Positioned(left: 8, right: 8, top: 8, child: IgnorePointer(child: Center(child: _Anleitung(a)))),
+          if (_anleitung(l) case final a?) Positioned(left: 8, right: 8, top: 8, child: IgnorePointer(child: Center(child: Anleitung(a)))),
       ],
     );
     if (quer) {
@@ -674,7 +675,7 @@ class _NachtSeiteState extends State<NachtSeite> {
       children: [
         Positioned.fill(child: Padding(padding: EdgeInsets.fromLTRB(10, rand.top + 10, 10, rand.bottom + 10), child: Karte(fahrt: _f, lichter: _lichter, vorschau: false))),
         if (_chorRede case final r?)
-          Positioned(left: 20, right: 20, bottom: rand.bottom + 76, child: Center(child: _Zwischenruf(key: ValueKey(r), rede: r, name: widget.buch.stimmen[r.wer]?.name.text ?? '', onZu: null))),
+          Positioned(left: 20, right: 20, bottom: rand.bottom + 76, child: Center(child: Zwischenruf(key: ValueKey(r), rede: r, name: widget.buch.stimmen[r.wer]?.name.text ?? '', onZu: null))),
         Positioned(right: 24, bottom: rand.bottom + 20, child: MKnopf(key: const ValueKey('peil-weiter'), text: l.peil_weiter, art: MKnopfArt.zweit, icon: Icons.chevron_right_rounded, onPressed: _chorZuEnde)),
       ],
     );
@@ -831,63 +832,4 @@ class _NachtSeiteState extends State<NachtSeite> {
       ],
     );
   }
-}
-
-/// Jemand redet dazwischen: kleines Gesicht, ein Satz.
-class _Zwischenruf extends StatelessWidget {
-  const _Zwischenruf({super.key, required this.rede, required this.name, required this.onZu});
-  final Rede rede;
-  final String name;
-  final VoidCallback? onZu;
-
-  @override
-  Widget build(BuildContext context) {
-    final s = MSchrift.von(context), f = MFarben.von(context), breit = MRahmen.doppelseite(context);
-    return GestureDetector(
-      onTap: onZu,
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 760),
-        child: DecoratedBox(
-          decoration: BoxDecoration(color: const Color(0xF20E171C), borderRadius: BorderRadius.circular(MMass.r14), border: Border.all(color: f.akzent)),
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(10, 8, 16, 8),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Portrait(look: aussehen(rede.wer), size: breit ? 84 : 58, circle: true),
-                const SizedBox(width: 12),
-                Flexible(
-                  child: Semantics(
-                    liveRegion: true,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Text(name, style: s.marke.copyWith(fontSize: breit ? 17 : 14, color: f.akzentHell)),
-                        Text(rede.text.text, style: s.text.copyWith(fontSize: breit ? 21 : 16.5, height: 1.25, color: const Color(0xFFFFF3D6))),
-                      ],
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _Anleitung extends StatelessWidget {
-  const _Anleitung(this.text);
-  final String text;
-
-  @override
-  Widget build(BuildContext context) => DecoratedBox(
-    decoration: BoxDecoration(color: const Color(0xF2FFE2A0), borderRadius: BorderRadius.circular(MMass.r14)),
-    child: Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-      child: Text(text, textAlign: TextAlign.center, style: MDruckSchrift.text.copyWith(fontSize: MRahmen.doppelseite(context) ? 20 : 16, height: 1.22, color: const Color(0xFF2B1D10))),
-    ),
-  );
 }

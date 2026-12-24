@@ -461,11 +461,11 @@ def peilzeilen(repo):
     `peilfunk` die Sendungen selbst. Die mischt erst `peil.py`; dort steht statt der laufenden Nummer Sender und Zeile."""
     ordner, leute, aus = repo / 'content/peilwagen', {}, {'peilwagen': [], 'peilfunk': []}
     zeilen = lambda name: [z.rstrip() for z in (ordner / name).read_text().splitlines() if z.strip() and not z.startswith('//')]
-    for z in zeilen('besetzung.txt') + zeilen('kurz.txt'):
+    for z in zeilen('besetzung.txt') + zeilen('kurz.txt') + zeilen('jagd.txt'):
         if z.startswith('stimme '):
             w = z.split(' | ')[0].split()
             leute[w[1]] = [w[2], float(w[3]), *w[4:]]
-    for name in [f.name for f in sorted(ordner.glob('[0-9][0-9].txt'))] + ['immer.txt', 'kurz.txt']:
+    for name in [f.name for f in sorted(ordner.glob('[0-9][0-9].txt'))] + ['immer.txt', 'kurz.txt', 'jagd.txt']:
         sender, szene, freund = None, None, None
         for z in zeilen(name):
             if z.startswith('> '):
@@ -474,6 +474,8 @@ def peilzeilen(repo):
                 sender, szene, nr = z.split()[1], None, -1
             elif z.startswith('freund '):
                 freund = z.split()[1]
+            elif z.startswith('jagd '):
+                sender, szene = None, None
             elif z.startswith('  ') or szene:
                 nr = nr + 1 if sender else 0
                 m = re.match(r'\s*([a-z0-9]+)(?: [a-z0-9]+)?: (.+)', z)

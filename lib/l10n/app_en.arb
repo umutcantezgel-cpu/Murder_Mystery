@@ -5655,5 +5655,204 @@
   "abzeichen_haeferl": "Three in the Morning",
   "abzeichen_haeferl_text": "Find out who sets out two cups every night.",
   "abzeichen_nachtzulage": "Night Bonus",
-  "abzeichen_nachtzulage_text": "Find twenty-five transmitters on loose nights."
+  "abzeichen_nachtzulage_text": "Find twenty-five transmitters on loose nights.",
+  "jagd_titel": "The Fox Hunt",
+  "jagd_unter": "One flees with the transmitter, the others take bearings",
+  "jagd_vorwort": "The fox sends his message piece by piece, from corner to corner. After every piece everyone moves at once: he goes two corners at most, and so does every van. Get in his way and you have him. Once he has said it all, he has escaped.",
+  "jagd_jagen": "Hunt the fox",
+  "jagd_jagen_text": "Ten foxes, each more cunning than the last. Alone or together in front of one device.",
+  "jagd_fliehen": "Be the fox yourself",
+  "jagd_fliehen_text": "Two or three vans driven by the computer are at your heels.",
+  "jagd_runde": "Everyone on their own device",
+  "jagd_runde_text": "Two to five people: one is the fox, the others sit in the vans and plan out loud. The fox is listening.",
+  "jagd_leicht": "Two sleepy vans",
+  "jagd_mittel": "Two wide-awake vans",
+  "jagd_schwer": "Three wide-awake vans",
+  "jagd_los": "Start the hunt",
+  "jagd_zu": "Hunt {nr} first",
+  "@jagd_zu": {
+    "placeholders": {
+      "nr": {
+        "type": "int"
+      }
+    }
+  },
+  "jagd_nr": "Hunt {nr}",
+  "@jagd_nr": {
+    "placeholders": {
+      "nr": {
+        "type": "int"
+      }
+    }
+  },
+  "jagd_von_nr": "Round {nr}",
+  "@jagd_von_nr": {
+    "placeholders": {
+      "nr": {
+        "type": "int"
+      }
+    }
+  },
+  "jagd_wagen": "Van {nr}",
+  "@jagd_wagen": {
+    "placeholders": {
+      "nr": {
+        "type": "int"
+      }
+    }
+  },
+  "jagd_nachricht": "His message",
+  "jagd_nachricht_du": "Your message",
+  "jagd_noch": "{n, plural, =0{All said} =1{One piece to go} other{{n} pieces to go}}",
+  "@jagd_noch": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "jagd_strich": "Draw the line",
+  "jagd_strich_neu": "Redraw the line",
+  "jagd_hin": "To: {ort}",
+  "@jagd_hin": {
+    "placeholders": {
+      "ort": {
+        "type": "String"
+      }
+    }
+  },
+  "jagd_bleiben": "Stay right here",
+  "jagd_waehle": "Tap a corner",
+  "jagd_wartet": "Still waiting for: {wer}",
+  "@jagd_wartet": {
+    "placeholders": {
+      "wer": {
+        "type": "String"
+      }
+    }
+  },
+  "jagd_ohne": "Wait no longer",
+  "jagd_unterwegs": "Everyone is moving …",
+  "jagd_lern_drehen": "Turn the wheel until the needle rests on “quiet” at the far left. Then draw the line.",
+  "jagd_lern_fahren": "Tap a bright corner. This van will drive there, two corners at most.",
+  "jagd_lern_kreuz": "Where the lines cross is where he was a moment ago. Put this van where he wants to go next.",
+  "jagd_lern_fuchs": "You have just transmitted, so now they know roughly where you are. Tap a bright corner and vanish.",
+  "jagd_dach": "From a golden roof two pieces go out at once.",
+  "jagd_senden": "Go there and transmit",
+  "jagd_senden_hier": "Stay here and transmit",
+  "jagd_fluestern": "Whisper",
+  "jagd_fluestern_text": "Only those close by can hear you.",
+  "jagd_vollgas": "Full throttle",
+  "jagd_vollgas_text": "Three corners this time instead of two.",
+  "jagd_doppel": "Tape recorder",
+  "jagd_doppel_text": "Plays where you just were. Their line points exactly between the two.",
+  "jagd_mal": "{n}× left",
+  "@jagd_mal": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "jagd_naechster": "{n, plural, =1{The nearest van is one corner away.} other{The nearest van is {n} corners away.}}",
+  "@jagd_naechster": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "jagd_erwischt": "Caught!",
+  "jagd_entwischt": "Got away!",
+  "jagd_erwischt_von": "{wer} caught the fox in round {nr}.",
+  "@jagd_erwischt_von": {
+    "placeholders": {
+      "nr": {
+        "type": "int"
+      },
+      "wer": {
+        "type": "String"
+      }
+    }
+  },
+  "jagd_entwischt_text": "The fox said everything in {nr} rounds.",
+  "@jagd_entwischt_text": {
+    "placeholders": {
+      "nr": {
+        "type": "int"
+      }
+    }
+  },
+  "jagd_film": "How it really went",
+  "jagd_film_weiter": "To the result",
+  "jagd_e_runden": "Rounds",
+  "jagd_e_gesagt": "Said",
+  "jagd_e_von": "{n} of {alle}",
+  "@jagd_e_von": {
+    "placeholders": {
+      "alle": {
+        "type": "int"
+      },
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "jagd_e_daecher": "High roofs",
+  "jagd_e_knapp": "Near misses",
+  "jagd_nochmal": "Hunt again",
+  "jagd_naechste": "Next fox",
+  "jagd_wieder": "Flee again",
+  "jagd_zurueck": "Back",
+  "jagd_vrba": "Ask Mrs Vrba",
+  "jagd_stand": "{n} of 10 foxes",
+  "@jagd_stand": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "jagd_flucht_stand": "{n, plural, =1{Got away once} other{Got away {n} times}}",
+  "@jagd_flucht_stand": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "jagd_fuchs": "Fox",
+  "jagd_computer": "Computer",
+  "jagd_du_bist": "You are the fox",
+  "jagd_dein_wagen": "You are in van {nr}",
+  "@jagd_dein_wagen": {
+    "placeholders": {
+      "nr": {
+        "type": "int"
+      }
+    }
+  },
+  "jagd_wer_fuchs": "Who is the fox?",
+  "jagd_wer_fuchs_text": "Tap a name. The computer drives the empty vans, so that at least two are always hunting.",
+  "jagd_beginnen": "Count to a hundred",
+  "jagd_warte": "{name} is handing out the vans.",
+  "@jagd_warte": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "jagd_reihum": "Next one is the fox",
+  "jagd_punkte": "Points",
+  "jagd_punkte_text": "The fox scores a point for every piece sent. Whoever catches him scores five.",
+  "jagd_karte": "Map",
+  "jagd_wechsel": "Map or frame",
+  "jagd_frei": "Fox hunt",
+  "peil_plan_ganz": "Show the whole map",
+  "peil_plan_nah": "Closer",
+  "abzeichen_fuchsbau": "Fox den",
+  "abzeichen_fuchsbau_text": "Look for all ten foxes of the fox hunt.",
+  "abzeichen_reineke": "Reynard",
+  "abzeichen_reineke_text": "Get away five times as the fox in the fox hunt."
 }

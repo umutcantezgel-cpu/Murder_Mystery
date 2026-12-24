@@ -1,0 +1,403 @@
+// Die Fuchsjagd: Einer versteckt sich mit dem Sender in der Stadt, die Wagen suchen ihn. Aufbau siehe LIESMICH.md.
+// Zuerst, was in jeder Jagd vorkommen kann. Gibt es mehrere Zeilen, kommt jedes Mal eine andere dran.
+
+stimme franzi charles 2.5 nah | Franzi | Franzi | Bertls großer Bruder. War in Melbourne. | Bertl's big brother. Has been in Melbourne.
+
+> kreuz
+vrba: Dort war er eben. Jetzt fährt er weiter, höchstens zwei Ecken. Stellen Sie sich ihm in den Weg. | That is where he was a moment ago. Now he moves on, two corners at most. Put yourself in his way.
+
+> leer
+sperl: Nichts. Er flüstert. Dann ist er wenigstens nicht in der Nähe. | Nothing. He is whispering. Then at least he is nowhere near us.
+sperl: Kein Mucks. Hier hört man nur sich selber. | Not a sound. All one can hear here is oneself.
+
+> doppel
+sperl: Die Nadel geht nicht ganz hinunter. Da senden zwei, und der Strich zeigt genau zwischen sie. | The needle will not go all the way down. There are two of them sending, and the line points exactly between them.
+vrba: Zwei Füchse auf einmal? Einer davon ist ein Tonband. | Two foxes at once? One of them is a tape recorder.
+
+> dach
+sperl: Das war ein hohes Dach. Zwei Stück auf einmal. | That was a high roof. Two pieces in one go.
+vrba: Er sitzt oben. Da kommt er mit jedem Wort doppelt so weit. | He is up on a roof. Every word goes twice as far from there.
+
+> nah
+vrba: Den hätten wir fast gehabt. Ich hab seine Rücklichter gesehen. | We almost had him. I saw his tail lights.
+sperl: Um eine Ecke. Eine einzige Ecke. | By one corner. One single corner.
+vrba: Er ist da irgendwo. Ich rieche den Auspuff. | He is here somewhere. I can smell the exhaust.
+
+> fast
+sperl: Er ist gleich fertig. Wenn wir ihn jetzt nicht bekommen, hat er alles gesagt. | He is nearly done. If we do not get him now, he will have said everything.
+
+> tipp
+vrba: Er kennt unsere Wagen, er sieht sie ja. Lassen Sie ihm nicht den Weg frei, den er haben will. | He knows our vans, he can see them. Do not leave open the way he wants to take.
+vrba: Einer fährt ihm nach, der andere fährt voraus. Hinterherfahren allein hat noch nie wen gebracht. | One drives after him, the other drives ahead. Following alone never caught anybody.
+sperl: Die goldenen Dächer sind für ihn doppelt so viel wert. Dort will er hin. | The golden roofs are worth double to him. That is where he wants to go.
+sperl: Stellen Sie die Wagen nicht nebeneinander. Zwei Striche, die fast gleich laufen, kreuzen sich nirgends. | Do not put the vans side by side. Two lines that run almost the same way cross nowhere.
+
+jagd bertl | Der erste Fuchs | The First Fox
+datum Ostermontag, 18. April 1960 | Easter Monday, 18 April 1960
+unter Er ist zwölf und hat ein Fahrrad. | He is twelve and he has a bicycle.
+fuchs mut=0.9 schlau=0 kniffe=0,0,0
+nachricht Ich bin / der Fuchs / und habe / heute keine / Hausaufgabe. / Der Aal / hat überhaupt / nie eine. / Das finde / ich gut / vom / Aal. | I am / the fox / and I / have no / homework today. / The eel / never has / any homework / at all. / I like / that about / the eel.
+sender fuchs_bertl
+  bertl: Hier ist der Fuchs. Ich sage nicht, wo ich bin. | This is the fox. I am not saying where I am.
+  bertl: Bau. Wohnung vom Fuchs. Hat immer zwei Ausgänge. | Badger. Shares his den with the fox. The den always has two exits.
+  bertl: Das ist das letzte Wort in Band eins. Band zwei hab ich jetzt auch. | That is near the end of volume one. I have got volume two now as well.
+  bertl: Ich fahre mit dem Rad. Das ist erlaubt, ich hab gefragt. | I am on my bicycle. That is allowed, I asked.
+  ~ stille 1.5
+
+> vor
+sperl: Das Ministerium hat angefragt. In einem halben Jahr keine einzige Anzeige. Man möchte wissen, wozu es uns gibt. | The Ministry has enquired. Not one report in half a year. They would like to know what we are for.
+vrba: Und was haben Sie geantwortet? | And what did you answer?
+sperl: Dass wir üben. | That we are practising.
+vrba: Dann üben wir. Die Amateurfunker machen das jedes Frühjahr: Einer ist der Fuchs und versteckt sich mit dem Sender. Alle anderen suchen ihn. | Then let us practise. The radio amateurs do it every spring: one of them is the fox and hides with a transmitter. Everyone else looks for him.
+sperl: Zum Vergnügen? | For pleasure?
+vrba: Zum Zwecke der Wissenschaft. Wir haben heute sogar zwei Wagen. Und einen Fuchs hab ich auch. | For the purposes of science. We even have two vans today. And I have found us a fox.
+bertl: Hier ist der Fuchs! Zählt bis hundert! | This is the fox! Count to a hundred!
+
+> ruf
+bertl: Ihr seid ganz falsch! | You are completely wrong!
+bertl: Ich seh euch! Ich wink sogar! | I can see you! I am even waving!
+bertl: Gleich muss ich über eine Brücke. Das hätte ich nicht sagen sollen. | I have to cross a bridge in a minute. I should not have said that.
+bertl: Mein Rad quietscht. Das ist Absicht. | My bicycle squeaks. That is on purpose.
+
+> erwischt
+bertl: Das war unfair. Ihr habt einen Motor. | That was not fair. You have got an engine.
+sperl: Zwei Motoren. | Two engines.
+bertl: Darf ich noch einmal? | Can I go again?
+vrba: Es gibt noch andere, die Fuchs sein wollen. Es hat sich herumgesprochen. | There are others who want to be the fox. Word has got round.
+
+> entwischt
+bertl: Fertig! Ich hab alles gesagt! | Done! I have said all of it!
+vrba: Er hat uns mit einem Fahrrad abgehängt, Herr Ingenieur. | He shook us off on a bicycle, Mr Sperl.
+sperl: Das schreibe ich nicht ins Protokoll. | I am not putting that in the report.
+
+jagd kielmann | Im Dreivierteltakt | In Three-Four Time
+datum Sonntag, 1. Mai 1960 | Sunday, 1 May 1960
+unter Sie nimmt ein Taxi und lässt es Walzer fahren. | She takes a taxi and has it drive a waltz.
+fuchs mut=0.5 schlau=0.3 kniffe=1,0,0
+nachricht Eins, zwei, drei, / eins, zwei, drei. / Ein Fuchs / geht nie / geradeaus. / Er geht / im Kreis, / und der Herr / führt. / Wer keinen / Herrn hat, / nimmt einen Sessel. | One, two, three, / one, two, three. / A fox / never walks / straight on. / He goes / in circles, / and the gentleman / leads. / If you have / no gentleman, / take a chair.
+sender fuchs_kielmann
+  kielmann: Hier ist der Fuchs. Haltung, bitte. | This is the fox. Posture, please.
+  kielmann: Wer sucht, soll nicht hetzen. Eins, zwei, drei. Und drehen. | Those who seek should not rush. One, two, three. And turn.
+  kielmann: Herr Chauffeur, links herum. Der Walzer geht links herum. | Driver, turn left. The Viennese waltz turns left.
+  kielmann: Ich sehe zwei Wagen, und keiner hält den Takt. | I see two vans, and neither of them is keeping time.
+  ~ stille 1.5
+
+> vor
+kielmann: Ich habe gehört, man wird gesucht. In meinem Alter ist das eine Einladung. | I hear one gets looked for. At my age that is an invitation.
+sperl: Gnädige Frau, Sie haben ein Knieleiden. | Madam, you have a bad knee.
+kielmann: Der Taxler hat zwei gesunde. | The taxi driver has two good ones.
+vrba: Sie flüstert vielleicht einmal. Dann hört sie nur, wer in der Nähe steht. | She may whisper once. Then only those who are close by can hear her.
+kielmann: Eine Dame wird nicht laut, wenn sie etwas zu sagen hat. | A lady does not raise her voice when she has something to say.
+
+> ruf
+kielmann: Zu spät. Sie waren auf der Eins, ich war schon bei der Drei. | Too late. You were on one, I was already on three.
+kielmann: Der Herr Ingenieur zählt wieder mit dem Fuß. Ich höre es bis hierher. | Mr Sperl is counting with his foot again. I can hear it from here.
+kielmann: Nicht auf die Füße schauen. Auf die Stadt. | Do not look at your feet. Look at the city.
+kielmann: Damenwahl! | Ladies' choice!
+
+> erwischt
+kielmann: Na bitte. Sie haben mich aufgefordert. | There you are. You have asked me to dance.
+sperl: Gnädige Frau, ich habe Sie gestellt. | Madam, I have apprehended you.
+kielmann: Das ist dasselbe, junger Mann. Es kommt nur auf die Haltung an. | That is the same thing, young man. It is only a matter of posture.
+
+> entwischt
+kielmann: Und Schluss. Verbeugung. | And finish. Take a bow.
+vrba: Sie hat uns im Kreis geführt. Dreimal. | She led us in circles. Three times.
+kielmann: Links herum, Frau Vrba. Immer links herum. | To the left, Mrs Vrba. Always to the left.
+
+jagd toth | Wenn er aufgeht | When It Rises
+datum Samstag, 14. Mai 1960 | Saturday, 14 May 1960
+unter Ein Lieferwagen, der nach Semmeln riecht. | A delivery van that smells of rolls.
+fuchs mut=0.7 schlau=0.4 kniffe=0,2,0
+nachricht Man nehme / einen Fuchs, / vierzig Kilo / Mehl / und ein / Lieferauto. / Dann lasse man / alles gehen, / bis es / doppelt / so schnell / ist. | Take / one fox, / forty kilos / of flour / and a / delivery van. / Leave / everything to rise / until it / goes / twice / as fast.
+sender fuchs_toth
+  toth: Hier ist der Fuchs. Ich hab noch Semmeln auszufahren. | This is the fox. I still have rolls to deliver.
+  toth: Wer mich findet, bekommt eine. Mit Mohn. | Whoever finds me gets one. With poppy seeds.
+  ~ motor | Ein Motor springt an und fährt davon. | An engine starts and drives away.
+  toth: Das war eine Kurve. Jetzt sind die Kipferl hinten durcheinander. | That was a bend. Now the croissants in the back are all mixed up.
+  ~ stille 1.5
+
+> vor
+toth: Ich mach mit, aber um sieben muss ich fertig sein. Dann kommen die Leute. | I will play, but I have to be done by seven. That is when people come in.
+vrba: Haben Sie überhaupt geschlafen? | Have you slept at all?
+toth: Ich hab neunzehn Jahre am Tag geschlafen. Heute seh ich einmal, wie das ausschaut. | I have slept through the day for nineteen years. Today I am going to see what it looks like.
+sperl: Achtung, der Mann hat einen Lieferwagen. Wenn er Gas gibt, schafft er drei Ecken statt zwei. | Careful, the man has a delivery van. When he steps on it he can do three corners instead of two.
+
+> ruf
+toth: Ist das hell hier heroben! | It is so bright up here!
+toth: Eine Dame hat mir gewinkt. Sie hat gesagt: Er ist aufgegangen. | A lady waved to me. She said: It has risen.
+toth: Kommt nur, die Semmeln werden kalt! | Come on, the rolls are getting cold!
+toth: Ich fahr jetzt dort hin, wo es nach Kaffee riecht. | Now I am driving to where it smells of coffee.
+
+> erwischt
+toth: So. Jeder eine. Und eine für den Herrn Hofrat. | There. One each. And one for the Hofrat.
+sperl: Das ist Bestechung. | That is bribery.
+toth: Das ist Mohn. | That is poppy seed.
+
+> entwischt
+toth: Ausverkauft! | Sold out!
+vrba: Der Mann hat neunzehn Jahre keinen Tag gesehen, und dann fährt er uns davon. | The man has not seen daylight in nineteen years, and then he outruns us.
+
+jagd emil | Zwei auf einer Welle | Two on One Wavelength
+datum Sonntag, 29. Mai 1960 | Sunday, 29 May 1960
+unter Er fährt, sie bleibt stehen. Oder umgekehrt. | He drives, she stays put. Or the other way round.
+fuchs mut=0.5 schlau=0.5 kniffe=0,0,3
+nachricht Er fährt / zu langsam. / Sie hat / die Karte / verkehrt herum. / Er hat / den Büchsenöffner / vergessen. / Sie hat ihn. / Wir sind / sehr glücklich / geschieden. | He drives / too slowly. / She has / the map / upside down. / He forgot / the tin / opener. / She has it. / We are / very happily / divorced.
+sender fuchs_emil
+  emil: Hier ist der Fuchs. | This is the fox.
+  hanna: Hier ist die Füchsin. Er kann das nicht allein. | This is the vixen. He cannot do it alone.
+  emil: Ich habe gesagt, du sollst aussteigen und dort senden. | I told you to get out and transmit from over there.
+  hanna: Und ich habe gesagt, es regnet. | And I told you it is raining.
+  emil: Es regnet nicht, das ist ein Brunnen. | It is not raining, that is a fountain.
+  ~ stille 1.5
+
+> vor
+sperl: Sie haben gemeinsam unterschrieben. Da steht: ein Fuchs. | You signed it together. It says here: one fox.
+hanna: Wir sind ein Fuchs. Er ist vorn, ich bin hinten. | We are one fox. He is the front, I am the back.
+emil: Sie hat das zweite Gerät. Wenn sie aussteigt, hören Sie uns doppelt. | She has the second set. When she gets out, you will hear us twice.
+sperl: Dann geht die Nadel nicht ganz hinunter, und der Strich zeigt genau zwischen die beiden. | Then the needle will not go all the way down, and the line points exactly between the two.
+vrba: So ist das in einer Ehe. | That is marriage for you.
+hanna: Geschieden, Frau Vrba. | Divorced, Mrs Vrba.
+
+> ruf
+hanna: Da vorne hätten wir abbiegen müssen. | We should have turned off back there.
+emil: Das war Absicht! | That was deliberate!
+hanna: Er sagt, das war Absicht. | He says that was deliberate.
+emil: Sie hat gelacht. Haben Sie das gehört? Schreiben Sie das auf. | She laughed. Did you hear that? Write that down.
+
+> erwischt
+emil: Das ist ihre Schuld. | That is her fault.
+hanna: Das ist seine Schuld. | That is his fault.
+sperl: Ich notiere: Einigkeit. | I am noting down: agreement.
+
+> entwischt
+hanna: Wir haben gewonnen. Emil! Wir haben zusammen etwas gewonnen! | We won. Emil! We won something together!
+emil: Dann darf ich jetzt den Büchsenöffner halten. | Then I get to hold the tin opener now.
+vrba: Herr Ingenieur, fahren wir. Die brauchen uns nicht. | Let us drive on, Mr Sperl. They do not need us.
+
+jagd novotny | Der hört uns kommen | He Hears Us Coming
+datum Sonntag, 12. Juni 1960 | Sunday, 12 June 1960
+unter Er sieht keinen einzigen Wagen und weiß von jedem, wo er steht. | He cannot see a single van and knows where every one of them is.
+fuchs mut=0.3 schlau=0.9 kniffe=3,0,0
+nachricht Ihr Wagen / hat ein / Loch im / Auspuff, / das linke / hintere Rad / ist ein Cis, / und der Herr / neben Ihnen / kaut / an einem / Bleistift. | Your van / has a / hole in / its exhaust, / the left / rear wheel / is a C sharp, / and the gentleman / beside you / is chewing / on a / pencil.
+sender fuchs_novotny
+  novotny: Hier ist der Fuchs. Ich gehe spazieren. | This is the fox. I am out for a walk.
+  novotny: Ein Wagen biegt ab. Der andere wartet. Der Motor läuft auf drei Zylindern. | One van is turning. The other is waiting. The engine is running on three cylinders.
+  ~ stille 2
+  novotny: Jemand hat gerade eine Tür zugemacht, ganz leise. Das war Frau Vrba. | Somebody has just closed a door, very quietly. That was Mrs Vrba.
+  novotny: Der Wind ist heute gut. | The wind is good today.
+  ~ stille 1.5
+
+> vor
+sperl: Herr Novotny, Sie sind blind. Wie wollen Sie uns davonlaufen? | Mr Novotny, you are blind. How do you mean to run away from us?
+novotny: Sie haben die Augen offen und kommen trotzdem überall zu spät. | You have your eyes open and still arrive late everywhere.
+novotny: Meine Nichte schiebt mich im Rollstuhl der Hausmeisterin. Er ist frisch geölt. | My niece is pushing me in the caretaker's wheelchair. It has just been oiled.
+vrba: Und wenn wir ganz leise fahren? | And if we drive very quietly?
+novotny: Dann höre ich, dass Sie leise fahren. | Then I shall hear that you are driving quietly.
+sperl: Er wird oft flüstern. Wer weit weg steht, hört dann gar nichts. | He will whisper a lot. Anyone far away will hear nothing at all.
+
+> ruf
+novotny: Sie haben gerade geschaltet. In den zweiten. Es war der falsche. | You have just changed gear. Into second. It was the wrong one.
+novotny: Da vorne spielt jemand Klavier. Das A ist zu tief. Ich komme am Montag. | Somebody is playing the piano up ahead. The A is flat. I shall come on Monday.
+novotny: Zwei Straßen. Nein, eine. Ich gehe lieber. | Two streets away. No, one. I had better leave.
+novotny: Der Herr Ingenieur seufzt. | Mr Sperl is sighing.
+
+> erwischt
+novotny: Sie haben den Motor abgestellt und den Berg herunterrollen lassen. | You switched off the engine and let it roll down the hill.
+vrba: Das hab ich bei der Straßenbahn gelernt. | I learned that on the trams.
+novotny: Ich habe nur noch die Vögel gehört. Und dann hörten die Vögel auf. Bravo. | All I could hear was the birds. And then the birds stopped. Bravo.
+
+> entwischt
+novotny: Das war die ganze Nachricht. Gute Nacht, Frau Vrba. | That was the entire message. Good night, Mrs Vrba.
+sperl: Ich kaue nicht an Bleistiften. | I do not chew pencils.
+vrba: Am linken, Herr Ingenieur. Seit Oktober. | The left one, Mr Sperl. Since October.
+
+jagd jolan | An Land | On Dry Land
+datum Sonntag, 26. Juni 1960 | Sunday, 26 June 1960
+unter Die Ilonka liegt fest, ihre Schifferin nicht. | The Ilonka is moored, her skipper is not.
+fuchs mut=0.6 schlau=0.7 kniffe=1,1,1
+nachricht Wer am Wasser / wohnt, / muss nicht / weglaufen. / Er macht / das Tau los / und wartet, / bis das Ufer / weggeht. / Grüße / von der / Ilonka. | If you live / on the water / you never / have to run. / You cast / off the rope / and wait / for the shore / to leave. / Greetings / from the / Ilonka.
+sender fuchs_jolan
+  jolan: Hier ist der Fuchs. Ich gehe an Land. Es schwankt. | This is the fox. I am going ashore. It is swaying.
+  jolan: An Land gibt es überall Ecken. Auf der Donau gibt es keine. | On land there are corners everywhere. There are none on the Danube.
+  ~ schiffshorn | Ein Schiffshorn, tief und weit weg. | A ship's horn, deep and far away.
+  jolan: Das war die Ilonka. Sie fragt, wo ich bleibe. | That was the Ilonka. She is asking where I am.
+  ~ stille 1.5
+
+> vor
+jolan: Ich habe zwei Tage. Dann fahren wir bis Budapest. | I have two days. Then we are off to Budapest.
+vrba: Und die Briefe? | And the letters?
+jolan: Dreiundvierzig. Beim letzten Mal waren es neunzehn. | Forty-three. Last time it was nineteen.
+sperl: Sie nimmt von allem etwas: einmal flüstern, einmal Vollgas, einmal das Tonband. | She takes a little of everything: one whisper, one burst of speed, one tape.
+jolan: Beim Zoll heißt das Reisebedarf. | At customs they call that travel supplies.
+
+> ruf
+jolan: Ihr sucht wie der Zoll. Zu zweit und in die falsche Richtung. | You search like the customs. In pairs and in the wrong direction.
+jolan: Ein Mann hat mich nach dem Weg gefragt. Mich! | A man asked me the way. Me!
+jolan: Hier riecht es nach Teer. Ich fühle mich wie zu Hause. | It smells of tar here. I feel quite at home.
+jolan: Eure Stadt ist schön. Nur sehr fest. | Your city is beautiful. Only very solid.
+
+> erwischt
+jolan: Gut. Auf dem Wasser hättet ihr mich nie bekommen. | Good. You would never have got me on the water.
+vrba: Auf dem Wasser wären wir ertrunken. | On the water we would have drowned.
+jolan: Das meine ich. | That is what I mean.
+
+> entwischt
+jolan: Leinen los! | Cast off!
+sperl: Sie war dreimal am Kanal und kein einziges Mal auf dem Schiff. | She was at the canal three times and not once on the boat.
+vrba: Sie wollte nur schauen, ob es noch da ist. | She just wanted to see if it was still there.
+
+jagd kral | Immer hinauf | Always Up
+datum Sonntag, 10. Juli 1960 | Sunday, 10 July 1960
+unter Er kennt jedes hohe Dach der Stadt. Und er ist verlobt. | He knows every high roof in the city. And he is engaged.
+fuchs mut=1.4 schlau=0.7 kniffe=1,1,0
+nachricht Von hier / oben sieht / man alles. / Den Peilwagen, / die Frau Vrba, / das Butterbrot / vom Ingenieur. / Nur den / eigenen Kopf / sieht man / von hier oben / nicht. | From up / here you / see everything. / The van, / Mrs Vrba, / the engineer's / sandwich. / The only thing / you cannot see / from up here / is your / own head.
+sender fuchs_kral
+  kral: Hier ist der Fuchs. Ich bin oben. Ich bin immer oben. | This is the fox. I am up high. I am always up high.
+  kral: Fräulein Lidi hält die Leiter. | Miss Lidi is holding the ladder.
+  ~ stille 1.5
+  kral: Von hier sieht man bis zum Schneeberg. Und da unten, der kleine graue Punkt, das sind Sie. | You can see as far as the Schneeberg from here. And that little grey dot down there, that is you.
+  ~ stille 1.5
+
+> vor
+kral: Ich hab im Sommer nur montags frei. Aber der Chef hat gesagt, heute darf das Rad einmal ohne mich. | In summer I only get Mondays off. But the boss said the Wheel can do without me for once today.
+vrba: Und was hat sie gesagt? Drüben an der Lände? | And what did she say? Over on the canal bank?
+kral: Sie hat mit der Küchenlampe Ja gesagt. Viermal. Dann war die Birne hin. | She said yes with the kitchen lamp. Four times. Then the bulb went.
+sperl: Achten Sie auf die goldenen Dächer. Auf jedem wird er zwei Stück seiner Nachricht los. | Watch the golden roofs. On each of them he gets rid of two pieces of his message.
+kral: Woher wissen Sie, dass ich hinaufwill? | How do you know I want to go up?
+
+> ruf
+kral: Da ist eine Taube. Sie schaut mich an. | There is a pigeon here. It is looking at me.
+kral: Fräulein Lidi sagt, ich soll aufpassen. Das hat noch nie jemand gesagt. | Miss Lidi says I should be careful. Nobody ever said that to me before.
+kral: Ganz oben ist man nicht allein, da ist noch ein Rauchfangkehrer. | You are not alone up at the very top, there is a chimney sweep as well.
+kral: Ich komm gleich herunter. Oder hinauf. Eins von beiden. | I am coming down in a minute. Or going up. One or the other.
+
+> erwischt
+kral: Sie haben unten gewartet. | You were waiting at the bottom.
+sperl: Jede Leiter hat ein unteres Ende. | Every ladder has a lower end.
+kral: Das sagt die Lidi auch immer. | That is what Lidi always says, too.
+
+> entwischt
+kral: Alles gesagt! Diesmal bis zum Schluss! | I said it all! Right to the end this time!
+vrba: Lassen Sie ihn. Der hat lang genug gebraucht, bis er einen Satz fertig hatte. | Let him be. It took him long enough to finish a sentence.
+
+jagd pokorny | Der Fuchs im Porzellanladen | The Fox in the China Shop
+datum Sonntag, 4. September 1960 | Sunday, 4 September 1960
+unter Er macht Reklame, während er flieht. | He advertises while he is on the run.
+wagen 3
+fuchs mut=1 schlau=0.8 kniffe=1,1,2
+nachricht Porzellan / vom Pokorny! / Es fällt / aus dem zweiten / Stock / und steht / wieder auf. / Diesen Fuchs / bringt Ihnen / Porzellan / Pokorny, / Hetzgasse sieben. | Pokorny's / china! / It falls / from the second / floor / and gets / up again. / This fox / is brought / to you / by Pokorny, / 7 Hetzgasse.
+sender fuchs_pokorny
+  pokorny: Hier ist der Fuchs! Und jetzt im Angebot: der Fuchsteller, sechsteilig! | This is the fox! And now on offer: the fox plate, set of six!
+  ~ haeferl_neu | Ein Häferl wird auf den Tisch gestellt. | A cup is set down on the table.
+  pokorny: Hören Sie das? Das war kein Sprung. Das war Qualität! | Do you hear that? That was not a crack. That was quality!
+  pokorny: Wer mich findet, bekommt zehn Prozent. Wer mich nicht findet, bekommt elf! | Find me and you get ten per cent off. Fail to find me and you get eleven!
+  ~ stille 1.5
+
+> vor
+zinner: Frau Vrba, Sperl. Ich möchte Sie bitten, die Übungen weniger auffällig zu gestalten. | Mrs Vrba, Sperl. I must ask you to make these exercises a little less conspicuous.
+vrba: Warum, Herr Hofrat? | Why, Herr Hofrat?
+zinner: Am Stadionbad werden Wetten angenommen. Ich habe fünf Schilling auf Herrn Pokorny gesetzt. | They are taking bets at the Stadium baths. I have put five schillings on Mr Pokorny.
+pokorny: Drei Wagen gegen mich! Das muss ins Schaufenster! | Three vans against me! That has to go in the shop window!
+sperl: Drei Wagen. Woher haben wir einen dritten Wagen? | Three vans. Where did we get a third van?
+zinner: Das ist mein eigener. Ich fahre nur bis dreißig. | That one is my own. I never drive above thirty.
+
+> ruf
+pokorny: Sonderangebot! Nur solange der Fuchs reicht! | Special offer! While foxes last!
+pokorny: Ich habe unterwegs vier Service verkauft. | I have sold four dinner services along the way.
+pokorny: Vorsicht, Kundschaft! Fahren Sie langsam, die Dame trägt eine Suppenschüssel! | Careful, customers! Drive slowly, that lady is carrying a soup tureen!
+pokorny: Kennen Sie schon das Modell Früh auf? | Have you seen our Early Riser range?
+
+> erwischt
+pokorny: Zehn Prozent. Ich halte mein Wort. | Ten per cent. I keep my word.
+zinner: Ich habe fünf Schilling verloren. | I have lost five schillings.
+sperl: Gegen sich selbst, Herr Hofrat. | To yourself, Herr Hofrat.
+
+> entwischt
+pokorny: Elf Prozent! | Eleven per cent!
+zinner: Ich habe gewonnen. Das wird nicht im Protokoll stehen. | I have won. This will not appear in the report.
+sperl: Welches Protokoll, Herr Hofrat? | What report, Herr Hofrat?
+
+jagd zinner | Fortsetzung folgt | To Be Continued
+datum Sonntag, 25. September 1960 | Sunday, 25 September 1960
+unter Der Hofrat flieht. Das Ministerium sitzt hinten. | The Hofrat is on the run. The Ministry is in the back seat.
+wagen 3
+fuchs mut=0.5 schlau=1 kniffe=2,1,2
+nachricht Kapitel / einundvierzig. / Der Telegraphist / löscht / das Licht. / Da hört er, / ganz leise, / dass ihn / jemand / sucht. / Er lächelt. / Fortsetzung folgt. | Chapter / forty-one. / The telegraphist / puts out / the light. / Then he hears, / very faintly, / that someone / is looking / for him. / He smiles. / To be continued.
+sender fuchs_zinner
+  zinner: Hier ist der Fuchs. Einundvierzigstes Kapitel. | This is the fox. Chapter forty-one.
+  zinner: Der Telegraphist Valentin verließ das Postgebäude durch die Hintertür. | Valentin the telegraphist left the post office by the back door.
+  zinner: Hinter ihm lagen dreißig Dienstjahre. Vor ihm lag eine Seitengasse. | Behind him lay thirty years of service. Before him lay a side street.
+  zinner: Anmerkung des Verfassers: Hier läuft er. | Author's note: at this point he runs.
+  ~ stille 1.5
+
+> vor
+sperl: Hinten sitzt ein Herr vom Ministerium. Er schreibt alles auf. | There is a gentleman from the Ministry in the back. He is writing everything down.
+vrba: Und wer ist heute der Fuchs? | And who is the fox today?
+zinner: Ich. | I am.
+sperl: Herr Hofrat, heute wird entschieden, ob es uns weiter gibt. | Herr Hofrat, today they decide whether we go on existing.
+zinner: Eben. Wenn Sie mich nicht finden, Sperl, dann hat das Ministerium recht. | Precisely. If you do not find me, Sperl, then the Ministry is right.
+zinner: Und wenn Sie mich finden, dann habe ich dreißig Jahre lang gute Leute ausgebildet. Zählen Sie bis hundert. | And if you do find me, then I have spent thirty years training good people. Count to a hundred.
+
+> ruf
+zinner: Er bog links ab. Nein. Streichen Sie das. Er bog rechts ab. | He turned left. No. Strike that. He turned right.
+zinner: Seit neunzehnhundertdreißig bin ich nicht mehr gelaufen. Es geht noch. | I have not run since nineteen thirty. It still works.
+zinner: Der Verfasser bittet um etwas mehr Abstand. | The author requests a little more distance.
+zinner: Sperl, Ihr Blinker ist an. | Sperl, your indicator is on.
+
+> erwischt
+zinner: Sperl. | Sperl.
+sperl: Herr Hofrat. | Herr Hofrat.
+zinner: Der Herr vom Ministerium hat gefragt, wer Ihnen das beigebracht hat. Ich habe gesagt: Die Stadt. | The gentleman from the Ministry asked who taught you all this. I told him: the city did.
+zinner: Und das hier lag seit Oktober auf meinem Tisch. Ein Bleistift, mittlere Härte. Bewilligt. | And this has been on my desk since October. One pencil, medium. Approved.
+vrba: Sie haben doch gar keinen beantragt, Herr Ingenieur. | But you never applied for one, Mr Sperl.
+zinner: Nein. Das ist mir aufgefallen. | No. I noticed that.
+
+> entwischt
+zinner: Fortsetzung folgt. | To be continued.
+sperl: Der Herr vom Ministerium hat das Kapitel mitgeschrieben. Er will wissen, ob Valentin sie bekommt. | The gentleman from the Ministry took the chapter down. He wants to know whether Valentin gets her.
+zinner: Dann müssen sie uns wohl behalten. | Then I suppose they will have to keep us.
+
+jagd franzi | Band drei | Volume Three
+datum Samstag, 5. November 1960 | Saturday, 5 November 1960
+unter Diesen Fuchs hat niemand angemeldet. | Nobody registered this fox.
+wagen 3
+fuchs mut=0.7 schlau=1 kniffe=2,2,2
+nachricht Daheim. / Siehe auch: / Stiegenhaus, / Zwetschkenknödel, / Zähneputzen. / Steht nicht / im Lexikon. / Steht am / Dachboden / und hat / Sommersprossen. / Servus, Bertl. | Home. / See also: / staircase, / plum dumplings, / brushing teeth. / Not found / in the encyclopaedia. / Found in / the attic, / with / freckles. / Hello, Bertl.
+sender fuchs_franzi
+  franzi: Wir lesen weiter im Lexikon. Band drei, C bis Eis. | We continue with the encyclopaedia. Volume three, C to Ice.
+  franzi: Känguru steht leider nicht drin. Das kommt erst in Band sechs. | Kangaroo is not in it, I am afraid. That comes in the next volume.
+  franzi: Dampfer. Großes Schiff. Braucht von Melbourne bis Genua fünf Wochen. | Crossing. Journey over the sea. Takes five weeks from Melbourne to Genoa.
+  franzi: Das finde ich nicht gut vom Dampfer. | I do not like that about the crossing.
+  ~ stille 1.5
+
+> vor
+sperl: Heute ist keine Übung angesetzt. | There is no exercise scheduled for today.
+vrba: Trotzdem sendet einer. Seit einer Stunde, von jeder Ecke ein Stück. Er macht das genau nach den Regeln. | Somebody is transmitting all the same. For an hour now, one piece from every corner. He is doing it exactly by the rules.
+bertl: Darf ich heute mitfahren? Mama hat gesagt, bis acht. | Can I come along today? Mum said until eight.
+sperl: Der liest aus einem Lexikon vor. | He is reading from an encyclopaedia.
+bertl: Aus welchem Band? | Which volume?
+sperl: Aus dem dritten. | The third.
+bertl: Den dritten haben wir nicht. Den hat mein Bruder mitgenommen. | We have not got the third. My brother took it with him.
+vrba: Herr Ingenieur. Fahren Sie. | Mr Sperl. Drive.
+
+> ruf
+franzi: Da vorne war früher ein Zuckerlgeschäft. | There used to be a sweet shop up ahead.
+franzi: Ich sehe einen Peilwagen und hinten am Fenster ein Paar Ohren. Die kenn ich. | I can see a van, and a pair of ears at the back window. I know those ears.
+franzi: So klein hab ich die Stadt gar nicht in Erinnerung. | I do not remember the city being this small.
+bertl: Schneller! | Faster!
+
+> erwischt
+bertl: Du bist es. | It is you.
+franzi: Fünf Wochen Schiff. Und dann jagt ihr mich zwei Stunden durch die Landstraße. | Five weeks at sea. And then you chase me all over the Landstrasse for two hours.
+bertl: Die Nadel ist noch ganz. | The needle is still in one piece.
+franzi: Ich weiß. Ich hab dich gehört. Nicht jede Nacht. Aber einmal, im Oktober, bei gutem Wetter. Entweder ihr hört mich, hast du gesagt. | I know. I heard you. Not every night. But once, in October, when the weather was right. Either you can hear me, you said.
+bertl: Oder ihr hört mich nicht. | Or you cannot hear me.
+sperl: Zehn Meter Draht auf einem Dachboden, und das geht bis Australien. | Ten metres of wire in an attic, and it carries to Australia.
+vrba: Schreiben Sie es auf, Herr Ingenieur. Mit dem mittleren. | Write that down, Mr Sperl. With the middle one.
+
+> entwischt
+franzi: Servus, Bertl. | Hello, Bertl.
+bertl: Halt! Frau Vrba, bleiben Sie stehen, ich steig aus! | Stop! Mrs Vrba, pull over, I am getting out!
+sperl: Den müssen wir nicht mehr stellen. | We do not have to catch that one any more.
+vrba: Nein. Der ist schon da. | No. He is there already.

@@ -59,6 +59,9 @@ class Stadt {
     }
   }
 
+  /// Wohin von dieser Ecke eine Straße führt.
+  Set<String> nachbarn(String ecke) => _nachbarn[ecke] ?? const {};
+
   static String strecke(String a, String b) => a.compareTo(b) < 0 ? '$a-$b' : '$b-$a';
 
   static Stadt lies(String text) {

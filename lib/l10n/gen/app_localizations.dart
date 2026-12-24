@@ -24358,6 +24358,492 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Finde fünfundzwanzig Sender in losen Nächten.'**
   String get abzeichen_nachtzulage_text;
+
+  /// No description provided for @jagd_titel.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Fuchsjagd'**
+  String get jagd_titel;
+
+  /// No description provided for @jagd_unter.
+  ///
+  /// In de, this message translates to:
+  /// **'Einer flieht mit dem Sender, die anderen peilen'**
+  String get jagd_unter;
+
+  /// No description provided for @jagd_vorwort.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Fuchs funkt von Ecke zu Ecke seine Nachricht. Nach jedem Stück fahren alle gleichzeitig: Er höchstens zwei Ecken, jeder Wagen auch. Wer ihm in den Weg kommt, hat ihn. Hat er alles gesagt, ist er entwischt.'**
+  String get jagd_vorwort;
+
+  /// No description provided for @jagd_jagen.
+  ///
+  /// In de, this message translates to:
+  /// **'Den Fuchs jagen'**
+  String get jagd_jagen;
+
+  /// No description provided for @jagd_jagen_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Zehn Füchse, einer schlauer als der andere. Allein oder zusammen vor einem Gerät.'**
+  String get jagd_jagen_text;
+
+  /// No description provided for @jagd_fliehen.
+  ///
+  /// In de, this message translates to:
+  /// **'Selbst der Fuchs sein'**
+  String get jagd_fliehen;
+
+  /// No description provided for @jagd_fliehen_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Zwei oder drei Wagen vom Computer sind dir auf den Fersen.'**
+  String get jagd_fliehen_text;
+
+  /// No description provided for @jagd_runde.
+  ///
+  /// In de, this message translates to:
+  /// **'Jeder am eigenen Gerät'**
+  String get jagd_runde;
+
+  /// No description provided for @jagd_runde_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Zwei bis fünf Leute: Einer ist der Fuchs, die anderen sitzen in den Wagen und reden sich ab. Der Fuchs hört mit.'**
+  String get jagd_runde_text;
+
+  /// No description provided for @jagd_leicht.
+  ///
+  /// In de, this message translates to:
+  /// **'Zwei müde Wagen'**
+  String get jagd_leicht;
+
+  /// No description provided for @jagd_mittel.
+  ///
+  /// In de, this message translates to:
+  /// **'Zwei wache Wagen'**
+  String get jagd_mittel;
+
+  /// No description provided for @jagd_schwer.
+  ///
+  /// In de, this message translates to:
+  /// **'Drei wache Wagen'**
+  String get jagd_schwer;
+
+  /// No description provided for @jagd_los.
+  ///
+  /// In de, this message translates to:
+  /// **'Auf die Jagd'**
+  String get jagd_los;
+
+  /// No description provided for @jagd_zu.
+  ///
+  /// In de, this message translates to:
+  /// **'Erst Jagd {nr}'**
+  String jagd_zu(int nr);
+
+  /// No description provided for @jagd_nr.
+  ///
+  /// In de, this message translates to:
+  /// **'Jagd {nr}'**
+  String jagd_nr(int nr);
+
+  /// No description provided for @jagd_von_nr.
+  ///
+  /// In de, this message translates to:
+  /// **'Runde {nr}'**
+  String jagd_von_nr(int nr);
+
+  /// No description provided for @jagd_wagen.
+  ///
+  /// In de, this message translates to:
+  /// **'Wagen {nr}'**
+  String jagd_wagen(int nr);
+
+  /// No description provided for @jagd_nachricht.
+  ///
+  /// In de, this message translates to:
+  /// **'Seine Nachricht'**
+  String get jagd_nachricht;
+
+  /// No description provided for @jagd_nachricht_du.
+  ///
+  /// In de, this message translates to:
+  /// **'Deine Nachricht'**
+  String get jagd_nachricht_du;
+
+  /// No description provided for @jagd_noch.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =0{Alles gesagt} =1{Noch ein Stück} other{Noch {n} Stücke}}'**
+  String jagd_noch(int n);
+
+  /// No description provided for @jagd_strich.
+  ///
+  /// In de, this message translates to:
+  /// **'Strich ziehen'**
+  String get jagd_strich;
+
+  /// No description provided for @jagd_strich_neu.
+  ///
+  /// In de, this message translates to:
+  /// **'Strich neu ziehen'**
+  String get jagd_strich_neu;
+
+  /// No description provided for @jagd_hin.
+  ///
+  /// In de, this message translates to:
+  /// **'Nach: {ort}'**
+  String jagd_hin(String ort);
+
+  /// No description provided for @jagd_bleiben.
+  ///
+  /// In de, this message translates to:
+  /// **'Hier stehen bleiben'**
+  String get jagd_bleiben;
+
+  /// No description provided for @jagd_waehle.
+  ///
+  /// In de, this message translates to:
+  /// **'Ecke antippen'**
+  String get jagd_waehle;
+
+  /// No description provided for @jagd_wartet.
+  ///
+  /// In de, this message translates to:
+  /// **'Es fehlt noch: {wer}'**
+  String jagd_wartet(String wer);
+
+  /// No description provided for @jagd_ohne.
+  ///
+  /// In de, this message translates to:
+  /// **'Nicht länger warten'**
+  String get jagd_ohne;
+
+  /// No description provided for @jagd_unterwegs.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle fahren …'**
+  String get jagd_unterwegs;
+
+  /// No description provided for @jagd_lern_drehen.
+  ///
+  /// In de, this message translates to:
+  /// **'Dreh das Rad, bis der Zeiger ganz links bei „still“ liegt. Dann zieh den Strich.'**
+  String get jagd_lern_drehen;
+
+  /// No description provided for @jagd_lern_fahren.
+  ///
+  /// In de, this message translates to:
+  /// **'Tipp auf eine helle Ecke. Dorthin fährt dieser Wagen, höchstens zwei Ecken weit.'**
+  String get jagd_lern_fahren;
+
+  /// No description provided for @jagd_lern_kreuz.
+  ///
+  /// In de, this message translates to:
+  /// **'Wo sich die Striche kreuzen, war er eben. Stell ihm diesen Wagen dorthin, wo er jetzt hinwill.'**
+  String get jagd_lern_kreuz;
+
+  /// No description provided for @jagd_lern_fuchs.
+  ///
+  /// In de, this message translates to:
+  /// **'Du hast gesendet, jetzt wissen sie ungefähr, wo du bist. Tipp auf eine helle Ecke und verschwinde.'**
+  String get jagd_lern_fuchs;
+
+  /// No description provided for @jagd_dach.
+  ///
+  /// In de, this message translates to:
+  /// **'Auf einem goldenen Dach gehen zwei Stücke auf einmal hinaus.'**
+  String get jagd_dach;
+
+  /// No description provided for @jagd_senden.
+  ///
+  /// In de, this message translates to:
+  /// **'Dorthin und senden'**
+  String get jagd_senden;
+
+  /// No description provided for @jagd_senden_hier.
+  ///
+  /// In de, this message translates to:
+  /// **'Hier bleiben und senden'**
+  String get jagd_senden_hier;
+
+  /// No description provided for @jagd_fluestern.
+  ///
+  /// In de, this message translates to:
+  /// **'Flüstern'**
+  String get jagd_fluestern;
+
+  /// No description provided for @jagd_fluestern_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Nur wer nahe steht, hört dich.'**
+  String get jagd_fluestern_text;
+
+  /// No description provided for @jagd_vollgas.
+  ///
+  /// In de, this message translates to:
+  /// **'Vollgas'**
+  String get jagd_vollgas;
+
+  /// No description provided for @jagd_vollgas_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Diesmal drei Ecken statt zwei.'**
+  String get jagd_vollgas_text;
+
+  /// No description provided for @jagd_doppel.
+  ///
+  /// In de, this message translates to:
+  /// **'Tonband'**
+  String get jagd_doppel;
+
+  /// No description provided for @jagd_doppel_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Läuft dort, wo du eben warst. Ihr Strich zeigt genau zwischen euch.'**
+  String get jagd_doppel_text;
+
+  /// No description provided for @jagd_mal.
+  ///
+  /// In de, this message translates to:
+  /// **'noch {n}×'**
+  String jagd_mal(int n);
+
+  /// No description provided for @jagd_naechster.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =1{Der nächste Wagen steht eine Ecke weit weg.} other{Der nächste Wagen steht {n} Ecken weit weg.}}'**
+  String jagd_naechster(int n);
+
+  /// No description provided for @jagd_erwischt.
+  ///
+  /// In de, this message translates to:
+  /// **'Erwischt!'**
+  String get jagd_erwischt;
+
+  /// No description provided for @jagd_entwischt.
+  ///
+  /// In de, this message translates to:
+  /// **'Entwischt!'**
+  String get jagd_entwischt;
+
+  /// No description provided for @jagd_erwischt_von.
+  ///
+  /// In de, this message translates to:
+  /// **'{wer} hat den Fuchs in Runde {nr}.'**
+  String jagd_erwischt_von(int nr, String wer);
+
+  /// No description provided for @jagd_entwischt_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Fuchs hat in {nr} Runden alles gesagt.'**
+  String jagd_entwischt_text(int nr);
+
+  /// No description provided for @jagd_film.
+  ///
+  /// In de, this message translates to:
+  /// **'So war es wirklich'**
+  String get jagd_film;
+
+  /// No description provided for @jagd_film_weiter.
+  ///
+  /// In de, this message translates to:
+  /// **'Zum Ergebnis'**
+  String get jagd_film_weiter;
+
+  /// No description provided for @jagd_e_runden.
+  ///
+  /// In de, this message translates to:
+  /// **'Runden'**
+  String get jagd_e_runden;
+
+  /// No description provided for @jagd_e_gesagt.
+  ///
+  /// In de, this message translates to:
+  /// **'Gesagt'**
+  String get jagd_e_gesagt;
+
+  /// No description provided for @jagd_e_von.
+  ///
+  /// In de, this message translates to:
+  /// **'{n} von {alle}'**
+  String jagd_e_von(int alle, int n);
+
+  /// No description provided for @jagd_e_daecher.
+  ///
+  /// In de, this message translates to:
+  /// **'Hohe Dächer'**
+  String get jagd_e_daecher;
+
+  /// No description provided for @jagd_e_knapp.
+  ///
+  /// In de, this message translates to:
+  /// **'Knapp vorbei'**
+  String get jagd_e_knapp;
+
+  /// No description provided for @jagd_nochmal.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch einmal jagen'**
+  String get jagd_nochmal;
+
+  /// No description provided for @jagd_naechste.
+  ///
+  /// In de, this message translates to:
+  /// **'Nächster Fuchs'**
+  String get jagd_naechste;
+
+  /// No description provided for @jagd_wieder.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch einmal fliehen'**
+  String get jagd_wieder;
+
+  /// No description provided for @jagd_zurueck.
+  ///
+  /// In de, this message translates to:
+  /// **'Zurück'**
+  String get jagd_zurueck;
+
+  /// No description provided for @jagd_vrba.
+  ///
+  /// In de, this message translates to:
+  /// **'Frau Vrba fragen'**
+  String get jagd_vrba;
+
+  /// No description provided for @jagd_stand.
+  ///
+  /// In de, this message translates to:
+  /// **'{n} von 10 Füchsen'**
+  String jagd_stand(int n);
+
+  /// No description provided for @jagd_flucht_stand.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =1{Einmal entwischt} other{{n}-mal entwischt}}'**
+  String jagd_flucht_stand(int n);
+
+  /// No description provided for @jagd_fuchs.
+  ///
+  /// In de, this message translates to:
+  /// **'Fuchs'**
+  String get jagd_fuchs;
+
+  /// No description provided for @jagd_computer.
+  ///
+  /// In de, this message translates to:
+  /// **'Computer'**
+  String get jagd_computer;
+
+  /// No description provided for @jagd_du_bist.
+  ///
+  /// In de, this message translates to:
+  /// **'Du bist der Fuchs'**
+  String get jagd_du_bist;
+
+  /// No description provided for @jagd_dein_wagen.
+  ///
+  /// In de, this message translates to:
+  /// **'Du sitzt in Wagen {nr}'**
+  String jagd_dein_wagen(int nr);
+
+  /// No description provided for @jagd_wer_fuchs.
+  ///
+  /// In de, this message translates to:
+  /// **'Wer ist der Fuchs?'**
+  String get jagd_wer_fuchs;
+
+  /// No description provided for @jagd_wer_fuchs_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Tipp auf den Namen. Leere Wagen lenkt der Computer, damit immer wenigstens zwei auf der Jagd sind.'**
+  String get jagd_wer_fuchs_text;
+
+  /// No description provided for @jagd_beginnen.
+  ///
+  /// In de, this message translates to:
+  /// **'Bis hundert zählen'**
+  String get jagd_beginnen;
+
+  /// No description provided for @jagd_warte.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} teilt die Wagen ein.'**
+  String jagd_warte(String name);
+
+  /// No description provided for @jagd_reihum.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Nächste ist der Fuchs'**
+  String get jagd_reihum;
+
+  /// No description provided for @jagd_punkte.
+  ///
+  /// In de, this message translates to:
+  /// **'Punkte'**
+  String get jagd_punkte;
+
+  /// No description provided for @jagd_punkte_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Fuchs bekommt einen Punkt für jedes gesendete Stück. Wer ihn fängt, bekommt fünf.'**
+  String get jagd_punkte_text;
+
+  /// No description provided for @jagd_karte.
+  ///
+  /// In de, this message translates to:
+  /// **'Plan'**
+  String get jagd_karte;
+
+  /// No description provided for @jagd_wechsel.
+  ///
+  /// In de, this message translates to:
+  /// **'Plan oder Rahmen'**
+  String get jagd_wechsel;
+
+  /// No description provided for @jagd_frei.
+  ///
+  /// In de, this message translates to:
+  /// **'Fuchsjagd'**
+  String get jagd_frei;
+
+  /// No description provided for @peil_plan_ganz.
+  ///
+  /// In de, this message translates to:
+  /// **'Den ganzen Plan zeigen'**
+  String get peil_plan_ganz;
+
+  /// No description provided for @peil_plan_nah.
+  ///
+  /// In de, this message translates to:
+  /// **'Näher heran'**
+  String get peil_plan_nah;
+
+  /// No description provided for @abzeichen_fuchsbau.
+  ///
+  /// In de, this message translates to:
+  /// **'Fuchsbau'**
+  String get abzeichen_fuchsbau;
+
+  /// No description provided for @abzeichen_fuchsbau_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Such alle zehn Füchse der Fuchsjagd.'**
+  String get abzeichen_fuchsbau_text;
+
+  /// No description provided for @abzeichen_reineke.
+  ///
+  /// In de, this message translates to:
+  /// **'Reineke'**
+  String get abzeichen_reineke;
+
+  /// No description provided for @abzeichen_reineke_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Entwisch in der Fuchsjagd fünfmal als Fuchs.'**
+  String get abzeichen_reineke_text;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

@@ -16,7 +16,7 @@ import 'package:provider/provider.dart';
 import '../schriften.dart';
 
 String _hole(String n) => File('content/peilwagen/$n.txt').readAsStringSync();
-final buch = Peilbuch.lies(_hole('stadt'), _hole('besetzung'), [for (var i = 1; i <= Peilbuch.zahl; i++) _hole(Peilbuch.datei(i))], _hole('kurz'), _hole('immer'));
+final buch = Peilbuch.lies(_hole('stadt'), _hole('besetzung'), [for (var i = 1; i <= Peilbuch.zahl; i++) _hole(Peilbuch.datei(i))], _hole('kurz'), _hole('immer'), _hole('jagd'));
 
 /// Spielt eine Nacht über die echten Knöpfe, vom Einsteigen bis zum Heimfahren.
 class Beifahrer {
