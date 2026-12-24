@@ -122,7 +122,7 @@ Die Startseite zeigt immer ein **Filmplakat**. Darunter liegt die Reihe aller Pl
 
 - **Die andere Hälfte**, die lange Geschichte: **Geschichte beginnen** oder **Weiterspielen**, dazu **Alle Kapitel**.
 - **Nachteinsätze** und **Beschattungen** (Abschnitt 3.2).
-- **Die freie Altstadt**, **dein Büro**, die Zeitung **Der Laternenbote**, **Auf Sendung**, **Ohrenzeuge**, das
+- **Die freie Altstadt**, **dein Büro**, die Zeitung **Der Laternenbote**, **Der Peilwagen**, **Auf Sendung**, **Ohrenzeuge**, das
   **Puppenhaus**, das **Rätselkabinett**, **Der bunte Abend** und die Partyspiele **Das falsche Alibi** und
   **Der Augenzeuge** (Abschnitt 3.3).
 - **Die acht Akten** für einen Abend: **Spielen** öffnet den Assistenten (Abschnitt 4), **Akte ansehen** die Seite der
@@ -215,12 +215,18 @@ Fernrohr. Ab und zu klopft jemand aus einem früheren Fall.
 Altstadt. Im **Wochenkrimi** steht jeden Tag eine Spur mehr. Bis Samstag kannst du tippen, am Sonntag steht drin, wer
 es war. Im **Fortsetzungsroman** wählst du, wessen Leserbrief gedruckt wird: Danach richtet sich, wie es weitergeht.
 
-**Auf Sendung:** Zehn Hörspiele, live im Funkhaus. Die Schauspieler lesen, und was im Manuskript rot steht, machst du
+**Auf Sendung:** Zwanzig Hörspiele, live im Funkhaus. Die Schauspieler lesen, und was im Manuskript rot steht, machst du
 mit den Dingen auf dem Tisch: antippen, gedrückt halten oder laufen lassen. Am Computer gehen auch die Tasten 1 bis 0.
 Geht etwas daneben, reagieren alle darauf. Zum Schluss fragt der Kommissar dich, wer es war. In der **Fingerübung** wird
 es immer schneller. **Nebel in drei Minuten** bringt jeden Tag einen kurzen Fall, und unter **Dein eigener Fall** stellst
 du selbst einen zusammen und schickst ihn Freunden. Bis zu vier Leute teilen sich einen Tisch, oder jeder spielt am
 eigenen Gerät mit.
+
+**Der Peilwagen:** Wien, 1959. Irgendwo sendet jemand ohne Genehmigung, und du sitzt mit den Kopfhörern im Wagen. Drehe
+den Rahmen, bis der Sender am leisesten ist: In dieser Richtung steht er. Ziehe dort einen Strich auf dem Stadtplan, fahre
+an eine andere Ecke und peile noch einmal. Wo sich die Striche kreuzen, läutest du an und entscheidest, ob es eine Anzeige,
+eine Verwarnung oder eine Genehmigung gibt. Sechzehn Nächte gehören zusammen, dazu kommen ein **Sender des Tages** und lose
+Nächte, die du Freunden schicken kannst.
 
 **Ohrenzeuge:** Du hörst ein Tonband und siehst nur einen dunklen Raum. Jeder Schuh klingt anders: In **Poldis
 Schuhregal** hörst du sie dir an, tippst einen an und dann auf die Spur, zu der er gehört. Dazu gibt es ein paar
