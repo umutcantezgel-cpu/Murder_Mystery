@@ -436,4 +436,30 @@ void main() {
     final orte = [for (final f in Directory('lib').listSync(recursive: true)) if (f is File && f.path.endsWith('.dart') && !f.path.endsWith('m_fokus_fang.dart') && f.readAsStringSync().contains('unfocus()')) f.path];
     expect(orte, isEmpty);
   });
+
+  testWidgets('Die Szene hinter den Knöpfen fängt „hoch“ und „runter“ nicht ab, erst danach ist sie dran', (t) async {
+    final szene = FocusNode(debugLabel: 'Szene');
+    addTearDown(szene.dispose);
+    MFokus.alsSzene(szene);
+    await _zeigen(
+      t,
+      Stack(
+        children: [
+          Positioned.fill(child: FocusScope(child: Focus(focusNode: szene, child: const SizedBox.expand()))),
+          Positioned(left: 20, top: 20, child: MKnopf(text: 'Oben', onPressed: () {})),
+          Positioned(left: 20, bottom: 20, child: MKnopf(text: 'Unten', onPressed: () {})),
+        ],
+      ),
+    );
+    FokusRahmen.zeigen();
+    FokusRahmen.waehle(Focus.of(t.element(find.text('Unten'))));
+    await t.pump();
+    await _taste(t, LogicalKeyboardKey.arrowUp);
+    expect(_gewaehlt(), 'Oben');
+    await _taste(t, LogicalKeyboardKey.arrowDown);
+    expect(_gewaehlt(), 'Unten');
+    // Seitwärts liegt nur noch die Karte.
+    await _taste(t, LogicalKeyboardKey.arrowRight);
+    expect(szene.hasPrimaryFocus, isTrue);
+  });
 }

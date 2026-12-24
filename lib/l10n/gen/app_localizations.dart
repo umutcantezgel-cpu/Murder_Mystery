@@ -9091,6 +9091,24 @@ abstract class L {
   /// **'Alle Befragungen dieser Runde sind geführt.'**
   String get streifzug_befragungen_fertig;
 
+  /// Streifzug (M7b): Hinweis, wenn die Runde nur noch auf „Dein Moment“ einzelner Personen wartet
+  ///
+  /// In de, this message translates to:
+  /// **'Alle Befragungen sind geführt. Jetzt fehlen noch geheime Züge.'**
+  String get streifzug_moment_fehlt;
+
+  /// Streifzug (M7b): Zeile unter „Dein Moment“ mit den Namen derer, die noch keinen geheimen Zug gemacht haben
+  ///
+  /// In de, this message translates to:
+  /// **'Noch offen: {namen}'**
+  String streifzug_moment_offen(String namen);
+
+  /// Streifzug (M7b): Knopf im Fuß, solange die Runde nur noch auf „Dein Moment“ wartet
+  ///
+  /// In de, this message translates to:
+  /// **'Zu den geheimen Zügen'**
+  String get streifzug_zu_momenten;
+
   /// Streifzug (M7b): Karte eines Treffpunkts, etwa „Triff Ahmet am Brunnen“
   ///
   /// In de, this message translates to:
