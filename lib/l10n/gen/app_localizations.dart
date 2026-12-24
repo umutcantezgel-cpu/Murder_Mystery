@@ -16583,6 +16583,186 @@ abstract class L {
   /// **'Reihe {reihe}, Feld {feld}: Fels mit Kreide, {n, plural, =0{daneben hängt keine Lampe} =1{daneben hängt eine Lampe} other{daneben hängen {n} Lampen}}.'**
   String handgriff_lampen_ansage_fels(int reihe, int feld, int n);
 
+  /// Handgriff Sterne (Sternbilder nachziehen)
+  ///
+  /// In de, this message translates to:
+  /// **'Finde am Himmel, was auf der Karte steht, und zieh es nach.'**
+  String get handgriff_sterne_hilfe;
+
+  /// Handgriff Sterne (Sternbilder nachziehen)
+  ///
+  /// In de, this message translates to:
+  /// **'Gesucht: {bild}. Zieh von Stern zu Stern.'**
+  String handgriff_sterne_hilfe_bild(String bild);
+
+  /// Handgriff Sterne (Sternbilder nachziehen)
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh den Strich weiter, bis er fünfmal so lang ist. Dort wartet ein Stern.'**
+  String get handgriff_sterne_hilfe_pol;
+
+  /// Handgriff Sterne (Sternbilder nachziehen)
+  ///
+  /// In de, this message translates to:
+  /// **'Unter dem Polarstern liegt Norden. Wo liegt also {wo, select, sued{Süden} ost{Osten} west{Westen} other{Norden}}?'**
+  String handgriff_sterne_hilfe_richtung(String wo);
+
+  /// Handgriff Sterne (Sternbilder nachziehen)
+  ///
+  /// In de, this message translates to:
+  /// **'Diese beiden gehören nicht zusammen. Der Himmel hat sich gedreht, die Karte nicht.'**
+  String get handgriff_sterne_falsch;
+
+  /// Handgriff Sterne (Sternbilder nachziehen)
+  ///
+  /// In de, this message translates to:
+  /// **'Noch nicht weit genug. Zähl die Kerben mit.'**
+  String get handgriff_sterne_pol_kurz;
+
+  /// Handgriff Sterne (Sternbilder nachziehen)
+  ///
+  /// In de, this message translates to:
+  /// **'Zu weit. Fünf Kerben reichen, und ein kleines Stück.'**
+  String get handgriff_sterne_pol_weit;
+
+  /// Handgriff Sterne (Sternbilder nachziehen)
+  ///
+  /// In de, this message translates to:
+  /// **'Dort nicht. Such erst den Polarstern, dann dreh dich in Gedanken um.'**
+  String get handgriff_sterne_richtung_falsch;
+
+  /// Handgriff Sterne (Sternbilder nachziehen)
+  ///
+  /// In de, this message translates to:
+  /// **'Diese beiden Sterne gehören zusammen.'**
+  String get handgriff_sterne_tipp_paar;
+
+  /// Handgriff Sterne (Sternbilder nachziehen)
+  ///
+  /// In de, this message translates to:
+  /// **'Diese Linie ist jetzt da. Such von dort aus weiter.'**
+  String get handgriff_sterne_tipp_linie;
+
+  /// Handgriff Sterne (Sternbilder nachziehen)
+  ///
+  /// In de, this message translates to:
+  /// **'Fünf Kerben. Der Stern liegt ein kleines Stück dahinter.'**
+  String get handgriff_sterne_tipp_pol;
+
+  /// Handgriff Sterne (Sternbilder nachziehen)
+  ///
+  /// In de, this message translates to:
+  /// **'Dort ist es nicht. Es bleiben weniger übrig.'**
+  String get handgriff_sterne_tipp_richtung;
+
+  /// Handgriff Sterne (Sternbilder nachziehen)
+  ///
+  /// In de, this message translates to:
+  /// **'{n} von {alle}'**
+  String handgriff_sterne_stand(int n, int alle);
+
+  /// Handgriff Sterne (Sternbilder nachziehen)
+  ///
+  /// In de, this message translates to:
+  /// **'Sternenhimmel. {n} von {alle} Linien gezogen.'**
+  String handgriff_sterne_ansage(int n, int alle);
+
+  /// Handgriff Sterne (Sternbilder nachziehen)
+  ///
+  /// In de, this message translates to:
+  /// **'Bug'**
+  String get handgriff_sterne_bug;
+
+  /// Handgriff Sterne (Sternbilder nachziehen)
+  ///
+  /// In de, this message translates to:
+  /// **'Heck'**
+  String get handgriff_sterne_heck;
+
+  /// Handgriff Sterne (Sternbilder nachziehen)
+  ///
+  /// In de, this message translates to:
+  /// **'Backbord'**
+  String get handgriff_sterne_backbord;
+
+  /// Handgriff Sterne (Sternbilder nachziehen)
+  ///
+  /// In de, this message translates to:
+  /// **'Steuerbord'**
+  String get handgriff_sterne_steuerbord;
+
+  /// Handgriff Sterne (Sternbilder nachziehen)
+  ///
+  /// In de, this message translates to:
+  /// **'N'**
+  String get handgriff_sterne_nord;
+
+  /// Handgriff Sterne (Sternbilder nachziehen)
+  ///
+  /// In de, this message translates to:
+  /// **'O'**
+  String get handgriff_sterne_ost;
+
+  /// Handgriff Sterne (Sternbilder nachziehen)
+  ///
+  /// In de, this message translates to:
+  /// **'S'**
+  String get handgriff_sterne_sued;
+
+  /// Handgriff Sterne (Sternbilder nachziehen)
+  ///
+  /// In de, this message translates to:
+  /// **'W'**
+  String get handgriff_sterne_west;
+
+  /// Handgriff Magnet (im See angeln)
+  ///
+  /// In de, this message translates to:
+  /// **'Lass den Magneten hinunter und zieh langsam wieder hoch.'**
+  String get handgriff_magnet_hilfe;
+
+  /// Handgriff Magnet (im See angeln)
+  ///
+  /// In de, this message translates to:
+  /// **'Halt den Finger ins Wasser und führ den Magneten über den Grund.'**
+  String get handgriff_magnet_hilfe_suchen;
+
+  /// Handgriff Magnet (im See angeln)
+  ///
+  /// In de, this message translates to:
+  /// **'Etwas hängt daran. Zieh es nach oben, aber nicht zu schnell.'**
+  String get handgriff_magnet_hilfe_hoch;
+
+  /// Handgriff Magnet (im See angeln)
+  ///
+  /// In de, this message translates to:
+  /// **'Zu schnell. Es ist wieder hinuntergefallen.'**
+  String get handgriff_magnet_ab;
+
+  /// Handgriff Magnet (im See angeln)
+  ///
+  /// In de, this message translates to:
+  /// **'Dort unten blinkt etwas.'**
+  String get handgriff_magnet_tipp_wo;
+
+  /// Handgriff Magnet (im See angeln)
+  ///
+  /// In de, this message translates to:
+  /// **'Der Magnet hängt richtig. Jetzt ganz ruhig nach oben.'**
+  String get handgriff_magnet_tipp_langsam;
+
+  /// Handgriff Magnet (im See angeln)
+  ///
+  /// In de, this message translates to:
+  /// **'{n} von {alle} geangelt'**
+  String handgriff_magnet_stand(int n, int alle);
+
+  /// Handgriff Magnet (im See angeln)
+  ///
+  /// In de, this message translates to:
+  /// **'Magnet {tief, select, oben{knapp unter der Oberfläche} mitte{auf halber Tiefe} other{am Grund}}, {seite, select, links{links} rechts{rechts} other{in der Mitte}}.{haengt, select, ja{ Etwas hängt daran.} other{}}'**
+  String handgriff_magnet_ansage(String tief, String seite, String haengt);
+
   /// Handgriff Klopfen (durch den Fels reden)
   ///
   /// In de, this message translates to:

@@ -136,7 +136,11 @@ class _FernrohrState extends AufgabeZustand<Fernrohr> {
   }
 
   void _stelle(double um) {
+    final vor = _scharf, blind = _inDerMitte == null;
     setState(() => _scharf = (_scharf + um).clamp(0, 1));
+    // Das Rädchen rastet leise; steht ein Falke scharf da, klingt es hell.
+    if ((vor * 14).floor() != (_scharf * 14).floor()) Klang.instanz.spiele('rad', laut: 0.3);
+    if (blind && _inDerMitte != null) Klang.instanz.einmal('taste_spieluhr_81', laut: 0.35);
     lebe();
   }
 

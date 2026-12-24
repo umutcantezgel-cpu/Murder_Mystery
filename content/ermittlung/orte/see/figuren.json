@@ -1,0 +1,396 @@
+{
+ "settingId": "see",
+ "detektiv": {
+  "id": "detective",
+  "title": "Der Detektiv / Die Detektivin",
+  "selectableGenders": [
+   "m",
+   "w"
+  ],
+  "colorCode": "#B8A48A",
+  "farbname": "Sandbeige",
+  "startRoom": "schiff_sonnendeck",
+  "ermittlungsOrt": "sonnendeckmitte",
+  "coordinates": {
+   "x": 14.5,
+   "y": 19.5
+  },
+  "visualSpecs": {
+   "silhouette": "Mittelgroß, aufmerksame Haltung, Kopf leicht schief beim Zuhören",
+   "baseOutfit": "Heller sandbeiger Trenchcoat über Alltagskleidung, schwarze Jeans, dunkle Turnschuhe",
+   "accessories": [
+    "Markante Brille",
+    "Braun karierter Detektivhut",
+    "Unangezündete Pfeife, aus der Seifenblasen steigen"
+   ],
+   "interactiveTool": "Handy in der Hand mit Taschenlampen-Lichtkegel",
+   "idleAnimation": "Bläst mit der Pfeife ein paar Seifenblasen und tippt aufs Handy"
+  },
+  "tatnacht": "",
+  "auftrag": "",
+  "nieVerdaechtig": true,
+  "look": {
+   "haut": "#d9a983",
+   "haar": "#4a3222",
+   "kopf": "detektivhut",
+   "statur": "normal",
+   "schnitt": "suit"
+  }
+ },
+ "figuren": [
+  {
+   "id": "lorenz",
+   "name": "Lorenz",
+   "vollerName": "Lorenz Abt",
+   "age": 71,
+   "geschlecht": "m",
+   "roleTitle": "Kapitän der „Geduld“",
+   "isPotentialKiller": false,
+   "colorCode": "#274B63",
+   "farbname": "Seeblau",
+   "ermittlungsOrt": "am_steuerrad_see",
+   "motiveAndConflict": "Fährt seit vierundvierzig Jahren im Kreis und ist damit zufrieden. Redet nur, wenn es kürzer nicht geht.",
+   "look": {
+    "haut": "#dca57e",
+    "haar": "#e9e6de",
+    "kopf": "cap",
+    "statur": "tall",
+    "schnitt": "suit"
+   },
+   "visualSpecs": {
+    "outfit": "Dunkelblaue Jacke mit alten Messingknöpfen, helles Hemd"
+   }
+  },
+  {
+   "id": "hedwig",
+   "name": "Frau Sommer",
+   "vollerName": "Hedwig Sommer",
+   "age": 64,
+   "geschlecht": "w",
+   "roleTitle": "Wirtin der Pension Sommer",
+   "isPotentialKiller": false,
+   "colorCode": "#B4513A",
+   "farbname": "Ziegelrot",
+   "ermittlungsOrt": "auf_der_heckbank",
+   "motiveAndConflict": "Kocht die besten weichen Eier am ganzen See. War seit achtundzwanzig Jahren nicht mehr auf diesem Schiff.",
+   "look": {
+    "haut": "#f0c8a6",
+    "haar": "#a9a49b",
+    "kopf": "bun",
+    "statur": "broad",
+    "schnitt": "dress"
+   },
+   "visualSpecs": {
+    "outfit": "Ziegelrotes Sommerkleid, graue Strickjacke",
+    "accessories": [
+     "Handtasche"
+    ]
+   }
+  },
+  {
+   "id": "maike",
+   "name": "Maike",
+   "vollerName": "Maike Sommer",
+   "age": 39,
+   "geschlecht": "w",
+   "roleTitle": "Macht das Licht an Bord",
+   "isPotentialKiller": false,
+   "colorCode": "#D9912E",
+   "farbname": "Laternengelb",
+   "ermittlungsOrt": "am_lichtpult_see",
+   "motiveAndConflict": "Beleuchterin. Sorgt dafür, dass man alles sieht, und steht dabei immer im Dunkeln.",
+   "look": {
+    "haut": "#f2cdae",
+    "haar": "#6a4327",
+    "kopf": "ponytail",
+    "statur": "slim",
+    "schnitt": "suit"
+   },
+   "visualSpecs": {
+    "outfit": "Schwarze Arbeitshose, gelbes Hemd, Werkzeuggürtel",
+    "accessories": [
+     "Stirnlampe"
+    ]
+   }
+  },
+  {
+   "id": "taube",
+   "name": "Herr Taube",
+   "vollerName": "Ewald Taube",
+   "age": 58,
+   "geschlecht": "m",
+   "roleTitle": "Handelsreisender für Schlüsselanhänger",
+   "isPotentialKiller": false,
+   "colorCode": "#7B7F6A",
+   "farbname": "Taubengrau",
+   "ermittlungsOrt": "am_musterkoffer",
+   "motiveAndConflict": "Seit einunddreißig Jahren unterwegs. Sieht gern, wo sein Auto steht.",
+   "look": {
+    "haut": "#ecc3a0",
+    "haar": "#57504a",
+    "kopf": "none",
+    "statur": "small",
+    "schnitt": "suit",
+    "glatze": true
+   },
+   "visualSpecs": {
+    "outfit": "Grauer Reiseanzug, gestreifte Krawatte",
+    "accessories": [
+     "Brille"
+    ]
+   }
+  },
+  {
+   "id": "pohl",
+   "name": "Frau Doktor Pohl",
+   "vollerName": "Dr. Irmgard Pohl",
+   "age": 62,
+   "geschlecht": "w",
+   "roleTitle": "Vergibt sonst Sterne",
+   "isPotentialKiller": false,
+   "colorCode": "#4A3B78",
+   "farbname": "Nachtviolett",
+   "ermittlungsOrt": "am_liegestuhl_pohl",
+   "motiveAndConflict": "Prüft Gasthäuser für ein Reisebuch. Heute zählt sie Sterne, die sie nicht vergeben muss.",
+   "look": {
+    "haut": "#eec4a4",
+    "haar": "#3f3a3a",
+    "kopf": "none",
+    "statur": "tall",
+    "schnitt": "suit"
+   },
+   "visualSpecs": {
+    "outfit": "Violetter Hosenanzug, heller Schal",
+    "accessories": [
+     "Notizbuch",
+     "Stoppuhr"
+    ]
+   }
+  },
+  {
+   "id": "alma",
+   "name": "Frau Winter",
+   "vollerName": "Alma Winter",
+   "age": 78,
+   "geschlecht": "w",
+   "roleTitle": "Zimmer vier, seit neun Jahren",
+   "isPotentialKiller": false,
+   "colorCode": "#5E8C6A",
+   "farbname": "Lindgrün",
+   "ermittlungsOrt": "am_ersten_liegestuhl",
+   "motiveAndConflict": "Pfeift die zweite Stimme. Die erste überlässt sie der Amsel.",
+   "look": {
+    "haut": "#f1cbaa",
+    "haar": "#f3f0ea",
+    "kopf": "bun",
+    "statur": "small",
+    "schnitt": "dress"
+   },
+   "visualSpecs": {
+    "outfit": "Lindgrünes Kleid mit weißem Kragen"
+   }
+  },
+  {
+   "id": "justus",
+   "name": "Herr Winter",
+   "vollerName": "Justus Winter",
+   "age": 80,
+   "geschlecht": "m",
+   "roleTitle": "Zimmer vier, seit neun Jahren",
+   "isPotentialKiller": false,
+   "colorCode": "#8A5A3C",
+   "farbname": "Nussbraun",
+   "ermittlungsOrt": "sonnendeckmitte",
+   "motiveAndConflict": "Pfeift auch die zweite Stimme. Behauptet seine Frau.",
+   "look": {
+    "haut": "#e6b894",
+    "haar": "#d8d4cb",
+    "kopf": "beret",
+    "statur": "slim",
+    "schnitt": "suit"
+   },
+   "visualSpecs": {
+    "outfit": "Nussbraune Weste, weißes Hemd"
+   }
+  },
+  {
+   "id": "kraut",
+   "name": "Herr Kraut",
+   "vollerName": "Jens Kraut",
+   "age": 41,
+   "geschlecht": "m",
+   "roleTitle": "Hat für alles eine Liste",
+   "isPotentialKiller": false,
+   "colorCode": "#C9762B",
+   "farbname": "Möhrenorange",
+   "ermittlungsOrt": "am_kombuesenherd",
+   "motiveAndConflict": "Drei Kinder, eine Liste und kein Haken dahinter.",
+   "look": {
+    "haut": "#f0c4a0",
+    "haar": "#b5652f",
+    "kopf": "none",
+    "statur": "normal",
+    "schnitt": "suit"
+   },
+   "visualSpecs": {
+    "outfit": "Orange Regenjacke, kurze Hose"
+   }
+  },
+  {
+   "id": "tilda",
+   "name": "Tilda",
+   "vollerName": "Tilda Kraut",
+   "age": 10,
+   "geschlecht": "w",
+   "roleTitle": "Angelt mit einem Magneten",
+   "isPotentialKiller": false,
+   "colorCode": "#2F8F86",
+   "farbname": "Flaschengrün",
+   "ermittlungsOrt": "am_angelplatz",
+   "motiveAndConflict": "Antwortet genau auf das, was man fragt. Auf mehr nicht.",
+   "look": {
+    "haut": "#f3cdae",
+    "haar": "#c4702f",
+    "kopf": "ponytail",
+    "statur": "child",
+    "schnitt": "suit"
+   },
+   "visualSpecs": {
+    "outfit": "Grüner Kapuzenpulli, Gummistiefel",
+    "accessories": [
+     "Magnet an einer Schnur"
+    ]
+   }
+  },
+  {
+   "id": "ole",
+   "name": "Ole",
+   "vollerName": "Ole Kraut",
+   "age": 8,
+   "geschlecht": "m",
+   "roleTitle": "Hält die Schnur",
+   "isPotentialKiller": false,
+   "colorCode": "#3C6FB0",
+   "farbname": "Schwimmbadblau",
+   "ermittlungsOrt": "an_der_heckleine",
+   "motiveAndConflict": "Hält die Schnur. Das ist die wichtigste Aufgabe, sagt seine Schwester.",
+   "look": {
+    "haut": "#f3cdae",
+    "haar": "#c4702f",
+    "kopf": "none",
+    "statur": "child",
+    "schnitt": "suit"
+   },
+   "visualSpecs": {
+    "outfit": "Blaues Ringelhemd, Schwimmweste"
+   }
+  },
+  {
+   "id": "mimi",
+   "name": "Mimi",
+   "vollerName": "Mimi Kraut",
+   "age": 5,
+   "geschlecht": "w",
+   "roleTitle": "Ist noch gar nicht müde",
+   "isPotentialKiller": false,
+   "colorCode": "#D46A8C",
+   "farbname": "Himbeerrosa",
+   "ermittlungsOrt": "am_ersten_salontisch",
+   "motiveAndConflict": "Ist noch gar nicht müde. Schon seit halb acht nicht.",
+   "look": {
+    "haut": "#f3cdae",
+    "haar": "#d98a45",
+    "kopf": "bun",
+    "statur": "child",
+    "schnitt": "dress"
+   },
+   "visualSpecs": {
+    "outfit": "Rosa Nachthemd, Schwimmweste"
+   }
+  },
+  {
+   "id": "boettcher",
+   "name": "Herr Böttcher",
+   "vollerName": "Friedhelm Böttcher",
+   "age": 66,
+   "geschlecht": "m",
+   "roleTitle": "Erster Vorsitzender vom Liederkranz",
+   "isPotentialKiller": false,
+   "colorCode": "#6D2B3B",
+   "farbname": "Weinrot",
+   "ermittlungsOrt": "an_der_bugbank",
+   "motiveAndConflict": "Singt, wenn er nervös ist. Er ist nicht allein damit, sie sind zu fünft.",
+   "look": {
+    "haut": "#e8b48e",
+    "haar": "#8f8a80",
+    "kopf": "none",
+    "statur": "broad",
+    "schnitt": "suit"
+   },
+   "visualSpecs": {
+    "outfit": "Dunkelrote Vereinsjacke, weiße Handschuhe"
+   }
+  },
+  {
+   "id": "fatma",
+   "name": "Fatma",
+   "age": 26,
+   "geschlecht": "w",
+   "colorCode": "#6B1D2F",
+   "farbname": "Beerenrot",
+   "look": {
+    "haut": "#e6be9e",
+    "haar": "#2b1d14",
+    "kopf": "kopftuch",
+    "statur": "slim",
+    "schnitt": "dress",
+    "kopftuchFarbe": "#9A8C98"
+   },
+   "roleTitle": "Papier und Schnitt",
+   "isPotentialKiller": false,
+   "ermittlungsOrt": "an_der_kuchentheke"
+  },
+  {
+   "id": "milo",
+   "name": "Milo",
+   "vollerName": "Milo Brenner",
+   "age": 12,
+   "geschlecht": "m",
+   "roleTitle": "Hat Ferien",
+   "isPotentialKiller": false,
+   "colorCode": "#C8782E",
+   "farbname": "Kürbisorange",
+   "ermittlungsOrt": "an_der_schiffsglocke",
+   "look": {
+    "haut": "#efc9a6",
+    "haar": "#5e3c23",
+    "kopf": "none",
+    "statur": "child",
+    "schnitt": "suit"
+   },
+   "visualSpecs": {
+    "outfit": "Kapuzenpulli",
+    "distinguishingFeature": "bartlos"
+   }
+  },
+  {
+   "id": "walter",
+   "name": "Walter",
+   "vollerName": "Walter Linde",
+   "age": 74,
+   "geschlecht": "m",
+   "colorCode": "#3E7352",
+   "farbname": "Heckengrün",
+   "look": {
+    "haut": "#eac3a6",
+    "haar": "#9d9a94",
+    "kopf": "beret",
+    "statur": "normal",
+    "schnitt": "suit"
+   },
+   "roleTitle": "Trägt auch nachts aus",
+   "isPotentialKiller": false,
+   "ermittlungsOrt": "am_inseltisch"
+  }
+ ]
+}

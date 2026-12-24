@@ -1,8 +1,10 @@
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/ermittlung/kapitel.dart';
 import 'package:mordakte/ermittlung/karte.dart';
 import 'package:mordakte/ermittlung/laden.dart';
 import 'package:mordakte/ermittlung/stand.dart';
+import 'package:mordakte/handgriffe/tathergang_buehne.dart';
 
 /// Ein Raum kann auf der Karte fehlen, bis etwas geschehen ist: Im Hafen liegt die Barkasse erst am Abend am Ponton.
 void main() {
@@ -39,5 +41,13 @@ void main() {
     expect(karte.plan.raeume, contains('barkasse'));
     expect(karte.scenario!.id, isNot(vorher), reason: 'Der Renderer baut nur bei einer neuen Kennung neu');
     expect(karte.ebenenSzenarien, containsAll([vorher, karte.scenario!.id]), reason: 'Er blendet um, statt neu anzufliegen');
+  });
+
+  test('Wer etwas auf dem See nachstellt, sieht dabei kein Ufer', () async {
+    final daten = await Ermittlungen.ort('see');
+    final buehne = TathergangBuehne(daten, plaetze: const {'liege': Offset(14.5, 19.5)}, tuer: const Offset(21.5, 20.5), ohne: const {'steg'});
+    addTearDown(buehne.dispose);
+    expect(buehne.scenario!.map.roomById, isNot(contains('steg')));
+    expect(buehne.scenarios.keys.single, buehne.fallSzenarioId);
   });
 }

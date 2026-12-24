@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../ermittlung/bausteine.dart' show Sprecher;
+import '../klang/kapitelstimme.dart';
 import '../party/daten.dart';
 import 'abdruck.dart';
 import 'befragen.dart';
@@ -15,17 +16,20 @@ import 'klavier.dart';
 import 'klopfen.dart';
 import 'lampen.dart';
 import 'locken.dart';
+import 'magnet.dart';
 import 'nahaufnahme.dart';
 import 'reihe.dart';
 import 'scheibe.dart';
 import 'schritte.dart';
 import 'stempel.dart';
+import 'sterne.dart';
 import 'stille.dart';
 import 'stimmprobe.dart';
 import 'tathergang.dart';
 import 'tischordnung.dart';
 import 'tonband.dart';
 import 'tresor.dart';
+import 'vorleser.dart';
 import 'wand.dart';
 import 'wenden.dart';
 import 'zahlenschloss.dart';
@@ -37,7 +41,7 @@ export 'handgriff.dart';
 /// die Szene gelöst ist, [onZurueck], wenn man sie verlässt (sonst schließt
 /// sich die Seite).
 class HandgriffSzene extends StatelessWidget {
-  const HandgriffSzene({super.key, required this.szene, required this.onFertig, this.onZurueck, this.daten, this.wer, this.leute, this.stand, this.onStand});
+  const HandgriffSzene({super.key, required this.szene, required this.onFertig, this.onZurueck, this.daten, this.wer, this.leute, this.stand, this.onStand, this.stimme});
 
   final Map<String, Object?> szene;
   final ValueChanged<HandgriffErgebnis> onFertig;
@@ -54,14 +58,27 @@ class HandgriffSzene extends StatelessWidget {
 
   /// Ein früher gemeldeter Zwischenstand, mit dem es weitergeht, und wohin ein
   /// neuer kommt. Das kennen die Aufgaben an der Pinnwand,
-  /// das Zahlenschloss, die Scheibe, die Tischordnung, die Karten, das Locken, die Lampen, das Klopfen und das Fernrohr.
+  /// das Zahlenschloss, die Scheibe, die Tischordnung, die Karten, das Locken, die Lampen, das Klopfen, die Sterne,
+  /// der Magnet und das Fernrohr.
   final Object? stand;
   final ValueChanged<Object>? onStand;
 
+  /// Liest vor, was auf den Funden steht, und spricht für die Befragten.
+  final Kapitelstimme? stimme;
+
   @override
   Widget build(BuildContext context) {
-    void zurueck() => onZurueck != null ? onZurueck!() : Navigator.maybeOf(context)?.maybePop();
-    return Material(
+    void zurueck() {
+      stimme?.stopp();
+      onZurueck != null ? onZurueck!() : Navigator.maybeOf(context)?.maybePop();
+    }
+
+    void onFertig(HandgriffErgebnis e) {
+      stimme?.stopp();
+      this.onFertig(e);
+    }
+
+    final spiel = Material(
       type: MaterialType.transparency,
       child: switch (HandgriffArt.von(szene['handgriff'])) {
         HandgriffArt.brief => ZerrissenerBrief(szene: szene, onFertig: onFertig, onZurueck: zurueck),
@@ -87,10 +104,13 @@ class HandgriffSzene extends StatelessWidget {
         HandgriffArt.locken => Locken(szene: szene, onFertig: onFertig, onZurueck: zurueck, vorher: stand, onStand: onStand),
         HandgriffArt.lampen => Lampen(szene: szene, onFertig: onFertig, onZurueck: zurueck, vorher: stand, onStand: onStand),
         HandgriffArt.klopfen => Klopfen(szene: szene, onFertig: onFertig, onZurueck: zurueck, vorher: stand, onStand: onStand),
+        HandgriffArt.sterne => Sterne(szene: szene, onFertig: onFertig, onZurueck: zurueck, vorher: stand, onStand: onStand),
+        HandgriffArt.magnet => Magnet(szene: szene, onFertig: onFertig, onZurueck: zurueck, vorher: stand, onStand: onStand),
         HandgriffArt.fernrohr => Fernrohr(szene: szene, onFertig: onFertig, onZurueck: zurueck, vorher: stand, onStand: onStand),
         HandgriffArt.stille => Stille(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         _ => Nahaufnahme(szene: szene, onFertig: onFertig, onZurueck: zurueck),
       },
     );
+    return Vorleser(stimme: stimme, child: spiel);
   }
 }

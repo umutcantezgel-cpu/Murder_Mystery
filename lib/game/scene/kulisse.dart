@@ -152,8 +152,8 @@ class _Ding {
 
   Rect get grenzen {
     final f = fuss;
-    final breit = switch (art) { 'palme' => 52.0, 'auto' || 'neonpalme' => 66.0, 'kutsche' => 100.0, 'laster' => 110.0, 'felsgrab' => 230.0, 'laube' || 'unterfuehrung' => 120.0, 'damm' || 'sendemast' => 150.0, 'technikhaus' => 80.0, 'telegrafenmast' => 250.0, 'seile' => 720.0, 'gueterwagen' => 260.0, 'seilstuetze' => 70.0, 'moorbaum' => 60.0, 'duene' => 96.0, 'rundturm' => 82.0, 'stadthaus' => 260.0, 'kirchturm' || 'brunnen' => 100.0, 'marktstand' || 'bank' => 90.0, 'speicher' => 330.0, 'hafenkran' => 340.0, 'frachter' => 620.0, 'schute' => 230.0, 'schlepper' => 190.0, 'poller' || 'raeder' => 60.0, _ => 40.0 } * groesse;
-    return Rect.fromLTRB(f.dx - breit, f.dy - (hoehe * Iso.unitZ + 30) * groesse, f.dx + breit, f.dy + (switch (art) { 'stadthaus' => 100, 'speicher' => 150, 'frachter' => 380, 'schute' || 'schlepper' => 130, 'hafenkran' => 90, 'dalben' || 'boje' => 60, 'brunnen' || 'marktstand' || 'kirchturm' => 46, _ => 22 }) * groesse);
+    final breit = switch (art) { 'palme' => 52.0, 'auto' || 'neonpalme' => 66.0, 'kutsche' => 100.0, 'laster' => 110.0, 'felsgrab' => 230.0, 'laube' || 'unterfuehrung' => 120.0, 'damm' || 'sendemast' => 150.0, 'technikhaus' => 80.0, 'telegrafenmast' => 250.0, 'seile' => 720.0, 'gueterwagen' => 260.0, 'seilstuetze' => 70.0, 'moorbaum' => 60.0, 'duene' => 96.0, 'rundturm' => 82.0, 'stadthaus' => 260.0, 'kirchturm' || 'brunnen' => 100.0, 'marktstand' || 'bank' => 90.0, 'speicher' => 330.0, 'hafenkran' => 340.0, 'frachter' => 620.0, 'schute' => 230.0, 'jolle' => 130.0, 'seerosen' => 60.0, 'schlepper' => 190.0, 'poller' || 'raeder' => 60.0, _ => 40.0 } * groesse;
+    return Rect.fromLTRB(f.dx - breit, f.dy - (hoehe * Iso.unitZ + 30) * groesse, f.dx + breit, f.dy + (switch (art) { 'stadthaus' => 100, 'speicher' => 150, 'frachter' => 380, 'schute' || 'schlepper' => 130, 'hafenkran' => 90, 'dalben' || 'boje' || 'seerosen' || 'schwan' => 60, 'jolle' => 110, 'brunnen' || 'marktstand' || 'kirchturm' => 46, _ => 22 }) * groesse);
   }
 }
 
@@ -166,10 +166,10 @@ class _Plan {
   final PropPainter props;
   final String wetter;
 
-  late final int reichweite = switch (art) { 'hoehe' => 13, 'keller' => 12, 'kleingarten' || 'tannenhoehe' || 'altstadt' || 'bergbahnhof' || 'hafen' => 16, 'motel' || 'moor' || 'gleis' || 'wueste' => 15, _ => 11 };
+  late final int reichweite = switch (art) { 'hoehe' => 13, 'keller' => 12, 'kleingarten' || 'tannenhoehe' || 'altstadt' || 'bergbahnhof' || 'hafen' || 'see' => 16, 'motel' || 'moor' || 'gleis' || 'wueste' => 15, _ => 11 };
 
   /// Bis zu diesem Abstand ist die Kulisse voll deckend.
-  late final double dicht = switch (art) { 'keller' => 4, 'hoehe' => 5, 'kleingarten' || 'tannenhoehe' || 'altstadt' || 'bergbahnhof' || 'hafen' => 9, 'motel' || 'moor' || 'gleis' || 'wueste' => 6.5, _ => 3.5 };
+  late final double dicht = switch (art) { 'keller' => 4, 'hoehe' => 5, 'kleingarten' || 'tannenhoehe' || 'altstadt' || 'bergbahnhof' || 'hafen' || 'see' => 9, 'motel' || 'moor' || 'gleis' || 'wueste' => 6.5, _ => 3.5 };
 
   /// Blick vom Turm hinab (Kulisse `hoehe`).
   late final Hoehenblick? blick = art == 'hoehe' ? Hoehenblick(w, h, karte, pal) : null;
@@ -271,6 +271,7 @@ class _Plan {
         'bergbahnhof' => 'schnee',
         'hafen' when hafen!.nass(t.x, t.y) => 'becken',
         'hafen' => 'kopfstein',
+        'see' when hafen!.nass(t.x, t.y) => 'becken',
         _ => 'rasen',
       };
     }
@@ -301,6 +302,8 @@ class _Plan {
         _bergbahnhof(Rng(0x626572));
       case 'hafen':
         _hafen(Rng(0x686166));
+      case 'see':
+        _see(Rng(0x736565));
     }
   }
 
@@ -368,7 +371,7 @@ class _Plan {
     return true;
   }
 
-  static const _hoehen = {'baum': 2.1, 'tanne': 2.4, 'palme': 2.9, 'laterne': 2.8, 'neonpalme': 3.4, 'busch': 0.7, 'fels': 0.45, 'felsblock': 4.6, 'felswand': 6.5, 'felsgrab': 4.4, 'saeule': 1.3, 'laster': 1.35, 'laube': 1.75, 'hecke': 0.5, 'zaun': 0.48, 'beet': 0.5, 'sonnenblumen': 1.0, 'tonne': 0.65, 'damm': 4.2, 'unterfuehrung': 1.9, 'sendemast': 9.8, 'technikhaus': 1.35, 'stange': 0.95, 'absperrung': 0.7, 'auto': 0.95, 'mauer': 0.9, 'dornbusch': 0.6, 'duene': 1.2, 'wipfel': 0.4, 'haus': 0.4, 'sperre': 0.7, 'rettungsturm': 1.5, 'rundturm': 5.6, 'schilf': 0.95, 'bult': 0.5, 'moorbaum': 2.3, 'bruestung': 0.6, 'pfeiler': 1.7, 'kutsche': 1.25, 'telegrafenmast': 3.1, 'signal': 3.1, 'seile': 9.0, 'seilstuetze': 5.2, 'gueterwagen': 1.6, 'lichtsignal': 1.6, 'surfbretter': 1.1, 'sonnenschirm': 1.15, 'stadthaus': 6.6, 'kirchturm': 11.2, 'litfass': 1.8, 'kandelaber': 1.95, 'brunnen': 1.65, 'marktstand': 1.4, 'bank': 0.66, 'poller': 0.6, 'kuebel': 0.95, 'raeder': 0.78, 'telefonzelle': 1.72, 'speicher': 7.4, 'hafenkran': 8.4, 'frachter': 9.0, 'schute': 0.3, 'schlepper': 0.9, 'dalben': 0.75, 'boje': 0.4, 'ladung': 0.9, 'hafenpoller': 0.45};
+  static const _hoehen = {'baum': 2.1, 'tanne': 2.4, 'palme': 2.9, 'laterne': 2.8, 'neonpalme': 3.4, 'busch': 0.7, 'fels': 0.45, 'felsblock': 4.6, 'felswand': 6.5, 'felsgrab': 4.4, 'saeule': 1.3, 'laster': 1.35, 'laube': 1.75, 'hecke': 0.5, 'zaun': 0.48, 'beet': 0.5, 'sonnenblumen': 1.0, 'tonne': 0.65, 'damm': 4.2, 'unterfuehrung': 1.9, 'sendemast': 9.8, 'technikhaus': 1.35, 'stange': 0.95, 'absperrung': 0.7, 'auto': 0.95, 'mauer': 0.9, 'dornbusch': 0.6, 'duene': 1.2, 'wipfel': 0.4, 'haus': 0.4, 'sperre': 0.7, 'rettungsturm': 1.5, 'rundturm': 5.6, 'schilf': 0.95, 'bult': 0.5, 'moorbaum': 2.3, 'bruestung': 0.6, 'pfeiler': 1.7, 'kutsche': 1.25, 'telegrafenmast': 3.1, 'signal': 3.1, 'seile': 9.0, 'seilstuetze': 5.2, 'gueterwagen': 1.6, 'lichtsignal': 1.6, 'surfbretter': 1.1, 'sonnenschirm': 1.15, 'stadthaus': 6.6, 'kirchturm': 11.2, 'litfass': 1.8, 'kandelaber': 1.95, 'brunnen': 1.65, 'marktstand': 1.4, 'bank': 0.66, 'poller': 0.6, 'kuebel': 0.95, 'raeder': 0.78, 'telefonzelle': 1.72, 'speicher': 7.4, 'hafenkran': 8.4, 'frachter': 9.0, 'schute': 0.3, 'schlepper': 0.9, 'dalben': 0.75, 'boje': 0.4, 'ladung': 0.9, 'hafenpoller': 0.45, 'seerosen': 0.2, 'schwan': 0.6, 'jolle': 1.0};
 
   static const _imMoor = {'schilf', 'bult', 'moorbaum', 'bruestung', 'pfeiler'};
 
@@ -980,6 +983,33 @@ class _Plan {
     for (final t in _ringGeordnet) {
       if (boden[t] == 'becken' || t.y > -2 && t.x > -2 || t.y < -7 || t.y == -5 || t.x < Hafen.fleetOst && t.y > Hafen.fleetNord - 2) continue;
       if (rng.chance(0.07)) setze('ladung', t.x, t.y, rng, groesse: 0.9 + rng.nextDouble() * 0.2);
+    }
+  }
+
+  /// Bäume und Schilf am Ufer, auf dem Wasser Seerosen, Schwäne, Bojen und Jollen.
+  void _see(Rng rng) {
+    final s = hafen! as See;
+    double weit(Pt t) => t.y + 0.5 - s.ufer(t.x + 0.5);
+    for (final (x, y) in [(-9, h - 6), (w + 9, 4), (w + 4, h + 6), (-6, 6)]) {
+      if (s.nass(x, y)) setze('jolle', x, y, rng, rand: 2);
+    }
+    for (final (x, y) in [((w * 0.62).round(), h + 1), ((w * 0.7).round(), h + 2), (-5, (h * 0.55).round()), (w + 11, (h * 0.6).round())]) {
+      if (s.nass(x, y)) setze('schwan', x, y, rng, rand: 1);
+    }
+    for (final (x, y) in [((w * 0.85).round(), h + 5), (-4, h + 2), ((w * 0.4).round(), h + 7)]) {
+      if (s.nass(x, y)) setze('boje', x, y, rng, rand: 1);
+    }
+    if (!s.hatUfer) return;
+    for (final t in _ringGeordnet) {
+      final d = weit(t), vorSteg = t.x > 10 && t.x < 20;
+      if (d > 1.1 && d < 2.4 && !vorSteg && rng.chance(0.38)) {
+        setze('schilf', t.x, t.y, rng, groesse: 0.8 + rng.nextDouble() * 0.4);
+      } else if (d > 2.4 && d < 5 && !vorSteg && rng.chance(0.12)) {
+        setze('seerosen', t.x, t.y, rng);
+      } else if (d < -1.2 && abstand[t]! >= 2) {
+        if (rng.chance(0.3) && setze(rng.chance(0.25) ? 'tanne' : 'baum', t.x, t.y, rng, groesse: 0.95 + rng.nextDouble() * 0.5, rand: 1)) continue;
+        if (rng.chance(0.12)) setze('busch', t.x, t.y, rng, groesse: 0.8 + rng.nextDouble() * 0.4);
+      }
     }
   }
 
@@ -1630,7 +1660,7 @@ class _Plan {
         bauten.poller(pen, rng, ost: d.farbe == 'o');
       case 'ladung':
         bauten.ladung(pen, rng);
-      case 'frachter' || 'schute' || 'schlepper' || 'dalben' || 'boje':
+      case 'frachter' || 'schute' || 'schlepper' || 'dalben' || 'boje' || 'seerosen' || 'schwan' || 'jolle':
         // Was schwimmt, steht auf dem Wasserspiegel.
         c.translate(0, Hafen.tief * Iso.unitZ);
         switch (d.art) {
@@ -1642,6 +1672,12 @@ class _Plan {
             bauten.schlepper(pen, rng);
           case 'dalben':
             bauten.dalben(pen, rng);
+          case 'seerosen':
+            See.seerosen(pen, rng);
+          case 'schwan':
+            See.schwan(pen, rng);
+          case 'jolle':
+            See.jolle(pen, rng);
           default:
             bauten.boje(pen, rng);
         }
@@ -1690,6 +1726,9 @@ class _Plan {
         alpen!.telegrafenmast(pen, d.x + _mastAbstand < w + reichweite ? _mastAbstand.toDouble() : 0);
       case 'signal':
         alpen!.signal(pen);
+      case 'schilf' when hafen is See:
+        c.translate(0, Hafen.tief * Iso.unitZ * 0.6);
+        See.schilf(pen, rng);
       case 'schilf':
         moor!.schilf(pen, rng);
       case 'bult':

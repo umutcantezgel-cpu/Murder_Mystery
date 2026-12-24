@@ -86,6 +86,10 @@ class FerneLaute {
     'atmo_burgjuni': ['turm', 'knarz'],
     'atmo_burgnacht': ['kauz', 'turm', 'knarz'],
     'atmo_stollen': ['kette', 'knarz'],
+    'atmo_freibad': ['turm', 'bahn', 'hund'],
+    // Dreihundert Leute halten still. Dann hält auch die Kirche still.
+    'atmo_freibadstill': [],
+    'atmo_freibadabend': ['turm', 'bahn', 'kauz'],
     'atmo_hundert': ['tuer', 'seil'],
     'atmo_rotlicht': ['heizung'],
     'atmo_mast': ['seil', 'eis', 'turm'],

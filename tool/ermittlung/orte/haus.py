@@ -208,7 +208,7 @@ NEUE = [
            {'haut': '#e6bf9d', 'haar': '#8d8a86', 'kopf': 'cap', 'statur': 'broad', 'schnitt': 'suit'}, '#5A6470', 'Blaugrau',
            'Hält das Haus zusammen, notfalls mit Klebeband. Er redet am liebsten mit dem Heizkessel.'),
     person('milo', 'Milo', 'Milo Brenner', 12, 'm', 'Zwölf Jahre alt, dritter Stock', 'am_milo_radio',
-           {'haut': '#efc9a6', 'haar': '#5b3a22', 'kopf': 'none', 'statur': 'small', 'schnitt': 'suit'}, '#C8782E', 'Kürbisorange',
+           {'haut': '#efc9a6', 'haar': '#5e3c23', 'kopf': 'none', 'statur': 'child', 'schnitt': 'suit'}, '#C8782E', 'Kürbisorange',
            'Hört alles und malt alles. Fünf Nächte in der Woche ist er allein.'),
     person('brenner', 'Frau Brenner', 'Sonja Brenner', 41, 'w', 'Milos Mutter, Nachtschwester', 'am_milo_tisch',
            {'haut': '#e8bd9a', 'haar': '#6b3f26', 'kopf': 'none', 'statur': 'slim', 'schnitt': 'dress'}, '#3F7D5A', 'Tannengrün',

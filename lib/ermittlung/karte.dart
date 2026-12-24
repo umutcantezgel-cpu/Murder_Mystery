@@ -244,7 +244,7 @@ class ErmittlungsKarte extends WeltSzene implements GefuehrteSzene, SzenenEbenen
 
   void _neu() {
     if (entsorgt) return;
-    _genannt = null;
+    _zeichen = null;
     // Ein Raum kommt dazu oder verschwindet: Die Welt wird neu gebaut, der Renderer blendet hinüber.
     if (!setEquals(_fort, stand.verborgen)) {
       _welt = _baue();
@@ -275,25 +275,38 @@ class ErmittlungsKarte extends WeltSzene implements GefuehrteSzene, SzenenEbenen
   /// Anstecker tragen nur Ziele in Sicht, sonst wäre die Karte eine Einkaufsliste. Nur wovon
   /// das Ziel oben spricht, zeigt sich auch aus der Ferne.
   @override
-  Map<String, ZielArt> get wahl {
-    if (_still || schleichen != null) return const {};
-    final sicht = sichtbareRaeume(detektivX, detektivY);
-    final (:stellen, :personen) = _wohin;
-    bool da(Platz p, bool genannt) => switch (raumVon(p)) { final r => sicht == null || sicht.contains(r) || genannt && r != null && betretbar(r) };
-    return {
-      for (final s in stand.stellen)
-        if (stand.offen(s) && da(s.platz, stellen.contains(s.id))) s.id: ZielArt.gegenstand,
-      for (final e in stand.personen.entries)
-        if ((stand.hatNeues(e.key) || personen.contains(e.key)) && da(e.value, personen.contains(e.key))) _kennung(e.key): ZielArt.person,
-    };
-  }
-
-  ({Set<String> stellen, Set<String> personen})? _genannt;
-  ({Set<String> stellen, Set<String> personen}) get _wohin =>
-      _genannt ??= wohin(stand, (p) => _welt.suspectById[_kennung(p)]?.name.resolve() ?? '');
+  Map<String, ZielArt> get wahl => _still || schleichen != null ? const {} : _zeichenJetzt.wahl;
 
   @override
-  Set<String> get wahlZiele => {..._wohin.stellen, for (final p in _wohin.personen) _kennung(p)};
+  WahlZiele get wahlZiele => _zeichenJetzt.ziele;
+
+  /// Der Renderer fragt in jedem Bild danach; neu gerechnet wird nur im nächsten Raum oder wenn etwas geschah.
+  ({Map<String, ZielArt> wahl, WahlZiele ziele})? _zeichen;
+  String? _zeichenRaum;
+  ({Map<String, ZielArt> wahl, WahlZiele ziele}) get _zeichenJetzt {
+    final hier = raumHier;
+    if (_zeichen case final z? when hier == _zeichenRaum) return z;
+    _zeichenRaum = hier;
+    final sicht = sichtbareRaeume(detektivX, detektivY);
+    final (:stellen, :personen) = wohin(stand, (p) => _welt.suspectById[_kennung(p)]?.name.resolve() ?? '');
+    final wahl = <String, ZielArt>{}, genannt = <String>{}, nah = <String>{};
+    void setze(String id, ZielArt art, Platz platz, bool istGenannt) {
+      final raum = raumVon(platz);
+      if (sicht != null && !sicht.contains(raum) && !(istGenannt && raum != null && betretbar(raum))) return;
+      wahl[id] = art;
+      if (istGenannt) genannt.add(id);
+      if (raum == hier) nah.add(id);
+    }
+
+    for (final s in stand.stellen) {
+      if (stand.offen(s)) setze(s.id, ZielArt.gegenstand, s.platz, stellen.contains(s.id));
+    }
+    for (final MapEntry(key: p, value: platz) in stand.personen.entries) {
+      if (stand.hatNeues(p) || personen.contains(p)) setze(_kennung(p), ZielArt.person, platz, personen.contains(p));
+    }
+    // Nennt das Ziel nichts beim Namen, leuchtet, was im selben Raum zu tun ist.
+    return _zeichen = (wahl: wahl, ziele: (gold: genannt.isEmpty ? nah : genannt, genannt: genannt.isNotEmpty));
+  }
 
   @override
   String get detektivName => '';
