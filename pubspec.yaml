@@ -345,6 +345,7 @@ flutter:
     - content/ermittlung/orte/museum/
     - content/ermittlung/orte/bahnhof/
     - content/ermittlung/orte/hanghaus/
+    - content/ermittlung/orte/hanghaus_martin/
     - content/ermittlung/orte/silvester/
     - content/ermittlung/orte/freibad/
     - content/ermittlung/orte/schule/

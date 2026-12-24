@@ -275,6 +275,11 @@ const gestaltHoehen = <String, double>{
   'schul_fotowand': 1.62,
   'schul_uhr': 1.54,
   'schul_mensatisch': 0.58,
+  'rohr_station': 1.95,
+  'rohr_tafel': 1.95,
+  'rohr_buendel': 1.95,
+  'laternentisch': 1.1,
+  'mantelhaken': 1.72,
   'geraeuschtisch': 1.02,
   'frisierstuhl': 1.1,
 };
@@ -293,6 +298,12 @@ const _regeln = <_Regel>[
   (muster: 'notenschrank|schrank mit noten', gestalt: 'notenschrank', arten: {'cabinet', 'wardrobe', 'bookshelf'}),
   (muster: 'schließf[aä]ch', gestalt: 'schliessfaecher', arten: {'cabinet', 'wardrobe', 'bookshelf'}),
   (muster: 'skelett', gestalt: 'skelett', arten: {'statue'}),
+  // Haus am Hang im November
+  (muster: 'rohrpoststation', gestalt: 'rohr_station', arten: null),
+  (muster: 'weichentafel', gestalt: 'rohr_tafel', arten: null),
+  (muster: 'bündel messingrohre', gestalt: 'rohr_buendel', arten: null),
+  (muster: 'tisch mit laternen', gestalt: 'laternentisch', arten: {'table'}),
+  (muster: 'halbe[nr]? martinsmantel', gestalt: 'mantelhaken', arten: null),
   // Hafen
   (muster: 'rettungsring(?!e)', gestalt: 'rettungsring', arten: null),
   (muster: 'steuerrad', gestalt: 'steuerrad', arten: null),

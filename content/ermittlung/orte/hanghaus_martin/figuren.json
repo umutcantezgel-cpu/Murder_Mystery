@@ -1,0 +1,298 @@
+{
+ "settingId": "hanghaus_martin",
+ "detektiv": {
+  "id": "detective",
+  "title": "Der Detektiv / Die Detektivin",
+  "selectableGenders": [
+   "m",
+   "w"
+  ],
+  "colorCode": "#B8A48A",
+  "farbname": "Sandbeige",
+  "startRoom": "eingang",
+  "ermittlungsOrt": "an_der_haustuer",
+  "coordinates": {
+   "x": 37.5,
+   "y": 15.5
+  },
+  "visualSpecs": {
+   "silhouette": "Mittelgroß, aufmerksame Haltung, Kopf leicht schief beim Zuhören",
+   "baseOutfit": "Heller sandbeiger Trenchcoat über Alltagskleidung, schwarze Jeans, dunkle Turnschuhe",
+   "accessories": [
+    "Markante Brille",
+    "Braun karierter Detektivhut",
+    "Unangezündete Pfeife, aus der Seifenblasen steigen"
+   ],
+   "interactiveTool": "Handy in der Hand mit Taschenlampen-Lichtkegel",
+   "idleAnimation": "Bläst mit der Pfeife ein paar Seifenblasen und tippt aufs Handy"
+  },
+  "tatnacht": "",
+  "auftrag": "",
+  "nieVerdaechtig": true,
+  "look": {
+   "haut": "#d9a983",
+   "haar": "#4a3222",
+   "kopf": "detektivhut",
+   "statur": "normal",
+   "schnitt": "suit"
+  }
+ },
+ "figuren": [
+  {
+   "id": "hedda",
+   "name": "Hedda",
+   "vollerName": "Hedda Seidel",
+   "age": 100,
+   "geschlecht": "w",
+   "roleTitle": "Hundert Jahre, Station drei",
+   "isPotentialKiller": false,
+   "colorCode": "#D09A2C",
+   "farbname": "Senfgelb",
+   "ermittlungsOrt": "am_sessel",
+   "look": {
+    "haut": "#ecd0ba",
+    "haar": "#f1ede6",
+    "kopf": "bun",
+    "statur": "slim",
+    "schnitt": "dress"
+   },
+   "visualSpecs": {
+    "outfit": "Senfgelbe Strickjacke über langem Kleid",
+    "accessories": [
+     "Brille an einer Kette"
+    ]
+   }
+  },
+  {
+   "id": "marcy",
+   "name": "Marcy",
+   "vollerName": "Marcy Ellison",
+   "age": 69,
+   "geschlecht": "w",
+   "roleTitle": "Wohnt jetzt nebenan",
+   "isPotentialKiller": false,
+   "colorCode": "#A8483A",
+   "farbname": "Korallenrot, verblasst",
+   "ermittlungsOrt": "an_der_fragenwand",
+   "look": {
+    "haut": "#f1c9a5",
+    "haar": "#cfc6ba",
+    "kopf": "none",
+    "statur": "normal",
+    "schnitt": "suit"
+   },
+   "visualSpecs": {
+    "outfit": "Korallenrote Strickjacke über dunklem Rollkragen, dunkle Hose, Kopfhörer um den Hals, Handschuhe"
+   }
+  },
+  {
+   "id": "brenner",
+   "name": "Frau Brenner",
+   "vollerName": "Sonja Brenner",
+   "age": 41,
+   "geschlecht": "w",
+   "roleTitle": "Die Nachtschwester",
+   "isPotentialKiller": false,
+   "colorCode": "#3F7D5A",
+   "farbname": "Klinikgrün",
+   "ermittlungsOrt": "am_schwestertisch",
+   "look": {
+    "haut": "#e8bd9a",
+    "haar": "#6b3f26",
+    "kopf": "bun",
+    "statur": "normal",
+    "schnitt": "dress"
+   },
+   "visualSpecs": {
+    "outfit": "Grüner Kittel, weiße Turnschuhe",
+    "accessories": [
+     "Stift in der Brusttasche"
+    ]
+   }
+  },
+  {
+   "id": "wachsmuth",
+   "name": "Herr Wachsmuth",
+   "vollerName": "Detlef Wachsmuth",
+   "age": 62,
+   "geschlecht": "m",
+   "roleTitle": "Der Nachtpförtner",
+   "isPotentialKiller": false,
+   "colorCode": "#3B4F78",
+   "farbname": "Pförtnerblau",
+   "ermittlungsOrt": "hinter_der_pforte",
+   "look": {
+    "haut": "#e6b996",
+    "haar": "#8d8a84",
+    "kopf": "cap",
+    "statur": "broad",
+    "schnitt": "suit"
+   },
+   "visualSpecs": {
+    "outfit": "Dunkelblaue Uniformjacke",
+    "accessories": [
+     "Schnurrbart"
+    ]
+   }
+  },
+  {
+   "id": "habicht",
+   "name": "Herr Habicht",
+   "vollerName": "Quirin Habicht",
+   "age": 88,
+   "geschlecht": "m",
+   "roleTitle": "War Klavierstimmer",
+   "isPotentialKiller": false,
+   "colorCode": "#7B3F3A",
+   "farbname": "Rostrot",
+   "ermittlungsOrt": "am_klavier",
+   "look": {
+    "haut": "#edc9ae",
+    "haar": "#e6e2da",
+    "kopf": "none",
+    "statur": "tall",
+    "schnitt": "suit"
+   },
+   "visualSpecs": {
+    "outfit": "Rostrote Weste über weißem Hemd, Fliege"
+   }
+  },
+  {
+   "id": "nothnagel",
+   "name": "Frau Nothnagel",
+   "vollerName": "Adele Nothnagel",
+   "age": 93,
+   "geschlecht": "w",
+   "roleTitle": "War Landvermesserin",
+   "isPotentialKiller": false,
+   "colorCode": "#4F6F8F",
+   "farbname": "Kartenblau",
+   "ermittlungsOrt": "am_fernrohr",
+   "look": {
+    "haut": "#e2b48f",
+    "haar": "#d8d3ca",
+    "kopf": "beret",
+    "statur": "small",
+    "schnitt": "dress"
+   },
+   "visualSpecs": {
+    "outfit": "Blaue Strickjacke über dunklem Kleid",
+    "accessories": [
+     "Brille"
+    ]
+   }
+  },
+  {
+   "id": "wenk",
+   "name": "Herr Wenk",
+   "vollerName": "Balthasar Wenk",
+   "age": 86,
+   "geschlecht": "m",
+   "roleTitle": "War bei der Rohrpost",
+   "isPotentialKiller": false,
+   "colorCode": "#8A6A2F",
+   "farbname": "Messinggelb",
+   "ermittlungsOrt": "an_der_rohrpost",
+   "look": {
+    "haut": "#f0cfb8",
+    "haar": "#c9c4ba",
+    "kopf": "none",
+    "statur": "small",
+    "schnitt": "suit"
+   },
+   "visualSpecs": {
+    "outfit": "Brauner Pullover über hellem Hemd",
+    "accessories": [
+     "Brille"
+    ]
+   }
+  },
+  {
+   "id": "milo",
+   "name": "Milo",
+   "vollerName": "Milo Brenner",
+   "age": 12,
+   "geschlecht": "m",
+   "roleTitle": "Wird bald dreizehn",
+   "isPotentialKiller": false,
+   "colorCode": "#C8782E",
+   "farbname": "Kürbisorange",
+   "ermittlungsOrt": "eingang_mitte",
+   "look": {
+    "haut": "#efc9a6",
+    "haar": "#5e3c23",
+    "kopf": "cap",
+    "statur": "child",
+    "schnitt": "suit"
+   },
+   "visualSpecs": {
+    "outfit": "Kapuzenpulli",
+    "distinguishingFeature": "bartlos"
+   }
+  },
+  {
+   "id": "marlies",
+   "name": "Marlies",
+   "vollerName": "Marlies Engel",
+   "age": 91,
+   "geschlecht": "w",
+   "roleTitle": "Fährt hier jeden Donnerstag her",
+   "isPotentialKiller": false,
+   "colorCode": "#8EC3DC",
+   "farbname": "Himmelblau",
+   "ermittlungsOrt": "am_gaestebuch",
+   "look": {
+    "haut": "#f2d2bd",
+    "haar": "#e9e4dc",
+    "kopf": "bun",
+    "statur": "small",
+    "schnitt": "dress"
+   }
+  },
+  {
+   "id": "stolze",
+   "name": "Frau Doktor Stolze",
+   "vollerName": "Dr. Almut Stolze",
+   "age": 53,
+   "geschlecht": "w",
+   "roleTitle": "Stadträtin für Bäder, Brunnen und Bänke",
+   "isPotentialKiller": false,
+   "colorCode": "#6D3F72",
+   "farbname": "Amtsviolett",
+   "ermittlungsOrt": "am_aushang",
+   "look": {
+    "haut": "#efc7a6",
+    "haar": "#5a3327",
+    "kopf": "none",
+    "statur": "tall",
+    "schnitt": "dress"
+   },
+   "visualSpecs": {
+    "outfit": "Violettes Kostüm, Aktenmappe, spitze Schuhe",
+    "accessories": [
+     "Klemmbrett"
+    ]
+   }
+  },
+  {
+   "id": "walter",
+   "name": "Walter",
+   "vollerName": "Walter Linde",
+   "aussprache": "WAL-ter",
+   "age": 74,
+   "geschlecht": "m",
+   "colorCode": "#3E7352",
+   "farbname": "Heckengrün",
+   "look": {
+    "haut": "#eac3a6",
+    "haar": "#9d9a94",
+    "kopf": "beret",
+    "statur": "normal",
+    "schnitt": "suit"
+   },
+   "roleTitle": "Bringt die Post",
+   "isPotentialKiller": false,
+   "ermittlungsOrt": "am_tor"
+  }
+ ]
+}
