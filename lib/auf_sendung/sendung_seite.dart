@@ -1,0 +1,693 @@
+import 'dart:async';
+import 'dart:math' as math;
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:provider/provider.dart';
+
+import '../ermittlung/bausteine.dart' show ZuKnopf;
+import '../geschichte/abzeichen.dart' show Abzeichen, AbzeichenZeilen, neueAbzeichen;
+import '../klang/klang.dart';
+import '../l10n/lookup.dart';
+import '../meta/meta_store.dart';
+import '../puppenhaus/knobel_seite.dart' show Sterne;
+import '../stil/stil.dart';
+import '../ui/widgets/portrait.dart';
+import 'ding_bild.dart';
+import 'post.dart';
+import 'regie.dart';
+import 'studio_bild.dart';
+import 'stueck.dart';
+import 'tisch.dart';
+import 'tisch_bild.dart';
+
+/// Eine Folge, live: oben das Studio, dann das Manuskript, unten der Tisch.
+class SendungSeite extends StatefulWidget {
+  const SendungSeite({super.key, required this.programm, required this.folge, this.geduld = false, this.onWeiter, required this.onZu, this.regie});
+  final Programm programm;
+  final Folge folge;
+  final bool geduld;
+  final VoidCallback? onWeiter;
+  final VoidCallback onZu;
+
+  /// Für Bilder und Proben: eine Regie, die schon läuft.
+  final Regie? regie;
+
+  @override
+  State<SendungSeite> createState() => _SendungSeiteState();
+}
+
+const _papier = Color(0xFFF4ECD8), _tinte = Color(0xFF2A211B), _leise = Color(0xFF75675A), _rot = Color(0xFFB3261E), _hand = Color(0xFF233F7A);
+
+class _SendungSeiteState extends State<SendungSeite> {
+  late Regie _r;
+  late final AppLifecycleListener _ruht;
+  Wiedergabe? _band;
+  List<Brief> _briefe = const [];
+  Set<Abzeichen> _abzeichen = const {};
+  bool _gemerkt = false;
+
+  Folge get _f => widget.folge;
+
+  @override
+  void initState() {
+    super.initState();
+    _r = widget.regie ?? _neueRegie();
+    _r.addListener(_neu);
+    _ruht = AppLifecycleListener(onHide: () => _r.halte(true));
+    unawaited(_lade());
+  }
+
+  Regie _neueRegie() => Regie(_f, widget.programm.ensemble, Sprecher([_f.band, 'sendung_stegreif']), geduld: widget.geduld);
+
+  Future<void> _lade() async {
+    Klang.instanz.musikSpielen(null);
+    if (Klang.instanz.an.value) await Klang.instanz.wirdBereit();
+    if (!mounted) return;
+    unawaited(_r.tisch.laden());
+    if (widget.regie == null) unawaited(_r.beginne());
+  }
+
+  @override
+  void dispose() {
+    _ruht.dispose();
+    _band?.dispose();
+    _r
+      ..removeListener(_neu)
+      ..dispose();
+    _r.sprecher.dispose();
+    super.dispose();
+  }
+
+  void _neu() {
+    if (!mounted) return;
+    if ((_r.akt == Akt.nach || _r.akt == Akt.fertig) && !_gemerkt) {
+      _gemerkt = true;
+      _briefe = hoererpost(widget.programm.post, _r);
+      final meta = context.read<MetaStore>();
+      _abzeichen = neueAbzeichen(meta, () => meta.merkeSendung(_f.id, _r.sterne, gold: _r.gold));
+    }
+    setState(() {});
+  }
+
+  void _nochmal() {
+    _band?.dispose();
+    _band = null;
+    final alt = _r..removeListener(_neu);
+    setState(() {
+      _gemerkt = false;
+      _r = _neueRegie()..addListener(_neu);
+    });
+    alt.dispose();
+    alt.sprecher.dispose();
+    unawaited(_lade());
+  }
+
+  bool get _spielbar => _r.akt != Akt.fertig && !_r.haelt;
+
+  KeyEventResult _taste(FocusNode _, KeyEvent e) {
+    if (e is KeyRepeatEvent) return KeyEventResult.ignored;
+    final t = e.logicalKey;
+    if (t == LogicalKeyboardKey.keyP && e is KeyDownEvent && _r.rot) {
+      _r.halte(!_r.haelt);
+      return KeyEventResult.handled;
+    }
+    final i = _ziffern.indexOf(t) % 9;
+    if (!_ziffern.contains(t) || i >= _f.tisch.length || !_spielbar) return KeyEventResult.ignored;
+    e is KeyUpEvent ? _r.tisch.auf(_f.tisch[i]) : _r.tisch.nieder(_f.tisch[i]);
+    return KeyEventResult.handled;
+  }
+
+  static const _ziffern = [
+    LogicalKeyboardKey.digit1,
+    LogicalKeyboardKey.digit2,
+    LogicalKeyboardKey.digit3,
+    LogicalKeyboardKey.digit4,
+    LogicalKeyboardKey.digit5,
+    LogicalKeyboardKey.digit6,
+    LogicalKeyboardKey.digit7,
+    LogicalKeyboardKey.digit8,
+    LogicalKeyboardKey.digit9,
+    LogicalKeyboardKey.numpad1,
+    LogicalKeyboardKey.numpad2,
+    LogicalKeyboardKey.numpad3,
+    LogicalKeyboardKey.numpad4,
+    LogicalKeyboardKey.numpad5,
+    LogicalKeyboardKey.numpad6,
+    LogicalKeyboardKey.numpad7,
+    LogicalKeyboardKey.numpad8,
+    LogicalKeyboardKey.numpad9,
+  ];
+
+  bool get _tastatur => kIsWeb && defaultTargetPlatform != TargetPlatform.android && defaultTargetPlatform != TargetPlatform.iOS || const {TargetPlatform.windows, TargetPlatform.linux, TargetPlatform.macOS}.contains(defaultTargetPlatform);
+
+  @override
+  Widget build(BuildContext context) {
+    final f = MFarben.von(context), rand = MediaQuery.paddingOf(context);
+    return Scaffold(
+      backgroundColor: f.grund,
+      body: Focus(
+        autofocus: true,
+        skipTraversal: true,
+        onKeyEvent: _taste,
+        child: MHintergrund(
+          child: Padding(
+            padding: EdgeInsets.fromLTRB(rand.left, rand.top, rand.right, rand.bottom),
+            child: LayoutBuilder(
+              builder: (context, box) {
+                final weit = box.maxWidth > box.maxHeight * 1.15 && box.maxWidth > 640;
+                if (_r.akt == Akt.fertig) return _ende(context, weit);
+                return weit ? _weit(context, box) : _hoch(context, box);
+              },
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _studio(bool gross) => Studiobild(folge: _f, ensemble: widget.programm.ensemble, spricht: switch (_r.spricht) { final s? => _f.stimme(s.rolle), null => null }, rot: _r.rot, gross: gross);
+
+  Widget _tisch(BuildContext context) {
+    final e = _r.einsatz;
+    return IgnorePointer(
+      ignoring: !_spielbar,
+      child: TischBild(
+        tisch: _r.tisch,
+        namen: widget.programm.dinge,
+        zeige: e == null || e.ding.isEmpty || !(_f.nr == 1 || _r.frist < 0.5) ? null : e.ding,
+        daempfe: e?.art == Einsatzart.aus ? e!.ding : null,
+        ziffern: _tastatur,
+        erklaere: _r.akt == Akt.vor,
+      ),
+    );
+  }
+
+  Widget _weit(BuildContext context, BoxConstraints box) {
+    final niedrig = box.maxHeight < 520, p = niedrig ? 8.0 : 18.0;
+    return Padding(
+      padding: EdgeInsets.fromLTRB(p, niedrig ? 4 : 10, p, p),
+      child: Column(
+        children: [
+          _kopf(context, !niedrig),
+          SizedBox(height: niedrig ? 4 : 10),
+          Expanded(
+            flex: 60,
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Expanded(flex: niedrig ? 46 : 56, child: _studio(true)),
+                SizedBox(width: p),
+                Expanded(flex: niedrig ? 54 : 44, child: _blatt(context, !niedrig)),
+              ],
+            ),
+          ),
+          SizedBox(height: niedrig ? 6 : 12),
+          Expanded(flex: niedrig ? 44 : 34, child: _tisch(context)),
+        ],
+      ),
+    );
+  }
+
+  Widget _hoch(BuildContext context, BoxConstraints box) => Padding(
+        padding: const EdgeInsets.fromLTRB(8, 2, 8, 8),
+        child: Column(
+          children: [
+            _kopf(context, false),
+            const SizedBox(height: 4),
+            SizedBox(height: math.min(box.maxHeight * 0.2, box.maxWidth * 0.44), child: _studio(false)),
+            const SizedBox(height: 8),
+            Expanded(flex: 52, child: _blatt(context, false)),
+            const SizedBox(height: 8),
+            Expanded(flex: 46, child: _tisch(context)),
+          ],
+        ),
+      );
+
+  Widget _kopf(BuildContext context, bool breit) {
+    final l = L.of(context), s = MSchrift.von(context), f = MFarben.von(context);
+    return Row(
+      children: [
+        const SizedBox(width: 4),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text('${l.send_folge(_f.nr)}, ${_f.datum.text}', maxLines: 1, overflow: TextOverflow.ellipsis, style: s.marke.copyWith(fontSize: breit ? 17 : 14)),
+              Semantics(header: true, child: Text(_f.titel.text, maxLines: 1, overflow: TextOverflow.ellipsis, style: s.ueberschrift.copyWith(fontSize: breit ? 34 : 22, height: 1.1))),
+            ],
+          ),
+        ),
+        if (_r.rot)
+          IconButton(
+            key: const ValueKey('send-pause'),
+            onPressed: () => _r.halte(!_r.haelt),
+            icon: Icon(_r.haelt ? Icons.play_arrow_rounded : Icons.pause_rounded, size: 28),
+            tooltip: _r.haelt ? l.send_fortsetzen : l.send_pause,
+            style: IconButton.styleFrom(foregroundColor: f.papier, backgroundColor: f.grund.withValues(alpha: 0.6), minimumSize: const Size.square(MMass.tippflaeche)),
+          ),
+        const SizedBox(width: 6),
+        ZuKnopf(onZu: widget.onZu),
+      ],
+    );
+  }
+
+  /// Das Blatt Papier: Manuskript, Täterfrage oder Pause.
+  Widget _blatt(BuildContext context, bool breit) {
+    final l = L.of(context), s = MSchrift.von(context);
+    final innen = _r.haelt
+        ? Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Text(l.send_pause, style: s.ueberschrift.copyWith(fontSize: breit ? 40 : 28, color: _tinte)),
+              const SizedBox(height: 6),
+              Text(l.send_pause_text, textAlign: TextAlign.center, style: s.kursiv.copyWith(fontSize: breit ? 20 : 17, color: _leise)),
+              const SizedBox(height: 16),
+              MKnopf(key: const ValueKey('send-weiter'), text: l.send_fortsetzen, icon: Icons.play_arrow_rounded, onPressed: () => _r.halte(false)),
+            ],
+          )
+        : _r.akt == Akt.frage
+            ? _frage(context, breit)
+            : _Manuskript(regie: _r, folge: _f, ensemble: widget.programm.ensemble, dinge: widget.programm.dinge, breit: breit, tastatur: _tastatur);
+    return DecoratedBox(
+      decoration: const BoxDecoration(color: _papier, borderRadius: BorderRadius.all(Radius.circular(MMass.r6))),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Expanded(child: _r.haelt ? Center(child: SingleChildScrollView(padding: const EdgeInsets.all(12), child: innen)) : innen),
+          if (_r.akt == Akt.vor || _r.akt == Akt.nach)
+            Padding(
+              padding: EdgeInsets.fromLTRB(breit ? 18 : 10, 0, breit ? 18 : 10, breit ? 14 : 8),
+              child: Align(
+                alignment: Alignment.centerLeft,
+                child: _r.akt == Akt.nach
+                    ? MKnopf(key: const ValueKey('send-schluss'), text: l.send_weiter, art: MKnopfArt.zweit, icon: Icons.arrow_forward_rounded, onPressed: _r.ueberspringe)
+                    : MKnopf(key: const ValueKey('send-licht'), text: _r.bereit ? l.send_licht : l.send_gerede, art: _r.bereit ? MKnopfArt.haupt : MKnopfArt.zweit, icon: Icons.radio_button_checked_rounded, onPressed: () => unawaited(_r.aufSendung())),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+
+  Widget _frage(BuildContext context, bool breit) {
+    final s = MSchrift.von(context), text = s.text.copyWith(fontSize: breit ? 19 : 16.5, height: 1.28, color: _tinte);
+    final jetzt = _r.spricht;
+    return SingleChildScrollView(
+      padding: EdgeInsets.all(breit ? 18 : 11),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (jetzt != null) ...[
+            _Sagt(rede: jetzt, name: widget.programm.ensemble.stimmen[_f.stimme(jetzt.rolle)]!.name.text, groesse: breit ? 19 : 16.5, farbe: _tinte),
+            const SizedBox(height: 10),
+          ],
+          Semantics(header: true, child: Text(_f.frage.text, style: s.ueberschrift.copyWith(fontSize: breit ? 32 : 24, height: 1.1, color: _rot))),
+          const SizedBox(height: 10),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [for (final (id, name) in _f.verdacht) MKnopf(key: ValueKey('wer-$id'), text: name.text, onPressed: () => _r.waehle(id))],
+          ),
+          const SizedBox(height: 16),
+          _gehoert(context, breit, text),
+        ],
+      ),
+    );
+  }
+
+  /// Alle Einsätze der Reihe nach, so wie sie zu hören waren. Ein Tipp spielt sie noch einmal.
+  Widget _gehoert(BuildContext context, bool breit, TextStyle text) {
+    final l = L.of(context), s = MSchrift.von(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(l.send_gehoert, style: s.zwischentitel.copyWith(fontSize: breit ? 23 : 19, color: _tinte)),
+        Text(l.send_gehoert_text, style: text.copyWith(fontSize: breit ? 16 : 14.5, color: _leise)),
+        const SizedBox(height: 4),
+        for (final w in _r.wertungen)
+          if (w.zeile.art != Einsatzart.aus)
+            InkWell(
+              onTap: w.zeile.ding.isEmpty ? null : () => unawaited(_vorspielen(w)),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 4),
+                child: Row(
+                  children: [
+                    SizedBox.square(dimension: breit ? 40 : 34, child: w.zeile.ding.isEmpty ? Icon(w.zeile.art == Einsatzart.still ? Icons.front_hand_outlined : Icons.shuffle_rounded, color: _leise) : DingBild(w.zeile.ding, groesse: breit ? 40 : 34)),
+                    const SizedBox(width: 10),
+                    Expanded(child: Text(w.zeile.text.text, style: text)),
+                    if (w.zeile.art == Einsatzart.mal && w.zeile.mal > 1) Text('×${w.zeile.mal}', style: s.marke.copyWith(fontSize: breit ? 18 : 16, color: _rot)),
+                  ],
+                ),
+              ),
+            ),
+      ],
+    );
+  }
+
+  int _probe = 0;
+  Future<void> _vorspielen(Wertung w) async {
+    final meine = ++_probe, d = w.zeile.ding;
+    if (Dinge.art(d) != Dingart.tipp) return _r.tisch.tippe(d);
+    for (var i = 0; i < w.zeile.mal && meine == _probe && mounted; i++) {
+      _r.tisch.klopf(d);
+      await Future<void>.delayed(const Duration(milliseconds: 420));
+    }
+  }
+
+  // --- Danach ------------------------------------------------------------------------------------
+
+  Widget _ende(BuildContext context, bool breit) {
+    final l = L.of(context), s = MSchrift.von(context), f = MFarben.von(context);
+    final text = s.text.copyWith(fontSize: breit ? 20 : 17, height: 1.32);
+    final links = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Sterne(_r.sterne, groesse: breit ? 52 : 40),
+        const SizedBox(height: 8),
+        Text(_r.richtig ? l.send_richtig : l.send_falsch, style: text.copyWith(color: f.akzentHell)),
+        const SizedBox(height: 4),
+        Text(l.send_quote((_r.gelungen * 100).round()), style: text),
+        if (_f.nr != 10) Text(l.send_lacher(_r.lacher), style: text),
+        if (_r.gold) Padding(padding: const EdgeInsets.only(top: 8), child: Text(l.send_gold, style: text.copyWith(color: f.messing, fontWeight: FontWeight.w700))),
+        if (_abzeichen.isNotEmpty) Padding(padding: const EdgeInsets.only(top: 12), child: AbzeichenZeilen(_abzeichen)),
+        const SizedBox(height: 18),
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: [
+            if (widget.onWeiter != null) MKnopf(key: const ValueKey('send-naechste'), text: l.send_naechste, icon: Icons.arrow_forward_rounded, onPressed: widget.onWeiter),
+            MKnopf(key: const ValueKey('send-nochmal'), text: l.send_nochmal, art: MKnopfArt.zweit, icon: Icons.replay_rounded, onPressed: _nochmal),
+            MKnopf(text: l.send_alle, art: MKnopfArt.leise, onPressed: widget.onZu),
+          ],
+        ),
+        const SizedBox(height: 22),
+        _mitschnitt(context, breit, text),
+      ],
+    );
+    final rechts = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Semantics(header: true, child: Text(l.send_post, style: s.zwischentitel.copyWith(fontSize: breit ? 30 : 23))),
+        const SizedBox(height: 8),
+        for (final (i, b) in _briefe.indexed)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 14),
+            child: Transform.rotate(
+              angle: const [-0.008, 0.01, -0.005][i % 3],
+              child: Container(
+                padding: EdgeInsets.all(breit ? 20 : 14),
+                decoration: const BoxDecoration(color: _papier, borderRadius: BorderRadius.all(Radius.circular(3))),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(b.text.text, style: s.kursiv.copyWith(fontSize: breit ? 21 : 18, height: 1.35, color: _hand)),
+                    const SizedBox(height: 8),
+                    Align(alignment: Alignment.centerRight, child: Text(b.von.text, style: s.text.copyWith(fontSize: breit ? 17 : 15, color: _leise))),
+                  ],
+                ),
+              ),
+            ),
+          ),
+      ],
+    );
+    return Column(
+      children: [
+        Padding(padding: EdgeInsets.fromLTRB(breit ? 28 : 10, breit ? 12 : 2, breit ? 20 : 6, 4), child: _kopf(context, breit)),
+        Expanded(
+          child: RollFlaeche(
+            child: Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 1320),
+                child: Padding(
+                  padding: EdgeInsets.fromLTRB(breit ? 34 : 14, 10, breit ? 34 : 14, 32),
+                  child: breit
+                      ? Row(crossAxisAlignment: CrossAxisAlignment.start, children: [Expanded(flex: 5, child: links), const SizedBox(width: 40), Expanded(flex: 6, child: rechts)])
+                      : Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [links, const SizedBox(height: 24), rechts]),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _mitschnitt(BuildContext context, bool breit, TextStyle text) {
+    final l = L.of(context), b = _band ??= Wiedergabe(_r.mitschnitt, _r.sprecher);
+    return ListenableBuilder(
+      listenable: b,
+      builder: (context, _) => Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(l.send_mitschnitt_text, style: text.copyWith(fontSize: breit ? 18 : 16)),
+          const SizedBox(height: 8),
+          MKnopf(key: const ValueKey('send-mitschnitt'), text: b.laeuft ? l.send_mitschnitt_halt : l.send_mitschnitt, art: MKnopfArt.zweit, icon: b.laeuft ? Icons.stop_rounded : Icons.album_rounded, onPressed: b.laeuft ? b.halt : b.los),
+          if (b.rede case final r?)
+            Padding(
+              padding: const EdgeInsets.only(top: 12),
+              child: _Sagt(rede: r, name: (_f.rollen[r.rolle]?.name ?? widget.programm.ensemble.stimmen[_f.stimme(r.rolle)]!.name).text, groesse: breit ? 19 : 17, farbe: MFarben.von(context).papier),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class _Sagt extends StatelessWidget {
+  const _Sagt({required this.rede, required this.name, required this.groesse, required this.farbe, this.kursiv = false});
+  final Rede rede;
+  final String name;
+  final double groesse;
+  final Color farbe;
+  final bool kursiv;
+
+  @override
+  Widget build(BuildContext context) {
+    final s = MSchrift.von(context);
+    return Text.rich(
+      TextSpan(
+        children: [
+          TextSpan(text: '$name  ', style: s.marke.copyWith(fontSize: groesse * 0.82, color: farbe.withValues(alpha: 0.72))),
+          TextSpan(text: rede.text.text),
+        ],
+      ),
+      style: (kursiv ? s.kursiv : s.text).copyWith(fontSize: groesse, height: 1.3, color: farbe),
+    );
+  }
+}
+
+/// Das Manuskript: eine Zeile zurück, die laufende groß, drei voraus. Rot ist, was der Tisch macht.
+class _Manuskript extends StatelessWidget {
+  const _Manuskript({required this.regie, required this.folge, required this.ensemble, required this.dinge, required this.breit, required this.tastatur});
+  final Regie regie;
+  final Folge folge;
+  final Ensemble ensemble;
+  final Map<String, Dingname> dinge;
+  final bool breit, tastatur;
+
+  String _name(String rolle) => (folge.rollen[rolle]?.name ?? ensemble.stimmen[folge.stimme(rolle)]?.name)?.text ?? rolle;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = L.of(context), s = MSchrift.von(context), r = regie, z = r.zeilen, g = breit ? 22.0 : 17.0;
+    final leise = s.text.copyWith(fontSize: g * 0.88, height: 1.25, color: _leise);
+    if (r.akt == Akt.vor || r.akt == Akt.nach) {
+      return SingleChildScrollView(
+        padding: EdgeInsets.all(breit ? 18 : 11),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            for (var i = math.max(0, r.stelle - 1); i <= r.stelle && i < z.length; i++)
+              if (z[i] case final Rede x)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 10),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      ExcludeSemantics(child: _Rund(id: folge.stimme(x.rolle), d: breit ? 54 : 42)),
+                      const SizedBox(width: 10),
+                      Expanded(child: _Sagt(rede: x, name: _name(x.rolle), groesse: i == r.stelle ? g : g * 0.9, farbe: i == r.stelle ? _tinte : _leise)),
+                    ],
+                  ),
+                ),
+            if (r.akt == Akt.vor && (r.bereit || r.stelle < 0 || r.stelle >= 2)) ...[
+              Text(l.send_probe, style: s.kursiv.copyWith(fontSize: g * 0.92, height: 1.3, color: _rot)),
+              if (folge.tisch.any((d) => Dinge.art(d) == Dingart.lauf)) Text(l.send_lauf, style: leise),
+              if (tastatur) Text(l.send_tasten, style: leise),
+              if (!Klang.instanz.an.value) Text(l.send_kein_ton, style: leise),
+            ],
+          ],
+        ),
+      );
+    }
+    // Zurück bis zu dem, was zuletzt gesagt oder gemacht wurde; Lachen und Musik stehen nicht im Text.
+    var ab = math.max(0, r.stelle - 1);
+    while (ab > 0 && z[ab] is Einspiel) {
+      ab--;
+    }
+    return SingleChildScrollView(
+      padding: EdgeInsets.all(breit ? 16 : 9),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          for (var i = ab; i < z.length && i <= r.stelle + 4; i++) ...[
+            _zeile(context, z[i], i, g, leise),
+            // Was nicht im Buch steht, schreibt jemand mit der Hand dazwischen.
+            if (i == r.stelle && r.stegreif != null) Padding(padding: const EdgeInsets.fromLTRB(10, 2, 0, 8), child: _Sagt(rede: r.stegreif!, name: _name(r.stegreif!.rolle), groesse: g * 1.04, farbe: _hand, kursiv: true)),
+          ],
+        ],
+      ),
+    );
+  }
+
+  Widget _zeile(BuildContext context, Zeile z, int i, double g, TextStyle leise) {
+    final jetzt = i == regie.stelle && regie.stegreif == null, vorbei = i < regie.stelle;
+    switch (z) {
+      case Rede():
+        return Padding(
+          padding: const EdgeInsets.symmetric(vertical: 4),
+          child: Opacity(opacity: vorbei ? 0.5 : 1, child: _Sagt(rede: z, name: _name(z.rolle), groesse: jetzt ? g : g * 0.86, farbe: jetzt ? _tinte : _leise)),
+        );
+      case Einspiel(:final musik):
+        if (!musik) return const SizedBox.shrink();
+        return Padding(padding: const EdgeInsets.symmetric(vertical: 4), child: Icon(Icons.music_note_rounded, size: g * 1.2, color: jetzt ? _rot : _leise.withValues(alpha: 0.6)));
+      case Einsatzzeile():
+        return _Einsatzzeile(regie: regie, zeile: z, jetzt: jetzt, vorbei: vorbei, groesse: g, taste: tastatur ? folge.tisch.indexOf(z.ding) + 1 : 0);
+    }
+  }
+}
+
+class _Rund extends StatelessWidget {
+  const _Rund({required this.id, required this.d});
+  final String id;
+  final double d;
+
+  @override
+  Widget build(BuildContext context) => RepaintBoundary(
+        child: Container(
+          width: d,
+          height: d,
+          clipBehavior: Clip.antiAlias,
+          decoration: const BoxDecoration(shape: BoxShape.circle, color: Color(0xFF2B4A44)),
+          child: OverflowBox(maxWidth: d * 1.16, maxHeight: d * 1.16, alignment: const Alignment(0, 0.1), child: Portrait(look: Gesichter.von(id), size: d * 1.16, background: false)),
+        ),
+      );
+}
+
+class _Einsatzzeile extends StatelessWidget {
+  const _Einsatzzeile({required this.regie, required this.zeile, required this.jetzt, required this.vorbei, required this.groesse, required this.taste});
+  final Regie regie;
+  final Einsatzzeile zeile;
+  final bool jetzt, vorbei;
+  final double groesse;
+  final int taste;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = L.of(context), s = MSchrift.von(context), z = zeile, offen = jetzt && regie.einsatz == z;
+    final wie = z.vonAlleine
+        ? l.send_selbst
+        : switch (z.art) {
+            Einsatzart.still => l.send_still,
+            Einsatzart.frei => l.send_frei,
+            Einsatzart.halten => l.send_halten,
+            Einsatzart.aus => l.send_festhalten,
+            _ => null,
+          };
+    final zahl = regie.zahl;
+    final bild = z.ding.isEmpty
+        ? SizedBox.square(dimension: groesse * 2.2, child: Icon(z.art == Einsatzart.still ? Icons.front_hand_outlined : Icons.shuffle_rounded, color: _rot, size: groesse * 1.6))
+        : DingBild(z.ding, groesse: groesse * (offen ? 2.9 : 2));
+    return Semantics(
+      liveRegion: offen,
+      child: Opacity(
+        opacity: vorbei ? 0.45 : 1,
+        child: Container(
+          margin: const EdgeInsets.symmetric(vertical: 3),
+          padding: const EdgeInsets.fromLTRB(8, 4, 8, 4),
+          decoration: BoxDecoration(color: offen ? const Color(0xFFFFE2CF) : const Color(0x14B3261E), borderRadius: const BorderRadius.all(Radius.circular(4)), border: Border(left: BorderSide(color: _rot, width: offen ? 6 : 3))),
+          child: Row(
+            children: [
+              bild,
+              const SizedBox(width: 8),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(z.text.text, style: s.text.copyWith(fontSize: offen ? groesse * 1.08 : groesse * 0.88, height: 1.22, fontWeight: FontWeight.w700, color: _rot)),
+                    if (wie != null) Text(wie, style: s.text.copyWith(fontSize: groesse * 0.82, height: 1.2, color: _tinte)),
+                    if (z.art == Einsatzart.mal && z.mal > 1 && (offen || !vorbei))
+                      Padding(
+                        padding: const EdgeInsets.only(top: 3),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            for (var i = 0; i < z.mal; i++)
+                              Container(
+                                width: groesse * 0.62,
+                                height: groesse * 0.62,
+                                margin: const EdgeInsets.only(right: 4),
+                                decoration: BoxDecoration(shape: BoxShape.circle, color: offen && i < zahl ? _rot : null, border: Border.all(color: _rot, width: 1.6)),
+                              ),
+                            if (offen && zahl > z.mal) Text('+${zahl - z.mal}', style: s.marke.copyWith(fontSize: groesse * 0.8, color: _rot)),
+                          ],
+                        ),
+                      ),
+                    if (offen) Padding(padding: const EdgeInsets.only(top: 5), child: _Frist(regie)),
+                  ],
+                ),
+              ),
+              if (taste > 0 && !vorbei && !z.vonAlleine)
+                Container(
+                  width: groesse * 1.5,
+                  height: groesse * 1.5,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(borderRadius: BorderRadius.circular(5), border: Border.all(color: _rot, width: 1.5)),
+                  child: Text('$taste', textScaler: TextScaler.noScaling, style: s.marke.copyWith(fontSize: groesse * 0.95, height: 1, color: _rot)),
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Wie lange die Schauspieler noch warten, oder wie weit Druck und Stille schon sind.
+class _Frist extends StatefulWidget {
+  const _Frist(this.regie);
+  final Regie regie;
+
+  @override
+  State<_Frist> createState() => _FristState();
+}
+
+class _FristState extends State<_Frist> {
+  late final Timer _uhr = Timer.periodic(const Duration(milliseconds: 80), (_) => setState(() {}));
+
+  @override
+  void initState() {
+    super.initState();
+    _uhr;
+  }
+
+  @override
+  void dispose() {
+    _uhr.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => RepaintBoundary(
+        child: ExcludeSemantics(
+          child: Container(
+            height: 7,
+            alignment: Alignment.centerLeft,
+            decoration: const BoxDecoration(color: Color(0x33B3261E), borderRadius: BorderRadius.all(Radius.circular(4))),
+            child: FractionallySizedBox(widthFactor: widget.regie.frist, child: const DecoratedBox(decoration: BoxDecoration(color: _rot, borderRadius: BorderRadius.all(Radius.circular(4))), child: SizedBox.expand())),
+          ),
+        ),
+      );
+}

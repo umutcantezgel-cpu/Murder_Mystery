@@ -395,6 +395,50 @@ def ohrenzeuge(repo, arbeit):
     print(len(t), 'Zeilen,', sum(len(x.split()) for x in t.values()), 'Wörter,', len(liste(arbeit)), 'Abschnitte')
 
 
+def sendezeilen(repo):
+    """Was in den Hörspielen aus dem Funkhaus gesagt wird (content/auf_sendung): Band → [(wer, Text, Rolle)]."""
+    ordner = repo / 'content/auf_sendung'
+    zeilen = lambda name: [z for z in (ordner / name).read_text().splitlines() if z.strip() and not z.startswith('//')]
+    leute, aus = {}, {'sendung_stegreif': []}
+
+    def satz(z):
+        wer, text = z.split(':', 1)
+        return wer.strip(), text.split(' | ')[KURZ != 'de'].strip()
+
+    rolle = lambda stimme, um=0, *zusatz: [stimme, um, *zusatz]
+    for z in zeilen('besetzung.txt'):
+        w = z.split(' | ')[0].split()
+        if w[0] == 'stimme':
+            leute[w[1]] = rolle(w[2], float(w[3]), *w[4:])
+    studio = dict(leute)
+    leute |= {'nebel': [*leute['wessely'][:2], 'sender'], 'fips': [*leute['horn'][:2], 'sender']}
+    for z in zeilen('besetzung.txt'):
+        if not z.startswith('stimme'):
+            wer, text = satz(z.split(' ', 2)[2])
+            aus['sendung_stegreif'].append((wer, text, leute[wer]))
+    for f in sorted(ordner.glob('[0-9][0-9].txt')):
+        rollen, liste_ = dict(studio), []
+        for z in zeilen(f.name):
+            if m := re.match(r'rolle (\S+) (\S+)(?: (\S+))? \|', z):
+                rollen[m[1]] = [studio[m[2]][0], studio[m[2]][1] + float(m[3] or 0), 'sender']
+            elif m := re.match(r'  \S+ (\S+:.*)', z):
+                wer, text = satz(m[1])
+                liste_.append((wer, text, rollen[wer]))
+            elif (m := re.match(r'(\S+): ', z)) and m[1] in rollen:
+                wer, text = satz(z)
+                liste_.append((wer, text, rollen[wer]))
+        aus[f'sendung_{f.stem}'] = liste_
+    return aus
+
+
+def sendung(repo, arbeit):
+    """Die zehn Hörspiele und die Sätze aus dem Stegreif, je ein Band wie bei den Kapiteln."""
+    alle = {f'kapitel/{band}': {f'rede|{wer}|{i}|{json.dumps(r)}': t for i, (wer, t, r) in enumerate(z)} for band, z in sendezeilen(repo).items()}
+    arbeit.mkdir(parents=True, exist_ok=True)
+    (arbeit / 'texte.json').write_text(json.dumps(alle, ensure_ascii=False, indent=1))
+    print({b.split('/')[1]: len(t) for b, t in alle.items()}, sum(len(x.split()) for t in alle.values() for x in t.values()), 'Wörter,', len(liste(arbeit)), 'Abschnitte')
+
+
 def am_stueck(zeilen):
     """Die Zeilen eines Blatts als ein Text, wie `Poststimme.amStueck` in der App: Nur wo ein neuer Satz beginnt, kommt ein Punkt dazwischen."""
     text = zeilen[0]
@@ -1092,6 +1136,8 @@ def gueltig(repo, kennung):
     """Prüfsummen aller Zeilen, die das Kapitel heute hat, in der Sprache dieses Laufs."""
     if kennung == 'ohrenzeuge':
         return {str(pruefsumme(f'poldi: {t}')) for _, t in ohrzeilen(repo)}
+    if kennung.startswith('sendung_'):
+        return {str(pruefsumme(f'{wer}: {x}')) for wer, x, _ in sendezeilen(repo)[kennung]}
     if kennung.startswith('wachen_'):
         return set()  # Die Wachen eines Hauses kommen immer alle auf einmal.
     reihe, nr = kennung.rsplit('_', 1)
@@ -1160,4 +1206,4 @@ if __name__ == '__main__':
     if rest and rest[-1].startswith('--sprache='):
         KURZ = rest.pop().split('=')[1]
         STIMME, SPRACHE = SPRACHEN[KURZ]
-    {f.__name__: f for f in (texte, kapitel, griffe, luecken, wachen, ohrenzeuge, post, sprechen, pruefen, atem, packen, baender, hoehen)}[befehl](*[Path(r) if '/' in r and not re.fullmatch(r'\d+/\d+', r) else r for r in rest])
+    {f.__name__: f for f in (texte, kapitel, griffe, luecken, wachen, ohrenzeuge, sendung, post, sprechen, pruefen, atem, packen, baender, hoehen)}[befehl](*[Path(r) if '/' in r and not re.fullmatch(r'\d+/\d+', r) else r for r in rest])

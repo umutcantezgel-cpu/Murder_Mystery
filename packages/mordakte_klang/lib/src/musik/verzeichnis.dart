@@ -21,6 +21,7 @@ import 'stuecke/motel.dart';
 import 'stuecke/museum.dart';
 import 'stuecke/nacht.dart';
 import 'stuecke/nachtexpress.dart';
+import 'stuecke/nebel.dart';
 import 'stuecke/martin.dart';
 import 'stuecke/rand.dart';
 import 'stuecke/ravensmoor.dart';
@@ -218,6 +219,9 @@ final Map<String, Partitur Function()> stichKatalog = {
   for (var i = 0; i <= 3; i++) 'stich_sterne$i': () => stichSterne(i),
   'stich_radio': () => nachtradioRuf(0),
   for (var i = 1; i <= 8; i++) 'stich_radio$i': () => nachtradioRuf(i),
+  'stich_nebelauf': nebelauf,
+  'stich_nebelbruecke': nebelbruecke,
+  'stich_nebelschluss': nebelschluss,
   'ende_meister': endeMeister,
   'ende_teilerfolg': endeTeilerfolg,
   'ende_justizirrtum': endeJustizirrtum,

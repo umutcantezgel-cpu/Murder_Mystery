@@ -1,0 +1,110 @@
+folge 5 | Donnerstag, 27. November 1958 | Thursday, 27 November 1958
+titel Das Gespenst von Ziegenfels | The Ghost of Ziegenfels
+unter Es heult, es rasselt, und es zahlt keine Miete. | It howls, it rattles, and it pays no rent.
+tisch saege kurbel kette tuer besteck herr dame zello
+rolle nebel wessely | Kommissar Nebel | Inspector Nebel
+rolle fips horn | Fräulein Fips | Miss Fips
+rolle ansage lamprecht | Ansage | Announcer
+rolle baron pichler -1 | Baron Ziegenfels | Baron Ziegenfels
+rolle dorn kovacs -2 | Frau Dorn, Haushälterin | Mrs Dorn, housekeeper
+
+> vor
+poldi: Eine Säge und ein Geigenbogen. Je tiefer die Hand, desto höher das Gespenst. | A saw and a violin bow. The lower your hand, the higher the ghost.
+leni: Damit hat er mir den Antrag gemacht. | That is what he proposed to me with.
+poldi: Mit dem Bogen. | With the bow.
+leni: Mit der Säge. Ich hab geglaubt, es ist ein Hund eingeklemmt. | With the saw. I thought a dog had got stuck somewhere.
+poldi: Und die Kurbel mit dem Segeltuch, das ist der Wind. Er läuft von selbst aus. Man muss ihm immer wieder einen Schubs geben. Wie allem. | And the crank with the canvas, that is the wind. It runs down by itself. You have to keep giving it a push. Like everything.
+lamprecht: Fünf Sekunden. Gespenster auf ihre Plätze. | Five seconds. Ghosts in position.
+
+> sendung
+musik nebelauf
+ansage: Sie hören: Kommissar Nebel. Heute: Das Gespenst von Ziegenfels. | You are listening to Inspector Nebel. Tonight: The Ghost of Ziegenfels.
+ansage: Eine Burg auf einem Felsen. Seit drei Nächten schläft hier niemand mehr. Es ist zugig. | A castle on a crag. For three nights nobody has slept here. It is draughty.
+! kurbel an | Wind. Er geht nicht mehr weg. | Wind. It is here to stay.
+! tuer | Das Burgtor. | The castle gate.
+baron: Willkommen auf Ziegenfels! Verzeihen Sie die Kälte. Das Gespenst hat die Fenster gern offen. | Welcome to Ziegenfels! Forgive the cold. The ghost likes the windows open.
+nebel: Ich glaube nicht an Gespenster, Herr Baron. | I do not believe in ghosts, Baron.
+baron: Das hat meinen Großvater auch nicht abgehalten. | That did not stop my grandfather.
+! saege 2s | Es heult. | It howls.
+fips: Herr Kommissar? Ich glaube gerade ein bisschen. | Inspector? I believe in them a little, just now.
+! kette 3 | Und es rasselt. Dreimal. | And it rattles. Three times.
+dorn: Das macht es immer. Erst heulen, dann rasseln. Ich staube trotzdem ab. | It always does that. First the howling, then the rattling. I do the dusting all the same.
+nebel: Was will es denn? | What does it want?
+dorn: Den Käufer vergraulen. Morgen kommt ein Herr aus Zürich und kauft die Burg. Wenn er sich traut. | To scare off the buyer. Tomorrow a gentleman from Zurich is coming to buy the castle. If he dares.
+nebel: Und wer hätte etwas gegen den Verkauf? | And who would object to the sale?
+dorn: Ich. Ich wohne hier länger als der Baron. | I would. I have lived here longer than the Baron.
+baron: Ich auch! Ich will ja gar nicht verkaufen, ich muss! Das Dach! | So would I! I do not want to sell, I have to! The roof!
+! besteck | Im Gang fällt eine Ritterrüstung um. | In the passage a suit of armour falls over.
+nebel: Wer war das? | Who was that?
+baron: Onkel Kunibert. Er steht schlecht. | Uncle Kunibert. He is unsteady on his feet.
+klang lachen
+! zello an | Fips macht Feuer im Kamin. | Fips lights the fire.
+fips: Wir bleiben heute Nacht wach. Mit Kaffee. Und mit Licht. | We shall stay awake tonight. With coffee. And with the lights on.
+! herr 4 | Der Baron geht zu Bett. Vier Schritte. | The Baron goes to bed. Four steps.
+! dame 4 | Frau Dorn auch. Vier. | So does Mrs Dorn. Four.
+! kurbel aus | Um Mitternacht legt sich der Wind. | At midnight the wind drops.
+ansage: Windstille. Der Kommissar wartet auf das Gespenst. | Dead calm. The Inspector is waiting for the ghost.
+! still 5s | Das Gespenst schweigt. | The ghost is silent.
+nebel: Fips. Hören Sie das? | Fips. Do you hear that?
+fips: Ich höre nichts, Herr Kommissar. | I hear nothing, Inspector.
+nebel: Eben. Drei Nächte lang heult es, und heute, wo jemand zuhört, hat es frei. | Exactly. It howls for three nights, and tonight, when somebody is listening, it takes the evening off.
+! zello aus | Das Feuer ist heruntergebrannt. | The fire has burnt down.
+! kurbel an | Gegen zwei kommt der Wind zurück. | Around two the wind returns.
+! saege 2s | Und mit ihm das Gespenst. | And with it, the ghost.
+! kette 2 | Es rasselt, zweimal. | It rattles, twice.
+baron: Zu Hilfe! | Help!
+dorn: Zu Hilfe! Und wer sperrt jetzt das Tor zu? | Help! And who is going to lock the gate?
+nebel: Beide im Nachthemd. Beide barfuß. Beide auf der Treppe. | Both in their nightshirts. Both barefoot. Both on the stairs.
+! frei | Etwas im Turm. Nur einmal. | Something in the tower. Just once.
+  tuer nebel: Ein Fensterladen. Sieh an. Der ist auch nicht angestellt. | A shutter. Well, well. He is not on the payroll either.
+  saege fips: Jetzt singt es die zweite Stimme. | Now it is singing the harmony.
+  kette dorn: Das ist der Brunnenkübel. Der hängt seit dem Krieg. | That is the bucket in the well. It has been hanging there since the war.
+nebel: Ich weiß, wer es ist. Fips, holen Sie eine Leiter und einen Schal. | I know who it is. Fips, fetch a ladder and a scarf.
+ansage: Eine Leiter und ein Schal. Was hat der Kommissar vor? Und wen verhaftet er damit? | A ladder and a scarf. What is the Inspector up to? And whom does he arrest with those?
+
+> frage
+brandl: Ich habe die Seite dem Pförtner gegeben. Dem Pförtner! Der hat sie dem Ferdl gegeben, und der Ferdl schwört, er hat sie hingelegt! | I gave the page to the porter. The porter! He gave it to Ferdl, and Ferdl swears he put it down right here!
+poldi: Wann hat es geheult, und wann nicht? Sie haben beide Kurbeln in der Hand gehabt. | When did it howl, and when did it not? You had your hand on both.
+frage Wer ist das Gespenst? | Who is the ghost?
+wer baron | Baron Ziegenfels | Baron Ziegenfels
+wer dorn | Frau Dorn | Mrs Dorn
+wer niemand | Niemand | Nobody
+richtig niemand
+
+> schluss niemand
+nebel: Das Gespenst, meine Herrschaften, ist niemand. | The ghost, ladies and gentlemen, is nobody.
+baron: Niemand? Den Namen kenne ich gar nicht. | Nobody? I do not know the name.
+nebel: Es heult, wenn Wind geht. Es schweigt, wenn keiner geht. Ihr Gespenst ist ein Loch im Turm. | It howls when there is wind. It is silent when there is none. Your ghost is a hole in the tower.
+! kurbel an | Wind, noch einmal. | The wind, once more.
+! saege 2s | Das Gespenst, noch einmal. | The ghost, once more.
+nebel: Jetzt, Fips! Den Schal! | Now, Fips! The scarf!
+! kurbel aus | Fips stopft das Loch zu. | Fips plugs the hole.
+! still 3s | Stille. Zum ersten Mal in diesem Turm. | Silence. For the first time in this tower.
+fips: Es passt genau hinein, Herr Kommissar. Aber es war mein guter. | It fits perfectly, Inspector. But it was my best one.
+dorn: Schade. Es war das Einzige im Haus, das nie krank war. | A pity. It was the only thing in this house that was never ill.
+baron: Lassen Sie es offen! Der Herr aus Zürich zahlt das Doppelte, wenn es spukt! | Leave it open! The gentleman from Zurich pays double if it is haunted!
+
+> schluss baron
+nebel: Herr Baron, Sie spuken im eigenen Haus! | Baron, you are haunting your own house!
+baron: Im Nachthemd? Barfuß? Bei dem Boden? | In my nightshirt? Barefoot? On this floor?
+
+> schluss dorn
+nebel: Frau Dorn, Sie sind das Gespenst! | Mrs Dorn, you are the ghost!
+dorn: Mit meinem Kreuz? Auf dem Turm? Um zwei? | With my back? Up the tower? At two in the morning?
+
+> falsch
+! kurbel an | Wind. | Wind.
+! saege 2s | Es heult. | It howls.
+fips: Herr Kommissar? Sie sitzt doch hier. Und er auch. Und es heult. | Inspector? She is sitting right here. And so is he. And it is howling.
+
+> abspann
+ansage: Das war: Das Gespenst von Ziegenfels. Hörern mit undichten Fenstern wünschen wir eine ruhige Nacht. | That was The Ghost of Ziegenfels. To listeners with leaking windows we wish a peaceful night.
+musik nebelschluss
+
+> nach
+wessely: Ich habe im Dunkeln nach meiner Partnerin gegriffen, und es war der Pichler. | In the dark I reached for my leading lady, and it was Pichler.
+pichler: Mich hat es auch überrascht. | I was surprised too.
+ferdl: Herr Navratil, Ihr Verband liegt im Aschenbecher. | Mr Navratil, your bandage is in the ashtray.
+poldi: Dann ist er zum Trocknen da. | Then it is there to dry.
+klang handtasche
+leni: Gehen wir. Es zieht, und das war heute einmal nicht er. | Let us go home. There is a draught, and for once it is not him.

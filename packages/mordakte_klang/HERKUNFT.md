@@ -395,3 +395,14 @@ elf Dinge (`ding_…`), alle gerechnet wie die übrigen Geräusche, je Klang in 
 auch Räuspern, Kichern und Seufzen nicht. Die wenigen Tonfolgen am Klavier (`melodie` in `content/ohrenzeuge/`) sind für das Spiel
 geschrieben. Poldi spricht mit derselben Stimme wie in „Sendeschluss 1961“ (`michael`, siehe „Die Erzählerstimme“), sein Band liegt
 in `assets/klang/stimme/ohrenzeuge/`.
+
+## Auf Sendung
+
+`musik/tisch.dart`: was auf Poldis Tisch liegt, sechzehn kurze Klänge in ein bis vier Fassungen (`tisch_kokos` bis `tisch_tasche`),
+`musik/tischquellen.dart`: acht Dinge, die laufen (`quelle_tisch_erbsen` bis `quelle_tisch_saege`), alle gerechnet wie die übrigen
+Geräusche. Dazu kommen Schritte, Tür, Korken und Schlüssel aus dem Ohrenzeugen. Lenis Lachen ist `eigen_kicher` von dort.
+Niemand wurde dafür aufgenommen, und kein Klang stammt aus einer Geräuschsammlung. `stuecke/nebel.dart`: Vorspann, Brücke und
+Abspann der Hörspiele um Kommissar Nebel (`stich_nebelauf`, `stich_nebelbruecke`, `stich_nebelschluss`), für dieses Spiel
+geschrieben; die fünf Töne des Kommissars (G As B D Des) sind eine eigene Erfindung. Die neun Leute im Studio sprechen mit Stimmen,
+die auch sonst im Spiel zu hören sind (siehe „Die Erzählerstimme“); wer spricht, steht in `content/auf_sendung/besetzung.txt`.
+Ihre Bänder liegen in `assets/klang/stimme/sendung_01/` bis `sendung_10/` und `sendung_stegreif/`.

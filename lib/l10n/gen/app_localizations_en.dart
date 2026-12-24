@@ -11338,6 +11338,26 @@ class LEn extends L {
       'Label ten tapes without rings and without a mistake.';
 
   @override
+  String get abzeichen_donner => 'Thunder by Hand';
+
+  @override
+  String get abzeichen_donner_text => 'Finish an episode of On the Air.';
+
+  @override
+  String get abzeichen_mikrofon => 'Golden Microphone';
+
+  @override
+  String get abzeichen_mikrofon_text =>
+      'Air three episodes with every single cue right on the spot.';
+
+  @override
+  String get abzeichen_sendeschluss => 'And the Fog Lifts';
+
+  @override
+  String get abzeichen_sendeschluss_text =>
+      'Air all ten episodes of On the Air.';
+
+  @override
   String get abzeichen_zettel => 'Everything Labelled';
 
   @override
@@ -11587,4 +11607,184 @@ class LEn extends L {
   String ohr_fund(int nr) {
     return 'Find $nr';
   }
+
+  @override
+  String get send_titel => 'On the Air';
+
+  @override
+  String get send_unter =>
+      'Broadcasting House, Vienna, 1958. You make the sounds.';
+
+  @override
+  String get send_marke => 'Ten live radio plays';
+
+  @override
+  String get send_vorwort =>
+      'Coconuts are a horse, a sheet of tin is thunder. Whatever is red in the script, you do. If it sounds different, the actors carry on as if it had been meant that way. And every week the same page is missing: the one that says who did it. You can work it out all the same, because every sound was yours.';
+
+  @override
+  String get send_beginnen => 'Into the studio';
+
+  @override
+  String send_folge(int nr) {
+    return 'Episode $nr';
+  }
+
+  @override
+  String get send_geduld => 'Patient director';
+
+  @override
+  String get send_geduld_text =>
+      'The play waits for every cue, for as long as you need.';
+
+  @override
+  String send_zu(int nr) {
+    return 'Episode $nr has to go out first.';
+  }
+
+  @override
+  String send_stand(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n episodes broadcast',
+      one: 'One episode broadcast',
+      zero: 'Nothing broadcast yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get send_probe => 'Try everything. Nobody is listening yet.';
+
+  @override
+  String get send_licht => 'Red light on';
+
+  @override
+  String get send_gerede => 'Straight on the air';
+
+  @override
+  String get send_weiter => 'Continue';
+
+  @override
+  String get send_auf_sendung => 'On the air';
+
+  @override
+  String get send_aus_sendung => 'Off';
+
+  @override
+  String get send_manuskript => 'Script';
+
+  @override
+  String get send_jetzt => 'Now!';
+
+  @override
+  String get send_gleich => 'Next';
+
+  @override
+  String get send_still => 'Hands off';
+
+  @override
+  String get send_halten => 'Press and hold';
+
+  @override
+  String get send_lauf => 'Tapping keeps it going, holding it down stops it.';
+
+  @override
+  String get send_festhalten => 'Hold it until it is quiet';
+
+  @override
+  String get send_frei => 'Anything. You decide.';
+
+  @override
+  String get send_selbst => 'Poldi does this one.';
+
+  @override
+  String get send_tasten => 'Keys 1 to 9 play the table from left to right.';
+
+  @override
+  String send_klingt(String was) {
+    return 'sounds like: $was';
+  }
+
+  @override
+  String get send_gehoert => 'What there was to hear';
+
+  @override
+  String get send_gehoert_text => 'Tap a line to hear it again.';
+
+  @override
+  String send_mal(int n) {
+    return '$n times';
+  }
+
+  @override
+  String get send_nichts => 'nothing';
+
+  @override
+  String send_statt(String was) {
+    return 'Something else could be heard first: $was.';
+  }
+
+  @override
+  String get send_mitschnitt => 'Listen to the recording';
+
+  @override
+  String get send_mitschnitt_text =>
+      'Ferdl secretly recorded it. All of it, even that.';
+
+  @override
+  String get send_mitschnitt_halt => 'Stop';
+
+  @override
+  String get send_naechste => 'Next episode';
+
+  @override
+  String get send_nochmal => 'Broadcast it again';
+
+  @override
+  String get send_alle => 'All episodes';
+
+  @override
+  String get send_post => 'Letters from listeners';
+
+  @override
+  String send_quote(int p) {
+    return '$p% of your cues were right';
+  }
+
+  @override
+  String send_lacher(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Leni laughed out of turn $n times',
+      one: 'Leni laughed out of turn once',
+      zero: 'Nobody laughed out of turn',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get send_pause => 'Pause';
+
+  @override
+  String get send_pause_text => 'The actors are holding their breath.';
+
+  @override
+  String get send_fortsetzen => 'Back on the air';
+
+  @override
+  String get send_gold => 'Every cue right on time: a golden microphone.';
+
+  @override
+  String get send_richtig => 'You knew it.';
+
+  @override
+  String get send_falsch =>
+      'It was somebody else. Next time, listen more closely.';
+
+  @override
+  String get send_kein_ton =>
+      'The sound is off. You can still broadcast: everything that is said appears here.';
 }

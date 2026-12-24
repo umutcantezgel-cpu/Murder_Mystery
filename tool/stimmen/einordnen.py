@@ -20,7 +20,7 @@ ENGLISCH_NUR_PC = True
 
 UEBERALL = 'web, windows, linux, macos'
 NUR_PC = 'windows, linux, macos'
-KAPITEL = re.compile(r'en/(?!wachen_|post_|nachtradio_).+_\d\d/')
+KAPITEL = re.compile(r'en/(?!wachen_|post_|nachtradio_|sendung_).+_\d\d/')
 
 
 def plattformen(ordner):

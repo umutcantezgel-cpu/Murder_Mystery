@@ -612,6 +612,23 @@ class MetaStore extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Gesendete Hörspiele (`lib/auf_sendung/`): Kennung wie `sendung.03` und die Sterne dafür; 4 heißt jeder Einsatz
+  /// auf den Punkt (goldenes Mikrofon).
+  Map<String, int> get sendungen => switch (_get('auf_sendung')) { null || '' => const {}, final v => (jsonDecode(v) as Map).cast() };
+  void merkeSendung(String kennung, int sterne, {bool gold = false}) {
+    final da = sendungen, neu = gold ? 4 : sterne;
+    if ((da[kennung] ?? 0) >= neu) return;
+    _put('auf_sendung', jsonEncode({...da, kennung: neu}));
+    notifyListeners();
+  }
+
+  /// Geduldige Regie: Das Stück wartet auf jeden Einsatz.
+  bool get sendungGeduldig => _get('auf_sendung_geduld') == '1';
+  set sendungGeduldig(bool v) {
+    _put('auf_sendung_geduld', v ? '1' : '0');
+    notifyListeners();
+  }
+
   /// „Dein Büro“ (`lib/buero/stand.dart`): was wo steht, Farben, Besuche.
   Map<String, Object?> get buero => switch (_get('buero')) { null || '' => const {}, final v => (jsonDecode(v) as Map).cast() };
   void sichereBuero(Map<String, Object?> stand) {
@@ -619,7 +636,7 @@ class MetaStore extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Alle Sterne aus Kapiteln, Nachteinsätzen, Beschattungen, dem Puppenhaus und dem Ohrenzeugen. Jeder richtig
+  /// Alle Sterne aus Kapiteln, Nachteinsätzen, Beschattungen, dem Puppenhaus, dem Ohrenzeugen und den Hörspielen. Jeder richtig
   /// gelöste Fall des Tages, jeder überzeugte Stuhl vor Gericht und jeder Gefallen in der Altstadt zählt einen dazu.
   int get sterneGesamt {
     return [
@@ -627,7 +644,7 @@ class MetaStore extends ChangeNotifier {
       for (final e in _einsaetze.values) e.anzahl,
       for (final b in _beschattungen.values) [1, 2, 4].where((s) => b & s != 0).length,
       ...naechte.values,
-      for (final s in baender.values) s.clamp(0, 3),
+      for (final s in [...baender.values, ...sendungen.values]) s.clamp(0, 3),
       for (final t in _tagesfaelle.values) if (t.ergebnis > 0) 1,
       for (final akte in _kennungen('gericht.')) stuehle(akte) ?? 0,
       (altstadt?['erledigt'] as List? ?? const []).length,

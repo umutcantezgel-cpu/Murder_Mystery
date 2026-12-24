@@ -51,7 +51,10 @@ enum Abzeichen {
   wunschlos(Icons.chair_rounded),
   ohren(Icons.hearing_rounded),
   goldohr(Icons.headphones_rounded),
-  zettel(Icons.album_rounded);
+  zettel(Icons.album_rounded),
+  donner(Icons.thunderstorm_rounded),
+  mikrofon(Icons.mic_rounded),
+  sendeschluss(Icons.radio_rounded);
 
   const Abzeichen(this.zeichen);
 
@@ -90,6 +93,9 @@ enum Abzeichen {
         ohren => l.abzeichen_ohren,
         goldohr => l.abzeichen_goldohr,
         zettel => l.abzeichen_zettel,
+        donner => l.abzeichen_donner,
+        mikrofon => l.abzeichen_mikrofon,
+        sendeschluss => l.abzeichen_sendeschluss,
       };
 
   String text(L l) => switch (this) {
@@ -122,6 +128,9 @@ enum Abzeichen {
         ohren => l.abzeichen_ohren_text,
         goldohr => l.abzeichen_goldohr_text,
         zettel => l.abzeichen_zettel_text,
+        donner => l.abzeichen_donner_text,
+        mikrofon => l.abzeichen_mikrofon_text,
+        sendeschluss => l.abzeichen_sendeschluss_text,
       };
 }
 
@@ -169,6 +178,9 @@ Map<Abzeichen, ({int da, int von})> abzeichenStand(MetaStore m, {required List<S
         Abzeichen.goldohr => zahl(m.baender.values.where((s) => s == 4).length, 10),
         // Acht Kisten zu sechs Bändern; die Bänder der Tage zählen hier nicht mit.
         Abzeichen.zettel => zahl(m.baender.keys.where((k) => !k.startsWith('tag.')).length, 48),
+        Abzeichen.donner => zahl(m.sendungen.length, 1),
+        Abzeichen.mikrofon => zahl(m.sendungen.values.where((s) => s == 4).length, 3),
+        Abzeichen.sendeschluss => zahl(m.sendungen.length, 10),
         _ => tat(a),
       },
   };

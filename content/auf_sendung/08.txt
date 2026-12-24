@@ -1,0 +1,103 @@
+folge 8 | Donnerstag, 22. Jänner 1959 | Thursday, 22 January 1959
+titel Zehn Schritte | Ten Paces
+unter Zwei Herren, eine Wiese, sechs Uhr früh. Und ein Loch im Zylinder. | Two gentlemen, one meadow, six in the morning. And a hole in a top hat.
+tisch herr stock lineal glocke staerke dame korken handschuh kokos
+rolle nebel wessely | Kommissar Nebel | Inspector Nebel
+rolle fips horn | Fräulein Fips | Miss Fips
+rolle ansage lamprecht | Ansage | Announcer
+rolle strack pichler 3 | Leutnant von Strack | Lieutenant von Strack
+rolle tulpen pichler -3 | Baron Tulpenfeld | Baron Tulpenfeld
+rolle amsel kovacs 0 | Doktor Amsel | Doctor Amsel
+
+> vor
+poldi: Kartoffelstärke in einem Leinensack. Hineintreten, drehen, fertig ist der Winter. | Potato starch in a linen bag. Step in, twist, and there is your winter.
+leni: Und am nächsten Tag die Sauce. | And the next day, the gravy.
+poldi: Nehmen Sie heute den Stock dazu. Und zählen Sie mit, wenn einer geht. Beim Gehen lügen die Leute nicht, dazu sind sie viel zu beschäftigt. | Use the walking stick as well tonight. And count along when somebody walks. People do not lie while they are walking, they are far too busy.
+horn: Frau Navratil, Sie frieren ja. Nehmen Sie meinen Schal. | Mrs Navratil, you are shivering. Take my scarf.
+leni: Den hat gestern noch das Gespenst gehabt. | The ghost was wearing that only the other week.
+lamprecht: Zwanzig Sekunden. Und wer das Manuskript berührt, wird entlassen. | Twenty seconds. And whoever touches the script is dismissed.
+
+> sendung
+musik nebelauf
+ansage: Sie hören: Kommissar Nebel. Heute: Zehn Schritte. | You are listening to Inspector Nebel. Tonight: Ten Paces.
+ansage: Eine Wiese vor der Stadt. Es hat die ganze Nacht geschneit. | A meadow outside the city. It has snowed all night.
+! glocke 6 | Die Kirchenglocke schlägt sechs. | The church bell strikes six.
+! staerke 5 | Schritte im Schnee, fünf. Nebel und Fips kommen zu früh. | Steps in the snow, five. Nebel and Fips arrive too early.
+fips: Ein Duell, Herr Kommissar? Ist das nicht verboten? | A duel, Inspector? Is that not against the law?
+nebel: Seit sechzig Jahren. Darum machen sie es vor dem Frühstück. | For sixty years. That is why they do it before breakfast.
+! kokos 6 | Ein Pferd. Der Baron kommt geritten. | A horse. The Baron arrives on horseback.
+tulpen: Tulpenfeld. Ich habe die Ehre. Danach hoffentlich auch noch. | Tulpenfeld. I have my honour. I hope I still shall afterwards.
+strack: Leutnant von Strack. Der Baron hat behauptet, meine Verlobte singe wie eine Gießkanne! | Lieutenant von Strack. The Baron claimed that my fiancée sings like a watering can!
+tulpen: Ich sagte: wie in eine Gießkanne! Das ist ein Unterschied! | I said: as if into a watering can! There is a difference!
+! dame 3 | Doktor Amsel kommt über das Brett am Bach. Drei Schritte. | Doctor Amsel crosses the plank over the brook. Three steps.
+amsel: Amsel, Ärztin. Ich habe Verbandszeug für zwei und Kaffee für alle. | Amsel, physician. I have bandages for two and coffee for all.
+amsel: Die Regel kennen die Herren. Rücken an Rücken, zehn Schritte, umdrehen, schießen. Die Pistolen sind mit Kork geladen. | You know the rule, gentlemen. Back to back, ten paces, turn, fire. The pistols are loaded with cork.
+strack: Mit Kork? | With cork?
+amsel: Ich bin Ärztin, kein Metzger. | I am a doctor, not a butcher.
+ansage: Die beiden Herren stehen Rücken an Rücken. Der Nebel kommt. Der auf der Wiese. | The two gentlemen stand back to back. The fog rolls in. The one on the meadow. 
+! stock 10 | Der Baron geht. Zehn Schritte, am Stock. | The Baron walks. Ten paces, with his stick.
+! staerke 8 | Der Leutnant geht. Acht Schritte, im Schnee. | The Lieutenant walks. Eight paces, in the snow.
+! lineal | Ein Schuss. | A shot.
+! handschuh 3 | Krähen fliegen auf, dreimal. | Crows take off, three times.
+tulpen: Mein Zylinder! Mein guter Zylinder! | My top hat! My good top hat!
+! lineal | Noch ein Schuss. Zu spät. | Another shot. Too late.
+! korken | Und die Thermosflasche von Doktor Amsel. | And Doctor Amsel's vacuum flask.
+klang lachen
+nebel: Halt! Alle bleiben stehen! Der Hut hat ein Loch. Es war kein Kork. | Stop! Everybody stand still! There is a hole in that hat. That was no cork.
+fips: Und es geht von hinten nach vorn, Herr Kommissar. | And it goes from back to front, Inspector.
+nebel: Von hinten. Also war der Baron noch nicht umgedreht, als geschossen wurde. | From the back. So the Baron had not yet turned round when the shot was fired.
+strack: Ich bin zehn Schritte gegangen! Wie ein Ehrenmann! Im Nebel hat mich nur keiner gesehen! | I walked ten paces! Like a man of honour! It is only that nobody saw me in the fog!
+tulpen: Ich bin auch zehn gegangen! Mit dem Stock dauert es länger! | I walked ten as well! With a stick it takes longer!
+amsel: Und ich habe Kaffee eingeschenkt. Mit dem Rücken zu den Herren. Ich sehe so etwas nicht gern. | And I was pouring the coffee. With my back to the gentlemen. I do not care to watch such things.
+! frei | Im Nebel bewegt sich etwas. | Something moves in the fog.
+  kokos tulpen: Bleib stehen, Adele! Das Pferd heißt Adele. | Stand still, Adele! The horse is called Adele.
+  glocke fips: Schon Viertel nach, Herr Kommissar. | A quarter past already, Inspector.
+  dame amsel: Ich trete mir nur die Füße warm. | I am only stamping my feet to keep warm.
+nebel: Drei Aussagen, ein Loch. Und keiner hat etwas gesehen. | Three statements, one hole. And nobody saw a thing.
+fips: Es war Nebel, Herr Kommissar. | It was foggy, Inspector.
+nebel: Beschuldigen Sie nicht mich, Fips. | Do not go blaming me, Fips.
+ansage: Niemand hat etwas gesehen. Aber gehört, meine Damen und Herren, gehört hat man alles. | Nobody saw anything. But they heard it, ladies and gentlemen. Everybody heard it all.
+
+> frage
+brandl: Ich hatte sie auswendig gelernt! Und jetzt fällt sie mir nicht ein! | I had learnt it by heart! And now I cannot remember it!
+poldi: Beim Gehen lügt keiner. Sie haben sie alle gehen lassen. | Nobody lies while walking. You made them walk, all of them.
+frage Wer hat zu früh geschossen? | Who fired too early?
+wer strack | Leutnant von Strack | Lieutenant von Strack
+wer tulpen | Baron Tulpenfeld | Baron Tulpenfeld
+wer amsel | Doktor Amsel | Doctor Amsel
+richtig strack
+
+> schluss strack
+nebel: Herr Leutnant. Gehen Sie mir das bitte noch einmal vor. | Lieutenant. Kindly walk that for me once more.
+strack: Mit Vergnügen! | With pleasure!
+! staerke 8 | Acht Schritte. Und Halt. | Eight paces. And halt.
+fips: Acht, Herr Kommissar. Und dann hat er sich umgedreht. | Eight, Inspector. And then he turned round.
+strack: Ich habe acht gelernt! In der Kadettenschule sind es acht! | I was taught eight! At the academy it is eight!
+nebel: Und lernt man dort auch, den Kork gegen Blei zu tauschen? | And do they also teach you to swap the cork for lead?
+strack: Sie singt nicht wie eine Gießkanne! | She does not sing like a watering can!
+amsel: Doch, Herr Leutnant. Ich kenne sie. Sie singt wie zwei. | She does, Lieutenant. I know her. She sings like two of them.
+tulpen: Behalten Sie den Hut, junger Mann. Zur Hochzeit. | Keep the hat, young man. For the wedding.
+
+> schluss tulpen
+nebel: Herr Baron, Sie haben sich selbst in den Hut geschossen. | Baron, you shot yourself in the hat.
+tulpen: Von hinten? Mein Herr, ich bin sechsundsiebzig! | From behind? Sir, I am seventy-six!
+
+> schluss amsel
+nebel: Doktor Amsel. Sie mögen keine Duelle. | Doctor Amsel. You do not care for duels.
+amsel: Darum der Kork. Hätte ich schießen wollen, hätte ich getroffen. | Hence the cork. Had I wanted to shoot, I should have hit.
+
+> falsch
+! staerke 8 | Jemand geht. Acht Schritte. Dann ist er fort. | Somebody walks away. Eight paces. Then he is gone.
+fips: Der Leutnant, Herr Kommissar. Er zählt immer noch nur bis acht. | The Lieutenant, Inspector. He still only counts to eight.
+
+> abspann
+ansage: Das war: Zehn Schritte. Das Funkhaus empfiehlt, Meinungsverschiedenheiten schriftlich auszutragen. | That was Ten Paces. Broadcasting House recommends settling differences of opinion in writing.
+musik nebelschluss
+
+> nach
+leni: Ich hab gelacht, bei der Thermosflasche. Hat man es gehört? | I laughed, at the vacuum flask. Could you hear it?
+ferdl: Man hört es immer, Frau Navratil. Es ist das Einzige, was ich nie nachregeln muss. | You can always hear it, Mrs Navratil. It's the one thing I never have to adjust.
+poldi: Komm. Ich trag dir die Tasche. | Come. I will carry your bag.
+leni: Die Tasche trag ich selber. | I carry the bag myself.
+klang handtasche
+brandl: Wieder nichts. Acht Seiten, ein Strumpf, ein Zwirn, und ich weiß nicht einmal, ob mich jemand hasst oder verehrt. | Nothing again. Eight pages, one stocking, one reel of thread, and I do not even know whether somebody hates me or adores me.
