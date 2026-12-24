@@ -4621,6 +4621,10 @@
   "@rechner_vollbild_aus": {
     "description": "Schalter Vollbild, Bildschirmleser"
   },
+  "rechner_vollbild_verlassen": "Vollbild verlassen",
+  "@rechner_vollbild_verlassen": {
+    "description": "Knopf im Browser, solange das Spiel im Vollbild läuft"
+  },
   "rechner_ruhig": "Weniger Bewegung",
   "@rechner_ruhig": {
     "description": "Schalter: kurze Blenden, kein Flackern, keine Kamerafahrten"

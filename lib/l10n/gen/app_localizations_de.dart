@@ -5482,6 +5482,9 @@ class LDe extends L {
   String get rechner_vollbild_aus => 'Vollbild ist aus';
 
   @override
+  String get rechner_vollbild_verlassen => 'Vollbild verlassen';
+
+  @override
   String get rechner_ruhig => 'Weniger Bewegung';
 
   @override

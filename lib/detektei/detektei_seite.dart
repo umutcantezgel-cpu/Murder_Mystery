@@ -13,6 +13,7 @@ import '../abend/online/rueckkehr.dart';
 import '../altstadt/stand.dart';
 import '../app/rechner.dart';
 import '../app/router.dart';
+import '../app/vollbild_knopf.dart';
 import '../beschattung/auftrag.dart';
 import '../buero/seite.dart' show BueroSeite;
 import '../einsatz/einsatz.dart';
@@ -450,6 +451,7 @@ class _Leinwand extends StatelessWidget {
             ],
           ),
         ),
+        const VollbildKnopf(),
         MTonSchalter(an: l.ton_an, aus: l.ton_aus),
         if (s.beenden != null) IconButton(tooltip: l.rechner_beenden, color: f.papier, icon: const Icon(Icons.power_settings_new_rounded), onPressed: s.beenden),
       ],

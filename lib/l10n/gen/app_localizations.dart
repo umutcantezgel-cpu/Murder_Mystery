@@ -9271,6 +9271,12 @@ abstract class L {
   /// **'Vollbild ist aus'**
   String get rechner_vollbild_aus;
 
+  /// Knopf im Browser, solange das Spiel im Vollbild läuft
+  ///
+  /// In de, this message translates to:
+  /// **'Vollbild verlassen'**
+  String get rechner_vollbild_verlassen;
+
   /// Schalter: kurze Blenden, kein Flackern, keine Kamerafahrten
   ///
   /// In de, this message translates to:
