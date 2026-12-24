@@ -44,14 +44,28 @@ abstract final class Sesselbild {
       // Teppich unter dem Sessel.
       ..koerper(ovalPfad(const Offset(42, 65), 62, 11), const Color(0xFF5A2B3A), h: 0, glanz: 0.05, kante: 0.3)
       ..linie(ovalPfad(const Offset(42, 65), 56, 9), const Color(0x55E9C46A), 0.35);
-    // Links das Regal: hundert Bücher, alle gleich hoch.
+    // Links das Regal: Hier standen einmal hundert Kontobücher. Zwei sind noch
+    // da, sonst sind es Tonbänder in Schachteln und viel Platz.
     s.koerper(Path()..addRect(const Rect.fromLTWH(-4, 6, 25, 52)), const Color(0xFF33231D), h: 0.8);
+    const pappe = [Color(0xFF8C7A5C), Color(0xFF5E6B78), Color(0xFF7A5148), Color(0xFFA08F72), Color(0xFF4C5A4E)];
     for (var y = 0; y < 4; y++) {
       final unten = 18.0 + y * 12.6;
       c.drawRect(Rect.fromLTWH(-3, unten - 10.6, 23, 10.6), Paint()..color = const Color(0xFF150F10));
-      for (var i = 0; i < 17; i++) {
-        s.koerper(Path()..addRect(Rect.fromLTWH(-2.6 + i * 1.32, unten - 8.8, 1.2, 8.8)), ton(const Color(0xFF4F3A55), s.z.zwischen(-0.2, 0.08)), h: 0, kante: 0.08);
-        c.drawRect(Rect.fromLTWH(-2.35 + i * 1.32, unten - 6.6, 0.7, 1.1), Paint()..color = const Color(0x99E8DCC0));
+      if (y == 1) {
+        for (var i = 0; i < 2; i++) {
+          s.koerper(Path()..addRect(Rect.fromLTWH(11.4 + i * 1.9, unten - 8.8, 1.7, 8.8)), ton(const Color(0xFF4F3A55), i * 0.08), h: 0, kante: 0.12);
+          c.drawRect(Rect.fromLTWH(11.8 + i * 1.9, unten - 6.6, 0.9, 1.2), Paint()..color = const Color(0xCCE8DCC0));
+        }
+      } else {
+        // Jedes Brett ist anders weit gefüllt.
+        final ende = const [18.6, 0.0, 12.0, 16.4][y];
+        var x = -2.4, i = y;
+        while (x < ende) {
+          final breite = s.z.zwischen(1.9, 2.9), hoch = s.z.zwischen(6.4, 8.6);
+          s.koerper(Path()..addRect(Rect.fromLTWH(x, unten - hoch, breite, hoch)), ton(pappe[i++ % pappe.length], s.z.zwischen(-0.16, 0.04)), h: 0, kante: 0.12);
+          c.drawRect(Rect.fromLTWH(x + 0.4, unten - hoch * 0.8, breite - 0.8, 1.5), Paint()..color = const Color(0x88EFE6D2));
+          x += breite + 0.18;
+        }
       }
       s.strich(Offset(-3.4, unten + 0.5), Offset(20.4, unten + 0.5), const Color(0xFF4A3329), 1.1);
     }

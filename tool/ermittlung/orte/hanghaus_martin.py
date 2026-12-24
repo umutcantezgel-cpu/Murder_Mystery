@@ -15,7 +15,7 @@ RECHTS = 8
 
 # Kennung -> Merkmale und Beschreibung am elften November
 BESCHREIBUNG = {
-    'zimmer_hedda': (['Sessel am Fenster', 'hundert Kontobücher', 'kleine Rohrpoststation'], 'Ein Bett, ein Sessel, ein Fenster, hundert Bücher. Das hundertste ist noch leer. Draußen blinkt der Mast, und zum ersten Mal in diesem Jahr blinkt er durch Schnee.'),
+    'zimmer_hedda': (['Sessel am Fenster', 'zwei Kontobücher', 'kleine Rohrpoststation'], 'Ein Bett, ein Sessel, ein Fenster. Im Regal stehen nur noch zwei Bücher, der Rest ist Staub und Tonband. Draußen blinkt der Mast, und zum ersten Mal in diesem Jahr blinkt er durch Schnee.'),
     'schwesternzimmer': (['Schreibtisch', 'Pritsche', 'Kinderzeichnungen'], 'Neonlicht, das niemand mag, und eine kleine Lampe, die alle mögen. In der Ecke steht eine Pritsche, die älter ist als alle Schichtpläne.'),
     'tagesraum': (['Klavier', 'Aquarium', 'langer Tisch'], 'Hier ist immer Tag, sagt das Schild. Heute riecht der Tag nach Hefeteig. Alle Stühle stehen so, dass man die Tür sieht.'),
     'wintergarten': (['Laternen', 'Fernrohr', 'Zitronenbaum'], 'Glas auf drei Seiten, und dahinter fällt der erste Schnee. Zwischen Palme und Zitronenbaum hängen Laternen, jede mit einer Zahl.'),
@@ -34,7 +34,7 @@ NEUE_RAEUME = [
 
 WEG = {'christbaum_haus', 'pfuetze'}
 UMBENANNT = {
-    'kontobuecher': 'Regal mit hundert Kontobüchern', 'langer_tisch': 'Langer Tisch mit Hefeteig', 'kuchentisch': 'Tisch mit dem Kuchen für niemanden', 'teewagen': 'Teewagen mit dem Abendtee',
+    'kontobuecher': 'Regal mit zwei Kontobüchern', 'langer_tisch': 'Langer Tisch mit Hefeteig', 'kuchentisch': 'Tisch mit dem Kuchen für niemanden', 'teewagen': 'Teewagen mit dem Abendtee',
     'liegestuhl_1': 'Liegestuhl unter Schnee', 'liegestuhl_2': 'Zweiter Liegestuhl unter Schnee', 'kuehlschrank': 'Kühlschrank mit alten Zetteln',
 }
 # Hier zählen die Kacheln schon mit Marcys Zimmer, also acht weiter rechts als im Winter.
@@ -73,7 +73,7 @@ ORTE_NEU = [
 BEKANNTE = [
     ('hedda', 'silvester', 'Hundert Jahre, Station drei', 'am_sessel'), ('marcy', 'silvester', 'Wohnt jetzt nebenan', 'an_der_fragenwand'), ('brenner', 'silvester', 'Die Nachtschwester', 'am_schwestertisch'),
     ('wachsmuth', 'silvester', 'Der Nachtpförtner', 'hinter_der_pforte'), ('habicht', 'silvester', 'War Klavierstimmer', 'am_klavier'), ('nothnagel', 'silvester', 'War Landvermesserin', 'am_fernrohr'), ('wenk', 'silvester', 'War bei der Rohrpost', 'an_der_rohrpost'),
-    ('milo', 'hafen', 'Wird bald dreizehn', 'eingang_mitte'), ('marlies', 'detektei', 'Fährt hier jeden Donnerstag her', 'am_gaestebuch'), ('stolze', 'freibad', 'Stadträtin für Bäder, Brunnen und Bänke', 'am_aushang'), ('walter', 'freibad', 'Bringt die Post', 'am_tor'),
+    ('milo', 'hafen', 'Wird bald dreizehn', 'eingang_mitte'), ('marlies', 'detektei', 'Kommt jeden Donnerstag her', 'am_gaestebuch'), ('stolze', 'freibad', 'Stadträtin für Bäder, Parkplätze und Laub', 'am_aushang'), ('walter', 'freibad', 'Bringt die Post', 'am_tor'),
 ]
 
 

@@ -92,7 +92,8 @@
   "geschichte_18",
   "geschichte_19",
   "geschichte_20",
-  "geschichte_21"
+  "geschichte_21",
+  "geschichte_23"
  ],
  "uebersicht": {
   "geschichte_01": {
@@ -1117,6 +1118,17 @@
     "en": "Twenty-eight children know. None of them will say. One of them is Milo."
    },
    "minuten": 125
+  },
+  "geschichte_23": {
+   "titel": {
+    "de": "Hundert und eins",
+    "en": "A hundred and one"
+   },
+   "untertitel": {
+    "de": "Hedda ist hundert Jahre alt und hat schon jede Frage gehört. Fast jede.",
+    "en": "Hedda is a hundred years old and has heard every question there is. Almost every one."
+   },
+   "minuten": 135
   }
  },
  "bleibende": {
@@ -2100,7 +2112,10 @@
   "f_halbe19": "geschichte_19",
   "f_vater19": "geschichte_19",
   "f_streifen20": "geschichte_20",
-  "f_streifen21": "geschichte_21"
+  "f_streifen21": "geschichte_21",
+  "f_mantel23": "geschichte_23",
+  "f_streifen23": "geschichte_23",
+  "f_karte23": "geschichte_23"
  },
  "folgen": {
   "g_af_jutta_hilft": [
@@ -2302,6 +2317,7 @@
   "gefaengnis_kairo",
   "hafen",
   "hanghaus",
+  "hanghaus_martin",
   "haus",
   "kleingarten",
   "museum",

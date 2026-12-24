@@ -10135,7 +10135,7 @@ class LEn extends L {
 
   @override
   String get handgriff_rohrpost_hilfe =>
-      'Set all the points first. Then pull the lever once for each capsule.';
+      'Set all the points first. Then pull the lever once for each canister.';
 
   @override
   String get handgriff_rohrpost_hebel => 'Pull the lever';
@@ -10151,7 +10151,7 @@ class LEn extends L {
 
   @override
   String get handgriff_rohrpost_druck =>
-      'You can’t move the points under pressure. All the capsules have to go through or come back first.';
+      'You can’t move the points under pressure. All the canisters have to go through or come back first.';
 
   @override
   String handgriff_rohrpost_falsch(String ort) {
@@ -10160,7 +10160,7 @@ class LEn extends L {
 
   @override
   String get handgriff_rohrpost_stumm =>
-      'No clack. That capsule hasn’t arrived anywhere. Everything comes back.';
+      'No clack. That canister hasn’t arrived anywhere. Everything comes back.';
 
   @override
   String get handgriff_rohrpost_tipp =>
