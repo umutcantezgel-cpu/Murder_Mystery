@@ -1,9 +1,9 @@
 // Bildwerkstatt: ein ganzes Spiel „Das falsche Alibi“, von jedem Schritt ein Bild. Keine Behauptungen; nur zum Ansehen.
 // Aufruf: flutter test --no-pub tool/bild/alibi_test.dart   →  build/bild/alibi_<nr>_<was>[_pc][_en].png
 //   GERAET=pc quer, KLEIN=1 kleines Handy, LEUTE=8, SAAT=3, SPRACHE=en, NUR=verhoer,skizze,geschichten.
+// ignore_for_file: invalid_use_of_visible_for_testing_member
 import 'dart:convert';
 import 'dart:io';
-import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
@@ -23,31 +23,10 @@ import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../test/party_widgets/hilfe.dart';
+import 'alibi_schnecke.dart';
 
 final _rahmen = GlobalKey(), _umgebung = Platform.environment;
 final _pc = _umgebung['GERAET'] == 'pc', _klein = _umgebung['KLEIN'] == '1', _spr = _umgebung['SPRACHE'] ?? 'de';
-
-/// Eine Schnecke in zwölf Strichen, damit das Blatt aussieht wie am Tisch.
-List<Offset> _strich(int i) {
-  List<Offset> bogen(double x, double y, double r, double von, double bis, {double enger = 0}) => [
-    for (var k = 0; k <= 30; k++)
-      if (von + (bis - von) * k / 30 case final w) Offset(x + (r - enger * k / 30) * math.cos(w), y + (r - enger * k / 30) * math.sin(w)),
-  ];
-  return switch (i) {
-    0 => bogen(0.52, 0.52, 0.26, 0.4, 9.2, enger: 0.2),
-    1 => [const Offset(0.12, 0.8), const Offset(0.3, 0.83), const Offset(0.6, 0.83), const Offset(0.9, 0.79)],
-    2 => [const Offset(0.29, 0.66), const Offset(0.2, 0.6), const Offset(0.16, 0.46), const Offset(0.14, 0.36)],
-    3 => [const Offset(0.14, 0.36), const Offset(0.09, 0.3), const Offset(0.06, 0.36), const Offset(0.05, 0.5), const Offset(0.09, 0.7), const Offset(0.12, 0.8)],
-    4 => [const Offset(0.13, 0.35), const Offset(0.16, 0.2)],
-    5 => [const Offset(0.08, 0.32), const Offset(0.05, 0.18)],
-    6 => bogen(0.16, 0.18, 0.018, 0, 6.3),
-    7 => bogen(0.05, 0.16, 0.018, 0, 6.3),
-    8 => bogen(0.82, 0.2, 0.09, 0, 6.3),
-    9 => [const Offset(0.05, 0.92), const Offset(0.3, 0.9), const Offset(0.55, 0.93), const Offset(0.95, 0.9)],
-    10 => [const Offset(0.76, 0.9), const Offset(0.74, 0.82), const Offset(0.78, 0.76)],
-    _ => [Offset(0.1 + 0.07 * (i - 10), 0.97), Offset(0.12 + 0.07 * (i - 10), 0.92)],
-  };
-}
 
 void main() {
   setUpAll(() async {
@@ -144,7 +123,7 @@ void main() {
           }
           await tippe('alibi-weiter');
         case Alibiphase.zeichnen:
-          final blatt = t.getRect(find.byType(Zeichenblatt)), punkte = _strich(s.zug);
+          final blatt = t.getRect(find.byType(Zeichenblatt)), punkte = schneckenstrich(s.zug);
           if (s.zug == 6) await bild('zeichnen');
           final stift = await t.startGesture(blatt.topLeft + punkte.first * blatt.width);
           for (final p in punkte.skip(1)) {

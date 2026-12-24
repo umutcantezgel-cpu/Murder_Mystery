@@ -11,6 +11,9 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mordakte/alibi/alibi_seite.dart';
+import 'package:mordakte/alibi/spiel.dart';
+import 'package:mordakte/alibi/vorrat.dart';
 import 'package:mordakte/app/router.dart';
 import 'package:mordakte/buero/seite.dart';
 import 'package:mordakte/detektei/akten.dart';
@@ -29,6 +32,7 @@ import 'package:mordakte_core/mordakte_core.dart';
 
 import '../../test/altstadt/hilfe.dart';
 import '../../test/altstadt/seiten.dart';
+import 'alibi_schnecke.dart';
 import 'store_werkbank.dart';
 
 /// Größe in Punkten, Pixel je Punkt, Rand oben und unten (Kamera und Wischbalken).
@@ -183,6 +187,23 @@ void main() {
       final seite = await oeffne();
       seite.karte!.setzeDich(seite.leben!.buero.steht.firstWhere((s) => s.moebel.id == 'sofa'));
       await w.laufe(const Duration(milliseconds: 1500));
+    });
+    // Fünf Leute haben zusammen eine Schnecke gezeichnet, und jemand davon weiß nicht, dass es eine ist.
+    motiv('alibi', (w) async {
+      final vorrat = (await w.t.runAsync(() => Alibivorrat.laden(sprache)))!;
+      w.meta.alibi.merkeTisch([for (final MapEntry(:key, :value) in vorrat.leute.entries.take(5)) (key, value.name)], 3, {Rundenart.skizze});
+      w.meta.alibi.merkeGehabt([for (final (i, m) in vorrat.motive.indexed) for (var j = 0; j < m.motive.length; j++) if (i + j > 0) 'm$i.$j']);
+      await w.zeige(AlibiSeite(zurueck: '/', saat: 7, vorrat: vorrat));
+      final AlibiSeiteState seite = w.t.state(find.byType(AlibiSeite))..los();
+      final s = seite.spiel!..beginne();
+      while (s.phase == Alibiphase.karten) {
+        s.gemerkt();
+      }
+      while (s.phase == Alibiphase.zeichnen) {
+        s.zeichne(schneckenstrich(s.zug));
+      }
+      (seite.context as Element).markNeedsBuild();
+      await w.warte(12);
     });
     // Die Zeitung von morgens, noch ungelesen.
     Future<void> zeitung(Werkbank w) async {

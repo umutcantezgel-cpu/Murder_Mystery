@@ -547,43 +547,44 @@ class AlibiSeiteState extends State<AlibiSeite> with WachBleiben {
   }
 
   /// Das Bild mit den Namen darunter. Wer einen Namen antippt, sieht nur dessen Striche.
-  Widget _bild(BuildContext context, Alibispiel s, double breite) {
+  Widget _bild(BuildContext context, Alibispiel s, double breite, {Widget? uhr}) {
     final f = MFarben.von(context), text = MSchrift.von(context).text;
+    final namen = Wrap(
+      spacing: 8,
+      runSpacing: 8,
+      alignment: WrapAlignment.center,
+      children: [
+        for (final (i, t) in s.leute.indexed)
+          Semantics(
+            button: true,
+            selected: _hervor == i,
+            label: t.name,
+            excludeSemantics: true,
+            onTap: () => setState(() => _hervor = _hervor == i ? null : i),
+            child: MTipp(
+              onTap: () => setState(() => _hervor = _hervor == i ? null : i),
+              child: Container(
+                constraints: const BoxConstraints(minHeight: 40),
+                padding: const EdgeInsets.fromLTRB(8, 7, 14, 7),
+                decoration: BoxDecoration(color: _hervor == i ? f.flaecheHoch : f.flaeche, borderRadius: BorderRadius.circular(20), border: Border.all(color: _hervor == i ? f.akzent : f.linieStark, width: 1.5)),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Container(width: 24, height: 24, decoration: BoxDecoration(color: stiftfarben[i], shape: BoxShape.circle, border: Border.all(color: const Color(0x99FFFFFF), width: 1.5))),
+                    const SizedBox(width: 8),
+                    Text(t.name, style: text.copyWith(fontSize: 17, height: 1.2, fontWeight: FontWeight.w600)),
+                  ],
+                ),
+              ),
+            ),
+          ),
+      ],
+    );
     return Column(
       children: [
         Zeichenblatt(breite: breite, striche: s.r.striche, farben: stiftfarben, hervor: _hervor),
         const SizedBox(height: 14),
-        Wrap(
-          spacing: 8,
-          runSpacing: 8,
-          alignment: WrapAlignment.center,
-          children: [
-            for (final (i, t) in s.leute.indexed)
-              Semantics(
-                button: true,
-                selected: _hervor == i,
-                label: t.name,
-                excludeSemantics: true,
-                onTap: () => setState(() => _hervor = _hervor == i ? null : i),
-                child: MTipp(
-                  onTap: () => setState(() => _hervor = _hervor == i ? null : i),
-                  child: Container(
-                    constraints: const BoxConstraints(minHeight: 40),
-                    padding: const EdgeInsets.fromLTRB(8, 7, 14, 7),
-                    decoration: BoxDecoration(color: _hervor == i ? f.flaecheHoch : f.flaeche, borderRadius: BorderRadius.circular(20), border: Border.all(color: _hervor == i ? f.akzent : f.linieStark, width: 1.5)),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Container(width: 24, height: 24, decoration: BoxDecoration(color: stiftfarben[i], shape: BoxShape.circle, border: Border.all(color: const Color(0x99FFFFFF), width: 1.5))),
-                        const SizedBox(width: 8),
-                        Text(t.name, style: text.copyWith(fontSize: 17, height: 1.2, fontWeight: FontWeight.w600)),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-          ],
-        ),
+        if (uhr == null) namen else Row(crossAxisAlignment: CrossAxisAlignment.start, children: [Expanded(child: namen), const SizedBox(width: 12), uhr]),
       ],
     );
   }
@@ -612,7 +613,7 @@ class AlibiSeiteState extends State<AlibiSeite> with WachBleiben {
         child: Tafelrunde(leute: _plaetze, mitte: AufDrei(groesse: breit ? 230 : 124, onJetzt: () => setState(() => _gezaehlt = true))),
       );
     }
-    final uhr = Bedenkzeit(sekunden: skizze ? 90 : 120, groesse: skizze ? 104 : (breit ? 210 : 124));
+    final uhr = Bedenkzeit(sekunden: skizze ? 90 : 120, groesse: skizze ? (breit ? 120 : 92) : (breit ? 210 : 124));
     return _seite(
       key: const ValueKey('alibi-beraten'),
       marke: _rundenmarke(l, s),
@@ -634,7 +635,7 @@ class AlibiSeiteState extends State<AlibiSeite> with WachBleiben {
           ? LayoutBuilder(
               builder: (context, box) => box.maxWidth > 620
                   ? Row(crossAxisAlignment: CrossAxisAlignment.start, children: [Expanded(child: _bild(context, s, box.maxWidth - 150)), const SizedBox(width: 24), uhr])
-                  : Column(children: [_bild(context, s, math.min(box.maxWidth, 420)), const SizedBox(height: MMass.s20), uhr]),
+                  : _bild(context, s, math.min(box.maxWidth, 420), uhr: uhr),
             )
           : Tafelrunde(leute: _plaetze, mitte: uhr),
     );
