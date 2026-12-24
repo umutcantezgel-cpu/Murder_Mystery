@@ -1,0 +1,2643 @@
+// Zweites Buch, neunter Monat. Achtundzwanzig Kinder geben dieselbe falsche Antwort, und keines sagt, warum.
+@kapitel minuten=120 start=am_schultor zeit=tag trocken akte=schule ende=ereignis:schluss21 braucht=f_vierte13 verborgen=sternwarte:ereignis:luke21
+# Klasse sieben b schweigt
+= Seven b says nothing
+* Achtundzwanzig Kinder wissen es. Keines sagt es. Eines davon ist Milo.
+= Twenty-eight children know. None of them will say. One of them is Milo.
+
+@vorspann
+Es ist Dienstag, der erste kühle Tag im September. Marlies hat die Schüssel für die Füße weggeräumt und die Teekanne hingestellt. Das Telefon klingelt um halb acht.
+= It is Tuesday, the first cool day of September. Marlies has put away the foot bath and got out the teapot. The telephone rings at half past seven.
+„Hier ist die Schule am Lindenwall“, sagt eine Frau. „Mein Lieber, ich habe achtundzwanzig Kinder und eine falsche Zahl.“ „Hier ist Marlies Tennert“, sagt Marlies. „Ich bin eine Dame.“ „Sehr gut, mein Lieber“, sagt die Frau.
+= “This is Lindenwall School,” says a woman. “My dear fellow, I have twenty-eight children and one wrong number.” “This is Marlies Tennert,” says Marlies. “I am a lady.” “Very good, my dear fellow,” says the woman.
+In der Mathearbeit am Freitag hat die ganze Klasse sieben b bei Aufgabe fünf dieselbe falsche Antwort gegeben. Alle achtundzwanzig. Seitdem hat keines der Kinder ein Wort dazu gesagt. Eines weint nicht einmal, sondern lacht.
+= In Friday’s maths test the whole of class seven b gave the same wrong answer to question five. All twenty-eight of them. Since then not one of the children has said a word about it. One of them isn’t even crying. She is laughing.
+Milo ist seit vier Wochen in der sieben b. Er war in dieser Zeit dreimal hier. Er hat Tee getrunken, den Hund von gegenüber gelobt und kein einziges Mal von der Schule erzählt. „Das ist kein Kind, das nichts zu erzählen hat“, sagt Marlies. „Das ist ein Kind, das den Mund hält.“
+= Milo has been in seven b for four weeks. He has been here three times since then. He drank tea, praised the dog from across the road and never once talked about school. “That is not a child with nothing to tell,” says Marlies. “That is a child who is keeping quiet.”
+Jette hatte es schon im August geschrieben: „Frag nicht. Bring Kuchen mit.“ Marlies hat zwei Bleche Apfelkuchen gebacken und in achtundzwanzig Stücke geschnitten. Dann hat sie noch einmal nachgezählt und eins für dich dazugelegt.
+= Jette had already written it in August: “Don’t ask. Bring cake.” Marlies has baked two trays of apple cake and cut them into twenty-eight pieces. Then she counted again and added one for you.
+Walter hält dir das Schultor auf. Er bringt hier jeden Morgen die Post, obwohl er längst in Rente ist. „Der Hausmeister ist ein guter Kerl“, sagt er. „Mehr sag ich nicht.“ Das ist bei Walter ziemlich viel.
+= Walter holds the school gate open for you. He brings the post here every morning, although he retired long ago. “The caretaker is a good man,” he says. “That’s all I’m saying.” For Walter that is quite a lot.
+
+@abspann
+Aufgabe fünf ist nicht gewertet worden. Frau Yildiz hat an den Rand geschrieben: „Falsch gerechnet, richtig gedacht.“ Achtundzwanzigmal, mit der Hand.
+= Question five was not marked. In the margin Miss Yildiz wrote: “Wrong sum, right thinking.” Twenty-eight times, by hand.
+Herr Kessler unterrichtet bis zum Sommer. Frau Yildiz schreibt an die Tafel, die Kinder lesen vor, und er stellt die Fragen. Auch die Frage, die er achtunddreißig Jahre lang keiner Klasse mehr gestellt hat: „Und was wollt ihr?“ Meistens wollen sie Pause.
+= Mr. Kessler is teaching until the summer. Miss Yildiz writes on the board, the children read aloud, and he asks the questions. Including the one he hadn’t asked any class for thirty-eight years: “And what do you want?” Mostly they want a break.
+Donnerstags nach der sechsten Stunde ist die Luke offen. Man soll sich eine Decke mitbringen und nicht hinsehen, wo man etwas sehen will.
+= On Thursdays after the sixth lesson the hatch is open. You are supposed to bring a blanket, and not to look where you want to see something.
+Herr Matuschek hat sich in der Stadtbücherei einen Ausweis geholt. Unterschrieben hat er mit vollem Namen. Der Igel ist daneben, sehr klein. „Der gehört dazu“, sagt er.
+= Mr. Matuschek has got himself a library card. He signed it with his full name. The hedgehog is beside it, very small. “He belongs there,” he says.
+Im Dezember fährt die sieben b nach Hamburg. Es fehlen noch zwei Unterschriften. Eine davon liegt seit drei Wochen auf dem Küchentisch in der Tauwetterstraße.
+= In December seven b is going to Hamburg. Two signatures are still missing. One of them has been lying on the kitchen table in Tauwetter Street for three weeks.
+
+// ------------------------------------------------------------- Personen
+@personen kessler=am_lehrerpult sandig=hinter_dem_direktorpult yildiz=am_lehrertisch prange=am_teetisch holger=an_der_werkbank_s olejnik=hinter_der_ausgabe nuri=an_nuris_platz carla=an_carlas_platz bo=an_bos_platz fritzi=an_der_platte kasimir=am_hofkorb mailin=hinten_in_der_klasse oskar=am_mensatisch jette=an_jettes_platz milo=an_milos_platz walter=am_schwarzen_brett
+
+// ------------------------------------------------------------- Türen und Möbel
+@ding luke zu=raetsel:r_luke21
+! Eine Luke in der Decke, davor ein Vorhängeschloss. Daran hängt ein Schild: „Undicht.“ Das Schild ist trocken.
+= A hatch in the ceiling with a padlock on it. A sign is hanging from it: “Leaks.” The sign is dry.
+@ding klassenschrank zu=raetsel:r_schrank21
+! Ein Zahlenschloss mit drei Ringen. Daneben klebt ein Zettel in Kinderschrift: „Nur Bastelsachen. Wirklich.“
+= A combination lock with three rings. Beside it is a note in a child’s handwriting: “Craft things only. Honestly.”
+@ding garderobe
+Ein grauer Mantel und ein Hut. Von Weitem könnte man ihn grüßen. Offenbar tut das auch jemand: Am Hut klemmt ein Zettel. „Guten Morgen zurück. Prange.“
+= A grey coat and a hat. From a distance you might well say hello to it. Apparently somebody does. There is a note tucked into the hat: “Good morning to you, too. Prange.”
+@ding schuelerkartei
+Siebenhundertvierzig Fotos mit Namen. Auf der Rückseite jeder Karte steht in feiner Schrift noch ein Hinweis. „Trägt oft Rot.“ „Hat einen Zahn weniger.“ „Ist kein Junge.“
+= Seven hundred and forty photographs with names. On the back of each card there is a hint in fine handwriting. “Often wears red.” “One tooth short.” “Not a boy.”
+@ding direktorpflanze
+An dem Gummibaum hängt ein Schild: „Herbert.“ Es ist das einzige Lebewesen in diesem Zimmer, dessen Namen die Direktorin sicher weiß.
+= The rubber plant is wearing a label: “Herbert.” It is the only living thing in this room whose name the head is sure of.
+@ding pokale
+Neun Pokale für Fußball und einer für Schweigen. „Schülerlauf, letzter Platz, aber ohne zu klagen.“ Er ist der größte.
+= Nine cups for football and one for keeping quiet. “School run, last place, but without complaining.” It is the biggest.
+@ding skelett
+Es heißt Doktor Rippe und trägt einen Turnbeutel. Darin steckt eine Entschuldigung: „Konnte nicht am Sport teilnehmen. Hatte nichts auf den Rippen.“
+= It is called Doctor Ribb and is carrying a gym bag. Inside is a note: “Was unable to take part in games. Had no stomach for it.”
+@ding klassenpflanze
+Gisela hat elf Blätter und einen Stundenplan. In der dritten Stunde wird sie gegossen. In der vierten auch, weil es in der dritten jemand vergessen haben könnte.
+= Gisela has eleven leaves and a timetable. In the third lesson she is watered. In the fourth lesson as well, in case somebody forgot in the third.
+@ding mensakuehl
+Zwanzig Becher mit Nachtisch. Auf jedem steht: „Rate mal.“ Auf einem steht: „Nicht raten. Senf.“
+= Twenty tubs of pudding. On each of them it says: “Have a guess.” On one it says: “Don’t guess. Mustard.”
+@ding ballwagen
+Fußbälle, Handbälle und ein Brotlaib. Der Brotlaib springt am besten.
+= Footballs, handballs and a loaf of bread. The loaf bounces best.
+@ding schluesselbrett_s
+Vierzig Schlüssel und kein einziges Wort. Unter jedem Haken ist ein Bild: eine Bank, ein Topf, ein Ball. Unter einem ist ein Stern, und dort hängt nichts.
+= Forty keys and not a single word. Under each hook there is a picture: a bench, a pot, a ball. Under one of them is a star, and nothing is hanging there.
+@ding globus
+Jemand hat den Globus so oft gedreht, dass die Farbe am Äquator ab ist. Die Schule liegt jetzt am Meer.
+= Somebody has spun the globe so often that the paint has worn off along the equator. The school is now by the sea.
+
+// ============================================================= Erster Akt: Achtundzwanzigmal dieselbe Zahl
+@ziel z_sandig21 fertig=f_auftrag21
+# Die Direktorin hat angerufen. Lass dir erklären, was passiert ist.
+= It was the head who rang. Ask her to explain what happened.
+? Das Direktorat liegt gleich links von der Eingangshalle, hinter der gepolsterten Tür.
+= The head’s office is just off the entrance hall, behind the padded door.
+@gespraech sandig wenn=!verhoer:v_prange21
+Hinter dem Schreibtisch steht eine Frau in einem weinroten Kostüm. Sie sieht dich an, dann eine Liste, dann wieder dich. Auf der Liste stehst du nicht.
+= Behind the desk stands a woman in a wine-red suit. She looks at you, then at a list, then at you again. You are not on the list.
+sandig: Mein Lieber! Wie schön. Gehören Sie zu den Eltern, zum Dach oder zur Heizung?
+= My dear fellow! How nice. Are you with the parents, the roof or the heating?
++thema auftrag21 gibt=f_auftrag21
+# Zur Detektei. Sie hatten angerufen.
+= With the detective agency. You rang us.
+sandig: Ach ja, die Zahl. Aufgabe fünf, mein Lieber. Achtundzwanzig Kinder fahren mit dem Bus, jedes zahlt acht Euro. Was kostet der Bus?
+= Oh yes, the number. Question five, my dear fellow. Twenty-eight children take the coach, each of them pays eight euros. How much does the coach cost?
+ich: Zweihundertvierundzwanzig.
+= Two hundred and twenty-four.
+sandig: Sehen Sie. Sie können es, und ich konnte es auch. Die sieben b schreibt: vierundachtzig. Das ganze Zimmer. Hinten, vorn und in der Mitte!
+= You see. You can do it, and so could I. Seven b writes: eighty-four. The whole room. Back, front and middle!
+Sie setzt sich, und sofort sieht sie müde aus.
+= She sits down, and all at once she looks tired.
+sandig: Das nennt man hier einen gemeinschaftlichen Betrug. So steht es in der Schulordnung, unter dem Buchstaben B. Ich brauche einen Namen. Bis zum Gong nach der sechsten Stunde. Sonst muss ich die Klassenfahrt streichen.
+= Here that is called collective cheating. That’s what it says in the school rules, under the letter C. I need a name. By the gong after the sixth lesson. Otherwise I shall have to cancel the class trip.
++thema fahrt21 wenn=f_auftrag21
+# Wohin sollte die Fahrt gehen?
+= Where was the trip supposed to go?
+sandig: Nach Hamburg, im Dezember. Der kleine Neue war sehr dafür. Der mit dem Kapuzenpulli. Bartels? Bremer?
+= To Hamburg, in December. The new little chap was all for it. The one with the hood. Barton? Bremner?
+ich: Brenner. Milo Brenner.
+= Brenner. Milo Brenner.
+sandig: Genau. Er hat den Zettel als Einziger noch nicht abgegeben. Merkwürdig, mein Lieber. Wer am lautesten Hamburg ruft, vergisst den Zettel.
+= That’s it. He’s the only one who hasn’t handed in the form yet. Odd, my dear fellow. The one who shouts Hamburg loudest forgets the form.
++thema kessler21 wenn=f_auftrag21 gibt=f_fehlerlos21
+# Was sagt der Lehrer dazu?
+= What does their teacher say?
+sandig: Der Kollege Kessler? Neununddreißig Jahre im Haus, und so etwas hat er noch nie gesagt. Er stand hier und sagte: „Die Klasse hat keinen Fehler gemacht.“ Dann nahm er seine Tasche, grüßte meinen Gummibaum und ging.
+= Our colleague Kessler? Thirty-nine years in this building, and he’s never said anything like it before. He stood here and said, “The class has made no mistake.” Then he took his bag, said goodbye to my rubber plant and left.
+ich: Er hat Ihren Gummibaum gegrüßt?
+= He said goodbye to your rubber plant?
+sandig: Sehr höflich. Ich fand es erst übertrieben. Aber Herbert hat sich gefreut.
+= Very politely. I thought it was rather much at first. But Herbert was pleased.
++thema namen21
+# Sagen Sie zu allen „mein Lieber“?
+= Do you call everybody “my dear fellow”?
+Sie nimmt die Lesebrille aus dem Haar und setzt sie auf, als könnte sie dich damit besser lesen.
+= She takes her reading glasses out of her hair and puts them on, as if they might help her read you.
+sandig: Es sind siebenhundertvierzig, mein Lieber. Und sie wachsen. Kaum habe ich einen gelernt, hat er eine andere Frisur.
+= There are seven hundred and forty of them, my dear fellow. And they grow. I’ve barely learned one when he’s got a different haircut.
++nichts
+sandig: Das müssten Sie mit dem Stundenplan besprechen, mein Lieber.
+= You’d have to discuss that with the timetable, my dear fellow.
+sandig: Dazu gibt es sicher eine Vorschrift. Es gibt zu allem eine. Ich habe sie selbst geschrieben und finde sie nicht mehr.
+= I’m sure there’s a regulation about that. There’s one about everything. I wrote them myself and now I can’t find them.
+@fakt f_auftrag21 aussage
+# Ein Name bis zum Gong
+= A name by the gong
+Achtundzwanzig Kinder zahlen je acht Euro für den Bus. Richtig wären zweihundertvierundzwanzig. Die ganze sieben b schreibt vierundachtzig. Bis zum Gong nach der sechsten Stunde will die Direktorin wissen, wer dahintersteckt.
+= Twenty-eight children pay eight euros each for the coach. The right answer is two hundred and twenty-four. The whole of seven b writes eighty-four. By the gong after the sixth lesson the head wants to know who is behind it.
+@fakt f_fehlerlos21 aussage
+# „Die Klasse hat keinen Fehler gemacht“
+= “The class has made no mistake”
+Das sagt Herr Kessler, der Lehrer der sieben b. Dann grüßte er einen Gummibaum. Eins davon ist seltsam, und es ist nicht unbedingt der Gummibaum.
+= So says Mr. Kessler, who teaches seven b. Then he said goodbye to a rubber plant. One of those things is odd, and it isn’t necessarily the rubber plant.
+
+@ziel z_yildiz21 wenn=f_auftrag21 fertig=f_arbeiten21
+# Frau Yildiz hat die Arbeiten korrigiert. Sie sitzt im Lehrerzimmer.
+= Miss Yildiz marked the tests. She is in the staff room.
+? Vom Direktorat führt eine schmale Tür direkt hinüber.
+= A narrow door leads straight across from the head’s office.
+@gespraech yildiz wenn=!verhoer:v_prange21
+Eine junge Frau steht vor einem Berg Hefte. In der einen Hand hält sie einen Rotstift, in der anderen einen Lageplan der Schule. Er ist an den Falten schon durchsichtig.
+= A young woman is standing in front of a mountain of exercise books. In one hand she is holding a red pen, in the other a plan of the school. It has gone transparent along the folds.
+yildiz: Guten Morgen. Wissen Sie zufällig, wo der Musikraum ist? Ich habe da gleich Unterricht. Gestern auch, da war es die Heizung.
+= Good morning. You don’t happen to know where the music room is? I’m teaching there in a minute. I was yesterday, too, and it turned out to be the boiler room.
++thema arbeiten21 wenn=f_auftrag21 gibt=f_arbeiten21
+# Sie haben die Arbeiten der sieben b korrigiert?
+= You marked seven b’s tests?
+yildiz: Am Sonntag, am Küchentisch. Herr Kessler gibt mir das meiste. Er sagt, ich soll üben. Bei der fünften Arbeit habe ich mich gewundert. Bei der zwanzigsten habe ich Herzklopfen bekommen.
+= On Sunday, at my kitchen table. Mr. Kessler gives me most of it. He says I need the practice. By the fifth test I was surprised. By the twentieth my heart was pounding.
+yildiz: Und dann habe ich es gemeldet. Das soll man ja. Seitdem sagt in der Klasse keiner mehr „Guten Morgen, Frau Yildiz“. Sie sagen nur noch „Guten Morgen“.
+= And then I reported it. That’s what you’re supposed to do. Since then nobody in that class says “Good morning, Miss Yildiz” any more. They just say “Good morning”.
+Sie schiebt dir fünf Blätter hin. Bei allen fünf ist oben eine Ecke abgerissen.
+= She pushes five sheets of paper over to you. A corner is missing at the top of every one.
+yildiz: Bei diesen fünf fehlt der Name. Das ist mir auch erst zu Hause aufgefallen.
+= There’s no name on these five. I didn’t notice that until I got home, either.
++thema blatt21 wenn=f_arbeiten21 gibt=f_blatt21
+# Könnten sie voneinander abgeschrieben haben?
+= Could they have copied from each other?
+yildiz: Achtundzwanzig? Da hätte ja das ganze Zimmer Zettel werfen müssen. Ich saß vorn. Es war so still, dass man Gisela wachsen hörte.
+= Twenty-eight of them? The whole room would have had to be throwing notes. I was sitting at the front. It was so quiet you could hear Gisela growing.
+ich: Wer ist Gisela?
+= Who is Gisela?
+yildiz: Die Pflanze.
+= The plant.
+Sie sieht zum Kopierer und wird leiser.
+= She looks towards the copier and lowers her voice.
+yildiz: Es gibt noch etwas. Am Montag lag dort das Lösungsblatt. Offen, auf dem Glas. Herr Prange hat es gefunden. Er ist seitdem sehr glücklich.
+= There’s something else. On Monday the answer sheet was lying there. Face up on the glass, for anyone to see. Mr. Prange found it. He’s been very happy ever since.
++thema plan21
+# Haben Sie sich schon eingelebt?
+= Have you settled in yet?
+yildiz: Seit Februar bin ich hier. Ich habe schon dreimal in der Besenkammer unterrichtet. Die Kinder kamen trotzdem. Das war eigentlich sehr nett von ihnen.
+= I’ve been here since February. I’ve taught in the broom cupboard three times. The children came all the same. That was very sweet of them, really.
++nichts
+yildiz: Dazu müsste ich im Lehrplan nachsehen. Den finde ich, sobald ich das Lehrplanzimmer finde.
+= I’d have to look that up in the curriculum. I’ll find it as soon as I find the room it’s in.
+yildiz: Das weiß ich leider nicht. Ist das hier der erste Stock?
+= I’m afraid I don’t know. Is this the first floor?
+@fakt f_arbeiten21 schrift
+# Fünf Arbeiten ohne Namen
+= Five tests with no name
+Frau Yildiz hat alle Arbeiten am Sonntag korrigiert und die Sache gemeldet. Bei fünf Blättern ist der Name abgerissen.
+= Miss Yildiz marked all the tests on Sunday and reported the matter. On five of the sheets the name has been torn off.
+@fakt f_blatt21 aussage
+# Das Lösungsblatt auf dem Kopierer
+= The answer sheet on the copier
+Am Montag lag das Lösungsblatt offen auf dem Glas des Kopierers. Gefunden hat es Herr Prange.
+= On Monday the answer sheet was lying face up on the glass of the copier. It was Mr. Prange who found it.
+
+@ziel z_arbeiten21 wenn=f_arbeiten21 fertig=raetsel:r_arbeiten21
+# Von wem sind die fünf Arbeiten ohne Namen?
+= Who do the five tests without names belong to?
+? Sie liegen auf dem langen Tisch, bei den Heftstapeln.
+= They are on the long table, by the piles of exercise books.
+@stelle arbeiten21 ort=lehrertisch_2 wenn=f_arbeiten21
+# Fünf Blätter Mathematik
+= Five sheets of mathematics
+Aufgabe eins bis sechs, mit blauer Tinte, mit Bleistift und einmal mit Marmelade. Bei Aufgabe fünf steht überall dieselbe Zahl.
+= Questions one to six, in blue ink, in pencil and in one case in jam. At question five there is the same number every time.
++griff verteilen21 raetsel=r_arbeiten21
+# Die fünf Blätter ihren Kindern zuordnen
+= Match the five sheets to their children
+@raetsel r_arbeiten21 art=gitter gibt=f_gleich21
+# Fünf Blätter, fünf Kinder
+= Five sheets, five children
+Die Namen fehlen. Aber wer rechnet, verrät sich. Wer hat welches Blatt geschrieben?
+= The names are missing. But anybody who does sums gives themselves away. Who wrote which sheet?
++links
+Nuri
+= Nuri
+Carla
+= Carla
+Bo
+= Bo
+Oskar
+= Oskar
+Kasimir
+= Kasimir
++rechts
+Am Rand steht: „Neun Uhr vierzehn. Beginn Aufgabe drei.“
+= In the margin: “Fourteen minutes past nine. Started question three.”
+Neben Aufgabe fünf ist ein lachendes Gesicht, sonst nirgends.
+= There is a laughing face beside question five and nowhere else.
+„Könnte es neunzehn sein?“
+= “Could it be nineteen?”
+Zwei Fettflecke und der Abdruck einer Gurkenscheibe.
+= Two grease spots and the outline of a slice of cucumber.
+Alle paar Wörter macht der Stift einen Sprung nach oben.
+= Every few words the pen jumps upwards.
++hinweise
+Nuri schreibt Protokoll, auch wenn ihn keiner darum bittet.
+= Nuri takes the minutes, even when nobody asks him to.
+Carla muss lachen, sobald es ernst wird.
+= Carla has to laugh as soon as things get serious.
+Bo hat herausgefunden, dass eine Frage keine Lüge sein kann.
+= Bo has discovered that a question can’t be a lie.
+Oskar hat immer drei Pausenbrote dabei.
+= Oskar always has three sandwiches with him.
+Kasimir hat seit Donnerstag Schluckauf.
+= Kasimir has had hiccups since Thursday.
+? Ein Blatt antwortet nur mit Fragen.
+= One of the sheets answers only with questions.
+? Wer Schluckauf hat, schreibt nicht gerade.
+= Somebody with hiccups can’t write straight.
+! Aufgabe eins, zwei, drei: lauter verschiedene Fehler. Oskar kann keine Brüche, Bo traut sich nicht über zwanzig. Aber bei Aufgabe fünf sind sie sich einig. Vierundachtzig, fünfmal, sehr ordentlich geschrieben. Die ordentlichste Zahl auf jedem Blatt.
+= Questions one, two, three: all sorts of different mistakes. Oskar can’t do fractions, Bo won’t go above twenty. But at question five they are all agreed. Eighty-four, five times over, written very neatly. The neatest number on every sheet.
+@fakt f_gleich21 gedanke
+# Nur Aufgabe fünf ist gleich
+= Only question five is the same
+Fünf Kinder, fünf Handschriften und überall andere Fehler. Wer abschreibt, schreibt mehr ab als eine einzige Zahl.
+= Five children, five kinds of handwriting and different mistakes everywhere. Anybody who copies copies more than one single number.
+
+@ziel z_kopierer21 wenn=f_blatt21 fertig=raetsel:r_kopierer21
+# Am Montag lag das Lösungsblatt auf dem Kopierer. Sieh dir den Kopierer an.
+= On Monday the answer sheet was lying on the copier. Have a look at the copier.
+? Er steht im Lehrerzimmer und brummt.
+= It is in the staff room, humming.
+@stelle kopierer21 ort=kopierer wenn=f_blatt21
+# Der Kopierer
+= The copier
+Er brummt, als hätte er schlecht geschlafen. Auf dem Zettel darüber steht: „Bitte keine Hände, Gesichter oder Brötchen.“
+= It is humming as if it had slept badly. The note above it says: “No hands, faces or bread rolls, please.”
++griff klappe21 raetsel=r_kopierer21
+# Die Klappe öffnen und genau hinsehen
+= Open the lid and take a close look
+@raetsel r_kopierer21 art=handgriff gibt=f_dreifach21
+# Unter der Klappe
+= Under the lid
+Wer war zuletzt am Kopierer? Such das Glas ab.
+= Who used the copier last? Search the glass.
+$ handgriff: "nahaufnahme"
+$ grund: "metall"
++fund loesung21 was=papiere x=33 y=40 gross=1.2 dreh=-6 sicht=offen gibt=f_loesung21
+# Das Lösungsblatt
+= The answer sheet
+Herr Kesslers Schrift, ziemlich groß. Aufgabe eins bis vier sind richtig. Bei Aufgabe fünf steht: vierundachtzig.
+= Mr. Kessler’s handwriting, rather large. Questions one to four are right. At question five it says: eighty-four.
++fund finger21 was=farbstrich x=71 y=30 gross=1.0 farbe=f2c230 sicht=offen
+# Gelbe Farbe
+= Yellow paint
+Ein Streifen am Deckel, noch nicht ganz trocken. So ein Gelb hat keiner im Tuschkasten. Das nimmt man für Straßen.
+= A streak on the lid, not quite dry yet. Nobody has a yellow like that in their paintbox. It’s what they use for roads.
++fund riese21 was=halbblatt x=66 y=66 gross=1.3 dreh=8 sicht=offen
+# Ein Stück von einer Kopie
+= Part of a copy
+Darauf ist ein einziger Buchstabe, so groß wie deine Hand. Der Kopierer steht auf „dreifach“.
+= There is one single letter on it, as big as your hand. The copier is set to “triple size”.
++fund igel21 was=kratzer x=27 y=77 gross=0.8 sicht=lupe gibt=f_igel21
+# Ein winziger Igel
+= A tiny hedgehog
+Mit Bleistift neben die Taste gemalt, sieben Stacheln und eine Nase. Er sieht aus wie eine Unterschrift.
+= Drawn in pencil beside the button, seven spines and a nose. It looks like a signature.
++ding was=bleistift x=48 y=22 gross=0.8 dreh=40
+Ein Bleistift, sehr angekaut. Lehrerzimmer sind auch nur Klassenzimmer.
+= A pencil, badly chewed. Staff rooms are only classrooms after all.
+? Drei Dinge liegen offen da.
+= Three things are lying in plain sight.
+? Neben der Taste ist etwas sehr klein. Nimm die Lupe.
+= There is something very small beside the button. Use the magnifying glass.
+! Jemand kopiert hier etwas, und zwar dreimal so groß, wie es sein müsste. Einem Dieb wäre klein lieber.
+= Somebody has been copying things here, three times as big as they need to be. A thief would prefer small.
+@fakt f_dreifach21 ding
+# Dreimal so groß
+= Three times as big
+Der Kopierer steht auf „dreifach“. Am Deckel klebt gelbe Farbe, und jemand hat ein Stück mit einem einzigen Buchstaben liegen lassen.
+= The copier is set to “triple size”. There is yellow paint on the lid, and somebody has left behind a piece of paper with one single letter on it.
+@fakt f_igel21 ding amRand
+# Ein Igel statt eines Namens
+= A hedgehog instead of a name
+Neben der Taste am Kopierer ist ein Igel mit sieben Stacheln. Wer malt so etwas, wenn er seinen Namen schreiben könnte?
+= Beside the button on the copier is a hedgehog with seven spines. Who draws such a thing if they could write their name?
+@fakt f_loesung21 schrift
+# Auch die Lösung ist falsch
+= The answer is wrong as well
+Auf dem Lösungsblatt von Herrn Kessler steht bei Aufgabe fünf ebenfalls vierundachtzig. Der Lehrer hat also denselben Fehler gemacht wie die Kinder. Oder umgekehrt.
+= On Mr. Kessler’s answer sheet it says eighty-four for question five as well. So the teacher made the same mistake as the children. Or the other way round.
+
+@stelle schrank21 ort=loesungsschrank wenn=f_loesung21
+# Der Schrank mit den Arbeiten
+= The cupboard with the tests
+Er ist verschlossen, und zwar richtig. Außen hängt eine Liste, in die sich jeder einträgt, der etwas herausholt.
+= It is locked, and properly so. On the outside hangs a list, and everybody who takes something out has to sign it.
++griff liste21 gibt=f_schrank21
+# Die Liste lesen
+= Read the list
+Herr Prange führt sie mit dem Lineal. „Lösungsblatt sieben b: hinein Mittwoch, vierzehn Uhr. Heraus Freitag, zwölf Uhr zehn.“ Geschrieben wurde die Arbeit am Freitag in der zweiten Stunde.
+= Mr. Prange keeps it with a ruler. “Answer sheet seven b: in on Wednesday, two o’clock. Out on Friday, ten past twelve.” The test was written on Friday during the second lesson.
+@fakt f_schrank21 schrift
+# Eingeschlossen bis Freitagmittag
+= Locked away until Friday noon
+Das Lösungsblatt lag von Mittwoch bis Freitagmittag im verschlossenen Schrank. Die Arbeit war da längst geschrieben.
+= The answer sheet was in the locked cupboard from Wednesday until Friday noon. By then the test had long been over.
+- Hinein: Mittwoch, vierzehn Uhr
+= In: Wednesday, two o’clock
+- Heraus: Freitag, zwölf Uhr zehn
+= Out: Friday, ten past twelve
+
+// ------------------------------------------------------------- Die Klasse
+@ziel z_klasse21 wenn=f_auftrag21 fertig=f_namen21,f_fest21,f_brille21
+# Die sieben b hat Pause. Sprich mit den Kindern und sieh dir an, wie sie es nicht sagen.
+= Seven b is on its break. Talk to the children and watch how they don’t tell you.
+? Nuri, Carla, Bo, Jette und Milo sind im Klassenzimmer geblieben.
+= Nuri, Carla, Bo, Jette and Milo have stayed in the classroom.
+? Frag Nuri nach dem Protokoll, Carla nach ihrem Pullover und Jette nach ihrer Brille.
+= Ask Nuri about the minutes, Carla about her jumper and Jette about her glasses.
+@gespraech nuri wenn=!verhoer:v_prange21
+Ein Junge in einem sehr blauen Hemd klappt ein dickes Heft zu, bevor du hineinsehen kannst.
+= A boy in a very blue shirt shuts a thick notebook before you can look inside.
+nuri: Nuri Haddad hier. Klassensprecher. Neun Uhr einundvierzig, Gespräch mit einer fremden Person beginnt.
+= Nuri Haddad here. Class representative. Nine forty-one, conversation with an unknown person begins.
++thema namen_sagen21 gibt=f_namen21
+# Warum sagst du deinen Namen dazu? Ich sehe dich doch.
+= Why do you say your name first? I can see you.
+Er macht den Mund auf und wieder zu. Zum ersten Mal schreibt er nichts auf.
+= He opens his mouth and shuts it again. For the first time he doesn’t write anything down.
+nuri: Das ist höflich. Bei uns sagen alle zuerst den Namen. Immer. Das haben wir uns so angewöhnt.
+= It’s polite. In our class everybody says their name first. Always. We’ve got into the habit.
+ich: Seit wann?
+= Since when?
+nuri: Nuri hier. Seit der sechsten Klasse. Keine weiteren Angaben.
+= Nuri here. Since year six. No further comment.
++thema protokoll21 wenn=f_auftrag21
+# Was steht in deinem Protokoll über die Mathearbeit?
+= What do your minutes say about the maths test?
+nuri: Protokolle sind nur für Mitglieder der Klasse. Und für Gisela.
+= The minutes are only for members of the class. And for Gisela.
+Er hält das Heft jetzt mit beiden Armen fest. An der Seite sieht man, dass ein Blatt herausgerissen ist.
+= He is holding the notebook in both arms now. From the side you can see that a page has been torn out.
++nichts
+nuri: Nuri hier. Das nehme ich zu Protokoll und beantworte es nicht.
+= Nuri here. I shall put that in the minutes and not answer it.
+nuri: Darüber müsste die Klasse erst abstimmen.
+= The class would have to vote on that first.
+@gespraech carla wenn=!verhoer:v_prange21
+Ein Mädchen mit zwei Zöpfen hält sich den Mund zu. Dahinter kichert es.
+= A girl with two plaits is holding her hand over her mouth. There is giggling behind it.
+carla: Carla. Entschuldigung. Es ist überhaupt nicht lustig.
+= Carla. Sorry. It isn’t funny at all.
++thema rot21 gibt=f_fest21
+# Du trägst Rot. Am Freitag auch, steht in der Kartei.
+= You’re wearing red. On Friday, too, according to the card index.
+carla: Jeden Tag. Rot ist meine Farbe. Nuri hat Blau, Bo hat Grün. Und wir sitzen auch immer gleich. Wir tauschen nie.
+= Every day. Red is my colour. Nuri’s got blue, Bo’s got green. And we always sit in the same seats. We never swap.
+ich: Und wenn der Pullover in der Wäsche ist?
+= And when your jumper is in the wash?
+carla: Ich hab fünf davon.
+= I’ve got five of them.
+Sie lacht so sehr, dass ihr die Tränen kommen. Es sind nicht nur Lachtränen.
+= She laughs so hard that tears come. They are not all from laughing.
++thema fuenf21 wenn=f_auftrag21
+# Erzähl mir von Aufgabe fünf.
+= Tell me about question five.
+Sie sieht dich an. Dann platzt es aus ihr heraus, ein Lachen wie ein umgekippter Eimer Murmeln. Sie winkt ab und kann nicht mehr sprechen.
+= She looks at you. Then it bursts out of her, a laugh like a bucket of marbles tipping over. She waves you away and can’t speak any more.
+bo: Finden Sie das nett, jemanden zum Lachen zu bringen, der nicht will?
+= Do you think it’s nice to make somebody laugh who doesn’t want to?
++nichts
+Carla schüttelt den Kopf und lacht in ihren Ärmel.
+= Carla shakes her head and laughs into her sleeve.
+carla: Bitte nicht so ernst gucken. Dann wird es schlimmer.
+= Please don’t look so serious. It makes it worse.
+@gespraech bo wenn=!verhoer:v_prange21
+Ein Junge mit grüner Mütze, grüner Jacke und grünen Schuhen sieht dich freundlich an.
+= A boy with a green cap, a green jacket and green shoes gives you a friendly look.
+bo: Bo. Darf ich fragen, was Sie fragen wollen?
+= Bo. May I ask what you want to ask?
++thema fragen21 wenn=f_auftrag21
+# Warum habt ihr alle vierundachtzig geschrieben?
+= Why did you all write eighty-four?
+bo: Warum hat eine Woche sieben Tage?
+= Why does a week have seven days?
+ich: Das ist keine Antwort.
+= That’s not an answer.
+bo: Hab ich gesagt, dass es eine ist?
+= Did I say it was?
++thema luegen21
+# Antwortest du immer mit einer Frage?
+= Do you always answer with a question?
+bo: Haben Sie schon mal eine Frage gesehen, die gelogen war?
+= Have you ever seen a question that was a lie?
+Er sagt es ganz ernst. Offenbar hat er lange darüber nachgedacht.
+= He says it quite seriously. He has obviously thought about it for a long time.
++nichts
+bo: Muss ich das wissen?
+= Am I supposed to know that?
+bo: Wäre es schlimm, wenn ich jetzt aufs Klo müsste?
+= Would it be bad if I had to go to the loo now?
+@gespraech jette wenn=!verhoer:v_prange21
+Jette sitzt neben Milo und winkt dir mit dem Lineal. Dann fällt ihr ein, dass sie dich heute gar nicht kennt.
+= Jette is sitting next to Milo and waves to you with her ruler. Then she remembers that she doesn’t know you today.
+jette: Jette. Also, das wissen Sie ja. Haben Sie Kuchen dabei?
+= Jette. Well, you know that. Have you brought cake?
++thema kuchen21
+# Er steht bei Frau Olejnik. Achtundzwanzig Stück und eins.
+= Mrs. Olejnik has it. Twenty-eight pieces and one.
+jette: Dann schaffen wir das.
+= Then we’ll get through this.
+Sie sagt es so, wie andere Leute sagen, dass der Regen aufhört.
+= She says it the way other people say that the rain is stopping.
++thema brille21 gibt=f_brille21
+# Auf eurem Stundenplan steht: „Jette hat ihre Brille vergessen.“ Für jeden Tag.
+= Your timetable says: “Jette has forgotten her glasses.” For every single day.
+jette: Ja. Ich bin da ganz schlimm. Darum muss mir immer einer laut vorlesen, was an der Tafel steht.
+= Yes. I’m terrible like that. That’s why somebody always has to read out to me what’s on the board.
+ich: Jette, du hast sie auf der Nase.
+= Jette, they’re on your nose.
+Sie fasst sich an die Brille, sehr langsam.
+= She touches her glasses, very slowly.
+jette: Ach. Da.
+= Oh. There.
+Milo sieht aus dem Fenster. Seine Ohren sind rot.
+= Milo is looking out of the window. His ears are red.
++nichts
+jette: Fragen Sie lieber nicht mich. Ich bin im Lügen nicht so gut.
+= Better not ask me. I’m not very good at lying.
+jette: Haben wir vereinbart, dass wir das nicht sagen. Und auch nicht, dass wir es vereinbart haben. Mist.
+= We’ve agreed not to say that. Nor that we’ve agreed it. Bother.
+@gespraech milo wenn=!verhoer:v_prange21
+Milo hat den Kapuzenpulli bis unters Kinn zugezogen. Er sieht dich an wie jemand, der bei einem Freund einbricht.
+= Milo has pulled his hood tight under his chin. He looks at you like somebody burgling a friend.
+milo: Hallo. Ich weiß, dass Sie arbeiten müssen.
+= Hello. I know you’ve got to work.
++thema schweigen21 gibt=f_milo21
+# Du weißt es auch.
+= You know as well.
+milo: Ich bin erst vier Wochen hier. Und die haben es mir gleich am zweiten Tag gesagt. Allen Neuen sagt man sonst nie was. Verstehen Sie?
+= I’ve only been here four weeks. And they told me on my second day. Nobody ever tells a new boy anything. Do you see?
+ich: Darum kannst du es mir nicht sagen.
+= And that’s why you can’t tell me.
+milo: Ich hab noch nie einen Fall gegen Sie gehabt. Das ist ganz furchtbar.
+= I’ve never had a case against you before. It’s really horrible.
+Er zieht die Schultern hoch. Dann sagt er noch etwas, sehr leise und sehr schnell.
+= He hunches his shoulders. Then he says something else, very softly and very fast.
+milo: Sie dürfen es ruhig rauskriegen. Nur helfen darf ich nicht.
+= You’re allowed to find out. I’m just not allowed to help.
++thema karte21 wenn=f_milo21
+# Hast du an die Karte gedacht?
+= Have you thought about the card?
+milo: Jeden Tag. Nicht jetzt, ja? Ich kann immer nur ein Geheimnis auf einmal.
+= Every day. Not now, all right? I can only manage one secret at a time.
++nichts
+milo: Das ist eine gute Frage. Ich darf Ihnen nicht mal sagen, wie gut.
+= That’s a good question. I’m not even allowed to tell you how good.
+milo: Hm. Schreiben Sie das auf jeden Fall auf.
+= Hm. Write that down, whatever you do.
+@fakt f_namen21 aussage
+# Alle sagen zuerst ihren Namen
+= They all say their name first
+In der sieben b nennt jeder seinen Namen, bevor er redet. Seit der sechsten Klasse. Man macht das am Telefon. Hier machen sie es, obwohl man sie sieht.
+= In seven b everybody gives their name before they speak. Since year six. You do that on the telephone. They do it here, although you can see them.
+@fakt f_fest21 aussage
+# Feste Farben, feste Plätze
+= Fixed colours, fixed seats
+Carla trägt immer Rot, Nuri Blau, Bo Grün. Die Plätze werden nie getauscht. Carla besitzt fünf gleiche Pullover.
+= Carla always wears red, Nuri blue, Bo green. They never swap seats. Carla owns five identical jumpers.
+@fakt f_brille21 aussage
+# Die vergessene Brille
+= The forgotten glasses
+Jette hat angeblich jeden Tag ihre Brille vergessen, darum liest ihr immer jemand die Tafel vor. Die Brille sitzt auf ihrer Nase.
+= Jette is supposed to have forgotten her glasses every single day, so somebody always reads the board out to her. The glasses are on her nose.
+@fakt f_milo21 aussage amRand
+# „Nur helfen darf ich nicht“
+= “I’m just not allowed to help”
+Die Klasse hat es Milo schon am zweiten Tag gesagt. Darum schweigt er auch dir gegenüber. Herausfinden darfst du es.
+= The class told Milo on his second day. That is why he won’t tell even you. You are allowed to find out.
+
+// ------------------------------------------------------------- Noch vier Kinder
+@gespraech fritzi wenn=!verhoer:v_prange21
+Ein Mädchen in einer gelben Latzhose spielt Tischtennis gegen sich selbst. Sie läuft um die Platte und liegt knapp hinten.
+= A girl in yellow dungarees is playing table tennis against herself. She runs round the table and is narrowly losing.
++thema fritzi_a21
+# Du bist auch aus der sieben b?
+= You’re in seven b, too?
+Sie nickt.
+= She nods.
+ich: Und du sagst nichts?
+= And you’re not saying anything?
+Sie schüttelt den Kopf und lächelt. Dann hält sie dir den zweiten Schläger hin.
+= She shakes her head and smiles. Then she holds out the other bat to you.
++thema fritzi_b21 wenn=f_gleich21 gibt=f_tonne21
+# Wo wirft die sieben b ihr Papier weg?
+= Where does seven b throw away its paper?
+Fritzi denkt nach. Sie sagt wirklich nichts. Aber der Ball springt ihr vom Schläger, rollt über den Hof und bleibt an der Tonne für Altpapier liegen. Es war ein sehr genauer Ball.
+= Fritzi thinks about it. She really doesn’t say anything. But the ball jumps off her bat, rolls across the yard and comes to rest by the bin for waste paper. It was a very accurate ball.
++nichts
+Fritzi hebt die Schultern. Freundlicher kann man das nicht machen.
+= Fritzi shrugs. It couldn’t be done in a friendlier way.
+@fakt f_tonne21 aussage amRand
+# Ein sehr genauer Ball
+= A very accurate ball
+Fritzi hat kein Wort gesagt. Ihr Ball ist aber genau bis zur Tonne für Altpapier gerollt.
+= Fritzi didn’t say a word. But her ball rolled exactly as far as the bin for waste paper.
+@gespraech kasimir wenn=!verhoer:v_prange21
+kasimir: Kasi, hick, mir. Ich weiß, hick, nichts.
+= Kasi, hic, mir. I don’t, hic, know anything.
++thema schluckauf21
+# Seit wann hast du das?
+= How long have you had that?
+kasimir: Seit Donners, hick, tag. Fünfte Stunde. Ich krieg das immer, wenn ich was nicht sagen, hick, soll.
+= Since Thurs, hic, day. Fifth lesson. I always get it when I’m not supposed to, hic, say something.
+ich: Was war am Donnerstag in der fünften Stunde?
+= What happened on Thursday in the fifth lesson?
+Er wird lila wie sein Pullover. Dann hickst er elfmal hintereinander, und du gibst auf.
+= He turns as purple as his jumper. Then he hiccups eleven times in a row, and you give up.
++nichts
+kasimir: Hick.
+= Hic.
+kasimir: Da müsste ich lü, hick, gen.
+= I’d have to, hic, lie.
+@gespraech mailin wenn=!verhoer:v_prange21
+Ganz hinten sitzt ein Mädchen in Rosa und sieht aus dem Fenster. Auf ihrem Heft sind Striche, immer fünf und fünf.
+= Right at the back sits a girl in pink, looking out of the window. There are lines on her exercise book, in groups of five.
+mailin: Mai-Lin. Pst. Einundvierzig.
+= Mai-Lin. Shh. Forty-one.
++thema wolken21 gibt=f_donnerstag21
+# Hast du am Donnerstag auch Wolken gezählt?
+= Did you count clouds on Thursday as well?
+mailin: Bis zur fünften Stunde. Dann war es auf einmal so still, dass ich mich umgedreht habe. Alle haben auf die Tafel geschaut. Und keiner hat etwas gesagt.
+= Until the fifth lesson. Then it suddenly went so quiet that I turned round. Everybody was looking at the board. And nobody said anything.
+ich: Was stand da?
+= What did it say?
+Sie dreht den Kopf wieder zum Fenster.
+= She turns her head back to the window.
+mailin: Zweiundvierzig.
+= Forty-two.
++nichts
+mailin: Gleich. Die da sieht aus wie eine Ente.
+= In a minute. That one looks like a duck.
+@fakt f_donnerstag21 aussage amRand
+# Donnerstag, fünfte Stunde
+= Thursday, fifth lesson
+Am Tag vor der Arbeit stand etwas an der Tafel. Danach war es so still, dass sogar Mai-Lin sich umgedreht hat. Seit dieser Stunde hat Kasimir Schluckauf.
+= On the day before the test there was something on the board. After that it was so quiet that even Mai-Lin turned round. Kasimir has had hiccups ever since that lesson.
+@gespraech oskar wenn=!verhoer:v_prange21
+Oskar hat ein Käsebrot in jeder Hand. Als er dich sieht, beißt er in beide.
+= Oskar has a cheese sandwich in each hand. When he sees you, he takes a bite out of both.
++thema oskar_a21
+# Wann wärst du denn mit Essen fertig?
+= When would you be finished eating?
+Er kaut, überlegt und zeigt dir die Brotdose. Es sind noch zwei drin und ein Apfel.
+= He chews, thinks about it and shows you his lunch box. There are two more in it and an apple.
+ich: Also ungefähr nach der sechsten Stunde.
+= So about the end of the sixth lesson.
+Er nickt erleichtert.
+= He nods, relieved.
++nichts
+Oskar kaut. Es klingt nach „später“.
+= Oskar chews. It sounds like “later”.
+
+// ------------------------------------------------------------- Altpapier
+@ziel z_papier21 wenn=f_gleich21 fertig=raetsel:r_papier21,f_wussten21
+# Wer eine Zahl nicht weiß, der übt. Wo wirft die Klasse ihre Schmierzettel hin?
+= If you don’t know a number, you practise. Where does the class throw its scrap paper?
+? Auf dem Schulhof steht eine Tonne nur für Papier.
+= In the school yard there is a bin just for paper.
+@stelle tonne21 ort=papiertonne wenn=f_gleich21
+# Die Tonne für Altpapier
+= The bin for waste paper
+Obenauf liegen zwei Aufsätze über die Ferien. Beide heißen „Mein schönstes Erlebnis“, und in beiden kommt nur ein Eis vor.
+= On top are two essays about the holidays. Both are called “My best adventure”, and both of them are only about an ice cream.
++griff wuehlen21 gibt=f_wussten21
+# Tiefer graben
+= Dig deeper
+Darunter liegen lauter kleine Zettel, alle vom Freitag. Du zählst sie. Es sind achtundzwanzig. Auf jedem steht dieselbe Rechnung und dieselbe richtige Zahl: zweihundertvierundzwanzig. Und jede ist durchgestrichen, mit Lineal.
+= Below them are lots of little slips of paper, all from Friday. You count them. There are twenty-eight. On each of them is the same sum and the same correct number: two hundred and twenty-four. And every one has been crossed out, with a ruler.
++griff schnipsel21 raetsel=r_papier21
+# Ein zerrissenes Blatt zusammensuchen
+= Gather up a torn sheet of paper
+@raetsel r_papier21 art=handgriff gibt=f_abstimmung21
+# Ein Blatt aus Nuris Heft
+= A page from Nuri’s notebook
+Leg die Schnipsel zusammen.
+= Put the scraps together.
+$ handgriff: "brief"
+$ teile: 9
+$ rand: "gerissen"
+$ schrift: "hand"
++text
+Protokoll, Donnerstag, große Pause.
+= Minutes, Thursday, long break.
+Frage: Sagen wir es ihm?
+= Question: Do we tell him?
+Dafür: null.
+= In favour: none.
+Dagegen: achtundzwanzig.
+= Against: twenty-eight.
+Gisela enthält sich.
+= Gisela abstains.
+Beschluss: Aufgabe fünf machen alle gleich.
+= Decision: everybody does question five the same.
++stelle ihm21
+# Ihm?
+= Him?
+Einem also. Nicht der Direktorin, nicht Frau Yildiz. Es gibt jemanden, der es nicht wissen darf.
+= One person, then. Not the head, not Miss Yildiz. There is somebody who mustn’t know.
+- Sagen wir es ihm?
+= Do we tell him?
++ende
+Eine Abstimmung, ordentlich mit Gegenprobe. Die Pflanze durfte auch.
+= A vote, properly counted. The plant was allowed to take part.
+? Fang mit den Ecken an.
+= Start with the corners.
+@fakt f_wussten21 schrift
+# Alle wussten die richtige Zahl
+= They all knew the right number
+In der Tonne liegen achtundzwanzig Schmierzettel vom Freitag. Auf jedem steht die richtige Lösung, und jede ist mit dem Lineal durchgestrichen.
+= In the bin there are twenty-eight bits of scrap paper from Friday. On each of them is the right answer, and every one has been crossed out with a ruler.
+@fakt f_abstimmung21 schrift
+# Achtundzwanzig zu null
+= Twenty-eight to nil
+Am Donnerstag in der großen Pause hat die sieben b abgestimmt. „Sagen wir es ihm?“ Niemand war dafür.
+= On Thursday in the long break seven b took a vote. “Do we tell him?” Nobody was in favour.
+- Frage: Sagen wir es ihm?
+= Question: Do we tell him?
+- Dagegen: achtundzwanzig
+= Against: twenty-eight
+- Aufgabe fünf machen alle gleich
+= Everybody does question five the same
+
+// ------------------------------------------------------------- Herr Kessler, das erste Mal
+@ziel z_kessler21 wenn=f_fehlerlos21 fertig=f_nie21
+# Herr Kessler sagt, die Klasse habe keinen Fehler gemacht. Frag ihn, was er damit meint.
+= Mr. Kessler says the class made no mistake. Ask him what he means by that.
+? Er steht an seinem Pult im Klassenzimmer der sieben b.
+= He is standing at his desk in seven b’s classroom.
+@gespraech kessler wenn=!verhoer:v_prange21
+Am Pult steht ein großer Mann in einer grauen Strickjacke. Er dreht den Kopf zu dir und sieht sehr freundlich an deinem linken Ohr vorbei.
+= At the teacher’s desk stands a tall man in a grey cardigan. He turns his head towards you and looks, very kindly, past your left ear.
+kessler: Guten Morgen. Sie sind nicht von hier. Hier sagt man seinen Namen, wenn man zur Tür hereinkommt.
+= Good morning. You’re not from here. Here people say their name when they come in through the door.
++thema fehler21 wenn=f_fehlerlos21 gibt=f_nie21
+# Sie sagen, die Klasse hat keinen Fehler gemacht.
+= You say the class made no mistake.
+kessler: Sie haben gerechnet, wie ich es ihnen vorgerechnet habe. Wenn achtundzwanzig Kinder dasselbe Falsche schreiben, dann war der Lehrer falsch. Das habe ich der Frau Direktorin gesagt.
+= They did the sum the way I showed them. If twenty-eight children write the same wrong thing, then the teacher was wrong. That is what I told the head.
+ich: Haben Sie die Kinder gefragt, warum?
+= Did you ask the children why?
+Er richtet die Kreide aus, Stück für Stück, mit den Fingerspitzen.
+= He straightens the chalk, piece by piece, with his fingertips.
+kessler: Nein. Fragen Sie nie eine Klasse. Sie antwortet.
+= No. Never ask a class. It answers.
++thema buch21 gibt=f_vorlesen21
+# Darf ich einen Blick in Ihr Klassenbuch werfen?
+= May I take a look at your class register?
+kessler: Bitte sehr. Lesen Sie doch laut. Ich habe meine Lesebrille verlegt.
+= By all means. Do read it aloud. I’ve mislaid my reading glasses.
+Du schlägst es auf. Jeder Eintrag ist mit dickem Filzstift geschrieben, sechs Wörter auf einer ganzen Seite. Du liest den Montag vor. Er nickt bei jedem Wort, als hörte er ein Lied, das er mag.
+= You open it. Every entry is written with a thick felt pen, six words to a whole page. You read out Monday. He nods at every word, as if he were listening to a song he likes.
+kessler: Sie lesen gut. Die Kinder auch. Das ist die beste Klasse im Vorlesen, die ich je hatte.
+= You read well. So do the children. When it comes to reading aloud, they’re the best class I’ve ever had.
++thema jahr21
+# Ist das Ihr letztes Jahr?
+= Is this your last year?
+kessler: So steht es in den Papieren. Ich habe mit einer sieben b angefangen, und ich höre mit einer auf. Dazwischen waren achtunddreißig Jahre. Es ging sehr schnell. Nur die Montage waren lang.
+= That’s what the papers say. I started with a seven b, and I’ll finish with one. In between there were thirty-eight years. It went very fast. Only the Mondays were long.
++nichts
+kessler: Das kann ich von hier aus nicht beurteilen.
+= I can’t judge that from here.
+kessler: Fragen Sie das jemanden, der näher dran ist.
+= Ask somebody who is closer to it.
+@fakt f_nie21 aussage
+# „Fragen Sie nie eine Klasse“
+= “Never ask a class”
+Herr Kessler hat die Kinder nicht gefragt, warum sie falsch gerechnet haben. Er fragt nie. „Sie antwortet“, sagt er, als wäre das die Gefahr.
+= Mr. Kessler hasn’t asked the children why they got it wrong. He never asks. “It answers,” he says, as if that were the danger.
+@fakt f_vorlesen21 aussage amRand
+# Sechs Wörter auf einer Seite
+= Six words to a page
+Das Klassenbuch ist mit dickem Filzstift geschrieben, sechs Wörter auf jeder Seite. Vorlesen solltest du es trotzdem. Dabei sah Herr Kessler knapp an deinem Ohr vorbei.
+= The class register is written with a thick felt pen, six words to a page. Even so, you had to read it out. All the while Mr. Kessler looked just past your ear.
+
+// ------------------------------------------------------------- Prange
+@gespraech prange wenn=!ereignis:beweis21
+Am Teetisch steht ein Mann mit Krawatte und Trainingsjacke. Um den Hals trägt er eine Trillerpfeife, und er rührt seinen Tee im Takt.
+= At the tea table stands a man wearing a tie and a tracksuit top. There is a whistle round his neck, and he is stirring his tea in time.
+prange: Prange, Latein und Sport. In beiden Fächern gilt dasselbe: Wer schummelt, läuft eine Runde.
+= Prange, Latin and games. The same rule applies in both subjects: anybody who cheats runs a lap.
++thema fund21 wenn=f_blatt21
+# Sie haben das Lösungsblatt gefunden?
+= You found the answer sheet?
+prange: Montag, sieben Uhr zehn. Auf dem Glas, mit dem Gesicht nach unten, wie ein ertappter Schüler. Der Fall ist klar. Clarus, clara, clarum.
+= Monday, ten past seven. On the glass, face down, like a pupil who’s been caught. It’s a clear case. Clarus, clara, clarum.
++thema chor21 gibt=f_chor21
+# Auf dem Plan steht: „Lehrerchor, Herr Prange, Tenor.“
+= The noticeboard says: “Staff choir, Mr. Prange, tenor.”
+Er stellt die Tasse ab. Der Löffel klirrt noch ein bisschen nach.
+= He puts down his cup. The spoon goes on rattling for a moment.
+prange: Zweite Reihe. Man singt dort sehr diszipliniert.
+= Second row. The singing there is very disciplined.
+yildiz: Er bewegt nur den Mund. Seit Februar stehe ich neben ihm. Es ist noch nie etwas herausgekommen.
+= He only moves his mouth. I’ve been standing next to him since February. Nothing has ever come out.
+prange: Diszipliniert, sagte ich.
+= Disciplined, as I said.
++nichts
+prange: Das steht in keiner Regel. Und was in keiner Regel steht, darüber rede ich erst nach dem Tee.
+= There’s no rule about that. And I don’t discuss things without a rule until after tea.
+prange: Nihil. Das heißt nichts.
+= Nihil. That means nothing.
+@fakt f_chor21 aussage amRand
+# Sehr diszipliniert
+= Very disciplined
+Herr Prange steht im Lehrerchor in der zweiten Reihe. Gesungen hat er dort noch nie. Er bewegt nur den Mund.
+= Mr. Prange stands in the second row of the staff choir. He has never sung a note there. He only moves his mouth.
+
+@ereignis beweis21 wenn=raetsel:r_kopierer21,raetsel:r_papier21,f_gleich21,f_schrank21,f_wussten21,f_namen21,f_fest21,f_brille21,f_nie21 zu=mitte_der_halle
+# „Ecce!“
+= “Ecce!”
+Es klingelt zur dritten Stunde. Aus dem Lehrerzimmer kommt Herr Prange, in der Hand das Lösungsblatt wie eine Fahne. Hinter ihm geht die Direktorin, hinter ihr Frau Yildiz, und hinter Frau Yildiz geht niemand mehr.
+= The bell rings for the third lesson. Mr. Prange comes out of the staff room, holding the answer sheet like a flag. Behind him comes the head, behind her Miss Yildiz, and behind Miss Yildiz comes nobody else.
+prange: Ecce! Der Beweis. Auf dem Lösungsblatt steht vierundachtzig. In den Arbeiten steht vierundachtzig. Die Kinder haben abgeschrieben, sogar den Fehler!
+= Ecce! The proof. On the answer sheet it says eighty-four. In the tests it says eighty-four. The children copied it, mistake and all!
+sandig: Das klingt schlüssig, mein Lieber. Und wer war es?
+= That sounds conclusive, my dear fellow. And who was it?
+prange: Alle! Ich schlage vor: keine Fahrt, keine Pause und bis Weihnachten der Ablativ.
+= All of them! I propose: no trip, no break and nothing but the ablative until Christmas.
+Durch das Glas der Klassentür sehen achtundzwanzig Gesichter zu. Carla lacht, dass die Scheibe beschlägt.
+= Through the glass in the classroom door twenty-eight faces are watching. Carla is laughing so hard that the pane mists over.
+ich: Herr Prange, darf ich Sie etwas fragen?
+= Mr. Prange, may I ask you something?
+prange: Bitte. Ich habe Aufsicht. Also Zeit.
+= Please do. I’m on break duty. So I have time.
++personen prange=mitte_der_halle sandig=am_schwarzen_brett yildiz=am_haustelefon
+@ziel z_prange21 wenn=ereignis:beweis21 fertig=verhoer:v_prange21
+# Herr Prange will die ganze Klasse bestrafen. Zeig ihm, warum sein Beweis keiner ist.
+= Mr. Prange wants to punish the whole class. Show him why his proof isn’t one.
+? Er steht in der Eingangshalle. Du hast drei Dinge gefunden, die nicht zu seinem Beweis passen.
+= He is in the entrance hall. You have found three things that don’t fit his proof.
+? Die Liste am Schrank, die Arbeiten selbst und die Zettel aus der Tonne.
+= The list on the cupboard, the tests themselves and the slips from the bin.
+@verhoer v_prange21 person=prange wenn=ereignis:beweis21 geduld=5
+# Betrug ist Betrug
+= Cheating is cheating
++runde
+? Wann wurde die Arbeit geschrieben, und wo war da das Lösungsblatt?
+= When was the test written, and where was the answer sheet at the time?
+prange: Das Blatt lag offen da. Jedes Kind konnte daran vorbeigehen. Fiat iustitia.
+= The sheet was lying there for all to see. Any child could have walked past it. Fiat iustitia.
+++satz bricht=f_schrank21
+# Sie haben das Blatt vor der Arbeit gesehen.
+= They saw the sheet before the test.
+> prange: Wann denn sonst? Danach nützt es ja nichts.
+= When else? It would have been no use afterwards.
+! prange: Zwölf Uhr zehn. … Das ist meine Handschrift. Die Arbeit war um halb zehn vorbei. Quod non est in actis. Hm.
+= Ten past twelve. … That’s my own handwriting. The test was over at half past nine. Quod non est in actis. Hm.
+++satz
+# Ich habe das Blatt am Montag gefunden.
+= I found the sheet on Monday.
+> prange: Sieben Uhr zehn. Ich bin immer der Erste. Außer dem Hausmeister.
+= Ten past seven. I’m always the first. Apart from the caretaker.
+++satz
+# Für den Schrank bin ich verantwortlich.
+= I’m responsible for the cupboard.
+> prange: Seit elf Jahren. Es ist noch nie etwas weggekommen. Einmal kam etwas dazu, ein Kuchen.
+= For eleven years. Nothing has ever gone missing. Once something was added, a cake.
++runde
+? Was wäre in den Arbeiten noch gleich, wenn sie abgeschrieben hätten?
+= What else would be the same in the tests if they had copied?
+prange: Dann eben voneinander! Das gibt es seit den alten Römern.
+= Then they copied from each other! People have been doing that since the ancient Romans.
+++satz
+# Bei den Römern stand darauf eine Runde um das Forum.
+= The Romans gave you a lap round the forum for it.
+> prange: Das habe ich so ähnlich gelesen. Oder ich habe es mir gewünscht.
+= I read something of the sort. Or perhaps I wished it.
+++satz bricht=f_gleich21
+# Die Arbeiten sind alle gleich.
+= The tests are all the same.
+> prange: Vierundachtzig, vierundachtzig, vierundachtzig. Wie im Chor.
+= Eighty-four, eighty-four, eighty-four. Like a choir.
+! prange: Lauter verschiedene Fehler. Der eine kann keine Brüche, die andere keine Kommas. … Das schreibt keiner ab. So dumm ist nicht einmal ein Betrüger.
+= All different mistakes. One can’t do fractions, another can’t do decimal points. … Nobody copies that. Not even a cheat is that stupid.
+++satz
+# Frau Yildiz war die ganze Zeit im Raum.
+= Miss Yildiz was in the room the whole time.
+> prange: Wenn es der richtige Raum war.
+= If it was the right room.
++runde
+? Was stand auf den Zetteln in der Tonne?
+= What was on the slips in the bin?
+prange: Also gut. Sie konnten es nicht. Eine ganze Klasse, die das kleine Einmaleins nicht kann. Das ist fast noch schlimmer.
+= Very well. They couldn’t do it. A whole class that doesn’t know its times tables. That’s almost worse.
+++satz bricht=f_wussten21
+# Die Kinder kannten die richtige Zahl nicht.
+= The children didn’t know the right number.
+> prange: Offensichtlich nicht. Sonst hätten sie sie ja hingeschrieben.
+= Obviously not. Otherwise they’d have written it down.
+! prange: Achtundzwanzigmal richtig. Und durchgestrichen. Mit Lineal! … Dann haben sie sich ja alle absichtlich schlechter gemacht. Das ist das Gegenteil von Betrug. Dafür habe ich gar kein Wort.
+= Twenty-eight times right. And crossed out. With a ruler! … Then they all made themselves worse on purpose. That’s the opposite of cheating. I haven’t even got a word for that.
+++satz
+# Ich habe noch nie eine Aufgabe absichtlich falsch gemacht.
+= I’ve never got a question wrong on purpose.
+> prange: Wozu auch? Unabsichtlich ging es immer gut genug.
+= Why would I? I always managed well enough by accident.
+++satz
+# In der sieben b hat noch nie jemand gepetzt.
+= Nobody in seven b has ever told tales.
+> prange: Leider. Ich hatte auf den mit dem Käsebrot gehofft.
+= Alas. I had hopes of the one with the cheese sandwich.
++falsch
+prange: Das wäre im Lateinischen ein anderer Fall.
+= In Latin that would be a different case.
+prange: Foul. Bitte noch einmal vom Anstoß.
+= Foul. From the kick-off again, please.
++abbruch
+Er pfeift ab und läuft eine Runde um die Halle. Danach ist er wieder zu sprechen.
+= He blows his whistle and runs a lap of the hall. After that he is available again.
++ende
+Herr Prange sieht das Lösungsblatt an, erst von vorn, dann von hinten. Dann faltet er es zusammen, sehr klein.
+= Mr. Prange looks at the answer sheet, first the front, then the back. Then he folds it up, very small.
+prange: Wenn es kein Betrug ist, was ist es dann?
+= If it isn’t cheating, what is it?
+ich: Das weiß ich noch nicht. Sie machen es für jemanden.
+= I don’t know yet. They’re doing it for somebody.
+sandig: Für wen denn, mein Lieber?
+= But for whom, my dear fellow?
+Der Gong hängt neben der Treppe. Alle vier seht ihr hin, als könnte er es sagen.
+= The gong hangs beside the stairs. All four of you look at it, as if it might tell you.
+sandig: Ich habe es dem Schulamt für heute versprochen. Bis nach der sechsten Stunde halte ich still. Länger kann ich nicht stillhalten.
+= I’ve promised the education office an answer today. I’ll keep still until after the sixth lesson. I can’t keep still any longer than that.
+
+// ============================================================= Zweiter Akt: Knapp daneben
+@ereignis dritte21 wenn=verhoer:v_prange21 zu=mitte_der_halle
+# Die dritte Stunde
+= The third lesson
+Die Tür der sieben b geht auf. Herr Kessler kommt heraus, seine Tasche unter dem Arm. Vor ihm geht der Junge mit der grünen Mütze und zählt laut.
+= The door of seven b opens. Mr. Kessler comes out, his bag under his arm. In front of him walks the boy with the green cap, counting aloud.
+bo: Sind das nicht drei Stufen? Und kommt hier nicht der Schirmständer?
+= Aren’t there three steps here? And isn’t that the umbrella stand coming up?
+kessler: Du bist heute sehr neugierig, Bo.
+= You’re very curious today, Bo.
+bo: Bin ich das nicht jeden Tag?
+= Aren’t I like that every day?
+Herr Kessler geht mit ihm in den Physiksaal. An der Garderobe im Lehrerzimmer hebt er kurz die Hand. „Volker“, sagt er zu dem Mantel.
+= Mr. Kessler goes to the physics room with him. In the staff room, as he passes the coat stand, he raises his hand for a moment. “Volker,” he says to the coat.
+Herr Prange steht neben dir. Er sieht das durch die offene Tür. Er sagt eine ganze Weile nichts, nicht einmal auf Latein.
+= Mr. Prange is standing next to you. He sees it through the open door. He says nothing for quite a while, not even in Latin.
++personen kessler=am_versuchstisch prange=am_pokalschrank sandig=hinter_dem_direktorpult yildiz=am_haustelefon bo=an_bos_platz fritzi=32.5/13.5 kasimir=33.5/15.5 oskar=39.5/13.5
+
+@ziel z_tafel21 wenn=ereignis:dritte21 fertig=f_tafel21
+# Woher kommt die Vierundachtzig? Am Donnerstag stand etwas an der Tafel.
+= Where does the eighty-four come from? On Thursday there was something on the board.
+? Kreide lässt sich nie ganz wegwischen. Sieh dir die Tafel von der Seite an.
+= Chalk never wipes off completely. Look at the board from the side.
+@stelle tafel21 ort=tafel_2 wenn=ereignis:dritte21
+# Die Tafel
+= The board
+Sauber gewischt. Aber nicht gewaschen, seit einer Woche nicht. Wer den Kopf schief legt, sieht noch die ganze letzte Zeit.
+= Wiped clean. But not washed, not for a week. If you tilt your head, you can still see everything that happened lately.
++griff schraeg21 gibt=f_tafel21
+# Die Tafel schräg gegen das Licht ansehen
+= Look along the board against the light
+Da steht der Bus von Donnerstag. Achtundzwanzig, ein Malzeichen, eine Acht. Neben der Acht sieht man, wo beim Schreiben die Kreide abgebrochen ist. Links fehlt ihr ein Stück.
+= There is Thursday’s coach. Twenty-eight, a multiplication sign, an eight. Beside the eight you can see where the chalk snapped during the writing. There is a bit missing on the left.
+Darunter steht das Ergebnis: vierundachtzig. Du rechnest nach. Achtundzwanzig mal was ist vierundachtzig? Drei.
+= Below it is the answer: eighty-four. You work it out. Twenty-eight times what is eighty-four? Three.
+@fakt f_tafel21 schrift
+# Eine Acht, der links etwas fehlt
+= An eight with something missing on the left
+Am Donnerstag hat jemand an der Tafel achtundzwanzig mal acht gerechnet und achtundzwanzig mal drei herausbekommen. Eine Drei ist eine Acht, der links etwas fehlt.
+= On Thursday somebody worked out twenty-eight times eight on the board and got twenty-eight times three. A three is an eight with something missing on the left.
+
+@ziel z_schrank21 wenn=ereignis:dritte21 fertig=f_dienst21
+# Im Klassenschrank sind „nur Bastelsachen, wirklich“. Welche Zahl würde die sieben b nehmen?
+= In the class cupboard there are “craft things only, honestly”. Which number would seven b choose?
+? Das Schloss hat drei Ringe. Es ist eine Zahl, die alle kennen und keiner hinschreibt.
+= The lock has three rings. It is a number that they all know and none of them writes down.
+? Rechne Aufgabe fünf richtig.
+= Work out question five correctly.
+@stelle klassenschrank21 ort=klassenschrank wenn=ereignis:dritte21
+# Der Klassenschrank
+= The class cupboard
+Ein Zahlenschloss mit drei Ringen. Zwei der Ringe sind blank gerieben. Der Schrank wird also jeden Tag aufgemacht, für Bastelsachen ziemlich oft.
+= A combination lock with three rings. Two of the rings are worn shiny. So the cupboard is opened every day, which is rather often for craft things.
++griff schloss21 raetsel=r_schrank21
+# An den Ringen drehen
+= Turn the rings
+@raetsel r_schrank21 art=schloss gibt=f_dienst21
+# Nur Bastelsachen
+= Craft things only
+Drei Ringe. Welche Zahl weiß in dieser Klasse jeder, und keiner gibt es zu?
+= Three rings. Which number does everybody in this class know and nobody admit to?
+$ loesung: "224"
+? Vierundachtzig hat nur zwei Stellen. Aber das ist ja auch die falsche Zahl.
+= Eighty-four has only two digits. But then that’s the wrong number, too.
+? Achtundzwanzig mal acht.
+= Twenty-eight times eight.
+! Zweihundertvierundzwanzig. Es klickt. Im Schrank liegt keine einzige Schere. Da liegen Stapel von Riesenkopien, ein Karton mit fünf roten Pullovern und an der Innentür ein Plan, mit Lineal gezogen.
+= Two hundred and twenty-four. There is a click. There isn’t a single pair of scissors in the cupboard. There are stacks of giant copies, a box with five red jumpers and, on the inside of the door, a rota drawn with a ruler.
+@fakt f_dienst21 schrift
+# Der Dienstplan der sieben b
+= Seven b’s rota
+Ein Plan für jede Stunde, mit achtundzwanzig Namen. Ganz oben steht: „Er darf es nicht merken.“
+= A rota for every lesson, with twenty-eight names. At the very top it says: “He mustn’t notice.”
+- Bo zählt die Stufen, aber als Frage.
+= Bo counts the steps, but as a question.
+- Jette vergisst die Brille. Mai-Lin liest vor.
+= Jette forgets her glasses. Mai-Lin reads out loud.
+- Fritzi legt die Kreide immer links.
+= Fritzi always puts the chalk on the left.
+- Oskar raschelt, wenn jemand im Weg steht.
+= Oskar rustles when somebody is in the way.
+- Carla: nicht lachen!
+= Carla: no laughing!
+
+@gespraech kessler wenn=ereignis:dritte21,!ereignis:walter21
+Herr Kessler steht hinter dem Versuchstisch und zieht eine der Kugeln zurück. Klick. Auf der anderen Seite springt eine weg. Er sieht nicht hin. Er hört zu.
+= Mr. Kessler is standing behind the demonstration bench and pulls back one of the metal balls. Click. On the other side one jumps away. He isn’t watching. He is listening.
+kessler: Fünf Kugeln. Die mittleren tun so, als wäre nichts. Dabei geht alles durch sie hindurch.
+= Five balls. The ones in the middle pretend that nothing is happening. And yet it all passes through them.
++thema schrank_k21 wenn=ereignis:dritte21 gibt=f_uebung21
+# Was ist in dem Schrank dort hinten?
+= What is in that cupboard at the back?
+kessler: Alte Optik. Linsen, Prismen. Und eine Brille, die ich vom Augenarzt habe. Für Angehörige, hat er gesagt. Ich habe keine Angehörigen. Also liegt sie da.
+= Old optics. Lenses, prisms. And a pair of glasses I got from my eye doctor. For relatives, he said. I haven’t any relatives. So there they are.
+Er sagt es so leicht, dass es dir erst nach einer Weile schwer vorkommt.
+= He says it so lightly that it takes you a while to feel the weight of it.
+kessler: Nehmen Sie sie ruhig. Es ist nichts Wichtiges.
+= Do take them. It’s nothing important.
++thema luke_k21 wenn=ereignis:dritte21
+# Und die Luke da oben?
+= And the hatch up there?
+kessler: Undicht.
+= It leaks.
+ich: Das Schild ist trocken.
+= The sign is dry.
+kessler: Seit achtunddreißig Jahren. Man kann nicht vorsichtig genug sein.
+= For thirty-eight years. One can’t be too careful.
++nichts
+kessler: Hören Sie? Klick. Mehr kann ich dazu nicht sagen.
+= Do you hear that? Click. That’s all I can say about it.
+kessler: Da müsste ich genauer hinsehen. Und das hat noch nie geholfen.
+= I’d have to take a closer look. And that has never helped.
+@fakt f_uebung21 ding
+# Eine Brille für Angehörige
+= Glasses for relatives
+Im Schrank im Physiksaal liegt eine Brille vom Augenarzt. „Für Angehörige“, sagt Herr Kessler. Er hat keine.
+= In the cupboard in the physics room there is a pair of glasses from the eye doctor. “For relatives,” says Mr. Kessler. He hasn’t any.
+
+@ziel z_fleck21 wenn=f_uebung21 fertig=raetsel:r_daneben21
+# Hol die Brille aus dem Schrank im Physiksaal und setz sie dort auf, wo Herr Kessler sonst steht.
+= Get the glasses from the cupboard in the physics room and put them on where Mr. Kessler usually stands.
+? Der Schrank steht ganz hinten im Physiksaal.
+= The cupboard is right at the back of the physics room.
+? Dann geh ans Lehrerpult der sieben b.
+= Then go to the teacher’s desk in seven b.
+@stelle brillenschrank21 ort=luftpumpe wenn=f_uebung21
+# Der Schrank mit der Brille
+= The cupboard with the glasses
+Zwischen zwei Prismen liegt ein Etui. Die Gläser darin sind klar, nur in der Mitte sitzt auf jedem ein grauer Fleck.
+= Between two prisms lies a glasses case. The lenses are clear, except that in the middle of each there is a grey spot.
++griff brille_nehmen21 gibt=m_brille21
+# Die Brille mitnehmen und den Zettel lesen
+= Take the glasses and read the note
+„Lieber Herr Kessler, geben Sie die jemandem, der Sie gern hat. Eine Minute reicht. Danach müssen Sie nichts mehr erklären.“ Der Klebestreifen am Etui ist noch zu.
+= “Dear Mr. Kessler, give these to somebody who is fond of you. One minute is enough. After that you won’t have to explain anything.” The sticky tape on the case has never been opened.
+@stelle pult21 ort=lehrerpult wenn=m_brille21
+# Das Lehrerpult
+= The teacher’s desk
+Achtundzwanzig Kinder sitzen vor dir, still wie Schachfiguren. Von hier vorn sieht man sie alle. Jedenfalls du.
+= Twenty-eight children are sitting in front of you, as still as chessmen. From up here you can see them all. You can, at any rate.
++griff aufsetzen21 raetsel=r_daneben21
+# Die Brille aufsetzen
+= Put on the glasses
+@raetsel r_daneben21 art=handgriff gibt=f_fleck21
+# Vom Pult aus
+= From the teacher’s desk
+Wo du hinsiehst, ist nichts. Sieh daneben.
+= Where you look, there is nothing. Look beside it.
+$ handgriff: "daneben"
++kind carla
+# Carla
+= Carla
+Rot, zwei Zöpfe, und sie hält sich den Mund zu.
+= Red, two plaits, and she is holding her hand over her mouth.
+„Woher wissen Sie das?“, fragt sie. „Rot“, sagst du. Da lacht sie auf einmal nicht mehr.
+= “How do you know?” she asks. “Red,” you say. And suddenly she isn’t laughing any more.
++kind nuri
+# Nuri
+= Nuri
+Blau, mit einem dicken Heft vor der Brust.
+= Blue, with a thick notebook held to his chest.
+„Nuri hier“, sagt er, bevor du etwas sagen kannst. Jetzt verstehst du, wie freundlich das ist.
+= “Nuri here,” he says before you can speak. Now you understand how kind that is.
++kind oskar
+# Oskar
+= Oskar
+Orange, und vor dem Gesicht hat er ein Brot.
+= Orange, with a sandwich in front of his face.
+Er raschelt mit dem Papier. Das macht er also gar nicht aus Hunger.
+= He rustles the paper. So it isn’t because he is hungry after all.
++kind bo
+# Bo
+= Bo
+Grün von oben bis unten. Er zieht die Schultern hoch.
+= Green from top to toe. He is shrugging his shoulders.
+„Sehen Sie mich jetzt?“, fragt er. Es ist die erste seiner Fragen, auf die er wirklich eine Antwort will.
+= “Can you see me now?” he asks. It is the first of his questions he really wants an answer to.
++kind milo
+# Milo
+= Milo
+Orange, und er hält einen Umschlag mit beiden Händen fest.
+= Orange, and he is clutching an envelope with both hands.
+Als du ihn ansiehst, ist er weg. Erst knapp daneben ist er wieder da. Er nickt ganz langsam.
+= When you look at him, he is gone. Only when you look just beside him is he there again. He nods very slowly.
+? Die Farbe siehst du überall. Das Zeichen siehst du nur am Rand vom Fleck.
+= You can see the colours everywhere. You can only see the details at the edge of the spot.
+! Du nimmst die Brille ab. Das Zimmer ist auf einmal wieder ganz. Achtundzwanzig Kinder sehen dich an und warten, was du jetzt sagst. Du sagst nichts. Das können sie besser als jeder andere verstehen.
+= You take off the glasses. All at once the room is whole again. Twenty-eight children are looking at you, waiting to hear what you will say. You say nothing. If anybody can understand that, they can.
+@fakt f_fleck21 ding
+# Ein grauer Fleck in der Mitte
+= A grey spot in the middle
+Wo man hinsieht, ist nichts. Leute erkennt man nur an der Farbe, an der Stimme, am Platz oder wenn man an ihnen vorbeisieht. So sieht Herr Kessler die Welt.
+= Where you look, there is nothing. You only recognise people by their colour, their voice, their seat, or by looking past them. That is how Mr. Kessler sees the world.
+@schluss f_dienst21,f_fleck21,f_tafel21 gibt=f_kessler21
+Feste Farben, feste Plätze, ein Name vor jedem Satz. Eine Brille, die nie vergessen wurde. Und eine Acht, die am Donnerstag nur noch eine halbe war.
+= Fixed colours, fixed seats, a name before every sentence. Glasses that were never forgotten. And an eight that on Thursday was only half there.
+@fakt f_kessler21 gedanke
+# Er sieht sie nicht mehr
+= He can no longer see them
+Herr Kessler sieht fast nichts mehr und glaubt, dass es keiner weiß. Alle achtundzwanzig wissen es. Sie haben falsch gerechnet, damit er nicht merkt, dass er sich verlesen hat.
+= Mr. Kessler can hardly see any more, and he thinks that nobody knows. All twenty-eight of them know. They got the sum wrong so that he wouldn’t notice he had misread it.
+
+@ereignis pause21 wenn=f_kessler21 zu=am_gong
+# Die zweite große Pause
+= The second long break
+Es klingelt. Durch die Halle kommen fünf Kinder, sehr unauffällig. Der Blaue schreibt im Gehen, die Rote kichert, der Grüne fragt, ob das hier der Weg zur Turnhalle ist.
+= The bell rings. Five children come through the hall, very inconspicuously. The blue one is writing as he walks, the red one is giggling, the green one is asking whether this is the way to the gym.
+Milo geht als Letzter. An der Schwingtür bleibt er stehen und bindet sich den Schuh. Es ist ein Schuh mit Klettverschluss. Er lässt die Tür einen Spalt weit offen.
+= Milo comes last. At the swing door he stops and ties his shoelace. It is a shoe with a Velcro strap. He leaves the door open a crack.
++personen nuri=mitte_der_turnhalle carla=36.5/22.5 bo=35.5/23.5 jette=36.5/23.5 milo=an_der_sprossenwand
+@ziel z_lauschen21 wenn=ereignis:pause21 fertig=raetsel:r_lauschen21
+# Die fünf beraten sich in der Turnhalle. Hör zu, ohne dass sie dich sehen.
+= The five of them are holding a meeting in the gym. Listen without letting them see you.
+? Der Sprungkasten ist hoch genug.
+= The vaulting box is high enough.
+@stelle turnhalle21 ort=auf_der_turnbank wenn=ereignis:pause21,!raetsel:r_lauschen21
+# Hinter der Schwingtür
+= Behind the swing door
+Es riecht nach Gummi, Leder und alten Turnschuhen. In der Mitte der Halle flüstern fünf Kinder, so laut man eben flüstern kann.
+= It smells of rubber, leather and old gym shoes. In the middle of the gym five children are whispering, as loudly as it is possible to whisper.
++griff ducken21 raetsel=r_lauschen21
+# Dich hinter den Sprungkasten ducken
+= Duck down behind the vaulting box
+@raetsel r_lauschen21 art=schleichen gibt=f_abgewaehlt21
+# Sitzung in der Turnhalle
+= A meeting in the gym
+Die Klasse berät sich. Sie haben dich nicht bemerkt. Einer vielleicht.
+= The class is holding a meeting. They haven’t noticed you. One of them may have.
+$ art: "belauschen"
+$ ort: "mitte_der_turnhalle"
+$ leute: ["nuri", "carla", "bo"]
+$ schwer: "leicht"
+$ ich: "auf_der_turnbank"
++saetze
+nuri: Nuri hier. Sitzung eröffnet. Die Detektei hat die Brille aufgesetzt.
+= Nuri here. Meeting open. The detective agency has put on the glasses.
+carla: Carla. Dann ist es aus. Dann sagen sie es ihm.
+= Carla. Then it’s all over. They’ll tell him.
+bo: Und was macht er dann? Was hat er denn in seiner Schublade?
+= And what will he do then? What has he got in his drawer?
+nuri: Seine Kündigung. In sehr großen Buchstaben. Fritzi hat sie gesehen, beim Kreidelegen.
+= His letter of resignation. In very big letters. Fritzi saw it when she was putting out the chalk.
+carla: Weil er denkt, wir wählen ihn ab. Wie die damals.
+= Because he thinks we’ll vote him out. Like that lot did back then.
+nuri: Seine allererste Klasse. Auch eine sieben b. Achtundzwanzig zu null. Das hat er uns selbst erzählt, auf dem Wandertag.
+= His very first class. A seven b as well. Twenty-eight to nil. He told us himself, on the school walk.
+bo: Hat er da nicht den ganzen Heimweg nichts mehr gesagt?
+= Didn’t he go the whole way home without saying another word?
++entdeckt
+Carla sieht dich und lacht so laut, dass es von den Ringen zurückkommt. „Wir turnen nur!“, ruft Nuri. Alle fünf machen eine Kniebeuge.
+= Carla sees you and laughs so loudly that it echoes off the rings. “We’re just doing gym!” calls Nuri. All five of them do a knee bend.
+? Bleib hinter dem Sprungkasten und den Matten.
+= Stay behind the vaulting box and the mats.
+! Sie haben nicht nur Angst, dass er es merkt. Sie haben Angst, dass er geht.
+= They aren’t just afraid that he’ll notice. They’re afraid that he’ll leave.
+@fakt f_abgewaehlt21 aussage
+# Vor achtunddreißig Jahren
+= Thirty-eight years ago
+Herrn Kesslers erste Klasse war auch eine sieben b. Sie hat ihn abgewählt, achtundzwanzig zu null. In seiner Schublade liegt eine Kündigung in sehr großen Buchstaben.
+= Mr. Kessler’s first class was a seven b, too. It voted him out, twenty-eight to nil. In his drawer lies a letter of resignation in very big letters.
+
+@ereignis turnen21 wenn=raetsel:r_lauschen21 zu=hinter_dem_kasten
+# Milo turnt
+= Milo does gym
+Die anderen gehen. Milo hängt an der Sprossenwand, mit dem Kopf nach unten. Er wartet, bis die Schwingtür ausgeschwungen hat.
+= The others leave. Milo is hanging from the wall bars, head down. He waits until the swing door has stopped swinging.
+milo: Sie dürfen jetzt fragen. Ich hab ja nichts gesagt. Sie haben ja gelauscht.
+= You can ask now. I haven’t said anything. You eavesdropped.
+ich: Wie macht ihr das den ganzen Tag?
+= How do you keep it up all day?
+milo: Es ist furchtbar anstrengend. Man muss immer denken, bevor man denkt. Mir tut seit drei Wochen der Bauch weh.
+= It’s terribly hard work. You always have to think before you think. I’ve had stomach ache for three weeks.
+Er kommt Sprosse für Sprosse herunter, falsch herum.
+= He comes down bar by bar, the wrong way up.
+milo: Jetzt weiß ich, wie Mama das gemacht hat. Zwölf Jahre! Und ich hab nie was gemerkt. Nur dass sie abends manchmal so leise war.
+= Now I know how Mum did it. Twelve years! And I never noticed a thing. Only that she was sometimes so quiet in the evening.
+milo: Sagen Sie es ihm nicht einfach. Bitte. Finden Sie erst raus, warum die ihn damals nicht mehr wollten. Sonst geht er, und dann waren wir es.
+= Don’t just tell him. Please. Find out first why that class didn’t want him any more. Otherwise he’ll go, and then it was us.
++personen nuri=an_nuris_platz carla=an_carlas_platz bo=an_bos_platz jette=an_jettes_platz milo=an_milos_platz
+
+// ------------------------------------------------------------- Die alte sieben b
+@ziel z_foto21 wenn=ereignis:turnen21 fertig=raetsel:r_foto21
+# Die sieben b von vor achtunddreißig Jahren muss auf einem Klassenfoto sein.
+= Seven b of thirty-eight years ago must be in a class photograph.
+? Alle Klassenfotos hängen im Kartenraum, hinter dem Zimmer der sieben b.
+= All the class photographs are hanging in the map room, behind seven b’s classroom.
+@stelle fotowand21 ort=fotowand_2 wenn=ereignis:turnen21
+# Die alten Klassenfotos
+= The old class photographs
+Neununddreißig Jahrgänge Zahnlücken. In jedem Bild steht rechts ein großer Mann, und in jedem ist sein Haar ein wenig heller. Nur auf dem ersten lacht er mit offenem Mund.
+= Thirty-nine years of missing teeth. In every picture there is a tall man standing on the right, and in every one his hair is a little lighter. Only in the first is he laughing with his mouth wide open.
++griff foto_ab21 raetsel=r_foto21
+# Das erste Foto von der Wand nehmen
+= Take the first photograph off the wall
+@raetsel r_foto21 art=handgriff gibt=f_foto21
+# Sieben b, vor achtunddreißig Jahren
+= Seven b, thirty-eight years ago
+Such das Foto ab, vorn und am Rahmen.
+= Search the photograph and its frame.
+$ handgriff: "nahaufnahme"
+$ grund: "kork"
++fund klassenfoto21 was=foto x=42 y=40 gross=1.7 dreh=-3 sicht=offen
+# Achtundzwanzig Kinder auf einem Dach
+= Twenty-eight children on a roof
+Sie stehen nicht auf dem Schulhof wie alle anderen. Sie stehen oben auf dem Dach, vor einer halben Kuppel aus Blech. Jedes hält einen Pinsel hoch.
+= They aren’t standing in the yard like all the others. They are up on the roof, in front of half a tin dome. Every one of them is holding up a paintbrush.
++fund namen_liste21 was=zettel x=72 y=62 gross=1.1 dreh=7 sicht=offen
+# Die Namen
+= The names
+Eine Liste, sauber mit Tinte. Siebenundzwanzig Namen und eine Zeile, in der nur ein Igel sitzt. Er hat sieben Stacheln.
+= A list, neatly written in ink. Twenty-seven names and one line with nothing on it but a hedgehog. It has seven spines.
++fund farbklecks21 was=fleck x=22 y=72 gross=0.8 farbe=27406e sicht=offen
+# Nachtblau
+= Midnight blue
+Ein Klecks auf dem Rahmen. Damit haben sie die Kuppel gestrichen, von innen.
+= A blob on the frame. It’s what they painted the dome with, on the inside.
++fund rueckseite21 was=durchdruck x=74 y=24 gross=1.0 sicht=lampe
+# Etwas Durchgedrücktes
+= Something pressed through
+Auf dem Karton hat jemand geschrieben, der sehr fest aufdrückt: „Unsere Sternwarte. Eingang nur über Herrn K.“
+= Somebody who presses very hard has written on the cardboard: “Our observatory. Entry only via Mr. K.”
++ding was=pinsel x=48 y=80 gross=0.9 dreh=70
+Ein Pinsel, hart wie ein Ast. Er ist nachtblau bis zum Stiel.
+= A paintbrush as hard as a stick. It is midnight blue right up to the handle.
+? Eines siehst du nur, wenn die Lampe von der Seite kommt.
+= There is one thing you can only see when the lamp shines from the side.
+! Die Sternwarte ist also nicht undicht. Sie ist nur traurig. Und die Luke im Physiksaal führt genau dorthin.
+= So the observatory doesn’t leak. It is only sad. And the hatch in the physics room leads straight to it.
+@fakt f_foto21 ding
+# Siebenundzwanzig Namen und ein Igel
+= Twenty-seven names and a hedgehog
+Die erste sieben b hat mit Herrn Kessler eine Sternwarte auf das Dach gebaut. Auf der Namensliste fehlt ein Kind. Dort sitzt ein Igel mit sieben Stacheln, derselbe wie am Kopierer.
+= The first seven b built an observatory on the roof with Mr. Kessler. One child is missing from the list of names. In its place is a hedgehog with seven spines, the same one as on the copier.
+
+@gespraech holger wenn=!f_foto21
+In der Werkstatt steht ein breiter Mann und leimt ein Stuhlbein. Seine Hände sind gelb bis zu den Handgelenken.
+= In the workshop a broad man is gluing a chair leg. His hands are yellow up to the wrists.
+holger: Vorsicht, Stufe. Ist noch feucht.
+= Mind the step. Still wet.
++thema gelb21 gibt=f_gelb21
+# Sie streichen die Treppen gelb?
+= You’re painting the steps yellow?
+holger: Nur die Kanten. Sieht man besser.
+= Just the edges. Easier to see.
+ich: Hat das jemand bestellt?
+= Did somebody order that?
+Er leimt schneller.
+= He glues faster.
+holger: Es hat keiner was dagegen gesagt.
+= Nobody’s said anything against it.
++thema walter21
+# Walter sagt, Sie sind ein guter Kerl.
+= Walter says you’re a good man.
+Er hält inne. Der Leim tropft auf seinen Schuh.
+= He pauses. Glue drips on to his shoe.
+holger: Was sagt er sonst noch?
+= What else does he say?
+ich: Nichts.
+= Nothing.
+holger: Das ist auch ein guter Kerl.
+= Then he’s a good man, too.
++nichts
+holger: Muss ich mir ansehen. Vielleicht kann man es leimen.
+= I’d have to take a look. Might be possible to glue it.
+Er hämmert. Es ist kein Nagel da, aber er hämmert.
+= He hammers. There is no nail, but he hammers.
+@fakt f_gelb21 aussage amRand
+# Gelbe Kanten
+= Yellow edges
+Herr Matuschek streicht seit den Ferien alle Stufen gelb an, „weil man es besser sieht“. Bestellt hat das niemand.
+= Since the holidays Mr. Matuschek has been painting all the steps yellow, “because it’s easier to see”. Nobody ordered it.
+
+@ziel z_luke21 wenn=f_foto21 fertig=ereignis:luke21
+# Über dem Physiksaal ist die alte Sternwarte. Frag den Hausmeister nach dem Schlüssel.
+= Above the physics room is the old observatory. Ask the caretaker for the key.
+? Er steht in der Werkstatt, unter der Eingangshalle.
+= He is in the workshop, just off the entrance hall.
+? Die Luke ist ganz hinten im Physiksaal.
+= The hatch is right at the back of the physics room.
+@gespraech holger wenn=f_foto21,!ereignis:luke21
+Herr Matuschek sieht das Foto in deiner Hand. Er legt den Pinsel weg, und zwar in den Leim.
+= Mr. Matuschek sees the photograph in your hand. He puts down his paintbrush, right in the glue.
++thema schluessel21 gibt=m_erlaubt21
+# Haben Sie einen Schlüssel für die Luke?
+= Have you got a key to the hatch?
+holger: Verloren. Vor Jahren. Gern.
+= Lost it. Years ago. Gladly.
+ich: Gern?
+= Gladly?
+Er wischt sich die Hände ab. Sie werden davon nur gleichmäßiger gelb.
+= He wipes his hands. It only makes them a more even yellow.
+holger: Ich darf da nicht rauf. Hab ich mir selber verboten. Aber wenn Sie so ein Schloss aufkriegen, dann halt ich Ihnen die Leiter.
+= I’m not allowed up there. I’m the one who forbade it. But if you can get a lock like that open, I’ll hold the ladder for you.
++nichts
+holger: Erst die Leiter. Dann der Rest.
+= Ladder first. Then the rest.
+@stelle luke21 ort=unter_der_luke wenn=m_erlaubt21,!ereignis:luke21
+# Unter der Luke
+= Under the hatch
+Herr Matuschek hält die Leiter so fest, als wollte sie weglaufen. Das Schloss ist rund, schwer und sehr gut geölt. Dafür, dass seit achtunddreißig Jahren niemand hier war, ist es erstaunlich gut geölt.
+= Mr. Matuschek is holding the ladder as tightly as if it wanted to run away. The padlock is round, heavy and very well oiled. Considering that nobody has been here for thirty-eight years, it is astonishingly well oiled.
++griff schloss_luke21 raetsel=r_luke21
+# Das Schloss öffnen
+= Open the lock
+@raetsel r_luke21 art=handgriff gibt=m_luke21
+# Undicht
+= Leaks
+Heb immer nur den Stift, der klemmt.
+= Only ever lift the pin that is stuck.
+$ handgriff: "dietrich"
+$ stifte: 5
+$ schloss: "eisen"
+? Drück langsam und lass los, sobald es klickt.
+= Push slowly and let go as soon as it clicks.
+! Das Schloss springt auf. Herr Matuschek atmet aus, als hätte er es selbst zugehalten.
+= The padlock springs open. Mr. Matuschek breathes out, as if he had been holding it shut himself.
+@ereignis luke21 wenn=m_luke21 zu=am_teleskop
+# Trocken
+= Dry
+Es ist kein Tropfen Wasser da. Nur Staub, und der liegt so glatt, dass du dich entschuldigen möchtest. Über dir ist eine halbe Kugel aus Blech, innen nachtblau. Kinder haben darauf Sterne gemalt. Manche sind so groß wie Apfelsinen.
+= There isn’t a drop of water. Only dust, lying so smooth that you feel like apologising. Above you is half a sphere of tin, midnight blue on the inside. Children have painted stars on it. Some are as big as oranges.
+In der Mitte steht ein Fernrohr auf einem Sockel, mit einem Bettlaken zugedeckt. Es ist mit Kissen gepolstert, damit es nicht friert. Achtundzwanzig Kissen.
+= In the middle a telescope stands on a pillar, covered with a bed sheet. It has been packed round with cushions so that it doesn’t get cold. Twenty-eight cushions.
+Unten hält jemand noch immer die Leiter fest. Er kommt nicht herauf, und er geht auch nicht weg.
+= Down below somebody is still holding the ladder. He doesn’t come up, and he doesn’t go away either.
++personen holger=unter_der_luke
+@ziel z_stern21 wenn=ereignis:luke21 fertig=f_oben21,raetsel:r_scheibe21
+# Hier oben ist seit achtunddreißig Jahren niemand gewesen. Sieh dich um.
+= Nobody has been up here for thirty-eight years. Have a look around.
+? Sieh ins Fernrohr hinein statt hindurch.
+= Look into the telescope instead of through it.
+? Und lies, was am Rand der Sternkarte steht.
+= And read what is written around the edge of the star chart.
+@stelle teleskop21 ort=teleskop wenn=ereignis:luke21
+# Das große Fernrohr
+= The big telescope
+Auf dem Sockel klebt ein Zettel in runder Lehrerschrift: „Regel eins. Schwache Sterne sieht man nur, wenn man danebenschaut. Nie direkt hin! Immer knapp vorbei.“
+= A note in round teacher’s handwriting is stuck to the pillar: “Rule one. You can only see faint stars if you look to one side of them. Never straight at them! Always just past.”
++griff hinein21 gibt=f_oben21
+# In das Rohr hineinsehen
+= Look inside the tube
+Hinter der Linse steckt ein gerolltes Blatt. So versteckt man etwas, das man nicht mehr sehen will und nicht wegwerfen kann. Du rollst es auf. Unten ist es abgeschnitten, gerade und glatt.
+= Behind the lens there is a rolled-up sheet of paper. That is how you hide something you can’t bear to look at and can’t throw away. You unroll it. At the bottom it has been cut off, straight and smooth.
+@fakt f_oben21 schrift
+# Die obere Hälfte
+= The top half
+Der Brief der ersten sieben b. Die untere Hälfte fehlt. Der Schnitt ist gerade und glatt. Solche Schnitte kennst du.
+= The letter from the first seven b. The bottom half is missing. The cut is straight and smooth. You know cuts like that.
+- Sehr geehrter Herr Kessler,
+= Dear Mr. Kessler,
+- die Klasse sieben b hat abgestimmt.
+= class seven b has taken a vote.
+- Das Ergebnis ist achtundzwanzig zu null.
+= The result is twenty-eight to nil.
+- Wir wollen Sie nicht mehr als Klassenlehrer
+= We no longer want you as our form teacher
+@stelle sternkarte21 ort=sternkarte_2 wenn=ereignis:luke21
+# Die Sternkarte der Klasse
+= The class’s star chart
+Achtundzwanzig Sterne, an jedem steht ein Name. Ingrid, Klaus, zweimal Thomas. An einem steht keiner. Dort ist ein Igel, auf den Hinterbeinen, und sieht hinauf.
+= Twenty-eight stars with a name beside each. Ingrid, Klaus, two Thomases. There is no name at one of them. Instead there is a hedgehog on its hind legs, looking up.
+Um den Rand läuft eine Zeile aus Buchstaben, die kein Wort ergeben. Daneben hängt eine Drehscheibe aus Pappe.
+= A line of letters that don’t make any words runs around the edge. Next to it hangs a cardboard disc that can be turned.
++griff scheibe21 raetsel=r_scheibe21
+# Die Pappscheibe drehen
+= Turn the cardboard disc
+@raetsel r_scheibe21 art=scheibe gibt=f_traeger21
+# Geheimschrift der sieben b
+= Seven b’s secret writing
+Auf der Scheibe steht: „Schlüssel: so viele Stacheln, wie der Igel hat.“ Drehe, bis Wörter daraus werden.
+= On the disc it says: “Key: as many spines as the hedgehog has.” Turn it until it makes words.
+$ schluessel: 7
++klartext
+DER IGEL BRINGT IHM DEN BRIEF
+= THE HEDGEHOG IS TAKING HIM THE LETTER
+? Der Igel vom Kopierer, vom Foto und von der Karte ist immer derselbe. Zähl nach.
+= The hedgehog from the copier, the photograph and the chart is always the same one. Count.
+? Sieben Plätze weiter.
+= Seven places along.
+! Unten rutscht ein Fuß von der Leiter. Du hast es laut gelesen.
+= Down below a foot slips off the ladder. You read it out loud.
+@fakt f_traeger21 schrift
+# Der Igel war der Bote
+= The hedgehog was the messenger
+Die Klasse hat den Brief dem Kind mitgegeben, das „Igel“ hieß. Als er bei Herrn Kessler ankam, war es nur noch ein halber.
+= The class gave the letter to the child they called “Hedgehog”. By the time it reached Mr. Kessler there was only half of it left.
+- Der Igel bringt ihm den Brief.
+= The hedgehog is taking him the letter.
+
+@ziel z_igel21 wenn=f_traeger21 fertig=f_zettel21,f_heft21
+# Der Igel malt noch immer. Wo in der Schule hast du ihn schon gesehen? Sieh in der Werkstatt nach.
+= The hedgehog is still drawing. Where in the school have you seen it before? Have a look in the workshop.
+? Sieh dir die Pinnwand mit den Reparaturzetteln an.
+= Look at the pinboard with the repair notes.
+? Auf dem Tisch beim Sessel liegen Hefte.
+= There are some exercise books on the table by the armchair.
+@stelle zettelwand21 ort=zettelwand wenn=f_traeger21
+# Die Reparaturzettel
+= The repair notes
+Links hängen die Bitten der Lehrer, lauter Buchstaben. Rechts hängen die Antworten, lauter Bilder. Eine Klinke mit Pflaster. Ein Heizkörper mit Schal. Ein Fenster, das wieder lacht.
+= On the left are the teachers’ requests, all in letters. On the right are the answers, all in pictures. A door handle with a plaster. A radiator with a scarf. A window that is smiling again.
++griff unterschrift21 gibt=f_zettel21
+# Nach der Unterschrift sehen
+= Look at the signature
+Unter jeder Zeichnung sitzt ein Igel. Sieben Stacheln und eine Nase. Neunzehn Jahre Reparaturen, und nirgends steht ein Name.
+= Under every drawing sits a hedgehog. Seven spines and a nose. Nineteen years of repairs, and not one name anywhere.
+@stelle lesetisch21 ort=hausmeistertisch wenn=f_traeger21
+# Der Tisch mit den Heften
+= The table with the exercise books
+Neunzehn Schulhefte, sauber gestapelt. Auf dem untersten steht: „Mittwoch.“ Auf allen anderen auch.
+= Nineteen exercise books in a neat pile. On the bottom one it says: “Wednesday.” On all the others, too.
++griff heft21 gibt=f_heft21
+# Das unterste Heft aufschlagen
+= Open the bottom one
+Auf der ersten Seite steht eine einzige Adresse, zwanzigmal. Die Buchstaben fallen übereinander wie Kinder auf dem Eis. Auf der letzten Seite steht sie gerade. Daneben ist ein Häkchen, und das kennst du. So hakt nur ein Mensch ab, der vierzig Jahre lang Briefe ausgetragen hat.
+= On the first page there is one single address, twenty times over. The letters are falling over each other like children on ice. On the last page it stands up straight. Beside it is a tick, and you know that tick. Only somebody who delivered letters for forty years ticks things off like that.
+@fakt f_zettel21 schrift
+# Ein Hausmeister, der nur zeichnet
+= A caretaker who only draws
+Herr Matuschek beantwortet jeden Reparaturzettel mit einem Bild. Statt zu unterschreiben, malt er einen Igel mit sieben Stacheln.
+= Mr. Matuschek answers every repair note with a picture. Instead of signing it he draws a hedgehog with seven spines.
+@fakt f_heft21 schrift
+# Neunzehn Hefte voller Mittwoche
+= Nineteen books full of Wednesdays
+In der Werkstatt hat jemand als Erwachsener lesen und schreiben gelernt, mit Adressen. Die Häkchen sind von Walter.
+= Somebody learned to read and write in the workshop as a grown-up, using addresses. The ticks are Walter’s.
+
+@gespraech walter wenn=!ereignis:walter21
+Walter sortiert am Schwarzen Brett die Schulpost. Er braucht dafür dreimal so lange wie sonst.
+= Walter is sorting the school post by the noticeboard. It is taking him three times as long as usual.
+walter: Ich warte nur. Vielleicht muss ja noch was zugestellt werden.
+= I’m only waiting. There may be something else to deliver.
++thema guter_kerl21
+# Woher kennst du den Hausmeister?
+= How do you know the caretaker?
+walter: Von mittwochs.
+= From Wednesdays.
+ich: Und was macht ihr mittwochs?
+= And what do you do on Wednesdays?
+walter: Das ist Postgeheimnis.
+= That’s confidential. Post office rules.
++thema heft_w21 wenn=f_heft21 gibt=f_mittwoch21
+# Ich habe das unterste Heft gesehen.
+= I’ve seen the bottom exercise book.
+Walter setzt seine Dienstmütze ab. Das tut er sonst nur bei Beerdigungen und bei Suppe.
+= Walter takes off his cap. He normally only does that at funerals and for soup.
+walter: Vor neunzehn Jahren hab ich ihm ein Einschreiben gebracht. Er sollte unterschreiben. Er hat einen Igel gemalt. Ich hab gesagt: Das gilt nicht. Und da hat er angefangen zu weinen, so ein großer Mann.
+= Nineteen years ago I brought him a recorded letter. He had to sign for it. He drew a hedgehog. I said, that doesn’t count. And he started crying, a big man like him.
+walter: Einunddreißig war er. Ich hab gesagt: Mittwochs bin ich um vier fertig.
+= He was thirty-one. I said, on Wednesdays I’m finished by four.
+Er setzt die Mütze wieder auf.
+= He puts his cap back on.
+walter: Mehr sag ich nicht. Den Rest muss er dir selber vorlesen.
+= That’s all I’m saying. The rest he’ll have to read to you himself.
++nichts
+walter: Steht da ein Name drauf? Sonst kann ich es nicht zustellen.
+= Is there a name on it? Otherwise I can’t deliver it.
+walter: Da musst du den Empfänger fragen.
+= You’ll have to ask the recipient.
+@fakt f_mittwoch21 aussage amRand
+# Mittwochs um vier
+= Wednesdays at four
+Walter hat dem Hausmeister das Lesen beigebracht, neunzehn Jahre lang, jeden Mittwoch nach der Tour. Angefangen hat es mit einem Einschreiben und einem Igel.
+= Walter taught the caretaker to read, for nineteen years, every Wednesday after his round. It began with a recorded letter and a hedgehog.
+
+@ziel z_holger21 wenn=f_zettel21,f_heft21,f_oben21 fertig=verhoer:v_holger21
+# Herr Matuschek steht noch immer unter der Luke. Sprich mit ihm über den Igel.
+= Mr. Matuschek is still standing under the hatch. Talk to him about the hedgehog.
+? Er ist im Physiksaal, bei der Leiter.
+= He is in the physics room, by the ladder.
+? Du hast die Zettel, die Hefte und den Kopierer gesehen.
+= You have seen the notes, the exercise books and the copier.
+@verhoer v_holger21 person=holger wenn=f_zettel21,f_heft21,f_oben21,f_traeger21 gibt=f_streifen21 geduld=5
+# Der Mann an der Leiter
+= The man by the ladder
++runde
+? Wer kopiert nachts, und warum so groß?
+= Who does the copying at night, and why so big?
+holger: Die Leiter wackelt. Muss ich leimen. Haben Sie da oben was angefasst?
+= The ladder’s wobbly. Needs gluing. Did you touch anything up there?
+++satz bricht=f_dreifach21
+# Am Kopierer war ich nicht.
+= I haven’t been near the copier.
+> holger: Der ist für Lehrer. Ich mach nur den Papierstau weg.
+= It’s for teachers. I only clear the paper jams.
+! holger: Gelb. … Die Farbe kriegt man einfach nicht ab. Ja. Ich kopier ihm nachts alles groß. Alles, was in seinem Fach liegt. Da war wohl auch das Lösungsblatt dabei.
+= Yellow. … That paint just won’t come off. Yes. At night I copy everything big for him. Everything in his pigeonhole. I suppose the answer sheet was in there, too.
+++satz
+# Die Leiter hält noch.
+= The ladder will hold.
+> holger: Die hält, solange ich dran bin.
+= It’ll hold as long as I’m on the end of it.
+++satz
+# Ich streiche die Stufen, weil noch Farbe da ist.
+= I’m painting the steps because there’s paint left over.
+> holger: Vierzig Eimer. Falsch bestellt. Hab mich beim Bestellen vermalt.
+= Forty tins. Wrong order. I drew it wrong on the form.
++runde
+? Auf den Reparaturzetteln steht nie ein Wort von ihm.
+= There is never a word from him on the repair notes.
+holger: Einer muss ihm ja helfen. Ich hab’s als Erster gemerkt. Er hat mich gegrüßt, da war ich noch gar nicht um die Ecke.
+= Somebody has to help him. I was the first to notice. He said good morning to me before I’d even come round the corner.
+++satz
+# Mir ist es aufgefallen, weil er so freundlich zu meinem Besen war.
+= I noticed because he was so nice to my broom.
+> holger: Der hat noch nie so viel Lob gekriegt.
+= It’s never had so much praise.
+++satz bricht=f_zettel21
+# Ich weiß nicht, wie es ist, wenn man etwas versteckt.
+= I don’t know what it’s like to hide something.
+> holger: Ich hab nichts zu verstecken. Steht alles auf meinen Zetteln.
+= I’ve got nothing to hide. It’s all on my notes.
+! holger: Da steht nichts. Stimmt. Da steht kein einziges Wort. … Bis ich einunddreißig war, hab ich gemalt. Immer hatte ich grade die Brille nicht dabei. Ich hab gar keine Brille.
+= There’s nothing on them. True. Not one single word. … Until I was thirty-one I drew things. I’d always just left my glasses somewhere. I haven’t even got any glasses.
+++satz
+# Zeichnen geht schneller als Schreiben.
+= Drawing is quicker than writing.
+> holger: Ein Fenster malt man in vier Strichen. Schreiben Sie das mal!
+= You can draw a window in four strokes. Try writing it!
++runde
+? Wer sollte Herrn Kessler damals den Brief bringen?
+= Who was supposed to take Mr. Kessler the letter back then?
+holger: Und das da oben, das geht mich nichts an. Das war eine andere Klasse.
+= And what’s up there is no business of mine. That was a different class.
+++satz
+# Oben ist es trocken. Das weiß ich.
+= It’s dry up there. I know that much.
+> holger: Von außen, vom Dach. Ich guck da nur, dass kein Regen reinkommt.
+= From outside, from the roof. I just make sure the rain doesn’t get in.
+++satz bricht=f_traeger21
+# Den Brief habe ich nie gesehen.
+= I never saw that letter.
+> holger: Was für einen Brief?
+= What letter?
+! holger: Den Spruch hat Ingrid gemalt. … Ich hatte ihn in der Hand. Einen Abend lang. Ich war der Igel. Meine Haare standen so ab.
+= It was Ingrid who painted that line. … I had it in my hands. For one evening. I was Hedgehog. My hair used to stick up like that.
+++satz
+# Herr Kessler war mein bester Lehrer.
+= Mr. Kessler was the best teacher I ever had.
+> holger: Das können Sie aufschreiben. Mit meinem Namen.
+= You can write that down. With my name.
++falsch
+holger: Da müssen Sie woanders klopfen. Das ist eine tragende Wand.
+= You’ll have to knock somewhere else. That’s a load-bearing wall.
+holger: Passt nicht. Falsches Gewinde.
+= Doesn’t fit. Wrong thread.
++abbruch
+Er geht die Leiter leimen und kommt mit einem Tee für dich zurück. „Noch mal von vorn“, sagt er. „Ich lauf ja nicht weg.“
+= He goes off to glue the ladder and comes back with a cup of tea for you. “Let’s start again,” he says. “I’m not running away.”
++ende
+Er setzt sich auf die unterste Sprosse. Für einen Moment ist er zwölf.
+= He sits down on the bottom rung. For a moment he is twelve.
+holger: Jeder hatte einen Satz druntergeschrieben. Siebenundzwanzig schöne Sätze. Und dann meiner. Mit sieben Fehlern. Ich konnt es sehen, dass es falsch ist. Nur nicht, wo.
+= Everybody had written a sentence at the bottom. Twenty-seven lovely sentences. And then mine. With seven mistakes in it. I could see that it was wrong. Just not where.
+holger: Am Abend hab ich meine Oma besucht, im Haus am Hang. Auf dem Flur saß eine Frau mit einer Brille, die nicht schlafen konnte. Die hat den Brief gelesen, ganz langsam. Und dann hat sie gefragt: „Möchtest du, dass die untere Hälfte wegbleibt?“
+= That evening I went to see my gran, in Hillside House. In the corridor sat a woman with glasses who couldn’t sleep. She read the letter, very slowly. And then she asked me, “Would you like the bottom half left out?”
+Er dreht einen Schraubenzieher zwischen den gelben Fingern.
+= He turns a screwdriver over between his yellow fingers.
+holger: Ich hab genickt. Ich dachte, dann fehlt nur mein Satz. Ich konnt ja nicht lesen, was oben übrig bleibt.
+= I nodded. I thought it would just be my sentence that was missing. I couldn’t read what was left at the top, could I?
+ich: Und wann haben Sie es gelesen?
+= And when did you read it?
+holger: Vor sieben Jahren kam das hier mit der Post. Der erste Brief, den ich ganz allein aufgemacht hab. Und dann ist da ein Bild drauf. Mein eigenes.
+= Seven years ago this came in the post. The first letter I ever opened all by myself. And then there’s a picture on it. My own.
+@fakt f_streifen21 schrift bleibt
+# Der Streifen mit dem Igel
+= The strip with the hedgehog
+Aus Buch zweiundsechzig, mit Zähnen an einer Seite. Holger Matuschek war zwölf und konnte nicht schreiben. Er wollte nur seinen eigenen Satz weglassen, wegen der sieben Fehler.
+= From book sixty-two, with teeth along one edge. Holger Matuschek was twelve and couldn’t write. He only wanted his own sentence left out, because of the seven mistakes.
+- Wem: Ambros Kessler
+= Whose: Ambros Kessler
+- Von wem: ein Igel, mit Bleistift gemalt
+= Who from: a hedgehog, drawn in pencil
+
+// ============================================================= Dritter Akt: Was ich nicht kann
+@ereignis walter21 wenn=verhoer:v_holger21 gibt=f_umschlag21 zu=am_versuchstisch
+# Zwanzig Minuten hin, zwanzig zurück
+= Twenty minutes there, twenty minutes back
+In der Doppeltür steht Walter. Wie lange schon, lässt sich an der Post erkennen. Sie ist sehr gut sortiert.
+= Walter is standing in the double doors. You can tell from the post how long he has been there. It is very well sorted.
+walter: Zweiundsechzig. Das liegt in der Brückenstraße, drittes Regal. Holger, wenn du sagst, ich soll, dann hol ich’s.
+= Sixty-two. That’s in Bridge Street, third shelf. Holger, if you tell me to, I’ll fetch it.
+holger: Und wenn da steht, dass er weg soll?
+= And if it says he’s got to go?
+walter: Dann bring ich’s trotzdem. Halbe Briefe trag ich nicht aus.
+= Then I’ll bring it all the same. I don’t deliver half letters.
+Der Hausmeister nickt. Walter nimmt sich das kleinste Rad vom Fahrradständer, weil es als Einziges nicht abgeschlossen ist. Man sieht ihn noch lange. Seine Knie sind höher als der Lenker.
+= The caretaker nods. Walter takes the smallest bike from the rack because it is the only one that isn’t locked. You can see him for a long time. His knees are higher than the handlebars.
+Die vierte Stunde vergeht. In der fünften kommt er zurück, mit einem Umschlag aus braunem Papier. Er gibt ihn nicht dir. Er gibt ihn Herrn Matuschek.
+= The fourth lesson goes by. During the fifth he comes back with an envelope of brown paper. He doesn’t give it to you. He gives it to Mr. Matuschek.
+Der macht ihn auf und liest. Seine Lippen bewegen sich mit, Wort für Wort. Einmal geht er mit dem Finger eine Zeile zurück. Dann setzt er sich auf eine Physikbank und sieht aus dem Fenster.
+= He opens it and reads. His lips move with every word. Once his finger goes back a line. Then he sits down on one of the benches and looks out of the window.
+ich: Was steht da?
+= What does it say?
+holger: Das les ich vor. Ich. Laut. Und vorher sag ich’s keinem.
+= I’ll read it out. Me. Aloud. And I’m not telling anybody before that.
+Du siehst nach oben. Die Luke steht offen, und jemand geht dort hin und her.
+= You look up. The hatch is open, and somebody is walking up and down there.
+holger: Er ist rauf. Vor einer Viertelstunde. Dreizehn Sprossen, ganz ohne Tasten. Die weiß er noch.
+= He’s gone up. A quarter of an hour ago. Thirteen rungs, without feeling for them at all. He still knows them.
++personen kessler=an_der_kurbel holger=an_der_physikbank walter=am_skelett prange=am_lehrertisch sandig=hinter_dem_direktorpult yildiz=am_versuchstisch
+@fakt f_umschlag21 ding
+# Der Umschlag aus der Brückenstraße
+= The envelope from Bridge Street
+Walter hat die untere Hälfte geholt. Herr Matuschek hat sie gelesen, ganz allein. Er will sie vorlesen, laut und vor allen. Was darin steht, sagt er nicht.
+= Walter has fetched the bottom half. Mr. Matuschek has read it, all by himself. He wants to read it out, aloud and in front of everybody. He won’t say what is in it.
+
+@ziel z_oben21 wenn=ereignis:walter21 fertig=raetsel:r_kessler21
+# Herr Kessler ist in der Sternwarte. Geh zu ihm hinauf.
+= Mr. Kessler is in the observatory. Go up to him.
+? Durch die Luke im Physiksaal. Die Leiter wackelt nicht mehr.
+= Through the hatch in the physics room. The ladder isn’t wobbly any more.
+? Frag ihn nach seiner Regel für schwache Sterne. Dann setz dich auf den Hocker neben ihn.
+= Ask him about his rule for faint stars. Then sit down on the stool next to him.
+@gespraech kessler wenn=ereignis:walter21,!raetsel:r_kessler21
+Er steht an der Kurbel und fährt mit der Hand über das Blech. Seine Finger finden einen gemalten Stern und bleiben darauf liegen.
+= He is standing by the crank and running his hand over the tin. His fingers find a painted star and come to rest on it.
+kessler: Es riecht noch genauso. Nach Farbe, Staub und Apfelsaft. Einer hat immer verschüttet.
+= It still smells the same. Of paint, dust and apple juice. There was always one who spilled some.
++thema regel21
+# „Schwache Sterne sieht man nur, wenn man danebenschaut.“
+= “You can only see faint stars if you look to one side of them.”
+kessler: Das stimmt wirklich. In der Mitte ist das Auge im Dunkeln blind. Am Rand sieht es viel besser. Ich habe es ihnen beigebracht. Damals war es noch ein Trick.
+= It’s quite true. In the dark the middle of the eye is blind. At the edge it sees much better. I taught them that. Back then it was only a trick.
++nichts
+kessler: Setzen Sie sich doch. Da muss ein Hocker sein. Zwei Schritte links, wenn ihn keiner verrückt hat.
+= Do sit down. There should be a stool. Two steps to the left, if nobody has moved it.
+@stelle hocker21 ort=sternhocker wenn=thema:kessler_regel21,!raetsel:r_kessler21
+# Der Hocker neben dem Fernrohr
+= The stool beside the telescope
+Er steht genau da, wo er vor achtunddreißig Jahren stand. Herr Kessler hat sich auf die Deckenkiste gesetzt und wartet, bis man hört, dass du sitzt.
+= It stands exactly where it stood thirty-eight years ago. Mr. Kessler has sat down on the blanket chest and is waiting until he can hear that you are seated.
++griff setzen21 raetsel=r_kessler21
+# Dich setzen und zuhören
+= Sit down and listen
+@raetsel r_kessler21 art=handgriff gibt=f_einzige21
+# Unter der Blechkuppel
+= Under the tin dome
+Er redet nicht gern darüber. Lass ihm Zeit.
+= He doesn’t like talking about it. Give him time.
+$ handgriff: "befragen"
+$ person: "kessler"
++ton miene=misstrauisch
+Sie haben die Luke aufgemacht. Warum?
+= You’ve opened the hatch. Why?
+++antwort gut=2 miene=freundlich
+# „Sie ist gar nicht undicht.“
+= “It doesn’t leak at all.”
+„Nein“, sagt er. „Undicht war ich.“ Er lächelt ein wenig, knapp an dir vorbei.
+= “No,” he says. “I was the one who leaked.” He smiles a little, just past you.
+++antwort gut=1 miene=ruhig
+# „Herr Matuschek hat die Leiter gehalten.“
+= “Mr. Matuschek held the ladder.”
+„Holger“, sagt er. „Der hält hier alles, seit neunzehn Jahren. Ich frage mich manchmal, wer ihn hält.“
+= “Holger,” he says. “He’s been holding everything up here for nineteen years. I sometimes wonder who holds him up.”
+++antwort gut=0 miene=aergerlich
+# „Weil Sie nichts mehr sehen.“
+= “Because you can’t see any more.”
+Er steht auf, sofort. „Ich sehe sehr gut“, sagt er zu dem Fernrohr. Es dauert, bis er sich wieder setzt.
+= He stands up at once. “I can see perfectly well,” he says to the telescope. It takes a while before he sits down again.
++gesicht
+++satz miene=freundlich
+Die Klasse ist wunderbar aufmerksam in diesem Jahr.
+= The class is wonderfully attentive this year.
+++satz miene=ruhig verrat=traurig
+In meiner Schublade ist nur Kreide.
+= There’s nothing but chalk in my drawer.
+++satz miene=ruhig
+Aufgabe fünf war mein Fehler, das habe ich gesagt.
+= Question five was my mistake, I’ve said so.
+! „Eine Kündigung“, sagt er. „Ich habe sie dreimal geschrieben. Zweimal davon über den Rand hinaus, auf den Tisch.“
+= “A letter of resignation,” he says. “I’ve written it three times. Twice I went over the edge, on to the desk.”
++schweigen miene=traurig sekunden=7
+Wissen Sie, was eine Klasse macht, wenn sie so etwas merkt?
+= Do you know what a class does when it notices something like that?
+- Es wird hier oben wirklich schnell kühl.
+= It really does get cold quickly up here.
+- Haben Sie den Saturn schon einmal gesehen?
+= Have you ever seen Saturn?
+- Ich glaube, es klingelt gleich.
+= I think the bell is about to ring.
+! „Der Saturn, ja“, sagt er erleichtert und redet eine Weile über Ringe. Dann ist er mit den Ringen fertig.
+= “Saturn, yes,” he says with relief and talks about rings for a while. Then he has run out of rings.
+> „Sie stimmt ab“, sagt er. „Achtundzwanzig zu null. Und dann malen sie einem noch einen sehr schönen Umschlag. Ich möchte diesmal gehen, bevor sie die Hand heben müssen.“
+= “It takes a vote,” he says. “Twenty-eight to nil. And then they even paint you a very beautiful envelope. This time I’d like to leave before they have to put their hands up.”
++ende
+In diesem Haus kann jeder, was er können muss. Ich bin der Einzige, der etwas versteckt.
+= In this building everybody can do what they need to be able to do. I’m the only one who’s hiding something.
+@fakt f_einzige21 aussage
+# „Ich bin der Einzige, der etwas versteckt“
+= “I’m the only one who’s hiding something”
+Herr Kessler will kündigen, bevor die Klasse es merkt. Er glaubt, in dieser Schule habe sonst niemand ein Geheimnis. Du warst heute schon in fünf Zimmern und weißt es besser.
+= Mr. Kessler wants to resign before the class notices. He believes that nobody else in this school has a secret. You have been in five rooms today and know better.
+
+// ------------------------------------------------------------- Mensa
+@gespraech olejnik wenn=!f_einzige21
+Hinter der Ausgabe steht eine Frau mit Haarnetz und zeigt mit dem Kochlöffel auf einen Topf.
+= Behind the counter stands a woman in a hairnet, pointing at a pot with her wooden spoon.
+olejnik: Raten Sie mal, was es heute gibt!
+= Have a guess what there is today!
++thema raten21 gibt=f_raten21
+# Linsensuppe?
+= Lentil soup?
+olejnik: Riecht es so?
+= Does it smell like that?
+ich: Ja. Und ein bisschen angebrannt.
+= Yes. And a little burnt.
+Sie zieht den Topf sofort vom Herd. Dann sieht sie dich an, eine Sekunde zu lang.
+= She takes the pot off the stove at once. Then she looks at you, one second too long.
+olejnik: Fünf Punkte. Die Kinder kriegen für so was Nachtisch. Die sind sehr gut. Die riechen einfach alles.
+= Five points. The children get pudding for that. They’re very good. They can smell simply everything.
++thema kuchen_o21
+# Ich habe Kuchen mitgebracht.
+= I’ve brought some cake.
+olejnik: Zwei Bleche! Gott sei Dank mit Schild. Ich stell ihn kalt. Sechste Stunde?
+= Two trays! And with a label, thank heavens. I’ll put it somewhere cool. Sixth lesson?
+ich: Nach dem Gong. Hoffentlich.
+= After the gong. I hope.
++nichts
+olejnik: Dazu müsste ich erst mal kosten.
+= I’d have to taste that first.
+olejnik: Raten Sie ruhig noch mal!
+= Do have another guess!
+@fakt f_raten21 aussage amRand
+# Raten Sie mal!
+= Have a guess!
+Frau Olejnik lässt alle raten, was im Topf ist. Dass die Suppe angebrannt war, hat sie erst von dir erfahren.
+= Mrs. Olejnik lets everybody guess what is in the pot. She only found out from you that the soup had burnt.
+@ziel z_dose21 wenn=f_einzige21 fertig=raetsel:r_dose21
+# Er denkt, er sei der Einzige. Wer in dieser Schule versteckt noch etwas? Frag jemanden, der alle kennt.
+= He thinks he is the only one. Who else in this school is hiding something? Ask somebody who knows everyone.
+? Zum Essen kommen alle. Geh in die Mensa.
+= Everybody comes to eat. Go to the canteen.
+? Bei der Ausgabe mit dem Nachtisch steht eine Dose.
+= There is a tin on the counter next to the pudding.
+@gespraech olejnik wenn=f_einzige21,!ereignis:brett21
+Frau Olejnik wischt eine Stelle, die schon lange sauber ist.
+= Mrs. Olejnik is wiping a spot that has been clean for a long time.
++thema einzige21 gibt=f_dose21
+# Herr Kessler glaubt, er ist hier der Einzige, der etwas versteckt.
+= Mr. Kessler believes he’s the only one here who’s hiding something.
+Sie lacht. Dann hört sie auf und stützt sich auf den Kochlöffel.
+= She laughs. Then she stops and leans on her wooden spoon.
+olejnik: Der arme Mann. Wissen Sie, was das da ist?
+= The poor man. Do you know what that is?
+Neben dem Nachtisch steht eine alte Teedose mit einem Schlitz im Deckel. „Trinkgeld“ steht darauf. Es klappert kein bisschen.
+= Next to the pudding stands an old tea tin with a slot in its lid. “Tips,” it says. It doesn’t rattle in the least.
+olejnik: Da ist noch nie ein Cent reingekommen. Aber Zettel. Den ersten hab ich selbst geschrieben, vor vier Jahren, weil ich es irgendwem sagen musste. Am nächsten Tag lag ein zweiter drin.
+= There’s never been a penny in it. But there have been notes. I wrote the first one myself, four years ago, because I had to tell somebody. The next day there was a second one in it.
+ich: Darf ich?
+= May I?
+olejnik: Unterschrieben hat keiner. Aber Sie haben ja heute schon alle getroffen.
+= Nobody has signed. But then you’ve met them all today.
++nichts
+olejnik: Erst die Dose. Dann reden wir weiter.
+= The tin first. Then we’ll talk.
+@fakt f_dose21 ding
+# Trinkgeld ohne Geld
+= Tips without money
+In Frau Olejniks Dose liegen seit vier Jahren Zettel. Wer in dieser Schule etwas nicht kann, schreibt es auf und wirft es ein, ohne Namen.
+= There have been notes in Mrs. Olejnik’s tin for four years. Anybody in this school who can’t do something writes it down and drops it in, without a name.
+@stelle dose21 ort=ausgabe_3 wenn=f_dose21
+# Die Trinkgelddose
+= The tip tin
+Fünf Zettel, viermal gefaltet. Einer ist gar nicht beschrieben, sondern bemalt.
+= Five notes, folded four times. One of them has no writing on it at all, only a drawing.
++griff zettel_dose21 raetsel=r_dose21
+# Die fünf Zettel ihren Leuten zuordnen
+= Match the five notes to their owners
+@raetsel r_dose21 art=gitter gibt=f_fuenf21
+# Was ich nicht kann
+= What I can’t do
+Fünf Zettel ohne Namen. Du warst heute in jedem Zimmer. Wer hat was geschrieben?
+= Five notes with no names. You have been in every room today. Who wrote what?
++links
+Frau Doktor Sandig
+= Dr. Sandig
+Herr Prange
+= Mr. Prange
+Frau Yildiz
+= Miss Yildiz
+Frau Olejnik
+= Mrs. Olejnik
+Herr Matuschek
+= Mr. Matuschek
++rechts
+„Kein einziger bleibt hängen. Und sie wachsen.“
+= “Not one of them sticks. And they keep growing.”
+„Ich stehe in der zweiten Reihe und tue nur so.“
+= “I stand in the second row and only pretend.”
+„Zweimal links, dann die Heizung. Jeden Tag.“
+= “Left, left again, then the boiler. Every day.”
+„Rosen, Käse, heiße Suppe. Alles dasselbe: nichts.“
+= “Roses, cheese, hot soup. All the same: nothing.”
+Ein Tier mit Stacheln, das ein Buch verkehrt herum hält.
+= An animal with spines, holding a book upside down.
++hinweise
+Eine nennt siebenhundertvierzig Leute „mein Lieber“.
+= One of them calls seven hundred and forty people “my dear fellow”.
+Einer singt sehr diszipliniert.
+= One of them sings with great discipline.
+Eine hat einen Lageplan, der an den Falten durchsichtig ist.
+= One of them has a plan that has gone transparent along the folds.
+Eine fragt jeden, was es heute gibt, und hört genau zu.
+= One of them asks everybody what there is today and listens very carefully.
+Einer beantwortet alles mit einem Bild.
+= One of them answers everything with a picture.
+? Was kann sich eine Direktorin nicht merken?
+= What can a head teacher not remember?
+? Wer merkt nicht, dass die Suppe anbrennt?
+= Who doesn’t notice that the soup is burning?
+! Fünf Zimmer, fünf Geheimnisse. Und du wettest, dass jedes davon längst jemand gemerkt hat und nett war.
+= Five rooms, five secrets. And you would bet that somebody noticed every one of them long ago and was kind about it.
+@fakt f_fuenf21 gedanke
+# Fünf, die auch etwas nicht können
+= Five others who can’t do something
+Die Direktorin vergisst jeden Namen. Herr Prange kann nicht singen, Frau Yildiz findet kein Zimmer, Frau Olejnik riecht nichts. Der Hausmeister konnte nicht lesen. Herr Kessler ist alles, nur nicht der Einzige.
+= The head forgets every name. Mr. Prange can’t sing, Miss Yildiz can’t find any room, Mrs. Olejnik can’t smell. The caretaker couldn’t read. Mr. Kessler is many things, but he isn’t the only one.
+
+@ereignis brett21 wenn=f_fuenf21 zu=am_schwarzen_brett
+# Zettel mit Namen
+= Notes with names
+Du musst niemanden überreden. Frau Olejnik nimmt die Dose unter den Arm und geht los, quer durch die Halle. Unterwegs klopft sie an vier Türen, mit dem Kochlöffel.
+= You don’t have to persuade anybody. Mrs. Olejnik tucks the tin under her arm and sets off across the hall. On the way she knocks at four doors with her wooden spoon.
+Am Schwarzen Brett hängt sie den Lehrerchor ab, die Fundsachen und einen Aushang über Aushänge. Dann nimmt sie eine Reißzwecke.
+= At the noticeboard she takes down the staff choir, the lost property and a notice about notices. Then she picks up a drawing pin.
+olejnik: Teresa Olejnik. Ich rieche nichts. Seit vier Jahren. Mein Gulasch mach ich aus dem Gedächtnis.
+= Teresa Olejnik. I can’t smell anything. Not for four years. I make my goulash from memory.
+Es ist sehr still. Dann räuspert sich jemand in Weinrot.
+= It is very quiet. Then somebody in wine red clears her throat.
+sandig: Sandig. Margarethe. Ich kann mir keine Namen merken, mein Lie… meine Damen und Herren. Keinen einzigen. Nicht einmal Ihren, und wir arbeiten seit elf Jahren zusammen.
+= Sandig. Margarethe. I can’t remember names, my dear fell… ladies and gentlemen. Not a single one. Not even yours, and we’ve been working together for eleven years.
+prange: Volker.
+= Volker.
+sandig: Sehen Sie. Das hätte ich nie geraten.
+= You see. I’d never have guessed.
+Herr Prange nimmt den Löffel aus der Tasse, die er immer noch hält.
+= Mr. Prange takes the spoon out of the cup he is still holding.
+prange: Canto. Das heißt: ich singe. Es ist gelogen.
+= Canto. That means: I sing. It’s a lie.
+yildiz: Aylin Yildiz. Ich weiß nicht, wo ich bin. Ich weiß nur, dass es nett ist.
+= Aylin Yildiz. I don’t know where I am. I only know that it’s nice.
+Als Letzter kommt Herr Matuschek. Er hat keinen fertigen Zettel. Er schreibt ihn erst, gegen die Wand, und alle warten. Es sind zwei Wörter, sein Vorname und sein Nachname. Den Igel lässt er weg.
+= Mr. Matuschek comes last. He hasn’t got a note ready. He writes it there and then, against the wall, and everybody waits. It is two words, his first name and his surname. He leaves out the hedgehog.
+holger: Den Rest les ich gleich vor.
+= I’ll read the rest out in a minute.
+Walter hängt „Schwimmen, elf Züge“ dazu. Dann sehen alle dich an. Es sind noch leere Zettel da.
+= Walter adds “Swimming, eleven strokes”. Then they all look at you. There are still some blank notes left.
++wahl
+# Was schreibst du auf deinen Zettel?
+= What do you write on your note?
+++option aufhoeren gibt=g_zb_zettel_aufhoeren
+# „Ich kann nicht aufhören, wenn etwas fehlt.“
+= “I can’t stop when something is missing.”
+walter: Das wissen wir. Aber gut, dass es mal dasteht.
+= We know that. But it’s good to have it in writing.
+++option bitten gibt=g_zb_zettel_bitten
+# „Ich kann nicht gut um Hilfe bitten.“
+= “I’m no good at asking for help.”
+Walter hält dir die Reißzwecke hin, bevor du danach fragst.
+= Walter holds out the drawing pin before you ask for it.
+++option pflanzen gibt=g_zb_zettel_pflanzen
+# „Bei mir geht jede Pflanze ein.“
+= “Every plant I’ve ever had has died.”
+Frau Doktor Sandig stellt sich unauffällig vor die Palme.
+= Dr. Sandig moves, very casually, in front of the palm tree.
++personen olejnik=am_schwarzen_brett sandig=20.5/13.5 prange=am_pokalschrank yildiz=23.5/14.5 holger=16.5/12.5 walter=am_haustelefon kessler=26.5/14.5
+
+@ziel z_bericht21 wenn=ereignis:brett21 fertig=a21_bericht
+# In zehn Minuten schlägt der Gong. Die Direktorin braucht ein ausgefülltes Formular. Schreib nur, was stimmt.
+= The gong will go in ten minutes. The head needs a completed form. Write only what is true.
+? Du musst Herrn Kessler nicht verraten. Es reicht, warum die Kinder es getan haben.
+= You don’t have to give Mr. Kessler away. The reason why the children did it is enough.
+? Wer hat was getan? Alle, und zwar absichtlich falsch.
+= Who did what? All of them, and they got it wrong on purpose.
+@bericht wenn=ereignis:brett21 gibt=a21_bericht
+# Formular B: Gemeinschaftlicher Betrug
+= Form C: collective cheating
+Bei Aufgabe fünf haben {wer} absichtlich {was}.
+= At question five {wer} deliberately {was}.
+Abgeschrieben wurde dabei {abschrift}.
+= What was copied in the process was {abschrift}.
+Der Grund: Sie wollten {grund}.
+= The reason: they wanted {grund}.
+Als Strafe schlägt die Detektei vor: {strafe}.
+= As a punishment the detective agency suggests: {strafe}.
+? Vergiss Marlies nicht. Sie hat zwei Bleche gebacken.
+= Don’t forget Marlies. She has baked two trays.
++liste taeter21 wer=2
+- fünf Kinder ohne Namen
+= five children with no names
+- alle achtundzwanzig
+= all twenty-eight
+- Gisela und Oskar
+= Gisela and Oskar
++liste tat21 was=3
+- richtig gerechnet
+= got the sum right
+- gar nichts hingeschrieben
+= wrote nothing at all
+- falsch gerechnet
+= got the sum wrong
++liste abschrift21 abschrift=1
+- gar nichts
+= nothing at all
+- das Lösungsblatt
+= the answer sheet
+- der Stundenplan
+= the timetable
++liste grund21 grund=3
+- nach Hamburg fahren
+= to go to Hamburg
+- den Ablativ loswerden
+= to get rid of the ablative
+- jemanden behalten
+= to keep somebody
++liste strafe21 strafe=2
+- keine Fahrt und keine Pause
+= no trip and no break
+- Apfelkuchen für alle
+= apple cake for everybody
+- eine Runde um die Halle
+= a lap of the hall
+
+@gespraech sandig wenn=verhoer:v_prange21,!ereignis:gong21
+Frau Doktor Sandig übt etwas mit den Lippen. Es sieht aus wie eine Liste.
+= Dr. Sandig is practising something with her lips. It looks like a list.
++thema zeit_s21
+# Wie viel Zeit habe ich noch?
+= How much time have I got left?
+sandig: Bis zum Gong, mein Lieber. Er geht drei Minuten nach. Das ist mein Geschenk an die Schule, davon weiß keiner.
+= Until the gong, my dear fellow. It’s three minutes slow. That’s my present to the school, and nobody knows about it.
++nichts
+sandig: Tragen Sie es ins Formular ein, mein Lieber. Dann ist es wenigstens irgendwo.
+= Put it on the form, my dear fellow. Then at least it’s somewhere.
+@gespraech prange wenn=verhoer:v_prange21,!ereignis:gong21
+prange: Ich denke nach. Das ist kein Lateinisch, das ist nur so.
+= I’m thinking. That isn’t Latin, it’s just what I’m doing.
++thema mantel21
+# Er grüßt jeden Morgen Ihren Mantel, nicht wahr?
+= He says good morning to your coat every day, doesn’t he?
+prange: Seit Ostern. Erst war ich beleidigt. Dann habe ich einen Zettel an den Hut gesteckt. Ich dachte, es ist ein Witz unter Kollegen.
+= Since Easter. At first I was offended. Then I put a note in the hat. I thought it was a joke between colleagues.
+Er sieht in seine Tasse.
+= He looks into his cup.
+prange: Er hat den Zettel nie gelesen. Oder?
+= He never read the note. Did he?
++nichts
+prange: Non liquet. Das heißt: Es ist noch nicht klar.
+= Non liquet. That means: it isn’t clear yet.
+@gespraech yildiz wenn=verhoer:v_prange21,!ereignis:gong21
+yildiz: Ich habe die richtige Halle gefunden! Ganz allein. Ich wollte zwar in den Keller, aber trotzdem.
+= I’ve found the right hall! All by myself. I was actually trying to get to the cellar, but still.
++thema vorn21
+# Warum gibt Herr Kessler Ihnen alle Korrekturen?
+= Why does Mr. Kessler give you all the marking?
+yildiz: Ich dachte, weil er mir vertraut. Oder weil ich langsam bin.
+= I thought it was because he trusts me. Or because I’m slow.
+Sie faltet den Lageplan zusammen und wieder auf.
+= She folds up her plan and opens it out again.
+yildiz: Neulich habe ich für ihn an die Tafel geschrieben, und er hat gesagt: „Zu zweit sind wir ein ganzer Lehrer.“ Ich habe gelacht. Er nicht.
+= The other day I wrote on the board for him, and he said, “Between the two of us we make one whole teacher.” I laughed. He didn’t.
++nichts
+yildiz: Fragen Sie mich etwas Leichteres. Nur nicht nach dem Weg.
+= Ask me something easier. Just not the way.
+@gespraech nuri wenn=verhoer:v_prange21,!ereignis:gong21
+nuri: Nuri hier. Wir haben gehört, was Sie für uns gemacht haben. Einstimmig bedankt.
+= Nuri here. We heard what you did for us. Unanimously thanked.
++thema abstimmen21 wenn=f_kessler21
+# Und wenn ihr noch einmal abstimmt?
+= What if you took another vote?
+nuri: Worüber?
+= On what?
+ich: Ob es besser ist, wenn er es weiß.
+= On whether it’s better if he knows.
+Er schreibt es auf. Dann sieht er die Zeile lange an.
+= He writes it down. Then he looks at the line for a long time.
+nuri: Das ist der erste Antrag, vor dem ich Angst habe.
+= That’s the first motion I’ve ever been afraid of.
++nichts
+nuri: Nuri hier. Vertagt.
+= Nuri here. Adjourned.
+@gespraech carla wenn=verhoer:v_prange21,!ereignis:gong21
+carla: Carla. Ich hab Bauchweh vom Lachen.
+= Carla. My stomach hurts from laughing.
++thema weinen21
+# Was machst du, wenn etwas wirklich lustig ist?
+= What do you do when something really is funny?
+carla: Dann werd ich ganz still. Fragen Sie meine Mutter. Im Zirkus hat sie mal den Arzt geholt.
+= Then I go very quiet. Ask my mother. She once fetched the doctor at the circus.
++nichts
+Sie kichert in ihren Zopf.
+= She giggles into her plait.
+@gespraech bo wenn=verhoer:v_prange21,!ereignis:gong21
+bo: Sind Sie jetzt eigentlich für uns oder gegen uns?
+= Are you actually for us or against us now?
++thema seite21
+# Für euch. Und für ihn.
+= For you. And for him.
+bo: Geht denn beides?
+= Can you be both?
+ich: Das ist eine gute Frage.
+= That’s a good question.
+bo: Finden Sie?
+= Do you think so?
+Zum ersten Mal sieht er zufrieden aus.
+= For the first time he looks satisfied.
++nichts
+bo: Wer weiß das schon?
+= Who can say?
+@gespraech jette wenn=verhoer:v_prange21,!ereignis:gong21
+jette: Jette. Ich setz sie jetzt einfach ab. Dann ist es nicht gelogen.
+= Jette. I’ll just take them off now. Then it isn’t a lie.
+Sie nimmt die Brille ab und stößt sofort ihren Becher um.
+= She takes off her glasses and knocks over her cup at once.
++thema august21
+# Du hattest mir geschrieben, ich soll nicht fragen.
+= You wrote to me that I shouldn’t ask.
+jette: Ja. Und Sie haben trotzdem Kuchen mitgebracht.
+= Yes. And you brought cake all the same.
+Sie überlegt.
+= She thinks.
+jette: Ich wollte, dass Sie kommen. Ich durfte es nur nicht sagen.
+= I wanted you to come. I just wasn’t allowed to say so.
++nichts
+jette: Wer hat das gesagt? Ach so, Sie.
+= Who said that? Oh, it’s you.
+@gespraech milo wenn=verhoer:v_prange21,!ereignis:gong21
+milo: Ich sag immer noch nichts. Aber ich sag’s jetzt viel lieber nicht.
+= I’m still not saying anything. But I’m much happier not saying it now.
++thema umschlag_m21 wenn=raetsel:r_daneben21
+# Was war das für ein Umschlag auf deinem Tisch?
+= What was that envelope on your desk?
+Er schiebt ihn unter das Heft.
+= He pushes it under his exercise book.
+milo: Der ist für Hamburg. Den zeig ich Ihnen nachher. Vielleicht.
+= It’s for Hamburg. I’ll show you later. Perhaps.
++nichts
+milo: Fragen Sie was anderes. Ich halt das schon aus.
+= Ask me something else. I can take it.
+@gespraech fritzi wenn=verhoer:v_prange21,!ereignis:gong21
+Fritzi legt gerade ein Stück Kreide links aufs Pult. Dann schiebt sie es noch einen Finger breit weiter nach links.
+= Fritzi is just putting a piece of chalk on the left of the teacher’s desk. Then she pushes it another finger’s breadth to the left.
++thema kreide21
+# Du legst sie ihm immer an dieselbe Stelle.
+= You always put it in the same place for him.
+Sie nickt. Dann hält sie einen Finger hoch, dann drei, dann macht sie eine große Bewegung über alles. Du verstehst sofort. Seit einem Jahr, drei Stück, jeden Tag.
+= She nods. Then she holds up one finger, then three, then makes a big sweeping gesture over everything. You understand at once. For a year, three pieces, every day.
++nichts
+Fritzi lächelt. Die Antwort ist nein, aber ein sehr nettes.
+= Fritzi smiles. The answer is no, but a very nice one.
+@gespraech kasimir wenn=verhoer:v_prange21,!ereignis:gong21
+kasimir: Hick. Immer, hick, noch.
+= Hic. Still, hic, there.
++thema erschrecken21
+# Soll ich dich mal erschrecken?
+= Shall I give you a fright?
+kasimir: Hat Herr Prange schon, hick. Mit einer Klassen, hick, arbeit.
+= Mr. Prange’s already done it, hic. With a Latin, hic, test.
++nichts
+kasimir: Hick. Tschuldi, hick.
+= Hic. Sor, hic, ry.
+@gespraech mailin wenn=verhoer:v_prange21,!ereignis:gong21
+mailin: Mai-Lin. Es zieht zu. Ich bin bei achtundfünfzig.
+= Mai-Lin. It’s clouding over. I’m up to fifty-eight.
++thema vorlesen_m21 wenn=f_dienst21
+# Auf dem Plan steht, du liest vor.
+= The rota says you read aloud.
+mailin: Ich sag das Wetter an. Dann weiß er, wo das Fenster ist. Er dreht sich dann immer so nett dahin.
+= I announce the weather. Then he knows where the window is. He always turns to it so nicely.
++nichts
+mailin: Kleinen Moment. Das wird gerade ein Elefant.
+= Just a moment. That one’s turning into an elephant.
+@gespraech oskar wenn=verhoer:v_prange21,!ereignis:gong21
+Oskar faltet Butterbrotpapier. Es raschelt sehr gut.
+= Oskar is folding greaseproof paper. It rustles very well.
++thema rascheln21 wenn=f_dienst21
+# Du raschelst, wenn jemand im Weg steht.
+= You rustle when somebody is in the way.
+Er schluckt hinunter. Es ist das erste Mal heute, dass sein Mund leer ist.
+= He swallows. It is the first time today that his mouth has been empty.
+oskar: Anfangs hatte ich gar keinen Hunger. Jetzt hab ich vier Kilo mehr. Ich mach’s aber gern.
+= At first I wasn’t even hungry. Now I’ve put on four kilos. But I like doing it.
++nichts
+Oskar beißt schnell wieder ab.
+= Oskar quickly takes another bite.
+@gespraech holger wenn=ereignis:luke21,!ereignis:walter21
+Herr Matuschek hält die Leiter fest. Oben ist längst niemand mehr.
+= Mr. Matuschek is holding the ladder. There hasn’t been anybody up there for ages.
++thema leiter21
+# Sie können jetzt loslassen.
+= You can let go now.
+holger: Lieber noch nicht.
+= Better not yet.
++nichts
+holger: Ich steh hier nur. Das kann ich gut.
+= I’m just standing here. I’m good at that.
+@gespraech holger wenn=ereignis:walter21,!ereignis:gong21
+Herr Matuschek liest. Er hält das Blatt mit beiden Händen und bewegt die Lippen.
+= Mr. Matuschek is reading. He is holding the sheet in both hands and moving his lips.
++thema angst_h21 wenn=ereignis:walter21
+# Haben Sie Angst vor dem Vorlesen?
+= Are you afraid of reading it out?
+holger: Ich hab mal eine Heizung repariert, die war kurz vorm Platzen. Da war ich ruhiger.
+= I once mended a boiler that was about to burst. I was calmer then.
++nichts
+holger: Gleich. Ich hab die Zeile verloren.
+= In a minute. I’ve lost my place.
+@gespraech kessler wenn=raetsel:r_kessler21,!ereignis:gong21
+Er hört dich kommen und dreht den Kopf ein wenig zur Seite. Jetzt weißt du, warum. So sieht er dich am besten.
+= He hears you coming and turns his head a little to one side. Now you know why. That is how he sees you best.
++thema schwarzbrett21 wenn=ereignis:brett21
+# Haben Sie die fünf am Schwarzen Brett gehört?
+= Did you hear the five of them at the noticeboard?
+kessler: Jedes Wort. Volker singt nicht. Dabei habe ich ihn bei jedem Konzert gelobt.
+= Every word. Volker doesn’t sing. And I praised him after every concert.
+Er reibt sich die Nasenwurzel.
+= He rubs the bridge of his nose.
+kessler: Er hat sich jedes Mal bedankt. Er hätte doch etwas sagen können.
+= He thanked me every time. He might have said something.
+Er hört den Satz noch, als er schon vorbei ist. Man sieht es ihm an.
+= He is still hearing the sentence when it is over. You can tell by his face.
++nichts
+kessler: Einen Augenblick. Ich denke gerade an etwas anderes.
+= One moment. I’m just thinking of something else.
+@gespraech walter wenn=ereignis:walter21,!ereignis:gong21
+walter: So ein Kinderrad hat keine Bremse, wenn man mit den Knien am Lenker hängt. Ich hab geklingelt. Den ganzen Berg runter.
+= A child’s bike has no brakes if your knees are up against the handlebars. I rang the bell. All the way down the hill.
++thema gelesen21
+# Weißt du, was in der unteren Hälfte steht?
+= Do you know what it says in the bottom half?
+walter: Ich lese keine fremde Post. Ich hab nur gesehen, dass Holger beim Lesen nicht gestockt hat. Nicht ein einziges Mal. Außer am Schluss.
+= I don’t read other people’s post. I only saw that Holger didn’t get stuck while he was reading. Not once. Except at the end.
++nichts
+walter: Zustellen kann ich. Verstehen musst du.
+= I can do the delivering. The understanding is up to you.
+
+// ------------------------------------------------------------- Die blaue Tür
+@ereignis tuer21 wenn=ereignis:brett21,a21_bericht zu=an_den_stufen
+# Die blaue Tür
+= The blue door
+Die Direktorin liest das Formular. Bei „Strafe“ liest sie es zweimal. Dann nimmt sie die Brille ab und sagt nichts mit „Lieber“. Der Gong hat noch vier Minuten.
+= The head reads the form. When she gets to “punishment” she reads it twice. Then she takes off her glasses and doesn’t say “my dear” anything. The gong has four minutes to go.
+Vor der Tür der sieben b steht Herr Kessler. Er hat die Hand schon auf der Klinke. Hinter der Tür sitzen achtundzwanzig Kinder, und es ist so still, dass man Gisela wachsen hört.
+= Outside the door of seven b stands Mr. Kessler. His hand is already on the handle. Behind the door sit twenty-eight children, and it is so quiet that you can hear Gisela growing.
+In seiner Tasche steckt die Kündigung. Eine Ecke sieht heraus. Man kann sie von der Treppe aus lesen, so groß ist sie geschrieben.
+= The letter of resignation is in his bag. One corner is sticking out. You can read it from the stairs, the writing is so big.
+Beide Seiten wissen es. Beide glauben, dass die andere es nicht wissen darf. Einer muss anfangen.
+= Both sides know. Both believe that the other must never find out. Somebody has to begin.
++wahl
+# Wer soll anfangen?
+= Who should begin?
+++option klasse gibt=g_zb_klasse_sagt
+# Ich klopfe und lasse die Kinder zuerst reden.
+= I’ll knock and let the children speak first.
+Du klopfst. Nuri macht auf. Er sieht Herrn Kessler, die Tasche und die Ecke mit den großen Buchstaben. Er klappt sein Heft zu.
+= You knock. Nuri opens the door. He sees Mr. Kessler, the bag and the corner with the big letters. He shuts his notebook.
+nuri: Nuri hier. Herr Kessler, wir haben noch mal abgestimmt. Eben. Wir müssen Ihnen etwas sagen, und wir haben alle Angst.
+= Nuri here. Mr. Kessler, we’ve taken another vote. Just now. We’ve got to tell you something, and we’re all scared.
+bo: Sie sehen uns nicht mehr richtig.
+= You can’t see us properly any more.
+Es ist der erste Satz von Bo, der keine Frage ist. Er erschrickt selbst davor.
+= It is the first thing Bo has ever said that isn’t a question. He gives himself a fright.
+jette: Seit der Sechsten wissen wir das. Und wir sagen es nicht, damit Sie gehen. Wir sagen es, damit Sie bleiben.
+= We’ve known since year six. And we’re not telling you so that you’ll go. We’re telling you so that you’ll stay.
+Herr Kessler hält sich an der Klinke fest. Sehr lange sagt er nichts.
+= Mr. Kessler holds on to the door handle. For a very long time he says nothing.
+kessler: Seit der Sechsten. … Und die Pullover?
+= Since year six. … And the jumpers?
+carla: Carla. Ich hab fünf.
+= Carla. I’ve got five.
+Sie lacht nicht.
+= She isn’t laughing.
+++option kessler gibt=g_zb_kessler_sagt
+# Ich bitte Herrn Kessler, sie etwas zu fragen.
+= I’ll ask Mr. Kessler to ask them something.
+ich: Sie haben gesagt, eine Klasse antwortet. Fragen Sie sie. Ich bleibe hier stehen.
+= You said that a class answers. Ask them. I’ll be standing right here.
+Er drückt die Klinke hinunter. Es sind drei Stufen bis zum Pult. Zum ersten Mal zählt niemand laut. Er zählt selbst, und jeder hört es.
+= He pushes down the handle. It is three steps to the desk. For the first time nobody counts aloud. He counts them himself, and everybody hears it.
+kessler: Guten Tag. Ambros Kessler hier. Ich habe euch etwas nicht gesagt. Ich sehe euch nicht mehr. Nur noch eure Farben. Ich hätte euch das sagen müssen, bevor ihr etwas merkt.
+= Good afternoon. Ambros Kessler here. There’s something I haven’t told you. I can’t see you any more. Only your colours. I should have told you before you noticed anything.
+Er holt Luft wie jemand, der vom Beckenrand springt.
+= He takes a breath, like somebody jumping in off the side of a pool.
+kessler: Darum frage ich euch jetzt. Wollt ihr einen Lehrer, der euch nicht sieht?
+= So now I’m asking you. Do you want a teacher who can’t see you?
+Achtundzwanzig Hände gehen hoch. Das kann er nicht sehen. Da sagt Fritzi laut in die Stille: „Es sind alle Hände oben, Herr Kessler.“
+= Twenty-eight hands go up. He can’t see that. So Fritzi says aloud into the silence, “Everybody’s hand is up, Mr. Kessler.”
+carla: Carla. Und wir wissen es seit der Sechsten.
+= Carla. And we’ve known since year six.
++personen kessler=26.5/14.5 sandig=25.5/12.5
+
+@ereignis gong21 wenn=ereignis:tuer21 gibt=f_unten21 zu=am_klassenschrank
+# Die untere Hälfte
+= The bottom half
+Draußen schlägt der Gong. Niemand steht auf.
+= Outside the gong sounds. Nobody gets up.
+kessler: Ihr habt absichtlich falsch gerechnet. Damit ich es nicht merke.
+= You got the sum wrong on purpose. So that I wouldn’t notice.
+nuri: Einstimmig.
+= Unanimously.
+kessler: Das ist das Schlimmste, was je eine Klasse für mich getan hat. Und das Schönste. Trotzdem weiß ich, wie so etwas ausgeht. Ich habe es schriftlich.
+= That is the worst thing a class has ever done for me. And the best. All the same, I know how this sort of thing ends. I have it in writing.
+holger: Nein. Haben Sie nicht. Sie haben nur die Hälfte.
+= No. You haven’t. You’ve only got half of it.
+Herr Matuschek steht am Pult. Auf seinem Arbeitsanzug ist kein trockener Fleck mehr. In der einen Hand hat er das Blatt aus dem Fernrohr, in der anderen das aus dem braunen Umschlag. Er hält sie aneinander. Es knistert.
+= Mr. Matuschek is standing at the teacher’s desk. There isn’t a dry patch left on his overalls. In one hand he has the sheet from the telescope, in the other the one from the brown envelope. He holds them together. The paper crackles.
+holger: Ich kann das nicht gut. Ich hab’s spät gelernt. Es dauert.
+= I’m not good at this. I learned it late. It’ll take a while.
+Carla legt den Kopf auf die Arme. Alle achtundzwanzig machen es ihr nach, wie in der ersten Klasse beim Vorlesen.
+= Carla lays her head on her arms. All twenty-eight do the same, as if it were story time in the very first class.
+holger: „Wir wollen Sie nicht mehr als Klassenlehrer … für nur ein Jahr.“
+= “We no longer want you as our form teacher … for just one year.”
+Er schluckt. Der Finger rutscht in die nächste Zeile.
+= He swallows. His finger slides down to the next line.
+holger: „Wir wollen Sie behalten, bis wir groß sind. Jeder von uns hat einen Satz dazu geschrieben.“
+= “We want to keep you until we are grown up. Each of us has written a sentence about it.”
+Man hört, wie im Aquarium der Biologie die Pumpe läuft. Das ist zwei Stockwerke weiter oben.
+= You can hear the pump running in the biology room’s fish tank. That is two floors up.
+kessler: Sie wollten mich behalten?
+= They wanted to keep me?
+holger: Alle. Ich war der Igel, Herr Kessler. Ich hab’s gebracht. Und ich hab die Hälfte weggelassen, weil da mein Satz drauf war. Mit sieben Fehlern.
+= All of them. I was Hedgehog, Mr. Kessler. I brought it to you. And I left out half, because my sentence was on it. With seven mistakes.
+kessler: Du hast geweint, als du mir den Umschlag gegeben hast. Ich dachte, du schämst dich für die anderen.
+= You were crying when you handed me the envelope. I thought you were ashamed of the others.
++personen sandig=an_der_tafel prange=37.5/11.5 yildiz=33.5/11.5 olejnik=am_papierkorb holger=am_lehrerpult walter=an_der_landkarte kessler=31.5/11.5 oskar=39.5/13.5
+@fakt f_unten21 schrift
+# Der ganze Satz
+= The whole sentence
+Seine erste Klasse wollte Herrn Kessler nicht loswerden. Sie wollte ihn behalten. Er hat das achtunddreißig Jahre lang nicht gewusst und nie wieder gefragt.
+= Mr. Kessler’s first class didn’t want to get rid of him. It wanted to keep him. For thirty-eight years he didn’t know that, and he never asked again.
+- Wir wollen Sie nicht mehr als Klassenlehrer
+= We no longer want you as our form teacher
+- für nur ein Jahr.
+= for just one year.
+- Wir wollen Sie behalten, bis wir groß sind.
+= We want to keep you until we are grown up.
+
+@ereignis saetze21 wenn=ereignis:gong21 zu=am_klassenschrank
+# Achtundzwanzig Sätze
+= Twenty-eight sentences
+Unter dem Brief stehen die Sätze, klein und eng. Herr Matuschek sieht sie an, dann die Klasse. Dann gibt er das Blatt Nuri. „Jeder einen“, sagt er. „Den letzten les ich selber.“
+= Below the letter are the sentences, small and close together. Mr. Matuschek looks at them, then at the class. Then he hands the sheet to Nuri. “One each,” he says. “I’ll read the last one myself.”
+nuri: „Sie haben gesagt, dumme Fragen gibt es nicht. Dann hatte ich eine, und es stimmte trotzdem.“
+= “You said there are no stupid questions. Then I had one, and it was still true.”
+carla: „Sie lachen so, dass man mitmuss.“
+= “You laugh in a way that makes everybody join in.”
+bo: „Darf ich fragen, ob Sie nächstes Jahr auch noch da sind?“
+= “May I ask whether you’ll still be here next year?”
+jette: „Ich war noch nie auf einem Dach. Jetzt will ich gar nicht mehr runter.“
+= “I’d never been on a roof before. Now I don’t want to come down.”
+Das Blatt wandert von Tisch zu Tisch. Ein Junge mit Kopfhörern liest: „Bei Ihnen darf man auch mal nichts wissen.“ Ein Mädchen mit Schleife liest: „Meine Mutter sagt, ich rede zu Hause nur noch vom Saturn.“
+= The sheet travels from desk to desk. A boy with headphones reads, “With you it’s all right not to know something.” A girl with a bow reads, “My mother says all I ever talk about at home is Saturn.”
+oskar: „Ich habe mein Brot mit Ihnen geteilt, und Sie haben zurückgeteilt.“
+= “I shared my sandwich with you, and you shared yours back.”
+kasimir: „Sie haben gewartet, bis ich fertig gestottert hatte.“
+= “You waited until I’d finished stammering.”
+Er hat es ohne einen einzigen Hickser gelesen. Er merkt es erst am Punkt.
+= He has read it without a single hiccup. He only notices when he gets to the full stop.
+mailin: „Man darf bei Ihnen aus dem Fenster sehen, wenn man hinterher erzählt, was da war.“
+= “You let us look out of the window, as long as we tell you afterwards what was there.”
+„Ich kann jetzt Brüche“, liest einer. „Ich kann immer noch keine Brüche, aber es ist nicht mehr so schlimm“, liest die Nächste. „Sie haben sich entschuldigt. Das hat noch nie ein Erwachsener gemacht“, liest ein ganz Kleiner in der letzten Reihe.
+= “I can do fractions now,” reads one. “I still can’t do fractions, but it isn’t so bad any more,” reads the next. “You said sorry. No grown-up has ever done that before,” reads a very small one in the back row.
+„Sie haben meinen Stern nicht verbessert.“ „Sie wissen, wie mein Hund heißt.“ „Bei Ihnen vergesse ich, auf die Uhr zu sehen.“ „Ich habe zum ersten Mal einen Lehrer, den ich nicht loswerden will.“
+= “You didn’t correct my star.” “You know my dog’s name.” “In your lessons I forget to look at the clock.” “This is the first time I’ve had a teacher I don’t want to get rid of.”
+Zweimal steht derselbe Satz da, beide Male von einem Thomas. „Wir sind einer Meinung. Das kommt sonst nicht vor.“ Zwei Jungen lesen ihn im Chor.
+= One sentence is there twice, both times from a Thomas. “We agree. That doesn’t usually happen.” Two boys read it in chorus.
+„Sie schreien nie, und es ist trotzdem leise.“ „Sie haben gesagt, aus mir wird was. Meinten Sie das ernst?“ „Wenn Sie gehen, gehe ich auch, und ich habe noch fünf Jahre.“ „Im Dunkeln ist es bei Ihnen am hellsten.“
+= “You never shout, and it’s quiet all the same.” “You said I’d go far. Did you mean it?” “If you go, I’m going too, and I’ve got five years left.” “It’s brightest with you when it’s dark.”
+„Ich habe meinem Vater von Ihnen erzählt. Er hat gefragt, ob er auch kommen darf.“ „Danke für die Decke.“ „Es waren viel zu wenig Donnerstage.“
+= “I told my father about you. He asked whether he could come too.” “Thank you for the blanket.” “There weren’t nearly enough Thursdays.”
+milo: „Bitte fragen Sie uns öfter, was wir wollen.“
+= “Please ask us more often what we want.”
+Dann kommt das Blatt zu Fritzi. Sie steht auf. Alle drehen sich um, denn das hat sie noch nie getan.
+= Then the sheet reaches Fritzi. She stands up. Everybody turns round, because she has never done that before.
+fritzi: „Ich sage nicht viel. Aber bei Ihnen hätte ich etwas gesagt.“
+= “I don’t say much. But to you I would have said something.”
+Es fehlt noch einer. Der letzte Satz ist mit so viel Druck geschrieben, dass man ihn von hinten lesen könnte. Fritzi gibt das Blatt nach vorn zurück.
+= There is still one to go. The last sentence is written so hard that you could read it from the back. Fritzi passes the sheet back to the front.
+holger: „Sie haben mir die Sterne gezeigt und nicht gelacht.“
+= “You showed me the stars and didn’t laugh.”
+Er liest ihn so vor, wie er gemeint war, ganz ohne Fehler. Neben dem Punkt sitzt ein Igel.
+= He reads it out the way it was meant, without any mistakes at all. Beside the full stop sits a hedgehog.
+kessler: Sieben Fehler, sagst du?
+= Seven mistakes, you say?
+holger: Sieben. Ich hab sie heute gezählt.
+= Seven. I counted them today.
+kessler: Und kein einziger falscher Gedanke.
+= And not one single wrong thought.
+Er greift in die Tasche, holt die Kündigung heraus und hält sie in die Richtung, in der er die Direktorin vermutet. Es ist Gisela. Trotzdem ist allen klar, was er meint, als er sie zerreißt.
+= He reaches into his bag, takes out the letter of resignation and holds it out in what he takes to be the head’s direction. It is Gisela. All the same, everybody understands what he means when he tears it up.
++personen holger=36.5/11.5 sandig=an_der_tafel prange=an_der_landkarte yildiz=33.5/11.5 walter=am_papierkorb olejnik=39.5/11.5 kessler=am_lehrerpult
+
+@ziel z_kuchen21 wenn=ereignis:saetze21 fertig=m_kuchen21
+# Es gibt Kuchen. Frag Herrn Kessler, wie man neunundzwanzig Stücke gerecht verteilt.
+= There is cake. Ask Mr. Kessler how to share out twenty-nine pieces fairly.
+? Er steht an seinem Pult, und alle reden gleichzeitig auf ihn ein.
+= He is standing at his desk, and everybody is talking to him at once.
+@gespraech kessler wenn=ereignis:saetze21,!ereignis:nacht21
+kessler: Kommen Sie ruhig näher. Sie sind die Detektei. Sie haben feuchte Schuhe und stehen immer ein bisschen links.
+= Do come closer. You’re the detective agency. Your shoes are damp and you always stand a little to the left.
++thema teilen21 gibt=m_kuchen21
+# Neunundzwanzig Stück Kuchen, achtundzwanzig Kinder und acht Erwachsene. Wie teilt man das?
+= Twenty-nine pieces of cake, twenty-eight children and eight adults. How do you share that out?
+kessler: Klasse? Was wollt ihr?
+= Class? What do you want?
+Es ist das erste Mal seit achtunddreißig Jahren. Achtundzwanzig Antworten kommen auf einmal. Eine davon ist: „Die Hälfte abgeben!“ Also bekommt jeder Erwachsene ein halbes Stück, und wer keins hat, bekommt noch eins von Oskar.
+= It is the first time in thirty-eight years. Twenty-eight answers come at once. One of them is, “Give away half!” So every adult gets half a piece, and anybody who hasn’t got one gets another from Oskar.
+kessler: Es geht nicht auf. Aber es schmeckt. Das ist Mathematik auf Klassenfahrt.
+= It doesn’t work out. But it tastes good. That’s mathematics on a school trip.
++thema gehen21
+# Bleiben Sie?
+= Are you staying?
+kessler: Bis zum Sommer. Dann bin ich fünfundsechzig, und es ist ein richtiger Abschied und kein halber. Frau Yildiz schreibt, die Kinder lesen, ich frage. So machen wir das.
+= Until the summer. Then I’ll be sixty-five, and it’ll be a proper farewell and not half a one. Miss Yildiz writes, the children read, I ask. That’s how we’ll do it.
++thema damals21
+# Was hätten Sie gemacht, wenn Sie den ganzen Brief gehabt hätten?
+= What would you have done if you’d had the whole letter?
+Er denkt lange nach.
+= He thinks for a long time.
+kessler: Dasselbe. Nur lauter gelacht. Auf jedem Foto.
+= The same. Only laughed louder. In every photograph.
++nichts
+kessler: Lesen Sie es mir vor. Ich höre gern zu.
+= Read it to me. I like listening.
+kessler: Fragen Sie die Klasse. Sie antwortet. Das ist das Gute daran.
+= Ask the class. It answers. That’s the good thing about it.
+
+@gespraech holger wenn=ereignis:saetze21,!ereignis:nacht21
+Herr Matuschek sitzt auf einem Schultisch und hält ein halbes Stück Kuchen. Er sieht aus wie jemand, der eine Heizung überlebt hat.
+= Mr. Matuschek is sitting on a desk, holding half a piece of cake. He looks like somebody who has survived a boiler.
++thema wie_wars21
+# Wie war es?
+= How was it?
+holger: Bei „behalten“ hab ich gedacht, ich kipp um. Ist ein langes Wort.
+= When I got to “grown up” I thought I’d fall over. There’s a lot of letters in that.
+Er bricht ein Stück ab und gibt es Milo, der gerade vorbeikommt.
+= He breaks off a bit and gives it to Milo, who is just passing.
+holger: Der Streifen, den dürfen Sie behalten. Ich brauch den nicht mehr. Ich kann jetzt unterschreiben.
+= You can keep the strip. I don’t need it any more. I can sign my name now.
++nichts
+holger: Moment. Ich kau.
+= Hang on. I’m chewing.
+@gespraech sandig wenn=ereignis:saetze21,!ereignis:nacht21
+sandig: Mein L… Sagen Sie mir noch einmal Ihren Namen. Ich vergesse ihn. Aber ich möchte ihn wenigstens einmal gehört haben.
+= My dear f… Tell me your name once more. I’ll forget it. But I’d like to have heard it at least once.
++thema fahrt_s21
+# Fährt die sieben b nach Hamburg?
+= Is seven b going to Hamburg?
+sandig: Selbstverständlich. Das Schulamt hat das Formular schon. Sie haben zurückgefragt, was für ein Apfelkuchen.
+= Of course. The education office already has the form. They’ve written back to ask what sort of apple cake.
++thema zettel_s21
+# Und das Schwarze Brett?
+= And the noticeboard?
+sandig: Gehen Sie nachher vorbei. Es ist kein Platz mehr. Ein Kind aus der fünften hat geschrieben: „Ich kann nicht pfeifen.“ Volker übt jetzt mit ihm. Volker! Haben Sie das gehört?
+= Have a look on your way out. There’s no space left. A child in year five wrote: “I can’t whistle.” Volker is practising with him now. Volker! Did you hear that?
++nichts
+sandig: Das schreibe ich mir auf. Und dann schreibe ich mir auf, wo.
+= I’ll write that down. And then I’ll write down where.
+@gespraech prange wenn=ereignis:saetze21,!ereignis:nacht21
+Herr Prange steht vor Hamburg und putzt sich die Nase, sehr diszipliniert.
+= Mr. Prange is standing in front of Hamburg and blowing his nose, with great discipline.
++thema guten_morgen21
+# Haben Sie schon mit Herrn Kessler gesprochen?
+= Have you spoken to Mr. Kessler yet?
+prange: Er hat zu mir gesagt: „Guten Morgen, Herr Prange.“ Um halb zwei. Ich habe gesagt: „Guten Morgen, Herr Kessler. Ich bin der ohne Kleiderbügel.“
+= He said to me, “Good morning, Mr. Prange.” At half past one. I said, “Good morning, Mr. Kessler. I’m the one without a hanger.”
+prange: Der Ablativ entfällt übrigens. Bis Donnerstag.
+= The ablative is cancelled, by the way. Until Thursday.
++nichts
+prange: Habeo. Ich habe. Nämlich einen halben Kuchen.
+= Habeo. I have. Half a piece of cake, to be precise.
+@gespraech yildiz wenn=ereignis:saetze21,!ereignis:nacht21
+yildiz: Vorhin hat einer „Guten Morgen, Frau Yildiz“ gesagt. Mittags! Ich habe mich noch nie so gefreut.
+= Just now somebody said, “Good morning, Miss Yildiz.” At lunchtime! I’ve never been so happy.
++thema gemeldet21
+# Tut es Ihnen leid, dass Sie es gemeldet haben?
+= Are you sorry you reported it?
+yildiz: Ja. Und nein. Nächstes Mal frage ich vorher. Aber dann hätte ja nie jemand die Luke aufgemacht.
+= Yes. And no. Next time I’ll ask first. But then nobody would ever have opened the hatch.
+Zwei Mädchen kleben ihr rote Pfeile auf den Lageplan. „Folgen Sie einfach uns“, sagt die eine.
+= Two girls are sticking red arrows on her plan. “Just follow us,” says one of them.
++nichts
+yildiz: Das steht bestimmt am Schwarzen Brett. Es ist geradeaus. Glaube ich.
+= I’m sure it’s on the noticeboard. That’s straight ahead. I think.
+@gespraech olejnik wenn=ereignis:saetze21,!ereignis:nacht21
+olejnik: Apfel, Zimt und Butter. Nicht geraten! Carla hat es mir gesagt.
+= Apple, cinnamon and butter. I didn’t guess! Carla told me.
++thema nase21
+# Die Kinder riechen jetzt für Sie?
+= So the children do your smelling for you now?
+olejnik: Das haben sie schon immer gemacht. Aber jetzt gibt es einen Dienstplan. Nasendienst, zwei Mann, große Pause.
+= They always did. But now there’s a rota. Nose duty, two people, long break.
++nichts
+olejnik: Essen Sie erst mal auf.
+= Finish your cake first.
+@gespraech nuri wenn=ereignis:saetze21,!ereignis:nacht21
+nuri: Nuri hier. Dreizehn Uhr vierundvierzig, kein Geheimnis mehr auf der Tagesordnung.
+= Nuri here. One forty-four, no more secrets on the agenda.
++thema protokoll_n21
+# Was schreibst du jetzt ins Protokoll?
+= What are you going to put in the minutes now?
+nuri: „Aufgabe fünf: zweihundertvierundzwanzig.“ Mehr nicht. Das reicht.
+= “Question five: two hundred and twenty-four.” Nothing else. That’ll do.
++nichts
+nuri: Fürs Protokoll: Mund voll.
+= For the minutes: mouth full.
+@gespraech carla wenn=ereignis:saetze21,!ereignis:nacht21
+carla: Carla. Morgen zieh ich Gelb an. Nur um zu gucken, was er macht.
+= Carla. Tomorrow I’m going to wear yellow. Just to see what he does.
++thema gelb_c21
+# Und was wird er machen?
+= And what will he do?
+carla: Fragen, wer ich bin. Und dann sag ich’s ihm.
+= Ask who I am. And then I’ll tell him.
+Sie ist ganz still dabei. Offenbar findet sie das wirklich lustig.
+= She has gone very quiet. Apparently she really does find that funny.
++nichts
+carla: Hihi. Nein, Moment. Das war echt.
+= Tee-hee. No, wait. That was a real one.
+@gespraech bo wenn=ereignis:saetze21,!ereignis:nacht21
+bo: Ich kann jetzt auch Sätze.
+= I can do sentences now, too.
++thema saetze_b21
+# Sag noch einen.
+= Say another one.
+bo: Der Kuchen ist gut.
+= The cake is good.
+Er horcht dem Satz nach.
+= He listens to the sentence fade away.
+bo: War das richtig so?
+= Was that right?
++nichts
+bo: Das weiß ich nicht. … Schon wieder einer!
+= I don’t know. … That’s another one!
+@gespraech jette wenn=ereignis:saetze21,!ereignis:nacht21
+Jette putzt ihre Brille mit dem Regenjackenzipfel und setzt sie auf, sodass es alle sehen.
+= Jette polishes her glasses with a corner of her raincoat and puts them on, so that everybody can see.
+jette: Gefunden!
+= Found them!
++thema kapitaenin21
+# Freust du dich auf Hamburg?
+= Are you looking forward to Hamburg?
+jette: Klar. Ich setz mich neben Milo. Der muss mir dann alles zeigen, wo er war. Er sagt, er zeigt mir auch was, wo er noch nicht war.
+= Of course. I’m going to sit next to Milo. He’ll have to show me everywhere he’s been. He says he’ll show me something else, too, where he hasn’t been yet.
++nichts
+jette: Psst. Ich hab noch ein Stück in der Kapuze.
+= Shh. I’ve got another piece in my hood.
+@gespraech fritzi wenn=ereignis:saetze21,!ereignis:nacht21
+fritzi: Hallo. Entschuldigung, dass ich vorhin nichts gesagt habe. Der Ball war Absicht. Mögen Sie Tischtennis? Ich mag Tischtennis. Und Kuchen. Und den Saturn.
+= Hello. I’m sorry I didn’t say anything earlier. The ball was on purpose. Do you like table tennis? I like table tennis. And cake. And Saturn.
++thema redest21
+# Du redest ja.
+= You’re talking.
+fritzi: Ich hatte mir alles aufgespart.
+= I’d been saving it all up.
++nichts
+fritzi: Dazu könnte ich jetzt sehr viel sagen.
+= I could say a great deal about that now.
+@gespraech kasimir wenn=ereignis:saetze21,!ereignis:nacht21
+kasimir: Er ist weg! Fünf Tage hatte ich den. Ich vermisse ihn fast.
+= They’re gone! I had them for five days. I almost miss them.
++thema weg21
+# Was hat geholfen?
+= What helped?
+kasimir: Dass es raus ist, glaub ich. Mein Opa sagt immer, man muss die Luft anhalten. Das war genau falsch.
+= That it’s out, I think. My grandad always says you have to hold your breath. That was exactly wrong.
++nichts
+kasimir: Keine Ahnung. Oh! Das ging ganz glatt.
+= No idea. Oh! That came out quite smoothly.
+@gespraech mailin wenn=ereignis:saetze21,!ereignis:nacht21
+mailin: Es klart auf. Hinter der letzten Wolke kommt gar nichts mehr.
+= It’s clearing up. There’s nothing at all behind the last cloud.
++thema klar21
+# Dann ist heute Abend freie Sicht.
+= Then the sky will be clear tonight.
+Sie sieht dich an. Dann sieht sie zur Decke, als könnte sie schon hindurchsehen.
+= She looks at you. Then she looks at the ceiling, as if she could already see through it.
+mailin: Sagen Sie das mal laut. Da vorn.
+= Say that out loud. Up there at the front.
++nichts
+mailin: Ich zähl jetzt Leute.
+= I’m counting people now.
+@gespraech oskar wenn=ereignis:saetze21,!ereignis:nacht21
+oskar: Wollen Sie noch? Ich hab irgendwie gar keinen Hunger mehr.
+= Do you want some more? I’m not really hungry any longer.
++thema satt21
+# Das ist ja ein großer Tag.
+= Well, this is a big day.
+oskar: Ich glaub, ich ess morgen nur ein Brot.
+= I think I’ll just have one sandwich tomorrow.
++nichts
+oskar: Mit leerem Mund ist das viel schwieriger.
+= It’s much harder with an empty mouth.
+@gespraech walter wenn=ereignis:saetze21,!ereignis:nacht21
+walter: Hast du gehört, wie er gelesen hat? Ohne den Finger! Zum Schluss ohne den Finger.
+= Did you hear how he read? Without his finger! By the end he did it without his finger.
++thema mittwoch_w21
+# Und was machst du jetzt mittwochs?
+= And what will you do on Wednesdays now?
+walter: Er hat gesagt, er liest mir vor. Meine Augen sind ja auch nicht mehr die besten.
+= He says he’s going to read to me. My eyes aren’t what they were, either.
+Er putzt sich die Mütze. Es ist nichts dran.
+= He brushes his cap. There is nothing on it.
++nichts
+walter: Zugestellt. Alle zwei Hälften.
+= Delivered. Both halves.
+
+// ------------------------------------------------------------- Milos Frage
+@ziel z_milo21 wenn=m_kuchen21 fertig=ereignis:milo21
+# Milo sitzt noch an seinem Platz. Er hat seinen Kuchen nicht angerührt.
+= Milo is still sitting in his seat. He hasn’t touched his cake.
+? Frag ihn nach dem Umschlag.
+= Ask him about the envelope.
+@gespraech milo wenn=ereignis:saetze21,!ereignis:milo21
+milo: Ich darf wieder mit Ihnen reden. Ich weiß bloß nicht, wo ich anfangen soll.
+= I’m allowed to talk to you again. I just don’t know where to start.
++thema zettel_m21 wenn=m_kuchen21 gibt=m_zettel_m21
+# Mit dem Umschlag für Hamburg vielleicht?
+= With the envelope for Hamburg, perhaps?
+Er zieht ihn unter dem Heft hervor. Er ist schon ganz weich an den Ecken.
+= He pulls it out from under his exercise book. It has gone quite soft at the corners.
+milo: Mama muss unterschreiben. Es steht drauf, wohin es geht. Seit drei Wochen ist das ganz unten in meiner Tasche. Unter der Banane.
+= Mum has to sign it. It says on it where we’re going. It’s been right at the bottom of my bag for three weeks. Under the banana.
+ich: Sie weiß doch, dass du nach Hamburg willst.
+= But she knows that you want to go to Hamburg.
+milo: Ja. Aber wenn ich ihr das gebe, dann ist es kein Wollen mehr.
+= Yes. But if I give her this, it isn’t wanting any more.
++nichts
+milo: Warten Sie. Ich frag erst mal jemand anderen.
+= Wait. I’m going to ask somebody else first.
+@ereignis milo21 wenn=m_zettel_m21 gibt=f_frage21 zu=an_milos_platz
+# Eine halbe Aufgabe
+= Half a question
+Milo steht auf und geht nach vorn. Er sagt seinen Namen, aus Gewohnheit.
+= Milo gets up and goes to the front. He says his name, out of habit.
+milo: Milo. Herr Kessler, was macht man, wenn einem die halbe Aufgabe fehlt?
+= Milo. Mr. Kessler, what do you do if half the question is missing?
+kessler: Dann rechnet man nicht.
+= Then you don’t work it out.
+milo: Gar nicht?
+= Not at all?
+kessler: Man fragt nach der anderen Hälfte. Alles andere wird vierundachtzig.
+= You ask for the other half. Anything else comes out as eighty-four.
+Milo denkt darüber nach. Er denkt mit den Schultern, wie immer.
+= Milo thinks about that. He thinks with his shoulders, as always.
+milo: Und wenn man Angst hat, was da steht?
+= And if you’re afraid of what it says?
+kessler: Die hatte ich achtunddreißig Jahre lang. Weißt du, was da stand?
+= I was afraid for thirty-eight years. Do you know what it said?
+milo: Ja. Ich hab ja einen Satz davon gelesen.
+= Yes. I read out one of the sentences.
+Er kommt zurück, nimmt den Umschlag und steckt ihn ein. Diesmal ganz oben, über die Banane.
+= He comes back, takes the envelope and puts it away. Right at the top this time, on top of the banana.
+milo: Heute lege ich ihr den hin. Neben den Zucker. Und im November fragen wir nach der anderen Hälfte. Ja? Sie und ich.
+= I’m going to put it out for her tonight. Next to the sugar. And in November we’ll ask for the other half. All right? You and me.
+ich: Du und ich.
+= You and me.
+milo: Jetzt weiß ich nämlich, wie Mama das zwölf Jahre lang gemacht hat. Mir hat nach vier Wochen schon der Bauch wehgetan.
+= Because now I know how Mum managed it for twelve years. My stomach was hurting after four weeks.
+Dann isst er seinen Kuchen, in drei Bissen.
+= Then he eats his cake, in three bites.
++personen milo=am_lehrerpult jette=an_jettes_platz kessler=31.5/11.5
+@fakt f_frage21 aussage
+# Man fragt nach der anderen Hälfte
+= You ask for the other half
+Wenn die halbe Aufgabe fehlt, rechnet man nicht. Milo will im November nach der unteren Hälfte der Karte fragen. Den Zettel für Hamburg legt er heute neben den Zucker.
+= When half the question is missing, you don’t work it out. In November Milo wants to ask for the bottom half of the card. Tonight he is going to put the form for Hamburg next to the sugar.
+
+// ============================================================= Der Abend
+@ziel z_abend21 wenn=ereignis:milo21 fertig=ereignis:nacht21
+# Mai-Lin sagt, heute Abend ist der Himmel frei. Sag es Herrn Kessler, oder sag es gleich allen.
+= Mai-Lin says the sky will be clear tonight. Tell Mr. Kessler, or tell everybody at once.
+? Geh zur Klassentafel. Da hören dich alle.
+= Go to the blackboard. Everybody will hear you there.
+@stelle ansage21 ort=tafel_1 wenn=ereignis:milo21,!ereignis:nacht21
+# Der linke Flügel der Tafel
+= The left wing of the blackboard
+Daneben liegen drei Stück Kreide, ganz links. Die Klasse sieht dich an.
+= Beside it lie three pieces of chalk, on the far left. The class is looking at you.
++griff abend21 gibt=m_abend21
+# „Heute Abend ist freie Sicht“ anschreiben und laut vorlesen
+= Write up “Clear sky tonight” and read it out loud
+Einen Augenblick lang ist es still. Dann reden alle auf einmal von Decken, Taschenlampen, Apfelsaft und der Frage, wer die Leiter hält. Die letzte Frage beantwortet Herr Matuschek mit einem Nicken.
+= For a moment it is quiet. Then everybody is talking at once about blankets, torches, apple juice and the question of who will hold the ladder. Mr. Matuschek answers the last question with a nod.
+@ereignis nacht21 wenn=m_abend21 zeit=abend zu=am_teleskop
+# Neun Uhr, freie Sicht
+= Nine o’clock, clear sky
+Die Sternwarte ist für zwanzig Leute gebaut, als die Leute noch klein waren. Jetzt sind siebenunddreißig darin und ein Skelett. Doktor Rippe wollte jemand nicht allein lassen.
+= The observatory was built for twenty people, back when the people were still small. Now there are thirty-seven in it and a skeleton. Somebody didn’t want to leave Doctor Ribb on his own.
+Marlies ist gekommen, mit allen Decken aus der Detektei. „Mein Lieber“, sagt die Direktorin zu ihr und erschrickt. „Schon gut“, sagt Marlies. „Ich bin eine Dame, aber ich habe Humor.“
+= Marlies has come, with every blanket from the agency. “My dear fellow,” says the head to her, and stops in horror. “That’s all right,” says Marlies. “I am a lady, but I have a sense of humour.”
+Am Schwarzen Brett hängen jetzt siebenundneunzig Zettel. „Ich kann nicht allein einschlafen.“ „Ich kann keinen Spinat.“ „Ich kann nicht verlieren, aber ich übe.“ Ganz unten hat jemand mit dickem Filzstift geschrieben, sechs Wörter auf einem Blatt: „Ich sehe euch nicht. Helft mir.“
+= There are ninety-seven notes on the noticeboard now. “I can’t get to sleep on my own.” “I can’t do spinach.” “I can’t lose, but I’m practising.” Right at the bottom somebody has written with a thick felt pen, six words on one sheet: “I can’t see you. Please help.”
+Es hat noch keine Minute gehangen, da klebten achtundzwanzig Zettel darum herum.
+= It hadn’t been up for a minute when there were twenty-eight notes stuck all round it.
++personen kessler=46.5/5.5 holger=an_der_kurbel walter=44.5/3.5 yildiz=48.5/6.5 prange=44.5/7.5 sandig=49.5/7.5 olejnik=auf_der_deckenkiste nuri=45.5/5.5 carla=48.5/3.5 bo=45.5/7.5 jette=48.5/4.5 milo=48.5/5.5 fritzi=46.5/7.5 kasimir=47.5/7.5 mailin=an_der_sternkarte oskar=44.5/5.5
+@ziel z_kuppel21 wenn=ereignis:nacht21 fertig=m_kuppel21
+# Die Kuppel ist noch zu. Jemand muss an der Kurbel drehen.
+= The dome is still closed. Somebody has to turn the crank.
+? Die Kurbel ist hinten rechts, mit einer Kette bis zur Decke.
+= The crank is at the back on the right, with a chain up to the ceiling.
+@stelle kurbel21 ort=kurbel wenn=ereignis:nacht21
+# Die Kurbel der Kuppel
+= The crank of the dome
+Rostrot und kalt. Herr Matuschek hat sie geölt, wie alles hier oben, jeden Mittwoch vor dem Lesen. Er tritt einen Schritt zurück. „Sie“, sagt er.
+= Rust red and cold. Mr. Matuschek has oiled it, like everything up here, every Wednesday before his reading lesson. He takes a step back. “You do it,” he says.
++griff drehen21 gibt=m_kuppel21
+# Kurbeln
+= Turn the crank
+Erst ächzt es. Dann fällt ein Blatt herunter, das seit achtunddreißig Jahren auf diesen Augenblick gewartet hat. Und dann geht der Himmel auf, einen Spalt breit, von unten nach oben, wie ein Vorhang.
+= First it groans. Then a leaf falls down that has been waiting thirty-eight years for this moment. And then the sky opens, just a crack, from bottom to top, like a curtain.
+@gespraech milo wenn=ereignis:nacht21,!ereignis:schluss21
+milo: Der da ist schwach. Da muss man danebengucken.
+= That one’s faint. You have to look to one side of it.
++thema zucker21
+# Hast du den Zettel hingelegt?
+= Have you put the form out?
+milo: Neben den Zucker. Sie hat ihn schon gesehen. Sie hat ihn nur noch nicht angefasst.
+= Next to the sugar. She’s already seen it. She just hasn’t touched it yet.
+@gespraech holger wenn=ereignis:nacht21,!ereignis:schluss21
+holger: Da oben, der orange. Das war meiner.
+= Up there, the orange one. That was mine.
++thema stern_h21
+# Der mit dem Igel?
+= The one with the hedgehog?
+holger: Den hat er nie verbessert. Dabei ist der viel zu groß.
+= He never corrected it. And it’s much too big.
+
+@ziel z_ende21 wenn=m_kuppel21 fertig=ereignis:schluss21
+# Herr Kessler steht am Fernrohr. Geh zu ihm.
+= Mr. Kessler is standing at the telescope. Go to him.
+? Er wartet auf dich, aber er sagt es nicht.
+= He is waiting for you, but he won’t say so.
+@gespraech kessler wenn=ereignis:nacht21,!ereignis:schluss21
+Er hat beide Hände auf dem Rohr liegen, als wäre es ein Pferd.
+= He has laid both hands on the tube, as if it were a horse.
+kessler: Ist sie offen? Es ist kälter geworden. Also ist sie offen.
+= Is it open? It’s got colder. So it’s open.
++thema durchsehen21 wenn=m_kuppel21 gibt=m_ende21
+# Wollen Sie nicht als Erster hindurchsehen?
+= Don’t you want to be the first to look through it?
+kessler: Ich? Was soll ich denn da sehen?
+= Me? What would I see?
++nichts
+kessler: Hören Sie das? Siebenunddreißig Leute, die nichts sagen. Und diesmal ist es schön.
+= Do you hear that? Thirty-seven people not saying anything. And this time it’s lovely.
+@ereignis schluss21 wenn=m_ende21 zu=am_teleskop
+# Knapp daneben
+= Just past it
+Es antwortet nicht einer. Es antwortet die Klasse.
+= It isn’t one person who answers. It is the class.
+bo: Regel eins.
+= Rule one.
+jette: Schwache Sterne sieht man nur, wenn man danebenschaut.
+= You can only see faint stars if you look to one side of them.
+nuri: Nie direkt hin.
+= Never straight at them.
+fritzi: Immer knapp vorbei.
+= Always just past.
+Herr Kessler beugt sich hinunter. Frau Yildiz stellt das Rohr ein, bis Mai-Lin „halt“ sagt. Er sieht hinein. Er sieht nichts, das merkt man an seinen Schultern. Dann dreht er den Kopf ein kleines Stück zur Seite, so wie er es heute mit dir gemacht hat, mit Bo, mit allen.
+= Mr. Kessler bends down. Miss Yildiz adjusts the telescope until Mai-Lin says “stop”. He looks in. He sees nothing, you can tell by his shoulders. Then he turns his head a little to one side, the way he did with you today, and with Bo, and with everybody.
+Er bleibt ganz still.
+= He keeps perfectly still.
+kessler: Da ist er.
+= There it is.
+milo: Wer ist da?
+= What is?
+kessler: Der Saturn. Mit Ring. Am Rand, ganz am Rand. … Er ist scharf.
+= Saturn. With its ring. At the edge, right at the edge. … It’s sharp.
+Niemand sagt etwas. Carla lacht nicht. Oskar raschelt nicht. Irgendwo hinten singt jemand leise und sehr falsch vor sich hin. Es ist Herr Prange, und keiner hält ihn auf.
+= Nobody says anything. Carla isn’t laughing. Oskar isn’t rustling. Somewhere at the back somebody is singing to himself, softly and very much out of tune. It is Mr. Prange, and nobody stops him.
+Als Letzter kommt Herr Matuschek ans Rohr. Herr Kessler legt ihm die Hand auf die Schulter, genau auf die richtige Stelle.
+= Mr. Matuschek is the last to come to the telescope. Mr. Kessler puts his hand on his shoulder, on exactly the right spot.
+kessler: Na, Igel? Was siehst du?
+= Well, Hedgehog? What can you see?
+Herr Matuschek sieht lange hinein. Dann beschreibt er es ihm. Er braucht dafür kein einziges Bild.
+= Mr. Matuschek looks for a long time. Then he describes it to him. He doesn’t need a single picture to do it.

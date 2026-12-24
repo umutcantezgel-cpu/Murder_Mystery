@@ -10162,6 +10162,18 @@ class LDe extends L {
       'Er macht sich klein und geht einen Schritt zurück.';
 
   @override
+  String get handgriff_daneben_hilfe =>
+      'Wo du hinsiehst, ist nichts. Sieh an den Kindern vorbei und tippe dann das richtige an.';
+
+  @override
+  String get handgriff_daneben_tipp =>
+      'Dort sitzt es. Sieh nicht hin, sieh daneben.';
+
+  @override
+  String get handgriff_daneben_falsch =>
+      '„Ich bin das nicht“, sagt jemand sehr höflich.';
+
+  @override
   String get handgriff_beet_hilfe =>
       'Zieh jede Pflanze an eine Stelle. Oder tippe erst die Pflanze an, dann die Stelle.';
 

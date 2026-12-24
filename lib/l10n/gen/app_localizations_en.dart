@@ -10122,6 +10122,18 @@ class LEn extends L {
       'He makes himself small and takes a step back.';
 
   @override
+  String get handgriff_daneben_hilfe =>
+      'Where you look, there is nothing. Look past the children, then tap the right one.';
+
+  @override
+  String get handgriff_daneben_tipp =>
+      'That’s the seat. Don’t look at it, look beside it.';
+
+  @override
+  String get handgriff_daneben_falsch =>
+      '“That’s not me,” says someone, very politely.';
+
+  @override
   String get handgriff_beet_hilfe =>
       'Drag each plant to a spot. Or tap the plant first, then the spot.';
 
