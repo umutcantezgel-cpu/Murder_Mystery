@@ -3319,6 +3319,12 @@ abstract class L {
   /// **'Gründlich suchen · +2 auf den Wurf · 2 Nachtminuten mehr'**
   String get party_zug_gruendlich;
 
+  /// No description provided for @party_zug_gruendlich_selbst.
+  ///
+  /// In de, this message translates to:
+  /// **'Gründlich suchen · ein Tipp frei oder +2 auf den Wurf · 2 Nachtminuten mehr'**
+  String get party_zug_gruendlich_selbst;
+
   /// No description provided for @party_zug_wuerfel.
   ///
   /// In de, this message translates to:
@@ -3468,6 +3474,12 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Geht der Wurf schief, versuchst du es hier noch einmal.'**
   String get party_zug_wahl_bindung;
+
+  /// No description provided for @party_zug_wahl_selbst.
+  ///
+  /// In de, this message translates to:
+  /// **'Gleich versuchst du es selbst oder lässt die Würfel entscheiden.'**
+  String get party_zug_wahl_selbst;
 
   /// No description provided for @logo_stamp.
   ///

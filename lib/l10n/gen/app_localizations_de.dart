@@ -1868,6 +1868,10 @@ class LDe extends L {
       'Gründlich suchen · +2 auf den Wurf · 2 Nachtminuten mehr';
 
   @override
+  String get party_zug_gruendlich_selbst =>
+      'Gründlich suchen · ein Tipp frei oder +2 auf den Wurf · 2 Nachtminuten mehr';
+
+  @override
   String get party_zug_wuerfel => 'Der Würfel';
 
   @override
@@ -1959,6 +1963,10 @@ class LDe extends L {
   @override
   String get party_zug_wahl_bindung =>
       'Geht der Wurf schief, versuchst du es hier noch einmal.';
+
+  @override
+  String get party_zug_wahl_selbst =>
+      'Gleich versuchst du es selbst oder lässt die Würfel entscheiden.';
 
   @override
   String get logo_stamp => 'Ungelöst';

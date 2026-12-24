@@ -197,15 +197,15 @@
         "handgriff": "nahaufnahme",
         "titel": "Die Box und ihr Schrei",
         "auftrag": "Wann genau schreit sie?",
-        "grund": "stein",
+        "grund": "nische",
         "funde": [
-          {"id": "liste", "was": "zettel", "x": 48, "y": 46, "gross": 1.7, "name": "Der Ablauf der Geräusche", "text": "Der Schrei kommt ganz am Schluss."}
+          {"id": "liste", "was": "zettel", "x": 52, "y": 82, "gross": 1.5, "name": "Der Ablauf der Geräusche", "text": "Der Schrei kommt ganz am Schluss."}
         ],
         "dinge": [
-          {"was": "papiere", "lose": true, "ueber": "liste", "gross": 1.05},
-          {"was": "taschentuch", "lose": true, "x": 70, "y": 68},
-          {"was": "draht", "x": 20, "y": 80, "gross": 1.3},
-          {"was": "lautsprecher", "x": 84, "y": 34, "dreh": 4}
+          {"was": "papiere", "lose": true, "ueber": "liste", "gross": 0.95},
+          {"was": "taschentuch", "lose": true, "x": 74, "y": 88},
+          {"was": "draht", "x": 40, "y": 92, "gross": 1.1},
+          {"was": "lautsprecher", "x": 25, "y": 86, "dreh": 0}
         ]
       }
     ],

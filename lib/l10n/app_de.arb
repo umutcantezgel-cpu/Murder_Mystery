@@ -1078,6 +1078,7 @@
     }
   },
   "party_zug_gruendlich": "Gründlich suchen · +2 auf den Wurf · 2 Nachtminuten mehr",
+  "party_zug_gruendlich_selbst": "Gründlich suchen · ein Tipp frei oder +2 auf den Wurf · 2 Nachtminuten mehr",
   "party_zug_wuerfel": "Der Würfel",
   "party_zug_pate": "Gib das Gerät an {name}, jetzt wird gewürfelt!",
   "@party_zug_pate": {
@@ -1135,6 +1136,7 @@
   "party_zug_protokoll": "Würfelprotokoll",
   "party_zug_kein_wurf": "Noch kein Wurf. Befragungen bleiben würfelfrei.",
   "party_zug_wahl_bindung": "Geht der Wurf schief, versuchst du es hier noch einmal.",
+  "party_zug_wahl_selbst": "Gleich versuchst du es selbst oder lässt die Würfel entscheiden.",
   "logo_stamp": "Ungelöst",
   "lobby_bot_slot": "KI-Partner {n}",
   "@lobby_bot_slot": {
