@@ -1,3 +1,5 @@
+import 'package:mordakte_core/mordakte_core.dart' show Rng;
+
 import 'werk.dart';
 
 /// Die sechs Zimmer im Haus Unruh, je vier Schränke.
@@ -29,6 +31,8 @@ class Bauplan {
   /// Von 0 an, `null` außerhalb des Hauses.
   int? get nummer => kennung.startsWith('h') ? int.parse(kennung.substring(1)) - 1 : null;
   String? get tag => kennung.startsWith('t') ? kennung.substring(1) : null;
+  /// Der Schrank des Tages ist überall derselbe.
+  int? get saat => tag == null ? null : Rng.hashString(kennung);
   int? get frei => kennung.startsWith('f') ? int.parse(kennung.substring(1)) : null;
 
   static const jeZimmer = 4;

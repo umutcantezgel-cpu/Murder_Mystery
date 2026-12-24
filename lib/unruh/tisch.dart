@@ -19,7 +19,8 @@ enum Hausphase {
 /// Ein Schrank und alle, die ihn öffnen wollen: eine Person davor, die anderen im Nebenzimmer mit dem Handbuch.
 ///
 /// Züge: `sitz [Kennung, Name]…`, `plan Kennung Saat Sprache Fassung Wer`, `tausch Schritt Wer`, `bereit Schritt`,
-/// `tu Schritt Nummer Fach Seite Rest [Werte]`, `aus Schritt`. Die Nummer zählt, was dieses Gerät schon getan hat.
+/// `tu Schritt Nummer Fach Seite Rest [Werte]`, `aus Schritt`. Die Nummer steigt auf jedem Gerät mit jedem Handgriff, so gilt
+/// keiner zweimal.
 class Haustisch implements Tischregeln {
   Haustisch({this.allein = false, this.ohneNetz = false});
 
@@ -70,6 +71,8 @@ class Haustisch implements Tischregeln {
   @override
   int? platz(String wer) => switch (sitze.indexWhere((s) => s.$1 == wer)) { -1 => null, final i => i };
   bool bereit(String wer) => _bereit.contains(wer);
+
+  /// Die Nummer für den nächsten Handgriff von diesem Gerät.
   int taten(String wer) => _taten[wer] ?? 0;
   bool get ruht => laeuft && sitze.length < mindestens;
   int get sterne => geschafft ? schrank!.sterne(rest) : 0;
@@ -105,7 +108,7 @@ class Haustisch implements Tischregeln {
       case ['bereit', final int nr]:
         return nr == schritt && phase == Hausphase.vorher && sitzt(von) && !ruht && !bereit(von);
       case ['tu', final int nr, final int zahl, final int fach, final int seite, final int rest, final List<Object?> was]:
-        if (nr != schritt || phase != Hausphase.spielt || ruht || !sitzt(von) || zahl != taten(von) || rest < 0) return false;
+        if (nr != schritt || phase != Hausphase.spielt || ruht || !sitzt(von) || zahl < taten(von) || rest < 0) return false;
         if (fach < 0 || fach >= schrank!.faecher.length || seite < 0 || seite > 1 || !was.every((w) => w is int)) return false;
         final f = schrank!.faecher[fach];
         return !f.fertig && _darfSeite(von, Seite.values[seite]) && f.darf(Seite.values[seite], was.cast<int>());
@@ -139,8 +142,8 @@ class Haustisch implements Tischregeln {
         _bereit.clear();
       case ['bereit', _]:
         _bereit.add(z.von);
-      case ['tu', _, _, final int fach, final int seite, final int rest, final List<Object?> was]:
-        _taten[z.von] = taten(z.von) + 1;
+      case ['tu', _, final int zahl, final int fach, final int seite, final int rest, final List<Object?> was]:
+        _taten[z.von] = zahl + 1;
         this.rest = rest;
         final s = Seite.values[seite], w = was.cast<int>(), a = schrank!.tu(fach, s, w, rest);
         letzte = (nr: ++_nr, von: z.von, fach: fach, seite: s, was: w, antwort: a);

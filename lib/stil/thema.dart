@@ -295,6 +295,18 @@ class AkteStil {
     sigel: 'BA',
   );
 
+  /// Das Haus Unruh: Pflaumenblau und Messing, wie die Tapete im Flur.
+  static const unruh = AkteStil(
+    id: 'unruh',
+    akzent: Color(0xFFE2B45A),
+    akzentHell: Color(0xFFF9E2AA),
+    hintergrund: Color(0xFF4A3168),
+    nacht: Color(0xFF140D1C),
+    signal: Color(0xFFC8402F),
+    akzent2: Color(0xFF8FBF8A),
+    sigel: 'HU',
+  );
+
   /// Der Laternenbote: Papier unter einer Straßenlaterne, ringsum blaue Stunde.
   static const zeitung = AkteStil(
     id: 'zeitung',
@@ -437,6 +449,7 @@ class AkteStil {
         'alibi' => alibi,
         'augenzeuge' => augenzeuge,
         'bunterabend' => bunterabend,
+        'unruh' => unruh,
         _ => kerzenmessing,
       };
 
