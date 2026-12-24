@@ -190,12 +190,16 @@ class PortraitPainter extends CustomPainter {
   (FigurAussehen, _Masse) _bereit(Size size) {
     final a = _a;
     _fein = fein ?? size.width >= 240;
-    return (
-      a,
-      _Masse.fuer(a)
-        ..fall = _m.offen * 1.7
-        ..arme = _fein ? 7 : 0,
-    );
+    final m = _Masse.fuer(a)
+      ..fall = _m.offen * 1.7
+      ..arme = _fein ? 7 : 0;
+    if (_fein && !background) {
+      // Ohne Rahmen darf nichts am Bildrand enden: Die Arme passen in die Breite.
+      final platz = 50 / _lage(a, size).$2 - 3.4;
+      m.schulter = math.min(m.schulter, platz);
+      m.arme = ((platz - m.schulter) / 0.6).clamp(0.0, 7.0);
+    }
+    return (a, m);
   }
 
   /// Wohin die Mitte der Büste rückt und wie groß sie wird, in Hundertsteln der Bildbreite.
@@ -410,7 +414,8 @@ class _Masse {
   }
 
   /// Halbe Kopfbreite, Kiefer, Kinn, halbe Halsbreite, halbe Schulterbreite.
-  final double b, kiefer, kinnBreite, hals, schulter;
+  final double b, kiefer, kinnBreite, hals;
+  double schulter;
 
   /// Blickrichtung: +1 nach rechts im Bild, −1 nach links.
   final double dreh;

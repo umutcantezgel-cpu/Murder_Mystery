@@ -144,12 +144,15 @@ class _Tafel extends StatelessWidget {
                 Icon(handy ? Icons.touch_app_rounded : Icons.ads_click_rounded, color: f.akzent, size: 28),
                 const SizedBox(width: MMass.s12),
                 Flexible(
-                  child: Text(
-                    text,
+                  // Die Tasten stehen im Satz, sonst hängen sie bei zwei Zeilen allein am Rand.
+                  child: Text.rich(
+                    TextSpan(
+                      text: text,
+                      children: [for (final z in zeichen) WidgetSpan(alignment: PlaceholderAlignment.middle, child: Padding(padding: const EdgeInsets.only(left: 6), child: z))],
+                    ),
                     style: s.text.copyWith(color: f.papier, fontSize: handy ? 16 : 18, height: 1.3),
                   ),
                 ),
-                if (zeichen.isNotEmpty) ...[const SizedBox(width: MMass.s12), for (final z in zeichen) Padding(padding: const EdgeInsets.only(right: 4), child: z)],
               ],
             ),
           ),
