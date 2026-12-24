@@ -14356,4 +14356,7 @@ class LDe extends L {
 
   @override
   String get zeuge_ruf_klar => 'Ich sehe es genau vor mir.';
+
+  @override
+  String get zeitung_schein_zug => 'Augen auf: Wer saß am Fenster?';
 }

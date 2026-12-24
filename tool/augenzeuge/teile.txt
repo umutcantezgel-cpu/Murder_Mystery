@@ -64,7 +64,7 @@ grau | grey
 violett | purple
 hell | light
 
-== extra | Auffällig | Striking
+== extra | Auffällig | Extras
 nichts | nothing
 roter Schal | red scarf
 gelber Schal | yellow scarf

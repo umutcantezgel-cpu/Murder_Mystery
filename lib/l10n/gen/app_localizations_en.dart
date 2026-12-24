@@ -14312,4 +14312,7 @@ class LEn extends L {
 
   @override
   String get zeuge_ruf_klar => 'I can see it before me.';
+
+  @override
+  String get zeitung_schein_zug => 'Eyes open: who was at the window?';
 }

@@ -10927,5 +10927,7 @@
   "zeuge_ruf_hut": "Hut oder kein Hut?",
   "zeuge_ruf_haare": "Und die Haare?",
   "zeuge_ruf_nochmal": "Noch mal von vorn.",
-  "zeuge_ruf_klar": "Ich sehe es genau vor mir."
+  "zeuge_ruf_klar": "Ich sehe es genau vor mir.",
+  "zeitung_schein_zug": "Augen auf: Wer saß am Fenster?",
+  "@zeitung_schein_zug": {"placeholders": {}}
 }

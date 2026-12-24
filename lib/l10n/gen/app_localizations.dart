@@ -23098,6 +23098,12 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Ich sehe es genau vor mir.'**
   String get zeuge_ruf_klar;
+
+  /// No description provided for @zeitung_schein_zug.
+  ///
+  /// In de, this message translates to:
+  /// **'Augen auf: Wer saß am Fenster?'**
+  String get zeitung_schein_zug;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

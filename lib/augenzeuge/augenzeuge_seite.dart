@@ -96,7 +96,8 @@ class AugenzeugeSeiteState extends State<AugenzeugeSeite> with WachBleiben {
   Future<void> _zurueck() async {
     if (fahrt == null && !_amTisch) return _stelltAuf ? setState(() => _stelltAuf = false) : context.go(widget.zurueck);
     final f = fahrt;
-    if (f != null ? !f.fertig : !_fertig) {
+    // Vor der ersten Antwort geht nichts verloren, dann fragt auch niemand nach.
+    if (f != null ? !f.fertig && f.punkte.isNotEmpty : !_fertig) {
       final l = L.of(context);
       final ja = await frageKarteikarte(
         context,

@@ -123,7 +123,8 @@ Die Startseite zeigt immer ein **Filmplakat**. Darunter liegt die Reihe aller Pl
 - **Die andere Hälfte**, die lange Geschichte: **Geschichte beginnen** oder **Weiterspielen**, dazu **Alle Kapitel**.
 - **Nachteinsätze** und **Beschattungen** (Abschnitt 3.2).
 - **Die freie Altstadt**, **dein Büro**, die Zeitung **Der Laternenbote**, **Auf Sendung**, **Ohrenzeuge**, das
-  **Puppenhaus**, das **Rätselkabinett** und das Partyspiel **Das falsche Alibi** (Abschnitt 3.3).
+  **Puppenhaus**, das **Rätselkabinett** und die Partyspiele **Das falsche Alibi** und **Der Augenzeuge**
+  (Abschnitt 3.3).
 - **Die acht Akten** für einen Abend: **Spielen** öffnet den Assistenten (Abschnitt 4), **Akte ansehen** die Seite der
   Akte. Beim ersten Mal heißt der Knopf am Schlosskeller **Sofort ermitteln** und führt ohne Einstellungen hinein,
   **Eigenen Abend planen** steht daneben.
@@ -236,6 +237,12 @@ Person weiß nicht, an welchem. Ihr fragt reihum, zeichnet zusammen an einem Bil
 deine geheime Karte gedrückt, solange du liest: Lässt du los, liegt sie wieder verdeckt. Mit **Jeder am eigenen Handy**
 trefft ihr euch über einen Rundencode oder QR-Code: Dann gibt niemand ein Gerät herum, und beim Zeichnen seht ihr den
 Strich der anderen entstehen. Wer später kommt, spielt ab der nächsten Runde mit.
+
+**Der Augenzeuge:** Ein Zug fährt vorbei, in den hellen Fenstern sitzen Leute. Danach baust du ein Gesicht aus dem
+Gedächtnis nach oder erkennst es unter ähnlichen wieder. Der **Bummelzug** hält an jedem Fenster, der **Nachtexpress**
+fährt durch. Der **Zug des Tages** ist für alle derselbe. Zusammen spielt ihr zu zweit bis zu acht: Eine Person sieht
+den Zug und beschreibt das Gesicht nach einer verrückten Regel, die anderen bauen gegen die Uhr. An einem Gerät baut ihr
+gemeinsam ein Bild. Mit **Jeder am eigenen Handy** baut jede Person ihr eigenes, und danach hängen alle nebeneinander.
 
 ---
 
