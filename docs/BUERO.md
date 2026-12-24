@@ -5,7 +5,7 @@ Die Detektei zum Herumlaufen, Einrichten und Besuchtwerden (`/buero`, Kachel auf
 ## Woraus es besteht
 
 - **Karte**: die Räume aus `content/ermittlung/orte/detektei/`, aber mit den Möbeln, die gerade stehen (`lib/buero/karte.dart`, `ScenarioDef.eingerichtet`). Nach dem Einrichten baut die Seite eine neue Karte.
-- **Möbel**: Was im Haus steht, führt zu einer Spielart (Anruf zum Fall des Tages, Briefkästen zur Post, Regale zu den Akten …, `taten.dart`). Dazu ein Laden mit rund hundertzwanzig Stücken für Sterne aus allen Spielarten. Wegräumen bringt die Sterne zurück.
+- **Möbel**: Was im Haus steht, führt zu einer Spielart (Anruf zum Fall des Tages, Briefkästen zur Post, Zeitungsstapel zum Laternenboten, Regale zu den Akten …, `taten.dart`). Dazu ein Laden mit rund hundertzwanzig Stücken für Sterne aus allen Spielarten. Wegräumen bringt die Sterne zurück.
 - **Regeln** (`stand.dart`): Kein Möbel steht vor einer Tür, und zu jeder Tür und jedem brauchbaren Möbel bleibt ein Weg.
 - **Leute**: Marlies ist immer da, dazu jeden halben Tag andere drei aus dem Haus. Nach Fällen klopft Besuch, der einmal kommt und danach im Gästebuch steht. Höchstens zwei Wünsche sind zugleich offen, jeder erfüllte bringt zwei Sterne.
 - **Spielstand**: eine Zeile `buero` im `MetaStore`.

@@ -18,6 +18,8 @@ Email: [to be added before release]
 
 This data is kept in the app's storage, or in the page's local storage in a browser. The app does not send it to us. You delete it by uninstalling the app or by clearing the website data in your browser. If you have turned on backups by Google (Android) or Apple (iCloud) on your device, it is part of your own backup. On Android this only applies if your device encrypts the backup itself, for example with your screen lock. We have no access to these backups.
 
+If you let the daily newspaper in the game knock, one notification a day appears. It is created on your device, and nothing is transmitted for it.
+
 ## Online evenings
 When you play an evening with everyone on their own device, or investigate a chapter together, the devices exchange messages through a relay service.
 

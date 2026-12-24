@@ -34,6 +34,7 @@ import '../einsatz/uebersicht.dart';
 import '../party/skript.dart';
 import '../ohrenzeuge/ohrenzeuge_seite.dart';
 import '../kabinett/kabinett_seite.dart';
+import '../zeitung/zeitung_seite.dart';
 import '../puppenhaus/gemeinsam/seite.dart';
 import '../puppenhaus/puppenhaus_seite.dart';
 import '../stil/tokens.dart';
@@ -118,6 +119,7 @@ abstract final class Routes {
   static const buero = '/buero';
   static const puppenhaus = '/puppenhaus';
   static const kabinett = '/kabinett';
+  static const zeitung = '/zeitung';
   static const puppenrunde = '/puppenhaus/runde';
   static const puppenrundeTreffen = '/gemeinsam?ziel=${RundenKapitel.puppenhaus}';
   static const beschattungen = '/beschattungen';
@@ -214,6 +216,9 @@ CustomTransitionPage<void> _fade(BuildContext context, GoRouterState state, Widg
 /// Ebene liegen allein im Navigator (der Wechsel läuft über `go`), die Taste
 /// würde sonst die App schließen. Sie führt stattdessen nach [ziel]; liegt unter
 /// der Seite eine andere (Deck-Bau per `push`), schließt sie nur die Seite.
+/// Wohin es von einer Seite zurückgeht, die von mehreren Orten aus zu erreichen ist (`?aus=zeitung`).
+String _woher(GoRouterState s) => switch (s.uri.queryParameters['aus']) { 'geschichte' => Routes.geschichte, 'zeitung' => Routes.zeitung, _ => Routes.detektei };
+
 Widget _zurueckNach(String ziel, Widget seite) => Builder(
   builder: (context) => PopScope(
     canPop: false,
@@ -269,7 +274,7 @@ GoRouter buildRouter(AppState app, {String initialLocation = Routes.start, Abend
       path: Routes.puppenhaus,
       pageBuilder: (c, s) {
         final code = s.uri.queryParameters['nacht'], tag = s.uri.queryParameters['tag'];
-        final zurueck = s.uri.queryParameters['aus'] == 'geschichte' ? Routes.geschichte : Routes.detektei;
+        final zurueck = _woher(s);
         return _fade(c, s, _zurueckNach(zurueck, PuppenhausSeite(key: ValueKey((code, tag)), code: code, tag: tag, los: s.uri.queryParameters['los'] == '1', zurueck: zurueck)));
       },
     ),
@@ -277,7 +282,14 @@ GoRouter buildRouter(AppState app, {String initialLocation = Routes.start, Abend
       path: Routes.kabinett,
       pageBuilder: (c, s) {
         final q = s.uri.queryParameters;
-        return _fade(c, s, KabinettSeite(key: ValueKey((q['fach'], q['aufgabe'], q['tag'], q['turnier'])), fach: q['fach'], aufgabe: q['aufgabe'], tag: q['tag'], turnier: q['turnier'] == '1', zurueck: q['aus'] == 'geschichte' ? Routes.geschichte : Routes.detektei));
+        return _fade(c, s, KabinettSeite(key: ValueKey((q['fach'], q['aufgabe'], q['tag'], q['turnier'])), fach: q['fach'], aufgabe: q['aufgabe'], tag: q['tag'], turnier: q['turnier'] == '1', zurueck: _woher(s)));
+      },
+    ),
+    GoRoute(
+      path: Routes.zeitung,
+      pageBuilder: (c, s) {
+        final q = s.uri.queryParameters;
+        return _fade(c, s, ZeitungSeite(key: ValueKey((q['tag'], q['raetsel'])), tag: q['tag'], spiel: q['raetsel'], zurueck: q['aus'] == 'buero' ? Routes.buero : Routes.detektei));
       },
     ),
     GoRoute(
@@ -381,7 +393,7 @@ GoRouter buildRouter(AppState app, {String initialLocation = Routes.start, Abend
       path: Routes.tagesfall,
       pageBuilder: (c, s) {
         final tag = s.uri.queryParameters['tag'];
-        return _fade(c, s, _zurueckNach(Routes.detektei, TagesfallSeite(key: ValueKey(tag), tag: tag)));
+        return _fade(c, s, _zurueckNach(_woher(s), TagesfallSeite(key: ValueKey(tag), tag: tag, zurueck: _woher(s))));
       },
     ),
     GoRoute(
