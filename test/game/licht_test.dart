@@ -10,7 +10,7 @@ import 'package:mordakte/game/scene/palette.dart';
 void main() {
   const view = Rect.fromLTWH(-400, -100, 800, 500);
   const taschenlampe = SceneLight(3.3, 4.1, 4.5, cone: 0.7), schein = SceneLight(3.3, 4.1, 1.2, strength: 0.75);
-  const fest = SceneLight(6, 2, 3, fest: true);
+  const fest = SceneLight(6, 2, 3, fest: true), lampe = GlowLight(1, 5, 0.5, 2, Color(0xFFFFC060), 1);
 
   void zeichne(LightingRenderer licht, Canvas c, List<SceneLight> lichter, {Rect view = view, List<SceneLight> feste = const [fest], double flash = 0}) => licht.renderRuhig(
     c,
@@ -18,19 +18,23 @@ void main() {
     mode: LightMode.night,
     darkness: 0.7,
     lights: lichter,
-    glows: const [],
+    glows: const [lampe],
     raeume: const [],
     feld: view.inflate(200),
     flash: flash,
-    festes: () => (lights: feste, litRooms: const [], glows: const [GlowLight(1, 5, 0.5, 2, Color(0xFFFFC060), 1)], fenster: const [], fensterFarbe: const Color(0xFF9DB8F2)),
+    festes: () => (lights: feste, litRooms: const [], glows: const [lampe], fenster: const [], fensterFarbe: const Color(0xFF9DB8F2)),
   );
 
-  Future<ByteData> male(List<SceneLight> lichter, {List<SceneLight> feste = const [fest], double flash = 0}) async {
+  Future<ByteData> male(List<SceneLight> lichter, {List<SceneLight> feste = const [fest], double flash = 0, bool ruhig = true}) async {
     final licht = LightingRenderer(ScenePalette.fallback);
     final aufnahme = PictureRecorder();
     final c = Canvas(aufnahme)..translate(-view.left, -view.top);
     c.drawRect(view, Paint()..shader = Gradient.linear(view.topLeft, view.bottomRight, const [Color(0xFFE8C070), Color(0xFF3060A0)]));
-    zeichne(licht, c, lichter, feste: feste, flash: flash);
+    if (ruhig) {
+      zeichne(licht, c, lichter, feste: feste, flash: flash);
+    } else {
+      licht.render(c, view, mode: LightMode.night, darkness: 0.7, lights: [...lichter, ...feste], litRooms: const [], glows: const [lampe], raeume: const []);
+    }
     final bild = aufnahme.endRecording().toImageSync(view.width.round(), view.height.round());
     final daten = (await bild.toByteData())!;
     bild.dispose();
@@ -58,6 +62,21 @@ void main() {
     expect(hell(bewegt), greaterThan(ohne + 0.2));
     expect(hell(await male(const [taschenlampe, schein])), greaterThan(hell(bewegt) + 2));
     expect(hell(await male(const [], flash: 0.5)), greaterThan(ohne + 10), reason: 'der Blitz erhellt alles');
+  });
+
+  test('Die Taschenlampe aus dem fertigen Bild leuchtet wie die gemalte', () async {
+    for (final wohin in const [0.7, 2.4, -1.9]) {
+      final lampen = [SceneLight(5, 5, 4.5, cone: wohin), const SceneLight(5, 5, 1.2, strength: 0.75)];
+      final browser = await male(lampen), sonst = await male(lampen, ruhig: false);
+      var summe = 0, weit = 0;
+      for (var i = 0; i < browser.lengthInBytes; i++) {
+        final d = (browser.getUint8(i) - sonst.getUint8(i)).abs();
+        summe += d;
+        weit = math.max(weit, d);
+      }
+      expect(summe / browser.lengthInBytes, lessThan(1.5), reason: 'im Mittel gleich hell');
+      expect(weit, lessThan(40), reason: 'auch an den Kanten des Kegels');
+    }
   });
 
   test('Steht die eigene Figur still, bleibt das Bild des Lichts, wie es ist', () {

@@ -163,10 +163,46 @@ class LightingRenderer {
       if (flash > 0.01) c.drawRect(feld, p..color = withAlpha(const Color(0xFFE6EEFF), flash * 0.75));
       p.color = const Color(0xFF000000);
       for (final l in lights) {
-        if (l.cone != null) _kegel(c, l, p);
-        _schein(c, l.x, l.y, 0.7, l.radius, l.farbe, 0.92 * l.strength, _raumVon(raeume, l.x, l.y), p);
+        if (l.cone != null) _legeKegel(c, l);
+        _schein(c, l.x, l.y, 0.7, l.radius, l.farbe, 0.92 * l.strength, _raumVon(raeume, l.x, l.y), p, ausBildern: true);
       }
     });
+  }
+
+  /// Runde Verläufe mit dem Radius [_hofRadius] in Weiß: der Schein auf dem Boden und der in der Luft ([_schein]).
+  static final Image? _bodenschein = _verlauf(const [1, 0.72, 0.26, 0], const [0, 0.34, 0.7, 1]), _luftschein = _verlauf(const [0.55, 0.2, 0], const [0, 0.5, 1]);
+
+  static Image? _verlauf(List<double> deckung, List<double> stellen) => rastern(
+    Rect.fromCircle(center: Offset.zero, radius: _hofRadius),
+    1,
+    (c) => c.drawCircle(Offset.zero, _hofRadius, Paint()..shader = Gradient.radial(Offset.zero, _hofRadius, [for (final d in deckung) withAlpha(const Color(0xFFFFFFFF), d)], stellen)),
+  );
+
+  /// Der Kegel einer Taschenlampe, nach rechts gerichtet und flach auf dem Boden, 24 Bildpunkte je Kachel.
+  final Map<(double, Color, double), Image?> _kegelbilder = {};
+  static const _kegelRes = 24.0;
+
+  /// Wie [_kegel], aber aus einem fertigen Bild, das nur noch gedreht wird.
+  void _legeKegel(Canvas c, SceneLight l) {
+    final len = l.radius * _kegellaenge, feld = Rect.fromLTRB(0, -len * 0.55, len, len * 0.55);
+    final bild = _kegelbilder[(l.radius, l.farbe, l.strength)] ??= rastern(feld, _kegelRes, (c) => _kegel(c, SceneLight(0, 0, l.radius, cone: 0, farbe: l.farbe, strength: l.strength), Paint()..blendMode = BlendMode.plus, flach: true));
+    if (bild == null) return _kegel(c, l, Paint()..blendMode = BlendMode.plus);
+    final o = Iso.toScreen(l.x, l.y);
+    c
+      ..save()
+      ..translate(o.dx, o.dy);
+    Iso.applyGround(c);
+    c
+      ..rotate(l.cone!)
+      ..drawImageRect(
+        bild,
+        Rect.fromLTWH(0, 0, bild.width.toDouble(), bild.height.toDouble()),
+        Rect.fromLTWH(feld.left, feld.top, bild.width / _kegelRes, bild.height / _kegelRes),
+        Paint()
+          ..blendMode = BlendMode.plus
+          ..filterQuality = FilterQuality.low,
+      )
+      ..restore();
   }
 
   /// So oft entstand im Browser eine neue Lichtkarte (Tests).
@@ -187,6 +223,10 @@ class LightingRenderer {
   static const _mal = BlendMode.modulate;
 
   void dispose() {
+    for (final b in _kegelbilder.values) {
+      b?.dispose();
+    }
+    _kegelbilder.clear();
     _ruhe?.dispose();
     _ruhe = null;
     _karte?.dispose();
@@ -399,13 +439,27 @@ class LightingRenderer {
   /// Lichtschein einer Lampe: ein Kreis auf dem Boden und ein Schein in Höhe
   /// der Lampe, der Wände und Figuren trifft. Im Innenraum endet er zum
   /// größten Teil an den eigenen Wänden.
-  void _schein(Canvas c, double x, double y, double z, double radius, Color farbe, double k, RoomDef? raum, Paint p) {
+  void _schein(Canvas c, double x, double y, double z, double radius, Color farbe, double k, RoomDef? raum, Paint p, {bool ausBildern = false}) {
     final innen = raum != null && !raum.outdoor;
+    void lege(Image bild, Offset mitte, double r, double a) => c.drawImageRect(
+      bild,
+      Rect.fromLTWH(0, 0, bild.width.toDouble(), bild.height.toDouble()),
+      Rect.fromCircle(center: mitte, radius: r),
+      Paint()
+        ..blendMode = BlendMode.plus
+        ..filterQuality = FilterQuality.low
+        ..colorFilter = ColorFilter.mode(withAlpha(farbe, a), BlendMode.modulate),
+    );
     void malen(double a) {
-      final o = Iso.toScreen(x, y);
+      final o = Iso.toScreen(x, y), boden = ausBildern ? _bodenschein : null, luft = ausBildern ? _luftschein : null;
       c.save();
       c.translate(o.dx, o.dy);
       Iso.applyGround(c);
+      if (boden != null && luft != null) {
+        lege(boden, Offset.zero, radius, a);
+        c.restore();
+        return lege(luft, Iso.toScreen(x, y, z + 0.25), radius * 30, a);
+      }
       p.shader = Gradient.radial(
         Offset.zero,
         radius,
@@ -432,12 +486,17 @@ class LightingRenderer {
     }
   }
 
-  void _kegel(Canvas c, SceneLight l, Paint p) {
+  static const _kegellaenge = 1.75;
+
+  /// Lichtkegel auf dem Boden; mit [flach] von oben gesehen, die Lampe im Ursprung.
+  void _kegel(Canvas c, SceneLight l, Paint p, {bool flach = false}) {
     final o = Iso.toScreen(l.x, l.y);
     c.save();
-    c.translate(o.dx, o.dy);
-    Iso.applyGround(c);
-    final len = l.radius * 1.75;
+    if (!flach) {
+      c.translate(o.dx, o.dy);
+      Iso.applyGround(c);
+    }
+    final len = l.radius * _kegellaenge;
     // Drei Kegel ineinander: weicher Rand ohne Weichzeichner.
     for (final (halb, a) in const [(0.56, 0.2), (0.46, 0.26), (0.34, 0.32)]) {
       final path = Path()..moveTo(0, 0);
