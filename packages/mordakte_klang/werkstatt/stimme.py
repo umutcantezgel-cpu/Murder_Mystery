@@ -500,19 +500,28 @@ def peilwagen(repo, arbeit, band='peilwagen'):
     print(band, len(z), 'Zeilen,', sum(len(t.split()) for _, t, *_ in z), 'Wörter,', len(liste(arbeit)), 'Abschnitte')
 
 
-PHILOMENA = ['fantine', -1.5]
+# Das Theater Nadelöhr. Wer an einem Abend zusammen verdächtigt wird, klingt nie wie ein anderer.
+ENSEMBLE = {
+    'philomena': ['fantine', -1.5], 'lambert': ['charles', -1.5],
+    'pankraz': ['michael', -3], 'hyazinth': ['charles', 1], 'zinnober': ['george', -3], 'halbton': ['paul', -2], 'purzel': ['paul', 2.5],
+    'melusine': ['azelma', 0], 'ludmilla': ['jane', 0], 'mirabelle': ['eve', 1], 'kassandra': ['vera', 0], 'adelgunde': ['mary', -2],
+}
 
 
 def buntzeilen(repo):
     """Der bunte Abend (content/bunterabend): Philomena sagt die Nummern an, kommentiert die Tafel und liest die Fragen vor.
+    „Hinter dem Vorhang“ reden auch alle anderen aus dem Theater, jede Person als eigene Rolle.
     Wo ein Name eingesetzt wird (`{wer}`), bleibt sie stumm."""
     v = json.loads((repo / 'content/bunterabend/vorrat.json').read_text())
     alle = [t for teil in ('ansagen', 'tafel') for liste in v[teil].values() for t in liste] + v['fragen']
-    return [('philomena', t[KURZ], PHILOMENA) for t in alle if '{wer}' not in t[KURZ]]
+    folgen = json.loads((repo / 'content/bunterabend/staffel.json').read_text())['folgen']
+    hinten = [z for f in folgen for z in [*(('philomena', t) for t in f['vorspiel']), *((x['wer'], x['sagt']) for x in f['leute']), *((x['wer'], x['text']) for x in f['loesung'])]]
+    # Dieselbe Person sagt denselben Satz nur einmal.
+    return list({(wer, t[KURZ]): (wer, t[KURZ], ENSEMBLE[wer]) for wer, t in [*(('philomena', t) for t in alle if '{wer}' not in t[KURZ]), *hinten]}.values())
 
 
 def bunterabend(repo, arbeit):
-    """Was Philomena Samt vor dem Vorhang sagt."""
+    """Was Philomena Samt vor dem Vorhang sagt und die anderen dahinter."""
     z = buntzeilen(repo)
     alle = {'kapitel/bunterabend': {f'rede|{wer}|{i}|{json.dumps(r)}': t for i, (wer, t, r) in enumerate(z)}}
     arbeit.mkdir(parents=True, exist_ok=True)
@@ -537,6 +546,48 @@ def unruh(repo, arbeit):
     arbeit.mkdir(parents=True, exist_ok=True)
     (arbeit / 'texte.json').write_text(json.dumps(alle, ensure_ascii=False, indent=1))
     print('unruh', len(z), 'Zeilen,', sum(len(t.split()) for _, t, _ in z), 'Wörter,', len(liste(arbeit)), 'Abschnitte')
+
+
+def buerostimme(wer):
+    """Wer ins Büro kommt, klingt wie zuletzt in der langen Geschichte, nur nie durchs Telefon."""
+    k = BESETZUNG['kapitel']
+    folge = [k['buero'], k['*'], *(k.get(f'geschichte_{n:02}', {}) for n in range(24, 0, -1))]
+    return next(([x for x in liste[wer] if x not in ('telefon', 'atem')] for liste in folge if wer in liste), None)
+
+
+def buerozeilen(repo):
+    """„Dein Büro“ (content/buero/besuche.json), je Band (wer oder '', Text, Rolle, Rollen der Anführungen): `buero`, was die Hausleute zwischendurch
+    sagen und sich wünschen, und `buero_besuch`, wer klopft. Die eigenen Antworten liest man selbst."""
+    b, n = json.loads((repo / 'content/buero/besuche.json').read_text()), 1 if KURZ == 'de' else 2
+
+    def zeilen(kennung, saetze):
+        for z in saetze or ():
+            if z[0] == 'du':
+                continue
+            reden = []
+            if not z[0]:
+                reden = [next((buerostimme(q['wer']) for q in KAPITELZITATE.get(kennung, ()) if q['de'] in rede), None) for rede in ZITAT.findall(z[1])]
+            yield z[0] or '', z[n], buerostimme(z[0]) if z[0] else [STIMME, 0], reden if any(reden) and len(reden) == len(ZITAT.findall(z[n])) else []
+
+    alltag = [z for p in b['leute'].values() for a in p.get('alltag', ()) for z in zeilen('buero', a['saetze'])]
+    wunsch = [(w['wer'], w[x][n - 1], buerostimme(w['wer']), []) for w in b['wuensche'] for x in ('bitte', 'dank')]
+    besuch = [z for v in b['besuche'] for liste in (v['saetze'], *(a['saetze'] for a in v['antworten'])) for z in zeilen('buero_besuch', liste)]
+    return {'buero': alltag + wunsch, 'buero_besuch': besuch}
+
+
+def buero(repo, arbeit):
+    """Alles, was in deinem Büro gesagt wird."""
+    alle = {}
+    for band, z in buerozeilen(repo).items():
+        t = alle.setdefault(f'kapitel/{band}', {})
+        for wer, text, rolle, reden in z:
+            if not rolle:
+                print('ohne Stimme:', wer)
+            elif text not in {x for k, x in t.items() if k.split('|')[1] == wer}:
+                t['|'.join(['rede', wer, str(len(t)), json.dumps(rolle), *map(json.dumps, reden)])] = text
+    arbeit.mkdir(parents=True, exist_ok=True)
+    (arbeit / 'texte.json').write_text(json.dumps(alle, ensure_ascii=False, indent=1))
+    print({a.split('/')[1]: f"{len(t)} Zeilen, {sum(len(x.split()) for x in t.values())} Wörter" for a, t in alle.items()}, len(liste(arbeit)), 'Abschnitte')
 
 
 def gerichtszeilen(repo, akte):
@@ -1296,6 +1347,8 @@ def gueltig(repo, kennung):
         return {str(pruefsumme(f'poldi: {t}')) for _, t in ohrzeilen(repo)}
     if kennung == 'bunterabend':
         return {str(pruefsumme(f'{wer}: {x}')) for wer, x, _ in buntzeilen(repo)}
+    if kennung in ('buero', 'buero_besuch'):
+        return {str(pruefsumme(f'{wer}: {x}')) for wer, x, *_ in buerozeilen(repo)[kennung]}
     if kennung == 'unruh':
         return {str(pruefsumme(f'{wer}: {x}')) for wer, x, _ in unruhzeilen(repo)}
     if kennung.startswith('gericht_'):
@@ -1372,4 +1425,4 @@ if __name__ == '__main__':
     if rest and rest[-1].startswith('--sprache='):
         KURZ = rest.pop().split('=')[1]
         STIMME, SPRACHE = SPRACHEN[KURZ]
-    {f.__name__: f for f in (texte, kapitel, griffe, luecken, wachen, ohrenzeuge, sendung, peilwagen, bunterabend, unruh, gericht, post, sprechen, pruefen, atem, packen, baender, hoehen)}[befehl](*[Path(r) if '/' in r and not re.fullmatch(r'\d+/\d+', r) else r for r in rest])
+    {f.__name__: f for f in (texte, kapitel, griffe, luecken, wachen, ohrenzeuge, sendung, peilwagen, bunterabend, unruh, buero, gericht, post, sprechen, pruefen, atem, packen, baender, hoehen)}[befehl](*[Path(r) if '/' in r and not re.fullmatch(r'\d+/\d+', r) else r for r in rest])

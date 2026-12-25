@@ -11,6 +11,7 @@ import 'pult.dart';
 import 'rubylied.dart';
 
 part 'szenen_bahnhof.dart';
+part 'szenen_buero.dart';
 part 'szenen_burg.dart';
 part 'szenen_freibad.dart';
 part 'szenen_fruehling.dart';
@@ -701,6 +702,21 @@ final Map<String, (Bus Function(KlangZufall z), double)> _katalog = {
   'szene_treppensingt': (_treppensingt, -23),
   'szene_muenzerollt': (_muenzerollt, -26),
   'szene_muenzelegt': (_muenzelegt, -26),
+  'szene_geigewarm': (_geigewarm, -26),
+  'szene_zweibleistifte': (_zweibleistifte, -31),
+  'szene_dackelschnarcht': (_dackelschnarcht, -29),
+  'szene_duscheregnet': (_duscheregnet, -27),
+  'szene_hausseufzt': (_hausseufzt, -26),
+  'szene_modellbahn': (_modellbahn, -27),
+  'szene_kesselzufrieden': (_kesselzufrieden, -26),
+  'szene_rohrwird': (_rohrwird, -28),
+  'szene_dreistempel': (_dreistempel, -25),
+  'szene_birnenbiss': (_birnenbiss, -30),
+  'szene_ofenuhr': (_ofenuhr, -30),
+  'szene_ofenglut': (_ofenglut, -31),
+  'szene_birnedreht': (_birnedreht, -29),
+  'szene_ruderhymne': (_ruderhymne, -28),
+  'szene_beschwerdewalzer': (_beschwerdewalzer, -26),
   'szene_saalruhig': (_saalruhig, -28),
   'szene_blattfaellt': (_blattfaellt, -34),
   'szene_handtascheauf': (_handtascheauf, -29),

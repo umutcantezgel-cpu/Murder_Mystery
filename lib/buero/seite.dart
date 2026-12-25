@@ -38,6 +38,7 @@ import 'leben.dart';
 import 'moebel.dart';
 import 'rueckweg.dart';
 import 'stand.dart';
+import 'stimmen.dart';
 import 'taten.dart';
 
 /// Dein Büro (Route `/buero`): die Detektei zum Herumlaufen, Einrichten und Besuchtwerden. Jede
@@ -86,7 +87,10 @@ class BueroSeiteState extends State<BueroSeite> {
     if (_meta.ermittlungFertig(BueroSeite.ab) != null) unawaited(_lade());
   }
 
+  Buerostimmen? _stimmen;
+
   Future<void> _lade() async {
+    _stimmen = Buerostimmen();
     try {
       final (daten, buch, lage) = await (Ermittlungen.ort('detektei'), Besuchsbuch.laden(), Aktenlage.laden()).wait;
       final katalog = await Moebelkatalog.laden(daten);
@@ -123,6 +127,7 @@ class BueroSeiteState extends State<BueroSeite> {
     _fokus.dispose();
     unawaited(karte?.dispose());
     leben?.buero.dispose();
+    _stimmen?.dispose();
     super.dispose();
   }
 
@@ -498,7 +503,7 @@ class BueroSeiteState extends State<BueroSeite> {
     Bueroblatt.keines => const SizedBox.shrink(),
     Bueroblatt.gespraech => KeyedSubtree(
       key: _gespraech!.key,
-      child: Gespraechsblatt(key: _blattZustand, saetze: _gespraech!.saetze, person: _person, antworten: _gespraech!.antworten, onEnde: _gespraech!.danach),
+      child: Gespraechsblatt(key: _blattZustand, saetze: _gespraech!.saetze, person: _person, antworten: _gespraech!.antworten, stimmen: _stimmen, onEnde: _gespraech!.danach),
     ),
     Bueroblatt.ansehen => _ansehen(context),
     Bueroblatt.platten => _tafel(breite: 760, [
